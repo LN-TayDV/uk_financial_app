@@ -49,7 +49,7 @@ const masterGrid = reactive(
         columns: [
             {key: 'doiTac', headerText: 'Đối tác', width: MASTER_COL_W.doiTac},
             {key: 'loaiDoiTac', headerText: 'Loại', width: MASTER_COL_W.loai},
-            {key: 'hanMucTinDungFmt', headerText: 'Hạn mức', width: MASTER_COL_W.hanMuc},
+            {key: 'hanMucTinDungFmt', headerText: 'Hạn mức (₫)', width: MASTER_COL_W.hanMuc},
             {key: 'soNgayChoNo', headerText: 'Số ngày nợ', width: MASTER_COL_W.soNgay},
             {key: 'chietKhauThanhToanSom', headerText: '% CK sớm', width: MASTER_COL_W.ck},
             {key: 'canhBaoDatPhanTram', headerText: '% cảnh báo', width: MASTER_COL_W.canhBao},
@@ -78,7 +78,7 @@ const agingGrid = reactive(
     createTGridOptions({
         primaryKey: 'bucketId',
         gridId: 'apar101-aging',
-        width: '100%',
+        width: 460,
         height: 30 * 8 + 40,
         stretch: 'content',
         fillParent: true,
@@ -97,7 +97,7 @@ watch(
     () => vm.agingStandard,
     (rows) => {
         const list = [...(rows ?? [])];
-        agingGrid.dataSource = list as Record<string, unknown>[];
+        agingGrid.dataSource = list as unknown as Record<string, unknown>[];
         agingGrid.minRows = Math.max(list.length, 10);
         agingGrid.maxRows = Math.max(list.length, 4);
         agingGrid.height = 30 * Math.max(list.length, 4) + 40;

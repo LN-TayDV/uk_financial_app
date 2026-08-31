@@ -99,7 +99,7 @@ export class Apar101A extends ScreenModel {
 
     /** Grid dùng chuỗi hạn mức đã format sẵn — không format số trong View */
     readonly partnersForGrid = computed(() =>
-        this.partners.value.map((p) => ({...p, hanMucTinDungFmt: p.hanMucTinDung.toLocaleString('vi-VN') + ' ₫'})),
+        this.partners.value.map((p) => ({...p, hanMucTinDungFmt: p.hanMucTinDung.toLocaleString('vi-VN')})),
     );
 
     /** Đối tác gợi ý cho <datalist> theo loại đang chọn trong form (KH/NCC) */
