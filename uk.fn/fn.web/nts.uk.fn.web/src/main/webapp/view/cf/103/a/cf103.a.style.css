@@ -1,4 +1,4 @@
-/* CF-103  Emọi rule dưới .cf103-a-page */
+/* CF-103 — mọi rule dưới .cf103-a-page */
 
 .cf103-a-page {
     --cf103-desk-h: calc(var(--uk-row-height, 30px) * 10 + 40px);
@@ -6,53 +6,13 @@
     flex-direction: column;
     gap: var(--uk-app-gap-sm, 12px);
     width: 100%;
-    max-width: none;
+    max-width: 1400px;
     min-height: 0;
     box-sizing: border-box;
     --uk-app-form-label-width: 28ch;
 }
 
-/* Criteria  ECRITERIA-GAP-001; combo facet (không switch pill) */
-.cf103-a-page .cf-group-control {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0;
-    width: 100%;
-    margin: 0;
-    padding: 0;
-    flex: 0 0 auto;
-}
-
-.cf103-a-page .cf-group-control__fields {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    gap: var(--uk-app-action-gap, 12px);
-    width: auto;
-    max-width: 100%;
-}
-
-.cf103-a-page .cf-group-control__fields .uk-app-field {
-    margin: 0;
-}
-
-.cf103-a-page .cf103-a-field--mode {
-    width: 12rem;
-    min-width: 12rem;
-    max-width: 14rem;
-}
-
-.cf103-a-page .cf103-a-field--mode nts-combo-box,
-.cf103-a-page .cf103-a-field--mode .ui-igcombo-wrapper,
-.cf103-a-page .cf103-a-field--mode .nts-vue-combo {
-    display: block;
-    width: 100% !important;
-    max-width: 100% !important;
-    box-sizing: border-box;
-}
-
-/* ══╁EMD  EA 400  EB 1fr ══╁E*/
+/* MD — A 400 · B 1fr*/
 .cf103-a-page .cf103-a-md.app-master-detail,
 .cf103-a-page .cf103-a-md {
     flex: 0 1 auto;
@@ -215,11 +175,6 @@
     --uk-app-form-label-width: 28ch;
 }
 
-.cf103-a-page .cf103-a-readonly-label {
-    color: var(--uk-app-text-muted, #666);
-    font-size: 13px;
-}
-
 .cf103-a-pane-empty {
     margin: 0;
     padding: 6px 4px;
@@ -231,4 +186,4 @@
     padding: 12px 14px;
 }
 
-/* UI-ACT-003  E#actions = SoT uk-app-components (BTN-HEIGHT-001) */
+/* UI-ACT-003 — #actions = SoT uk-app-components (BTN-HEIGHT-001) */
