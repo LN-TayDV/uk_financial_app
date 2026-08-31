@@ -1,4 +1,4 @@
-/* CF-101  Emọi rule dưới .cf101-a-page */
+/* CF-101 — mọi rule dưới .cf101-a-page */
 
 .cf101-a-page {
     --cf101-desk-h: calc(var(--uk-row-height, 30px) * 10 + 40px);
@@ -6,12 +6,12 @@
     flex-direction: column;
     gap: var(--uk-app-gap-sm, 12px);
     width: 100%;
-    max-width: none;
+    max-width: 1400px;
     min-height: 0;
     box-sizing: border-box;
 }
 
-/* ══╁EMD  EA 400  EB 1fr ══╁E*/
+/* MD — A 400 · B 1fr */
 .cf101-a-page .cf101-a-md.app-master-detail,
 .cf101-a-page .cf101-a-md {
     flex: 0 1 auto;
@@ -165,29 +165,6 @@
     box-sizing: border-box;
 }
 
-.cf101-a-page .cf101-a-badge {
-    display: inline-block;
-    padding: 2px 8px;
-    border-radius: 2px;
-    font-size: 12px;
-    width: fit-content;
-}
-
-.cf101-a-page .cf101-a-badge--ok {
-    background: #e6f4ea;
-    color: #0a5c2b;
-}
-
-.cf101-a-page .cf101-a-badge--error {
-    background: #fdecec;
-    color: #9b1c1c;
-}
-
-.cf101-a-page .cf101-a-hint {
-    font-size: 12px;
-    color: var(--uk-app-text-muted, #666);
-}
-
 .cf101-a-pane-empty {
     margin: 0;
     padding: 6px 4px;
@@ -199,4 +176,4 @@
     padding: 12px 14px;
 }
 
-/* UI-ACT-003  E#actions = SoT uk-app-components (BTN-HEIGHT-001) */
+/* UI-ACT-003 — #actions = SoT uk-app-components (BTN-HEIGHT-001) */
