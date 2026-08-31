@@ -6,14 +6,6 @@
     box-sizing: border-box;
 }
 
-.sys104-a-error {
-    color: #9b1c1c;
-    background: #fdecec;
-    padding: 8px 12px;
-    border-radius: 6px;
-    font-size: 0.85rem;
-}
-
 .sys104-a-panel {
     border: 1px solid var(--uk-app-border, #d1d5db);
     border-radius: 4px;
