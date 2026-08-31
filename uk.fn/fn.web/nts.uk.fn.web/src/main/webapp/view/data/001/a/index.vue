@@ -57,7 +57,7 @@ const vm = getModel('DATA001_A');
             storage-key="data001-gap-banner"
         />
 
-        <nts-tab-panel v-model="vm.activeTab" :data-source="[...vm.tabs]" direction="horizontal">
+        <nts-tab-panel v-model="vm.activeTab" :data-source="[...vm.tabs]" direction="vertical">
             <div v-if="vm.activeTab === 'current'" class="data001-a-tab">
                 <section class="data001-a-section">
                     <h3 class="data001-a-section__title">Ma trận Pack × Nguồn</h3>
@@ -104,7 +104,7 @@ const vm = getModel('DATA001_A');
                             {key: 'periodId', header: 'Kỳ'},
                             {key: 'bctcStatus', header: 'BCTC'},
                             {key: 'arApStatus', header: 'AR/AP'},
-                            {key: 'tyLePack', header: '% pack Đủ', formatter: (v) => (v === null ? 'Thiếu kỳ' : v + '%')},
+                            {key: 'tyLePack', header: '% pack Đủ', formatter: (v) => (v === null ? 'Thiếu kỳ' : String(v))},
                         ]"
                         :data-source="vm.history"
                         :rows="10"
