@@ -62,7 +62,7 @@
 | Viz patterns UK | [`07-financial-dashboard-visual-patterns.md`](./07-financial-dashboard-visual-patterns.md) |
 | Layout names | [`01-screen-layouts.md`](./01-screen-layouts.md) |
 | Archetype library (world→UK) | [`13-financial-layout-systems-library.md`](./13-financial-layout-systems-library.md) |
-| ADR list | [`ADR-BLOCKED-NODES.md`](../../agents/projects/financial-app/ADR-BLOCKED-NODES.md) |
+| ADR list | [`ADR-BLOCKED-NODES.md`](../../projects/financial-app/ADR-BLOCKED-NODES.md) |
 | Pipeline | [`PIPELINE-uks-fe-shell.md`](./PIPELINE-uks-fe-shell.md) |
 
 ---

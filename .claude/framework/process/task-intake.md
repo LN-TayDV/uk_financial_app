@@ -61,7 +61,7 @@ Xem [discovery/codebase-scan-method.md](../discovery/codebase-scan-method.md) + 
 
 | Việc | Kết quả |
 |------|---------|
-| Copy `framework/templates/` | `agents/projects/financial-app/screens/{screenId}/` đầy đủ barem |
+| Copy `framework/templates/` | `projects/financial-app/screens/{screenId}/` đầy đủ barem |
 | Khảo sát FE/BE | `workflow.md` + `workflow-coder-map.md` |
 | Registry + Gradle | status `ready`, `test{ScreenId}` |
 
@@ -227,6 +227,6 @@ Skill: `.claude/skills/screen-unit-test/SKILL.md`
 | Màn | Entry |
 |-----|-------|
 | {ScreenId} (mẫu barem) | [screens/{screenId}/AGENT.md](./AGENT.md) |
-| Màn khác | `agents/projects/financial-app/screens/{screenId}/AGENT.md` — **tạo ở Phase 0** nếu chưa có |
+| Màn khác | `projects/financial-app/screens/{screenId}/AGENT.md` — **tạo ở Phase 0** nếu chưa có |
 
 Barem: [bareme.md](./process/bareme.md) | Templates: [templates/](./templates/)

@@ -1,7 +1,7 @@
 # rules/  Emục lục cha→con (NN- / NN_)
 
 **Ops:** [`../RULES.md`](../RULES.md) · **Map:** [`../MAP.md`](../MAP.md) · **Package (Lane E ARCHIVE):** [`../fn-screen/`](../fn-screen/README.md)  
-**Product router:** [`.claude/rules/fn-router.mdcc`](../../rules/fn-router.mdcc)  EVue = Lane C; SPA gate = Lane E only.
+**Product router:** [`.claude/fn-router.md`](../../fn-router.md) — Vue = Lane C; SPA gate = Lane E only.
 
 ## Quy ước
 

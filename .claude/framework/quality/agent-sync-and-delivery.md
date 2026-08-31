@@ -21,10 +21,10 @@ Khi thêm hoặc đổi **bất kỳ** quy tắc / tinh thần / bước quy tr�
 | S7 | [templates/](../templates/) | Đổi scaffold Phase 0 |
 | S8 | [operation-test-matrix-method.md](../testing/operation-test-matrix-method.md) | Đổi TM / predict |
 | S9 | [bug-prediction-matrix-rule.md](../testing/bug-prediction-matrix-rule.md) | Anti-panic |
-| S10 | [AGENTS.md](../../../../AGENTS.md) (repo root) | Đổi cấu trúc |
+| S10 | [AGENTS.md](../../../AGENTS.md) (repo root) | Đổi cấu trúc |
 | S11 | [projects/financial-app/screens/{screenId}/](../../projects/financial-app/screens/{screenId}/) | Reference màn |
 | S12 | `{screenId}/skills/*` override (nếu có) | Skill màn cụ thể |
-| S13 | [AGENTS.md](../../../../AGENTS.md) (repo root) | Đổi entry cross-tool |
+| S13 | [AGENTS.md](../../../AGENTS.md) (repo root) | Đổi entry cross-tool |
 
 ### Cách rà (bắt buộc)
 

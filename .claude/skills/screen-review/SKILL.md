@@ -9,7 +9,7 @@ description: >-
 
 ## Đối chiếu
 
-- [`overview.md`](../../agents/projects/financial-app/overview.md)
+- [`overview.md`](../../projects/financial-app/overview.md)
 - `{screenId}/workflow.md` (nếu có)
 - BA acceptance criteria
 
@@ -41,7 +41,7 @@ description: >-
 - [ ] Implementation khớp Decision table §10 — lệch mà không ghi Deviation = 🔴
 - [ ] Không có "visual patch component" (component tạo ra chỉ để vá 1 lỗi pixel cụ thể)
 - [ ] Lệch pixel (nếu có) đã sửa ở root cause (TGrid/token/container), không phải magic
-      number tại điểm hiển thị — xem [ui-research-standard.md](../../agents/framework/quality/ui-research-standard.md) §6
+      number tại điểm hiển thị — xem [ui-research-standard.md](../../framework/quality/ui-research-standard.md) §6
 - [ ] Nếu BA đánh dấu "UI re-engineering lớn" (§3.0): TGrid Capability Matrix (§9.1) +
       Element classification (§10.3) + Final Research Gate (§8.1) đều có trong BA, không
       thiếu mục nào — reject nếu BA bỏ qua mà tự nhận là bug nhỏ
@@ -56,7 +56,7 @@ description: >-
 
 ### Regression
 - [ ] TM baseline + TM predict 🔴 trong scope vẫn giữ đúng
-- [ ] Logic gate: không patch lan — sai → quay BA/Coder ([test-case-philosophy.md](../../agents/framework/testing/test-case-philosophy.md) §5)
+- [ ] Logic gate: không patch lan — sai → quay BA/Coder ([test-case-philosophy.md](../../framework/testing/test-case-philosophy.md) §5)
 - [ ] Mọi `@Test` trong diff trace được về `test-case-catalog.md` D3/D4
 - [ ] `test-case-catalog.md` sync (Java impl nếu có)
 - [ ] `./gradlew test{ScreenId}` PASS (nếu có Java test)

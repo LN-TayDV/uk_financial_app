@@ -3,7 +3,7 @@
 > Đọc **trước** khi sửa `uk.fn/**/view/**`. Chi tiết sâu ↁElink. Không thay U1.
 
 **U1 (bắt buộc):** [09-uk-fn-vue-design-constitution.md](./09-uk-fn-vue-design-constitution.md) Articles I–III  
-**Router:** `.claude/rules/fn-router.mdcc` · **Rule:** `fn-uk-constitution.mdc`  
+**Router:** `.claude/fn-router.md` (import trong `CLAUDE.md`) · **Rule:** `.claude/fn-uk-constitution.md`  
 **Rebuild:** `/fn-ui XXXX` ↁE`Skill(fn-ui)`  E**cả group cha** (XXXX chềElà entry), không polish 1 màn / CSS trước IA  
 **Naming:** U0/U1 = UI hierarchy · P0/P1 = product · AP0 = audit blocker
 

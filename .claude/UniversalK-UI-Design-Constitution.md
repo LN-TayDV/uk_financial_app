@@ -4,7 +4,7 @@
 > **JSF Facelets + Knockout.** Luật UI màn FN Vue = **U1**  
 > [`fn-sceen/vue-ui-components/09-uk-fn-vue-design-constitution.md`](./fn-sceen/vue-ui-components/09-uk-fn-vue-design-constitution.md).  
 > **Cấm** copy `.xhtml` / `data-bind="nts*"` / Knockout vào `.vue`.  
-> Router: `.claude/rules/fn-router.mdc` · **U0:** `CHECKLIST-vue-edit.md`.
+> Router: `.claude/fn-router.md` · **U0:** `CHECKLIST-vue-edit.md`.
 >
 > **Scope:** Presentation Layer only — reverse engineered from  
 > `uk.com/com.web/nts.uk.com.web/src/main/webapp/view/**`  

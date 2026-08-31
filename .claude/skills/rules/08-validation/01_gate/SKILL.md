@@ -11,7 +11,7 @@ disable-model-invocation: true
 # 08.01 — Constitution Gate (#0–29)
 
 > **Lane E only (Archive SPA).** Không áp dụng khi sửa Vue `uk.fn/**/view/**` (Lane C/D).  
-> Product router: `.claude/rules/fn-router.mdc` · SoT UI = U0+U1.
+> Product router: `.claude/fn-router.md` · SoT UI = `.claude/LAW.md` + U0/U1.
 
 ## Mục lục (§1…§3)
 

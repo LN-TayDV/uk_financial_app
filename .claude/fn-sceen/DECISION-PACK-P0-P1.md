@@ -110,7 +110,7 @@ Mỗi bước: thẻ → `InsightAppService` method → WS path → FE mount 1 m
 > **VERIFY 2026-07-31:** `npm run uk -- test --view-vm --filter home001,cfo001,cfo002,data006,gov001,cf002,apar001` → 7/7 PASS. NỢ: #97 CCC · SET-CFO · CFO-03/04 (ADR).
 >
 > **VERIFY 2026-08-01 (wave FE+BE):** toàn bộ `--view-vm` **45/45 PASS** · `:func.app:test` 12 test PASS.
-> Siết stub: #12 Quick không mượn #11 · Explain không trả nhầm #30 cho #17/#19/#97/#399 · ngưỡng covenant + DSO + ngưỡng tiền CF lấy từ InsightStore · CTA HOME một nguồn quy tắc. Chi tiết: [ADR-BLOCKED-NODES §Wave 2026-08-01](../agents/projects/financial-app/ADR-BLOCKED-NODES.md).
+> Siết stub: #12 Quick không mượn #11 · Explain không trả nhầm #30 cho #17/#19/#97/#399 · ngưỡng covenant + DSO + ngưỡng tiền CF lấy từ InsightStore · CTA HOME một nguồn quy tắc. Chi tiết: [ADR-BLOCKED-NODES §Wave 2026-08-01](../projects/financial-app/ADR-BLOCKED-NODES.md).
 
 
 ---

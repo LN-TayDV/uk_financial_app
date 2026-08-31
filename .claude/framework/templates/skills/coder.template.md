@@ -6,7 +6,7 @@ description: >-
 
 # {SCREEN_ID} — Coder (Phase 2)
 
-**Barem:** [rules/bareme.md](../../../../framework/bareme.md)  
+**Barem:** [rules/bareme.md](../../../../../../framework/bareme.md)  
 **Skill chung:** [skills/screen-coder/SKILL.md](../../../../../../skills/screen-coder/SKILL.md)  
 **Coder map:** [workflow-coder-map.md](../workflow-coder-map.md) — **bắt buộc**  
 **Workflow:** [workflow.md](../workflow.md)

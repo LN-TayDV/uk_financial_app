@@ -35,7 +35,7 @@ vào `.claude/fn-sceen/` — xem [`fn-sceen/MASTER.md`](../../fn-sceen/MASTER.md
 | Cần | Đọc |
 |---|---|
 | **Checklist ngắn (Lane C · U0)** | [CHECKLIST-vue-edit.md](../../fn-sceen/vue-ui-components/CHECKLIST-vue-edit.md) — **đọc trước** |
-| **UI Constitution U1 (Articles I–III+)** | [09-uk-fn-vue-design-constitution.md](../../fn-sceen/vue-ui-components/09-uk-fn-vue-design-constitution.md) + `fn-uk-constitution.mdc` |
+| **UI Constitution U1 (Articles I–III+)** | [09-uk-fn-vue-design-constitution.md](../../fn-sceen/vue-ui-components/09-uk-fn-vue-design-constitution.md) + [`fn-uk-constitution.md`](../../fn-uk-constitution.md) — reference; `.claude/LAW.md` là SSOT |
 | **Hành vi shell (on-demand)** | [00](../../fn-sceen/vue-ui-components/00-uks-fe-layout-interaction-contract.md) + `Skill(fn-screen-shell)` |
 | **Playbook dialog/focus (on-demand)** | [00b](../../fn-sceen/vue-ui-components/00b-uks-fe-interaction-playbook.md) |
 | **Keyboard/selection (on-demand)** | [12](../../fn-sceen/vue-ui-components/12-component-interaction-behavior.md) + `Skill(fn-component-interaction)` |

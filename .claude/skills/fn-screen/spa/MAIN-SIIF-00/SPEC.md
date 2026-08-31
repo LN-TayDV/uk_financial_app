@@ -122,5 +122,5 @@ như số liệu thật.
 ## 13. Liên kết
 
 - Domain reference: [`../../../siif-country-risk/README.md`](../../../siif-country-risk/README.md)
-- Registry: [`agents/projects/financial-app/registry.md`](../../../../legacy/agents/projects/financial-app/registry.md) mục "Nền tri thức module tương lai"
+- Registry: [`projects/financial-app/registry.md`](../../../../legacy/projects/financial-app/registry.md) mục "Nền tri thức module tương lai"
 - Module ecosystem khác: [`MAIN-SIIF-01..05`, `SET-SIIF-01`] (cùng thư mục `screens/`)

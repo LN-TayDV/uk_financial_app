@@ -6,7 +6,7 @@
 
 ## SoT sản phẩm
 
-1. Router: [`.claude/rules/fn-router.mdcc`](../rules/fn-router.mdcc)  
+1. Router: [`.claude/fn-router.md`](../fn-router.md)  
 2. Living UI: [`.claude/LAW.md`](../LAW.md)  
 3. Map (index only): [`MAP.md`](./MAP.md)
 

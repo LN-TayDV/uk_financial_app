@@ -19,7 +19,7 @@ disable-model-invocation: true
 
 # FIRDE — research before UI (Lane B)
 
-> **Router:** `.claude/rules/fn-router.mdc` · **Ops:** `skills/RULES.md`  
+> **Router:** `.claude/fn-router.md` · **Ops:** `skills/RULES.md`  
 > User charter: `~/.claude/skills/firde/SKILL.md` (bind paths Round 2.1 → `.claude/fn-sceen` + `03_decision-spine`).  
 > **Không** mặc định Lane E SPA. Vue ship = Lane C (U0+U1).
 

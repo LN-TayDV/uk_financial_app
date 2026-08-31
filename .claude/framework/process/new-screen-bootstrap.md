@@ -11,7 +11,7 @@
 | Điều kiện | Hành động |
 |-----------|-----------|
 | Task có screen key (`com-demo-001`, …) | Tra registry |
-| Folder `agents/projects/financial-app/screens/{screenId}/` **không tồn tại** hoặc status `planned` | **Bootstrap ngay** |
+| Folder `projects/financial-app/screens/{screenId}/` **không tồn tại** hoặc status `planned` | **Bootstrap ngay** |
 | Màn đã `ready` (vd. {ScreenId}) | Bỏ qua Phase 0 → vào BA |
 
 ---
@@ -53,7 +53,7 @@ Ghi: Method, Path, WebService, Finder/Handler, Domain, Entity, table.
 
 ### 0.3 — Tạo cấu trúc agent (barem bắt buộc)
 
-Copy từ `framework/templates/` → `agents/projects/financial-app/screens/{screenId}/`:
+Copy từ `framework/templates/` → `projects/financial-app/screens/{screenId}/`:
 
 ```
 .claude/projects/financial-app/screens/{screenId}/

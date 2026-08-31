@@ -4,7 +4,7 @@
 
 > Bổ sung [workflow.md](./workflow.md). BA + Coder đọc khi phân tích task.  
 
-> **Ma trận test thao tác:** [test-matrix.md](./test-matrix.md) · Phương pháp: [operation-test-matrix-method.md](../../../framework/testing/operation-test-matrix-method.md)
+> **Ma trận test thao tác:** [test-matrix.md](./test-matrix.md) · Phương pháp: [operation-test-matrix-method.md](../../../../framework/testing/operation-test-matrix-method.md)
 
 
 

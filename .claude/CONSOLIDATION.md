@@ -48,7 +48,7 @@ SoT vẫn U0/U1 + `.mdc`; skills mỏng chềEđiều hướng.
 | Công thức | `uk.fn/fn.ctx/func` + catalog #CT |
 | **Decision pack (P0/P1 product)** | `fn-sceen/DECISION-PACK-P0-P1.md` |
 | Platform | `fn-sceen/ARCHITECTURE.md` + `vue-ui` / `screen-runtime` |
-| Screen Agent registry | `agents/projects/financial-app/registry.md` |
+| Screen Agent registry | `projects/financial-app/registry.md` |
 
 **Cấm** dùng `spa.html` / FIN001 E48 / `fov|frp|frs|fst|fse` làm SoT UI mới.
 

@@ -14,7 +14,7 @@
 | **U1b** | [UniversalK-UI-Design-Constitution.md](../../UniversalK-UI-Design-Constitution.md) | Evidence JSF — **không** copy vào Vue |
 | **U2** | [00](./00-uks-fe-layout-interaction-contract.md) · [00b](./00b-uks-fe-interaction-playbook.md) · [11](./11-spatial-density-contract.md) · [12](./12-component-interaction-behavior.md) · [14](./14-chrome-density-budget.md) | On-demand khi U1 im |
 | **U3** | [01](./01-screen-layouts.md)–[08](./08-external-refs-gap-map.md), [10](./10-fill-width-layout.md), [13](./13-financial-layout-systems-library.md), [15](./15-component-selection-matrix.md), **[16](./16-uk-classic-viewport.md)** | Layout / component / **UK Classic viewport** |
-| **U4** | `fn-router.mdc` · `fn-uk-constitution.mdc` · `fn-screen-shell` | Enforce (2 mdc glob view) |
+| **U4** | `.claude/fn-router.md` · `.claude/fn-uk-constitution.md` · `fn-screen-shell` | Enforce `view/**` — path-scoped reference (đọc theo path, không auto-attach glob như Cursor `.mdc` cũ) |
 
 **P0/P1** = product Decision-Pack · **AP0** = audit blocker — không nhầm với U0/U1.
 

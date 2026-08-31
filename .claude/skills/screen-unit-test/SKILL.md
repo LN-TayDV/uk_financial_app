@@ -8,9 +8,9 @@ description: >-
 
 # screen-unit-test — Phase 4
 
-> **Tinh thần test:** [test-case-philosophy.md](../../agents/framework/testing/test-case-philosophy.md)
-> **Test case nằm trong agent** — [agent-test-case-rule.md](../../agents/framework/testing/agent-test-case-rule.md)
-> **Cảnh giác từng đoạn** — [unit-test-vigilance.md](../../agents/framework/testing/unit-test-vigilance.md)
+> **Tinh thần test:** [test-case-philosophy.md](../../framework/testing/test-case-philosophy.md)
+> **Test case nằm trong agent** — [agent-test-case-rule.md](../../framework/testing/agent-test-case-rule.md)
+> **Cảnh giác từng đoạn** — [unit-test-vigilance.md](../../framework/testing/unit-test-vigilance.md)
 
 ## Nguyên tắc
 
@@ -25,7 +25,7 @@ description: >-
 
 1. Đọc BA §9 — scope TM regression cho task này.
 2. Mở `test-case-catalog.md`, đi qua từng TM theo D1–D6.
-3. Chạy vigilance V1→V6 ([unit-test-vigilance.md](../../agents/framework/testing/unit-test-vigilance.md)) cho **mọi** TM trong scope.
+3. Chạy vigilance V1→V6 ([unit-test-vigilance.md](../../framework/testing/unit-test-vigilance.md)) cho **mọi** TM trong scope.
 4. Viết/cập nhật `*Test.java` **chỉ** cho TM đánh dấu `unit` trong scope BA §9 — không đụng `src/main`.
 5. `./gradlew test{ScreenId}` — phải BUILD SUCCESSFUL.
 6. Báo cáo vigilance per-TM (template ở `unit-test-vigilance.md` §5).
@@ -46,7 +46,7 @@ description: >-
 - Comment hoặc doc: `TM-xx` + đoạn D3/D4
 - Không hit DB trong unit test
 
-Gradle: [gradle-test-guide.md](../../agents/framework/stack/uk-monorepo/gradle-test-guide.md)
+Gradle: [gradle-test-guide.md](../../framework/stack/uk-monorepo/gradle-test-guide.md)
 
 ## Logic gate (không bỏ qua)
 

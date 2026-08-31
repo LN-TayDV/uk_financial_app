@@ -8,7 +8,7 @@ description: >-
 
 # screen-ba — Phase 1
 
-> Quy trình đầy đủ: [task-intake.md](../../agents/framework/process/task-intake.md)
+> Quy trình đầy đủ: [task-intake.md](../../framework/process/task-intake.md)
 
 ## Vai trò
 
@@ -22,12 +22,12 @@ code, không commit.**
 
 ## Đọc trước
 
-1. [`overview.md`](../../agents/projects/financial-app/overview.md) + [`registry.md`](../../agents/projects/financial-app/registry.md)
-2. Màn chưa `ready` → `Skill(screen-discovery)` trước — [new-screen-bootstrap.md](../../agents/framework/process/new-screen-bootstrap.md)
+1. [`overview.md`](../../projects/financial-app/overview.md) + [`registry.md`](../../projects/financial-app/registry.md)
+2. Màn chưa `ready` → `Skill(screen-discovery)` trước — [new-screen-bootstrap.md](../../framework/process/new-screen-bootstrap.md)
 3. Màn `ready` → `{screenId}/workflow.md` + **`risk-matrix.md`** + **`test-matrix.md`** + `test-case-catalog.md`
-4. Phase 0 / API scope → [api-conventions.md](../../agents/framework/stack/uk-monorepo/uk-monorepo-api-conventions.md)
-5. [bug-prediction-matrix-rule.md](../../agents/framework/testing/bug-prediction-matrix-rule.md) §2 — bộ câu hỏi BA bắt buộc trước GATE
-6. Task chạm UI → [ui-research-standard.md](../../agents/framework/quality/ui-research-standard.md) — bắt buộc trước B8
+4. Phase 0 / API scope → [api-conventions.md](../../framework/stack/uk-monorepo/uk-monorepo-api-conventions.md)
+5. [bug-prediction-matrix-rule.md](../../framework/testing/bug-prediction-matrix-rule.md) §2 — bộ câu hỏi BA bắt buộc trước GATE
+6. Task chạm UI → [ui-research-standard.md](../../framework/quality/ui-research-standard.md) — bắt buộc trước B8
 
 ## Quy trình BA (bắt buộc theo thứ tự)
 
@@ -85,7 +85,7 @@ Given / When / Then — test được.
 
 Task chạm `.vue`/`.vm.ts` (render/binding)/`.style.css`/`.scss`/component mới/layout/
 navigation → **bắt buộc** điền BA §10 theo
-[`ui-research-standard.md`](../../agents/framework/quality/ui-research-standard.md) §2 —
+[`ui-research-standard.md`](../../framework/quality/ui-research-standard.md) §2 —
 kể cả bug 1 dòng CSS (ghi "N/A — lý do" cho mục không áp dụng, không được bỏ trống bảng).
 Không chạm UI → bỏ qua bước này, không cần §10 trong output.
 
@@ -102,9 +102,9 @@ In BA output + hỏi xác nhận.
 - **API regression** (domino)
 - **I/O contract** · **🔒** không đụng
 
-Tinh thần coverage gap: [test-case-philosophy.md](../../agents/framework/testing/test-case-philosophy.md) §0–§2
-Phương pháp TM: [operation-test-matrix-method.md](../../agents/framework/testing/operation-test-matrix-method.md)
-**Chống sửa ẩu:** [bug-prediction-matrix-rule.md](../../agents/framework/testing/bug-prediction-matrix-rule.md) §2
+Tinh thần coverage gap: [test-case-philosophy.md](../../framework/testing/test-case-philosophy.md) §0–§2
+Phương pháp TM: [operation-test-matrix-method.md](../../framework/testing/operation-test-matrix-method.md)
+**Chống sửa ẩu:** [bug-prediction-matrix-rule.md](../../framework/testing/bug-prediction-matrix-rule.md) §2
 
 | Trả lời user | Hành động |
 |--------------|-----------|
@@ -157,7 +157,7 @@ Phương pháp TM: [operation-test-matrix-method.md](../../agents/framework/test
 - 🔒 không đụng: …
 
 ## 10. UI Research & Decision Traceability (chỉ khi task chạm UI — xem B8)
-- R1–R8 checklist: [ui-research-standard.md](../../agents/framework/quality/ui-research-standard.md) §2.1
+- R1–R8 checklist: [ui-research-standard.md](../../framework/quality/ui-research-standard.md) §2.1
 - Decision table: Decision | Source (R#) | Finding | Applied where | Status
 - Deviation log (nếu có NOT APPLIED/DEVIATION): xem §4 file trên
 - Component/TGrid reuse gate đã tra: có / không cần (lý do)

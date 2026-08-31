@@ -115,7 +115,7 @@ doesn't explain.
 actions — **do not** hand-roll a `<div class="my-actions">` outside that slot. This was exactly
 the bug fixed in `fn-sys-102` this session (bảng thuế TNDN was a sibling of `app-form-layout`
 instead of inside it, so `#actions` only had DOM scope over the small VAT card, not the whole
-editable content) — see [`ui-research-standard.md`](../../agents/framework/quality/ui-research-standard.md)
+editable content) — see [`ui-research-standard.md`](../../framework/quality/ui-research-standard.md)
 §9 for the write-up.
 
 ### 1.2 Toolbar zoning (new — not in the JSF original, added from this session's audit)
@@ -125,7 +125,7 @@ without a shared "flat flex row" default. `uk.fn` screens built ad-hoc `.{screen
 headers **do** have a recurring failure mode: filter controls and action buttons dropped into the
 same flat row with no visual grouping. Audited 2026-08-04 across all 81 screens for this pattern —
 found and fixed in `fn-cf-001/002/003`, `fn-cfo-007`, `fn-data-002` (5/81). Full rule set:
-[`ui-research-standard.md`](../../agents/framework/quality/ui-research-standard.md) §10 (Zoning).
+[`ui-research-standard.md`](../../framework/quality/ui-research-standard.md) §10 (Zoning).
 
 **Rule:** any custom `*-a-toolbar` combining `nts-combo-box`/`nts-date-picker`/`nts-*-editor`
 (filters) with `nts-button*` (actions) must split into `__filters` / `__actions` sub-wrappers,
@@ -194,7 +194,7 @@ by [`02-forms-va-buttons.md`](./02-forms-va-buttons.md), not a new composite.
 1. `nts-grid-list` for simple selectable lists (3 filters/results screens found: `data/003`, `cf/002`, plus catalog demo pages).
 2. `nts-grid` (→ `NtsTGrid`) when cells are editable or rich `ntsControls` config is required.
 3. Prefer virtualization (`useTGridVirtualScroll`) over manual paging for large lists — same principle as JSF Article IX, engine is different but the rule carries over.
-4. TGrid is the **single grid system** — see [`ui-research-standard.md`](../../agents/framework/quality/ui-research-standard.md) §9 (extended detail, capability matrix template, "no parallel grid system" rule).
+4. TGrid is the **single grid system** — see [`ui-research-standard.md`](../../framework/quality/ui-research-standard.md) §9 (extended detail, capability matrix template, "no parallel grid system" rule).
 
 ---
 
@@ -221,7 +221,7 @@ not a Phase 0/1 concern).
 
 JSF had a dedicated "Search Rules" article because CCG001 was mandatory. `uk.fn` has no equivalent
 composite (§02.2), so this section is really about **filter zoning**, which is governed by
-[`ui-research-standard.md`](../../agents/framework/quality/ui-research-standard.md) §10.1-10.2
+[`ui-research-standard.md`](../../framework/quality/ui-research-standard.md) §10.1-10.2
 (Filter/Input Zone, grouped by semantic purpose: TIME/ENTITY/ANALYSIS/DISPLAY context) — see that
 document, not duplicated here. `nts-search-box` (local list filtering) remains the equivalent of
 JSF's local `ntsSearchBox` usage.
@@ -488,7 +488,7 @@ others per [`01-screen-layouts.md`](./01-screen-layouts.md)'s decision table.
 | Hardcoding `#1973B5` for primary button color | Doesn't match what `NtsButton`'s active theme actually resolves to | Use `variant="primary"` prop, let the component/theme resolve color | This document, §11.3 |
 | Assuming `useErrors()` is already wired because the composable exists | It isn't — 0 usages found; a screen may look validated but silently isn't | Check the actual `.vm.ts`, don't assume | §09.2 |
 | `window.alert`/`confirm` | Inconsistent with `screenDialogService` messageId convention | `screenDialogService.*` | Same principle as JSF Article VI |
-| Creating a new grid/layout system instead of using `NtsTGrid`/catalog | Duplicate architecture, breaks "one grid system" | Extend `NtsTGrid` if a real capability gap exists | [`ui-research-standard.md`](../../agents/framework/quality/ui-research-standard.md) §9 |
+| Creating a new grid/layout system instead of using `NtsTGrid`/catalog | Duplicate architecture, breaks "one grid system" | Extend `NtsTGrid` if a real capability gap exists | [`ui-research-standard.md`](../../framework/quality/ui-research-standard.md) §9 |
 
 ---
 
@@ -534,7 +534,7 @@ others per [`01-screen-layouts.md`](./01-screen-layouts.md)'s decision table.
 ### Article IX — Grid
 > Selectable business lists SHALL use `nts-grid-list`. Rich/editable grids SHALL use `nts-grid`
 > (→ `NtsTGrid`). `NtsTGrid` is the single grid system — no parallel grid architecture (see
-> [`ui-research-standard.md`](../../agents/framework/quality/ui-research-standard.md) §9).
+> [`ui-research-standard.md`](../../framework/quality/ui-research-standard.md) §9).
 
 ### Article X — Responsive & A11y
 > Not yet corpus-verified for `uk.fn` — treat as an open question, not a settled fact, until

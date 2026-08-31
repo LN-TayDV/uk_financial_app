@@ -15,10 +15,10 @@ description: >-
 
 ## Đọc trước
 
-1. [`manifest.yaml`](../../agents/projects/financial-app/manifest.yaml)
-2. [codebase-scan-method.md](../../agents/framework/discovery/codebase-scan-method.md)
-3. [discovery-patterns.md](../../agents/framework/stack/uk-monorepo/discovery-patterns.md)
-4. [registry.md](../../agents/projects/financial-app/registry.md)
+1. [`manifest.yaml`](../../projects/financial-app/manifest.yaml)
+2. [codebase-scan-method.md](../../framework/discovery/codebase-scan-method.md)
+3. [discovery-patterns.md](../../framework/stack/uk-monorepo/discovery-patterns.md)
+4. [registry.md](../../projects/financial-app/registry.md)
 
 ## Quy trình
 
@@ -52,12 +52,12 @@ Pattern đầy đủ: `discovery-patterns.md`.
 
 ### D3 — scan-report.md
 
-Template: [scan-report.template.md](../../agents/framework/templates/scan-report.template.md)
+Template: [scan-report.template.md](../../framework/templates/scan-report.template.md)
 Lưu: `.claude/projects/financial-app/screens/{screenKey}/scan-report.md`
 
 ### D4 — User OK → Phase 0
 
-[new-screen-bootstrap.md](../../agents/framework/process/new-screen-bootstrap.md)
+[new-screen-bootstrap.md](../../framework/process/new-screen-bootstrap.md)
 
 ## Cấm
 

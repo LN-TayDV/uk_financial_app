@@ -330,7 +330,7 @@ Chi tiết khung: [12-api-and-events.md](./12-api-and-events.md).
 
 # 12 — API Contracts & Domain Events (MVP outline)
 
-> Outline hợp đồng dịch vụ cho biên MVP. Chi tiết path/DTO cuối cùng theo [`uk-monorepo-api-conventions`](../../../../legacy/agents/framework/stack/uk-monorepo/uk-monorepo-api-conventions.md) khi vào Screen Agent.  
+> Outline hợp đồng dịch vụ cho biên MVP. Chi tiết path/DTO cuối cùng theo [`uk-monorepo-api-conventions`](../../../../legacy/framework/stack/uk-monorepo/uk-monorepo-api-conventions.md) khi vào Screen Agent.  
 > Mục tiêu BA: **đủ để FE prototype và BE thiết kế** không lệch tên entity.
 
 ---

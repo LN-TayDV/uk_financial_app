@@ -10,7 +10,7 @@ description: >-
 # fn-screen-shell  ELayout & Interaction gate (FN)
 
 > **Checklist (U0):** [`CHECKLIST-vue-edit.md`](../../fn-sceen/vue-ui-components/CHECKLIST-vue-edit.md)  
-> **U1 UI Constitution:** [`09-uk-fn-vue-design-constitution.md`](../../fn-sceen/vue-ui-components/09-uk-fn-vue-design-constitution.md) + [`fn-uk-constitution.mdc`](../../rules/fn-uk-constitution.mdcc)  
+> **U1 UI Constitution:** [`09-uk-fn-vue-design-constitution.md`](../../fn-sceen/vue-ui-components/09-uk-fn-vue-design-constitution.md) + [`fn-uk-constitution.md`](../../fn-uk-constitution.md) (path-scoped reference, không auto-attach — xem `LAW.md`)  
 > **SoT hành vi (U2, on-demand):** [`00`](../../fn-sceen/vue-ui-components/00-uks-fe-layout-interaction-contract.md) · playbook [`00b`](../../fn-sceen/vue-ui-components/00b-uks-fe-interaction-playbook.md)  
 > **Component selection:** [`15`](../../fn-sceen/vue-ui-components/15-component-selection-matrix.md) + `Skill(fn-component-selection)`  
 > **Fill-width / IX / layout / chrome:** [`10`](../../fn-sceen/vue-ui-components/10-fill-width-layout.md) · [`12`](../../fn-sceen/vue-ui-components/12-component-interaction-behavior.md) · [`13`](../../fn-sceen/vue-ui-components/13-financial-layout-systems-library.md) · [`14`](../../fn-sceen/vue-ui-components/14-chrome-density-budget.md)  
@@ -21,7 +21,7 @@ description: >-
 
 ## Bắt buộc trước khi touch Vue / `.vm.ts` màn FN
 
-1. **Đọc U0** CHECKLIST + **U1** Articles I–III + `fn-uk-constitution.mdc`.
+1. **Đọc U0** CHECKLIST + **U1** Articles I–III + [`fn-uk-constitution.md`](../../fn-uk-constitution.md).
 2. **On-demand:** `00` / `00b` nếu đụng shell, dialog, Area, Status.
 3. **Tra** `Skill(vue-ui-components)` cho tên layout/`nts-*`.
 4. **Không** implement ADR-FE-01…03 trừ khi user + BA mềE
@@ -34,7 +34,7 @@ description: >-
 - Port `swap-list` demo, EmployeeFilter, copy StepProgress CSS (ADR-FE-02/01/03).
 - Banner lỗi full-width; ép `width`/`height` nút toolbar (xem hard rules dưới).
 
-## Hard rules hay tái phát trên FN (trích SoT  Ephải giữ trong rule `.mdc`)
+## Hard rules hay tái phát trên FN (trích từ SoT — nội dung sống tại đây, không còn tách file `.mdc` riêng)
 
 ### R-area-04 / BTN-HEIGHT-001  EChiều cao nút thống nhất mọi màn (P0)
 - Mọi `nts-button` (primary / default / danger) trên **mọi màn** uk.fn:  

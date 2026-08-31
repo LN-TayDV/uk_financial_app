@@ -20,7 +20,7 @@ description: >-
 
 ## Bước 0  Exác định màn
 
-1. Tra screen key trong [`registry.md`](../../agents/projects/financial-app/registry.md).
+1. Tra screen key trong [`registry.md`](../../projects/financial-app/registry.md).
 2. Chưa có screen key ↁEhỏi user, không đoán. Entry màn: `screens/{screenKey}/AGENT.md`.
 
 ## Bước 1  Ekiểm tra gate
@@ -52,12 +52,12 @@ Track bằng `TaskCreate` (1 task/phase), cập nhật status khi chạy:
 - **FE layout/interaction (FN views):** trước khi Coder/Review đụng
   `uk.fn/**/view/**/*.{vue,ts}` ↁELane C: **U0** [`CHECKLIST-vue-edit.md`](../../fn-sceen/vue-ui-components/CHECKLIST-vue-edit.md)
   + **U1** [`09-uk-fn-vue-design-constitution.md`](../../fn-sceen/vue-ui-components/09-uk-fn-vue-design-constitution.md)
-  Articles I–III + [`fn-uk-constitution.mdc`](../../rules/fn-uk-constitution.mdcc).
+  Articles I–III + [`fn-uk-constitution.md`](../../fn-uk-constitution.md).
   On-demand: `Skill(fn-screen-shell)` + [`00`](../../fn-sceen/vue-ui-components/00-uks-fe-layout-interaction-contract.md)
-  rồi `Skill(vue-ui-components)`. Router: [`fn-router.mdc`](../../rules/fn-router.mdcc).
-  **Không** mặc định pipeline `fn-screen` / spa (Lane E). Registry SoT: `agents/projects/financial-app/registry.md`.
+  rồi `Skill(vue-ui-components)`. Router: [`fn-router.md`](../../fn-router.md).
+  **Không** mặc định pipeline `fn-screen` / spa (Lane E). Registry SoT: `projects/financial-app/registry.md`.
 
-Luật đầy đủ: `CLAUDE.md` (root) · Chi tiết gate: [`framework/README.md`](../../agents/framework/README.md).
+Luật đầy đủ: `CLAUDE.md` (root) · Chi tiết gate: [`framework/README.md`](../../framework/README.md).
 
 ---
 

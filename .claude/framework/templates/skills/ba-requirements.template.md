@@ -6,7 +6,7 @@ description: >-
 
 # {SCREEN_ID} — BA (Phase 1)
 
-**Barem:** [rules/bareme.md](../../../../framework/bareme.md) | [task-intake.md](../../../../framework/process/task-intake.md)  
+**Barem:** [rules/bareme.md](../../../../../../framework/bareme.md) | [task-intake.md](../../../../../../framework/process/task-intake.md)  
 **Skill chung:** [skills/screen-ba/SKILL.md](../../../../../../skills/screen-ba/SKILL.md)  
 **Workflow:** [workflow.md](../workflow.md)
 

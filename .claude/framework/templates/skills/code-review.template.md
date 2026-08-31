@@ -6,7 +6,7 @@ description: >-
 
 # {SCREEN_ID} — Review (Phase 3)
 
-**Barem:** [rules/bareme.md](../../../../framework/bareme.md)  
+**Barem:** [rules/bareme.md](../../../../../../framework/bareme.md)  
 **Skill chung:** [skills/screen-review/SKILL.md](../../../../../../skills/screen-review/SKILL.md)  
 **Coder map:** [workflow-coder-map.md](../workflow-coder-map.md)
 

@@ -1,6 +1,6 @@
 ﻿# Screen: {SCREEN_ID} — {SCREEN_NAME_JA}
 
-> Entry point màn hình. **Giao task vào đây → agent chạy [task-intake.md](../../../framework/process/task-intake.md) theo [bareme.md](../../../framework/bareme.md).**
+> Entry point màn hình. **Giao task vào đây → agent chạy [task-intake.md](../../../../framework/process/task-intake.md) theo [bareme.md](../../../../framework/bareme.md).**
 
 ---
 
@@ -25,7 +25,7 @@
 | Status | **ready** (sau Phase 0) |
 | Workflow | [workflow.md](./workflow.md) |
 | Coder map | [workflow-coder-map.md](./workflow-coder-map.md) |
-| Barem | [rules/bareme.md](../../../framework/bareme.md) |
+| Barem | [rules/bareme.md](../../../../framework/bareme.md) |
 
 ---
 
@@ -54,7 +54,7 @@
 
 ## Tài liệu
 
-1. [task-intake.md](../../../framework/process/task-intake.md)
+1. [task-intake.md](../../../../framework/process/task-intake.md)
 2. [workflow.md](./workflow.md)
 3. [workflow-coder-map.md](./workflow-coder-map.md)
 4. [business-analysis.md](./business-analysis.md)

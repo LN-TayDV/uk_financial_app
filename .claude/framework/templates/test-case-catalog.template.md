@@ -1,6 +1,6 @@
 ﻿# {SCREEN_ID} — Test case catalog (agent)
 
-> **Toàn bộ test case nằm ở đây** — Phase 4 đối chiếu [unit-test-vigilance.md](../../../framework/testing/unit-test-vigilance.md) từng đoạn D1–D6.  
+> **Toàn bộ test case nằm ở đây** — Phase 4 đối chiếu [unit-test-vigilance.md](../../../../framework/testing/unit-test-vigilance.md) từng đoạn D1–D6.  
 > Matrix: [test-matrix.md](./test-matrix.md)
 
 **Phase 0:** điền catalog — **cấm** tạo `*Test.java` trong codebase.

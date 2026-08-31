@@ -6,7 +6,7 @@
 
 | Vai trò | Path |
 |---------|------|
-| Router | `.claude/rules/fn-router.mdccc` |
+| Router | `.claude/fn-router.md` |
 | Consolidation | `.claude/CONSOLIDATION.md` |
 | Ops | `.claude/skills/RULES.md` |
 
@@ -55,7 +55,7 @@
 | Component pick | `15-component-selection-matrix.md` |
 | Fill / density / chrome | `10` · `11` · `14` |
 | Layout archetype | `13` · `Skill(fn-financial-layout)`  E**sau** financial-ui type |
-| Enforce | `fn-uk-constitution.mdc` · `fn-screen-shell.mdc` |
+| Enforce | `.claude/fn-uk-constitution.md` · `Skill(fn-screen-shell)` |
 | Seal SoI (AP0=0) | `fn-sceen/vue-ui-components/_tools/MASTER-SEAL-REPORT.md` |
 
 ## Lane D  EScreen Agent
@@ -64,7 +64,7 @@
 |-------|-------|
 | Orchestrator | `screen-agent` |
 | Discovery…Test | `screen-discovery` · `screen-ba` · `screen-coder` · `screen-review` · `screen-unit-test` |
-| Registry SoT | `agents/projects/financial-app/registry.md` |
+| Registry SoT | `projects/financial-app/registry.md` |
 
 ## Lane E  EArchive SPA
 

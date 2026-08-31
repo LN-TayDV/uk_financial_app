@@ -1,7 +1,7 @@
 ﻿# uk-monorepo — API & FE conventions (financial-app)
 
 > **Đọc khi:** Phase 0 discovery · BA scope · Coder sửa view / WS / vue-ui component.  
-> Kiến trúc: [overview.md](../../projects/financial-app/overview.md) · [docs/ARCHITECTURE.md](../../../../docs/ARCHITECTURE.md)
+> Kiến trúc: [overview.md](../../../projects/financial-app/overview.md) · [fn-sceen/ARCHITECTURE.md](../../../fn-sceen/ARCHITECTURE.md)
 
 ---
 

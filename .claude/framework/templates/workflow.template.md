@@ -1,6 +1,6 @@
 ﻿# {SCREEN_ID} — Workflow (tổng quan → chi tiết)
 
-> Barem: [rules/bareme.md](../../../framework/bareme.md) | Coder map: [workflow-coder-map.md](./workflow-coder-map.md)
+> Barem: [rules/bareme.md](../../../../framework/bareme.md) | Coder map: [workflow-coder-map.md](./workflow-coder-map.md)
 
 | Tài liệu | Vai trò |
 |----------|---------|
@@ -158,7 +158,7 @@ FE → WS → App → Dom → Infra → Entity
 
 # Phần 4 — Quy trình skill
 
-> [task-intake.md](../../../framework/process/task-intake.md) | [AGENT.md](./AGENT.md)
+> [task-intake.md](../../../../framework/process/task-intake.md) | [AGENT.md](./AGENT.md)
 
 ```
 BA → ⛔ user OK → Coder (coder-map) → Review → Test PASS

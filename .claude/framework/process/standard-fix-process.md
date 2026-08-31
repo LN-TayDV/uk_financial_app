@@ -34,7 +34,7 @@
                   │
      status ≠ ready ──► PHASE 0 (bắt buộc, xong hết checklist §2)
                   │
-     status = ready ──► agents/projects/financial-app/screens/{screenId}/AGENT.md
+     status = ready ──► projects/financial-app/screens/{screenId}/AGENT.md
                   │
                   ▼
 ┌─────────────────────────────────────────┐
@@ -66,7 +66,7 @@
 
 > Chi tiết: [process/new-screen-bootstrap.md](./process/process/new-screen-bootstrap.md)
 
-**Điều kiện:** `registry.md` status ≠ `ready` HOẶC thiếu folder `agents/projects/financial-app/screens/{screenId}/`
+**Điều kiện:** `registry.md` status ≠ `ready` HOẶC thiếu folder `projects/financial-app/screens/{screenId}/`
 
 ### Checklist Phase 0 — tick hết mới được Phase 1
 
@@ -75,7 +75,7 @@
 | 0.1 | Xác định Screen ID, folder `{screenId}` lowercase | ID chuẩn | Code sai màn |
 | 0.2 | Khảo sát FE: page, template, store, endpoint.ts | Ghi API list | BA sai scope |
 | 0.3 | Khảo sát BE: WebService, Finder, Domain, Entity | Ghi stack DDD | Coder sửa bậy |
-| 0.4 | Copy `framework/templates/` → `agents/projects/financial-app/screens/{screenId}/` | 7+ files | Không có barem |
+| 0.4 | Copy `framework/templates/` → `projects/financial-app/screens/{screenId}/` | 7+ files | Không có barem |
 | 0.5 | Điền `workflow.md` (Phần 1–4 + §1.6 API inventory) | Doc tổng quan→chi tiết | Không có map API |
 | 0.5b | Điền **`workflow-fe-map.md`** | Vuex, header, blob | Bug FE không trace |
 | 0.6 | Điền `workflow-coder-map.md` (mỗi API skeleton) | Lưu đồ, I/O, 🔒 | Coder phá API |

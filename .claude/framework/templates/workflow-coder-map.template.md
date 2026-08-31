@@ -1,6 +1,6 @@
 ﻿# {SCREEN_ID} — Coder Code Map (lưu đồ · input/output · ý nghĩa code)
 
-> **Coder bắt buộc đọc trước khi sửa.** Barem: [rules/bareme.md](../../../framework/bareme.md)  
+> **Coder bắt buộc đọc trước khi sửa.** Barem: [rules/bareme.md](../../../../framework/bareme.md)  
 > Bổ sung [workflow.md](./workflow.md) — quét nhanh → surgical fix, không phá cả màn.
 
 ---

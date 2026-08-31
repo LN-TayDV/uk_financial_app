@@ -10,7 +10,7 @@
 | # | Quy tắc |
 |---|---------|
 | 1 | Task có Screen ID **≠ màn `ready`** → **Discovery** → **Phase 0: tạo agent mới** |
-| 2 | **Không code business** trước khi có `agents/projects/financial-app/screens/{screenId}/workflow.md` |
+| 2 | **Không code business** trước khi có `projects/financial-app/screens/{screenId}/workflow.md` |
 | 3 | Mọi task: **BA → ⛔ user OK → Coder → Review → Test** |
 | 4 | Coder: **hỏng ở đâu sửa ở đó** — **cấm refactor màn chưa bug** ([test-case-philosophy.md](./testing/test-case-philosophy.md)) |
 | 6 | Sửa/thêm rule agent → **đồng bộ S1–S12** — không sót file |

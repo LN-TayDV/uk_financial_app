@@ -1,7 +1,7 @@
 # {SCREEN_ID} — Code discovery report
 
 > Generated: {DATE} · Manifest: `projects/{projectId}/manifest.yaml`  
-> Method: [codebase-scan-method.md](../../../framework/discovery/codebase-scan-method.md)
+> Method: [codebase-scan-method.md](../../../../framework/discovery/codebase-scan-method.md)
 
 ---
 

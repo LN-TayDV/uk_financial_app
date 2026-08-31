@@ -6,7 +6,7 @@ description: >-
 
 # {SCREEN_ID} — Unit Test (Phase 4)
 
-**Barem:** [rules/bareme.md](../../../../framework/bareme.md)  
+**Barem:** [rules/bareme.md](../../../../../../framework/bareme.md)  
 **Skill chung:** [skills/screen-unit-test/SKILL.md](../../../../../../skills/screen-unit-test/SKILL.md)
 
 ```bash

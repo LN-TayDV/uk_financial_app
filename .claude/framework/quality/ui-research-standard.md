@@ -4,7 +4,7 @@
 > UI re-engineering, (2) rule 45–59 TGrid absolute rule, (3) rule Z-01–Z-25 UI zoning &
 > spatial grammar. File này là **bản dịch sang thực tế repo** — không lặp lại nguyên văn,
 > chỉ giữ phần còn áp dụng được sau khi đối chiếu luật cứng đã có
-> ([`CLAUDE.md`](../../../../CLAUDE.md) § Luật cứng, [`code-style-rules.md`](./code-style-rules.md),
+> ([`CLAUDE.md`](../../CLAUDE.md) § Luật cứng, [`code-style-rules.md`](./code-style-rules.md),
 > [`test-case-philosophy.md`](../testing/test-case-philosophy.md) §4).
 > Quyết định phạm vi/format do user chốt qua nhiều vòng hỏi — xem §0 và §3.0.
 
@@ -30,13 +30,13 @@ trong `vue-ui/**`, layout trong `screen-runtime/**`, hoặc thay đổi navigati
 
 | Priority | Rule gốc | Trong repo này là |
 |---|---|---|
-| P0 | Project Constitution | [`CLAUDE.md`](../../../../CLAUDE.md), [`AGENTS.md`](../../../../AGENTS.md), [`framework/README.md`](../README.md) gate G1–G5 |
+| P0 | Project Constitution | [`CLAUDE.md`](../../CLAUDE.md), [`AGENTS.md`](../../AGENTS.md), [`framework/README.md`](../README.md) gate G1–G5 |
 | P1 | Existing skills/rules | `.claude/skills/screen-*`, `.claude/framework/**` |
-| **P2** | **UI Design Constitution (FN Vue)** | [`09-uk-fn-vue-design-constitution.md`](../../../fn-sceen/vue-ui-components/09-uk-fn-vue-design-constitution.md) + [`fn-uk-constitution.mdc`](../../../rules/fn-uk-constitution.mdc); evidence JSF: [`UniversalK-UI-Design-Constitution.md`](../../../UniversalK-UI-Design-Constitution.md) — **không** copy xhtml |
-| P2b | Design system patterns | [`07-financial-dashboard-visual-patterns.md`](../../../fn-sceen/vue-ui-components/07-financial-dashboard-visual-patterns.md), [`08-financial-screen-framework.md`](../../../fn-sceen/vue-ui-components/08-financial-screen-framework.md), [`00-uks-fe-layout-interaction-contract.md`](../../../fn-sceen/vue-ui-components/00-uks-fe-layout-interaction-contract.md) |
-| P3 | TGrid | `NtsGrid`/`NtsTGrid` — [`03-grid-tree-list.md`](../../../fn-sceen/vue-ui-components/03-grid-tree-list.md); nguồn code thật `vue-ui/src/vue/components/registry.ts` |
-| P4 | Component catalog | [`vue-ui-components/README.md`](../../../fn-sceen/vue-ui-components/README.md) (00–14 + 09 Constitution) |
-| P5 | Existing screen patterns | Màn `fn-*`/`apar*`/`cfo*` khác cùng layout — `agents/projects/financial-app/screens/{screenId}/workflow-fe-map.md` |
+| **P2** | **UI Design Constitution (FN Vue)** | `.claude/LAW.md` (SSOT) + [`09-uk-fn-vue-design-constitution.md`](../../fn-sceen/vue-ui-components/09-uk-fn-vue-design-constitution.md) (Articles I–XII, reference) + [`fn-uk-constitution.md`](../../fn-uk-constitution.md); evidence JSF: [`UniversalK-UI-Design-Constitution.md`](../../UniversalK-UI-Design-Constitution.md) — **không** copy xhtml |
+| P2b | Design system patterns | [`07-financial-dashboard-visual-patterns.md`](../../fn-sceen/vue-ui-components/07-financial-dashboard-visual-patterns.md), [`08-financial-screen-framework.md`](../../fn-sceen/vue-ui-components/08-financial-screen-framework.md), [`00-uks-fe-layout-interaction-contract.md`](../../fn-sceen/vue-ui-components/00-uks-fe-layout-interaction-contract.md) |
+| P3 | TGrid | `NtsGrid`/`NtsTGrid` — [`03-grid-tree-list.md`](../../fn-sceen/vue-ui-components/03-grid-tree-list.md); nguồn code thật `vue-ui/src/vue/components/registry.ts` |
+| P4 | Component catalog | [`vue-ui-components/README.md`](../../fn-sceen/vue-ui-components/README.md) (00–14 + 09 Constitution) |
+| P5 | Existing screen patterns | Màn `fn-*`/`apar*`/`cfo*` khác cùng layout — `.claude/projects/financial-app/screens/{screenId}/workflow-fe-map.md` |
 | P6 | GitHub / open-source | Chỉ khi P1–P5 xác nhận **gap** — xem §3 |
 | P7 | Sở thích cá nhân | Thấp nhất — **không được** override P0–P6 |
 
@@ -48,19 +48,19 @@ DDD layer, MVVM pattern) — chỉ dùng để validate/so sánh/tìm capability
 ## 2. BA §10 — UI Research & Decision Traceability (bắt buộc khi trigger §0 đúng)
 
 Thêm vào output BA (sau §9 Rủi ro & matching, trước dòng "⛔ Xác nhận") của
-[`screen-ba/SKILL.md`](../../../skills/screen-ba/SKILL.md). Không tạo file `.md` riêng.
+[`screen-ba/SKILL.md`](../../skills/screen-ba/SKILL.md). Không tạo file `.md` riêng.
 
 ### 10.1 Research checklist — mỗi mục ghi 1 dòng, "N/A — lý do" nếu không áp dụng
 
 | # | Nguồn | Đọc gì | Bắt buộc khi |
 |---|---|---|---|
 | R1 | Repository (BA §1–§5 đã đọc) | `workflow.md`, `risk-matrix.md`, file đang sửa | Luôn |
-| R2 | Skill/rule hiện có | `.claude/skills/vue-ui-components`, `fn-uk-constitution.mdc`, `CLAUDE.md` § component/layout | Luôn |
-| R2b | UI Constitution P1 | [`09-uk-fn-vue-design-constitution.md`](../../../fn-sceen/vue-ui-components/09-uk-fn-vue-design-constitution.md) — Articles I–III tối thiểu | Task chạm `uk.fn/**/view/**` |
+| R2 | Skill/rule hiện có | `.claude/LAW.md`, `.claude/skills/vue-ui-components`, `.claude/fn-uk-constitution.md`, `CLAUDE.md` § component/layout | Luôn |
+| R2b | UI Constitution P1 | [`09-uk-fn-vue-design-constitution.md`](../../fn-sceen/vue-ui-components/09-uk-fn-vue-design-constitution.md) — Articles I–III tối thiểu | Task chạm `uk.fn/**/view/**` |
 | R3 | Design system | 00/07/08 vue-ui-components (shell, tone, spacing, KPI card) | Task chạm dashboard/KPI/chart hoặc shell |
 | R4 | TGrid | 03-grid-tree-list.md — API cột/gutter/span/responsive của `NtsGrid`/`NtsTGrid` | Task chạm bảng/grid layout |
 | R5 | Component | Catalog 01–05/08 — có component/layout khớp chưa | Task thêm/đổi UI element |
-| R6 | Navigation/IA | `ProgramsManager` + [`06-program-manager-registration.md`](../../../fn-sceen/vue-ui-components/06-program-manager-registration.md) | Task chạm menu/route/header |
+| R6 | Navigation/IA | `ProgramsManager` + [`06-program-manager-registration.md`](../../fn-sceen/vue-ui-components/06-program-manager-registration.md) | Task chạm menu/route/header |
 | R7 | GitHub/open-source | Xem §3 | Chỉ khi R2–R6 xác nhận gap |
 | R8 | Screenshot/geometry | Ảnh/mockup user cung cấp — x/y/width/height/gap nếu có | Chỉ khi user gửi ảnh tham chiếu |
 
@@ -227,7 +227,7 @@ Thiếu 1 mục → **implementation blocked**, quay lại research, không code
 
 ## 9. TGrid — chuẩn hóa chi tiết (bổ sung 2026-08-03)
 
-> TGrid = `NtsGrid`/`NtsTGrid` thật trong repo — [03-grid-tree-list.md](../../../fn-sceen/vue-ui-components/03-grid-tree-list.md), nguồn code `vue-ui/src/vue/components/registry.ts`. Không phải khái niệm trừu tượng.
+> TGrid = `NtsGrid`/`NtsTGrid` thật trong repo — [03-grid-tree-list.md](../../fn-sceen/vue-ui-components/03-grid-tree-list.md), nguồn code `vue-ui/src/vue/components/registry.ts`. Không phải khái niệm trừu tượng.
 
 ### 9.1 TGrid Capability Matrix (điền khi audit — §1 P3)
 

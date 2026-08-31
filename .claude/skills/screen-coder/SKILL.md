@@ -8,7 +8,7 @@ description: >-
 
 # screen-coder — Phase 2
 
-> Quy trình: [task-intake.md](../../agents/framework/process/task-intake.md)
+> Quy trình: [task-intake.md](../../framework/process/task-intake.md)
 
 ## Điều kiện trước khi chạm file
 
@@ -26,8 +26,8 @@ description: >-
 | 5 | **`{screenId}/workflow-fe-map.md`** | FE: Vuex, header, blob |
 | 6 | **`{screenId}/workflow-coder-map.md`** § API | BE: 🔒/⚠️/✅ |
 | 7 | BA output — Risk ID + Files scope | Traceability |
-| — | [api-conventions.md](../../agents/framework/stack/uk-monorepo/uk-monorepo-api-conventions.md) | Prefix, message, sync/async |
-| — | [bug-prediction-matrix-rule.md](../../agents/framework/testing/bug-prediction-matrix-rule.md) | **Trước commit** — cấm phá màn/API/DB |
+| — | [api-conventions.md](../../framework/stack/uk-monorepo/uk-monorepo-api-conventions.md) | Prefix, message, sync/async |
+| — | [bug-prediction-matrix-rule.md](../../framework/testing/bug-prediction-matrix-rule.md) | **Trước commit** — cấm phá màn/API/DB |
 
 > Màn chưa có `workflow-coder-map.md` → đọc workflow Phần 2 + business-analysis; **không đoán logic**.
 
@@ -58,7 +58,7 @@ Mỗi API trong `workflow-coder-map.md` có:
 ## Nguyên tắc vàng
 
 > **Hỏng ở đâu, sửa ở đó. Fix bug không được làm fail hết màn hình.**
-> **Màn chưa phát sinh bug → cấm refactor cả màn** — rủi ro phá baseline. Xem [test-case-philosophy.md](../../agents/framework/testing/test-case-philosophy.md) §4.
+> **Màn chưa phát sinh bug → cấm refactor cả màn** — rủi ro phá baseline. Xem [test-case-philosophy.md](../../framework/testing/test-case-philosophy.md) §4.
 
 | Được | Cấm |
 |------|-----|

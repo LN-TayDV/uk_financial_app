@@ -388,7 +388,7 @@
   2. Lọc → grid cập nhật; Area vẫn hoạt động.
   3. Click-outside → drawer đóng.
 
-**Evidence:** uks.fe `qmf003/index.vue:59-103`, `R-drawer-01`, `R-body-08`; ADR [ADR-BLOCKED-NODES.md](../../agents/projects/financial-app/ADR-BLOCKED-NODES.md) ADR-FE-01.
+**Evidence:** uks.fe `qmf003/index.vue:59-103`, `R-drawer-01`, `R-body-08`; ADR [ADR-BLOCKED-NODES.md](../../projects/financial-app/ADR-BLOCKED-NODES.md) ADR-FE-01.
 
 ---
 

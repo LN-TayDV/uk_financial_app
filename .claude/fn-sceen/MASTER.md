@@ -1,11 +1,11 @@
 # MASTER  ETài liệu tổng hợp dự án financial-app (Phân tích & Ra quyết định Tài chính VN)
 
 > **Cập nhật 06/08/2026  ERouter Round 2:** một SoT + năm lane (A–E).
-> Entry: [`.claude/CONSOLIDATION.md`](../CONSOLIDATION.md) · Router: [`../rules/fn-router.mdcc`](../rules/fn-router.mdcc) · Ops: [`../skills/RULES.md`](../skills/RULES.md).
+> Entry: [`.claude/CONSOLIDATION.md`](../CONSOLIDATION.md) · Router: [`../fn-router.md`](../fn-router.md) · Ops: [`../skills/RULES.md`](../skills/RULES.md).
 > Vertical slice: [`VERTICAL-SLICE.md`](./VERTICAL-SLICE.md) · Taxonomy: [`TAXONOMY-MAP.md`](./TAXONOMY-MAP.md).
 > UI runtime = Vue `home/data/gov/cfo/…`  E**không** dùng `spa.html` / `fov|frp|…` làm SoT mới.
 > Vue edit = Lane C: **U0** [`CHECKLIST-vue-edit.md`](./vue-ui-components/CHECKLIST-vue-edit.md) + **U1** `09-uk-fn-vue…`.
-> Screen Agent status SoT: [`../agents/projects/financial-app/registry.md`](../agents/projects/financial-app/registry.md) (không dùng đoạn registry cũ trong §3 dưới đây làm SoT).
+> Screen Agent status SoT: [`../projects/financial-app/registry.md`](../projects/financial-app/registry.md) (không dùng đoạn registry cũ trong §3 dưới đây làm SoT).
 > Seal UI SoI: [`vue-ui-components/_tools/MASTER-SEAL-REPORT.md`](./vue-ui-components/_tools/MASTER-SEAL-REPORT.md) (**AP0**=0)  E**SEAL spa ≠ SEAL sản phẩm**.
 >
 > **Đây là tài liệu tổng hợp duy nhất**, gộp từ Screen Agent framework + docs pháp lý + bềEBA
@@ -97,14 +97,14 @@ Tài liệu này là **entry point duy nhất**  Ekhông cần mềElại 3 l�
 | GL/Journal, TSCāE Kho/COGS, Consolidation | Điểm 0/5 thấu kính "Full ERP FI-CO"  EOut có chủ đích |
 | Budget/Plan vs Actual | **Chưa chốt dứt khoát**  E"P1 hoặc Out vĩnh viềE", cần quyết định khi ký Scope chính thức |
 
-**⚠�E�EGap chưa đóng:** 3 file (`product/12-api-and-events.md`, `product/13-nfr-audit-security.md`, `product/15-r2r-bctc-and-phase2-modules.md`) vẫn còn nhắc tới `ExpenseRequest`/`JournalEntry`/`BankRecSession`/`BudgetCell`/`CoA` như thềEcòn trong scope  E**chưa được rà soát đồng bềE* theo đúng rule `00-quy-tac-danh-gia-lai-ba.md` của chính bềEtài liệu này. Xem [§12](#12).
+**⚠�E�EGap chưa đóng:** 3 file (`product/12-api-and-events.md`, `product/13-nfr-audit-security.md`, `product/15-r2r-bctc-and-phase2-modules.md`) vẫn còn nhắc tới `ExpenseRequest`/`JournalEntry`/`BankRecSession`/`BudgetCell`/`CoA` như thềEcòn trong scope  E**chưa được rà soát đồng bềE* theo đúng rule `00-quy-tac-danh-gia-lai-ba.md` của chính bềEtài liệu này. Xem [§12](#12).
 
 ---
 
 <a id="3"></a>
 ## 3. Quy trình phát triển màn hình (Screen Agent)  Etóm tắt
 
-> Bản gốc đầy đủ nằm tại [`.claude/framework/`](../agents/framework/) (trước đây `.claude/`,
+> Bản gốc đầy đủ nằm tại [`.claude/framework/`](../framework/) (trước đây `.claude/`,
 > đã merge + xoá `.claude/` 15/07/2026)  Ecác skill `.claude/skills/*.md` nay tự chứa (self-contained),
 > không còn phụ thuộc `.claude/`. Đây chềElà bản tóm tắt tra cứu nhanh.
 
@@ -131,7 +131,7 @@ Tài liệu này là **entry point duy nhất**  Ekhông cần mềElại 3 l�
 - Task `new-logic` ↁEagent không tự code, chềEuser.
 - Sửa rule/process trong `.claude/framework/` ↁEphải đồng bềE**S1–S13** (xem `agent-sync-and-delivery.md`), cấm sửa 1 file rồi báo xong.
 
-**Registry Screen Agent (SoT status):** [`../agents/projects/financial-app/registry.md`](../agents/projects/financial-app/registry.md)  Egồm `com-demo-001`, `fn-func`, `fn-insight-slice`, `fn-home-001` (TERMINATION), và các màn wire stub CFO/DATA/GOV/CF/APAR. **Không** bootstrap Screen Agent trên taxonomy `fov/frp/…` (đã gỡ).  
+**Registry Screen Agent (SoT status):** [`../projects/financial-app/registry.md`](../projects/financial-app/registry.md)  Egồm `com-demo-001`, `fn-func`, `fn-insight-slice`, `fn-home-001` (TERMINATION), và các màn wire stub CFO/DATA/GOV/CF/APAR. **Không** bootstrap Screen Agent trên taxonomy `fov/frp/…` (đã gỡ).  
 **HTML walkthrough** trong `financial-screens/**/index.html` = lịch sử / intent xem  E**không** SoT UI runtime (SoT = Vue `uk.fn/**/view/**`).  
 **G2 “Walkthrough HTML = Ready E* (mục Gates dưới) = lịch sử BA, không mềElại spa/FIN*.
 
@@ -148,7 +148,7 @@ Tài liệu này là **entry point duy nhất**  Ekhông cần mềElại 3 l�
 <a id="4"></a>
 ## 4. Kiến trúc kỹ thuật
 
-**⚠�E�ELink gãy đã phát hiện:** `CLAUDE.md` (root) tham chiếu `docs/ARCHITECTURE.md` nhưng **thư mục `docs/` không tồn tại** trong repo. File thật (606 dòng, đúng sềEdòng CLAUDE.md mô tả) nằm tại:
+**⚠�E�ELink gãy đã phát hiện:** `CLAUDE.md` (root) tham chiếu `docs/ARCHITECTURE.md` nhưng **thư mục `docs/` không tồn tại** trong repo. File thật (606 dòng, đúng sềEdòng CLAUDE.md mô tả) nằm tại:
 
 **`.claude/fn-sceen/ARCHITECTURE.md`**
 

@@ -25,7 +25,7 @@ Read `.claude/LAW.md` first. Do not load FINAL-UI-CONSTITUTION / archive 15 mdc 
 ## Read first (mandatory)
 
 1. `.claude/LAW.md`  Eliving UI SoT  
-2. `.claude/rules/fn-router.mdcc`  Estay Lane C  
+2. `.claude/fn-router.md` — stay Lane C  
 3. ChềEmềEU0/U1 / gold archive nếu LAW im lặng **và** user/skill chềEđịnh một file.
 
 If target is SET-only ↁEalso follow `Skill(fn-set)`.  
