@@ -108,7 +108,7 @@ export function createViteAliasesForProdBuild(viewScreenAliases: Alias[] = []): 
  * UK_VITE_SOURCE_PLATFORM=1: map source để HMR platform (cold load chậm — chấp nhận).
  */
 export function createViteAliasesForDev(viewScreenAliases: Alias[] = []): Alias[] {
-    const { screenPackageRoot, uiEntry, commonBundleCss, commonBundleJs } = COMMON_PATHS;
+    const { screenPackageRoot, uiEntry, commonBundleCss } = COMMON_PATHS;
     const useSource = process.env.UK_VITE_SOURCE_PLATFORM === '1';
     if (useSource) {
         return [
@@ -118,10 +118,15 @@ export function createViteAliasesForDev(viewScreenAliases: Alias[] = []): Alias[
             ...viteCoreAliases(viewScreenAliases),
         ];
     }
+    // RAW qua serve-prebuilt-common-plugin — alias phải trỏ ĐÚNG public URL (không phải path
+    // tuyệt đối trên đĩa), nếu không Vite sẽ tự rewrite sang /@fs/<path> cho các module nó tự
+    // transform (.vue/.ts), khác URL mà <script src="/common/...">/import map trình duyệt dùng
+    // → 2 URL khác nhau = 2 instance ES module riêng biệt = 2 bản screenBeanRegistry tách rời
+    // (bean đăng ký ở bản này, lookup ở bản kia → "Bean screenId ... is not registered").
     return [
-        { find: 'nts.uk.vue.web/style.css', replacement: commonBundleCss },
-        { find: 'nts.uk.vue.web', replacement: commonBundleJs },
-        { find: '@common/screen', replacement: commonBundleJs },
+        { find: 'nts.uk.vue.web/style.css', replacement: '/common/screen-runtime/dist-runtime/common.bundle.css' },
+        { find: 'nts.uk.vue.web', replacement: '/common/screen-runtime/dist-runtime/common.bundle.js' },
+        { find: '@common/screen', replacement: '/common/screen-runtime/dist-runtime/common.bundle.js' },
         ...viteCoreAliases(viewScreenAliases),
     ];
 }
