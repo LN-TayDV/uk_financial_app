@@ -271,12 +271,6 @@
       "pPath": "/view/apar/101/a"
     },
     {
-      "programId": "SIIF001A",
-      "webAppId": "fn",
-      "path": "siif/001/a",
-      "pPath": "/view/siif/001/a"
-    },
-    {
       "programId": "DEMO001A",
       "webAppId": "fn",
       "path": "demo/001/a",

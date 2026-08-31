@@ -17,7 +17,6 @@ EXPECTED = {
     "CF002_A": "PASS",
     "DATA001_A": "PASS",
     "APAR001_A": "PASS",
-    "SIIF001_A": "WARN",
 }
 
 

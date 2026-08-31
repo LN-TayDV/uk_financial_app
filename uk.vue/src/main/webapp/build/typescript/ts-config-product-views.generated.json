@@ -415,107 +415,11 @@
       "@view/demo/001/o": [
         "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/demo/001/o"
       ],
-      "@view/ffr/001/a/*": [
-        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/ffr/001/a/*"
-      ],
-      "@view/ffr/001/a": [
-        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/ffr/001/a"
-      ],
-      "@view/ffr/001/b/*": [
-        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/ffr/001/b/*"
-      ],
-      "@view/ffr/001/b": [
-        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/ffr/001/b"
-      ],
-      "@view/ffr/003/a/*": [
-        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/ffr/003/a/*"
-      ],
-      "@view/ffr/003/a": [
-        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/ffr/003/a"
-      ],
       "@view/form/101/a/*": [
         "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/form/101/a/*"
       ],
       "@view/form/101/a": [
         "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/form/101/a"
-      ],
-      "@view/fov/001/a/*": [
-        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/fov/001/a/*"
-      ],
-      "@view/fov/001/a": [
-        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/fov/001/a"
-      ],
-      "@view/fov/001/b/*": [
-        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/fov/001/b/*"
-      ],
-      "@view/fov/001/b": [
-        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/fov/001/b"
-      ],
-      "@view/frp/002/a/*": [
-        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/frp/002/a/*"
-      ],
-      "@view/frp/002/a": [
-        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/frp/002/a"
-      ],
-      "@view/frp/002/b/*": [
-        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/frp/002/b/*"
-      ],
-      "@view/frp/002/b": [
-        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/frp/002/b"
-      ],
-      "@view/frp/003/a/*": [
-        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/frp/003/a/*"
-      ],
-      "@view/frp/003/a": [
-        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/frp/003/a"
-      ],
-      "@view/frp/003/b/*": [
-        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/frp/003/b/*"
-      ],
-      "@view/frp/003/b": [
-        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/frp/003/b"
-      ],
-      "@view/frs/001/b/*": [
-        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/frs/001/b/*"
-      ],
-      "@view/frs/001/b": [
-        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/frs/001/b"
-      ],
-      "@view/frs/001/c/*": [
-        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/frs/001/c/*"
-      ],
-      "@view/frs/001/c": [
-        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/frs/001/c"
-      ],
-      "@view/frs/004/b/*": [
-        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/frs/004/b/*"
-      ],
-      "@view/frs/004/b": [
-        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/frs/004/b"
-      ],
-      "@view/fse/002/b/*": [
-        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/fse/002/b/*"
-      ],
-      "@view/fse/002/b": [
-        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/fse/002/b"
-      ],
-      "@view/fst/001/b/*": [
-        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/fst/001/b/*"
-      ],
-      "@view/fst/001/b": [
-        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/fst/001/b"
-      ],
-      "@view/fst/002/b/*": [
-        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/fst/002/b/*"
-      ],
-      "@view/fst/002/b": [
-        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/fst/002/b"
-      ],
-      "@view/fst/002/c/*": [
-        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/fst/002/c/*"
-      ],
-      "@view/fst/002/c": [
-        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/fst/002/c"
       ],
       "@view/func/001/a/*": [
         "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/func/001/a/*"
@@ -529,23 +433,11 @@
       "@view/gov/001/a": [
         "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/gov/001/a"
       ],
-      "@view/hbm/001/a/*": [
-        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/hbm/001/a/*"
-      ],
-      "@view/hbm/001/a": [
-        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/hbm/001/a"
-      ],
       "@view/home/001/a/*": [
         "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/home/001/a/*"
       ],
       "@view/home/001/a": [
         "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/home/001/a"
-      ],
-      "@view/siif/001/a/*": [
-        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/siif/001/a/*"
-      ],
-      "@view/siif/001/a": [
-        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/siif/001/a"
       ],
       "@view/sys/101/a/*": [
         "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/sys/101/a/*"

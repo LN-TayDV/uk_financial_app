@@ -53,13 +53,12 @@ _PROGRAMS: dict[str, tuple[str, str]] = {
     "APAR002A": ("Phải trả (AP)", "/view/apar/002/a"),
     "APAR003A": ("Tồn kho & CCC", "/view/apar/003/a"),
     "APAR101A": ("Hạn mức tín dụng khách hàng", "/view/apar/101/a"),
-    "SIIF001A": ("Hub Rủi ro Đầu tư Quốc gia", "/view/siif/001/a"),
     # Dev SoT — UI label tiếng Việt; không hiện mã DEMO001 trên UI
     "DEMO001A": ("Thư viện thành phần (Demo)", "/view/demo/001/a"),
 }
 
 # (group_value, group_title, [(sg_value, sg_title, [programIds...]), ...])
-# Order = NAV-001 / N2: HOME → CF → APAR → CFO → DATA → GOV → SYS → FORM → FUNC → SIIF → DEV
+# Order = NAV-001 / N2: HOME → CF → APAR → CFO → DATA → GOV → SYS → FORM → FUNC → DEV
 _GROUPS: list[tuple[int, str, list[tuple[int, str, list[str]]]]] = [
     (15, "Trang chủ", [(26, "Trung tâm điều hành", ["HOME001A"])]),
     (
@@ -137,11 +136,6 @@ _GROUPS: list[tuple[int, str, list[tuple[int, str, list[str]]]]] = [
     ),
     (8, "Công thức", [(18, "Công thức", ["FORM101A"])]),
     (13, "Máy tính công thức", [(29, "Máy tính công thức", ["FUNC001A"])]),
-    (
-        17,
-        "Rủi ro Đầu tư Quốc gia (thăm dò)",
-        [(28, "Rủi ro Đầu tư Quốc gia", ["SIIF001A"])],
-    ),
     (18, "Dev", [(30, "Thư viện thành phần", ["DEMO001A"])]),
 ]
 

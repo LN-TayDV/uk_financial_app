@@ -302,90 +302,10 @@ export const SCREEN_DEV_LOADERS: Readonly<Record<string, ScreenDevLoaderEntry>> 
         loadBean: () => import('@view/demo/001/o/demo001.o.vm.ts'),
         loadView: () => import('@view/demo/001/o/index.vue'),
     },
-    'ffr/001/a': {
-        screenId: 'FFR001_A',
-        loadBean: () => import('@view/ffr/001/a/ffr001.a.vm.ts'),
-        loadView: () => import('@view/ffr/001/a/index.vue'),
-    },
-    'ffr/001/b': {
-        screenId: 'FFR001_B',
-        loadBean: () => import('@view/ffr/001/b/ffr001.b.vm.ts'),
-        loadView: () => import('@view/ffr/001/b/index.vue'),
-    },
-    'ffr/003/a': {
-        screenId: 'FFR003_A',
-        loadBean: () => import('@view/ffr/003/a/ffr003.a.vm.ts'),
-        loadView: () => import('@view/ffr/003/a/index.vue'),
-    },
     'form/101/a': {
         screenId: 'FORM101_A',
         loadBean: () => import('@view/form/101/a/form101.a.vm.ts'),
         loadView: () => import('@view/form/101/a/index.vue'),
-    },
-    'fov/001/a': {
-        screenId: 'FOV001_A',
-        loadBean: () => import('@view/fov/001/a/fov001.a.vm.ts'),
-        loadView: () => import('@view/fov/001/a/index.vue'),
-    },
-    'fov/001/b': {
-        screenId: 'FOV001_B',
-        loadBean: () => import('@view/fov/001/b/fov001.b.vm.ts'),
-        loadView: () => import('@view/fov/001/b/index.vue'),
-    },
-    'frp/002/a': {
-        screenId: 'FRP002_A',
-        loadBean: () => import('@view/frp/002/a/frp002.a.vm.ts'),
-        loadView: () => import('@view/frp/002/a/index.vue'),
-    },
-    'frp/002/b': {
-        screenId: 'FRP002_B',
-        loadBean: () => import('@view/frp/002/b/frp002.b.vm.ts'),
-        loadView: () => import('@view/frp/002/b/index.vue'),
-    },
-    'frp/003/a': {
-        screenId: 'FRP003_A',
-        loadBean: () => import('@view/frp/003/a/frp003.a.vm.ts'),
-        loadView: () => import('@view/frp/003/a/index.vue'),
-    },
-    'frp/003/b': {
-        screenId: 'FRP003_B',
-        loadBean: () => import('@view/frp/003/b/frp003.b.vm.ts'),
-        loadView: () => import('@view/frp/003/b/index.vue'),
-    },
-    'frs/001/b': {
-        screenId: 'FRS001_B',
-        loadBean: () => import('@view/frs/001/b/frs001.b.vm.ts'),
-        loadView: () => import('@view/frs/001/b/index.vue'),
-    },
-    'frs/001/c': {
-        screenId: 'FRS001_C',
-        loadBean: () => import('@view/frs/001/c/frs001.c.vm.ts'),
-        loadView: () => import('@view/frs/001/c/index.vue'),
-    },
-    'frs/004/b': {
-        screenId: 'FRS004_B',
-        loadBean: () => import('@view/frs/004/b/frs004.b.vm.ts'),
-        loadView: () => import('@view/frs/004/b/index.vue'),
-    },
-    'fse/002/b': {
-        screenId: 'FSE002_B',
-        loadBean: () => import('@view/fse/002/b/fse002.b.vm.ts'),
-        loadView: () => import('@view/fse/002/b/index.vue'),
-    },
-    'fst/001/b': {
-        screenId: 'FST001_B',
-        loadBean: () => import('@view/fst/001/b/fst001.b.vm.ts'),
-        loadView: () => import('@view/fst/001/b/index.vue'),
-    },
-    'fst/002/b': {
-        screenId: 'FST002_B',
-        loadBean: () => import('@view/fst/002/b/fst002.b.vm.ts'),
-        loadView: () => import('@view/fst/002/b/index.vue'),
-    },
-    'fst/002/c': {
-        screenId: 'FST002_C',
-        loadBean: () => import('@view/fst/002/c/fst002.c.vm.ts'),
-        loadView: () => import('@view/fst/002/c/index.vue'),
     },
     'func/001/a': {
         screenId: 'FUNC001_A',
@@ -397,20 +317,10 @@ export const SCREEN_DEV_LOADERS: Readonly<Record<string, ScreenDevLoaderEntry>> 
         loadBean: () => import('@view/gov/001/a/gov001.a.vm.ts'),
         loadView: () => import('@view/gov/001/a/index.vue'),
     },
-    'hbm/001/a': {
-        screenId: 'HBM001_A',
-        loadBean: () => import('@view/hbm/001/a/hbm001.a.vm.ts'),
-        loadView: () => import('@view/hbm/001/a/index.vue'),
-    },
     'home/001/a': {
         screenId: 'HOME001_A',
         loadBean: () => import('@view/home/001/a/home001.a.vm.ts'),
         loadView: () => import('@view/home/001/a/index.vue'),
-    },
-    'siif/001/a': {
-        screenId: 'SIIF001_A',
-        loadBean: () => import('@view/siif/001/a/siif001.a.vm.ts'),
-        loadView: () => import('@view/siif/001/a/index.vue'),
     },
     'sys/101/a': {
         screenId: 'SYS101_A',

@@ -6,14 +6,11 @@ import {computed, ref} from 'vue';
 import {getConstraintFromContext} from 'nts.uk.vue.web';
 import CatalogPageLayout from '@view/demo/001/a/pages/_shared/CatalogPageLayout.vue';
 import CatalogDemoResult from '@view/demo/001/a/pages/_shared/CatalogDemoResult.vue';
-import {catalogScreenUrl} from '@view/demo/001/a/catalog/shared/catalog-routing';
 
 defineOptions({name: 'PrimitiveConstraintCatalogPage'});
 
 const demoRetirementAge = ref<number | null>(null);
 const demoDept = ref('');
-
-const ffr001Url = catalogScreenUrl('FFR001_A');
 
 const flowSteps = [
     {n: '1', title: 'Java PrimitiveValue', desc: '@IntegerRange, @Msg — class FQCN trên domain'},
@@ -83,7 +80,6 @@ const demoRetirementRule = computed(() => {
 const resultRows = computed(() => [
     {label: 'RetirementAge rule', value: demoRetirementRule.value},
     {label: 'constraint DepartmentCode', value: 'DepartmentCode'},
-    {label: 'FFR001 demo', value: ffr001Url},
 ]);
 </script>
 
@@ -140,26 +136,6 @@ const resultRows = computed(() => [
                             constraint="DepartmentCode"
                             name="Mã bộ phận"
                         />
-                    </div>
-                </article>
-
-                <article class="catalog-ts-api-card">
-                    <header class="catalog-ts-api-card__head">
-                        <h3 class="catalog-ts-api-card__title">Demo màn hình FFR 001</h3>
-                    </header>
-                    <div class="catalog-ts-api-card__body">
-                        <p>
-                            Màn hình đầy đủ: load BE, <code>constraint="…"</code> trên control
-                            (<code>RetirementAge</code>, <code>Year</code>, …).
-                        </p>
-                        <p class="catalog-demo-actions">
-                            <a
-                                :href="ffr001Url"
-                                class="demo-btn proceed"
-                                rel="noopener"
-                                target="_blank"
-                            >Mở FFR 001 — A</a>
-                        </p>
                     </div>
                 </article>
 

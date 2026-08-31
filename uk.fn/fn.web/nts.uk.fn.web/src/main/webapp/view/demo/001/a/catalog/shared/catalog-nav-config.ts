@@ -49,9 +49,7 @@ export const catalogNavGroups: CatalogNavGroup[] = [
             }),
             item('screen-bean', 'Screen Bean (@Bean)', 'screen-bean'),
             item('mvvm-dev-guide', 'MVVM Dev Guide', 'mvvm-dev-guide'),
-            item('primitive-constraint', 'BE Primitive Constraint', 'primitive-constraint', {
-                ...catalogLinkedScreen('FFR001_A'),
-            }),
+            item('primitive-constraint', 'BE Primitive Constraint', 'primitive-constraint'),
             item('style-stack', 'Style Stack', 'style-stack'),
             item('control-list', 'Control List', 'control-list', {
                 ukPath: 'sample/ovdtocode/controls.xhtml',

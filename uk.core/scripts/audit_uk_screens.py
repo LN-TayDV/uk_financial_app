@@ -48,11 +48,6 @@ KEY_SCREENS: dict[str, dict[str, str | None]] = {
     "CF002_A": {"programId": "CF002A", "warn_reason": None},
     "DATA001_A": {"programId": "DATA001A", "warn_reason": None},
     "APAR001_A": {"programId": "APAR001A", "warn_reason": None},
-    # G0 macro hub — prototype; navigation from HOME intentionally disabled
-    "SIIF001_A": {
-        "programId": "SIIF001A",
-        "warn_reason": "G0/SIIF prototype - HOME links stay disabled by design",
-    },
 }
 
 
