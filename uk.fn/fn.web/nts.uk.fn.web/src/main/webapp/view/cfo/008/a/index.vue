@@ -5,7 +5,6 @@ import {createTGridOptions, fmtMoney} from '@common/screen';
 import {formatMoneyCompact} from 'nts.uk.vue.web';
 
 const vm = getModel('CFO008_A');
-const dupontChartOpen = ref(false);
 const efnExplainOpen = ref(false);
 const roeExplainOpen = ref(false);
 
@@ -20,7 +19,7 @@ const efnSensGrid = reactive(
     createTGridOptions({
         primaryKey: 'tangTruong',
         gridId: 'cfo008-efn-sens',
-        width: '100%',
+        width: 300,
         height: deskH(6),
         stretch: 'content',
         fillParent: false,
@@ -29,13 +28,13 @@ const efnSensGrid = reactive(
         columns: [
             {
                 key: 'tangTruong',
-                headerText: 'Tăng trưởng DT',
+                headerText: 'Tăng trưởng DT (%)',
                 width: 140,
-                formatter: (v) => `${v}%`,
+                formatter: (v) => `${v}`,
             },
             {
                 key: 'efn',
-                headerText: 'EFN',
+                headerText: 'EFN (₫)',
                 width: 160,
                 formatter: (v) => fmtMoney(Math.round(Number(v))),
             },
@@ -67,7 +66,6 @@ watch(
                     <nts-button v-if="vm.activeTab === 'efn'" text="Giải thích" @click="() => (efnExplainOpen = true)"/>
                     <nts-button v-if="vm.activeTab === 'efn'" text="← Về Dupont / SGR gốc" @click="() => vm.goToRoe()"/>
                     <nts-button v-if="vm.activeTab === 'dupont'" text="Giải thích" @click="() => (roeExplainOpen = true)"/>
-                    <nts-button v-if="vm.activeTab === 'dupont'" text="Biểu đồ" @click="() => (dupontChartOpen = true)"/>
                 </div>
                 <div class="fn-actions__support"/>
             </div>
@@ -99,15 +97,7 @@ watch(
             </template>
         </app-shell-dialog>
 
-        <table-chart-modal
-            v-model="dupontChartOpen"
-            title="ROE thực tế (8 kỳ) + điểm dự kiến (nét đứt)"
-            :option="vm.dupontChartOption"
-            :width="880"
-            chart-height="360px"
-        />
-
-        <nts-tab-panel v-model="vm.activeTab" :data-source="vm.tabs" direction="horizontal">
+        <nts-tab-panel v-model="vm.activeTab" :data-source="vm.tabs" direction="vertical">
             <div v-if="vm.activeTab === 'efn'" class="cfo008-a-panel">
                 <app-metric-strip-layout :columns="3">
                     <template #metrics>
@@ -188,38 +178,44 @@ watch(
                 </app-metric-strip-layout>
 
                 <!-- ADR: Dupont period matrix (dynamic history cols) — keep HTML -->
-                <div class="cfo008-a-table-wrap">
-                    <table class="cfo008-a-table">
-                        <thead>
-                            <tr>
-                                <th>Chỉ tiêu</th>
-                                <th v-for="h in vm.history" :key="h.ky">{{ h.ky }}</th>
-                                <th class="cfo008-a-col-current">Dự kiến</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>Biên LN ròng (PM)</td>
-                                <td v-for="h in vm.history" :key="h.ky">{{ h.pm }}%</td>
-                                <td class="cfo008-a-col-current">{{ vm.pmDuKien }}%</td>
-                            </tr>
-                            <tr>
-                                <td>Vòng quay TS</td>
-                                <td v-for="h in vm.history" :key="h.ky">{{ h.vongQuayTS }}</td>
-                                <td class="cfo008-a-col-current">{{ vm.vongQuayTSDuKien }}</td>
-                            </tr>
-                            <tr>
-                                <td>Đòn bẩy TC</td>
-                                <td v-for="h in vm.history" :key="h.ky">{{ h.donBayTC }}</td>
-                                <td class="cfo008-a-col-current">{{ vm.donBayTCDuKien }}</td>
-                            </tr>
-                            <tr>
-                                <td>ROE</td>
-                                <td v-for="h in vm.history" :key="h.ky">{{ h.roe.toFixed(2) }}%</td>
-                                <td class="cfo008-a-col-current cfo008-a-highlight">{{ vm.roeDuKien.toFixed(2) }}%</td>
-                            </tr>
-                        </tbody>
-                    </table>
+                <div class="cfo008-a-pair">
+                    <div class="cfo008-a-table-wrap cfo008-a-pair__table">
+                        <table class="cfo008-a-table">
+                            <thead>
+                                <tr>
+                                    <th>Chỉ tiêu</th>
+                                    <th v-for="h in vm.history" :key="h.ky">{{ h.ky }}</th>
+                                    <th class="cfo008-a-col-current">Dự kiến</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Biên LN ròng (PM)</td>
+                                    <td v-for="h in vm.history" :key="h.ky">{{ h.pm }}%</td>
+                                    <td class="cfo008-a-col-current">{{ vm.pmDuKien }}%</td>
+                                </tr>
+                                <tr>
+                                    <td>Vòng quay TS</td>
+                                    <td v-for="h in vm.history" :key="h.ky">{{ h.vongQuayTS }}</td>
+                                    <td class="cfo008-a-col-current">{{ vm.vongQuayTSDuKien }}</td>
+                                </tr>
+                                <tr>
+                                    <td>Đòn bẩy TC</td>
+                                    <td v-for="h in vm.history" :key="h.ky">{{ h.donBayTC }}</td>
+                                    <td class="cfo008-a-col-current">{{ vm.donBayTCDuKien }}</td>
+                                </tr>
+                                <tr>
+                                    <td>ROE</td>
+                                    <td v-for="h in vm.history" :key="h.ky">{{ h.roe.toFixed(2) }}%</td>
+                                    <td class="cfo008-a-col-current cfo008-a-highlight">{{ vm.roeDuKien.toFixed(2) }}%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="cfo008-a-chart-box">
+                        <p class="cfo008-a-chart-caption">ROE thực tế (8 kỳ) + điểm dự kiến (nét đứt)</p>
+                        <nts-chart :option="vm.dupontChartOption" height="360px" width="100%"/>
+                    </div>
                 </div>
 
                 <ui-notification
