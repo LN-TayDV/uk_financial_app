@@ -1,6 +1,6 @@
 .cf001-a-page {
     width: 100%;
-    max-width: none;
+    max-width: 1400px;
     box-sizing: border-box;
 }
 
@@ -9,8 +9,11 @@
     flex-direction: row;
     flex-wrap: wrap;
     align-items: flex-end;
-    gap: 12px;
-    width: 100%;
+    gap: var(--uk-app-gap, 16px);
+    width: fit-content;
+    border: 1px solid var(--uk-app-border, #d1d5db);
+    border-radius: 8px;
+    padding: var(--uk-app-gap, 16px);
     margin-bottom: 10px;
 }
 
@@ -43,17 +46,6 @@
 .cf001-a-panel__account {
     font-weight: 600;
     color: var(--uk-app-text, #1f2933);
-}
-
-.cf001-a-chart-box {
-    flex: 1 1 320px;
-    min-width: 280px;
-}
-
-.cf001-a-chart-caption {
-    font-size: 0.85rem;
-    color: var(--uk-app-text-muted, #6b7280);
-    margin: 0 0 8px;
 }
 
 .cf001-a-field {

@@ -129,9 +129,9 @@ const weeklyInOutChartOpen = ref(false);
                         :columns="[
                             {key: 'ngayGiaoDich', header: 'Ngày GD'},
                             {key: 'noiDung', header: 'Nội dung'},
-                            {key: 'soTienThu', header: 'Thu'},
-                            {key: 'soTienChi', header: 'Chi'},
-                            {key: 'soDuSauGD', header: 'Số dư sau GD'},
+                            {key: 'soTienThu', header: 'Thu (₫)'},
+                            {key: 'soTienChi', header: 'Chi (₫)'},
+                            {key: 'soDuSauGD', header: 'Số dư sau GD (₫)'},
                             {key: 'nguonSo', header: 'Nguồn số'},
                         ]"
                         :data-source="vm.filteredTransactions"
