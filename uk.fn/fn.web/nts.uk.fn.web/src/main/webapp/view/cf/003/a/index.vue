@@ -1,13 +1,9 @@
 <script setup lang="ts">
 /**
  * CF003_A — Pattern I REPORT · buttons-only #actions · criteria strip in contents
- * P1 canonical ref · HTML matrix ADR · charts → Modal (Pattern A)
+ * P1 canonical ref · HTML matrix ADR · charts paired với bảng (Pattern J)
  */
-import {ref} from 'vue';
-
 const vm = getModel('CF003_A');
-const trendChartOpen = ref(false);
-const waterfallChartOpen = ref(false);
 </script>
 
 <template>
@@ -17,12 +13,6 @@ const waterfallChartOpen = ref(false);
                 <div class="fn-actions__main">
                     <nts-button text="Tạo / tải báo cáo" variant="primary" @click="() => vm.generateReport()"/>
                     <nts-button text="Xuất PDF (mẫu nộp)" @click="() => vm.exportPdf()"/>
-                    <nts-button
-                        v-if="vm.viewMode === 'RANGE_5Y'"
-                        text="Biểu đồ tiền cuối kỳ"
-                        @click="() => (trendChartOpen = true)"
-                    />
-                    <nts-button text="Biểu đồ cấu phần kỳ neo" @click="() => (waterfallChartOpen = true)"/>
                 </div>
                 <div class="fn-actions__support">
                     <nts-link-button :action="() => vm.goToCashPosition()">
@@ -81,7 +71,7 @@ const waterfallChartOpen = ref(false);
             <table class="cf003-a-table app-fin-table">
                 <thead>
                     <tr>
-                        <th>Chỉ tiêu</th>
+                        <th>Chỉ tiêu (tỷ đồng)</th>
                         <th v-for="y in vm.displayYears" :key="y">
                             {{ y }}
                             <span
@@ -123,20 +113,16 @@ const waterfallChartOpen = ref(false);
             </table>
         </div>
 
-        <table-chart-modal
-            v-model="trendChartOpen"
-            title="Tiền cuối kỳ 5 năm (tỷ đồng)"
-            :option="vm.trendChartOption"
-            :width="880"
-            chart-height="360px"
-        />
-        <table-chart-modal
-            v-model="waterfallChartOpen"
-            :title="`Cấu phần kỳ neo ${vm.kyBaoCao} (tỷ đồng)`"
-            :option="vm.anchorWaterfallOption"
-            :width="880"
-            chart-height="360px"
-        />
+        <div class="cf003-a-pair">
+            <div v-if="vm.viewMode === 'RANGE_5Y'" class="cf003-a-chart-box">
+                <p class="cf003-a-chart-caption">Tiền cuối kỳ 5 năm (tỷ đồng)</p>
+                <nts-chart :option="vm.trendChartOption" height="360px" width="100%"/>
+            </div>
+            <div class="cf003-a-chart-box">
+                <p class="cf003-a-chart-caption">Cấu phần kỳ neo {{ vm.kyBaoCao }} (tỷ đồng)</p>
+                <nts-chart :option="vm.anchorWaterfallOption" height="360px" width="100%"/>
+            </div>
+        </div>
     </app-page-layout>
 </template>
 

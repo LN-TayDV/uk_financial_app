@@ -3,18 +3,21 @@
     flex-direction: column;
     gap: var(--uk-app-gap-sm, 12px);
     width: 100%;
-    max-width: none;
+    max-width: 1400px;
     box-sizing: border-box;
 }
 
-/* C1.4 — criteria ngang + wrap; note full width */
+/* C1.4 — criteria ngang + wrap; 1 chrome box (LAW.md B1 MUST) */
 .cf003-a-criteria {
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: var(--uk-app-gap, 16px);
     align-items: flex-end;
-    width: 100%;
+    width: fit-content;
+    border: 1px solid var(--uk-app-border, #d1d5db);
+    border-radius: 8px;
+    padding: var(--uk-app-gap, 16px);
 }
 
 .cf003-a-subtitle {
@@ -76,4 +79,23 @@
 .cf003-a-badge--missing {
     background: #fdecec;
     color: #9b1c1c;
+}
+
+.cf003-a-pair {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: var(--uk-app-gap, 16px);
+    width: 100%;
+}
+
+.cf003-a-chart-box {
+    flex: 1 1 320px;
+    min-width: 300px;
+}
+
+.cf003-a-chart-caption {
+    font-size: 0.8rem;
+    color: var(--uk-app-text-muted, #6b7280);
+    margin: 0 0 6px;
 }
