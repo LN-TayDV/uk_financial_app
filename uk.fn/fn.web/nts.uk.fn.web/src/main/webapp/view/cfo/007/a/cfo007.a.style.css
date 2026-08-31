@@ -1,6 +1,6 @@
 .cfo007-a-page {
     width: 100%;
-    max-width: none;
+    max-width: 1400px;
     box-sizing: border-box;
 }
 
@@ -9,9 +9,37 @@
     flex-direction: row;
     flex-wrap: wrap;
     align-items: flex-end;
-    gap: 12px;
-    width: 100%;
+    gap: var(--uk-app-gap, 16px);
+    width: fit-content;
+    border: 1px solid var(--uk-app-border, #d1d5db);
+    border-radius: 8px;
+    padding: var(--uk-app-gap, 16px);
     margin-bottom: 10px;
+}
+
+.cfo007-a-pair {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: var(--uk-app-gap, 16px);
+    width: 100%;
+}
+
+.cfo007-a-pair__table {
+    flex: 0 0 auto;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.cfo007-a-chart-box {
+    flex: 1 1 320px;
+    min-width: 300px;
+}
+
+.cfo007-a-chart-caption {
+    font-size: 0.8rem;
+    color: var(--uk-app-text-muted, #6b7280);
+    margin: 0 0 6px;
 }
 
 .cfo007-a-criteria__field {

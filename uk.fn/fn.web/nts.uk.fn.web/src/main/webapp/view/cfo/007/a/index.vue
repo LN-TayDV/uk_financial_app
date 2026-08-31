@@ -4,7 +4,6 @@ import {reactive, ref, watch} from 'vue';
 import {createTGridOptions, fmtNum} from '@common/screen';
 
 const vm = getModel('CFO007_A');
-const radarChartOpen = ref(false);
 const trendChartOpen = ref(false);
 
 const ROW_H = 30;
@@ -18,7 +17,7 @@ const metricsGrid = reactive(
     createTGridOptions({
         primaryKey: 'id',
         gridId: 'cfo007-metrics',
-        width: '100%',
+        width: 752,
         height: deskH(8),
         stretch: 'content',
         fillParent: false,
@@ -89,7 +88,6 @@ watch(
             <div class="fn-actions fn-actions--hub">
                 <div class="fn-actions__main">
                     <nts-button text="Xuất Excel" @click="() => vm.exportExcel()"/>
-                    <nts-button text="Biểu đồ radar" @click="() => (radarChartOpen = true)"/>
                     <nts-button text="Biểu đồ xu hướng" @click="() => (trendChartOpen = true)"/>
                 </div>
                 <div class="fn-actions__support">
@@ -100,13 +98,6 @@ watch(
             </div>
         </template>
 
-        <table-chart-modal
-            v-model="radarChartOpen"
-            title="Radar — Công ty vs P50 ngành (percentile)"
-            :option="vm.radarChartOption"
-            :width="880"
-            chart-height="360px"
-        />
         <table-chart-modal
             v-model="trendChartOpen"
             title="Trend điểm xếp hạng tổng thể (8 kỳ)"
@@ -171,8 +162,14 @@ watch(
                 </template>
             </app-metric-strip-layout>
 
-            <div class="uk-app-grid-host">
-                <nts-t-grid :options="metricsGrid"/>
+            <div class="cfo007-a-pair">
+                <div class="uk-app-grid-host cfo007-a-pair__table">
+                    <nts-t-grid :options="metricsGrid"/>
+                </div>
+                <div class="cfo007-a-chart-box">
+                    <p class="cfo007-a-chart-caption">Radar — Công ty vs P50 ngành (percentile)</p>
+                    <nts-chart :option="vm.radarChartOption" height="360px" width="100%"/>
+                </div>
             </div>
 
             <p class="uk-app-form-row">
