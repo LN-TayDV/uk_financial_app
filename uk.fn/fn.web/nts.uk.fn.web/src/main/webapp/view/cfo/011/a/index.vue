@@ -1,12 +1,10 @@
 <script setup lang="ts">
 /** Wave F · nts-t-grid SoT — capital history / exit / build-up · explain→dialog */
-import {reactive, ref, watch} from 'vue';
+import {reactive, watch} from 'vue';
 import {createTGridOptions, fmtNum, vmModel} from '@common/screen';
 
 const vm = getModel('CFO011_A');
 const explainOpen = vmModel(vm, 'explainOpen');
-const ownershipChartOpen = ref(false);
-const valuationChartOpen = ref(false);
 
 const ROW_H = 30;
 const HEADER_H = 40;
@@ -31,7 +29,7 @@ const buildUpGrid = reactive(
     createTGridOptions({
         primaryKey: 'vong',
         gridId: 'cfo011-buildup',
-        width: '100%',
+        width: 540,
         height: deskH(3),
         stretch: 'content',
         fillParent: false,
@@ -55,7 +53,7 @@ const capitalGrid = reactive(
     createTGridOptions({
         primaryKey: 'id',
         gridId: 'cfo011-capital',
-        width: '100%',
+        width: 940,
         height: deskH(4),
         stretch: 'content',
         fillParent: false,
@@ -104,7 +102,7 @@ const exitGrid = reactive(
     createTGridOptions({
         primaryKey: 'coDong',
         gridId: 'cfo011-exit',
-        width: '100%',
+        width: 688,
         height: deskH(5),
         stretch: 'content',
         fillParent: false,
@@ -207,8 +205,6 @@ watch(
                 <div class="fn-actions__main">
                     <nts-button text="Xuất Excel" @click="() => vm.exportExcel()"/>
                     <nts-button text="Giải thích" @click="() => (explainOpen = true)"/>
-                    <nts-button text="Biểu đồ pha loãng" @click="() => (ownershipChartOpen = true)"/>
-                    <nts-button text="Biểu đồ định giá" @click="() => (valuationChartOpen = true)"/>
                 </div>
                 <div class="fn-actions__support">
                     <nts-button-link text="→ Xem Cổ tức / Phát hành" @click="() => vm.goToCfo009()"/>
@@ -244,6 +240,16 @@ watch(
                 <div class="uk-app-grid-host">
                     <nts-t-grid :options="capitalGrid"/>
                 </div>
+                <div class="cfo011-a-chart-row">
+                    <div class="cfo011-a-chart-box">
+                        <p class="cfo011-a-chart-caption">Pha loãng sở hữu qua từng vòng — Sáng lập → Vòng 1 → Vòng 2</p>
+                        <nts-chart :option="vm.ownershipDilutionChartOption" height="300px" width="100%"/>
+                    </div>
+                    <div class="cfo011-a-chart-box">
+                        <p class="cfo011-a-chart-caption">Định giá công ty qua từng mốc (USD) — Exit là kịch bản giả định</p>
+                        <nts-chart :option="vm.valuationGrowthChartOption" height="300px" width="100%"/>
+                    </div>
+                </div>
             </section>
 
             <section class="cfo011-a-card">
@@ -252,21 +258,6 @@ watch(
                     <nts-t-grid :options="exitGrid"/>
                 </div>
             </section>
-
-            <table-chart-modal
-                v-model="ownershipChartOpen"
-                title="Pha loãng sở hữu qua từng vòng — Sáng lập → Vòng 1 → Vòng 2"
-                :option="vm.ownershipDilutionChartOption"
-                :width="880"
-                chart-height="360px"
-            />
-            <table-chart-modal
-                v-model="valuationChartOpen"
-                title="Định giá công ty qua từng mốc (USD) — Exit là kịch bản giả định"
-                :option="vm.valuationGrowthChartOption"
-                :width="880"
-                chart-height="360px"
-            />
         </template>
 
         <section v-else class="cfo011-a-card cfo011-a-empty">
