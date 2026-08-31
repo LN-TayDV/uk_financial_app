@@ -1,13 +1,11 @@
 <script setup lang="ts">
 /** Wave F · Pattern A · chart→Modal · nts-t-grid SoT — CAPEX roll-forward · explain→dialog */
-import {reactive, ref, watch} from 'vue';
+import {reactive, watch} from 'vue';
 import {createTGridOptions, fmtMoney, fmtNum, vmModel} from '@common/screen';
 import {formatMoneyCompact} from 'nts.uk.vue.web';
 
 const vm = getModel('CFO010_A');
 const explainOpen = vmModel(vm, 'explainOpen');
-const capexChartOpen = ref(false);
-const grossVsNetChartOpen = ref(false);
 
 const ROW_H = 30;
 const HEADER_H = 40;
@@ -38,7 +36,7 @@ const rollGrid = reactive(
     createTGridOptions({
         primaryKey: 'period',
         gridId: 'cfo010-roll',
-        width: '100%',
+        width: 1246,
         height: deskH(8),
         stretch: 'content',
         fillParent: false,
@@ -100,8 +98,6 @@ watch(
                 <div class="fn-actions__main">
                     <nts-button text="Xuất Excel" @click="() => vm.exportExcel()"/>
                     <nts-button text="Giải thích" @click="() => (explainOpen = true)"/>
-                    <nts-button text="Biểu đồ CAPEX" @click="() => (capexChartOpen = true)"/>
-                    <nts-button text="Biểu đồ Net PP&E" @click="() => (grossVsNetChartOpen = true)"/>
                 </div>
                 <div class="fn-actions__support">
                     <nts-button-link text="Mở nguồn dữ liệu BCTC" @click="() => vm.goToDataSource()"/>
@@ -121,21 +117,6 @@ watch(
                 <nts-button text="Đóng" variant="primary" @click="explainOpen = false"/>
             </template>
         </app-shell-dialog>
-
-        <table-chart-modal
-            v-model="capexChartOpen"
-            title="CAPEX (cột) vs Khấu hao (đường) — 8 quý"
-            :option="vm.capexVsKhauHaoChartOption"
-            :width="880"
-            chart-height="360px"
-        />
-        <table-chart-modal
-            v-model="grossVsNetChartOpen"
-            title="Nguyên giá (đóng) vs Net PP&E — 8 quý"
-            :option="vm.grossVsNetChartOption"
-            :width="880"
-            chart-height="360px"
-        />
 
         <section class="cfo010-a-criteria uk-app-criteria-strip" aria-label="Kỳ">
             <p class="cfo010-a-criteria__meta" data-criteria-note>Ngày chốt {{ vm.asOf }}</p>
@@ -165,6 +146,16 @@ watch(
                 </h3>
                 <div class="uk-app-grid-host">
                     <nts-t-grid :options="rollGrid"/>
+                </div>
+                <div class="cfo010-a-chart-row">
+                    <div class="cfo010-a-chart-box">
+                        <p class="cfo010-a-chart-caption">CAPEX (cột) vs Khấu hao (đường) — 8 quý</p>
+                        <nts-chart :option="vm.capexVsKhauHaoChartOption" height="300px" width="100%"/>
+                    </div>
+                    <div class="cfo010-a-chart-box">
+                        <p class="cfo010-a-chart-caption">Nguyên giá (đóng) vs Net PP&E — 8 quý</p>
+                        <nts-chart :option="vm.grossVsNetChartOption" height="300px" width="100%"/>
+                    </div>
                 </div>
             </section>
         </template>
