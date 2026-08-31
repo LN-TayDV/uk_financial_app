@@ -24,7 +24,7 @@ const accountsGrid = reactive(
     createTGridOptions({
         primaryKey: 'accountId',
         gridId: 'data003-accounts',
-        width: '100%',
+        width: 708,
         height: deskH(4),
         stretch: 'content',
         fillParent: true,
@@ -33,7 +33,7 @@ const accountsGrid = reactive(
         columns: [
             {key: 'tenNganHang', headerText: 'Ngân hàng', width: 140},
             {key: 'soTaiKhoan', headerText: 'Số TK', width: 110},
-            {key: 'soDu', headerText: 'Số dư', width: 140, formatter: (v) => formatMoneyCell(v)},
+            {key: 'soDu', headerText: 'Số dư (₫)', width: 140, formatter: (v) => formatMoneyCell(v)},
             {key: 'asOf', headerText: 'asOf', width: 110},
             {key: 'nguonSo', headerText: 'Nguồn', width: 88},
             {key: 'trangThai', headerText: 'Trạng thái', width: 120},
@@ -46,7 +46,7 @@ const txnGrid = reactive(
     createTGridOptions({
         primaryKey: 'txnKey',
         gridId: 'data003-txns',
-        width: '100%',
+        width: 978,
         height: deskH(8),
         stretch: 'content',
         fillParent: true,
@@ -56,9 +56,9 @@ const txnGrid = reactive(
             {key: 'txnDate', headerText: 'Ngày GD', width: 110},
             {key: 'tenNganHang', headerText: 'TK', width: 120},
             {key: 'noiDung', headerText: 'Nội dung', width: 280},
-            {key: 'soTienThu', headerText: 'Thu', width: 120, formatter: (v) => formatMoneyCell(v)},
-            {key: 'soTienChi', headerText: 'Chi', width: 120, formatter: (v) => formatMoneyCell(v)},
-            {key: 'soDuSauGD', headerText: 'Số dư sau GD', width: 140, formatter: (v) => formatMoneyCell(v)},
+            {key: 'soTienThu', headerText: 'Thu (₫)', width: 120, formatter: (v) => formatMoneyCell(v)},
+            {key: 'soTienChi', headerText: 'Chi (₫)', width: 120, formatter: (v) => formatMoneyCell(v)},
+            {key: 'soDuSauGD', headerText: 'Số dư sau GD (₫)', width: 140, formatter: (v) => formatMoneyCell(v)},
             {key: 'nguonSo', headerText: 'Nguồn số', width: 88},
         ],
         dataSource: [] as Record<string, unknown>[],
@@ -69,7 +69,7 @@ const historyGrid = reactive(
     createTGridOptions({
         primaryKey: 'thoiGian',
         gridId: 'data003-history',
-        width: '100%',
+        width: 870,
         height: deskH(5),
         stretch: 'content',
         fillParent: true,
@@ -180,7 +180,7 @@ watch(
             :storage-key="`data003-stale-${acc.accountId}`"
         />
 
-        <nts-tab-panel v-model="vm.activeTab" :data-source="[...vm.tabs]" direction="horizontal">
+        <nts-tab-panel v-model="vm.activeTab" :data-source="[...vm.tabs]" direction="vertical">
             <template v-if="vm.activeTab === 'accounts'">
                 <section class="data003-a-section" aria-label="Danh sách tài khoản">
                     <div class="uk-app-grid-host data003-a-grid-host">
