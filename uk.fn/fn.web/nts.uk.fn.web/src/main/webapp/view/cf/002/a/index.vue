@@ -1,12 +1,10 @@
 <script setup lang="ts">
 /**
- * CF002_A — Pattern I forecast · chart→Modal · RULE 1.1 buttons-only #actions · criteria strip
+ * CF002_A — Pattern J (ANALYTICS PAIR) forecast · RULE 1.1 buttons-only #actions · criteria strip
  */
-import {ref} from 'vue';
 import {vmModel} from '@common/screen';
 
 const vm = getModel('CF002_A');
-const weekChartOpen = ref(false);
 const explainOpen = vmModel(vm, 'explainOpen');
 </script>
 
@@ -23,7 +21,6 @@ const explainOpen = vmModel(vm, 'explainOpen');
                         @click="() => vm.toggleLock()"
                     />
                     <nts-button text="Xuất báo cáo" @click="() => vm.exportReport()"/>
-                    <nts-button text="Biểu đồ" @click="() => (weekChartOpen = true)"/>
                     <nts-button text="Giải thích" @click="() => (explainOpen = true)"/>
                 </div>
                 <div class="fn-actions__support">
@@ -119,28 +116,28 @@ const explainOpen = vmModel(vm, 'explainOpen');
             </template>
         </app-metric-strip-layout>
 
-        <table-chart-modal
-            v-model="weekChartOpen"
-            title="Số dư dự kiến 13 tuần"
-            :option="vm.weekChartOption"
-            :width="880"
-            chart-height="360px"
-        />
-
         <section class="cf002-a-section">
             <h3 class="cf002-a-section__title">Số dư dự kiến 13 tuần</h3>
-            <nts-grid-list
-                :columns="[
-                    {key: 'tuan', header: 'Tuần'},
-                    {key: 'ngay', header: 'Khoảng ngày'},
-                    {key: 'thuDuKien', header: 'Thu dự kiến (tỷ)'},
-                    {key: 'chiDuKien', header: 'Chi dự kiến (tỷ)'},
-                    {key: 'soDuCuoi', header: 'Số dư cuối (tỷ)'},
-                ]"
-                :data-source="vm.weeklyRows"
-                :rows="13"
-                primary-key="tuan"
-            />
+            <div class="cf002-a-pair">
+                <div class="cf002-a-pair__table">
+                    <nts-grid-list
+                        :columns="[
+                            {key: 'tuan', header: 'Tuần'},
+                            {key: 'ngay', header: 'Khoảng ngày'},
+                            {key: 'thuDuKien', header: 'Thu dự kiến (tỷ)'},
+                            {key: 'chiDuKien', header: 'Chi dự kiến (tỷ)'},
+                            {key: 'soDuCuoi', header: 'Số dư cuối (tỷ)'},
+                        ]"
+                        :data-source="vm.weeklyRows"
+                        :rows="13"
+                        primary-key="tuan"
+                    />
+                </div>
+                <div class="cf002-a-chart-box">
+                    <p class="cf002-a-chart-caption">Số dư dự kiến 13 tuần</p>
+                    <nts-chart :option="vm.weekChartOption" height="360px" width="100%"/>
+                </div>
+            </div>
         </section>
 
         <section class="cf002-a-section">
