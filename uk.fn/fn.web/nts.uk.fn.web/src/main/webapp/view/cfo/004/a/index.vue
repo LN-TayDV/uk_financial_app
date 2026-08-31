@@ -26,7 +26,7 @@ const plansGrid = reactive(
     createTGridOptions({
         primaryKey: 'id',
         gridId: 'cfo004-plans',
-        width: '100%',
+        width: 680,
         height: deskH(3),
         stretch: 'content',
         fillParent: false,
@@ -48,27 +48,27 @@ const plansGrid = reactive(
             {key: 'dpo', headerText: 'DPO', width: 64},
             {
                 key: 'tyLeVay',
-                headerText: 'Tỷ lệ vay',
+                headerText: 'Tỷ lệ vay (%)',
                 width: 88,
-                formatter: (v) => `${v}%`,
+                formatter: (v) => `${v}`,
             },
             {
                 key: 'roe',
-                headerText: 'ROE',
+                headerText: 'ROE (%)',
                 width: 72,
-                formatter: (v) => `${fmtNum(v, 1)}%`,
+                formatter: (v) => fmtNum(v, 1),
             },
             {
                 key: 'wacc',
-                headerText: 'WACC',
+                headerText: 'WACC (%)',
                 width: 80,
-                formatter: (v) => `${fmtNum(v, 2)}%`,
+                formatter: (v) => fmtNum(v, 2),
             },
             {
                 key: 'fcfe',
-                headerText: 'FCFE',
+                headerText: 'FCFE (tỷ)',
                 width: 100,
-                formatter: (v) => formatTy(Number(v)),
+                formatter: (v) => fmtNum(Number(v) / 1e9, 2),
             },
             {key: 'action', headerText: '', width: 72, ntsControl: 'removePlan'},
         ],
@@ -106,7 +106,7 @@ watch(
             </div>
         </template>
 
-        <nts-tab-panel v-model="vm.activeTab" :data-source="vm.tabs" direction="horizontal">
+        <nts-tab-panel v-model="vm.activeTab" :data-source="vm.tabs" direction="vertical">
         <template v-if="vm.activeTab === 'tab1'">
             <section class="cfo004-a-card">
                 <h3 class="cfo004-a-card-title">Giả định Vốn lưu động &amp; Cơ cấu vốn</h3>
