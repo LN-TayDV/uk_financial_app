@@ -98,7 +98,7 @@ function mapContractRow(r: Record<string, unknown>) {
 }
 
 const contractsGrid = reactive(createTGridOptions({
-    primaryKey: 'id', gridId: 'cf004-contracts', width: '100%',
+    primaryKey: 'id', gridId: 'cf004-contracts', width: 810,
     height: DESK_10_ROW_H,
     rowHeight: 30,
     headerHeight: 40,
