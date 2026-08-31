@@ -32,7 +32,7 @@ const explainOpen = ref(false);
 
         <p v-if="vm.errorMessage" class="cfo009-a-error">{{ vm.errorMessage }}</p>
 
-        <nts-tab-panel v-model="vm.activeTab" :data-source="vm.tabs" direction="horizontal">
+        <nts-tab-panel v-model="vm.activeTab" :data-source="vm.tabs" direction="vertical">
             <div v-if="vm.activeTab === 'co-tuc'" class="cfo009-a-panel">
                 <app-metric-strip-layout :columns="3">
                     <template #metrics>
@@ -89,7 +89,7 @@ const explainOpen = ref(false);
                                 <tr>
                                     <td>Giá mua lại</td>
                                     <td>—</td>
-                                    <td><nts-number-editor v-model="vm.giaMuaLai" :min="0"/> ₫/CP</td>
+                                    <td><nts-number-editor v-model="vm.giaMuaLai" :min="0" symbol-char="₫/CP"/></td>
                                 </tr>
                                 <tr>
                                     <td>% vốn điều lệ</td>
