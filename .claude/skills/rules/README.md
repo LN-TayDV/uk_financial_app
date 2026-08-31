@@ -1,4 +1,4 @@
-# rules/  Emục lục cha→con (NN- / NN_)
+# rules/ — mục lục cha→con (NN- / NN_)
 
 **Ops:** [`../RULES.md`](../RULES.md) · **Map:** [`../MAP.md`](../MAP.md) · **Package (Lane E ARCHIVE):** [`../fn-screen/`](../fn-screen/README.md)  
 **Product router:** [`.claude/fn-router.md`](../../fn-router.md) — Vue = Lane C; SPA gate = Lane E only.
@@ -9,11 +9,11 @@
 |-----|---------|--------|
 | Cha (dưới rules/) | `^\\d{2}-[a-z0-9]+(-[a-z0-9]+)*$` | `01-constitution` |
 | Con / cháu | `^\\d{2}_[a-z0-9]+(-[a-z0-9]+)*$` | `02_recursive-deployment` |
-| Lá | đúng **1ÁE* `SKILL.md` (§1…§N) |  E|
+| Lá | đúng **1ÁE* `SKILL.md` (§1…§N) | — |
 
-Layer mới = `11-`… · Corpus SPA ↁE`fn-screen/` (Lane E) · Cấm file lẻ `FINAL-*.md` / `ADR-*.md` / README thứ 2 trong lá.
+Layer mới = `11-`… · Corpus SPA →`fn-screen/` (Lane E) · Cấm file lẻ `FINAL-*.md` / `ADR-*.md` / README thứ 2 trong lá.
 
-## Tầng 01ↁE0
+## Tầng 01→0
 
 | NN | Path | Entry |
 |----|------|-------|
@@ -28,12 +28,12 @@ Layer mới = `11-`… · Corpus SPA ↁE`fn-screen/` (Lane E) · Cấm file l�
 | 09 | [`09-product-ba/`](./09-product-ba/SKILL.md) | product · FIRDE (**Lane B**) |
 | 10 | [`10-domain/`](./10-domain/SKILL.md) | module BA |
 
-## «đềEquy» SPA  EchềELane E
+## «đềEquy» SPA — chềELane E
 
 1. [`01-constitution/05_best-first-recursive/SKILL.md`](./01-constitution/05_best-first-recursive/SKILL.md)
 2. [`01-constitution/02_recursive-deployment/SKILL.md`](./01-constitution/02_recursive-deployment/SKILL.md)
-3. [`08-validation/01_gate/SKILL.md`](./08-validation/01_gate/SKILL.md)  Ebanner Lane E
+3. [`08-validation/01_gate/SKILL.md`](./08-validation/01_gate/SKILL.md) — banner Lane E
 4. [`08-validation/06_agent-skills/01_spa-recursive-ux/SKILL.md`](./08-validation/06_agent-skills/01_spa-recursive-ux/SKILL.md)
-5. Sửa `fn-screen/` ↁE`build-spa.ps1`
+5. Sửa `fn-screen/` →`build-spa.ps1`
 
-**Mặc định sản phẩm:** Vue Lane C  EU0+U1  Ekhông chạy pipeline trên.
+**Mặc định sản phẩm:** Vue Lane C — U0+U1 — không chạy pipeline trên.

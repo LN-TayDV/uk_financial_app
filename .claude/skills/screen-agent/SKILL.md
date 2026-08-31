@@ -1,56 +1,56 @@
 ---
 name: screen-agent
 description: >-
-  Điều phối task gắn màn hình: Discovery ↁEBA ↁEGATE ↁECoder ↁEReview ↁETest.
+  Điều phối task gắn màn hình: Discovery →BA →GATE →Coder →Review →Test.
   Dùng khi screen key / AGENT.md / registry (Lane D). Do not use for Vue CSS/layout polish
-   Ethat is /fn-fix + LAW.md.
+ — that is /fn-fix + LAW.md.
 ---
 
-# screen-agent  Eorchestrator (SSOT)
+# screen-agent — orchestrator (SSOT)
 
-> **Mọi kiến thức agent học được** ↁEghi **vào skill** (file này hoặc skill phase) + **Nhật ký**.
+> **Mọi kiến thức agent học được** →ghi **vào skill** (file này hoặc skill phase) + **Nhật ký**.
 > **Cấm** tạo `.md` rải trong `view/`, `uk.fn`, root, `screen-runtime/docs/` mới, v.v.
 
 | Được | Cấm |
 |------|-----|
 | Sửa skill + Nhật ký | File `.md` one-off trong source product |
-| `uk.vue/.../build/**`  ECLI/codegen | Doc trùng nội dung đã có trong skill |
+| `uk.vue/.../build/**` — CLI/codegen | Doc trùng nội dung đã có trong skill |
 | Comment tiếng Việt **trong code** (`[1][2]`) | Comment thay cho skill / BA doc |
 | Per-screen: `screens/{key}/AGENT.md` (bootstrap) | Nhân bản quy tắc chung ra từng folder view |
 
-## Bước 0  Exác định màn
+## Bước 0 — xác định màn
 
 1. Tra screen key trong [`registry.md`](../../projects/financial-app/registry.md).
-2. Chưa có screen key ↁEhỏi user, không đoán. Entry màn: `screens/{screenKey}/AGENT.md`.
+2. Chưa có screen key →hỏi user, không đoán. Entry màn: `screens/{screenKey}/AGENT.md`.
 
-## Bước 1  Ekiểm tra gate
+## Bước 1 — kiểm tra gate
 
 | Status registry | Tiếp theo |
 |---|---|
-| `planned` / chưa có | `Skill(screen-discovery)` ↁEPhase 0 bootstrap |
+| `planned` / chưa có | `Skill(screen-discovery)` →Phase 0 bootstrap |
 | `ready` | Vào thẳng BA |
 
-## Bước 2  Echạy các phase
+## Bước 2 — chạy các phase
 
 Track bằng `TaskCreate` (1 task/phase), cập nhật status khi chạy:
 
-1. `Skill(screen-ba)`  Era BA doc. **Dừng.** In ra và chềEuser trả lời OK rõ ràng  E   không tự coi im lặng hoặc phán đoán của mình là đồng ý.
-2. `Skill(screen-coder)`  EchềEsau khi BA OK. Diff surgical, chềEfile trong BA §5.
-3. `Skill(screen-review)`  Etự review trước khi báo cáo bất cứ gì cho user.
-4. `Skill(screen-unit-test)`  Echạy `./gradlew test{ScreenId}`; phải PASS trước khi báo cáo.
+1. `Skill(screen-ba)` — ra BA doc. **Dừng.** In ra và chềEuser trả lời OK rõ ràng —    không tự coi im lặng hoặc phán đoán của mình là đồng ý.
+2. `Skill(screen-coder)` — chềEsau khi BA OK. Diff surgical, chềEfile trong BA §5.
+3. `Skill(screen-review)` — tự review trước khi báo cáo bất cứ gì cho user.
+4. `Skill(screen-unit-test)` — chạy `./gradlew test{ScreenId}`; phải PASS trước khi báo cáo.
 
 ## Luật
 
 - Không viết code trước khi gate BA thông qua.
 - Không commit trừ khi user yêu cầu rõ ràng.
-- Không kết luận task "xong"/"đã giao"  EchềEuser được nói điều đó. Sau Phase 4 PASS:
-  "Phase 4 PASS  EchềEbạn xác nhận giao hàng."
-- Task loại `new-logic` (BA §8)  Ekhông tự implement, dừng và chềEhướng dẫn từ user.
-- screen-runtime: chềE`screenRoutingCatalog` + `routing-navigate` + `view-path-navigate`  Exem
+- Không kết luận task "xong"/"đã giao" — chềEuser được nói điều đó. Sau Phase 4 PASS:
+  "Phase 4 PASS — chềEbạn xác nhận giao hàng."
+- Task loại `new-logic` (BA §8) — không tự implement, dừng và chềEhướng dẫn từ user.
+- screen-runtime: chềE`screenRoutingCatalog` + `routing-navigate` + `view-path-navigate` — xem
   [`uk.vue/.../screen-runtime/CLAUDE.md`](../../../uk.vue/src/main/webapp/screen-runtime/CLAUDE.md).
 - Script: chềE`uk.vue/.../build/**` (trừ SSOT product `finance-formulas/scripts/`).
 - **FE layout/interaction (FN views):** trước khi Coder/Review đụng
-  `uk.fn/**/view/**/*.{vue,ts}` ↁELane C: **U0** [`CHECKLIST-vue-edit.md`](../../fn-sceen/vue-ui-components/CHECKLIST-vue-edit.md)
+  `uk.fn/**/view/**/*.{vue,ts}` →Lane C: **U0** [`CHECKLIST-vue-edit.md`](../../fn-sceen/vue-ui-components/CHECKLIST-vue-edit.md)
   + **U1** [`09-uk-fn-vue-design-constitution.md`](../../fn-sceen/vue-ui-components/09-uk-fn-vue-design-constitution.md)
   Articles I–III + [`fn-uk-constitution.md`](../../fn-uk-constitution.md).
   On-demand: `Skill(fn-screen-shell)` + [`00`](../../fn-sceen/vue-ui-components/00-uks-fe-layout-interaction-contract.md)
@@ -61,7 +61,7 @@ Luật đầy đủ: `CLAUDE.md` (root) · Chi tiết gate: [`framework/README.m
 
 ---
 
-## Dev local  E`runBe` + `runFe`
+## Dev local — `runBe` + `runFe`
 
 Cheatsheet: `gradlew listUkTasks` · Code SSOT: `build/cli/lib/dev-run-mode.cjs`
 
@@ -69,12 +69,12 @@ Cheatsheet: `gradlew listUkTasks` · Code SSOT: `build/cli/lib/dev-run-mode.cjs`
 
 ```mermaid
 flowchart TB
-    subgraph T1["T1  Egradlew runBe"]
+    subgraph T1["T1 — gradlew runBe"]
         GB1[run-be.cjs]
         JVM["Spring JVM :8082"]
         GB1 -->|"spawn detached"| JVM
     end
-    subgraph T2["T2  Egradlew runFe"]
+    subgraph T2["T2 — gradlew runFe"]
         KF[killFePorts]
         GB2[run-screen.cjs]
         KF --> GB2
@@ -90,8 +90,8 @@ flowchart TB
 
 | Port | Process | Terminal |
 |------|---------|----------|
-| **8082** | Spring | T1 `runBe`  EGradle thoát, JVM nền |
-| **5200 E999** | Vite HMR | T2 `runFe`  EGradle thoát, Node nền |
+| **8082** | Spring | T1 `runBe` — Gradle thoát, JVM nền |
+| **5200–999** | Vite HMR | T2 `runFe` — Gradle thoát, Node nền |
 | **8085** | Gateway | T2 `runFe` |
 
 ### Lệnh
@@ -103,43 +103,43 @@ flowchart TB
 | FE only | `gradlew runFe -PukSkipBuild=true` |
 | ChềEsửa BE một webapp | `gradlew runBe -PukSpringModules=fn` (hoặc `com` / `at`) |
 
-### Kill port (root `build.gradle.kts` ↁE`:uk.vue`)
+### Kill port (root `build.gradle.kts` →`:uk.vue`)
 
 | Lệnh | Phạm vi | Script SSOT |
 |------|---------|-------------|
 | `gradlew killBePorts` | ChềESpring **:8082** | `build/cli/kill-be-ports.cjs` |
-| `gradlew killFePorts` | Gateway **:8085** + Vite **5200 E999** (giữ :8082) | `build/cli/kill-fe-ports.cjs` |
+| `gradlew killFePorts` | Gateway **:8085** + Vite **5200–999** (giữ :8082) | `build/cli/kill-fe-ports.cjs` |
 | `gradlew killDevPorts` | BE + FE full reset | `build/cli/kill-dev-ports.cjs` |
 
 | Tình huống | Chuỗi lệnh |
 |------------|------------|
-| Restart chềEBE | `killBePorts` ↁE`runBe` |
-| Restart chềEFE | `killFePorts` ↁE`runFe` (hoặc chềE`runFe`  Eđã kill FE trước) |
-| Reset toàn bềE| `killDevPorts` ↁET1 ↁET2 |
-| Đổi `ukSpringModules` | `killBePorts` ↁE`runBe -PukSpringModules=…` |
+| Restart chềEBE | `killBePorts` →`runBe` |
+| Restart chềEFE | `killFePorts` →`runFe` (hoặc chềE`runFe` — đã kill FE trước) |
+| Reset toàn bềE| `killDevPorts` →T1 →T2 |
+| Đổi `ukSpringModules` | `killBePorts` →`runBe -PukSpringModules=…` |
 
-**Lưu ý:** `runFe` `dependsOn killFePorts`  Ekhông cần kill FE tay trước T2. **Cấm** `killDevPorts` trước `runFe` hàng ngày (mất JVM :8082).
+**Lưu ý:** `runFe` `dependsOn killFePorts` — không cần kill FE tay trước T2. **Cấm** `killDevPorts` trước `runFe` hàng ngày (mất JVM :8082).
 
-**Cơ chế kill triệt đềE** `build/.dev-stack.pids.json` lưu PID orchestrator (FE) + JVM Spring khi spawn detached. `kill*` gọi `taskkill /T` (Win) theo PID **trước**, rồi quét port + **2 pass** dải Vite 5200 E999  Egiải phóng lock `node_modules` sau khi Vite con chết.
+**Cơ chế kill triệt đềE** `build/.dev-stack.pids.json` lưu PID orchestrator (FE) + JVM Spring khi spawn detached. `kill*` gọi `taskkill /T` (Win) theo PID **trước**, rồi quét port + **2 pass** dải Vite 5200–999 — giải phóng lock `node_modules` sau khi Vite con chết.
 
 | File PID | `fe` | orchestrator `start-with-be` (Gradle runFe nền) |
 | | `spring` | JVM `run-be.cjs` detached :8082 |
 
-### BE platform  Emột JVM, nhiều module (`-PukSpringModules`)
+### BE platform — một JVM, nhiều module (`-PukSpringModules`)
 
 **Không** chạy Spring riêng từng `uk.fn` / `uk.com` / `uk.at`. Dev dùng **một** `PlatformApplication` (`uk.core`) trên **:8082**.
 
 | Tầng | SSOT | ÁEnghĩa |
 |------|------|---------|
-| Entry JVM | `uk.core/.../PlatformApplication.java` | `scanBasePackages`: `application`, `nts.arc`, **`nts.uk.ctx`**  Emọi ctx cùng context |
-| Classpath | `gradle/uk-core.gradle` ↁE`platformRuntime` | Gradle `dependencies.add('platformRuntime', project(':uk.fn'))` … theo webapp **active** |
-| Chọn module | `-PukSpringModules` / `gradle.properties` | Mặc định `fn`  Ewebapp Vue SPA duy nhất |
-| Export launcher | `exportPlatformLauncher` ↁE`platform.json` | `run-be.cjs` spawn JVM từ manifest này |
+| Entry JVM | `uk.core/.../PlatformApplication.java` | `scanBasePackages`: `application`, `nts.arc`, **`nts.uk.ctx`** — mọi ctx cùng context |
+| Classpath | `gradle/uk-core.gradle` →`platformRuntime` | Gradle `dependencies.add('platformRuntime', project(':uk.fn'))` … theo webapp **active** |
+| Chọn module | `-PukSpringModules` / `gradle.properties` | Mặc định `fn` — webapp Vue SPA duy nhất |
+| Export launcher | `exportPlatformLauncher` →`platform.json` | `run-be.cjs` spawn JVM từ manifest này |
 
 **Khi Gradle configure**, log xác nhận module đang load:
 
 ```
-[uk.dev] platformRuntime ↁEfn
+[uk.dev] platformRuntime →fn
 ```
 
 | `-PukSpringModules` | Classpath | Khi nào dùng |
@@ -149,49 +149,49 @@ flowchart TB
 
 **Quy tắc với agent / dev:**
 
-1. **Đổi `-PukSpringModules`** ↁEbắt buộc `killBePorts` rồi `runBe` lại (classpath JVM khác).
-2. **runFe không đổi module**  EchềEproxy tới JVM đang chạy.
-3. **Màn thuộc webapp `fn`**  Etra `screenRoutingCatalog` / `webapps.manifest.json`.
+1. **Đổi `-PukSpringModules`** →bắt buộc `killBePorts` rồi `runBe` lại (classpath JVM khác).
+2. **runFe không đổi module** — chềEproxy tới JVM đang chạy.
+3. **Màn thuộc webapp `fn`** — tra `screenRoutingCatalog` / `webapps.manifest.json`.
 4. **Cấm** doc hoặc script giả định bootRun từng WAR riêng ngoài `:uk.core` + `platformRuntime`.
-5. **`uk.com` / `uk.at` đã gỡ**  Ekhông mềEpath / không `-PukSpringModules=com|at`.
+5. **`uk.com` / `uk.at` đã gỡ** — không mềEpath / không `-PukSpringModules=com|at`.
 
-**`nts.uk.ctx` trong `PlatformApplication`  Ekhông phải lỗi quét:**
+**`nts.uk.ctx` trong `PlatformApplication` — không phải lỗi quét:**
 
 | Hiểu nhầm | Thực tế |
 |-----------|---------|
-| Folder Gradle `uk.fn` ↁEpackage `uk.fn.*` | Java package vẫn `ffr.*`, `func.*` |
+| Folder Gradle `uk.fn` →package `uk.fn.*` | Java package vẫn `ffr.*`, `func.*` |
 | IDE đềE2 chềE`nts.uk.ctx` | IntelliJ chưa thấy `platformRuntime` trên classpath module `:uk.core` |
-| Đổi scan sang `uk.fn` | **Sai**  ESpring không tìm thấy bean |
+| Đổi scan sang `uk.fn` | **Sai** — Spring không tìm thấy bean |
 
-**Sửa IDE:** `./gradlew :uk.core:idea` hoặc Gradle Refresh với `-PukSpringModules=all` (mặc định `gradle.properties`). `uk-core.gradle` map `platformRuntime` ↁEscope COMPILE của IDEA.
+**Sửa IDE:** `./gradlew :uk.core:idea` hoặc Gradle Refresh với `-PukSpringModules=all` (mặc định `gradle.properties`). `uk-core.gradle` map `platformRuntime` →scope COMPILE của IDEA.
 
 **Biến Gradle / env liên quan:**
 
 | Key | Vai trò |
 |-----|---------|
-| `ukSpringModules` | `gradle.properties`  Edefault `fn` |
+| `ukSpringModules` | `gradle.properties` — default `fn` |
 | `uk.spring.modules` | systemProperty JVM lúc boot |
 | `UK_SPRING_MODULES` | env truyền sang Node (`uk-fe-tasks.gradle`) |
-| `uk.platform.unified=true` | Khi `all`  Eprofile `dev,platform,fn` |
+| `uk.platform.unified=true` | Khi `all` — profile `dev,platform,fn` |
 
 **Log:** `uk.vue/build/logs/spring-platform.log`, `fe-dev-stack.log`, `fe-vite-*.log`, `fe-proxy.log`
 
-**Windows:** mọi spawn qua `spawn-hidden.cjs` (`CREATE_NO_WINDOW`); Vite/proxy nền ↁE`fe-stack-stdio.cjs` (không `stdio:inherit` detached).
+**Windows:** mọi spawn qua `spawn-hidden.cjs` (`CREATE_NO_WINDOW`); Vite/proxy nền →`fe-stack-stdio.cjs` (không `stdio:inherit` detached).
 
 ### Biến môi trường chính
 
 | Biến | ÁEnghĩa |
 |------|---------|
-| `UK_SKIP_SPRING_START=1` | runFe  Ekhông spawn JVM |
+| `UK_SKIP_SPRING_START=1` | runFe — không spawn JVM |
 | `UK_FE_STACK_BACKGROUND=1` | Vite/proxy ghi log file |
-| `UK_SKIP_KILL_PORTS=1` | runFe  EkillFePorts đã chạy |
+| `UK_SKIP_KILL_PORTS=1` | runFe — killFePorts đã chạy |
 
 ### File SSOT dev stack
 
 | File | Vai trò |
 |------|---------|
 | `lib/spawn-hidden.cjs` | Spawn ẩn console Win |
-| `lib/fe-stack-stdio.cjs` | Stdio nền ↁElog |
+| `lib/fe-stack-stdio.cjs` | Stdio nền →log |
 | `lib/ports.cjs` | Kill/wait port |
 | `start-with-be.cjs` | Orchestrator Vite + proxy |
 | `run-screen.cjs` | Entry T2 |
@@ -203,10 +203,10 @@ flowchart TB
 | Triệu chứng | Sửa |
 |-------------|-----|
 | `Spring :8082 chưa chạy` | Chạy T1 trước; đừng `killDevPorts` trước runFe |
-| API 404 / bean thiếu trên màn fn | T1 chạy `-PukSpringModules=fn`; restart `killBePorts` ↁE`runBe` |
-| `webAppId không hợp lệ` | ChềE`fn` \| `com` \| `at` \| `all`  Exem `webapps.manifest.json` |
+| API 404 / bean thiếu trên màn fn | T1 chạy `-PukSpringModules=fn`; restart `killBePorts` →`runBe` |
+| `webAppId không hợp lệ` | ChềE`fn` \| `com` \| `at` \| `all` — xem `webapps.manifest.json` |
 | Win bắn terminal liên tục | `spawn-hidden` + `fe-stack-stdio` |
-| `Cannot find module './lib/spawn-hidden'` | `open-browser.cjs` ↁE`require('./spawn-hidden.cjs')` |
+| `Cannot find module './lib/spawn-hidden'` | `open-browser.cjs` →`require('./spawn-hidden.cjs')` |
 
 ---
 
@@ -217,7 +217,7 @@ Comment giải thích **ý nghĩa với dev**, không mô tả cú pháp.
 | Dạng | Dùng khi | Ví dụ |
 |------|----------|-------|
 | `[T1]` / `[T2]` | Entry Gradle | `[T2] Điểm vào runFe` |
-| `[1]` `[2]` … | Bước luồng chính | `// [3] Bật stack nền  EGradle thoát` |
+| `[1]` `[2]` … | Bước luồng chính | `// [3] Bật stack nền — Gradle thoát` |
 | `[Kill]` `[Mở]` `[Đóng]` | Helper theo domain | Modal prepare/release |
 | `/** … */` đầu file | Vai trò trong kiến trúc | Shell, loader, cache |
 
@@ -225,35 +225,35 @@ Comment giải thích **ý nghĩa với dev**, không mô tả cú pháp.
 
 | Nhóm screen-runtime | Tag |
 |---------------------|-----|
-| Modal | `[Mở]` `[Đóng]`  E`prepareModalScreenVm` / `releaseModalScreenVm` |
+| Modal | `[Mở]` `[Đóng]` — `prepareModalScreenVm` / `releaseModalScreenVm` |
 | Registry | `[Main]` singleton · `[Modal]` recreate |
-| Soft nav | `[Teardown]`  Edestroy màn cũ |
+| Soft nav | `[Teardown]` — destroy màn cũ |
 
 ---
 
-## MVVM  Escreen-runtime
+## MVVM — screen-runtime
 
-Pipeline: `*.vm.ts @Bean` ↁEregistration ↁE`index.vue` ↁE`getModel` ↁEshell ↁElifecycle
+Pipeline: `*.vm.ts @Bean` →registration →`index.vue` →`getModel` →shell →lifecycle
 
 ### Routing
 
 - **Sync:** `routing-graph.generated.ts` (`npm run uk -- sync`)
-- **Runtime:** `screenRoutingCatalog` (Singleton)  Enavigate/modal tra đây
+- **Runtime:** `screenRoutingCatalog` (Singleton) — navigate/modal tra đây
 - **Lazy:** `screenBeanRegistry` + `getModel` khi load chunk
 
 **Cấm:** import `ROUTING_GRAPH` từ product view; hardcode path; registry song song graph.
 
-### Modal `@Bean`  E`registerOnly`
+### Modal `@Bean` — `registerOnly`
 
-Mỗi lần `ntsModal` mềEↁEVM mới; đóng ↁE`destroy` + `releaseModalScreenVm`.
+Mỗi lần `ntsModal` mềE→VM mới; đóng →`destroy` + `releaseModalScreenVm`.
 
 | Bước | SSOT |
 |------|------|
 | Khai báo | `@Bean({ registerOnly: true })` + `extends ScreenModal` |
-| prepare | `prepare-modal-screen-vm.ts`  EkềEcả SFC cache |
+| prepare | `prepare-modal-screen-vm.ts` — kềEcả SFC cache |
 | init | `resetModalRefs` |
 | View | `vm.setupView()` + `vm.getParam('name')` |
-| Đóng | `closeWith` ↁE`onClosed` |
+| Đóng | `closeWith` →`onClosed` |
 
 **Màn cha:** truyền param gốc; **không** ghi đè field dùng làm param trong `onClosed` (bug nhãn lặp).
 
@@ -271,11 +271,11 @@ Verify: `node build/cli/verify-architecture.cjs` · `node build/cli/run-runtime-
 
 ### UI hub (vue-ui)
 
-- Ngày hiển thềE`dd/MM/yyyy`  ESSOT `viLocale.time.*`
-- Disabled: chữ vẫn đen  E`forms-shim.scss`
+- Ngày hiển thềE`dd/MM/yyyy` — SSOT `viLocale.time.*`
+- Disabled: chữ vẫn đen — `forms-shim.scss`
 - Control list: `control-list-data.ts` + catalog demo
 
-Chi tiết copy tiếng Việt / tab lềEtrình catalog ↁE`screens/com-demo-001/AGENT.md` (per-screen, không nhân bản vào skill).
+Chi tiết copy tiếng Việt / tab lềEtrình catalog →`screens/com-demo-001/AGENT.md` (per-screen, không nhân bản vào skill).
 
 ---
 
@@ -283,9 +283,9 @@ Chi tiết copy tiếng Việt / tab lềEtrình catalog ↁE`screens/com-demo-0
 
 | Screen key | View |
 |------------|------|
-| `com-demo-001` | `uk.com/.../view/demo/001/a/`  EUI catalog |
+| `com-demo-001` | `uk.com/.../view/demo/001/a/` — UI catalog |
 
-Bug vue-ui shared ↁEtrace `com-demo-001` nếu reproduce trên catalog.
+Bug vue-ui shared →trace `com-demo-001` nếu reproduce trên catalog.
 
 ---
 
@@ -293,11 +293,11 @@ Bug vue-ui shared ↁEtrace `com-demo-001` nếu reproduce trên catalog.
 
 | Ngày | Việc đã làm |
 |------|-------------|
-| 2026-07-15 | Merge SSOT từ `.claude/skills/screen-agent/SKILL.md` (nay đã xoá) vào đây  Eskill này là SSOT duy nhất. |
-| 2026-07-05 | Kill port: PID registry `.dev-stack.pids.json` + `taskkill /T` + 2-pass Vite range  Eunlock `node_modules`. |
+| 2026-07-15 | Merge SSOT từ `.claude/skills/screen-agent/SKILL.md` (nay đã xoá) vào đây — skill này là SSOT duy nhất. |
+| 2026-07-05 | Kill port: PID registry `.dev-stack.pids.json` + `taskkill /T` + 2-pass Vite range — unlock `node_modules`. |
 | 2026-07-05 | Root `build.gradle.kts`: alias `killBePorts` / `killFePorts` / `killDevPorts`; doc screen-agent + skill. |
-| 2026-07-05 | Xóa `.claude/agents/screen-agent.md`  ESSOT chềEcòn skill (zip gọn). |
+| 2026-07-05 | Xóa `.claude/agents/screen-agent.md` — SSOT chềEcòn skill (zip gọn). |
 | 2026-07-05 | Fix `runFe` Windows: spawn-hidden, fe-stack-stdio, ports ẩn console. |
 | 2026-06-30 | BE/FE tách: dev-run-mode, killBePorts/killFePorts. |
 
-**Sau mỗi task:** thêm dòng Nhật ký  E**không** tạo file md mới trong source.
+**Sau mỗi task:** thêm dòng Nhật ký — **không** tạo file md mới trong source.

@@ -9,52 +9,52 @@ Log significant dashboard / interaction corrections. Newest first.
 
 ---
 
-## Entry 2026-07-27c  E2 chart 0ÁE ROOT-CAUSE + R21 CFO-08 FIXED (browser CDP thật, không còn text-probe-only) + nghiên cứu OSS/Canva
+## Entry 2026-07-27c — 2 chart 0ÁE ROOT-CAUSE + R21 CFO-08 FIXED (browser CDP thật, không còn text-probe-only) + nghiên cứu OSS/Canva
 
 ```
-Có browser thật lần này (Chrome headless + CDP thô qua Node WebSocket built-in, không cần npm ws)  E
+Có browser thật lần này (Chrome headless + CDP thô qua Node WebSocket built-in, không cần npm ws) — 
 khác hẳn 2 phiên trước chềEcó CDP text-probe. `node --check` + Runtime.exceptionThrown bắt được
 NGUYÊN NHÁE THẬT ngay, không còn đoán:
 
 1) MAIN-DATA-04 (FIN020): `closeM(x[0])` gọi ềEtop-level (dòng 50) nhưng `closeM` CHƯA TỪNG được
-   định nghĩa trong file ↁEReferenceError ngay khi script parse xong, script CHẾT TOÀN BềEtrước khi
-   chạy paint()/tạo chart  Ekhông liên quan gì đến park/display:none như 2 phiên trước đoán. Sửa:
+   định nghĩa trong file →ReferenceError ngay khi script parse xong, script CHẾT TOÀN BềEtrước khi
+   chạy paint()/tạo chart — không liên quan gì đến park/display:none như 2 phiên trước đoán. Sửa:
    thêm function closeM (đối xứng openM, theo đúng pattern closeM đã dùng ềEFIN006/MAIN-DATA-06).
-2) SET-APAR-01 (FIN034): dòng 192 `'">Sửa hạn mức</button></td></tr>";`  EmềEstring bằng `'`
-   đóng bằng `"` ↁESyntaxError khiến CẢ FILE không parse được (không phải lỗi runtime một chềE  E
+2) SET-APAR-01 (FIN034): dòng 192 `'">Sửa hạn mức</button></td></tr>";` — mềEstring bằng `'`
+   đóng bằng `"` →SyntaxError khiến CẢ FILE không parse được (không phải lỗi runtime một chềE — 
    toàn bềEchart/nút/hashchange-listener của màn này chết từ đầu, kềEcả cái "hashchange fix" phiên
-   trước thêm vào cũng chưa từng chạy được ngày nào. Sửa 1 ký tự `"` ↁE`'`.
+   trước thêm vào cũng chưa từng chạy được ngày nào. Sửa 1 ký tự `"` →`'`.
 3) Tiện thềEbắt thêm 3 lỗi JS thật khác lềEra qua cùng audit (không nằm trong 2 màn trên, lỗi
    toàn cục/module dùng chung):
    - `_shared/simulation/fd-fixture-binder.js` `stampSource()`: luôn ép `document.querySelector
      (hostSel)` dù `hostSel` có thềElà Element thật (từ `fd-decision-fixtures.js bootFixtureSnaps()`
-     truyền `el` trực tiếp) ↁEthrow "not a valid selector" trên MỌI trang tại boot, làm forEach dừng
-     giữa chừng  Ecác `.fd-fixture-snap` sau phần tử lỗi đầu tiên không bao giềEđược stamp. Sửa:
+     truyền `el` trực tiếp) →throw "not a valid selector" trên MỌI trang tại boot, làm forEach dừng
+     giữa chừng — các `.fd-fixture-snap` sau phần tử lỗi đầu tiên không bao giềEđược stamp. Sửa:
      thêm guard `typeof hostSel === "string" ? ... : hostSel` (đúng pattern setText/setHtml cùng
      file đã có sẵn).
    - `_shared/simulation/product-interaction-complete.js`: 4 chềE`(X.querySelector(...) || {})
-     .closest(...)`  Efallback `{}` không có `.closest` ↁETypeError khi querySelector trả null.
+     .closest(...)` — fallback `{}` không có `.closest` →TypeError khi querySelector trả null.
      Sửa cả 4 bằng IIFE kiểm tra null trước khi gọi `.closest`.
-   - MAIN-APAR-02 (FIN007): `getElementById('apar02-feed-total')`  Eid này CHƯA TỪNG tồn tại trong
-     section.html ↁE`totalEl.textContent = ...` throw ngay trong `recompute()` gọi tại top-level,
+   - MAIN-APAR-02 (FIN007): `getElementById('apar02-feed-total')` — id này CHƯA TỪNG tồn tại trong
+     section.html →`totalEl.textContent = ...` throw ngay trong `recompute()` gọi tại top-level,
      làm chết luôn phần code PHÍA SAU trong cùng IIFE (tab bằng chứng apar02-ev-tabs không bao giềE
      wire). Sửa: thêm `<p id="apar02-feed-total" class="toolbar-note">` sau bảng lịch thanh toán.
-4) R21 vtable CFO-08 (FIN015 panel-efn): xác nhận đúng chẩn đoán phiên trước  E`.fd-l1-board` lồng
+4) R21 vtable CFO-08 (FIN015 panel-efn): xác nhận đúng chẩn đoán phiên trước — `.fd-l1-board` lồng
    1 cấp trong `.tabs > .panel` không khớp bất kỳ `:scope >` nào trong `pushL1NumberHosts`. Sửa 3
-   điểm additive trong `_shared/simulation/product-modals.js` (không đổi hành vi các màn khác  E
+   điểm additive trong `_shared/simulation/product-modals.js` (không đổi hành vi các màn khác — 
    verify bằng sweep toàn bềE46 màn, 0 lỗi JS, không màn nào tự nhiên có/mất vtable ngoài ý muốn):
    a. `pushL1NumberHosts`: thêm `:scope > .panel > .fd-l1-board` đềEboard lồng trong panel cũng
       thành host (giống board là con trực tiếp của main).
    b. `collectVtableBlocks` pass "4": `.fd-ig-grid` (wrapper caption+table dùng khắp app) CHƯA TỪNG
-      nằm trong bất kỳ selector nào của hàm này  E2 khối `.fd-ig-grid` trần cạnh `.grid-2` trong
+      nằm trong bất kỳ selector nào của hàm này — 2 khối `.fd-ig-grid` trần cạnh `.grid-2` trong
       panel-efn không bao giềEđược đếm là block. Thêm `.fd-ig-grid` vào selector list.
    c. Guard `nestPanel !== panel` ềEcùng pass loại nhầm cả 2 khối trên vì `.closest(".panel")` từ
-      bên trong `.fd-l1-board` (bản thân đã lồng trong panel-efn) luôn trả vềEpanel-efn  Eguard cũ
+      bên trong `.fd-l1-board` (bản thân đã lồng trong panel-efn) luôn trả vềEpanel-efn — guard cũ
       không phân biệt "panel con lồng bên trong" (nên loại) với "panel cha bao bên ngoài" (không nên
       loại). Sửa điều kiện thành `panel.contains(nestPanel)` (chềEloại khi nestPanel là con của
       panel, không phải khi là tềEtiên).
-   d. Bonus: `vtableLabel()` chưa nhận diện `.fd-ig-grid__caption` ↁEtab luôn ra tên trơ "Bảng 1/2/3".
-      Thêm `.fd-ig-grid__caption > span` vào danh sách heading  Everify: 3 tab CFO-08 giềEra đúng
+   d. Bonus: `vtableLabel()` chưa nhận diện `.fd-ig-grid__caption` →tab luôn ra tên trơ "Bảng 1/2/3".
+      Thêm `.fd-ig-grid__caption > span` vào danh sách heading — verify: 3 tab CFO-08 giềEra đúng
       tên "Tham sềEPro forma (%-doanh thu)" / "EFN thực tế theo kỳ (8Q)" / "⚠ Cần huy động vốn
       ngoài" (trước đó sẽ là "Bảng 1/2/3" nếu không có bonus fix này).
 Verify tất cả bằng browser thật (không phải suy luận tĩnh): screenshot CFO-08 xác nhận vertical
@@ -62,27 +62,27 @@ tab-nav thật, DOM check `hasCanvas`+kích thước canvas khớp container cho
 0 console error.
 
 NGHIÊN CỨU OSS/GitHub/Canva cho setting/admin panel (yêu cầu tồn đọng từ 2026-07-27, CHềENGHIÊN CỨU
- ECHƯA áp dụng vào code, cần phiên riêng đềEBA/scope từng SET-* màn trước khi sửa):
+ — CHƯA áp dụng vào code, cần phiên riêng đềEBA/scope từng SET-* màn trước khi sửa):
 - Ghostfolio admin (self-hosted, OSS): sidebar phân khu Market Data / Jobs / User Admin / Platform
   Settings / System Properties; dashboard tổng quan = toggle + sềEliệu gộp; bảng có filter+drill-down
   mềEmodal cho thao tác phức tạp (đúng pattern FdCrud/ProductModals hiện có trong app này).
 - ERPNext/Odoo: settings gom theo module, role-based field visibility (RBAC ẩn field theo quyền,
-  không chềEẩn menu)  ESET-SYS-04 hiện có ma trận quyền dạng bảng nhưng CHƯA có field-level hide áp
+  không chềEẩn menu) — SET-SYS-04 hiện có ma trận quyền dạng bảng nhưng CHƯA có field-level hide áp
   dụng ngược lại cho các màn khác dùng quyền đó.
-- OSS RBAC (Casbin/OPA/Permit.io): "modern authorization = graph, not static table"  Ekhông áp dụng
+- OSS RBAC (Casbin/OPA/Permit.io): "modern authorization = graph, not static table" — không áp dụng
   trực tiếp (ngoài scope BE), nhưng xác nhận: bảng ma trận vai trò×quyền tĩnh (đang có ềESET-SYS-04)
   vẫn là pattern UI đúng chuẩn cho tầng hiển thềE kềEcả khi BE phức tạp hơn.
 - Fintech UI convention xác nhận qua nhiều nguồn: (1) mọi threshold/ngưỡng nên có màu RAG nhất quán
-  (đềEvàng/xanh)  Eapp hiện đã áp dụng badge-warn/badge-ok, khớp chuẩn; (2) mọi sềEquyết định nên đi
-  kèm timestamp "dữ liệu tính đến ngày"  ESET-* hiện đã có `data-fd-ngay-tham-chieu` khắp nơi, khớp
+  (đềEvàng/xanh) — app hiện đã áp dụng badge-warn/badge-ok, khớp chuẩn; (2) mọi sềEquyết định nên đi
+  kèm timestamp "dữ liệu tính đến ngày" — SET-* hiện đã có `data-fd-ngay-tham-chieu` khắp nơi, khớp
   chuẩn sẵn.
 - GAP cụ thềEtìm thấy, đáng làm phiên sau: (1) **không màn SET-* nào có audit/change-history** (ai
-  đổi ngưỡng/hạn mức nào, lúc nào)  Ekiểm tra SET-CFO-02 (covenant), SET-SYS-04 (RBAC) xác nhận
+  đổi ngưỡng/hạn mức nào, lúc nào) — kiểm tra SET-CFO-02 (covenant), SET-SYS-04 (RBAC) xác nhận
   0 bảng lịch sử thay đổi; Ghostfolio/ERPNext đều coi đây là phần bắt buộc của settings quản trềE
-  tài chính. (2) Canva/mẫu KPI dashboard xác nhận thứ tự chuẩn "KPI card trên cùng ↁEtrend chart ↁE
-  chềEsềEsức khỏe"  Ekhớp [[feedback_timeseries_table_first]] đã áp dụng, không cần đổi.
+  tài chính. (2) Canva/mẫu KPI dashboard xác nhận thứ tự chuẩn "KPI card trên cùng →trend chart →
+  chềEsềEsức khỏe" — khớp [[feedback_timeseries_table_first]] đã áp dụng, không cần đổi.
 - ĐềExuất phiên sau (chưa làm): thêm 1 khối "Lịch sử thay đổi" (bảng: thời điểm · người · trường ·
-  giá trềEcũ→mới) vào các màn SET-CFO-02/03, SET-APAR-01, SET-SYS-04  Ecần BA xác nhận có nên thêm
+  giá trềEcũ→mới) vào các màn SET-CFO-02/03, SET-APAR-01, SET-SYS-04 — cần BA xác nhận có nên thêm
   field "modifiedBy/modifiedAt" vào FIXTURE hiện có hay không trước khi code (đổi fixture shape).
 Sources: https://deepwiki.com/ghostfolio/ghostfolio/7-admin-controls ·
 https://docs.firefly-iii.org/references/faq/firefly-iii/general/ ·
@@ -97,19 +97,19 @@ màn 0 console error.
 ```
 
 **Việc còn lại cho phiên sau:**
-1. Audit/change-history cho SET-CFO-02/03, SET-APAR-01, SET-SYS-04  Ecần BA quyết định fixture
+1. Audit/change-history cho SET-CFO-02/03, SET-APAR-01, SET-SYS-04 — cần BA quyết định fixture
    shape (`modifiedBy`/`modifiedAt`) trước khi code, không tự thêm field khi chưa hỏi.
-2. RBAC field-level hide (không chềEẩn menu) theo ma trận SET-SYS-04  Echưa áp dụng ngược lại các
+2. RBAC field-level hide (không chềEẩn menu) theo ma trận SET-SYS-04 — chưa áp dụng ngược lại các
    màn khác, cần khảo sát phạm vi trước khi làm (nhiều màn bềEảnh hưởng).
-3. R21: sweep 46/46 màn sau fix xác nhận CHềE4 màn có `.fd-vtable` (APAR-02/DATA-02/DATA-03  E
-   có từ trước, không đổi; CFO-08  Emới)  Ekhông màn nào khác tự nhiên phát sinh vtable ngoài ý
+3. R21: sweep 46/46 màn sau fix xác nhận CHềE4 màn có `.fd-vtable` (APAR-02/DATA-02/DATA-03 — 
+   có từ trước, không đổi; CFO-08 — mới) — không màn nào khác tự nhiên phát sinh vtable ngoài ý
    muốn, nhưng KHÔNG loại trừ khả năng còn màn khác có cấu trúc `.panel > .fd-l1-board` với <2
-   block nên chưa đủ ngưỡng kích hoạt R21  Enếu sau này thêm bảng/chart mới vào 1 board dạng đó,
+   block nên chưa đủ ngưỡng kích hoạt R21 — nếu sau này thêm bảng/chart mới vào 1 board dạng đó,
    R21 sẽ tự áp dụng đúng (đã sửa tại gốc hàm dùng chung, không phải patch riêng CFO-08).
 
 ---
 
-## Entry 2026-07-27b  EMÀN PHỤ (Setting+Intake, 28 màn) live audit + R21 vtable finding
+## Entry 2026-07-27b — MÀN PHỤ (Setting+Intake, 28 màn) live audit + R21 vtable finding
 
 ```
 Live CDP audit riêng 28 màn setting/intake (chart 0ÁE + nút id click-test, alert/confirm
@@ -117,28 +117,28 @@ stubbed đềEtránh treo headless). Kết quả: 0 nút lỗi JS; chart 0ÁE gi
 sau các fix trước đó).
 Sửa thêm:
 - FIN030 (SET-CFO-01): getElementById dùng SAI id 'ech-setcfo01-Chi phí vốn bình quân (WACC)'
-  (chuỗi có dấu cách/ngoặc  Eauto-expand VN-terms lỡ áp vào bên trong string literal id thay vì
-  chềEtext hiển thềE trong khi id thật trong HTML là 'ech-setcfo01-cpvbq' ↁEchart xu hướng WACC
+  (chuỗi có dấu cách/ngoặc — auto-expand VN-terms lỡ áp vào bên trong string literal id thay vì
+  chềEtext hiển thềE trong khi id thật trong HTML là 'ech-setcfo01-cpvbq' →chart xu hướng WACC
   8 quý KHÔNG BAO GIềEvẽ. Sửa đúng id. Quét toàn corpus không thấy thêm case tương tự.
 - FIN020 (MAIN-DATA-04), FIN034 (SET-APAR-01): thêm hashchange listener gọi lại paint()/
-  paintChart() khi user vào đúng màn  ENHƯNG verify live vẫn FAIL (hasInstanceByDom vẫn false
-  sau khi điều hướng thật, kềEcả dispatch hashchange thủ công). CHƯA rõ nguyên nhân  Ekhông phải
+  paintChart() khi user vào đúng màn — NHƯNG verify live vẫn FAIL (hasInstanceByDom vẫn false
+  sau khi điều hướng thật, kềEcả dispatch hashchange thủ công). CHƯA rõ nguyên nhân — không phải
   park/show (đã loại trừ), không phải thiếu echarts global. Còn 2 chart này KHÔNG hiển thềE
   cần điều tra tiếp phiên sau (có thềEdo biến closure bềEtiêu thụ 1 lần, hoặc guard khác trong
   chính hàm paint chưa lần ra).
 
-R21 rule finding (theo yêu cầu user, kèm ảnh chụp): rule "≥2 table ↁEtab-nav  Econtent
-(.fd-vtable)" ĐÁECÁESẴN từ trước (Gate #21, 02_recursive-deployment R21)  Ekhông phải thiếu
+R21 rule finding (theo yêu cầu user, kèm ảnh chụp): rule "≥2 table →tab-nav — content
+(.fd-vtable)" ĐÁECÁESẴN từ trước (Gate #21, 02_recursive-deployment R21) — không phải thiếu
 rule, mà nhiều màn ĐANG VI PHẠM nó. Ví dụ vi phạm xác nhận: MAIN-CFO-08 tab "EFN & Pro forma"
 xếp chồng ≥3 khối table/table-chart (Tham sềEPro forma, ĐềEnhạy EFN, EFN thực tế theo kỳ) không
-qua .fd-vtable  Euser chụp ảnh đối chiếu với ví dụ ĐÚNG chuẩn đã có sẵn (MAIN-APAR-02, khối
-data-fd-vtable-label "SềEngày trả tiền bình quân (DPO)  Etuổi nợ"). Đọc kỹ cơ chế
+qua .fd-vtable — user chụp ảnh đối chiếu với ví dụ ĐÚNG chuẩn đã có sẵn (MAIN-APAR-02, khối
+data-fd-vtable-label "SềEngày trả tiền bình quân (DPO) — tuổi nợ"). Đọc kỹ cơ chế
 applyVerticalTableTabs/pushL1NumberHosts (product-modals.js dòng ~727-870, ~1116-1160): mảng
-selector rất phức tạp, nhiều lớp fallback theo `:scope >` (chềEbắt con trực tiếp)  ECFO-08's
+selector rất phức tạp, nhiều lớp fallback theo `:scope >` (chềEbắt con trực tiếp) — CFO-08's
 panel-efn nằm lồng trong .tabs>.panel bên trong .fd-l1-board, KHÔNG chắc khớp bất kỳ pattern
 `:scope >` nào hiện có. Thử thêm data-fd-vtable-label trực tiếp rồi RÚT LẠI vì không có cách
-verify visual nhanh (không có browser thật, chềECDP text-probe)  Etránh commit fix chưa kiểm
-chứng được. CHƯA SỬA  Ecần: (a) xác nhận chính xác selector nào khớp panel lồng trong tab, (b)
+verify visual nhanh (không có browser thật, chềECDP text-probe) — tránh commit fix chưa kiểm
+chứng được. CHƯA SỬA — cần: (a) xác nhận chính xác selector nào khớp panel lồng trong tab, (b)
 hoặc mềErộng pushL1NumberHosts thêm 1 selector `:scope .panel.show > .fd-l1-board` (an toàn,
 additive) rồi verify bằng ảnh chụp/video thật (browser thường, không phải CDP headless).
 Build 733,5KB; Gate #27/28/29 PASS 0 vi phạm.
@@ -149,47 +149,47 @@ spa/_tools/_cdp-run-secondary-audit.js, spa/_probe_secondary_audit.js].
 **Việc còn lại cho phiên sau (rõ ràng, có địa chềEcụ thềE:**
 1. 2 chart 0ÁE chưa sửa được: MAIN-DATA-04 (`ech-data04`), SET-APAR-01 (`setapar01-chart`).
 2. R21 vtable chưa áp dụng lại cho MAIN-CFO-08 (và có thềEcòn màn khác có tab-trong-tab tương
-   tự)  Ecần công cụ verify visual thật (browser thường / screenshot), không chềECDP text-probe.
-3. Nghiên cứu mã nguồn mềEGitHub/Canva cho pattern setting/admin panel  Euser yêu cầu, CHƯA bắt
+   tự) — cần công cụ verify visual thật (browser thường / screenshot), không chềECDP text-probe.
+3. Nghiên cứu mã nguồn mềEGitHub/Canva cho pattern setting/admin panel — user yêu cầu, CHƯA bắt
    đầu (việc lớn, cần phiên riêng).
 
 ---
 
-## Entry 2026-07-26  ELIVE CLICK-AUDIT (CDP) + SIM WIRING + CHART-RENDER ROOT-CAUSE FIXES
+## Entry 2026-07-26 — LIVE CLICK-AUDIT (CDP) + SIM WIRING + CHART-RENDER ROOT-CAUSE FIXES
 
 ```
 Chạy audit THẬT qua headless Chrome (CDP), click từng modal/tab trên 45 màn thay vì chềEđọc
-static HTML  Ebắt được lớp lỗi static audit không thấy:
+static HTML — bắt được lớp lỗi static audit không thấy:
 
 1) FIN008 (CFO-01): nút "Thử giả định" mềEmodal RỖNG hoàn toàn (openSim() fallback "Màn này
-   chưa có khối thử giả định gắn sẵn"  Ethiếu hẳn <section class="dd-sim" data-fd-sim-panel>).
+   chưa có khối thử giả định gắn sẵn" — thiếu hẳn <section class="dd-sim" data-fd-sim-panel>).
    Thêm dd-sim + slider biên LN, công thức đúng DuPont (ROE scale theo margin, SGR theo
-   retention 37%)  Everify tay qua CDP: delta=-1.5 ↁEROE 15,1%/SGR 5,9%/gap +2,3āE khớp
+   retention 37%) — verify tay qua CDP: delta=-1.5 →ROE 15,1%/SGR 5,9%/gap +2,3āE khớp
    chính xác công thức.
-2) FIN002/007/009/012: sim-panel CÁETHẬT nhưng slider KHÔNG WIRE (kéo không đổi sềE  Eapar01
+2) FIN002/007/009/012: sim-panel CÁETHẬT nhưng slider KHÔNG WIRE (kéo không đổi sềE — apar01
    (FIN006) và cfo04 (FIN011) đã đúng chuẩn, dùng làm template. Wire cả 4: FIN002 (thu chậm/
-   chi tăng ↁEtiền khả dụng), FIN007 (kéo trả sớm ↁEbunching, + sửa nhầm 890tr/1,45tỷ trong
-   focus text + chart sai dữ liệu aging thay vì lịch tuần), FIN009 (mức dùng hạn mức ↁEDSCR/
-   headroom, phát hiện breach khi >~90%), FIN012 (nhu cầu vốn thêm ↁEdư nợ/room VB-11/DSCR).
+   chi tăng →tiền khả dụng), FIN007 (kéo trả sớm →bunching, + sửa nhầm 890tr/1,45tỷ trong
+   focus text + chart sai dữ liệu aging thay vì lịch tuần), FIN009 (mức dùng hạn mức →DSCR/
+   headroom, phát hiện breach khi >~90%), FIN012 (nhu cầu vốn thêm →dư nợ/room VB-11/DSCR).
 3) FIN003 (CF-02): 4 tab kịch bản (Cơ sềEThận trọng/Lạc quan/Áp lực) bên trong Sim modal toggle
-   panel NẰM NGOÀI dd-sim (background L1, không thấy được trong modal)  Eclick tab không đổi
+   panel NẰM NGOÀI dd-sim (background L1, không thấy được trong modal) — click tab không đổi
    gì thấy được. Vá: tab click cập nhật trực tiếp bảng impact trong modal bằng đúng sềEliệu
    thật đã có sẵn ềE4 panel orphan (đáy 13W/ngưỡng/so Cơ sềE.
-4) ROOT CAUSE #1  E10 file chart-box KHÔNG có class chart-host (FIN017/018/019/020/021/022/
-   024/030/035/036, đa sềEmàn DATA-*/SET-DATA-*  Eđúng nhóm "màn phụ" user báo cáo) ↁEnằm
-   ngoài selector của polishPairCharts() ↁEkhông bao giềEresize ↁE0ÁE vĩnh viềE. Sửa: bọc lại
+4) ROOT CAUSE #1–10 file chart-box KHÔNG có class chart-host (FIN017/018/019/020/021/022/
+   024/030/035/036, đa sềEmàn DATA-*/SET-DATA-* — đúng nhóm "màn phụ" user báo cáo) →nằm
+   ngoài selector của polishPairCharts() →không bao giềEresize →0ÁE vĩnh viềE. Sửa: bọc lại
    đúng cấu trúc chart-box (wrapper) > chart-host (target, có id) cho cả 10.
-5) ROOT CAUSE #2  ECSS specificity: park() (applyMainBonePark) set data-fd-park="evidence" lên
-   CẢ panel tab đang .show (không check trước) ↁE`body.fd-product [data-fd-park] {display:none}`
+5) ROOT CAUSE #2 — CSS specificity: park() (applyMainBonePark) set data-fd-park="evidence" lên
+   CẢ panel tab đang .show (không check trước) →`body.fd-product [data-fd-park] {display:none}`
    (3 selector) thắng `.panel.show {display:flex}` (2 selector) dù JS đã toggle .show đúng.
    Sửa root: park() bềEqua el đã có class "show"; thêm generic click-delegate cho
-   `.tabs > .tab` (product-modals.js)  Esau mỗi lần click tab thường (không chềEmodal): gỡ
+   `.tabs > .tab` (product-modals.js) — sau mỗi lần click tab thường (không chềEmodal): gỡ
    data-fd-park còn sót trên panel.show + gọi polishPairCharts(tabHost) resize thật (không
    patch grid/series như 5 lớp pair cũ, tránh đổi thiết kế riêng từng màn).
-6) Verify: click-audit CDP trước/sau  Emodal-did-not-open 0ↁE, empty-modal 1ↁE, empty-modal-tab
-   1ↁE, zero-size chart 15ↁE (còn lại: CFO-02 zscore/covenant tab  Epanel mất .show lúc runtime
+6) Verify: click-audit CDP trước/sau — modal-did-not-open 0→, empty-modal 1→, empty-modal-tab
+   1→, zero-size chart 15→ (còn lại: CFO-02 zscore/covenant tab — panel mất .show lúc runtime
    do nguyên nhân KHÁC ROOT CAUSE #2, chưa chẩn đoán xong; CFO-03 Monte Carlo tab; CFO-04 wc
-   tab; SET-APAR-01 2 tab  ECHƯA SỬA, cần điều tra riêng tiếp).
+   tab; SET-APAR-01 2 tab — CHƯA SỬA, cần điều tra riêng tiếp).
 Build (node) 733,5KB; Gate #27/28/29 PASS 0 vi phạm sau mỗi bước.
 UI_FILES=[FIN008/*, FIN002/screen.js, FIN007/*, FIN009/screen.js, FIN012/screen.js,
 FIN003/screen.js, FIN017/018/019/020/021/022/024/030/035/036/section.html,
@@ -198,123 +198,123 @@ spa/_tools/_cdp-run-click-audit.js, spa/_probe_click_audit.js, spa/_tools/_cdp-q
 ```
 
 **Hard wall mới:** (a) mọi `.chart-box` chứa chart PHẢI có `<div class="chart-host" id="ech-...">`
-lồng bên trong, không gộp 1 div  EpolishPairCharts() chềEthấy `.chart-host`. (b) không được
-`setAttribute("data-fd-park", ...)` lên phần tử đã có class `show`  Ekiểm tra `park()` trước khi
+lồng bên trong, không gộp 1 div — polishPairCharts() chềEthấy `.chart-host`. (b) không được
+`setAttribute("data-fd-park", ...)` lên phần tử đã có class `show` — kiểm tra `park()` trước khi
 thêm logic park mới ềEbất kỳ đâu khác trong product-modals.js.
 
 **Việc còn lại (chưa xong, không được báo "đã xong"):** 7 chart 0ÁE còn sót (CFO-02 ÁE, CFO-03,
-CFO-04, SET-APAR-01 ÁE) cần chẩn đoán riêng  Ekhông cùng nguyên nhân với ROOT CAUSE #1/#2 đã
+CFO-04, SET-APAR-01 ÁE) cần chẩn đoán riêng — không cùng nguyên nhân với ROOT CAUSE #1/#2 đã
 sửa. Yêu cầu user (2026-07-27) tiếp tục đềEquy màn setting/phụ + tham khảo mã nguồn mềEGitHub/
-Canva theo tiêu chí tài chính  ECHƯA BẮT ĐẦU, việc của phiên sau.
+Canva theo tiêu chí tài chính — CHƯA BẮT ĐẦU, việc của phiên sau.
 
 ---
 
-## Entry 2026-07-26  E10-WAVE FINANCIAL-MEANING RECURSION (rule 01-constitution/06)
+## Entry 2026-07-26–10-WAVE FINANCIAL-MEANING RECURSION (rule 01-constitution/06)
 
 ```
 Chạy đủ 10 wave theo master rule mới (financial-decision-intelligence) trên toàn bềE48 màn:
 W1 H1/focus re-verify 48/48 xanh (baseline sau fix defer-header trước).
 W2 Cross-screen number consistency: WACC 11,1%/11,15 (CFO-01/03/06/SET-CFO-01), dư địa trả nợ
-   8% (CFO-02/05/08/SET-CFO-02/modal FIN009C  E5 nơi khớp tuyệt đối cùng công thức
-   (thực tế−sàn)/sàn = 1,35ÁE1,25ÁEDSCR), SGR 7,4%/payout 63% (CFO-01/08/09)  Etất cả khớp.
-W3 Formula correctness  Esoát tay 3 model phức tạp nhất:
-   (a) DuPont CFO-01 (FIN008): phát hiện BUG thật  Echart/JS roe=[...115,130] không khớp
+   8% (CFO-02/05/08/SET-CFO-02/modal FIN009C — 5 nơi khớp tuyệt đối cùng công thức
+   (thực tế−sàn)/sàn = 1,35ÁE1,25ÁEDSCR), SGR 7,4%/payout 63% (CFO-01/08/09) — tất cả khớp.
+W3 Formula correctness — soát tay 3 model phức tạp nhất:
+   (a) DuPont CFO-01 (FIN008): phát hiện BUG thật — chart/JS roe=[...115,130] không khớp
        margin×turnover×leverage/10000 (lệch ~6-8 điểm chềEsềEềE2 quý gần nhất, làm sai kết luận
        driver). Sửa roe=[100,104,107,111,113,119,123,124] (đúng tích 3 nhân tềE + legend
-       "(100ↁE24)". File: FIN008/screen.js, FIN008/section.html.
+       "(100→24)". File: FIN008/screen.js, FIN008/section.html.
    (b) WACC/CAPM SET-CFO-01 (FIN030): verify tay Re=Rf+β(Rm−Rf)=4,2+1,15ÁE,5=12,825 ✁E Rd sau
        thuế có áp trần lãi vay NāE32/2020 (30% EBITDA, vượt trần không có lá chắn thuế) =
        9,8%×[(13,5/15)ÁE,8+(1,5/15)ÁE]=8,036≁E,04 ✁E WACC=0,65ÁE2,825+0,35ÁE,036=11,148≁E1,15 ✁E
-        Eđúng, không sửa.
-   (c) EFN CFO-08 (FIN015): 14.592.000.000 làm tròn đúng "14,6 tỷ" khắp màn  Eđúng, không sửa.
-W4 Time-series-first  Eđã phủ bởi audit cấu trúc (chart luôn kèm bảng, không KPI trơ trọi).
-W5 Evidence tabs  Espot-check APAR-01: 3 tab (Top khách/Aging/Chuỗi 24 tháng) nội dung phân biệt
+ — đúng, không sửa.
+   (c) EFN CFO-08 (FIN015): 14.592.000.000 làm tròn đúng "14,6 tỷ" khắp màn — đúng, không sửa.
+W4 Time-series-first — đã phủ bởi audit cấu trúc (chart luôn kèm bảng, không KPI trơ trọi).
+W5 Evidence tabs — spot-check APAR-01: 3 tab (Top khách/Aging/Chuỗi 24 tháng) nội dung phân biệt
    thật, không lặp.
-W6 Threshold realism  Econcentration 50%, DSCR floor 1,25ÁE FX hạn mức 500K USD, bunching 35%  E
+W6 Threshold realism — concentration 50%, DSCR floor 1,25ÁE FX hạn mức 500K USD, bunching 35% — 
    hợp lý cho SME VN, không sửa.
-W7 Decision chain wiring  Equét toàn bềEhref="#..." trên 48 màn: 0 broken link.
-W8 Re-audit ngữ pháp UI sau fix  Evẫn 48/48 PASS, không regression.
-W9 Build (node port) 729,8KB + Gate #27/28/29 PASS 0 vi phạm; smoke grep xác nhận fix "100ↁE24"
+W7 Decision chain wiring — quét toàn bềEhref="#..." trên 48 màn: 0 broken link.
+W8 Re-audit ngữ pháp UI sau fix — vẫn 48/48 PASS, không regression.
+W9 Build (node port) 729,8KB + Gate #27/28/29 PASS 0 vi phạm; smoke grep xác nhận fix "100→24"
    đã lên spa.html.
 UI_FILES=[FIN008/screen.js,FIN008/section.html,spa/_tools/_audit-decision-grammar.js].
 ```
 
 **Hard wall:** DuPont/identity-based chart (margin×turnover×leverage=ROE) phải tự kiểm chứng tích
-sềEtrước khi hardcode FIXTURE  E1 pattern lỗi này nếu lặp lại ềEmodel nhân tềEkhác (Altman,
+sềEtrước khi hardcode FIXTURE — 1 pattern lỗi này nếu lặp lại ềEmodel nhân tềEkhác (Altman,
 DuPont mềErộng 5 bước…) thì thăng thành Gate mới.
 
 ---
 
-## Entry 2026-07-26  EDECISION-GRAMMAR AUDIT 48/48 + DEFER-HEADER FIX (4 screens)
+## Entry 2026-07-26 — DECISION-GRAMMAR AUDIT 48/48 + DEFER-HEADER FIX (4 screens)
 
 ```
 Audit toàn bềE48 SPA screens (script mới _tools/_audit-decision-grammar.js) đối chiếu
 Reference UX/Focus Pattern: dd-header, dd-position 5 cột, 1 btn-primary trong
 fd-primary-focus__actions, không hash-jump L1, chart luôn kèm bảng. Kết quả cấu trúc:
-48/48 PASS (không sửa gì  Ecorpus đã đúng chuẩn). Đối chiếu tiếp nội dung H1 + câu
-"Việc cần làm" toàn bềE48 màn (script _extract_qa)  Ephát hiện 4/4 màn data-dd-role=
+48/48 PASS (không sửa gì — corpus đã đúng chuẩn). Đối chiếu tiếp nội dung H1 + câu
+"Việc cần làm" toàn bềE48 màn (script _extract_qa) — phát hiện 4/4 màn data-dd-role=
 "defer" (MAIN-CFO-03 NPV dự án, CFO-06 M&A, CFO-07 Benchmark ngành, CFO-09 CềEtức)
-KHÔNG có dd-header/H1  E100% pattern lặp trong nhóm role defer (vi phạm Composition
+KHÔNG có dd-header/H1–100% pattern lặp trong nhóm role defer (vi phạm Composition
 Template §0.2: Main header = required mọi role). Fix: thêm <header class="dd-header">
 + kicker "Tham chiếu · ngoài lềEtrình ngày" + H1 câu hỏi quyết định thật (dựa nội dung
 sẵn có: NPV/IRR biên an toàn, ngưỡng thông báo tập trung kinh tế VB-15, percentile
-ngành, payout ratio) cho cả 4 FIN010/013/014/016. Không đổi nội dung khác  Esurgical.
+ngành, payout ratio) cho cả 4 FIN010/013/014/016. Không đổi nội dung khác — surgical.
 Build (node port build-spa.js, máy không có pwsh) 729.8KB; Gate #27/28/29 PASS 0 vi phạm.
 UI_FILES=[FIN010,FIN013,FIN014,FIN016,spa/_tools/build-spa.js,
 spa/_tools/_audit-decision-grammar.js].
 ```
 
-**Hard wall:** mọi role (kềEcả defer/explore) bắt buộc có dd-header + H1 câu hỏi  Ekhông
+**Hard wall:** mọi role (kềEcả defer/explore) bắt buộc có dd-header + H1 câu hỏi — không
 đềEmàn nào mềEthẳng vào KPI/bảng mà không định hướng câu hỏi trước · no spa hand-edit.
 
 ---
 
-## Entry 2026-07-26  EINTAKE+NUÔI LIVE COMPLETE (BUTTON_CONTRACT · dataset dày)
+## Entry 2026-07-26 — INTAKE+NUÔI LIVE COMPLETE (BUTTON_CONTRACT · dataset dày)
 
 ```
 INTAKE+NUÔI LIVE COMPLETE; button_dead=0;
 Chose MAIN-DATA-03: Sync/Nạp/Kiểm tra/Xuất/Queue đổi KPI+bảng+chart+asOf;
-learn Firefly/Actual/OpenBB/Beancount/GE ↁEPREVIEW 12+1 lỗi;
+learn Firefly/Actual/OpenBB/Beancount/GE →PREVIEW 12+1 lỗi;
 EXPAND DATA-01..06 · GOV · SET-DATA/CF/CFO/SYS/FORM;
-CLICK: Đồng bộ�Engày+queueↁEchart; Nạp→modal 12 dòng 1 lỗi; Nạp nhápↁEdòng;
-rebuild 730.6KB; UI_FILES=[FIN017 E25,027 E45,scan-intake-live]; no-ask.
+CLICK: Đồng bộ — ngày+queue→chart; Nạp→modal 12 dòng 1 lỗi; Nạp nháp→dòng;
+rebuild 730.6KB; UI_FILES=[FIN017–25,027–45,scan-intake-live]; no-ask.
 ```
 
 **Hard wall:** cấm nút chềEtoast · cấm modal trống · cấm SEAL thiếu dataset ≥8 · no spa hand-edit
 
 ---
 
-## Entry 2026-07-26  ECOLOR-TOKEN COMPLETE (1 hềEtoken · cấm hex tay)
+## Entry 2026-07-26 — COLOR-TOKEN COMPLETE (1 hềEtoken · cấm hex tay)
 
 ```
 COLOR-TOKEN COMPLETE; color_hardcode_fail=0 toàn src/FIN*;
 Chose SET-CFO-01: thead --panel-2/--ink; col-current inset --brand (không nhuộm);
 kết quả table‖ECharts 8Q; pipeline VN; card--warn-edge token;
-EXPAND fix-color-tokens.py ↁEFIN* section/css + spa-product thead/focus;
+EXPAND fix-color-tokens.py →FIN* section/css + spa-product thead/focus;
 rebuild 764.5KB; :root không đổi giá trềE
-UI_FILES=[FIN030,spa-product.css,FIN002 E33 hex→token,_tools/fix-color-tokens]; no-ask.
+UI_FILES=[FIN030,spa-product.css,FIN002–33 hex→token,_tools/fix-color-tokens]; no-ask.
 ```
 
 **Hard wall:** cấm `background:#` / `color:#` trong FIN section/css · header bảng không --brand đặc · màu chềEmang nghĩa · no spa hand-edit
 
 ---
 
-## Entry 2026-07-26  EVN-TEXT + NO-BLANK COMPLETE (L1 Việt · board có sềE
+## Entry 2026-07-26 — VN-TEXT + NO-BLANK COMPLETE (L1 Việt · board có sềE
 
 ```
 VN-TEXT + NO-BLANK COMPLETE; jargon_fail=0; blank_fail=0;
-Chose MAIN-CFO-02: Position table EQ chart; caption VN; tabs/modals A–C filled;
-fixture ROOM_8Q; tips ↁEtiếng Việt; blank cards CFO-06 E9 filled;
+Chose MAIN-CFO-02: Position table — Q chart; caption VN; tabs/modals A–C filled;
+fixture ROOM_8Q; tips →tiếng Việt; blank cards CFO-06–9 filled;
 EXPAND bulk VN toàn FIN* + SET; inventory-vn-blank=0/0;
 CLICK_PROOF_PASS; rebuild 762KB;
-UI_FILES=[FIN009,FIN009A–C,FIN006,FIN007,FIN002,FIN003,FIN012 E16,…,fixtures,product-interaction]; no-ask.
+UI_FILES=[FIN009,FIN009A–C,FIN006,FIN007,FIN002,FIN003,FIN012–16,…,fixtures,product-interaction]; no-ask.
 ```
 
-**Hard wall:** cấm jargon trần trên L1 · cấm tab/board có tên mà trống · cấm SEAL thiếu fixture ≥5 E · no spa hand-edit
+**Hard wall:** cấm jargon trần trên L1 · cấm tab/board có tên mà trống · cấm SEAL thiếu fixture ≥5 —  · no spa hand-edit
 
 ---
 
-## Entry 2026-07-26  EZONE1-MODAL COMPLETE (Vùng1 cửa duy nhất · logic→modal)
+## Entry 2026-07-26 — ZONE1-MODAL COMPLETE (Vùng1 cửa duy nhất · logic→modal)
 
 ```
 ZONE1-MODAL COMPLETE; zone1_orphan_fail=0;
@@ -328,7 +328,7 @@ UI_FILES=[FIN021,FIN018,FIN019,FIN020,FIN022,FIN014,_tools/inventory-zone1]; R17
 
 ---
 
-## Entry 2026-07-26  EFIN-UI-VIZ COMPLETE (cấm list chữ · table‖chart TCTD)
+## Entry 2026-07-26 — FIN-UI-VIZ COMPLETE (cấm list chữ · table‖chart TCTD)
 
 ```
 FIN-UI-VIZ COMPLETE; text_only_fail=0;
@@ -344,7 +344,7 @@ UI_FILES=[FIN012,FIN012A–D,FIN005D,inventory-text-only,click-proof]; R4/15/23 
 
 ---
 
-## Entry 2026-07-26  EUI-RULE COMPLETE (VOID machine ÁE0 · fill blank surfaces)
+## Entry 2026-07-26 — UI-RULE COMPLETE (VOID machine ÁE0 · fill blank surfaces)
 
 ```
 UI-RULE COMPLETE; prior probe-only COMPLETE VOID;
@@ -359,7 +359,7 @@ rebuild 715.7KB; UI_FILES=[FIN002,003,006,007,009,012,034,spa-product.css]; no-a
 
 ---
 
-## Entry 2026-07-26  ERECURSIVEÁE0 COMPLETE (WALK SURFACE · blank=0)
+## Entry 2026-07-26 — RECURSIVEÁE0 COMPLETE (WALK SURFACE · blank=0)
 
 ```
 RECURSIVEÁE0 COMPLETE; surface_blank_found=[]; inventory TOTAL=63 BLANK=0;
@@ -373,11 +373,11 @@ rebuild 708.3KB; audit_modal=36; audit_set=21; no-ask.
 
 ---
 
-## Entry 2026-07-26  ERECURSIVEÁE0 COMPLETE (UI-diff cycle · SET+MAIN+MODAL)
+## Entry 2026-07-26 — RECURSIVEÁE0 COMPLETE (UI-diff cycle · SET+MAIN+MODAL)
 
 ```
 RECURSIVEÁE0 COMPLETE; sealed_ok=[SET-*, MAIN-CF/APAR/CFO/DATA-03/HOME, MAIN-*::modal A–D];
-UI_FILES verified waves1 E: FIN001,FIN002,FIN003,FIN004,FIN005,FIN006,FIN006A,FIN007,FIN009,FIN009A,FIN019,FIN019C,FIN037,FIN038,FIN044 + §1.7;
+UI_FILES verified waves1 — : FIN001,FIN002,FIN003,FIN004,FIN005,FIN006,FIN006A,FIN007,FIN009,FIN009A,FIN019,FIN019C,FIN037,FIN038,FIN044 + §1.7;
 models_adopted=[Firefly/Ghostfolio,Miller-Orr,DSCR,FX-band±5%,aging/util];
 viz_patterns=[dd-position+focus,ECharts+filter,Sync-asOf,KPI-period,sim-range];
 lessons_count=4; rules_cleaned=[§1.7 UI-diff,spa-de-quy doc-only];
@@ -389,7 +389,7 @@ rebuild 702.3KB modals=68; Feature+live OK; SOURCE↔UI paired; N1–N6=infra; D
 
 ---
 
-## Entry 2026-07-26  ERECURSIVEÁE0 COMPLETE (SET + MAIN + MODAL prior arc)
+## Entry 2026-07-26 — RECURSIVEÁE0 COMPLETE (SET + MAIN + MODAL prior arc)
 
 ```
 RECURSIVEÁE0 COMPLETE; sealed_ok=[SET-*, MAIN-CF/APAR/CFO/DATA-03/HOME, MAIN-*::modal A–D]; open_gaps=0; Feature+live @ SET+MAIN+MODAL; SOURCE↔UI paired (2%/2,4% · 80% · 2,31 · 15%); audit_modal UNSEAL=0 PASS=36; audit_set UNSEAL=0 PASS=21; FIN019A–D+FIN001B registry; rebuild 699.3KB modals=68; rules_cleaned=[spa-de-quy SET+MAIN+MODAL, §1.6, FIN019 ADR revoked]; Decision seals OK; Sim✕TruthStore; superseded by UI-diff cycle above.
@@ -399,7 +399,7 @@ RECURSIVEÁE0 COMPLETE; sealed_ok=[SET-*, MAIN-CF/APAR/CFO/DATA-03/HOME, MAIN-*:
 
 ---
 
-## Entry 2026-07-26  ERECURSIVE ÁE0 Wave 2 (SET-DATA-03 ↁEMAIN-CF-01 / MAIN-DATA-03)
+## Entry 2026-07-26 — RECURSIVE ÁE0 Wave 2 (SET-DATA-03 →MAIN-CF-01 / MAIN-DATA-03)
 
 ```
 WAVE 2/10; SET-DATA-03↔MAIN-CF-01+MAIN-DATA-03 SOURCE↔UI paired; Position recon materiality 2%/live 2,4% data-fd-recon; S1–S5+recon-queue live cite SET-DATA-03; FIN002+FIN019 FEATURE_DETAIL role:main DATA_FLOW+interaction_loop; DECISION_PARAM_TIP+SECONDARY_BRIEF cite SET-DATA-03 2%/2,4%; MAIN-DATA-03::modals deferred→Wave9 FIN019A–D; no spa hand-edit; rebuild.
@@ -409,7 +409,7 @@ WAVE 2/10; SET-DATA-03↔MAIN-CF-01+MAIN-DATA-03 SOURCE↔UI paired; Position re
 
 ---
 
-## Entry 2026-07-26  EModal waves 4 E (remaining MAIN packs)
+## Entry 2026-07-26 — Modal waves 4 —  (remaining MAIN packs)
 
 ```
 WAVE-4; FIN002A/D + FIN003A/D Feature+live; MAIN-CF-01/02 result+guide; fixture 2,31+DATA-03 2%; forbid_regress data-fd-recon/twcf OK; rebuild.
@@ -422,7 +422,7 @@ WAVE-7; FIN009D + FIN001A/C/D Feature+live; HOME KPIs+DSCR head 8%/watch 15%; CF
 
 ---
 
-## Entry 2026-07-26  ERECURSIVEÁE0 COMPLETE (SET Feature+live prior arc  Esuperseded)
+## Entry 2026-07-26 — RECURSIVEÁE0 COMPLETE (SET Feature+live prior arc — superseded)
 
 ```
 RECURSIVEÁE0 COMPLETE (SET-arc); sealed_ok=[SET-* Feature+live]; models_adopted=[Miller-Orr,Baumol,CAPM/WACC,DSCR,IFRS7-conc,GE-thresholds]; viz_patterns=[period-table,util-bar+markLine,quality-queue,WACC-live,feed-preview]; open_gaps=0 (SET only); N1–N6=infra; Decision seals preserved; superseded 2026-07-26 by SET+MAIN+MODAL then UI-diff cycle.
@@ -432,11 +432,11 @@ RECURSIVEÁE0 COMPLETE (SET-arc); sealed_ok=[SET-* Feature+live]; models_adopted
 
 ---
 
-## Entry 2026-07-26  ERECURSIVE ÁE0 Waves 6 E (Decision T5 + SYS/FORM)
+## Entry 2026-07-26 — RECURSIVE ÁE0 Waves 6 —  (Decision T5 + SYS/FORM)
 
 ```
 WAVE-6; Chose MAIN-CF-02 (gap threshold 2,0≠fixture 2,31); +MAIN-APAR-01 +MAIN-CFO-02; FdDecisionFixtures; DECISION_PARAM_TIP cite 2,31/80%/15%; ECharts markLine policy; CF02_SAFETY_BN=2.31; data-fd-twcf/cov/ar preserved; no spa hand-edit; rebuild 660KB.
-WAVE-7; FIN038 E43 + FIN024 E25 fixture snap blocks; asOf stamp via FdDecisionFixtures.boot; feed-preview quotes fixture fields (SYS-05 asOf live); src only; rebuild.
+WAVE-7; FIN038–43 + FIN024–25 fixture snap blocks; asOf stamp via FdDecisionFixtures.boot; feed-preview quotes fixture fields (SYS-05 asOf live); src only; rebuild.
 WAVE-8; Setting «Giả định» sole badge=0 (only anti-sole N4 note SET-CF-02); SETTING_FEEDS verified; live fd-param-tip refresh on hashchange; no COMPLETE claim.
 ```
 
@@ -448,7 +448,7 @@ WAVE-8; Setting «Giả định» sole badge=0 (only anti-sole N4 note SET-CF-02
 NURTURE LIVE COMPLETE; all Feature Detail + interaction loops verified; data sống trên UI; no-ask.
 ```
 
-**Re-audit gate** (`_tools/audit-nurture-live.py`): FEATURE_DETAIL + DATA_FLOW + interaction_loop · ≥2 live cats · **feed-preview** · ≥2 agg signals · 0 dead chart ↁE**UNSEAL=0 PASS=21**  
+**Re-audit gate** (`_tools/audit-nurture-live.py`): FEATURE_DETAIL + DATA_FLOW + interaction_loop · ≥2 live cats · **feed-preview** · ≥2 agg signals · 0 dead chart →**UNSEAL=0 PASS=21**  
 **Unseal→fix:** SYS-01 labels agg live · SYS-04 filter+recolor · SYS-07 surface agg · 21ÁEDecision feed-preview · DATA-01 pack readiness · probe APAR/CF-02/CFO/DATA  
 **Hard wall:** không chip-only N1–N6 · Lưu nháp ≠ CERT · E=΁E· Decision seals OK  
 **Rebuild:** spa.html 654.7 KB
@@ -459,19 +459,19 @@ NURTURE-LIVE; continuing→TERMINATION; audit UNSEAL=0/21; feed-previewÁE1; pro
 
 ---
 
-## Entry 2026-07-26  ENURTURE LIVE (premature COMPLETE voided  Ere-opened)
+## Entry 2026-07-26 — NURTURE LIVE (premature COMPLETE voided — re-opened)
 **Rebuild:** spa.html 643 KB
 
 ---
 
-## Entry 2026-07-26  ENURTURE-LIVE FEATURE DETAIL (CFO·SYS·FORM)
+## Entry 2026-07-26 — NURTURE-LIVE FEATURE DETAIL (CFO·SYS·FORM)
 
 ```
 NURTURE-LIVE; SET-CFO-01; F1=WACC recompute+Rf ΁Echip; F2=col-current highlight+save flash; live_effect=2; Lưu nháp≠CERT; src/FIN030 only.
 NURTURE-LIVE; SET-CFO-02; F1=headroom watch→WATCH/OK preview; F2=LGD ΁Evs baseline 45; live_effect=2; Lưu nháp≠CERT; src/FIN031 only.
 NURTURE-LIVE; SET-CFO-03; F1=util slider→avail sim+han muc highlight; F2=rate→recalc limits; live_effect=2; Lưu nháp≠CERT; src/FIN032 only.
 NURTURE-LIVE; SET-CFO-04; F1=breach threshold preview; F2=save history ΁Ecancel restore; live_effect=2; Lưu nháp≠CERT; src/FIN033 only.
-NURTURE-LIVE; SET-SYS-01..07; SYS01 TT99 remap banner+save; SYS02 tax year+΁E SYS03 CoA row+filter; SYS04 RBAC count; SYS05 asOf preview+flash; SYS07 format sample; live_effect≥2 each; Lưu nháp≠CERT; src/FIN038 E43.
+NURTURE-LIVE; SET-SYS-01..07; SYS01 TT99 remap banner+save; SYS02 tax year+΁E SYS03 CoA row+filter; SYS04 RBAC count; SYS05 asOf preview+flash; SYS07 format sample; live_effect≥2 each; Lưu nháp≠CERT; src/FIN038–43.
 NURTURE-LIVE; MAIN-FORM-01; F1=row→detail Decision feed; F2=status filter count; live_effect=2; src/FIN024.
 NURTURE-LIVE; MAIN-FORM-02; F1=live syntax OK/ERR; F2=whitelist chip; live_effect=2; src/FIN025.
 NURTURE-LIVE; SET-FORM-01; F1=row→form+search; F2=save ΁Ebadge; live_effect=2; src/FIN044.
@@ -482,7 +482,7 @@ NURTURE-LIVE; SET-FORM-02; F1=Chạy thử mock result; F2=ca kiểm flash; live
 
 ---
 
-## Entry 2026-07-26  ENURTURE GROUP COMPLETE (TERMINATION)
+## Entry 2026-07-26 — NURTURE GROUP COMPLETE (TERMINATION)
 
 ```
 NURTURE GROUP COMPLETE; sealed=[SET-APAR-01,SET-CF-01,SET-CF-02,SET-CF-03,SET-CFO-01,SET-CFO-02,SET-CFO-03,SET-CFO-04,SET-DATA-01,SET-DATA-02,SET-DATA-03,SET-SYS-01,SET-SYS-02,SET-SYS-03,SET-SYS-04,SET-SYS-05,SET-SYS-07,MAIN-FORM-01,MAIN-FORM-02,SET-FORM-01,SET-FORM-02]; API_REGISTRY ok; Decision feeds ok; no-ask; stopped only on TERMINATION.
@@ -494,20 +494,20 @@ NURTURE GROUP COMPLETE; sealed=[SET-APAR-01,SET-CF-01,SET-CF-02,SET-CF-03,SET-CF
 **Rebuild:** `spa.html` 626 KB · 48 L1
 
 ```
-NURTURE-AUTO; Chose SET-DATA-01/02/03; LEARNED MDM/GE/TT99; N1–N6; API data-sources|field-maps|quality-thresholds; FEEDS→DATA+CF-01; SEAL; EXPAND+={CF,CFO}; frontierↁE no-ask; continuing.
-NURTURE-AUTO; Chose SET-CF-01/02/03; LEARNED Firefly/Miller-Orr/NHNN FX; N1–N6; API bank-links|baselines|fx-policy; FEEDS→CF-01/02/04; SEAL; EXPAND+={CFO}; frontierↁE no-ask; continuing.
-NURTURE-AUTO; Chose SET-CFO-01..04; LEARNED CAPM/Basel/VB-11/VB-15; N1–N6; API wacc|covenant|facility|vb15; FEEDS→CFO-*; Giả định→D/A; SEAL; EXPAND+={SYS,FORM}; frontierↁE no-ask; continuing.
+NURTURE-AUTO; Chose SET-DATA-01/02/03; LEARNED MDM/GE/TT99; N1–N6; API data-sources|field-maps|quality-thresholds; FEEDS→DATA+CF-01; SEAL; EXPAND+={CF,CFO}; frontier→ no-ask; continuing.
+NURTURE-AUTO; Chose SET-CF-01/02/03; LEARNED Firefly/Miller-Orr/NHNN FX; N1–N6; API bank-links|baselines|fx-policy; FEEDS→CF-01/02/04; SEAL; EXPAND+={CFO}; frontier→ no-ask; continuing.
+NURTURE-AUTO; Chose SET-CFO-01..04; LEARNED CAPM/Basel/VB-11/VB-15; N1–N6; API wacc|covenant|facility|vb15; FEEDS→CFO-*; Giả định→D/A; SEAL; EXPAND+={SYS,FORM}; frontier→ no-ask; continuing.
 NURTURE-AUTO; Chose SET-SYS-* + FORM-*; LEARNED CoA/tax/RBAC/OpenBB registry; N1–N6; API sys-*|form-*; FEEDS→HOME/CFO/CF/GOV; SEAL; EXPAND+={∁E; frontier=0; no-ask; continuing.
 ```
 
 ---
 
-## Entry 2026-07-26  ENUÔI SYS + FORM ParamOps (N1–N6)
+## Entry 2026-07-26 — NUÔI SYS + FORM ParamOps (N1–N6)
 
 ```
 NUÔI; Chose SET-SYS-01..07 + MAIN-FORM-01/02 + SET-FORM-01/02; N1–N6 all rows; class C/A/D badges;
 9 mock fixtures sys-* + form-*; API_REGISTRY +17 routes; SECONDARY_BRIEF N1–N6; Lưu nháp ≠ CERT;
-S5→HOME/CFO/CF/GOV/explain; src/FIN038 E45,024,025 section.html only; no spa.html rebuild; QR updated.
+S5→HOME/CFO/CF/GOV/explain; src/FIN038–45,024,025 section.html only; no spa.html rebuild; QR updated.
 ```
 
 **Markers:** `data-fd-pipeline=N1-N6` · `data-fd-api` · `data-fd-feed=N6` · `fd-sec-ctx`  
@@ -516,7 +516,7 @@ S5→HOME/CFO/CF/GOV/explain; src/FIN038 E45,024,025 section.html only; no spa
 
 ---
 
-## Entry 2026-07-26  EĐềEQUY NHÓM NUÔI (ParamOps N1–N6)
+## Entry 2026-07-26 — ĐềEQUY NHÓM NUÔI (ParamOps N1–N6)
 
 ```
 NUÔI; Chose SET-APAR-01; N1–N6; baseline B+D · E=΁E API_REGISTRY+apar-credit-limits; S5→APAR-01/02;
@@ -529,7 +529,7 @@ EXPAND SET-CF-01 + SET-CFO-01 N1/N5/N6 light; Law §1.3; Decision seals preserve
 
 ---
 
-## Entry 2026-07-26  EDATA PLATFORM + PROVENANCE (Intake/Setting ↁEDecision)
+## Entry 2026-07-26 — DATA PLATFORM + PROVENANCE (Intake/Setting →Decision)
 
 ```
 PROVENANCE; Chose SET-CF-02 (T5+=3 E-only FAIL); baseline D Miller-Orr + mock GET /cf/baselines/min-cash; E=override ΁E API_REGISTRY+3; S5→CF-02; SEAL;
@@ -541,10 +541,10 @@ EXPAND DATA-03 S1–S5 + recon-queue contract; SET-DATA-03 provenance D/B; DATA-
 
 ---
 
-## Entry 2026-07-26  EDEEP NÁEG TẦM (world-class + OSS ↁEBest-First)
+## Entry 2026-07-26 — DEEP NÁEG TẦM (world-class + OSS →Best-First)
 
 ```
-NÁEG TẦM+BF; T5 vs world-class/OSS; Chose DATA-03 Σ12 (recon-queue Ghostfolio/Firefly) ↁECF-02 driver (Nilus/TWCF) ↁECFO-02 trajectory ↁEAPAR-01 concentration; Law §1.1 nâng tầm; SEALED markers preserved; S30 OK; next=CFO-03 ADR backlog; no-ask; QR updated.
+NÁEG TẦM+BF; T5 vs world-class/OSS; Chose DATA-03 Σ12 (recon-queue Ghostfolio/Firefly) →CF-02 driver (Nilus/TWCF) →CFO-02 trajectory →APAR-01 concentration; Law §1.1 nâng tầm; SEALED markers preserved; S30 OK; next=CFO-03 ADR backlog; no-ask; QR updated.
 ```
 
 | Cand | Σ | Learn (finance) | Learn (UX) | Delta |
@@ -558,7 +558,7 @@ NÁEG TẦM+BF; T5 vs world-class/OSS; Chose DATA-03 Σ12 (recon-queue Ghostfoli
 
 ---
 
-## Entry 2026-07-26  ELAW+RESUME Best-First thăng constitution
+## Entry 2026-07-26 — LAW+RESUME Best-First thăng constitution
 
 ```
 LAW+RESUME: Best-First thăng 01/05_best-first-recursive; R-BF; cursor pointer; Baseline SEALED=[CF-01,APAR-01,APAR-02,CF-03,CFO-02,CF-04,CF-02,SET-CF-03,SET-CFO-02,SET-DATA-03,HOME-00,CFO-05,CFO-08,SET-CF-02,CFO-01]+S30; DEEP TREE COMPLETE preserved; verify OK; no-ask.
@@ -569,22 +569,22 @@ LAW+RESUME: Best-First thăng 01/05_best-first-recursive; R-BF; cursor pointer; 
 
 ---
 
-## Entry 2026-07-26  EDEEP SEARCH TREE (expand ↁE§7)
+## Entry 2026-07-26 — DEEP SEARCH TREE (expand →§7)
 
 ```
 DEEP; Chose MAIN-CF-02 (T5=2 T1=2 Σ≁E0 > SET-CF-03); Mode D M3+M4 data-fd-twcf; SEAL; EXPAND+={SET-CF-02,SET-CF-03,SET-CFO-02,SET-DATA-03,HOME-00,CFO-05,CFO-08}; frontier~7; next=SET-CF-03; no-ask; QR updated.
-DEEP; Chose SET-CF-03; SEAL ssot unhedged+hedge-min; next=SET-CFO-02; frontierↁE QR updated.
+DEEP; Chose SET-CF-03; SEAL ssot unhedged+hedge-min; next=SET-CFO-02; frontier→ QR updated.
 DEEP; Chose SET-CFO-02; SEAL headroom-watch 15%; next=SET-DATA-03; QR updated.
 DEEP; Chose SET-DATA-03; SEAL live recon 2,4%; next=HOME+CFO-05+CFO-08; QR updated.
 DEEP; Chose HOME-00 + MAIN-CFO-05 + MAIN-CFO-08 (sync gates); SEAL; adapter preserve data-fd-* on CF-01/02; S 30px already DONE; frontier T5≥1 cleared on cash/covenant chain; QR updated.
 DEEP TREE COMPLETE; sealed=[CF-01,APAR-01,APAR-02,CF-03,CFO-02,CF-04,CF-02,SET-CF-03,SET-CFO-02,SET-DATA-03,HOME-00,CFO-05,CFO-08,SET-CF-02,CFO-01]; S 30px OK; frontier=0; Secondary OK; QR updated.
 ```
 
-**Adapter fix:** `paintPositionTable` giữ `tr[data-fd-recon|twcf|…]`  Ehết wipe SEALED trên CF-01/CF-02.
+**Adapter fix:** `paintPositionTable` giữ `tr[data-fd-recon|twcf|…]` — hết wipe SEALED trên CF-01/CF-02.
 
 ---
 
-## Entry 2026-07-26  EAUTO+SCORE queue END (CFO-02 ↁECF-04 ↁES 30px)
+## Entry 2026-07-26 — AUTO+SCORE queue END (CFO-02 →CF-04 →S 30px)
 
 ```
 AUTO+SCORE; Chose MAIN-CFO-02 (T1=2 T2=2 T3=2 T4=2 T5=2 T6=2 total=12 > CF-04=11 T1=1); Mode D; M3+M4 headroom%; FIN009; locks OK; Secondary OK; next=CF-04; QR updated.
@@ -594,8 +594,8 @@ Mode S; HƯỚNG=wave S 30px; Analyze OK; Ref=SSOT --btn-h/--fd-ctrl-h; Depth n/
 
 | Cand | T1 | T2 | T3 | T4 | T5 | T6 | Σ | Note |
 |------|----|----|----|----|----|----|---|------|
-| CFO-02 | 2 | 2 | 2 | 2 | 2 | 2 | **12** | hạng 1  Esiết vay sau liquidity/aging/bunching |
-| CF-04 | 1 | 2 | 2 | 2 | 2 | 2 | 11 | hạng 2  EFX policy sau covenant |
+| CFO-02 | 2 | 2 | 2 | 2 | 2 | 2 | **12** | hạng 1 — siết vay sau liquidity/aging/bunching |
+| CF-04 | 1 | 2 | 2 | 2 | 2 | 2 | 11 | hạng 2 — FX policy sau covenant |
 | S 30px | 0 | 0 | 0 | 0 | 0 | 2 | 2 | cuối sau hết DEPTH |
 
 **CFO-02:** `data-fd-cov=dscr-head` 8% vs ≥15% · Focus distance-to-breach · tip SET-CFO-02.  
@@ -604,29 +604,29 @@ Mode S; HƯỚNG=wave S 30px; Analyze OK; Ref=SSOT --btn-h/--fd-ctrl-h; Depth n/
 
 ---
 
-## Entry 2026-07-26  EMode D RESUME APAR-02 (AP schedule / bunching)
+## Entry 2026-07-26 — Mode D RESUME APAR-02 (AP schedule / bunching)
 
 ```
 Mode D; HƯỚNG=A APAR-02; Analyze OK; Ref=AP schedule · DPO · payment calendar / bunching; Depth M3+M4; FIN007; CF-01+APAR-01+CF-03 preserved; Secondary OK; UI serves delta; tokens OK; QR updated.
 ```
 
-**Delta:** Position `Dồn chi tuần đỉnh / cửa sềE28 ngày` = 45% vs ≤35% (`data-fd-ap=bunch`) + CCC #97 · Focus calendar (khớp 890tr/7 ngày · đừng kéo sớm làm nặng peak) · Global pattern FIN007 · tip APAR-02 ↁESET-APAR / CF-01.  
+**Delta:** Position `Dồn chi tuần đỉnh / cửa sềE28 ngày` = 45% vs ≤35% (`data-fd-ap=bunch`) + CCC #97 · Focus calendar (khớp 890tr/7 ngày · đừng kéo sớm làm nặng peak) · Global pattern FIN007 · tip APAR-02 →SET-APAR / CF-01.  
 **Không** đụng FIN002/FIN006/FIN004 · không wave S 30px.
 
 ---
 
-## Entry 2026-07-26  EMode D RESUME CF-03 (SCF OCF/FCF bridge)
+## Entry 2026-07-26 — Mode D RESUME CF-03 (SCF OCF/FCF bridge)
 
 ```
 Mode D; Analyze OK; Ref=SCF OCF/ICF/FCF cash bridge; Depth M2+M3; FIN004; CF-01+APAR-01 depth preserved; Secondary OK; Scan delta clean; UI serves delta; tokens OK; QR updated.
 ```
 
-**Sửa nghiệp vụ:** Position từng gắn #10 FCF vào ΁Etiền (sai) ↁE**FCF = OCF ∁ECapex (10,95 tỷ)** · conversion 66,6% · ΁Etiền tách riêng · Focus bridge.  
+**Sửa nghiệp vụ:** Position từng gắn #10 FCF vào ΁Etiền (sai) →**FCF = OCF ∁ECapex (10,95 tỷ)** · conversion 66,6% · ΁Etiền tách riêng · Focus bridge.  
 **Không** đụng FIN002/FIN006 · không wave S 30px.
 
 ---
 
-## Entry 2026-07-26  EMode D RESUME APAR-01 (AR aging priority)
+## Entry 2026-07-26 — Mode D RESUME APAR-01 (AR aging priority)
 
 ```
 Mode D; Analyze OK; Ref=AR aging/DSO/collection dollar-weighted; Depth M3+M4; FIN006; CF-01 depth preserved; Secondary OK; Scan delta clean; UI serves delta; tokens OK; QR updated.
@@ -638,19 +638,19 @@ Mode D; Analyze OK; Ref=AR aging/DSO/collection dollar-weighted; Depth M3+M4; FI
 
 ---
 
-## Entry 2026-07-26  EMode D depth CF-01 (treasury reconcile)
+## Entry 2026-07-26 — Mode D depth CF-01 (treasury reconcile)
 
 ```
 Mode D; Analyze OK; Ref=Liquidity/cash concentration GL↔bank; Depth M3+M4; Scan P0=0 dup=0 (prior matrix); Secondary preserved; Learned→Upgraded FIN002 (+FIN027 doc); UI serves delta only; tokens OK; QR file updated.
 ```
 
-**ANALYZE trước edit:** CF-01 thiếu đo lệch GL↔NH / materiality trên Position  EFocus qualitative BIDV.  
-**Delta:** Position row `Lệch TIEN BCTC ↁENH` (2,4% vs ≤2%) + Focus quy tắc tin sềE+ tip Fed by SET-CF-01/DATA-03 + Global pattern FIN002/FIN027.  
+**ANALYZE trước edit:** CF-01 thiếu đo lệch GL↔NH / materiality trên Position — Focus qualitative BIDV.  
+**Delta:** Position row `Lệch TIEN BCTC →NH` (2,4% vs ≤2%) + Focus quy tắc tin sềE+ tip Fed by SET-CF-01/DATA-03 + Global pattern FIN002/FIN027.  
 **Không:** densify CSS / purge-only.
 
 ---
 
-## Entry 2026-07-26  EVN + Global + full SPA scan + secondary graph
+## Entry 2026-07-26 — VN + Global + full SPA scan + secondary graph
 
 ```
 Scan 100%; P0=0; no biz dup; Learned→Upgraded FIN003/FIN028; VN+Global; secondary brief+feeds+tips PASS (13/13); QR→SPA-DASHBOARD-QUALITY-REPORT; tokens OK.
@@ -664,9 +664,9 @@ Scan 100%; P0=0; no biz dup; Learned→Upgraded FIN003/FIN028; VN+Global; second
 | H2 | TWCF / 13W cash (Palm, Wall Street Prep): direct method · rolling week · variance dự báo↔thực · driver DSO/DPO · scenario Base/Downside/Stress |
 | H3 | Gap: Focus CF-02 mỏng (không nhắc variance) · SET-CF-02 chưa gắn Global pattern · tip CF-02 generic |
 | H4 | Focus CF-02 + variance; tip Fed by SET-CF-02; doc Global pattern FIN003/FIN028; brief SET-CF-02 nâng SSOT kịch bản |
-| H5 | **Learned:** TWCF variance + scenario params ↁE**Upgraded:** FIN003, FIN028 ↁE**Global:** rolling 13W direct · **VN L1:** H1 đủ tiền 13 tuần · nhãn Kỳ dự báo |
+| H5 | **Learned:** TWCF variance + scenario params →**Upgraded:** FIN003, FIN028 →**Global:** rolling 13W direct · **VN L1:** H1 đủ tiền 13 tuần · nhãn Kỳ dự báo |
 
-### Cổng quét (`_probe-spa-scan.js` ↁE`quality/SPA-SCAN-MATRIX-LATEST.md`)
+### Cổng quét (`_probe-spa-scan.js` →`quality/SPA-SCAN-MATRIX-LATEST.md`)
 
 | Metric | Value |
 |--------|-------|
@@ -678,44 +678,44 @@ Scan 100%; P0=0; no biz dup; Learned→Upgraded FIN003/FIN028; VN+Global; second
 
 ### Secondary smoke (`_probe-sec-link.js`)
 
-**13/13 PASS**  ESET-CF/SYS/APAR/CFO/DATA · DATA-01…03 · FORM · CF-01 · CF-04 · không meta/hash L1 · brief 4 câu · tip hai chiều.
+**13/13 PASS** — SET-CF/SYS/APAR/CFO/DATA · DATA-01…03 · FORM · CF-01 · CF-04 · không meta/hash L1 · brief 4 câu · tip hai chiều.
 
 ### P0→P3 sửa wave này
 
 | Pri | Fix |
 |-----|-----|
-| P0 | (trước) UI-PERIOD-BAR / UI-EXPLAIN  Eloại khỏi L1 scan (role chrome/modal) |
-| P1 | H1 defer generic trùng ↁEDEFER_Q theo SPA id |
+| P0 | (trước) UI-PERIOD-BAR / UI-EXPLAIN — loại khỏi L1 scan (role chrome/modal) |
+| P1 | H1 defer generic trùng →DEFER_Q theo SPA id |
 | P2 | Global pattern + Feeds FIN003/FIN028 · tip CF-02 variance |
-| P3 |  E(token giữ nguyên) |
+| P3 | — (token giữ nguyên) |
 
 Artifacts: `.claude/skills/fn-screen/quality/SPA-SCAN-MATRIX-LATEST.md` · `.json`
 
 ---
 
-## Entry 2026-07-26  ESecondary UX + content + link graph
+## Entry 2026-07-26 — Secondary UX + content + link graph
 
 ```
 secondary UX+content+link graph; list FIN phụ + feeds; zero-break tokens.
 ```
 
-| FIN / hash | Role | Feeds ↁE| Verdict |
+| FIN / hash | Role | Feeds →| Verdict |
 |------------|------|---------|---------|
-| FIN029 SET-CF-03 | setting | MAIN-CF-04 | PASS  Ebrief 4 câu · không meta/hash L1 · nuôi Rủi ro tỷ giá |
+| FIN029 SET-CF-03 | setting | MAIN-CF-04 | PASS — brief 4 câu · không meta/hash L1 · nuôi Rủi ro tỷ giá |
 | FIN027 SET-CF-01 | setting | MAIN-CF-01 | PASS |
 | FIN038 SET-SYS-01 | setting | HOME-00, DATA-01 | PASS |
 | FIN042 SET-SYS-05 | setting | HOME-00 | PASS |
 | FIN034 SET-APAR-01 | setting | APAR-01/02 | PASS |
 | FIN030 SET-CFO-01 | setting | CFO-01/03 | PASS |
 | FIN035 SET-DATA-01 | setting | DATA-01 | PASS |
-| FIN017 MAIN-DATA-01 | intake | HOME/CF/CFO | PASS  ECTA Publish (R5 menu) |
+| FIN017 MAIN-DATA-01 | intake | HOME/CF/CFO | PASS — CTA Publish (R5 menu) |
 | FIN018 MAIN-DATA-02 | intake | CFO/CF | PASS |
 | FIN019 MAIN-DATA-03 | intake | CF-01 | PASS |
 | FIN024 MAIN-FORM-01 | setting | CFO-01 | PASS |
-| FIN002 MAIN-CF-01 | decision | ↁESET-CF-01 | PASS  EFocus tip tham sềE|
-| FIN005 MAIN-CF-04 | defer | ↁESET-CF-03 | PASS  EFocus tip TCTD/FX |
+| FIN002 MAIN-CF-01 | decision | →SET-CF-01 | PASS — Focus tip tham sềE|
+| FIN005 MAIN-CF-04 | defer | →SET-CF-03 | PASS — Focus tip TCTD/FX |
 
-**W-P1:** purge `ri-meta-row` “Lớp Setting E+ hash L1 · CTA Lưu/Áp dụng thật  
+**W-P1:** purge `ri-meta-row` “Lớp Setting — + hash L1 · CTA Lưu/Áp dụng thật  
 **W-P2:** `.fd-sec-brief` Ảnh hưởng / Đang sửa / Việc tiếp theo (+ H1 = hỏi gì) · content.md Four sentences  
 **W-P3:** `FdSecondaryGraph` Feeds · Decision `.fd-param-tip` · doc Composition Feeds/Fed by  
 
@@ -723,7 +723,7 @@ Smoke `_probe-sec-link.js`: **13/13 PASS** (runtime brief trên mọi SET/DATA p
 
 ---
 
-## Entry 2026-07-26  ESecondary layout grammar unified (Intake/Setting)
+## Entry 2026-07-26 — Secondary layout grammar unified (Intake/Setting)
 
 ```
 secondary layout grammar unified (Intake/Setting); list FIN phụ PASS; zero-break on existing tokens.
@@ -731,14 +731,14 @@ secondary layout grammar unified (Intake/Setting); list FIN phụ PASS; zero-bre
 
 | FIN / hash | Role | Verdict |
 |------------|------|---------|
-| FIN017 MAIN-DATA-01 | intake | PASS  EH1 hỏi · fetch · board metrics (không 3 card bay) |
-| FIN018 MAIN-DATA-02 | intake | PASS  Efetch gộp + drop Cell · tabs |
-| FIN019 MAIN-DATA-03 | intake | PASS  Exương phụ mẫu (Ngày tham chiếu · board · banner · tabs) |
-| FIN020 MAIN-DATA-04 | intake | PASS  EasOf→Ngày tham chiếu · board |
+| FIN017 MAIN-DATA-01 | intake | PASS — H1 hỏi · fetch · board metrics (không 3 card bay) |
+| FIN018 MAIN-DATA-02 | intake | PASS — fetch gộp + drop Cell · tabs |
+| FIN019 MAIN-DATA-03 | intake | PASS — xương phụ mẫu (Ngày tham chiếu · board · banner · tabs) |
+| FIN020 MAIN-DATA-04 | intake | PASS — asOf→Ngày tham chiếu · board |
 | FIN021 MAIN-DATA-05 | intake | PASS |
-| FIN022 MAIN-DATA-06 | intake | PASS  Efetch + form spine |
-| FIN023 MAIN-GOV-01 | intake | PASS  Efetch Kỳ chốt |
-| FIN038 SET-SYS-01 | setting | PASS  EH1→ctx→form→CTA |
+| FIN022 MAIN-DATA-06 | intake | PASS — fetch + form spine |
+| FIN023 MAIN-GOV-01 | intake | PASS — fetch Kỳ chốt |
+| FIN038 SET-SYS-01 | setting | PASS — H1→ctx→form→CTA |
 | FIN042 SET-SYS-05 | setting | PASS |
 | FIN027 SET-CF-01 | setting | PASS |
 | FIN034 SET-APAR-01 | setting | PASS |
@@ -749,13 +749,13 @@ secondary layout grammar unified (Intake/Setting); list FIN phụ PASS; zero-bre
 
 Smoke CDP `_probe-sec-grammar.js`: **15/15 PASS** (no raw asOf · no float KPI · dropzone ≤90px · no Decision Position/Sim trên Setting).
 
-**Xương phụ:** Intake = H1 hỏi ↁEctx 1 đoạn ↁEVùng nạp (`--btn-h`) ↁEdrop Cell ↁEboard metrics ↁEbanner ↁEtabs. Setting = H1 ↁEctx ngắn ↁEform Cell ↁELưu/Áp dụng. Token: `--fd-gap-xs/sm` · `--btn-h` · `--text-*` (zero-break).
+**Xương phụ:** Intake = H1 hỏi →ctx 1 đoạn →Vùng nạp (`--btn-h`) →drop Cell →board metrics →banner →tabs. Setting = H1 →ctx ngắn →form Cell →Lưu/Áp dụng. Token: `--fd-gap-xs/sm` · `--btn-h` · `--text-*` (zero-break).
 
 **Fix:** `ensureIntakeComposition` · CSS SECONDARY LAYOUT GRAMMAR · markup DATA-01…06 + GOV · doc/content Composition.
 
 ---
 
-## Entry 2026-07-26  EPARITY-PHỤ Setting / Intake / Defer
+## Entry 2026-07-26 — PARITY-PHỤ Setting / Intake / Defer
 
 ```
 parity Setting/Intake/Defer done; secondary screens Cell+gap on tokens; no Decision-fake Position/Sim; smoke 16/16 PASS.
@@ -763,30 +763,30 @@ parity Setting/Intake/Defer done; secondary screens Cell+gap on tokens; no Decis
 
 | FIN / hash | Role | Verdict |
 |------------|------|---------|
-| FIN038 SET-SYS-01 | setting | PASS  Eform Cell + CTA Lưu/Áp dụng/Hủy |
+| FIN038 SET-SYS-01 | setting | PASS — form Cell + CTA Lưu/Áp dụng/Hủy |
 | FIN042 SET-SYS-05 | setting | PASS |
 | FIN027 SET-CF-01 | setting | PASS |
 | FIN035 SET-DATA-01 | setting | PASS |
 | FIN039 SET-SYS-02 | setting | PASS |
 | FIN040 SET-SYS-03 | setting | PASS |
-| FIN041 SET-SYS-04 | setting | PASS  Ema trận quyền + CTA |
+| FIN041 SET-SYS-04 | setting | PASS — ma trận quyền + CTA |
 | FIN043 SET-SYS-07 | setting | PASS |
 | FIN028 SET-APAR-01 | setting | PASS |
 | FIN030 SET-CFO-01 | setting | PASS |
-| FIN024 MAIN-FORM-01 | setting | PASS  Ethư viện + CTA |
-| FIN017 MAIN-DATA-01 | intake | PASS  Ehub bảng L1 |
+| FIN024 MAIN-FORM-01 | setting | PASS — thư viện + CTA |
+| FIN017 MAIN-DATA-01 | intake | PASS — hub bảng L1 |
 | FIN018 MAIN-DATA-02 | intake | PASS |
-| FIN023 MAIN-GOV-01 | intake | PASS  EH1 hỏi chốt kỳ |
-| FIN005 MAIN-CF-04 | defer | PASS  Ebanner + CTA menu |
+| FIN023 MAIN-GOV-01 | intake | PASS — H1 hỏi chốt kỳ |
+| FIN005 MAIN-CF-04 | defer | PASS — banner + CTA menu |
 | FIN010 MAIN-CFO-03 | defer | PASS |
 
-**Root (ngó lơ phụ):** (1) CSS ẩn mọi `main > .btn-row` ↁEmất Lưu/Hủy (2) `stripScatteredButtons` Decision áp lên SET (3) intake park nuốt hub/card (4) `vn-role-note` museum 134px (5) card flex shrink form h=31.
+**Root (ngó lơ phụ):** (1) CSS ẩn mọi `main > .btn-row` →mất Lưu/Hủy (2) `stripScatteredButtons` Decision áp lên SET (3) intake park nuốt hub/card (4) `vn-role-note` museum 134px (5) card flex shrink form h=31.
 
 **Fix:** role-aware strip/park · `ensureSecondaryParity` · CTA `.fd-setting-actions` · note 1 câu · densify token `--fd-gap-sm`/`--btn-h` · defer park KPI giả.
 
 ---
 
-## Entry 2026-07-26  EĐại tu đềEquy W0–W7 (PASS cứng)
+## Entry 2026-07-26 — Đại tu đềEquy W0–W7 (PASS cứng)
 
 ```
 skills=rules+fn-screen; rules parent→child NN single SKILL; Screen Detail FIN; L1 2-zones+Cell/Gap on existing tokens; no blank screens; modal OK; rules→spa chain green; zero-break waves done.
@@ -803,51 +803,51 @@ skills=rules+fn-screen; rules parent→child NN single SKILL; Screen Detail FIN;
 | W6 lean | skills=2 folders · `.cursor` pointer |
 | W7 Screen Detail | FIN=48 · build legacy=0 |
 
-Smoke L1 CDP: **11/11 PASS** (HOME·CF·APAR·CFO · orderOk · inter≁E2 E8).
+Smoke L1 CDP: **11/11 PASS** (HOME·CF·APAR·CFO · orderOk · inter≁E2–8).
 
 ---
 
-## Entry 2026-07-26  EĐềEquy màn trắng (không chềECF-01)
+## Entry 2026-07-26 — ĐềEquy màn trắng (không chềECF-01)
 
 ```
-PASS  Eclick hết Decision đềE mỗi hash có UI thật (H1 + timebar/Position; mh>0; .active; parent=.app-main)
+PASS — click hết Decision đềE mỗi hash có UI thật (H1 + timebar/Position; mh>0; .active; parent=.app-main)
 ```
 
 | Hash | Verdict | Root cause (trước) | Fix |
 |------|---------|-------------------|-----|
-| HOME-00 | PASS |  E|  E|
-| MAIN-CF-01 | PASS |  E| đóng `#cf01-detail-modal` |
-| MAIN-CF-02 | PASS | **park-hidden via nest**: section nằm trong `#cf01-detail-modal` (`display:none`) ↁEactive-but-empty | đóng `</div></div>` modal + rebuild |
+| HOME-00 | PASS | — | — |
+| MAIN-CF-01 | PASS | — | đóng `#cf01-detail-modal` |
+| MAIN-CF-02 | PASS | **park-hidden via nest**: section nằm trong `#cf01-detail-modal` (`display:none`) →active-but-empty | đóng `</div></div>` modal + rebuild |
 | MAIN-CF-03 | PASS | cùng nest sau CF-01 | idem |
 | MAIN-APAR-01 | PASS | cùng nest sau CF-01 | idem |
 | MAIN-APAR-02 | PASS | cùng nest sau CF-01 | idem |
-| MAIN-CFO-01 | PASS | (đứng trước CF-01 trong DOM  Ekhông bềEnuốt) |  E|
-| MAIN-CFO-02 | PASS |  E|  E|
-| MAIN-CFO-04 | PASS |  E|  E|
-| MAIN-CFO-05 | PASS |  E|  E|
-| MAIN-CFO-08 | PASS |  E|  E|
+| MAIN-CFO-01 | PASS | (đứng trước CF-01 trong DOM — không bềEnuốt) | — |
+| MAIN-CFO-02 | PASS | — | — |
+| MAIN-CFO-04 | PASS | — | — |
+| MAIN-CFO-05 | PASS | — | — |
+| MAIN-CFO-08 | PASS | — | — |
 
-**Root cause:** `FIN002/section.html` mềE`#cf01-detail-modal` / `.modalBox` nhưng không đóng ↁEHTML parser nhét CF-02…APAR vào modal ẩn. Router set `.active` đúng nhưng `mh=0` / H1 invisible.
+**Root cause:** `FIN002/section.html` mềE`#cf01-detail-modal` / `.modalBox` nhưng không đóng →HTML parser nhét CF-02…APAR vào modal ẩn. Router set `.active` đúng nhưng `mh=0` / H1 invisible.
 
-**Fix thêm (phòng thủ):** `ensureScreenSectionsInAppMain()` trong `spa-router.js` (+ gọi từ ProductModals)  Emọi `section.screen-section` phải là con trực tiếp `.app-main`.
+**Fix thêm (phòng thủ):** `ensureScreenSectionsInAppMain()` trong `spa-router.js` (+ gọi từ ProductModals) — mọi `section.screen-section` phải là con trực tiếp `.app-main`.
 
 **Serve:** `node spa/_tools/serve-spa.js` :8765 (không dùng python server path cũ).
 
-**Validation:** CDP probe `_cdp-probe-min.js`  E11/11 PASS; parents all `underMain:true` `inModal:false`.
+**Validation:** CDP probe `_cdp-probe-min.js` — 11/11 PASS; parents all `underMain:true` `inModal:false`.
 
 ---
 
-## Entry 2026-07-26  Erules parent→child NN-/NN_
+## Entry 2026-07-26 — rules parent→child NN-/NN_
 
 ```
 rules parent→child NN-/NN_; leaf=single SKILL.md §1…§N; corpus→fn-screen; links remapped; rules→spa smoke PASS.
 ```
 
-Corpus: reviews/registry/quality/catalog/mock/research ↁE`fn-screen/`. Archive: `_skills-archive/rules-restructure-*`.
+Corpus: reviews/registry/quality/catalog/mock/research →`fn-screen/`. Archive: `_skills-archive/rules-restructure-*`.
 
 ---
 
-## Entry 2026-07-26  EScreen Detail per FIN
+## Entry 2026-07-26 — Screen Detail per FIN
 
 ```
 Screen Detail per FIN (html/js/doc/content/css); shared spa chrome only; no CF-01-only bias; smoke Main+Modal PASS.
@@ -857,7 +857,7 @@ Ensure 111/111 packs · build L1=48 js=111 css=111 modals=63 legacy=0 · templat
 
 ---
 
-## Entry 2026-07-26  Erules→SPA single chain (dedupe D1–D5)
+## Entry 2026-07-26 — rules→SPA single chain (dedupe D1–D5)
 
 ```
 rules→SPA single chain; no duplicate law/path/playbook; skills=rules+fn-screen; rules=NN-only; smoke PASS.
@@ -867,25 +867,25 @@ rules→SPA single chain; no duplicate law/path/playbook; skills=rules+fn-screen
 |--------|-------|----------|
 | R-range | Compliance R24 · R14 `_src` | Recursive **R0–R26** · R14=`fn-screen/` |
 | Gate #17/#11 | actions sau sềE/ bềEVùng1 | khớp **R17** Vùng1→timebar |
-| SPA path | FINAL/layers/10-domain ↁEfn-spa/fn-sceen | **fn-screen/** only |
+| SPA path | FINAL/layers/10-domain →fn-spa/fn-sceen | **fn-screen/** only |
 | Spec pack | (09 stub) | **08** SPA-SCREEN-SPEC-PACK |
 | FIRDE | skills/firde links chết | **08/agent-skills/firde** + **09/research** |
 | generate/recursive | top-level twin | **08/agent-skills** + playbook 08 |
-| Cursor | spa-de-quy copy luật | pointer ↁEvn-financial-decision |
+| Cursor | spa-de-quy copy luật | pointer →vn-financial-decision |
 
 ---
 
-## Entry 2026-07-26  Erules/ root = only NN-slug
+## Entry 2026-07-26 — rules/ root = only NN-slug
 
 ```
 rules/ root = only NN-slug layers (01…N); no junk names; new layers = 11+; promote-from-skills classified into numbered layers.
 ```
 
-ADR: `01-constitution/ADR-NN-SLUG-LAYERS.md` · Gate: Get-ChildItem rules -Directory ↁEmọi Name `^\d{2}-` · SPA build không đổi.
+ADR: `01-constitution/ADR-NN-SLUG-LAYERS.md` · Gate: Get-ChildItem rules -Directory →mọi Name `^\d{2}-` · SPA build không đổi.
 
 ---
 
-## Entry 2026-07-26  Eskills/ = rules + fn-screen only
+## Entry 2026-07-26 — skills/ = rules + fn-screen only
 
 ```
 skills/ = rules + fn-screen only; fn-spa/fn-sceen/agents/firde/generate-*/_archive/_tools gone; spa smoke G1–G2 PASS; chain rules→fn-screen→spa xanh.
@@ -895,22 +895,22 @@ Archive ngoài skills: `Desktop/.claude/_skills-archive/cutover-*` · Agent skil
 
 ---
 
-## Entry 2026-07-26  EKhôi phục màn trắng + hết thiên vềECF-01
+## Entry 2026-07-26 — Khôi phục màn trắng + hết thiên vềECF-01
 
 ```
-(superseded by Entry «ĐềEquy màn trắng») Root bềEsung: unclosed #cf01-detail-modal nest CF-02+ ↁEactive-but-empty
+(superseded by Entry «ĐềEquy màn trắng») Root bềEsung: unclosed #cf01-detail-modal nest CF-02+ →active-but-empty
 Fix: đóng modal FIN002 · ensureScreenSectionsInAppMain · serve-spa.js
 Smoke: HOME·CF-01..03·APAR-01/02·CFO-01/02/04/05/08 = 11/11 PASS
-Bias: hết  Ekhông chềECF-01 đẹp
+Bias: hết — không chềECF-01 đẹp
 ```
 
 ---
 
-## Entry 2026-07-26  ECutover A–D · chain rules→skill→fn-screen→spa XANH
+## Entry 2026-07-26 — Cutover A–D · chain rules→skill→fn-screen→spa XANH
 
 ```
 Phase A–D PASS
-chain: rules(R0–R26+Gate#0 E6+ADR) ↁEthin skills ↁEfn-screen(src+spa) ↁEbuild FIN=48 legacy=0 ↁEspa.html
+chain: rules(R0–R26+Gate#0–6+ADR) →thin skills →fn-screen(src+spa) →build FIN=48 legacy=0 →spa.html
 cụm dư: CLASSIFY-RESIDUAL.md (fn-spa twin · fn-sceen junction · agents/_tools/_archive = không SSOT)
 FIN batches: CF4 · APAR2 · CFO9 · HOME1 · DATA/GOV/FORM10 · SET/UI22 = 48/48 section.html
 modal smoke: product-modals measureDialogLockHeight + stripMuseum + live overflow-y:auto · HTTP :8768 OK
@@ -919,7 +919,7 @@ doc: FIN001/002/003/004/006/009 package-path note · R26 package law
 
 ---
 
-## Entry 2026-07-26  Efn-screen package SSOT (src/{FIN} + spa/)
+## Entry 2026-07-26 — fn-screen package SSOT (src/{FIN} + spa/)
 
 ```
 After:  .claude/skills/fn-screen/README.md · src/{FIN}/section.htmlÁE8 + screen.jsÁE2
@@ -929,36 +929,36 @@ After:  .claude/skills/fn-screen/README.md · src/{FIN}/section.htmlÁE8 + scree
 
 ---
 
-## Entry 2026-07-26  EWave M1 Modal SSOT (R19–R24) + doc sync
+## Entry 2026-07-26 — Wave M1 Modal SSOT (R19–R24) + doc sync
 
 ```
 FIN: FIN009/FIN009C (+ FIN001C·002C·003C·004C·006C SSOT note) · MAIN-CFO-02 pack
 UI:  size-lock H hug (data-fd-lock-h) · live overflow-y:auto · stack/panel height:auto · hết clip/biển trắng · museum VB-14/MAIN-CFO-05 · Z″ split→fd-viz-pair 50/50
 doc/content: FIN009 + FIN009C sync · *C-doc changelog M1 · FIN009C-review Visual note
-modal: PASS khung (mắt: mềESềEkiểm chứng CFO-02  Escroll live khi dài, không shell 88vh trống)
+modal: PASS khung (mắt: mềESềEkiểm chứng CFO-02 — scroll live khi dài, không shell 88vh trống)
 ```
 
 ---
 
-## Entry 2026-07-26  ELayout lệch cột + nút float (vtable/main)
+## Entry 2026-07-26 — Layout lệch cột + nút float (vtable/main)
 
 ```
-Before: applyVerticalTableTabs bọc main.content ↁEcột trống; CF-01 btn-row leak «Làm mới sềEdư»
+Before: applyVerticalTableTabs bọc main.content →cột trống; CF-01 btn-row leak «Làm mới sềEdư»
 After:  không bọc main khi có xương Decision; unwrap vtable sai; shell CSS cột 100%; CF-01/SET-CF-03 đóng main đúng
 ```
 
 ---
 
-## Entry 2026-07-26  EKhôi phục HTML section leak (layout SPA vỡ)
+## Entry 2026-07-26 — Khôi phục HTML section leak (layout SPA vỡ)
 
 ```
-Before: 12 màn NO_MAIN/ORPHAN_TOPBAR (strip greedy) ↁEGOV/DATA tràn DOM ↁElayout trắng + cột phải
+Before: 12 màn NO_MAIN/ORPHAN_TOPBAR (strip greedy) →GOV/DATA tràn DOM →layout trắng + cột phải
 After:  repair chrome+main toàn bềE structure audit 0; build 494.6 KB; CF-03 không còn lẫn GOV
 ```
 
 ---
 
-## Entry 2026-07-26  EVùng 1 Chức năng màn dưới H1 (R17)
+## Entry 2026-07-26 — Vùng 1 Chức năng màn dưới H1 (R17)
 
 ```
 Before: Vùng 1 sau Position / ẩn CSS / ô trống H1→timebar; Focus còn nút trùng
@@ -967,16 +967,16 @@ After:  Vùng 1 hiện ngay dưới H1 toàn SPA; hết ô trống giả; Focus 
 
 ---
 
-## Entry 2026-07-26  ER23 hug-content · hết scrollbar giả table
+## Entry 2026-07-26 — R23 hug-content · hết scrollbar giả table
 
 ```
-Before: min-height 440 + fit ép height=avail · overflow-y luôn auto ↁEshell cao trống + scrollbar
+Before: min-height 440 + fit ép height=avail · overflow-y luôn auto →shell cao trống + scrollbar
 After:  R23 hug-content; scrollbar chềEkhi overflow thật; hết shell cao trống toàn SPA
 ```
 
 ---
 
-## Entry 2026-07-26  EMuseum/dev-note L1 triệt (R16)
+## Entry 2026-07-26 — Museum/dev-note L1 triệt (R16)
 
 ```
 Before: dd-note/toolbar builder · Chế đềEKT/G4/FILING/UI-PERIOD · Sang màn · meta kỳ tĩnh trên Main;
@@ -991,7 +991,7 @@ Files:  HOME-00 · MAIN-CF-01..04 · MAIN-APAR-01/02 · MAIN-CFO-01..09 · MAIN-
 
 ---
 
-## Entry 2026-07-26  ECutover fn-sceen ↁEfn-spa
+## Entry 2026-07-26 — Cutover fn-sceen →fn-spa
 
 ```
 Before: SPA live = fn-sceen/.../screens (transitional); staged fn-spa lệch/lock
@@ -1001,7 +1001,7 @@ After:  cutover fn-sceen→fn-spa xong; shell xóa/archive; SSOT runtime = fn-sp
 
 ---
 
-## Entry 2026-07-26  EKhôi phục Vùng1 + Vùng2 L1 (R16–R18)
+## Entry 2026-07-26 — Khôi phục Vùng1 + Vùng2 L1 (R16–R18)
 
 ```
 Before: lềEtrống H1→Position (HOME thiếu timebar; CSS ẩn .period-bar nuốt timebar);
@@ -1011,7 +1011,7 @@ After:  khôi phục Vùng1 chức năng màn + Vùng2 thao tác dữ liệu tr�
 
 ---
 
-## Entry 2026-07-26  EGỡ meta kỳ tĩnh dưới H1 (R16/R17)
+## Entry 2026-07-26 — Gỡ meta kỳ tĩnh dưới H1 (R16/R17)
 
 ```
 Before: dòng «Kỳ dữ liệu / Phạm vi / Nguồn» đóng băng dưới H1; lệch timebar khi đổi Preset
@@ -1020,7 +1020,7 @@ After:  gỡ meta kỳ tĩnh toàn SPA; kỳ động chềEqua timebar/status; M
 
 ---
 
-## Entry 2026-07-26  ETable inset toàn SPA (R22/R24)
+## Entry 2026-07-26 — Table inset toàn SPA (R22/R24)
 
 ```
 Before: bảng L1/modal flush 0 với border panel (workspace pad 0 thắng specificity)
@@ -1029,18 +1029,18 @@ After:  table inset toàn SPA theo --fd-gap* / --fd-table-inset (R22/R24), hết
 
 ---
 
-## Entry 2026-07-26  ETimebar nhãn chức năng nghiệp vụ (R16/R18)
+## Entry 2026-07-26 — Timebar nhãn chức năng nghiệp vụ (R16/R18)
 
 ```
-Before: nhãn kỹ thuật «Từ ↁEĐến» · «Preset kỳ» · «SềEtại ngày» · cap Từ/Đến kép
-After:  timebar toàn SPA đổi nhãn kỹ thuật ↁEnhãn chức năng
+Before: nhãn kỹ thuật «Từ →Đến» · «Preset kỳ» · «SềEtại ngày» · cap Từ/Đến kép
+After:  timebar toàn SPA đổi nhãn kỹ thuật →nhãn chức năng
         (Kỳ xem nhanh · Ngày tham chiếu · Khoảng thời gian / Kỳ dự báo / Chuỗi năm …);
-        tương tác ↁEvùng dữ liệu rõ; hết double-label
+        tương tác →vùng dữ liệu rõ; hết double-label
 ```
 
 ---
 
-## Entry 2026-07-26  ELaw/skill surface unified to R26
+## Entry 2026-07-26 — Law/skill surface unified to R26
 
 ```
 Before: Cursor/RULES/Gate còn R14–R18/R24; skill phantom FOE…vn-fi; recursive-ux trùng;
@@ -1051,10 +1051,10 @@ After:  law/skill surface unified to R26; phantoms cleared; PASS semantics hones
 
 ---
 
-## Entry 2026-07-26  ETimebar phân bềEtheo ma trận từng màn (R18)
+## Entry 2026-07-26 — Timebar phân bềEtheo ma trận từng màn (R18)
 
 ```
-Before: timebar lộn xộn  Econtrol rải nhiều hàng/hộp xám; preset tách Apply;
+Before: timebar lộn xộn — control rải nhiều hàng/hộp xám; preset tách Apply;
         dump mode/grain; cùng bềEpaste; thiếu tên/loại/vai trò
 After:  mỗi màn đúng tập data-fd-controls (ma trận CF/APAR/CFO);
         .fd-timebar__fetch = Preset kỳ · SềEtại ngày · Từ→Đến/tháng · Áp dụng;
@@ -1064,34 +1064,34 @@ After:  mỗi màn đúng tập data-fd-controls (ma trận CF/APAR/CFO);
 
 ---
 
-## Entry 2026-07-26  EL1 bone toàn SPA (R16–R18)
+## Entry 2026-07-26 — L1 bone toàn SPA (R16–R18)
 
 ```
-Before: chrome dày trước sềE Etop actions cạnh H1 · meta/badge kỳ trùng ·
+Before: chrome dày trước sềE — top actions cạnh H1 · meta/badge kỳ trùng ·
         timebar có thềElềEmode/grain · museum notes · khung actions xám
-After:  R17 lean5: hỏi ↁEtimebar gọn ↁEPosition/Focus ↁEactions sau data;
+After:  R17 lean5: hỏi →timebar gọn →Position/Focus →actions sau data;
         primary=Sim; Guide/Nguồn=utils; slim topbar+meta; hide blank Position cols;
         museum sections park; Control Grammar layout cập nhật; grain ẩn nếu 1 option
 ```
 
 ---
 
-## Entry 2026-07-26  EArchitecture refactor (fn-screen / skills)
+## Entry 2026-07-26 — Architecture refactor (fn-screen / skills)
 
 ```
 Before: specs trong 09/screen-spec-packs; skill+rule lẫn fn-sceen; review trong body
 After:  fn-screen/src ONLY doc+content (FIN### ÁE11)
-        reviews ↁE08/screen-reviews; skills generate-screen-* + spa-recursive-ux
+        reviews →08/screen-reviews; skills generate-screen-* + spa-recursive-ux
         MAP/RULES/R26; architecture-review.md; legacy packs DEPRECATED
         SPA rename fn-spa = debt (file lock)
 ```
 
 ---
 
-## Entry 2026-07-26  ER26 Visual Quality Review (mandatory)
+## Entry 2026-07-26 — R26 Visual Quality Review (mandatory)
 
 ```
-Before: Review chềECritical (cognitive/flow)  Ethiếu kiểm định layout/scroll/spacing
+Before: Review chềECritical (cognitive/flow) — thiếu kiểm định layout/scroll/spacing
 After:  R26 + Gate #26 bắt buộc Visual Quality Review trong *-review.md
         7 nhóm: Layout · Scroll · Balance · Density · Comfort · Consistency · Adaptive
         Issue format 8 trường (V-{CODE}-NN); stop Visual = 2 vòng sạch
@@ -1100,10 +1100,10 @@ After:  R26 + Gate #26 bắt buộc Visual Quality Review trong *-review.md
 
 ---
 
-## Entry 2026-07-26  ER26 + UX Critical Review (M009*)
+## Entry 2026-07-26 — R26 + UX Critical Review (M009*)
 
 ```
-Before: R26 chềEdoc+content  EdềE“xong tài liệu Emà không thách thiết kế
+Before: R26 chềEdoc+content — dềE“xong tài liệu — mà không thách thiết kế
 After:  R26 bắt buộc *-review.md · Critical Review ≥5 vòng · stop 2 vòng sạch
         Gold: M009/M009A–D-review.md (persona · challenge · IP)
         Phát hiện Critical: 4 top-actions tranh primary; museum notes;
@@ -1112,169 +1112,169 @@ After:  R26 bắt buộc *-review.md · Critical Review ≥5 vòng · stop 2 vò
 
 ---
 
-## Entry 2026-07-26  ER26 Spec Pack Screen/Modal · Depth=5 PASS
+## Entry 2026-07-26 — R26 Spec Pack Screen/Modal · Depth=5 PASS
 
 ```
 Before: không có SSOT UX+Biz tách Surface; Main/Modal dềEbềEgộp tài liệu
 After:  R26 + Gate #26 + SPA-SCREEN-SPEC-PACK.md
         111 packs tại 09-product-ba/screen-spec-packs/
         Gold MAIN-CFO-02 = M009 + M009A–D độc lập
-        Wave log _RECURSIVE-DEPTH-5.md  EWave 5 không còn gap consistency
+        Wave log _RECURSIVE-DEPTH-5.md — Wave 5 không còn gap consistency
         Generator _gen-screen-spec-packs.js · Cursor rule spa-screen-spec-pack.mdc
 ```
 
 ---
 
-## Entry 2026-07-26  E5-wave: R25 tab sát panel + R20 chia vùng dữ liệu
+## Entry 2026-07-26–5-wave: R25 tab sát panel + R20 chia vùng dữ liệu
 
 ```
-Wave 1 R25 CSS    Elive--vtable pad 0; nav L/R 0; content/tab inset --fd-gap-xs
-Wave 2 R20 CSS    Edialog body board/pair border:0 (live = 1 khung)
-Wave 3 Runtime    EmarkBareTableLive ↁEfd-live--vtable; ensureL1BoardPanels theo vùng
-Wave 4 Promote    ER25 Constitution/Gate/JP §3d; skill lessons
-Wave 5 Build      Ebuild-spa · audit
+Wave 1 R25 CSS — live--vtable pad 0; nav L/R 0; content/tab inset --fd-gap-xs
+Wave 2 R20 CSS — dialog body board/pair border:0 (live = 1 khung)
+Wave 3 Runtime — markBareTableLive →fd-live--vtable; ensureL1BoardPanels theo vùng
+Wave 4 Promote — R25 Constitution/Gate/JP §3d; skill lessons
+Wave 5 Build — build-spa · audit
 
-Before: pad kép live(12)+nav(12) ↁEtab cách panel border quá xa (ô đềEAPAR-02)
+Before: pad kép live(12)+nav(12) →tab cách panel border quá xa (ô đềEAPAR-02)
 After:  tab accent gần mép trái khung; panel chềEkhi chia nhiều vùng dữ liệu
 ```
 
 ---
 
-## Entry 2026-07-26  E10-wave recursive (SPA ổn định ↁEnâng skill)
+## Entry 2026-07-26–10-wave recursive (SPA ổn định →nâng skill)
 
 ```
-Wave 1 R17 bone      Epark evidence; L1 không museum
-Wave 2 R18 timebar   Edata-fd-row=2 + l1=keep trên mọi MAIN timebar;
+Wave 1 R17 bone — park evidence; L1 không museum
+Wave 2 R18 timebar — data-fd-row=2 + l1=keep trên mọi MAIN timebar;
                       ensureTimebarRow2; Apply = full refresh
-Wave 3 R20 border    EchềEkhi chưa chia; trong .fd-vtable chềEdivider nav
-Wave 4 R21 vtable    Emọi screen-section; label tường minh khi có pair/stack
-Wave 5 R4+R23 fit    Epair 50/50; shell theo rows (không kẹt 280/62vh)
-Wave 6 R24 gaps      Escrollbar-gutter both-edges; inset đều
-Wave 7 R5+R16        Eaudit bềEhidden smell; L1 btn hash ↁEpeek;
-                      hidden dd-actions ↁEbutton data-fd-nav-hint
-Wave 8 R15 charts    Egiữ ECharts (không CSS fake)  Eno regression
-Wave 9 R19 lock      Emodal size lock khi đổi tab  Eno regression
-Wave 10 promote      EGate #20 wording; SPA-RECURSIVE-UX-SKILL;
+Wave 3 R20 border — chềEkhi chưa chia; trong .fd-vtable chềEdivider nav
+Wave 4 R21 vtable — mọi screen-section; label tường minh khi có pair/stack
+Wave 5 R4+R23 fit — pair 50/50; shell theo rows (không kẹt 280/62vh)
+Wave 6 R24 gaps — scrollbar-gutter both-edges; inset đều
+Wave 7 R5+R16 — audit bềEhidden smell; L1 btn hash →peek;
+                      hidden dd-actions →button data-fd-nav-hint
+Wave 8 R15 charts — giữ ECharts (không CSS fake) — no regression
+Wave 9 R19 lock — modal size lock khi đổi tab — no regression
+Wave 10 promote — Gate #20 wording; SPA-RECURSIVE-UX-SKILL;
                       audit _audit-r-recursive.js; skill fn-sceen/recursive-ux
 
-Lesson khóa: UI đã ổn ↁEkhông mềEdomain mới (R13); chềEsiết runtime/CSS/audit/skill.
-Audit: 48 screens · hitCount ↁE0 (sau neutralize R5 hidden).
+Lesson khóa: UI đã ổn →không mềEdomain mới (R13); chềEsiết runtime/CSS/audit/skill.
+Audit: 48 screens · hitCount →0 (sau neutralize R5 hidden).
 ```
 
 ---
 
-## Entry 2026-07-26  ER20: panel border chềEkhi cần chia layout
+## Entry 2026-07-26 — R20: panel border chềEkhi cần chia layout
 
 ```
-Before: .fd-vtable L1 + ig-grid + workspace đều có border ↁEhộp trong layout đã chia
+Before: .fd-vtable L1 + ig-grid + workspace đều có border →hộp trong layout đã chia
 After:  R20 = thêm border chềEkhi chưa chia; trong .fd-vtable chềEdivider nav;
         không ig-grid wrap; strip board/card/workspace trong pane
 ```
 
 ---
 
-## Entry 2026-07-26  ER24: lồng khung  Einset đều 4 cạnh
+## Entry 2026-07-26 — R24: lồng khung — inset đều 4 cạnh
 
 ```
-Before: live pad + content pad + scrollbar-gutter phải ↁEL hẹp R rộng (ô đềE
+Before: live pad + content pad + scrollbar-gutter phải →L hẹp R rộng (ô đềE
 After:  scrollbar-gutter: stable both-edges; vtable content/pane pad 0
         trong live (inset = live --fd-gap-sm); bảng width 100%
 ```
 
 ---
 
-## Entry 2026-07-26  ER20: không panel border lồng trong vtable/modal
+## Entry 2026-07-26 — R20: không panel border lồng trong vtable/modal
 
 ```
-Before: .fd-vtable trong modal có border + card/ig-grid trong pane ↁEkhung trong khung
+Before: .fd-vtable trong modal có border + card/ig-grid trong pane →khung trong khung
 After:  modal .fd-vtable border:0 (chềE.fd-mflow__live); pane strip card/ig-grid/board;
         ensureL1BoardPanels skip khi đã trong .fd-vtable
 ```
 
 ---
 
-## Entry 2026-07-26  ER21 đềEquy toàn bềEmàn
+## Entry 2026-07-26 — R21 đềEquy toàn bềEmàn
 
 ```
 Before: vtable chềEhost hẹp (main + support panel); miss grid-2>.card,
-        data-fd-vtable-label, home-board; refresh lọc class ↁEbềESET/DATA
+        data-fd-vtable-label, home-board; refresh lọc class →bềESET/DATA
 After:  collectVtableBlocks: marker label · explode grid · depth-1 recurse
         · inDialog bềEpark filter; applyVerticalTableTabs: home-board +
         mọi panel live + pass-2 nested; refresh = mọi screen-section;
-        empty support ↁEhoist .grid-2.fd-table-chart vào L1 keep
+        empty support →hoist .grid-2.fd-table-chart vào L1 keep
 ```
 
 ---
 
-## Entry 2026-07-26  ER24: gap bằng nhau (đềEquy)
+## Entry 2026-07-26 — R24: gap bằng nhau (đềEquy)
 
 ```
-Before: .fd-mflow__live padding 0.55rem 3px 0.55rem 0.65rem ↁEL≠R (ô đềE
+Before: .fd-mflow__live padding 0.55rem 3px 0.55rem 0.65rem →L≠R (ô đềE
 After:  padding: var(--fd-gap-sm) bốn phía + scrollbar-gutter: stable
         R24 + JP §3e Equal gaps · Gate #24
 ```
 
 ---
 
-## Entry 2026-07-26  ER23: max-height shell L1+modal (tránh vỡ layout)
+## Entry 2026-07-26 — R23: max-height shell L1+modal (tránh vỡ layout)
 
 ```
-Before: L1 vtable không max-height ↁEpair bềEclip / thấp lệch đáy viewport
+Before: L1 vtable không max-height →pair bềEclip / thấp lệch đáy viewport
 After:  fitVtableShellMaxHeight + fitTableChartPairs (L1 & modal)
         height = min(avail, 62vh L1 | live H modal); row/chart theo budget
 ```
 
 ---
 
-## Entry 2026-07-26  ER21: L1 + modal cùng mô thức tab-nav  Econtent
+## Entry 2026-07-26 — R21: L1 + modal cùng mô thức tab-nav — content
 
 ```
 Before: vtable chềEmodal; L1 APAR-01 stack Position + trend pair
 After:  applyVerticalTableTabs(main.content) khi ≥2 section/table
-        ↁEnav | content; pair giữ table‖chart 50/50
+        →nav | content; pair giữ table‖chart 50/50
 ```
 
 ---
 
-## Entry 2026-07-26  ER23: table/grid tính sềErow vừa khung
+## Entry 2026-07-26 — R23: table/grid tính sềErow vừa khung
 
 ```
-Before: --fd-rows-visible cềEđịnh 15 ↁEscroll tbody + scroll modal (kép)
+Before: --fd-rows-visible cềEđịnh 15 →scroll tbody + scroll modal (kép)
 After:  fitVisibleTableRows: n = floor((budget ∁Eheader)/rowH);
         budget = live H hoặc cột chart pair; exact nếu đủ dòng
 ```
 
 ---
 
-## Entry 2026-07-26  ER21 scope: mọi pack ≥2 khối table / pair / chart
+## Entry 2026-07-26 — R21 scope: mọi pack ≥2 khối table / pair / chart
 
 ```
-Before: R21 đọc như “nhiều bảng E dềEhiểu chềEAPAR-02
+Before: R21 đọc như “nhiều bảng —  dềEhiểu chềEAPAR-02
 After:  R21 + Gate #21 + Reference UX #11 = mọi pack có ≥2 khối
-        (table | table‖chart | chart) ↁE.fd-vtable nav‖content
+        (table | table‖chart | chart) →.fd-vtable nav‖content
 ```
 
 ---
 
-## Entry 2026-07-26  ER20 fix: L1 panel border `.fd-l1-board`
+## Entry 2026-07-26 — R20 fix: L1 panel border `.fd-l1-board`
 
 ```
-Before: rule “L1 board có viền Ecó chữ nhưng CSS chềEmodal ↁECF-01 trend không khung
+Before: rule “L1 board có viền — có chữ nhưng CSS chềEmodal →CF-01 trend không khung
 After:  .fd-l1-board + ensureL1BoardPanels · title+pair trong 1 khung; trong board flatten
 ```
 
 ---
 
-## Entry 2026-07-26  ER21: tab dọc cho mọi khối table / chart / pair
+## Entry 2026-07-26 — R21: tab dọc cho mọi khối table / chart / pair
 
 ```
 Before: APAR-02 kiểm chứng xếp chồng Aging + DPO pair + spark (không vtable)
-After:  collect panel con + viz-pair + spark ↁEnav dọc; chọn tab đổi đúng 1 khối
+After:  collect panel con + viz-pair + spark →nav dọc; chọn tab đổi đúng 1 khối
 ```
 
 ---
 
-## Entry 2026-07-26  ER4 L1: CF-01 trend table‖chart 50/50
+## Entry 2026-07-26 — R4 L1: CF-01 trend table‖chart 50/50
 
 ```
 Before: cash-trend-panel orphan xếp trên chart xu hướng (dọc)
@@ -1284,53 +1284,53 @@ After:  SSOT fd-viz-pair trong section Xu hướng · adapter không tạo orpha
 
 ---
 
-## Entry 2026-07-26  ER4+R21: tab dọc không tách table‖chart
+## Entry 2026-07-26 — R4+R21: tab dọc không tách table‖chart
 
 ```
-Before: vtable lấy .fd-board-stack > .card ↁEchart trên, bảng dưới + nav
+Before: vtable lấy .fd-board-stack > .card →chart trên, bảng dưới + nav
 After:  board/viz-pair = 1 khối nguyên trong pane; layout [nav | table‖chart 50/50]
 ```
 
 ---
 
-## Entry 2026-07-26  EWave G: Gap grammar (R22)
+## Entry 2026-07-26 — Wave G: Gap grammar (R22)
 
 ```
-Before: aging  EDPO/chart dính sát (margin last-child = 0; không stack gap)
+Before: aging — DPO/chart dính sát (margin last-child = 0; không stack gap)
 After:  --fd-gap* · content/section/panel/pair/live = flex gap + padding 4 phía
 Promoted: Recursive R22 · JP-VISUAL §3e · Gate #22
 ```
 
 ---
 
-## Entry 2026-07-26  EWave W-lock: Modal size cềEđịnh (R19)
+## Entry 2026-07-26 — Wave W-lock: Modal size cềEđịnh (R19)
 
 ```
-Before: đổi tab BIDV/VCB ↁEmodal nhảy width/height (refit mỗi lần)
-After:  mềE1 lần đo max table‖chart ↁElock W×H; tab chềEđổi nội dung
+Before: đổi tab BIDV/VCB →modal nhảy width/height (refit mỗi lần)
+After:  mềE1 lần đo max table‖chart →lock W×H; tab chềEđổi nội dung
 Promoted: Recursive R19 · Control Grammar §5 · Gate #19
 ```
 
 ---
 
-## Entry 2026-07-26  ER4 enforce: table‖chart trái–phải 50/50
+## Entry 2026-07-26 — R4 enforce: table‖chart trái–phải 50/50
 
 ```
 Before:
-  Covenant (CFO-02): chart nằm trong .table-wrap ↁExếp trên–dưới, khó theo dõi
+  Covenant (CFO-02): chart nằm trong .table-wrap →xếp trên–dưới, khó theo dõi
   Modal rộng nhưng cặp số–chart không cạnh nhau
 
 Correction:
   Markup fd-viz-pair 50/50 · ensureTableChartFiftyFifty (tách chart khỏi table-wrap)
-  CSS modal: luôn 2 cột ≥640px · R4 cập nhật “ưu tiên trái–phải E
+  CSS modal: luôn 2 cột ≥640px · R4 cập nhật “ưu tiên trái–phải — 
 
 After:
-  Table trái · chart phải  Eđọc song song
+  Table trái · chart phải — đọc song song
 ```
 
 ---
 
-## Entry 2026-07-26  EWave V: Tab dọc mỗi bảng (R21)
+## Entry 2026-07-26 — Wave V: Tab dọc mỗi bảng (R21)
 
 ```
 Before:
@@ -1347,7 +1347,7 @@ Promoted to Recursive Constitution §3-R21.
 
 ---
 
-## Entry 2026-07-26  EWave B: Border grammar (R20)
+## Entry 2026-07-26 — Wave B: Border grammar (R20)
 
 ```
 Before / After: 1 khung modal · x-card hairline · R20
@@ -1355,12 +1355,12 @@ Before / After: 1 khung modal · x-card hairline · R20
 
 ---
 
-## Entry 2026-07-26  EWave W+: Modal width R19
+## Entry 2026-07-26 — Wave W+: Modal width R19
 
 ```
-Before / After: needPx ↁEsize · R19
+Before / After: needPx →size · R19
 ```
-  Ẩn grain · gỡ formula-note · chip ↁEtitle/data-fd-ct
+  Ẩn grain · gỡ formula-note · chip →title/data-fd-ct
   8 màn Decision có timebar
 
 After:
@@ -1369,7 +1369,7 @@ After:
 
 ---
 
-## Entry 2026-07-25  EPromoted R15: Chart = ECharts
+## Entry 2026-07-25 — Promoted R15: Chart = ECharts
 
 ```
 Before:
@@ -1378,18 +1378,18 @@ Before:
 
 Correction:
   Recursive Constitution §3-R15 · RULES §17 · Gate #15
-  CF-03: ech-chart-cf03-wf (waterfall) + ech-chart-22 (87.62ↁE10.51 tỷ)
+  CF-03: ech-chart-cf03-wf (waterfall) + ech-chart-22 (87.62→10.51 tỷ)
   Cursor spa-de-quy + vn-financial-decision
 
 After:
-  Mọi đềEquy chart ↁEECharts only
+  Mọi đềEquy chart →ECharts only
 ```
 
 Artifacts: MAIN-CF-03 section/screen.js · inline.js DEFS · rules Recursive/Gate/RULES
 
 ---
 
-## Entry 2026-07-25  EWave T+: CF-03 5Y · Position #n · APAR from/to filter
+## Entry 2026-07-25 — Wave T+: CF-03 5Y · Position #n · APAR from/to filter
 
 ```
 Before:
@@ -1397,7 +1397,7 @@ Before:
   Position thiếu neo #n tooltip; APAR chuỗi thiếu data-period / filter from–to
 
 Correction:
-  applyPreset + paintCf03YearFilter + paintAparSeriesFilter ↁEpaintTimeSeriesViews
+  applyPreset + paintCf03YearFilter + paintAparSeriesFilter →paintTimeSeriesViews
   .fd-ct trên Position (Decision pack); APAR-01 trend24 + APAR-02 DPO24 tagged
   CSS hide [data-period][hidden] / [data-period-col][hidden]
 
@@ -1409,19 +1409,19 @@ Artifacts: `_shared/…/product-interaction-complete.js` · `_src/css/spa-produc
 
 ---
 
-## Entry 2026-07-25  EPromoted: SPA Recursive Deployment Constitution
+## Entry 2026-07-25 — Promoted: SPA Recursive Deployment Constitution
 
 ```
 Before:
   Pattern đềEquy (50/50, time axes, no hash L1, CT neo, role-first…)
-  chềEnằm rải RULES/Gate/chat  EdềEquên Wave sau
+  chềEnằm rải RULES/Gate/chat — dềEquên Wave sau
 
 Correction:
-  01/SPA-RECURSIVE-DEPLOYMENT-CONSTITUTION.md  Emeta thăng cấp + checklist R0–R26
+  01/SPA-RECURSIVE-DEPLOYMENT-CONSTITUTION.md — meta thăng cấp + checklist R0–R26
   FINAL §9 · Continuous Validation §3.8 · RULES §16 · Gate #14 · MAP
 
 After:
-  Mọi đềEquy SPA phải chạy §3 trước code; pattern lặp ≥2 ↁEthăng hiến định
+  Mọi đềEquy SPA phải chạy §3 trước code; pattern lặp ≥2 →thăng hiến định
 
 Validation:
   law wire only (no spa rebuild required)
@@ -1429,17 +1429,17 @@ Validation:
 
 ---
 
-## Entry 2026-07-25  EWave T timebars + formulas-map corpus
+## Entry 2026-07-25 — Wave T timebars + formulas-map corpus
 
 ```
 Before:
   ChềECF-01 có timebar; APAR/CF-02/CFO thiếu asOf·24M·8Q
-  ĐềEquy chưa neo #CT từ fn-sceen formulas-map (#1 E10)
+  ĐềEquy chưa neo #CT từ fn-sceen formulas-map (#1–10)
 
 Correction:
   Timebar: APAR-01/02 (24M+#17/#19/#97) · CF-02 (13W) · CFO-01/02/08 (8Q+#30/#399/#146)
   FdTimeContext: preset 12M/24M/4Q/8Q · data-fd-formula-refs
-  RULES §15 · TIME-SERIES §8 · MAP  Ecorpus fn-sceen bắt buộc mỗi đềEquy
+  RULES §15 · TIME-SERIES §8 · MAP — corpus fn-sceen bắt buộc mỗi đềEquy
 
 After:
   Multi-period controls khớp domain README + CT Decision pack
@@ -1450,7 +1450,7 @@ Validation:
 
 ---
 
-## Entry 2026-07-25  EWaves 3 E + CF-01 TX money (recursive)
+## Entry 2026-07-25 — Waves 3 —  + CF-01 TX money (recursive)
 
 ```
 Before:
@@ -1461,20 +1461,20 @@ Before:
 
 Correction:
   Wave 3: CF-03 table-first + tỷ; CFO-01/04 strip + kicker fix
-  Wave 4: DATA-02…06 · GOV-01 footer/meta ↁEmenu
+  Wave 4: DATA-02…06 · GOV-01 footer/meta →menu
   Wave 5: defer/CFO strip + role notes menu trái
-  CF-01: KPI + detail attrs ↁEtỷ
+  CF-01: KPI + detail attrs →tỷ
 
 After:
   Drill/intake/defer không CTA hash L1; CF-03 đọc bảng trước Sim
 
 Validation:
-  build-spa 566.6 KB · SPA-UX-COMPLIANCE Waves 3 E DONE
+  build-spa 566.6 KB · SPA-UX-COMPLIANCE Waves 3 —  DONE
 ```
 
 ---
 
-## Entry 2026-07-25  ETable‖Chart container = 50/50 (recursive)
+## Entry 2026-07-25 — Table‖Chart container = 50/50 (recursive)
 
 ```
 Before:
@@ -1482,9 +1482,9 @@ Before:
   CF-03 dual view nhìn đúng ý nhưng class chưa khóa luật
 
 Correction:
-  CSS: fd-board-stack · grid-2.fd-table-chart · fd-viz-pair ↁErepeat(2, 1fr)
+  CSS: fd-board-stack · grid-2.fd-table-chart · fd-viz-pair →repeat(2, 1fr)
   Markup: CF-03 · CFO-01/07/08 · APAR-01 · CFO-04 + board-stack CF-01
-  Template §0 + Gate #10 + Reference UX #7  E50/50 bắt buộc
+  Template §0 + Gate #10 + Reference UX #7–50/50 bắt buộc
 
 After:
   Mọi cặp table‖chart cùng vùng chứa chia đều; mobile 1 cột
@@ -1495,22 +1495,22 @@ Validation:
 
 ---
 
-## Entry 2026-07-25  ETime-series law + CF-01 timebar (Gate #13)
+## Entry 2026-07-25 — Time-series law + CF-01 timebar (Gate #13)
 
 ```
 Before:
-  Kỳ chềEbadge ↁESET-SYS-05; UI-PERIOD-BAR = catalog tĩnh
+  Kỳ chềEbadge →SET-SYS-05; UI-PERIOD-BAR = catalog tĩnh
   Không luật Main vs Modal khi đổi dải / asOf / grain
   Không cascade khi phân tích nhiều kỳ
 
 Correction:
-  SPA-TIME-SERIES-INTERACTION.md  E3 trục periodId · asOf · RANGE
+  SPA-TIME-SERIES-INTERACTION.md — 3 trục periodId · asOf · RANGE
   CF-01 data-fd-timebar (grain/mode/date/presets) + FdTimeContext
   SET-SYS-05: asOf + grain; Gate #13 · RULES §14 · Template §0.5
   Event fd:time-change · filter chuỗi CF-01 · Sim note kế thừa kỳ
 
 After:
-  Đổi thời gian trên Main ↁEPosition=điểm · chuỗi=RANGE · Modal không ghi periodId im lặng
+  Đổi thời gian trên Main →Position=điểm · chuỗi=RANGE · Modal không ghi periodId im lặng
 
 Validation:
   build-spa · Gate #13 · Wave T compliance
@@ -1518,7 +1518,7 @@ Validation:
 
 ---
 
-## Entry 2026-07-25  ERecursive UX Wave 2 E polish (APAR tabs · DATA-01 · CF money/hash)
+## Entry 2026-07-25 — Recursive UX Wave 2 —  polish (APAR tabs · DATA-01 · CF money/hash)
 
 ```
 Before:
@@ -1530,8 +1530,8 @@ Before:
 Correction:
   APAR-01/02: tabs + panel show/hide (CSS/JS)
   DATA-01: status-first · G0 risk labels · explain button · menu note
-  CF-01: tỷ on L1/KPI/16-week · footer ↁErefresh + explain + menu
-  CF-02: footer ↁEcompare/explain + menu note APAR
+  CF-01: tỷ on L1/KPI/16-week · footer →refresh + explain + menu
+  CF-02: footer →compare/explain + menu note APAR
 
 After:
   Daily decision bone khớp Reference UX; sang màn = menu trái
@@ -1542,36 +1542,36 @@ Validation:
 
 ---
 
-## Entry 2026-07-25  ERecursive UX Wave 1 E (48 kickers + Decision focus)
+## Entry 2026-07-25 — Recursive UX Wave 1 —  (48 kickers + Decision focus)
 
 ```
 Before:
-  27 setting/intake still “Câu hỏi đăng/đang xem E
+  27 setting/intake still “Câu hỏi đăng/đang xem — 
   Decision focus often missing Result/Guide; CFO-08 CTA = hash-jump
 
 Correction:
-  unify-role-kickers.ps1 ↁE48/48 kicker theo role
-  ensure-focus-actions.ps1 ↁE16 màn có Kết quả + Hướng dẫn
+  unify-role-kickers.ps1 →48/48 kicker theo role
+  ensure-focus-actions.ps1 →16 màn có Kết quả + Hướng dẫn
   CFO-08: data-fd-open-sim; strip hash CTA trên CF-03/CFO-01 focus
-  SPA-UX-COMPLIANCE.md  Ewave tracker đềEquy
+  SPA-UX-COMPLIANCE.md — wave tracker đềEquy
 
 After:
-  Role chrome đọc đúng; Decision L1 = hỏi ↁEđo ↁEviệc (modal hooks)
+  Role chrome đọc đúng; Decision L1 = hỏi →đo →việc (modal hooks)
 
 Validation:
-  build-spa 572.4 KB · compliance waves 0 E DONE · wave 2 PARTIAL polish
+  build-spa 572.4 KB · compliance waves 0 —  DONE · wave 2 PARTIAL polish
 ```
 
 ---
 
-## Entry 2026-07-25  ERecursive IA: MAIN · Setting · Modal · Nav tab
+## Entry 2026-07-25 — Recursive IA: MAIN · Setting · Modal · Nav tab
 
 ```
 Before:
   Role map existed; Setting = 1 flat group; unclear MAIN vs modal vs which tab
 
 Correction:
-  SPA-IA-PLACEMENT.md  Edecision tree + 48-row matrix + in-screen tabs
+  SPA-IA-PLACEMENT.md — decision tree + 48-row matrix + in-screen tabs
   Sidebar: set-cf | set-apar | set-cfo | set-data | set-sys | set-form
   Gate #12 · RULES §3.13 · canvas spa-ia-placement
 
@@ -1584,14 +1584,14 @@ Validation:
 
 ---
 
-## Entry 2026-07-25  EReference UX = MAIN-CF-01 (chuẩn triển khai)
+## Entry 2026-07-25 — Reference UX = MAIN-CF-01 (chuẩn triển khai)
 
 ```
 Before:
-  Composition matrix existed; no single “ý tưởng UX Escreen locked as deploy skeleton
+  Composition matrix existed; no single “ý tưởng UX — screen locked as deploy skeleton
 
 Correction:
-  SPA-REFERENCE-UX.md  ECF-01 grammar: hỏi ↁEđo ↁEviệc ↁEthử/đào sâu
+  SPA-REFERENCE-UX.md — CF-01 grammar: hỏi →đo →việc →thử/đào sâu
   HTML skeleton + role adapt + recipe thêm màn + nợ không nhân bản
   Gate #11 · RULES §3.12 · Cursor alwaysApply · 06 README pointer
 
@@ -1599,19 +1599,19 @@ After:
   Mọi màn mới copy xương CF-01; phát triển ý tưởng trên cùng ngữ pháp
 
 Validation:
-  Gate #11 blank ↁESTOP
+  Gate #11 blank →STOP
 ```
 
 ---
 
-## Entry 2026-07-25  EComposition law (Main·Tab·Modal·Table·Chart·Button)
+## Entry 2026-07-25 — Composition law (Main·Tab·Modal·Table·Chart·Button)
 
 ```
 Before:
   Screen template = Decision sections only; no mandatory part matrix by role
 
 Correction:
-  Template §0 Composition vocabulary + role matrix (R/A/ EM)
+  Template §0 Composition vocabulary + role matrix (R/A/ — M)
   Gate #10 + quick pass checklist
   RULES §3.11 · Continuous Validation §3.5 · ROLE-MAP §3
 
@@ -1619,30 +1619,30 @@ After:
   Mọi màn mới/sửa phải điền composition YAML trước build
 
 Validation:
-  Gate blank composition ↁESTOP
+  Gate blank composition →STOP
 ```
 
 ---
 
-## Entry 2026-07-25  ESetting/Intake = corpus first-class (not “off path E
+## Entry 2026-07-25 — Setting/Intake = corpus first-class (not “off path — 
 
 ```
 Before:
-  vietnamese-decision-spa PRODUCT whitelist ↁESET/DATA got yellow
-  “không nằm trong hành trình quyết định E+ grayscale cards
-  Nav label: “Cài đặt (không phải quyết định) E
+  vietnamese-decision-spa PRODUCT whitelist →SET/DATA got yellow
+  “không nằm trong hành trình quyết định — + grayscale cards
+  Nav label: “Cài đặt (không phải quyết định) — 
 
 Problem:
-  Taxonomy nghiên cứu (Decision/Intake/Setting/…) bềEhiểu như “chềEDecision có giá E
+  Taxonomy nghiên cứu (Decision/Intake/Setting/…) bềEhiểu như “chềEDecision có giá — 
 
 Correction:
-  gate ↁEapplyRoleChrome theo data-dd-role
+  gate →applyRoleChrome theo data-dd-role
   Setting/Intake: vn-role-note khẳng định nuôi & khai thác dữ liệu + link MAIN được nuôi
-  BềEgrayscale trên setting; nav “Cài đặt · nuôi & khai thác dữ liệu E
+  BềEgrayscale trên setting; nav “Cài đặt · nuôi & khai thác dữ liệu — 
   ROLE-MAP §0 Corpus layers
 
 After:
-  SET-APAR-01 usable · note “Đang nuôi: Công nợ khách (R4) E
+  SET-APAR-01 usable · note “Đang nuôi: Công nợ khách (R4) — 
 
 Validation:
   reload spa.html#SET-APAR-01
@@ -1650,16 +1650,16 @@ Validation:
 
 ---
 
-## Entry 2026-07-25  EUI-EXPLAIN ↁEExplain modal
+## Entry 2026-07-25 — UI-EXPLAIN →Explain modal
 
 ```
 Before:
   #UI-EXPLAIN = full-screen section; thin bindExplainLinks body; chrome hash also full-screen
 
 Correction:
-  spa-router: data-dd-role=modal|chrome ↁEkeep L1 + fd-overlay-hash
-  product-modals: openUiExplain clones [data-fd-explain-template]; hash CTAs ↁEdata-fd-leave
-  a[href="#UI-EXPLAIN"] / [data-fd-open-explain] ↁEmodal; deep-link #UI-EXPLAIN opens modal
+  spa-router: data-dd-role=modal|chrome →keep L1 + fd-overlay-hash
+  product-modals: openUiExplain clones [data-fd-explain-template]; hash CTAs →data-fd-leave
+  a[href="#UI-EXPLAIN"] / [data-fd-open-explain] →modal; deep-link #UI-EXPLAIN opens modal
 
 After:
   Explain = Focus Pattern modal · section UI-EXPLAIN remains SSOT template only
@@ -1669,7 +1669,7 @@ Validation:
 ```
 
 ---
-## Entry 2026-07-25  ENav migrate by role map
+## Entry 2026-07-25 — Nav migrate by role map
 
 ```
 Before:
@@ -1678,7 +1678,7 @@ Before:
 Correction:
   sidebar.html rebuilt: daily · intake · setting · defer(tham chiếu)
   Removed from nav: UI-EXPLAIN, UI-PERIOD-BAR, OBSERVE-00 (hash still works)
-  FORM ↁEsetting group · CFO-08 ↁEdaily · CF-03/CFO-01 ↁEdrill codes
+  FORM →setting group · CFO-08 →daily · CF-03/CFO-01 →drill codes
   CSS no longer hides #navgroup-defer
 
 After:
@@ -1689,7 +1689,7 @@ Validation:
 ```
 
 ---
-## Entry 2026-07-25  ERole map before chrome (48 surfaces)
+## Entry 2026-07-25 — Role map before chrome (48 surfaces)
 
 ```
 Before:
@@ -1700,20 +1700,20 @@ Problem:
   Role (MAIN vs SET vs modal vs chrome) not chosen before layout
 
 Correction:
-  SPA-SCREEN-ROLE-MAP.md  Evocabulary + 48 classification + data shapes
+  SPA-SCREEN-ROLE-MAP.md — vocabulary + 48 classification + data shapes
   data-dd-role stamped on all sections · Gate check #0
-  Template: chrome depends on role; Sim/Explain ↁEmodal
+  Template: chrome depends on role; Sim/Explain →modal
 
 After:
   Daily Decision ≠ Setting ≠ Intake ≠ Defer ≠ Modal/Chrome
-  Next migrate: nav hide modal/chrome; FORM ↁEsetting group; defer secondary
+  Next migrate: nav hide modal/chrome; FORM →setting group; defer secondary
 
 Validation:
   build-spa 48 roles in spa.html
 ```
 
 ---
-## Entry 2026-07-25  EDeepen Trend + Sim/Impact (8 Decision screens)
+## Entry 2026-07-25 — Deepen Trend + Sim/Impact (8 Decision screens)
 
 ```
 Before:
@@ -1724,7 +1724,7 @@ Correction:
   screen-trend-sim.json · no new domain · no TruthStore write
 
 After:
-  Those 8 have Header ↁEPosition ↁETrend ↁESim/Impact
+  Those 8 have Header →Position →Trend →Sim/Impact
   spa ~564 KB
 
 Validation:
@@ -1733,7 +1733,7 @@ Validation:
 ```
 
 ---
-## Entry 2026-07-25  EDeepen Decision dd-position (8 screens)
+## Entry 2026-07-25 — Deepen Decision dd-position (8 screens)
 
 ```
 Before:
@@ -1753,7 +1753,7 @@ Validation:
 ```
 
 ---
-## Entry 2026-07-25  ERecursive unify docs ↁESPA chrome
+## Entry 2026-07-25 — Recursive unify docs →SPA chrome
 
 ```
 Before:
@@ -1780,11 +1780,11 @@ Validation:
 ```
 
 ---
-## Entry 2026-07-25  ESkills 01 E9 constitution alignment
+## Entry 2026-07-25 — Skills 01–9 constitution alignment
 
 ```
 Before:
-  Standardization “constitution E+ DI engines + ERP playbooks competed with FINAL
+  Standardization “constitution — + DI engines + ERP playbooks competed with FINAL
 
 Problem:
   Agent could treat parallel docs as law; 09 was a second OS
@@ -1792,17 +1792,17 @@ Problem:
 Correction:
   Archive standardization constitution
   09 living = product/catalog/mock/research + anti-patterns only
-  01 E8 SKILL rewritten to FINAL sections only
+  01–8 SKILL rewritten to FINAL sections only
 
 After:
-  One chain: RULES ↁEFINAL ↁElayer ↁEGate ↁE_src
+  One chain: RULES →FINAL →layer →Gate →_src
 
 Validation:
   build-spa OK; junctions OK
 ```
 
 ---
-## Entry 2026-07-25  EProduct Screen Standardization freeze
+## Entry 2026-07-25 — Product Screen Standardization freeze
 
 ```
 Before:
@@ -1825,7 +1825,7 @@ Validation:
 ```
 
 ---
-## Entry 2026-07-25  ETRANSFORMATION Constitution adopted
+## Entry 2026-07-25 — TRANSFORMATION Constitution adopted
 
 ```
 Before:
@@ -1847,7 +1847,7 @@ Validation:
 ```
 
 ---
-## Entry 2026-07-25  EPhase 3/4 Cash Decision Dashboard implement
+## Entry 2026-07-25 — Phase 3/4 Cash Decision Dashboard implement
 
 ```
 Before:
@@ -1883,17 +1883,17 @@ Correction:
   Completed Phase 1 audit + Phase 2 decision model (no Phase 3/4 UI yet)
 
 After:
-  Redesign order locked: Cash ↁEAR ↁECredit ↁECFO
+  Redesign order locked: Cash →AR →Credit →CFO
   Decision Header + Position + Trend + Evidence + Sim + Actions = standard
 
 Validation:
-  Phase 1 E docs PASS
-  Phase 3 not started  Eawaiting explicit implement authorization
+  Phase 1 —  docs PASS
+  Phase 3 not started — awaiting explicit implement authorization
 ```
 
 ---
 
-## Entry 2026-07-25  EFull Product Experience / Density + Interaction
+## Entry 2026-07-25 — Full Product Experience / Density + Interaction
 
 ```
 Before:
@@ -1915,7 +1915,7 @@ Correction:
   legacy-simplify keeps live CF-02 banner
 
 After:
-  Hypothesis ↁEevidence path clearer on Cash/AR
+  Hypothesis →evidence path clearer on Cash/AR
   Interaction chain Intent→…→Explanation works on core rehearsal controls
   Domain Expansion still blocked pending coverage sign-off
 
@@ -1927,14 +1927,14 @@ Validation:
 
 ---
 
-## Entry 2026-07-25  EVietnamese Productization
+## Entry 2026-07-25 — Vietnamese Productization
 
 ```
 Before:
   English chrome (Explain, stale, Plan vs Actual, CERT jargon on product path)
 
 Problem:
-  User felt “looking at a system, Enot “being helped to understand the business E
+  User felt “looking at a system, — not “being helped to understand the business — 
 
 Correction:
   VIETNAMESE-BUSINESS-DICTIONARY · copy pass on product screens
@@ -1966,21 +1966,21 @@ PASS only when:
 
 1. Business Question named  
 2. Hypothesis registered  
-3. Conclusion ↁEnumbers + trend + table  
-4. Structure 1 E present (or N/A documented for support screens)  
+3. Conclusion →numbers + trend + table  
+4. Structure 1 —  present (or N/A documented for support screens)  
 5. Interaction updates data + visual + explanation  
 6. 5s / 30s / 2m understanding plausible  
 7. No slide-first first viewport  
 
 ---
 
-## Wave  ENGÔN NGỮ NGHIềE VỤ VIềE (2026-07-26)
+## Wave — NGÔN NGỮ NGHIềE VỤ VIềE (2026-07-26)
 
 **Before:** Sửa chữ EN/jargon tay từng chềE không SSOT; không máy chặn; không nguồn thẩm quyền.
 
 **Correction:**
-- Học nguồn ↁE`skills/rules/05-experience/thuat-ngu/NGUON.md`
-- Từ điển SSOT 69 mục ↁE`thuat-ngu/dictionary.json`
+- Học nguồn →`skills/rules/05-experience/thuat-ngu/NGUON.md`
+- Từ điển SSOT 69 mục →`thuat-ngu/dictionary.json`
 - Máy quét `fn-screen/_tools/gate-vn-terms.py` · Gate **#27** · `build-spa.ps1` FAIL nếu còn vi phạm
 - Sửa `src/**` theo từ điển; tra cứu `UI-EXPLAIN` (FIN046) 46 mục hiển thềE
 
@@ -1990,25 +1990,25 @@ PASS only when:
 
 ---
 
-## Wave  ECHI TIẾT ↁEMODAL (2026-07-26)
+## Wave — CHI TIẾT →MODAL (2026-07-26)
 
 **Before:** SET-CFO-02 cột Chi tiết nhồi chuỗi dài (N1 ~212 ký tự); chú thích/form nhồi nhiều ý.
 
 **Correction:**
-- Helper `spa/_src/js/fd-chi-tiet.js`  Emodal nhóm gạch đầu dòng + `data-fd-size-locked`
-- FIN031: pipeline + bảng NH + ctx/feed ↁE1 câu + nút Chi tiết
-- Lan Setting FIN024 E45 (pipeline/ctx/toolbar dài)
+- Helper `spa/_src/js/fd-chi-tiet.js` — modal nhóm gạch đầu dòng + `data-fd-size-locked`
+- FIN031: pipeline + bảng NH + ctx/feed →1 câu + nút Chi tiết
+- Lan Setting FIN024–45 (pipeline/ctx/toolbar dài)
 - Gate **#28** `gate-chi-tiet.py` · R17/R18/R19 cập nhật
 
 **After / Validation:** gate_chi=0 · gate_vn=0 · build Gate #27+#28 PASS · spa ~846 KB
 
 **UI_FILES:** `fd-chi-tiet.js` · `spa-product.css` · `build-spa.ps1` · `FIN031/*` · Setting `section.html` (+ bind) · `01_gate/SKILL.md` · `02_recursive-deployment/SKILL.md`
 
-**SEAL:** «CHI TIẾT ↁEMODAL: SET-CFO-02 mẫu đủ · Setting sạch ngưỡng · Gate #28 · build sạch.»
+**SEAL:** «CHI TIẾT →MODAL: SET-CFO-02 mẫu đủ · Setting sạch ngưỡng · Gate #28 · build sạch.»
 
 ---
 
-## Wave  ECRUD ↁEMODAL FORM (2026-07-26)
+## Wave — CRUD →MODAL FORM (2026-07-26)
 
 **Before:** SET-CFO-02 Thêm/Sửa mềEform L1 rời; SET-CFO-03 dùng `prompt` + sửa inline ô.
 
@@ -2017,10 +2017,10 @@ PASS only when:
 - FIN031 / FIN034 / FIN032 chuyển CRUD vào modal; bềEform L1
 - Gate **#29** `gate-crud.py`
 
-**After:** gate_crud=0 · gate_chi=0 · gate_vn=0 · build Gate #27 E9
+**After:** gate_crud=0 · gate_chi=0 · gate_vn=0 · build Gate #27–9
 
 **UI_FILES:** `fd-crud.js` · `spa-product.css` · `build-spa.ps1` · `FIN031/*` · `FIN034/*` · `FIN032/*` · `FIN028/screen.js` · `FIN044/screen.js` · `01_gate/SKILL.md`
 
-**SEAL:** «CRUD ↁEMODAL: SET-CFO-02/APAR-01/CFO-03 · Gate #29 · không nhập L1 · build sạch.»
+**SEAL:** «CRUD →MODAL: SET-CFO-02/APAR-01/CFO-03 · Gate #29 · không nhập L1 · build sạch.»
 
 

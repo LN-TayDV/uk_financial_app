@@ -3,34 +3,34 @@ name: fn-ui
 description: >-
   /fn-ui Group-wide refactor via UK UI Grammar Engine. Never CSS polish.
   Requires UK-VIEW-COVERAGE (NOT_ANALYZED=0) before claiming UK learned.
-  Phases 1 E2: discovery→UK→grammar→rules→group model→refactor→audit→lint.
+  Phases 1–2: discovery→UK→grammar→rules→group model→refactor→audit→lint.
   Use for /fn-ui, làm lại màn, group refactor.
 ---
 
-# `/fn-ui`  EUK UI Grammar ↁEFinancial Group Refactor
+# `/fn-ui` — UK UI Grammar →Financial Group Refactor
 
-Read `.claude/LAW.md` first. Do not load FINAL-UI-CONSTITUTION / archive 15 mdc / financial-ui constitution 01 E3 unless a step names ONE file. Reconstruct group only  Enot daily CSS polish (`/fn-fix`).
+Read `.claude/LAW.md` first. Do not load FINAL-UI-CONSTITUTION / archive 15 mdc / financial-ui constitution 01–3 unless a step names ONE file. Reconstruct group only — not daily CSS polish (`/fn-fix`).
 
-> **XXXX / GROUP = entry to entire Functional Group  Enot one screen.**  
-> **SOLE AUTHORITY (layout):** `.claude/docs/ui-governance/FINAL-UI-CONSTITUTION.md` v2 (Layers 1 E)  
+> **XXXX / GROUP = entry to entire Functional Group — not one screen.**  
+> **SOLE AUTHORITY (layout):** `.claude/docs/ui-governance/FINAL-UI-CONSTITUTION.md` v2 (Layers 1 — )  
 > **CORE cards:** `.claude/docs/ui-governance/CORE-RULES.md` · **A–M:** `.claude/docs/ui-governance/UK-ARCHETYPE-MAP.md`  
 > **L2 Grammar:** `.claude/docs/ui-grammar/` · **Coverage:** `.claude/docs/ui-grammar/UK-VIEW-COVERAGE.md`  
 > **L1:** `constitution/00` · `13` · `12` · **Procedure:** `Skill(financial-ui-grammar-engine)` · this skill  
 > **Test case ≠ SoT:** Dòng tiền / any group validates; UK is evidence.  
 > **Most important:** DO NOT DESIGN FROM EXISTING CODE. Stop only when every important placement is explained.
 
-## Absolute gate  EUK claims
+## Absolute gate — UK claims
 
 ```text
 FORBIDDEN: "I analyzed UK" without .claude/docs/ui-grammar/UK-VIEW-COVERAGE.md
 FORBIDDEN: NOT_ANALYZED > 0 when claiming corpus covered
-FORBIDDEN: "Applied UK" without UK Pattern ↁERule ↁEScreen ↁEComponent ↁEDecision
+FORBIDDEN: "Applied UK" without UK Pattern →Rule →Screen →Component →Decision
 FORBIDDEN: "Improved UI" without Before/After/Reason/Evidence/Rule/Visual Audit
 ```
 
 Coverage SoT: `.claude/docs/ui-grammar/UK-VIEW-COVERAGE.md` (+ `_coverage-raw.csv`).  
 Governance: `.claude/docs/ui-governance/FINAL-UI-CONSTITUTION.md`.  
-Grammar library: `.claude/docs/ui-grammar/*` (L2). Engine/Design-Grammar files = **DERIVED**  Edo not treat as competing SoT.
+Grammar library: `.claude/docs/ui-grammar/*` (L2). Engine/Design-Grammar files = **DERIVED** — do not treat as competing SoT.
 
 ---
 
@@ -39,51 +39,51 @@ Grammar library: `.claude/docs/ui-grammar/*` (L2). Engine/Design-Grammar files =
 **TUYềE ĐỐI KHÔNG** bắt đầu bằng sửa HTML/CSS.
 
 ```text
-PHASE 1   EDISCOVERY          Scan toàn bềEGROUP (all screens)
-PHASE 2   EUK LEARNING        Verify/update UK-VIEW-COVERAGE; match patterns by interaction
-PHASE 3   EGRAMMAR EXTRACTION Apply .claude/docs/ui-grammar/* (not style tokens)
-PHASE 4   ERULE CONFLICT      vs project rules ↁEKEEP/UPDATE/REPLACE/REMOVE/MERGE
-PHASE 5   ERULE UPDATE        Write changes to grammar / rule-evolution
-PHASE 6   EGROUP LAYOUT MODEL Shared axes: nav/filter/table/detail/action
-PHASE 7   ESCREEN REFACTOR    Every screen (not first / easiest / representative-only)
-PHASE 8   EVISUAL AUDIT       Per screen + reading order + lint
-PHASE 9   ECROSS-SCREEN AUDIT Group consistency
-PHASE 10  ESECOND PASS        ≥3 layout defects found & fixed; re-audit
-PHASE 11  EFINAL LINT         UI-LAYOUT-LINT.md LAYOUT-001…020
-PHASE 12  EFINAL REPORT       DONE only if checklist complete
+PHASE 1 — DISCOVERY          Scan toàn bềEGROUP (all screens)
+PHASE 2 — UK LEARNING        Verify/update UK-VIEW-COVERAGE; match patterns by interaction
+PHASE 3 — GRAMMAR EXTRACTION Apply .claude/docs/ui-grammar/* (not style tokens)
+PHASE 4 — RULE CONFLICT      vs project rules →KEEP/UPDATE/REPLACE/REMOVE/MERGE
+PHASE 5 — RULE UPDATE        Write changes to grammar / rule-evolution
+PHASE 6 — GROUP LAYOUT MODEL Shared axes: nav/filter/table/detail/action
+PHASE 7 — SCREEN REFACTOR    Every screen (not first / easiest / representative-only)
+PHASE 8 — VISUAL AUDIT       Per screen + reading order + lint
+PHASE 9 — CROSS-SCREEN AUDIT Group consistency
+PHASE 10 — SECOND PASS        ≥3 layout defects found & fixed; re-audit
+PHASE 11 — FINAL LINT         UI-LAYOUT-LINT.md LAYOUT-001…020
+PHASE 12 — FINAL REPORT       DONE only if checklist complete
 ```
 
 Before Phase 7 code: **UI-DECISION.md** (≥3 layouts scored) + SCREEN LAYOUT PLAN.
 
 ---
 
-## MANDATORY  EUI Information & Layout Grammar
+## MANDATORY — UI Information & Layout Grammar
 
 > Load: `SEMANTIC-REGION-GRAMMAR.md` · `TABLE-GRAMMAR.md` · `MESSAGE-GRAMMAR.md` · CORE `UI-IA-002` · `UI-FLOW-001` · `UI-TBL-002/003` · `UI-MSG-002` · `UI-ACT-003`.  
-> **GLOBAL**  Enot Dòng tiền–only.
+> **GLOBAL** — not Dòng tiền–only.
 
-### Học layout relationship  Ekhông học skin
+### Học layout relationship — không học skin
 
 ```text
 HỎI: UK giải quyết cùng loại thông tin + quan hềEbằng layout nào?
-CẤM: copy màu / radius / card vì “giống UK E
-CẤM: thêm panel/card/bo góc đềE“làm đẹp E
+CẤM: copy màu / radius / card vì “giống UK — 
+CẤM: thêm panel/card/bo góc đềE“làm đẹp — 
 ```
 
 ### UK reading order
 
 ```text
-Page Header ↁEFunction Area ↁEInput/Setting ↁEStatus/Warning
-  ↁEKey Information ↁEView Switch ↁETable/Detail ↁESupporting
+Page Header →Function Area →Input/Setting →Status/Warning
+  →Key Information →View Switch →Table/Detail →Supporting
 ```
 
 ### Design order (cấm đảo ngược)
 
 ```text
-USER TASK ↁEINFORMATION HIERARCHY ↁELAYOUT ↁESEMANTIC REGION ↁECOMPONENT ↁECSS
+USER TASK →INFORMATION HIERARCHY →LAYOUT →SEMANTIC REGION →COMPONENT →CSS
 ```
 
-**CẤM:** COMPONENT ↁEghép ↁEcontainer ↁEspacing ↁEscreen.
+**CẤM:** COMPONENT →ghép →container →spacing →screen.
 
 ### Classify every component (one role)
 
@@ -93,10 +93,10 @@ Do not flat-pack different roles on one plane because space remains.
 
 ### Control vs Result
 
-Group INPUT/SETTING by **spacing + hierarchy**  Enot decorative cards.  
+Group INPUT/SETTING by **spacing + hierarchy** — not decorative cards.  
 RESULT is not mixed into the control row as a peer blob.
 
-### Function Area  EButton & Link Placement (UI-ACT-003)
+### Function Area — Button & Link Placement (UI-ACT-003)
 
 ```text
 Function Area
@@ -106,13 +106,13 @@ Function Area
      └──── main + support = ONE cluster (gap) ────━E
 ```
 
-- Main buttons first, consistent **gap** (container  Enot random margin).  
-- Supporting links **immediately after** main  Enever between main buttons, never `margin-left: auto` orphan at chrome edge.  
-- Sibling screens ↁEtop nav / one support link  E**not** footer “Nhóm: Eunder table.  
+- Main buttons first, consistent **gap** (container — not random margin).  
+- Supporting links **immediately after** main — never between main buttons, never `margin-left: auto` orphan at chrome edge.  
+- Sibling screens →top nav / one support link — **not** footer “Nhóm: — under table.  
 - Markup: `.fn-actions` > `.fn-actions__main` + `.fn-actions__support`.  
-- **Evaluate:** user must spot Function Area vs Input vs Information vs Result vs Supporting  Enot “looks pretty E
+- **Evaluate:** user must spot Function Area vs Input vs Information vs Result vs Supporting — not “looks pretty — 
 
-### Warning / Alert  ECSS Isolation (UI-MSG-002)
+### Warning / Alert — CSS Isolation (UI-MSG-002)
 
 ```text
 Warning
@@ -123,14 +123,14 @@ Warning
 
 - **Shared Component > Page CSS** (Constitution **P-SHARED**). Page must not override Warning structure (`display`/`position`/`flex`/`line-height`/`height`/…).  
 - Layout owned by `NtsNotification` (icon | flex message | close). In-page must **not** use `#operation-info`.  
-- Need different behavior ↁEgrammar **variant**, not page CSS.  
+- Need different behavior →grammar **variant**, not page CSS.  
 - Cascade root cause first; one-screen-only fix = FAIL.  
 - Test: full-width · MD/detail · panel · beside peers · long message.  
 - Grammar: `.claude/docs/ui-grammar/MESSAGE-GRAMMAR.md`.
 
 ### Table columns (FAIL if equal vanity split)
 
-Width from content/importance  E**never** `25%×n` / equal flex unless matrix semantics (e.g. B03 years).  
+Width from content/importance — **never** `25%×n` / equal flex unless matrix semantics (e.g. B03 years).  
 Align: text left · amount/number right.
 
 ### Visual audit before DONE
@@ -148,29 +148,29 @@ Align: text left · amount/number right.
 [ ] Reading flow natural · group-consistent
 ```
 
-Any FAIL ↁEnot DONE ↁEfix ↁEre-review.
+Any FAIL →not DONE →fix →re-review.
 
 ---
 
 ## Current UI = SAI until proven otherwise
 
-Ask the 10 questions (need? space? hierarchy? position? group? neighbor? below vs side? load? 3 Es clarity? primary task?).  
-Do not protect layout because code/HTML/components/logic exist or “still runs E
+Ask the 10 questions (need? space? hierarchy? position? group? neighbor? below vs side? load? 3 — s clarity? primary task?).  
+Do not protect layout because code/HTML/components/logic exist or “still runs — 
 
 ---
 
 ## Group contract
 
-`/fn-ui Dòng tiền` ↁEinventory **all** screens in group ↁErefactor **all** ↁEcross-screen grammar.  
+`/fn-ui Dòng tiền` →inventory **all** screens in group →refactor **all** →cross-screen grammar.  
 Not: first screen · representative · easiest.
 
-Same interaction pattern ↁEconsistent filter/table/detail/action placement unless documented UX exception.
+Same interaction pattern →consistent filter/table/detail/action placement unless documented UX exception.
 
 ---
 
 ## Relationship patterns (not rigid templates)
 
-`Table↔Detail` · `Table↔Chart` · `List↔Detail` · `Filter→Data→Decision`  Echoose case A–E / PRIMARY-SUPPORTING per task.
+`Table↔Detail` · `Table↔Chart` · `List↔Detail` · `Filter→Data→Decision` — choose case A–E / PRIMARY-SUPPORTING per task.
 
 ---
 
@@ -190,19 +190,19 @@ Same interaction pattern ↁEconsistent filter/table/detail/action placement unl
 ```
 
 Self-criticism: 5s understand? where look? where click? too much read/eye travel? wrong sizes? competing actions? leftover code-only components? meaningless whitespace?  
-YES/MAYBE/UNCLEAR ↁEnot DONE.
+YES/MAYBE/UNCLEAR →not DONE.
 
 ---
 
 ## Superficial compliance = FAILURE
 
-Color-only · CSS without hierarchy change · resize without relationship · beauty cards · air whitespace · sampled UK · long report no evidence · “current OK Ewithout proof · first screen only.
+Color-only · CSS without hierarchy change · resize without relationship · beauty cards · air whitespace · sampled UK · long report no evidence · “current OK — without proof · first screen only.
 
 ---
 
 ## Deliverables
 
-1. Code  Eall in-scope group screens  
+1. Code — all in-scope group screens  
 2. `UI-DECISION.md` per family/screen  
 3. `reports/<group>-GROUP-UI-REFACTOR-REPORT.md` with Before/After/Reason/Evidence/Rule + scores  
 4. Grammar updates if new/conflict  
@@ -211,10 +211,10 @@ Color-only · CSS without hierarchy change · resize without relationship · bea
 ### Bind order
 
 ```text
-fn-ui Phases 1 E2
-  ↁE.claude/docs/ui-governance/FINAL-UI-CONSTITUTION.md   (L0 SoT)
-  ↁEL1 00/13/12
-  ↁE.claude/docs/ui-grammar/* + UK-VIEW-COVERAGE
-  ↁEL4 patterns/anti · L5 lint
-  ↁEL6 engine procedure · U0/U1
+fn-ui Phases 1–2
+  →.claude/docs/ui-governance/FINAL-UI-CONSTITUTION.md   (L0 SoT)
+  →L1 00/13/12
+  →.claude/docs/ui-grammar/* + UK-VIEW-COVERAGE
+  →L4 patterns/anti · L5 lint
+  →L6 engine procedure · U0/U1
 ```

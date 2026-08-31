@@ -1,14 +1,14 @@
 ---
 name: fn-fix
 description: >-
-  /fn-fix  ELane C Vue fix from queue or target path. LAW.md then this skill.
+  /fn-fix — Lane C Vue fix from queue or target path. LAW.md then this skill.
   Use for /fn-fix, fleet fix, "sửa màn", residual UI on uk.fn view/**.
   Not full /fn-ui group reconstruct.
 ---
 
-# `/fn-fix`  EVue fix (Lane C)
+# `/fn-fix` — Vue fix (Lane C)
 
-Read `.claude/LAW.md` first. Do not load FINAL-UI-CONSTITUTION / archive 15 mdc / financial-ui constitution 01 E3 unless a step names ONE file.
+Read `.claude/LAW.md` first. Do not load FINAL-UI-CONSTITUTION / archive 15 mdc / financial-ui constitution 01–3 unless a step names ONE file.
 
 ## Trigger
 
@@ -24,20 +24,20 @@ Read `.claude/LAW.md` first. Do not load FINAL-UI-CONSTITUTION / archive 15 mdc 
 
 ## Read first (mandatory)
 
-1. `.claude/LAW.md`  Eliving UI SoT  
+1. `.claude/LAW.md` — living UI SoT  
 2. `.claude/fn-router.md` — stay Lane C  
 3. ChềEmềEU0/U1 / gold archive nếu LAW im lặng **và** user/skill chềEđịnh một file.
 
-If target is SET-only ↁEalso follow `Skill(fn-set)`.  
-If target is Main analysis ↁEalso follow `Skill(fn-main)`.
+If target is SET-only →also follow `Skill(fn-set)`.  
+If target is Main analysis →also follow `Skill(fn-main)`.
 
 ## Workflow
 
 ### 1) Resolve scope
 
-- Arg path ↁEthat screen (and siblings only if user said fleet/group).  
-- `fleet` or no arg ↁEread `queue.yaml` `items[]` where `status: pending`.  
-- Empty queue ↁEask user for screenId / path (do not invent a huge fleet).
+- Arg path →that screen (and siblings only if user said fleet/group).  
+- `fleet` or no arg →read `queue.yaml` `items[]` where `status: pending`.  
+- Empty queue →ask user for screenId / path (do not invent a huge fleet).
 
 ### 2) Per item
 
@@ -45,7 +45,7 @@ If target is Main analysis ↁEalso follow `Skill(fn-main)`.
 2. Classify: SET MD · Main · Criteria · other.  
 3. Apply matching checklist in `.claude/fn-run/VALIDATE.md`.  
 4. Edit minimum files; preserve domain strings / `codeLabel` on forms.  
-5. If SoT SCSS/Vue control changed ↁE`npm run vite:common` in `uk.vue/.../webapp`.  
+5. If SoT SCSS/Vue control changed →`npm run vite:common` in `uk.vue/.../webapp`.  
 6. Mark item `done` in queue + append `done.json`.
 
 ### 3) Stop

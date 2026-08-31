@@ -1,6 +1,6 @@
-# CONSOLIDATION  EMột SoT · Một runtime (2026-08-06 · Round 2)
+# CONSOLIDATION — Một SoT · Một runtime (2026-08-06 · Round 2)
 
-> Mục tiêu: từ “nhiều lớp kiến thức chồng E→**một đường** cho doanh nghiệp vận hành insight.  
+> Mục tiêu: từ “nhiều lớp kiến thức chồng — →**một đường** cho doanh nghiệp vận hành insight.  
 > **Router:** `.claude/fn-router.md` · **Ops:** `skills/RULES.md` · **Map:** `skills/MAP.md`
 
 ---
@@ -9,13 +9,13 @@
 
 | Lane | Khi nào | Entry |
 |------|---------|-------|
-| **A  EProduct/BA** | scope, quyết định, công thức | `fn-sceen/MASTER.md` |
-| **B  EResearch FIRDE** | decision graph  E**không** SPA | `skills/rules/09-product-ba/` |
-| **C  EVue FE** | UI-only `uk.fn/**/view/**` | **U0** CHECKLIST + **U1** `09-uk-fn…` |
-| **D  EScreen Agent** | registry / BA→coder→test | `Skill(screen-agent)` (Coder = U0+U1) |
-| **E  EArchive SPA** | «đềEquy» / `fn-screen/**` | `vn-financial-decision` |
+| **A — Product/BA** | scope, quyết định, công thức | `fn-sceen/MASTER.md` |
+| **B — Research FIRDE** | decision graph — **không** SPA | `skills/rules/09-product-ba/` |
+| **C — Vue FE** | UI-only `uk.fn/**/view/**` | **U0** CHECKLIST + **U1** `09-uk-fn…` |
+| **D — Screen Agent** | registry / BA→coder→test | `Skill(screen-agent)` (Coder = U0+U1) |
+| **E — Archive SPA** | «đềEquy» / `fn-screen/**` | `vn-financial-decision` |
 
-### 0a. Slash commands (Lane C  Elệnh ngắn)
+### 0a. Slash commands (Lane C — lệnh ngắn)
 
 Pattern: Deep-Research-style **trigger →workflow →artifacts →validate**.  
 SoT vẫn U0/U1 + `.mdc`; skills mỏng chềEđiều hướng.
@@ -26,13 +26,13 @@ SoT vẫn U0/U1 + `.mdc`; skills mỏng chềEđiều hướng.
 | `/fn-set` | `skills/fn-set` | SET MD / form chrome |
 | `/fn-main` | `skills/fn-main` | Main analysis density |
 | `/fn-audit` | `skills/fn-audit` | Scan residual (read-only) |
-| `/fn-ui` | `skills/fn-ui` | Group reconstruct 1 E2 |
+| `/fn-ui` | `skills/fn-ui` | Group reconstruct 1–2 |
 | Artifacts | `.claude/fn-run/` | `queue.example.yaml` · `VALIDATE.md` |
 
 **Default view edit = C.**  
 **UI-only →C.** **Bug có AGENT.md →D rồi Coder (U0+U1).**  
-**Cấm** Gate SPA #0 E9 trong C/D.  
-**SEAL spa ≠ SEAL sản phẩm.** Seal UI SoI = **AP0**=0  E`vue-ui-components/_tools/MASTER-SEAL-REPORT.md`.
+**Cấm** Gate SPA #0–9 trong C/D.  
+**SEAL spa ≠ SEAL sản phẩm.** Seal UI SoI = **AP0**=0 — `vue-ui-components/_tools/MASTER-SEAL-REPORT.md`.
 
 ---
 
@@ -50,7 +50,7 @@ SoT vẫn U0/U1 + `.mdc`; skills mỏng chềEđiều hướng.
 | Platform | `fn-sceen/ARCHITECTURE.md` + `vue-ui` / `screen-runtime` |
 | Screen Agent registry | `projects/financial-app/registry.md` |
 
-**Cấm** dùng `spa.html` / FIN001 E48 / `fov|frp|frs|fst|fse` làm SoT UI mới.
+**Cấm** dùng `spa.html` / FIN001–48 / `fov|frp|frs|fst|fse` làm SoT UI mới.
 
 ### 1a. Hai bềEmặt đặc tả
 
@@ -58,25 +58,25 @@ SoT vẫn U0/U1 + `.mdc`; skills mỏng chềEđiều hướng.
 |----------|---------|
 | `financial-screens/**/SPEC.md` | Intent BA / acceptance |
 | `uk.fn/**/view/**` | **SSOT UI runtime** |
-| `financial-screens/**/index.html` | Walkthrough **lịch sử**  Ekhông edit làm SoT |
-| `skills/fn-screen/**` | Archive SPA  ELane **E** only |
-| **`fn-sceen/SCREEN-ROLE-MAP.md`** | Surface role: `main` · `set-modal` · `tab-of` · `chrome`  Echống Main giả |
+| `financial-screens/**/index.html` | Walkthrough **lịch sử** — không edit làm SoT |
+| `skills/fn-screen/**` | Archive SPA — Lane **E** only |
+| **`fn-sceen/SCREEN-ROLE-MAP.md`** | Surface role: `main` · `set-modal` · `tab-of` · `chrome` — chống Main giả |
 | **UK fleet** | `_tools/UK-FLEET-INVENTORY.md` · `UK-FLEET-WAVE-PLAN.md` · `UK-FLEET-REFACTOR-LOG.md` |
 | **UI Governance (chỉ /fn-ui-governance + /fn-ui)** | `docs/ui-governance/FINAL-UI-CONSTITUTION.md` v2 + `CORE-RULES.md` — KHÔNG áp dụng routine Lane C, xem Round 4 |
-| **UK UI Grammar (`docs/ui-grammar`)** | Detail pack · Coverage 561 xhtml  Erequired before “analyzed UK E|
-| **Grammar Engine** | `skills/financial-ui-grammar-engine/`  Eprocedure (not competing SoT) |
-| **Financial UI principles** | `skills/financial-ui/`  ESIMP/REL/SPACE + annex; Design Grammar = DERIVED |
-| **`/fn-ui` reconstruct** | `skills/fn-ui/`  EPhases 1 E2 under governance pack |
+| **UK UI Grammar (`docs/ui-grammar`)** | Detail pack · Coverage 561 xhtml — required before “analyzed UK — |
+| **Grammar Engine** | `skills/financial-ui-grammar-engine/` — procedure (not competing SoT) |
+| **Financial UI principles** | `skills/financial-ui/` — SIMP/REL/SPACE + annex; Design Grammar = DERIVED |
+| **`/fn-ui` reconstruct** | `skills/fn-ui/` — Phases 1–2 under governance pack |
 
 ---
 
-## 1b. UI Constitution (U0–U4  Ekhông nhầm P0 product)
+## 1b. UI Constitution (U0–U4 — không nhầm P0 product)
 
 | U | Path | Vai trò |
 |---|------|---------|
 | **U0** | `fn-sceen/vue-ui-components/CHECKLIST-vue-edit.md` | Checklist ngắn Lane C |
 | **U1** | `fn-sceen/vue-ui-components/09-uk-fn-vue-design-constitution.md` | Chi tiết/rationale Articles I–XII — reference dưới LAW.md (không MUST độc lập, xem Round 4) |
-| **U1b** | `UniversalK-UI-Design-Constitution.md` | Evidence JSF  E**không** copy vào Vue |
+| **U1b** | `UniversalK-UI-Design-Constitution.md` | Evidence JSF — **không** copy vào Vue |
 | **U2** | `00` · `00b` · `11` · `12` · `14` | On-demand khi U1 im |
 | **U3** | `01`–`08`, `10`, `13`, `15` + catalog README | Layout / component |
 | **U4** | `.claude/fn-router.md` (import qua CLAUDE.md) · `.claude/fn-uk-constitution.md` (reference, path-scoped, không auto-attach) · `fn-screen-shell` | Enforce `view/**` |
@@ -99,7 +99,7 @@ Legacy `frp/fov/ffr/siif/hbm` ngoài đại tu. Seal: `_tools/MASTER-SEAL-REPORT
 | `.claude/_tools_merge/**` | Merge reports (seal đã copy sang vue-ui `_tools/`) |
 | `vue-ui-components/_tools/*-report.md` | Báo cáo wave (giữ `MASTER-SEAL-REPORT.md` + audit scripts) |
 
-Rules SPA = **không alwaysApply**  EchềELane **E**.
+Rules SPA = **không alwaysApply** — chềELane **E**.
 
 ---
 
@@ -110,7 +110,7 @@ Rules SPA = **không alwaysApply**  EchềELane **E**.
 
 ---
 
-## 4. Vertical slice  Estub tầng App + JSON persist
+## 4. Vertical slice — stub tầng App + JSON persist
 
 ```
 DATA →GOV →CFO →HOME (+ CF lock, APAR aging)
@@ -127,7 +127,7 @@ DATA →GOV →CFO →HOME (+ CF lock, APAR aging)
 
 | # | Việc | TT |
 |---|------|:--:|
-| 1 E | Consolidation … UI seal AP0=0 | Done |
+| 1 —  | Consolidation … UI seal AP0=0 | Done |
 | 9 | Router Round 1 (demote SPA · CHECKLIST · 15/00b) | Done |
 | 10 | **Round 2** (lanes A–E · U0/U1 · MASTER registry · dead links · seal copy · mdc slim) | Done |
 | 10b | **Round 2.1** (FIRDE bind · continuous-validation · spine 18/19 anchors · SPA label cleanup) | Done |

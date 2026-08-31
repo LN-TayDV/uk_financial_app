@@ -1,4 +1,4 @@
-# MAP  ELane ↁEpath (Round 2)
+# MAP — Lane →path (Round 2)
 
 > MAP = index. Agent không đọc cả MAP mỗi task. Router + LAW là entry.
 
@@ -10,7 +10,7 @@
 | Consolidation | `.claude/CONSOLIDATION.md` |
 | Ops | `.claude/skills/RULES.md` |
 
-## Lane A  EProduct / BA
+## Lane A — Product / BA
 
 | Cần | Path |
 |-----|------|
@@ -20,7 +20,7 @@
 | Taxonomy cũ→mới | `fn-sceen/TAXONOMY-MAP.md` |
 | Vertical slice | `fn-sceen/VERTICAL-SLICE.md` |
 
-## Lane B  EResearch FIRDE (không SPA)
+## Lane B — Research FIRDE (không SPA)
 
 | Cần | Path |
 |-----|------|
@@ -33,18 +33,18 @@
 | Research memos (project) | `fn-sceen/ba-prototype/research/` |
 | Research memos (historic D*) | `skills/fn-screen/research/` |
 
-## Lane C  EVue FE
+## Lane C — Vue FE
 
 | Cần | Path |
 |-----|------|
 | **Slash commands** | `skills/fn-commands` · `fn-fix` · `fn-set` · `fn-main` · `fn-audit` |
 | **Command artifacts** | `.claude/fn-run/` (`queue.example.yaml` · `VALIDATE.md` · `done.json`) |
 | **UI Governance (SOLE `/fn-ui` layout SoT)** | `docs/ui-governance/FINAL-UI-CONSTITUTION.md` v2 · `CORE-RULES.md` · pack `docs/ui-governance/` |
-| **`/fn-ui-governance`** | `skills/fn-ui-governance/SKILL.md`  Econsolidate rules; no UI edits |
-| **UK UI Grammar library (L2)** | `docs/ui-grammar/`  EUK-VIEW-COVERAGE + LAYOUT/TABLE/MD/LINT |
-| **Grammar Engine (L6 procedure)** | `skills/financial-ui-grammar-engine/`  Eexecution; not competing SoT |
-| **Financial UI principles (L1 annex)** | `skills/financial-ui/`  E00/12/13 + patterns/anti/validators |
-| **`/fn-ui` reconstruct** | `skills/fn-ui/SKILL.md`  EPhases 1 E2 under FINAL-UI-CONSTITUTION |
+| **`/fn-ui-governance`** | `skills/fn-ui-governance/SKILL.md` — consolidate rules; no UI edits |
+| **UK UI Grammar library (L2)** | `docs/ui-grammar/` — UK-VIEW-COVERAGE + LAYOUT/TABLE/MD/LINT |
+| **Grammar Engine (L6 procedure)** | `skills/financial-ui-grammar-engine/` — execution; not competing SoT |
+| **Financial UI principles (L1 annex)** | `skills/financial-ui/` — 00/12/13 + patterns/anti/validators |
+| **`/fn-ui` reconstruct** | `skills/fn-ui/SKILL.md` — Phases 1–2 under FINAL-UI-CONSTITUTION |
 | **U0** checklist | `fn-sceen/vue-ui-components/CHECKLIST-vue-edit.md` |
 | **U1** UI law | `fn-sceen/vue-ui-components/09-uk-fn-vue-design-constitution.md` |
 | **U1b** JSF evidence | `UniversalK-UI-Design-Constitution.md` (không apply Vue) |
@@ -54,11 +54,11 @@
 | Shell on-demand | `00` · `00b` · `Skill(fn-screen-shell)` |
 | Component pick | `15-component-selection-matrix.md` |
 | Fill / density / chrome | `10` · `11` · `14` |
-| Layout archetype | `13` · `Skill(fn-financial-layout)`  E**sau** financial-ui type |
+| Layout archetype | `13` · `Skill(fn-financial-layout)` — **sau** financial-ui type |
 | Enforce | `.claude/fn-uk-constitution.md` · `Skill(fn-screen-shell)` |
 | Seal SoI (AP0=0) | `fn-sceen/vue-ui-components/_tools/MASTER-SEAL-REPORT.md` |
 
-## Lane D  EScreen Agent
+## Lane D — Screen Agent
 
 | Phase | Skill |
 |-------|-------|
@@ -66,10 +66,10 @@
 | Discovery…Test | `screen-discovery` · `screen-ba` · `screen-coder` · `screen-review` · `screen-unit-test` |
 | Registry SoT | `projects/financial-app/registry.md` |
 
-## Lane E  EArchive SPA
+## Lane E — Archive SPA
 
 | Path | Ghi chú |
 |------|---------|
 | `skills/fn-screen/**` | FIN* + spa lab (src/spa cursorignore) |
-| Gate #0 E9 | `skills/rules/08-validation/01_gate/SKILL.md` (SPA only) |
+| Gate #0–9 | `skills/rules/08-validation/01_gate/SKILL.md` (SPA only) |
 | R0–R26 | `skills/rules/01-constitution/02_recursive-deployment/SKILL.md` |
