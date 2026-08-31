@@ -27,26 +27,27 @@ def _f(x: Decimal) -> float:
     return float(x)
 
 
+def catalog() -> dict[str, Any]:
+    return {
+        "min": CATALOG_MIN,
+        "max": CATALOG_MAX,
+        "convention": "RWJ/BMA textbook",
+        "metrics": {
+            53: {"name": "Gordon growth", "module": "stock"},
+            62: {"name": "NPV", "module": "budgeting"},
+            180: {"name": "Miller-Orr spread", "module": "cashflow"},
+            200: {"name": "Black-Scholes call", "module": "options"},
+            210: {"name": "Dollar VaR", "module": "risk"},
+        },
+    }
+
+
 class CorporateFinanceFormulaService:
     """
     Domain facade for corporate finance formulas (Java CorporateFinanceFormulaService subset).
     Enough surface for FUNC-001 FE: catalog / evaluate / npv / gordon / BSM / Miller-Orr / $VaR.
     Delegates to package *Formulas (not eval.mathlib).
     """
-
-    def catalog(self) -> dict[str, Any]:
-        return {
-            "min": CATALOG_MIN,
-            "max": CATALOG_MAX,
-            "convention": "RWJ/BMA textbook",
-            "metrics": {
-                53: {"name": "Gordon growth", "module": "stock"},
-                62: {"name": "NPV", "module": "budgeting"},
-                180: {"name": "Miller-Orr spread", "module": "cashflow"},
-                200: {"name": "Black-Scholes call", "module": "options"},
-                210: {"name": "Dollar VaR", "module": "risk"},
-            },
-        }
 
     def gordonGrowth(self, dividend1: float, required_return: float, growth: float) -> float:
         return _f(

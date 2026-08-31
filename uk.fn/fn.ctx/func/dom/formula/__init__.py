@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from func.dom.formula.corporate_finance_formula_service import (
     CorporateFinanceFormulaService,
+    catalog,
     getService,
 )
 from func.dom.formula.eval import mathlib
@@ -16,6 +17,7 @@ from func.dom.formula.textbook_source import TextbookSource
 
 __all__ = [
     "CorporateFinanceFormulaService",
+    "catalog",
     "getService",
     "mathlib",
     "D",

@@ -1,15 +1,15 @@
 from __future__ import annotations
 
+from application.web.advice import mapException
+from application.web.navigation.programs import ProgramsManager
+from func.dom.formula import CorporateFinanceFormulaService, catalog, getService
 from nts.arc.error import BusinessException
+from nts.arc.i18n import LanguageWebService
+from nts.arc.layer.dom.errors import InvariantViolation
+from nts.arc.layer.infra.file.storage import FileGate
 from nts.arc.task import AsyncTaskInfo, AsyncTaskStatus, getRegistry
 from nts.arc.task.webapi import AsyncTaskInfoWebService
 from nts.arc.validate import require, requireNonEmpty
-from nts.arc.layer.dom.errors import InvariantViolation
-from nts.arc.layer.infra.file.storage import FileGate
-from nts.arc.i18n import LanguageWebService
-from application.web.advice import mapException
-from application.web.navigation.programs import ProgramsManager
-from func.dom.formula import CorporateFinanceFormulaService, getService
 
 
 def test_async_task_registry_lifecycle():
@@ -86,7 +86,7 @@ def test_programs_manager_reads_fe_registry():
 
 def test_corporate_finance_formula_service():
     svc: CorporateFinanceFormulaService = getService()
-    cat = svc.catalog()
+    cat = catalog()
     assert cat["min"] == 1
     assert abs(svc.npv(0.10, [-100, 60, 60]) - 4.132) < 0.01
     assert abs(svc.gordonGrowth(2, 0.10, 0.04) - (2 / 0.06)) < 1e-9

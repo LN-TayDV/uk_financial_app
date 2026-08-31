@@ -27,7 +27,7 @@ def test_cbm_runtime_meta_finds_xlsx_and_bundles():
 def test_cbm_pilot_bundle_schema():
     body = cbmPilotBundle(None)
     assert body["ok"] is True
-    assert body["schemaVersion"] == "cbm-pilot-bundle-10"
+    assert body["schemaVersion"] == "cbm-pilot-bundle-11"
     assert len(body["bundle"]["formulas"]) >= 1000
 
 

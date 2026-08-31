@@ -17,13 +17,13 @@ def _findRepoRoot() -> Path:
     for p in [here, *here.parents]:
         if (p / "uk.core").is_dir() and (p / "uk.fn").is_dir():
             return p
-        if (p / "docs" / "excel-analysis" / "runtime").is_dir():
+        if (p / ".claude" / "docs" / "excel-analysis" / "runtime").is_dir():
             return p
     raise RuntimeError(f"cannot locate monorepo root from {here}")
 
 
 _REPO = _findRepoRoot()
-_RUNTIME = _REPO / "docs" / "excel-analysis" / "runtime"
+_RUNTIME = _REPO / ".claude" / "docs" / "excel-analysis" / "runtime"
 _VIEW_PILOT = (
     _REPO
     / "uk.fn"
@@ -90,7 +90,7 @@ def cbmRuntimeMeta(request):
     return {
         "runtimeDir": str(_RUNTIME),
         "xlsx": str(
-            _REPO / "docs" / "excel" / "Pro Excel Financial Modeling - Company Business Model - (CBM).xlsx"
+            _REPO / ".claude" / "docs" / "excel" / "Pro Excel Financial Modeling - Company Business Model - (CBM).xlsx"
         ),
         "files": {
             "pilot": pilot.is_file(),

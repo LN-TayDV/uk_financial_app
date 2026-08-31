@@ -12,6 +12,7 @@ from application.web.fixtures import fixtureData
 from func.app.formula.formula_calculation_app_service import FormulaCalculationAppService
 from func.app.formula.formula_path_dto import FormulaPathDto
 from func.dom.formula import CorporateFinanceFormulaService, getService
+from func.dom.formula import catalog as formulaCatalog
 
 router = Router(tags=["formulas"])
 compat_router = Router(tags=["formulas-compat"])
@@ -86,7 +87,7 @@ def _numResult(value: float) -> Any:
 def _mount(r: Router) -> None:
     @r.post("/catalog")
     def catalog(request, body: dict = None):  # type: ignore[assignment]
-        base = _svc().catalog()
+        base = formulaCatalog()
         metrics = fixtureData("form-metric-catalog") or base.get("metrics") or {}
         return {**base, "metrics": metrics}
 
