@@ -2,7 +2,7 @@
 
 .data002-a-page {
     width: 100%;
-    max-width: none;
+    max-width: 1400px;
     box-sizing: border-box;
 }
 
@@ -11,8 +11,11 @@
     flex-direction: row;
     flex-wrap: wrap;
     align-items: flex-end;
-    gap: 12px;
-    width: 100%;
+    gap: var(--uk-app-gap, 16px);
+    width: fit-content;
+    border: 1px solid var(--uk-app-border, #d1d5db);
+    border-radius: 8px;
+    padding: var(--uk-app-gap, 16px);
     margin-bottom: 12px;
 }
 
@@ -96,8 +99,3 @@
     color: #374151;
 }
 
-.data002-a-hint {
-    font-size: 0.82rem;
-    color: #6b7280;
-    margin-top: 8px;
-}

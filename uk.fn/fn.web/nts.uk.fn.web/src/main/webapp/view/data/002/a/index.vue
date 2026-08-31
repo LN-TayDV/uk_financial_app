@@ -7,6 +7,11 @@ const vm = getModel('DATA002_A');
 function formatMoney(v: number): string {
     return v.toLocaleString('vi-VN') + ' ₫';
 }
+
+/** Dùng cho bảng "Bộ chỉ tiêu phẳng" — đã có cột Đơn vị riêng, không nhét lại vào Giá trị */
+function formatNumberPlain(v: number): string {
+    return v.toLocaleString('vi-VN');
+}
 </script>
 
 <template>
@@ -78,7 +83,7 @@ function formatMoney(v: number): string {
                             <tr v-for="row in vm.flatRows" :key="row.code" :class="{'data002-a-row--error': row.loiValidate}">
                                 <td>{{ row.code }}</td>
                                 <td>{{ row.nhanVN }}</td>
-                                <td class="data002-a-table__num">{{ formatMoney(row.giaTri) }}</td>
+                                <td class="data002-a-table__num">{{ formatNumberPlain(row.giaTri) }}</td>
                                 <td>{{ row.donVi }}</td>
                                 <td>{{ row.packBatBuoc }}</td>
                                 <td>{{ row.nguonCotFile }}</td>
