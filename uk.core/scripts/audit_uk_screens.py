@@ -34,9 +34,6 @@ ROUTING_GRAPH = (
 NAV_BUILDER = (
     ROOT
     / "uk.core"
-    / "src"
-    / "main"
-    / "python"
     / "application"
     / "web"
     / "navigation"

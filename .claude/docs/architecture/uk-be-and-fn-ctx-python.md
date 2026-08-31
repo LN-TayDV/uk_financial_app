@@ -36,7 +36,7 @@ uk.vue/  docs/  .claude/
 ## pathsetup (`uk.core/pathsetup.py`)
 
 1. `uk.core/` (config + minimal accounts)  
-2. `uk.core/src/main/python`  
+2. `uk.core`
 3. `uk.fn/fn.ctx` (packages `ffr.*` / `func.*` — Wave 2+3)  
 4. optional `uk.fn/shr` (`nts.*`)
 

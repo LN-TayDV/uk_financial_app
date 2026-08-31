@@ -2,9 +2,8 @@
 
 ```
 uk.core/
-  src/main/python/
-    nts/arc/**           # platform library
-    application/**       # platform application / nav / fixtures / jobs WS
+  nts/arc/**             # platform library
+  application/**         # platform application / nav / fixtures / jobs WS
   manage.py              # composition root
   config/                # Django settings — mounts routers only (zero business)
   pathsetup.py           # uk.core + uk.fn/fn.ctx (ffr.* / func.*) + shr

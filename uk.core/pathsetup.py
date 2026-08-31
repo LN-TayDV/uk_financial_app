@@ -3,7 +3,7 @@
 Wave 2+3 layout:
   uk.fn/fn.ctx/{ffr|func}/{dom|app|infra|ws|…}/…
 Imports: ``ffr.dom…`` / ``func.ws…`` — sys.path root = ``uk.fn/fn.ctx``.
-uk.core common lib still under ``uk.core/src/main/python``.
+uk.core common lib lives directly under ``uk.core`` (flattened from the old ``src/main/python``).
 uk.fn/shr keeps ``nts/`` package root (unchanged).
 """
 from __future__ import annotations
@@ -13,7 +13,7 @@ from pathlib import Path
 
 _UK_CORE = Path(__file__).resolve().parent
 _ROOT = _UK_CORE.parent
-_UK_CORE_PY = _UK_CORE / "src" / "main" / "python"
+_UK_CORE_PY = _UK_CORE
 _FN_CTX = _ROOT / "uk.fn" / "fn.ctx"
 _FN_SHR = _ROOT / "uk.fn" / "shr"
 
@@ -78,7 +78,7 @@ def setup() -> list[str]:
     if len(pkg_roots) == 0:
         raise RuntimeError(
             "pathsetup: no Python package roots found "
-            "(expected uk.core/src/main/python and uk.fn/fn.ctx)",
+            "(expected uk.core and uk.fn/fn.ctx)",
         )
 
     try:

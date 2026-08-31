@@ -82,10 +82,10 @@ Right-click folder → **Mark Directory as → Sources Root** (icon xanh):
 
 ### Bắt buộc
 
-| Folder (relative to repo root) | Packages |
-|-------------------------------|----------|
-| `uk.core/` | `config`, `accounts`, `manage.py`, `pathsetup` |
-| `uk.core/src/main/python/` | `nts.arc.*`, `application.*` (Wave 1b: vẫn Maven-shaped) |
+| Folder (relative to repo root) | Packages                                                 |
+|--------------------------------|----------------------------------------------------------|
+| `uk.core/`                     | `config`, `accounts`, `manage.py`, `pathsetup`           |
+| `uk.core/`                     | `nts.arc.*`, `application.*` (Wave 1b: vẫn Maven-shaped) |
 
 ### FN bounded contexts (Wave 2+3)
 
@@ -188,7 +188,7 @@ Browser: `http://127.0.0.1:8085/nts.uk.fn.web/view/home/001/a/`
 - [ ] Syntax highlight: `class`, `def`, `import` khác màu string
 - [ ] Không còn **Plain Text** trên tab `.py`
 - [ ] `from config.api import api` resolve (sau mark `uk.core`)
-- [ ] `from application.web...` resolve (sau mark `uk.core/src/main/python`)
+- [ ] `from application.web...` resolve (sau mark `uk.core`)
 - [ ] `from nts.uk.ctx...` resolve (sau mark fn.ctx roots)
 - [ ] **Run** `manage.py check` → OK
 - [ ] **pytest** (optional) → pass hoặc known failures only

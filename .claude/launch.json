@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "financial-app-be",
+      "runtimeExecutable": "_tools\\dev-be.cmd",
+      "runtimeArgs": [],
+      "port": 8082
+    },
+    {
+      "name": "financial-app-fe",
+      "runtimeExecutable": "_tools\\dev-fe.cmd",
+      "runtimeArgs": [],
+      "port": 8085
+    }
+  ]
+}
