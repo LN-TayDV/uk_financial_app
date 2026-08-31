@@ -2,15 +2,13 @@
 /** Wave E · UK Classic MAIN · 16 */
 /** Wave D · D-MAIN · R-fin-L-03 — one-viewport: 6 tab facets (Dự án|MC|Kịch bản|Hòa vốn|Cây|Đã lưu) */
 /** Wave F · nts-t-grid SoT (R-comp-03) */
-import {reactive, ref, watch} from 'vue';
-import {fmtMoney, fmtNum, fmtPct, vmModel} from '@common/screen';
+import {reactive, watch} from 'vue';
+import {fmtMoney, fmtNum, vmModel} from '@common/screen';
 import {createTGridOptions, formatMoneyCompact} from 'nts.uk.vue.web';
 
 const vm = getModel('CFO003_A');
 /** Boolean Ref proxy — v-model dialog (không bind Ref object truthy) */
 const explainOpen = vmModel(vm, 'explainOpen');
-const cashflowChartOpen = ref(false);
-const hoaVonChartOpen = ref(false);
 
 function formatTy(v: number): string {
     return fmtNum(v / 1e9, 2) + ' tỷ';
@@ -36,7 +34,7 @@ function deskH(n: number): number {
     return ROW_H * Math.max(n, 1) + HEADER_H + HBAR;
 }
 const cashflowGrid = reactive(createTGridOptions({
-    primaryKey: 'nam', gridId: 'cfo003-cf', width: '100%',
+    primaryKey: 'nam', gridId: 'cfo003-cf', width: 502,
     height: deskH(6),
     stretch: 'content', fillParent: false,
     minRows: 10, maxRows: 6,
@@ -52,7 +50,7 @@ const cashflowGrid = reactive(createTGridOptions({
 const cashflowInputGrid = reactive(createTGridOptions({
     primaryKey: 'id',
     gridId: 'cfo003-cashflow-input',
-    width: '100%',
+    width: 272,
     height: 200,
     stretch: 'fill',
     fillParent: true,
@@ -83,7 +81,7 @@ const cashflowInputGrid = reactive(createTGridOptions({
 const projectMasterGrid = reactive(createTGridOptions({
     primaryKey: 'id',
     gridId: 'cfo003-project-master',
-    width: '100%',
+    width: 332,
     height: 420,
     stretch: 'fill',
     fillParent: true,
@@ -101,7 +99,7 @@ const projectMasterGrid = reactive(createTGridOptions({
 }));
 
 const vongLapGrid = reactive(createTGridOptions({
-    primaryKey: 'vongLap', gridId: 'cfo003-vonglap', width: '100%', height: 130,
+    primaryKey: 'vongLap', gridId: 'cfo003-vonglap', width: 640, height: 130,
     stretch: 'content', fillParent: true,
     fixIdentityKeys: ['vongLap'],
     columns: [
@@ -115,7 +113,7 @@ const vongLapGrid = reactive(createTGridOptions({
 }));
 
 const hoaVonGrid = reactive(createTGridOptions({
-    primaryKey: 'loai', gridId: 'cfo003-hoavon', width: '100%', height: 130,
+    primaryKey: 'loai', gridId: 'cfo003-hoavon', width: 420, height: 130,
     stretch: 'content', fillParent: true,
     fixIdentityKeys: ['loai'],
     columns: [
@@ -126,7 +124,7 @@ const hoaVonGrid = reactive(createTGridOptions({
 }));
 
 const projectsGrid = reactive(createTGridOptions({
-    primaryKey: 'id', gridId: 'cfo003-projects', width: '100%', height: 420,
+    primaryKey: 'id', gridId: 'cfo003-projects', width: 380, height: 420,
     stretch: 'fill', fillParent: true, minRows: 12, maxRows: 12,
     selectionMode: 'row', selectedRowId: null as string | null,
     onRowClick: (rowId) => vm.selectSavedProject(String(rowId)),
@@ -336,8 +334,7 @@ watch(
                 <div class="uk-app-form-row">
                     <nts-form-label text="Hoàn vốn CK"/>
                     <div class="uk-app-value-cell">
-                        <nts-number-editor :model-value="vm.paybackTab1" :enable="false" :decimallength="1"/>
-                        <span class="uk-app-value-unit">năm</span>
+                        <nts-number-editor :model-value="vm.paybackTab1" :enable="false" :decimallength="1" symbol-char="năm"/>
                         <nts-help-button position="right center">
                             Thời gian hoàn vốn chiết khấu: số năm lũy kế DCF đủ bù CapEx.
                         </nts-help-button>
@@ -371,11 +368,16 @@ watch(
                 <div class="cfo003-a-section-label">
                     <span>DCF theo năm</span>
                     <nts-help-button position="right center">
-                        Dòng tiền, DCF và lũy kế theo năm. Mở biểu đồ từ thanh hành động để xem cột CF + đường lũy kế DCF (điểm hoàn vốn).
+                        Dòng tiền, DCF và lũy kế theo năm — cột CF + đường lũy kế DCF (điểm hoàn vốn).
                     </nts-help-button>
                 </div>
-                <div class="uk-app-grid-host cfo003-a-dcf-host">
-                    <nts-t-grid :options="cashflowGrid"/>
+                <div class="cfo003-a-pair">
+                    <div class="uk-app-grid-host cfo003-a-dcf-host cfo003-a-pair__table">
+                        <nts-t-grid :options="cashflowGrid"/>
+                    </div>
+                    <div class="cfo003-a-chart-box">
+                        <nts-chart :option="vm.cashflowChartOption" height="360px" width="100%"/>
+                    </div>
                 </div>
             </div>
                 </template>
@@ -518,9 +520,14 @@ watch(
                     <div class="uk-app-form-row uk-app-form-row--top">
                         <nts-form-label text="Doanh thu hòa vốn"/>
                         <div class="uk-app-value-cell">
-<div class="uk-app-grid-host cfo003-a-wide-host">
-                            <nts-t-grid :options="hoaVonGrid"/>
-                        </div>
+                            <div class="cfo003-a-pair">
+                                <div class="uk-app-grid-host cfo003-a-wide-host cfo003-a-pair__table">
+                                    <nts-t-grid :options="hoaVonGrid"/>
+                                </div>
+                                <div class="cfo003-a-chart-box">
+                                    <nts-chart :option="vm.hoaVonChartOption" height="360px" width="100%"/>
+                                </div>
+                            </div>
                         </div>
 </div>
                 </div>
@@ -665,21 +672,6 @@ watch(
         </template>
         </nts-tab-panel>
 
-        <table-chart-modal
-            v-model="cashflowChartOpen"
-            title="Dòng tiền theo năm + lũy kế DCF"
-            :option="vm.cashflowChartOption"
-            :width="880"
-            chart-height="360px"
-        />
-        <table-chart-modal
-            v-model="hoaVonChartOpen"
-            title="Biểu đồ hòa vốn"
-            :option="vm.hoaVonChartOption"
-            :width="880"
-            chart-height="360px"
-        />
-
         <template #actions>
             <div class="fn-actions fn-actions--halves">
                 <div class="fn-actions__main">
@@ -699,16 +691,6 @@ watch(
                         text="Lưu dự án"
                         variant="primary"
                         @click="() => vm.saveProject()"
-                    />
-                    <nts-button
-                        v-if="vm.activeTab === 'du_an'"
-                        text="Biểu đồ DCF"
-                        @click="() => (cashflowChartOpen = true)"
-                    />
-                    <nts-button
-                        v-if="vm.activeTab === 'hoa_von'"
-                        text="Biểu đồ hòa vốn"
-                        @click="() => (hoaVonChartOpen = true)"
                     />
                     <nts-button
                         v-if="vm.activeTab === 'da_luu'"
