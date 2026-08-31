@@ -53,7 +53,7 @@ const chartOpen = ref(false);
             Chưa có lịch vay/chi định kỳ — dòng tiền thu/chi có thể thiếu chi chắc.
         </p>
 
-        <nts-tab-panel v-else v-model="vm.activeTab" :data-source="vm.tabs" direction="horizontal">
+        <nts-tab-panel v-else v-model="vm.activeTab" :data-source="vm.tabs" direction="vertical">
             <div v-if="vm.activeTab === 'loans'" class="data005-a-panel">
                 <nts-grid-list
                     v-if="vm.loans.length > 0"
@@ -61,8 +61,8 @@ const chartOpen = ref(false);
                         {key: 'loanId', header: 'Hợp đồng vay'},
                         {key: 'bankName', header: 'Ngân hàng'},
                         {key: 'dueDate', header: 'Ngày đến hạn'},
-                        {key: 'principal', header: 'Gốc', formatter: (v) => v.toLocaleString('vi-VN') + ' ₫'},
-                        {key: 'interest', header: 'Lãi', formatter: (v) => v.toLocaleString('vi-VN') + ' ₫'},
+                        {key: 'principal', header: 'Gốc (₫)', formatter: (v) => v.toLocaleString('vi-VN')},
+                        {key: 'interest', header: 'Lãi (₫)', formatter: (v) => v.toLocaleString('vi-VN')},
                         {key: 'status', header: 'Trạng thái'},
                     ]"
                     :data-source="vm.loans"
@@ -76,7 +76,7 @@ const chartOpen = ref(false);
                     v-if="vm.recurring.length > 0"
                     :columns="[
                         {key: 'name', header: 'Tên khoản chi'},
-                        {key: 'amount', header: 'Số tiền', formatter: (v) => v.toLocaleString('vi-VN') + ' ₫'},
+                        {key: 'amount', header: 'Số tiền (₫)', formatter: (v) => v.toLocaleString('vi-VN')},
                         {key: 'dayOfMonth', header: 'Ngày trong tháng'},
                         {key: 'active', header: 'Bật/tắt', formatter: (v) => (v ? 'Bật' : 'Tắt')},
                         {key: 'currency', header: 'Tiền tệ'},
