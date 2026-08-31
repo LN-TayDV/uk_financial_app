@@ -12,7 +12,7 @@
 | `packages/` | Code | **Keep** | Shared packages (`cbm-model`) |
 | `docs/` | Human docs | **Keep** | SSOT for onboarding & UK recovery |
 | `_tools/` | Dev scripts | **Keep** | `dev-be.cmd`, `dev-fe.cmd`, `dev-kill-all.cmd` |
-| `.cursor/` | Agent | **Keep** | Skills, fn-sceen, fn-run; archive subfolder |
+| `.claude/` | Agent | **Keep** | Skills, fn-sceen, fn-run; archive subfolder |
 | `manage.py` | Shim | **Keep** | Forwards to `uk.core/manage.py` |
 | `.venv/` (root) | Python | **Optional** | Used by `_tools/*.cmd`; canonical doc: `uk.core/.venv` |
 | `gradle/`, `gradlew*` | Legacy | **Removed** | Đã gỡ khỏi disk; patterns trong `.gitignore` |
@@ -29,13 +29,13 @@ docs/
 ├── research/
 ├── audit/
 ├── rebuild/
-├── reports/            ← moved from .cursor/fn-run
+├── reports/            ← moved from .claude/fn-run
 ├── dev/
 ├── IDE/
 └── meta/
 ```
 
-## .cursor/ structure
+## .claude/ structure
 
 | Path | Role |
 |------|------|
@@ -49,8 +49,8 @@ docs/
 
 | From | To |
 |------|-----|
-| `fn-sceen/uk-core-refactor/` | `.cursor/archive/uk-core-refactor-java/` |
-| `fn-sceen/financial-screens/screens/` (HTML) | `.cursor/archive/financial-screens-walkthrough/screens/` |
+| `fn-sceen/uk-core-refactor/` | `.claude/archive/uk-core-refactor-java/` |
+| `fn-sceen/financial-screens/screens/` (HTML) | `.claude/archive/financial-screens-walkthrough/screens/` |
 | `fn-run/*.md` reports | `docs/reports/` |
 
 **Note:** `financial-screens/*.md` specs remain in `fn-sceen/financial-screens/` (agent SoT).
@@ -62,5 +62,5 @@ docs/
 ## Follow-up
 
 - Remove `gradle/` from disk if still present
-- Partial move of `Deep-Research-skills-master` — verify `.cursor/archive/deep-research-skills-master/`
-- PyCharm: exclude `.cursor/archive`, `node_modules`, `**/__pycache__`
+- Partial move of `Deep-Research-skills-master` — verify `.claude/archive/deep-research-skills-master/`
+- PyCharm: exclude `.claude/archive`, `node_modules`, `**/__pycache__`

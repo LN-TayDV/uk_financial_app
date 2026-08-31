@@ -7,7 +7,7 @@ Generated after autonomous R2–R11 → L3–L5 → chart → UI pass.
 | Check | Result |
 |-------|--------|
 | Excel SoT untouched | **YES** (read-only openpyxl) |
-| Path | `.cursor/docs/excel/Pro Excel Financial Modeling - Company Business Model - (CBM).xlsx` |
+| Path | `.claude/docs/excel/Pro Excel Financial Modeling - Company Business Model - (CBM).xlsx` |
 
 ## Research inventory
 

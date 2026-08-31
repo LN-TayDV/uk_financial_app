@@ -1,7 +1,7 @@
 /**
  * CFO 010 — A: CAPEX & Tài sản cố định (MAIN-CFO-10)
  *
- * BA: .claude/agents/projects/financial-app/screens/fn-cfo-010/business-analysis.md
+ * BA: .claude/projects/financial-app/screens/fn-cfo-010/business-analysis.md
  * Phase 0 — chưa có BE (module `cfo` mới, domain "new-logic"). Toàn bộ dữ liệu mock hard-code.
  *
  * SỐ LIỆU CANONICAL (BA §2.2, KHÔNG bịa lại):

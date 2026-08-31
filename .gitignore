@@ -73,8 +73,8 @@ build.gradle*
 .gradle/
 
 # FN command local queue/report (keep example + VALIDATE)
-.cursor/fn-run/queue.yaml
-.cursor/fn-run/report.md
+.claude/fn-run/queue.yaml
+.claude/fn-run/report.md
 
 
 # Local Node download cache

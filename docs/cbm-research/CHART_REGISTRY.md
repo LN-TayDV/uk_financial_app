@@ -62,7 +62,7 @@
 20. `STAFF CHART_Total FTE & Cost`
 21. `STAFF_CHART TOT HC`
 
-Detail / business questions: `.cursor/docs/excel-analysis/09-chart-registry.md` (re-verify, do not treat as absolute).
+Detail / business questions: `.claude/docs/excel-analysis/09-chart-registry.md` (re-verify, do not treat as absolute).
 
 ## openpyxl catalog
 

@@ -8,8 +8,8 @@
     ".": "./src/index.ts"
   },
   "scripts": {
-    "parity": "python ../../.cursor/docs/excel-analysis/runtime/scripts/check_parity_wave0.py",
-    "test:parity": "python ../../.cursor/docs/excel-analysis/runtime/scripts/check_parity_wave0.py",
+    "parity": "python ../../.claude/docs/excel-analysis/runtime/scripts/check_parity_wave0.py",
+    "test:parity": "python ../../.claude/docs/excel-analysis/runtime/scripts/check_parity_wave0.py",
     "test:gate": "python ../../docs/cbm-research/_regression_close_gate.py"
   },
   "description": "CBM Excel → time-series model + engine (Wave 0/1). Not a UI package."

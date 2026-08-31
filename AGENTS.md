@@ -1,11 +1,14 @@
 # Agent notes — financial-app
 
 ## UI / formula / FIRDE
-- Entry: `.cursor/rules/fn-router.mdc` (alwaysApply) + `.cursor/LAW.md` (living UI SoT).
+- Entry: `.claude/fn-router.md` (import qua `@.claude/fn-router.md` trong `CLAUDE.md` — luôn nạp,
+  thay cho `alwaysApply` của Cursor) + `.claude/LAW.md` (living UI SoT).
 - Lane C mặc định: đọc LAW rồi `Skill(fn-fix)`. Reconstruct group → `/fn-ui`.
 - Đừng đọc `skills/MAP.md` / `docs/ui-governance/FINAL-UI-CONSTITUTION.md` trừ khi skill chỉ định **một** file.
-- Glob hard (không alwaysApply): `fn-uk-constitution.mdc` · `fn-be-python-ddd.mdc` · `spa-de-quy.mdc`.
-- Archive `.cursor/rules/_archive/` = reference. Xung đột → LAW thắng.
+- Path-scoped (đọc khi path khớp — Claude Code không có glob auto-attach như Cursor):
+  `.claude/fn-uk-constitution.md` (`uk.fn/**/view/**`) · `.claude/fn-be-python-ddd.md`
+  (`uk.core/**`, `uk.fn/fn.ctx/**`) · `.claude/skills/fn-screen/README.md` § "Đệ quy → SPA" (Lane E).
+- Cursor `.mdc` gốc (lịch sử) = `.claude/archive/cursor-rules-mdc-source/`. Xung đột → LAW thắng.
 - Formula: Python `FormulaCatalog`; VM không nhân bản toán. UK chrome: KO sass SoT; shim = glue.
 - `/fn-fix` · `/fn-set` · `/fn-main` · `/fn-audit` · `/fn-ui` · `/firde` · `/screen` — xem router.
 

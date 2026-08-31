@@ -18,6 +18,6 @@ The monorepo is **Python + Vue only**. Root `README.md` forbids Gradle/JDK.
 
 Java-era refactor notes archived at:
 
-`.cursor/archive/uk-core-refactor-java/`
+`.claude/archive/uk-core-refactor-java/`
 
 Do not use `./gradlew` commands from old docs or skills without verifying they were updated.

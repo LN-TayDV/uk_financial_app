@@ -1,6 +1,6 @@
 /**
  * Lộ trình tính toán — SSOT tab "Lộ trình".
- * Quy tắc author: .cursor/skills/screen-agent/SKILL.md + screens/com-demo-001/AGENT.md § Lộ trình.
+ * Quy tắc author: .claude/skills/screen-agent/SKILL.md + screens/com-demo-001/AGENT.md § Lộ trình.
  * Mỗi bước: narrative + equation + inputDefs (meaning, dataOrigin, from) + outputDef.
  */
 import {

@@ -4,7 +4,7 @@
 
 ## Workbook Overview
 
-- **Source file:** `.cursor/docs/excel/Pro Excel Financial Modeling - Company Business Model - (CBM).xlsx`
+- **Source file:** `.claude/docs/excel/Pro Excel Financial Modeling - Company Business Model - (CBM).xlsx`
 - **Scanned at (UTC):** 2026-08-28T23:26:15.989065+00:00
 - **Worksheets (grid):** 42
 - **Chartsheets:** 21
@@ -32,8 +32,8 @@ VN legal formulas live in the app formula catalog — not duplicated from this U
 
 ### Prior artifact (do not treat as absolute truth)
 
-- Narrative SoT (prior): `.cursor/docs/excel-analysis/01`…`23`
-- Runtime extract: `.cursor/docs/excel-analysis/runtime/`
+- Narrative SoT (prior): `.claude/docs/excel-analysis/01`…`23`
+- Runtime extract: `.claude/docs/excel-analysis/runtime/`
 - Engine package: `packages/cbm-model/`
 - UI fleet: `uk.fn/.../view/cbm/` (MAIN-CBM-00…06, SET-CBM-01)
 

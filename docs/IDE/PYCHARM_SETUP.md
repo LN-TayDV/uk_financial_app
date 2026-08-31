@@ -214,7 +214,7 @@ Repo không còn `gradlew`, `build.gradle.kts`, `gradle/`. Nếu PyCharm vẫn h
 
 | Folder | Why |
 |--------|-----|
-| `.cursor/archive` | Legacy Java docs, HTML walkthroughs |
+| `.claude/archive` | Legacy Java docs, HTML walkthroughs |
 | `uk.vue/**/node_modules` | Vendor |
 | `**/__pycache__`, `**/.pytest_cache` | Python cache |
 | `uk.vue/**/dist`, `**/dist-runtime` | FE build output |

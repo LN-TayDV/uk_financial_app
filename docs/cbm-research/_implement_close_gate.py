@@ -23,8 +23,8 @@ from openpyxl import load_workbook
 from openpyxl.utils import get_column_letter
 
 ROOT = Path(__file__).resolve().parents[2]
-XLSX = ROOT / ".cursor/docs/excel/Pro Excel Financial Modeling - Company Business Model - (CBM).xlsx"
-RUNTIME = ROOT / ".cursor/docs/excel-analysis/runtime"
+XLSX = ROOT / ".claude/docs/excel/Pro Excel Financial Modeling - Company Business Model - (CBM).xlsx"
+RUNTIME = ROOT / ".claude/docs/excel-analysis/runtime"
 VIEW_CBM = ROOT / "uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/cbm"
 OUT = ROOT / "docs/cbm-research"
 PILOT_RT = RUNTIME / "pilot.bundle.json"

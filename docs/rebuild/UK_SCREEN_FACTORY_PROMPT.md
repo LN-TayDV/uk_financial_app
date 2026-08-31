@@ -55,8 +55,8 @@ C:\Users\tay.dv_3si\Documents\Financial-app\financial-app\financial-app
 - docs/research/UK_COMPONENT_TAXONOMY.md
 - docs/audit/CURRENT_SCREEN_VS_UK.md
 - docs/rebuild/SCREEN_REBUILD_PLAN.md
-- .cursor/fn-sceen/vue-ui-components/09-uk-fn-vue-design-constitution.md
-- .cursor/fn-sceen/vue-ui-components/CHECKLIST-vue-edit.md
+- .claude/fn-sceen/vue-ui-components/09-uk-fn-vue-design-constitution.md
+- .claude/fn-sceen/vue-ui-components/CHECKLIST-vue-edit.md
 - uk.vue/.../financial-layout-guide.ts
 
 ### Dev stack (không phá)

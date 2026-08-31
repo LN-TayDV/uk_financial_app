@@ -1,6 +1,6 @@
 # CBM re-research memo (FIRDE lane — Knowledge first)
 
-**SoT (immutable):** `.cursor/docs/excel/Pro Excel Financial Modeling - Company Business Model - (CBM).xlsx`
+**SoT (immutable):** `.claude/docs/excel/Pro Excel Financial Modeling - Company Business Model - (CBM).xlsx`
 
 ## Knowledge (this pass)
 

@@ -1,6 +1,6 @@
 # Documentation — financial-app
 
-**Human SSOT:** start here. Agent/skills live under [`.cursor/`](../.cursor/) (optional).
+**Human SSOT:** start here. Agent/skills live under [`.claude/`](../.claude/) (optional).
 
 ## Stack
 
@@ -51,9 +51,9 @@ See also: [meta/REPO_HYGIENE_REPORT.md](meta/REPO_HYGIENE_REPORT.md) (latest cle
 
 | Path | Role |
 |------|------|
-| `.cursor/fn-sceen/` | BA specs, UI constitution (Lane A/C) |
-| `.cursor/fn-run/` | `/fn-*` queue artifacts (`VALIDATE.md`) |
-| `.cursor/skills/` | Agent skills |
-| `.cursor/docs/` | UI grammar & governance (deep reference) |
+| `.claude/fn-sceen/` | BA specs, UI constitution (Lane A/C) |
+| `.claude/fn-run/` | `/fn-*` queue artifacts (`VALIDATE.md`) |
+| `.claude/skills/` | Agent skills |
+| `.claude/docs/` | UI grammar & governance (deep reference) |
 
 Bridge to UI grammar: [research/UI_GRAMMAR_INDEX.md](research/UI_GRAMMAR_INDEX.md)

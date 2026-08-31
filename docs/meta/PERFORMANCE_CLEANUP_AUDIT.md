@@ -45,7 +45,7 @@
 | `uk.core/` | 429 MB | includes `.venv` |
 | `.venv/` (root) | 427 MB | Python venv |
 | `.git/` | 359 MB | history + objects |
-| `.cursor/` | 29 MB | skills/docs/archive |
+| `.claude/` | 29 MB | skills/docs/archive |
 | `uk.fn/` | 8 MB | product views |
 | `docs/` | 3 MB | |
 
@@ -67,7 +67,7 @@
 5. `uk.vue/.../vue-ui/src/test-dist` (~145 MB)
 6. `uk.vue/.../.tools/` (node toolchain + tmp zips)
 7. `**/dist/**`, `dist-runtime/`
-8. `.cursor/archive/**` (already partially ignored)
+8. `.claude/archive/**` (already partially ignored)
 
 ---
 
@@ -101,7 +101,7 @@
 | Outer `__MACOSX/` | SAFE_TO_REMOVE | delete |
 | Outer `financial-app.zip` | SAFE_TO_IGNORE | **keep file**; cursorignore — ask before delete |
 | `docs/excel/**` | SAFE_TO_IGNORE | already ignored |
-| `.cursor/archive/**` | SAFE_TO_IGNORE | already ignored |
+| `.claude/archive/**` | SAFE_TO_IGNORE | already ignored |
 
 ---
 

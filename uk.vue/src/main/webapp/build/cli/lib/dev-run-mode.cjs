@@ -1,7 +1,7 @@
 // @ts-check
 /**
  * Hợp đồng tách BE / FE — mọi script dev đọc từ đây, không hard-code port hay mode riêng.
- * Doc: .cursor/skills/screen-agent/SKILL.md § Dev local
+ * Doc: .claude/skills/screen-agent/SKILL.md § Dev local
  */
 const { DEV_PROXY_PORT } = require('./paths.cjs');
 

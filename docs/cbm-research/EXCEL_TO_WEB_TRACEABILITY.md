@@ -1,6 +1,6 @@
 # EXCEL → WEB TRACEABILITY (CBM) — post close-gate
 
-> Excel SoT immutable: `.cursor/docs/excel/Pro Excel Financial Modeling - Company Business Model - (CBM).xlsx`  
+> Excel SoT immutable: `.claude/docs/excel/Pro Excel Financial Modeling - Company Business Model - (CBM).xlsx`  
 > Evidence: `VALIDATION_REPORT.md`, `charts.wave11.json`, `pilot.bundle.json` (schema 11), `RESEARCH_EXIT_GATE.md`
 
 ## Chart coverage (21 chartsheets)

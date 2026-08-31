@@ -15,12 +15,12 @@ from openpyxl import load_workbook
 from openpyxl.utils import get_column_letter
 
 ROOT = Path(__file__).resolve().parents[2]
-XLSX = ROOT / ".cursor/docs/excel/Pro Excel Financial Modeling - Company Business Model - (CBM).xlsx"
+XLSX = ROOT / ".claude/docs/excel/Pro Excel Financial Modeling - Company Business Model - (CBM).xlsx"
 OUT = ROOT / "docs/cbm-research"
-ASSUMPTIONS = ROOT / ".cursor/docs/excel-analysis/runtime/assumptions.bundle.json"
-CHARTS_W10 = ROOT / ".cursor/docs/excel-analysis/runtime/charts.wave10.json"
-MODEL_W1 = ROOT / ".cursor/docs/excel-analysis/runtime/model.wave1.json"
-PRIOR_CHART_MD = ROOT / ".cursor/docs/excel-analysis/09-chart-registry.md"
+ASSUMPTIONS = ROOT / ".claude/docs/excel-analysis/runtime/assumptions.bundle.json"
+CHARTS_W10 = ROOT / ".claude/docs/excel-analysis/runtime/charts.wave10.json"
+MODEL_W1 = ROOT / ".claude/docs/excel-analysis/runtime/model.wave1.json"
+PRIOR_CHART_MD = ROOT / ".claude/docs/excel-analysis/09-chart-registry.md"
 
 SKIP = {"Table of Contents", "NAMING", "Chapter 11 Example", "Chapter 10-12 Top Model"}
 
@@ -722,9 +722,9 @@ def write_coverage_validation_backlog(family_items: list) -> None:
     import subprocess
 
     smokes = [
-        ("check_parity_wave0.py", ROOT / ".cursor/docs/excel-analysis/runtime/scripts/check_parity_wave0.py"),
-        ("smoke_pilot_engine.py", ROOT / ".cursor/docs/excel-analysis/runtime/scripts/smoke_pilot_engine.py"),
-        ("smoke_charts_wave10.py", ROOT / ".cursor/docs/excel-analysis/runtime/scripts/smoke_charts_wave10.py"),
+        ("check_parity_wave0.py", ROOT / ".claude/docs/excel-analysis/runtime/scripts/check_parity_wave0.py"),
+        ("smoke_pilot_engine.py", ROOT / ".claude/docs/excel-analysis/runtime/scripts/smoke_pilot_engine.py"),
+        ("smoke_charts_wave10.py", ROOT / ".claude/docs/excel-analysis/runtime/scripts/smoke_charts_wave10.py"),
     ]
     val_lines += ["## Automated checks", "", "| Script | Exit | Notes |", "|--------|-----:|-------|"]
     for name, path in smokes:
@@ -840,7 +840,7 @@ def update_readme() -> None:
 | `EXCEL_TO_WEB_TRACEABILITY.md` | Done |
 | `WEB_INFORMATION_ARCHITECTURE.md` | Proposal only |
 
-**SoT immutable:** `.cursor/docs/excel/Pro Excel Financial Modeling - Company Business Model - (CBM).xlsx`
+**SoT immutable:** `.claude/docs/excel/Pro Excel Financial Modeling - Company Business Model - (CBM).xlsx`
 """,
         encoding="utf-8",
     )

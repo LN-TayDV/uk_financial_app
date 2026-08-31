@@ -1,7 +1,7 @@
 /**
  * APAR 003 — A: Phân tích Hàng tồn kho (MAIN-APAR-03)
  *
- * BA: .claude/agents/projects/financial-app/screens/fn-apar-003/business-analysis.md
+ * BA: .claude/projects/financial-app/screens/fn-apar-003/business-analysis.md
  * Phase 0 — chưa có BE (module `apar` mới, domain "new-logic"). Toàn bộ dữ liệu mock hard-code.
  *
  * SỐ LIỆU CANONICAL (BA §2.2, KHÔNG bịa lại):

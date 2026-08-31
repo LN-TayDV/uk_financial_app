@@ -1,7 +1,7 @@
 /**
  * CFO 011 — A: Lịch sử Gọi vốn & Cơ cấu Sở hữu (MAIN-CFO-11)
  *
- * BA: .claude/agents/projects/financial-app/screens/fn-cfo-011/business-analysis.md
+ * BA: .claude/projects/financial-app/screens/fn-cfo-011/business-analysis.md
  * Phase 0 — chưa có BE (domain CapTable là "new-logic", ngoài phạm vi). Toàn bộ dữ liệu mock hard-code.
  *
  * ⚠️ ĐỌC BA §1.2 TRƯỚC KHI SỬA TEXT: 4 mốc định giá dưới đây ($870.906 → $2.672.187 → $10.333.757 →

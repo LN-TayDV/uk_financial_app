@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-RUNTIME = ROOT / ".cursor/docs/excel-analysis/runtime"
+RUNTIME = ROOT / ".claude/docs/excel-analysis/runtime"
 SCRIPTS = RUNTIME / "scripts"
 OUT = ROOT / "docs/cbm-research"
 

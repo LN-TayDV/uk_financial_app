@@ -669,6 +669,6 @@ Scanner lives at `uk.core/tests/_tools/_w0_scan_inventory.py` (inventory.md stay
 
 - **W1** Done (kernel dCall, #63 irr, #68/#417 dispatch, analyticsNpv #62).
 - **W2** P0 golden: `uk.core/tests/test_formula_cfo_p0_golden.py`.
-- **W3** VM CFO/APAR/CF: see `.cursor/fn-run/FORMULA-W3.md` — list only this wave.
+- **W3** VM CFO/APAR/CF: see `.claude/fn-run/FORMULA-W3.md` — list only this wave.
 - **W4** Phần còn lại theo band.
 

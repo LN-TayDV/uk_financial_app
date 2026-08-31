@@ -325,8 +325,8 @@ def main() -> None:
     md.append("")
     md.append("### Prior artifact (do not treat as absolute truth)")
     md.append("")
-    md.append("- Narrative SoT (prior): `.cursor/docs/excel-analysis/01`…`23`")
-    md.append("- Runtime extract: `.cursor/docs/excel-analysis/runtime/`")
+    md.append("- Narrative SoT (prior): `.claude/docs/excel-analysis/01`…`23`")
+    md.append("- Runtime extract: `.claude/docs/excel-analysis/runtime/`")
     md.append("- Engine package: `packages/cbm-model/`")
     md.append("- UI fleet: `uk.fn/.../view/cbm/` (MAIN-CBM-00…06, SET-CBM-01)")
     md.append("")
@@ -492,7 +492,7 @@ def main() -> None:
 | `WEB_INFORMATION_ARCHITECTURE.md` | Pending |
 | `VALIDATION_REPORT.md` | Pending |
 
-**SoT (immutable):** `.cursor/docs/excel/Pro Excel Financial Modeling - Company Business Model - (CBM).xlsx`
+**SoT (immutable):** `.claude/docs/excel/Pro Excel Financial Modeling - Company Business Model - (CBM).xlsx`
 """
     (OUT / "README.md").write_text(idx, encoding="utf-8")
 

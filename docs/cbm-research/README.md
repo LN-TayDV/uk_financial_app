@@ -17,4 +17,4 @@
 | `RESEARCH_EXIT_GATE.md` | **PASSED — UI UNBLOCKED** |
 | `_regression_close_gate.py` | Regression harness |
 
-**SoT immutable:** `.cursor/docs/excel/Pro Excel Financial Modeling - Company Business Model - (CBM).xlsx`
+**SoT immutable:** `.claude/docs/excel/Pro Excel Financial Modeling - Company Business Model - (CBM).xlsx`
