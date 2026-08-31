@@ -6,24 +6,26 @@
     gap: var(--uk-app-gap);
     min-height: 0;
     width: 100%;
-    max-width: none;
+    max-width: 1400px;
     box-sizing: border-box;
 }
 
-.cfo002-a-toolbar {
+.cfo002-a-criteria {
     display: flex;
-    align-items: flex-end;
-    gap: var(--uk-app-gap);
+    flex-direction: row;
     flex-wrap: wrap;
-    padding: 0;
+    align-items: center;
+    gap: var(--uk-app-gap);
+    width: fit-content;
+    border: 1px solid var(--uk-app-border, #d1d5db);
+    border-radius: 8px;
+    padding: var(--uk-app-gap);
 }
 
-.cfo002-a-page .uk-app-criteria-row {
+.cfo002-a-inline-edit {
     display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    gap: var(--uk-app-gap);
-    min-width: 0;
+    align-items: center;
+    gap: 8px;
 }
 
 .cfo002-a-page .uk-app-field {
@@ -32,12 +34,6 @@
     align-items: flex-start;
     gap: 4px;
     min-width: 0;
-}
-
-.cfo002-a-field-control {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
 }
 
 .cfo002-a-tab {
@@ -58,35 +54,6 @@
     width: fit-content;
     max-width: 100%;
     min-width: 0;
-}
-
-.cfo002-a-kpi-col,
-.cfo002-a-weights-col {
-    display: flex;
-    flex-direction: column;
-    gap: var(--uk-app-gap);
-    min-width: 0;
-    align-self: flex-start;
-    flex: 0 0 auto;
-}
-
-.cfo002-a-weights-col {
-    /* Cột nhãn cố định → mọi ô input thẳng hàng dọc; cùng width → thẳng mép ngang */
-    --uk-app-form-label-width: 18.5rem;
-    --cfo002-a-merton-input-w: 7.5rem;
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
-}
-
-.cfo002-a-weights-col nts-checkbox,
-.cfo002-a-weights-col .ntsCheckBox,
-.cfo002-a-weights-col > label {
-    white-space: nowrap;
-}
-
-.cfo002-a-merton .cfo002-a-kpi-stack--nested {
-    width: 100%;
 }
 
 /* Card zone — dưới criteria/toolbar, trước KPI/content; không stretch cạnh KPI */
@@ -123,19 +90,6 @@ html.uk-vue-app .cfo002-a-decision-stack > .cfo002-a-decision {
     flex-direction: column;
     gap: var(--uk-app-gap);
     flex: 0 0 auto;
-    min-width: 0;
-}
-
-.cfo002-a-kpi-stack--nested {
-    flex: 0 1 auto;
-    max-width: none;
-}
-
-/* Z-Score trend rows live inside .cfo002-a-kpi-stack (5 B2 rows). */
-.cfo002-a-trend {
-    display: flex;
-    flex-direction: column;
-    gap: var(--uk-app-gap);
     min-width: 0;
 }
 
@@ -206,33 +160,6 @@ html.uk-vue-app .cfo002-a-decision-stack > .cfo002-a-decision {
     color: var(--uk-app-text, #1e2a36);
 }
 
-/* Table‖chart pair — app-pair-layout + CFO002 pane styling */
-.cfo002-a-page .cfo002-a-table-chart.app-pair,
-.cfo002-a-page .cfo002-a-table-chart {
-    align-items: start;
-    min-width: 0;
-    width: 100%;
-}
-
-.cfo002-a-page .cfo002-a-table-chart .app-pair__primary,
-.cfo002-a-page .cfo002-a-table-chart .app-pair__secondary,
-.cfo002-a-page .cfo002-a-table-chart__table,
-.cfo002-a-page .cfo002-a-table-chart__chart {
-    display: flex;
-    flex-direction: column;
-    gap: var(--uk-app-gap);
-    min-width: 0;
-    overflow-x: hidden;
-}
-
-/* 1 thẻ chứa Bộ trọng số + Đồng hồ Z */
-.cfo002-a-page .cfo002-a-zpanel {
-    display: flex;
-    flex-direction: column;
-    gap: var(--uk-app-gap);
-    min-width: 0;
-    box-sizing: border-box;
-}
 
 .cfo002-a-page .cfo002-a-gauge-host.uk-app-chart-host {
     flex: 0 0 auto;
@@ -263,6 +190,22 @@ html.uk-vue-app .cfo002-a-decision-stack > .cfo002-a-decision {
     padding: 4px 8px;
     border-radius: 999px;
     margin: 4px 0 12px;
+}
+
+.cfo002-a-zscore-main {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: var(--uk-app-gap);
+    width: 100%;
+}
+
+.cfo002-a-weights {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-gap);
+    flex: 1 1 320px;
+    min-width: 300px;
 }
 
 .cfo002-a-merton {
@@ -426,38 +369,3 @@ html.uk-vue-app .cfo002-a-decision-stack > .cfo002-a-decision {
     white-space: nowrap;
 }
 
-/*
- * Merton rows: track nhãn + track input đều cố định → mép input trùng nhau
- * kể cả khi nhãn wrap 2 dòng.
- */
-.cfo002-a-page .cfo002-a-weights-col .uk-app-form-row {
-    grid-template-columns: var(--uk-app-form-label-width) var(--cfo002-a-merton-input-w);
-    column-gap: 8px;
-    align-items: center;
-    width: 100%;
-}
-
-.cfo002-a-page .cfo002-a-weights-col .uk-app-form-row > .nts-form-label,
-.cfo002-a-page .cfo002-a-weights-col .uk-app-form-row > nts-form-label,
-.cfo002-a-page .cfo002-a-weights-col .uk-app-form-row > label.form-label,
-.cfo002-a-page .cfo002-a-weights-col .uk-app-form-row > div.form-label {
-    width: 100%;
-    white-space: normal;
-    overflow-wrap: break-word;
-}
-
-.cfo002-a-page .cfo002-a-weights-col .uk-app-form-row > .uk-app-value-cell {
-    justify-self: start;
-    flex-wrap: nowrap;
-    width: var(--cfo002-a-merton-input-w);
-    max-width: var(--cfo002-a-merton-input-w);
-}
-
-.cfo002-a-page .cfo002-a-weights-col .uk-app-form-row nts-number-editor,
-.cfo002-a-page .cfo002-a-weights-col .uk-app-form-row .nts-editor-wrapped,
-.cfo002-a-page .cfo002-a-weights-col .uk-app-form-row .nts-input {
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
-    box-sizing: border-box;
-}

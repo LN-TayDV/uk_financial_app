@@ -2,12 +2,10 @@
 /** MAIN-CFO-02  — KPI + table‖chart; explain = modal; lop2 = decision card */
 /** Wave E · UK Classic MAIN · 16 — table‖chart always (pairing law) */
 /** Wave D · D-MAIN · R-fin-L-02 — tab Z|Covenant; pair within Z-Score domain */
-import {ref} from 'vue';
 import {fmtNum, vmModel} from '@common/screen';
 const vm = getModel('CFO002_A');
 /** Boolean Ref proxy — v-model dialog (không bind Ref object truthy) */
 const explainOpen = vmModel(vm, 'explainOpen');
-const gaugeChartOpen = ref(false);
 
 function vungOf(z: number): string {
     if (z >= 2.9) return 'An toàn';
@@ -69,13 +67,14 @@ function vungClass(vung: string): string {
             </template>
         </app-shell-dialog>
 
-        <div class="cfo002-a-inline-edit">
-            <nts-form-label text="Số ngày quá hạn (mô phỏng)"/>
-            <nts-number-editor v-model="vm.ngayQuaHan" :min="0" :max="365" :decimallength="0"/>
-            <span>ngày</span>
-        </div>
+        <section class="cfo002-a-criteria uk-app-criteria-strip" aria-label="Mô phỏng nợ quá hạn">
+            <div class="cfo002-a-inline-edit">
+                <nts-form-label text="Số ngày quá hạn (mô phỏng)"/>
+                <nts-number-editor v-model="vm.ngayQuaHan" :min="0" :max="365" :decimallength="0" symbol-char="ngày"/>
+            </div>
+        </section>
 
-        <nts-tab-panel v-model="vm.activeTab" :data-source="vm.tabs" direction="horizontal">
+        <nts-tab-panel v-model="vm.activeTab" :data-source="vm.tabs" direction="vertical">
         <div v-if="vm.activeTab === 'zscore'" class="cfo002-a-tab">
             <div class="cfo002-a-kpi-band">
                 <app-metric-strip-layout :columns="3" class="cfo002-a-keyinfo" aria-label="Chỉ số Z-Score">
@@ -203,6 +202,10 @@ function vungClass(vung: string): string {
                     <p class="cfo002-a-zone" :class="vungClass(vm.vungRuiRo)">
                         Kỳ {{ vm.selectedRow.period }} — {{ vm.vungRuiRo }}
                     </p>
+                    <p class="cfo002-a-pane-label">Đồng hồ Z — {{ vm.selectedRow.period }}</p>
+                    <div class="cfo002-a-gauge-host uk-app-chart-host">
+                        <nts-chart :option="vm.gaugeOption" height="100%" width="100%"/>
+                    </div>
                 </section>
             </div>
         </div>
@@ -239,7 +242,7 @@ function vungClass(vung: string): string {
                             <th>Chỉ tiêu</th>
                             <th>Ngưỡng</th>
                             <th>Hiện tại</th>
-                            <th>% còn tới ngưỡng</th>
+                            <th>Còn tới ngưỡng (%)</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -247,19 +250,19 @@ function vungClass(vung: string): string {
                             <td>ICR tối thiểu</td>
                             <td>≥ {{ fmtNum(vm.icrToiThieu, 2) }}</td>
                             <td><nts-number-editor v-model="vm.icrHienTai" :min="0" :max="20" :decimallength="2"/></td>
-                            <td :class="{'cfo002-a-danger': vm.icrHeadroom < 10}">{{ fmtNum(vm.icrHeadroom, 1) }}%</td>
+                            <td :class="{'cfo002-a-danger': vm.icrHeadroom < 10}">{{ fmtNum(vm.icrHeadroom, 1) }}</td>
                         </tr>
                         <tr>
                             <td>Nợ / EBITDA tối đa</td>
                             <td>≤ {{ fmtNum(vm.noEbitdaToiDa, 2) }}</td>
                             <td><nts-number-editor v-model="vm.noEbitdaHienTai" :min="0" :max="20" :decimallength="2"/></td>
-                            <td :class="{'cfo002-a-danger': vm.noEbitdaHeadroom < 10}">{{ fmtNum(vm.noEbitdaHeadroom, 1) }}%</td>
+                            <td :class="{'cfo002-a-danger': vm.noEbitdaHeadroom < 10}">{{ fmtNum(vm.noEbitdaHeadroom, 1) }}</td>
                         </tr>
                         <tr>
                             <td>DSCR tối thiểu</td>
                             <td>≥ {{ fmtNum(vm.dscrToiThieu, 2) }}</td>
                             <td><nts-number-editor v-model="vm.dscrHienTai" :min="0" :max="20" :decimallength="2"/></td>
-                            <td :class="{'cfo002-a-danger': vm.dscrHeadroom < 10}">{{ fmtNum(vm.dscrHeadroom, 1) }}%</td>
+                            <td :class="{'cfo002-a-danger': vm.dscrHeadroom < 10}">{{ fmtNum(vm.dscrHeadroom, 1) }}</td>
                         </tr>
                     </tbody>
                 </table>
@@ -267,24 +270,11 @@ function vungClass(vung: string): string {
         </div>
         </nts-tab-panel>
 
-        <table-chart-modal
-            v-model="gaugeChartOpen"
-            :title="`Đồng hồ Z — ${vm.selectedRow.period}`"
-            :option="vm.gaugeOption"
-            :width="880"
-            chart-height="360px"
-        />
-
         <template #actions>
             <div class="fn-actions fn-actions--halves">
                 <div class="fn-actions__main">
                     <nts-button text="Giải thích" @click="() => vm.toggleExplain()"/>
                     <nts-button text="Xuất Excel" @click="() => vm.exportExcel()"/>
-                    <nts-button
-                        v-if="vm.activeTab === 'zscore'"
-                        text="Biểu đồ đồng hồ Z"
-                        @click="() => (gaugeChartOpen = true)"
-                    />
                 </div>
                 <div class="fn-actions__support">
                     <nts-link-button :action="() => vm.goToCovenantSettings()">Ngưỡng covenant</nts-link-button>
