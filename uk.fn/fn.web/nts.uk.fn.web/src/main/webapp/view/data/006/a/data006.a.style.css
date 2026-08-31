@@ -3,7 +3,7 @@
     flex-direction: column;
     gap: var(--uk-app-gap-sm, 12px);
     width: 100%;
-    max-width: none;
+    max-width: 1400px;
     box-sizing: border-box;
 }
 
@@ -12,8 +12,11 @@
     flex-direction: row;
     flex-wrap: wrap;
     align-items: flex-end;
-    gap: 12px;
-    width: 100%;
+    gap: var(--uk-app-gap, 16px);
+    width: fit-content;
+    border: 1px solid var(--uk-app-border, #d1d5db);
+    border-radius: 8px;
+    padding: var(--uk-app-gap, 16px);
     margin-bottom: 8px;
 }
 
@@ -22,13 +25,6 @@
     font-size: 0.85rem;
     color: var(--uk-app-text-muted, #6b7280);
     padding-bottom: 4px;
-}
-
-.data006-a-toolbar {
-    display: flex;
-    align-items: flex-end;
-    gap: var(--uk-app-gap, 16px);
-    flex-wrap: wrap;
 }
 
 .data006-a-field {
@@ -69,13 +65,4 @@
 .data006-a-section__title {
     margin: 0 0 8px;
     font-size: 1rem;
-}
-
-.data006-a-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--uk-app-gap-xs, 8px);
-    margin-top: 8px;
-    border-top: 1px solid var(--uk-app-border, #d1d5db);
-    padding-top: 12px;
 }
