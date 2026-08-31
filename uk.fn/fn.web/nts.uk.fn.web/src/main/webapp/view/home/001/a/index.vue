@@ -18,7 +18,7 @@ const planGrid = reactive(
     createTGridOptions({
         primaryKey: 'label',
         gridId: 'home001-plan-actual',
-        width: '100%',
+        width: 500,
         height: deskH(4),
         stretch: 'content',
         fillParent: true,
@@ -26,9 +26,9 @@ const planGrid = reactive(
         maxRows: 12,
         columns: [
             {key: 'label', headerText: 'Chỉ tiêu', width: 160},
-            {key: 'plan', headerText: 'Kế hoạch Q2', width: 120},
-            {key: 'actual', headerText: 'Thực tế', width: 120},
-            {key: 'delta', headerText: 'Δ', width: 100},
+            {key: 'plan', headerText: 'Kế hoạch Q2 (tỷ)', width: 120},
+            {key: 'actual', headerText: 'Thực tế (tỷ)', width: 120},
+            {key: 'delta', headerText: 'Δ (%)', width: 100},
         ],
         dataSource: [] as Record<string, unknown>[],
     }),

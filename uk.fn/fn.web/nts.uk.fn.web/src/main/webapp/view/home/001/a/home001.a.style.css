@@ -13,48 +13,9 @@
     color: var(--uk-app-text-muted, #6b7280);
 }
 
-.home001-a-toolbar {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-}
-
-.home001-a-toolbar__title {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
 .home001-a-toolbar__question {
     margin: 0;
     font-size: 1.1rem;
-}
-
-.home001-a-toolbar__meta {
-    display: flex;
-    align-items: center;
-    gap: var(--uk-app-gap-xs, 8px);
-    margin: 0;
-    font-size: 0.85rem;
-    color: var(--uk-app-text-muted, #6b7280);
-}
-
-.home001-a-badge {
-    padding: 2px 8px;
-    border-radius: 999px;
-    font-size: 0.78rem;
-    background: var(--uk-app-surface-subtle, #f7f7f7);
-    border: 1px solid var(--uk-app-border, #d9d9d9);
-}
-
-.home001-a-badge.is-up {
-    color: #1e8e5a;
-    border-color: #b7e0cf;
-}
-
-.home001-a-badge.is-warn {
-    color: #7a5a00;
-    border-color: #f0d2a8;
 }
 
 .home001-a-priority-grid {
@@ -97,12 +58,6 @@
 
 .home001-a-pulse-card {
     cursor: pointer;
-}
-
-.home001-a-hint {
-    font-size: 0.78rem;
-    color: var(--uk-app-text-muted, #6b7280);
-    margin: 8px 0 0;
 }
 
 .home001-a-radar-grid {
@@ -182,38 +137,6 @@
 .home001-a-g0-card__message {
     margin: 0;
     font-size: 0.88rem;
-}
-
-.home001-a-table-wrap {
-    overflow-x: auto;
-}
-
-.home001-a-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.85rem;
-}
-
-.home001-a-table th,
-.home001-a-table td {
-    padding: 6px 8px;
-    border-bottom: 1px solid var(--uk-app-border, #e5e7eb);
-    text-align: right;
-    white-space: nowrap;
-}
-
-.home001-a-table th:first-child,
-.home001-a-table td:first-child {
-    text-align: left;
-    white-space: normal;
-}
-
-.home001-a-table td.is-up {
-    color: #1e8e5a;
-}
-
-.home001-a-table td.is-down {
-    color: #9b1c1c;
 }
 
 .home001-a-hub-grid {

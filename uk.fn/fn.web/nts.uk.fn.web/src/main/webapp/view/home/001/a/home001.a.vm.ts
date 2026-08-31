@@ -240,9 +240,9 @@ export class Home001A extends ScreenModel {
     // TODO BE: chưa có màn Plan/Budget thật trong 5 nguồn đã bootstrap (CF-002/DATA-01/CFO-01/02/GOV-001)
     // để đọc lại số kế hoạch — giữ bảng minh hoạ mỏng, không publish như KPI chính.
     readonly planVsActual = ref<HomePlanActualRow[]>([
-        {label: 'Doanh thu', plan: '100,0 tỷ', actual: '98,4 tỷ', delta: '−1,6%', tone: 'down'},
-        {label: 'Tiền từ HĐKD (OCF)', plan: '15,5 tỷ', actual: '16,2 tỷ', delta: '+4,5%', tone: 'up'},
-        {label: 'Chi bán hàng', plan: '8,1 tỷ', actual: '8,6 tỷ', delta: '+6,2%', tone: 'down'},
+        {label: 'Doanh thu', plan: '100,0', actual: '98,4', delta: '−1,6', tone: 'down'},
+        {label: 'Tiền từ HĐKD (OCF)', plan: '15,5', actual: '16,2', delta: '+4,5', tone: 'up'},
+        {label: 'Chi bán hàng', plan: '8,1', actual: '8,6', delta: '+6,2', tone: 'down'},
     ]);
 
     // ----- Input Hub readiness — dùng lại đúng ma trận thật của DATA-01, không bịa gói riêng -----
