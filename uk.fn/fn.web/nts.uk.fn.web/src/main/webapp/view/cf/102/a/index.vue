@@ -132,8 +132,7 @@ watch(
                             <div class="uk-app-form-row">
                                 <nts-form-label text="Ngưỡng tiền mặt an toàn" required/>
                                 <div class="uk-app-value-cell">
-                                    <nts-number-editor v-model="vm.form.nguongTienMatAnToan" :min="0" :grouplength="3"/>
-                                    <span class="cf102-a-unit">VND</span>
+                                    <nts-number-editor v-model="vm.form.nguongTienMatAnToan" :min="0" :grouplength="3" symbol-char="VND"/>
                                 </div>
                             </div>
                             <div class="uk-app-form-row">
@@ -143,8 +142,8 @@ watch(
                                         :model-value="vm.form.nguongGoiYMillerOrr"
                                         :enable="false"
                                         :grouplength="3"
+                                        symbol-char="VND"
                                     />
-                                    <span class="cf102-a-unit">VND</span>
                                     <nts-help-button position="right center">
                                         Ngưỡng tham chiếu theo mô hình Miller-Orr, dùng để so sánh với ngưỡng tiền mặt an toàn.
                                     </nts-help-button>
@@ -157,8 +156,8 @@ watch(
                                         :model-value="vm.form.nguongGoiYBaumol"
                                         :enable="false"
                                         :grouplength="3"
+                                        symbol-char="VND"
                                     />
-                                    <span class="cf102-a-unit">VND</span>
                                     <nts-help-button position="right center">
                                         Ngưỡng tham chiếu theo mô hình Baumol, dùng để so sánh với ngưỡng tiền mặt an toàn.
                                     </nts-help-button>
