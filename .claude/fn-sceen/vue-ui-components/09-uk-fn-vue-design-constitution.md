@@ -12,10 +12,15 @@
 > screens (still present on disk, not deleted — see `git log`/`ls`, contradicts the "đã xóa khỏi
 > repo" line in root `CLAUDE.md`, which is stale on this point). It is **not** directly applicable
 > to `uk.fn` Vue code — do not copy its Knockout/`.xhtml`/`#functions-area`-as-manual-id syntax
-> into `.vue` files. This document is the SSOT for `uk.fn` screen development; see also
-> [`README.md`](./README.md) (component catalog) and
-> [`../../agents/framework/quality/ui-research-standard.md`](../../agents/framework/quality/ui-research-standard.md)
-> (UI research/zoning process — this document is the *reference*, that one is the *process gate*).
+> into `.vue` files.
+>
+> **Status (thống nhất 2026-08-31, xem `CONSOLIDATION.md` Round 4):** `LAW.md` (`.claude/LAW.md`)
+> is now the operational SSOT for routine `uk.fn` screen edits (Lane C) — conflict giữa 2 file này
+> thì LAW.md thắng. Tài liệu này là **chi tiết/rationale bổ sung** (Articles I–XII §19 vẫn là bộ
+> luật cấu trúc đầy đủ nhất, cứ đọc khi LAW.md không nói rõ 1 pattern) — không còn tự nhận SSOT độc
+> lập. Xem thêm [`README.md`](./README.md) (component catalog) và
+> [`../../framework/quality/ui-research-standard.md`](../../framework/quality/ui-research-standard.md)
+> (UI research/zoning process — tài liệu này là *reference*, file kia là *process gate*).
 
 ---
 

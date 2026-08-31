@@ -62,7 +62,7 @@ SoT vẫn U0/U1 + `.mdc`; skills mỏng chềEđiều hướng.
 | `skills/fn-screen/**` | Archive SPA  ELane **E** only |
 | **`fn-sceen/SCREEN-ROLE-MAP.md`** | Surface role: `main` · `set-modal` · `tab-of` · `chrome`  Echống Main giả |
 | **UK fleet** | `_tools/UK-FLEET-INVENTORY.md` · `UK-FLEET-WAVE-PLAN.md` · `UK-FLEET-REFACTOR-LOG.md` |
-| **UI Governance SoT** | `docs/ui-governance/FINAL-UI-CONSTITUTION.md` v2 (Layers 1 E) + `CORE-RULES.md` |
+| **UI Governance (chỉ /fn-ui-governance + /fn-ui)** | `docs/ui-governance/FINAL-UI-CONSTITUTION.md` v2 + `CORE-RULES.md` — KHÔNG áp dụng routine Lane C, xem Round 4 |
 | **UK UI Grammar (`docs/ui-grammar`)** | Detail pack · Coverage 561 xhtml  Erequired before “analyzed UK E|
 | **Grammar Engine** | `skills/financial-ui-grammar-engine/`  Eprocedure (not competing SoT) |
 | **Financial UI principles** | `skills/financial-ui/`  ESIMP/REL/SPACE + annex; Design Grammar = DERIVED |
@@ -75,11 +75,11 @@ SoT vẫn U0/U1 + `.mdc`; skills mỏng chềEđiều hướng.
 | U | Path | Vai trò |
 |---|------|---------|
 | **U0** | `fn-sceen/vue-ui-components/CHECKLIST-vue-edit.md` | Checklist ngắn Lane C |
-| **U1** | `fn-sceen/vue-ui-components/09-uk-fn-vue-design-constitution.md` | Luật UI màn FN (Articles I–XII) |
+| **U1** | `fn-sceen/vue-ui-components/09-uk-fn-vue-design-constitution.md` | Chi tiết/rationale Articles I–XII — reference dưới LAW.md (không MUST độc lập, xem Round 4) |
 | **U1b** | `UniversalK-UI-Design-Constitution.md` | Evidence JSF  E**không** copy vào Vue |
 | **U2** | `00` · `00b` · `11` · `12` · `14` | On-demand khi U1 im |
 | **U3** | `01`–`08`, `10`, `13`, `15` + catalog README | Layout / component |
-| **U4** | `fn-router` · `fn-uk-constitution` · `fn-screen-shell` | Enforce `view/**` |
+| **U4** | `.claude/fn-router.md` (import qua CLAUDE.md) · `.claude/fn-uk-constitution.md` (reference, path-scoped, không auto-attach) · `fn-screen-shell` | Enforce `view/**` |
 
 **Đọc U0 + U1 Articles I–III** khi touch `uk.fn/**/view/**`.  
 **P0/P1** = ưu tiên Decision-Pack / product. **AP0** = audit shell blocker.
@@ -135,3 +135,4 @@ DATA →GOV →CFO →HOME (+ CF lock, APAR aging)
 | 12 | WACC SET → NPV CFO-03 | Next |
 | 13 | Dom + Infra DB | Backlog |
 | 14 | **Round 3** (2026-08-31): `.cursor/` → `.claude/` — Cursor không còn dùng, chuyển toàn bộ skills/framework/docs sang convention Claude Code native. `agents/framework` → `framework`, `agents/projects` → `projects` (tránh trùng tên `.claude/agents/` — thư mục Claude Code dành riêng cho subagent definitions). 5 rule `.mdc` (alwaysApply/glob) gấp vào `fn-router.md` (import `@.claude/fn-router.md` trong CLAUDE.md) + `fn-uk-constitution.md` + `fn-be-python-ddd.md` + ghi chú trong `skills/fn-screen/README.md`. `.mdc` gốc lưu tham chiếu tại `archive/cursor-rules-mdc-source/`. `skills/rules/**` (taxonomy Lane B/FIRDE, ~40 sub-skill lồng nhau) giữ nguyên cấu trúc dưới `.claude/skills/rules/` — không phải skill top-level thật (Claude Code chỉ tự nhận `skills/<tên>/SKILL.md` 1 cấp). Chưa dọn nội dung dư thừa (`legacy/`, `archive/`, `fn-screen` reviews/_tools) — đợt sau nếu cần. | Done |
+| 15 | **Round 4** (2026-08-31): Thống nhất 3 file tự nhận SoT/authority cùng lúc cho `uk.fn/**/view/**` (`LAW.md` claim precedence #2 nhưng đồng thời U1 §15 tự nhận "SSOT for uk.fn screen development", `FINAL-UI-CONSTITUTION.md` §3 tự nhận "SOLE AUTHORITY" — mâu thuẫn trực tiếp, không file nào resolve khi 2 bên khác nhau). Quyết định: **`LAW.md` là SSOT duy nhất cho routine screen edit (Lane C)**. U1 (`09-uk-fn-vue-design-constitution.md`) hạ xuống reference/rationale chi tiết, không MUST độc lập — sửa lại §mở đầu, bỏ dòng tự nhận SSOT. `FINAL-UI-CONSTITUTION.md` hạ phạm vi xuống chỉ còn authority cho pipeline `/fn-ui-governance`+`/fn-ui` (group reconstruct), không còn "sole authority" toàn `uk.fn` — sửa lại §mở đầu. `LAW.md` PRECEDENCE #4 sửa lại (không còn `.mdc` glob-hard — đã mất cơ chế đó từ Round 3, giờ là path-scoped reference doc thường, đọc theo path match qua CLAUDE.md, không auto-attach). Bảng "1b. UI Constitution" (U1, U4) sửa khớp thực tế. Áp dụng thử nghiệm: 3 màn pilot (`apar/001/a`, `data/004/a`, `gov/001/a`) redo theo đúng `LAW.md` + U1 Articles I–XII, verify sống trên browser + unit test, user đang review trước khi mở rộng 61 màn còn lại. | Done |

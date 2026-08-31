@@ -4,10 +4,15 @@
 
 ## PRECEDENCE
 1. User message phiên này
-2. File này (`LAW.md`)
+2. File này (`LAW.md`) — **SSOT duy nhất** cho routine screen edit (Lane C), toàn bộ `uk.fn/**/view/**`
 3. Skill đang invoke
-4. Glob hard `.mdc` (`fn-uk-constitution` · `fn-be-python-ddd` · `spa-de-quy`)
-5. Archive / U1 / governance docs = tra cứu, không MUST
+4. Path-scoped reference (đọc khi path khớp, không auto-attach — Claude Code không có glob hard
+   như Cursor `.mdc` cũ): [`fn-uk-constitution.md`](./fn-uk-constitution.md) (`uk.fn/**/view/**`) ·
+   [`fn-be-python-ddd.md`](./fn-be-python-ddd.md) (`uk.core/**`, `uk.fn/fn.ctx/**`)
+5. Archive / U1 (`09-uk-fn-vue-design-constitution.md`) / `FINAL-UI-CONSTITUTION.md` = tra cứu chi
+   tiết/rationale khi LAW.md không nói rõ 1 pattern cụ thể — **không MUST**, không được override
+   LAW.md khi 2 bên khác nhau. (Thống nhất 2026-08-31 — 3 file này trước đó tự nhận là SoT/authority
+   cùng lúc, xem `CONSOLIDATION.md` Round 4.)
 
 ## MUST
 - Desk: Criteria B1 → (nếu có) hàng card → content (KPI/B2, MD, table‖chart) → `#actions`.

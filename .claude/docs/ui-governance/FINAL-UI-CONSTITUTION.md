@@ -1,8 +1,14 @@
 # FINAL UI CONSTITUTION
 
-> **SOLE AUTHORITY** for Financial Vue layout / IA / spatial / grammar (`uk.fn/**/view/**`).  
+> **Authority for the `/fn-ui-governance` and `/fn-ui` (group reconstruct) workflows only** —
+> layout / IA / spatial / grammar abstraction pipeline (`uk.fn/**/view/**`).
 > Version: **2.0** · 2026-08-07 · Command: `/fn-ui-governance` maintains · `/fn-ui` consumes.  
 > Pipeline: **UK SOURCE → OBSERVE → ABSTRACT → FORMALIZE → AUDIT SPA → APPLY**.
+>
+> **Status (thống nhất 2026-08-31, xem `CONSOLIDATION.md` Round 4):** `.claude/LAW.md` là SSOT cho
+> routine screen edit (Lane C) — file này KHÔNG còn là "sole authority" cho toàn bộ `uk.fn`, chỉ là
+> authority trong phạm vi hẹp của chính pipeline `/fn-ui-governance`/`/fn-ui` (group-wide grammar
+> reconstruct). Sửa 1 màn đơn lẻ → đọc LAW.md, không phải file này.
 
 **Not this file:** Product Decision OS (`skills/rules/01-constitution/01_final`) · pixel-copy UK chrome · SPA Lane E as SoT.
 
