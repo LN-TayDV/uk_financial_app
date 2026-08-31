@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/** Pattern A +metric-strip · chart→Modal (L5) — không pair table‖chart */
+/** Pattern J (ANALYTICS PAIR) — table‖chart cùng viewport */
 import {computed, reactive, ref, watch} from 'vue';
 import {fmtMoney, fmtNum, vmModel} from '@common/screen';
 import {createTGridOptions} from 'nts.uk.vue.web';
@@ -7,7 +7,6 @@ import {createTGridOptions} from 'nts.uk.vue.web';
 const vm = getModel('APAR003_A');
 /** Boolean Ref proxy — v-model dialog (không bind Ref object truthy) */
 const explainOpen = vmModel(vm, 'explainOpen');
-const chartOpen = ref(false);
 
 /** Desk min 10 body rows (T1) — 30*n + 40 + 18 */
 const ROW_H = 30;
@@ -35,7 +34,7 @@ function formatDays(v: number | null): string {
 }
 
 const trendGrid = reactive(createTGridOptions({
-    primaryKey: 'period', gridId: 'apar003-trend', width: '100%',
+    primaryKey: 'period', gridId: 'apar003-trend', width: 788,
     height: deskH(DESK_MIN),
     stretch: 'content', fillParent: true,
     minRows: DESK_MIN, maxRows: 16,
@@ -97,14 +96,6 @@ watch(() => vm.trendRows, (rows) => {
             </template>
         </app-shell-dialog>
 
-        <table-chart-modal
-            v-model="chartOpen"
-            title="Xu hướng Tồn kho &amp; DIO — 8 quý"
-            :option="vm.trendChartOption"
-            :width="880"
-            chart-height="360px"
-        />
-
         <template v-if="vm.hasData">
             <div class="apar003-a-keyinfo" aria-label="Chỉ số quyết định">
                 <div class="uk-app-form-row">
@@ -139,8 +130,14 @@ watch(() => vm.trendRows, (rows) => {
 
             <section class="apar003-a-table-block" :style="trendDeskStyle" aria-label="Bảng xu hướng 8 quý">
                 <p class="apar003-a-table-block__label">Bảng xu hướng 8 quý — Tồn kho / GVHB / Vòng quay / DIO</p>
-                <div class="uk-app-grid-host apar003-a-grid-host">
-                    <nts-t-grid :options="trendGrid"/>
+                <div class="apar003-a-pair">
+                    <div class="apar003-a-pair__table uk-app-grid-host apar003-a-grid-host">
+                        <nts-t-grid :options="trendGrid"/>
+                    </div>
+                    <div class="apar003-a-chart-box">
+                        <p class="apar003-a-chart-caption">Xu hướng Tồn kho &amp; DIO — 8 quý</p>
+                        <nts-chart :option="vm.trendChartOption" height="360px" width="100%"/>
+                    </div>
                 </div>
             </section>
         </template>
@@ -153,7 +150,6 @@ watch(() => vm.trendRows, (rows) => {
             <div class="fn-actions fn-actions--halves">
                 <div class="fn-actions__main">
                     <nts-button text="Giải thích" @click="() => vm.toggleExplain()"/>
-                    <nts-button text="Biểu đồ" @click="() => (chartOpen = true)"/>
                     <nts-button text="Xuất Excel" @click="() => vm.exportExcel()"/>
                 </div>
                 <div class="fn-actions__support">
