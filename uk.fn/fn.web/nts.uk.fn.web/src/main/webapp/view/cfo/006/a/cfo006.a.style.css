@@ -3,7 +3,7 @@
     flex-direction: column;
     gap: var(--uk-app-gap-sm, 12px);
     width: 100%;
-    max-width: none;
+    max-width: 1400px;
     box-sizing: border-box;
 }
 
@@ -12,8 +12,11 @@
     flex-direction: row;
     flex-wrap: wrap;
     align-items: flex-end;
-    gap: 12px;
-    width: 100%;
+    gap: var(--uk-app-gap, 16px);
+    width: fit-content;
+    border: 1px solid var(--uk-app-border, #d1d5db);
+    border-radius: 8px;
+    padding: var(--uk-app-gap, 16px);
     margin-bottom: 10px;
 }
 
@@ -96,12 +99,6 @@
     gap: var(--uk-app-gap-sm, 12px);
     margin-bottom: 8px;
     flex-wrap: wrap;
-}
-
-.cfo006-a-hint {
-    font-size: 0.78rem;
-    color: var(--uk-app-text-muted, #6b7280);
-    margin: 8px 0 0;
 }
 
 .cfo006-a-empty {

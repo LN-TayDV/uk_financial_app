@@ -17,7 +17,7 @@ const dealsGrid = reactive(
     createTGridOptions({
         primaryKey: 'congTyMucTieu',
         gridId: 'cfo006-deals',
-        width: '100%',
+        width: 640,
         height: deskH(5),
         stretch: 'content',
         fillParent: false,
@@ -27,19 +27,19 @@ const dealsGrid = reactive(
             {key: 'congTyMucTieu', headerText: 'Công ty mục tiêu', width: 220},
             {
                 key: 'giaDeXuat',
-                headerText: 'Giá đề xuất',
+                headerText: 'Giá đề xuất (₫)',
                 width: 140,
                 formatter: (v) => fmtMoney(Math.round(Number(v))),
             },
             {
                 key: 'premium',
-                headerText: 'Premium',
+                headerText: 'Premium (₫)',
                 width: 140,
                 formatter: (v) => fmtMoney(Math.round(Number(v))),
             },
             {
                 key: 'npvThuongVu',
-                headerText: 'NPV thương vụ',
+                headerText: 'NPV thương vụ (₫)',
                 width: 140,
                 formatter: (v) => fmtMoney(Math.round(Number(v))),
             },
@@ -167,7 +167,7 @@ watch(
                         <tbody>
                             <tr>
                                 <td>Thị phần kết hợp</td>
-                                <td><nts-number-editor v-model="vm.thiPhanKetHop" :min="0" :max="100" :decimallength="1"/> %</td>
+                                <td><nts-number-editor v-model="vm.thiPhanKetHop" :min="0" :max="100" :decimallength="1" symbol-char="%"/></td>
                                 <td>{{ vm.nguongThiPhan }} %</td>
                                 <td>
                                     <span :class="vm.vuotThiPhan ? 'cfo006-a-warn-badge' : 'cfo006-a-ok-badge'">
@@ -177,7 +177,7 @@ watch(
                             </tr>
                             <tr>
                                 <td>Tổng tài sản kết hợp</td>
-                                <td><nts-number-editor v-model="vm.tongTaiSanKetHop" :min="0"/> ₫</td>
+                                <td><nts-number-editor v-model="vm.tongTaiSanKetHop" :min="0" symbol-char="₫"/></td>
                                 <td>{{ vm.nguongTongTaiSan.toLocaleString('vi-VN') }} ₫</td>
                                 <td>
                                     <span :class="vm.vuotTongTaiSan ? 'cfo006-a-warn-badge' : 'cfo006-a-ok-badge'">
@@ -187,7 +187,7 @@ watch(
                             </tr>
                             <tr>
                                 <td>Tổng doanh thu kết hợp</td>
-                                <td><nts-number-editor v-model="vm.tongDoanhThuKetHop" :min="0"/> ₫</td>
+                                <td><nts-number-editor v-model="vm.tongDoanhThuKetHop" :min="0" symbol-char="₫"/></td>
                                 <td>{{ vm.nguongTongDoanhThu.toLocaleString('vi-VN') }} ₫</td>
                                 <td>
                                     <span :class="vm.vuotTongDoanhThu ? 'cfo006-a-warn-badge' : 'cfo006-a-ok-badge'">
