@@ -4,14 +4,37 @@
  */
 const vm = getModel('DATA004_A');
 
-function formatMoney(v: number): string {
-    return v.toLocaleString('vi-VN') + ' ₫';
+function formatMoney(v: unknown): string {
+    const n = typeof v === 'number' ? v : Number(v);
+    return Number.isFinite(n) ? n.toLocaleString('vi-VN') : '—';
 }
 
-function formatVnDate(iso: string): string {
-    const [y, m, d] = iso.split('-');
+function formatVnDate(iso: unknown): string {
+    const [y, m, d] = String(iso ?? '').split('-');
+    if (!y || !m || !d) return String(iso ?? '') || '—';
     return `${d}/${m}/${y}`;
 }
+
+function formatBucket(v: unknown): string {
+    return vm.bucketLabel[v as keyof typeof vm.bucketLabel] ?? String(v ?? '');
+}
+
+function formatLoi(v: unknown): string {
+    const text = v ? String(v) : '—';
+    return v ? `<span class="data004-a-error-cell">${text}</span>` : text;
+}
+
+const rowColumns = [
+    {key: 'invoiceId', header: 'Mã HĐ'},
+    {key: 'doiTac', header: 'Đối tác'},
+    {key: 'ngayPhatHanh', header: 'Ngày PH', formatter: (v: unknown) => formatVnDate(v)},
+    {key: 'hanThanhToan', header: 'Hạn TT', formatter: (v: unknown) => formatVnDate(v)},
+    {key: 'soTienGoc', header: 'Gốc (₫)', columnCssClass: 'data004-a-col-num', formatter: (v: unknown) => formatMoney(v)},
+    {key: 'soTienConNo', header: 'Còn nợ (₫)', columnCssClass: 'data004-a-col-num', formatter: (v: unknown) => formatMoney(v)},
+    {key: 'quaHanNgay', header: 'Quá hạn (ngày)', columnCssClass: 'data004-a-col-num'},
+    {key: 'bucketId', header: 'Bucket', formatter: (v: unknown) => formatBucket(v)},
+    {key: 'loiValidate', header: 'Lỗi', formatter: formatLoi},
+];
 </script>
 
 <template>
@@ -46,9 +69,9 @@ function formatVnDate(iso: string): string {
             <p class="data004-a-criteria__meta">Trạng thái: {{ vm.certificationBadge }}</p>
         </section>
 
-        <nts-tab-panel v-model="vm.activeTab" :data-source="[...vm.tabs]" direction="horizontal">
+        <nts-tab-panel v-model="vm.activeTab" :data-source="[...vm.tabs]" direction="vertical">
             <div class="data004-a-summary">
-                <span class="data004-a-summary__item">Tổng mở: <strong>{{ formatMoney(vm.tongMo) }}</strong></span>
+                <span class="data004-a-summary__item">Tổng mở: <strong>{{ formatMoney(vm.tongMo) }} ₫</strong></span>
                 <span class="data004-a-summary__item">Số dòng: {{ vm.soDong }}</span>
                 <span class="data004-a-summary__item" :class="vm.soLoiValidate > 0 ? 'is-warn' : ''">
                     Lỗi validate: {{ vm.soLoiValidate }}
@@ -62,34 +85,12 @@ function formatVnDate(iso: string): string {
             />
 
             <section class="data004-a-section">
-                <table class="data004-a-table app-fin-table">
-                    <thead>
-                        <tr>
-                            <th>Mã HĐ</th>
-                            <th>Đối tác</th>
-                            <th>Ngày PH</th>
-                            <th>Hạn TT</th>
-                            <th class="data004-a-table__num">Gốc</th>
-                            <th class="data004-a-table__num">Còn nợ</th>
-                            <th class="data004-a-table__num">Quá hạn (ngày)</th>
-                            <th>Bucket</th>
-                            <th>Lỗi</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr v-for="row in vm.currentRows" :key="row.invoiceId" :class="{'data004-a-row--error': row.loiValidate}">
-                            <td>{{ row.invoiceId }}</td>
-                            <td>{{ row.doiTac }}</td>
-                            <td>{{ formatVnDate(row.ngayPhatHanh) }}</td>
-                            <td>{{ formatVnDate(row.hanThanhToan) }}</td>
-                            <td class="data004-a-table__num">{{ formatMoney(row.soTienGoc) }}</td>
-                            <td class="data004-a-table__num">{{ formatMoney(row.soTienConNo) }}</td>
-                            <td class="data004-a-table__num">{{ row.quaHanNgay }}</td>
-                            <td>{{ vm.bucketLabel[row.bucketId] }}</td>
-                            <td>{{ row.loiValidate || '—' }}</td>
-                        </tr>
-                    </tbody>
-                </table>
+                <nts-grid-list
+                    :columns="rowColumns"
+                    :data-source="vm.currentRows"
+                    :rows="10"
+                    primary-key="invoiceId"
+                />
             </section>
         </nts-tab-panel>
     </app-page-layout>

@@ -1,13 +1,11 @@
 <script setup lang="ts">
-/** Pattern A +metric-strip · SoT tabs Aging|DSO (M4) · bucket=filter aging · chart→Modal · explain→dialog */
+/** Pattern A +metric-strip · SoT tabs Aging|DSO (M4) · bucket=filter B1 · chart pair cùng viewport · explain→dialog */
 import {reactive, ref, watch} from 'vue';
 import {vmModel} from '@common/screen';
 import {createTGridOptions, formatMoneyCompact} from 'nts.uk.vue.web';
 
 const vm = getModel('APAR001_A');
 const explainOpen = vmModel(vm, 'explainOpen');
-const agingChartOpen = ref(false);
-const dsoChartOpen = ref(false);
 /** M4 — hai job SoT: tuổi nợ vs chuỗi DSO — không đổ chung một surface */
 const viewMode = ref<'aging' | 'dso'>('aging');
 const viewTabs = [
@@ -25,7 +23,7 @@ function deskH(n: number): number {
 function formatMoney(v: unknown): string {
     const n = typeof v === 'number' ? v : Number(v);
     if (!Number.isFinite(n)) return '—';
-    return n.toLocaleString('vi-VN') + ' ₫';
+    return n.toLocaleString('vi-VN');
 }
 
 function formatVnDate(iso: unknown): string {
@@ -44,7 +42,7 @@ const agingGrid = reactive(
     createTGridOptions({
         primaryKey: 'invoiceId',
         gridId: 'apar001-aging',
-        width: '100%',
+        width: 920,
         height: deskH(DESK_MIN),
         stretch: 'content',
         fillParent: true,
@@ -55,7 +53,7 @@ const agingGrid = reactive(
             {key: 'invoiceId', headerText: 'Mã HĐ', width: 120},
             {key: 'ngayPhatHanh', headerText: 'Ngày PH', width: 100, formatter: (v) => formatVnDate(v)},
             {key: 'hanThanhToan', headerText: 'Hạn TT', width: 100, formatter: (v) => formatVnDate(v)},
-            {key: 'soTienConNo', headerText: 'Còn nợ', width: 130, formatter: (v) => formatMoney(v)},
+            {key: 'soTienConNo', headerText: 'Còn nợ (₫)', width: 130, formatter: (v) => formatMoney(v)},
             {key: 'quaHanNgay', headerText: 'Quá hạn (ngày)', width: 110},
             {
                 key: 'bucketId',
@@ -67,7 +65,7 @@ const agingGrid = reactive(
                 key: 'phanTramHanMuc',
                 headerText: '% Hạn mức',
                 width: 100,
-                formatter: (v) => (typeof v === 'number' ? v.toFixed(1) + '%' : '—'),
+                formatter: (v) => (typeof v === 'number' ? v.toFixed(1) : '—'),
             },
         ],
         dataSource: [] as Record<string, unknown>[],
@@ -78,7 +76,7 @@ const dsoGrid = reactive(
     createTGridOptions({
         primaryKey: 'period',
         gridId: 'apar001-dso',
-        width: '100%',
+        width: 530,
         height: deskH(DESK_MIN),
         stretch: 'content',
         fillParent: true,
@@ -94,15 +92,15 @@ const dsoGrid = reactive(
             },
             {
                 key: 'deltaMoM',
-                headerText: 'Δ MoM',
-                width: 100,
-                formatter: (v) => formatDelta(v as number | null),
+                headerText: 'Δ MoM (ngày)',
+                width: 110,
+                formatter: (v) => formatDelta(v as number | null, ''),
             },
             {
                 key: 'deltaYoY',
-                headerText: 'Δ YoY',
-                width: 100,
-                formatter: (v) => formatDelta(v as number | null),
+                headerText: 'Δ YoY (ngày)',
+                width: 110,
+                formatter: (v) => formatDelta(v as number | null, ''),
             },
             {key: 'cert', headerText: 'Chứng nhận', width: 100},
         ],
@@ -148,16 +146,6 @@ watch(
                         text="Lọc quá hạn"
                         @click="() => vm.filterOverdue()"
                     />
-                    <nts-button
-                        v-if="viewMode === 'aging'"
-                        text="Biểu đồ tuổi nợ"
-                        @click="() => (agingChartOpen = true)"
-                    />
-                    <nts-button
-                        v-if="viewMode === 'dso'"
-                        text="Biểu đồ DSO"
-                        @click="() => (dsoChartOpen = true)"
-                    />
                 </div>
                 <div class="fn-actions__support">
                     <nts-link-button :action="() => vm.goToDataSource()">
@@ -180,22 +168,16 @@ watch(
             </template>
         </app-shell-dialog>
 
-        <table-chart-modal
-            v-model="agingChartOpen"
-            title="Cơ cấu tuổi nợ theo bucket"
-            :option="vm.agingChartOption"
-            :width="880"
-            chart-height="360px"
-        />
-        <table-chart-modal
-            v-model="dsoChartOpen"
-            title="Xu hướng DSO 24 tháng"
-            :option="vm.dsoChartOption"
-            :width="880"
-            chart-height="360px"
-        />
-
         <section class="apar001-a-criteria uk-app-criteria-strip" aria-label="Chế độ">
+            <div v-if="viewMode === 'aging'" class="apar001-a-criteria__field">
+                <nts-form-label text="Bucket"/>
+                <nts-combo-box
+                    v-model="vm.bucketFilter"
+                    :options="[...vm.bucketTabs]"
+                    options-text="title"
+                    options-value="id"
+                />
+            </div>
             <p class="apar001-a-criteria__meta" data-criteria-note>
                 Chế độ: 24 tháng · Ngày chốt {{ vm.asOf }}
             </p>
@@ -210,35 +192,46 @@ watch(
             </template>
         </app-metric-strip-layout>
 
-        <nts-tab-panel v-model="viewMode" :data-source="viewTabs" direction="horizontal"/>
+        <nts-tab-panel v-model="viewMode" :data-source="viewTabs" direction="vertical">
+            <template v-if="viewMode === 'aging'">
+                <section class="apar001-a-card" aria-label="Grid aging phải thu">
+                    <h3 class="apar001-a-card-title">Hóa đơn theo tuổi nợ</h3>
+                    <div class="apar001-a-pair">
+                        <div class="apar001-a-pair__table uk-app-grid-host">
+                            <nts-t-grid :options="agingGrid"/>
+                        </div>
+                        <div class="apar001-a-chart-box">
+                            <p class="apar001-a-chart-caption">Cơ cấu tuổi nợ theo bucket</p>
+                            <nts-chart :option="vm.agingChartOption" height="360px" width="100%"/>
+                        </div>
+                    </div>
+                </section>
+            </template>
 
-        <template v-if="viewMode === 'aging'">
-            <nts-tab-panel v-model="vm.bucketFilter" :data-source="[...vm.bucketTabs]" direction="horizontal"/>
-            <section class="apar001-a-card" aria-label="Grid aging phải thu">
-                <h3 class="apar001-a-card-title">Hóa đơn theo tuổi nợ</h3>
-                <div class="uk-app-grid-host">
-                    <nts-t-grid :options="agingGrid"/>
-                </div>
-            </section>
-        </template>
-
-        <template v-else>
-            <section class="apar001-a-card" aria-label="Bảng DSO 24 tháng">
-                <h3 class="apar001-a-card-title">Chuỗi DSO theo tháng</h3>
-                <div class="apar001-a-metric-row">
-                    <app-metric-card label="Δ MoM" :value="formatDelta(vm.dsoDeltaMoM)" :tone="vm.dsoDeltaMoM > 0 ? 'warn' : 'up'"/>
-                    <app-metric-card label="Δ YoY" :value="formatDelta(vm.dsoDeltaYoY)" :tone="vm.dsoDeltaYoY > 0 ? 'warn' : 'up'"/>
-                    <app-metric-card
-                        label="CAGR 24M"
-                        :value="vm.dsoCagr === null ? '—' : (vm.dsoCagr >= 0 ? '+' : '') + vm.dsoCagr.toFixed(1) + '%/năm'"
-                        :tone="vm.dsoCagr !== null && vm.dsoCagr > 0 ? 'warn' : 'up'"
-                    />
-                </div>
-                <div class="uk-app-grid-host">
-                    <nts-t-grid :options="dsoGrid"/>
-                </div>
-            </section>
-        </template>
+            <template v-else>
+                <section class="apar001-a-card" aria-label="Bảng DSO 24 tháng">
+                    <h3 class="apar001-a-card-title">Chuỗi DSO theo tháng</h3>
+                    <div class="apar001-a-metric-row">
+                        <app-metric-card label="Δ MoM" :value="formatDelta(vm.dsoDeltaMoM)" :tone="vm.dsoDeltaMoM > 0 ? 'warn' : 'up'"/>
+                        <app-metric-card label="Δ YoY" :value="formatDelta(vm.dsoDeltaYoY)" :tone="vm.dsoDeltaYoY > 0 ? 'warn' : 'up'"/>
+                        <app-metric-card
+                            label="CAGR 24M"
+                            :value="vm.dsoCagr === null ? '—' : (vm.dsoCagr >= 0 ? '+' : '') + vm.dsoCagr.toFixed(1) + '%/năm'"
+                            :tone="vm.dsoCagr !== null && vm.dsoCagr > 0 ? 'warn' : 'up'"
+                        />
+                    </div>
+                    <div class="apar001-a-pair">
+                        <div class="apar001-a-pair__table uk-app-grid-host">
+                            <nts-t-grid :options="dsoGrid"/>
+                        </div>
+                        <div class="apar001-a-chart-box">
+                            <p class="apar001-a-chart-caption">Xu hướng DSO 24 tháng</p>
+                            <nts-chart :option="vm.dsoChartOption" height="360px" width="100%"/>
+                        </div>
+                    </div>
+                </section>
+            </template>
+        </nts-tab-panel>
     </app-page-layout>
 </template>
 

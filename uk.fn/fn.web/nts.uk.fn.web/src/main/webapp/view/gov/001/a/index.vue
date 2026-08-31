@@ -3,7 +3,46 @@
  * GOV001_A — Pattern D+H (workbench chốt một kỳ + wizard tab)
  * Matrix readiness = Pattern K fragment only inside H wizard step 2 — not whole-screen K.
  */
+import {computed} from 'vue';
+
 const vm = getModel('GOV001_A');
+
+const matrixColumns = [
+    {key: 'periodId', header: 'Kỳ'},
+    {key: 'bctc', header: 'BCTC'},
+    {key: 'arAp', header: 'AR/AP'},
+    {key: 'nh', header: 'NH'},
+    {key: 'wacc', header: 'WACC'},
+    {
+        key: 'packStatus',
+        header: 'Pack',
+        formatter: (v: unknown) => {
+            const tone = v === 'Đủ' ? 'ok' : v === 'Warn' ? 'warn' : 'bad';
+            return `<span class="gov001-a-badge gov001-a-badge--${tone}">${String(v)}</span>`;
+        },
+    },
+    {
+        key: 'actionLabel',
+        header: 'Thao tác',
+        formatter: (v: unknown, row) =>
+            row.packStatus === 'Thiếu' ? `${String(v)} — xem Nguồn dữ liệu` : String(v),
+    },
+];
+
+/** Chỉ kỳ Thiếu là không thể chọn — khớp v-if="row.packStatus !== 'Thiếu'" cũ */
+const matrixDisabledIds = computed(() =>
+    vm.wizardMatrix.filter((r) => r.packStatus === 'Thiếu').map((r) => r.periodId),
+);
+const matrixIncludedIds = computed(() => vm.wizardMatrix.filter((r) => r.included).map((r) => r.periodId));
+
+/** Grid trả về mảng ID mới đã chọn — diff với included hiện tại, toggleSkipPeriod từng kỳ đổi trạng thái */
+function onMatrixSelectionChange(next: unknown): void {
+    const nextIds = new Set((Array.isArray(next) ? next : [next]).map(String));
+    const currentIds = new Set(matrixIncludedIds.value);
+    for (const id of new Set([...nextIds, ...currentIds])) {
+        if (nextIds.has(id) !== currentIds.has(id)) vm.toggleSkipPeriod(id);
+    }
+}
 </script>
 
 <template>
@@ -50,8 +89,23 @@ const vm = getModel('GOV001_A');
             </div>
         </template>
 
-        <nts-tab-panel v-model="vm.activeTab" :data-source="[...vm.tabs]" direction="horizontal">
+        <nts-tab-panel v-model="vm.activeTab" :data-source="[...vm.tabs]" direction="vertical">
             <template v-if="vm.activeTab === 'single'">
+                <section class="gov001-a-criteria uk-app-criteria-strip" aria-label="Kỳ chốt">
+                    <div class="gov001-a-criteria__field">
+                        <nts-form-label text="Kỳ chốt"/>
+                        <nts-combo-box
+                            v-model="vm.selectedPeriodId"
+                            :options="vm.periodOptions"
+                            options-text="text"
+                            options-value="value"
+                        />
+                    </div>
+                    <nts-help-button position="right center">
+                        Chọn kỳ để xem checklist, KPI đóng băng và nhật ký chốt. Criteria nằm trong nội dung — không trên thanh lệnh.
+                    </nts-help-button>
+                </section>
+
                 <app-approval-layout
                     :status-label="vm.selectedStatus"
                     :status-tone="vm.selectedStatusTone"
@@ -60,20 +114,6 @@ const vm = getModel('GOV001_A');
                 >
                     <template #meta>
                         <div class="app-fin-meta-row">
-                            <div class="app-fin-meta-item">
-                                <span class="app-fin-meta-item__label">
-                                    Kỳ chốt
-                                    <nts-help-button position="right center">
-                                        Chọn kỳ để xem checklist, KPI đóng băng và nhật ký chốt. Criteria nằm trong nội dung — không trên thanh lệnh.
-                                    </nts-help-button>
-                                </span>
-                                <nts-combo-box
-                                    v-model="vm.selectedPeriodId"
-                                    :options="vm.periodOptions"
-                                    options-text="text"
-                                    options-value="value"
-                                />
-                            </div>
                             <div class="app-fin-meta-item">
                                 <span class="app-fin-meta-item__label">Mã chứng nhận</span>
                                 <span class="app-fin-meta-item__value">{{ vm.selectedCert?.certId ?? '—' }}</span>
@@ -205,49 +245,21 @@ const vm = getModel('GOV001_A');
                                 storage-key="gov001-wizard-no-ready"
                             />
                             <!-- ADR Pattern K fragment — uk-design.md -->
-                            <table v-else class="app-fin-table gov001-a-matrix-table">
-                                <thead>
-                                <tr>
-                                    <th>Kỳ</th>
-                                    <th>BCTC</th>
-                                    <th>AR/AP</th>
-                                    <th>NH</th>
-                                    <th>WACC</th>
-                                    <th>Pack</th>
-                                    <th>Thao tác</th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                <tr v-for="row in vm.wizardMatrix" :key="row.periodId">
-                                    <td>{{ row.periodId }}</td>
-                                    <td>{{ row.bctc }}</td>
-                                    <td>{{ row.arAp }}</td>
-                                    <td>{{ row.nh }}</td>
-                                    <td>{{ row.wacc }}</td>
-                                    <td>
-                                        <span
-                                            :class="`gov001-a-badge gov001-a-badge--${row.packStatus === 'Đủ' ? 'ok' : row.packStatus === 'Warn' ? 'warn' : 'bad'}`"
-                                        >
-                                            {{ row.packStatus }}
-                                        </span>
-                                    </td>
-                                    <td>
-                                        <nts-checkbox
-                                            v-if="row.packStatus !== 'Thiếu'"
-                                            :model-value="row.included"
-                                            :text="row.actionLabel"
-                                            @update:model-value="() => vm.toggleSkipPeriod(row.periodId)"
-                                        />
-                                        <span v-else class="gov001-a-action-skip">
-                                            {{ row.actionLabel }}
-                                            <nts-link-button :action="() => vm.goToSource('DATA001_A')">
-                                                Xem nguồn
-                                            </nts-link-button>
-                                        </span>
-                                    </td>
-                                </tr>
-                                </tbody>
-                            </table>
+                            <nts-grid-list
+                                v-else
+                                multiple
+                                class="gov001-a-matrix-table"
+                                :columns="matrixColumns"
+                                :data-source="vm.wizardMatrix"
+                                :model-value="matrixIncludedIds"
+                                :rows="10"
+                                :selection-disables="matrixDisabledIds"
+                                primary-key="periodId"
+                                @update:model-value="onMatrixSelectionChange"
+                            />
+                            <p v-if="vm.hasEligibleWizardPeriod" class="gov001-a-matrix-hint">
+                                Bỏ chọn dòng để loại kỳ khỏi đợt chốt hàng loạt — kỳ "Thiếu" không thể chọn.
+                            </p>
                         </div>
 
                         <div
