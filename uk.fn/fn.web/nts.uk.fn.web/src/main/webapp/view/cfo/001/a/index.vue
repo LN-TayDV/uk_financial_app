@@ -112,20 +112,20 @@ function fmtPercentPoints(n: number, digits = 1): string {
 </script>
 
 <template>
-    <app-page-layout align="start" :max-width="1920" class="cfo001-a-page">
-        <app-shell-dialog v-model="explainOpen" title="Giải thích chỉ sốDupont" :width="560">
+    <app-page-layout align="start" class="cfo001-a-page">
+        <app-shell-dialog v-model="explainOpen" title="Giải thích chỉ số Dupont" :width="560">
             <div class="cfo001-a-explain">
                 <section class="cfo001-a-explain__block">
                     <h3 class="cfo001-a-explain__h">Đây là gì</h3>
                     <p>
-                        Dupont tách ROE thành vài nhân tốđể biết lợi nhuận ròng, vòng quay tài sản
+                        Dupont tách ROE thành vài nhân tố để biết lợi nhuận ròng, vòng quay tài sản
                         hay đòn bẩy đang kéo kết quả.
                     </p>
                 </section>
                 <section class="cfo001-a-explain__block">
                     <h3 class="cfo001-a-explain__h">Cách đọc bảng và biểu đồ</h3>
                     <ul class="cfo001-a-explain__list">
-                        <li>Bảng: từng nhân tốtheo quý; ô «—» = thiếu BCTC kỳ đó.</li>
+                        <li>Bảng: từng nhân tố theo quý; ô «—» = thiếu BCTC kỳ đó.</li>
                         <li>Biểu đồ đường ROE (hoặc ROIC/WACC/EVA ở tab ROIC) cùng dải 8 quý.</li>
                         <li>Bật «Mở rộng 5 nhân tố» để tách Biên LN ròng thành thuế · lãi vay · EBIT/DT.</li>
                     </ul>
@@ -140,7 +140,7 @@ function fmtPercentPoints(n: number, digits = 1): string {
                     <p>
                         <strong>ROIC / EVA:</strong> ROIC = NOPAT / Vốn đầu tư;
                         EVA = NOPAT − WACC × Vốn đầu tư.
-                        SGR = ROE × tỷ lệgiữ lại lợi nhuận.
+                        SGR = ROE × tỷ lệ giữ lại lợi nhuận.
                     </p>
                 </section>
                 <section class="cfo001-a-explain__block">
@@ -151,7 +151,7 @@ function fmtPercentPoints(n: number, digits = 1): string {
                              — đối chiếu số nguồn.
                         </li>
                         <li>
-                            <nts-link-button :action="() => vm.goToWaccSettings()">Tham sốWACC</nts-link-button>
+                            <nts-link-button :action="() => vm.goToWaccSettings()">Tham số WACC</nts-link-button>
                              — khi đọc Spread ROIC − WACC.
                         </li>
                         <li v-if="vm.sgrBreach">
