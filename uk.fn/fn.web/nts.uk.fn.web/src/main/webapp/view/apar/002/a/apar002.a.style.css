@@ -3,17 +3,31 @@
     flex-direction: column;
     gap: var(--uk-app-gap-sm, 12px);
     width: 100%;
-    max-width: none;
+    max-width: 1400px;
     box-sizing: border-box;
 }
 
 .apar002-a-criteria {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: var(--uk-app-gap, 16px);
     margin-bottom: 4px;
-    width: 100%;
+}
+
+.apar002-a-criteria__field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: fit-content;
+    border: 1px solid var(--uk-app-border, #d1d5db);
+    border-radius: 8px;
+    padding: var(--uk-app-gap, 16px);
 }
 
 .apar002-a-criteria__meta {
     margin: 0;
+    padding-top: 8px;
     font-size: 0.88rem;
     color: var(--uk-app-text-muted, #6b7280);
 }
@@ -41,76 +55,30 @@
     margin: 4px 0;
 }
 
-.apar002-a-chips {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-}
-
 .apar002-a-metric-row {
     display: flex;
-    gap: var(--uk-app-gap-sm, 12px);
-    flex-wrap: wrap;
+    gap: var(--uk-app-gap, 16px);
+    overflow-x: auto;
     margin-bottom: 10px;
 }
 
-.apar002-a-table-wrap {
+.apar002-a-metric-row > * {
+    flex: 0 0 calc((100% - 3 * var(--uk-app-gap, 16px)) / 4);
+}
+
+.apar002-a-pair {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: var(--uk-app-gap, 16px);
+    width: fit-content;
+    max-width: 100%;
+}
+
+.apar002-a-pair__table {
+    flex: 0 0 auto;
+    max-width: 100%;
     overflow-x: auto;
-}
-
-.apar002-a-table-wrap--tall {
-    max-height: 360px;
-    overflow-y: auto;
-}
-
-.apar002-a-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.85rem;
-}
-
-.apar002-a-table th,
-.apar002-a-table td {
-    padding: 6px 10px;
-    border-bottom: 1px solid var(--uk-app-border, #e5e7eb);
-    text-align: left;
-}
-
-.apar002-a-table th {
-    position: sticky;
-    top: 0;
-    background: var(--uk-app-surface, #fff);
-}
-
-.apar002-a-table__num {
-    text-align: right;
-    white-space: nowrap;
-}
-
-.apar002-a-bucket-badge {
-    display: inline-block;
-    padding: 1px 8px;
-    border-radius: 8px;
-    font-size: 0.75rem;
-    font-weight: 600;
-}
-
-.apar002-a-cert-badge {
-    display: inline-block;
-    padding: 1px 8px;
-    border-radius: 10px;
-    font-size: 0.75rem;
-    font-weight: 600;
-}
-
-.apar002-a-cert-badge--draft {
-    background: #fef3c7;
-    color: #92400e;
-}
-
-.apar002-a-cert-badge--ok {
-    background: #dcfce7;
-    color: #166534;
 }
 
 .apar002-a-chart-box {
