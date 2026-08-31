@@ -1,0 +1,44 @@
+{
+  "checks": {
+    "MAIN-CFO-05-order": {
+      "ok": true,
+      "fd-viz-pair": true,
+      "fd-viz-pair__table": true,
+      "fd-viz-pair__chart": true,
+      "ech-chart-cfo05-room": true
+    },
+    "MAIN-CFO-05-snap": {
+      "ok": true,
+      "fd-viz-pair": true,
+      "fd-viz-pair__table": true,
+      "fd-viz-pair__chart": true,
+      "ech-chart-cfo05-snap": true
+    },
+    "MAIN-CF-04": {
+      "ok": true,
+      "fd-viz-pair": true,
+      "fd-viz-pair__table": true,
+      "fd-viz-pair__chart": true,
+      "ech-chart-23": true
+    },
+    "MAIN-CFO-06": {
+      "ok": true,
+      "fd-viz-pair": true,
+      "fd-viz-pair__table": true,
+      "fd-viz-pair__chart": true
+    },
+    "MAIN-CFO-03": {
+      "ok": true,
+      "fd-viz-pair": true,
+      "fd-viz-pair__table": true,
+      "fd-viz-pair__chart": true
+    },
+    "fd_product_dialog": true,
+    "no_modalMask": true,
+    "fd_proof_cfo05": true,
+    "css_stack_639_for_viz": true,
+    "no_960_viz_pair_stack": true
+  },
+  "fail": [],
+  "pass": true
+}

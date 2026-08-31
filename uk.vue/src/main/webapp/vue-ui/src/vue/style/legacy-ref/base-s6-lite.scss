@@ -1,0 +1,89 @@
+/**
+ * S6 lite — template loại S6 READY partial khỏi base.scss
+ * mục đích: entry khi rebuild base.css trên UniversalK base.web
+ * uk.fn không compile (phụ thuộc compass-for-vs2013)
+ *
+ * quy trình: xem S6-REBUILD.md
+ * kiểm tra: tải base-lite.css với window.__UK_FN_S6_LITE_BASE__ = true
+ */
+@import "compass-for-vs2013-master/compass";
+@import "compass-for-vs2013-master/compass/_reset.scss";
+
+@import "base/base_color";
+@import "base/base_def";
+@import "base/clearfix";
+
+@import "base/menu";
+@import "components/color";
+@import "components/commons";
+@import "components/icons";
+@import "components/ignitecommons";
+/* S6 READY → bundle: accordion-shim + hr-tokens */
+// @import "components/accordion";
+@import "components/editor";
+@import "components/form-label";
+@import "components/block-ui";
+@import "components/button";
+@import "components/caret";
+@import "components/switchbutton";
+@import "components/checkbox";
+@import "components/panel";
+@import "components/radiobox";
+/* S6 READY → listbox-shim + hr-listbox-chrome */
+// @import "components/listbox";
+/* S6 READY → listbox-hiring-shim + hr-listbox-hiring-chrome */
+// @import "components/listbox-hiring";
+@import "components/gridlist";
+/* S6 READY → tabpanel-shim + hr-tab-panel-chrome */
+// @import "components/tabpanel";
+/* S6 READY → tree-shim + hr-tree-node-selection */
+// @import "components/treedrag";
+/* S6 READY → tree-shim + hr-tree-node-selection */
+// @import "components/treegridview";
+/* S6 READY → combobox-shim + combo L2/L3 */
+// @import "components/combobox";
+/* S6 READY → dialog-shim + hr-dialog-chrome */
+// @import "components/dialog";
+/* S6 READY → wizard-shim + hr-wizard-chrome */
+// @import "components/wizard";
+@import "components/widget";
+/* S6 READY → swaplist-shim + hr-swaplist-search-icon */
+// @import "components/swaplist";
+@import "components/updown";
+/* S6 READY → searchbox-shim */
+// @import "components/searchbox";
+@import "components/datepicker";
+@import "components/contextmenu";
+/* S6 READY → userguide-shim */
+// @import "components/userguide";
+/* S6 READY → helpbutton-shim */
+// @import "components/helpbutton";
+@import "components/images";
+/* S6 READY → misc-shim (functionpanel) */
+// @import "components/functionpanel";
+@import "components/ntsgrid";
+@import "components/extable";
+@import "components/limitedlabel";
+@import "components/legendbutton";
+@import "components/linkbutton";
+/* S6 READY → fixed-table-shim */
+// @import "components/fixedtable";
+@import "components/fileupload";
+@import "components/mgrid";
+@import "components/tgrid";
+@import "components/monthdays";
+/* S6 READY → ui-header + hr-header-menu-chrome */
+// @import "frame/header";
+/* S6 READY → frame-shim + shared/functions-area */
+// @import "frame/functions";
+/* S6 READY → frame-shim (_contents) */
+// @import "frame/contents";
+/* S6 READY → sidebar-layout + hr-sidebar-chrome */
+// @import "frame/sidebar";
+@import "frame/guide";
+@import "components/imagepreview";
+@import "components/buttontable";
+@import "components/datetime";
+@import "components/assy";
+
+/* html/body / scrollbar toàn cục → bundle: shell-shim + scrollbar-shim */

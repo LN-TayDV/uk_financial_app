@@ -1,0 +1,33 @@
+{
+  "$schema": "fd-api-fixture",
+  "endpoint": "GET /api/v1/data/bank/recon-queue",
+  "note": "UI fixture · contract ổn định cho BE — Ghostfolio/Firefly-style match queue",
+  "asOf": "2026-07-11",
+  "data": {
+    "availableCashBn": 154.23,
+    "glBankVariancePct": 2.4,
+    "materialityPct": 2.0,
+    "matchedTxn": 847,
+    "unmatchedTxn": 12,
+    "staleAccounts": [{ "bank": "BIDV", "asOf": "2026-07-09", "staleDays": 2 }],
+    "publishGate": "blocked",
+    "publishGateReasons": ["unmatched>0", "staleAccounts>0", "variance>materiality"],
+    "sourceClass": "B",
+    "source": "Core banking CSV/Feed · TT47 pattern",
+    "how": "Import CSV/JSON or Feed NH · asOf per account",
+    "schemaMap": [
+      { "column": "balance", "packField": "TIEN_NH", "required": true },
+      { "column": "txn_date", "packField": "GD_DATE", "required": true },
+      { "column": "amount", "packField": "GD_AMT", "required": true }
+    ],
+    "links": {
+      "feedsDecision": ["MAIN-CF-01"],
+      "fedBySetting": ["SET-DATA-03"],
+      "qualityThresholds": "SET-DATA-03 gl-bank-mat / stale days"
+    }
+  },
+  "errors": [
+    { "code": "ERR_SCHEMA_MISSING", "fields": ["txn_date"] },
+    { "code": "ERR_PUBLISH_BLOCKED", "fields": ["unmatchedTxn", "staleAccounts"] }
+  ]
+}

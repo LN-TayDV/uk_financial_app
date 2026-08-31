@@ -1,0 +1,317 @@
+<section class="screen-section dd-ar" data-dd-role="decision" data-fin="FIN006" id="MAIN-APAR-01">
+<header class="topbar">
+<div class="crumbs"><strong>Công ty TNHH Demo ABC</strong> · Công nợ → Công nợ khách · công nợ</div>
+<div class="right">
+<a class="badge badge-muted" href="#SET-SYS-05" title="Đổi kỳ phân tích — SET-SYS-05">2026-Q2 ✎</a>
+<span class="badge badge-cert">Minh họa</span>
+<span>CFO</span>
+</div>
+</header>
+<main class="content">
+<header class="dd-header">
+<p class="dd-header__kicker">Câu hỏi đang xem</p>
+<h1>Siết thu nhóm khách nào trước để nới vốn lưu động?</h1>
+</header>
+<div aria-label="Khối lấy số APAR — phân tích công nợ theo tuổi nợ / Số ngày thu tiền bình quân (DSO) tháng" class="period-bar fd-timebar" data-fd-controls="preset,ngay-tham-chieu,range" data-fd-default-grain="M" data-fd-default-mode="RANGE" data-fd-default-preset="24M" data-fd-fetch="1" data-fd-formula-refs="#17 Số ngày thu tiền bình quân (DSO) · #97 CCC" data-fd-grains="M" data-fd-l1="keep" data-fd-label-ngay-tham-chieu="Ngày tham chiếu" data-fd-label-preset="Kỳ xem nhanh" data-fd-label-range="Khoảng thời gian" data-fd-row="2" data-fd-timebar="">
+<div class="fd-timebar__fetch" data-fd-time-fetch="">
+<div class="fd-timebar__field" data-fd-ctrl="preset" data-fd-ctrl-kind="chip" data-fd-ctrl-name="Kỳ xem nhanh" data-fd-time-show="RANGE">
+<span class="fd-timebar__label">Kỳ xem nhanh</span>
+<div aria-label="Kỳ xem nhanh — đổi cửa sổ chuỗi và Vị thế số" class="fd-timebar__presets" role="group">
+<button class="btn" data-fd-time-preset="12M" type="button">12 tháng</button>
+<button class="btn btn-primary" data-fd-time-preset="24M" type="button">24 tháng</button>
+</div>
+</div>
+<label class="fd-timebar__field fd-timebar__grain" data-fd-ctrl="grain" data-fd-ctrl-kind="select" data-fd-ctrl-name="Đơn vị kỳ">
+<span class="fd-timebar__label">Đơn vị kỳ</span>
+<select aria-label="Đơn vị kỳ — grain cột chuỗi" data-fd-time="grain">
+<option selected="" value="M">Tháng</option>
+</select>
+</label>
+<label class="fd-timebar__field" data-fd-ctrl="mode" data-fd-ctrl-kind="select" data-fd-ctrl-name="Cách lấy số" hidden="">
+<span class="fd-timebar__label">Cách lấy số</span>
+<select aria-label="Cách lấy số" data-fd-time="mode">
+<option value="SINGLE">Một mốc</option>
+<option selected="" value="RANGE">Theo chuỗi</option>
+<option value="COMPARE">So sánh</option>
+</select>
+</label>
+<label class="fd-timebar__field" data-fd-ctrl="ngay-tham-chieu" data-fd-ctrl-kind="date" data-fd-ctrl-name="Ngày tham chiếu">
+<span class="fd-timebar__label">Ngày tham chiếu</span>
+<input aria-label="Ngày tham chiếu — số vị thế tại mốc" data-fd-time="ngay-tham-chieu" type="date" value="2026-06-30"/>
+</label>
+<div class="fd-timebar__field fd-daterange" data-fd-ctrl="range" data-fd-ctrl-kind="month-range" data-fd-ctrl-name="Khoảng thời gian" data-fd-time-show="RANGE">
+<span class="fd-timebar__label">Khoảng thời gian</span>
+<div class="fd-daterange__inputs">
+<label>
+<input aria-label="Đầu Khoảng thời gian" data-fd-time="from" type="month" value="2024-07"/>
+</label>
+<span aria-hidden="true" class="sep">→</span>
+<label>
+<input aria-label="Cuối Khoảng thời gian" data-fd-time="to" type="month" value="2026-06"/>
+</label>
+</div>
+</div>
+<button class="btn btn-primary fd-timebar__apply" data-fd-ctrl-kind="button" data-fd-ctrl-name="Áp dụng" data-fd-time-apply="" title="Commit timebar — làm mới toàn bộ số/chart trên màn" type="button">Áp dụng</button>
+</div>
+<p aria-live="polite" class="fd-timebar__status" data-fd-ctrl-kind="text" data-fd-time-status=""></p>
+</div>
+<section aria-label="Tình hình hiện tại" class="dd-section">
+<h2 class="dd-section__title">Bảng vị thế công nợ (số đo được)</h2>
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>Bảng dữ liệu</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap">
+<table class="dd-position dd-position--focus" data-fd-position="apar01-ar">
+<thead>
+<tr><th>Chỉ số</th><th>Giá trị</th><th>Ngưỡng</th><th>Khoảng lệch</th><th>Trạng thái</th><th></th></tr>
+</thead>
+<tbody id="apar01-position-body">
+<tr class="dd-row--focus" data-fd-ar-row="overdue">
+<td><span class="fd-focus-tag">Ưu tiên</span> Tỷ lệ quá hạn</td>
+<td class="num"><strong id="apar01-pos-overdue">45,0%</strong></td>
+<td class="num">≤ 30%</td>
+<td class="num neg" id="apar01-pos-overdue-gap">+15 đv</td>
+<td class="neg" id="apar01-pos-overdue-status">Cảnh báo</td>
+<td><button class="fd-focus-btn fd-focus-btn--primary" data-fd-ar-focus="paradox" type="button">Xem khách</button></td>
+</tr>
+<tr data-fd-ar-row="total">
+<td>Tổng phải thu</td>
+<td class="num"><strong id="apar01-pos-total">28,45 tỷ</strong></td>
+<td class="num">—</td>
+<td class="num">+2,7% MoM</td>
+<td class="pos">Ổn quy mô</td>
+<td></td>
+</tr>
+<tr data-fd-ar-row="thu-ngay">
+<td data-fd-ct="#17" title="#17 — Số ngày thu tiền bình quân (DSO)">Số ngày thu tiền bình quân (DSO) (ngày thu TB)</td>
+<td class="num"><strong id="apar01-pos-thu-ngay">37 ngày</strong></td>
+<td class="num">≤ 35 ngày</td>
+<td class="num neg" id="apar01-pos-thu-ngay-gap">+2 ngày</td>
+<td class="neg" id="apar01-pos-thu-ngay-status">Cần theo dõi</td>
+<td></td>
+</tr>
+<tr data-fd-aging="61plus" data-fd-ar-row="bucket-risk" title="phải thu khách hàng phân tích công nợ theo tuổi nợ: (61–90 + 90+) / tổng phải thu — desk collection priority">
+<td>Quá hạn &gt;60 ngày / tổng PT</td>
+<td class="num"><strong id="apar01-pos-bucket61">23%</strong></td>
+<td class="num">≤ 15%</td>
+<td class="num neg">+8 đv</td>
+<td class="neg">Cảnh báo bucket</td>
+<td><button class="fd-focus-btn fd-focus-btn--primary" data-fd-ar-focus="aging" type="button">Xem bucket</button></td>
+</tr>
+<tr data-fd-ar-row="ccc">
+<td data-fd-ct="#97" title="#97 — Chu kỳ chuyển đổi tiền mặt (CCC)">Chu kỳ chuyển đổi tiền mặt (CCC) (chu kỳ tiền)</td>
+<td class="num"><strong id="apar01-pos-ccc">68 ngày</strong></td>
+<td class="num">≤ 70 ngày</td>
+<td class="num pos">−2 ngày</td>
+<td class="pos">Ổn</td>
+<td></td>
+</tr>
+<tr data-fd-ar="concentration" data-fd-ar-row="top5" title="Collections desk: Top-N concentration vs policy (amount × names)">
+<td><span class="fd-focus-tag">Tập trung</span> Top 5 khách / tổng PT</td>
+<td class="num"><strong id="apar01-pos-top5">63%</strong></td>
+<td class="num">≤ 50%</td>
+<td class="num neg">+13 đv</td>
+<td class="neg">Cảnh báo tập trung</td>
+<td><button class="fd-focus-btn fd-focus-btn--primary" data-fd-ar-focus="top5" type="button">Xem tên</button></td>
+</tr>
+</tbody>
+</table>
+</div></div></div>
+<aside aria-label="Kết luận" class="fd-primary-focus">
+<p class="fd-primary-focus__belong">Việc cần làm</p>
+<h3 class="fd-primary-focus__title">Năm khách lớn chiếm khoảng 63% phải thu — vượt trần tập trung 50%; nhóm quá 60 ngày còn 23% — siết tên lớn theo số tiền × tuổi nợ trước.</h3>
+<div class="fd-primary-focus__body">
+<ol class="fd-focus-list">
+<li>Top 5 khách chiếm khoảng <strong>63%</strong> phải thu, cao hơn chính sách tập trung tối đa <strong>50%</strong>.</li>
+<li>Nhóm nợ quá <strong>60 ngày</strong> khoảng <strong>23%</strong>, vượt ngưỡng tối đa <strong>15%</strong> — ưu tiên hợp đồng lớn trong 61–90 và trên 90 ngày.</li>
+<li>Việc tiếp: thu theo «tiền × tuổi nợ», không đuổi «cũ nhất trước» toàn sổ; theo dõi tỷ lệ đang dùng hạn mức khách — cảnh báo từ mức 80%.</li>
+</ol>
+</div>
+<div class="fd-primary-focus__actions">
+<button class="btn btn-primary" data-fd-ar-focus="top5" type="button">Xem Top khách</button>
+<button class="btn" data-fd-ar-focus="aging" type="button">Xem bucket</button>
+<button class="btn" data-fd-open-sim="" type="button">Thử nếu thu chậm thêm</button>
+<button class="btn" data-fd-result="" type="button">Kết quả</button>
+<button class="btn" data-fd-guide="" type="button">Hướng dẫn</button>
+</div>
+</aside>
+</section>
+<section aria-label="Xu hướng" class="dd-section fd-l1-board" data-fd-surface="trend-overdue">
+<h2 class="dd-section__title">Tiền về chậm dần theo tháng như thế nào?</h2>
+<div class="split fd-viz-pair" data-fd-board="table-charts" data-fd-pair="table-chart">
+<div class="fd-viz-pair__table">
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>Bảng dữ liệu</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap">
+
+<table class="dd-position" id="apar01-series-table">
+<thead>
+<tr><th>Kỳ</th><th>Quá hạn %</th><th>Số ngày thu tiền bình quân (DSO)</th></tr>
+</thead>
+<tbody id="apar01-series-body">
+<tr data-period="2026-01"><td>T1 · 01/2026</td><td class="num">32,5%</td><td class="num">33 ngày</td></tr>
+<tr data-period="2026-02"><td>T2 · 02/2026</td><td class="num">35,0%</td><td class="num">34 ngày</td></tr>
+<tr data-period="2026-03"><td>T3 · 03/2026</td><td class="num">37,5%</td><td class="num">35 ngày</td></tr>
+<tr data-period="2026-04"><td>T4 · 04/2026</td><td class="num">40,0%</td><td class="num">36 ngày</td></tr>
+<tr data-period="2026-05"><td>T5 · 05/2026</td><td class="num">42,5%</td><td class="num">36 ngày</td></tr>
+<tr data-period="2026-06">
+<td><strong>Hiện tại (T6) · 06/2026</strong></td>
+<td class="num"><strong>45,0%</strong></td>
+<td class="num"><strong>37 ngày</strong></td>
+</tr>
+</tbody>
+</table>
+</div></div></div>
+<p class="fd-chart-caption">6 kỳ gần nhất — quá hạn % tăng từ 32,5 → 45 <span data-fd-range-label=""></span></p>
+</div>
+<div class="fd-viz-pair__chart">
+<div class="card" style="margin:0;border:0;box-shadow:none;background:transparent">
+<div class="card-b" style="padding:0">
+<p class="fd-chart-caption">Cơ cấu tuổi nợ theo tháng</p>
+<div class="chart-box" style="height:180px">
+<div aria-label="Cơ cấu tuổi nợ" class="chart-host md" id="ech-chart-24" role="img" style="height:180px"></div>
+</div>
+<div class="chart-legend">
+<span><span class="dot" style="background:var(--brand-2)"></span>Còn trong hạn</span>
+<span><span class="dot" style="background:var(--warn)"></span>Quá hạn 1–60 ngày</span>
+<span><span class="dot" style="background:var(--danger)"></span>Quá hạn &gt;60 ngày</span>
+</div>
+</div>
+<div class="card-b" style="padding:0.65rem 0 0;border-top:1px solid var(--line);margin-top:0.65rem">
+<p class="fd-chart-caption">Ngày thu trung bình (DSO)</p>
+<div class="chart-box" style="height:90px">
+<div aria-label="Số ngày thu tiền bình quân (DSO) theo tháng" class="chart-host sm" id="ech-chart-25" role="img" style="height:120px"></div>
+</div>
+<div class="chart-legend">
+<span><span class="dot" style="background:var(--law)"></span>Số ngày thu tiền bình quân (DSO) (ngày)</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section aria-label="Thử phương án" class="dd-sim" data-fd-sim-cta="Mở mô phỏng thu chậm" data-fd-sim-panel="" data-fd-sim-title="Thử mô phỏng: nếu khách thanh toán chậm thêm">
+<h3>Thử phương án: nếu khách thanh toán chậm thêm?</h3>
+<div class="slider-row">
+<label>Ngày chậm thêm</label>
+<input id="apar01-slider-delay" max="30" min="0" type="range" value="0"/>
+<span class="val" id="apar01-delay-val">0 ngày</span>
+</div>
+<div class="kpis" style="margin-top:0.55rem">
+<div class="kpi"><div class="lbl">Tỷ lệ quá hạn mô phỏng</div><div class="val" id="apar01-overdue-sim">45,0%</div></div>
+<div class="kpi"><div class="lbl">Số ngày thu tiền bình quân (DSO) mô phỏng</div><div class="val" id="apar01-thu-ngay-sim">37 ngày</div></div>
+</div>
+<div class="split fd-viz-pair" data-fd-board="table-charts" data-fd-pair="table-chart" style="margin-top:0.75rem">
+<div class="fd-viz-pair__table">
+<p class="dd-impact__title">Trước / sau giả định</p>
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>Bảng dữ liệu</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap">
+<table aria-label="Impact APAR-01" class="dd-impact">
+<thead>
+<tr><th>Chỉ số</th><th>Trước</th><th>Sau</th><th>Thay đổi</th></tr>
+</thead>
+<tbody id="apar01-impact-body">
+<tr><td>Tỷ lệ quá hạn</td><td class="num">45,0%</td><td class="num" id="apar01-imp-overdue-after">45,0%</td><td class="num" id="apar01-imp-overdue-delta">—</td></tr>
+<tr><td>Số ngày thu tiền bình quân (DSO)</td><td class="num">37 ngày</td><td class="num" id="apar01-imp-thu-ngay-after">37 ngày</td><td class="num" id="apar01-imp-thu-ngay-delta">—</td></tr>
+<tr><td>Tiền kẹt thêm (ước)</td><td class="num">—</td><td class="num" id="apar01-imp-cash-after">0 tỷ</td><td class="num" id="apar01-imp-cash-delta">—</td></tr>
+</tbody>
+</table>
+</div></div></div>
+</div>
+<div class="fd-viz-pair__chart">
+<p class="fd-chart-caption">Quá hạn % theo kỳ (6 kỳ) + sau giả định</p>
+<div class="chart-box" style="height:180px">
+<div aria-label="Quá hạn theo kỳ" class="chart-host md" id="ech-chart-apar01-sim" role="img" style="height:180px"></div>
+</div>
+</div>
+</div>
+<div aria-live="polite" class="px-impact" hidden="" id="apar01-impact-explain"></div>
+<div aria-live="polite" class="fd-evidence-host" id="apar01-evidence-strip"></div>
+</section>
+<div aria-hidden="true" class="page-title" hidden="">
+<div>
+<h1>Công nợ khách hàng</h1>
+<p>Siết thu khách nào trước để nới vốn lưu động?</p>
+</div>
+</div>
+<div aria-hidden="true" class="ix-panel" hidden=""></div>
+<div class="da-guides" data-da-static="apar01" hidden=""></div>
+<div class="biz-read biz-read--alert" hidden="" role="status"></div>
+<h2 class="dd-section__title">Chi tiết &amp; bằng chứng</h2>
+<div class="tabs" id="apar01-ev-tabs">
+<button class="tab active" data-tab="top5" type="button">Top khách</button>
+<button class="tab" data-tab="aging" type="button">Nhóm tuổi nợ</button>
+<button class="tab" data-tab="trend24" type="button">Chuỗi 24 tháng</button>
+</div>
+<div class="apar-evidence" id="apar01-evidence">
+<div class="panel show" id="panel-top5">
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>Bảng dữ liệu</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap">
+<table class="data">
+<thead>
+<tr><th>Khách hàng</th><th>Số HĐ</th><th>Hạn TT</th><th>Còn nợ</th><th>dpd</th><th>% hạn mức</th><th>Nhóm</th></tr>
+</thead>
+<tbody id="apar01-aging-rows">
+<tr data-bucket="Trong hạn"><td>Công ty XYZ Corp</td><td>HD-2026-0412</td><td>15/07/2026</td><td class="num">4,20 tỷ</td><td>—</td><td>42%</td><td><span class="badge badge-ok">Trong hạn</span></td></tr>
+<tr data-bucket="1–30"><td>Công ty Demo Thương mại D</td><td>HD-2026-0388</td><td>02/06/2026</td><td class="num">3,15 tỷ</td><td>28</td><td>63%</td><td><span class="badge badge-warn">1–30</span></td></tr>
+<tr class="is-current-row" data-bucket="61–90"><td>Công ty Demo Vận tải A</td><td>HD-2026-0210</td><td>10/04/2026</td><td class="num neg">2,18 tỷ</td><td>81</td><td class="neg">109%</td><td><span class="badge" style="background:var(--warn-soft);color:var(--warn)">61–90</span></td></tr>
+<tr data-bucket="Trong hạn"><td>Công ty Demo Sao Việt</td><td>HD-2026-0455</td><td>20/08/2026</td><td class="num">2,89 tỷ</td><td>—</td><td>29%</td><td><span class="badge badge-ok">Trong hạn</span></td></tr>
+<tr data-bucket="31–60"><td>Công ty Demo Minh Phát</td><td>HD-2026-0330</td><td>18/05/2026</td><td class="num">1,72 tỷ</td><td>43</td><td>57%</td><td><span class="badge badge-warn">31–60</span></td></tr>
+<tr class="is-alert-row" data-bucket="&gt;90"><td>Công ty Demo Công nợ B</td><td>HD-2025-0991</td><td>01/02/2026</td><td class="num neg">1,90 tỷ</td><td>149</td><td class="neg">95%</td><td><span class="badge" style="background:var(--danger-soft);color:var(--danger)">&gt;90</span></td></tr>
+<tr data-bucket="Trong hạn"><td>Công ty Demo Xây dựng C</td><td>HD-2026-0401</td><td>08/07/2026</td><td class="num">5,41 tỷ</td><td>—</td><td>54%</td><td><span class="badge badge-ok">Trong hạn</span></td></tr>
+</tbody>
+</table>
+</div></div></div>
+</div>
+<div class="panel" id="panel-apar01-aging">
+<p class="toolbar-note"><span class="badge badge-source">Sổ phụ</span> · ngày tham chiếu 2026-Q2 · Số ngày thu tiền bình quân (DSO) / nhóm tuổi nợ · cảnh báo dùng 80%</p>
+<div class="btn-row" id="apar01-aging-filter" style="margin-bottom:0.5rem;flex-wrap:wrap;gap:0.35rem">
+<button class="btn btn-primary" data-age="all" type="button">Tất cả</button>
+<button class="btn" data-age="0-30" type="button">0–30</button>
+<button class="btn" data-age="31-60" type="button">31–60</button>
+<button class="btn" data-age="61-90" type="button">61–90</button>
+<button class="btn" data-age="90plus" type="button">&gt;90</button>
+<span class="badge badge-muted" id="apar01-aging-status" style="display:none"></span>
+</div>
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>Bảng dữ liệu</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap">
+<table class="data" id="apar01-aging-grid">
+<thead><tr><th>Bucket</th><th>Số HĐ</th><th>Số tiền</th><th>% PT</th><th>vs kỳ trước</th><th>Ưu tiên</th></tr></thead>
+<tbody>
+<tr data-age="0-30"><td>Trong hạn + 1–30</td><td class="num">42</td><td class="num">15,65 tỷ</td><td class="num">55%</td><td class="num pos">−1 đv</td><td><span class="badge badge-ok">Theo dõi</span></td></tr>
+<tr data-age="31-60"><td>31–60 ngày</td><td class="num">11</td><td class="num">3,80 tỷ</td><td class="num">13%</td><td class="num neg">+2 đv</td><td><span class="badge badge-warn">Chase</span></td></tr>
+<tr data-age="61-90"><td>61–90 ngày</td><td class="num">8</td><td class="num">4,12 tỷ</td><td class="num">14%</td><td class="num neg">+3 đv</td><td><span class="badge badge-warn">Ưu tiên</span></td></tr>
+<tr data-age="90plus"><td>&gt;90 ngày</td><td class="num">6</td><td class="num">4,88 tỷ</td><td class="num neg">17%</td><td class="num neg">+4 đv</td><td><span class="badge" style="background:var(--danger-soft);color:var(--danger)">Escalation</span></td></tr>
+</tbody>
+</table>
+</div></div></div>
+<p class="toolbar-note" id="apar01-aging-feed"><strong>Main đọc:</strong> ưu tiên nhóm 61+ / &gt;90 ngày · tỷ lệ đang dùng so cảnh báo 80%.</p>
+</div>
+<div class="panel" id="panel-trend24">
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>Số ngày thu tiền bình quân (DSO) · quá hạn · Chu kỳ chuyển đổi tiền mặt (CCC) (24M)</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap"><table class="data" data-fd-apar-series="trend24">
+<thead>
+<tr><th>Tháng</th><th>Số ngày thu tiền bình quân (DSO)</th><th>Tổng phải thu</th><th>Quá hạn %</th><th>Chu kỳ chuyển đổi tiền mặt (CCC)</th></tr>
+</thead>
+<tbody>
+<tr data-period="2024-07"><td>2024-07</td><td>41</td><td class="num">24,1 tỷ</td><td>28%</td><td>72</td></tr>
+<tr data-period="2024-08"><td>2024-08</td><td>40</td><td class="num">24,3 tỷ</td><td>29%</td><td>71</td></tr>
+<tr data-period="2024-09"><td>2024-09</td><td>40</td><td class="num">24,6 tỷ</td><td>29%</td><td>71</td></tr>
+<tr data-period="2024-10"><td>2024-10</td><td>39</td><td class="num">24,9 tỷ</td><td>30%</td><td>70</td></tr>
+<tr data-period="2024-11"><td>2024-11</td><td>39</td><td class="num">25,2 tỷ</td><td>30%</td><td>70</td></tr>
+<tr data-period="2024-12"><td>2024-12</td><td>39</td><td class="num">25,5 tỷ</td><td>31%</td><td>70</td></tr>
+<tr data-period="2025-01"><td>2025-01</td><td>38</td><td class="num">25,7 tỷ</td><td>31%</td><td>69</td></tr>
+<tr data-period="2025-02"><td>2025-02</td><td>38</td><td class="num">25,9 tỷ</td><td>32%</td><td>69</td></tr>
+<tr data-period="2025-03"><td>2025-03</td><td>38</td><td class="num">26,1 tỷ</td><td>32%</td><td>69</td></tr>
+<tr data-period="2025-04"><td>2025-04</td><td>38</td><td class="num">26,3 tỷ</td><td>33%</td><td>69</td></tr>
+<tr data-period="2025-05"><td>2025-05</td><td>38</td><td class="num">26,5 tỷ</td><td>33%</td><td>69</td></tr>
+<tr data-period="2025-06"><td>2025-06</td><td>38</td><td class="num">26,6 tỷ</td><td>34%</td><td>69</td></tr>
+<tr data-period="2025-07"><td>2025-07</td><td>38</td><td class="num">26,7 tỷ</td><td>34%</td><td>69</td></tr>
+<tr data-period="2025-08"><td>2025-08</td><td>38</td><td class="num">26,8 tỷ</td><td>35%</td><td>69</td></tr>
+<tr data-period="2025-09"><td>2025-09</td><td>38</td><td class="num">26,9 tỷ</td><td>35%</td><td>69</td></tr>
+<tr data-period="2025-10"><td>2025-10</td><td>38</td><td class="num">27,0 tỷ</td><td>36%</td><td>69</td></tr>
+<tr data-period="2025-11"><td>2025-11</td><td>38</td><td class="num">27,0 tỷ</td><td>36%</td><td>69</td></tr>
+<tr data-period="2025-12"><td>2025-12</td><td>38</td><td class="num">27,0 tỷ</td><td>37%</td><td>69</td></tr>
+<tr data-period="2026-01"><td>2026-01</td><td>38</td><td class="num">27,0 tỷ</td><td>38%</td><td>69</td></tr>
+<tr data-period="2026-02"><td>2026-02</td><td>38</td><td class="num">27,0 tỷ</td><td>39%</td><td>69</td></tr>
+<tr data-period="2026-03"><td>2026-03</td><td>38</td><td class="num">27,0 tỷ</td><td>39%</td><td>69</td></tr>
+<tr data-period="2026-04"><td>2026-04</td><td>38</td><td class="num">27,1 tỷ</td><td>31%</td><td>69</td></tr>
+<tr class="is-current-row" data-period="2026-05"><td>2026-05</td><td>38</td><td class="num">27,7 tỷ</td><td class="neg">40%</td><td>69</td></tr>
+<tr class="is-alert-row" data-period="2026-06"><td><strong>2026-06</strong></td><td><strong>37</strong></td><td class="num"><strong>28,45 tỷ</strong></td><td class="neg"><strong>45%</strong></td><td><strong>68</strong></td></tr>
+</tbody>
+</table></div></div></div>
+</div>
+</div>
+</main>
+</section>

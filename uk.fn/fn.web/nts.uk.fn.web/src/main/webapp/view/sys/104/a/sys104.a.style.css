@@ -1,0 +1,59 @@
+.sys104-a-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-gap-sm, 12px);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.sys104-a-error {
+    color: #9b1c1c;
+    background: #fdecec;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+}
+
+.sys104-a-panel {
+    border: 1px solid var(--uk-app-border, #d1d5db);
+    border-radius: 4px;
+    overflow: hidden;
+    background: #fff;
+}
+
+.sys104-a-panel__head {
+    margin: 0;
+    padding: 8px 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #fff;
+    background: var(--uk-app-panel-head, #555);
+}
+
+.sys104-a-panel__body {
+    padding: 12px;
+}
+
+.sys104-a-table-wrap {
+    overflow-x: auto;
+}
+
+.sys104-a-table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.sys104-a-table th,
+.sys104-a-table td {
+    border: 1px solid var(--uk-app-border, #d1d5db);
+    padding: 8px 12px;
+    text-align: center;
+    min-width: 140px;
+}
+
+.sys104-a-table__module-col,
+.sys104-a-module-label {
+    text-align: left;
+    font-weight: 500;
+    min-width: 220px;
+}

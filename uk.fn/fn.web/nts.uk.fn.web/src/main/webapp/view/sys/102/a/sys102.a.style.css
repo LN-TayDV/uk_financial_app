@@ -1,0 +1,56 @@
+.sys102-a-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-gap-sm, 12px);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.sys102-a-section-title {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.sys102-a-table-wrap {
+    overflow-x: auto;
+    width: 100%;
+}
+
+.sys102-a-table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.sys102-a-table th,
+.sys102-a-table td {
+    border: 1px solid var(--uk-app-border, #d1d5db);
+    padding: 8px 12px;
+    text-align: center;
+    min-width: 120px;
+}
+
+.sys102-a-badge {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.72rem;
+    color: var(--uk-app-text-muted, #6b7280);
+}
+
+.sys102-a-readonly-cell {
+    color: var(--uk-app-text-muted, #6b7280);
+}
+
+.sys102-a-vat-form {
+    width: 100%;
+}
+
+.sys102-a-form-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.sys102-a-form-stack > .uk-app-form-row + .uk-app-form-row {
+    margin-top: 0;
+}

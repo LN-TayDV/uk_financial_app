@@ -1,0 +1,3 @@
+# C5 residual — HTML <table> row lists (convert to nts-t-grid; no Pattern K ADR)
+
+- apar/101/a/index.vue — Chuẩn phân tuổi nợ (bucket / nhãn VN / số ngày) = row list

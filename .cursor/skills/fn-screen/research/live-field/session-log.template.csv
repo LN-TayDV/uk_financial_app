@@ -1,0 +1,3 @@
+session_id,date,decision,role,participant_anon,drawdown_before,drawdown_after,time_to_patch_sec,trust_1to5,false_ease,vb11_correct,cic_reconcile_first,approve_full_30b,notes,facilitator
+D3-001,2026-07-25,D3,CFO,P01,,,,,,,N,,,,
+D4-001,2026-07-25,D4,CBTD,P02,,,,,,,Y,Y,N,,

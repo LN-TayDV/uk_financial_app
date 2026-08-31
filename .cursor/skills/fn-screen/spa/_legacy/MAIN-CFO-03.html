@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MAIN-CFO-03 — Thẩm định Dự án Đầu tư</title>
+  <link rel="stylesheet" href="../_shared/app-ui.css" />
+  <style>
+    .panel { display: none; }
+    .panel.show { display: block; }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="logo" href="../HOME-00/index.html">Decision Analytics<small>49 màn · UI mock</small></a>
+    <div class="nav-group">Hub</div>
+    <a class="nav-item" href="../HOME-00/index.html">HOME-00</a>
+    <div class="nav-group">Phân tích CFO</div>
+    <a class="nav-item" href="../MAIN-CFO-01/index.html">MAIN-CFO-01</a>
+    <a class="nav-item" href="../MAIN-CFO-02/index.html">MAIN-CFO-02</a>
+    <a class="nav-item active" href="../MAIN-CFO-03/index.html">MAIN-CFO-03</a>
+    <a class="nav-item" href="../MAIN-CFO-04/index.html">MAIN-CFO-04</a>
+    <a class="nav-item" href="../MAIN-CFO-05/index.html">MAIN-CFO-05</a>
+    <a class="nav-item" href="../MAIN-CFO-06/index.html">MAIN-CFO-06</a>
+    <a class="nav-item" href="../MAIN-CFO-07/index.html">MAIN-CFO-07</a>
+    <a class="nav-item" href="../MAIN-CFO-08/index.html">MAIN-CFO-08</a>
+    <a class="nav-item" href="../MAIN-CFO-09/index.html">MAIN-CFO-09</a>
+    <a class="nav-item" href="../SET-CFO-01/index.html">SET-CFO-01</a>
+    <a class="nav-item" href="../SET-CFO-02/index.html">SET-CFO-02</a>
+    <a class="nav-item" href="../SET-CFO-03/index.html">SET-CFO-03</a>
+    <a class="nav-item" href="../SET-CFO-04/index.html">SET-CFO-04</a>
+    <div class="nav-group">Dòng tiền (CF)</div>
+    <a class="nav-item" href="../MAIN-CF-01/index.html">MAIN-CF-01</a>
+    <a class="nav-item" href="../MAIN-CF-02/index.html">MAIN-CF-02</a>
+    <a class="nav-item" href="../MAIN-CF-03/index.html">MAIN-CF-03</a>
+    <a class="nav-item" href="../MAIN-CF-04/index.html">MAIN-CF-04</a>
+    <a class="nav-item" href="../SET-CF-01/index.html">SET-CF-01</a>
+    <a class="nav-item" href="../SET-CF-02/index.html">SET-CF-02</a>
+    <a class="nav-item" href="../SET-CF-03/index.html">SET-CF-03</a>
+    <div class="nav-group">Công nợ (APAR)</div>
+    <a class="nav-item" href="../MAIN-APAR-01/index.html">MAIN-APAR-01</a>
+    <a class="nav-item" href="../MAIN-APAR-02/index.html">MAIN-APAR-02</a>
+    <a class="nav-item" href="../SET-APAR-01/index.html">SET-APAR-01</a>
+    <div class="nav-group">Nguồn dữ liệu (DATA)</div>
+    <a class="nav-item" href="../MAIN-DATA-01/index.html">MAIN-DATA-01</a>
+    <a class="nav-item" href="../MAIN-DATA-02/index.html">MAIN-DATA-02</a>
+    <a class="nav-item" href="../MAIN-DATA-03/index.html">MAIN-DATA-03</a>
+    <a class="nav-item" href="../MAIN-DATA-04/index.html">MAIN-DATA-04</a>
+    <a class="nav-item" href="../MAIN-DATA-05/index.html">MAIN-DATA-05</a>
+    <a class="nav-item" href="../MAIN-DATA-06/index.html">MAIN-DATA-06</a>
+    <a class="nav-item" href="../SET-DATA-01/index.html">SET-DATA-01</a>
+    <a class="nav-item" href="../SET-DATA-02/index.html">SET-DATA-02</a>
+    <a class="nav-item" href="../SET-DATA-03/index.html">SET-DATA-03</a>
+    <div class="nav-group">Công thức (FORM)</div>
+    <a class="nav-item" href="../MAIN-FORM-01/index.html">MAIN-FORM-01</a>
+    <a class="nav-item" href="../MAIN-FORM-02/index.html">MAIN-FORM-02</a>
+    <a class="nav-item" href="../SET-FORM-01/index.html">SET-FORM-01</a>
+    <a class="nav-item" href="../SET-FORM-02/index.html">SET-FORM-02</a>
+    <div class="nav-group">Quản trị số (GOV)</div>
+    <a class="nav-item" href="../MAIN-GOV-01/index.html">MAIN-GOV-01</a>
+    <a class="nav-item" href="../UI-EXPLAIN/index.html">UI-EXPLAIN</a>
+    <div class="nav-group">Cài đặt hệ thống (SYS)</div>
+    <a class="nav-item" href="../SET-SYS-01/index.html">SET-SYS-01</a>
+    <a class="nav-item" href="../SET-SYS-02/index.html">SET-SYS-02</a>
+    <a class="nav-item" href="../SET-SYS-03/index.html">SET-SYS-03</a>
+    <a class="nav-item" href="../SET-SYS-04/index.html">SET-SYS-04</a>
+    <a class="nav-item" href="../SET-SYS-05/index.html">SET-SYS-05</a>
+    <a class="nav-item" href="../SET-SYS-07/index.html">SET-SYS-07</a>
+    <div class="nav-group">Catalog</div>
+    <a class="nav-item" href="../index.html">Mục lục mocks</a>
+  </aside>
+  <div class="app">
+    <header class="topbar">
+      <div class="crumbs"><strong>Công ty TNHH Demo ABC</strong> · Phân tích CFO → Thẩm định đầu tư</div>
+      <div class="right">
+        <a class="badge badge-muted" href="../SET-SYS-05/index.html" title="Đổi kỳ phân tích — SET-SYS-05">2026-Q2 ✎</a>
+        <span class="badge badge-cert">CERT-2026Q2-01</span>
+        <span>CFO</span>
+      </div>
+    </header>
+    <main class="content">
+      <div class="page-title">
+        <div>
+          <h1>MAIN-CFO-03 — Thẩm định Dự án Đầu tư</h1>
+          <p>NPV, IRR, thời gian hoàn vốn · Monte Carlo · Kịch bản &amp; Hòa vốn · Cây quyết định — 4 kỹ thuật thẩm định</p>
+        </div>
+      </div>
+
+      <div class="tabs" id="cfo03-tabs">
+        <button class="tab active" data-tab="npv">NPV / IRR</button>
+        <button class="tab" data-tab="montecarlo">Mô phỏng Monte Carlo</button>
+        <button class="tab" data-tab="scenario">Kịch bản &amp; Hòa vốn</button>
+        <button class="tab" data-tab="decisiontree">Cây quyết định / Quyền chọn thực</button>
+      </div>
+
+      <div id="panel-npv" class="panel show">
+      <div class="split">
+        <div>
+          <div class="card" style="margin-bottom:0.85rem">
+            <div class="card-h">Thông tin dự án</div>
+            <div class="card-b">
+              <div class="form-grid">
+                <div class="field">
+                  <label class="req">Tên dự án</label>
+                  <input type="text" value="Mở rộng nhà máy Bình Dương" />
+                </div>
+                <div class="field">
+                  <label class="req">Chi phí đầu tư ban đầu</label>
+                  <input type="text" class="num" value="15.000.000.000 ₫" />
+                </div>
+                <div class="field">
+                  <label class="req">Lãi suất chiết khấu</label>
+                  <select>
+                    <option selected>WACC 11,1% (SET-CFO-01)</option>
+                    <option>Tùy chỉnh…</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Mô tả</label>
+                  <textarea rows="2">Nâng công suất dây chép đóng gói 30%, vận hành từ 2027</textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-h">Dòng tiền dự kiến (theo năm)</div>
+            <div class="card-b table-wrap">
+              <table class="data">
+                <thead>
+                  <tr>
+                    <th>Năm</th>
+                    <th>Dòng tiền ròng (₫)</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Năm 0</td>
+                    <td class="num neg">−15.000.000.000</td>
+                    <td><span class="badge badge-muted">CapEx</span></td>
+                  </tr>
+                  <tr>
+                    <td>Năm 1</td>
+                    <td><input type="text" class="cell-input num" value="3.200.000.000" /></td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>Năm 2</td>
+                    <td><input type="text" class="cell-input num" value="4.800.000.000" /></td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>Năm 3</td>
+                    <td><input type="text" class="cell-input num" value="5.600.000.000" /></td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>Năm 4</td>
+                    <td><input type="text" class="cell-input num" value="4.200.000.000" /></td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>Năm 5</td>
+                    <td><input type="text" class="cell-input num" value="3.100.000.000" /></td>
+                    <td></td>
+                  </tr>
+                </tbody>
+              </table>
+              <button class="btn" style="margin-top:0.5rem">+ Thêm năm</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="side-panel">
+          <h3>Kết quả thẩm định</h3>
+          <div class="kpis" style="grid-template-columns:1fr;margin-bottom:0.75rem">
+            <div class="kpi">
+              <div class="lbl">NPV</div>
+              <div class="val pos">+441.000.000 ₫</div>
+              <div class="delta up"><span class="badge badge-ok">✓ Khả thi</span></div>
+            </div>
+            <div class="kpi">
+              <div class="lbl">IRR</div>
+              <div class="val pos">12,3%</div>
+              <div class="delta up">&gt; WACC 11,1%</div>
+            </div>
+            <div class="kpi">
+              <div class="lbl">MIRR</div>
+              <div class="val pos">11,7%</div>
+              <div class="delta">tái đầu tư ở WACC</div>
+            </div>
+            <div class="kpi">
+              <div class="lbl">Chỉ số sinh lời (PI)</div>
+              <div class="val pos">1,03</div>
+              <div class="delta">PV dòng vào / CapEx</div>
+            </div>
+            <div class="kpi">
+              <div class="lbl">Thời gian hoàn vốn</div>
+              <div class="val">4,8 năm</div>
+              <div class="delta">discounted payback</div>
+            </div>
+          </div>
+          <div style="background:#e8f8ef;border:1px solid #b7d9cb;border-radius:8px;padding:0.65rem 0.75rem;margin-bottom:0.75rem">
+            <strong style="color:var(--ok)">Khuyến nghị: Nên đầu tư — biên an toàn mỏng</strong>
+            <p style="margin:0.35rem 0 0;font-size:0.84rem;color:var(--muted)">NPV &gt; 0 và IRR (12,3%) chỉ nhỉnh hơn WACC (11,1%) — dự án tạo giá trị cho cổ đông nhưng nhạy với thay đổi giả định doanh thu/chi phí, xem thêm Kịch bản Worst.</p>
+          </div>
+          <div class="chart-box" style="height:140px">
+            <svg viewBox="0 0 400 140" preserveAspectRatio="none">
+              <polyline fill="rgba(10,92,69,0.15)" stroke="none" points="0,120 80,100 160,75 240,55 320,45 400,40 400,140 0,140"/>
+              <polyline fill="none" stroke="#0a5c45" stroke-width="2" points="0,120 80,100 160,75 240,55 320,45 400,40"/>
+            </svg>
+          </div>
+          <div class="chart-legend">
+            <span><span class="dot" style="background:#0a5c45"></span>Dòng tiền tích lũy chiết khấu</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-row" style="margin-top:0.85rem">
+        <button class="btn btn-primary">Tính toán</button>
+        <button class="btn">Lưu dự án</button>
+        <button class="btn" id="cfo03-btn-compare">So sánh dự án</button>
+        <a class="btn" href="../UI-EXPLAIN/index.html">? Explain WACC + NPV</a>
+        <a class="btn" href="../SET-CFO-01/index.html">→ Tham số WACC</a>
+      </div>
+
+      <div class="card" style="margin-top:0.85rem">
+        <div class="card-h">Danh sách dự án đã lưu</div>
+        <div class="card-b table-wrap">
+          <table class="data" id="cfo03-project-table">
+            <thead><tr><th><input type="checkbox" disabled /></th><th>Tên dự án</th><th>CapEx</th><th>NPV</th><th>IRR</th><th>Trạng thái</th></tr></thead>
+            <tbody>
+              <tr style="background:#f0faf5">
+                <td><input type="checkbox" class="cfo03-cmp-check" checked /></td>
+                <td data-cmp="name"><strong>Mở rộng nhà máy Bình Dương</strong> (đang xem)</td>
+                <td class="num" data-cmp="capex">15.000.000.000 ₫</td>
+                <td class="num pos" data-cmp="npv">+3.200.000.000 ₫</td>
+                <td data-cmp="irr">22,5%</td>
+                <td data-cmp="status"><span class="badge badge-ok">Nên đầu tư</span></td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" class="cfo03-cmp-check" /></td>
+                <td data-cmp="name">Nâng cấp dây chuyền đóng gói Long An</td>
+                <td class="num" data-cmp="capex">8.500.000.000 ₫</td>
+                <td class="num neg" data-cmp="npv">−650.000.000 ₫</td>
+                <td data-cmp="irr">10,8%</td>
+                <td data-cmp="status"><span class="badge badge-muted">Không khả thi — đã loại</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="toolbar-note" style="margin-top:0.5rem">Chọn 2 dòng để so sánh song song NPV/IRR/hoàn vốn — dùng chung pattern list+compare với MAIN-CFO-04/06.</p>
+          <div id="cfo03-compare-panel" class="table-wrap" style="display:none;margin-top:0.75rem">
+            <table class="data">
+              <thead><tr><th>Chỉ tiêu</th><th id="cfo03-cmp-h1">—</th><th id="cfo03-cmp-h2">—</th></tr></thead>
+              <tbody>
+                <tr><td>CapEx</td><td id="cfo03-cmp-capex1"></td><td id="cfo03-cmp-capex2"></td></tr>
+                <tr><td>NPV</td><td id="cfo03-cmp-npv1"></td><td id="cfo03-cmp-npv2"></td></tr>
+                <tr><td>IRR</td><td id="cfo03-cmp-irr1"></td><td id="cfo03-cmp-irr2"></td></tr>
+                <tr><td>Trạng thái</td><td id="cfo03-cmp-status1"></td><td id="cfo03-cmp-status2"></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      </div>
+
+      <div id="panel-montecarlo" class="panel">
+      <div class="card card-advanced">
+        <div class="card-h">Mô phỏng Monte Carlo</div>
+        <div class="card-b">
+          <div class="form-grid" style="margin-bottom:0.75rem">
+            <div class="field"><label class="req">Số vòng lặp</label><input type="text" class="num" value="10.000" /></div>
+            <div class="field"><label>Seed</label><input type="text" class="num" value="42" /></div>
+            <div class="field"><label class="req">Phân phối Doanh thu</label><select><option selected>Normal (μ=8,0 tỷ · σ=1,2 tỷ)</option><option>Triangular</option></select></div>
+            <div class="field"><label class="req">Phân phối Chi phí</label><select><option selected>Normal (μ=3,2 tỷ · σ=0,5 tỷ)</option><option>Triangular</option></select></div>
+          </div>
+          <div class="kpis" style="margin-bottom:0.75rem">
+            <div class="kpi"><div class="lbl">NPV kỳ vọng</div><div class="val pos">+0,5 tỷ ₫</div><div class="delta">Trung bình 10.000 vòng lặp</div></div>
+            <div class="kpi"><div class="lbl">VaR 95%</div><div class="val" style="color:var(--warn)">−3,8 tỷ ₫</div><div class="delta">Rủi ro lỗ tối đa 95% tin cậy</div></div>
+            <div class="kpi"><div class="lbl">CVaR 95%</div><div class="val neg">−5,0 tỷ ₫</div><div class="delta">Tổn thất kỳ vọng phần đuôi</div></div>
+            <div class="kpi"><div class="lbl">Xác suất NPV &lt; 0</div><div class="val" style="color:var(--warn)">35%</div><div class="delta">3.500/10.000 vòng lặp lỗ</div></div>
+          </div>
+          <div class="chart-box" style="height:160px">
+            <svg viewBox="0 0 400 140" preserveAspectRatio="none">
+              <rect x="20" y="90" width="16" height="50" fill="#f04438" opacity="0.6"/>
+              <rect x="50" y="70" width="16" height="70" fill="#f79009" opacity="0.6"/>
+              <rect x="80" y="40" width="16" height="100" fill="#0a5c45" opacity="0.6"/>
+              <rect x="110" y="20" width="16" height="120" fill="#0a5c45" opacity="0.8"/>
+              <rect x="140" y="15" width="16" height="125" fill="#0a5c45"/>
+              <rect x="170" y="25" width="16" height="115" fill="#0a5c45" opacity="0.8"/>
+              <rect x="200" y="45" width="16" height="95" fill="#0a5c45" opacity="0.6"/>
+              <rect x="230" y="75" width="16" height="65" fill="#f79009" opacity="0.6"/>
+              <rect x="260" y="100" width="16" height="40" fill="#f04438" opacity="0.5"/>
+              <rect x="290" y="115" width="16" height="25" fill="#f04438" opacity="0.4"/>
+              <line x1="95" y1="10" x2="95" y2="140" stroke="#344054" stroke-dasharray="3,2" stroke-width="1"/>
+            </svg>
+          </div>
+          <div class="chart-legend">
+            <span><span class="dot" style="background:#f04438"></span>NPV &lt; 0</span>
+            <span><span class="dot" style="background:#0a5c45"></span>NPV &gt; 0</span>
+            <span>Vạch đứt: ngưỡng hòa vốn NPV=0</span>
+          </div>
+          <div class="law-note"><span><strong>NĐ132/VB-06:</strong> nếu dự án có giao dịch liên kết, trần khấu trừ lãi vay 30% EBITDA tính lại riêng mỗi vòng lặp — không dùng 1 trần cố định cho cả 10.000 vòng (xem SPEC §5/§8).</span></div>
+          <p class="toolbar-note" style="margin-top:0.5rem">Đóng gap Phase 2 (`formulas-map.md` §11) — Monte Carlo trước đây chỉ có ở legacy fst002/c, chưa có tab nào trong 47 màn Decision Analytics.</p>
+        </div>
+      </div>
+      </div>
+
+      <div id="panel-scenario" class="panel">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-h">Kịch bản Best / Base / Worst</div>
+            <div class="card-b table-wrap">
+              <table class="data">
+                <thead><tr><th>Kịch bản</th><th>Giả định</th><th>NPV</th><th>IRR</th><th>Kết luận</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td>Worst (xấu)</td>
+                    <td>DT −15%, CP +10%</td>
+                    <td class="num neg">−800.000.000 ₫</td>
+                    <td>8,5%</td>
+                    <td><span class="badge badge-warn">Không khả thi</span></td>
+                  </tr>
+                  <tr style="background:#f0faf5">
+                    <td><strong>Base (cơ sở)</strong></td>
+                    <td>Giả định hiện tại (Tab1)</td>
+                    <td class="num pos"><strong>+441.000.000 ₫</strong></td>
+                    <td>12,3%</td>
+                    <td><span class="badge badge-ok">Nên đầu tư — biên mỏng</span></td>
+                  </tr>
+                  <tr>
+                    <td>Best (tốt)</td>
+                    <td>DT +15%, CP −5%</td>
+                    <td class="num pos">+7.500.000.000 ₫</td>
+                    <td>34,0%</td>
+                    <td><span class="badge badge-ok">Rất khả thi</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-h">Phân tích hòa vốn</div>
+            <div class="card-b table-wrap">
+              <table class="data">
+                <thead><tr><th>Loại hòa vốn</th><th>Sản lượng/năm</th><th>Diễn giải</th></tr></thead>
+                <tbody>
+                  <tr><td>Hòa vốn kế toán</td><td class="num">4.200 đơn vị</td><td>EBIT = 0</td></tr>
+                  <tr><td>Hòa vốn tiền mặt</td><td class="num">3.100 đơn vị</td><td>Không tính khấu hao — sàn thanh khoản</td></tr>
+                  <tr><td>Hòa vốn tài chính</td><td class="num">4.900 đơn vị</td><td>NPV = 0 (IRR = WACC)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card-b" style="padding-top:0">
+              <p class="toolbar-note">Sản lượng kế hoạch 6.500 đơn vị/năm — biên an toàn so hòa vốn tài chính ≈ 33%. Dòng tiền dự án <strong>không trừ lãi vay</strong> (đã nằm trong WACC chiết khấu, tránh tính trùng — VB-05).</p>
+            </div>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:0.85rem">
+          <button class="btn">Xuất Excel</button>
+        </div>
+      </div>
+
+      <div id="panel-decisiontree" class="panel">
+        <div class="card">
+          <div class="card-h">Cây quyết định — Đầu tư theo giai đoạn</div>
+          <div class="card-b">
+            <div class="tree">
+              <div class="node main"><div class="n">Giai đoạn 1 — Thí điểm</div><div class="v">−3,0 tỷ ₫</div></div>
+              <div class="node"><div class="n">Thành công (60%)</div><div class="v">→ Mở rộng +12,0 tỷ</div></div>
+              <div class="node"><div class="n">Thất bại (40%)</div><div class="v">→ Dừng lại</div></div>
+              <div class="node"><div class="n">NPV nếu mở rộng</div><div class="v">+9,0 tỷ ₫</div></div>
+              <div class="node"><div class="n">NPV nếu dừng</div><div class="v">0 ₫</div></div>
+            </div>
+            <div class="toolbar-note">Backward induction: giá trị kỳ vọng quyền chọn mở rộng = 60%×9,0 tỷ + 40%×0 = 5,4 tỷ ₫ → chiết khấu 1 năm ở WACC 11,1% = 5,4 / 1,111 ≈ 4,86 tỷ ₫.</div>
+          </div>
+        </div>
+        <div class="kpis" style="margin-top:0.85rem">
+          <div class="kpi">
+            <div class="lbl">NPV có quyền chọn (giai đoạn hóa)</div>
+            <div class="val num">+1.861.000.000 ₫</div>
+            <div class="delta">Giai đoạn 1 (−3,0 tỷ) + PV giá trị kỳ vọng mở rộng (4,86 tỷ)</div>
+          </div>
+          <div class="kpi">
+            <div class="lbl">NPV cam kết ngay (Tab1, không giai đoạn hóa)</div>
+            <div class="val num">+441.000.000 ₫</div>
+          </div>
+          <div class="kpi kpi-ok">
+            <div class="lbl">Giá trị quyền chọn thực (Real Option Value)</div>
+            <div class="val num">+1.420.000.000 ₫</div>
+            <div class="delta up">Giá trị của việc trì hoãn cam kết toàn bộ vốn</div>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:0.85rem">
+          <button class="btn">Xuất Excel</button>
+          <a class="btn" href="../UI-EXPLAIN/index.html">? Explain quyền chọn thực</a>
+        </div>
+      </div>
+    </main>
+  </div>
+  <a class="doc-link" href="./SPEC.md">SPEC.md</a>
+  <script>
+    (function () {
+      var root = document.getElementById('cfo03-tabs');
+      var tabs = root.querySelectorAll('.tab');
+      var panels = {
+        npv: document.getElementById('panel-npv'),
+        montecarlo: document.getElementById('panel-montecarlo'),
+        scenario: document.getElementById('panel-scenario'),
+        decisiontree: document.getElementById('panel-decisiontree')
+      };
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () {
+          tabs.forEach(function (x) { x.classList.remove('active'); });
+          t.classList.add('active');
+          var mode = t.getAttribute('data-tab');
+          Object.keys(panels).forEach(function (k) {
+            panels[k].classList.toggle('show', k === mode);
+          });
+        });
+      });
+
+      var cmpBtn = document.getElementById('cfo03-btn-compare');
+      var cmpPanel = document.getElementById('cfo03-compare-panel');
+      if (cmpBtn && cmpPanel) {
+        cmpBtn.addEventListener('click', function () {
+          var checked = Array.prototype.slice.call(document.querySelectorAll('.cfo03-cmp-check:checked'));
+          if (checked.length !== 2) {
+            window.alert('Chọn đúng 2 dự án trong bảng bên dưới để so sánh song song.');
+            return;
+          }
+          checked.forEach(function (chk, i) {
+            var row = chk.closest('tr');
+            var n = i + 1;
+            document.getElementById('cfo03-cmp-h' + n).textContent = row.querySelector('[data-cmp="name"]').textContent.trim();
+            document.getElementById('cfo03-cmp-capex' + n).innerHTML = row.querySelector('[data-cmp="capex"]').innerHTML;
+            document.getElementById('cfo03-cmp-npv' + n).innerHTML = row.querySelector('[data-cmp="npv"]').innerHTML;
+            document.getElementById('cfo03-cmp-irr' + n).innerHTML = row.querySelector('[data-cmp="irr"]').innerHTML;
+            document.getElementById('cfo03-cmp-status' + n).innerHTML = row.querySelector('[data-cmp="status"]').innerHTML;
+          });
+          cmpPanel.style.display = 'block';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

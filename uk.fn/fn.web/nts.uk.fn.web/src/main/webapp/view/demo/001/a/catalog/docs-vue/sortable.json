@@ -1,0 +1,47 @@
+{
+  "pageId": "sortable",
+  "tag": "nts-sortable",
+  "steps": [
+    {
+      "title": "Gắn dữ liệu",
+      "desc": ":Danh sách tùy chọn data / isCho phép tương tác"
+    },
+    {
+      "title": "Slot mặc định",
+      "desc": "Render từng dòng qua default slot"
+    }
+  ],
+  "script": "import { ref } from 'vue';\n\nconst items = ref(['FieldA', 'FieldB']);\nconst enabled = ref(true);",
+  "template": "<nts-sortable :options=\"{ data: items, isEnabled: enabled }\">\n  <template #default=\"{ item }\">\n    <div class=\"sort-item\">{{ item }}</div>\n  </template>\n</nts-sortable>",
+  "props": [
+    {
+      "name": ":options.data",
+      "type": "array",
+      "desc": "Đối tượng sắp xếp"
+    },
+    {
+      "name": ":options.isEnabled",
+      "type": "boolean",
+      "default": "true",
+      "desc": "Bật sắp xếp"
+    },
+    {
+      "name": ":options.allowDrop",
+      "type": "boolean",
+      "default": "true",
+      "desc": "Cho phép thả"
+    },
+    {
+      "name": ":options.connectClass",
+      "type": "string",
+      "desc": "Class vùng thả"
+    },
+    {
+      "name": ":options.beforeMove",
+      "type": "function",
+      "desc": "Callback trước khi di chuyển"
+    }
+  ],
+  "events": [],
+  "expose": []
+}

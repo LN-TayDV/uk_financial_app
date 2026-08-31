@@ -1,0 +1,20 @@
+{
+  "extends": "./ts-config.base.json",
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM"],
+    "module": "ESNext",
+    "types": ["node"],
+    "typeRoots": ["../../node_modules/@types"],
+    "resolveJsonModule": true,
+    "baseUrl": "../.."
+  },
+  "include": [
+    "../vite-config/**/*.ts",
+    "../paths/**/*.ts",
+    "../screen-discovery/**/*.ts",
+    "./vite-scss-augment.d.ts",
+    "./node-env.d.ts"
+  ],
+  "exclude": ["../cli/**", "../../node_modules/**"]
+}

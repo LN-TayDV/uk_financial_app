@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://risk-intelligence.vn/schemas/kte-matrix.schema.json",
+  "title": "KtePortfolio",
+  "type": "object",
+  "required": ["id", "enterpriseId", "asOf", "entities"],
+  "properties": {
+    "id": { "type": "string" },
+    "enterpriseId": { "type": "string" },
+    "asOf": { "type": "string", "format": "date" },
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "name",
+          "marginBand",
+          "riskBand",
+          "cashSharePct",
+          "action",
+          "because",
+          "confidence"
+        ],
+        "properties": {
+          "id": { "type": "string" },
+          "kind": { "type": "string", "enum": ["customer", "project"] },
+          "name": { "type": "string" },
+          "marginBand": { "type": "string", "enum": ["low", "mid", "high"] },
+          "riskBand": { "type": "string", "enum": ["low", "mid", "high"] },
+          "cashSharePct": { "type": "number", "minimum": 0, "maximum": 100 },
+          "arDays": { "type": ["number", "null"] },
+          "policyStance": {
+            "type": "string",
+            "enum": ["none", "priority_support", "risk_control", "fx_review", "facility_blocked"]
+          },
+          "action": {
+            "type": "string",
+            "enum": ["Keep", "Trim", "Exit", "Defer"]
+          },
+          "because": { "type": "string" },
+          "confidence": { "type": "string", "enum": ["low", "mid", "high"] },
+          "nextActions": { "type": "array", "items": { "type": "string" } },
+          "evidenceIds": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

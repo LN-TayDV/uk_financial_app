@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MAIN-CF-02 — Dự báo Dòng tiền</title>
+  <link rel="stylesheet" href="../_shared/app-ui.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="logo" href="../HOME-00/index.html">Decision Analytics<small>UI mock</small></a>
+    <div class="nav-group">Hub · Quản trị</div>
+    <a class="nav-item" href="../HOME-00/index.html">HOME-00</a>
+    <a class="nav-item" href="../MAIN-GOV-01/index.html">MAIN-GOV-01</a>
+    <a class="nav-item" href="../UI-EXPLAIN/index.html">UI-EXPLAIN</a>
+    <div class="nav-group">Nguồn dữ liệu</div>
+    <a class="nav-item" href="../MAIN-DATA-01/index.html">MAIN-DATA-01</a>
+    <a class="nav-item" href="../MAIN-DATA-02/index.html">MAIN-DATA-02</a>
+    <a class="nav-item" href="../MAIN-DATA-03/index.html">MAIN-DATA-03</a>
+    <a class="nav-item" href="../MAIN-DATA-04/index.html">MAIN-DATA-04</a>
+    <a class="nav-item" href="../MAIN-DATA-05/index.html">MAIN-DATA-05</a>
+    <a class="nav-item" href="../MAIN-DATA-06/index.html">MAIN-DATA-06</a>
+    <a class="nav-item" href="../SET-DATA-01/index.html">SET-DATA-01</a>
+    <a class="nav-item" href="../SET-DATA-02/index.html">SET-DATA-02</a>
+    <a class="nav-item" href="../SET-DATA-03/index.html">SET-DATA-03</a>
+    <div class="nav-group">Phân tích CFO</div>
+    <a class="nav-item" href="../MAIN-CFO-01/index.html">MAIN-CFO-01</a>
+    <a class="nav-item" href="../MAIN-CFO-02/index.html">MAIN-CFO-02</a>
+    <a class="nav-item" href="../MAIN-CFO-03/index.html">MAIN-CFO-03</a>
+    <a class="nav-item" href="../MAIN-CFO-04/index.html">MAIN-CFO-04</a>
+    <a class="nav-item" href="../SET-CFO-01/index.html">SET-CFO-01</a>
+    <a class="nav-item" href="../SET-CFO-02/index.html">SET-CFO-02</a>
+    <div class="nav-group">Phân tích đa kỳ</div>
+    <a class="nav-item" href="../MAIN-TS-01/index.html">MAIN-TS-01</a>
+    <a class="nav-item" href="../MAIN-TS-02/index.html">MAIN-TS-02</a>
+    <a class="nav-item" href="../MAIN-TS-03/index.html">MAIN-TS-03</a>
+    <a class="nav-item" href="../SET-TS-01/index.html">SET-TS-01</a>
+    <a class="nav-item" href="../SET-TS-02/index.html">SET-TS-02</a>
+    <div class="nav-group">Dòng tiền</div>
+    <a class="nav-item" href="../MAIN-CF-01/index.html">MAIN-CF-01</a>
+    <a class="nav-item active" href="../MAIN-CF-02/index.html">MAIN-CF-02</a>
+    <a class="nav-item" href="../MAIN-CF-03/index.html">MAIN-CF-03</a>
+    <a class="nav-item" href="../SET-CF-01/index.html">SET-CF-01</a>
+    <a class="nav-item" href="../SET-CF-02/index.html">SET-CF-02</a>
+    <div class="nav-group">Công nợ</div>
+    <a class="nav-item" href="../MAIN-APAR-01/index.html">MAIN-APAR-01</a>
+    <a class="nav-item" href="../MAIN-APAR-02/index.html">MAIN-APAR-02</a>
+    <a class="nav-item" href="../SET-APAR-01/index.html">SET-APAR-01</a>
+    <div class="nav-group">Công thức</div>
+    <a class="nav-item" href="../MAIN-FORM-01/index.html">MAIN-FORM-01</a>
+    <a class="nav-item" href="../MAIN-FORM-02/index.html">MAIN-FORM-02</a>
+    <a class="nav-item" href="../SET-FORM-01/index.html">SET-FORM-01</a>
+    <a class="nav-item" href="../SET-FORM-02/index.html">SET-FORM-02</a>
+    <div class="nav-group">Cài đặt hệ thống</div>
+    <a class="nav-item" href="../SET-SYS-01/index.html">SET-SYS-01</a>
+    <a class="nav-item" href="../SET-SYS-02/index.html">SET-SYS-02</a>
+    <a class="nav-item" href="../SET-SYS-03/index.html">SET-SYS-03</a>
+    <a class="nav-item" href="../SET-SYS-04/index.html">SET-SYS-04</a>
+    <a class="nav-item" href="../SET-SYS-05/index.html">SET-SYS-05</a>
+    <a class="nav-item" href="../SET-SYS-07/index.html">SET-SYS-07</a>
+    <div class="nav-group">Catalog</div>
+    <a class="nav-item" href="../index.html">Mục lục mocks</a>
+  </aside>
+  <div class="app">
+    <header class="topbar">
+      <div class="crumbs"><strong>Công ty TNHH Demo ABC</strong> · MAIN-CF-02</div>
+      <div class="right">
+        <span class="badge badge-muted">2026-Q2</span>
+        <span class="badge badge-cert">CERT-2026Q2-01</span>
+        <span>CFO</span>
+      </div>
+    </header>
+    <main class="content">
+      <div class="page-title">
+        <div>
+          <h1>MAIN-CF-02 — Dự báo Dòng tiền</h1>
+          <p>Dự phóng tiền vào/ra 13 tuần + Actual 12 tháng — cảnh báo thiếu hụt</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <label>Kỳ dự báo <select><option>30 ngày</option><option selected>90 ngày</option><option>180 ngày</option></select></label>
+        <button class="btn btn-primary">Chạy dự báo</button>
+        <button class="btn">Lưu phiên bản</button>
+        <button class="btn btn-primary">Khóa → đẩy HOME</button>
+        <button class="btn">Xuất báo cáo</button>
+        <a class="btn" href="../SET-CF-02/index.html">Cài đặt kịch bản</a>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active">Kịch bản Cơ sở</button>
+        <button class="tab">Thận trọng</button>
+        <button class="tab">Lạc quan</button>
+        <button class="tab">Stress AP</button>
+      </div>
+
+      <div class="banner-warn">
+        ⚠ <strong>Cảnh báo:</strong> Dự kiến chạm ngưỡng an toàn ngày <strong>25/08/2026</strong> — thiếu <strong>2.300.000.000 ₫</strong>.
+        Ngưỡng an toàn: 50.000.000.000 ₫.
+        <span class="badge badge-muted" style="margin-left:0.35rem">Feed APAR</span>
+      </div>
+
+      <div class="card" style="margin-bottom:0.85rem;border-color:#0a5c45">
+        <div class="card-h">E2 · HOME alert
+          <span class="badge badge-cert">Đang phát trên HOME</span>
+        </div>
+        <div class="card-b" style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center">
+          <span style="font-size:0.9rem">
+            Phiên bản <strong>Cơ sở v3</strong> · <span class="badge badge-cert">Đã khóa</span> —
+            payload <code>/cf/forecast/home-alert</code> → CTA HOME = thiếu hụt tiền.
+          </span>
+          <a class="btn btn-primary" href="../HOME-00/index.html">Xem trên HOME →</a>
+          <button class="btn" type="button">Mở khóa (cắt alert)</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:0.85rem">
+        <div class="card-h">Biểu đồ số dư dự kiến theo ngày <span class="badge badge-warn">vùng đỏ = dưới ngưỡng</span></div>
+        <div class="card-b">
+          <div class="chart-box" style="height:200px">
+            <svg viewBox="0 0 400 180" preserveAspectRatio="none">
+              <rect x="0" y="120" width="400" height="60" fill="rgba(180,35,24,0.12)"/>
+              <line x1="0" y1="120" x2="400" y2="120" stroke="#b42318" stroke-dasharray="4 3" stroke-width="1"/>
+              <polygon fill="rgba(10,92,69,0.25)" points="0,80 50,75 100,70 150,65 200,72 250,85 300,95 350,105 400,110 400,180 0,180"/>
+              <polyline fill="none" stroke="#0a5c45" stroke-width="2.5" points="0,80 50,75 100,70 150,65 200,72 250,85 300,95 350,105 400,110"/>
+              <circle cx="280" cy="98" r="5" fill="#b42318"/>
+            </svg>
+          </div>
+          <div class="chart-legend">
+            <span><span class="dot" style="background:#0a5c45"></span>Số dư dự kiến</span>
+            <span><span class="dot" style="background:#b42318"></span>Ngưỡng an toàn</span>
+            <span>Phiên bản v3 · <span class="badge badge-cert">Đã khóa</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="split">
+        <div class="card">
+          <div class="card-h">Bảng chi tiết 13 tuần</div>
+          <div class="card-b table-wrap">
+            <table class="data">
+              <thead>
+                <tr><th>Tuần</th><th>Thu DK</th><th>Chi DK</th><th>Số dư cuối</th><th>Δ tuần</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>W28 (07–13/07)</td><td class="num pos">8.200.000.000</td><td class="num neg">5.400.000.000</td><td class="num">157.030.000.000</td><td class="pos">+2,8 tỷ</td></tr>
+                <tr><td>W29</td><td class="num pos">6.800.000.000</td><td class="num neg">7.100.000.000</td><td class="num">156.730.000.000</td><td class="neg">−0,3 tỷ</td></tr>
+                <tr><td>W30</td><td class="num pos">9.500.000.000</td><td class="num neg">4.200.000.000</td><td class="num">162.030.000.000</td><td class="pos">+5,3 tỷ</td></tr>
+                <tr><td>W31</td><td class="num pos">5.200.000.000</td><td class="num neg">9.800.000.000</td><td class="num">157.430.000.000</td><td class="neg">−4,6 tỷ</td></tr>
+                <tr><td>W32</td><td class="num pos">7.400.000.000</td><td class="num neg">6.500.000.000</td><td class="num">158.330.000.000</td><td class="pos">+0,9 tỷ</td></tr>
+                <tr><td>W33</td><td class="num pos">4.100.000.000</td><td class="num neg">8.900.000.000</td><td class="num">153.530.000.000</td><td class="neg">−4,8 tỷ</td></tr>
+                <tr><td>W34 ⚠</td><td class="num pos">3.800.000.000</td><td class="num neg">12.400.000.000</td><td class="num neg">44.930.000.000</td><td class="neg">−8,6 tỷ</td></tr>
+                <tr><td>W35</td><td class="num pos">11.200.000.000</td><td class="num neg">5.600.000.000</td><td class="num">50.530.000.000</td><td class="pos">+5,6 tỷ</td></tr>
+                <tr><td>W36</td><td class="num pos">6.500.000.000</td><td class="num neg">4.800.000.000</td><td class="num">52.230.000.000</td><td class="pos">+1,7 tỷ</td></tr>
+                <tr><td>W37</td><td class="num pos">8.900.000.000</td><td class="num neg">6.200.000.000</td><td class="num">54.930.000.000</td><td class="pos">+2,7 tỷ</td></tr>
+                <tr><td>W38</td><td class="num pos">5.600.000.000</td><td class="num neg">7.300.000.000</td><td class="num">53.230.000.000</td><td class="neg">−1,7 tỷ</td></tr>
+                <tr><td>W39</td><td class="num pos">9.100.000.000</td><td class="num neg">5.100.000.000</td><td class="num">57.230.000.000</td><td class="pos">+4,0 tỷ</td></tr>
+                <tr><td>W40</td><td class="num pos">7.800.000.000</td><td class="num neg">6.400.000.000</td><td class="num">58.630.000.000</td><td class="pos">+1,4 tỷ</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="side-panel">
+          <h3>Tóm tắt kịch bản</h3>
+          <div class="x-card" style="margin-bottom:0.5rem"><div class="lbl">Số dư đầu kỳ</div><div class="val num">154.230.000.000 ₫</div></div>
+          <div class="x-card" style="margin-bottom:0.5rem"><div class="lbl">Tổng thu DK (13W)</div><div class="val num pos">88.600.000.000 ₫</div></div>
+          <div class="x-card" style="margin-bottom:0.5rem"><div class="lbl">Tổng chi DK (13W)</div><div class="val num neg">89.700.000.000 ₫</div></div>
+          <div class="x-card" style="margin-bottom:0.5rem"><div class="lbl">Số dư cuối DK</div><div class="val num">58.630.000.000 ₫</div></div>
+          <div class="x-card" style="margin-bottom:0.5rem"><div class="lbl">Thiếu hụt lớn nhất</div><div class="val num neg">2.300.000.000 ₫</div></div>
+          <div class="x-card"><div class="lbl">Ngày chạm ngưỡng</div><div class="val">25/08/2026</div></div>
+          <hr style="border:0;border-top:1px solid var(--line);margin:0.75rem 0"/>
+          <h3>Actual 12 tháng</h3>
+          <div class="table-wrap">
+            <table class="data" style="font-size:0.78rem">
+              <thead><tr><th>Tháng</th><th>Số dư TB</th></tr></thead>
+              <tbody>
+                <tr><td>2025-07</td><td class="num">112 tỷ</td></tr>
+                <tr><td>2025-08</td><td class="num">118 tỷ</td></tr>
+                <tr><td>2025-09</td><td class="num">121 tỷ</td></tr>
+                <tr><td>…</td><td>…</td></tr>
+                <tr><td>2026-06</td><td class="num">154 tỷ</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size:0.72rem;color:var(--muted);margin:0.5rem 0 0">Actual 12M không trộn vào scenario Fwd.</p>
+        </div>
+      </div>
+
+      <div class="btn-row" style="margin-top:0.85rem">
+        <button class="btn">So sánh 2 phiên bản</button>
+        <a class="btn" href="../UI-EXPLAIN/index.html">? Explain closing</a>
+        <a class="btn" href="../MAIN-APAR-02/index.html">Feed AP</a>
+      </div>
+    </main>
+  </div>
+  <a class="doc-link" href="./SPEC.md">SPEC.md</a>
+</body>
+</html>

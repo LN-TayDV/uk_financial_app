@@ -1,0 +1,199 @@
+/**
+ * nts-swap-list — 検索行とグリッド列を table で同一幅に揃える（swaplist-shim 専用）
+ */
+@use '../../static-path.scss' as static;
+@use '../theme/hr-tokens' as hr;
+@use '../theme/hr-mixins' as hr-mixins;
+@use '../shared/embedded-icons' as emb;
+@use '../shared/grid-tree-table-base' as gtt;
+@use '../shared/grid-rowselector-column' as grid-rs;
+
+$swap-grid-host: '.ntsSwapList .ntsSwapGridArea > .ui-iggrid.nts-gridlist';
+
+nts-swap-list {
+    @include gtt.gtt-shell-host(nts-swap-list);
+}
+
+@include gtt.gtt-iggrid-component-base($swap-grid-host);
+@include grid-rs.grid-rowselector-column($swap-grid-host, true);
+
+.ntsSwapList .ntsSwapList-container {
+    display: inline-block;
+}
+
+/* 検索行・グリッド行 — 同一 3 列 table */
+.ntsSwapList .ntsSwapArea {
+    display: table;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.ntsSwapList .ntsSwapArea > .ntsSwapGridArea,
+.ntsSwapList .ntsSwapArea > .ntsMoveDataArea,
+.ntsSwapList .ntsSwapArea > .ntsSwapSearchCell {
+    display: table-cell;
+    vertical-align: top;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.ntsSwapList .ntsSearchArea {
+    margin-bottom: 0;
+}
+
+.ntsSwapList .ntsSearchArea > .ntsMoveDataArea {
+    vertical-align: middle;
+    padding: 0;
+    border: none;
+    background: transparent;
+}
+
+.ntsSwapList .ntsSearchArea > .ntsMoveDataArea .move-button {
+    display: none;
+}
+
+/* 検索コントロール — 1 行 flex（table-cell 内） */
+.ntsSwapList .ntsSwapSearchRow {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 5px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* legacy .ntsSearchArea div { inline-block } を無効化 */
+.ntsSwapList .ntsSearchArea .ntsSwapSearchRow > div {
+    display: block;
+    vertical-align: middle;
+}
+
+.ntsSwapList .ntsSwapArea > .ntsMoveDataArea {
+    vertical-align: middle;
+    box-sizing: border-box;
+    width: 110px;
+    min-width: 110px;
+    max-width: 110px;
+    height: 100%;
+    padding: 0 17.5px;
+    text-align: center;
+}
+
+.ntsSwapList .ntsSearchTextContainer {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.ntsSwapList .ntsSearchTextContainer .nts-editor-wrapped {
+    display: block;
+    width: 100%;
+}
+
+.ntsSwapList .ntsSearchTextContainer .ntsSearchInput {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.ntsSwapList .ntsSearchButtonContainer,
+.ntsSwapList .ntsClearButtonContainer {
+    flex: 0 0 auto;
+}
+
+.ntsSwapList .ntsSearchArea .ntsSearchButton {
+    margin-left: 0;
+}
+
+.ntsSwapList .ntsSearchArea button.search-btn {
+    min-width: 72px;
+    padding: 3px;
+    white-space: nowrap;
+}
+
+/* クリア（X）— searchbox-shim と同等。proceed の緑背景を上書き */
+.ntsSwapList .ntsSearchArea button.clear-icon {
+    background-image: emb.$icon-clear;
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+    background-color: transparent !important;
+    border: none;
+    border-style: none;
+    cursor: pointer;
+    width: 31px;
+    height: 31px;
+    min-width: 31px;
+    padding: 0;
+    flex: 0 0 31px;
+    margin-left: 0;
+
+    &:hover,
+    &:active {
+        background-color: transparent !important;
+        opacity: 0.85;
+    }
+}
+
+.ntsSwapList .ntsMoveDataArea .move-button {
+    width: 75px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 4px 8px;
+    box-sizing: border-box;
+    @include hr-mixins.hr-button-proceed;
+
+    .img-icon {
+        flex-shrink: 0;
+    }
+}
+
+.ntsSwapList .move-forward {
+    margin-bottom: 5px;
+}
+
+/* SwapList 内グリッド — 枠・ヘッダー・スクロール（gridlist-shim とは別スコープ） */
+.ntsSwapList .ntsSwapGridArea > .ui-iggrid.nts-gridlist {
+    width: 100% !important;
+    max-width: 100%;
+    border: 1px solid hr.$hr-border-pale;
+    border-radius: var(--uk-app-radius-lg, hr.$hr-radius-lg);
+    box-sizing: border-box;
+    overflow: hidden;
+
+    > .ui-iggrid-headertable {
+        flex-shrink: 0;
+        width: calc(100% - var(--iggrid-header-scroll-gutter, 0px));
+        max-width: calc(100% - var(--iggrid-header-scroll-gutter, 0px));
+        table-layout: fixed;
+        border-collapse: collapse;
+        border-spacing: 0;
+        box-sizing: border-box;
+    }
+
+    > .ui-iggrid-scrolldiv {
+        flex: 1 1 auto;
+        min-height: 0;
+        background-color: hr.$hr-bg-surface;
+        @include hr-mixins.hr-scrollbar-inset-edge;
+    }
+}
+
+/* icon tìm — chỉ vị trí (màu ở L2/L3 hr-swaplist-search-icon) */
+.ntsSwapList .swap-search-icon,
+.ntsSwapList .ntsSearchTextContainer > .img-icon:not([class*='icon-']) {
+    position: absolute;
+    right: 5px;
+    top: 3px;
+    border-radius: hr.$hr-radius-xs;
+    background-image: emb.$icon-search;
+    background-size: contain;
+    width: 25px;
+    height: 25px;
+}

@@ -1,0 +1,59 @@
+.frp002-a-page {
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+}
+
+.frp002-a-panel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(240px, 1fr));
+    gap: var(--uk-app-gap, 16px);
+}
+
+.frp002-a-panel__field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.frp002-a-panel__result {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    grid-column: 1 / -1;
+    padding-top: 8px;
+    border-top: 1px solid var(--uk-app-border, #d9d9d9);
+}
+
+.frp002-a-panel__actions {
+    display: flex;
+    gap: var(--uk-app-gap-xs, 8px);
+    grid-column: 1 / -1;
+}
+
+/* Tab "Dự báo dòng tiền" — bố cục dọc: toolbar gọn → chart (dẫn câu chuyện) → bảng chi tiết */
+.frp002-a-forecast {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-gap, 16px);
+}
+
+.frp002-a-toolbar {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+    width: 100%;
+}
+
+.frp002-a-toolbar__field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 160px;
+}
+
+.frp002-a-toolbar__field--narrow {
+    min-width: 90px;
+}

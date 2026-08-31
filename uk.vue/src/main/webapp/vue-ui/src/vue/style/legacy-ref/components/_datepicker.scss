@@ -1,0 +1,460 @@
+/*!
+ * Datepicker v@VERSION
+ * https://github.com/fengyuanchen/datepicker
+ *
+ * Copyright (c) 2014-@YEAR Fengyuan Chen
+ * Released under the MIT license
+ *
+ * Date: @DATE
+ */
+
+// Variables
+// -----------------------------------------------------------------------------
+
+$brand-color: #39f;
+
+// Container
+// -----------------------------------------------------------------------------
+
+body {
+    .datepicker-container {
+        font-size: 12px;
+        line-height: 30px;
+
+        position: fixed;
+        z-index: -1;
+        top: 0;
+        left: 0;
+
+        width: 210px;
+
+        user-select: none;
+
+        background-color: #fff;
+
+        direction: ltr !important; // Ignore global rtl
+        touch-action: none;
+        -webkit-tap-highlight-color: transparent;
+        -webkit-touch-callout: none;
+
+        &:before,
+        &:after {
+            position: absolute;
+
+            display: block;
+
+            width: 0;
+            height: 0;
+
+            content: " ";
+
+            border: 5px solid transparent;
+        }
+    }
+
+    .datepicker-dropdown {
+        position: absolute;
+        z-index: 1;
+
+        -webkit-box-sizing: content-box;
+        -moz-box-sizing: content-box;
+        box-sizing: content-box;
+
+        border: 1px solid #eae8f2;
+        box-shadow: 0 3px 6px #ccc;
+        border-radius: 2px;
+        overflow: hidden;
+    }
+
+    .datepicker-inline {
+        position: static;
+    }
+
+    .nts-datepicker-wrapper {
+        &:before,
+        &:after {
+            position: absolute;
+            display: block;
+            width: 0;
+            height: 0;
+            content: " ";
+            border: 5px solid transparent;
+        }
+
+        &.arrow-top {
+            &:before,
+            &:after {
+                top: -5px;
+                left: 10px;
+                border-top: 0;
+            }
+
+            &:before {
+                border-bottom-color: $editor-border-color;
+            }
+
+            &:after {
+                top: -4px;
+                border-bottom-color: #fff;
+            }
+        }
+
+        &.arrow-bottom {
+            &:before,
+            &:after {
+                bottom: -5px;
+                left: 10px;
+                border-bottom: 0;
+            }
+
+            &:before {
+                border-top-color: $editor-border-color;
+            }
+
+            &:after {
+                bottom: -4px;
+                border-top-color: #fff;
+            }
+        }
+
+        &.arrow-right {
+            &:before,
+            &:after {
+                right: -5px;
+                top: 11px;
+                border-right: 0;
+            }
+
+            &:before {
+                border-left-color: $editor-border-color;
+            }
+
+            &:after {
+                right: -4px;
+                border-left-color: #fff;
+            }
+        }
+
+        &.arrow-left {
+            &:before,
+            &:after {
+                left: -5px;
+                top: 11px;
+                border-left: 0;
+            }
+
+            &:before {
+                border-right-color: $editor-border-color;
+            }
+
+            &:after {
+                left: -4px;
+                border-right-color: #fff;
+            }
+        }
+
+        .ntsDateNextButton, .ntsDatePrevButton {
+            color: #9A9A9A;
+            font-size: 18px;
+
+            &:not(:hover) {
+                background-color: transparent;
+            }
+        }
+    }
+}
+
+.datepicker-top-left,
+.datepicker-top-right {
+    border-top-color: $brand-color;
+
+    &:before,
+    &:after {
+        top: -5px;
+        left: 10px;
+        border-top: 0;
+    }
+
+    &:before {
+        border-bottom-color: $brand-color;
+    }
+
+    &:after {
+        top: -4px;
+        border-bottom-color: #fff;
+    }
+}
+
+.datepicker-bottom-left,
+.datepicker-bottom-right {
+    border-bottom-color: $editor-border-color;
+
+    &:before,
+    &:after {
+        bottom: -5px;
+        left: 10px;
+
+        border-bottom: 0;
+    }
+
+    &:before {
+        border-top-color: $brand-color;
+    }
+
+    &:after {
+        bottom: -4px;
+
+        border-top-color: #fff;
+    }
+}
+
+.datepicker-left-top,
+.datepicker-left-bottom {
+    border-left-color: $brand-color;
+
+    &:before,
+    &:after {
+        top: 5px;
+        left: -5px;
+
+        border-left: 0;
+    }
+
+    &:before {
+        border-right-color: $brand-color;
+    }
+
+    &:after {
+        top: 5px;
+
+        border-right-color: #fff;
+    }
+}
+
+.datepicker-right-top,
+.datepicker-right-bottom {
+    border-right-color: $brand-color;
+
+    &:before,
+    &:after {
+        top: 5px;
+        left: 210px;
+
+        border-right: 0;
+    }
+
+    &:before {
+        border-left-color: $brand-color;
+    }
+
+    &:after {
+        top: 5px;
+
+        border-left-color: #fff;
+    }
+}
+
+.datepicker-top-right,
+.datepicker-bottom-right {
+    &:before,
+    &:after {
+        right: 10px;
+        left: auto;
+    }
+}
+
+// Panels
+// -----------------------------------------------------------------------------
+
+body {
+    .datepicker-panel {
+        overflow: hidden;
+        border-radius: 2px;
+
+        > ul:before,
+        > ul:after {
+            content: "";
+            display: block;
+        }
+
+        > ul:after {
+            clear: both;
+        }
+
+        > ul {
+            width: 102%;
+            margin: 0;
+            padding: 0;
+
+            > li {
+                float: left;
+
+                width: 30px;
+                height: 30px;
+                margin: 0;
+                padding: 0;
+
+                list-style: none;
+
+                cursor: pointer;
+                text-align: center;
+
+                background-color: #fff;
+
+                &:hover {
+                    background-color: lighten($brand-color, 35%);
+                }
+
+                &.muted,
+                &.muted:hover {
+                    color: #999;
+                }
+
+                &.highlighted {
+                    background-color: lighten($brand-color, 35%);
+                }
+
+                &.highlighted:hover {
+                    background-color: lighten($brand-color, 30%);
+                }
+
+                &.picked,
+                &.picked:hover {
+                    color: $brand-color;
+                }
+
+                &.disabled,
+                &.disabled:hover {
+                    cursor: default;
+
+                    color: #ccc;
+                    background-color: #fff;
+
+                    &.highlighted {
+                        background-color: lighten($brand-color, 35%);
+                    }
+                }
+
+                &[data-view="years prev"],
+                &[data-view="year prev"],
+                &[data-view="month prev"],
+                &[data-view="years next"],
+                &[data-view="year next"],
+                &[data-view="month next"],
+                &[data-view="next"] {
+                    font-size: 18px;
+                }
+
+                &[data-view="years current"],
+                &[data-view="year current"],
+                &[data-view="month current"] {
+                    width: 150px;
+                }
+            }
+
+            &[data-view="years"],
+            &[data-view="months"] {
+                > li {
+                    line-height: 30px;
+                    height: 30px;
+
+                    width: 52.5px;
+                }
+            }
+
+            &[data-view="days"] {
+                > li {
+                    line-height: 22px;
+                    height: 22px;
+                }
+            }
+
+            &[data-view="week"] {
+                > li,
+                > li:hover {
+                    cursor: default;
+
+                    background-color: #fff;
+                }
+            }
+        }
+    }
+}
+
+// Utilities
+// -----------------------------------------------------------------------------
+
+.datepicker-hide {
+    display: none;
+}
+
+/* ntsDatepicker */
+.nts-datepicker-wrapper {
+    position: relative;
+
+    /* chiều rộng do forms-shim / L3 — base-lite chỉ giữ padding */
+    .ntsDatepicker {
+        &.short-day {
+            padding-right: 40px;
+        }
+
+        &.long-day {
+            padding-right: 68px;
+        }
+    }
+
+    .dayofweek-label {
+        position: absolute;
+        line-height: 30px;
+        right: 10px;
+        top: 1px;
+    }
+
+    & > .ntsDatePickerButton {
+        height: 32px;
+    }
+}
+
+// .nts-daterange-picker {
+//   outline: none;
+//   display: inline-block;
+
+//   & > div {
+//     display: inline-block;
+//   }
+
+//   & > button {
+//     height: 32px;
+//   }
+
+//   &:not(.has-btn) {
+//     & > button {
+//       display: none;
+//     }
+//   }
+// }
+
+.ntsDateRangePicker_Container {
+    display: inline-block;
+
+    & > .ntsDateRange_Container {
+        display: flex;
+        align-items: center;
+
+        & > .ntsDateRangeComponent.ntsControl {
+            display: flex;
+            align-items: center;
+
+            & > .ntsRangeLabel {
+                margin: 0 5px;
+            }
+        }
+    }
+
+    &.fit-to-right {
+        .ntsEndDatePicker {
+            border-top-right-radius: 0 !important;
+            border-bottom-right-radius: 0 !important;
+        }
+    }
+}

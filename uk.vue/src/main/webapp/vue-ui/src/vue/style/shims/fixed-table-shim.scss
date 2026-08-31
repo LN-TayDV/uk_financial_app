@@ -1,0 +1,296 @@
+/**
+ * NtsFixedTable — 枠・ヘッダー・スクロール（GridList / TreeGrid と同型、当ファイル専用）
+ */
+@use '../theme/hr-tokens' as hr;
+@use '../theme/hr-mixins' as hr-mixins;
+@use '../shared/gridlist-selection.shim' as grid-sel;
+@use '../shared/scroll-layout/fixed-table-scroll-layout' as fixed-table-scroll;
+@use '../shared/grid-cell-padding' as grid-cell;
+@use '../shared/grid-rowselector-column' as grid-rs;
+@use '../shared/iggrid-header-corner-seal' as corner-seal;
+@use '../shared/grid-tree-table-base' as gtt;
+
+$ft-hover-row-bg: hr.$hr-row-hover-bg;
+$ft-hover-row-fg: hr.$hr-text-secondary;
+$ft-header-bg: hr.$hr-grid-header-bg;
+$ft-header-fg: hr.$hr-dialog-header-fg;
+$ft-header-divider: #eae8f2;
+$ft-cell-h: gtt.$gtt-row-height;
+
+$ft-selected-color: hr.$hr-selected-color;
+$ft-selected-bg: hr.$hr-selected-row-bg;
+$ft-zebra-odd: hr.$hr-zebra-odd;
+$ft-zebra-even: hr.$hr-zebra-even;
+$ft-radius: gtt.$gtt-radius;
+
+nts-fixed-table {
+    @include gtt.gtt-shell-host(nts-fixed-table);
+}
+
+@include grid-sel.gridlist-selection-shim('.nts-fixed-table');
+@include fixed-table-scroll.fixed-table-scroll-inset('.nts-fixed-table');
+@include grid-cell.grid-cell-padding-x('.nts-fixed-table');
+@include grid-rs.grid-rowselector-column('.nts-fixed-table', true);
+
+.nts-fixed-table {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-sizing: border-box;
+    border: 1px solid hr.$hr-border-pale;
+    border-radius: var(--uk-app-radius-lg, hr.$hr-radius-lg);
+    background: hr.$hr-bg-surface;
+
+    /* ヘッダー帯 — 上辺の角丸を外枠に揃える（右上の白抜け防止） */
+    &:has(> .nts-fixed-table-header) {
+        &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: $ft-cell-h;
+            background-color: $ft-header-bg;
+            border-top-left-radius: $ft-radius;
+            border-top-right-radius: $ft-radius;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        &::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: var(--iggrid-header-scroll-gutter, 0px);
+            height: $ft-cell-h;
+            background-color: $ft-header-bg;
+            border-top-right-radius: $ft-radius;
+            pointer-events: none;
+            z-index: 1;
+        }
+    }
+
+    @include corner-seal.iggrid-header-corner-seal(
+        '&:has(> .nts-fixed-table-header)',
+        $ft-header-bg,
+        $ft-cell-h,
+        $ft-radius
+    );
+
+    &:focus,
+    &:focus-within {
+        outline: none !important;
+        border-color: hr.$hr-focus-input !important;
+        box-shadow: inset 0 0 0 2px hr.$hr-focus-input-ring !important;
+    }
+
+    table.fixed-table {
+        width: 100%;
+        table-layout: fixed;
+        border-collapse: collapse;
+        border-spacing: 0;
+
+        > tbody > tr > td,
+        > tbody > tr > th,
+        > thead > tr > td,
+        > thead > tr > th {
+            white-space: nowrap;
+            overflow: hidden;
+            border-top: 0;
+            border-right: 0;
+        }
+
+        > tbody > tr:hover > td,
+        > tbody > tr:hover > th {
+            background-color: $ft-hover-row-bg;
+            color: $ft-hover-row-fg;
+        }
+
+        thead th:last-child,
+        tbody td:last-child {
+            border-right: 0;
+        }
+    }
+
+    /* ヘッダー固定 — スクロールバー列をヘッダーで埋める */
+    .nts-fixed-table-header {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: stretch;
+        flex-shrink: 0;
+        width: 100%;
+        box-sizing: border-box;
+        background-color: $ft-header-bg;
+        border-top-left-radius: $ft-radius;
+        border-top-right-radius: $ft-radius;
+        /* 上辺の枠線隙間を同色でマスク */
+        box-shadow: inset 1px 1px 0 0 $ft-header-bg, inset -1px 1px 0 0 $ft-header-bg;
+    }
+
+    .nts-fixed-header-container {
+        position: relative;
+        z-index: 1;
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow: hidden;
+        border: 0;
+        background-color: $ft-header-bg;
+
+        table.fixed-table.ui-iggrid-headertable {
+            border: 0;
+            background: transparent;
+        }
+
+        > .nts-fixed-header-wrapper {
+            margin: 0;
+        }
+
+        thead th:first-child {
+            border-left: 0 !important;
+            border-top-left-radius: $ft-radius !important;
+        }
+
+        /* スクロールバー列なし — 最終 th が右上角丸を担う */
+        thead th:last-child {
+            border-top-right-radius: 0 !important;
+        }
+
+        > .nts-fixed-header-wrapper table.fixed-table {
+            > thead > tr.ui-iggrid-headerrow {
+                height: $ft-cell-h;
+                background-color: $ft-header-bg;
+            }
+
+            > thead > tr > th,
+            > thead > tr > td {
+                height: $ft-cell-h;
+                box-sizing: border-box;
+                vertical-align: middle;
+                line-height: $ft-cell-h;
+                text-align: center;
+                position: relative;
+                border: 0 !important;
+                background-color: $ft-header-bg !important;
+                color: $ft-header-fg !important;
+                font-weight: 300;
+
+                &:not(:last-child)::after {
+                    content: '';
+                    display: block;
+                    top: calc(50% - 8px);
+                    right: 0;
+                    width: 1px;
+                    height: 16px;
+                    position: absolute;
+                    border-right: 1px solid $ft-header-divider;
+                }
+            }
+        }
+    }
+
+    /* スクロールバー列 — ヘッダー同色・右上角丸・右枠隙間線を隠す */
+    .scroll-header {
+        position: relative;
+        z-index: 1;
+        flex: 0 0 var(--iggrid-header-scroll-gutter, 0px);
+        min-height: $ft-cell-h;
+        align-self: stretch;
+        flex-shrink: 0;
+        box-sizing: border-box;
+        background-color: $ft-header-bg !important;
+        border: 0 !important;
+        margin: 0;
+        padding: 0;
+    }
+
+    @include corner-seal.iggrid-header-gutter-corner-seal('.scroll-header', $ft-header-bg, $ft-radius);
+
+    /* ガターなし（高さ auto 等）— 最終列で右上角を埋める */
+    &:not(.has-header-scroll-gutter) .nts-fixed-header-container thead th:last-child {
+        border-top-right-radius: $ft-radius !important;
+    }
+
+    .nts-fixed-header-container.nts-fixed-header {
+        display: block;
+    }
+
+    /* データ領域のみスクロール — 右端まで密着 */
+    > .nts-fixed-body-container {
+        @include hr-mixins.hr-scrollbar-inset-edge;
+    }
+
+    .nts-fixed-body-wrapper {
+        margin: 0;
+        border: 0;
+    }
+
+    .nts-fixed-body-wrapper table.fixed-table {
+        > tbody > tr {
+            height: $ft-cell-h;
+        }
+
+        > tbody.ui-iggrid-tablebody > tr.ui-iggrid-record {
+            &:nth-child(odd) {
+                background-color: $ft-zebra-odd;
+            }
+
+            &:nth-child(even) {
+                background-color: $ft-zebra-even;
+            }
+
+            &.ui-ig-altrecord {
+                background-color: hr.$hr-bg-surface;
+            }
+        }
+
+        > tbody.ui-iggrid-tablebody > tr.ui-iggrid-record td.ui-iggrid-selectedcell.ui-state-active,
+        > tbody.ui-iggrid-tablebody > tr.ui-iggrid-record[aria-selected='true'] td.ui-iggrid-selectedcell,
+        > tbody.ui-iggrid-tablebody > tr.ui-iggrid-record[aria-selected='true'] td.ui-iggrid-selectedcell.ui-state-active {
+            background: $ft-selected-bg !important;
+            color: $ft-selected-color !important;
+            font-weight: normal;
+            box-shadow: none !important;
+        }
+
+        > tbody.ui-iggrid-tablebody > tr.ui-iggrid-record:hover td.ui-iggrid-selectedcell {
+            background: $ft-selected-bg !important;
+            color: $ft-selected-color !important;
+        }
+
+        > tbody.ui-iggrid-tablebody > tr.ui-iggrid-record:hover td:not(.ui-iggrid-selectedcell) {
+            background: $ft-hover-row-bg;
+            color: $ft-hover-row-fg;
+        }
+
+        > tbody > tr:first-child > td {
+            border-top: 0 !important;
+        }
+
+        > tbody > tr > td {
+            height: $ft-cell-h;
+            box-sizing: border-box;
+            vertical-align: middle;
+            line-height: $ft-cell-h;
+            border-right: 0 !important;
+            border-top: 0 !important;
+            overflow: hidden;
+            text-overflow: ellipsis;
+
+            > span.text-limited {
+                display: block;
+                width: 100%;
+                max-width: 100%;
+                overflow: hidden;
+                white-space: nowrap;
+                text-overflow: ellipsis;
+            }
+        }
+    }
+
+    .body-no-record {
+        margin-left: 0;
+    }
+}

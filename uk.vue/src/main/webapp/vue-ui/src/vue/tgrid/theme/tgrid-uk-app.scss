@@ -1,0 +1,1201 @@
+/**
+ * TGrid — uk-vue-app 全 UI テーマ（シンプル · ゆとり · theme 準拠）
+ * legacy geometry: tgrid.scss / _mgrid-port.scss（上書きのみ）
+ */
+@use './tgrid-spacing';
+@use './tgrid-filter-popup-compact';
+
+/* ═══════════════════════════════════════════════════════════════
+   Shell
+   ═══════════════════════════════════════════════════════════════ */
+html.uk-vue-app nts-t-grid {
+    display: block;
+    max-width: 100%;
+}
+
+html.uk-vue-app .nts-tgrid.mgrid {
+    border-radius: 0;
+    box-shadow: var(--tg-shadow);
+    background: var(--tg-pane-bg);
+    border: 1px solid var(--tg-cell-border);
+    overflow: hidden;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Header — レガシー帯 #6a6a6a · スクロールバー上も同色
+   ═══════════════════════════════════════════════════════════════ */
+html.uk-vue-app .nts-tgrid.mgrid .mgrid-header.mgrid-fixed,
+html.uk-vue-app .nts-tgrid.mgrid .mgrid-header.mgrid-free {
+    background-color: var(--tg-header-bg) !important;
+}
+
+/* スクロールバー上 — header / summary 同色 · border-left 揃え */
+html.uk-vue-app .nts-tgrid.mgrid .mgrid-free.mgrid-header,
+html.uk-vue-app .nts-tgrid.mgrid .mgrid-free-summaries {
+    position: absolute;
+}
+
+html.uk-vue-app .nts-tgrid.mgrid .mgrid-free.mgrid-header::after,
+html.uk-vue-app .nts-tgrid.mgrid .mgrid-free-summaries::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 100%;
+    width: var(--tg-scroll-gutter, 0px);
+    height: 100%;
+    pointer-events: none;
+    box-sizing: border-box;
+}
+
+html.uk-vue-app .nts-tgrid.mgrid .mgrid-free.mgrid-header::after {
+    background-color: var(--tg-header-bg);
+    border-left: 1px solid var(--tg-header-border);
+}
+
+html.uk-vue-app .nts-tgrid.mgrid .mgrid-free-summaries {
+    background-color: var(--tg-summary-bg) !important;
+}
+
+html.uk-vue-app .nts-tgrid.mgrid .mgrid-free-summaries::after {
+    background-color: var(--tg-summary-bg);
+    border-left: 1px solid var(--tg-cell-border);
+}
+
+html.uk-vue-app .nts-tgrid.mgrid .mgrid-free.mgrid-header {
+    overflow-x: scroll;
+    overflow-y: hidden;
+    scrollbar-width: none;
+}
+
+html.uk-vue-app .nts-tgrid.mgrid .mgrid-free.mgrid-header::-webkit-scrollbar {
+    display: none;
+}
+
+html.uk-vue-app .nts-tgrid.mgrid table {
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+html.uk-vue-app .mgrid .mgrid-header td {
+    height: var(--tg-header-height);
+    max-height: var(--tg-header-height);
+    min-height: var(--tg-header-height);
+    background-color: var(--tg-header-bg);
+    color: var(--tg-header-fg);
+    font-weight: 600;
+    font-size: var(--tg-font-size-sm);
+    letter-spacing: 0.01em;
+    padding: 0 var(--tg-cell-padding-x);
+    text-align: center;
+    vertical-align: middle;
+    border-width: 1px;
+    border-style: solid;
+    border-color: var(--tg-header-border);
+    border-bottom: 1px solid var(--tg-header-border);
+    box-sizing: border-box;
+}
+
+html.uk-vue-app .mgrid .mgrid-header td,
+html.uk-vue-app .mgrid .mgrid-header td * {
+    color: var(--tg-header-fg);
+}
+
+html.uk-vue-app .mgrid .mgrid-header td.mgrid-checkbox-cell {
+    padding: 0 var(--tg-cell-padding-x) !important;
+    text-align: center;
+}
+
+html.uk-vue-app .mgrid .mgrid-header td.mgrid-checkbox-cell > label.ntsCheckBox {
+    min-height: var(--tg-header-height);
+}
+
+html.uk-vue-app .mgrid .mgrid-header td.mgrid-checkbox-cell > label.ntsCheckBox span.box {
+    background-color: #fff;
+    border-color: #ccc;
+    border-radius: 0;
+}
+
+/* filter 列 — icon absolute overlay, không thêm padding-right (tránh lệch cột header/body) */
+html.uk-vue-app .mgrid .mgrid-header td.mfilter {
+    position: relative;
+    padding: 0 var(--tg-cell-padding-x) !important;
+    overflow: hidden;
+}
+
+html.uk-vue-app .mgrid .mgrid-header td:not(.mfilter) {
+    overflow: visible;
+}
+
+html.uk-vue-app .mgrid .mgrid-header td.mfilter .mgrid-header-cell-inner {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    vertical-align: middle;
+}
+
+html.uk-vue-app .mgrid .mgrid-header td .mgrid-header-cell-inner {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    max-width: 100%;
+    vertical-align: middle;
+}
+
+/* 通常列 — ellipsis なし（Action / Delete 等） */
+html.uk-vue-app .mgrid .mgrid-header td .mgrid-header-text {
+    white-space: nowrap;
+    overflow: visible;
+    text-overflow: clip;
+    flex-shrink: 0;
+}
+
+/* filter 列 — chừa chỗ icon overlay (trong cell, không đổi padding td) */
+html.uk-vue-app .mgrid .mgrid-header td.mfilter .mgrid-header-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+    flex: 1 1 auto;
+    max-width: calc(100% - 16px);
+}
+
+html.uk-vue-app .mgrid .mgrid-header td span.mg-icon {
+    flex: 0 0 auto;
+    width: 14px;
+    height: 14px;
+    background-size: contain;
+}
+
+html.uk-vue-app .mgrid .mgrid-header td.mfilter::after {
+    display: block;
+    position: absolute;
+    right: 3px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 14px;
+    height: 12px;
+    margin: 0;
+    pointer-events: none;
+    filter: brightness(0) invert(1);
+    opacity: 0.72;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Body rows
+   ═══════════════════════════════════════════════════════════════ */
+html.uk-vue-app .mgrid .mgrid-fixed:not(.mgrid-header) table tbody tr,
+html.uk-vue-app .mgrid .mgrid-free:not(.mgrid-header) table tbody tr {
+    height: var(--tg-row-height);
+    min-height: var(--tg-row-height);
+    max-height: var(--tg-row-height);
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+html.uk-vue-app .mgrid .mgrid-fixed:not(.mgrid-header) table tbody tr td,
+html.uk-vue-app .mgrid .mgrid-free:not(.mgrid-header) table tbody tr td {
+    height: var(--tg-row-height);
+    min-height: var(--tg-row-height);
+    max-height: var(--tg-row-height);
+    padding: 0 var(--tg-cell-padding-x);
+    line-height: 1;
+    font-size: var(--tg-font-size);
+    font-family: 'Noto Sans JP', ui-sans-serif, system-ui, sans-serif;
+    background-color: var(--tg-cell-bg);
+    border-color: var(--tg-cell-border);
+    color: var(--uk-app-text, #1b1b1b);
+    text-align: center;
+    vertical-align: middle;
+    box-sizing: border-box;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+/* nts-tgrid — fixed / free 行境界を厳密同期（control 内容で row が伸びない） */
+html.uk-vue-app .nts-tgrid.mgrid .mgrid-fixed:not(.mgrid-header) table tbody tr:not(.mgrid-top-space):not(.mgrid-bottom-space),
+html.uk-vue-app .nts-tgrid.mgrid .mgrid-free:not(.mgrid-header) table tbody tr:not(.mgrid-top-space):not(.mgrid-bottom-space) {
+    height: var(--tg-row-height) !important;
+    min-height: var(--tg-row-height) !important;
+    max-height: var(--tg-row-height) !important;
+}
+
+html.uk-vue-app .nts-tgrid.mgrid .mgrid-fixed:not(.mgrid-header) table tbody tr:not(.mgrid-top-space):not(.mgrid-bottom-space) td,
+html.uk-vue-app .nts-tgrid.mgrid .mgrid-free:not(.mgrid-header) table tbody tr:not(.mgrid-top-space):not(.mgrid-bottom-space) td {
+    height: var(--tg-row-height) !important;
+    min-height: var(--tg-row-height) !important;
+    max-height: var(--tg-row-height) !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+html.uk-vue-app .nts-tgrid.mgrid .mgrid-fixed:not(.mgrid-header) table tbody tr td > .nts-switch-container,
+html.uk-vue-app .nts-tgrid.mgrid .mgrid-free:not(.mgrid-header) table tbody tr td > .nts-switch-container,
+html.uk-vue-app .nts-tgrid.mgrid .mgrid-fixed:not(.mgrid-header) table tbody tr td > .mcombo-wrapper,
+html.uk-vue-app .nts-tgrid.mgrid .mgrid-free:not(.mgrid-header) table tbody tr td > .mcombo-wrapper,
+html.uk-vue-app .nts-tgrid.mgrid .mgrid-fixed:not(.mgrid-header) table tbody tr td > .medit-container,
+html.uk-vue-app .nts-tgrid.mgrid .mgrid-free:not(.mgrid-header) table tbody tr td > .medit-container,
+html.uk-vue-app .nts-tgrid.mgrid .mgrid-fixed:not(.mgrid-header) table tbody tr td > .mbutton,
+html.uk-vue-app .nts-tgrid.mgrid .mgrid-free:not(.mgrid-header) table tbody tr td > .mbutton {
+    max-height: var(--tg-control-height);
+    overflow: hidden;
+}
+
+/* ゼブラなし — 白一色でスッキリ */
+html.uk-vue-app .mgrid :not(.mgrid-header) table tr:nth-child(even) td,
+html.uk-vue-app .mgrid .mgrid-fixed:not(.mgrid-header) table tbody tr:nth-child(even) td,
+html.uk-vue-app .mgrid .mgrid-free:not(.mgrid-header) table tbody tr:nth-child(even) td {
+    background-color: var(--tg-cell-bg);
+}
+
+html.uk-vue-app .mgrid table th,
+html.uk-vue-app .mgrid table td {
+    border-color: var(--tg-cell-border);
+}
+
+html.uk-vue-app .mgrid table tr td span.mlabel {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100%;
+    height: var(--tg-row-height);
+    max-height: var(--tg-row-height);
+    line-height: var(--tg-row-height);
+    text-align: left;
+    vertical-align: middle;
+}
+
+html.uk-vue-app .mgrid :not(.mgrid-header) table tr td.halign-center {
+    text-align: center;
+}
+
+html.uk-vue-app .mgrid :not(.mgrid-header) table tr td.halign-center > span.mlabel {
+    text-align: center;
+}
+
+html.uk-vue-app .mgrid :not(.mgrid-header) table tr td.halign-left {
+    text-align: left;
+}
+
+html.uk-vue-app .nts-tgrid .mgrid table tr.mgrid-top-space td,
+html.uk-vue-app .nts-tgrid .mgrid table tr.mgrid-bottom-space td {
+    border-color: var(--tg-pane-bg);
+    background-color: var(--tg-pane-bg);
+}
+
+/* hover · selection */
+html.uk-vue-app .mgrid table tr td.ui-state-hover:not(.cell-selected) {
+    background-color: var(--tg-hover-bg) !important;
+}
+
+html.uk-vue-app .mgrid table tr td.cell-selected,
+html.uk-vue-app .mgrid table tr td.cell-selected:not(.nts-control) {
+    color: var(--tg-selected-fg) !important;
+    font-weight: inherit;
+    background-color: var(--tg-selected-bg) !important;
+    box-shadow: inset 2px 0 0 var(--tg-accent);
+}
+
+/* semantic cell states */
+html.uk-vue-app .mgrid table tr td.mgrid-disable,
+html.uk-vue-app .mgrid table tr td.mgrid-lock {
+    background: var(--tg-cell-disable-bg) !important;
+    color: var(--tg-cell-disable-fg);
+}
+
+html.uk-vue-app .mgrid table tr td.mgrid-error {
+    background-color: var(--tg-cell-error-bg) !important;
+    color: var(--uk-app-text, #1b1b1b) !important;
+    box-shadow: inset 0 0 0 1px var(--tg-cell-error-border) !important;
+}
+
+/* エラー hover — 通常 hover 色にしない */
+html.uk-vue-app .mgrid table tr td.mgrid-error.ui-state-hover:not(.cell-selected) {
+    background-color: var(--tg-cell-error-bg) !important;
+}
+
+/* エラー選択 — 背景はそのまま・左バーのみ濃い赤 */
+html.uk-vue-app .mgrid table tr td.mgrid-error.cell-selected {
+    background-color: var(--tg-cell-error-bg) !important;
+    box-shadow: inset 3px 0 0 var(--tg-cell-error-border), inset 0 0 0 1px var(--tg-cell-error-border) !important;
+}
+
+/* エラー編集 — 白 medit + 赤枠 */
+html.uk-vue-app .mgrid table tr td.mgrid-error.nts-control.cell-selected {
+    background-color: transparent !important;
+    box-shadow: inset 3px 0 0 var(--tg-cell-error-border) !important;
+}
+
+html.uk-vue-app .mgrid table tr td.mgrid-error .medit-container {
+    border-color: var(--tg-cell-error-border) !important;
+}
+
+/* エラーダイアログ行クリック — 枠のみ点滅（背景は固定） */
+@keyframes tg-cell-error-blink {
+    0%,
+    100% {
+        box-shadow: inset 0 0 0 2px var(--tg-cell-error-border) !important;
+    }
+
+    50% {
+        box-shadow: inset 0 0 0 1px var(--tg-cell-error-border) !important;
+    }
+}
+
+html.uk-vue-app .mgrid table tr td.mgrid-error.tgrid-cell-error-focus:not(.nts-control) {
+    animation: tg-cell-error-blink 0.5s ease-in-out 2;
+}
+
+html.uk-vue-app .mgrid table tr td.mgrid-alarm {
+    background: var(--tg-cell-alarm-bg) !important;
+}
+
+html.uk-vue-app .mgrid table tr td.mgrid-calc {
+    background: var(--tg-cell-calc-bg) !important;
+}
+
+html.uk-vue-app .mgrid table tr td.mgrid-reflect {
+    background: var(--tg-cell-reflect-bg) !important;
+}
+
+/* checkbox — 角丸なし · 16px · アウトライン */
+html.uk-vue-app .mgrid table td > label.ntsCheckBox span.box {
+    width: 16px;
+    height: 16px;
+    border-radius: 0 !important;
+    border: 1px solid var(--tg-control-border);
+    background: #fff;
+    transition: border-color 0.12s ease;
+}
+
+html.uk-vue-app .mgrid table td > label.ntsCheckBox:hover span.box {
+    border-color: color-mix(in srgb, var(--tg-accent) 45%, var(--tg-control-border));
+}
+
+html.uk-vue-app .mgrid table td > label.ntsCheckBox input[type='checkbox']:checked + span.box {
+    background-color: #fff !important;
+    border-color: var(--tg-accent) !important;
+}
+
+html.uk-vue-app .mgrid table td > label.ntsCheckBox input[type='checkbox']:checked + span.box::after {
+    border-color: var(--tg-accent);
+    opacity: 1;
+}
+
+/* 16px ボックス — チェックマークを幾何中心に */
+html.uk-vue-app .mgrid table td > label.ntsCheckBox span.box::after {
+    content: '';
+    left: 50% !important;
+    top: 50% !important;
+    width: 8px !important;
+    height: 4px !important;
+    margin: 0 !important;
+    border-width: 2px;
+    border-top: none !important;
+    border-right: none !important;
+    transform: translate(-50%, -50%) rotate(-45deg) !important;
+    box-sizing: border-box;
+}
+
+/* link */
+html.uk-vue-app .mgrid .mlink-button {
+    color: var(--tg-link);
+    height: var(--tg-row-height);
+    max-height: var(--tg-row-height);
+    line-height: 1;
+    text-decoration: none;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+html.uk-vue-app .mgrid .mlink-button:hover {
+    text-decoration: underline;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ntsControl — セル内 UI（角丸なし · フラット）
+   ═══════════════════════════════════════════════════════════════ */
+
+/* control 列 — 縦 padding 0 · row 内に収める */
+html.uk-vue-app .mgrid .mgrid-fixed:not(.mgrid-header) table tbody tr td.nts-control,
+html.uk-vue-app .mgrid .mgrid-free:not(.mgrid-header) table tbody tr td.nts-control,
+html.uk-vue-app .mgrid .mgrid-fixed:not(.mgrid-header) table tbody tr td:has(> .mcombo-wrapper),
+html.uk-vue-app .mgrid .mgrid-free:not(.mgrid-header) table tbody tr td:has(> .mcombo-wrapper),
+html.uk-vue-app .mgrid .mgrid-fixed:not(.mgrid-header) table tbody tr td:has(> .nts-switch-container),
+html.uk-vue-app .mgrid .mgrid-free:not(.mgrid-header) table tbody tr td:has(> .nts-switch-container),
+html.uk-vue-app .mgrid .mgrid-fixed:not(.mgrid-header) table tbody tr td:has(> .mbutton),
+html.uk-vue-app .mgrid .mgrid-free:not(.mgrid-header) table tbody tr td:has(> .mbutton),
+html.uk-vue-app .mgrid .mgrid-fixed:not(.mgrid-header) table tbody tr td.mgrid-checkbox-cell,
+html.uk-vue-app .mgrid .mgrid-free:not(.mgrid-header) table tbody tr td.mgrid-checkbox-cell {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    padding-left: 4px !important;
+    padding-right: 4px !important;
+    line-height: 1 !important;
+    text-align: center;
+}
+
+html.uk-vue-app .mgrid .mgrid-fixed:not(.mgrid-header) table tbody tr td.mgrid-checkbox-cell,
+html.uk-vue-app .mgrid .mgrid-free:not(.mgrid-header) table tbody tr td.mgrid-checkbox-cell {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    text-align: center !important;
+}
+
+html.uk-vue-app .mgrid table td.mgrid-checkbox-cell > label.ntsCheckBox,
+html.uk-vue-app .mgrid .mgrid-header td.mgrid-checkbox-cell > label.ntsCheckBox {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: var(--tg-row-height);
+    max-height: var(--tg-row-height);
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1;
+    vertical-align: middle;
+    box-sizing: border-box;
+}
+
+html.uk-vue-app .mgrid .mgrid-header td.mgrid-checkbox-cell > label.ntsCheckBox {
+    height: var(--tg-header-height);
+    max-height: var(--tg-header-height);
+}
+
+html.uk-vue-app .mgrid table td:not(.mgrid-checkbox-cell) > label.ntsCheckBox {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    height: var(--tg-control-height);
+    max-height: var(--tg-control-height);
+    margin: 0;
+    line-height: 1;
+    vertical-align: middle;
+}
+
+html.uk-vue-app .mgrid table tr td .medit-container {
+    left: 0;
+    width: 100%;
+    height: var(--tg-control-height);
+    min-height: 0;
+    max-height: var(--tg-control-height);
+    border-radius: 0 !important;
+    outline: none;
+    border: 1px solid var(--tg-accent);
+    background: #fff;
+    box-sizing: border-box;
+}
+
+html.uk-vue-app .mgrid table tr td .medit-container .medit,
+html.uk-vue-app .mgrid table tr td.nts-control .medit-container .nts-editor-wrapped input.nts-editor {
+    font-family: 'Noto Sans JP', ui-sans-serif, system-ui, sans-serif;
+    font-size: var(--tg-font-size);
+    text-align: center;
+}
+
+html.uk-vue-app .mgrid table tr td .medit-container .medit.halign-left,
+html.uk-vue-app .mgrid table tr td .medit-container .medit.halign-center {
+    text-align: center;
+}
+
+/* Button — row 高さ内 */
+html.uk-vue-app .mgrid .mbutton {
+    height: var(--tg-control-height);
+    min-height: 0;
+    max-height: var(--tg-control-height);
+    min-width: 24px;
+    max-width: 100%;
+    padding: 0 6px;
+    margin: 0 auto;
+    border-radius: 0 !important;
+    border: 1px solid var(--tg-control-border);
+    background: transparent;
+    color: #4b5563;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1;
+    vertical-align: middle;
+    cursor: pointer;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+html.uk-vue-app .mgrid .mbutton:hover:not(:disabled) {
+    background: var(--tg-control-bg-hover);
+    border-color: color-mix(in srgb, var(--tg-accent) 40%, var(--tg-control-border));
+    color: var(--tg-accent);
+}
+
+html.uk-vue-app .mgrid .mbutton:active:not(:disabled) {
+    background: #eef1f4;
+}
+
+html.uk-vue-app .mgrid .mbutton:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+html.uk-vue-app .mgrid .mgrid-refer-text {
+    font-size: var(--tg-font-size-sm);
+    color: var(--uk-app-text, #1b1b1b);
+    vertical-align: middle;
+}
+
+html.uk-vue-app .mgrid .mgrid-refer-text.mg-right-margin {
+    margin-right: 4px;
+}
+
+/* SwitchButtons — row 高さ内 */
+html.uk-vue-app .mgrid .nts-switch-container {
+    display: inline-flex;
+    align-items: stretch;
+    width: 100%;
+    max-width: 100%;
+    height: var(--tg-control-height);
+    max-height: var(--tg-control-height);
+    border: 1px solid #e2e5ea;
+    background: var(--tg-switch-track-bg);
+    box-sizing: border-box;
+    vertical-align: middle;
+    overflow: hidden;
+}
+
+html.uk-vue-app .mgrid button.nts-switch-button {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+    max-height: 100%;
+    height: auto;
+    margin: 0 !important;
+    padding: 0 2px;
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent;
+    color: #6b7280;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1;
+    box-shadow: none !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: center;
+    letter-spacing: -0.01em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+html.uk-vue-app .mgrid button.nts-switch-button + button.nts-switch-button {
+    border-left: 1px solid #e2e5ea !important;
+}
+
+html.uk-vue-app .mgrid button.nts-switch-button:first-child,
+html.uk-vue-app .mgrid button.nts-switch-button:last-child {
+    border-radius: 0 !important;
+}
+
+html.uk-vue-app .mgrid button.nts-switch-button.selected,
+html.uk-vue-app .mgrid button.nts-switch-button.selected:hover,
+html.uk-vue-app .mgrid button.nts-switch-button[disabled].selected {
+    background: var(--tg-switch-selected-bg) !important;
+    color: var(--tg-switch-selected-fg) !important;
+    font-weight: 600;
+    box-shadow: inset 0 -1px 0 var(--tg-accent) !important;
+    border-color: transparent !important;
+}
+
+html.uk-vue-app .mgrid button.nts-switch-button:not(.selected):hover:not([disabled]) {
+    background: color-mix(in srgb, #fff 55%, var(--tg-switch-track-bg));
+    color: #374151;
+}
+
+/* ComboBox */
+html.uk-vue-app .mgrid table tr td .mcombo-wrapper {
+    display: block;
+    width: 100%;
+    height: var(--tg-control-height);
+    min-height: 0;
+    max-height: var(--tg-control-height);
+    vertical-align: middle;
+    box-sizing: border-box;
+}
+
+html.uk-vue-app .mgrid .mcombo {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    width: 100%;
+    height: var(--tg-control-height) !important;
+    min-height: 0;
+    max-height: var(--tg-control-height);
+    border: 1px solid var(--tg-control-border);
+    border-radius: 0 !important;
+    background: #fff;
+    box-sizing: border-box;
+    overflow: hidden;
+    transition: border-color 0.12s ease;
+}
+
+html.uk-vue-app .mgrid .mcombo:focus-within,
+html.uk-vue-app .mgrid .mcombo.mcombo-open {
+    border-color: color-mix(in srgb, var(--tg-accent) 50%, var(--tg-control-border));
+}
+
+html.uk-vue-app .mgrid .mcombo-value {
+    order: 1;
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 100% !important;
+    padding: 0 6px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+html.uk-vue-app .mgrid .mcombo-button {
+    order: 2;
+    float: none !important;
+    flex: 0 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    min-width: 18px;
+    height: 100% !important;
+    padding: 0;
+    margin: 0;
+    border: none !important;
+    border-left: 1px solid var(--tg-control-border) !important;
+    background: #f9fafb;
+    box-sizing: border-box;
+    border-radius: 0 !important;
+}
+
+html.uk-vue-app .mgrid .mcombo-button:hover {
+    background: var(--tg-control-bg-hover);
+}
+
+html.uk-vue-app .mgrid .mcombo-buttonicon {
+    position: static;
+    margin: 0;
+    width: auto;
+    height: auto;
+    font-size: 7px;
+    line-height: 1;
+    color: var(--uk-app-text-muted, #5c6568);
+}
+
+html.uk-vue-app .mgrid .mcombo-item {
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    font-size: var(--tg-font-size) !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+}
+
+html.uk-vue-app .mgrid .mcombo-item-column {
+    float: none !important;
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: var(--tg-font-size) !important;
+    line-height: 1.2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: center;
+}
+
+html.uk-vue-app .mgrid .mcombo-item-column.mcombo-item-code {
+    flex: 0 0 28%;
+    max-width: 28%;
+}
+
+html.uk-vue-app .mgrid .mcombo-item-column.mcombo-item-label-only {
+    flex: 1 1 100%;
+}
+
+html.uk-vue-app .mgrid .mcombo-placeholder {
+    display: block;
+    width: 100%;
+    min-height: 1em;
+}
+
+html.uk-vue-app .mgrid .mcombo-state-active {
+    border-color: var(--tg-accent);
+    box-shadow: inset 0 0 0 1px var(--tg-accent);
+}
+
+html.uk-vue-app .mgrid .mcombo-listitemholder .mcombo-listitem.selecteditem {
+    background: var(--tg-hover-bg) !important;
+    color: var(--uk-app-text, #1b1b1b) !important;
+    font-weight: 600;
+    box-shadow: none !important;
+}
+
+/* DatePicker — bindFlip gắn body (cùng tầng ComboBox / filter popup) */
+html.uk-vue-app .mgrid table tr td .medit-container.tgrid-date-medit {
+    cursor: text;
+}
+
+html.uk-vue-app .mgrid table tr td .medit-container.tgrid-date-medit .medit {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0 4px;
+}
+
+html.uk-vue-app body > .datepicker-dropdown,
+html.uk-vue-app body > .datepicker-container.datepicker-dropdown {
+    z-index: 10000020 !important;
+    pointer-events: auto !important;
+}
+
+/* ComboBox dropdown — Teleport body（fixed + z-index cao hơn grid） */
+html.uk-vue-app body > .mcombo-dropdown,
+html.uk-vue-app .mcombo-dropdown {
+    position: fixed !important;
+    z-index: 10000020 !important;
+    border: 1px solid var(--tg-popup-border);
+    border-radius: 0 !important;
+    background: #fff;
+    box-shadow: var(--tg-popup-shadow);
+    overflow: visible;
+    box-sizing: border-box;
+    pointer-events: auto;
+}
+
+html.uk-vue-app body > .mcombo-dropdown .mcombo-list,
+html.uk-vue-app .mcombo-dropdown .mcombo-list {
+    max-height: inherit;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+html.uk-vue-app body > .mcombo-dropdown .mcombo-listitemholder,
+html.uk-vue-app .mcombo-dropdown .mcombo-listitemholder {
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+}
+
+html.uk-vue-app body > .mcombo-dropdown .mcombo-listitemholder .mcombo-listitem,
+html.uk-vue-app .mcombo-dropdown .mcombo-listitemholder .mcombo-listitem {
+    height: 26px;
+    min-height: 26px;
+    padding: 0 10px;
+    font-size: var(--tg-font-size) !important;
+    line-height: 26px;
+    background: #fff !important;
+    color: var(--uk-app-text, #1b1b1b);
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    text-align: left;
+    white-space: nowrap;
+    overflow: visible;
+}
+
+html.uk-vue-app body > .mcombo-dropdown .mcombo-listitemholder .mcombo-listitem.selecteditem,
+html.uk-vue-app .mcombo-dropdown .mcombo-listitemholder .mcombo-listitem.selecteditem {
+    background: var(--tg-hover-bg) !important;
+    color: var(--uk-app-text, #1b1b1b) !important;
+    font-weight: 600;
+    box-shadow: none !important;
+}
+
+html.uk-vue-app body > .mcombo-dropdown .mcombo-listitemholder .mcombo-listitem:not(.selecteditem):hover,
+html.uk-vue-app .mcombo-dropdown .mcombo-listitemholder .mcombo-listitem:not(.selecteditem):hover {
+    background: var(--tg-control-bg-hover) !important;
+}
+
+html.uk-vue-app body > .mcombo-dropdown .mcombo-item,
+html.uk-vue-app .mcombo-dropdown .mcombo-item {
+    font-size: var(--tg-font-size) !important;
+    height: 26px;
+    line-height: 26px;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    overflow: visible;
+}
+
+html.uk-vue-app body > .mcombo-dropdown .mcombo-item-column,
+html.uk-vue-app .mcombo-dropdown .mcombo-item-column {
+    font-size: var(--tg-font-size) !important;
+    line-height: 26px;
+    float: none !important;
+    overflow: visible;
+    text-overflow: clip;
+    white-space: nowrap;
+    text-align: left;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+/* row 30px — legacy tgrid.scss の control 高さを上書き */
+html.uk-vue-app .nts-tgrid.mgrid button.nts-switch-button {
+    height: auto !important;
+    max-height: 100% !important;
+    min-height: 0 !important;
+    line-height: 1 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+html.uk-vue-app .nts-tgrid.mgrid .nts-switch-container {
+    height: var(--tg-control-height) !important;
+    max-height: var(--tg-control-height) !important;
+}
+
+html.uk-vue-app .nts-tgrid.mgrid .mbutton {
+    height: var(--tg-control-height) !important;
+    max-height: var(--tg-control-height) !important;
+    min-height: 0 !important;
+}
+
+html.uk-vue-app .nts-tgrid.mgrid .mcombo-wrapper,
+html.uk-vue-app .nts-tgrid.mgrid .mcombo {
+    height: var(--tg-control-height) !important;
+    max-height: var(--tg-control-height) !important;
+    min-height: 0 !important;
+}
+
+/* ntsControl 角丸 — legacy 上書き */
+html.uk-vue-app .nts-tgrid.mgrid .mbutton,
+html.uk-vue-app .nts-tgrid.mgrid button.nts-switch-button,
+html.uk-vue-app .nts-tgrid.mgrid .mcombo,
+html.uk-vue-app .nts-tgrid.mgrid .mcombo-button,
+html.uk-vue-app .nts-tgrid.mgrid .medit-container,
+html.uk-vue-app .nts-tgrid.mgrid label.ntsCheckBox span.box,
+html.uk-vue-app body > .mcombo-dropdown,
+html.uk-vue-app body > .mcombo-dropdown .mcombo-listitem {
+    border-radius: 0 !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Summary row
+   ═══════════════════════════════════════════════════════════════ */
+html.uk-vue-app .mgrid .mgrid-fixed-summaries,
+html.uk-vue-app .mgrid .mgrid-free-summaries {
+    background-color: var(--tg-summary-bg);
+    border-top: 1px solid var(--tg-cell-border);
+}
+
+html.uk-vue-app .mgrid .mgrid-fixed-summaries table tr,
+html.uk-vue-app .mgrid .mgrid-free-summaries table tr {
+    background-color: var(--tg-summary-bg);
+}
+
+html.uk-vue-app .mgrid .mgrid-fixed-summaries tr td,
+html.uk-vue-app .mgrid .mgrid-free-summaries tr td {
+    padding: 0 var(--tg-cell-padding-x);
+    font-size: var(--tg-font-size) !important;
+    font-weight: 600;
+    color: var(--uk-app-text-muted, #5c6568);
+    background-color: var(--tg-summary-bg);
+    border-color: var(--tg-cell-border);
+    text-align: center;
+    vertical-align: middle;
+}
+
+html.uk-vue-app .mgrid .mgrid-fixed-summaries tr td:hover,
+html.uk-vue-app .mgrid .mgrid-free-summaries tr td:hover {
+    background-color: var(--tg-hover-bg);
+    color: var(--uk-app-text, #1b1b1b);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Paging bar
+   ═══════════════════════════════════════════════════════════════ */
+html.uk-vue-app .mgrid .mgrid-paging {
+    background: var(--tg-toolbar-bg);
+    border-top: 1px solid var(--tg-cell-border);
+    border-radius: 0;
+    padding: 6px 8px;
+    box-sizing: border-box;
+    font-size: var(--tg-font-size-sm);
+    color: var(--uk-app-text-muted, #5c6568);
+}
+
+html.uk-vue-app .mgrid .mgrid-pagerecordlabel {
+    margin-top: 6px;
+    margin-left: 8px;
+    line-height: 1.6;
+}
+
+html.uk-vue-app .mgrid .mgrid-paging-nav {
+    top: 6px;
+    padding-right: 8px;
+}
+
+html.uk-vue-app .mgrid .mgrid-paging-item {
+    width: 28px;
+    line-height: 1.6;
+    border-radius: var(--tg-radius-sm);
+}
+
+html.uk-vue-app .mgrid .mgrid-page-button.ui-state-default {
+    border: 1px solid var(--tg-cell-border);
+    background: var(--tg-cell-bg);
+    color: var(--uk-app-text, #1b1b1b);
+    border-radius: var(--tg-radius-sm);
+}
+
+html.uk-vue-app .mgrid .mgrid-paging .ui-state-active,
+html.uk-vue-app .mgrid .mgrid-page-button.ui-state-active {
+    border: 1px solid var(--tg-control-border) !important;
+    background: var(--tg-control-bg) !important;
+    color: var(--uk-app-text, #1b1b1b) !important;
+    font-weight: 600;
+    box-shadow: inset 0 -2px 0 var(--tg-accent) !important;
+}
+
+html.uk-vue-app .mgrid .mgrid-firstpage:hover,
+html.uk-vue-app .mgrid .mgrid-lastpage:hover,
+html.uk-vue-app .mgrid .mgrid-prevpage:hover,
+html.uk-vue-app .mgrid .mgrid-nextpage:hover,
+html.uk-vue-app .mgrid .mgrid-page-button:not(.ui-state-active):hover {
+    border-color: var(--tg-selected-border);
+    background: var(--tg-hover-bg);
+}
+
+html.uk-vue-app .mgrid .mgrid-paging-item.ui-state-disabled {
+    opacity: 0.4;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Sheet tabs
+   ═══════════════════════════════════════════════════════════════ */
+html.uk-vue-app .mgrid-sheet-nav {
+    top: -36px;
+    left: 12px;
+    height: 36px;
+}
+
+html.uk-vue-app .mgrid-sheet-button {
+    line-height: 28px;
+    margin: 0 3px;
+    padding: 0 14px;
+    min-width: 72px;
+    width: auto;
+    border-radius: var(--tg-radius-sm) var(--tg-radius-sm) 0 0;
+    border: 1px solid var(--tg-cell-border);
+    border-bottom: none;
+    background: var(--tg-cell-bg-alt);
+    color: var(--uk-app-text-muted, #5c6568);
+    font-size: var(--tg-font-size-sm);
+    font-weight: 500;
+}
+
+html.uk-vue-app .mgrid-sheet-button:not(.ui-state-active):hover {
+    background: var(--tg-hover-bg);
+    color: var(--uk-app-text, #1b1b1b);
+    border-color: var(--tg-cell-border);
+}
+
+html.uk-vue-app .mgrid-sheet-button.ui-state-active {
+    background: var(--uk-app-surface, #fff);
+    color: var(--uk-app-text, #1b1b1b);
+    border-color: var(--tg-cell-border);
+    border-bottom-color: var(--uk-app-surface, #fff);
+    font-weight: 600;
+    box-shadow: inset 0 -2px 0 var(--tg-accent);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Column filter popup — màu UK; layout giữ tgrid.scss (legacy)
+   ═══════════════════════════════════════════════════════════════ */
+html.uk-vue-app .mgrid-col-filter-content,
+html.uk-vue-app body > .mgrid-col-filter-content.tgrid-filter-popup-portal {
+    background: var(--tg-popup-bg);
+    border: 1px solid var(--tg-popup-border);
+    border-radius: var(--tg-radius);
+    box-shadow: var(--tg-popup-shadow);
+}
+
+html.uk-vue-app .filter-sort-panel .filter-sort-item:hover {
+    background: var(--tg-hover-bg);
+}
+
+html.uk-vue-app .filter-sort-panel .filter-sort-item.selected {
+    background: var(--tg-selected-bg);
+    color: var(--tg-selected-fg);
+    font-weight: 600;
+}
+
+html.uk-vue-app .filter-sort-panel .filter-sort-item.selected:hover {
+    background: var(--tg-selected-bg);
+}
+
+html.uk-vue-app .mgrid-col-filter-content .filter-clear-current .btn-clear-current,
+html.uk-vue-app body > .mgrid-col-filter-content .filter-clear-current .btn-clear-current {
+    color: var(--uk-app-text-muted, #5c6568);
+    background: var(--uk-app-surface, #fff);
+}
+
+html.uk-vue-app .mgrid-col-filter-content .filter-clear-current .btn-clear-current:hover,
+html.uk-vue-app body > .mgrid-col-filter-content .filter-clear-current .btn-clear-current:hover {
+    background: var(--tg-hover-bg);
+    color: var(--uk-app-text, #1b1b1b);
+}
+
+html.uk-vue-app .mgrid-col-filter-content .filter-clear-current .btn-filter-detail,
+html.uk-vue-app body > .mgrid-col-filter-content .filter-clear-current .btn-filter-detail {
+    color: var(--tg-accent, var(--uk-app-primary, #007c58));
+    background: color-mix(in srgb, var(--tg-accent, #007c58) 8%, #fff);
+    font-weight: 600;
+}
+
+html.uk-vue-app .mgrid-col-filter-content .filter-clear-current .btn-filter-detail:hover,
+html.uk-vue-app body > .mgrid-col-filter-content .filter-clear-current .btn-filter-detail:hover {
+    background: color-mix(in srgb, var(--tg-accent, #007c58) 14%, #fff);
+}
+
+html.uk-vue-app .mgrid-col-filter-content .filter-search input:focus,
+html.uk-vue-app body > .mgrid-col-filter-content .filter-search input:focus,
+html.uk-vue-app .mgrid-col-filter-content .filter-search-timeEditor input:focus,
+html.uk-vue-app body > .mgrid-col-filter-content .filter-search-timeEditor input:focus {
+    border-color: var(--tg-accent) !important;
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--tg-accent) 25%, transparent);
+    outline: none !important;
+}
+
+html.uk-vue-app .filter-item {
+    height: var(--tg-filter-item-height, 30px);
+    min-height: var(--tg-filter-item-height, 30px);
+    max-height: var(--tg-filter-item-height, 30px);
+    font-size: var(--tg-font-size-sm);
+}
+
+html.uk-vue-app .mgrid-col-filter-content .filter-item .checkbox-wrapper,
+html.uk-vue-app .mgrid-col-filter-content .filter-item .checkbox-wrapper.nts-input,
+html.uk-vue-app .mgrid-col-filter-content .filter-item .nts-input.checkbox-wrapper,
+html.uk-vue-app body > .mgrid-col-filter-content .filter-item .checkbox-wrapper,
+html.uk-vue-app body > .mgrid-col-filter-content .filter-item .checkbox-wrapper.nts-input,
+html.uk-vue-app body > .mgrid-col-filter-content .filter-item .nts-input.checkbox-wrapper {
+    padding: 5px 10px 5px 0 !important;
+}
+
+html.uk-vue-app .mgrid-col-filter-content .filter-item .checkbox-wrapper input[type='checkbox'] + span,
+html.uk-vue-app body > .mgrid-col-filter-content .filter-item .checkbox-wrapper input[type='checkbox'] + span {
+    padding-left: 26px !important;
+    line-height: 20px;
+}
+
+html.uk-vue-app .date-filter-tree > .filter-item .checkbox-wrapper {
+    margin-left: 0 !important;
+    padding-left: 0 !important;
+}
+
+html.uk-vue-app .date-filter-tree > .filter-item::before,
+html.uk-vue-app .date-filter-tree > .filter-item::after,
+html.uk-vue-app .date-filter-tree .month-node > .filter-group-children > .filter-item::before,
+html.uk-vue-app .date-filter-tree .month-node > .filter-group-children > .filter-item::after {
+    border-color: var(--uk-app-border-strong, #d0d0d0);
+    opacity: 0.5;
+}
+
+html.uk-vue-app .filter-list:not(.date-filter-tree) .filter-item::before,
+html.uk-vue-app .filter-list:not(.date-filter-tree) .filter-item::after {
+    border-color: var(--uk-app-border-strong, #d0d0d0);
+    opacity: 0.5;
+}
+
+html.uk-vue-app .date-filter-tree .tree-node > .filter-item::after,
+html.uk-vue-app .date-filter-tree .tree-node > .filter-item::before,
+html.uk-vue-app .date-filter-tree > .tree-node.year-node:not(:last-child)::before,
+html.uk-vue-app .date-filter-tree .year-node > .filter-group-children > .tree-node.month-node:not(:last-child)::before,
+html.uk-vue-app .date-filter-tree .year-node > .filter-group-children > .tree-node.month-node:last-child::before,
+html.uk-vue-app .date-filter-tree .year-node > .filter-group-children > .tree-node.month-node:only-child::before {
+    border-color: var(--uk-app-border-strong, #d0d0d0);
+    opacity: 0.5;
+}
+
+/* L0 base.css — xem _tgrid-filter-popup-compact.scss (chỉ height leak) */
+
+/* filter detail dialog */
+html.uk-vue-app .filter-detail-content {
+    gap: 14px;
+}
+
+html.uk-vue-app .filter-option-select label,
+html.uk-vue-app .filter-value-input label,
+html.uk-vue-app .filter-range-item label {
+    font-size: var(--tg-font-size-sm);
+    font-weight: 600;
+    color: var(--uk-app-text-muted, #5c6568);
+}
+
+html.uk-vue-app .filter-text-input {
+    padding: 8px 12px;
+    border: 1px solid var(--tg-cell-border);
+    border-radius: var(--tg-radius-sm);
+    font-size: var(--tg-font-size);
+}
+
+html.uk-vue-app .filter-text-input:focus {
+    border-color: var(--tg-accent);
+    outline: none;
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--tg-accent) 20%, transparent);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Tooltip · misc
+   ═══════════════════════════════════════════════════════════════ */
+html.uk-vue-app .nts-tgrid .tgrid-cell-tooltip,
+html.uk-vue-app .nts-tgrid .gtt-cell-overflow-tooltip {
+    font-size: var(--tg-font-size-sm);
+}
+
+html.uk-vue-app .mgrid .mgrid-fixed-line,
+html.uk-vue-app .mgrid .mgrid-line {
+    width: 3px;
+    background: transparent;
+}
+
+/* legacy — chỉ con trỏ ew-resize, không vẽ thanh dọc sáng trên header tối */
+html.uk-vue-app .mgrid .mgrid-fixed-line:hover,
+html.uk-vue-app .mgrid .mgrid-line:hover {
+    background: transparent;
+}
+
+html.uk-vue-app .mgrid .mgrid-header td.ui-state-hover {
+    background-color: var(--tg-header-bg) !important;
+}
+
+html.uk-vue-app .mgrid-error-message {
+    border-radius: 0;
+    border: 1px solid var(--tg-cell-error-border);
+    background: var(--tg-cell-error-bg);
+    color: var(--uk-app-text, #1b1b1b);
+    padding: 6px 8px;
+    font-size: var(--tg-font-size-sm);
+}
+
+/* legacy tgrid.scss / _mgrid-port.scss — grid shell の角丸のみ無効化（filter popup は除外） */
+html.uk-vue-app .nts-tgrid.mgrid,
+html.uk-vue-app .nts-tgrid.mgrid * {
+    border-radius: 0 !important;
+}

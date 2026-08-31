@@ -1,0 +1,26 @@
+{
+  "$schema": "fd-api-fixture",
+  "endpoint": "GET /api/v1/form/variables",
+  "note": "UI fixture · variable registry mapped to BCTC — class C",
+  "asOf": "2026-06-30",
+  "periodId": "2026-Q2",
+  "data": {
+    "sourceClass": "C",
+    "source": "BCTC field map · formula whitelist",
+    "how": "GET variables with BCTC line reference",
+    "variables": [
+      { "code": "DoanhThu", "displayName": "Doanh thu", "type": "money", "source": "BCTC", "bctcRef": "B02 dòng 01" },
+      { "code": "CA", "displayName": "Tài sản ngắn hạn", "type": "money", "source": "BCTC", "bctcRef": "B01" },
+      { "code": "CL", "displayName": "Nợ ngắn hạn", "type": "money", "source": "BCTC", "bctcRef": "B01" },
+      { "code": "LNST", "displayName": "Lợi nhuận sau thuế", "type": "money", "source": "BCTC", "bctcRef": "B02" }
+    ],
+    "links": {
+      "feedsDecision": ["MAIN-FORM-01", "MAIN-FORM-02"],
+      "fedByIntake": ["MAIN-DATA-02"],
+      "setting": ["SET-FORM-01"]
+    }
+  },
+  "errors": [
+    { "code": "ERR_VAR_NO_BCTC_REF", "fields": ["bctcRef"] }
+  ]
+}

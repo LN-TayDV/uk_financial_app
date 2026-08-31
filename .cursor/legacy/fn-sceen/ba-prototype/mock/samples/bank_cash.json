@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0",
+  "orgTaxId": "0123456789",
+  "periodId": "2026-Q2",
+  "currency": "VND",
+  "cheDoKeToan": "TT133",
+  "exportedAt": "2026-07-11T09:00:00+07:00",
+  "sourceSystem": "Excel-Demo",
+  "totalAvailable": 154230000000,
+  "accounts": [
+    {
+      "accountId": "ACC-VCB-1",
+      "bankName": "Vietcombank",
+      "accountNo": "1234567890",
+      "balance": 80000000000,
+      "asOf": "2026-07-11"
+    },
+    {
+      "accountId": "ACC-TCB-1",
+      "bankName": "Techcombank",
+      "accountNo": "9876543210",
+      "balance": 70000000000,
+      "asOf": "2026-07-11"
+    },
+    {
+      "accountId": "ACC-CASH",
+      "bankName": "Quỹ tiền mặt",
+      "accountNo": "CASH",
+      "balance": 4230000000,
+      "asOf": "2026-07-11"
+    }
+  ],
+  "transactions": [
+    {
+      "txnId": "T1",
+      "accountId": "ACC-VCB-1",
+      "txnDate": "2026-07-10",
+      "description": "Thu tiền KH A",
+      "inAmount": 500000000,
+      "outAmount": 0
+    },
+    {
+      "txnId": "T2",
+      "accountId": "ACC-VCB-1",
+      "txnDate": "2026-07-10",
+      "description": "Chi NCC",
+      "inAmount": 0,
+      "outAmount": 120000000
+    },
+    {
+      "txnId": "T3",
+      "accountId": "ACC-TCB-1",
+      "txnDate": "2026-07-09",
+      "description": "Thu chuyển khoản",
+      "inAmount": 300000000,
+      "outAmount": 0
+    }
+  ]
+}

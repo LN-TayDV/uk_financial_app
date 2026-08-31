@@ -1,0 +1,581 @@
+/**
+ * Grid / Tree / Table — base layout chung（legacy base.web 準拠）
+ *
+ * 階層: L1 base（本ファイル）→ scroll-layout/* → shim/* → L2 theme
+ * 親→子: custom-element host → shell → headertable / scrolldiv → table → cell
+ * サイズ: grid/gtt-shell-size.ts — width / rows / height
+ */
+@use '../theme/hr-tokens' as hr;
+@use '../theme/hr-mixins' as hr-mixins;
+@use 'vendor-ignite-reset' as vendor;
+@use 'gridlist-selection.shim' as grid-sel;
+@use 'scroll-layout/gridlist-scroll-layout' as gridlist-scroll;
+@use 'scroll-layout/treegrid-scroll-layout' as treegrid-scroll;
+@use 'scroll-layout/tree-scroll-layout' as tree-scroll;
+@use 'scroll-layout/fixed-table-scroll-layout' as fixed-table-scroll;
+@use 'iggrid-header-chrome' as header-chrome;
+@use 'grid-cell-padding' as grid-cell;
+@use 'grid-rowselector-column' as grid-rs;
+
+/* ── Tokens（legacy ROW_HEIGHT 30px 系） ───────────────── */
+$gtt-row-height: 30px !default;
+$gtt-header-height: 30px !default;
+$gtt-expander-size: 14px !default;
+$gtt-rowselector-width: 40px !default;
+$gtt-search-tree-min-width: 280px !default;
+$gtt-radius: var(--uk-app-radius-lg, hr.$hr-radius-lg) !default;
+
+/* ── Global utility — legacy _ntsgrid.scss ─────────────── */
+.text-limited {
+    white-space: nowrap;
+}
+
+/* ── Vue custom-element host ───────────────────────────── */
+@mixin gtt-vue-host-inline($align: top, $width: auto) {
+    display: inline-block;
+    width: $width;
+    max-width: 100%;
+    vertical-align: $align;
+}
+
+/** TREE & GRID 共通ホスト — 親 card へ伸びない */
+@mixin gtt-shell-host($tag, $align: top) {
+    #{$tag} {
+        @include gtt-vue-host-inline($align);
+        flex: 0 0 auto;
+        align-self: flex-start;
+    }
+}
+
+/** 幅確定シェル — inline px / CSS 変数と併用 */
+@mixin gtt-shell-size-lock($host, $has-class: 'gtt-shell-has-size') {
+    #{$host}.#{$has-class} {
+        flex: 0 0 auto;
+        align-self: flex-start;
+        max-width: 100%;
+    }
+}
+
+@mixin gtt-vue-host-flex-column($align: top) {
+    display: inline-flex;
+    flex-direction: column;
+    max-width: 100%;
+    vertical-align: $align;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+/* ── Khung ngoài（border · radius） ───────────────────── */
+@mixin gtt-frame-box($bg: hr.$hr-bg-surface) {
+    border: 1px solid hr.$hr-border-pale;
+    border-radius: $gtt-radius;
+    background: $bg;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+@mixin gtt-frame-focus-ring() {
+    &:focus,
+    &:focus-within {
+        outline: none !important;
+        border-color: hr.$hr-focus-input !important;
+        box-shadow: inset 0 0 0 2px hr.$hr-focus-input-ring !important;
+    }
+}
+
+/* ── Hàng / ô igGrid ─────────────────────────────────── */
+@mixin gtt-iggrid-table-rows($row-h: $gtt-row-height) {
+    tr.ui-iggrid-headerrow,
+    tr.ui-iggrid-record {
+        height: $row-h;
+        max-height: $row-h;
+    }
+
+    th,
+    td {
+        box-sizing: border-box;
+        vertical-align: middle;
+    }
+}
+
+/* ── text-limited — legacy listbox / listbox-hiring ───── */
+@mixin gtt-cell-text-limited($table-root) {
+    #{$table-root} td.text-limited,
+    #{$table-root} td.nts-column.text-limited {
+        max-width: 0;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+
+    #{$table-root} td.nts-column:not(.text-limited) {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    #{$table-root} td.nts-column > span {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        vertical-align: middle;
+    }
+}
+
+/* ── igGrid 本文 — legacy white-space:pre を上書き・行高固定 ─ */
+@mixin gtt-iggrid-scrolldiv-ellipsis($host: '.ui-iggrid.nts-gridlist') {
+    #{$host} > .ui-iggrid-scrolldiv > table.ui-iggrid-table {
+        table-layout: fixed;
+        width: 100%;
+        box-sizing: border-box;
+
+        tbody tr.ui-iggrid-record td {
+            height: $gtt-row-height;
+            max-height: $gtt-row-height;
+            line-height: $gtt-row-height;
+            overflow: hidden;
+            vertical-align: middle;
+            box-sizing: border-box;
+            white-space: nowrap !important;
+            text-overflow: ellipsis;
+        }
+    }
+
+    @include gtt-cell-text-limited('#{$host} > .ui-iggrid-scrolldiv > table.ui-iggrid-table');
+}
+
+/* ── 省略 tooltip — 共通（L1）· TGrid alias .tgrid-cell-tooltip ─ */
+@mixin gtt-cell-overflow-tooltip() {
+    --gtt-cell-tooltip-bg: #ffffcc;
+    --gtt-cell-tooltip-border: #e9d9a7;
+    --gtt-cell-tooltip-fg: var(--uk-app-text, #1b1b1b);
+    --gtt-cell-tooltip-z: 120100;
+
+    background: var(--gtt-cell-tooltip-bg);
+    color: var(--gtt-cell-tooltip-fg);
+    border: 1px solid var(--gtt-cell-tooltip-border);
+    border-radius: 0;
+    padding: 3px 6px;
+    font-size: 12px;
+    white-space: normal;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    text-align: left;
+    box-shadow: none;
+    pointer-events: none;
+    box-sizing: border-box;
+    line-height: 1.35;
+    width: max-content;
+}
+
+.gtt-cell-overflow-tooltip,
+.tgrid-cell-tooltip {
+    @include gtt-cell-overflow-tooltip();
+}
+
+/* ── Khoảng cách phần tử kế tiếp ─────────────────────── */
+@mixin gtt-sibling-spacing($host-tag) {
+    #{$host-tag} + * {
+        margin-top: 10px;
+    }
+}
+
+/* ── igGrid scroll shell（headertable + scrolldiv） ───── */
+@mixin gtt-iggrid-scroll-chrome($host) {
+    #{$host} > .ui-iggrid-headertable {
+        flex-shrink: 0;
+        width: calc(100% - var(--iggrid-header-scroll-gutter, 0px));
+        max-width: calc(100% - var(--iggrid-header-scroll-gutter, 0px));
+        table-layout: fixed;
+        border-collapse: collapse;
+        border-spacing: 0;
+        box-sizing: border-box;
+    }
+
+    #{$host} > .ui-iggrid-scrolldiv {
+        flex: 1 1 auto;
+        min-height: 0;
+        background-color: hr.$hr-bg-surface;
+        @include hr-mixins.hr-scrollbar-inset-edge;
+    }
+}
+
+/* ── igGrid component — selection + scroll + header + pad ─ */
+@mixin gtt-iggrid-component-base(
+    $host,
+    $rowselector-important: true,
+    $with-header-chrome: true,
+    $padding-host: null
+) {
+    @include grid-sel.gridlist-selection-shim($host);
+    @include gridlist-scroll.iggrid-scroll-inset($host);
+    @if $with-header-chrome {
+        @include header-chrome.iggrid-header-chrome($host, $gtt-header-height);
+    }
+    @if $padding-host {
+        @include grid-cell.grid-cell-padding-x($padding-host);
+    } @else {
+        @include grid-cell.grid-cell-padding-x($host);
+    }
+    @include grid-rs.grid-rowselector-column($host, $rowselector-important);
+}
+
+/* ── GridList shell ────────────────────────────────────── */
+@mixin gtt-gridlist-shell($host: '.nts-gridlist.ui-iggrid') {
+    #{$host} {
+        @include gtt-frame-box();
+        @include gtt-frame-focus-ring();
+    }
+
+    #{$host} table.ui-iggrid-headertable,
+    #{$host} table.ui-iggrid-table {
+        @include gtt-iggrid-table-rows();
+    }
+}
+
+/* ── Listbox table mode（show-header: false） ───────────── */
+@mixin gtt-listbox-table-base($table-root: '.ntsListBox.ui-iggrid-table') {
+    #{$table-root} {
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+        overflow-y: visible;
+        table-layout: fixed;
+        width: 100%;
+        box-sizing: border-box;
+        border: none;
+
+        tbody tr {
+            height: $gtt-row-height;
+            max-height: $gtt-row-height;
+        }
+
+        tbody tr td {
+            height: $gtt-row-height;
+            max-height: $gtt-row-height;
+            line-height: $gtt-row-height;
+            overflow: hidden;
+            user-select: none;
+            cursor: default;
+            box-sizing: border-box;
+            border: 0 transparent;
+            vertical-align: middle;
+        }
+
+        .nts-column {
+            height: $gtt-row-height;
+            line-height: $gtt-row-height;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+    }
+
+    @include gtt-cell-text-limited($table-root);
+}
+
+/* ── Tree expander — CSS chevron（jQuery UI sprite 非依存） ── */
+@mixin gtt-tree-expander-icon($size: $gtt-expander-size, $inline-gap: null) {
+    .ui-igtree-expander,
+    .tree-expander {
+        @include vendor.hr-vendor-transparent-control;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: $size;
+        height: $size;
+        margin: 0;
+        padding: 0;
+        border-radius: 3px;
+        cursor: pointer;
+        color: hr.$hr-text-secondary;
+        box-sizing: border-box;
+        vertical-align: middle;
+        background-image: none !important;
+        text-indent: 0 !important;
+        overflow: visible;
+        font-size: 0;
+        line-height: 0;
+
+        @if $inline-gap != null {
+            margin-right: $inline-gap;
+        }
+
+        &::before {
+            content: '';
+            display: block;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 4px 0 4px 5px;
+            border-color: transparent transparent transparent currentColor;
+            transition: transform 0.15s ease, color 0.15s ease;
+            transform-origin: 35% 50%;
+        }
+
+        &[aria-expanded='true'],
+        &[data-exp='true'],
+        &.is-expanded {
+            &::before {
+                transform: rotate(90deg);
+            }
+        }
+
+        &:hover {
+            color: hr.$hr-text-primary;
+            background: hr.$hr-row-hover-bg !important;
+        }
+
+        &:focus-visible {
+            outline: 2px solid hr.$hr-focus-input;
+            outline-offset: 1px;
+        }
+    }
+
+    .tree-expander-empty {
+        display: inline-block;
+        width: $size;
+        height: $size;
+        flex-shrink: 0;
+        visibility: hidden;
+
+        @if $inline-gap != null {
+            margin-right: $inline-gap;
+        }
+    }
+}
+
+/* ── Tree データ行 — TreeGrid tbody 準拠（zebra · hover · 行高） ── */
+@mixin gtt-tree-data-row-zebra($row: '.tree-node-row') {
+    #{$row} {
+        background-color: hr.$hr-bg-surface;
+    }
+
+    .ui-igtree-root > .ui-igtree-node:nth-child(odd) > #{$row}:not(.ui-state-active),
+    .ui-igtree-node > ul > .ui-igtree-node:nth-child(odd) > #{$row}:not(.ui-state-active) {
+        background-color: hr.$hr-zebra-odd;
+    }
+
+    .ui-igtree-root > .ui-igtree-node:nth-child(even) > #{$row}:not(.ui-state-active),
+    .ui-igtree-node > ul > .ui-igtree-node:nth-child(even) > #{$row}:not(.ui-state-active) {
+        background-color: hr.$hr-zebra-even;
+    }
+}
+
+@mixin gtt-tree-grid-tbody-zebra($tr: 'tbody tr') {
+    #{$tr} {
+        background-color: hr.$hr-bg-surface;
+    }
+
+    #{$tr}:nth-child(odd):not([aria-selected='true']) {
+        background-color: hr.$hr-zebra-odd;
+    }
+
+    #{$tr}:nth-child(even):not([aria-selected='true']) {
+        background-color: hr.$hr-zebra-even;
+    }
+}
+
+@mixin gtt-tree-data-row-chrome($row-h: $gtt-row-height, $row: '.tree-node-row') {
+    @include gtt-tree-data-row-zebra($row);
+
+    #{$row} {
+        height: $row-h;
+        min-height: $row-h;
+        max-height: $row-h;
+        padding-left: 4px;
+        box-sizing: border-box;
+        transition: background-color 0.12s ease;
+
+        &:not(.ui-state-active):hover {
+            background: hr.$hr-row-hover-bg;
+        }
+
+        &.ui-state-active {
+            font-weight: normal;
+            box-shadow: none !important;
+
+            .ui-igtree-expander,
+            .tree-expander {
+                color: var(--hr-selected-color, #{hr.$hr-selected-color});
+            }
+        }
+    }
+}
+
+/* ── Tree shell（NtsTreeView / Tree DnD） ─────────────── */
+@mixin gtt-tree-shell(
+    $host: '.ig-tree-background.nts-tree-view, .ig-tree-background.nts-tree-dnd',
+    $expander-size: $gtt-expander-size
+) {
+    #{$host} {
+        @include gtt-frame-box();
+        outline: none;
+        display: inline-block;
+        vertical-align: top;
+        width: fit-content;
+        max-width: 100%;
+
+        &.ui-igtree {
+            padding-bottom: 0;
+            user-select: none;
+        }
+
+        .ui-igtree-root.tree-root {
+            padding: 0;
+            margin: 0;
+            border: 0;
+            list-style: none;
+            width: max-content;
+            max-width: 100%;
+        }
+
+        .ui-igtree-node {
+            position: relative;
+            list-style: none;
+            padding-top: 0;
+            padding-bottom: 0;
+            padding-left: 0;
+            margin-left: 0;
+            width: max-content;
+            max-width: 100%;
+        }
+
+        .ui-igtree-parentnode,
+        .ui-igtree-node-nochildren {
+            padding-left: 0 !important;
+            margin-left: 0 !important;
+        }
+
+        @include gtt-tree-expander-icon($expander-size, 2px);
+        @include gtt-tree-data-row-chrome($gtt-row-height);
+
+        /* 行レイアウト — expander inline（vendor absolute を打ち消す） */
+        .tree-node-row {
+            display: flex;
+            align-items: center;
+            width: max-content;
+            max-width: 100%;
+            box-sizing: border-box;
+            cursor: pointer;
+
+            .ui-igtree-expander {
+                position: static !important;
+                left: auto !important;
+                top: auto !important;
+                margin-top: 0 !important;
+                margin-left: 0 !important;
+                flex-shrink: 0;
+                overflow: visible !important;
+                z-index: 1;
+            }
+
+            .tree-expander-empty {
+                flex-shrink: 0;
+            }
+
+            .tree-node-label {
+                flex: 0 1 auto;
+                min-width: 0;
+                display: block;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                padding-right: 4px;
+                font-size: 13px;
+                font-family: 'Noto Sans JP', monospace, sans-serif;
+                line-height: $gtt-row-height;
+            }
+        }
+
+        /* 幅確定後のみ行を 100% にして選択ハイライトを通す */
+        &.gtt-tree-has-width {
+            > .ui-igtree-scrollbody,
+            .ui-igtree-root.tree-root,
+            .ui-igtree-node,
+            .ui-igtree-node > ul,
+            .tree-node-row {
+                width: 100%;
+            }
+
+            .tree-node-row .tree-node-label {
+                flex: 1;
+            }
+        }
+
+        .ui-igtree-node > ul {
+            display: block;
+            width: max-content;
+            max-width: 100%;
+            padding-left: 0;
+            margin-left: 0;
+            list-style: none;
+        }
+
+        .ui-igtree-parentnode > ul {
+            margin-top: 0;
+            margin-bottom: 0;
+        }
+
+        > .ui-igtree-scrollbody {
+            display: block;
+            padding-left: 0;
+            width: max-content;
+            max-width: 100%;
+            @include hr-mixins.hr-scrollbar-inset-edge;
+        }
+    }
+}
+
+/* ── SearchBox + Tree スタック幅 ───────────────────────── */
+@mixin gtt-search-tree-stack($min-width: $gtt-search-tree-min-width) {
+    nts-search-box:has(+ nts-tree-view),
+    nts-search-box:has(+ nts-tree-drag-drop) {
+        display: block;
+        width: fit-content;
+        max-width: 100%;
+        min-width: $min-width;
+        box-sizing: border-box;
+    }
+
+    nts-search-box + nts-tree-view,
+    nts-search-box + nts-tree-drag-drop {
+        display: block;
+        width: fit-content;
+        max-width: 100%;
+        min-width: $min-width;
+        margin-top: 0;
+        box-sizing: border-box;
+    }
+}
+
+/* ── SearchBox + GridList 幅揃え ───────────────────────── */
+@mixin gtt-search-gridlist-stack() {
+    nts-search-box + nts-grid-list {
+        margin-top: 0;
+        display: inline-flex;
+        flex-direction: column;
+        align-items: stretch;
+        width: fit-content;
+        max-width: 100%;
+        vertical-align: top;
+    }
+}
+
+/* Re-export scroll mixins（shim から参照しやすく） */
+@mixin gtt-tree-scroll-inset(
+    $host: '.ig-tree-background.nts-tree-view, .ig-tree-background.nts-tree-dnd'
+) {
+    @include tree-scroll.tree-scroll-inset($host);
+}
+
+@mixin gtt-treegrid-scroll-inset($host) {
+    @include treegrid-scroll.treegrid-scroll-inset($host);
+}
+
+@mixin gtt-fixed-table-scroll-inset($host) {
+    @include fixed-table-scroll.fixed-table-scroll-inset($host);
+}

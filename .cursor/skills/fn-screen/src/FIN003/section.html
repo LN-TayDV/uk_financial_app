@@ -1,0 +1,368 @@
+<section class="screen-section dd-cash" data-dd-role="decision" data-fin="FIN003" id="MAIN-CF-02">
+<header class="topbar">
+<div class="crumbs"><strong>Công ty TNHH Demo ABC</strong> · Dòng tiền → Dự báo</div>
+<div class="right">
+<a class="badge badge-muted" href="#SET-SYS-05" title="Đổi kỳ phân tích">2026-Q2 ✎</a>
+<span class="badge badge-cert">Minh họa</span>
+<span>CFO</span>
+</div>
+</header>
+<main class="content">
+<header class="dd-header">
+<p class="dd-header__kicker">Câu hỏi đang xem</p>
+<h1>Doanh nghiệp có đủ dòng tiền để đáp ứng nghĩa vụ trong 13 tuần tới không?</h1>
+</header>
+<div aria-label="Khối lấy số CF-02 — horizon 13W" class="period-bar fd-timebar" data-fd-controls="preset,ngay-tham-chieu,range" data-fd-default-grain="W" data-fd-default-mode="RANGE" data-fd-default-preset="13W" data-fd-fetch="1" data-fd-formula-refs="#12 Quick · #173 Runway (tuỳ chọn)" data-fd-grains="W,D,M" data-fd-l1="keep" data-fd-label-ngay-tham-chieu="Ngày tham chiếu" data-fd-label-preset="Kỳ xem nhanh" data-fd-label-range="Kỳ dự báo" data-fd-row="2" data-fd-timebar="">
+<div class="fd-timebar__fetch" data-fd-time-fetch="">
+<div class="fd-timebar__field" data-fd-ctrl="preset" data-fd-ctrl-kind="chip" data-fd-ctrl-name="Kỳ xem nhanh" data-fd-time-show="RANGE">
+<span class="fd-timebar__label">Kỳ xem nhanh</span>
+<div aria-label="Kỳ xem nhanh — đổi cửa sổ chuỗi và Vị thế số" class="fd-timebar__presets" role="group">
+<button class="btn" data-fd-time-preset="4W" type="button">4 tuần</button>
+<button class="btn btn-primary" data-fd-time-preset="13W" type="button">13 tuần</button>
+<button class="btn" data-fd-time-preset="90D" type="button">90 ngày</button>
+</div>
+</div>
+<label class="fd-timebar__field fd-timebar__grain" data-fd-ctrl="grain" data-fd-ctrl-kind="select" data-fd-ctrl-name="Đơn vị kỳ">
+<span class="fd-timebar__label">Đơn vị kỳ</span>
+<select aria-label="Đơn vị kỳ — grain cột chuỗi" data-fd-time="grain">
+<option value="D">Ngày</option>
+<option selected="" value="W">Tuần</option>
+<option value="M">Tháng</option>
+</select>
+</label>
+<label class="fd-timebar__field" data-fd-ctrl="mode" data-fd-ctrl-kind="select" data-fd-ctrl-name="Cách lấy số" hidden="">
+<span class="fd-timebar__label">Cách lấy số</span>
+<select aria-label="Cách lấy số" data-fd-time="mode">
+<option value="SINGLE">Một mốc</option>
+<option selected="" value="RANGE">Theo chuỗi</option>
+<option value="COMPARE">So sánh</option>
+</select>
+</label>
+<label class="fd-timebar__field" data-fd-ctrl="ngay-tham-chieu" data-fd-ctrl-kind="date" data-fd-ctrl-name="Ngày tham chiếu">
+<span class="fd-timebar__label">Ngày tham chiếu</span>
+<input aria-label="Ngày tham chiếu — số vị thế tại mốc" data-fd-time="ngay-tham-chieu" type="date" value="2026-06-30"/>
+</label>
+<div class="fd-timebar__field fd-daterange" data-fd-ctrl="range" data-fd-ctrl-kind="date-range" data-fd-ctrl-name="Kỳ dự báo" data-fd-time-show="RANGE">
+<span class="fd-timebar__label">Kỳ dự báo</span>
+<div class="fd-daterange__inputs">
+<label>
+<input aria-label="Đầu Kỳ dự báo" data-fd-time="from" type="date" value="2026-03-31"/>
+</label>
+<span aria-hidden="true" class="sep">→</span>
+<label>
+<input aria-label="Cuối Kỳ dự báo" data-fd-time="to" type="date" value="2026-06-30"/>
+</label>
+</div>
+</div>
+<button class="btn btn-primary fd-timebar__apply" data-fd-ctrl-kind="button" data-fd-ctrl-name="Áp dụng" data-fd-time-apply="" title="Commit timebar — làm mới toàn bộ số/chart trên màn" type="button">Áp dụng</button>
+</div>
+<p aria-live="polite" class="fd-timebar__status" data-fd-ctrl-kind="text" data-fd-time-status=""></p>
+</div>
+<section aria-label="Tình hình dự báo" class="dd-section">
+<h2 class="dd-section__title">Vị thế dòng tiền dự kiến</h2>
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>Bảng dữ liệu</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap">
+<table class="dd-position dd-position--focus" data-fd-position="cf02-twcf">
+<thead>
+<tr><th>Chỉ số</th><th>Giá trị</th><th>Ngưỡng</th><th>Khoảng lệch</th><th>Trạng thái</th></tr>
+</thead>
+<tbody id="cf02-position-body">
+<tr class="dd-row--focus" data-fd-twcf="variance" title="TWCF weekly variance: actual vs prior forecast (collections)">
+<td><span class="fd-focus-tag">Ưu tiên</span> Lệch thu tuần −1 vs dự báo</td>
+<td class="num"><strong>−12%</strong></td>
+<td class="num">≤ 10%</td>
+<td class="num neg">−2 đv</td>
+<td class="neg">Variance vượt</td>
+</tr>
+<tr data-fd-twcf="driver" title="TWCF / Nilus: decompose variance by driver (collections DSO, AP, debt)">
+<td>Driver variance W−1</td>
+<td class="num"><strong>Số ngày thu tiền bình quân (DSO) +3 ngày</strong></td>
+<td class="num">≈ 80% lệch thu</td>
+<td class="num neg">Thu chậm Top khách</td>
+<td class="neg">Siết collections</td>
+</tr>
+<tr data-fd-twcf="min-cash" title="13W trough vs SET-CF-02 safety floor (Miller-Orr 2,31 tỷ)">
+<td>Đáy tiền 13W vs ngưỡng TM</td>
+<td class="num"><strong id="cf02-pos-low">—</strong></td>
+<td class="num" id="cf02-policy-floor">≥ 2,31 tỷ (ngưỡng an toàn)</td>
+<td class="num" id="cf02-pos-gap">—</td>
+<td class="pos" id="cf02-pos-st">Đo khi Áp dụng</td>
+</tr>
+</tbody>
+</table>
+</div></div></div>
+<div aria-live="polite" class="fd-evidence-host" id="cf02-evidence-strip" style="margin-top:0.55rem"></div>
+<aside aria-label="Kết luận" class="fd-primary-focus">
+<p class="fd-primary-focus__belong">Việc cần làm</p>
+<h3 class="fd-primary-focus__title">Thu thực tế thấp hơn dự báo khoảng 12% chủ yếu vì khách trả chậm — siết thu trước khi vay hoặc chi lớn trên chuỗi 13 tuần.</h3>
+<div class="fd-primary-focus__body">
+<ol class="fd-focus-list">
+<li>Lệch thu tuần trước khoảng <strong>−12%</strong> so với dự báo — cần phân rã nguyên nhân, không dừng ở mức «thiếu thu».</li>
+<li>Khách trả chậm thêm khoảng <strong>3 ngày</strong> giải thích phần lớn (~80%) lệch thu; phần còn lại liên quan lịch phải trả.</li>
+<li>Việc tiếp: siết Top khách trên Công nợ; cập nhật giả định thu tại kịch bản dự báo; chỉ vay/chi lớn khi lệch ≤10% và đáy tiền ≥ ngưỡng an toàn 2,31 tỷ.</li>
+</ol>
+</div>
+<div class="fd-primary-focus__actions">
+<button class="btn btn-primary" data-fd-open-sim="" type="button">Mở bàn kịch bản</button>
+<button class="btn" data-fd-open-sim="" data-fd-sim-tab="thantrong" type="button">Thử kịch bản thu chậm</button>
+<button class="btn" data-fd-result="" type="button">Kết quả</button>
+<button class="btn" data-fd-guide="" type="button">Hướng dẫn</button>
+</div>
+</aside>
+</section>
+<section aria-label="Thử kịch bản" class="dd-sim" data-fd-sim-cta="Mở bàn kịch bản" data-fd-sim-panel="" data-fd-sim-title="Bàn kịch bản dòng tiền 13 tuần">
+<h3>Chọn kịch bản dòng tiền</h3>
+<div class="tabs" id="cf02-tabs">
+<button class="tab active" data-tab="coso" type="button">Cơ sở</button>
+<button class="tab" data-tab="thantrong" type="button">Thận trọng</button>
+<button class="tab" data-tab="lacquan" type="button">Lạc quan</button>
+<button class="tab" data-tab="stressap" type="button">Áp lực phải trả</button>
+</div>
+<p class="dd-impact__title">Trước / sau giả định</p>
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>Bảng dữ liệu</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap">
+<table aria-label="Before After Impact CF-02" class="dd-impact">
+<thead>
+<tr><th>Chỉ số</th><th>Trước</th><th>Sau</th><th>Thay đổi</th></tr>
+</thead>
+<tbody id="cf02-impact-body">
+<tr><td>Đáy 13W</td><td class="num">144,93 tỷ</td><td class="num" data-fd-after="trough">144,93 tỷ</td><td class="num" data-fd-delta="trough">—</td></tr>
+<tr><td>Ngưỡng an toàn (kịch bản)</td><td class="num">2,31 tỷ</td><td class="num" data-fd-after="floor">2,31 tỷ</td><td class="num" data-fd-delta="floor">—</td></tr>
+<tr><td>So với Cơ sở</td><td class="num">—</td><td class="num" data-fd-after="var">—</td><td class="num" data-fd-delta="var">—</td></tr>
+</tbody>
+</table>
+</div></div></div>
+<div aria-hidden="true" class="biz-read biz-read--ok" hidden="" id="cf02-scenario-banner"></div>
+<div aria-live="polite" class="px-impact" hidden="" id="cf02-impact-explain"></div>
+<div class="fd-sim-actions toolbar" data-fd-sim-actions="" style="margin:0.55rem 0 0;padding:0;border:0;box-shadow:none;background:transparent">
+<button class="btn" id="cf02-btn-run" type="button">Chạy lại mô phỏng</button>
+<button class="btn" data-fd-honest="Lưu phiên bản minh họa — chưa ghi hồ sơ thật." id="cf02-btn-save" type="button">Lưu (minh họa)</button>
+<span class="badge badge-muted" id="cf02-status" style="display:none"></span>
+</div>
+</section>
+<section aria-label="Xu hướng 13 tuần" class="dd-section fd-l1-board" data-fd-surface="trend-13w">
+<h2 class="dd-section__title">Số dư dự kiến từng tuần (kiểm chứng)</h2>
+<div class="split fd-viz-pair" data-fd-pair="table-chart" data-fd-vtable-label="Số dư dự kiến 13 tuần">
+<div class="fd-viz-pair__table">
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>Bảng dữ liệu</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap"><table class="data">
+<thead>
+<tr><th>Tuần</th><th>Thu dự kiến</th><th>Chi dự kiến</th><th>Số dư cuối</th><th>Δ tuần</th></tr>
+</thead>
+<tbody id="cf02-live-weeks-body">
+<tr><td>W1</td><td class="num">8,2</td><td class="num">7,1</td><td class="num">152,1</td><td class="num pos">+1,1</td></tr>
+<tr><td>W2</td><td class="num">7,8</td><td class="num">7,4</td><td class="num">152,5</td><td class="num pos">+0,4</td></tr>
+<tr><td>W3</td><td class="num">8,0</td><td class="num">7,6</td><td class="num">152,9</td><td class="num pos">+0,4</td></tr>
+<tr><td>W4</td><td class="num">7,5</td><td class="num">8,0</td><td class="num">152,4</td><td class="num neg">−0,5</td></tr>
+<tr><td>W5</td><td class="num">8,4</td><td class="num">7,2</td><td class="num">153,6</td><td class="num pos">+1,2</td></tr>
+<tr><td>W6</td><td class="num">7,9</td><td class="num">7,5</td><td class="num">154,0</td><td class="num pos">+0,4</td></tr>
+<tr><td>W7</td><td class="num">8,1</td><td class="num">7,8</td><td class="num">154,3</td><td class="num pos">+0,3</td></tr>
+<tr><td>W8</td><td class="num">7,6</td><td class="num">8,1</td><td class="num">153,8</td><td class="num neg">−0,5</td></tr>
+<tr><td>W9</td><td class="num">8,3</td><td class="num">7,4</td><td class="num">154,7</td><td class="num pos">+0,9</td></tr>
+<tr><td>W10</td><td class="num">7,7</td><td class="num">7,9</td><td class="num">154,5</td><td class="num neg">−0,2</td></tr>
+<tr><td>W11</td><td class="num">8,0</td><td class="num">7,6</td><td class="num">154,9</td><td class="num pos">+0,4</td></tr>
+<tr><td>W12</td><td class="num">7,4</td><td class="num">8,2</td><td class="num">154,1</td><td class="num neg">−0,8</td></tr>
+<tr><td><strong>W13</strong></td><td class="num">8,2</td><td class="num">7,5</td><td class="num"><strong>154,8</strong></td><td class="num pos">+0,7</td></tr>
+</tbody>
+</table></div></div></div>
+</div>
+<div class="fd-viz-pair__chart">
+<div class="card">
+<div class="card-b">
+<p class="fd-chart-caption">Số dư dự kiến 13 tuần</p>
+<div class="chart-box" data-fd-chart="pair" style="height:200px">
+<div aria-label="Số dư dự kiến 13 tuần" class="chart-host lg" id="ech-chart-18" role="img" style="height:200px"></div>
+</div>
+<div class="chart-legend">
+<span><span class="dot" style="background:var(--brand)"></span>Số dư dự kiến</span>
+<span><span class="dot" style="background:var(--danger)"></span>Ngưỡng an toàn</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<div aria-hidden="true" class="dd-actions" hidden="">
+<button class="btn btn-primary" data-fd-nav-hint="#MAIN-APAR-01" type="button">Kiểm tra công nợ khách ảnh hưởng tiền về</button>
+<button class="btn" data-fd-nav-hint="#MAIN-APAR-02" type="button">Xem lịch phải trả có dồn chi tuần gần</button>
+<button class="btn" data-fd-nav-hint="#MAIN-CF-01" type="button">Quay lại tiền khả dụng hiện tại</button>
+<button class="btn" data-fd-nav-hint="#MAIN-DATA-03" type="button">Làm mới số ngân hàng trước khi tin tuyệt đối</button>
+<a class="btn" href="#HOME-00">← Tình hình doanh nghiệp</a>
+</div>
+<div aria-hidden="true" class="page-title" hidden="">
+<div>
+<h1>Dự báo dòng tiền</h1>
+<p>Doanh nghiệp có duy trì được khả năng chi trả trong các kỳ tới không?</p>
+</div>
+</div>
+<div class="biz-read biz-read--ok" hidden=""></div>
+<div class="ri-meta-row" hidden=""></div>
+<div class="da-cf02-explore da-explore-inline" data-da="explore" data-da-static="cf02" hidden=""></div>
+<div class="panel show" id="panel-coso">
+<div class="biz-read biz-read--ok" hidden=""></div>
+<details class="vx-disclose"><summary>Chi tiết kỹ thuật phiên bản dự báo (chỉ khi cần)</summary></details>
+<div class="side-panel">
+<h3>Tóm tắt kịch bản</h3>
+<div class="x-card" style="margin-bottom:0.5rem"><div class="lbl">Số dư đầu kỳ</div><div class="val num">154.230.000.000 ₫</div></div>
+<div class="x-card" style="margin-bottom:0.5rem"><div class="lbl">Tổng thu dự kiến (13 tuần)</div><div class="val num pos">94.100.000.000 ₫</div></div>
+<div class="x-card" style="margin-bottom:0.5rem"><div class="lbl">Tổng chi dự kiến (13 tuần)</div><div class="val num neg">89.700.000.000 ₫</div></div>
+<div class="x-card" style="margin-bottom:0.5rem"><div class="lbl">Số dư cuối dự kiến</div><div class="val num pos">158.630.000.000 ₫</div></div>
+<div class="x-card kpi-ok" style="margin-bottom:0.5rem"><div class="lbl">Thiếu hụt so ngưỡng an toàn (kịch bản Cơ sở)</div><div class="val">Không có</div><div class="delta">Đáy tuần 34: 144,93 tỷ · so số theo nguồn 2,31 tỷ — kịch bản Cơ sở dùng ngưỡng gần số nguồn</div></div>
+<div class="x-card" style="margin-bottom:0.5rem"><div class="lbl">Thiếu hụt xấu nhất có thể (độ tin cậy cao) <span class="badge badge-analysis">Phân tích</span></div><div class="val num neg">4.100.000.000 ₫</div><div class="delta up">Đang giảm dần 12 tháng gần nhất</div></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:0.75rem 0"/>
+<h3>Số thực tế 12 tháng gần nhất</h3>
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>Bảng dữ liệu</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap">
+<table class="data">
+<thead><tr><th>Tháng</th><th>Số dư TB</th><th>Thiếu hụt xấu nhất ước lượng</th></tr></thead>
+<tbody>
+<tr><td>2025-07</td><td class="num">112 tỷ</td><td class="num">5,8 tỷ</td></tr>
+<tr><td>2025-08</td><td class="num">118 tỷ</td><td class="num">5,5 tỷ</td></tr>
+<tr><td>2025-09</td><td class="num">121 tỷ</td><td class="num">5,3 tỷ</td></tr>
+<tr><td>…</td><td>…</td><td>…</td></tr>
+<tr><td>2026-06</td><td class="num">154 tỷ</td><td class="num"><strong>4,1 tỷ</strong></td></tr>
+</tbody>
+</table>
+</div></div></div>
+<p style="font-size:0.72rem;color:var(--muted);margin:0.5rem 0 0">Số thực tế quá khứ không trộn vào dự báo phía trước.</p>
+</div>
+</div>
+<div class="panel" id="panel-thantrong">
+<div class="biz-read biz-read--warn" role="status"><p class="biz-read__kicker">Điều đang xem</p><h3>Kịch bản đang thử: Thận trọng</h3><p class="biz-read__section">Số CFO điều chỉnh so với số theo nguồn 2,31 tỷ</p><ul><li>Doanh thu giảm khoảng 15%</li><li>Khách hàng thanh toán chậm hơn 15 ngày</li><li>Chi phí vay tăng khoảng 1,5%</li><li>Ngưỡng TM scenario: <strong>2,0 tỷ</strong> (chênh −0,31 so nguồn)</li></ul><p class="biz-read__section">Ảnh hưởng dự kiến</p><ul><li>Số dư tiền thấp nhất: <strong>137,43 tỷ đồng</strong></li><li>Xuất hiện vào: <strong>Tuần thứ 34</strong></li><li>Thấp hơn kịch bản Cơ sở khoảng 15,5 tỷ đồng</li><li>So với ngưỡng scenario 2,0 tỷ: vẫn cao hơn</li></ul><p class="biz-read__verdict">Kết luận mô phỏng: Chưa vượt mức cảnh báo an toàn — cần theo dõi sát hơn Cơ sở.</p><p class="biz-read__note">Bản nháp mô phỏng · không chứng nhận · số theo nguồn vẫn 2,31 tỷ.</p></div>
+<div class="kpis">
+<div class="kpi"><div class="lbl">Số dư cuối kỳ dự kiến</div><div class="val num">143.130.000.000 ₫</div></div>
+<div class="kpi"><div class="lbl">Số dư thấp nhất · tuần 34</div><div class="val num">137.430.000.000 ₫</div></div>
+<div class="kpi"><div class="lbl">So với Cơ sở</div><div class="val num neg">−15.500.000.000 ₫</div></div>
+<div class="kpi"><div class="lbl">Ngưỡng an toàn</div><div class="val num">2.000.000.000 ₫</div><div class="delta up">Chưa chạm</div></div>
+</div>
+<div class="card" style="margin-bottom:0.85rem">
+<div class="card-h">Biểu đồ số dư dự kiến — Thận trọng</div>
+<div class="card-b">
+<div class="chart-box" style="height:200px">
+<div aria-label="Biểu đồ" class="chart-host lg" id="ech-chart-19" role="img" style="height:200px"></div>
+</div>
+<div class="chart-legend">
+<span><span class="dot" style="background:var(--warn)"></span>Số dư dự kiến (Thận trọng)</span>
+<span><span class="dot" style="background:var(--danger)"></span>Ngưỡng an toàn 2,0 tỷ</span>
+</div>
+</div>
+</div>
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>Bảng chi tiết 13 tuần — Thận trọng</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap"><table class="data">
+<thead><tr><th>Tuần</th><th>Thu dự kiến</th><th>Chi dự kiến</th><th>Số dư cuối</th><th>Δ tuần</th></tr></thead>
+<tbody>
+<tr><td>Tuần 28 (07–13/07)</td><td class="num pos">7.000.000.000</td><td class="num neg">5.500.000.000</td><td class="num">155.730.000.000</td><td class="pos">+1,5 tỷ</td></tr>
+<tr><td>Tuần 29</td><td class="num pos">5.800.000.000</td><td class="num neg">7.200.000.000</td><td class="num">154.330.000.000</td><td class="neg">−1,4 tỷ</td></tr>
+<tr><td>Tuần 30</td><td class="num pos">8.100.000.000</td><td class="num neg">4.300.000.000</td><td class="num">158.130.000.000</td><td class="pos">+3,8 tỷ</td></tr>
+<tr><td>Tuần 31</td><td class="num pos">4.400.000.000</td><td class="num neg">9.900.000.000</td><td class="num">152.630.000.000</td><td class="neg">−5,5 tỷ</td></tr>
+<tr><td>Tuần 32</td><td class="num pos">6.300.000.000</td><td class="num neg">6.600.000.000</td><td class="num">152.330.000.000</td><td class="neg">−0,3 tỷ</td></tr>
+<tr><td>Tuần 33</td><td class="num pos">3.500.000.000</td><td class="num neg">9.000.000.000</td><td class="num">146.830.000.000</td><td class="neg">−5,5 tỷ</td></tr>
+<tr><td>Tuần 34</td><td class="num pos">3.200.000.000</td><td class="num neg">12.600.000.000</td><td class="num">137.430.000.000</td><td class="neg">−9,4 tỷ</td></tr>
+<tr><td>Tuần 35</td><td class="num pos">9.500.000.000</td><td class="num neg">5.700.000.000</td><td class="num">141.230.000.000</td><td class="pos">+3,8 tỷ</td></tr>
+<tr><td>Tuần 36</td><td class="num pos">5.500.000.000</td><td class="num neg">4.900.000.000</td><td class="num">141.830.000.000</td><td class="pos">+0,6 tỷ</td></tr>
+<tr><td>Tuần 37</td><td class="num pos">7.600.000.000</td><td class="num neg">6.300.000.000</td><td class="num">143.130.000.000</td><td class="pos">+1,3 tỷ</td></tr>
+<tr><td>Tuần 38</td><td class="num pos">4.800.000.000</td><td class="num neg">7.400.000.000</td><td class="num">140.530.000.000</td><td class="neg">−2,6 tỷ</td></tr>
+<tr><td>Tuần 39</td><td class="num pos">7.700.000.000</td><td class="num neg">5.200.000.000</td><td class="num">143.030.000.000</td><td class="pos">+2,5 tỷ</td></tr>
+<tr><td>Tuần 40</td><td class="num pos">6.600.000.000</td><td class="num neg">6.500.000.000</td><td class="num">143.130.000.000</td><td class="pos">+0,1 tỷ</td></tr>
+</tbody>
+</table></div></div></div>
+<div class="btn-row" style="margin-top:0.75rem">
+<button class="btn btn-primary cf02-feedback-btn" data-msg="✓ Đã đặt Thận trọng làm phiên bản mô phỏng chính">Đặt làm phiên bản mô phỏng chính</button>
+<a class="btn" href="#SET-CF-02">Điều chỉnh giả định</a>
+</div>
+</div>
+<div class="panel" id="panel-lacquan">
+<div class="biz-read biz-read--ok" role="status"><p class="biz-read__kicker">Điều đang xem</p><h3>Kịch bản đang thử: Lạc quan</h3><p class="biz-read__section">Số CFO điều chỉnh so với số theo nguồn 2,31 tỷ</p><ul><li>Doanh thu tăng khoảng 10%</li><li>Thu tiền nhanh hơn mức tham chiếu</li><li>Chi phí vay giảm nhẹ khoảng 1%</li><li>Ngưỡng TM scenario: <strong>1,8 tỷ</strong> (chênh so nguồn)</li></ul><p class="biz-read__section">Ảnh hưởng dự kiến</p><ul><li>Số dư cuối kỳ cao hơn Cơ sở khoảng 10,5 tỷ đồng</li><li>Số dư tiền thấp nhất: <strong>149,93 tỷ đồng</strong> (tuần thứ 34)</li><li>Vẫn cách xa mức an toàn scenario 1,8 tỷ</li></ul><p class="biz-read__verdict">Kết luận mô phỏng: Thanh khoản dễ thở hơn kịch bản Cơ sở.</p><p class="biz-read__note">Bản nháp mô phỏng · không chứng nhận · số theo nguồn = ngưỡng an toàn 2,31 tỷ.</p></div>
+<div class="kpis">
+<div class="kpi"><div class="lbl">Số dư cuối kỳ dự kiến</div><div class="val num pos">169.130.000.000 ₫</div></div>
+<div class="kpi"><div class="lbl">Số dư thấp nhất · tuần 34</div><div class="val num">149.930.000.000 ₫</div></div>
+<div class="kpi"><div class="lbl">So với Cơ sở</div><div class="val num pos">+10.500.000.000 ₫</div></div>
+<div class="kpi"><div class="lbl">Ngưỡng an toàn</div><div class="val num">1.800.000.000 ₫</div><div class="delta up">Chưa chạm</div></div>
+</div>
+<div class="card" style="margin-bottom:0.85rem">
+<div class="card-h">Biểu đồ số dư dự kiến — Lạc quan</div>
+<div class="card-b">
+<div class="chart-box" style="height:200px">
+<div aria-label="Biểu đồ" class="chart-host lg" id="ech-chart-20" role="img" style="height:200px"></div>
+</div>
+<div class="chart-legend">
+<span><span class="dot" style="background:var(--brand)"></span>Số dư dự kiến (Lạc quan)</span>
+<span><span class="dot" style="background:var(--danger)"></span>Ngưỡng an toàn 1,8 tỷ</span>
+</div>
+</div>
+</div>
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>Bảng chi tiết 13 tuần — Lạc quan</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap"><table class="data">
+<thead><tr><th>Tuần</th><th>Thu dự kiến</th><th>Chi dự kiến</th><th>Số dư cuối</th><th>Δ tuần</th></tr></thead>
+<tbody>
+<tr><td>Tuần 28 (07–13/07)</td><td class="num pos">9.000.000.000</td><td class="num neg">5.300.000.000</td><td class="num">157.930.000.000</td><td class="pos">+3,7 tỷ</td></tr>
+<tr><td>Tuần 29</td><td class="num pos">7.500.000.000</td><td class="num neg">7.000.000.000</td><td class="num">158.430.000.000</td><td class="pos">+0,5 tỷ</td></tr>
+<tr><td>Tuần 30</td><td class="num pos">10.400.000.000</td><td class="num neg">4.200.000.000</td><td class="num">164.630.000.000</td><td class="pos">+6,2 tỷ</td></tr>
+<tr><td>Tuần 31</td><td class="num pos">5.700.000.000</td><td class="num neg">9.700.000.000</td><td class="num">160.630.000.000</td><td class="neg">−4,0 tỷ</td></tr>
+<tr><td>Tuần 32</td><td class="num pos">8.100.000.000</td><td class="num neg">6.400.000.000</td><td class="num">162.330.000.000</td><td class="pos">+1,7 tỷ</td></tr>
+<tr><td>Tuần 33</td><td class="num pos">4.500.000.000</td><td class="num neg">8.800.000.000</td><td class="num">158.030.000.000</td><td class="neg">−4,3 tỷ</td></tr>
+<tr><td>Tuần 34</td><td class="num pos">4.200.000.000</td><td class="num neg">12.300.000.000</td><td class="num">149.930.000.000</td><td class="neg">−8,1 tỷ</td></tr>
+<tr><td>Tuần 35</td><td class="num pos">12.300.000.000</td><td class="num neg">5.500.000.000</td><td class="num">156.730.000.000</td><td class="pos">+6,8 tỷ</td></tr>
+<tr><td>Tuần 36</td><td class="num pos">7.200.000.000</td><td class="num neg">4.800.000.000</td><td class="num">159.130.000.000</td><td class="pos">+2,4 tỷ</td></tr>
+<tr><td>Tuần 37</td><td class="num pos">9.800.000.000</td><td class="num neg">6.100.000.000</td><td class="num">162.830.000.000</td><td class="pos">+3,7 tỷ</td></tr>
+<tr><td>Tuần 38</td><td class="num pos">6.200.000.000</td><td class="num neg">7.200.000.000</td><td class="num">161.830.000.000</td><td class="neg">−1,0 tỷ</td></tr>
+<tr><td>Tuần 39</td><td class="num pos">10.000.000.000</td><td class="num neg">5.000.000.000</td><td class="num">166.830.000.000</td><td class="pos">+5,0 tỷ</td></tr>
+<tr><td>Tuần 40</td><td class="num pos">8.600.000.000</td><td class="num neg">6.300.000.000</td><td class="num">169.130.000.000</td><td class="pos">+2,3 tỷ</td></tr>
+</tbody>
+</table></div></div></div>
+<div class="btn-row" style="margin-top:0.75rem">
+<button class="btn cf02-feedback-btn" data-msg="✓ Đã lưu kịch bản Lạc quan để dùng lại">Lưu thành kịch bản dùng lại</button>
+<a class="btn" href="#SET-CF-02">Điều chỉnh giả định kịch bản</a>
+</div>
+</div>
+<div class="panel" id="panel-stressap">
+<div class="biz-read biz-read--alert" role="status"><p class="biz-read__kicker">Điều đang xem</p><h3>Kịch bản đang thử: Áp lực phải trả</h3><p class="biz-read__section">Số CFO điều chỉnh so với số theo nguồn 2,31 tỷ</p><ul><li>Doanh thu giảm khoảng 30%</li><li>Khách hàng thanh toán chậm hơn 30 ngày</li><li>Chi phí vay tăng khoảng 3%</li><li>Nhà cung cấp siết hạn — dồn chi ~6 tỷ hai tuần đầu</li><li>Ngưỡng TM scenario: <strong>2,5 tỷ</strong> (áp lực)</li></ul><p class="biz-read__section">Ảnh hưởng dự kiến</p><ul><li>Số dư tiền thấp nhất: <strong>121,63 tỷ đồng</strong></li><li>Xuất hiện vào: <strong>Tuần thứ 38–40</strong></li><li>Thấp hơn kịch bản Cơ sở khoảng 37 tỷ đồng</li><li>So với ngưỡng scenario 2,5 tỷ: vẫn cao hơn nhờ quỹ đệm</li></ul><p class="biz-read__verdict">Kết luận mô phỏng: Chưa vượt mức cảnh báo an toàn, nhưng áp lực rõ hơn các kịch bản khác.</p><p class="biz-read__note">Bản nháp mô phỏng · không chứng nhận · số theo nguồn = ngưỡng an toàn.</p></div>
+<div class="kpis">
+<div class="kpi"><div class="lbl">Số dư cuối kỳ dự kiến</div><div class="val num">121.630.000.000 ₫</div></div>
+<div class="kpi"><div class="lbl">Đáy thấp nhất</div><div class="val num">121.630.000.000 ₫</div></div>
+<div class="kpi"><div class="lbl">So với Cơ sở</div><div class="val num neg">−37.000.000.000 ₫</div></div>
+<div class="kpi"><div class="lbl">Ngưỡng an toàn (Áp lực phải trả)</div><div class="val num">2.500.000.000 ₫</div><div class="delta up">Chưa chạm — buffer &gt;48×</div></div>
+</div>
+<div class="card" style="margin-bottom:0.85rem">
+<div class="card-h">Biểu đồ số dư dự kiến — Áp lực phải trả</div>
+<div class="card-b">
+<div class="chart-box" style="height:200px">
+<div aria-label="Biểu đồ" class="chart-host lg" id="ech-chart-21" role="img" style="height:200px"></div>
+</div>
+<div class="chart-legend">
+<span><span class="dot" style="background:var(--danger)"></span>Số dư dự kiến (Áp lực phải trả)</span>
+<span>Ngưỡng an toàn 2,5 tỷ — nằm ngoài dải hiển thị vì quá thấp so với số dư thực tế</span>
+</div>
+</div>
+</div>
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>Bảng chi tiết 13 tuần — Áp lực phải trả</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap"><table class="data">
+<thead><tr><th>Tuần</th><th>Thu dự kiến</th><th>Chi dự kiến</th><th>Số dư cuối</th><th>Δ tuần</th></tr></thead>
+<tbody>
+<tr><td>Tuần 28 (07–13/07)</td><td class="num pos">5.700.000.000</td><td class="num neg">8.600.000.000</td><td class="num">151.330.000.000</td><td class="neg">−2,9 tỷ</td></tr>
+<tr><td>Tuần 29</td><td class="num pos">4.800.000.000</td><td class="num neg">10.300.000.000</td><td class="num">145.830.000.000</td><td class="neg">−5,5 tỷ</td></tr>
+<tr><td>Tuần 30</td><td class="num pos">6.600.000.000</td><td class="num neg">4.300.000.000</td><td class="num">148.130.000.000</td><td class="pos">+2,3 tỷ</td></tr>
+<tr><td>Tuần 31</td><td class="num pos">3.600.000.000</td><td class="num neg">10.100.000.000</td><td class="num">141.630.000.000</td><td class="neg">−6,5 tỷ</td></tr>
+<tr><td>Tuần 32</td><td class="num pos">5.200.000.000</td><td class="num neg">6.700.000.000</td><td class="num">140.130.000.000</td><td class="neg">−1,5 tỷ</td></tr>
+<tr><td>Tuần 33</td><td class="num pos">2.900.000.000</td><td class="num neg">9.200.000.000</td><td class="num">133.830.000.000</td><td class="neg">−6,3 tỷ</td></tr>
+<tr><td>Tuần 34</td><td class="num pos">2.700.000.000</td><td class="num neg">12.800.000.000</td><td class="num">123.730.000.000</td><td class="neg">−10,1 tỷ</td></tr>
+<tr><td>Tuần 35</td><td class="num pos">7.800.000.000</td><td class="num neg">5.800.000.000</td><td class="num">125.730.000.000</td><td class="pos">+2,0 tỷ</td></tr>
+<tr><td>Tuần 36</td><td class="num pos">4.600.000.000</td><td class="num neg">4.900.000.000</td><td class="num">125.430.000.000</td><td class="neg">−0,3 tỷ</td></tr>
+<tr><td>Tuần 37</td><td class="num pos">6.200.000.000</td><td class="num neg">6.400.000.000</td><td class="num">125.230.000.000</td><td class="neg">−0,2 tỷ</td></tr>
+<tr><td>Tuần 38</td><td class="num pos">3.900.000.000</td><td class="num neg">7.500.000.000</td><td class="num">121.630.000.000</td><td class="neg">−3,6 tỷ</td></tr>
+<tr><td>Tuần 39</td><td class="num pos">6.400.000.000</td><td class="num neg">5.300.000.000</td><td class="num">122.730.000.000</td><td class="pos">+1,1 tỷ</td></tr>
+<tr><td>Tuần 40</td><td class="num pos">5.500.000.000</td><td class="num neg">6.600.000.000</td><td class="num">121.630.000.000</td><td class="neg">−1,1 tỷ</td></tr>
+</tbody>
+</table></div></div></div>
+<div class="btn-row" style="margin-top:0.75rem">
+<button class="btn cf02-feedback-btn" data-msg="✓ Đã lưu kịch bản Áp lực phải trả để dùng lại">Lưu thành kịch bản dùng lại</button>
+</div>
+</div>
+<div class="btn-row" style="margin-top:0.85rem">
+<button class="btn" id="cf02-btn-compare" type="button">So sánh 2 phiên bản</button>
+<button class="btn" data-fd-open-explain="" type="button">Giải thích chỉ số đóng kỳ</button>
+</div>
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>So sánh phiên bản</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap"><table class="data">
+<thead><tr><th>Chỉ tiêu</th><th>Cơ sở</th><th>Thận trọng</th><th>Δ</th></tr></thead>
+<tbody>
+<tr><td>Số dư cuối kỳ</td><td class="num">158.630.000.000</td><td class="num">143.130.000.000</td><td class="neg">−15.500.000.000</td></tr>
+<tr><td>Số dư thấp nhất · tuần 34</td><td class="num">144.930.000.000</td><td class="num">137.430.000.000</td><td class="neg">−7.500.000.000</td></tr>
+<tr><td>Ngưỡng an toàn</td><td class="num">1.800.000.000</td><td class="num">2.000.000.000</td><td>—</td></tr>
+<tr><td>Trạng thái</td><td><span class="badge badge-ok">Chưa chạm</span></td><td><span class="badge badge-ok">Chưa chạm</span></td><td>—</td></tr>
+</tbody>
+</table></div></div></div>
+</main>
+</section>

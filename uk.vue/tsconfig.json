@@ -1,0 +1,18 @@
+{
+  "extends": "./src/main/webapp/build/typescript/ts-config.base.json",
+  "compilerOptions": {
+    "baseUrl": "./src/main/webapp",
+    "noEmit": true
+  },
+  "include": [
+    "src/main/webapp/**/*.ts",
+    "src/main/webapp/**/*.tsx",
+    "src/main/webapp/**/*.vue"
+  ],
+  "exclude": [
+    "src/main/webapp/node_modules",
+    "src/main/webapp/**/dist",
+    "src/main/webapp/**/dist-runtime",
+    "src/main/webapp/**/test-dist"
+  ]
+}

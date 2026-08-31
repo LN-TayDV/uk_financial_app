@@ -1,0 +1,439 @@
+<section class="screen-section dd-credit" data-dd-role="decision" data-fin="FIN009" id="MAIN-CFO-02">
+<header class="topbar">
+<div class="crumbs"><strong>Công ty TNHH Demo ABC</strong> · Cam kết vay · theo dõi</div>
+<div class="right">
+<a class="badge badge-muted" href="#SET-SYS-05" title="Đổi kỳ phân tích — SET-SYS-05">2026-Q2 ✎</a>
+<span class="badge badge-muted">Minh họa</span>
+<span>CFO</span>
+</div>
+</header>
+<main class="content">
+<header class="dd-header">
+<p class="dd-header__kicker">Câu hỏi đang xem</p>
+<h1>Có nên vay thêm / xin hạn mức khi cam kết vay đang sát ngưỡng?</h1>
+</header>
+<div aria-label="Khối lấy số CFO-02 — chuỗi quý điều kiện vay" class="period-bar fd-timebar" data-fd-controls="preset,ngay-tham-chieu,range" data-fd-default-grain="Q" data-fd-default-mode="RANGE" data-fd-default-preset="8Q" data-fd-fetch="1" data-fd-formula-refs="#399 Hệ số bao phủ nợ (DSCR) · #236 Z″ · #397 Nợ/LN trước lãi thuế khấu hao (EBITDA)" data-fd-grains="Q" data-fd-l1="keep" data-fd-label-ngay-tham-chieu="Ngày tham chiếu" data-fd-label-preset="Kỳ xem nhanh" data-fd-label-range="Khoảng thời gian" data-fd-row="2" data-fd-timebar="">
+<div class="fd-timebar__fetch" data-fd-time-fetch="">
+<div class="fd-timebar__field" data-fd-ctrl="preset" data-fd-ctrl-kind="chip" data-fd-ctrl-name="Kỳ xem nhanh" data-fd-time-show="RANGE">
+<span class="fd-timebar__label">Kỳ xem nhanh</span>
+<div aria-label="Kỳ xem nhanh — đổi cửa sổ chuỗi và Vị thế số" class="fd-timebar__presets" role="group">
+<button class="btn" data-fd-time-preset="4Q" type="button">4 quý</button>
+<button class="btn btn-primary" data-fd-time-preset="8Q" type="button">8 quý</button>
+</div>
+</div>
+<label class="fd-timebar__field fd-timebar__grain" data-fd-ctrl="grain" data-fd-ctrl-kind="select" data-fd-ctrl-name="Đơn vị kỳ">
+<span class="fd-timebar__label">Đơn vị kỳ</span>
+<select aria-label="Đơn vị kỳ — grain cột chuỗi" data-fd-time="grain">
+<option selected="" value="Q">Quý</option>
+</select>
+</label>
+<label class="fd-timebar__field" data-fd-ctrl="mode" data-fd-ctrl-kind="select" data-fd-ctrl-name="Cách lấy số" hidden="">
+<span class="fd-timebar__label">Cách lấy số</span>
+<select aria-label="Cách lấy số" data-fd-time="mode">
+<option value="SINGLE">Một mốc</option>
+<option selected="" value="RANGE">Theo chuỗi</option>
+<option value="COMPARE">So sánh</option>
+</select>
+</label>
+<label class="fd-timebar__field" data-fd-ctrl="ngay-tham-chieu" data-fd-ctrl-kind="date" data-fd-ctrl-name="Ngày tham chiếu">
+<span class="fd-timebar__label">Ngày tham chiếu</span>
+<input aria-label="Ngày tham chiếu — số vị thế tại mốc" data-fd-time="ngay-tham-chieu" type="date" value="2026-06-30"/>
+</label>
+<div class="fd-timebar__field fd-daterange" data-fd-ctrl="range" data-fd-ctrl-kind="date-range" data-fd-ctrl-name="Khoảng thời gian" data-fd-time-show="RANGE">
+<span class="fd-timebar__label">Khoảng thời gian</span>
+<div class="fd-daterange__inputs">
+<label>
+<input aria-label="Đầu Khoảng thời gian" data-fd-time="from" type="date" value="2024-07-01"/>
+</label>
+<span aria-hidden="true" class="sep">→</span>
+<label>
+<input aria-label="Cuối Khoảng thời gian" data-fd-time="to" type="date" value="2026-06-30"/>
+</label>
+</div>
+</div>
+<button class="btn btn-primary fd-timebar__apply" data-fd-ctrl-kind="button" data-fd-ctrl-name="Áp dụng" data-fd-time-apply="" title="Commit timebar — làm mới toàn bộ số/chart trên màn" type="button">Áp dụng</button>
+</div>
+<p aria-live="polite" class="fd-timebar__status" data-fd-ctrl-kind="text" data-fd-time-status=""></p>
+</div>
+<section aria-label="Tình hình hiện tại" class="dd-section" data-fd-surface="covenant-position">
+<h2 class="dd-section__title">Tình hình cam kết vay (đo được)</h2>
+<p class="fd-chart-caption">Dư địa so với điều kiện ngân hàng đang thu hẹp: khả năng trả nợ còn 1,25 lần sàn; nếu giữ đà, dự kiến chạm ngưỡng quý sau — chi tiết ở Số kiểm chứng.</p>
+<div class="split fd-viz-pair" data-fd-pair="table-chart">
+<div class="fd-viz-pair__table">
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>Bảng dữ liệu</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap">
+<table class="dd-position dd-position--focus" data-fd-position="cfo02-hsbpn" id="cfo02-cov-table">
+<thead>
+<tr><th>Điều kiện</th><th>Mức thực tế</th><th>Ngưỡng ngân hàng</th><th>Dư địa</th><th>Trạng thái</th></tr>
+</thead>
+<tbody id="cfo02-position-body">
+<tr data-fd-cov="hsbpn" data-series="hsbpn" title="Khả năng trả nợ (DSCR)">
+<td data-fd-ct="#399">Khả năng trả nợ <span class="badge badge-muted">(DSCR)</span></td>
+<td class="num"><strong>1,35×</strong></td>
+<td class="num">≥ 1,25×</td>
+<td class="num">+0,10×</td>
+<td class="neg">Đạt · sát sàn</td>
+</tr>
+<tr class="dd-row--focus" data-fd-cov="hsbpn-head" data-series="room" title="Dư địa so với sàn khả năng trả nợ">
+<td><span class="fd-focus-tag">Ưu tiên</span> Dư địa khả năng trả nợ</td>
+<td class="num"><strong>8%</strong></td>
+<td class="num">Theo dõi ≥ 15%</td>
+<td class="num neg">−7 đv · 14%→10%→8%</td>
+<td class="neg">Theo dõi · gần chạm</td>
+</tr>
+<tr data-fd-cov="trajectory" data-series="room" title="Dự kiến chạm ngưỡng">
+<td>Dự kiến chạm ngưỡng</td>
+<td class="num"><strong>~Q4/2026</strong></td>
+<td class="num">≥ 2 kỳ kiểm tra</td>
+<td class="num neg">−2 đ%/quý · đang dùng 72%</td>
+<td class="neg">Cảnh báo quỹ đạo</td>
+</tr>
+<tr data-fd-cov="lev-head" data-series="lev" title="Nợ / Lợi nhuận trước lãi vay, thuế và khấu hao (EBITDA)">
+<td data-fd-ct="#397">Nợ / Lợi nhuận trước lãi vay, thuế và khấu hao (EBITDA) — dư địa</td>
+<td class="num"><strong>20%</strong></td>
+<td class="num">Theo dõi ≥ 15%</td>
+<td class="num pos">+5 đv · 2,8× / ≤3,5×</td>
+<td class="pos">Ổn hơn trả nợ</td>
+</tr>
+<tr data-series="z">
+<td data-fd-ct="#236">Điểm sức khỏe tài chính <span class="badge badge-muted">(Z″)</span></td>
+<td class="num"><strong>2,71</strong></td>
+<td class="num">≥ 2,9 an toàn</td>
+<td class="num neg">−0,19</td>
+<td class="neg">Cảnh báo</td>
+</tr>
+<tr>
+<td>Vay quá hạn &gt; 3 tháng</td>
+<td class="num"><strong>Không có</strong></td>
+<td class="num">0 khoản</td>
+<td class="num pos">0</td>
+<td class="pos">Ổn</td>
+</tr>
+</tbody>
+</table>
+</div></div></div>
+</div>
+<div class="fd-viz-pair__chart">
+<p class="fd-chart-caption">Dư địa khả năng trả nợ theo 8 quý · đường theo dõi 15% · dấu dự kiến chạm ngưỡng</p>
+<div class="chart-box" style="height:220px">
+<div aria-label="Dư địa 8 quý" class="chart-host md" id="ech-chart-cfo02-position" role="img" style="height:220px"></div>
+</div>
+<div class="chart-legend">
+<span><span class="dot" style="background:var(--warn)"></span>Dư địa %</span>
+<span><span class="dot" style="background:var(--danger)"></span>Ngưỡng theo dõi 15%</span>
+</div>
+</div>
+</div>
+<aside aria-label="Kết luận" class="fd-primary-focus">
+<p class="fd-primary-focus__belong">Việc cần làm</p>
+<h3 class="fd-primary-focus__title">Dư địa trả nợ còn 8%, dự kiến chạm ngưỡng khoảng quý 4/2026 — chưa xin hạn; siết dùng hạn mức và vốn lưu động trước hai kỳ kiểm tra.</h3>
+<div class="fd-primary-focus__body">
+<ol class="fd-focus-list">
+<li>Dư địa giảm 14% → 10% → <strong>8%</strong> (khoảng −2 điểm % mỗi quý) khi đang dùng hạn mức khoảng 72%.</li>
+<li>Nếu không đảo chiều, ước chạm ngưỡng theo dõi (~15%) vào khoảng <strong>quý 4/2026</strong>.</li>
+<li>Việc tiếp: không tăng hạn mức khi đang Theo dõi; thử giả định mức dùng để thấy dư địa sau.</li>
+<li>Ràng buộc nóng là khả năng trả nợ (DSCR) sát sàn hợp đồng — không phải tỷ lệ nợ trên lợi nhuận trước lãi vay (EBITDA) còn dư khoảng 20%.</li>
+<li>Khả năng trả nợ thực tế khoảng <strong>1,35×</strong>, sát sàn hợp đồng <strong>1,25×</strong> — còn dư địa nhưng không rộng.</li>
+</ol>
+</div>
+<div class="fd-primary-focus__actions">
+<button class="btn btn-primary" data-fd-open-sim="" type="button">Thử tăng dùng hạn mức</button>
+<button class="btn" data-fd-result="" type="button">Kết quả</button>
+<button class="btn" data-fd-guide="" type="button">Hướng dẫn</button>
+</div>
+</aside>
+</section>
+<section aria-label="Thử giả định" class="dd-sim" data-fd-sim-cta="Mở mô phỏng hạn mức" data-fd-sim-panel="" data-fd-sim-title="Thử mô phỏng: dùng hạn mức nhiều hơn">
+<div class="fd-sim-stage">
+<p class="fd-sim-stage__ctx">
+<strong>Bối cảnh:</strong> khả năng trả nợ 1,35× (sàn ≥ 1,25) — dư địa chỉ còn 8%, thu hẹp 14%→10%→8% trong 3 quý.
+            Kéo mức dùng hạn mức để xem dư địa và khả năng trả nợ mô phỏng đổi theo thời gian.
+          </p>
+<div class="slider-row">
+<label>Mức sử dụng hạn mức</label>
+<input id="cfo02-slider-util" max="98" min="40" type="range" value="72"/>
+<span class="val" id="cfo02-util-val">72%</span>
+</div>
+<div class="kpis" style="margin-top:0.55rem">
+<div class="kpi"><div class="lbl">Dư địa hạn mức mô phỏng</div><div class="val" id="cfo02-room-sim">—</div></div>
+<div class="kpi"><div class="lbl">Khả năng trả nợ mô phỏng</div><div class="val" id="cfo02-hsbpn-sim">—</div></div>
+<div class="kpi"><div class="lbl">Dư địa ước lượng</div><div class="val" id="cfo02-head-sim">8%</div></div>
+</div>
+<div class="grid-2" style="margin-top:0.75rem;gap:0.75rem">
+<div>
+<p class="dd-impact__title">Trước / sau giả định</p>
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>Bảng dữ liệu</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap">
+<table aria-label="Ảnh hưởng giả định" class="dd-impact">
+<thead>
+<tr><th>Chỉ số</th><th>Trước</th><th>Sau</th><th>Thay đổi</th></tr>
+</thead>
+<tbody id="cfo02-impact-body">
+<tr><td>Tỷ lệ đang dùng hạn mức</td><td class="num">72%</td><td class="num" data-fd-after="util">72%</td><td class="num" data-fd-delta="util">—</td></tr>
+<tr><td>Khả năng trả nợ</td><td class="num">1,35×</td><td class="num" data-fd-after="hsbpn">1,35×</td><td class="num" data-fd-delta="hsbpn">—</td></tr>
+<tr><td>Dư địa còn lại</td><td class="num">8%</td><td class="num" data-fd-after="head">8%</td><td class="num" data-fd-delta="head">—</td></tr>
+</tbody>
+</table>
+</div></div></div>
+</div>
+<div>
+<p class="fd-chart-caption">Dư địa tối thiểu theo quý (minh họa)</p>
+<div class="chart-box" style="height:180px">
+<div aria-label="Dư địa theo quý" class="chart-host md" id="ech-chart-cfo02-sim" role="img" style="height:180px"></div>
+</div>
+<div class="chart-legend">
+<span><span class="dot" style="background:var(--brand)"></span>Dư địa lịch sử</span>
+<span><span class="dot" style="background:var(--warn)"></span>Sau giả định</span>
+</div>
+</div>
+</div>
+<p class="dd-impact__title" style="margin-top:0.75rem">Chuỗi thời gian — dư địa tối thiểu</p>
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>Bảng dữ liệu</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap">
+<table class="data">
+<thead><tr><th>Kỳ</th><th>Hệ số khả năng trả lãi vay (ICR)</th><th>Nợ/Lợi nhuận trước lãi vay, thuế và khấu hao (EBITDA)</th><th>Trả nợ</th><th>Dư địa tối thiểu</th><th>Δ</th></tr></thead>
+<tbody>
+<tr><td>2025-Q4</td><td>4,5</td><td>2,5</td><td>1,42</td><td class="pos">14%</td><td>—</td></tr>
+<tr><td>2026-Q1</td><td>4,3</td><td>2,7</td><td>1,38</td><td class="pos">10%</td><td class="neg">−4 đ%</td></tr>
+<tr class="is-current-row"><td><strong>2026-Q2</strong></td><td>4,2</td><td>2,8</td><td>1,35</td><td class="neg"><strong id="cfo02-head-now">8%</strong></td><td class="neg">−2 đ%</td></tr>
+<tr style="color:var(--muted);font-style:italic"><td>2026-Q3F</td><td>—</td><td>—</td><td id="cfo02-hsbpn-f">—</td><td class="neg" id="cfo02-head-f">≈6%</td><td class="neg">≈−2 đ%</td></tr>
+</tbody>
+</table>
+</div></div></div>
+<div aria-live="polite" class="px-impact" id="cfo02-impact-explain" style="margin-top:0.55rem"></div>
+</div>
+</section>
+<section aria-label="Xu hướng dư địa" class="dd-section fd-l1-board" data-fd-surface="trend-headroom">
+<h2 class="dd-section__title">Dư địa điều kiện vay đang thu hẹp thế nào?</h2>
+<p class="toolbar-note"><span class="badge badge-analysis">Khả năng trả nợ</span> · ngưỡng theo dõi 15% · ngày tham chiếu 2026-Q2 · <span class="badge badge-muted">minh họa</span></p>
+<div class="split fd-viz-pair" data-fd-pair="table-chart">
+<div class="fd-viz-pair__table">
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>Bảng dữ liệu</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap">
+<table class="dd-position" id="cfo02-headroom-trend">
+<thead><tr><th>Kỳ</th><th>Khả năng trả nợ</th><th>Dư địa %</th><th>vs theo dõi 15%</th><th>Trạng thái</th></tr></thead>
+<tbody id="cfo02-head-trend-body">
+<tr data-q="24Q3"><td>2024-Q3</td><td class="num">1,58×</td><td class="num">26%</td><td class="num pos">+11 đv</td><td><span class="badge badge-ok">Đạt</span></td></tr>
+<tr data-q="24Q4"><td>2024-Q4</td><td class="num">1,55×</td><td class="num">24%</td><td class="num pos">+9 đv</td><td><span class="badge badge-ok">Đạt</span></td></tr>
+<tr data-q="25Q1"><td>2025-Q1</td><td class="num">1,52×</td><td class="num">22%</td><td class="num pos">+7 đv</td><td><span class="badge badge-ok">Đạt</span></td></tr>
+<tr data-q="25Q2"><td>2025-Q2</td><td class="num">1,50×</td><td class="num">20%</td><td class="num pos">+5 đv</td><td><span class="badge badge-ok">Đạt</span></td></tr>
+<tr data-q="25Q3"><td>2025-Q3</td><td class="num">1,48×</td><td class="num">18%</td><td class="num pos">+3 đv</td><td><span class="badge badge-ok">Đạt</span></td></tr>
+<tr data-q="25Q4"><td>2025-Q4</td><td class="num">1,48×</td><td class="num">14%</td><td class="num neg">−1 đv</td><td><span class="badge badge-warn">Theo dõi</span></td></tr>
+<tr data-q="26Q1"><td>2026-Q1</td><td class="num">1,40×</td><td class="num">10%</td><td class="num neg">−5 đv</td><td><span class="badge badge-warn">Theo dõi</span></td></tr>
+<tr class="dd-row--focus" data-q="26Q2"><td><strong>2026-Q2</strong></td><td class="num"><strong>1,35×</strong></td><td class="num neg"><strong>8%</strong></td><td class="num neg">−7 đv</td><td><span class="badge badge-warn">Theo dõi</span></td></tr>
+</tbody>
+</table>
+</div></div></div>
+</div>
+<div class="fd-viz-pair__chart">
+<p class="fd-chart-caption">Dư địa % theo quý (dốc xuống → dự kiến chạm ngưỡng ~Q4/2026)</p>
+<div class="chart-box" style="height:200px">
+<div aria-label="Xu hướng dư địa" class="chart-host md" id="ech-chart-cfo02-head-trend" role="img" style="height:200px"></div>
+</div>
+</div>
+</div>
+</section>
+<div aria-hidden="true" class="dd-actions" hidden="" id="cfo02-dd-actions">
+<button class="btn" data-fd-modal="impact" type="button">Xem ảnh hưởng mô phỏng</button>
+<button class="btn" data-fd-explain-z="" type="button">Giải thích chỉ số Z″</button>
+</div>
+<div aria-hidden="true" class="ix-panel" hidden="">
+<h3>Thử giả định trên màn này</h3>
+<div class="slider-row">
+<label>Mức sử dụng hạn mức</label>
+<input max="98" min="40" type="range" value="72"/>
+<span class="val">72%</span>
+</div>
+</div>
+<section aria-label="Hành động" class="dd-section" hidden="">
+<h2 class="dd-section__title">Việc nên xem xét tiếp</h2>
+<div class="dd-actions">
+</div>
+</section>
+<div aria-hidden="true" class="page-title" hidden="">
+<div>
+<h1>Cam kết vay &amp; khả năng trả nợ</h1>
+<p>Theo dõi cam kết với ngân hàng trước khi xin hạn mức — số liệu minh họa, không phải phê duyệt.</p>
+</div>
+</div>
+<div aria-hidden="true" class="radar-banner r-amber" hidden="">
+<span class="badge badge-warn">R2 · Đòn bẩy</span>
+<span class="badge badge-warn">R3 · Distress</span>
+<strong>Dư địa trả nợ 8% · điểm sức khỏe cảnh báo</strong>
+<span>— điểm Z″ giảm 12 quý nhưng hồi nhẹ quý này. Điều kiện vay sát ngưỡng trước điểm sức khỏe.</span>
+</div>
+<div aria-hidden="true" class="ri-disclaimer" data-fd-park="explain" hidden="">
+<strong>Pháp lý và Z″ độc lập:</strong> Nợ quá hạn &gt;3 tháng là lớp cảnh báo cứng theo Luật Phá sản — không thay thế bằng điểm Z″ trên BCTC.
+      </div>
+<div class="ri-meta-row">
+<span>Kỳ tham chiếu: <strong>Quý II/2026</strong></span>
+<span class="sep">·</span>
+<span>Biến thể: <strong>Z″ #256</strong> · DN chưa niêm yết</span>
+<span class="sep">·</span>
+<span>Dải: 2023-Q3 → 2026-Q2 (12Q)</span>
+</div>
+<div class="tabs" id="cfo02-tabs">
+<button class="tab active" data-tab="zscore">Điểm sức khỏe (Z″)</button>
+<button class="tab" data-tab="covenant">Dư địa điều kiện vay</button>
+</div>
+<div class="panel" id="panel-covenant">
+<div class="kpis" style="margin-bottom:0.75rem">
+<div class="kpi"><div class="lbl">Khả năng trả lãi</div><div class="val">4,2×</div><div class="delta up">Ngưỡng ≥ 3,0 · dư địa 40%</div></div>
+<div class="kpi"><div class="lbl">Nợ/Lợi nhuận trước lãi vay, thuế và khấu hao (EBITDA)</div><div class="val">2,8×</div><div class="delta" style="color:var(--warn)">Ngưỡng ≤ 3,5 · dư địa 20%</div></div>
+<div class="kpi"><div class="lbl">Khả năng trả nợ</div><div class="val">1,35×</div><div class="delta" style="color:var(--warn)">Sàn ≥ 1,25 · dư địa 8%</div></div>
+<div class="kpi"><div class="lbl">Dư địa tối thiểu</div><div class="val" style="color:var(--warn)">8%</div><div class="delta">Trả nợ hạn chế nhất</div></div>
+<div class="kpi"><div class="lbl">Tổn thất ước tính</div><div class="val">1,2 tỷ ₫</div><div class="delta">~45% tổn thất ước tính (chuẩn Basel — xem Giải thích) · <span class="badge badge-analysis">Phân tích</span></div></div>
+</div>
+<div class="split fd-viz-pair" data-fd-pair="table-chart">
+<div class="fd-viz-pair__table">
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>Dư địa tối thiểu theo quý</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap"><table class="data" id="cfo02-cov-tab-table">
+<thead><tr><th>Kỳ</th><th>Trả lãi</th><th>Nợ/Lợi nhuận trước lãi vay, thuế và khấu hao (EBITDA)</th><th>Trả nợ</th><th>Dư địa tối thiểu %</th><th>Δ dư địa</th></tr></thead>
+<tbody id="cfo02-cov-tab-body"></tbody>
+</table></div></div></div>
+</div>
+<div class="fd-viz-pair__chart">
+<div class="chart-box" style="height:220px">
+<div aria-label="Dư địa theo quý" class="chart-host lg" id="ech-chart-2" role="img" style="height:220px"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="panel show" id="panel-zscore">
+<div class="card" style="margin-bottom:0.85rem;border-color:var(--warn)">
+<div class="card-h">KPI cam kết vay · kỳ 2026-Q2</div>
+<div class="card-b">
+<div class="kpis" style="margin-bottom:0">
+<div class="kpi"><div class="lbl">Khả năng trả nợ</div><div class="val" style="color:var(--warn)">1,35×</div><div class="delta" style="color:var(--warn)">Sàn ≥ 1,25 · dư địa 8%</div></div>
+<div class="kpi"><div class="lbl">Khả năng trả lãi</div><div class="val">4,2×</div><div class="delta up">Ngưỡng ≥ 3,0 · dư địa 40%</div></div>
+<div class="kpi"><div class="lbl">Nợ/Lợi nhuận trước lãi vay, thuế và khấu hao (EBITDA)</div><div class="val">2,8×</div><div class="delta" style="color:var(--warn)">Ngưỡng ≤ 3,5 · dư địa 20%</div></div>
+<div class="kpi"><div class="lbl">Hệ số thanh toán ngắn hạn</div><div class="val">1,85 lần</div><div class="delta up">1,81→1,83→1,85 (3Q)</div></div>
+</div>
+</div>
+</div>
+<div class="card" style="margin-bottom:0.85rem;border-color:var(--brand)">
+<div class="card-h">Lớp cảnh báo 2 — Nợ quá hạn</div>
+<div class="card-b">
+<div class="kpis" style="margin-bottom:0">
+<div class="kpi kpi-ok">
+<div class="lbl">Khoản vay quá hạn &gt;3 tháng</div>
+<div class="val">Không có</div>
+<div class="delta up">0/4 tổ chức tín dụng</div>
+</div>
+<div class="kpi">
+<div class="lbl">Ngưỡng kích hoạt Lớp 2</div>
+<div class="val">90 ngày</div>
+<div class="delta">Theo định nghĩa mất khả năng thanh toán (Luật Phá sản)</div>
+</div>
+</div>
+</div>
+</div>
+<div class="kpis" style="margin-bottom:0.85rem">
+<div class="kpi"><div class="lbl">Z″ hiện tại (2026-Q2)</div><div class="val" style="color:var(--warn)">2,71</div><div class="delta up">+0,09 so quý trước · vùng cảnh báo</div></div>
+<div class="kpi"><div class="lbl">CAGR 12Q</div><div class="val neg">−6,8%/năm</div><div class="delta">2023-Q3 → 2026-Q2 · xu hướng xấu</div></div>
+<div class="kpi"><div class="lbl">YoY</div><div class="val neg">−0,15</div><div class="delta">so 2025-Q2</div></div>
+<div class="kpi"><div class="lbl">Δ QoQ</div><div class="val pos">+0,09</div><div class="delta">2026-Q1 → 2026-Q2 · hồi phục nhẹ</div></div>
+</div>
+<div class="split fd-viz-pair" data-fd-pair="table-chart">
+<div class="fd-viz-pair__table">
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>Bảng Z″ theo quý</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap"><table class="data">
+<thead>
+<tr>
+<th>Kỳ</th>
+<th>Điểm Z</th>
+<th>Δ</th>
+<th>YoY</th>
+<th>X1</th>
+<th>X2</th>
+<th>X3</th>
+<th>X4</th>
+<th>X5</th>
+<th>Vùng rủi ro</th>
+<th>Đã chốt</th>
+</tr>
+</thead>
+<tbody id="cfo02-z-rows">
+<tr class="z-row" data-period="2023-Q3" data-x1="0,52" data-x2="0,24" data-x3="0,16" data-x4="1,15" data-x5="1,32" data-z="3,35" data-zone="An toàn" data-zone-badge="badge-ok"><td>2023-Q3</td><td>3,35</td><td>—</td><td>—</td><td>0,52</td><td>0,24</td><td>0,16</td><td>1,15</td><td>1,32</td><td><span class="badge badge-ok">An toàn</span></td><td><span class="badge badge-cert">✓</span></td></tr>
+<tr class="z-row" data-period="2023-Q4" data-x1="0,50" data-x2="0,23" data-x3="0,15" data-x4="1,10" data-x5="1,28" data-z="3,22" data-zone="An toàn" data-zone-badge="badge-ok"><td>2023-Q4</td><td>3,22</td><td class="neg">−0,13</td><td>—</td><td>0,50</td><td>0,23</td><td>0,15</td><td>1,10</td><td>1,28</td><td><span class="badge badge-ok">An toàn</span></td><td><span class="badge badge-cert">✓</span></td></tr>
+<tr class="z-row" data-period="2024-Q1" data-x1="0,48" data-x2="0,22" data-x3="0,15" data-x4="1,06" data-x5="1,26" data-z="3,10" data-zone="An toàn" data-zone-badge="badge-ok"><td>2024-Q1</td><td>3,10</td><td class="neg">−0,12</td><td>—</td><td>0,48</td><td>0,22</td><td>0,15</td><td>1,06</td><td>1,26</td><td><span class="badge badge-ok">An toàn</span></td><td><span class="badge badge-cert">✓</span></td></tr>
+<tr class="z-row" data-period="2024-Q2" data-x1="0,47" data-x2="0,21" data-x3="0,14" data-x4="1,04" data-x5="1,24" data-z="3,05" data-zone="An toàn" data-zone-badge="badge-ok"><td>2024-Q2</td><td>3,05</td><td class="neg">−0,05</td><td>—</td><td>0,47</td><td>0,21</td><td>0,14</td><td>1,04</td><td>1,24</td><td><span class="badge badge-ok">An toàn</span></td><td><span class="badge badge-cert">✓</span></td></tr>
+<tr class="z-row" data-period="2024-Q3" data-x1="0,45" data-x2="0,20" data-x3="0,14" data-x4="1,00" data-x5="1,22" data-z="2,96" data-zone="An toàn" data-zone-badge="badge-ok"><td>2024-Q3</td><td>2,96</td><td class="neg">−0,09</td><td class="neg">−0,39</td><td>0,45</td><td>0,20</td><td>0,14</td><td>1,00</td><td>1,22</td><td><span class="badge badge-ok">An toàn</span></td><td><span class="badge badge-cert">✓</span></td></tr>
+<tr class="z-row" data-period="2024-Q4" data-x1="0,44" data-x2="0,20" data-x3="0,13" data-x4="0,98" data-x5="1,20" data-z="2,91" data-zone="An toàn" data-zone-badge="badge-ok"><td>2024-Q4</td><td>2,91</td><td class="neg">−0,05</td><td class="neg">−0,31</td><td>0,44</td><td>0,20</td><td>0,13</td><td>0,98</td><td>1,20</td><td><span class="badge badge-ok">An toàn</span></td><td><span class="badge badge-cert">✓</span></td></tr>
+<tr class="z-row" data-period="2025-Q1" data-x1="0,43" data-x2="0,19" data-x3="0,13" data-x4="0,97" data-x5="1,20" data-z="2,88" data-zone="Cảnh báo" data-zone-badge="badge-warn"><td>2025-Q1</td><td>2,88</td><td class="neg">−0,03</td><td class="neg">−0,22</td><td>0,43</td><td>0,19</td><td>0,13</td><td>0,97</td><td>1,20</td><td><span class="badge badge-warn">Cảnh báo</span></td><td><span class="badge badge-cert">✓</span></td></tr>
+<tr class="z-row" data-period="2025-Q2" data-x1="0,43" data-x2="0,19" data-x3="0,12" data-x4="0,96" data-x5="1,19" data-z="2,86" data-zone="Cảnh báo" data-zone-badge="badge-warn"><td>2025-Q2</td><td>2,86</td><td class="neg">−0,02</td><td class="neg">−0,19</td><td>0,43</td><td>0,19</td><td>0,12</td><td>0,96</td><td>1,19</td><td><span class="badge badge-warn">Cảnh báo</span></td><td><span class="badge badge-cert">✓</span></td></tr>
+<tr class="z-row" data-period="2025-Q3" data-x1="0,42" data-x2="0,18" data-x3="0,12" data-x4="0,95" data-x5="1,18" data-z="2,85" data-zone="Cảnh báo" data-zone-badge="badge-warn"><td>2025-Q3</td><td>2,85</td><td class="neg">−0,01</td><td class="neg">−0,11</td><td>0,42</td><td>0,18</td><td>0,12</td><td>0,95</td><td>1,18</td><td><span class="badge badge-warn">Cảnh báo</span></td><td><span class="badge badge-cert">✓</span></td></tr>
+<tr class="z-row" data-period="2025-Q4" data-x1="0,40" data-x2="0,17" data-x3="0,11" data-x4="0,92" data-x5="1,18" data-z="2,78" data-zone="Cảnh báo" data-zone-badge="badge-warn"><td>2025-Q4</td><td>2,78</td><td class="neg">−0,07</td><td class="neg">−0,13</td><td>0,40</td><td>0,17</td><td>0,11</td><td>0,92</td><td>1,18</td><td><span class="badge badge-warn">Cảnh báo</span></td><td><span class="badge badge-cert">✓</span></td></tr>
+<tr class="z-row" data-period="2026-Q1" data-x1="0,38" data-x2="0,16" data-x3="0,10" data-x4="0,88" data-x5="1,10" data-z="2,62" data-zone="Cảnh báo" data-zone-badge="badge-warn"><td>2026-Q1</td><td>2,62</td><td class="neg">−0,16</td><td class="neg">−0,26</td><td>0,38</td><td>0,16</td><td>0,10</td><td>0,88</td><td>1,10</td><td><span class="badge badge-warn">Cảnh báo</span></td><td><span class="badge badge-cert">✓</span></td></tr>
+<tr class="is-soft-row" data-period="2026-Q2" data-x1="0,39" data-x2="0,17" data-x3="0,11" data-x4="0,90" data-x5="1,14" data-z="2,71" data-zone="Cảnh báo" data-zone-badge="badge-warn"><td><strong>2026-Q2</strong></td><td><strong>2,71</strong></td><td class="pos">+0,09</td><td class="neg">−0,15</td><td>0,39</td><td>0,17</td><td>0,11</td><td>0,90</td><td>1,14</td><td><span class="badge badge-warn">Cảnh báo</span></td><td><span class="badge badge-cert">✓</span></td></tr>
+</tbody>
+</table></div></div></div>
+<div class="card">
+<div class="card-h">Biểu đồ — Line Z + vùng rủi ro</div>
+<div class="card-b">
+<div class="chart-box" style="height:200px">
+<div aria-label="Biểu đồ" class="chart-host lg" id="ech-chart-3" role="img" style="height:200px"></div>
+</div>
+<div class="chart-legend">
+<span><span class="dot" style="background:var(--ok)"></span>An toàn (Z ≥ 2,9)</span>
+<span><span class="dot" style="background:var(--warn)"></span>Cảnh báo (1,8 – 2,9)</span>
+<span><span class="dot" style="background:var(--danger)"></span>Nguy hiểm (Z &lt; 1,8)</span>
+<span><span class="dot" style="background:var(--brand)"></span>Điểm Z</span>
+</div>
+</div>
+</div>
+</div>
+<div class="fd-viz-pair__chart side-panel">
+<h3>Đồng hồ Z″ — kỳ <span id="cfo02-gauge-period">2026-Q2</span></h3>
+<div class="chart-box" style="height:160px">
+<div aria-label="Đồng hồ Điểm Z Altman (Z-Score)" class="chart-host" id="cfo02-gauge-chart" role="img" style="height:160px"></div>
+</div>
+<p id="cfo02-gauge-val" style="text-align:center;margin:0.35rem 0 0.25rem;font-weight:700;font-size:1.1rem;color:var(--ink)">2,71</p>
+<p style="text-align:center;margin:0.5rem 0 1rem"><span class="badge badge-warn" id="cfo02-gauge-zone">Vùng: Cảnh báo</span></p>
+<p style="text-align:center;margin:0 0 1rem"><a href="#MAIN-CFO-07?metric=Z&amp;period=2026-Q2" style="font-size:0.78rem;color:var(--brand)">So Điểm Z Altman (Z-Score) với ngành →</a></p>
+<h3>Thành phần Altman (X1–X5)</h3>
+<div class="grid-3" style="grid-template-columns:1fr 1fr;gap:0.5rem">
+<div class="x-card" title="Vốn lưu động / Tổng tài sản">
+<div class="lbl">X1 — WC/TA</div>
+<div class="val" id="cfo02-x1">0,39</div>
+</div>
+<div class="x-card" title="Lợi nhuận giữ lại / Tổng tài sản">
+<div class="lbl">X2 — RE/TA</div>
+<div class="val" id="cfo02-x2">0,17</div>
+</div>
+<div class="x-card" title="Lợi nhuận trước lãi vay và thuế (EBIT) / Tổng tài sản">
+<div class="lbl">X3 — Lợi nhuận trước lãi vay và thuế (EBIT)/TA</div>
+<div class="val" id="cfo02-x3">0,11</div>
+</div>
+<div class="x-card" title="Giá trị sổ sách vốn chủ sở hữu / Nợ phải trả — DN chưa niêm yết không có giá thị trường nên dùng sổ sách, khác X4 bản gốc #236 (vốn hóa thị trường)">
+<div class="lbl">X4 — BVE/TL</div>
+<div class="val" id="cfo02-x4">0,90</div>
+</div>
+<div class="x-card" style="grid-column:1/-1" title="Doanh thu / Tổng tài sản">
+<div class="lbl">X5 — DT/TA</div>
+<div class="val" id="cfo02-x5">1,14</div>
+</div>
+</div>
+<hr style="border:0;border-top:1px solid var(--line);margin:0.75rem 0"/>
+<h3>Tín hiệu độc lập thứ 2 — Merton/KMV (proxy DN chưa niêm yết) <span class="badge badge-analysis">Phân tích</span></h3>
+<div class="x-card" style="margin-bottom:0.5rem" title="Khoảng cách tới điểm vỡ nợ — ước lượng bằng độ lệch chuẩn dòng tiền HĐKD 12 quý gần nhất (proxy biến động tài sản) so với nợ phải trả, không dùng vốn hoá thị trường vì DN chưa niêm yết">
+<div class="lbl">Khoảng cách tới điểm khó khăn (ước lượng)</div>
+<div class="val">2,8 σ</div>
+<div class="delta up">3,1→3,0→2,7→2,8 σ (4Q)</div>
+</div>
+<div class="x-card">
+<div class="lbl">Xác suất khó khăn ước lượng (%/năm)</div>
+<div class="val">1,4%/năm</div>
+<div class="delta">1,1→1,2→1,6→1,4% (4Q)</div>
+</div>
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>Bảng dữ liệu</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap" style="margin-top:0.5rem">
+<table class="data">
+<thead><tr><th>Kỳ</th><th>Khoảng cách (σ)</th><th>Xác suất (%/năm)</th><th>Tổn thất ước tính (tỷ ₫)</th></tr></thead>
+<tbody>
+<tr><td>2025-Q3</td><td>3,1</td><td>1,1%</td><td class="num">0,95</td></tr>
+<tr><td>2025-Q4</td><td>3,0</td><td>1,2%</td><td class="num">1,05</td></tr>
+<tr><td>2026-Q1</td><td>2,7</td><td>1,6%</td><td class="num">1,35</td></tr>
+<tr class="is-current-row"><td><strong>2026-Q2</strong></td><td><strong>2,8</strong></td><td><strong>1,4%</strong></td><td class="num"><strong>1,20</strong></td></tr>
+</tbody>
+</table>
+</div></div></div>
+</div>
+</div>
+</div>
+<!-- Footer btn-row removed — actions live only in .dd-actions above -->
+</main>
+</section>

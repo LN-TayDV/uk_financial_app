@@ -1,0 +1,84 @@
+{
+
+  "pageId": "screen-layout",
+
+  "tag": "screen-layout",
+
+  "steps": [
+
+    {
+
+      "title": "shell",
+
+      "desc": "@Bean shell: true (default)"
+
+    },
+
+    {
+
+      "title": "Slots",
+
+      "desc": "#toolbar / #footer / #header"
+
+    }
+
+  ],
+
+  "script": "@Bean({ path: 'ffr/003/a', title: 'Screen title' })\nclass Ffr003A extends ScreenModel { init() {} mount() {} destroy() {} }\nvoid bootstrapBean(Ffr003A, Screen);",
+
+  "template": "<app-page-layout title=\"Content\">\n <p>Business UI</p>\n</app-page-layout>",
+
+  "props": [
+
+    {
+
+      "name": "title",
+
+      "type": "string | boolean",
+
+      "desc": "@Bean — header screen name"
+
+    },
+
+    {
+
+      "name": "shell",
+
+      "type": "boolean",
+
+      "default": "true",
+
+      "desc": "ScreenLayout wrapper"
+
+    },
+
+    {
+
+      "name": "fixedHeight",
+
+      "type": "boolean",
+
+      "default": "true",
+
+      "desc": "contents fixed height"
+
+    },
+
+    {
+
+      "name": "companyName / userName",
+
+      "type": "session",
+
+      "desc": "Not in Bean — from login session"
+
+    }
+
+  ],
+
+  "events": [],
+
+  "expose": []
+
+}
+

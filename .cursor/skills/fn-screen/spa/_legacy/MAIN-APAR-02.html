@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MAIN-APAR-02 — Phân tích Phải trả &amp; Lịch đến hạn</title>
+  <link rel="stylesheet" href="../_shared/app-ui.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="logo" href="../HOME-00/index.html">Decision Analytics<small>49 màn · UI mock</small></a>
+    <div class="nav-group">Hub</div>
+    <a class="nav-item" href="../HOME-00/index.html">HOME-00</a>
+    <div class="nav-group">Phân tích CFO</div>
+    <a class="nav-item" href="../MAIN-CFO-01/index.html">MAIN-CFO-01</a>
+    <a class="nav-item" href="../MAIN-CFO-02/index.html">MAIN-CFO-02</a>
+    <a class="nav-item" href="../MAIN-CFO-03/index.html">MAIN-CFO-03</a>
+    <a class="nav-item" href="../MAIN-CFO-04/index.html">MAIN-CFO-04</a>
+    <a class="nav-item" href="../MAIN-CFO-05/index.html">MAIN-CFO-05</a>
+    <a class="nav-item" href="../MAIN-CFO-06/index.html">MAIN-CFO-06</a>
+    <a class="nav-item" href="../MAIN-CFO-07/index.html">MAIN-CFO-07</a>
+    <a class="nav-item" href="../MAIN-CFO-08/index.html">MAIN-CFO-08</a>
+    <a class="nav-item" href="../MAIN-CFO-09/index.html">MAIN-CFO-09</a>
+    <a class="nav-item" href="../SET-CFO-01/index.html">SET-CFO-01</a>
+    <a class="nav-item" href="../SET-CFO-02/index.html">SET-CFO-02</a>
+    <a class="nav-item" href="../SET-CFO-03/index.html">SET-CFO-03</a>
+    <a class="nav-item" href="../SET-CFO-04/index.html">SET-CFO-04</a>
+    <div class="nav-group">Dòng tiền (CF)</div>
+    <a class="nav-item" href="../MAIN-CF-01/index.html">MAIN-CF-01</a>
+    <a class="nav-item" href="../MAIN-CF-02/index.html">MAIN-CF-02</a>
+    <a class="nav-item" href="../MAIN-CF-03/index.html">MAIN-CF-03</a>
+    <a class="nav-item" href="../MAIN-CF-04/index.html">MAIN-CF-04</a>
+    <a class="nav-item" href="../SET-CF-01/index.html">SET-CF-01</a>
+    <a class="nav-item" href="../SET-CF-02/index.html">SET-CF-02</a>
+    <a class="nav-item" href="../SET-CF-03/index.html">SET-CF-03</a>
+    <div class="nav-group">Công nợ (APAR)</div>
+    <a class="nav-item" href="../MAIN-APAR-01/index.html">MAIN-APAR-01</a>
+    <a class="nav-item active" href="../MAIN-APAR-02/index.html">MAIN-APAR-02</a>
+    <a class="nav-item" href="../SET-APAR-01/index.html">SET-APAR-01</a>
+    <div class="nav-group">Nguồn dữ liệu (DATA)</div>
+    <a class="nav-item" href="../MAIN-DATA-01/index.html">MAIN-DATA-01</a>
+    <a class="nav-item" href="../MAIN-DATA-02/index.html">MAIN-DATA-02</a>
+    <a class="nav-item" href="../MAIN-DATA-03/index.html">MAIN-DATA-03</a>
+    <a class="nav-item" href="../MAIN-DATA-04/index.html">MAIN-DATA-04</a>
+    <a class="nav-item" href="../MAIN-DATA-05/index.html">MAIN-DATA-05</a>
+    <a class="nav-item" href="../MAIN-DATA-06/index.html">MAIN-DATA-06</a>
+    <a class="nav-item" href="../SET-DATA-01/index.html">SET-DATA-01</a>
+    <a class="nav-item" href="../SET-DATA-02/index.html">SET-DATA-02</a>
+    <a class="nav-item" href="../SET-DATA-03/index.html">SET-DATA-03</a>
+    <div class="nav-group">Công thức (FORM)</div>
+    <a class="nav-item" href="../MAIN-FORM-01/index.html">MAIN-FORM-01</a>
+    <a class="nav-item" href="../MAIN-FORM-02/index.html">MAIN-FORM-02</a>
+    <a class="nav-item" href="../SET-FORM-01/index.html">SET-FORM-01</a>
+    <a class="nav-item" href="../SET-FORM-02/index.html">SET-FORM-02</a>
+    <div class="nav-group">Quản trị số (GOV)</div>
+    <a class="nav-item" href="../MAIN-GOV-01/index.html">MAIN-GOV-01</a>
+    <a class="nav-item" href="../UI-EXPLAIN/index.html">UI-EXPLAIN</a>
+    <div class="nav-group">Cài đặt hệ thống (SYS)</div>
+    <a class="nav-item" href="../SET-SYS-01/index.html">SET-SYS-01</a>
+    <a class="nav-item" href="../SET-SYS-02/index.html">SET-SYS-02</a>
+    <a class="nav-item" href="../SET-SYS-03/index.html">SET-SYS-03</a>
+    <a class="nav-item" href="../SET-SYS-04/index.html">SET-SYS-04</a>
+    <a class="nav-item" href="../SET-SYS-05/index.html">SET-SYS-05</a>
+    <a class="nav-item" href="../SET-SYS-07/index.html">SET-SYS-07</a>
+    <div class="nav-group">Catalog</div>
+    <a class="nav-item" href="../index.html">Mục lục mocks</a>
+  </aside>
+  <div class="app">
+    <header class="topbar">
+      <div class="crumbs"><strong>Công ty TNHH Demo ABC</strong> · Công nợ → Phải trả &amp; lịch đến hạn</div>
+      <div class="right">
+        <a class="badge badge-muted" href="../SET-SYS-05/index.html" title="Đổi kỳ phân tích — SET-SYS-05">2026-Q2 ✎</a>
+        <span class="badge badge-cert">CERT-2026Q2-01</span>
+        <span>CFO</span>
+      </div>
+    </header>
+    <main class="content">
+      <div class="page-title">
+        <div>
+          <h1>MAIN-APAR-02 — Phân tích Phải trả &amp; Lịch đến hạn</h1>
+          <p>Lịch đến hạn tuần, DPO 24M, tiết kiệm CK sớm — feed CF-02 chi</p>
+        </div>
+      </div>
+
+      <div class="period-bar">
+        <label>asOf
+          <input type="date" value="2026-06-30" />
+        </label>
+        <label>Mode
+          <select><option selected>RANGE 24M</option></select>
+        </label>
+        <label>Tuần lịch
+          <select><option selected>Tuần 27 (30/06–06/07)</option><option>Tuần 28</option></select>
+        </label>
+        <button class="btn" id="apar02-btn-export">Xuất lịch TT</button>
+        <button class="btn btn-primary" id="apar02-btn-feed">Đưa vào giả định CF-02</button>
+        <span id="apar02-status" class="badge badge-muted" style="display:none"></span>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><div class="lbl">Tổng phải trả</div><div class="val num">19.680.000.000 ₫</div><div class="delta">+3,6% vs 2026-05 (19,00 tỷ)</div></div>
+        <div class="kpi"><div class="lbl">DPO #19 (kỳ cuối)</div><div class="val">42 ngày</div><div class="delta up">+2 vs T-1</div></div>
+        <div class="kpi"><div class="lbl">Tiết kiệm CK sớm (mô phỏng)</div><div class="val num pos">385.000.000 ₫</div><div class="delta">CK 2% · SET-APAR · 6 tháng gần nhất bên dưới</div></div>
+        <div class="kpi"><div class="lbl">Đến hạn 7 ngày</div><div class="val num">890.000.000 ₫</div><div class="delta">3 hóa đơn</div></div>
+      </div>
+
+      <div class="card" style="margin-bottom:0.85rem">
+        <div class="card-h">Grid aging phải trả (snapshot) <span class="badge badge-muted">DATA-04 AP · days past due</span></div>
+        <div class="card-b">
+          <div class="stack-bar" style="margin-bottom:0.35rem">
+            <span style="width:70%;background:#0d7a5a" title="Trong hạn"></span>
+            <span style="width:10%;background:#54a889" title="1–30"></span>
+            <span style="width:8%;background:#f79009" title="31–60"></span>
+            <span style="width:7%;background:#dc6803" title="61–90"></span>
+            <span style="width:5%;background:#f04438" title=">90"></span>
+          </div>
+          <div style="font-size:0.72rem;color:var(--muted);margin-bottom:0.6rem">Trong hạn 70% · 1–30 10% · 31–60 8% · 61–90 7% · &gt;90 5% — Σ 5 bucket = Tổng phải trả (19,68 tỷ, ±1₫)</div>
+          <div class="btn-row" id="apar02-bucket-filter" style="margin-bottom:0.6rem;flex-wrap:wrap;gap:0.35rem">
+            <button class="btn btn-primary" type="button" data-bucket="all">All</button>
+            <button class="btn" type="button" data-bucket="Trong hạn">Trong hạn</button>
+            <button class="btn" type="button" data-bucket="1–30">1–30</button>
+            <button class="btn" type="button" data-bucket="31–60">31–60</button>
+            <button class="btn" type="button" data-bucket="61–90">61–90</button>
+            <button class="btn" type="button" data-bucket="&gt;90">&gt;90</button>
+          </div>
+          <p id="apar02-filter-note" class="toolbar-note" style="display:none;margin:0 0 0.5rem"></p>
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr><th>NCC</th><th>Số HĐ</th><th>Ngày PH</th><th>Hạn TT</th><th>Còn nợ</th><th>dpd</th><th>% HM</th><th>Bucket</th></tr>
+              </thead>
+              <tbody id="apar02-aging-rows">
+                <tr data-bucket="Trong hạn"><td>Thép Miền Nam</td><td>AP-8842</td><td>15/05/2026</td><td>01/07/2026</td><td class="num">5.200.000.000</td><td>—</td><td>40%</td><td><span class="badge badge-ok">Trong hạn</span></td></tr>
+                <tr data-bucket="Trong hạn"><td>Vật tư Đông Á</td><td>AP-8855</td><td>20/05/2026</td><td>03/07/2026</td><td class="num">3.900.000.000</td><td>—</td><td>35%</td><td><span class="badge badge-ok">Trong hạn</span></td></tr>
+                <tr data-bucket="Trong hạn"><td>Điện lực EVN</td><td>AP-8860</td><td>28/05/2026</td><td>04/07/2026</td><td class="num">4.676.000.000</td><td>—</td><td>20%</td><td><span class="badge badge-ok">Trong hạn</span></td></tr>
+                <tr data-bucket="1–30"><td>Hóa chất Pacific</td><td>AP-8720</td><td>25/05/2026</td><td>20/06/2026</td><td class="num">1.968.000.000</td><td>10</td><td>45%</td><td><span class="badge badge-warn">1–30</span></td></tr>
+                <tr data-bucket="31–60"><td>Logistics G7</td><td>AP-8688</td><td>05/05/2026</td><td>15/05/2026</td><td class="num">1.574.400.000</td><td>46</td><td>58%</td><td><span class="badge badge-warn">31–60</span></td></tr>
+                <tr data-bucket="61–90" style="background:#fef0e6"><td>Cơ khí Sài Gòn</td><td>AP-8590</td><td>10/03/2026</td><td>15/04/2026</td><td class="num neg">1.377.600.000</td><td>76</td><td class="neg">63%</td><td><span class="badge" style="background:#fef0e6;color:#dc6803">61–90</span></td></tr>
+                <tr data-bucket="&gt;90" style="background:#fef3f2"><td>Vật liệu XD Phương Nam</td><td>AP-8410</td><td>20/01/2026</td><td>20/03/2026</td><td class="num neg">984.000.000</td><td>102</td><td class="neg">71%</td><td><span class="badge" style="background:#fef3f2;color:#b42318">&gt;90</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:0.85rem">
+        <div class="card-h">Lịch thanh toán tuần — Danh sách NCC <span class="badge badge-muted">snapshot asOf</span></div>
+        <div class="card-b">
+          <div class="grid-3" style="margin-bottom:0.75rem">
+            <div class="x-card"><div class="lbl">T2 30/06</div><div class="val num">—</div></div>
+            <div class="x-card" style="border-color:#b7d9cb;background:var(--brand-soft)"><div class="lbl">T3 01/07</div><div class="val num">320.000.000 ₫</div><div class="lbl">Thép Miền Nam</div></div>
+            <div class="x-card"><div class="lbl">T4 02/07</div><div class="val num">—</div></div>
+            <div class="x-card" style="border-color:#b7d9cb;background:var(--brand-soft)"><div class="lbl">T5 03/07</div><div class="val num">450.000.000 ₫</div><div class="lbl">Vật tư Đông Á</div></div>
+            <div class="x-card"><div class="lbl">T6 04/07</div><div class="val num">120.000.000 ₫</div><div class="lbl">Điện lực EVN</div></div>
+            <div class="x-card"><div class="lbl">T7 05/07</div><div class="val num">—</div></div>
+          </div>
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr><th>NCC</th><th>Số HĐ</th><th>Hạn TT</th><th>Số tiền</th><th>CK sớm</th><th>Tiết kiệm</th><th>Feed CF-02</th></tr>
+              </thead>
+              <tbody id="apar02-rows">
+                <tr><td>Thép Miền Nam</td><td>AP-8842</td><td>01/07/2026</td><td class="num">320.000.000</td><td>2%</td><td class="num pos">6.400.000</td><td><input type="checkbox" class="apar02-feed-check" data-amount="320000000" checked /></td></tr>
+                <tr><td>Vật tư Đông Á</td><td>AP-8855</td><td>03/07/2026</td><td class="num">450.000.000</td><td>2%</td><td class="num pos">9.000.000</td><td><input type="checkbox" class="apar02-feed-check" data-amount="450000000" checked /></td></tr>
+                <tr><td>Điện lực EVN</td><td>AP-8860</td><td>04/07/2026</td><td class="num">120.000.000</td><td>—</td><td>—</td><td><input type="checkbox" class="apar02-feed-check" data-amount="120000000" /></td></tr>
+                <tr><td>Hóa chất Pacific</td><td>AP-8720</td><td>08/07/2026</td><td class="num">680.000.000</td><td>1,5%</td><td class="num pos">10.200.000</td><td><input type="checkbox" class="apar02-feed-check" data-amount="680000000" /></td></tr>
+                <tr><td>Logistics G7</td><td>AP-8799</td><td>12/07/2026</td><td class="num">290.000.000</td><td>2%</td><td class="num pos">5.800.000</td><td><input type="checkbox" class="apar02-feed-check" data-amount="290000000" /></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="toolbar-note" id="apar02-feed-total" style="margin-top:0.5rem"></p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-h">Bảng DPO · Tổng phải trả · Tiết kiệm CK sớm 24M</div>
+          <div class="card-b table-wrap">
+            <table class="data">
+              <thead>
+                <tr><th>Tháng</th><th>DPO</th><th>Δ</th><th>YoY</th><th>Tổng phải trả</th><th>Tiết kiệm CK sớm</th><th>CERT</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2024-07</td><td>38</td><td>+1</td><td class="neg">+2</td><td class="num">15.200.000.000</td><td class="num pos">210.000.000</td><td>✓</td></tr>
+                <tr><td>2024-08</td><td>39</td><td>+1</td><td class="neg">+1</td><td class="num">15.500.000.000</td><td class="num pos">225.000.000</td><td>✓</td></tr>
+                <tr><td>2024-09</td><td>39</td><td>0</td><td>0</td><td class="num">15.800.000.000</td><td class="num pos">230.000.000</td><td>✓</td></tr>
+                <tr><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td></tr>
+                <tr><td>2026-01</td><td>39</td><td>0</td><td class="neg">+1</td><td class="num">17.900.000.000</td><td class="num pos">310.000.000</td><td>✓</td></tr>
+                <tr><td>2026-02</td><td>39</td><td>0</td><td class="neg">+1</td><td class="num">18.200.000.000</td><td class="num pos">330.000.000</td><td>✓</td></tr>
+                <tr><td>2026-03</td><td>40</td><td>+1</td><td class="neg">+2</td><td class="num">18.500.000.000</td><td class="num pos">345.000.000</td><td>✓</td></tr>
+                <tr><td>2026-04</td><td>40</td><td>0</td><td class="neg">+2</td><td class="num">18.700.000.000</td><td class="num pos">360.000.000</td><td>✓</td></tr>
+                <tr><td>2026-05</td><td>40</td><td>+1</td><td class="neg">+2</td><td class="num">19.000.000.000</td><td class="num pos">370.000.000</td><td>✓</td></tr>
+                <tr style="background:#f0faf5"><td><strong>2026-06</strong></td><td><strong>42</strong></td><td>+2</td><td class="neg">+4</td><td class="num"><strong>19.680.000.000</strong></td><td class="num pos"><strong>385.000.000</strong></td><td>✓</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="toolbar-note" style="margin-top:0.5rem">CAGR 24 tháng (2024-07→2026-06): DPO <strong class="pos">+5,1%/năm</strong> (38→42 ngày) — kéo dài kỳ trả nợ đều đặn (tích cực cho thanh khoản DN), không phải đột biến 1 kỳ.</p>
+        </div>
+        <div class="card">
+          <div class="card-h">Chart — Cơ cấu tuổi nợ phải trả (stacked)</div>
+          <div class="card-b">
+            <div class="chart-box" style="height:180px">
+              <svg viewBox="0 0 400 160" preserveAspectRatio="none">
+                <rect x="0" y="75" width="28" height="55" fill="#0d7a5a" opacity="0.5"/>
+                <rect x="0" y="65" width="28" height="10" fill="#f79009" opacity="0.5"/>
+                <rect x="0" y="58" width="28" height="7" fill="#f04438" opacity="0.5"/>
+                <rect x="40" y="72" width="28" height="52" fill="#0d7a5a" opacity="0.5"/>
+                <rect x="80" y="70" width="28" height="50" fill="#0d7a5a" opacity="0.5"/>
+                <rect x="120" y="68" width="28" height="48" fill="#0d7a5a" opacity="0.5"/>
+                <rect x="160" y="66" width="28" height="46" fill="#0d7a5a" opacity="0.5"/>
+                <rect x="200" y="64" width="28" height="44" fill="#0d7a5a" opacity="0.5"/>
+                <rect x="240" y="62" width="28" height="42" fill="#0d7a5a" opacity="0.5"/>
+                <rect x="280" y="60" width="28" height="40" fill="#0d7a5a" opacity="0.5"/>
+                <rect x="320" y="58" width="28" height="38" fill="#0d7a5a" opacity="0.5"/>
+                <rect x="360" y="56" width="28" height="36" fill="#0d7a5a" opacity="0.5"/>
+                <rect x="360" y="48" width="28" height="8" fill="#f79009" opacity="0.5"/>
+                <rect x="360" y="42" width="28" height="6" fill="#f04438" opacity="0.5"/>
+              </svg>
+            </div>
+            <div class="chart-legend">
+              <span><span class="dot" style="background:#0d7a5a"></span>Trong hạn</span>
+              <span><span class="dot" style="background:#f79009"></span>Quá hạn 1–60 ngày</span>
+              <span><span class="dot" style="background:#f04438"></span>Quá hạn &gt;60 ngày</span>
+            </div>
+          </div>
+          <div class="card-b" style="border-top:1px solid var(--line)">
+            <div class="card-h" style="border:0;padding:0.75rem 0 0.35rem;font-size:0.82rem">DPO 24 tháng <span class="badge badge-muted">trục riêng — ngày</span></div>
+            <div class="chart-box" style="height:90px">
+              <svg viewBox="0 0 400 70" preserveAspectRatio="none">
+                <line x1="0" y1="10" x2="400" y2="10" stroke="var(--line)" stroke-width="1"/>
+                <polyline fill="none" stroke="#b54708" stroke-width="2.5" points="14,50 54,48 94,46 134,44 174,42 214,40 254,38 294,36 334,34 374,32 386,10"/>
+              </svg>
+            </div>
+            <div class="chart-legend">
+              <span><span class="dot" style="background:#b54708"></span>DPO (ngày) — 38 → 42, xem bảng đầy đủ ở trên</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-row" style="margin-top:0.85rem">
+        <a class="btn" href="../UI-EXPLAIN/index.html">? DPO #19</a>
+        <a class="btn" href="../MAIN-DATA-04/index.html">Mở DATA-04 AP</a>
+        <a class="btn btn-primary" href="../MAIN-CF-02/index.html">Đưa vào CF-02</a>
+      </div>
+    </main>
+  </div>
+  <a class="doc-link" href="./SPEC.md">SPEC.md</a>
+  <script>
+    (function () {
+      var bucketRoot = document.getElementById('apar02-bucket-filter');
+      var bucketRows = document.querySelectorAll('#apar02-aging-rows tr');
+      var bucketNote = document.getElementById('apar02-filter-note');
+      if (bucketRoot) {
+        bucketRoot.querySelectorAll('button').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            bucketRoot.querySelectorAll('button').forEach(function (b) { b.classList.remove('btn-primary'); });
+            btn.classList.add('btn-primary');
+            var bucket = btn.getAttribute('data-bucket');
+            var shown = 0;
+            bucketRows.forEach(function (row) {
+              var match = bucket === 'all' || row.getAttribute('data-bucket') === bucket;
+              row.style.display = match ? '' : 'none';
+              if (match) shown++;
+            });
+            if (bucket === 'all') {
+              bucketNote.style.display = 'none';
+            } else {
+              bucketNote.style.display = 'block';
+              bucketNote.textContent = 'Đang lọc bucket "' + bucket + '" — ' + shown + '/' + bucketRows.length + ' dòng.';
+            }
+          });
+        });
+      }
+
+      var checks = document.querySelectorAll('.apar02-feed-check');
+      var totalEl = document.getElementById('apar02-feed-total');
+      function fmt(n) { return n.toLocaleString('vi-VN') + ' ₫'; }
+      function recompute() {
+        var total = 0, count = 0;
+        checks.forEach(function (c) {
+          if (c.checked) { total += parseInt(c.getAttribute('data-amount'), 10); count++; }
+        });
+        totalEl.textContent = count + '/' + checks.length + ' hóa đơn đã chọn feed CF-02 — tổng ' + fmt(total);
+      }
+      checks.forEach(function (c) { c.addEventListener('change', recompute); });
+      recompute();
+
+      var status = document.getElementById('apar02-status');
+      function flash(msg) {
+        status.textContent = msg;
+        status.style.display = 'inline-block';
+        clearTimeout(flash._t);
+        flash._t = setTimeout(function () { status.style.display = 'none'; }, 3000);
+      }
+      var exportBtn = document.getElementById('apar02-btn-export');
+      if (exportBtn) exportBtn.addEventListener('click', function () { flash('✓ Đã xuất lịch thanh toán (mô phỏng)'); });
+      var feedBtn = document.getElementById('apar02-btn-feed');
+      if (feedBtn) {
+        feedBtn.addEventListener('click', function () {
+          var count = document.querySelectorAll('.apar02-feed-check:checked').length;
+          if (count === 0) { window.alert('Chưa chọn hóa đơn nào để đưa vào giả định CF-02.'); return; }
+          flash('✓ Đã đưa ' + count + ' hóa đơn vào giả định CF-02');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

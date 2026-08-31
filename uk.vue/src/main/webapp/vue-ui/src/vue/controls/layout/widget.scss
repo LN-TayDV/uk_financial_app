@@ -1,0 +1,7 @@
+/**
+ * widget Vue 最小パッチ — 本体は base.css _widget.scss
+ * wiget-ko-ext 互換（ui-resizable / has-scroll）
+ */
+.widget-container.has-scroll > .widget-content > div:not(.ui-resizable-s) {
+    overflow-y: auto;
+}

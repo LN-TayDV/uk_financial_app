@@ -1,0 +1,4 @@
+{
+  "$comment": "Product view/ — paths trong ts-config-product-views.generated.json. Module IDE: ts-config-modules/{webAppId}.json",
+  "extends": "./ts-config-product-views.generated.json"
+}

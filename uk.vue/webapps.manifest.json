@@ -1,0 +1,29 @@
+{
+  "$comment": "SSOT monorepo — FE hub + fn views. Backend = Django (backend/). Programs registry = view/_registry/programs.json. Nav tree runtime = Django /navigation/tree.",
+  "hubModule": "uk.vue",
+  "hubGradleModule": "uk.vue",
+  "platform": {
+    "module": "uk.vue",
+    "backend": "python",
+    "arcGradleModule": null,
+    "feRelativePath": "src/main/webapp"
+  },
+  "programsRegistry": {
+    "ownerWebAppId": "fn",
+    "module": "uk.fn/fn.web/nts.uk.fn.web",
+    "programsJsonRelativePath": "src/main/webapp/view/_registry/programs.json"
+  },
+  "webapps": [
+    {
+      "id": "fn",
+      "module": "uk.fn/fn.web/nts.uk.fn.web",
+      "gradleModule": "nts.uk.fn.web",
+      "appName": "nts.uk.fn.web",
+      "viewRelativePath": "src/main/webapp/view",
+      "vuePipeline": true,
+      "contexts": [],
+      "default": true,
+      "description": "FN — Vue screens only; BE = Django backend/ (Java ctx retired Wave 5)"
+    }
+  ]
+}

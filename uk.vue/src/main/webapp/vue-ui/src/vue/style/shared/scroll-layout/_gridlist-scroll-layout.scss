@@ -1,0 +1,59 @@
+/**
+ * NtsGridList — スクロール領域レイアウトのみ（見た目は gridlist-shim）
+ */
+@use '../../theme/hr-mixins' as hr-mixins;
+@use '../../theme/hr-tokens' as hr;
+
+@mixin iggrid-scroll-inset($host: '.nts-gridlist.ui-iggrid') {
+    #{$host} {
+        display: flex;
+        flex-direction: column;
+        box-sizing: border-box;
+        max-width: 100%;
+        overflow: hidden;
+    }
+
+    #{$host} > .ui-iggrid-headertable,
+    #{$host} > .ui-iggrid-header-scrolldiv {
+        flex-shrink: 0;
+        width: calc(100% - var(--iggrid-header-scroll-gutter, 0px));
+        max-width: calc(100% - var(--iggrid-header-scroll-gutter, 0px));
+        box-sizing: border-box;
+    }
+
+    #{$host} > .ui-iggrid-headertable {
+        table-layout: fixed;
+        border-collapse: collapse;
+        border-spacing: 0;
+    }
+
+    /* 横スクロール — ヘッダーは clip、scrollLeft は JS で同期 */
+    #{$host} > .ui-iggrid-header-scrolldiv {
+        overflow: hidden;
+    }
+
+    #{$host} > .ui-iggrid-header-scrolldiv > .ui-iggrid-headertable {
+        table-layout: fixed;
+        border-collapse: collapse;
+        border-spacing: 0;
+        width: 100%;
+    }
+
+    #{$host} > .ui-iggrid-scrolldiv,
+    #{$host} > [id$='_scrollContainer'] {
+        flex: 1 1 auto;
+        min-height: 0;
+        width: 100% !important;
+        max-width: 100%;
+        box-sizing: border-box;
+        overflow-x: hidden !important;
+        overflow-y: auto;
+        background-color: hr.$hr-bg-surface;
+        @include hr-mixins.hr-scrollbar-inset-edge;
+    }
+
+    #{$host}.gtt-gridlist-h-scroll > .ui-iggrid-scrolldiv,
+    #{$host}.gtt-gridlist-h-scroll > [id$='_scrollContainer'] {
+        overflow-x: auto !important;
+    }
+}

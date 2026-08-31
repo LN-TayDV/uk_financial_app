@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MAIN-CFO-06 — Thẩm định M&amp;A</title>
+  <link rel="stylesheet" href="../_shared/app-ui.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="logo" href="../HOME-00/index.html">Decision Analytics<small>49 màn · UI mock</small></a>
+    <div class="nav-group">Hub</div>
+    <a class="nav-item" href="../HOME-00/index.html">HOME-00</a>
+    <div class="nav-group">Phân tích CFO</div>
+    <a class="nav-item" href="../MAIN-CFO-01/index.html">MAIN-CFO-01</a>
+    <a class="nav-item" href="../MAIN-CFO-02/index.html">MAIN-CFO-02</a>
+    <a class="nav-item" href="../MAIN-CFO-03/index.html">MAIN-CFO-03</a>
+    <a class="nav-item" href="../MAIN-CFO-04/index.html">MAIN-CFO-04</a>
+    <a class="nav-item" href="../MAIN-CFO-05/index.html">MAIN-CFO-05</a>
+    <a class="nav-item active" href="../MAIN-CFO-06/index.html">MAIN-CFO-06</a>
+    <a class="nav-item" href="../MAIN-CFO-07/index.html">MAIN-CFO-07</a>
+    <a class="nav-item" href="../MAIN-CFO-08/index.html">MAIN-CFO-08</a>
+    <a class="nav-item" href="../MAIN-CFO-09/index.html">MAIN-CFO-09</a>
+    <a class="nav-item" href="../SET-CFO-01/index.html">SET-CFO-01</a>
+    <a class="nav-item" href="../SET-CFO-02/index.html">SET-CFO-02</a>
+    <a class="nav-item" href="../SET-CFO-03/index.html">SET-CFO-03</a>
+    <a class="nav-item" href="../SET-CFO-04/index.html">SET-CFO-04</a>
+    <div class="nav-group">Dòng tiền (CF)</div>
+    <a class="nav-item" href="../MAIN-CF-01/index.html">MAIN-CF-01</a>
+    <a class="nav-item" href="../MAIN-CF-02/index.html">MAIN-CF-02</a>
+    <a class="nav-item" href="../MAIN-CF-03/index.html">MAIN-CF-03</a>
+    <a class="nav-item" href="../MAIN-CF-04/index.html">MAIN-CF-04</a>
+    <a class="nav-item" href="../SET-CF-01/index.html">SET-CF-01</a>
+    <a class="nav-item" href="../SET-CF-02/index.html">SET-CF-02</a>
+    <a class="nav-item" href="../SET-CF-03/index.html">SET-CF-03</a>
+    <div class="nav-group">Công nợ (APAR)</div>
+    <a class="nav-item" href="../MAIN-APAR-01/index.html">MAIN-APAR-01</a>
+    <a class="nav-item" href="../MAIN-APAR-02/index.html">MAIN-APAR-02</a>
+    <a class="nav-item" href="../SET-APAR-01/index.html">SET-APAR-01</a>
+    <div class="nav-group">Nguồn dữ liệu (DATA)</div>
+    <a class="nav-item" href="../MAIN-DATA-01/index.html">MAIN-DATA-01</a>
+    <a class="nav-item" href="../MAIN-DATA-02/index.html">MAIN-DATA-02</a>
+    <a class="nav-item" href="../MAIN-DATA-03/index.html">MAIN-DATA-03</a>
+    <a class="nav-item" href="../MAIN-DATA-04/index.html">MAIN-DATA-04</a>
+    <a class="nav-item" href="../MAIN-DATA-05/index.html">MAIN-DATA-05</a>
+    <a class="nav-item" href="../MAIN-DATA-06/index.html">MAIN-DATA-06</a>
+    <a class="nav-item" href="../SET-DATA-01/index.html">SET-DATA-01</a>
+    <a class="nav-item" href="../SET-DATA-02/index.html">SET-DATA-02</a>
+    <a class="nav-item" href="../SET-DATA-03/index.html">SET-DATA-03</a>
+    <div class="nav-group">Công thức (FORM)</div>
+    <a class="nav-item" href="../MAIN-FORM-01/index.html">MAIN-FORM-01</a>
+    <a class="nav-item" href="../MAIN-FORM-02/index.html">MAIN-FORM-02</a>
+    <a class="nav-item" href="../SET-FORM-01/index.html">SET-FORM-01</a>
+    <a class="nav-item" href="../SET-FORM-02/index.html">SET-FORM-02</a>
+    <div class="nav-group">Quản trị số (GOV)</div>
+    <a class="nav-item" href="../MAIN-GOV-01/index.html">MAIN-GOV-01</a>
+    <a class="nav-item" href="../UI-EXPLAIN/index.html">UI-EXPLAIN</a>
+    <div class="nav-group">Cài đặt hệ thống (SYS)</div>
+    <a class="nav-item" href="../SET-SYS-01/index.html">SET-SYS-01</a>
+    <a class="nav-item" href="../SET-SYS-02/index.html">SET-SYS-02</a>
+    <a class="nav-item" href="../SET-SYS-03/index.html">SET-SYS-03</a>
+    <a class="nav-item" href="../SET-SYS-04/index.html">SET-SYS-04</a>
+    <a class="nav-item" href="../SET-SYS-05/index.html">SET-SYS-05</a>
+    <a class="nav-item" href="../SET-SYS-07/index.html">SET-SYS-07</a>
+    <div class="nav-group">Catalog</div>
+    <a class="nav-item" href="../index.html">Mục lục mocks</a>
+  </aside>
+  <div class="app">
+    <header class="topbar">
+      <div class="crumbs"><strong>Công ty TNHH Demo ABC</strong> · Phân tích CFO → Thẩm định M&amp;A</div>
+      <div class="right">
+        <a class="badge badge-muted" href="../SET-SYS-05/index.html" title="Đổi kỳ phân tích — SET-SYS-05">2026-Q2 ✎</a>
+        <span class="badge badge-cert">CERT-2026Q2-01</span>
+        <span>CFO</span>
+      </div>
+    </header>
+    <main class="content">
+      <div class="page-title">
+        <div>
+          <h1>MAIN-CFO-06 — Thẩm định M&amp;A</h1>
+          <p>DCF 2 giai đoạn + Synergy NPV (4 cấu phần) — kiểm tra ngưỡng tập trung kinh tế (VB-15)</p>
+        </div>
+      </div>
+
+      <div class="split">
+        <div>
+          <div class="card" style="margin-bottom:0.85rem">
+            <div class="card-h">Thông tin thương vụ</div>
+            <div class="card-b">
+              <div class="form-grid">
+                <div class="field"><label class="req">Công ty mục tiêu</label><input type="text" value="Công ty CP Bao bì Miền Nam" /></div>
+                <div class="field"><label class="req">Giá đề xuất</label><input type="text" class="num" value="185.000.000.000 ₫" /></div>
+                <div class="field"><label class="req">Cấu trúc thanh toán</label><select><option selected>Tiền mặt 70% + Cổ phiếu 30%</option><option>Tiền mặt 100%</option><option>Cổ phiếu 100%</option></select></div>
+                <div class="field"><label>Lãi suất chiết khấu</label><select><option selected>WACC 11,1% (SET-CFO-01)</option><option>Tùy chỉnh…</option></select></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-h">Synergy NPV — 4 cấu phần</div>
+            <div class="card-b table-wrap">
+              <table class="data">
+                <thead><tr><th>Cấu phần</th><th>PV synergy</th><th>% tổng</th><th>Diễn giải</th></tr></thead>
+                <tbody>
+                  <tr><td>Doanh thu (cross-sell, mở rộng thị trường)</td><td class="num">18.400.000.000</td><td>38%</td><td>Bán chéo khách hàng 2 bên</td></tr>
+                  <tr><td>Chi phí (quy mô, hợp nhất vận hành)</td><td class="num">15.200.000.000</td><td>31%</td><td>Giảm trùng lặp G&amp;A, logistics</td></tr>
+                  <tr><td>Thuế (tối ưu cấu trúc, chuyển lỗ)</td><td class="num">6.100.000.000</td><td>13%</td><td>Bù trừ lỗ lũy kế mục tiêu</td></tr>
+                  <tr><td>Tài chính (giảm WACC hợp nhất)</td><td class="num">8.700.000.000</td><td>18%</td><td>Đa dạng hoá dòng tiền, tăng khả năng vay</td></tr>
+                  <tr style="background:#f0faf5"><td><strong>Tổng Synergy NPV</strong></td><td class="num pos"><strong>48.400.000.000</strong></td><td>100%</td><td>—</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="side-panel">
+          <h3>Kết quả thẩm định</h3>
+          <div class="kpi kpi-ok" style="margin-bottom:0.65rem"><div class="lbl">NPV thương vụ (gồm synergy)</div><div class="val num">+27.200.000.000 ₫</div><div class="delta up">Khả thi</div></div>
+          <div class="kpi" style="margin-bottom:0.65rem"><div class="lbl">Giá trị standalone mục tiêu</div><div class="val num">163.800.000.000 ₫</div></div>
+          <div class="kpi" style="margin-bottom:0.65rem"><div class="lbl">Premium trả thêm</div><div class="val">+12,9%</div><div class="delta">so với giá trị standalone</div><a href="../MAIN-CFO-07/index.html?metric=Premium&amp;period=2026-Q2" style="font-size:0.72rem;color:var(--brand)">So ngành →</a></div>
+          <div class="kpi kpi-ok" style="margin-bottom:0.85rem"><div class="lbl">Accretion/(Dilution) EPS</div><div class="val">+7,5%</div><div class="delta up">15.672₫ → 16.850₫/CP — Tích lũy</div></div>
+
+          <h3>Ngưỡng tập trung kinh tế <span class="badge badge-muted">VB-15</span></h3>
+          <div class="grid-3" style="grid-template-columns:1fr;gap:0.5rem">
+            <div class="x-card"><div class="lbl">Thị phần kết hợp</div><div class="val">18%</div></div>
+            <div class="x-card"><div class="lbl">Tổng tài sản kết hợp</div><div class="val num">890 tỷ ₫</div></div>
+            <div class="x-card"><div class="lbl">Tổng doanh thu kết hợp</div><div class="val num">412 tỷ ₫</div></div>
+          </div>
+          <p style="margin:0.65rem 0 0"><span class="badge badge-warn">Vượt ngưỡng thông báo — cần nộp hồ sơ tập trung kinh tế trước khi thực hiện</span></p>
+          <p class="toolbar-note" style="margin-top:0.5rem">Đã cộng 45 ngày độ trễ xin phép + chi phí tuân thủ 800 triệu ₫ vào dòng tiền ra kỳ 0 · <span class="badge badge-analysis">Phân tích</span> · <a href="../SET-CFO-04/index.html">Sửa ngưỡng (SET-CFO-04)</a></p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:0.85rem">
+        <div class="card-h">Biểu đồ cầu Tích lũy/Pha loãng EPS</div>
+        <div class="card-b">
+          <div class="chart-box" style="height:170px">
+            <svg viewBox="0 0 400 150" preserveAspectRatio="none">
+              <line x1="20" y1="130" x2="380" y2="130" stroke="#d5dbe6" stroke-width="1"/>
+              <rect x="30" y="55" width="45" height="75" fill="#8a94a6"/>
+              <text x="52" y="48" text-anchor="middle" font-size="10" fill="#5a6577">EPS trước</text>
+              <text x="52" y="145" text-anchor="middle" font-size="9" fill="#5a6577">15.672₫</text>
+              <rect x="110" y="35" width="45" height="20" fill="#0a5c45"/>
+              <text x="132" y="28" text-anchor="middle" font-size="9" fill="#027a48">+Synergy DT/CP</text>
+              <rect x="190" y="20" width="45" height="15" fill="#0a5c45"/>
+              <text x="212" y="13" text-anchor="middle" font-size="9" fill="#027a48">+Synergy thuế/TC</text>
+              <rect x="270" y="35" width="45" height="20" fill="#b54708"/>
+              <text x="292" y="65" text-anchor="middle" font-size="9" fill="#b54708">−Pha loãng CP mới</text>
+              <rect x="325" y="42" width="45" height="88" fill="#0a5c45"/>
+              <text x="347" y="35" text-anchor="middle" font-size="10" fill="#027a48" font-weight="600">EPS sau</text>
+              <text x="347" y="145" text-anchor="middle" font-size="9" fill="#5a6577">16.850₫</text>
+            </svg>
+          </div>
+          <p class="toolbar-note">Synergy (DT/chi phí/thuế/tài chính) cộng thêm EPS; phát hành ~1,11 triệu CP mới trả 30% giá (Cấu trúc thanh toán) pha loãng một phần — ròng vẫn <strong>tích lũy (accretive) +7,5%</strong>.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:0.85rem;border-color:#fde68a">
+        <div class="card-h">⚠ Hiệu ứng đồng bảo hiểm (Co-insurance effect)</div>
+        <div class="card-b">
+          <p class="toolbar-note">Đòn bẩy hợp nhất dự kiến <strong>thấp hơn</strong> đòn bẩy hiện tại của cả 2 bên riêng lẻ — hợp nhất dòng tiền làm giảm rủi ro vỡ nợ tổng thể, có lợi cho <strong>trái chủ</strong> (rủi ro tín dụng giảm) nhưng có thể <strong>bất lợi cho cổ đông hiện hữu</strong> nếu Premium trả cao hơn giá trị cộng hưởng thực nhận được — vì một phần giá trị "chuyển" sang an toàn hơn cho bên cho vay thay vì về tay cổ đông. <span class="badge badge-analysis">Phân tích</span> Cân nhắc khi đàm phán giá, đặc biệt nếu Premium tiến gần ngưỡng +20% (soft warning).</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:0.85rem">
+        <div class="card-h">Danh sách thương vụ đã lưu</div>
+        <div class="card-b table-wrap">
+          <table class="data">
+            <thead><tr><th><input type="checkbox" disabled /></th><th>Công ty mục tiêu</th><th>Giá đề xuất</th><th>NPV thương vụ</th><th>Premium</th><th>Trạng thái</th></tr></thead>
+            <tbody>
+              <tr style="background:#f0faf5">
+                <td><input type="checkbox" class="cfo06-cmp-check" checked /></td>
+                <td data-cmp="name"><strong>Công ty CP Bao bì Miền Nam</strong> (đang xem)</td>
+                <td class="num" data-cmp="price">185.000.000.000 ₫</td>
+                <td class="num pos" data-cmp="npv">+27.200.000.000 ₫</td>
+                <td data-cmp="premium">+12,9%</td>
+                <td data-cmp="status"><span class="badge badge-ok">Khả thi</span></td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" class="cfo06-cmp-check" /></td>
+                <td data-cmp="name">Công ty TNHH Cơ khí Đông Á</td>
+                <td class="num" data-cmp="price">92.000.000.000 ₫</td>
+                <td class="num neg" data-cmp="npv">−4.600.000.000 ₫</td>
+                <td data-cmp="premium">+24,5%</td>
+                <td data-cmp="status"><span class="badge badge-muted">Đã loại — Premium quá cao</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="toolbar-note" style="margin-top:0.5rem">Chọn 2 dòng để so sánh song song (NPV/Premium/Accretion) — dùng chung pattern list+compare với MAIN-CFO-03/04.</p>
+          <div id="cfo06-compare-panel" class="table-wrap" style="display:none;margin-top:0.75rem">
+            <table class="data">
+              <thead><tr><th>Chỉ tiêu</th><th id="cfo06-cmp-h1">—</th><th id="cfo06-cmp-h2">—</th></tr></thead>
+              <tbody>
+                <tr><td>Giá đề xuất</td><td id="cfo06-cmp-price1"></td><td id="cfo06-cmp-price2"></td></tr>
+                <tr><td>NPV thương vụ</td><td id="cfo06-cmp-npv1"></td><td id="cfo06-cmp-npv2"></td></tr>
+                <tr><td>Premium</td><td id="cfo06-cmp-premium1"></td><td id="cfo06-cmp-premium2"></td></tr>
+                <tr><td>Trạng thái</td><td id="cfo06-cmp-status1"></td><td id="cfo06-cmp-status2"></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-row" style="margin-top:0.85rem">
+        <button class="btn btn-primary">Xuất Excel</button>
+        <button class="btn" id="cfo06-btn-compare">So sánh thương vụ</button>
+        <a class="btn" href="../UI-EXPLAIN/index.html">? Explain NPV thương vụ</a>
+        <a class="btn" href="../SET-CFO-01/index.html">→ SET-CFO-01 WACC</a>
+        <a class="btn" href="../MAIN-CFO-04/index.html">→ Cơ cấu vốn / APV</a>
+      </div>
+    </main>
+  </div>
+  <a class="doc-link" href="./SPEC.md">SPEC.md</a>
+  <script>
+    (function () {
+      var cmpBtn = document.getElementById('cfo06-btn-compare');
+      var cmpPanel = document.getElementById('cfo06-compare-panel');
+      if (cmpBtn && cmpPanel) {
+        cmpBtn.addEventListener('click', function () {
+          var checked = Array.prototype.slice.call(document.querySelectorAll('.cfo06-cmp-check:checked'));
+          if (checked.length !== 2) {
+            window.alert('Chọn đúng 2 thương vụ trong bảng "Danh sách thương vụ đã lưu" để so sánh song song.');
+            return;
+          }
+          checked.forEach(function (chk, i) {
+            var row = chk.closest('tr');
+            var n = i + 1;
+            document.getElementById('cfo06-cmp-h' + n).textContent = row.querySelector('[data-cmp="name"]').textContent.trim();
+            document.getElementById('cfo06-cmp-price' + n).innerHTML = row.querySelector('[data-cmp="price"]').innerHTML;
+            document.getElementById('cfo06-cmp-npv' + n).innerHTML = row.querySelector('[data-cmp="npv"]').innerHTML;
+            document.getElementById('cfo06-cmp-premium' + n).innerHTML = row.querySelector('[data-cmp="premium"]').innerHTML;
+            document.getElementById('cfo06-cmp-status' + n).innerHTML = row.querySelector('[data-cmp="status"]').innerHTML;
+          });
+          cmpPanel.style.display = 'block';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

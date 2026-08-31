@@ -1,0 +1,12 @@
+{
+  "name": "simulation",
+  "version": "1.0.0",
+  "description": "**Purpose:** Constitution-aligned Simulation World for UI validation.   **Not:** Decision · verified Evidence · TruthStore · Business nav.",
+  "main": "bind-interaction.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

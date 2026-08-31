@@ -1,0 +1,21 @@
+{
+  "pageId": "window",
+  "tag": "nts-window",
+  "steps": [
+    {
+      "title": "Màn con",
+      "desc": "screennavigate mở tab/cửa sổ mới"
+    }
+  ],
+  "script": "import { onMounted, ref, computed } from 'vue';\nimport { navigateTo, readTransferData, STORAGE_KEY_TRANSFER_DATA } from 'nts.uk.vue.web';\n\nconst sharedKey = ref('companyId');\nconst sharedValue = ref('000000000000-0001');\nconst readResult = ref('—');\nconst transferPayload = ref<string>('—');\nconst log = ref('—');",
+  "template": "<button type=\"button\" class=\"demo-btn proceed\" @click=\"onOpen\">Open child screen</button>",
+  "props": [
+    {
+      "name": "url",
+      "type": "string",
+      "desc": "target screen"
+    }
+  ],
+  "events": [],
+  "expose": []
+}

@@ -1,0 +1,1083 @@
+{
+  "l3": {
+    "summary": {
+      "pass": 51,
+      "fail": 0,
+      "other": 8,
+      "total": 59
+    },
+    "rows": [
+      {
+        "domain": "IS",
+        "label": "Product Revenue M1",
+        "key": "FIN-P&L_CWS!E10",
+        "excel": 102000.0,
+        "model": 102000.0,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "IS",
+        "label": "Product Revenue M12",
+        "key": "FIN-P&L_CWS!P10",
+        "excel": null,
+        "model": null,
+        "absDiff": null,
+        "relDiff": null,
+        "status": "SKIP"
+      },
+      {
+        "domain": "IS",
+        "label": "COGS M1",
+        "key": "FIN-P&L_CWS!E12",
+        "excel": 55641.0,
+        "model": 55641.0,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "IS",
+        "label": "COGS M12",
+        "key": "FIN-P&L_CWS!P12",
+        "excel": null,
+        "model": null,
+        "absDiff": null,
+        "relDiff": null,
+        "status": "SKIP"
+      },
+      {
+        "domain": "IS",
+        "label": "Gross Margin $ M1",
+        "key": "FIN-P&L_CWS!E14",
+        "excel": null,
+        "model": null,
+        "absDiff": null,
+        "relDiff": null,
+        "status": "SKIP"
+      },
+      {
+        "domain": "IS",
+        "label": "Net Income M12",
+        "key": "FIN-P&L_CWS!P21",
+        "excel": null,
+        "model": null,
+        "absDiff": null,
+        "relDiff": null,
+        "status": "SKIP"
+      },
+      {
+        "domain": "CF",
+        "label": "CF Net Income YR1",
+        "key": "FIN-CASHFLOW_CWS!D5",
+        "excel": -1882868.2121666665,
+        "model": -1882868.2121666665,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "CF",
+        "label": "CF Operating YR1",
+        "key": "FIN-CASHFLOW_CWS!D19",
+        "excel": null,
+        "model": null,
+        "absDiff": null,
+        "relDiff": null,
+        "status": "SKIP"
+      },
+      {
+        "domain": "CF",
+        "label": "CF Ending Cash YR1",
+        "key": "FIN-CASHFLOW_CWS!D28",
+        "excel": 453519.440716667,
+        "model": 453519.440716667,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "BS",
+        "label": "BS Cash YR1",
+        "key": "FIN-BALANCE_CWS!D5",
+        "excel": null,
+        "model": null,
+        "absDiff": null,
+        "relDiff": null,
+        "status": "SKIP"
+      },
+      {
+        "domain": "BS",
+        "label": "BS Total Assets YR1",
+        "key": "FIN-BALANCE_CWS!D40",
+        "excel": null,
+        "model": null,
+        "absDiff": null,
+        "relDiff": null,
+        "status": "SKIP"
+      },
+      {
+        "domain": "BS",
+        "label": "BS Total L+E YR1",
+        "key": "FIN-BALANCE_CWS!D80",
+        "excel": 813149.1666666665,
+        "model": null,
+        "absDiff": null,
+        "relDiff": null,
+        "status": "MISSING_MODEL"
+      },
+      {
+        "domain": "IS",
+        "label": "Units",
+        "key": "REV-REVCALC_CWS!P6",
+        "excel": 25.0,
+        "model": 25.0,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "IS",
+        "label": "List Price",
+        "key": "REV-REVCALC_CWS!P7",
+        "excel": 125000.0,
+        "model": 125000.0,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "IS",
+        "label": "Discount %",
+        "key": "REV-REVCALC_CWS!P8",
+        "excel": 0.6,
+        "model": 0.6,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "IS",
+        "label": "Sale Revenue",
+        "key": "REV-REVCALC_CWS!P10",
+        "excel": 50000.0,
+        "model": 50000.0,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "IS",
+        "label": "Energy Monitor",
+        "key": "REV-REVCALC_CWS!P14",
+        "excel": 18750.0,
+        "model": 18750.0,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "IS",
+        "label": "Packaging",
+        "key": "REV-REVCALC_CWS!P15",
+        "excel": 3750.0,
+        "model": 3750.0,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "IS",
+        "label": "Documentation",
+        "key": "REV-REVCALC_CWS!P16",
+        "excel": 187.5,
+        "model": 187.5,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "IS",
+        "label": "Software/Media",
+        "key": "REV-REVCALC_CWS!P17",
+        "excel": 37.5,
+        "model": 37.5,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "IS",
+        "label": "Total COGS",
+        "key": "REV-REVCALC_CWS!P19",
+        "excel": 22725.0,
+        "model": 22725.0,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "IS",
+        "label": "Gross Margin $",
+        "key": "REV-REVCALC_CWS!P21",
+        "excel": 27275.0,
+        "model": 27275.0,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "IS",
+        "label": "Gross Margin %",
+        "key": "REV-REVCALC_CWS!P22",
+        "excel": 0.5455,
+        "model": 0.5455,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "IS",
+        "label": "Product Revenue (th\u00e1ng)",
+        "key": "FIN-P&L_CWS!P114",
+        "excel": 50000.0,
+        "model": 50000.0,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "IS",
+        "label": "COGS (th\u00e1ng)",
+        "key": "FIN-P&L_CWS!P115",
+        "excel": 22725.0,
+        "model": 22725.0,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "IS",
+        "label": "Gross Margin $ (th\u00e1ng)",
+        "key": "FIN-P&L_CWS!P116",
+        "excel": 27275.0,
+        "model": 27275.0,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "IS",
+        "label": "Gross Margin % (th\u00e1ng)",
+        "key": "FIN-P&L_CWS!P117",
+        "excel": 0.5455,
+        "model": 0.5455,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "IS",
+        "label": "Total Sal/Wages/Benefits (th\u00e1ng)",
+        "key": "FIN-P&L_CWS!P169",
+        "excel": 135905.31083333332,
+        "model": 135905.31083333332,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "IS",
+        "label": "Total Trip Costs (th\u00e1ng)",
+        "key": "FIN-P&L_CWS!P136",
+        "excel": 3100.0,
+        "model": 3100.0,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "IS",
+        "label": "Total Sales & Marketing (th\u00e1ng)",
+        "key": "FIN-P&L_CWS!P138",
+        "excel": 5365.0,
+        "model": 5365.0,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "IS",
+        "label": "Total Tech Ops (th\u00e1ng)",
+        "key": "FIN-P&L_CWS!P147",
+        "excel": 13465.0,
+        "model": 13465.0,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "IS",
+        "label": "Total Expense (th\u00e1ng)",
+        "key": "FIN-P&L_CWS!P205",
+        "excel": 163581.14416666667,
+        "model": 163581.14416666667,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "IS",
+        "label": "Net Income (th\u00e1ng)",
+        "key": "FIN-P&L_CWS!P207",
+        "excel": -133251.14416666667,
+        "model": -133251.14416666667,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "IS",
+        "label": "Product Revenue",
+        "key": "FIN-P&L_CWS!I10",
+        "excel": 35235000.0,
+        "model": 35235000.0,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "IS",
+        "label": "Cost of Goods Sold",
+        "key": "FIN-P&L_CWS!I11",
+        "excel": 2695031.46,
+        "model": 2695031.46,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "IS",
+        "label": "Gross Margin $",
+        "key": "FIN-P&L_CWS!I12",
+        "excel": 32539968.54,
+        "model": 32539968.54,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "IS",
+        "label": "Gross Margin %",
+        "key": "FIN-P&L_CWS!I13",
+        "excel": 0.9235126590038314,
+        "model": 0.9235126590038314,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "CF",
+        "label": "Net Income",
+        "key": "FIN-CASHFLOW_CWS!H5",
+        "excel": 26940387.737031646,
+        "model": 26940387.737031646,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "CF",
+        "label": "Depreciation",
+        "key": "FIN-CASHFLOW_CWS!H8",
+        "excel": 41516.666666666664,
+        "model": 41516.666666666664,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "CF",
+        "label": "\u0381EAR (CF adj)",
+        "key": "FIN-CASHFLOW_CWS!H9",
+        "excel": -856805.0,
+        "model": -856805.0,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "CF",
+        "label": "\u0381EInventory (CF adj)",
+        "key": "FIN-CASHFLOW_CWS!H10",
+        "excel": -227338.65000000002,
+        "model": -227338.65000000002,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "CF",
+        "label": "\u0381EAP (CF adj)",
+        "key": "FIN-CASHFLOW_CWS!H11",
+        "excel": 63969.75,
+        "model": 63969.75,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "CF",
+        "label": "Total Adjustments",
+        "key": "FIN-CASHFLOW_CWS!H13",
+        "excel": -978657.2333333334,
+        "model": -978657.2333333334,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "CF",
+        "label": "Net Cash \u2001EOperating",
+        "key": "FIN-CASHFLOW_CWS!H15",
+        "excel": 25961730.50369831,
+        "model": 25961730.50369831,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "CF",
+        "label": "Purchase of Capital Assets",
+        "key": "FIN-CASHFLOW_CWS!H18",
+        "excel": 0.0,
+        "model": 0.0,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "CF",
+        "label": "Net Cash \u2001EInvesting",
+        "key": "FIN-CASHFLOW_CWS!H20",
+        "excel": 0.0,
+        "model": 0.0,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "CF",
+        "label": "Stockholders Contribution",
+        "key": "FIN-CASHFLOW_CWS!H23",
+        "excel": 0.0,
+        "model": 0.0,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "CF",
+        "label": "Net increase/(decrease) in cash",
+        "key": "FIN-CASHFLOW_CWS!H25",
+        "excel": 25961730.50369831,
+        "model": 25961730.50369831,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "CF",
+        "label": "Cash \u2001Ebeginning",
+        "key": "FIN-CASHFLOW_CWS!H27",
+        "excel": 19888614.779179916,
+        "model": 19888614.779179916,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "CF",
+        "label": "Cash \u2001Eending",
+        "key": "FIN-CASHFLOW_CWS!H28",
+        "excel": 45850345.28287823,
+        "model": 45850345.28287823,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "BS",
+        "label": "Cash",
+        "key": "FIN-BALANCE_CWS!I7",
+        "excel": 45850345.28287823,
+        "model": 45850345.28287823,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "BS",
+        "label": "Total Assets",
+        "key": "FIN-BALANCE_CWS!I17",
+        "excel": 49119924.932878226,
+        "model": 49119924.932878226,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "BS",
+        "label": "Total Liabilities",
+        "key": "FIN-BALANCE_CWS!I31",
+        "excel": 565886.25,
+        "model": 565886.25,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "BS",
+        "label": "Total Equity",
+        "key": "FIN-BALANCE_CWS!I37",
+        "excel": 48554038.68287822,
+        "model": 48554038.68287822,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "BS",
+        "label": "Total Liabilities & Equity",
+        "key": "FIN-BALANCE_CWS!I39",
+        "excel": 49119924.93287822,
+        "model": 49119924.93287822,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "CF",
+        "label": "Cash YR1 (live t\u1eeb CF)",
+        "key": "FIN-CASHFLOW_CWS!D28",
+        "excel": 453519.440716667,
+        "model": 453519.440716667,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "BS",
+        "label": "AR cu\u1ed1i YR1 (live leaf)",
+        "key": "REV-AR_CWS!O19",
+        "excel": 53055.0,
+        "model": 53055.0,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "BS",
+        "label": "Inventory cu\u1ed1i YR1 (live leaf)",
+        "key": "COGS-INVENTORY_CWS!O48",
+        "excel": 109500.0,
+        "model": 109500.0,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "BS",
+        "label": "Fixed Assets cu\u1ed1i YR1 (live leaf)",
+        "key": "CAPEX-FA_CWS !O19",
+        "excel": 136250.0,
+        "model": 136250.0,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      }
+    ]
+  },
+  "l4": {
+    "summary": {
+      "pass": 27,
+      "fail": 0,
+      "other": 2,
+      "total": 29
+    },
+    "rows": [
+      {
+        "domain": "KPI",
+        "label": "Ratio sample",
+        "key": "FIN-STMT-ANALYSIS_DB!C20",
+        "excel": 0.0,
+        "model": null,
+        "absDiff": null,
+        "relDiff": null,
+        "status": "MISSING_MODEL"
+      },
+      {
+        "domain": "KPI",
+        "label": "Rf R1",
+        "key": "FIN-VALUE_DB!C12",
+        "excel": 0.06,
+        "model": 0.06,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "KPI",
+        "label": "Cap rate / NPV locus",
+        "key": "FIN-VALUE_CWS!C30",
+        "excel": null,
+        "model": null,
+        "absDiff": null,
+        "relDiff": null,
+        "status": "SKIP"
+      },
+      {
+        "domain": "KPI",
+        "label": "CAP RATE (First Round) Point",
+        "key": "FIN-VALUE_DB!C41",
+        "excel": 0.7550000000000001,
+        "model": 0.7550000000000001,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "KPI",
+        "label": "NPV First Round Point",
+        "key": "FIN-VALUE_CWS!D34",
+        "excel": 2672187.471353193,
+        "model": 2672187.471353193,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "KPI",
+        "label": "Cash needed First Round Point",
+        "key": "FIN-VALUE_CWS!E34",
+        "excel": 1096802.901333333,
+        "model": 1096802.901333333,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "KPI",
+        "label": "% Ownership Investor 1 Point",
+        "key": "FIN-VALUE_CWS!F34",
+        "excel": 0.41045132989038124,
+        "model": 0.41045132989038124,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "KPI",
+        "label": "Investor 1 shares issued Point",
+        "key": "FIN-VALUE_CWS!D54",
+        "excel": 69621.27992148016,
+        "model": 69621.27992148016,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "KPI",
+        "label": "Value per share (post R1) Point",
+        "key": "FIN-VALUE_CWS!D56",
+        "excel": 15.753845700198596,
+        "model": 15.753845700198596,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "KPI",
+        "label": "Current Ratio YR 1",
+        "key": "FIN-STMT-ANALYSIS_DB!D5",
+        "excel": 7.020791347198482,
+        "model": 7.020791347198482,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "KPI",
+        "label": "Current Ratio YR 2",
+        "key": "FIN-STMT-ANALYSIS_DB!E5",
+        "excel": 4.537700699361535,
+        "model": 4.537700699361535,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "KPI",
+        "label": "Current Ratio YR 3",
+        "key": "FIN-STMT-ANALYSIS_DB!F5",
+        "excel": 20.168485014201185,
+        "model": 20.168485014201185,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "KPI",
+        "label": "Current Ratio YR 4",
+        "key": "FIN-STMT-ANALYSIS_DB!G5",
+        "excel": 43.91467660294075,
+        "model": 43.91467660294075,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "KPI",
+        "label": "Current Ratio YR 5",
+        "key": "FIN-STMT-ANALYSIS_DB!H5",
+        "excel": 86.74424397637904,
+        "model": 86.74424397637904,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "KPI",
+        "label": "Quick Ratio YR 1",
+        "key": "FIN-STMT-ANALYSIS_DB!D6",
+        "excel": 5.772928099335235,
+        "model": 5.772928099335235,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "KPI",
+        "label": "Quick Ratio YR 2",
+        "key": "FIN-STMT-ANALYSIS_DB!E6",
+        "excel": 3.2038227037188336,
+        "model": 3.2038227037188336,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "KPI",
+        "label": "Quick Ratio YR 3",
+        "key": "FIN-STMT-ANALYSIS_DB!F6",
+        "excel": 18.75360827748537,
+        "model": 18.75360827748537,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "KPI",
+        "label": "Quick Ratio YR 4",
+        "key": "FIN-STMT-ANALYSIS_DB!G6",
+        "excel": 42.42775895827276,
+        "model": 42.42775895827276,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "KPI",
+        "label": "Quick Ratio YR 5",
+        "key": "FIN-STMT-ANALYSIS_DB!H6",
+        "excel": 85.02367354371701,
+        "model": 85.02367354371701,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "KPI",
+        "label": "Profit Margin YR 1",
+        "key": "FIN-STMT-ANALYSIS_DB!D14",
+        "excel": -17.397719678139676,
+        "model": -17.397719678139676,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "KPI",
+        "label": "Profit Margin YR 2",
+        "key": "FIN-STMT-ANALYSIS_DB!E14",
+        "excel": 0.10469548957808418,
+        "model": 0.10469548957808418,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "KPI",
+        "label": "Profit Margin YR 3",
+        "key": "FIN-STMT-ANALYSIS_DB!F14",
+        "excel": 0.4998841716816742,
+        "model": 0.4998841716816742,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "KPI",
+        "label": "Profit Margin YR 4",
+        "key": "FIN-STMT-ANALYSIS_DB!G14",
+        "excel": 0.6041426014303175,
+        "model": 0.6041426014303175,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "KPI",
+        "label": "Profit Margin YR 5",
+        "key": "FIN-STMT-ANALYSIS_DB!H14",
+        "excel": 0.7165947274796529,
+        "model": 0.7165947274796529,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "KPI",
+        "label": "Return on Equity YR 1",
+        "key": "FIN-STMT-ANALYSIS_DB!D15",
+        "excel": -5.883470354504229,
+        "model": -5.883470354504229,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "KPI",
+        "label": "Return on Equity YR 2",
+        "key": "FIN-STMT-ANALYSIS_DB!E15",
+        "excel": 0.5140113168264433,
+        "model": 0.5140113168264433,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "KPI",
+        "label": "Return on Equity YR 3",
+        "key": "FIN-STMT-ANALYSIS_DB!F15",
+        "excel": 1.4964096090933545,
+        "model": 1.4964096090933545,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "KPI",
+        "label": "Return on Equity YR 4",
+        "key": "FIN-STMT-ANALYSIS_DB!G15",
+        "excel": 0.9677019710285367,
+        "model": 0.9677019710285367,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      },
+      {
+        "domain": "KPI",
+        "label": "Return on Equity YR 5",
+        "key": "FIN-STMT-ANALYSIS_DB!H15",
+        "excel": 0.7678858426030594,
+        "model": 0.7678858426030594,
+        "absDiff": 0.0,
+        "relDiff": 0.0,
+        "status": "PASS"
+      }
+    ]
+  },
+  "l5": {
+    "summary": {
+      "pass": 19,
+      "fail": 0,
+      "total": 19
+    },
+    "rows": [
+      {
+        "chart": "fin_cash_curve",
+        "excelName": "FIN_CHART-Cash Curve Monthly",
+        "chartId": "CH-001",
+        "points": 24,
+        "maxAbsErr": 0.0,
+        "fails": 0,
+        "status": "PASS"
+      },
+      {
+        "chart": "fin_no_invest",
+        "excelName": "FIN_CHART-NO-INVEST",
+        "chartId": "CH-002",
+        "points": 48,
+        "maxAbsErr": 0.0,
+        "fails": 0,
+        "status": "PASS"
+      },
+      {
+        "chart": "fin_invest_scenario",
+        "excelName": "FIN_CHART-YES-INVEST",
+        "chartId": "CH-003",
+        "points": 60,
+        "maxAbsErr": 0.0,
+        "fails": 0,
+        "status": "PASS"
+      },
+      {
+        "chart": "fin_units_rev",
+        "excelName": "REV_CHART-REV-HC",
+        "chartId": "CH-004",
+        "points": 24,
+        "maxAbsErr": 0.0,
+        "fails": 0,
+        "status": "PASS"
+      },
+      {
+        "chart": "dev_opex",
+        "excelName": "DEV_CHART-Operating Expense",
+        "chartId": "CH-005",
+        "points": 72,
+        "maxAbsErr": 0.0,
+        "fails": 0,
+        "status": "PASS"
+      },
+      {
+        "chart": "dev_techops_cost",
+        "excelName": "DEV_CHART-TECHOPS-COST",
+        "chartId": "CH-006",
+        "points": 84,
+        "maxAbsErr": 0.0,
+        "fails": 0,
+        "status": "PASS"
+      },
+      {
+        "chart": "dev_hc_deptcost",
+        "excelName": "DEV_CHART-HC-DEPTCOST",
+        "chartId": "CH-007",
+        "points": 24,
+        "maxAbsErr": 0.0,
+        "fails": 0,
+        "status": "PASS"
+      },
+      {
+        "chart": "cosm_units_hc",
+        "excelName": "COSM_CHART-HC-UNITSSOLD",
+        "chartId": "CH-008",
+        "points": 24,
+        "maxAbsErr": 0.0,
+        "fails": 0,
+        "status": "PASS"
+      },
+      {
+        "chart": "cosm_sal_wages",
+        "excelName": "COSM_CHART-SAL-WAGES",
+        "chartId": "CH-009",
+        "points": 72,
+        "maxAbsErr": 0.0,
+        "fails": 0,
+        "status": "PASS"
+      },
+      {
+        "chart": "cosm_revperhead",
+        "excelName": "COSM_CHART-REVPERHEAD",
+        "chartId": "CH-010",
+        "points": 36,
+        "maxAbsErr": 0.0,
+        "fails": 0,
+        "status": "PASS"
+      },
+      {
+        "chart": "cogs_inventory",
+        "excelName": "COGS_CHART-INVENTORY",
+        "chartId": "CH-011",
+        "points": 60,
+        "maxAbsErr": 0.0,
+        "fails": 0,
+        "status": "PASS"
+      },
+      {
+        "chart": "cogs_margin",
+        "excelName": "COGS_CHART_MARGIN",
+        "chartId": "CH-012",
+        "points": 36,
+        "maxAbsErr": 0.0,
+        "fails": 0,
+        "status": "PASS"
+      },
+      {
+        "chart": "rev_month_spread",
+        "excelName": "REV_CHART-MONTH-SPREAD",
+        "chartId": "CH-013",
+        "points": 60,
+        "maxAbsErr": 0.0,
+        "fails": 0,
+        "status": "PASS"
+      },
+      {
+        "chart": "rev_seasonal",
+        "excelName": "REV_CHART-SEASONAL",
+        "chartId": "CH-014",
+        "points": 24,
+        "maxAbsErr": 0.0,
+        "fails": 0,
+        "status": "PASS"
+      },
+      {
+        "chart": "rev_streams",
+        "excelName": "REV_CHART-REVCHART",
+        "chartId": "CH-015",
+        "points": 72,
+        "maxAbsErr": 0.0,
+        "fails": 0,
+        "status": "PASS"
+      },
+      {
+        "chart": "opex_summary",
+        "excelName": "OPEX _CHART",
+        "chartId": "CH-016",
+        "points": 84,
+        "maxAbsErr": 0.0,
+        "fails": 0,
+        "status": "PASS"
+      },
+      {
+        "chart": "capex_dep",
+        "excelName": "CAPEX_CHART",
+        "chartId": "CH-017",
+        "points": 36,
+        "maxAbsErr": 0.0,
+        "fails": 0,
+        "status": "PASS"
+      },
+      {
+        "chart": "staff_fte_cost",
+        "excelName": "STAFF CHART_Total FTE & Cost",
+        "chartId": "CH-020",
+        "points": 24,
+        "maxAbsErr": 0.0,
+        "fails": 0,
+        "status": "PASS"
+      },
+      {
+        "chart": "staff_hc_dept",
+        "excelName": "STAFF_CHART TOT HC",
+        "chartId": "CH-021",
+        "points": 60,
+        "maxAbsErr": 0.0,
+        "fails": 0,
+        "status": "PASS"
+      }
+    ]
+  },
+  "gatePass": true
+}

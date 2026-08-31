@@ -1,0 +1,237 @@
+/**
+ * Frame / Shell — legacy-ref/frame（_contents rút gọn)
+ * L1: geometry — màu ở L2 · nhánh uk-vue-app = thân cây Vue
+ */
+@use '../../layout/layout-vars' as layout;
+@use '../theme/hr-tokens' as hr;
+@use '../theme/hr-mixins' as hr-mixins;
+@use '../shared/operation-info.layout' as op-info;
+@use '../shared/functions-area.layout' as fn-area;
+
+$frame_border_color: hr.$hr-border-frame;
+
+/* ── _contents.scss — master shell ───────────────────────────── */
+div#master-wrapper {
+    overflow: hidden;
+    background-color: hr.$hr-bg-surface;
+
+    &.view,
+    &:not(.modal) {
+        height: 100%;
+        height: 100dvh;
+    }
+
+    .padding-0 {
+        padding: 0 !important;
+    }
+
+    .margin-0 {
+        margin: 0 !important;
+    }
+
+    .overflow-hidden {
+        overflow: hidden !important;
+    }
+
+    .overflow-visible {
+        overflow: visible !important;
+    }
+
+    .bg-white {
+        background-color: hr.$hr-bg-surface !important;
+    }
+
+    .bg-transparent {
+        background-color: transparent !important;
+    }
+
+    div#master-content {
+        overflow: hidden;
+        box-sizing: border-box;
+
+        div[id^='contents-area'],
+        .contents-area {
+            padding: 10px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            position: relative;
+            box-sizing: border-box;
+            min-height: 0;
+
+            .form-group {
+                margin-bottom: 15px;
+            }
+
+            &.overflow-none {
+                overflow: hidden;
+            }
+        }
+
+        > div[id^='contents-area'],
+        > div.contents-area,
+        > div[id^='functions-area'],
+        > div.functions-area {
+            margin: 0;
+            background-color: hr.$hr-bg-surface;
+        }
+
+        > div.one-panel,
+        > div.once-panel,
+        > div.single-panel,
+        div[id^='contents-area'] > .one-panel,
+        .contents-area > .one-panel {
+            overflow: hidden;
+        }
+
+        > div.two-panel {
+            overflow: hidden;
+
+            > div.left-panel {
+                float: left;
+                box-sizing: border-box;
+                overflow: hidden;
+                padding-left: 32px;
+                padding-right: 16px;
+            }
+
+            > div.right-panel {
+                box-sizing: border-box;
+                overflow: hidden;
+                padding-left: 16px;
+                padding-right: 32px;
+
+                div[id^='contents-area'],
+                .contents-area {
+                    padding: 30px;
+                }
+            }
+
+            div[id^='contents-area'],
+            .contents-area {
+                margin-top: 20px;
+                margin-bottom: 20px;
+            }
+        }
+
+        > div.toppage-panel {
+            > div.left-panel {
+                float: left;
+                box-sizing: border-box;
+                width: calc(100vw - 375px);
+                overflow: hidden;
+                padding-left: layout.$uk_panel_h_padding;
+                padding-right: 16px;
+            }
+
+            > div.right-panel {
+                box-sizing: border-box;
+                overflow: hidden;
+                padding-left: 16px;
+                padding-right: 32px;
+
+                > div[id^='contents-area'],
+                > .contents-area {
+                    margin-top: 20px;
+                }
+            }
+        }
+
+        > div[id^='contents-area']:first-child,
+        > .contents-area:first-child {
+            margin-top: 0;
+
+            &:last-child {
+                padding: 10px;
+                margin-left: 0;
+                margin-right: 0;
+            }
+        }
+
+        > div[id^='contents-area']:last-child,
+        > .contents-area:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    &.modal {
+        background-color: hr.$hr-bg-surface;
+
+        > div#header,
+        > div#operation-info {
+            display: none;
+        }
+    }
+}
+
+/* legacy 80px — uk-vue-app 以外のみ */
+html:not(.uk-vue-app) div#master-wrapper div#master-content {
+    div[id^='contents-area'] > .one-panel,
+    .contents-area > .one-panel {
+        padding-left: layout.$uk_panel_h_padding;
+        padding-right: layout.$uk_panel_h_padding;
+    }
+}
+
+/* ── nhánh uk-vue-app（L1 · geometry — không !important、色は L2）── */
+html.uk-vue-app div#master-wrapper div#master-content {
+    > #contents-area,
+    > .contents-area,
+    > div[id^='contents-area'] {
+        padding: 0;
+        margin: 0;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 0%;
+        min-height: 0;
+        scrollbar-gutter: stable;
+    }
+}
+
+html.uk-vue-app div#master-wrapper div#master-content div[id^='contents-area'] > .one-panel,
+html.uk-vue-app div#master-wrapper div#master-content > #contents-area > .one-panel,
+html.uk-vue-app div#master-wrapper div#master-content > .contents-area > .one-panel,
+html.uk-vue-app #contents-area .one-panel,
+html.uk-vue-app .contents-area .one-panel,
+html.uk-vue-app .uk-app-screen-body {
+    flex: 1 1 0%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    /* C10: inset 15px đều — không letterbox lớn */
+    padding: var(--uk-app-content-inset, var(--uk-app-pad-shell, 15px));
+    box-sizing: border-box;
+    text-align: left;
+}
+
+html.uk-vue-app .one-panel:has(> .app-workspace),
+html.uk-vue-app .uk-app-screen-body:has(> .app-workspace) {
+    padding: 0;
+}
+
+html.uk-vue-app #contents-area .one-panel > .uk-app-page:not(.app-workspace__scroll-host),
+html.uk-vue-app .uk-app-screen-body > .uk-app-page:not(.app-workspace__scroll-host) {
+    width: 100%;
+    max-width: none;
+    flex: 1 1 0%;
+    min-height: 0;
+    max-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+    -webkit-overflow-scrolling: touch;
+    align-self: stretch;
+    margin-inline: 0;
+}
+
+/* pg-area — layout ui-header.layout.scss（左寄せ · padding-left:10px）*/
+
+/* operation-info — layout L1 flex strip / màu L2 */
+div#master-wrapper > div#operation-info {
+    @include op-info.ui-notification-strip-layout;
+    @include hr-mixins.hr-notification-strip;
+    margin-bottom: 0;
+}
+
+@include fn-area.functions-area-shell;

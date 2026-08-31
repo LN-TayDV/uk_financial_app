@@ -1,0 +1,15 @@
+{
+  "pageId": "click-binding",
+  "tag": "nts-click-binding",
+  "steps": [
+    {
+      "title": "v-uk-click",
+      "desc": "Debounce click nhanh với timeClick"
+    }
+  ],
+  "script": "import { ref, computed } from 'vue';\n\nconst clickCount = ref(0);\nconst timeClickMs = ref(800);",
+  "template": "<nts-number-editor v-model=\"intervalMs\" :min=\"100\" :max=\"5000\" />\n<button v-uk-click=\"{ handler: onClick, time: intervalMs }\" type=\"button\">\n click ({{ count }})\n</button>",
+  "props": [],
+  "events": [],
+  "expose": []
+}

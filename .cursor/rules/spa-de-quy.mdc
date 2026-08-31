@@ -1,0 +1,18 @@
+---
+description: >-
+  Lane E only — SPA đệ quy. NOT default. Vue work uses fn-router Lane C + LAW.md.
+globs: skills/fn-screen/**/*
+alwaysApply: false
+---
+
+# Đệ quy → SPA (Lane E)
+
+Chỉ khi user nói «đệ quy» hoặc sửa `skills/fn-screen/**`. Disable với mọi path khác.
+
+1. `skills/rules/01-constitution/05_best-first-recursive/SKILL.md`
+2. `skills/rules/01-constitution/02_recursive-deployment/SKILL.md` (R0–R26)
+3. `skills/rules/08-validation/01_gate/SKILL.md` (Gate #0–29 · **chỉ Lane E**)
+4. Sửa `fn-screen/` → `build-spa.ps1` → `fn-screen/quality/`
+
+**Cấm:** tay `spa.html` · Gate SPA trong Lane C/D · FIN* làm SoT Vue `uk.fn`.
+**Vue UI:** `.cursor/LAW.md` + `fn-fix`.

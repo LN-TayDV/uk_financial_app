@@ -1,0 +1,53 @@
+# projectId: financial-app
+# UK monorepo — Spring Boot (uk.core) + uk.vue hub + product WAR views
+# Paths relative to repository root (parent of .claude/)
+
+projectId: financial-app
+stackId: uk-monorepo
+
+repo:
+  feHub: uk.vue/src/main/webapp
+  bePlatform: uk.core
+  gradleRoot: .
+  webapps:
+    - id: com
+      path: uk.com/com.web/nts.uk.com.web/src/main/webapp
+      viewRoot: view
+    - id: fn
+      path: uk.fn/fn.web/nts.uk.fn.web/src/main/webapp
+      viewRoot: view
+    - id: at
+      path: uk.at/at.web/nts.uk.at.web/src/main/webapp
+      viewRoot: view
+
+# Screen key: {webapp}-{module}-{num}  e.g. com-demo-001 → view/demo/001/a/
+screenId:
+  format: "{webapp}-{module}-{num}"
+  example: com-demo-001
+  viewPath: "{webappPath}/view/{module}/{num}/a"
+  vmPattern: "**/*.vm.ts"
+  indexVue: "index.vue"
+
+fe:
+  vueUi: uk.vue/src/main/webapp/vue-ui/src
+  screenRuntime: uk.vue/src/main/webapp/screen-runtime
+  buildConfig: uk.vue/src/main/webapp/build/config/ports.json
+
+be:
+  wsGlob: "**/*WebService.java"
+  ctxGlob: "uk.*/**/*.ctx/**"
+  layers:
+    - dom
+    - app
+    - infra
+    - ws
+    - pub
+    - pubimp
+
+discovery:
+  parallelBranches:
+    - fe-view
+    - fe-vue-ui
+    - fe-vm-ts
+    - be-ws
+    - gradle-screen-build

@@ -1,0 +1,48 @@
+{
+  "pageId": "style-stack",
+  "tag": "STYLE_LAYERS",
+  "steps": [
+    {
+      "title": "L0",
+      "desc": "Vendor + base.css (legacy UK)"
+    },
+    {
+      "title": "L1",
+      "desc": "Shim + grid + layout geometry"
+    },
+    {
+      "title": "L2",
+      "desc": "Theme MSN — _uk-app-theme-msn.scss → --uk-app-*"
+    },
+    {
+      "title": "L3/L4",
+      "desc": "Override base + inline cuối head"
+    },
+    {
+      "title": "Đổi màu",
+      "desc": "Chỉ sửa _uk-app-theme-msn.scss, rồi build:common:force"
+    }
+  ],
+  "script": "import { STYLE_LAYERS, UK_APP_THEME_NAME } from 'nts.uk.vue.web';\n// npm run verify:style-stack",
+  "template": "<app-page-layout title=\"Screen\">\n  <article class=\"uk-app-panel\">…</article>\n</app-page-layout>",
+  "props": [
+    {
+      "name": "STYLE_LAYERS",
+      "type": "array",
+      "desc": "Định nghĩa L0–L4 (style-stack.ts)"
+    },
+    {
+      "name": "UK_APP_THEME_NAME",
+      "type": "const",
+      "default": "msn",
+      "desc": "Theme cố định MSN — không switch preset"
+    },
+    {
+      "name": "--uk-app-primary",
+      "type": "CSS var",
+      "desc": "Màu chủ đạo MSN teal #00809d"
+    }
+  ],
+  "events": [],
+  "expose": []
+}

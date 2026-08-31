@@ -1,0 +1,26 @@
+{
+  "method": "GET_ONLY",
+  "worldId": "SIM-WORLD-VN-DEMO-2026Q2",
+  "forbiddenMethods": ["POST", "PUT", "PATCH", "DELETE"],
+  "routes": [
+    "/mock/health",
+    "/mock/domains",
+    "/mock/domains/cf-01",
+    "/mock/domains/cf-02",
+    "/mock/domains/apar-01",
+    "/mock/domains/apar-02",
+    "/mock/domains/cfo-02",
+    "/mock/domains/cfo-05",
+    "/mock/domains/apar-open",
+    "/mock/facility",
+    "/mock/rehearsal",
+    "/mock/system/gov",
+    "/mock/system/period",
+    "/mock/evidence-intake",
+    "/mock/audit",
+    "/mock/audit/g-hub",
+    "/mock/audit/form"
+  ],
+  "queryStates": ["ok", "empty", "error", "slow"],
+  "note": "World Model scenarios — REFERENCE_ONLY evidence refs only"
+}

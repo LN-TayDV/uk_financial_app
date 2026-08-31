@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "1.0",
+  "orgTaxId": "0123456789",
+  "currency": "VND",
+  "cheDoKeToan": "TT99",
+  "exportedAt": "2026-07-15T10:00:00+07:00",
+  "sourceSystem": "Excel-Demo-Drivers",
+  "asOf": "2026-07-15",
+  "horizonWeeks": 13,
+  "loans": [
+    {
+      "loanId": "VAY-2024-01",
+      "bankName": "Vietcombank",
+      "dueDate": "2026-08-15",
+      "principal": 5000000000,
+      "interest": 125000000,
+      "status": "Due"
+    },
+    {
+      "loanId": "VAY-2023-03",
+      "bankName": "Techcombank",
+      "dueDate": "2026-09-01",
+      "principal": 3200000000,
+      "interest": 89600000,
+      "status": "Due"
+    },
+    {
+      "loanId": "VAY-2022-02",
+      "bankName": "BIDV",
+      "dueDate": "2026-07-15",
+      "principal": 2000000000,
+      "interest": 52000000,
+      "status": "Paid"
+    }
+  ],
+  "recurring": [
+    {
+      "name": "Lương cố định",
+      "amount": 8500000000,
+      "dayOfMonth": 5,
+      "active": true
+    },
+    {
+      "name": "Thuê văn phòng",
+      "amount": 450000000,
+      "dayOfMonth": 1,
+      "active": true
+    },
+    {
+      "name": "Bảo hiểm xã hội",
+      "amount": 1200000000,
+      "dayOfMonth": 15,
+      "active": true
+    }
+  ]
+}

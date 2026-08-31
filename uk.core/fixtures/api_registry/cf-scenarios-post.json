@@ -1,0 +1,42 @@
+{
+  "$schema": "fd-api-fixture",
+  "endpoint": "POST /api/v1/cf/scenarios",
+  "note": "UI fixture · draft scenario only — không ghi TruthStore CERT · không thay GOV chốt kỳ",
+  "requestExample": {
+    "name": "Thận trọng Q3",
+    "periodId": "2026-Q2",
+    "baselineRef": {
+      "endpoint": "GET /api/v1/cf/baselines/min-cash",
+      "field": "minCashSafetyBn",
+      "value": 2310000000,
+      "sourceClass": "D",
+      "source": "Miller-Orr (#180–182)"
+    },
+    "overrides": {
+      "revenueHaircutPct": { "value": 15, "sourceClass": "E", "deltaVsBaseline": null },
+      "collectionDelayDays": { "value": 15, "sourceClass": "E" },
+      "interestShockPct": { "value": 1.5, "sourceClass": "E", "rateBoardHint": "NHNN điều hành (class A) — shock là Δ" },
+      "minCashSafetyBn": {
+        "value": 2000000000,
+        "sourceClass": "E",
+        "deltaVsBaseline": -310000000,
+        "deltaDisplay": "−0,31 tỷ vs Miller-Orr 2,31"
+      }
+    },
+    "isDefault": true
+  },
+  "responseExample": {
+    "scenarioId": "scn-than-trong-q3-2026q2",
+    "status": "PublishedDraft",
+    "asOf": "2026-06-30",
+    "quality": "draft-ok",
+    "links": {
+      "feedsDecision": ["MAIN-CF-02"],
+      "readAs": "scenarioId + baselineRef on Decision tip"
+    }
+  },
+  "errors": [
+    { "code": "ERR_BASELINE_MISSING", "fields": ["baselineRef"] },
+    { "code": "ERR_OVERRIDE_WITHOUT_BASELINE", "fields": ["overrides.minCashSafetyBn"] }
+  ]
+}

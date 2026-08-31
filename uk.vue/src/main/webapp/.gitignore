@@ -1,0 +1,7 @@
+logs/
+*.jar
+build/.dev-stack.pids.json
+
+# P4 — artifact test (CI generate, không commit)
+vue-ui/src/test-dist/
+screen-runtime/test-dist/

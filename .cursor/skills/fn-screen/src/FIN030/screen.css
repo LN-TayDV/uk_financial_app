@@ -1,0 +1,33 @@
+/* FIN030 SET-CFO-01 — không skin bảng (SSOT spa-product .fd-ig-grid) */
+#SET-CFO-01[data-fin="FIN030"] .col-live {
+  outline: none;
+  box-shadow: inset 3px 0 0 var(--warn);
+}
+#SET-CFO-01[data-fin="FIN030"] .card--warn-edge {
+  border-color: var(--warn);
+}
+#SET-CFO-01[data-fin="FIN030"] .fd-viz-pair {
+  margin-top: 0.15rem;
+}
+#SET-CFO-01[data-fin="FIN030"] .muted {
+  color: var(--muted);
+}
+#SET-CFO-01[data-fin="FIN030"] .preview-flag {
+  color: var(--warn);
+}
+#SET-CFO-01[data-fin="FIN030"] #setcfo01-wacc {
+  font-weight: 700;
+  color: var(--brand);
+}
+#SET-CFO-01[data-fin="FIN030"] #setcfo01-re,
+#SET-CFO-01[data-fin="FIN030"] #setcfo01-rd-after-tax {
+  font-weight: 700;
+}
+#SET-CFO-01[data-fin="FIN030"] #setcfo01-beta-relever {
+  font-weight: 700;
+  color: var(--brand);
+}
+#SET-CFO-01[data-fin="FIN030"] .num--danger {
+  color: var(--danger);
+  font-weight: 600;
+}

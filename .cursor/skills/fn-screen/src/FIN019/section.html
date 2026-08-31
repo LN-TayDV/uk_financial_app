@@ -1,0 +1,170 @@
+<section class="screen-section dd-unified" data-dd-role="intake" data-fin="FIN019" id="MAIN-DATA-03">
+<header class="topbar">
+<div class="crumbs"><strong>Công ty TNHH Demo ABC</strong> · Nguồn &amp; ký → Tiền mặt &amp; NH</div>
+<div class="right">
+<a class="badge badge-muted" href="#SET-SYS-05" title="Đổi kỳ">2026-Q2 ✎</a>
+<span class="badge badge-cert">Minh họa</span>
+</div>
+</header>
+<main class="content">
+<header class="dd-header">
+<p class="dd-header__kicker">Lớp Intake · Firefly / Beancount / GE</p>
+<h1>Số dư và giao dịch ngân hàng đã đủ để đối chiếu tiền chưa?</h1>
+</header>
+<p class="fd-sec-ctx">Nguồn B (sao kê/feed) → chuẩn hóa → kiểm tra chất lượng (lỗi theo dòng) → nháp → nuôi <strong>Tiền &amp; thanh khoản</strong>. Học: Firefly khớp GD · Actual Budget exception-first · Beancount khẳng định số dư · Great Expectations lỗi theo dòng. Nạp nháp ≠ chốt số.</p>
+<!-- BUTTON_CONTRACT Zone1 -->
+<div aria-label="Vùng 1 — Chức năng màn" class="fd-sec-fetch import-bar fd-zone1 fd-top-actions" data-fd-zone="1" role="toolbar">
+<label class="fd-sec-field">
+<span class="fd-sec-label">Ngày tham chiếu</span>
+<input data-fd-ctrl="ngay-tham-chieu" id="data03-ngay-tham-chieu-input" type="date" value="2026-07-11"/>
+</label>
+<button class="btn btn-primary" data-fd-action="import" id="data03-btn-import" title="Mở modal nạp · xem trước + lỗi dòng" type="button">Nạp dữ liệu</button>
+<button class="btn" data-fd-action="sync" id="data03-btn-feed" title="Đồng bộ feed → đổi ngày + giảm chưa khớp + vẽ lại biểu đồ" type="button">Đồng bộ</button>
+<button class="btn" data-fd-action="validate" id="data03-btn-check" type="button">Kiểm tra</button>
+<button class="btn" data-fd-action="export" id="data03-btn-export" type="button">Xuất</button>
+<button class="btn" data-fd-action="publish-draft" disabled="" id="data03-btn-publish" title="Chặn khi còn chưa khớp / lệch &gt; ngưỡng" type="button">Nạp nháp</button>
+<a class="btn" href="#MAIN-CF-01" id="data03-btn-goto-cf">Mở quyết định tiền</a>
+<span class="toolbar-note">ngày dữ liệu <strong data-fd-ngay-tham-chieu="" id="data03-ngay-tham-chieu-chip">2026-07-11</strong> · trạng thái <span class="badge badge-warn" id="data03-state-chip">Chưa đồng bộ</span></span>
+<span aria-live="polite" class="badge badge-muted" id="data03-sync-status" style="display:none"></span>
+</div>
+<div aria-label="Tổng quan intake" class="kpis" id="data03-kpis">
+<div class="kpi"><div class="lbl">Tài khoản đã nạp</div><div class="val" id="data03-kpi-loaded">0</div></div>
+<div class="kpi"><div class="lbl">Chưa khớp</div><div class="val neg" id="data03-kpi-unmatched">0</div></div>
+<div class="kpi"><div class="lbl">Lệch BCTC↔NH</div><div class="val" id="data03-kpi-var">—</div></div>
+<div class="kpi"><div class="lbl">Ngày dữ liệu</div><div class="val" id="data03-kpi-ngay-tham-chieu" style="font-size:1rem">—</div></div>
+<div class="kpi"><div class="lbl">Cổng nháp</div><div class="val" id="data03-kpi-gate"><span class="badge badge-warn">Chặn</span></div></div>
+</div>
+<p class="toolbar-note" data-fd-feed="S5" id="data03-feed-preview"><strong>Nuôi quyết định:</strong> MAIN-CF-01 đọc số dư NH sau khi hàng đợi sạch — <a href="#MAIN-CF-01">mở Tiền &amp; thanh khoản</a>.</p>
+<aside aria-label="Kết luận intake" class="fd-primary-focus" style="margin-bottom:0.75rem">
+<p class="fd-primary-focus__belong">Việc cần làm</p>
+<h3 class="fd-primary-focus__title" id="data03-focus-title">Sao kê ngân hàng chưa đồng bộ — chưa đủ tin cậy cho quyết định tiền</h3>
+<div class="fd-primary-focus__body" id="data03-focus-body">
+<ol class="fd-focus-list"><li>Nạp hoặc đồng bộ feed sao kê cho các tài khoản còn chưa khớp.</li><li>Giảm số giao dịch chưa khớp trên hàng đợi đối chiếu.</li><li>Đối chiếu lệch BCTC ↔ ngân hàng trước khi mở MAIN-CF-01.</li><li>Nạp nháp intake khi cổng sạch — nuôi Tiền &amp; thanh khoản.</li></ol>
+</div>
+</aside>
+<section aria-label="Số dư NH ‖ biểu đồ tài khoản" class="dd-section fd-l1-board">
+<h2 class="dd-section__title">Số dư NH ‖ biểu đồ tài khoản</h2>
+<div class="split fd-viz-pair" data-fd-pair="table-chart">
+<div class="fd-viz-pair__table">
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>Bảng dữ liệu</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap">
+<table class="data" id="data03-tbl-accounts">
+<thead>
+<tr>
+<th>Ngân hàng / quỹ</th>
+<th>Số TK</th>
+<th>Số dư</th>
+<th>Ngày dữ liệu</th>
+<th>Nguồn</th>
+<th>Trạng thái</th>
+</tr>
+</thead>
+<tbody id="data03-accounts-body"></tbody>
+</table>
+</div></div></div>
+</div>
+<div class="fd-viz-pair__chart">
+<p class="toolbar-note" style="margin:0 0 0.35rem">Số dư theo tài khoản (tỷ ₫) · cùng dữ liệu bảng</p>
+<div class="chart-box" style="min-height:260px;height:260px"><div aria-label="Biểu đồ số dư NH" class="chart-host" id="ech-data03-bal" role="img" style="height:260px"></div></div>
+</div>
+</div>
+</section>
+<section aria-label="Hàng đợi" class="dd-section fd-l1-board">
+<h2 class="dd-section__title">Hàng đợi việc</h2>
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>Hàng đợi việc</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap"><table class="data">
+<thead>
+<tr><th>Loại</th><th>Đối tượng</th><th>Chi tiết</th><th>Ngày</th><th>Trạng thái</th><th></th></tr>
+</thead>
+<tbody id="data03-queue-body"></tbody>
+</table></div></div></div>
+<div class="tabs" id="data03-tabs" role="tablist">
+<button class="tab active" data-tab="giaodich" id="data03-tab-gd" type="button">Giao dịch</button>
+<button class="tab" data-tab="lichsu" id="data03-tab-hist" type="button">Lịch sử nạp</button>
+</div>
+<div class="panel show" id="panel-giaodich">
+<div aria-label="Lọc giao dịch" class="fd-sec-fetch toolbar" role="toolbar">
+<label class="fd-sec-field"><span class="fd-sec-label">Tài khoản</span>
+<select id="data03-filter-acct"><option value="">Tất cả</option></select>
+</label>
+<label class="fd-sec-field"><span class="fd-sec-label">Chỉ chưa khớp</span>
+<input id="data03-filter-unmatched" type="checkbox"/>
+</label>
+<button class="btn" id="data03-btn-filter" type="button">Lọc</button>
+</div>
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>Bảng dữ liệu</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap">
+<table class="data">
+<thead>
+<tr><th>Ngày GD</th><th>Tài khoản</th><th>Nội dung</th><th>Thu</th><th>Chi</th><th>Khớp</th><th>Nguồn</th></tr>
+</thead>
+<tbody id="data03-txn-body"></tbody>
+</table>
+</div></div></div>
+</div>
+<div class="panel" id="panel-lichsu">
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>Bảng dữ liệu</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap">
+<table class="data">
+<thead>
+<tr><th>Thời điểm</th><th>Nguồn</th><th>Ngày dữ liệu</th><th>Phạm vi</th><th>Lỗi dòng</th><th>Trạng thái</th></tr>
+</thead>
+<tbody id="data03-hist-body"></tbody>
+</table>
+</div></div></div>
+</div>
+<!-- Modal Nạp: preview + lỗi theo dòng (GE) -->
+</section>
+<div class="fd-panel-host" data-fd-modal="import-bank" data-fd-size="lg" data-fd-title="Nạp sao kê / feed NH" hidden="" id="data03-modal-import">
+<div class="fd-panel-body">
+
+
+<p class="toolbar-note"><span class="badge badge-source">B Sao kê</span> · xem trước 12 dòng · kiểm tra kiểu Great Expectations · nạp nháp ≠ chốt số</p>
+<div class="fd-sec-drop dropzone" id="data03-dropzone">
+<div class="dropzone-text">Kéo thả sao kê · <button class="btn btn-ghost" id="data03-file-pick" type="button">chọn file</button> · .csv/.json ≤20MB</div>
+<input accept=".csv,.json,.xlsx" hidden="" id="data03-file-input" type="file"/>
+</div>
+<p class="toolbar-note" id="data03-import-file-label">Chưa chọn file — dùng bộ mẫu minh họa 12 dòng</p>
+<div class="banner-warn" id="data03-import-errors" style="margin:0.5rem 0">1 lỗi dòng: dòng 7 — thiếu mã TK (expect_column_values_to_not_be_null)</div>
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>Bảng dữ liệu</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap" style="margin-top:0.35rem;max-height:240px;overflow:auto">
+<table class="data">
+<thead><tr><th>#</th><th>Ngày</th><th>TK</th><th>Nội dung</th><th>Số tiền</th><th>Kiểm tra</th></tr></thead>
+<tbody id="data03-import-preview"></tbody>
+</table>
+</div></div></div>
+<div class="btn-row" style="margin-top:0.75rem">
+<button class="btn" data-fd-stay="1" id="data03-import-cancel" type="button">Hủy</button>
+<button class="btn" id="data03-import-validate" type="button">Chạy kiểm tra</button>
+<button class="btn btn-primary" id="data03-import-confirm" type="button">Nạp nháp (+12 dòng)</button>
+</div>
+</div>
+</div>
+<div class="fd-panel-host" data-fd-modal="export-bank" data-fd-size="md" data-fd-title="Xuất tiền &amp; NH" hidden="" id="data03-modal-export">
+<div class="fd-panel-body">
+
+
+<div class="field"><label>Phạm vi</label>
+<select id="data03-export-scope">
+<option value="accounts">Danh sách TK</option>
+<option value="txn">Giao dịch kỳ</option>
+<option value="queue">Hàng đợi lỗi</option>
+</select>
+</div>
+<p class="toolbar-note" id="data03-export-preview">—</p>
+<div class="btn-row" style="margin-top:0.75rem">
+<button class="btn" data-fd-stay="1" id="data03-export-cancel" type="button">Hủy</button>
+<button class="btn btn-primary" id="data03-export-download" type="button">Tải Excel (minh họa)</button>
+</div>
+</div>
+</div>
+<div class="fd-panel-host" data-fd-size="lg" data-fd-title="Kiểm tra chất lượng (GE-style)" hidden="" id="data03-modal-check">
+<div class="fd-panel-body">
+
+
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>Bảng dữ liệu</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap">
+<table class="data">
+<thead><tr><th>Quy tắc</th><th>Kỳ vọng</th><th>Thực tế</th><th>Kết quả</th></tr></thead>
+<tbody id="data03-check-body"></tbody>
+</table>
+</div></div></div>
+<div class="btn-row"><button class="btn" data-fd-stay="1" id="data03-check-close" type="button">Đóng</button></div>
+</div>
+</div>
+</main>
+</section>

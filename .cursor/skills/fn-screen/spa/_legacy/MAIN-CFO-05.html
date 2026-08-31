@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MAIN-CFO-05 — Huy động vốn &amp; Hạn mức tín dụng Ngân hàng</title>
+  <link rel="stylesheet" href="../_shared/app-ui.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="logo" href="../HOME-00/index.html">Decision Analytics<small>49 màn · UI mock</small></a>
+    <div class="nav-group">Hub</div>
+    <a class="nav-item" href="../HOME-00/index.html">HOME-00</a>
+    <div class="nav-group">Phân tích CFO</div>
+    <a class="nav-item" href="../MAIN-CFO-01/index.html">MAIN-CFO-01</a>
+    <a class="nav-item" href="../MAIN-CFO-02/index.html">MAIN-CFO-02</a>
+    <a class="nav-item" href="../MAIN-CFO-03/index.html">MAIN-CFO-03</a>
+    <a class="nav-item" href="../MAIN-CFO-04/index.html">MAIN-CFO-04</a>
+    <a class="nav-item active" href="../MAIN-CFO-05/index.html">MAIN-CFO-05</a>
+    <a class="nav-item" href="../MAIN-CFO-06/index.html">MAIN-CFO-06</a>
+    <a class="nav-item" href="../MAIN-CFO-07/index.html">MAIN-CFO-07</a>
+    <a class="nav-item" href="../MAIN-CFO-08/index.html">MAIN-CFO-08</a>
+    <a class="nav-item" href="../MAIN-CFO-09/index.html">MAIN-CFO-09</a>
+    <a class="nav-item" href="../SET-CFO-01/index.html">SET-CFO-01</a>
+    <a class="nav-item" href="../SET-CFO-02/index.html">SET-CFO-02</a>
+    <a class="nav-item" href="../SET-CFO-03/index.html">SET-CFO-03</a>
+    <a class="nav-item" href="../SET-CFO-04/index.html">SET-CFO-04</a>
+    <div class="nav-group">Dòng tiền (CF)</div>
+    <a class="nav-item" href="../MAIN-CF-01/index.html">MAIN-CF-01</a>
+    <a class="nav-item" href="../MAIN-CF-02/index.html">MAIN-CF-02</a>
+    <a class="nav-item" href="../MAIN-CF-03/index.html">MAIN-CF-03</a>
+    <a class="nav-item" href="../MAIN-CF-04/index.html">MAIN-CF-04</a>
+    <a class="nav-item" href="../SET-CF-01/index.html">SET-CF-01</a>
+    <a class="nav-item" href="../SET-CF-02/index.html">SET-CF-02</a>
+    <a class="nav-item" href="../SET-CF-03/index.html">SET-CF-03</a>
+    <div class="nav-group">Công nợ (APAR)</div>
+    <a class="nav-item" href="../MAIN-APAR-01/index.html">MAIN-APAR-01</a>
+    <a class="nav-item" href="../MAIN-APAR-02/index.html">MAIN-APAR-02</a>
+    <a class="nav-item" href="../SET-APAR-01/index.html">SET-APAR-01</a>
+    <div class="nav-group">Nguồn dữ liệu (DATA)</div>
+    <a class="nav-item" href="../MAIN-DATA-01/index.html">MAIN-DATA-01</a>
+    <a class="nav-item" href="../MAIN-DATA-02/index.html">MAIN-DATA-02</a>
+    <a class="nav-item" href="../MAIN-DATA-03/index.html">MAIN-DATA-03</a>
+    <a class="nav-item" href="../MAIN-DATA-04/index.html">MAIN-DATA-04</a>
+    <a class="nav-item" href="../MAIN-DATA-05/index.html">MAIN-DATA-05</a>
+    <a class="nav-item" href="../MAIN-DATA-06/index.html">MAIN-DATA-06</a>
+    <a class="nav-item" href="../SET-DATA-01/index.html">SET-DATA-01</a>
+    <a class="nav-item" href="../SET-DATA-02/index.html">SET-DATA-02</a>
+    <a class="nav-item" href="../SET-DATA-03/index.html">SET-DATA-03</a>
+    <div class="nav-group">Công thức (FORM)</div>
+    <a class="nav-item" href="../MAIN-FORM-01/index.html">MAIN-FORM-01</a>
+    <a class="nav-item" href="../MAIN-FORM-02/index.html">MAIN-FORM-02</a>
+    <a class="nav-item" href="../SET-FORM-01/index.html">SET-FORM-01</a>
+    <a class="nav-item" href="../SET-FORM-02/index.html">SET-FORM-02</a>
+    <div class="nav-group">Quản trị số (GOV)</div>
+    <a class="nav-item" href="../MAIN-GOV-01/index.html">MAIN-GOV-01</a>
+    <a class="nav-item" href="../UI-EXPLAIN/index.html">UI-EXPLAIN</a>
+    <div class="nav-group">Cài đặt hệ thống (SYS)</div>
+    <a class="nav-item" href="../SET-SYS-01/index.html">SET-SYS-01</a>
+    <a class="nav-item" href="../SET-SYS-02/index.html">SET-SYS-02</a>
+    <a class="nav-item" href="../SET-SYS-03/index.html">SET-SYS-03</a>
+    <a class="nav-item" href="../SET-SYS-04/index.html">SET-SYS-04</a>
+    <a class="nav-item" href="../SET-SYS-05/index.html">SET-SYS-05</a>
+    <a class="nav-item" href="../SET-SYS-07/index.html">SET-SYS-07</a>
+    <div class="nav-group">Catalog</div>
+    <a class="nav-item" href="../index.html">Mục lục mocks</a>
+  </aside>
+  <div class="app">
+    <header class="topbar">
+      <div class="crumbs"><strong>Công ty TNHH Demo ABC</strong> · Phân tích CFO → Huy động vốn &amp; hạn mức tín dụng</div>
+      <div class="right">
+        <a class="badge badge-muted" href="../SET-SYS-05/index.html" title="Đổi kỳ phân tích — SET-SYS-05">2026-Q2 ✎</a>
+        <span class="badge badge-cert">CERT-2026Q2-01</span>
+        <span>CFO</span>
+      </div>
+    </header>
+    <main class="content">
+      <div class="page-title">
+        <div>
+          <h1>MAIN-CFO-05 — Huy động vốn &amp; Hạn mức tín dụng Ngân hàng</h1>
+          <p>Giới hạn cấp tín dụng 1 khách hàng theo lộ trình VB-11 (Luật Các TCTD 2024, Điều 136) — tham số ở SET-CFO-03</p>
+        </div>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><div class="lbl">Tổng dư nợ hiện tại (mọi NH)</div><div class="val num">186.500.000.000 ₫</div><div class="delta up">4 TCTD đang cấp tín dụng · tăng đều 8Q — bảng bên dưới</div></div>
+        <div class="kpi kpi-ok"><div class="lbl">Tổng hạn mức khả dụng (VB-11 Điều 136)</div><div class="val num">45.017.500.000.000 ₫</div><div class="delta up">Theo % áp dụng 2026 — trần lý thuyết, không phải hạn mức NH thực cấp</div></div>
+        <div class="kpi kpi-ok"><div class="lbl">% sử dụng bình quân so trần VB-11</div><div class="val">0,4%</div><div class="delta">0,28%→0,31%→0,35%→0,40% (8Q) · vẫn rất xa trần</div></div>
+        <div class="kpi"><div class="lbl">NH có tỷ lệ dùng cao nhất</div><div class="val">BIDV — 0,44%</div><div class="delta">Không đáng lo — chưa NH nào gần trần VB-11</div></div>
+      </div>
+
+      <div class="card" style="margin-bottom:0.85rem">
+        <div class="card-h">Tổng dư nợ &amp; % sử dụng trần VB-11 theo kỳ (8Q)</div>
+        <div class="card-b table-wrap">
+          <table class="data">
+            <thead><tr><th>Kỳ</th><th>24Q3</th><th>24Q4</th><th>25Q1</th><th>25Q2</th><th>25Q3</th><th>25Q4</th><th>26Q1</th><th>26Q2</th><th style="color:var(--muted)">26Q3F</th></tr></thead>
+            <tbody>
+              <tr><td>Tổng dư nợ</td><td class="num">130.000.000.000</td><td class="num">140.000.000.000</td><td class="num">150.000.000.000</td><td class="num">160.000.000.000</td><td class="num">168.000.000.000</td><td class="num">174.000.000.000</td><td class="num">180.000.000.000</td><td class="num"><strong>186.500.000.000</strong></td><td class="num" style="color:var(--muted);font-style:italic">≈193.000.000.000</td></tr>
+              <tr><td>% sử dụng bình quân</td><td>0,28%</td><td>0,30%</td><td>0,32%</td><td>0,35%</td><td>0,37%</td><td>0,38%</td><td>0,39%</td><td><strong>0,40%</strong></td><td style="color:var(--muted);font-style:italic">≈0,41%</td></tr>
+            </tbody>
+          </table>
+          <div class="chart-box" style="height:130px;margin-top:0.5rem">
+            <svg viewBox="0 0 450 130" preserveAspectRatio="none">
+              <polyline fill="none" stroke="#0a5c45" stroke-width="2.5" points="0,110 56,95 112,80 168,65 224,52 280,42 336,32 392,20"/>
+              <polyline fill="none" stroke="#0a5c45" stroke-width="2.5" stroke-dasharray="5,4" points="392,20 448,10"/>
+            </svg>
+          </div>
+          <p class="toolbar-note" style="margin-top:0.5rem">Dư nợ tăng đều 8Q (+43,5% từ 24Q3) theo đà tăng trưởng doanh thu chung của DN (xem MAIN-CFO-01) — % sử dụng trần VB-11 tăng tương ứng nhưng vẫn dưới 1%, còn rất xa ngưỡng tập trung tín dụng 1 khách hàng dù dư nợ tiếp tục mở rộng.</p>
+        </div>
+      </div>
+
+      <div class="banner-warn" style="background:var(--info-soft,#eef2ff);border-color:var(--brand-soft,#c7d2fe)">ℹ Với quy mô dư nợ hiện tại (186,5 tỷ ₫), DN còn rất xa trần tập trung tín dụng 1 khách hàng theo VB-11 Điều 136 (0,4% mức trần lý thuyết mọi NH) — đây là ngưỡng pháp lý giới hạn rủi ro tập trung của NGÂN HÀNG, không phải hạn mức tín dụng thực tế NH sẵn sàng cấp cho DN này (còn phụ thuộc thẩm định tín dụng riêng, tài sản đảm bảo, dòng tiền). Theo dõi hạn mức tín dụng thực tế đã thoả thuận với từng NH là khoảng trống nghiệp vụ khác — cần BA xác nhận trước khi bổ sung.</div>
+
+      <div class="card">
+        <div class="card-h">Dư nợ &amp; hạn mức theo từng TCTD <span class="badge badge-muted">VB-11 Điều 136</span></div>
+        <div class="card-b table-wrap">
+          <table class="data">
+            <thead><tr><th>Ngân hàng</th><th>Loại khoản vay</th><th>Dư nợ hiện tại</th><th>Vốn tự có NH</th><th>% hạn mức áp dụng</th><th>Hạn mức tối đa</th><th>Dư địa còn lại</th><th>Trạng thái</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>Vietcombank</strong></td><td><span class="badge badge-muted">Song phương</span></td><td class="num">70.400.000.000</td><td class="num">142.000.000.000.000</td><td>12%</td>
+                <td class="num">17.040.000.000.000</td><td class="num">16.969.600.000.000</td><td><span class="badge badge-ok">0,4%</span></td>
+              </tr>
+              <tr>
+                <td>BIDV</td><td><span class="badge badge-muted">Song phương</span></td><td class="num">52.100.000.000</td><td class="num">98.500.000.000.000</td><td>12%</td>
+                <td class="num">11.820.000.000.000</td><td class="num">11.767.900.000.000</td><td><span class="badge badge-ok">0,4%</span></td>
+              </tr>
+              <tr>
+                <td>Techcombank</td><td><span class="badge badge-muted">Song phương</span></td><td class="num">38.000.000.000</td><td class="num">75.200.000.000.000</td><td>12%</td>
+                <td class="num">9.024.000.000.000</td><td class="num">8.986.000.000.000</td><td><span class="badge badge-ok">0,4%</span></td>
+              </tr>
+              <tr>
+                <td>VPBank</td><td><span class="badge badge-muted">Song phương</span></td><td class="num">26.000.000.000</td><td class="num">61.000.000.000.000</td><td>12%</td>
+                <td class="num">7.320.000.000.000</td><td class="num">7.294.000.000.000</td><td><span class="badge badge-ok">0,4%</span></td>
+              </tr>
+              <tr style="background:#f4f6fb">
+                <td>Vay hợp vốn — đầu mối BIDV<br /><small style="color:var(--muted)">(BIDV 40% · Techcombank 35% · VPBank 25%)</small></td>
+                <td><span class="badge badge-analysis">Hợp vốn</span></td>
+                <td class="num">40.000.000.000</td>
+                <td class="num">—</td>
+                <td>—</td>
+                <td class="num">—</td>
+                <td class="num">—</td>
+                <td><span class="badge badge-ok">Đã phân bổ vào hạn mức từng NH</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="toolbar-note" style="margin-top:0.5rem">% hạn mức áp dụng lấy từ <a href="../SET-CFO-03/index.html">SET-CFO-03</a> theo mốc thời gian VB-11 (lộ trình 14% → 10% đến 2029). <strong>Vay hợp vốn (syndicated):</strong> hạn mức tín dụng 1 khách hàng (VB-11 Điều 136) áp dụng theo <em>từng TCTD tham gia</em>, không tính gộp — dư nợ hợp vốn đã được phân bổ theo tỷ lệ tham gia vào đúng dòng "Dư nợ hiện tại" của BIDV/Techcombank/VPBank ở trên, dòng này chỉ hiển thị tổng hợp để theo dõi, không cộng dồn hai lần vào hạn mức.</p>
+        </div>
+      </div>
+
+      <div class="btn-row" style="margin-top:0.85rem">
+        <button class="btn btn-primary" id="cfo05-btn-propose">Đề xuất phương án huy động thêm</button>
+        <button class="btn" id="cfo05-btn-export">Xuất Excel</button>
+        <a class="btn" href="../SET-CFO-03/index.html">→ SET-CFO-03 tham số hạn mức</a>
+        <a class="btn" href="../MAIN-CFO-04/index.html">→ Cơ cấu vốn (MAIN-CFO-04)</a>
+        <a class="btn" href="../MAIN-CFO-01/index.html">← MAIN-CFO-01 (SGR)</a>
+      </div>
+
+      <div class="card" id="cfo05-proposal" style="margin-top:0.85rem;display:none;border-color:#b7d9cb">
+        <div class="card-h">Đề xuất phương án huy động thêm <span class="badge badge-analysis">Phân tích tự động từ dư địa VB-11</span></div>
+        <div class="card-b">
+          <p class="toolbar-note">Xếp hạng theo <strong>Dư địa còn lại</strong> (trần VB-11, không phải hạn mức NH thực cấp) — ưu tiên tiếp cận NH còn nhiều dư địa lý thuyết nhất trước:</p>
+          <ol style="margin:0.5rem 0 0.75rem;padding-left:1.25rem">
+            <li><strong>Vietcombank</strong> — dư địa 16.969,6 tỷ ₫ (đang dùng 0,4%)</li>
+            <li><strong>BIDV</strong> — dư địa 11.767,9 tỷ ₫ (đang dùng 0,4%)</li>
+            <li><strong>Techcombank</strong> — dư địa 8.986,0 tỷ ₫ (đang dùng 0,4%)</li>
+            <li><strong>VPBank</strong> — dư địa 7.294,0 tỷ ₫ (đang dùng 0,4%)</li>
+          </ol>
+          <p class="toolbar-note" style="margin:0">⚠ Đây là trần lý thuyết VB-11 — cả 4 NH đều còn rất xa trần nên thứ tự trên <strong>không phản ánh khả năng được duyệt thực tế</strong> (phụ thuộc thẩm định tín dụng, tài sản đảm bảo, dòng tiền riêng của từng NH). Cân nhắc đối chiếu hạn mức tín dụng đã thoả thuận thực tế trước khi tiếp cận — khoảng trống này SPEC đã ghi nhận, chưa có dữ liệu trên mock.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+  <a class="doc-link" href="./SPEC.md">SPEC.md</a>
+  <script>
+    (function () {
+      var btn = document.getElementById('cfo05-btn-propose');
+      var panel = document.getElementById('cfo05-proposal');
+      if (btn && panel) {
+        btn.addEventListener('click', function () {
+          var showing = panel.style.display !== 'none';
+          panel.style.display = showing ? 'none' : '';
+          if (!showing) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      }
+      var exportBtn = document.getElementById('cfo05-btn-export');
+      if (exportBtn) exportBtn.addEventListener('click', function () { window.alert('Xuất Excel — minh hoạ, chưa nối dữ liệu thật trong prototype.'); });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+/**
+ * Popup — ntsPopup / openPopup (common, mọi màn hình)
+ * DOM: popup-service.ts · engine: popup-engine.ts
+ */
+@use '../theme/hr-tokens' as hr;
+
+/* ── Host & overlay (modal) ─────────────────────────────────── */
+.uk-popup-host {
+    position: fixed;
+    inset: 0;
+    z-index: 90050;
+    pointer-events: none;
+}
+
+.uk-popup-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 90050;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: hr.$hr-space-7;
+    box-sizing: border-box;
+    background: hr.$hr-overlay-backdrop;
+    pointer-events: auto;
+
+    &.modal {
+        cursor: default;
+    }
+}
+
+/* ── Panel shell (modal + anchored) ─────────────────────────── */
+.uk-popup-panel,
+div.popup-panel.uk-popup-anchored {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 220px;
+    max-width: min(480px, calc(100vw - 32px));
+    max-height: min(80vh, calc(100vh - 32px));
+    overflow: hidden;
+    box-sizing: border-box;
+    background: hr.$hr-bg-surface;
+    border: 1px solid hr.$hr-border-pale;
+    border-radius: hr.$hr-radius-lg;
+    box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.08),
+    0 12px 28px -4px rgba(15, 23, 42, 0.14);
+    pointer-events: auto;
+}
+
+div.popup-panel.uk-popup-anchored {
+    position: fixed;
+    z-index: 90040;
+    padding: 0;
+}
+
+.uk-popup-overlay .uk-popup-panel {
+    width: auto;
+}
+
+/* initPopup — panel đơn giản (chưa có chrome) */
+div.popup-panel:not(.uk-popup-anchored) {
+    position: fixed;
+    z-index: 90040;
+    padding: hr.$hr-space-5 hr.$hr-space-6;
+    font-size: 13px;
+    line-height: 1.5;
+    color: hr.$hr-text-body;
+    background: hr.$hr-bg-surface;
+    border: 1px solid hr.$hr-border-pale;
+    border-radius: hr.$hr-radius-md;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08),
+    0 8px 20px rgba(15, 23, 42, 0.1);
+    box-sizing: border-box;
+}
+
+/* ── Header — nhẹ, không dùng dialog-header nặng ─────────── */
+.uk-popup-title {
+    display: flex;
+    align-items: center;
+    gap: hr.$hr-space-3;
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: hr.$hr-space-3 hr.$hr-space-3 hr.$hr-space-3 hr.$hr-space-5;
+    background: hr.$hr-bg-muted;
+    border-bottom: 1px solid hr.$hr-border-pale;
+    box-sizing: border-box;
+}
+
+.uk-popup-title--actions-only {
+    justify-content: flex-end;
+    min-height: 40px;
+    padding: hr.$hr-space-2 hr.$hr-space-3;
+    background: transparent;
+    border-bottom: none;
+}
+
+.uk-popup-title__text {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: hr.$hr-text-primary;
+    letter-spacing: 0.01em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ── Close — trong header, không float chồng title ─────────── */
+.uk-popup-close {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: hr.$hr-radius-pill;
+    background: transparent;
+    color: hr.$hr-text-muted;
+    cursor: pointer;
+    transition: background-color 0.15s ease,
+    color 0.15s ease;
+
+    &:hover {
+        background: rgba(15, 23, 42, 0.06);
+        color: hr.$hr-text-primary;
+    }
+
+    &:focus-visible {
+        outline: 2px solid hr.$hr-border-frame;
+        outline-offset: 1px;
+    }
+}
+
+.uk-popup-close__icon {
+    display: block;
+    font-size: 20px;
+    line-height: 1;
+    font-weight: 400;
+}
+
+/* ── Body ─────────────────────────────────────────────────── */
+.uk-popup-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: hr.$hr-space-6;
+    overflow: auto;
+    font-size: 13px;
+    line-height: 1.55;
+    color: hr.$hr-text-body;
+    -webkit-overflow-scrolling: touch;
+
+    > p {
+        margin: 0 0 hr.$hr-space-4;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    > p + button,
+    > p + .demo-btn,
+    > div > button {
+        margin-top: hr.$hr-space-5;
+    }
+
+    > div {
+        display: flex;
+        flex-direction: column;
+        gap: hr.$hr-space-4;
+    }
+}

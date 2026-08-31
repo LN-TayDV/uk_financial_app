@@ -1,0 +1,392 @@
+<section class="screen-section dd-unified" data-dd-role="decision-drill" data-fin="FIN008" id="MAIN-CFO-01">
+<header class="topbar">
+<div class="crumbs"><strong>Công ty TNHH Demo ABC</strong> · Phân tích CFO → Phân tích DuPont Tỷ suất sinh lời trên vốn chủ (ROE)</div>
+<div class="right">
+<a class="badge badge-muted" href="#SET-SYS-05" title="Đổi kỳ phân tích">2026-Q2 ✎</a>
+<span class="badge badge-cert">Minh họa</span>
+<span>CFO</span>
+</div>
+</header>
+<main class="content">
+<header class="dd-header">
+<p class="dd-header__kicker">Đào sâu</p>
+<h1>Tỷ suất sinh lời trên vốn chủ (ROE) lệch vì biên, vòng quay hay đòn bẩy — yếu tố nào cần xử lý trước?</h1>
+</header>
+<div aria-label="Thao tác dữ liệu" class="period-bar fd-timebar" data-fd-controls="preset,ngay-tham-chieu,range" data-fd-default-grain="Q" data-fd-default-mode="RANGE" data-fd-default-preset="8Q" data-fd-fetch="1" data-fd-formula-refs="#30 Tỷ suất sinh lời trên vốn chủ (ROE) · #141 Giá trị kinh tế gia tăng (EVA)" data-fd-grains="Q" data-fd-l1="keep" data-fd-label-ngay-tham-chieu="Ngày tham chiếu" data-fd-label-preset="Kỳ xem nhanh" data-fd-label-range="Khoảng thời gian" data-fd-row="2" data-fd-timebar="">
+<div class="fd-timebar__fetch" data-fd-time-fetch="">
+<div class="fd-timebar__field" data-fd-ctrl="preset" data-fd-ctrl-kind="chip" data-fd-ctrl-name="Kỳ xem nhanh" data-fd-time-show="RANGE">
+<span class="fd-timebar__label">Kỳ xem nhanh</span>
+<div aria-label="Kỳ xem nhanh" class="fd-timebar__presets" role="group">
+<button class="btn" data-fd-time-preset="4Q" type="button">4 quý</button>
+<button class="btn btn-primary" data-fd-time-preset="8Q" type="button">8 quý</button>
+</div>
+</div>
+<label class="fd-timebar__field" data-fd-ctrl="ngay-tham-chieu" data-fd-ctrl-kind="date" data-fd-ctrl-name="Ngày tham chiếu">
+<span class="fd-timebar__label">Ngày tham chiếu</span>
+<input aria-label="Ngày tham chiếu" data-fd-time="ngay-tham-chieu" type="date" value="2026-06-30"/>
+</label>
+<div class="fd-timebar__field fd-daterange" data-fd-ctrl="range" data-fd-ctrl-kind="date-range" data-fd-ctrl-name="Khoảng thời gian" data-fd-time-show="RANGE">
+<span class="fd-timebar__label">Khoảng thời gian</span>
+<div class="fd-daterange__inputs">
+<label><input aria-label="Đầu Khoảng thời gian" data-fd-time="from" type="date" value="2024-07-01"/></label>
+<span aria-hidden="true" class="sep">→</span>
+<label><input aria-label="Cuối Khoảng thời gian" data-fd-time="to" type="date" value="2026-06-30"/></label>
+</div>
+</div>
+<button class="btn btn-primary fd-timebar__apply" data-fd-ctrl-kind="button" data-fd-ctrl-name="Áp dụng" data-fd-time-apply="" type="button">Áp dụng</button>
+</div>
+<p aria-live="polite" class="fd-timebar__status" data-fd-ctrl-kind="text" data-fd-time-status=""></p>
+</div>
+<section aria-label="Tình hình hiện tại" class="dd-section">
+<h2 class="dd-section__title">Vị thế Tỷ suất sinh lời trên vốn chủ (ROE) / SGR</h2>
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>Bảng dữ liệu</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap">
+<table class="dd-position dd-position--focus">
+<thead>
+<tr><th>Chỉ số</th><th>Giá trị</th><th>Ngưỡng</th><th>Khoảng lệch</th><th>Trạng thái</th></tr>
+</thead>
+<tbody>
+<tr class="dd-row--focus" data-fd-dupont="sgr-gap" title="#146 SGR vs actual growth — capital gap driver">
+<td><span class="fd-focus-tag">Ưu tiên</span> DT vs SGR (khoảng cách vốn)</td>
+<td class="num"><strong>+0,8 đ%</strong></td>
+<td class="num">≤ 0 (DT ≤ SGR)</td>
+<td class="num neg">8,2% / 7,4%</td>
+<td class="neg">Vượt SGR</td>
+</tr>
+<tr data-fd-dupont="tslvc"><td>Tỷ suất sinh lời trên vốn chủ (ROE) kỳ cuối</td><td class="num"><strong>18,5%</strong></td><td class="num">—</td><td class="num pos">+2,1 đ% QoQ</td><td class="pos">Ổn</td></tr>
+<tr data-fd-dupont="driver" title="Phân tích DuPont driver of Tỷ suất sinh lời trên vốn chủ (ROE) Δ: margin vs turnover vs leverage">
+<td>Driver Tỷ suất sinh lời trên vốn chủ (ROE) Δ (ưu tiên)</td>
+<td class="num"><strong>Biên LN +0,3</strong></td>
+<td class="num">vs vòng quay phẳng</td>
+<td class="num pos">Margin &gt; AT / EM</td>
+<td class="pos">Giữ biên</td>
+</tr>
+<tr><td>Biên LN ròng</td><td class="num"><strong>8,2%</strong></td><td class="num">—</td><td class="num pos">+0,3 đ% QoQ</td><td class="pos">Ổn</td></tr>
+<tr><td>Hệ số đòn bẩy</td><td class="num"><strong>1,55×</strong></td><td class="num">—</td><td class="num">Ổn định</td><td class="pos">Ổn</td></tr>
+<tr><td>ROIC − Chi phí vốn bình quân (WACC)</td><td class="num"><strong>+3,1 đ%</strong></td><td class="num">≥ 0</td><td class="num">Chi phí vốn bình quân (WACC) 11,1%</td><td class="pos">Ổn</td></tr>
+</tbody>
+</table>
+</div></div></div>
+<aside aria-label="Kết luận" class="fd-primary-focus">
+<p class="fd-primary-focus__belong">Việc cần làm</p>
+<h3 class="fd-primary-focus__title">Doanh thu tăng nhanh hơn mức tăng trưởng bền vững — siết tăng trưởng hoặc chia sẻ lợi nhuận; tỷ suất sinh lời trên vốn chủ đang do biên lợi nhuận kéo.</h3>
+<div class="fd-primary-focus__body">
+<ol class="fd-focus-list">
+<li>Doanh thu tăng khoảng <strong>8,2%</strong>, cao hơn mức tăng trưởng bền vững khoảng <strong>7,4%</strong> — có nhu cầu vốn ngoài.</li>
+<li>Tỷ suất sinh lời trên vốn chủ khoảng <strong>18,5%</strong> — cần tách biên / vòng quay / đòn bẩy trước khi kết luận «sinh lời tốt».</li>
+<li>Việc tiếp: giữ biên khi vòng quay và đòn bẩy phẳng; rà nhu cầu vốn ngoài trên màn hoạch định tăng trưởng.</li>
+<li>Lợi nhuận trên vốn đầu tư (ROIC) vượt chi phí vốn bình quân (WACC) khoảng <strong>+3,1 đ%</strong> — vấn đề chính là nhịp tăng trưởng, không phải sinh lời tuyệt đối.</li>
+</ol>
+</div>
+<div class="fd-primary-focus__actions">
+<button class="btn btn-primary" data-fd-open-sim="" type="button">Thử giả định</button>
+<button class="btn" data-fd-result="" type="button">Kết quả</button>
+<button class="btn" data-fd-guide="" type="button">Hướng dẫn</button>
+</div>
+</aside>
+</section>
+<section aria-label="Thử giả định" class="dd-sim" data-fd-sim-cta="Mở mô phỏng biên/ROE" data-fd-sim-panel="" data-fd-sim-title="Thử mô phỏng: siết biên lợi nhuận">
+<div class="fd-sim-stage">
+<p class="fd-sim-stage__ctx">
+<strong>Bối cảnh:</strong> Tỷ suất sinh lời trên vốn chủ (ROE) 18,5% = Biên LN 8,2% × Vòng quay TS × Đòn bẩy 1,55×. Tăng trưởng DT thực tế 8,2% đang vượt tăng trưởng bền vững (SGR) 7,4% — kéo biên LN để xem SGR có đuổi kịp tăng trưởng không.
+          </p>
+<div class="slider-row">
+<label>Điều chỉnh biên LN ròng</label>
+<input id="cfo01-slider-margin" max="2" min="-2" step="0.1" type="range" value="0"/>
+<span class="val" id="cfo01-margin-val">+0,0 đ%</span>
+</div>
+<div class="kpis" style="margin-top:0.55rem">
+<div class="kpi"><div class="lbl">Tỷ suất sinh lời trên vốn chủ (ROE) mô phỏng</div><div class="val" id="cfo01-roe-sim">18,5%</div></div>
+<div class="kpi"><div class="lbl">Tăng trưởng bền vững (SGR) mô phỏng</div><div class="val" id="cfo01-sgr-sim">7,4%</div></div>
+<div class="kpi"><div class="lbl">Khoảng cách vốn (DT−SGR)</div><div class="val" id="cfo01-gap-sim">+0,8 đ%</div></div>
+</div>
+<div class="split fd-viz-pair" data-fd-board="table-charts" data-fd-pair="table-chart" style="margin-top:0.75rem">
+<div class="fd-viz-pair__table">
+<p class="dd-impact__title">Trước / sau giả định</p>
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>Bảng dữ liệu</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap">
+<table aria-label="Impact CFO-01" class="dd-impact">
+<thead>
+<tr><th>Chỉ số</th><th>Trước</th><th>Sau</th><th>Thay đổi</th></tr>
+</thead>
+<tbody id="cfo01-impact-body">
+<tr><td>Biên LN ròng</td><td class="num">8,2%</td><td class="num" data-fd-after="margin">8,2%</td><td class="num" data-fd-delta="margin">—</td></tr>
+<tr><td>Tỷ suất sinh lời trên vốn chủ (ROE)</td><td class="num">18,5%</td><td class="num" data-fd-after="roe">18,5%</td><td class="num" data-fd-delta="roe">—</td></tr>
+<tr><td>Tăng trưởng bền vững (SGR)</td><td class="num">7,4%</td><td class="num" data-fd-after="sgr">7,4%</td><td class="num" data-fd-delta="sgr">—</td></tr>
+</tbody>
+</table>
+</div></div></div>
+</div>
+<div class="fd-viz-pair__chart">
+<p class="fd-chart-caption">Tỷ suất sinh lời trên vốn chủ (ROE) vs Tăng trưởng bền vững (SGR) — trước/sau</p>
+<div class="chart-box" style="height:180px">
+<div aria-label="Tỷ suất sinh lời trên vốn chủ (ROE) vs Tăng trưởng bền vững (SGR) mô phỏng" class="chart-host md" id="ech-chart-cfo01-sim" role="img" style="height:180px"></div>
+</div>
+<div class="chart-legend">
+<span><span class="dot" style="background:var(--brand)"></span>Tỷ suất sinh lời trên vốn chủ (ROE)</span>
+<span><span class="dot" style="background:var(--warn)"></span>Tăng trưởng bền vững (SGR)</span>
+</div>
+</div>
+</div>
+<div aria-live="polite" class="px-impact" id="cfo01-impact-explain" style="margin-top:0.55rem"></div>
+</div>
+</section>
+<div class="tabs" data-fd-surface="cfo01-tabs" id="cfo01-tabs">
+<button class="tab active" data-tab="dupont">Phân tích DuPont Tỷ suất sinh lời trên vốn chủ (ROE)</button>
+<button class="tab" data-tab="roic">ROIC / Kinh tế</button>
+<button class="tab" data-tab="eva">Giá trị kinh tế gia tăng (EVA) — Kinh tế giá trị gia tăng</button>
+</div>
+<div class="panel show" data-fd-surface="tab-dupont" id="panel-cfo01-dupont">
+<div class="card" style="margin-bottom:0.85rem;border-color:var(--warn)">
+<div class="card-h">Tăng trưởng vượt SGR</div>
+<div class="card-b">
+<p style="margin:0;font-size:0.85rem;font-weight:500;color:var(--ink);line-height:1.45">Doanh thu thực tế <strong>8,2%</strong> YoY đang <strong>vượt</strong> tăng trưởng bền vững (SGR) <strong>7,4%</strong> suốt 8 quý — DN không tự tài trợ hết bằng lợi nhuận giữ lại nếu giữ payout 63%. Tỷ suất sinh lời trên vốn chủ (ROE) vẫn tốt nhưng khoảng cách vốn mở rộng dần.</p>
+</div>
+</div>
+<div class="kpis">
+<div class="kpi">
+<div class="lbl">SGR vs DT thực tế</div>
+<div class="val" style="color:var(--warn)">7,4% / 8,2%</div>
+<div class="delta" style="color:var(--warn)">Vượt +0,8 đ% · 8Q liên tiếp</div>
+</div>
+<div class="kpi">
+<div class="lbl">Hệ số đòn bẩy</div>
+<div class="val">1,55 lần</div>
+<div class="delta">Ổn định · không kéo Tỷ suất sinh lời trên vốn chủ (ROE)</div>
+</div>
+<div class="kpi">
+<div class="lbl">Biên LN ròng</div>
+<div class="val">8,2%</div>
+<div class="delta up">+0,3 đ% QoQ · động lực chính</div>
+</div>
+<div class="kpi">
+<div class="lbl">Tỷ suất sinh lời trên vốn chủ (ROE) kỳ cuối</div>
+<div class="val">18,5%</div>
+<div class="delta up">kỳ 2026-Q2 · +2,1 đ% QoQ</div>
+</div>
+<div class="kpi">
+<div class="lbl">ROIC</div>
+<div class="val">14,2%</div>
+<div class="delta up">tab Kinh tế</div>
+</div>
+<div class="kpi">
+<div class="lbl">Spread ROIC−Chi phí vốn bình quân (WACC)</div>
+<div class="val pos">+3,1 đ%</div>
+<div class="delta">Chi phí vốn bình quân (WACC) 11,1% · tạo giá trị</div>
+</div>
+</div>
+<div class="card" style="margin-bottom:0.85rem">
+<div class="card-h">Cây Phân tích DuPont — 3 nhân tố cấu thành Tỷ suất sinh lời trên vốn chủ (ROE), kỳ 2026-Q2</div>
+<div class="card-b">
+<div class="tree">
+<div class="node main">
+<div class="n">Tỷ suất sinh lời trên vốn chủ (ROE)</div>
+<div class="v">18,5%</div>
+</div>
+<div class="node">
+<div class="n">Biên LN ròng</div>
+<div class="v">8,2%</div>
+</div>
+<div class="node">
+<div class="n">Vòng quay TS</div>
+<div class="v">1,45 lần</div>
+</div>
+<div class="node">
+<div class="n">Hệ số đòn bẩy</div>
+<div class="v">1,55 lần</div>
+</div>
+</div>
+<button class="btn" id="cfo01-toggle-extended" style="margin-top:0.5rem" type="button">+ Mở rộng 5 nhân tố (Extended DuPont)</button>
+<div id="cfo01-extended-tree" style="display:none;margin-top:0.65rem">
+<div class="tree">
+<div class="node main"><div class="n">Biên LN ròng</div><div class="v">8,2%</div></div>
+<div class="node"><div class="n">Gánh nặng thuế<br/><small>LNST/LN trước thuế</small></div><div class="v">0,80</div></div>
+<div class="node"><div class="n">Gánh nặng lãi vay<br/><small>LN trước thuế/Lợi nhuận trước lãi vay và thuế (EBIT)</small></div><div class="v">0,88</div></div>
+<div class="node"><div class="n">Biên LN hoạt động<br/><small>Lợi nhuận trước lãi vay và thuế (EBIT)/Doanh thu</small></div><div class="v">11,65%</div></div>
+</div>
+</div>
+</div>
+</div>
+<section aria-label="Chuỗi Phân tích DuPont" class="dd-section fd-l1-board">
+<h2 class="dd-section__title">Chuỗi đa kỳ Tỷ suất sinh lời trên vốn chủ (ROE)</h2>
+<div class="split fd-viz-pair" data-fd-board="table-charts" data-fd-pair="table-chart" data-fd-vtable-label="Bảng đa kỳ">
+<div class="fd-viz-pair__table">
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>Bảng đa kỳ</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap"><table class="data">
+<thead>
+<tr>
+<th>Chỉ tiêu</th>
+<th>24Q3</th>
+<th>24Q4</th>
+<th>25Q1</th>
+<th>25Q2</th>
+<th>25Q3</th>
+<th>25Q4</th>
+<th>26Q1</th>
+<th>26Q2</th>
+<th>Δ%</th>
+<th>YoY%</th>
+<th>Đã chốt</th>
+</tr>
+</thead>
+<tbody>
+<tr class="is-soft-row">
+<td><strong>Tỷ suất sinh lời trên vốn chủ (ROE)</strong></td>
+<td>14,2%</td>
+<td>14,8%</td>
+<td>15,1%</td>
+<td>15,6%</td>
+<td>16,0%</td>
+<td>16,8%</td>
+<td>16,4%</td>
+<td><strong>18,5%</strong></td>
+<td class="pos">+2,1</td>
+<td class="pos">+1,4</td>
+<td><span class="badge badge-cert">✓</span></td>
+</tr>
+<tr>
+<td>Biên LN ròng</td>
+<td>6,8%</td>
+<td>7,0%</td>
+<td>7,2%</td>
+<td>7,4%</td>
+<td>7,5%</td>
+<td>7,8%</td>
+<td>7,9%</td>
+<td>8,2%</td>
+<td class="pos">+0,3</td>
+<td class="pos">+0,8</td>
+<td><span class="badge badge-cert">✓</span></td>
+</tr>
+<tr>
+<td>Vòng quay TS</td>
+<td>1,32</td>
+<td>1,35</td>
+<td>1,36</td>
+<td>1,38</td>
+<td>1,40</td>
+<td>1,42</td>
+<td>1,43</td>
+<td>1,45</td>
+<td class="pos">+0,02</td>
+<td class="pos">+0,07</td>
+<td><span class="badge badge-cert">✓</span></td>
+</tr>
+<tr>
+<td>Hệ số đòn bẩy</td>
+<td>1,58</td>
+<td>1,56</td>
+<td>1,55</td>
+<td>1,54</td>
+<td>1,53</td>
+<td>1,52</td>
+<td>1,54</td>
+<td>1,55</td>
+<td class="pos">+0,01</td>
+<td class="pos">+0,02</td>
+<td><span class="badge badge-cert">✓</span></td>
+</tr>
+<tr>
+<td>Doanh thu thuần</td>
+<td class="num">185.200.000.000</td>
+<td class="num">192.400.000.000</td>
+<td class="num">198.600.000.000</td>
+<td class="num">205.800.000.000</td>
+<td class="num">212.500.000.000</td>
+<td class="num">220.100.000.000</td>
+<td class="num">228.400.000.000</td>
+<td class="num">238.900.000.000</td>
+<td class="pos">+4,6%</td>
+<td class="pos">+8,2%</td>
+<td><span class="badge badge-cert">✓</span></td>
+</tr>
+<tr>
+<td>LNST</td>
+<td class="num">12.590.000.000</td>
+<td class="num">13.470.000.000</td>
+<td class="num">14.300.000.000</td>
+<td class="num">15.230.000.000</td>
+<td class="num">15.940.000.000</td>
+<td class="num">17.170.000.000</td>
+<td class="num">18.040.000.000</td>
+<td class="num">19.590.000.000</td>
+<td class="pos">+8,6%</td>
+<td class="pos">+12,4%</td>
+<td><span class="badge badge-cert">✓</span></td>
+</tr>
+</tbody>
+</table></div></div></div>
+</div>
+<div class="fd-viz-pair__chart">
+<div class="card">
+<div class="card-h">Biểu đồ — Tỷ suất sinh lời trên vốn chủ (ROE) + 3 nhân tố <span class="badge badge-muted">chỉ số hoá, gốc 100 = 24Q3</span></div>
+<div class="card-b">
+<div class="chart-box">
+<div aria-label="Biểu đồ" class="chart-host md" id="ech-chart-1" role="img" style="height:180px"></div>
+</div>
+<div class="chart-legend">
+<span><span class="dot" style="background:var(--brand)"></span>Tỷ suất sinh lời trên vốn chủ (ROE) (100→124)</span>
+<span><span class="dot" style="background:var(--law)"></span>Biên LN ròng (100→121)</span>
+<span><span class="dot" style="background:var(--warn)"></span>Vòng quay TS (100→110)</span>
+<span><span class="dot" style="background:var(--law)"></span>Đòn bẩy (100→93)</span>
+</div>
+<div style="margin-top:0.75rem">
+<div class="card-h" style="border:0;padding:0 0 0.35rem;font-size:0.82rem">Waterfall ΔTỷ suất sinh lời trên vốn chủ (ROE) — so sánh 2026-Q1 → 2026-Q2</div>
+<div class="waterfall">
+<div class="bar" style="height:70%"></div>
+<div class="bar" style="height:25%;background:var(--law)"></div>
+<div class="bar" style="height:18%;background:var(--warn)"></div>
+<div class="bar" style="height:12%;background:var(--law)"></div>
+<div class="bar" style="height:85%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<div class="panel" id="panel-roic">
+<section aria-label="ROIC" class="dd-section fd-l1-board">
+<h2 class="dd-section__title">ROIC / Kinh tế</h2>
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>Tab 2 · ROIC / Kinh tế</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap"><table class="data">
+<thead><tr><th>Chỉ tiêu</th><th>24Q3</th><th>24Q4</th><th>25Q1</th><th>25Q2</th><th>25Q3</th><th>25Q4</th><th>26Q1</th><th>26Q2</th><th style="color:var(--muted)">26Q3F</th><th>Δ</th></tr></thead>
+<tbody>
+<tr><td>ROIC</td><td>10,5%</td><td>11,0%</td><td>11,6%</td><td>12,1%</td><td>12,6%</td><td>13,1%</td><td>13,6%</td><td><strong>14,2%</strong></td><td style="color:var(--muted);font-style:italic">≈14,8%</td><td class="pos">+0,6</td></tr>
+<tr><td>Chi phí vốn bình quân (WACC) (SET)</td><td>9,6%</td><td>9,8%</td><td>10,0%</td><td>10,2%</td><td>10,41%</td><td>10,66%</td><td>10,88%</td><td>11,15%</td><td style="color:var(--muted);font-style:italic">≈11,4%</td><td class="pos">+0,27</td></tr>
+<tr><td>Spread ROIC−Chi phí vốn bình quân (WACC)</td><td class="pos">+0,9</td><td class="pos">+1,2</td><td class="pos">+1,6</td><td class="pos">+1,9</td><td class="pos">+2,2</td><td class="pos">+2,4</td><td class="pos">+2,7</td><td class="pos"><strong>+3,1</strong></td><td style="color:var(--muted);font-style:italic">≈+3,4</td><td class="pos">+0,4</td></tr>
+<tr class="is-current-row"><td>Tăng trưởng bền vững (SGR)</td><td>6,2%</td><td>6,4%</td><td>6,6%</td><td>6,8%</td><td>6,9%</td><td>7,0%</td><td>7,2%</td><td><strong>7,4%</strong></td><td style="color:var(--muted);font-style:italic">≈7,6%</td><td class="pos">+0,2</td></tr>
+<tr><td>Tăng trưởng DT thực tế (YoY)</td><td>6,6%</td><td>6,9%</td><td>7,1%</td><td>7,4%</td><td>7,6%</td><td>7,8%</td><td>8,0%</td><td><strong>8,2%</strong></td><td style="color:var(--muted);font-style:italic">≈8,4%</td><td class="pos">+0,2</td></tr>
+</tbody>
+</table></div></div></div>
+</section>
+</div>
+<div class="panel" id="panel-eva">
+<section aria-label="Giá trị kinh tế gia tăng (EVA)" class="dd-section fd-l1-board">
+<h2 class="dd-section__title">Giá trị kinh tế gia tăng (EVA)</h2>
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>Tab 3 · Giá trị kinh tế gia tăng (EVA) — Kinh tế giá trị gia tăng</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap"><table class="data">
+<thead><tr><th>Chỉ tiêu</th><th>24Q3</th><th>24Q4</th><th>25Q1</th><th>25Q2</th><th>25Q3</th><th>25Q4</th><th>26Q1</th><th>26Q2</th><th style="color:var(--muted)">26Q3F</th><th>Δ</th></tr></thead>
+<tbody>
+<tr><td>NOPAT</td><td class="num">14.200.000.000</td><td class="num">14.850.000.000</td><td class="num">15.550.000.000</td><td class="num">16.200.000.000</td><td class="num">16.650.000.000</td><td class="num">17.170.000.000</td><td class="num">18.040.000.000</td><td class="num">19.590.000.000</td><td class="num" style="color:var(--muted);font-style:italic">≈21.100.000.000</td><td class="pos">+8,6%</td></tr>
+<tr><td>Vốn đầu tư bình quân</td><td class="num">122.000.000.000</td><td class="num">124.500.000.000</td><td class="num">127.000.000.000</td><td class="num">129.500.000.000</td><td class="num">131.300.000.000</td><td class="num">133.200.000.000</td><td class="num">135.500.000.000</td><td class="num">137.900.000.000</td><td class="num" style="color:var(--muted);font-style:italic">≈140.300.000.000</td><td class="pos">+1,8%</td></tr>
+<tr class="is-soft-row"><td><strong>Giá trị kinh tế gia tăng (EVA)</strong></td><td class="num">2.488.000.000</td><td class="num">2.649.000.000</td><td class="num">2.850.000.000</td><td class="num">2.991.000.000</td><td class="num">2.981.000.000</td><td class="num">2.918.000.000</td><td class="num">3.271.000.000</td><td class="num"><strong>4.283.000.000</strong></td><td class="num" style="color:var(--muted);font-style:italic">≈5.110.000.000</td><td class="pos">+1.012tr</td></tr>
+</tbody>
+</table></div></div></div><div class="kpis" style="margin-bottom:0.75rem">
+<div class="kpi kpi-ok">
+<div class="lbl">Giá trị kinh tế gia tăng (EVA) kỳ hiện tại</div>
+<div class="val num">4.283.000.000 ₫</div>
+<div class="delta up">+1.012 triệu so với 26Q1</div>
+</div>
+<div class="kpi">
+<div class="lbl">NOPAT kỳ hiện tại</div>
+<div class="val num">19.590.000.000 ₫</div>
+</div>
+<div class="kpi">
+<div class="lbl">Vốn đầu tư bình quân</div>
+<div class="val num">137.900.000.000 ₫</div>
+</div>
+</div>
+</section>
+</div>
+<div class="btn-row" style="margin-top:0.85rem">
+<button class="btn">Xuất Excel</button>
+<button class="btn" data-fd-open-explain="" type="button">? Giải thích Tỷ suất sinh lời trên vốn chủ (ROE)</button>
+</div>
+</main>
+</section>

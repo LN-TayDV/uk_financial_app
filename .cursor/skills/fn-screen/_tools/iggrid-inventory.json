@@ -1,0 +1,822 @@
+{
+  "n_plain": 0,
+  "n_wrong": 0,
+  "n_missing_caption": 0,
+  "n_css_override": 0,
+  "top_plain": [],
+  "css_override": [],
+  "per_fin": {
+    "FIN001": {
+      "spa": "HOME-00",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 2
+    },
+    "FIN001A": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN001B": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN001C": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 1
+    },
+    "FIN001D": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN002": {
+      "spa": "MAIN-CF-01",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 4
+    },
+    "FIN002A": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN002B": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN002C": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 1
+    },
+    "FIN002D": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN003": {
+      "spa": "MAIN-CF-02",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 8
+    },
+    "FIN003A": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN003B": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN003C": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 1
+    },
+    "FIN003D": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN004": {
+      "spa": "MAIN-CF-03",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 3
+    },
+    "FIN004A": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN004B": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN004C": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 1
+    },
+    "FIN004D": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN005": {
+      "spa": "MAIN-CF-04",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 3
+    },
+    "FIN005A": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN005B": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN005C": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 1
+    },
+    "FIN005D": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 1
+    },
+    "FIN006": {
+      "spa": "MAIN-APAR-01",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 6
+    },
+    "FIN006A": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN006B": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN006C": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 1
+    },
+    "FIN006D": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN007": {
+      "spa": "MAIN-APAR-02",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 6
+    },
+    "FIN007A": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN007B": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN007C": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 1
+    },
+    "FIN007D": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN008": {
+      "spa": "MAIN-CFO-01",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 4
+    },
+    "FIN008A": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN008B": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN008C": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN008D": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN009": {
+      "spa": "MAIN-CFO-02",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 7
+    },
+    "FIN009A": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 1
+    },
+    "FIN009B": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 1
+    },
+    "FIN009C": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 1
+    },
+    "FIN009D": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN010": {
+      "spa": "MAIN-CFO-03",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 5
+    },
+    "FIN010A": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN010B": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN010C": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN010D": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN011": {
+      "spa": "MAIN-CFO-04",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 7
+    },
+    "FIN011A": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN011B": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN011C": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN011D": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN012": {
+      "spa": "MAIN-CFO-05",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 7
+    },
+    "FIN012A": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 1
+    },
+    "FIN012B": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 1
+    },
+    "FIN012C": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 2
+    },
+    "FIN012D": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 1
+    },
+    "FIN013": {
+      "spa": "MAIN-CFO-06",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 4
+    },
+    "FIN013A": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN013B": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN013C": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN013D": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN014": {
+      "spa": "MAIN-CFO-07",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 2
+    },
+    "FIN014A": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN014B": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN014C": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN014D": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN015": {
+      "spa": "MAIN-CFO-08",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 7
+    },
+    "FIN015A": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN015B": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN015C": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN015D": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN016": {
+      "spa": "MAIN-CFO-09",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 3
+    },
+    "FIN016A": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN016B": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN016C": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN016D": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN017": {
+      "spa": "MAIN-DATA-01",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 4
+    },
+    "FIN018": {
+      "spa": "MAIN-DATA-02",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 9
+    },
+    "FIN019": {
+      "spa": "MAIN-DATA-03",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 6
+    },
+    "FIN019A": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN019B": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN019C": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 1
+    },
+    "FIN019D": {
+      "spa": "?",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN020": {
+      "spa": "MAIN-DATA-04",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 3
+    },
+    "FIN021": {
+      "spa": "MAIN-DATA-05",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 6
+    },
+    "FIN022": {
+      "spa": "MAIN-DATA-06",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 4
+    },
+    "FIN023": {
+      "spa": "MAIN-GOV-01",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 4
+    },
+    "FIN024": {
+      "spa": "MAIN-FORM-01",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 7
+    },
+    "FIN025": {
+      "spa": "MAIN-FORM-02",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 1
+    },
+    "FIN026": {
+      "spa": "MAIN-SIIF-00",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN027": {
+      "spa": "SET-CF-01",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 5
+    },
+    "FIN028": {
+      "spa": "SET-CF-02",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 4
+    },
+    "FIN029": {
+      "spa": "SET-CF-03",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 5
+    },
+    "FIN030": {
+      "spa": "SET-CFO-01",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 3
+    },
+    "FIN031": {
+      "spa": "SET-CFO-02",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 4
+    },
+    "FIN032": {
+      "spa": "SET-CFO-03",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 4
+    },
+    "FIN033": {
+      "spa": "SET-CFO-04",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 2
+    },
+    "FIN034": {
+      "spa": "SET-APAR-01",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 5
+    },
+    "FIN035": {
+      "spa": "SET-DATA-01",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 4
+    },
+    "FIN036": {
+      "spa": "SET-DATA-02",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 4
+    },
+    "FIN037": {
+      "spa": "SET-DATA-03",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 3
+    },
+    "FIN038": {
+      "spa": "SET-SYS-01",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 2
+    },
+    "FIN039": {
+      "spa": "SET-SYS-02",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 2
+    },
+    "FIN040": {
+      "spa": "SET-SYS-03",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 2
+    },
+    "FIN041": {
+      "spa": "SET-SYS-04",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 2
+    },
+    "FIN042": {
+      "spa": "SET-SYS-05",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 1
+    },
+    "FIN043": {
+      "spa": "SET-SYS-07",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 2
+    },
+    "FIN044": {
+      "spa": "SET-FORM-01",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 2
+    },
+    "FIN045": {
+      "spa": "SET-FORM-02",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 2
+    },
+    "FIN046": {
+      "spa": "UI-EXPLAIN",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    },
+    "FIN047": {
+      "spa": "UI-PERIOD-BAR",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 1
+    },
+    "FIN048": {
+      "spa": "OBSERVE-00",
+      "plain": 0,
+      "wrong": 0,
+      "missing_caption": 0,
+      "tables": 0
+    }
+  }
+}

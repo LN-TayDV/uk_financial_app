@@ -1,0 +1,160 @@
+.tabs-panel {
+	&.no-content {
+		width: auto;
+		display: inline-block;
+	}
+
+	&.has-content {
+		width: 100%;
+		overflow: hidden;
+	}
+
+	&.vertical,
+	&.vertical-link,
+	&.horizontal {
+		&>.tabs-list {
+			box-sizing: border-box;
+			padding: 15px;
+			overflow: hidden;
+
+			label {
+				margin-right: 6px;
+				padding: 0;
+				display: inline-block;
+				background-color: #ffffff;
+
+				&>input {
+					&+span {
+						position: relative;
+						display: inline-block;
+						padding: 5px 10px;
+						border-radius: 3px;
+
+						&::before,
+						&::after {
+							content: none;
+						}
+					}
+
+					&:checked {
+						&+span {
+							z-index: 5;
+							background-color: #DDE4E9;
+
+							&:after {
+								content: '';
+								position: absolute;
+								left: 0;
+								top: auto;
+								bottom: -2px;
+								width: 100%;
+								height: 2px;
+								background-color: $button-proceed-base-color;
+							}
+						}
+
+						&:not(:disabled) {
+							&+span {
+								color: #000;
+							}
+						}
+					}
+
+					&:focus,
+					&:active {
+						&:not(:disabled) {
+							&+span {
+								z-index: 9;
+								border-color: $focused_color;
+								box-shadow: 0 0 0 2px lighten($color: $focused_color, $amount: 30);
+							}
+						}
+					}
+
+					&:not(:checked) {
+						&:not(:disabled) {
+							&+span {
+								color: #4e4e4e;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		&>.tabs-content {
+			padding: 10px;
+			box-sizing: border-box;
+			border: 1px dashed #EAE8F2;
+		}
+	}
+	
+	&.vertical,
+	&.vertical-link {
+		&>.tabs-list {	
+			float: left;		
+			width:  224px;
+
+			label { 
+				display: block;
+
+				&:not(:first-child) {
+					margin-top: 5px;
+				}
+
+				&>input {
+					&+span {
+						display: block;
+					}
+				}
+			}
+		}
+		
+		&>.tabs-content {
+			margin-left: 224px;
+			overflow: hidden auto;
+
+			&::after {
+				content: '';
+				clear: both;
+			}
+		}
+	}
+	
+	&.vertical-link {
+		&>.tabs-list {
+			label {
+				&>input {
+					&+span {
+						&>svg {
+							&:first-child {
+								margin-top: 20px;
+							}
+						}
+					}
+
+					&:checked {
+						&+span {
+							&::after {
+								content: none;
+							}
+						}
+					}
+
+					&:disabled {
+						&+span {
+							&:hover,
+							&:focus,
+							&:active {
+								color: #d7d7d7 !important;
+								box-shadow: none;
+								border-color: #EAE8F2;
+								background-color: #fff !important;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

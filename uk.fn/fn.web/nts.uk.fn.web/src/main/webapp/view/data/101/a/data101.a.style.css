@@ -1,0 +1,65 @@
+.data101-a-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-gap-sm, 12px);
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+}
+
+.data101-a-master-detail {
+    min-height: 360px;
+    width: 100%;
+}
+
+.data101-a-section-title {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.data101-a-empty {
+    color: var(--uk-app-text-muted, #6b7280);
+    padding: 24px 0;
+    text-align: center;
+}
+
+.data101-a-empty-detail {
+    color: var(--uk-app-text-muted, #6b7280);
+    padding: 32px 18px;
+    text-align: center;
+}
+
+.data101-a-detail-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.data101-a-detail-form > .uk-app-form-row + .uk-app-form-row {
+    margin-top: 0;
+}
+
+.data101-a-checkbox-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.data101-a-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 2px;
+    font-size: 0.8rem;
+    width: fit-content;
+}
+
+.data101-a-badge--ok {
+    background: #e6f4ea;
+    color: #0a5c2b;
+}
+
+.data101-a-badge--error {
+    background: #fdecec;
+    color: #9b1c1c;
+}

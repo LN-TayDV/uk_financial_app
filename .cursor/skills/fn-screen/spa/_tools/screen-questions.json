@@ -1,0 +1,98 @@
+{
+    "labels":  {
+                   "kicker":  "Câu hỏi đăng xem",
+                   "period":  "Kỳ dữ liệu",
+                   "scope":  "Phạm vi",
+                   "src":  "Nguồn",
+                   "badge":  "Minh họa"
+               },
+    "defaults":  {
+                     "period":  "Quý II/2026",
+                     "scope":  "Minh họa",
+                     "src":  "Dữ liệu minh họa"
+                 },
+    "metaByPrefix":  {
+                         "SET-":  {
+                                      "scope":  "Cài đặt · tham số",
+                                      "src":  "Cấu hình hệ thống (minh họa)"
+                                  },
+                         "MAIN-DATA":  {
+                                           "scope":  "Nạp / kiểm dữ liệu",
+                                           "src":  "Import minh họa"
+                                       },
+                         "MAIN-FORM":  {
+                                           "scope":  "Tham chiếu công thức",
+                                           "src":  "Catalog CT (minh họa)"
+                                       },
+                         "UI-":  {
+                                     "scope":  "Thành phần dùng chung",
+                                     "src":  "Chrome SPA"
+                                 },
+                         "MAIN-SIIF":  {
+                                           "scope":  "Explore / hỗ trợ",
+                                           "src":  "Minh họa"
+                                       },
+                         "OBSERVE":  {
+                                         "scope":  "Explore / hỗ trợ",
+                                         "src":  "Minh họa"
+                                     },
+                         "MAIN-GOV":  {
+                                          "scope":  "Chốt số kỳ",
+                                          "src":  "Quy trình minh họa"
+                                      },
+                         "MAIN-CF-03":  {
+                                            "scope":  "Chuỗi B03 đa năm",
+                                            "src":  "BCTC B03 (minh họa)"
+                                        },
+                         "MAIN-CF-04":  {
+                                            "scope":  "FX / phòng ngừa",
+                                            "src":  "Minh họa"
+                                        },
+                         "MAIN-CFO":  {
+                                          "scope":  "Phân tích CFO",
+                                          "src":  "BCTC / kế hoạch (minh họa)"
+                                      }
+                     },
+    "questions":  {
+                      "MAIN-CF-03":  "Chuỗi LCTT (B03) đang nói gì về khả năng tạo tiền từ hoạt động?",
+                      "MAIN-CF-04":  "Rủi ro tỷ giá đang đe dọa dòng tiền và cam kết vay thế nào?",
+                      "MAIN-CFO-01":  "ROE lệch vì biên, vòng quay hay đòn bẩy — yếu tố nào cần xử lý trước?",
+                      "MAIN-CFO-03":  "Dự án này có tạo giá trị (NPV/IRR) sau khi đã rõ rủi ro ưu tiên không?",
+                      "MAIN-CFO-06":  "Thương vụ M\u0026A này có làm xấu thanh khoản hoặc cam kết vay không?",
+                      "MAIN-CFO-07":  "So với ngành, doanh nghiệp đang lệch ở chỉ số nào cần chú ý?",
+                      "MAIN-CFO-08":  "Kế hoạch tăng trưởng có tạo nhu cầu vốn ngoài vượt khả năng chịu đựng không?",
+                      "MAIN-CFO-09":  "Trả cổ tức / mua lại cổ phiếu có còn dư địa tiền và cam kết vay không?",
+                      "MAIN-DATA-01":  "Kỳ này đã đủ tín hiệu tin cậy để đọc tình hình / rủi ro chưa?",
+                      "MAIN-DATA-02":  "Bộ BCTC đa kỳ đã sẵn sàng làm nền time-series chưa?",
+                      "MAIN-DATA-03":  "Sao kê / tiền mặt đã đủ mới để tin số dư trên tình hình DN chưa?",
+                      "MAIN-DATA-04":  "Snapshot công nợ mở đã đủ nuôi phân tích phải thu / phải trả chưa?",
+                      "MAIN-DATA-05":  "Giả định vận hành và kế hoạch đã tách bạch để mô phỏng chưa?",
+                      "MAIN-DATA-06":  "Đã nộp đủ lịch sử đa kỳ trước khi tin xu hướng rủi ro chưa?",
+                      "MAIN-FORM-01":  "Công thức nào giải thích chỉ số đang xem trên màn quyết định?",
+                      "MAIN-FORM-02":  "Có được phép soạn thảo công thức tham chiếu ngoài journey CFO không?",
+                      "MAIN-GOV-01":  "Kỳ phân tích đã đủ đồng bộ để chốt số lên bảng tình hình chưa?",
+                      "MAIN-SIIF-00":  "Rủi ro quốc gia / đầu tư (SIIF) có liên quan quyết định nội địa kỳ này không?",
+                      "OBSERVE-00":  "Thông tin doanh nghiệp nào cần nắm trước khi đọc quyết định?",
+                      "SET-APAR-01":  "Ngưỡng hạn mức khách nào đang nuôi cảnh báo công nợ (R4)?",
+                      "SET-CF-01":  "Nguồn dữ liệu dòng tiền nào đang nuôi màn thanh khoản?",
+                      "SET-CF-02":  "Kịch bản dự báo CF (base / thận trọng / stress) dùng ở CF-02 là gì?",
+                      "SET-CF-03":  "Tham số TCTD / FX phái sinh nào đang gắn với rủi ro tỷ giá?",
+                      "SET-CFO-01":  "Tham số WACC / thuế mô hình đang dùng cho định giá là gì?",
+                      "SET-CFO-02":  "Ngưỡng cam kết vay nào đang nuôi cảnh báo covenant?",
+                      "SET-CFO-03":  "Danh mục TCTD và hạn mức nào đang nuôi dư địa huy động (CFO-05)?",
+                      "SET-CFO-04":  "Ngưỡng tập trung VB-15 nào đang nuôi cảnh báo ngành / M\u0026A?",
+                      "SET-DATA-01":  "Kết nối nguồn / lịch nộp nào đang nuôi lớp dữ liệu?",
+                      "SET-DATA-02":  "Ánh xạ chỉ tiêu nào đang validate dữ liệu vào mô hình?",
+                      "SET-DATA-03":  "Ngưỡng số chưa cập nhật nào khóa niềm tin trên board?",
+                      "SET-FORM-01":  "Biến hệ thống nào được phép dùng trong công thức tham chiếu?",
+                      "SET-FORM-02":  "Môi trường test công thức có tách khỏi dữ liệu quyết định không?",
+                      "SET-SYS-01":  "Hồ sơ DN và chế độ BCTC đang áp dụng là gì?",
+                      "SET-SYS-02":  "Thuế suất mô hình (TNDN/GTGT) đang dùng là bao nhiêu?",
+                      "SET-SYS-03":  "Danh mục tài khoản ngân hàng nào nuôi số dư thanh khoản?",
+                      "SET-SYS-04":  "Ai được xem tình hình DN và ai được chốt số kỳ?",
+                      "SET-SYS-05":  "Kỳ phân tích đang xem trên toàn sản phẩm là kỳ nào?",
+                      "SET-SYS-07":  "Ngôn ngữ và định dạng số VN đang áp dụng thế nào?",
+                      "UI-EXPLAIN":  "Chỉ số này nghĩa là gì, nguồn đâu, tin được mức nào?",
+                      "UI-PERIOD-BAR":  "Thanh kỳ chung đang neo periodId / RANGE cho màn Core thế nào?"
+                  }
+}

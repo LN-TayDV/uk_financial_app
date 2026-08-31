@@ -1,0 +1,163 @@
+/**
+ * Dialog — jQuery UI chỉ cấu trúc (màu ở L2/L3 hr-dialog-chrome)
+ * legacy: .ui-widget-overlay + .ui-dialog（dialog-ko-ext / ui_sub/dialog.ts）
+ */
+@use '../theme/hr-tokens' as hr;
+@use '../shared/functions-area.layout' as fn-area;
+
+.nts-dialog-layer,
+.nts-modal-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 10000001;
+    /* レイヤー全体で背面クリックを遮断 */
+    pointer-events: auto;
+
+    > .ui-widget-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: auto;
+        opacity: 1;
+        background: hr.$hr-overlay-backdrop;
+        cursor: default;
+    }
+
+    > .ui-dialog {
+        position: fixed !important;
+        z-index: 1;
+        pointer-events: auto;
+        max-height: 90vh;
+        display: flex !important;
+        flex-direction: column !important;
+        margin: 0;
+        padding: 0;
+        background-color: hr.$hr-bg-surface;
+        box-shadow: hr.$hr-shadow-panel;
+        box-sizing: border-box;
+
+        /* fallback trước căn giữa lần đầu */
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+
+        &.nts-dialog-positioned {
+            transform: none;
+        }
+
+        &.ui-draggable {
+            position: fixed !important;
+        }
+
+        &:has(> .ui-dialog-titlebar) {
+            border: none;
+        }
+
+        > .ui-dialog-titlebar {
+            cursor: move;
+            user-select: none;
+            box-sizing: border-box;
+            min-height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 15px;
+            flex-shrink: 0;
+            width: 100%;
+            margin: 0;
+            border-top-left-radius: hr.$hr-radius-xl;
+            border-top-right-radius: hr.$hr-radius-xl;
+            border-bottom-left-radius: 0;
+            border-bottom-right-radius: 0;
+            background-image: none;
+
+            &.ui-widget-header {
+                border: none;
+                border-bottom: 1px solid hr.$hr-border-frame;
+            }
+
+            .ui-dialog-title {
+                line-height: 30px;
+            }
+        }
+
+        > .ui-dialog-buttonpane {
+            box-sizing: border-box;
+            min-height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            margin: 0;
+            padding: 0 15px;
+            flex-shrink: 0;
+            border-top: 1px solid hr.$hr-border-pale;
+            text-align: end;
+
+            button,
+            span.button {
+                border-radius: hr.$hr-radius-button;
+            }
+
+            .ui-dialog-buttonset {
+                display: inline-flex;
+                align-items: center;
+                gap: hr.$hr-space-4;
+                float: none;
+            }
+        }
+
+        > .ui-dialog-content {
+            overflow: auto;
+            flex: 1 1 auto;
+            min-height: 0;
+            background-color: hr.$hr-bg-surface;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+    }
+}
+
+/* 初回配置前 — dialog 本体を画面外に退避（base.css 未注入でも有効） */
+.disappear {
+    position: absolute !important;
+    visibility: hidden !important;
+    top: -99999px !important;
+    left: -99999px !important;
+    overflow: hidden !important;
+}
+
+/* 親モーダル layer 内の error list — Sub-screen より前面 */
+.nts-dialog-layer > .ui-dialog.nts-dialog-panel,
+.nts-modal-layer > .ui-dialog.nts-dialog-panel {
+    position: fixed;
+    z-index: 2;
+    pointer-events: auto;
+}
+
+/* nts-modal — height 指定時は flex 内で本文スクロール */
+.nts-modal-layer > .ui-dialog.nts-modal {
+    max-height: none;
+}
+
+/* モーダル footer — c-error は上辺左上（本文から離さない） */
+.nts-dialog-layer .ui-dialog > .ui-dialog-buttonpane,
+.nts-modal-layer .ui-dialog > .ui-dialog-buttonpane {
+    overflow: visible;
+}
+
+/* function-bar 行を dialog 幅いっぱいに（c-error の left が効く） */
+.nts-dialog-layer .ui-dialog > .ui-dialog-buttonpane:has(.functions-area--modal),
+.nts-modal-layer .ui-dialog > .ui-dialog-buttonpane:has(.functions-area--modal) {
+    width: 100%;
+    padding: 0;
+    justify-content: stretch;
+
+    .ui-dialog-buttonset {
+        width: 100%;
+    }
+}
+
+.nts-dialog-layer .functions-area--modal.functions-area-bottom,
+.nts-modal-layer .functions-area--modal.functions-area-bottom {
+    @include fn-area.modal-functions-area-bottom-layout;
+}

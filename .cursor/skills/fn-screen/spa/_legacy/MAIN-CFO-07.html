@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MAIN-CFO-07 — So sánh ngành &amp; Benchmark đối thủ</title>
+  <link rel="stylesheet" href="../_shared/app-ui.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="logo" href="../HOME-00/index.html">Decision Analytics<small>49 màn · UI mock</small></a>
+    <div class="nav-group">Hub</div>
+    <a class="nav-item" href="../HOME-00/index.html">HOME-00</a>
+    <div class="nav-group">Phân tích CFO</div>
+    <a class="nav-item" href="../MAIN-CFO-01/index.html">MAIN-CFO-01</a>
+    <a class="nav-item" href="../MAIN-CFO-02/index.html">MAIN-CFO-02</a>
+    <a class="nav-item" href="../MAIN-CFO-03/index.html">MAIN-CFO-03</a>
+    <a class="nav-item" href="../MAIN-CFO-04/index.html">MAIN-CFO-04</a>
+    <a class="nav-item" href="../MAIN-CFO-05/index.html">MAIN-CFO-05</a>
+    <a class="nav-item" href="../MAIN-CFO-06/index.html">MAIN-CFO-06</a>
+    <a class="nav-item active" href="../MAIN-CFO-07/index.html">MAIN-CFO-07</a>
+    <a class="nav-item" href="../MAIN-CFO-08/index.html">MAIN-CFO-08</a>
+    <a class="nav-item" href="../MAIN-CFO-09/index.html">MAIN-CFO-09</a>
+    <a class="nav-item" href="../SET-CFO-01/index.html">SET-CFO-01</a>
+    <a class="nav-item" href="../SET-CFO-02/index.html">SET-CFO-02</a>
+    <a class="nav-item" href="../SET-CFO-03/index.html">SET-CFO-03</a>
+    <a class="nav-item" href="../SET-CFO-04/index.html">SET-CFO-04</a>
+    <div class="nav-group">Dòng tiền (CF)</div>
+    <a class="nav-item" href="../MAIN-CF-01/index.html">MAIN-CF-01</a>
+    <a class="nav-item" href="../MAIN-CF-02/index.html">MAIN-CF-02</a>
+    <a class="nav-item" href="../MAIN-CF-03/index.html">MAIN-CF-03</a>
+    <a class="nav-item" href="../MAIN-CF-04/index.html">MAIN-CF-04</a>
+    <a class="nav-item" href="../SET-CF-01/index.html">SET-CF-01</a>
+    <a class="nav-item" href="../SET-CF-02/index.html">SET-CF-02</a>
+    <a class="nav-item" href="../SET-CF-03/index.html">SET-CF-03</a>
+    <div class="nav-group">Công nợ (APAR)</div>
+    <a class="nav-item" href="../MAIN-APAR-01/index.html">MAIN-APAR-01</a>
+    <a class="nav-item" href="../MAIN-APAR-02/index.html">MAIN-APAR-02</a>
+    <a class="nav-item" href="../SET-APAR-01/index.html">SET-APAR-01</a>
+    <div class="nav-group">Nguồn dữ liệu (DATA)</div>
+    <a class="nav-item" href="../MAIN-DATA-01/index.html">MAIN-DATA-01</a>
+    <a class="nav-item" href="../MAIN-DATA-02/index.html">MAIN-DATA-02</a>
+    <a class="nav-item" href="../MAIN-DATA-03/index.html">MAIN-DATA-03</a>
+    <a class="nav-item" href="../MAIN-DATA-04/index.html">MAIN-DATA-04</a>
+    <a class="nav-item" href="../MAIN-DATA-05/index.html">MAIN-DATA-05</a>
+    <a class="nav-item" href="../MAIN-DATA-06/index.html">MAIN-DATA-06</a>
+    <a class="nav-item" href="../SET-DATA-01/index.html">SET-DATA-01</a>
+    <a class="nav-item" href="../SET-DATA-02/index.html">SET-DATA-02</a>
+    <a class="nav-item" href="../SET-DATA-03/index.html">SET-DATA-03</a>
+    <div class="nav-group">Công thức (FORM)</div>
+    <a class="nav-item" href="../MAIN-FORM-01/index.html">MAIN-FORM-01</a>
+    <a class="nav-item" href="../MAIN-FORM-02/index.html">MAIN-FORM-02</a>
+    <a class="nav-item" href="../SET-FORM-01/index.html">SET-FORM-01</a>
+    <a class="nav-item" href="../SET-FORM-02/index.html">SET-FORM-02</a>
+    <div class="nav-group">Quản trị số (GOV)</div>
+    <a class="nav-item" href="../MAIN-GOV-01/index.html">MAIN-GOV-01</a>
+    <a class="nav-item" href="../UI-EXPLAIN/index.html">UI-EXPLAIN</a>
+    <div class="nav-group">Cài đặt hệ thống (SYS)</div>
+    <a class="nav-item" href="../SET-SYS-01/index.html">SET-SYS-01</a>
+    <a class="nav-item" href="../SET-SYS-02/index.html">SET-SYS-02</a>
+    <a class="nav-item" href="../SET-SYS-03/index.html">SET-SYS-03</a>
+    <a class="nav-item" href="../SET-SYS-04/index.html">SET-SYS-04</a>
+    <a class="nav-item" href="../SET-SYS-05/index.html">SET-SYS-05</a>
+    <a class="nav-item" href="../SET-SYS-07/index.html">SET-SYS-07</a>
+    <div class="nav-group">Catalog</div>
+    <a class="nav-item" href="../index.html">Mục lục mocks</a>
+  </aside>
+  <div class="app">
+    <header class="topbar">
+      <div class="crumbs"><strong>Công ty TNHH Demo ABC</strong> · Phân tích CFO → So sánh ngành</div>
+      <div class="right">
+        <a class="badge badge-muted" href="../SET-SYS-05/index.html" title="Đổi kỳ phân tích — SET-SYS-05">2026-Q2 ✎</a>
+        <span class="badge badge-cert">CERT-2026Q2-01</span>
+        <span>CFO</span>
+      </div>
+    </header>
+    <main class="content">
+      <div class="page-title">
+        <div>
+          <h1>MAIN-CFO-07 — So sánh ngành &amp; Benchmark đối thủ</h1>
+          <p>Đối chiếu ROE/ROIC/Z-Score/DSO với percentile ngành — trả lời "chỉ tiêu này tốt hay xấu so với thị trường"</p>
+        </div>
+      </div>
+
+      <div class="period-bar">
+        <label>Kỳ<select><option selected>2026-Q2</option><option>2026-Q1</option></select></label>
+        <label>Ngành (VSIC)<select><option selected>C10 — Sản xuất, chế biến thực phẩm</option><option>C13 — Dệt may</option><option>Tự khai nhóm đối thủ</option></select></label>
+        <label>Nhóm so sánh<select id="cfo07-group"><option selected value="nganh">Trung vị toàn ngành (48 DN)</option><option value="tuchon">Nhóm 4 đối thủ tự chọn</option></select></label>
+      </div>
+      <p id="cfo07-group-note" class="toolbar-note" style="display:none"></p>
+
+      <div class="kpis">
+        <div class="kpi kpi-ok">
+          <div class="lbl">Điểm xếp hạng tổng thể</div>
+          <div class="val">P68</div>
+          <div class="delta up">Tốt hơn 68% DN cùng ngành</div>
+        </div>
+        <div class="kpi kpi-ok">
+          <div class="lbl">Chỉ tiêu mạnh nhất vs ngành</div>
+          <div class="val">ROE — P82</div>
+          <div class="delta up">18,5% vs trung vị 13,8%</div>
+        </div>
+        <div class="kpi kpi-warn">
+          <div class="lbl">Chỉ tiêu yếu nhất vs ngành</div>
+          <div class="val">DSO — P40</div>
+          <div class="delta">37 ngày vs trung vị 33 ngày</div>
+        </div>
+        <div class="kpi">
+          <div class="lbl">Số chỉ tiêu vượt trung vị ngành</div>
+          <div class="val">6/8</div>
+          <div class="delta">kỳ 2026-Q2</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:0.85rem">
+        <div class="card-h">⚠ Tín hiệu benchmark</div>
+        <div class="card-b">
+          <p class="toolbar-note">DSO 37 ngày <strong>dài hơn trung vị ngành 4 ngày</strong> — chỉ tiêu duy nhất dưới P50 về hiệu quả vận hành, trong khi mọi chỉ tiêu sinh lời (ROE/ROIC/Biên LN ròng) đều trên P70. <span class="badge badge-analysis">Phân tích</span> · <a href="../MAIN-APAR-01/index.html">→ Xem chi tiết DSO tại MAIN-APAR-01</a></p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-h">Bảng percentile ngành — kỳ 2026-Q2</div>
+          <div class="card-b table-wrap">
+            <table class="data">
+              <thead>
+                <tr><th>Chỉ tiêu</th><th>Công ty</th><th>Δ vs kỳ trước</th><th>Ngành P25</th><th>Ngành P50</th><th>Ngành P75</th><th>Percentile</th><th>Nhận định</th></tr>
+              </thead>
+              <tbody>
+                <tr style="background:#f0faf5">
+                  <td><strong>ROE</strong></td><td>18,5%</td><td class="pos">+0,6 đ%</td><td>9,2%</td><td>13,8%</td><td>17,5%</td>
+                  <td><strong class="pos">P82</strong></td><td>Trên P75 — nhóm dẫn đầu ngành</td>
+                </tr>
+                <tr>
+                  <td>ROIC</td><td>14,2%</td><td class="pos">+0,6 đ%</td><td>7,5%</td><td>10,6%</td><td>13,9%</td>
+                  <td class="pos"><strong>P78</strong></td><td>Trên P75 — hiệu quả sử dụng vốn tốt</td>
+                </tr>
+                <tr>
+                  <td>Spread ROIC−WACC</td><td>+3,1 đ%</td><td class="pos">+0,4 đ%</td><td>−0,6 đ%</td><td>+0,4 đ%</td><td>+1,5 đ%</td>
+                  <td class="pos"><strong>P92</strong></td><td>Vượt cả nhóm P75 — tạo giá trị kinh tế rõ rệt hơn ngành</td>
+                </tr>
+                <tr>
+                  <td>Biên LN ròng</td><td>8,2%</td><td class="pos">+0,3 đ%</td><td>4,1%</td><td>6,0%</td><td>8,5%</td>
+                  <td class="pos"><strong>P72</strong></td><td>Gần sát nhóm 25% biên lợi nhuận cao nhất</td>
+                </tr>
+                <tr>
+                  <td>Hệ số đòn bẩy</td><td>1,55 lần</td><td class="pos">−0,03 lần</td><td>1,30 lần</td><td>1,68 lần</td><td>2,10 lần</td>
+                  <td><strong>P38</strong></td><td>Thấp hơn trung vị — còn dư địa vay thêm nếu cần vốn</td>
+                </tr>
+                <tr style="background:#fffaeb">
+                  <td>DSO</td><td>37 ngày</td><td class="pos">−1 ngày</td><td>28 ngày</td><td>33 ngày</td><td>41 ngày</td>
+                  <td><strong>P40</strong></td><td>Dài hơn trung vị — nên rà soát chính sách công nợ</td>
+                </tr>
+                <tr>
+                  <td>Current ratio</td><td>1,85 lần</td><td class="pos">+0,02 lần</td><td>1,20 lần</td><td>1,50 lần</td><td>1,90 lần</td>
+                  <td class="pos"><strong>P70</strong></td><td>Thanh khoản tốt hơn phần lớn ngành</td>
+                </tr>
+                <tr>
+                  <td>Altman Z″</td><td>2,71</td><td class="pos">+0,09</td><td>1,90</td><td>2,30</td><td>2,90</td>
+                  <td class="pos"><strong>P67</strong></td><td>Vùng an toàn, trên trung vị ngành</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card-b" style="padding-top:0">
+            <p class="toolbar-note">Percentile = vị trí công ty trong phân bố toàn ngành (0 = thấp nhất, 100 = cao nhất); với DSO/Đòn bẩy, percentile tính theo chiều "càng thấp càng hiệu quả" nên đọc ngược so với ROE/ROIC.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h">Radar — Công ty vs trung vị ngành (percentile)</div>
+          <div class="card-b">
+            <div class="chart-box" style="height:230px">
+              <svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMid meet">
+                <polygon points="150,20 253,72 253,158 150,210 47,158 47,72" fill="none" stroke="#d5dbe6" stroke-width="1"/>
+                <polygon points="150,60 214,90 214,150 150,180 86,150 86,90" fill="none" stroke="#d5dbe6" stroke-width="1" stroke-dasharray="3,3"/>
+                <polygon points="150,50 209,84 206,150 150,178 96,146 92,86" fill="#8a94a6" fill-opacity="0.18" stroke="#8a94a6" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <polygon points="150,32 231,78 228,146 150,168 88,158 74,80" fill="#0a5c45" fill-opacity="0.28" stroke="#0a5c45" stroke-width="2.5"/>
+                <text x="150" y="12" text-anchor="middle" font-size="10" fill="#5a6577">ROE</text>
+                <text x="262" y="76" text-anchor="start" font-size="10" fill="#5a6577">ROIC</text>
+                <text x="262" y="162" text-anchor="start" font-size="10" fill="#5a6577">Spread</text>
+                <text x="150" y="224" text-anchor="middle" font-size="10" fill="#5a6577">Current ratio</text>
+                <text x="38" y="162" text-anchor="end" font-size="10" fill="#5a6577">Z″</text>
+                <text x="38" y="76" text-anchor="end" font-size="10" fill="#5a6577">DSO (ngược)</text>
+              </svg>
+            </div>
+            <div class="chart-legend">
+              <span><span class="dot" style="background:#0a5c45"></span>Công ty (percentile)</span>
+              <span><span class="dot" style="background:#8a94a6"></span>Trung vị ngành (P50)</span>
+            </div>
+            <div style="margin-top:0.85rem">
+              <div class="card-h" style="border:0;padding:0 0 0.35rem;font-size:0.82rem">Xu hướng điểm xếp hạng tổng thể — 8 quý</div>
+              <div class="chart-box" style="height:120px">
+                <svg viewBox="0 0 400 110" preserveAspectRatio="none">
+                  <line x1="20" y1="10" x2="20" y2="95" stroke="#d5dbe6" stroke-width="1"/>
+                  <line x1="20" y1="95" x2="380" y2="95" stroke="#d5dbe6" stroke-width="1"/>
+                  <polyline points="20,72 66,68 112,64 158,58 204,52 250,44 296,38 342,28" fill="none" stroke="#0a5c45" stroke-width="2.5"/>
+                  <circle cx="342" cy="28" r="4" fill="#0a5c45"/>
+                  <text x="342" y="20" text-anchor="end" font-size="10" fill="#027a48" font-weight="600">P68</text>
+                  <text x="20" y="106" font-size="9" fill="#5a6577">24Q3</text>
+                  <text x="342" y="106" text-anchor="end" font-size="9" fill="#5a6577">26Q2</text>
+                </svg>
+              </div>
+              <p class="toolbar-note" style="margin-top:0.35rem">Δ 8Q: <strong class="pos">P52 → P68 (+16 điểm)</strong> — cải thiện vị trí so ngành liên tục, không phải dao động ngẫu nhiên 1 kỳ.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:0.85rem;margin-bottom:0.85rem">
+        <div class="card-h">Cấu hình nguồn benchmark <span class="badge badge-muted">nhúng tại màn — chưa tách Setting riêng</span></div>
+        <div class="card-b">
+          <div class="period-bar" style="margin-bottom:0">
+            <label>Mã ngành VSIC<input type="text" value="C10" style="width:5rem" /></label>
+            <label>Nguồn dữ liệu<select><option selected>StoxPlus — Báo cáo ngành F&amp;B</option><option>Vietstock</option><option>Tự nhập tay (nhóm đối thủ tự khai)</option></select></label>
+            <label>Số DN trong mẫu ngành<input type="text" id="cfo07-sample-size" value="48" style="width:4rem" /></label>
+            <button class="btn" type="button" id="cfo07-btn-addcompetitor">+ Thêm đối thủ tự khai</button>
+          </div>
+          <p class="toolbar-note" style="margin-top:0.6rem">Nếu số DN mẫu ngành &lt; 10, hệ thống tự chuyển badge percentile sang "Tham khảo — mẫu nhỏ" thay vì hiển thị như số liệu chính thức.</p>
+          <div id="cfo07-add-form" style="display:none;margin-top:0.75rem;padding-top:0.75rem;border-top:1px solid var(--line)">
+            <div class="form-grid">
+              <div class="field"><label>Tên đối thủ</label><input type="text" id="cfo07-competitor-name" placeholder="VD: Công ty CP Thực phẩm ABC" /></div>
+              <div class="field"><label>ROE ước tính (%)</label><input type="text" id="cfo07-competitor-roe" placeholder="VD: 15,2" /></div>
+            </div>
+            <div class="btn-row" style="margin-top:0.5rem">
+              <button class="btn btn-primary" type="button" id="cfo07-btn-savecompetitor">Thêm vào mẫu</button>
+              <button class="btn" type="button" id="cfo07-btn-cancelcompetitor">Hủy</button>
+            </div>
+          </div>
+          <ul id="cfo07-competitor-list" class="alert-list" style="margin-top:0.5rem"></ul>
+        </div>
+      </div>
+
+      <div class="btn-row" style="margin-top:0.85rem">
+        <button class="btn" type="button" id="cfo07-btn-export">Xuất Excel</button>
+        <a class="btn" href="../MAIN-CFO-01/index.html">← MAIN-CFO-01 (ROE chi tiết)</a>
+        <a class="btn" href="../MAIN-CFO-02/index.html">→ MAIN-CFO-02 (Z-Score chi tiết)</a>
+        <a class="btn" href="../HOME-00/index.html#home00-matrix">→ Xem ma trận sức khỏe tài chính (HOME-00)</a>
+      </div>
+    </main>
+  </div>
+  <a class="doc-link" href="./SPEC.md">SPEC.md</a>
+  <script>
+    (function () {
+      var groupSelect = document.getElementById('cfo07-group');
+      var groupNote = document.getElementById('cfo07-group-note');
+      if (groupSelect) {
+        groupSelect.addEventListener('change', function () {
+          if (groupSelect.value === 'tuchon') {
+            groupNote.style.display = 'block';
+            groupNote.textContent = 'Đã chuyển sang "Nhóm 4 đối thủ tự chọn" — thêm đối thủ ở khối "Cấu hình nguồn benchmark" bên dưới; bảng percentile vẫn tính trên mẫu ngành 48 DN cho đến khi đủ ≥4 đối thủ tự khai.';
+          } else {
+            groupNote.style.display = 'none';
+          }
+        });
+      }
+
+      var addBtn = document.getElementById('cfo07-btn-addcompetitor');
+      var addForm = document.getElementById('cfo07-add-form');
+      var saveBtn = document.getElementById('cfo07-btn-savecompetitor');
+      var cancelBtn = document.getElementById('cfo07-btn-cancelcompetitor');
+      var nameInput = document.getElementById('cfo07-competitor-name');
+      var roeInput = document.getElementById('cfo07-competitor-roe');
+      var list = document.getElementById('cfo07-competitor-list');
+      var sampleSize = document.getElementById('cfo07-sample-size');
+      if (addBtn) addBtn.addEventListener('click', function () { addForm.style.display = 'block'; nameInput.focus(); });
+      if (cancelBtn) cancelBtn.addEventListener('click', function () { addForm.style.display = 'none'; nameInput.value = ''; roeInput.value = ''; });
+      if (saveBtn) {
+        saveBtn.addEventListener('click', function () {
+          var name = nameInput.value.trim();
+          if (!name) { window.alert('Nhập tên đối thủ trước khi thêm.'); return; }
+          var li = document.createElement('li');
+          li.innerHTML = '<span>' + name + (roeInput.value ? ' — ROE ' + roeInput.value + '%' : '') + '</span><span class="badge badge-muted">Tự khai — chưa xác minh</span>';
+          list.appendChild(li);
+          sampleSize.value = String(parseInt(sampleSize.value, 10) + 1);
+          nameInput.value = '';
+          roeInput.value = '';
+          addForm.style.display = 'none';
+        });
+      }
+
+      var exportBtn = document.getElementById('cfo07-btn-export');
+      if (exportBtn) {
+        exportBtn.addEventListener('click', function () {
+          exportBtn.disabled = true;
+          var original = exportBtn.textContent;
+          exportBtn.textContent = 'Đang xuất…';
+          setTimeout(function () { exportBtn.textContent = original; exportBtn.disabled = false; }, 700);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

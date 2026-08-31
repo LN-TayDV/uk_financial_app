@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM"],
+    "module": "CommonJS",
+    "moduleResolution": "node",
+    "outDir": "../../screen-runtime/test-dist",
+    "rootDir": "../../screen-runtime",
+    "strict": false,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "declaration": false,
+    "types": ["node"]
+  },
+  "include": [
+    "../../screen-runtime/test/parse-screen-view-path.test.ts",
+    "../../screen-runtime/test/screen-lifecycle-runner.test.ts",
+    "../../screen-runtime/src/url/screen-paths.ts",
+    "../../screen-runtime/src/url/screen-path-routing.ts",
+    "../../screen-runtime/src/mvvm/lifecycle/screen-lifecycle-registry.ts",
+    "../../screen-runtime/src/mvvm/lifecycle/screen-lifecycle-runner.ts",
+    "../../screen-runtime/src/mvvm/lifecycle/screen-lifecycle.types.ts"
+  ],
+  "exclude": [
+    "../../screen-runtime/test-dist/**"
+  ]
+}

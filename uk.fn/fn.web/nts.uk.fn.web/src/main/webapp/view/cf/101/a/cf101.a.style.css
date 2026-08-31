@@ -1,0 +1,202 @@
+/* CF-101  Emọi rule dưới .cf101-a-page */
+
+.cf101-a-page {
+    --cf101-desk-h: calc(var(--uk-row-height, 30px) * 10 + 40px);
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-gap-sm, 12px);
+    width: 100%;
+    max-width: none;
+    min-height: 0;
+    box-sizing: border-box;
+}
+
+/* ══╁EMD  EA 400  EB 1fr ══╁E*/
+.cf101-a-page .cf101-a-md.app-master-detail,
+.cf101-a-page .cf101-a-md {
+    flex: 0 1 auto;
+    width: 100%;
+    min-width: 0;
+    min-height: 0 !important;
+    height: auto;
+    max-height: none;
+    margin-top: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: hidden;
+    background: transparent;
+    align-items: stretch;
+}
+
+.cf101-a-page .cf101-a-md .app-master-detail__master {
+    flex: 0 0 360px !important;
+    width: 360px !important;
+    max-width: 360px;
+    min-width: 0;
+    min-height: 0;
+    height: auto;
+    align-self: stretch;
+    border-right: 1px solid var(--uk-app-border-subtle, #e8e8e8);
+    background: var(--uk-app-surface-raised, #f5f5f5);
+    box-sizing: border-box;
+}
+
+.cf101-a-page .cf101-a-md .app-master-detail__detail {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    height: auto;
+    align-self: stretch;
+    background: var(--uk-app-surface, #fff);
+}
+
+.cf101-a-page .cf101-a-md .app-master-detail__master-body {
+    overflow-x: auto;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 0;
+}
+
+.cf101-a-md__pane-a {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    padding: 4px 6px 6px;
+    box-sizing: border-box;
+    overflow-x: auto;
+}
+
+.cf101-a-master-host {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: var(--cf101-desk-h);
+    max-height: var(--cf101-desk-h);
+    overflow-x: hidden !important;
+}
+
+.cf101-a-page .cf101-a-md .app-master-detail__detail-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+    padding: 0;
+}
+
+.cf101-a-md__pane-b {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    height: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.cf101-a-page .cf101-a-detail {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+    gap: 10px;
+    padding: 8px 12px;
+    box-sizing: border-box;
+    --uk-app-form-label-width: 28ch;
+    overflow: auto;
+    width: 100%;
+    max-width: none;
+}
+
+.cf101-a-page .cf101-a-detail__form {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    max-width: none;
+}
+
+.cf101-a-page .cf101-a-detail__form > .uk-app-form-row + .uk-app-form-row {
+    margin-top: 0;
+}
+
+.cf101-a-page .cf101-a-detail .uk-app-form-row {
+    display: grid;
+    grid-template-columns: var(--uk-app-form-label-width, 28ch) minmax(0, 1fr);
+    column-gap: var(--uk-app-gap);
+    align-items: center;
+    width: 100%;
+    max-width: 100%;
+    min-height: 28px;
+}
+
+.cf101-a-page .cf101-a-detail .uk-app-form-row > .nts-form-label,
+.cf101-a-page .cf101-a-detail .uk-app-form-row > nts-form-label {
+    justify-self: start;
+    text-align: left;
+}
+
+.cf101-a-page .uk-app-value-cell {
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    gap: 8px;
+    min-width: 0;
+}
+
+.cf101-a-page .cf101-a-native-password {
+    height: var(--uk-app-action-height, 30px);
+    width: 300px;
+    max-width: 100%;
+    padding: 0 8px;
+    border: 1px solid var(--uk-app-border, #b1b1b1);
+    border-radius: 2px;
+    font-size: 13px;
+    box-sizing: border-box;
+}
+
+.cf101-a-page .cf101-a-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 2px;
+    font-size: 12px;
+    width: fit-content;
+}
+
+.cf101-a-page .cf101-a-badge--ok {
+    background: #e6f4ea;
+    color: #0a5c2b;
+}
+
+.cf101-a-page .cf101-a-badge--error {
+    background: #fdecec;
+    color: #9b1c1c;
+}
+
+.cf101-a-page .cf101-a-hint {
+    font-size: 12px;
+    color: var(--uk-app-text-muted, #666);
+}
+
+.cf101-a-pane-empty {
+    margin: 0;
+    padding: 6px 4px;
+    font-size: 12px;
+    color: var(--uk-app-text-muted, #666);
+}
+
+.cf101-a-md__pane-b > .cf101-a-pane-empty {
+    padding: 12px 14px;
+}
+
+/* UI-ACT-003  E#actions = SoT uk-app-components (BTN-HEIGHT-001) */

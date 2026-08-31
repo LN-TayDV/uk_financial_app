@@ -1,0 +1,288 @@
+<section class="screen-section dd-unified" data-dd-role="defer" data-fin="FIN010" id="MAIN-CFO-03">
+<header class="topbar">
+<div class="crumbs"><strong>Công ty TNHH Demo ABC</strong> · Phân tích CFO → Giá trị hiện tại ròng (NPV) / Tỷ suất hoàn vốn nội bộ (IRR)</div>
+<div class="right">
+<span class="badge badge-cert">Minh họa</span>
+</div>
+</header>
+<main class="content">
+<header class="dd-header">
+<p class="dd-header__kicker">Tham chiếu · ngoài lộ trình ngày</p>
+<h1>Dự án đầu tư mới có tạo giá trị đủ an toàn để duyệt không?</h1>
+</header>
+<div class="tabs" id="cfo03-tabs">
+<button class="tab active" data-tab="gtht">Giá trị hiện tại ròng (NPV) / Tỷ suất hoàn vốn nội bộ (IRR)</button>
+<button class="tab" data-tab="montecarlo">Mô phỏng Monte Carlo</button>
+<button class="tab" data-tab="scenario">Kịch bản &amp; Hòa vốn</button>
+<button class="tab" data-tab="decisiontree">Cây quyết định / Quyền chọn thực</button>
+</div>
+<div class="panel show" id="panel-gtht">
+<div class="card" style="margin-bottom:0.85rem">
+<div class="card-h">Thông tin dự án</div>
+<div class="card-b">
+<div class="form-grid">
+<div class="field">
+<label class="req">Tên dự án</label>
+<input type="text" value="Mở rộng nhà máy Bình Dương"/>
+</div>
+<div class="field">
+<label class="req">Chi phí đầu tư ban đầu</label>
+<input class="num" type="text" value="15.000.000.000 ₫"/>
+</div>
+<div class="field">
+<label class="req">Lãi suất chiết khấu</label>
+<select>
+<option selected="">Chi phí vốn bình quân (WACC) 11,1% (SET-CFO-01)</option>
+<option>Tùy chỉnh…</option>
+</select>
+</div>
+<div class="field">
+<label>Mô tả</label>
+<textarea rows="2">Nâng công suất dây chép đóng gói 30%, vận hành từ 2027</textarea>
+</div>
+</div>
+</div>
+</div>
+<div class="kpis" style="margin-bottom:0.85rem">
+<div class="kpi">
+<div class="lbl">Giá trị hiện tại ròng (NPV)</div>
+<div class="val pos">+441.000.000 ₫</div>
+<div class="delta up"><span class="badge badge-ok">✓ Khả thi</span></div>
+</div>
+<div class="kpi">
+<div class="lbl">Tỷ suất hoàn vốn nội bộ (IRR)</div>
+<div class="val pos">12,3%</div>
+<div class="delta up">&gt; Chi phí vốn bình quân (WACC) 11,1%</div>
+</div>
+<div class="kpi">
+<div class="lbl">MIRR</div>
+<div class="val pos">11,7%</div>
+<div class="delta">tái đầu tư ở Chi phí vốn bình quân (WACC)</div>
+</div>
+<div class="kpi">
+<div class="lbl">Chỉ số sinh lời (PI)</div>
+<div class="val pos">1,03</div>
+<div class="delta">PV dòng vào / CapEx</div>
+</div>
+<div class="kpi">
+<div class="lbl">Thời gian hoàn vốn</div>
+<div class="val">4,8 năm</div>
+<div class="delta">discounted payback</div>
+</div>
+</div>
+<aside aria-label="Kết luận" class="fd-primary-focus" style="margin-bottom:0.85rem">
+<p class="fd-primary-focus__belong">Việc cần làm</p>
+<h3 class="fd-primary-focus__title">Dự án tạo giá trị nhưng biên an toàn mỏng — nên đầu tư có điều kiện, rà kịch bản xấu trước khi chốt.</h3>
+<div class="fd-primary-focus__body">
+<ol class="fd-focus-list">
+<li>Giá trị hiện tại ròng (NPV) khoảng <strong>+441 triệu ₫</strong> — dự án khả thi theo dòng tiền chiết khấu.</li>
+<li>Tỷ suất hoàn vốn nội bộ (IRR) khoảng <strong>12,3%</strong>, chỉ nhỉnh hơn chi phí vốn bình quân (WACC) <strong>11,1%</strong> — biên an toàn hẹp.</li>
+<li>Chỉ số sinh lời (PI) khoảng <strong>1,03</strong> — nhạy giả định doanh thu và chi phí vận hành.</li>
+<li>Việc tiếp: xem tab Kịch bản Worst và Monte Carlo; đối chiếu tham số chi phí vốn tại Cài đặt (WACC) trước khi trình duyệt.</li>
+</ol>
+</div>
+<div class="fd-primary-focus__actions">
+<button class="btn btn-primary" type="button">Tính toán</button>
+<button class="btn" data-fd-guide="" type="button">Hướng dẫn</button>
+</div>
+</aside>
+<section aria-label="Dòng tiền và tích lũy chiết khấu" class="dd-section fd-l1-board">
+<h2 class="dd-section__title">Dòng tiền dự kiến ‖ tích lũy chiết khấu</h2>
+<p class="toolbar-note">Bảng dòng tiền theo năm (trái) ‖ biểu đồ dòng tiền tích lũy chiết khấu (phải).</p>
+<div class="split fd-viz-pair" data-fd-pair="table-chart">
+<div class="fd-viz-pair__table">
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>Dòng tiền dự kiến (theo năm)</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap"><table class="data">
+<thead>
+<tr>
+<th>Năm</th>
+<th>Dòng tiền ròng (₫)</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Năm 0</td>
+<td class="num neg">−15.000.000.000</td>
+<td><span class="badge badge-muted">CapEx</span></td>
+</tr>
+<tr>
+<td>Năm 1</td>
+<td><input class="cell-input num" type="text" value="3.200.000.000"/></td>
+<td></td>
+</tr>
+<tr>
+<td>Năm 2</td>
+<td><input class="cell-input num" type="text" value="4.800.000.000"/></td>
+<td></td>
+</tr>
+<tr>
+<td>Năm 3</td>
+<td><input class="cell-input num" type="text" value="5.600.000.000"/></td>
+<td></td>
+</tr>
+<tr>
+<td>Năm 4</td>
+<td><input class="cell-input num" type="text" value="4.200.000.000"/></td>
+<td></td>
+</tr>
+<tr>
+<td>Năm 5</td>
+<td><input class="cell-input num" type="text" value="3.100.000.000"/></td>
+<td></td>
+</tr>
+</tbody>
+</table></div></div></div><button class="btn" style="margin-top:0.5rem">+ Thêm năm</button>
+</div>
+<div class="fd-viz-pair__chart">
+<p class="fd-chart-caption">Dòng tiền tích lũy chiết khấu</p>
+<div class="chart-box" style="height:140px">
+<div aria-label="Biểu đồ" class="chart-host sm" id="ech-chart-4" role="img" style="height:140px"></div>
+</div>
+<div class="chart-legend">
+<span><span class="dot" style="background:var(--brand)"></span>Dòng tiền tích lũy chiết khấu</span>
+</div>
+</div>
+</div>
+</section>
+<div class="btn-row" style="margin-top:0.85rem">
+<button class="btn btn-primary">Tính toán</button>
+<button class="btn">Lưu dự án</button>
+<button class="btn" id="cfo03-btn-compare">So sánh dự án</button>
+<a class="btn" href="#UI-EXPLAIN">Giải thích Chi phí vốn bình quân (WACC) và Giá trị hiện tại ròng (NPV)</a>
+<a class="btn" href="#SET-CFO-01">→ Tham số chi phí vốn</a>
+</div>
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>Danh sách dự án đã lưu</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap"><table class="data" id="cfo03-project-table">
+<thead><tr><th><input disabled="" type="checkbox"/></th><th>Tên dự án</th><th>CapEx</th><th>Giá trị hiện tại ròng (NPV)</th><th>Tỷ suất hoàn vốn nội bộ (IRR)</th><th>Trạng thái</th></tr></thead>
+<tbody>
+<tr class="is-soft-row">
+<td><input checked="" class="cfo03-cmp-check" type="checkbox"/></td>
+<td data-cmp="name"><strong>Mở rộng nhà máy Bình Dương</strong> (đang xem)</td>
+<td class="num" data-cmp="capex">15.000.000.000 ₫</td>
+<td class="num pos" data-cmp="gtht">+441.000.000 ₫</td>
+<td data-cmp="tshv">12,3%</td>
+<td data-cmp="status"><span class="badge badge-ok">Nên đầu tư</span></td>
+</tr>
+<tr>
+<td><input class="cfo03-cmp-check" type="checkbox"/></td>
+<td data-cmp="name">Nâng cấp dây chuyền đóng gói Long An</td>
+<td class="num" data-cmp="capex">8.500.000.000 ₫</td>
+<td class="num neg" data-cmp="gtht">−650.000.000 ₫</td>
+<td data-cmp="tshv">10,8%</td>
+<td data-cmp="status"><span class="badge badge-muted">Không khả thi — đã loại</span></td>
+</tr>
+</tbody>
+</table><table class="data">
+<thead><tr><th>Chỉ tiêu</th><th id="cfo03-cmp-h1">—</th><th id="cfo03-cmp-h2">—</th></tr></thead>
+<tbody>
+<tr><td>CapEx</td><td id="cfo03-cmp-capex1"></td><td id="cfo03-cmp-capex2"></td></tr>
+<tr><td>Giá trị hiện tại ròng (NPV)</td><td id="cfo03-cmp-gtht1"></td><td id="cfo03-cmp-gtht2"></td></tr>
+<tr><td>Tỷ suất hoàn vốn nội bộ (IRR)</td><td id="cfo03-cmp-tshv1"></td><td id="cfo03-cmp-tshv2"></td></tr>
+<tr><td>Trạng thái</td><td id="cfo03-cmp-status1"></td><td id="cfo03-cmp-status2"></td></tr>
+</tbody>
+</table></div></div></div>
+</div>
+<div class="panel" id="panel-montecarlo">
+<div class="card card-advanced">
+<div class="card-h">Mô phỏng Monte Carlo</div>
+<div class="card-b">
+<div class="form-grid" style="margin-bottom:0.75rem">
+<div class="field"><label class="req">Số vòng lặp</label><input class="num" type="text" value="10.000"/></div>
+<div class="field"><label>Seed</label><input class="num" type="text" value="42"/></div>
+<div class="field"><label class="req">Phân phối Doanh thu</label><select><option selected="">Normal (μ=8,0 tỷ · σ=1,2 tỷ)</option><option>Triangular</option></select></div>
+<div class="field"><label class="req">Phân phối Chi phí</label><select><option selected="">Normal (μ=3,2 tỷ · σ=0,5 tỷ)</option><option>Triangular</option></select></div>
+</div>
+<div class="kpis" style="margin-bottom:0.75rem">
+<div class="kpi"><div class="lbl">Giá trị hiện tại ròng (NPV) kỳ vọng</div><div class="val pos">+0,5 tỷ ₫</div><div class="delta">Trung bình 10.000 vòng lặp</div></div>
+<div class="kpi"><div class="lbl">VaR 95%</div><div class="val" style="color:var(--warn)">−3,8 tỷ ₫</div><div class="delta">Rủi ro lỗ tối đa 95% tin cậy</div></div>
+<div class="kpi"><div class="lbl">CVaR 95%</div><div class="val neg">−5,0 tỷ ₫</div><div class="delta">Tổn thất kỳ vọng phần đuôi</div></div>
+<div class="kpi"><div class="lbl">Xác suất Giá trị hiện tại ròng (NPV) &lt; 0</div><div class="val" style="color:var(--warn)">35%</div><div class="delta">3.500/10.000 vòng lặp lỗ</div></div>
+</div>
+<div class="chart-box" style="height:160px">
+<div aria-label="Biểu đồ" class="chart-host md" id="ech-chart-5" role="img" style="height:160px"></div>
+</div>
+<div class="chart-legend">
+<span><span class="dot" style="background:var(--danger)"></span>Giá trị hiện tại ròng (NPV) &lt; 0</span>
+<span><span class="dot" style="background:var(--brand)"></span>Giá trị hiện tại ròng (NPV) &gt; 0</span>
+<span>Vạch đứt: ngưỡng hòa vốn Giá trị hiện tại ròng (NPV)=0</span>
+</div>
+<div class="law-note"><span><strong>NĐ132/VB-06:</strong> nếu dự án có giao dịch liên kết, trần khấu trừ lãi vay 30% Lợi nhuận trước lãi vay, thuế và khấu hao (EBITDA) tính lại riêng mỗi vòng lặp — không dùng 1 trần cố định cho cả 10.000 vòng (xem SPEC §5/§8).</span></div>
+</div>
+</div>
+</div>
+<div class="panel" id="panel-scenario">
+<div class="grid-2">
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>Kịch bản Best / Base / Worst</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap"><table class="data">
+<thead><tr><th>Kịch bản</th><th>Giả định</th><th>Giá trị hiện tại ròng (NPV)</th><th>Tỷ suất hoàn vốn nội bộ (IRR)</th><th>Kết luận</th></tr></thead>
+<tbody>
+<tr>
+<td>Worst (xấu)</td>
+<td>DT −15%, CP +10%</td>
+<td class="num neg">−800.000.000 ₫</td>
+<td>8,5%</td>
+<td><span class="badge badge-warn">Không khả thi</span></td>
+</tr>
+<tr class="is-soft-row">
+<td><strong>Base (cơ sở)</strong></td>
+<td>Giả định hiện tại (Tab1)</td>
+<td class="num pos"><strong>+441.000.000 ₫</strong></td>
+<td>12,3%</td>
+<td><span class="badge badge-ok">Nên đầu tư — biên mỏng</span></td>
+</tr>
+<tr>
+<td>Best (tốt)</td>
+<td>DT +15%, CP −5%</td>
+<td class="num pos">+7.500.000.000 ₫</td>
+<td>34,0%</td>
+<td><span class="badge badge-ok">Rất khả thi</span></td>
+</tr>
+</tbody>
+</table></div></div></div>
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>Phân tích hòa vốn</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap"><table class="data">
+<thead><tr><th>Loại hòa vốn</th><th>Sản lượng/năm</th><th>Diễn giải</th></tr></thead>
+<tbody>
+<tr><td>Hòa vốn kế toán</td><td class="num">4.200 đơn vị</td><td>Lợi nhuận trước lãi vay và thuế (EBIT) = 0</td></tr>
+<tr><td>Hòa vốn tiền mặt</td><td class="num">3.100 đơn vị</td><td>Không tính khấu hao — sàn thanh khoản</td></tr>
+<tr><td>Hòa vốn tài chính</td><td class="num">4.900 đơn vị</td><td>Giá trị hiện tại ròng (NPV) = 0 (IRR = WACC)</td></tr>
+</tbody>
+</table></div></div></div>
+</div>
+<div class="btn-row" style="margin-top:0.85rem">
+<button class="btn">Xuất Excel</button>
+</div>
+</div>
+<div class="panel" id="panel-decisiontree">
+<div class="card">
+<div class="card-h">Cây quyết định — Đầu tư theo giai đoạn</div>
+<div class="card-b">
+<div class="tree">
+<div class="node main"><div class="n">Giai đoạn 1 — Thí điểm</div><div class="v">−3,0 tỷ ₫</div></div>
+<div class="node"><div class="n">Thành công (60%)</div><div class="v">→ Mở rộng +12,0 tỷ</div></div>
+<div class="node"><div class="n">Thất bại (40%)</div><div class="v">→ Dừng lại</div></div>
+<div class="node"><div class="n">Giá trị hiện tại ròng (NPV) nếu mở rộng</div><div class="v">+9,0 tỷ ₫</div></div>
+<div class="node"><div class="n">Giá trị hiện tại ròng (NPV) nếu dừng</div><div class="v">0 ₫</div></div>
+</div>
+</div>
+</div>
+<div class="kpis" style="margin-top:0.85rem">
+<div class="kpi">
+<div class="lbl">Giá trị hiện tại ròng (NPV) có quyền chọn (giai đoạn hóa)</div>
+<div class="val num">+1.861.000.000 ₫</div>
+<div class="delta">Giai đoạn 1 (−3,0 tỷ) + PV giá trị kỳ vọng mở rộng (4,86 tỷ)</div>
+</div>
+<div class="kpi">
+<div class="lbl">Giá trị hiện tại ròng (NPV) cam kết ngay (Tab1, không giai đoạn hóa)</div>
+<div class="val num">+441.000.000 ₫</div>
+</div>
+<div class="kpi kpi-ok">
+<div class="lbl">Giá trị quyền chọn thực (Real Option Value)</div>
+<div class="val num">+1.420.000.000 ₫</div>
+<div class="delta up">Giá trị của việc trì hoãn cam kết toàn bộ vốn</div>
+</div>
+</div>
+<div class="btn-row" style="margin-top:0.85rem">
+<button class="btn">Xuất Excel</button>
+<a class="btn" href="#UI-EXPLAIN">Giải thích quyền chọn thực</a>
+</div>
+</div>
+</main>
+</section>

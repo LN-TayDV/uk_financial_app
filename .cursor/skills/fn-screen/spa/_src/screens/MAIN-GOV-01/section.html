@@ -1,0 +1,233 @@
+<section class="screen-section dd-unified" data-dd-role="intake" data-fin="FIN023" id="MAIN-GOV-01">
+<header class="topbar">
+<div class="crumbs"><strong>Công ty TNHH Demo ABC</strong> · Quản trị → Chốt số kỳ</div>
+<div class="right">
+<span class="badge badge-cert">Minh họa</span>
+</div>
+</header>
+<main class="content">
+<header class="dd-header">
+<p class="dd-header__kicker">Lớp Intake</p>
+<h1>Kỳ này đã đủ điều kiện để chốt số chưa?</h1>
+</header>
+<p class="fd-sec-ctx">Quản trị chốt kỳ — checklist nguồn &amp; chứng từ trước khi khóa sổ. Không thay Quyết định.</p>
+<div aria-label="Thao tác Zone1" class="fd-sec-fetch period-bar" role="toolbar">
+<label class="fd-sec-field"><span class="fd-sec-label">Kỳ chốt</span><select id="gov01-period-top"><option value="2026-Q2">2026-Q2</option><option value="2026-Q1">2026-Q1</option></select></label>
+<label class="fd-sec-field"><span class="fd-sec-label">Ngày dữ liệu</span><input id="gov01-ngay-tham-chieu-input" type="date" value="2026-07-11"/></label>
+<span class="badge badge-muted" id="gov01-state-chip">Trạng thái: Nháp</span>
+<button class="btn" id="gov01-btn-sync" type="button">Đồng bộ nguồn</button>
+<button class="btn" id="gov01-btn-check" type="button">Kiểm tra cổng</button>
+<button class="btn btn-primary" id="gov01-btn-chot-top" type="button">Chốt kỳ</button>
+<button class="btn" disabled="" id="gov01-btn-molai-top" type="button">Mở lại</button>
+<span class="badge badge-muted" id="gov01-sync-status" style="display:none"></span>
+</div>
+<div class="kpis gov01-kpis" style="margin:0.85rem 0">
+<div class="kpi"><div class="lbl">Kỳ đã chốt</div><div class="val" id="gov01-kpi-sealed">0/8</div></div>
+<div class="kpi"><div class="lbl">Đủ điều kiện</div><div class="val pos" id="gov01-kpi-ready">6</div></div>
+<div class="kpi"><div class="lbl">Cảnh báo</div><div class="val" id="gov01-kpi-warn">1</div></div>
+<div class="kpi"><div class="lbl">Việc mở</div><div class="val neg" id="gov01-kpi-queue">2</div></div>
+<div class="kpi"><div class="lbl">Ngày dữ liệu</div><div class="val" id="gov01-kpi-ngay-tham-chieu">2026-07-11</div></div>
+<div class="kpi"><div class="lbl">Cổng chốt</div><div class="val" id="gov01-kpi-gate"><span class="badge badge-warn">Chặn</span></div></div>
+</div>
+<section aria-label="Sổ trạng thái kỳ" class="dd-section fd-l1-board">
+<h2 class="dd-section__title">Sổ trạng thái kỳ</h2>
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>Sổ trạng thái kỳ (live) · biểu đồ chốt</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap"><table class="data">
+<thead><tr><th>Kỳ</th><th>BCTC</th><th>phải thu khách hàng/phải trả người bán</th><th>NH</th><th>Pack</th><th>Trạng thái</th><th>Ghi chú</th></tr></thead>
+<tbody id="gov01-period-body"></tbody>
+</table></div></div></div><div aria-label="Kỳ đã chốt theo quý" id="ech-gov01-sealed" style="height:180px;margin-top:0.65rem"></div><p class="toolbar-note" id="gov01-feed-preview" style="margin-top:0.5rem"><strong>Nuôi quyết định:</strong> HOME-00 / MAIN-CFO-02 đọc KPI đóng băng sau chốt — <a href="#HOME-00">mở Tình hình DN</a> · <a href="#MAIN-CFO-02">Phân tích DuPont &amp; Z</a>.</p>
+</section>
+<section aria-label="Hàng đợi chốt" class="dd-section fd-l1-board">
+<h2 class="dd-section__title">Hàng đợi ngoại lệ trước chốt</h2>
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>Hàng đợi ngoại lệ trước chốt</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap"><table class="data">
+<thead><tr><th>Loại</th><th>Đối tượng</th><th>Chi tiết</th><th>Ngày</th><th>Trạng thái</th><th></th></tr></thead>
+<tbody id="gov01-queue-body"></tbody>
+</table></div></div></div>
+</section>
+<div class="tabs" role="tablist">
+<button class="tab on" data-tab="single" type="button">Chốt một kỳ</button>
+<button class="tab" data-tab="bulk" type="button">Wizard chốt dải kỳ · G5</button>
+</div>
+<!-- ===== Single ===== -->
+<div class="panel show" id="panel-single">
+<div class="period-bar">
+<label>Kỳ chốt<select><option>2026-Q2</option><option>2026-Q1</option></select></label>
+<span class="sep">·</span>
+<span>Trạng thái:</span>
+<label><input checked="" id="gov01-st-nhap" name="st" type="radio"/> Nháp</label>
+<label><input disabled="" id="gov01-st-dachot" name="st" type="radio"/> Đã chốt</label>
+<label><input disabled="" id="gov01-st-molai" name="st" type="radio"/> Mở lại</label>
+</div>
+<div class="card">
+<div class="card-h">Nguồn dữ liệu kỳ</div>
+<div class="card-b">
+<div class="btn-row">
+<span class="badge badge-muted">BCTC v3</span>
+<span class="badge badge-muted">phải thu khách hàng v2</span>
+<span class="badge badge-muted">phải trả người bán v2</span>
+<span class="badge badge-muted">NH v1</span>
+<span class="badge badge-cert">Tham số chi phí vốn Đạt</span>
+</div>
+</div>
+</div>
+<div class="card" style="margin-top:0.85rem">
+<div class="card-h">Checklist bắt buộc</div>
+<div class="card-b">
+<ul class="check-list">
+<li><input checked="" disabled="" type="checkbox"/> BCTC đủ field Phân tích DuPont/Z</li>
+<li><input checked="" disabled="" type="checkbox"/> phải thu khách hàng/phải trả người bán đã nạp</li>
+<li><input checked="" disabled="" type="checkbox"/> NH cân tổng</li>
+<li><input checked="" disabled="" type="checkbox"/> Tham số chi phí vốn Đạt (mã tham số)</li>
+</ul>
+</div>
+</div>
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>Chỉ số sẽ đóng băng (xem trước)</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap"><table class="data">
+<thead>
+<tr><th>Mã</th><th>Chỉ tiêu</th><th>Giá trị nháp</th><th>Đơn vị</th><th>Δ vs kỳ trước</th><th>4 kỳ gần nhất</th></tr>
+</thead>
+<tbody>
+<tr><td>#30</td><td>Tỷ suất sinh lời trên vốn chủ (ROE)</td><td>18,5%</td><td>%</td><td class="pos">+0,6 đ%</td><td>16,9→17,4→17,9→18,5%</td></tr>
+<tr><td>#256</td><td>Altman Điểm Z Altman (Z-Score) (Z″ — DN chưa niêm yết)</td><td>2,71</td><td>điểm</td><td class="pos">+0,09</td><td>2,78→2,62→2,71 (12Q: xem MAIN-CFO-02)</td></tr>
+<tr><td>#17</td><td>Số ngày thu tiền bình quân (DSO)</td><td>37</td><td>ngày</td><td class="pos">−1</td><td>40→39→38→37</td></tr>
+<tr><td>#19</td><td>Số ngày trả tiền bình quân (DPO)</td><td>42</td><td>ngày</td><td class="neg">+2</td><td>39→39→40→42</td></tr>
+<tr><td>#11</td><td>Current ratio</td><td>1,85</td><td>lần</td><td class="pos">+0,02</td><td>1,81→1,83→1,85</td></tr>
+<tr><td>#88</td><td>Chi phí vốn bình quân (WACC)</td><td>11,15%</td><td>%</td><td class="neg">+0,27 đ%</td><td>10,41→10,66→10,88→11,15%</td></tr>
+<tr><td>#97</td><td>Chu kỳ chuyển đổi tiền mặt (CCC)</td><td>68</td><td>ngày</td><td class="pos">−1</td><td>70→69→69→68</td></tr>
+</tbody>
+</table></div></div></div>
+<div class="btn-row" style="margin-top:0.85rem">
+<button class="btn btn-primary" id="gov01-btn-chot" type="button">Chốt số kỳ</button>
+<button class="btn" disabled="" id="gov01-btn-molai" type="button">Mở lại kỳ — lý do*</button>
+<button class="btn" id="gov01-btn-pdf" type="button">Xuất biên bản chốt PDF</button>
+</div>
+<p class="toolbar-note">Chỉ <strong>KTT</strong> hoặc <strong>QTV</strong> được Chốt/Mở lại — vai hiện tại <span class="badge badge-cert">KTT</span> nên nút đang mở. Vai khác (NV, CFO xem) sẽ thấy nút này ở dạng khoá (xám, disabled).</p>
+<div class="audit-line" id="gov01-audit-line">
+<strong>Audit:</strong> Chưa chốt · Nguồn 11/07/2026 · BCTC <code>a3f8…</code> ·
+          <em>nguyenvan.a@demo.vn</em>
+</div>
+</div>
+<!-- ===== Bulk wizard G5 ===== -->
+<div class="panel" id="panel-bulk">
+<div class="wiz-steps" id="wiz-steps">
+<span class="on" data-step-label="1">1 · Chọn dải</span>
+<span data-step-label="2">2 · Ma trận sẵn sàng</span>
+<span data-step-label="3">3 · Xác nhận &amp; chạy</span>
+</div>
+<div class="wiz-pane" id="wiz-1">
+<div class="card">
+<div class="card-h">Bước 1 — Chọn dải kỳ</div>
+<div class="card-b">
+<div class="period-bar">
+<label>Grain
+                  <select id="grain"><option selected="">Quý</option><option>Tháng</option></select>
+</label>
+<label>Từ kỳ
+                  <select><option selected="">2024-Q3</option><option>2024-Q4</option></select>
+</label>
+<label>Đến kỳ
+                  <select><option selected="">2026-Q2</option><option>2026-Q1</option></select>
+</label>
+<span class="badge badge-muted">= 8 kỳ</span>
+</div>
+<div class="btn-row" style="margin-top:0.75rem">
+<button class="btn" id="gov01-preset-8q" type="button">Preset 8Q</button>
+<button class="btn" id="gov01-preset-12q" type="button">12Q</button>
+<button class="btn" id="gov01-preset-4q" type="button">4Q gần nhất</button>
+<button class="btn" id="gov01-preset-spine" type="button">Theo DATA-06 spine</button>
+</div>
+<p style="margin:0.75rem 0 0;font-size:0.9rem;color:var(--muted)">
+                Liên kết mẫu: <code>?bulkFrom=2024-Q3&amp;bulkTo=2026-Q2</code>
+</p>
+</div>
+</div>
+<div class="btn-row" style="margin-top:0.85rem">
+<button class="btn btn-primary" data-wiz="next" type="button">Tiếp → ma trận</button>
+</div>
+</div>
+<div class="wiz-pane" id="wiz-2" style="display:none">
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>Bước 2 — Ma trận sẵn sàng theo kỳ</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap"><table class="data matrix">
+<thead>
+<tr>
+<th>Chọn</th><th>Kỳ</th><th>BCTC</th><th>phải thu khách hàng/phải trả người bán</th><th>NH</th><th>Chi phí vốn bình quân (WACC)</th>
+<th>Pack</th><th>Ghi chú</th>
+</tr>
+</thead>
+<tbody id="gov01-bulk-matrix">
+<tr data-pack="Đủ" data-period="2026-Q2">
+<td><input checked="" class="gov01-bulk-chk" type="checkbox"/></td>
+<td>2026-Q2</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td>
+<td><span class="badge badge-cert">Đủ</span></td><td>Sẽ chốt</td>
+</tr>
+<tr data-pack="Warn" data-period="2026-Q1">
+<td><input checked="" class="gov01-bulk-chk" type="checkbox"/></td>
+<td>2026-Q1</td><td class="ok">✓</td><td class="ok">✓</td><td class="warn">⚠</td><td class="ok">✓</td>
+<td><span class="badge badge-muted">Warn</span></td><td>Số ngân hàng chưa cập nhật — cần chấp nhận số cũ</td>
+</tr>
+<tr data-pack="Đủ" data-period="2025-Q4">
+<td><input checked="" class="gov01-bulk-chk" type="checkbox"/></td>
+<td>2025-Q4</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td>
+<td><span class="badge badge-cert">Đủ</span></td><td></td>
+</tr>
+<tr data-pack="Đủ" data-period="2025-Q3">
+<td><input checked="" class="gov01-bulk-chk" type="checkbox"/></td>
+<td>2025-Q3</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td>
+<td><span class="badge badge-cert">Đủ</span></td><td></td>
+</tr>
+<tr data-pack="Thiếu" data-period="2025-Q2">
+<td><input class="gov01-bulk-chk" disabled="" type="checkbox"/></td>
+<td>2025-Q2</td><td class="ok">✓</td><td class="bad">✗</td><td class="ok">✓</td><td class="ok">✓</td>
+<td><span class="badge badge-danger" style="background:var(--danger-soft);color:var(--danger)">Thiếu</span></td>
+<td>Bỏ qua · <a href="#MAIN-DATA-01">DATA-01</a></td>
+</tr>
+<tr data-pack="Đủ" data-period="2025-Q1">
+<td><input checked="" class="gov01-bulk-chk" type="checkbox"/></td>
+<td>2025-Q1</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td>
+<td><span class="badge badge-cert">Đủ</span></td><td></td>
+</tr>
+<tr data-pack="Đủ" data-period="2024-Q4">
+<td><input checked="" class="gov01-bulk-chk" type="checkbox"/></td>
+<td>2024-Q4</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td>
+<td><span class="badge badge-cert">Đủ</span></td><td></td>
+</tr>
+<tr data-pack="Đủ" data-period="2024-Q3">
+<td><input checked="" class="gov01-bulk-chk" type="checkbox"/></td>
+<td>2024-Q3</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td>
+<td><span class="badge badge-cert">Đủ</span></td><td></td>
+</tr>
+</tbody>
+</table></div></div></div><p style="margin:0.75rem 0 0;font-size:0.9rem">
+                Tóm tắt: <strong>6 Đủ</strong> · <strong>1 Warn</strong> · <strong>1 bỏ qua (Thiếu)</strong>
+</p>
+<div class="btn-row" style="margin-top:0.85rem">
+<button class="btn" data-wiz="prev" type="button">← Quay lại</button>
+<button class="btn btn-primary" data-wiz="next" type="button">Tiếp — xác nhận</button>
+</div>
+</div>
+<div class="wiz-pane" id="wiz-3" style="display:none">
+<div class="card">
+<div class="card-h">Bước 3 — Xác nhận &amp; chạy</div>
+<div class="card-b">
+<p>Sẽ chốt <strong id="gov01-bulk-count">7</strong> kỳ (<span id="gov01-bulk-summary">6 Đủ + 1 Warn</span>). Pack KPI: Tỷ suất sinh lời trên vốn chủ (ROE) · Z · Số ngày thu tiền bình quân (DSO) · Số ngày trả tiền bình quân (DPO) · Current · Chi phí vốn bình quân (WACC) · Chu kỳ chuyển đổi tiền.</p>
+<label style="display:flex;gap:0.5rem;align-items:center;margin:0.75rem 0">
+<input checked="" type="checkbox"/> Chấp nhận số chưa cập nhật trên kỳ cảnh báo (2026-Q1)
+              </label>
+<div class="audit-line" style="margin:0.5rem 0">
+                Mã lệnh xem trước: <code>CHOT-LO-20260715-01</code> · Chấp nhận thành công một phần (không hoàn tác kỳ đã chốt)
+              </div>
+<div class="btn-row">
+<button class="btn btn-primary" id="btn-bulk-run" type="button">Chốt hàng loạt</button>
+<button class="btn" id="gov01-btn-bulk-pdf" type="button">Xuất biên bản dải PDF</button>
+<button class="btn" id="gov01-btn-bulk-reopen" type="button">Mở lại dải — lý do*</button>
+</div>
+<div class="card-b" id="bulk-result" style="display:none;margin-top:1rem">
+<p id="gov01-bulk-result-line"><strong>Kết quả:</strong> —</p>
+<ul id="gov01-bulk-result-list" style="margin:0.5rem 0 0;padding-left:1.25rem;font-size:0.9rem"></ul>
+</div>
+</div>
+</div>
+<div class="btn-row" style="margin-top:0.85rem">
+<button class="btn" data-wiz="prev" type="button">← Quay lại</button>
+</div>
+</div>
+</div>
+</main>
+</section>

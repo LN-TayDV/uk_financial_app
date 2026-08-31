@@ -1,0 +1,30 @@
+.frs004-b-page {
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+}
+
+.frs004-b-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.frs004-b-group__title {
+    margin: 0 0 4px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.frs004-b-group__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px 24px;
+}
+
+.frs004-b-group__field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}

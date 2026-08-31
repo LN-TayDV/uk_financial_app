@@ -1,0 +1,21 @@
+---
+description: >-
+  Trigger đệ quy → Best-First Graph Search + Recursive R0–R26. Pointer only.
+alwaysApply: true
+---
+
+# Đệ quy → SPA (pointer)
+
+**đệ quy = Best-First Graph Search** — `skills/rules/01-constitution/05_best-first-recursive/SKILL.md`  
+SEALED baseline xem Quality Report / SKILL §7 / `fn-screen/quality/RECURSION_STATE.md`; **không hỏi A/B**; **không END 1 vòng.**  
+**SEAL** = Feature+live @ **SET + MAIN + MODAL** + SOURCE↔UI paired + **UI-diff runtime** — **N1–N6 = infra** (không đủ COMPLETE).
+
+**Umbrella:** `.cursor/rules/vn-financial-decision.mdc`
+
+1. `skills/rules/01-constitution/05_best-first-recursive/SKILL.md` (Best-First · §1.3–1.8 SET/MAIN/Modal · SURFACE walk · UI-diff · ×N)  
+2. `skills/rules/01-constitution/02_recursive-deployment/SKILL.md` (**R-BF** + **R0–R26**)  
+3. `skills/rules/08-validation/01_gate/SKILL.md` (**#0–26**)  
+4. `skills/rules/08-validation/06_agent-skills/01_spa-recursive-ux/SKILL.md`  
+5. Sửa `skills/fn-screen/` → `build-spa.ps1` → `fn-screen/quality/` · `RECURSION_STATE.md`
+
+**Cấm:** sửa tay `spa.html` · SEAL chỉ N1–N6/API/doc-only · SEAL màn khi còn tab/panel/modal trắng · nguồn đổi không UIΔ · UI đổi không nguồn · folder skill top-level ngoài `rules/` + `fn-screen/` · copy luật dài vào file này

@@ -1,0 +1,197 @@
+{
+  "id": "prop-abc-2026-07-25",
+  "enterpriseId": "ent-demo-abc",
+  "asOf": "2026-07-25",
+  "forbidCompositeScore": true,
+  "lamps": [
+    {
+      "id": "R7",
+      "label": "Chính sách chỉ huy",
+      "severity": "alert",
+      "drivers": [
+        {
+          "code": "g0_ct01",
+          "because": "CT01 redirect + forbid easy drawdown",
+          "evidenceIds": ["pe-ct01-nhnn-2025"]
+        }
+      ]
+    },
+    {
+      "id": "R5",
+      "label": "Tín dụng / hạn mức",
+      "severity": "alert",
+      "drivers": [
+        {
+          "code": "facility_blocked",
+          "because": "FacilityRequest blocked_by_policy + CIC other-bank gap",
+          "evidenceIds": ["fr-abc-wc-2026q3", "cic-abc-2026-07"]
+        }
+      ]
+    },
+    {
+      "id": "R4",
+      "label": "Tập trung KH / AR",
+      "severity": "alert",
+      "drivers": [
+        {
+          "code": "megabuild_ar",
+          "because": "MegaBuild cashShare 27% · AR 98d · KTE Trim",
+          "evidenceIds": ["kte-cust-megabuild"]
+        }
+      ]
+    },
+    {
+      "id": "R1",
+      "label": "Thanh khoản",
+      "severity": "alert",
+      "drivers": [
+        {
+          "code": "gap_w3",
+          "because": "W+3 gap −8.5B; drawdown cover locked",
+          "evidenceIds": ["liq-abc-w3-2026q3"]
+        }
+      ]
+    },
+    {
+      "id": "R6",
+      "label": "FX",
+      "severity": "watch",
+      "drivers": [
+        {
+          "code": "fx_stress",
+          "because": "Importer + FX admin stress 2025",
+          "evidenceIds": ["pe-fx-nhnn-2025-stress"]
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "label": "Distress / covenant",
+      "severity": "watch",
+      "drivers": [
+        {
+          "code": "z_watch",
+          "because": "Z″ ổn nhưng sát khi AR xấu kéo dài",
+          "evidenceIds": ["cfo-02-z"]
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "label": "Lãi / chi phí nợ",
+      "severity": "ok",
+      "drivers": [
+        {
+          "code": "rate_soft",
+          "because": "Định hướng LS ease — review only",
+          "evidenceIds": ["pe-ct01-nhnn-2025"]
+        }
+      ]
+    },
+    {
+      "id": "R8",
+      "label": "Danh mục / dự án",
+      "severity": "watch",
+      "drivers": [
+        {
+          "code": "kte_trim_defer",
+          "because": "Trim MegaBuild + Defer CAPEX DC2",
+          "evidenceIds": ["kte-abc-2026q2"]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "R7",
+      "to": "R5",
+      "strength": "high",
+      "lagWeeks": 2,
+      "channel": "policy",
+      "because": "Policy forbid drawdown → facility friction (credit-line channel analogy @ firm)"
+    },
+    {
+      "from": "R5",
+      "to": "R1",
+      "strength": "high",
+      "lagWeeks": 1,
+      "channel": "credit",
+      "because": "Không rút HM → lỗ hổng thanh khoản không bù bằng nợ"
+    },
+    {
+      "from": "R4",
+      "to": "R1",
+      "strength": "high",
+      "lagWeeks": 0,
+      "channel": "ar",
+      "because": "AR MegaBuild trễ = driver chính W+3"
+    },
+    {
+      "from": "R4",
+      "to": "R2",
+      "strength": "mid",
+      "lagWeeks": 4,
+      "channel": "distress",
+      "because": "Tập trung + AR xấu áp lực distress"
+    },
+    {
+      "from": "R6",
+      "to": "R3",
+      "strength": "mid",
+      "lagWeeks": 2,
+      "channel": "fx",
+      "because": "FX → COGS/chi phí"
+    },
+    {
+      "from": "R1",
+      "to": "R8",
+      "strength": "mid",
+      "lagWeeks": 1,
+      "channel": "portfolio",
+      "because": "Gap tiền buộc KTE Trim/Defer"
+    },
+    {
+      "from": "R2",
+      "to": "R5",
+      "strength": "mid",
+      "lagWeeks": 2,
+      "channel": "distress",
+      "because": "Covenant watch → đàm phán NH khó hơn"
+    },
+    {
+      "from": "R7",
+      "to": "R8",
+      "strength": "mid",
+      "lagWeeks": 3,
+      "channel": "policy",
+      "because": "Risk_control BĐS → Trim KH MegaBuild"
+    }
+  ],
+  "worstPath": {
+    "lampIds": ["R7", "R5", "R1"],
+    "rankScore": 0.92,
+    "headline": "Chính sách → khóa tín dụng → thủng thanh khoản W+3 — làm Trim AR + CF covers trước, không vay thêm."
+  },
+  "actions": [
+    {
+      "label": "Mở Liquidity Explain W+3",
+      "decisionId": "D1",
+      "deepLink": "#MAIN-CF-02"
+    },
+    {
+      "label": "Trim MegaBuild / thu AR",
+      "decisionId": "D5",
+      "deepLink": "#MAIN-APAR-01"
+    },
+    {
+      "label": "Xem Policy Traverser",
+      "decisionId": "D3",
+      "deepLink": "#MAIN-DATA-01"
+    },
+    {
+      "label": "Facility + CIC gap",
+      "decisionId": "D4",
+      "deepLink": "#MAIN-CFO-05"
+    }
+  ]
+}

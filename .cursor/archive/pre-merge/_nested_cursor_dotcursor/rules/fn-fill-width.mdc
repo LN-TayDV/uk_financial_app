@@ -1,0 +1,34 @@
+---
+description: >-
+  Fill-width page/grid (R-fill-*). Ban max-width <1800 on grid screens and
+  nts-grid-list without width=100%. Trigger: bảng hẹp, khoảng trắng phải.
+globs: financial-app/**/uk.fn/**/view/**/*.{vue,css,scss},**/nts.uk.fn.web/**/view/**/*.{vue,css,scss}
+alwaysApply: false
+---
+
+# FN fill-width — page + grid
+
+SoT: `.cursor/fn-sceen/vue-ui-components/10-fill-width-layout.md`
+
+## Before edit
+
+1. Read **10** (R-fill-01…05).
+2. Shell still: `fn-screen-shell` · component pick: `fn-component-selection`.
+
+## Hard bans
+
+### R-fill-01
+- Main grid / table-chart / wide list → `align="start"` + `:max-width="2400"`.
+- **Forbidden:** max-width `< 1800` on those screens (except form-only ADR).
+- Form SYS no main grid → keep 560–960.
+
+### R-fill-02
+- Body `nts-grid-list` / `nts-grid` / `nts-t-grid` → `width="100%"`.
+- Panel: `width:100%; min-width:0; overflow:auto`.
+
+### R-fill-04
+- Main grid: fill pane — avoid lone `height="260"` leaving half screen empty.
+
+### R-fill-05
+- Temporary `<table>` → CSS `width:100%` + `fmt*`.
+---

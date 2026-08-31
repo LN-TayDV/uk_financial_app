@@ -1,0 +1,1024 @@
+{
+  "fails": 0,
+  "pass": 127,
+  "total": 127,
+  "screens": 13,
+  "rows": [
+    {
+      "principle": "Decision Context",
+      "screen": "HOME-00",
+      "component": "cx-shell D",
+      "test": "viewing+purpose+question",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Domain Context",
+      "screen": "HOME-00",
+      "component": "cx-shell M",
+      "test": "domain key",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Evidence Boundary",
+      "screen": "HOME-00",
+      "component": "cx-shell E",
+      "test": "refs present",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Simulation World",
+      "screen": "HOME-00",
+      "component": "cx-shell S",
+      "test": "catalog mountable",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Interaction / Rehearsal",
+      "screen": "HOME-00",
+      "component": "cx-shell R + ix-panel",
+      "test": "rehearsal flag defined",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Time Evolution",
+      "screen": "HOME-00",
+      "component": "cx-shell T",
+      "test": "time text",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Audit Trace",
+      "screen": "HOME-00",
+      "component": "cx-shell A",
+      "test": "audit text",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Next Journey",
+      "screen": "HOME-00",
+      "component": "cx-shell J",
+      "test": "next links",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Language Boundary",
+      "screen": "HOME-00",
+      "component": "catalog copy",
+      "test": "no architecture leak",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Decision Context",
+      "screen": "OBSERVE-00",
+      "component": "cx-shell D",
+      "test": "viewing+purpose+question",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Domain Context",
+      "screen": "OBSERVE-00",
+      "component": "cx-shell M",
+      "test": "domain key",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Evidence Boundary",
+      "screen": "OBSERVE-00",
+      "component": "cx-shell E",
+      "test": "refs present",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Simulation World",
+      "screen": "OBSERVE-00",
+      "component": "cx-shell S",
+      "test": "catalog mountable",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Interaction / Rehearsal",
+      "screen": "OBSERVE-00",
+      "component": "cx-shell R + ix-panel",
+      "test": "rehearsal flag defined",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Time Evolution",
+      "screen": "OBSERVE-00",
+      "component": "cx-shell T",
+      "test": "time text",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Audit Trace",
+      "screen": "OBSERVE-00",
+      "component": "cx-shell A",
+      "test": "audit text",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Next Journey",
+      "screen": "OBSERVE-00",
+      "component": "cx-shell J",
+      "test": "next links",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Language Boundary",
+      "screen": "OBSERVE-00",
+      "component": "catalog copy",
+      "test": "no architecture leak",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Decision Context",
+      "screen": "MAIN-CF-01",
+      "component": "cx-shell D",
+      "test": "viewing+purpose+question",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Domain Context",
+      "screen": "MAIN-CF-01",
+      "component": "cx-shell M",
+      "test": "domain key",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Evidence Boundary",
+      "screen": "MAIN-CF-01",
+      "component": "cx-shell E",
+      "test": "refs present",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Simulation World",
+      "screen": "MAIN-CF-01",
+      "component": "cx-shell S",
+      "test": "catalog mountable",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Interaction / Rehearsal",
+      "screen": "MAIN-CF-01",
+      "component": "cx-shell R + ix-panel",
+      "test": "rehearsal flag defined",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Time Evolution",
+      "screen": "MAIN-CF-01",
+      "component": "cx-shell T",
+      "test": "time text",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Audit Trace",
+      "screen": "MAIN-CF-01",
+      "component": "cx-shell A",
+      "test": "audit text",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Next Journey",
+      "screen": "MAIN-CF-01",
+      "component": "cx-shell J",
+      "test": "next links",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Language Boundary",
+      "screen": "MAIN-CF-01",
+      "component": "catalog copy",
+      "test": "no architecture leak",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Decision Context",
+      "screen": "MAIN-CF-02",
+      "component": "cx-shell D",
+      "test": "viewing+purpose+question",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Domain Context",
+      "screen": "MAIN-CF-02",
+      "component": "cx-shell M",
+      "test": "domain key",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Evidence Boundary",
+      "screen": "MAIN-CF-02",
+      "component": "cx-shell E",
+      "test": "refs present",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Simulation World",
+      "screen": "MAIN-CF-02",
+      "component": "cx-shell S",
+      "test": "catalog mountable",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Interaction / Rehearsal",
+      "screen": "MAIN-CF-02",
+      "component": "cx-shell R + ix-panel",
+      "test": "rehearsal flag defined",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Time Evolution",
+      "screen": "MAIN-CF-02",
+      "component": "cx-shell T",
+      "test": "time text",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Audit Trace",
+      "screen": "MAIN-CF-02",
+      "component": "cx-shell A",
+      "test": "audit text",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Next Journey",
+      "screen": "MAIN-CF-02",
+      "component": "cx-shell J",
+      "test": "next links",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Language Boundary",
+      "screen": "MAIN-CF-02",
+      "component": "catalog copy",
+      "test": "no architecture leak",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Decision Context",
+      "screen": "MAIN-APAR-01",
+      "component": "cx-shell D",
+      "test": "viewing+purpose+question",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Domain Context",
+      "screen": "MAIN-APAR-01",
+      "component": "cx-shell M",
+      "test": "domain key",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Evidence Boundary",
+      "screen": "MAIN-APAR-01",
+      "component": "cx-shell E",
+      "test": "refs present",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Simulation World",
+      "screen": "MAIN-APAR-01",
+      "component": "cx-shell S",
+      "test": "catalog mountable",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Interaction / Rehearsal",
+      "screen": "MAIN-APAR-01",
+      "component": "cx-shell R + ix-panel",
+      "test": "rehearsal flag defined",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Time Evolution",
+      "screen": "MAIN-APAR-01",
+      "component": "cx-shell T",
+      "test": "time text",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Audit Trace",
+      "screen": "MAIN-APAR-01",
+      "component": "cx-shell A",
+      "test": "audit text",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Next Journey",
+      "screen": "MAIN-APAR-01",
+      "component": "cx-shell J",
+      "test": "next links",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Language Boundary",
+      "screen": "MAIN-APAR-01",
+      "component": "catalog copy",
+      "test": "no architecture leak",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Decision Context",
+      "screen": "MAIN-APAR-02",
+      "component": "cx-shell D",
+      "test": "viewing+purpose+question",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Domain Context",
+      "screen": "MAIN-APAR-02",
+      "component": "cx-shell M",
+      "test": "domain key",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Evidence Boundary",
+      "screen": "MAIN-APAR-02",
+      "component": "cx-shell E",
+      "test": "refs present",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Simulation World",
+      "screen": "MAIN-APAR-02",
+      "component": "cx-shell S",
+      "test": "catalog mountable",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Interaction / Rehearsal",
+      "screen": "MAIN-APAR-02",
+      "component": "cx-shell R + ix-panel",
+      "test": "rehearsal flag defined",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Time Evolution",
+      "screen": "MAIN-APAR-02",
+      "component": "cx-shell T",
+      "test": "time text",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Audit Trace",
+      "screen": "MAIN-APAR-02",
+      "component": "cx-shell A",
+      "test": "audit text",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Next Journey",
+      "screen": "MAIN-APAR-02",
+      "component": "cx-shell J",
+      "test": "next links",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Language Boundary",
+      "screen": "MAIN-APAR-02",
+      "component": "catalog copy",
+      "test": "no architecture leak",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Decision Context",
+      "screen": "MAIN-CFO-02",
+      "component": "cx-shell D",
+      "test": "viewing+purpose+question",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Domain Context",
+      "screen": "MAIN-CFO-02",
+      "component": "cx-shell M",
+      "test": "domain key",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Evidence Boundary",
+      "screen": "MAIN-CFO-02",
+      "component": "cx-shell E",
+      "test": "refs present",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Simulation World",
+      "screen": "MAIN-CFO-02",
+      "component": "cx-shell S",
+      "test": "catalog mountable",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Interaction / Rehearsal",
+      "screen": "MAIN-CFO-02",
+      "component": "cx-shell R + ix-panel",
+      "test": "rehearsal flag defined",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Time Evolution",
+      "screen": "MAIN-CFO-02",
+      "component": "cx-shell T",
+      "test": "time text",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Audit Trace",
+      "screen": "MAIN-CFO-02",
+      "component": "cx-shell A",
+      "test": "audit text",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Next Journey",
+      "screen": "MAIN-CFO-02",
+      "component": "cx-shell J",
+      "test": "next links",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Language Boundary",
+      "screen": "MAIN-CFO-02",
+      "component": "catalog copy",
+      "test": "no architecture leak",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Decision Context",
+      "screen": "MAIN-CFO-04",
+      "component": "cx-shell D",
+      "test": "viewing+purpose+question",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Domain Context",
+      "screen": "MAIN-CFO-04",
+      "component": "cx-shell M",
+      "test": "domain key",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Evidence Boundary",
+      "screen": "MAIN-CFO-04",
+      "component": "cx-shell E",
+      "test": "refs present",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Simulation World",
+      "screen": "MAIN-CFO-04",
+      "component": "cx-shell S",
+      "test": "catalog mountable",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Interaction / Rehearsal",
+      "screen": "MAIN-CFO-04",
+      "component": "cx-shell R + ix-panel",
+      "test": "rehearsal flag defined",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Time Evolution",
+      "screen": "MAIN-CFO-04",
+      "component": "cx-shell T",
+      "test": "time text",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Audit Trace",
+      "screen": "MAIN-CFO-04",
+      "component": "cx-shell A",
+      "test": "audit text",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Next Journey",
+      "screen": "MAIN-CFO-04",
+      "component": "cx-shell J",
+      "test": "next links",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Language Boundary",
+      "screen": "MAIN-CFO-04",
+      "component": "catalog copy",
+      "test": "no architecture leak",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Decision Context",
+      "screen": "MAIN-CFO-05",
+      "component": "cx-shell D",
+      "test": "viewing+purpose+question",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Domain Context",
+      "screen": "MAIN-CFO-05",
+      "component": "cx-shell M",
+      "test": "domain key",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Evidence Boundary",
+      "screen": "MAIN-CFO-05",
+      "component": "cx-shell E",
+      "test": "refs present",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Simulation World",
+      "screen": "MAIN-CFO-05",
+      "component": "cx-shell S",
+      "test": "catalog mountable",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Interaction / Rehearsal",
+      "screen": "MAIN-CFO-05",
+      "component": "cx-shell R + ix-panel",
+      "test": "rehearsal flag defined",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Time Evolution",
+      "screen": "MAIN-CFO-05",
+      "component": "cx-shell T",
+      "test": "time text",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Audit Trace",
+      "screen": "MAIN-CFO-05",
+      "component": "cx-shell A",
+      "test": "audit text",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Next Journey",
+      "screen": "MAIN-CFO-05",
+      "component": "cx-shell J",
+      "test": "next links",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Language Boundary",
+      "screen": "MAIN-CFO-05",
+      "component": "catalog copy",
+      "test": "no architecture leak",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Decision Context",
+      "screen": "SET-CFO-03",
+      "component": "cx-shell D",
+      "test": "viewing+purpose+question",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Domain Context",
+      "screen": "SET-CFO-03",
+      "component": "cx-shell M",
+      "test": "domain key",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Evidence Boundary",
+      "screen": "SET-CFO-03",
+      "component": "cx-shell E",
+      "test": "refs present",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Simulation World",
+      "screen": "SET-CFO-03",
+      "component": "cx-shell S",
+      "test": "catalog mountable",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Interaction / Rehearsal",
+      "screen": "SET-CFO-03",
+      "component": "cx-shell R + ix-panel",
+      "test": "rehearsal flag defined",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Time Evolution",
+      "screen": "SET-CFO-03",
+      "component": "cx-shell T",
+      "test": "time text",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Audit Trace",
+      "screen": "SET-CFO-03",
+      "component": "cx-shell A",
+      "test": "audit text",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Next Journey",
+      "screen": "SET-CFO-03",
+      "component": "cx-shell J",
+      "test": "next links",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Language Boundary",
+      "screen": "SET-CFO-03",
+      "component": "catalog copy",
+      "test": "no architecture leak",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Decision Context",
+      "screen": "MAIN-GOV-01",
+      "component": "cx-shell D",
+      "test": "viewing+purpose+question",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Domain Context",
+      "screen": "MAIN-GOV-01",
+      "component": "cx-shell M",
+      "test": "domain key",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Evidence Boundary",
+      "screen": "MAIN-GOV-01",
+      "component": "cx-shell E",
+      "test": "refs present",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Simulation World",
+      "screen": "MAIN-GOV-01",
+      "component": "cx-shell S",
+      "test": "catalog mountable",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Interaction / Rehearsal",
+      "screen": "MAIN-GOV-01",
+      "component": "cx-shell R + ix-panel",
+      "test": "rehearsal flag defined",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Time Evolution",
+      "screen": "MAIN-GOV-01",
+      "component": "cx-shell T",
+      "test": "time text",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Audit Trace",
+      "screen": "MAIN-GOV-01",
+      "component": "cx-shell A",
+      "test": "audit text",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Next Journey",
+      "screen": "MAIN-GOV-01",
+      "component": "cx-shell J",
+      "test": "next links",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Language Boundary",
+      "screen": "MAIN-GOV-01",
+      "component": "catalog copy",
+      "test": "no architecture leak",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Decision Context",
+      "screen": "SET-SYS-05",
+      "component": "cx-shell D",
+      "test": "viewing+purpose+question",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Domain Context",
+      "screen": "SET-SYS-05",
+      "component": "cx-shell M",
+      "test": "domain key",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Evidence Boundary",
+      "screen": "SET-SYS-05",
+      "component": "cx-shell E",
+      "test": "refs present",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Simulation World",
+      "screen": "SET-SYS-05",
+      "component": "cx-shell S",
+      "test": "catalog mountable",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Interaction / Rehearsal",
+      "screen": "SET-SYS-05",
+      "component": "cx-shell R + ix-panel",
+      "test": "rehearsal flag defined",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Time Evolution",
+      "screen": "SET-SYS-05",
+      "component": "cx-shell T",
+      "test": "time text",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Audit Trace",
+      "screen": "SET-SYS-05",
+      "component": "cx-shell A",
+      "test": "audit text",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Next Journey",
+      "screen": "SET-SYS-05",
+      "component": "cx-shell J",
+      "test": "next links",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Language Boundary",
+      "screen": "SET-SYS-05",
+      "component": "catalog copy",
+      "test": "no architecture leak",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Decision Context",
+      "screen": "MAIN-DATA-02",
+      "component": "cx-shell D",
+      "test": "viewing+purpose+question",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Domain Context",
+      "screen": "MAIN-DATA-02",
+      "component": "cx-shell M",
+      "test": "domain key",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Evidence Boundary",
+      "screen": "MAIN-DATA-02",
+      "component": "cx-shell E",
+      "test": "refs present",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Simulation World",
+      "screen": "MAIN-DATA-02",
+      "component": "cx-shell S",
+      "test": "catalog mountable",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Interaction / Rehearsal",
+      "screen": "MAIN-DATA-02",
+      "component": "cx-shell R + ix-panel",
+      "test": "rehearsal flag defined",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Time Evolution",
+      "screen": "MAIN-DATA-02",
+      "component": "cx-shell T",
+      "test": "time text",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Audit Trace",
+      "screen": "MAIN-DATA-02",
+      "component": "cx-shell A",
+      "test": "audit text",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Next Journey",
+      "screen": "MAIN-DATA-02",
+      "component": "cx-shell J",
+      "test": "next links",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Language Boundary",
+      "screen": "MAIN-DATA-02",
+      "component": "catalog copy",
+      "test": "no architecture leak",
+      "result": "PASS",
+      "issue": "—"
+    },
+    {
+      "principle": "Experience Model",
+      "screen": "PLATFORM",
+      "component": "ConstitutionExperience.slots",
+      "test": "8 slots DMESTR AJ",
+      "result": "PASS",
+      "issue": "D,M,E,S,R,T,A,J"
+    },
+    {
+      "principle": "Coverage Gate",
+      "screen": "ALL",
+      "component": "Decision Context",
+      "test": "100% screens mapped",
+      "result": "PASS",
+      "issue": "13 rows"
+    },
+    {
+      "principle": "Coverage Gate",
+      "screen": "ALL",
+      "component": "Domain Context",
+      "test": "100% screens mapped",
+      "result": "PASS",
+      "issue": "13 rows"
+    },
+    {
+      "principle": "Coverage Gate",
+      "screen": "ALL",
+      "component": "Evidence Boundary",
+      "test": "100% screens mapped",
+      "result": "PASS",
+      "issue": "13 rows"
+    },
+    {
+      "principle": "Coverage Gate",
+      "screen": "ALL",
+      "component": "Simulation World",
+      "test": "100% screens mapped",
+      "result": "PASS",
+      "issue": "13 rows"
+    },
+    {
+      "principle": "Coverage Gate",
+      "screen": "ALL",
+      "component": "Interaction / Rehearsal",
+      "test": "100% screens mapped",
+      "result": "PASS",
+      "issue": "13 rows"
+    },
+    {
+      "principle": "Coverage Gate",
+      "screen": "ALL",
+      "component": "Time Evolution",
+      "test": "100% screens mapped",
+      "result": "PASS",
+      "issue": "13 rows"
+    },
+    {
+      "principle": "Coverage Gate",
+      "screen": "ALL",
+      "component": "Audit Trace",
+      "test": "100% screens mapped",
+      "result": "PASS",
+      "issue": "13 rows"
+    },
+    {
+      "principle": "Coverage Gate",
+      "screen": "ALL",
+      "component": "Next Journey",
+      "test": "100% screens mapped",
+      "result": "PASS",
+      "issue": "13 rows"
+    },
+    {
+      "principle": "Coverage Gate",
+      "screen": "ALL",
+      "component": "Language Boundary",
+      "test": "100% screens mapped",
+      "result": "PASS",
+      "issue": "13 rows"
+    }
+  ]
+}

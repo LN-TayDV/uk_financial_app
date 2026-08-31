@@ -1,0 +1,57 @@
+/**
+ * common.bundle.css — entry build（chi tiết: style-stack.ts Bước 1→10）
+ *
+ *   Tier 1 · Base chung（rễ + thân）
+ *     Bước 3–4  L1 frame-shim      … nhánh html.uk-vue-app geometry
+ *     Bước 5    L1-grids           … tgrid · ntsgrid（分離）
+ *     Bước 6    L1-layouts         … header DOM
+ *     Bước 7    hr-theme           … HR component colors
+ *
+ *   Tier 2 · Base riêng（cành）
+ *     uk-app-shell       … token + canvas màu + modal
+ *     uk-app-components  … page / panel / form chrome
+ *
+ *   Tier 3 · Detail（lá）: view/*.style.css · demo/*.scss
+ *
+ *   Bước 8  L3-overrides   … index.scss sau uk-app-theme
+ *   Bước 10 L4             … chỉ scrollbar + L0 #fff leak
+ */
+
+/* Bước 3–4 · L1-shell + L1-shims */
+@use './shims/index' as l1-shims;
+
+/* Bước 5 · L1-grids */
+@use '../tgrid/tgrid.scss';
+@use '../ntsgrid/style/index.scss';
+
+/* Bước 6 · L1-layouts */
+@use '../layout/ui-header.layout.scss';
+@use '../layout/ui-master-layout.scss';
+@use '../layout/ui-function-bar.layout.scss';
+@use '../layout/ui-screen-error-popup.layout.scss';
+@use '../layout/nts-screen-header.layout.scss';
+
+/* Bước 7 · L2-theme */
+@use './theme/index.scss' as hr-theme;
+@use './uk-app-theme';
+@use './uk-app-workspace-bundle';
+
+/* header mega menu — L2 より後（JOBEE popup が theme に負けない） */
+@use '../layout/uk-header-mega-menu.scss';
+
+/* Bước 8 · L3-overrides — sau L2 uk-app-theme（cascade rễ→lá） */
+@use './theme/hr-base-overrides';
+
+/* TGrid — uk-vue-app 専用（hr-base-overrides 後 · in-cell control 上書き） */
+@use '../tgrid/theme/tgrid-uk-app';
+
+/* Bước 9 · utilities (.hidden thua L0 nên !important) — C6 wizard + legacy */
+.hidden {
+    display: none !important;
+}
+
+.ui-notification.hidden,
+div#header.hidden,
+#operation-info.hidden {
+    display: none !important;
+}

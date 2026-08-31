@@ -1,0 +1,96 @@
+/**
+ * UK Vue App — MSN card primitives (border-first, phẳng)
+ */
+
+@mixin uk-app-page-header {
+    margin: 0;
+    padding: 0 0 16px;
+    border-bottom: none;
+    background: transparent;
+    box-shadow: none;
+    text-align: left;
+}
+
+@mixin uk-app-content-shell {
+    background: var(--uk-app-surface);
+    border: 1px solid var(--uk-app-border);
+    border-radius: var(--uk-app-radius-lg);
+    box-shadow: none;
+}
+
+@mixin uk-app-panel {
+    border: 1px solid var(--uk-app-border);
+    border-radius: var(--uk-app-radius-lg);
+    background: var(--uk-app-surface);
+    box-shadow: none;
+    overflow: hidden;
+}
+
+@mixin uk-app-panel-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 20px;
+    background: var(--uk-app-surface);
+    border-bottom: 1px solid var(--uk-app-border);
+}
+
+@mixin uk-app-panel-body {
+    padding: 16px 20px;
+}
+
+@mixin uk-app-panel-demo-body {
+    background: var(--uk-app-surface);
+}
+
+@mixin uk-app-ts-card {
+    border: 1px solid var(--uk-app-border);
+    border-radius: var(--uk-app-radius-lg);
+    background: var(--uk-app-surface);
+    overflow: hidden;
+    box-shadow: none;
+}
+
+@mixin uk-app-pill-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 34px;
+    padding: 8px 18px;
+    border: 1px solid var(--uk-app-border-strong);
+    border-radius: var(--uk-app-radius-pill);
+    background: var(--uk-app-surface);
+    color: var(--uk-app-text);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+
+    &:hover {
+        background: var(--uk-app-surface-sunken);
+        border-color: var(--uk-app-border);
+    }
+}
+
+/** #functions-area Teleport host — flex row so main|support stay one band */
+@mixin uk-app-actions-row {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: var(--uk-app-action-gap, 12px);
+    width: 100%;
+    min-width: 0;
+}
+
+/** Label | Input row (Pattern D / MD detail) · C1.3 row-gap stack = 10px via sibling */
+@mixin uk-app-form-row {
+    display: grid;
+    grid-template-columns: var(--uk-app-form-label-width, 28ch) minmax(0, 1fr);
+    column-gap: var(--uk-app-gap, 16px);
+    align-items: center;
+    width: 100%;
+    max-width: 100%;
+    min-height: var(--uk-app-action-height, 30px);
+    margin: 0;
+}

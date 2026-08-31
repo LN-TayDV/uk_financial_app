@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MAIN-CFO-09 — Cổ tức, Mua lại cổ phần &amp; Phát hành</title>
+  <link rel="stylesheet" href="../_shared/app-ui.css" />
+  <style>
+    .panel { display: none; }
+    .panel.show { display: block; }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="logo" href="../HOME-00/index.html">Decision Analytics<small>49 màn · UI mock</small></a>
+    <div class="nav-group">Hub</div>
+    <a class="nav-item" href="../HOME-00/index.html">HOME-00</a>
+    <div class="nav-group">Phân tích CFO</div>
+    <a class="nav-item" href="../MAIN-CFO-01/index.html">MAIN-CFO-01</a>
+    <a class="nav-item" href="../MAIN-CFO-02/index.html">MAIN-CFO-02</a>
+    <a class="nav-item" href="../MAIN-CFO-03/index.html">MAIN-CFO-03</a>
+    <a class="nav-item" href="../MAIN-CFO-04/index.html">MAIN-CFO-04</a>
+    <a class="nav-item" href="../MAIN-CFO-05/index.html">MAIN-CFO-05</a>
+    <a class="nav-item" href="../MAIN-CFO-06/index.html">MAIN-CFO-06</a>
+    <a class="nav-item" href="../MAIN-CFO-07/index.html">MAIN-CFO-07</a>
+    <a class="nav-item" href="../MAIN-CFO-08/index.html">MAIN-CFO-08</a>
+    <a class="nav-item active" href="../MAIN-CFO-09/index.html">MAIN-CFO-09</a>
+    <a class="nav-item" href="../SET-CFO-01/index.html">SET-CFO-01</a>
+    <a class="nav-item" href="../SET-CFO-02/index.html">SET-CFO-02</a>
+    <a class="nav-item" href="../SET-CFO-03/index.html">SET-CFO-03</a>
+    <a class="nav-item" href="../SET-CFO-04/index.html">SET-CFO-04</a>
+    <div class="nav-group">Dòng tiền (CF)</div>
+    <a class="nav-item" href="../MAIN-CF-01/index.html">MAIN-CF-01</a>
+    <a class="nav-item" href="../MAIN-CF-02/index.html">MAIN-CF-02</a>
+    <a class="nav-item" href="../MAIN-CF-03/index.html">MAIN-CF-03</a>
+    <a class="nav-item" href="../MAIN-CF-04/index.html">MAIN-CF-04</a>
+    <a class="nav-item" href="../SET-CF-01/index.html">SET-CF-01</a>
+    <a class="nav-item" href="../SET-CF-02/index.html">SET-CF-02</a>
+    <a class="nav-item" href="../SET-CF-03/index.html">SET-CF-03</a>
+    <div class="nav-group">Công nợ (APAR)</div>
+    <a class="nav-item" href="../MAIN-APAR-01/index.html">MAIN-APAR-01</a>
+    <a class="nav-item" href="../MAIN-APAR-02/index.html">MAIN-APAR-02</a>
+    <a class="nav-item" href="../SET-APAR-01/index.html">SET-APAR-01</a>
+    <div class="nav-group">Nguồn dữ liệu (DATA)</div>
+    <a class="nav-item" href="../MAIN-DATA-01/index.html">MAIN-DATA-01</a>
+    <a class="nav-item" href="../MAIN-DATA-02/index.html">MAIN-DATA-02</a>
+    <a class="nav-item" href="../MAIN-DATA-03/index.html">MAIN-DATA-03</a>
+    <a class="nav-item" href="../MAIN-DATA-04/index.html">MAIN-DATA-04</a>
+    <a class="nav-item" href="../MAIN-DATA-05/index.html">MAIN-DATA-05</a>
+    <a class="nav-item" href="../MAIN-DATA-06/index.html">MAIN-DATA-06</a>
+    <a class="nav-item" href="../SET-DATA-01/index.html">SET-DATA-01</a>
+    <a class="nav-item" href="../SET-DATA-02/index.html">SET-DATA-02</a>
+    <a class="nav-item" href="../SET-DATA-03/index.html">SET-DATA-03</a>
+    <div class="nav-group">Công thức (FORM)</div>
+    <a class="nav-item" href="../MAIN-FORM-01/index.html">MAIN-FORM-01</a>
+    <a class="nav-item" href="../MAIN-FORM-02/index.html">MAIN-FORM-02</a>
+    <a class="nav-item" href="../SET-FORM-01/index.html">SET-FORM-01</a>
+    <a class="nav-item" href="../SET-FORM-02/index.html">SET-FORM-02</a>
+    <div class="nav-group">Quản trị số (GOV)</div>
+    <a class="nav-item" href="../MAIN-GOV-01/index.html">MAIN-GOV-01</a>
+    <a class="nav-item" href="../UI-EXPLAIN/index.html">UI-EXPLAIN</a>
+    <div class="nav-group">Cài đặt hệ thống (SYS)</div>
+    <a class="nav-item" href="../SET-SYS-01/index.html">SET-SYS-01</a>
+    <a class="nav-item" href="../SET-SYS-02/index.html">SET-SYS-02</a>
+    <a class="nav-item" href="../SET-SYS-03/index.html">SET-SYS-03</a>
+    <a class="nav-item" href="../SET-SYS-04/index.html">SET-SYS-04</a>
+    <a class="nav-item" href="../SET-SYS-05/index.html">SET-SYS-05</a>
+    <a class="nav-item" href="../SET-SYS-07/index.html">SET-SYS-07</a>
+    <div class="nav-group">Catalog</div>
+    <a class="nav-item" href="../index.html">Mục lục mocks</a>
+  </aside>
+  <div class="app">
+    <header class="topbar">
+      <div class="crumbs"><strong>Công ty TNHH Demo ABC</strong> · Phân tích CFO → Cổ tức &amp; Phát hành</div>
+      <div class="right">
+        <a class="badge badge-muted" href="../SET-SYS-05/index.html" title="Đổi kỳ phân tích — SET-SYS-05">2026-Q2 ✎</a>
+        <span class="badge badge-cert">CERT-2026Q2-01</span>
+        <span>CFO</span>
+      </div>
+    </header>
+    <main class="content">
+      <div class="page-title">
+        <div>
+          <h1>MAIN-CFO-09 — Cổ tức, Mua lại cổ phần &amp; Phát hành chứng khoán</h1>
+          <p>Chính sách cổ tức phần dư, so sánh mua lại cổ phần vs cổ tức tiền mặt (VB-16) + điều kiện phát hành trái phiếu/IPO (VB-12/13)</p>
+        </div>
+      </div>
+
+      <div class="tabs" id="cfo09-tabs">
+        <button class="tab active" data-tab="dividend">Cổ tức &amp; Mua lại</button>
+        <button class="tab" data-tab="issuance">Điều kiện phát hành</button>
+      </div>
+
+      <div id="panel-dividend" class="panel show">
+        <div class="kpis">
+          <div class="kpi">
+            <div class="lbl">Tỷ lệ chi trả cổ tức hiện hành</div>
+            <div class="val">63%</div>
+            <div class="delta">Khớp giả định SGR 7,4% ở CFO-01/CFO-08 · không đổi 8Q</div>
+          </div>
+          <div class="kpi">
+            <div class="lbl">Lợi nhuận giữ lại kỳ này</div>
+            <div class="val num">7.248.000.000 ₫</div>
+            <div class="delta up">= 37% LNST 19,59 tỷ · +38% so 24Q3 — xem bảng bên dưới</div>
+          </div>
+          <div class="kpi kpi-warn">
+            <div class="lbl">Nhu cầu VCSH cho dự án đã duyệt</div>
+            <div class="val num">9.000.000.000 ₫</div>
+            <div class="delta">Dự án CFO-03 — 60% CapEx tài trợ bằng VCSH</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:0.85rem">
+          <div class="card-h">Payout ratio &amp; Lợi nhuận giữ lại theo kỳ (8Q)</div>
+          <div class="card-b table-wrap">
+            <table class="data">
+              <thead><tr><th>Kỳ</th><th>24Q3</th><th>24Q4</th><th>25Q1</th><th>25Q2</th><th>25Q3</th><th>25Q4</th><th>26Q1</th><th>26Q2</th></tr></thead>
+              <tbody>
+                <tr><td>Tỷ lệ chi trả cổ tức</td><td>63%</td><td>63%</td><td>63%</td><td>63%</td><td>63%</td><td>63%</td><td>63%</td><td><strong>63%</strong></td></tr>
+                <tr><td>Lợi nhuận giữ lại (37%)</td><td class="num">5.254.000.000</td><td class="num">5.495.000.000</td><td class="num">5.754.000.000</td><td class="num">5.994.000.000</td><td class="num">6.161.000.000</td><td class="num">6.353.000.000</td><td class="num">6.675.000.000</td><td class="num"><strong>7.248.000.000</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="toolbar-note" style="margin-top:0.5rem">Payout 63% giữ nguyên suốt 8 quý trong khi lợi nhuận giữ lại tăng cùng nhịp NOPAT (xem MAIN-CFO-01) — chính sách cổ tức ổn định là lựa chọn nhất quán, không phải quyết định riêng lẻ của kỳ này, nên khả năng tự tài trợ các nhu cầu VCSH lớn/đột biến (như dự án CFO-03 hiện tại) luôn bị giới hạn theo cùng một cơ chế.</p>
+        </div>
+
+        <div class="card" style="margin-bottom:0.85rem">
+          <div class="card-h">Phân tích cổ tức phần dư (Residual Dividend Policy)</div>
+          <div class="card-b">
+            <p class="toolbar-note">Theo chính sách cổ tức phần dư nghiêm ngặt: Cổ tức đề xuất = LNST − (Nhu cầu VCSH cho dự án NPV+ × tỷ trọng VCSH mục tiêu). Với lợi nhuận giữ lại hiện tại (7,25 tỷ ₫) <strong>thấp hơn</strong> nhu cầu VCSH cho dự án đã duyệt ở MAIN-CFO-03 (9,0 tỷ ₫), residual dividend nghiêm ngặt sẽ đề xuất <strong>cổ tức = 0</strong> kỳ này. <span class="badge badge-warn">Khác chính sách hiện hành</span> — DN đang ưu tiên ổn định cổ tức (payout 63%) hơn residual, đây là lý do chính khiến EFN dương ở <a href="../MAIN-CFO-08/index.html">MAIN-CFO-08</a> (cần vay thêm ~14,6 tỷ ₫ thay vì cắt cổ tức).</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h">So sánh: Mua lại cổ phần vs Cổ tức tiền mặt bổ sung</div>
+          <div class="card-b table-wrap">
+            <table class="data">
+              <thead><tr><th>Phương án</th><th>Số tiền</th><th>Ảnh hưởng EPS</th><th>Ảnh hưởng ROE</th><th>Ảnh hưởng D/E</th><th>Điều kiện pháp lý</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>A — Cổ tức tiền mặt bổ sung</td>
+                  <td class="num">5.000.000.000 ₫</td>
+                  <td>Không đổi</td>
+                  <td>Không đổi ngay</td>
+                  <td>Không đổi ngay</td>
+                  <td><span class="badge badge-ok">Không ràng buộc thêm</span></td>
+                </tr>
+                <tr style="background:#fffaeb">
+                  <td><strong>B — Mua lại cổ phần quỹ</strong></td>
+                  <td class="num">25.000.000.000 ₫ (500.000 CP × 50.000đ)</td>
+                  <td class="pos">Tăng (giảm số CP lưu hành)</td>
+                  <td class="pos">Tăng (giảm mẫu số VCSH)</td>
+                  <td class="neg">Tăng nhẹ</td>
+                  <td><span class="badge badge-warn">Cần xác nhận điều kiện VB-16</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card-b" style="padding-top:0">
+            <p class="toolbar-note">Điều kiện mua lại cổ phần (Luật Doanh nghiệp 2020, VB-16): (1) đã thanh toán đủ vốn góp/cổ phần; (2) không mua lại quá 30% tổng số cổ phần đã bán; (3) nguồn từ thặng dư vốn/quỹ đầu tư phát triển/LNST chưa phân phối; (4) công bố thông tin theo quy định.</p>
+          </div>
+          <div class="btn-row" style="padding:0 0 0.85rem 0.8rem">
+            <button class="btn btn-primary" type="button" id="btn-open-vb16">Đề xuất phương án B — xác nhận điều kiện VB-16</button>
+          </div>
+        </div>
+
+        <div class="btn-row" style="margin-top:0.85rem">
+          <button class="btn">Xuất Excel</button>
+          <a class="btn" href="../UI-EXPLAIN/index.html">? Explain cổ tức phần dư</a>
+          <a class="btn" href="../MAIN-CFO-08/index.html">← MAIN-CFO-08 (EFN)</a>
+        </div>
+      </div>
+
+      <div id="panel-issuance" class="panel">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-h">Điều kiện phát hành trái phiếu riêng lẻ <span class="badge badge-muted">NĐ 65/2022 sửa NĐ 153/2020, VB-12</span></div>
+            <div class="card-b">
+              <ul class="check-list">
+                <li><input type="checkbox" checked disabled /> Tình hình tài chính lành mạnh (không lỗ lũy kế, không nợ quá hạn &gt;3 tháng — liên kết Lớp cảnh báo 2, MAIN-CFO-02)</li>
+                <li><input type="checkbox" checked disabled /> Có báo cáo tài chính kỳ gần nhất được kiểm toán</li>
+                <li><input type="checkbox" /> Xếp hạng tín nhiệm (nếu thuộc diện bắt buộc theo quy mô đợt phát hành)</li>
+                <li><input type="checkbox" /> Hồ sơ phát hành + phương án sử dụng vốn trái phiếu</li>
+              </ul>
+              <p class="toolbar-note">3/4 điều kiện đã đủ — thiếu xếp hạng tín nhiệm và hồ sơ phát hành trước khi đủ điều kiện chào bán.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-h">Điều kiện IPO / chào bán rộng rãi <span class="badge badge-muted">Luật Chứng khoán 2019, VB-13</span></div>
+            <div class="card-b">
+              <ul class="check-list">
+                <li><input type="checkbox" checked disabled /> Vốn điều lệ đã góp tối thiểu theo quy định</li>
+                <li><input type="checkbox" checked disabled /> Hoạt động kinh doanh có lãi năm liền trước</li>
+                <li><input type="checkbox" /> Phương án phát hành + phương án sử dụng vốn được ĐHĐCĐ thông qua</li>
+                <li><input type="checkbox" /> Cam kết của cổ đông lớn/người có liên quan (nếu áp dụng)</li>
+              </ul>
+              <p class="toolbar-note">Điều kiện tiên quyết — chưa phải kế hoạch chính thức, chỉ để CFO đối chiếu trước khi đề xuất HĐQT.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:0.85rem">
+          <div class="card-h">Tham chiếu giá — Mô hình chiết khấu cổ tức (Gordon, thu hẹp)</div>
+          <div class="card-b">
+            <div class="kpis" style="margin-bottom:0.5rem">
+              <div class="kpi"><div class="lbl">Cổ tức kỳ tới (D1)</div><div class="val num">3.200 ₫/CP</div></div>
+              <div class="kpi"><div class="lbl">Chi phí vốn CP (k = Re, SET-CFO-01)</div><div class="val">12,825%</div></div>
+              <div class="kpi"><div class="lbl">Tăng trưởng cổ tức dài hạn (g)</div><div class="val">5,0%</div></div>
+              <div class="kpi kpi-ok"><div class="lbl">Giá tham chiếu P0 = D1/(k−g)</div><div class="val num">40.895 ₫/CP</div></div>
+            </div>
+            <p class="toolbar-note"><span class="badge badge-muted">Phạm vi hẹp</span> Chỉ dùng Gordon làm 1 điểm tham chiếu khi cân nhắc giá mua lại/phát hành — <strong>không</strong> mở rộng thành màn định giá cổ phiếu/trái phiếu đầy đủ (trái phiếu YTM, P/E, P/B... vẫn ngoài phạm vi sản phẩm theo MASTER.md §7).</p>
+          </div>
+        </div>
+
+        <div class="btn-row" style="margin-top:0.85rem">
+          <button class="btn">Xuất Excel</button>
+          <a class="btn" href="../SET-CFO-01/index.html">→ Tham số WACC/Re</a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="modalMask" id="vb16-modal">
+    <div class="modalBox">
+      <h3 style="margin-top:0">Xác nhận điều kiện mua lại cổ phần (VB-16)</h3>
+      <ul class="check-list">
+        <li><input type="checkbox" checked disabled /> Đã thanh toán đủ vốn góp</li>
+        <li><input type="checkbox" checked disabled /> Không vượt 30% tổng số cổ phần đã bán</li>
+        <li><input type="checkbox" checked disabled /> Nguồn từ LNST chưa phân phối — đủ</li>
+        <li><input type="checkbox" /> Đã chuẩn bị công bố thông tin</li>
+      </ul>
+      <div class="btn-row" style="margin-top:0.85rem">
+        <button class="btn btn-primary" type="button" id="btn-confirm-vb16">Xác nhận đủ điều kiện</button>
+        <button class="btn" type="button" id="btn-cancel-vb16">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <a class="doc-link" href="./SPEC.md">SPEC.md</a>
+  <script>
+    (function () {
+      var root = document.getElementById('cfo09-tabs');
+      var tabs = root.querySelectorAll('.tab');
+      var panels = {
+        dividend: document.getElementById('panel-dividend'),
+        issuance: document.getElementById('panel-issuance')
+      };
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () {
+          tabs.forEach(function (x) { x.classList.remove('active'); });
+          t.classList.add('active');
+          var mode = t.getAttribute('data-tab');
+          Object.keys(panels).forEach(function (k) {
+            panels[k].classList.toggle('show', k === mode);
+          });
+        });
+      });
+
+      var modal = document.getElementById('vb16-modal');
+      var openBtn = document.getElementById('btn-open-vb16');
+      var closeBtn = document.getElementById('btn-cancel-vb16');
+      var confirmBtn = document.getElementById('btn-confirm-vb16');
+      if (openBtn) openBtn.addEventListener('click', function () { modal.classList.add('show'); });
+      if (closeBtn) closeBtn.addEventListener('click', function () { modal.classList.remove('show'); });
+      if (confirmBtn) confirmBtn.addEventListener('click', function () { modal.classList.remove('show'); });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+.cfo104-a-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-gap-sm, 12px);
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+}
+
+.cfo104-a-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-gap-sm, 12px);
+    width: 100%;
+}
+
+.cfo104-a-card {
+    border: 1px solid var(--uk-app-border, #d1d5db);
+    border-radius: 8px;
+    padding: 14px 16px;
+    background: var(--uk-app-surface, #fff);
+}
+
+.cfo104-a-card-title {
+    margin: 0 0 10px;
+    font-size: 0.95rem;
+}
+
+.cfo104-a-form-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.cfo104-a-form-stack > .uk-app-form-row + .uk-app-form-row {
+    margin-top: 0;
+}

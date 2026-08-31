@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://risk-intelligence.vn/schemas/policy-event.schema.json",
+  "title": "PolicyEvent",
+  "description": "G0 evidence aggregate for DG-C / D3 transmission. SoI only — not legal SoR.",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "tier",
+    "issuer",
+    "issuedOn",
+    "effectiveFrom",
+    "status",
+    "certainty",
+    "channels",
+    "sources",
+    "humanConfirmed"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^pe-[a-z0-9-]+$" },
+    "title": { "type": "string", "minLength": 8 },
+    "tier": {
+      "type": "string",
+      "enum": ["NQ", "Luat", "ND", "TT", "ChiThi", "CongVan", "PhatBieu", "Other"]
+    },
+    "docCode": { "type": "string", "description": "e.g. 01/CT-NHNN" },
+    "issuer": { "type": "string" },
+    "issuedOn": { "type": "string", "format": "date" },
+    "effectiveFrom": { "type": "string", "format": "date" },
+    "effectiveTo": { "type": ["string", "null"], "format": "date" },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "active", "superseded", "expired"]
+    },
+    "certainty": {
+      "type": "string",
+      "enum": ["hard", "soft"],
+      "description": "hard = VB hiệu lực; soft = định hướng / phát biểu / báo chí"
+    },
+    "channels": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["code", "direction"],
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": ["A_CreditRoom", "B_Rate", "C_FXAdmin", "D_Tax", "E_PublicCapex", "F_LicenseLand"]
+          },
+          "direction": {
+            "type": "string",
+            "enum": ["ease", "tighten", "redirect", "neutral", "mixed"]
+          },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "summary": { "type": "string" },
+    "quotes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["text", "sourceId"],
+        "properties": {
+          "text": { "type": "string" },
+          "sourceId": { "type": "string" },
+          "spanHint": { "type": "string" }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "urlOrRef"],
+        "properties": {
+          "id": { "type": "string" },
+          "kind": {
+            "type": "string",
+            "enum": ["official_portal", "issuer_site", "aggregator", "press", "internal"]
+          },
+          "urlOrRef": { "type": "string" },
+          "retrievedOn": { "type": "string", "format": "date" }
+        }
+      }
+    },
+    "affectsIndustries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["industryId", "lagMonths", "certainty", "because"],
+        "properties": {
+          "industryId": { "type": "string" },
+          "stance": {
+            "type": "string",
+            "enum": ["priority_support", "risk_control", "neutral", "unmapped"]
+          },
+          "lagMonths": { "type": "integer", "minimum": 0, "maximum": 24 },
+          "certainty": { "type": "string", "enum": ["hard", "soft"] },
+          "because": { "type": "string" },
+          "evidenceIds": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "aiDraft": { "type": "boolean", "default": false },
+    "humanConfirmed": { "type": "boolean" },
+    "confirmedBy": { "type": ["string", "null"] },
+    "confirmedOn": { "type": ["string", "null"], "format": "date" },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": false
+}

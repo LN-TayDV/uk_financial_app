@@ -1,0 +1,26 @@
+{
+  "$schema": "fd-api-fixture",
+  "endpoint": "GET /api/v1/form/metrics",
+  "note": "UI fixture · OpenBB-style metric catalog #1–510 — class D formula registry",
+  "asOf": "2026-06-30",
+  "periodId": "2026-Q2",
+  "data": {
+    "sourceClass": "D",
+    "source": "Formula registry desk · phased catalog",
+    "how": "GET catalog with version + status + phase",
+    "totalSlots": 510,
+    "activeCount": 18,
+    "metrics": [
+      { "id": 1, "code": "#1", "name": "NWC — Vốn lưu động ròng", "group": "Vốn lưu động", "phase": "P1", "status": "active", "version": "v1.0" },
+      { "id": 30, "code": "#30", "name": "ROE (DuPont)", "group": "BCTC & Ross", "phase": "P1", "status": "active", "version": "v1.0", "feeds": ["MAIN-CFO-01"] },
+      { "id": 88, "code": "#88", "name": "WACC", "group": "Vốn", "phase": "P2", "status": "frozen", "version": "v2.0" }
+    ],
+    "links": {
+      "feedsDecision": ["MAIN-CFO-01", "UI-EXPLAIN", "HOME-00"],
+      "setting": ["MAIN-FORM-01"]
+    }
+  },
+  "errors": [
+    { "code": "ERR_METRIC_FROZEN", "fields": ["status"] }
+  ]
+}

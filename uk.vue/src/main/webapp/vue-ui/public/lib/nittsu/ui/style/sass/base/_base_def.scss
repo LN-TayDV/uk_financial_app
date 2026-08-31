@@ -1,0 +1,122 @@
+/************************
+  Font
+************************/
+$basic_font_size: 10px;
+$bfs: $basic_font_size; // arias
+$normal_font_size: $bfs * 1.4;
+$font_family: 'Noto Sans JP';
+$font_family_monospace: 'DroidSansMono', 'Noto Sans JP';
+
+$font_color: #000;
+$button_font_color: #595959;
+$hyperlink_color: #8d7565;
+$yellow_background_color: #F7EFD4;
+$yellow_formlabel_color: #FAC002;
+$red_warning_color: #C12017;
+
+$focused_color: #0096f2;
+
+
+@font-face {
+    font-family: 'Noto Sans JP';
+    font-style: normal;
+    font-weight: 200;
+    src: url(./font/NotoSansCJKjp-Light.woff) format('woff');
+}
+@font-face {
+    font-family: 'Noto Sans JP';
+    font-style: normal;
+    font-weight: 300;
+    src: url(./font/NotoSansCJKjp-DemiLight.woff) format('woff');
+}
+@font-face {
+    font-family: 'Noto Sans JP';
+    font-style: normal;
+    font-weight: 400;
+    src: url(./font/NotoSansCJKjp-Regular.woff) format('woff');
+}
+@font-face {
+    font-family: 'Noto Sans JP';
+    font-style: normal;
+    font-weight: 500;
+    src: url(./font/NotoSansCJKjp-Medium.woff) format('woff');
+}
+@font-face {
+    font-family: 'Noto Sans JP';
+    font-style: normal;
+    font-weight: 700;
+    src: url(./font/NotoSansCJKjp-Bold.woff) format('woff');
+}
+
+@font-face {
+    font-family: 'Quicksand';
+    font-style: normal;
+    font-weight: 700;
+    src: url(./font/Quicksand-Bold.ttf) format('truetype');
+}
+
+/* IE */
+@font-face {
+    font-family: 'DroidSansMono';
+    src: url('./font/DroidSansMono.eot'); /* IE9 Compat Modes */
+  	src: url('./font/DroidSansMono.eot?#iefix') format('embedded-opentype'); /* IE6-IE8 */
+    
+}
+
+/* Others */
+@font-face {
+    font-family: 'DroidSansMono';
+    src: url('./font/DroidSansMono.ttf') format('truetype');
+}
+/*
+@font-face {
+    font-family: 'Roboto Condensed';
+    font-style: normal;
+    font-weight: 300;
+    src: url(./font/RobotoCondensed-Light.ttf) format('truetype');
+}
+@font-face {
+    font-family: 'Roboto Condensed';
+    font-style: normal;
+    font-weight: 500;
+    src: url(./font/RobotoCondensed-Regular.ttf) format('truetype');
+}
+@font-face {
+    font-family: 'Roboto Condensed';
+    font-style: normal;
+    font-weight: 700;
+    src: url(./font/RobotoCondensed-Bold.ttf) format('truetype');
+}
+*/
+
+/************************
+  Frame
+************************/
+$frame_border_color: #B1B1B1;
+
+$header_height: 94px;
+$functions_area_height: 65px;
+$bottom_functions_area_height: 65px;
+
+
+$set_prefix: '' , -moz- , -webkit-, -ms-;
+
+@mixin mix-propertySetPrefix($name, $value) {
+     @each $prefix in $set_prefix {
+         #{$prefix}#{$name}: $value;
+    }
+}
+@mixin mix-valueSetPrefix($name, $value) {
+     @each $prefix in $set_prefix {
+        #{$name}: unquote("#{$prefix}$value");
+    }
+}
+@mixin icon-button-image{
+    background-position: 5px center; 
+    background-repeat: no-repeat;
+    @include mix-propertySetPrefix(background-size, (22px 22px));
+
+    span{
+        padding-left: 25px;
+    }
+}

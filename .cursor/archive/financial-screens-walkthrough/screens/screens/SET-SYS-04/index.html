@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SET-SYS-04 — Phân quyền màn hình</title>
+  <link rel="stylesheet" href="../_shared/app-ui.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="logo" href="../HOME-00/index.html">Decision Analytics<small>Cài đặt</small></a>
+    <div class="nav-group">Hub</div>
+    <a class="nav-item" href="../HOME-00/index.html">HOME-00</a>
+    <a class="nav-item" href="../index.html">Mục lục mocks</a>
+    <div class="nav-group">Cài đặt · SYS</div>
+    <a class="nav-item" href="../SET-SYS-07/index.html">SET-SYS-07</a>
+    <a class="nav-item" href="../SET-SYS-01/index.html">SET-SYS-01</a>
+    <a class="nav-item" href="../SET-SYS-02/index.html">SET-SYS-02</a>
+    <a class="nav-item" href="../SET-SYS-05/index.html">SET-SYS-05</a>
+    <a class="nav-item active" href="../SET-SYS-04/index.html">SET-SYS-04</a>
+    <a class="nav-item" href="../SET-SYS-03/index.html">SET-SYS-03</a>
+    <div class="nav-group">Cài đặt · CFO</div>
+    <a class="nav-item" href="../SET-CFO-01/index.html">SET-CFO-01</a>
+    <a class="nav-item" href="../SET-CFO-02/index.html">SET-CFO-02</a>
+    <div class="nav-group">Cài đặt · CF</div>
+    <a class="nav-item" href="../SET-CF-01/index.html">SET-CF-01</a>
+    <a class="nav-item" href="../SET-CF-02/index.html">SET-CF-02</a>
+    <div class="nav-group">Cài đặt · APAR</div>
+    <a class="nav-item" href="../SET-APAR-01/index.html">SET-APAR-01</a>
+    <div class="nav-group">Cài đặt · DATA</div>
+    <a class="nav-item" href="../SET-DATA-01/index.html">SET-DATA-01</a>
+    <a class="nav-item" href="../SET-DATA-02/index.html">SET-DATA-02</a>
+    <a class="nav-item" href="../SET-DATA-03/index.html">SET-DATA-03</a>
+    <div class="nav-group">Cài đặt · FORM</div>
+    <a class="nav-item" href="../SET-FORM-01/index.html">SET-FORM-01</a>
+    <a class="nav-item" href="../SET-FORM-02/index.html">SET-FORM-02</a>
+    <div class="nav-group">Cài đặt · TS</div>
+    <a class="nav-item" href="../SET-TS-01/index.html">SET-TS-01</a>
+    <a class="nav-item" href="../SET-TS-02/index.html">SET-TS-02</a>
+  </aside>
+  <div class="app">
+    <header class="topbar">
+      <div class="crumbs"><strong>Công ty TNHH Demo ABC</strong> · Cài đặt · SET-SYS-04</div>
+      <div class="right">
+        <span class="badge badge-muted">2026-Q2</span>
+        <span class="badge badge-cert">CERT-2026Q2-01</span>
+        <span>QTV</span>
+      </div>
+    </header>
+    <main class="content">
+      <div class="page-title">
+        <div>
+          <h1>SET-SYS-04 — Phân quyền màn hình</h1>
+          <p>Cài đặt → Phân quyền</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h">Ma trận phân quyền</div>
+        <div class="card-b table-wrap">
+          <table class="data">
+            <thead><tr><th>Màn hình</th><th>KTT</th><th>CFO</th><th>GD</th><th>QTV</th></tr></thead>
+            <tbody>
+              <tr><td>HOME</td><td>Xem</td><td>Xem</td><td>Xem</td><td>Cấu hình</td></tr>
+              <tr><td>CFO-*</td><td>Xem</td><td>Cấu hình</td><td>Xem</td><td>Cấu hình</td></tr>
+              <tr><td>FORM</td><td>Xem</td><td>Cấu hình</td><td>—</td><td>Cấu hình</td></tr>
+              <tr><td>CF</td><td>Xem</td><td>Cấu hình</td><td>Xem</td><td>Cấu hình</td></tr>
+              <tr><td>DATA</td><td>Cấu hình</td><td>Xem</td><td>—</td><td>Cấu hình</td></tr>
+              <tr><td>SET-*</td><td>Một phần</td><td>CFO settings</td><td>—</td><td>Cấu hình</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="btn-row" style="margin-top:1rem">
+        <button type="button" class="btn">Khôi phục mặc định</button>
+
+        <button type="button" class="btn btn-primary">Lưu</button>
+        <button type="button" class="btn">Hủy</button>
+      </div>
+    </main>
+  </div>
+  <a class="doc-link" href="./SPEC.md">SPEC.md</a>
+</body>
+</html>

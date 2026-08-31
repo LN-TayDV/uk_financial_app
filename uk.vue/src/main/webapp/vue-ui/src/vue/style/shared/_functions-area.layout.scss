@@ -1,0 +1,254 @@
+/**
+ * functions-area — chỉ layout (màu pg-name ở L2 hr-theme)
+ * tham chiếu: legacy-ref/frame/_functions.scss
+ */
+@use '../../layout/layout-vars' as layout;
+@use '../theme/hr-tokens' as hr;
+
+$frame_border_color: hr.$hr-border-frame;
+
+@mixin functions-area-layout {
+    padding: 5px 10px;
+    position: relative;
+    white-space: nowrap;
+    box-sizing: border-box;
+    min-height: 45px;
+    background-color: hr.$hr-bg-surface;
+    overflow: visible;
+
+    > button.btn-error {
+        vertical-align: middle;
+        position: absolute;
+        left: 10px;
+        bottom: -12px;
+        z-index: 10005;
+    }
+
+    .pg-name {
+        font-size: 18px;
+        letter-spacing: 0.05em;
+        font-weight: 500;
+        line-height: 30px;
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+        padding-right: 2px;
+        border-bottom: solid 1px hr.$hr-border-frame;
+        margin: -5px -10px 5px;
+        padding-left: 10px;
+
+        &.navigator {
+            padding-left: 30px;
+
+            > svg {
+                position: absolute;
+                top: 5px;
+                left: 0;
+            }
+        }
+
+        + .button-group {
+            padding: 2px;
+            position: relative;
+            overflow: hidden;
+            text-align: right;
+
+            button:not(:first-child) {
+                margin-left: 7px;
+            }
+        }
+
+        > button.btn-error {
+            margin-left: 25px;
+            vertical-align: middle;
+            padding: 0 12px;
+
+            svg {
+                margin-top: 3.5px;
+
+                + span {
+                    line-height: 25px;
+                }
+            }
+        }
+    }
+
+    .button-group {
+        &::after {
+            content: '';
+            clear: both;
+        }
+
+        button {
+            vertical-align: middle;
+
+            &:not(.functional) {
+                min-width: 90px;
+            }
+        }
+    }
+
+    > button:not(.btn-error) {
+        vertical-align: middle;
+
+        &:not(.functional) {
+            min-width: 90px;
+        }
+
+        &:not(:first-of-type) {
+            margin-left: 7px;
+        }
+    }
+
+    .floating-btn {
+        z-index: 9;
+        position: absolute;
+
+        button {
+            vertical-align: middle;
+
+            &:not(.functional) {
+                min-width: 90px;
+            }
+
+            &:not(:first-child) {
+                margin-left: 7px;
+            }
+        }
+    }
+}
+
+@mixin functions-area-bottom-layout {
+    width: 100%;
+    padding: 10px 0;
+    white-space: nowrap;
+    box-sizing: border-box;
+    position: relative;
+    text-align: end;
+    padding-right: 15px;
+
+    button {
+        vertical-align: middle;
+    }
+
+    > button.btn-error {
+        position: absolute;
+        top: -13px;
+        left: 10px;
+    }
+}
+
+/** モーダル footer 上辺 — c-error（legacy functions-area-bottom 同型） */
+@mixin modal-functions-area-bottom-layout {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 15px 10px 0;
+    white-space: nowrap;
+    box-sizing: border-box;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    text-align: end;
+    overflow: visible;
+
+    button {
+        vertical-align: middle;
+    }
+
+    > button.btn-error {
+        position: absolute;
+        top: -10px;
+        left: 15px;
+        right: auto;
+        bottom: auto;
+        z-index: 2;
+    }
+
+    .button-group {
+        display: inline-flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 7px;
+        margin-left: auto;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+/** モーダル本文下 — c-error（計算リンク直下・左寄せ） */
+@mixin modal-functions-area-content-layout {
+    position: relative;
+    display: inline-block;
+    width: fit-content;
+    max-width: 100%;
+    min-height: 24px;
+    margin: 10px 0 2px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    overflow: visible;
+    text-align: start;
+
+    > button.btn-error {
+        position: static;
+        left: auto;
+        bottom: auto;
+        top: auto;
+        margin: 0;
+        vertical-align: middle;
+    }
+}
+
+@mixin functions-area-shell {
+    div#master-wrapper div#master-content {
+        div[id^='functions-area'],
+        .functions-area {
+            @include functions-area-layout;
+        }
+
+        > div.one-panel,
+        > div.once-panel,
+        > div.single-panel {
+            div[id^='functions-area'],
+            .functions-area {
+                padding-left: 0;
+                padding-right: 0;
+            }
+        }
+
+        > div.two-panel {
+            div[id^='functions-area'],
+            .functions-area {
+                margin-top: 20px !important;
+
+                .pg-name span {
+                    font-size: 18px;
+                    font-weight: 500;
+                }
+            }
+        }
+
+        > div[id^='functions-area']:not(:last-child),
+        > .functions-area:not(:last-child) {
+            border-bottom: solid 1px $frame_border_color;
+        }
+
+        div[id^='functions-area-bottom'],
+        .functions-area-bottom {
+            @include functions-area-bottom-layout;
+        }
+    }
+
+    div#master-wrapper.modal {
+        > div[id^='functions-area-bottom'],
+        > .functions-area-bottom {
+            text-align: center;
+            border-top: solid 1px $frame_border_color;
+
+            > button {
+                vertical-align: middle;
+            }
+        }
+    }
+}

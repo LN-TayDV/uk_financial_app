@@ -1,0 +1,1035 @@
+{
+  "n_plain": 0,
+  "n_stub": 33,
+  "n_setting_n16": 0,
+  "n_jargon": 103,
+  "n_hex": 0,
+  "n_modal_stub": 45,
+  "n_blank": 0,
+  "n_deadish": 5,
+  "plain_table": [],
+  "stub_js": [
+    {
+      "fin": "FIN011",
+      "spa": "MAIN-CFO-04",
+      "role": "rehearsal",
+      "js": 201
+    },
+    {
+      "fin": "FIN048",
+      "spa": "OBSERVE-00",
+      "role": "chrome",
+      "js": 238
+    },
+    {
+      "fin": "FIN047",
+      "spa": "UI-PERIOD-BAR",
+      "role": "chrome",
+      "js": 241
+    },
+    {
+      "fin": "FIN008A",
+      "spa": "FIN008A",
+      "role": "?",
+      "js": 260
+    },
+    {
+      "fin": "FIN008B",
+      "spa": "FIN008B",
+      "role": "?",
+      "js": 260
+    },
+    {
+      "fin": "FIN008C",
+      "spa": "FIN008C",
+      "role": "?",
+      "js": 260
+    },
+    {
+      "fin": "FIN008D",
+      "spa": "FIN008D",
+      "role": "?",
+      "js": 260
+    },
+    {
+      "fin": "FIN010A",
+      "spa": "FIN010A",
+      "role": "?",
+      "js": 260
+    },
+    {
+      "fin": "FIN010B",
+      "spa": "FIN010B",
+      "role": "?",
+      "js": 260
+    },
+    {
+      "fin": "FIN010C",
+      "spa": "FIN010C",
+      "role": "?",
+      "js": 260
+    },
+    {
+      "fin": "FIN010D",
+      "spa": "FIN010D",
+      "role": "?",
+      "js": 260
+    },
+    {
+      "fin": "FIN011A",
+      "spa": "FIN011A",
+      "role": "?",
+      "js": 260
+    },
+    {
+      "fin": "FIN011B",
+      "spa": "FIN011B",
+      "role": "?",
+      "js": 260
+    },
+    {
+      "fin": "FIN011C",
+      "spa": "FIN011C",
+      "role": "?",
+      "js": 260
+    },
+    {
+      "fin": "FIN011D",
+      "spa": "FIN011D",
+      "role": "?",
+      "js": 260
+    },
+    {
+      "fin": "FIN013A",
+      "spa": "FIN013A",
+      "role": "?",
+      "js": 260
+    },
+    {
+      "fin": "FIN013B",
+      "spa": "FIN013B",
+      "role": "?",
+      "js": 260
+    },
+    {
+      "fin": "FIN013C",
+      "spa": "FIN013C",
+      "role": "?",
+      "js": 260
+    },
+    {
+      "fin": "FIN013D",
+      "spa": "FIN013D",
+      "role": "?",
+      "js": 260
+    },
+    {
+      "fin": "FIN014A",
+      "spa": "FIN014A",
+      "role": "?",
+      "js": 260
+    },
+    {
+      "fin": "FIN014B",
+      "spa": "FIN014B",
+      "role": "?",
+      "js": 260
+    },
+    {
+      "fin": "FIN014C",
+      "spa": "FIN014C",
+      "role": "?",
+      "js": 260
+    },
+    {
+      "fin": "FIN014D",
+      "spa": "FIN014D",
+      "role": "?",
+      "js": 260
+    },
+    {
+      "fin": "FIN015A",
+      "spa": "FIN015A",
+      "role": "?",
+      "js": 260
+    },
+    {
+      "fin": "FIN015B",
+      "spa": "FIN015B",
+      "role": "?",
+      "js": 260
+    },
+    {
+      "fin": "FIN015C",
+      "spa": "FIN015C",
+      "role": "?",
+      "js": 260
+    },
+    {
+      "fin": "FIN015D",
+      "spa": "FIN015D",
+      "role": "?",
+      "js": 260
+    },
+    {
+      "fin": "FIN016A",
+      "spa": "FIN016A",
+      "role": "?",
+      "js": 260
+    },
+    {
+      "fin": "FIN016B",
+      "spa": "FIN016B",
+      "role": "?",
+      "js": 260
+    },
+    {
+      "fin": "FIN016C",
+      "spa": "FIN016C",
+      "role": "?",
+      "js": 260
+    },
+    {
+      "fin": "FIN016D",
+      "spa": "FIN016D",
+      "role": "?",
+      "js": 260
+    },
+    {
+      "fin": "FIN019D",
+      "spa": "FIN019D",
+      "role": "?",
+      "js": 486
+    },
+    {
+      "fin": "FIN012D",
+      "spa": "FIN012D",
+      "role": "?",
+      "js": 582
+    }
+  ],
+  "setting_layout_fail": [],
+  "jargon_l1": [
+    {
+      "fin": "FIN001",
+      "spa": "HOME-00",
+      "term": "asOf"
+    },
+    {
+      "fin": "FIN001",
+      "spa": "HOME-00",
+      "term": "dscr"
+    },
+    {
+      "fin": "FIN001",
+      "spa": "HOME-00",
+      "term": "TruthStore"
+    },
+    {
+      "fin": "FIN001A",
+      "spa": "FIN001A",
+      "term": "DSCR"
+    },
+    {
+      "fin": "FIN001B",
+      "spa": "FIN001B",
+      "term": "DSCR"
+    },
+    {
+      "fin": "FIN001C",
+      "spa": "FIN001C",
+      "term": "DSCR"
+    },
+    {
+      "fin": "FIN001C",
+      "spa": "FIN001C",
+      "term": "asof"
+    },
+    {
+      "fin": "FIN001D",
+      "spa": "FIN001D",
+      "term": "asof"
+    },
+    {
+      "fin": "FIN001D",
+      "spa": "FIN001D",
+      "term": "DSCR"
+    },
+    {
+      "fin": "FIN002",
+      "spa": "MAIN-CF-01",
+      "term": "asOf"
+    },
+    {
+      "fin": "FIN002",
+      "spa": "MAIN-CF-01",
+      "term": "recon"
+    },
+    {
+      "fin": "FIN002B",
+      "spa": "FIN002B",
+      "term": "TruthStore"
+    },
+    {
+      "fin": "FIN002C",
+      "spa": "FIN002C",
+      "term": "asof"
+    },
+    {
+      "fin": "FIN002D",
+      "spa": "FIN002D",
+      "term": "asof"
+    },
+    {
+      "fin": "FIN003",
+      "spa": "MAIN-CF-02",
+      "term": "asOf"
+    },
+    {
+      "fin": "FIN003B",
+      "spa": "FIN003B",
+      "term": "TruthStore"
+    },
+    {
+      "fin": "FIN003C",
+      "spa": "FIN003C",
+      "term": "asof"
+    },
+    {
+      "fin": "FIN003D",
+      "spa": "FIN003D",
+      "term": "asof"
+    },
+    {
+      "fin": "FIN004",
+      "spa": "MAIN-CF-03",
+      "term": "asOf"
+    },
+    {
+      "fin": "FIN004B",
+      "spa": "FIN004B",
+      "term": "TruthStore"
+    },
+    {
+      "fin": "FIN004C",
+      "spa": "FIN004C",
+      "term": "asof"
+    },
+    {
+      "fin": "FIN004D",
+      "spa": "FIN004D",
+      "term": "asof"
+    },
+    {
+      "fin": "FIN005B",
+      "spa": "FIN005B",
+      "term": "TruthStore"
+    },
+    {
+      "fin": "FIN005C",
+      "spa": "FIN005C",
+      "term": "asof"
+    },
+    {
+      "fin": "FIN005D",
+      "spa": "FIN005D",
+      "term": "asof"
+    },
+    {
+      "fin": "FIN006",
+      "spa": "MAIN-APAR-01",
+      "term": "asOf"
+    },
+    {
+      "fin": "FIN006A",
+      "spa": "FIN006A",
+      "term": "asof"
+    },
+    {
+      "fin": "FIN006B",
+      "spa": "FIN006B",
+      "term": "TruthStore"
+    },
+    {
+      "fin": "FIN006C",
+      "spa": "FIN006C",
+      "term": "asof"
+    },
+    {
+      "fin": "FIN006D",
+      "spa": "FIN006D",
+      "term": "asof"
+    },
+    {
+      "fin": "FIN007",
+      "spa": "MAIN-APAR-02",
+      "term": "asOf"
+    },
+    {
+      "fin": "FIN007B",
+      "spa": "FIN007B",
+      "term": "TruthStore"
+    },
+    {
+      "fin": "FIN007C",
+      "spa": "FIN007C",
+      "term": "asof"
+    },
+    {
+      "fin": "FIN007D",
+      "spa": "FIN007D",
+      "term": "asof"
+    },
+    {
+      "fin": "FIN008",
+      "spa": "MAIN-CFO-01",
+      "term": "asOf"
+    },
+    {
+      "fin": "FIN008",
+      "spa": "MAIN-CFO-01",
+      "term": "WACC"
+    },
+    {
+      "fin": "FIN009",
+      "spa": "MAIN-CFO-02",
+      "term": "asOf"
+    },
+    {
+      "fin": "FIN009",
+      "spa": "MAIN-CFO-02",
+      "term": "DSCR"
+    },
+    {
+      "fin": "FIN009",
+      "spa": "MAIN-CFO-02",
+      "term": "headroom"
+    },
+    {
+      "fin": "FIN009A",
+      "spa": "FIN009A",
+      "term": "asof"
+    },
+    {
+      "fin": "FIN009A",
+      "spa": "FIN009A",
+      "term": "dscr"
+    },
+    {
+      "fin": "FIN009B",
+      "spa": "FIN009B",
+      "term": "dscr"
+    },
+    {
+      "fin": "FIN009C",
+      "spa": "FIN009C",
+      "term": "asof"
+    },
+    {
+      "fin": "FIN009C",
+      "spa": "FIN009C",
+      "term": "DSCR"
+    },
+    {
+      "fin": "FIN009D",
+      "spa": "FIN009D",
+      "term": "DSCR"
+    },
+    {
+      "fin": "FIN009D",
+      "spa": "FIN009D",
+      "term": "asof"
+    },
+    {
+      "fin": "FIN010",
+      "spa": "MAIN-CFO-03",
+      "term": "WACC"
+    },
+    {
+      "fin": "FIN011",
+      "spa": "MAIN-CFO-04",
+      "term": "WACC"
+    },
+    {
+      "fin": "FIN011",
+      "spa": "MAIN-CFO-04",
+      "term": "dscr"
+    },
+    {
+      "fin": "FIN012",
+      "spa": "MAIN-CFO-05",
+      "term": "DSCR"
+    },
+    {
+      "fin": "FIN012A",
+      "spa": "FIN012A",
+      "term": "DSCR"
+    },
+    {
+      "fin": "FIN012B",
+      "spa": "FIN012B",
+      "term": "DSCR"
+    },
+    {
+      "fin": "FIN012C",
+      "spa": "FIN012C",
+      "term": "asof"
+    },
+    {
+      "fin": "FIN012C",
+      "spa": "FIN012C",
+      "term": "DSCR"
+    },
+    {
+      "fin": "FIN012D",
+      "spa": "FIN012D",
+      "term": "DSCR"
+    },
+    {
+      "fin": "FIN013",
+      "spa": "MAIN-CFO-06",
+      "term": "WACC"
+    },
+    {
+      "fin": "FIN014",
+      "spa": "MAIN-CFO-07",
+      "term": "WACC"
+    },
+    {
+      "fin": "FIN015",
+      "spa": "MAIN-CFO-08",
+      "term": "asOf"
+    },
+    {
+      "fin": "FIN015",
+      "spa": "MAIN-CFO-08",
+      "term": "DSCR"
+    },
+    {
+      "fin": "FIN017",
+      "spa": "MAIN-DATA-01",
+      "term": "publish"
+    },
+    {
+      "fin": "FIN017",
+      "spa": "MAIN-DATA-01",
+      "term": "asof"
+    },
+    {
+      "fin": "FIN018",
+      "spa": "MAIN-DATA-02",
+      "term": "publish"
+    },
+    {
+      "fin": "FIN019",
+      "spa": "MAIN-DATA-03",
+      "term": "asOf"
+    },
+    {
+      "fin": "FIN019",
+      "spa": "MAIN-DATA-03",
+      "term": "publish"
+    },
+    {
+      "fin": "FIN019A",
+      "spa": "FIN019A",
+      "term": "asof"
+    },
+    {
+      "fin": "FIN019C",
+      "spa": "FIN019C",
+      "term": "asof"
+    },
+    {
+      "fin": "FIN020",
+      "spa": "MAIN-DATA-04",
+      "term": "ERP"
+    },
+    {
+      "fin": "FIN020",
+      "spa": "MAIN-DATA-04",
+      "term": "publish"
+    },
+    {
+      "fin": "FIN020",
+      "spa": "MAIN-DATA-04",
+      "term": "asof"
+    },
+    {
+      "fin": "FIN021",
+      "spa": "MAIN-DATA-05",
+      "term": "publish"
+    },
+    {
+      "fin": "FIN022",
+      "spa": "MAIN-DATA-06",
+      "term": "asOf"
+    },
+    {
+      "fin": "FIN022",
+      "spa": "MAIN-DATA-06",
+      "term": "publish"
+    },
+    {
+      "fin": "FIN023",
+      "spa": "MAIN-GOV-01",
+      "term": "asof"
+    },
+    {
+      "fin": "FIN023",
+      "spa": "MAIN-GOV-01",
+      "term": "WACC"
+    },
+    {
+      "fin": "FIN024",
+      "spa": "MAIN-FORM-01",
+      "term": "asof"
+    },
+    {
+      "fin": "FIN024",
+      "spa": "MAIN-FORM-01",
+      "term": "CAPM"
+    },
+    {
+      "fin": "FIN024",
+      "spa": "MAIN-FORM-01",
+      "term": "WACC"
+    },
+    {
+      "fin": "FIN024",
+      "spa": "MAIN-FORM-01",
+      "term": "DSCR"
+    },
+    {
+      "fin": "FIN025",
+      "spa": "MAIN-FORM-02",
+      "term": "asof"
+    },
+    {
+      "fin": "FIN027",
+      "spa": "SET-CF-01",
+      "term": "asof"
+    },
+    {
+      "fin": "FIN028",
+      "spa": "SET-CF-02",
+      "term": "asof"
+    },
+    {
+      "fin": "FIN030",
+      "spa": "SET-CFO-01",
+      "term": "wacc"
+    },
+    {
+      "fin": "FIN030",
+      "spa": "SET-CFO-01",
+      "term": "Rf"
+    },
+    {
+      "fin": "FIN030",
+      "spa": "SET-CFO-01",
+      "term": "CAPM"
+    },
+    {
+      "fin": "FIN031",
+      "spa": "SET-CFO-02",
+      "term": "bankCode"
+    },
+    {
+      "fin": "FIN031",
+      "spa": "SET-CFO-02",
+      "term": "asof"
+    },
+    {
+      "fin": "FIN031",
+      "spa": "SET-CFO-02",
+      "term": "DSCR"
+    },
+    {
+      "fin": "FIN031",
+      "spa": "SET-CFO-02",
+      "term": "headroom"
+    },
+    {
+      "fin": "FIN034",
+      "spa": "SET-APAR-01",
+      "term": "asof"
+    },
+    {
+      "fin": "FIN035",
+      "spa": "SET-DATA-01",
+      "term": "asof"
+    },
+    {
+      "fin": "FIN036",
+      "spa": "SET-DATA-02",
+      "term": "asof"
+    },
+    {
+      "fin": "FIN037",
+      "spa": "SET-DATA-03",
+      "term": "asof"
+    },
+    {
+      "fin": "FIN037",
+      "spa": "SET-DATA-03",
+      "term": "publish"
+    },
+    {
+      "fin": "FIN037",
+      "spa": "SET-DATA-03",
+      "term": "recon"
+    },
+    {
+      "fin": "FIN038",
+      "spa": "SET-SYS-01",
+      "term": "asof"
+    },
+    {
+      "fin": "FIN039",
+      "spa": "SET-SYS-02",
+      "term": "asof"
+    },
+    {
+      "fin": "FIN039",
+      "spa": "SET-SYS-02",
+      "term": "WACC"
+    },
+    {
+      "fin": "FIN040",
+      "spa": "SET-SYS-03",
+      "term": "asof"
+    },
+    {
+      "fin": "FIN041",
+      "spa": "SET-SYS-04",
+      "term": "asof"
+    },
+    {
+      "fin": "FIN042",
+      "spa": "SET-SYS-05",
+      "term": "asof"
+    },
+    {
+      "fin": "FIN043",
+      "spa": "SET-SYS-07",
+      "term": "asof"
+    },
+    {
+      "fin": "FIN044",
+      "spa": "SET-FORM-01",
+      "term": "asof"
+    },
+    {
+      "fin": "FIN045",
+      "spa": "SET-FORM-02",
+      "term": "asof"
+    }
+  ],
+  "hex_style": [],
+  "modal_stub": [
+    {
+      "fin": "FIN008A",
+      "spa": "FIN008A",
+      "js": 260,
+      "parent": "FIN008"
+    },
+    {
+      "fin": "FIN008B",
+      "spa": "FIN008B",
+      "js": 260,
+      "parent": "FIN008"
+    },
+    {
+      "fin": "FIN008C",
+      "spa": "FIN008C",
+      "js": 260,
+      "parent": "FIN008"
+    },
+    {
+      "fin": "FIN008D",
+      "spa": "FIN008D",
+      "js": 260,
+      "parent": "FIN008"
+    },
+    {
+      "fin": "FIN010A",
+      "spa": "FIN010A",
+      "js": 260,
+      "parent": "FIN010"
+    },
+    {
+      "fin": "FIN010B",
+      "spa": "FIN010B",
+      "js": 260,
+      "parent": "FIN010"
+    },
+    {
+      "fin": "FIN010C",
+      "spa": "FIN010C",
+      "js": 260,
+      "parent": "FIN010"
+    },
+    {
+      "fin": "FIN010D",
+      "spa": "FIN010D",
+      "js": 260,
+      "parent": "FIN010"
+    },
+    {
+      "fin": "FIN011A",
+      "spa": "FIN011A",
+      "js": 260,
+      "parent": "FIN011"
+    },
+    {
+      "fin": "FIN011B",
+      "spa": "FIN011B",
+      "js": 260,
+      "parent": "FIN011"
+    },
+    {
+      "fin": "FIN011C",
+      "spa": "FIN011C",
+      "js": 260,
+      "parent": "FIN011"
+    },
+    {
+      "fin": "FIN011D",
+      "spa": "FIN011D",
+      "js": 260,
+      "parent": "FIN011"
+    },
+    {
+      "fin": "FIN013A",
+      "spa": "FIN013A",
+      "js": 260,
+      "parent": "FIN013"
+    },
+    {
+      "fin": "FIN013B",
+      "spa": "FIN013B",
+      "js": 260,
+      "parent": "FIN013"
+    },
+    {
+      "fin": "FIN013C",
+      "spa": "FIN013C",
+      "js": 260,
+      "parent": "FIN013"
+    },
+    {
+      "fin": "FIN013D",
+      "spa": "FIN013D",
+      "js": 260,
+      "parent": "FIN013"
+    },
+    {
+      "fin": "FIN014A",
+      "spa": "FIN014A",
+      "js": 260,
+      "parent": "FIN014"
+    },
+    {
+      "fin": "FIN014B",
+      "spa": "FIN014B",
+      "js": 260,
+      "parent": "FIN014"
+    },
+    {
+      "fin": "FIN014C",
+      "spa": "FIN014C",
+      "js": 260,
+      "parent": "FIN014"
+    },
+    {
+      "fin": "FIN014D",
+      "spa": "FIN014D",
+      "js": 260,
+      "parent": "FIN014"
+    },
+    {
+      "fin": "FIN015A",
+      "spa": "FIN015A",
+      "js": 260,
+      "parent": "FIN015"
+    },
+    {
+      "fin": "FIN015B",
+      "spa": "FIN015B",
+      "js": 260,
+      "parent": "FIN015"
+    },
+    {
+      "fin": "FIN015C",
+      "spa": "FIN015C",
+      "js": 260,
+      "parent": "FIN015"
+    },
+    {
+      "fin": "FIN015D",
+      "spa": "FIN015D",
+      "js": 260,
+      "parent": "FIN015"
+    },
+    {
+      "fin": "FIN016A",
+      "spa": "FIN016A",
+      "js": 260,
+      "parent": "FIN016"
+    },
+    {
+      "fin": "FIN016B",
+      "spa": "FIN016B",
+      "js": 260,
+      "parent": "FIN016"
+    },
+    {
+      "fin": "FIN016C",
+      "spa": "FIN016C",
+      "js": 260,
+      "parent": "FIN016"
+    },
+    {
+      "fin": "FIN016D",
+      "spa": "FIN016D",
+      "js": 260,
+      "parent": "FIN016"
+    },
+    {
+      "fin": "FIN019D",
+      "spa": "FIN019D",
+      "js": 486,
+      "parent": "FIN019"
+    },
+    {
+      "fin": "FIN012D",
+      "spa": "FIN012D",
+      "js": 582,
+      "parent": "FIN012"
+    },
+    {
+      "fin": "FIN001A",
+      "spa": "FIN001A",
+      "js": 868,
+      "parent": "FIN001"
+    },
+    {
+      "fin": "FIN002A",
+      "spa": "FIN002A",
+      "js": 868,
+      "parent": "FIN002"
+    },
+    {
+      "fin": "FIN003A",
+      "spa": "FIN003A",
+      "js": 868,
+      "parent": "FIN003"
+    },
+    {
+      "fin": "FIN004A",
+      "spa": "FIN004A",
+      "js": 868,
+      "parent": "FIN004"
+    },
+    {
+      "fin": "FIN005A",
+      "spa": "FIN005A",
+      "js": 868,
+      "parent": "FIN005"
+    },
+    {
+      "fin": "FIN007A",
+      "spa": "FIN007A",
+      "js": 868,
+      "parent": "FIN007"
+    },
+    {
+      "fin": "FIN001D",
+      "spa": "FIN001D",
+      "js": 886,
+      "parent": "FIN001"
+    },
+    {
+      "fin": "FIN002D",
+      "spa": "FIN002D",
+      "js": 886,
+      "parent": "FIN002"
+    },
+    {
+      "fin": "FIN003D",
+      "spa": "FIN003D",
+      "js": 886,
+      "parent": "FIN003"
+    },
+    {
+      "fin": "FIN004D",
+      "spa": "FIN004D",
+      "js": 886,
+      "parent": "FIN004"
+    },
+    {
+      "fin": "FIN006D",
+      "spa": "FIN006D",
+      "js": 886,
+      "parent": "FIN006"
+    },
+    {
+      "fin": "FIN007D",
+      "spa": "FIN007D",
+      "js": 886,
+      "parent": "FIN007"
+    },
+    {
+      "fin": "FIN009D",
+      "spa": "FIN009D",
+      "js": 886,
+      "parent": "FIN009"
+    },
+    {
+      "fin": "FIN019A",
+      "spa": "FIN019A",
+      "js": 928,
+      "parent": "FIN019"
+    },
+    {
+      "fin": "FIN012A",
+      "spa": "FIN012A",
+      "js": 939,
+      "parent": "FIN012"
+    }
+  ],
+  "blank_surface": [],
+  "dead_button_suspect": [
+    {
+      "fin": "FIN008",
+      "spa": "MAIN-CFO-01",
+      "js": 1278,
+      "buttons": 12
+    },
+    {
+      "fin": "FIN011",
+      "spa": "MAIN-CFO-04",
+      "js": 201,
+      "buttons": 11
+    },
+    {
+      "fin": "FIN047",
+      "spa": "UI-PERIOD-BAR",
+      "js": 241,
+      "buttons": 6
+    },
+    {
+      "fin": "FIN016",
+      "spa": "MAIN-CFO-09",
+      "js": 1305,
+      "buttons": 5
+    },
+    {
+      "fin": "FIN013",
+      "spa": "MAIN-CFO-06",
+      "js": 1396,
+      "buttons": 3
+    }
+  ]
+}

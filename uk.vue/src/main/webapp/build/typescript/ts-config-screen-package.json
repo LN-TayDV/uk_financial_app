@@ -1,0 +1,25 @@
+{
+  "extends": "./ts-config-screen.json",
+  "compilerOptions": {
+    "baseUrl": "../.."
+  },
+  "include": [
+    "../../screen-runtime/index.ts",
+    "../../screen-runtime/src/**/*.ts",
+    "../../screen-runtime/src/**/*.vue",
+    "../../screen-runtime/types/ambient.d.ts",
+    "../../screen-runtime/types/screen-bean-ids.d.ts",
+    "../../screen-runtime/types/**/*.generated.ts",
+    "./env-screen.d.ts",
+    "../../vue-ui/types/env.d.ts",
+    "../../vue-ui/types/vue-input-intellij.d.ts",
+    "../../config/global-components.d.ts",
+    "../../vue-ui/src/vue/global-components.d.ts",
+    "../../vue-ui/src/vue/grid/vue-component-shims.d.ts"
+  ],
+  "exclude": [
+    "../../screen-runtime/dist/**",
+    "../../screen-runtime/.generated/**",
+    "../../screen-runtime/test/**"
+  ]
+}

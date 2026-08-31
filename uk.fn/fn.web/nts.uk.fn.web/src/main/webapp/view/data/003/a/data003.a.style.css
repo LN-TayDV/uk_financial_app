@@ -1,0 +1,61 @@
+/* DATA003_A — Pattern A+tabs · full-width desk · no letterbox */
+
+.data003-a-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-gap-sm, 12px);
+    width: 100%;
+    max-width: none;
+}
+
+.data003-a-criteria {
+    margin-bottom: 4px;
+}
+
+.data003-a-criteria__meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--uk-app-text-muted, #6b7280);
+}
+
+.data003-a-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+    font-size: 0.88rem;
+    color: #374151;
+    margin: 0 0 8px;
+}
+
+.data003-a-summary__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.data003-a-summary__item.is-warn {
+    color: #92400e;
+    font-weight: 600;
+}
+
+.data003-a-section {
+    width: 100%;
+    margin-bottom: 8px;
+}
+
+.data003-a-filter {
+    display: flex;
+    align-items: center;
+    gap: var(--uk-app-gap-xs, 8px);
+    margin-bottom: 10px;
+}
+
+.data003-a-grid-host {
+    width: 100%;
+    max-width: none;
+}

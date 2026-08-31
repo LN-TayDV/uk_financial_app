@@ -1,0 +1,116 @@
+/**
+ * App workspace — sidebar + main (chung mọi màn Vue)
+ * Dùng kèm AppWorkspaceLayout (@common/screen)
+ */
+@use './theme/hr-mixins' as hr-mixins;
+
+.app-workspace {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    align-items: stretch;
+    background: var(--uk-app-canvas, #f5f5f5);
+}
+
+.app-workspace__sidebar {
+    flex: 0 0 260px;
+    width: 260px;
+    min-height: 0;
+    align-self: stretch;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+
+    /* Slot sidebar tự quản scroll bên trong (vd. catalog-nav__scroll) */
+    > * {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+.app-workspace__main {
+    flex: 1 1 0%;
+    min-width: 0;
+    min-height: 0;
+    align-self: stretch;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Pane mode — scroll toàn bộ cột main (màn đơn giản / mini demo) */
+.app-workspace__scroll {
+    flex: 1 1 0%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    @include hr-mixins.hr-scrollbar-inset-contained;
+}
+
+/* Inner scroll — host bên trong panel; lớp ngoài không cuộn */
+.app-workspace__scroll-host {
+    flex: 1 1 0%;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    @include hr-mixins.hr-scrollbar-inset-contained;
+}
+
+.app-workspace__scroll--delegated,
+.app-workspace__scroll:has(.app-workspace__scroll-host) {
+    overflow: hidden;
+}
+
+.app-workspace__scroll--delegated > :not(.app-workspace__footer) {
+    flex: 1 1 0%;
+    min-height: 0;
+    min-width: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.app-workspace__footer {
+    flex: 0 0 auto;
+}
+
+/* Panel có head cố định + scroll-host — flex column full height */
+.component-catalog-shell:has(.app-workspace__scroll-host) {
+    overflow: hidden;
+}
+
+/* Alias tương thích catalog cũ */
+.catalog-workspace {
+    @extend .app-workspace;
+}
+
+.catalog-side-menu {
+    @extend .app-workspace__sidebar;
+}
+
+.catalog-content {
+    @extend .app-workspace__main;
+}
+
+@keyframes app-workspace-flash {
+    0%,
+    100% {
+        background-color: transparent;
+    }
+
+    50% {
+        background-color: #fef9c3;
+    }
+}
+
+.catalog-link.active.flash {
+    animation: app-workspace-flash 1.1s ease-out 1;
+}

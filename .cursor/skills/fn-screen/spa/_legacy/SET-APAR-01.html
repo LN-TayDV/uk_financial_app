@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SET-APAR-01 — Hạn mức tín dụng &amp; kỳ hạn</title>
+  <link rel="stylesheet" href="../_shared/app-ui.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="logo" href="../HOME-00/index.html">Decision Analytics<small>49 màn · UI mock</small></a>
+    <div class="nav-group">Hub</div>
+    <a class="nav-item" href="../HOME-00/index.html">HOME-00</a>
+    <div class="nav-group">Phân tích CFO</div>
+    <a class="nav-item" href="../MAIN-CFO-01/index.html">MAIN-CFO-01</a>
+    <a class="nav-item" href="../MAIN-CFO-02/index.html">MAIN-CFO-02</a>
+    <a class="nav-item" href="../MAIN-CFO-03/index.html">MAIN-CFO-03</a>
+    <a class="nav-item" href="../MAIN-CFO-04/index.html">MAIN-CFO-04</a>
+    <a class="nav-item" href="../MAIN-CFO-05/index.html">MAIN-CFO-05</a>
+    <a class="nav-item" href="../MAIN-CFO-06/index.html">MAIN-CFO-06</a>
+    <a class="nav-item" href="../MAIN-CFO-07/index.html">MAIN-CFO-07</a>
+    <a class="nav-item" href="../MAIN-CFO-08/index.html">MAIN-CFO-08</a>
+    <a class="nav-item" href="../MAIN-CFO-09/index.html">MAIN-CFO-09</a>
+    <a class="nav-item" href="../SET-CFO-01/index.html">SET-CFO-01</a>
+    <a class="nav-item" href="../SET-CFO-02/index.html">SET-CFO-02</a>
+    <a class="nav-item" href="../SET-CFO-03/index.html">SET-CFO-03</a>
+    <a class="nav-item" href="../SET-CFO-04/index.html">SET-CFO-04</a>
+    <div class="nav-group">Dòng tiền (CF)</div>
+    <a class="nav-item" href="../MAIN-CF-01/index.html">MAIN-CF-01</a>
+    <a class="nav-item" href="../MAIN-CF-02/index.html">MAIN-CF-02</a>
+    <a class="nav-item" href="../MAIN-CF-03/index.html">MAIN-CF-03</a>
+    <a class="nav-item" href="../MAIN-CF-04/index.html">MAIN-CF-04</a>
+    <a class="nav-item" href="../SET-CF-01/index.html">SET-CF-01</a>
+    <a class="nav-item" href="../SET-CF-02/index.html">SET-CF-02</a>
+    <a class="nav-item" href="../SET-CF-03/index.html">SET-CF-03</a>
+    <div class="nav-group">Công nợ (APAR)</div>
+    <a class="nav-item" href="../MAIN-APAR-01/index.html">MAIN-APAR-01</a>
+    <a class="nav-item" href="../MAIN-APAR-02/index.html">MAIN-APAR-02</a>
+    <a class="nav-item active" href="../SET-APAR-01/index.html">SET-APAR-01</a>
+    <div class="nav-group">Nguồn dữ liệu (DATA)</div>
+    <a class="nav-item" href="../MAIN-DATA-01/index.html">MAIN-DATA-01</a>
+    <a class="nav-item" href="../MAIN-DATA-02/index.html">MAIN-DATA-02</a>
+    <a class="nav-item" href="../MAIN-DATA-03/index.html">MAIN-DATA-03</a>
+    <a class="nav-item" href="../MAIN-DATA-04/index.html">MAIN-DATA-04</a>
+    <a class="nav-item" href="../MAIN-DATA-05/index.html">MAIN-DATA-05</a>
+    <a class="nav-item" href="../MAIN-DATA-06/index.html">MAIN-DATA-06</a>
+    <a class="nav-item" href="../SET-DATA-01/index.html">SET-DATA-01</a>
+    <a class="nav-item" href="../SET-DATA-02/index.html">SET-DATA-02</a>
+    <a class="nav-item" href="../SET-DATA-03/index.html">SET-DATA-03</a>
+    <div class="nav-group">Công thức (FORM)</div>
+    <a class="nav-item" href="../MAIN-FORM-01/index.html">MAIN-FORM-01</a>
+    <a class="nav-item" href="../MAIN-FORM-02/index.html">MAIN-FORM-02</a>
+    <a class="nav-item" href="../SET-FORM-01/index.html">SET-FORM-01</a>
+    <a class="nav-item" href="../SET-FORM-02/index.html">SET-FORM-02</a>
+    <div class="nav-group">Quản trị số (GOV)</div>
+    <a class="nav-item" href="../MAIN-GOV-01/index.html">MAIN-GOV-01</a>
+    <a class="nav-item" href="../UI-EXPLAIN/index.html">UI-EXPLAIN</a>
+    <div class="nav-group">Cài đặt hệ thống (SYS)</div>
+    <a class="nav-item" href="../SET-SYS-01/index.html">SET-SYS-01</a>
+    <a class="nav-item" href="../SET-SYS-02/index.html">SET-SYS-02</a>
+    <a class="nav-item" href="../SET-SYS-03/index.html">SET-SYS-03</a>
+    <a class="nav-item" href="../SET-SYS-04/index.html">SET-SYS-04</a>
+    <a class="nav-item" href="../SET-SYS-05/index.html">SET-SYS-05</a>
+    <a class="nav-item" href="../SET-SYS-07/index.html">SET-SYS-07</a>
+    <div class="nav-group">Catalog</div>
+    <a class="nav-item" href="../index.html">Mục lục mocks</a>
+  </aside>
+  <div class="app">
+    <header class="topbar">
+      <div class="crumbs"><strong>Công ty TNHH Demo ABC</strong> · Cài đặt · SET-APAR-01</div>
+      <div class="right">
+        <a class="badge badge-muted" href="../SET-SYS-05/index.html" title="Đổi kỳ phân tích — SET-SYS-05">2026-Q2 ✎</a>
+        <span class="badge badge-cert">CERT-2026Q2-01</span>
+        <span>KTT</span>
+      </div>
+    </header>
+    <main class="content">
+      <div class="page-title">
+        <div>
+          <h1>SET-APAR-01 — Hạn mức tín dụng &amp; kỳ hạn</h1>
+          <p>Công nợ → Cài đặt → Hạn mức &amp; kỳ hạn · Chuẩn phân tuổi nợ 5 nhóm (chỉ đọc)</p>
+        </div>
+      </div>
+
+      <div class="tabs" id="setapar01-tabs">
+        <button class="tab active" data-tab="hanmuc">Hạn mức đối tác</button>
+        <button class="tab" data-tab="aging">Chuẩn phân tuổi nợ (chỉ đọc)</button>
+      </div>
+
+      <div id="panel-hanmuc" class="panel show">
+      <div class="card" style="margin-bottom:0.85rem">
+        <div class="card-h">Danh mục hạn mức
+          <span style="float:right;font-weight:400">
+            <button class="btn" type="button" id="setapar01-btn-add">Thêm đối tác</button>
+            <button class="btn" type="button" id="setapar01-btn-import">Nhập dữ liệu gốc</button>
+          </span>
+        </div>
+        <div class="card-b table-wrap">
+          <table class="data">
+            <thead>
+              <tr><th>Đối tác</th><th>Loại</th><th>Hạn mức</th><th>Số ngày nợ</th><th>% CK sớm</th><th>% cảnh báo</th><th></th></tr>
+            </thead>
+            <tbody id="setapar01-rows">
+              <tr data-name="Công ty TNHH Khách hàng A" data-loai="KH" data-hanmuc="500.000.000" data-songay="30" data-ck="2" data-canhbao="80"><td>Công ty TNHH Khách hàng A</td><td>KH</td><td class="num">500.000.000</td><td>30</td><td>2%</td><td>80%</td><td><button class="btn setapar01-edit" type="button">Sửa</button></td></tr>
+              <tr data-name="Delta Logistics" data-loai="KH" data-hanmuc="2.000.000.000" data-songay="45" data-ck="" data-canhbao="80"><td>Delta Logistics</td><td>KH</td><td class="num">2.000.000.000</td><td>45</td><td>—</td><td>80%</td><td><button class="btn setapar01-edit" type="button">Sửa</button></td></tr>
+              <tr data-name="Thép Miền Nam" data-loai="NCC" data-hanmuc="1.200.000.000" data-songay="30" data-ck="2" data-canhbao="85"><td>Thép Miền Nam</td><td>NCC</td><td class="num">1.200.000.000</td><td>30</td><td>2%</td><td>85%</td><td><button class="btn setapar01-edit" type="button">Sửa</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:0.85rem">
+        <div class="card-h">Lịch sử thay đổi hạn mức <span class="badge badge-muted">4 kỳ gần nhất</span></div>
+        <div class="card-b table-wrap">
+          <table class="data">
+            <thead>
+              <tr><th>Đối tác</th><th>2025-Q3</th><th>2025-Q4</th><th>2026-Q1</th><th>2026-Q2 (hiện tại)</th><th>Xu hướng</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Công ty TNHH Khách hàng A</td><td class="num">400.000.000</td><td class="num">400.000.000</td><td class="num">450.000.000</td><td class="num"><strong>500.000.000</strong></td><td class="pos">↑ +25% / 3 kỳ</td></tr>
+              <tr><td>Delta Logistics</td><td class="num">2.000.000.000</td><td class="num">2.000.000.000</td><td class="num">2.000.000.000</td><td class="num"><strong>2.000.000.000</strong></td><td>— không đổi</td></tr>
+              <tr><td>Thép Miền Nam</td><td class="num">1.000.000.000</td><td class="num">1.000.000.000</td><td class="num">1.100.000.000</td><td class="num"><strong>1.200.000.000</strong></td><td class="pos">↑ +20% / 3 kỳ</td></tr>
+            </tbody>
+          </table>
+          <p class="toolbar-note" style="margin-top:0.5rem">Delta Logistics giữ nguyên hạn mức 2,00 tỷ suốt 4 kỳ dù dư nợ quá hạn của đối tác này đang tăng (xem MAIN-APAR-01) — cân nhắc rà soát khi sửa đối tác.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h">Thêm / sửa đối tác</div>
+        <div class="card-b">
+          <div class="form-grid">
+            <div class="field"><label class="req">Đối tác</label><input type="text" id="setapar01-f-name" list="setapar01-doitac-list" value="Công ty TNHH Khách hàng A" /><datalist id="setapar01-doitac-list"><option value="Công ty TNHH Khách hàng A" /><option value="Delta Logistics" /><option value="Thép Miền Nam" /><option value="ABC Trading" /><option value="Sao Việt JSC" /><option value="Minh Phát Co." /><option value="Old Debt Co." /><option value="Green Build Ltd" /><option value="Vật tư Đông Á" /><option value="Điện lực EVN" /><option value="Hóa chất Pacific" /><option value="Logistics G7" /></datalist><div class="toolbar-note">Chọn từ danh sách đối tác đã có trên APAR-01/02 (Import DATA-04) — tránh gõ trùng tên gây lệch khi đối chiếu số liệu</div></div>
+            <div class="field"><label class="req">KH / NCC</label><select id="setapar01-f-loai"><option selected>Khách hàng (KH)</option><option>Nhà cung cấp (NCC)</option></select></div>
+            <div class="field"><label class="req">Hạn mức</label><input type="text" id="setapar01-f-hanmuc" value="500.000.000" class="num" /></div>
+            <div class="field"><label>Số ngày nợ</label><input type="text" id="setapar01-f-songay" value="30" /><div class="toolbar-note">Kỳ hạn tham chiếu — không đổi ngưỡng phân nhóm tuổi nợ</div></div>
+            <div class="field"><label>% CK sớm</label><input type="text" id="setapar01-f-ck" value="2" /></div>
+            <div class="field"><label>% cảnh báo</label><input type="text" id="setapar01-f-canhbao" value="80" /><div class="toolbar-note">Mặc định 80%</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-row" style="margin-top:1rem">
+        <button type="button" class="btn btn-primary" id="setapar01-btn-save">Lưu</button>
+        <button type="button" class="btn" id="setapar01-btn-cancel">Hủy</button>
+        <span id="setapar01-status" class="badge badge-muted" style="display:none"></span>
+      </div>
+      </div>
+
+      <div id="panel-aging" class="panel">
+      <div class="card">
+        <div class="card-h">Chuẩn phân tuổi nợ hệ thống <span class="badge badge-muted">G3 · cố định Giai đoạn 1</span></div>
+        <div class="card-b table-wrap">
+          <table class="data">
+            <thead>
+              <tr><th>Mã nhóm tuổi nợ</th><th>Nhãn VN</th><th>Số ngày quá hạn</th><th>Áp dụng</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>CURRENT</code></td><td>Trong hạn</td><td>≤ 0</td><td>Phải thu + Phải trả</td></tr>
+              <tr><td><code>PD1_30</code></td><td>Quá hạn 1–30 ngày</td><td>1–30</td><td>Phải thu + Phải trả</td></tr>
+              <tr><td><code>PD31_60</code></td><td>Quá hạn 31–60 ngày</td><td>31–60</td><td>Phải thu + Phải trả</td></tr>
+              <tr><td><code>PD61_90</code></td><td>Quá hạn 61–90 ngày</td><td>61–90</td><td>Phải thu + Phải trả</td></tr>
+              <tr><td><code>PD90P</code></td><td>Quá hạn &gt;90 ngày</td><td>&gt; 90</td><td>Phải thu + Phải trả</td></tr>
+            </tbody>
+          </table>
+          <p class="toolbar-note" style="margin-top:0.5rem">dpd (số ngày quá hạn) = Ngày hiện tại − Hạn thanh toán. Không chỉnh biên ở Giai đoạn 1 (dự kiến mở ở Giai đoạn 2)</p>
+        </div>
+      </div>
+      </div>
+    </main>
+  </div>
+  <a class="doc-link" href="./SPEC.md">SPEC.md</a>
+  <script>
+    (function () {
+      var tabRoot = document.getElementById('setapar01-tabs');
+      var panels = { hanmuc: document.getElementById('panel-hanmuc'), aging: document.getElementById('panel-aging') };
+      tabRoot.querySelectorAll('.tab').forEach(function (t) {
+        t.addEventListener('click', function () {
+          tabRoot.querySelectorAll('.tab').forEach(function (x) { x.classList.remove('active'); });
+          t.classList.add('active');
+          var mode = t.getAttribute('data-tab');
+          Object.keys(panels).forEach(function (k) { panels[k].classList.toggle('show', k === mode); });
+        });
+      });
+
+      var form = {
+        name: document.getElementById('setapar01-f-name'),
+        loai: document.getElementById('setapar01-f-loai'),
+        hanmuc: document.getElementById('setapar01-f-hanmuc'),
+        songay: document.getElementById('setapar01-f-songay'),
+        ck: document.getElementById('setapar01-f-ck'),
+        canhbao: document.getElementById('setapar01-f-canhbao')
+      };
+      var selectedRow = document.querySelector('#setapar01-rows tr');
+      var status = document.getElementById('setapar01-status');
+      function flash(msg) {
+        status.textContent = msg;
+        status.style.display = 'inline-block';
+        clearTimeout(flash._t);
+        flash._t = setTimeout(function () { status.style.display = 'none'; }, 3500);
+      }
+      function loadRow(row) {
+        form.name.value = row.getAttribute('data-name');
+        form.loai.value = row.getAttribute('data-loai') === 'KH' ? 'Khách hàng (KH)' : 'Nhà cung cấp (NCC)';
+        form.hanmuc.value = row.getAttribute('data-hanmuc');
+        form.songay.value = row.getAttribute('data-songay');
+        form.ck.value = row.getAttribute('data-ck');
+        form.canhbao.value = row.getAttribute('data-canhbao');
+      }
+      document.querySelectorAll('.setapar01-edit').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var row = btn.closest('tr');
+          loadRow(row);
+          selectedRow = row;
+          flash('Đã nạp đối tác "' + row.getAttribute('data-name') + '" vào biểu mẫu bên dưới');
+        });
+      });
+      document.getElementById('setapar01-btn-add').addEventListener('click', function () {
+        var name = window.prompt('Tên đối tác mới:', '');
+        if (!name) return;
+        var tbody = document.getElementById('setapar01-rows');
+        var tr = document.createElement('tr');
+        tr.setAttribute('data-name', name); tr.setAttribute('data-loai', 'KH'); tr.setAttribute('data-hanmuc', '0'); tr.setAttribute('data-songay', '30'); tr.setAttribute('data-ck', ''); tr.setAttribute('data-canhbao', '80');
+        tr.innerHTML = '<td>' + name + '</td><td>KH</td><td class="num">0</td><td>30</td><td>—</td><td>80%</td><td><button class="btn setapar01-edit" type="button">Sửa</button></td>';
+        tbody.appendChild(tr);
+        tr.querySelector('.setapar01-edit').addEventListener('click', function () { loadRow(tr); selectedRow = tr; flash('Đã nạp đối tác "' + name + '" vào biểu mẫu bên dưới'); });
+        loadRow(tr); selectedRow = tr;
+        flash('✓ Đã thêm đối tác "' + name + '" — đặt hạn mức rồi bấm Lưu');
+      });
+      document.getElementById('setapar01-btn-import').addEventListener('click', function () {
+        flash('Nhập dữ liệu gốc (bulk import) — tính năng P1, xem SPEC §12');
+      });
+      document.getElementById('setapar01-btn-save').addEventListener('click', function () {
+        if (selectedRow) {
+          selectedRow.setAttribute('data-name', form.name.value);
+          selectedRow.setAttribute('data-loai', form.loai.value.indexOf('KH') !== -1 ? 'KH' : 'NCC');
+          selectedRow.setAttribute('data-hanmuc', form.hanmuc.value);
+          selectedRow.setAttribute('data-songay', form.songay.value);
+          selectedRow.setAttribute('data-ck', form.ck.value);
+          selectedRow.setAttribute('data-canhbao', form.canhbao.value);
+          var c = selectedRow.children;
+          c[0].textContent = form.name.value;
+          c[1].textContent = form.loai.value.indexOf('KH') !== -1 ? 'KH' : 'NCC';
+          c[2].textContent = form.hanmuc.value;
+          c[3].textContent = form.songay.value;
+          c[4].textContent = form.ck.value ? form.ck.value + '%' : '—';
+          c[5].textContent = form.canhbao.value + '%';
+        }
+        flash('✓ Đã lưu hạn mức — MAIN-APAR-01/02 dùng ngưỡng mới ngay lần tải tiếp theo');
+      });
+      document.getElementById('setapar01-btn-cancel').addEventListener('click', function () {
+        if (selectedRow) loadRow(selectedRow);
+        flash('Đã hủy thay đổi');
+      });
+    })();
+  </script>
+</body>
+</html>

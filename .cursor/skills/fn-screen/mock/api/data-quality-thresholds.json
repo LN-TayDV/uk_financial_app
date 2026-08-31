@@ -1,0 +1,47 @@
+{
+  "$schema": "fd-api-fixture",
+  "endpoint": "GET /api/v1/data/quality/thresholds",
+  "note": "UI fixture · contract ổn định cho BE — GE-style quality gates + treasury materiality",
+  "asOf": "2026-07-11",
+  "periodId": "2026-Q2",
+  "data": {
+    "sourceClass": "D",
+    "source": "Treasury desk policy · GE expectation suite",
+    "how": "Stale-age per feed + GL↔bank materiality before Publish",
+    "quality": "exceeded",
+    "baseline": {
+      "staleBctcDays": 30,
+      "staleBankDays": 2,
+      "staleAparDays": 3,
+      "glBankMaterialityPct": 2.0,
+      "sourceClass": "D",
+      "bankSlaSourceClass": "B",
+      "bankSlaSource": "TT47 pattern · core banking feed SLA"
+    },
+    "effective": {
+      "staleBctcDays": 30,
+      "staleBankDays": 2,
+      "staleAparDays": 3,
+      "glBankMaterialityPct": 2.0,
+      "override": null,
+      "alertEmail": "ktt@demoabc.vn"
+    },
+    "live": {
+      "glBankVariancePct": 2.4,
+      "unmatchedTxn": 12,
+      "staleAccounts": [{ "bank": "BIDV", "asOf": "2026-07-09", "staleDays": 2 }],
+      "publishGate": "blocked",
+      "publishGateReasons": ["unmatched>0", "staleAccounts>0", "variance>materiality"]
+    },
+    "links": {
+      "feedsDecision": ["MAIN-DATA-03", "MAIN-CF-01"],
+      "fedByIntake": ["MAIN-DATA-01"],
+      "reconQueue": "GET /api/v1/data/bank/recon-queue",
+      "setting": ["SET-DATA-03"]
+    }
+  },
+  "errors": [
+    { "code": "ERR_PUBLISH_BLOCKED", "fields": ["glBankVariancePct", "staleAccounts"] },
+    { "code": "ERR_OVERRIDE_WITHOUT_BASELINE", "fields": ["effective.glBankMaterialityPct"] }
+  ]
+}

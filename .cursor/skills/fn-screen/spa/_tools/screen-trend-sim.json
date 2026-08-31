@@ -1,0 +1,98 @@
+{
+  "MAIN-CF-03": {
+    "trendTitle": "OCF / ICF / FCF đổi thế nào qua các năm?",
+    "trendNote": "Bảng RANGE 5Y và waterfall bên dưới cùng nguồn B03 minh họa — kiểm chứng vị thế ở trên.",
+    "simQuestion": "Nếu HĐKD chậm lại còn giữ được tiền cuối kỳ tăng không?",
+    "simNote": "Rehearsal có nhãn — không ghi TruthStore. Chi tiết dự báo tuần tại CF-02.",
+    "impactRows": [
+      ["OCF năm (minh họa)", "16,5 tỷ (2025)", "≈ 14 tỷ (−15%)", "Áp lực WC"],
+      ["Tiền cuối kỳ hướng", "Tăng dần", "Chậm hơn / đi ngang", "Cần CF-01"]
+    ],
+    "ctaHref": "#MAIN-CF-02",
+    "ctaLabel": "Xem dự báo 13 tuần (CF-02)"
+  },
+  "MAIN-CF-04": {
+    "trendTitle": "Exposure và hedge ratio đổi thế nào theo tháng?",
+    "trendNote": "Bảng 6 tháng và biểu đồ Exposure bên dưới — kiểm chứng vị thế FX.",
+    "simQuestion": "Nếu chưa hedge thêm 720k USD — rủi ro tỷ giá đổi thế nào?",
+    "simNote": "Rehearsal có nhãn · màn DEFER. Tham số TCTD tại SET-CF-03.",
+    "impactRows": [
+      ["Phần chưa hedge", "720.000 USD", "Giữ nguyên", "Rủi ro mở"],
+      ["Hedge ratio", "70%", "≈ 60% nếu không thêm", "Sát ngưỡng chính sách"]
+    ],
+    "ctaHref": "#SET-CF-03",
+    "ctaLabel": "Rà TCTD phái sinh (SET-CF-03)"
+  },
+  "MAIN-CFO-01": {
+    "trendTitle": "ROE và SGR lệch nhau thế nào qua 8 quý?",
+    "trendNote": "KPI và biểu đồ Dupont bên dưới cùng nguồn BCTC minh họa.",
+    "simQuestion": "Nếu biên LN giảm 1 điểm % — ROE và khoảng SGR đổi thế nào?",
+    "simNote": "Rehearsal có nhãn. Mô phỏng đa giả định tại CFO-04.",
+    "impactRows": [
+      ["Biên LN ròng", "8,2%", "≈ 7,2%", "−1 đ%"],
+      ["Áp lực vs SGR", "DT vượt +0,8 đ%", "Khoảng cách vốn rộng hơn", "Cần EFN"]
+    ],
+    "ctaHref": "#MAIN-CFO-04",
+    "ctaLabel": "Thử đa giả định (CFO-04)"
+  },
+  "MAIN-CFO-03": {
+    "trendTitle": "Dòng tiền dự án / NPV nhạy thế nào theo giả định?",
+    "trendNote": "Biểu đồ tích lũy và tab Kịch bản bên dưới — kiểm chứng biên an toàn NPV.",
+    "simQuestion": "Nếu doanh thu dự án kém hơn base — NPV còn dương không?",
+    "simNote": "Rehearsal có nhãn. Monte Carlo trên màn đã ước xác suất NPV&lt;0 ≈ 35%.",
+    "impactRows": [
+      ["NPV base", "+441 triệu", "Có thể &lt; 0", "Biên mỏng"],
+      ["IRR vs WACC", "12,3% / 11,1%", "Sát hoặc dưới WACC", "Cần Worst case"]
+    ],
+    "ctaHref": "#MAIN-CFO-04",
+    "ctaLabel": "Thử kịch bản liên quan (CFO-04)"
+  },
+  "MAIN-CFO-06": {
+    "trendTitle": "Synergy và NPV thương vụ đứng trên những giả định nào?",
+    "trendNote": "Bảng synergy và biểu đồ bên dưới — kiểm chứng premium / VB-15.",
+    "simQuestion": "Nếu synergy doanh thu kém 30% — NPV thương vụ còn khả thi không?",
+    "simNote": "Rehearsal có nhãn · tham chiếu mở rộng. Đối chiếu room tiền tại CF-01.",
+    "impactRows": [
+      ["Synergy doanh thu (PV)", "18,4 tỷ", "≈ 12,9 tỷ (−30%)", "NPV mỏng hơn"],
+      ["Ngưỡng VB-15", "Vượt thông báo", "Vẫn vượt", "Hồ sơ bắt buộc"]
+    ],
+    "ctaHref": "#MAIN-CF-01",
+    "ctaLabel": "Đối chiếu thanh khoản (CF-01)"
+  },
+  "MAIN-CFO-07": {
+    "trendTitle": "Percentile ngành lệch ở chỉ số nào qua kỳ?",
+    "trendNote": "Bảng percentile và biểu đồ bên dưới — DSO là điểm yếu vận hành.",
+    "simQuestion": "Nếu DSO về trung vị ngành (33 ngày) — khoảng cách vận hành đổi thế nào?",
+    "simNote": "Rehearsal có nhãn. Siết thu chi tiết tại APAR-01.",
+    "impactRows": [
+      ["DSO", "37 ngày · P40", "33 ngày · ≈ P50", "−4 ngày"],
+      ["ROE vs ngành", "P82", "P82 (ít đổi)", "Vẫn mạnh"]
+    ],
+    "ctaHref": "#MAIN-APAR-01",
+    "ctaLabel": "Siết thu / DSO (APAR-01)"
+  },
+  "MAIN-CFO-08": {
+    "trendTitle": "EFN đổi thế nào khi tăng trưởng lệch SGR?",
+    "trendNote": "Bảng độ nhạy EFN và biểu đồ bên dưới — kiểm chứng nhu cầu vốn ngoài.",
+    "simQuestion": "Nếu tăng trưởng về đúng SGR 7,4% — còn cần EFN không?",
+    "simNote": "Rehearsal có nhãn. Room huy động tại CFO-05.",
+    "impactRows": [
+      ["Tăng trưởng DT", "8,2%", "7,4% (SGR)", "−0,8 đ%"],
+      ["EFN", "+14,6 tỷ", "≈ 0", "Tự tài trợ đủ"]
+    ],
+    "ctaHref": "#MAIN-CFO-05",
+    "ctaLabel": "Xem dư địa huy động (CFO-05)"
+  },
+  "MAIN-CFO-09": {
+    "trendTitle": "Payout và LN giữ lại ổn định thế nào qua 8 quý?",
+    "trendNote": "Bảng payout 8Q bên dưới — chính sách ổn định là giả định EFN.",
+    "simQuestion": "Nếu cắt payout về residual nghiêm ngặt kỳ này — EFN đổi thế nào?",
+    "simNote": "Rehearsal có nhãn · DEFER. Liên hệ EFN tại CFO-08.",
+    "impactRows": [
+      ["Payout", "63%", "Residual → 0 kỳ này", "Khác chính sách hiện hành"],
+      ["Áp lực EFN (CFO-08)", "+14,6 tỷ", "Giảm nếu giữ lại thêm", "Đổi trade-off cổ đông"]
+    ],
+    "ctaHref": "#MAIN-CFO-08",
+    "ctaLabel": "Xem EFN (CFO-08)"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "$comment": "NGUỒN DUY NHẤT path alias — sửa import IDE/build chỉ tại file này. Product view: @view/{path}/ sinh bởi sync.",
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "ESNext",
+    "moduleResolution": "node",
+    "strict": true,
+    "experimentalDecorators": true,
+    "jsx": "preserve",
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "noEmit": true,
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "paths": {
+      "@/*": ["vue-ui/src/*"],
+      "@common/screen": ["screen-runtime/index.ts"],
+      "@common/screen/*": ["screen-runtime/*"],
+      "nts.uk.vue.web": ["vue-ui/src/index.ts"],
+      "vue": ["node_modules/vue"],
+      "vue/*": ["node_modules/vue/*"],
+      "dayjs": ["node_modules/dayjs"],
+      "dayjs/*": ["node_modules/dayjs/*"],
+      "katex": ["node_modules/katex/dist/katex.mjs"],
+      "katex/*": ["node_modules/katex/*"],
+      "vite": ["node_modules/vite"],
+      "@vitejs/plugin-vue": ["node_modules/@vitejs/plugin-vue"]
+    }
+  }
+}

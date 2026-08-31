@@ -1,0 +1,14 @@
+{
+  "r4": {
+    "FIN012:cfo05-order-table": [],
+    "FIN012:cfo05-tctd-snap": [],
+    "FIN005:cf04-fx-table": [],
+    "FIN013:fd-viz-pair__table": [],
+    "FIN010:fd-viz-pair__table": []
+  },
+  "stubs": [],
+  "hex": [],
+  "r4_fail_n": 0,
+  "stub_n": 0,
+  "hex_n": 0
+}

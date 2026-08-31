@@ -1,0 +1,22 @@
+{
+  "pageId": "legendbutton",
+  "tag": "nts-legend-button",
+  "steps": [
+    {
+      "title": "Legend button",
+      "desc": "Popup chú thích màu/ký hiệu"
+    }
+  ],
+  "script": "import { computed, ref } from 'vue';",
+  "template": "<nts-legend-button :enable=\"enable\">legendText</nts-legend-button>",
+  "props": [
+    {
+      "name": ":enable",
+      "type": "boolean",
+      "default": "true",
+      "desc": "Bật tương tác"
+    }
+  ],
+  "events": [],
+  "expose": []
+}

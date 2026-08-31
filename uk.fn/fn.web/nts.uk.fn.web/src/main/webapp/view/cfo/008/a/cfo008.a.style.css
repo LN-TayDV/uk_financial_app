@@ -1,0 +1,143 @@
+.cfo008-a-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-gap-sm, 12px);
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+}
+
+.cfo008-a-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 4px 0;
+}
+
+.cfo008-a-card {
+    border: 1px solid var(--uk-app-border, #d1d5db);
+    border-radius: 8px;
+    padding: 14px 16px;
+    background: var(--uk-app-surface, #fff);
+}
+
+.cfo008-a-card-title {
+    margin: 0 0 10px;
+    font-size: 0.95rem;
+}
+
+.cfo008-a-field-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--uk-app-gap-sm, 12px);
+}
+
+.cfo008-a-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.cfo008-a-readonly-value {
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.cfo008-a-source-badge {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    background: #e5edff;
+    color: #2646b8;
+    margin-left: 6px;
+}
+
+.cfo008-a-table-wrap {
+    overflow-x: auto;
+}
+
+.cfo008-a-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+
+.cfo008-a-table th,
+.cfo008-a-table td {
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--uk-app-border, #e5e7eb);
+    text-align: right;
+    white-space: nowrap;
+}
+
+.cfo008-a-table th:first-child,
+.cfo008-a-table td:first-child {
+    text-align: left;
+    white-space: normal;
+}
+
+.cfo008-a-col-current {
+    background: #f0f6ff;
+}
+
+.cfo008-a-highlight {
+    font-weight: 700;
+}
+
+.cfo008-a-row-current {
+    background: #fffbe6;
+}
+
+.cfo008-a-danger {
+    color: #9b1c1c;
+}
+
+.cfo008-a-ok {
+    color: #1e7a34;
+}
+
+.cfo008-a-banner {
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    background: #eef2ff;
+    color: #363a94;
+}
+
+.cfo008-a-banner--warn {
+    background: #fff3cd;
+    color: #7a5b00;
+}
+
+.cfo008-a-link {
+    border: none;
+    background: transparent;
+    color: #2646b8;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 0;
+    font-size: inherit;
+}
+
+.cfo008-a-chart-box {
+    max-width: 640px;
+}
+
+.cfo008-a-chart-caption {
+    font-size: 0.8rem;
+    color: var(--uk-app-text-muted, #6b7280);
+    margin: 0 0 6px;
+}
+
+.cfo008-a-hint {
+    font-size: 0.78rem;
+    color: var(--uk-app-text-muted, #6b7280);
+    margin: 0;
+}
+
+.cfo008-a-actions {
+    display: flex;
+    gap: var(--uk-app-gap-xs, 8px);
+    flex-wrap: wrap;
+}

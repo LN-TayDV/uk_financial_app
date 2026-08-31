@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0",
+  "orgTaxId": "0123456789",
+  "periodId": "2026-Q2",
+  "currency": "VND",
+  "cheDoKeToan": "TT133",
+  "exportedAt": "2026-07-11T09:00:00+07:00",
+  "sourceSystem": "Excel-Demo",
+  "asOf": "2026-07-11",
+  "items": [
+    {
+      "invoiceId": "HD-AR-001",
+      "customerId": "KH01",
+      "customerName": "Công ty A",
+      "issueDate": "2026-04-01",
+      "dueDate": "2026-05-01",
+      "originalAmount": 5000000000,
+      "openAmount": 5000000000
+    },
+    {
+      "invoiceId": "HD-AR-002",
+      "customerId": "KH02",
+      "customerName": "Công ty B",
+      "issueDate": "2026-05-15",
+      "dueDate": "2026-06-14",
+      "originalAmount": 3200000000,
+      "openAmount": 1200000000
+    },
+    {
+      "invoiceId": "HD-AR-003",
+      "customerId": "KH03",
+      "customerName": "Công ty C",
+      "issueDate": "2026-01-10",
+      "dueDate": "2026-02-09",
+      "originalAmount": 8000000000,
+      "openAmount": 8000000000
+    },
+    {
+      "invoiceId": "HD-AR-004",
+      "customerId": "KH01",
+      "customerName": "Công ty A",
+      "issueDate": "2026-06-20",
+      "dueDate": "2026-07-20",
+      "originalAmount": 2100000000,
+      "openAmount": 2100000000
+    }
+  ]
+}

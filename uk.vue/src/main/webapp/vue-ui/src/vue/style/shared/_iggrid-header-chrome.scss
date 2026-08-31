@@ -1,0 +1,86 @@
+/**
+ * igGrid ヘッダー固定レイアウト — 角丸・背景帯を外枠に揃える
+ * GridList / SwapList / TreeGrid 共通
+ */
+@use '../theme/hr-tokens' as hr;
+@use 'iggrid-header-corner-seal' as corner-seal;
+
+@mixin iggrid-header-chrome(
+    $host: '.nts-gridlist.ui-iggrid',
+    $header-h: 30px,
+    $body-bg: hr.$hr-bg-surface,
+    $radius: var(--uk-app-radius-lg, hr.$hr-radius-lg)
+) {
+    #{$host} {
+        position: relative;
+        background-color: $body-bg;
+
+        /* ヘッダー帯 — スクロールバー列も同色で埋める */
+        &:has(> .ui-iggrid-headertable),
+        &:has(> .ui-iggrid-header-scrolldiv) {
+            &::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: $header-h;
+                background-color: hr.$hr-grid-header-bg;
+                border-top-left-radius: $radius;
+                border-top-right-radius: $radius;
+                pointer-events: none;
+                z-index: 0;
+            }
+
+            &::after {
+                content: '';
+                position: absolute;
+                top: 0;
+                right: 0;
+                width: var(--iggrid-header-scroll-gutter, 0px);
+                height: $header-h;
+                background-color: hr.$hr-grid-header-bg;
+                border-top-right-radius: $radius;
+                pointer-events: none;
+            }
+        }
+
+        @include corner-seal.iggrid-header-corner-seal(
+            '&:has(> .ui-iggrid-headertable), &:has(> .ui-iggrid-header-scrolldiv)',
+            hr.$hr-grid-header-bg,
+            $header-h,
+            $radius
+        );
+
+        > .ui-iggrid-headertable,
+        > .ui-iggrid-header-scrolldiv {
+            position: relative;
+            z-index: 1;
+            background-color: transparent;
+            border: 0;
+            margin: 0;
+        }
+
+        table.ui-iggrid-headertable {
+            border: 0;
+            background-color: transparent;
+
+            thead tr.ui-iggrid-headerrow {
+                background-color: hr.$hr-grid-header-bg;
+            }
+
+            th.ui-iggrid-header,
+            th.ui-iggrid-rowselector-header,
+            th.ui-widget-header {
+                border: 0 !important;
+                border-radius: 0 !important;
+                background-color: hr.$hr-grid-header-bg !important;
+                color: hr.$hr-dialog-header-fg !important;
+            }
+
+            thead th:first-child {
+                border-top-left-radius: $radius !important;
+            }
+        }
+    }
+}

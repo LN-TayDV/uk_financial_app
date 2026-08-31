@@ -1,0 +1,86 @@
+/**
+ * tgrid / mgrid — color tokenshr-tokens-shared centralized in
+ * SCSS / TS theme-colors.ts keep in sync with
+ */
+@use '../style/theme/hr-tokens' as hr;
+
+/* ── cell statesemantic — ntsgrid shared with ───────────────────── */
+$cell-disable-bg: hr.$hr-cell-disable-bg;
+$cell-disable-fg: hr.$hr-cell-disable-fg;
+$cell-reflect-bg: hr.$hr-cell-reflect-bg;
+$cell-manual-edit-bg: hr.$hr-cell-manual-edit-bg;
+$cell-manual-edit-other-bg: hr.$hr-cell-manual-edit-other-bg;
+$cell-manual-edit-target-bg: hr.$hr-cell-manual-edit-target-bg;
+$cell-calc-bg: hr.$hr-cell-calc-bg;
+$cell-alarm-bg: hr.$hr-cell-warn-bg;
+$cell-error-bg: hr.$hr-cell-error-bg;
+
+/* ── selection / hover ────────────────────────────────────────────── */
+$selected-color: hr.$hr-selected-color;
+$selected-row-bg: hr.$hr-selected-row-bg;
+$selected-shadow: hr.$hr-selected-shadow;
+$hover-hl-bg: hr.$hr-mgrid-hover-hl;
+
+/* ── checkbox ────────────────────────────────────────── */
+$checkbox-on: hr.$hr-checkbox-checked;
+$checkbox-off: hr.$hr-bg-surface;
+$checkbox-border: hr.$hr-border-control;
+$checkbox-on-disabled: hr.$hr-checkbox-border;
+$checkbox-off-disabled: hr.$hr-checkbox-disabled;
+$checkbox-tick: hr.$hr-text-on-accent;
+
+/* ── combo / button ─────────────────────────────────────────── */
+$combo-active: hr.$hr-mgrid-combo-active;
+$combo-hover: hr.$hr-mgrid-combo-hover;
+$combo-focus-ring: hr.$hr-mgrid-combo-focus-ring;
+$combo-item-bg: hr.$hr-bg-hover-subtle;
+$button-normal: hr.$hr-mgrid-button-normal;
+$button-normal-hover: hr.$hr-mgrid-button-normal-hover;
+$button-proceed: hr.$hr-proceed-bg;
+$button-proceed-hover: hr.$hr-proceed-hover-alt;
+$focused-color: hr.$hr-focus-input;
+
+/* ── shell / chrome ─────────────────────────────────────────── */
+$surface: hr.$hr-bg-surface;
+$text-primary: hr.$hr-text-primary;
+$text-widget: hr.$hr-text-widget;
+$text-symbol: hr.$hr-text-symbol;
+$text-subtle: hr.$hr-text-subtle;
+$text-on-accent: hr.$hr-text-on-accent;
+$border-control: hr.$hr-border-control;
+$border-widget: hr.$hr-border-widget;
+$border-pale: hr.$hr-border-pale;
+$border-panel: hr.$hr-border-panel-soft;
+$border-dotted: hr.$hr-border-dotted-guide;
+$border-summary: hr.$hr-border-summary;
+$border-error: hr.$hr-border-error-inline;
+$border-focus: hr.$hr-focus-border-material;
+$pane-bg: hr.$hr-tgrid-pane-bg;
+$summary-bg: hr.$hr-tgrid-summary-bg;
+$toolbar-bg: hr.$hr-tgrid-toolbar-bg;
+$header-band-bg: hr.$hr-tgrid-header-band-bg;
+$grid-header-fg: hr.$hr-grid-header-fg;
+$link-color: hr.$hr-link-default;
+$menu-fg: hr.$hr-menu-fg;
+$combo-btn-hover: hr.$hr-bg-combo-btn-hover;
+$medit-outline: hr.$hr-medit-outline;
+$filter-hover: hr.$hr-bg-filter-hover;
+$filter-panel-bg: hr.$hr-bg-filter-panel;
+$context-menu-bg: hr.$hr-bg-context-menu;
+$context-hover: hr.$hr-bg-context-hover;
+$context-active: hr.$hr-bg-context-active;
+$summary-row-bg: hr.$hr-bg-summary-row;
+$placeholder-bg: hr.$hr-bg-placeholder-drag;
+$placeholder-shadow: hr.$hr-shadow-inset-placeholder;
+$error-inline-bg: hr.$hr-bg-error-inline;
+$error-double: hr.$hr-focus-error;
+$tooltip-warn-bg: hr.$hr-bg-tooltip-warn;
+$tooltip-warn-border: hr.$hr-border-tooltip-warn;
+$popup-scrim: hr.$hr-bg-popup-scrim;
+$popup-shadow: hr.$hr-shadow-popup-heavy;
+$scrollbar-thumb: hr.$hr-scrollbar-thumb-muted;
+$scrollbar-thumb-hover: hr.$hr-scrollbar-thumb-muted-hover;
+$focus-ring: hr.$hr-focus-ring-material;
+$switch-disabled-selected: hr.$hr-switch-disabled-selected;
+$text-disabled-muted: hr.$hr-text-disabled-muted;
+$text-scrollbar-disabled: hr.$hr-text-scrollbar-disabled;

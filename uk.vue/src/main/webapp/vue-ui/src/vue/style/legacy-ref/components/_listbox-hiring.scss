@@ -1,0 +1,236 @@
+$listbox-hiring-accent: #20a181;
+$listbox-hiring-hover-bg: #e0f2f1;
+$listbox-hiring-scroll-bg: #fff;
+$listbox-hiring-scroll-track-hover: #ebebed;
+$listbox-hiring-scroll-thumb-shadow: 0 0 3px rgba(0, 0, 0, 0);
+
+#list-box-hiring_grid_displayContainer {
+    background-color: $listbox-hiring-scroll-bg;
+}
+
+.listbox-hiring-wrapper {
+    border: none;
+    background: #fff;
+    box-shadow: none;
+    width: 100%;
+
+    .ui-iggrid-scrolldiv {
+        background-color: $listbox-hiring-scroll-bg !important;
+    }
+
+    &.error {
+        border-color: #ff6666;
+    }
+
+    [id$="_grid_scrollContainer"] {
+        background: $listbox-hiring-scroll-bg !important;
+    }
+
+    [id$="_grid_scrollContainer"]:not(.list-box-hiring_grid_scrollContainer) {
+        scrollbar-color: #fff #fff;
+    }
+
+    [id$="_grid_scrollContainer"].list-box-hiring_grid_scrollContainer,
+    [id$="_grid_scrollContainer"].list-box-hiring_grid_scrollContainer.scroll {
+        // scrollbar-width: thin;
+        // scrollbar-color: #fff $listbox-hiring-scroll-bg;
+        background: $listbox-hiring-scroll-bg !important;
+
+        &::-webkit-scrollbar {
+            background: $listbox-hiring-scroll-bg !important;
+        }
+
+        &::-webkit-scrollbar-track {
+            background: $listbox-hiring-scroll-bg !important;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            background: #9a9a9a !important;
+            box-shadow: $listbox-hiring-scroll-thumb-shadow;
+            opacity: 0.4;
+            // border: 1px solid rgba(0, 0, 0, 0.14);
+            border-radius: 6px;
+        }
+
+        > div {
+            background: $listbox-hiring-scroll-bg !important;
+        }
+
+        .igscroll-vtrack,
+        .igscroll-htrack {
+            background: $listbox-hiring-scroll-bg;
+        }
+
+        .igscroll-vdrag,
+        .igscroll-hdrag {
+            background: #fff !important;
+            box-shadow: $listbox-hiring-scroll-thumb-shadow;
+            border: 1px solid rgba(0, 0, 0, 0.14);
+        }
+
+        &:hover {
+            &::-webkit-scrollbar-track {
+                background: $listbox-hiring-scroll-track-hover !important;
+            }
+
+            .igscroll-vtrack,
+            .igscroll-htrack {
+                background: $listbox-hiring-scroll-track-hover !important;
+            }
+
+            > div {
+                background: $listbox-hiring-scroll-track-hover !important;
+            }
+        }
+    }
+}
+
+.listbox-hiring-wrapper .ui-iggrid,
+.listbox-hiring-wrapper [id$="_grid_container"] {
+    overflow: visible;
+}
+
+.ntsListboxHiring.ui-iggrid-table {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    border: none !important;
+    background: #fff !important;
+    overflow-x: hidden;
+    overflow-y: auto;
+    table-layout: fixed;
+    width: 100%;
+
+    tbody tr td {
+        background-color: #fff !important;
+        color: #333 !important;
+        box-sizing: border-box;
+        border: 0 transparent !important;
+        overflow: hidden;
+        user-select: none;
+        cursor: default;
+    }
+
+    tbody tr:hover td {
+        background-color: $listbox-hiring-hover-bg !important;
+        color: $listbox-hiring-accent !important;
+    }
+
+    tbody tr[aria-selected="true"]:hover td {
+        background-color: $listbox-hiring-hover-bg !important;
+        color: $listbox-hiring-accent !important;
+    }
+
+    tbody tr:hover td.ui-iggrid-selectedcell {
+        background-color: $listbox-hiring-hover-bg !important;
+        color: $listbox-hiring-accent !important;
+    }
+}
+
+.listbox-hiring-wrapper .ntsListboxHiring.ui-iggrid-table {
+
+    td::after {
+        display: none !important;
+    }
+
+    tbody tr[aria-selected="true"] td.ui-iggrid-selectedcell.ui-state-active,
+    tbody tr[aria-selected="true"] td.nts-column.ui-iggrid-selectedcell.ui-state-active {
+        color: $listbox-hiring-accent !important;
+        font-weight: normal !important;
+    }
+
+    tr.ui-state-focus td.ui-state-active:not(.ui-state-hover),
+    tr.ui-state-focus td.ui-iggrid-selectedcell:not(.ui-state-hover) {
+        background-color: #fff !important;
+        color: $listbox-hiring-accent !important;
+    }
+
+    tr.ui-state-focus td.ui-state-active.ui-state-hover,
+    tr.ui-state-focus td.ui-iggrid-selectedcell.ui-state-hover {
+        background-color: $listbox-hiring-hover-bg !important;
+        color: $listbox-hiring-accent !important;
+    }
+}
+
+.ntsListboxHiring.ui-iggrid-table tbody tr {
+    height: 30px;
+    max-height: 30px;
+}
+
+.ntsListboxHiring .nts-column {
+    padding: 0 8px;
+    height: 30px;
+    max-height: 30px;
+    line-height: 30px;
+    overflow: hidden;
+    box-sizing: border-box;
+    vertical-align: middle;
+}
+
+.ntsListboxHiring td.text-limited,
+.ntsListboxHiring td.nts-column.text-limited {
+    max-width: 0;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.ntsListboxHiring td.nts-column:not(.text-limited) {
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.ntsListboxHiring .nts-listbox-hiring-limited-text {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+}
+
+.listbox-hiring-wrapper .ui-iggrid-tooltip,
+.nts-listbox-hiring-floating-tooltip {
+    background: #ffc !important;
+    border: solid 1px #b85 !important;
+    padding: 5px !important;
+    z-index: 120100 !important;
+    word-break: break-word;
+    overflow: visible !important;
+    box-sizing: border-box;
+
+    .ui-iggrid-tooltip-content,
+    .ui-tooltip-content {
+        overflow: visible !important;
+        white-space: normal !important;
+        text-overflow: clip !important;
+    }
+}
+
+.ntsListboxHiring td.nts-listbox-hiring-col-icon,
+.ntsListboxHiring th.nts-listbox-hiring-col-icon {
+    text-align: center !important;
+    vertical-align: middle !important;
+    width: 40px !important;
+    max-width: 44px !important;
+    min-width: 36px !important;
+    padding-left: 2px !important;
+    padding-right: 2px !important;
+}
+
+.ntsListboxHiring .nts-listbox-hiring-icon-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 22px;
+}
+
+.ntsListboxHiring .nts-listbox-hiring-icon-cell .img-icon {
+    display: inline-block;
+    margin: 0 auto;
+}
+
+.ntsListboxHiring.disabled {
+    color: graytext;
+}

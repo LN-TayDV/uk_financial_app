@@ -1,0 +1,25 @@
+{
+  "$schema": "fd-api-fixture",
+  "endpoint": "GET /api/v1/sys/period",
+  "note": "UI fixture · fiscal period / asOf — class C calendar",
+  "asOf": "2026-06-30",
+  "data": {
+    "sourceClass": "C",
+    "source": "Fiscal calendar · analysis period spine",
+    "how": "GET periodId + asOf + grain + compare span",
+    "periodId": "2026-Q2",
+    "periodLabel": "Quý II/2026",
+    "asOf": "2026-06-30",
+    "grain": "Q",
+    "compareSpan": "qoq",
+    "dataStatus": "has_bctc",
+    "availablePeriods": ["2026-Q1", "2026-Q2", "2026-Q3", "2026-06"],
+    "links": {
+      "feedsDecision": ["HOME-00", "MAIN-CF-01", "MAIN-APAR-01", "MAIN-CFO-01", "MAIN-DATA-02"],
+      "setting": ["SET-SYS-05"]
+    }
+  },
+  "errors": [
+    { "code": "ERR_PERIOD_NOT_PUBLISHED", "fields": ["periodId"] }
+  ]
+}

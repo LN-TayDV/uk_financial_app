@@ -1,0 +1,11 @@
+/**
+ * static-path.ts と同期 — SCSS から静的 URL を参照
+ * 配信: vue.web/public/lib → /lib/*
+ */
+$vue-web-static: '/lib';
+$uk-icon-base: '#{$vue-web-static}/nittsu/ui/style/stylesheets/images/icons';
+$uk-numbered-icon-base: '#{$uk-icon-base}/numbered';
+
+@function uk-static-url($relative-path) {
+    @return '#{$vue-web-static}/#{$relative-path}';
+}

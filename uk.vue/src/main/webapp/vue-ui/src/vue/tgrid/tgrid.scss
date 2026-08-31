@@ -1,0 +1,1389 @@
+/**
+ * tgrid Vue — base.web _mgrid.scss / _tgrid.scss 1:1 port + minimal patch
+ * demo: main.ts base.css bundled by Vite
+ * production UK: StyleFile BASIC base.css expected
+ */
+@use '../static-path.scss' as static;
+@use '../style/shared/embedded-icons' as emb;
+@use './tokens' as tg;
+@use './mgrid-port';
+/* Vue host */
+nts-t-grid {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    vertical-align: top;
+}
+
+/* base _mgrid.scss.mgrid { position: relative } */
+.nts-tgrid.mgrid {
+    position: relative;
+    overflow: hidden;
+}
+
+/* body table — width px inline (TGridPane); colgroup giữ cột khớp header */
+.nts-tgrid .mgrid-fixed:not(.mgrid-header) table,
+.nts-tgrid .mgrid-free:not(.mgrid-header) table {
+    box-sizing: border-box;
+}
+
+.nts-tgrid .mgrid-header {
+    overflow: visible;
+    z-index: 1;
+    box-sizing: border-box;
+}
+
+.nts-tgrid .mgrid-header table {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    table-layout: fixed;
+}
+
+.mgrid .mgrid-header td {
+    height: 100%;
+    box-sizing: border-box;
+    vertical-align: middle;
+    line-height: normal;
+    overflow: hidden;
+}
+
+.nts-tgrid .mgrid-agency {
+    pointer-events: none;
+    z-index: 2;
+}
+
+.nts-tgrid .mgrid-agency .mgrid-line,
+.nts-tgrid .mgrid-agency .mgrid-fixed-line {
+    pointer-events: auto;
+}
+
+/* in-cell checkbox — _tgrid.scss + _mgrid.scss */
+.mgrid table tr td.mgrid-checkbox-cell,
+.mgrid .mgrid-header td.mgrid-checkbox-cell {
+    line-height: 1;
+    padding: 0 2px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.mgrid table tr td.mgrid-checkbox-cell > label.ntsCheckBox,
+.mgrid .mgrid-header td.mgrid-checkbox-cell > label.ntsCheckBox {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    margin: 0;
+    padding: 0;
+    border: solid 1px transparent;
+    box-sizing: border-box;
+    vertical-align: middle;
+    line-height: 1;
+    cursor: pointer;
+}
+
+/* header checkbox — header follow header heightbase.css.ntsCheckBox padding override */
+.mgrid .mgrid-header td.mgrid-checkbox-cell {
+    line-height: 0;
+    height: 100%;
+    padding: 0 2px !important;
+    vertical-align: middle;
+    text-align: center;
+}
+
+.mgrid .mgrid-header td.mgrid-checkbox-cell > label.ntsCheckBox {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100%;
+    height: 100%;
+    min-height: 40px;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: solid 1px transparent;
+    box-sizing: border-box;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.mgrid .mgrid-header td.mgrid-checkbox-cell > label.ntsCheckBox span.box {
+    flex-shrink: 0;
+    background-color: tg.$surface;
+    border-color: tg.$border-control;
+}
+
+.mgrid .mgrid-fixed:not(.mgrid-header) table tbody tr td.mgrid-checkbox-cell,
+.mgrid .mgrid-free:not(.mgrid-header) table tbody tr td.mgrid-checkbox-cell {
+    line-height: 1;
+}
+
+/* _mgrid.scss — input hiddenspan.box rendering */
+.mgrid table td > label.ntsCheckBox input[type='checkbox'],
+.mgrid .mgrid-header td > label.ntsCheckBox input[type='checkbox'],
+.mgrid table tr td.mgrid-checkbox-cell > label.ntsCheckBox input[type='checkbox'],
+.mgrid .mgrid-header td.mgrid-checkbox-cell > label.ntsCheckBox input[type='checkbox'] {
+    display: none;
+}
+
+/* no focus ring inside grid.ntsCheckBox:focus suppress blue outline */
+.mgrid table td > label.ntsCheckBox:focus,
+.mgrid .mgrid-header td > label.ntsCheckBox:focus {
+    outline: none;
+    box-shadow: none;
+    border-color: transparent;
+}
+
+/* in-grid buttons — hr-base-overrides gray focus ring3pxsuppressed */
+.mgrid button:not(:disabled):focus,
+.mgrid button:not(:disabled):active,
+.mgrid-filter-container button:not(:disabled):focus,
+.mgrid-filter-container button:not(:disabled):active {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.mgrid table td > label.ntsCheckBox span.box {
+    position: relative;
+    width: 19px;
+    height: 19px;
+    margin: 0;
+    border: 1px solid tg.$border-control;
+    border-radius: 2px;
+    box-sizing: border-box;
+    background-color: tg.$surface;
+    cursor: pointer;
+}
+
+.mgrid table td > label.ntsCheckBox span.box::after {
+    content: '';
+    position: absolute;
+    opacity: 0;
+    transform: rotate(-59deg);
+    border: 2px solid tg.$surface;
+    border-top: none;
+    border-right: none;
+    box-sizing: border-box;
+}
+
+.mgrid table td > label.ntsCheckBox input[type='checkbox']:checked + span.box::after {
+    opacity: 1;
+}
+
+/* _mgrid.scss — medit inline edit */
+.mgrid table tr td.nts-control {
+    padding: 0 !important;
+    vertical-align: middle;
+}
+
+/* tgrid.ts — free body: bodyPart.overflow = "scroll"getScrollWidth paired with layout */
+.nts-tgrid .mgrid-free:not(.mgrid-header),
+.nts-tgrid .mgrid-fixed:not(.mgrid-header) {
+    box-sizing: border-box;
+}
+
+.nts-tgrid .mgrid-free:not(.mgrid-header) {
+    overflow: scroll;
+}
+
+.nts-tgrid .mgrid-fixed:not(.mgrid-header) {
+    overflow-x: hidden;
+    overflow-y: hidden;
+}
+
+/* aho.Platrer — top-space / bottom-space_mgrid.scss equivalent */
+.nts-tgrid .mgrid table tr.mgrid-top-space td,
+.nts-tgrid .mgrid table tr.mgrid-bottom-space td {
+    border: 0 solid tg.$pane-bg;
+    background-color: tg.$pane-bg;
+    padding: 0;
+    line-height: 0;
+}
+
+.mgrid .mgrid-fixed:not(.mgrid-header) {
+    overflow-x: hidden;
+    overflow-y: hidden;
+}
+
+.mgrid .mgrid-fixed:not(.mgrid-header) table,
+.mgrid .mgrid-free:not(.mgrid-header) table {
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+.mgrid .mgrid-header table,
+.mgrid .mgrid-fixed-summaries table,
+.mgrid .mgrid-free-summaries table {
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+/* body row — fixed / free syncBODY_ROW_HEIGHT = 30 */
+.mgrid .mgrid-fixed:not(.mgrid-header) table tbody tr,
+.mgrid .mgrid-free:not(.mgrid-header) table tbody tr {
+    height: 30px;
+    min-height: 30px;
+    max-height: 30px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.mgrid .mgrid-fixed:not(.mgrid-header) table tbody tr td,
+.mgrid .mgrid-free:not(.mgrid-header) table tbody tr td {
+    height: 30px;
+    min-height: 30px;
+    max-height: 30px;
+    box-sizing: border-box;
+    vertical-align: middle;
+    line-height: 1;
+    padding: 0 2px;
+    font-family: 'DroidSansMono', 'Noto Sans JP', monospace;
+    font-size: 14px;
+    text-align: center;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.mgrid table tr td.mcell.tcell {
+    display: table-cell;
+}
+
+.mgrid .mlink-button {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.mgrid table tr td span.mlabel {
+    display: inline-block;
+    line-height: 27px;
+    vertical-align: middle;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mgrid table tr td .mcombo-wrapper {
+    vertical-align: middle;
+}
+
+.mgrid table tr td .medit-container {
+    position: relative;
+    left: 1px;
+    width: calc(100% - 2px);
+    height: 27px;
+    min-height: 27px;
+    max-height: 27px;
+    outline: 1px solid tg.$medit-outline;
+    background-color: tg.$surface;
+    box-sizing: border-box;
+    vertical-align: middle;
+}
+
+/* inline date edit — full-cell hit area; picker teleports to body */
+.mgrid table tr td .medit-container.nts-datepicker-wrapper.tgrid-date-medit {
+    overflow: visible;
+    z-index: 2;
+    cursor: text;
+}
+
+.mgrid table tr td .medit-container.tgrid-date-medit .medit {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0 4px;
+}
+
+.mgrid table tr td .medit-container .medit {
+    display: block;
+    height: 90%;
+    width: 96%;
+    outline: none;
+    border: none;
+    text-align: center;
+    margin: 0 2%;
+    padding: 0;
+    background: transparent;
+    font-family: 'DroidSansMono', 'Noto Sans JP', monospace;
+    font-size: 14px;
+    line-height: normal;
+    box-sizing: border-box;
+}
+
+.mgrid table tr td .medit-container .medit:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+.mgrid table tr td .medit-container .medit::-ms-clear {
+    display: none;
+}
+
+/* time edit — medit nts-editor inside medit no wrapper */
+.mgrid table tr td.nts-control .medit-container .nts-editor-wrapped,
+.mgrid table tr td.nts-control .medit-container .ntsControl {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.mgrid table tr td.nts-control .medit-container .nts-editor-wrapped input.nts-editor {
+    height: 90%;
+    width: 96%;
+    margin: 0 2%;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    text-align: center;
+    background: transparent;
+}
+
+/* _ntsgrid.scss — SwitchButtons */
+.mgrid .nts-switch-container {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    width: 100%;
+    max-width: 100%;
+    height: 24px;
+    line-height: 1;
+}
+
+.mgrid button.nts-switch-button {
+    font-size: 12.6px;
+    height: 22px;
+    padding: 0 7px;
+    margin: 0;
+    border: 1px solid tg.$border-widget;
+    background: tg.$summary-bg;
+    color: tg.$text-widget;
+    cursor: pointer;
+    position: relative;
+    z-index: 1;
+    line-height: 20px;
+    box-sizing: border-box;
+    vertical-align: middle;
+
+    &:focus,
+    &:active {
+        outline: none !important;
+        box-shadow: none !important;
+    }
+
+    &:not(:first-child) {
+        margin-left: -1px;
+    }
+
+    &:first-child {
+        border-top-left-radius: 2px;
+        border-bottom-left-radius: 2px;
+    }
+
+    &:last-child {
+        border-top-right-radius: 2px;
+        border-bottom-right-radius: 2px;
+    }
+
+    &[disabled] {
+        cursor: not-allowed;
+        opacity: 0.65;
+    }
+}
+
+.mgrid .mbutton {
+    height: 24px;
+    min-width: 24px;
+    padding: 0 4px;
+    font-size: 13px;
+    line-height: 22px;
+    vertical-align: middle;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+/* base.css fallback when base.css missing — header _mgrid.scss */
+.mgrid .mgrid-header td {
+    color: tg.$surface;
+    background-color: tg.$header-band-bg;
+    font-weight: 300;
+    text-align: center;
+}
+
+.mgrid .mgrid-header td * {
+    color: tg.$surface;
+}
+
+.mgrid table {
+    position: relative;
+    table-layout: fixed;
+    border-collapse: collapse;
+    border-spacing: 0;
+    user-select: none;
+}
+
+/* Vue TGridPane — total column width pxinline styletable-layout:fixed inherit only */
+.mgrid .mgrid-header .mgrid-fixed-table,
+.mgrid .mgrid-header .mgrid-free-table,
+.mgrid .mgrid-fixed:not(.mgrid-header) .mgrid-fixed-table,
+.mgrid .mgrid-free:not(.mgrid-header) .mgrid-free-table,
+.mgrid .mgrid-fixed-summaries table,
+.mgrid .mgrid-free-summaries table {
+    table-layout: fixed;
+}
+
+.mgrid table th,
+.mgrid table td {
+    border: 1px solid tg.$surface;
+}
+
+.mgrid table tr td span.mg-icon {
+    display: inline-block;
+    width: 19px;
+    height: 20px;
+    vertical-align: middle;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center center;
+}
+
+
+.mgrid table tr td span.view-facon-asc {
+    background-image: emb.$icon-sort-asc-legacy;
+}
+
+.mgrid table tr td span.view-facon-desc {
+    background-image: emb.$icon-sort-desc;
+}
+
+.mfilter {
+    position: relative;
+}
+
+.mfilter::after {
+    content: '';
+    display: block;
+    position: absolute;
+    right: 3px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 14px;
+    height: 12px;
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+    z-index: 2;
+    pointer-events: none;
+    filter: brightness(0) invert(1);
+}
+
+.mfilter.flt-normal::after {
+    background-image: emb.$icon-filter-normal;
+}
+
+.mfilter.flt-sort-asc::after {
+    background-image: emb.$icon-sort-asc;
+}
+
+.mfilter.flt-sort-desc::after {
+    background-image: emb.$icon-sort-desc;
+}
+
+.mfilter.flt-filter::after {
+    background-image: emb.$icon-filter-active;
+}
+
+.mfilter.flt-sort-filter-asc::after {
+    background-image: emb.$icon-filter-sort-asc;
+}
+
+.mfilter.flt-sort-filter-desc::after {
+    background-image: emb.$icon-filter-sort-desc;
+}
+
+.mgrid-col-filter-content {
+    position: absolute;
+    border: 1px solid tg.$filter-panel-bg;
+    background-color: tg.$surface;
+    width: 300px;
+    box-shadow: 0 2px 8px tg.$popup-shadow;
+    box-sizing: border-box;
+    z-index: 10000;
+}
+
+/* body Teleport — grid / dialog aboveviewport scroll */
+body > .mgrid-col-filter-content.tgrid-filter-popup-portal {
+    position: fixed !important;
+    z-index: 10000010 !important;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+body > .mgrid-col-filter-content.tgrid-filter-popup-portal .mgrid-filter-container {
+    max-height: inherit;
+}
+
+/* _tgrid.scss — filter popup fallback */
+.mgrid-filter-container {
+    display: flex;
+    flex-direction: column;
+    border-radius: 8px;
+}
+
+.filter-sort-panel {
+    padding: 4px 15px 0;
+    box-sizing: border-box;
+}
+
+.filter-sort-panel .filter-sort-item {
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: var(--tg-filter-row-height, 30px);
+    box-sizing: border-box;
+    background: tg.$surface;
+    user-select: none;
+    padding: 6px 0;
+    line-height: 1.2;
+    border-bottom: none;
+    cursor: pointer;
+}
+
+.filter-sort-panel .sort-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+}
+
+.filter-sort-panel .sort-icon .img-icon {
+    width: 12px;
+    height: 12px;
+    margin: 0;
+    display: block;
+}
+
+.filter-sort-panel .filter-sort-item:hover {
+    background: tg.$pane-bg;
+}
+
+.filter-sort-panel .filter-sort-item.selected {
+    background: tg.$border-panel;
+    font-weight: 600;
+}
+
+.filter-sort-panel .filter-sort-item.selected:hover {
+    background: tg.$context-active;
+}
+
+.filter-search input:focus {
+    border-color: tg.$border-focus !important;
+    box-shadow: 0 0 0 2px tg.$focus-ring;
+    outline: none !important;
+}
+
+/* filter checkbox — _tgrid.scss + mgrid.ntsCheckBox neutralize interference */
+.mgrid-col-filter-content .filter-item .checkbox-wrapper,
+.mgrid-col-filter-content .filter-item .checkbox-wrapper.nts-input,
+.mgrid-col-filter-content .filter-item .nts-input.checkbox-wrapper,
+body > .mgrid-col-filter-content .filter-item .checkbox-wrapper,
+body > .mgrid-col-filter-content .filter-item .checkbox-wrapper.nts-input,
+body > .mgrid-col-filter-content .filter-item .nts-input.checkbox-wrapper {
+    flex: 1;
+    align-self: stretch;
+    display: inline-flex;
+    align-items: center;
+    /* hr-base-overrides: .nts-input.checkbox-wrapper { padding-left: 30px !important } */
+    padding: 5px 10px 5px 0 !important;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.mgrid-col-filter-content .filter-item label.ntsCheckBox,
+body > .mgrid-col-filter-content .filter-item label.ntsCheckBox {
+    display: inline-flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+}
+
+.mgrid-col-filter-content .filter-item .checkbox-wrapper input[type='checkbox'] + span,
+body > .mgrid-col-filter-content .filter-item .checkbox-wrapper input[type='checkbox'] + span {
+    position: relative;
+    display: inline-block;
+    flex: 1;
+    min-width: 0;
+    /* 20px box @ left:3px + ~3px gap trước chữ (legacy _radiobox 30px wrapper) */
+    padding-left: 26px;
+    line-height: 20px;
+    box-sizing: border-box;
+}
+
+/* mgrid — display:none overridecheckbox-wrapper for pseudo-elements */
+.mgrid-col-filter-content .filter-item label.ntsCheckBox input[type='checkbox'],
+body > .mgrid-col-filter-content .filter-item label.ntsCheckBox input[type='checkbox'] {
+    position: absolute !important;
+    display: block !important;
+    width: 0 !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: scale(0) !important;
+    border: none !important;
+}
+
+.mgrid-col-filter-content .filter-item label.ntsCheckBox input[type='checkbox']:checked + span,
+body > .mgrid-col-filter-content .filter-item label.ntsCheckBox input[type='checkbox']:checked + span {
+    background: transparent !important;
+}
+
+.mgrid-col-filter-content .filter-item .checkbox-wrapper input[type='checkbox'] + span::before,
+body > .mgrid-col-filter-content .filter-item .checkbox-wrapper input[type='checkbox'] + span::before {
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    left: 3px !important;
+}
+
+.mgrid-col-filter-content .filter-item .checkbox-wrapper input[type='checkbox'] + span::after,
+body > .mgrid-col-filter-content .filter-item .checkbox-wrapper input[type='checkbox'] + span::after {
+    top: 50% !important;
+    transform: translateY(-50%) rotate(-59deg) !important;
+    left: 7px !important;
+}
+
+.mgrid-col-filter-content .filter-item label,
+body > .mgrid-col-filter-content .filter-item label {
+    cursor: pointer;
+}
+
+.filter-clear-current {
+    display: flex;
+    align-items: stretch;
+    justify-content: stretch;
+    box-sizing: border-box;
+    width: calc(100% - 30px);
+    margin: 0 15px 6px;
+    padding: 0;
+    border-bottom: none;
+}
+
+.filter-clear-current .btn-clear-current {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: var(--tg-filter-row-height, 30px);
+    padding: 6px 7px;
+    border: none;
+    border-radius: 0;
+    background: tg.$surface;
+    color: tg.$menu-fg;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.filter-clear-current .btn-clear-current:hover {
+    background: tg.$pane-bg;
+}
+
+.btn-filter-detail {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center !important;
+    gap: 6px;
+    width: 100%;
+    box-sizing: border-box;
+    color: tg.$link-color;
+    background: color-mix(in srgb, tg.$link-color 6%, tg.$surface);
+}
+
+.btn-filter-detail:hover {
+    background: color-mix(in srgb, tg.$link-color 12%, tg.$surface);
+}
+
+.btn-filter-detail-text {
+    flex: 0 1 auto;
+    min-width: 0;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.btn-filter-detail-icon {
+    flex: 0 0 auto;
+    margin-left: 0;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.filter-search {
+    width: 100%;
+    padding: 0 15px 6px;
+    margin-bottom: 4px;
+    box-sizing: border-box;
+    border-bottom: none;
+}
+
+.filter-search input {
+    width: 100%;
+    min-height: var(--tg-filter-row-height, 30px);
+    padding: 4px 10px;
+    border: 1px solid tg.$border-control;
+    border-radius: 3px;
+    font-size: 12px;
+    line-height: 1.2;
+    box-sizing: border-box;
+    background: tg.$surface;
+}
+
+.mgrid-filter-items-container {
+    padding: 0;
+}
+
+.mgrid-filter-items-container .filter-list {
+    padding: 5px 0;
+    margin: 0 15px 8px;
+    border: 1px solid lightgray;
+    box-sizing: border-box;
+    height: var(--tg-filter-list-height, 168px);
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.mgrid-filter-items-container .filter-list.date-filter-tree {
+    padding: 4px 0;
+}
+
+.filter-item {
+    display: flex;
+    cursor: pointer;
+    position: relative;
+    padding-left: 18px;
+    height: var(--tg-filter-item-height, 30px);
+    min-height: var(--tg-filter-item-height, 30px);
+    max-height: var(--tg-filter-item-height, 30px);
+    align-items: center;
+    box-sizing: border-box;
+}
+
+/* flat list — tree dotted legacy (_tgrid.scss) */
+.mgrid-col-filter-content .filter-list:not(.date-filter-tree) .filter-item::before,
+body > .mgrid-col-filter-content .filter-list:not(.date-filter-tree) .filter-item::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 0;
+    width: 2px;
+    height: 100%;
+    border-left: 2px dotted tg.$border-dotted;
+}
+
+.mgrid-col-filter-content .filter-list:not(.date-filter-tree) .filter-item::after,
+body > .mgrid-col-filter-content .filter-list:not(.date-filter-tree) .filter-item::after {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: calc(var(--tg-filter-item-height, 30px) / 2);
+    width: 15px;
+    height: 2px;
+    border-bottom: 2px dotted tg.$border-dotted;
+}
+
+.mgrid-col-filter-content .filter-list:not(.date-filter-tree) .filter-item:first-child::before,
+body > .mgrid-col-filter-content .filter-list:not(.date-filter-tree) .filter-item:first-child::before {
+    height: 50%;
+    top: calc(var(--tg-filter-item-height, 30px) / 2 + 1px);
+}
+
+.mgrid-col-filter-content .filter-list:not(.date-filter-tree) .filter-item:last-child::before,
+body > .mgrid-col-filter-content .filter-list:not(.date-filter-tree) .filter-item:last-child::before {
+    height: 50%;
+    top: 0;
+}
+
+.mgrid-filter-item-text {
+    display: inline-block;
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.mgrid-col-filter-content .filter-item .mgrid-filter-item-text,
+body > .mgrid-col-filter-content .filter-item .mgrid-filter-item-text {
+    max-width: none;
+}
+
+.mgrid-filter-container .filter-buttons button.proceed:disabled {
+    opacity: 0.5;
+    cursor: default;
+    pointer-events: none;
+    box-shadow: none;
+}
+
+/* _mgrid.scss — body / summary cell fallbackbase.css avoid base.css override mistakes */
+.mgrid :not(.mgrid-header) table tr:nth-child(even) {
+    background-color: tg.$pane-bg;
+}
+
+.mgrid .mgrid-fixed table tr,
+.mgrid .mgrid-free table tr {
+    background: tg.$surface;
+}
+
+.mgrid :not(.mgrid-header) table tr td {
+    font-size: 14px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* v.createWrapper — summaries background tg.$summary-bgtgrid.ts */
+.mgrid .mgrid-fixed-summaries,
+.mgrid .mgrid-free-summaries {
+    z-index: 1;
+    background-color: tg.$summary-bg;
+}
+
+.mgrid .mgrid-fixed-summaries table tr,
+.mgrid .mgrid-free-summaries table tr {
+    background-color: tg.$summary-bg;
+}
+
+.mgrid .mgrid-fixed-summaries tr td,
+.mgrid .mgrid-free-summaries tr td {
+    border-style: solid;
+    border-width: 0 0 0 1px;
+    border-color: tg.$border-summary;
+    color: tg.$text-widget;
+    overflow: hidden;
+    padding: 0 2px;
+    font-size: 0.9em !important;
+    text-align: center;
+    background-color: tg.$summary-bg;
+}
+
+.mgrid .mgrid-fixed-summaries tr td:first-child,
+.mgrid .mgrid-free-summaries tr td:first-child {
+    border-left-width: 0;
+}
+
+.mgrid .mgrid-fixed-summaries tr td:hover,
+.mgrid .mgrid-free-summaries tr td:hover {
+    background-color: tg.$summary-row-bg;
+    border-right-width: 1px;
+    color: tg.$menu-fg;
+}
+
+/* fixed / free boundary / right edge — summary right border on last column_mgrid.scss equivalent */
+.mgrid .mgrid-fixed-summaries tr td:last-child,
+.mgrid .mgrid-free-summaries tr td:last-child {
+    border-right: 1px solid tg.$border-summary;
+}
+
+/* fixed pane — body same padding-right as bodytgrid.ts FIXED wrapper */
+.mgrid .mgrid-fixed-summaries {
+    padding-right: 1px;
+    box-sizing: border-box;
+}
+
+/* gp.imiPages / _mgrid.scss — paging 1:1 */
+.mgrid .mgrid-paging {
+    .ui-state-active,
+    .ui-widget-content .ui-state-active,
+    .ui-widget-header .ui-state-active,
+    a.ui-button:active,
+    .ui-button:active,
+    .ui-button.ui-state-active:hover {
+        border: 1px solid tg.$border-widget;
+        font-weight: 700;
+        color: tg.$selected-color;
+        background: tg.$selected-row-bg;
+        box-shadow: tg.$selected-shadow;
+    }
+}
+
+.mgrid .mgrid-paging::after {
+    content: '';
+    display: table;
+    clear: both;
+}
+
+.mgrid .mgrid-pagerecordlabel {
+    float: left;
+    line-height: 1.9em;
+    margin-top: 10px;
+    margin-left: 5px;
+}
+
+.mgrid .mgrid-paging-nav {
+    float: right;
+    position: relative;
+    top: 10px;
+    padding-right: 5px;
+}
+
+.mgrid .mgrid-paging-item {
+    width: 26px;
+    display: inline-block;
+    line-height: 1.5em;
+    vertical-align: top;
+    border-radius: 2px;
+    cursor: pointer;
+}
+
+.mgrid .mgrid-firstpage {
+    padding-left: 5px;
+}
+
+.mgrid .mgrid-prevpage {
+    padding-left: 5px;
+    margin-right: 3px;
+}
+
+.mgrid .mgrid-nextpage {
+    padding-right: 5px;
+    margin-left: 3px;
+}
+
+.mgrid .mgrid-lastpage {
+    padding-right: 5px;
+}
+
+/* page number — white boxjquery-ui fallback when jquery-ui missing */
+.mgrid .mgrid-page-button.ui-state-default {
+    border: 1px solid tg.$border-widget;
+    background: tg.$surface;
+    color: tg.$text-widget;
+    box-sizing: border-box;
+}
+
+.mgrid .mgrid-firstpage:hover,
+.mgrid .mgrid-lastpage:hover,
+.mgrid .mgrid-prevpage:hover,
+.mgrid .mgrid-nextpage:hover {
+    border-color: tg.$border-control;
+    background-color: tg.$button-normal-hover;
+}
+
+.mgrid .mgrid-pagecombolabel {
+    padding: 0 0.3em;
+    line-height: 1.4em;
+    vertical-align: top;
+}
+
+.mgrid .mgrid-page-buttonlist {
+    text-decoration: none;
+    line-height: 1.4em;
+    display: inline-block;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.mgrid .mgrid-page-button {
+    text-decoration: none;
+    line-height: 1.4em;
+    cursor: pointer;
+    float: left;
+    width: 20px;
+    text-align: center;
+    margin: 0.1em;
+    border-radius: 2px;
+}
+
+.mgrid .mgrid-page-button:not(.ui-state-active):hover {
+    border-color: tg.$border-control;
+    background-color: tg.$button-normal-hover;
+}
+
+/* paging icon — legacy same as jquery-ui.css.ui-icon-* delegated tosprite do not override */
+.mgrid .mgrid-paging .mgrid-pageimg.ui-icon-arrowstop-1-e,
+.mgrid .mgrid-paging .mgrid-pageimg.ui-icon-triangle-1-e {
+    margin-left: 10px;
+}
+
+.mgrid .mgrid-paging-item.ui-state-disabled {
+    opacity: 0.35;
+    pointer-events: none;
+    cursor: default;
+}
+
+/* Advanced filter — body layoutshell uses nts-dialog / ui-dialog */
+.filter-detail-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.filter-option-select {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.filter-option-select label {
+    font-size: 13px;
+    font-weight: 600;
+    color: tg.$text-primary;
+    margin-bottom: 2px;
+}
+
+.filter-type-host {
+    width: 150px;
+}
+
+.filter-type-host .filter-type-combobox,
+.filter-type-host .ui-igcombo-wrapper {
+    width: 100% !important;
+    position: relative;
+    z-index: 2;
+}
+
+/* dialog in-dialog combo — dropdown stays above grid/dialog */
+.tgrid-filter-detail-dialog .ui-dialog-content {
+    overflow: visible;
+}
+
+.filter-value-input {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.filter-value-input label {
+    font-size: 13px;
+    font-weight: 600;
+    color: tg.$text-primary;
+    margin-bottom: 2px;
+}
+
+.filter-range-input {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.filter-range-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+}
+
+.filter-value-range {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.filter-range-col {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+}
+
+.filter-range-sep {
+    padding: 0 4px;
+    line-height: 32px;
+    flex-shrink: 0;
+}
+
+.filter-text-input {
+    width: 100%;
+    padding: 6px 12px;
+    border: 1px solid tg.$border-control;
+    border-radius: 3px;
+    box-sizing: border-box;
+}
+
+/* tgrid.ts createTimeInput — time input full width */
+.filter-search-timeEditor {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.filter-search-timeEditor input {
+    width: 100% !important;
+    min-height: var(--tg-filter-row-height, 30px) !important;
+    padding: 4px 10px !important;
+    border: 1px solid tg.$border-control !important;
+    border-radius: 3px !important;
+    font-size: 12px !important;
+    line-height: 1.2 !important;
+    box-sizing: border-box !important;
+    background: tg.$surface !important;
+}
+
+.filter-search-timeEditor .nts-editor-wrapped,
+.filter-search-timeEditor .time-editor {
+    width: 100% !important;
+    height: 30px !important;
+    min-height: 30px !important;
+    box-sizing: border-box;
+}
+
+/* DateFilter.createFilterInputs — input 220pxtgrid.ts setW */
+.tgrid-filter-detail-dialog,
+.mgrid-filter-detail-dialog {
+    min-width: 400px;
+
+    .filter-detail-date-picker.nts-datepicker-wrapper,
+    .filter-value-input .nts-datepicker-wrapper,
+    .filter-range-item .nts-datepicker-wrapper {
+        display: flex;
+        width: 220px;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .filter-detail-date-picker .ntsDatepicker.nts-input,
+    .filter-value-input .ntsDatepicker.nts-input,
+    .filter-range-item .ntsDatepicker.nts-input {
+        width: 220px !important;
+        min-width: 220px !important;
+        box-sizing: border-box;
+    }
+
+    .filter-detail-number-input,
+    .filter-range-item .filter-text-input:not(.ntsDatepicker) {
+        width: 220px;
+        min-width: 220px;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .filter-range-item {
+        min-width: 0;
+        flex: 1 1 0;
+    }
+
+    /* nts-dialog-layer (10000001) above — calendar remains interactive */
+    .nts-datepicker-wrapper > .datepicker-dropdown,
+    .nts-datepicker-wrapper > .datepicker-container.datepicker-dropdown {
+        z-index: 10000020 !important;
+    }
+}
+
+.tgrid-filter-detail-dialog .filter-range-item input.filter-text-input,
+.tgrid-filter-detail-dialog .filter-value-input input.filter-text-input {
+    min-width: 0;
+}
+
+/* date filter — select all / blank: dotted connectors (legacy .filter-item global) */
+.mgrid-col-filter-content .date-filter-tree > .filter-item::before,
+body > .mgrid-col-filter-content .date-filter-tree > .filter-item::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 0;
+    width: 2px;
+    height: 100%;
+    border-left: 2px dotted tg.$border-dotted;
+}
+
+.mgrid-col-filter-content .date-filter-tree > .filter-item::after,
+body > .mgrid-col-filter-content .date-filter-tree > .filter-item::after {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: calc(var(--tg-filter-item-height, 30px) / 2);
+    width: 15px;
+    height: 2px;
+    border-bottom: 2px dotted tg.$border-dotted;
+}
+
+.mgrid-col-filter-content .date-filter-tree > .filter-item:first-child::before,
+body > .mgrid-col-filter-content .date-filter-tree > .filter-item:first-child::before {
+    height: 50%;
+    top: calc(var(--tg-filter-item-height, 30px) / 2 + 1px);
+}
+
+.mgrid-col-filter-content .date-filter-tree > .filter-item:last-child::before,
+body > .mgrid-col-filter-content .date-filter-tree > .filter-item:last-child::before {
+    height: 50%;
+    top: 0;
+}
+
+/* date filter — day leaf rows under month */
+.mgrid-col-filter-content .date-filter-tree .month-node > .filter-group-children > .filter-item::before,
+body > .mgrid-col-filter-content .date-filter-tree .month-node > .filter-group-children > .filter-item::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 0;
+    width: 2px;
+    height: 100%;
+    border-left: 2px dotted tg.$border-dotted;
+}
+
+.mgrid-col-filter-content .date-filter-tree .month-node > .filter-group-children > .filter-item::after,
+body > .mgrid-col-filter-content .date-filter-tree .month-node > .filter-group-children > .filter-item::after {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: calc(var(--tg-filter-item-height, 30px) / 2);
+    width: 15px;
+    height: 2px;
+    border-bottom: 2px dotted tg.$border-dotted;
+}
+
+.mgrid-col-filter-content .date-filter-tree .month-node > .filter-group-children > .filter-item:last-child::before,
+body > .mgrid-col-filter-content .date-filter-tree .month-node > .filter-group-children > .filter-item:last-child::before {
+    height: 50%;
+    top: 0;
+}
+
+/* Date filter — _tgrid.scss legacy dotted tree (DateFilter.drawFilterItemList) */
+.date-filter-tree > .filter-item {
+    position: relative;
+    padding-left: 18px;
+}
+
+.date-filter-tree > .filter-item .checkbox-wrapper {
+    margin-left: 0;
+    padding-left: 0 !important;
+}
+
+.date-filter-tree .tree-node > .filter-item::before,
+.date-filter-tree .tree-node > .filter-item::after {
+    content: none;
+}
+
+.date-filter-tree .tree-node {
+    position: relative;
+}
+
+.date-filter-tree .tree-node > .filter-item {
+    position: relative;
+    padding-left: 18px;
+    height: var(--tg-filter-item-height, 30px);
+    min-height: var(--tg-filter-item-height, 30px);
+    max-height: var(--tg-filter-item-height, 30px);
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.date-filter-tree .tree-node > .filter-item .checkbox-wrapper {
+    padding-left: 0 !important;
+}
+
+.date-filter-tree .tree-node > .filter-item::after {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: calc(var(--tg-filter-item-height, 30px) / 2);
+    width: 15px;
+    height: 2px;
+    border-bottom: 2px dotted tg.$border-dotted;
+}
+
+.date-filter-tree .tree-node > .filter-item::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 0;
+    height: calc(var(--tg-filter-item-height, 30px) / 2);
+    border-left: 2px dotted tg.$border-dotted;
+}
+
+.date-filter-tree .tree-node > .filter-group-children {
+    padding-left: 20px;
+}
+
+.date-filter-tree > .tree-node.year-node {
+    position: relative;
+}
+
+.date-filter-tree > .tree-node.year-node:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 0;
+    bottom: 0;
+    border-left: 2px dotted tg.$border-dotted;
+}
+
+.date-filter-tree .year-node > .filter-group-children {
+    position: relative;
+}
+
+.date-filter-tree .year-node > .filter-group-children > .tree-node.month-node:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 0;
+    bottom: 0;
+    border-left: 2px dotted tg.$border-dotted;
+}
+
+.date-filter-tree .year-node > .filter-group-children > .tree-node.month-node:first-child > .filter-item::before {
+    top: -15px !important;
+}
+
+.date-filter-tree .month-node > .filter-group-children > .filter-item {
+    padding-left: 26px;
+}
+
+.date-filter-tree .month-node > .filter-group-children > .filter-item:first-child::before {
+    top: -15px;
+    height: calc(100% + var(--tg-filter-item-height, 30px) / 2);
+}
+
+.date-filter-tree .month-node > .filter-group-children > .filter-item:only-child::before {
+    top: -15px;
+    height: var(--tg-filter-item-height, 30px);
+}
+
+.date-filter-tree .year-node > .filter-group-children > .tree-node.month-node:last-child::before,
+.date-filter-tree .year-node > .filter-group-children > .tree-node.month-node:only-child::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 0;
+    height: calc(var(--tg-filter-item-height, 30px) / 2);
+    bottom: auto;
+    border-left: 2px dotted tg.$border-dotted;
+}
+
+.date-filter-tree .filter-group-year,
+.date-filter-tree .filter-group-month {
+    gap: 0;
+}
+
+.date-filter-tree .filter-toggle {
+    flex-shrink: 0;
+    width: 12px;
+    height: 12px;
+    margin-right: 5px;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.date-filter-tree .filter-group-children,
+.date-filter-tree .tree-node {
+    padding: 0;
+    margin: 0;
+}
+
+.nts-tgrid .tgrid-cell-tooltip,
+.nts-tgrid .gtt-cell-overflow-tooltip {
+    --gtt-cell-tooltip-bg: #{tg.$tooltip-warn-bg};
+    --gtt-cell-tooltip-border: #{tg.$tooltip-warn-border};
+}
+

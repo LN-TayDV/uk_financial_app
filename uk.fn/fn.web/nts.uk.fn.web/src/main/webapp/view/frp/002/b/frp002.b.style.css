@@ -1,0 +1,18 @@
+.frp002-b-page {
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+}
+
+.frp002-b-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.frp002-b-group__title {
+    margin: 0 0 4px;
+    font-size: 14px;
+    font-weight: 600;
+}

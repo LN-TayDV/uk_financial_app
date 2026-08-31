@@ -1,0 +1,42 @@
+<div class="fd-screen-detail fd-screen-detail--modal" data-fd-feature="modal-live" data-fin="FIN009B" data-modal-role="B" data-parent-fin="FIN009" data-parent-spa="MAIN-CFO-02" data-surface="modal">
+<header class="fd-screen-detail__head">
+<p class="fd-screen-detail__kicker">Thử giả định</p>
+<h2 class="fd-screen-detail__title">Mô phỏng — dư địa điều kiện vay</h2>
+</header>
+<div class="fd-mflow__live fd-screen-detail__body" data-fd-modal-body="">
+<p class="banner-warn">Bản nháp mô phỏng · không ghi số thật · không chứng nhận</p>
+<div class="field">
+<label>Ngưỡng theo dõi dư địa (%)</label>
+<input id="fin009b-watch" max="25" min="5" type="range" value="15"/>
+<span id="fin009b-watch-out">15%</span>
+</div>
+<div class="field">
+<label>Giảm khả năng trả nợ giả định</label>
+<input id="fin009b-shock" max="20" min="0" type="range" value="0"/>
+<span id="fin009b-shock-out">0</span>
+</div>
+<div class="split fd-viz-pair" data-fd-pair="table-chart">
+<div class="fd-viz-pair__table">
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>Bảng dữ liệu</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap">
+<table class="data">
+<thead><tr><th>Chỉ số</th><th>Hiện tại</th><th>Sau giả định</th></tr></thead>
+<tbody>
+<tr><td>Dư địa</td><td class="num">8%</td><td class="num" id="fin009b-head">8%</td></tr>
+<tr><td>Khả năng trả nợ</td><td class="num">1,35×</td><td class="num" id="fin009b-hsbpn">1,35×</td></tr>
+</tbody>
+</table>
+</div></div></div>
+</div>
+<div class="fd-viz-pair__chart">
+<div class="chart-box" style="height:140px">
+<div aria-label="Sim dư địa" class="chart-host sm" id="ech-chart-fin009b" role="img" style="height:140px"></div>
+</div>
+</div>
+</div>
+<p class="toolbar-note" id="fin009b-feed-preview"><strong>Xem trước:</strong> kéo thanh → cập nhật minh họa (không ghi số thật).</p>
+<div class="btn-row">
+<button class="btn btn-primary" id="fin009b-sim-apply" type="button">Áp dụng nháp</button>
+<span class="badge badge-muted" id="fin009b-status" style="display:none"></span>
+</div>
+</div>
+</div>

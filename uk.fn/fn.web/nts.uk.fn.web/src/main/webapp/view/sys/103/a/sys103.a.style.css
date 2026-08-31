@@ -1,0 +1,36 @@
+.sys103-a-page {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.sys103-a-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.sys103-a-form-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.sys103-a-form-stack > .uk-app-form-row + .uk-app-form-row {
+    margin-top: 0;
+}
+
+.sys103-a-link-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.sys103-a-empty {
+    color: var(--uk-app-text-muted, #6b7280);
+    padding: 12px 0;
+    margin: 0;
+}

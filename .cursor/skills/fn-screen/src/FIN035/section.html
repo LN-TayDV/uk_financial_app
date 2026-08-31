@@ -1,0 +1,92 @@
+<section class="screen-section dd-unified" data-dd-role="setting" data-fd-api="GET /api/v1/data/sources" data-fd-pipeline="N1-N6" data-fin="FIN035" id="SET-DATA-01">
+<header class="topbar">
+<div class="crumbs"><strong>Công ty TNHH Demo ABC</strong> · Cài đặt · Tham số</div>
+<div class="right">
+<span class="badge badge-muted">2026-Q2</span>
+<span class="badge badge-cert">Minh họa</span>
+<span>QTV</span>
+</div>
+</header>
+<main class="content">
+<header class="dd-header">
+<p class="dd-header__kicker">Tham số nuôi quyết định</p>
+<h1>Kết nối nguồn / lịch nộp nào đang nuôi lớp dữ liệu?</h1>
+</header>
+<p class="fd-sec-ctx fd-chi-tiet-cell"><span class="fd-chi-tiet-sum">NUÔI nguồn = tham số nuôi quyết định: MDM registry</span><button class="btn btn-chi-tiet" data-fd-chi-tiet="ctx" data-fd-chi-tiet-json='{"title": "Bối cảnh nuôi quyết định", "groups": [{"heading": "Nguồn số liệu", "items": ["NUÔI nguồn = tham số nuôi quyết định: MDM registry.", "lịch GE ingest.", "số theo nguồn kết nối B.", "nháp.", "nuôi Hub tín hiệu. Lưu nháp ≠ Đã chốt số."]}, {"heading": "Ảnh hưởng", "items": ["Tham số trên màn này nuôi các màn quyết định liên kết."]}, {"heading": "Việc nên làm", "items": ["Chỉnh số trên form/bảng chính.", "Lưu nháp khi xong."]}]}' type="button">Chi tiết</button></p>
+<div aria-label="Vùng 1" class="fd-sec-fetch import-bar fd-zone1 fd-top-actions" data-fd-zone="1" role="toolbar">
+<button class="btn btn-primary" id="setdata01-btn-add" type="button">Thêm nguồn</button>
+<button class="btn" id="setdata01-btn-edit" type="button">Sửa</button>
+<button class="btn" id="setdata01-btn-del" type="button">Xóa</button>
+
+<button class="btn" data-fd-action="save-draft" id="setdata01-btn-save" type="button">Lưu nháp</button>
+<button class="btn btn-primary" data-fd-action="sync" id="setdata01-btn-sync" type="button">Đồng bộ tất cả</button>
+<button class="btn" data-fd-action="validate" id="setdata01-btn-validate" type="button">Kiểm tra</button>
+<button class="btn" data-fd-action="export" id="setdata01-btn-export" type="button">Xuất</button>
+<span class="toolbar-note">ngày tham chiếu <strong id="setdata01-ngay-tham-chieu-chip">2026-07-11</strong> · <span class="badge badge-warn" id="setdata01-state-chip">1 warn</span></span>
+<span aria-live="polite" class="badge badge-muted" id="setdata01-status" style="display:none"></span>
+</div>
+<div class="kpis" id="setdata01-kpis">
+<div class="kpi"><div class="lbl">Nguồn Đạt</div><div class="val" id="setdata01-kpi-ok">—</div></div>
+<div class="kpi"><div class="lbl">Cảnh báo</div><div class="val neg" id="setdata01-kpi-warn">—</div></div>
+<div class="kpi"><div class="lbl">Last sync</div><div class="val" id="setdata01-kpi-sync" style="font-size:0.95rem">—</div></div>
+<div class="kpi"><div class="lbl">Pack nuôi</div><div class="val" id="setdata01-kpi-packs">—</div></div>
+</div>
+<p class="toolbar-note fd-chi-tiet-cell" id="setdata01-feed-preview"><span class="fd-chi-tiet-sum">Nuôi intake: MAIN-DATA-01 ma trận sẵn sàng</span><button class="btn btn-chi-tiet" data-fd-chi-tiet="note" data-fd-chi-tiet-json='{"title": "Ghi chú", "groups": [{"heading": "Nguồn số liệu / cách hiểu", "items": ["Nuôi intake: MAIN-DATA-01 ma trận sẵn sàng.", "MAIN-DATA-03 sao kê NH.", "mở ma trận.", "mở Tiền &amp;amp.", "NH ."]}, {"heading": "Việc nên làm", "items": ["Đối chiếu số trên bảng/form phía trên."]}]}' type="button">Chi tiết</button></p>
+<section aria-label="Nguồn kết nối và trạng thái" class="dd-section fd-l1-board">
+<h2 class="dd-section__title">Registry nguồn ‖ trạng thái đồng bộ</h2>
+<div class="split fd-viz-pair" data-fd-pair="table-chart">
+<div class="fd-viz-pair__table">
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>Bảng dữ liệu</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap">
+<table class="data">
+<thead><tr><th>Nguồn</th><th>Kênh</th><th>Class</th><th>Trạng thái</th><th>Đồng bộ gần nhất</th><th>Lịch</th><th></th></tr></thead>
+<tbody id="setdata01-rows"></tbody>
+</table>
+</div></div></div>
+</div>
+<div class="fd-viz-pair__chart">
+<p class="toolbar-note" style="margin:0 0 0.35rem">Nguồn theo trạng thái</p>
+<div class="chart-box" style="min-height:260px;height:260px"><div aria-label="Biểu đồ trạng thái nguồn" class="chart-host" id="ech-setdata01-status" role="img" style="height:260px"></div></div>
+</div>
+</div>
+</section>
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>Hàng đợi nguồn lỗi</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap"><table class="data">
+<thead><tr><th>Nguồn</th><th>Lỗi</th><th>Chi tiết</th><th>Pack ảnh hưởng</th><th></th></tr></thead>
+<tbody id="setdata01-queue-body"></tbody>
+</table></div></div></div>
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>Pack readiness (N6)</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap" data-fd-feature="feed-preview"><table class="data" id="setdata01-pack-readiness">
+<thead><tr><th>Pack</th><th>Nguồn nuôi</th><th>Trạng thái</th></tr></thead>
+<tbody id="setdata01-pack-body"></tbody>
+</table></div></div></div>
+<div class="fd-panel-host" data-fd-size="md" data-fd-title="Xuất kết nối nguồn" hidden="" id="setdata01-modal-export">
+<div class="fd-panel-body">
+
+
+<div class="field"><label>Phạm vi</label>
+<select id="setdata01-export-scope">
+<option value="all">Tất cả nguồn</option>
+<option value="warn">Chỉ cảnh báo</option>
+<option value="pack">Pack readiness</option>
+</select>
+</div>
+<p class="toolbar-note" id="setdata01-export-preview">—</p>
+<div class="btn-row" style="margin-top:0.75rem">
+<button class="btn" data-fd-stay="1" id="setdata01-export-cancel" type="button">Hủy</button>
+<button class="btn btn-primary" id="setdata01-export-download" type="button">Tải Excel (minh họa)</button>
+</div>
+</div>
+</div>
+<div class="fd-panel-host" data-fd-size="lg" data-fd-title="Kiểm tra kết nối (GE-style)" hidden="" id="setdata01-modal-check">
+<div class="fd-panel-body">
+
+
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>Bảng dữ liệu</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap">
+<table class="data">
+<thead><tr><th>Quy tắc</th><th>Kỳ vọng</th><th>Thực tế</th><th>Kết quả</th></tr></thead>
+<tbody id="setdata01-check-body"></tbody>
+</table>
+</div></div></div>
+<div class="btn-row"><button class="btn" data-fd-stay="1" id="setdata01-check-close" type="button">Đóng</button></div>
+</div>
+</div>
+</main>
+</section>

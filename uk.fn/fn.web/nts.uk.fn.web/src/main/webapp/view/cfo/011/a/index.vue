@@ -1,0 +1,278 @@
+<script setup lang="ts">
+/** Wave F · nts-t-grid SoT — capital history / exit / build-up · explain→dialog */
+import {reactive, ref, watch} from 'vue';
+import {createTGridOptions, fmtNum, vmModel} from '@common/screen';
+
+const vm = getModel('CFO011_A');
+const explainOpen = vmModel(vm, 'explainOpen');
+const ownershipChartOpen = ref(false);
+const valuationChartOpen = ref(false);
+
+const ROW_H = 30;
+const HEADER_H = 40;
+const HBAR = 18;
+function deskH(n: number): number {
+    return ROW_H * Math.max(n, 1) + HEADER_H + HBAR;
+}
+
+function formatUsd(v: number): string {
+    return '$' + Number(v).toLocaleString('en-US');
+}
+
+function formatPercent(v: number): string {
+    return fmtNum(v, 2) + '%';
+}
+
+function formatRatio(v: number): string {
+    return fmtNum(v, 2) + 'x';
+}
+
+const buildUpGrid = reactive(
+    createTGridOptions({
+        primaryKey: 'vong',
+        gridId: 'cfo011-buildup',
+        width: '100%',
+        height: deskH(3),
+        stretch: 'content',
+        fillParent: false,
+        minRows: 10,
+        maxRows: 3,
+        columns: [
+            {key: 'vong', headerText: 'Vòng', width: 140},
+            {
+                key: 'discountRatePct',
+                headerText: 'Discount rate',
+                width: 120,
+                formatter: (v) => formatPercent(Number(v)),
+            },
+            {key: 'thanhPhanChinh', headerText: 'Thành phần chính', width: 280},
+        ],
+        dataSource: [] as Record<string, unknown>[],
+    }),
+);
+
+const capitalGrid = reactive(
+    createTGridOptions({
+        primaryKey: 'id',
+        gridId: 'cfo011-capital',
+        width: '100%',
+        height: deskH(4),
+        stretch: 'content',
+        fillParent: false,
+        minRows: 10,
+        maxRows: 4,
+        columns: [
+            {key: 'vong', headerText: 'Vòng', width: 100},
+            {key: 'thoiDiem', headerText: 'Thời điểm', width: 100},
+            {key: 'nhaDauTu', headerText: 'Nhà đầu tư', width: 140},
+            {
+                key: 'soTienGop',
+                headerText: 'Số tiền góp',
+                width: 120,
+                formatter: (v) => formatUsd(Number(v)),
+            },
+            {
+                key: 'dinhGiaPostMoney',
+                headerText: 'Định giá (post-money)',
+                width: 140,
+                formatter: (v) => formatUsd(Number(v)),
+            },
+            {
+                key: 'phanTramSoHuu',
+                headerText: '% Sở hữu',
+                width: 100,
+                formatter: (v) => formatPercent(Number(v)),
+            },
+            {
+                key: 'giaPerShare',
+                headerText: 'Giá/cổ phần',
+                width: 110,
+                formatter: (v) => formatUsd(Number(v)),
+            },
+            {
+                key: 'coPhanPhatHanh',
+                headerText: 'Cổ phần phát hành',
+                width: 130,
+                formatter: (v) => Number(v).toLocaleString('en-US'),
+            },
+        ],
+        dataSource: [] as Record<string, unknown>[],
+    }),
+);
+
+const exitGrid = reactive(
+    createTGridOptions({
+        primaryKey: 'coDong',
+        gridId: 'cfo011-exit',
+        width: '100%',
+        height: deskH(5),
+        stretch: 'content',
+        fillParent: false,
+        minRows: 10,
+        maxRows: 5,
+        columns: [
+            {
+                key: 'coDong',
+                headerText: 'Cổ đông',
+                width: 160,
+                formatter: (v, row) => {
+                    const total = (row as {isTotal?: boolean})?.isTotal;
+                    return total ? `${v} (tổng)` : String(v ?? '');
+                },
+            },
+            {
+                key: 'vonGop',
+                headerText: 'Vốn góp',
+                width: 120,
+                formatter: (v) => formatUsd(Number(v)),
+            },
+            {
+                key: 'phanTramSoHuuExit',
+                headerText: '% Sở hữu tại Exit (giả định)',
+                width: 160,
+                formatter: (v) => formatPercent(Number(v)),
+            },
+            {
+                key: 'giaTriExitGiaDinh',
+                headerText: 'Giá trị tại Exit (giả định)',
+                width: 160,
+                formatter: (v) => formatUsd(Number(v)),
+            },
+            {
+                key: 'roi',
+                headerText: 'ROI (x)',
+                width: 88,
+                formatter: (v) => formatRatio(Number(v)),
+            },
+        ],
+        dataSource: [] as Record<string, unknown>[],
+    }),
+);
+
+watch(
+    () => vm.buildUpRows,
+    (rows) => {
+        const list = [...(rows ?? [])];
+        const n = Math.max(list.length, 1);
+        buildUpGrid.dataSource = list as Record<string, unknown>[];
+        buildUpGrid.minRows = Math.max(n, 10);
+        buildUpGrid.maxRows = n;
+        buildUpGrid.height = deskH(n);
+    },
+    {immediate: true, deep: true},
+);
+
+watch(
+    () => vm.capitalHistoryRows,
+    (rows) => {
+        const list = [...(rows ?? [])].map((r, idx) => ({
+            ...r,
+            id: `${r.vong}-${r.nhaDauTu}-${idx}`,
+        }));
+        const n = Math.max(list.length, 1);
+        capitalGrid.dataSource = list as Record<string, unknown>[];
+        capitalGrid.minRows = Math.max(n, 10);
+        capitalGrid.maxRows = n;
+        capitalGrid.height = deskH(n);
+    },
+    {immediate: true, deep: true},
+);
+
+watch(
+    () => vm.exitScenarioRows,
+    (rows) => {
+        const list = [...(rows ?? [])];
+        const n = Math.max(list.length, 1);
+        exitGrid.dataSource = list as Record<string, unknown>[];
+        exitGrid.minRows = Math.max(n, 10);
+        exitGrid.maxRows = n;
+        exitGrid.height = deskH(n);
+    },
+    {immediate: true, deep: true},
+);
+</script>
+
+<template>
+    <app-page-layout align="start" class="cfo011-a-page">
+        <!-- Banner ngữ cảnh USD/thời điểm sáng lập — CỐ ĐỊNH, không dismissible (BA §1.2/§2.5 quy tắc 3) -->
+        <div class="cfo011-a-context-banner" role="note">
+            <span class="cfo011-a-context-banner__icon">ⓘ</span>
+            <span>
+                Số liệu USD, thời điểm gọi vốn sáng lập — không quy đổi VNĐ, không phản ánh định giá công ty hiện tại.
+            </span>
+        </div>
+
+        <template #actions>
+            <div class="fn-actions fn-actions--halves">
+                <div class="fn-actions__main">
+                    <nts-button text="Xuất Excel" @click="() => vm.exportExcel()"/>
+                    <nts-button text="Giải thích" @click="() => (explainOpen = true)"/>
+                    <nts-button text="Biểu đồ pha loãng" @click="() => (ownershipChartOpen = true)"/>
+                    <nts-button text="Biểu đồ định giá" @click="() => (valuationChartOpen = true)"/>
+                </div>
+                <div class="fn-actions__support">
+                    <nts-button-link text="→ Xem Cổ tức / Phát hành" @click="() => vm.goToCfo009()"/>
+                </div>
+            </div>
+        </template>
+
+        <app-shell-dialog v-model="explainOpen" title="Giải thích Phương pháp Build-up (discount rate)" :width="720">
+            <div class="cfo011-a-explain">
+                <p>Discount rate từng vòng gọi vốn được đọc trực tiếp từ phương pháp build-up trong Excel gốc (Rf + phần bù rủi ro theo từng thành phần), không phải BA tự tính lại.</p>
+                <div class="uk-app-grid-host">
+                    <nts-t-grid :options="buildUpGrid"/>
+                </div>
+                <p><strong>Xu hướng giảm dần theo vòng</strong> phản ánh đúng logic tài chính — rủi ro giảm khi công ty trưởng thành (75,5% → 48,0% → 25,0%).</p>
+            </div>
+            <template #actions>
+                <nts-button text="Đóng" variant="primary" @click="explainOpen = false"/>
+            </template>
+        </app-shell-dialog>
+
+        <template v-if="vm.hasData">
+            <app-metric-strip-layout :columns="4">
+                <template #metrics>
+                    <app-metric-card label="Tổng vốn đã huy động" :value="formatUsd(vm.tongVonDaHuyDong)" tone="neutral"/>
+                    <app-metric-card label="Định giá vòng gần nhất (Vòng 2)" :value="formatUsd(vm.dinhGiaVongGanNhat)" tone="neutral"/>
+                    <app-metric-card label="Sở hữu Nhà sáng lập (sau Vòng 2)" :value="formatPercent(vm.soHuuNhaSangLap)" tone="up"/>
+                    <app-metric-card label="ROI danh mục tại Exit (giả định)" :value="formatRatio(vm.roiExitGiaDinh)" tone="up"/>
+                </template>
+            </app-metric-strip-layout>
+
+            <section class="cfo011-a-card">
+                <h3 class="cfo011-a-card-title">Lịch sử Gọi vốn</h3>
+                <div class="uk-app-grid-host">
+                    <nts-t-grid :options="capitalGrid"/>
+                </div>
+            </section>
+
+            <section class="cfo011-a-card">
+                <h3 class="cfo011-a-card-title">Cơ cấu sở hữu tại Exit (giả định) &amp; ROI</h3>
+                <div class="uk-app-grid-host">
+                    <nts-t-grid :options="exitGrid"/>
+                </div>
+            </section>
+
+            <table-chart-modal
+                v-model="ownershipChartOpen"
+                title="Pha loãng sở hữu qua từng vòng — Sáng lập → Vòng 1 → Vòng 2"
+                :option="vm.ownershipDilutionChartOption"
+                :width="880"
+                chart-height="360px"
+            />
+            <table-chart-modal
+                v-model="valuationChartOpen"
+                title="Định giá công ty qua từng mốc (USD) — Exit là kịch bản giả định"
+                :option="vm.valuationGrowthChartOption"
+                :width="880"
+                chart-height="360px"
+            />
+        </template>
+
+        <section v-else class="cfo011-a-card cfo011-a-empty">
+            <p>Chưa có hồ sơ gọi vốn.</p>
+        </section>
+    </app-page-layout>
+</template>
+
+<style src="./cfo011.a.style.css"></style>

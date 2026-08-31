@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://risk-intelligence.vn/schemas/cic-snapshot.schema.json",
+  "title": "CicSnapshot",
+  "description": "Thin SoI model of CIC enterprise credit info. Not a substitute for cic.gov.vn report. Consent + stale rules mandatory.",
+  "type": "object",
+  "required": [
+    "id",
+    "enterpriseId",
+    "asOf",
+    "source",
+    "consent",
+    "debtGroupBand",
+    "facilities",
+    "stale"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^cic-[a-z0-9-]+$" },
+    "enterpriseId": { "type": "string" },
+    "asOf": { "type": "string", "format": "date" },
+    "source": {
+      "type": "string",
+      "enum": ["cic_portal_manual", "cic_api", "bank_share", "self_declare", "unknown"]
+    },
+    "productHint": {
+      "type": "string",
+      "description": "e.g. S72/S73 enterprise credit report — informational"
+    },
+    "consent": {
+      "type": "object",
+      "required": ["subjectAllowed", "retrievedBy"],
+      "properties": {
+        "subjectAllowed": { "type": "boolean" },
+        "retrievedBy": {
+          "type": "string",
+          "enum": ["enterprise_self", "tctd", "partner_with_consent", "unknown"]
+        },
+        "notes": { "type": "string" }
+      }
+    },
+    "debtGroupBand": {
+      "type": "string",
+      "enum": ["1", "2", "3_plus", "unknown"],
+      "description": "Coarsened — never invent exact CIC score"
+    },
+    "totalOutstandingVnd": { "type": ["number", "null"] },
+    "facilities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["bankNameOrId", "outstandingVnd", "declared"],
+        "properties": {
+          "bankNameOrId": { "type": "string" },
+          "outstandingVnd": { "type": "number" },
+          "limitVnd": { "type": ["number", "null"] },
+          "debtGroupBand": { "type": "string", "enum": ["1", "2", "3_plus", "unknown"] },
+          "declared": {
+            "type": "boolean",
+            "description": "true if also present in G5 internal; false = CIC-only / other-bank"
+          }
+        }
+      }
+    },
+    "negativeInfoYearsRemaining": {
+      "type": ["number", "null"],
+      "description": "TT 15/2023 negative info horizon hint — soft"
+    },
+    "stale": { "type": "boolean" },
+    "staleDays": { "type": "integer" },
+    "humanConfirmed": { "type": "boolean" }
+  }
+}

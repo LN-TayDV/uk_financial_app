@@ -1,0 +1,48 @@
+@use 'tokens' as *;
+
+/**
+ * ntsgrid — レイアウト・ホバー・選択（igGrid ベース）
+ */
+.nts-grid-wrapper *:focus,
+.nts-grid *:focus {
+    outline: none;
+}
+
+.nts-grid-wrapper table .ui-ig-altrecord,
+.nts-grid .ui-ig-altrecord {
+    background-color: #fff;
+}
+
+.nts-grid-wrapper table tr td,
+.nts-grid-wrapper table tr th.ui-iggrid-header {
+    border-color: #aab7b8;
+}
+
+.nts-grid-wrapper table tr td.ui-state-hover,
+.nts-grid-wrapper table tr.ui-ig-altrecord td.ui-state-hover,
+.nts-grid tr td.ui-state-hover,
+.nts-grid tr.ui-ig-altrecord td.ui-state-hover {
+    color: $ntsgrid-selected-color;
+    background: $ntsgrid-hover-item-color;
+}
+
+.ui-iggrid .nts-grid .ui-iggrid-tablebody td {
+    height: 21px;
+}
+
+.nts-grid-wrapper {
+    table {
+        tr {
+            td {
+                .nts-grid.control {
+                    height: 35px;
+                }
+            }
+        }
+    }
+}
+
+.nts-grid-vue {
+    /* Vue エンジン — NtsTGrid ラッパー */
+    min-height: 120px;
+}

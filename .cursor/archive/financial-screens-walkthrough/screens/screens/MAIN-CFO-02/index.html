@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MAIN-CFO-02 — Đánh giá Sức khỏe Tài chính (Z-Score)</title>
+  <link rel="stylesheet" href="../_shared/app-ui.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="logo" href="../HOME-00/index.html">Decision Analytics<small>UI mock</small></a>
+    <div class="nav-group">Hub</div>
+    <a class="nav-item" href="../HOME-00/index.html">HOME-00</a>
+    <div class="nav-group">CFO</div>
+    <a class="nav-item" href="../MAIN-CFO-01/index.html">MAIN-CFO-01</a>
+    <a class="nav-item active" href="../MAIN-CFO-02/index.html">MAIN-CFO-02</a>
+    <a class="nav-item" href="../MAIN-CFO-03/index.html">MAIN-CFO-03</a>
+    <a class="nav-item" href="../MAIN-CFO-04/index.html">MAIN-CFO-04</a>
+    <a class="nav-item" href="../SET-CFO-01/index.html">SET-CFO-01</a>
+    <a class="nav-item" href="../SET-CFO-02/index.html">SET-CFO-02</a>
+    <div class="nav-group">TS</div>
+    <a class="nav-item" href="../MAIN-TS-01/index.html">MAIN-TS-01</a>
+    <a class="nav-item" href="../MAIN-TS-02/index.html">MAIN-TS-02</a>
+    <a class="nav-item" href="../MAIN-TS-03/index.html">MAIN-TS-03</a>
+    <a class="nav-item" href="../SET-TS-01/index.html">SET-TS-01</a>
+    <a class="nav-item" href="../SET-TS-02/index.html">SET-TS-02</a>
+    <div class="nav-group">CF</div>
+    <a class="nav-item" href="../MAIN-CF-01/index.html">MAIN-CF-01</a>
+    <a class="nav-item" href="../MAIN-CF-02/index.html">MAIN-CF-02</a>
+    <a class="nav-item" href="../MAIN-CF-03/index.html">MAIN-CF-03</a>
+    <a class="nav-item" href="../SET-CF-01/index.html">SET-CF-01</a>
+    <a class="nav-item" href="../SET-CF-02/index.html">SET-CF-02</a>
+    <div class="nav-group">APAR</div>
+    <a class="nav-item" href="../MAIN-APAR-01/index.html">MAIN-APAR-01</a>
+    <a class="nav-item" href="../MAIN-APAR-02/index.html">MAIN-APAR-02</a>
+    <a class="nav-item" href="../SET-APAR-01/index.html">SET-APAR-01</a>
+    <div class="nav-group">DATA</div>
+    <a class="nav-item" href="../MAIN-DATA-01/index.html">MAIN-DATA-01</a>
+    <a class="nav-item" href="../MAIN-DATA-02/index.html">MAIN-DATA-02</a>
+    <a class="nav-item" href="../MAIN-DATA-03/index.html">MAIN-DATA-03</a>
+    <a class="nav-item" href="../MAIN-DATA-04/index.html">MAIN-DATA-04</a>
+    <a class="nav-item" href="../MAIN-DATA-05/index.html">MAIN-DATA-05</a>
+    <a class="nav-item" href="../MAIN-DATA-06/index.html">MAIN-DATA-06</a>
+    <a class="nav-item" href="../SET-DATA-01/index.html">SET-DATA-01</a>
+    <a class="nav-item" href="../SET-DATA-02/index.html">SET-DATA-02</a>
+    <a class="nav-item" href="../SET-DATA-03/index.html">SET-DATA-03</a>
+    <div class="nav-group">FORM</div>
+    <a class="nav-item" href="../MAIN-FORM-01/index.html">MAIN-FORM-01</a>
+    <a class="nav-item" href="../MAIN-FORM-02/index.html">MAIN-FORM-02</a>
+    <a class="nav-item" href="../SET-FORM-01/index.html">SET-FORM-01</a>
+    <a class="nav-item" href="../SET-FORM-02/index.html">SET-FORM-02</a>
+    <div class="nav-group">GOV</div>
+    <a class="nav-item" href="../MAIN-GOV-01/index.html">MAIN-GOV-01</a>
+    <a class="nav-item" href="../UI-EXPLAIN/index.html">UI-EXPLAIN</a>
+    <div class="nav-group">SYS</div>
+    <a class="nav-item" href="../SET-SYS-01/index.html">SET-SYS-01</a>
+    <a class="nav-item" href="../SET-SYS-02/index.html">SET-SYS-02</a>
+    <a class="nav-item" href="../SET-SYS-03/index.html">SET-SYS-03</a>
+    <a class="nav-item" href="../SET-SYS-04/index.html">SET-SYS-04</a>
+    <a class="nav-item" href="../SET-SYS-05/index.html">SET-SYS-05</a>
+    <a class="nav-item" href="../SET-SYS-07/index.html">SET-SYS-07</a>
+  </aside>
+  <div class="app">
+    <header class="topbar">
+      <div class="crumbs"><strong>Công ty TNHH Demo ABC</strong> · Phân tích CFO → Z-Score</div>
+      <div class="right">
+        <span class="badge badge-muted">2026-Q2</span>
+        <span class="badge badge-cert">CERT-2026Q2-01</span>
+        <span>CFO</span>
+      </div>
+    </header>
+    <main class="content">
+      <div class="page-title">
+        <div>
+          <h1>MAIN-CFO-02 — Đánh giá Sức khỏe Tài chính (Z-Score)</h1>
+          <p>Z-Score + tab Covenant headroom (#128 / #397 / #399)</p>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active">Z-Score #236</button>
+        <button class="tab">Covenant headroom</button>
+      </div>
+
+      <div class="period-bar">
+        <label>Dải quý<select><option selected>12 quý</option><option>8 quý</option><option>24 quý</option></select></label>
+        <label>Từ kỳ<input type="text" value="2023-Q3" /></label>
+        <span class="sep">→</span>
+        <label>Đến kỳ<input type="text" value="2026-Q2" /></label>
+        <label>Chế độ<select><option selected>RANGE</option><option>SINGLE</option></select></label>
+        <label>Bộ trọng số<select><option selected>Điều chỉnh DN VN chưa niêm yết</option><option>Altman gốc</option></select></label>
+        <label style="flex-direction:row;align-items:center;gap:0.35rem;padding-top:1rem"><input type="checkbox" checked /> Chỉ CERT</label>
+      </div>
+
+      <div class="card" style="margin-bottom:0.85rem;border-color:#f79009">
+        <div class="card-h">Tab Covenant headroom <span class="badge badge-warn">G7 · vs SET-CFO-02</span></div>
+        <div class="card-b">
+          <div class="kpis" style="margin-bottom:0.75rem">
+            <div class="kpi"><div class="lbl">ICR #128</div><div class="val">4,2×</div><div class="delta up">Ngưỡng ≥ 3,0 · headroom 40%</div></div>
+            <div class="kpi"><div class="lbl">Debt/EBITDA #397</div><div class="val">2,8×</div><div class="delta" style="color:var(--warn)">Ngưỡng ≤ 3,5 · headroom 20%</div></div>
+            <div class="kpi"><div class="lbl">DSCR #399</div><div class="val">1,35×</div><div class="delta" style="color:var(--warn)">Ngưỡng ≥ 1,25 · headroom 8%</div></div>
+            <div class="kpi"><div class="lbl">Min headroom</div><div class="val" style="color:var(--warn)">8%</div><div class="delta">DSCR hạn chế nhất</div></div>
+          </div>
+          <div class="table-wrap">
+            <table class="data">
+              <thead><tr><th>Kỳ</th><th>ICR</th><th>Debt/EBITDA</th><th>DSCR</th><th>Min headroom %</th></tr></thead>
+              <tbody>
+                <tr><td>2025-Q4</td><td>4,5</td><td>2,5</td><td>1,42</td><td class="pos">14%</td></tr>
+                <tr><td>2026-Q1</td><td>4,3</td><td>2,7</td><td>1,38</td><td class="pos">10%</td></tr>
+                <tr style="background:#fffaeb"><td><strong>2026-Q2</strong></td><td>4,2</td><td>2,8</td><td>1,35</td><td class="neg"><strong>8%</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="toolbar-note" style="margin-top:0.5rem"><a href="../SET-CFO-02/index.html">SET-CFO-02</a> giữ ngưỡng · màn này hiện khoảng cách tới vỡ covenant</p>
+        </div>
+      </div>
+
+      <div class="split">
+        <div>
+          <div class="card" style="margin-bottom:0.85rem">
+            <div class="card-h">Bảng Z theo quý <span class="badge badge-muted">click kỳ → cập nhật gauge</span></div>
+            <div class="card-b table-wrap">
+              <table class="data">
+                <thead>
+                  <tr>
+                    <th>Kỳ</th>
+                    <th>Điểm Z</th>
+                    <th>X1</th>
+                    <th>X2</th>
+                    <th>X3</th>
+                    <th>X4</th>
+                    <th>X5</th>
+                    <th>Vùng rủi ro</th>
+                    <th>CERT</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>2025-Q3</td><td>2,85</td><td>0,42</td><td>0,18</td><td>0,12</td><td>0,95</td><td>1,18</td><td><span class="badge badge-ok">An toàn</span></td><td><span class="badge badge-cert">✓</span></td></tr>
+                  <tr><td>2025-Q4</td><td>2,78</td><td>0,40</td><td>0,17</td><td>0,11</td><td>0,92</td><td>1,18</td><td><span class="badge badge-ok">An toàn</span></td><td><span class="badge badge-cert">✓</span></td></tr>
+                  <tr><td>2026-Q1</td><td>2,62</td><td>0,38</td><td>0,16</td><td>0,10</td><td>0,88</td><td>1,10</td><td><span class="badge badge-warn">Cảnh báo</span></td><td><span class="badge badge-cert">✓</span></td></tr>
+                  <tr style="background:#f0faf5"><td><strong>2026-Q2</strong></td><td><strong>2,71</strong></td><td>0,39</td><td>0,17</td><td>0,11</td><td>0,90</td><td>1,14</td><td><span class="badge badge-warn">Cảnh báo</span></td><td><span class="badge badge-cert">✓</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-h">Biểu đồ — Line Z + vùng rủi ro</div>
+            <div class="card-b">
+              <div class="chart-box" style="height:200px">
+                <svg viewBox="0 0 400 180" preserveAspectRatio="none">
+                  <rect x="0" y="0" width="400" height="55" fill="#e8f8ef" opacity="0.7"/>
+                  <rect x="0" y="55" width="400" height="50" fill="#fffaeb" opacity="0.8"/>
+                  <rect x="0" y="105" width="400" height="75" fill="#fef3f2" opacity="0.7"/>
+                  <line x1="0" y1="55" x2="400" y2="55" stroke="#027a48" stroke-dasharray="4,3" stroke-width="1"/>
+                  <line x1="0" y1="105" x2="400" y2="105" stroke="#b54708" stroke-dasharray="4,3" stroke-width="1"/>
+                  <polyline fill="none" stroke="#0a5c45" stroke-width="2.5" points="0,70 36,72 72,68 108,75 144,78 180,82 216,85 252,88 288,92 324,88 360,90 400,86"/>
+                </svg>
+              </div>
+              <div class="chart-legend">
+                <span><span class="dot" style="background:#027a48"></span>An toàn (Z ≥ 2,9)</span>
+                <span><span class="dot" style="background:#f79009"></span>Cảnh báo (1,8 – 2,9)</span>
+                <span><span class="dot" style="background:#f04438"></span>Nguy hiểm (Z &lt; 1,8)</span>
+                <span><span class="dot" style="background:#0a5c45"></span>Điểm Z</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="side-panel">
+          <h3>Đồng hồ Z — kỳ 2026-Q2</h3>
+          <div class="gauge">
+            <svg viewBox="0 0 140 90">
+              <path d="M15,75 A55,55 0 0,1 125,75" fill="none" stroke="#e8edf4" stroke-width="12" stroke-linecap="round"/>
+              <path d="M15,75 A55,55 0 0,1 85,25" fill="none" stroke="#f79009" stroke-width="12" stroke-linecap="round"/>
+              <text x="20" y="82" font-size="7" fill="#5a6577">1,8</text>
+              <text x="62" y="18" font-size="7" fill="#5a6577">2,9</text>
+              <text x="108" y="82" font-size="7" fill="#5a6577">4,0</text>
+            </svg>
+            <div class="val">2,71</div>
+          </div>
+          <p style="text-align:center;margin:0.5rem 0 1rem"><span class="badge badge-warn">Vùng: Cảnh báo</span></p>
+
+          <h3>Thành phần Altman (X1–X5)</h3>
+          <div class="grid-3" style="grid-template-columns:1fr 1fr;gap:0.5rem">
+            <div class="x-card" title="Vốn lưu động / Tổng tài sản">
+              <div class="lbl">X1 — WC/TA</div>
+              <div class="val">0,39</div>
+            </div>
+            <div class="x-card" title="Lợi nhuận giữ lại / Tổng tài sản">
+              <div class="lbl">X2 — RE/TA</div>
+              <div class="val">0,17</div>
+            </div>
+            <div class="x-card" title="EBIT / Tổng tài sản">
+              <div class="lbl">X3 — EBIT/TA</div>
+              <div class="val">0,11</div>
+            </div>
+            <div class="x-card" title="Vốn hóa / Nợ phải trả">
+              <div class="lbl">X4 — MVE/TL</div>
+              <div class="val">0,90</div>
+            </div>
+            <div class="x-card" style="grid-column:1/-1" title="Doanh thu / Tổng tài sản">
+              <div class="lbl">X5 — DT/TA</div>
+              <div class="val">1,14</div>
+            </div>
+          </div>
+          <p class="toolbar-note" style="margin-top:0.65rem">Tooltip X1–X5 tiếng Việt · #236 FORM</p>
+        </div>
+      </div>
+
+      <div class="btn-row" style="margin-top:0.85rem">
+        <button class="btn btn-primary">Xuất Excel</button>
+        <a class="btn" href="../UI-EXPLAIN/index.html">? Explain Z-Score</a>
+        <a class="btn" href="../SET-CFO-02/index.html">→ SET-CFO-02 ngưỡng</a>
+        <a class="btn" href="../MAIN-TS-01/index.html">→ TS Hub</a>
+      </div>
+    </main>
+  </div>
+  <a class="doc-link" href="./SPEC.md">SPEC.md</a>
+</body>
+</html>

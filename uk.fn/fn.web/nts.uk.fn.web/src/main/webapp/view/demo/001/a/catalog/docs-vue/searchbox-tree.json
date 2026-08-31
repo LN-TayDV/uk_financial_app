@@ -1,0 +1,90 @@
+{
+  "pageId": "searchbox-tree",
+  "tag": "nts-search-box",
+  "steps": [
+    {
+      "title": "Đồng bộ width",
+      "desc": "Đặt width trên nts-tree-view / nts-list-box — nts-search-box (com-id) đồng bộ cùng px"
+    },
+    {
+      "title": "Cây highlight",
+      "desc": "com-id + mode=igTree + search-mode=highlight"
+    },
+    {
+      "title": "Listbox lọc",
+      "desc": "mode=listbox + search-mode=filter + :items"
+    }
+  ],
+  "script": "import { ref } from 'vue';\n\nconst keyword = ref('');\nconst sel = ref('ORG1-01');\nconst tree = [/* org tree */];",
+  "template": "<!-- width on target — SearchBox follows via com-id -->\n<nts-search-box\n  v-model=\"keyword\"\n  com-id=\"my-tree\"\n  target-key=\"code\"\n  mode=\"igTree\"\n  :fields=\"['code', 'name']\"\n  search-mode=\"highlight\"\n  placeholder=\"Organization code · name\"\n/>\n<nts-tree-view\n  id=\"my-tree\"\n  v-model=\"sel\"\n  :data-source=\"tree\"\n  primary-key=\"code\"\n  primary-text=\"name\"\n  child-data-key=\"children\"\n  :width=\"500\"\n  :length=\"28\"\n  :rows=\"10\"\n/>",
+  "props": [
+    {
+      "name": "v-model",
+      "type": "string",
+      "desc": "Từ khóa tìm"
+    },
+    {
+      "name": "com-id",
+      "type": "string",
+      "desc": "Id phần tử đích (nts-tree-view / nts-list-box / nts-grid-list)"
+    },
+    {
+      "name": "mode",
+      "type": "string",
+      "desc": "igTree / listbox"
+    },
+    {
+      "name": "search-mode",
+      "type": "string",
+      "desc": "highlight (cây) / filter (listbox)"
+    },
+    {
+      "name": "fields",
+      "type": "string[]",
+      "desc": "Cột để tìm"
+    },
+    {
+      "name": "target-key",
+      "type": "string",
+      "desc": "Khóa chính trên dòng đích"
+    },
+    {
+      "name": ":items",
+      "type": "array",
+      "desc": "listbox filter — nguồn dòng (mode=listbox)"
+    },
+    {
+      "name": ":enable",
+      "type": "boolean",
+      "default": "true",
+      "desc": "Bật tương tác"
+    }
+  ],
+  "relatedProps": [
+    {
+      "component": "nts-tree-view",
+      "name": ":width",
+      "type": "number | string",
+      "desc": "Chiều rộng shell (px). SearchBox cùng com-id khớp width này"
+    },
+    {
+      "component": "nts-tree-view",
+      "name": ":length",
+      "type": "number",
+      "desc": "Độ dài text tối đa cho độ rộng cột khi bỏ width"
+    },
+    {
+      "component": "nts-list-box",
+      "name": ":width",
+      "type": "number | string",
+      "desc": "Chiều rộng shell (px). SearchBox cùng com-id khớp width này"
+    }
+  ],
+  "events": [
+    {
+      "name": "search",
+      "desc": "Khi chạy tìm"
+    }
+  ],
+  "expose": []
+}

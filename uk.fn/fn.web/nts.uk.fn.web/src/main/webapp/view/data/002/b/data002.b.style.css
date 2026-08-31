@@ -1,0 +1,11 @@
+.data002-b-dialog {
+    padding: 12px 16px 8px;
+    min-width: 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.data002-b-dialog > .uk-app-form-row + .uk-app-form-row {
+    margin-top: 0;
+}

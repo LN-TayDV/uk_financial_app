@@ -1,0 +1,95 @@
+{
+  "pageId": "searchbox-gridlist",
+  "tag": "nts-search-box",
+  "steps": [
+    {
+      "title": "Gắn GridList",
+      "desc": "id nts-grid-list khớp com-id trên nts-search-box"
+    },
+    {
+      "title": "Highlight",
+      "desc": "search-mode=highlight + :fields trên cột dòng"
+    },
+    {
+      "title": "Width",
+      "desc": "width trên grid-list — SearchBox theo; cột cuối giãn khi cột vừa shell"
+    }
+  ],
+  "script": "import { ref } from 'vue';\n\nconst keyword = ref('');\nconst selected = ref('001');\nconst rows = ref([{ code: '001', name: 'Product A' }]);",
+  "template": "<nts-grid-list\n  id=\"my-grid\"\n  v-model=\"selected\"\n  :data-source=\"rows\"\n  primary-key=\"code\"\n  :columns=\"[\n    { key: 'code', headerText: 'Code', width: 72 },\n    { key: 'name', headerText: 'Name', width: 216 },\n  ]\"\n  :width=\"500\"\n  :rows=\"10\"\n/>\n<!-- Code 72px fixed; Name fills remaining 500px shell -->\n\n<nts-search-box\n  v-model=\"keyword\"\n  com-id=\"my-grid\"\n  target-key=\"code\"\n  :fields=\"['code', 'name']\"\n  :items=\"rows\"\n  search-mode=\"highlight\"\n  mode=\"listbox\"\n  placeholder=\"Code · name\"\n/>",
+  "props": [
+    {
+      "name": "v-model",
+      "type": "string",
+      "desc": "Từ khóa tìm"
+    },
+    {
+      "name": "com-id",
+      "type": "string",
+      "desc": "Id phần tử đích (nts-grid-list)"
+    },
+    {
+      "name": "target-key",
+      "type": "string",
+      "desc": "Trường khóa chính trên dòng"
+    },
+    {
+      "name": "fields",
+      "type": "string[]",
+      "desc": "Cột để tìm"
+    },
+    {
+      "name": "items",
+      "type": "array",
+      "desc": "Dữ liệu dòng (nguồn filter / highlight)"
+    },
+    {
+      "name": "search-mode",
+      "type": "'filter' | 'highlight'",
+      "default": "highlight",
+      "desc": "filter ẩn dòng / highlight đánh dấu khớp"
+    },
+    {
+      "name": "mode",
+      "type": "string",
+      "desc": "listbox cho đích grid-list"
+    },
+    {
+      "name": ":enable",
+      "type": "boolean",
+      "default": "true",
+      "desc": "Bật tương tác"
+    }
+  ],
+  "relatedProps": [
+    {
+      "component": "nts-grid-list",
+      "name": ":width",
+      "type": "number | string",
+      "desc": "Chiều rộng shell (px) — SearchBox đồng bộ qua com-id; cột cuối giãn khi cột vừa shell"
+    },
+    {
+      "component": "nts-grid-list",
+      "name": "v-model",
+      "type": "string",
+      "desc": "Khóa dòng chọn"
+    },
+    {
+      "component": "nts-grid-list",
+      "name": ":columns",
+      "type": "array",
+      "desc": "Định nghĩa độ rộng cột"
+    }
+  ],
+  "events": [
+    {
+      "name": "search",
+      "desc": "Khi thực thi tìm"
+    },
+    {
+      "name": "update:modelValue",
+      "desc": "Khi đổi từ khóa"
+    }
+  ],
+  "expose": []
+}

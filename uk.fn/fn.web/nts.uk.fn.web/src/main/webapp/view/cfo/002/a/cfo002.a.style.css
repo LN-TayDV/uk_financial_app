@@ -1,0 +1,463 @@
+/* MAIN-CFO-02 — KPI + desk; decision card; explain modal */
+.cfo002-a-page {
+    --uk-app-form-label-width: 14rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-gap);
+    min-height: 0;
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+}
+
+.cfo002-a-toolbar {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--uk-app-gap);
+    flex-wrap: wrap;
+    padding: 0;
+}
+
+.cfo002-a-page .uk-app-criteria-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--uk-app-gap);
+    min-width: 0;
+}
+
+.cfo002-a-page .uk-app-field {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    min-width: 0;
+}
+
+.cfo002-a-field-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.cfo002-a-tab {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-gap);
+    min-height: 0;
+}
+
+/*
+ * KPI trái; Bộ trọng số nằm trong pane chart (khung B — trên đồng hồ Z).
+ */
+.cfo002-a-kpi-band {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    gap: var(--uk-app-gap);
+    width: fit-content;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.cfo002-a-kpi-col,
+.cfo002-a-weights-col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-gap);
+    min-width: 0;
+    align-self: flex-start;
+    flex: 0 0 auto;
+}
+
+.cfo002-a-weights-col {
+    /* Cột nhãn cố định → mọi ô input thẳng hàng dọc; cùng width → thẳng mép ngang */
+    --uk-app-form-label-width: 18.5rem;
+    --cfo002-a-merton-input-w: 7.5rem;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.cfo002-a-weights-col nts-checkbox,
+.cfo002-a-weights-col .ntsCheckBox,
+.cfo002-a-weights-col > label {
+    white-space: nowrap;
+}
+
+.cfo002-a-merton .cfo002-a-kpi-stack--nested {
+    width: 100%;
+}
+
+/* Card zone — dưới criteria/toolbar, trước KPI/content; không stretch cạnh KPI */
+/* Card row belt — 1 hàng ngang; mỗi card 1/4; ≥5 cuộn ngang (platform .uk-app-decision-row) */
+html.uk-vue-app .cfo002-a-page .uk-app-decision-row,
+html.uk-vue-app .cfo002-a-decision-stack {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: flex-start !important;
+    gap: var(--uk-app-gap);
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    box-sizing: border-box;
+}
+
+html.uk-vue-app .cfo002-a-decision-stack > aside,
+html.uk-vue-app .cfo002-a-decision-stack > .cfo002-a-decision {
+    flex: 0 0 calc((100% - 3 * var(--uk-app-gap)) / 4) !important;
+    width: calc((100% - 3 * var(--uk-app-gap)) / 4) !important;
+    max-width: calc((100% - 3 * var(--uk-app-gap)) / 4) !important;
+    min-width: 0;
+    height: auto;
+    align-self: flex-start;
+    box-sizing: border-box;
+}
+
+/* Detail KPI: label trái · control phải, xếp trên → dưới */
+.cfo002-a-kpi-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-gap);
+    flex: 0 0 auto;
+    min-width: 0;
+}
+
+.cfo002-a-kpi-stack--nested {
+    flex: 0 1 auto;
+    max-width: none;
+}
+
+/* Z-Score trend rows live inside .cfo002-a-kpi-stack (5 B2 rows). */
+.cfo002-a-trend {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-gap);
+    min-width: 0;
+}
+
+.cfo002-a-page .uk-app-form-row {
+    display: grid;
+    grid-template-columns: var(--uk-app-form-label-width, 14rem) minmax(0, 1fr);
+    column-gap: var(--uk-app-gap);
+    align-items: center;
+    width: 100%;
+    min-height: 28px;
+    box-sizing: border-box;
+}
+
+.cfo002-a-page .uk-app-form-row > .nts-form-label,
+.cfo002-a-page .uk-app-form-row > nts-form-label,
+.cfo002-a-page .uk-app-form-row > label.form-label {
+    grid-column: 1;
+    width: 100%;
+    min-width: 0;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: break-word;
+}
+
+.cfo002-a-page .uk-app-form-row > :nth-child(2) {
+    grid-column: 2;
+    min-width: 0;
+    justify-self: start;
+}
+
+.cfo002-a-page .uk-app-form-row nts-number-editor,
+.cfo002-a-page .uk-app-form-row nts-text-editor,
+.cfo002-a-page .uk-app-form-row .nts-editor-wrapped {
+    width: 12rem;
+    max-width: 100%;
+}
+
+.cfo002-a-page .cfo002-a-decision {
+    box-sizing: border-box;
+    padding: 8px 12px;
+    border: 1px solid #c45c4a;
+    border-left-width: 3px;
+    background: #fff8f6;
+}
+
+.cfo002-a-page .cfo002-a-decision.is-warn {
+    border-color: #c45c4a;
+    background: #fff8f6;
+}
+
+.cfo002-a-page .cfo002-a-decision__title {
+    margin: 0 0 4px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--uk-app-text, #1e2a36);
+}
+
+.cfo002-a-page .cfo002-a-decision__detail {
+    margin: 0;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    font-size: 12px;
+    line-height: 1.35;
+    font-variant-numeric: tabular-nums;
+    color: var(--uk-app-text, #1e2a36);
+}
+
+/* Table‖chart pair — app-pair-layout + CFO002 pane styling */
+.cfo002-a-page .cfo002-a-table-chart.app-pair,
+.cfo002-a-page .cfo002-a-table-chart {
+    align-items: start;
+    min-width: 0;
+    width: 100%;
+}
+
+.cfo002-a-page .cfo002-a-table-chart .app-pair__primary,
+.cfo002-a-page .cfo002-a-table-chart .app-pair__secondary,
+.cfo002-a-page .cfo002-a-table-chart__table,
+.cfo002-a-page .cfo002-a-table-chart__chart {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-gap);
+    min-width: 0;
+    overflow-x: hidden;
+}
+
+/* 1 thẻ chứa Bộ trọng số + Đồng hồ Z */
+.cfo002-a-page .cfo002-a-zpanel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-gap);
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.cfo002-a-page .cfo002-a-gauge-host.uk-app-chart-host {
+    flex: 0 0 auto;
+    width: 100%;
+    min-width: 0;
+    min-height: var(--uk-app-chart-gauge-min-h, 260px);
+    height: auto;
+}
+
+.cfo002-a-page .cfo002-a-gauge-host.uk-app-chart-host > .nts-chart,
+.cfo002-a-page .cfo002-a-gauge-host.uk-app-chart-host > nts-chart {
+    width: 100%;
+    height: 100%;
+    min-height: inherit;
+}
+
+.cfo002-a-pane-label {
+    flex: 0 0 auto;
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--uk-app-text, #1e2a36);
+}
+
+.cfo002-a-zone {
+    text-align: center;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 999px;
+    margin: 4px 0 12px;
+}
+
+.cfo002-a-merton {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+    font-size: 0.85rem;
+}
+
+.cfo002-a-merton h4 {
+    margin: 0 0 6px;
+    font-size: 0.85rem;
+}
+
+.cfo002-a-desk {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.cfo002-a-table-wrap {
+    overflow-x: auto;
+    min-width: 0;
+}
+
+.cfo002-a-table {
+    /* Cột kỳ giữ bề rộng tự nhiên → cuộn ngang trong .cfo002-a-table-wrap */
+    width: max-content;
+    min-width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.85rem;
+}
+
+.cfo002-a-table th,
+.cfo002-a-table td {
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--uk-app-border, #e5e7eb);
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* Cột «Chỉ tiêu» ghim trái, bề rộng cố định; các cột kỳ cuộn ngang phía sau */
+.cfo002-a-table th:first-child,
+.cfo002-a-table td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    width: var(--cfo002-a-label-col-w, 13rem);
+    min-width: var(--cfo002-a-label-col-w, 13rem);
+    max-width: var(--cfo002-a-label-col-w, 13rem);
+    text-align: left;
+    white-space: nowrap;
+    background: var(--uk-app-surface, #fff);
+    border-right: 1px solid var(--uk-app-border, #e5e7eb);
+}
+
+.cfo002-a-table thead th:first-child {
+    z-index: 3;
+}
+
+.cfo002-a-period-btn {
+    border: none;
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+    color: inherit;
+    padding: 2px 4px;
+    border-radius: 4px;
+}
+
+.cfo002-a-period-btn.is-active {
+    background: #e5edff;
+    color: #2646b8;
+    font-weight: 700;
+}
+
+.cfo002-a-row--highlight td {
+    font-weight: 700;
+}
+
+.cfo002-a-badge {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+}
+
+.cfo002-a-badge--safe {
+    background: #e2f5ea;
+    color: #1e8e5a;
+}
+
+.cfo002-a-badge--warn {
+    background: #fff3cd;
+    color: #7a5b00;
+}
+
+.cfo002-a-badge--danger {
+    background: #fdecec;
+    color: #9b1c1c;
+}
+
+.cfo002-a-danger {
+    color: #9b1c1c;
+    font-weight: 700;
+}
+
+.cfo002-a-error {
+    margin: 0;
+    font-size: 0.78rem;
+    color: #9b1c1c;
+}
+
+/* Explain modal body */
+.cfo002-a-explain {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.cfo002-a-explain__h {
+    margin: 0 0 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.cfo002-a-explain__block p {
+    margin: 0 0 6px;
+    font-size: 0.85rem;
+    line-height: 1.45;
+}
+
+.cfo002-a-explain__list {
+    margin: 0;
+    padding-left: 1.15rem;
+    font-size: 0.85rem;
+    line-height: 1.45;
+}
+
+.cfo002-a-explain__list li {
+    margin: 0 0 4px;
+}
+
+
+/* FLEET row contract: exactly label + one value cell. */
+.cfo002-a-page .uk-app-form-row > .uk-app-value-cell {
+    grid-column: 2;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    min-width: 0;
+    max-width: 100%;
+    justify-self: stretch;
+}
+
+.cfo002-a-page .uk-app-value-unit {
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+
+/*
+ * Merton rows: track nhãn + track input đều cố định → mép input trùng nhau
+ * kể cả khi nhãn wrap 2 dòng.
+ */
+.cfo002-a-page .cfo002-a-weights-col .uk-app-form-row {
+    grid-template-columns: var(--uk-app-form-label-width) var(--cfo002-a-merton-input-w);
+    column-gap: 8px;
+    align-items: center;
+    width: 100%;
+}
+
+.cfo002-a-page .cfo002-a-weights-col .uk-app-form-row > .nts-form-label,
+.cfo002-a-page .cfo002-a-weights-col .uk-app-form-row > nts-form-label,
+.cfo002-a-page .cfo002-a-weights-col .uk-app-form-row > label.form-label,
+.cfo002-a-page .cfo002-a-weights-col .uk-app-form-row > div.form-label {
+    width: 100%;
+    white-space: normal;
+    overflow-wrap: break-word;
+}
+
+.cfo002-a-page .cfo002-a-weights-col .uk-app-form-row > .uk-app-value-cell {
+    justify-self: start;
+    flex-wrap: nowrap;
+    width: var(--cfo002-a-merton-input-w);
+    max-width: var(--cfo002-a-merton-input-w);
+}
+
+.cfo002-a-page .cfo002-a-weights-col .uk-app-form-row nts-number-editor,
+.cfo002-a-page .cfo002-a-weights-col .uk-app-form-row .nts-editor-wrapped,
+.cfo002-a-page .cfo002-a-weights-col .uk-app-form-row .nts-input {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}

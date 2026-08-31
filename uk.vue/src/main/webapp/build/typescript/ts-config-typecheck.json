@@ -1,0 +1,22 @@
+{
+  "extends": "./ts-config-lib.json",
+  "compilerOptions": {
+    "noEmit": true
+  },
+  "include": [
+    "../../vue-ui/src/**/*.ts",
+    "../../vue-ui/src/**/*.vue",
+    "../../vue-ui/public/lib/generic/jquery/jquery.d.ts",
+    "../../vue-ui/src/jquery-shims/jquery-ui.d.ts",
+    "../../vue-ui/types/env.d.ts",
+    "../../vue-ui/types/vue-input-intellij.d.ts",
+    "../../vue-ui/src/vue/global-components.d.ts",
+    "../../vue-ui/src/vue/grid/vue-component-shims.d.ts"
+  ],
+  "exclude": [
+    "../../node_modules",
+    "../../vue-ui/dist",
+    "../../vue-ui/src/**/legacy-*.ts",
+    "../../vue-ui/src/**/*.test.ts"
+  ]
+}

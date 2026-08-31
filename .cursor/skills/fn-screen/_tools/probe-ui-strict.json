@@ -1,0 +1,597 @@
+{
+  "modals": [
+    {
+      "spa": "HOME-00::A",
+      "fin": "FIN001A",
+      "listeners": 1,
+      "len": 1184,
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "HOME-00::B",
+      "fin": "FIN001B",
+      "listeners": 2,
+      "len": 1724,
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "HOME-00::C",
+      "fin": "FIN001C",
+      "listeners": 1,
+      "len": 2240,
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "HOME-00::D",
+      "fin": "FIN001D",
+      "listeners": 1,
+      "len": 1634,
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "MAIN-CF-01::A",
+      "fin": "FIN002A",
+      "listeners": 1,
+      "len": 1203,
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "MAIN-CF-01::B",
+      "fin": "FIN002B",
+      "listeners": 2,
+      "len": 1323,
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "MAIN-CF-01::C",
+      "fin": "FIN002C",
+      "listeners": 1,
+      "len": 2040,
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "MAIN-CF-01::D",
+      "fin": "FIN002D",
+      "listeners": 1,
+      "len": 1694,
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "MAIN-CF-02::A",
+      "fin": "FIN003A",
+      "listeners": 1,
+      "len": 1196,
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "MAIN-CF-02::B",
+      "fin": "FIN003B",
+      "listeners": 2,
+      "len": 1529,
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "MAIN-CF-02::C",
+      "fin": "FIN003C",
+      "listeners": 1,
+      "len": 2078,
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "MAIN-CF-02::D",
+      "fin": "FIN003D",
+      "listeners": 1,
+      "len": 1663,
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "MAIN-CF-03::A",
+      "fin": "FIN004A",
+      "listeners": 1,
+      "len": 1191,
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "MAIN-CF-03::B",
+      "fin": "FIN004B",
+      "listeners": 2,
+      "len": 1342,
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "MAIN-CF-03::C",
+      "fin": "FIN004C",
+      "listeners": 1,
+      "len": 2249,
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "MAIN-CF-03::D",
+      "fin": "FIN004D",
+      "listeners": 1,
+      "len": 1650,
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "MAIN-CF-04::A",
+      "fin": "FIN005A",
+      "listeners": 1,
+      "len": 1208,
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "MAIN-CF-04::B",
+      "fin": "FIN005B",
+      "listeners": 2,
+      "len": 1356,
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "MAIN-CF-04::C",
+      "fin": "FIN005C",
+      "listeners": 1,
+      "len": 1863,
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "MAIN-CF-04::D",
+      "fin": "FIN005D",
+      "listeners": 1,
+      "len": 1619,
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "MAIN-APAR-01::A",
+      "fin": "FIN006A",
+      "listeners": 2,
+      "len": 1567,
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "MAIN-APAR-01::B",
+      "fin": "FIN006B",
+      "listeners": 2,
+      "len": 1340,
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "MAIN-APAR-01::C",
+      "fin": "FIN006C",
+      "listeners": 1,
+      "len": 2090,
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "MAIN-APAR-01::D",
+      "fin": "FIN006D",
+      "listeners": 1,
+      "len": 1620,
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "MAIN-APAR-02::A",
+      "fin": "FIN007A",
+      "listeners": 1,
+      "len": 1189,
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "MAIN-APAR-02::B",
+      "fin": "FIN007B",
+      "listeners": 2,
+      "len": 1357,
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "MAIN-APAR-02::C",
+      "fin": "FIN007C",
+      "listeners": 1,
+      "len": 1871,
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "MAIN-APAR-02::D",
+      "fin": "FIN007D",
+      "listeners": 1,
+      "len": 1594,
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "MAIN-CFO-02::A",
+      "fin": "FIN009A",
+      "listeners": 2,
+      "len": 1672,
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "MAIN-CFO-02::B",
+      "fin": "FIN009B",
+      "listeners": 2,
+      "len": 1326,
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "MAIN-CFO-02::C",
+      "fin": "FIN009C",
+      "listeners": 1,
+      "len": 2077,
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "MAIN-CFO-02::D",
+      "fin": "FIN009D",
+      "listeners": 1,
+      "len": 1579,
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "MAIN-DATA-03::A",
+      "fin": "FIN019A",
+      "listeners": 1,
+      "len": 1438,
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "MAIN-DATA-03::B",
+      "fin": "FIN019B",
+      "listeners": 2,
+      "len": 1096,
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "MAIN-DATA-03::C",
+      "fin": "FIN019C",
+      "listeners": 2,
+      "len": 1968,
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "MAIN-DATA-03::D",
+      "fin": "FIN019D",
+      "listeners": 1,
+      "len": 901,
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    }
+  ],
+  "mains": [
+    {
+      "spa": "HOME-00",
+      "fin": "FIN001",
+      "listeners": 3,
+      "bones": {
+        "position": true,
+        "focus": true,
+        "timebar": true
+      },
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "MAIN-CF-01",
+      "fin": "FIN002",
+      "listeners": 4,
+      "bones": {
+        "position": true,
+        "focus": true,
+        "timebar": true
+      },
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "MAIN-CF-02",
+      "fin": "FIN003",
+      "listeners": 7,
+      "bones": {
+        "position": true,
+        "focus": true,
+        "timebar": true
+      },
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "MAIN-CF-03",
+      "fin": "FIN004",
+      "listeners": 8,
+      "bones": {
+        "position": true,
+        "focus": true,
+        "timebar": true
+      },
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "MAIN-CF-04",
+      "fin": "FIN005",
+      "listeners": 2,
+      "bones": {
+        "position": true,
+        "focus": true,
+        "timebar": false
+      },
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "MAIN-APAR-01",
+      "fin": "FIN006",
+      "listeners": 2,
+      "bones": {
+        "position": true,
+        "focus": true,
+        "timebar": true
+      },
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "MAIN-APAR-02",
+      "fin": "FIN007",
+      "listeners": 5,
+      "bones": {
+        "position": true,
+        "focus": true,
+        "timebar": true
+      },
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "MAIN-CFO-02",
+      "fin": "FIN009",
+      "listeners": 3,
+      "bones": {
+        "position": true,
+        "focus": true,
+        "timebar": true
+      },
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "MAIN-DATA-03",
+      "fin": "FIN019",
+      "listeners": 8,
+      "bones": {
+        "position": true,
+        "focus": true,
+        "timebar": true
+      },
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    }
+  ],
+  "feeds": [
+    {
+      "name": "mat2",
+      "ok": true,
+      "miss": []
+    },
+    {
+      "name": "apar80",
+      "ok": true,
+      "miss": []
+    },
+    {
+      "name": "miller",
+      "ok": true,
+      "miss": []
+    },
+    {
+      "name": "watch15",
+      "ok": true,
+      "miss": []
+    }
+  ],
+  "sets": [
+    {
+      "spa": "SET-DATA-03",
+      "fin": "FIN037",
+      "listeners": 7,
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "SET-APAR-01",
+      "fin": "FIN034",
+      "listeners": 12,
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "SET-CF-02",
+      "fin": "FIN028",
+      "listeners": 10,
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "SET-CF-01",
+      "fin": "FIN027",
+      "listeners": 9,
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "SET-CF-03",
+      "fin": "FIN029",
+      "listeners": 13,
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "SET-CFO-02",
+      "fin": "FIN031",
+      "listeners": 7,
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "SET-CFO-01",
+      "fin": "FIN030",
+      "listeners": 5,
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "SET-SYS-01",
+      "fin": "FIN038",
+      "listeners": 5,
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    },
+    {
+      "spa": "SET-FORM-01",
+      "fin": "FIN044",
+      "listeners": 7,
+      "ok": true,
+      "reasons": [
+        "ok"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+@use 'sass:color';
+@use 'tokens' as *;
+
+/**
+ * ntsgrid — SwitchButtons（ntsControls.SwitchButtons）
+ */
+button.nts-switch-button {
+    font-size: 1.05rem;
+    padding: 2px 7px;
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    z-index: 1;
+    position: relative;
+
+    &.selected {
+        color: #fff;
+        background-color: $ntsgrid-selected-color;
+        border-color: $ntsgrid-selected-color;
+        border-radius: 2px;
+
+        &:hover {
+            color: #fff;
+            background-color: $ntsgrid-selected-color;
+        }
+    }
+
+    &[disabled] {
+        background-color: color.adjust($ntsgrid-button-normal-base, $lightness: -15%);
+
+        &:hover {
+            background-color: color.adjust($ntsgrid-button-normal-base, $lightness: -15%);
+        }
+
+        &.selected {
+            background-color: color.adjust($ntsgrid-selected-color, $lightness: 15%);
+        }
+    }
+
+    &:not(:first-child) {
+        margin-left: -1px;
+    }
+
+    &:first-child {
+        border-top-left-radius: 2px;
+        border-bottom-left-radius: 2px;
+    }
+
+    &:last-child {
+        border-top-right-radius: 2px;
+        border-bottom-right-radius: 2px;
+    }
+}

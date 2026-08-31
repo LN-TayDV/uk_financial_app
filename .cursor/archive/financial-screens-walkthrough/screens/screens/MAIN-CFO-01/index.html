@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MAIN-CFO-01 — Phân tích Dupont (ROE)</title>
+  <link rel="stylesheet" href="../_shared/app-ui.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="logo" href="../HOME-00/index.html">Decision Analytics<small>UI mock</small></a>
+    <div class="nav-group">Hub</div>
+    <a class="nav-item" href="../HOME-00/index.html">HOME-00</a>
+    <div class="nav-group">CFO</div>
+    <a class="nav-item active" href="../MAIN-CFO-01/index.html">MAIN-CFO-01</a>
+    <a class="nav-item" href="../MAIN-CFO-02/index.html">MAIN-CFO-02</a>
+    <a class="nav-item" href="../MAIN-CFO-03/index.html">MAIN-CFO-03</a>
+    <a class="nav-item" href="../MAIN-CFO-04/index.html">MAIN-CFO-04</a>
+    <a class="nav-item" href="../SET-CFO-01/index.html">SET-CFO-01</a>
+    <a class="nav-item" href="../SET-CFO-02/index.html">SET-CFO-02</a>
+    <div class="nav-group">TS</div>
+    <a class="nav-item" href="../MAIN-TS-01/index.html">MAIN-TS-01</a>
+    <a class="nav-item" href="../MAIN-TS-02/index.html">MAIN-TS-02</a>
+    <a class="nav-item" href="../MAIN-TS-03/index.html">MAIN-TS-03</a>
+    <a class="nav-item" href="../SET-TS-01/index.html">SET-TS-01</a>
+    <a class="nav-item" href="../SET-TS-02/index.html">SET-TS-02</a>
+    <div class="nav-group">CF</div>
+    <a class="nav-item" href="../MAIN-CF-01/index.html">MAIN-CF-01</a>
+    <a class="nav-item" href="../MAIN-CF-02/index.html">MAIN-CF-02</a>
+    <a class="nav-item" href="../MAIN-CF-03/index.html">MAIN-CF-03</a>
+    <a class="nav-item" href="../SET-CF-01/index.html">SET-CF-01</a>
+    <a class="nav-item" href="../SET-CF-02/index.html">SET-CF-02</a>
+    <div class="nav-group">APAR</div>
+    <a class="nav-item" href="../MAIN-APAR-01/index.html">MAIN-APAR-01</a>
+    <a class="nav-item" href="../MAIN-APAR-02/index.html">MAIN-APAR-02</a>
+    <a class="nav-item" href="../SET-APAR-01/index.html">SET-APAR-01</a>
+    <div class="nav-group">DATA</div>
+    <a class="nav-item" href="../MAIN-DATA-01/index.html">MAIN-DATA-01</a>
+    <a class="nav-item" href="../MAIN-DATA-02/index.html">MAIN-DATA-02</a>
+    <a class="nav-item" href="../MAIN-DATA-03/index.html">MAIN-DATA-03</a>
+    <a class="nav-item" href="../MAIN-DATA-04/index.html">MAIN-DATA-04</a>
+    <a class="nav-item" href="../MAIN-DATA-05/index.html">MAIN-DATA-05</a>
+    <a class="nav-item" href="../MAIN-DATA-06/index.html">MAIN-DATA-06</a>
+    <a class="nav-item" href="../SET-DATA-01/index.html">SET-DATA-01</a>
+    <a class="nav-item" href="../SET-DATA-02/index.html">SET-DATA-02</a>
+    <a class="nav-item" href="../SET-DATA-03/index.html">SET-DATA-03</a>
+    <div class="nav-group">FORM</div>
+    <a class="nav-item" href="../MAIN-FORM-01/index.html">MAIN-FORM-01</a>
+    <a class="nav-item" href="../MAIN-FORM-02/index.html">MAIN-FORM-02</a>
+    <a class="nav-item" href="../SET-FORM-01/index.html">SET-FORM-01</a>
+    <a class="nav-item" href="../SET-FORM-02/index.html">SET-FORM-02</a>
+    <div class="nav-group">GOV</div>
+    <a class="nav-item" href="../MAIN-GOV-01/index.html">MAIN-GOV-01</a>
+    <a class="nav-item" href="../UI-EXPLAIN/index.html">UI-EXPLAIN</a>
+    <div class="nav-group">SYS</div>
+    <a class="nav-item" href="../SET-SYS-01/index.html">SET-SYS-01</a>
+    <a class="nav-item" href="../SET-SYS-02/index.html">SET-SYS-02</a>
+    <a class="nav-item" href="../SET-SYS-03/index.html">SET-SYS-03</a>
+    <a class="nav-item" href="../SET-SYS-04/index.html">SET-SYS-04</a>
+    <a class="nav-item" href="../SET-SYS-05/index.html">SET-SYS-05</a>
+    <a class="nav-item" href="../SET-SYS-07/index.html">SET-SYS-07</a>
+  </aside>
+  <div class="app">
+    <header class="topbar">
+      <div class="crumbs"><strong>Công ty TNHH Demo ABC</strong> · Phân tích CFO → Dupont</div>
+      <div class="right">
+        <span class="badge badge-muted">2026-Q2</span>
+        <span class="badge badge-cert">CERT-2026Q2-01</span>
+        <span>CFO</span>
+      </div>
+    </header>
+    <main class="content">
+      <div class="page-title">
+        <div>
+          <h1>MAIN-CFO-01 — Phân tích Dupont (ROE)</h1>
+          <p>Dupont + tab ROIC/Kinh tế (#234 / #233) — Decision pack</p>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active">Dupont ROE #30</button>
+        <button class="tab">ROIC / Kinh tế #234</button>
+      </div>
+
+      <div class="period-bar">
+        <label>Grain<select><option selected>Quý</option><option>Tháng</option></select></label>
+        <label>Từ kỳ<input type="text" value="2024-Q3" /></label>
+        <span class="sep">→</span>
+        <label>Đến kỳ<input type="text" value="2026-Q2" /></label>
+        <label>Chế độ<select><option selected>RANGE</option><option>SINGLE</option><option>COMPARE_2</option></select></label>
+        <label style="flex-direction:row;align-items:center;gap:0.35rem;padding-top:1rem"><input type="checkbox" checked /> Chỉ CERT</label>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi">
+          <div class="lbl">ROE kỳ cuối</div>
+          <div class="val">18,5%</div>
+          <div class="delta up">#30 · kỳ 2026-Q2</div>
+        </div>
+        <div class="kpi">
+          <div class="lbl">Δ QoQ</div>
+          <div class="val pos">+2,1 đ%</div>
+          <div class="delta up">so với 2026-Q1</div>
+        </div>
+        <div class="kpi">
+          <div class="lbl">Δ YoY</div>
+          <div class="val pos">+1,4 đ%</div>
+          <div class="delta up">so với 2025-Q2</div>
+        </div>
+        <div class="kpi">
+          <div class="lbl">CAGR 8Q</div>
+          <div class="val">9,2%</div>
+          <div class="delta">dải 2024-Q3 → 2026-Q2</div>
+        </div>
+        <div class="kpi">
+          <div class="lbl">ROIC #234</div>
+          <div class="val">14,2%</div>
+          <div class="delta up">tab Kinh tế</div>
+        </div>
+        <div class="kpi">
+          <div class="lbl">Spread #233</div>
+          <div class="val pos">+1,8 đ%</div>
+          <div class="delta">ROIC − WACC 12,4%</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:0.85rem;border-color:#b7d9cb">
+        <div class="card-h">Tab ROIC / Kinh tế <span class="badge badge-ok">G7</span></div>
+        <div class="card-b table-wrap">
+          <table class="data">
+            <thead><tr><th>Chỉ tiêu</th><th>25Q4</th><th>26Q1</th><th>26Q2</th><th>Δ</th><th>#CT</th></tr></thead>
+            <tbody>
+              <tr><td>ROIC</td><td>13,1%</td><td>13,6%</td><td><strong>14,2%</strong></td><td class="pos">+0,6</td><td>#234</td></tr>
+              <tr><td>WACC (SET)</td><td>12,4%</td><td>12,4%</td><td>12,4%</td><td>0</td><td>#88</td></tr>
+              <tr><td>Spread ROIC−WACC</td><td class="pos">+0,7</td><td class="pos">+1,2</td><td class="pos"><strong>+1,8</strong></td><td class="pos">+0,6</td><td>#233</td></tr>
+              <tr><td>EVA (ước)</td><td class="num">1,2 tỷ</td><td class="num">1,8 tỷ</td><td class="num">2,4 tỷ</td><td class="pos">+</td><td>#141</td></tr>
+            </tbody>
+          </table>
+          <p class="toolbar-note" style="margin-top:0.5rem">NopAT / Invested Capital từ BCTC · WACC từ SET-CFO-01</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:0.85rem">
+        <div class="card-h">Cây Dupont — kỳ đang chọn: 2026-Q2</div>
+        <div class="card-b">
+          <div class="tree">
+            <div class="node main">
+              <div class="n">ROE</div>
+              <div class="v">18,5%</div>
+            </div>
+            <div class="node">
+              <div class="n">Biên LN ròng</div>
+              <div class="v">8,2%</div>
+            </div>
+            <div class="node">
+              <div class="n">Vòng quay TS</div>
+              <div class="v">1,45 lần</div>
+            </div>
+            <div class="node">
+              <div class="n">Hệ số đòn bẩy</div>
+              <div class="v">1,55 lần</div>
+            </div>
+          </div>
+          <div class="toolbar-note">ROE = Biên LN ròng × Vòng quay TS × Hệ số đòn bẩy · Click hàng bảng/chart để đổi kỳ</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-h">Bảng đa kỳ <span class="badge badge-muted">scroll ngang</span></div>
+          <div class="card-b table-wrap">
+            <table class="data">
+              <thead>
+                <tr>
+                  <th>Chỉ tiêu</th>
+                  <th>24Q3</th>
+                  <th>24Q4</th>
+                  <th>25Q1</th>
+                  <th>25Q2</th>
+                  <th>25Q3</th>
+                  <th>25Q4</th>
+                  <th>26Q1</th>
+                  <th>26Q2</th>
+                  <th>Δ%</th>
+                  <th>YoY%</th>
+                  <th>CERT</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="background:#f0faf5">
+                  <td><strong>ROE</strong></td>
+                  <td>14,2%</td>
+                  <td>14,8%</td>
+                  <td>15,1%</td>
+                  <td>15,6%</td>
+                  <td>16,0%</td>
+                  <td>16,8%</td>
+                  <td>16,4%</td>
+                  <td><strong>18,5%</strong></td>
+                  <td class="pos">+2,1</td>
+                  <td class="pos">+1,4</td>
+                  <td><span class="badge badge-cert">✓</span></td>
+                </tr>
+                <tr>
+                  <td>Biên LN ròng</td>
+                  <td>6,8%</td>
+                  <td>7,0%</td>
+                  <td>7,2%</td>
+                  <td>7,4%</td>
+                  <td>7,5%</td>
+                  <td>7,8%</td>
+                  <td>7,9%</td>
+                  <td>8,2%</td>
+                  <td class="pos">+0,3</td>
+                  <td class="pos">+0,8</td>
+                  <td><span class="badge badge-cert">✓</span></td>
+                </tr>
+                <tr>
+                  <td>Vòng quay TS</td>
+                  <td>1,32</td>
+                  <td>1,35</td>
+                  <td>1,36</td>
+                  <td>1,38</td>
+                  <td>1,40</td>
+                  <td>1,42</td>
+                  <td>1,43</td>
+                  <td>1,45</td>
+                  <td class="pos">+0,02</td>
+                  <td class="pos">+0,07</td>
+                  <td><span class="badge badge-cert">✓</span></td>
+                </tr>
+                <tr>
+                  <td>Hệ số đòn bẩy</td>
+                  <td>1,58</td>
+                  <td>1,56</td>
+                  <td>1,55</td>
+                  <td>1,54</td>
+                  <td>1,53</td>
+                  <td>1,52</td>
+                  <td>1,54</td>
+                  <td>1,55</td>
+                  <td class="pos">+0,01</td>
+                  <td class="pos">+0,02</td>
+                  <td><span class="badge badge-cert">✓</span></td>
+                </tr>
+                <tr>
+                  <td>Doanh thu thuần</td>
+                  <td class="num">185.200.000.000</td>
+                  <td class="num">192.400.000.000</td>
+                  <td class="num">198.600.000.000</td>
+                  <td class="num">205.800.000.000</td>
+                  <td class="num">212.500.000.000</td>
+                  <td class="num">220.100.000.000</td>
+                  <td class="num">228.400.000.000</td>
+                  <td class="num">238.900.000.000</td>
+                  <td class="pos">+4,6%</td>
+                  <td class="pos">+8,2%</td>
+                  <td><span class="badge badge-cert">✓</span></td>
+                </tr>
+                <tr>
+                  <td>LNST</td>
+                  <td class="num">12.590.000.000</td>
+                  <td class="num">13.470.000.000</td>
+                  <td class="num">14.300.000.000</td>
+                  <td class="num">15.230.000.000</td>
+                  <td class="num">15.940.000.000</td>
+                  <td class="num">17.170.000.000</td>
+                  <td class="num">18.040.000.000</td>
+                  <td class="num">19.590.000.000</td>
+                  <td class="pos">+8,6%</td>
+                  <td class="pos">+12,4%</td>
+                  <td><span class="badge badge-cert">✓</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h">Biểu đồ — Line ROE + 3 nhân tố</div>
+          <div class="card-b">
+            <div class="chart-box">
+              <svg viewBox="0 0 400 160" preserveAspectRatio="none">
+                <polyline fill="none" stroke="#0a5c45" stroke-width="2.5" points="0,130 50,120 100,112 150,105 200,98 250,88 300,82 350,72 400,62"/>
+                <polyline fill="none" stroke="#2563eb" stroke-width="1.5" points="0,140 50,135 100,130 150,125 200,120 250,115 300,110 350,106 400,100"/>
+                <polyline fill="none" stroke="#f79009" stroke-width="1.5" points="0,125 50,122 100,118 150,115 200,110 250,105 300,100 350,96 400,92"/>
+                <polyline fill="none" stroke="#7c3aed" stroke-width="1.5" points="0,115 50,114 100,112 150,110 200,108 250,106 300,104 350,102 400,100"/>
+              </svg>
+            </div>
+            <div class="chart-legend">
+              <span><span class="dot" style="background:#0a5c45"></span>ROE</span>
+              <span><span class="dot" style="background:#2563eb"></span>Biên LN ròng</span>
+              <span><span class="dot" style="background:#f79009"></span>Vòng quay TS</span>
+              <span><span class="dot" style="background:#7c3aed"></span>Đòn bẩy</span>
+            </div>
+            <div style="margin-top:0.75rem">
+              <div class="card-h" style="border:0;padding:0 0 0.35rem;font-size:0.82rem">Waterfall ΔROE — so sánh 2026-Q1 → 2026-Q2</div>
+              <div class="waterfall">
+                <div class="bar" style="height:70%"></div>
+                <div class="bar" style="height:25%;background:#2563eb"></div>
+                <div class="bar" style="height:18%;background:#f79009"></div>
+                <div class="bar" style="height:12%;background:#7c3aed"></div>
+                <div class="bar" style="height:85%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-row" style="margin-top:0.85rem">
+        <a class="btn btn-primary" href="../MAIN-TS-01/index.html">→ Phân tích đa kỳ (TS Hub)</a>
+        <button class="btn">Xuất Excel</button>
+        <a class="btn" href="../UI-EXPLAIN/index.html">? Explain ROE #30</a>
+        <a class="btn" href="../MAIN-DATA-02/index.html">→ Xem BCTC gốc</a>
+      </div>
+    </main>
+  </div>
+  <a class="doc-link" href="./SPEC.md">SPEC.md</a>
+</body>
+</html>

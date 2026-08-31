@@ -1,0 +1,37 @@
+{
+  "extends": "./ts-config.base.json",
+  "compilerOptions": {
+    "baseUrl": "../..",
+    "types": ["vite/client"]
+  },
+  "vueCompilerOptions": {
+    "target": 3,
+    "globalTypesPath": "../../config/vue-volar-global.d.ts"
+  },
+  "include": [
+    "../../screen-runtime/**/*.ts",
+    "../../config/env.d.ts",
+    "./env-screen.d.ts",
+    "../../screen-runtime/types/ambient.d.ts",
+    "../../screen-runtime/types/screen-bean-ids.d.ts",
+    "../../screen-runtime/types/**/*.generated.ts",
+    "../../vue-ui/types/env.d.ts",
+    "../../vue-ui/types/vue-input-intellij.d.ts",
+    "../../../**/*.vm.ts",
+    "../../../**/*.vm.d.ts",
+    "../../../**/index.vue",
+    "../../../**/*.vm.vue",
+    "../../../**/*.style.css",
+    "../../vue-ui/src/vue/global-components.d.ts",
+    "../../vue-ui/src/vue/grid/vue-component-shims.d.ts"
+  ],
+  "exclude": [
+    "../../screen-runtime/test/**",
+    "../../node_modules/**",
+    "../../../**/node_modules/**",
+    "../../../**/assets/**",
+    "../vite-config/**",
+    "../paths/**",
+    "../screen-discovery/**"
+  ]
+}

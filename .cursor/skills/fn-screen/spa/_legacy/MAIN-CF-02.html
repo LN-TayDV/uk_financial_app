@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MAIN-CF-02 — Dự báo Dòng tiền</title>
+  <link rel="stylesheet" href="../_shared/app-ui.css" />
+  <style>
+    .panel { display: none; }
+    .panel.show { display: block; }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="logo" href="../HOME-00/index.html">Decision Analytics<small>49 màn · UI mock</small></a>
+    <div class="nav-group">Hub</div>
+    <a class="nav-item" href="../HOME-00/index.html">HOME-00</a>
+    <div class="nav-group">Phân tích CFO</div>
+    <a class="nav-item" href="../MAIN-CFO-01/index.html">MAIN-CFO-01</a>
+    <a class="nav-item" href="../MAIN-CFO-02/index.html">MAIN-CFO-02</a>
+    <a class="nav-item" href="../MAIN-CFO-03/index.html">MAIN-CFO-03</a>
+    <a class="nav-item" href="../MAIN-CFO-04/index.html">MAIN-CFO-04</a>
+    <a class="nav-item" href="../MAIN-CFO-05/index.html">MAIN-CFO-05</a>
+    <a class="nav-item" href="../MAIN-CFO-06/index.html">MAIN-CFO-06</a>
+    <a class="nav-item" href="../MAIN-CFO-07/index.html">MAIN-CFO-07</a>
+    <a class="nav-item" href="../MAIN-CFO-08/index.html">MAIN-CFO-08</a>
+    <a class="nav-item" href="../MAIN-CFO-09/index.html">MAIN-CFO-09</a>
+    <a class="nav-item" href="../SET-CFO-01/index.html">SET-CFO-01</a>
+    <a class="nav-item" href="../SET-CFO-02/index.html">SET-CFO-02</a>
+    <a class="nav-item" href="../SET-CFO-03/index.html">SET-CFO-03</a>
+    <a class="nav-item" href="../SET-CFO-04/index.html">SET-CFO-04</a>
+    <div class="nav-group">Dòng tiền (CF)</div>
+    <a class="nav-item" href="../MAIN-CF-01/index.html">MAIN-CF-01</a>
+    <a class="nav-item active" href="../MAIN-CF-02/index.html">MAIN-CF-02</a>
+    <a class="nav-item" href="../MAIN-CF-03/index.html">MAIN-CF-03</a>
+    <a class="nav-item" href="../MAIN-CF-04/index.html">MAIN-CF-04</a>
+    <a class="nav-item" href="../SET-CF-01/index.html">SET-CF-01</a>
+    <a class="nav-item" href="../SET-CF-02/index.html">SET-CF-02</a>
+    <a class="nav-item" href="../SET-CF-03/index.html">SET-CF-03</a>
+    <div class="nav-group">Công nợ (APAR)</div>
+    <a class="nav-item" href="../MAIN-APAR-01/index.html">MAIN-APAR-01</a>
+    <a class="nav-item" href="../MAIN-APAR-02/index.html">MAIN-APAR-02</a>
+    <a class="nav-item" href="../SET-APAR-01/index.html">SET-APAR-01</a>
+    <div class="nav-group">Nguồn dữ liệu (DATA)</div>
+    <a class="nav-item" href="../MAIN-DATA-01/index.html">MAIN-DATA-01</a>
+    <a class="nav-item" href="../MAIN-DATA-02/index.html">MAIN-DATA-02</a>
+    <a class="nav-item" href="../MAIN-DATA-03/index.html">MAIN-DATA-03</a>
+    <a class="nav-item" href="../MAIN-DATA-04/index.html">MAIN-DATA-04</a>
+    <a class="nav-item" href="../MAIN-DATA-05/index.html">MAIN-DATA-05</a>
+    <a class="nav-item" href="../MAIN-DATA-06/index.html">MAIN-DATA-06</a>
+    <a class="nav-item" href="../SET-DATA-01/index.html">SET-DATA-01</a>
+    <a class="nav-item" href="../SET-DATA-02/index.html">SET-DATA-02</a>
+    <a class="nav-item" href="../SET-DATA-03/index.html">SET-DATA-03</a>
+    <div class="nav-group">Công thức (FORM)</div>
+    <a class="nav-item" href="../MAIN-FORM-01/index.html">MAIN-FORM-01</a>
+    <a class="nav-item" href="../MAIN-FORM-02/index.html">MAIN-FORM-02</a>
+    <a class="nav-item" href="../SET-FORM-01/index.html">SET-FORM-01</a>
+    <a class="nav-item" href="../SET-FORM-02/index.html">SET-FORM-02</a>
+    <div class="nav-group">Quản trị số (GOV)</div>
+    <a class="nav-item" href="../MAIN-GOV-01/index.html">MAIN-GOV-01</a>
+    <a class="nav-item" href="../UI-EXPLAIN/index.html">UI-EXPLAIN</a>
+    <div class="nav-group">Cài đặt hệ thống (SYS)</div>
+    <a class="nav-item" href="../SET-SYS-01/index.html">SET-SYS-01</a>
+    <a class="nav-item" href="../SET-SYS-02/index.html">SET-SYS-02</a>
+    <a class="nav-item" href="../SET-SYS-03/index.html">SET-SYS-03</a>
+    <a class="nav-item" href="../SET-SYS-04/index.html">SET-SYS-04</a>
+    <a class="nav-item" href="../SET-SYS-05/index.html">SET-SYS-05</a>
+    <a class="nav-item" href="../SET-SYS-07/index.html">SET-SYS-07</a>
+    <div class="nav-group">Catalog</div>
+    <a class="nav-item" href="../index.html">Mục lục mocks</a>
+  </aside>
+  <div class="app">
+    <header class="topbar">
+      <div class="crumbs"><strong>Công ty TNHH Demo ABC</strong> · Dòng tiền → Dự báo</div>
+      <div class="right">
+        <a class="badge badge-muted" href="../SET-SYS-05/index.html" title="Đổi kỳ phân tích — SET-SYS-05">2026-Q2 ✎</a>
+        <span class="badge badge-cert">CERT-2026Q2-01</span>
+        <span>CFO</span>
+      </div>
+    </header>
+    <main class="content">
+      <div class="page-title">
+        <div>
+          <h1>MAIN-CF-02 — Dự báo Dòng tiền</h1>
+          <p>Dự phóng tiền vào/ra 13 tuần + Actual 12 tháng — cảnh báo thiếu hụt</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <label>Kỳ dự báo <select><option>30 ngày</option><option selected>90 ngày</option><option>180 ngày</option></select></label>
+        <button class="btn btn-primary" id="cf02-btn-run">Chạy dự báo</button>
+        <button class="btn" id="cf02-btn-save">Lưu phiên bản</button>
+        <button class="btn btn-primary" id="cf02-btn-lock">Khóa → đẩy HOME</button>
+        <button class="btn" id="cf02-btn-export">Xuất báo cáo</button>
+        <a class="btn" href="../SET-CF-02/index.html">Cài đặt kịch bản</a>
+        <span id="cf02-status" class="badge badge-muted" style="display:none"></span>
+      </div>
+
+      <div class="tabs" id="cf02-tabs">
+        <button class="tab active" data-tab="coso">Kịch bản Cơ sở</button>
+        <button class="tab" data-tab="thantrong">Thận trọng</button>
+        <button class="tab" data-tab="lacquan">Lạc quan</button>
+        <button class="tab" data-tab="stressap">Stress AP</button>
+      </div>
+
+      <div id="panel-coso" class="panel show">
+      <div class="banner-warn" style="background:var(--ok-soft,#e8f8ef);border-color:var(--ok,#0a5c45);color:var(--ok,#0a5c45)">
+        ✓ <strong>Không thiếu hụt:</strong> Với giả định kịch bản Cơ sở hiện tại, số dư dự kiến không xuống dưới ngưỡng an toàn <strong>1.800.000.000 ₫</strong> (SET-CF-02 · Cơ sở) trong 13 tuần tới — điểm thấp nhất là <strong>144.930.000.000 ₫</strong> (tuần W34), cách xa ngưỡng.
+        <span class="badge badge-muted" style="margin-left:0.35rem">Feed APAR</span>
+      </div>
+
+      <div class="card" style="margin-bottom:0.85rem;border-color:#8a94a6">
+        <div class="card-h">E2 · HOME alert
+          <span class="badge badge-muted">Không phát — không có breach</span>
+        </div>
+        <div class="card-b" style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center">
+          <span style="font-size:0.9rem">
+            Phiên bản <strong>Cơ sở v3</strong> · <span id="cf02-lock-badge" class="badge badge-cert">Đã khóa</span> —
+            payload <code>/cf/forecast/home-alert</code> chỉ đẩy CTA khi có kỳ dưới ngưỡng; kịch bản Cơ sở hiện không có.
+          </span>
+          <a class="btn" href="../SET-CF-02/index.html">Thử kịch bản Thận trọng →</a>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:0.85rem">
+        <div class="card-h">Biểu đồ số dư dự kiến theo ngày <span class="badge badge-muted">vùng đỏ = dưới ngưỡng — không chạm trong dải này</span></div>
+        <div class="card-b">
+          <div class="chart-box" style="height:200px">
+            <svg viewBox="0 0 400 180" preserveAspectRatio="none">
+              <rect x="0" y="120" width="400" height="60" fill="rgba(180,35,24,0.12)"/>
+              <line x1="0" y1="120" x2="400" y2="120" stroke="#b42318" stroke-dasharray="4 3" stroke-width="1"/>
+              <polygon fill="rgba(10,92,69,0.25)" points="0,80 50,75 100,70 150,65 200,72 250,85 300,95 350,105 400,110 400,180 0,180"/>
+              <polyline fill="none" stroke="#0a5c45" stroke-width="2.5" points="0,80 50,75 100,70 150,65 200,72 250,85 300,95 350,105 400,110"/>
+            </svg>
+          </div>
+          <div class="chart-legend">
+            <span><span class="dot" style="background:#0a5c45"></span>Số dư dự kiến</span>
+            <span><span class="dot" style="background:#b42318"></span>Ngưỡng an toàn</span>
+            <span>Phiên bản v3 · <span class="badge badge-cert">Đã khóa</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="split">
+        <div class="card">
+          <div class="card-h">Bảng chi tiết 13 tuần</div>
+          <div class="card-b table-wrap">
+            <table class="data">
+              <thead>
+                <tr><th>Tuần</th><th>Thu DK</th><th>Chi DK</th><th>Số dư cuối</th><th>Δ tuần</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>W28 (07–13/07)</td><td class="num pos">8.200.000.000</td><td class="num neg">5.400.000.000</td><td class="num">157.030.000.000</td><td class="pos">+2,8 tỷ</td></tr>
+                <tr><td>W29</td><td class="num pos">6.800.000.000</td><td class="num neg">7.100.000.000</td><td class="num">156.730.000.000</td><td class="neg">−0,3 tỷ</td></tr>
+                <tr><td>W30</td><td class="num pos">9.500.000.000</td><td class="num neg">4.200.000.000</td><td class="num">162.030.000.000</td><td class="pos">+5,3 tỷ</td></tr>
+                <tr><td>W31</td><td class="num pos">5.200.000.000</td><td class="num neg">9.800.000.000</td><td class="num">157.430.000.000</td><td class="neg">−4,6 tỷ</td></tr>
+                <tr><td>W32</td><td class="num pos">7.400.000.000</td><td class="num neg">6.500.000.000</td><td class="num">158.330.000.000</td><td class="pos">+0,9 tỷ</td></tr>
+                <tr><td>W33</td><td class="num pos">4.100.000.000</td><td class="num neg">8.900.000.000</td><td class="num">153.530.000.000</td><td class="neg">−4,8 tỷ</td></tr>
+                <tr><td>W34</td><td class="num pos">3.800.000.000</td><td class="num neg">12.400.000.000</td><td class="num">144.930.000.000</td><td class="neg">−8,6 tỷ</td></tr>
+                <tr><td>W35</td><td class="num pos">11.200.000.000</td><td class="num neg">5.600.000.000</td><td class="num">150.530.000.000</td><td class="pos">+5,6 tỷ</td></tr>
+                <tr><td>W36</td><td class="num pos">6.500.000.000</td><td class="num neg">4.800.000.000</td><td class="num">152.230.000.000</td><td class="pos">+1,7 tỷ</td></tr>
+                <tr><td>W37</td><td class="num pos">8.900.000.000</td><td class="num neg">6.200.000.000</td><td class="num">154.930.000.000</td><td class="pos">+2,7 tỷ</td></tr>
+                <tr><td>W38</td><td class="num pos">5.600.000.000</td><td class="num neg">7.300.000.000</td><td class="num">153.230.000.000</td><td class="neg">−1,7 tỷ</td></tr>
+                <tr><td>W39</td><td class="num pos">9.100.000.000</td><td class="num neg">5.100.000.000</td><td class="num">157.230.000.000</td><td class="pos">+4,0 tỷ</td></tr>
+                <tr><td>W40</td><td class="num pos">7.800.000.000</td><td class="num neg">6.400.000.000</td><td class="num">158.630.000.000</td><td class="pos">+1,4 tỷ</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="side-panel">
+          <h3>Tóm tắt kịch bản</h3>
+          <div class="x-card" style="margin-bottom:0.5rem"><div class="lbl">Số dư đầu kỳ</div><div class="val num">154.230.000.000 ₫</div></div>
+          <div class="x-card" style="margin-bottom:0.5rem"><div class="lbl">Tổng thu DK (13W)</div><div class="val num pos">94.100.000.000 ₫</div></div>
+          <div class="x-card" style="margin-bottom:0.5rem"><div class="lbl">Tổng chi DK (13W)</div><div class="val num neg">89.700.000.000 ₫</div></div>
+          <div class="x-card" style="margin-bottom:0.5rem"><div class="lbl">Số dư cuối DK</div><div class="val num pos">158.630.000.000 ₫</div></div>
+          <div class="x-card kpi-ok" style="margin-bottom:0.5rem"><div class="lbl">Thiếu hụt so ngưỡng an toàn (kịch bản Cơ sở)</div><div class="val">Không có</div><div class="delta">Điểm thấp nhất dải (W34: 144,93 tỷ) vẫn trên ngưỡng 1,8 tỷ (SET-CF-02)</div></div>
+          <div class="x-card" style="margin-bottom:0.5rem"><div class="lbl">CFaR 95% <span class="badge badge-analysis">Phân tích</span></div><div class="val num neg">4.100.000.000 ₫</div><div class="delta up">Giảm dần 12 tháng — xem cột CFaR bảng dưới</div></div>
+          <hr style="border:0;border-top:1px solid var(--line);margin:0.75rem 0"/>
+          <h3>Actual 12 tháng</h3>
+          <div class="table-wrap">
+            <table class="data" style="font-size:0.78rem">
+              <thead><tr><th>Tháng</th><th>Số dư TB</th><th>CFaR 95%</th></tr></thead>
+              <tbody>
+                <tr><td>2025-07</td><td class="num">112 tỷ</td><td class="num">5,8 tỷ</td></tr>
+                <tr><td>2025-08</td><td class="num">118 tỷ</td><td class="num">5,5 tỷ</td></tr>
+                <tr><td>2025-09</td><td class="num">121 tỷ</td><td class="num">5,3 tỷ</td></tr>
+                <tr><td>…</td><td>…</td><td>…</td></tr>
+                <tr><td>2026-06</td><td class="num">154 tỷ</td><td class="num"><strong>4,1 tỷ</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size:0.72rem;color:var(--muted);margin:0.5rem 0 0">Actual 12M không trộn vào scenario Fwd.</p>
+          <p class="toolbar-note" style="margin-top:0.5rem">CFaR = μ − z×σ dòng tiền tuần (độ tin cậy 95%) — mức thiếu hụt xấu nhất có thể xảy ra, không phải chỉ 1 kịch bản Cơ sở đơn lẻ. <span class="badge badge-source">Nguồn: BCTC + Thống kê</span></p>
+        </div>
+      </div>
+      </div>
+
+      <div id="panel-thantrong" class="panel">
+        <div class="banner-warn" style="background:var(--warn-soft,#fef3e2);border-color:var(--warn,#f79009);color:#92400e">
+          ⚠ <strong>Kịch bản "Thận trọng Q3"</strong> (SET-CF-02): giảm doanh thu 15%, trễ thu thêm 15 ngày, biến động lãi vay +1,5%. Số dư vẫn không chạm ngưỡng an toàn <strong>2.000.000.000 ₫</strong> — đáy thấp nhất <strong>137.430.000.000 ₫</strong> (tuần W34), thấp hơn kịch bản Cơ sở 15,5 tỷ.
+          <span class="badge badge-muted" style="margin-left:0.35rem">Preview — chưa khóa</span>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><div class="lbl">Số dư cuối kỳ DK</div><div class="val num">143.130.000.000 ₫</div></div>
+          <div class="kpi"><div class="lbl">Đáy thấp nhất (W34)</div><div class="val num">137.430.000.000 ₫</div></div>
+          <div class="kpi"><div class="lbl">So với Cơ sở</div><div class="val num neg">−15.500.000.000 ₫</div></div>
+          <div class="kpi"><div class="lbl">Ngưỡng an toàn (SET-CF-02)</div><div class="val num">2.000.000.000 ₫</div><div class="delta up">Chưa chạm</div></div>
+        </div>
+        <div class="card" style="margin-bottom:0.85rem">
+          <div class="card-h">Biểu đồ số dư dự kiến — Thận trọng</div>
+          <div class="card-b">
+            <div class="chart-box" style="height:200px">
+              <svg viewBox="0 0 400 180" preserveAspectRatio="none">
+                <rect x="0" y="150" width="400" height="30" fill="rgba(180,35,24,0.08)"/>
+                <line x1="0" y1="150" x2="400" y2="150" stroke="#b42318" stroke-dasharray="4 3" stroke-width="1"/>
+                <polygon fill="rgba(247,144,9,0.20)" points="0,90 50,88 100,84 150,92 200,98 250,108 300,118 350,112 400,110 400,180 0,180"/>
+                <polyline fill="none" stroke="#f79009" stroke-width="2.5" points="0,90 50,88 100,84 150,92 200,98 250,108 300,118 350,112 400,110"/>
+              </svg>
+            </div>
+            <div class="chart-legend">
+              <span><span class="dot" style="background:#f79009"></span>Số dư dự kiến (Thận trọng)</span>
+              <span><span class="dot" style="background:#b42318"></span>Ngưỡng an toàn 2,0 tỷ</span>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h">Bảng chi tiết 13 tuần — Thận trọng</div>
+          <div class="card-b table-wrap">
+            <table class="data">
+              <thead><tr><th>Tuần</th><th>Thu DK</th><th>Chi DK</th><th>Số dư cuối</th><th>Δ tuần</th></tr></thead>
+              <tbody>
+                <tr><td>W28 (07–13/07)</td><td class="num pos">7.000.000.000</td><td class="num neg">5.500.000.000</td><td class="num">155.730.000.000</td><td class="pos">+1,5 tỷ</td></tr>
+                <tr><td>W29</td><td class="num pos">5.800.000.000</td><td class="num neg">7.200.000.000</td><td class="num">154.330.000.000</td><td class="neg">−1,4 tỷ</td></tr>
+                <tr><td>W30</td><td class="num pos">8.100.000.000</td><td class="num neg">4.300.000.000</td><td class="num">158.130.000.000</td><td class="pos">+3,8 tỷ</td></tr>
+                <tr><td>W31</td><td class="num pos">4.400.000.000</td><td class="num neg">9.900.000.000</td><td class="num">152.630.000.000</td><td class="neg">−5,5 tỷ</td></tr>
+                <tr><td>W32</td><td class="num pos">6.300.000.000</td><td class="num neg">6.600.000.000</td><td class="num">152.330.000.000</td><td class="neg">−0,3 tỷ</td></tr>
+                <tr><td>W33</td><td class="num pos">3.500.000.000</td><td class="num neg">9.000.000.000</td><td class="num">146.830.000.000</td><td class="neg">−5,5 tỷ</td></tr>
+                <tr><td>W34</td><td class="num pos">3.200.000.000</td><td class="num neg">12.600.000.000</td><td class="num">137.430.000.000</td><td class="neg">−9,4 tỷ</td></tr>
+                <tr><td>W35</td><td class="num pos">9.500.000.000</td><td class="num neg">5.700.000.000</td><td class="num">141.230.000.000</td><td class="pos">+3,8 tỷ</td></tr>
+                <tr><td>W36</td><td class="num pos">5.500.000.000</td><td class="num neg">4.900.000.000</td><td class="num">141.830.000.000</td><td class="pos">+0,6 tỷ</td></tr>
+                <tr><td>W37</td><td class="num pos">7.600.000.000</td><td class="num neg">6.300.000.000</td><td class="num">143.130.000.000</td><td class="pos">+1,3 tỷ</td></tr>
+                <tr><td>W38</td><td class="num pos">4.800.000.000</td><td class="num neg">7.400.000.000</td><td class="num">140.530.000.000</td><td class="neg">−2,6 tỷ</td></tr>
+                <tr><td>W39</td><td class="num pos">7.700.000.000</td><td class="num neg">5.200.000.000</td><td class="num">143.030.000.000</td><td class="pos">+2,5 tỷ</td></tr>
+                <tr><td>W40</td><td class="num pos">6.600.000.000</td><td class="num neg">6.500.000.000</td><td class="num">143.130.000.000</td><td class="pos">+0,1 tỷ</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:0.75rem">
+          <button class="btn btn-primary cf02-feedback-btn" data-msg="✓ Đã đặt Thận trọng làm phiên bản chính &amp; khóa">Đặt làm phiên bản chính &amp; khóa</button>
+          <a class="btn" href="../SET-CF-02/index.html">Sửa hệ số kịch bản</a>
+        </div>
+      </div>
+
+      <div id="panel-lacquan" class="panel">
+        <div class="banner-warn" style="background:var(--ok-soft,#e8f8ef);border-color:var(--ok,#0a5c45);color:var(--ok,#0a5c45)">
+          ✓ <strong>Kịch bản "Lạc quan"</strong> (giả định ad-hoc — chưa lưu vào SET-CF-02): tăng doanh thu 10%, thu nhanh hơn, lãi vay giảm nhẹ 1%. Số dư cuối kỳ cao hơn Cơ sở 10,5 tỷ, đáy thấp nhất vẫn cách xa ngưỡng an toàn.
+          <span class="badge badge-muted" style="margin-left:0.35rem">Preview — chưa khóa</span>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><div class="lbl">Số dư cuối kỳ DK</div><div class="val num pos">169.130.000.000 ₫</div></div>
+          <div class="kpi"><div class="lbl">Đáy thấp nhất (W34)</div><div class="val num">149.930.000.000 ₫</div></div>
+          <div class="kpi"><div class="lbl">So với Cơ sở</div><div class="val num pos">+10.500.000.000 ₫</div></div>
+          <div class="kpi"><div class="lbl">Ngưỡng an toàn</div><div class="val num">1.800.000.000 ₫</div><div class="delta up">Chưa chạm</div></div>
+        </div>
+        <div class="card" style="margin-bottom:0.85rem">
+          <div class="card-h">Biểu đồ số dư dự kiến — Lạc quan</div>
+          <div class="card-b">
+            <div class="chart-box" style="height:200px">
+              <svg viewBox="0 0 400 180" preserveAspectRatio="none">
+                <rect x="0" y="150" width="400" height="30" fill="rgba(180,35,24,0.06)"/>
+                <line x1="0" y1="150" x2="400" y2="150" stroke="#b42318" stroke-dasharray="4 3" stroke-width="1"/>
+                <polygon fill="rgba(10,92,69,0.22)" points="0,70 50,62 100,52 150,58 200,64 250,72 300,58 350,50 400,40 400,180 0,180"/>
+                <polyline fill="none" stroke="#0a5c45" stroke-width="2.5" points="0,70 50,62 100,52 150,58 200,64 250,72 300,58 350,50 400,40"/>
+              </svg>
+            </div>
+            <div class="chart-legend">
+              <span><span class="dot" style="background:#0a5c45"></span>Số dư dự kiến (Lạc quan)</span>
+              <span><span class="dot" style="background:#b42318"></span>Ngưỡng an toàn 1,8 tỷ</span>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h">Bảng chi tiết 13 tuần — Lạc quan</div>
+          <div class="card-b table-wrap">
+            <table class="data">
+              <thead><tr><th>Tuần</th><th>Thu DK</th><th>Chi DK</th><th>Số dư cuối</th><th>Δ tuần</th></tr></thead>
+              <tbody>
+                <tr><td>W28 (07–13/07)</td><td class="num pos">9.000.000.000</td><td class="num neg">5.300.000.000</td><td class="num">157.930.000.000</td><td class="pos">+3,7 tỷ</td></tr>
+                <tr><td>W29</td><td class="num pos">7.500.000.000</td><td class="num neg">7.000.000.000</td><td class="num">158.430.000.000</td><td class="pos">+0,5 tỷ</td></tr>
+                <tr><td>W30</td><td class="num pos">10.400.000.000</td><td class="num neg">4.200.000.000</td><td class="num">164.630.000.000</td><td class="pos">+6,2 tỷ</td></tr>
+                <tr><td>W31</td><td class="num pos">5.700.000.000</td><td class="num neg">9.700.000.000</td><td class="num">160.630.000.000</td><td class="neg">−4,0 tỷ</td></tr>
+                <tr><td>W32</td><td class="num pos">8.100.000.000</td><td class="num neg">6.400.000.000</td><td class="num">162.330.000.000</td><td class="pos">+1,7 tỷ</td></tr>
+                <tr><td>W33</td><td class="num pos">4.500.000.000</td><td class="num neg">8.800.000.000</td><td class="num">158.030.000.000</td><td class="neg">−4,3 tỷ</td></tr>
+                <tr><td>W34</td><td class="num pos">4.200.000.000</td><td class="num neg">12.300.000.000</td><td class="num">149.930.000.000</td><td class="neg">−8,1 tỷ</td></tr>
+                <tr><td>W35</td><td class="num pos">12.300.000.000</td><td class="num neg">5.500.000.000</td><td class="num">156.730.000.000</td><td class="pos">+6,8 tỷ</td></tr>
+                <tr><td>W36</td><td class="num pos">7.200.000.000</td><td class="num neg">4.800.000.000</td><td class="num">159.130.000.000</td><td class="pos">+2,4 tỷ</td></tr>
+                <tr><td>W37</td><td class="num pos">9.800.000.000</td><td class="num neg">6.100.000.000</td><td class="num">162.830.000.000</td><td class="pos">+3,7 tỷ</td></tr>
+                <tr><td>W38</td><td class="num pos">6.200.000.000</td><td class="num neg">7.200.000.000</td><td class="num">161.830.000.000</td><td class="neg">−1,0 tỷ</td></tr>
+                <tr><td>W39</td><td class="num pos">10.000.000.000</td><td class="num neg">5.000.000.000</td><td class="num">166.830.000.000</td><td class="pos">+5,0 tỷ</td></tr>
+                <tr><td>W40</td><td class="num pos">8.600.000.000</td><td class="num neg">6.300.000.000</td><td class="num">169.130.000.000</td><td class="pos">+2,3 tỷ</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:0.75rem">
+          <button class="btn cf02-feedback-btn" data-msg="✓ Đã lưu &quot;Lạc quan&quot; thành preset SET-CF-02">Lưu thành preset SET-CF-02</button>
+          <a class="btn" href="../SET-CF-02/index.html">Cài đặt kịch bản</a>
+        </div>
+      </div>
+
+      <div id="panel-stressap" class="panel">
+        <div class="banner-warn" style="background:var(--danger-soft,#fdecea);border-color:#b42318;color:#7a1710">
+          ⚠ <strong>Kịch bản "Xấu (Stress)"</strong> (SET-CF-02) + sốc AP riêng: giảm doanh thu 30%, trễ thu thêm 30 ngày, lãi vay +3,0% — cộng thêm giả định NCC siết hạn thanh toán (đẩy 6.000.000.000 ₫ chi trả NCC dồn vào W28–W29). Ngay cả trong kịch bản xấu nhất này, số dư vẫn không chạm ngưỡng an toàn <strong>2.500.000.000 ₫</strong> — đáy thấp nhất <strong>121.630.000.000 ₫</strong> (W38/W40), do quỹ đệm tiền mặt hiện tại lớn hơn nhiều lần ngưỡng cấu hình.
+          <span class="badge badge-muted" style="margin-left:0.35rem">Preview — chưa khóa</span>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><div class="lbl">Số dư cuối kỳ DK</div><div class="val num">121.630.000.000 ₫</div></div>
+          <div class="kpi"><div class="lbl">Đáy thấp nhất</div><div class="val num">121.630.000.000 ₫</div></div>
+          <div class="kpi"><div class="lbl">So với Cơ sở</div><div class="val num neg">−37.000.000.000 ₫</div></div>
+          <div class="kpi"><div class="lbl">Ngưỡng an toàn (Stress)</div><div class="val num">2.500.000.000 ₫</div><div class="delta up">Chưa chạm — buffer &gt;48×</div></div>
+        </div>
+        <div class="card" style="margin-bottom:0.85rem">
+          <div class="card-h">Biểu đồ số dư dự kiến — Stress AP</div>
+          <div class="card-b">
+            <div class="chart-box" style="height:200px">
+              <svg viewBox="0 0 400 180" preserveAspectRatio="none">
+                <rect x="0" y="160" width="400" height="20" fill="rgba(180,35,24,0.10)"/>
+                <line x1="0" y1="160" x2="400" y2="160" stroke="#b42318" stroke-dasharray="4 3" stroke-width="1"/>
+                <polygon fill="rgba(180,35,24,0.22)" points="0,110 50,120 100,118 150,128 200,132 250,140 300,148 350,150 400,150 400,180 0,180"/>
+                <polyline fill="none" stroke="#b42318" stroke-width="2.5" points="0,110 50,120 100,118 150,128 200,132 250,140 300,148 350,150 400,150"/>
+              </svg>
+            </div>
+            <div class="chart-legend">
+              <span><span class="dot" style="background:#b42318"></span>Số dư dự kiến (Stress AP)</span>
+              <span>Ngưỡng an toàn 2,5 tỷ — nằm ngoài dải hiển thị vì quá thấp so với số dư thực tế</span>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h">Bảng chi tiết 13 tuần — Stress AP</div>
+          <div class="card-b table-wrap">
+            <table class="data">
+              <thead><tr><th>Tuần</th><th>Thu DK</th><th>Chi DK</th><th>Số dư cuối</th><th>Δ tuần</th></tr></thead>
+              <tbody>
+                <tr><td>W28 (07–13/07)</td><td class="num pos">5.700.000.000</td><td class="num neg">8.600.000.000</td><td class="num">151.330.000.000</td><td class="neg">−2,9 tỷ</td></tr>
+                <tr><td>W29</td><td class="num pos">4.800.000.000</td><td class="num neg">10.300.000.000</td><td class="num">145.830.000.000</td><td class="neg">−5,5 tỷ</td></tr>
+                <tr><td>W30</td><td class="num pos">6.600.000.000</td><td class="num neg">4.300.000.000</td><td class="num">148.130.000.000</td><td class="pos">+2,3 tỷ</td></tr>
+                <tr><td>W31</td><td class="num pos">3.600.000.000</td><td class="num neg">10.100.000.000</td><td class="num">141.630.000.000</td><td class="neg">−6,5 tỷ</td></tr>
+                <tr><td>W32</td><td class="num pos">5.200.000.000</td><td class="num neg">6.700.000.000</td><td class="num">140.130.000.000</td><td class="neg">−1,5 tỷ</td></tr>
+                <tr><td>W33</td><td class="num pos">2.900.000.000</td><td class="num neg">9.200.000.000</td><td class="num">133.830.000.000</td><td class="neg">−6,3 tỷ</td></tr>
+                <tr><td>W34</td><td class="num pos">2.700.000.000</td><td class="num neg">12.800.000.000</td><td class="num">123.730.000.000</td><td class="neg">−10,1 tỷ</td></tr>
+                <tr><td>W35</td><td class="num pos">7.800.000.000</td><td class="num neg">5.800.000.000</td><td class="num">125.730.000.000</td><td class="pos">+2,0 tỷ</td></tr>
+                <tr><td>W36</td><td class="num pos">4.600.000.000</td><td class="num neg">4.900.000.000</td><td class="num">125.430.000.000</td><td class="neg">−0,3 tỷ</td></tr>
+                <tr><td>W37</td><td class="num pos">6.200.000.000</td><td class="num neg">6.400.000.000</td><td class="num">125.230.000.000</td><td class="neg">−0,2 tỷ</td></tr>
+                <tr><td>W38</td><td class="num pos">3.900.000.000</td><td class="num neg">7.500.000.000</td><td class="num">121.630.000.000</td><td class="neg">−3,6 tỷ</td></tr>
+                <tr><td>W39</td><td class="num pos">6.400.000.000</td><td class="num neg">5.300.000.000</td><td class="num">122.730.000.000</td><td class="pos">+1,1 tỷ</td></tr>
+                <tr><td>W40</td><td class="num pos">5.500.000.000</td><td class="num neg">6.600.000.000</td><td class="num">121.630.000.000</td><td class="neg">−1,1 tỷ</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:0.75rem">
+          <button class="btn cf02-feedback-btn" data-msg="✓ Đã lưu &quot;Stress AP&quot; thành preset SET-CF-02">Lưu thành preset SET-CF-02</button>
+          <a class="btn" href="../MAIN-APAR-02/index.html">Xem chi tiết AP</a>
+        </div>
+      </div>
+
+      <div class="btn-row" style="margin-top:0.85rem">
+        <button class="btn" id="cf02-btn-compare">So sánh 2 phiên bản</button>
+        <a class="btn" href="../UI-EXPLAIN/index.html">? Explain closing</a>
+        <a class="btn" href="../MAIN-APAR-02/index.html">Feed AP</a>
+      </div>
+
+      <div id="cf02-compare-panel" class="card" style="display:none;margin-top:0.75rem">
+        <div class="card-h">So sánh phiên bản <span class="badge badge-muted">Cơ sở vs Thận trọng</span></div>
+        <div class="card-b table-wrap">
+          <table class="data">
+            <thead><tr><th>Chỉ tiêu</th><th>Cơ sở</th><th>Thận trọng</th><th>Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Số dư cuối kỳ</td><td class="num">158.630.000.000</td><td class="num">143.130.000.000</td><td class="neg">−15.500.000.000</td></tr>
+              <tr><td>Đáy thấp nhất (W34)</td><td class="num">144.930.000.000</td><td class="num">137.430.000.000</td><td class="neg">−7.500.000.000</td></tr>
+              <tr><td>Ngưỡng an toàn</td><td class="num">1.800.000.000</td><td class="num">2.000.000.000</td><td>—</td></tr>
+              <tr><td>Trạng thái</td><td><span class="badge badge-ok">Chưa chạm</span></td><td><span class="badge badge-ok">Chưa chạm</span></td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+  <a class="doc-link" href="./SPEC.md">SPEC.md</a>
+  <script>
+    (function () {
+      var root = document.getElementById('cf02-tabs');
+      var tabs = root.querySelectorAll('.tab');
+      var panels = {
+        coso: document.getElementById('panel-coso'),
+        thantrong: document.getElementById('panel-thantrong'),
+        lacquan: document.getElementById('panel-lacquan'),
+        stressap: document.getElementById('panel-stressap')
+      };
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () {
+          tabs.forEach(function (x) { x.classList.remove('active'); });
+          t.classList.add('active');
+          var mode = t.getAttribute('data-tab');
+          Object.keys(panels).forEach(function (k) {
+            panels[k].classList.toggle('show', k === mode);
+          });
+        });
+      });
+
+      var status = document.getElementById('cf02-status');
+      function flashStatus(msg) {
+        if (!status) return;
+        status.textContent = msg;
+        status.style.display = 'inline-block';
+        clearTimeout(flashStatus._t);
+        flashStatus._t = setTimeout(function () { status.style.display = 'none'; }, 3500);
+      }
+
+      var btnRun = document.getElementById('cf02-btn-run');
+      if (btnRun) {
+        btnRun.addEventListener('click', function () {
+          btnRun.disabled = true;
+          var original = btnRun.textContent;
+          btnRun.textContent = 'Đang chạy dự báo…';
+          setTimeout(function () {
+            btnRun.textContent = original;
+            btnRun.disabled = false;
+            flashStatus('✓ Đã chạy lại dự báo — số liệu cập nhật đến 30/06/2026');
+          }, 700);
+        });
+      }
+
+      var btnSave = document.getElementById('cf02-btn-save');
+      if (btnSave) {
+        btnSave.addEventListener('click', function () {
+          flashStatus('✓ Đã lưu phiên bản nháp (chưa khóa)');
+        });
+      }
+
+      var btnLock = document.getElementById('cf02-btn-lock');
+      var lockBadge = document.getElementById('cf02-lock-badge');
+      if (btnLock && lockBadge) {
+        btnLock.addEventListener('click', function () {
+          var locked = lockBadge.textContent.indexOf('Đã khóa') !== -1;
+          if (locked) {
+            lockBadge.textContent = 'Chưa khóa';
+            lockBadge.className = 'badge badge-muted';
+            btnLock.textContent = 'Khóa → đẩy HOME';
+            flashStatus('✓ Đã mở khóa — HOME-00 ngắt alert E2 ngay');
+          } else {
+            lockBadge.textContent = 'Đã khóa';
+            lockBadge.className = 'badge badge-cert';
+            btnLock.textContent = 'Mở khóa';
+            flashStatus('✓ Đã khóa phiên bản Cơ sở v3 — đẩy trạng thái sang HOME-00');
+          }
+        });
+      }
+
+      var btnExport = document.getElementById('cf02-btn-export');
+      if (btnExport) {
+        btnExport.addEventListener('click', function () {
+          flashStatus('✓ Đã xuất báo cáo (mô phỏng — không tải file thật trên mock)');
+        });
+      }
+
+      var btnCompare = document.getElementById('cf02-btn-compare');
+      var comparePanel = document.getElementById('cf02-compare-panel');
+      if (btnCompare && comparePanel) {
+        btnCompare.addEventListener('click', function () {
+          var show = comparePanel.style.display === 'none';
+          comparePanel.style.display = show ? 'block' : 'none';
+          btnCompare.textContent = show ? 'Ẩn so sánh' : 'So sánh 2 phiên bản';
+        });
+      }
+
+      document.querySelectorAll('.cf02-feedback-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          flashStatus(b.getAttribute('data-msg') || '✓ Đã thực hiện');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+near_dup_ri_meta_pairs=0
+HOME_ok=True
+echarts=True
+app_main=True

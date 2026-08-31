@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://risk-intelligence.vn/schemas/facility-request.schema.json",
+  "title": "FacilityRequest",
+  "description": "D4 dual-persona credit facility request. SoI only — not bank LOS SoR.",
+  "type": "object",
+  "required": [
+    "id",
+    "enterpriseId",
+    "purpose",
+    "amountVnd",
+    "tenorMonths",
+    "status",
+    "dossier",
+    "policyConstraints",
+    "humanConfirmed"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^fr-[a-z0-9-]+$" },
+    "enterpriseId": { "type": "string" },
+    "purpose": {
+      "type": "string",
+      "enum": ["working_capital", "capex", "refinance", "guarantee", "other"]
+    },
+    "amountVnd": { "type": "number", "minimum": 0 },
+    "tenorMonths": { "type": "integer", "minimum": 1 },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "ready_to_negotiate", "submitted", "approved", "rejected", "blocked_by_policy"]
+    },
+    "targetBankIds": { "type": "array", "items": { "type": "string" } },
+    "dossier": {
+      "type": "object",
+      "required": ["legal", "financial", "plan", "collateral", "cashProof"],
+      "properties": {
+        "legal": { "$ref": "#/$defs/dossierItem" },
+        "financial": { "$ref": "#/$defs/dossierItem" },
+        "plan": { "$ref": "#/$defs/dossierItem" },
+        "collateral": { "$ref": "#/$defs/dossierItem" },
+        "cashProof": { "$ref": "#/$defs/dossierItem" }
+      }
+    },
+    "collateralItems": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "legalClear", "valueBand"],
+        "properties": {
+          "id": { "type": "string" },
+          "kind": {
+            "type": "string",
+            "enum": ["land", "building", "machine", "inventory", "receivable", "deposit", "other"]
+          },
+          "legalClear": {
+            "type": "string",
+            "enum": ["clear", "pending", "disputed", "unknown"]
+          },
+          "valueBand": {
+            "type": "string",
+            "enum": ["unknown", "low", "mid", "high"]
+          },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "policyConstraints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["policyEventId", "effect"],
+        "properties": {
+          "policyEventId": { "type": "string" },
+          "effect": {
+            "type": "string",
+            "enum": ["forbid_easy_drawdown", "priority_support", "risk_control", "fx_review", "none"]
+          },
+          "because": { "type": "string" }
+        }
+      }
+    },
+    "stress": {
+      "type": "object",
+      "properties": {
+        "dscrBase": { "type": "number" },
+        "dscrNoNewDrawdown": { "type": "number" },
+        "liquidityGapW13": { "type": ["number", "null"] }
+      }
+    },
+    "bankRanking": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["bankId", "rank", "because"],
+        "properties": {
+          "bankId": { "type": "string" },
+          "rank": { "type": "integer" },
+          "vb11HeadroomBand": {
+            "type": "string",
+            "enum": ["unknown", "tight", "ok", "ample"]
+          },
+          "relationshipYears": { "type": ["number", "null"] },
+          "because": { "type": "string" }
+        }
+      }
+    },
+    "aiDraft": { "type": "boolean" },
+    "humanConfirmed": { "type": "boolean" }
+  },
+  "$defs": {
+    "dossierItem": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["missing", "partial", "ready", "stale"]
+        },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

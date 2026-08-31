@@ -1,0 +1,30 @@
+/**
+ * Feedback — c-error / nts-error-dialog 共通 chrome
+ */
+@use '../shared/error-feedback' as err;
+
+/* c-error — 画面・モーダル・catalog 共通 pill */
+button.btn-error,
+.functions-area > button.btn-error,
+.ui-screen-error-popup .btn-error,
+.catalog-fn-bar-preview .btn-error,
+.demo-cerror-bar .btn-error,
+#feedback button.btn-error {
+    @include err.error-button-pill-host;
+}
+
+/* モーダル — compact pill */
+.functions-area--modal > button.btn-error,
+.functions-area--modal.functions-area-bottom > button.btn-error,
+.functions-area--modal.functions-area-content > button.btn-error {
+    @include err.error-button-pill-host-compact;
+}
+
+@include err.error-dialog-shell;
+
+/* nts-icon — img-icon（_icons.scss） */
+.img-icon.nts-icon {
+    background-repeat: no-repeat;
+    background-position: center;
+    vertical-align: middle;
+}

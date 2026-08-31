@@ -1,0 +1,1177 @@
+{
+  "gate": "SPA-46-EXPERIENCE-GATE",
+  "fails": 0,
+  "pass": 192,
+  "total": 192,
+  "screens": 46,
+  "contracts": 13,
+  "tallies": {
+    "READY": 11,
+    "MERGED": 13,
+    "REMOVED": 22,
+    "NEEDS_EVOLUTION": 0
+  },
+  "finalGate": {
+    "Constitution": "PASS",
+    "ExperienceModel": "PASS",
+    "VisualSystem": "PASS",
+    "ScreenContract": "PASS",
+    "InteractionMeaning": "see rows",
+    "UserJourney": "see rows",
+    "RegressionProtection": "PASS"
+  },
+  "rows": [
+    {
+      "screen": "PLATFORM",
+      "check": "Visual-Hierarchy-Gate",
+      "result": "PASS",
+      "detail": "{\"fails\":0,\"pass\":140,\"total\":140,\"screens\":46,\"tallies\":{\"PASS\":11,\"MERGE\":13,\"REMOVE\":22,\"NEEDS_REDESIGN\":0}}"
+    },
+    {
+      "screen": "HOME-00",
+      "check": "experience-status",
+      "result": "PASS",
+      "detail": "READY"
+    },
+    {
+      "screen": "OBSERVE-00",
+      "check": "experience-status",
+      "result": "PASS",
+      "detail": "READY"
+    },
+    {
+      "screen": "MAIN-GOV-01",
+      "check": "experience-status",
+      "result": "PASS",
+      "detail": "READY"
+    },
+    {
+      "screen": "UI-PERIOD-BAR",
+      "check": "experience-status",
+      "result": "PASS",
+      "detail": "MERGED"
+    },
+    {
+      "screen": "UI-EXPLAIN",
+      "check": "experience-status",
+      "result": "PASS",
+      "detail": "MERGED"
+    },
+    {
+      "screen": "MAIN-CFO-01",
+      "check": "experience-status",
+      "result": "PASS",
+      "detail": "MERGED"
+    },
+    {
+      "screen": "MAIN-CFO-02",
+      "check": "experience-status",
+      "result": "PASS",
+      "detail": "READY"
+    },
+    {
+      "screen": "MAIN-CFO-03",
+      "check": "experience-status",
+      "result": "PASS",
+      "detail": "REMOVED"
+    },
+    {
+      "screen": "MAIN-CFO-04",
+      "check": "experience-status",
+      "result": "PASS",
+      "detail": "READY"
+    },
+    {
+      "screen": "MAIN-CFO-05",
+      "check": "experience-status",
+      "result": "PASS",
+      "detail": "READY"
+    },
+    {
+      "screen": "MAIN-CFO-06",
+      "check": "experience-status",
+      "result": "PASS",
+      "detail": "REMOVED"
+    },
+    {
+      "screen": "MAIN-CFO-07",
+      "check": "experience-status",
+      "result": "PASS",
+      "detail": "REMOVED"
+    },
+    {
+      "screen": "SET-CFO-01",
+      "check": "experience-status",
+      "result": "PASS",
+      "detail": "REMOVED"
+    },
+    {
+      "screen": "SET-CFO-02",
+      "check": "experience-status",
+      "result": "PASS",
+      "detail": "MERGED"
+    },
+    {
+      "screen": "SET-CFO-03",
+      "check": "experience-status",
+      "result": "PASS",
+      "detail": "READY"
+    },
+    {
+      "screen": "MAIN-CFO-08",
+      "check": "experience-status",
+      "result": "PASS",
+      "detail": "MERGED"
+    },
+    {
+      "screen": "MAIN-CFO-09",
+      "check": "experience-status",
+      "result": "PASS",
+      "detail": "REMOVED"
+    },
+    {
+      "screen": "SET-CFO-04",
+      "check": "experience-status",
+      "result": "PASS",
+      "detail": "REMOVED"
+    },
+    {
+      "screen": "MAIN-CF-03",
+      "check": "experience-status",
+      "result": "PASS",
+      "detail": "MERGED"
+    },
+    {
+      "screen": "MAIN-CF-04",
+      "check": "experience-status",
+      "result": "PASS",
+      "detail": "REMOVED"
+    },
+    {
+      "screen": "SET-CF-01",
+      "check": "experience-status",
+      "result": "PASS",
+      "detail": "MERGED"
+    },
+    {
+      "screen": "SET-CF-02",
+      "check": "experience-status",
+      "result": "PASS",
+      "detail": "MERGED"
+    },
+    {
+      "screen": "SET-CF-03",
+      "check": "experience-status",
+      "result": "PASS",
+      "detail": "REMOVED"
+    },
+    {
+      "screen": "MAIN-APAR-01",
+      "check": "experience-status",
+      "result": "PASS",
+      "detail": "READY"
+    },
+    {
+      "screen": "MAIN-APAR-02",
+      "check": "experience-status",
+      "result": "PASS",
+      "detail": "READY"
+    },
+    {
+      "screen": "SET-APAR-01",
+      "check": "experience-status",
+      "result": "PASS",
+      "detail": "MERGED"
+    },
+    {
+      "screen": "MAIN-DATA-01",
+      "check": "experience-status",
+      "result": "PASS",
+      "detail": "REMOVED"
+    },
+    {
+      "screen": "MAIN-DATA-02",
+      "check": "experience-status",
+      "result": "PASS",
+      "detail": "READY"
+    },
+    {
+      "screen": "MAIN-DATA-03",
+      "check": "experience-status",
+      "result": "PASS",
+      "detail": "MERGED"
+    },
+    {
+      "screen": "MAIN-DATA-04",
+      "check": "experience-status",
+      "result": "PASS",
+      "detail": "MERGED"
+    },
+    {
+      "screen": "MAIN-DATA-05",
+      "check": "experience-status",
+      "result": "PASS",
+      "detail": "MERGED"
+    },
+    {
+      "screen": "MAIN-DATA-06",
+      "check": "experience-status",
+      "result": "PASS",
+      "detail": "REMOVED"
+    },
+    {
+      "screen": "SET-DATA-01",
+      "check": "experience-status",
+      "result": "PASS",
+      "detail": "REMOVED"
+    },
+    {
+      "screen": "SET-DATA-02",
+      "check": "experience-status",
+      "result": "PASS",
+      "detail": "REMOVED"
+    },
+    {
+      "screen": "SET-DATA-03",
+      "check": "experience-status",
+      "result": "PASS",
+      "detail": "REMOVED"
+    },
+    {
+      "screen": "MAIN-FORM-01",
+      "check": "experience-status",
+      "result": "PASS",
+      "detail": "REMOVED"
+    },
+    {
+      "screen": "MAIN-FORM-02",
+      "check": "experience-status",
+      "result": "PASS",
+      "detail": "REMOVED"
+    },
+    {
+      "screen": "SET-FORM-01",
+      "check": "experience-status",
+      "result": "PASS",
+      "detail": "REMOVED"
+    },
+    {
+      "screen": "SET-FORM-02",
+      "check": "experience-status",
+      "result": "PASS",
+      "detail": "REMOVED"
+    },
+    {
+      "screen": "SET-SYS-01",
+      "check": "experience-status",
+      "result": "PASS",
+      "detail": "REMOVED"
+    },
+    {
+      "screen": "SET-SYS-02",
+      "check": "experience-status",
+      "result": "PASS",
+      "detail": "REMOVED"
+    },
+    {
+      "screen": "SET-SYS-03",
+      "check": "experience-status",
+      "result": "PASS",
+      "detail": "MERGED"
+    },
+    {
+      "screen": "SET-SYS-04",
+      "check": "experience-status",
+      "result": "PASS",
+      "detail": "REMOVED"
+    },
+    {
+      "screen": "SET-SYS-05",
+      "check": "experience-status",
+      "result": "PASS",
+      "detail": "READY"
+    },
+    {
+      "screen": "SET-SYS-07",
+      "check": "experience-status",
+      "result": "PASS",
+      "detail": "REMOVED"
+    },
+    {
+      "screen": "MAIN-SIIF-00",
+      "check": "experience-status",
+      "result": "PASS",
+      "detail": "REMOVED"
+    },
+    {
+      "screen": "HOME-00",
+      "check": "Screen-Contract",
+      "result": "PASS",
+      "detail": "complete"
+    },
+    {
+      "screen": "HOME-00",
+      "check": "Story-Definition",
+      "result": "PASS",
+      "detail": "ok"
+    },
+    {
+      "screen": "HOME-00",
+      "check": "Interaction-Meaning",
+      "result": "PASS",
+      "detail": "ok"
+    },
+    {
+      "screen": "HOME-00",
+      "check": "User-Language",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "HOME-00",
+      "check": "Simulation-Boundary",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "HOME-00",
+      "check": "Journey-Entry",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "HOME-00",
+      "check": "Journey-Understanding",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "HOME-00",
+      "check": "Journey-Exploration",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "HOME-00",
+      "check": "Journey-Traceability",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "HOME-00",
+      "check": "Journey-Continuation",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "OBSERVE-00",
+      "check": "Screen-Contract",
+      "result": "PASS",
+      "detail": "complete"
+    },
+    {
+      "screen": "OBSERVE-00",
+      "check": "Story-Definition",
+      "result": "PASS",
+      "detail": "ok"
+    },
+    {
+      "screen": "OBSERVE-00",
+      "check": "Interaction-Meaning",
+      "result": "PASS",
+      "detail": "ok"
+    },
+    {
+      "screen": "OBSERVE-00",
+      "check": "User-Language",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "OBSERVE-00",
+      "check": "Simulation-Boundary",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "OBSERVE-00",
+      "check": "Journey-Entry",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "OBSERVE-00",
+      "check": "Journey-Understanding",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "OBSERVE-00",
+      "check": "Journey-Exploration",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "OBSERVE-00",
+      "check": "Journey-Traceability",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "OBSERVE-00",
+      "check": "Journey-Continuation",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-CF-01",
+      "check": "Screen-Contract",
+      "result": "PASS",
+      "detail": "complete"
+    },
+    {
+      "screen": "MAIN-CF-01",
+      "check": "Story-Definition",
+      "result": "PASS",
+      "detail": "ok"
+    },
+    {
+      "screen": "MAIN-CF-01",
+      "check": "Interaction-Meaning",
+      "result": "PASS",
+      "detail": "ok"
+    },
+    {
+      "screen": "MAIN-CF-01",
+      "check": "User-Language",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-CF-01",
+      "check": "Simulation-Boundary",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-CF-01",
+      "check": "Journey-Entry",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-CF-01",
+      "check": "Journey-Understanding",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-CF-01",
+      "check": "Journey-Exploration",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-CF-01",
+      "check": "Journey-Traceability",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-CF-01",
+      "check": "Journey-Continuation",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-CF-02",
+      "check": "Screen-Contract",
+      "result": "PASS",
+      "detail": "complete"
+    },
+    {
+      "screen": "MAIN-CF-02",
+      "check": "Story-Definition",
+      "result": "PASS",
+      "detail": "ok"
+    },
+    {
+      "screen": "MAIN-CF-02",
+      "check": "Interaction-Meaning",
+      "result": "PASS",
+      "detail": "ok"
+    },
+    {
+      "screen": "MAIN-CF-02",
+      "check": "User-Language",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-CF-02",
+      "check": "Simulation-Boundary",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-CF-02",
+      "check": "Journey-Entry",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-CF-02",
+      "check": "Journey-Understanding",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-CF-02",
+      "check": "Journey-Exploration",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-CF-02",
+      "check": "Journey-Traceability",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-CF-02",
+      "check": "Journey-Continuation",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-APAR-01",
+      "check": "Screen-Contract",
+      "result": "PASS",
+      "detail": "complete"
+    },
+    {
+      "screen": "MAIN-APAR-01",
+      "check": "Story-Definition",
+      "result": "PASS",
+      "detail": "ok"
+    },
+    {
+      "screen": "MAIN-APAR-01",
+      "check": "Interaction-Meaning",
+      "result": "PASS",
+      "detail": "ok"
+    },
+    {
+      "screen": "MAIN-APAR-01",
+      "check": "User-Language",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-APAR-01",
+      "check": "Simulation-Boundary",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-APAR-01",
+      "check": "Journey-Entry",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-APAR-01",
+      "check": "Journey-Understanding",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-APAR-01",
+      "check": "Journey-Exploration",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-APAR-01",
+      "check": "Journey-Traceability",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-APAR-01",
+      "check": "Journey-Continuation",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-APAR-02",
+      "check": "Screen-Contract",
+      "result": "PASS",
+      "detail": "complete"
+    },
+    {
+      "screen": "MAIN-APAR-02",
+      "check": "Story-Definition",
+      "result": "PASS",
+      "detail": "ok"
+    },
+    {
+      "screen": "MAIN-APAR-02",
+      "check": "Interaction-Meaning",
+      "result": "PASS",
+      "detail": "ok"
+    },
+    {
+      "screen": "MAIN-APAR-02",
+      "check": "User-Language",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-APAR-02",
+      "check": "Simulation-Boundary",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-APAR-02",
+      "check": "Journey-Entry",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-APAR-02",
+      "check": "Journey-Understanding",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-APAR-02",
+      "check": "Journey-Exploration",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-APAR-02",
+      "check": "Journey-Traceability",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-APAR-02",
+      "check": "Journey-Continuation",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-CFO-02",
+      "check": "Screen-Contract",
+      "result": "PASS",
+      "detail": "complete"
+    },
+    {
+      "screen": "MAIN-CFO-02",
+      "check": "Story-Definition",
+      "result": "PASS",
+      "detail": "ok"
+    },
+    {
+      "screen": "MAIN-CFO-02",
+      "check": "Interaction-Meaning",
+      "result": "PASS",
+      "detail": "ok"
+    },
+    {
+      "screen": "MAIN-CFO-02",
+      "check": "User-Language",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-CFO-02",
+      "check": "Simulation-Boundary",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-CFO-02",
+      "check": "Journey-Entry",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-CFO-02",
+      "check": "Journey-Understanding",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-CFO-02",
+      "check": "Journey-Exploration",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-CFO-02",
+      "check": "Journey-Traceability",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-CFO-02",
+      "check": "Journey-Continuation",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-CFO-04",
+      "check": "Screen-Contract",
+      "result": "PASS",
+      "detail": "complete"
+    },
+    {
+      "screen": "MAIN-CFO-04",
+      "check": "Story-Definition",
+      "result": "PASS",
+      "detail": "ok"
+    },
+    {
+      "screen": "MAIN-CFO-04",
+      "check": "Interaction-Meaning",
+      "result": "PASS",
+      "detail": "ok"
+    },
+    {
+      "screen": "MAIN-CFO-04",
+      "check": "User-Language",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-CFO-04",
+      "check": "Simulation-Boundary",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-CFO-04",
+      "check": "Journey-Entry",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-CFO-04",
+      "check": "Journey-Understanding",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-CFO-04",
+      "check": "Journey-Exploration",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-CFO-04",
+      "check": "Journey-Traceability",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-CFO-04",
+      "check": "Journey-Continuation",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-CFO-05",
+      "check": "Screen-Contract",
+      "result": "PASS",
+      "detail": "complete"
+    },
+    {
+      "screen": "MAIN-CFO-05",
+      "check": "Story-Definition",
+      "result": "PASS",
+      "detail": "ok"
+    },
+    {
+      "screen": "MAIN-CFO-05",
+      "check": "Interaction-Meaning",
+      "result": "PASS",
+      "detail": "ok"
+    },
+    {
+      "screen": "MAIN-CFO-05",
+      "check": "User-Language",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-CFO-05",
+      "check": "Simulation-Boundary",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-CFO-05",
+      "check": "Journey-Entry",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-CFO-05",
+      "check": "Journey-Understanding",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-CFO-05",
+      "check": "Journey-Exploration",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-CFO-05",
+      "check": "Journey-Traceability",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-CFO-05",
+      "check": "Journey-Continuation",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "SET-CFO-03",
+      "check": "Screen-Contract",
+      "result": "PASS",
+      "detail": "complete"
+    },
+    {
+      "screen": "SET-CFO-03",
+      "check": "Story-Definition",
+      "result": "PASS",
+      "detail": "ok"
+    },
+    {
+      "screen": "SET-CFO-03",
+      "check": "Interaction-Meaning",
+      "result": "PASS",
+      "detail": "ok"
+    },
+    {
+      "screen": "SET-CFO-03",
+      "check": "User-Language",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "SET-CFO-03",
+      "check": "Simulation-Boundary",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "SET-CFO-03",
+      "check": "Journey-Entry",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "SET-CFO-03",
+      "check": "Journey-Understanding",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "SET-CFO-03",
+      "check": "Journey-Exploration",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "SET-CFO-03",
+      "check": "Journey-Traceability",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "SET-CFO-03",
+      "check": "Journey-Continuation",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-DATA-02",
+      "check": "Screen-Contract",
+      "result": "PASS",
+      "detail": "complete"
+    },
+    {
+      "screen": "MAIN-DATA-02",
+      "check": "Story-Definition",
+      "result": "PASS",
+      "detail": "ok"
+    },
+    {
+      "screen": "MAIN-DATA-02",
+      "check": "Interaction-Meaning",
+      "result": "PASS",
+      "detail": "ok"
+    },
+    {
+      "screen": "MAIN-DATA-02",
+      "check": "User-Language",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-DATA-02",
+      "check": "Simulation-Boundary",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-DATA-02",
+      "check": "Journey-Entry",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-DATA-02",
+      "check": "Journey-Understanding",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-DATA-02",
+      "check": "Journey-Exploration",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-DATA-02",
+      "check": "Journey-Traceability",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-DATA-02",
+      "check": "Journey-Continuation",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-GOV-01",
+      "check": "Screen-Contract",
+      "result": "PASS",
+      "detail": "complete"
+    },
+    {
+      "screen": "MAIN-GOV-01",
+      "check": "Story-Definition",
+      "result": "PASS",
+      "detail": "ok"
+    },
+    {
+      "screen": "MAIN-GOV-01",
+      "check": "Interaction-Meaning",
+      "result": "PASS",
+      "detail": "ok"
+    },
+    {
+      "screen": "MAIN-GOV-01",
+      "check": "User-Language",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-GOV-01",
+      "check": "Simulation-Boundary",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-GOV-01",
+      "check": "Journey-Entry",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-GOV-01",
+      "check": "Journey-Understanding",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-GOV-01",
+      "check": "Journey-Exploration",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-GOV-01",
+      "check": "Journey-Traceability",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-GOV-01",
+      "check": "Journey-Continuation",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "SET-SYS-05",
+      "check": "Screen-Contract",
+      "result": "PASS",
+      "detail": "complete"
+    },
+    {
+      "screen": "SET-SYS-05",
+      "check": "Story-Definition",
+      "result": "PASS",
+      "detail": "ok"
+    },
+    {
+      "screen": "SET-SYS-05",
+      "check": "Interaction-Meaning",
+      "result": "PASS",
+      "detail": "ok"
+    },
+    {
+      "screen": "SET-SYS-05",
+      "check": "User-Language",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "SET-SYS-05",
+      "check": "Simulation-Boundary",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "SET-SYS-05",
+      "check": "Journey-Entry",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "SET-SYS-05",
+      "check": "Journey-Understanding",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "SET-SYS-05",
+      "check": "Journey-Exploration",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "SET-SYS-05",
+      "check": "Journey-Traceability",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "SET-SYS-05",
+      "check": "Journey-Continuation",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "HOME-00",
+      "check": "contract-registered",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "OBSERVE-00",
+      "check": "contract-registered",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-CF-01",
+      "check": "contract-registered",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-CF-02",
+      "check": "contract-registered",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-APAR-01",
+      "check": "contract-registered",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-APAR-02",
+      "check": "contract-registered",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-CFO-02",
+      "check": "contract-registered",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-CFO-04",
+      "check": "contract-registered",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-CFO-05",
+      "check": "contract-registered",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "SET-CFO-03",
+      "check": "contract-registered",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-DATA-02",
+      "check": "contract-registered",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "MAIN-GOV-01",
+      "check": "contract-registered",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "SET-SYS-05",
+      "check": "contract-registered",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "PLATFORM",
+      "check": "experience-registry-wired",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "screen": "PLATFORM",
+      "check": "Regression-Protection",
+      "result": "PASS",
+      "detail": "visual+contract"
+    }
+  ]
+}

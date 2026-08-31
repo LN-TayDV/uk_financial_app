@@ -1,0 +1,86 @@
+/*
+ * CF group spatial grammar — SoT (inline into screen *.a.style.css).
+ * WHEN inlining: nest every selector under .cfXXX-a-page (cấm leak bare .cf-group-*).
+ * UK reading-order regions — spacing/hierarchy, not cards.
+ */
+
+/* TEMPLATE — replace PAGE with e.g. cf004-a-page before paste into screen CSS */
+.PAGE .cf-group-control {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--uk-app-action-gap, 12px);
+}
+.PAGE .cf-group-control .uk-app-field { margin: 0; }
+.PAGE .cf-group-status {
+    font-size: 0.85rem;
+    color: var(--uk-app-text-muted, #6b7280);
+    align-self: center;
+    padding-bottom: 4px;
+}
+.PAGE .cf-group-keyinfo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    margin: 0;
+    width: fit-content;
+    max-width: 100%;
+}
+.PAGE .cf-group-keyinfo__item { margin: 0; min-width: 0; }
+.PAGE .cf-group-keyinfo__item dt {
+    margin: 0;
+    font-size: 0.75rem;
+    color: var(--uk-app-text-muted, #6b7280);
+}
+.PAGE .cf-group-keyinfo__item dd {
+    margin: 2px 0 0;
+    font-size: 1rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.PAGE .cf-group-keyinfo__item dd.is-credit { color: var(--uk-app-credit, #0f7b3a); }
+.PAGE .cf-group-keyinfo__item dd.is-debit { color: var(--uk-app-debit, #b42318); }
+.PAGE .cf-group-viewswitch { display: flex; align-items: center; }
+.PAGE .cf-group-result {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+.PAGE .cf-group-result__caption {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--uk-app-text-muted, #6b7280);
+}
+.PAGE .cf-group-supporting {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--uk-app-text-muted, #6b7280);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--uk-app-action-gap, 12px);
+}
+.PAGE .cf-group-detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--uk-app-action-gap, 12px);
+}
+.PAGE .cf-group-grid--content {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+.PAGE .cf-group-form { max-width: 28rem; }
+.PAGE .cf-group-md { margin-top: 4px; min-height: 0; height: auto; }
+/* Deprecated: sibling CF → top nav / #actions support — not footer under table */
+.PAGE .cf-group-journey { display: none; }
+.PAGE .cf-group-empty {
+    margin: 0;
+    padding: 8px 0;
+    font-size: 0.85rem;
+    color: var(--uk-app-text-muted, #6b7280);
+}
+/* UI-ACT-003: #actions layout = SoT uk-app-components (BTN-HEIGHT-001) — do not redeclare .fn-actions here */

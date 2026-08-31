@@ -1,0 +1,18 @@
+{
+  "sessionStart": 1788136200765,
+  "phases": {
+    "vite-stack": {
+      "label": "Vite + gateway",
+      "startMs": 1788136201558
+    },
+    "springs": {
+      "label": "Spring Boot uk.core :8082",
+      "startMs": 1788136201843
+    },
+    "spring-platform": {
+      "label": "platform",
+      "startMs": 1788136201845,
+      "port": 8082
+    }
+  }
+}

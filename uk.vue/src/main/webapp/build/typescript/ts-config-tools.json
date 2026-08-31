@@ -1,0 +1,16 @@
+{
+  "extends": "./ts-config.base.json",
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    "module": "CommonJS",
+    "types": ["node"],
+    "allowJs": true,
+    "checkJs": true,
+    "maxNodeModuleJsDepth": 0,
+    "strict": false,
+    "baseUrl": "../.."
+  },
+  "include": ["../cli/**/*.cjs"],
+  "exclude": ["../../node_modules"]
+}

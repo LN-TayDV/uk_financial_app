@@ -1,0 +1,322 @@
+/**
+ * Chỉ demo — không gộp vào common.bundle.css
+ * chỉ @use từ demo001.a.style.scss
+ */
+@use '../../layout/layout-vars' as layout;
+@use '../theme/hr-tokens' as hr;
+@use '../theme/hr-mixins' as hr-mixins;
+@use '../shared/operation-info.layout' as op-info;
+@use '../shared/functions-area.layout' as fn-area;
+@use '../shared/sidebar-layout' as sidebar;
+
+/* từ layout-shim — preview shell lồng nhau */
+.demo-shell-preview {
+    overflow: hidden;
+    background-color: hr.$hr-bg-surface;
+    margin-bottom: 12px;
+    border: 1px solid hr.$hr-border-control;
+    height: auto !important;
+    max-height: 420px;
+
+    > .header {
+        position: relative;
+        height: layout.$uk_header_height;
+    }
+
+    > .master-content {
+        overflow: hidden;
+        box-sizing: border-box;
+        height: auto !important;
+    }
+
+    .master-content > .one-panel {
+        overflow: hidden;
+        padding-left: 80px;
+        padding-right: 80px;
+        box-sizing: border-box;
+    }
+
+    .master-content > .one-panel div[id^='functions-area'],
+    .master-content > .one-panel .functions-area {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .functions-area,
+    div[id^='functions-area'] {
+        @include fn-area.functions-area-layout;
+
+        .pg-name {
+            color: hr.$hr-text-shell-title;
+            margin: -5px -#{layout.$uk_panel_h_padding} 5px;
+            padding-left: layout.$uk_panel_h_padding;
+
+            &.navigator {
+                padding-left: layout.$uk_panel_h_padding + 30px;
+            }
+        }
+    }
+
+    div[id^='functions-area-bottom'],
+    .functions-area-bottom {
+        @include fn-area.functions-area-bottom-layout;
+        background-color: hr.$hr-bg-surface;
+        border-top: 1px solid hr.$hr-border-pale;
+    }
+
+    .contents-area,
+    div[id^='contents-area'] {
+        padding: 10px;
+        overflow-y: auto;
+        position: relative;
+        box-sizing: border-box;
+    }
+
+    .contents-area.demo-contents-auto,
+    .demo-contents-auto {
+        height: auto !important;
+        min-height: 60px;
+        overflow: visible !important;
+    }
+}
+
+.demo-operation-info-host {
+    div#operation-info.ui-notification {
+        @include op-info.ui-notification-strip-layout;
+        @include hr-mixins.hr-notification-strip;
+
+        &.hidden {
+            display: none !important;
+        }
+    }
+}
+
+.demo-shell-preview .functions-area .floating-btn,
+.demo-floating-host .functions-area .floating-btn {
+    z-index: 9;
+    position: absolute;
+}
+
+.demo-floating-host {
+    position: relative;
+    z-index: 0;
+    isolation: isolate;
+
+    > .nts-input,
+    > .checkbox-wrapper {
+        margin-top: 10px;
+    }
+}
+
+.demo-floating-preview {
+    position: relative;
+    z-index: 0;
+    overflow: hidden;
+    border: 1px solid hr.$hr-border-control;
+    border-radius: 6px;
+    background: hr.$hr-bg-surface;
+    margin-bottom: 8px;
+    isolation: isolate;
+}
+
+.demo-floating-shell {
+    height: auto !important;
+    max-height: none !important;
+    border: none;
+    margin: 0;
+
+    .master-content > .one-panel {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .functions-area {
+        position: relative;
+        overflow: visible;
+        min-height: 88px;
+        padding: 0 10px 10px;
+        margin-bottom: 0;
+        box-sizing: border-box;
+    }
+
+    .floating-btn {
+        left: 12px !important;
+        bottom: 8px !important;
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 7px;
+        padding: 4px 6px;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.96);
+        box-shadow: 0 2px 8px rgba(60, 64, 67, 0.18);
+        border: 1px solid hr.$hr-border-pale;
+
+        button {
+            margin: 0 !important;
+        }
+    }
+
+    .demo-floating-static-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 7px;
+        min-height: 36px;
+        margin-top: 4px;
+        padding: 34px 0 4px 200px;
+        box-sizing: border-box;
+
+        button {
+            min-width: 90px;
+            margin: 0;
+        }
+    }
+
+    .demo-floating-contents {
+        padding: 10px 12px;
+        font-size: 12px;
+        line-height: 1.55;
+        color: hr.$hr-text-secondary;
+        border-top: 1px solid hr.$hr-tab-inactive-bg;
+        background: hr.$hr-bg-surface;
+
+        p {
+            margin: 0;
+        }
+
+        code {
+            font-size: 11px;
+        }
+    }
+}
+
+.demo-kiban {
+    border: 1px dashed hr.$hr-checkbox-border;
+    padding: 8px;
+    background: hr.$hr-bg-demo-kiban;
+    font-size: 12px;
+}
+
+@include sidebar.sidebar-demo-host;
+
+/* từ buttons-shim */
+#buttons {
+    .demo-buttons-link-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    button.link {
+        flex-shrink: 0;
+        margin: 0;
+    }
+
+    .demo-buttons-grid {
+        align-items: start;
+    }
+
+    .demo-buttons-grid .demo-field {
+        overflow: visible;
+        min-height: 72px;
+    }
+
+    .demo-buttons-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 20px;
+
+        > button.nts-legend-button-trigger,
+        > .nts-legend-button-trigger {
+            flex-shrink: 0;
+        }
+    }
+
+    .demo-buttons-table-wrap {
+        display: inline-flex;
+        align-items: center;
+        flex-wrap: nowrap;
+        vertical-align: top;
+
+        .ntsButtonTable.ntsTable {
+            display: inline-table;
+            vertical-align: top;
+            border-collapse: collapse;
+        }
+
+        .ntsUpDown {
+            flex-shrink: 0;
+            align-self: center;
+            margin-left: 20px;
+            vertical-align: middle;
+        }
+    }
+
+    .switchbox-wrappers.radio-wrappers {
+        display: inline-block;
+        vertical-align: middle;
+    }
+
+    code {
+        display: block;
+        margin-top: 6px;
+        font-size: 11px;
+        color: hr.$hr-text-subtle;
+    }
+}
+
+/* từ feedback-shim */
+#feedback button.btn-error,
+#feedback .demo-cerror-bar button.btn-error,
+.demo-feedback-cerror-host button.btn-error {
+    position: static;
+    left: auto;
+    bottom: auto;
+    margin-left: 0;
+    vertical-align: middle;
+
+    > svg {
+        margin-top: 3.5px;
+        vertical-align: top;
+    }
+
+    > svg + span {
+        line-height: 25px;
+        vertical-align: top;
+    }
+}
+
+.demo-popup-host {
+    position: relative;
+    display: inline-block;
+    vertical-align: top;
+    line-height: normal;
+
+    > button.show-popup {
+        min-width: auto;
+        vertical-align: middle;
+    }
+
+    > div.popup-panel {
+        white-space: nowrap;
+        min-width: 160px;
+    }
+}
+
+.demo-popup-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.demo-popup-log {
+    display: block;
+    margin-top: 8px;
+    font-size: 11px;
+    color: hr.$hr-text-secondary;
+}

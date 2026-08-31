@@ -1,0 +1,204 @@
+<script setup lang="ts">
+/** Wave F · Pattern A · chart→Modal · nts-t-grid SoT — benchmark metrics readonly list */
+import {reactive, ref, watch} from 'vue';
+import {createTGridOptions, fmtNum} from '@common/screen';
+
+const vm = getModel('CFO007_A');
+const radarChartOpen = ref(false);
+const trendChartOpen = ref(false);
+
+const ROW_H = 30;
+const HEADER_H = 40;
+const HBAR = 18;
+function deskH(n: number): number {
+    return ROW_H * Math.max(n, 1) + HEADER_H + HBAR;
+}
+
+const metricsGrid = reactive(
+    createTGridOptions({
+        primaryKey: 'id',
+        gridId: 'cfo007-metrics',
+        width: '100%',
+        height: deskH(8),
+        stretch: 'content',
+        fillParent: false,
+        minRows: 10,
+        maxRows: 8,
+        columns: [
+            {
+                key: 'ten',
+                headerText: 'Chỉ tiêu',
+                width: 180,
+                formatter: (v, row) => {
+                    const rev = (row as {reverse?: boolean})?.reverse ? ' (chiều ngược)' : '';
+                    return `${v ?? ''}${rev}`;
+                },
+            },
+            {
+                key: 'giaTriCongTy',
+                headerText: 'Công ty',
+                width: 120,
+                formatter: (v, row) => {
+                    const donVi = (row as {donVi?: string})?.donVi ?? '';
+                    return `${Number(v).toLocaleString('vi-VN')} ${donVi}`.trim();
+                },
+            },
+            {key: 'p25', headerText: 'P25', width: 72},
+            {key: 'p50', headerText: 'P50', width: 72},
+            {key: 'p75', headerText: 'P75', width: 72},
+            {
+                key: 'percentile',
+                headerText: 'Percentile',
+                width: 96,
+                formatter: (v) => fmtNum(v, 0),
+            },
+            {
+                key: 'nhanDinh',
+                headerText: 'Nhận định',
+                width: 140,
+                formatter: (_v, row) => {
+                    const p = Number((row as {percentile?: number})?.percentile ?? 0);
+                    return p > 50 ? 'Trên trung vị' : 'Dưới trung vị';
+                },
+            },
+        ],
+        dataSource: [] as Record<string, unknown>[],
+    }),
+);
+
+watch(
+    () => vm.metricsWithPercentile,
+    (rows) => {
+        const list = [...(rows ?? [])].map((m) => ({
+            ...m,
+            nhanDinh: m.percentile > 50 ? 'Trên trung vị' : 'Dưới trung vị',
+        }));
+        const n = Math.max(list.length, 1);
+        metricsGrid.dataSource = list as Record<string, unknown>[];
+        metricsGrid.minRows = Math.max(n, 10);
+        metricsGrid.maxRows = n;
+        metricsGrid.height = deskH(n);
+    },
+    {immediate: true, deep: true},
+);
+</script>
+
+<template>
+    <app-page-layout class="cfo007-a-page">
+        <template #actions>
+            <div class="fn-actions fn-actions--hub">
+                <div class="fn-actions__main">
+                    <nts-button text="Xuất Excel" @click="() => vm.exportExcel()"/>
+                    <nts-button text="Biểu đồ radar" @click="() => (radarChartOpen = true)"/>
+                    <nts-button text="Biểu đồ xu hướng" @click="() => (trendChartOpen = true)"/>
+                </div>
+                <div class="fn-actions__support">
+                    <nts-link-button :action="() => vm.goToRoeDetail()">← Về phân tích ROE</nts-link-button>
+                    <nts-link-button :action="() => vm.goToZScoreDetail()">→ Xem Z-Score</nts-link-button>
+                    <nts-link-button :action="() => vm.goToTsHub()">→ Xem xu hướng đầy đủ</nts-link-button>
+                </div>
+            </div>
+        </template>
+
+        <table-chart-modal
+            v-model="radarChartOpen"
+            title="Radar — Công ty vs P50 ngành (percentile)"
+            :option="vm.radarChartOption"
+            :width="880"
+            chart-height="360px"
+        />
+        <table-chart-modal
+            v-model="trendChartOpen"
+            title="Trend điểm xếp hạng tổng thể (8 kỳ)"
+            :option="vm.trendChartOption"
+            :width="880"
+            chart-height="360px"
+        />
+
+        <section class="cfo007-a-criteria uk-app-criteria-strip" aria-label="Tiêu chí benchmark">
+            <div class="cfo007-a-criteria__field">
+                <nts-form-label text="Ngành (VSIC)"/>
+                <nts-combo-box
+                    v-model="vm.nganh"
+                    :options="[
+                        {value: 'C10', text: 'C10 — Sản xuất thực phẩm'},
+                        {value: 'C13', text: 'C13 — Dệt'},
+                        {value: 'G45', text: 'G45 — Bán buôn/bán lẻ ô tô'},
+                    ]"
+                    options-text="text"
+                    options-value="value"
+                />
+            </div>
+            <div class="cfo007-a-criteria__field">
+                <nts-form-label text="Nhóm so sánh"/>
+                <nts-combo-box
+                    v-model="vm.nhomSoSanh"
+                    :options="[{value: 'INDUSTRY_MEDIAN', text: 'Trung vị ngành'}, {value: 'PEER_SET', text: 'Đối thủ tự chọn'}]"
+                    options-text="text"
+                    options-value="value"
+                />
+            </div>
+            <div class="cfo007-a-criteria__field">
+                <nts-form-label text="Nguồn dữ liệu"/>
+                <nts-combo-box
+                    v-model="vm.nguonDuLieu"
+                    :options="[{value: 'StoxPlus', text: 'StoxPlus'}, {value: 'Vietstock', text: 'Vietstock'}, {value: 'Tự nhập tay', text: 'Tự nhập tay'}]"
+                    options-text="text"
+                    options-value="value"
+                />
+            </div>
+            <div class="cfo007-a-criteria__field">
+                <nts-form-label text="Số DN mẫu ngành"/>
+                <nts-number-editor v-model="vm.soDNMauNganh" :min="0"/>
+            </div>
+        </section>
+
+        <app-dashboard-layout :columns="1" :gap="16">
+        <app-dashboard-tile :span="1">
+            <p v-if="vm.mauNganhNho" class="cfo007-a-banner cfo007-a-banner--warn">
+                Mẫu ngành &lt; 10 DN — percentile chỉ mang tính tham khảo.
+            </p>
+            <p class="cfo007-a-banner">
+                Chỉ tiêu yếu nhất: <strong>{{ vm.yeuNhat.ten }}</strong> (percentile {{ vm.yeuNhat.percentile.toFixed(0) }}) — xem chi tiết ở màn nguồn.
+            </p>
+
+            <app-metric-strip-layout :columns="4">
+                <template #metrics>
+                    <app-metric-card label="Điểm xếp hạng tổng thể" :value="vm.diemXepHangTongThe.toFixed(0)" tone="up"/>
+                    <app-metric-card label="Mạnh nhất" :value="vm.manhNhat.ten" tone="up"/>
+                    <app-metric-card label="Yếu nhất" :value="vm.yeuNhat.ten" tone="warn"/>
+                    <app-metric-card label="Số chỉ tiêu > P50" :value="vm.soChiTieuTrenP50 + '/' + vm.metrics.length" tone="neutral"/>
+                </template>
+            </app-metric-strip-layout>
+
+            <div class="uk-app-grid-host">
+                <nts-t-grid :options="metricsGrid"/>
+            </div>
+
+            <p class="uk-app-form-row">
+                <nts-form-label text="Δ 8 quý"/>
+                <nts-help-button position="right center">
+                    {{ vm.trendStart }}→{{ vm.trendEnd }} ({{ vm.trendDelta >= 0 ? '+' : '' }}{{ vm.trendDelta }} điểm)
+                </nts-help-button>
+            </p>
+
+            <section class="cfo007-a-config-panel">
+                <h3 class="cfo007-a-card-title">Cấu hình benchmark</h3>
+                <div v-if="vm.nhomSoSanh === 'PEER_SET'" class="cfo007-a-peer-form">
+                    <nts-text-editor v-model="vm.newPeerName" placeholder="Tên đối thủ"/>
+                    <nts-button text="+ Thêm đối thủ tự khai" @click="() => vm.themDoiThu()"/>
+                </div>
+                <ul v-if="vm.peerList.length > 0" class="cfo007-a-peer-list">
+                    <li v-for="p in vm.peerList" :key="p">
+                        {{ p }}
+                        <button type="button" class="cfo007-a-peer-remove" @click="() => vm.xoaDoiThu(p)">×</button>
+                    </li>
+                </ul>
+            </section>
+
+        </app-dashboard-tile>
+        </app-dashboard-layout>
+    </app-page-layout>
+</template>
+
+<style src="./cfo007.a.style.css"></style>

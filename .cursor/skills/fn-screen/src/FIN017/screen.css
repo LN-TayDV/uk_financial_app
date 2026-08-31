@@ -1,0 +1,21 @@
+/* FIN017 MAIN-DATA-01 — intake live */
+#MAIN-DATA-01[data-fin="FIN017"] .fd-zone1 {
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.75rem;
+}
+#MAIN-DATA-01[data-fin="FIN017"] .kpis {
+  margin-bottom: 0.75rem;
+}
+#MAIN-DATA-01[data-fin="FIN017"] .fd-viz-pair {
+  margin-top: 0.5rem;
+}
+#MAIN-DATA-01[data-fin="FIN017"] .badge-danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+#MAIN-DATA-01[data-fin="FIN017"] .matrix-heat .good { color: var(--ok); }
+#MAIN-DATA-01[data-fin="FIN017"] .matrix-heat .bad { color: var(--danger); }
+#MAIN-DATA-01[data-fin="FIN017"] .matrix-heat .mid,
+#MAIN-DATA-01[data-fin="FIN017"] .matrix-heat .warn { color: var(--warn); }
+#MAIN-DATA-01[data-fin="FIN017"] .matrix-heat .neu { color: var(--muted); }

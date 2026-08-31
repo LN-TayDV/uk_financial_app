@@ -1,0 +1,25 @@
+.frs001-c-page {
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+}
+
+.frs001-c-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.frs001-c-group__title {
+    margin: 0 0 4px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.frs001-c-group__field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-width: 320px;
+}

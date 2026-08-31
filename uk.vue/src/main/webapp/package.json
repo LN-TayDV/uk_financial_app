@@ -1,0 +1,76 @@
+{
+  "name": "uk.vue.hub",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "description": "uk.vue FE hub — vue-ui + screen-runtime + build",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "postinstall": "node build/cli/install-bundled-node.cjs && node build/cli/restore-vendor-libs.cjs",
+    "node:install": "node build/cli/install-bundled-node.cjs",
+    "node:bootstrap": "node build/cli/install-bundled-node.cjs",
+    "uk": "node build/cli/uk.cjs",
+    "kill:be": "node build/cli/kill-be-ports.cjs",
+    "kill:fe": "node build/cli/kill-fe-ports.cjs",
+    "kill:all": "node build/cli/kill-dev-ports.cjs",
+    "build": "node build/cli/uk.cjs",
+    "dev": "node build/cli/uk.cjs",
+    "demo": "node build/cli/uk.cjs",
+    "check": "node build/cli/uk.cjs",
+    "test": "node build/cli/uk.cjs",
+    "build:layers": "node build/cli/build-layers.cjs",
+    "vite:ui": "node build/cli/run-with-project-node.cjs node_modules/vite/bin/vite.js build --config build/vite-config/vite-vue-ui-lib-config.ts",
+    "vite:common": "node build/cli/run-with-project-node.cjs node_modules/vite/bin/vite.js build --config build/vite-config/vite-common-bundle-config.ts && node build/cli/lib/assert-common-screen-exports.cjs",
+    "vite:common:watch": "node build/cli/run-with-project-node.cjs node_modules/vite/bin/vite.js build --config build/vite-config/vite-common-bundle-config.ts --watch",
+    "assert:common-exports": "node build/cli/lib/assert-common-screen-exports.cjs",
+    "assert:no-html-table": "node build/cli/lib/assert-no-html-table-product.cjs",
+    "assert:no-screen-codes": "node build/cli/lib/assert-no-screen-codes-ui.cjs",
+    "assert:uk-ui": "npm run assert:no-html-table && npm run assert:no-screen-codes"
+  },
+  "exports": {
+    "./screen": {
+      "types": "./screen-runtime/index.ts",
+      "import": "./screen-runtime/dist-runtime/common.bundle.js",
+      "default": "./screen-runtime/dist-runtime/common.bundle.js"
+    },
+    "./nts.uk.vue.web": {
+      "types": "./vue-ui/src/index.ts",
+      "import": "./screen-runtime/dist-runtime/common.bundle.js",
+      "default": "./screen-runtime/dist-runtime/common.bundle.js"
+    },
+    "./nts.uk.vue.web/style.css": "./screen-runtime/dist-runtime/common.bundle.css"
+  },
+  "dependencies": {
+    "dayjs": "^1.11.10",
+    "echarts": "^5.6.0",
+    "katex": "^0.16.11"
+  },
+  "peerDependencies": {
+    "vue": "^3.3.0"
+  },
+  "devDependencies": {
+    "@chenfengyuan/datepicker": "^1.0.10",
+    "@types/node": "^20.14.0",
+    "@vitejs/plugin-vue": "^4.6.2",
+    "@vue/language-server": "^1.8.27",
+    "@vue/test-utils": "^2.4.11",
+    "esbuild": "^0.18.20",
+    "happy-dom": "^15.11.7",
+    "http-proxy": "^1.18.1",
+    "jquery": "^3.7.1",
+    "jquery-ui": "^1.13.2",
+    "pdfjs-dist": "^3.11.174",
+    "sass": "^1.83.0",
+    "spectrum-colorpicker": "^1.8.1",
+    "typescript": "~4.9.5",
+    "vite": "^4.5.3",
+    "vue": "^3.4.21",
+    "vue-tsc": "^1.8.27"
+  },
+  "volta": {
+    "node": "20.19.0"
+  }
+}

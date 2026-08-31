@@ -1,0 +1,61 @@
+/**
+ * UK Design System — entry token
+ *
+ * dùng chung: _hr-tokens-shared.scss
+ * brand: _hr-theme-palettes.scss → _hr-css-vars.scss (CSS variable / chuyển variant)
+ *
+ * SCSS variable là fallback lúc build (palette standard). Runtime ưu tiên var(--hr-*).
+ */
+@forward 'hr-tokens-shared';
+@use 'sass:map';
+@use 'hr-tokens-shared' as *;
+@use 'hr-theme-palettes' as palettes;
+
+@function _brand($key) {
+    @return map.get(palettes.$palette-standard, $key);
+}
+
+/* ── Brand (fallback standard — runtime dùng CSS var) ─── */
+$hr-primary: _brand(primary) !default;
+$hr-primary-hover: _brand(primary-hover) !default;
+$hr-primary-active: _brand(primary-active) !default;
+$hr-primary-outline: _brand(primary-outline) !default;
+$hr-primary-light: _brand(primary-light) !default;
+$hr-primary-tint: _brand(primary-tint) !default;
+$hr-primary-tint-strong: _brand(primary-tint-strong) !default;
+$hr-primary-tint-hover: _brand(primary-tint-hover) !default;
+$hr-primary-pill-hover: _brand(primary-pill-hover) !default;
+$hr-primary-dashed: $hr-primary-hover !default;
+$hr-primary-table-add: $hr-primary !default;
+
+$hr-accent: _brand(accent) !default;
+$hr-proceed-bg: _brand(proceed-bg) !default;
+$hr-proceed-hover: _brand(proceed-hover) !default;
+$hr-proceed-active: _brand(proceed-active) !default;
+$hr-selected-color: _brand(selected-color) !default;
+$hr-selected-row-bg: _brand(selected-row-bg) !default;
+$hr-selected-shadow: _brand(selected-shadow) !default;
+$hr-status-badge-bg: _brand(status-badge-bg) !default;
+
+$hr-focus-brand-ring: _brand(focus-brand-ring) !default;
+
+$hr-checkbox-checked: _brand(checkbox-checked) !default;
+
+$hr-button-proceed-focus-outline: _brand(proceed-focus-outline) !default;
+
+$hr-combo-item-default-bg: #fbfcff !default;
+$hr-combo-item-active-bg: _brand(combo-active-bg) !default;
+$hr-combo-item-hover-bg: _brand(combo-hover-bg) !default;
+$hr-combo-item-active-color: _brand(combo-active-color) !default;
+
+$hr-schedule-hover-bg: _brand(schedule-hover-bg) !default;
+$hr-tab-active-bg: _brand(tab-active-bg) !default;
+$hr-background-pale: _brand(background-pale) !default;
+
+$hr-dialog-header-bg: _brand(dialog-header-bg) !default;
+$hr-header-bg: _brand(header-bg) !default;
+
+$hr-scrollbar-thumb: _brand(scrollbar-thumb) !default;
+$hr-scrollbar-thumb-hover: _brand(scrollbar-thumb-hover) !default;
+
+$hr-cell-reflect-bg: _brand(cell-reflect-bg) !default;

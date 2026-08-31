@@ -1,0 +1,205 @@
+{
+  "bundleId": "d3-seed-v0-ct01-2025",
+  "createdOn": "2026-07-25",
+  "decisionId": "D3",
+  "graphId": "DG-C",
+  "notes": "Approach B Traverser seed. Enterprises are demo SoI fixtures — not live credit files.",
+  "policyEvent": {
+    "id": "pe-ct01-nhnn-2025",
+    "title": "Chỉ thị 01/CT-NHNN 2025 — hướng tín dụng vào SXKD/ưu tiên; kiểm soát lĩnh vực tiềm ẩn rủi ro",
+    "tier": "ChiThi",
+    "docCode": "01/CT-NHNN",
+    "issuer": "Ngân hàng Nhà nước Việt Nam",
+    "issuedOn": "2025-01-20",
+    "effectiveFrom": "2025-01-20",
+    "effectiveTo": null,
+    "status": "active",
+    "certainty": "hard",
+    "channels": [
+      {
+        "code": "A_CreditRoom",
+        "direction": "redirect",
+        "notes": "Định hướng phân bổ tín dụng (ưu tiên vs kiểm soát rủi ro), gắn chỉ tiêu tăng trưởng tín dụng ~16% năm 2025 — không phải trần nợ cứng của từng DN."
+      },
+      {
+        "code": "B_Rate",
+        "direction": "ease",
+        "notes": "Chỉ thị kèm định hướng ổn định LS huy động / phấn đấu giảm LS cho vay qua tiết giảm chi phí — soft transmission sang chi phí nợ DN."
+      }
+    ],
+    "summary": "Thống đốc NHNN giao nhiệm vụ trọng tâm 2025: tăng trưởng tín dụng an toàn, hiệu quả; hướng vào sản xuất kinh doanh, lĩnh vực ưu tiên và động lực tăng trưởng; kiểm soát chặt lĩnh vực tiềm ẩn rủi ro; tạo điều kiện tiếp cận vốn cho người dân và DN.",
+    "quotes": [
+      {
+        "text": "Tăng trưởng tín dụng an toàn, hiệu quả, hướng tín dụng vào các lĩnh vực sản xuất kinh doanh, lĩnh vực ưu tiên và các động lực tăng trưởng kinh tế … kiểm soát chặt chẽ tín dụng đối với lĩnh vực tiềm ẩn rủi ro.",
+        "sourceId": "src-tvpl-ct01",
+        "spanHint": "nhiệm vụ điều hành tín dụng 2025"
+      }
+    ],
+    "sources": [
+      {
+        "id": "src-tvpl-ct01",
+        "kind": "aggregator",
+        "urlOrRef": "https://thuvienphapluat.vn/chinh-sach-phap-luat-moi/vn/ho-tro-phap-luat/tai-chinh/79053/chi-thi-01-nhnn-tang-truong-tin-dung-nam-2025-khoang-16",
+        "retrievedOn": "2026-07-25"
+      },
+      {
+        "id": "src-vnba-ct01",
+        "kind": "issuer_site",
+        "urlOrRef": "https://vnba.org.vn/document/public-document/view?id=251&title=chi-thi-so-01-ct-nhnn",
+        "retrievedOn": "2026-07-25"
+      },
+      {
+        "id": "src-banker-ct01",
+        "kind": "press",
+        "urlOrRef": "https://banker.vn/11-nhiem-vu-trong-tam-cua-nganh-ngan-hang-trong-nam-2025",
+        "retrievedOn": "2026-07-25"
+      }
+    ],
+    "affectsIndustries": [
+      {
+        "industryId": "ind-c25-metal-fab",
+        "stance": "priority_support",
+        "lagMonths": 3,
+        "certainty": "soft",
+        "because": "SXKD / SME cơ khí–chế tạo nằm trong hướng ưu tiên tiếp cận vốn; lag ~1Q trước khi hạn mức/điều kiện vay phản ánh trên CF DN.",
+        "evidenceIds": ["src-tvpl-ct01"]
+      },
+      {
+        "industryId": "ind-l68-real-estate",
+        "stance": "risk_control",
+        "lagMonths": 2,
+        "certainty": "soft",
+        "because": "BĐS thường thuộc nhóm lĩnh vực tiềm ẩn rủi ro được yêu cầu kiểm soát chặt — siết điều kiện giải ngân có thể nhanh hơn hỗ trợ SME.",
+        "evidenceIds": ["src-tvpl-ct01"]
+      }
+    ],
+    "aiDraft": false,
+    "humanConfirmed": true,
+    "confirmedBy": "BA-RKE-cycle2",
+    "confirmedOn": "2026-07-25",
+    "tags": ["G0", "CreditRoom", "priority-sector", "risk-control", "2025"]
+  },
+  "industries": [
+    {
+      "id": "ind-c25-metal-fab",
+      "name": "Sản xuất sản phẩm từ kim loại đúc sẵn (cơ khí chế tạo)",
+      "vsic": "C25",
+      "vsicName": "Sản xuất sản phẩm từ kim loại đúc sẵn",
+      "nhnnBucket": "priority_sme_sxkd",
+      "notes": "Map heuristic v0 — SME SXKD ưu tiên; chưa gold-label luật sư."
+    },
+    {
+      "id": "ind-l68-real-estate",
+      "name": "Kinh doanh bất động sản",
+      "vsic": "L68",
+      "vsicName": "Hoạt động kinh doanh bất động sản",
+      "nhnnBucket": "risk_watch",
+      "notes": "Map heuristic v0 — nhóm thường bị kiểm soát chặt trong điều hành tín dụng."
+    }
+  ],
+  "enterprises": [
+    {
+      "id": "ent-demo-abc",
+      "name": "Công ty TNHH Demo ABC",
+      "industryId": "ind-c25-metal-fab",
+      "ownership": "private",
+      "soePct": 0,
+      "importer": true,
+      "bankDebtVnd": 186500000000,
+      "planG6GrowthYoY": 0.082,
+      "tags": ["spa-primary", "SME"]
+    },
+    {
+      "id": "ent-demo-xyz-mecha",
+      "name": "Công ty CP Cơ khí XYZ",
+      "industryId": "ind-c25-metal-fab",
+      "ownership": "private",
+      "soePct": 0,
+      "importer": false,
+      "bankDebtVnd": 42000000000,
+      "planG6GrowthYoY": 0.05,
+      "tags": ["peer-same-industry"]
+    },
+    {
+      "id": "ent-demo-landco",
+      "name": "Công ty TNHH Địa ốc LandCo",
+      "industryId": "ind-l68-real-estate",
+      "ownership": "private",
+      "soePct": 0,
+      "importer": false,
+      "bankDebtVnd": 980000000000,
+      "planG6GrowthYoY": 0.12,
+      "tags": ["contrast-risk-sector"]
+    }
+  ],
+  "exposures": [
+    {
+      "id": "exp-abc-ct01",
+      "policyEventId": "pe-ct01-nhnn-2025",
+      "enterpriseId": "ent-demo-abc",
+      "industryId": "ind-c25-metal-fab",
+      "direction": "supportive_conditional",
+      "magnitudeBand": "low_positive",
+      "lagMonths": 3,
+      "certainty": "soft",
+      "because": "SME cơ khí thuộc hướng ưu tiên — có thể cải thiện điều kiện tiếp cận vốn, nhưng không đồng nghĩa hạn mức đã duyệt tăng; vẫn cấm giả định 'vay dễ vô điều kiện'.",
+      "evidenceIds": ["src-tvpl-ct01", "pe-ct01-nhnn-2025"],
+      "radarLinks": ["R7", "R5"]
+    },
+    {
+      "id": "exp-xyz-ct01",
+      "policyEventId": "pe-ct01-nhnn-2025",
+      "enterpriseId": "ent-demo-xyz-mecha",
+      "industryId": "ind-c25-metal-fab",
+      "direction": "supportive_conditional",
+      "magnitudeBand": "low_positive",
+      "lagMonths": 3,
+      "certainty": "soft",
+      "because": "Peer cùng ngành C25 — cùng stance ưu tiên; quy mô nhỏ hơn → nhạy hơn với điều kiện TSBĐ/SME package.",
+      "evidenceIds": ["src-tvpl-ct01"],
+      "radarLinks": ["R7"]
+    },
+    {
+      "id": "exp-landco-ct01",
+      "policyEventId": "pe-ct01-nhnn-2025",
+      "enterpriseId": "ent-demo-landco",
+      "industryId": "ind-l68-real-estate",
+      "direction": "adverse",
+      "magnitudeBand": "medium_negative",
+      "lagMonths": 2,
+      "certainty": "soft",
+      "because": "BĐS thuộc nhóm kiểm soát chặt — giả định giải ngân dự án / đảo nợ dễ bị siết trước khi số liệu BCTC phản ánh.",
+      "evidenceIds": ["src-tvpl-ct01"],
+      "radarLinks": ["R7", "R5", "R1"]
+    }
+  ],
+  "assumptionPatches": [
+    {
+      "id": "patch-forbid-easy-drawdown-all",
+      "fromExposureIds": ["exp-abc-ct01", "exp-xyz-ct01", "exp-landco-ct01"],
+      "target": "CFScenario",
+      "action": "forbid_easy_new_drawdown",
+      "windowQuarters": 2,
+      "text": "Cấm kịch bản CF-02 'giải ngân thêm dễ' trong 2 quý tới trừ khi có hạn mức TCTD đã duyệt (G5) + human confirm.",
+      "deepLinks": ["#MAIN-CF-02", "#MAIN-CFO-05", "#MAIN-CFO-04"]
+    },
+    {
+      "id": "patch-abc-plan-keep",
+      "fromExposureIds": ["exp-abc-ct01"],
+      "target": "PlanG6",
+      "action": "keep_growth_flag_conditional_credit",
+      "windowQuarters": 4,
+      "text": "Giữ Plan DT Demo ABC nhưng gắn cờ 'tín dụng có điều kiện' — không nâng EFN giả định vay vô hạn.",
+      "deepLinks": ["#MAIN-DATA-05", "#MAIN-CFO-08"]
+    },
+    {
+      "id": "patch-landco-plan-cut",
+      "fromExposureIds": ["exp-landco-ct01"],
+      "target": "PlanG6",
+      "action": "cut_growth_assumption",
+      "windowQuarters": 4,
+      "text": "Hạ giả định tăng trưởng / giải ngân dự án LandCo; ưu tiên stress CF và R1 thanh khoản.",
+      "deepLinks": ["#MAIN-CF-02", "#HOME-00"]
+    }
+  ]
+}

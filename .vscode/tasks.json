@@ -1,0 +1,94 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "kill-be-ports",
+      "type": "shell",
+      "command": "node",
+      "args": ["build/cli/kill-be-ports.cjs"],
+      "options": {
+        "cwd": "${workspaceFolder}/uk.vue/src/main/webapp"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "silent",
+        "panel": "shared",
+        "showReuseMessage": false,
+        "close": true
+      }
+    },
+    {
+      "label": "kill-fe-ports",
+      "type": "shell",
+      "command": "node",
+      "args": ["build/cli/kill-fe-ports.cjs"],
+      "options": {
+        "cwd": "${workspaceFolder}/uk.vue/src/main/webapp"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "silent",
+        "panel": "shared",
+        "showReuseMessage": false,
+        "close": true
+      }
+    },
+    {
+      "label": "kill-all-dev-ports",
+      "type": "shell",
+      "command": "node",
+      "args": ["build/cli/kill-dev-ports.cjs"],
+      "options": {
+        "cwd": "${workspaceFolder}/uk.vue/src/main/webapp"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "silent",
+        "panel": "shared",
+        "showReuseMessage": false,
+        "close": true
+      }
+    },
+    {
+      "label": "▶ BE :8082",
+      "dependsOn": ["kill-be-ports"],
+      "dependsOrder": "sequence",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": ["manage.py", "runserver", "127.0.0.1:8082"],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "DJANGO_SETTINGS_MODULE": "config.settings.dev",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONUNBUFFERED": "1"
+        }
+      },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "group": "financial-app-dev"
+      }
+    },
+    {
+      "label": "▶ FE :8085",
+      "dependsOn": ["kill-fe-ports"],
+      "dependsOrder": "sequence",
+      "type": "shell",
+      "command": "npm",
+      "args": ["run", "dev"],
+      "options": {
+        "cwd": "${workspaceFolder}/uk.vue/src/main/webapp"
+      },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "group": "financial-app-dev"
+      }
+    }
+  ]
+}

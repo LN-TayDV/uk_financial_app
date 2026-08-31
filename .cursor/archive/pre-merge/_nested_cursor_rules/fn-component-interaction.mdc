@@ -1,0 +1,51 @@
+---
+description: >-
+  FN component interaction behavior (keyboard, focus, selection, states). Read
+  12 + Skill(fn-component-interaction) before editing uk.fn view or vue-ui
+  controls. Ban click-only divs, tabindex>0, loading-as-disabled, Tab-per-cell.
+globs: financial-app/**/uk.fn/**/view/**/*.{vue,ts},**/nts.uk.fn.web/**/view/**/*.{vue,ts},financial-app/**/vue-ui/src/vue/**/*.{vue,ts}
+alwaysApply: false
+---
+
+# FN component interaction — behavior gate
+
+## Before edit in this glob
+
+1. Read `.cursor/fn-sceen/vue-ui-components/12-component-interaction-behavior.md` (R-ix-* · §2 map · §3 checklist).
+2. Follow `Skill(fn-component-interaction)`.
+3. Shell still: `00` + playbook `01` + `fn-screen-shell`.
+4. Tag choice: `09` + `fn-component-selection`.
+5. **Conflict:** 00/01 shell-dialog > **12** primitive behavior > 09 tag > catalog 01–04 names.
+
+## Hard bans (AP-ix)
+
+### R-ix-01 — composite one Tab stop
+- Tabs / list / grid / radio group: **one** Tab stop; arrows inside.
+- **Forbidden:** `tabindex` > 0 · Tab through every cell/tab item in `view/`.
+
+### R-ix-03 / AP-20 — no click-only chrome
+- Actions / navigate: `nts-button` / `nts-link-button` (Enter+Space / Enter).
+- **Forbidden:** `div`/`span` `@click` for navigate or primary action without keyboard.
+
+### R-ix-04 — loading ≠ disabled
+- In-progress: keep focus / `aria-disabled` + spinner — not hard `disabled` that drops Tab stop (unless truly unavailable).
+
+### R-ix-05 — master selection = replace
+- Master `nts-grid-list` single select: click/Enter **replaces** selection.
+- **Forbidden:** ambiguous row click that both selects and navigates without SoT comment.
+
+### AP-ix-07 — no homemade keydown in view
+- Keyboard for Tabs/Grid belongs in `vue-ui` or ADR §5 gap — **not** one-off `@keydown` in `view/{màn}/`.
+
+## Quick map
+
+| Need | Use |
+|------|-----|
+| Tabs | `nts-tab-panel` (R-ix-tab-01) |
+| Master pick | `nts-grid-list` replace |
+| Detail table | `nts-t-grid` + host fill |
+| Confirm | dialog / playbook — not inline |
+
+## When overhauling a screen
+
+Run §3 checklist in file `12`. Update gap table §5 if vue-ui still short of APG — do not fake APG in the screen.

@@ -1,0 +1,17 @@
+[project]
+name = "uk-fn-ctx"
+version = "0.1.0"
+description = "UK FN bounded contexts (ffr/func) — depends on uk-core"
+requires-python = ">=3.11"
+dependencies = [
+  "uk-core @ file:../../uk.core",
+  # formula native stack (fn.ctx only — CẤM import from uk.core common)
+  "numpy>=2.0",
+  "pandas>=2.2",
+  "scipy>=1.11",
+  "numpy-financial>=1.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"

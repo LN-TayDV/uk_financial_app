@@ -1,0 +1,574 @@
+{
+  "n_hits": 5493,
+  "n_terms": 86,
+  "by_term": {
+    "ok": 728,
+    "asof": 708,
+    "feed": 289,
+    "preview": 247,
+    "cert": 209,
+    "export": 190,
+    "import": 169,
+    "dupont": 150,
+    "live": 149,
+    "api": 148,
+    "fixture": 139,
+    "tctd": 129,
+    "util": 116,
+    "baseline": 102,
+    "dscr": 92,
+    "position": 90,
+    "watch": 89,
+    "queue": 82,
+    "draft": 81,
+    "decision": 80,
+    "roe": 77,
+    "wacc": 77,
+    "sync": 72,
+    "dso": 68,
+    "put": 65,
+    "pipeline": 57,
+    "publisheddraft": 56,
+    "npv": 54,
+    "publish": 53,
+    "truthstore": 50,
+    "get": 40,
+    "aging": 37,
+    "vb-11": 37,
+    "mock": 36,
+    "disabled": 34,
+    "lgd": 33,
+    "sourceclass": 32,
+    "override": 30,
+    "headroom": 28,
+    "ebitda": 28,
+    "match": 27,
+    "beta": 27,
+    "ebit": 25,
+    "quality": 25,
+    "breach": 24,
+    "dpo": 24,
+    "icr": 23,
+    "paramops": 21,
+    "re": 20,
+    "ccc": 18,
+    "map ok": 18,
+    "rd": 18,
+    "stale": 17,
+    "rf": 16,
+    "covenant": 15,
+    "vb-15": 15,
+    "recon": 14,
+    "materiality": 14,
+    "unmatched": 14,
+    "sandbox": 14,
+    "irr": 12,
+    "eva": 11,
+    "facility": 11,
+    "d/e": 11,
+    "capm": 10,
+    "z-score": 9,
+    "erp": 9,
+    "post": 9,
+    "altman": 8,
+    "nwc": 8,
+    "vb15": 8,
+    "basel": 7,
+    "d/v": 7,
+    "vb16": 5,
+    "as-of": 4,
+    "zscore": 4,
+    "schema": 4,
+    "e/v": 3,
+    "vb-17": 2,
+    "vb-06": 2,
+    "vb-16": 2,
+    "rm": 2,
+    "vb-10": 2,
+    "vb11": 1,
+    "vb-12": 1,
+    "vb-13": 1
+  },
+  "sample": [
+    {
+      "file": "FIN001/screen.js",
+      "line": 7,
+      "term": "asOf",
+      "snippet": "var asOf = root.querySelector('[data-fd-time=\"asOf\"]');"
+    },
+    {
+      "file": "FIN001/screen.js",
+      "line": 7,
+      "term": "asOf",
+      "snippet": "var asOf = root.querySelector('[data-fd-time=\"asOf\"]');"
+    },
+    {
+      "file": "FIN001/screen.js",
+      "line": 7,
+      "term": "asOf",
+      "snippet": "var asOf = root.querySelector('[data-fd-time=\"asOf\"]');"
+    },
+    {
+      "file": "FIN001/screen.js",
+      "line": 7,
+      "term": "asOf",
+      "snippet": "var asOf = root.querySelector('[data-fd-time=\"asOf\"]');"
+    },
+    {
+      "file": "FIN001/screen.js",
+      "line": 11,
+      "term": "dscr",
+      "snippet": "var headCell = root.querySelector('[data-fd-home=\"dscr-head\"] .num strong');"
+    },
+    {
+      "file": "FIN001/screen.js",
+      "line": 14,
+      "term": "asOf",
+      "snippet": "var v = asOf ? asOf.value : \"2026-06-30\";"
+    },
+    {
+      "file": "FIN001/screen.js",
+      "line": 14,
+      "term": "asOf",
+      "snippet": "var v = asOf ? asOf.value : \"2026-06-30\";"
+    },
+    {
+      "file": "FIN001/screen.js",
+      "line": 14,
+      "term": "asOf",
+      "snippet": "var v = asOf ? asOf.value : \"2026-06-30\";"
+    },
+    {
+      "file": "FIN001/screen.js",
+      "line": 14,
+      "term": "asOf",
+      "snippet": "var v = asOf ? asOf.value : \"2026-06-30\";"
+    },
+    {
+      "file": "FIN001/screen.js",
+      "line": 17,
+      "term": "DSCR",
+      "snippet": "\"asOf \" + v + \" · Position: quá hạn 45% · DSCR headroom 8% vs SET-CFO-02 watch 15% · không CERT\";"
+    },
+    {
+      "file": "FIN001/screen.js",
+      "line": 17,
+      "term": "headroom",
+      "snippet": "\"asOf \" + v + \" · Position: quá hạn 45% · DSCR headroom 8% vs SET-CFO-02 watch 15% · không CERT\";"
+    },
+    {
+      "file": "FIN001/screen.js",
+      "line": 17,
+      "term": "asOf",
+      "snippet": "\"asOf \" + v + \" · Position: quá hạn 45% · DSCR headroom 8% vs SET-CFO-02 watch 15% · không CERT\";"
+    },
+    {
+      "file": "FIN001/screen.js",
+      "line": 17,
+      "term": "asOf",
+      "snippet": "\"asOf \" + v + \" · Position: quá hạn 45% · DSCR headroom 8% vs SET-CFO-02 watch 15% · không CERT\";"
+    },
+    {
+      "file": "FIN001/screen.js",
+      "line": 17,
+      "term": "watch",
+      "snippet": "\"asOf \" + v + \" · Position: quá hạn 45% · DSCR headroom 8% vs SET-CFO-02 watch 15% · không CERT\";"
+    },
+    {
+      "file": "FIN001/screen.js",
+      "line": 17,
+      "term": "CERT",
+      "snippet": "\"asOf \" + v + \" · Position: quá hạn 45% · DSCR headroom 8% vs SET-CFO-02 watch 15% · không CERT\";"
+    },
+    {
+      "file": "FIN001/screen.js",
+      "line": 17,
+      "term": "Position",
+      "snippet": "\"asOf \" + v + \" · Position: quá hạn 45% · DSCR headroom 8% vs SET-CFO-02 watch 15% · không CERT\";"
+    },
+    {
+      "file": "FIN001/screen.js",
+      "line": 21,
+      "term": "DSCR",
+      "snippet": "\"Quá hạn 45% + DSCR headroom 8% — siết thu trước, chưa xin hạn mức (asOf \" + v + \")\";"
+    },
+    {
+      "file": "FIN001/screen.js",
+      "line": 21,
+      "term": "headroom",
+      "snippet": "\"Quá hạn 45% + DSCR headroom 8% — siết thu trước, chưa xin hạn mức (asOf \" + v + \")\";"
+    },
+    {
+      "file": "FIN001/screen.js",
+      "line": 21,
+      "term": "asOf",
+      "snippet": "\"Quá hạn 45% + DSCR headroom 8% — siết thu trước, chưa xin hạn mức (asOf \" + v + \")\";"
+    },
+    {
+      "file": "FIN001/screen.js",
+      "line": 21,
+      "term": "asOf",
+      "snippet": "\"Quá hạn 45% + DSCR headroom 8% — siết thu trước, chưa xin hạn mức (asOf \" + v + \")\";"
+    },
+    {
+      "file": "FIN001/screen.js",
+      "line": 25,
+      "term": "WATCH",
+      "snippet": "\"Tiền mặt ổn nhưng vốn kẹt ở khách quá hạn; cam kết vay WATCH (8% < watch 15% SET-CFO-02). Áp kỳ \" +"
+    },
+    {
+      "file": "FIN001/screen.js",
+      "line": 25,
+      "term": "watch",
+      "snippet": "\"Tiền mặt ổn nhưng vốn kẹt ở khách quá hạn; cam kết vay WATCH (8% < watch 15% SET-CFO-02). Áp kỳ \" +"
+    },
+    {
+      "file": "FIN001/screen.js",
+      "line": 27,
+      "term": "CERT",
+      "snippet": "\" — không xin hạn mức đến khi thu về. Lưu nháp ≠ CERT.\";"
+    },
+    {
+      "file": "FIN001/screen.js",
+      "line": 33,
+      "term": "asOf",
+      "snippet": "if (asOf) asOf.addEventListener(\"change\", paint);"
+    },
+    {
+      "file": "FIN001/screen.js",
+      "line": 33,
+      "term": "asOf",
+      "snippet": "if (asOf) asOf.addEventListener(\"change\", paint);"
+    },
+    {
+      "file": "FIN001/screen.js",
+      "line": 33,
+      "term": "asOf",
+      "snippet": "if (asOf) asOf.addEventListener(\"change\", paint);"
+    },
+    {
+      "file": "FIN001/screen.js",
+      "line": 33,
+      "term": "asOf",
+      "snippet": "if (asOf) asOf.addEventListener(\"change\", paint);"
+    },
+    {
+      "file": "FIN001/section.html",
+      "line": 1,
+      "term": "decision",
+      "snippet": "<section class=\"screen-section dd-home\" id=\"HOME-00\" data-fin=\"FIN001\" data-dd-role=\"decision\">"
+    },
+    {
+      "file": "FIN001/section.html",
+      "line": 28,
+      "term": "asOf",
+      "snippet": "data-fd-controls=\"preset,asOf\""
+    },
+    {
+      "file": "FIN001/section.html",
+      "line": 28,
+      "term": "asOf",
+      "snippet": "data-fd-controls=\"preset,asOf\""
+    },
+    {
+      "file": "FIN001/section.html",
+      "line": 30,
+      "term": "asof",
+      "snippet": "data-fd-label-asof=\"Ngày tham chiếu\""
+    },
+    {
+      "file": "FIN001/section.html",
+      "line": 30,
+      "term": "asof",
+      "snippet": "data-fd-label-asof=\"Ngày tham chiếu\""
+    },
+    {
+      "file": "FIN001/section.html",
+      "line": 40,
+      "term": "asOf",
+      "snippet": "<label class=\"fd-timebar__field\" data-fd-ctrl=\"asOf\" data-fd-ctrl-name=\"Ngày tham chiếu\" data-fd-ctrl-kind=\"date\">"
+    },
+    {
+      "file": "FIN001/section.html",
+      "line": 40,
+      "term": "asOf",
+      "snippet": "<label class=\"fd-timebar__field\" data-fd-ctrl=\"asOf\" data-fd-ctrl-name=\"Ngày tham chiếu\" data-fd-ctrl-kind=\"date\">"
+    },
+    {
+      "file": "FIN001/section.html",
+      "line": 42,
+      "term": "asOf",
+      "snippet": "<input type=\"date\" data-fd-time=\"asOf\" value=\"2026-06-30\" aria-label=\"Ngày tham chiếu — cắt số Position Home\" />"
+    },
+    {
+      "file": "FIN001/section.html",
+      "line": 42,
+      "term": "asOf",
+      "snippet": "<input type=\"date\" data-fd-time=\"asOf\" value=\"2026-06-30\" aria-label=\"Ngày tham chiếu — cắt số Position Home\" />"
+    },
+    {
+      "file": "FIN001/section.html",
+      "line": 42,
+      "term": "Position",
+      "snippet": "<input type=\"date\" data-fd-time=\"asOf\" value=\"2026-06-30\" aria-label=\"Ngày tham chiếu — cắt số Position Home\" />"
+    },
+    {
+      "file": "FIN001/section.html",
+      "line": 44,
+      "term": "Position",
+      "snippet": "<button type=\"button\" class=\"btn btn-primary fd-timebar__apply\" data-fd-time-apply data-fd-ctrl-name=\"Áp dụng\" data-fd-ctrl-kind=\"button\" title=\"Áp dụng — làm m"
+    },
+    {
+      "file": "FIN001/section.html",
+      "line": 46,
+      "term": "live",
+      "snippet": "<p class=\"fd-timebar__status\" data-fd-time-status data-fd-ctrl-kind=\"text\" aria-live=\"polite\"></p>"
+    },
+    {
+      "file": "FIN001/section.html",
+      "line": 52,
+      "term": "position",
+      "snippet": "<table class=\"dd-position dd-position--focus\" data-fd-position=\"home-kpi\">"
+    },
+    {
+      "file": "FIN001/section.html",
+      "line": 52,
+      "term": "position",
+      "snippet": "<table class=\"dd-position dd-position--focus\" data-fd-position=\"home-kpi\">"
+    },
+    {
+      "file": "FIN001/section.html",
+      "line": 52,
+      "term": "position",
+      "snippet": "<table class=\"dd-position dd-position--focus\" data-fd-position=\"home-kpi\">"
+    },
+    {
+      "file": "FIN001/section.html",
+      "line": 56,
+      "term": "position",
+      "snippet": "<tbody id=\"home-position-body\">"
+    },
+    {
+      "file": "FIN001/section.html",
+      "line": 72,
+      "term": "CCC",
+      "snippet": "<td>Chu kỳ tiền (CCC)</td>"
+    },
+    {
+      "file": "FIN001/section.html",
+      "line": 78,
+      "term": "dscr",
+      "snippet": "<tr data-fd-home=\"dscr-head\" title=\"Synced from MAIN-CFO-02 DSCR headroom%\">"
+    },
+    {
+      "file": "FIN001/section.html",
+      "line": 78,
+      "term": "DSCR",
+      "snippet": "<tr data-fd-home=\"dscr-head\" title=\"Synced from MAIN-CFO-02 DSCR headroom%\">"
+    },
+    {
+      "file": "FIN001/section.html",
+      "line": 78,
+      "term": "headroom",
+      "snippet": "<tr data-fd-home=\"dscr-head\" title=\"Synced from MAIN-CFO-02 DSCR headroom%\">"
+    },
+    {
+      "file": "FIN001/section.html",
+      "line": 79,
+      "term": "DSCR",
+      "snippet": "<td>DSCR dư địa %</td>"
+    },
+    {
+      "file": "FIN001/section.html",
+      "line": 90,
+      "term": "DSCR",
+      "snippet": "<h3 class=\"fd-primary-focus__title\">Quá hạn 45% + DSCR dư địa 8% — siết thu trước, chưa xin hạn mức</h3>"
+    },
+    {
+      "file": "FIN001/section.html",
+      "line": 115,
+      "term": "TruthStore",
+      "snippet": "<!-- Decision Context binders (TruthStore) — hidden chrome; kept for paint -->"
+    },
+    {
+      "file": "FIN001/section.html",
+      "line": 115,
+      "term": "Decision",
+      "snippet": "<!-- Decision Context binders (TruthStore) — hidden chrome; kept for paint -->"
+    },
+    {
+      "file": "FIN001/section.html",
+      "line": 116,
+      "term": "TruthStore",
+      "snippet": "<div class=\"di-home-brief\" id=\"di-home-brief\" data-decision-source=\"TruthStore\" hidden>"
+    },
+    {
+      "file": "FIN001/section.html",
+      "line": 116,
+      "term": "decision",
+      "snippet": "<div class=\"di-home-brief\" id=\"di-home-brief\" data-decision-source=\"TruthStore\" hidden>"
+    },
+    {
+      "file": "FIN001/section.html",
+      "line": 141,
+      "term": "decision",
+      "snippet": "<div class=\"di-journey\" id=\"di-decision-journey\" hidden aria-hidden=\"true\"></div>"
+    },
+    {
+      "file": "FIN001/section.html",
+      "line": 155,
+      "term": "DSCR",
+      "snippet": "<li><span class=\"tag r2\">Cam kết vay</span><span>DSCR còn sát ngưỡng ngân hàng (↓ 3 quý) — vay thêm lúc này rủi ro.</span></li>"
+    },
+    {
+      "file": "FIN001/section.html",
+      "line": 171,
+      "term": "CCC",
+      "snippet": "<!-- R17: không lặp Tiền khả dụng / CCC đã có trên Position — giữ DT + OCF -->"
+    },
+    {
+      "file": "FIN001/section.html",
+      "line": 171,
+      "term": "Position",
+      "snippet": "<!-- R17: không lặp Tiền khả dụng / CCC đã có trên Position — giữ DT + OCF -->"
+    },
+    {
+      "file": "FIN001/section.html",
+      "line": 178,
+      "term": "ok",
+      "snippet": "<a class=\"pulse-card ok\" href=\"#MAIN-CF-01\">"
+    },
+    {
+      "file": "FIN001/section.html",
+      "line": 220,
+      "term": "ok",
+      "snippet": "<div class=\"code\" style=\"color:var(--ok)\">R1 · THANH KHOẢN</div>"
+    },
+    {
+      "file": "FIN001/section.html",
+      "line": 233,
+      "term": "ok",
+      "snippet": "<div class=\"code\" style=\"color:var(--ok)\">R3 · DISTRESS</div>"
+    },
+    {
+      "file": "FIN001/section.html",
+      "line": 278,
+      "term": "ok",
+      "snippet": "<a class=\"hub-pack ok\" href=\"#MAIN-DATA-01\"><b>G0 CS</b><span>Tham chiếu Audit · 3 VB</span></a>"
+    },
+    {
+      "file": "FIN001/section.html",
+      "line": 281,
+      "term": "ok",
+      "snippet": "<div class=\"hub-pack ok\"><b>G3 FX/lãi</b><span>Đủ</span></div>"
+    },
+    {
+      "file": "FIN001/section.html",
+      "line": 282,
+      "term": "ok",
+      "snippet": "<a class=\"hub-pack ok\" href=\"#MAIN-DATA-02\"><b>G4 BCTC</b><span>8 quý chốt</span></a>"
+    },
+    {
+      "file": "FIN001/section.html",
+      "line": 284,
+      "term": "ok",
+      "snippet": "<a class=\"hub-pack ok\" href=\"#MAIN-DATA-05\"><b>G6 Plan</b><span>Q2 đã nạp</span></a>"
+    },
+    {
+      "file": "FIN001A/section.html",
+      "line": 1,
+      "term": "live",
+      "snippet": "<div class=\"fd-screen-detail fd-screen-detail--modal\" data-fin=\"FIN001A\" data-surface=\"modal\" data-parent-fin=\"FIN001\" data-parent-spa=\"HOME-00\" data-modal-role"
+    },
+    {
+      "file": "FIN001A/section.html",
+      "line": 7,
+      "term": "DSCR",
+      "snippet": "<div class=\"kpis\"><div class=\"kpi\"><div class=\"lbl\">Tiền khả dụng</div><div class=\"val\">154 tỷ</div><div class=\"delta\">ngưỡng ≥100 tỷ</div></div><div class=\"kpi"
+    },
+    {
+      "file": "FIN001A/section.html",
+      "line": 7,
+      "term": "watch",
+      "snippet": "<div class=\"kpis\"><div class=\"kpi\"><div class=\"lbl\">Tiền khả dụng</div><div class=\"val\">154 tỷ</div><div class=\"delta\">ngưỡng ≥100 tỷ</div></div><div class=\"kpi"
+    },
+    {
+      "file": "FIN001A/section.html",
+      "line": 8,
+      "term": "DSCR",
+      "snippet": "<p class=\"toolbar-note\" id=\"fin001a-feed-preview\"><strong>Trả lời câu hỏi L1:</strong> Quá hạn 45% + DSCR 8% — siết thu trước, chưa xin HM</p>"
+    },
+    {
+      "file": "FIN001A/section.html",
+      "line": 8,
+      "term": "feed",
+      "snippet": "<p class=\"toolbar-note\" id=\"fin001a-feed-preview\"><strong>Trả lời câu hỏi L1:</strong> Quá hạn 45% + DSCR 8% — siết thu trước, chưa xin HM</p>"
+    },
+    {
+      "file": "FIN001A/section.html",
+      "line": 8,
+      "term": "preview",
+      "snippet": "<p class=\"toolbar-note\" id=\"fin001a-feed-preview\"><strong>Trả lời câu hỏi L1:</strong> Quá hạn 45% + DSCR 8% — siết thu trước, chưa xin HM</p>"
+    },
+    {
+      "file": "FIN001A/section.html",
+      "line": 9,
+      "term": "Position",
+      "snippet": "<p class=\"toolbar-note\">Minh họa · đóng modal → Position/Focus Main giữ số trên.</p>"
+    },
+    {
+      "file": "FIN001B/screen.js",
+      "line": 6,
+      "term": "feed",
+      "snippet": "var preview = document.getElementById(\"fin001b-feed-preview\");"
+    },
+    {
+      "file": "FIN001B/screen.js",
+      "line": 6,
+      "term": "preview",
+      "snippet": "var preview = document.getElementById(\"fin001b-feed-preview\");"
+    },
+    {
+      "file": "FIN001B/screen.js",
+      "line": 6,
+      "term": "preview",
+      "snippet": "var preview = document.getElementById(\"fin001b-feed-preview\");"
+    },
+    {
+      "file": "FIN001B/screen.js",
+      "line": 27,
+      "term": "watch",
+      "snippet": "if (k === \"watch\") {"
+    },
+    {
+      "file": "FIN001B/screen.js",
+      "line": 29,
+      "term": "watch",
+      "snippet": "if (out) out.textContent = watch + \"%\";"
+    },
+    {
+      "file": "FIN001B/screen.js",
+      "line": 38,
+      "term": "watch",
+      "snippet": "var watchStatus = adj < watch ? \"WATCH\" : \"OK\";"
+    },
+    {
+      "file": "FIN001B/screen.js",
+      "line": 38,
+      "term": "WATCH",
+      "snippet": "var watchStatus = adj < watch ? \"WATCH\" : \"OK\";"
+    },
+    {
+      "file": "FIN001B/screen.js",
+      "line": 38,
+      "term": "OK",
+      "snippet": "var watchStatus = adj < watch ? \"WATCH\" : \"OK\";"
+    },
+    {
+      "file": "FIN001B/screen.js",
+      "line": 41,
+      "term": "WATCH",
+      "snippet": "gateEl.className = \"val \" + (watchStatus === \"WATCH\" ? \"neg\" : \"pos\");"
+    }
+  ]
+}

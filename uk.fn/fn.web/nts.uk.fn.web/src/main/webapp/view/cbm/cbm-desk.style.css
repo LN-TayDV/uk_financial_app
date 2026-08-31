@@ -1,0 +1,89 @@
+.cbm-desk-page.uk-app-page,
+.cbm-desk-page {
+    --uk-app-gap: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px !important;
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+}
+.cbm-desk-page .cbm-desk-note {
+    margin: 0;
+    font-size: 0.85rem;
+    opacity: 0.85;
+}
+.cbm-desk-page .cbm-desk-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    align-items: center;
+}
+.cbm-desk-page .cbm-desk-block {
+    min-width: 0;
+}
+.cbm-desk-page .cbm-desk-block__title {
+    margin: 0 0 4px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+.cbm-desk-page .cbm-desk-scroll {
+    overflow-x: auto;
+    min-width: 0;
+}
+.cbm-desk-page .cbm-desk-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    min-width: 36rem;
+}
+.cbm-desk-page .cbm-desk-table th,
+.cbm-desk-page .cbm-desk-table td {
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--uk-app-border, #e5e7eb);
+    text-align: left;
+}
+.cbm-desk-page .cbm-desk-table td.cbm-desk-num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+.cbm-desk-page .cbm-desk-table td.is-neg,
+.cbm-desk-page .is-neg {
+    color: var(--uk-app-danger, #b91c1c);
+}
+.cbm-desk-page .cbm-hub-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.cbm-desk-page .cbm-hub-list li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    align-items: baseline;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--uk-app-border, #e5e7eb);
+}
+.cbm-desk-page .cbm-hub-list .cbm-hub-code {
+    font-variant-numeric: tabular-nums;
+    opacity: 0.75;
+    min-width: 7rem;
+}
+.cbm-desk-page .cbm-desk-criteria {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    width: 100%;
+}
+.cbm-desk-page .cbm-desk-criteria.uk-app-criteria-strip .cbm-desk-nav {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    width: 100%;
+}

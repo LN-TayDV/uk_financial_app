@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SET-CFO-01 — Tham số WACC & CAPM</title>
+  <link rel="stylesheet" href="../_shared/app-ui.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="logo" href="../HOME-00/index.html">Decision Analytics<small>Cài đặt</small></a>
+    <div class="nav-group">Hub</div>
+    <a class="nav-item" href="../HOME-00/index.html">HOME-00</a>
+    <a class="nav-item" href="../index.html">Mục lục mocks</a>
+    <div class="nav-group">Cài đặt · SYS</div>
+    <a class="nav-item" href="../SET-SYS-07/index.html">SET-SYS-07</a>
+    <a class="nav-item" href="../SET-SYS-01/index.html">SET-SYS-01</a>
+    <a class="nav-item" href="../SET-SYS-02/index.html">SET-SYS-02</a>
+    <a class="nav-item" href="../SET-SYS-05/index.html">SET-SYS-05</a>
+    <a class="nav-item" href="../SET-SYS-04/index.html">SET-SYS-04</a>
+    <a class="nav-item" href="../SET-SYS-03/index.html">SET-SYS-03</a>
+    <div class="nav-group">Cài đặt · CFO</div>
+    <a class="nav-item active" href="../SET-CFO-01/index.html">SET-CFO-01</a>
+    <a class="nav-item" href="../SET-CFO-02/index.html">SET-CFO-02</a>
+    <div class="nav-group">Cài đặt · CF</div>
+    <a class="nav-item" href="../SET-CF-01/index.html">SET-CF-01</a>
+    <a class="nav-item" href="../SET-CF-02/index.html">SET-CF-02</a>
+    <div class="nav-group">Cài đặt · APAR</div>
+    <a class="nav-item" href="../SET-APAR-01/index.html">SET-APAR-01</a>
+    <div class="nav-group">Cài đặt · DATA</div>
+    <a class="nav-item" href="../SET-DATA-01/index.html">SET-DATA-01</a>
+    <a class="nav-item" href="../SET-DATA-02/index.html">SET-DATA-02</a>
+    <a class="nav-item" href="../SET-DATA-03/index.html">SET-DATA-03</a>
+    <div class="nav-group">Cài đặt · FORM</div>
+    <a class="nav-item" href="../SET-FORM-01/index.html">SET-FORM-01</a>
+    <a class="nav-item" href="../SET-FORM-02/index.html">SET-FORM-02</a>
+    <div class="nav-group">Cài đặt · TS</div>
+    <a class="nav-item" href="../SET-TS-01/index.html">SET-TS-01</a>
+    <a class="nav-item" href="../SET-TS-02/index.html">SET-TS-02</a>
+  </aside>
+  <div class="app">
+    <header class="topbar">
+      <div class="crumbs"><strong>Công ty TNHH Demo ABC</strong> · Cài đặt · SET-CFO-01</div>
+      <div class="right">
+        <span class="badge badge-muted">2026-Q2</span>
+        <span class="badge badge-cert">CERT-2026Q2-01</span>
+        <span>CFO</span>
+      </div>
+    </header>
+    <main class="content">
+      <div class="page-title">
+        <div>
+          <h1>SET-CFO-01 — Tham số WACC & CAPM</h1>
+          <p>Phân tích CFO → Cài đặt → WACC</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h">Card · CAPM</div>
+        <div class="card-b">
+          <div class="form-grid">
+            <div class="field"><label class="req">Rf (%)</label><input type="text" value="4,2" /><div class="toolbar-note">Trái CP VN 10Y</div></div>
+            <div class="field"><label class="req">Rm−Rf (%)</label><input type="text" value="7,5" /><div class="toolbar-note">Equity premium</div></div>
+            <div class="field"><label class="req">Beta</label><input type="text" value="1,15" /><div class="toolbar-note">Warn nếu &gt; 3</div></div>
+          </div>
+          <div class="btn-row" style="margin-top:0.5rem">
+            <button type="button" class="btn" disabled title="P1 SET-MKT">Lấy Rf từ thị trường</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:0.85rem">
+        <div class="card-h">Card · Cơ cấu &amp; nợ</div>
+        <div class="card-b">
+          <div class="form-grid">
+            <div class="field"><label class="req">Nợ/(nợ+VCSH) (%)</label><input type="text" value="35" /><div class="toolbar-note">D/V · E/V = 65%</div></div>
+            <div class="field"><label class="req">Chi phí vay TT (%)</label><input type="text" value="9,8" /></div>
+            <div class="field"><label>Thuế TNDN (%)</label><input type="text" value="20" class="readonly" readonly /><div class="toolbar-note">SET-SYS-02 — chỉ đọc</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:0.85rem">
+        <div class="card-h">Card · Kết quả (auto)</div>
+        <div class="card-b">
+          <div class="form-grid">
+            <div class="field"><label>Re — chi phí VCSH (%)</label><input type="text" value="12,825" class="readonly" readonly /><div class="toolbar-note">Rf + β×(Rm−Rf)</div></div>
+            <div class="field"><label>Rd sau thuế (%)</label><input type="text" value="7,84" class="readonly" readonly /><div class="toolbar-note">Rd×(1−T)</div></div>
+            <div class="field"><label>WACC (%)</label><input type="text" value="12,4" class="readonly" readonly /><div class="toolbar-note">E/V×Re + D/V×Rd×(1−T)</div></div>
+          </div>
+          <p class="toolbar-note">Sau CERT: đổi tham số → cần reopen GOV (paramHash).</p>
+        </div>
+      </div>
+      <div class="btn-row" style="margin-top:1rem">
+        <button type="button" class="btn btn-primary">Lưu</button>
+        <button type="button" class="btn">Hủy</button>
+      </div>
+    </main>
+  </div>
+  <a class="doc-link" href="./SPEC.md">SPEC.md</a>
+</body>
+</html>

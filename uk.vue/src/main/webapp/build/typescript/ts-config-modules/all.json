@@ -1,0 +1,24 @@
+{
+  "$comment": "@generated uk-build — npm run uk -- sync. IDE hub config (all); không sửa tay.",
+  "extends": "../ts-config-view.json",
+  "compilerOptions": {
+    "types": []
+  },
+  "include": [
+    "../../../config/env.d.ts",
+    "../../../config/global-components.d.ts",
+    "../../../config/screen-globals.d.ts",
+    "../../../config/i18n-globals.d.ts",
+    "../../../build/typescript/env-screen.d.ts",
+    "../../../screen-runtime/types/ambient.d.ts",
+    "../../../screen-runtime/types/screen-bean-ids.d.ts",
+    "../../../screen-runtime/types/**/*.generated.ts",
+    "../../../vue-ui/types/env.d.ts",
+    "../../../vue-ui/types/vue-input-intellij.d.ts",
+    "../../../vue-ui/src/vue/components/registry.ts",
+    "../../../vue-ui/src/vue/**/*.vue",
+    "../../../screen-runtime/**/*.ts",
+    "../../../screen-runtime/**/*.vue",
+    "../../../../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/**/*"
+  ]
+}

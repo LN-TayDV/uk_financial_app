@@ -1,0 +1,12 @@
+/* FIN036 SET-DATA-02 — ánh xạ chỉ tiêu live */
+#SET-DATA-02[data-fin="FIN036"] .fd-zone1 {
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.75rem;
+}
+#SET-DATA-02[data-fin="FIN036"] .kpis {
+  margin-bottom: 0.75rem;
+}
+#SET-DATA-02[data-fin="FIN036"] .fd-viz-pair {
+  margin-top: 0.5rem;
+}

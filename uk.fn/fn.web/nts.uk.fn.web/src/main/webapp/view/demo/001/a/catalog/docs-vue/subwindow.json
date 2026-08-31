@@ -1,0 +1,31 @@
+{
+  "pageId": "subwindow",
+  "tag": "nts-subwindow",
+  "steps": [
+    {
+      "title": "Cửa sổ phụ",
+      "desc": "Modal overlay với iframe hoặc nội dung inline"
+    }
+  ],
+  "script": "import { onUnmounted, ref, computed } from 'vue';\nimport { openPopup } from 'nts.uk.vue.web';\n\nconst dialogOpen = ref(false);\nconst log = ref('—');",
+  "template": "<nts-subwindow :src=\"url\" :width=\"800\" :height=\"480\" />",
+  "props": [
+    {
+      "name": ":src",
+      "type": "string",
+      "desc": "URL hiển thị"
+    },
+    {
+      "name": ":width",
+      "type": "number",
+      "desc": "Chiều rộng (px)"
+    },
+    {
+      "name": ":height",
+      "type": "number",
+      "desc": "Chiều cao (px)"
+    }
+  ],
+  "events": [],
+  "expose": []
+}

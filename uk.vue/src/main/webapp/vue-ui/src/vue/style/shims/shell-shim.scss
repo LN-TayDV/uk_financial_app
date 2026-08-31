@@ -1,0 +1,42 @@
+/**
+ * Document shell — legacy-ref/base.scss thay L1 cho block html/body (sau S6 strip)
+ */
+@use '../theme/hr-mixins' as hr-mixins;
+
+html {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 14px;
+    height: 100%;
+    height: 100dvh;
+
+    body {
+        overflow: hidden;
+        font-size: 1rem;
+        font-family: inherit;
+        height: 100%;
+        height: 100dvh;
+        width: 100vw;
+
+        /* mountScreen root — chuỗi chiều cao % master-wrapper */
+        #app {
+            height: 100%;
+            height: 100dvh;
+            overflow: hidden;
+        }
+
+        /* control nhập giao cho forms-shim / base.css — trừ chỉ số bắt buộc nhãn form */
+        *:not(input):not(textarea):not(select):not(button):not(sub.required-mark) {
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        sub.required-mark {
+            font-size: 11px;
+            font-weight: 400;
+            color: #db4f51;
+            line-height: 1;
+        }
+    }
+}

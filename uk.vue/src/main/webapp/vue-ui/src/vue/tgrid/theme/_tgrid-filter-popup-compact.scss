@@ -1,0 +1,30 @@
+/**
+ * Filter popup — chỉ chặn L0 base.css làm hàng quá cao.
+ * Không đụng border input, margin section, màu theme.
+ */
+html.uk-vue-app body > .mgrid-col-filter-content.tgrid-filter-popup-portal,
+html.uk-vue-app .mgrid-col-filter-content.tgrid-filter-popup-portal {
+    /* L0: .filter-clear-current { border-bottom } — bỏ đường kẻ giữa section */
+    .filter-clear-current {
+        border-bottom: none !important;
+    }
+
+    /* L0: .filter-clear-current .btn-clear-current { padding: 4px 0 8px 7px } */
+    .filter-clear-current .btn-clear-current,
+    .filter-clear-current .btn-filter-detail {
+        padding-top: 6px !important;
+        padding-bottom: 6px !important;
+    }
+
+    /* L0: .filter-sort-item { padding: 4px 0 } — giữ ~30px */
+    .filter-sort-panel .filter-sort-item {
+        padding-top: 6px !important;
+        padding-bottom: 6px !important;
+        border-bottom: none !important;
+    }
+
+    /* L0 có thể thêm border-bottom trên .filter-search — giữ layout tgrid.scss */
+    .filter-search {
+        border-bottom: none !important;
+    }
+}

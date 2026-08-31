@@ -1,0 +1,123 @@
+.apar001-a-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-gap-sm, 12px);
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+}
+
+.apar001-a-criteria {
+    margin-bottom: 4px;
+    width: 100%;
+}
+
+.apar001-a-criteria__meta {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--uk-app-text-muted, #6b7280);
+}
+
+.apar001-a-explain p {
+    margin: 4px 0;
+    font-size: 0.85rem;
+}
+
+.apar001-a-card {
+    border: 1px solid var(--uk-app-border, #d1d5db);
+    border-radius: 8px;
+    padding: 14px 16px;
+    background: var(--uk-app-surface, #fff);
+}
+
+.apar001-a-card-title {
+    margin: 0 0 10px;
+    font-size: 0.95rem;
+}
+
+.apar001-a-chips {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.apar001-a-metric-row {
+    display: flex;
+    gap: var(--uk-app-gap-sm, 12px);
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.apar001-a-table-wrap {
+    overflow-x: auto;
+}
+
+.apar001-a-table-wrap--tall {
+    max-height: 360px;
+    overflow-y: auto;
+}
+
+.apar001-a-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+
+.apar001-a-table th,
+.apar001-a-table td {
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--uk-app-border, #e5e7eb);
+    text-align: left;
+}
+
+.apar001-a-table th {
+    position: sticky;
+    top: 0;
+    background: var(--uk-app-surface, #fff);
+}
+
+.apar001-a-table__num {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.apar001-a-row--danger {
+    background: #fef2f2;
+}
+
+.apar001-a-bucket-badge {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.apar001-a-cert-badge {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 10px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.apar001-a-cert-badge--draft {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.apar001-a-cert-badge--ok {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.apar001-a-chart-box {
+    flex: 1 1 320px;
+    min-width: 300px;
+}
+
+.apar001-a-chart-caption {
+    font-size: 0.8rem;
+    color: var(--uk-app-text-muted, #6b7280);
+    margin: 0 0 6px;
+}

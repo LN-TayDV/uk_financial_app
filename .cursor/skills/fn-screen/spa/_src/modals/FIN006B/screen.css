@@ -1,0 +1,12 @@
+/* FIN006B — screen.css (Screen Detail · layout/spacing local)
+ * Shared tokens/chrome: fn-screen/spa/_src/css · _shared/
+ * Do not style other FINs from this file.
+ */
+[data-fin="FIN006B"] {
+  /* local layout hooks */
+}
+
+[data-fin="FIN006B"] .fd-screen-detail__body,
+[data-fin="FIN006B"] .fd-mflow__live {
+  /* modal/main live frame spacing — override locally if needed */
+}

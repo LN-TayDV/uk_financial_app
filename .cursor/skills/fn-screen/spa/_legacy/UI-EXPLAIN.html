@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UI-EXPLAIN — Panel Giải thích chỉ số</title>
+  <link rel="stylesheet" href="../_shared/app-ui.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="logo" href="../HOME-00/index.html">Decision Analytics<small>49 màn · UI mock</small></a>
+    <div class="nav-group">Hub</div>
+    <a class="nav-item" href="../HOME-00/index.html">HOME-00</a>
+    <div class="nav-group">Phân tích CFO</div>
+    <a class="nav-item" href="../MAIN-CFO-01/index.html">MAIN-CFO-01</a>
+    <a class="nav-item" href="../MAIN-CFO-02/index.html">MAIN-CFO-02</a>
+    <a class="nav-item" href="../MAIN-CFO-03/index.html">MAIN-CFO-03</a>
+    <a class="nav-item" href="../MAIN-CFO-04/index.html">MAIN-CFO-04</a>
+    <a class="nav-item" href="../MAIN-CFO-05/index.html">MAIN-CFO-05</a>
+    <a class="nav-item" href="../MAIN-CFO-06/index.html">MAIN-CFO-06</a>
+    <a class="nav-item" href="../MAIN-CFO-07/index.html">MAIN-CFO-07</a>
+    <a class="nav-item" href="../MAIN-CFO-08/index.html">MAIN-CFO-08</a>
+    <a class="nav-item" href="../MAIN-CFO-09/index.html">MAIN-CFO-09</a>
+    <a class="nav-item" href="../SET-CFO-01/index.html">SET-CFO-01</a>
+    <a class="nav-item" href="../SET-CFO-02/index.html">SET-CFO-02</a>
+    <a class="nav-item" href="../SET-CFO-03/index.html">SET-CFO-03</a>
+    <a class="nav-item" href="../SET-CFO-04/index.html">SET-CFO-04</a>
+    <div class="nav-group">Dòng tiền (CF)</div>
+    <a class="nav-item" href="../MAIN-CF-01/index.html">MAIN-CF-01</a>
+    <a class="nav-item" href="../MAIN-CF-02/index.html">MAIN-CF-02</a>
+    <a class="nav-item" href="../MAIN-CF-03/index.html">MAIN-CF-03</a>
+    <a class="nav-item" href="../MAIN-CF-04/index.html">MAIN-CF-04</a>
+    <a class="nav-item" href="../SET-CF-01/index.html">SET-CF-01</a>
+    <a class="nav-item" href="../SET-CF-02/index.html">SET-CF-02</a>
+    <a class="nav-item" href="../SET-CF-03/index.html">SET-CF-03</a>
+    <div class="nav-group">Công nợ (APAR)</div>
+    <a class="nav-item" href="../MAIN-APAR-01/index.html">MAIN-APAR-01</a>
+    <a class="nav-item" href="../MAIN-APAR-02/index.html">MAIN-APAR-02</a>
+    <a class="nav-item" href="../SET-APAR-01/index.html">SET-APAR-01</a>
+    <div class="nav-group">Nguồn dữ liệu (DATA)</div>
+    <a class="nav-item" href="../MAIN-DATA-01/index.html">MAIN-DATA-01</a>
+    <a class="nav-item" href="../MAIN-DATA-02/index.html">MAIN-DATA-02</a>
+    <a class="nav-item" href="../MAIN-DATA-03/index.html">MAIN-DATA-03</a>
+    <a class="nav-item" href="../MAIN-DATA-04/index.html">MAIN-DATA-04</a>
+    <a class="nav-item" href="../MAIN-DATA-05/index.html">MAIN-DATA-05</a>
+    <a class="nav-item" href="../MAIN-DATA-06/index.html">MAIN-DATA-06</a>
+    <a class="nav-item" href="../SET-DATA-01/index.html">SET-DATA-01</a>
+    <a class="nav-item" href="../SET-DATA-02/index.html">SET-DATA-02</a>
+    <a class="nav-item" href="../SET-DATA-03/index.html">SET-DATA-03</a>
+    <div class="nav-group">Công thức (FORM)</div>
+    <a class="nav-item" href="../MAIN-FORM-01/index.html">MAIN-FORM-01</a>
+    <a class="nav-item" href="../MAIN-FORM-02/index.html">MAIN-FORM-02</a>
+    <a class="nav-item" href="../SET-FORM-01/index.html">SET-FORM-01</a>
+    <a class="nav-item" href="../SET-FORM-02/index.html">SET-FORM-02</a>
+    <div class="nav-group">Quản trị số (GOV)</div>
+    <a class="nav-item" href="../MAIN-GOV-01/index.html">MAIN-GOV-01</a>
+    <a class="nav-item active" href="../UI-EXPLAIN/index.html">UI-EXPLAIN</a>
+    <div class="nav-group">Cài đặt hệ thống (SYS)</div>
+    <a class="nav-item" href="../SET-SYS-01/index.html">SET-SYS-01</a>
+    <a class="nav-item" href="../SET-SYS-02/index.html">SET-SYS-02</a>
+    <a class="nav-item" href="../SET-SYS-03/index.html">SET-SYS-03</a>
+    <a class="nav-item" href="../SET-SYS-04/index.html">SET-SYS-04</a>
+    <a class="nav-item" href="../SET-SYS-05/index.html">SET-SYS-05</a>
+    <a class="nav-item" href="../SET-SYS-07/index.html">SET-SYS-07</a>
+    <div class="nav-group">Catalog</div>
+    <a class="nav-item" href="../index.html">Mục lục mocks</a>
+  </aside>
+  <div class="app">
+    <header class="topbar">
+      <div class="crumbs"><strong>Công ty TNHH Demo ABC</strong> · Component → Giải thích chỉ số</div>
+      <div class="right">
+        <a class="badge badge-muted" href="../SET-SYS-05/index.html" title="Đổi kỳ phân tích — SET-SYS-05">2026-Q2 ✎</a>
+        <span class="badge badge-cert">CERT-2026Q2-01</span>
+        <span>CFO</span>
+      </div>
+    </header>
+    <main class="content">
+      <div class="page-title">
+        <div>
+          <h1>Panel Giải thích chỉ số</h1>
+          <p>Demo drawer phải — mở từ icon ? trên KPI (ví dụ ROE #30)</p>
+        </div>
+      </div>
+
+      <div class="backdrop-demo">
+        <div class="main-fade">
+          <div class="kpis">
+            <div class="kpi"><div class="lbl">ROE</div><div class="val">18,5%</div><div class="delta up">+2,1đ% QoQ</div></div>
+            <div class="kpi"><div class="lbl">DSO</div><div class="val">38</div></div>
+            <div class="kpi"><div class="lbl">Tiền KĐ</div><div class="val num">154 tỷ</div></div>
+          </div>
+          <div class="card" style="margin-top:0.85rem">
+            <div class="card-h">MAIN-CFO-01 — Dupont (nền mờ)</div>
+            <div class="card-b">
+              <div class="tree">
+                <div class="node main"><div class="n">ROE</div><div class="v">18,5%</div></div>
+                <div class="node"><div class="n">Biên LN</div><div class="v">12,3%</div></div>
+                <div class="node"><div class="n">Vòng quay</div><div class="v">0,43×</div></div>
+                <div class="node"><div class="n">Đòn bẩy</div><div class="v">2,10×</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="drawer-demo">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.75rem">
+            <div>
+              <h2 style="margin:0;font-size:1.1rem">Giải thích: ROE 18,5%</h2>
+              <p style="margin:0.25rem 0 0;font-size:0.82rem;color:var(--muted)">Công thức: <strong>#30</strong> DuPont — ROE = Biên × Vòng quay × Đòn bẩy</p>
+            </div>
+            <button class="btn btn-ghost" style="padding:0.2rem 0.5rem">✕</button>
+          </div>
+
+          <div class="btn-row" style="margin-bottom:0.75rem">
+            <span class="badge badge-muted">Kỳ: 2026-Q2</span>
+            <span class="badge badge-cert">CERT-2026Q2-01 (Đã chốt)</span>
+          </div>
+
+          <p style="font-size:0.85rem;font-weight:600;margin:0 0 0.5rem">Thành phần</p>
+          <ul class="alert-list" style="margin-bottom:0.85rem">
+            <li>
+              <span><strong>Biên LN ròng</strong> 12,3%<br><small style="color:var(--muted)">← LNST / DT</small></span>
+              <a href="../MAIN-DATA-02/index.html">→ dòng BCTC</a>
+            </li>
+            <li>
+              <span><strong>Vòng quay TS</strong> 0,43×<br><small style="color:var(--muted)">← DT / TS</small></span>
+              <a href="../MAIN-DATA-02/index.html">→ dòng BCTC</a>
+            </li>
+            <li>
+              <span><strong>Đòn bẩy</strong> 2,10×<br><small style="color:var(--muted)">← TS / VCSH</small></span>
+              <a href="../MAIN-DATA-02/index.html">→ dòng BCTC</a>
+            </li>
+          </ul>
+
+          <p style="font-size:0.85rem;font-weight:600;margin:0 0 0.35rem">Nguồn dữ liệu</p>
+          <p style="font-size:0.82rem;color:var(--muted);margin:0 0 0.85rem">
+            <code>bctc_q2_2026.json</code> · importedAt 10/07/2026 14:22<br>
+            Lineage: CFO-01 chart → KPI ROE → BCTC LNST, DT, TS, VCSH → file import
+          </p>
+
+          <p style="font-size:0.85rem;font-weight:600;margin:0 0 0.35rem">Market / Assumption</p>
+          <p style="font-size:0.82rem;color:var(--muted);margin:0 0 0.85rem">(Không áp dụng cho ROE #30)</p>
+
+          <div class="btn-row">
+            <button class="btn">Sao chép giải thích</button>
+            <a class="btn btn-primary" href="../MAIN-FORM-01/index.html">Mở FORM #30</a>
+            <a class="btn" href="../MAIN-DATA-02/index.html">Mở DATA</a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <a class="doc-link" href="./SPEC.md">SPEC.md</a>
+</body>
+</html>

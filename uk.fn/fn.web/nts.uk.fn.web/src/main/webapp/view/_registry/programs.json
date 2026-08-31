@@ -1,0 +1,287 @@
+{
+  "programs": [
+    {
+      "programId": "FUNC001A",
+      "webAppId": "fn",
+      "path": "func/001/a",
+      "pPath": "/view/func/001/a"
+    },
+    {
+      "programId": "CF001A",
+      "webAppId": "fn",
+      "path": "cf/001/a",
+      "pPath": "/view/cf/001/a"
+    },
+    {
+      "programId": "CF002A",
+      "webAppId": "fn",
+      "path": "cf/002/a",
+      "pPath": "/view/cf/002/a"
+    },
+    {
+      "programId": "CF003A",
+      "webAppId": "fn",
+      "path": "cf/003/a",
+      "pPath": "/view/cf/003/a"
+    },
+    {
+      "programId": "CF004A",
+      "webAppId": "fn",
+      "path": "cf/004/a",
+      "pPath": "/view/cf/004/a"
+    },
+    {
+      "programId": "CF101A",
+      "webAppId": "fn",
+      "path": "cf/101/a",
+      "pPath": "/view/cf/101/a"
+    },
+    {
+      "programId": "CF102A",
+      "webAppId": "fn",
+      "path": "cf/102/a",
+      "pPath": "/view/cf/102/a"
+    },
+    {
+      "programId": "CF103A",
+      "webAppId": "fn",
+      "path": "cf/103/a",
+      "pPath": "/view/cf/103/a"
+    },
+    {
+      "programId": "SYS101A",
+      "webAppId": "fn",
+      "path": "sys/101/a",
+      "pPath": "/view/sys/101/a"
+    },
+    {
+      "programId": "SYS102A",
+      "webAppId": "fn",
+      "path": "sys/102/a",
+      "pPath": "/view/sys/102/a"
+    },
+    {
+      "programId": "SYS103A",
+      "webAppId": "fn",
+      "path": "sys/103/a",
+      "pPath": "/view/sys/103/a"
+    },
+    {
+      "programId": "SYS104A",
+      "webAppId": "fn",
+      "path": "sys/104/a",
+      "pPath": "/view/sys/104/a"
+    },
+    {
+      "programId": "SYS105A",
+      "webAppId": "fn",
+      "path": "sys/105/a",
+      "pPath": "/view/sys/105/a"
+    },
+    {
+      "programId": "SYS106A",
+      "webAppId": "fn",
+      "path": "sys/106/a",
+      "pPath": "/view/sys/106/a"
+    },
+    {
+      "programId": "DATA001A",
+      "webAppId": "fn",
+      "path": "data/001/a",
+      "pPath": "/view/data/001/a"
+    },
+    {
+      "programId": "DATA002A",
+      "webAppId": "fn",
+      "path": "data/002/a",
+      "pPath": "/view/data/002/a"
+    },
+    {
+      "programId": "DATA003A",
+      "webAppId": "fn",
+      "path": "data/003/a",
+      "pPath": "/view/data/003/a"
+    },
+    {
+      "programId": "DATA004A",
+      "webAppId": "fn",
+      "path": "data/004/a",
+      "pPath": "/view/data/004/a"
+    },
+    {
+      "programId": "DATA005A",
+      "webAppId": "fn",
+      "path": "data/005/a",
+      "pPath": "/view/data/005/a"
+    },
+    {
+      "programId": "DATA006A",
+      "webAppId": "fn",
+      "path": "data/006/a",
+      "pPath": "/view/data/006/a"
+    },
+    {
+      "programId": "DATA101A",
+      "webAppId": "fn",
+      "path": "data/101/a",
+      "pPath": "/view/data/101/a"
+    },
+    {
+      "programId": "DATA102A",
+      "webAppId": "fn",
+      "path": "data/102/a",
+      "pPath": "/view/data/102/a"
+    },
+    {
+      "programId": "DATA103A",
+      "webAppId": "fn",
+      "path": "data/103/a",
+      "pPath": "/view/data/103/a"
+    },
+    {
+      "programId": "GOV001A",
+      "webAppId": "fn",
+      "path": "gov/001/a",
+      "pPath": "/view/gov/001/a"
+    },
+    {
+      "programId": "FORM101A",
+      "webAppId": "fn",
+      "path": "form/101/a",
+      "pPath": "/view/form/101/a"
+    },
+    {
+      "programId": "HOME001A",
+      "webAppId": "fn",
+      "path": "home/001/a",
+      "pPath": "/view/home/001/a"
+    },
+    {
+      "programId": "CFO001A",
+      "webAppId": "fn",
+      "path": "cfo/001/a",
+      "pPath": "/view/cfo/001/a"
+    },
+    {
+      "programId": "CFO002A",
+      "webAppId": "fn",
+      "path": "cfo/002/a",
+      "pPath": "/view/cfo/002/a"
+    },
+    {
+      "programId": "CFO003A",
+      "webAppId": "fn",
+      "path": "cfo/003/a",
+      "pPath": "/view/cfo/003/a"
+    },
+    {
+      "programId": "CFO004A",
+      "webAppId": "fn",
+      "path": "cfo/004/a",
+      "pPath": "/view/cfo/004/a"
+    },
+    {
+      "programId": "CFO005A",
+      "webAppId": "fn",
+      "path": "cfo/005/a",
+      "pPath": "/view/cfo/005/a"
+    },
+    {
+      "programId": "CFO006A",
+      "webAppId": "fn",
+      "path": "cfo/006/a",
+      "pPath": "/view/cfo/006/a"
+    },
+    {
+      "programId": "CFO007A",
+      "webAppId": "fn",
+      "path": "cfo/007/a",
+      "pPath": "/view/cfo/007/a"
+    },
+    {
+      "programId": "CFO008A",
+      "webAppId": "fn",
+      "path": "cfo/008/a",
+      "pPath": "/view/cfo/008/a"
+    },
+    {
+      "programId": "CFO009A",
+      "webAppId": "fn",
+      "path": "cfo/009/a",
+      "pPath": "/view/cfo/009/a"
+    },
+    {
+      "programId": "CFO010A",
+      "webAppId": "fn",
+      "path": "cfo/010/a",
+      "pPath": "/view/cfo/010/a"
+    },
+    {
+      "programId": "CFO011A",
+      "webAppId": "fn",
+      "path": "cfo/011/a",
+      "pPath": "/view/cfo/011/a"
+    },
+    {
+      "programId": "CFO101A",
+      "webAppId": "fn",
+      "path": "cfo/101/a",
+      "pPath": "/view/cfo/101/a"
+    },
+    {
+      "programId": "CFO102A",
+      "webAppId": "fn",
+      "path": "cfo/102/a",
+      "pPath": "/view/cfo/102/a"
+    },
+    {
+      "programId": "CFO103A",
+      "webAppId": "fn",
+      "path": "cfo/103/a",
+      "pPath": "/view/cfo/103/a"
+    },
+    {
+      "programId": "CFO104A",
+      "webAppId": "fn",
+      "path": "cfo/104/a",
+      "pPath": "/view/cfo/104/a"
+    },
+    {
+      "programId": "APAR001A",
+      "webAppId": "fn",
+      "path": "apar/001/a",
+      "pPath": "/view/apar/001/a"
+    },
+    {
+      "programId": "APAR002A",
+      "webAppId": "fn",
+      "path": "apar/002/a",
+      "pPath": "/view/apar/002/a"
+    },
+    {
+      "programId": "APAR003A",
+      "webAppId": "fn",
+      "path": "apar/003/a",
+      "pPath": "/view/apar/003/a"
+    },
+    {
+      "programId": "APAR101A",
+      "webAppId": "fn",
+      "path": "apar/101/a",
+      "pPath": "/view/apar/101/a"
+    },
+    {
+      "programId": "SIIF001A",
+      "webAppId": "fn",
+      "path": "siif/001/a",
+      "pPath": "/view/siif/001/a"
+    },
+    {
+      "programId": "DEMO001A",
+      "webAppId": "fn",
+      "path": "demo/001/a",
+      "pPath": "/view/demo/001/a"
+    }
+  ],
+  "$comment": "FE program registry SSOT (ex-ProgramsManager.java). Nav runtime = Django /navigation/tree."
+}

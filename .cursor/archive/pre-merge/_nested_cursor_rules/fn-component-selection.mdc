@@ -1,0 +1,39 @@
+---
+description: >-
+  FN component selection matrix (grid/tGrid/forms/dialog). Read 09 + Skill(fn-component-selection)
+  before adding tables/forms in uk.fn view. Ban HTML business tables and raw Number display.
+globs: financial-app/**/uk.fn/**/view/**/*.{vue,ts},**/nts.uk.fn.web/**/view/**/*.{vue,ts}
+alwaysApply: false
+---
+
+# FN component selection — matrix gate
+
+## Before edit in this glob (after fn-screen-shell)
+
+1. Read `.cursor/fn-sceen/vue-ui-components/09-component-selection-matrix.md` (§1–§3 if grid/number).
+2. Follow `Skill(fn-component-selection)`.
+3. Props/API detail: `Skill(vue-ui-components)` + files `01`–`05`.
+4. Behavior shell still: file `00` + playbook + `fn-screen-shell`.
+
+## Hard bans
+
+### R-comp-01 — no HTML business table
+- Use `nts-grid` / `nts-grid-list` / `nts-t-grid` / `nts-fixed-table`.
+- **Forbidden:** `<table>` + `v-for` for operational / period matrices (e.g. Z-Score) unless **ADR** (R-comp-02).
+
+### R-comp-fmt — numbers via fmt*
+- Column `formatter` → `fmtNum` / `fmtMoney` / `fmtPct` / `fmtRatio`.
+- **Forbidden:** raw `Number` / `toFixed` / ad-hoc `toLocaleString` in template (bloated figures).
+
+### R-comp-20 / R-comp-21 — actions
+- Screen save/export → `nts-button` in `#actions`.
+- **Forbidden:** huge `nts-button-link` for ordinary Save.
+
+## Quick grid router
+
+`nts-grid` without `ntsControls` → list passthrough · with `ntsControls` → TGrid.  
+Cell link/button/combo → column options, not custom cell slots in `view/`.
+
+## ADR leave alone
+
+ADR-FE-01 EmployeeFilter · ADR-FE-02 dual-list · ADR-FE-03 StepProgress CSS · ADR-FE-06 dashboard.

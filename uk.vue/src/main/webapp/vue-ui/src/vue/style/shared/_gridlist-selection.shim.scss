@@ -1,0 +1,27 @@
+/**
+ * nts-gridlist ô chọn — ghi đè cấu trúc (màu ở L2 hr-grid-selected-cell / L3)
+ * gridlist / fixed-table dùng chung
+ */
+@mixin gridlist-selection-shim($grid-root: '.nts-gridlist.ui-iggrid') {
+    #{$grid-root} table tr.ui-iggrid-record {
+        &.ui-state-active,
+        &.ui-state-focus {
+            background: inherit;
+            box-shadow: none;
+        }
+    }
+
+    #{$grid-root} table tr td.ui-iggrid-selectedcell.ui-state-active,
+    #{$grid-root} table tr[aria-selected='true'] td.ui-iggrid-selectedcell,
+    #{$grid-root} table tr[aria-selected='true'] td.ui-iggrid-selectedcell.ui-state-active {
+        font-weight: normal;
+        /* 選択影でセルが見かけ拡大しない */
+        box-shadow: none !important;
+        /* màu chỉ ở L2 hr-theme / L3 hr-base-overrides */
+    }
+
+    #{$grid-root} table tr.ui-iggrid-record td.ui-state-active:not(.ui-iggrid-selectedcell) {
+        background: inherit;
+        color: inherit;
+    }
+}

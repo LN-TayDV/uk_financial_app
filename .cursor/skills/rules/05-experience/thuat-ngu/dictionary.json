@@ -1,0 +1,629 @@
+{
+  "version": "2026-07-26",
+  "ssot": "skills/rules/05-experience/thuat-ngu/dictionary.json",
+  "terms": [
+    {
+      "id": "wacc",
+      "label_vi": "Chi phí vốn bình quân",
+      "symbol": "WACC",
+      "definition": "Chi phí sử dụng vốn bình quân gia quyền từ vốn chủ và vốn vay; dùng làm suất chiết khấu tối thiểu khi định giá/đánh giá dự án.",
+      "sources": ["Thư viện chứng khoán / ProSkills / giáo trình TC DN VN: «chi phí sử dụng vốn bình quân (WACC)»"],
+      "banned": ["WACC", "wacc"],
+      "where": ["nhãn", "cột", "tra cứu"]
+    },
+    {
+      "id": "capm",
+      "label_vi": "Mô hình định giá tài sản vốn",
+      "symbol": "CAPM",
+      "definition": "Công thức ước chi phí vốn chủ sở hữu từ lãi suất phi rủi ro, phần bù rủi ro thị trường và hệ số beta.",
+      "sources": ["Giáo trình tài chính DN VN; tài liệu CTCK dùng mô hình định giá tài sản vốn (CAPM) kèm tên Việt"],
+      "banned": ["CAPM"],
+      "where": ["nhãn", "tra cứu"]
+    },
+    {
+      "id": "roe",
+      "label_vi": "Tỷ suất sinh lời trên vốn chủ sở hữu",
+      "symbol": "ROE",
+      "definition": "LNST chia vốn chủ sở hữu; thường phân tích qua chuỗi DuPont.",
+      "sources": ["TT200 B02-DN chỉ tiêu lợi nhuận; báo cáo CTCK VN"],
+      "banned": ["ROE"],
+      "where": ["nhãn", "cột", "tra cứu"]
+    },
+    {
+      "id": "roa",
+      "label_vi": "Tỷ suất sinh lời trên tổng tài sản",
+      "symbol": "ROA",
+      "definition": "Lợi nhuận trên tổng tài sản bình quân.",
+      "sources": ["Báo cáo phân tích CTCK VN"],
+      "banned": ["ROA"],
+      "where": ["nhãn", "tra cứu"]
+    },
+    {
+      "id": "npv",
+      "label_vi": "Giá trị hiện tại ròng",
+      "symbol": "NPV",
+      "definition": "Tổng giá trị hiện tại của dòng tiền dự án trừ vốn đầu tư ban đầu.",
+      "sources": ["Giáo trình thẩm định dự án VN"],
+      "banned": ["NPV"],
+      "where": ["nhãn", "tra cứu"]
+    },
+    {
+      "id": "irr",
+      "label_vi": "Tỷ suất hoàn vốn nội bộ",
+      "symbol": "IRR",
+      "definition": "Suất làm giá trị hiện tại ròng (NPV) bằng 0; so với chi phí vốn bình quân để quyết định đầu tư.",
+      "sources": ["Giáo trình thẩm định dự án VN"],
+      "banned": ["IRR"],
+      "where": ["nhãn", "tra cứu"]
+    },
+    {
+      "id": "dscr",
+      "label_vi": "Hệ số bao phủ nợ",
+      "symbol": "DSCR",
+      "definition": "Khả năng dòng tiền trả gốc và lãi trong kỳ so với nghĩa vụ nợ phải trả.",
+      "sources": ["Hợp đồng tín dụng TCTD VN; báo cáo thẩm định tín dụng"],
+      "banned": ["DSCR", "dscr"],
+      "where": ["nhãn", "cột", "tra cứu"]
+    },
+    {
+      "id": "icr",
+      "label_vi": "Hệ số khả năng trả lãi vay",
+      "symbol": "ICR",
+      "definition": "Lợi nhuận trước lãi vay và thuế (EBIT) (hoặc EBITDA) chia chi phí lãi vay.",
+      "sources": ["Phân tích tín dụng DN VN"],
+      "banned": ["ICR", "TIE"],
+      "where": ["nhãn", "tra cứu"]
+    },
+    {
+      "id": "dso",
+      "label_vi": "Số ngày thu tiền bình quân",
+      "symbol": "DSO",
+      "definition": "Thời gian trung bình thu hồi phải thu khách hàng.",
+      "sources": ["MISA: công nợ phải thu / tuổi nợ; giáo trình TC DN"],
+      "banned": ["DSO"],
+      "where": ["nhãn", "cột", "tra cứu"]
+    },
+    {
+      "id": "dpo",
+      "label_vi": "Số ngày trả tiền bình quân",
+      "symbol": "DPO",
+      "definition": "Thời gian trung bình thanh toán phải trả người bán.",
+      "sources": ["MISA công nợ phải trả; giáo trình TC DN"],
+      "banned": ["DPO"],
+      "where": ["nhãn", "tra cứu"]
+    },
+    {
+      "id": "dio",
+      "label_vi": "Số ngày tồn kho bình quân",
+      "symbol": "DIO",
+      "definition": "Thời gian trung bình hàng tồn kho nằm trong kho.",
+      "sources": ["Giáo trình TC DN VN"],
+      "banned": ["DIO"],
+      "where": ["nhãn", "tra cứu"]
+    },
+    {
+      "id": "ccc",
+      "label_vi": "Chu kỳ chuyển đổi tiền mặt",
+      "symbol": "CCC",
+      "definition": "Số ngày thu tiền (DSO) + số ngày tồn kho (DIO) − số ngày trả tiền (DPO); vòng quay vốn lưu động bằng tiền.",
+      "sources": ["Giáo trình TC DN VN"],
+      "banned": ["CCC"],
+      "where": ["nhãn", "tra cứu"]
+    },
+    {
+      "id": "ebitda",
+      "label_vi": "Lợi nhuận trước lãi vay, thuế và khấu hao",
+      "symbol": "EBITDA",
+      "definition": "Chỉ tiêu gần đúng dòng tiền hoạt động trước lãi và thuế, cộng khấu hao.",
+      "sources": ["Báo cáo CTCK VN; NĐ 132 trần lãi vay dùng lợi nhuận trước lãi vay, thuế và khấu hao (EBITDA)"],
+      "banned": ["EBITDA"],
+      "where": ["nhãn", "tra cứu"]
+    },
+    {
+      "id": "ebit",
+      "label_vi": "Lợi nhuận trước lãi vay và thuế",
+      "symbol": "EBIT",
+      "definition": "Lợi nhuận từ hoạt động kinh doanh trước chi phí lãi vay và thuế TNDN.",
+      "sources": ["TT200 B02-DN; báo cáo CTCK"],
+      "banned": ["EBIT"],
+      "where": ["nhãn", "tra cứu"]
+    },
+    {
+      "id": "nwc",
+      "label_vi": "Vốn lưu động ròng",
+      "symbol": "NWC",
+      "definition": "Tài sản ngắn hạn trừ nợ ngắn hạn (gần đúng vốn lưu động thuần).",
+      "sources": ["TT200 chỉ tiêu tài sản/nợ ngắn hạn; giáo trình TC DN"],
+      "banned": ["NWC"],
+      "where": ["nhãn", "tra cứu"]
+    },
+    {
+      "id": "eva",
+      "label_vi": "Giá trị kinh tế gia tăng",
+      "symbol": "EVA",
+      "definition": "Lợi nhuận kinh tế sau khi trừ chi phí vốn trên vốn đầu tư.",
+      "sources": ["Tài liệu phân tích DN VN"],
+      "banned": ["EVA"],
+      "where": ["nhãn", "tra cứu"]
+    },
+    {
+      "id": "ar",
+      "label_vi": "Phải thu khách hàng",
+      "symbol": null,
+      "definition": "Các khoản phải thu từ bán hàng, cung cấp dịch vụ (TT200).",
+      "sources": ["TT200/2014/TT-BTC B01-DN «Các khoản phải thu»; MISA «công nợ phải thu khách hàng»"],
+      "banned": ["AR", "A/R", "Accounts Receivable"],
+      "where": ["nhãn", "cột"]
+    },
+    {
+      "id": "ap",
+      "label_vi": "Phải trả người bán",
+      "symbol": null,
+      "definition": "Các khoản phải trả cho nhà cung cấp.",
+      "sources": ["TT200 B01-DN; MISA «công nợ phải trả»"],
+      "banned": ["AP", "A/P", "Accounts Payable"],
+      "where": ["nhãn", "cột"]
+    },
+    {
+      "id": "aging",
+      "label_vi": "Phân tích công nợ theo tuổi nợ",
+      "symbol": null,
+      "definition": "Chia số dư phải thu/phải trả theo nhóm số ngày còn hạn / quá hạn.",
+      "sources": ["MISA SME: «Phân tích công nợ phải thu theo tuổi nợ»"],
+      "banned": ["Aging", "aging"],
+      "where": ["nhãn", "cột"]
+    },
+    {
+      "id": "asof",
+      "label_vi": "Ngày tham chiếu",
+      "symbol": null,
+      "definition": "Ngày cắt số liệu đang xem trên báo cáo/màn hình.",
+      "sources": ["Thói quen KTT VN trên BCTC/sao kê; MISA ngày chứng từ / ngày báo cáo"],
+      "banned": ["asOf", "as-of", "as of", "AsOf"],
+      "where": ["nhãn", "chú thích"]
+    },
+    {
+      "id": "stale",
+      "label_vi": "Chưa cập nhật",
+      "symbol": null,
+      "definition": "Số liệu nguồn đã quá hạn so với ngưỡng ngày cho phép.",
+      "sources": ["MISA/FAST: trạng thái chưa cập nhật trên báo cáo"],
+      "banned": ["stale", "Stale"],
+      "where": ["nhãn", "trạng thái"]
+    },
+    {
+      "id": "covenant",
+      "label_vi": "Cam kết vay",
+      "symbol": null,
+      "definition": "Điều khoản tài chính trong hợp đồng tín dụng mà DN phải duy trì (hệ số, hạn mức…).",
+      "sources": ["Hợp đồng tín dụng NHTM VN"],
+      "banned": ["covenant", "Covenant", "covenants"],
+      "where": ["nhãn", "tra cứu"]
+    },
+    {
+      "id": "headroom",
+      "label_vi": "Dư địa",
+      "symbol": null,
+      "definition": "Khoảng cách còn lại trước khi chạm ngưỡng cam kết vay hoặc hạn mức.",
+      "sources": ["Thẩm định tín dụng VN (dư địa hạn mức / dư địa hệ số)"],
+      "banned": ["headroom", "Headroom"],
+      "where": ["nhãn"]
+    },
+    {
+      "id": "breach",
+      "label_vi": "Vượt ngưỡng",
+      "symbol": null,
+      "definition": "Chạm hoặc vượt mức cam kết/cảnh báo đã đặt.",
+      "sources": ["Thẩm định tín dụng; theo dõi hạn mức NH"],
+      "banned": ["breach", "Breach"],
+      "where": ["nhãn", "trạng thái"]
+    },
+    {
+      "id": "facility",
+      "label_vi": "Hạn mức tín dụng",
+      "symbol": null,
+      "definition": "Hạn mức cho vay/bảo lãnh được TCTD cấp cho khách hàng.",
+      "sources": ["Hợp đồng tín dụng NHTM; TT NHNN về hoạt động cấp tín dụng"],
+      "banned": ["Facility", "facility", "limit book"],
+      "where": ["nhãn", "cột"]
+    },
+    {
+      "id": "tctd",
+      "label_vi": "Tổ chức tín dụng",
+      "symbol": "TCTD",
+      "definition": "Ngân hàng, công ty tài chính… theo Luật các tổ chức tín dụng.",
+      "sources": ["Luật các TCTD; văn bản NHNN"],
+      "banned": [],
+      "where": ["nhãn"],
+      "note": "TCTD là thuật ngữ pháp lý Việt — được dùng trần."
+    },
+    {
+      "id": "debt_group",
+      "label_vi": "Nhóm nợ",
+      "symbol": null,
+      "definition": "Phân loại nợ nhóm 1–5: đủ tiêu chuẩn, cần chú ý, dưới tiêu chuẩn, nghi ngờ, có khả năng mất vốn.",
+      "sources": ["TT11/2021/TT-NHNN; TT31/2024/TT-NHNN"],
+      "banned": ["NPL"],
+      "where": ["nhãn", "tra cứu"]
+    },
+    {
+      "id": "balance_sheet",
+      "label_vi": "Bảng cân đối kế toán",
+      "symbol": "B01-DN",
+      "definition": "Báo cáo tình hình tài chính theo chế độ kế toán DN.",
+      "sources": ["TT200/2014/TT-BTC mẫu B01-DN"],
+      "banned": ["Balance Sheet", "BS"],
+      "where": ["nhãn"]
+    },
+    {
+      "id": "income_statement",
+      "label_vi": "Báo cáo kết quả hoạt động kinh doanh",
+      "symbol": "B02-DN",
+      "definition": "Báo cáo doanh thu, chi phí, lợi nhuận kỳ.",
+      "sources": ["TT200 mẫu B02-DN"],
+      "banned": ["P&L", "Income Statement"],
+      "where": ["nhãn"]
+    },
+    {
+      "id": "cashflow_statement",
+      "label_vi": "Báo cáo lưu chuyển tiền tệ",
+      "symbol": "B03-DN",
+      "definition": "Báo cáo dòng tiền hoạt động, đầu tư, tài chính.",
+      "sources": ["TT200 mẫu B03-DN"],
+      "banned": ["Cash Flow Statement", "CFS"],
+      "where": ["nhãn"]
+    },
+    {
+      "id": "rf",
+      "label_vi": "Lãi suất phi rủi ro",
+      "symbol": "Rf",
+      "definition": "Thường lấy lợi suất trái phiếu Chính phủ kỳ hạn dài làm tham chiếu.",
+      "sources": ["Giáo trình TC DN; mô hình định giá tài sản vốn (CAPM) trong phân tích CTCK VN"],
+      "banned": ["Rf", "RF"],
+      "where": ["nhãn", "tra cứu"]
+    },
+    {
+      "id": "beta",
+      "label_vi": "Hệ số beta",
+      "symbol": "β",
+      "definition": "Đo mức biến động sinh lời cổ phiếu/DN so với thị trường.",
+      "sources": ["Giáo trình TC DN VN"],
+      "banned": ["Beta", "beta"],
+      "where": ["nhãn", "tra cứu"]
+    },
+    {
+      "id": "rd",
+      "label_vi": "Chi phí vay",
+      "symbol": "Rd",
+      "definition": "Lãi suất thực tế trên vốn vay trước/sau thuế tùy ngữ cảnh.",
+      "sources": ["Giáo trình chi phí vốn bình quân (WACC) VN"],
+      "banned": ["Rd"],
+      "where": ["nhãn", "tra cứu"]
+    },
+    {
+      "id": "re",
+      "label_vi": "Chi phí vốn chủ sở hữu",
+      "symbol": "Re",
+      "definition": "Suất sinh lời kỳ vọng của chủ sở hữu (thường ước bằng mô hình định giá tài sản vốn (CAPM)).",
+      "sources": ["Giáo trình chi phí vốn bình quân (WACC) VN"],
+      "banned": ["Re"],
+      "where": ["nhãn", "tra cứu"]
+    },
+    {
+      "id": "dv",
+      "label_vi": "Tỷ lệ nợ trên tổng vốn",
+      "symbol": "D/V",
+      "definition": "Nợ /(Nợ + vốn chủ) trong cấu trúc vốn.",
+      "sources": ["Công thức chi phí vốn bình quân (WACC) phổ biến trong tài liệu VN"],
+      "banned": ["D/V"],
+      "where": ["nhãn", "tra cứu"]
+    },
+    {
+      "id": "de",
+      "label_vi": "Tỷ lệ nợ trên vốn chủ",
+      "symbol": "D/E",
+      "definition": "Nợ phải trả trên vốn chủ sở hữu.",
+      "sources": ["Phân tích đòn bẩy DN VN"],
+      "banned": ["D/E"],
+      "where": ["nhãn", "tra cứu"]
+    },
+    {
+      "id": "dupont",
+      "label_vi": "Phân tích DuPont",
+      "symbol": "DuPont",
+      "definition": "Tách tỷ suất sinh lời trên vốn chủ (ROE) thành biên lợi nhuận × vòng quay tài sản × đòn bẩy tài chính.",
+      "sources": ["Giáo trình TC DN VN (chuỗi Phân tích DuPont)"],
+      "banned": ["Dupont", "DuPont alone"],
+      "where": ["nhãn", "tra cứu"],
+      "note": "Dùng «Phân tích DuPont» trên L1; ký hiệu quốc tế trong ngoặc khi cần."
+    },
+    {
+      "id": "zscore",
+      "label_vi": "Điểm Z Altman",
+      "symbol": "Z-Score",
+      "definition": "Mô hình điểm số ước khả năng khó khăn tài chính.",
+      "sources": ["Tài liệu phân tích rủi ro DN VN"],
+      "banned": ["Z-Score", "ZScore", "Altman bare"],
+      "where": ["nhãn", "tra cứu"]
+    },
+    {
+      "id": "lgd",
+      "label_vi": "Tỷ lệ tổn thất khi vỡ nợ",
+      "symbol": "LGD",
+      "definition": "Phần dư nợ ước tính không thu hồi được khi khách hàng mất khả năng trả nợ.",
+      "sources": ["Thuật ngữ quản trị rủi ro tín dụng TCTD VN (Basel hóa, tài liệu NH)"],
+      "banned": ["LGD"],
+      "where": ["tra cứu"]
+    },
+    {
+      "id": "baseline",
+      "label_vi": "Số theo nguồn",
+      "symbol": null,
+      "definition": "Giá trị gốc lấy từ hệ thống/nguồn trước khi điều chỉnh tay.",
+      "sources": ["Quy trình KTT: số nguồn / số điều chỉnh"],
+      "banned": ["baseline", "Baseline"],
+      "where": ["nhãn"]
+    },
+    {
+      "id": "override",
+      "label_vi": "Số điều chỉnh",
+      "symbol": null,
+      "definition": "Giá trị CFO/KTT chỉnh so với số theo nguồn (ghi rõ lý do).",
+      "sources": ["Quy trình đối chiếu số liệu DN VN"],
+      "banned": ["override", "Override"],
+      "where": ["nhãn"]
+    },
+    {
+      "id": "publish_draft",
+      "label_vi": "Phát hành nháp",
+      "symbol": null,
+      "definition": "Đưa số nháp cho màn quyết định đọc; chưa phải chốt sổ / chứng nhận chính thức.",
+      "sources": ["Quy trình chốt số kỳ kế toán VN"],
+      "banned": ["Publish", "PublishedDraft", "publish draft"],
+      "where": ["nút", "trạng thái"]
+    },
+    {
+      "id": "cert",
+      "label_vi": "Đã chốt số",
+      "symbol": null,
+      "definition": "Kỳ đã khóa sổ minh họa (không đồng nghĩa chứng nhận pháp lý bên ngoài).",
+      "sources": ["Nghiệp vụ khóa sổ / chốt kỳ kế toán"],
+      "banned": ["CERT", "TruthStore"],
+      "where": ["trạng thái"]
+    },
+    {
+      "id": "sync",
+      "label_vi": "Đồng bộ",
+      "symbol": null,
+      "definition": "Lấy lại số từ nguồn (feed NH, ERP…) và cập nhật ngày tham chiếu.",
+      "sources": ["MISA/FAST: đồng bộ dữ liệu; NH điện tử DN"],
+      "banned": ["Sync", "Feed bare"],
+      "where": ["nút"]
+    },
+    {
+      "id": "import",
+      "label_vi": "Nạp dữ liệu",
+      "symbol": null,
+      "definition": "Đưa tệp/sao kê vào hệ thống ở trạng thái nháp.",
+      "sources": ["MISA: nhập khẩu / nạp dữ liệu"],
+      "banned": ["Import"],
+      "where": ["nút"]
+    },
+    {
+      "id": "export",
+      "label_vi": "Xuất dữ liệu",
+      "symbol": null,
+      "definition": "Tải bảng/báo cáo ra tệp để lưu hoặc gửi.",
+      "sources": ["MISA: xuất khẩu báo cáo Excel"],
+      "banned": ["Export"],
+      "where": ["nút"]
+    },
+    {
+      "id": "unmatched",
+      "label_vi": "Chưa khớp",
+      "symbol": null,
+      "definition": "Giao dịch ngân hàng chưa đối ứng được với chứng từ sổ.",
+      "sources": ["Đối chiếu sao kê NH; MISA đối trừ chứng từ"],
+      "banned": ["unmatched", "Unmatched"],
+      "where": ["trạng thái", "hàng đợi"]
+    },
+    {
+      "id": "match",
+      "label_vi": "Đã khớp",
+      "symbol": null,
+      "definition": "Giao dịch đã đối ứng với chứng từ.",
+      "sources": ["Đối chiếu sao kê / đối trừ chứng từ"],
+      "banned": ["Match", "matched bare as status EN"],
+      "where": ["trạng thái"]
+    },
+    {
+      "id": "watch",
+      "label_vi": "Theo dõi",
+      "symbol": null,
+      "definition": "Trạng thái cảnh báo cần theo dõi, chưa tới mức chặn.",
+      "sources": ["Nhãn trạng thái trên phần mềm kế toán VN"],
+      "banned": ["Watch", "WATCH"],
+      "where": ["trạng thái"]
+    },
+    {
+      "id": "ok_status",
+      "label_vi": "Đạt",
+      "symbol": null,
+      "definition": "Đã thỏa điều kiện kiểm tra.",
+      "sources": ["Nhãn trạng thái VN trên ERP"],
+      "banned": ["OK", "Map OK"],
+      "where": ["trạng thái"]
+    },
+    {
+      "id": "live",
+      "label_vi": "Trực tiếp",
+      "symbol": null,
+      "definition": "Số đang hiệu lực / đang xem (không phải bản xem trước).",
+      "sources": ["Cách gọi vận hành hệ thống VN"],
+      "banned": ["live", "Live"],
+      "where": ["nhãn"]
+    },
+    {
+      "id": "preview",
+      "label_vi": "Xem trước",
+      "symbol": null,
+      "definition": "Kết quả thử chưa lưu / chưa phát hành nháp.",
+      "sources": ["Nhãn UX phần mềm VN"],
+      "banned": ["preview", "Preview"],
+      "where": ["nhãn"]
+    },
+    {
+      "id": "decision",
+      "label_vi": "Quyết định",
+      "symbol": null,
+      "definition": "Màn hỗ trợ quyết định nghiệp vụ (không phải quyết định pháp lý).",
+      "sources": ["Ngôn ngữ quản trị DN VN"],
+      "banned": ["Decision bare"],
+      "where": ["nhãn"]
+    },
+    {
+      "id": "position",
+      "label_vi": "Vị thế số",
+      "symbol": null,
+      "definition": "Bảng số chính tại ngày tham chiếu đang xem.",
+      "sources": ["Quy ước sản phẩm (đã thống nhất VN)"],
+      "banned": ["Position bare"],
+      "where": ["nhãn"]
+    },
+    {
+      "id": "materiality",
+      "label_vi": "Ngưỡng trọng yếu",
+      "symbol": null,
+      "definition": "Mức lệch cho phép trước khi cảnh báo/chặn phát hành nháp.",
+      "sources": ["Kiểm toán / KTT VN: mức trọng yếu"],
+      "banned": ["materiality", "mat bare EN"],
+      "where": ["nhãn"]
+    },
+    {
+      "id": "util",
+      "label_vi": "Tỷ lệ sử dụng hạn mức",
+      "symbol": null,
+      "definition": "Dư nợ / hạn mức được cấp.",
+      "sources": ["Báo cáo hạn mức tín dụng NHTM"],
+      "banned": ["util", "utilization", "Util"],
+      "where": ["cột"]
+    },
+    {
+      "id": "vb11",
+      "label_vi": "Tỷ trọng dư nợ theo tổ chức tín dụng",
+      "symbol": "VB-11",
+      "definition": "Chỉ tiêu nội bộ theo dõi phân bổ dư nợ/hạn mức theo từng TCTD (mã biểu).",
+      "sources": ["Quy ước biểu nội bộ sản phẩm — giải thích tại nơi tra cứu"],
+      "banned": ["VB-11 bare", "VB11"],
+      "where": ["nhãn", "tra cứu"]
+    },
+    {
+      "id": "queue",
+      "label_vi": "Hàng đợi việc",
+      "symbol": null,
+      "definition": "Danh sách lỗi / chưa khớp / quá hạn cần xử lý.",
+      "sources": ["UX vận hành kế toán"],
+      "banned": ["queue", "Queue"],
+      "where": ["nhãn"]
+    },
+    {
+      "id": "draft",
+      "label_vi": "Nháp",
+      "symbol": null,
+      "definition": "Bản chưa chốt số.",
+      "sources": ["Nghiệp vụ kế toán: chứng từ nháp"],
+      "banned": ["Draft"],
+      "where": ["trạng thái"]
+    },
+    {
+      "id": "fixture",
+      "label_vi": "Bộ số minh họa",
+      "symbol": null,
+      "definition": "Dữ liệu mẫu để trình diễn (không phải số thật đã kiểm toán).",
+      "sources": ["Ghi chú minh họa sản phẩm"],
+      "banned": ["fixture", "Fixture"],
+      "where": ["chú thích"]
+    },
+    {
+      "id": "mock",
+      "label_vi": "Minh họa",
+      "symbol": null,
+      "definition": "Thao tác/giả lập không ghi hệ thống thật.",
+      "sources": ["Nhãn sản phẩm"],
+      "banned": ["mock", "Mock"],
+      "where": ["chú thích"]
+    },
+    {
+      "id": "sandbox",
+      "label_vi": "Môi trường thử",
+      "symbol": null,
+      "definition": "Chạy thử công thức/kịch bản không ảnh hưởng số chính thức.",
+      "sources": ["Thuật ngữ CNTT-KT VN"],
+      "banned": ["sandbox", "Sandbox"],
+      "where": ["nhãn"]
+    },
+    {
+      "id": "pipeline",
+      "label_vi": "Chuỗi xử lý",
+      "symbol": null,
+      "definition": "Các bước nguồn → chuẩn hóa → kiểm tra → phát hành nháp.",
+      "sources": ["Quy trình dữ liệu DN"],
+      "banned": ["pipeline", "Pipeline"],
+      "where": ["nhãn"]
+    },
+    {
+      "id": "schema",
+      "label_vi": "Ánh xạ trường",
+      "symbol": null,
+      "definition": "Ghép cột tệp nguồn với chỉ tiêu chuẩn trong hệ thống.",
+      "sources": ["MISA/FAST nhập khẩu — ánh xạ cột"],
+      "banned": ["schema", "Schema"],
+      "where": ["nhãn"]
+    },
+    {
+      "id": "recon",
+      "label_vi": "Đối chiếu",
+      "symbol": null,
+      "definition": "So khớp số sổ với sao kê / nguồn ngoài.",
+      "sources": ["Đối chiếu ngân hàng; MISA đối trừ"],
+      "banned": ["recon", "Recon"],
+      "where": ["nhãn"]
+    },
+    {
+      "id": "paramops",
+      "label_vi": "Tham số nuôi quyết định",
+      "symbol": null,
+      "definition": "Tham số cấu hình (chi phí vốn bình quân (WACC), ngưỡng…) mà màn quyết định đọc.",
+      "sources": ["Quy ước sản phẩm"],
+      "banned": ["ParamOps"],
+      "where": ["chú thích"]
+    },
+    {
+      "id": "draft_ok",
+      "label_vi": "Nháp đạt",
+      "symbol": null,
+      "definition": "Bản nháp đã qua kiểm tra nội bộ, chưa chốt số.",
+      "sources": ["Quy trình chứng từ nháp trên phần mềm kế toán VN"],
+      "banned": ["draft-ok", "draft_ok", "Draft-OK"],
+      "where": ["trạng thái"]
+    },
+    {
+      "id": "npl",
+      "label_vi": "Nợ xấu",
+      "symbol": "NPL",
+      "definition": "Dư nợ thuộc nhóm nợ có chất lượng thấp theo phân loại của tổ chức tín dụng / NHNN.",
+      "sources": ["Thông tư NHNN về phân loại nợ; báo cáo NHTM VN"],
+      "banned": ["NPL"],
+      "where": ["nhãn", "tra cứu"]
+    },
+    {
+      "id": "source_class",
+      "label_vi": "Phân loại nguồn",
+      "symbol": null,
+      "definition": "Nhóm nguồn số (BCTC, sao kê, desk…).",
+      "sources": ["Quy ước sản phẩm"],
+      "banned": ["sourceClass"],
+      "where": ["chú thích"]
+    }
+  ]
+}

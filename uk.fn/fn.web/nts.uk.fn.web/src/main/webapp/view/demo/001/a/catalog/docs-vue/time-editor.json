@@ -1,0 +1,32 @@
+{
+  "pageId": "time-editor",
+  "tag": "nts-time-editor",
+  "steps": [
+    {
+      "title": "v-model HH:mm",
+      "desc": "Chuỗi thời gian"
+    }
+  ],
+  "script": "import { ref, computed } from 'vue';\n\nconst dateVal = ref('2026/06/08');\nconst durationVal = ref('09:30');\nconst clockVal = ref('14:05:00');\nconst yearMonthVal = ref('2026/06');\nconst yearVal = ref('2026');\nconst fiscalYearVal = ref('2026');\nconst enable = ref(true);\nconst readonly = ref(false);\nconst required = ref(false);",
+  "template": "<nts-time-editor v-model=\"duration\" input-format=\"time\" :enable=\"enable\" />\n<nts-time-editor v-model=\"clock\" input-format=\"H:mm:ss\" />\n<nts-time-editor v-model=\"year\" mode=\"year\" required />\n<nts-time-editor v-model=\"fiscal\" mode=\"fiscal\" required />\n\n<!-- For dates use nts-date-picker -->\n<nts-date-picker v-model=\"date\" />",
+  "props": [
+    {
+      "name": "v-model",
+      "type": "string",
+      "desc": "HH:mm"
+    },
+    {
+      "name": ":enable",
+      "type": "boolean",
+      "default": "true",
+      "desc": "Cho phép tương tác"
+    }
+  ],
+  "events": [
+    {
+      "name": "update:modelValue",
+      "desc": "Giờ thay đổi"
+    }
+  ],
+  "expose": []
+}

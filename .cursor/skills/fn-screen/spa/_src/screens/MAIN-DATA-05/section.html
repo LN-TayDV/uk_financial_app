@@ -1,0 +1,166 @@
+<section class="screen-section dd-unified" data-dd-role="intake" data-fin="FIN021" id="MAIN-DATA-05">
+<header class="topbar">
+<div class="crumbs"><strong>Công ty TNHH Demo ABC</strong> · Nạp dữ liệu → Tham số</div>
+<div class="right">
+<a class="badge badge-muted" href="#SET-SYS-05" title="Đổi kỳ">2026-Q2 ✎</a>
+<span class="badge badge-cert">Minh họa</span>
+</div>
+</header>
+<main class="content">
+<header class="dd-header">
+<p class="dd-header__kicker">Lớp Intake · Drivers vận hành</p>
+<h1>Giả định &amp; kế hoạch — lịch vay và chi định kỳ đủ feed CF-02 chưa?</h1>
+</header>
+<p class="fd-sec-ctx">Giả định vận hành — lịch trả nợ vay và chi định kỳ nuôi xem trước CF-02 Chi chắc 13 tuần. Nạp nháp ≠ chốt quyết định.</p>
+<div aria-label="Vùng 1 — Chức năng màn" class="fd-sec-fetch import-bar fd-zone1 fd-top-actions" data-fd-zone="1" role="toolbar">
+<label class="fd-sec-field">
+<span class="fd-sec-label">Kỳ tham chiếu</span>
+<select id="data05-period"><option value="2026-Q2">2026-Q2</option><option value="2026-Q1">2026-Q1</option></select>
+</label>
+<button class="btn btn-primary" data-fd-action="import" id="data05-btn-import" type="button">Nạp drivers</button>
+<button class="btn" data-fd-action="add-row" id="data05-btn-add" type="button">Thêm dòng</button>
+<button class="btn" data-fd-action="validate" id="data05-btn-validate" type="button">Kiểm tra</button>
+<button class="btn" data-fd-action="export" id="data05-btn-export" type="button">Xuất</button>
+<button class="btn" data-fd-action="publish-draft" disabled="" id="data05-btn-publish" type="button">Phát hành nháp nháp drivers</button>
+<a class="btn" href="#MAIN-CF-02">Mở CF-02</a>
+<span class="toolbar-note">kỳ <strong id="data05-period-chip">2026-Q2</strong> · trạng thái <span class="badge badge-warn" id="data05-state-chip">Chưa nạp</span></span>
+<span aria-live="polite" class="badge badge-muted" id="data05-zone1-status" style="display:none"></span>
+</div>
+<div class="kpis" id="data05-kpis">
+<div class="kpi"><div class="lbl">HĐ vay due</div><div class="val neg" id="data05-kpi-due">—</div></div>
+<div class="kpi"><div class="lbl">Chi định kỳ/tháng</div><div class="val" id="data05-kpi-recur">—</div></div>
+<div class="kpi"><div class="lbl">Chi chắc 13W</div><div class="val" id="data05-kpi-certain">—</div></div>
+<div class="kpi"><div class="lbl">Dòng hợp lệ</div><div class="val" id="data05-kpi-valid">—</div></div>
+<div class="kpi"><div class="lbl">Cổng nháp</div><div class="val" id="data05-kpi-gate"><span class="badge badge-warn">Chặn</span></div></div>
+</div>
+<p class="toolbar-note" id="data05-feed-preview"><strong>Nuôi quyết định:</strong> MAIN-CF-02 đọc chi chắc 13 tuần — <a href="#MAIN-CF-02">mở Tiền &amp; thanh khoản CF-02</a>.</p>
+<aside aria-label="Kết luận drivers" class="fd-primary-focus" style="margin-bottom:0.75rem">
+<p class="fd-primary-focus__belong">Việc cần làm</p>
+<h3 class="fd-primary-focus__title" id="data05-focus-title">Drivers chi tiết chưa đủ sạch cho CF-02</h3>
+<div class="fd-primary-focus__body" id="data05-focus-body">
+<ol class="fd-focus-list"><li>Rà lịch vay đến hạn trong 13 tuần tới — ưu tiên khoản lãi/gốc lớn.</li><li>Bật/tắt chi định kỳ phù hợp với kịch bản dự báo.</li><li>Đồng bộ feed CF-02 sau khi chỉnh drivers.</li><li>Mở MAIN-CF-02 khi hàng đợi sạch.</li></ol>
+</div>
+</aside>
+<div class="tabs" id="data05-tabs" role="tablist">
+<button class="tab active" data-tab="lichvay" id="data05-tab-loan" type="button">Lịch vay</button>
+<button class="tab" data-tab="chidinhky" id="data05-tab-recur" type="button">Chi định kỳ</button>
+<button class="tab" data-tab="feed" id="data05-tab-feed" type="button">Feed CF-02</button>
+</div>
+<div class="panel show" id="panel-lichvay">
+<section aria-label="Lịch vay" class="dd-section fd-l1-board">
+<h2 class="dd-section__title">Lịch trả nợ vay</h2>
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>Bảng dữ liệu</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap">
+<table class="data" id="data05-loan-table">
+<thead><tr><th>HĐ vay</th><th>NH</th><th>Ngày đến hạn</th><th>Gốc (tỷ)</th><th>Lãi (tỷ)</th><th>Trạng thái</th><th></th></tr></thead>
+<tbody id="data05-loan-body"></tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<div class="panel" id="panel-chidinhky">
+<section aria-label="Chi định kỳ" class="dd-section fd-l1-board">
+<h2 class="dd-section__title">Chi định kỳ</h2>
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>Bảng dữ liệu</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap">
+<table class="data" id="data05-recur-table">
+<thead><tr><th>Tên khoản chi</th><th>Số tiền (tỷ)</th><th>Ngày/tháng</th><th>Bật</th><th></th></tr></thead>
+<tbody id="data05-recur-body"></tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<div class="panel" id="panel-feed">
+<section aria-label="Feed CF-02" class="dd-section fd-l1-board">
+<h2 class="dd-section__title">Feed chi chắc 13 tuần</h2>
+<div class="split fd-viz-pair">
+<div class="fd-viz-pair__table">
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>Bảng dữ liệu</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap"><table class="data">
+<thead><tr><th>Tuần</th><th>Từ vay (tỷ)</th><th>Từ ĐK (tỷ)</th><th>Tổng chi chắc</th></tr></thead>
+<tbody id="data05-week-body"></tbody>
+</table></div></div></div>
+</div>
+<div class="fd-viz-pair__chart">
+<p class="toolbar-note" style="margin:0 0 0.35rem">Chi chắc 13 tuần (tỷ ₫)</p>
+<div class="chart-box" style="min-height:260px;height:260px"><div aria-label="Biểu đồ chi chắc 13W" class="chart-host" id="ech-data05-feed" role="img" style="height:260px"></div></div>
+</div>
+</div>
+</div>
+</section>
+<section aria-label="Hàng đợi drivers" class="dd-section fd-l1-board">
+<h2 class="dd-section__title">Hàng đợi lỗi drivers</h2>
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>Hàng đợi lỗi drivers</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap"><table class="data">
+<thead><tr><th>Loại</th><th>Đối tượng</th><th>Chi tiết</th><th>Trạng thái</th><th></th></tr></thead>
+<tbody id="data05-queue-body"></tbody>
+</table></div></div></div>
+<div class="fd-panel-host" data-fd-modal="import-drivers" data-fd-size="lg" data-fd-title="Nạp lịch vay / chi định kỳ" hidden="" id="data05-modal-import">
+<div class="fd-panel-body">
+
+
+<p class="toolbar-note"><span class="badge badge-source">B drivers</span> · xem trước 12 dòng · Nạp nháp ≠ Đã chốt số</p>
+<div class="fd-sec-drop dropzone" id="data05-dropzone">
+<div class="dropzone-text">Kéo thả · <button class="btn btn-ghost" id="data05-file-pick" type="button">chọn file</button> · .xlsx/.json</div>
+<input accept=".xlsx,.xls,.json,.csv" hidden="" id="data05-file-input" type="file"/>
+</div>
+<p class="toolbar-note" id="data05-import-file-label">Bộ mẫu minh họa 12 dòng</p>
+<div class="banner-warn" id="data05-import-errors">1 lỗi: dòng 3 — thiếu mã HĐ vay</div>
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>Bảng dữ liệu</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap" style="max-height:240px;overflow:auto">
+<table class="data">
+<thead><tr><th>#</th><th>Loại</th><th>Mã/Tên</th><th>Số tiền</th><th>Kiểm tra</th></tr></thead>
+<tbody id="data05-import-preview"></tbody>
+</table>
+</div></div></div>
+<div class="btn-row" style="margin-top:0.75rem">
+<button class="btn" data-fd-stay="1" id="data05-import-cancel" type="button">Hủy</button>
+<button class="btn" id="data05-import-validate" type="button">Chạy kiểm tra</button>
+<button class="btn btn-primary" id="data05-import-confirm" type="button">Nạp nháp (+11 dòng)</button>
+</div>
+</div>
+</div>
+<div class="fd-panel-host" data-fd-modal="export-drivers" data-fd-size="md" data-fd-title="Xuất drivers" hidden="" id="data05-modal-export">
+<div class="fd-panel-body">
+
+
+<div class="field"><label>Phạm vi</label>
+<select id="data05-export-scope">
+<option value="both">Lịch vay + Chi ĐK</option>
+<option value="loan">Chỉ lịch vay</option>
+<option value="recur">Chỉ chi định kỳ</option>
+<option value="feed">Feed 13W</option>
+</select>
+</div>
+<p class="toolbar-note" id="data05-export-preview">—</p>
+<div class="btn-row" style="margin-top:0.75rem">
+<button class="btn" data-fd-stay="1" id="data05-export-cancel" type="button">Hủy</button>
+<button class="btn btn-primary" id="data05-export-download" type="button">Tải Excel (minh họa)</button>
+</div>
+</div>
+</div>
+<div class="fd-panel-host" data-fd-modal="add-row" data-fd-size="md" data-fd-title="Thêm dòng driver" hidden="" id="data05-modal-add">
+<div class="fd-panel-body">
+
+
+<div class="field"><label>Loại</label>
+<select id="data05-add-kind"><option value="loan">Lịch vay</option><option value="recur">Chi định kỳ</option></select>
+</div>
+<div class="field"><label>Mã / Tên</label><input id="data05-add-name" placeholder="VD: VAY-2025-01" type="text"/></div>
+<div class="field"><label>Số tiền (tỷ)</label><input id="data05-add-amt" min="0" step="0.1" type="number" value="1"/></div>
+<div class="btn-row" style="margin-top:0.75rem">
+<button class="btn" data-fd-stay="1" id="data05-add-cancel" type="button">Hủy</button>
+<button class="btn btn-primary" id="data05-add-confirm" type="button">Thêm nháp</button>
+</div>
+</div>
+</div>
+<div class="fd-panel-host" data-fd-size="lg" data-fd-title="Kiểm tra drivers (GE-style)" hidden="" id="data05-modal-check">
+<div class="fd-panel-body">
+
+
+<div class="fd-ig-grid"><div class="fd-ig-grid__caption"><span>Bảng dữ liệu</span><div class="fd-ig-grid__tools"></div></div><div class="fd-ig-grid__body"><div class="table-wrap">
+<table class="data">
+<thead><tr><th>Quy tắc</th><th>Kỳ vọng</th><th>Thực tế</th><th>Kết quả</th></tr></thead>
+<tbody id="data05-check-body"></tbody>
+</table>
+</div></div></div>
+<div class="btn-row"><button class="btn" data-fd-stay="1" id="data05-check-close" type="button">Đóng</button></div>
+</div>
+</div>
+</main>
+</section>

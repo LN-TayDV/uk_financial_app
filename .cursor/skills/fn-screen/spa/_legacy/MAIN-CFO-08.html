@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MAIN-CFO-08 — Hoạch định tăng trưởng &amp; Dự phóng</title>
+  <link rel="stylesheet" href="../_shared/app-ui.css" />
+  <style>
+    .panel { display: none; }
+    .panel.show { display: block; }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="logo" href="../HOME-00/index.html">Decision Analytics<small>49 màn · UI mock</small></a>
+    <div class="nav-group">Hub</div>
+    <a class="nav-item" href="../HOME-00/index.html">HOME-00</a>
+    <div class="nav-group">Phân tích CFO</div>
+    <a class="nav-item" href="../MAIN-CFO-01/index.html">MAIN-CFO-01</a>
+    <a class="nav-item" href="../MAIN-CFO-02/index.html">MAIN-CFO-02</a>
+    <a class="nav-item" href="../MAIN-CFO-03/index.html">MAIN-CFO-03</a>
+    <a class="nav-item" href="../MAIN-CFO-04/index.html">MAIN-CFO-04</a>
+    <a class="nav-item" href="../MAIN-CFO-05/index.html">MAIN-CFO-05</a>
+    <a class="nav-item" href="../MAIN-CFO-06/index.html">MAIN-CFO-06</a>
+    <a class="nav-item" href="../MAIN-CFO-07/index.html">MAIN-CFO-07</a>
+    <a class="nav-item active" href="../MAIN-CFO-08/index.html">MAIN-CFO-08</a>
+    <a class="nav-item" href="../MAIN-CFO-09/index.html">MAIN-CFO-09</a>
+    <a class="nav-item" href="../SET-CFO-01/index.html">SET-CFO-01</a>
+    <a class="nav-item" href="../SET-CFO-02/index.html">SET-CFO-02</a>
+    <a class="nav-item" href="../SET-CFO-03/index.html">SET-CFO-03</a>
+    <a class="nav-item" href="../SET-CFO-04/index.html">SET-CFO-04</a>
+    <div class="nav-group">Dòng tiền (CF)</div>
+    <a class="nav-item" href="../MAIN-CF-01/index.html">MAIN-CF-01</a>
+    <a class="nav-item" href="../MAIN-CF-02/index.html">MAIN-CF-02</a>
+    <a class="nav-item" href="../MAIN-CF-03/index.html">MAIN-CF-03</a>
+    <a class="nav-item" href="../MAIN-CF-04/index.html">MAIN-CF-04</a>
+    <a class="nav-item" href="../SET-CF-01/index.html">SET-CF-01</a>
+    <a class="nav-item" href="../SET-CF-02/index.html">SET-CF-02</a>
+    <a class="nav-item" href="../SET-CF-03/index.html">SET-CF-03</a>
+    <div class="nav-group">Công nợ (APAR)</div>
+    <a class="nav-item" href="../MAIN-APAR-01/index.html">MAIN-APAR-01</a>
+    <a class="nav-item" href="../MAIN-APAR-02/index.html">MAIN-APAR-02</a>
+    <a class="nav-item" href="../SET-APAR-01/index.html">SET-APAR-01</a>
+    <div class="nav-group">Nguồn dữ liệu (DATA)</div>
+    <a class="nav-item" href="../MAIN-DATA-01/index.html">MAIN-DATA-01</a>
+    <a class="nav-item" href="../MAIN-DATA-02/index.html">MAIN-DATA-02</a>
+    <a class="nav-item" href="../MAIN-DATA-03/index.html">MAIN-DATA-03</a>
+    <a class="nav-item" href="../MAIN-DATA-04/index.html">MAIN-DATA-04</a>
+    <a class="nav-item" href="../MAIN-DATA-05/index.html">MAIN-DATA-05</a>
+    <a class="nav-item" href="../MAIN-DATA-06/index.html">MAIN-DATA-06</a>
+    <a class="nav-item" href="../SET-DATA-01/index.html">SET-DATA-01</a>
+    <a class="nav-item" href="../SET-DATA-02/index.html">SET-DATA-02</a>
+    <a class="nav-item" href="../SET-DATA-03/index.html">SET-DATA-03</a>
+    <div class="nav-group">Công thức (FORM)</div>
+    <a class="nav-item" href="../MAIN-FORM-01/index.html">MAIN-FORM-01</a>
+    <a class="nav-item" href="../MAIN-FORM-02/index.html">MAIN-FORM-02</a>
+    <a class="nav-item" href="../SET-FORM-01/index.html">SET-FORM-01</a>
+    <a class="nav-item" href="../SET-FORM-02/index.html">SET-FORM-02</a>
+    <div class="nav-group">Quản trị số (GOV)</div>
+    <a class="nav-item" href="../MAIN-GOV-01/index.html">MAIN-GOV-01</a>
+    <a class="nav-item" href="../UI-EXPLAIN/index.html">UI-EXPLAIN</a>
+    <div class="nav-group">Cài đặt hệ thống (SYS)</div>
+    <a class="nav-item" href="../SET-SYS-01/index.html">SET-SYS-01</a>
+    <a class="nav-item" href="../SET-SYS-02/index.html">SET-SYS-02</a>
+    <a class="nav-item" href="../SET-SYS-03/index.html">SET-SYS-03</a>
+    <a class="nav-item" href="../SET-SYS-04/index.html">SET-SYS-04</a>
+    <a class="nav-item" href="../SET-SYS-05/index.html">SET-SYS-05</a>
+    <a class="nav-item" href="../SET-SYS-07/index.html">SET-SYS-07</a>
+    <div class="nav-group">Catalog</div>
+    <a class="nav-item" href="../index.html">Mục lục mocks</a>
+  </aside>
+  <div class="app">
+    <header class="topbar">
+      <div class="crumbs"><strong>Công ty TNHH Demo ABC</strong> · Phân tích CFO → Hoạch định tăng trưởng</div>
+      <div class="right">
+        <a class="badge badge-muted" href="../SET-SYS-05/index.html" title="Đổi kỳ phân tích — SET-SYS-05">2026-Q2 ✎</a>
+        <span class="badge badge-cert">CERT-2026Q2-01</span>
+        <span>CFO</span>
+      </div>
+    </header>
+    <main class="content">
+      <div class="page-title">
+        <div>
+          <h1>MAIN-CFO-08 — Hoạch định tăng trưởng &amp; Dự phóng</h1>
+          <p>EFN &amp; Pro forma (Ch.4 Ross) + Dự phóng ROE/Dupont kỳ tới — cầu nối giữa cảnh báo SGR ở CFO-01 và hạn mức tín dụng ở CFO-05</p>
+        </div>
+      </div>
+
+      <div class="tabs" id="cfo08-tabs">
+        <button class="tab active" data-tab="efn">EFN &amp; Pro forma</button>
+        <button class="tab" data-tab="dupont">Dự phóng ROE/Dupont</button>
+      </div>
+
+      <div id="panel-efn" class="panel show">
+        <div class="kpis">
+          <div class="kpi kpi-warn">
+            <div class="lbl">EFN — Nhu cầu vốn bổ sung</div>
+            <div class="val num">14.592.000.000 ₫</div>
+            <div class="delta">Tăng trưởng 8,2% &gt; SGR 7,4% (từ CFO-01) · tăng đều 8Q — bảng bên dưới</div>
+          </div>
+          <div class="kpi">
+            <div class="lbl">Doanh thu năm dự kiến (S1)</div>
+            <div class="val num">1.033.510.000.000 ₫</div>
+            <div class="delta up">+8,2% so năm gốc</div>
+          </div>
+          <div class="kpi">
+            <div class="lbl">Tỷ lệ giữ lại (b)</div>
+            <div class="val">37%</div>
+            <div class="delta">Chi trả cổ tức 63% — khớp SGR 7,4% đã tính ở CFO-01</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-h">Tham số Pro forma (%-doanh thu, Ch.4 Ross)</div>
+            <div class="card-b table-wrap">
+              <table class="data">
+                <thead><tr><th>Tham số</th><th>Giá trị</th><th>Nguồn</th></tr></thead>
+                <tbody>
+                  <tr><td>Doanh thu năm gốc (S0)</td><td class="num">955.000.000.000 ₫</td><td>BCTC 4 quý gần nhất</td></tr>
+                  <tr><td>Tăng trưởng doanh thu dự kiến (Δ%)</td><td>8,2%</td><td>= tăng trưởng DT thực tế YoY, CFO-01</td></tr>
+                  <tr><td>Tài sản / Doanh thu (A/S)</td><td>68,7%</td><td>BCTC — tài sản biến động theo DT</td></tr>
+                  <tr><td>Nợ ngắn hạn tự phát sinh / Doanh thu (L/S)</td><td>10,0%</td><td>Phải trả người bán + phải trả khác</td></tr>
+                  <tr><td>Biên lợi nhuận ròng (PM)</td><td>8,2%</td><td>= Biên LN ròng, CFO-01</td></tr>
+                  <tr><td>Tỷ lệ chi trả cổ tức (d)</td><td>63%</td><td>Chính sách cổ tức hiện hành — xem CFO-09</td></tr>
+                  <tr><td>Biến điều chỉnh (The Plug)</td><td>Vay ngắn hạn bổ sung</td><td>Chọn — hoặc "Giảm tiền mặt"</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-h">Độ nhạy EFN theo tăng trưởng doanh thu</div>
+            <div class="card-b table-wrap">
+              <table class="data">
+                <thead><tr><th>Tăng trưởng DT</th><th>EFN</th><th>Diễn giải</th></tr></thead>
+                <tbody>
+                  <tr><td>5,0%</td><td class="pos num">−2.391.000.000 ₫</td><td>Thừa vốn — dưới SGR</td></tr>
+                  <tr><td>7,4% (SGR — CFO-01)</td><td class="num">≈ 0 ₫</td><td>Vùng cân bằng — tự tài trợ đủ bằng lợi nhuận giữ lại</td></tr>
+                  <tr style="background:#fffaeb"><td><strong>8,2% (hiện tại)</strong></td><td class="neg num"><strong>+14.592.000.000 ₫</strong></td><td>Cần huy động vốn ngoài</td></tr>
+                  <tr><td>10,0%</td><td class="neg num">+24.196.000.000 ₫</td><td>Nhu cầu vốn tăng nhanh</td></tr>
+                  <tr><td>15,0%</td><td class="neg num">+50.769.000.000 ₫</td><td>Cần kế hoạch vốn dài hạn</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card-b" style="padding-top:0">
+              <p class="toolbar-note">EFN = (A/S)·ΔS − (L/S)·ΔS − PM·S1·(1−d). Ở mức tăng trưởng bằng SGR, EFN gần như bằng 0 — đúng định nghĩa "tăng trưởng bền vững" đã cảnh báo ở MAIN-CFO-01.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:0.85rem">
+          <div class="card-h">EFN thực tế theo kỳ (8Q) <span class="badge badge-muted">back-compute từ chênh lệch SGR vs tăng trưởng thực, CFO-01</span></div>
+          <div class="card-b table-wrap">
+            <table class="data">
+              <thead><tr><th>Kỳ</th><th>24Q3</th><th>24Q4</th><th>25Q1</th><th>25Q2</th><th>25Q3</th><th>25Q4</th><th>26Q1</th><th>26Q2</th><th style="color:var(--muted)">26Q3F</th></tr></thead>
+              <tbody>
+                <tr><td>EFN</td><td class="num">6.800.000.000</td><td class="num">8.400.000.000</td><td class="num">9.500.000.000</td><td class="num">10.900.000.000</td><td class="num">12.100.000.000</td><td class="num">13.000.000.000</td><td class="num">13.800.000.000</td><td class="num"><strong>14.592.000.000</strong></td><td class="num" style="color:var(--muted);font-style:italic">≈15.500.000.000</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="toolbar-note" style="margin-top:0.5rem">Khoảng cách vốn không phải phát sinh đột ngột trong kỳ này — đã tồn tại và mở rộng dần suốt 8 quý do tăng trưởng doanh thu thực tế liên tục vượt SGR (xem MAIN-CFO-01). Cần phương án huy động vốn dài hạn hơn là xử lý theo từng kỳ; đối chiếu dư địa tín dụng ở <a href="../MAIN-CFO-05/index.html">MAIN-CFO-05</a>.</p>
+        </div>
+
+        <div class="card" style="margin-top:0.85rem">
+          <div class="card-h">⚠ Cần huy động vốn ngoài</div>
+          <div class="card-b">
+            <p class="toolbar-note">Tăng trưởng doanh thu dự kiến (8,2%) vượt tăng trưởng bền vững (7,4%) — theo mô hình Pro forma, doanh nghiệp cần bổ sung khoảng <strong>14,6 tỷ ₫</strong> vốn ngoài lợi nhuận giữ lại để tài trợ tài sản tăng thêm mà không đổi cơ cấu vốn/chính sách cổ tức. <span class="badge badge-analysis">Phân tích</span> · <a href="../MAIN-CFO-05/index.html">→ Kiểm tra hạn mức tín dụng khả dụng (MAIN-CFO-05)</a></p>
+          </div>
+        </div>
+
+        <div class="btn-row" style="margin-top:0.85rem">
+          <button class="btn">Xuất Excel</button>
+          <a class="btn" href="../UI-EXPLAIN/index.html">? Explain EFN</a>
+          <a class="btn" href="../MAIN-CFO-01/index.html">← MAIN-CFO-01 (SGR)</a>
+        </div>
+      </div>
+
+      <div id="panel-dupont" class="panel">
+        <div class="kpis">
+          <div class="kpi kpi-ok">
+            <div class="lbl">ROE dự kiến kỳ tới</div>
+            <div class="val">19,5%</div>
+            <div class="delta up">+1,0 đ% so kỳ hiện tại (18,5%)</div>
+          </div>
+          <div class="kpi">
+            <div class="lbl">Doanh thu dự kiến 26Q3</div>
+            <div class="val num">258.500.000.000 ₫</div>
+            <div class="delta up">+8,2% so 26Q2</div>
+          </div>
+          <div class="kpi">
+            <div class="lbl">Đòn bẩy dự kiến</div>
+            <div class="val">1,58 lần</div>
+            <div class="delta">Tăng nhẹ do vay bù EFN</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-h">Bảng Dupont — Thực tế 8 kỳ + Dự kiến 26Q3</div>
+            <div class="card-b table-wrap">
+              <table class="data">
+                <thead>
+                  <tr>
+                    <th>Chỉ tiêu</th>
+                    <th>24Q3</th><th>24Q4</th><th>25Q1</th><th>25Q2</th><th>25Q3</th><th>25Q4</th><th>26Q1</th><th>26Q2</th>
+                    <th>Dự kiến 26Q3</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style="background:#f0faf5">
+                    <td><strong>ROE</strong></td>
+                    <td>14,2%</td><td>14,8%</td><td>15,1%</td><td>15,6%</td><td>16,0%</td><td>16,8%</td><td>16,4%</td><td><strong>18,5%</strong></td>
+                    <td class="num"><strong>~19,5%</strong></td>
+                  </tr>
+                  <tr>
+                    <td>Biên LN ròng</td>
+                    <td>6,8%</td><td>7,0%</td><td>7,2%</td><td>7,4%</td><td>7,5%</td><td>7,8%</td><td>7,9%</td><td>8,2%</td>
+                    <td class="num">~8,4%</td>
+                  </tr>
+                  <tr>
+                    <td>Vòng quay TS</td>
+                    <td>1,32</td><td>1,35</td><td>1,36</td><td>1,38</td><td>1,40</td><td>1,42</td><td>1,43</td><td>1,45</td>
+                    <td class="num">~1,47</td>
+                  </tr>
+                  <tr>
+                    <td>Hệ số đòn bẩy</td>
+                    <td>1,58</td><td>1,56</td><td>1,55</td><td>1,54</td><td>1,53</td><td>1,52</td><td>1,54</td><td>1,55</td>
+                    <td class="num">~1,58</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card-b" style="padding-top:0">
+              <p class="toolbar-note">Cột "Dự kiến" chiếu tiếp từ tham số Pro forma ở Tab 1 — không phải số CERT, không tính vào dải RANGE của MAIN-CFO-01.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-h">Biểu đồ ROE — Thực tế + điểm dự kiến</div>
+            <div class="card-b">
+              <div class="chart-box" style="height:200px">
+                <svg viewBox="0 0 400 180" preserveAspectRatio="none">
+                  <polyline fill="none" stroke="#0a5c45" stroke-width="2.5" points="0,140 44,130 88,124 132,116 176,108 220,96 264,90 308,78"/>
+                  <circle cx="308" cy="78" r="4" fill="#0a5c45"/>
+                  <line x1="308" y1="78" x2="360" y2="60" stroke="#0a5c45" stroke-width="2" stroke-dasharray="4,3"/>
+                  <circle cx="360" cy="60" r="5" fill="none" stroke="#0a5c45" stroke-width="2"/>
+                  <text x="360" y="50" text-anchor="middle" font-size="11" fill="#027a48" font-weight="600">~19,5%</text>
+                  <text x="308" y="98" text-anchor="middle" font-size="10" fill="#5a6577">26Q2</text>
+                  <text x="360" y="175" text-anchor="middle" font-size="10" fill="#5a6577">Dự kiến 26Q3</text>
+                </svg>
+              </div>
+              <div class="chart-legend">
+                <span><span class="dot" style="background:#0a5c45"></span>ROE thực tế</span>
+                <span><span class="dot" style="background:#0a5c45;opacity:0.5"></span>ROE dự kiến (nét đứt)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row" style="margin-top:0.85rem">
+          <button class="btn">Xuất Excel</button>
+          <a class="btn" href="../UI-EXPLAIN/index.html">? Explain ROE dự kiến</a>
+          <a class="btn" href="../MAIN-CFO-01/index.html">→ MAIN-CFO-01 (Dupont thực tế)</a>
+        </div>
+      </div>
+    </main>
+  </div>
+  <a class="doc-link" href="./SPEC.md">SPEC.md</a>
+  <script>
+    (function () {
+      var root = document.getElementById('cfo08-tabs');
+      var tabs = root.querySelectorAll('.tab');
+      var panels = {
+        efn: document.getElementById('panel-efn'),
+        dupont: document.getElementById('panel-dupont')
+      };
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () {
+          tabs.forEach(function (x) { x.classList.remove('active'); });
+          t.classList.add('active');
+          var mode = t.getAttribute('data-tab');
+          Object.keys(panels).forEach(function (k) {
+            panels[k].classList.toggle('show', k === mode);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

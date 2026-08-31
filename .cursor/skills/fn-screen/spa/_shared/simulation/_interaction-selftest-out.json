@@ -1,0 +1,186 @@
+{
+  "fails": 0,
+  "pass": 18,
+  "rows": [
+    {
+      "screen": "MAIN-CFO-04",
+      "userQuestion": "Nếu đổi kỳ thu tiền?",
+      "action": "Increase DSO 45→60",
+      "impact": "outcome updates",
+      "explanation": "business VI",
+      "result": "PASS",
+      "issue": "—",
+      "element": "DSO slider"
+    },
+    {
+      "screen": "MAIN-CFO-04",
+      "userQuestion": "Nếu đổi kỳ trả NCC?",
+      "action": "Increase DPO 30→45",
+      "impact": "outcome updates",
+      "explanation": "business VI",
+      "result": "PASS",
+      "issue": "—",
+      "element": "DPO slider"
+    },
+    {
+      "screen": "MAIN-CFO-04",
+      "userQuestion": "Nếu tăng tỷ lệ nợ/vốn?",
+      "action": "Debt 60→75%",
+      "impact": "outcome updates",
+      "explanation": "business VI",
+      "result": "PASS",
+      "issue": "—",
+      "element": "Debt slider"
+    },
+    {
+      "screen": "MAIN-CFO-04",
+      "userQuestion": "Nếu EBIT stress nặng hơn?",
+      "action": "EBIT stress −15→−30",
+      "impact": "outcome updates",
+      "explanation": "business VI",
+      "result": "PASS",
+      "issue": "—",
+      "element": "EBIT stress"
+    },
+    {
+      "screen": "MAIN-CFO-04",
+      "userQuestion": "Thuê vs mua — đổi kỳ hạn?",
+      "action": "Lease years 5→8",
+      "impact": "outcome updates",
+      "explanation": "business VI",
+      "result": "PASS",
+      "issue": "—",
+      "element": "Lease years"
+    },
+    {
+      "screen": "MAIN-CFO-04",
+      "userQuestion": "Nếu doanh thu đổi?",
+      "action": "Revenue +10%",
+      "impact": "outcome updates",
+      "explanation": "business VI",
+      "result": "PASS",
+      "issue": "—",
+      "element": "Revenue delta"
+    },
+    {
+      "screen": "MAIN-CF-02",
+      "userQuestion": "Kịch bản nào làm thanh khoản căng?",
+      "action": "Switch Cơ sở → Stress AP",
+      "impact": "outcome updates",
+      "explanation": "business VI",
+      "result": "PASS",
+      "issue": "—",
+      "element": "CF scenario tab"
+    },
+    {
+      "screen": "MAIN-APAR-01",
+      "userQuestion": "Nếu khách trả chậm thêm?",
+      "action": "Extra delay 0→15 days",
+      "impact": "outcome updates",
+      "explanation": "business VI",
+      "result": "PASS",
+      "issue": "—",
+      "element": "AR delay"
+    },
+    {
+      "screen": "MAIN-CFO-02",
+      "userQuestion": "Nếu tăng sử dụng hạn mức?",
+      "action": "Util 72→90%",
+      "impact": "outcome updates",
+      "explanation": "business VI",
+      "result": "PASS",
+      "issue": "—",
+      "element": "Credit util"
+    },
+    {
+      "screen": "MAIN-CF-01",
+      "userQuestion": "Nếu tiền vào chậm / chi tăng?",
+      "action": "Inflow delay 0→14 + expense +10%",
+      "impact": "outcome updates",
+      "explanation": "business VI",
+      "result": "PASS",
+      "issue": "—",
+      "element": "Cash position"
+    },
+    {
+      "screen": "MAIN-APAR-02",
+      "userQuestion": "Nếu phải trả dồn sớm?",
+      "action": "Pay pull 0→10 days",
+      "impact": "outcome updates",
+      "explanation": "business VI",
+      "result": "PASS",
+      "issue": "—",
+      "element": "AP pull"
+    },
+    {
+      "screen": "MAIN-CFO-05",
+      "userQuestion": "Nếu nhu cầu vốn tăng?",
+      "action": "Funding need 0→12 tỷ",
+      "impact": "outcome updates",
+      "explanation": "business VI",
+      "result": "PASS",
+      "issue": "—",
+      "element": "Funding need"
+    },
+    {
+      "screen": "SET-CFO-03",
+      "userQuestion": "Nếu tăng dùng sổ hạn mức?",
+      "action": "Facility util 40→80%",
+      "impact": "outcome updates",
+      "explanation": "business VI",
+      "result": "PASS",
+      "issue": "—",
+      "element": "Facility util"
+    },
+    {
+      "screen": "MAIN-GOV-01",
+      "userQuestion": "Điều gì đang được theo dõi?",
+      "action": "Focus sources → preview",
+      "impact": "outcome updates",
+      "explanation": "business VI",
+      "result": "PASS",
+      "issue": "—",
+      "element": "Governance focus"
+    },
+    {
+      "screen": "SET-SYS-05",
+      "userQuestion": "Đang so sánh kỳ nào?",
+      "action": "Span QoQ → YoY",
+      "impact": "outcome updates",
+      "explanation": "business VI",
+      "result": "PASS",
+      "issue": "—",
+      "element": "Period span"
+    },
+    {
+      "screen": "MAIN-CFO-04",
+      "userQuestion": "Shared state stores outcome",
+      "action": "applyToState",
+      "impact": "state stores outcome",
+      "explanation": "business VI",
+      "result": "PASS",
+      "issue": "—",
+      "element": "ScenarioState"
+    },
+    {
+      "screen": "PLATFORM",
+      "userQuestion": "Same interaction model across domains",
+      "action": "list contracts",
+      "impact": "10 screen contracts",
+      "explanation": "business VI",
+      "result": "PASS",
+      "issue": "—",
+      "element": "DomainAdapters"
+    },
+    {
+      "screen": "PLATFORM",
+      "userQuestion": "No screen-specific calculation",
+      "action": "all adapter kinds resolve",
+      "impact": "engine kinds wired",
+      "explanation": "business VI",
+      "result": "PASS",
+      "issue": "—",
+      "element": "InteractionEngine"
+    }
+  ]
+}

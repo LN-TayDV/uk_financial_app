@@ -1,0 +1,36 @@
+{
+  "pageId": "swaplist",
+  "tag": "nts-swap-list",
+  "steps": [
+    {
+      "title": "Swaplist",
+      "desc": "Chuyển mục giữa hai danh sách"
+    }
+  ],
+  "script": "import { ref, computed } from 'vue';\n\nconst selected = ref([{ code: 'E01', name: 'DepartmentA' }]);",
+  "template": "<nts-swap-list\n  v-model:left=\"left\"\n  v-model:right=\"right\"\n  primary-key=\"code\"\n  primary-text=\"name\"\n/>",
+  "props": [
+    {
+      "name": "v-model:left",
+      "type": "array",
+      "desc": "Left list"
+    },
+    {
+      "name": "v-model:right",
+      "type": "array",
+      "desc": "Right list"
+    },
+    {
+      "name": "primary-key",
+      "type": "string",
+      "desc": "ID field"
+    },
+    {
+      "name": "primary-text",
+      "type": "string",
+      "desc": "Trường hiển thị"
+    }
+  ],
+  "events": [],
+  "expose": []
+}

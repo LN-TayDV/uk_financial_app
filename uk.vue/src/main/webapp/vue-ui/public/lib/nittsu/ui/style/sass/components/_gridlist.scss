@@ -1,0 +1,189 @@
+@import "_ignitecommons.scss";
+@import "_radiobox.scss";
+
+.ui-iggrid {
+	@include iggridstyle();
+	@include iggridrowselector();
+		
+	cursor: default;
+}
+
+.nts-gridlist {
+	 /* overflow: hidden; */
+	.ui-icon-triangle-1-e {
+		display : none;
+	}
+
+	&.ui-iggrid {
+
+		&:focus {
+			border-color: $focused_color !important;
+			box-shadow: 0 0 0 2px lighten($color: $focused_color, $amount: 30);			
+		}
+
+		table {
+			&.ui-iggrid-headertable, &.ui-iggrid-table {
+				tr {
+					height: 30px;
+				}
+			}
+
+			&.ui-widget-header {
+				background-color: #6a6a6a;
+			}
+		
+			th,
+			th.ui-iggrid-header {
+				padding: 0;
+				outline: none;
+				border: 1px solid transparent;				
+			}
+
+			th.ui-widget-header {
+				//padding: 5px 0;
+				text-align: center;
+				position: relative;
+				box-sizing: border-box;
+
+				&:not(:last-child) {
+					&::after {
+						content: '';
+						display: block;
+						top: calc(50% - 8px);
+						right: 0px;
+						width: 1px;
+						height: 16px;
+						position: absolute;
+						border-right: 1px solid #EAE8F2;
+					}
+				}
+			}
+
+			
+			col[data-role="rs"],
+			th.ui-iggrid-rowselector-header,
+			th.ui-iggrid-rowselector-class {
+				width: 40px !important;
+			}
+
+			th {
+				&.ui-iggrid-rowselector-header,
+				&.ui-iggrid-rowselector-class {
+					text-align: center;
+				}
+			}
+			
+			th,
+			td {
+				.ui-igcheckbox-normal {
+					cursor: pointer;
+					outline: none;
+					width: 20px;
+					height: 20px;
+					box-sizing: border-box;
+					display: block;
+					margin-left: 10px;
+					margin-right: 10px;
+					background-color: $checkbox_back_color_off;
+
+					&::after {
+						@extend %checkbox_check_sign;
+						position: absolute;
+						top: 4px;
+						left: 3px;
+					}
+
+					&[data-chk="on"] {
+						&::after {
+							content: '';
+						}
+						background-color: $checkbox_back_color_on;
+					}
+
+					.ui-icon {
+						display: none;
+					}
+				}
+			}
+
+			div.ui-widget-header {
+				width: 100% !important;
+			}
+
+			.ui-iggrid-record {
+				tr,
+				th,
+				td {
+					padding: 0;
+					outline: none;
+					border: 1px solid transparent;
+					box-sizing: border-box;
+
+					&:not(.ui-iggrid-rowselector-class) {
+						//padding: 7px 5px;
+					}
+				}
+
+				th,
+				td {
+					position: relative;
+
+					&:not(:last-child) {
+						&::after {
+							content: '';
+							display: block;
+							top: calc(50% - 8px);
+							right: 0px;
+							width: 1px;
+							height: 16px;
+							position: absolute;
+							border-right: 1px solid #EAE8F2;
+						}
+					}
+				}
+
+				.ui-state-hover {
+					background: $hover_row_back_color;
+				}
+
+				.ui-state-active {
+					background: $active_row_back_color;
+				}
+			}
+
+			.row-disable {
+				background-color: #CCC;
+			}
+
+			// div[id$=_scrollContainer] {
+			//	 width: 17px !important;
+			// }
+		}
+	}
+}
+
+.ui-iggrid .nts-gridlist tbody td {
+   white-space: pre; 
+}
+
+.ui-iggrid-tooltip {
+  /* max-width: 500px !important; */
+  display: table;
+  max-width: none !important;
+}
+
+
+/* fix for header column width not map with column width in body */
+.ui-iggrid-headertable {
+  max-width: 100% !important;
+}
+.nts-gridlist {
+  .ui-iggrid-tooltip {
+    background: #ffc !important;
+    border: solid 1px #b85 !important;
+    padding: 5px !important;
+    z-index: 120100 !important;
+    word-break: break-all;
+    max-width: 50vw;
+  }
+}

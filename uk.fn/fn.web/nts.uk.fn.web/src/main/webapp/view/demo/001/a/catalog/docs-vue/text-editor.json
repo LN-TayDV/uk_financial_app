@@ -1,0 +1,87 @@
+{
+  "pageId": "text-editor",
+  "tag": "nts-text-editor",
+  "steps": [
+    {
+      "title": "v-model",
+      "desc": "Gắn giá trị chuỗi"
+    },
+    {
+      "title": "constraint",
+      "desc": "primitiveValue hoặc { maxLength }"
+    },
+    {
+      "title": "validate",
+      "desc": "keyup / blur / ref.validate()"
+    }
+  ],
+  "script": "import { ref } from 'vue';\n\nconst value = ref('');\nconst editorRef = ref(null);\n\nconst onSave = () => {\n  editorRef.value?.validate();\n  if (editorRef.value?.hasError?.()) return;\n};",
+  "template": "<nts-text-editor\n  ref=\"editorRef\"\n  v-model=\"value\"\n  name=\"Employee code\"\n  constraint=\"EmployeeCode\"\n  :required=\"true\"\n  @validate=\"onValidate\"\n/>",
+  "props": [
+    {
+      "name": "v-model",
+      "type": "string",
+      "desc": "Giá trị nhập"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "desc": "Tên trường (text lỗi)"
+    },
+    {
+      "name": "constraint",
+      "type": "string | { maxLength }",
+      "desc": "Tên constraint hoặc chỉ maxLength"
+    },
+    {
+      "name": ":required",
+      "type": "boolean",
+      "desc": "Bắt buộc (MsgB_1)"
+    },
+    {
+      "name": ":checkInputAny",
+      "type": "boolean",
+      "desc": "Kiểm tra Any toàn chiều rộng"
+    },
+    {
+      "name": ":enable",
+      "type": "boolean",
+      "default": "true",
+      "desc": "Cho phép tương tác"
+    },
+    {
+      "name": ":readonly",
+      "type": "boolean",
+      "desc": "Chỉ đọc"
+    },
+    {
+      "name": ":immediateValidate",
+      "type": "boolean",
+      "desc": "Giống KO immediateValidate"
+    },
+    {
+      "name": ":error",
+      "type": "boolean",
+      "desc": "Trạng thái lỗi bên ngoài"
+    }
+  ],
+  "events": [
+    {
+      "name": "update:modelValue",
+      "desc": "Giá trị thay đổi"
+    },
+    {
+      "name": "change",
+      "desc": "Giá trị ghi nhận sau blur"
+    },
+    {
+      "name": "validate",
+      "desc": "Kết quả validation (valid: boolean)"
+    }
+  ],
+  "expose": [
+    "validate()",
+    "hasError()",
+    "getInputElement()"
+  ]
+}

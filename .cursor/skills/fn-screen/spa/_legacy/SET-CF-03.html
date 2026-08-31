@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SET-CF-03 — TCTD được cấp phép giao dịch phái sinh ngoại hối</title>
+  <link rel="stylesheet" href="../_shared/app-ui.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="logo" href="../HOME-00/index.html">Decision Analytics<small>49 màn · UI mock</small></a>
+    <div class="nav-group">Hub</div>
+    <a class="nav-item" href="../HOME-00/index.html">HOME-00</a>
+    <div class="nav-group">Phân tích CFO</div>
+    <a class="nav-item" href="../MAIN-CFO-01/index.html">MAIN-CFO-01</a>
+    <a class="nav-item" href="../MAIN-CFO-02/index.html">MAIN-CFO-02</a>
+    <a class="nav-item" href="../MAIN-CFO-03/index.html">MAIN-CFO-03</a>
+    <a class="nav-item" href="../MAIN-CFO-04/index.html">MAIN-CFO-04</a>
+    <a class="nav-item" href="../MAIN-CFO-05/index.html">MAIN-CFO-05</a>
+    <a class="nav-item" href="../MAIN-CFO-06/index.html">MAIN-CFO-06</a>
+    <a class="nav-item" href="../MAIN-CFO-07/index.html">MAIN-CFO-07</a>
+    <a class="nav-item" href="../MAIN-CFO-08/index.html">MAIN-CFO-08</a>
+    <a class="nav-item" href="../MAIN-CFO-09/index.html">MAIN-CFO-09</a>
+    <a class="nav-item" href="../SET-CFO-01/index.html">SET-CFO-01</a>
+    <a class="nav-item" href="../SET-CFO-02/index.html">SET-CFO-02</a>
+    <a class="nav-item" href="../SET-CFO-03/index.html">SET-CFO-03</a>
+    <a class="nav-item" href="../SET-CFO-04/index.html">SET-CFO-04</a>
+    <div class="nav-group">Dòng tiền (CF)</div>
+    <a class="nav-item" href="../MAIN-CF-01/index.html">MAIN-CF-01</a>
+    <a class="nav-item" href="../MAIN-CF-02/index.html">MAIN-CF-02</a>
+    <a class="nav-item" href="../MAIN-CF-03/index.html">MAIN-CF-03</a>
+    <a class="nav-item" href="../MAIN-CF-04/index.html">MAIN-CF-04</a>
+    <a class="nav-item" href="../SET-CF-01/index.html">SET-CF-01</a>
+    <a class="nav-item" href="../SET-CF-02/index.html">SET-CF-02</a>
+    <a class="nav-item active" href="../SET-CF-03/index.html">SET-CF-03</a>
+    <div class="nav-group">Công nợ (APAR)</div>
+    <a class="nav-item" href="../MAIN-APAR-01/index.html">MAIN-APAR-01</a>
+    <a class="nav-item" href="../MAIN-APAR-02/index.html">MAIN-APAR-02</a>
+    <a class="nav-item" href="../SET-APAR-01/index.html">SET-APAR-01</a>
+    <div class="nav-group">Nguồn dữ liệu (DATA)</div>
+    <a class="nav-item" href="../MAIN-DATA-01/index.html">MAIN-DATA-01</a>
+    <a class="nav-item" href="../MAIN-DATA-02/index.html">MAIN-DATA-02</a>
+    <a class="nav-item" href="../MAIN-DATA-03/index.html">MAIN-DATA-03</a>
+    <a class="nav-item" href="../MAIN-DATA-04/index.html">MAIN-DATA-04</a>
+    <a class="nav-item" href="../MAIN-DATA-05/index.html">MAIN-DATA-05</a>
+    <a class="nav-item" href="../MAIN-DATA-06/index.html">MAIN-DATA-06</a>
+    <a class="nav-item" href="../SET-DATA-01/index.html">SET-DATA-01</a>
+    <a class="nav-item" href="../SET-DATA-02/index.html">SET-DATA-02</a>
+    <a class="nav-item" href="../SET-DATA-03/index.html">SET-DATA-03</a>
+    <div class="nav-group">Công thức (FORM)</div>
+    <a class="nav-item" href="../MAIN-FORM-01/index.html">MAIN-FORM-01</a>
+    <a class="nav-item" href="../MAIN-FORM-02/index.html">MAIN-FORM-02</a>
+    <a class="nav-item" href="../SET-FORM-01/index.html">SET-FORM-01</a>
+    <a class="nav-item" href="../SET-FORM-02/index.html">SET-FORM-02</a>
+    <div class="nav-group">Quản trị số (GOV)</div>
+    <a class="nav-item" href="../MAIN-GOV-01/index.html">MAIN-GOV-01</a>
+    <a class="nav-item" href="../UI-EXPLAIN/index.html">UI-EXPLAIN</a>
+    <div class="nav-group">Cài đặt hệ thống (SYS)</div>
+    <a class="nav-item" href="../SET-SYS-01/index.html">SET-SYS-01</a>
+    <a class="nav-item" href="../SET-SYS-02/index.html">SET-SYS-02</a>
+    <a class="nav-item" href="../SET-SYS-03/index.html">SET-SYS-03</a>
+    <a class="nav-item" href="../SET-SYS-04/index.html">SET-SYS-04</a>
+    <a class="nav-item" href="../SET-SYS-05/index.html">SET-SYS-05</a>
+    <a class="nav-item" href="../SET-SYS-07/index.html">SET-SYS-07</a>
+    <div class="nav-group">Catalog</div>
+    <a class="nav-item" href="../index.html">Mục lục mocks</a>
+  </aside>
+  <div class="app">
+    <header class="topbar">
+      <div class="crumbs"><strong>Công ty TNHH Demo ABC</strong> · Dòng tiền → Cài đặt → TCTD phái sinh ngoại hối</div>
+      <div class="right">
+        <a class="badge badge-muted" href="../SET-SYS-05/index.html" title="Đổi kỳ phân tích — SET-SYS-05">2026-Q2 ✎</a>
+        <span class="badge badge-cert">CERT-2026Q2-01</span>
+        <span>CFO</span>
+      </div>
+    </header>
+    <main class="content">
+      <div class="page-title">
+        <div>
+          <h1>SET-CF-03 — TCTD được cấp phép giao dịch phái sinh ngoại hối</h1>
+          <p>Theo VB-17 — DN chỉ được giao dịch kỳ hạn/hoán đổi ngoại tệ qua TCTD được NHNN cấp phép</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h">
+          <span>Danh sách TCTD được cấp phép</span>
+          <button type="button" class="btn btn-primary" id="setcf03-btn-add">Thêm TCTD</button>
+        </div>
+        <div class="card-b table-wrap">
+          <table class="data">
+            <thead><tr><th>TCTD</th><th>Loại hình được phép</th><th>Ghi chú</th><th></th></tr></thead>
+            <tbody id="setcf03-rows">
+              <tr data-name="Vietcombank" data-types="Forward, Swap, Option" data-note="Đối tác chính"><td>Vietcombank</td><td>Forward, Swap, Option</td><td>Đối tác chính</td><td><button type="button" class="btn btn-ghost setcf03-edit">Sửa</button></td></tr>
+              <tr data-name="BIDV" data-types="Forward, Swap" data-note="—"><td>BIDV</td><td>Forward, Swap</td><td>—</td><td><button type="button" class="btn btn-ghost setcf03-edit">Sửa</button></td></tr>
+              <tr data-name="Techcombank" data-types="Forward, Swap" data-note="—"><td>Techcombank</td><td>Forward, Swap</td><td>—</td><td><button type="button" class="btn btn-ghost setcf03-edit">Sửa</button></td></tr>
+              <tr data-name="HSBC Việt Nam" data-types="Forward, Swap, Option" data-note="Ưu tiên hợp đồng EUR/JPY"><td>HSBC Việt Nam</td><td>Forward, Swap, Option</td><td>Ưu tiên hợp đồng EUR/JPY</td><td><button type="button" class="btn btn-ghost setcf03-edit">Sửa</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:0.85rem">
+        <div class="card-h">Tỷ giá tham chiếu</div>
+        <div class="card-b">
+          <div class="form-grid">
+            <div class="field"><label>Nguồn tỷ giá trung tâm</label><input type="text" value="NHNN — công bố hàng ngày" class="readonly" readonly /><div class="toolbar-note"><span class="badge badge-source">Nguồn: Thị trường</span></div></div>
+            <div class="field"><label>Biên độ giao dịch (%)</label><input type="text" id="setcf03-f-biendo" value="±5" /><div class="toolbar-note">Không đổi từ 2025-Q3 — xem lịch sử bên dưới</div></div>
+          </div>
+          <div class="table-wrap" style="margin-top:0.75rem">
+            <table class="data">
+              <thead><tr><th>Kỳ hiệu lực</th><th>Biên độ</th><th>Ghi chú</th></tr></thead>
+              <tbody>
+                <tr><td>2025-Q3 → nay</td><td class="num">±5%</td><td>Chuẩn NHNN hiện hành, chưa điều chỉnh</td></tr>
+                <tr><td>2025-Q1 → 2025-Q2</td><td class="num">±3%</td><td>Nới theo biến động tỷ giá tăng cuối 2025</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="toolbar-note" style="margin-top:0.5rem">HĐ Forward Techcombank hiện đang lệch +5,38% — vượt biên độ hiệu lực hiện tại (xem <a href="../MAIN-CF-04/index.html">MAIN-CF-04</a>); biên độ 2025-Q3 chưa được nới thêm dù đã có 1 lần breach.</p>
+        </div>
+      </div>
+      <div class="btn-row" style="margin-top:1rem">
+        <button type="button" class="btn btn-primary" id="setcf03-btn-save">Lưu</button>
+        <button type="button" class="btn" id="setcf03-btn-cancel">Hủy</button>
+        <a class="btn" href="../MAIN-CF-04/index.html">→ Xem MAIN-CF-04</a>
+        <span id="setcf03-status" class="badge badge-muted" style="display:none"></span>
+      </div>
+    </main>
+  </div>
+
+  <div class="modalMask" id="setcf03-modal">
+    <div class="modalBox">
+      <button type="button" class="modal-close" id="setcf03-modal-close-x" aria-label="Đóng">✕</button>
+      <h3 id="setcf03-modal-title">Thêm TCTD</h3>
+      <div class="form-grid" style="grid-template-columns:1fr">
+        <div class="field"><label class="req">TCTD</label><input type="text" id="setcf03-m-name" /></div>
+        <div class="field"><label class="req">Loại hình được phép</label>
+          <span style="display:flex;gap:0.75rem;margin-top:0.2rem">
+            <label style="flex-direction:row;gap:0.25rem"><input type="checkbox" id="setcf03-m-forward" /> Forward</label>
+            <label style="flex-direction:row;gap:0.25rem"><input type="checkbox" id="setcf03-m-swap" /> Swap</label>
+            <label style="flex-direction:row;gap:0.25rem"><input type="checkbox" id="setcf03-m-option" /> Option</label>
+          </span>
+        </div>
+        <div class="field"><label>Ghi chú</label><input type="text" id="setcf03-m-note" /></div>
+      </div>
+      <div class="btn-row" style="margin-top:0.85rem">
+        <button type="button" class="btn btn-primary" id="setcf03-modal-save">Lưu</button>
+        <button type="button" class="btn" id="setcf03-modal-cancel">Hủy</button>
+      </div>
+    </div>
+  </div>
+
+  <a class="doc-link" href="./SPEC.md">SPEC.md</a>
+  <script>
+    (function () {
+      var modal = document.getElementById('setcf03-modal');
+      var title = document.getElementById('setcf03-modal-title');
+      var mName = document.getElementById('setcf03-m-name');
+      var mForward = document.getElementById('setcf03-m-forward');
+      var mSwap = document.getElementById('setcf03-m-swap');
+      var mOption = document.getElementById('setcf03-m-option');
+      var mNote = document.getElementById('setcf03-m-note');
+      var editingRow = null;
+
+      var statusBadge = document.getElementById('setcf03-status');
+      function flash(msg) {
+        statusBadge.textContent = msg;
+        statusBadge.style.display = 'inline-block';
+        clearTimeout(flash._t);
+        flash._t = setTimeout(function () { statusBadge.style.display = 'none'; }, 3500);
+      }
+
+      function openModal(row) {
+        editingRow = row || null;
+        if (row) {
+          title.textContent = 'Sửa TCTD — ' + row.getAttribute('data-name');
+          mName.value = row.getAttribute('data-name');
+          var types = row.getAttribute('data-types');
+          mForward.checked = types.indexOf('Forward') !== -1;
+          mSwap.checked = types.indexOf('Swap') !== -1;
+          mOption.checked = types.indexOf('Option') !== -1;
+          mNote.value = row.getAttribute('data-note') === '—' ? '' : row.getAttribute('data-note');
+        } else {
+          title.textContent = 'Thêm TCTD';
+          mName.value = ''; mForward.checked = false; mSwap.checked = false; mOption.checked = false; mNote.value = '';
+        }
+        modal.classList.add('show');
+      }
+      function closeModal() { modal.classList.remove('show'); }
+
+      document.getElementById('setcf03-btn-add').addEventListener('click', function () { openModal(null); });
+      document.querySelectorAll('.setcf03-edit').forEach(function (btn) {
+        btn.addEventListener('click', function () { openModal(btn.closest('tr')); });
+      });
+      document.getElementById('setcf03-modal-close-x').addEventListener('click', closeModal);
+      document.getElementById('setcf03-modal-cancel').addEventListener('click', closeModal);
+      modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+
+      document.getElementById('setcf03-modal-save').addEventListener('click', function () {
+        if (!mName.value.trim()) { window.alert('Vui lòng nhập tên TCTD.'); return; }
+        var types = [];
+        if (mForward.checked) types.push('Forward');
+        if (mSwap.checked) types.push('Swap');
+        if (mOption.checked) types.push('Option');
+        var typesStr = types.length ? types.join(', ') : '—';
+        var noteStr = mNote.value.trim() || '—';
+        if (editingRow) {
+          editingRow.setAttribute('data-name', mName.value);
+          editingRow.setAttribute('data-types', typesStr);
+          editingRow.setAttribute('data-note', noteStr);
+          editingRow.children[0].textContent = mName.value;
+          editingRow.children[1].textContent = typesStr;
+          editingRow.children[2].textContent = noteStr;
+          flash('✓ Đã cập nhật TCTD ' + mName.value);
+        } else {
+          var tbody = document.getElementById('setcf03-rows');
+          var tr = document.createElement('tr');
+          tr.setAttribute('data-name', mName.value);
+          tr.setAttribute('data-types', typesStr);
+          tr.setAttribute('data-note', noteStr);
+          tr.innerHTML = '<td>' + mName.value + '</td><td>' + typesStr + '</td><td>' + noteStr + '</td><td><button type="button" class="btn btn-ghost setcf03-edit">Sửa</button></td>';
+          tbody.appendChild(tr);
+          tr.querySelector('.setcf03-edit').addEventListener('click', function () { openModal(tr); });
+          flash('✓ Đã thêm TCTD ' + mName.value + ' — MAIN-CF-04 sẽ nhận diện hợp đồng với đối tác này là hợp lệ');
+        }
+        closeModal();
+      });
+
+      var biendoField = document.getElementById('setcf03-f-biendo');
+      var biendoOriginal = biendoField.value;
+      document.getElementById('setcf03-btn-save').addEventListener('click', function () {
+        flash('✓ Đã lưu biên độ giao dịch ' + biendoField.value + '% — MAIN-CF-04 đối chiếu lại ngay các hợp đồng đang mở');
+      });
+      document.getElementById('setcf03-btn-cancel').addEventListener('click', function () {
+        biendoField.value = biendoOriginal;
+        flash('Đã hủy thay đổi');
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+{
+  "pageId": "layout-patterns",
+  "tag": "layout-patterns",
+  "steps": [
+    {
+      "title": "Screen shell",
+      "desc": "ScreenLayout wraps every screen (header + function bar + contents)"
+    },
+    {
+      "title": "Default content",
+      "desc": "app-page-layout — title + one form or grid (most inquiry / maintenance screens)"
+    },
+    {
+      "title": "Special cases",
+      "desc": "Inquiry (criteria+grid), list+detail, tabbed record, summary board, report viewer, form, work page"
+    }
+  ],
+  "script": "import { mountScreen, FINANCIAL_LAYOUT_GUIDE } from '@common/screen';",
+  "template": "<app-page-layout title=\"Account inquiry\">\n  <!-- default: one grid or form -->\n</app-page-layout>",
+  "props": [
+    {
+      "name": "app-page-layout",
+      "type": "component",
+      "desc": "Default — title, subtitle, maxWidth, gallery body"
+    },
+    {
+      "name": "app-workspace-layout",
+      "type": "component",
+      "desc": "Left menu + scrollable main (catalog, module hub)"
+    },
+    {
+      "name": "app-master-detail-layout",
+      "type": "component",
+      "desc": "Account/customer inquiry — list left, detail right"
+    },
+    {
+      "name": "app-form-layout",
+      "type": "component",
+      "desc": "Master registration — help aside + fields + Register/Cancel"
+    },
+    {
+      "name": "app-toolbar-layout",
+      "type": "component",
+      "desc": "Approval screen — breadcrumb + action bar + grid"
+    },
+    {
+      "name": "app-inquiry-layout",
+      "type": "component",
+      "desc": "Transaction inquiry — collapsible criteria + results grid"
+    },
+    {
+      "name": "app-tabbed-detail-layout",
+      "type": "component",
+      "desc": "Account detail — header + tabs + section body"
+    },
+    {
+      "name": "app-dashboard-layout",
+      "type": "component",
+      "desc": "Summary home — flat KPI tile grid"
+    },
+    {
+      "name": "app-report-layout",
+      "type": "component",
+      "desc": "Report print — toolbar + preview canvas"
+    },
+    {
+      "name": "app-approval-layout",
+      "type": "component",
+      "desc": "Voucher approval — status badge + meta + actions + document + history"
+    },
+    {
+      "name": "app-compare-layout",
+      "type": "component",
+      "desc": "Reconciliation — bank vs GL side-by-side panes"
+    },
+    {
+      "name": "app-metric-strip-layout",
+      "type": "component",
+      "desc": "KPI strip above grid — use with app-metric-card"
+    }
+  ],
+  "events": [],
+  "expose": []
+}

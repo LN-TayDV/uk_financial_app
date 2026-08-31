@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MAIN-DATA-03 — Tiền mặt &amp; Sao kê ngân hàng</title>
+  <link rel="stylesheet" href="../_shared/app-ui.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="logo" href="../HOME-00/index.html">Decision Analytics<small>41 màn · UI mock</small></a>
+    <div class="nav-group">Hub</div>
+    <a class="nav-item" href="../HOME-00/index.html">HOME-00</a>
+    <div class="nav-group">APAR</div>
+    <a class="nav-item" href="../MAIN-APAR-01/index.html">MAIN-APAR-01</a>
+    <a class="nav-item" href="../MAIN-APAR-02/index.html">MAIN-APAR-02</a>
+    <div class="nav-group">Dòng tiền</div>
+    <a class="nav-item" href="../MAIN-CF-01/index.html">MAIN-CF-01</a>
+    <a class="nav-item" href="../MAIN-CF-02/index.html">MAIN-CF-02</a>
+    <a class="nav-item" href="../MAIN-CF-03/index.html">MAIN-CF-03</a>
+    <div class="nav-group">CFO</div>
+    <a class="nav-item" href="../MAIN-CFO-01/index.html">MAIN-CFO-01</a>
+    <a class="nav-item" href="../MAIN-CFO-02/index.html">MAIN-CFO-02</a>
+    <a class="nav-item" href="../MAIN-CFO-03/index.html">MAIN-CFO-03</a>
+    <a class="nav-item" href="../MAIN-CFO-04/index.html">MAIN-CFO-04</a>
+    <div class="nav-group">Nguồn dữ liệu</div>
+    <a class="nav-item" href="../MAIN-DATA-01/index.html">MAIN-DATA-01</a>
+    <a class="nav-item" href="../MAIN-DATA-02/index.html">MAIN-DATA-02</a>
+    <a class="nav-item active" href="../MAIN-DATA-03/index.html">MAIN-DATA-03</a>
+    <a class="nav-item" href="../MAIN-DATA-04/index.html">MAIN-DATA-04</a>
+    <a class="nav-item" href="../MAIN-DATA-05/index.html">MAIN-DATA-05</a>
+    <a class="nav-item" href="../MAIN-DATA-06/index.html">MAIN-DATA-06</a>
+    <div class="nav-group">Công thức</div>
+    <a class="nav-item" href="../MAIN-FORM-01/index.html">MAIN-FORM-01</a>
+    <a class="nav-item" href="../MAIN-FORM-02/index.html">MAIN-FORM-02</a>
+    <div class="nav-group">Quản trị</div>
+    <a class="nav-item" href="../MAIN-GOV-01/index.html">MAIN-GOV-01</a>
+    <a class="nav-item" href="../UI-EXPLAIN/index.html">UI-EXPLAIN</a>
+    <div class="nav-group">Đa kỳ</div>
+    <a class="nav-item" href="../MAIN-TS-01/index.html">MAIN-TS-01</a>
+    <a class="nav-item" href="../MAIN-TS-02/index.html">MAIN-TS-02</a>
+    <a class="nav-item" href="../MAIN-TS-03/index.html">MAIN-TS-03</a>
+    <div class="nav-group">Cài đặt</div>
+    <a class="nav-item" href="../SET-APAR-01/index.html">SET-APAR-01</a>
+    <a class="nav-item" href="../SET-CF-01/index.html">SET-CF-01</a>
+    <a class="nav-item" href="../SET-CF-02/index.html">SET-CF-02</a>
+    <a class="nav-item" href="../SET-CFO-01/index.html">SET-CFO-01</a>
+    <a class="nav-item" href="../SET-CFO-02/index.html">SET-CFO-02</a>
+    <a class="nav-item" href="../SET-DATA-01/index.html">SET-DATA-01</a>
+    <a class="nav-item" href="../SET-DATA-02/index.html">SET-DATA-02</a>
+    <a class="nav-item" href="../SET-DATA-03/index.html">SET-DATA-03</a>
+    <a class="nav-item" href="../SET-FORM-01/index.html">SET-FORM-01</a>
+    <a class="nav-item" href="../SET-FORM-02/index.html">SET-FORM-02</a>
+    <a class="nav-item" href="../SET-SYS-01/index.html">SET-SYS-01</a>
+    <a class="nav-item" href="../SET-SYS-02/index.html">SET-SYS-02</a>
+    <a class="nav-item" href="../SET-SYS-03/index.html">SET-SYS-03</a>
+    <a class="nav-item" href="../SET-SYS-04/index.html">SET-SYS-04</a>
+    <a class="nav-item" href="../SET-SYS-05/index.html">SET-SYS-05</a>
+    <a class="nav-item" href="../SET-SYS-07/index.html">SET-SYS-07</a>
+    <a class="nav-item" href="../SET-TS-01/index.html">SET-TS-01</a>
+    <a class="nav-item" href="../SET-TS-02/index.html">SET-TS-02</a>
+    <a class="nav-item" href="../index.html">Mục lục mocks</a>
+  </aside>
+  <div class="app">
+    <header class="topbar">
+      <div class="crumbs"><strong>Công ty TNHH Demo ABC</strong> · Nguồn dữ liệu → Tiền mặt &amp; Sao kê</div>
+      <div class="right">
+        <span class="badge badge-muted">2026-Q2</span>
+        <span class="badge badge-cert">CERT-2026Q2-01</span>
+        <span>CFO</span>
+      </div>
+    </header>
+    <main class="content">
+      <div class="page-title">
+        <div>
+          <h1>Tiền mặt &amp; Sao kê ngân hàng</h1>
+          <p>Nạp số dư và giao dịch — đối chiếu mềm với TIEN trên BCTC</p>
+        </div>
+      </div>
+
+      <div class="import-bar">
+        <label>asOf <input type="date" value="2026-07-11" /></label>
+        <button class="btn btn-primary">Import CSV/JSON</button>
+        <button class="btn">Feed NH</button>
+        <button class="btn">Publish nháp</button>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><div class="lbl">Tổng khả dụng</div><div class="val num">154.230.000.000 ₫</div></div>
+        <div class="kpi"><div class="lbl">Lệch BCTC–NH</div><div class="val" style="color:var(--warn)">0,2% <span class="badge badge-warn">⚠</span></div></div>
+        <div class="kpi"><div class="lbl">Số tài khoản</div><div class="val">4</div></div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active">Danh sách TK</button>
+        <button class="tab">Giao dịch</button>
+        <button class="tab">Lịch sử import</button>
+      </div>
+
+      <div class="card">
+        <div class="card-h">Danh sách tài khoản</div>
+        <div class="card-b table-wrap">
+          <table class="data">
+            <thead>
+              <tr>
+                <th>Ngân hàng</th>
+                <th>Số TK</th>
+                <th>Số dư</th>
+                <th>asOf</th>
+                <th>Nguồn</th>
+                <th>Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Vietcombank</td>
+                <td>0123456789</td>
+                <td class="num">82.500.000.000</td>
+                <td>11/07/2026</td>
+                <td><span class="badge badge-muted">Import</span></td>
+                <td><span class="status-dot ok"></span>Đủ</td>
+              </tr>
+              <tr>
+                <td>Techcombank</td>
+                <td>9876543210</td>
+                <td class="num">45.230.000.000</td>
+                <td>11/07/2026</td>
+                <td><span class="badge badge-cert">Feed</span></td>
+                <td><span class="status-dot ok"></span>Đủ</td>
+              </tr>
+              <tr>
+                <td>BIDV</td>
+                <td>1122334455</td>
+                <td class="num">18.500.000.000</td>
+                <td>09/07/2026</td>
+                <td><span class="badge badge-muted">Import</span></td>
+                <td><span class="status-dot warn"></span>Stale</td>
+              </tr>
+              <tr>
+                <td>Quỹ tiền mặt</td>
+                <td>—</td>
+                <td class="num">8.000.000.000</td>
+                <td>11/07/2026</td>
+                <td><span class="badge badge-muted">Import</span></td>
+                <td><span class="status-dot ok"></span>Đủ</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="btn-row" style="margin-top:0.85rem">
+        <button class="btn">Xuất lỗi</button>
+        <a class="btn" href="../SET-CF-01/index.html">Mở SET-CF-01</a>
+        <a class="btn btn-primary" href="../MAIN-CF-01/index.html">Mở CF-01 insight</a>
+      </div>
+    </main>
+  </div>
+  <a class="doc-link" href="./SPEC.md">SPEC.md</a>
+</body>
+</html>

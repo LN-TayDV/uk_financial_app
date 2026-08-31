@@ -1,0 +1,106 @@
+.cfo011-a-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-gap-sm, 12px);
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+}
+
+.cfo011-a-context-banner {
+    display: flex;
+    align-items: center;
+    gap: var(--uk-app-gap-xs, 8px);
+    padding: 10px 14px;
+    border: 1px solid #c7d2fe;
+    border-radius: 8px;
+    background: #f5f7ff;
+    color: var(--uk-app-text, #1f2937);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.cfo011-a-context-banner__icon {
+    font-size: 1rem;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.cfo011-a-card {
+    border: 1px solid var(--uk-app-border, #d1d5db);
+    border-radius: 8px;
+    padding: 14px 16px;
+    background: var(--uk-app-surface, #fff);
+}
+
+.cfo011-a-card-title {
+    margin: 0 0 10px;
+    font-size: 0.95rem;
+}
+
+.cfo011-a-explain p {
+    margin: 4px 0;
+    font-size: 0.85rem;
+}
+
+.cfo011-a-buildup-table {
+    margin: 8px 0;
+}
+
+.cfo011-a-empty {
+    text-align: center;
+    color: var(--uk-app-text-muted, #6b7280);
+}
+
+.cfo011-a-table-wrap {
+    overflow-x: auto;
+}
+
+.cfo011-a-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+
+.cfo011-a-table th,
+.cfo011-a-table td {
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--uk-app-border, #e5e7eb);
+    text-align: left;
+    white-space: nowrap;
+}
+
+.cfo011-a-table th {
+    position: sticky;
+    top: 0;
+    background: var(--uk-app-surface, #fff);
+}
+
+.cfo011-a-table__num {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.cfo011-a-row--total td {
+    font-weight: 700;
+    border-top: 2px solid var(--uk-app-border, #d1d5db);
+}
+
+.cfo011-a-chart-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: var(--uk-app-gap-sm, 12px);
+}
+
+.cfo011-a-chart-box {
+    border: 1px solid var(--uk-app-border, #d1d5db);
+    border-radius: 8px;
+    padding: 14px 16px;
+    background: var(--uk-app-surface, #fff);
+}
+
+.cfo011-a-chart-caption {
+    font-size: 0.8rem;
+    color: var(--uk-app-text-muted, #6b7280);
+    margin: 0 0 6px;
+}

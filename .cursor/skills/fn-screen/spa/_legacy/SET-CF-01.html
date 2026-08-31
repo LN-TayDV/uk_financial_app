@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SET-CF-01 — Cấu hình Nguồn dữ liệu Dòng tiền</title>
+  <link rel="stylesheet" href="../_shared/app-ui.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="logo" href="../HOME-00/index.html">Decision Analytics<small>49 màn · UI mock</small></a>
+    <div class="nav-group">Hub</div>
+    <a class="nav-item" href="../HOME-00/index.html">HOME-00</a>
+    <div class="nav-group">Phân tích CFO</div>
+    <a class="nav-item" href="../MAIN-CFO-01/index.html">MAIN-CFO-01</a>
+    <a class="nav-item" href="../MAIN-CFO-02/index.html">MAIN-CFO-02</a>
+    <a class="nav-item" href="../MAIN-CFO-03/index.html">MAIN-CFO-03</a>
+    <a class="nav-item" href="../MAIN-CFO-04/index.html">MAIN-CFO-04</a>
+    <a class="nav-item" href="../MAIN-CFO-05/index.html">MAIN-CFO-05</a>
+    <a class="nav-item" href="../MAIN-CFO-06/index.html">MAIN-CFO-06</a>
+    <a class="nav-item" href="../MAIN-CFO-07/index.html">MAIN-CFO-07</a>
+    <a class="nav-item" href="../MAIN-CFO-08/index.html">MAIN-CFO-08</a>
+    <a class="nav-item" href="../MAIN-CFO-09/index.html">MAIN-CFO-09</a>
+    <a class="nav-item" href="../SET-CFO-01/index.html">SET-CFO-01</a>
+    <a class="nav-item" href="../SET-CFO-02/index.html">SET-CFO-02</a>
+    <a class="nav-item" href="../SET-CFO-03/index.html">SET-CFO-03</a>
+    <a class="nav-item" href="../SET-CFO-04/index.html">SET-CFO-04</a>
+    <div class="nav-group">Dòng tiền (CF)</div>
+    <a class="nav-item" href="../MAIN-CF-01/index.html">MAIN-CF-01</a>
+    <a class="nav-item" href="../MAIN-CF-02/index.html">MAIN-CF-02</a>
+    <a class="nav-item" href="../MAIN-CF-03/index.html">MAIN-CF-03</a>
+    <a class="nav-item" href="../MAIN-CF-04/index.html">MAIN-CF-04</a>
+    <a class="nav-item active" href="../SET-CF-01/index.html">SET-CF-01</a>
+    <a class="nav-item" href="../SET-CF-02/index.html">SET-CF-02</a>
+    <a class="nav-item" href="../SET-CF-03/index.html">SET-CF-03</a>
+    <div class="nav-group">Công nợ (APAR)</div>
+    <a class="nav-item" href="../MAIN-APAR-01/index.html">MAIN-APAR-01</a>
+    <a class="nav-item" href="../MAIN-APAR-02/index.html">MAIN-APAR-02</a>
+    <a class="nav-item" href="../SET-APAR-01/index.html">SET-APAR-01</a>
+    <div class="nav-group">Nguồn dữ liệu (DATA)</div>
+    <a class="nav-item" href="../MAIN-DATA-01/index.html">MAIN-DATA-01</a>
+    <a class="nav-item" href="../MAIN-DATA-02/index.html">MAIN-DATA-02</a>
+    <a class="nav-item" href="../MAIN-DATA-03/index.html">MAIN-DATA-03</a>
+    <a class="nav-item" href="../MAIN-DATA-04/index.html">MAIN-DATA-04</a>
+    <a class="nav-item" href="../MAIN-DATA-05/index.html">MAIN-DATA-05</a>
+    <a class="nav-item" href="../MAIN-DATA-06/index.html">MAIN-DATA-06</a>
+    <a class="nav-item" href="../SET-DATA-01/index.html">SET-DATA-01</a>
+    <a class="nav-item" href="../SET-DATA-02/index.html">SET-DATA-02</a>
+    <a class="nav-item" href="../SET-DATA-03/index.html">SET-DATA-03</a>
+    <div class="nav-group">Công thức (FORM)</div>
+    <a class="nav-item" href="../MAIN-FORM-01/index.html">MAIN-FORM-01</a>
+    <a class="nav-item" href="../MAIN-FORM-02/index.html">MAIN-FORM-02</a>
+    <a class="nav-item" href="../SET-FORM-01/index.html">SET-FORM-01</a>
+    <a class="nav-item" href="../SET-FORM-02/index.html">SET-FORM-02</a>
+    <div class="nav-group">Quản trị số (GOV)</div>
+    <a class="nav-item" href="../MAIN-GOV-01/index.html">MAIN-GOV-01</a>
+    <a class="nav-item" href="../UI-EXPLAIN/index.html">UI-EXPLAIN</a>
+    <div class="nav-group">Cài đặt hệ thống (SYS)</div>
+    <a class="nav-item" href="../SET-SYS-01/index.html">SET-SYS-01</a>
+    <a class="nav-item" href="../SET-SYS-02/index.html">SET-SYS-02</a>
+    <a class="nav-item" href="../SET-SYS-03/index.html">SET-SYS-03</a>
+    <a class="nav-item" href="../SET-SYS-04/index.html">SET-SYS-04</a>
+    <a class="nav-item" href="../SET-SYS-05/index.html">SET-SYS-05</a>
+    <a class="nav-item" href="../SET-SYS-07/index.html">SET-SYS-07</a>
+    <div class="nav-group">Catalog</div>
+    <a class="nav-item" href="../index.html">Mục lục mocks</a>
+  </aside>
+  <div class="app">
+    <header class="topbar">
+      <div class="crumbs"><strong>Công ty TNHH Demo ABC</strong> · Cài đặt · SET-CF-01</div>
+      <div class="right">
+        <a class="badge badge-muted" href="../SET-SYS-05/index.html" title="Đổi kỳ phân tích — SET-SYS-05">2026-Q2 ✎</a>
+        <span class="badge badge-cert">CERT-2026Q2-01</span>
+        <span>KTT</span>
+      </div>
+    </header>
+    <main class="content">
+      <div class="page-title">
+        <div>
+          <h1>SET-CF-01 — Cấu hình Nguồn dữ liệu Dòng tiền</h1>
+          <p>Dòng tiền → Cài đặt → Nguồn dữ liệu</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:0.85rem">
+        <div class="card-h">Danh sách tài khoản liên kết</div>
+        <div class="card-b table-wrap">
+          <table class="data"><thead><tr><th>Ngân hàng</th><th>Số TK</th><th>TK KT</th><th>Trạng thái</th><th>Đồng bộ cuối</th><th></th></tr></thead>
+          <tbody id="setcf01-rows"><tr data-bank="VCB" data-account="0123456789" data-owner="CÔNG TY TNHH DEMO ABC" data-glacct="1121 — Tiền gửi NH" data-status="Hoạt động" data-synced="15/07/2026 08:30"><td>VCB</td><td>0123456789</td><td>1121</td><td><span class="badge badge-ok">Hoạt động</span></td><td class="num">15/07/2026 08:30</td><td><button type="button" class="btn btn-ghost setcf01-edit">Sửa</button> <button type="button" class="btn btn-ghost setcf01-delete">Xóa liên kết</button></td></tr></tbody></table>
+          <p id="setcf01-empty" class="toolbar-note" style="display:none">Chưa liên kết tài khoản ngân hàng.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-h">Biểu mẫu thêm / sửa</div>
+        <div class="card-b">
+          <div class="form-grid">
+            <div class="field"><label class="req">Ngân hàng</label><select id="setcf01-f-bank"><option selected>VCB</option><option>TCB</option><option>BIDV</option></select></div>
+            <div class="field"><label class="req">Số tài khoản</label><input type="text" id="setcf01-f-account" value="0123456789" /></div>
+            <div class="field"><label class="req">Tên chủ TK</label><input type="text" id="setcf01-f-owner" value="CÔNG TY TNHH DEMO ABC" /></div>
+            <div class="field"><label class="req">Mã kết nối API</label><input type="password" id="setcf01-f-api" value="secret123" /></div>
+            <div class="field"><label class="req">TK KT ánh xạ</label><select id="setcf01-f-glacct"><option>1111 — Tiền mặt</option><option selected>1121 — Tiền gửi NH</option></select></div>
+            <div class="field"><label>Trạng thái</label><input type="text" id="setcf01-f-status" value="Hoạt động" class="readonly" readonly /></div>
+            <div class="field"><label>Đồng bộ cuối</label><input type="text" id="setcf01-f-synced" value="15/07/2026 08:30" class="readonly" readonly /></div>
+          </div>
+        </div>
+      </div>
+      <div class="btn-row" style="margin-top:1rem">
+        <button type="button" class="btn" id="setcf01-btn-test">Kiểm tra kết nối</button>
+        <button type="button" class="btn btn-primary" id="setcf01-btn-save">Lưu</button>
+        <button type="button" class="btn" id="setcf01-btn-cancel">Hủy</button>
+        <span id="setcf01-status" class="badge badge-muted" style="display:none"></span>
+      </div>
+    </main>
+  </div>
+  <a class="doc-link" href="./SPEC.md">SPEC.md</a>
+  <script>
+    (function () {
+      var form = {
+        bank: document.getElementById('setcf01-f-bank'),
+        account: document.getElementById('setcf01-f-account'),
+        owner: document.getElementById('setcf01-f-owner'),
+        api: document.getElementById('setcf01-f-api'),
+        glacct: document.getElementById('setcf01-f-glacct'),
+        status: document.getElementById('setcf01-f-status'),
+        synced: document.getElementById('setcf01-f-synced')
+      };
+      var original = {};
+      Object.keys(form).forEach(function (k) { original[k] = form[k].value; });
+
+      var statusBadge = document.getElementById('setcf01-status');
+      function flash(msg) {
+        statusBadge.textContent = msg;
+        statusBadge.style.display = 'inline-block';
+        clearTimeout(flash._t);
+        flash._t = setTimeout(function () { statusBadge.style.display = 'none'; }, 3500);
+      }
+
+      document.querySelectorAll('.setcf01-edit').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var row = btn.closest('tr');
+          form.bank.value = row.getAttribute('data-bank');
+          form.account.value = row.getAttribute('data-account');
+          form.owner.value = row.getAttribute('data-owner');
+          form.glacct.value = row.getAttribute('data-glacct');
+          form.status.value = row.getAttribute('data-status');
+          form.synced.value = row.getAttribute('data-synced');
+          flash('Đã nạp tài khoản ' + row.getAttribute('data-bank') + ' vào biểu mẫu');
+        });
+      });
+
+      document.querySelectorAll('.setcf01-delete').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var row = btn.closest('tr');
+          if (!window.confirm('Xóa liên kết tài khoản ' + row.getAttribute('data-bank') + ' ' + row.getAttribute('data-account') + '?')) return;
+          row.remove();
+          var tbody = document.getElementById('setcf01-rows');
+          document.getElementById('setcf01-empty').style.display = tbody.children.length ? 'none' : 'block';
+          flash('✓ Đã xóa liên kết — MAIN-CF-01 sẽ mất tab tài khoản này');
+        });
+      });
+
+      var btnTest = document.getElementById('setcf01-btn-test');
+      btnTest.addEventListener('click', function () {
+        btnTest.disabled = true;
+        var t = btnTest.textContent;
+        btnTest.textContent = 'Đang kiểm tra…';
+        setTimeout(function () {
+          btnTest.textContent = t;
+          btnTest.disabled = false;
+          flash('✓ Kết nối thành công — API Open Banking phản hồi OK');
+        }, 700);
+      });
+
+      document.getElementById('setcf01-btn-save').addEventListener('click', function () {
+        var row = document.querySelector('#setcf01-rows tr');
+        if (row) {
+          row.setAttribute('data-bank', form.bank.value);
+          row.setAttribute('data-account', form.account.value);
+          row.setAttribute('data-owner', form.owner.value);
+          row.setAttribute('data-glacct', form.glacct.value);
+          var cells = row.children;
+          cells[0].textContent = form.bank.value;
+          cells[1].textContent = form.account.value;
+          cells[2].textContent = form.glacct.value.split(' ')[0];
+        }
+        flash('✓ Đã lưu cấu hình — MAIN-CF-01 dùng ngay tài khoản này');
+      });
+
+      document.getElementById('setcf01-btn-cancel').addEventListener('click', function () {
+        Object.keys(form).forEach(function (k) { form[k].value = original[k]; });
+        flash('Đã hủy thay đổi — khôi phục biểu mẫu ban đầu');
+      });
+    })();
+  </script>
+</body>
+</html>

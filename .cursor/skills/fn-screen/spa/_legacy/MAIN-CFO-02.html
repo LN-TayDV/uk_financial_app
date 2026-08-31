@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MAIN-CFO-02 — Đánh giá Sức khỏe Tài chính (Z-Score)</title>
+  <link rel="stylesheet" href="../_shared/app-ui.css" />
+  <style>
+    .panel { display: none; }
+    .panel.show { display: block; }
+    .z-row { cursor: pointer; }
+    .z-row:hover { background: #f4f6fa; }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="logo" href="../HOME-00/index.html">Decision Analytics<small>49 màn · UI mock</small></a>
+    <div class="nav-group">Hub</div>
+    <a class="nav-item" href="../HOME-00/index.html">HOME-00</a>
+    <div class="nav-group">Phân tích CFO</div>
+    <a class="nav-item" href="../MAIN-CFO-01/index.html">MAIN-CFO-01</a>
+    <a class="nav-item active" href="../MAIN-CFO-02/index.html">MAIN-CFO-02</a>
+    <a class="nav-item" href="../MAIN-CFO-03/index.html">MAIN-CFO-03</a>
+    <a class="nav-item" href="../MAIN-CFO-04/index.html">MAIN-CFO-04</a>
+    <a class="nav-item" href="../MAIN-CFO-05/index.html">MAIN-CFO-05</a>
+    <a class="nav-item" href="../MAIN-CFO-06/index.html">MAIN-CFO-06</a>
+    <a class="nav-item" href="../MAIN-CFO-07/index.html">MAIN-CFO-07</a>
+    <a class="nav-item" href="../MAIN-CFO-08/index.html">MAIN-CFO-08</a>
+    <a class="nav-item" href="../MAIN-CFO-09/index.html">MAIN-CFO-09</a>
+    <a class="nav-item" href="../SET-CFO-01/index.html">SET-CFO-01</a>
+    <a class="nav-item" href="../SET-CFO-02/index.html">SET-CFO-02</a>
+    <a class="nav-item" href="../SET-CFO-03/index.html">SET-CFO-03</a>
+    <a class="nav-item" href="../SET-CFO-04/index.html">SET-CFO-04</a>
+    <div class="nav-group">Dòng tiền (CF)</div>
+    <a class="nav-item" href="../MAIN-CF-01/index.html">MAIN-CF-01</a>
+    <a class="nav-item" href="../MAIN-CF-02/index.html">MAIN-CF-02</a>
+    <a class="nav-item" href="../MAIN-CF-03/index.html">MAIN-CF-03</a>
+    <a class="nav-item" href="../MAIN-CF-04/index.html">MAIN-CF-04</a>
+    <a class="nav-item" href="../SET-CF-01/index.html">SET-CF-01</a>
+    <a class="nav-item" href="../SET-CF-02/index.html">SET-CF-02</a>
+    <a class="nav-item" href="../SET-CF-03/index.html">SET-CF-03</a>
+    <div class="nav-group">Công nợ (APAR)</div>
+    <a class="nav-item" href="../MAIN-APAR-01/index.html">MAIN-APAR-01</a>
+    <a class="nav-item" href="../MAIN-APAR-02/index.html">MAIN-APAR-02</a>
+    <a class="nav-item" href="../SET-APAR-01/index.html">SET-APAR-01</a>
+    <div class="nav-group">Nguồn dữ liệu (DATA)</div>
+    <a class="nav-item" href="../MAIN-DATA-01/index.html">MAIN-DATA-01</a>
+    <a class="nav-item" href="../MAIN-DATA-02/index.html">MAIN-DATA-02</a>
+    <a class="nav-item" href="../MAIN-DATA-03/index.html">MAIN-DATA-03</a>
+    <a class="nav-item" href="../MAIN-DATA-04/index.html">MAIN-DATA-04</a>
+    <a class="nav-item" href="../MAIN-DATA-05/index.html">MAIN-DATA-05</a>
+    <a class="nav-item" href="../MAIN-DATA-06/index.html">MAIN-DATA-06</a>
+    <a class="nav-item" href="../SET-DATA-01/index.html">SET-DATA-01</a>
+    <a class="nav-item" href="../SET-DATA-02/index.html">SET-DATA-02</a>
+    <a class="nav-item" href="../SET-DATA-03/index.html">SET-DATA-03</a>
+    <div class="nav-group">Công thức (FORM)</div>
+    <a class="nav-item" href="../MAIN-FORM-01/index.html">MAIN-FORM-01</a>
+    <a class="nav-item" href="../MAIN-FORM-02/index.html">MAIN-FORM-02</a>
+    <a class="nav-item" href="../SET-FORM-01/index.html">SET-FORM-01</a>
+    <a class="nav-item" href="../SET-FORM-02/index.html">SET-FORM-02</a>
+    <div class="nav-group">Quản trị số (GOV)</div>
+    <a class="nav-item" href="../MAIN-GOV-01/index.html">MAIN-GOV-01</a>
+    <a class="nav-item" href="../UI-EXPLAIN/index.html">UI-EXPLAIN</a>
+    <div class="nav-group">Cài đặt hệ thống (SYS)</div>
+    <a class="nav-item" href="../SET-SYS-01/index.html">SET-SYS-01</a>
+    <a class="nav-item" href="../SET-SYS-02/index.html">SET-SYS-02</a>
+    <a class="nav-item" href="../SET-SYS-03/index.html">SET-SYS-03</a>
+    <a class="nav-item" href="../SET-SYS-04/index.html">SET-SYS-04</a>
+    <a class="nav-item" href="../SET-SYS-05/index.html">SET-SYS-05</a>
+    <a class="nav-item" href="../SET-SYS-07/index.html">SET-SYS-07</a>
+    <div class="nav-group">Catalog</div>
+    <a class="nav-item" href="../index.html">Mục lục mocks</a>
+  </aside>
+  <div class="app">
+    <header class="topbar">
+      <div class="crumbs"><strong>Công ty TNHH Demo ABC</strong> · Phân tích CFO → Z-Score</div>
+      <div class="right">
+        <a class="badge badge-muted" href="../SET-SYS-05/index.html" title="Đổi kỳ phân tích — SET-SYS-05">2026-Q2 ✎</a>
+        <span class="badge badge-cert">CERT-2026Q2-01</span>
+        <span>CFO</span>
+      </div>
+    </header>
+    <main class="content">
+      <div class="page-title">
+        <div>
+          <h1>MAIN-CFO-02 — Đánh giá Sức khỏe Tài chính (Z-Score)</h1>
+          <p>Z-Score + tab Covenant headroom</p>
+        </div>
+      </div>
+
+      <div class="tabs" id="cfo02-tabs">
+        <button class="tab active" data-tab="zscore">Z-Score</button>
+        <button class="tab" data-tab="covenant">Covenant headroom</button>
+      </div>
+
+      <div class="period-bar">
+        <label>Dải quý<select><option selected>12 quý</option><option>8 quý</option><option>24 quý</option></select></label>
+        <label>Từ kỳ<input type="text" value="2023-Q3" /></label>
+        <span class="sep">→</span>
+        <label>Đến kỳ<input type="text" value="2026-Q2" /></label>
+        <label>Chế độ<select><option selected>RANGE</option><option>SINGLE</option></select></label>
+        <label>Bộ trọng số<select><option selected>Điều chỉnh DN VN chưa niêm yết (#256)</option><option>Altman gốc — chỉ DN đã niêm yết (#236)</option></select></label>
+        <label style="flex-direction:row;align-items:center;gap:0.35rem;padding-top:1rem"><input type="checkbox" checked /> Chỉ CERT</label>
+      </div>
+
+      <div id="panel-covenant" class="panel">
+      <div class="card" style="margin-bottom:0.85rem;border-color:#f79009">
+        <div class="card-h">Tab Covenant headroom <span class="badge badge-warn">G7 · vs SET-CFO-02</span></div>
+        <div class="card-b">
+          <div class="kpis" style="margin-bottom:0.75rem">
+            <div class="kpi"><div class="lbl">ICR</div><div class="val">4,2×</div><div class="delta up">Ngưỡng ≥ 3,0 · headroom 40%</div></div>
+            <div class="kpi"><div class="lbl">Nợ/EBITDA</div><div class="val">2,8×</div><div class="delta" style="color:var(--warn)">Ngưỡng ≤ 3,5 · headroom 20%</div></div>
+            <div class="kpi"><div class="lbl">DSCR</div><div class="val">1,35×</div><div class="delta" style="color:var(--warn)">Ngưỡng ≥ 1,25 · headroom 8%</div></div>
+            <div class="kpi"><div class="lbl">Min headroom</div><div class="val" style="color:var(--warn)">8%</div><div class="delta">DSCR hạn chế nhất</div></div>
+            <div class="kpi"><div class="lbl">Tổn thất kỳ vọng (EL)</div><div class="val">1,2 tỷ ₫</div><div class="delta">PD×LGD×EAD · <span class="badge badge-analysis">Phân tích</span></div></div>
+          </div>
+          <div class="table-wrap">
+            <table class="data">
+              <thead><tr><th>Kỳ</th><th>ICR</th><th>Nợ/EBITDA</th><th>DSCR</th><th>Min headroom %</th><th>Δ headroom</th></tr></thead>
+              <tbody>
+                <tr><td>2025-Q4</td><td>4,5</td><td>2,5</td><td>1,42</td><td class="pos">14%</td><td>—</td></tr>
+                <tr><td>2026-Q1</td><td>4,3</td><td>2,7</td><td>1,38</td><td class="pos">10%</td><td class="neg">−4 đ%</td></tr>
+                <tr style="background:#fffaeb"><td><strong>2026-Q2</strong></td><td>4,2</td><td>2,8</td><td>1,35</td><td class="neg"><strong>8%</strong></td><td class="neg">−2 đ%</td></tr>
+                <tr style="color:var(--muted);font-style:italic"><td>2026-Q3F</td><td>—</td><td>—</td><td>—</td><td class="neg">≈6%</td><td class="neg">≈−2 đ%</td></tr>
+              </tbody>
+            </table>
+            <div class="chart-box" style="height:100px;margin-top:0.5rem">
+              <svg viewBox="0 0 400 100" preserveAspectRatio="none">
+                <line x1="0" y1="40" x2="400" y2="40" stroke="#f79009" stroke-dasharray="3,3" stroke-width="1"/>
+                <polyline fill="none" stroke="#b42318" stroke-width="2.5" points="0,10 133,40 266,55"/>
+                <polyline fill="none" stroke="#b42318" stroke-width="2.5" stroke-dasharray="5,4" points="266,55 400,70"/>
+              </svg>
+            </div>
+          </div>
+          <p class="toolbar-note" style="margin-top:0.5rem">Min headroom giảm liên tiếp 3 quý (14%→10%→8%) — xu hướng thu hẹp khoảng cách tới vỡ covenant, không phải dao động ngẫu nhiên. Nếu tốc độ giảm gần nhất (−2 đ%/quý) tiếp diễn, headroom chạm 0% (breach covenant DSCR) khoảng <strong>2026-Q4 → 2027-Q1</strong> — cần hành động trước khi tới ngưỡng đó.</p>
+          <p class="toolbar-note" style="margin-top:0.5rem"><a href="../SET-CFO-02/index.html">SET-CFO-02</a> giữ ngưỡng · màn này hiện khoảng cách tới vỡ covenant</p>
+        </div>
+      </div>
+      </div>
+
+      <div id="panel-zscore" class="panel show">
+      <div class="card" style="margin-bottom:0.85rem;border-color:#b7d9cb">
+        <div class="card-h">Lớp cảnh báo 2 — Nợ quá hạn <span class="badge badge-muted">VB-14, độc lập với Z-Score</span></div>
+        <div class="card-b">
+          <div class="kpis" style="margin-bottom:0">
+            <div class="kpi kpi-ok">
+              <div class="lbl">Khoản vay quá hạn &gt;3 tháng</div>
+              <div class="val">Không có</div>
+              <div class="delta up">0/4 TCTD — MAIN-CFO-05</div>
+            </div>
+            <div class="kpi">
+              <div class="lbl">Ngưỡng kích hoạt Lớp 2</div>
+              <div class="val">90 ngày</div>
+              <div class="delta">Định nghĩa mất khả năng thanh toán, Luật Phá sản 2014 Điều 4/87</div>
+            </div>
+          </div>
+          <p class="toolbar-note" style="margin-top:0.65rem">Lớp cảnh báo 2 là ngưỡng <strong>pháp lý cứng</strong>, độc lập hoàn toàn với Z-Score định lượng ở trên — kích hoạt ngay khi có 1 khoản vay quá hạn &gt;3 tháng (bất kể Z-Score đang ở vùng nào). Dữ liệu quá hạn đọc từ <a href="../MAIN-CFO-05/index.html">MAIN-CFO-05</a> (dư nợ theo TCTD) — hiện chưa ghi nhận khoản nào quá hạn.</p>
+        </div>
+      </div>
+
+      <div class="kpis" style="margin-bottom:0.85rem">
+        <div class="kpi"><div class="lbl">Z hiện tại (2026-Q2)</div><div class="val" style="color:var(--warn)">2,71</div><div class="delta up">+0,09 so quý trước</div></div>
+        <div class="kpi"><div class="lbl">Δ QoQ</div><div class="val pos">+0,09</div><div class="delta">2026-Q1 → 2026-Q2</div></div>
+        <div class="kpi"><div class="lbl">YoY</div><div class="val neg">−0,15</div><div class="delta">so 2025-Q2</div></div>
+        <div class="kpi"><div class="lbl">CAGR 12Q</div><div class="val neg">−6,8%/năm</div><div class="delta">dải 2023-Q3 → 2026-Q2</div></div>
+      </div>
+
+      <div class="split">
+        <div>
+          <div class="card" style="margin-bottom:0.85rem">
+            <div class="card-h">Bảng Z theo quý <span class="badge badge-muted">click kỳ → cập nhật gauge</span></div>
+            <div class="card-b table-wrap">
+              <table class="data">
+                <thead>
+                  <tr>
+                    <th>Kỳ</th>
+                    <th>Điểm Z</th>
+                    <th>Δ</th>
+                    <th>YoY</th>
+                    <th>X1</th>
+                    <th>X2</th>
+                    <th>X3</th>
+                    <th>X4</th>
+                    <th>X5</th>
+                    <th>Vùng rủi ro</th>
+                    <th>CERT</th>
+                  </tr>
+                </thead>
+                <tbody id="cfo02-z-rows">
+                  <tr class="z-row" data-period="2023-Q3" data-z="3,35" data-x1="0,52" data-x2="0,24" data-x3="0,16" data-x4="1,15" data-x5="1,32" data-zone="An toàn" data-zone-badge="badge-ok"><td>2023-Q3</td><td>3,35</td><td>—</td><td>—</td><td>0,52</td><td>0,24</td><td>0,16</td><td>1,15</td><td>1,32</td><td><span class="badge badge-ok">An toàn</span></td><td><span class="badge badge-cert">✓</span></td></tr>
+                  <tr class="z-row" data-period="2023-Q4" data-z="3,22" data-x1="0,50" data-x2="0,23" data-x3="0,15" data-x4="1,10" data-x5="1,28" data-zone="An toàn" data-zone-badge="badge-ok"><td>2023-Q4</td><td>3,22</td><td class="neg">−0,13</td><td>—</td><td>0,50</td><td>0,23</td><td>0,15</td><td>1,10</td><td>1,28</td><td><span class="badge badge-ok">An toàn</span></td><td><span class="badge badge-cert">✓</span></td></tr>
+                  <tr class="z-row" data-period="2024-Q1" data-z="3,10" data-x1="0,48" data-x2="0,22" data-x3="0,15" data-x4="1,06" data-x5="1,26" data-zone="An toàn" data-zone-badge="badge-ok"><td>2024-Q1</td><td>3,10</td><td class="neg">−0,12</td><td>—</td><td>0,48</td><td>0,22</td><td>0,15</td><td>1,06</td><td>1,26</td><td><span class="badge badge-ok">An toàn</span></td><td><span class="badge badge-cert">✓</span></td></tr>
+                  <tr class="z-row" data-period="2024-Q2" data-z="3,05" data-x1="0,47" data-x2="0,21" data-x3="0,14" data-x4="1,04" data-x5="1,24" data-zone="An toàn" data-zone-badge="badge-ok"><td>2024-Q2</td><td>3,05</td><td class="neg">−0,05</td><td>—</td><td>0,47</td><td>0,21</td><td>0,14</td><td>1,04</td><td>1,24</td><td><span class="badge badge-ok">An toàn</span></td><td><span class="badge badge-cert">✓</span></td></tr>
+                  <tr class="z-row" data-period="2024-Q3" data-z="2,96" data-x1="0,45" data-x2="0,20" data-x3="0,14" data-x4="1,00" data-x5="1,22" data-zone="An toàn" data-zone-badge="badge-ok"><td>2024-Q3</td><td>2,96</td><td class="neg">−0,09</td><td class="neg">−0,39</td><td>0,45</td><td>0,20</td><td>0,14</td><td>1,00</td><td>1,22</td><td><span class="badge badge-ok">An toàn</span></td><td><span class="badge badge-cert">✓</span></td></tr>
+                  <tr class="z-row" data-period="2024-Q4" data-z="2,91" data-x1="0,44" data-x2="0,20" data-x3="0,13" data-x4="0,98" data-x5="1,20" data-zone="An toàn" data-zone-badge="badge-ok"><td>2024-Q4</td><td>2,91</td><td class="neg">−0,05</td><td class="neg">−0,31</td><td>0,44</td><td>0,20</td><td>0,13</td><td>0,98</td><td>1,20</td><td><span class="badge badge-ok">An toàn</span></td><td><span class="badge badge-cert">✓</span></td></tr>
+                  <tr class="z-row" data-period="2025-Q1" data-z="2,88" data-x1="0,43" data-x2="0,19" data-x3="0,13" data-x4="0,97" data-x5="1,20" data-zone="Cảnh báo" data-zone-badge="badge-warn"><td>2025-Q1</td><td>2,88</td><td class="neg">−0,03</td><td class="neg">−0,22</td><td>0,43</td><td>0,19</td><td>0,13</td><td>0,97</td><td>1,20</td><td><span class="badge badge-warn">Cảnh báo</span></td><td><span class="badge badge-cert">✓</span></td></tr>
+                  <tr class="z-row" data-period="2025-Q2" data-z="2,86" data-x1="0,43" data-x2="0,19" data-x3="0,12" data-x4="0,96" data-x5="1,19" data-zone="Cảnh báo" data-zone-badge="badge-warn"><td>2025-Q2</td><td>2,86</td><td class="neg">−0,02</td><td class="neg">−0,19</td><td>0,43</td><td>0,19</td><td>0,12</td><td>0,96</td><td>1,19</td><td><span class="badge badge-warn">Cảnh báo</span></td><td><span class="badge badge-cert">✓</span></td></tr>
+                  <tr class="z-row" data-period="2025-Q3" data-z="2,85" data-x1="0,42" data-x2="0,18" data-x3="0,12" data-x4="0,95" data-x5="1,18" data-zone="Cảnh báo" data-zone-badge="badge-warn"><td>2025-Q3</td><td>2,85</td><td class="neg">−0,01</td><td class="neg">−0,11</td><td>0,42</td><td>0,18</td><td>0,12</td><td>0,95</td><td>1,18</td><td><span class="badge badge-warn">Cảnh báo</span></td><td><span class="badge badge-cert">✓</span></td></tr>
+                  <tr class="z-row" data-period="2025-Q4" data-z="2,78" data-x1="0,40" data-x2="0,17" data-x3="0,11" data-x4="0,92" data-x5="1,18" data-zone="Cảnh báo" data-zone-badge="badge-warn"><td>2025-Q4</td><td>2,78</td><td class="neg">−0,07</td><td class="neg">−0,13</td><td>0,40</td><td>0,17</td><td>0,11</td><td>0,92</td><td>1,18</td><td><span class="badge badge-warn">Cảnh báo</span></td><td><span class="badge badge-cert">✓</span></td></tr>
+                  <tr class="z-row" data-period="2026-Q1" data-z="2,62" data-x1="0,38" data-x2="0,16" data-x3="0,10" data-x4="0,88" data-x5="1,10" data-zone="Cảnh báo" data-zone-badge="badge-warn"><td>2026-Q1</td><td>2,62</td><td class="neg">−0,16</td><td class="neg">−0,26</td><td>0,38</td><td>0,16</td><td>0,10</td><td>0,88</td><td>1,10</td><td><span class="badge badge-warn">Cảnh báo</span></td><td><span class="badge badge-cert">✓</span></td></tr>
+                  <tr class="z-row" data-period="2026-Q2" data-z="2,71" data-x1="0,39" data-x2="0,17" data-x3="0,11" data-x4="0,90" data-x5="1,14" data-zone="Cảnh báo" data-zone-badge="badge-warn" style="background:#f0faf5"><td><strong>2026-Q2</strong></td><td><strong>2,71</strong></td><td class="pos">+0,09</td><td class="neg">−0,15</td><td>0,39</td><td>0,17</td><td>0,11</td><td>0,90</td><td>1,14</td><td><span class="badge badge-warn">Cảnh báo</span></td><td><span class="badge badge-cert">✓</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-h">Biểu đồ — Line Z + vùng rủi ro</div>
+            <div class="card-b">
+              <div class="chart-box" style="height:200px">
+                <svg viewBox="0 0 400 180" preserveAspectRatio="none">
+                  <rect x="0" y="0" width="400" height="55" fill="#e8f8ef" opacity="0.7"/>
+                  <rect x="0" y="55" width="400" height="50" fill="#fffaeb" opacity="0.8"/>
+                  <rect x="0" y="105" width="400" height="75" fill="#fef3f2" opacity="0.7"/>
+                  <line x1="0" y1="55" x2="400" y2="55" stroke="#027a48" stroke-dasharray="4,3" stroke-width="1"/>
+                  <line x1="0" y1="105" x2="400" y2="105" stroke="#b54708" stroke-dasharray="4,3" stroke-width="1"/>
+                  <polyline fill="none" stroke="#0a5c45" stroke-width="2.5" points="0,70 36,72 72,68 108,75 144,78 180,82 216,85 252,88 288,92 324,88 360,90 400,86"/>
+                </svg>
+              </div>
+              <div class="chart-legend">
+                <span><span class="dot" style="background:#027a48"></span>An toàn (Z ≥ 2,9)</span>
+                <span><span class="dot" style="background:#f79009"></span>Cảnh báo (1,8 – 2,9)</span>
+                <span><span class="dot" style="background:#f04438"></span>Nguy hiểm (Z &lt; 1,8)</span>
+                <span><span class="dot" style="background:#0a5c45"></span>Điểm Z</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="side-panel">
+          <h3>Đồng hồ Z — kỳ <span id="cfo02-gauge-period">2026-Q2</span></h3>
+          <div class="gauge">
+            <svg viewBox="0 0 140 90">
+              <path d="M15,75 A55,55 0 0,1 125,75" fill="none" stroke="#e8edf4" stroke-width="12" stroke-linecap="round"/>
+              <path id="cfo02-gauge-arc" d="M15,75 A55,55 0 0,1 85,25" fill="none" stroke="#f79009" stroke-width="12" stroke-linecap="round"/>
+              <text x="20" y="82" font-size="7" fill="#5a6577">1,8</text>
+              <text x="62" y="18" font-size="7" fill="#5a6577">2,9</text>
+              <text x="108" y="82" font-size="7" fill="#5a6577">4,0</text>
+            </svg>
+            <div class="val" id="cfo02-gauge-val">2,71</div>
+          </div>
+          <p style="text-align:center;margin:0.5rem 0 1rem"><span class="badge badge-warn" id="cfo02-gauge-zone">Vùng: Cảnh báo</span></p>
+          <p style="text-align:center;margin:0 0 1rem"><a href="../MAIN-CFO-07/index.html?metric=Z&amp;period=2026-Q2" style="font-size:0.78rem;color:var(--brand)">So Z-Score với ngành →</a></p>
+
+          <h3>Thành phần Altman (X1–X5)</h3>
+          <div class="grid-3" style="grid-template-columns:1fr 1fr;gap:0.5rem">
+            <div class="x-card" title="Vốn lưu động / Tổng tài sản">
+              <div class="lbl">X1 — WC/TA</div>
+              <div class="val" id="cfo02-x1">0,39</div>
+            </div>
+            <div class="x-card" title="Lợi nhuận giữ lại / Tổng tài sản">
+              <div class="lbl">X2 — RE/TA</div>
+              <div class="val" id="cfo02-x2">0,17</div>
+            </div>
+            <div class="x-card" title="EBIT / Tổng tài sản">
+              <div class="lbl">X3 — EBIT/TA</div>
+              <div class="val" id="cfo02-x3">0,11</div>
+            </div>
+            <div class="x-card" title="Giá trị sổ sách vốn chủ sở hữu / Nợ phải trả — DN chưa niêm yết không có giá thị trường nên dùng sổ sách, khác X4 bản gốc #236 (vốn hóa thị trường)">
+              <div class="lbl">X4 — BVE/TL</div>
+              <div class="val" id="cfo02-x4">0,90</div>
+            </div>
+            <div class="x-card" style="grid-column:1/-1" title="Doanh thu / Tổng tài sản">
+              <div class="lbl">X5 — DT/TA</div>
+              <div class="val" id="cfo02-x5">1,14</div>
+            </div>
+          </div>
+          <p class="toolbar-note" style="margin-top:0.65rem">Tooltip X1–X5 tiếng Việt · #256 FORM (X4 sổ sách — không phải #236 vốn hóa thị trường)</p>
+
+          <hr style="border:0;border-top:1px solid var(--line);margin:0.75rem 0"/>
+          <h3>Tín hiệu độc lập thứ 2 — Merton/KMV (proxy DN chưa niêm yết) <span class="badge badge-analysis">Phân tích</span></h3>
+          <div class="x-card" style="margin-bottom:0.5rem" title="Khoảng cách tới điểm vỡ nợ — ước lượng bằng độ lệch chuẩn dòng tiền HĐKD 12 quý gần nhất (proxy biến động tài sản) so với nợ phải trả, không dùng vốn hoá thị trường vì DN chưa niêm yết">
+            <div class="lbl">Khoảng cách vỡ nợ (DD, proxy)</div>
+            <div class="val">2,8 σ</div>
+            <div class="delta up">3,1→3,0→2,7→2,8 σ (4Q)</div>
+          </div>
+          <div class="x-card">
+            <div class="lbl">Xác suất vỡ nợ ngụ ý (PD, proxy)</div>
+            <div class="val">1,4%/năm</div>
+            <div class="delta">1,1→1,2→1,6→1,4% (4Q)</div>
+          </div>
+          <div class="table-wrap" style="margin-top:0.5rem">
+            <table class="data" style="font-size:0.78rem">
+              <thead><tr><th>Kỳ</th><th>DD (σ)</th><th>PD (%/năm)</th><th>EL (tỷ ₫)</th></tr></thead>
+              <tbody>
+                <tr><td>2025-Q3</td><td>3,1</td><td>1,1%</td><td class="num">0,95</td></tr>
+                <tr><td>2025-Q4</td><td>3,0</td><td>1,2%</td><td class="num">1,05</td></tr>
+                <tr><td>2026-Q1</td><td>2,7</td><td>1,6%</td><td class="num">1,35</td></tr>
+                <tr style="background:#fffaeb"><td><strong>2026-Q2</strong></td><td><strong>2,8</strong></td><td><strong>1,4%</strong></td><td class="num"><strong>1,20</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="toolbar-note" style="margin-top:0.5rem"><span class="badge badge-source">Nguồn: Proxy nội bộ</span> DN chưa niêm yết không có giá cổ phiếu giao dịch nên <strong>không dùng biến động vốn hoá thị trường</strong> (bản Merton/KMV gốc) — proxy biến động tài sản ước lượng từ độ lệch chuẩn dòng tiền HĐKD 12 quý gần nhất, hiệu chỉnh theo hệ số beta ngành (xem SPEC §5). Độc lập với Altman (dựa BCTC kế toán) — cả 2 tín hiệu cùng "An toàn" mới đủ tin cậy để kết luận, đúng nguyên tắc 2 lớp độc lập. DD/PD/EL cùng xấu đi 26Q1 rồi hồi phục nhẹ 26Q2 — cùng pha với Z-Score (2,62→2,71 cùng kỳ), không phải tín hiệu mâu thuẫn.</p>
+        </div>
+      </div>
+      </div>
+
+      <div class="btn-row" style="margin-top:0.85rem">
+        <button class="btn btn-primary">Xuất Excel</button>
+        <a class="btn" href="../UI-EXPLAIN/index.html">? Explain Z-Score</a>
+        <a class="btn" href="../SET-CFO-02/index.html">→ SET-CFO-02 ngưỡng</a>
+        <a class="btn" href="../HOME-00/index.html#home00-matrix">→ Ma trận sức khỏe tài chính (HOME-00)</a>
+      </div>
+    </main>
+  </div>
+  <a class="doc-link" href="./SPEC.md">SPEC.md</a>
+  <script>
+    (function () {
+      var root = document.getElementById('cfo02-tabs');
+      var tabs = root.querySelectorAll('.tab');
+      var panels = {
+        zscore: document.getElementById('panel-zscore'),
+        covenant: document.getElementById('panel-covenant')
+      };
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () {
+          tabs.forEach(function (x) { x.classList.remove('active'); });
+          t.classList.add('active');
+          var mode = t.getAttribute('data-tab');
+          Object.keys(panels).forEach(function (k) {
+            panels[k].classList.toggle('show', k === mode);
+          });
+        });
+      });
+
+      function gaugeArcD(z) {
+        var min = 1.0, max = 4.2;
+        var frac = Math.max(0, Math.min(1, (z - min) / (max - min)));
+        var angle = (180 - frac * 180) * Math.PI / 180;
+        var cx = 70, cy = 75, r = 55;
+        var x = cx + r * Math.cos(angle);
+        var y = cy - r * Math.sin(angle);
+        return 'M15,75 A55,55 0 0,1 ' + x.toFixed(1) + ',' + y.toFixed(1);
+      }
+      var zRows = document.querySelectorAll('#cfo02-z-rows .z-row');
+      var gaugeArc = document.getElementById('cfo02-gauge-arc');
+      var gaugeVal = document.getElementById('cfo02-gauge-val');
+      var gaugeZone = document.getElementById('cfo02-gauge-zone');
+      var gaugePeriod = document.getElementById('cfo02-gauge-period');
+      var xEls = {
+        x1: document.getElementById('cfo02-x1'),
+        x2: document.getElementById('cfo02-x2'),
+        x3: document.getElementById('cfo02-x3'),
+        x4: document.getElementById('cfo02-x4'),
+        x5: document.getElementById('cfo02-x5')
+      };
+      var zoneColor = { 'An toàn': '#027a48', 'Cảnh báo': '#f79009', 'Nguy hiểm': '#f04438' };
+      zRows.forEach(function (row) {
+        row.addEventListener('click', function () {
+          var z = row.getAttribute('data-z');
+          var zone = row.getAttribute('data-zone');
+          var zoneBadge = row.getAttribute('data-zone-badge');
+          gaugeVal.textContent = z;
+          gaugePeriod.textContent = row.getAttribute('data-period');
+          gaugeZone.textContent = 'Vùng: ' + zone;
+          gaugeZone.className = 'badge ' + zoneBadge;
+          gaugeArc.setAttribute('d', gaugeArcD(parseFloat(z.replace(',', '.'))));
+          gaugeArc.setAttribute('stroke', zoneColor[zone] || '#f79009');
+          xEls.x1.textContent = row.getAttribute('data-x1');
+          xEls.x2.textContent = row.getAttribute('data-x2');
+          xEls.x3.textContent = row.getAttribute('data-x3');
+          xEls.x4.textContent = row.getAttribute('data-x4');
+          xEls.x5.textContent = row.getAttribute('data-x5');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

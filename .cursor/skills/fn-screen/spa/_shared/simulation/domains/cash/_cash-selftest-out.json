@@ -1,0 +1,61 @@
+{
+  "fails": 0,
+  "pass": 11,
+  "rows": [
+    {
+      "name": "series-length",
+      "result": "PASS",
+      "detail": 8
+    },
+    {
+      "name": "base-not-decision",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "name": "delay-lowers-balance",
+      "result": "PASS",
+      "detail": "122.9 vs 124.9"
+    },
+    {
+      "name": "cost-raises-pressure",
+      "result": "PASS",
+      "detail": 1
+    },
+    {
+      "name": "stress-worse-than-base",
+      "result": "PASS",
+      "detail": 127.2
+    },
+    {
+      "name": "explanation-vi",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "name": "no-architecture-leak",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "name": "no-authority",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "name": "trend-cause",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "name": "table-fields",
+      "result": "PASS",
+      "detail": "—"
+    },
+    {
+      "name": "engine-input-bridge",
+      "result": "PASS",
+      "detail": "—"
+    }
+  ]
+}

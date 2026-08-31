@@ -1,0 +1,123 @@
+root = true
+
+# financial-app monorepo — SSOT EditorConfig (mọi module kế thừa từ repo root)
+# Encoding: UTF-8 (khuyến nghị) hoặc UTF-8 BOM — không dùng Shift-JIS / Latin-1
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.md]
+trim_trailing_whitespace = false
+
+# ── Nguồn dự án — indent 4 (space) ──────────────────────────────────────────
+
+[uk.core/**]
+indent_style = space
+indent_size = 4
+
+[uk.com/**]
+indent_style = space
+indent_size = 4
+
+[uk.fn/**]
+indent_style = space
+indent_size = 4
+
+[uk.at/**]
+indent_style = space
+indent_size = 4
+
+[uk.vue/**]
+indent_style = space
+indent_size = 4
+
+[uk.build/**]
+indent_style = space
+indent_size = 4
+
+[uk.repo/**]
+indent_style = space
+indent_size = 4
+
+[gradle/**]
+indent_style = space
+indent_size = 4
+
+[docs/**]
+indent_style = space
+indent_size = 4
+
+[.cursor/**]
+indent_style = space
+indent_size = 4
+
+[*.gradle]
+indent_style = space
+indent_size = 4
+
+[*.gradle.kts]
+indent_style = space
+indent_size = 4
+
+# JSON / YAML trong src — indent 2
+[uk.core/src/**/*.{json,yml,yaml}]
+indent_size = 2
+
+[uk.com/**/src/**/*.{json,yml,yaml}]
+indent_size = 2
+
+[uk.fn/**/src/**/*.{json,yml,yaml}]
+indent_size = 2
+
+[uk.at/**/src/**/*.{json,yml,yaml}]
+indent_size = 2
+
+[uk.vue/**/src/**/*.{json,yml,yaml}]
+indent_size = 2
+
+[uk.build/**/src/**/*.{json,yml,yaml}]
+indent_size = 2
+
+[uk.repo/**/src/**/*.{json,yml,yaml}]
+indent_size = 2
+
+# ── Thư viện & build artifact — không áp indent EditorConfig ────────────────
+
+[**/node_modules/**]
+indent_style = unset
+indent_size = unset
+
+[**/build/**]
+indent_style = unset
+indent_size = unset
+
+[**/dist/**]
+indent_style = unset
+indent_size = unset
+
+[**/dist-runtime/**]
+indent_style = unset
+indent_size = unset
+
+[**/out/**]
+indent_style = unset
+indent_size = unset
+
+[**/.gradle/**]
+indent_style = unset
+indent_size = unset
+
+[**/.tools/**]
+indent_style = unset
+indent_size = unset
+
+[**/test-dist/**]
+indent_style = unset
+indent_size = unset
+
+[**/.generated/**]
+indent_style = unset
+indent_size = unset

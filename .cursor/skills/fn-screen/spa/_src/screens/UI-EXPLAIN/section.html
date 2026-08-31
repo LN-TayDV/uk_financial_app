@@ -1,0 +1,79 @@
+<section class="screen-section dd-unified" data-dd-role="modal" data-fin="FIN046" id="UI-EXPLAIN">
+<header class="topbar">
+<div class="crumbs"><strong>Công ty TNHH Demo ABC</strong> · Component → Giải thích chỉ số</div>
+<div class="right">
+<span class="badge badge-muted">2026-Q2</span>
+<span class="badge badge-cert">Minh họa</span>
+<span>CFO</span>
+</div>
+</header>
+<main class="content">
+<header class="dd-header">
+<p class="dd-header__kicker">Modal · giải thích</p>
+<h1>Chỉ số này nghĩa là gì, nguồn đâu, tin được mức nào?</h1>
+</header>
+<div class="ri-meta-row">
+<span>Bắt buộc khi có mức rủi ro</span><span class="sep">·</span>
+<a href="#HOME-00">← Tình hình DN</a>
+</div>
+<div class="backdrop-demo">
+<div class="main-fade">
+<div class="kpis">
+<div class="kpi"><div class="lbl">Tỷ suất sinh lời trên vốn chủ (ROE)</div><div class="val">18,5%</div><div class="delta up">+2,1 điểm % so với quý trước</div></div>
+<div class="kpi"><div class="lbl">Số ngày thu tiền bình quân (DSO)</div><div class="val">38</div></div>
+<div class="kpi"><div class="lbl">Tiền KĐ</div><div class="val num">154 tỷ</div></div>
+</div>
+<div class="card" style="margin-top:0.85rem">
+<div class="card-h">MAIN-CFO-01 — Phân tích DuPont (nền mờ)</div>
+<div class="card-b">
+<div class="tree">
+<div class="node main"><div class="n">Tỷ suất sinh lời trên vốn chủ (ROE)</div><div class="v">18,5%</div></div>
+<div class="node"><div class="n">Biên LN</div><div class="v">12,3%</div></div>
+<div class="node"><div class="n">Vòng quay</div><div class="v">0,43×</div></div>
+<div class="node"><div class="n">Đòn bẩy</div><div class="v">2,10×</div></div>
+</div>
+</div>
+</div>
+</div>
+<div class="drawer-demo" data-fd-explain-template="">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.75rem">
+<div>
+<h2 style="margin:0;font-size:1.1rem">Giải thích: Tỷ suất sinh lời trên vốn chủ (ROE) 18,5%</h2>
+<p style="margin:0.25rem 0 0;font-size:0.82rem;color:var(--muted)">Công thức: <strong>#30</strong> Phân tích DuPont — Tỷ suất sinh lời trên vốn chủ (ROE) = Biên × Vòng quay × Đòn bẩy</p>
+</div>
+<!-- Đóng do fd-dialog toolbar — không nhân bản ✕ trong template -->
+</div>
+<div class="btn-row" style="margin-bottom:0.75rem">
+<span class="badge badge-muted">Kỳ: 2026-Q2</span>
+<span class="badge badge-cert">Minh họa (Đã chốt)</span>
+</div>
+<p style="font-size:0.85rem;font-weight:600;margin:0 0 0.5rem">Thành phần</p>
+<ul class="alert-list" style="margin-bottom:0.85rem">
+<li>
+<span><strong>Biên LN ròng</strong> 12,3%<br/><small style="color:var(--muted)">← LNST / DT</small></span>
+<a href="#MAIN-DATA-02">→ dòng BCTC</a>
+</li>
+<li>
+<span><strong>Vòng quay TS</strong> 0,43×<br/><small style="color:var(--muted)">← DT / TS</small></span>
+<a href="#MAIN-DATA-02">→ dòng BCTC</a>
+</li>
+<li>
+<span><strong>Đòn bẩy</strong> 2,10×<br/><small style="color:var(--muted)">← TS / VCSH</small></span>
+<a href="#MAIN-DATA-02">→ dòng BCTC</a>
+</li>
+</ul>
+<p style="font-size:0.85rem;font-weight:600;margin:0 0 0.35rem">Nguồn dữ liệu</p>
+<p style="font-size:0.82rem;color:var(--muted);margin:0 0 0.85rem">
+<code>bctc_q2_2026.json</code> · ngày nhập 10/07/2026 14:22<br/>
+            Lineage: CFO-01 chart → KPI Tỷ suất sinh lời trên vốn chủ (ROE) → BCTC LNST, DT, TS, VCSH → file import
+          </p>
+<p style="font-size:0.85rem;font-weight:600;margin:0 0 0.35rem">Thị trường / giả định</p>
+<p style="font-size:0.82rem;color:var(--muted);margin:0 0 0.85rem">(Không áp dụng cho tỷ suất sinh lời trên vốn chủ (ROE) #30)</p>
+<div class="btn-row">
+<button class="btn">Sao chép giải thích</button>
+<a class="btn btn-primary" href="#MAIN-FORM-01">Mở FORM #30</a>
+<a class="btn" href="#MAIN-DATA-02">Mở DATA</a>
+</div>
+</div>
+</div></main>
+</section>

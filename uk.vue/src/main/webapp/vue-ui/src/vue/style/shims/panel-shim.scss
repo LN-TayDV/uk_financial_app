@@ -1,0 +1,45 @@
+/**
+ * nts-panel — legacy-ref/components/_panel.scss
+ * Cần trong common.bundle.css khi runtime bỏ qua base.css
+ */
+
+$panel-margin: 50px;
+$panel-frame-border: #b1b1b1;
+$panel-brand-bg: var(--hr-primary-tint, #e0f59e);
+
+.panel {
+    padding: 10px;
+    position: relative;
+
+    &.panel-frame {
+        border: 2px solid $panel-frame-border;
+        border-radius: 7px;
+    }
+
+    &.panel-gray-bg {
+        background-color: #e7e6e6;
+    }
+
+    &.ntsPanel {
+        background-color: $panel-brand-bg;
+        border-radius: 7px;
+        padding: 20px;
+        box-sizing: border-box;
+
+        &.direction-top {
+            margin-top: $panel-margin;
+        }
+
+        &.direction-bottom {
+            margin-bottom: $panel-margin;
+        }
+
+        &.direction-right {
+            margin-right: $panel-margin;
+        }
+
+        &.direction-left {
+            margin-left: $panel-margin;
+        }
+    }
+}

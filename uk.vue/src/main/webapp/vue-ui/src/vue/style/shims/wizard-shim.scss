@@ -1,0 +1,222 @@
+/**
+ * nts-wizard — _wizard.scss chỉ layout (màu ở L2 hr-wizard-chrome)
+ */
+@use '../theme/hr-tokens' as hr;
+
+$wizard_border: hr.$hr-border-frame;
+$wizard_future_fg: hr.$hr-wizard-future-fg;
+$wizard_future_bg: hr.$hr-wizard-future-bg;
+$wizard_preview_fg: hr.$hr-text-primary;
+
+.nts-wizard {
+    width: 100%;
+    position: relative;
+
+    .steps {
+        float: left;
+        width: 220px;
+        box-sizing: border-box;
+        border: 1px solid $wizard_border;
+        border-radius: 2px;
+
+        > .header {
+            position: relative;
+            height: 86px;
+            box-sizing: border-box;
+            vertical-align: middle;
+            border-bottom: 1px solid $wizard_border;
+            overflow: hidden;
+
+            > .step-icon,
+            > .image {
+                float: left;
+                width: 75px;
+                height: 86px;
+            }
+
+            > .content {
+                font-size: 13px;
+                font-weight: 700;
+                margin-left: 75px;
+                padding-top: 34px;
+
+                &::after {
+                    content: '';
+                    clear: both;
+                }
+            }
+        }
+
+        > div.step-list {
+            > .step {
+                height: 86px;
+                box-sizing: border-box;
+                vertical-align: middle;
+                overflow: hidden;
+                position: relative;
+                cursor: pointer;
+
+                > .step-icon {
+                    float: left;
+                    width: 75px;
+                    height: 86px;
+                    position: relative;
+
+                    &::before {
+                        content: '';
+                        display: block;
+                        position: absolute;
+                        width: 32px;
+                        height: 32px;
+                        border-radius: 2px;
+                        left: 21px;
+                        top: 28px;
+                    }
+
+                    &::after {
+                        content: '';
+                        width: 12px;
+                        height: 5px;
+                        position: absolute;
+                        top: 38px;
+                        left: 30px;
+                        opacity: 1;
+                        border: 3px solid hr.$hr-bg-surface;
+                        border-top: none;
+                        border-right: none;
+                        border-radius: 1px;
+                        transform: rotate(-59deg);
+                    }
+                }
+
+                > .content {
+                    margin-left: 75px;
+                    padding-top: 34px;
+                }
+
+                &:not(:last-child) {
+                    margin-top: -1px;
+                    border-bottom: 1px solid $wizard_border;
+                }
+
+                &:last-child {
+                    margin-top: -1px;
+                }
+
+                &:not(:first-child) {
+                    &::after {
+                        content: '';
+                        width: 10px;
+                        height: 10px;
+                        background-color: hr.$hr-bg-surface;
+                        border: 1px solid $wizard_border;
+                        display: block;
+                        transform: rotate(-45deg);
+                        clear: both;
+                        position: absolute;
+                        top: -6px;
+                        left: 25px;
+                    }
+                }
+
+                &.preview {
+                    color: $wizard_preview_fg;
+                }
+
+                &.current {
+                    > .step-icon {
+                        &::after {
+                            color: hr.$hr-bg-surface;
+                            content: attr(data-step);
+                            transform: rotate(0deg);
+                            border-width: 0;
+                            font-size: 16px;
+                            font-weight: 400;
+                            top: 33px;
+                            left: 32px;
+                        }
+                    }
+
+                    ~ .step {
+                        color: $wizard_future_fg;
+                        background-color: $wizard_future_bg;
+
+                        + .step {
+                            &::after {
+                                border-color: $wizard_future_bg;
+                                background-color: $wizard_future_bg;
+                            }
+                        }
+
+                        > .step-icon {
+                            &::before {
+                                background-color: $wizard_future_fg;
+                            }
+
+                            &::after {
+                                color: $wizard_future_bg;
+                                content: attr(data-step);
+                                transform: rotate(0deg);
+                                border-width: 0;
+                                font-size: 16px;
+                                font-weight: 400;
+                                top: 33px;
+                                left: 32px;
+                            }
+                        }
+                    }
+                }
+
+                &.next {
+                    color: $wizard_future_fg;
+                    background-color: $wizard_future_bg;
+
+                    + .step {
+                        &::after {
+                            border-color: $wizard_future_bg;
+                            background-color: $wizard_future_bg;
+                        }
+                    }
+
+                    > .step-icon {
+                        &::before {
+                            background-color: $wizard_future_fg;
+                        }
+
+                        &::after {
+                            color: $wizard_future_bg;
+                            content: attr(data-step);
+                            transform: rotate(0deg);
+                            border-width: 0;
+                            font-size: 16px;
+                            font-weight: 400;
+                            top: 33px;
+                            left: 32px;
+                        }
+                    }
+                }
+            }
+        }
+
+        + .contents {
+            /* C6 + C4: sidebar 220px + gap ≥20px */
+            margin-left: 240px;
+
+            &::after {
+                content: '';
+                clear: both;
+            }
+
+            /* C6: chỉ hiện panel không .hidden */
+            > .hidden,
+            .hidden {
+                display: none !important;
+            }
+        }
+    }
+}
+
+/* Hàng thao tác ngay dưới — tương đương legacy .control-group margin-bottom */
+nts-wizard + * {
+    margin-top: 10px;
+}

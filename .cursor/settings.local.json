@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//private/tmp/**)",
+      "Bash(timeout 180 npx vue-tsc -p build/typescript/ts-config-view.json --noEmit)",
+      "Bash(echo \"TSC_EXIT:$?\")",
+      "Read(//tmp/**)",
+      "Bash(npx vue-tsc *)",
+      "WebFetch(domain:thuvienphapluat.vn)",
+      "WebFetch(domain:nief.mof.gov.vn)",
+      "WebSearch",
+      "WebFetch(domain:luatvietnam.vn)",
+      "Bash(python3 -)",
+      "Bash(awk '{print $2}')",
+      "Bash(awk -F/ '{print $1}')"
+    ],
+    "additionalDirectories": [
+      "/tmp"
+    ]
+  }
+}

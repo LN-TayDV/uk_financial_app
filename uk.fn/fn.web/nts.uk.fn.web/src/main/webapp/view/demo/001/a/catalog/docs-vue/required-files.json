@@ -1,0 +1,39 @@
+{
+  "pageId": "required-files",
+  "tag": "@Bean",
+  "steps": [
+    {
+      "title": "index.vue",
+      "desc": "Chỉ template — src trỏ tới vm.ts"
+    },
+    {
+      "title": "vm.ts",
+      "desc": "ScreenModel — logic + binding"
+    },
+    {
+      "title": "main.ts",
+      "desc": "Bootstrap @Bean + ScreenModel"
+    }
+  ],
+  "script": "import { Bean, ScreenModel } from '@common/screen';\nimport { getFfr003AScreenModel } from './ffr003.a.vm';\n\n@Bean({ path: 'ffr/003/a', layout: { screenTitle: 'FFR 003' } })\nclass Ffr003A extends ScreenModel {\n  private readonly model = getFfr003AScreenModel();\n  init() { this.model.init(); }\n  mount() { this.model.mount(); }\n  destroy() { this.model.destroy(); }\n}",
+  "template": "<script setup lang=\"ts\" src=\"./ffr003.a.vm.ts\"></script>\n<app-page-layout><!-- template only --></app-page-layout>",
+  "props": [
+    {
+      "name": "Bean.path",
+      "type": "string",
+      "desc": "Screen ID"
+    },
+    {
+      "name": "*.vm.ts",
+      "type": "ScreenModel",
+      "desc": "Logic nghiệp vụ + binding view"
+    },
+    {
+      "name": "index.vue",
+      "type": "Vue SFC",
+      "desc": "Chỉ template — không script inline"
+    }
+  ],
+  "events": [],
+  "expose": []
+}

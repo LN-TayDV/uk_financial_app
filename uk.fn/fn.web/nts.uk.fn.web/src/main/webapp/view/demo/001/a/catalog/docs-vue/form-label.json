@@ -1,0 +1,41 @@
+{
+  "pageId": "form-label",
+  "tag": "nts-form-label",
+  "steps": [
+    {
+      "title": "Nhãn",
+      "desc": "text + tên trường constraint"
+    }
+  ],
+  "script": "",
+  "template": "<nts-form-label text=\"Name\" constraint=\"EmployeeName\" :required=\"true\" />",
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "desc": "Text nhãn"
+    },
+    {
+      "name": "constraint",
+      "type": "string",
+      "desc": "Tên constraint"
+    },
+    {
+      "name": "inline",
+      "type": "boolean",
+      "desc": "Hiển thị một dòng"
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "desc": "Dấu bắt buộc"
+    },
+    {
+      "name": ":enable",
+      "type": "boolean",
+      "desc": "Vô hiệu: kiểu xám"
+    }
+  ],
+  "events": [],
+  "expose": []
+}

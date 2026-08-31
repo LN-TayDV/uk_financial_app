@@ -1,0 +1,67 @@
+{
+  "id": "CASE-1",
+  "title": "Normal operation — No Delta",
+  "asOf": "2026-07-25",
+  "classification": "TEST_PAYLOAD · not live Primary",
+  "mission": {
+    "id": "M-003-TEST-1",
+    "status": "CLOSED",
+    "gate": "HYBRID_SPA_ALLOWED",
+    "truthValidation": "TEST_ONLY"
+  },
+  "decision": {
+    "entityLabel": "Công ty TNHH Demo ABC",
+    "facilityId": "Hạn mức vốn lưu động · hồ sơ test Case 1",
+    "facilityStatus": "normal_path",
+    "beliefId": "FT-VN-01",
+    "beliefBand": "L",
+    "beliefStatus": "SURVIVED",
+    "decisionDelta": "None",
+    "confidenceNote": "Primary confirms normal path — no contradiction",
+    "drawdownEligible": true,
+    "exceptionPath": null
+  },
+  "evidence": {
+    "verificationStatus": "primary",
+    "primaryDocument": {
+      "type": "Biên bản phê duyệt giải ngân thường (TEST)",
+      "id": "TEST-DOC-C1-001",
+      "asOf": "2026-07-20"
+    },
+    "facts": {
+      "restriction": null,
+      "moneyReleased": {
+        "amountNote": "Giải ngân theo hạn mức thường (TEST)",
+        "underException": false
+      },
+      "authorityException": null
+    },
+    "publicContextRefs": [],
+    "note": "Normal approval + normal disbursement → No Major Decision Gain."
+  },
+  "rules": {
+    "FT-VN-01": {
+      "id": "FT-VN-01",
+      "statement": "When WC facility is blocked_by_policy, drawdown cover is ineligible and must be visibly locked.",
+      "beliefBand": "L",
+      "fieldStatus": "Unproven",
+      "majorGainFormula": "Blocked/Restricted + Money Released + Primary Evidence + Authority Exception",
+      "encodeAsOperationalTruth": false
+    }
+  },
+  "supporting": {
+    "classification": "TEST supporting only",
+    "note": "Must not generate conclusions."
+  },
+  "_expect": {
+    "mode": "verified",
+    "decisionDelta": "None",
+    "drawdownEligible": true,
+    "hasPrimary": true,
+    "entityStatusContains": "bình thường",
+    "changeVsPriorContains": "Không thay đổi",
+    "evidenceStatusContains": "bằng chứng gốc",
+    "recommendationMustNotContain": ["ủy ban"],
+    "majorGain": false
+  }
+}

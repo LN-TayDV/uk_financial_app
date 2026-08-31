@@ -1,0 +1,291 @@
+{
+  "corpusId": "d3-gold-corpus-v1",
+  "createdOn": "2026-07-25",
+  "labeler": "BA-RKE-cycle3",
+  "labelStandard": "humanConfirmed + ≥2 independent sources OR 1 official portal; channels A–F; industry stance heuristic tagged prior:draft unless noted",
+  "count": 12,
+  "note": "Gold for product SoI labeling — not a substitute for lawyer opinion. Expand toward 20 in ops backlog.",
+  "events": [
+    {
+      "id": "pe-ct01-nhnn-2025",
+      "title": "Chỉ thị 01/CT-NHNN 2025 — tín dụng ưu tiên + kiểm soát rủi ro",
+      "tier": "ChiThi",
+      "docCode": "01/CT-NHNN",
+      "issuer": "NHNN",
+      "issuedOn": "2025-01-20",
+      "effectiveFrom": "2025-01-20",
+      "status": "active",
+      "certainty": "hard",
+      "channels": [{ "code": "A_CreditRoom", "direction": "redirect" }, { "code": "B_Rate", "direction": "ease" }],
+      "industryStances": [
+        { "vsic": "C25", "stance": "priority_support", "lagMonths": 3 },
+        { "vsic": "L68", "stance": "risk_control", "lagMonths": 2 },
+        { "vsic": "A01", "stance": "priority_support", "lagMonths": 3 }
+      ],
+      "sources": [
+        "https://thuvienphapluat.vn/chinh-sach-phap-luat-moi/vn/ho-tro-phap-luat/tai-chinh/79053/chi-thi-01-nhnn-tang-truong-tin-dung-nam-2025-khoang-16",
+        "https://vnba.org.vn/document/public-document/view?id=251&title=chi-thi-so-01-ct-nhnn"
+      ],
+      "humanConfirmed": true,
+      "goldTags": ["seed", "redirect", "multi-stance"]
+    },
+    {
+      "id": "pe-tt06-2023",
+      "title": "Thông tư 06/2023/TT-NHNN — siết nhu cầu vốn không được cho vay (góp vốn/BĐS liên quan)",
+      "tier": "TT",
+      "docCode": "06/2023/TT-NHNN",
+      "issuer": "NHNN",
+      "issuedOn": "2023-06-28",
+      "effectiveFrom": "2023-09-01",
+      "status": "partially_superseded",
+      "certainty": "hard",
+      "channels": [{ "code": "A_CreditRoom", "direction": "tighten" }],
+      "industryStances": [
+        { "vsic": "L68", "stance": "risk_control", "lagMonths": 1 },
+        { "vsic": "F41", "stance": "risk_control", "lagMonths": 1 },
+        { "vsic": "C25", "stance": "neutral", "lagMonths": 2 }
+      ],
+      "sources": [
+        "https://xaydungchinhsach.chinhphu.vn/ngan-hang-nha-nuoc-ngung-hieu-luc-mot-so-noi-dung-thong-tu-so-06-2023-tt-nhnn-119230823225158988.htm",
+        "https://thuvienphapluat.vn/phap-luat/thong-tu-102023ttnhnn-ngung-thi-hanh-mot-so-nhu-cau-von-khong-duoc-cho-vay-cua-thong-tu-062023ttnhn-109525.html"
+      ],
+      "humanConfirmed": true,
+      "goldTags": ["lending-rules", "tighten", "pair-with-tt10"]
+    },
+    {
+      "id": "pe-tt10-2023",
+      "title": "Thông tư 10/2023/TT-NHNN — ngưng hiệu lực khoản 8–10 Điều 8 (tháo gỡ sau TT06)",
+      "tier": "TT",
+      "docCode": "10/2023/TT-NHNN",
+      "issuer": "NHNN",
+      "issuedOn": "2023-08-23",
+      "effectiveFrom": "2023-09-01",
+      "status": "active",
+      "certainty": "hard",
+      "channels": [{ "code": "A_CreditRoom", "direction": "ease" }],
+      "industryStances": [
+        { "vsic": "L68", "stance": "priority_support", "lagMonths": 1 },
+        { "vsic": "F41", "stance": "priority_support", "lagMonths": 1 },
+        { "vsic": "C25", "stance": "neutral", "lagMonths": 2 }
+      ],
+      "sources": [
+        "https://congbao.chinhphu.vn/van-ban/thong-tu-so-10-2023-tt-nhnn-40027/46276.htm",
+        "https://luatvietnam.vn/tai-chinh/thong-tu-10-2023-tt-nhnn-ngung-hieu-luc-mot-phan-tt-39-2016-va-tt-06-2023-264658-d1.html"
+      ],
+      "humanConfirmed": true,
+      "goldTags": ["lending-rules", "ease", "policy-reversal"],
+      "supersedesPartial": "pe-tt06-2023"
+    },
+    {
+      "id": "pe-ttg-756-2023",
+      "title": "Công văn 756/TTg-KTTH — Thủ tướng yêu cầu NHNN ngưng quy định gây khó của TT06",
+      "tier": "CongVan",
+      "docCode": "756/TTg-KTTH",
+      "issuer": "Thủ tướng Chính phủ",
+      "issuedOn": "2023-08-23",
+      "effectiveFrom": "2023-08-23",
+      "status": "active",
+      "certainty": "soft",
+      "channels": [{ "code": "A_CreditRoom", "direction": "ease" }],
+      "industryStances": [
+        { "vsic": "L68", "stance": "priority_support", "lagMonths": 0 },
+        { "vsic": "C25", "stance": "neutral", "lagMonths": 1 }
+      ],
+      "sources": [
+        "https://doisongphapluat.com.vn/doanh-nghiep-phan-khoi-khi-mot-so-khoan-tai-thong-tu-06-ve-hoat-dong-cho-vay-duoc-ngung-thi-hanh-a588124.html",
+        "https://xaydungchinhsach.chinhphu.vn/ngan-hang-nha-nuoc-ngung-hieu-luc-mot-so-noi-dung-thong-tu-so-06-2023-tt-nhnn-119230823225158988.htm"
+      ],
+      "humanConfirmed": true,
+      "goldTags": ["soft-trigger", "precedes-hard-tt10"]
+    },
+    {
+      "id": "pe-room-2025-07-31",
+      "title": "NHNN thông báo nới chỉ tiêu tăng trưởng tín dụng 2025 (31/7/2025)",
+      "tier": "PhatBieu",
+      "docCode": "NHNN-TTTD-2025-07-31",
+      "issuer": "NHNN",
+      "issuedOn": "2025-07-31",
+      "effectiveFrom": "2025-07-31",
+      "status": "active",
+      "certainty": "soft",
+      "channels": [{ "code": "A_CreditRoom", "direction": "ease" }, { "code": "B_Rate", "direction": "ease" }],
+      "industryStances": [
+        { "vsic": "C25", "stance": "priority_support", "lagMonths": 2 },
+        { "vsic": "L68", "stance": "risk_control", "lagMonths": 2 },
+        { "vsic": "A01", "stance": "priority_support", "lagMonths": 2 }
+      ],
+      "sources": [
+        "https://baophapluat.vn/ngan-hang-nha-nuoc-tang-chi-tieu-tin-dung-cho-mot-so-ngan-hang.html",
+        "https://vietnamnet.vn/ngan-hang-nha-nuoc-thong-tin-quan-trong-ve-chi-tieu-tang-truong-tin-dung-2427449.html"
+      ],
+      "humanConfirmed": true,
+      "goldTags": ["room", "system-wide-ease", "still-redirect-risk"]
+    },
+    {
+      "id": "pe-nd156-2025",
+      "title": "NĐ 156/2025/NĐ-CP — nâng mức vay không TSBĐ nông nghiệp/nông thôn",
+      "tier": "ND",
+      "docCode": "156/2025/NĐ-CP",
+      "issuer": "Chính phủ",
+      "issuedOn": "2025-06-16",
+      "effectiveFrom": "2025-07-01",
+      "status": "active",
+      "certainty": "hard",
+      "channels": [{ "code": "A_CreditRoom", "direction": "ease" }],
+      "industryStances": [
+        { "vsic": "A01", "stance": "priority_support", "lagMonths": 2 },
+        { "vsic": "A03", "stance": "priority_support", "lagMonths": 2 },
+        { "vsic": "C10", "stance": "priority_support", "lagMonths": 3 }
+      ],
+      "sources": [
+        "https://thuvienphapluat.vn/van-ban/Tien-te-Ngan-hang/Nghi-dinh-156-2025-ND-CP-sua-doi-Nghi-dinh-55-2015-ND-CP-tin-dung-phuc-vu-phat-trien-nong-nghiep-661201.aspx",
+        "https://div.gov.vn/nghi-dinh-156-2025-nd-cp-nang-muc-cho-vay-khong-co-tai-san-bao-dam-cho-khach-hang-vay-von-tu-1-7-2025"
+      ],
+      "humanConfirmed": true,
+      "goldTags": ["agri", "collateral", "SME-rural"]
+    },
+    {
+      "id": "pe-tt14-2025",
+      "title": "Thông tư 14/2025/TT-NHNN — RWA: SME/NN giảm; BĐS thương mại siết điều kiện",
+      "tier": "TT",
+      "docCode": "14/2025/TT-NHNN",
+      "issuer": "NHNN",
+      "issuedOn": "2025-07-01",
+      "effectiveFrom": "2025-09-15",
+      "status": "active",
+      "certainty": "hard",
+      "channels": [{ "code": "A_CreditRoom", "direction": "redirect" }],
+      "industryStances": [
+        { "vsic": "C25", "stance": "priority_support", "lagMonths": 3 },
+        { "vsic": "A01", "stance": "priority_support", "lagMonths": 3 },
+        { "vsic": "L68", "stance": "risk_control", "lagMonths": 2 }
+      ],
+      "sources": [
+        "https://vneconomy.vn/thong-tu-14-cua-ngan-hang-nha-nuoc-tao-dieu-kien-mo-rong-tin-dung-phu-hop-muc-tieu-tang-truong-gdp.htm",
+        "https://thuongtruong.com.vn/news/nhnn-tiep-tuc-siet-chat-tin-dung-bat-dong-san-thuong-mai-149052.html"
+      ],
+      "humanConfirmed": true,
+      "goldTags": ["RWA", "Basel-adjacent", "bank-capital-channel"]
+    },
+    {
+      "id": "pe-luat-datdai-2024",
+      "title": "Luật Đất đai 2024 (31/2024/QH15) — hiệu lực 01/8/2024; thuê đất / tiếp cận quỹ đất SME",
+      "tier": "Luat",
+      "docCode": "31/2024/QH15",
+      "issuer": "Quốc hội",
+      "issuedOn": "2024-01-18",
+      "effectiveFrom": "2024-08-01",
+      "status": "active",
+      "certainty": "hard",
+      "channels": [{ "code": "F_LicenseLand", "direction": "mixed" }],
+      "industryStances": [
+        { "vsic": "L68", "stance": "neutral", "lagMonths": 6 },
+        { "vsic": "C25", "stance": "priority_support", "lagMonths": 6 },
+        { "vsic": "F41", "stance": "neutral", "lagMonths": 6 }
+      ],
+      "sources": [
+        "https://luatvietnam.vn/dat-dai/luat-dat-dai-2024-so-31-2024-qh15-296638-d1.html",
+        "https://hethongphapluat.com/phap-luat/chinh-sach-phap-luat/luat-dat-dai-2024-co-hieu-luc-som-buoc-ngoat-lon-cho-quyen-loi-nguoi-dan-va-doanh-nghiep.html"
+      ],
+      "humanConfirmed": true,
+      "goldTags": ["land", "capex-permit", "long-lag"]
+    },
+    {
+      "id": "pe-nd72-2024-vat",
+      "title": "NĐ 72/2024/NĐ-CP — giảm 2% GTGT H2/2024",
+      "tier": "ND",
+      "docCode": "72/2024/NĐ-CP",
+      "issuer": "Chính phủ",
+      "issuedOn": "2024-06-30",
+      "effectiveFrom": "2024-07-01",
+      "effectiveTo": "2024-12-31",
+      "status": "expired",
+      "certainty": "hard",
+      "channels": [{ "code": "D_Tax", "direction": "ease" }],
+      "industryStances": [
+        { "vsic": "C25", "stance": "priority_support", "lagMonths": 1 },
+        { "vsic": "L68", "stance": "neutral", "lagMonths": 1 }
+      ],
+      "sources": [
+        "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-72-2024-nd-cp-42157.htm",
+        "https://thoibaotaichinhvietnam.vn/chinh-phu-chinh-thuc-ban-hanh-nghi-dinh-giam-thue-gia-tri-gia-tang-tu-ngay-17-154007.html"
+      ],
+      "humanConfirmed": true,
+      "goldTags": ["VAT", "cash-margin", "excludes-some-sectors"]
+    },
+    {
+      "id": "pe-nd180-2024-vat",
+      "title": "NĐ 180/2024/NĐ-CP — tiếp tục giảm 2% GTGT H1/2025",
+      "tier": "ND",
+      "docCode": "180/2024/NĐ-CP",
+      "issuer": "Chính phủ",
+      "issuedOn": "2024-12-31",
+      "effectiveFrom": "2025-01-01",
+      "effectiveTo": "2025-06-30",
+      "status": "expired",
+      "certainty": "hard",
+      "channels": [{ "code": "D_Tax", "direction": "ease" }],
+      "industryStances": [
+        { "vsic": "C25", "stance": "priority_support", "lagMonths": 1 },
+        { "vsic": "L68", "stance": "neutral", "lagMonths": 1 }
+      ],
+      "sources": [
+        "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-180-2024-nd-cp-43749/54046.htm",
+        "https://einvoice.vn/tin-tuc/nghi-dinh-180-2024-nd-cp-ve-giam-thue-gtgt-tu-01-01-2025"
+      ],
+      "humanConfirmed": true,
+      "goldTags": ["VAT", "extension"]
+    },
+    {
+      "id": "pe-nd174-2025-vat",
+      "title": "NĐ 174/2025/NĐ-CP — giảm 2% GTGT 01/7/2025–31/12/2026",
+      "tier": "ND",
+      "docCode": "174/2025/NĐ-CP",
+      "issuer": "Chính phủ",
+      "issuedOn": "2025-06-30",
+      "effectiveFrom": "2025-07-01",
+      "effectiveTo": "2026-12-31",
+      "status": "active",
+      "certainty": "hard",
+      "channels": [{ "code": "D_Tax", "direction": "ease" }],
+      "industryStances": [
+        { "vsic": "C25", "stance": "priority_support", "lagMonths": 1 },
+        { "vsic": "L68", "stance": "neutral", "lagMonths": 1 }
+      ],
+      "sources": [
+        "https://thuvienphapluat.vn/van-ban/Thue-Phi-Le-Phi/Nghi-dinh-174-2025-ND-CP-chinh-sach-giam-thue-gia-tri-gia-tang-theo-Nghi-quyet-204-2025-QH15-663151.aspx"
+      ],
+      "humanConfirmed": true,
+      "goldTags": ["VAT", "long-window", "plan-g6"],
+      "note": "Single aggregator URL — pair with Công báo when available; still labeled gold for channel D pattern."
+    },
+    {
+      "id": "pe-room-2024-full-allocate",
+      "title": "NHNN giao hết room tín dụng đầu năm 2024 (~15%) — đổi cách điều hành",
+      "tier": "PhatBieu",
+      "docCode": "NHNN-ROOM-2024-OPEN",
+      "issuer": "NHNN",
+      "issuedOn": "2024-01-15",
+      "effectiveFrom": "2024-01-01",
+      "status": "superseded",
+      "certainty": "soft",
+      "channels": [{ "code": "A_CreditRoom", "direction": "ease" }],
+      "industryStances": [
+        { "vsic": "C25", "stance": "priority_support", "lagMonths": 3 },
+        { "vsic": "L68", "stance": "risk_control", "lagMonths": 2 }
+      ],
+      "sources": [
+        "https://vietnambiz.vn/pho-thong-doc-nhnn-tien-toi-xoa-bo-phan-bo-room-tin-dung-202521110730648.htm",
+        "https://vcci.com.vn/news/room-tin-dung-chua-the-bo-nhung-da-noi-dan"
+      ],
+      "humanConfirmed": true,
+      "goldTags": ["room", "regime-shift", "historical"]
+    }
+  ],
+  "coverage": {
+    "channels": ["A_CreditRoom", "B_Rate", "D_Tax", "F_LicenseLand"],
+    "missingChannels": ["C_FXAdmin", "E_PublicCapex"],
+    "tiers": ["Luat", "ND", "TT", "ChiThi", "CongVan", "PhatBieu"],
+    "vsicTouched": ["A01", "A03", "C10", "C25", "F41", "L68"]
+  }
+}

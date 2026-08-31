@@ -1,0 +1,65 @@
+@import "_button.scss";
+
+.switchbox-wrappers {
+    &.radio-wrappers {
+        label {
+            padding: 0;
+            overflow: initial;
+            vertical-align: top;
+
+            input {
+                & + span {
+                    &::before,
+                    &::after {
+                        content: none;
+                    }
+
+                    z-index: 1;
+                    font-size: 13px;
+                    padding: 2px 7px;
+                    line-height: 26px;
+                    box-sizing: border-box;
+                    border: none;
+                    border-radius: 3px;
+                    background-color: $button-normal-base-color;
+                    text-align: center;
+                }
+
+                &:checked {
+                    & + span {
+                        z-index: 2;
+                        color: #fff;
+                        background-color: $button-proceed-base-color;
+                    }
+                }
+
+                &:focus,
+                &:active {
+                    & + span {
+                        z-index: 3;
+                        outline-style: solid;
+                        outline-width: 3px;
+                        outline-color: $button-proceed-focus-outline;
+                    }
+                }
+            }
+        }
+
+        &.error {
+            label {
+                input {
+                    & + span {
+                        border-color: #ff6666;
+                    }
+
+                    &:focus,
+                    &:active {
+                        & + span {
+                            box-shadow: 0 0 0 2px lighten($color: #ff6666, $amount: 15);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

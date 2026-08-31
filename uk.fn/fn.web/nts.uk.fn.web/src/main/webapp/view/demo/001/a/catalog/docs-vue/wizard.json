@@ -1,0 +1,31 @@
+{
+  "pageId": "wizard",
+  "tag": "nts-wizard",
+  "steps": [
+    {
+      "title": "Định nghĩa bước",
+      "desc": "tabs + v-model bước hiện tại"
+    }
+  ],
+  "script": "import { ref, computed } from 'vue';\n\nconst step = ref(0);\nconst wizardRef = ref<any>(null);\nconst name = ref('');\nconst dept = ref('');\nconst memo = ref('');\nconst confirmOk = ref(false);",
+  "template": "<nts-wizard ref=\"wizardRef\" v-model=\"step\" :steps=\"steps\">\n <div class=\"wizard-step-1\">Step 1</div>\n <div class=\"wizard-step-2 hidden\">Step 2</div>\n <div class=\"wizard-step-3 hidden\">Step 3</div>\n</nts-wizard>\n\n<button @click=\"wizardRef?.prev()\">Back</button>\n<button @click=\"wizardRef?.next()\">Next</button>\n<button @click=\"wizardRef?.goto(2)\">Go to review</button>",
+  "props": [
+    {
+      "name": "v-model",
+      "type": "string",
+      "desc": "Id bước active"
+    },
+    {
+      "name": ":tabs",
+      "type": "array",
+      "desc": "Định nghĩa bước"
+    }
+  ],
+  "events": [
+    {
+      "name": "update:modelValue",
+      "desc": "Bước thay đổi"
+    }
+  ],
+  "expose": []
+}

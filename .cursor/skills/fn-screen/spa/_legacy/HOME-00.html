@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Phân tích DN — SPA một trang</title>
+  <link rel="stylesheet" href="../_shared/app-ui.css" />
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+  <style>
+    /* Charts — ECharts host (không SVG stretch chữ) */
+    .chart-host {
+      width: 100%;
+      height: 220px;
+      min-height: 120px;
+    }
+    .chart-host.md { height: 160px; }
+    .chart-host.sm { height: 140px; }
+    .chart-host.spark {
+      height: 40px;
+      margin-top: var(--sp-3);
+    }
+    .chart-box {
+      background: var(--panel);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .chart-box.bare {
+      border: 0;
+      box-shadow: none;
+      background: transparent;
+    }
+
+    /* SPA shell — mọi “màn” là component/panel trong 1 trang */
+    .sidebar {
+      width: 260px;
+      overflow-y: auto;
+      max-height: 100vh;
+    }
+    .nav-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      border: 0;
+      background: transparent;
+      padding: 0.45rem 0.65rem;
+      border-radius: var(--radius-sm);
+      font: inherit;
+      font-size: var(--text-sm);
+      color: var(--sidebar-text);
+      cursor: pointer;
+      transition: background 0.12s var(--ease), color 0.12s var(--ease);
+    }
+    .nav-btn small {
+      display: block;
+      font-size: var(--text-xs);
+      opacity: 1;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 0.1rem;
+    }
+    .nav-btn:hover { background: var(--sidebar-hover); color: var(--ink); }
+    .nav-btn.active {
+      background: var(--sidebar-active);
+      color: var(--brand);
+      font-weight: 700;
+      box-shadow: inset 2px 0 0 var(--brand);
+    }
+    .nav-btn.active small { color: var(--brand-dark); opacity: 1; }
+
+    .nav-tree-group { margin-bottom: 0.1rem; }
+    .nav-tree-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      text-align: left;
+      padding: 0.4rem 0.55rem;
+      font: inherit;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-radius: var(--radius-sm);
+    }
+    .nav-tree-toggle:hover { background: var(--sidebar-hover); color: var(--brand); }
+    .nav-tree-toggle .chev {
+      font-size: 0.6rem;
+      transition: transform 0.15s var(--ease);
+      flex-shrink: 0;
+    }
+    .nav-tree-group.collapsed .nav-tree-toggle .chev { transform: rotate(-90deg); }
+    .nav-tree-children { display: flex; flex-direction: column; }
+    .nav-tree-group.collapsed .nav-tree-children { display: none; }
+
+    button.nav-item {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      column-gap: 0.4rem;
+      text-align: left;
+      border: 0;
+      background: transparent;
+      padding: 0.38rem 0.55rem;
+      margin: 0;
+      border-radius: var(--radius-sm);
+      border-left: 3px solid transparent;
+      font: inherit;
+      font-size: 0.78rem;
+      color: var(--sidebar-text);
+      cursor: pointer;
+    }
+    button.nav-item:hover { background: var(--sidebar-hover); color: var(--ink); }
+    button.nav-item.active {
+      background: var(--sidebar-active);
+      color: var(--brand);
+      font-weight: 600;
+      border-left-color: var(--brand);
+    }
+    .nav-item-name { flex: 1 1 auto; line-height: 1.3; min-width: 55%; }
+    .nav-item-code {
+      font-size: 0.62rem;
+      color: var(--muted);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    button.nav-item.active .nav-item-code { color: var(--brand-dark); opacity: 1; }
+
+    .view { display: none; }
+    .view.show { display: block; animation: fadeIn 0.18s var(--ease); }
+    .view-catalog.show {
+      display: flex;
+      flex-direction: column;
+      animation: none;
+      margin: -1.1rem -1.25rem -2rem;
+      height: calc(100vh - 3.2rem);
+      min-height: 480px;
+    }
+    .catalog-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-3);
+      padding: 0.55rem 1rem;
+      background: var(--panel);
+      border-bottom: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+    .catalog-bar strong { font-size: var(--text-sm); }
+    .catalog-bar span { font-size: var(--text-xs); color: var(--muted); }
+    #catalog-frame {
+      border: 0;
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      background: var(--bg);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .view.show { animation: none; }
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: var(--sp-5);
+      align-items: center;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--danger);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: var(--sp-5);
+      margin-bottom: var(--sp-5);
+    }
+    .hero-kicker {
+      font-size: var(--text-xs);
+      font-weight: 600;
+      color: var(--danger);
+      margin: 0 0 var(--sp-2);
+    }
+    .hero h2 {
+      margin: 0;
+      font-size: var(--text-xl);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      max-width: 36rem;
+    }
+    .hero-why {
+      margin: var(--sp-3) 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .hero-why li {
+      font-size: var(--text-sm);
+      color: var(--ink);
+      font-weight: 500;
+      padding-left: 1rem;
+      position: relative;
+      margin-bottom: var(--sp-2);
+    }
+    .hero-why li::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0.45rem;
+      width: 0.35rem; height: 0.35rem;
+      border-radius: 50%;
+      background: var(--danger);
+    }
+    .hero-actions { display: flex; flex-direction: column; gap: var(--sp-2); min-width: 12rem; }
+    .hero-actions .btn-primary { text-align: center; font-weight: 600; padding: 0.65rem 1rem; }
+
+    .block { margin-bottom: var(--sp-5); }
+    .block-h {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--sp-3);
+      margin-bottom: var(--sp-3);
+    }
+    .block-h h3 {
+      margin: 0;
+      font-size: var(--text-lg);
+      font-weight: 700;
+    }
+    .block-h p { margin: 0; font-size: var(--text-sm); color: var(--muted); font-weight: 500; }
+
+    .run-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--sp-3);
+    }
+    .run-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: var(--sp-4);
+      box-shadow: var(--shadow-xs);
+      cursor: pointer;
+      text-align: left;
+      font: inherit;
+      color: inherit;
+      width: 100%;
+      transition: border-color 0.12s var(--ease), box-shadow 0.12s var(--ease);
+    }
+    .run-card:hover { border-color: var(--brand-2); box-shadow: var(--shadow-sm); }
+    .run-card .rl { font-size: var(--text-sm); color: var(--ink); margin: 0; font-weight: 600; }
+    .run-card .rv {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin: var(--sp-2) 0 var(--sp-1);
+      font-variant-numeric: tabular-nums;
+    }
+    .run-card .rd { font-size: var(--text-xs); margin: 0; font-weight: 600; }
+    .run-card .rd.good { color: var(--ok); }
+    .run-card .rd.bad { color: var(--danger); }
+    .run-card.is-alert { border-color: #f0c4bf; background: var(--danger-soft); }
+
+    .story {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: var(--sp-3);
+      margin-top: var(--sp-3);
+    }
+    .story-note {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: var(--sp-4);
+      box-shadow: var(--shadow-xs);
+    }
+    .story-note strong { display: block; margin-bottom: var(--sp-2); }
+    .story-note p { margin: 0; font-size: var(--text-sm); color: var(--ink); line-height: 1.45; font-weight: 500; }
+
+    .risk-list { display: flex; flex-direction: column; gap: var(--sp-2); }
+    .risk {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-xs);
+      overflow: hidden;
+    }
+    .risk-head {
+      width: 100%;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: var(--sp-3);
+      align-items: center;
+      padding: var(--sp-3) var(--sp-4);
+      border: 0;
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      font: inherit;
+      color: inherit;
+    }
+    .risk-head:hover { background: var(--panel-2); }
+    .sev {
+      font-size: var(--text-xs);
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+    .sev-high { background: var(--danger-soft); color: var(--danger); }
+    .sev-mid { background: var(--warn-soft); color: var(--warn); }
+    .sev-low { background: var(--brand-soft); color: var(--ok); }
+    .sev-law { background: var(--law-soft); color: var(--law); }
+    .risk-title { font-weight: 600; font-size: var(--text-md); }
+    .risk-sub { display: block; font-size: var(--text-xs); color: var(--muted); font-weight: 500; margin-top: 0.15rem; }
+    .risk-body {
+      display: none;
+      border-top: 1px solid var(--line-soft);
+      padding: var(--sp-4);
+      background: var(--panel-2);
+    }
+    .risk.open .risk-body { display: block; }
+    .risk-body .meta { font-size: var(--text-xs); color: var(--muted); font-weight: 500; margin: 0 0 var(--sp-3); }
+    .risk-body .chart-box { background: var(--panel); }
+    .risk-body ul { margin: var(--sp-3) 0 0; padding-left: 1.1rem; font-size: var(--text-sm); color: var(--ink); font-weight: 500; }
+    .risk-chevron { color: var(--muted); transition: transform 0.15s var(--ease); }
+    .risk.open .risk-chevron { transform: rotate(180deg); }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--sp-3);
+    }
+    .plain-panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-xs);
+      padding: var(--sp-4);
+      height: 100%;
+    }
+    .plain-panel h4 { margin: 0 0 var(--sp-3); font-size: var(--text-md); font-weight: 700; }
+    .policy { padding: var(--sp-3) 0; border-bottom: 1px solid var(--line-soft); }
+    .policy:last-child { border-bottom: 0; padding-bottom: 0; }
+    .policy:first-child { padding-top: 0; }
+    .policy .pl { font-size: var(--text-xs); font-weight: 700; color: var(--law); margin: 0 0 0.2rem; }
+    .policy .pt { font-weight: 600; font-size: var(--text-sm); margin: 0; }
+    .policy .pd { font-size: var(--text-xs); color: var(--muted); font-weight: 500; margin: 0.25rem 0 0; line-height: 1.4; }
+
+    .act {
+      display: inline-block;
+      font-size: var(--text-xs);
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line);
+    }
+    .act-keep { background: var(--brand-soft); color: var(--brand); border-color: #b7d9cb; }
+    .act-trim { background: var(--warn-soft); color: var(--warn); border-color: #f0d2a8; }
+    .act-exit { background: var(--danger-soft); color: var(--danger); border-color: #f0c4bf; }
+    .act-defer { background: var(--panel-2); color: var(--muted); }
+
+    .pack-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: var(--sp-2);
+    }
+    .pack {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: var(--sp-3);
+      background: var(--panel-2);
+    }
+    .pack b { display: block; font-size: var(--text-sm); }
+    .pack span { font-size: var(--text-xs); color: var(--muted); font-weight: 500; }
+    .pack.ok { border-top: 3px solid var(--ok); }
+    .pack.warn { border-top: 3px solid var(--warn); }
+    .pack.bad { border-top: 3px solid var(--danger); }
+    .pack.off { border-top: 3px solid var(--line); opacity: 0.85; }
+
+    .cmd-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--sp-3);
+      margin-top: var(--sp-4);
+    }
+    .hint-list {
+      margin: 0;
+      padding-left: 1.1rem;
+      font-size: var(--text-sm);
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .hint-list li { margin-bottom: 0.45rem; line-height: 1.45; }
+
+    .spa-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: var(--text-xs);
+      font-weight: 600;
+      color: var(--brand);
+      background: var(--brand-soft);
+      border-radius: var(--radius-pill);
+      padding: 0.2rem 0.55rem;
+    }
+
+    @media (max-width: 1100px) {
+      .run-grid, .two-col, .story, .cmd-kpis { grid-template-columns: 1fr; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: row; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar" aria-label="Điều hướng 46 màn">
+    <div class="logo">Phân tích DN<small>HOME hub · 46 màn trong 1 SPA</small></div>
+
+    <div class="nav-group">Hub</div>
+    <button type="button" class="nav-btn active" data-view="overview">Tình hình DN<small>HOME-00 · việc cần làm</small></button>
+    <button type="button" class="nav-btn" data-view="cash">Tiền &amp; thanh khoản<small>Lối tắt CF</small></button>
+    <button type="button" class="nav-btn" data-view="ar">Công nợ khách<small>Lối tắt APAR</small></button>
+    <button type="button" class="nav-btn" data-view="health">Sức khỏe &amp; cam kết<small>Lối tắt covenant</small></button>
+    <button type="button" class="nav-btn" data-view="command">Buồng chỉ huy<small>What-if · CFO-04</small></button>
+    <button type="button" class="nav-btn" data-view="sources">Nguồn số liệu<small>Lối tắt DATA</small></button>
+
+    <div class="nav-tree-group" id="navgroup-hub">
+      <button type="button" class="nav-tree-toggle" data-group="navgroup-hub"><span class="chev">▼</span><span>Hub &amp; Quản trị</span></button>
+      <div class="nav-tree-children">
+        <button type="button" class="nav-item" data-screen="MAIN-GOV-01"><span class="nav-item-name">Chốt số kỳ phân tích</span><span class="nav-item-code">GOV-01</span></button>
+        <button type="button" class="nav-item" data-screen="UI-PERIOD-BAR"><span class="nav-item-name">Thanh kỳ chung</span><span class="nav-item-code">PERIOD</span></button>
+        <button type="button" class="nav-item" data-screen="UI-EXPLAIN"><span class="nav-item-name">Panel Giải thích chỉ số</span><span class="nav-item-code">EXPLAIN</span></button>
+      </div>
+    </div>
+
+    <div class="nav-tree-group" id="navgroup-cfo">
+      <button type="button" class="nav-tree-toggle" data-group="navgroup-cfo"><span class="chev">▼</span><span>CFO — Phân tích</span></button>
+      <div class="nav-tree-children">
+        <button type="button" class="nav-item" data-screen="MAIN-CFO-01"><span class="nav-item-name">Dupont (ROE)</span><span class="nav-item-code">CFO-01</span></button>
+        <button type="button" class="nav-item" data-screen="MAIN-CFO-02"><span class="nav-item-name">Z-Score &amp; sức khỏe</span><span class="nav-item-code">CFO-02</span></button>
+        <button type="button" class="nav-item" data-screen="MAIN-CFO-03"><span class="nav-item-name">Thẩm định dự án</span><span class="nav-item-code">CFO-03</span></button>
+        <button type="button" class="nav-item" data-screen="MAIN-CFO-04"><span class="nav-item-name">Buồng chỉ huy (đầy đủ)</span><span class="nav-item-code">CFO-04</span></button>
+        <button type="button" class="nav-item" data-screen="MAIN-CFO-05"><span class="nav-item-name">Huy động vốn &amp; hạn mức NH</span><span class="nav-item-code">CFO-05</span></button>
+        <button type="button" class="nav-item" data-screen="MAIN-CFO-06"><span class="nav-item-name">Thẩm định M&amp;A</span><span class="nav-item-code">CFO-06</span></button>
+        <button type="button" class="nav-item" data-screen="MAIN-CFO-07"><span class="nav-item-name">Benchmark ngành</span><span class="nav-item-code">CFO-07</span></button>
+        <button type="button" class="nav-item" data-screen="MAIN-CFO-08"><span class="nav-item-name">Hoạch định tăng trưởng</span><span class="nav-item-code">CFO-08</span></button>
+        <button type="button" class="nav-item" data-screen="MAIN-CFO-09"><span class="nav-item-name">Cổ tức / mua lại / phát hành</span><span class="nav-item-code">CFO-09</span></button>
+        <button type="button" class="nav-item" data-screen="SET-CFO-01"><span class="nav-item-name">Cài đặt · WACC &amp; CAPM</span><span class="nav-item-code">SET</span></button>
+        <button type="button" class="nav-item" data-screen="SET-CFO-02"><span class="nav-item-name">Cài đặt · Covenant</span><span class="nav-item-code">SET</span></button>
+        <button type="button" class="nav-item" data-screen="SET-CFO-03"><span class="nav-item-name">Cài đặt · TCTD &amp; hạn mức</span><span class="nav-item-code">SET</span></button>
+        <button type="button" class="nav-item" data-screen="SET-CFO-04"><span class="nav-item-name">Cài đặt · Ngưỡng VB-15</span><span class="nav-item-code">SET</span></button>
+      </div>
+    </div>
+
+    <div class="nav-tree-group collapsed" id="navgroup-cf">
+      <button type="button" class="nav-tree-toggle" data-group="navgroup-cf"><span class="chev">▼</span><span>CF — Dòng tiền</span></button>
+      <div class="nav-tree-children">
+        <button type="button" class="nav-item" data-screen="MAIN-CF-01"><span class="nav-item-name">Bảng điều khiển dòng tiền</span><span class="nav-item-code">CF-01</span></button>
+        <button type="button" class="nav-item" data-screen="MAIN-CF-02"><span class="nav-item-name">Dự báo dòng tiền</span><span class="nav-item-code">CF-02</span></button>
+        <button type="button" class="nav-item" data-screen="MAIN-CF-03"><span class="nav-item-name">Báo cáo LCTT (B03)</span><span class="nav-item-code">CF-03</span></button>
+        <button type="button" class="nav-item" data-screen="MAIN-CF-04"><span class="nav-item-name">Phòng ngừa rủi ro tỷ giá</span><span class="nav-item-code">CF-04</span></button>
+        <button type="button" class="nav-item" data-screen="SET-CF-01"><span class="nav-item-name">Cài đặt · Nguồn CF</span><span class="nav-item-code">SET</span></button>
+        <button type="button" class="nav-item" data-screen="SET-CF-02"><span class="nav-item-name">Cài đặt · Kịch bản CF</span><span class="nav-item-code">SET</span></button>
+        <button type="button" class="nav-item" data-screen="SET-CF-03"><span class="nav-item-name">Cài đặt · TCTD phái sinh FX</span><span class="nav-item-code">SET</span></button>
+      </div>
+    </div>
+
+    <div class="nav-tree-group collapsed" id="navgroup-apar">
+      <button type="button" class="nav-tree-toggle" data-group="navgroup-apar"><span class="chev">▼</span><span>APAR — Công nợ</span></button>
+      <div class="nav-tree-children">
+        <button type="button" class="nav-item" data-screen="MAIN-APAR-01"><span class="nav-item-name">Phải thu &amp; tuổi nợ</span><span class="nav-item-code">APAR-01</span></button>
+        <button type="button" class="nav-item" data-screen="MAIN-APAR-02"><span class="nav-item-name">Phải trả &amp; lịch đến hạn</span><span class="nav-item-code">APAR-02</span></button>
+        <button type="button" class="nav-item" data-screen="SET-APAR-01"><span class="nav-item-name">Cài đặt · Hạn mức &amp; kỳ hạn</span><span class="nav-item-code">SET</span></button>
+      </div>
+    </div>
+
+    <div class="nav-tree-group collapsed" id="navgroup-data">
+      <button type="button" class="nav-tree-toggle" data-group="navgroup-data"><span class="chev">▼</span><span>DATA — Nguồn dữ liệu</span></button>
+      <div class="nav-tree-children">
+        <button type="button" class="nav-item" data-screen="MAIN-DATA-01"><span class="nav-item-name">Ma trận sẵn sàng dữ liệu</span><span class="nav-item-code">DATA-01</span></button>
+        <button type="button" class="nav-item" data-screen="MAIN-DATA-02"><span class="nav-item-name">Bộ BCTC (B01/B02/B03)</span><span class="nav-item-code">DATA-02</span></button>
+        <button type="button" class="nav-item" data-screen="MAIN-DATA-03"><span class="nav-item-name">Tiền mặt &amp; sao kê NH</span><span class="nav-item-code">DATA-03</span></button>
+        <button type="button" class="nav-item" data-screen="MAIN-DATA-04"><span class="nav-item-name">Công nợ mở</span><span class="nav-item-code">DATA-04</span></button>
+        <button type="button" class="nav-item" data-screen="MAIN-DATA-05"><span class="nav-item-name">Giả định vận hành</span><span class="nav-item-code">DATA-05</span></button>
+        <button type="button" class="nav-item" data-screen="MAIN-DATA-06"><span class="nav-item-name">Nạp lịch sử đa kỳ</span><span class="nav-item-code">DATA-06</span></button>
+        <button type="button" class="nav-item" data-screen="SET-DATA-01"><span class="nav-item-name">Cài đặt · Kết nối nguồn</span><span class="nav-item-code">SET</span></button>
+        <button type="button" class="nav-item" data-screen="SET-DATA-02"><span class="nav-item-name">Cài đặt · Mapping chỉ tiêu</span><span class="nav-item-code">SET</span></button>
+        <button type="button" class="nav-item" data-screen="SET-DATA-03"><span class="nav-item-name">Cài đặt · Stale &amp; thiếu field</span><span class="nav-item-code">SET</span></button>
+      </div>
+    </div>
+
+    <div class="nav-tree-group collapsed" id="navgroup-form">
+      <button type="button" class="nav-tree-toggle" data-group="navgroup-form"><span class="chev">▼</span><span>FORM — Công thức</span></button>
+      <div class="nav-tree-children">
+        <button type="button" class="nav-item" data-screen="MAIN-FORM-01"><span class="nav-item-name">Thư viện công thức</span><span class="nav-item-code">FORM-01</span></button>
+        <button type="button" class="nav-item" data-screen="MAIN-FORM-02"><span class="nav-item-name">Soạn thảo công thức</span><span class="nav-item-code">FORM-02</span></button>
+        <button type="button" class="nav-item" data-screen="SET-FORM-01"><span class="nav-item-name">Cài đặt · Biến hệ thống</span><span class="nav-item-code">SET</span></button>
+        <button type="button" class="nav-item" data-screen="SET-FORM-02"><span class="nav-item-name">Cài đặt · Môi trường test</span><span class="nav-item-code">SET</span></button>
+      </div>
+    </div>
+
+    <div class="nav-tree-group collapsed" id="navgroup-sys">
+      <button type="button" class="nav-tree-toggle" data-group="navgroup-sys"><span class="chev">▼</span><span>SYS — Hệ thống</span></button>
+      <div class="nav-tree-children">
+        <button type="button" class="nav-item" data-screen="SET-SYS-01"><span class="nav-item-name">DN &amp; chế độ BCTC</span><span class="nav-item-code">SYS-01</span></button>
+        <button type="button" class="nav-item" data-screen="SET-SYS-02"><span class="nav-item-name">Thuế suất mô hình</span><span class="nav-item-code">SYS-02</span></button>
+        <button type="button" class="nav-item" data-screen="SET-SYS-03"><span class="nav-item-name">Tài khoản ngân hàng</span><span class="nav-item-code">SYS-03</span></button>
+        <button type="button" class="nav-item" data-screen="SET-SYS-04"><span class="nav-item-name">Phân quyền màn hình</span><span class="nav-item-code">SYS-04</span></button>
+        <button type="button" class="nav-item" data-screen="SET-SYS-05"><span class="nav-item-name">Kỳ phân tích &amp; báo cáo</span><span class="nav-item-code">SYS-05</span></button>
+        <button type="button" class="nav-item" data-screen="SET-SYS-07"><span class="nav-item-name">Ngôn ngữ &amp; định dạng</span><span class="nav-item-code">SYS-07</span></button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="crumbs">
+        <strong>Công ty TNHH Demo ABC</strong>
+        <span id="crumb-view"> · Tình hình DN</span>
+      </div>
+      <div class="right">
+        <span class="spa-badge">HOME · 46 màn</span>
+        <span class="badge badge-cert">Đã chốt số Q2</span>
+        <span class="badge badge-muted">Nguyễn Văn A · CFO</span>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- ========== VIEW: OVERVIEW ========== -->
+      <section class="view show" id="view-overview" data-title="Tình hình DN" aria-label="Tình hình doanh nghiệp">
+        <div class="page-title">
+          <div>
+            <h1>Tình hình doanh nghiệp</h1>
+            <p>Một trang · các khối là component · bấm menu chỉ đổi panel, không mở file HTML khác.</p>
+          </div>
+        </div>
+
+        <div class="period-bar">
+          <label>Xem kỳ
+            <select id="period-global">
+              <option selected>Quý 2 / 2026</option>
+              <option>Quý 1 / 2026</option>
+              <option>Quý 4 / 2025</option>
+            </select>
+          </label>
+          <label>So với
+            <select>
+              <option selected>Cùng kỳ năm trước</option>
+              <option>Quý liền trước</option>
+              <option>Ngân sách</option>
+            </select>
+          </label>
+          <span class="badge badge-ok" style="align-self:flex-end;margin-bottom:0.35rem">Số đã chốt · đủ để quyết định</span>
+        </div>
+
+        <div class="hero">
+          <div>
+            <p class="hero-kicker">Việc cần làm trước · mức cao</p>
+            <h2>Siết bán chịu với khách chậm trả và kiểm tra cam kết vay ngân hàng</h2>
+            <ul class="hero-why">
+              <li>Gần nửa số phải thu đang quá hạn — tăng mạnh so với tháng trước.</li>
+              <li>Dư địa an toàn trả nợ vay chỉ còn 8%, sát ngưỡng cảnh báo ngân hàng.</li>
+              <li>Ngành đang bị định hướng siết tín dụng — vay thêm sẽ khó hơn.</li>
+            </ul>
+          </div>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-goto="ar">Xem công nợ (trong trang)</button>
+            <button type="button" class="btn" data-goto="health">Xem cam kết vay</button>
+            <button type="button" class="btn" data-goto="command">Mở buồng chỉ huy</button>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="block-h">
+            <div>
+              <h3>Doanh nghiệp đang chạy</h3>
+              <p>Bốn chỉ số · bấm thẻ để mở component liên quan</p>
+            </div>
+            <p>So ngân sách Q2: DT −1,6% · chi BH +6,2%</p>
+          </div>
+          <div class="run-grid">
+            <button type="button" class="run-card" data-goto="command">
+              <p class="rl">Doanh thu</p>
+              <p class="rv">98,4 tỷ ₫</p>
+              <p class="rd good">+8,2% YoY</p>
+              <div class="chart-host spark" id="spark-dt" aria-hidden="true"></div>
+            </button>
+            <button type="button" class="run-card" data-goto="cash">
+              <p class="rl">Tiền từ hoạt động</p>
+              <p class="rv">16,2 tỷ ₫</p>
+              <p class="rd good">Trên kế hoạch 4,5%</p>
+              <div class="chart-host spark" id="spark-ocf" aria-hidden="true"></div>
+            </button>
+            <button type="button" class="run-card" data-goto="cash">
+              <p class="rl">Tiền mặt dùng được</p>
+              <p class="rv">154 tỷ ₫</p>
+              <p class="rd good">Đủ ngưỡng · +2% MoM</p>
+              <div class="chart-host spark" id="spark-cash" aria-hidden="true"></div>
+            </button>
+            <button type="button" class="run-card is-alert" data-goto="ar">
+              <p class="rl">Vòng tiền hàng (CCC)</p>
+              <p class="rv">68 ngày</p>
+              <p class="rd bad">Lệch mục tiêu 60 ngày</p>
+              <div class="chart-host spark" id="spark-ccc" aria-hidden="true"></div>
+            </button>
+          </div>
+          <div class="story">
+            <div class="plain-panel" style="padding:var(--sp-3)">
+              <div class="chart-box bare">
+                <div class="chart-host sm" id="chart-roe-vs-qh" role="img" aria-label="ROE tăng nhưng quá hạn cũng tăng"></div>
+              </div>
+            </div>
+            <div class="story-note">
+              <strong>Đọc nhanh</strong>
+              <p>Lời trên giấy tốt hơn, nhưng tiền đang kẹt ở khách chậm trả. Siết bán chịu trước khi đến hạn vay.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="block-h">
+            <div>
+              <h3>Rủi ro cần chú ý</h3>
+              <p>Component xếp hạng · mở ngay trên trang</p>
+            </div>
+          </div>
+          <div class="risk-list" id="risk-list">
+            <article class="risk open">
+              <button type="button" class="risk-head" aria-expanded="true">
+                <span class="sev sev-high">Ưu tiên 1</span>
+                <span><span class="risk-title">Công nợ khách đang xấu nhanh</span><span class="risk-sub">45% phải thu quá hạn</span></span>
+                <span class="risk-chevron">▼</span>
+              </button>
+              <div class="risk-body">
+                <p class="meta">Bằng chứng chuỗi thời gian · không rời trang</p>
+                <div class="chart-box">
+                  <div class="chart-host md" id="chart-ar-overdue"></div>
+                </div>
+                <div class="btn-row" style="margin-top:var(--sp-3)">
+                  <button type="button" class="btn btn-primary" data-goto="ar">Mở component công nợ</button>
+                  <button type="button" class="btn" data-goto="command">Thử what-if DSO/DPO</button>
+                </div>
+              </div>
+            </article>
+            <article class="risk">
+              <button type="button" class="risk-head" aria-expanded="false">
+                <span class="sev sev-high">Ưu tiên 2</span>
+                <span><span class="risk-title">Sát ngưỡng cam kết trả nợ vay</span><span class="risk-sub">Dư địa DSCR 8%</span></span>
+                <span class="risk-chevron">▼</span>
+              </button>
+              <div class="risk-body">
+                <p class="meta">Xu hướng 14% → 10% → 8% · ba quý</p>
+                <div class="btn-row">
+                  <button type="button" class="btn btn-primary" data-goto="health">Mở component sức khỏe</button>
+                </div>
+              </div>
+            </article>
+            <article class="risk">
+              <button type="button" class="risk-head" aria-expanded="false">
+                <span class="sev sev-law">Chính sách</span>
+                <span><span class="risk-title">Siết tín dụng ngành</span><span class="risk-sub">Chỉ huy từ trên xuống · không copy Fed-Mỹ</span></span>
+                <span class="risk-chevron">▼</span>
+              </button>
+              <div class="risk-body">
+                <p class="meta">Room tín dụng · lag 1–2 quý · đụng lãi và hạn mức</p>
+                <div class="btn-row">
+                  <button type="button" class="btn" data-goto="command">Mô phỏng cơ cấu nợ/vốn</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="block-h">
+            <div>
+              <h3>Hành động gợi ý</h3>
+              <p>Hai component cạnh nhau trên cùng view</p>
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="plain-panel">
+              <h4>Chính sách đang ảnh hưởng</h4>
+              <div class="policy">
+                <p class="pl">Tín dụng</p>
+                <p class="pt">Siết tăng trưởng tín dụng ngành thương mại</p>
+                <p class="pd">Nên trì hoãn giải ngân lớn 1–2 quý.</p>
+              </div>
+              <div class="policy">
+                <p class="pl">Thuế</p>
+                <p class="pt">Ưu đãi địa bàn ~17%</p>
+                <p class="pd">Đã phản ánh trong mô hình chi phí vốn.</p>
+              </div>
+            </div>
+            <div class="plain-panel">
+              <h4>Đảo danh mục / dự án</h4>
+              <div class="table-wrap">
+                <table class="data">
+                  <thead><tr><th>Hạng mục</th><th></th></tr></thead>
+                  <tbody>
+                    <tr><td>Nhà máy giai đoạn 2</td><td><span class="act act-defer">Hoãn</span></td></tr>
+                    <tr><td>Khách KH-07</td><td><span class="act act-trim">Siết</span></td></tr>
+                    <tr><td>Dây chuyền A</td><td><span class="act act-keep">Giữ</span></td></tr>
+                    <tr><td>Trái phiếu DN nắm giữ</td><td><span class="act act-exit">Thoái</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== VIEW: CASH ========== -->
+      <section class="view" id="view-cash" data-title="Tiền & thanh khoản" aria-label="Tiền và thanh khoản">
+        <div class="page-title">
+          <div>
+            <h1>Tiền &amp; thanh khoản</h1>
+            <p>Component trên SPA — không mở MAIN-CF riêng.</p>
+          </div>
+          <button type="button" class="btn" data-goto="overview">← Tình hình DN</button>
+        </div>
+        <div class="kpis">
+          <div class="kpi kpi-ok"><div class="lbl">Tiền khả dụng</div><div class="val num">154,2 tỷ</div><div class="delta up">+2,1% MoM</div></div>
+          <div class="kpi kpi-ok"><div class="lbl">OCF quý</div><div class="val num">16,2 tỷ</div><div class="delta up">Trên plan</div></div>
+          <div class="kpi kpi-warn"><div class="lbl">Gap 13 tuần (cơ sở khóa)</div><div class="val">Không thiếu</div><div class="delta">Đã khóa kịch bản</div></div>
+          <div class="kpi kpi-warn"><div class="lbl">NH stale</div><div class="val">BIDV &gt;2 ngày</div><div class="delta down">Cần làm mới</div></div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-h">Dự báo 13 tuần (rút gọn)</div>
+            <div class="card-b">
+              <div class="chart-box bare">
+                <div class="chart-host" id="chart-cash-13w"></div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-h">Tài khoản</div>
+            <div class="card-b table-wrap">
+              <table class="data">
+                <thead><tr><th>NH</th><th>Số dư</th><th>Trạng thái</th></tr></thead>
+                <tbody>
+                  <tr><td>VCB</td><td class="num">80 tỷ</td><td><span class="badge badge-ok">Mới</span></td></tr>
+                  <tr><td>TCB</td><td class="num">70 tỷ</td><td><span class="badge badge-ok">Mới</span></td></tr>
+                  <tr><td>BIDV</td><td class="num">4,2 tỷ</td><td><span class="badge badge-warn">Stale</span></td></tr>
+                </tbody>
+              </table>
+              <div class="btn-row" style="margin-top:0.75rem">
+                <button type="button" class="btn" data-goto="sources">Làm mới nguồn NH</button>
+                <button type="button" class="btn btn-primary" data-goto="command">What-if dòng tiền</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== VIEW: AR ========== -->
+      <section class="view" id="view-ar" data-title="Công nợ khách" aria-label="Công nợ khách">
+        <div class="page-title">
+          <div>
+            <h1>Công nợ khách</h1>
+            <p>Component APAR nhúng SPA.</p>
+          </div>
+          <button type="button" class="btn" data-goto="overview">← Tình hình DN</button>
+        </div>
+        <div class="kpis">
+          <div class="kpi kpi-danger"><div class="lbl">Phải thu quá hạn</div><div class="val num">12,8 tỷ</div><div class="delta down">45% tổng AR</div></div>
+          <div class="kpi kpi-warn"><div class="lbl">DSO</div><div class="val">37 ngày</div><div class="delta">Đang giảm nhưng CCC xấu</div></div>
+          <div class="kpi kpi-danger"><div class="lbl">Top 5 / DT</div><div class="val">52%</div><div class="delta down">Tập trung cao</div></div>
+          <div class="kpi kpi-warn"><div class="lbl">CCC</div><div class="val">68 ngày</div><div class="delta down">Mục tiêu 60</div></div>
+        </div>
+        <div class="card">
+          <div class="card-h">Aging (component bảng)</div>
+          <div class="card-b table-wrap">
+            <table class="data">
+              <thead><tr><th>Nhóm</th><th>Số tiền</th><th>%</th></tr></thead>
+              <tbody>
+                <tr><td>Trong hạn</td><td class="num">15,6 tỷ</td><td>55%</td></tr>
+                <tr><td>1–30 ngày</td><td class="num">4,1 tỷ</td><td>14%</td></tr>
+                <tr><td>31–60</td><td class="num">3,8 tỷ</td><td>13%</td></tr>
+                <tr style="background:var(--danger-soft)"><td><strong>61–90 (KH-07…)</strong></td><td class="num"><strong>3,2 tỷ</strong></td><td><strong>11%</strong></td></tr>
+                <tr><td>&gt;90</td><td class="num">1,7 tỷ</td><td>7%</td></tr>
+              </tbody>
+            </table>
+            <div class="btn-row" style="margin-top:0.75rem">
+              <button type="button" class="btn btn-primary" data-goto="command">Kéo DSO trên buồng chỉ huy</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== VIEW: HEALTH ========== -->
+      <section class="view" id="view-health" data-title="Sức khỏe & cam kết vay" aria-label="Sức khỏe và cam kết vay">
+        <div class="page-title">
+          <div>
+            <h1>Sức khỏe &amp; cam kết vay</h1>
+            <p>Component distress / covenant — cùng SPA.</p>
+          </div>
+          <button type="button" class="btn" data-goto="overview">← Tình hình DN</button>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-h">Dư địa cam kết (DSCR)</div>
+            <div class="card-b">
+              <div class="kpi kpi-danger" style="margin-bottom:0.75rem">
+                <div class="lbl">Headroom hiện tại</div>
+                <div class="val">8%</div>
+                <div class="delta down">14% → 10% → 8%</div>
+              </div>
+              <div class="chart-box bare">
+                <div class="chart-host md" id="chart-dscr"></div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-h">Điểm sức khỏe (DN chưa niêm yết)</div>
+            <div class="card-b">
+              <p class="toolbar-note" style="margin-top:0">Dùng bản dựa trên giá sổ sách — không dùng bản cần giá cổ phiếu.</p>
+              <div class="kpis" style="margin:0.75rem 0 0">
+                <div class="kpi kpi-warn"><div class="lbl">Z″ (book)</div><div class="val">2,1</div><div class="delta">Vùng theo dõi</div></div>
+                <div class="kpi"><div class="lbl">Cờ Luật Phá sản</div><div class="val" style="font-size:1rem">Chưa bật</div><div class="delta">Tách khỏi điểm Z</div></div>
+              </div>
+              <div class="btn-row" style="margin-top:0.75rem">
+                <button type="button" class="btn btn-primary" data-goto="command">Mô phỏng nợ/vốn</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== VIEW: COMMAND (CFO-04 style SPA component) ========== -->
+      <section class="view" id="view-command" data-title="Buồng chỉ huy" aria-label="Buồng chỉ huy chiến lược">
+        <div class="page-title">
+          <div>
+            <h1>Buồng chỉ huy chiến lược</h1>
+            <p>What-if · slider cập nhật KPI/chart/ma trận trên cùng trang (kiểu component SPA).</p>
+          </div>
+          <button type="button" class="btn" data-goto="overview">← Tình hình DN</button>
+        </div>
+
+        <div class="tabs" id="cmd-tabs" role="tablist">
+          <button type="button" class="tab active" data-tab="wc" role="tab" aria-selected="true">Vốn lưu động</button>
+          <button type="button" class="tab" data-tab="cap" role="tab" aria-selected="false">Cơ cấu vốn</button>
+          <button type="button" class="tab" data-tab="lease" role="tab" aria-selected="false">Thuê vs mua</button>
+        </div>
+
+        <div class="period-bar">
+          <label>Kỳ cơ sở<input type="text" value="2026-Q2" readonly class="readonly" /></label>
+          <label>Kịch bản
+            <select id="cmd-scenario">
+              <option selected>Mô phỏng hiện tại</option>
+              <option>Cơ sở</option>
+              <option>Đã lưu #1</option>
+            </select>
+          </label>
+          <span class="badge badge-muted" style="align-self:flex-end;margin-bottom:0.35rem" id="cmd-baseline">Baseline DSO 42 · DPO 35 · Nợ/VCSH 58%</span>
+        </div>
+
+        <div id="cmd-panel-wc" class="cmd-panel">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-h">Giả định (kéo là chạy lại)</div>
+              <div class="card-b">
+                <div class="slider-row">
+                  <label for="sl-dso">Kỳ thu nợ (DSO)</label>
+                  <input type="range" id="sl-dso" min="12" max="72" value="45" />
+                  <span class="val" id="val-dso">45 ngày</span>
+                </div>
+                <div class="slider-row">
+                  <label for="sl-dpo">Kỳ trả nợ (DPO)</label>
+                  <input type="range" id="sl-dpo" min="10" max="60" value="30" />
+                  <span class="val" id="val-dpo">30 ngày</span>
+                </div>
+                <div class="slider-row">
+                  <label for="sl-debt">Tỷ lệ nợ/vốn</label>
+                  <input type="range" id="sl-debt" min="20" max="80" value="60" />
+                  <span class="val" id="val-debt">60%</span>
+                </div>
+                <p class="toolbar-note">Giới hạn ±30 ngày so baseline công nợ.</p>
+                <div class="cmd-kpis">
+                  <div class="kpi">
+                    <div class="lbl">ROE mô phỏng</div>
+                    <div class="val" id="out-roe">19,8%</div>
+                    <div class="delta up" id="out-roe-d">+1,3 đ% vs cơ sở</div>
+                  </div>
+                  <div class="kpi">
+                    <div class="lbl">WACC mô phỏng</div>
+                    <div class="val" id="out-wacc">11,8%</div>
+                    <div class="delta down" id="out-wacc-d">+0,7 đ% vs cơ sở</div>
+                  </div>
+                  <div class="kpi">
+                    <div class="lbl">FCFE kỳ</div>
+                    <div class="val num" id="out-fcfe">+4,85 tỷ</div>
+                    <div class="delta up" id="out-fcfe-d">+0,65 tỷ vs cơ sở</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-h">FCFE cơ sở vs mô phỏng</div>
+              <div class="card-b">
+                <div class="chart-box bare">
+                  <div class="chart-host" id="chart-fcfe"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top:0.85rem">
+            <div class="card">
+              <div class="card-h">Ma trận nhạy (±10%)</div>
+              <div class="card-b table-wrap">
+                <table class="data matrix-heat">
+                  <thead><tr><th>Biến</th><th>−10%</th><th>Cơ sở</th><th>+10%</th></tr></thead>
+                  <tbody>
+                    <tr><td>DSO → ROE</td><td class="good" id="m-dso-lo">19,2%</td><td class="neu">18,5%</td><td class="bad" id="m-dso-hi">17,6%</td></tr>
+                    <tr><td>DPO → ROE</td><td class="bad">17,9%</td><td class="neu">18,5%</td><td class="good" id="m-dpo-hi">19,1%</td></tr>
+                    <tr><td>Nợ/vốn → WACC</td><td class="good">10,9%</td><td class="neu">11,1%</td><td class="bad" id="m-debt-hi">12,5%</td></tr>
+                    <tr><td>DSO → FCFE</td><td class="good">5,1 tỷ</td><td class="neu">4,2 tỷ</td><td class="bad">3,4 tỷ</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-h">Gợi ý chiến lược (theo slider)</div>
+              <div class="card-b">
+                <ul class="hint-list" id="cmd-hints">
+                  <li>Kéo dài DPO thêm 5 ngày → giảm thiếu hụt tiền kỳ tới ~420 triệu ₫.</li>
+                  <li>Giảm DSO 45 → 40 ngày → ROE cải thiện và FCFE tăng.</li>
+                  <li>Nợ/vốn 60% làm WACC tăng — cân nhắc trả bớt nợ.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="cmd-panel-cap" class="cmd-panel" hidden>
+          <div class="card">
+            <div class="card-h">Cơ cấu vốn / APV (component tab)</div>
+            <div class="card-b">
+              <p class="toolbar-note" style="margin-top:0">Tab cùng trang — không điều hướng HTML. Demo: đổi tỷ lệ nợ ở tab Vốn lưu động để thấy WACC.</p>
+              <div class="kpis">
+                <div class="kpi"><div class="lbl">Nợ / VCSH mô phỏng</div><div class="val" id="cap-de">1,50</div></div>
+                <div class="kpi"><div class="lbl">APV (minh họa)</div><div class="val num">+12,4 tỷ</div></div>
+                <div class="kpi"><div class="lbl">Lá chắn thuế</div><div class="val num">+2,1 tỷ</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="cmd-panel-lease" class="cmd-panel" hidden>
+          <div class="card">
+            <div class="card-h">Thuê vs mua tài sản</div>
+            <div class="card-b table-wrap">
+              <table class="data">
+                <thead><tr><th>Phương án</th><th>PV chi phí</th><th>Ảnh hưởng nợ</th><th>Gợi ý</th></tr></thead>
+                <tbody>
+                  <tr><td>Thuê hoạt động</td><td class="num">8,2 tỷ</td><td>Không lên bảng nợ</td><td><span class="act act-keep">Ưu tiên nếu siết tín dụng</span></td></tr>
+                  <tr><td>Thuê tài chính</td><td class="num">7,9 tỷ</td><td>Vốn hóa nợ</td><td><span class="act act-trim">Cẩn thận DSCR</span></td></tr>
+                  <tr><td>Mua (vay)</td><td class="num">7,5 tỷ</td><td>Tăng đòn bẩy</td><td><span class="act act-defer">Hoãn khi room siết</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== VIEW: SOURCES ========== -->
+      <section class="view" id="view-sources" data-title="Nguồn số liệu" aria-label="Nguồn số liệu">
+        <div class="page-title">
+          <div>
+            <h1>Nguồn số liệu</h1>
+            <p>Input Hub component — phục vụ KTT / nạp dữ liệu.</p>
+          </div>
+          <button type="button" class="btn" data-goto="overview">← Tình hình DN</button>
+        </div>
+        <div class="pack-row">
+          <div class="pack ok"><b>Luật &amp; CS</b><span>3 sự kiện</span></div>
+          <div class="pack warn"><b>Vĩ mô</b><span>Thiếu GDP</span></div>
+          <div class="pack off"><b>Ngành</b><span>Chưa có</span></div>
+          <div class="pack ok"><b>Lãi · FX</b><span>Đủ</span></div>
+          <div class="pack ok"><b>BCTC</b><span>8 quý chốt</span></div>
+          <div class="pack bad"><b>Ngân hàng</b><span>BIDV stale</span></div>
+          <div class="pack ok"><b>Ngân sách</b><span>Q2 đã nạp</span></div>
+        </div>
+        <div class="card" style="margin-top:var(--sp-4)">
+          <div class="card-h">Việc cần làm trên nguồn</div>
+          <div class="card-b">
+            <ul class="hint-list">
+              <li>Làm mới số dư BIDV trước khi tin tuyệt đối vào tiền mặt trên Pulse.</li>
+              <li>Peer ngành chưa có — không hiển thị “so ngành” giả.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== VIEW: CATALOG (46 màn nhúng) ========== -->
+      <section class="view view-catalog" id="view-catalog" data-title="Catalog" aria-label="Màn catalog">
+        <div class="catalog-bar">
+          <div>
+            <strong id="catalog-title">Màn catalog</strong>
+            <span id="catalog-sub"> · đang tải trong SPA</span>
+          </div>
+          <button type="button" class="btn" data-goto="overview">← Về Tình hình DN</button>
+        </div>
+        <iframe id="catalog-frame" title="Nội dung màn catalog" src="about:blank"></iframe>
+      </section>
+    </main>
+  </div>
+
+  <a class="doc-link" href="./SPEC.md">SPEC.md</a>
+
+  <script>
+    (function () {
+      if (typeof echarts === "undefined") {
+        console.error("ECharts chưa load — kiểm tra CDN.");
+        return;
+      }
+
+      var titles = {
+        overview: "Tình hình DN",
+        cash: "Tiền & thanh khoản",
+        ar: "Công nợ khách",
+        health: "Sức khỏe & cam kết vay",
+        command: "Buồng chỉ huy",
+        sources: "Nguồn số liệu",
+        catalog: "Catalog"
+      };
+
+      var screenTitles = {
+        "MAIN-GOV-01": "Chốt số kỳ phân tích",
+        "UI-PERIOD-BAR": "Thanh kỳ chung",
+        "UI-EXPLAIN": "Panel Giải thích chỉ số",
+        "MAIN-CFO-01": "Dupont (ROE)",
+        "MAIN-CFO-02": "Z-Score & sức khỏe",
+        "MAIN-CFO-03": "Thẩm định dự án",
+        "MAIN-CFO-04": "Buồng chỉ huy (đầy đủ)",
+        "MAIN-CFO-05": "Huy động vốn & hạn mức NH",
+        "MAIN-CFO-06": "Thẩm định M&A",
+        "MAIN-CFO-07": "Benchmark ngành",
+        "MAIN-CFO-08": "Hoạch định tăng trưởng",
+        "MAIN-CFO-09": "Cổ tức / mua lại / phát hành",
+        "SET-CFO-01": "Cài đặt · WACC & CAPM",
+        "SET-CFO-02": "Cài đặt · Covenant",
+        "SET-CFO-03": "Cài đặt · TCTD & hạn mức",
+        "SET-CFO-04": "Cài đặt · Ngưỡng VB-15",
+        "MAIN-CF-01": "Bảng điều khiển dòng tiền",
+        "MAIN-CF-02": "Dự báo dòng tiền",
+        "MAIN-CF-03": "Báo cáo LCTT (B03)",
+        "MAIN-CF-04": "Phòng ngừa rủi ro tỷ giá",
+        "SET-CF-01": "Cài đặt · Nguồn CF",
+        "SET-CF-02": "Cài đặt · Kịch bản CF",
+        "SET-CF-03": "Cài đặt · TCTD phái sinh FX",
+        "MAIN-APAR-01": "Phải thu & tuổi nợ",
+        "MAIN-APAR-02": "Phải trả & lịch đến hạn",
+        "SET-APAR-01": "Cài đặt · Hạn mức & kỳ hạn",
+        "MAIN-DATA-01": "Ma trận sẵn sàng dữ liệu",
+        "MAIN-DATA-02": "Bộ BCTC",
+        "MAIN-DATA-03": "Tiền mặt & sao kê NH",
+        "MAIN-DATA-04": "Công nợ mở",
+        "MAIN-DATA-05": "Giả định vận hành",
+        "MAIN-DATA-06": "Nạp lịch sử đa kỳ",
+        "SET-DATA-01": "Cài đặt · Kết nối nguồn",
+        "SET-DATA-02": "Cài đặt · Mapping chỉ tiêu",
+        "SET-DATA-03": "Cài đặt · Stale & thiếu field",
+        "MAIN-FORM-01": "Thư viện công thức",
+        "MAIN-FORM-02": "Soạn thảo công thức",
+        "SET-FORM-01": "Cài đặt · Biến hệ thống",
+        "SET-FORM-02": "Cài đặt · Môi trường test",
+        "SET-SYS-01": "DN & chế độ BCTC",
+        "SET-SYS-02": "Thuế suất mô hình",
+        "SET-SYS-03": "Tài khoản ngân hàng",
+        "SET-SYS-04": "Phân quyền màn hình",
+        "SET-SYS-05": "Kỳ phân tích & báo cáo",
+        "SET-SYS-07": "Ngôn ngữ & định dạng"
+      };
+
+      var currentScreen = null;
+
+      var chartMap = {};
+      var periodsQ = ["Q3'25", "Q4'25", "Q1'26", "Q2'26", "Q3'26", "Q4'26", "Q1'27", "Q2'27"];
+      var brand = "#0a5c45";
+      var danger = "#b42318";
+      var warn = "#b54708";
+      var blue = "#2563eb";
+      var muted = "#3a4352";
+      var ink = "#0f1216";
+
+      function el(id) { return document.getElementById(id); }
+
+      function bind(id, option) {
+        var node = el(id);
+        if (!node) return null;
+        var c = echarts.getInstanceByDom(node) || echarts.init(node, null, { renderer: "canvas" });
+        c.setOption(option, true);
+        chartMap[id] = c;
+        return c;
+      }
+
+      function sparkOption(data, color) {
+        return {
+          animation: false,
+          grid: { left: 0, right: 0, top: 4, bottom: 0 },
+          xAxis: { type: "category", show: false, data: data.map(function (_, i) { return i; }) },
+          yAxis: { type: "value", show: false, min: "dataMin", max: "dataMax" },
+          series: [{
+            type: "line",
+            data: data,
+            smooth: true,
+            symbol: "none",
+            lineStyle: { width: 2, color: color },
+            areaStyle: {
+              color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                { offset: 0, color: color + "33" },
+                { offset: 1, color: color + "00" }
+              ])
+            }
+          }]
+        };
+      }
+
+      function initStaticCharts() {
+        bind("spark-dt", sparkOption([82, 86, 88, 90, 92, 94, 96, 98.4], brand));
+        bind("spark-ocf", sparkOption([11.2, 12.0, 12.8, 13.5, 14.1, 15.0, 15.6, 16.2], brand));
+        bind("spark-cash", sparkOption([106, 118, 128, 134, 144, 148, 151, 154], brand));
+        bind("spark-ccc", sparkOption([78, 74, 72, 71, 70, 69, 69, 68], danger));
+
+        bind("chart-roe-vs-qh", {
+          color: [brand, danger],
+          tooltip: { trigger: "axis" },
+          legend: {
+            data: ["ROE (%)", "Phải thu quá hạn (%)"],
+            bottom: 0,
+            textStyle: { color: ink, fontSize: 11, fontWeight: 600 }
+          },
+          grid: { left: 44, right: 16, top: 28, bottom: 36 },
+          xAxis: {
+            type: "category",
+            data: ["Q3'25", "Q4'25", "Q1'26", "Q2'26", "Q3'26", "Q4'26", "Q1'27", "Q2'27"].slice(0, 7),
+            axisLabel: { color: ink, fontSize: 11, fontWeight: 500 },
+            axisLine: { lineStyle: { color: "#d5dbe6" } }
+          },
+          yAxis: {
+            type: "value",
+            axisLabel: { color: ink, fontSize: 11, fontWeight: 500, formatter: "{value}%" },
+            splitLine: { lineStyle: { color: "#eef1f5" } }
+          },
+          series: [
+            {
+              name: "ROE (%)",
+              type: "line",
+              smooth: true,
+              symbol: "circle",
+              symbolSize: 6,
+              data: [12.6, 13.5, 14.7, 16.0, 17.2, 17.8, 18.5]
+            },
+            {
+              name: "Phải thu quá hạn (%)",
+              type: "line",
+              smooth: true,
+              symbol: "circle",
+              symbolSize: 6,
+              data: [29, 28, 30, 31, 40, 42, 45]
+            }
+          ]
+        });
+
+        bind("chart-ar-overdue", {
+          color: [danger],
+          tooltip: {
+            trigger: "axis",
+            valueFormatter: function (v) { return v + "%"; }
+          },
+          grid: { left: 44, right: 16, top: 36, bottom: 28 },
+          title: {
+            text: "% phải thu quá hạn",
+            left: 0,
+            top: 0,
+            textStyle: { fontSize: 12, fontWeight: 700, color: ink }
+          },
+          xAxis: {
+            type: "category",
+            data: ["Q3'25", "Q4'25", "Q1'26", "Q2'26", "Q3'26", "Q4'26", "Q1'27", "Q2'27"],
+            axisLabel: { color: ink, fontSize: 11, fontWeight: 500 },
+            axisLine: { lineStyle: { color: "#d5dbe6" } }
+          },
+          yAxis: {
+            type: "value",
+            min: 20,
+            max: 50,
+            axisLabel: { color: ink, fontSize: 11, fontWeight: 500, formatter: "{value}%" },
+            splitLine: { lineStyle: { color: "#eef1f5" } }
+          },
+          series: [{
+            type: "line",
+            smooth: true,
+            symbol: "circle",
+            symbolSize: 7,
+            data: [29, 28, 27, 28, 30, 31, 40, 45],
+            areaStyle: {
+              color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                { offset: 0, color: "rgba(180,35,24,0.28)" },
+                { offset: 1, color: "rgba(180,35,24,0.02)" }
+              ])
+            },
+            lineStyle: { width: 3 }
+          }]
+        });
+
+        bind("chart-cash-13w", {
+          color: [brand],
+          tooltip: { trigger: "axis" },
+          legend: {
+            data: ["Số dư dự kiến", "Ngưỡng an toàn"],
+            bottom: 0,
+            textStyle: { fontSize: 11, fontWeight: 600, color: ink }
+          },
+          grid: { left: 52, right: 16, top: 24, bottom: 40 },
+          xAxis: {
+            type: "category",
+            data: ["W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12", "W13"],
+            axisLabel: { color: ink, fontSize: 11, fontWeight: 500 },
+            axisLine: { lineStyle: { color: "#d5dbe6" } }
+          },
+          yAxis: {
+            type: "value",
+            name: "tỷ ₫",
+            nameTextStyle: { color: ink, fontSize: 11, fontWeight: 600 },
+            axisLabel: { color: ink, fontSize: 11, fontWeight: 500 },
+            splitLine: { lineStyle: { color: "#eef1f5" } }
+          },
+          series: [
+            {
+              name: "Số dư dự kiến",
+              type: "line",
+              smooth: true,
+              symbol: "none",
+              data: [148, 149, 150, 151, 150, 152, 153, 154, 155, 156, 157, 158, 159],
+              areaStyle: {
+                color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                  { offset: 0, color: "rgba(10,92,69,0.25)" },
+                  { offset: 1, color: "rgba(10,92,69,0.02)" }
+                ])
+              },
+              lineStyle: { width: 2.5 }
+            },
+            {
+              name: "Ngưỡng an toàn",
+              type: "line",
+              symbol: "none",
+              data: [140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140],
+              lineStyle: { type: "dashed", width: 1.5, color: warn }
+            }
+          ]
+        });
+
+        bind("chart-dscr", {
+          color: [danger],
+          tooltip: { trigger: "axis", valueFormatter: function (v) { return v + "%"; } },
+          grid: { left: 44, right: 16, top: 36, bottom: 28 },
+          title: {
+            text: "Dư địa an toàn trả nợ (DSCR headroom)",
+            left: 0,
+            top: 0,
+            textStyle: { fontSize: 12, fontWeight: 700, color: ink }
+          },
+          xAxis: {
+            type: "category",
+            data: ["Q3'25", "Q4'25", "Q1'26", "Q2'26", "Q3'26", "Q4'26", "Q1'27", "Q2'27"],
+            axisLabel: { color: ink, fontSize: 11, fontWeight: 500 },
+            axisLine: { lineStyle: { color: "#d5dbe6" } }
+          },
+          yAxis: {
+            type: "value",
+            min: 0,
+            max: 20,
+            axisLabel: { color: ink, fontSize: 11, fontWeight: 500, formatter: "{value}%" },
+            splitLine: { lineStyle: { color: "#eef1f5" } }
+          },
+          series: [{
+            type: "line",
+            smooth: true,
+            symbol: "circle",
+            symbolSize: 7,
+            data: [18, 16, 15, 14, 12, 10, 9, 8],
+            markLine: {
+              symbol: "none",
+              label: { formatter: "Ngưỡng 10%", color: warn, fontSize: 10 },
+              lineStyle: { type: "dashed", color: warn },
+              data: [{ yAxis: 10 }]
+            },
+            lineStyle: { width: 3 },
+            areaStyle: {
+              color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                { offset: 0, color: "rgba(180,35,24,0.2)" },
+                { offset: 1, color: "rgba(180,35,24,0.02)" }
+              ])
+            }
+          }]
+        });
+
+        updateFcfeChart([3.8, 3.9, 4.0, 4.05, 4.1, 4.15, 4.18, 4.2, 4.2], [3.9, 4.1, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.85]);
+      }
+
+      function updateFcfeChart(baseSeries, simSeries) {
+        var cats = ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9"];
+        bind("chart-fcfe", {
+          color: [blue, brand],
+          tooltip: { trigger: "axis" },
+          legend: {
+            data: ["Cơ sở", "Mô phỏng"],
+            bottom: 0,
+            textStyle: { fontSize: 11, fontWeight: 600, color: ink }
+          },
+          grid: { left: 48, right: 16, top: 24, bottom: 40 },
+          xAxis: {
+            type: "category",
+            data: cats,
+            axisLabel: { color: ink, fontSize: 11, fontWeight: 500 },
+            axisLine: { lineStyle: { color: "#d5dbe6" } }
+          },
+          yAxis: {
+            type: "value",
+            name: "tỷ ₫",
+            nameTextStyle: { color: ink, fontSize: 11, fontWeight: 600 },
+            axisLabel: { color: ink, fontSize: 11, fontWeight: 500 },
+            splitLine: { lineStyle: { color: "#eef1f5" } }
+          },
+          series: [
+            {
+              name: "Cơ sở",
+              type: "line",
+              smooth: true,
+              symbol: "none",
+              data: baseSeries,
+              areaStyle: { color: "rgba(37,99,235,0.12)" },
+              lineStyle: { width: 2 }
+            },
+            {
+              name: "Mô phỏng",
+              type: "line",
+              smooth: true,
+              symbol: "none",
+              data: simSeries,
+              areaStyle: { color: "rgba(10,92,69,0.18)" },
+              lineStyle: { width: 2.5 }
+            }
+          ]
+        });
+      }
+
+      function resizeAll() {
+        Object.keys(chartMap).forEach(function (k) {
+          try { chartMap[k].resize(); } catch (e) {}
+        });
+      }
+
+      function clearNavActive() {
+        document.querySelectorAll(".nav-btn").forEach(function (b) { b.classList.remove("active"); });
+        document.querySelectorAll("button.nav-item").forEach(function (b) { b.classList.remove("active"); });
+      }
+
+      function decorateEmbed(iframe) {
+        try {
+          var doc = iframe.contentDocument;
+          if (!doc || !doc.body) return;
+          var side = doc.querySelector(".sidebar");
+          if (side) side.style.display = "none";
+          var link = doc.querySelector(".doc-link");
+          if (link) link.style.display = "none";
+          doc.body.style.display = "block";
+          doc.body.style.minHeight = "100%";
+          doc.documentElement.style.height = "100%";
+          var app = doc.querySelector(".app");
+          if (app) {
+            app.style.width = "100%";
+            app.style.minHeight = "100vh";
+          }
+        } catch (err) {
+          /* file:// một số trình duyệt chặn — vẫn hiện đủ màn (có sidebar lồng) */
+        }
+      }
+
+      function showView(id) {
+        currentScreen = null;
+        document.querySelectorAll(".view").forEach(function (v) {
+          v.classList.toggle("show", v.id === "view-" + id);
+        });
+        clearNavActive();
+        document.querySelectorAll(".nav-btn").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-view") === id);
+        });
+        var crumb = document.getElementById("crumb-view");
+        if (crumb) crumb.textContent = " · " + (titles[id] || id);
+        if (id !== "catalog") {
+          try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+        }
+        window.scrollTo(0, 0);
+        requestAnimationFrame(function () {
+          resizeAll();
+          setTimeout(resizeAll, 50);
+        });
+      }
+
+      function openScreen(screenId) {
+        if (screenId === "HOME-00") {
+          showView("overview");
+          return;
+        }
+        if (!screenTitles[screenId]) return;
+
+        currentScreen = screenId;
+        document.querySelectorAll(".view").forEach(function (v) {
+          v.classList.toggle("show", v.id === "view-catalog");
+        });
+        clearNavActive();
+        var navBtn = document.querySelector('button.nav-item[data-screen="' + screenId + '"]');
+        if (navBtn) {
+          navBtn.classList.add("active");
+          var group = navBtn.closest(".nav-tree-group");
+          if (group) group.classList.remove("collapsed");
+        }
+
+        var label = screenTitles[screenId] || screenId;
+        var crumb = document.getElementById("crumb-view");
+        if (crumb) crumb.textContent = " · " + screenId + " · " + label;
+        var titleEl = document.getElementById("catalog-title");
+        var subEl = document.getElementById("catalog-sub");
+        if (titleEl) titleEl.textContent = screenId;
+        if (subEl) subEl.textContent = " · " + label;
+
+        var frame = document.getElementById("catalog-frame");
+        if (frame) {
+          frame.onload = function () { decorateEmbed(frame); };
+          frame.src = "../" + screenId + "/index.html";
+        }
+        try { history.replaceState(null, "", "#" + screenId); } catch (e) {}
+        window.scrollTo(0, 0);
+      }
+
+      document.querySelectorAll(".nav-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          showView(btn.getAttribute("data-view"));
+        });
+      });
+
+      document.querySelectorAll("button.nav-item[data-screen]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          openScreen(btn.getAttribute("data-screen"));
+        });
+      });
+
+      document.querySelectorAll(".nav-tree-toggle").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var id = btn.getAttribute("data-group");
+          var group = document.getElementById(id);
+          if (group) group.classList.toggle("collapsed");
+        });
+      });
+
+      document.body.addEventListener("click", function (e) {
+        var go = e.target.closest("[data-goto]");
+        if (go) {
+          e.preventDefault();
+          showView(go.getAttribute("data-goto"));
+        }
+      });
+
+      var bootHash = (location.hash || "").replace(/^#/, "");
+      if (bootHash && screenTitles[bootHash]) {
+        openScreen(bootHash);
+      }
+
+      window.addEventListener("hashchange", function () {
+        var id = (location.hash || "").replace(/^#/, "");
+        if (id && screenTitles[id]) openScreen(id);
+        else if (!id) showView("overview");
+      });
+
+      var riskList = document.getElementById("risk-list");
+      if (riskList) {
+        riskList.addEventListener("click", function (e) {
+          var head = e.target.closest(".risk-head");
+          if (!head) return;
+          var article = head.closest(".risk");
+          var open = article.classList.contains("open");
+          riskList.querySelectorAll(".risk").forEach(function (r) {
+            r.classList.remove("open");
+            r.querySelector(".risk-head").setAttribute("aria-expanded", "false");
+          });
+          if (!open) {
+            article.classList.add("open");
+            head.setAttribute("aria-expanded", "true");
+            requestAnimationFrame(function () {
+              if (chartMap["chart-ar-overdue"]) chartMap["chart-ar-overdue"].resize();
+            });
+          }
+        });
+      }
+
+      var tabs = document.getElementById("cmd-tabs");
+      if (tabs) {
+        tabs.addEventListener("click", function (e) {
+          var tab = e.target.closest(".tab");
+          if (!tab) return;
+          tabs.querySelectorAll(".tab").forEach(function (t) {
+            t.classList.toggle("active", t === tab);
+            t.setAttribute("aria-selected", t === tab ? "true" : "false");
+          });
+          var id = tab.getAttribute("data-tab");
+          document.getElementById("cmd-panel-wc").hidden = id !== "wc";
+          document.getElementById("cmd-panel-cap").hidden = id !== "cap";
+          document.getElementById("cmd-panel-lease").hidden = id !== "lease";
+          requestAnimationFrame(resizeAll);
+        });
+      }
+
+      var slDso = el("sl-dso");
+      var slDpo = el("sl-dpo");
+      var slDebt = el("sl-debt");
+      var base = { dso: 42, dpo: 35, debt: 58, roe: 18.5, wacc: 11.1, fcfe: 4.2 };
+      var fcfeBase = [3.8, 3.9, 4.0, 4.05, 4.1, 4.15, 4.18, 4.2, 4.2];
+
+      function fmtPct(n) { return n.toFixed(1).replace(".", ",") + "%"; }
+      function fmtTy(n) { return (n >= 0 ? "+" : "") + n.toFixed(2).replace(".", ",") + " tỷ"; }
+
+      function recalc() {
+        if (!slDso) return;
+        var dso = +slDso.value;
+        var dpo = +slDpo.value;
+        var debt = +slDebt.value;
+        el("val-dso").textContent = dso + " ngày";
+        el("val-dpo").textContent = dpo + " ngày";
+        el("val-debt").textContent = debt + "%";
+
+        var roe = base.roe + (base.dso - dso) * 0.08 + (dpo - base.dpo) * 0.06 - (debt - base.debt) * 0.02;
+        var wacc = base.wacc + (debt - base.debt) * 0.035;
+        var fcfe = base.fcfe + (base.dso - dso) * 0.045 + (dpo - base.dpo) * 0.03 - Math.max(0, debt - base.debt) * 0.02;
+
+        el("out-roe").textContent = fmtPct(roe);
+        el("out-wacc").textContent = fmtPct(wacc);
+        el("out-fcfe").textContent = fmtTy(fcfe);
+
+        var rd = roe - base.roe;
+        var wd = wacc - base.wacc;
+        var fd = fcfe - base.fcfe;
+        var roeD = el("out-roe-d");
+        var waccD = el("out-wacc-d");
+        var fcfeD = el("out-fcfe-d");
+        roeD.textContent = (rd >= 0 ? "+" : "") + rd.toFixed(1).replace(".", ",") + " đ% vs cơ sở";
+        roeD.className = "delta " + (rd >= 0 ? "up" : "down");
+        waccD.textContent = (wd >= 0 ? "+" : "") + wd.toFixed(1).replace(".", ",") + " đ% vs cơ sở";
+        waccD.className = "delta " + (wd <= 0 ? "up" : "down");
+        fcfeD.textContent = (fd >= 0 ? "+" : "") + fd.toFixed(2).replace(".", ",") + " tỷ vs cơ sở";
+        fcfeD.className = "delta " + (fd >= 0 ? "up" : "down");
+
+        el("cap-de").textContent = (debt / (100 - debt)).toFixed(2).replace(".", ",");
+
+        var lift = fcfe - base.fcfe;
+        var sim = fcfeBase.map(function (v, i) {
+          return +(v + lift * (0.35 + i * 0.08)).toFixed(2);
+        });
+        updateFcfeChart(fcfeBase, sim);
+
+        var hints = el("cmd-hints");
+        var items = [];
+        if (dpo > base.dpo) {
+          items.push("DPO " + dpo + " ngày (+" + (dpo - base.dpo) + " vs baseline) → giữ tiền nhà cung cấp lâu hơn, hỗ trợ thanh khoản.");
+        } else {
+          items.push("DPO đang " + dpo + " ≤ baseline " + base.dpo + " — cân nhắc đàm phán kéo dài kỳ trả nếu room tín dụng siết.");
+        }
+        if (dso > base.dso) {
+          items.push("DSO " + dso + " cao hơn baseline — FCFE và ROE bị kéo xuống; ưu tiên siết bán chịu.");
+        } else {
+          items.push("DSO " + dso + " tốt hơn baseline — đang giải phóng vốn lưu động.");
+        }
+        if (debt > 60) {
+          items.push("Nợ/vốn " + debt + "% đẩy WACC lên " + fmtPct(wacc) + " — cân nhắc hoãn CAPEX / trả bớt nợ.");
+        } else {
+          items.push("Nợ/vốn " + debt + "% — WACC " + fmtPct(wacc) + "; còn dư địa so với kịch bản siết tín dụng.");
+        }
+        if (roe > wacc) {
+          items.push("ROE mô phỏng " + fmtPct(roe) + " > WACC " + fmtPct(wacc) + " — kịch bản vẫn tạo giá trị trên giấy.");
+        } else {
+          items.push("ROE " + fmtPct(roe) + " ≤ WACC " + fmtPct(wacc) + " — kịch bản đang phá giá trị; đảo giả định.");
+        }
+        hints.innerHTML = items.map(function (t) { return "<li>" + t + "</li>"; }).join("");
+      }
+
+      ["sl-dso", "sl-dpo", "sl-debt"].forEach(function (id) {
+        var node = el(id);
+        if (node) node.addEventListener("input", recalc);
+      });
+
+      initStaticCharts();
+      recalc();
+      window.addEventListener("resize", resizeAll);
+    })();
+  </script>
+</body>
+</html>

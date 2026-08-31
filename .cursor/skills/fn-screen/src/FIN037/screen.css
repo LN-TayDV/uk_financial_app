@@ -1,0 +1,12 @@
+/* FIN037 SET-DATA-03 — ngưỡng stale live */
+#SET-DATA-03[data-fin="FIN037"] .fd-zone1 {
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.75rem;
+}
+#SET-DATA-03[data-fin="FIN037"] .kpis {
+  margin-bottom: 0.75rem;
+}
+#SET-DATA-03[data-fin="FIN037"] .fd-viz-pair {
+  margin-top: 0.5rem;
+}

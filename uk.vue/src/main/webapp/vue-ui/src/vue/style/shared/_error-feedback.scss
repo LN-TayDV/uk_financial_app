@@ -1,0 +1,240 @@
+/**
+ * c-error + nts-error-dialog — 画面 / モーダル共通 chrome
+ */
+@use '../theme/hr-tokens' as hr;
+@use '../theme/hr-mixins' as hr-mx;
+@use 'error-button-pill' as err-pill;
+
+/** c-error — 標準 pill（functions-area / popup / 単体配置） */
+@mixin error-button-pill-host {
+    @include err-pill.error-button-pill-chrome;
+}
+
+/** c-error — モーダル footer / 本文下 */
+@mixin error-button-pill-host-compact {
+    @include err-pill.error-button-pill-chrome-compact;
+}
+
+/**
+ * L3 — base.css button.small.danger より優先（!important はここだけ）
+ */
+@mixin error-button-pill-l3-force {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    width: auto !important;
+    max-width: max-content !important;
+    min-width: 0 !important;
+    height: 22px !important;
+    min-height: 22px !important;
+    margin: 0 !important;
+    padding: 0 10px 0 8px !important;
+    border: 1px solid #d97678 !important;
+    border-radius: hr.$hr-radius-pill !important;
+    background: linear-gradient(
+        180deg,
+        #f59294 0%,
+        #ec787a 46%,
+        #e06b6d 100%
+    ) !important;
+    background-color: transparent !important;
+    color: #fff !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.02em !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    cursor: pointer !important;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 28%),
+    0 1px 2px rgb(0 0 0 / 8%),
+    0 4px 12px rgb(236 120 122 / 26%) !important;
+    vertical-align: middle !important;
+    outline: none !important;
+    box-sizing: border-box !important;
+    appearance: none !important;
+
+    > svg {
+        flex: 0 0 auto !important;
+        width: 12px !important;
+        height: 12px !important;
+        margin: 0 !important;
+        vertical-align: top !important;
+    }
+
+    > span {
+        line-height: 1 !important;
+        font-size: inherit !important;
+        vertical-align: top !important;
+    }
+
+    > svg + span {
+        margin-left: 0 !important;
+    }
+
+    &:not(:disabled):hover {
+        border-color: #e0888a !important;
+        background: linear-gradient(
+            180deg,
+            #f9a0a2 0%,
+            #f0888a 46%,
+            #e8787a 100%
+        ) !important;
+        background-color: transparent !important;
+        color: #fff !important;
+    }
+
+    &:not(:disabled):focus-visible {
+        outline: hr.$hr-button-focus-width solid hr.$hr-button-danger-focus-outline !important;
+        outline-offset: 1px !important;
+    }
+
+    &:not(:disabled):active {
+        transform: translateY(1px);
+        border-color: #cc6d6f !important;
+        background: linear-gradient(180deg, #e06b6d 0%, #d96264 100%) !important;
+        background-color: transparent !important;
+    }
+}
+
+@mixin error-button-pill-l3-force-compact {
+    @include error-button-pill-l3-force;
+    gap: 3px !important;
+    height: 20px !important;
+    min-height: 20px !important;
+    padding: 0 6px 0 5px !important;
+    font-size: 10px !important;
+
+    > svg {
+        width: 11px !important;
+        height: 11px !important;
+    }
+}
+
+/** nts-error-dialog — shell + #error-board（layer / panel 共通） */
+@mixin error-dialog-shell {
+    .nts-dialog-layer > .ui-dialog.ui-dialog-error,
+    .nts-modal-layer > .ui-dialog.ui-dialog-error,
+    .ui-dialog.ui-dialog-error {
+        min-width: 300px;
+        max-width: min(90vw, 720px);
+        overflow: hidden;
+    }
+
+    .ui-dialog.ui-dialog-error {
+        @include hr-mx.hr-dialog-chrome;
+        @include hr-mx.hr-dialog-error-chrome;
+
+        > .ui-dialog-titlebar {
+            min-height: 34px;
+            padding: 0 10px;
+
+            .ui-dialog-title {
+                line-height: 34px;
+                font-size: 13px;
+                font-weight: 500;
+            }
+        }
+
+        > .ui-dialog-content {
+            width: auto;
+            max-width: 100%;
+            padding: 0 !important;
+            overflow: auto;
+            background-color: hr.$hr-bg-surface;
+        }
+
+        > .ui-dialog-buttonpane {
+            padding: 4px 10px !important;
+            min-height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+
+            .ui-dialog-buttonset {
+                display: inline-flex;
+                align-items: center;
+                justify-content: flex-end;
+                gap: 7px;
+                float: none;
+            }
+
+            button {
+                min-width: 72px;
+                height: 25px;
+                min-height: 25px;
+                margin: 0;
+                padding: 0 10px;
+                font-size: 12px;
+                @include hr-mx.hr-button-neutral;
+            }
+        }
+    }
+
+    .ui-dialog.ui-dialog-error #error-board {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        overflow: auto;
+        margin: 0;
+    }
+
+    .ui-dialog.ui-dialog-error #error-board .nts-error-board-table {
+        width: 100%;
+        table-layout: auto;
+        border-collapse: collapse;
+
+        th,
+        td {
+            box-sizing: border-box;
+            padding: 3px 8px;
+            text-align: left;
+            vertical-align: middle;
+            position: relative;
+            cursor: pointer;
+            height: 24px;
+            line-height: 1.2;
+        }
+
+        thead th {
+            background-color: #767171 !important;
+            color: #fff !important;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        tbody tr td.nts-error-board-table__msg-cell,
+        tbody tr td:first-child {
+            background-color: #fff !important;
+            color: inherit !important;
+            white-space: nowrap;
+        }
+
+        tbody tr td.nts-error-board-table__code-cell,
+        tbody tr td:last-child {
+            background-color: #fff !important;
+            color: #767171 !important;
+            white-space: nowrap;
+            padding-left: 12px;
+        }
+
+        tbody tr:hover td {
+            background-color: var(--hr-hover-row-bg, #e8f4fc) !important;
+        }
+
+        thead th:not(:last-child)::after,
+        tbody td:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: calc(50% - 8px);
+            right: 0;
+            width: 1px;
+            height: 16px;
+            border-right: 1px solid rgb(255 255 255 / 35%);
+        }
+
+        tbody td:not(:last-child)::after {
+            border-right-color: #ccc;
+        }
+    }
+}

@@ -1,0 +1,4 @@
+{
+  "$comment": "@generated uk-build — npm run uk -- sync. IDE monorepo — extends hub ts-config-modules/all.json.",
+  "extends": "./uk.vue/src/main/webapp/build/typescript/ts-config-modules/all.json"
+}

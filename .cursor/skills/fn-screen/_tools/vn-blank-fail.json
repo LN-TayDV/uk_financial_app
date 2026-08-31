@@ -1,0 +1,10 @@
+{
+  "counts": {
+    "jargon": 0,
+    "jargon_priority": 0,
+    "blank": 0
+  },
+  "jargon_priority": [],
+  "jargon_fail": [],
+  "blank_fail": []
+}

@@ -1,0 +1,153 @@
+# FIN023 — UX/UI Spec (Screen)
+
+> SPA hash: `MAIN-GOV-01` · Role: `intake` · Spec pack độc lập (R26)  
+> Depth-5 notes: W1:inventory-ok · W3:R5-R17-R18-checked · W4:id-scheme+FIN023 · W5:baseline-consistent
+
+# Screen Overview
+
+- **Mục tiêu màn hình:** Kỳ phân tích đã đủ đồng bộ để chốt số lên bảng tình hình chưa? — surface UX để đọc / thao tác theo role `intake`.
+- **Người dùng sử dụng khi nào:** Khi điều hướng menu trái tới `MAIN-GOV-01` hoặc deep-link `#MAIN-GOV-01`.
+- **Vai trò trong hệ thống:** intake surface trong taxonomy SPA (Role Map). Không thay modal; modal là surface riêng.
+
+---
+
+# Layout
+
+## Shell (app)
+
+- Left Sidebar navigation (spa chrome)
+- Top demo banner (illustration warning)
+- Main content panel (white board)
+
+## Screen regions
+
+1. **Header (dd-header)** — câu hỏi / kicker / meta kỳ·phạm vi·nguồn
+2. **Toolbar / Top actions** — Kết quả · Sim · Số kiểm chứng · Hướng dẫn (runtime)
+3. **Timebar (nếu có)** — hàng 2 dưới flow (R18)
+4. **Content Area** — Position / Focus / trend keep / forms theo role
+5. **Parked evidence** — ẩn L1; chỉ vào modal Số kiểm chứng (không nằm trong layout L1 active)
+6. **Footer** — không footer screen riêng; modal có foot riêng
+
+---
+
+# UI Components
+
+### Tab (top actions)
+- Vị trí: dưới header / thanh top-actions runtime
+- Kích thước: hàng ngang full width content
+- Chức năng: mở Kết quả / Sim / Số kiểm chứng / Hướng dẫn
+- States: Normal · Selected (active tab) · Disabled (không có pack)
+
+### Grid / Table #1 (data)
+- Vị trí: Content Area / Position hoặc evidence
+- Kích thước: 100% cột content; rows theo R23
+- Columns: Mã · Chỉ tiêu · Giá trị nháp · Đơn vị · Δ vs kỳ trước · 4 kỳ gần nhất
+- States: Normal · Empty · Loading · Focus-row · Readonly
+
+### Grid / Table #2 (data)
+- Vị trí: Content Area / Position hoặc evidence
+- Kích thước: 100% cột content; rows theo R23
+- Columns: Chọn · Kỳ · BCTC · AR/AP · NH · WACC · Pack · Ghi chú
+- States: Normal · Empty · Loading · Focus-row · Readonly
+
+### Button
+- Vị trí: top-actions · focus · timebar · modal foot
+- Kích thước: theo design token btn
+- States: Normal · Hover · Primary · Disabled · Loading
+- Inventory: Chốt một kỳ · Wizard chốt dải kỳ · G5 · Chốt số kỳ · Mở lại kỳ — lý do* · Xuất biên bản chốt PDF · Preset 8Q · 12Q · 4Q gần nhất · Theo DATA-06 spine · Tiếp → ma trận · DATA-01 · ← Quay lại
+
+### Dialog / Modal host
+- Vị trí: overlay SPA (không phải document này — xem MxxA–D)
+- States: Closed · Open · Size-locked (R19) · Nested
+
+
+### Text / Note blocks
+
+- Vị trí: dưới Position / Focus
+- States: Visible · Hidden (park) · Readonly
+- Labels sample: Kỳ chốt · Grain · Từ kỳ · Đến kỳ
+
+### Inputs (23)
+
+- `gov01-focus-sources` — input/radio · default `sources` · states Normal/Disabled/Error
+- `gov01-focus-checklist` — input/radio · default `checklist` · states Normal/Disabled/Error
+- `gov01-focus-preview` — input/radio · default `preview` · states Normal/Disabled/Error
+- `select` — select/select · default `—` · states Normal/Disabled/Error
+- `gov01-st-nhap` — input/radio · default `—` · states Normal/Disabled/Error
+- `gov01-st-dachot` — input/radio · default `—` · states Normal/Disabled/Error
+- `gov01-st-molai` — input/radio · default `—` · states Normal/Disabled/Error
+- `checkbox` — input/checkbox · default `—` · states Normal/Disabled/Error
+- `checkbox` — input/checkbox · default `—` · states Normal/Disabled/Error
+- `checkbox` — input/checkbox · default `—` · states Normal/Disabled/Error
+- `checkbox` — input/checkbox · default `—` · states Normal/Disabled/Error
+- `grain` — select/select · default `—` · states Normal/Disabled/Error
+- `select` — select/select · default `—` · states Normal/Disabled/Error
+- `select` — select/select · default `—` · states Normal/Disabled/Error
+- `checkbox` — input/checkbox · default `—` · states Normal/Disabled/Error
+
+---
+
+# UX Rules
+
+| Rule | Behavior |
+|------|----------|
+| Tab Switching | Top action / modal tabs đổi pack; L1 không reload hash |
+| Loading | Áp dụng timebar → status live; bảng/chart refresh |
+| Empty State | Bảng không dòng → toolbar-note; chart empty host |
+| Scroll | L1 main scroll; modal scroll trong `.fd-mflow__live` |
+| Responsive | table‖chart 50/50 ≥640px; stack khi hẹp (R4) |
+| Focus | Focus row Position (`dd-row--focus`) |
+| Keyboard | Tab order header→actions→timebar→table; Esc đóng modal |
+| Accessibility | aria-label tables/timebar; status `aria-live` |
+| Animation | Tab active underline/background; modal open lock size |
+| Confirmation | Không confirm đóng L1; modal Đóng = discard sim draft (modal state) |
+| Error Display | Time range invalid → status error text |
+| Permission | Demo: all visible; production: role gate trên action |
+| R20 Panel | Border chỉ khi chia nhiều vùng dữ liệu |
+| R21 Vtable | ≥2 khối số → nav‖content |
+| R25 Tab flush | Nav sát panel border trong modal vtable |
+
+---
+
+# Navigation
+
+| From | To | How |
+|------|----|-----|
+| Sidebar | This screen | Click nav item → `#MAIN-GOV-01` |
+| This screen | Other MAIN/SET | Sidebar only (R5 — không hash-jump L1 btn) |
+| This screen | Modal FIN023A | Action Kết quả |
+| This screen | Modal FIN023B | Action Thử giả định (nếu có) |
+| This screen | Modal FIN023C | Action Số kiểm chứng |
+| This screen | Modal FIN023D | Action Hướng dẫn |
+| Modal | This screen | Đóng — quay L1; **không** kế thừa doc modal |
+
+Back: browser hash / sidebar. Refresh: F5 reload SPA; time Apply = data refresh.
+
+---
+
+# User Flow
+
+1. Vào `MAIN-GOV-01` từ sidebar  
+2. Đọc Header (câu hỏi)  
+3. (Nếu có) chỉnh Timebar → Áp dụng  
+4. Đọc Position / primary content  
+5. Chọn action top: Kết quả / Sim / Số kiểm chứng / Hướng dẫn  
+6. Làm việc trong **modal độc lập** → Đóng về L1  
+7. (Optional) đổi màn bằng sidebar  
+
+---
+
+# Design Principles
+
+- R3 Composition: Main · Tab · Modal · Table · Chart · Button  
+- R5 Không hash-jump L1  
+- R16 L1 tiếng người dùng  
+- R17 Main xương · dư → modal  
+- R18–R25 layout/control/gap/vtable  
+- R26 Spec pack độc lập (file này)
+<!-- screen-detail-pack -->
+## Changelog
+- 2026-07-26: SECONDARY LAYOUT — xương phụ Intake H1→ctx→fetch→drop→board→banner→tabs; zero-break token.
+- 2026-07-26: Screen Detail pack — added screen.js/css; data-fin on L1
+- 2026-07-26: PARITY-PHỤ — Intake H1 hỏi chốt kỳ; hub checklist L1 không bị park.
+

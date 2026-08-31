@@ -1,0 +1,39 @@
+{
+  "pageId": "errors",
+  "tag": "c-error",
+  "steps": [
+    {
+      "title": "c-error",
+      "desc": "Hiện nút đỏ \"Có lỗi\" khi có lỗi trường đăng ký."
+    },
+    {
+      "title": "Tự động",
+      "desc": "validate() / blur trên nts-text-editor, nts-number-editor, v.v. gọi errors.add qua useNtsControlError."
+    },
+    {
+      "title": "Hộp thoại",
+      "desc": "c-error gọi open() — đồng bộ nts-error-dialog liệt kê mọi lỗi và focus trường."
+    }
+  ],
+  "script": "import { computed, ref } from 'vue';\nimport { errors as errorsApi, getErrors } from 'nts.uk.vue.web';\n\nconst fieldVal = ref('');\nconst fieldEditorRef = ref<any>(null);\nconst fieldLog = ref('—');",
+  "template": "import { errors, getErrors } from 'nts.uk.vue.web';\n\n<c-error />\n\n<nts-text-editor ref=\"editorRef\" constraint=\"BusinessCode\" required />\n<button @click=\"editorRef?.validate()\">validate</button>\n\nerrors.clearAll();",
+  "props": [
+    {
+      "name": "<c-error />",
+      "type": "component",
+      "desc": "Nút tóm tắt lỗi (thanh chức năng, góc trên-phải)"
+    },
+    {
+      "name": "errors.add(opts)",
+      "type": "API",
+      "desc": "Đăng ký lỗi trường ($control liên kết dòng dialog với input)"
+    },
+    {
+      "name": "errors.clearAll()",
+      "type": "API",
+      "desc": "Xóa mọi lỗi đã đăng ký"
+    }
+  ],
+  "events": [],
+  "expose": []
+}

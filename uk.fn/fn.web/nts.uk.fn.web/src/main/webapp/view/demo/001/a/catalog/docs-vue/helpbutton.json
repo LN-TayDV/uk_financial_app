@@ -1,0 +1,56 @@
+{
+  "pageId": "helpbutton",
+  "tag": "nts-help-button",
+  "steps": [
+    {
+      "title": "Slot",
+      "desc": "Không textId — click mở tooltip đơn giản."
+    },
+    {
+      "title": "textId",
+      "desc": "text-id và text-params từ từ điển messages…"
+    },
+    {
+      "title": "position",
+      "desc": "top / bottom / left / right + center, v.v."
+    }
+  ],
+  "script": "import { computed, onMounted, onUnmounted, ref } from 'vue';\n\nconst enable = ref(true);\nconst position = ref('bottom center');\nconst slotHelpText = ref('This field accepts half-width alphanumeric input.\\nClick to show; click outside to close.');",
+  "template": "<nts-help-button position=\"bottom center\" :enable=\"enable\">\n Write help text directly in the slot.\n</nts-help-button>\n\n<nts-help-button text-id=\"MsgB_1\" :text-params=\"['Employee code']\" position=\"top center\" />\n\n<nts-help-button position=\"right center\">\n <template #trigger>\n <button type=\"button\" class=\"demo-btn\">?</button>\n </template>\n Custom trigger\n</nts-help-button>",
+  "props": [
+    {
+      "name": "textId",
+      "type": "string",
+      "desc": "ID từ điển messages"
+    },
+    {
+      "name": "textParams",
+      "type": "string[]",
+      "desc": "getMessage thay {0}"
+    },
+    {
+      "name": "position",
+      "type": "string",
+      "default": "bottom center",
+      "desc": "Vị trí tooltip (my/at)"
+    },
+    {
+      "name": "enable",
+      "type": "boolean",
+      "default": "true",
+      "desc": "Vô hiệu: không cho click"
+    },
+    {
+      "name": "image",
+      "type": "string",
+      "desc": "URL ảnh (thay icon)"
+    },
+    {
+      "name": "popUpId",
+      "type": "string",
+      "desc": "Hiển thị nội dung trong id DOM có sẵn"
+    }
+  ],
+  "events": [],
+  "expose": []
+}

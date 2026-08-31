@@ -1,0 +1,35 @@
+/**
+ * L1 shim import hàng loạt — SHIM_REGISTRY (style-stack.ts) 1:1
+ * khi thêm: file này + style-stack.ts + verify-style-stack.cjs
+ */
+@use './shell-shim.scss';
+@use './scrollbar-shim.scss';
+@use './combobox-shim.scss';
+@use './datepicker-panel-shim.scss';
+@use './forms-shim.scss';
+@use './searchbox-shim.scss';
+@use './tree-shim.scss';
+@use './treegrid-shim.scss';
+@use './buttons-shim.scss';
+@use './icons-shim.scss';
+@use './feedback-shim.scss';
+@use './frame-shim.scss';
+@use './accordion-shim.scss';
+@use './wizard-shim.scss';
+@use './swaplist-shim.scss';
+@use './helpbutton-shim.scss';
+@use './sidebar-shim.scss';
+@use './gridlist-shim.scss';
+@use './listbox-shim.scss';
+@use './listbox-hiring-shim.scss';
+@use './tabpanel-shim.scss';
+@use './widget-shim.scss';
+@use './panel-shim.scss';
+@use './misc-shim.scss';
+@use './dialog-shim.scss';
+@use './popup-shim.scss';
+@use './userguide-shim.scss';
+@use './fileupload-multi-shim.scss';
+@use './pdf-preview-shim.scss';
+@use './fixed-table-shim.scss';
+@use './tabrounded-shim.scss';

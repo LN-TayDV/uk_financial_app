@@ -1,0 +1,355 @@
+/**
+ * Header mega menu — panel dưới navbar (JOBEE style)
+ */
+@use '../style/theme/hr-tokens' as hr;
+@use './layout-vars' as layout;
+
+$uk-mega-tab-radius: var(--uk-app-radius-lg, #{hr.$hr-radius-lg});
+$uk-mega-sheet-radius: var(--uk-app-radius-md, #{hr.$hr-radius-md});
+
+/* subGroup 列 — JOBEE 見本（xám #444、không dùng header xanh） */
+$uk-mega-column-head-bg: #444444;
+$uk-mega-column-head-fg: #ffffff;
+$uk-mega-column-head-height: 32px;
+$uk-mega-column-width: 200px;
+$uk-mega-column-gap: 10px;
+$uk-mega-link-row-height: 26px;
+$uk-mega-link-fg: #000000;
+$uk-mega-link-hover-bg: #f3f3f3;
+$uk-mega-link-active-bg: #ececec;
+$uk-mega-sheet-border: #c8c8c8;
+$uk-mega-sheet-padding: 5px;
+
+/* ── Group tabs（navbar 内で上下中央） ───────────────────── */
+#header .header-navbar div.menu-groups.uk-header-mega-menu__groups {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    padding-left: 0 !important;
+    height: layout.$uk_header_height !important;
+    min-height: layout.$uk_header_height !important;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+#header .uk-header-mega-menu__tab-rounded {
+    display: inline-flex;
+    align-items: center;
+    height: auto;
+    vertical-align: middle;
+
+    .tab-rounded-content {
+        display: none;
+    }
+
+    .tab-list {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 6px;
+        height: auto;
+        margin: 0;
+        padding: 0 4px 0 0;
+        border-bottom: none;
+    }
+
+    .tab-list li {
+        position: relative;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center;
+        margin: 0;
+        padding: 0 18px !important;
+        height: 32px !important;
+        min-height: 32px !important;
+        max-height: 32px;
+        box-sizing: border-box;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        line-height: 32px !important;
+        white-space: nowrap;
+        cursor: pointer;
+        border-radius: $uk-mega-tab-radius;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        background: transparent !important;
+        color: hr.$hr-header-fg !important;
+        box-shadow: none;
+        transition: background-color 0.18s ease,
+        color 0.18s ease,
+        border-color 0.18s ease;
+
+        &:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.14) !important;
+            border-color: rgba(255, 255, 255, 0.72);
+        }
+
+        &.active {
+            background: hr.$hr-bg-surface !important;
+            color: var(--hr-header-bg, #{hr.$hr-header-bg}) !important;
+            border-color: hr.$hr-border-control;
+            box-shadow: none;
+            z-index: 2;
+        }
+    }
+}
+
+#header.uk-header-mega-menu--sheet-open > .header-navbar {
+    position: relative;
+    z-index: 90013;
+}
+
+#header.uk-header-mega-menu--sheet-open .uk-header-mega-menu__groups {
+    align-items: flex-end !important;
+}
+
+#header.uk-header-mega-menu--sheet-open .uk-header-mega-menu__tab-rounded {
+    align-items: flex-end;
+
+    .tab-list {
+        align-items: flex-end;
+    }
+}
+
+#header.uk-header-mega-menu--sheet-open .uk-header-mega-menu__tab-rounded .tab-list li.active {
+    height: 32px !important;
+    min-height: 32px !important;
+    max-height: 32px;
+    margin-bottom: 0;
+    padding: 0 18px !important;
+    line-height: 32px !important;
+    border-radius: $uk-mega-tab-radius $uk-mega-tab-radius 0 0;
+    border-bottom: none;
+    align-self: flex-end;
+}
+
+/* ── Master panel（☰ ドロップダウン） ───────────────────── */
+#header .uk-header-mega-menu__master-bridge {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    min-width: 220px;
+    height: 10px;
+    z-index: 90011;
+    background: transparent;
+    pointer-events: auto;
+}
+
+#header .uk-header-mega-menu__master-panel {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    z-index: 90012;
+    min-width: 220px;
+    display: none;
+
+    .function-header {
+        display: none !important;
+    }
+
+    .function-items {
+        margin-top: 0;
+        border-radius: $uk-mega-sheet-radius;
+        border-color: hr.$hr-border-control;
+        box-shadow: 0 4px 6px rgba(15, 23, 42, 0.06),
+        0 12px 28px rgba(15, 23, 42, 0.12);
+        overflow: hidden;
+    }
+
+    .function-item-container {
+        margin-bottom: 0;
+        transition: background-color 0.15s ease;
+
+        &:hover {
+            background: hr.$hr-primary-tint-hover;
+        }
+
+        .function-link a.function-item {
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+        }
+    }
+
+    &.is-open {
+        display: block;
+    }
+}
+
+/* ── Mega sheet（JOBEE — 列区切り・header xám） ─────────── */
+.uk-header-mega-menu__sheet {
+    position: fixed;
+    z-index: 90012;
+    cursor: default;
+    user-select: none;
+    margin: 0;
+    padding: $uk-mega-sheet-padding !important;
+    background: #ffffff !important;
+    border: 1px solid $uk-mega-sheet-border !important;
+    border-radius: 0 !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.uk-header-mega-menu__sheet .uk-header-mega-menu__columns {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.uk-header-mega-menu__sheet .uk-header-mega-menu__column {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 $uk-mega-column-width;
+    width: $uk-mega-column-width;
+    min-width: $uk-mega-column-width;
+    max-width: $uk-mega-column-width;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    background: #ffffff !important;
+
+    /* Khoảng cách giữa cột — không thêm sau cột cuối */
+    &:not(:last-child) {
+        margin-right: $uk-mega-column-gap;
+    }
+}
+
+.uk-header-mega-menu__sheet .uk-header-mega-menu__column-head {
+    flex: 0 0 $uk-mega-column-head-height;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: $uk-mega-column-head-height !important;
+    min-height: $uk-mega-column-head-height !important;
+    max-height: $uk-mega-column-head-height;
+    background: $uk-mega-column-head-bg !important;
+    background-color: $uk-mega-column-head-bg !important;
+    color: $uk-mega-column-head-fg !important;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: $uk-mega-column-head-height !important;
+    letter-spacing: 0;
+    text-align: center;
+    padding: 0 8px !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+.uk-header-mega-menu__sheet .uk-header-mega-menu__column-list {
+    flex: 1 1 auto;
+    list-style: none;
+    margin: 0;
+    padding: 4px 0 6px;
+    background: #ffffff !important;
+
+    > li {
+        display: flex;
+        align-items: center;
+        min-height: $uk-mega-link-row-height;
+        margin: 0;
+        padding: 0;
+    }
+
+    &--scroll {
+        max-height: calc(20 * #{$uk-mega-link-row-height} + 10px);
+        overflow-y: auto;
+        padding-right: 0;
+        scrollbar-width: thin;
+        scrollbar-color: hr.$hr-scrollbar-thumb transparent;
+
+        &::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            background: hr.$hr-scrollbar-thumb;
+            border-radius: 3px;
+        }
+
+        &::-webkit-scrollbar-thumb:hover {
+            background: hr.$hr-scrollbar-thumb-hover;
+        }
+    }
+}
+
+.uk-header-mega-menu__sheet .uk-header-mega-menu__link {
+    display: flex !important;
+    align-items: center !important;
+    width: 100%;
+    height: $uk-mega-link-row-height;
+    min-height: $uk-mega-link-row-height;
+    padding: 0 14px !important;
+    box-sizing: border-box;
+    color: $uk-mega-link-fg !important;
+    text-decoration: none !important;
+    font-size: 12px;
+    line-height: $uk-mega-link-row-height !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    cursor: pointer !important;
+    user-select: none;
+    transition: background-color 0.12s ease;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    &:hover {
+        background: $uk-mega-link-hover-bg !important;
+        color: $uk-mega-link-fg !important;
+    }
+
+    &.is-active {
+        background: $uk-mega-link-active-bg !important;
+        color: $uk-mega-link-fg !important;
+        font-weight: 600;
+    }
+}
+
+.uk-header-mega-menu__bridge {
+    position: fixed;
+    z-index: 90011;
+    background: transparent;
+    cursor: pointer;
+}
+
+/* ── Hamburger + menu slot ───────────────────────────────── */
+#header .hamberger {
+    position: relative;
+    border-radius: var(--uk-app-radius-sm, #{hr.$hr-radius-sm});
+    transition: background-color 0.15s ease;
+
+    &:hover,
+    &.hover {
+        background: rgba(255, 255, 255, 0.12);
+    }
+
+    #uk-header-hamburger-menu .uk-header-mega-menu__master-panel:not(.is-open) {
+        display: none !important;
+    }
+}
+
+#header .header-navbar > .menu-set-groups:has(.uk-header-mega-menu__groups) {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    height: layout.$uk_header_height !important;
+    min-height: layout.$uk_header_height !important;
+    box-sizing: border-box;
+}
+
+#header.uk-header-mega-menu--sheet-open .header-navbar > .menu-set-groups:has(.uk-header-mega-menu__groups) {
+    align-items: flex-end !important;
+}

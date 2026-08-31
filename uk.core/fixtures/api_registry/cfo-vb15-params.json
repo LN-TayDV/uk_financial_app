@@ -1,0 +1,47 @@
+{
+  "$schema": "fd-api-fixture",
+  "endpoint": "GET /api/v1/cfo/vb15-params · PUT /api/v1/cfo/vb15-params",
+  "note": "UI fixture · economic concentration VB-15 · legal A + desk D/E",
+  "asOf": "2026-06-30",
+  "periodId": "2026-Q2",
+  "data": {
+    "thresholdsBaseline": {
+      "combinedMarketSharePct": 20,
+      "combinedAssetsVnd": 800000000000,
+      "combinedRevenueVnd": 1000000000000,
+      "sourceClass": "A",
+      "source": "Luật Cạnh tranh 2018 · VB-15",
+      "how": "statutory notification thresholds · sector-specific may differ",
+      "quality": "official-ref"
+    },
+    "effectiveThresholds": {
+      "combinedMarketSharePct": 20,
+      "combinedAssetsVnd": 800000000000,
+      "combinedRevenueVnd": 1000000000000,
+      "override": null
+    },
+    "complianceEstimate": {
+      "delayDaysBaseline": 45,
+      "costVndBaseline": 800000000,
+      "sourceClass": "D",
+      "source": "M&A desk historical filing estimate",
+      "effectiveDelayDays": 45,
+      "effectiveCostVnd": 800000000,
+      "override": null
+    },
+    "periodHistory": [
+      { "periodId": "2025-Q3", "delayDays": 45, "costVnd": 750000000, "source": "D desk" },
+      { "periodId": "2025-Q4", "delayDays": 45, "costVnd": 780000000, "source": "D desk" },
+      { "periodId": "2026-Q1", "delayDays": 45, "costVnd": 800000000, "source": "D desk" },
+      { "periodId": "2026-Q2", "delayDays": 45, "costVnd": 800000000, "source": "D desk · E override null" }
+    ],
+    "links": {
+      "feedsDecision": ["MAIN-CFO-06"],
+      "fedByIntake": [],
+      "setting": ["SET-CFO-04"]
+    }
+  },
+  "errors": [
+    { "code": "ERR_THRESHOLD_BELOW_STATUTE", "fields": ["combinedMarketSharePct"] }
+  ]
+}

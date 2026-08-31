@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MAIN-DATA-03 — Tiền mặt &amp; Sao kê ngân hàng</title>
+  <link rel="stylesheet" href="../_shared/app-ui.css" />
+  <style>
+    .panel { display: none; }
+    .panel.show { display: block; }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="logo" href="../HOME-00/index.html">Decision Analytics<small>49 màn · UI mock</small></a>
+    <div class="nav-group">Hub</div>
+    <a class="nav-item" href="../HOME-00/index.html">HOME-00</a>
+    <div class="nav-group">Phân tích CFO</div>
+    <a class="nav-item" href="../MAIN-CFO-01/index.html">MAIN-CFO-01</a>
+    <a class="nav-item" href="../MAIN-CFO-02/index.html">MAIN-CFO-02</a>
+    <a class="nav-item" href="../MAIN-CFO-03/index.html">MAIN-CFO-03</a>
+    <a class="nav-item" href="../MAIN-CFO-04/index.html">MAIN-CFO-04</a>
+    <a class="nav-item" href="../MAIN-CFO-05/index.html">MAIN-CFO-05</a>
+    <a class="nav-item" href="../MAIN-CFO-06/index.html">MAIN-CFO-06</a>
+    <a class="nav-item" href="../MAIN-CFO-07/index.html">MAIN-CFO-07</a>
+    <a class="nav-item" href="../MAIN-CFO-08/index.html">MAIN-CFO-08</a>
+    <a class="nav-item" href="../MAIN-CFO-09/index.html">MAIN-CFO-09</a>
+    <a class="nav-item" href="../SET-CFO-01/index.html">SET-CFO-01</a>
+    <a class="nav-item" href="../SET-CFO-02/index.html">SET-CFO-02</a>
+    <a class="nav-item" href="../SET-CFO-03/index.html">SET-CFO-03</a>
+    <a class="nav-item" href="../SET-CFO-04/index.html">SET-CFO-04</a>
+    <div class="nav-group">Dòng tiền (CF)</div>
+    <a class="nav-item" href="../MAIN-CF-01/index.html">MAIN-CF-01</a>
+    <a class="nav-item" href="../MAIN-CF-02/index.html">MAIN-CF-02</a>
+    <a class="nav-item" href="../MAIN-CF-03/index.html">MAIN-CF-03</a>
+    <a class="nav-item" href="../MAIN-CF-04/index.html">MAIN-CF-04</a>
+    <a class="nav-item" href="../SET-CF-01/index.html">SET-CF-01</a>
+    <a class="nav-item" href="../SET-CF-02/index.html">SET-CF-02</a>
+    <a class="nav-item" href="../SET-CF-03/index.html">SET-CF-03</a>
+    <div class="nav-group">Công nợ (APAR)</div>
+    <a class="nav-item" href="../MAIN-APAR-01/index.html">MAIN-APAR-01</a>
+    <a class="nav-item" href="../MAIN-APAR-02/index.html">MAIN-APAR-02</a>
+    <a class="nav-item" href="../SET-APAR-01/index.html">SET-APAR-01</a>
+    <div class="nav-group">Nguồn dữ liệu (DATA)</div>
+    <a class="nav-item" href="../MAIN-DATA-01/index.html">MAIN-DATA-01</a>
+    <a class="nav-item" href="../MAIN-DATA-02/index.html">MAIN-DATA-02</a>
+    <a class="nav-item active" href="../MAIN-DATA-03/index.html">MAIN-DATA-03</a>
+    <a class="nav-item" href="../MAIN-DATA-04/index.html">MAIN-DATA-04</a>
+    <a class="nav-item" href="../MAIN-DATA-05/index.html">MAIN-DATA-05</a>
+    <a class="nav-item" href="../MAIN-DATA-06/index.html">MAIN-DATA-06</a>
+    <a class="nav-item" href="../SET-DATA-01/index.html">SET-DATA-01</a>
+    <a class="nav-item" href="../SET-DATA-02/index.html">SET-DATA-02</a>
+    <a class="nav-item" href="../SET-DATA-03/index.html">SET-DATA-03</a>
+    <div class="nav-group">Công thức (FORM)</div>
+    <a class="nav-item" href="../MAIN-FORM-01/index.html">MAIN-FORM-01</a>
+    <a class="nav-item" href="../MAIN-FORM-02/index.html">MAIN-FORM-02</a>
+    <a class="nav-item" href="../SET-FORM-01/index.html">SET-FORM-01</a>
+    <a class="nav-item" href="../SET-FORM-02/index.html">SET-FORM-02</a>
+    <div class="nav-group">Quản trị số (GOV)</div>
+    <a class="nav-item" href="../MAIN-GOV-01/index.html">MAIN-GOV-01</a>
+    <a class="nav-item" href="../UI-EXPLAIN/index.html">UI-EXPLAIN</a>
+    <div class="nav-group">Cài đặt hệ thống (SYS)</div>
+    <a class="nav-item" href="../SET-SYS-01/index.html">SET-SYS-01</a>
+    <a class="nav-item" href="../SET-SYS-02/index.html">SET-SYS-02</a>
+    <a class="nav-item" href="../SET-SYS-03/index.html">SET-SYS-03</a>
+    <a class="nav-item" href="../SET-SYS-04/index.html">SET-SYS-04</a>
+    <a class="nav-item" href="../SET-SYS-05/index.html">SET-SYS-05</a>
+    <a class="nav-item" href="../SET-SYS-07/index.html">SET-SYS-07</a>
+    <div class="nav-group">Catalog</div>
+    <a class="nav-item" href="../index.html">Mục lục mocks</a>
+  </aside>
+  <div class="app">
+    <header class="topbar">
+      <div class="crumbs"><strong>Công ty TNHH Demo ABC</strong> · Nguồn dữ liệu → Tiền mặt &amp; Sao kê</div>
+      <div class="right">
+        <a class="badge badge-muted" href="../SET-SYS-05/index.html" title="Đổi kỳ phân tích — SET-SYS-05">2026-Q2 ✎</a>
+        <span class="badge badge-cert">CERT-2026Q2-01</span>
+        <span>CFO</span>
+      </div>
+    </header>
+    <main class="content">
+      <div class="page-title">
+        <div>
+          <h1>Tiền mặt &amp; Sao kê ngân hàng</h1>
+          <p>Nạp số dư và giao dịch — đối chiếu mềm với TIEN trên BCTC</p>
+        </div>
+      </div>
+
+      <div class="dropzone">
+        <div class="dropzone-icon">⬆</div>
+        <div class="dropzone-text"><strong>Kéo thả sao kê ngân hàng vào đây</strong> hoặc <a href="#">chọn file từ máy tính</a></div>
+        <div class="dropzone-hint">Định dạng .csv, .json — tối đa 20MB · <a href="../../ba-prototype/mock/samples/bank_cash.json">Tải file mẫu</a></div>
+      </div>
+
+      <div class="import-bar">
+        <label>asOf <input type="date" value="2026-07-11" /></label>
+        <button class="btn btn-primary">Import CSV/JSON</button>
+        <button class="btn">Feed NH</button>
+        <button class="btn">Publish nháp</button>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><div class="lbl">Tổng khả dụng</div><div class="val num">154.230.000.000 ₫</div><div class="delta up">Xu hướng 4 tuần: xem MAIN-CF-01</div></div>
+        <div class="kpi"><div class="lbl">Lệch BCTC–NH</div><div class="val" style="color:var(--warn)">2,4% <span class="badge badge-warn">⚠</span></div><div class="delta">Vượt ngưỡng 2% (SET-DATA-03) · 0,8%→1,1%→2,4% qua 3 lần đóng kỳ</div></div>
+        <div class="kpi"><div class="lbl">Số tài khoản</div><div class="val">4</div></div>
+      </div>
+
+      <div class="banner-warn">⚠ Lệch TIEN_BCTC so với tổng số dư ngân hàng đang là 2,4% — vượt ngưỡng 2% cấu hình ở SET-DATA-03. Kiểm tra lại tài khoản BIDV (đang Stale, asOf 09/07) trước khi Publish nháp.</div>
+
+      <div class="tabs" id="data03-tabs">
+        <button class="tab active" data-tab="danhsach">Danh sách TK</button>
+        <button class="tab" data-tab="giaodich">Giao dịch</button>
+        <button class="tab" data-tab="lichsu">Lịch sử import</button>
+      </div>
+
+      <div id="panel-danhsach" class="panel show">
+      <div class="card">
+        <div class="card-h">Danh sách tài khoản</div>
+        <div class="card-b table-wrap">
+          <table class="data">
+            <thead>
+              <tr>
+                <th>Ngân hàng</th>
+                <th>Số TK</th>
+                <th>Số dư</th>
+                <th>asOf</th>
+                <th>Nguồn</th>
+                <th>Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Vietcombank</td>
+                <td>0123456789</td>
+                <td class="num">82.500.000.000</td>
+                <td>11/07/2026</td>
+                <td><span class="badge badge-muted">Import</span></td>
+                <td><span class="status-dot ok"></span>Đủ</td>
+              </tr>
+              <tr>
+                <td>Techcombank</td>
+                <td>9876543210</td>
+                <td class="num">45.230.000.000</td>
+                <td>11/07/2026</td>
+                <td><span class="badge badge-cert">Feed</span></td>
+                <td><span class="status-dot ok"></span>Đủ</td>
+              </tr>
+              <tr>
+                <td>BIDV</td>
+                <td>1122334455</td>
+                <td class="num">18.500.000.000</td>
+                <td>09/07/2026</td>
+                <td><span class="badge badge-muted">Import</span></td>
+                <td><span class="status-dot warn"></span>Stale</td>
+              </tr>
+              <tr>
+                <td>Quỹ tiền mặt</td>
+                <td>—</td>
+                <td class="num">8.000.000.000</td>
+                <td>11/07/2026</td>
+                <td><span class="badge badge-muted">Import</span></td>
+                <td><span class="status-dot ok"></span>Đủ</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      </div>
+
+      <div id="panel-giaodich" class="panel">
+        <div class="toolbar">
+          <label>Tài khoản <select><option selected>Tất cả</option><option>Vietcombank 0123456789</option><option>Techcombank 9876543210</option><option>BIDV 1122334455</option><option>Quỹ tiền mặt</option></select></label>
+          <label>Từ ngày <input type="date" value="2026-06-01" /></label>
+          <label>Đến ngày <input type="date" value="2026-06-30" /></label>
+          <button class="btn">Lọc</button>
+          <button class="btn">Xuất Excel</button>
+        </div>
+        <div class="card">
+          <div class="card-h">Giao dịch — tất cả tài khoản <span class="badge badge-muted">16 dòng</span></div>
+          <div class="card-b table-wrap">
+            <table class="data">
+              <thead>
+                <tr><th>Ngày GD</th><th>Tài khoản</th><th>Nội dung</th><th>Thu</th><th>Chi</th><th>Số dư sau GD</th><th>Nguồn</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>30/06/2026</td><td>VCB 0123456789</td><td>Thu tiền KH Công ty XYZ</td><td class="num pos">4.500.000.000</td><td>—</td><td class="num">82.500.000.000</td><td><span class="badge badge-muted">Feed</span></td></tr>
+                <tr><td>30/06/2026</td><td>TCB 9876543210</td><td>Thu bán hàng khu vực miền Bắc</td><td class="num pos">5.980.000.000</td><td>—</td><td class="num">45.230.000.000</td><td><span class="badge badge-muted">Feed</span></td></tr>
+                <tr><td>29/06/2026</td><td>VCB 0123456789</td><td>Thanh toán NCC Thép Miền Nam</td><td>—</td><td class="num neg">2.180.000.000</td><td class="num">78.000.000.000</td><td><span class="badge badge-muted">Import</span></td></tr>
+                <tr><td>29/06/2026</td><td>TCB 9876543210</td><td>Chi mua sắm TSCĐ</td><td>—</td><td class="num neg">1.500.000.000</td><td class="num">39.250.000.000</td><td><span class="badge badge-muted">Import</span></td></tr>
+                <tr><td>28/06/2026</td><td>BIDV 1122334455</td><td>Thu bán phế liệu</td><td class="num pos">550.000.000</td><td>—</td><td class="num">18.500.000.000</td><td><span class="badge badge-warn">Kỳ trước</span></td></tr>
+                <tr><td>27/06/2026</td><td>VCB 0123456789</td><td>Thu hồi công nợ KH ABC Corp</td><td class="num pos">1.850.000.000</td><td>—</td><td class="num">80.180.000.000</td><td><span class="badge badge-muted">Feed</span></td></tr>
+                <tr><td>27/06/2026</td><td>TCB 9876543210</td><td>Thu lãi tiền gửi kỳ hạn</td><td class="num pos">620.000.000</td><td>—</td><td class="num">40.750.000.000</td><td><span class="badge badge-muted">Feed</span></td></tr>
+                <tr><td>26/06/2026</td><td>Quỹ tiền mặt</td><td>Phiếu chi tiếp khách &amp; sự kiện Q2</td><td>—</td><td class="num neg">400.000.000</td><td class="num">8.000.000.000</td><td><span class="badge badge-muted">Import</span></td></tr>
+                <tr><td>25/06/2026</td><td>VCB 0123456789</td><td>Thu bán hàng — đợt 2</td><td class="num pos">6.120.000.000</td><td>—</td><td class="num">78.330.000.000</td><td><span class="badge badge-muted">Feed</span></td></tr>
+                <tr><td>24/06/2026</td><td>TCB 9876543210</td><td>Thanh toán nhà thầu XYZ</td><td>—</td><td class="num neg">5.400.000.000</td><td class="num">40.130.000.000</td><td><span class="badge badge-muted">Import</span></td></tr>
+                <tr><td>23/06/2026</td><td>BIDV 1122334455</td><td>Chi thanh toán bảo hiểm</td><td>—</td><td class="num neg">150.000.000</td><td class="num">17.950.000.000</td><td><span class="badge badge-muted">Feed</span></td></tr>
+                <tr><td>22/06/2026</td><td>TCB 9876543210</td><td>Thu tạm ứng dự án ABC</td><td class="num pos">3.200.000.000</td><td>—</td><td class="num">45.530.000.000</td><td><span class="badge badge-muted">Feed</span></td></tr>
+                <tr><td>22/06/2026</td><td>Quỹ tiền mặt</td><td>Phiếu chi mua văn phòng phẩm</td><td>—</td><td class="num neg">130.000.000</td><td class="num">8.400.000.000</td><td><span class="badge badge-muted">Import</span></td></tr>
+                <tr><td>20/06/2026</td><td>BIDV 1122334455</td><td>Thu chuyển khoản nội bộ</td><td class="num pos">800.000.000</td><td>—</td><td class="num">18.100.000.000</td><td><span class="badge badge-muted">Feed</span></td></tr>
+                <tr><td>18/06/2026</td><td>Quỹ tiền mặt</td><td>Phiếu thu hoàn ứng nhân viên</td><td class="num pos">80.000.000</td><td>—</td><td class="num">8.530.000.000</td><td><span class="badge badge-muted">Import</span></td></tr>
+                <tr><td>15/06/2026</td><td>Quỹ tiền mặt</td><td>Phiếu chi tạm ứng công tác phí</td><td>—</td><td class="num neg">250.000.000</td><td class="num">8.450.000.000</td><td><span class="badge badge-muted">Import</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="panel-data03-lichsu" class="panel">
+        <div class="card">
+          <div class="card-h">Lịch sử import / feed nguồn tiền mặt &amp; ngân hàng</div>
+          <div class="card-b table-wrap">
+            <table class="data">
+              <thead>
+                <tr><th>Thời điểm</th><th>File / Nguồn</th><th>Kỳ asOf</th><th>Người thực hiện</th><th>Phạm vi</th><th>Lệch BCTC–NH</th><th>Trạng thái</th><th>Thao tác</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>11/07/2026 09:14</td><td>bank_cash_20260711.json</td><td>11/07/2026</td><td>Nguyễn Văn A (KTT)</td><td>3 TK — VCB/TCB/Quỹ TM</td><td class="neg">2,4%</td><td><span class="badge badge-ok">Thành công</span></td><td><button class="btn btn-ghost data03-detail-btn" data-title="bank_cash_20260711.json" data-body="Kỳ asOf: 11/07/2026&#10;Người thực hiện: Nguyễn Văn A (KTT)&#10;Phạm vi: 3 TK — VCB, TCB, Quỹ tiền mặt&#10;Số dòng: 12 giao dịch + 3 số dư TK&#10;Validate: V-BANK-01 — Σ TK = totalAvailable — PASS&#10;Trạng thái: Thành công, chưa publish">Xem chi tiết</button></td></tr>
+                <tr style="background:#fef3e2"><td>09/07/2026 08:02</td><td>Feed API — BIDV</td><td>09/07/2026</td><td>Hệ thống (auto)</td><td>1 TK — BIDV</td><td>—</td><td><span class="badge badge-warn" id="data03-bidv-status">Lỗi kết nối — dùng số kỳ trước</span></td><td><button class="btn btn-ghost" id="data03-btn-retry">Thử lại</button></td></tr>
+                <tr><td>08/07/2026 09:05</td><td>bank_cash_20260708.json</td><td>08/07/2026</td><td>Nguyễn Văn A (KTT)</td><td>4 TK</td><td>1,9%</td><td><span class="badge badge-ok">Thành công</span></td><td><button class="btn btn-ghost data03-detail-btn" data-title="bank_cash_20260708.json" data-body="Kỳ asOf: 08/07/2026&#10;Người thực hiện: Nguyễn Văn A (KTT)&#10;Phạm vi: 4 TK — VCB, TCB, BIDV, Quỹ tiền mặt&#10;Số dòng: 15 giao dịch + 4 số dư TK&#10;Validate: V-BANK-01 — PASS&#10;Trạng thái: Thành công, chưa publish">Xem chi tiết</button></td></tr>
+                <tr><td>30/06/2026 17:40</td><td>bank_cash_q2_close.json</td><td>30/06/2026</td><td>Trần Thị B (QTV)</td><td>4 TK</td><td>1,1%</td><td><span class="badge badge-ok">Thành công</span> <span class="badge badge-cert">Đã publish</span></td><td><button class="btn btn-ghost data03-detail-btn" data-title="bank_cash_q2_close.json" data-body="Kỳ asOf: 30/06/2026&#10;Người thực hiện: Trần Thị B (QTV)&#10;Phạm vi: 4 TK — VCB, TCB, BIDV, Quỹ tiền mặt&#10;Validate: V-BANK-01 — PASS&#10;Trạng thái: Đã publish — cập nhật ma trận MAIN-DATA-01, CERT-2026Q2-01">Xem chi tiết</button></td></tr>
+                <tr><td>01/04/2026 09:00</td><td>bank_cash_q1_close.json</td><td>31/03/2026</td><td>Trần Thị B (QTV)</td><td>4 TK</td><td>0,8%</td><td><span class="badge badge-ok">Thành công</span> <span class="badge badge-cert">Đã publish</span></td><td><button class="btn btn-ghost data03-detail-btn" data-title="bank_cash_q1_close.json" data-body="Kỳ asOf: 31/03/2026&#10;Người thực hiện: Trần Thị B (QTV)&#10;Phạm vi: 4 TK&#10;Validate: V-BANK-01 — PASS&#10;Trạng thái: Đã publish — chốt kỳ 2026-Q1, CERT-2026Q1">Xem chi tiết</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-row" style="margin-top:0.85rem">
+        <button class="btn">Xuất dữ liệu (Excel)</button>
+        <button class="btn">Xuất lỗi</button>
+        <a class="btn" href="../SET-CF-01/index.html">Mở SET-CF-01</a>
+        <a class="btn btn-primary" href="../MAIN-CF-01/index.html">Mở CF-01 insight</a>
+      </div>
+    </main>
+  </div>
+
+  <div class="modalMask" id="data03-detail-modal">
+    <div class="modalBox">
+      <button type="button" class="modal-close" id="data03-detail-close-x" aria-label="Đóng">✕</button>
+      <h3 id="data03-detail-title">Chi tiết import</h3>
+      <pre id="data03-detail-body" style="white-space:pre-wrap;font-family:var(--mono);font-size:0.85rem;background:#f4f6fa;padding:0.75rem;border-radius:6px;margin:0"></pre>
+      <div class="btn-row" style="margin-top:0.85rem">
+        <button type="button" class="btn" id="data03-detail-close">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <a class="doc-link" href="./SPEC.md">SPEC.md</a>
+  <script>
+    (function () {
+      var root = document.getElementById('data03-tabs');
+      var tabs = root.querySelectorAll('.tab');
+      var panels = {
+        danhsach: document.getElementById('panel-danhsach'),
+        giaodich: document.getElementById('panel-giaodich'),
+        lichsu: document.getElementById('panel-data03-lichsu')
+      };
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () {
+          tabs.forEach(function (x) { x.classList.remove('active'); });
+          t.classList.add('active');
+          var mode = t.getAttribute('data-tab');
+          Object.keys(panels).forEach(function (k) {
+            panels[k].classList.toggle('show', k === mode);
+          });
+        });
+      });
+
+      var detailModal = document.getElementById('data03-detail-modal');
+      var detailTitle = document.getElementById('data03-detail-title');
+      var detailBody = document.getElementById('data03-detail-body');
+      document.querySelectorAll('.data03-detail-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          detailTitle.textContent = btn.getAttribute('data-title');
+          detailBody.textContent = btn.getAttribute('data-body');
+          detailModal.classList.add('show');
+        });
+      });
+      ['data03-detail-close', 'data03-detail-close-x'].forEach(function (id) {
+        var b = document.getElementById(id);
+        if (b) b.addEventListener('click', function () { detailModal.classList.remove('show'); });
+      });
+      detailModal.addEventListener('click', function (e) { if (e.target === detailModal) detailModal.classList.remove('show'); });
+
+      var retryBtn = document.getElementById('data03-btn-retry');
+      var bidvStatus = document.getElementById('data03-bidv-status');
+      if (retryBtn) {
+        retryBtn.addEventListener('click', function () {
+          retryBtn.disabled = true;
+          var original = retryBtn.textContent;
+          retryBtn.textContent = 'Đang thử lại…';
+          setTimeout(function () {
+            retryBtn.textContent = original;
+            retryBtn.disabled = false;
+            bidvStatus.textContent = 'Vẫn lỗi kết nối — đã thử lại lúc ' + new Date().toLocaleTimeString('vi-VN');
+            window.alert('Thử lại kết nối BIDV thất bại — API ngân hàng vẫn không phản hồi. Số liệu tiếp tục hiển thị theo kỳ trước (28/06/2026).');
+          }, 900);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

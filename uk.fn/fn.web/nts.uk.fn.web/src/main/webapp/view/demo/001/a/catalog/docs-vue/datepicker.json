@@ -1,0 +1,55 @@
+{
+  "pageId": "datepicker",
+  "tag": "nts-date-picker",
+  "steps": [
+    {
+      "title": "Gắn giá trị",
+      "desc": "v-model chuỗi — định dạng phụ thuộc type / date-format"
+    },
+    {
+      "title": "Chọn type",
+      "desc": "date (mặc định), dateWeek, yearmonth, year, fiscalYear, …"
+    },
+    {
+      "title": "Chỉ đọc",
+      "desc": ":enable=\"false\" để chỉ hiển thị"
+    }
+  ],
+  "script": "import { ref } from 'vue';\n\nconst dateString = ref('2026/06/04');\nconst yearMonth = ref('2026/06');\nconst enable = ref(true);",
+  "template": "<nts-form-label text=\"Date\" />\n<nts-date-picker v-model=\"dateString\" :enable=\"enable\" />\n\n<nts-date-picker v-model=\"yearMonth\" type=\"yearmonth\" :enable=\"enable\" />\n<nts-date-picker v-model=\"year\" type=\"year\" date-format=\"YYYY\" :enable=\"enable\" />",
+  "props": [
+    {
+      "name": "v-model",
+      "type": "string",
+      "desc": "Chuỗi giá trị ngày"
+    },
+    {
+      "name": "type",
+      "type": "string",
+      "desc": "date | dateWeek | yearmonth | year | fiscalYear"
+    },
+    {
+      "name": "date-format",
+      "type": "string",
+      "desc": "Định dạng hiển thị / parse (vd. YYYY, yyyy/mm/dd)"
+    },
+    {
+      "name": ":enable",
+      "type": "boolean",
+      "default": "true",
+      "desc": "Cho phép sửa"
+    },
+    {
+      "name": "constraint",
+      "type": "object",
+      "desc": "PrimitiveValue / bắt buộc (tùy chọn)"
+    }
+  ],
+  "events": [
+    {
+      "name": "update:modelValue",
+      "desc": "Giá trị thay đổi"
+    }
+  ],
+  "expose": []
+}

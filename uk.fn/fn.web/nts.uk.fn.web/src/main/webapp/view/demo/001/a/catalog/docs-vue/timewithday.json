@@ -1,0 +1,51 @@
+{
+  "pageId": "timewithday",
+  "tag": "nts-time-with-day-editor",
+  "steps": [
+    {
+      "title": "v-model đơn vị phút",
+      "desc": "1500 = qua 1 ngày (1440 phút/ngày)"
+    },
+    {
+      "title": "Hiển thị 「N ngày HH:mm」",
+      "desc": "Sửa một ô cho số ngày + phút"
+    }
+  ],
+  "script": "import { ref, computed } from 'vue';\n\nconst rawMinutes = ref(90);\nconst withDayMinutes = ref(1500);\nconst readonlyMinutes = ref(2880);\nconst enable = ref(true);\nconst readonly = ref(false);",
+  "template": "<!-- Raw value in minutes -->\n<nts-time-with-day-editor v-model=\"minutes\" :enable=\"enable\" />\n\n<!-- 1 day = 1440minute (default) -->\n<nts-time-with-day-editor v-model=\"minutes\" :minutes-per-day=\"1440\" :readonly=\"readonly\" />",
+  "props": [
+    {
+      "name": "v-model",
+      "type": "number",
+      "desc": "Tổng số phút"
+    },
+    {
+      "name": ":enable",
+      "type": "boolean",
+      "default": "true",
+      "desc": "Cho phép tương tác"
+    },
+    {
+      "name": ":readonly",
+      "type": "boolean",
+      "desc": "Chỉ đọc"
+    },
+    {
+      "name": ":minutes-per-day",
+      "type": "number",
+      "default": "1440",
+      "desc": "Phút mỗi ngày"
+    }
+  ],
+  "events": [
+    {
+      "name": "update:modelValue",
+      "desc": "Giá trị thay đổi"
+    },
+    {
+      "name": "change",
+      "desc": "Khi ghi nhận (commit)"
+    }
+  ],
+  "expose": []
+}

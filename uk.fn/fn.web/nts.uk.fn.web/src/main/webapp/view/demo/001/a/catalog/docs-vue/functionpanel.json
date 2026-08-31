@@ -1,0 +1,15 @@
+{
+  "pageId": "functionpanel",
+  "tag": "nts-function-panel",
+  "steps": [
+    {
+      "title": "Hàng nút chức năng",
+      "desc": "Đặt nút qua slot"
+    }
+  ],
+  "script": "import { ref, computed } from 'vue';\n\nconst readonly = ref(false);",
+  "template": "<nts-function-panel>\n <button type=\"button\" class=\"demo-btn proceed\">Register</button>\n <button type=\"button\" class=\"demo-btn\">cancel</button>\n</nts-function-panel>",
+  "props": [],
+  "events": [],
+  "expose": []
+}

@@ -1,0 +1,24 @@
+.fov001-b-page {
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+}
+
+.fov001-b-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.fov001-b-group__title {
+    margin: 0 0 4px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.fov001-b-checkboxes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+}

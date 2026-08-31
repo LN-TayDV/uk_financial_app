@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MAIN-SIIF-00 — Hub Rủi ro Đầu tư Quốc gia</title>
+  <link rel="stylesheet" href="../_shared/app-ui.css" />
+  <style>
+    .profile-bar { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: flex-end; margin-bottom: 0.9rem; }
+    .profile-field { display: flex; flex-direction: column; gap: 0.25rem; }
+    .profile-field label { font-size: var(--text-xs); color: var(--muted); font-weight: 600; }
+    .profile-field select {
+      font: inherit; font-size: var(--text-sm); padding: 0.45rem 0.6rem; border-radius: var(--radius-sm);
+      border: 1px solid var(--line); background: var(--panel); color: var(--ink); min-width: 220px;
+    }
+    .layer-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.75rem; margin: 0.9rem 0; }
+    @media (max-width: 1200px) { .layer-grid { grid-template-columns: repeat(2, 1fr); } }
+    .layer-card { display: flex; flex-direction: column; gap: 0.4rem; }
+    .layer-card .card-h { flex-direction: column; align-items: flex-start; gap: 0.3rem; }
+    .layer-card .card-b { display: flex; flex-direction: column; gap: 0.4rem; font-size: var(--text-sm); }
+    .layer-val { font-weight: 700; font-size: var(--text-md); color: var(--ink); }
+    .layer-note { color: var(--muted); font-size: var(--text-xs); line-height: 1.5; }
+    .chain-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .chain-item { display: flex; gap: 0.6rem; align-items: flex-start; padding: 0.55rem 0.7rem; border: 1px solid var(--line-soft); border-radius: var(--radius-sm); background: var(--panel-2); }
+    .chain-item .tag { flex-shrink: 0; cursor: help; }
+    .chain-item .txt { font-size: var(--text-sm); line-height: 1.5; }
+    .chain-item .txt b { color: var(--ink); }
+    .decision-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; margin-top: 0.9rem; }
+    .decision-card {
+      display: flex; flex-direction: column; gap: 0.35rem; text-align: left; cursor: pointer;
+      background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-md);
+      padding: 0.85rem; box-shadow: var(--shadow-xs); font: inherit; color: inherit;
+    }
+    .decision-card:hover { border-color: var(--brand); box-shadow: var(--shadow-sm); }
+    .decision-card .num { font-size: var(--text-xs); color: var(--brand); font-weight: 700; }
+    .decision-card .q { font-weight: 700; font-size: var(--text-sm); }
+    .decision-card .d { font-size: var(--text-xs); color: var(--muted); line-height: 1.4; }
+    .toast {
+      position: fixed; right: 1rem; bottom: 1rem; background: var(--sidebar); color: #fff;
+      padding: 0.7rem 1rem; border-radius: var(--radius-sm); font-size: var(--text-sm);
+      box-shadow: var(--shadow-lg); opacity: 0; transform: translateY(8px);
+      transition: opacity 0.2s var(--ease), transform 0.2s var(--ease); pointer-events: none; z-index: 50;
+      max-width: 320px;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .mock-banner {
+      background: var(--panel-2); border: 1px dashed var(--line-strong, var(--line)); border-radius: var(--radius-sm);
+      padding: 0.55rem 0.8rem; font-size: var(--text-xs); color: var(--muted); margin-bottom: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="logo" href="../HOME-00/index.html">Decision Analytics<small>SIIF — module thăm dò</small></a>
+    <div class="nav-group">Hub chung</div>
+    <a class="nav-item" href="../HOME-00/index.html">← HOME-00</a>
+    <div class="nav-group">SIIF — Rủi ro đầu tư quốc gia</div>
+    <a class="nav-item active" href="index.html">MAIN-SIIF-00 · Hub</a>
+    <a class="nav-item" href="#" data-stub="MAIN-SIIF-01" data-label="Sàng lọc thị trường">MAIN-SIIF-01</a>
+    <a class="nav-item" href="#" data-stub="MAIN-SIIF-02" data-label="Go/no-go dự án">MAIN-SIIF-02</a>
+    <a class="nav-item" href="#" data-stub="MAIN-SIIF-03" data-label="Cấu trúc giảm thiểu">MAIN-SIIF-03</a>
+    <a class="nav-item" href="#" data-stub="MAIN-SIIF-04" data-label="Thời điểm đầu tư">MAIN-SIIF-04</a>
+    <a class="nav-item" href="#" data-stub="MAIN-SIIF-05" data-label="Giám sát/thoái vốn">MAIN-SIIF-05</a>
+    <a class="nav-item" href="#" data-stub="SET-SIIF-01" data-label="Danh mục nước & ngưỡng">SET-SIIF-01</a>
+    <div class="nav-group">Domain reference</div>
+    <span class="nav-item" style="opacity:.7;cursor:default">README.md (khung nghiên cứu)</span>
+  </aside>
+  <div class="app">
+    <header class="topbar">
+      <div class="crumbs"><strong>Công ty TNHH Demo ABC</strong> · SIIF · Hub</div>
+      <div class="right">
+        <span class="badge badge-warn">Prototype thăm dò — chưa MVP</span>
+        <span>CFO</span>
+      </div>
+    </header>
+    <main class="content">
+      <div class="page-title">
+        <div>
+          <h1>MAIN-SIIF-00 — Hub Rủi ro Đầu tư Quốc gia</h1>
+          <p>Nền tảng hoạch định chiến lược outbound FDI theo biến số vĩ mô/vi mô — 5 lớp rủi ro, không cộng dồn đều nhau</p>
+        </div>
+      </div>
+
+      <div class="mock-banner">Toàn bộ số liệu trên màn này là <strong>minh hoạ</strong> (data-mock) — module SIIF chưa qua Discovery/API thật. Xem domain reference đầy đủ tại <code>siif-country-risk/README.md</code>.</div>
+
+      <div class="profile-bar">
+        <div class="profile-field">
+          <label for="selCountry">Quốc gia</label>
+          <select id="selCountry">
+            <option value="ID">Indonesia</option>
+            <option value="RS">Serbia</option>
+            <option value="MX">Mexico</option>
+          </select>
+        </div>
+        <div class="profile-field">
+          <label for="selProject">Loại hình dự án</label>
+          <select id="selProject">
+            <option value="MFG">Sản xuất / Nhà máy</option>
+            <option value="EXT">Khai khoáng / Tài nguyên</option>
+            <option value="RE">Bất động sản / Hạ tầng</option>
+            <option value="SVC">Dịch vụ / Văn phòng / Công nghệ</option>
+            <option value="FIN">Góp vốn tài chính / M&amp;A thiểu số</option>
+          </select>
+        </div>
+        <div class="profile-field">
+          <label for="selHorizon">Khung thời gian đầu tư</label>
+          <select id="selHorizon">
+            <option value="S">Ngắn hạn (&lt;3 năm)</option>
+            <option value="M">Trung hạn (3-7 năm)</option>
+            <option value="L" selected>Dài hạn (&gt;7 năm)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h">
+          <span id="bottleneckTitle">Biến nút cổ chai — Dự trữ NH/tháng nhập khẩu (8 quý gần nhất)</span>
+          <span class="badge badge-muted" title="Gần như mọi chuỗi nhân quả (1,3,4) đều đi qua biến này trước khi biểu hiện thành rủi ro chính trị — GĐ6 domain reference">? vì sao theo dõi biến này</span>
+        </div>
+        <div class="card-b">
+          <div class="chart-box" style="height:120px">
+            <svg id="bottleneckChart" viewBox="0 0 400 120" preserveAspectRatio="none"></svg>
+          </div>
+          <div class="chart-legend"><span class="dot" style="background:#0a5c45"></span><span id="bottleneckLegend">An toàn ≥ 3 tháng NK</span></div>
+        </div>
+      </div>
+
+      <div class="layer-grid">
+        <div class="card layer-card">
+          <div class="card-h">
+            <span>1 · Thể chế</span>
+            <span class="badge badge-law">nhân — điều tiết</span>
+          </div>
+          <div class="card-b">
+            <div class="layer-val" id="l1val"></div>
+            <div class="layer-note" id="l1note"></div>
+          </div>
+        </div>
+        <div class="card layer-card">
+          <div class="card-h">
+            <span>2 · Chính trị (MIGA)</span>
+            <span class="badge badge-cert">cộng dồn — lõi</span>
+          </div>
+          <div class="card-b">
+            <div class="layer-val" id="l2val"></div>
+            <div class="layer-note" id="l2note"></div>
+          </div>
+        </div>
+        <div class="card layer-card">
+          <div class="card-h">
+            <span>3 · Macro-EWS</span>
+            <span class="badge badge-cert">cộng dồn — root cause</span>
+          </div>
+          <div class="card-b">
+            <div class="layer-val" id="l3val"></div>
+            <div class="layer-note" id="l3note"></div>
+          </div>
+        </div>
+        <div class="card layer-card">
+          <div class="card-h">
+            <span>4 · Địa kinh tế</span>
+            <span class="badge badge-law">nhân — khuếch đại</span>
+          </div>
+          <div class="card-b">
+            <div class="layer-val" id="l4val"></div>
+            <div class="layer-note" id="l4note"></div>
+            <div class="badge badge-muted" style="align-self:flex-start">Không gán % — nguyên tắc Knightian, GĐ1/8</div>
+          </div>
+        </div>
+        <div class="card layer-card">
+          <div class="card-h">
+            <span>5 · Khí hậu &amp; Chuyển đổi</span>
+            <span class="badge badge-cert">cộng dồn — 2 đường dẫn</span>
+          </div>
+          <div class="card-b">
+            <div class="layer-val" id="l5val"></div>
+            <div class="layer-note" id="l5note"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h">
+          <span>Chuỗi nhân quả đang active cho hồ sơ này</span>
+          <span class="badge badge-muted" title="Tất cả chuỗi đều là giả thuyết có case study minh hoạ, chưa kiểm định qua panel data rộng — xem 'Việc còn mở' trong domain reference">? vì sao gắn nhãn 🔶</span>
+        </div>
+        <div class="card-b">
+          <div class="chain-list" id="chainList"></div>
+          <div class="badge badge-law" id="bitNote" style="align-self:flex-start;margin-top:0.5rem"></div>
+        </div>
+      </div>
+
+      <h2 style="font-size:var(--text-lg);margin:1.1rem 0 0.2rem">5 lối vào quyết định</h2>
+      <p style="color:var(--muted);font-size:var(--text-sm);margin:0 0 0.3rem">Không phải 1 CTA — mỗi quyết định trả lời 1 câu hỏi khác nhau (domain reference GĐ2). Các màn dưới chưa được dựng, đây là điểm nối quy hoạch.</p>
+      <div class="decision-grid">
+        <button class="decision-card" data-stub="MAIN-SIIF-01" data-label="Sàng lọc thị trường">
+          <span class="num">QĐ1 · MAIN-SIIF-01</span>
+          <span class="q">Sàng lọc thị trường</span>
+          <span class="d">Loại ngay nước nào trong danh sách N nước? — Thể chế + xu hướng Macro, nhịp năm</span>
+        </button>
+        <button class="decision-card" data-stub="MAIN-SIIF-02" data-label="Go/no-go dự án cụ thể">
+          <span class="num">QĐ2 · MAIN-SIIF-02</span>
+          <span class="q">Go/no-go dự án cụ thể</span>
+          <span class="d">Đầu tư vào nước X, dự án Y không? — Chính trị (MIGA) trung tâm, nhịp quý</span>
+        </button>
+        <button class="decision-card" data-stub="MAIN-SIIF-03" data-label="Cấu trúc giảm thiểu">
+          <span class="num">QĐ3 · MAIN-SIIF-03</span>
+          <span class="q">Cấu trúc giảm thiểu</span>
+          <span class="d">Nên cấu trúc thế nào để giảm rủi ro? — Tài chính + Pháp lý (BIT/ISDS)</span>
+        </button>
+        <button class="decision-card" data-stub="MAIN-SIIF-04" data-label="Thời điểm đầu tư">
+          <span class="num">QĐ4 · MAIN-SIIF-04</span>
+          <span class="q">Thời điểm đầu tư</span>
+          <span class="d">Bây giờ có phải lúc tốt? — Macro-EWS + Địa kinh tế, nhịp quý</span>
+        </button>
+        <button class="decision-card" data-stub="MAIN-SIIF-05" data-label="Giám sát/thoái vốn">
+          <span class="num">QĐ5 · MAIN-SIIF-05</span>
+          <span class="q">Giám sát / thoái vốn</span>
+          <span class="d">Có tín hiệu nên rút/mua thêm bảo hiểm? — cả 5 lớp, ngưỡng cảnh báo liên tục</span>
+        </button>
+        <button class="decision-card" data-stub="SET-SIIF-01" data-label="Cấu hình danh mục nước">
+          <span class="num">Cài đặt · SET-SIIF-01</span>
+          <span class="q">Danh mục nước &amp; ngưỡng cảnh báo</span>
+          <span class="d">Nước đang theo dõi, nguồn dữ liệu, ngưỡng kích hoạt cảnh báo QĐ5</span>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    var COUNTRIES = {
+      ID: {
+        name: "Indonesia",
+        bottleneck: [7.4, 7.2, 7.1, 6.9, 6.8, 6.9, 6.8, 6.8],
+        bottleneckNote: "Ổn định quanh 6,8-7,4 tháng — an toàn, Chain 1 KHÔNG active",
+        l1: { val: "Trung bình (Pháp quyền ~45th pct WGI · Kiểm soát tham nhũng ~40th pct)", note: "Phản ứng chính sách có xu hướng theo luật, còn độ trễ thực thi (Chain 2: gần mẫu Malaysia hơn Argentina)." },
+        l2: { val: "Thấp–Trung bình (ước lượng chuyên gia)", note: "Trưng thu 10 năm ngành SX: 0 vụ · ISDS bị đơn: 3 vụ (khai khoáng, không phải SX) · Property Rights Index: trung bình." },
+        l3: { val: "Ổn định", note: "CA/GDP −0,5% · NPL 2,4% · Nợ công/GDP 39% (nội tệ chiếm đa số)." },
+        l4: { scenario: "Trung lập hoá chiến lược", likelihood: "Trung bình", note: "Indonesia chủ động cân bằng Mỹ–Trung, hưởng lợi vốn từ cả 2 khối; dễ tổn thương nếu bị ép chọn phe." },
+        l5: { val: "Vật lý: Trung bình-cao · Chính sách: đang xây dựng", note: "Phơi nhiễm lũ lụt/nước biển dâng khu công nghiệp ven biển Java (đường cấp tính); Net-Zero 2060 chưa rõ lộ trình định giá carbon (đường chậm)." },
+        bit: "Có BIT Việt Nam–Indonesia (khung ASEAN), có ISDS",
+        chains: ["c2", "c4slow"]
+      },
+      RS: {
+        name: "Serbia",
+        bottleneck: [5.6, 5.3, 5.0, 4.6, 4.3, 4.0, 3.8, 3.6],
+        bottleneckNote: "Giảm liên tục 8 quý, đã dưới 4 tháng — Chain 1 ĐANG active (áp lực chuyển tiền)",
+        l1: { val: "Trung bình-thấp (Pháp quyền ~50th pct WGI, cải thiện chậm theo lộ trình EU)", note: "Thể chế đang trong quá trình cải cách gia nhập EU nhưng thực thi chưa đồng đều — rủi ro phản ứng chính sách tuỳ tiện cao hơn Indonesia." },
+        l2: { val: "Trung bình (ước lượng chuyên gia)", note: "Trưng thu 10 năm: 0 vụ ghi nhận · ISDS bị đơn: 2 vụ (năng lượng) · hồi tố giấy phép ngành khai khoáng từng xảy ra 2021." },
+        l3: { val: "Đang căng thẳng", note: "CA/GDP −6,8% (thâm hụt kéo dài) · Dự trữ giảm liên tục (xem chart) · NPL 3,1%." },
+        l4: { scenario: "Phân mảnh tăng tốc", likelihood: "Đang tăng", note: "Quan hệ đầu tư sâu với Trung Quốc (BRI — khai khoáng, hạ tầng) trong khi đàm phán gia nhập EU — rủi ro bị ép chọn phe nếu cạnh tranh Mỹ-Trung leo thang." },
+        l5: { val: "Vật lý: Trung bình · Chính sách: theo lộ trình EU (rõ hơn Indonesia)", note: "Ít phơi nhiễm cấp tính hơn; áp lực chuyển đổi carbon đến từ yêu cầu gia nhập EU (CBAM)." },
+        bit: "Chưa xác nhận có BIT Việt Nam–Serbia — cần G xác minh trước QĐ3",
+        chains: ["c1", "c2", "c3", "c4slow"]
+      },
+      MX: {
+        name: "Mexico",
+        bottleneck: [4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.6, 4.7],
+        bottleneckNote: "Cải thiện đều 8 quý nhờ dòng vốn nearshoring — Chain 1 KHÔNG active",
+        l1: { val: "Trung bình (Pháp quyền ~40th pct WGI · Kiểm soát tham nhũng ~35th pct)", note: "Thể chế liên bang mạnh hơn cấp bang — rủi ro thực thi khác nhau theo địa phương dự án." },
+        l2: { val: "Trung bình (ước lượng chuyên gia)", note: "ISDS bị đơn: 22 vụ tích luỹ (NAFTA/USMCA — nhiều nhất trong 3 nước so sánh, nhưng đa số về năng lượng/nước, không phải SX)." },
+        l3: { val: "Cải thiện", note: "CA/GDP −0,8% · Dự trữ tăng đều (nearshoring) · Nợ công/GDP 46%." },
+        l4: { scenario: "Hội nhập khu vực sâu hơn", likelihood: "Trung bình-thấp", note: "Hưởng lợi nearshoring theo USMCA, nhưng hiện thực hoá phụ thuộc tiến độ đàm phán rà soát hiệp định 2026." },
+        l5: { val: "Vật lý: Trung bình (bão vùng Vịnh) · Chính sách: trung bình", note: "Rủi ro cấp tính theo mùa bão; chính sách chuyển đổi gắn với cam kết USMCA về môi trường." },
+        bit: "VN–Mexico cùng CPTPP — có cơ chế bảo hộ đầu tư/ISDS trong khung CPTPP",
+        chains: ["c2", "c4slow"]
+      }
+    };
+
+    var PROJECT_EMPHASIS = {
+      MFG: "Loại dự án Sản xuất/Nhà máy — tài sản cố định vật lý cao, khó di dời → nhạy nhất với rủi ro Trưng thu tài sản.",
+      EXT: "Loại dự án Khai khoáng/Tài nguyên — lịch sử trưng thu cao nhất theo ngành (thực nghiệm) → xem kỹ nhóm ISDS/hồi tố giấy phép ngành.",
+      RE: "Loại dự án Bất động sản/Hạ tầng — gắn đất đai, vòng đời dài → cộng hưởng trực tiếp với Layer 5 (khí hậu, đường chậm).",
+      SVC: "Loại dự án Dịch vụ/Văn phòng/Công nghệ — tài sản vô hình cao, ít rủi ro trưng thu vật lý → nhạy Hạn chế chuyển tiền hơn Trưng thu.",
+      FIN: "Loại dự án Góp vốn tài chính/M&A thiểu số — không kiểm soát vận hành → nhạy Hạn chế chuyển tiền + Kiểm soát vốn (Chain 1) nhất trong 5 loại."
+    };
+
+    var HORIZON_EMPHASIS = {
+      S: "Khung thời gian Ngắn hạn (&lt;3 năm) — Layer 5 (Khí hậu) gần như chỉ còn đường cấp tính (sự kiện thiên tai cụ thể), đường chậm ít liên quan.",
+      M: "Khung thời gian Trung hạn (3-7 năm) — Layer 5 bắt đầu có trọng số đường chậm (structural), nhưng chưa phải yếu tố quyết định.",
+      L: "Khung thời gian Dài hạn (&gt;7 năm) — Layer 5 đường chậm (structural) trở thành yếu tố cộng dồn đáng kể, ngang tầm quan trọng với Layer 3."
+    };
+
+    var CHAIN_META = {
+      c1: { icon: "🔶", label: "Chain 1 — Bất ổn vĩ mô → tầng chính trị", tip: "Giả thuyết, dựa trên literature 25+ năm (Kaminsky-Reinhart-Végh), chưa fit trực tiếp cho tập biến của framework này.", text: "Cán cân vãng lai âm kéo dài + dự trữ giảm → áp lực phá giá → nguy cơ kiểm soát vốn kích hoạt." },
+      c2: { icon: "🔶", label: "Chain 2 — Thể chế là bộ điều tiết (moderator)", tip: "Giả thuyết, 2 case study minh hoạ (Malaysia 1998, Argentina/Venezuela), chưa kiểm định thống kê.", text: "Cùng 1 mức sốc vĩ mô, thể chế mạnh → phản ứng có trật tự; thể chế yếu → phản ứng tuỳ tiện/trưng thu." },
+      c3: { icon: "🔶", label: "Chain 3 — Địa chính trị là bộ khuếch đại (amplifier)", tip: "Giả thuyết, lý luận cơ chế hợp lý nhưng chưa đo lường trực tiếp.", text: "Quốc gia đã căng vĩ mô mà thêm bị cuốn vào cạnh tranh cường quốc/trừng phạt sẽ leo thang kiểm soát vốn nhanh và nặng hơn." },
+      c4slow: { icon: "🔶", label: "Chain 4 (đường chậm) — Khí hậu xói mòn cán cân vãng lai", tip: "Giả thuyết cơ chế — phơi nhiễm vật lý mãn tính làm gián đoạn xuất khẩu/tăng chi phí tái thiết, nhập vào Chain 1.", text: "Phơi nhiễm khí hậu mãn tính → xói mòn CA theo thời gian → cộng dồn áp lực Chain 1." },
+      c5: { icon: "🔷", label: "Chain 5 — Pháp lý là bộ ngắt mạch hậu-sự-kiện", tip: "Định nghĩa kế toán tổn thất, không phải quan hệ nhân quả cần kiểm định.", text: "Tổn thất kỳ vọng = Xác suất sự kiện × Mức độ tổn thất × (1 − Hệ số bảo hộ pháp lý)." }
+    };
+
+    function fmtBadge(likelihood) {
+      if (likelihood.indexOf("Đang tăng") !== -1) return "badge-warn";
+      if (likelihood.indexOf("Thấp") !== -1) return "badge-ok";
+      return "badge-muted";
+    }
+
+    function renderBottleneckChart(values) {
+      var svg = document.getElementById("bottleneckChart");
+      var max = 8, w = 400, h = 120, barW = 36, gap = (w - barW * 8) / 9;
+      var html = "";
+      for (var i = 0; i < values.length; i++) {
+        var v = values[i];
+        var barH = Math.max(4, (v / max) * (h - 20));
+        var x = gap + i * (barW + gap);
+        var y = h - barH;
+        var color = v < 4 ? "#b42318" : (v < 5 ? "#b54708" : "#0a5c45");
+        html += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW + '" height="' + barH.toFixed(1) + '" fill="' + color + '" opacity="0.85" rx="2"/>';
+        html += '<text x="' + (x + barW / 2).toFixed(1) + '" y="' + h + '" font-size="9" fill="#5a6577" text-anchor="middle">' + v.toFixed(1) + '</text>';
+      }
+      svg.innerHTML = html;
+    }
+
+    function toast(msg) {
+      var el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._t);
+      el._t = setTimeout(function () { el.classList.remove("show"); }, 2600);
+    }
+
+    function render() {
+      var c = COUNTRIES[document.getElementById("selCountry").value];
+      var project = document.getElementById("selProject").value;
+      var horizon = document.getElementById("selHorizon").value;
+
+      document.getElementById("bottleneckTitle").textContent = "Biến nút cổ chai — Dự trữ NH/tháng nhập khẩu · " + c.name + " (8 quý gần nhất)";
+      document.getElementById("bottleneckLegend").textContent = c.bottleneckNote;
+      renderBottleneckChart(c.bottleneck);
+
+      document.getElementById("l1val").textContent = c.l1.val;
+      document.getElementById("l1note").textContent = c.l1.note;
+
+      document.getElementById("l2val").textContent = c.l2.val;
+      document.getElementById("l2note").innerHTML = c.l2.note + "<br><em>" + PROJECT_EMPHASIS[project] + "</em>";
+
+      document.getElementById("l3val").textContent = c.l3.val;
+      document.getElementById("l3note").textContent = c.l3.note;
+
+      document.getElementById("l4val").textContent = "Kịch bản: " + c.l4.scenario + " · Khả năng: " + c.l4.likelihood;
+      document.getElementById("l4note").textContent = c.l4.note;
+
+      document.getElementById("l5val").textContent = c.l5.val;
+      document.getElementById("l5note").innerHTML = c.l5.note + "<br><em>" + HORIZON_EMPHASIS[horizon] + "</em>";
+
+      var chainIds = c.chains.slice();
+      chainIds.push("c5");
+      var listEl = document.getElementById("chainList");
+      listEl.innerHTML = "";
+      for (var i = 0; i < chainIds.length; i++) {
+        var meta = CHAIN_META[chainIds[i]];
+        var item = document.createElement("div");
+        item.className = "chain-item";
+        item.innerHTML =
+          '<span class="tag badge badge-muted" title="' + meta.tip.replace(/"/g, "&quot;") + '">' + meta.icon + '</span>' +
+          '<span class="txt"><b>' + meta.label + '</b><br>' + meta.text + '</span>';
+        listEl.appendChild(item);
+      }
+
+      document.getElementById("bitNote").textContent = "Taxonomy G (Pháp lý — circuit breaker): " + c.bit;
+    }
+
+    document.getElementById("selCountry").addEventListener("change", render);
+    document.getElementById("selProject").addEventListener("change", render);
+    document.getElementById("selHorizon").addEventListener("change", render);
+
+    document.querySelectorAll("[data-stub]").forEach(function (el) {
+      el.addEventListener("click", function (e) {
+        e.preventDefault();
+        toast("Màn " + el.getAttribute("data-stub") + " — " + el.getAttribute("data-label") + " — chưa dựng (Hub mới xong bước đầu tiên).");
+      });
+    });
+
+    document.getElementById("selCountry").value = "ID";
+    render();
+  </script>
+</body>
+</html>

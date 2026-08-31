@@ -1,0 +1,79 @@
+.cf003-a-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-gap-sm, 12px);
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+}
+
+/* C1.4 — criteria ngang + wrap; note full width */
+.cf003-a-criteria {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: flex-end;
+    width: 100%;
+}
+
+.cf003-a-subtitle {
+    flex: 1 0 100%;
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--uk-app-text-muted, #6b7280);
+}
+
+.cf003-a-toolbar__field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-gap-xs, 4px);
+    min-width: 160px;
+}
+
+.cf003-a-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin-bottom: var(--uk-app-gap, 16px);
+}
+
+.cf003-a-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    table-layout: auto;
+}
+
+.cf003-a-table th,
+.cf003-a-table td {
+    padding: 8px 12px;
+    text-align: right;
+    border-bottom: 1px solid var(--uk-app-border, #e5e7eb);
+    white-space: nowrap;
+}
+
+.cf003-a-table th:first-child,
+.cf003-a-table td:first-child {
+    text-align: left;
+    white-space: normal;
+    min-width: 220px;
+}
+
+.cf003-a-table__total td {
+    font-weight: 600;
+    border-top: 2px solid var(--uk-app-border, #d1d5db);
+}
+
+.cf003-a-badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    cursor: pointer;
+}
+
+.cf003-a-badge--missing {
+    background: #fdecec;
+    color: #9b1c1c;
+}

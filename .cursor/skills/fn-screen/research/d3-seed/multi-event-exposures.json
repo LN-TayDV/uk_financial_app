@@ -1,0 +1,79 @@
+{
+  "bundleId": "d3-multi-event-exposures-v2",
+  "createdOn": "2026-07-25",
+  "version": "2",
+  "enterprises": ["ent-demo-abc", "ent-demo-xyz-mecha", "ent-demo-landco"],
+  "activeWindow": { "from": "2025-01-01", "to": "2026-07-25" },
+  "materialized": [
+    {
+      "enterpriseId": "ent-demo-abc",
+      "vsic": "C25",
+      "importer": true,
+      "activeEvents": [
+        "pe-ct01-nhnn-2025",
+        "pe-room-2025-07-31",
+        "pe-tt14-2025",
+        "pe-nd174-2025-vat",
+        "pe-luat-datdai-2024",
+        "pe-fx-nhnn-2025-stress",
+        "pe-luat-dautucong-2024"
+      ],
+      "netStance": "supportive_conditional",
+      "patches": [
+        "forbid_easy_new_drawdown",
+        "keep_growth_flag_conditional_credit",
+        "patch_plan_tax_opex_vat_cut",
+        "flag_capex_permit_block",
+        "flag_fx_cost_review",
+        "flag_public_demand_channel"
+      ],
+      "radar": ["R7", "R5", "R6"],
+      "because": "Credit stack ưu tiên có điều kiện; VAT hỗ trợ margin; FX stress 2025 đụng COGS nhập khẩu; đầu tư công chỉ flag cầu chuỗi (không bịa DT)."
+    },
+    {
+      "enterpriseId": "ent-demo-xyz-mecha",
+      "vsic": "C25",
+      "importer": false,
+      "activeEvents": [
+        "pe-ct01-nhnn-2025",
+        "pe-tt14-2025",
+        "pe-nd174-2025-vat",
+        "pe-qd1508-2024-capex"
+      ],
+      "netStance": "supportive_conditional",
+      "patches": [
+        "forbid_easy_new_drawdown",
+        "keep_growth_flag_conditional_credit",
+        "patch_plan_tax_opex_vat_cut",
+        "flag_public_demand_channel"
+      ],
+      "radar": ["R7"],
+      "because": "Không importer → bỏ FX patch; có thể hưởng cầu phụ trợ nếu trong chuỗi công trình (human confirm)."
+    },
+    {
+      "enterpriseId": "ent-demo-landco",
+      "vsic": "L68",
+      "importer": false,
+      "activeEvents": [
+        "pe-ct01-nhnn-2025",
+        "pe-tt14-2025",
+        "pe-room-2025-07-31",
+        "pe-luat-datdai-2024",
+        "pe-luat-dautucong-2024"
+      ],
+      "netStance": "adverse",
+      "patches": [
+        "forbid_easy_new_drawdown",
+        "cut_growth_assumption",
+        "flag_capex_permit_block"
+      ],
+      "radar": ["R7", "R5", "R1"],
+      "because": "S-03 giữ adverse dù room ease; public capex không tự cứu BĐS thương mại."
+    }
+  ],
+  "historicalLesson": {
+    "pair": ["pe-tt06-2023", "pe-tt10-2023"],
+    "lesson": "Policy reversal — archive Exposure superseded."
+  },
+  "channelCoverageDemo": ["A", "B", "C", "D", "E", "F"]
+}

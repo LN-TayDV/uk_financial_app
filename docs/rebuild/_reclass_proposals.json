@@ -1,0 +1,38 @@
+[
+  {
+    "path": "cf/003/a",
+    "old": "K",
+    "next": "D",
+    "why": "context/form workbench not matrix SoT"
+  },
+  {
+    "path": "cfo/001/a",
+    "old": "K",
+    "next": "D",
+    "why": "context/form workbench not matrix SoT"
+  },
+  {
+    "path": "cfo/004/a",
+    "old": "K",
+    "next": "A",
+    "why": "list/inquiry; matrix fragment≠SoT"
+  },
+  {
+    "path": "cfo/008/a",
+    "old": "K",
+    "next": "A",
+    "why": "list/inquiry; matrix fragment≠SoT"
+  },
+  {
+    "path": "cfo/101/a",
+    "old": "K",
+    "next": "D",
+    "why": "context/form workbench not matrix SoT"
+  },
+  {
+    "path": "sys/102/a",
+    "old": "K",
+    "next": "D",
+    "why": "context/form workbench not matrix SoT"
+  }
+]

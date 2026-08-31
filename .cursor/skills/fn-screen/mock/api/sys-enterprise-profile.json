@@ -1,0 +1,30 @@
+{
+  "$schema": "fd-api-fixture",
+  "endpoint": "GET /api/v1/sys/enterprise",
+  "note": "UI fixture · enterprise profile + BCTC mode TT99 — class C statutory",
+  "asOf": "2026-06-30",
+  "periodId": "2026-Q2",
+  "data": {
+    "sourceClass": "C",
+    "source": "Enterprise registry · TT99 BCTC statutory mode",
+    "how": "GET profile + circular mapping (TT99/TT200/TT133)",
+    "enterprise": {
+      "name": "Công ty TNHH Demo ABC",
+      "taxId": "0123456789",
+      "address": "123 Nguyễn Huệ, Q.1, TP.HCM",
+      "industryCode": "6201",
+      "industryLabel": "Lập trình máy vi tính",
+      "entityType": "SME",
+      "bctcCircular": "TT99",
+      "fiscalYearStartMonth": 1
+    },
+    "quality": "draft-ok",
+    "links": {
+      "feedsDecision": ["HOME-00", "MAIN-DATA-01", "MAIN-DATA-02", "MAIN-CFO-01", "MAIN-CF-01", "MAIN-APAR-01"],
+      "setting": ["SET-SYS-01"]
+    }
+  },
+  "errors": [
+    { "code": "ERR_CIRCULAR_CHANGE_REQUIRES_REMAP", "fields": ["bctcCircular"] }
+  ]
+}

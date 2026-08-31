@@ -1,0 +1,17 @@
+{
+  "xlsx": "C:\\Users\\tay.dv_3si\\Documents\\Financial-app\\financial-app\\financial-app\\Pro Excel Financial Modeling - Company Business Model - (CBM).xlsx",
+  "xlsxBytes": 1383683,
+  "openpyxl": true,
+  "wave1SheetsFound": [
+    "FIN-P&L_CWS",
+    "FIN-CASHFLOW_CWS",
+    "FIN-BALANCE_CWS",
+    "FIN_CHARTDAT",
+    "REV-COGS_CHARTDAT"
+  ],
+  "stats": {
+    "inputCells": 28,
+    "formulaTemplates": 1069,
+    "parityMetrics": 35
+  }
+}

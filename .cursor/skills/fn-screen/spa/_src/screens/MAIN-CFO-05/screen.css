@@ -1,0 +1,12 @@
+/* FIN012 — screen.css (Screen Detail · layout/spacing local)
+ * Shared tokens/chrome: fn-screen/spa/_src/css · _shared/
+ * Do not style other FINs from this file.
+ */
+#MAIN-CFO-05[data-fin="FIN012"], #MAIN-CFO-05 {
+  /* local layout hooks */
+}
+
+#MAIN-CFO-05[data-fin="FIN012"], #MAIN-CFO-05 .fd-screen-detail__body,
+#MAIN-CFO-05[data-fin="FIN012"], #MAIN-CFO-05 .fd-mflow__live {
+  /* modal/main live frame spacing — override locally if needed */
+}

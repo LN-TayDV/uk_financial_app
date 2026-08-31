@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://risk-intelligence.vn/schemas/liquidity-explain.schema.json",
+  "title": "LiquidityExplain",
+  "type": "object",
+  "required": [
+    "id",
+    "enterpriseId",
+    "horizonWeeks",
+    "firstGapWeek",
+    "drivers",
+    "covers",
+    "policyGates"
+  ],
+  "properties": {
+    "id": { "type": "string" },
+    "enterpriseId": { "type": "string" },
+    "asOf": { "type": "string", "format": "date" },
+    "horizonWeeks": { "type": "integer", "minimum": 4, "maximum": 26 },
+    "minBufferVnd": { "type": "number" },
+    "firstGapWeek": { "type": "integer", "minimum": 1 },
+    "gapAmountVnd": { "type": "number" },
+    "drivers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "label", "contributionVnd", "direction"],
+        "properties": {
+          "code": { "type": "string" },
+          "label": { "type": "string" },
+          "contributionVnd": { "type": "number" },
+          "direction": { "type": "string", "enum": ["in", "out"] },
+          "evidenceIds": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "covers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "eligible", "priority", "because"],
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "eligible": { "type": "boolean" },
+          "priority": { "type": "integer" },
+          "estVnd": { "type": ["number", "null"] },
+          "because": { "type": "string" },
+          "deepLink": { "type": "string" }
+        }
+      }
+    },
+    "policyGates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["policyEventId", "effect"],
+        "properties": {
+          "policyEventId": { "type": "string" },
+          "effect": { "type": "string" },
+          "blocksCoverIds": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "narrative": { "type": "string" }
+  }
+}

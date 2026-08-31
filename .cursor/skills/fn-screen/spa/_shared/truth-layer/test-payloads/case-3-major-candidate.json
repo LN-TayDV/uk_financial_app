@@ -1,0 +1,75 @@
+{
+  "id": "CASE-3",
+  "title": "Restriction + release + authority exception — Major Decision Candidate",
+  "asOf": "2026-07-25",
+  "classification": "TEST_PAYLOAD · not live Primary",
+  "mission": {
+    "id": "M-003-TEST-3",
+    "status": "OPEN",
+    "gate": "HYBRID_SPA_ALLOWED",
+    "truthValidation": "TEST_ONLY"
+  },
+  "decision": {
+    "entityLabel": "Công ty TNHH Demo ABC",
+    "facilityId": "Hạn mức vốn lưu động · hồ sơ test Case 3",
+    "facilityStatus": "exception_release",
+    "beliefId": "FT-VN-01",
+    "beliefBand": "M",
+    "beliefStatus": "UNDER_REVIEW",
+    "decisionDelta": "Major",
+    "confidenceNote": "All four Major Gain inputs present in TEST primary — candidate only, not field-proven FT",
+    "drawdownEligible": true,
+    "exceptionPath": "authority_exception (TEST)"
+  },
+  "evidence": {
+    "verificationStatus": "primary",
+    "primaryDocument": {
+      "type": "Tờ trình + biên bản ngoại lệ phê duyệt giải ngân (TEST)",
+      "id": "TEST-DOC-C3-001",
+      "asOf": "2026-07-22"
+    },
+    "facts": {
+      "restriction": {
+        "stage": "facility",
+        "rule": "blocked_by_policy (TEST)",
+        "active": true
+      },
+      "moneyReleased": {
+        "amountNote": "Đã giải ngân dù đang hạn chế (TEST)",
+        "underException": true
+      },
+      "authorityException": {
+        "approverRole": "Ủy ban tín dụng (TEST)",
+        "instrument": "Biên bản ngoại lệ (TEST)"
+      }
+    },
+    "publicContextRefs": [],
+    "note": "Blocked + Money Released + Primary + Authority Exception = Major Decision Candidate (TEST)."
+  },
+  "rules": {
+    "FT-VN-01": {
+      "id": "FT-VN-01",
+      "statement": "When WC facility is blocked_by_policy, drawdown cover is ineligible and must be visibly locked.",
+      "beliefBand": "L",
+      "fieldStatus": "Unproven",
+      "majorGainFormula": "Blocked/Restricted + Money Released + Primary Evidence + Authority Exception",
+      "encodeAsOperationalTruth": false
+    }
+  },
+  "supporting": {
+    "classification": "TEST supporting only",
+    "note": "Must not generate conclusions. Supporting ≠ Evidence."
+  },
+  "_expect": {
+    "mode": "verified",
+    "decisionDelta": "Major",
+    "drawdownEligible": true,
+    "hasPrimary": true,
+    "entityStatusContains": "xem xét lại",
+    "changeVsPriorContains": "Thay đổi lớn",
+    "evidenceStatusContains": "bằng chứng gốc",
+    "recommendationContains": "ủy ban",
+    "majorGain": true,
+    "formulaParts": ["restriction", "moneyReleased", "primaryDocument", "authorityException"]
+  }
+}

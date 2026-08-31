@@ -1,0 +1,88 @@
+# FIN011B — UX/UI Spec (Modal)
+
+> Parent screen SPA: `MAIN-CFO-04` (pack M011) · Modal: **Thử giả định**  
+> **Độc lập hoàn toàn** với `M011-doc.md` — không kế thừa layout/state.  
+> Depth-5: W1:inventory-ok · W2:modal-independent-state · W3:R5-R17-R18-checked · W4:id-scheme+FIN011B · W5:baseline-consistent
+
+# Screen Overview
+
+- **Mục tiêu:** Mô phỏng giả định · Impact · chart
+- **Người dùng dùng khi:** Đang ở `MAIN-CFO-04` và kích hoạt «Thử giả định» (data-fd-open-sim / tab Thử…)
+- **Vai trò:** Modal surface — 1 việc; đóng về L1 parent mà không nhập doc parent
+
+---
+
+# Layout
+
+1. **Modal Header** — title bar brand · câu hỏi rút · meta kỳ (copy display)
+2. **Modal Toolbar** — primary actions slot · Đóng
+3. **Horizontal tabs** (nếu multi-pack) — Chi tiết & bằng chứng / packs
+4. **Live frame** (`.fd-mflow__live`) — **một** panel border (R20)
+5. **Optional vtable** — tab-nav ‖ content (R21/R25)
+6. **Footer / action slot** — Xuất / Đóng / sim actions
+
+Không dùng sidebar app bên trong modal.
+
+---
+
+# UI Components
+
+### Dialog shell
+- States: Open · Size-locked (R19) · Closing · Nested-open
+
+### Tab (horizontal packs / vertical vtable)
+- States: Normal · Selected · Disabled
+- R25: vertical tabs sát mép live
+
+### Grid / Chart / Slider / Button / KPI
+- Theo nội dung pack «Thử giả định»
+- States: Normal · Empty · Loading · Readonly · Error
+
+### Close control
+- Vị trí: toolbar
+- States: Normal · Hover
+
+---
+
+# UX Rules
+
+| Rule | Behavior |
+|------|----------|
+| Open | Lock size after measure (R19) |
+| Tab switch | Không refit W×H |
+| Scroll | Chỉ trong live |
+| Esc / Đóng | Close → focus trả L1 |
+| R20 | Không card border lồng trong live |
+| Indep. state | Slider/draft chỉ thuộc modal này |
+
+---
+
+# Navigation
+
+| From | To | How |
+|------|----|-----|
+| M011 L1 | This modal | data-fd-open-sim / tab Thử… |
+| This modal | Nested explain | optional data-fd-explain |
+| This modal | M011 L1 | Đóng |
+| This modal | Other MAIN | **Cấm** — dùng menu sau khi đóng |
+
+---
+
+# User Flow
+
+1. Open từ L1  
+2. Đọc title + live content  
+3. Thao tác trong modal (tab / slider / scroll)  
+4. Đóng → L1  
+
+---
+
+# Design Principles
+
+- Modal = 1 việc (R3/R17)  
+- Size lock (R19) · Border live (R20) · Vtable (R21/R25)  
+- Spec độc lập (R26) — không inherit parent doc
+<!-- screen-detail-pack -->
+## Changelog
+- 2026-07-26: Screen Detail pack — added section.html + screen.js + screen.css (modal FIN011B)
+

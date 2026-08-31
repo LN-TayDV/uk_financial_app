@@ -1,0 +1,71 @@
+{
+  "$schema": "fd-api-fixture",
+  "endpoint": "GET /api/v1/apar/credit-limits/baselines",
+  "note": "UI fixture · contract ổn định cho BE — credit-master / ERP pattern",
+  "asOf": "2026-06-30",
+  "periodId": "2026-Q2",
+  "data": {
+    "sourceClass": "B",
+    "source": "AR/AP subledger master · DATA-04 PublishedDraft partners",
+    "how": "GET partner master + optional credit policy calc (class D)",
+    "policyBaseline": {
+      "warnUtilPct": 80,
+      "concentrationTop5MaxPct": 50,
+      "sourceClass": "D",
+      "source": "Collections desk · IFRS7 concentration practice",
+      "formulaHint": "Top-N / AR total ≤ policy"
+    },
+    "partners": [
+      {
+        "partnerId": "KH-A",
+        "name": "Công ty TNHH Khách hàng A",
+        "type": "KH",
+        "baselineLimitVnd": 450000000,
+        "effectiveLimitVnd": 500000000,
+        "override": { "sourceClass": "E", "deltaVnd": 50000000, "reason": "CFO Q2 uplift" },
+        "termsDays": 30,
+        "warnPct": 80,
+        "utilPct": 92,
+        "periodLimitsVnd": { "2025-Q3": 400000000, "2025-Q4": 400000000, "2026-Q1": 450000000, "2026-Q2": 500000000 },
+        "asOf": "2026-06-30",
+        "quality": "draft-ok"
+      },
+      {
+        "partnerId": "KH-VT-A",
+        "name": "Công ty Demo Vận tải A",
+        "type": "KH",
+        "baselineLimitVnd": 2000000000,
+        "effectiveLimitVnd": 2000000000,
+        "override": null,
+        "termsDays": 45,
+        "warnPct": 80,
+        "utilPct": 78,
+        "periodLimitsVnd": { "2025-Q3": 2000000000, "2025-Q4": 2000000000, "2026-Q1": 2000000000, "2026-Q2": 2000000000 },
+        "quality": "watch",
+        "note": "Limit flat 4Q while overdue rising — review on APAR-01"
+      },
+      {
+        "partnerId": "NCC-TMN",
+        "name": "Thép Miền Nam",
+        "type": "NCC",
+        "baselineLimitVnd": 1100000000,
+        "effectiveLimitVnd": 1200000000,
+        "override": { "sourceClass": "E", "deltaVnd": 100000000 },
+        "termsDays": 30,
+        "warnPct": 85,
+        "utilPct": 55,
+        "periodLimitsVnd": { "2025-Q3": 1000000000, "2025-Q4": 1000000000, "2026-Q1": 1100000000, "2026-Q2": 1200000000 },
+        "quality": "draft-ok"
+      }
+    ],
+    "links": {
+      "feedsDecision": ["MAIN-APAR-01", "MAIN-APAR-02"],
+      "fedByIntake": ["MAIN-DATA-04"],
+      "setting": ["SET-APAR-01"]
+    }
+  },
+  "errors": [
+    { "code": "ERR_PARTNER_NOT_IN_MASTER", "fields": ["partnerId"] },
+    { "code": "ERR_OVERRIDE_WITHOUT_BASELINE", "fields": ["effectiveLimitVnd"] }
+  ]
+}

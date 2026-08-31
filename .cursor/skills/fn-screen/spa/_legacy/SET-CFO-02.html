@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SET-CFO-02 — Cam kết Tín dụng (Covenant)</title>
+  <link rel="stylesheet" href="../_shared/app-ui.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="logo" href="../HOME-00/index.html">Decision Analytics<small>49 màn · UI mock</small></a>
+    <div class="nav-group">Hub</div>
+    <a class="nav-item" href="../HOME-00/index.html">HOME-00</a>
+    <div class="nav-group">Phân tích CFO</div>
+    <a class="nav-item" href="../MAIN-CFO-01/index.html">MAIN-CFO-01</a>
+    <a class="nav-item" href="../MAIN-CFO-02/index.html">MAIN-CFO-02</a>
+    <a class="nav-item" href="../MAIN-CFO-03/index.html">MAIN-CFO-03</a>
+    <a class="nav-item" href="../MAIN-CFO-04/index.html">MAIN-CFO-04</a>
+    <a class="nav-item" href="../MAIN-CFO-05/index.html">MAIN-CFO-05</a>
+    <a class="nav-item" href="../MAIN-CFO-06/index.html">MAIN-CFO-06</a>
+    <a class="nav-item" href="../MAIN-CFO-07/index.html">MAIN-CFO-07</a>
+    <a class="nav-item" href="../MAIN-CFO-08/index.html">MAIN-CFO-08</a>
+    <a class="nav-item" href="../MAIN-CFO-09/index.html">MAIN-CFO-09</a>
+    <a class="nav-item" href="../SET-CFO-01/index.html">SET-CFO-01</a>
+    <a class="nav-item active" href="../SET-CFO-02/index.html">SET-CFO-02</a>
+    <a class="nav-item" href="../SET-CFO-03/index.html">SET-CFO-03</a>
+    <a class="nav-item" href="../SET-CFO-04/index.html">SET-CFO-04</a>
+    <div class="nav-group">Dòng tiền (CF)</div>
+    <a class="nav-item" href="../MAIN-CF-01/index.html">MAIN-CF-01</a>
+    <a class="nav-item" href="../MAIN-CF-02/index.html">MAIN-CF-02</a>
+    <a class="nav-item" href="../MAIN-CF-03/index.html">MAIN-CF-03</a>
+    <a class="nav-item" href="../MAIN-CF-04/index.html">MAIN-CF-04</a>
+    <a class="nav-item" href="../SET-CF-01/index.html">SET-CF-01</a>
+    <a class="nav-item" href="../SET-CF-02/index.html">SET-CF-02</a>
+    <a class="nav-item" href="../SET-CF-03/index.html">SET-CF-03</a>
+    <div class="nav-group">Công nợ (APAR)</div>
+    <a class="nav-item" href="../MAIN-APAR-01/index.html">MAIN-APAR-01</a>
+    <a class="nav-item" href="../MAIN-APAR-02/index.html">MAIN-APAR-02</a>
+    <a class="nav-item" href="../SET-APAR-01/index.html">SET-APAR-01</a>
+    <div class="nav-group">Nguồn dữ liệu (DATA)</div>
+    <a class="nav-item" href="../MAIN-DATA-01/index.html">MAIN-DATA-01</a>
+    <a class="nav-item" href="../MAIN-DATA-02/index.html">MAIN-DATA-02</a>
+    <a class="nav-item" href="../MAIN-DATA-03/index.html">MAIN-DATA-03</a>
+    <a class="nav-item" href="../MAIN-DATA-04/index.html">MAIN-DATA-04</a>
+    <a class="nav-item" href="../MAIN-DATA-05/index.html">MAIN-DATA-05</a>
+    <a class="nav-item" href="../MAIN-DATA-06/index.html">MAIN-DATA-06</a>
+    <a class="nav-item" href="../SET-DATA-01/index.html">SET-DATA-01</a>
+    <a class="nav-item" href="../SET-DATA-02/index.html">SET-DATA-02</a>
+    <a class="nav-item" href="../SET-DATA-03/index.html">SET-DATA-03</a>
+    <div class="nav-group">Công thức (FORM)</div>
+    <a class="nav-item" href="../MAIN-FORM-01/index.html">MAIN-FORM-01</a>
+    <a class="nav-item" href="../MAIN-FORM-02/index.html">MAIN-FORM-02</a>
+    <a class="nav-item" href="../SET-FORM-01/index.html">SET-FORM-01</a>
+    <a class="nav-item" href="../SET-FORM-02/index.html">SET-FORM-02</a>
+    <div class="nav-group">Quản trị số (GOV)</div>
+    <a class="nav-item" href="../MAIN-GOV-01/index.html">MAIN-GOV-01</a>
+    <a class="nav-item" href="../UI-EXPLAIN/index.html">UI-EXPLAIN</a>
+    <div class="nav-group">Cài đặt hệ thống (SYS)</div>
+    <a class="nav-item" href="../SET-SYS-01/index.html">SET-SYS-01</a>
+    <a class="nav-item" href="../SET-SYS-02/index.html">SET-SYS-02</a>
+    <a class="nav-item" href="../SET-SYS-03/index.html">SET-SYS-03</a>
+    <a class="nav-item" href="../SET-SYS-04/index.html">SET-SYS-04</a>
+    <a class="nav-item" href="../SET-SYS-05/index.html">SET-SYS-05</a>
+    <a class="nav-item" href="../SET-SYS-07/index.html">SET-SYS-07</a>
+    <div class="nav-group">Catalog</div>
+    <a class="nav-item" href="../index.html">Mục lục mocks</a>
+  </aside>
+  <div class="app">
+    <header class="topbar">
+      <div class="crumbs"><strong>Công ty TNHH Demo ABC</strong> · Cài đặt · SET-CFO-02</div>
+      <div class="right">
+        <a class="badge badge-muted" href="../SET-SYS-05/index.html" title="Đổi kỳ phân tích — SET-SYS-05">2026-Q2 ✎</a>
+        <span class="badge badge-cert">CERT-2026Q2-01</span>
+        <span>KTT</span>
+      </div>
+    </header>
+    <main class="content">
+      <div class="page-title">
+        <div>
+          <h1>SET-CFO-02 — Cam kết Tín dụng (Covenant)</h1>
+          <p>Phân tích CFO → Cài đặt → Covenant</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h">
+          <span>Danh mục covenant theo ngân hàng</span>
+          <button type="button" class="btn btn-primary" id="setcfo02-add">Thêm covenant</button>
+        </div>
+        <div class="card-b">
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr>
+                  <th>Ngân hàng</th>
+                  <th>ICR tối thiểu</th>
+                  <th>Nợ/EBITDA tối đa</th>
+                  <th>DSCR tối thiểu</th>
+                  <th>Ngưỡng cảnh báo</th>
+                  <th>LGD</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="setcfo02-rows">
+                <tr data-bank="VCB" data-icr="3,0" data-debtebitda="3,5" data-dscr="1,25" data-canhbao="90" data-lgd="45">
+                  <td>VCB</td>
+                  <td class="num">3,0×</td>
+                  <td class="num">3,5×</td>
+                  <td class="num">1,25×</td>
+                  <td class="num">90%</td>
+                  <td class="num">45%</td>
+                  <td><button type="button" class="btn setcfo02-edit">Sửa</button></td>
+                </tr>
+                <tr data-bank="TCB" data-icr="2,8" data-debtebitda="3,75" data-dscr="1,20" data-canhbao="90" data-lgd="45">
+                  <td>TCB</td>
+                  <td class="num">2,8×</td>
+                  <td class="num">3,75×</td>
+                  <td class="num">1,20×</td>
+                  <td class="num">90%</td>
+                  <td class="num">45%</td>
+                  <td><button type="button" class="btn setcfo02-edit">Sửa</button></td>
+                </tr>
+                <tr data-bank="BIDV" data-icr="3,25" data-debtebitda="3,25" data-dscr="1,30" data-canhbao="85" data-lgd="50">
+                  <td>BIDV</td>
+                  <td class="num">3,25×</td>
+                  <td class="num">3,25×</td>
+                  <td class="num">1,30×</td>
+                  <td class="num">85%</td>
+                  <td class="num">50%</td>
+                  <td><button type="button" class="btn setcfo02-edit">Sửa</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="toolbar-note">Mỗi ngân hàng cho vay một bộ ngưỡng covenant riêng — xem toàn bộ ở đây thay vì sửa từng
+            ngân hàng rời rạc. Một số hợp đồng có ngưỡng siết dần theo năm — khi có, thêm cột năm vào bảng này thay vì
+            tạo màn riêng; TCB là hợp đồng hiện có điều khoản này, xem bảng bên dưới.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:0.85rem">
+        <div class="card-h">Lộ trình siết ngưỡng Nợ/EBITDA — TCB <span class="badge badge-warn">Ngưỡng siết dần theo năm</span></div>
+        <div class="card-b table-wrap">
+          <table class="data">
+            <thead><tr><th>Năm</th><th>Nợ/EBITDA tối đa</th><th>Trạng thái</th></tr></thead>
+            <tbody>
+              <tr style="background:#f0faf5"><td><strong>2026 (hiện tại)</strong></td><td class="num"><strong>3,75×</strong></td><td><span class="badge badge-ok">Đang áp dụng</span></td></tr>
+              <tr><td>2027</td><td class="num">3,25×</td><td><span class="badge badge-muted">Sắp tới</span></td></tr>
+              <tr><td>2028</td><td class="num">2,75×</td><td><span class="badge badge-muted">Sắp tới</span></td></tr>
+              <tr><td>2029</td><td class="num">2,50×</td><td><span class="badge badge-muted">Sắp tới</span></td></tr>
+            </tbody>
+          </table>
+          <p class="toolbar-note" style="margin-top:0.5rem">Nợ/EBITDA hiện tại của DN đang là 2,8× (xem MAIN-CFO-02) — vẫn dưới ngưỡng 2027 (3,25×) nhưng sẽ chạm sát ngưỡng 2029 (2,50×) nếu đòn bẩy không giảm thêm; đối chiếu định kỳ với dự báo covenant headroom ở MAIN-CFO-02 khi lộ trình siết tới gần.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:0.85rem">
+        <div class="card-h">Ngưỡng pháp lý tham chiếu <span class="badge badge-muted">VB-10, QĐ 13/2018/QĐ-TTg</span></div>
+        <div class="card-b">
+          <div class="kpis" style="grid-template-columns:1fr;margin-bottom:0">
+            <div class="kpi">
+              <div class="lbl">D/E tối đa để đủ điều kiện xét cấp tín dụng vượt hạn mức</div>
+              <div class="val readonly">≤ 3,0 lần</div>
+              <div class="delta">Điều kiện TCTD xét cấp tín dụng vượt giới hạn — không phải covenant hợp đồng</div>
+            </div>
+          </div>
+          <p class="toolbar-note" style="margin-top:0.5rem"><strong>Không nhầm với covenant ở bảng trên:</strong> ngưỡng D/E≤3 là quy định của Nhà nước (điều kiện để TCTD xem xét cấp tín dụng vượt giới hạn thông thường), áp dụng chung mọi TCTD; covenant ở bảng trên là cam kết <em>riêng theo hợp đồng</em> với từng ngân hàng, có thể khác 3,0 tuỳ đàm phán. 2 loại ngưỡng độc lập, không gộp chung.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:0.85rem">
+        <div class="card-h">Thêm / sửa covenant <span class="badge badge-muted" id="setcfo02-form-mode">VCB</span></div>
+        <div class="card-b">
+          <div class="form-grid">
+            <div class="field"><label class="req">Ngân hàng cho vay</label><select id="setcfo02-f-bank"><option selected>VCB</option><option>TCB</option><option>BIDV</option></select></div>
+            <div class="field"><label class="req">Hệ số khả năng trả lãi vay tối thiểu (ICR)</label><input type="text" id="setcfo02-f-icr" value="3,0" /><div class="toolbar-note">Đồng bộ với MAIN-CFO-02 — thực tế 4,2× → headroom 40%</div></div>
+            <div class="field"><label class="req">Nợ/EBITDA tối đa</label><input type="text" id="setcfo02-f-debtebitda" value="3,5" /><div class="toolbar-note">EBITDA = Lợi nhuận trước thuế, lãi vay và khấu hao</div></div>
+            <div class="field"><label class="req">Hệ số khả năng trả nợ tối thiểu (DSCR)</label><input type="text" id="setcfo02-f-dscr" value="1,25" /><div class="toolbar-note">Đồng bộ với MAIN-CFO-02 — thực tế 1,35× → headroom 8%</div></div>
+            <div class="field"><label>Ngưỡng cảnh báo</label><input type="text" id="setcfo02-f-canhbao" value="90" /><div class="toolbar-note">90% → vàng trên HOME</div></div>
+            <div class="field"><label>Tỷ lệ tổn thất khi vỡ nợ (LGD)</label><input type="text" id="setcfo02-f-lgd" value="45" /><div class="toolbar-note"><span class="badge badge-source">Nguồn: Giả định</span> Feed Tổn thất kỳ vọng (EL) trên MAIN-CFO-02 — chưa có lịch sử vỡ nợ thật thì dùng benchmark ngành</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="btn-row" style="margin-top:1rem">
+        <button type="button" class="btn btn-primary" id="setcfo02-save">Lưu</button>
+        <button type="button" class="btn" id="setcfo02-cancel">Hủy</button>
+      </div>
+    </main>
+  </div>
+  <a class="doc-link" href="./SPEC.md">SPEC.md</a>
+  <script>
+    (function () {
+      var fBank = document.getElementById('setcfo02-f-bank');
+      var fIcr = document.getElementById('setcfo02-f-icr');
+      var fDebtEbitda = document.getElementById('setcfo02-f-debtebitda');
+      var fDscr = document.getElementById('setcfo02-f-dscr');
+      var fCanhBao = document.getElementById('setcfo02-f-canhbao');
+      var fLgd = document.getElementById('setcfo02-f-lgd');
+      var formMode = document.getElementById('setcfo02-form-mode');
+
+      function loadRowIntoForm(row) {
+        fBank.value = row.getAttribute('data-bank');
+        fIcr.value = row.getAttribute('data-icr');
+        fDebtEbitda.value = row.getAttribute('data-debtebitda');
+        fDscr.value = row.getAttribute('data-dscr');
+        fCanhBao.value = row.getAttribute('data-canhbao');
+        fLgd.value = row.getAttribute('data-lgd');
+        formMode.textContent = row.getAttribute('data-bank');
+      }
+
+      document.querySelectorAll('.setcfo02-edit').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          loadRowIntoForm(btn.closest('tr'));
+          document.querySelector('#setcfo02-f-bank').closest('.card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      });
+
+      var addBtn = document.getElementById('setcfo02-add');
+      if (addBtn) addBtn.addEventListener('click', function () {
+        fIcr.value = ''; fDebtEbitda.value = ''; fDscr.value = ''; fCanhBao.value = '90'; fLgd.value = '45';
+        formMode.textContent = 'Covenant mới';
+        document.querySelector('#setcfo02-f-bank').closest('.card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+
+      var saveBtn = document.getElementById('setcfo02-save');
+      if (saveBtn) saveBtn.addEventListener('click', function () {
+        var row = document.querySelector('#setcfo02-rows tr[data-bank="' + fBank.value + '"]');
+        if (row) {
+          row.setAttribute('data-icr', fIcr.value);
+          row.setAttribute('data-debtebitda', fDebtEbitda.value);
+          row.setAttribute('data-dscr', fDscr.value);
+          row.setAttribute('data-canhbao', fCanhBao.value);
+          row.setAttribute('data-lgd', fLgd.value);
+          var cells = row.querySelectorAll('td');
+          cells[1].textContent = fIcr.value + '×';
+          cells[2].textContent = fDebtEbitda.value + '×';
+          cells[3].textContent = fDscr.value + '×';
+          cells[4].textContent = fCanhBao.value + '%';
+          cells[5].textContent = fLgd.value + '%';
+        }
+        window.alert('Đã lưu covenant ' + fBank.value + '.');
+      });
+      var cancelBtn = document.getElementById('setcfo02-cancel');
+      if (cancelBtn) cancelBtn.addEventListener('click', function () { window.location.reload(); });
+    })();
+  </script>
+</body>
+</html>

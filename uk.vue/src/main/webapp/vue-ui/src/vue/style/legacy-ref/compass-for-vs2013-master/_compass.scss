@@ -1,0 +1,36 @@
+/**
+ * stub tương thích Compass — compile base-s6-lite trong uk.fn
+ * UK production dùng compass-for-vs2013-master thật
+ */
+
+@mixin box-shadow($shadow...) {
+    box-shadow: $shadow;
+}
+
+@mixin border-radius($radius...) {
+    border-radius: $radius;
+}
+
+@mixin transform($transform...) {
+    transform: $transform;
+}
+
+@mixin opacity($opacity) {
+    opacity: $opacity;
+}
+
+@mixin transition($transition...) {
+    transition: $transition;
+}
+
+@mixin user-select($value) {
+    user-select: $value;
+}
+
+@mixin clearfix {
+    &::after {
+        content: '';
+        display: table;
+        clear: both;
+    }
+}

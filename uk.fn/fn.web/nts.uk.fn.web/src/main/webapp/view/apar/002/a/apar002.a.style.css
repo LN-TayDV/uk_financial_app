@@ -1,0 +1,125 @@
+.apar002-a-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-gap-sm, 12px);
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+}
+
+.apar002-a-criteria {
+    margin-bottom: 4px;
+    width: 100%;
+}
+
+.apar002-a-criteria__meta {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--uk-app-text-muted, #6b7280);
+}
+
+.apar002-a-explain p {
+    margin: 4px 0;
+    font-size: 0.85rem;
+}
+
+.apar002-a-card {
+    border: 1px solid var(--uk-app-border, #d1d5db);
+    border-radius: 8px;
+    padding: 14px 16px;
+    background: var(--uk-app-surface, #fff);
+}
+
+.apar002-a-card-title {
+    margin: 0 0 10px;
+    font-size: 0.95rem;
+}
+
+.apar002-a-empty {
+    color: var(--uk-app-text-muted, #6b7280);
+    font-size: 0.85rem;
+    margin: 4px 0;
+}
+
+.apar002-a-chips {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.apar002-a-metric-row {
+    display: flex;
+    gap: var(--uk-app-gap-sm, 12px);
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.apar002-a-table-wrap {
+    overflow-x: auto;
+}
+
+.apar002-a-table-wrap--tall {
+    max-height: 360px;
+    overflow-y: auto;
+}
+
+.apar002-a-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+
+.apar002-a-table th,
+.apar002-a-table td {
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--uk-app-border, #e5e7eb);
+    text-align: left;
+}
+
+.apar002-a-table th {
+    position: sticky;
+    top: 0;
+    background: var(--uk-app-surface, #fff);
+}
+
+.apar002-a-table__num {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.apar002-a-bucket-badge {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.apar002-a-cert-badge {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 10px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.apar002-a-cert-badge--draft {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.apar002-a-cert-badge--ok {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.apar002-a-chart-box {
+    flex: 1 1 320px;
+    min-width: 300px;
+}
+
+.apar002-a-chart-caption {
+    font-size: 0.8rem;
+    color: var(--uk-app-text-muted, #6b7280);
+    margin: 0 0 6px;
+}

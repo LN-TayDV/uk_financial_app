@@ -1,0 +1,12 @@
+/* FIN047 — screen.css (Screen Detail · layout/spacing local)
+ * Shared tokens/chrome: fn-screen/spa/_src/css · _shared/
+ * Do not style other FINs from this file.
+ */
+#UI-PERIOD-BAR[data-fin="FIN047"], #UI-PERIOD-BAR {
+  /* local layout hooks */
+}
+
+#UI-PERIOD-BAR[data-fin="FIN047"], #UI-PERIOD-BAR .fd-screen-detail__body,
+#UI-PERIOD-BAR[data-fin="FIN047"], #UI-PERIOD-BAR .fd-mflow__live {
+  /* modal/main live frame spacing — override locally if needed */
+}

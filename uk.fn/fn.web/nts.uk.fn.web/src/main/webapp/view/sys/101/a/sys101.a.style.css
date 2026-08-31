@@ -1,0 +1,17 @@
+.sys101-a-page {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.sys101-a-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    max-width: 520px;
+    box-sizing: border-box;
+}
+
+.sys101-a-form > .uk-app-form-row + .uk-app-form-row {
+    margin-top: 0;
+}

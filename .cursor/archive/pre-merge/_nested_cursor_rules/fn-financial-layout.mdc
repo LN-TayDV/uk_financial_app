@@ -1,0 +1,40 @@
+---
+description: >-
+  FN financial layout archetype (R-fin-L-*) + chrome density (R-chrome). Read 13+14
+  + Skill(fn-financial-layout) before layout stack. Ban Bloomberg chrome, FAB,
+  dual-archetype without BA, AP-chrome strip waste.
+globs: financial-app/**/uk.fn/**/view/**/*.{vue,ts},**/nts.uk.fn.web/**/view/**/*.{vue,ts}
+alwaysApply: false
+---
+
+# FN financial layout — archetype + chrome gate
+
+## Before edit layout / new screen in this glob
+
+1. Read `.cursor/fn-sceen/vue-ui-components/13-financial-layout-systems-library.md` (P-fin · R-fin-L-* · §2.1 density · §5.4 tree).
+2. Read `.cursor/fn-sceen/vue-ui-components/14-chrome-density-budget.md` (R-chrome · AP-chrome).
+3. Follow `Skill(fn-financial-layout)`.
+4. Shell: `00` + playbook + `fn-screen-shell`.
+5. Tags: `09` · IX: `12` · fill: `10` · spacing/L0: `11`.
+6. **Conflict:** 00/01 shell-dialog > 12 IX > **13 archetype** > **14 chrome** > 09 tag > catalog names.
+
+## Hard bans
+
+- Port Bloomberg Launchpad free-float / second toolbar / FAB.
+- Two archetypes in one screen without BA/ADR.
+- Flex/CSS shell thay `screen-layout` + `app-*-layout`.
+- 3-level FactSet tabs as default.
+- AP-chrome-01…05 (columns strip không compact trên DATA/APAR · 2 strip dọc · Pulse ép compact).
+- Reference ngoài phá `#actions` / `#alert` / title SoT ([08](../fn-sceen/vue-ui-components/08-external-refs-gap-map.md)).
+
+## Required
+
+- Comment đầu `index.vue`: `/** R-fin-L-0x ArchetypeName — … */`
+- Blotter/inquiry: `app-page-layout density="compact"` + strip/inquiry compact; ≤3 KPI trong criteria.
+- Pulse HOME: density **default**.
+- Primary actions only in `#actions` or dialog `#footer` (R-fin-IX-04).
+- Gap → ADR (13 §6) — không component mới trong `view/`.
+
+## Quick tree
+
+Approval→L-09 · Compare→L-07 · Report→L-08 · Inquiry→L-04 · MD→L-03 · Tabs entity→L-05 · Matrix→L-06 · Pulse→L-01 · Queue→L-02 · Form→L-10 · Hub→L-11 · Wizard→L-12 · else page.

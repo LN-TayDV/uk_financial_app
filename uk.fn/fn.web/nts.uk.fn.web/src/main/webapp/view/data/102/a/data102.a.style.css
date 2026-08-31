@@ -1,0 +1,69 @@
+.data102-a-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-gap-sm, 12px);
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+}
+
+.data102-a-criteria {
+    margin-bottom: 4px;
+    width: 100%;
+}
+
+.data102-a-criteria__meta {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--uk-app-text-muted, #6b7280);
+}
+
+.data102-a-panel {
+    padding: 8px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.data102-a-master-detail {
+    min-height: 420px;
+    width: 100%;
+}
+
+.data102-a-empty {
+    color: var(--uk-app-text-muted, #6b7280);
+    padding: 24px 0;
+    text-align: center;
+}
+
+.data102-a-empty-detail {
+    color: var(--uk-app-text-muted, #6b7280);
+    padding: 32px 18px;
+    text-align: center;
+}
+
+.data102-a-detail-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.data102-a-detail-form > .uk-app-form-row + .uk-app-form-row {
+    margin-top: 0;
+}
+
+.data102-a-checkbox-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.data102-a-error {
+    color: #9b1c1c;
+    background: #fdecec;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    margin: 0;
+}

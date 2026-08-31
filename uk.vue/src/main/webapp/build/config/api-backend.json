@@ -1,0 +1,11 @@
+{
+  "$comment": "FE API backend flag. Product screens mock or ajax→gateway→:8082. Default python after Wave 4 cutover.",
+  "default": "python",
+  "env": "VITE_API_BACKEND",
+  "values": ["python", "java"],
+  "notes": [
+    "VITE_API_BACKEND=python (default) — Django at :8082 via /nts.uk.fn.web/webapi/* compat + /api/v1/*",
+    "VITE_API_BACKEND=java — retired after Wave 5; only meaningful if UK_BE_BACKEND=java and uk.core still present",
+    "insight-api.ts remains on ctx/func/insight (compat paths on Django)"
+  ]
+}

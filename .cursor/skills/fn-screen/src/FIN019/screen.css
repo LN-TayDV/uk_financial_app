@@ -1,0 +1,16 @@
+/* FIN019 MAIN-DATA-03 — intake live */
+#MAIN-DATA-03[data-fin="FIN019"] .fd-zone1 {
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.75rem;
+}
+#MAIN-DATA-03[data-fin="FIN019"] .kpis {
+  margin-bottom: 0.75rem;
+}
+#MAIN-DATA-03[data-fin="FIN019"] .fd-viz-pair {
+  margin-top: 0.5rem;
+}
+#MAIN-DATA-03[data-fin="FIN019"] .badge-danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+}

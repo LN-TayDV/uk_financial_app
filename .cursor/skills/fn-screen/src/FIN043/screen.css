@@ -1,0 +1,12 @@
+/* FIN043 — screen.css (Screen Detail · layout/spacing local)
+ * Shared tokens/chrome: fn-screen/spa/_src/css · _shared/
+ * Do not style other FINs from this file.
+ */
+#SET-SYS-07[data-fin="FIN043"], #SET-SYS-07 {
+  /* local layout hooks */
+}
+
+#SET-SYS-07[data-fin="FIN043"], #SET-SYS-07 .fd-screen-detail__body,
+#SET-SYS-07[data-fin="FIN043"], #SET-SYS-07 .fd-mflow__live {
+  /* modal/main live frame spacing — override locally if needed */
+}

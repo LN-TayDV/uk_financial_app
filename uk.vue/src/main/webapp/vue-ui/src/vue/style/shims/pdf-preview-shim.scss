@@ -1,0 +1,295 @@
+/**
+ * NtsPdfPreview — HR theme UI preview theo chuẩn
+ */
+@use '../theme/hr-tokens' as hr;
+@use '../theme/hr-mixins' as hr-mixins;
+
+/* ── host nhúng (demo / trong màn) ─────────────────────────── */
+.nts-pdf-preview-host {
+    height: 480px;
+    min-height: 320px;
+    border: 1px solid hr.$hr-border-pale;
+    border-radius: hr.$hr-radius-xl;
+    overflow: hidden;
+    background: hr.$hr-bg-surface;
+    box-shadow: hr.$hr-shadow-card;
+}
+
+/* ── modal (openPdfPreviewDialog) ─────────────────────────── */
+.nts-pdf-preview-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: hr.$hr-space-4;
+    box-sizing: border-box;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(2px);
+}
+
+.nts-pdf-preview-dialog-panel {
+    display: flex;
+    flex-direction: column;
+    width: min(1000px, calc(100vw - 20px));
+    height: min(800px, calc(100vh - 20px));
+    max-height: calc(100vh - 20px);
+    background: hr.$hr-bg-surface;
+    border: 1px solid hr.$hr-border-pale;
+    border-radius: hr.$hr-radius-2xl;
+    box-shadow: 0 20px 48px rgba(15, 23, 42, 0.18);
+    overflow: hidden;
+}
+
+.nts-pdf-preview-dialog-body {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.nts-pdf-preview-dialog-footer {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: hr.$hr-space-3;
+    padding: hr.$hr-space-4 hr.$hr-space-6;
+    border-top: 1px solid hr.$hr-border-subtle;
+    background: hr.$hr-bg-muted;
+
+    button {
+        min-width: 88px;
+    }
+}
+
+/* ── thân preview ──────────────────────────────────────────── */
+.nts-pdf-preview-wrapper {
+    height: 100% !important;
+    min-height: 0;
+    box-sizing: border-box;
+    display: flex !important;
+    flex-direction: column !important;
+    background: hr.$hr-bg-surface;
+}
+
+.nts-pdf-preview {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.nts-pdf-preview .pdf-inner-column {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+}
+
+/* toolbar — chọn file + meta */
+.nts-pdf-preview .pdf-toolbar {
+    flex-shrink: 0;
+    padding: hr.$hr-space-5 hr.$hr-space-6;
+    border-bottom: 1px solid hr.$hr-border-subtle;
+    background: linear-gradient(180deg, hr.$hr-bg-muted 0%, hr.$hr-bg-surface 100%);
+}
+
+.nts-pdf-preview .pdf-action {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: hr.$hr-space-4;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: hr.$hr-space-3;
+}
+
+.nts-pdf-preview .pdf-name-list {
+    width: 400px;
+    max-width: 100%;
+    flex: 0 0 auto;
+
+    .pdf-name-combobox,
+    .ui-igcombo-wrapper {
+        width: 400px;
+        max-width: 100%;
+    }
+}
+
+.nts-pdf-preview .pdf-filename-row {
+    display: flex;
+    align-items: center;
+    gap: hr.$hr-space-3;
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 28px;
+}
+
+.nts-pdf-preview .pdf-filename-label {
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-size: hr.$hr-font-size-sm;
+    font-weight: 600;
+    color: hr.$hr-text-secondary;
+}
+
+.nts-pdf-preview .pdf-filename-value {
+    flex: 1;
+    min-width: 0;
+    max-width: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: default;
+    font-size: hr.$hr-font-size-base;
+    color: hr.$hr-text-primary;
+}
+
+.nts-pdf-preview .page-numbers {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: hr.$hr-space-1;
+    white-space: nowrap;
+    padding: hr.$hr-space-1 hr.$hr-space-4;
+    border-radius: hr.$hr-radius-pill;
+    background: hr.$hr-bg-panel;
+    border: 1px solid hr.$hr-border-subtle;
+    font-size: hr.$hr-font-size-sm;
+    color: hr.$hr-text-secondary;
+    flex-shrink: 0;
+
+    .current-page,
+    .total-page {
+        font-weight: 600;
+        color: hr.$hr-text-primary;
+        min-width: 1.2em;
+        text-align: center;
+    }
+}
+
+/* viewer — nav trái/phải + canvas PDF */
+.nts-pdf-preview .pdf-content-view {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    gap: hr.$hr-space-4;
+    align-items: stretch;
+    padding: hr.$hr-space-5 hr.$hr-space-6 hr.$hr-space-6;
+    justify-content: center;
+    background: hr.$hr-bg-canvas;
+}
+
+.nts-pdf-preview .prev-pdf,
+.nts-pdf-preview .next-pdf {
+    background-size: 18px 18px;
+    background-repeat: no-repeat;
+    background-position: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    margin-top: auto;
+    margin-bottom: auto;
+    border: 1px solid hr.$hr-border-pale;
+    border-radius: 50%;
+    background-color: hr.$hr-bg-surface;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    cursor: pointer;
+    align-self: center;
+    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+
+    &.pdf-nav-hidden {
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+    &:hover {
+        border-color: hr.$hr-border-light;
+        background-color: hr.$hr-bg-muted;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+    }
+
+    &:active {
+        transform: translateY(1px);
+    }
+
+    &:focus-visible {
+        outline: none;
+        border-color: hr.$hr-focus-input;
+        box-shadow: 0 0 0 3px hr.$hr-focus-input-ring;
+    }
+}
+
+.nts-pdf-preview .prev-pdf:not([style*='url'])::before,
+.nts-pdf-preview .prev-pdf[style*="url('')"]::before {
+    content: '‹';
+    display: block;
+    font-size: 22px;
+    line-height: 1;
+    color: hr.$hr-text-secondary;
+}
+
+.nts-pdf-preview .next-pdf:not([style*='url'])::before,
+.nts-pdf-preview .next-pdf[style*="url('')"]::before {
+    content: '›';
+    display: block;
+    font-size: 22px;
+    line-height: 1;
+    color: hr.$hr-text-secondary;
+}
+
+.nts-pdf-preview .pdf-container {
+    border: 1px solid hr.$hr-border-pale;
+    border-radius: hr.$hr-radius-xl;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    gap: hr.$hr-space-4;
+    flex: 1;
+    min-height: 0;
+    background-color: #525659;
+    padding: hr.$hr-space-5 hr.$hr-space-4 hr.$hr-space-5 hr.$hr-space-5;
+    box-sizing: border-box;
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.08);
+
+    &.is-rendering {
+        pointer-events: none;
+        cursor: wait;
+    }
+
+    @include hr-mixins.hr-scrollbar-inset-contained(
+        $important: true,
+        $thumb: rgba(255, 255, 255, 0.42),
+        $thumb-hover: rgba(255, 255, 255, 0.58),
+        $track-margin-y: 10px,
+        $track-margin-x: 4px
+    );
+}
+
+.nts-pdf-preview .pdf-page {
+    width: 100%;
+    border-radius: hr.$hr-radius-xs;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.22);
+}
+
+.nts-pdf-preview-wrapper .pdf-filename-tooltip {
+    position: fixed;
+    z-index: 100001;
+    background: hr.$hr-bg-surface;
+    border: 1px solid hr.$hr-border-control;
+    border-radius: hr.$hr-radius-md;
+    padding: hr.$hr-space-2 hr.$hr-space-3;
+    max-width: min(420px, calc(100vw - 24px));
+    font-size: hr.$hr-font-size-sm;
+    color: hr.$hr-text-primary;
+    box-shadow: hr.$hr-shadow-popup;
+    pointer-events: none;
+}

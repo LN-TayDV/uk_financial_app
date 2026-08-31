@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MAIN-GOV-01 — Chốt số kỳ · Wizard G5</title>
+  <link rel="stylesheet" href="../_shared/app-ui.css" />
+  <style>
+    .wiz-steps { display:flex; gap:0.5rem; margin:0.75rem 0 1rem; flex-wrap:wrap; }
+    .wiz-steps span {
+      padding:0.35rem 0.75rem; border-radius:999px; font-size:0.8rem;
+      background:var(--muted-bg, #eef1f5); color:#555;
+    }
+    .wiz-steps span.on { background:#1a5f4a; color:#fff; font-weight:600; }
+    .wiz-steps span.done { background:#c8e6d9; color:#0d3d2e; }
+    .panel { display:none; }
+    .panel.show { display:block; }
+    .matrix td.ok { color:#0d6b4c; font-weight:600; }
+    .matrix td.warn { color:#a35b00; font-weight:600; }
+    .matrix td.bad { color:#b00020; font-weight:600; }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="logo" href="../HOME-00/index.html">Decision Analytics<small>42 màn · UI mock</small></a>
+    <div class="nav-group">Hub</div>
+    <a class="nav-item" href="../HOME-00/index.html">HOME-00</a>
+    <div class="nav-group">APAR</div>
+    <a class="nav-item" href="../MAIN-APAR-01/index.html">MAIN-APAR-01</a>
+    <a class="nav-item" href="../MAIN-APAR-02/index.html">MAIN-APAR-02</a>
+    <div class="nav-group">Dòng tiền</div>
+    <a class="nav-item" href="../MAIN-CF-01/index.html">MAIN-CF-01</a>
+    <a class="nav-item" href="../MAIN-CF-02/index.html">MAIN-CF-02</a>
+    <a class="nav-item" href="../MAIN-CF-03/index.html">MAIN-CF-03</a>
+    <div class="nav-group">CFO</div>
+    <a class="nav-item" href="../MAIN-CFO-01/index.html">MAIN-CFO-01</a>
+    <a class="nav-item" href="../MAIN-CFO-02/index.html">MAIN-CFO-02</a>
+    <a class="nav-item" href="../MAIN-CFO-03/index.html">MAIN-CFO-03</a>
+    <a class="nav-item" href="../MAIN-CFO-04/index.html">MAIN-CFO-04</a>
+    <div class="nav-group">Nguồn dữ liệu</div>
+    <a class="nav-item" href="../MAIN-DATA-01/index.html">MAIN-DATA-01</a>
+    <a class="nav-item" href="../MAIN-DATA-02/index.html">MAIN-DATA-02</a>
+    <a class="nav-item" href="../MAIN-DATA-03/index.html">MAIN-DATA-03</a>
+    <a class="nav-item" href="../MAIN-DATA-04/index.html">MAIN-DATA-04</a>
+    <a class="nav-item" href="../MAIN-DATA-05/index.html">MAIN-DATA-05</a>
+    <a class="nav-item" href="../MAIN-DATA-06/index.html">MAIN-DATA-06</a>
+    <div class="nav-group">Công thức</div>
+    <a class="nav-item" href="../MAIN-FORM-01/index.html">MAIN-FORM-01</a>
+    <a class="nav-item" href="../MAIN-FORM-02/index.html">MAIN-FORM-02</a>
+    <div class="nav-group">Quản trị</div>
+    <a class="nav-item active" href="../MAIN-GOV-01/index.html">MAIN-GOV-01</a>
+    <a class="nav-item" href="../UI-EXPLAIN/index.html">UI-EXPLAIN</a>
+    <div class="nav-group">Đa kỳ</div>
+    <a class="nav-item" href="../MAIN-TS-01/index.html">MAIN-TS-01</a>
+    <a class="nav-item" href="../MAIN-TS-02/index.html">MAIN-TS-02</a>
+    <a class="nav-item" href="../MAIN-TS-03/index.html">MAIN-TS-03</a>
+    <div class="nav-group">Cài đặt</div>
+    <a class="nav-item" href="../SET-APAR-01/index.html">SET-APAR-01</a>
+    <a class="nav-item" href="../SET-CF-01/index.html">SET-CF-01</a>
+    <a class="nav-item" href="../SET-CF-02/index.html">SET-CF-02</a>
+    <a class="nav-item" href="../SET-CFO-01/index.html">SET-CFO-01</a>
+    <a class="nav-item" href="../SET-CFO-02/index.html">SET-CFO-02</a>
+    <a class="nav-item" href="../SET-DATA-01/index.html">SET-DATA-01</a>
+    <a class="nav-item" href="../SET-DATA-02/index.html">SET-DATA-02</a>
+    <a class="nav-item" href="../SET-DATA-03/index.html">SET-DATA-03</a>
+    <a class="nav-item" href="../SET-FORM-01/index.html">SET-FORM-01</a>
+    <a class="nav-item" href="../SET-FORM-02/index.html">SET-FORM-02</a>
+    <a class="nav-item" href="../SET-SYS-01/index.html">SET-SYS-01</a>
+    <a class="nav-item" href="../SET-SYS-02/index.html">SET-SYS-02</a>
+    <a class="nav-item" href="../SET-SYS-03/index.html">SET-SYS-03</a>
+    <a class="nav-item" href="../SET-SYS-04/index.html">SET-SYS-04</a>
+    <a class="nav-item" href="../SET-SYS-05/index.html">SET-SYS-05</a>
+    <a class="nav-item" href="../SET-SYS-07/index.html">SET-SYS-07</a>
+    <a class="nav-item" href="../SET-TS-01/index.html">SET-TS-01</a>
+    <a class="nav-item" href="../SET-TS-02/index.html">SET-TS-02</a>
+    <a class="nav-item" href="../index.html">Mục lục mocks</a>
+  </aside>
+  <div class="app">
+    <header class="topbar">
+      <div class="crumbs"><strong>Công ty TNHH Demo ABC</strong> · Quản trị → Chốt số kỳ</div>
+      <div class="right">
+        <span class="badge badge-muted">G5 wizard</span>
+        <span class="badge badge-cert">CERT / BULK</span>
+        <span>KTT</span>
+      </div>
+    </header>
+    <main class="content">
+      <div class="page-title">
+        <div>
+          <h1>Chốt số kỳ phân tích</h1>
+          <p>Một kỳ hoặc wizard dải kỳ (G5) — đóng băng KPI + mã CERT</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn" href="../MAIN-DATA-01/index.html">DATA-01</a>
+          <a class="btn" href="../MAIN-DATA-06/index.html">DATA-06</a>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab on" data-tab="single">Chốt một kỳ</button>
+        <button type="button" class="tab" data-tab="bulk">Wizard chốt dải kỳ · G5</button>
+      </div>
+
+      <!-- ===== Single ===== -->
+      <div id="panel-single" class="panel show">
+        <div class="period-bar">
+          <label>Kỳ chốt<select><option>2026-Q2</option><option>2026-Q1</option></select></label>
+          <span class="sep">·</span>
+          <span>Trạng thái:</span>
+          <label><input type="radio" name="st" checked /> Nháp</label>
+          <label><input type="radio" name="st" disabled /> Đã chốt</label>
+          <label><input type="radio" name="st" disabled /> Mở lại</label>
+        </div>
+
+        <div class="card">
+          <div class="card-h">Nguồn dữ liệu kỳ</div>
+          <div class="card-b">
+            <div class="btn-row">
+              <span class="badge badge-muted">BCTC v3</span>
+              <span class="badge badge-muted">AR v2</span>
+              <span class="badge badge-muted">AP v2</span>
+              <span class="badge badge-muted">NH v1</span>
+              <span class="badge badge-cert">WACC params OK</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:0.85rem">
+          <div class="card-h">Checklist bắt buộc</div>
+          <div class="card-b">
+            <ul class="check-list">
+              <li><input type="checkbox" checked disabled /> BCTC đủ field Dupont/Z</li>
+              <li><input type="checkbox" checked disabled /> AR/AP đã nạp</li>
+              <li><input type="checkbox" checked disabled /> NH cân tổng</li>
+              <li><input type="checkbox" checked disabled /> WACC params OK (paramHash)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:0.85rem">
+          <div class="card-h">KPI sẽ đóng băng (preview)</div>
+          <div class="card-b table-wrap">
+            <table class="data">
+              <thead>
+                <tr><th>Mã</th><th>Chỉ tiêu</th><th>Giá trị nháp</th><th>Đơn vị</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>#30</td><td>ROE</td><td>18,5%</td><td>%</td></tr>
+                <tr><td>#236</td><td>Altman Z-Score</td><td>2,84</td><td>điểm</td></tr>
+                <tr><td>#17</td><td>DSO</td><td>38</td><td>ngày</td></tr>
+                <tr><td>#19</td><td>DPO</td><td>42</td><td>ngày</td></tr>
+                <tr><td>#11</td><td>Current ratio</td><td>1,85</td><td>lần</td></tr>
+                <tr><td>#88</td><td>WACC</td><td>12,4%</td><td>%</td></tr>
+                <tr><td>#97</td><td>CCC</td><td>28</td><td>ngày</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="btn-row" style="margin-top:0.85rem">
+          <button class="btn btn-primary" type="button">Chốt số kỳ</button>
+          <button class="btn" type="button">Mở lại kỳ — lý do*</button>
+          <button class="btn" type="button">Xuất biên bản chốt PDF</button>
+        </div>
+        <div class="audit-line">
+          <strong>Audit:</strong> Chưa chốt · Nguồn 11/07/2026 · BCTC <code>a3f8…</code> ·
+          <em>nguyenvan.a@demo.vn</em>
+        </div>
+      </div>
+
+      <!-- ===== Bulk wizard G5 ===== -->
+      <div id="panel-bulk" class="panel">
+        <div class="wiz-steps" id="wiz-steps">
+          <span class="on" data-step-label="1">1 · Chọn dải</span>
+          <span data-step-label="2">2 · Ma trận sẵn sàng</span>
+          <span data-step-label="3">3 · Xác nhận &amp; chạy</span>
+        </div>
+
+        <div id="wiz-1" class="wiz-pane">
+          <div class="card">
+            <div class="card-h">Bước 1 — Chọn dải kỳ</div>
+            <div class="card-b">
+              <div class="period-bar">
+                <label>Grain
+                  <select id="grain"><option selected>Quý</option><option>Tháng</option></select>
+                </label>
+                <label>Từ kỳ
+                  <select><option selected>2024-Q3</option><option>2024-Q4</option></select>
+                </label>
+                <label>Đến kỳ
+                  <select><option selected>2026-Q2</option><option>2026-Q1</option></select>
+                </label>
+                <span class="badge badge-muted">= 8 kỳ</span>
+              </div>
+              <div class="btn-row" style="margin-top:0.75rem">
+                <button type="button" class="btn">Preset 8Q</button>
+                <button type="button" class="btn">12Q</button>
+                <button type="button" class="btn">4Q gần nhất</button>
+                <button type="button" class="btn">Theo DATA-06 spine</button>
+              </div>
+              <p style="margin:0.75rem 0 0;font-size:0.9rem;color:#555">
+                Deep-link mẫu: <code>?bulkFrom=2024-Q3&amp;bulkTo=2026-Q2</code>
+              </p>
+            </div>
+          </div>
+          <div class="btn-row" style="margin-top:0.85rem">
+            <button type="button" class="btn btn-primary" data-wiz="next">Tiếp → ma trận</button>
+          </div>
+        </div>
+
+        <div id="wiz-2" class="wiz-pane" style="display:none">
+          <div class="card">
+            <div class="card-h">Bước 2 — Ma trận sẵn sàng theo kỳ</div>
+            <div class="card-b table-wrap">
+              <table class="data matrix">
+                <thead>
+                  <tr>
+                    <th>Chọn</th><th>Kỳ</th><th>BCTC</th><th>AR/AP</th><th>NH</th><th>WACC</th>
+                    <th>Pack</th><th>Ghi chú</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><input type="checkbox" checked /></td>
+                    <td>2026-Q2</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td>
+                    <td><span class="badge badge-cert">Đủ</span></td><td>Sẽ chốt</td>
+                  </tr>
+                  <tr>
+                    <td><input type="checkbox" checked /></td>
+                    <td>2026-Q1</td><td class="ok">✓</td><td class="ok">✓</td><td class="warn">⚠</td><td class="ok">✓</td>
+                    <td><span class="badge badge-muted">Warn</span></td><td>Stale NH — cần AcceptStale</td>
+                  </tr>
+                  <tr>
+                    <td><input type="checkbox" checked /></td>
+                    <td>2025-Q4</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td>
+                    <td><span class="badge badge-cert">Đủ</span></td><td></td>
+                  </tr>
+                  <tr>
+                    <td><input type="checkbox" checked /></td>
+                    <td>2025-Q3</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td>
+                    <td><span class="badge badge-cert">Đủ</span></td><td></td>
+                  </tr>
+                  <tr>
+                    <td><input type="checkbox" disabled /></td>
+                    <td>2025-Q2</td><td class="ok">✓</td><td class="bad">✗</td><td class="ok">✓</td><td class="ok">✓</td>
+                    <td><span class="badge" style="background:#fde8e8;color:#b00020">Thiếu</span></td>
+                    <td>Bỏ qua · <a href="../MAIN-DATA-01/index.html">DATA-01</a></td>
+                  </tr>
+                  <tr>
+                    <td><input type="checkbox" checked /></td>
+                    <td>2025-Q1</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td>
+                    <td><span class="badge badge-cert">Đủ</span></td><td></td>
+                  </tr>
+                  <tr>
+                    <td><input type="checkbox" checked /></td>
+                    <td>2024-Q4</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td>
+                    <td><span class="badge badge-cert">Đủ</span></td><td></td>
+                  </tr>
+                  <tr>
+                    <td><input type="checkbox" checked /></td>
+                    <td>2024-Q3</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td>
+                    <td><span class="badge badge-cert">Đủ</span></td><td></td>
+                  </tr>
+                </tbody>
+              </table>
+              <p style="margin:0.75rem 0 0;font-size:0.9rem">
+                Tóm tắt: <strong>6 Đủ</strong> · <strong>1 Warn</strong> · <strong>1 bỏ qua (Thiếu)</strong>
+              </p>
+            </div>
+          </div>
+          <div class="btn-row" style="margin-top:0.85rem">
+            <button type="button" class="btn" data-wiz="prev">← Quay lại</button>
+            <button type="button" class="btn btn-primary" data-wiz="next">Tiếp — xác nhận</button>
+          </div>
+        </div>
+
+        <div id="wiz-3" class="wiz-pane" style="display:none">
+          <div class="card">
+            <div class="card-h">Bước 3 — Xác nhận &amp; chạy</div>
+            <div class="card-b">
+              <p>Sẽ chốt <strong>7 kỳ</strong> (6 Đủ + 1 Warn). Pack KPI: ROE · Z · DSO · DPO · Current · WACC · CCC #97.</p>
+              <label style="display:flex;gap:0.5rem;align-items:center;margin:0.75rem 0">
+                <input type="checkbox" checked /> Chấp nhận stale trên kỳ Warn (2026-Q1)
+              </label>
+              <div class="audit-line" style="margin:0.5rem 0">
+                JobId preview: <code>CERT-BULK-20260715-01</code> · Partial success OK (không rollback kỳ đã CERT)
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary" id="btn-bulk-run">Chốt hàng loạt</button>
+                <button type="button" class="btn">Xuất biên bản dải PDF</button>
+                <button type="button" class="btn">Mở lại dải — lý do*</button>
+              </div>
+              <div id="bulk-result" style="display:none;margin-top:1rem" class="card-b">
+                <p><strong>Kết quả:</strong> 7 kỳ đã chốt · 1 bỏ qua · 0 lỗi</p>
+                <ul style="margin:0.5rem 0 0;padding-left:1.25rem;font-size:0.9rem">
+                  <li>2026-Q2 → <span class="badge badge-cert">CERT-2026Q2-01</span></li>
+                  <li>2026-Q1 → <span class="badge badge-cert">CERT-2026Q1-01</span> (stale accepted)</li>
+                  <li>2025-Q2 → skipped (Thiếu AR)</li>
+                  <li>… (các kỳ còn lại OK)</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="btn-row" style="margin-top:0.85rem">
+            <button type="button" class="btn" data-wiz="prev">← Quay lại</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <a class="doc-link" href="./SPEC.md">SPEC.md</a>
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.tab');
+      var single = document.getElementById('panel-single');
+      var bulk = document.getElementById('panel-bulk');
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () {
+          tabs.forEach(function (x) { x.classList.remove('on'); });
+          t.classList.add('on');
+          var id = t.getAttribute('data-tab');
+          single.classList.toggle('show', id === 'single');
+          bulk.classList.toggle('show', id === 'bulk');
+        });
+      });
+
+      var step = 1;
+      function showStep(n) {
+        step = n;
+        [1, 2, 3].forEach(function (i) {
+          var pane = document.getElementById('wiz-' + i);
+          if (pane) pane.style.display = i === n ? 'block' : 'none';
+        });
+        document.querySelectorAll('#wiz-steps span').forEach(function (s) {
+          var sn = Number(s.getAttribute('data-step-label'));
+          s.classList.remove('on', 'done');
+          if (sn === n) s.classList.add('on');
+          else if (sn < n) s.classList.add('done');
+        });
+      }
+      document.querySelectorAll('[data-wiz]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var dir = b.getAttribute('data-wiz');
+          if (dir === 'next' && step < 3) showStep(step + 1);
+          if (dir === 'prev' && step > 1) showStep(step - 1);
+        });
+      });
+      var run = document.getElementById('btn-bulk-run');
+      if (run) {
+        run.addEventListener('click', function () {
+          var r = document.getElementById('bulk-result');
+          if (r) r.style.display = 'block';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
