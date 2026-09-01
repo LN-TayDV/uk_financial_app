@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 /**
  * MAIN-CF-04 — FX hedge · UK reading order, no decorative panels
  * Contract: chỉ bind field có trên Cf004A (cf004.a.vm.ts) — mọi array .map mặc định [].
@@ -30,10 +30,10 @@ function chiPhiHedgeDisplay(): number {
 }
 
 function applyNegativeTextColor(
-    grid: {features?: Record<string, unknown>[]; dataSource: Record<string, unknown>[]},
+    grid: { features?: Record<string, unknown>[]; dataSource: Record<string, unknown>[] },
     moneyKeys: string[],
 ): void {
-    const colorsTable: {rowId: string; columnKey: string; fg: string}[] = [];
+    const colorsTable: { rowId: string; columnKey: string; fg: string }[] = [];
     for (const row of grid.dataSource) {
         const rowId = String(row.id ?? '');
         if (!rowId) continue;
@@ -130,7 +130,7 @@ watch(
         class="cf004-a-page"
     >
         <!-- Đơn vị tiền tệ / hiển thị chi phối cả chart Tổng quan lẫn lưới Hợp đồng: criteria B1 cả màn. -->
-        <section class="cf004-a-criteria uk-app-criteria-strip cf-group-control" aria-label="Bộ lọc hiển thị">
+        <section aria-label="Bộ lọc hiển thị" class="cf004-a-criteria uk-app-criteria-strip cf-group-control">
             <div class="cf-group-control__fields cf004-a-criteria__fields">
                 <div class="uk-app-field cf004-a-field--donvi-tiente">
                     <nts-form-label text="Đơn vị tiền tệ"/>
@@ -155,15 +155,16 @@ watch(
 
         <nts-tab-panel v-model="vm.viewMode" :data-source="viewTabs" direction="vertical">
             <!-- DETAIL B2 — 4 KPI + hàng chart (SoT CF-003); cùng cột nhãn -->
-            <section v-if="vm.viewMode === 'overview'" class="cf-group-result cf004-a-overview" aria-label="Tổng quan hedge">
+            <section v-if="vm.viewMode === 'overview'" aria-label="Tổng quan hedge"
+                     class="cf-group-result cf004-a-overview">
                 <div class="uk-app-form-row cf004-a-kpi-row">
                     <nts-form-label text="Exposure ròng"/>
                     <div class="uk-app-value-cell">
                         <nts-number-editor
-                            :model-value="vm.toDisplayUsd(vm.exposureRong)"
-                            :enable="false"
                             :decimallength="vm.displayDecimals"
+                            :enable="false"
                             :grouplength="3"
+                            :model-value="vm.toDisplayUsd(vm.exposureRong)"
                             :symbol-char="vm.moneyUnitLabel"
                         />
                     </div>
@@ -172,9 +173,9 @@ watch(
                     <nts-form-label text="Hedge ratio"/>
                     <div class="uk-app-value-cell">
                         <nts-number-editor
-                            :model-value="vm.hedgeRatio"
-                            :enable="false"
                             :decimallength="1"
+                            :enable="false"
+                            :model-value="vm.hedgeRatio"
                             symbol-char="%"
                         />
                     </div>
@@ -183,10 +184,10 @@ watch(
                     <nts-form-label text="Chi phí hedge kỳ này"/>
                     <div class="uk-app-value-cell">
                         <nts-number-editor
-                            :model-value="chiPhiHedgeDisplay()"
-                            :enable="false"
                             :decimallength="vm.displayDecimals"
+                            :enable="false"
                             :grouplength="3"
+                            :model-value="chiPhiHedgeDisplay()"
                             :symbol-char="vm.moneyUnitLabel"
                         />
                     </div>
@@ -195,17 +196,17 @@ watch(
                     <nts-form-label text="Tỷ giá NHNN"/>
                     <div class="uk-app-value-cell cf004-a-value-with-unit">
                         <nts-number-editor
-                            :model-value="vm.tyGiaThamChieu"
-                            :enable="false"
                             :decimallength="0"
+                            :enable="false"
                             :grouplength="3"
+                            :model-value="vm.tyGiaThamChieu"
                             symbol-char="VND/USD"
                         />
                     </div>
                 </div>
             </section>
 
-            <section v-else class="cf-group-result" aria-label="Danh mục hợp đồng">
+            <section v-else aria-label="Danh mục hợp đồng" class="cf-group-result">
                 <ui-notification
                     v-if="vm.bannerMessage"
                     :message="vm.bannerMessage"
@@ -224,10 +225,10 @@ watch(
 
         <table-chart-modal
             v-model="exposureChartOpen"
-            title="Exposure ròng và đã hedge theo tháng"
             :option="vm.exposureChartOption"
             :width="880"
             chart-height="360px"
+            title="Exposure ròng và đã hedge theo tháng"
         />
 
         <template #actions>
@@ -241,10 +242,13 @@ watch(
                     />
                 </div>
                 <div class="fn-actions__support">
-                    <nts-link-button :action="() => vm.goToCashPosition()" direction="peer">Vị thế tiền mặt</nts-link-button>
-                    <nts-link-button :action="() => vm.goToForecast()" direction="peer">Dự báo dòng tiền</nts-link-button>
+                    <nts-link-button :action="() => vm.goToCashPosition()" direction="peer">Vị thế tiền mặt
+                    </nts-link-button>
+                    <nts-link-button :action="() => vm.goToForecast()" direction="peer">Dự báo dòng tiền
+                    </nts-link-button>
                     <nts-link-button :action="() => vm.goToB03Report()" direction="peer">Báo cáo B03</nts-link-button>
-                    <nts-link-button :action="() => vm.goToApprovedList()" direction="peer">TCTD được cấp phép</nts-link-button>
+                    <nts-link-button :action="() => vm.goToApprovedList()" direction="peer">TCTD được cấp phép
+                    </nts-link-button>
                 </div>
             </div>
         </template>

@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 /** Wave F · Pattern A · chart→Modal · nts-t-grid SoT — CAPEX roll-forward · explain→dialog */
 import {reactive, watch} from 'vue';
 import {createTGridOptions, fmtMoney, fmtNum, vmModel} from '@common/screen';
@@ -10,6 +10,7 @@ const explainOpen = vmModel(vm, 'explainOpen');
 const ROW_H = 30;
 const HEADER_H = 40;
 const HBAR = 18;
+
 function deskH(n: number): number {
     return ROW_H * Math.max(n, 1) + HEADER_H + HBAR;
 }
@@ -62,7 +63,7 @@ const rollGrid = reactive(
                 headerText: 'Δ QoQ',
                 width: 140,
                 formatter: (_v, row) => {
-                    const r = row as {deltaQoQAbs?: number | null; deltaQoQPct?: number | null};
+                    const r = row as { deltaQoQAbs?: number | null; deltaQoQPct?: number | null };
                     return formatDelta(r.deltaQoQAbs ?? null, r.deltaQoQPct ?? null);
                 },
             },
@@ -106,36 +107,43 @@ watch(
             </div>
         </template>
 
-        <app-shell-dialog v-model="explainOpen" title="Giải thích Khấu hao &amp; CAPEX" :width="560">
+        <app-shell-dialog v-model="explainOpen" :width="560" title="Giải thích Khấu hao &amp; CAPEX">
             <div class="cfo010-a-explain">
-                <p>Khấu hao = 3,0 tỷ/quý cố định trong toàn bộ 8 quý (giả định đường thẳng, không đổi theo thời gian, không có thanh lý).</p>
-                <p>CAPEX 2 kỳ thật (2026-Q1/Q2) = toàn bộ dòng "II. Lưu chuyển tiền từ hoạt động đầu tư" của Bộ BCTC (giả định không có hoạt động đầu tư nào khác ngoài mua sắm TSCĐ).</p>
-                <p><strong>Lưu ý:</strong> 3,0 tỷ/quý (~12 tỷ/năm) ở đây là baseline độc lập, KHÔNG cố khớp với "D&amp;A minh hoạ 3,0 tỷ/NĂM" đã dùng ở màn Buồng Chỉ huy Chiến lược (Tab APV) — chênh lệch có chủ đích giữa 2 baseline minh hoạ độc lập, không âm thầm hợp nhất.</p>
-                <p>Toàn bộ Nguyên giá/Hao mòn lũy kế 8 quý là số suy diễn (kiểm chứng khớp Net PP&amp;E thật 2 kỳ gần nhất), không phải dữ liệu quan sát trực tiếp.</p>
+                <p>Khấu hao = 3,0 tỷ/quý cố định trong toàn bộ 8 quý (giả định đường thẳng, không đổi theo thời gian,
+                    không có thanh lý).</p>
+                <p>CAPEX 2 kỳ thật (2026-Q1/Q2) = toàn bộ dòng "II. Lưu chuyển tiền từ hoạt động đầu tư" của Bộ BCTC
+                    (giả định không có hoạt động đầu tư nào khác ngoài mua sắm TSCĐ).</p>
+                <p><strong>Lưu ý:</strong> 3,0 tỷ/quý (~12 tỷ/năm) ở đây là baseline độc lập, KHÔNG cố khớp với "D&amp;A
+                    minh hoạ 3,0 tỷ/NĂM" đã dùng ở màn Buồng Chỉ huy Chiến lược (Tab APV) — chênh lệch có chủ đích giữa
+                    2 baseline minh hoạ độc lập, không âm thầm hợp nhất.</p>
+                <p>Toàn bộ Nguyên giá/Hao mòn lũy kế 8 quý là số suy diễn (kiểm chứng khớp Net PP&amp;E thật 2 kỳ gần
+                    nhất), không phải dữ liệu quan sát trực tiếp.</p>
             </div>
             <template #actions>
                 <nts-button text="Đóng" variant="primary" @click="explainOpen = false"/>
             </template>
         </app-shell-dialog>
 
-        <section class="cfo010-a-criteria uk-app-criteria-strip" aria-label="Kỳ">
+        <section aria-label="Kỳ" class="cfo010-a-criteria uk-app-criteria-strip">
             <p class="cfo010-a-criteria__meta" data-criteria-note>Ngày chốt {{ vm.asOf }}</p>
         </section>
 
         <template v-if="vm.hasData">
             <app-metric-strip-layout :columns="4">
                 <template #metrics>
-                    <app-metric-card label="CAPEX kỳ hiện tại" :value="formatMoneyCompact(vm.capexHienTai)" tone="neutral"/>
-                    <app-metric-card label="Net PP&E hiện tại" :value="formatMoneyCompact(vm.netPpeHienTai)" tone="neutral"/>
+                    <app-metric-card :value="formatMoneyCompact(vm.capexHienTai)" label="CAPEX kỳ hiện tại"
+                                     tone="neutral"/>
+                    <app-metric-card :value="formatMoneyCompact(vm.netPpeHienTai)" label="Net PP&E hiện tại"
+                                     tone="neutral"/>
                     <app-metric-card
-                        label="Hệ số tái đầu tư (CAPEX/Khấu hao)"
-                        :value="formatRatio(vm.heSoTaiDauTu)"
                         :tone="(vm.heSoTaiDauTu ?? 0) < 1 ? 'warn' : 'up'"
+                        :value="formatRatio(vm.heSoTaiDauTu)"
+                        label="Hệ số tái đầu tư (CAPEX/Khấu hao)"
                     />
                     <app-metric-card
-                        label="Δ Net PP&E QoQ"
-                        :value="formatDelta(vm.deltaNetPPEQoQ.abs, vm.deltaNetPPEQoQ.pct)"
                         :tone="(vm.deltaNetPPEQoQ.abs ?? 0) >= 0 ? 'up' : 'down'"
+                        :value="formatDelta(vm.deltaNetPPEQoQ.abs, vm.deltaNetPPEQoQ.pct)"
+                        label="Δ Net PP&E QoQ"
                     />
                 </template>
             </app-metric-strip-layout>
@@ -161,7 +169,9 @@ watch(
         </template>
 
         <section v-else class="cfo010-a-card cfo010-a-empty">
-            <p>Chưa nạp dữ liệu tài sản cố định. <nts-button-link text="Nguồn dữ liệu" @click="() => vm.goToDataSource()"/></p>
+            <p>Chưa nạp dữ liệu tài sản cố định.
+                <nts-button-link text="Nguồn dữ liệu" @click="() => vm.goToDataSource()"/>
+            </p>
         </section>
     </app-page-layout>
 </template>

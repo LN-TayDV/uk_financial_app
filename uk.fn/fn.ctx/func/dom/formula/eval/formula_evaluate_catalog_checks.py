@@ -4,7 +4,6 @@ from __future__ import annotations
 from collections import defaultdict
 from typing import Dict, List
 
-from func.dom.formula.formula_errors import FormulaErrors
 from func.dom.formula.eval.formula_eval_test_support import FormulaEvalTestSupport
 from func.dom.formula.eval.formula_evaluate_engine import FormulaEvaluateEngine
 from func.dom.formula.eval.formula_evaluate_golden_cases import FormulaEvaluateGoldenCases
@@ -16,6 +15,7 @@ from func.dom.formula.eval.formula_extended_golden_cases import FormulaExtendedG
 from func.dom.formula.eval.formula_review_group_golden_cases import (
     FormulaReviewGroupGoldenCases,
 )
+from func.dom.formula.formula_errors import FormulaErrors
 
 
 class FormulaEvaluateCatalogChecks:
@@ -38,10 +38,10 @@ class FormulaEvaluateCatalogChecks:
         if fail_on_smoke:
             bad: List[FormulaEvalTestSupport.SmokeOutcome] = []
             for kind in (
-                FormulaEvalTestSupport.OutcomeKind.SPEC_DEFECT,
-                FormulaEvalTestSupport.OutcomeKind.USER_VALIDATION,
-                FormulaEvalTestSupport.OutcomeKind.UNSUPPORTED,
-                FormulaEvalTestSupport.OutcomeKind.UNEXPECTED,
+                    FormulaEvalTestSupport.OutcomeKind.SPEC_DEFECT,
+                    FormulaEvalTestSupport.OutcomeKind.USER_VALIDATION,
+                    FormulaEvalTestSupport.OutcomeKind.UNSUPPORTED,
+                    FormulaEvalTestSupport.OutcomeKind.UNEXPECTED,
             ):
                 bad.extend(report.get(kind, []))
             if bad:

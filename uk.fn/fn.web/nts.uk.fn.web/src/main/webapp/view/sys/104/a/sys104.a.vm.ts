@@ -56,22 +56,19 @@ export class Sys104A extends ScreenModel {
     // TODO BE: nạp từ API GET /settings/sys/permissions khi có backend — hiện mock cố định
     readonly matrix = ref<Sys104MatrixRow[]>(buildDefaultMatrix());
     readonly errorMessage = ref<string | null>(null);
-
-    private readonly defaultMatrix: Sys104MatrixRow[] = buildDefaultMatrix();
-    private originalMatrix: Sys104MatrixRow[] = buildDefaultMatrix();
-
-    readonly roles: {key: PermissionRole; label: string}[] = [
+    readonly roles: { key: PermissionRole; label: string }[] = [
         {key: 'ktt', label: 'KTT'},
         {key: 'cfo', label: 'CFO'},
         {key: 'gd', label: 'GD'},
         {key: 'qtv', label: 'QTV'},
     ];
-
-    readonly levelOptions: {value: PermissionLevel; text: string}[] = [
+    readonly levelOptions: { value: PermissionLevel; text: string }[] = [
         {value: 'khong', text: 'Không'},
         {value: 'xem', text: 'Xem'},
         {value: 'cauhinh', text: 'Cấu hình'},
     ];
+    private readonly defaultMatrix: Sys104MatrixRow[] = buildDefaultMatrix();
+    private originalMatrix: Sys104MatrixRow[] = buildDefaultMatrix();
 
     init(): void {
     }

@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 import {ref} from 'vue';
 import {formatMoneyCompact} from 'nts.uk.vue.web';
 import {formulaProvenanceNote} from '../../../_shared/provenance-note';
@@ -20,15 +20,17 @@ const explainOpen = ref(false);
                     <nts-button text="Giải thích" @click="() => (explainOpen = true)"/>
                 </div>
                 <div class="fn-actions__support">
-                    <nts-button-link v-if="vm.activeTab === 'co-tuc'" text="↔ Xem giả định tăng trưởng" @click="() => vm.goToGrowthPlan()"/>
+                    <nts-button-link v-if="vm.activeTab === 'co-tuc'" text="↔ Xem giả định tăng trưởng"
+                                     @click="() => vm.goToGrowthPlan()"/>
                 </div>
             </div>
         </template>
 
-        <app-shell-dialog v-model="explainOpen" title="Giải thích cổ tức / phát hành" :width="560">
+        <app-shell-dialog v-model="explainOpen" :width="560" title="Giải thích cổ tức / phát hành">
             <p>
                 Cổ tức đề xuất = phần lợi nhuận sau thuế còn lại sau khi đã giữ đủ vốn cho các dự án đã duyệt.
-                Giá tham chiếu Gordon chỉ dùng làm 1 điểm neo khi so sánh giá mua lại/phát hành, không thay thế định giá đầy đủ.
+                Giá tham chiếu Gordon chỉ dùng làm 1 điểm neo khi so sánh giá mua lại/phát hành, không thay thế định giá
+                đầy đủ.
             </p>
             <template #actions>
                 <nts-button text="Đóng" variant="primary" @click="explainOpen = false"/>
@@ -41,14 +43,17 @@ const explainOpen = ref(false);
             <div v-if="vm.activeTab === 'co-tuc'" class="cfo009-a-panel">
                 <app-metric-strip-layout :columns="3">
                     <template #metrics>
-                        <app-metric-card label="LNST kỳ này" :value="formatMoneyCompact(vm.lnst)" tone="neutral"/>
-                        <app-metric-card label="Lợi nhuận giữ lại" :value="formatMoneyCompact(vm.loiNhuanGiuLai)" tone="neutral"/>
-                        <app-metric-card label="Cổ tức đề xuất (residual)" :value="formatMoneyCompact(vm.coTucPhanDu)" tone="up"/>
+                        <app-metric-card :value="formatMoneyCompact(vm.lnst)" label="LNST kỳ này" tone="neutral"/>
+                        <app-metric-card :value="formatMoneyCompact(vm.loiNhuanGiuLai)" label="Lợi nhuận giữ lại"
+                                         tone="neutral"/>
+                        <app-metric-card :value="formatMoneyCompact(vm.coTucPhanDu)" label="Cổ tức đề xuất (residual)"
+                                         tone="up"/>
                     </template>
                 </app-metric-strip-layout>
 
                 <p v-if="vm.khacChinhSach" class="cfo009-a-banner cfo009-a-banner--warn">
-                    Khác chính sách hiện hành (chi trả {{ vm.d }}% ⇒ {{ vm.coTucTheoChinhSach.toLocaleString('vi-VN') }} ₫) —
+                    Khác chính sách hiện hành (chi trả {{ vm.d }}% ⇒ {{ vm.coTucTheoChinhSach.toLocaleString('vi-VN') }}
+                    ₫) —
                     không tự động ghi đè chính sách đang chọn.
                 </p>
 
@@ -72,37 +77,40 @@ const explainOpen = ref(false);
                     <div class="cfo009-a-table-wrap">
                         <table class="cfo009-a-table">
                             <thead>
-                                <tr>
-                                    <th></th>
-                                    <th>Phương án A — Cổ tức tiền mặt</th>
-                                    <th>Phương án B — Mua lại cổ phần</th>
-                                </tr>
+                            <tr>
+                                <th></th>
+                                <th>Phương án A — Cổ tức tiền mặt</th>
+                                <th>Phương án B — Mua lại cổ phần</th>
+                            </tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <td>Số tiền chi</td>
-                                    <td>{{ vm.coTucPhanDu.toLocaleString('vi-VN') }} ₫</td>
-                                    <td>{{ vm.tongChiMuaLai.toLocaleString('vi-VN') }} ₫</td>
-                                </tr>
-                                <tr>
-                                    <td>Số lượng CP</td>
-                                    <td>—</td>
-                                    <td>
-                                        <nts-number-editor v-model="vm.soLuongCPMuaLai" :min="0" @change="() => vm.validateSoLuongMuaLai()"/>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>Giá mua lại</td>
-                                    <td>—</td>
-                                    <td><nts-number-editor v-model="vm.giaMuaLai" :min="0" symbol-char="₫/CP"/></td>
-                                </tr>
-                                <tr>
-                                    <td>% vốn điều lệ</td>
-                                    <td>—</td>
-                                    <td :class="vm.vuotTranMuaLai ? 'cfo009-a-danger' : ''">
-                                        {{ vm.tyLeMuaLaiNhap.toFixed(2) }}% (tối đa {{ vm.tyLeMuaLaiToiDa }}%)
-                                    </td>
-                                </tr>
+                            <tr>
+                                <td>Số tiền chi</td>
+                                <td>{{ vm.coTucPhanDu.toLocaleString('vi-VN') }} ₫</td>
+                                <td>{{ vm.tongChiMuaLai.toLocaleString('vi-VN') }} ₫</td>
+                            </tr>
+                            <tr>
+                                <td>Số lượng CP</td>
+                                <td>—</td>
+                                <td>
+                                    <nts-number-editor v-model="vm.soLuongCPMuaLai" :min="0"
+                                                       @change="() => vm.validateSoLuongMuaLai()"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Giá mua lại</td>
+                                <td>—</td>
+                                <td>
+                                    <nts-number-editor v-model="vm.giaMuaLai" :min="0" symbol-char="₫/CP"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>% vốn điều lệ</td>
+                                <td>—</td>
+                                <td :class="vm.vuotTranMuaLai ? 'cfo009-a-danger' : ''">
+                                    {{ vm.tyLeMuaLaiNhap.toFixed(2) }}% (tối đa {{ vm.tyLeMuaLaiToiDa }}%)
+                                </td>
+                            </tr>
                             </tbody>
                         </table>
                     </div>
@@ -151,13 +159,13 @@ const explainOpen = ref(false);
                         </div>
                         <div class="cfo009-a-field">
                             <nts-form-label text="Tăng trưởng dài hạn (g)"/>
-                            <nts-number-editor v-model="vm.g" :min="0" :max="100" :decimallength="1"/>
+                            <nts-number-editor v-model="vm.g" :decimallength="1" :max="100" :min="0"/>
                         </div>
                     </div>
                     <app-metric-card
-                        label="Giá tham chiếu (P0)"
-                        :value="vm.gordonHopLe ? vm.giaThamChieu.toFixed(0) + ' ₫/CP' : 'N/A'"
                         :tone="vm.gordonHopLe ? 'up' : 'warn'"
+                        :value="vm.gordonHopLe ? vm.giaThamChieu.toFixed(0) + ' ₫/CP' : 'N/A'"
+                        label="Giá tham chiếu (P0)"
                     />
                     <ui-notification
                         v-if="!vm.gordonHopLe"
@@ -167,7 +175,8 @@ const explainOpen = ref(false);
                     <p class="uk-app-form-row">
                         <nts-form-label text="Giá tham chiếu Gordon"/>
                         <nts-help-button position="right center">
-                            Chỉ dùng làm 1 điểm tham chiếu giá mua lại/phát hành — không mở rộng thành công cụ định giá đầy đủ.
+                            Chỉ dùng làm 1 điểm tham chiếu giá mua lại/phát hành — không mở rộng thành công cụ định giá
+                            đầy đủ.
                         </nts-help-button>
                     </p>
                 </section>
@@ -175,7 +184,7 @@ const explainOpen = ref(false);
             </div>
         </nts-tab-panel>
 
-        <nts-dialog v-model="vm.modalOpen" title="Xác nhận điều kiện mua lại cổ phần (VB-16)" :width="480">
+        <nts-dialog v-model="vm.modalOpen" :width="480" title="Xác nhận điều kiện mua lại cổ phần (VB-16)">
             <div class="cfo009-a-modal-body">
                 <ul class="cfo009-a-checklist">
                     <li v-for="c in vm.dieuKienVB16" :key="c.label">
@@ -184,8 +193,8 @@ const explainOpen = ref(false);
                 </ul>
                 <div class="cfo009-a-modal-actions">
                     <nts-button-link
-                        text="Xác nhận đủ điều kiện"
                         :disabled="!vm.duDieuKienVB16"
+                        text="Xác nhận đủ điều kiện"
                         @click="() => vm.xacNhanDuDieuKien()"
                     />
                     <nts-button text="Hủy" @click="() => vm.closeVB16Modal()"/>

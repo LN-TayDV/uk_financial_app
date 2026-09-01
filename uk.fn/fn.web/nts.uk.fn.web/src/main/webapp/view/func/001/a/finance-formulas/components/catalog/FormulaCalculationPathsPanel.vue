@@ -1,11 +1,7 @@
 <script lang="ts" setup>
 import {computed, ref, watch} from 'vue';
-import {
-    pathGroupListLabel,
-    pathListLabel,
-} from '@view/func/001/a/finance-formulas/utils/formula-path-list-labels';
-import FormulaPathPyramidView
-    from '@view/func/001/a/finance-formulas/components/catalog/FormulaPathPyramidView.vue';
+import {pathGroupListLabel, pathListLabel,} from '@view/func/001/a/finance-formulas/utils/formula-path-list-labels';
+import FormulaPathPyramidView from '@view/func/001/a/finance-formulas/components/catalog/FormulaPathPyramidView.vue';
 import FormulaPathStepModal from '@view/func/001/a/finance-formulas/components/catalog/FormulaPathStepModal.vue';
 import FormulaIdentityBlock from '@view/func/001/a/finance-formulas/components/identity/FormulaIdentityBlock.vue';
 import {

@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 /**
  * SET-DATA-02 — MD + pack rules · RULE 1.1 buttons-only #actions · criteria strip
  */
@@ -116,14 +116,14 @@ watch(
                     <template v-if="vm.activeTab === 'map'">
                         <nts-button text="Import map" @click="() => vm.importMap()"/>
                         <nts-button
+                            :disabled="vm.selectedId === null && !vm.isNew"
                             text="Lưu"
                             variant="primary"
-                            :disabled="vm.selectedId === null && !vm.isNew"
                             @click="() => vm.saveMapping()"
                         />
                         <nts-button
-                            text="Hủy"
                             :disabled="vm.selectedId === null && !vm.isNew"
+                            text="Hủy"
                             @click="() => vm.cancelEdit()"
                         />
                     </template>
@@ -132,7 +132,7 @@ watch(
             </div>
         </template>
 
-        <section class="data102-a-criteria uk-app-criteria-strip" aria-label="Chế độ mapping">
+        <section aria-label="Chế độ mapping" class="data102-a-criteria uk-app-criteria-strip">
             <p class="data102-a-criteria__meta" data-criteria-note>Chế độ kế toán: {{ vm.cheDoKeToan }}</p>
             <nts-checkbox v-model="vm.choPhepTinhWCTuCA_CL" text="Cho phép tính WC từ CA−CL"/>
         </section>
@@ -141,7 +141,7 @@ watch(
 
         <nts-tab-panel v-model="vm.activeTab" :data-source="vm.tabs" direction="horizontal">
             <div v-if="vm.activeTab === 'map'" class="data102-a-panel">
-                <app-master-detail-layout class="data102-a-master-detail" :master-width="420">
+                <app-master-detail-layout :master-width="420" class="data102-a-master-detail">
                     <template #master>
                         <p v-if="vm.hasNoMapping" class="data102-a-empty">Chưa có mapping — import có thể lỗi cột.</p>
                         <div v-else class="uk-app-grid-host data102-a-master-host">
@@ -164,7 +164,7 @@ watch(
                                 storage-key="data102-error"
                             />
                             <div class="uk-app-form-row">
-                                <nts-form-label text="Mã nội bộ" required/>
+                                <nts-form-label required text="Mã nội bộ"/>
                                 <div class="uk-app-value-cell">
                                     <nts-text-editor v-model="vm.form.maNoiBo"/>
                                 </div>
@@ -176,7 +176,7 @@ watch(
                                 </div>
                             </div>
                             <div class="uk-app-form-row">
-                                <nts-form-label text="Cột file" required/>
+                                <nts-form-label required text="Cột file"/>
                                 <div class="uk-app-value-cell">
                                     <nts-text-editor v-model="vm.form.cotFile"/>
                                 </div>

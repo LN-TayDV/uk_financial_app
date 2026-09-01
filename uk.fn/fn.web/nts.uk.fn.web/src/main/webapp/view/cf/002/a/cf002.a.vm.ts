@@ -49,7 +49,7 @@ const SCENARIO_LABELS: Record<KichBanKey, string> = {
     thantrong: 'Thận trọng',
 };
 
-const SCENARIO_FACTORS: Record<KichBanKey, {thu: number; chi: number}> = {
+const SCENARIO_FACTORS: Record<KichBanKey, { thu: number; chi: number }> = {
     coso: {thu: 1, chi: 1},
     lacquan: {thu: 1.1, chi: 0.95},
     thantrong: {thu: 0.85, chi: 1.08},
@@ -78,7 +78,7 @@ const ACTUAL_12_THANG: Cf002MonthActual[] = [
     {thang: '2026-06', soDuTrungBinh: 15.4, thieuHutXauNhat: 0.41},
 ];
 
-function buildWeekLabel(index: number, start: Date): {tuan: string; ngay: string} {
+function buildWeekLabel(index: number, start: Date): { tuan: string; ngay: string } {
     const from = new Date(start);
     from.setDate(from.getDate() + index * 7);
     const to = new Date(from);
@@ -124,7 +124,13 @@ export class Cf002A extends ScreenModel {
         xAxis: {type: 'category', data: this.weeklyRows.value.map((r) => r.tuan)},
         yAxis: {type: 'value', name: 'tỷ'},
         series: [
-            {name: 'Số dư cuối tuần', type: 'line', data: this.weeklyRows.value.map((r) => r.soDuCuoi), smooth: true, areaStyle: {opacity: 0.08}},
+            {
+                name: 'Số dư cuối tuần',
+                type: 'line',
+                data: this.weeklyRows.value.map((r) => r.soDuCuoi),
+                smooth: true,
+                areaStyle: {opacity: 0.08}
+            },
             {
                 name: 'Ngưỡng an toàn',
                 type: 'line',

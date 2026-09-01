@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from collections import Counter
 from dataclasses import dataclass
-from typing import List, Optional, Sequence
+from typing import List, Optional
 
 from func.dom.formula.path.formula_data_source_kind import FormulaDataSourceKind
 from func.dom.formula.path.formula_path_engine import FormulaPathEngine

@@ -28,7 +28,8 @@ export class Data002B extends ScreenModal<Data002BParams, Data002BResult> {
         if (p) this.accept.value = p;
     }
 
-    destroy(): void {}
+    destroy(): void {
+    }
 
     onUploadFinished(): void {
         /* filename bound via v-model */

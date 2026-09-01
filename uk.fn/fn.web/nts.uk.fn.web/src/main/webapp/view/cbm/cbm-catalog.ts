@@ -34,7 +34,7 @@ export type CatalogScreen = {
 
 export type CbmCatalog = {
     schemaVersion: string;
-    fleet: Array<{path: string; code: string; title: string; titleEn?: string; role: string}>;
+    fleet: Array<{ path: string; code: string; title: string; titleEn?: string; role: string }>;
     screens: CatalogScreen[];
     sheetCount: number;
     wavePlan?: string[];

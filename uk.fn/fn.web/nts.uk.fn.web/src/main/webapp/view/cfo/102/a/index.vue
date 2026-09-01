@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 /**
  * SET-CFO-02 — MD covenant · Phase 2 P1: nts-t-grid (CF101 / DATA101 SoT)
  */
@@ -83,20 +83,20 @@ watch(
                 <div class="fn-actions__main">
                     <nts-button text="Thêm covenant" @click="() => vm.addNew()"/>
                     <nts-button
+                        :disabled="vm.selectedId === null && !vm.isNew"
                         text="Lưu"
                         variant="primary"
-                        :disabled="vm.selectedId === null && !vm.isNew"
                         @click="() => vm.saveCovenant()"
                     />
                     <nts-button
-                        text="Hủy"
                         :disabled="vm.selectedId === null && !vm.isNew"
+                        text="Hủy"
                         @click="() => vm.cancelEdit()"
                     />
                     <nts-button
+                        :disabled="!vm.selectedId"
                         text="Xóa"
                         variant="danger"
-                        :disabled="!vm.selectedId"
                         @click="() => vm.selectedId && vm.deleteCovenant(vm.selectedId)"
                     />
                 </div>
@@ -146,7 +146,7 @@ watch(
                     />
 
                     <div class="uk-app-form-row">
-                        <nts-form-label text="Ngân hàng cho vay" required/>
+                        <nts-form-label required text="Ngân hàng cho vay"/>
                         <div class="uk-app-value-cell">
                             <nts-combo-box
                                 v-model="vm.form.tenNganHangVay"
@@ -157,37 +157,41 @@ watch(
                         </div>
                     </div>
                     <div class="uk-app-form-row">
-                        <nts-form-label text="ICR tối thiểu" required/>
+                        <nts-form-label required text="ICR tối thiểu"/>
                         <div class="uk-app-value-cell">
-                            <nts-number-editor v-model="vm.form.icrToiThieu" :min="0" :max="20" :decimallength="2"/>
+                            <nts-number-editor v-model="vm.form.icrToiThieu" :decimallength="2" :max="20" :min="0"/>
                         </div>
                     </div>
                     <div class="uk-app-form-row">
-                        <nts-form-label text="Nợ/EBITDA tối đa" required/>
+                        <nts-form-label required text="Nợ/EBITDA tối đa"/>
                         <div class="uk-app-value-cell">
-                            <nts-number-editor v-model="vm.form.noTrenEBITDAToiDa" :min="0" :max="20" :decimallength="2"/>
+                            <nts-number-editor v-model="vm.form.noTrenEBITDAToiDa" :decimallength="2" :max="20"
+                                               :min="0"/>
                         </div>
                     </div>
                     <div class="uk-app-form-row">
-                        <nts-form-label text="DSCR tối thiểu" required/>
+                        <nts-form-label required text="DSCR tối thiểu"/>
                         <div class="uk-app-value-cell">
-                            <nts-number-editor v-model="vm.form.dscrToiThieu" :min="0" :max="20" :decimallength="2"/>
+                            <nts-number-editor v-model="vm.form.dscrToiThieu" :decimallength="2" :max="20" :min="0"/>
                         </div>
                     </div>
                     <div class="uk-app-form-row">
                         <nts-form-label text="Ngưỡng cảnh báo (%)"/>
                         <div class="uk-app-value-cell">
-                            <nts-number-editor v-model="vm.form.nguongCanhBao" :min="0" :max="100" :decimallength="0"/>
+                            <nts-number-editor v-model="vm.form.nguongCanhBao" :decimallength="0" :max="100" :min="0"/>
                         </div>
                     </div>
                     <div class="uk-app-form-row">
                         <nts-form-label text="Tỷ lệ tổn thất khi vỡ nợ — LGD (%)"/>
                         <div class="uk-app-value-cell">
-                            <nts-number-editor v-model="vm.form.tyLeTonThatVoNo" :min="0" :max="100" :decimallength="0"/>
+                            <nts-number-editor v-model="vm.form.tyLeTonThatVoNo" :decimallength="0" :max="100"
+                                               :min="0"/>
                         </div>
                     </div>
                 </div>
-                <section v-else class="cfo102-a-detail-empty">← Chọn 1 dòng trong danh sách để sửa, hoặc bấm "Thêm covenant".</section>
+                <section v-else class="cfo102-a-detail-empty">← Chọn 1 dòng trong danh sách để sửa, hoặc bấm "Thêm
+                    covenant".
+                </section>
             </template>
         </app-master-detail-layout>
     </app-page-layout>

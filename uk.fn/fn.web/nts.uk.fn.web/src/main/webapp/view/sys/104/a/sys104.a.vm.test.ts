@@ -12,10 +12,14 @@ import {setDialogService} from 'nts.uk.vue.web';
 import {Sys104A} from './sys104.a.vm';
 
 setDialogService({
-    info: async () => {},
-    caution: async () => {},
-    error: async () => {},
-    alertError: async () => {},
+    info: async () => {
+    },
+    caution: async () => {
+    },
+    error: async () => {
+    },
+    alertError: async () => {
+    },
     confirm: async () => true,
 });
 

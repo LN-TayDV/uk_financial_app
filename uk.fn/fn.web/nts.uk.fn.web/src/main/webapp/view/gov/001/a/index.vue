@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 /**
  * GOV001_A — Pattern D+H (workbench chốt một kỳ + wizard tab)
  * Matrix readiness = Pattern K fragment only inside H wizard step 2 — not whole-screen K.
@@ -52,15 +52,15 @@ function onMatrixSelectionChange(next: unknown): void {
                 <div class="fn-actions__main">
                     <nts-button text="Xuất biên bản PDF" @click="() => vm.exportSinglePdf()"/>
                     <nts-button
-                        text="Mở lại — lý do*"
                         :disabled="vm.selectedStatus !== 'Đã chốt'"
+                        text="Mở lại — lý do*"
                         @click="() => vm.openReopenSingle()"
                     />
                     <nts-button
-                        text="Chốt số kỳ"
-                        variant="primary"
                         :disabled="vm.hasBlockingChecklist || vm.actionLoading"
                         :title="vm.hasBlockingChecklist ? 'Chưa đủ dữ liệu để chốt' : ''"
+                        text="Chốt số kỳ"
+                        variant="primary"
                         @click="() => vm.certifySingle()"
                     />
                 </div>
@@ -73,15 +73,15 @@ function onMatrixSelectionChange(next: unknown): void {
             <div v-else class="fn-actions fn-actions--halves">
                 <div class="fn-actions__main">
                     <nts-button
+                        :disabled="!vm.hasEligibleWizardPeriod || vm.wizardStep < 2 || vm.actionLoading"
                         text="Chốt hàng loạt"
                         variant="primary"
-                        :disabled="!vm.hasEligibleWizardPeriod || vm.wizardStep < 2 || vm.actionLoading"
                         @click="() => vm.runBulkCertify()"
                     />
                     <nts-button text="Xuất biên bản dải PDF" @click="() => vm.exportBulkPdf()"/>
                     <nts-button
-                        text="Mở lại dải — lý do*"
                         :disabled="!vm.lastBulkResult || vm.lastBulkResult.succeeded.length === 0"
+                        text="Mở lại dải — lý do*"
                         @click="() => vm.openReopenBulk()"
                     />
                 </div>
@@ -91,7 +91,7 @@ function onMatrixSelectionChange(next: unknown): void {
 
         <nts-tab-panel v-model="vm.activeTab" :data-source="[...vm.tabs]" direction="vertical">
             <template v-if="vm.activeTab === 'single'">
-                <section class="gov001-a-criteria uk-app-criteria-strip" aria-label="Kỳ chốt">
+                <section aria-label="Kỳ chốt" class="gov001-a-criteria uk-app-criteria-strip">
                     <div class="gov001-a-criteria__field">
                         <nts-form-label text="Kỳ chốt"/>
                         <nts-combo-box
@@ -102,7 +102,8 @@ function onMatrixSelectionChange(next: unknown): void {
                         />
                     </div>
                     <nts-help-button position="right center">
-                        Chọn kỳ để xem checklist, KPI đóng băng và nhật ký chốt. Criteria nằm trong nội dung — không trên thanh lệnh.
+                        Chọn kỳ để xem checklist, KPI đóng băng và nhật ký chốt. Criteria nằm trong nội dung — không
+                        trên thanh lệnh.
                     </nts-help-button>
                 </section>
 
@@ -110,13 +111,17 @@ function onMatrixSelectionChange(next: unknown): void {
                     Đang tải trạng thái chứng nhận thật từ InsightService…
                 </p>
                 <p v-else-if="vm.realStatusError" class="gov001-a-provenance-note gov001-a-provenance-note--error">
-                    Không tải được trạng thái thật từ backend: {{ vm.realStatusError }} — dữ liệu hiển thị dưới đây có thể chưa đồng bộ.
+                    Không tải được trạng thái thật từ backend: {{ vm.realStatusError }} — dữ liệu hiển thị dưới đây có
+                    thể chưa đồng bộ.
                 </p>
                 <p v-else-if="!vm.hasRealBackendData" class="gov001-a-provenance-note gov001-a-provenance-note--warn">
-                    Kỳ {{ vm.selectedPeriodId }} chưa có dữ liệu trên InsightService (backend thật) — mọi thao tác Chốt/Mở lại cho kỳ này sẽ bị backend từ chối.
+                    Kỳ {{ vm.selectedPeriodId }} chưa có dữ liệu trên InsightService (backend thật) — mọi thao tác
+                    Chốt/Mở lại cho kỳ này sẽ bị backend từ chối.
                 </p>
                 <p v-else class="gov001-a-provenance-note gov001-a-provenance-note--ok">
-                    Trạng thái chứng nhận của kỳ {{ vm.selectedPeriodId }} là dữ liệu thật, đọc trực tiếp từ InsightService (nội dung nền hiện là seed/demo, chưa phải BCTC sản xuất — xem REAL_DATA_READINESS_REASSESSMENT.md).
+                    Trạng thái chứng nhận của kỳ {{ vm.selectedPeriodId }} là dữ liệu thật, đọc trực tiếp từ
+                    InsightService (nội dung nền hiện là seed/demo, chưa phải BCTC sản xuất — xem
+                    REAL_DATA_READINESS_REASSESSMENT.md).
                 </p>
 
                 <app-approval-layout
@@ -155,8 +160,8 @@ function onMatrixSelectionChange(next: unknown): void {
                         </ul>
                         <ui-notification
                             v-if="vm.hasBlockingChecklist"
-                            message="Chưa đủ dữ liệu để chốt. Xem ma trận sẵn sàng tại Trung tâm dữ liệu."
                             :storage-key="`gov001-blocking-${vm.selectedPeriodId}`"
+                            message="Chưa đủ dữ liệu để chốt. Xem ma trận sẵn sàng tại Trung tâm dữ liệu."
                         />
                         <ui-notification
                             v-else-if="vm.selectedStatus === 'Đã chốt'"
@@ -190,9 +195,9 @@ function onMatrixSelectionChange(next: unknown): void {
                     <div class="gov001-a-reopen-panel__actions">
                         <nts-button text="Hủy" @click="() => vm.cancelReopen()"/>
                         <nts-button
+                            :disabled="!vm.reopenReason.trim() || vm.actionLoading"
                             text="Xác nhận mở lại"
                             variant="primary"
-                            :disabled="!vm.reopenReason.trim() || vm.actionLoading"
                             @click="() => vm.confirmReopen()"
                         />
                     </div>
@@ -238,7 +243,7 @@ function onMatrixSelectionChange(next: unknown): void {
                                     />
                                 </div>
                             </div>
-                            <div class="gov001-a-preset-row" aria-label="Preset dải kỳ">
+                            <div aria-label="Preset dải kỳ" class="gov001-a-preset-row">
                                 <nts-button text="8Q" @click="() => vm.applyPreset('8Q')"/>
                                 <nts-button text="12Q" @click="() => vm.applyPreset('12Q')"/>
                                 <nts-button text="4Q gần nhất" @click="() => vm.applyPreset('4Q')"/>
@@ -264,13 +269,13 @@ function onMatrixSelectionChange(next: unknown): void {
                             <!-- ADR Pattern K fragment — uk-design.md -->
                             <nts-grid-list
                                 v-else
-                                multiple
-                                class="gov001-a-matrix-table"
                                 :columns="matrixColumns"
                                 :data-source="vm.wizardMatrix"
                                 :model-value="matrixIncludedIds"
                                 :rows="10"
                                 :selection-disables="matrixDisabledIds"
+                                class="gov001-a-matrix-table"
+                                multiple
                                 primary-key="periodId"
                                 @update:model-value="onMatrixSelectionChange"
                             />
@@ -290,18 +295,21 @@ function onMatrixSelectionChange(next: unknown): void {
                             <nts-checkbox v-model="vm.acceptStale" text="Chấp nhận stale trên kỳ Warn"/>
                             <div v-if="vm.lastBulkResult" class="gov001-a-bulk-result">
                                 <p>Job: {{ vm.lastBulkResult.jobId }}</p>
-                                <p>Đã chốt ({{ vm.lastBulkResult.succeeded.length }}): {{ vm.lastBulkResult.succeeded.join(', ') || '—' }}</p>
+                                <p>Đã chốt ({{ vm.lastBulkResult.succeeded.length }}):
+                                    {{ vm.lastBulkResult.succeeded.join(', ') || '—' }}</p>
                                 <p v-if="vm.lastBulkResult.failed.length > 0" class="gov001-a-bulk-result__error">
                                     Lỗi ({{ vm.lastBulkResult.failed.length }}):
-                                    <span v-for="f in vm.lastBulkResult.failed" :key="f.periodId">{{ f.periodId }} — {{ f.reason }}; </span>
+                                    <span v-for="f in vm.lastBulkResult.failed" :key="f.periodId">{{
+                                            f.periodId
+                                        }} — {{ f.reason }}; </span>
                                 </p>
                             </div>
                         </div>
                     </nts-wizard>
 
                     <div class="gov001-a-wizard-actions">
-                        <nts-button text="Quay lại" :disabled="vm.wizardStep <= 0" @click="() => vm.wizardPrev()"/>
-                        <nts-button text="Tiếp" :disabled="vm.wizardStep >= 2" @click="() => vm.wizardNext()"/>
+                        <nts-button :disabled="vm.wizardStep <= 0" text="Quay lại" @click="() => vm.wizardPrev()"/>
+                        <nts-button :disabled="vm.wizardStep >= 2" text="Tiếp" @click="() => vm.wizardNext()"/>
                     </div>
 
                     <section v-if="vm.showReopenPanel && vm.reopenScope === 'bulk'" class="gov001-a-reopen-panel">
@@ -310,9 +318,9 @@ function onMatrixSelectionChange(next: unknown): void {
                         <div class="gov001-a-reopen-panel__actions">
                             <nts-button text="Hủy" @click="() => vm.cancelReopen()"/>
                             <nts-button
+                                :disabled="!vm.reopenReason.trim()"
                                 text="Xác nhận mở lại dải"
                                 variant="primary"
-                                :disabled="!vm.reopenReason.trim()"
                                 @click="() => vm.confirmReopen()"
                             />
                         </div>

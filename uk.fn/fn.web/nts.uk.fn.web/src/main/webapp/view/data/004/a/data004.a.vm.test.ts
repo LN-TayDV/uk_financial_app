@@ -13,10 +13,14 @@ import {Data002A} from '../../002/a/data002.a.vm';
 import {Data004A} from './data004.a.vm';
 
 setDialogService({
-    info: async () => {},
-    caution: async () => {},
-    error: async () => {},
-    alertError: async () => {},
+    info: async () => {
+    },
+    caution: async () => {
+    },
+    error: async () => {
+    },
+    alertError: async () => {
+    },
     confirm: async () => true,
 });
 

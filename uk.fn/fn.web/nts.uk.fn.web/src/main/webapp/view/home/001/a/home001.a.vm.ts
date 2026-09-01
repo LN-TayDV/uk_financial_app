@@ -10,10 +10,7 @@
  */
 import {Bean, defineScreenRegistration, navigateToScreenId, ScreenModel} from '@common/screen';
 import {computed, ref} from 'vue';
-import {
-    formatRequestError,
-    postFormulaEvaluate,
-} from '../../../func/001/a/finance-formulas/utils/finance-formula-api';
+import {formatRequestError, postFormulaEvaluate,} from '../../../func/001/a/finance-formulas/utils/finance-formula-api';
 
 export type HomeMetricTone = 'neutral' | 'up' | 'down' | 'warn';
 export type HomeRiskTone = 'ok' | 'warn' | 'danger';
@@ -250,7 +247,12 @@ export class Home001A extends ScreenModel {
         {label: 'Dupont (ROE)', status: 'warn', detail: 'BCTC Đủ · Kỳ trước Stale', targetScreenId: 'DATA001_A'},
         {label: 'Z-Score (phá sản)', status: 'ok', detail: 'BCTC Đủ', targetScreenId: 'DATA001_A'},
         {label: 'TS RANGE (Dupont đa kỳ)', status: 'bad', detail: 'Thiếu kỳ 2024-Q3', targetScreenId: 'DATA001_A'},
-        {label: 'CF-02 (Dự báo 13 tuần)', status: 'warn', detail: 'NH/AR/AP Đủ · Vay Thiếu', targetScreenId: 'DATA001_A'},
+        {
+            label: 'CF-02 (Dự báo 13 tuần)',
+            status: 'warn',
+            detail: 'NH/AR/AP Đủ · Vay Thiếu',
+            targetScreenId: 'DATA001_A'
+        },
     ]);
 
     readonly certStatusTone = computed<HomeMetricTone>(() => {
@@ -279,7 +281,7 @@ export class Home001A extends ScreenModel {
                     equityMultiplier: 2.45,
                 },
             });
-            const raw = res.result ?? (res as {value?: number}).value;
+            const raw = res.result ?? (res as { value?: number }).value;
             if (res.supported !== false && typeof raw === 'number' && Number.isFinite(raw)) {
                 const pct = raw * 100;
                 if (Math.abs(pct - CFO01_ROE_HIEN_TAI) < 0.05) {

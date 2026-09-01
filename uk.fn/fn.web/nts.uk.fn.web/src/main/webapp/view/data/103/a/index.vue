@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 const vm = getModel('DATA103_A');
 </script>
 
@@ -7,7 +7,7 @@ const vm = getModel('DATA103_A');
         <template #actions>
             <div class="fn-actions fn-actions--halves">
                 <div class="fn-actions__main">
-                    <nts-button text="Gửi email thử" :disabled="vm.testEmailSending" @click="() => vm.sendTestEmail()"/>
+                    <nts-button :disabled="vm.testEmailSending" text="Gửi email thử" @click="() => vm.sendTestEmail()"/>
                     <nts-button-link text="Lưu" @click="() => vm.saveThresholds()"/>
                     <nts-button text="Hủy" @click="() => vm.cancelEdit()"/>
                 </div>
@@ -24,34 +24,34 @@ const vm = getModel('DATA103_A');
 
             <div class="data103-a-form-stack">
                 <div class="uk-app-form-row">
-                    <nts-form-label text="Stale BCTC (ngày)" required/>
+                    <nts-form-label required text="Stale BCTC (ngày)"/>
                     <div class="uk-app-value-cell">
                         <nts-number-editor v-model="vm.form.soNgayStaleBctc"/>
                         <nts-help-button position="right center">Mặc định 30 (quý) / 7 (tháng)</nts-help-button>
                     </div>
                 </div>
                 <div class="uk-app-form-row">
-                    <nts-form-label text="Stale NH (ngày)" required/>
+                    <nts-form-label required text="Stale NH (ngày)"/>
                     <div class="uk-app-value-cell">
                         <nts-number-editor v-model="vm.form.soNgayStaleBank"/>
                         <nts-help-button position="right center">Mặc định 2</nts-help-button>
                     </div>
                 </div>
                 <div class="uk-app-form-row">
-                    <nts-form-label text="Stale AR/AP (ngày)" required/>
+                    <nts-form-label required text="Stale AR/AP (ngày)"/>
                     <div class="uk-app-value-cell">
                         <nts-number-editor v-model="vm.form.soNgayStaleArAp"/>
                         <nts-help-button position="right center">Mặc định 3</nts-help-button>
                     </div>
                 </div>
                 <div class="uk-app-form-row">
-                    <nts-form-label text="Lệch BCTC–NH (%)" required/>
+                    <nts-form-label required text="Lệch BCTC–NH (%)"/>
                     <div class="uk-app-value-cell">
                         <nts-number-editor v-model="vm.form.nguongLechTienBctcNh"/>
                     </div>
                 </div>
                 <div class="uk-app-form-row">
-                    <nts-form-label text="Email cảnh báo" required/>
+                    <nts-form-label required text="Email cảnh báo"/>
                     <div class="uk-app-value-cell">
                         <nts-text-editor v-model="vm.form.emailCanhBao"/>
                     </div>

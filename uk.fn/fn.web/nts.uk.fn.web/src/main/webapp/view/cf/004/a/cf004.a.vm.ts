@@ -13,10 +13,10 @@ import {
     CF_DON_VI_DECIMALS,
     CF_DON_VI_HIEN_THI_OPTIONS,
     CF_DON_VI_TIEN_TE_OPTIONS,
-    cfMoneyUnitLabel,
-    cfToDisplayAmount,
     type CfDonViHienThi,
     type CfDonViTienTe,
+    cfMoneyUnitLabel,
+    cfToDisplayAmount,
 } from './cf-money-display';
 
 export type LoaiHopDong = 'Forward' | 'Swap' | 'Option';
@@ -38,7 +38,7 @@ const CF004_A_REG = defineScreenRegistration({
 });
 
 /** Tabs desk — luôn defined (View `.map` ở setup). */
-const VIEW_MODE_OPTIONS: ReadonlyArray<{value: Cf004ViewMode; text: string}> = [
+const VIEW_MODE_OPTIONS: ReadonlyArray<{ value: Cf004ViewMode; text: string }> = [
     {value: 'overview', text: 'Tổng quan'},
     {value: 'contracts', text: 'Hợp đồng'},
 ];

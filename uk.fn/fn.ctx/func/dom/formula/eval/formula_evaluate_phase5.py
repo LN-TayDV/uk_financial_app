@@ -2,27 +2,27 @@
 from __future__ import annotations
 
 from decimal import Decimal
-from typing import List, Mapping, Sequence
+from typing import List, Mapping
 
-from func.dom.formula.finance_math import FinanceMath
-from func.dom.formula.formula_catalog import FormulaCatalog
-from func.dom.formula.formula_errors import FormulaErrors
 from func.dom.formula.capitalstructure.capital_structure_analysis_formulas import CapitalStructureAnalysisFormulas
 from func.dom.formula.capitalstructure.capital_structure_scenario_engine import CapitalStructureScenarioEngine
 from func.dom.formula.capitalstructure.capital_structure_scenario_input import CapitalStructureScenarioInput
-from func.dom.formula.scenario.finance_scenario_engine import FinanceScenarioEngine
-from func.dom.formula.scenario.portfolio_scenario_engine import PortfolioScenarioEngine
-from func.dom.formula.scenario.portfolio_scenario_input import PortfolioScenarioInput
-from func.dom.formula.scenario.apv_capital_structure_scenario_engine import ApvCapitalStructureScenarioEngine
-from func.dom.formula.scenario.apv_scenario_overlay import ApvScenarioOverlay
 from func.dom.formula.eval.formula_eval_flow_defaults import FormulaEvalFlowDefaults
+from func.dom.formula.eval.formula_eval_label import clean_parameter_label
 from func.dom.formula.eval.formula_eval_param_spec import FormulaEvalParamSpec
 from func.dom.formula.eval.formula_eval_spec import FormulaEvalSpec
-from func.dom.formula.eval.formula_eval_label import clean_parameter_label
 from func.dom.formula.eval.formula_evaluate_params import FormulaEvaluateParams
 from func.dom.formula.eval.formula_evaluate_request import FormulaEvaluateRequest
 from func.dom.formula.eval.formula_evaluate_response import FormulaEvaluateResponse
 from func.dom.formula.eval.formula_ui_phase import FormulaUiPhase
+from func.dom.formula.finance_math import FinanceMath
+from func.dom.formula.formula_catalog import FormulaCatalog
+from func.dom.formula.formula_errors import FormulaErrors
+from func.dom.formula.scenario.apv_capital_structure_scenario_engine import ApvCapitalStructureScenarioEngine
+from func.dom.formula.scenario.apv_scenario_overlay import ApvScenarioOverlay
+from func.dom.formula.scenario.finance_scenario_engine import FinanceScenarioEngine
+from func.dom.formula.scenario.portfolio_scenario_engine import PortfolioScenarioEngine
+from func.dom.formula.scenario.portfolio_scenario_input import PortfolioScenarioInput
 
 p = FormulaEvaluateParams.p
 periods = FormulaEvaluateParams.periods
@@ -224,13 +224,13 @@ class FormulaEvaluatePhase5:
                     FormulaEvaluatePhase5.buildApvOverlay(req, params)).pvTaxShield()
             case 495:
                 comparison = ApvCapitalStructureScenarioEngine.compareApvAndWaccOptima(
-                        FormulaEvaluatePhase5.buildCapitalInput(params),
-                        p(params, "baselineDebt"),
-                        debtLevels(req, params),
-                        FormulaEvaluatePhase5.buildApvOverlay(req, params))
+                    FormulaEvaluatePhase5.buildCapitalInput(params),
+                    p(params, "baselineDebt"),
+                    debtLevels(req, params),
+                    FormulaEvaluatePhase5.buildApvOverlay(req, params))
                 return FinanceMath.sub(
-                        comparison.maximumApvScenario().debt(),
-                        comparison.minimumWaccScenario().debt())
+                    comparison.maximumApvScenario().debt(),
+                    comparison.minimumWaccScenario().debt())
             case 496:
                 return PortfolioScenarioEngine.evaluateAtWeights(
                     FormulaEvaluatePhase5.buildPortfolioInput(req, params),
@@ -240,9 +240,9 @@ class FormulaEvaluatePhase5:
             case 497:
                 return PortfolioScenarioEngine.totalRebalanceNotional(
                     PortfolioScenarioEngine.rebalancePlan(
-                            portfolioCurrentWeights(req, params, True),
-                            requireFlows2(req.cashFlows2),
-                            p(params, "portfolioValue")))
+                        portfolioCurrentWeights(req, params, True),
+                        requireFlows2(req.cashFlows2),
+                        p(params, "portfolioValue")))
             case 498:
                 return PortfolioScenarioEngine.rebalanceToTangency(
                     FormulaEvaluatePhase5.buildPortfolioInput(req, params)).sharpeRatio()
@@ -267,13 +267,13 @@ class FormulaEvaluatePhase5:
                     requireFlows(req.cashFlows))[0].sharpeRatio()
             case 504:
                 tangency = PortfolioScenarioEngine.rebalanceToTangency(
-                        FormulaEvaluatePhase5.buildPortfolioInput(req, params))
+                    FormulaEvaluatePhase5.buildPortfolioInput(req, params))
                 return PortfolioScenarioEngine.totalRebalanceNotional(tangency.rebalanceTrades())
             case 505:
                 tangency = PortfolioScenarioEngine.rebalanceToTangency(
-                        FormulaEvaluatePhase5.buildPortfolioInput(req, params))
+                    FormulaEvaluatePhase5.buildPortfolioInput(req, params))
                 return PortfolioScenarioEngine.rebalanceTurnoverRatio(
-                        tangency.rebalanceTrades(), p(params, "portfolioValue"))
+                    tangency.rebalanceTrades(), p(params, "portfolioValue"))
             case 506:
                 return FinanceScenarioEngine.integratedAnalysis(
                     FormulaEvaluatePhase5.buildCapitalInput(params),
@@ -316,144 +316,148 @@ class FormulaEvaluatePhase5:
         match n:
             case 456:
                 return FormulaEvaluatePhase5.spec(n,
-                    FormulaEvaluatePhase5.paramSpec("debt", "D", "400"),
-                    FormulaEvaluatePhase5.paramSpec("equity", "E", "600"))
+                                                  FormulaEvaluatePhase5.paramSpec("debt", "D", "400"),
+                                                  FormulaEvaluatePhase5.paramSpec("equity", "E", "600"))
             case 457:
                 return FormulaEvaluatePhase5.spec(n,
-                    FormulaEvaluatePhase5.paramSpec("equity", "E", "600"),
-                    FormulaEvaluatePhase5.paramSpec("debt", "D", "400"))
+                                                  FormulaEvaluatePhase5.paramSpec("equity", "E", "600"),
+                                                  FormulaEvaluatePhase5.paramSpec("debt", "D", "400"))
             case 458 | 459:
                 return FormulaEvaluatePhase5.spec(n,
-                    FormulaEvaluatePhase5.paramSpec("debt", "D", "400"),
-                    FormulaEvaluatePhase5.paramSpec("equity", "E", "600"))
+                                                  FormulaEvaluatePhase5.paramSpec("debt", "D", "400"),
+                                                  FormulaEvaluatePhase5.paramSpec("equity", "E", "600"))
             case 460:
                 return FormulaEvaluatePhase5.spec(n,
-                    FormulaEvaluatePhase5.paramSpec("unleveredCostOfEquity", "Ru", "0.12"),
-                    FormulaEvaluatePhase5.paramSpec("costOfDebt", "Rd", "0.06"),
-                    FormulaEvaluatePhase5.paramSpec("debtToEquity", "D/E", "0.5"),
-                    FormulaEvaluatePhase5.paramSpec("taxRate", "T", "0.30"))
+                                                  FormulaEvaluatePhase5.paramSpec("unleveredCostOfEquity", "Ru",
+                                                                                  "0.12"),
+                                                  FormulaEvaluatePhase5.paramSpec("costOfDebt", "Rd", "0.06"),
+                                                  FormulaEvaluatePhase5.paramSpec("debtToEquity", "D/E", "0.5"),
+                                                  FormulaEvaluatePhase5.paramSpec("taxRate", "T", "0.30"))
             case 461:
                 return FormulaEvaluatePhase5.spec(n,
-                    FormulaEvaluatePhase5.paramSpec("debt", "D", "400"),
-                    FormulaEvaluatePhase5.paramSpec("equity", "E", "600"),
-                    FormulaEvaluatePhase5.paramSpec("costOfDebt", "Rd", "0.06"),
-                    FormulaEvaluatePhase5.paramSpec("costOfEquity", "Re", "0.14"),
-                    FormulaEvaluatePhase5.paramSpec("taxRate", "T", "0.30"))
+                                                  FormulaEvaluatePhase5.paramSpec("debt", "D", "400"),
+                                                  FormulaEvaluatePhase5.paramSpec("equity", "E", "600"),
+                                                  FormulaEvaluatePhase5.paramSpec("costOfDebt", "Rd", "0.06"),
+                                                  FormulaEvaluatePhase5.paramSpec("costOfEquity", "Re", "0.14"),
+                                                  FormulaEvaluatePhase5.paramSpec("taxRate", "T", "0.30"))
             case 462:
                 return FormulaEvaluatePhase5.spec(n,
-                    FormulaEvaluatePhase5.paramSpec("firmValue", "V", "1000"),
-                    FormulaEvaluatePhase5.paramSpec("debt", "D", "400"),
-                    FormulaEvaluatePhase5.paramSpec("costOfDebt", "Rd", "0.06"),
-                    FormulaEvaluatePhase5.paramSpec("taxRate", "T", "0.30"),
-                    FormulaEvaluatePhase5.paramSpec("riskFree", "Rf", "0.03"),
-                    FormulaEvaluatePhase5.paramSpec("unleveredBeta", "ﾎｲu", "1.0"),
-                    FormulaEvaluatePhase5.paramSpec("marketReturn", "Rm", "0.10"))
+                                                  FormulaEvaluatePhase5.paramSpec("firmValue", "V", "1000"),
+                                                  FormulaEvaluatePhase5.paramSpec("debt", "D", "400"),
+                                                  FormulaEvaluatePhase5.paramSpec("costOfDebt", "Rd", "0.06"),
+                                                  FormulaEvaluatePhase5.paramSpec("taxRate", "T", "0.30"),
+                                                  FormulaEvaluatePhase5.paramSpec("riskFree", "Rf", "0.03"),
+                                                  FormulaEvaluatePhase5.paramSpec("unleveredBeta", "ﾎｲu", "1.0"),
+                                                  FormulaEvaluatePhase5.paramSpec("marketReturn", "Rm", "0.10"))
             case 463:
                 return FormulaEvaluatePhase5.spec(n,
-                    FormulaEvaluatePhase5.paramSpec("ebit", "EBIT", "200"),
-                    FormulaEvaluatePhase5.paramSpec("interest", "Interest", "24"),
-                    FormulaEvaluatePhase5.paramSpec("taxRate", "T", "0.30"),
-                    FormulaEvaluatePhase5.paramSpec("preferredDividends", "Pref", "0"))
+                                                  FormulaEvaluatePhase5.paramSpec("ebit", "EBIT", "200"),
+                                                  FormulaEvaluatePhase5.paramSpec("interest", "Interest", "24"),
+                                                  FormulaEvaluatePhase5.paramSpec("taxRate", "T", "0.30"),
+                                                  FormulaEvaluatePhase5.paramSpec("preferredDividends", "Pref", "0"))
             case 464:
                 return FormulaEvaluatePhase5.spec(n,
-                    FormulaEvaluatePhase5.paramSpec("ebit", "EBIT", "200"),
-                    FormulaEvaluatePhase5.paramSpec("interest", "Interest", "24"),
-                    FormulaEvaluatePhase5.paramSpec("taxRate", "T", "0.30"),
-                    FormulaEvaluatePhase5.paramSpec("preferredDividends", "Pref", "0"),
-                    FormulaEvaluatePhase5.paramSpec("sharesOutstanding", "Shares", "50"))
+                                                  FormulaEvaluatePhase5.paramSpec("ebit", "EBIT", "200"),
+                                                  FormulaEvaluatePhase5.paramSpec("interest", "Interest", "24"),
+                                                  FormulaEvaluatePhase5.paramSpec("taxRate", "T", "0.30"),
+                                                  FormulaEvaluatePhase5.paramSpec("preferredDividends", "Pref", "0"),
+                                                  FormulaEvaluatePhase5.paramSpec("sharesOutstanding", "Shares", "50"))
             case 465:
                 return FormulaEvaluatePhase5.spec(n,
-                    FormulaEvaluatePhase5.paramSpec("interestPlanA", "I_a", "100"),
-                    FormulaEvaluatePhase5.paramSpec("sharesPlanA", "S_a", "100"),
-                    FormulaEvaluatePhase5.paramSpec("interestPlanB", "I_b", "50"),
-                    FormulaEvaluatePhase5.paramSpec("sharesPlanB", "S_b", "80"))
+                                                  FormulaEvaluatePhase5.paramSpec("interestPlanA", "I_a", "100"),
+                                                  FormulaEvaluatePhase5.paramSpec("sharesPlanA", "S_a", "100"),
+                                                  FormulaEvaluatePhase5.paramSpec("interestPlanB", "I_b", "50"),
+                                                  FormulaEvaluatePhase5.paramSpec("sharesPlanB", "S_b", "80"))
             case 466:
                 return FormulaEvaluatePhase5.spec(n,
-                    FormulaEvaluatePhase5.paramSpec("costOfDebt", "Rd", "0.06"),
-                    FormulaEvaluatePhase5.paramSpec("debt", "D", "400"))
+                                                  FormulaEvaluatePhase5.paramSpec("costOfDebt", "Rd", "0.06"),
+                                                  FormulaEvaluatePhase5.paramSpec("debt", "D", "400"))
             case 467:
                 return FormulaEvaluatePhase5.spec(n,
-                    FormulaEvaluatePhase5.paramSpec("debtProceeds", "Proceeds", "100"),
-                    FormulaEvaluatePhase5.paramSpec("sharePrice", "P", "20"))
+                                                  FormulaEvaluatePhase5.paramSpec("debtProceeds", "Proceeds", "100"),
+                                                  FormulaEvaluatePhase5.paramSpec("sharePrice", "P", "20"))
             case 468:
                 return FormulaEvaluatePhase5.spec(n,
-                    FormulaEvaluatePhase5.paramSpec("sharesBefore", "S0", "50"),
-                    FormulaEvaluatePhase5.paramSpec("sharesRepurchased", "Repurch", "5"))
+                                                  FormulaEvaluatePhase5.paramSpec("sharesBefore", "S0", "50"),
+                                                  FormulaEvaluatePhase5.paramSpec("sharesRepurchased", "Repurch", "5"))
             case 469:
                 return FormulaEvaluatePhase5.spec(n,
-                    FormulaEvaluatePhase5.paramSpec("newEps", "EPS_new", "4.5"),
-                    FormulaEvaluatePhase5.paramSpec("oldEps", "EPS_old", "4.0"))
+                                                  FormulaEvaluatePhase5.paramSpec("newEps", "EPS_new", "4.5"),
+                                                  FormulaEvaluatePhase5.paramSpec("oldEps", "EPS_old", "4.0"))
             case 470:
                 return FormulaEvaluatePhase5.spec(n,
-                    FormulaEvaluatePhase5.paramSpec("debt", "D", "400"),
-                    FormulaEvaluatePhase5.paramSpec("enterpriseValue", "EV", "1000"))
+                                                  FormulaEvaluatePhase5.paramSpec("debt", "D", "400"),
+                                                  FormulaEvaluatePhase5.paramSpec("enterpriseValue", "EV", "1000"))
             case 471:
                 return FormulaEvaluatePhase5.spec(n,
-                    FormulaEvaluatePhase5.paramSpec("netDebt", "Net D", "350"),
-                    FormulaEvaluatePhase5.paramSpec("enterpriseValue", "EV", "1000"))
+                                                  FormulaEvaluatePhase5.paramSpec("netDebt", "Net D", "350"),
+                                                  FormulaEvaluatePhase5.paramSpec("enterpriseValue", "EV", "1000"))
             case 472:
                 return FormulaEvaluatePhase5.spec(n,
-                    FormulaEvaluatePhase5.paramSpec("firmValue", "V", "1000"),
-                    FormulaEvaluatePhase5.paramSpec("debt", "D", "400"))
+                                                  FormulaEvaluatePhase5.paramSpec("firmValue", "V", "1000"),
+                                                  FormulaEvaluatePhase5.paramSpec("debt", "D", "400"))
             case 473:
                 return FormulaEvaluatePhase5.spec(n,
-                    FormulaEvaluatePhase5.paramSpec("debt", "D", "400"),
-                    FormulaEvaluatePhase5.paramSpec("equity", "E", "600"))
+                                                  FormulaEvaluatePhase5.paramSpec("debt", "D", "400"),
+                                                  FormulaEvaluatePhase5.paramSpec("equity", "E", "600"))
             case 474:
                 return FormulaEvaluatePhase5.spec(n,
-                    FormulaEvaluatePhase5.paramSpec("netIncome", "NI", "120"),
-                    FormulaEvaluatePhase5.paramSpec("equity", "E", "600"))
+                                                  FormulaEvaluatePhase5.paramSpec("netIncome", "NI", "120"),
+                                                  FormulaEvaluatePhase5.paramSpec("equity", "E", "600"))
             case 475:
                 return FormulaEvaluatePhase5.spec(n,
-                    FormulaEvaluatePhase5.paramSpec("ebit", "EBIT", "200"),
-                    FormulaEvaluatePhase5.paramSpec("interest", "Interest", "24"))
+                                                  FormulaEvaluatePhase5.paramSpec("ebit", "EBIT", "200"),
+                                                  FormulaEvaluatePhase5.paramSpec("interest", "Interest", "24"))
             case 476:
                 return FormulaEvaluatePhase5.spec(n,
-                    FormulaEvaluatePhase5.paramSpec("percentChangeEbit", "ﾎ忍BIT%", "0.10"),
-                    FormulaEvaluatePhase5.paramSpec("dfl", "DFL", "1.5"))
+                                                  FormulaEvaluatePhase5.paramSpec("percentChangeEbit", "ﾎ忍BIT%",
+                                                                                  "0.10"),
+                                                  FormulaEvaluatePhase5.paramSpec("dfl", "DFL", "1.5"))
             case 477:
                 return FormulaEvaluatePhase5.spec(n,
-                    FormulaEvaluatePhase5.paramSpec("unleveredValue", "VU", "900"),
-                    FormulaEvaluatePhase5.paramSpec("taxRate", "T", "0.30"),
-                    FormulaEvaluatePhase5.paramSpec("debt", "D", "400"))
+                                                  FormulaEvaluatePhase5.paramSpec("unleveredValue", "VU", "900"),
+                                                  FormulaEvaluatePhase5.paramSpec("taxRate", "T", "0.30"),
+                                                  FormulaEvaluatePhase5.paramSpec("debt", "D", "400"))
             case 478:
                 return FormulaEvaluatePhase5.spec(n,
-                    FormulaEvaluatePhase5.paramSpec("unleveredBeta", "ﾎｲu", "1.0"),
-                    FormulaEvaluatePhase5.paramSpec("debtToEquity", "D/E", "0.5"),
-                    FormulaEvaluatePhase5.paramSpec("taxRate", "T", "0.30"),
-                    FormulaEvaluatePhase5.paramSpec("riskFree", "Rf", "0.03"),
-                    FormulaEvaluatePhase5.paramSpec("marketReturn", "Rm", "0.10"))
+                                                  FormulaEvaluatePhase5.paramSpec("unleveredBeta", "ﾎｲu", "1.0"),
+                                                  FormulaEvaluatePhase5.paramSpec("debtToEquity", "D/E", "0.5"),
+                                                  FormulaEvaluatePhase5.paramSpec("taxRate", "T", "0.30"),
+                                                  FormulaEvaluatePhase5.paramSpec("riskFree", "Rf", "0.03"),
+                                                  FormulaEvaluatePhase5.paramSpec("marketReturn", "Rm", "0.10"))
             case 479:
                 return FormulaEvaluatePhase5.spec(n,
-                    FormulaEvaluatePhase5.paramSpec("interest", "Interest", "24"),
-                    FormulaEvaluatePhase5.paramSpec("preferredDividends", "Pref", "0"),
-                    FormulaEvaluatePhase5.paramSpec("taxRate", "T", "0.30"))
+                                                  FormulaEvaluatePhase5.paramSpec("interest", "Interest", "24"),
+                                                  FormulaEvaluatePhase5.paramSpec("preferredDividends", "Pref", "0"),
+                                                  FormulaEvaluatePhase5.paramSpec("taxRate", "T", "0.30"))
             case 480:
                 return FormulaEvaluatePhase5.spec(n,
-                    FormulaEvaluatePhase5.paramSpec("interestPaid", "Interest", "24"),
-                    FormulaEvaluatePhase5.paramSpec("netNewBorrowing", "ﾎ韮orrow", "10"))
+                                                  FormulaEvaluatePhase5.paramSpec("interestPaid", "Interest", "24"),
+                                                  FormulaEvaluatePhase5.paramSpec("netNewBorrowing", "ﾎ韮orrow", "10"))
             case 481:
                 return FormulaEvaluatePhase5.spec(n,
-                    FormulaEvaluatePhase5.paramSpec("dividendsPaid", "Div", "50"),
-                    FormulaEvaluatePhase5.paramSpec("netNewEquity", "ﾎ忍quity", "0"))
+                                                  FormulaEvaluatePhase5.paramSpec("dividendsPaid", "Div", "50"),
+                                                  FormulaEvaluatePhase5.paramSpec("netNewEquity", "ﾎ忍quity", "0"))
             case 482:
                 return FormulaEvaluatePhase5.spec(n, FormulaEvaluatePhase5.paramSpec("debtToEquity", "D/E", "0.5"))
             case 483:
                 return FormulaEvaluatePhase5.spec(n,
-                    FormulaEvaluatePhase5.paramSpec("targetDebtWeight", "Wd*", "0.40"),
-                    FormulaEvaluatePhase5.paramSpec("firmValue", "V", "1000"))
+                                                  FormulaEvaluatePhase5.paramSpec("targetDebtWeight", "Wd*", "0.40"),
+                                                  FormulaEvaluatePhase5.paramSpec("firmValue", "V", "1000"))
             case 484:
                 return FormulaEvaluatePhase5.spec(n,
-                    FormulaEvaluatePhase5.paramSpec("ebit", "EBIT", "200"),
-                    FormulaEvaluatePhase5.paramSpec("interest", "Interest", "24"))
+                                                  FormulaEvaluatePhase5.paramSpec("ebit", "EBIT", "200"),
+                                                  FormulaEvaluatePhase5.paramSpec("interest", "Interest", "24"))
             case 485:
                 return FormulaEvaluatePhase5.spec(n,
-                    FormulaEvaluatePhase5.paramSpec("contributionMargin", "CM", "300"),
-                    FormulaEvaluatePhase5.paramSpec("ebit", "EBIT", "200"))
+                                                  FormulaEvaluatePhase5.paramSpec("contributionMargin", "CM", "300"),
+                                                  FormulaEvaluatePhase5.paramSpec("ebit", "EBIT", "200"))
             case 486:
                 return FormulaEvaluatePhase5.specCapitalScenario(n,
-                    FormulaEvaluatePhase5.paramSpec("targetDebt", "D*", "500"),
-                    FormulaEvaluatePhase5.paramSpec("baselineDebt", "D0", "400"))
+                                                                 FormulaEvaluatePhase5.paramSpec("targetDebt", "D*",
+                                                                                                 "500"),
+                                                                 FormulaEvaluatePhase5.paramSpec("baselineDebt", "D0",
+                                                                                                 "400"))
             case 487 | 489:
                 return FormulaEvaluatePhase5.specCapitalDebtSweep(n)
             case 492 | 493 | 495 | 506 | 507:
@@ -464,8 +468,10 @@ class FormulaEvaluatePhase5:
                 return FormulaEvaluatePhase5.specFinancingComparison(n)
             case 491:
                 return FormulaEvaluatePhase5.specCapitalApvScenario(n,
-                    FormulaEvaluatePhase5.paramSpec("targetDebt", "D*", "500"),
-                    FormulaEvaluatePhase5.paramSpec("baselineDebt", "D0", "400"))
+                                                                    FormulaEvaluatePhase5.paramSpec("targetDebt", "D*",
+                                                                                                    "500"),
+                                                                    FormulaEvaluatePhase5.paramSpec("baselineDebt",
+                                                                                                    "D0", "400"))
             case 494:
                 return FormulaEvaluatePhase5.specCapitalApvMetrics(n)
             case 496 | 498 | 500 | 504 | 505 | 510:
@@ -473,11 +479,13 @@ class FormulaEvaluatePhase5:
             case 497:
                 return FormulaEvaluatePhase5.specPortfolioRebalance(n)
             case 499:
-                return FormulaEvaluatePhase5.specPortfolio(n, FormulaEvaluatePhase5.paramSpec("targetReturn", "mu*", "0.10"))
+                return FormulaEvaluatePhase5.specPortfolio(n, FormulaEvaluatePhase5.paramSpec("targetReturn", "mu*",
+                                                                                              "0.10"))
             case 501:
                 return FormulaEvaluatePhase5.specPortfolioReturnStress(n)
             case 502:
-                return FormulaEvaluatePhase5.specPortfolio(n, FormulaEvaluatePhase5.paramSpec("volMultiplier", "Vol*", "1.5"))
+                return FormulaEvaluatePhase5.specPortfolio(n, FormulaEvaluatePhase5.paramSpec("volMultiplier", "Vol*",
+                                                                                              "1.5"))
             case 503:
                 return FormulaEvaluatePhase5.specPortfolioFrontierSweep(n)
             case 508:
@@ -511,7 +519,8 @@ class FormulaEvaluatePhase5:
         return FormulaEvalSpec.of(n, list(params), True, False, False, False)
 
     @staticmethod
-    def specFlowsWithPeriod(n: int, periodKey: str, periodDefault: str, *params: FormulaEvalParamSpec) -> FormulaEvalSpec:
+    def specFlowsWithPeriod(n: int, periodKey: str, periodDefault: str,
+                            *params: FormulaEvalParamSpec) -> FormulaEvalSpec:
         all_params = list(params) + [FormulaEvalParamSpec(periodKey, "Periods", periodDefault)]
         return FormulaEvalSpec.of(n, all_params, True, False, False, True)
 
@@ -553,8 +562,6 @@ class FormulaEvaluatePhase5:
         return FormulaEvalSpec.withFlowDefaults(
             n, extra, True, True, False, False, flow1, flow2, ""
         )
-
-
 
     @staticmethod
     def buildCapitalInput(params):
@@ -683,7 +690,8 @@ class FormulaEvaluatePhase5:
         return FormulaEvalSpec.of(n, all_params, requiresCashFlows, requiresCashFlows2, False, False)
 
     @staticmethod
-    def mergeSpecWithFlowDefaults(n, requiresCashFlows, requiresCashFlows2, base, defaultCashFlows, defaultCashFlows2, extra):
+    def mergeSpecWithFlowDefaults(n, requiresCashFlows, requiresCashFlows2, base, defaultCashFlows, defaultCashFlows2,
+                                  extra):
         all_params = FormulaEvaluatePhase5.concat(base, extra)
         return FormulaEvalSpec.withFlowDefaults(
             n, all_params, requiresCashFlows, requiresCashFlows2, False, False,

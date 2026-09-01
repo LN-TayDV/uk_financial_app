@@ -5,7 +5,6 @@ from typing import Sequence
 
 import numpy as np
 
-from func.dom.formula.native.capital import capmExpectedReturn
 from func.dom.formula.native.cashflow import irr
 from func.dom.formula.native.distributions import normPdf
 from func.dom.formula.native.stats_tools import linregress

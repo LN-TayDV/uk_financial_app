@@ -44,7 +44,8 @@ const resultRows = computed(() => [
     <CatalogPageLayout :vue-usage="vueUsage">
         <template #demo>
             <p class="catalog-ts-api-lead">
-                <code>nts-month-days</code> — chọn <strong>ngày</strong> rồi <strong>tháng</strong> (thứ tự đọc tiếng Việt).
+                <code>nts-month-days</code> — chọn <strong>ngày</strong> rồi <strong>tháng</strong> (thứ tự đọc tiếng
+                Việt).
                 Ô hiển thị dạng <strong>dd/MM</strong> trong năm (ví dụ 15/03). Giá trị model legacy
                 <code>tháng×100 + ngày</code> (315 = ngày 15 tháng 3) — giữ tương thích API.
             </p>

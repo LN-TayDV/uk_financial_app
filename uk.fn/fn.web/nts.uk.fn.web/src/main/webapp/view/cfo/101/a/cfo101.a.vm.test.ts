@@ -18,9 +18,12 @@ setDialogService({
     info: async () => {
         infoCallCount += 1;
     },
-    caution: async () => {},
-    error: async () => {},
-    alertError: async () => {},
+    caution: async () => {
+    },
+    error: async () => {
+    },
+    alertError: async () => {
+    },
     confirm: async () => confirmResult,
 });
 

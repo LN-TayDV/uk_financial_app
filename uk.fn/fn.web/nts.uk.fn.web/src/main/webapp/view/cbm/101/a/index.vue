@@ -1,10 +1,11 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 /** SET-CBM-01 — full assumptions; filter = combo; actions #actions */
 import {computed} from 'vue';
 import CbmFleetNav from '../../cbm-fleet-nav.vue';
 import CbmKpiStrip from '../../cbm-kpi-strip.vue';
 import {fmtMoney, fmtPct} from '../../cbm-format';
 import {createTGridOptions} from '@common/screen';
+
 const vm = getModel('CBM101_A');
 
 const kpiItems = computed(() => [
@@ -58,11 +59,12 @@ const ROW_H = 30;
 const HEADER_H = 40;
 const HBAR = 18;
 const MAX_ROWS = 15;
+
 function deskH(n: number): number {
     return ROW_H * Math.max(Math.min(n, MAX_ROWS), 1) + HEADER_H + HBAR;
 }
 
-function buildGroupGrid(group: {id: string; inputs: InputRow[]}) {
+function buildGroupGrid(group: { id: string; inputs: InputRow[] }) {
     const rows = group.inputs.map((inp) => ({
         id: inp.id,
         status: inp.status,
@@ -124,7 +126,7 @@ const groupGrids = computed(() => vm.groups.map((g) => ({group: g, options: buil
 
 <template>
     <app-page-layout align="start" class="cbm-desk-page cbm101-a-page">
-        <section class="cbm101-a-criteria uk-app-criteria-strip" aria-label="SET CBM">
+        <section aria-label="SET CBM" class="cbm101-a-criteria uk-app-criteria-strip">
             <CbmFleetNav current="cbm/101/a"/>
             <p class="cbm-desk-note" data-criteria-note>{{ vm.sourceNote }}</p>
             <p class="cbm-desk-note" data-criteria-note>
@@ -150,8 +152,8 @@ const groupGrids = computed(() => vm.groups.map((g) => ({group: g, options: buil
         <section
             v-for="g in groupGrids"
             :key="g.group.id"
-            class="cbm101-a-group"
             :aria-label="g.group.title"
+            class="cbm101-a-group"
         >
             <p class="cbm-desk-block__title">
                 {{ g.group.title }}
@@ -167,7 +169,7 @@ const groupGrids = computed(() => vm.groups.map((g) => ({group: g, options: buil
                     <nts-button text="Áp dụng live" variant="primary" @click="() => vm.apply()"/>
                     <nts-button text="Lưu local" @click="() => vm.persist()"/>
                     <nts-button text="Đặt lại Excel" @click="() => vm.reset()"/>
-</div>
+                </div>
                 <div class="fn-actions__support">
                     <nts-link-button :action="() => vm.openLive()">P&L / CF live</nts-link-button>
                     <nts-link-button :action="() => vm.openHub()">Mục lục</nts-link-button>
@@ -186,12 +188,14 @@ const groupGrids = computed(() => vm.groups.map((g) => ({group: g, options: buil
     gap: 12px;
     min-width: 0;
 }
+
 .cbm101-a-criteria__fields {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
     align-items: flex-end;
 }
+
 .cbm101-a-group {
     min-width: 0;
 }

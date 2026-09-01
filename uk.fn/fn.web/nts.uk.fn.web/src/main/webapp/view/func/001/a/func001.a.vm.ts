@@ -1,12 +1,12 @@
 /**
  * FUNC001 A — Máy tính công thức tài chính
  */
-import { Bean, defineScreenRegistration, ScreenModel } from '@common/screen';
+import {Bean, defineScreenRegistration, ScreenModel} from '@common/screen';
 import './func001.a.style.scss';
 
 const FUNC001_A_REG = defineScreenRegistration({
     path: 'func/001/a',
-    layout: { screenTitle: 'Máy tính công thức tài chính' },
+    layout: {screenTitle: 'Máy tính công thức tài chính'},
 });
 
 @Bean(FUNC001_A_REG)

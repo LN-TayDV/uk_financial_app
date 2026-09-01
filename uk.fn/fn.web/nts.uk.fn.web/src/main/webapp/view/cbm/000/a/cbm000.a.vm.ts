@@ -36,9 +36,11 @@ export class Cbm000A extends ScreenModel {
         if (bean) navigateToScreenId(bean);
     }
 
-    init(): void {}
+    init(): void {
+    }
 
-    mount(): void {}
+    mount(): void {
+    }
 
     destroy(): void | Promise<void> {
         throw new Error("Method not implemented.");

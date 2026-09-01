@@ -27,13 +27,12 @@ export class Sys106A extends ScreenModel {
     readonly dinhDangTien = DINH_DANG_TIEN_MVP;
 
     readonly donViTienMacDinh = ref('VND');
-    private savedDonViTienMacDinh = 'VND';
-
     readonly donViTienOptions = [
         {value: 'VND', text: 'VND — Đồng Việt Nam'},
         {value: 'USD', text: 'USD — Đô la Mỹ'},
         {value: 'EUR', text: 'EUR — Euro'},
     ];
+    private savedDonViTienMacDinh = 'VND';
 
     init(): void {
     }

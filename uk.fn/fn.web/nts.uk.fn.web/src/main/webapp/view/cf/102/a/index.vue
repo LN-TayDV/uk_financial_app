@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 /**
  * SET-CF-02 — horizontal master-detail (fn-fleet-gold-and-settings MD)
  * Wave F · nts-t-grid SoT (R-comp-03)
@@ -99,14 +99,14 @@ watch(
                                 <div class="uk-app-value-cell">
                                     <nts-text-editor
                                         v-model="vm.form.code"
-                                        :width="110"
-                                        :disabled="vm.codeReadonly"
                                         :constraint="{maxLength: 10}"
+                                        :disabled="vm.codeReadonly"
+                                        :width="110"
                                     />
                                 </div>
                             </div>
                             <div class="uk-app-form-row">
-                                <nts-form-label text="Tên kịch bản" required/>
+                                <nts-form-label required text="Tên kịch bản"/>
                                 <div class="uk-app-value-cell">
                                     <nts-text-editor v-model="vm.form.tenKichBan" :width="340"/>
                                 </div>
@@ -114,38 +114,41 @@ watch(
                             <div class="uk-app-form-row">
                                 <nts-form-label text="Giảm doanh thu (%)"/>
                                 <div class="uk-app-value-cell">
-                                    <nts-number-editor v-model="vm.form.heSoGiamDoanhThu" :min="-100" :max="100"/>
+                                    <nts-number-editor v-model="vm.form.heSoGiamDoanhThu" :max="100" :min="-100"/>
                                 </div>
                             </div>
                             <div class="uk-app-form-row">
                                 <nts-form-label text="Trễ thu thêm (ngày)"/>
                                 <div class="uk-app-value-cell">
-                                    <nts-number-editor v-model="vm.form.soNgayTreThu" :min="0" :max="90"/>
+                                    <nts-number-editor v-model="vm.form.soNgayTreThu" :max="90" :min="0"/>
                                 </div>
                             </div>
                             <div class="uk-app-form-row">
                                 <nts-form-label text="Biến động lãi vay (%)"/>
                                 <div class="uk-app-value-cell">
-                                    <nts-number-editor v-model="vm.form.bienDongLaiSuat" :min="-20" :max="20" :decimallength="1"/>
+                                    <nts-number-editor v-model="vm.form.bienDongLaiSuat" :decimallength="1" :max="20"
+                                                       :min="-20"/>
                                 </div>
                             </div>
                             <div class="uk-app-form-row">
-                                <nts-form-label text="Ngưỡng tiền mặt an toàn" required/>
+                                <nts-form-label required text="Ngưỡng tiền mặt an toàn"/>
                                 <div class="uk-app-value-cell">
-                                    <nts-number-editor v-model="vm.form.nguongTienMatAnToan" :min="0" :grouplength="3" symbol-char="VND"/>
+                                    <nts-number-editor v-model="vm.form.nguongTienMatAnToan" :grouplength="3" :min="0"
+                                                       symbol-char="VND"/>
                                 </div>
                             </div>
                             <div class="uk-app-form-row">
                                 <nts-form-label text="Ngưỡng gợi ý Miller-Orr"/>
                                 <div class="uk-app-value-cell">
                                     <nts-number-editor
-                                        :model-value="vm.form.nguongGoiYMillerOrr"
                                         :enable="false"
                                         :grouplength="3"
+                                        :model-value="vm.form.nguongGoiYMillerOrr"
                                         symbol-char="VND"
                                     />
                                     <nts-help-button position="right center">
-                                        Ngưỡng tham chiếu theo mô hình Miller-Orr, dùng để so sánh với ngưỡng tiền mặt an toàn.
+                                        Ngưỡng tham chiếu theo mô hình Miller-Orr, dùng để so sánh với ngưỡng tiền mặt
+                                        an toàn.
                                     </nts-help-button>
                                 </div>
                             </div>
@@ -153,13 +156,14 @@ watch(
                                 <nts-form-label text="Ngưỡng gợi ý Baumol"/>
                                 <div class="uk-app-value-cell">
                                     <nts-number-editor
-                                        :model-value="vm.form.nguongGoiYBaumol"
                                         :enable="false"
                                         :grouplength="3"
+                                        :model-value="vm.form.nguongGoiYBaumol"
                                         symbol-char="VND"
                                     />
                                     <nts-help-button position="right center">
-                                        Ngưỡng tham chiếu theo mô hình Baumol, dùng để so sánh với ngưỡng tiền mặt an toàn.
+                                        Ngưỡng tham chiếu theo mô hình Baumol, dùng để so sánh với ngưỡng tiền mặt an
+                                        toàn.
                                     </nts-help-button>
                                 </div>
                             </div>
@@ -172,7 +176,9 @@ watch(
                         </div>
                     </div>
                     <p v-else class="cf102-a-pane-empty">
-                        {{ vm.scenarios.length ? '← Chọn một dòng bên trái.' : 'Chưa có dữ liệu. Bấm Thêm để tạo kịch bản.' }}
+                        {{
+                            vm.scenarios.length ? '← Chọn một dòng bên trái.' : 'Chưa có dữ liệu. Bấm Thêm để tạo kịch bản.'
+                        }}
                     </p>
                 </div>
             </template>
@@ -183,25 +189,26 @@ watch(
                 <div class="fn-actions__main">
                     <nts-button text="Thêm" @click="() => vm.addScenario()"/>
                     <nts-button
+                        :disabled="!vm.formOpen"
                         text="Lưu"
                         variant="primary"
-                        :disabled="!vm.formOpen"
                         @click="() => vm.saveScenario()"
                     />
                     <nts-button
+                        :disabled="!vm.canDelete"
                         text="Xóa"
                         variant="danger"
-                        :disabled="!vm.canDelete"
                         @click="() => vm.selectedId && vm.deleteScenario(vm.selectedId)"
                     />
                     <nts-button
-                        text="Hủy"
                         :disabled="!vm.formOpen"
+                        text="Hủy"
                         @click="() => vm.cancelEdit()"
                     />
-</div>
+                </div>
                 <div class="fn-actions__support">
-                    <nts-link-button :action="() => vm.goToForecast()" direction="back">Dự báo dòng tiền</nts-link-button>
+                    <nts-link-button :action="() => vm.goToForecast()" direction="back">Dự báo dòng tiền
+                    </nts-link-button>
                 </div>
             </div>
         </template>

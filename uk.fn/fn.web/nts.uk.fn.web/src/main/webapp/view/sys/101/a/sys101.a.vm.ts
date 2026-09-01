@@ -41,21 +41,19 @@ const MOCK_COMPANY: Sys101CompanyInfo = {
 export class Sys101A extends ScreenModel {
     readonly form = ref<Sys101CompanyInfo>({...MOCK_COMPANY});
     readonly errorMessage = ref<string | null>(null);
-    private savedSnapshot: Sys101CompanyInfo = {...MOCK_COMPANY};
-    private cheDoKeToanTruocKhiDoi: CheDoKeToan = MOCK_COMPANY.cheDoKeToan;
-
     readonly loaiHinhOptions = [
         {value: 'LON', text: 'Doanh nghiệp lớn'},
         {value: 'VUA', text: 'Doanh nghiệp vừa'},
         {value: 'NHO', text: 'Doanh nghiệp nhỏ'},
         {value: 'SIEU_NHO', text: 'Doanh nghiệp siêu nhỏ'},
     ];
-
-    readonly cheDoKeToanOptions: {value: CheDoKeToan; text: string}[] = [
+    readonly cheDoKeToanOptions: { value: CheDoKeToan; text: string }[] = [
         {value: 'TT200', text: 'TT200/2014/TT-BTC'},
         {value: 'TT133', text: 'TT133/2016/TT-BTC'},
         {value: 'TT99', text: 'TT99/2014/TT-BTC'},
     ];
+    private savedSnapshot: Sys101CompanyInfo = {...MOCK_COMPANY};
+    private cheDoKeToanTruocKhiDoi: CheDoKeToan = MOCK_COMPANY.cheDoKeToan;
 
     init(): void {
     }

@@ -250,7 +250,7 @@ export const B02_ROWS: Record<Data002PeriodId, Data002B02Row[]> = {
     ],
 };
 
-export const B03_DATA: Record<Data002PeriodId, {tienDauKy: number; rows: Data002B03Row[]}> = {
+export const B03_DATA: Record<Data002PeriodId, { tienDauKy: number; rows: Data002B03Row[] }> = {
     '2026-Q2': {
         tienDauKy: 140_000_000_000,
         rows: [
@@ -285,7 +285,7 @@ export const SPINE_QUARTERS = [
     '2026-Q2',
 ] as const;
 
-const GRAIN_OPTIONS: {value: Data002PeriodGrain; text: string}[] = [
+const GRAIN_OPTIONS: { value: Data002PeriodGrain; text: string }[] = [
     {value: 'D', text: 'Ngày'},
     {value: 'M', text: 'Tháng'},
     {value: 'Q', text: 'Quý'},
@@ -388,7 +388,14 @@ const B02_DEFS: LineDef[] = [
     {id: 'GVHB', code: 'GVHB', label: 'Giá vốn hàng bán', level: 0},
     {id: 'LN_GOP', label: 'Lợi nhuận gộp', level: 0, isSubtotal: true},
     {id: 'CP_BH_QLDN', label: 'Chi phí bán hàng & QLDN', level: 0},
-    {id: 'KHAU_HAO', code: 'KHAU_HAO', label: 'Trong đó: Khấu hao TSCĐ', level: 1, parentId: 'CP_BH_QLDN', isMemo: true},
+    {
+        id: 'KHAU_HAO',
+        code: 'KHAU_HAO',
+        label: 'Trong đó: Khấu hao TSCĐ',
+        level: 1,
+        parentId: 'CP_BH_QLDN',
+        isMemo: true
+    },
     {id: 'EBIT', code: 'EBIT', label: 'EBIT', level: 0, isSubtotal: true},
     {id: 'CP_LAI', label: 'Chi phí lãi vay', level: 0},
     {id: 'LNTT', label: 'Lợi nhuận trước thuế', level: 0, isSubtotal: true},
@@ -611,7 +618,7 @@ function completeSnap(inputs: PeriodInputs): CompletedSnap {
     return {b01, b02, b03, flat};
 }
 
-function asOfParts(asOf: Data002PeriodId): {year: number; quarter: number} {
+function asOfParts(asOf: Data002PeriodId): { year: number; quarter: number } {
     const [y, q] = asOf.split('-Q');
     return {year: Number(y), quarter: Number(q)};
 }

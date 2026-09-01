@@ -4,8 +4,7 @@ import type {FormulaCatalogEntry} from '@view/func/001/a/finance-formulas/data/f
 import {parseFormulaDesc} from '@view/func/001/a/finance-formulas/utils/formula-desc-parser';
 import {formulaIdentityLabel} from '@view/func/001/a/finance-formulas/utils/formula-i18n-vi';
 import {resolveFormulaEquation} from '@view/func/001/a/finance-formulas/utils/formula-equation-resolve';
-import FormulaCatalogIdentity
-    from '@view/func/001/a/finance-formulas/components/identity/FormulaCatalogIdentity.vue';
+import FormulaCatalogIdentity from '@view/func/001/a/finance-formulas/components/identity/FormulaCatalogIdentity.vue';
 
 defineOptions({name: 'FormulaListItem'});
 

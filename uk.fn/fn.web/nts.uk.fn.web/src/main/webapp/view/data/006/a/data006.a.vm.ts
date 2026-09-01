@@ -100,7 +100,7 @@ export class Data006A extends ScreenModel {
     }
 
     openImportDialog(): void {
-        ntsModal('data/006/b').onClosed((data: {imported?: boolean; filename?: string} | undefined) => {
+        ntsModal('data/006/b').onClosed((data: { imported?: boolean; filename?: string } | undefined) => {
             if (!data?.imported) return;
             this.uploadedFileName.value = data.filename ?? 'bulk.xlsx';
             void this.uploadFile();
@@ -110,7 +110,10 @@ export class Data006A extends ScreenModel {
     /** OP-05: Tải mẫu đa kỳ — download template theo grain đang chọn */
     downloadTemplate(): void {
         // TODO BE: thay bằng GET /data/bulk/template?grain= thật khi có backend
-        const content = JSON.stringify({grain: this.grain.value, periods: this.matrix.value.map((r) => r.periodId)}, null, 2);
+        const content = JSON.stringify({
+            grain: this.grain.value,
+            periods: this.matrix.value.map((r) => r.periodId)
+        }, null, 2);
         const blob = new Blob([content], {type: 'application/json;charset=utf-8;'});
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');

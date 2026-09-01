@@ -11,10 +11,14 @@ import {setDialogService} from 'nts.uk.vue.web';
 import {Func001A} from './func001.a.vm';
 
 setDialogService({
-    info: async () => {},
-    caution: async () => {},
-    error: async () => {},
-    alertError: async () => {},
+    info: async () => {
+    },
+    caution: async () => {
+    },
+    error: async () => {
+    },
+    alertError: async () => {
+    },
     confirm: async () => true,
 });
 

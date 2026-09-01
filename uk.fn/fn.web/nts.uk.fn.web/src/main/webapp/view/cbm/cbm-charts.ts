@@ -27,8 +27,8 @@ export type CbmChartsBundle = {
     schemaVersion: string;
     screenIndex: Record<string, string[]>;
     charts: CbmChart[];
-    excluded?: Array<{kind: string; reason?: string; ids?: string[]}>;
-    counts?: {charts: number; screens: number; productChartsheets?: number};
+    excluded?: Array<{ kind: string; reason?: string; ids?: string[] }>;
+    counts?: { charts: number; screens: number; productChartsheets?: number };
 };
 
 export const chartsBundle = chartsJson as CbmChartsBundle;

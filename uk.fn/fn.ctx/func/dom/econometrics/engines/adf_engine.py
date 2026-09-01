@@ -57,7 +57,7 @@ def estimateAdf(series: list[float], lags: int | None = None) -> AdfResult:
 
     x_named: dict[str, list[float]] = {"y_lag1": y_lag1.tolist()}
     for i in range(1, p + 1):
-        lagged_diff = dy[start - i : start - i + dy_t.shape[0]]
+        lagged_diff = dy[start - i: start - i + dy_t.shape[0]]
         x_named[f"dlag_{i}"] = lagged_diff.tolist()
 
     try:
@@ -72,11 +72,11 @@ def estimateAdf(series: list[float], lags: int | None = None) -> AdfResult:
         n_used=result.n,
         critical_values=dict(ASYMPTOTIC_CRITICAL_VALUES),
         verdict_vi=(
-            "Bác bỏ giả thuyết gốc (có nghiệm đơn vị) ở mức 5% — chuỗi có khả năng dừng."
-            if beta_row.t_stat < ASYMPTOTIC_CRITICAL_VALUES["5%"]
-            else "Không bác bỏ giả thuyết gốc — chuỗi có khả năng không dừng (I(1))."
-        )
-        + " Lưu ý: giá trị tới hạn dùng xấp xỉ tiệm cận, độ tin cậy giảm với mẫu nhỏ (n hiện tại = "
-        + str(result.n)
-        + ").",
+                       "Bác bỏ giả thuyết gốc (có nghiệm đơn vị) ở mức 5% — chuỗi có khả năng dừng."
+                       if beta_row.t_stat < ASYMPTOTIC_CRITICAL_VALUES["5%"]
+                       else "Không bác bỏ giả thuyết gốc — chuỗi có khả năng không dừng (I(1))."
+                   )
+                   + " Lưu ý: giá trị tới hạn dùng xấp xỉ tiệm cận, độ tin cậy giảm với mẫu nhỏ (n hiện tại = "
+                   + str(result.n)
+                   + ").",
     )

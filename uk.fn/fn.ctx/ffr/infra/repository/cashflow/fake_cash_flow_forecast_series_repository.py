@@ -3,8 +3,6 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from nts.arc.time.calendar.year import Year
-from nts.arc.time.general_date import GeneralDate
 from ffr.dom.cashflow.cash_flow_amount import CashFlowAmount
 from ffr.dom.cashflow.series.cash_flow_category import CashFlowCategory
 from ffr.dom.cashflow.series.cash_flow_direction import CashFlowDirection
@@ -24,6 +22,8 @@ from ffr.infra.repository.cashflow.java_random import (
     JavaRandom,
     javaStringHashcode,
 )
+from nts.arc.time.calendar.year import Year
+from nts.arc.time.general_date import GeneralDate
 
 
 class FakeCashFlowForecastSeriesRepository(CashFlowForecastSeriesRepository):

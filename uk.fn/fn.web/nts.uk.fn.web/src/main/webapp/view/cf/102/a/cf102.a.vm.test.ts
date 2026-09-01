@@ -26,10 +26,14 @@ function newVm(): Cf102A {
 }
 
 setDialogService({
-    info: async () => {},
-    caution: async () => {},
-    error: async () => {},
-    alertError: async () => {},
+    info: async () => {
+    },
+    caution: async () => {
+    },
+    error: async () => {
+    },
+    alertError: async () => {
+    },
     confirm: async () => true,
 });
 

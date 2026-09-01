@@ -40,10 +40,15 @@ export type ModelSpecDto = {
     model_name_en: string;
     model_family: ModelFamily;
     purpose_vi: string;
-    required_data: {frequency: string; variable_shape: string; needs_multiple_series: boolean; min_series_count: number};
+    required_data: {
+        frequency: string;
+        variable_shape: string;
+        needs_multiple_series: boolean;
+        min_series_count: number
+    };
     dependent_variable: string;
     independent_variables: string;
-    minimum_observations: {hard_floor: number; recommended: number};
+    minimum_observations: { hard_floor: number; recommended: number };
     assumptions_vi: string;
     pre_tests: string[];
     estimation_method: string;
@@ -67,10 +72,24 @@ export type SeriesInput = {
     qualityFlag?: 'certified' | 'uncertified' | 'stale';
 };
 
-export type DimensionResultDto = {dimension: string; severity: 'PASS' | 'SOFT_WARN' | 'HARD_BLOCK'; reason_vi: string};
-export type EligibilityResultDto = {eligible: boolean; registry_status: RegistryStatus; dimensions: DimensionResultDto[]};
+export type DimensionResultDto = {
+    dimension: string;
+    severity: 'PASS' | 'SOFT_WARN' | 'HARD_BLOCK';
+    reason_vi: string
+};
+export type EligibilityResultDto = {
+    eligible: boolean;
+    registry_status: RegistryStatus;
+    dimensions: DimensionResultDto[]
+};
 
-export type CoefficientRowDto = {name: string; estimate: number; standardError: number | null; tStat: number | null; pValue: number | null};
+export type CoefficientRowDto = {
+    name: string;
+    estimate: number;
+    standardError: number | null;
+    tStat: number | null;
+    pValue: number | null
+};
 
 export type ModelRunRecordDto = {
     run_id: string;
@@ -79,10 +98,10 @@ export type ModelRunRecordDto = {
     engine_id: string;
     engine_version: string;
     timestamp: string;
-    data_source_refs: {name: string; n: number; frequency: string; qualityFlag: string}[];
+    data_source_refs: { name: string; n: number; frequency: string; qualityFlag: string }[];
     config: Record<string, unknown>;
     estimation_method: string;
-    referenced_formula_ids: {formulaNumber: string; formulaVersion: string}[];
+    referenced_formula_ids: { formulaNumber: string; formulaVersion: string }[];
     estimated_by: string;
     coefficients: CoefficientRowDto[];
     diagnostic_results: Record<string, unknown>;
@@ -106,7 +125,11 @@ export async function fetchRegistry(): Promise<ModelSpecDto[]> {
     return econAjax(econPath('registry'));
 }
 
-export async function postEligibility(body: {modelId: string; series: SeriesInput[]; logRequested?: boolean}): Promise<EligibilityResultDto> {
+export async function postEligibility(body: {
+    modelId: string;
+    series: SeriesInput[];
+    logRequested?: boolean
+}): Promise<EligibilityResultDto> {
     return econAjax(econPath('eligibility'), body);
 }
 

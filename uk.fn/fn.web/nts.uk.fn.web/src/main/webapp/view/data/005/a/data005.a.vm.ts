@@ -43,12 +43,44 @@ const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 // TODO BE: nạp thật từ GET /data/drivers/loans khi có backend
 function buildLoans(): Data005Loan[] {
     return [
-        {id: 'loan-1', loanId: 'HD-2026-001', bankName: 'Vietcombank', dueDate: '2026-07-08', principal: 500_000_000, interest: 12_000_000, status: 'Due'},
-        {id: 'loan-2', loanId: 'HD-2026-002', bankName: 'Techcombank', dueDate: '2026-08-12', principal: 300_000_000, interest: 8_000_000, status: 'Due'},
+        {
+            id: 'loan-1',
+            loanId: 'HD-2026-001',
+            bankName: 'Vietcombank',
+            dueDate: '2026-07-08',
+            principal: 500_000_000,
+            interest: 12_000_000,
+            status: 'Due'
+        },
+        {
+            id: 'loan-2',
+            loanId: 'HD-2026-002',
+            bankName: 'Techcombank',
+            dueDate: '2026-08-12',
+            principal: 300_000_000,
+            interest: 8_000_000,
+            status: 'Due'
+        },
         // quá khứ + status=Due -> SPEC §8 rule 1: warn, không block publish
-        {id: 'loan-3', loanId: 'HD-2025-014', bankName: 'BIDV', dueDate: '2026-06-20', principal: 150_000_000, interest: 4_000_000, status: 'Due'},
+        {
+            id: 'loan-3',
+            loanId: 'HD-2025-014',
+            bankName: 'BIDV',
+            dueDate: '2026-06-20',
+            principal: 150_000_000,
+            interest: 4_000_000,
+            status: 'Due'
+        },
         // Paid -> SPEC §8 rule 5: không cộng vào Preview 13W (UAT-DATA05-03)
-        {id: 'loan-4', loanId: 'HD-2026-003', bankName: 'MB Bank', dueDate: '2026-07-22', principal: 200_000_000, interest: 5_000_000, status: 'Paid'},
+        {
+            id: 'loan-4',
+            loanId: 'HD-2026-003',
+            bankName: 'MB Bank',
+            dueDate: '2026-07-22',
+            principal: 200_000_000,
+            interest: 5_000_000,
+            status: 'Paid'
+        },
     ];
 }
 
@@ -70,7 +102,7 @@ function weekIndexOf(dateStr: string): number {
 @Bean(DATA005_A_REG)
 export class Data005A extends ScreenModel {
     readonly activeTab = ref<'loans' | 'recurring'>('loans');
-    readonly tabs: {id: string; title: string}[] = [
+    readonly tabs: { id: string; title: string }[] = [
         {id: 'loans', title: 'Lịch vay'},
         {id: 'recurring', title: 'Chi định kỳ'},
     ];
@@ -190,11 +222,26 @@ export class Data005A extends ScreenModel {
 
     /** SPEC §7 "Thêm dòng": row mới trống trên tab đang chọn */
     addLoanRow(): void {
-        this.loans.value = [...this.loans.value, {id: `loan-${Date.now()}`, loanId: '', bankName: '', dueDate: '', principal: 0, interest: 0, status: 'Due'}];
+        this.loans.value = [...this.loans.value, {
+            id: `loan-${Date.now()}`,
+            loanId: '',
+            bankName: '',
+            dueDate: '',
+            principal: 0,
+            interest: 0,
+            status: 'Due'
+        }];
     }
 
     addRecurringRow(): void {
-        this.recurring.value = [...this.recurring.value, {id: `rec-${Date.now()}`, name: '', amount: 0, dayOfMonth: 1, active: true, currency: 'VND'}];
+        this.recurring.value = [...this.recurring.value, {
+            id: `rec-${Date.now()}`,
+            name: '',
+            amount: 0,
+            dayOfMonth: 1,
+            active: true,
+            currency: 'VND'
+        }];
     }
 
     /** OP-05: Publish nháp drivers — feed DATA-01 pack CF-02 (mock, chưa gọi API) */

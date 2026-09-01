@@ -1,9 +1,9 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 const vm = getModel('SYS105_A');
 </script>
 
 <template>
-    <app-page-layout align="center" :max-width="640" class="sys105-a-page">
+    <app-page-layout :max-width="640" align="center" class="sys105-a-page">
         <template #actions>
             <div class="fn-actions fn-actions--halves">
                 <div class="fn-actions__main">
@@ -23,7 +23,7 @@ const vm = getModel('SYS105_A');
 
             <div class="sys105-a-form-stack">
                 <div class="uk-app-form-row">
-                    <nts-form-label text="Kỳ đang xem" required/>
+                    <nts-form-label required text="Kỳ đang xem"/>
                     <div class="uk-app-value-cell">
                         <nts-combo-box
                             :model-value="vm.kyHienTai"

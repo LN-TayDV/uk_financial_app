@@ -55,8 +55,8 @@ export type RealPeriodStatus = {
     certifiedAt: string | null;
 };
 
-export type CertifyResult = {succeeded: string[]; failed: {periodId: string; reason: string}[]};
-export type ReopenResult = {ok: boolean};
+export type CertifyResult = { succeeded: string[]; failed: { periodId: string; reason: string }[] };
+export type ReopenResult = { ok: boolean };
 
 /**
  * Exported as a single object, not separate named functions — `node:test`'s `mock.method()`

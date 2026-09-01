@@ -1,9 +1,9 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 const vm = getModel('SYS103_A');
 </script>
 
 <template>
-    <app-page-layout align="center" :max-width="640" class="sys103-a-page">
+    <app-page-layout :max-width="640" align="center" class="sys103-a-page">
         <template #actions>
             <div class="fn-actions fn-actions--halves">
                 <div class="fn-actions__main">
@@ -22,7 +22,9 @@ const vm = getModel('SYS103_A');
             />
 
             <div class="sys103-a-link-row uk-app-form-row">
-                <nts-link-button :action="() => vm.openCf101()">Mở cấu hình chi tiết (Cấu hình Nguồn dữ liệu Dòng tiền)</nts-link-button>
+                <nts-link-button :action="() => vm.openCf101()">Mở cấu hình chi tiết (Cấu hình Nguồn dữ liệu Dòng
+                    tiền)
+                </nts-link-button>
                 <nts-help-button position="right center">
                     Quản lý đầy đủ tài khoản ngân hàng tại Cấu hình Nguồn dữ liệu Dòng tiền.
                 </nts-help-button>
@@ -30,7 +32,7 @@ const vm = getModel('SYS103_A');
 
             <div class="sys103-a-form-stack">
                 <div v-if="vm.accountOptions.length > 0" class="uk-app-form-row">
-                    <nts-form-label text="Tài khoản hiển thị mặc định trên bảng điều khiển dòng tiền" required/>
+                    <nts-form-label required text="Tài khoản hiển thị mặc định trên bảng điều khiển dòng tiền"/>
                     <div class="uk-app-value-cell">
                         <nts-combo-box
                             :model-value="vm.taiKhoanMacDinh"

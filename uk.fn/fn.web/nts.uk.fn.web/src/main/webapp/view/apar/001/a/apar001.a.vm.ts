@@ -20,10 +20,7 @@
 import {Bean, defineScreenRegistration, navigateToScreenId, ScreenModel} from '@common/screen';
 import {getDialogService} from 'nts.uk.vue.web';
 import {computed, ref} from 'vue';
-import {
-    formatRequestError,
-    postFormulaEvaluate,
-} from '../../../func/001/a/finance-formulas/utils/finance-formula-api';
+import {formatRequestError, postFormulaEvaluate,} from '../../../func/001/a/finance-formulas/utils/finance-formula-api';
 
 export type Apar001BucketId = 'CURRENT' | 'PD1_30' | 'PD31_60' | 'PD61_90' | 'PD90P';
 export type Apar001BucketFilter = 'ALL' | 'OVERDUE' | Apar001BucketId;
@@ -72,11 +69,41 @@ const DPO_TU_APAR002 = 36.0; // Nguồn: apar002.a.vm.ts, dpoHienTai (kỳ hiệ
 // TODO BE: nạp thật từ GET /apar/ar/aging?asOf= khi có backend
 // Giữ NGUYÊN 5 dòng hợp lệ từ data004.a.vm.ts (AR_INVOICES) — không tự bịa số liệu AR khác.
 const AR_INVOICES: Apar001ArInvoice[] = [
-    {invoiceId: 'INV-AR-2026-101', doiTac: 'Cty CP ABC', ngayPhatHanh: '2026-05-15', hanThanhToan: '2026-06-14', soTienConNo: 20_000_000_000},
-    {invoiceId: 'INV-AR-2026-102', doiTac: 'Cty TNHH XYZ', ngayPhatHanh: '2026-06-01', hanThanhToan: '2026-07-01', soTienConNo: 15_000_000_000},
-    {invoiceId: 'INV-AR-2026-088', doiTac: 'Cty CP Đại Nam', ngayPhatHanh: '2026-03-20', hanThanhToan: '2026-04-19', soTienConNo: 8_000_000_000},
-    {invoiceId: 'INV-AR-2026-075', doiTac: 'Cty TNHH Miền Đông', ngayPhatHanh: '2026-02-10', hanThanhToan: '2026-03-11', soTienConNo: 5_000_000_000},
-    {invoiceId: 'INV-AR-2026-110', doiTac: 'Cty CP Sao Mai', ngayPhatHanh: '2026-06-10', hanThanhToan: '2026-06-25', soTienConNo: 2_000_000_000},
+    {
+        invoiceId: 'INV-AR-2026-101',
+        doiTac: 'Cty CP ABC',
+        ngayPhatHanh: '2026-05-15',
+        hanThanhToan: '2026-06-14',
+        soTienConNo: 20_000_000_000
+    },
+    {
+        invoiceId: 'INV-AR-2026-102',
+        doiTac: 'Cty TNHH XYZ',
+        ngayPhatHanh: '2026-06-01',
+        hanThanhToan: '2026-07-01',
+        soTienConNo: 15_000_000_000
+    },
+    {
+        invoiceId: 'INV-AR-2026-088',
+        doiTac: 'Cty CP Đại Nam',
+        ngayPhatHanh: '2026-03-20',
+        hanThanhToan: '2026-04-19',
+        soTienConNo: 8_000_000_000
+    },
+    {
+        invoiceId: 'INV-AR-2026-075',
+        doiTac: 'Cty TNHH Miền Đông',
+        ngayPhatHanh: '2026-02-10',
+        hanThanhToan: '2026-03-11',
+        soTienConNo: 5_000_000_000
+    },
+    {
+        invoiceId: 'INV-AR-2026-110',
+        doiTac: 'Cty CP Sao Mai',
+        ngayPhatHanh: '2026-06-10',
+        hanThanhToan: '2026-06-25',
+        soTienConNo: 2_000_000_000
+    },
 ];
 
 // TODO BE: đọc thật từ GET /settings/apar/credit-limits (fn-apar-101) khi có cross-module read API.
@@ -249,7 +276,13 @@ export class Apar001A extends ScreenModel {
         tooltip: {trigger: 'axis' as const},
         xAxis: {type: 'category' as const, data: this.dso24m.value.map((p) => p.period)},
         yAxis: {type: 'value' as const, name: 'ngày'},
-        series: [{name: 'DSO (#17)', type: 'line' as const, data: this.dso24m.value.map((p) => p.dso), smooth: true, areaStyle: {opacity: 0.08}}],
+        series: [{
+            name: 'DSO (#17)',
+            type: 'line' as const,
+            data: this.dso24m.value.map((p) => p.dso),
+            smooth: true,
+            areaStyle: {opacity: 0.08}
+        }],
     }));
 
     init(): void {
@@ -276,7 +309,7 @@ export class Apar001A extends ScreenModel {
                         formulaNumber: 17,
                         params: {receivableTurnover: turnover},
                     });
-                    const raw = res.result ?? (res as {value?: number}).value;
+                    const raw = res.result ?? (res as { value?: number }).value;
                     if (res.supported !== false && typeof raw === 'number' && Number.isFinite(raw)) {
                         return {period: p.period, dso: raw};
                     }

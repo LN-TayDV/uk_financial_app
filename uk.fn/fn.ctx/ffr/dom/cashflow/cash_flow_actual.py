@@ -1,9 +1,9 @@
 """CashFlowActual — Java path parity."""
 from __future__ import annotations
 
-from nts.arc.layer.dom import AggregateRoot
 from ffr.dom.cashflow.cash_flow_amount import CashFlowAmount
 from ffr.dom.cashflow.cash_flow_period import CashFlowPeriod
+from nts.arc.layer.dom import AggregateRoot
 
 
 class CashFlowActual(AggregateRoot[str]):

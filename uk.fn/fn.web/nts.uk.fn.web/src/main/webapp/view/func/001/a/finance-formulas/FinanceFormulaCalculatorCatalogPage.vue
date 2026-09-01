@@ -17,8 +17,7 @@ import {
 
 import {FORMULA_PHASES} from '@view/func/001/a/finance-formulas/data/finance-formula-phases';
 
-import FormulaFullCatalogPanel
-    from '@view/func/001/a/finance-formulas/components/catalog/FormulaFullCatalogPanel.vue';
+import FormulaFullCatalogPanel from '@view/func/001/a/finance-formulas/components/catalog/FormulaFullCatalogPanel.vue';
 
 import FormulaPhaseCalculatorPanel
     from '@view/func/001/a/finance-formulas/components/catalog/FormulaPhaseCalculatorPanel.vue';

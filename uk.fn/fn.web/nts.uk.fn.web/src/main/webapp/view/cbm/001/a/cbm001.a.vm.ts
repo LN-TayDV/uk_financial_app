@@ -3,11 +3,8 @@
  */
 import {Bean, defineScreenRegistration, navigateToScreenId, ScreenModel} from '@common/screen';
 import {computed, ref, shallowRef} from 'vue';
-import {
-    liveInputPatchFromAssumptions,
-    loadAssumptionValues,
-} from '../../cbm-assumptions-bridge';
-import {chartToOption, chartsForScreen, overlayEngineSeries} from '../../cbm-charts';
+import {liveInputPatchFromAssumptions, loadAssumptionValues,} from '../../cbm-assumptions-bridge';
+import {chartsForScreen, chartToOption, overlayEngineSeries} from '../../cbm-charts';
 import {fmtMetric, fmtMoney, fmtPct} from '../../cbm-format';
 import assumptionsJson from '../../101/a/assumptions.bundle.json';
 import {CbmPilotEngine, type PilotBundle} from './cbm-pilot-engine';
@@ -20,10 +17,25 @@ const CBM001_A_REG = defineScreenRegistration({
 
 @Bean(CBM001_A_REG)
 export class Cbm001A extends ScreenModel {
+    readonly tick = ref(0);
+    readonly annualRows = computed(() => this.rowsOfKind('annual'));
+    readonly cfRows = computed(() => this.rowsOfKind('annual-cf'));
+    readonly valuationRows = computed(() => this.rowsOfKind('valuation'));
+    readonly ratioRows = computed(() => this.rowsOfKind('annual-ratio'));
+    readonly kpiItems = computed(() => {
+        const s = this.liveSummary.value;
+        return [
+            {label: 'Cash YR1', cell: fmtMoney(s.d28), hint: 'CF ending'},
+            {label: 'NI M12', cell: fmtMoney(s.niM12), hint: 'tháng'},
+            {label: 'CAP RATE', cell: fmtPct(s.capRate), hint: 'R1'},
+            {label: 'NPV', cell: fmtMoney(s.npv), hint: 'First Round'},
+            {label: 'Ownership', cell: fmtPct(s.own), hint: 'R1'},
+        ];
+    });
+    readonly sourceNote =
+        'W11: 19 CHARTDAT packs · 18 live drivers · L3–L5 validated. Calculated cells not editable.';
+    readonly setBridgeNote = ref('');
     private readonly engine = new CbmPilotEngine(bundleJson as PilotBundle);
-    private readonly bundle = bundleJson as PilotBundle;
-
-    readonly inputMeta = this.bundle.editableInputs;
     /** 18 true live SET drivers only — calculated cells (rent/AP/AR/Inv/CAPEX/TechOps) excluded */
     readonly capacity = ref(this.engine.getInputValue('inp_fcast_capacity'));
     readonly mixM10 = ref(this.engine.getInputValue('inp_mix_m10'));
@@ -44,28 +56,6 @@ export class Cbm001A extends ScreenModel {
     readonly tripAirfare = ref(this.engine.getInputValue('inp_trip_ds_airfare'));
     readonly tripCountM8 = ref(this.engine.getInputValue('inp_trip_ds_count_m8'));
     readonly parityLog = shallowRef(this.engine.parityReport());
-    readonly tick = ref(0);
-
-    readonly annualLabels = this.bundle.annualPeriodLabels;
-    readonly monthlyLabels =
-        this.bundle.monthlyPeriodLabels ?? Array.from({length: 12}, (_, i) => `M${i + 1}`);
-
-    private rowsOfKind(kind: string) {
-        void this.tick.value;
-        return this.engine.metricsByKind(kind).map((m) => {
-            const values = this.engine.metricSeries(m.id);
-            const row: Record<string, string | number> = {id: m.id, metric: m.label};
-            for (let i = 0; i < m.series.length; i++) {
-                row[m.series[i].periodLabel] = values[i];
-            }
-            return row;
-        });
-    }
-
-    readonly annualRows = computed(() => this.rowsOfKind('annual'));
-    readonly cfRows = computed(() => this.rowsOfKind('annual-cf'));
-    readonly valuationRows = computed(() => this.rowsOfKind('valuation'));
-    readonly ratioRows = computed(() => this.rowsOfKind('annual-ratio'));
     readonly bsRows = computed(() => {
         void this.tick.value;
         const cached = this.rowsOfKind('annual-bs');
@@ -78,7 +68,6 @@ export class Cbm001A extends ScreenModel {
         });
         return [...cached, ...live];
     });
-
     readonly monthlyRows = computed(() => {
         void this.tick.value;
         const keep = new Set([
@@ -110,7 +99,6 @@ export class Cbm001A extends ScreenModel {
                 return row;
             });
     });
-
     readonly marginChartOption = computed(() => {
         void this.tick.value;
         return {
@@ -134,7 +122,6 @@ export class Cbm001A extends ScreenModel {
             ],
         };
     });
-
     readonly cashChartOption = computed(() => {
         void this.tick.value;
         return {
@@ -154,7 +141,6 @@ export class Cbm001A extends ScreenModel {
             ],
         };
     });
-
     readonly niChartOption = computed(() => {
         void this.tick.value;
         return {
@@ -179,7 +165,6 @@ export class Cbm001A extends ScreenModel {
             ],
         };
     });
-
     readonly liveSummary = computed(() => {
         void this.tick.value;
         const ni = this.engine.metricSeries('pnl_m_net_income');
@@ -203,18 +188,6 @@ export class Cbm001A extends ScreenModel {
             })(),
         };
     });
-
-    readonly kpiItems = computed(() => {
-        const s = this.liveSummary.value;
-        return [
-            {label: 'Cash YR1', cell: fmtMoney(s.d28), hint: 'CF ending'},
-            {label: 'NI M12', cell: fmtMoney(s.niM12), hint: 'tháng'},
-            {label: 'CAP RATE', cell: fmtPct(s.capRate), hint: 'R1'},
-            {label: 'NPV', cell: fmtMoney(s.npv), hint: 'First Round'},
-            {label: 'Ownership', cell: fmtPct(s.own), hint: 'R1'},
-        ];
-    });
-
     readonly catalogChartOptions = computed(() => {
         void this.tick.value;
         return chartsForScreen('cbm/001/a').map((c) => ({
@@ -227,11 +200,11 @@ export class Cbm001A extends ScreenModel {
             ),
         }));
     });
-
-    readonly sourceNote =
-        'W11: 19 CHARTDAT packs · 18 live drivers · L3–L5 validated. Calculated cells not editable.';
-
-    readonly setBridgeNote = ref('');
+    private readonly bundle = bundleJson as PilotBundle;
+    readonly inputMeta = this.bundle.editableInputs;
+    readonly annualLabels = this.bundle.annualPeriodLabels;
+    readonly monthlyLabels =
+        this.bundle.monthlyPeriodLabels ?? Array.from({length: 12}, (_, i) => `M${i + 1}`);
 
     fmtCell(metricId: unknown, v: unknown) {
         return fmtMetric(metricId, v);
@@ -265,27 +238,6 @@ export class Cbm001A extends ScreenModel {
             ? `Đã áp ${n} giả định live từ SET (cbm/101)`
             : 'Chưa có giả định live từ SET — dùng baseline bundle';
         return n;
-    }
-
-    private syncInputRefsFromEngine(): void {
-        this.capacity.value = this.engine.getInputValue('inp_fcast_capacity');
-        this.mixM10.value = this.engine.getInputValue('inp_mix_m10');
-        this.mixM11.value = this.engine.getInputValue('inp_mix_m11');
-        this.mixM12.value = this.engine.getInputValue('inp_mix_m12');
-        this.opexPatentM1.value = this.engine.getInputValue('inp_opex_patent_m1');
-        this.cosmTradeM10.value = this.engine.getInputValue('inp_cosm_trade_m10');
-        this.cosmHostM1.value = this.engine.getInputValue('inp_cosm_host_m1');
-        this.devHostM12.value = this.engine.getInputValue('inp_dev_host_m12');
-        this.devSoftM1.value = this.engine.getInputValue('inp_dev_soft_m1');
-        this.rfR1.value = this.engine.getInputValue('inp_rf_r1');
-        this.sizePremR1.value = this.engine.getInputValue('inp_size_prem_r1');
-        this.founderRiskR1.value = this.engine.getInputValue('inp_founder_risk_r1');
-        this.staffCeoAnnual.value = this.engine.getInputValue('inp_staff_ceo_annual');
-        this.staffCeoFteM12.value = this.engine.getInputValue('inp_staff_ceo_fte_m12');
-        this.staffCeoAdj.value = this.engine.getInputValue('inp_staff_ceo_adj');
-        this.staffCioAdj.value = this.engine.getInputValue('inp_staff_cio_adj');
-        this.tripAirfare.value = this.engine.getInputValue('inp_trip_ds_airfare');
-        this.tripCountM8.value = this.engine.getInputValue('inp_trip_ds_count_m8');
     }
 
     applyInput(): void {
@@ -329,10 +281,45 @@ export class Cbm001A extends ScreenModel {
         navigateToScreenId('CBM101_A');
     }
 
-    init(): void {}
+    init(): void {
+    }
+
     mount(): void {
         this.applyFromSet();
         this.parityLog.value = this.engine.parityReport();
         this.tick.value++;
+    }
+
+    private rowsOfKind(kind: string) {
+        void this.tick.value;
+        return this.engine.metricsByKind(kind).map((m) => {
+            const values = this.engine.metricSeries(m.id);
+            const row: Record<string, string | number> = {id: m.id, metric: m.label};
+            for (let i = 0; i < m.series.length; i++) {
+                row[m.series[i].periodLabel] = values[i];
+            }
+            return row;
+        });
+    }
+
+    private syncInputRefsFromEngine(): void {
+        this.capacity.value = this.engine.getInputValue('inp_fcast_capacity');
+        this.mixM10.value = this.engine.getInputValue('inp_mix_m10');
+        this.mixM11.value = this.engine.getInputValue('inp_mix_m11');
+        this.mixM12.value = this.engine.getInputValue('inp_mix_m12');
+        this.opexPatentM1.value = this.engine.getInputValue('inp_opex_patent_m1');
+        this.cosmTradeM10.value = this.engine.getInputValue('inp_cosm_trade_m10');
+        this.cosmHostM1.value = this.engine.getInputValue('inp_cosm_host_m1');
+        this.devHostM12.value = this.engine.getInputValue('inp_dev_host_m12');
+        this.devSoftM1.value = this.engine.getInputValue('inp_dev_soft_m1');
+        this.rfR1.value = this.engine.getInputValue('inp_rf_r1');
+        this.sizePremR1.value = this.engine.getInputValue('inp_size_prem_r1');
+        this.founderRiskR1.value = this.engine.getInputValue('inp_founder_risk_r1');
+        this.staffCeoAnnual.value = this.engine.getInputValue('inp_staff_ceo_annual');
+        this.staffCeoFteM12.value = this.engine.getInputValue('inp_staff_ceo_fte_m12');
+        this.staffCeoAdj.value = this.engine.getInputValue('inp_staff_ceo_adj');
+        this.staffCioAdj.value = this.engine.getInputValue('inp_staff_cio_adj');
+        this.tripAirfare.value = this.engine.getInputValue('inp_trip_ds_airfare');
+        this.tripCountM8.value = this.engine.getInputValue('inp_trip_ds_count_m8');
     }
 }

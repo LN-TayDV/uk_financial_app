@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 /**
  * SYS101_A — Pattern D DETAIL FORM (AT twin: kdw/006/c)
  * P1 canonical ref · uk-app-form-row + fn-actions--halves
@@ -7,7 +7,7 @@ const vm = getModel('SYS101_A');
 </script>
 
 <template>
-    <app-page-layout align="center" :max-width="720" class="sys101-a-page">
+    <app-page-layout :max-width="720" align="center" class="sys101-a-page">
         <app-form-layout class="sys101-a-form">
             <ui-notification
                 v-if="vm.errorMessage"
@@ -16,19 +16,19 @@ const vm = getModel('SYS101_A');
             />
 
             <div class="uk-app-form-row">
-                <nts-form-label text="Tên doanh nghiệp" required/>
+                <nts-form-label required text="Tên doanh nghiệp"/>
                 <div class="uk-app-value-cell">
                     <nts-text-editor v-model="vm.form.tenDoanhNghiep"/>
                 </div>
             </div>
             <div class="uk-app-form-row">
-                <nts-form-label text="Mã số thuế" required/>
+                <nts-form-label required text="Mã số thuế"/>
                 <div class="uk-app-value-cell">
                     <nts-text-editor v-model="vm.form.maSoThue" :constraint="{maxLength: 20}"/>
                 </div>
             </div>
             <div class="uk-app-form-row">
-                <nts-form-label text="Địa chỉ trụ sở" required/>
+                <nts-form-label required text="Địa chỉ trụ sở"/>
                 <div class="uk-app-value-cell">
                     <nts-text-editor v-model="vm.form.diaChiTruSo"/>
                 </div>
@@ -40,7 +40,7 @@ const vm = getModel('SYS101_A');
                 </div>
             </div>
             <div class="uk-app-form-row">
-                <nts-form-label text="Loại hình doanh nghiệp" required/>
+                <nts-form-label required text="Loại hình doanh nghiệp"/>
                 <div class="uk-app-value-cell">
                     <nts-combo-box
                         v-model="vm.form.loaiHinhDN"
@@ -51,7 +51,7 @@ const vm = getModel('SYS101_A');
                 </div>
             </div>
             <div class="uk-app-form-row">
-                <nts-form-label text="Chế độ kế toán (Thông tư)" required/>
+                <nts-form-label required text="Chế độ kế toán (Thông tư)"/>
                 <div class="uk-app-value-cell">
                     <nts-combo-box
                         :model-value="vm.form.cheDoKeToan"
@@ -63,13 +63,13 @@ const vm = getModel('SYS101_A');
                 </div>
             </div>
             <div class="uk-app-form-row">
-                <nts-form-label text="Tháng bắt đầu năm tài chính" required/>
+                <nts-form-label required text="Tháng bắt đầu năm tài chính"/>
                 <div class="uk-app-value-cell">
                     <nts-number-editor
-                        :model-value="vm.form.namTaiChinhBatDau"
-                        :min="1"
-                        :max="12"
                         :decimallength="0"
+                        :max="12"
+                        :min="1"
+                        :model-value="vm.form.namTaiChinhBatDau"
                         :width="100"
                         @update:model-value="(v) => vm.updateNamTaiChinhBatDau(Number(v))"
                     />
@@ -82,7 +82,7 @@ const vm = getModel('SYS101_A');
                 <div class="fn-actions__main">
                     <nts-button text="Lưu" variant="primary" @click="() => vm.saveCompanyInfo()"/>
                     <nts-button text="Hủy" @click="() => vm.cancelEdit()"/>
-</div>
+                </div>
                 <div class="fn-actions__support"/>
             </div>
         </template>

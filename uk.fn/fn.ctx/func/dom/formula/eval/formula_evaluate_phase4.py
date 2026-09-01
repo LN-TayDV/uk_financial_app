@@ -4,24 +4,23 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import List, Mapping, Sequence
 
-from func.dom.formula.finance_math import FinanceMath
-from func.dom.formula.formula_catalog import FormulaCatalog
-from func.dom.formula.formula_errors import FormulaErrors
-from func.dom.formula.risk.risk_return_formulas import RiskReturnFormulas
-from func.dom.formula.options.options_formulas import OptionsFormulas
-from func.dom.formula.models.apv_full_formulas import ApvFullFormulas
-from func.dom.formula.risk.factor_model_formulas import FactorModelFormulas
-from func.dom.formula.options.trinomial_options_formulas import TrinomialOptionsFormulas
-from func.dom.formula.portfolio.efficient_frontier_formulas import EfficientFrontierFormulas
 from func.dom.formula.academic.academic_finance_formulas import AcademicFinanceFormulas
 from func.dom.formula.eval.formula_eval_flow_defaults import FormulaEvalFlowDefaults
+from func.dom.formula.eval.formula_eval_label import clean_parameter_label
 from func.dom.formula.eval.formula_eval_param_spec import FormulaEvalParamSpec
 from func.dom.formula.eval.formula_eval_spec import FormulaEvalSpec
-from func.dom.formula.eval.formula_eval_label import clean_parameter_label
 from func.dom.formula.eval.formula_evaluate_params import FormulaEvaluateParams
 from func.dom.formula.eval.formula_evaluate_request import FormulaEvaluateRequest
 from func.dom.formula.eval.formula_evaluate_response import FormulaEvaluateResponse
 from func.dom.formula.eval.formula_ui_phase import FormulaUiPhase
+from func.dom.formula.finance_math import FinanceMath
+from func.dom.formula.formula_catalog import FormulaCatalog
+from func.dom.formula.formula_errors import FormulaErrors
+from func.dom.formula.models.apv_full_formulas import ApvFullFormulas
+from func.dom.formula.options.trinomial_options_formulas import TrinomialOptionsFormulas
+from func.dom.formula.portfolio.efficient_frontier_formulas import EfficientFrontierFormulas
+from func.dom.formula.risk.factor_model_formulas import FactorModelFormulas
+from func.dom.formula.risk.risk_return_formulas import RiskReturnFormulas
 
 p = FormulaEvaluateParams.p
 periods = FormulaEvaluateParams.periods
@@ -100,7 +99,7 @@ class FormulaEvaluatePhase4:
             case 415:
                 returns = requireFlows(req.cashFlows)
                 return AcademicFinanceFormulas.twoAssetPortfolioReturn(
-                        p(params, "weight1"), returns[0], returns[1])
+                    p(params, "weight1"), returns[0], returns[1])
             case 416:
                 return AcademicFinanceFormulas.immunizationAssetWeight(
                     p(params, "liabilityDuration"), p(params, "assetDuration"))
@@ -119,7 +118,7 @@ class FormulaEvaluatePhase4:
             case 421:
                 returns = requireFlows(req.cashFlows)
                 return AcademicFinanceFormulas.minimumVariancePortfolioReturn(
-                        p(params, "weight1"), returns[0], returns[1])
+                    p(params, "weight1"), returns[0], returns[1])
             case 422:
                 return AcademicFinanceFormulas.damodaranCostOfEquityCapm(
                     p(params, "riskFree"), p(params, "beta"), p(params, "equityRiskPremium"))
@@ -159,18 +158,19 @@ class FormulaEvaluatePhase4:
             case 430:
                 return AcademicFinanceFormulas.financialBreakevenEbit(p(params, "interestExpense"))
             case 431:
-                return EfficientFrontierFormulas.globalMinimumVarianceWeights(FormulaEvaluatePhase4.cov2FromParams(params))[0]
+                return \
+                EfficientFrontierFormulas.globalMinimumVarianceWeights(FormulaEvaluatePhase4.cov2FromParams(params))[0]
             case 432:
                 returns = requireFlows(req.cashFlows)
                 cov = FormulaEvaluatePhase4.cov2FromParams(params)
                 weights = EfficientFrontierFormulas.tangencyPortfolioWeights(
-                        returns, cov, p(params, "riskFree"))
+                    returns, cov, p(params, "riskFree"))
                 return RiskReturnFormulas.portfolioReturn(weights, returns)
             case 433:
                 returns = requireFlows(req.cashFlows)
                 cov = FormulaEvaluatePhase4.cov2FromParams(params)
                 weights = EfficientFrontierFormulas.efficientFrontierWeights(
-                        p(params, "targetReturn"), returns, cov)
+                    p(params, "targetReturn"), returns, cov)
                 return EfficientFrontierFormulas.portfolioVariance(weights, cov)
             case 434:
                 return EfficientFrontierFormulas.portfolioVariance(
@@ -182,7 +182,8 @@ class FormulaEvaluatePhase4:
                 return EfficientFrontierFormulas.globalMinimumVarianceReturn(
                     requireFlows(req.cashFlows), FormulaEvaluatePhase4.cov2FromParams(params))
             case 437:
-                return EfficientFrontierFormulas.globalMinimumVarianceStdDev(FormulaEvaluatePhase4.cov2FromParams(params))
+                return EfficientFrontierFormulas.globalMinimumVarianceStdDev(
+                    FormulaEvaluatePhase4.cov2FromParams(params))
             case 438:
                 return EfficientFrontierFormulas.efficientFrontierReturnAtStdDev(
                     p(params, "targetStdDev"),
@@ -194,13 +195,13 @@ class FormulaEvaluatePhase4:
                 distressProb = p(params, "distressProb")
                 distressProbabilities = replicateScalar(distressProb, distressCosts)
                 return ApvFullFormulas.adjustedPresentValueFull(
-                        p(params, "unleveredCost"),
-                        requireFlows(req.cashFlows),
-                        requireFlows(req.cashFlows2),
-                        p(params, "taxRate"),
-                        distressProbabilities,
-                        distressCosts,
-                        p(params, "discountRate"))
+                    p(params, "unleveredCost"),
+                    requireFlows(req.cashFlows),
+                    requireFlows(req.cashFlows2),
+                    p(params, "taxRate"),
+                    distressProbabilities,
+                    distressCosts,
+                    p(params, "discountRate"))
             case 440:
                 return ApvFullFormulas.presentValueInterestTaxShieldSchedule(
                     requireFlows(req.cashFlows), p(params, "taxRate"), p(params, "discountRate"))
@@ -307,121 +308,126 @@ class FormulaEvaluatePhase4:
         match n:
             case 406:
                 return FormulaEvaluatePhase4.spec(n,
-                    FormulaEvaluatePhase4.paramSpec("price1", "P1", "1.20"),
-                    FormulaEvaluatePhase4.paramSpec("price0", "P0", "1.00"))
+                                                  FormulaEvaluatePhase4.paramSpec("price1", "P1", "1.20"),
+                                                  FormulaEvaluatePhase4.paramSpec("price0", "P0", "1.00"))
             case 407:
                 return FormulaEvaluatePhase4.spec(n,
-                    FormulaEvaluatePhase4.paramSpec("futureValue", "FV", "1000"),
-                    FormulaEvaluatePhase4.paramSpec("rate", "r", "0.08"),
-                    FormulaEvaluatePhase4.paramSpec("time", "T", "5"))
+                                                  FormulaEvaluatePhase4.paramSpec("futureValue", "FV", "1000"),
+                                                  FormulaEvaluatePhase4.paramSpec("rate", "r", "0.08"),
+                                                  FormulaEvaluatePhase4.paramSpec("time", "T", "5"))
             case 408:
                 return FormulaEvaluatePhase4.spec(n,
-                    FormulaEvaluatePhase4.paramSpec("nominalRate", "r_nom", "0.05"),
-                    FormulaEvaluatePhase4.paramSpec("inflationRate", "ﾏ", "0.03"))
+                                                  FormulaEvaluatePhase4.paramSpec("nominalRate", "r_nom", "0.05"),
+                                                  FormulaEvaluatePhase4.paramSpec("inflationRate", "ﾏ", "0.03"))
             case 409:
                 return FormulaEvaluatePhase4.spec(n,
-                    FormulaEvaluatePhase4.paramSpec("realRate", "r_real", "0.02"),
-                    FormulaEvaluatePhase4.paramSpec("inflationRate", "ﾏ", "0.03"))
+                                                  FormulaEvaluatePhase4.paramSpec("realRate", "r_real", "0.02"),
+                                                  FormulaEvaluatePhase4.paramSpec("inflationRate", "ﾏ", "0.03"))
             case 410:
                 return FormulaEvaluatePhase4.spec(n, FormulaEvaluatePhase4.paramSpec("unleveredValue", "VU", "900"))
             case 411:
                 return FormulaEvaluatePhase4.spec(n,
-                    FormulaEvaluatePhase4.paramSpec("unleveredCostOfEquity", "R0", "0.12"),
-                    FormulaEvaluatePhase4.paramSpec("costOfDebt", "Rd", "0.06"),
-                    FormulaEvaluatePhase4.paramSpec("debtToEquity", "D/E", "0.5"))
+                                                  FormulaEvaluatePhase4.paramSpec("unleveredCostOfEquity", "R0",
+                                                                                  "0.12"),
+                                                  FormulaEvaluatePhase4.paramSpec("costOfDebt", "Rd", "0.06"),
+                                                  FormulaEvaluatePhase4.paramSpec("debtToEquity", "D/E", "0.5"))
             case 412:
                 return FormulaEvaluatePhase4.spec(n,
-                    FormulaEvaluatePhase4.paramSpec("riskFree", "Rf", "0.03"),
-                    FormulaEvaluatePhase4.paramSpec("marketRiskPremium", "Rm-Rf", "0.06"),
-                    FormulaEvaluatePhase4.paramSpec("smbPremium", "SMB", "0.02"),
-                    FormulaEvaluatePhase4.paramSpec("hmlPremium", "HML", "0.03"),
-                    FormulaEvaluatePhase4.paramSpec("betaMarket", "ﾎｲ_m", "1.0"),
-                    FormulaEvaluatePhase4.paramSpec("betaSize", "ﾎｲ_s", "0.2"),
-                    FormulaEvaluatePhase4.paramSpec("betaValue", "ﾎｲ_v", "0.1"))
+                                                  FormulaEvaluatePhase4.paramSpec("riskFree", "Rf", "0.03"),
+                                                  FormulaEvaluatePhase4.paramSpec("marketRiskPremium", "Rm-Rf", "0.06"),
+                                                  FormulaEvaluatePhase4.paramSpec("smbPremium", "SMB", "0.02"),
+                                                  FormulaEvaluatePhase4.paramSpec("hmlPremium", "HML", "0.03"),
+                                                  FormulaEvaluatePhase4.paramSpec("betaMarket", "ﾎｲ_m", "1.0"),
+                                                  FormulaEvaluatePhase4.paramSpec("betaSize", "ﾎｲ_s", "0.2"),
+                                                  FormulaEvaluatePhase4.paramSpec("betaValue", "ﾎｲ_v", "0.1"))
             case 413:
                 return FormulaEvaluatePhase4.specPeriods(n, "steps", "2",
-                    FormulaEvaluatePhase4.paramSpec("spot", "S", "50"),
-                    FormulaEvaluatePhase4.paramSpec("strike", "K", "50"),
-                    FormulaEvaluatePhase4.paramSpec("riskFreeRate", "r", "0.05"),
-                    FormulaEvaluatePhase4.paramSpec("volatility", "param", "0.30"),
-                    FormulaEvaluatePhase4.paramSpec("timeToMaturity", "T", "1"))
+                                                         FormulaEvaluatePhase4.paramSpec("spot", "S", "50"),
+                                                         FormulaEvaluatePhase4.paramSpec("strike", "K", "50"),
+                                                         FormulaEvaluatePhase4.paramSpec("riskFreeRate", "r", "0.05"),
+                                                         FormulaEvaluatePhase4.paramSpec("volatility", "param", "0.30"),
+                                                         FormulaEvaluatePhase4.paramSpec("timeToMaturity", "T", "1"))
             case 414:
                 return FormulaEvaluatePhase4.spec(n,
-                    FormulaEvaluatePhase4.paramSpec("targetWeightDebt", "Wd", "0.30"),
-                    FormulaEvaluatePhase4.paramSpec("costOfDebt", "Rd", "0.06"),
-                    FormulaEvaluatePhase4.paramSpec("taxRate", "T", "0.25"),
-                    FormulaEvaluatePhase4.paramSpec("targetWeightPreferred", "Wp", "0.10"),
-                    FormulaEvaluatePhase4.paramSpec("costOfPreferred", "Rp", "0.08"),
-                    FormulaEvaluatePhase4.paramSpec("targetWeightEquity", "We", "0.60"),
-                    FormulaEvaluatePhase4.paramSpec("costOfEquity", "Re", "0.12"))
+                                                  FormulaEvaluatePhase4.paramSpec("targetWeightDebt", "Wd", "0.30"),
+                                                  FormulaEvaluatePhase4.paramSpec("costOfDebt", "Rd", "0.06"),
+                                                  FormulaEvaluatePhase4.paramSpec("taxRate", "T", "0.25"),
+                                                  FormulaEvaluatePhase4.paramSpec("targetWeightPreferred", "Wp",
+                                                                                  "0.10"),
+                                                  FormulaEvaluatePhase4.paramSpec("costOfPreferred", "Rp", "0.08"),
+                                                  FormulaEvaluatePhase4.paramSpec("targetWeightEquity", "We", "0.60"),
+                                                  FormulaEvaluatePhase4.paramSpec("costOfEquity", "Re", "0.12"))
             case 415 | 421:
                 return FormulaEvaluatePhase4.specFlows(n, FormulaEvaluatePhase4.paramSpec("weight1", "W1", "0.6"))
             case 416:
                 return FormulaEvaluatePhase4.spec(n,
-                    FormulaEvaluatePhase4.paramSpec("liabilityDuration", "D_L", "5.0"),
-                    FormulaEvaluatePhase4.paramSpec("assetDuration", "D_A", "4.0"))
+                                                  FormulaEvaluatePhase4.paramSpec("liabilityDuration", "D_L", "5.0"),
+                                                  FormulaEvaluatePhase4.paramSpec("assetDuration", "D_A", "4.0"))
             case 417:
                 return FormulaEvaluatePhase4.specFlowsWithDefault(n, FormulaEvalFlowDefaults.ZERO_COUPON_YIELDS)
             case 418:
                 return FormulaEvaluatePhase4.specFlows(n)
             case 419:
                 return FormulaEvaluatePhase4.specPeriods(n, "periodsPerYear", "252",
-                    FormulaEvaluatePhase4.paramSpec("periodicSharpe", "Sharpe", "0.15"))
+                                                         FormulaEvaluatePhase4.paramSpec("periodicSharpe", "Sharpe",
+                                                                                         "0.15"))
             case 420:
                 return FormulaEvaluatePhase4.spec(n,
-                    FormulaEvaluatePhase4.paramSpec("correlation", "param", "0.3"),
-                    FormulaEvaluatePhase4.paramSpec("stdDev1", "param", "0.20"),
-                    FormulaEvaluatePhase4.paramSpec("stdDev2", "param", "0.30"))
+                                                  FormulaEvaluatePhase4.paramSpec("correlation", "param", "0.3"),
+                                                  FormulaEvaluatePhase4.paramSpec("stdDev1", "param", "0.20"),
+                                                  FormulaEvaluatePhase4.paramSpec("stdDev2", "param", "0.30"))
             case 422:
                 return FormulaEvaluatePhase4.spec(n,
-                    FormulaEvaluatePhase4.paramSpec("riskFree", "Rf", "0.03"),
-                    FormulaEvaluatePhase4.paramSpec("beta", "ﾎｲ", "1.2"),
-                    FormulaEvaluatePhase4.paramSpec("equityRiskPremium", "ERP", "0.06"))
+                                                  FormulaEvaluatePhase4.paramSpec("riskFree", "Rf", "0.03"),
+                                                  FormulaEvaluatePhase4.paramSpec("beta", "ﾎｲ", "1.2"),
+                                                  FormulaEvaluatePhase4.paramSpec("equityRiskPremium", "ERP", "0.06"))
             case 423:
                 return FormulaEvaluatePhase4.spec(n,
-                    FormulaEvaluatePhase4.paramSpec("spot", "S", "100"),
-                    FormulaEvaluatePhase4.paramSpec("domesticRate", "r_d", "0.05"),
-                    FormulaEvaluatePhase4.paramSpec("foreignRate", "r_f", "0.03"),
-                    FormulaEvaluatePhase4.paramSpec("time", "T", "1"))
+                                                  FormulaEvaluatePhase4.paramSpec("spot", "S", "100"),
+                                                  FormulaEvaluatePhase4.paramSpec("domesticRate", "r_d", "0.05"),
+                                                  FormulaEvaluatePhase4.paramSpec("foreignRate", "r_f", "0.03"),
+                                                  FormulaEvaluatePhase4.paramSpec("time", "T", "1"))
             case 424:
                 return FormulaEvaluatePhase4.spec(n,
-                    FormulaEvaluatePhase4.paramSpec("forwardRate", "F", "1.02"),
-                    FormulaEvaluatePhase4.paramSpec("spotRate", "S", "1.00"),
-                    FormulaEvaluatePhase4.paramSpec("domesticRate", "r_d", "0.05"),
-                    FormulaEvaluatePhase4.paramSpec("foreignRate", "r_f", "0.03"))
+                                                  FormulaEvaluatePhase4.paramSpec("forwardRate", "F", "1.02"),
+                                                  FormulaEvaluatePhase4.paramSpec("spotRate", "S", "1.00"),
+                                                  FormulaEvaluatePhase4.paramSpec("domesticRate", "r_d", "0.05"),
+                                                  FormulaEvaluatePhase4.paramSpec("foreignRate", "r_f", "0.03"))
             case 425:
                 return FormulaEvaluatePhase4.spec(n,
-                    FormulaEvaluatePhase4.paramSpec("modifiedDuration", "ModDur", "6"),
-                    FormulaEvaluatePhase4.paramSpec("convexity", "C", "40"),
-                    FormulaEvaluatePhase4.paramSpec("yieldChange", "ﾎ輩", "0.01"))
+                                                  FormulaEvaluatePhase4.paramSpec("modifiedDuration", "ModDur", "6"),
+                                                  FormulaEvaluatePhase4.paramSpec("convexity", "C", "40"),
+                                                  FormulaEvaluatePhase4.paramSpec("yieldChange", "ﾎ輩", "0.01"))
             case 426:
                 return FormulaEvaluatePhase4.spec(n,
-                    FormulaEvaluatePhase4.paramSpec("portfolioReturn", "Rp", "0.12"),
-                    FormulaEvaluatePhase4.paramSpec("riskFree", "Rf", "0.03"),
-                    FormulaEvaluatePhase4.paramSpec("portfolioStdDev", "ﾏパ", "0.18"))
+                                                  FormulaEvaluatePhase4.paramSpec("portfolioReturn", "Rp", "0.12"),
+                                                  FormulaEvaluatePhase4.paramSpec("riskFree", "Rf", "0.03"),
+                                                  FormulaEvaluatePhase4.paramSpec("portfolioStdDev", "ﾏパ", "0.18"))
             case 427:
                 return FormulaEvaluatePhase4.spec(n,
-                    FormulaEvaluatePhase4.paramSpec("projectValue", "V", "200"),
-                    FormulaEvaluatePhase4.paramSpec("investmentCost", "I", "150"),
-                    FormulaEvaluatePhase4.paramSpec("riskFreeRate", "r", "0.05"),
-                    FormulaEvaluatePhase4.paramSpec("timeToDecision", "T", "2"),
-                    FormulaEvaluatePhase4.paramSpec("volatility", "param", "0.35"))
+                                                  FormulaEvaluatePhase4.paramSpec("projectValue", "V", "200"),
+                                                  FormulaEvaluatePhase4.paramSpec("investmentCost", "I", "150"),
+                                                  FormulaEvaluatePhase4.paramSpec("riskFreeRate", "r", "0.05"),
+                                                  FormulaEvaluatePhase4.paramSpec("timeToDecision", "T", "2"),
+                                                  FormulaEvaluatePhase4.paramSpec("volatility", "param", "0.35"))
             case 428:
                 return FormulaEvaluatePhase4.spec(n,
-                    FormulaEvaluatePhase4.paramSpec("fcffNextPeriod", "FCFF1", "120"),
-                    FormulaEvaluatePhase4.paramSpec("wacc", "WACC", "0.10"),
-                    FormulaEvaluatePhase4.paramSpec("stableGrowth", "g", "0.03"))
+                                                  FormulaEvaluatePhase4.paramSpec("fcffNextPeriod", "FCFF1", "120"),
+                                                  FormulaEvaluatePhase4.paramSpec("wacc", "WACC", "0.10"),
+                                                  FormulaEvaluatePhase4.paramSpec("stableGrowth", "g", "0.03"))
             case 429:
                 return FormulaEvaluatePhase4.spec(n,
-                    FormulaEvaluatePhase4.paramSpec("fixedCosts", "FC", "100000"),
-                    FormulaEvaluatePhase4.paramSpec("contributionMarginRatio", "CM/S", "0.40"))
+                                                  FormulaEvaluatePhase4.paramSpec("fixedCosts", "FC", "100000"),
+                                                  FormulaEvaluatePhase4.paramSpec("contributionMarginRatio", "CM/S",
+                                                                                  "0.40"))
             case 430:
-                return FormulaEvaluatePhase4.spec(n, FormulaEvaluatePhase4.paramSpec("interestExpense", "Interest", "20"))
+                return FormulaEvaluatePhase4.spec(n,
+                                                  FormulaEvaluatePhase4.paramSpec("interestExpense", "Interest", "20"))
             case 431:
                 return FormulaEvaluatePhase4.spec(n,
-                    FormulaEvaluatePhase4.paramSpec("c11", "ﾏδｲ", "0.04"),
-                    FormulaEvaluatePhase4.paramSpec("c12", "Cov12", "0.006"),
-                    FormulaEvaluatePhase4.paramSpec("c22", "ﾏδｲ", "0.09"))
+                                                  FormulaEvaluatePhase4.paramSpec("c11", "ﾏδｲ", "0.04"),
+                                                  FormulaEvaluatePhase4.paramSpec("c12", "Cov12", "0.006"),
+                                                  FormulaEvaluatePhase4.paramSpec("c22", "ﾏδｲ", "0.09"))
             case 432 | 436:
                 return FormulaEvaluatePhase4.specFlowsWithDefault(
                     n,
@@ -447,9 +453,9 @@ class FormulaEvaluatePhase4:
                     FormulaEvaluatePhase4.paramSpec("c22", "ﾏδｲ", "0.09"))
             case 437:
                 return FormulaEvaluatePhase4.spec(n,
-                    FormulaEvaluatePhase4.paramSpec("c11", "ﾏδｲ", "0.04"),
-                    FormulaEvaluatePhase4.paramSpec("c12", "Cov12", "0.006"),
-                    FormulaEvaluatePhase4.paramSpec("c22", "ﾏδｲ", "0.09"))
+                                                  FormulaEvaluatePhase4.paramSpec("c11", "ﾏδｲ", "0.04"),
+                                                  FormulaEvaluatePhase4.paramSpec("c12", "Cov12", "0.006"),
+                                                  FormulaEvaluatePhase4.paramSpec("c22", "ﾏδｲ", "0.09"))
             case 438:
                 return FormulaEvaluatePhase4.specFlowsWithDefault(
                     n,
@@ -461,84 +467,92 @@ class FormulaEvaluatePhase4:
                     FormulaEvaluatePhase4.paramSpec("targetStdDev", "param", "0.15"))
             case 439:
                 return FormulaEvaluatePhase4.specThreeFlows(n,
-                    FormulaEvaluatePhase4.paramSpec("unleveredCost", "Ku", "0.10"),
-                    FormulaEvaluatePhase4.paramSpec("taxRate", "T", "0.30"),
-                    FormulaEvaluatePhase4.paramSpec("discountRate", "r", "0.08"),
-                    FormulaEvaluatePhase4.paramSpec("distressProb", "P(distress)", "0.10"))
+                                                            FormulaEvaluatePhase4.paramSpec("unleveredCost", "Ku",
+                                                                                            "0.10"),
+                                                            FormulaEvaluatePhase4.paramSpec("taxRate", "T", "0.30"),
+                                                            FormulaEvaluatePhase4.paramSpec("discountRate", "r",
+                                                                                            "0.08"),
+                                                            FormulaEvaluatePhase4.paramSpec("distressProb",
+                                                                                            "P(distress)", "0.10"))
             case 440:
                 return FormulaEvaluatePhase4.specFlows(n,
-                    FormulaEvaluatePhase4.paramSpec("taxRate", "T", "0.30"),
-                    FormulaEvaluatePhase4.paramSpec("discountRate", "r", "0.08"))
+                                                       FormulaEvaluatePhase4.paramSpec("taxRate", "T", "0.30"),
+                                                       FormulaEvaluatePhase4.paramSpec("discountRate", "r", "0.08"))
             case 441:
-                return FormulaEvaluatePhase4.specTwoFlows(n, FormulaEvaluatePhase4.paramSpec("discountRate", "r", "0.08"))
+                return FormulaEvaluatePhase4.specTwoFlows(n,
+                                                          FormulaEvaluatePhase4.paramSpec("discountRate", "r", "0.08"))
             case 442:
-                return FormulaEvaluatePhase4.spec(n, FormulaEvaluatePhase4.paramSpec("interestCoverageRatio", "Coverage", "2.0"))
+                return FormulaEvaluatePhase4.spec(n,
+                                                  FormulaEvaluatePhase4.paramSpec("interestCoverageRatio", "Coverage",
+                                                                                  "2.0"))
             case 443:
                 return FormulaEvaluatePhase4.spec(n,
-                    FormulaEvaluatePhase4.paramSpec("firmValue", "V", "1000"),
-                    FormulaEvaluatePhase4.paramSpec("directCostFraction", "Fraction", "0.10"))
+                                                  FormulaEvaluatePhase4.paramSpec("firmValue", "V", "1000"),
+                                                  FormulaEvaluatePhase4.paramSpec("directCostFraction", "Fraction",
+                                                                                  "0.10"))
             case 444:
                 return FormulaEvaluatePhase4.spec(n,
-                    FormulaEvaluatePhase4.paramSpec("baseApv", "APV", "850"),
-                    FormulaEvaluatePhase4.paramSpec("indirectDistressCostPv", "PV(indirect)", "25"))
+                                                  FormulaEvaluatePhase4.paramSpec("baseApv", "APV", "850"),
+                                                  FormulaEvaluatePhase4.paramSpec("indirectDistressCostPv",
+                                                                                  "PV(indirect)", "25"))
             case 445 | 446 | 447:
                 return FormulaEvaluatePhase4.specPeriods(n, "steps", "40",
-                    FormulaEvaluatePhase4.paramSpec("spot", "S", "50"),
-                    FormulaEvaluatePhase4.paramSpec("strike", "K", "50"),
-                    FormulaEvaluatePhase4.paramSpec("riskFreeRate", "r", "0.05"),
-                    FormulaEvaluatePhase4.paramSpec("volatility", "param", "0.30"),
-                    FormulaEvaluatePhase4.paramSpec("timeToMaturity", "T", "1"),
-                    FormulaEvaluatePhase4.paramSpec("dividendYield", "q", "0"))
+                                                         FormulaEvaluatePhase4.paramSpec("spot", "S", "50"),
+                                                         FormulaEvaluatePhase4.paramSpec("strike", "K", "50"),
+                                                         FormulaEvaluatePhase4.paramSpec("riskFreeRate", "r", "0.05"),
+                                                         FormulaEvaluatePhase4.paramSpec("volatility", "param", "0.30"),
+                                                         FormulaEvaluatePhase4.paramSpec("timeToMaturity", "T", "1"),
+                                                         FormulaEvaluatePhase4.paramSpec("dividendYield", "q", "0"))
             case 448:
                 return FormulaEvaluatePhase4.spec(n,
-                    FormulaEvaluatePhase4.paramSpec("volatility", "param", "0.30"),
-                    FormulaEvaluatePhase4.paramSpec("deltaTime", "ﾎ杯", "0.025"),
-                    FormulaEvaluatePhase4.paramSpec("time", "T", "1"),
-                    FormulaEvaluatePhase4.paramSpec("steps", "Steps", "40"))
+                                                  FormulaEvaluatePhase4.paramSpec("volatility", "param", "0.30"),
+                                                  FormulaEvaluatePhase4.paramSpec("deltaTime", "ﾎ杯", "0.025"),
+                                                  FormulaEvaluatePhase4.paramSpec("time", "T", "1"),
+                                                  FormulaEvaluatePhase4.paramSpec("steps", "Steps", "40"))
             case 449:
                 return FormulaEvaluatePhase4.spec(n,
-                    FormulaEvaluatePhase4.paramSpec("riskFreeRate", "r", "0.05"),
-                    FormulaEvaluatePhase4.paramSpec("volatility", "param", "0.30"),
-                    FormulaEvaluatePhase4.paramSpec("dividendYield", "q", "0"),
-                    FormulaEvaluatePhase4.paramSpec("deltaTime", "ﾎ杯", "0.025"),
-                    FormulaEvaluatePhase4.paramSpec("time", "T", "1"),
-                    FormulaEvaluatePhase4.paramSpec("steps", "Steps", "40"))
+                                                  FormulaEvaluatePhase4.paramSpec("riskFreeRate", "r", "0.05"),
+                                                  FormulaEvaluatePhase4.paramSpec("volatility", "param", "0.30"),
+                                                  FormulaEvaluatePhase4.paramSpec("dividendYield", "q", "0"),
+                                                  FormulaEvaluatePhase4.paramSpec("deltaTime", "ﾎ杯", "0.025"),
+                                                  FormulaEvaluatePhase4.paramSpec("time", "T", "1"),
+                                                  FormulaEvaluatePhase4.paramSpec("steps", "Steps", "40"))
             case 450:
                 return FormulaEvaluatePhase4.spec(n,
-                    FormulaEvaluatePhase4.paramSpec("americanPrice", "American", "6.50"),
-                    FormulaEvaluatePhase4.paramSpec("europeanPrice", "European", "6.20"))
+                                                  FormulaEvaluatePhase4.paramSpec("americanPrice", "American", "6.50"),
+                                                  FormulaEvaluatePhase4.paramSpec("europeanPrice", "European", "6.20"))
             case 451:
                 return FormulaEvaluatePhase4.spec(n,
-                    FormulaEvaluatePhase4.paramSpec("riskFree", "Rf", "0.02"),
-                    FormulaEvaluatePhase4.paramSpec("marketRiskPremium", "Rm-Rf", "0.06"),
-                    FormulaEvaluatePhase4.paramSpec("smbPremium", "SMB", "0.02"),
-                    FormulaEvaluatePhase4.paramSpec("hmlPremium", "HML", "0.03"),
-                    FormulaEvaluatePhase4.paramSpec("rmwPremium", "RMW", "0.01"),
-                    FormulaEvaluatePhase4.paramSpec("cmaPremium", "CMA", "0.01"),
-                    FormulaEvaluatePhase4.paramSpec("betaMarket", "ﾎｲ_m", "1.0"),
-                    FormulaEvaluatePhase4.paramSpec("betaSize", "ﾎｲ_s", "0.2"),
-                    FormulaEvaluatePhase4.paramSpec("betaValue", "ﾎｲ_v", "0.1"),
-                    FormulaEvaluatePhase4.paramSpec("betaProfitability", "ﾎｲ_r", "0.05"),
-                    FormulaEvaluatePhase4.paramSpec("betaInvestment", "ﾎｲ_c", "0.05"))
+                                                  FormulaEvaluatePhase4.paramSpec("riskFree", "Rf", "0.02"),
+                                                  FormulaEvaluatePhase4.paramSpec("marketRiskPremium", "Rm-Rf", "0.06"),
+                                                  FormulaEvaluatePhase4.paramSpec("smbPremium", "SMB", "0.02"),
+                                                  FormulaEvaluatePhase4.paramSpec("hmlPremium", "HML", "0.03"),
+                                                  FormulaEvaluatePhase4.paramSpec("rmwPremium", "RMW", "0.01"),
+                                                  FormulaEvaluatePhase4.paramSpec("cmaPremium", "CMA", "0.01"),
+                                                  FormulaEvaluatePhase4.paramSpec("betaMarket", "ﾎｲ_m", "1.0"),
+                                                  FormulaEvaluatePhase4.paramSpec("betaSize", "ﾎｲ_s", "0.2"),
+                                                  FormulaEvaluatePhase4.paramSpec("betaValue", "ﾎｲ_v", "0.1"),
+                                                  FormulaEvaluatePhase4.paramSpec("betaProfitability", "ﾎｲ_r", "0.05"),
+                                                  FormulaEvaluatePhase4.paramSpec("betaInvestment", "ﾎｲ_c", "0.05"))
             case 452:
                 return FormulaEvaluatePhase4.spec(n,
-                    FormulaEvaluatePhase4.paramSpec("riskFree", "Rf", "0.02"),
-                    FormulaEvaluatePhase4.paramSpec("marketRiskPremium", "Rm-Rf", "0.06"),
-                    FormulaEvaluatePhase4.paramSpec("smbPremium", "SMB", "0.02"),
-                    FormulaEvaluatePhase4.paramSpec("hmlPremium", "HML", "0.03"),
-                    FormulaEvaluatePhase4.paramSpec("rmwPremium", "RMW", "0.01"),
-                    FormulaEvaluatePhase4.paramSpec("cmaPremium", "CMA", "0.01"),
-                    FormulaEvaluatePhase4.paramSpec("momentumPremium", "MOM", "0.04"),
-                    FormulaEvaluatePhase4.paramSpec("betaMarket", "ﾎｲ_m", "1.0"),
-                    FormulaEvaluatePhase4.paramSpec("betaSize", "ﾎｲ_s", "0.2"),
-                    FormulaEvaluatePhase4.paramSpec("betaValue", "ﾎｲ_v", "0.1"),
-                    FormulaEvaluatePhase4.paramSpec("betaProfitability", "ﾎｲ_r", "0.05"),
-                    FormulaEvaluatePhase4.paramSpec("betaInvestment", "ﾎｲ_c", "0.05"),
-                    FormulaEvaluatePhase4.paramSpec("betaMomentum", "ﾎｲ_UMD", "0.15"))
+                                                  FormulaEvaluatePhase4.paramSpec("riskFree", "Rf", "0.02"),
+                                                  FormulaEvaluatePhase4.paramSpec("marketRiskPremium", "Rm-Rf", "0.06"),
+                                                  FormulaEvaluatePhase4.paramSpec("smbPremium", "SMB", "0.02"),
+                                                  FormulaEvaluatePhase4.paramSpec("hmlPremium", "HML", "0.03"),
+                                                  FormulaEvaluatePhase4.paramSpec("rmwPremium", "RMW", "0.01"),
+                                                  FormulaEvaluatePhase4.paramSpec("cmaPremium", "CMA", "0.01"),
+                                                  FormulaEvaluatePhase4.paramSpec("momentumPremium", "MOM", "0.04"),
+                                                  FormulaEvaluatePhase4.paramSpec("betaMarket", "ﾎｲ_m", "1.0"),
+                                                  FormulaEvaluatePhase4.paramSpec("betaSize", "ﾎｲ_s", "0.2"),
+                                                  FormulaEvaluatePhase4.paramSpec("betaValue", "ﾎｲ_v", "0.1"),
+                                                  FormulaEvaluatePhase4.paramSpec("betaProfitability", "ﾎｲ_r", "0.05"),
+                                                  FormulaEvaluatePhase4.paramSpec("betaInvestment", "ﾎｲ_c", "0.05"),
+                                                  FormulaEvaluatePhase4.paramSpec("betaMomentum", "ﾎｲ_UMD", "0.15"))
             case 453:
                 return FormulaEvaluatePhase4.spec(n,
-                    FormulaEvaluatePhase4.paramSpec("beta", "ﾎｲ", "0.5"),
-                    FormulaEvaluatePhase4.paramSpec("factorPremium", "Premium", "0.03"))
+                                                  FormulaEvaluatePhase4.paramSpec("beta", "ﾎｲ", "0.5"),
+                                                  FormulaEvaluatePhase4.paramSpec("factorPremium", "Premium", "0.03"))
             case 454:
                 return FormulaEvaluatePhase4.specTwoFlows(
                     n, FormulaEvalFlowDefaults.FACTOR_BETAS_TWO, FormulaEvalFlowDefaults.FACTOR_PREMIUMS_TWO)
@@ -575,7 +589,8 @@ class FormulaEvaluatePhase4:
         return FormulaEvalSpec.of(n, list(params), True, False, False, False)
 
     @staticmethod
-    def specFlowsWithPeriod(n: int, periodKey: str, periodDefault: str, *params: FormulaEvalParamSpec) -> FormulaEvalSpec:
+    def specFlowsWithPeriod(n: int, periodKey: str, periodDefault: str,
+                            *params: FormulaEvalParamSpec) -> FormulaEvalSpec:
         all_params = list(params) + [FormulaEvalParamSpec(periodKey, "Periods", periodDefault)]
         return FormulaEvalSpec.of(n, all_params, True, False, False, True)
 
@@ -618,8 +633,6 @@ class FormulaEvaluatePhase4:
             n, extra, True, True, False, False, flow1, flow2, ""
         )
 
-
-
     @staticmethod
     def cov2FromParams(params):
         c11 = p(params, "c11")
@@ -630,11 +643,9 @@ class FormulaEvaluatePhase4:
             [c12, c22],
         ]
 
-
     @staticmethod
     def specThreeFlows(n, *params):
         return FormulaEvalSpec.of(n, list(params), True, True, True, False)
-
 
     @staticmethod
     def specFlowsWithDefault(n, defaultFlows, *params):

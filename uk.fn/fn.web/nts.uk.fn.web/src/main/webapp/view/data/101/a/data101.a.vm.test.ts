@@ -18,10 +18,14 @@ function newVm(): Data101A {
 }
 
 setDialogService({
-    info: async () => {},
-    caution: async () => {},
-    error: async () => {},
-    alertError: async () => {},
+    info: async () => {
+    },
+    caution: async () => {
+    },
+    error: async () => {
+    },
+    alertError: async () => {
+    },
     confirm: async () => true,
 });
 
@@ -41,7 +45,13 @@ describe('DATA101_A — Kết nối nguồn & lịch nạp', () => {
     it('saveChannel — chặn khi bật LichNhac nhưng thiếu OwnerKTT', async () => {
         const vm = newVm();
         vm.addNew();
-        vm.form.value = {...vm.form.value, kenhNap: 'Email', lichNhac: '0 0 * * *', ownerKTT: '', allowedSourceSystems: ['MISA']};
+        vm.form.value = {
+            ...vm.form.value,
+            kenhNap: 'Email',
+            lichNhac: '0 0 * * *',
+            ownerKTT: '',
+            allowedSourceSystems: ['MISA']
+        };
         await vm.saveChannel();
         assert.ok(vm.errorMessage.value?.includes('Người nhận cảnh báo'));
     });
@@ -58,7 +68,12 @@ describe('DATA101_A — Kết nối nguồn & lịch nạp', () => {
         const vm = newVm();
         const soLuongBanDau = vm.channels.value.length;
         vm.addNew();
-        vm.form.value = {...vm.form.value, kenhNap: 'Email', ownerKTT: 'Lê Văn C (KTT)', allowedSourceSystems: ['Excel']};
+        vm.form.value = {
+            ...vm.form.value,
+            kenhNap: 'Email',
+            ownerKTT: 'Lê Văn C (KTT)',
+            allowedSourceSystems: ['Excel']
+        };
         await vm.saveChannel();
         assert.equal(vm.errorMessage.value, null);
         assert.equal(vm.channels.value.length, soLuongBanDau + 1);

@@ -78,7 +78,7 @@ const DATA002_A_REG = defineScreenRegistration({
 
 // TODO BE: nạp thật từ GET /data/bctc/{periodId} khi có backend
 // Union 15 field flat theo IMPORT-SCHEMAS.md §2.1 — thứ tự đúng bảng BA §2.1.
-const FLAT_META: {code: string; nhanVN: string; packBatBuoc: string; nguonCotFile: string}[] = [
+const FLAT_META: { code: string; nhanVN: string; packBatBuoc: string; nguonCotFile: string }[] = [
     {code: 'DT', nhanVN: 'Doanh thu thuần', packBatBuoc: 'Dupont, DSO', nguonCotFile: 'col_DT'},
     {code: 'LNST', nhanVN: 'Lợi nhuận sau thuế', packBatBuoc: 'Dupont', nguonCotFile: 'col_LNST'},
     {code: 'EBIT', nhanVN: 'EBIT', packBatBuoc: 'Z, WACC', nguonCotFile: 'col_EBIT'},
@@ -283,7 +283,7 @@ const B02_ROWS: Record<Data002PeriodId, Data002B02Row[]> = {
 };
 
 // B03 (LCTT, gián tiếp) — tienCuoiKy = tienDauKy + I + II + III, PHẢI khớp field TIEN cùng kỳ.
-const B03_DATA: Record<Data002PeriodId, {tienDauKy: number; rows: Data002B03Row[]}> = {
+const B03_DATA: Record<Data002PeriodId, { tienDauKy: number; rows: Data002B03Row[] }> = {
     '2026-Q2': {
         tienDauKy: 140_000_000_000,
         rows: [
@@ -321,7 +321,7 @@ function buildVersionHistory(): Data002VersionRow[] {
 @Bean(DATA002_A_REG)
 export class Data002A extends ScreenModel {
     readonly kyBaoCao = ref<Data002PeriodId>('2026-Q2');
-    readonly kyOptions: {value: Data002PeriodId; text: string}[] = [
+    readonly kyOptions: { value: Data002PeriodId; text: string }[] = [
         {value: '2026-Q2', text: '2026-Q2'},
         {value: '2026-Q1', text: '2026-Q1'},
     ];
@@ -407,7 +407,10 @@ export class Data002A extends ScreenModel {
 
     /** OP-05: Import — mở dialog Pattern G (DATA002_B), không upload trên #actions */
     openImportDialog(): void {
-        ntsModal('data/002/b', {accept: '.json,.xlsx,.xls'}).onClosed((data: {imported?: boolean; filename?: string} | undefined) => {
+        ntsModal('data/002/b', {accept: '.json,.xlsx,.xls'}).onClosed((data: {
+            imported?: boolean;
+            filename?: string
+        } | undefined) => {
             if (!data?.imported) return;
             this.importFileName.value = data.filename ?? '';
             void this.importFile();

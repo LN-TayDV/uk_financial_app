@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 /**
  * SET-CF-01 — Pattern B TABLE+DETAIL (AT twin: kmk/003/a)
  * P1 canonical gold · nts-t-grid SoT · fn-actions--halves
@@ -98,32 +98,40 @@ watch(
                             <div class="uk-app-form-row">
                                 <nts-form-label :text="vm.codeLabel" required/>
                                 <div class="uk-app-value-cell">
-                                    <nts-text-editor v-model="vm.form.code" :width="110" :disabled="vm.codeReadonly" :constraint="{maxLength: 10}"/>
+                                    <nts-text-editor v-model="vm.form.code" :constraint="{maxLength: 10}" :disabled="vm.codeReadonly"
+                                                     :width="110"/>
                                 </div>
                             </div>
                             <div class="uk-app-form-row">
-                                <nts-form-label text="Ngân hàng" required/>
-                                <div class="uk-app-value-cell"><nts-combo-box
-                                    v-model="vm.form.tenNganHang"
-                                    :width="300"
-                                    :options="[
+                                <nts-form-label required text="Ngân hàng"/>
+                                <div class="uk-app-value-cell">
+                                    <nts-combo-box
+                                        v-model="vm.form.tenNganHang"
+                                        :options="[
                                         {value: 'Vietcombank', text: 'Vietcombank'},
                                         {value: 'Techcombank', text: 'Techcombank'},
                                         {value: 'BIDV', text: 'BIDV'},
                                         {value: 'MB Bank', text: 'MB Bank'},
                                         {value: 'ACB', text: 'ACB'},
                                     ]"
-                                    options-text="text"
-                                    options-value="value"
-                                /></div>
+                                        :width="300"
+                                        options-text="text"
+                                        options-value="value"
+                                    />
+                                </div>
                             </div>
                             <div class="uk-app-form-row">
-                                <nts-form-label text="Số tài khoản" required/>
-                                <div class="uk-app-value-cell"><nts-text-editor v-model="vm.form.soTaiKhoan" :width="300" :constraint="{maxLength: 20}"/></div>
+                                <nts-form-label required text="Số tài khoản"/>
+                                <div class="uk-app-value-cell">
+                                    <nts-text-editor v-model="vm.form.soTaiKhoan" :constraint="{maxLength: 20}"
+                                                     :width="300"/>
+                                </div>
                             </div>
                             <div class="uk-app-form-row">
                                 <nts-form-label text="Tên chủ tài khoản"/>
-                                <div class="uk-app-value-cell"><nts-text-editor v-model="vm.form.tenChuTK" :width="340"/></div>
+                                <div class="uk-app-value-cell">
+                                    <nts-text-editor v-model="vm.form.tenChuTK" :width="340"/>
+                                </div>
                             </div>
                             <div class="uk-app-form-row">
                                 <nts-form-label text="Mã kết nối API"/>
@@ -136,30 +144,39 @@ watch(
                             </div>
                             <div class="uk-app-form-row">
                                 <nts-form-label text="TK kế toán ánh xạ"/>
-                                <div class="uk-app-value-cell"><nts-combo-box
-                                    v-model="vm.form.taiKhoanKeToan"
-                                    :width="300"
-                                    :options="[
+                                <div class="uk-app-value-cell">
+                                    <nts-combo-box
+                                        v-model="vm.form.taiKhoanKeToan"
+                                        :options="[
                                         {value: '1111', text: '1111 — Tiền mặt'},
                                         {value: '1121', text: '1121 — Tiền gửi NH VND'},
                                         {value: '1122', text: '1122 — Tiền gửi NH ngoại tệ'},
                                     ]"
-                                    options-text="text"
-                                    options-value="value"
-                                /></div>
+                                        :width="300"
+                                        options-text="text"
+                                        options-value="value"
+                                    />
+                                </div>
                             </div>
                             <div class="uk-app-form-row">
                                 <nts-form-label text="Trạng thái kết nối"/>
-                                <div class="uk-app-value-cell"><nts-text-editor :model-value="vm.form.trangThaiKetNoi" :enable="false" :width="160"/></div>
+                                <div class="uk-app-value-cell">
+                                    <nts-text-editor :enable="false" :model-value="vm.form.trangThaiKetNoi"
+                                                     :width="160"/>
+                                </div>
                             </div>
                             <div class="uk-app-form-row">
                                 <nts-form-label text="Đồng bộ cuối"/>
-                                <div class="uk-app-value-cell"><nts-text-editor :model-value="vm.form.lanDongBoCuoi" :enable="false" :width="220"/></div>
+                                <div class="uk-app-value-cell">
+                                    <nts-text-editor :enable="false" :model-value="vm.form.lanDongBoCuoi" :width="220"/>
+                                </div>
                             </div>
                         </div>
                     </div>
                     <p v-else class="cf101-a-pane-empty">
-                        {{ vm.accounts.length ? '← Chọn một dòng bên trái.' : 'Chưa có dữ liệu. Bấm Thêm để tạo liên kết.' }}
+                        {{
+                            vm.accounts.length ? '← Chọn một dòng bên trái.' : 'Chưa có dữ liệu. Bấm Thêm để tạo liên kết.'
+                        }}
                     </p>
                 </div>
             </template>
@@ -170,30 +187,31 @@ watch(
                 <div class="fn-actions__main">
                     <nts-button text="Thêm" @click="() => vm.addNew()"/>
                     <nts-button
+                        :disabled="!vm.formOpen"
                         text="Lưu"
                         variant="primary"
-                        :disabled="!vm.formOpen"
                         @click="() => vm.saveAccount()"
                     />
                     <nts-button
+                        :disabled="!vm.canDelete"
                         text="Xóa"
                         variant="danger"
-                        :disabled="!vm.canDelete"
                         @click="() => vm.selectedId && vm.deleteAccount(vm.selectedId)"
                     />
                     <nts-button
-                        text="Kiểm tra kết nối"
                         :disabled="!vm.formOpen || vm.testingConnection"
+                        text="Kiểm tra kết nối"
                         @click="() => vm.testConnection()"
                     />
                     <nts-button
-                        text="Hủy"
                         :disabled="!vm.formOpen"
+                        text="Hủy"
                         @click="() => vm.cancelEdit()"
                     />
-</div>
+                </div>
                 <div class="fn-actions__support">
-                    <nts-link-button :action="() => vm.goToCashPosition()" direction="back">Vị thế tiền mặt</nts-link-button>
+                    <nts-link-button :action="() => vm.goToCashPosition()" direction="back">Vị thế tiền mặt
+                    </nts-link-button>
                 </div>
             </div>
         </template>

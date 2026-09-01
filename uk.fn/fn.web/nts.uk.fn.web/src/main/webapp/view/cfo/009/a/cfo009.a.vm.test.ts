@@ -14,10 +14,14 @@ import {Cfo009A} from './cfo009.a.vm';
 import {Cfo008A} from '../../008/a/cfo008.a.vm';
 
 setDialogService({
-    info: async () => {},
-    caution: async () => {},
-    error: async () => {},
-    alertError: async () => {},
+    info: async () => {
+    },
+    caution: async () => {
+    },
+    error: async () => {
+    },
+    alertError: async () => {
+    },
     confirm: async () => true,
 });
 

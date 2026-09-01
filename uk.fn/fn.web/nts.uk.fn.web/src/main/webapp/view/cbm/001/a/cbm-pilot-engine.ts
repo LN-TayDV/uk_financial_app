@@ -120,7 +120,7 @@ function excelRound(value: number, digits: number): number {
 function parseA1Range(
     args: string,
     defaultSheet: string,
-): {sheet: string; c1: number; r1: number; c2: number; r2: number} {
+): { sheet: string; c1: number; r1: number; c2: number; r2: number } {
     const m = args.trim().match(/^(?:(?:'([^']+)'|([A-Za-z0-9_& %.\-]+))!)?([A-Z]+)(\d+):([A-Z]+)(\d+)$/i);
     if (!m) throw new Error(`range ${args}`);
     return {
@@ -281,10 +281,10 @@ function sheetOfKey(key: string): string {
 }
 
 export class CbmPilotEngine {
+    readonly bundle: PilotBundle;
     private cells = new Map<string, number>();
     private formulas: Record<string, string>;
     private order: string[] = [];
-    readonly bundle: PilotBundle;
 
     constructor(bundle: PilotBundle) {
         this.bundle = bundle;
@@ -300,49 +300,6 @@ export class CbmPilotEngine {
         }
         this.order = this.buildTopoOrder();
         this.recomputeAll();
-    }
-
-    private buildTopoOrder(): string[] {
-        const keys = Object.keys(this.formulas);
-        const deps = new Map<string, string[]>();
-        const indeg = new Map<string, number>();
-        for (const k of keys) {
-            const sheet = sheetOfKey(k);
-            const d = listDeps(this.formulas[k], sheet).filter((x) => x in this.formulas);
-            deps.set(k, d);
-            indeg.set(k, 0);
-        }
-        for (const k of keys) {
-            for (const d of deps.get(k) ?? []) {
-                indeg.set(k, (indeg.get(k) ?? 0) + 1);
-            }
-        }
-        // Kahn: start with formulas whose formula-deps are satisfied (indeg 0 among formula nodes)
-        // Recompute indeg: count only deps that are also formula keys
-        for (const k of keys) indeg.set(k, (deps.get(k) ?? []).length);
-
-        const q = keys.filter((k) => (indeg.get(k) ?? 0) === 0);
-        const order: string[] = [];
-        const dependents = new Map<string, string[]>();
-        for (const k of keys) {
-            for (const d of deps.get(k) ?? []) {
-                if (!dependents.has(d)) dependents.set(d, []);
-                dependents.get(d)!.push(k);
-            }
-        }
-        while (q.length) {
-            const n = q.shift()!;
-            order.push(n);
-            for (const m of dependents.get(n) ?? []) {
-                indeg.set(m, (indeg.get(m) ?? 1) - 1);
-                if ((indeg.get(m) ?? 0) === 0) q.push(m);
-            }
-        }
-        // append any leftover (cycles) in key order
-        for (const k of keys) {
-            if (!order.includes(k)) order.push(k);
-        }
-        return order;
     }
 
     getInputValue(inputId: string): number {
@@ -376,7 +333,7 @@ export class CbmPilotEngine {
     }
 
     /** Evaluate every formula cell in topo order. */
-    recomputeAll(): {updated: number; errors: string[]} {
+    recomputeAll(): { updated: number; errors: string[] } {
         let updated = 0;
         const errors: string[] = [];
         for (const key of this.order) {
@@ -408,7 +365,7 @@ export class CbmPilotEngine {
         return this.bundle.metrics.filter((m) => m.kind === kind);
     }
 
-    chartSeries(chartId: string): {labels: string[]; values: number[]} {
+    chartSeries(chartId: string): { labels: string[]; values: number[] } {
         const m = this.bundle.chartMetrics.find((x) => x.id === chartId);
         if (!m) return {labels: [], values: []};
         return {
@@ -422,9 +379,9 @@ export class CbmPilotEngine {
         ok: boolean;
         checked: number;
         maxAbsErr: number;
-        samples: Array<{key: string; excel: number; live: number; err: number}>;
+        samples: Array<{ key: string; excel: number; live: number; err: number }>;
     } {
-        const samples: Array<{key: string; excel: number; live: number; err: number}> = [];
+        const samples: Array<{ key: string; excel: number; live: number; err: number }> = [];
         let maxAbsErr = 0;
         const check = (key: string) => {
             const excel = this.bundle.cells[key];
@@ -468,5 +425,48 @@ export class CbmPilotEngine {
             maxAbsErr = Math.max(maxAbsErr, err);
         }
         return {ok: structOk, checked, maxAbsErr, samples};
+    }
+
+    private buildTopoOrder(): string[] {
+        const keys = Object.keys(this.formulas);
+        const deps = new Map<string, string[]>();
+        const indeg = new Map<string, number>();
+        for (const k of keys) {
+            const sheet = sheetOfKey(k);
+            const d = listDeps(this.formulas[k], sheet).filter((x) => x in this.formulas);
+            deps.set(k, d);
+            indeg.set(k, 0);
+        }
+        for (const k of keys) {
+            for (const d of deps.get(k) ?? []) {
+                indeg.set(k, (indeg.get(k) ?? 0) + 1);
+            }
+        }
+        // Kahn: start with formulas whose formula-deps are satisfied (indeg 0 among formula nodes)
+        // Recompute indeg: count only deps that are also formula keys
+        for (const k of keys) indeg.set(k, (deps.get(k) ?? []).length);
+
+        const q = keys.filter((k) => (indeg.get(k) ?? 0) === 0);
+        const order: string[] = [];
+        const dependents = new Map<string, string[]>();
+        for (const k of keys) {
+            for (const d of deps.get(k) ?? []) {
+                if (!dependents.has(d)) dependents.set(d, []);
+                dependents.get(d)!.push(k);
+            }
+        }
+        while (q.length) {
+            const n = q.shift()!;
+            order.push(n);
+            for (const m of dependents.get(n) ?? []) {
+                indeg.set(m, (indeg.get(m) ?? 1) - 1);
+                if ((indeg.get(m) ?? 0) === 0) q.push(m);
+            }
+        }
+        // append any leftover (cycles) in key order
+        for (const k of keys) {
+            if (!order.includes(k)) order.push(k);
+        }
+        return order;
     }
 }

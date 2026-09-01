@@ -17,10 +17,7 @@
 import {Bean, defineScreenRegistration, navigateToScreenId, ScreenModel} from '@common/screen';
 import {getDialogService} from 'nts.uk.vue.web';
 import {computed, ref} from 'vue';
-import {
-    formatRequestError,
-    postFormulaEvaluate,
-} from '../../../func/001/a/finance-formulas/utils/finance-formula-api';
+import {formatRequestError, postFormulaEvaluate,} from '../../../func/001/a/finance-formulas/utils/finance-formula-api';
 
 export type Apar002BucketId = 'CURRENT' | 'PD1_30' | 'PD31_60' | 'PD61_90' | 'PD90P';
 export type Apar002BucketFilter = 'ALL' | Apar002BucketId;
@@ -63,10 +60,34 @@ const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 // TODO BE: nạp thật từ GET /apar/ap/aging?asOf= khi có backend
 // Giữ NGUYÊN 4 dòng từ data004.a.vm.ts (AP_INVOICES) — không tự bịa số liệu AP khác.
 const AP_INVOICES: Apar002ApInvoice[] = [
-    {invoiceId: 'INV-AP-2026-201', doiTac: 'NCC Vật tư Miền Bắc', ngayPhatHanh: '2026-06-05', hanThanhToan: '2026-07-05', soTienConNo: 18_000_000_000},
-    {invoiceId: 'INV-AP-2026-188', doiTac: 'NCC Thép Miền Trung', ngayPhatHanh: '2026-05-01', hanThanhToan: '2026-05-31', soTienConNo: 12_000_000_000},
-    {invoiceId: 'INV-AP-2026-165', doiTac: 'NCC Bao bì ABC', ngayPhatHanh: '2026-03-15', hanThanhToan: '2026-04-14', soTienConNo: 9_000_000_000},
-    {invoiceId: 'INV-AP-2026-140', doiTac: 'NCC Vận tải Miền Nam', ngayPhatHanh: '2026-02-01', hanThanhToan: '2026-03-02', soTienConNo: 6_000_000_000},
+    {
+        invoiceId: 'INV-AP-2026-201',
+        doiTac: 'NCC Vật tư Miền Bắc',
+        ngayPhatHanh: '2026-06-05',
+        hanThanhToan: '2026-07-05',
+        soTienConNo: 18_000_000_000
+    },
+    {
+        invoiceId: 'INV-AP-2026-188',
+        doiTac: 'NCC Thép Miền Trung',
+        ngayPhatHanh: '2026-05-01',
+        hanThanhToan: '2026-05-31',
+        soTienConNo: 12_000_000_000
+    },
+    {
+        invoiceId: 'INV-AP-2026-165',
+        doiTac: 'NCC Bao bì ABC',
+        ngayPhatHanh: '2026-03-15',
+        hanThanhToan: '2026-04-14',
+        soTienConNo: 9_000_000_000
+    },
+    {
+        invoiceId: 'INV-AP-2026-140',
+        doiTac: 'NCC Vận tải Miền Nam',
+        ngayPhatHanh: '2026-02-01',
+        hanThanhToan: '2026-03-02',
+        soTienConNo: 6_000_000_000
+    },
 ];
 
 // TODO BE: đọc thật từ GET /settings/apar/credit-limits (fn-apar-101) khi có cross-module read API.
@@ -234,7 +255,13 @@ export class Apar002A extends ScreenModel {
         tooltip: {trigger: 'axis' as const},
         xAxis: {type: 'category' as const, data: this.dpo24m.value.map((p) => p.period)},
         yAxis: {type: 'value' as const, name: 'ngày'},
-        series: [{name: 'DPO (#19)', type: 'line' as const, data: this.dpo24m.value.map((p) => p.dpo), smooth: true, areaStyle: {opacity: 0.08}}],
+        series: [{
+            name: 'DPO (#19)',
+            type: 'line' as const,
+            data: this.dpo24m.value.map((p) => p.dpo),
+            smooth: true,
+            areaStyle: {opacity: 0.08}
+        }],
     }));
 
     init(): void {
@@ -261,7 +288,7 @@ export class Apar002A extends ScreenModel {
                         formulaNumber: 19,
                         params: {payableTurnover: turnover},
                     });
-                    const raw = res.result ?? (res as {value?: number}).value;
+                    const raw = res.result ?? (res as { value?: number }).value;
                     if (res.supported !== false && typeof raw === 'number' && Number.isFinite(raw)) {
                         return {period: p.period, dpo: raw};
                     }

@@ -215,7 +215,7 @@ export class Cf102A extends ScreenModel {
         const message =
             target?.macDinh ?
                 'Kịch bản này đang là MẶC ĐỊNH. Xoá sẽ khiến hệ thống KHÔNG còn kịch bản mặc định nào. Vẫn xoá?'
-            :   'Xóa kịch bản này?';
+                : 'Xóa kịch bản này?';
         const ok = await getDialogService().confirm({message});
         if (!ok) return;
         this.scenarios.value = this.scenarios.value.filter((s) => s.id !== id);

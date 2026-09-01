@@ -34,20 +34,132 @@ const FORM101_A_REG = defineScreenRegistration({
 // Nguồn số liệu: view/data/002/a/data002.a.vm.ts FLAT_META + PERIOD_VALUES['2026-Q2']
 function buildDefaultVariables(): Form101Variable[] {
     return [
-        {maBien: '{DoanhThu}', tenBien: 'Doanh thu thuần', kieuDuLieu: 'Tiền', nguonDuLieu: 'BCTC', duongDanBCTC: 'DATA-02 · col_DT (DT)', moTa: 'Doanh thu thuần kỳ báo cáo — B02', dungBoiCongThuc: [17, 19, 22, 25, 30]},
-        {maBien: '{LNST}', tenBien: 'Lợi nhuận sau thuế', kieuDuLieu: 'Tiền', nguonDuLieu: 'BCTC', duongDanBCTC: 'DATA-02 · col_LNST (LNST)', moTa: 'Lợi nhuận sau thuế kỳ báo cáo — B02', dungBoiCongThuc: [22, 23, 24, 30]},
-        {maBien: '{EBIT}', tenBien: 'EBIT', kieuDuLieu: 'Tiền', nguonDuLieu: 'BCTC', duongDanBCTC: 'DATA-02 · col_EBIT (EBIT)', moTa: 'Lợi nhuận trước thuế và lãi vay — B02', dungBoiCongThuc: [25, 186, 187]},
-        {maBien: '{TS}', tenBien: 'Tổng tài sản', kieuDuLieu: 'Tiền', nguonDuLieu: 'BCTC', duongDanBCTC: 'DATA-02 · col_TS (TS)', moTa: 'Tổng tài sản — B01', dungBoiCongThuc: [23, 30]},
-        {maBien: '{VCSH}', tenBien: 'Vốn chủ sở hữu', kieuDuLieu: 'Tiền', nguonDuLieu: 'BCTC', duongDanBCTC: 'DATA-02 · col_VCSH (VCSH)', moTa: 'Vốn chủ sở hữu — B01', dungBoiCongThuc: [24, 30]},
-        {maBien: '{CA}', tenBien: 'Tài sản ngắn hạn', kieuDuLieu: 'Tiền', nguonDuLieu: 'BCTC', duongDanBCTC: 'DATA-02 · col_TS_NHANH (TS_NHANH)', moTa: 'Tài sản ngắn hạn — B01', dungBoiCongThuc: [1, 2, 11, 12]},
-        {maBien: '{CL}', tenBien: 'Nợ ngắn hạn', kieuDuLieu: 'Tiền', nguonDuLieu: 'BCTC', duongDanBCTC: 'DATA-02 · col_NO_NHANH (NO_NHANH)', moTa: 'Nợ ngắn hạn — B01', dungBoiCongThuc: [1, 2, 11, 12, 13]},
-        {maBien: '{AR}', tenBien: 'Phải thu khách hàng', kieuDuLieu: 'Tiền', nguonDuLieu: 'BCTC', duongDanBCTC: 'DATA-02 · col_AR (AR)', moTa: 'Phải thu khách hàng — B01', dungBoiCongThuc: [12, 17]},
-        {maBien: '{AP}', tenBien: 'Phải trả người bán', kieuDuLieu: 'Tiền', nguonDuLieu: 'BCTC', duongDanBCTC: 'DATA-02 · col_AP (AP)', moTa: 'Phải trả người bán — B01', dungBoiCongThuc: [19]},
-        {maBien: '{Tien}', tenBien: 'Tiền & tương đương tiền', kieuDuLieu: 'Tiền', nguonDuLieu: 'BCTC', duongDanBCTC: 'DATA-02 · col_TIEN (TIEN)', moTa: 'Tiền & tương đương tiền — B01', dungBoiCongThuc: [12, 13]},
-        {maBien: '{WC}', tenBien: 'Vốn lưu động ròng', kieuDuLieu: 'Tiền', nguonDuLieu: 'BCTC', duongDanBCTC: 'DATA-02 · col_WC (WC)', moTa: 'Vốn lưu động ròng (đối chiếu #1 NWC) — B01', dungBoiCongThuc: [1, 2]},
-        {maBien: '{OCF}', tenBien: 'LCTT hoạt động kinh doanh', kieuDuLieu: 'Tiền', nguonDuLieu: 'BCTC', duongDanBCTC: 'DATA-02 · col_B03_OCF (B03_OCF)', moTa: 'Lưu chuyển tiền thuần HĐKD — B03', dungBoiCongThuc: [4]},
-        {maBien: '{FCF}', tenBien: 'Dòng tiền tự do', kieuDuLieu: 'Tiền', nguonDuLieu: 'BCTC', duongDanBCTC: 'DATA-02 · col_B03_FCF (B03_FCF)', moTa: 'Dòng tiền tự do — B03', dungBoiCongThuc: [10]},
-        {maBien: '{ThueSuatTNDN}', tenBien: 'Thuế suất TNDN', kieuDuLieu: '%', nguonDuLieu: 'API', duongDanBCTC: 'SET-SYS-02 · thueSuatTNDN', moTa: 'Thuế suất TNDN mô hình — nạp từ fn-sys-102 (mặc định 20%)', dungBoiCongThuc: [186, 187]},
+        {
+            maBien: '{DoanhThu}',
+            tenBien: 'Doanh thu thuần',
+            kieuDuLieu: 'Tiền',
+            nguonDuLieu: 'BCTC',
+            duongDanBCTC: 'DATA-02 · col_DT (DT)',
+            moTa: 'Doanh thu thuần kỳ báo cáo — B02',
+            dungBoiCongThuc: [17, 19, 22, 25, 30]
+        },
+        {
+            maBien: '{LNST}',
+            tenBien: 'Lợi nhuận sau thuế',
+            kieuDuLieu: 'Tiền',
+            nguonDuLieu: 'BCTC',
+            duongDanBCTC: 'DATA-02 · col_LNST (LNST)',
+            moTa: 'Lợi nhuận sau thuế kỳ báo cáo — B02',
+            dungBoiCongThuc: [22, 23, 24, 30]
+        },
+        {
+            maBien: '{EBIT}',
+            tenBien: 'EBIT',
+            kieuDuLieu: 'Tiền',
+            nguonDuLieu: 'BCTC',
+            duongDanBCTC: 'DATA-02 · col_EBIT (EBIT)',
+            moTa: 'Lợi nhuận trước thuế và lãi vay — B02',
+            dungBoiCongThuc: [25, 186, 187]
+        },
+        {
+            maBien: '{TS}',
+            tenBien: 'Tổng tài sản',
+            kieuDuLieu: 'Tiền',
+            nguonDuLieu: 'BCTC',
+            duongDanBCTC: 'DATA-02 · col_TS (TS)',
+            moTa: 'Tổng tài sản — B01',
+            dungBoiCongThuc: [23, 30]
+        },
+        {
+            maBien: '{VCSH}',
+            tenBien: 'Vốn chủ sở hữu',
+            kieuDuLieu: 'Tiền',
+            nguonDuLieu: 'BCTC',
+            duongDanBCTC: 'DATA-02 · col_VCSH (VCSH)',
+            moTa: 'Vốn chủ sở hữu — B01',
+            dungBoiCongThuc: [24, 30]
+        },
+        {
+            maBien: '{CA}',
+            tenBien: 'Tài sản ngắn hạn',
+            kieuDuLieu: 'Tiền',
+            nguonDuLieu: 'BCTC',
+            duongDanBCTC: 'DATA-02 · col_TS_NHANH (TS_NHANH)',
+            moTa: 'Tài sản ngắn hạn — B01',
+            dungBoiCongThuc: [1, 2, 11, 12]
+        },
+        {
+            maBien: '{CL}',
+            tenBien: 'Nợ ngắn hạn',
+            kieuDuLieu: 'Tiền',
+            nguonDuLieu: 'BCTC',
+            duongDanBCTC: 'DATA-02 · col_NO_NHANH (NO_NHANH)',
+            moTa: 'Nợ ngắn hạn — B01',
+            dungBoiCongThuc: [1, 2, 11, 12, 13]
+        },
+        {
+            maBien: '{AR}',
+            tenBien: 'Phải thu khách hàng',
+            kieuDuLieu: 'Tiền',
+            nguonDuLieu: 'BCTC',
+            duongDanBCTC: 'DATA-02 · col_AR (AR)',
+            moTa: 'Phải thu khách hàng — B01',
+            dungBoiCongThuc: [12, 17]
+        },
+        {
+            maBien: '{AP}',
+            tenBien: 'Phải trả người bán',
+            kieuDuLieu: 'Tiền',
+            nguonDuLieu: 'BCTC',
+            duongDanBCTC: 'DATA-02 · col_AP (AP)',
+            moTa: 'Phải trả người bán — B01',
+            dungBoiCongThuc: [19]
+        },
+        {
+            maBien: '{Tien}',
+            tenBien: 'Tiền & tương đương tiền',
+            kieuDuLieu: 'Tiền',
+            nguonDuLieu: 'BCTC',
+            duongDanBCTC: 'DATA-02 · col_TIEN (TIEN)',
+            moTa: 'Tiền & tương đương tiền — B01',
+            dungBoiCongThuc: [12, 13]
+        },
+        {
+            maBien: '{WC}',
+            tenBien: 'Vốn lưu động ròng',
+            kieuDuLieu: 'Tiền',
+            nguonDuLieu: 'BCTC',
+            duongDanBCTC: 'DATA-02 · col_WC (WC)',
+            moTa: 'Vốn lưu động ròng (đối chiếu #1 NWC) — B01',
+            dungBoiCongThuc: [1, 2]
+        },
+        {
+            maBien: '{OCF}',
+            tenBien: 'LCTT hoạt động kinh doanh',
+            kieuDuLieu: 'Tiền',
+            nguonDuLieu: 'BCTC',
+            duongDanBCTC: 'DATA-02 · col_B03_OCF (B03_OCF)',
+            moTa: 'Lưu chuyển tiền thuần HĐKD — B03',
+            dungBoiCongThuc: [4]
+        },
+        {
+            maBien: '{FCF}',
+            tenBien: 'Dòng tiền tự do',
+            kieuDuLieu: 'Tiền',
+            nguonDuLieu: 'BCTC',
+            duongDanBCTC: 'DATA-02 · col_B03_FCF (B03_FCF)',
+            moTa: 'Dòng tiền tự do — B03',
+            dungBoiCongThuc: [10]
+        },
+        {
+            maBien: '{ThueSuatTNDN}',
+            tenBien: 'Thuế suất TNDN',
+            kieuDuLieu: '%',
+            nguonDuLieu: 'API',
+            duongDanBCTC: 'SET-SYS-02 · thueSuatTNDN',
+            moTa: 'Thuế suất TNDN mô hình — nạp từ fn-sys-102 (mặc định 20%)',
+            dungBoiCongThuc: [186, 187]
+        },
     ];
 }
 

@@ -24,7 +24,7 @@ export interface InsightImportResult {
 
 export interface InsightCertifyResult {
     succeeded: string[];
-    failed: {periodId: string; reason: string}[];
+    failed: { periodId: string; reason: string }[];
 }
 
 export interface InsightDupontRow {
@@ -117,7 +117,7 @@ export interface InsightCfForecast {
     nguongAnToanTy: number;
     soDuCuoiKyTy: number;
     tuanChamNguong: string;
-    weeks: {label: string; thuTy: number; chiTy: number; soDuTy: number}[];
+    weeks: { label: string; thuTy: number; chiTy: number; soDuTy: number }[];
     stubApp?: boolean;
 }
 
@@ -126,8 +126,8 @@ export interface InsightAparAging {
     dso: number;
     dpo: number;
     pctQuaHan: number;
-    bucketsAr: {code: string; amountVnd: number}[];
-    bucketsAp: {code: string; amountVnd: number}[];
+    bucketsAr: { code: string; amountVnd: number }[];
+    bucketsAp: { code: string; amountVnd: number }[];
     openItems?: {
         invoiceId: string;
         partner: string;
@@ -156,7 +156,7 @@ export interface InsightExplain {
     title: string;
     decisionLine: string;
     formula: string;
-    inputs: {code: string; label: string; value: number | null}[];
+    inputs: { code: string; label: string; value: number | null }[];
     note: string;
     stubApp?: boolean;
 }
@@ -165,7 +165,7 @@ export async function insightImportBctc(body: {
     orgTaxId?: string;
     schemaVersion?: string;
     overwriteDraft?: boolean;
-    periods: {periodId: string; statements: Record<string, number>}[];
+    periods: { periodId: string; statements: Record<string, number> }[];
 }): Promise<InsightImportResult> {
     return ajaxPost<InsightImportResult>(`${BASE}/bctc/import`, body);
 }
@@ -183,8 +183,8 @@ export async function insightCertify(periodIds: string[], actor = 'user', orgTax
     return ajaxPost<InsightCertifyResult>(`${BASE}/certify`, {periodIds, actor, orgTaxId});
 }
 
-export async function insightReopen(periodId: string, actor = 'user', note?: string): Promise<{ok: boolean}> {
-    return ajaxPost<{ok: boolean}>(`${BASE}/reopen`, {periodId, actor, note});
+export async function insightReopen(periodId: string, actor = 'user', note?: string): Promise<{ ok: boolean }> {
+    return ajaxPost<{ ok: boolean }>(`${BASE}/reopen`, {periodId, actor, note});
 }
 
 export async function insightDupont(from?: string, to?: string, orgTaxId?: string): Promise<InsightDupontRow[]> {

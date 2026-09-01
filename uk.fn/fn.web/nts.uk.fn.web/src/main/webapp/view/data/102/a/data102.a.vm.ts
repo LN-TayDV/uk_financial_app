@@ -37,26 +37,138 @@ const DATA102_A_REG = defineScreenRegistration({
 // Nguồn code/nhãn: ba-prototype/mock/IMPORT-SCHEMAS.md §2.1 — canonical field cho Dupont+Z
 function buildMapRows(): Data102MapRow[] {
     return [
-        {id: 'DT', maNoiBo: 'DT', nhan: 'Doanh thu thuần', cotFile: 'col_A', maDongTT: 'B01-010', batBuocPack: ['Dupont', 'Z-Score']},
-        {id: 'LNST', maNoiBo: 'LNST', nhan: 'Lợi nhuận sau thuế', cotFile: 'col_B', maDongTT: 'B01-020', batBuocPack: ['Dupont']},
-        {id: 'EBIT', maNoiBo: 'EBIT', nhan: 'EBIT / LN trước lãi thuế', cotFile: 'col_C', maDongTT: 'B01-030', batBuocPack: ['Z-Score']},
-        {id: 'TS', maNoiBo: 'TS', nhan: 'Tổng tài sản', cotFile: 'col_D', maDongTT: 'B01-100', batBuocPack: ['Dupont', 'Z-Score']},
-        {id: 'VCSH', maNoiBo: 'VCSH', nhan: 'Vốn chủ sở hữu', cotFile: 'col_E', maDongTT: 'B01-400', batBuocPack: ['Dupont', 'Z-Score']},
-        {id: 'NO', maNoiBo: 'NO', nhan: 'Tổng nợ phải trả', cotFile: 'col_F', maDongTT: 'B01-300', batBuocPack: ['Z-Score']},
-        {id: 'TS_NHANH', maNoiBo: 'TS_NHANH', nhan: 'Tài sản ngắn hạn', cotFile: 'col_G', maDongTT: 'B01-110', batBuocPack: ['TS RANGE']},
-        {id: 'NO_NHANH', maNoiBo: 'NO_NHANH', nhan: 'Nợ ngắn hạn', cotFile: 'col_H', maDongTT: 'B01-310', batBuocPack: ['TS RANGE']},
-        {id: 'LN_GIU_LAI', maNoiBo: 'LN_GIU_LAI', nhan: 'LN giữ lại', cotFile: 'col_I', maDongTT: 'B01-420', batBuocPack: ['Z-Score']},
-        {id: 'WC', maNoiBo: 'WC', nhan: 'Vốn lưu động ròng', cotFile: 'col_J', maDongTT: '(derive TS_NHANH−NO_NHANH)', batBuocPack: ['Z-Score', 'CF-02']},
+        {
+            id: 'DT',
+            maNoiBo: 'DT',
+            nhan: 'Doanh thu thuần',
+            cotFile: 'col_A',
+            maDongTT: 'B01-010',
+            batBuocPack: ['Dupont', 'Z-Score']
+        },
+        {
+            id: 'LNST',
+            maNoiBo: 'LNST',
+            nhan: 'Lợi nhuận sau thuế',
+            cotFile: 'col_B',
+            maDongTT: 'B01-020',
+            batBuocPack: ['Dupont']
+        },
+        {
+            id: 'EBIT',
+            maNoiBo: 'EBIT',
+            nhan: 'EBIT / LN trước lãi thuế',
+            cotFile: 'col_C',
+            maDongTT: 'B01-030',
+            batBuocPack: ['Z-Score']
+        },
+        {
+            id: 'TS',
+            maNoiBo: 'TS',
+            nhan: 'Tổng tài sản',
+            cotFile: 'col_D',
+            maDongTT: 'B01-100',
+            batBuocPack: ['Dupont', 'Z-Score']
+        },
+        {
+            id: 'VCSH',
+            maNoiBo: 'VCSH',
+            nhan: 'Vốn chủ sở hữu',
+            cotFile: 'col_E',
+            maDongTT: 'B01-400',
+            batBuocPack: ['Dupont', 'Z-Score']
+        },
+        {
+            id: 'NO',
+            maNoiBo: 'NO',
+            nhan: 'Tổng nợ phải trả',
+            cotFile: 'col_F',
+            maDongTT: 'B01-300',
+            batBuocPack: ['Z-Score']
+        },
+        {
+            id: 'TS_NHANH',
+            maNoiBo: 'TS_NHANH',
+            nhan: 'Tài sản ngắn hạn',
+            cotFile: 'col_G',
+            maDongTT: 'B01-110',
+            batBuocPack: ['TS RANGE']
+        },
+        {
+            id: 'NO_NHANH',
+            maNoiBo: 'NO_NHANH',
+            nhan: 'Nợ ngắn hạn',
+            cotFile: 'col_H',
+            maDongTT: 'B01-310',
+            batBuocPack: ['TS RANGE']
+        },
+        {
+            id: 'LN_GIU_LAI',
+            maNoiBo: 'LN_GIU_LAI',
+            nhan: 'LN giữ lại',
+            cotFile: 'col_I',
+            maDongTT: 'B01-420',
+            batBuocPack: ['Z-Score']
+        },
+        {
+            id: 'WC',
+            maNoiBo: 'WC',
+            nhan: 'Vốn lưu động ròng',
+            cotFile: 'col_J',
+            maDongTT: '(derive TS_NHANH−NO_NHANH)',
+            batBuocPack: ['Z-Score', 'CF-02']
+        },
         // fn-apar-003 (2026-08): thêm 2 dòng mapping Tồn kho/GVHB — đồng bộ field phẳng mới ở
         // data002.a.vm.ts (TON_KHO/GVHB), tránh field "mồ côi" không có dòng mapping.
-        {id: 'TON_KHO', maNoiBo: 'TON_KHO', nhan: 'Hàng tồn kho', cotFile: 'col_K', maDongTT: 'B01-140', batBuocPack: ['WC-Inventory']},
-        {id: 'GVHB', maNoiBo: 'GVHB', nhan: 'Giá vốn hàng bán', cotFile: 'col_L', maDongTT: 'B02-011', batBuocPack: ['WC-Inventory']},
+        {
+            id: 'TON_KHO',
+            maNoiBo: 'TON_KHO',
+            nhan: 'Hàng tồn kho',
+            cotFile: 'col_K',
+            maDongTT: 'B01-140',
+            batBuocPack: ['WC-Inventory']
+        },
+        {
+            id: 'GVHB',
+            maNoiBo: 'GVHB',
+            nhan: 'Giá vốn hàng bán',
+            cotFile: 'col_L',
+            maDongTT: 'B02-011',
+            batBuocPack: ['WC-Inventory']
+        },
         // fn-cfo-010 (2026-08): thêm 4 dòng mapping TSCĐ — đồng bộ field phẳng mới ở data002.a.vm.ts
         // (TSCD_NG/TSCD_HMLK/CAPEX/KHAU_HAO), tránh field "mồ côi" không có dòng mapping.
-        {id: 'TSCD_NG', maNoiBo: 'TSCD_NG', nhan: 'TSCĐ — Nguyên giá', cotFile: 'col_M', maDongTT: 'B01-220', batBuocPack: ['CAPEX-PPE']},
-        {id: 'TSCD_HMLK', maNoiBo: 'TSCD_HMLK', nhan: 'TSCĐ — Hao mòn lũy kế', cotFile: 'col_N', maDongTT: 'B01-221', batBuocPack: ['CAPEX-PPE']},
-        {id: 'CAPEX', maNoiBo: 'CAPEX', nhan: 'CAPEX kỳ (mua sắm TSCĐ)', cotFile: 'col_O', maDongTT: 'B03-021', batBuocPack: ['CAPEX-PPE']},
-        {id: 'KHAU_HAO', maNoiBo: 'KHAU_HAO', nhan: 'Khấu hao TSCĐ kỳ', cotFile: 'col_P', maDongTT: 'B02-015', batBuocPack: ['CAPEX-PPE']},
+        {
+            id: 'TSCD_NG',
+            maNoiBo: 'TSCD_NG',
+            nhan: 'TSCĐ — Nguyên giá',
+            cotFile: 'col_M',
+            maDongTT: 'B01-220',
+            batBuocPack: ['CAPEX-PPE']
+        },
+        {
+            id: 'TSCD_HMLK',
+            maNoiBo: 'TSCD_HMLK',
+            nhan: 'TSCĐ — Hao mòn lũy kế',
+            cotFile: 'col_N',
+            maDongTT: 'B01-221',
+            batBuocPack: ['CAPEX-PPE']
+        },
+        {
+            id: 'CAPEX',
+            maNoiBo: 'CAPEX',
+            nhan: 'CAPEX kỳ (mua sắm TSCĐ)',
+            cotFile: 'col_O',
+            maDongTT: 'B03-021',
+            batBuocPack: ['CAPEX-PPE']
+        },
+        {
+            id: 'KHAU_HAO',
+            maNoiBo: 'KHAU_HAO',
+            nhan: 'Khấu hao TSCĐ kỳ',
+            cotFile: 'col_P',
+            maDongTT: 'B02-015',
+            batBuocPack: ['CAPEX-PPE']
+        },
     ];
 }
 
@@ -70,7 +182,7 @@ const PACK_OPTIONS = ['Dupont', 'Z-Score', 'TS RANGE', 'CF-02', 'WC-Inventory', 
 export class Data102A extends ScreenModel {
     readonly cheDoKeToan = 'TT99/2025/TT-BTC'; // TODO BE: readonly từ SET-SYS-01 khi có API
     readonly activeTab = ref<'map' | 'rules'>('map');
-    readonly tabs: {id: string; title: string}[] = [
+    readonly tabs: { id: string; title: string }[] = [
         {id: 'map', title: 'Bảng map BCTC'},
         {id: 'rules', title: 'Pack field rules'},
     ];

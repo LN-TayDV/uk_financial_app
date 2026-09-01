@@ -47,7 +47,13 @@ const MOCK_ROWS: Cf003Row[] = [
     },
 ];
 
-const TIEN_DAU_KY: Record<string, number | null> = {'2022': null, '2023': 9.8, '2024': 16.5, '2025': 24.5, '2026': 38.6};
+const TIEN_DAU_KY: Record<string, number | null> = {
+    '2022': null,
+    '2023': 9.8,
+    '2024': 16.5,
+    '2025': 24.5,
+    '2026': 38.6
+};
 
 @Bean(CF003_A_REG)
 export class Cf003A extends ScreenModel {
@@ -58,21 +64,6 @@ export class Cf003A extends ScreenModel {
     readonly cheDoKeToan = ref('TT200/2014/TT-BTC'); // mock local — TODO BE: nối SET-SYS-01 khi có API
     readonly rows = ref<Cf003Row[]>(MOCK_ROWS);
     readonly tienDauKy = ref<Record<string, number | null>>(TIEN_DAU_KY);
-
-    readonly isYearMissing = (year: string): boolean => this.tienDauKy.value[year] === null;
-
-    readonly luuChuyenThuan = computed<Record<string, number | null>>(() => {
-        const result: Record<string, number | null> = {};
-        for (const y of this.years) {
-            if (this.isYearMissing(y)) {
-                result[y] = null;
-                continue;
-            }
-            result[y] = this.rows.value.reduce((sum, r) => sum + (r.values[y] ?? 0), 0);
-        }
-        return result;
-    });
-
     readonly tienCuoiKy = computed<Record<string, number | null>>(() => {
         const result: Record<string, number | null> = {};
         for (const y of this.years) {
@@ -82,17 +73,14 @@ export class Cf003A extends ScreenModel {
         }
         return result;
     });
-
     /** FILING_2COL: năm nay = kyBaoCao, năm trước = kyBaoCao - 1 */
     readonly filingYears = computed<[string, string]>(() => {
         const nam = Number(this.kyBaoCao.value);
         return [String(nam), String(nam - 1)];
     });
-
     readonly displayYears = computed<string[]>(() =>
         this.viewMode.value === 'RANGE_5Y' ? this.years : this.filingYears.value,
     );
-
     readonly trendChartOption = computed(() => ({
         grid: {left: 48, right: 16, top: 24, bottom: 32},
         tooltip: {trigger: 'axis'},
@@ -108,7 +96,6 @@ export class Cf003A extends ScreenModel {
             },
         ],
     }));
-
     readonly anchorWaterfallOption = computed(() => {
         const y = this.kyBaoCao.value;
         return {
@@ -131,9 +118,22 @@ export class Cf003A extends ScreenModel {
             ],
         };
     });
-
     // Đối chiếu CF-01 (mock 2 nguồn độc lập — chỉ ghi chú UI là demo, không đối chiếu thật)
     readonly lechCf001 = computed(() => 0.5);
+
+    readonly isYearMissing = (year: string): boolean => this.tienDauKy.value[year] === null;
+
+    readonly luuChuyenThuan = computed<Record<string, number | null>>(() => {
+        const result: Record<string, number | null> = {};
+        for (const y of this.years) {
+            if (this.isYearMissing(y)) {
+                result[y] = null;
+                continue;
+            }
+            result[y] = this.rows.value.reduce((sum, r) => sum + (r.values[y] ?? 0), 0);
+        }
+        return result;
+    });
 
     init(): void {
     }

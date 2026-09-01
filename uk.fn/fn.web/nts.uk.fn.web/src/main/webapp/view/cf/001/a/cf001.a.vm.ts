@@ -40,7 +40,13 @@ const CF001_A_REG = defineScreenRegistration({
     layout: {screenTitle: 'Bảng điều khiển Dòng tiền'},
 });
 
-function buildTransactions(seed: {ngay: string; noiDung: string; thu?: number; chi?: number; du: number}[]): Cf001Transaction[] {
+function buildTransactions(seed: {
+    ngay: string;
+    noiDung: string;
+    thu?: number;
+    chi?: number;
+    du: number
+}[]): Cf001Transaction[] {
     return seed.map((s) => ({
         ngayGiaoDich: s.ngay,
         noiDung: s.noiDung,
@@ -281,7 +287,13 @@ export class Cf001A extends ScreenModel {
             feedError: false,
             transactions: [],
         });
-        this.addForm.value = {tenNganHang: '', soTaiKhoan: '', chiNhanh: '', loaiTaiKhoan: 'Thanh toán', loaiTien: 'VND'};
+        this.addForm.value = {
+            tenNganHang: '',
+            soTaiKhoan: '',
+            chiNhanh: '',
+            loaiTaiKhoan: 'Thanh toán',
+            loaiTien: 'VND'
+        };
         this.activeTab.value = id;
     }
 

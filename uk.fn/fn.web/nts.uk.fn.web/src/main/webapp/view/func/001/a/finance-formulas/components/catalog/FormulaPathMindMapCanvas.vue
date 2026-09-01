@@ -6,10 +6,7 @@ import FormulaPathMindMapLegend
     from '@view/func/001/a/finance-formulas/components/catalog/FormulaPathMindMapLegend.vue';
 import type {RecursiveSourceNode} from '@view/func/001/a/finance-formulas/utils/formula-data-source-engine';
 import {buildPipelineLayout} from '@view/func/001/a/finance-formulas/utils/formula-path-pipeline-layout';
-import {
-    buildRadialLayout,
-    fitRadialView
-} from '@view/func/001/a/finance-formulas/utils/formula-path-radial-layout';
+import {buildRadialLayout, fitRadialView} from '@view/func/001/a/finance-formulas/utils/formula-path-radial-layout';
 
 defineOptions({name: 'FormulaPathMindMapCanvas'});
 

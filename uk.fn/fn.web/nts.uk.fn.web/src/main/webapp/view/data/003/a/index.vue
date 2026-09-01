@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 /**
  * DATA003_A — Pattern A+tabs×3 (Accounts / Transactions / History)
  * Import opens DATA003_B (Pattern G) — not inline upload.
@@ -11,6 +11,7 @@ const vm = getModel('DATA003_A');
 const ROW_H = 30;
 const HEADER_H = 40;
 const HBAR = 18;
+
 function deskH(n: number): number {
     return ROW_H * Math.max(n, 1) + HEADER_H + HBAR;
 }
@@ -152,11 +153,12 @@ watch(
             </div>
         </template>
 
-        <section class="data003-a-criteria" aria-label="Trạng thái số dư">
+        <section aria-label="Trạng thái số dư" class="data003-a-criteria">
             <p class="data003-a-criteria__meta">
                 asOf: {{ vm.asOf }} · Trạng thái: {{ vm.certificationBadge }}
                 <nts-help-button position="right center">
-                    asOf là ngày neo số dư toàn màn. Trạng thái Nháp / Đã chốt phản ánh lần publish gần nhất — không đổi bộ lọc trên thanh lệnh.
+                    asOf là ngày neo số dư toàn màn. Trạng thái Nháp / Đã chốt phản ánh lần publish gần nhất — không đổi
+                    bộ lọc trên thanh lệnh.
                 </nts-help-button>
             </p>
         </section>
@@ -165,7 +167,7 @@ watch(
             <span class="data003-a-summary__item">
                 Tổng khả dụng: <strong>{{ fmtMoney(vm.totalAvailable) }}</strong>
             </span>
-            <span class="data003-a-summary__item" :class="vm.lechIsWarning ? 'is-warn' : ''">
+            <span :class="vm.lechIsWarning ? 'is-warn' : ''" class="data003-a-summary__item">
                 Lệch BCTC–NH: {{ vm.lechBctcNh }}%
                 <nts-help-button position="right center">
                     Đối chiếu mềm Σ số dư NH với TIEN trên BCTC. Vượt ngưỡng cảnh báo trước khi publish nháp.
@@ -182,7 +184,7 @@ watch(
 
         <nts-tab-panel v-model="vm.activeTab" :data-source="[...vm.tabs]" direction="vertical">
             <template v-if="vm.activeTab === 'accounts'">
-                <section class="data003-a-section" aria-label="Danh sách tài khoản">
+                <section aria-label="Danh sách tài khoản" class="data003-a-section">
                     <div class="uk-app-grid-host data003-a-grid-host">
                         <nts-t-grid :options="accountsGrid"/>
                     </div>
@@ -190,7 +192,7 @@ watch(
             </template>
 
             <template v-else-if="vm.activeTab === 'transactions'">
-                <section class="data003-a-section" aria-label="Giao dịch">
+                <section aria-label="Giao dịch" class="data003-a-section">
                     <div class="data003-a-filter">
                         <nts-form-label text="Tài khoản"/>
                         <nts-combo-box
@@ -207,7 +209,7 @@ watch(
             </template>
 
             <template v-else>
-                <section class="data003-a-section" aria-label="Lịch sử import">
+                <section aria-label="Lịch sử import" class="data003-a-section">
                     <div class="uk-app-grid-host data003-a-grid-host">
                         <nts-t-grid :options="historyGrid"/>
                     </div>

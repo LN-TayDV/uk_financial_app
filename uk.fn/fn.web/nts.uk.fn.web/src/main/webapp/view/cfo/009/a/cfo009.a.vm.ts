@@ -16,10 +16,7 @@
 import {Bean, defineScreenRegistration, navigateToScreenId, ScreenModel} from '@common/screen';
 import {getDialogService} from 'nts.uk.vue.web';
 import {computed, ref, watch} from 'vue';
-import {
-    formatRequestError,
-    postFormulaEvaluate,
-} from '../../../func/001/a/finance-formulas/utils/finance-formula-api';
+import {formatRequestError, postFormulaEvaluate,} from '../../../func/001/a/finance-formulas/utils/finance-formula-api';
 
 export interface Cfo009Checklist {
     label: string;
@@ -57,7 +54,10 @@ function buildTraiPhieu(): Cfo009Checklist[] {
     return [
         {label: 'Đã hoạt động ≥ 1 năm kể từ ngày thành lập', checked: true},
         {label: 'BCTC năm liền trước đã được kiểm toán', checked: true},
-        {label: 'Thanh toán đủ gốc, lãi trái phiếu đã phát hành (nếu có) trong 3 năm liên tiếp trước đó', checked: false},
+        {
+            label: 'Thanh toán đủ gốc, lãi trái phiếu đã phát hành (nếu có) trong 3 năm liên tiếp trước đó',
+            checked: false
+        },
     ];
 }
 
@@ -155,7 +155,7 @@ export class Cfo009A extends ScreenModel {
                     growth: this.g.value / 100,
                 },
             });
-            const raw = res.result ?? (res as {value?: number}).value;
+            const raw = res.result ?? (res as { value?: number }).value;
             if (res.supported !== false && typeof raw === 'number' && Number.isFinite(raw)) {
                 this.beGordonP0.value = raw;
                 this.beGordonNote.value = 'Gordon P0 ← evaluate #53 (k=Re)';

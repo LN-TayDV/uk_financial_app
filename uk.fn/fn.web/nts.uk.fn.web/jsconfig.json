@@ -1,4 +1,4 @@
 {
-  "$comment": "@generated uk-build — npm run uk -- sync. IDE only (fn); chỉ extends hub. (jsconfig — IntelliJ Java module)",
-  "extends": "../../../uk.vue/src/main/webapp/build/typescript/ts-config-modules/fn.json"
+    "$comment": "@generated uk-build — npm run uk -- sync. IDE only (fn); chỉ extends hub. (jsconfig — IntelliJ Java module)",
+    "extends": "../../../uk.vue/src/main/webapp/build/typescript/ts-config-modules/fn.json"
 }

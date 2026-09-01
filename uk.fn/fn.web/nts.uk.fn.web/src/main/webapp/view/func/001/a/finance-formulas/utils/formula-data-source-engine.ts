@@ -7,10 +7,7 @@ import {CALCULATION_PATHS} from '@view/func/001/a/finance-formulas/data/formula-
 import type {DataSourceKind} from '@view/func/001/a/finance-formulas/data/formula-data-source-taxonomy';
 import {DATA_SOURCE_TAXONOMY} from '@view/func/001/a/finance-formulas/data/formula-data-source-taxonomy';
 import {hintForParamKey} from '@view/func/001/a/finance-formulas/data/formula-param-upstream-hints';
-import {
-    formulaStepNodeFields,
-    paramInputNodeFields,
-} from '@view/func/001/a/finance-formulas/utils/formula-i18n-vi';
+import {formulaStepNodeFields, paramInputNodeFields,} from '@view/func/001/a/finance-formulas/utils/formula-i18n-vi';
 import type {FormulaCatalogEntry} from '@view/func/001/a/finance-formulas/data/finance-formula-full-catalog';
 import {FORMULA_FULL_CATALOG} from '@view/func/001/a/finance-formulas/data/finance-formula-full-catalog';
 

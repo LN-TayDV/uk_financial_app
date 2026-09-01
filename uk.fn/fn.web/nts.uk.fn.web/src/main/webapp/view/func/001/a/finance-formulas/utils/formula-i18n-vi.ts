@@ -1,16 +1,10 @@
 import {FORMULA_DESC_NOTE_VI} from '@view/func/001/a/finance-formulas/data/formula-desc-notes-vi';
 import {FORMULA_MODULE_LABEL_VI} from '@view/func/001/a/finance-formulas/data/formula-module-vi';
 import {FORMULA_TITLE_VI, TITLE_EN_VI} from '@view/func/001/a/finance-formulas/data/formula-vi-titles';
-import {
-    GENERATED_EN_TITLE_ABBREV
-} from '@view/func/001/a/finance-formulas/data/formula-en-title-abbrev.generated';
+import {GENERATED_EN_TITLE_ABBREV} from '@view/func/001/a/finance-formulas/data/formula-en-title-abbrev.generated';
 import {FORMULA_IDENTITY_OVERRIDES} from '@view/func/001/a/finance-formulas/data/formula-identity-overrides';
 import {parseFormulaDesc} from '@view/func/001/a/finance-formulas/utils/formula-desc-parser';
-import {
-    CASH_FLOW_VI,
-    PARAM_KEY_VI,
-    PARAM_LABEL_VI,
-} from '@view/func/001/a/finance-formulas/data/formula-param-vi';
+import {CASH_FLOW_VI, PARAM_KEY_VI, PARAM_LABEL_VI,} from '@view/func/001/a/finance-formulas/data/formula-param-vi';
 import type {DataSourceKind} from '@view/func/001/a/finance-formulas/data/formula-data-source-taxonomy';
 import {DATA_SOURCE_TAXONOMY} from '@view/func/001/a/finance-formulas/data/formula-data-source-taxonomy';
 

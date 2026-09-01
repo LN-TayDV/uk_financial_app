@@ -11,10 +11,14 @@ import {setDialogService} from 'nts.uk.vue.web';
 import {DINH_DANG_NGAY_MVP, DINH_DANG_TIEN_MVP, NGON_NGU_MVP, Sys106A} from './sys106.a.vm';
 
 setDialogService({
-    info: async () => {},
-    caution: async () => {},
-    error: async () => {},
-    alertError: async () => {},
+    info: async () => {
+    },
+    caution: async () => {
+    },
+    error: async () => {
+    },
+    alertError: async () => {
+    },
     confirm: async () => true,
 });
 

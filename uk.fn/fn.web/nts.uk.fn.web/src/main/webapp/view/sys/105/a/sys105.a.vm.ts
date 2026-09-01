@@ -48,6 +48,14 @@ export class Sys105A extends ScreenModel {
     private savedKyHienTai = '2026-Q2';
     private savedHanNopBCTCNam: string | null = null;
 
+    get trangThaiHienTai(): TrangThaiDuLieu {
+        return this.periodSpine.value.find((p) => p.id === this.kyHienTai.value)?.trangThai ?? 'STALE';
+    }
+
+    get trangThaiLabel(): string {
+        return BADGE_LABEL[this.trangThaiHienTai];
+    }
+
     init(): void {
     }
 
@@ -55,14 +63,6 @@ export class Sys105A extends ScreenModel {
     }
 
     destroy(): void {
-    }
-
-    get trangThaiHienTai(): TrangThaiDuLieu {
-        return this.periodSpine.value.find((p) => p.id === this.kyHienTai.value)?.trangThai ?? 'STALE';
-    }
-
-    get trangThaiLabel(): string {
-        return BADGE_LABEL[this.trangThaiHienTai];
     }
 
     selectPeriod(id: string): void {

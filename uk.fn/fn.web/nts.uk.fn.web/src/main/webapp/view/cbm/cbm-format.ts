@@ -2,7 +2,7 @@
  * CBM money / % display — right-align in CSS; negatives = red + (abs).
  */
 
-export type FmtCell = {text: string; neg: boolean};
+export type FmtCell = { text: string; neg: boolean };
 
 const PCT_IDS = new Set([
     'gross_margin_pct',

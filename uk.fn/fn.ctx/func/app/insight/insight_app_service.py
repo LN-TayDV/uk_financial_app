@@ -230,7 +230,8 @@ class InsightService:
         )
 
     def listPeriods(self, org_tax_id: str | None = None) -> list[dict[str, Any]]:
-        return [self._toStatus(f) for f in sorted(self.orgMap(self.orgKey(org_tax_id)).values(), key=lambda x: x.period_id)]
+        return [self._toStatus(f) for f in
+                sorted(self.orgMap(self.orgKey(org_tax_id)).values(), key=lambda x: x.period_id)]
 
     def certify(self, req: dict[str, Any]) -> dict[str, Any]:
         org = self.orgKey(req.get("orgTaxId"))
@@ -659,7 +660,8 @@ class InsightService:
                 "severity": "high",
             }
         if not has_dupont:
-            return {"label": "Nạp / sửa nguồn", "reason": "Thiếu pack BCTC", "screenId": "DATA006_A", "severity": "high"}
+            return {"label": "Nạp / sửa nguồn", "reason": "Thiếu pack BCTC", "screenId": "DATA006_A",
+                    "severity": "high"}
         if cert_label in ("Nháp", "Mở lại"):
             return {
                 "label": "Chốt số kỳ",
@@ -1042,11 +1044,16 @@ class InsightService:
     @staticmethod
     def _newApar() -> dict[str, Any]:
         open_items = [
-            {"invoiceId": "INV-AR-2026-101", "partner": "Cty CP ABC", "dueDate": "2026-06-14", "amountVnd": 20e9, "daysPastDue": 16, "bucketCode": "PD1_30"},
-            {"invoiceId": "INV-AR-2026-102", "partner": "Cty TNHH XYZ", "dueDate": "2026-07-01", "amountVnd": 15e9, "daysPastDue": 0, "bucketCode": "CURRENT"},
-            {"invoiceId": "INV-AR-2026-088", "partner": "Cty CP Đại Nam", "dueDate": "2026-04-19", "amountVnd": 8e9, "daysPastDue": 72, "bucketCode": "PD61_90"},
-            {"invoiceId": "INV-AR-2026-075", "partner": "Cty TNHH Miền Đông", "dueDate": "2026-03-11", "amountVnd": 5e9, "daysPastDue": 111, "bucketCode": "PD90P"},
-            {"invoiceId": "INV-AR-2026-110", "partner": "Cty CP Sao Mai", "dueDate": "2026-06-25", "amountVnd": 2e9, "daysPastDue": 5, "bucketCode": "PD1_30"},
+            {"invoiceId": "INV-AR-2026-101", "partner": "Cty CP ABC", "dueDate": "2026-06-14", "amountVnd": 20e9,
+             "daysPastDue": 16, "bucketCode": "PD1_30"},
+            {"invoiceId": "INV-AR-2026-102", "partner": "Cty TNHH XYZ", "dueDate": "2026-07-01", "amountVnd": 15e9,
+             "daysPastDue": 0, "bucketCode": "CURRENT"},
+            {"invoiceId": "INV-AR-2026-088", "partner": "Cty CP Đại Nam", "dueDate": "2026-04-19", "amountVnd": 8e9,
+             "daysPastDue": 72, "bucketCode": "PD61_90"},
+            {"invoiceId": "INV-AR-2026-075", "partner": "Cty TNHH Miền Đông", "dueDate": "2026-03-11", "amountVnd": 5e9,
+             "daysPastDue": 111, "bucketCode": "PD90P"},
+            {"invoiceId": "INV-AR-2026-110", "partner": "Cty CP Sao Mai", "dueDate": "2026-06-25", "amountVnd": 2e9,
+             "daysPastDue": 5, "bucketCode": "PD1_30"},
         ]
         total = sum(i["amountVnd"] for i in open_items)
         overdue = sum(i["amountVnd"] for i in open_items if i["bucketCode"] != "CURRENT")
@@ -1068,10 +1075,14 @@ class InsightService:
             ],
             "openItems": open_items,
             "openItemsAp": [
-                {"invoiceId": "INV-AP-2026-201", "partner": "NCC Vật tư Miền Bắc", "dueDate": "2026-07-05", "amountVnd": 18e9, "daysPastDue": 0, "bucketCode": "CURRENT"},
-                {"invoiceId": "INV-AP-2026-188", "partner": "NCC Thép Miền Trung", "dueDate": "2026-05-31", "amountVnd": 12e9, "daysPastDue": 30, "bucketCode": "PD1_30"},
-                {"invoiceId": "INV-AP-2026-165", "partner": "NCC Bao bì ABC", "dueDate": "2026-04-14", "amountVnd": 9e9, "daysPastDue": 77, "bucketCode": "PD61_90"},
-                {"invoiceId": "INV-AP-2026-140", "partner": "NCC Vận tải Miền Nam", "dueDate": "2026-03-02", "amountVnd": 6e9, "daysPastDue": 120, "bucketCode": "PD90P"},
+                {"invoiceId": "INV-AP-2026-201", "partner": "NCC Vật tư Miền Bắc", "dueDate": "2026-07-05",
+                 "amountVnd": 18e9, "daysPastDue": 0, "bucketCode": "CURRENT"},
+                {"invoiceId": "INV-AP-2026-188", "partner": "NCC Thép Miền Trung", "dueDate": "2026-05-31",
+                 "amountVnd": 12e9, "daysPastDue": 30, "bucketCode": "PD1_30"},
+                {"invoiceId": "INV-AP-2026-165", "partner": "NCC Bao bì ABC", "dueDate": "2026-04-14", "amountVnd": 9e9,
+                 "daysPastDue": 77, "bucketCode": "PD61_90"},
+                {"invoiceId": "INV-AP-2026-140", "partner": "NCC Vận tải Miền Nam", "dueDate": "2026-03-02",
+                 "amountVnd": 6e9, "daysPastDue": 120, "bucketCode": "PD90P"},
             ],
         }
 

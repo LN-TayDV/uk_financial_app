@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 /**
  * CF003_A — Pattern I REPORT · buttons-only #actions · criteria strip in contents
  * P1 canonical ref · HTML matrix ADR · charts paired với bảng (Pattern J)
@@ -22,7 +22,7 @@ const vm = getModel('CF003_A');
             </div>
         </template>
 
-        <section class="cf003-a-criteria uk-app-criteria-strip" aria-label="Tiêu chí báo cáo">
+        <section aria-label="Tiêu chí báo cáo" class="cf003-a-criteria uk-app-criteria-strip">
             <div class="cf003-a-toolbar__field">
                 <nts-form-label text="Kỳ báo cáo (kỳ neo)"/>
                 <nts-combo-box
@@ -40,9 +40,9 @@ const vm = getModel('CF003_A');
                         {value: 'TRUC_TIEP', text: 'Trực tiếp'},
                         {value: 'GIAN_TIEP', text: 'Gián tiếp'},
                     ]"
+                    direction="horizontal"
                     options-text="text"
                     options-value="value"
-                    direction="horizontal"
                 />
             </div>
             <div class="cf003-a-toolbar__field">
@@ -53,9 +53,9 @@ const vm = getModel('CF003_A');
                         {value: 'RANGE_5Y', text: '5 năm'},
                         {value: 'FILING_2COL', text: 'Mẫu nộp 2 cột'},
                     ]"
+                    direction="horizontal"
                     options-text="text"
                     options-value="value"
-                    direction="horizontal"
                 />
             </div>
             <p class="cf003-a-subtitle" data-criteria-note>Chế độ kế toán: {{ vm.cheDoKeToan }}</p>
@@ -70,45 +70,45 @@ const vm = getModel('CF003_A');
         <div class="cf003-a-table-wrap">
             <table class="cf003-a-table app-fin-table">
                 <thead>
-                    <tr>
-                        <th>Chỉ tiêu (tỷ đồng)</th>
-                        <th v-for="y in vm.displayYears" :key="y">
-                            {{ y }}
-                            <span
-                                v-if="vm.isYearMissing(y)"
-                                class="cf003-a-badge cf003-a-badge--missing"
-                                role="button"
-                                :title="`Thiếu B03 năm ${y} — Nạp lịch sử đa kỳ`"
-                                @click="() => vm.goToDataImport()"
-                            >Thiếu</span>
-                        </th>
-                    </tr>
+                <tr>
+                    <th>Chỉ tiêu (tỷ đồng)</th>
+                    <th v-for="y in vm.displayYears" :key="y">
+                        {{ y }}
+                        <span
+                            v-if="vm.isYearMissing(y)"
+                            :title="`Thiếu B03 năm ${y} — Nạp lịch sử đa kỳ`"
+                            class="cf003-a-badge cf003-a-badge--missing"
+                            role="button"
+                            @click="() => vm.goToDataImport()"
+                        >Thiếu</span>
+                    </th>
+                </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td>Tiền đầu kỳ</td>
-                        <td v-for="y in vm.displayYears" :key="y">
-                            {{ vm.tienDauKy[y] !== null ? vm.tienDauKy[y]?.toFixed(1) : '—' }}
-                        </td>
-                    </tr>
-                    <tr v-for="row in vm.rows" :key="row.code">
-                        <td>{{ row.label }}</td>
-                        <td v-for="y in vm.displayYears" :key="y">
-                            {{ row.values[y] !== null && row.values[y] !== undefined ? row.values[y]?.toFixed(1) : '—' }}
-                        </td>
-                    </tr>
-                    <tr class="cf003-a-table__total">
-                        <td>Lưu chuyển tiền thuần trong kỳ</td>
-                        <td v-for="y in vm.displayYears" :key="y">
-                            {{ vm.luuChuyenThuan[y] !== null ? vm.luuChuyenThuan[y]?.toFixed(1) : '—' }}
-                        </td>
-                    </tr>
-                    <tr class="cf003-a-table__total">
-                        <td>Tiền cuối kỳ</td>
-                        <td v-for="y in vm.displayYears" :key="y">
-                            {{ vm.tienCuoiKy[y] !== null ? vm.tienCuoiKy[y]?.toFixed(1) : '—' }}
-                        </td>
-                    </tr>
+                <tr>
+                    <td>Tiền đầu kỳ</td>
+                    <td v-for="y in vm.displayYears" :key="y">
+                        {{ vm.tienDauKy[y] !== null ? vm.tienDauKy[y]?.toFixed(1) : '—' }}
+                    </td>
+                </tr>
+                <tr v-for="row in vm.rows" :key="row.code">
+                    <td>{{ row.label }}</td>
+                    <td v-for="y in vm.displayYears" :key="y">
+                        {{ row.values[y] !== null && row.values[y] !== undefined ? row.values[y]?.toFixed(1) : '—' }}
+                    </td>
+                </tr>
+                <tr class="cf003-a-table__total">
+                    <td>Lưu chuyển tiền thuần trong kỳ</td>
+                    <td v-for="y in vm.displayYears" :key="y">
+                        {{ vm.luuChuyenThuan[y] !== null ? vm.luuChuyenThuan[y]?.toFixed(1) : '—' }}
+                    </td>
+                </tr>
+                <tr class="cf003-a-table__total">
+                    <td>Tiền cuối kỳ</td>
+                    <td v-for="y in vm.displayYears" :key="y">
+                        {{ vm.tienCuoiKy[y] !== null ? vm.tienCuoiKy[y]?.toFixed(1) : '—' }}
+                    </td>
+                </tr>
                 </tbody>
             </table>
         </div>

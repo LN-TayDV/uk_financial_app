@@ -25,10 +25,14 @@ function newVm(): Cf101A {
 }
 
 setDialogService({
-    info: async () => {},
-    caution: async () => {},
-    error: async () => {},
-    alertError: async () => {},
+    info: async () => {
+    },
+    caution: async () => {
+    },
+    error: async () => {
+    },
+    alertError: async () => {
+    },
     confirm: async () => true,
 });
 
@@ -112,10 +116,14 @@ describe('CF101_A — Cấu hình Nguồn dữ liệu Dòng tiền', () => {
 
     it('deleteAccount — không xóa khi confirm false', async () => {
         setDialogService({
-            info: async () => {},
-            caution: async () => {},
-            error: async () => {},
-            alertError: async () => {},
+            info: async () => {
+            },
+            caution: async () => {
+            },
+            error: async () => {
+            },
+            alertError: async () => {
+            },
             confirm: async () => false,
         });
         const vm = newVm();
@@ -124,10 +132,14 @@ describe('CF101_A — Cấu hình Nguồn dữ liệu Dòng tiền', () => {
         assert.equal(vm.accounts.value.length, soLuongBanDau);
         // trả lại confirm=true cho các test sau trong tiến trình
         setDialogService({
-            info: async () => {},
-            caution: async () => {},
-            error: async () => {},
-            alertError: async () => {},
+            info: async () => {
+            },
+            caution: async () => {
+            },
+            error: async () => {
+            },
+            alertError: async () => {
+            },
             confirm: async () => true,
         });
     });

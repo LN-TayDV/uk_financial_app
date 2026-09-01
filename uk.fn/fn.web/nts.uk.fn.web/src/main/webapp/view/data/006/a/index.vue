@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 /**
  * DATA006_A — criteria strip · Import → DATA006_B · Publish buttons LEFT
  */
@@ -20,9 +20,9 @@ const vm = getModel('DATA006_A');
             </div>
         </template>
 
-        <section class="data006-a-criteria uk-app-criteria-strip" aria-label="Tiêu chí nạp bulk">
+        <section aria-label="Tiêu chí nạp bulk" class="data006-a-criteria uk-app-criteria-strip">
             <div class="data006-a-field">
-                <nts-form-label text="Nguồn" required/>
+                <nts-form-label required text="Nguồn"/>
                 <nts-combo-box
                     v-model="vm.nguonBulk"
                     :options="vm.nguonBulkOptions"
@@ -31,21 +31,21 @@ const vm = getModel('DATA006_A');
                 />
             </div>
             <div class="data006-a-field">
-                <nts-form-label text="Grain đích" required/>
+                <nts-form-label required text="Grain đích"/>
                 <nts-radio-box-group
                     v-model="vm.grain"
                     :options="vm.grainOptions"
+                    direction="horizontal"
                     options-text="text"
                     options-value="value"
-                    direction="horizontal"
                 />
             </div>
             <div class="data006-a-field">
-                <nts-form-label text="Từ kỳ" required/>
+                <nts-form-label required text="Từ kỳ"/>
                 <nts-text-editor v-model="vm.tuKy" :constraint="{maxLength: 10}"/>
             </div>
             <div class="data006-a-field">
-                <nts-form-label text="Đến kỳ" required/>
+                <nts-form-label required text="Đến kỳ"/>
                 <nts-text-editor v-model="vm.denKy" :constraint="{maxLength: 10}"/>
             </div>
             <div class="data006-a-field">

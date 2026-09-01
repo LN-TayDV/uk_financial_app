@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 /** Pattern A +metric-strip · SoT tabs Aging|DSO (M4) · bucket=filter B1 · chart pair cùng viewport · explain→dialog */
 import {reactive, ref, watch} from 'vue';
 import {vmModel} from '@common/screen';
@@ -17,6 +17,7 @@ const viewTabs = [
 const ROW_H = 30;
 const HEADER_H = 40;
 const DESK_MIN = 10;
+
 function deskH(n: number): number {
     return ROW_H * Math.max(n, DESK_MIN) + HEADER_H;
 }
@@ -163,7 +164,7 @@ watch(
             </div>
         </template>
 
-        <app-shell-dialog v-model="explainOpen" title="Giải thích DSO" :width="560">
+        <app-shell-dialog v-model="explainOpen" :width="560" title="Giải thích DSO">
             <div class="apar001-a-explain">
                 <p>DSO = Phải thu bình quân / Doanh thu thuần × 365 — số ngày bình quân thu tiền khách hàng.</p>
                 <p>Lineage: Công nợ mở AR → snapshot aging → chuỗi DSO 24 tháng → màn này.</p>
@@ -173,7 +174,7 @@ watch(
             </template>
         </app-shell-dialog>
 
-        <section class="apar001-a-criteria uk-app-criteria-strip" aria-label="Chế độ">
+        <section aria-label="Chế độ" class="apar001-a-criteria uk-app-criteria-strip">
             <div v-if="viewMode === 'aging'" class="apar001-a-criteria__field">
                 <nts-form-label text="Bucket"/>
                 <nts-combo-box
@@ -190,16 +191,18 @@ watch(
 
         <app-metric-strip-layout :columns="4">
             <template #metrics>
-                <app-metric-card label="Tổng phải thu" :value="formatMoneyCompact(vm.tongPhaiThu)" tone="neutral"/>
-                <app-metric-card label="Tỷ lệ quá hạn" :value="vm.tyLeNoXau.toFixed(1) + '%'" :tone="vm.tyLeNoXau > 50 ? 'warn' : 'neutral'"/>
-                <app-metric-card label="DSO" :value="vm.dsoHienTai.toFixed(1) + ' ngày'" :tone="vm.dsoDeltaYoY > 0 ? 'warn' : 'up'"/>
-                <app-metric-card label="CCC" :value="vm.ccc" tone="neutral" :title="vm.cccHint"/>
+                <app-metric-card :value="formatMoneyCompact(vm.tongPhaiThu)" label="Tổng phải thu" tone="neutral"/>
+                <app-metric-card :tone="vm.tyLeNoXau > 50 ? 'warn' : 'neutral'" :value="vm.tyLeNoXau.toFixed(1) + '%'"
+                                 label="Tỷ lệ quá hạn"/>
+                <app-metric-card :tone="vm.dsoDeltaYoY > 0 ? 'warn' : 'up'" :value="vm.dsoHienTai.toFixed(1) + ' ngày'"
+                                 label="DSO"/>
+                <app-metric-card :title="vm.cccHint" :value="vm.ccc" label="CCC" tone="neutral"/>
             </template>
         </app-metric-strip-layout>
 
         <nts-tab-panel v-model="viewMode" :data-source="viewTabs" direction="vertical">
             <template v-if="viewMode === 'aging'">
-                <section class="apar001-a-card" aria-label="Grid aging phải thu">
+                <section aria-label="Grid aging phải thu" class="apar001-a-card">
                     <h3 class="apar001-a-card-title">Hóa đơn theo tuổi nợ</h3>
                     <div class="apar001-a-pair">
                         <div class="apar001-a-pair__table uk-app-grid-host">
@@ -214,15 +217,17 @@ watch(
             </template>
 
             <template v-else>
-                <section class="apar001-a-card" aria-label="Bảng DSO 24 tháng">
+                <section aria-label="Bảng DSO 24 tháng" class="apar001-a-card">
                     <h3 class="apar001-a-card-title">Chuỗi DSO theo tháng</h3>
                     <div class="apar001-a-metric-row">
-                        <app-metric-card label="Δ MoM" :value="formatDelta(vm.dsoDeltaMoM)" :tone="vm.dsoDeltaMoM > 0 ? 'warn' : 'up'"/>
-                        <app-metric-card label="Δ YoY" :value="formatDelta(vm.dsoDeltaYoY)" :tone="vm.dsoDeltaYoY > 0 ? 'warn' : 'up'"/>
+                        <app-metric-card :tone="vm.dsoDeltaMoM > 0 ? 'warn' : 'up'" :value="formatDelta(vm.dsoDeltaMoM)"
+                                         label="Δ MoM"/>
+                        <app-metric-card :tone="vm.dsoDeltaYoY > 0 ? 'warn' : 'up'" :value="formatDelta(vm.dsoDeltaYoY)"
+                                         label="Δ YoY"/>
                         <app-metric-card
-                            label="CAGR 24M"
-                            :value="vm.dsoCagr === null ? '—' : (vm.dsoCagr >= 0 ? '+' : '') + vm.dsoCagr.toFixed(1) + '%/năm'"
                             :tone="vm.dsoCagr !== null && vm.dsoCagr > 0 ? 'warn' : 'up'"
+                            :value="vm.dsoCagr === null ? '—' : (vm.dsoCagr >= 0 ? '+' : '') + vm.dsoCagr.toFixed(1) + '%/năm'"
+                            label="CAGR 24M"
                         />
                     </div>
                     <div class="apar001-a-pair">

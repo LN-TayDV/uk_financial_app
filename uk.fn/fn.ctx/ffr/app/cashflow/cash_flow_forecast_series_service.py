@@ -4,7 +4,6 @@ from __future__ import annotations
 from dataclasses import dataclass
 from decimal import Decimal
 
-from nts.arc.time.general_date import GeneralDate
 from ffr.dom.cashflow.cash_flow_amount import CashFlowAmount
 from ffr.dom.cashflow.series.cash_flow_category import CashFlowCategory
 from ffr.dom.cashflow.series.cash_flow_direction import CashFlowDirection
@@ -18,7 +17,7 @@ from ffr.dom.cashflow.series.cash_flow_period_key import CashFlowPeriodKey
 from ffr.dom.cashflow.series.cash_flow_series_granularity import (
     CashFlowSeriesGranularity,
 )
-
+from nts.arc.time.general_date import GeneralDate
 
 _FAKE_OPENING_BALANCE = CashFlowAmount(Decimal("1000"))
 

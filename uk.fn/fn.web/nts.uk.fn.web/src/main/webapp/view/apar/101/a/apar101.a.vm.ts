@@ -44,15 +44,87 @@ const APAR101_A_REG = defineScreenRegistration({
 // TODO BE: nạp thật từ GET /settings/apar/credit-limits khi có backend
 // Tên đối tác khớp CHÍNH XÁC data004.a.vm.ts (AR_INVOICES/AP_INVOICES) — không tự bịa tên khác.
 const PARTNERS: Apar101Partner[] = [
-    {id: 'kh-1', doiTac: 'Cty CP ABC', loaiDoiTac: 'KH', hanMucTinDung: 25_000_000_000, soNgayChoNo: 30, chietKhauThanhToanSom: 0, canhBaoDatPhanTram: 80},
-    {id: 'kh-2', doiTac: 'Cty TNHH XYZ', loaiDoiTac: 'KH', hanMucTinDung: 30_000_000_000, soNgayChoNo: 30, chietKhauThanhToanSom: 0, canhBaoDatPhanTram: 80},
-    {id: 'kh-3', doiTac: 'Cty CP Đại Nam', loaiDoiTac: 'KH', hanMucTinDung: 8_500_000_000, soNgayChoNo: 30, chietKhauThanhToanSom: 0, canhBaoDatPhanTram: 80},
-    {id: 'kh-4', doiTac: 'Cty TNHH Miền Đông', loaiDoiTac: 'KH', hanMucTinDung: 6_000_000_000, soNgayChoNo: 30, chietKhauThanhToanSom: 0, canhBaoDatPhanTram: 80},
-    {id: 'kh-5', doiTac: 'Cty CP Sao Mai', loaiDoiTac: 'KH', hanMucTinDung: 10_000_000_000, soNgayChoNo: 30, chietKhauThanhToanSom: 0, canhBaoDatPhanTram: 80},
-    {id: 'ncc-1', doiTac: 'NCC Vật tư Miền Bắc', loaiDoiTac: 'NCC', hanMucTinDung: 40_000_000_000, soNgayChoNo: 30, chietKhauThanhToanSom: 2.0, canhBaoDatPhanTram: 80},
-    {id: 'ncc-2', doiTac: 'NCC Thép Miền Trung', loaiDoiTac: 'NCC', hanMucTinDung: 30_000_000_000, soNgayChoNo: 30, chietKhauThanhToanSom: 1.5, canhBaoDatPhanTram: 80},
-    {id: 'ncc-3', doiTac: 'NCC Bao bì ABC', loaiDoiTac: 'NCC', hanMucTinDung: 20_000_000_000, soNgayChoNo: 45, chietKhauThanhToanSom: 1.0, canhBaoDatPhanTram: 80},
-    {id: 'ncc-4', doiTac: 'NCC Vận tải Miền Nam', loaiDoiTac: 'NCC', hanMucTinDung: 15_000_000_000, soNgayChoNo: 30, chietKhauThanhToanSom: 0, canhBaoDatPhanTram: 80},
+    {
+        id: 'kh-1',
+        doiTac: 'Cty CP ABC',
+        loaiDoiTac: 'KH',
+        hanMucTinDung: 25_000_000_000,
+        soNgayChoNo: 30,
+        chietKhauThanhToanSom: 0,
+        canhBaoDatPhanTram: 80
+    },
+    {
+        id: 'kh-2',
+        doiTac: 'Cty TNHH XYZ',
+        loaiDoiTac: 'KH',
+        hanMucTinDung: 30_000_000_000,
+        soNgayChoNo: 30,
+        chietKhauThanhToanSom: 0,
+        canhBaoDatPhanTram: 80
+    },
+    {
+        id: 'kh-3',
+        doiTac: 'Cty CP Đại Nam',
+        loaiDoiTac: 'KH',
+        hanMucTinDung: 8_500_000_000,
+        soNgayChoNo: 30,
+        chietKhauThanhToanSom: 0,
+        canhBaoDatPhanTram: 80
+    },
+    {
+        id: 'kh-4',
+        doiTac: 'Cty TNHH Miền Đông',
+        loaiDoiTac: 'KH',
+        hanMucTinDung: 6_000_000_000,
+        soNgayChoNo: 30,
+        chietKhauThanhToanSom: 0,
+        canhBaoDatPhanTram: 80
+    },
+    {
+        id: 'kh-5',
+        doiTac: 'Cty CP Sao Mai',
+        loaiDoiTac: 'KH',
+        hanMucTinDung: 10_000_000_000,
+        soNgayChoNo: 30,
+        chietKhauThanhToanSom: 0,
+        canhBaoDatPhanTram: 80
+    },
+    {
+        id: 'ncc-1',
+        doiTac: 'NCC Vật tư Miền Bắc',
+        loaiDoiTac: 'NCC',
+        hanMucTinDung: 40_000_000_000,
+        soNgayChoNo: 30,
+        chietKhauThanhToanSom: 2.0,
+        canhBaoDatPhanTram: 80
+    },
+    {
+        id: 'ncc-2',
+        doiTac: 'NCC Thép Miền Trung',
+        loaiDoiTac: 'NCC',
+        hanMucTinDung: 30_000_000_000,
+        soNgayChoNo: 30,
+        chietKhauThanhToanSom: 1.5,
+        canhBaoDatPhanTram: 80
+    },
+    {
+        id: 'ncc-3',
+        doiTac: 'NCC Bao bì ABC',
+        loaiDoiTac: 'NCC',
+        hanMucTinDung: 20_000_000_000,
+        soNgayChoNo: 45,
+        chietKhauThanhToanSom: 1.0,
+        canhBaoDatPhanTram: 80
+    },
+    {
+        id: 'ncc-4',
+        doiTac: 'NCC Vận tải Miền Nam',
+        loaiDoiTac: 'NCC',
+        hanMucTinDung: 15_000_000_000,
+        soNgayChoNo: 30,
+        chietKhauThanhToanSom: 0,
+        canhBaoDatPhanTram: 80
+    },
 ];
 
 // Đối tác gợi ý cho <datalist> — khớp CHÍNH XÁC tên trong data004.a.vm.ts (BA §2.2, SPEC §12 mục 5)

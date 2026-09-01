@@ -14,13 +14,10 @@
  * không cho baseline DSO/DPO cụ thể, Coder chọn 45/30 ngày minh hoạ). Thuế suất TNDN 20% khớp
  * `fn-sys-102` dùng cho trần NĐ132 Tab2.
  */
-import {Bean, ScreenModel, defineScreenRegistration} from '@common/screen';
+import {Bean, defineScreenRegistration, ScreenModel} from '@common/screen';
 import {getDialogService} from 'nts.uk.vue.web';
 import {computed, ref, watch} from 'vue';
-import {
-    formatRequestError,
-    postFormulaEvaluate,
-} from '../../../func/001/a/finance-formulas/utils/finance-formula-api';
+import {formatRequestError, postFormulaEvaluate,} from '../../../func/001/a/finance-formulas/utils/finance-formula-api';
 
 export type Cfo004Tab = 'tab1' | 'tab2' | 'tab3' | 'tab4';
 export type Cfo004ScenarioId = 'coso' | 'stress_vua' | 'stress_nang';
@@ -78,7 +75,13 @@ const LAI_SUAT_CHIET_KHAU_THUE = 8;
 const LAI_VAY_TAB4 = 3_353_000_000;
 
 /** Fallback local Tab1 — charts + khi API lỗi. FCFE path vẫn local (catalog #166 ≠ WC what-if). */
-function fallbackSimulateWc(dso: number, dpo: number, tyLeVay: number): {wcCash: number; netBorrow: number; fcfe: number; wacc: number; roe: number} {
+function fallbackSimulateWc(dso: number, dpo: number, tyLeVay: number): {
+    wcCash: number;
+    netBorrow: number;
+    fcfe: number;
+    wacc: number;
+    roe: number
+} {
     const wcCash = (DOANH_THU_CANONICAL / 365) * (dpo - DPO_BASELINE - (dso - DSO_BASELINE));
     const netBorrow = ((tyLeVay - DV_BASELINE) / 100) * INVESTED_CAPITAL_CANONICAL;
     const fcfe = FCFE_BASELINE + wcCash + netBorrow;
@@ -240,7 +243,7 @@ export class Cfo004A extends ScreenModel {
                     costEquity: RE_CANONICAL / 100,
                 },
             });
-            const wRaw = waccRes.result ?? (waccRes as {value?: number}).value;
+            const wRaw = waccRes.result ?? (waccRes as { value?: number }).value;
             if (waccRes.supported !== false && typeof wRaw === 'number' && Number.isFinite(wRaw)) {
                 this.beWaccPct.value = wRaw * 100;
                 notes.push('WACC←#88');
@@ -258,7 +261,7 @@ export class Cfo004A extends ScreenModel {
                 formulaNumber: 25,
                 params: {netIncome: roeDec, equity: 1},
             });
-            const rRaw = roeRes.result ?? (roeRes as {value?: number}).value;
+            const rRaw = roeRes.result ?? (roeRes as { value?: number }).value;
             if (roeRes.supported !== false && typeof rRaw === 'number' && Number.isFinite(rRaw)) {
                 this.beRoePct.value = rRaw * 100;
                 notes.push('ROE←#25');
@@ -282,7 +285,7 @@ export class Cfo004A extends ScreenModel {
                 formulaNumber: 395,
                 params: {ebit: this.ebitTab4, interest: this.laiVayTab4},
             });
-            const dRaw = dflRes.result ?? (dflRes as {value?: number}).value;
+            const dRaw = dflRes.result ?? (dflRes as { value?: number }).value;
             if (dflRes.supported !== false && typeof dRaw === 'number' && Number.isFinite(dRaw)) {
                 this.beDfl.value = dRaw;
             } else {
@@ -297,7 +300,7 @@ export class Cfo004A extends ScreenModel {
                 formulaNumber: 93,
                 params: {dol: localDol, dfl: dflVal},
             });
-            const cRaw = dclRes.result ?? (dclRes as {value?: number}).value;
+            const cRaw = dclRes.result ?? (dclRes as { value?: number }).value;
             if (dclRes.supported !== false && typeof cRaw === 'number' && Number.isFinite(cRaw)) {
                 this.beDcl.value = cRaw;
                 this.beLeverageNote.value = 'DFL←#395; DCL←#93';

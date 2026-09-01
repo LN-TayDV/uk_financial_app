@@ -9,7 +9,6 @@ from __future__ import annotations
 from typing import Sequence
 
 import numpy as np
-from scipy import stats
 
 
 def rSquared(rss: float, tss: float) -> float:
@@ -45,7 +44,7 @@ def durbinWatson(residuals: Sequence[float]) -> float:
     e = np.asarray(residuals, dtype=np.float64)
     if e.shape[0] < 2:
         raise ValueError("Durbin-Watson yêu cầu ít nhất 2 phần dư.")
-    ss = float(np.sum(e**2))
+    ss = float(np.sum(e ** 2))
     if ss == 0:
         raise ValueError("Tổng bình phương phần dư bằng 0.")
     return float(np.sum(np.diff(e) ** 2) / ss)
@@ -60,9 +59,9 @@ def jarqueBera(residuals: Sequence[float]) -> float:
     if std == 0:
         raise ValueError("Độ lệch chuẩn phần dư bằng 0.")
     z = (e - np.mean(e)) / std
-    skew = float(np.mean(z**3))
-    kurt = float(np.mean(z**4))
-    return float((n / 6.0) * (skew**2 + ((kurt - 3.0) ** 2) / 4.0))
+    skew = float(np.mean(z ** 3))
+    kurt = float(np.mean(z ** 4))
+    return float((n / 6.0) * (skew ** 2 + ((kurt - 3.0) ** 2) / 4.0))
 
 
 def akaikeInformationCriterion(rss: float, n: float, k: float) -> float:

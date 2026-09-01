@@ -14,10 +14,7 @@
  */
 import {Bean, defineScreenRegistration, navigateToScreenId, ScreenModel} from '@common/screen';
 import {computed, ref} from 'vue';
-import {
-    formatRequestError,
-    postFormulaEvaluate,
-} from '../../../func/001/a/finance-formulas/utils/finance-formula-api';
+import {formatRequestError, postFormulaEvaluate,} from '../../../func/001/a/finance-formulas/utils/finance-formula-api';
 
 export type Cfo001Tab = 'dupont' | 'roic';
 
@@ -52,15 +49,72 @@ const WACC_CANONICAL = 11.15;
 // RANGE 8Q — 2024-Q3 cố ý "Trống" (thiếu BCTC) để test UAT-CFO01-02; spine chung fn-data-001/fn-gov-001
 // bắt đầu 2024-Q1 nhưng 8 kỳ gần nhất trong dải hiện có là 2024-Q3 → 2026-Q2 (BA §10)
 const DUPONT_DRIVERS: Cfo001PeriodDriver[] = [
-    {period: '2024-Q3', missing: true, ganhNangThue: 0, ganhNangLaiVay: 0, bienLNHoatDong: 0, vongQuayTaiSan: 0, heSoDonBay: 0},
-    {period: '2024-Q4', ganhNangThue: 0.78, ganhNangLaiVay: 0.85, bienLNHoatDong: 10.2, vongQuayTaiSan: 0.88, heSoDonBay: 2.3},
-    {period: '2025-Q1', ganhNangThue: 0.78, ganhNangLaiVay: 0.86, bienLNHoatDong: 10.45, vongQuayTaiSan: 0.89, heSoDonBay: 2.34},
-    {period: '2025-Q2', ganhNangThue: 0.79, ganhNangLaiVay: 0.86, bienLNHoatDong: 10.7, vongQuayTaiSan: 0.9, heSoDonBay: 2.36},
-    {period: '2025-Q3', ganhNangThue: 0.79, ganhNangLaiVay: 0.87, bienLNHoatDong: 10.95, vongQuayTaiSan: 0.9, heSoDonBay: 2.38},
-    {period: '2025-Q4', ganhNangThue: 0.8, ganhNangLaiVay: 0.87, bienLNHoatDong: 11.2, vongQuayTaiSan: 0.91, heSoDonBay: 2.4},
-    {period: '2026-Q1', ganhNangThue: 0.8, ganhNangLaiVay: 0.88, bienLNHoatDong: 11.4, vongQuayTaiSan: 0.91, heSoDonBay: 2.42},
+    {
+        period: '2024-Q3',
+        missing: true,
+        ganhNangThue: 0,
+        ganhNangLaiVay: 0,
+        bienLNHoatDong: 0,
+        vongQuayTaiSan: 0,
+        heSoDonBay: 0
+    },
+    {
+        period: '2024-Q4',
+        ganhNangThue: 0.78,
+        ganhNangLaiVay: 0.85,
+        bienLNHoatDong: 10.2,
+        vongQuayTaiSan: 0.88,
+        heSoDonBay: 2.3
+    },
+    {
+        period: '2025-Q1',
+        ganhNangThue: 0.78,
+        ganhNangLaiVay: 0.86,
+        bienLNHoatDong: 10.45,
+        vongQuayTaiSan: 0.89,
+        heSoDonBay: 2.34
+    },
+    {
+        period: '2025-Q2',
+        ganhNangThue: 0.79,
+        ganhNangLaiVay: 0.86,
+        bienLNHoatDong: 10.7,
+        vongQuayTaiSan: 0.9,
+        heSoDonBay: 2.36
+    },
+    {
+        period: '2025-Q3',
+        ganhNangThue: 0.79,
+        ganhNangLaiVay: 0.87,
+        bienLNHoatDong: 10.95,
+        vongQuayTaiSan: 0.9,
+        heSoDonBay: 2.38
+    },
+    {
+        period: '2025-Q4',
+        ganhNangThue: 0.8,
+        ganhNangLaiVay: 0.87,
+        bienLNHoatDong: 11.2,
+        vongQuayTaiSan: 0.91,
+        heSoDonBay: 2.4
+    },
+    {
+        period: '2026-Q1',
+        ganhNangThue: 0.8,
+        ganhNangLaiVay: 0.88,
+        bienLNHoatDong: 11.4,
+        vongQuayTaiSan: 0.91,
+        heSoDonBay: 2.42
+    },
     // Kỳ hiện tại — CANONICAL: margin ≈8,2% (0,80×0,88×11,65%), ROE = 18,5% (BA §10)
-    {period: '2026-Q2', ganhNangThue: 0.8, ganhNangLaiVay: 0.88, bienLNHoatDong: 11.65, vongQuayTaiSan: 0.92, heSoDonBay: 2.45},
+    {
+        period: '2026-Q2',
+        ganhNangThue: 0.8,
+        ganhNangLaiVay: 0.88,
+        bienLNHoatDong: 11.65,
+        vongQuayTaiSan: 0.92,
+        heSoDonBay: 2.45
+    },
 ];
 
 // Tab ROIC/Kinh tế — 7 kỳ minh hoạ độc lập (bảng hiển thị, không phải input tính lại); kỳ hiện tại
@@ -79,7 +133,7 @@ const ROIC_HISTORY: Cfo001RoicPeriod[] = [
 const NOPAT_HIEN_TAI = 19_600_000_000;
 const INVESTED_CAPITAL_HIEN_TAI = 137_370_000_000;
 
-type Cfo001DupontRowValue = Cfo001PeriodDriver & {bienLNRong: number | null; roe: number | null};
+type Cfo001DupontRowValue = Cfo001PeriodDriver & { bienLNRong: number | null; roe: number | null };
 type Cfo001DupontUnit = 'percent' | 'times' | 'ratio';
 
 interface Cfo001DupontMetricDef {
@@ -122,12 +176,42 @@ function formatEvaValue(value: number | null): string {
 // Bảng Dupont là ma trận nhân tố (hàng) × quý (cột) — Pattern K (uk-design.md §C5).
 // 3 hàng cuối luôn hiện; 3 hàng "Gánh nặng…"/"Biên LN hoạt động" chỉ hiện khi bật "Mở rộng 5 nhân tố".
 const DUPONT_METRIC_DEFS: Cfo001DupontMetricDef[] = [
-    {id: 'ganhNangThue', label: 'Gánh nặng thuế', unit: 'ratio', extendedOnly: true, pick: (r) => (r.missing ? null : r.ganhNangThue)},
-    {id: 'ganhNangLaiVay', label: 'Gánh nặng lãi vay', unit: 'ratio', extendedOnly: true, pick: (r) => (r.missing ? null : r.ganhNangLaiVay)},
-    {id: 'bienLNHoatDong', label: 'Biên LN hoạt động (%)', unit: 'percent', extendedOnly: true, pick: (r) => (r.missing ? null : r.bienLNHoatDong)},
+    {
+        id: 'ganhNangThue',
+        label: 'Gánh nặng thuế',
+        unit: 'ratio',
+        extendedOnly: true,
+        pick: (r) => (r.missing ? null : r.ganhNangThue)
+    },
+    {
+        id: 'ganhNangLaiVay',
+        label: 'Gánh nặng lãi vay',
+        unit: 'ratio',
+        extendedOnly: true,
+        pick: (r) => (r.missing ? null : r.ganhNangLaiVay)
+    },
+    {
+        id: 'bienLNHoatDong',
+        label: 'Biên LN hoạt động (%)',
+        unit: 'percent',
+        extendedOnly: true,
+        pick: (r) => (r.missing ? null : r.bienLNHoatDong)
+    },
     {id: 'bienLNRong', label: 'Biên LN ròng (%)', unit: 'percent', extendedOnly: false, pick: (r) => r.bienLNRong},
-    {id: 'vongQuayTaiSan', label: 'Vòng quay tài sản', unit: 'times', extendedOnly: false, pick: (r) => (r.missing ? null : r.vongQuayTaiSan)},
-    {id: 'heSoDonBay', label: 'Đòn bẩy tài chính', unit: 'times', extendedOnly: false, pick: (r) => (r.missing ? null : r.heSoDonBay)},
+    {
+        id: 'vongQuayTaiSan',
+        label: 'Vòng quay tài sản',
+        unit: 'times',
+        extendedOnly: false,
+        pick: (r) => (r.missing ? null : r.vongQuayTaiSan)
+    },
+    {
+        id: 'heSoDonBay',
+        label: 'Đòn bẩy tài chính',
+        unit: 'times',
+        extendedOnly: false,
+        pick: (r) => (r.missing ? null : r.heSoDonBay)
+    },
     {id: 'roe', label: 'ROE (%)', unit: 'percent', extendedOnly: false, pick: (r) => r.roe},
 ];
 
@@ -278,8 +362,21 @@ export class Cfo001A extends ScreenModel {
                 {type: 'value', name: '₫'},
             ],
             series: [
-                {name: 'ROIC (%)', type: 'line', yAxisIndex: 0, data: rows.map((r) => (r.missing ? null : r.roic)), connectNulls: false},
-                {name: 'WACC (%)', type: 'line', yAxisIndex: 0, data: rows.map(() => this.wacc), lineStyle: {type: 'dashed'}, symbol: 'none'},
+                {
+                    name: 'ROIC (%)',
+                    type: 'line',
+                    yAxisIndex: 0,
+                    data: rows.map((r) => (r.missing ? null : r.roic)),
+                    connectNulls: false
+                },
+                {
+                    name: 'WACC (%)',
+                    type: 'line',
+                    yAxisIndex: 0,
+                    data: rows.map(() => this.wacc),
+                    lineStyle: {type: 'dashed'},
+                    symbol: 'none'
+                },
                 {name: 'EVA (₫)', type: 'bar', yAxisIndex: 1, data: rows.map((r) => (r.missing ? null : r.eva))},
             ],
         };
@@ -314,7 +411,7 @@ export class Cfo001A extends ScreenModel {
                     costEquity: 0.12825,
                 },
             });
-            const raw = res.result ?? (res as {value?: number}).value;
+            const raw = res.result ?? (res as { value?: number }).value;
             if (res.supported !== false && typeof raw === 'number' && Number.isFinite(raw)) {
                 const pct = raw * 100;
                 if (Math.abs(pct - WACC_CANONICAL) < 0.05) {
@@ -355,7 +452,7 @@ export class Cfo001A extends ScreenModel {
                     equityMultiplier: k.heSoDonBay,
                 },
             });
-            const raw = res.result ?? (res as {value?: number}).value;
+            const raw = res.result ?? (res as { value?: number }).value;
             if (res.supported !== false && typeof raw === 'number' && Number.isFinite(raw)) {
                 this.beRoePct.value = raw * 100;
                 this.beRoeSource.value = 'evaluate #30';

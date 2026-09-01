@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 /**
  * DATA002_A — Pattern I + M1 · RULE 1.1 buttons-only · Import → DATA002_B
  */
@@ -22,8 +22,8 @@ function formatNumberPlain(v: number): string {
                     <nts-button text="Import JSON/Excel" @click="() => vm.openImportDialog()"/>
                     <nts-button text="Xem trước" @click="() => vm.previewData()"/>
                     <nts-button
-                        text="So với kỳ trước"
                         :variant="vm.showDelta ? 'primary' : 'default'"
+                        text="So với kỳ trước"
                         @click="() => vm.toggleCompare()"
                     />
                     <nts-button text="Tải bộ mẫu" @click="() => vm.downloadSampleTemplate()"/>
@@ -40,7 +40,7 @@ function formatNumberPlain(v: number): string {
             </div>
         </template>
 
-        <section class="data002-a-criteria uk-app-criteria-strip" aria-label="Kỳ báo cáo">
+        <section aria-label="Kỳ báo cáo" class="data002-a-criteria uk-app-criteria-strip">
             <div class="data002-a-criteria__field">
                 <nts-form-label text="Kỳ báo cáo"/>
                 <nts-combo-box
@@ -62,34 +62,38 @@ function formatNumberPlain(v: number): string {
             storage-key="data002-validate-banner"
         />
 
-        <nts-tab-panel v-model="vm.activeTab" :data-source="[...vm.tabs]" direction="vertical" class="data002-a-tabs">
+        <nts-tab-panel v-model="vm.activeTab" :data-source="[...vm.tabs]" class="data002-a-tabs" direction="vertical">
             <template v-if="vm.activeTab === 'flat'">
                 <section class="data002-a-section">
                     <h3 class="data002-a-section__title">Bộ chỉ tiêu phẳng ({{ vm.flatRows.length }} field)</h3>
                     <table class="data002-a-table app-fin-table">
                         <thead>
-                            <tr>
-                                <th>Mã</th>
-                                <th>Nhãn VN</th>
-                                <th class="data002-a-table__num">Giá trị</th>
-                                <th>Đơn vị</th>
-                                <th>Bắt buộc pack</th>
-                                <th>Nguồn cột</th>
-                                <th v-if="vm.showDelta">Δ% kỳ trước</th>
-                                <th>Lỗi</th>
-                            </tr>
+                        <tr>
+                            <th>Mã</th>
+                            <th>Nhãn VN</th>
+                            <th class="data002-a-table__num">Giá trị</th>
+                            <th>Đơn vị</th>
+                            <th>Bắt buộc pack</th>
+                            <th>Nguồn cột</th>
+                            <th v-if="vm.showDelta">Δ% kỳ trước</th>
+                            <th>Lỗi</th>
+                        </tr>
                         </thead>
                         <tbody>
-                            <tr v-for="row in vm.flatRows" :key="row.code" :class="{'data002-a-row--error': row.loiValidate}">
-                                <td>{{ row.code }}</td>
-                                <td>{{ row.nhanVN }}</td>
-                                <td class="data002-a-table__num">{{ formatNumberPlain(row.giaTri) }}</td>
-                                <td>{{ row.donVi }}</td>
-                                <td>{{ row.packBatBuoc }}</td>
-                                <td>{{ row.nguonCotFile }}</td>
-                                <td v-if="vm.showDelta">{{ row.deltaKyTruoc === null ? '—' : (row.deltaKyTruoc > 0 ? '+' : '') + row.deltaKyTruoc + '%' }}</td>
-                                <td>{{ row.loiValidate || '—' }}</td>
-                            </tr>
+                        <tr v-for="row in vm.flatRows" :key="row.code"
+                            :class="{'data002-a-row--error': row.loiValidate}">
+                            <td>{{ row.code }}</td>
+                            <td>{{ row.nhanVN }}</td>
+                            <td class="data002-a-table__num">{{ formatNumberPlain(row.giaTri) }}</td>
+                            <td>{{ row.donVi }}</td>
+                            <td>{{ row.packBatBuoc }}</td>
+                            <td>{{ row.nguonCotFile }}</td>
+                            <td v-if="vm.showDelta">{{
+                                    row.deltaKyTruoc === null ? '—' : (row.deltaKyTruoc > 0 ? '+' : '') + row.deltaKyTruoc + '%'
+                                }}
+                            </td>
+                            <td>{{ row.loiValidate || '—' }}</td>
+                        </tr>
                         </tbody>
                     </table>
                 </section>
@@ -98,7 +102,7 @@ function formatNumberPlain(v: number): string {
             <template v-else-if="vm.activeTab === 'b01'">
                 <section class="data002-a-section">
                     <h3 class="data002-a-section__title">B01 — Bảng cân đối kế toán (kỳ {{ vm.kyBaoCao }})</h3>
-                    <p class="data002-a-summary" :class="vm.b01Balanced ? 'is-ok' : 'is-error'">
+                    <p :class="vm.b01Balanced ? 'is-ok' : 'is-error'" class="data002-a-summary">
                         Tổng Tài sản: {{ formatMoney(vm.b01TongTS) }} — Tổng Nguồn vốn: {{ formatMoney(vm.b01TongNV) }}
                         {{ vm.b01Balanced ? '(khớp)' : '(LỆCH — kiểm tra lại)' }}
                     </p>
@@ -106,10 +110,10 @@ function formatNumberPlain(v: number): string {
                         <h4 class="data002-a-b01-group__title">{{ group.label }}</h4>
                         <table class="data002-a-table app-fin-table">
                             <tbody>
-                                <tr v-for="line in group.lines" :key="line.label">
-                                    <td>{{ line.label }}</td>
-                                    <td class="data002-a-table__num">{{ formatMoney(line.value) }}</td>
-                                </tr>
+                            <tr v-for="line in group.lines" :key="line.label">
+                                <td>{{ line.label }}</td>
+                                <td class="data002-a-table__num">{{ formatMoney(line.value) }}</td>
+                            </tr>
                             </tbody>
                         </table>
                     </div>
@@ -118,18 +122,20 @@ function formatNumberPlain(v: number): string {
 
             <template v-else-if="vm.activeTab === 'b02'">
                 <section class="data002-a-section">
-                    <h3 class="data002-a-section__title">B02 — Báo cáo kết quả hoạt động kinh doanh (kỳ {{ vm.kyBaoCao }})</h3>
+                    <h3 class="data002-a-section__title">B02 — Báo cáo kết quả hoạt động kinh doanh (kỳ {{
+                            vm.kyBaoCao
+                        }})</h3>
                     <table class="data002-a-table app-fin-table">
                         <tbody>
-                            <tr
-                                v-for="row in vm.b02Rows"
-                                :key="row.label"
-                                :class="{'data002-a-row--subtotal': row.isSubtotal, 'data002-a-row--error': row.loiValidate, 'data002-a-row--memo': row.isMemo}"
-                            >
-                                <td>{{ row.label }}</td>
-                                <td class="data002-a-table__num">{{ formatMoney(row.value) }}</td>
-                                <td>{{ row.loiValidate || '' }}</td>
-                            </tr>
+                        <tr
+                            v-for="row in vm.b02Rows"
+                            :key="row.label"
+                            :class="{'data002-a-row--subtotal': row.isSubtotal, 'data002-a-row--error': row.loiValidate, 'data002-a-row--memo': row.isMemo}"
+                        >
+                            <td>{{ row.label }}</td>
+                            <td class="data002-a-table__num">{{ formatMoney(row.value) }}</td>
+                            <td>{{ row.loiValidate || '' }}</td>
+                        </tr>
                         </tbody>
                     </table>
                 </section>
@@ -140,22 +146,23 @@ function formatNumberPlain(v: number): string {
                     <h3 class="data002-a-section__title">B03 — Lưu chuyển tiền tệ, gián tiếp (kỳ {{ vm.kyBaoCao }})</h3>
                     <table class="data002-a-table app-fin-table">
                         <tbody>
-                            <tr>
-                                <td>Tiền đầu kỳ</td>
-                                <td class="data002-a-table__num">{{ formatMoney(vm.b03Info.tienDauKy) }}</td>
-                            </tr>
-                            <tr v-for="row in vm.b03Info.rows" :key="row.label" :class="{'data002-a-row--memo': row.isMemo}">
-                                <td>{{ row.label }}</td>
-                                <td class="data002-a-table__num">{{ formatMoney(row.value) }}</td>
-                            </tr>
-                            <tr class="data002-a-row--subtotal">
-                                <td>Lưu chuyển tiền thuần trong kỳ</td>
-                                <td class="data002-a-table__num">{{ formatMoney(vm.b03LuuChuyenThuan) }}</td>
-                            </tr>
-                            <tr class="data002-a-row--subtotal">
-                                <td>Tiền cuối kỳ</td>
-                                <td class="data002-a-table__num">{{ formatMoney(vm.b03TienCuoiKy) }}</td>
-                            </tr>
+                        <tr>
+                            <td>Tiền đầu kỳ</td>
+                            <td class="data002-a-table__num">{{ formatMoney(vm.b03Info.tienDauKy) }}</td>
+                        </tr>
+                        <tr v-for="row in vm.b03Info.rows" :key="row.label"
+                            :class="{'data002-a-row--memo': row.isMemo}">
+                            <td>{{ row.label }}</td>
+                            <td class="data002-a-table__num">{{ formatMoney(row.value) }}</td>
+                        </tr>
+                        <tr class="data002-a-row--subtotal">
+                            <td>Lưu chuyển tiền thuần trong kỳ</td>
+                            <td class="data002-a-table__num">{{ formatMoney(vm.b03LuuChuyenThuan) }}</td>
+                        </tr>
+                        <tr class="data002-a-row--subtotal">
+                            <td>Tiền cuối kỳ</td>
+                            <td class="data002-a-table__num">{{ formatMoney(vm.b03TienCuoiKy) }}</td>
+                        </tr>
                         </tbody>
                     </table>
                     <p class="uk-app-form-row">

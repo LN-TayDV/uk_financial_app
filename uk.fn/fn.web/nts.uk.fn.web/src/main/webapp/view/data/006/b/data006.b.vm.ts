@@ -4,7 +4,7 @@
 import {Bean, ScreenModal} from '@common/screen';
 import {ref} from 'vue';
 
-export type Data006BResult = {imported: boolean; filename: string};
+export type Data006BResult = { imported: boolean; filename: string };
 
 @Bean({
     screenId: 'DATA006_B',
@@ -15,8 +15,11 @@ export type Data006BResult = {imported: boolean; filename: string};
 export class Data006B extends ScreenModal<Record<string, never>, Data006BResult> {
     readonly filename = ref('');
 
-    mount(): void {}
-    destroy(): void {}
+    mount(): void {
+    }
+
+    destroy(): void {
+    }
 
     proceedImport(): void {
         this.closeWith({imported: true, filename: this.filename.value});

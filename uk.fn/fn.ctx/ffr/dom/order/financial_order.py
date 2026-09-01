@@ -1,9 +1,9 @@
 """ffr.dom.order.FinancialOrder — FFR order aggregate root."""
 from __future__ import annotations
 
-from nts.arc.layer.dom.aggregate_root import AggregateRoot
 from ffr.dom.order.order_id import OrderId
 from ffr.dom.order.order_status import OrderStatus
+from nts.arc.layer.dom.aggregate_root import AggregateRoot
 
 
 class FinancialOrder(AggregateRoot):

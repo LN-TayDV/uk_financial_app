@@ -3,10 +3,10 @@ from __future__ import annotations
 
 from typing import Callable, List, Optional, Set
 
-from func.dom.formula.formula_catalog import FormulaCatalog
-from func.dom.formula.formula_module import FormulaModule
 from func.dom.formula.eval.formula_eval_spec import FormulaEvalSpec
 from func.dom.formula.eval.formula_evaluate_engine import FormulaEvaluateEngine
+from func.dom.formula.formula_catalog import FormulaCatalog
+from func.dom.formula.formula_module import FormulaModule
 from func.dom.formula.path.formula_data_source_kind import FormulaDataSourceKind
 from func.dom.formula.path.formula_path_param_hints import FormulaPathParamHints
 from func.dom.formula.path.formula_path_recursive_node import FormulaPathRecursiveNode
@@ -224,18 +224,18 @@ class FormulaPathEngine:
         if module in (FormulaModule.RISK_RETURN, FormulaModule.PORTFOLIO_MANAGEMENT):
             return FormulaDataSourceKind.STATISTICAL
         if module in (
-            FormulaModule.COST_OF_CAPITAL,
-            FormulaModule.BOND_VALUATION,
-            FormulaModule.STOCK_VALUATION,
-            FormulaModule.OPTIONS,
+                FormulaModule.COST_OF_CAPITAL,
+                FormulaModule.BOND_VALUATION,
+                FormulaModule.STOCK_VALUATION,
+                FormulaModule.OPTIONS,
         ):
             return FormulaDataSourceKind.MARKET
         if module in (
-            FormulaModule.FINANCIAL_STATEMENTS,
-            FormulaModule.FINANCIAL_RATIOS,
-            FormulaModule.WORKING_CAPITAL,
-            FormulaModule.CASH_FLOW_MANAGEMENT,
-            FormulaModule.CORPORATE_TAX,
+                FormulaModule.FINANCIAL_STATEMENTS,
+                FormulaModule.FINANCIAL_RATIOS,
+                FormulaModule.WORKING_CAPITAL,
+                FormulaModule.CASH_FLOW_MANAGEMENT,
+                FormulaModule.CORPORATE_TAX,
         ):
             return FormulaDataSourceKind.BCTC
         if module in (FormulaModule.VALUATION_MODELS, FormulaModule.CAPITAL_BUDGETING):

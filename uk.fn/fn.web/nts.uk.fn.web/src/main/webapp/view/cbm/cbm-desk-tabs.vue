@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 /**
  * Shared block-as-tab renderer for CBM catalog desks (cbm/002-006/a).
  *
@@ -22,11 +22,11 @@
  * and `:key="activeSheet"` forces a clean remount on tab switch instead of hot-swapping columns.
  */
 import {computed, ref, watch} from 'vue';
-import {fmtCatalogCell, type CatalogBlock} from './cbm-catalog';
+import {type CatalogBlock, fmtCatalogCell} from './cbm-catalog';
 
-type ChartOption = {id: string; title: string; sheet: string; option: Record<string, unknown>};
+type ChartOption = { id: string; title: string; sheet: string; option: Record<string, unknown> };
 
-const props = defineProps<{blocks: CatalogBlock[]; chartOptions?: ChartOption[]}>();
+const props = defineProps<{ blocks: CatalogBlock[]; chartOptions?: ChartOption[] }>();
 
 const activeSheet = ref<string>(props.blocks[0]?.sheet ?? '');
 watch(
@@ -116,7 +116,7 @@ function openChartModal(): void {
 
 <template>
     <nts-tab-panel v-model="activeSheet" :data-source="tabs" direction="vertical">
-        <div v-if="activeBlock" class="cbm-desk-block" :aria-label="activeBlock.sheet">
+        <div v-if="activeBlock" :aria-label="activeBlock.sheet" class="cbm-desk-block">
             <p v-if="chartsForActiveTab.length" class="cbm-desk-chart-triggers">
                 <nts-button
                     :text="
@@ -133,8 +133,8 @@ function openChartModal(): void {
 
     <table-chart-modal
         v-model="chartModalOpen"
-        :title="activeChart?.title ?? ''"
         :option="activeChart?.option ?? {}"
+        :title="activeChart?.title ?? ''"
         :width="880"
         chart-height="360px"
     >

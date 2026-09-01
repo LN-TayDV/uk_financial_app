@@ -2,28 +2,27 @@
 from __future__ import annotations
 
 from decimal import Decimal
-from typing import List, Mapping, Sequence
+from typing import List, Mapping
 
-from func.dom.formula.finance_math import FinanceMath
-from func.dom.formula.formula_catalog import FormulaCatalog
-from func.dom.formula.formula_errors import FormulaErrors
-from func.dom.formula.risk.risk_return_formulas import RiskReturnFormulas
 from func.dom.formula.capital.cost_of_capital_formulas import CostOfCapitalFormulas
-from func.dom.formula.leverage.capital_structure_formulas import CapitalStructureFormulas
-from func.dom.formula.working.working_capital_formulas import WorkingCapitalFormulas
-from func.dom.formula.options.options_formulas import OptionsFormulas
-from func.dom.formula.international.international_finance_formulas import InternationalFinanceFormulas
 from func.dom.formula.cashflow.cash_flow_management_formulas import CashFlowManagementFormulas
-from func.dom.formula.tax.corporate_tax_formulas import CorporateTaxFormulas
 from func.dom.formula.core.additional_corporate_finance_formulas import AdditionalCorporateFinanceFormulas
 from func.dom.formula.eval.formula_eval_flow_defaults import FormulaEvalFlowDefaults
+from func.dom.formula.eval.formula_eval_label import clean_parameter_label
 from func.dom.formula.eval.formula_eval_param_spec import FormulaEvalParamSpec
 from func.dom.formula.eval.formula_eval_spec import FormulaEvalSpec
-from func.dom.formula.eval.formula_eval_label import clean_parameter_label
 from func.dom.formula.eval.formula_evaluate_params import FormulaEvaluateParams
 from func.dom.formula.eval.formula_evaluate_request import FormulaEvaluateRequest
 from func.dom.formula.eval.formula_evaluate_response import FormulaEvaluateResponse
 from func.dom.formula.eval.formula_ui_phase import FormulaUiPhase
+from func.dom.formula.formula_catalog import FormulaCatalog
+from func.dom.formula.formula_errors import FormulaErrors
+from func.dom.formula.international.international_finance_formulas import InternationalFinanceFormulas
+from func.dom.formula.leverage.capital_structure_formulas import CapitalStructureFormulas
+from func.dom.formula.options.options_formulas import OptionsFormulas
+from func.dom.formula.risk.risk_return_formulas import RiskReturnFormulas
+from func.dom.formula.tax.corporate_tax_formulas import CorporateTaxFormulas
+from func.dom.formula.working.working_capital_formulas import WorkingCapitalFormulas
 
 p = FormulaEvaluateParams.p
 periods = FormulaEvaluateParams.periods
@@ -466,429 +465,501 @@ class FormulaEvaluatePhase2:
         match n:
             case 71:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("price1", "P1", "55"),
-                    FormulaEvaluatePhase2.paramSpec("price0", "P0", "50"),
-                    FormulaEvaluatePhase2.paramSpec("dividend", "D", "2"))
+                                                  FormulaEvaluatePhase2.paramSpec("price1", "P1", "55"),
+                                                  FormulaEvaluatePhase2.paramSpec("price0", "P0", "50"),
+                                                  FormulaEvaluatePhase2.paramSpec("dividend", "D", "2"))
             case 72:
-                return FormulaEvaluatePhase2.specTwoFlows(n, FormulaEvalFlowDefaults.PROBABILITIES, FormulaEvalFlowDefaults.RETURNS)
+                return FormulaEvaluatePhase2.specTwoFlows(n, FormulaEvalFlowDefaults.PROBABILITIES,
+                                                          FormulaEvalFlowDefaults.RETURNS)
             case 73:
-                return FormulaEvaluatePhase2.specTwoFlows(n, FormulaEvalFlowDefaults.PROBABILITIES, FormulaEvalFlowDefaults.RETURNS)
+                return FormulaEvaluatePhase2.specTwoFlows(n, FormulaEvalFlowDefaults.PROBABILITIES,
+                                                          FormulaEvalFlowDefaults.RETURNS)
             case 74:
                 return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("variance", "Variance", "0.0025"))
             case 75:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("stdDev", "param", "0.05"),
-                    FormulaEvaluatePhase2.paramSpec("expectedReturn", "E(R)", "0.10"))
+                                                  FormulaEvaluatePhase2.paramSpec("stdDev", "param", "0.05"),
+                                                  FormulaEvaluatePhase2.paramSpec("expectedReturn", "E(R)", "0.10"))
             case 76:
-                return FormulaEvalSpec.withFlowDefaults(n, [], True, True, True, False, FormulaEvalFlowDefaults.PROBABILITIES, FormulaEvalFlowDefaults.RETURNS, FormulaEvalFlowDefaults.MARKET_RETURNS)
+                return FormulaEvalSpec.withFlowDefaults(n, [], True, True, True, False,
+                                                        FormulaEvalFlowDefaults.PROBABILITIES,
+                                                        FormulaEvalFlowDefaults.RETURNS,
+                                                        FormulaEvalFlowDefaults.MARKET_RETURNS)
             case 77:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("covariance", "Cov", "0.001"),
-                    FormulaEvaluatePhase2.paramSpec("stdDevAsset", "ﾏナ", "0.05"),
-                    FormulaEvaluatePhase2.paramSpec("stdDevMarket", "ﾏノ", "0.15"))
+                                                  FormulaEvaluatePhase2.paramSpec("covariance", "Cov", "0.001"),
+                                                  FormulaEvaluatePhase2.paramSpec("stdDevAsset", "ﾏナ", "0.05"),
+                                                  FormulaEvaluatePhase2.paramSpec("stdDevMarket", "ﾏノ", "0.15"))
             case 78:
-                return FormulaEvaluatePhase2.specTwoFlows(n, FormulaEvalFlowDefaults.WEIGHTS_TWO, FormulaEvalFlowDefaults.RETURNS_TWO)
+                return FormulaEvaluatePhase2.specTwoFlows(n, FormulaEvalFlowDefaults.WEIGHTS_TWO,
+                                                          FormulaEvalFlowDefaults.RETURNS_TWO)
             case 79:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("weight1", "W1", "0.6"),
-                    FormulaEvaluatePhase2.paramSpec("weight2", "W2", "0.4"),
-                    FormulaEvaluatePhase2.paramSpec("variance1", "ﾏδｲ", "0.04"),
-                    FormulaEvaluatePhase2.paramSpec("variance2", "ﾏδｲ", "0.09"),
-                    FormulaEvaluatePhase2.paramSpec("covariance12", "Cov12", "0.006"))
+                                                  FormulaEvaluatePhase2.paramSpec("weight1", "W1", "0.6"),
+                                                  FormulaEvaluatePhase2.paramSpec("weight2", "W2", "0.4"),
+                                                  FormulaEvaluatePhase2.paramSpec("variance1", "ﾏδｲ", "0.04"),
+                                                  FormulaEvaluatePhase2.paramSpec("variance2", "ﾏδｲ", "0.09"),
+                                                  FormulaEvaluatePhase2.paramSpec("covariance12", "Cov12", "0.006"))
             case 80:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("covarianceWithMarket", "Cov(Ri,Rm)", "0.0015"),
-                    FormulaEvaluatePhase2.paramSpec("marketVariance", "Var(Rm)", "0.0225"))
+                                                  FormulaEvaluatePhase2.paramSpec("covarianceWithMarket", "Cov(Ri,Rm)",
+                                                                                  "0.0015"),
+                                                  FormulaEvaluatePhase2.paramSpec("marketVariance", "Var(Rm)",
+                                                                                  "0.0225"))
             case 81 | 87:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("riskFree", "Rf", "0.03"),
-                    FormulaEvaluatePhase2.paramSpec("beta", "ﾎｲ", "1.2"),
-                    FormulaEvaluatePhase2.paramSpec("marketReturn", "Rm", "0.10"))
+                                                  FormulaEvaluatePhase2.paramSpec("riskFree", "Rf", "0.03"),
+                                                  FormulaEvaluatePhase2.paramSpec("beta", "ﾎｲ", "1.2"),
+                                                  FormulaEvaluatePhase2.paramSpec("marketReturn", "Rm", "0.10"))
             case 82:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("portfolioReturn", "Rp", "0.12"),
-                    FormulaEvaluatePhase2.paramSpec("riskFree", "Rf", "0.03"),
-                    FormulaEvaluatePhase2.paramSpec("portfolioStdDev", "ﾏパ", "0.18"))
+                                                  FormulaEvaluatePhase2.paramSpec("portfolioReturn", "Rp", "0.12"),
+                                                  FormulaEvaluatePhase2.paramSpec("riskFree", "Rf", "0.03"),
+                                                  FormulaEvaluatePhase2.paramSpec("portfolioStdDev", "ﾏパ", "0.18"))
             case 83:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("interest", "Interest", "40"),
-                    FormulaEvaluatePhase2.paramSpec("marketValueDebt", "MV Debt", "500"))
+                                                  FormulaEvaluatePhase2.paramSpec("interest", "Interest", "40"),
+                                                  FormulaEvaluatePhase2.paramSpec("marketValueDebt", "MV Debt", "500"))
             case 84 | 193:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("costOfDebt", "Kd", "0.08"),
-                    FormulaEvaluatePhase2.paramSpec("taxRate", "T", "0.25"))
+                                                  FormulaEvaluatePhase2.paramSpec("costOfDebt", "Kd", "0.08"),
+                                                  FormulaEvaluatePhase2.paramSpec("taxRate", "T", "0.25"))
             case 85:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("preferredDividend", "Dp", "5"),
-                    FormulaEvaluatePhase2.paramSpec("preferredPrice", "Pp", "50"))
+                                                  FormulaEvaluatePhase2.paramSpec("preferredDividend", "Dp", "5"),
+                                                  FormulaEvaluatePhase2.paramSpec("preferredPrice", "Pp", "50"))
             case 86:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("dividend1", "D1", "2"),
-                    FormulaEvaluatePhase2.paramSpec("price0", "P0", "40"),
-                    FormulaEvaluatePhase2.paramSpec("growth", "g", "0.04"))
+                                                  FormulaEvaluatePhase2.paramSpec("dividend1", "D1", "2"),
+                                                  FormulaEvaluatePhase2.paramSpec("price0", "P0", "40"),
+                                                  FormulaEvaluatePhase2.paramSpec("growth", "g", "0.04"))
             case 88:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("weightDebt", "Wd", "0.30"),
-                    FormulaEvaluatePhase2.paramSpec("costDebt", "Kd", "0.06"),
-                    FormulaEvaluatePhase2.paramSpec("taxRate", "T", "0.25"),
-                    FormulaEvaluatePhase2.paramSpec("weightPreferred", "Wp", "0.10"),
-                    FormulaEvaluatePhase2.paramSpec("costPreferred", "Kp", "0.08"),
-                    FormulaEvaluatePhase2.paramSpec("weightEquity", "We", "0.60"),
-                    FormulaEvaluatePhase2.paramSpec("costEquity", "Ke", "0.12"))
+                                                  FormulaEvaluatePhase2.paramSpec("weightDebt", "Wd", "0.30"),
+                                                  FormulaEvaluatePhase2.paramSpec("costDebt", "Kd", "0.06"),
+                                                  FormulaEvaluatePhase2.paramSpec("taxRate", "T", "0.25"),
+                                                  FormulaEvaluatePhase2.paramSpec("weightPreferred", "Wp", "0.10"),
+                                                  FormulaEvaluatePhase2.paramSpec("costPreferred", "Kp", "0.08"),
+                                                  FormulaEvaluatePhase2.paramSpec("weightEquity", "We", "0.60"),
+                                                  FormulaEvaluatePhase2.paramSpec("costEquity", "Ke", "0.12"))
             case 89:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("leveredBeta", "ﾎｲL", "1.4"),
-                    FormulaEvaluatePhase2.paramSpec("taxRate", "T", "0.25"),
-                    FormulaEvaluatePhase2.paramSpec("debtToEquity", "D/E", "0.5"))
+                                                  FormulaEvaluatePhase2.paramSpec("leveredBeta", "ﾎｲL", "1.4"),
+                                                  FormulaEvaluatePhase2.paramSpec("taxRate", "T", "0.25"),
+                                                  FormulaEvaluatePhase2.paramSpec("debtToEquity", "D/E", "0.5"))
             case 90:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("unleveredBeta", "ﾎｲU", "1.1"),
-                    FormulaEvaluatePhase2.paramSpec("taxRate", "T", "0.25"),
-                    FormulaEvaluatePhase2.paramSpec("debtToEquity", "D/E", "0.5"))
+                                                  FormulaEvaluatePhase2.paramSpec("unleveredBeta", "ﾎｲU", "1.1"),
+                                                  FormulaEvaluatePhase2.paramSpec("taxRate", "T", "0.25"),
+                                                  FormulaEvaluatePhase2.paramSpec("debtToEquity", "D/E", "0.5"))
             case 91:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("percentChangeEbit", "%ﾎ忍BIT", "0.20"),
-                    FormulaEvaluatePhase2.paramSpec("percentChangeSales", "%ﾎ粘ales", "0.10"))
+                                                  FormulaEvaluatePhase2.paramSpec("percentChangeEbit", "%ﾎ忍BIT",
+                                                                                  "0.20"),
+                                                  FormulaEvaluatePhase2.paramSpec("percentChangeSales", "%ﾎ粘ales",
+                                                                                  "0.10"))
             case 92:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("percentChangeEps", "%ﾎ忍PS", "0.30"),
-                    FormulaEvaluatePhase2.paramSpec("percentChangeEbit", "%ﾎ忍BIT", "0.20"))
+                                                  FormulaEvaluatePhase2.paramSpec("percentChangeEps", "%ﾎ忍PS", "0.30"),
+                                                  FormulaEvaluatePhase2.paramSpec("percentChangeEbit", "%ﾎ忍BIT",
+                                                                                  "0.20"))
             case 93:
-                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("dol", "DOL", "2.0"), FormulaEvaluatePhase2.paramSpec("dfl", "DFL", "1.5"))
+                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("dol", "DOL", "2.0"),
+                                                  FormulaEvaluatePhase2.paramSpec("dfl", "DFL", "1.5"))
             case 94:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("netIncome", "NI", "100"),
-                    FormulaEvaluatePhase2.paramSpec("preferredDividends", "Pref div", "10"),
-                    FormulaEvaluatePhase2.paramSpec("sharesOutstanding", "Shares", "50"))
+                                                  FormulaEvaluatePhase2.paramSpec("netIncome", "NI", "100"),
+                                                  FormulaEvaluatePhase2.paramSpec("preferredDividends", "Pref div",
+                                                                                  "10"),
+                                                  FormulaEvaluatePhase2.paramSpec("sharesOutstanding", "Shares", "50"))
             case 95 | 191:
-                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("debt", "Debt", "500"), FormulaEvaluatePhase2.paramSpec("taxRate", "T", "0.25"))
+                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("debt", "Debt", "500"),
+                                                  FormulaEvaluatePhase2.paramSpec("taxRate", "T", "0.25"))
             case 96:
-                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("taxRate", "T", "0.25"), FormulaEvaluatePhase2.paramSpec("debt", "Debt", "500"))
+                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("taxRate", "T", "0.25"),
+                                                  FormulaEvaluatePhase2.paramSpec("debt", "Debt", "500"))
             case 97:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("inventoryPeriod", "Inv period", "60"),
-                    FormulaEvaluatePhase2.paramSpec("receivablePeriod", "AR period", "45"),
-                    FormulaEvaluatePhase2.paramSpec("payablePeriod", "AP period", "30"))
+                                                  FormulaEvaluatePhase2.paramSpec("inventoryPeriod", "Inv period",
+                                                                                  "60"),
+                                                  FormulaEvaluatePhase2.paramSpec("receivablePeriod", "AR period",
+                                                                                  "45"),
+                                                  FormulaEvaluatePhase2.paramSpec("payablePeriod", "AP period", "30"))
             case 98:
-                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("inventory", "Inventory", "100"), FormulaEvaluatePhase2.paramSpec("cogs", "COGS", "600"))
+                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("inventory", "Inventory", "100"),
+                                                  FormulaEvaluatePhase2.paramSpec("cogs", "COGS", "600"))
             case 99:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("accountsReceivable", "AR", "80"),
-                    FormulaEvaluatePhase2.paramSpec("sales", "Sales", "1000"))
+                                                  FormulaEvaluatePhase2.paramSpec("accountsReceivable", "AR", "80"),
+                                                  FormulaEvaluatePhase2.paramSpec("sales", "Sales", "1000"))
             case 100:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("accountsPayable", "AP", "50"),
-                    FormulaEvaluatePhase2.paramSpec("cogs", "COGS", "600"))
+                                                  FormulaEvaluatePhase2.paramSpec("accountsPayable", "AP", "50"),
+                                                  FormulaEvaluatePhase2.paramSpec("cogs", "COGS", "600"))
             case 101 | 185:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("currentAssets", "CA", "200"),
-                    FormulaEvaluatePhase2.paramSpec("currentLiabilities", "CL", "80"))
+                                                  FormulaEvaluatePhase2.paramSpec("currentAssets", "CA", "200"),
+                                                  FormulaEvaluatePhase2.paramSpec("currentLiabilities", "CL", "80"))
             case 102:
-                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("sales", "Sales", "1000"), FormulaEvaluatePhase2.paramSpec("nwc", "NWC", "120"))
+                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("sales", "Sales", "1000"),
+                                                  FormulaEvaluatePhase2.paramSpec("nwc", "NWC", "120"))
             case 103:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("demand", "D", "10000"),
-                    FormulaEvaluatePhase2.paramSpec("orderCost", "S", "50"),
-                    FormulaEvaluatePhase2.paramSpec("holdingCost", "H", "2"))
+                                                  FormulaEvaluatePhase2.paramSpec("demand", "D", "10000"),
+                                                  FormulaEvaluatePhase2.paramSpec("orderCost", "S", "50"),
+                                                  FormulaEvaluatePhase2.paramSpec("holdingCost", "H", "2"))
             case 104:
-                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("demand", "D", "100"), FormulaEvaluatePhase2.paramSpec("leadTime", "Lead time", "5"))
+                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("demand", "D", "100"),
+                                                  FormulaEvaluatePhase2.paramSpec("leadTime", "Lead time", "5"))
             case 105:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("fixedTransferCost", "F", "100"),
-                    FormulaEvaluatePhase2.paramSpec("totalCashNeed", "T", "500000"),
-                    FormulaEvaluatePhase2.paramSpec("opportunityCost", "i", "0.08"))
+                                                  FormulaEvaluatePhase2.paramSpec("fixedTransferCost", "F", "100"),
+                                                  FormulaEvaluatePhase2.paramSpec("totalCashNeed", "T", "500000"),
+                                                  FormulaEvaluatePhase2.paramSpec("opportunityCost", "i", "0.08"))
             case 106 | 107:
-                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("spot", "S", "50"), FormulaEvaluatePhase2.paramSpec("strike", "K", "45"))
+                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("spot", "S", "50"),
+                                                  FormulaEvaluatePhase2.paramSpec("strike", "K", "45"))
             case 108 | 109:
-                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("payoff", "Payoff", "5"), FormulaEvaluatePhase2.paramSpec("premium", "Premium", "3"))
+                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("payoff", "Payoff", "5"),
+                                                  FormulaEvaluatePhase2.paramSpec("premium", "Premium", "3"))
             case 110:
                 return FormulaEvaluatePhase2.specPeriods(n, "periods", "1",
-                    FormulaEvaluatePhase2.paramSpec("callPrice", "C", "6"),
-                    FormulaEvaluatePhase2.paramSpec("putPrice", "P", "2"),
-                    FormulaEvaluatePhase2.paramSpec("spot", "S", "50"),
-                    FormulaEvaluatePhase2.paramSpec("strike", "K", "45"),
-                    FormulaEvaluatePhase2.paramSpec("riskFreeRate", "r", "0.05"))
+                                                         FormulaEvaluatePhase2.paramSpec("callPrice", "C", "6"),
+                                                         FormulaEvaluatePhase2.paramSpec("putPrice", "P", "2"),
+                                                         FormulaEvaluatePhase2.paramSpec("spot", "S", "50"),
+                                                         FormulaEvaluatePhase2.paramSpec("strike", "K", "45"),
+                                                         FormulaEvaluatePhase2.paramSpec("riskFreeRate", "r", "0.05"))
             case 111:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("spot", "S", "50"),
-                    FormulaEvaluatePhase2.paramSpec("strike", "K", "50"),
-                    FormulaEvaluatePhase2.paramSpec("riskFreeRate", "r", "0.05"),
-                    FormulaEvaluatePhase2.paramSpec("upFactor", "u", "1.10"),
-                    FormulaEvaluatePhase2.paramSpec("downFactor", "d", "0.90"),
-                    FormulaEvaluatePhase2.paramSpec("riskNeutralProb", "q", "0.55"))
+                                                  FormulaEvaluatePhase2.paramSpec("spot", "S", "50"),
+                                                  FormulaEvaluatePhase2.paramSpec("strike", "K", "50"),
+                                                  FormulaEvaluatePhase2.paramSpec("riskFreeRate", "r", "0.05"),
+                                                  FormulaEvaluatePhase2.paramSpec("upFactor", "u", "1.10"),
+                                                  FormulaEvaluatePhase2.paramSpec("downFactor", "d", "0.90"),
+                                                  FormulaEvaluatePhase2.paramSpec("riskNeutralProb", "q", "0.55"))
             case 112:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("spot", "S", "42"),
-                    FormulaEvaluatePhase2.paramSpec("strike", "K", "40"),
-                    FormulaEvaluatePhase2.paramSpec("riskFreeRate", "r", "0.10"),
-                    FormulaEvaluatePhase2.paramSpec("timeToMaturity", "T", "0.5"),
-                    FormulaEvaluatePhase2.paramSpec("volatility", "param", "0.20"),
-                    FormulaEvaluatePhase2.paramSpec("dividendYield", "q", "0"))
+                                                  FormulaEvaluatePhase2.paramSpec("spot", "S", "42"),
+                                                  FormulaEvaluatePhase2.paramSpec("strike", "K", "40"),
+                                                  FormulaEvaluatePhase2.paramSpec("riskFreeRate", "r", "0.10"),
+                                                  FormulaEvaluatePhase2.paramSpec("timeToMaturity", "T", "0.5"),
+                                                  FormulaEvaluatePhase2.paramSpec("volatility", "param", "0.20"),
+                                                  FormulaEvaluatePhase2.paramSpec("dividendYield", "q", "0"))
             case 113:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("forwardRate", "F", "1.12"),
-                    FormulaEvaluatePhase2.paramSpec("spotRate", "S", "1.10"))
+                                                  FormulaEvaluatePhase2.paramSpec("forwardRate", "F", "1.12"),
+                                                  FormulaEvaluatePhase2.paramSpec("spotRate", "S", "1.10"))
             case 114:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("spotRate", "S", "1.10"),
-                    FormulaEvaluatePhase2.paramSpec("domesticRate", "id", "0.05"),
-                    FormulaEvaluatePhase2.paramSpec("foreignRate", "if", "0.03"))
+                                                  FormulaEvaluatePhase2.paramSpec("spotRate", "S", "1.10"),
+                                                  FormulaEvaluatePhase2.paramSpec("domesticRate", "id", "0.05"),
+                                                  FormulaEvaluatePhase2.paramSpec("foreignRate", "if", "0.03"))
             case 115:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("baseSpot", "S0", "1.00"),
-                    FormulaEvaluatePhase2.paramSpec("domesticInflation", "ﾏd", "0.03"),
-                    FormulaEvaluatePhase2.paramSpec("foreignInflation", "ﾏf", "0.01"))
+                                                  FormulaEvaluatePhase2.paramSpec("baseSpot", "S0", "1.00"),
+                                                  FormulaEvaluatePhase2.paramSpec("domesticInflation", "ﾏd", "0.03"),
+                                                  FormulaEvaluatePhase2.paramSpec("foreignInflation", "ﾏf", "0.01"))
             case 116:
-                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("rateAb", "A/B", "1.10"), FormulaEvaluatePhase2.paramSpec("rateBc", "B/C", "0.90"))
+                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("rateAb", "A/B", "1.10"),
+                                                  FormulaEvaluatePhase2.paramSpec("rateBc", "B/C", "0.90"))
             case 117:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("equity", "Equity", "800"),
-                    FormulaEvaluatePhase2.paramSpec("debt", "Debt", "300"),
-                    FormulaEvaluatePhase2.paramSpec("cash", "Cash", "100"))
+                                                  FormulaEvaluatePhase2.paramSpec("equity", "Equity", "800"),
+                                                  FormulaEvaluatePhase2.paramSpec("debt", "Debt", "300"),
+                                                  FormulaEvaluatePhase2.paramSpec("cash", "Cash", "100"))
             case 118:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("ebit", "EBIT", "150"),
-                    FormulaEvaluatePhase2.paramSpec("depreciation", "Dep", "30"),
-                    FormulaEvaluatePhase2.paramSpec("amortization", "Amort", "10"))
+                                                  FormulaEvaluatePhase2.paramSpec("ebit", "EBIT", "150"),
+                                                  FormulaEvaluatePhase2.paramSpec("depreciation", "Dep", "30"),
+                                                  FormulaEvaluatePhase2.paramSpec("amortization", "Amort", "10"))
             case 119 | 165:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("ebit", "EBIT", "150"),
-                    FormulaEvaluatePhase2.paramSpec("taxRate", "T", "0.25"),
-                    FormulaEvaluatePhase2.paramSpec("depreciation", "Dep", "30"),
-                    FormulaEvaluatePhase2.paramSpec("changeNwc", "ﾎ年WC", "10"),
-                    FormulaEvaluatePhase2.paramSpec("capex", "CapEx", "50"))
+                                                  FormulaEvaluatePhase2.paramSpec("ebit", "EBIT", "150"),
+                                                  FormulaEvaluatePhase2.paramSpec("taxRate", "T", "0.25"),
+                                                  FormulaEvaluatePhase2.paramSpec("depreciation", "Dep", "30"),
+                                                  FormulaEvaluatePhase2.paramSpec("changeNwc", "ﾎ年WC", "10"),
+                                                  FormulaEvaluatePhase2.paramSpec("capex", "CapEx", "50"))
             case 120 | 166:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("fcff", "FCFF", "100"),
-                    FormulaEvaluatePhase2.paramSpec("interest", "Interest", "20"),
-                    FormulaEvaluatePhase2.paramSpec("taxRate", "T", "0.25"),
-                    FormulaEvaluatePhase2.paramSpec("netBorrowing", "Net borrowing", "5"))
+                                                  FormulaEvaluatePhase2.paramSpec("fcff", "FCFF", "100"),
+                                                  FormulaEvaluatePhase2.paramSpec("interest", "Interest", "20"),
+                                                  FormulaEvaluatePhase2.paramSpec("taxRate", "T", "0.25"),
+                                                  FormulaEvaluatePhase2.paramSpec("netBorrowing", "Net borrowing", "5"))
             case 121:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("nopat", "NOPAT", "112.5"),
-                    FormulaEvaluatePhase2.paramSpec("capital", "Capital", "1000"),
-                    FormulaEvaluatePhase2.paramSpec("wacc", "WACC", "0.10"))
+                                                  FormulaEvaluatePhase2.paramSpec("nopat", "NOPAT", "112.5"),
+                                                  FormulaEvaluatePhase2.paramSpec("capital", "Capital", "1000"),
+                                                  FormulaEvaluatePhase2.paramSpec("wacc", "WACC", "0.10"))
             case 122 | 188:
-                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("ebit", "EBIT", "150"), FormulaEvaluatePhase2.paramSpec("taxRate", "T", "0.25"))
+                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("ebit", "EBIT", "150"),
+                                                  FormulaEvaluatePhase2.paramSpec("taxRate", "T", "0.25"))
             case 123:
-                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("equity", "Equity", "400"), FormulaEvaluatePhase2.paramSpec("shares", "Shares", "50"))
+                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("equity", "Equity", "400"),
+                                                  FormulaEvaluatePhase2.paramSpec("shares", "Shares", "50"))
             case 124:
-                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("price", "Price", "25"), FormulaEvaluatePhase2.paramSpec("shares", "Shares", "50"))
+                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("price", "Price", "25"),
+                                                  FormulaEvaluatePhase2.paramSpec("shares", "Shares", "50"))
             case 125:
-                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("peRatio", "P/E", "15"), FormulaEvaluatePhase2.paramSpec("growth", "g", "0.05"))
+                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("peRatio", "P/E", "15"),
+                                                  FormulaEvaluatePhase2.paramSpec("growth", "g", "0.05"))
             case 126:
-                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("debt", "Debt", "300"), FormulaEvaluatePhase2.paramSpec("assets", "Assets", "1000"))
+                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("debt", "Debt", "300"),
+                                                  FormulaEvaluatePhase2.paramSpec("assets", "Assets", "1000"))
             case 127:
-                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("debt", "Debt", "300"), FormulaEvaluatePhase2.paramSpec("equity", "Equity", "400"))
+                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("debt", "Debt", "300"),
+                                                  FormulaEvaluatePhase2.paramSpec("equity", "Equity", "400"))
             case 128:
-                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("ebit", "EBIT", "150"), FormulaEvaluatePhase2.paramSpec("interest", "Interest", "20"))
+                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("ebit", "EBIT", "150"),
+                                                  FormulaEvaluatePhase2.paramSpec("interest", "Interest", "20"))
             case 129:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("ebit", "EBIT", "150"),
-                    FormulaEvaluatePhase2.paramSpec("depreciation", "Dep", "30"),
-                    FormulaEvaluatePhase2.paramSpec("interest", "Interest", "20"))
+                                                  FormulaEvaluatePhase2.paramSpec("ebit", "EBIT", "150"),
+                                                  FormulaEvaluatePhase2.paramSpec("depreciation", "Dep", "30"),
+                                                  FormulaEvaluatePhase2.paramSpec("interest", "Interest", "20"))
             case 130:
-                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("sales", "Sales", "1000"), FormulaEvaluatePhase2.paramSpec("cogs", "COGS", "600"))
+                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("sales", "Sales", "1000"),
+                                                  FormulaEvaluatePhase2.paramSpec("cogs", "COGS", "600"))
             case 131:
-                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("netIncome", "NI", "80"), FormulaEvaluatePhase2.paramSpec("sales", "Sales", "1000"))
+                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("netIncome", "NI", "80"),
+                                                  FormulaEvaluatePhase2.paramSpec("sales", "Sales", "1000"))
             case 132:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("endingAssets", "Ending", "1100"),
-                    FormulaEvaluatePhase2.paramSpec("beginningAssets", "Beginning", "1000"))
+                                                  FormulaEvaluatePhase2.paramSpec("endingAssets", "Ending", "1100"),
+                                                  FormulaEvaluatePhase2.paramSpec("beginningAssets", "Beginning",
+                                                                                  "1000"))
             case 133:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("currentRevenue", "Current", "550"),
-                    FormulaEvaluatePhase2.paramSpec("priorRevenue", "Prior", "500"))
+                                                  FormulaEvaluatePhase2.paramSpec("currentRevenue", "Current", "550"),
+                                                  FormulaEvaluatePhase2.paramSpec("priorRevenue", "Prior", "500"))
             case 134:
                 return FormulaEvaluatePhase2.specPeriods(n, "periods", "2",
-                    FormulaEvaluatePhase2.paramSpec("endingValue", "Ending", "121"),
-                    FormulaEvaluatePhase2.paramSpec("beginningValue", "Beginning", "100"))
+                                                         FormulaEvaluatePhase2.paramSpec("endingValue", "Ending",
+                                                                                         "121"),
+                                                         FormulaEvaluatePhase2.paramSpec("beginningValue", "Beginning",
+                                                                                         "100"))
             case 135:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("nominalReturn", "Nominal", "0.08"),
-                    FormulaEvaluatePhase2.paramSpec("inflation", "Inflation", "0.03"))
+                                                  FormulaEvaluatePhase2.paramSpec("nominalReturn", "Nominal", "0.08"),
+                                                  FormulaEvaluatePhase2.paramSpec("inflation", "Inflation", "0.03"))
             case 136:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("realRate", "Real", "0.05"),
-                    FormulaEvaluatePhase2.paramSpec("inflation", "Inflation", "0.03"))
+                                                  FormulaEvaluatePhase2.paramSpec("realRate", "Real", "0.05"),
+                                                  FormulaEvaluatePhase2.paramSpec("inflation", "Inflation", "0.03"))
             case 137:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("fixedCost", "FC", "10000"),
-                    FormulaEvaluatePhase2.paramSpec("price", "P", "50"),
-                    FormulaEvaluatePhase2.paramSpec("variableCost", "VC", "30"))
+                                                  FormulaEvaluatePhase2.paramSpec("fixedCost", "FC", "10000"),
+                                                  FormulaEvaluatePhase2.paramSpec("price", "P", "50"),
+                                                  FormulaEvaluatePhase2.paramSpec("variableCost", "VC", "30"))
             case 138:
-                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("price", "P", "50"), FormulaEvaluatePhase2.paramSpec("variableCost", "VC", "30"))
+                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("price", "P", "50"),
+                                                  FormulaEvaluatePhase2.paramSpec("variableCost", "VC", "30"))
             case 139:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("fixedCost", "FC", "10000"),
-                    FormulaEvaluatePhase2.paramSpec("price", "P", "50"),
-                    FormulaEvaluatePhase2.paramSpec("variableCost", "VC", "30"),
-                    FormulaEvaluatePhase2.paramSpec("depreciationPerUnit", "D&A/unit", "5"))
+                                                  FormulaEvaluatePhase2.paramSpec("fixedCost", "FC", "10000"),
+                                                  FormulaEvaluatePhase2.paramSpec("price", "P", "50"),
+                                                  FormulaEvaluatePhase2.paramSpec("variableCost", "VC", "30"),
+                                                  FormulaEvaluatePhase2.paramSpec("depreciationPerUnit", "D&A/unit",
+                                                                                  "5"))
             case 140:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("marketValueEquity", "MVE", "500"),
-                    FormulaEvaluatePhase2.paramSpec("bookEquity", "Book", "400"))
+                                                  FormulaEvaluatePhase2.paramSpec("marketValueEquity", "MVE", "500"),
+                                                  FormulaEvaluatePhase2.paramSpec("bookEquity", "Book", "400"))
             case 141:
-                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("nopat", "NOPAT", "112.5"), FormulaEvaluatePhase2.paramSpec("capitalCharge", "Charge", "100"))
+                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("nopat", "NOPAT", "112.5"),
+                                                  FormulaEvaluatePhase2.paramSpec("capitalCharge", "Charge", "100"))
             case 142:
-                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("wacc", "WACC", "0.10"), FormulaEvaluatePhase2.paramSpec("investedCapital", "IC", "1000"))
+                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("wacc", "WACC", "0.10"),
+                                                  FormulaEvaluatePhase2.paramSpec("investedCapital", "IC", "1000"))
             case 143:
-                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("netIncome", "NI", "100"), FormulaEvaluatePhase2.paramSpec("dividends", "Dividends", "40"))
+                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("netIncome", "NI", "100"),
+                                                  FormulaEvaluatePhase2.paramSpec("dividends", "Dividends", "40"))
             case 144:
-                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("dividends", "Dividends", "40"), FormulaEvaluatePhase2.paramSpec("netIncome", "NI", "100"))
+                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("dividends", "Dividends", "40"),
+                                                  FormulaEvaluatePhase2.paramSpec("netIncome", "NI", "100"))
             case 145:
-                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("roa", "ROA", "0.08"), FormulaEvaluatePhase2.paramSpec("retentionRatio", "b", "0.60"))
+                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("roa", "ROA", "0.08"),
+                                                  FormulaEvaluatePhase2.paramSpec("retentionRatio", "b", "0.60"))
             case 146:
-                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("roe", "ROE", "0.15"), FormulaEvaluatePhase2.paramSpec("retentionRatio", "b", "0.60"))
+                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("roe", "ROE", "0.15"),
+                                                  FormulaEvaluatePhase2.paramSpec("retentionRatio", "b", "0.60"))
             case 147:
-                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("marketCap", "Mkt cap", "500"), FormulaEvaluatePhase2.paramSpec("sales", "Sales", "1000"))
+                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("marketCap", "Mkt cap", "500"),
+                                                  FormulaEvaluatePhase2.paramSpec("sales", "Sales", "1000"))
             case 148:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("enterpriseValue", "EV", "900"),
-                    FormulaEvaluatePhase2.paramSpec("ebitda", "EBITDA", "190"))
+                                                  FormulaEvaluatePhase2.paramSpec("enterpriseValue", "EV", "900"),
+                                                  FormulaEvaluatePhase2.paramSpec("ebitda", "EBITDA", "190"))
             case 149:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("marketValueAssets", "MV assets", "1200"),
-                    FormulaEvaluatePhase2.paramSpec("replacementCost", "Repl cost", "1000"))
+                                                  FormulaEvaluatePhase2.paramSpec("marketValueAssets", "MV assets",
+                                                                                  "1200"),
+                                                  FormulaEvaluatePhase2.paramSpec("replacementCost", "Repl cost",
+                                                                                  "1000"))
             case 150:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("actualReturn", "Actual", "0.14"),
-                    FormulaEvaluatePhase2.paramSpec("riskFree", "Rf", "0.03"),
-                    FormulaEvaluatePhase2.paramSpec("beta", "ﾎｲ", "1.2"),
-                    FormulaEvaluatePhase2.paramSpec("marketReturn", "Rm", "0.10"))
+                                                  FormulaEvaluatePhase2.paramSpec("actualReturn", "Actual", "0.14"),
+                                                  FormulaEvaluatePhase2.paramSpec("riskFree", "Rf", "0.03"),
+                                                  FormulaEvaluatePhase2.paramSpec("beta", "ﾎｲ", "1.2"),
+                                                  FormulaEvaluatePhase2.paramSpec("marketReturn", "Rm", "0.10"))
             case 160:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("grossReturn", "Gross", "0.15"),
-                    FormulaEvaluatePhase2.paramSpec("managementFeeRate", "Mgmt fee", "0.02"),
-                    FormulaEvaluatePhase2.paramSpec("incentiveFeeRate", "Incentive", "0.20"))
+                                                  FormulaEvaluatePhase2.paramSpec("grossReturn", "Gross", "0.15"),
+                                                  FormulaEvaluatePhase2.paramSpec("managementFeeRate", "Mgmt fee",
+                                                                                  "0.02"),
+                                                  FormulaEvaluatePhase2.paramSpec("incentiveFeeRate", "Incentive",
+                                                                                  "0.20"))
             case 161:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("cumulativeDistributions", "Distributions", "80"),
-                    FormulaEvaluatePhase2.paramSpec("paidInCapital", "Paid-in", "100"))
+                                                  FormulaEvaluatePhase2.paramSpec("cumulativeDistributions",
+                                                                                  "Distributions", "80"),
+                                                  FormulaEvaluatePhase2.paramSpec("paidInCapital", "Paid-in", "100"))
             case 162:
-                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("nav", "NAV", "130"), FormulaEvaluatePhase2.paramSpec("paidInCapital", "Paid-in", "100"))
+                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("nav", "NAV", "130"),
+                                                  FormulaEvaluatePhase2.paramSpec("paidInCapital", "Paid-in", "100"))
             case 163:
-                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("dpi", "DPI", "0.80"), FormulaEvaluatePhase2.paramSpec("rvpi", "RVPI", "1.30"))
+                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("dpi", "DPI", "0.80"),
+                                                  FormulaEvaluatePhase2.paramSpec("rvpi", "RVPI", "1.30"))
             case 164:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("spotPrice", "Spot", "100"),
-                    FormulaEvaluatePhase2.paramSpec("futuresPrice", "Futures", "98"))
+                                                  FormulaEvaluatePhase2.paramSpec("spotPrice", "Spot", "100"),
+                                                  FormulaEvaluatePhase2.paramSpec("futuresPrice", "Futures", "98"))
             case 167:
-                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("ocf", "OCF", "120"), FormulaEvaluatePhase2.paramSpec("currentLiabilities", "CL", "80"))
+                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("ocf", "OCF", "120"),
+                                                  FormulaEvaluatePhase2.paramSpec("currentLiabilities", "CL", "80"))
             case 168:
-                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("ocf", "OCF", "120"), FormulaEvaluatePhase2.paramSpec("sales", "Sales", "1000"))
+                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("ocf", "OCF", "120"),
+                                                  FormulaEvaluatePhase2.paramSpec("sales", "Sales", "1000"))
             case 169:
-                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("ocf", "OCF", "120"), FormulaEvaluatePhase2.paramSpec("totalDebt", "Debt", "300"))
+                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("ocf", "OCF", "120"),
+                                                  FormulaEvaluatePhase2.paramSpec("totalDebt", "Debt", "300"))
             case 170:
-                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("ocf", "OCF", "120"), FormulaEvaluatePhase2.paramSpec("interestPaid", "Interest", "20"))
+                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("ocf", "OCF", "120"),
+                                                  FormulaEvaluatePhase2.paramSpec("interestPaid", "Interest", "20"))
             case 171 | 184:
-                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("ocf", "OCF", "120"), FormulaEvaluatePhase2.paramSpec("netIncome", "NI", "80"))
+                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("ocf", "OCF", "120"),
+                                                  FormulaEvaluatePhase2.paramSpec("netIncome", "NI", "80"))
             case 172:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("liquidAssets", "Liquid", "200"),
-                    FormulaEvaluatePhase2.paramSpec("dailyCashOutflow", "Daily outflow", "10"))
+                                                  FormulaEvaluatePhase2.paramSpec("liquidAssets", "Liquid", "200"),
+                                                  FormulaEvaluatePhase2.paramSpec("dailyCashOutflow", "Daily outflow",
+                                                                                  "10"))
             case 173:
                 return FormulaEvaluatePhase2.specPeriods(n, "periods", "6",
-                    FormulaEvaluatePhase2.paramSpec("beginningCash", "Beginning", "500"),
-                    FormulaEvaluatePhase2.paramSpec("endingCash", "Ending", "200"))
+                                                         FormulaEvaluatePhase2.paramSpec("beginningCash", "Beginning",
+                                                                                         "500"),
+                                                         FormulaEvaluatePhase2.paramSpec("endingCash", "Ending", "200"))
             case 174:
-                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("cash", "Cash", "200"), FormulaEvaluatePhase2.paramSpec("monthlyBurnRate", "Burn/mo", "50"))
+                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("cash", "Cash", "200"),
+                                                  FormulaEvaluatePhase2.paramSpec("monthlyBurnRate", "Burn/mo", "50"))
             case 175:
-                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("ocf", "OCF", "120"), FormulaEvaluatePhase2.paramSpec("dividendsPaid", "Dividends", "30"))
+                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("ocf", "OCF", "120"),
+                                                  FormulaEvaluatePhase2.paramSpec("dividendsPaid", "Dividends", "30"))
             case 176:
-                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("capex", "CapEx", "60"), FormulaEvaluatePhase2.paramSpec("depreciation", "Dep", "30"))
+                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("capex", "CapEx", "60"),
+                                                  FormulaEvaluatePhase2.paramSpec("depreciation", "Dep", "30"))
             case 177:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("capex", "CapEx", "60"),
-                    FormulaEvaluatePhase2.paramSpec("changeNwc", "ﾎ年WC", "10"),
-                    FormulaEvaluatePhase2.paramSpec("ocf", "OCF", "120"))
+                                                  FormulaEvaluatePhase2.paramSpec("capex", "CapEx", "60"),
+                                                  FormulaEvaluatePhase2.paramSpec("changeNwc", "ﾎ年WC", "10"),
+                                                  FormulaEvaluatePhase2.paramSpec("ocf", "OCF", "120"))
             case 178:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("meanCashFlow", "ﾎｼ", "100"),
-                    FormulaEvaluatePhase2.paramSpec("stdDevCashFlow", "param", "20"),
-                    FormulaEvaluatePhase2.paramSpec("zScore", "z", "1.645"))
+                                                  FormulaEvaluatePhase2.paramSpec("meanCashFlow", "ﾎｼ", "100"),
+                                                  FormulaEvaluatePhase2.paramSpec("stdDevCashFlow", "param", "20"),
+                                                  FormulaEvaluatePhase2.paramSpec("zScore", "z", "1.645"))
             case 179:
-                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("totalDebt", "Debt", "300"), FormulaEvaluatePhase2.paramSpec("cash", "Cash", "100"))
+                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("totalDebt", "Debt", "300"),
+                                                  FormulaEvaluatePhase2.paramSpec("cash", "Cash", "100"))
             case 180:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("transactionCost", "F", "100"),
-                    FormulaEvaluatePhase2.paramSpec("cashFlowVariance", "ﾏδｲ", "400"),
-                    FormulaEvaluatePhase2.paramSpec("opportunityCost", "i", "0.10"))
+                                                  FormulaEvaluatePhase2.paramSpec("transactionCost", "F", "100"),
+                                                  FormulaEvaluatePhase2.paramSpec("cashFlowVariance", "ﾏδｲ", "400"),
+                                                  FormulaEvaluatePhase2.paramSpec("opportunityCost", "i", "0.10"))
             case 181:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("lowerLimit", "L", "10000"),
-                    FormulaEvaluatePhase2.paramSpec("spread", "h", "6000"))
+                                                  FormulaEvaluatePhase2.paramSpec("lowerLimit", "L", "10000"),
+                                                  FormulaEvaluatePhase2.paramSpec("spread", "h", "6000"))
             case 182:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("lowerLimit", "L", "10000"),
-                    FormulaEvaluatePhase2.paramSpec("spread", "h", "6000"))
+                                                  FormulaEvaluatePhase2.paramSpec("lowerLimit", "L", "10000"),
+                                                  FormulaEvaluatePhase2.paramSpec("spread", "h", "6000"))
             case 183:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("operatingCff", "OCF", "120"),
-                    FormulaEvaluatePhase2.paramSpec("investingCff", "ICF", "-60"),
-                    FormulaEvaluatePhase2.paramSpec("financingCff", "FCF", "-20"),
-                    FormulaEvaluatePhase2.paramSpec("changeInCash", "ﾎ任ash", "40"))
+                                                  FormulaEvaluatePhase2.paramSpec("operatingCff", "OCF", "120"),
+                                                  FormulaEvaluatePhase2.paramSpec("investingCff", "ICF", "-60"),
+                                                  FormulaEvaluatePhase2.paramSpec("financingCff", "FCF", "-20"),
+                                                  FormulaEvaluatePhase2.paramSpec("changeInCash", "ﾎ任ash", "40"))
             case 186:
-                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("taxes", "Taxes", "37.5"), FormulaEvaluatePhase2.paramSpec("pretaxIncome", "Pre-tax", "150"))
+                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("taxes", "Taxes", "37.5"),
+                                                  FormulaEvaluatePhase2.paramSpec("pretaxIncome", "Pre-tax", "150"))
             case 187:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("cashTaxes", "Cash taxes", "35"),
-                    FormulaEvaluatePhase2.paramSpec("pretaxIncome", "Pre-tax", "150"))
+                                                  FormulaEvaluatePhase2.paramSpec("cashTaxes", "Cash taxes", "35"),
+                                                  FormulaEvaluatePhase2.paramSpec("pretaxIncome", "Pre-tax", "150"))
             case 189:
-                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("interest", "Interest", "20"), FormulaEvaluatePhase2.paramSpec("taxRate", "T", "0.25"))
+                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("interest", "Interest", "20"),
+                                                  FormulaEvaluatePhase2.paramSpec("taxRate", "T", "0.25"))
             case 190:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("depreciation", "Dep", "30"),
-                    FormulaEvaluatePhase2.paramSpec("taxRate", "T", "0.25"))
+                                                  FormulaEvaluatePhase2.paramSpec("depreciation", "Dep", "30"),
+                                                  FormulaEvaluatePhase2.paramSpec("taxRate", "T", "0.25"))
             case 192:
                 return FormulaEvaluatePhase2.specPeriods(n, "periods", "10",
-                    FormulaEvaluatePhase2.paramSpec("taxRate", "T", "0.25"),
-                    FormulaEvaluatePhase2.paramSpec("debt", "Debt", "500"),
-                    FormulaEvaluatePhase2.paramSpec("costOfDebt", "Kd", "0.06"))
+                                                         FormulaEvaluatePhase2.paramSpec("taxRate", "T", "0.25"),
+                                                         FormulaEvaluatePhase2.paramSpec("debt", "Debt", "500"),
+                                                         FormulaEvaluatePhase2.paramSpec("costOfDebt", "Kd", "0.06"))
             case 194:
-                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("ebit", "EBIT", "150"), FormulaEvaluatePhase2.paramSpec("interest", "Interest", "20"))
+                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("ebit", "EBIT", "150"),
+                                                  FormulaEvaluatePhase2.paramSpec("interest", "Interest", "20"))
             case 195:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("taxableIncome", "Taxable", "130"),
-                    FormulaEvaluatePhase2.paramSpec("taxRate", "T", "0.25"))
+                                                  FormulaEvaluatePhase2.paramSpec("taxableIncome", "Taxable", "130"),
+                                                  FormulaEvaluatePhase2.paramSpec("taxRate", "T", "0.25"))
             case 196:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("netOperatingLoss", "NOL", "50"),
-                    FormulaEvaluatePhase2.paramSpec("taxRate", "T", "0.25"))
+                                                  FormulaEvaluatePhase2.paramSpec("netOperatingLoss", "NOL", "50"),
+                                                  FormulaEvaluatePhase2.paramSpec("taxRate", "T", "0.25"))
             case 197:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("bookTaxExpense", "Book tax", "37.5"),
-                    FormulaEvaluatePhase2.paramSpec("changeInDeferredTaxLiability", "ﾎ妊TL", "5"),
-                    FormulaEvaluatePhase2.paramSpec("changeInDeferredTaxAsset", "ﾎ妊TA", "2"))
+                                                  FormulaEvaluatePhase2.paramSpec("bookTaxExpense", "Book tax", "37.5"),
+                                                  FormulaEvaluatePhase2.paramSpec("changeInDeferredTaxLiability",
+                                                                                  "ﾎ妊TL", "5"),
+                                                  FormulaEvaluatePhase2.paramSpec("changeInDeferredTaxAsset", "ﾎ妊TA",
+                                                                                  "2"))
             case 198:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("dividend", "Dividend", "10"),
-                    FormulaEvaluatePhase2.paramSpec("dividendTaxRate", "Td", "0.15"))
+                                                  FormulaEvaluatePhase2.paramSpec("dividend", "Dividend", "10"),
+                                                  FormulaEvaluatePhase2.paramSpec("dividendTaxRate", "Td", "0.15"))
             case 199:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("corporateTaxRate", "Tc", "0.25"),
-                    FormulaEvaluatePhase2.paramSpec("personalEquityTaxRate", "Te", "0.20"),
-                    FormulaEvaluatePhase2.paramSpec("personalDebtTaxRate", "Td", "0.30"))
+                                                  FormulaEvaluatePhase2.paramSpec("corporateTaxRate", "Tc", "0.25"),
+                                                  FormulaEvaluatePhase2.paramSpec("personalEquityTaxRate", "Te",
+                                                                                  "0.20"),
+                                                  FormulaEvaluatePhase2.paramSpec("personalDebtTaxRate", "Td", "0.30"))
             case 200:
-                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("pvInterestTaxShields", "PV shields", "75"))
+                return FormulaEvaluatePhase2.spec(n,
+                                                  FormulaEvaluatePhase2.paramSpec("pvInterestTaxShields", "PV shields",
+                                                                                  "75"))
             case 201:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("gain", "Gain", "20"),
-                    FormulaEvaluatePhase2.paramSpec("capitalGainsTaxRate", "Tcg", "0.20"))
+                                                  FormulaEvaluatePhase2.paramSpec("gain", "Gain", "20"),
+                                                  FormulaEvaluatePhase2.paramSpec("capitalGainsTaxRate", "Tcg", "0.20"))
             case 202:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("salvageValue", "Salvage", "100"),
-                    FormulaEvaluatePhase2.paramSpec("bookValue", "Book", "60"),
-                    FormulaEvaluatePhase2.paramSpec("taxRate", "T", "0.25"))
+                                                  FormulaEvaluatePhase2.paramSpec("salvageValue", "Salvage", "100"),
+                                                  FormulaEvaluatePhase2.paramSpec("bookValue", "Book", "60"),
+                                                  FormulaEvaluatePhase2.paramSpec("taxRate", "T", "0.25"))
             case 203:
                 return FormulaEvaluatePhase2.spec(n,
-                    FormulaEvaluatePhase2.paramSpec("ebit", "EBIT", "150"),
-                    FormulaEvaluatePhase2.paramSpec("depreciation", "Dep", "30"),
-                    FormulaEvaluatePhase2.paramSpec("taxRate", "T", "0.25"))
+                                                  FormulaEvaluatePhase2.paramSpec("ebit", "EBIT", "150"),
+                                                  FormulaEvaluatePhase2.paramSpec("depreciation", "Dep", "30"),
+                                                  FormulaEvaluatePhase2.paramSpec("taxRate", "T", "0.25"))
             case 204:
-                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("taxableIncomeBracketRate", "Marginal rate", "0.25"))
+                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("taxableIncomeBracketRate",
+                                                                                     "Marginal rate", "0.25"))
             case 205:
-                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("cost", "Cost", "100"), FormulaEvaluatePhase2.paramSpec("markupRate", "Markup", "0.10"))
+                return FormulaEvaluatePhase2.spec(n, FormulaEvaluatePhase2.paramSpec("cost", "Cost", "100"),
+                                                  FormulaEvaluatePhase2.paramSpec("markupRate", "Markup", "0.10"))
             case _:
                 raise FormulaErrors.noSpec(n)
 
@@ -916,7 +987,8 @@ class FormulaEvaluatePhase2:
         return FormulaEvalSpec.of(n, list(params), True, False, False, False)
 
     @staticmethod
-    def specFlowsWithPeriod(n: int, periodKey: str, periodDefault: str, *params: FormulaEvalParamSpec) -> FormulaEvalSpec:
+    def specFlowsWithPeriod(n: int, periodKey: str, periodDefault: str,
+                            *params: FormulaEvalParamSpec) -> FormulaEvalSpec:
         all_params = list(params) + [FormulaEvalParamSpec(periodKey, "Periods", periodDefault)]
         return FormulaEvalSpec.of(n, all_params, True, False, False, True)
 
@@ -958,4 +1030,3 @@ class FormulaEvaluatePhase2:
         return FormulaEvalSpec.withFlowDefaults(
             n, extra, True, True, False, False, flow1, flow2, ""
         )
-

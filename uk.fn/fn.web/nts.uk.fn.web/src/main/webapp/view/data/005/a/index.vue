@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 /**
  * DATA005_A — RULE 1.1 buttons-only · chart→modal · CF-02 link RIGHT
  */
@@ -32,7 +32,7 @@ const chartOpen = ref(false);
             </div>
         </template>
 
-        <section class="data005-a-criteria" aria-label="Trạng thái">
+        <section aria-label="Trạng thái" class="data005-a-criteria">
             <p class="data005-a-criteria__meta">
                 Trạng thái: {{ vm.published ? 'Đã publish' : 'Nháp' }}
             </p>
@@ -66,8 +66,8 @@ const chartOpen = ref(false);
                         {key: 'status', header: 'Trạng thái'},
                     ]"
                     :data-source="vm.loans"
-                    primary-key="id"
                     height="260"
+                    primary-key="id"
                 />
                 <p v-else class="data005-a-empty">Chưa có lịch vay.</p>
             </div>
@@ -82,8 +82,8 @@ const chartOpen = ref(false);
                         {key: 'currency', header: 'Tiền tệ'},
                     ]"
                     :data-source="vm.recurring"
-                    primary-key="id"
                     height="260"
+                    primary-key="id"
                 />
                 <p v-else class="data005-a-empty">Chưa có chi định kỳ.</p>
             </div>
@@ -93,17 +93,17 @@ const chartOpen = ref(false);
             <h3 class="data005-a-section__title">Preview 13 tuần — Chi chắc</h3>
             <app-metric-strip-layout :columns="3">
                 <template #metrics>
-                    <app-metric-card label="Tổng chi chắc (13 tuần)" :value="formatMoneyCompact(vm.tongChiChac)"/>
-                    <app-metric-card label="Từ vay" :value="formatMoneyCompact(vm.tongTuVay)"/>
-                    <app-metric-card label="Từ định kỳ" :value="formatMoneyCompact(vm.tongTuDinhKy)"/>
+                    <app-metric-card :value="formatMoneyCompact(vm.tongChiChac)" label="Tổng chi chắc (13 tuần)"/>
+                    <app-metric-card :value="formatMoneyCompact(vm.tongTuVay)" label="Từ vay"/>
+                    <app-metric-card :value="formatMoneyCompact(vm.tongTuDinhKy)" label="Từ định kỳ"/>
                 </template>
             </app-metric-strip-layout>
         </section>
 
         <table-chart-modal
             v-model:open="chartOpen"
-            title="Preview 13 tuần — Chi chắc"
             :option="vm.preview13wChartOption"
+            title="Preview 13 tuần — Chi chắc"
         />
     </app-page-layout>
 </template>

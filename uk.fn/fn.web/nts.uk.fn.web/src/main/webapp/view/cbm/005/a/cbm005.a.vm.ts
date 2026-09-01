@@ -12,7 +12,7 @@
 import {Bean, defineScreenRegistration} from '@common/screen';
 import {computed, ref} from 'vue';
 import {CbmDomainDesk} from '../../cbm-domain-desk';
-import {resolveBlocks, type CatalogBlock, type CatalogRow} from '../../cbm-catalog';
+import {type CatalogBlock, type CatalogRow, resolveBlocks} from '../../cbm-catalog';
 import {postFormulaEvaluate} from '../../../func/001/a/finance-formulas/utils/finance-formula-api';
 
 const REG = defineScreenRegistration({
@@ -60,10 +60,8 @@ async function evalOrNull(
 @Bean(REG)
 export class Cbm005A extends CbmDomainDesk {
     readonly screenPath = 'cbm/005/a';
-
-    private readonly liveRatioRows = ref<Record<number, Array<number | null>> | null>(null);
     readonly ratioProvenanceNote = ref('Tỷ số — tính bằng Formula Evaluate (#11/12/14/16/18/22/25).');
-
+    private readonly liveRatioRows = ref<Record<number, Array<number | null>> | null>(null);
     readonly blocks = computed((): CatalogBlock[] => {
         const base = resolveBlocks(this.screenPath);
         const live = this.liveRatioRows.value;
@@ -119,12 +117,19 @@ export class Cbm005A extends CbmDomainDesk {
                 const avgEq = avgForRatio(equity, i);
                 const [curR, quickR, arT, invT, apT, pm, roe] = await Promise.all([
                     evalOrNull(11, {currentAssets: ca[i]!, currentLiabilities: cl[i]!}),
-                    evalOrNull(12, inv[i] != null ? {currentAssets: ca[i]!, inventory: inv[i]!, currentLiabilities: cl[i]!} : null),
+                    evalOrNull(12, inv[i] != null ? {
+                        currentAssets: ca[i]!,
+                        inventory: inv[i]!,
+                        currentLiabilities: cl[i]!
+                    } : null),
                     evalOrNull(16, s != null && ar[i] != null ? {sales: s, accountsReceivable: ar[i]!} : null),
                     evalOrNull(14, avgInv != null && cogs[i] != null ? {cogs: cogs[i]!, inventory: avgInv} : null),
                     evalOrNull(18, avgAp != null && cogs[i] != null ? {cogs: cogs[i]!, accountsPayable: avgAp} : null),
                     evalOrNull(22, s != null && netIncome[i] != null ? {netIncome: netIncome[i]!, sales: s} : null),
-                    evalOrNull(25, avgEq != null && netIncome[i] != null ? {netIncome: netIncome[i]!, equity: avgEq} : null),
+                    evalOrNull(25, avgEq != null && netIncome[i] != null ? {
+                        netIncome: netIncome[i]!,
+                        equity: avgEq
+                    } : null),
                 ]);
                 out[5].push(curR);
                 out[6].push(quickR);

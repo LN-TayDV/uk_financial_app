@@ -3,7 +3,6 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from nts.arc.layer.dom import AggregateRoot
 from ffr.dom.cashflow.cash_flow_amount import CashFlowAmount
 from ffr.dom.cashflow.series.cash_flow_category import CashFlowCategory
 from ffr.dom.cashflow.series.cash_flow_direction import CashFlowDirection
@@ -12,6 +11,7 @@ from ffr.dom.cashflow.series.cash_flow_series_entry import CashFlowSeriesEntry
 from ffr.dom.cashflow.series.cash_flow_series_granularity import (
     CashFlowSeriesGranularity,
 )
+from nts.arc.layer.dom import AggregateRoot
 
 
 @dataclass(frozen=True, slots=True)

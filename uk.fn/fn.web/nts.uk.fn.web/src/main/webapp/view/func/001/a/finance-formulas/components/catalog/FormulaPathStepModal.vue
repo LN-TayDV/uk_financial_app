@@ -5,10 +5,7 @@ import FormulaIdentityBlock from '@view/func/001/a/finance-formulas/components/i
 import FormulaPathInputNote from '@view/func/001/a/finance-formulas/components/catalog/FormulaPathInputNote.vue';
 import type {EnrichedPathStep} from '@view/func/001/a/finance-formulas/utils/formula-path-flow';
 import {pathInputKindCss} from '@view/func/001/a/finance-formulas/utils/formula-path-flow';
-import {
-    formatIdentityModalTitle,
-    paramIdentityLabel,
-} from '@view/func/001/a/finance-formulas/utils/formula-i18n-vi';
+import {formatIdentityModalTitle, paramIdentityLabel,} from '@view/func/001/a/finance-formulas/utils/formula-i18n-vi';
 
 defineOptions({name: 'FormulaPathStepModal'});
 

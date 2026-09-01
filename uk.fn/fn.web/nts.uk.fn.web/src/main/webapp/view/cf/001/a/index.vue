@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 /**
  * CF001_A — Pattern F hub · chart→Modal · RULE 1.1 buttons-only #actions · criteria strip
  */
@@ -30,20 +30,20 @@ const weeklyInOutChartOpen = ref(false);
 
         <table-chart-modal
             v-model="portfolioChartOpen"
-            title="Phân bổ số dư theo ngân hàng"
             :option="vm.portfolioChartOption"
             :width="880"
             chart-height="360px"
+            title="Phân bổ số dư theo ngân hàng"
         />
         <table-chart-modal
             v-model="weeklyInOutChartOpen"
-            title="Thu/Chi theo tuần (4 tuần gần nhất, tỷ đồng)"
             :option="vm.weeklyInOutChartOption"
             :width="880"
             chart-height="360px"
+            title="Thu/Chi theo tuần (4 tuần gần nhất, tỷ đồng)"
         />
 
-        <section class="cf001-a-criteria uk-app-criteria-strip" aria-label="Bộ lọc tiền mặt">
+        <section aria-label="Bộ lọc tiền mặt" class="cf001-a-criteria uk-app-criteria-strip">
             <div class="cf001-a-criteria__field">
                 <nts-form-label text="Loại tiền"/>
                 <nts-combo-box
@@ -66,67 +66,67 @@ const weeklyInOutChartOpen = ref(false);
         <p v-if="vm.dateRangeError" class="cf001-a-date-error">{{ vm.dateRangeError }}</p>
 
         <app-dashboard-layout :columns="1" :gap="16">
-        <app-dashboard-tile :span="1">
-            <nts-tab-panel v-model="vm.activeTab" :data-source="vm.tabs" direction="horizontal">
-                <!-- Tab: Tổng quan danh mục -->
-                <div v-if="vm.activeTab === 'portfolio'" class="cf001-a-panel">
-                    <app-metric-strip-layout :columns="2">
-                        <template #metrics>
-                            <app-metric-card
-                                label="Tổng số dư khả dụng"
-                                :value="formatMoneyCompact(vm.tongSoDuKhaDungDanhMuc)"
-                                tone="up"
-                            />
-                            <app-metric-card
-                                label="Dòng tiền thuần lũy kế (30N)"
-                                :value="formatMoneyCompact(vm.dongTienThuanLuyKeDanhMuc)"
-                                :tone="vm.dongTienThuanLuyKeDanhMuc >= 0 ? 'up' : 'down'"
-                            />
-                        </template>
-                    </app-metric-strip-layout>
-                </div>
+            <app-dashboard-tile :span="1">
+                <nts-tab-panel v-model="vm.activeTab" :data-source="vm.tabs" direction="horizontal">
+                    <!-- Tab: Tổng quan danh mục -->
+                    <div v-if="vm.activeTab === 'portfolio'" class="cf001-a-panel">
+                        <app-metric-strip-layout :columns="2">
+                            <template #metrics>
+                                <app-metric-card
+                                    :value="formatMoneyCompact(vm.tongSoDuKhaDungDanhMuc)"
+                                    label="Tổng số dư khả dụng"
+                                    tone="up"
+                                />
+                                <app-metric-card
+                                    :tone="vm.dongTienThuanLuyKeDanhMuc >= 0 ? 'up' : 'down'"
+                                    :value="formatMoneyCompact(vm.dongTienThuanLuyKeDanhMuc)"
+                                    label="Dòng tiền thuần lũy kế (30N)"
+                                />
+                            </template>
+                        </app-metric-strip-layout>
+                    </div>
 
-                <!-- Tab: tài khoản đang chọn -->
-                <div v-else-if="vm.selectedAccount" class="cf001-a-panel">
-                    <ui-notification
-                        v-if="vm.selectedAccount.feedError"
-                        :message="vm.selectedAccount.feedErrorMessage"
-                        :storage-key="`cf001-feed-${vm.selectedAccount.id}`"
-                    />
-                    <app-metric-strip-layout :columns="4">
-                        <template #metrics>
-                            <app-metric-card
-                                label="Số dư khả dụng"
-                                :value="formatMoneyCompact(vm.selectedAccount.tongSoDuKhaDung)"
-                                tone="up"
-                            />
-                            <app-metric-card
-                                label="Dòng tiền thuần lũy kế (30N)"
-                                :value="formatMoneyCompact(vm.selectedAccount.dongTienThuanLuyKe)"
-                                :tone="vm.selectedAccount.dongTienThuanLuyKe >= 0 ? 'up' : 'down'"
-                            />
-                            <app-metric-card
-                                label="Hệ số thanh toán nhanh"
-                                :value="vm.selectedAccount.heSoThanhToanNhanh.toFixed(2) + ' lần'"
-                                :tone="vm.selectedAccount.heSoThanhToanNhanh >= 1 ? 'up' : 'warn'"
-                            />
-                            <app-metric-card
-                                label="Hệ số tiền mặt"
-                                :value="vm.selectedAccount.heSoTienMat.toFixed(2) + ' lần'"
-                                tone="neutral"
-                            />
-                        </template>
-                    </app-metric-strip-layout>
+                    <!-- Tab: tài khoản đang chọn -->
+                    <div v-else-if="vm.selectedAccount" class="cf001-a-panel">
+                        <ui-notification
+                            v-if="vm.selectedAccount.feedError"
+                            :message="vm.selectedAccount.feedErrorMessage"
+                            :storage-key="`cf001-feed-${vm.selectedAccount.id}`"
+                        />
+                        <app-metric-strip-layout :columns="4">
+                            <template #metrics>
+                                <app-metric-card
+                                    :value="formatMoneyCompact(vm.selectedAccount.tongSoDuKhaDung)"
+                                    label="Số dư khả dụng"
+                                    tone="up"
+                                />
+                                <app-metric-card
+                                    :tone="vm.selectedAccount.dongTienThuanLuyKe >= 0 ? 'up' : 'down'"
+                                    :value="formatMoneyCompact(vm.selectedAccount.dongTienThuanLuyKe)"
+                                    label="Dòng tiền thuần lũy kế (30N)"
+                                />
+                                <app-metric-card
+                                    :tone="vm.selectedAccount.heSoThanhToanNhanh >= 1 ? 'up' : 'warn'"
+                                    :value="vm.selectedAccount.heSoThanhToanNhanh.toFixed(2) + ' lần'"
+                                    label="Hệ số thanh toán nhanh"
+                                />
+                                <app-metric-card
+                                    :value="vm.selectedAccount.heSoTienMat.toFixed(2) + ' lần'"
+                                    label="Hệ số tiền mặt"
+                                    tone="neutral"
+                                />
+                            </template>
+                        </app-metric-strip-layout>
 
-                    <div class="cf001-a-panel__toolbar">
+                        <div class="cf001-a-panel__toolbar">
                         <span class="cf001-a-panel__account">
                             {{ vm.selectedAccount.tenNganHang }} · {{ vm.selectedAccount.soTaiKhoanMasked }}
                         </span>
-                    </div>
+                        </div>
 
-                    <nts-grid-list
-                        v-if="vm.filteredTransactions.length > 0"
-                        :columns="[
+                        <nts-grid-list
+                            v-if="vm.filteredTransactions.length > 0"
+                            :columns="[
                             {key: 'ngayGiaoDich', header: 'Ngày GD'},
                             {key: 'noiDung', header: 'Nội dung'},
                             {key: 'soTienThu', header: 'Thu (₫)'},
@@ -134,64 +134,65 @@ const weeklyInOutChartOpen = ref(false);
                             {key: 'soDuSauGD', header: 'Số dư sau GD (₫)'},
                             {key: 'nguonSo', header: 'Nguồn số'},
                         ]"
-                        :data-source="vm.filteredTransactions"
-                        :rows="10"
-                        primary-key="ngayGiaoDich"
-                    />
-                    <p v-else class="cf001-a-empty">Không có giao dịch trong khoảng ngày đã chọn.</p>
-                </div>
+                            :data-source="vm.filteredTransactions"
+                            :rows="10"
+                            primary-key="ngayGiaoDich"
+                        />
+                        <p v-else class="cf001-a-empty">Không có giao dịch trong khoảng ngày đã chọn.</p>
+                    </div>
 
-                <!-- Tab: thêm tài khoản -->
-                <div v-if="vm.activeTab === 'add'" class="cf001-a-panel">
-                    <app-form-layout>
-                        <div class="cf001-a-field">
-                            <nts-form-label text="Ngân hàng" required/>
-                            <nts-combo-box
-                                v-model="vm.addForm.tenNganHang"
-                                :options="[
+                    <!-- Tab: thêm tài khoản -->
+                    <div v-if="vm.activeTab === 'add'" class="cf001-a-panel">
+                        <app-form-layout>
+                            <div class="cf001-a-field">
+                                <nts-form-label required text="Ngân hàng"/>
+                                <nts-combo-box
+                                    v-model="vm.addForm.tenNganHang"
+                                    :options="[
                                     {value: 'Vietcombank', text: 'Vietcombank'},
                                     {value: 'Techcombank', text: 'Techcombank'},
                                     {value: 'BIDV', text: 'BIDV'},
                                     {value: 'MB Bank', text: 'MB Bank'},
                                     {value: 'ACB', text: 'ACB'},
                                 ]"
-                                options-text="text"
-                                options-value="value"
-                            />
-                        </div>
-                        <div class="cf001-a-field">
-                            <nts-form-label text="Số tài khoản" required/>
-                            <nts-text-editor v-model="vm.addForm.soTaiKhoan"/>
-                        </div>
-                        <div class="cf001-a-field">
-                            <nts-form-label text="Chi nhánh"/>
-                            <nts-text-editor v-model="vm.addForm.chiNhanh"/>
-                        </div>
-                        <div class="cf001-a-field">
-                            <nts-form-label text="Loại tiền"/>
-                            <nts-combo-box
-                                v-model="vm.addForm.loaiTien"
-                                :options="[{value: 'VND', text: 'VND'}, {value: 'USD', text: 'USD'}]"
-                                options-text="text"
-                                options-value="value"
-                            />
-                        </div>
-                        <template #actions>
-                            <div class="fn-actions fn-actions--hub">
-                                <div class="fn-actions__main">
-                                    <nts-button text="Lưu và bắt đầu đồng bộ" variant="primary" @click="() => vm.saveNewAccount()"/>
-                                </div>
-                                <div class="fn-actions__support">
-                                    <nts-link-button :action="() => vm.goToFullConfig()">
-                                        Cấu hình đầy đủ tại Nguồn dữ liệu
-                                    </nts-link-button>
-                                </div>
+                                    options-text="text"
+                                    options-value="value"
+                                />
                             </div>
-                        </template>
-                    </app-form-layout>
-                </div>
-            </nts-tab-panel>
-        </app-dashboard-tile>
+                            <div class="cf001-a-field">
+                                <nts-form-label required text="Số tài khoản"/>
+                                <nts-text-editor v-model="vm.addForm.soTaiKhoan"/>
+                            </div>
+                            <div class="cf001-a-field">
+                                <nts-form-label text="Chi nhánh"/>
+                                <nts-text-editor v-model="vm.addForm.chiNhanh"/>
+                            </div>
+                            <div class="cf001-a-field">
+                                <nts-form-label text="Loại tiền"/>
+                                <nts-combo-box
+                                    v-model="vm.addForm.loaiTien"
+                                    :options="[{value: 'VND', text: 'VND'}, {value: 'USD', text: 'USD'}]"
+                                    options-text="text"
+                                    options-value="value"
+                                />
+                            </div>
+                            <template #actions>
+                                <div class="fn-actions fn-actions--hub">
+                                    <div class="fn-actions__main">
+                                        <nts-button text="Lưu và bắt đầu đồng bộ" variant="primary"
+                                                    @click="() => vm.saveNewAccount()"/>
+                                    </div>
+                                    <div class="fn-actions__support">
+                                        <nts-link-button :action="() => vm.goToFullConfig()">
+                                            Cấu hình đầy đủ tại Nguồn dữ liệu
+                                        </nts-link-button>
+                                    </div>
+                                </div>
+                            </template>
+                        </app-form-layout>
+                    </div>
+                </nts-tab-panel>
+            </app-dashboard-tile>
         </app-dashboard-layout>
     </app-page-layout>
 </template>

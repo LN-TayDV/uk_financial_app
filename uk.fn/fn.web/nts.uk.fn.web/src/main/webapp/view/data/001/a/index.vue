@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 /**
  * DATA001_A — Pattern A/K matrix hub · criteria strip · #actions 50|50
  */
@@ -14,10 +14,10 @@ const vm = getModel('DATA001_A');
                     <nts-button text="Tải bộ mẫu" @click="() => vm.downloadSamples()"/>
                     <nts-button text="Publish nháp tổng" @click="() => vm.publishDraft()"/>
                     <nts-button
-                        text="Chốt số kỳ"
-                        variant="primary"
                         :disabled="vm.hasBlockingCell"
                         :title="vm.hasBlockingCell ? 'Còn pack Thiếu/Lỗi — không thể chốt số kỳ' : ''"
+                        text="Chốt số kỳ"
+                        variant="primary"
                         @click="() => vm.confirmAndCloseCert()"
                     />
                 </div>
@@ -31,7 +31,7 @@ const vm = getModel('DATA001_A');
             </div>
         </template>
 
-        <section class="data001-a-criteria uk-app-criteria-strip" aria-label="Kỳ phân tích">
+        <section aria-label="Kỳ phân tích" class="data001-a-criteria uk-app-criteria-strip">
             <div class="data001-a-criteria__field">
                 <nts-form-label text="Kỳ phân tích"/>
                 <nts-combo-box
@@ -67,17 +67,21 @@ const vm = getModel('DATA001_A');
                             <span
                                 v-for="cell in pack.cells"
                                 :key="cell.nguon"
-                                class="data001-a-cell"
                                 :class="`data001-a-cell--${cell.trangThai === 'Đủ' ? 'ok' : cell.trangThai === 'Stale' ? 'stale' : 'bad'}`"
+                                class="data001-a-cell"
                             >
                                 <nts-link-button
                                     v-if="cell.targetScreenId"
                                     :action="() => vm.goToSource(cell.targetScreenId)"
                                 >
-                                    {{ cell.nguon }} {{ cell.trangThai === 'Đủ' ? '✓' : cell.trangThai === 'Stale' ? '⚠' : '✗' }}
+                                    {{
+                                        cell.nguon
+                                    }} {{ cell.trangThai === 'Đủ' ? '✓' : cell.trangThai === 'Stale' ? '⚠' : '✗' }}
                                 </nts-link-button>
                                 <span v-else :title="`${cell.nguon}: ${cell.trangThai}`">
-                                    {{ cell.nguon }} {{ cell.trangThai === 'Đủ' ? '✓' : cell.trangThai === 'Stale' ? '⚠' : '✗' }}
+                                    {{
+                                        cell.nguon
+                                    }} {{ cell.trangThai === 'Đủ' ? '✓' : cell.trangThai === 'Stale' ? '⚠' : '✗' }}
                                 </span>
                             </span>
                         </div>

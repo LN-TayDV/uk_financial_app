@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
-from typing import List, Optional, Pattern, Sequence, Tuple
+from typing import List, Optional, Pattern, Tuple
 
 from func.dom.formula.path.formula_data_source_kind import FormulaDataSourceKind
 

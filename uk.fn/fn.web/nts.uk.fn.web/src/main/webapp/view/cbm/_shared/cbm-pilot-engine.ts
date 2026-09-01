@@ -115,9 +115,9 @@ export function evalFormula(
 }
 
 export class CbmPilotEngine {
+    readonly bundle: PilotBundle;
     private cells = new Map<string, number>();
     private formulas: Record<string, string>;
-    readonly bundle: PilotBundle;
 
     constructor(bundle: PilotBundle) {
         this.bundle = bundle;
@@ -143,6 +143,46 @@ export class CbmPilotEngine {
         this.recomputeGrossMarginPct();
     }
 
+    metricSeries(metricId: string): number[] {
+        const m = this.bundle.metrics.find((x) => x.id === metricId);
+        if (!m) return [];
+        return m.series.map((p) => {
+            const key = `${m.sheet}!${p.a1}`;
+            const live = this.cells.get(key);
+            if (typeof live === 'number') return live;
+            return p.cached ?? NaN;
+        });
+    }
+
+    chartSeries(chartId: string): { labels: string[]; values: number[] } {
+        const m = this.bundle.chartMetrics.find((x) => x.id === chartId);
+        if (!m) return {labels: [], values: []};
+        return {
+            labels: m.series.map((p) => p.periodLabel),
+            values: m.series.map((p) => {
+                const key = `${m.sheet}!${p.a1}`;
+                return this.cells.get(key) ?? p.cached ?? NaN;
+            }),
+        };
+    }
+
+    /** Parity: GM% cells vs GM$/Revenue */
+    parityGrossMargin(): { ok: boolean; checked: number; maxAbsErr: number } {
+        const rev = this.metricSeries('product_revenue');
+        const gm = this.metricSeries('gross_margin_usd');
+        const pct = this.metricSeries('gross_margin_pct');
+        let maxAbsErr = 0;
+        let checked = 0;
+        for (let i = 0; i < pct.length; i++) {
+            if (!Number.isFinite(rev[i]) || !Number.isFinite(gm[i]) || rev[i] === 0) continue;
+            const expect = gm[i] / rev[i];
+            const err = Math.abs(expect - pct[i]);
+            maxAbsErr = Math.max(maxAbsErr, err);
+            checked++;
+        }
+        return {ok: maxAbsErr < 1e-6, checked, maxAbsErr};
+    }
+
     /** GM% [col] = GM$ [col] / Product Revenue [col] */
     private recomputeGrossMarginPct(): void {
         const rev = this.bundle.metrics.find((m) => m.id === 'product_revenue');
@@ -159,45 +199,5 @@ export class CbmPilotEngine {
                 this.cells.set(pctKey, g / r);
             }
         }
-    }
-
-    metricSeries(metricId: string): number[] {
-        const m = this.bundle.metrics.find((x) => x.id === metricId);
-        if (!m) return [];
-        return m.series.map((p) => {
-            const key = `${m.sheet}!${p.a1}`;
-            const live = this.cells.get(key);
-            if (typeof live === 'number') return live;
-            return p.cached ?? NaN;
-        });
-    }
-
-    chartSeries(chartId: string): {labels: string[]; values: number[]} {
-        const m = this.bundle.chartMetrics.find((x) => x.id === chartId);
-        if (!m) return {labels: [], values: []};
-        return {
-            labels: m.series.map((p) => p.periodLabel),
-            values: m.series.map((p) => {
-                const key = `${m.sheet}!${p.a1}`;
-                return this.cells.get(key) ?? p.cached ?? NaN;
-            }),
-        };
-    }
-
-    /** Parity: GM% cells vs GM$/Revenue */
-    parityGrossMargin(): {ok: boolean; checked: number; maxAbsErr: number} {
-        const rev = this.metricSeries('product_revenue');
-        const gm = this.metricSeries('gross_margin_usd');
-        const pct = this.metricSeries('gross_margin_pct');
-        let maxAbsErr = 0;
-        let checked = 0;
-        for (let i = 0; i < pct.length; i++) {
-            if (!Number.isFinite(rev[i]) || !Number.isFinite(gm[i]) || rev[i] === 0) continue;
-            const expect = gm[i] / rev[i];
-            const err = Math.abs(expect - pct[i]);
-            maxAbsErr = Math.max(maxAbsErr, err);
-            checked++;
-        }
-        return {ok: maxAbsErr < 1e-6, checked, maxAbsErr};
     }
 }

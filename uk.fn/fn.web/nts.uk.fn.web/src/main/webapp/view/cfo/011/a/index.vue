@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 /** Wave F · nts-t-grid SoT — capital history / exit / build-up · explain→dialog */
 import {reactive, watch} from 'vue';
 import {createTGridOptions, fmtNum, vmModel} from '@common/screen';
@@ -9,6 +9,7 @@ const explainOpen = vmModel(vm, 'explainOpen');
 const ROW_H = 30;
 const HEADER_H = 40;
 const HBAR = 18;
+
 function deskH(n: number): number {
     return ROW_H * Math.max(n, 1) + HEADER_H + HBAR;
 }
@@ -114,7 +115,7 @@ const exitGrid = reactive(
                 headerText: 'Cổ đông',
                 width: 160,
                 formatter: (v, row) => {
-                    const total = (row as {isTotal?: boolean})?.isTotal;
+                    const total = (row as { isTotal?: boolean })?.isTotal;
                     return total ? `${v} (tổng)` : String(v ?? '');
                 },
             },
@@ -212,13 +213,15 @@ watch(
             </div>
         </template>
 
-        <app-shell-dialog v-model="explainOpen" title="Giải thích Phương pháp Build-up (discount rate)" :width="720">
+        <app-shell-dialog v-model="explainOpen" :width="720" title="Giải thích Phương pháp Build-up (discount rate)">
             <div class="cfo011-a-explain">
-                <p>Discount rate từng vòng gọi vốn được đọc trực tiếp từ phương pháp build-up trong Excel gốc (Rf + phần bù rủi ro theo từng thành phần), không phải BA tự tính lại.</p>
+                <p>Discount rate từng vòng gọi vốn được đọc trực tiếp từ phương pháp build-up trong Excel gốc (Rf + phần
+                    bù rủi ro theo từng thành phần), không phải BA tự tính lại.</p>
                 <div class="uk-app-grid-host">
                     <nts-t-grid :options="buildUpGrid"/>
                 </div>
-                <p><strong>Xu hướng giảm dần theo vòng</strong> phản ánh đúng logic tài chính — rủi ro giảm khi công ty trưởng thành (75,5% → 48,0% → 25,0%).</p>
+                <p><strong>Xu hướng giảm dần theo vòng</strong> phản ánh đúng logic tài chính — rủi ro giảm khi công ty
+                    trưởng thành (75,5% → 48,0% → 25,0%).</p>
             </div>
             <template #actions>
                 <nts-button text="Đóng" variant="primary" @click="explainOpen = false"/>
@@ -228,10 +231,14 @@ watch(
         <template v-if="vm.hasData">
             <app-metric-strip-layout :columns="4">
                 <template #metrics>
-                    <app-metric-card label="Tổng vốn đã huy động" :value="formatUsd(vm.tongVonDaHuyDong)" tone="neutral"/>
-                    <app-metric-card label="Định giá vòng gần nhất (Vòng 2)" :value="formatUsd(vm.dinhGiaVongGanNhat)" tone="neutral"/>
-                    <app-metric-card label="Sở hữu Nhà sáng lập (sau Vòng 2)" :value="formatPercent(vm.soHuuNhaSangLap)" tone="up"/>
-                    <app-metric-card label="ROI danh mục tại Exit (giả định)" :value="formatRatio(vm.roiExitGiaDinh)" tone="up"/>
+                    <app-metric-card :value="formatUsd(vm.tongVonDaHuyDong)" label="Tổng vốn đã huy động"
+                                     tone="neutral"/>
+                    <app-metric-card :value="formatUsd(vm.dinhGiaVongGanNhat)" label="Định giá vòng gần nhất (Vòng 2)"
+                                     tone="neutral"/>
+                    <app-metric-card :value="formatPercent(vm.soHuuNhaSangLap)" label="Sở hữu Nhà sáng lập (sau Vòng 2)"
+                                     tone="up"/>
+                    <app-metric-card :value="formatRatio(vm.roiExitGiaDinh)" label="ROI danh mục tại Exit (giả định)"
+                                     tone="up"/>
                 </template>
             </app-metric-strip-layout>
 
@@ -242,11 +249,13 @@ watch(
                 </div>
                 <div class="cfo011-a-chart-row">
                     <div class="cfo011-a-chart-box">
-                        <p class="cfo011-a-chart-caption">Pha loãng sở hữu qua từng vòng — Sáng lập → Vòng 1 → Vòng 2</p>
+                        <p class="cfo011-a-chart-caption">Pha loãng sở hữu qua từng vòng — Sáng lập → Vòng 1 → Vòng
+                            2</p>
                         <nts-chart :option="vm.ownershipDilutionChartOption" height="300px" width="100%"/>
                     </div>
                     <div class="cfo011-a-chart-box">
-                        <p class="cfo011-a-chart-caption">Định giá công ty qua từng mốc (USD) — Exit là kịch bản giả định</p>
+                        <p class="cfo011-a-chart-caption">Định giá công ty qua từng mốc (USD) — Exit là kịch bản giả
+                            định</p>
                         <nts-chart :option="vm.valuationGrowthChartOption" height="300px" width="100%"/>
                     </div>
                 </div>

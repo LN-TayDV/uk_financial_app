@@ -1,8 +1,8 @@
 """ffr.infra.repository.order.InMemoryOrderRepository — dev in-memory store."""
 from __future__ import annotations
 
-from typing import Dict, Optional
 from threading import RLock
+from typing import Dict, Optional
 
 from ffr.dom.order.financial_order import FinancialOrder
 from ffr.dom.order.order_id import OrderId

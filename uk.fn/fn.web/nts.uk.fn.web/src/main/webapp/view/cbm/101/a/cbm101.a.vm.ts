@@ -40,7 +40,7 @@ export type AssumptionsBundle = {
     schemaVersion: string;
     groupOrder: string[];
     groupLabels: Record<string, string>;
-    counts: {total: number; live: number; frozen: number; excluded: number};
+    counts: { total: number; live: number; frozen: number; excluded: number };
     assumptions: Assumption[];
 };
 
@@ -49,25 +49,32 @@ type FilterMode = 'all' | 'live' | 'frozen';
 @Bean(REG)
 export class Cbm101A extends ScreenModel {
 
-    destroy(): void | Promise<void> {
-        throw new Error("Method not implemented.");
-    }
-
-    private readonly engine = new CbmPilotEngine(bundleJson as PilotBundle);
-    private readonly pilot = bundleJson as PilotBundle;
-    private readonly assumptionsBundle = assumptionsJson as AssumptionsBundle;
-
-    readonly assumptions = this.assumptionsBundle.assumptions.filter((a) => a.status !== 'excluded');
-    readonly counts = this.assumptionsBundle.counts;
-    readonly schema = this.assumptionsBundle.schemaVersion;
-
     readonly values = reactive<Record<string, number>>(
         Object.fromEntries(this.assumptions.map((a) => [a.id, a.value])),
     );
     readonly filter = ref<FilterMode>('all');
     readonly tick = ref(0);
     readonly persistNote = ref('');
-
+    readonly sourceNote =
+        'SET registry W11: 18 live drivers → topo DAG. Frozen = defaults (incl. 6 Excel formulas reclass E). Teaching excluded.';
+    private readonly engine = new CbmPilotEngine(bundleJson as PilotBundle);
+    private readonly pilot = bundleJson as PilotBundle;
+    readonly preview = computed(() => {
+        void this.tick.value;
+        return {
+            cash: this.engine.metricSeries('cf_ending_cash')[0],
+            niM12: this.engine.metricSeries('pnl_m_net_income')[11],
+            payrollM12: this.engine.metricSeries('pnl_m_payroll')[11],
+            tripM8: this.engine.metricSeries('pnl_m_trip')[7],
+            capRate: this.engine.metricSeries('val_cap_rate_r1')[0],
+            npv: this.engine.metricSeries('val_npv_r1')[0],
+            pilotSchema: this.pilot.schemaVersion ?? '—',
+        };
+    });
+    private readonly assumptionsBundle = assumptionsJson as AssumptionsBundle;
+    readonly assumptions = this.assumptionsBundle.assumptions.filter((a) => a.status !== 'excluded');
+    readonly counts = this.assumptionsBundle.counts;
+    readonly schema = this.assumptionsBundle.schemaVersion;
     readonly groups = computed(() => {
         const mode = this.filter.value;
         const map = new Map<string, Assumption[]>();
@@ -89,21 +96,9 @@ export class Cbm101A extends ScreenModel {
             }));
     });
 
-    readonly preview = computed(() => {
-        void this.tick.value;
-        return {
-            cash: this.engine.metricSeries('cf_ending_cash')[0],
-            niM12: this.engine.metricSeries('pnl_m_net_income')[11],
-            payrollM12: this.engine.metricSeries('pnl_m_payroll')[11],
-            tripM8: this.engine.metricSeries('pnl_m_trip')[7],
-            capRate: this.engine.metricSeries('val_cap_rate_r1')[0],
-            npv: this.engine.metricSeries('val_npv_r1')[0],
-            pilotSchema: this.pilot.schemaVersion ?? '—',
-        };
-    });
-
-    readonly sourceNote =
-        'SET registry W11: 18 live drivers → topo DAG. Frozen = defaults (incl. 6 Excel formulas reclass E). Teaching excluded.';
+    destroy(): void | Promise<void> {
+        throw new Error("Method not implemented.");
+    }
 
     setFilter(mode: FilterMode): void {
         this.filter.value = mode;
@@ -160,19 +155,6 @@ export class Cbm101A extends ScreenModel {
         }
     }
 
-    private restore(): void {
-        try {
-            const data = loadAssumptionValues();
-            if (!Object.keys(data).length) return;
-            for (const a of this.assumptions) {
-                if (typeof data[a.id] === 'number') this.values[a.id] = data[a.id];
-            }
-            this.persistNote.value = 'Đã khôi phục từ localStorage (đồng bộ cbm/001)';
-        } catch {
-            /* ignore */
-        }
-    }
-
     openLive(): void {
         navigateToScreenId('CBM001_A');
     }
@@ -185,9 +167,24 @@ export class Cbm101A extends ScreenModel {
         navigateToScreenId('CBM006_A');
     }
 
-    init(): void {}
+    init(): void {
+    }
+
     mount(): void {
         this.restore();
         this.apply();
+    }
+
+    private restore(): void {
+        try {
+            const data = loadAssumptionValues();
+            if (!Object.keys(data).length) return;
+            for (const a of this.assumptions) {
+                if (typeof data[a.id] === 'number') this.values[a.id] = data[a.id];
+            }
+            this.persistNote.value = 'Đã khôi phục từ localStorage (đồng bộ cbm/001)';
+        } catch {
+            /* ignore */
+        }
     }
 }

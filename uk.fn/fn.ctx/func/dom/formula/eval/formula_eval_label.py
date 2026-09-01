@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import re
 
-
 _CORRUPTED_JAPANESE_RANGES = (
     (0x3040, 0x30FF),  # Hiragana / Katakana
     (0x31F0, 0x31FF),  # Katakana extensions

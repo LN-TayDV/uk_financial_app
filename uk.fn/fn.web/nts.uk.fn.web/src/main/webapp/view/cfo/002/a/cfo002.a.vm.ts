@@ -12,12 +12,9 @@
  * nhầm "An toàn". Ngưỡng Covenant PHẢI khớp `fn-cfo-102` (SET-CFO-02): ICR min≥3,0, Nợ/EBITDA
  * max≤3,5, DSCR min≥1,25; LGD 35% (Vietcombank — NH chính, đồng bộ `fn-cfo-103`).
  */
-import {Bean, ScreenModel, defineScreenRegistration, navigateToScreenId} from '@common/screen';
+import {Bean, defineScreenRegistration, navigateToScreenId, ScreenModel} from '@common/screen';
 import {computed, ref} from 'vue';
-import {
-    formatRequestError,
-    postFormulaEvaluate,
-} from '../../../func/001/a/finance-formulas/utils/finance-formula-api';
+import {formatRequestError, postFormulaEvaluate,} from '../../../func/001/a/finance-formulas/utils/finance-formula-api';
 
 export type Cfo002Tab = 'zscore' | 'covenant';
 export type Cfo002BoTrongSo = 'z2' | 'z1';
@@ -50,7 +47,7 @@ const DSCR_TOI_THIEU = 1.25;
 const LGD_VCB = 35; // % — Vietcombank, tyLeTonThatVoNo từ fn-cfo-102
 
 // Chuỗi Z 12Q canonical (BA §10) — 2023-Q3 → 2026-Q2, giảm dần, chuyển vùng tại 2025-Q1
-const Z_CANONICAL: {period: string; z: number}[] = [
+const Z_CANONICAL: { period: string; z: number }[] = [
     {period: '2023-Q3', z: 3.35},
     {period: '2023-Q4', z: 3.28},
     {period: '2024-Q1', z: 3.2},
@@ -158,8 +155,20 @@ export class Cfo002A extends ScreenModel {
         yAxis: {type: 'value', name: 'Z'},
         series: [
             {name: 'Z-Score', type: 'line', data: this.zRows.map((r) => r.z), smooth: true, areaStyle: {opacity: 0.08}},
-            {name: 'Ngưỡng An toàn', type: 'line', data: this.zRows.map(() => NGUONG_AN_TOAN), lineStyle: {type: 'dashed'}, symbol: 'none'},
-            {name: 'Ngưỡng Nguy hiểm', type: 'line', data: this.zRows.map(() => NGUONG_NGUY_HIEM), lineStyle: {type: 'dashed'}, symbol: 'none'},
+            {
+                name: 'Ngưỡng An toàn',
+                type: 'line',
+                data: this.zRows.map(() => NGUONG_AN_TOAN),
+                lineStyle: {type: 'dashed'},
+                symbol: 'none'
+            },
+            {
+                name: 'Ngưỡng Nguy hiểm',
+                type: 'line',
+                data: this.zRows.map(() => NGUONG_NGUY_HIEM),
+                lineStyle: {type: 'dashed'},
+                symbol: 'none'
+            },
         ],
     }));
 
@@ -204,7 +213,7 @@ export class Cfo002A extends ScreenModel {
                 formulaNumber: 261,
                 params: {distanceToDefault: this.mertonDD.value},
             });
-            const raw = res.result ?? (res as {value?: number}).value;
+            const raw = res.result ?? (res as { value?: number }).value;
             if (res.supported !== false && typeof raw === 'number' && Number.isFinite(raw)) {
                 this.beMertonPdPct.value = raw * 100;
                 this.beMertonNote.value = 'MertonPD ← evaluate #261';

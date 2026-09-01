@@ -57,7 +57,7 @@ export interface Gov001AuditEntry {
 export interface Gov001BulkResult {
     jobId: string;
     succeeded: string[];
-    failed: {periodId: string; reason: string}[];
+    failed: { periodId: string; reason: string }[];
 }
 
 const GOV001_A_REG = defineScreenRegistration({
@@ -68,7 +68,7 @@ const GOV001_A_REG = defineScreenRegistration({
 // Không hiện mã công thức "#NN" trần trụi cạnh tên KPI — án lệ đã fix ở fn-cf-001 (HeSoThanhToanNhanh #12)
 const KPI_FREEZE_LIST = ['ROE', 'Z-Score (nguy cơ phá sản)', 'DSO', 'DPO', 'Khả năng thanh toán hiện hành', 'WACC', 'CCC'];
 
-const CHECKLIST_LABELS: {key: keyof Pick<Gov001PeriodRow, 'bctc' | 'arAp' | 'nh' | 'wacc'>; label: string}[] = [
+const CHECKLIST_LABELS: { key: keyof Pick<Gov001PeriodRow, 'bctc' | 'arAp' | 'nh' | 'wacc'>; label: string }[] = [
     {key: 'bctc', label: 'BCTC đủ Dupont/Z'},
     {key: 'arAp', label: 'AR/AP'},
     {key: 'nh', label: 'NH cân tổng'},
@@ -145,7 +145,13 @@ export class Gov001A extends ScreenModel {
     readonly periodOptions = [...this.periodMatrix.value].reverse().map((r) => ({value: r.periodId, text: r.periodId}));
     readonly certifications = ref<Record<string, Gov001Certification>>(buildCertifications(this.periodMatrix.value));
     readonly auditLog = ref<Gov001AuditEntry[]>([
-        {periodId: '2025-Q4', action: 'Chốt', user: 'Nguyễn Văn A (KTT)', at: '2026-04-05 09:12', note: 'CERT-2025Q4-001'},
+        {
+            periodId: '2025-Q4',
+            action: 'Chốt',
+            user: 'Nguyễn Văn A (KTT)',
+            at: '2026-04-05 09:12',
+            note: 'CERT-2025Q4-001'
+        },
     ]);
 
     readonly activeTab = ref<'single' | 'wizard'>('single');
@@ -253,42 +259,6 @@ export class Gov001A extends ScreenModel {
     destroy(): void {
     }
 
-    /**
-     * Phase 0 connection fix — reads REAL certification status from InsightService
-     * (`POST ctx/func/insight/periods`) and overlays it onto the local display map for every
-     * period the real backend actually has. Periods absent from the real store (e.g. this
-     * screen's mock 2024-Q1/Q2, which InsightService's seed data doesn't cover) are left as
-     * local-only "Nháp" — `hasRealBackendData` tells the template which case it's looking at,
-     * so the UI never claims a real status it doesn't have.
-     */
-    private async loadRealPeriods(): Promise<void> {
-        this.realStatusLoading.value = true;
-        this.realStatusError.value = null;
-        try {
-            const periods = await governanceApi.fetchRealPeriods();
-            const map: Record<string, RealPeriodStatus> = {};
-            for (const p of periods) map[p.periodId] = p;
-            this.realPeriods.value = map;
-            const updates: Record<string, Gov001Certification> = {...this.certifications.value};
-            for (const p of periods) {
-                // p.certStatus IS already the Vietnamese display label (InsightService's own
-                // _labelCert()) — use it directly, do not re-map from an assumed raw enum.
-                updates[p.periodId] = {
-                    status: p.certStatus,
-                    certId: updates[p.periodId]?.certId,
-                    certifiedBy: p.certifiedBy ?? undefined,
-                    certifiedAt: p.certifiedAt ?? undefined,
-                    sources: updates[p.periodId]?.sources ?? buildSources(p.periodId),
-                };
-            }
-            this.certifications.value = updates;
-        } catch (e) {
-            this.realStatusError.value = formatGovRequestError(e);
-        } finally {
-            this.realStatusLoading.value = false;
-        }
-    }
-
     setTab(tab: 'single' | 'wizard'): void {
         this.activeTab.value = tab;
     }
@@ -333,7 +303,13 @@ export class Gov001A extends ScreenModel {
                     sources: this.certifications.value[periodId]?.sources ?? buildSources(periodId),
                 },
             };
-            this.auditLog.value = [...this.auditLog.value, {periodId, action: 'Chốt', user: 'Bạn (KTT)', at, note: certId}];
+            this.auditLog.value = [...this.auditLog.value, {
+                periodId,
+                action: 'Chốt',
+                user: 'Bạn (KTT)',
+                at,
+                note: certId
+            }];
             await this.loadRealPeriods();
             await getDialogService().info({message: `Đã chốt kỳ ${periodId} (xác nhận thật từ backend) — ${certId}`});
         } catch (e) {
@@ -386,7 +362,13 @@ export class Gov001A extends ScreenModel {
                 }
                 // Apply directly (ground truth) — see certifySingle/runBulkCertify's identical fix.
                 this.certifications.value = {...this.certifications.value, [periodId]: {...current, status: 'Mở lại'}};
-                this.auditLog.value = [...this.auditLog.value, {periodId, action: 'Mở lại', user: 'Bạn (KTT)', at, note: reason}];
+                this.auditLog.value = [...this.auditLog.value, {
+                    periodId,
+                    action: 'Mở lại',
+                    user: 'Bạn (KTT)',
+                    at,
+                    note: reason
+                }];
                 this.showReopenPanel.value = false;
                 await this.loadRealPeriods();
                 await getDialogService().info({message: `Đã mở lại kỳ ${periodId} (xác nhận thật từ backend). KPI trở lại trạng thái nháp.`});
@@ -407,7 +389,13 @@ export class Gov001A extends ScreenModel {
             this.certifications.value = bulkUpdates;
             this.auditLog.value = [
                 ...this.auditLog.value,
-                ...reopened.map((periodId) => ({periodId, action: 'Mở lại' as const, user: 'Bạn (KTT)', at, note: reason})),
+                ...reopened.map((periodId) => ({
+                    periodId,
+                    action: 'Mở lại' as const,
+                    user: 'Bạn (KTT)',
+                    at,
+                    note: reason
+                })),
             ];
             this.showReopenPanel.value = false;
             await this.loadRealPeriods();
@@ -441,10 +429,10 @@ export class Gov001A extends ScreenModel {
         const result = this.lastBulkResult.value;
         const content = result
             ? [
-                  `Biên bản chốt dải kỳ — ${result.jobId}`,
-                  `Đã chốt: ${result.succeeded.join(', ') || 'không có'}`,
-                  `Lỗi: ${result.failed.map((f) => `${f.periodId} (${f.reason})`).join('; ') || 'không có'}`,
-              ].join('\n')
+                `Biên bản chốt dải kỳ — ${result.jobId}`,
+                `Đã chốt: ${result.succeeded.join(', ') || 'không có'}`,
+                `Lỗi: ${result.failed.map((f) => `${f.periodId} (${f.reason})`).join('; ') || 'không có'}`,
+            ].join('\n')
             : `Biên bản dải kỳ ${this.bulkFrom.value} → ${this.bulkTo.value} (chưa chạy job)`;
         downloadTextFile(`gov-01-bien-ban-dai-${this.bulkFrom.value}-${this.bulkTo.value}.txt`, content);
     }
@@ -516,7 +504,13 @@ export class Gov001A extends ScreenModel {
             this.certifications.value = certUpdates;
             this.auditLog.value = [
                 ...this.auditLog.value,
-                ...result.succeeded.map((periodId) => ({periodId, action: 'Chốt hàng loạt' as const, user: 'Bạn (KTT)', at, note: jobId})),
+                ...result.succeeded.map((periodId) => ({
+                    periodId,
+                    action: 'Chốt hàng loạt' as const,
+                    user: 'Bạn (KTT)',
+                    at,
+                    note: jobId
+                })),
             ];
             await this.loadRealPeriods();
             const message =
@@ -529,6 +523,42 @@ export class Gov001A extends ScreenModel {
             await getDialogService().alertError({message: `Lỗi gọi API chốt hàng loạt: ${this.actionError.value}`});
         } finally {
             this.actionLoading.value = false;
+        }
+    }
+
+    /**
+     * Phase 0 connection fix — reads REAL certification status from InsightService
+     * (`POST ctx/func/insight/periods`) and overlays it onto the local display map for every
+     * period the real backend actually has. Periods absent from the real store (e.g. this
+     * screen's mock 2024-Q1/Q2, which InsightService's seed data doesn't cover) are left as
+     * local-only "Nháp" — `hasRealBackendData` tells the template which case it's looking at,
+     * so the UI never claims a real status it doesn't have.
+     */
+    private async loadRealPeriods(): Promise<void> {
+        this.realStatusLoading.value = true;
+        this.realStatusError.value = null;
+        try {
+            const periods = await governanceApi.fetchRealPeriods();
+            const map: Record<string, RealPeriodStatus> = {};
+            for (const p of periods) map[p.periodId] = p;
+            this.realPeriods.value = map;
+            const updates: Record<string, Gov001Certification> = {...this.certifications.value};
+            for (const p of periods) {
+                // p.certStatus IS already the Vietnamese display label (InsightService's own
+                // _labelCert()) — use it directly, do not re-map from an assumed raw enum.
+                updates[p.periodId] = {
+                    status: p.certStatus,
+                    certId: updates[p.periodId]?.certId,
+                    certifiedBy: p.certifiedBy ?? undefined,
+                    certifiedAt: p.certifiedAt ?? undefined,
+                    sources: updates[p.periodId]?.sources ?? buildSources(p.periodId),
+                };
+            }
+            this.certifications.value = updates;
+        } catch (e) {
+            this.realStatusError.value = formatGovRequestError(e);
+        } finally {
+            this.realStatusLoading.value = false;
         }
     }
 }

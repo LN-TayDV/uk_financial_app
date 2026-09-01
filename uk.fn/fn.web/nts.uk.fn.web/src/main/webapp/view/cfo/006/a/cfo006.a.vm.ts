@@ -12,10 +12,7 @@
  */
 import {Bean, defineScreenRegistration, navigateToScreenId, ScreenModel} from '@common/screen';
 import {computed, ref} from 'vue';
-import {
-    formatRequestError,
-    postFormulaEvaluate,
-} from '../../../func/001/a/finance-formulas/utils/finance-formula-api';
+import {formatRequestError, postFormulaEvaluate,} from '../../../func/001/a/finance-formulas/utils/finance-formula-api';
 
 export type CauTrucThanhToan = 'Tiền mặt' | 'Cổ phiếu' | 'Hỗn hợp';
 
@@ -57,7 +54,12 @@ const DON_BAY_MUC_TIEU = 45; // % D/V — mock, đòn bẩy cao hơn
 const DON_BAY_HOP_NHAT_DU_KIEN = 32; // % D/V — mock, thấp hơn cả 2 bên riêng lẻ
 
 const SAVED_DEALS: Cfo006Deal[] = [
-    {congTyMucTieu: 'Công ty CP ABC Manufacturing', giaDeXuat: 185_000_000_000, npvThuongVu: 27_200_000_000, premium: 21_200_000_000},
+    {
+        congTyMucTieu: 'Công ty CP ABC Manufacturing',
+        giaDeXuat: 185_000_000_000,
+        npvThuongVu: 27_200_000_000,
+        premium: 21_200_000_000
+    },
 ];
 
 @Bean(CFO006_A_REG)
@@ -158,7 +160,7 @@ export class Cfo006A extends ScreenModel {
                     costEquity: 0.12825,
                 },
             });
-            const raw = res.result ?? (res as {value?: number}).value;
+            const raw = res.result ?? (res as { value?: number }).value;
             if (res.supported !== false && typeof raw === 'number' && Number.isFinite(raw)) {
                 const pct = raw * 100;
                 if (Math.abs(pct - WACC_MAC_DINH) < 0.05) {

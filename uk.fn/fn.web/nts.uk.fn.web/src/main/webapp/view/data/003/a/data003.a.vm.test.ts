@@ -14,10 +14,14 @@ import {Cf001A} from '../../../cf/001/a/cf001.a.vm';
 import {Data003A} from './data003.a.vm';
 
 setDialogService({
-    info: async () => {},
-    caution: async () => {},
-    error: async () => {},
-    alertError: async () => {},
+    info: async () => {
+    },
+    caution: async () => {
+    },
+    error: async () => {
+    },
+    alertError: async () => {
+    },
     confirm: async () => true,
 });
 

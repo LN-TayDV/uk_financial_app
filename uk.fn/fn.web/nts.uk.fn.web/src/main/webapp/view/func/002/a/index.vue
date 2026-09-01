@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 /**
  * FUNC002_A — Mô hình Kinh tế lượng (Econometric Model Workbench)
  * Vertical-tab analysis-desk pattern (matches cfo/002/a) — 4 model-family tabs + Results tab.
@@ -41,7 +41,7 @@ function severityClass(sev: string): string {
 
 <template>
     <app-page-layout align="start" class="func002-a-page">
-        <section class="func002-a-criteria uk-app-criteria-strip" aria-label="Giới thiệu">
+        <section aria-label="Giới thiệu" class="func002-a-criteria uk-app-criteria-strip">
             <p class="func002-a-intro">
                 Sibling của <strong>func/001/a</strong> (Thư viện công thức). Model được chọn thủ công —
                 hệ thống chỉ hiển thị trạng thái đăng ký (registry_status) và điều kiện dữ liệu (eligibility),
@@ -50,8 +50,8 @@ function severityClass(sev: string): string {
         </section>
 
         <nts-tab-panel
-            :model-value="vm.activeTab"
             :data-source="vm.tabs"
+            :model-value="vm.activeTab"
             direction="vertical"
             @update:model-value="(id: string) => vm.setTab(id as any)"
         >
@@ -60,19 +60,22 @@ function severityClass(sev: string): string {
                 <p v-if="vm.registryLoading">Đang tải Model Registry…</p>
                 <p v-else-if="vm.registryError" class="func002-a-error">{{ vm.registryError }}</p>
 
-                <section class="func002-a-model-list" aria-label="Model khả dụng trong nhóm">
+                <section aria-label="Model khả dụng trong nhóm" class="func002-a-model-list">
                     <div v-for="m in vm.modelsForActiveTab" :key="m.model_id" class="func002-a-model-row">
                         <label class="func002-a-model-pick">
-                            <input type="radio" :value="m.model_id" v-model="vm.selectedModelId" :name="'model-' + vm.activeTab"/>
+                            <input v-model="vm.selectedModelId" :name="'model-' + vm.activeTab" :value="m.model_id"
+                                   type="radio"/>
                             <span class="func002-a-model-name">{{ m.model_name_vi }} ({{ m.model_id }})</span>
                         </label>
-                        <span class="func002-a-badge" :class="statusClass(m.registry_status)">{{ statusLabel(m.registry_status) }}</span>
-                        <p v-if="m.registry_status === 'REGISTRY_ONLY'" class="func002-a-reason">{{ m.ineligibility_reason_vi }}</p>
+                        <span :class="statusClass(m.registry_status)"
+                              class="func002-a-badge">{{ statusLabel(m.registry_status) }}</span>
+                        <p v-if="m.registry_status === 'REGISTRY_ONLY'" class="func002-a-reason">
+                            {{ m.ineligibility_reason_vi }}</p>
                         <p v-else class="func002-a-purpose">{{ m.purpose_vi }}</p>
                     </div>
                 </section>
 
-                <section v-if="vm.selectedModel" class="func002-a-workspace" aria-label="Cấu hình dữ liệu và ước lượng">
+                <section v-if="vm.selectedModel" aria-label="Cấu hình dữ liệu và ước lượng" class="func002-a-workspace">
                     <h3 class="func002-a-h3">Dữ liệu — {{ vm.selectedModel.model_name_vi }}</h3>
 
                     <div class="func002-a-form-row">
@@ -110,26 +113,29 @@ function severityClass(sev: string): string {
                     </div>
                     <div v-if="vm.selectedModelId === 'FE-M-007'" class="func002-a-form-row">
                         <nts-form-label text="Số trễ (để trống = tự động theo quy tắc Schwert)"/>
-                        <nts-number-editor v-model="vm.adfLags" :min="0" :max="10" :decimallength="0"/>
+                        <nts-number-editor v-model="vm.adfLags" :decimallength="0" :max="10" :min="0"/>
                     </div>
 
                     <div class="func002-a-actions-row">
-                        <nts-button text="Kiểm tra điều kiện dữ liệu" :disabled="vm.eligibilityLoading" @click="() => vm.checkEligibility()"/>
+                        <nts-button :disabled="vm.eligibilityLoading" text="Kiểm tra điều kiện dữ liệu"
+                                    @click="() => vm.checkEligibility()"/>
                         <nts-button
+                            :disabled="vm.estimateLoading"
                             text="Chạy ước lượng"
                             variant="primary"
-                            :disabled="vm.estimateLoading"
                             @click="() => vm.runEstimate()"
                         />
                     </div>
 
                     <p v-if="vm.eligibilityError" class="func002-a-error">{{ vm.eligibilityError }}</p>
-                    <section v-if="vm.eligibility" class="func002-a-eligibility" aria-label="Kết quả kiểm tra điều kiện">
+                    <section v-if="vm.eligibility" aria-label="Kết quả kiểm tra điều kiện"
+                             class="func002-a-eligibility">
                         <p>
                             <strong>{{ vm.eligibility.eligible ? 'Đủ điều kiện chạy' : 'Không đủ điều kiện' }}</strong>
                         </p>
                         <ul class="func002-a-dim-list">
-                            <li v-for="d in vm.eligibility.dimensions" :key="d.dimension" :class="severityClass(d.severity)">
+                            <li v-for="d in vm.eligibility.dimensions" :key="d.dimension"
+                                :class="severityClass(d.severity)">
                                 <strong>{{ d.dimension }}</strong>: {{ d.reason_vi }}
                             </li>
                         </ul>
@@ -137,45 +143,52 @@ function severityClass(sev: string): string {
 
                     <p v-if="vm.estimateError" class="func002-a-error">{{ vm.estimateError }}</p>
 
-                    <section v-if="vm.lastRun" class="func002-a-result" aria-label="Kết quả ước lượng">
-                        <p class="func002-a-reliability" :class="'func002-a-reliability--' + vm.lastRun.reliability_label">
+                    <section v-if="vm.lastRun" aria-label="Kết quả ước lượng" class="func002-a-result">
+                        <p :class="'func002-a-reliability--' + vm.lastRun.reliability_label"
+                           class="func002-a-reliability">
                             Độ tin cậy: <strong>{{ vm.lastRun.reliability_label }}</strong>
                             <span v-if="vm.lastRun.reliability_label !== 'Reliable'"> — xem cảnh báo bên dưới, số liệu vẫn hiển thị đầy đủ, không bị ẩn.</span>
                         </p>
                         <p class="func002-a-run-meta">
-                            run_id: {{ vm.lastRun.run_id }} · engine: {{ vm.lastRun.engine_id }}@{{ vm.lastRun.engine_version }}
+                            run_id: {{ vm.lastRun.run_id }} · engine: {{
+                                vm.lastRun.engine_id
+                            }}@{{ vm.lastRun.engine_version }}
                             · registry: {{ vm.lastRun.model_registry_version }} · {{ vm.lastRun.estimation_method }}
                         </p>
 
                         <table class="func002-a-table">
                             <thead>
-                                <tr>
-                                    <th>Hệ số</th>
-                                    <th>Ước lượng</th>
-                                    <th>Sai số chuẩn</th>
-                                    <th>t-stat</th>
-                                    <th>p-value</th>
-                                </tr>
+                            <tr>
+                                <th>Hệ số</th>
+                                <th>Ước lượng</th>
+                                <th>Sai số chuẩn</th>
+                                <th>t-stat</th>
+                                <th>p-value</th>
+                            </tr>
                             </thead>
                             <tbody>
-                                <tr v-for="c in vm.lastRun.coefficients" :key="c.name">
-                                    <td>{{ c.name }}</td>
-                                    <td>{{ fmtStat(c.estimate, 4) }}</td>
-                                    <td>{{ c.standardError === null ? '—' : fmtStat(c.standardError, 4) }}</td>
-                                    <td>{{ c.tStat === null ? '—' : fmtStat(c.tStat, 3) }}</td>
-                                    <td>{{ c.pValue === null ? '—' : fmtStat(c.pValue, 4) }}</td>
-                                </tr>
+                            <tr v-for="c in vm.lastRun.coefficients" :key="c.name">
+                                <td>{{ c.name }}</td>
+                                <td>{{ fmtStat(c.estimate, 4) }}</td>
+                                <td>{{ c.standardError === null ? '—' : fmtStat(c.standardError, 4) }}</td>
+                                <td>{{ c.tStat === null ? '—' : fmtStat(c.tStat, 3) }}</td>
+                                <td>{{ c.pValue === null ? '—' : fmtStat(c.pValue, 4) }}</td>
+                            </tr>
                             </tbody>
                         </table>
 
                         <details class="func002-a-diagnostics">
                             <summary>Chẩn đoán chi tiết (post-estimation diagnostics)</summary>
-                            <pre class="func002-a-pre">{{ JSON.stringify(vm.lastRun.diagnostic_results, null, 2) }}</pre>
+                            <pre class="func002-a-pre">{{
+                                    JSON.stringify(vm.lastRun.diagnostic_results, null, 2)
+                                }}</pre>
                         </details>
 
                         <p v-if="vm.lastRun.warnings.length" class="func002-a-warnings">
                             <strong>Cảnh báo:</strong>
-                            <span v-for="(w, i) in vm.lastRun.warnings" :key="i" class="func002-a-warning-item">{{ w }}</span>
+                            <span v-for="(w, i) in vm.lastRun.warnings" :key="i" class="func002-a-warning-item">{{
+                                    w
+                                }}</span>
                         </p>
                     </section>
                 </section>
@@ -187,10 +200,11 @@ function severityClass(sev: string): string {
                     Nhóm model này chưa có Engine bật ở Phase A — hiển thị đầy đủ trong Model Registry để minh bạch
                     lộ trình, nhưng KHÔNG cho phép chạy giả lập.
                 </p>
-                <section class="func002-a-model-list" aria-label="Model registry-only trong nhóm">
+                <section aria-label="Model registry-only trong nhóm" class="func002-a-model-list">
                     <div v-for="m in vm.modelsForActiveTab" :key="m.model_id" class="func002-a-model-row">
                         <span class="func002-a-model-name">{{ m.model_name_vi }} ({{ m.model_id }})</span>
-                        <span class="func002-a-badge" :class="statusClass(m.registry_status)">{{ statusLabel(m.registry_status) }}</span>
+                        <span :class="statusClass(m.registry_status)"
+                              class="func002-a-badge">{{ statusLabel(m.registry_status) }}</span>
                         <p class="func002-a-reason">{{ m.ineligibility_reason_vi || m.failure_conditions_vi }}</p>
                     </div>
                 </section>
@@ -203,22 +217,22 @@ function severityClass(sev: string): string {
                 <p v-else-if="vm.runsError" class="func002-a-error">{{ vm.runsError }}</p>
                 <table v-else class="func002-a-table">
                     <thead>
-                        <tr>
-                            <th>run_id</th>
-                            <th>Model</th>
-                            <th>Thời gian</th>
-                            <th>Độ tin cậy</th>
-                            <th>Trạng thái</th>
-                        </tr>
+                    <tr>
+                        <th>run_id</th>
+                        <th>Model</th>
+                        <th>Thời gian</th>
+                        <th>Độ tin cậy</th>
+                        <th>Trạng thái</th>
+                    </tr>
                     </thead>
                     <tbody>
-                        <tr v-for="r in vm.runs" :key="r.run_id">
-                            <td>{{ r.run_id }}</td>
-                            <td>{{ r.model_id }}</td>
-                            <td>{{ r.timestamp }}</td>
-                            <td>{{ r.reliability_label }}</td>
-                            <td>{{ r.status }}</td>
-                        </tr>
+                    <tr v-for="r in vm.runs" :key="r.run_id">
+                        <td>{{ r.run_id }}</td>
+                        <td>{{ r.model_id }}</td>
+                        <td>{{ r.timestamp }}</td>
+                        <td>{{ r.reliability_label }}</td>
+                        <td>{{ r.status }}</td>
+                    </tr>
                     </tbody>
                 </table>
 
@@ -241,7 +255,7 @@ function severityClass(sev: string): string {
                 </div>
                 <div class="func002-a-form-row">
                     <nts-form-label text="Số công thức (func/001/a hoặc #511-519)"/>
-                    <nts-number-editor v-model="vm.quantifyFormulaNumber" :min="1" :max="519" :decimallength="0"/>
+                    <nts-number-editor v-model="vm.quantifyFormulaNumber" :decimallength="0" :max="519" :min="1"/>
                 </div>
                 <div class="func002-a-form-row">
                     <nts-form-label text="Tham số công thức nhận giá trị từ Model Run"/>
@@ -251,11 +265,13 @@ function severityClass(sev: string): string {
                     <nts-form-label text="Tham số bổ sung (key=value, phân cách bằng dấu phẩy)"/>
                     <nts-text-editor v-model="vm.quantifyExtraParamsText"/>
                 </div>
-                <nts-button text="Tạo Quantification" variant="primary" :disabled="vm.quantifyLoading" @click="() => vm.submitQuantify()"/>
+                <nts-button :disabled="vm.quantifyLoading" text="Tạo Quantification" variant="primary"
+                            @click="() => vm.submitQuantify()"/>
 
                 <p v-if="vm.quantifyError" class="func002-a-error">{{ vm.quantifyError }}</p>
                 <section v-if="vm.quantifyResult" class="func002-a-result">
-                    <p><strong>Kết quả:</strong> {{ fmtStat(vm.quantifyResult.result, 4) }} (độ tin cậy: {{ vm.quantifyResult.reliability_label }})</p>
+                    <p><strong>Kết quả:</strong> {{ fmtStat(vm.quantifyResult.result, 4) }} (độ tin cậy:
+                        {{ vm.quantifyResult.reliability_label }})</p>
                     <pre class="func002-a-pre">{{ JSON.stringify(vm.quantifyResult.steps, null, 2) }}</pre>
                 </section>
             </div>

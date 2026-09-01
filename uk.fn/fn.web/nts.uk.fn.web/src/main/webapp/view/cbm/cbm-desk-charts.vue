@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 /** Shared CHARTDAT chart strip for CBM desks (Wave 10). */
 defineProps<{
     charts: Array<{
@@ -12,7 +12,7 @@ defineProps<{
 </script>
 
 <template>
-    <section v-if="charts.length" class="cbm-desk-charts" aria-label="Biểu đồ CHARTDAT">
+    <section v-if="charts.length" aria-label="Biểu đồ CHARTDAT" class="cbm-desk-charts">
         <p class="cbm-desk-block__title">Biểu đồ (Excel *_CHARTDAT)</p>
         <div
             v-for="ch in charts"
@@ -35,9 +35,11 @@ defineProps<{
     gap: 12px;
     min-width: 0;
 }
+
 .cbm-desk-charts__item {
     min-width: 0;
 }
+
 .cbm-desk-charts__title {
     margin: 0 0 4px;
     font-size: 0.85rem;

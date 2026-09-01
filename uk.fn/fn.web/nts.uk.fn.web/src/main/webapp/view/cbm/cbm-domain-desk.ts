@@ -15,8 +15,8 @@
  */
 import {navigateToScreenId, ScreenModel} from '@common/screen';
 import {computed, ref} from 'vue';
-import {catalog, fmtCatalogCell, fmtCatalogValue, resolveBlocks, type CatalogBlock} from './cbm-catalog';
-import {chartToOption, chartsForScreen, type CbmChart} from './cbm-charts';
+import {catalog, type CatalogBlock, fmtCatalogCell, fmtCatalogValue, resolveBlocks} from './cbm-catalog';
+import {type CbmChart, chartsForScreen, chartToOption} from './cbm-charts';
 
 export {fmtCatalogValue, fmtCatalogCell};
 
@@ -81,6 +81,9 @@ export abstract class CbmDomainDesk extends ScreenModel {
         if (bean) navigateToScreenId(bean);
     }
 
-    init(): void {}
-    mount(): void {}
+    init(): void {
+    }
+
+    mount(): void {
+    }
 }

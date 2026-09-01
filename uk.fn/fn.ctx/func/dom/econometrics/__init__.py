@@ -7,8 +7,8 @@ per the approved Architecture Contract (2 execution primitives: Formula Evaluate
 """
 from __future__ import annotations
 
-from func.dom.econometrics.model_registry import MODEL_REGISTRY, ModelSpec, RegistryStatus
 from func.dom.econometrics.eligibility import EligibilityResult, SeriesMeta, checkEligibility
+from func.dom.econometrics.model_registry import MODEL_REGISTRY, ModelSpec, RegistryStatus
 from func.dom.econometrics.model_run_store import getRunStore
 
 __all__ = [

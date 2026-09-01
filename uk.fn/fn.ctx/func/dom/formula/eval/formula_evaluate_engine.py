@@ -3,7 +3,6 @@ from __future__ import annotations
 
 from typing import List, Optional
 
-from func.dom.formula.formula_catalog import FormulaCatalog
 from func.dom.formula.eval.formula_eval_spec import FormulaEvalSpec
 from func.dom.formula.eval.formula_evaluate_phase1 import FormulaEvaluatePhase1
 from func.dom.formula.eval.formula_evaluate_phase2 import FormulaEvaluatePhase2
@@ -14,6 +13,7 @@ from func.dom.formula.eval.formula_evaluate_phase6 import FormulaEvaluatePhase6
 from func.dom.formula.eval.formula_evaluate_request import FormulaEvaluateRequest
 from func.dom.formula.eval.formula_evaluate_response import FormulaEvaluateResponse
 from func.dom.formula.eval.formula_ui_phase import FormulaUiPhase
+from func.dom.formula.formula_catalog import FormulaCatalog
 
 
 class FormulaEvaluateEngine:

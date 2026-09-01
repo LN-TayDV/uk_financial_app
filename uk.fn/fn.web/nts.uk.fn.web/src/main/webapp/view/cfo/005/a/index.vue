@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 /** Wave F · nts-t-grid SoT — TCTD readonly list; ADR keep hop_von % editors */
 import {reactive, watch} from 'vue';
 import {createTGridOptions, fmtMoney, fmtNum} from '@common/screen';
@@ -9,6 +9,7 @@ const vm = getModel('CFO005_A');
 const ROW_H = 30;
 const HEADER_H = 40;
 const HBAR = 18;
+
 function deskH(n: number): number {
     return ROW_H * Math.max(n, 1) + HEADER_H + HBAR;
 }
@@ -33,7 +34,7 @@ const bankGrid = reactive(
                 headerText: 'Ngân hàng',
                 width: 160,
                 formatter: (v, row) => {
-                    const warn = (row as {ganHanMuc?: boolean})?.ganHanMuc ? ' (gần hạn mức)' : '';
+                    const warn = (row as { ganHanMuc?: boolean })?.ganHanMuc ? ' (gần hạn mức)' : '';
                     return `${v ?? ''}${warn}`;
                 },
             },
@@ -108,8 +109,8 @@ watch(
             <div class="fn-actions fn-actions--halves">
                 <div class="fn-actions__main">
                     <nts-button text="Đề xuất phương án huy động thêm" @click="() => vm.toggleDeXuat()"/>
-                                <nts-button text="Xuất Excel" @click="() => vm.exportExcel()"/>
-</div>
+                    <nts-button text="Xuất Excel" @click="() => vm.exportExcel()"/>
+                </div>
                 <div class="fn-actions__support">
                     <nts-button-link text="→ Sửa tham số hạn mức" @click="() => vm.goToSetCfo03()"/>
                     <nts-button-link text="→ Cơ cấu vốn / APV" @click="() => vm.goToCfo004()"/>
@@ -118,18 +119,23 @@ watch(
         </template>
 
         <p v-if="vm.sgrBreach" class="cfo005-a-banner cfo005-a-banner--info">
-            RevGrowth (YoY) {{ vm.revGrowthYoY }}% &gt; SGR {{ vm.sgr }}% — cân nhắc huy động vốn ngoài, xem dư địa từng NH bên dưới.
+            RevGrowth (YoY) {{ vm.revGrowthYoY }}% &gt; SGR {{ vm.sgr }}% — cân nhắc huy động vốn ngoài, xem dư địa từng
+            NH bên dưới.
         </p>
 
         <div v-if="vm.nganHangGanHanMuc.length" class="cfo005-a-banner cfo005-a-banner--warn">
             <strong>Cảnh báo:</strong>
-            <span v-for="r in vm.nganHangGanHanMuc" :key="r.id">{{ r.tenTCTD }} đã dùng {{ r.tyLeSuDungThucCap.toFixed(1) }}% hạn mức NH thực cấp — gần chạm hạn mức. </span>
+            <span v-for="r in vm.nganHangGanHanMuc" :key="r.id">{{
+                    r.tenTCTD
+                }} đã dùng {{ r.tyLeSuDungThucCap.toFixed(1) }}% hạn mức NH thực cấp — gần chạm hạn mức. </span>
         </div>
 
         <div class="cfo005-a-metric-row">
-            <app-metric-card label="Tổng dư nợ hiện tại" :value="formatTy(vm.tongDuNo)" tone="neutral"/>
-            <app-metric-card label="Tổng hạn mức khả dụng (NH thực cấp)" :value="formatTy(vm.tongHanMucKhaDungThucCap)" tone="neutral"/>
-            <app-metric-card label="% sử dụng bình quân (thực cấp)" :value="vm.tyLeSuDungBQ.toFixed(1) + '%'" :tone="vm.tyLeSuDungBQ >= 90 ? 'down' : 'up'"/>
+            <app-metric-card :value="formatTy(vm.tongDuNo)" label="Tổng dư nợ hiện tại" tone="neutral"/>
+            <app-metric-card :value="formatTy(vm.tongHanMucKhaDungThucCap)" label="Tổng hạn mức khả dụng (NH thực cấp)"
+                             tone="neutral"/>
+            <app-metric-card :tone="vm.tyLeSuDungBQ >= 90 ? 'down' : 'up'" :value="vm.tyLeSuDungBQ.toFixed(1) + '%'"
+                             label="% sử dụng bình quân (thực cấp)"/>
         </div>
 
         <section class="cfo005-a-card">
@@ -144,10 +150,12 @@ watch(
         </section>
 
         <section v-if="vm.deXuatOpen" class="cfo005-a-card cfo005-a-suggest">
-            <h3 class="cfo005-a-card-title">Đề xuất phương án huy động thêm — xếp hạng theo Dư địa còn lại (thực cấp)</h3>
+            <h3 class="cfo005-a-card-title">Đề xuất phương án huy động thêm — xếp hạng theo Dư địa còn lại (thực
+                cấp)</h3>
             <ol>
                 <li v-for="r in vm.deXuatXepHang" :key="r.id">
-                    {{ r.tenTCTD }} — còn {{ formatTy(r.duDiaConLaiThucCap) }} (hạn mức thực cấp {{ formatTy(r.hanMucNhThucCap) }})
+                    {{ r.tenTCTD }} — còn {{ formatTy(r.duDiaConLaiThucCap) }} (hạn mức thực cấp
+                    {{ formatTy(r.hanMucNhThucCap) }})
                 </li>
             </ol>
             <ui-notification
@@ -158,37 +166,39 @@ watch(
 
         <section class="cfo005-a-card">
             <h3 class="cfo005-a-card-title">Loại khoản vay</h3>
-            <section class="cfo005-a-criteria uk-app-criteria-strip" aria-label="Loại khoản vay">
+            <section aria-label="Loại khoản vay" class="cfo005-a-criteria uk-app-criteria-strip">
                 <nts-radio-box-group
                     :model-value="vm.loaiKhoanVay"
                     :options="[
                         {value: 'song_phuong', text: 'Song phương'},
                         {value: 'hop_von', text: 'Hợp vốn (Syndicated)'},
                     ]"
+                    direction="horizontal"
                     options-text="text"
                     options-value="value"
-                    direction="horizontal"
                     @update:model-value="(v: string) => vm.setLoaiKhoanVay(v as 'song_phuong' | 'hop_von')"
                 />
             </section>
             <template v-if="vm.loaiKhoanVay === 'hop_von'">
                 <div class="cfo005-a-field">
-                    <nts-form-label text="Tổng dư nợ hợp vốn muốn giải ngân" required/>
-                    <nts-number-editor v-model="vm.tongDuNoHopVonMoi" :min="0" :decimallength="0"/>
+                    <nts-form-label required text="Tổng dư nợ hợp vốn muốn giải ngân"/>
+                    <nts-number-editor v-model="vm.tongDuNoHopVonMoi" :decimallength="0" :min="0"/>
                 </div>
                 <!-- ADR: inline % editors — keep HTML -->
                 <table class="cfo005-a-table">
                     <thead>
-                        <tr>
-                            <th>Ngân hàng</th>
-                            <th>% tham gia</th>
-                        </tr>
+                    <tr>
+                        <th>Ngân hàng</th>
+                        <th>% tham gia</th>
+                    </tr>
                     </thead>
                     <tbody>
-                        <tr v-for="t in vm.tctds" :key="t.id">
-                            <td class="cfo005-a-col-left">{{ t.tenTCTD }}</td>
-                            <td><nts-number-editor v-model="t.tyLeThamGiaHopVon" :min="0" :max="100" :decimallength="1"/></td>
-                        </tr>
+                    <tr v-for="t in vm.tctds" :key="t.id">
+                        <td class="cfo005-a-col-left">{{ t.tenTCTD }}</td>
+                        <td>
+                            <nts-number-editor v-model="t.tyLeThamGiaHopVon" :decimallength="1" :max="100" :min="0"/>
+                        </td>
+                    </tr>
                     </tbody>
                 </table>
                 <ui-notification
@@ -202,7 +212,8 @@ watch(
                         Tổng % tham gia hiện tại: {{ vm.tongTyLeThamGia.toFixed(1) }}% (phải = 100%)
                     </nts-help-button>
                 </p>
-                <nts-button text="Phân bổ vào từng TCTD" :disabled="vm.daPhanBoHopVon" @click="() => vm.phanBoHopVon()"/>
+                <nts-button :disabled="vm.daPhanBoHopVon" text="Phân bổ vào từng TCTD"
+                            @click="() => vm.phanBoHopVon()"/>
                 <ui-notification
                     v-if="vm.daPhanBoHopVon"
                     message="Đã phân bổ — dư nợ mỗi TCTD ở bảng trên đã cập nhật, không phân bổ lại (tránh cộng dồn 2 lần)."

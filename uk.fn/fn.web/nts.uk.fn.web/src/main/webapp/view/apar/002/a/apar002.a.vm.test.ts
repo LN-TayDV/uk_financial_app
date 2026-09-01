@@ -12,10 +12,14 @@ import {setDialogService} from 'nts.uk.vue.web';
 import {Apar002A} from './apar002.a.vm';
 
 setDialogService({
-    info: async () => {},
-    caution: async () => {},
-    error: async () => {},
-    alertError: async () => {},
+    info: async () => {
+    },
+    caution: async () => {
+    },
+    error: async () => {
+    },
+    alertError: async () => {
+    },
     confirm: async () => true,
 });
 
@@ -64,13 +68,13 @@ describe('APAR002_A — Phân tích Phải trả & Lịch đến hạn', () => {
 
     it('goToDataSource / goToCf02 — điều hướng screenId hợp lệ không throw', async () => {
         const vm = new Apar002A();
-        const savedWindow = (globalThis as {window?: unknown}).window;
-        delete (globalThis as {window?: unknown}).window;
+        const savedWindow = (globalThis as { window?: unknown }).window;
+        delete (globalThis as { window?: unknown }).window;
         try {
             assert.doesNotThrow(() => vm.goToDataSource());
             await assert.doesNotReject(() => vm.goToCf02());
         } finally {
-            (globalThis as {window?: unknown}).window = savedWindow;
+            (globalThis as { window?: unknown }).window = savedWindow;
         }
     });
 });

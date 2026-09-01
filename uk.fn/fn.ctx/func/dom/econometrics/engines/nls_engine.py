@@ -72,11 +72,11 @@ def estimateNls(y: list[float], x: list[float], form: str) -> NlsResult:
 
     fitted = fn(xv, *popt)
     resid = yv - fitted
-    rss = float(np.sum(resid**2))
+    rss = float(np.sum(resid ** 2))
     tss = float(np.sum((yv - np.mean(yv)) ** 2))
     r_squared = 1.0 - rss / tss if tss > 0 else 0.0
     diffs = np.diff(resid)
-    dw = float(np.sum(diffs**2) / rss) if rss > 0 else float("nan")
+    dw = float(np.sum(diffs ** 2) / rss) if rss > 0 else float("nan")
 
     return NlsResult(
         form=form,

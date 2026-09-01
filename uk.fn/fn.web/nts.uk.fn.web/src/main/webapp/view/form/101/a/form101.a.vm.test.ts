@@ -12,10 +12,14 @@ import {setDialogService} from 'nts.uk.vue.web';
 import {Form101A} from './form101.a.vm';
 
 setDialogService({
-    info: async () => {},
-    caution: async () => {},
-    error: async () => {},
-    alertError: async () => {},
+    info: async () => {
+    },
+    caution: async () => {
+    },
+    error: async () => {
+    },
+    alertError: async () => {
+    },
     confirm: async () => true,
 });
 
@@ -51,7 +55,14 @@ describe('FORM101_A — Quản lý Biến số Hệ thống', () => {
     it('saveVariable — SPEC §8 rule 1: mã biến sai định dạng bị chặn, không throw', async () => {
         const vm = new Form101A();
         vm.addNew();
-        vm.form.value = {...vm.form.value, maBien: 'EBIT', tenBien: 'EBIT', kieuDuLieu: 'Tiền', nguonDuLieu: 'BCTC', duongDanBCTC: 'x'};
+        vm.form.value = {
+            ...vm.form.value,
+            maBien: 'EBIT',
+            tenBien: 'EBIT',
+            kieuDuLieu: 'Tiền',
+            nguonDuLieu: 'BCTC',
+            duongDanBCTC: 'x'
+        };
         await vm.saveVariable();
         assert.match(vm.errorMessage.value ?? '', /định dạng/);
         assert.equal(vm.variables.value.length, 14);
@@ -60,7 +71,14 @@ describe('FORM101_A — Quản lý Biến số Hệ thống', () => {
     it('saveVariable — SPEC §8 rule 2: mã biến trùng bị chặn', async () => {
         const vm = new Form101A();
         vm.addNew();
-        vm.form.value = {...vm.form.value, maBien: '{EBIT}', tenBien: 'EBIT trùng', kieuDuLieu: 'Tiền', nguonDuLieu: 'BCTC', duongDanBCTC: 'x'};
+        vm.form.value = {
+            ...vm.form.value,
+            maBien: '{EBIT}',
+            tenBien: 'EBIT trùng',
+            kieuDuLieu: 'Tiền',
+            nguonDuLieu: 'BCTC',
+            duongDanBCTC: 'x'
+        };
         await vm.saveVariable();
         assert.match(vm.errorMessage.value ?? '', /trùng/);
         assert.equal(vm.variables.value.length, 14);
@@ -69,7 +87,15 @@ describe('FORM101_A — Quản lý Biến số Hệ thống', () => {
     it('saveVariable — biến mới hợp lệ được thêm vào danh sách', async () => {
         const vm = new Form101A();
         vm.addNew();
-        vm.form.value = {maBien: '{Test}', tenBien: 'Biến test', kieuDuLieu: 'Số', nguonDuLieu: 'Nhập tay', duongDanBCTC: '', moTa: '', dungBoiCongThuc: []};
+        vm.form.value = {
+            maBien: '{Test}',
+            tenBien: 'Biến test',
+            kieuDuLieu: 'Số',
+            nguonDuLieu: 'Nhập tay',
+            duongDanBCTC: '',
+            moTa: '',
+            dungBoiCongThuc: []
+        };
         await vm.saveVariable();
         assert.equal(vm.errorMessage.value, null);
         assert.equal(vm.variables.value.length, 15);

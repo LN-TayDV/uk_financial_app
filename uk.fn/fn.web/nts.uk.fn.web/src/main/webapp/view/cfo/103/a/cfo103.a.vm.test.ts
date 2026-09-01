@@ -27,10 +27,14 @@ function newVm(): Cfo103A {
 
 let confirmResult = true;
 setDialogService({
-    info: async () => {},
-    caution: async () => {},
-    error: async () => {},
-    alertError: async () => {},
+    info: async () => {
+    },
+    caution: async () => {
+    },
+    error: async () => {
+    },
+    alertError: async () => {
+    },
     confirm: async () => confirmResult,
 });
 
@@ -119,7 +123,12 @@ describe('CFO103_A — Danh sách TCTD & Hạn mức tín dụng', () => {
         const vcb = vm.tctds.value.find((t) => t.tenTCTD === 'Vietcombank')!;
         const soLuongBanDau = vm.tctds.value.length;
         vm.editTctd(vcb.id);
-        vm.tctdForm.value = {...vm.tctdForm.value, tenTCTD: 'Vietcombank (VCB)', vonTuCoNH: 150_000_000_000_000, ghiChu: 'Đã cập nhật'};
+        vm.tctdForm.value = {
+            ...vm.tctdForm.value,
+            tenTCTD: 'Vietcombank (VCB)',
+            vonTuCoNH: 150_000_000_000_000,
+            ghiChu: 'Đã cập nhật'
+        };
         vm.saveTctdForm();
         assert.equal(vm.tctds.value.length, soLuongBanDau);
         const updated = vm.tctds.value.find((t) => t.id === vcb.id);

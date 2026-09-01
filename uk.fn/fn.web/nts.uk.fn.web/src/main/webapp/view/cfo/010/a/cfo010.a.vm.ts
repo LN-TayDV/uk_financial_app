@@ -54,14 +54,70 @@ const AS_OF = '2026-Q2'; // Khớp asOf của data002.a.vm.ts (kỳ báo cáo m�
 // Đơn vị: VNĐ (tỷ × 1_000_000_000). Chỉ lưu "Mở" + CAPEX/Khấu hao — "Đóng"/Net PP&E/Δ QoQ được TÍNH
 // (buildRollForwardRows), không hard-code trùng để tránh lệch công thức.
 const QUARTERS: Cfo010QuarterInput[] = [
-    {period: '2024-Q3', nguyenGiaMo: 157_500_000_000, capex: 5_000_000_000, haoMonMo: 45_000_000_000, khauHao: 3_000_000_000, isThat: false},
-    {period: '2024-Q4', nguyenGiaMo: 162_500_000_000, capex: 5_500_000_000, haoMonMo: 48_000_000_000, khauHao: 3_000_000_000, isThat: false},
-    {period: '2025-Q1', nguyenGiaMo: 168_000_000_000, capex: 5_800_000_000, haoMonMo: 51_000_000_000, khauHao: 3_000_000_000, isThat: false},
-    {period: '2025-Q2', nguyenGiaMo: 173_800_000_000, capex: 6_200_000_000, haoMonMo: 54_000_000_000, khauHao: 3_000_000_000, isThat: false},
-    {period: '2025-Q3', nguyenGiaMo: 180_000_000_000, capex: 6_500_000_000, haoMonMo: 57_000_000_000, khauHao: 3_000_000_000, isThat: false},
-    {period: '2025-Q4', nguyenGiaMo: 186_500_000_000, capex: 7_000_000_000, haoMonMo: 60_000_000_000, khauHao: 3_000_000_000, isThat: false},
-    {period: '2026-Q1', nguyenGiaMo: 193_500_000_000, capex: 7_500_000_000, haoMonMo: 63_000_000_000, khauHao: 3_000_000_000, isThat: true},
-    {period: '2026-Q2', nguyenGiaMo: 201_000_000_000, capex: 8_000_000_000, haoMonMo: 66_000_000_000, khauHao: 3_000_000_000, isThat: true},
+    {
+        period: '2024-Q3',
+        nguyenGiaMo: 157_500_000_000,
+        capex: 5_000_000_000,
+        haoMonMo: 45_000_000_000,
+        khauHao: 3_000_000_000,
+        isThat: false
+    },
+    {
+        period: '2024-Q4',
+        nguyenGiaMo: 162_500_000_000,
+        capex: 5_500_000_000,
+        haoMonMo: 48_000_000_000,
+        khauHao: 3_000_000_000,
+        isThat: false
+    },
+    {
+        period: '2025-Q1',
+        nguyenGiaMo: 168_000_000_000,
+        capex: 5_800_000_000,
+        haoMonMo: 51_000_000_000,
+        khauHao: 3_000_000_000,
+        isThat: false
+    },
+    {
+        period: '2025-Q2',
+        nguyenGiaMo: 173_800_000_000,
+        capex: 6_200_000_000,
+        haoMonMo: 54_000_000_000,
+        khauHao: 3_000_000_000,
+        isThat: false
+    },
+    {
+        period: '2025-Q3',
+        nguyenGiaMo: 180_000_000_000,
+        capex: 6_500_000_000,
+        haoMonMo: 57_000_000_000,
+        khauHao: 3_000_000_000,
+        isThat: false
+    },
+    {
+        period: '2025-Q4',
+        nguyenGiaMo: 186_500_000_000,
+        capex: 7_000_000_000,
+        haoMonMo: 60_000_000_000,
+        khauHao: 3_000_000_000,
+        isThat: false
+    },
+    {
+        period: '2026-Q1',
+        nguyenGiaMo: 193_500_000_000,
+        capex: 7_500_000_000,
+        haoMonMo: 63_000_000_000,
+        khauHao: 3_000_000_000,
+        isThat: true
+    },
+    {
+        period: '2026-Q2',
+        nguyenGiaMo: 201_000_000_000,
+        capex: 8_000_000_000,
+        haoMonMo: 66_000_000_000,
+        khauHao: 3_000_000_000,
+        isThat: true
+    },
 ];
 
 /** BA §2.3 quy tắc 1/2/4. Đóng/Net PP&E tính từ Mở + CAPEX/Khấu hao — công thức luôn đúng theo cấu trúc. */

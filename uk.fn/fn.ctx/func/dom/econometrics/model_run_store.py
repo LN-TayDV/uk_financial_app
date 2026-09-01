@@ -15,7 +15,7 @@ from __future__ import annotations
 import json
 import threading
 import uuid
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
@@ -121,7 +121,9 @@ class EconometricsRunStore:
             snap = json.load(f)
         runs = snap.get("runs") or []
         quants = snap.get("quantifications") or []
-        self.runs = [ModelRunRecord(**_tupleize(r, ("data_source_refs", "referenced_formula_ids", "coefficients", "warnings"))) for r in runs]
+        self.runs = [
+            ModelRunRecord(**_tupleize(r, ("data_source_refs", "referenced_formula_ids", "coefficients", "warnings")))
+            for r in runs]
         self.quantifications = [QuantificationRecord(**_tupleize(q, ("steps",))) for q in quants]
         return True
 

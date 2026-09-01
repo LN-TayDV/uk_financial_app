@@ -16,13 +16,10 @@
  * (5,4/1,111), NpvCoQuyenChon +1.861.000.000₫, GiaTriQuyenChonThuc +1.420.000.000₫ — tính live qua
  * XacSuatThanhCong (mặc định 60%), giá trị landing gần đúng canonical (BA dùng dấu ≈).
  */
-import {Bean, ScreenModel, defineScreenRegistration} from '@common/screen';
+import {Bean, defineScreenRegistration, ScreenModel} from '@common/screen';
 import {getDialogService} from 'nts.uk.vue.web';
 import {computed, ref, watch} from 'vue';
-import {
-    formatRequestError,
-    postFormulaEvaluate,
-} from '../../../func/001/a/finance-formulas/utils/finance-formula-api';
+import {formatRequestError, postFormulaEvaluate,} from '../../../func/001/a/finance-formulas/utils/finance-formula-api';
 
 export type Cfo003Tab =
     | 'du_an'
@@ -249,7 +246,64 @@ export class Cfo003A extends ScreenModel {
             ],
         };
     });
+    readonly ketLuan = computed(() => {
+        const irrV = this.irrTab1.value;
+        if (this.npvTab1.value > 0 && irrV !== null && irrV > this.laiSuatChietKhau.value) {
+            const bienAnToan = irrV - this.laiSuatChietKhau.value;
+            return bienAnToan < 2 ? 'Nên đầu tư — biên an toàn mỏng' : 'Nên đầu tư';
+        }
+        return 'Không nên đầu tư ở giả định hiện tại';
+    });
+    // Tab2 — Monte Carlo (minh hoạ theo baseline, KHÔNG phải engine random thật — BA §9)
+    readonly soVongLap = ref(10_000);
+    readonly seedNgauNhien = ref(42);
+    readonly phanPhoiDoanhThu = ref<'normal' | 'triangular'>('normal');
+    readonly phanPhoiChiPhi = ref<'normal' | 'triangular'>('triangular');
+    readonly coGiaoDichLienKet = ref(true);
+    readonly daChayMoPhong = ref(false);
+    readonly npvKyVong = ref(0);
+    readonly var95 = ref(0);
+    readonly cvar95 = ref(0);
+    readonly xacSuatNpvAm = ref(0);
+    readonly thueSuatTNDN = THUE_SUAT_TNDN;
+    // toàn bộ soVongLap thật, chỉ 3 dòng ví dụ để review thấy trần được tính lại độc lập từng vòng
+    readonly mauVongLapTranNd132 = computed(() => {
+        const ebitdaMo = [7.5e9, 6.1e9, 5.4e9];
+        const laiVayThucTe = 6.0e9;
+        return ebitdaMo.map((ebitda, i) => {
+            const tran = ebitda * 0.3;
+            const vuotTran = Math.max(0, laiVayThucTe - tran);
+            return {vongLap: i + 1, ebitdaMo: ebitda, tran, laiVayThucTe, vuotTran};
+        });
+    });
 
+    // 3 vòng lặp minh hoạ demo rule "tính lại trần NĐ132 mỗi vòng lặp" (UAT-CFO03-05) — không phải
+    // Tab3
+    readonly kichBan = ref<Cfo003Kichban>('base');
+    readonly capexKichBan: Record<Cfo003Kichban, number> = {
+        worst: CAPEX_MAC_DINH,
+        base: CAPEX_MAC_DINH,
+        best: CAPEX_MAC_DINH
+    };
+    readonly cashflowKichBan: Record<Cfo003Kichban, number[]> = {
+        worst: CASHFLOW_WORST,
+        base: CASHFLOW_MAC_DINH,
+        best: CASHFLOW_BEST
+    };
+    readonly npvKichBan = computed(() =>
+        this.kichBan.value === 'base'
+            ? this.npvTab1.value
+            : fallbackNpv(this.laiSuatChietKhau.value, this.capexKichBan[this.kichBan.value], this.cashflowKichBan[this.kichBan.value]),
+    );
+    readonly irrKichBan = computed(() =>
+        this.kichBan.value === 'base'
+            ? this.irrTab1.value
+            : fallbackIrr(this.capexKichBan[this.kichBan.value], this.cashflowKichBan[this.kichBan.value]),
+    );
+    readonly khaThi = computed(() => this.npvKichBan.value > 0);
+    readonly hoaVonKeToan = computed(() => CHI_PHI_CO_DINH_NAM / TY_LE_LAI_GOP);
+    readonly hoaVonTienMat = computed(() => (CHI_PHI_CO_DINH_NAM - KHAU_HAO_NAM) / TY_LE_LAI_GOP);
+    readonly hoaVonTaiChinh = computed(() => (CHI_PHI_CO_DINH_NAM + CHI_PHI_TAI_CHINH_TOI_THIEU) / TY_LE_LAI_GOP);
     readonly hoaVonChartOption = computed(() => ({
         tooltip: {trigger: 'axis'},
         legend: {show: false},
@@ -271,62 +325,6 @@ export class Cfo003A extends ScreenModel {
             },
         ],
     }));
-
-    readonly ketLuan = computed(() => {
-        const irrV = this.irrTab1.value;
-        if (this.npvTab1.value > 0 && irrV !== null && irrV > this.laiSuatChietKhau.value) {
-            const bienAnToan = irrV - this.laiSuatChietKhau.value;
-            return bienAnToan < 2 ? 'Nên đầu tư — biên an toàn mỏng' : 'Nên đầu tư';
-        }
-        return 'Không nên đầu tư ở giả định hiện tại';
-    });
-
-    // Tab2 — Monte Carlo (minh hoạ theo baseline, KHÔNG phải engine random thật — BA §9)
-    readonly soVongLap = ref(10_000);
-    readonly seedNgauNhien = ref(42);
-    readonly phanPhoiDoanhThu = ref<'normal' | 'triangular'>('normal');
-    readonly phanPhoiChiPhi = ref<'normal' | 'triangular'>('triangular');
-    readonly coGiaoDichLienKet = ref(true);
-    readonly daChayMoPhong = ref(false);
-    readonly npvKyVong = ref(0);
-    readonly var95 = ref(0);
-    readonly cvar95 = ref(0);
-    readonly xacSuatNpvAm = ref(0);
-    readonly thueSuatTNDN = THUE_SUAT_TNDN;
-
-    // 3 vòng lặp minh hoạ demo rule "tính lại trần NĐ132 mỗi vòng lặp" (UAT-CFO03-05) — không phải
-    // toàn bộ soVongLap thật, chỉ 3 dòng ví dụ để review thấy trần được tính lại độc lập từng vòng
-    readonly mauVongLapTranNd132 = computed(() => {
-        const ebitdaMo = [7.5e9, 6.1e9, 5.4e9];
-        const laiVayThucTe = 6.0e9;
-        return ebitdaMo.map((ebitda, i) => {
-            const tran = ebitda * 0.3;
-            const vuotTran = Math.max(0, laiVayThucTe - tran);
-            return {vongLap: i + 1, ebitdaMo: ebitda, tran, laiVayThucTe, vuotTran};
-        });
-    });
-
-    // Tab3
-    readonly kichBan = ref<Cfo003Kichban>('base');
-    readonly capexKichBan: Record<Cfo003Kichban, number> = {worst: CAPEX_MAC_DINH, base: CAPEX_MAC_DINH, best: CAPEX_MAC_DINH};
-    readonly cashflowKichBan: Record<Cfo003Kichban, number[]> = {worst: CASHFLOW_WORST, base: CASHFLOW_MAC_DINH, best: CASHFLOW_BEST};
-
-    readonly npvKichBan = computed(() =>
-        this.kichBan.value === 'base'
-            ? this.npvTab1.value
-            : fallbackNpv(this.laiSuatChietKhau.value, this.capexKichBan[this.kichBan.value], this.cashflowKichBan[this.kichBan.value]),
-    );
-    readonly irrKichBan = computed(() =>
-        this.kichBan.value === 'base'
-            ? this.irrTab1.value
-            : fallbackIrr(this.capexKichBan[this.kichBan.value], this.cashflowKichBan[this.kichBan.value]),
-    );
-    readonly khaThi = computed(() => this.npvKichBan.value > 0);
-
-    readonly hoaVonKeToan = computed(() => CHI_PHI_CO_DINH_NAM / TY_LE_LAI_GOP);
-    readonly hoaVonTienMat = computed(() => (CHI_PHI_CO_DINH_NAM - KHAU_HAO_NAM) / TY_LE_LAI_GOP);
-    readonly hoaVonTaiChinh = computed(() => (CHI_PHI_CO_DINH_NAM + CHI_PHI_TAI_CHINH_TOI_THIEU) / TY_LE_LAI_GOP);
-
     // Tab4 — cây quyết định backward induction (đơn giản hoá 2 giai đoạn)
     readonly xacSuatThanhCong = ref(60);
     readonly giaTriGiaiDoan2 = GIA_TRI_GIAI_DOAN_2_NEU_THANH_CONG;
@@ -375,7 +373,7 @@ export class Cfo003A extends ScreenModel {
                 postFormulaEvaluate({formulaNumber: 65, params: {rate}, cashFlows: flows}),
                 postFormulaEvaluate({formulaNumber: 67, params: {rate}, cashFlows: flows}),
             ]);
-            const n = (r: {supported?: boolean; result?: number | null; value?: number}) => {
+            const n = (r: { supported?: boolean; result?: number | null; value?: number }) => {
                 const raw = r.result ?? r.value;
                 return r.supported !== false && typeof raw === 'number' && Number.isFinite(raw) ? raw : null;
             };
@@ -397,15 +395,6 @@ export class Cfo003A extends ScreenModel {
         } catch (e) {
             this.clearBudgetBe(formatRequestError(e));
         }
-    }
-
-    private clearBudgetBe(note: string): void {
-        this.beNpv.value = null;
-        this.beIrrPct.value = null;
-        this.beMirrPct.value = null;
-        this.bePi.value = null;
-        this.bePayback.value = null;
-        this.beBudgetNote.value = note;
     }
 
     setTab(tab: Cfo003Tab): void {
@@ -500,5 +489,14 @@ export class Cfo003A extends ScreenModel {
         if (this.selectedSavedProjectId.value === id) {
             this.selectedSavedProjectId.value = null;
         }
+    }
+
+    private clearBudgetBe(note: string): void {
+        this.beNpv.value = null;
+        this.beIrrPct.value = null;
+        this.beMirrPct.value = null;
+        this.bePi.value = null;
+        this.bePayback.value = null;
+        this.beBudgetNote.value = note;
     }
 }

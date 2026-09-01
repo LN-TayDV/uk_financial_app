@@ -1,11 +1,11 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 const vm = getModel('DATA002_B');
 </script>
 
 <template>
     <div class="screen-body screen-body--dialog data002-b-dialog">
         <div class="uk-app-form-row">
-            <nts-form-label text="Tệp BCTC" required/>
+            <nts-form-label required text="Tệp BCTC"/>
             <nts-file-upload
                 v-model:filename="vm.filename"
                 :accept="vm.accept"
@@ -22,7 +22,7 @@ const vm = getModel('DATA002_B');
 
         <screen-dialog-footer>
             <nts-button text="Đóng" @click="() => vm.cancelDialog()"/>
-            <nts-button text="Import" variant="primary" :disabled="!vm.filename" @click="() => vm.proceedImport()"/>
+            <nts-button :disabled="!vm.filename" text="Import" variant="primary" @click="() => vm.proceedImport()"/>
         </screen-dialog-footer>
     </div>
 </template>

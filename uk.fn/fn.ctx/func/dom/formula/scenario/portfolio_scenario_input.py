@@ -1,9 +1,12 @@
 """PortfolioScenarioInput — Java record port."""
 from __future__ import annotations
+
 from dataclasses import dataclass, field
 from decimal import Decimal
-from typing import Optional, Sequence
+from typing import Sequence
+
 from func.dom.formula.formula_errors import FormulaErrors
+
 
 @dataclass(frozen=True)
 class PortfolioScenarioInput:

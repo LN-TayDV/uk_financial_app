@@ -3,15 +3,15 @@ from __future__ import annotations
 
 from decimal import Decimal
 from enum import Enum, auto
-from typing import Dict, Iterator, List, Optional, Sequence
+from typing import Dict, Iterator, List, Optional
 
-from func.dom.formula.formula_catalog import FormulaCatalog
-from func.dom.formula.formula_errors import FormulaErrors
 from func.dom.formula.eval.formula_eval_spec import FormulaEvalSpec
 from func.dom.formula.eval.formula_evaluate_engine import FormulaEvaluateEngine
 from func.dom.formula.eval.formula_evaluate_request import FormulaEvaluateRequest
 from func.dom.formula.eval.formula_evaluate_response import FormulaEvaluateResponse
 from func.dom.formula.eval.formula_ui_phase import FormulaUiPhase
+from func.dom.formula.formula_catalog import FormulaCatalog
+from func.dom.formula.formula_errors import FormulaErrors
 
 
 class FormulaEvalTestSupport:

@@ -105,13 +105,13 @@ def estimateOls(y: list[float], x_named: dict[str, list[float]]) -> OlsResult:
         f_pvalue = float("nan")
 
     diffs = np.diff(resid)
-    durbin_watson = float(np.sum(diffs**2) / rss) if rss > 0 else float("nan")
+    durbin_watson = float(np.sum(diffs ** 2) / rss) if rss > 0 else float("nan")
 
     resid_std = np.std(resid, ddof=0)
     if resid_std > 0:
         skew = float(np.mean(((resid - np.mean(resid)) / resid_std) ** 3))
         kurt = float(np.mean(((resid - np.mean(resid)) / resid_std) ** 4))
-        jb_stat = (n / 6.0) * (skew**2 + ((kurt - 3.0) ** 2) / 4.0)
+        jb_stat = (n / 6.0) * (skew ** 2 + ((kurt - 3.0) ** 2) / 4.0)
         jb_pvalue = float(stats.chi2.sf(jb_stat, df=2))
     else:
         jb_stat = 0.0

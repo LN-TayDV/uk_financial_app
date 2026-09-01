@@ -43,23 +43,103 @@ const AS_OF = '2026-06-30'; // Ngày snapshot EOM — khớp wireframe SPEC §4 
 // TODO BE: nạp thật từ GET /data/arap?type=AR&asOf= khi có backend
 // Tổng openAmount 5 dòng hợp lệ = 50 tỷ, khớp field AR ở data002.a.vm.ts (kỳ 2026-Q2).
 const AR_INVOICES: Data004Invoice[] = [
-    {invoiceId: 'INV-AR-2026-101', doiTac: 'Cty CP ABC', ngayPhatHanh: '2026-05-15', hanThanhToan: '2026-06-14', soTienGoc: 20_000_000_000, soTienConNo: 20_000_000_000, loiValidate: null},
-    {invoiceId: 'INV-AR-2026-102', doiTac: 'Cty TNHH XYZ', ngayPhatHanh: '2026-06-01', hanThanhToan: '2026-07-01', soTienGoc: 15_000_000_000, soTienConNo: 15_000_000_000, loiValidate: null},
-    {invoiceId: 'INV-AR-2026-088', doiTac: 'Cty CP Đại Nam', ngayPhatHanh: '2026-03-20', hanThanhToan: '2026-04-19', soTienGoc: 8_000_000_000, soTienConNo: 8_000_000_000, loiValidate: null},
-    {invoiceId: 'INV-AR-2026-075', doiTac: 'Cty TNHH Miền Đông', ngayPhatHanh: '2026-02-10', hanThanhToan: '2026-03-11', soTienGoc: 5_000_000_000, soTienConNo: 5_000_000_000, loiValidate: null},
-    {invoiceId: 'INV-AR-2026-110', doiTac: 'Cty CP Sao Mai', ngayPhatHanh: '2026-06-10', hanThanhToan: '2026-06-25', soTienGoc: 2_000_000_000, soTienConNo: 2_000_000_000, loiValidate: null},
+    {
+        invoiceId: 'INV-AR-2026-101',
+        doiTac: 'Cty CP ABC',
+        ngayPhatHanh: '2026-05-15',
+        hanThanhToan: '2026-06-14',
+        soTienGoc: 20_000_000_000,
+        soTienConNo: 20_000_000_000,
+        loiValidate: null
+    },
+    {
+        invoiceId: 'INV-AR-2026-102',
+        doiTac: 'Cty TNHH XYZ',
+        ngayPhatHanh: '2026-06-01',
+        hanThanhToan: '2026-07-01',
+        soTienGoc: 15_000_000_000,
+        soTienConNo: 15_000_000_000,
+        loiValidate: null
+    },
+    {
+        invoiceId: 'INV-AR-2026-088',
+        doiTac: 'Cty CP Đại Nam',
+        ngayPhatHanh: '2026-03-20',
+        hanThanhToan: '2026-04-19',
+        soTienGoc: 8_000_000_000,
+        soTienConNo: 8_000_000_000,
+        loiValidate: null
+    },
+    {
+        invoiceId: 'INV-AR-2026-075',
+        doiTac: 'Cty TNHH Miền Đông',
+        ngayPhatHanh: '2026-02-10',
+        hanThanhToan: '2026-03-11',
+        soTienGoc: 5_000_000_000,
+        soTienConNo: 5_000_000_000,
+        loiValidate: null
+    },
+    {
+        invoiceId: 'INV-AR-2026-110',
+        doiTac: 'Cty CP Sao Mai',
+        ngayPhatHanh: '2026-06-10',
+        hanThanhToan: '2026-06-25',
+        soTienGoc: 2_000_000_000,
+        soTienConNo: 2_000_000_000,
+        loiValidate: null
+    },
     // E-DATA004-01 — demo dòng lỗi V-AR-01 (còn nợ > gốc), phục vụ UAT-DATA04-02 + nút "Xuất lỗi dòng".
     // Cố ý loại khỏi tổng hợp lệ (50 tỷ) cho tới khi được sửa — KHÔNG tự sửa cho hết lỗi.
-    {invoiceId: 'INV-AR-2026-115', doiTac: 'Cty CP Lỗi Demo', ngayPhatHanh: '2026-06-20', hanThanhToan: '2026-07-20', soTienGoc: 3_000_000_000, soTienConNo: 3_500_000_000, loiValidate: 'V-AR-01'},
+    {
+        invoiceId: 'INV-AR-2026-115',
+        doiTac: 'Cty CP Lỗi Demo',
+        ngayPhatHanh: '2026-06-20',
+        hanThanhToan: '2026-07-20',
+        soTienGoc: 3_000_000_000,
+        soTienConNo: 3_500_000_000,
+        loiValidate: 'V-AR-01'
+    },
 ];
 
 // TODO BE: nạp thật từ GET /data/arap?type=AP&asOf= khi có backend
 // Tổng openAmount 4 dòng = 45 tỷ, khớp field AP ở data002.a.vm.ts (kỳ 2026-Q2).
 const AP_INVOICES: Data004Invoice[] = [
-    {invoiceId: 'INV-AP-2026-201', doiTac: 'NCC Vật tư Miền Bắc', ngayPhatHanh: '2026-06-05', hanThanhToan: '2026-07-05', soTienGoc: 18_000_000_000, soTienConNo: 18_000_000_000, loiValidate: null},
-    {invoiceId: 'INV-AP-2026-188', doiTac: 'NCC Thép Miền Trung', ngayPhatHanh: '2026-05-01', hanThanhToan: '2026-05-31', soTienGoc: 12_000_000_000, soTienConNo: 12_000_000_000, loiValidate: null},
-    {invoiceId: 'INV-AP-2026-165', doiTac: 'NCC Bao bì ABC', ngayPhatHanh: '2026-03-15', hanThanhToan: '2026-04-14', soTienGoc: 9_000_000_000, soTienConNo: 9_000_000_000, loiValidate: null},
-    {invoiceId: 'INV-AP-2026-140', doiTac: 'NCC Vận tải Miền Nam', ngayPhatHanh: '2026-02-01', hanThanhToan: '2026-03-02', soTienGoc: 6_000_000_000, soTienConNo: 6_000_000_000, loiValidate: null},
+    {
+        invoiceId: 'INV-AP-2026-201',
+        doiTac: 'NCC Vật tư Miền Bắc',
+        ngayPhatHanh: '2026-06-05',
+        hanThanhToan: '2026-07-05',
+        soTienGoc: 18_000_000_000,
+        soTienConNo: 18_000_000_000,
+        loiValidate: null
+    },
+    {
+        invoiceId: 'INV-AP-2026-188',
+        doiTac: 'NCC Thép Miền Trung',
+        ngayPhatHanh: '2026-05-01',
+        hanThanhToan: '2026-05-31',
+        soTienGoc: 12_000_000_000,
+        soTienConNo: 12_000_000_000,
+        loiValidate: null
+    },
+    {
+        invoiceId: 'INV-AP-2026-165',
+        doiTac: 'NCC Bao bì ABC',
+        ngayPhatHanh: '2026-03-15',
+        hanThanhToan: '2026-04-14',
+        soTienGoc: 9_000_000_000,
+        soTienConNo: 9_000_000_000,
+        loiValidate: null
+    },
+    {
+        invoiceId: 'INV-AP-2026-140',
+        doiTac: 'NCC Vận tải Miền Nam',
+        ngayPhatHanh: '2026-02-01',
+        hanThanhToan: '2026-03-02',
+        soTienGoc: 6_000_000_000,
+        soTienConNo: 6_000_000_000,
+        loiValidate: null
+    },
 ];
 
 function computeBucket(dpd: number): Data004BucketId {
@@ -128,7 +208,7 @@ export class Data004A extends ScreenModel {
     }
 
     openImportDialog(): void {
-        ntsModal('data/004/b').onClosed((data: {imported?: boolean} | undefined) => {
+        ntsModal('data/004/b').onClosed((data: { imported?: boolean } | undefined) => {
             if (!data?.imported) return;
             void this.importFile();
         });

@@ -195,7 +195,8 @@ def _mount(r: Router) -> None:
                 result = estimateOls(body.dependent.values, x_named)
                 estimation_method = "OLS closed-form (X'X)^-1 X'Y"
                 coefficients = [
-                    {"name": c.name, "estimate": c.estimate, "standardError": c.std_error, "tStat": c.t_stat, "pValue": c.p_value}
+                    {"name": c.name, "estimate": c.estimate, "standardError": c.std_error, "tStat": c.t_stat,
+                     "pValue": c.p_value}
                     for c in result.coefficients
                 ]
                 diagnostics = {
@@ -215,15 +216,18 @@ def _mount(r: Router) -> None:
                 }
                 if result.jarque_bera_pvalue < 0.01 or not (1.0 <= result.durbin_watson <= 3.0):
                     reliability = "Low-confidence"
-                    warnings.append("post_estimation: chẩn đoán phần dư (Jarque-Bera hoặc Durbin-Watson) cho thấy dấu hiệu vi phạm giả định OLS.")
+                    warnings.append(
+                        "post_estimation: chẩn đoán phần dư (Jarque-Bera hoặc Durbin-Watson) cho thấy dấu hiệu vi phạm giả định OLS.")
             elif body.modelId == "FE-M-002":
                 if not body.independents:
-                    raise HttpError(400, {"code": "NLS_MISSING_X", "message": "NLS yêu cầu 1 biến độc lập (independents[0])."})
+                    raise HttpError(400, {"code": "NLS_MISSING_X",
+                                          "message": "NLS yêu cầu 1 biến độc lập (independents[0])."})
                 if not body.form:
                     raise HttpError(400, {"code": "NLS_MISSING_FORM", "message": "NLS yêu cầu chọn dạng hàm (form)."})
                 result = estimateNls(body.dependent.values, body.independents[0].values, body.form)
                 estimation_method = f"NLS (scipy.optimize.curve_fit, dạng hàm={body.form})"
-                coefficients = [{"name": name, "estimate": val, "standardError": None, "tStat": None, "pValue": None} for name, val in result.parameters]
+                coefficients = [{"name": name, "estimate": val, "standardError": None, "tStat": None, "pValue": None}
+                                for name, val in result.parameters]
                 diagnostics = {
                     "rSquared": result.r_squared,
                     "durbinWatson": result.durbin_watson,
@@ -233,7 +237,9 @@ def _mount(r: Router) -> None:
             elif body.modelId == "FE-M-007":
                 adf = estimateAdf(body.dependent.values, lags=body.lags)
                 estimation_method = "ADF regression (OLS trên phương trình sai phân)"
-                coefficients = [{"name": "adf_statistic", "estimate": adf.statistic, "standardError": None, "tStat": None, "pValue": None}]
+                coefficients = [
+                    {"name": "adf_statistic", "estimate": adf.statistic, "standardError": None, "tStat": None,
+                     "pValue": None}]
                 diagnostics = {
                     "lagsUsed": adf.lags_used,
                     "nUsed": adf.n_used,
@@ -300,7 +306,8 @@ def _mount(r: Router) -> None:
         if output_value is None and isinstance(run.diagnostic_results, dict):
             output_value = run.diagnostic_results.get(body.outputField)
         if output_value is None:
-            raise HttpError(400, {"code": "OUTPUT_FIELD_NOT_FOUND", "message": f'Không tìm thấy trường output "{body.outputField}" trong run {body.runId}.'})
+            raise HttpError(400, {"code": "OUTPUT_FIELD_NOT_FOUND",
+                                  "message": f'Không tìm thấy trường output "{body.outputField}" trong run {body.runId}.'})
 
         params = {str(k): Decimal(str(v)) for k, v in body.formulaParams.items()}
         params[body.targetParamKey] = Decimal(str(output_value))
@@ -310,14 +317,17 @@ def _mount(r: Router) -> None:
         except Exception as ex:
             raise HttpError(400, {"code": "QUANTIFY_FORMULA_ERROR", "message": str(ex)}) from ex
         if not resp.supported or resp.result is None:
-            raise HttpError(400, {"code": "QUANTIFY_FORMULA_UNSUPPORTED", "message": resp.message or "Công thức không hỗ trợ."})
+            raise HttpError(400, {"code": "QUANTIFY_FORMULA_UNSUPPORTED",
+                                  "message": resp.message or "Công thức không hỗ trợ."})
 
         record = QuantificationRecord(
             quantification_id=newQuantificationId(),
             question_vi=body.questionVi,
             steps=(
-                {"type": "model_estimate", "runId": run.run_id, "modelId": run.model_id, "outputField": body.outputField, "value": output_value},
-                {"type": "formula_evaluate", "formulaNumber": body.formulaNumber, "params": {k: float(v) for k, v in params.items()}, "result": float(resp.result)},
+                {"type": "model_estimate", "runId": run.run_id, "modelId": run.model_id,
+                 "outputField": body.outputField, "value": output_value},
+                {"type": "formula_evaluate", "formulaNumber": body.formulaNumber,
+                 "params": {k: float(v) for k, v in params.items()}, "result": float(resp.result)},
             ),
             result=float(resp.result),
             reliability_label=run.reliability_label,

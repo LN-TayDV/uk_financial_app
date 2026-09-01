@@ -11,22 +11,22 @@
  * Manual model selection only (Architecture Contract point 5) — this VM never auto-picks a model;
  * it only filters/annotates by live registry_status + eligibility.
  */
-import {Bean, ScreenModel, defineScreenRegistration} from '@common/screen';
+import {Bean, defineScreenRegistration, ScreenModel} from '@common/screen';
 import {computed, ref} from 'vue';
 import './func002.a.style.scss';
 import {
     type EligibilityResultDto,
-    type ModelRunRecordDto,
-    type ModelSpecDto,
-    type QuantificationRecordDto,
     fetchQuantifications,
     fetchRegistry,
     fetchRuns,
     formatEconRequestError,
+    type ModelRunRecordDto,
+    type ModelSpecDto,
     parseSeriesText,
     postEligibility,
     postEstimate,
     postQuantify,
+    type QuantificationRecordDto,
 } from './econometrics/utils/econometrics-api';
 
 export type Func002Tab = 'regression' | 'timeseries' | 'volatility' | 'multivariate' | 'results';
@@ -58,17 +58,11 @@ export class Func002A extends ScreenModel {
     readonly registry = ref<ModelSpecDto[]>([]);
     readonly registryLoading = ref(false);
     readonly registryError = ref<string | null>(null);
-
-    modelsForFamily(family: string): ModelSpecDto[] {
-        return this.registry.value.filter((m) => m.model_family === family);
-    }
-
     readonly modelsForActiveTab = computed(() => {
         const tab = this.activeTab.value;
         if (tab === 'results') return [];
         return this.modelsForFamily(FAMILY_BY_TAB[tab]);
     });
-
     // ── Regression / Time-series estimation workspace (shared by OLS/NLS/ADF — Phase A scope) ──
     readonly selectedModelId = ref<string>('FE-M-001');
     readonly dependentName = ref('Y');
@@ -77,36 +71,30 @@ export class Func002A extends ScreenModel {
     readonly independentValuesText = ref('1.2, 1.3, 1.1, 1.5, 1.4, 1.6, 1.25, 1.7');
     readonly nlsForm = ref<'power' | 'exponential' | 'logarithmic'>('power');
     readonly adfLags = ref<number | null>(null);
-
     readonly selectedModel = computed(() => this.registry.value.find((m) => m.model_id === this.selectedModelId.value) ?? null);
-
     readonly eligibility = ref<EligibilityResultDto | null>(null);
     readonly eligibilityLoading = ref(false);
     readonly eligibilityError = ref<string | null>(null);
-
     readonly estimateLoading = ref(false);
     readonly estimateError = ref<string | null>(null);
     readonly lastRun = ref<ModelRunRecordDto | null>(null);
+    // ── Results & Quantification tab ──
+    readonly runs = ref<ModelRunRecordDto[]>([]);
+    readonly runsLoading = ref(false);
+    readonly runsError = ref<string | null>(null);
+    readonly quantifications = ref<QuantificationRecordDto[]>([]);
+    readonly quantifyRunId = ref<string>('');
+    readonly quantifyOutputField = ref<string>('');
+    readonly quantifyQuestion = ref<string>('');
+    readonly quantifyFormulaNumber = ref<number>(513);
+    readonly quantifyTargetParamKey = ref<string>('coefficient');
+    readonly quantifyExtraParamsText = ref<string>('standardError=1.0');
+    readonly quantifyLoading = ref(false);
+    readonly quantifyError = ref<string | null>(null);
+    readonly quantifyResult = ref<QuantificationRecordDto | null>(null);
 
-    private buildSeries() {
-        const dependent = {
-            name: this.dependentName.value || 'Y',
-            values: parseSeriesText(this.dependentValuesText.value),
-            frequency: 'quarterly' as const,
-            qualityFlag: 'uncertified' as const,
-        };
-        const independents =
-            this.selectedModelId.value === 'FE-M-007'
-                ? []
-                : [
-                      {
-                          name: this.independentName.value || 'X1',
-                          values: parseSeriesText(this.independentValuesText.value),
-                          frequency: 'quarterly' as const,
-                          qualityFlag: 'uncertified' as const,
-                      },
-                  ];
-        return {dependent, independents};
+    modelsForFamily(family: string): ModelSpecDto[] {
+        return this.registry.value.filter((m) => m.model_family === family);
     }
 
     async checkEligibility(): Promise<void> {
@@ -148,11 +136,6 @@ export class Func002A extends ScreenModel {
         }
     }
 
-    // ── Results & Quantification tab ──
-    readonly runs = ref<ModelRunRecordDto[]>([]);
-    readonly runsLoading = ref(false);
-    readonly runsError = ref<string | null>(null);
-
     async refreshRuns(): Promise<void> {
         this.runsLoading.value = true;
         this.runsError.value = null;
@@ -165,33 +148,12 @@ export class Func002A extends ScreenModel {
         }
     }
 
-    readonly quantifications = ref<QuantificationRecordDto[]>([]);
-
     async refreshQuantifications(): Promise<void> {
         try {
             this.quantifications.value = await fetchQuantifications();
         } catch {
             // non-critical — leave list as-is, surfaced via quantifyError on explicit submit only
         }
-    }
-
-    readonly quantifyRunId = ref<string>('');
-    readonly quantifyOutputField = ref<string>('');
-    readonly quantifyQuestion = ref<string>('');
-    readonly quantifyFormulaNumber = ref<number>(513);
-    readonly quantifyTargetParamKey = ref<string>('coefficient');
-    readonly quantifyExtraParamsText = ref<string>('standardError=1.0');
-    readonly quantifyLoading = ref(false);
-    readonly quantifyError = ref<string | null>(null);
-    readonly quantifyResult = ref<QuantificationRecordDto | null>(null);
-
-    private parseExtraParams(): Record<string, number> {
-        const out: Record<string, number> = {};
-        for (const pair of this.quantifyExtraParamsText.value.split(',')) {
-            const [k, v] = pair.split('=').map((s) => s.trim());
-            if (k && v !== undefined && Number.isFinite(Number(v))) out[k] = Number(v);
-        }
-        return out;
     }
 
     async submitQuantify(): Promise<void> {
@@ -232,6 +194,40 @@ export class Func002A extends ScreenModel {
         void this.loadRegistry();
     }
 
+    destroy(): void {
+        // no cleanup needed
+    }
+
+    private buildSeries() {
+        const dependent = {
+            name: this.dependentName.value || 'Y',
+            values: parseSeriesText(this.dependentValuesText.value),
+            frequency: 'quarterly' as const,
+            qualityFlag: 'uncertified' as const,
+        };
+        const independents =
+            this.selectedModelId.value === 'FE-M-007'
+                ? []
+                : [
+                    {
+                        name: this.independentName.value || 'X1',
+                        values: parseSeriesText(this.independentValuesText.value),
+                        frequency: 'quarterly' as const,
+                        qualityFlag: 'uncertified' as const,
+                    },
+                ];
+        return {dependent, independents};
+    }
+
+    private parseExtraParams(): Record<string, number> {
+        const out: Record<string, number> = {};
+        for (const pair of this.quantifyExtraParamsText.value.split(',')) {
+            const [k, v] = pair.split('=').map((s) => s.trim());
+            if (k && v !== undefined && Number.isFinite(Number(v))) out[k] = Number(v);
+        }
+        return out;
+    }
+
     private async loadRegistry(): Promise<void> {
         this.registryLoading.value = true;
         try {
@@ -241,9 +237,5 @@ export class Func002A extends ScreenModel {
         } finally {
             this.registryLoading.value = false;
         }
-    }
-
-    destroy(): void {
-        // no cleanup needed
     }
 }

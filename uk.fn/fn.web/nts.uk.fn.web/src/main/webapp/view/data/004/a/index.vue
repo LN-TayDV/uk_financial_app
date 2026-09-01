@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 /**
  * DATA004_A — asOf/badge → criteria · Import → DATA004_B · links RIGHT
  */
@@ -29,8 +29,18 @@ const rowColumns = [
     {key: 'doiTac', header: 'Đối tác'},
     {key: 'ngayPhatHanh', header: 'Ngày PH', formatter: (v: unknown) => formatVnDate(v)},
     {key: 'hanThanhToan', header: 'Hạn TT', formatter: (v: unknown) => formatVnDate(v)},
-    {key: 'soTienGoc', header: 'Gốc (₫)', columnCssClass: 'data004-a-col-num', formatter: (v: unknown) => formatMoney(v)},
-    {key: 'soTienConNo', header: 'Còn nợ (₫)', columnCssClass: 'data004-a-col-num', formatter: (v: unknown) => formatMoney(v)},
+    {
+        key: 'soTienGoc',
+        header: 'Gốc (₫)',
+        columnCssClass: 'data004-a-col-num',
+        formatter: (v: unknown) => formatMoney(v)
+    },
+    {
+        key: 'soTienConNo',
+        header: 'Còn nợ (₫)',
+        columnCssClass: 'data004-a-col-num',
+        formatter: (v: unknown) => formatMoney(v)
+    },
     {key: 'quaHanNgay', header: 'Quá hạn (ngày)', columnCssClass: 'data004-a-col-num'},
     {key: 'bucketId', header: 'Bucket', formatter: (v: unknown) => formatBucket(v)},
     {key: 'loiValidate', header: 'Lỗi', formatter: formatLoi},
@@ -44,7 +54,8 @@ const rowColumns = [
                 <div class="fn-actions__main">
                     <nts-button text="Import" @click="() => vm.openImportDialog()"/>
                     <nts-button text="Xem trước" @click="() => vm.previewData()"/>
-                    <nts-button text="Xuất lỗi dòng" :disabled="vm.soLoiValidate === 0" @click="() => vm.exportErrorRows()"/>
+                    <nts-button :disabled="vm.soLoiValidate === 0" text="Xuất lỗi dòng"
+                                @click="() => vm.exportErrorRows()"/>
                     <nts-button text="Publish nháp AR/AP" variant="primary" @click="() => vm.publishDraft()"/>
                 </div>
                 <div class="fn-actions__support">
@@ -61,7 +72,7 @@ const rowColumns = [
             </div>
         </template>
 
-        <section class="data004-a-criteria uk-app-criteria-strip" aria-label="Snapshot">
+        <section aria-label="Snapshot" class="data004-a-criteria uk-app-criteria-strip">
             <div class="data004-a-criteria__field">
                 <nts-form-label text="Ngày snapshot (asOf)"/>
                 <nts-date-picker v-model="vm.asOf"/>
@@ -73,7 +84,7 @@ const rowColumns = [
             <div class="data004-a-summary">
                 <span class="data004-a-summary__item">Tổng mở: <strong>{{ formatMoney(vm.tongMo) }} ₫</strong></span>
                 <span class="data004-a-summary__item">Số dòng: {{ vm.soDong }}</span>
-                <span class="data004-a-summary__item" :class="vm.soLoiValidate > 0 ? 'is-warn' : ''">
+                <span :class="vm.soLoiValidate > 0 ? 'is-warn' : ''" class="data004-a-summary__item">
                     Lỗi validate: {{ vm.soLoiValidate }}
                 </span>
             </div>

@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 /** Wave F · Pattern A · chart→Modal · nts-t-grid SoT — EFN sensitivity rows; ADR keep Dupont period matrix */
 import {reactive, ref, watch} from 'vue';
 import {createTGridOptions, fmtMoney} from '@common/screen';
@@ -12,6 +12,7 @@ const roeExplainOpen = ref(false);
 const ROW_H = 30;
 const HEADER_H = 40;
 const HBAR = 18;
+
 function deskH(n: number): number {
     return ROW_H * Math.max(n, 1) + HEADER_H + HBAR;
 }
@@ -70,13 +71,14 @@ watch(
                     <nts-button text="Xuất Excel" @click="() => vm.exportExcel()"/>
                     <nts-button v-if="vm.activeTab === 'efn'" text="Giải thích" @click="() => (efnExplainOpen = true)"/>
                     <nts-button v-if="vm.activeTab === 'efn'" text="← Về Dupont / SGR gốc" @click="() => vm.goToRoe()"/>
-                    <nts-button v-if="vm.activeTab === 'dupont'" text="Giải thích" @click="() => (roeExplainOpen = true)"/>
+                    <nts-button v-if="vm.activeTab === 'dupont'" text="Giải thích"
+                                @click="() => (roeExplainOpen = true)"/>
                 </div>
                 <div class="fn-actions__support"/>
             </div>
         </template>
 
-        <app-shell-dialog v-model="efnExplainOpen" title="Giải thích EFN" :width="560">
+        <app-shell-dialog v-model="efnExplainOpen" :width="560" title="Giải thích EFN">
             <p v-if="vm.efnDuong">
                 Doanh thu dự kiến tăng {{ vm.tangTruongDuKien }}% (vượt tăng trưởng bền vững {{ vm.sgr }}%)
                 khiến tài sản cần tăng nhiều hơn phần nợ tự phát sinh và lợi nhuận giữ lại có thể bù đắp —
@@ -91,7 +93,7 @@ watch(
             </template>
         </app-shell-dialog>
 
-        <app-shell-dialog v-model="roeExplainOpen" title="Giải thích ROE dự kiến" :width="560">
+        <app-shell-dialog v-model="roeExplainOpen" :width="560" title="Giải thích ROE dự kiến">
             <p>
                 ROE dự kiến chiếu tiếp bảng Dupont sang kỳ tới bằng 3 nhân tố dự kiến
                 (biên lợi nhuận ròng, vòng quay tài sản, đòn bẩy tài chính) — không phải dự báo nhiều kỳ,
@@ -107,17 +109,21 @@ watch(
                 <app-metric-strip-layout :columns="3">
                     <template #metrics>
                         <app-metric-card
-                            label="EFN — Nhu cầu vốn bổ sung"
-                            :value="formatMoneyCompact(vm.efn)"
                             :tone="vm.efnDuong ? 'warn' : 'up'"
+                            :value="formatMoneyCompact(vm.efn)"
+                            label="EFN — Nhu cầu vốn bổ sung"
                         />
-                        <app-metric-card label="Doanh thu dự kiến (S1)" :value="formatMoneyCompact(vm.s1)" tone="neutral"/>
-                        <app-metric-card label="Tỷ lệ giữ lại (1−d)" :value="(100 - vm.d) + '%'" tone="neutral"/>
+                        <app-metric-card :value="formatMoneyCompact(vm.s1)" label="Doanh thu dự kiến (S1)"
+                                         tone="neutral"/>
+                        <app-metric-card :value="(100 - vm.d) + '%'" label="Tỷ lệ giữ lại (1−d)" tone="neutral"/>
                     </template>
                 </app-metric-strip-layout>
 
                 <p v-if="vm.efnDuong" class="cfo008-a-banner cfo008-a-banner--warn">
-                    Cần huy động vốn ngoài (biến điều chỉnh: {{ vm.bienDieuChinh }}) — <button type="button" class="cfo008-a-link" @click="() => vm.goToCreditLimit()">Kiểm tra hạn mức tín dụng khả dụng</button>
+                    Cần huy động vốn ngoài (biến điều chỉnh: {{ vm.bienDieuChinh }}) —
+                    <button class="cfo008-a-link" type="button" @click="() => vm.goToCreditLimit()">Kiểm tra hạn mức tín
+                        dụng khả dụng
+                    </button>
                 </p>
                 <p v-else class="cfo008-a-banner">
                     Thừa vốn — không cần huy động thêm (biến điều chỉnh: {{ vm.bienDieuChinh }}).
@@ -131,8 +137,8 @@ watch(
                             <span class="cfo008-a-readonly-value">{{ vm.s0.toLocaleString('vi-VN') }} ₫</span>
                         </div>
                         <div class="cfo008-a-field">
-                            <nts-form-label text="Tăng trưởng doanh thu dự kiến (%)" required/>
-                            <nts-number-editor v-model="vm.tangTruongDuKien" :min="0" :max="100" :decimallength="1"/>
+                            <nts-form-label required text="Tăng trưởng doanh thu dự kiến (%)"/>
+                            <nts-number-editor v-model="vm.tangTruongDuKien" :decimallength="1" :max="100" :min="0"/>
                         </div>
                         <div class="cfo008-a-field">
                             <nts-form-label text="Tăng trưởng bền vững — SGR (tham chiếu)"/>
@@ -155,7 +161,7 @@ watch(
                             <span class="cfo008-a-readonly-value">{{ vm.d }}% <span class="cfo008-a-source-badge">= Cổ tức</span></span>
                         </div>
                         <div class="cfo008-a-field">
-                            <nts-form-label text="Biến điều chỉnh (The Plug)" required/>
+                            <nts-form-label required text="Biến điều chỉnh (The Plug)"/>
                             <nts-combo-box
                                 v-model="vm.bienDieuChinh"
                                 :options="[{value: 'Vay ngắn hạn bổ sung', text: 'Vay ngắn hạn bổ sung'}, {value: 'Giảm tiền mặt', text: 'Giảm tiền mặt'}]"
@@ -178,7 +184,7 @@ watch(
             <div v-if="vm.activeTab === 'dupont'" class="cfo008-a-panel">
                 <app-metric-strip-layout :columns="1">
                     <template #metrics>
-                        <app-metric-card label="ROE dự kiến kỳ tới" :value="vm.roeDuKien.toFixed(1) + '%'" tone="up"/>
+                        <app-metric-card :value="vm.roeDuKien.toFixed(1) + '%'" label="ROE dự kiến kỳ tới" tone="up"/>
                     </template>
                 </app-metric-strip-layout>
 
@@ -187,33 +193,33 @@ watch(
                     <div class="cfo008-a-table-wrap cfo008-a-pair__table">
                         <table class="cfo008-a-table">
                             <thead>
-                                <tr>
-                                    <th>Chỉ tiêu</th>
-                                    <th v-for="h in vm.history" :key="h.ky">{{ h.ky }}</th>
-                                    <th class="cfo008-a-col-current">Dự kiến</th>
-                                </tr>
+                            <tr>
+                                <th>Chỉ tiêu</th>
+                                <th v-for="h in vm.history" :key="h.ky">{{ h.ky }}</th>
+                                <th class="cfo008-a-col-current">Dự kiến</th>
+                            </tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <td>Biên LN ròng (PM)</td>
-                                    <td v-for="h in vm.history" :key="h.ky">{{ h.pm }}%</td>
-                                    <td class="cfo008-a-col-current">{{ vm.pmDuKien }}%</td>
-                                </tr>
-                                <tr>
-                                    <td>Vòng quay TS</td>
-                                    <td v-for="h in vm.history" :key="h.ky">{{ h.vongQuayTS }}</td>
-                                    <td class="cfo008-a-col-current">{{ vm.vongQuayTSDuKien }}</td>
-                                </tr>
-                                <tr>
-                                    <td>Đòn bẩy TC</td>
-                                    <td v-for="h in vm.history" :key="h.ky">{{ h.donBayTC }}</td>
-                                    <td class="cfo008-a-col-current">{{ vm.donBayTCDuKien }}</td>
-                                </tr>
-                                <tr>
-                                    <td>ROE</td>
-                                    <td v-for="h in vm.history" :key="h.ky">{{ h.roe.toFixed(2) }}%</td>
-                                    <td class="cfo008-a-col-current cfo008-a-highlight">{{ vm.roeDuKien.toFixed(2) }}%</td>
-                                </tr>
+                            <tr>
+                                <td>Biên LN ròng (PM)</td>
+                                <td v-for="h in vm.history" :key="h.ky">{{ h.pm }}%</td>
+                                <td class="cfo008-a-col-current">{{ vm.pmDuKien }}%</td>
+                            </tr>
+                            <tr>
+                                <td>Vòng quay TS</td>
+                                <td v-for="h in vm.history" :key="h.ky">{{ h.vongQuayTS }}</td>
+                                <td class="cfo008-a-col-current">{{ vm.vongQuayTSDuKien }}</td>
+                            </tr>
+                            <tr>
+                                <td>Đòn bẩy TC</td>
+                                <td v-for="h in vm.history" :key="h.ky">{{ h.donBayTC }}</td>
+                                <td class="cfo008-a-col-current">{{ vm.donBayTCDuKien }}</td>
+                            </tr>
+                            <tr>
+                                <td>ROE</td>
+                                <td v-for="h in vm.history" :key="h.ky">{{ h.roe.toFixed(2) }}%</td>
+                                <td class="cfo008-a-col-current cfo008-a-highlight">{{ vm.roeDuKien.toFixed(2) }}%</td>
+                            </tr>
                             </tbody>
                         </table>
                     </div>

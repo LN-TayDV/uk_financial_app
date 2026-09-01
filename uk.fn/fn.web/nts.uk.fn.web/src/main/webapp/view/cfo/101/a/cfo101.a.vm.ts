@@ -13,10 +13,7 @@
 import {Bean, defineScreenRegistration, ScreenModel} from '@common/screen';
 import {getDialogService} from 'nts.uk.vue.web';
 import {computed, ref, watch} from 'vue';
-import {
-    formatRequestError,
-    postFormulaEvaluate,
-} from '../../../func/001/a/finance-formulas/utils/finance-formula-api';
+import {formatRequestError, postFormulaEvaluate,} from '../../../func/001/a/finance-formulas/utils/finance-formula-api';
 
 export interface Cfo101CapmForm {
     rf: number; // Lãi suất phi rủi ro (Rf) %
@@ -82,19 +79,14 @@ export class Cfo101A extends ScreenModel {
     // Panel Hamada — input ngành (không dùng để tính WACC, chỉ tham khảo)
     readonly betaNganh = ref(1.35);
     readonly deNganh = ref(0.65);
-
-    private savedForm: Cfo101CapmForm = buildDefaultForm();
-
     readonly thueSuatTNDN = THUE_SUAT_TNDN;
     readonly ebitdaKy = EBITDA_KY;
     readonly laiVayThucTe = LAI_VAY_THUC_TE;
     readonly historyCapm = HISTORY_CAPM;
     readonly historyResult = HISTORY_RESULT;
-
     // Trần khấu trừ lãi vay 30% EBITDA (NĐ 132/2020) — auto
     readonly tranLaiVay30 = computed(() => this.ebitdaKy * 0.3);
     readonly phanLaiVayVuotTran = computed(() => Math.max(0, this.laiVayThucTe - this.tranLaiVay30.value));
-
     // Hệ số hiệu dụng Rd sau thuế — tách phần vượt trần không có lá chắn thuế (BA §10)
     readonly heSoHieuDungRd = computed(() => {
         const tran = this.tranLaiVay30.value;
@@ -104,7 +96,6 @@ export class Cfo101A extends ScreenModel {
         const t = this.thueSuatTNDN / 100;
         return tyLeTrongTran * (1 - t) + (1 - tyLeTrongTran) * 1;
     });
-
     // Card "Kết quả" — tính live theo đúng công thức CAPM/WACC (BA §10)
     readonly re = computed(() => this.form.value.rf + this.form.value.beta * this.form.value.rmRf);
     readonly rdAfterTax = computed(() => this.form.value.rdPreTax * this.heSoHieuDungRd.value);
@@ -113,7 +104,6 @@ export class Cfo101A extends ScreenModel {
         const dv = this.form.value.dv / 100;
         return ev * this.re.value + dv * this.rdAfterTax.value;
     });
-
     // Hamada relever — evaluate #89 unlever / #90 relever (không #231/#232)
     readonly deDoanhNghiep = computed(() => {
         const dv = this.form.value.dv / 100;
@@ -133,9 +123,9 @@ export class Cfo101A extends ScreenModel {
         const t = this.thueSuatTNDN / 100;
         return this.betaUnleveredNganh.value * (1 + (1 - t) * this.deDoanhNghiep.value);
     });
-
-    readonly isDirty = computed(() => JSON.stringify(this.form.value) !== JSON.stringify(this.savedForm));
     readonly betaWarning = computed(() => this.form.value.beta > 3);
+    private savedForm: Cfo101CapmForm = buildDefaultForm();
+    readonly isDirty = computed(() => JSON.stringify(this.form.value) !== JSON.stringify(this.savedForm));
 
     init(): void {
         watch(
@@ -170,7 +160,7 @@ export class Cfo101A extends ScreenModel {
                     debtToEquity: this.deNganh.value,
                 },
             });
-            const uRaw = unlev.result ?? (unlev as {value?: number}).value;
+            const uRaw = unlev.result ?? (unlev as { value?: number }).value;
             if (unlev.supported === false || typeof uRaw !== 'number' || !Number.isFinite(uRaw)) {
                 this.beBetaUnlevered.value = null;
                 this.beBetaRelever.value = null;
@@ -185,7 +175,7 @@ export class Cfo101A extends ScreenModel {
                     debtToEquity: deFirm,
                 },
             });
-            const rRaw = relev.result ?? (relev as {value?: number}).value;
+            const rRaw = relev.result ?? (relev as { value?: number }).value;
             if (relev.supported === false || typeof rRaw !== 'number' || !Number.isFinite(rRaw)) {
                 this.beBetaUnlevered.value = null;
                 this.beBetaRelever.value = null;

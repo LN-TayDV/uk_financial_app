@@ -16,13 +16,10 @@
  * Tổng dư nợ DN thật=186,5 tỷ; Tổng tài sản=420 tỷ (khớp `fn-data-002`) → tỷ lệ dùng trần VB-11 thực
  * tế ~0,4% mọi NH — KHÔNG hiển thị banner kiểu "Vietcombank 88%" (số cũ đã sai, đã sửa).
  */
-import {Bean, ScreenModel, defineScreenRegistration, navigateToScreenId} from '@common/screen';
+import {Bean, defineScreenRegistration, navigateToScreenId, ScreenModel} from '@common/screen';
 import {getDialogService} from 'nts.uk.vue.web';
 import {computed, ref} from 'vue';
-import {
-    formatRequestError,
-    postFormulaEvaluate,
-} from '../../../func/001/a/finance-formulas/utils/finance-formula-api';
+import {formatRequestError, postFormulaEvaluate,} from '../../../func/001/a/finance-formulas/utils/finance-formula-api';
 
 export type Cfo005LoaiKhoanVay = 'song_phuong' | 'hop_von';
 
@@ -47,10 +44,38 @@ const NGUONG_CANH_BAO_PCT = 10; // Dư địa còn lại < 10% hạn mức thự
 // CANONICAL — đồng bộ tuyệt đối với fn-cfo-103 (SET-CFO-03), không tạo bộ số TCTD riêng
 function buildDefaultTctds(): Cfo005Tctd[] {
     return [
-        {id: 'tctd-1', tenTCTD: 'Vietcombank', vonTuCoNH: 142_000_000_000_000, duNoHienTai: 88_000_000_000, hanMucNhThucCap: 120_000_000_000, tyLeThamGiaHopVon: 25},
-        {id: 'tctd-2', tenTCTD: 'BIDV', vonTuCoNH: 92_000_000_000_000, duNoHienTai: 52_000_000_000, hanMucNhThucCap: 70_000_000_000, tyLeThamGiaHopVon: 25},
-        {id: 'tctd-3', tenTCTD: 'VietinBank', vonTuCoNH: 88_000_000_000_000, duNoHienTai: 31_500_000_000, hanMucNhThucCap: 45_000_000_000, tyLeThamGiaHopVon: 25},
-        {id: 'tctd-4', tenTCTD: 'Techcombank', vonTuCoNH: 46_200_000_000_000, duNoHienTai: 15_000_000_000, hanMucNhThucCap: 16_000_000_000, tyLeThamGiaHopVon: 25},
+        {
+            id: 'tctd-1',
+            tenTCTD: 'Vietcombank',
+            vonTuCoNH: 142_000_000_000_000,
+            duNoHienTai: 88_000_000_000,
+            hanMucNhThucCap: 120_000_000_000,
+            tyLeThamGiaHopVon: 25
+        },
+        {
+            id: 'tctd-2',
+            tenTCTD: 'BIDV',
+            vonTuCoNH: 92_000_000_000_000,
+            duNoHienTai: 52_000_000_000,
+            hanMucNhThucCap: 70_000_000_000,
+            tyLeThamGiaHopVon: 25
+        },
+        {
+            id: 'tctd-3',
+            tenTCTD: 'VietinBank',
+            vonTuCoNH: 88_000_000_000_000,
+            duNoHienTai: 31_500_000_000,
+            hanMucNhThucCap: 45_000_000_000,
+            tyLeThamGiaHopVon: 25
+        },
+        {
+            id: 'tctd-4',
+            tenTCTD: 'Techcombank',
+            vonTuCoNH: 46_200_000_000_000,
+            duNoHienTai: 15_000_000_000,
+            hanMucNhThucCap: 16_000_000_000,
+            tyLeThamGiaHopVon: 25
+        },
     ];
 }
 
@@ -95,6 +120,7 @@ export class Cfo005A extends ScreenModel {
     readonly deXuatXepHang = computed(() => [...this.rows.value].sort((a, b) => b.duDiaConLaiThucCap - a.duDiaConLaiThucCap));
 
     readonly sgrBreach = computed(() => this.revGrowthYoY > this.sgr);
+    readonly tongTyLeThamGia = computed(() => this.tctds.value.reduce((s, t) => s + t.tyLeThamGiaHopVon, 0));
 
     init(): void {
     }
@@ -113,7 +139,7 @@ export class Cfo005A extends ScreenModel {
                 formulaNumber: 146,
                 params: {roe: 0.185, retentionRatio: 0.65},
             });
-            const raw = res.result ?? (res as {value?: number}).value;
+            const raw = res.result ?? (res as { value?: number }).value;
             if (res.supported !== false && typeof raw === 'number' && Number.isFinite(raw)) {
                 const pct = raw * 100;
                 if (Math.abs(pct - SGR_TU_CFO001) < 0.05) {
@@ -141,8 +167,6 @@ export class Cfo005A extends ScreenModel {
         this.loaiKhoanVay.value = loai;
         this.daPhanBoHopVon.value = false;
     }
-
-    readonly tongTyLeThamGia = computed(() => this.tctds.value.reduce((s, t) => s + t.tyLeThamGiaHopVon, 0));
 
     /** Phân bổ dư nợ hợp vốn theo % tham gia từng TCTD — vào ĐÚNG dòng DuNoHienTai, không cộng dồn 2 lần (BA §2.2 rule 5) */
     async phanBoHopVon(): Promise<void> {

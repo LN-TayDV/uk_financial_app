@@ -1,4 +1,4 @@
-﻿<script setup lang="ts">
+﻿<script lang="ts" setup>
 /** MAIN-CBM-01 — statements live; SET owns full assumptions */
 import CbmFleetNav from '../../cbm-fleet-nav.vue';
 import CbmKpiStrip from '../../cbm-kpi-strip.vue';
@@ -10,7 +10,7 @@ const vm = getModel('CBM001_A');
  * per the established UK convention (same as apar/001/a's Aging|DSO split). */
 type TabId = 'pnl' | 'cf' | 'bs' | 'valuation' | 'ratio' | 'monthly';
 const activeTab = ref<TabId>('pnl');
-const tabs: Array<{id: TabId; title: string}> = [
+const tabs: Array<{ id: TabId; title: string }> = [
     {id: 'pnl', title: 'P&L năm'},
     {id: 'cf', title: 'Cash Flow'},
     {id: 'bs', title: 'Bảng cân đối'},
@@ -27,7 +27,7 @@ const tabs: Array<{id: TabId; title: string}> = [
  * directly; when a tab has more than one chart, the modal itself carries an `nts-combo-box` chart
  * picker (via TableChartModal's `#picker` slot) so switching happens in place, modal open throughout.
  */
-type ChartEntry = {id: string; title: string; option: Record<string, unknown>};
+type ChartEntry = { id: string; title: string; option: Record<string, unknown> };
 const chartsByTab = computed<Partial<Record<TabId, ChartEntry[]>>>(() => ({
     pnl: [{id: 'margin', title: 'Gross Margin % (năm)', option: vm.marginChartOption}],
     cf: [
@@ -49,6 +49,7 @@ const activeChart = computed<ChartEntry | null>(() => {
     if (!charts.length) return null;
     return charts.find((c) => c.id === selectedChartId.value) ?? charts[0];
 });
+
 function openChartModal(): void {
     if (!selectedChartId.value) selectedChartId.value = chartsForActiveTab.value[0]?.id ?? null;
     chartModalOpen.value = true;
@@ -126,7 +127,7 @@ const valuationGrid = computed(() => {
 
 <template>
     <app-page-layout align="start" class="cbm001-a-page">
-        <section class="cbm001-a-criteria" aria-label="Điều hướng và driver">
+        <section aria-label="Điều hướng và driver" class="cbm001-a-criteria">
             <CbmFleetNav current="cbm/001/a"/>
             <p class="cbm001-a-note">{{ vm.sourceNote }}</p>
             <p v-if="vm.setBridgeNote" class="cbm001-a-note">{{ vm.setBridgeNote }}</p>
@@ -138,8 +139,8 @@ const valuationGrid = computed(() => {
                     <nts-form-label text="Công suất bán"/>
                     <nts-number-editor
                         v-model="vm.capacity"
-                        :min="0"
                         :decimallength="0"
+                        :min="0"
                         @update:model-value="() => vm.applyInput()"
                     />
                 </div>
@@ -147,9 +148,9 @@ const valuationGrid = computed(() => {
                     <nts-form-label text="Mix M12"/>
                     <nts-number-editor
                         v-model="vm.mixM12"
-                        :min="0"
-                        :max="1"
                         :decimallength="2"
+                        :max="1"
+                        :min="0"
                         @update:model-value="() => vm.applyInput()"
                     />
                 </div>
@@ -157,9 +158,9 @@ const valuationGrid = computed(() => {
                     <nts-form-label text="Rf (R1)"/>
                     <nts-number-editor
                         v-model="vm.rfR1"
-                        :min="0"
-                        :max="1"
                         :decimallength="3"
+                        :max="1"
+                        :min="0"
                         @update:model-value="() => vm.applyInput()"
                     />
                 </div>
@@ -167,9 +168,9 @@ const valuationGrid = computed(() => {
                     <nts-form-label text="CEO FTE M12"/>
                     <nts-number-editor
                         v-model="vm.staffCeoFteM12"
-                        :min="0"
-                        :max="10"
                         :decimallength="2"
+                        :max="10"
+                        :min="0"
                         @update:model-value="() => vm.applyInput()"
                     />
                 </div>
@@ -184,7 +185,7 @@ const valuationGrid = computed(() => {
         <!-- Statement tables: nts-grid (see buildStatementGrid/valuationGrid, script) -->
         <nts-tab-panel v-model="activeTab" :data-source="tabs" direction="vertical">
             <template v-if="activeTab === 'pnl'">
-                <div class="cbm001-a-stmt" role="group" aria-label="FIN-P&L annual">
+                <div aria-label="FIN-P&L annual" class="cbm001-a-stmt" role="group">
                     <p class="cbm001-a-chart-title">P&L năm (YR1–YR5)</p>
                     <p v-if="chartsForActiveTab.length" class="cbm001-a-chart-triggers">
                         <nts-button
@@ -201,7 +202,7 @@ const valuationGrid = computed(() => {
             </template>
 
             <template v-else-if="activeTab === 'cf'">
-                <div class="cbm001-a-stmt" role="group" aria-label="Cash flow">
+                <div aria-label="Cash flow" class="cbm001-a-stmt" role="group">
                     <p class="cbm001-a-chart-title">Cash Flow</p>
                     <p v-if="chartsForActiveTab.length" class="cbm001-a-chart-triggers">
                         <nts-button
@@ -218,28 +219,28 @@ const valuationGrid = computed(() => {
             </template>
 
             <template v-else-if="activeTab === 'bs'">
-                <div class="cbm001-a-bs" role="group" aria-label="Balance sheet">
+                <div aria-label="Balance sheet" class="cbm001-a-bs" role="group">
                     <p class="cbm001-a-chart-title">Balance Sheet</p>
                     <nts-grid :options="bsGrid"/>
                 </div>
             </template>
 
             <template v-else-if="activeTab === 'valuation'">
-                <div class="cbm001-a-stmt" role="group" aria-label="Valuation">
+                <div aria-label="Valuation" class="cbm001-a-stmt" role="group">
                     <p class="cbm001-a-chart-title">Valuation First Round</p>
                     <nts-grid :options="valuationGrid"/>
                 </div>
             </template>
 
             <template v-else-if="activeTab === 'ratio'">
-                <div class="cbm001-a-stmt" role="group" aria-label="Ratios">
+                <div aria-label="Ratios" class="cbm001-a-stmt" role="group">
                     <p class="cbm001-a-chart-title">Tỷ số tài chính</p>
                     <nts-grid :options="ratioGrid"/>
                 </div>
             </template>
 
             <template v-else>
-                <div class="cbm001-a-table-scroll" aria-label="Monthly bridge">
+                <div aria-label="Monthly bridge" class="cbm001-a-table-scroll">
                     <p class="cbm001-a-chart-title">Cầu tháng YR1</p>
                     <p v-if="chartsForActiveTab.length" class="cbm001-a-chart-triggers">
                         <nts-button
@@ -258,8 +259,8 @@ const valuationGrid = computed(() => {
 
         <table-chart-modal
             v-model="chartModalOpen"
-            :title="activeChart?.title ?? ''"
             :option="activeChart?.option ?? {}"
+            :title="activeChart?.title ?? ''"
             :width="880"
             chart-height="360px"
         >

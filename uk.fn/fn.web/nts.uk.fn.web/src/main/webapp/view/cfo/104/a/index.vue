@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 const vm = getModel('CFO104_A');
 </script>
 
@@ -27,21 +27,22 @@ const vm = getModel('CFO104_A');
                 <h3 class="cfo104-a-card-title">Ngưỡng thông báo</h3>
                 <div class="cfo104-a-form-stack">
                     <div class="uk-app-form-row">
-                        <nts-form-label text="Ngưỡng thị phần kết hợp (%)" required/>
+                        <nts-form-label required text="Ngưỡng thị phần kết hợp (%)"/>
                         <div class="uk-app-value-cell">
-                            <nts-number-editor v-model="vm.form.nguongThiPhanKetHop" :min="0" :max="100" :decimallength="0"/>
+                            <nts-number-editor v-model="vm.form.nguongThiPhanKetHop" :decimallength="0" :max="100"
+                                               :min="0"/>
                         </div>
                     </div>
                     <div class="uk-app-form-row">
-                        <nts-form-label text="Ngưỡng tổng tài sản kết hợp (₫)" required/>
+                        <nts-form-label required text="Ngưỡng tổng tài sản kết hợp (₫)"/>
                         <div class="uk-app-value-cell">
-                            <nts-number-editor v-model="vm.form.nguongTongTaiSanKetHop" :min="0" :decimallength="0"/>
+                            <nts-number-editor v-model="vm.form.nguongTongTaiSanKetHop" :decimallength="0" :min="0"/>
                         </div>
                     </div>
                     <div class="uk-app-form-row">
-                        <nts-form-label text="Ngưỡng tổng doanh thu kết hợp (₫)" required/>
+                        <nts-form-label required text="Ngưỡng tổng doanh thu kết hợp (₫)"/>
                         <div class="uk-app-value-cell">
-                            <nts-number-editor v-model="vm.form.nguongTongDoanhThuKetHop" :min="0" :decimallength="0"/>
+                            <nts-number-editor v-model="vm.form.nguongTongDoanhThuKetHop" :decimallength="0" :min="0"/>
                         </div>
                     </div>
                 </div>
@@ -55,15 +56,15 @@ const vm = getModel('CFO104_A');
                 <h3 class="cfo104-a-card-title">Chi phí &amp; độ trễ tuân thủ</h3>
                 <div class="cfo104-a-form-stack">
                     <div class="uk-app-form-row">
-                        <nts-form-label text="Độ trễ xin phép ước tính (ngày)" required/>
+                        <nts-form-label required text="Độ trễ xin phép ước tính (ngày)"/>
                         <div class="uk-app-value-cell">
-                            <nts-number-editor v-model="vm.form.doTreXinPhepUocTinh" :min="0" :decimallength="0"/>
+                            <nts-number-editor v-model="vm.form.doTreXinPhepUocTinh" :decimallength="0" :min="0"/>
                         </div>
                     </div>
                     <div class="uk-app-form-row">
-                        <nts-form-label text="Chi phí tuân thủ ước tính (₫)" required/>
+                        <nts-form-label required text="Chi phí tuân thủ ước tính (₫)"/>
                         <div class="uk-app-value-cell">
-                            <nts-number-editor v-model="vm.form.chiPhiTuanThuUocTinh" :min="0" :decimallength="0"/>
+                            <nts-number-editor v-model="vm.form.chiPhiTuanThuUocTinh" :decimallength="0" :min="0"/>
                         </div>
                     </div>
                 </div>

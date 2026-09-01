@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 /**
  * SET-APAR-01 — MD catalog · Phase 2 P1: nts-t-grid (CF101 SoT)
  */
@@ -114,14 +114,14 @@ watch(
                     <nts-button text="Thêm đối tác" @click="() => vm.addNew()"/>
                     <nts-button text="Nhập danh mục (MVP)" @click="() => vm.importMaster()"/>
                     <nts-button
+                        :disabled="vm.selectedId === null && !vm.isNew"
                         text="Lưu"
                         variant="primary"
-                        :disabled="vm.selectedId === null && !vm.isNew"
                         @click="() => vm.savePartner()"
                     />
                     <nts-button
-                        text="Hủy"
                         :disabled="vm.selectedId === null && !vm.isNew"
+                        text="Hủy"
                         @click="() => vm.cancelEdit()"
                     />
                 </div>
@@ -130,96 +130,96 @@ watch(
         </template>
 
         <nts-tab-panel v-model="vm.activeTab" :data-source="[...vm.tabs]" direction="horizontal">
-        <section v-if="vm.activeTab === 'hanMuc'" class="apar101-a-panel">
-            <app-master-detail-layout :master-width="620" class="apar101-a-master-detail">
+            <section v-if="vm.activeTab === 'hanMuc'" class="apar101-a-panel">
+                <app-master-detail-layout :master-width="620" class="apar101-a-master-detail">
 
-                <template #master>
-                    <div class="uk-app-grid-host apar101-a-master-host">
-                        <nts-t-grid
-                            :options="masterGrid"
-                            @row-click="onMasterRowClick"
-                        />
-                    </div>
-                </template>
+                    <template #master>
+                        <div class="uk-app-grid-host apar101-a-master-host">
+                            <nts-t-grid
+                                :options="masterGrid"
+                                @row-click="onMasterRowClick"
+                            />
+                        </div>
+                    </template>
 
-                <template #detail-header>
-                    <span v-if="vm.isNew">Thêm đối tác mới</span>
-                    <span v-else-if="vm.selectedId !== null">{{ vm.form.doiTac }}</span>
-                    <span v-else class="apar101-a-detail-title--empty">Chọn 1 đối tác để xem/sửa chi tiết</span>
-                </template>
+                    <template #detail-header>
+                        <span v-if="vm.isNew">Thêm đối tác mới</span>
+                        <span v-else-if="vm.selectedId !== null">{{ vm.form.doiTac }}</span>
+                        <span v-else class="apar101-a-detail-title--empty">Chọn 1 đối tác để xem/sửa chi tiết</span>
+                    </template>
 
-                <template #detail>
-                    <div v-if="vm.selectedId !== null || vm.isNew" class="apar101-a-detail-form">
-                        <ui-notification
-                            v-if="vm.errorMessage"
-                            :message="vm.errorMessage"
-                            storage-key="apar101-error"
-                        />
+                    <template #detail>
+                        <div v-if="vm.selectedId !== null || vm.isNew" class="apar101-a-detail-form">
+                            <ui-notification
+                                v-if="vm.errorMessage"
+                                :message="vm.errorMessage"
+                                storage-key="apar101-error"
+                            />
 
-                        <div class="uk-app-form-row">
-                            <nts-form-label text="Đối tác" required/>
-                            <div class="uk-app-value-cell">
-                                <input
-                                    v-model="vm.form.doiTac"
-                                    class="apar101-a-native-input"
-                                    list="apar101-a-partner-options"
-                                    placeholder="Chọn hoặc gõ tên đối tác"
-                                />
-                                <datalist id="apar101-a-partner-options">
-                                    <option v-for="name in vm.partnerOptionsForForm" :key="name" :value="name"/>
-                                </datalist>
+                            <div class="uk-app-form-row">
+                                <nts-form-label required text="Đối tác"/>
+                                <div class="uk-app-value-cell">
+                                    <input
+                                        v-model="vm.form.doiTac"
+                                        class="apar101-a-native-input"
+                                        list="apar101-a-partner-options"
+                                        placeholder="Chọn hoặc gõ tên đối tác"
+                                    />
+                                    <datalist id="apar101-a-partner-options">
+                                        <option v-for="name in vm.partnerOptionsForForm" :key="name" :value="name"/>
+                                    </datalist>
+                                </div>
+                            </div>
+                            <div class="uk-app-form-row">
+                                <nts-form-label required text="Loại đối tác"/>
+                                <div class="uk-app-value-cell">
+                                    <nts-combo-box
+                                        v-model="vm.form.loaiDoiTac"
+                                        :options="[{value: 'KH', text: 'Khách hàng (KH)'}, {value: 'NCC', text: 'Nhà cung cấp (NCC)'}]"
+                                        options-text="text"
+                                        options-value="value"
+                                    />
+                                </div>
+                            </div>
+                            <div class="uk-app-form-row">
+                                <nts-form-label required text="Hạn mức tín dụng"/>
+                                <div class="uk-app-value-cell">
+                                    <nts-number-editor v-model="vm.form.hanMucTinDung" :min="0"/>
+                                </div>
+                            </div>
+                            <div class="uk-app-form-row">
+                                <nts-form-label text="Số ngày nợ"/>
+                                <div class="uk-app-value-cell">
+                                    <nts-number-editor v-model="vm.form.soNgayChoNo" :min="0"/>
+                                </div>
+                            </div>
+                            <div class="uk-app-form-row">
+                                <nts-form-label text="% CK sớm"/>
+                                <div class="uk-app-value-cell">
+                                    <nts-number-editor v-model="vm.form.chietKhauThanhToanSom" :max="100" :min="0"/>
+                                </div>
+                            </div>
+                            <div class="uk-app-form-row">
+                                <nts-form-label text="% cảnh báo"/>
+                                <div class="uk-app-value-cell">
+                                    <nts-number-editor v-model="vm.form.canhBaoDatPhanTram" :max="100" :min="1"/>
+                                </div>
                             </div>
                         </div>
-                        <div class="uk-app-form-row">
-                            <nts-form-label text="Loại đối tác" required/>
-                            <div class="uk-app-value-cell">
-                                <nts-combo-box
-                                    v-model="vm.form.loaiDoiTac"
-                                    :options="[{value: 'KH', text: 'Khách hàng (KH)'}, {value: 'NCC', text: 'Nhà cung cấp (NCC)'}]"
-                                    options-text="text"
-                                    options-value="value"
-                                />
-                            </div>
-                        </div>
-                        <div class="uk-app-form-row">
-                            <nts-form-label text="Hạn mức tín dụng" required/>
-                            <div class="uk-app-value-cell">
-                                <nts-number-editor v-model="vm.form.hanMucTinDung" :min="0"/>
-                            </div>
-                        </div>
-                        <div class="uk-app-form-row">
-                            <nts-form-label text="Số ngày nợ"/>
-                            <div class="uk-app-value-cell">
-                                <nts-number-editor v-model="vm.form.soNgayChoNo" :min="0"/>
-                            </div>
-                        </div>
-                        <div class="uk-app-form-row">
-                            <nts-form-label text="% CK sớm"/>
-                            <div class="uk-app-value-cell">
-                                <nts-number-editor v-model="vm.form.chietKhauThanhToanSom" :min="0" :max="100"/>
-                            </div>
-                        </div>
-                        <div class="uk-app-form-row">
-                            <nts-form-label text="% cảnh báo"/>
-                            <div class="uk-app-value-cell">
-                                <nts-number-editor v-model="vm.form.canhBaoDatPhanTram" :min="1" :max="100"/>
-                            </div>
-                        </div>
-                    </div>
 
-                    <p v-else class="apar101-a-detail-placeholder">
-                        Chọn 1 đối tác ở danh sách bên trái để xem hoặc sửa hạn mức, hoặc bấm "Thêm đối tác".
-                    </p>
-                </template>
-            </app-master-detail-layout>
-        </section>
+                        <p v-else class="apar101-a-detail-placeholder">
+                            Chọn 1 đối tác ở danh sách bên trái để xem hoặc sửa hạn mức, hoặc bấm "Thêm đối tác".
+                        </p>
+                    </template>
+                </app-master-detail-layout>
+            </section>
 
-        <section v-else class="apar101-a-panel">
-            <h3 class="apar101-a-section-title">Chuẩn phân tuổi nợ (SSOT — chỉ đọc, không sửa ngưỡng trên MVP)</h3>
-            <div class="uk-app-grid-host">
-                <nts-t-grid :options="agingGrid"/>
-            </div>
-        </section>
+            <section v-else class="apar101-a-panel">
+                <h3 class="apar101-a-section-title">Chuẩn phân tuổi nợ (SSOT — chỉ đọc, không sửa ngưỡng trên MVP)</h3>
+                <div class="uk-app-grid-host">
+                    <nts-t-grid :options="agingGrid"/>
+                </div>
+            </section>
         </nts-tab-panel>
     </app-page-layout>
 </template>

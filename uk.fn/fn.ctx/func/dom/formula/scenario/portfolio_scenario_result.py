@@ -1,9 +1,12 @@
 """PortfolioScenarioResult — Java record port."""
 from __future__ import annotations
+
 from dataclasses import dataclass
 from decimal import Decimal
-from typing import Optional, Sequence, Tuple
+from typing import Tuple
+
 from func.dom.formula.scenario.rebalance_trade import RebalanceTrade
+
 
 @dataclass(frozen=True, slots=True)
 class PortfolioScenarioResult:

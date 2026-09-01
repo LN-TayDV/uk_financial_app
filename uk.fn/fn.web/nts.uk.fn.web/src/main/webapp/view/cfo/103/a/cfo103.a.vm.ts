@@ -73,24 +73,19 @@ export class Cfo103A extends ScreenModel {
     readonly selectedTctdId = ref<string | null>(null);
     readonly isNewTctd = ref(false);
     readonly tctdForm = ref<Cfo103Tctd>(emptyTctdForm());
-
-    private savedRoadmap: Cfo103RoadmapRow[] = buildDefaultRoadmap();
-
     readonly currentYear = CURRENT_YEAR;
-
     // % hạn mức 1 khách hàng năm hiện tại — đọc từ dòng năm hiện tại trong lộ trình (BA §2.1)
     readonly tyLeHanMuc1KH = computed(() => this.roadmap.value.find((r) => r.year === CURRENT_YEAR)?.tyLeHanMuc1KH ?? 0);
     readonly tyLeHanMucNhomLienQuan = computed(
         () => this.roadmap.value.find((r) => r.year === CURRENT_YEAR)?.tyLeHanMucNhomLienQuan ?? 0,
     );
-
     // Hạn mức tối đa xem trước trong form thêm/sửa TCTD — tính live theo % hạn mức năm hiện tại
     readonly hanMucToiDaForm = computed(() => this.hanMucToiDa(this.tctdForm.value.vonTuCoNH));
-
     // Danh sách TCTD kèm HanMucToiDa tính sẵn — feed cột grid master (nts-grid-list không tự tính field dẫn xuất)
     readonly tctdRows = computed(() =>
         this.tctds.value.map((t) => ({...t, hanMucToiDa: this.hanMucToiDa(t.vonTuCoNH)})),
     );
+    private savedRoadmap: Cfo103RoadmapRow[] = buildDefaultRoadmap();
 
     init(): void {
     }

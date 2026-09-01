@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 /** Pattern J (ANALYTICS PAIR) — table‖chart cùng viewport */
 import {computed, reactive, ref, watch} from 'vue';
 import {fmtMoney, fmtNum, vmModel} from '@common/screen';
@@ -13,6 +13,7 @@ const ROW_H = 30;
 const HEADER_H = 40;
 const HBAR = 18;
 const DESK_MIN = 10;
+
 function deskH(n: number): number {
     return ROW_H * Math.max(n, DESK_MIN) + HEADER_H + HBAR;
 }
@@ -43,7 +44,12 @@ const trendGrid = reactive(createTGridOptions({
         {key: 'tonKho', headerText: 'Tồn kho\n(VND)', width: 128, formatter: (v) => fmtMoney(v)},
         {key: 'gvhb', headerText: 'GVHB\n(VND)', width: 128, formatter: (v) => fmtMoney(v)},
         {key: 'tonKhoBQ', headerText: 'Tồn kho BQ\n(VND)', width: 128, formatter: (v) => fmtMoney(v)},
-        {key: 'vongQuay', headerText: 'Vòng quay\n(lần/quý)', width: 120, formatter: (v) => formatRatio(v as number | null)},
+        {
+            key: 'vongQuay',
+            headerText: 'Vòng quay\n(lần/quý)',
+            width: 120,
+            formatter: (v) => formatRatio(v as number | null)
+        },
         {key: 'dio', headerText: 'DIO\n(ngày)', width: 100, formatter: (v) => formatDays(v as number | null)},
         {key: 'isThat', headerText: 'Nguồn', width: 96, formatter: (v) => (v ? 'Thật' : 'Minh hoạ')},
     ],
@@ -63,7 +69,7 @@ watch(() => vm.trendRows, (rows) => {
 
 <template>
     <app-page-layout align="start" class="apar003-a-page">
-        <app-shell-dialog v-model="explainOpen" title="Giải thích DIO" :width="560">
+        <app-shell-dialog v-model="explainOpen" :width="560" title="Giải thích DIO">
             <div class="apar003-a-explain">
                 <section class="apar003-a-explain__block">
                     <h3 class="apar003-a-explain__h">Đây là gì</h3>
@@ -86,7 +92,8 @@ watch(() => vm.trendRows, (rows) => {
                     <h3 class="apar003-a-explain__h">Việc nên làm</h3>
                     <ul class="apar003-a-explain__list">
                         <li>
-                            <nts-link-button :action="() => vm.goToApar001()">Xem CCC / Phân tích phải thu</nts-link-button>
+                            <nts-link-button :action="() => vm.goToApar001()">Xem CCC / Phân tích phải thu
+                            </nts-link-button>
                         </li>
                     </ul>
                 </section>
@@ -97,30 +104,35 @@ watch(() => vm.trendRows, (rows) => {
         </app-shell-dialog>
 
         <template v-if="vm.hasData">
-            <div class="apar003-a-keyinfo" aria-label="Chỉ số quyết định">
+            <div aria-label="Chỉ số quyết định" class="apar003-a-keyinfo">
                 <div class="uk-app-form-row">
                     <nts-form-label text="Tồn kho hiện tại"/>
                     <div class="uk-app-value-cell">
-                        <nts-number-editor :model-value="vm.tonKhoHienTai" :enable="false" :grouplength="3" symbol-char="VNĐ"/>
+                        <nts-number-editor :enable="false" :grouplength="3" :model-value="vm.tonKhoHienTai"
+                                           symbol-char="VNĐ"/>
                     </div>
                 </div>
                 <div class="uk-app-form-row">
                     <nts-form-label text="Vòng quay tồn kho"/>
                     <div class="uk-app-value-cell">
-                        <nts-number-editor :model-value="vm.vongQuayHienTai" :enable="false" :decimallength="2" symbol-char="lần/quý"/>
+                        <nts-number-editor :decimallength="2" :enable="false" :model-value="vm.vongQuayHienTai"
+                                           symbol-char="lần/quý"/>
                     </div>
                 </div>
                 <div class="uk-app-form-row">
                     <nts-form-label text="DIO"/>
                     <div class="uk-app-value-cell">
-                        <nts-number-editor :model-value="vm.dioHienTai" :enable="false" :decimallength="1" symbol-char="ngày"/>
-                        <nts-help-button position="right center">DIO &gt; 45 ngày thường cần rà soát tồn kho chậm.</nts-help-button>
+                        <nts-number-editor :decimallength="1" :enable="false" :model-value="vm.dioHienTai"
+                                           symbol-char="ngày"/>
+                        <nts-help-button position="right center">DIO &gt; 45 ngày thường cần rà soát tồn kho chậm.
+                        </nts-help-button>
                     </div>
                 </div>
                 <div class="uk-app-form-row">
                     <nts-form-label text="ΔTồn kho QoQ"/>
                     <div class="uk-app-value-cell">
-                        <nts-number-editor :model-value="vm.deltaQoQ.abs" :enable="false" :grouplength="3" symbol-char="VNĐ"/>
+                        <nts-number-editor :enable="false" :grouplength="3" :model-value="vm.deltaQoQ.abs"
+                                           symbol-char="VNĐ"/>
                         <nts-help-button v-if="vm.deltaQoQ.pct !== null" position="right center">
                             {{ fmtNum(vm.deltaQoQ.pct, 1) }}%
                         </nts-help-button>
@@ -128,7 +140,7 @@ watch(() => vm.trendRows, (rows) => {
                 </div>
             </div>
 
-            <section class="apar003-a-table-block" :style="trendDeskStyle" aria-label="Bảng xu hướng 8 quý">
+            <section :style="trendDeskStyle" aria-label="Bảng xu hướng 8 quý" class="apar003-a-table-block">
                 <p class="apar003-a-table-block__label">Bảng xu hướng 8 quý — Tồn kho / GVHB / Vòng quay / DIO</p>
                 <div class="apar003-a-pair">
                     <div class="apar003-a-pair__table uk-app-grid-host apar003-a-grid-host">
@@ -143,7 +155,9 @@ watch(() => vm.trendRows, (rows) => {
         </template>
 
         <section v-else class="apar003-a-card apar003-a-empty">
-            <p>Chưa nạp tồn kho. <nts-link-button :action="() => vm.goToDataSource()">Nguồn dữ liệu</nts-link-button></p>
+            <p>Chưa nạp tồn kho.
+                <nts-link-button :action="() => vm.goToDataSource()">Nguồn dữ liệu</nts-link-button>
+            </p>
         </section>
 
         <template #actions>

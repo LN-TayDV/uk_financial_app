@@ -13,16 +13,12 @@ import {
     useAjax,
     useNavigate,
 } from 'nts.uk.vue.web';
+import {catalogProgramRows, catalogScreenUrl,} from '@view/demo/001/a/catalog/shared/catalog-routing';
 import {
-    catalogProgramRows,
-    catalogScreenUrl,
-} from '@view/demo/001/a/catalog/shared/catalog-routing';
-import {
+    listAllScreenRoutes,
     navigateToProgramId,
     navigateToProgramPath,
-    listAllScreenRoutes,
     viewScreenUrlForProgramId,
-    viewScreenUrlForScreenId,
 } from '@common/screen';
 import CatalogPageLayout from '@view/demo/001/a/pages/_shared/CatalogPageLayout.vue';
 import CatalogDemoResult from '@view/demo/001/a/pages/_shared/CatalogDemoResult.vue';

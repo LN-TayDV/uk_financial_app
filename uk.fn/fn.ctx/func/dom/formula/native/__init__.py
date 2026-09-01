@@ -7,9 +7,9 @@ CẤM import from ``uk.core`` common.
 """
 from __future__ import annotations
 
+from func.dom.formula.native import linalg
 from func.dom.formula.native.cashflow import irr, mirr, npv, npvBatch
 from func.dom.formula.native.distributions import normCdf, normPdf, normPpf
-from func.dom.formula.native import linalg
 from func.dom.formula.native.stats_tools import covarianceMatrix, linregress
 
 __all__ = [

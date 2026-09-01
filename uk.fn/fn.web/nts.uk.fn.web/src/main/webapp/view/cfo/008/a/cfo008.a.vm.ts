@@ -15,10 +15,7 @@
 import {Bean, defineScreenRegistration, ScreenModel} from '@common/screen';
 import {getDialogService} from 'nts.uk.vue.web';
 import {computed, ref} from 'vue';
-import {
-    formatRequestError,
-    postFormulaEvaluate,
-} from '../../../func/001/a/finance-formulas/utils/finance-formula-api';
+import {formatRequestError, postFormulaEvaluate,} from '../../../func/001/a/finance-formulas/utils/finance-formula-api';
 
 export type BienDieuChinh = 'Vay ngắn hạn bổ sung' | 'Giảm tiền mặt';
 
@@ -162,7 +159,7 @@ export class Cfo008A extends ScreenModel {
                     equityMultiplier: this.donBayTCDuKien,
                 },
             });
-            const raw = res.result ?? (res as {value?: number}).value;
+            const raw = res.result ?? (res as { value?: number }).value;
             if (res.supported !== false && typeof raw === 'number' && Number.isFinite(raw)) {
                 this.beRoeDuKienPct.value = raw * 100;
                 this.beDupontNote.value = 'ROE dự kiến ← evaluate #30';

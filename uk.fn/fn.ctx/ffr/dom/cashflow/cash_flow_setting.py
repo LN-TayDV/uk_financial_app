@@ -1,10 +1,10 @@
 """CashFlowSetting — Java path parity."""
 from __future__ import annotations
 
-from nts.arc.layer.dom import AggregateRoot
 from ffr.dom.cashflow.cash_flow_amount import CashFlowAmount
 from ffr.dom.cashflow.cash_flow_variance_value import CashFlowVarianceValue
 from ffr.dom.cashflow.opportunity_cost_rate import OpportunityCostRate
+from nts.arc.layer.dom import AggregateRoot
 
 
 class CashFlowSetting(AggregateRoot[str]):

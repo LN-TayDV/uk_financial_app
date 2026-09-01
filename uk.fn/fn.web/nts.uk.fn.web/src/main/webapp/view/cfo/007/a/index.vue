@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 /** Wave F · Pattern A · chart→Modal · nts-t-grid SoT — benchmark metrics readonly list */
 import {reactive, ref, watch} from 'vue';
 import {createTGridOptions, fmtNum} from '@common/screen';
@@ -10,6 +10,7 @@ const trendChartOpen = ref(false);
 const ROW_H = 30;
 const HEADER_H = 40;
 const HBAR = 18;
+
 function deskH(n: number): number {
     return ROW_H * Math.max(n, 1) + HEADER_H + HBAR;
 }
@@ -30,7 +31,7 @@ const metricsGrid = reactive(
                 headerText: 'Chỉ tiêu',
                 width: 180,
                 formatter: (v, row) => {
-                    const rev = (row as {reverse?: boolean})?.reverse ? ' (chiều ngược)' : '';
+                    const rev = (row as { reverse?: boolean })?.reverse ? ' (chiều ngược)' : '';
                     return `${v ?? ''}${rev}`;
                 },
             },
@@ -39,7 +40,7 @@ const metricsGrid = reactive(
                 headerText: 'Công ty',
                 width: 120,
                 formatter: (v, row) => {
-                    const donVi = (row as {donVi?: string})?.donVi ?? '';
+                    const donVi = (row as { donVi?: string })?.donVi ?? '';
                     return `${Number(v).toLocaleString('vi-VN')} ${donVi}`.trim();
                 },
             },
@@ -57,7 +58,7 @@ const metricsGrid = reactive(
                 headerText: 'Nhận định',
                 width: 140,
                 formatter: (_v, row) => {
-                    const p = Number((row as {percentile?: number})?.percentile ?? 0);
+                    const p = Number((row as { percentile?: number })?.percentile ?? 0);
                     return p > 50 ? 'Trên trung vị' : 'Dưới trung vị';
                 },
             },
@@ -105,13 +106,13 @@ watch(
 
         <table-chart-modal
             v-model="trendChartOpen"
-            title="Trend điểm xếp hạng tổng thể (8 kỳ)"
             :option="vm.trendChartOption"
             :width="880"
             chart-height="360px"
+            title="Trend điểm xếp hạng tổng thể (8 kỳ)"
         />
 
-        <section class="cfo007-a-criteria uk-app-criteria-strip" aria-label="Tiêu chí benchmark">
+        <section aria-label="Tiêu chí benchmark" class="cfo007-a-criteria uk-app-criteria-strip">
             <div class="cfo007-a-criteria__field">
                 <nts-form-label text="Ngành (VSIC)"/>
                 <nts-combo-box
@@ -150,55 +151,59 @@ watch(
         </section>
 
         <app-dashboard-layout :columns="1" :gap="16">
-        <app-dashboard-tile :span="1">
-            <p v-if="vm.mauNganhNho" class="cfo007-a-banner cfo007-a-banner--warn">
-                Mẫu ngành &lt; 10 DN — percentile chỉ mang tính tham khảo.
-            </p>
-            <p class="cfo007-a-banner">
-                Chỉ tiêu yếu nhất: <strong>{{ vm.yeuNhat.ten }}</strong> (percentile {{ vm.yeuNhat.percentile.toFixed(0) }}) — xem chi tiết ở màn nguồn.
-            </p>
+            <app-dashboard-tile :span="1">
+                <p v-if="vm.mauNganhNho" class="cfo007-a-banner cfo007-a-banner--warn">
+                    Mẫu ngành &lt; 10 DN — percentile chỉ mang tính tham khảo.
+                </p>
+                <p class="cfo007-a-banner">
+                    Chỉ tiêu yếu nhất: <strong>{{ vm.yeuNhat.ten }}</strong> (percentile
+                    {{ vm.yeuNhat.percentile.toFixed(0) }}) — xem chi tiết ở màn nguồn.
+                </p>
 
-            <app-metric-strip-layout :columns="4">
-                <template #metrics>
-                    <app-metric-card label="Điểm xếp hạng tổng thể" :value="vm.diemXepHangTongThe.toFixed(0)" tone="up"/>
-                    <app-metric-card label="Mạnh nhất" :value="vm.manhNhat.ten" tone="up"/>
-                    <app-metric-card label="Yếu nhất" :value="vm.yeuNhat.ten" tone="warn"/>
-                    <app-metric-card label="Số chỉ tiêu > P50" :value="vm.soChiTieuTrenP50 + '/' + vm.metrics.length" tone="neutral"/>
-                </template>
-            </app-metric-strip-layout>
+                <app-metric-strip-layout :columns="4">
+                    <template #metrics>
+                        <app-metric-card :value="vm.diemXepHangTongThe.toFixed(0)" label="Điểm xếp hạng tổng thể"
+                                         tone="up"/>
+                        <app-metric-card :value="vm.manhNhat.ten" label="Mạnh nhất" tone="up"/>
+                        <app-metric-card :value="vm.yeuNhat.ten" label="Yếu nhất" tone="warn"/>
+                        <app-metric-card :value="vm.soChiTieuTrenP50 + '/' + vm.metrics.length"
+                                         label="Số chỉ tiêu > P50" tone="neutral"/>
+                    </template>
+                </app-metric-strip-layout>
 
-            <div class="cfo007-a-pair">
-                <div class="uk-app-grid-host cfo007-a-pair__table">
-                    <nts-t-grid :options="metricsGrid"/>
+                <div class="cfo007-a-pair">
+                    <div class="uk-app-grid-host cfo007-a-pair__table">
+                        <nts-t-grid :options="metricsGrid"/>
+                    </div>
+                    <div class="cfo007-a-chart-box">
+                        <p class="cfo007-a-chart-caption">Radar — Công ty vs P50 ngành (percentile)</p>
+                        <nts-chart :option="vm.radarChartOption" height="360px" width="100%"/>
+                    </div>
                 </div>
-                <div class="cfo007-a-chart-box">
-                    <p class="cfo007-a-chart-caption">Radar — Công ty vs P50 ngành (percentile)</p>
-                    <nts-chart :option="vm.radarChartOption" height="360px" width="100%"/>
-                </div>
-            </div>
 
-            <p class="uk-app-form-row">
-                <nts-form-label text="Δ 8 quý"/>
-                <nts-help-button position="right center">
-                    {{ vm.trendStart }}→{{ vm.trendEnd }} ({{ vm.trendDelta >= 0 ? '+' : '' }}{{ vm.trendDelta }} điểm)
-                </nts-help-button>
-            </p>
+                <p class="uk-app-form-row">
+                    <nts-form-label text="Δ 8 quý"/>
+                    <nts-help-button position="right center">
+                        {{ vm.trendStart }}→{{ vm.trendEnd }} ({{ vm.trendDelta >= 0 ? '+' : '' }}{{ vm.trendDelta }}
+                        điểm)
+                    </nts-help-button>
+                </p>
 
-            <section class="cfo007-a-config-panel">
-                <h3 class="cfo007-a-card-title">Cấu hình benchmark</h3>
-                <div v-if="vm.nhomSoSanh === 'PEER_SET'" class="cfo007-a-peer-form">
-                    <nts-text-editor v-model="vm.newPeerName" placeholder="Tên đối thủ"/>
-                    <nts-button text="+ Thêm đối thủ tự khai" @click="() => vm.themDoiThu()"/>
-                </div>
-                <ul v-if="vm.peerList.length > 0" class="cfo007-a-peer-list">
-                    <li v-for="p in vm.peerList" :key="p">
-                        {{ p }}
-                        <button type="button" class="cfo007-a-peer-remove" @click="() => vm.xoaDoiThu(p)">×</button>
-                    </li>
-                </ul>
-            </section>
+                <section class="cfo007-a-config-panel">
+                    <h3 class="cfo007-a-card-title">Cấu hình benchmark</h3>
+                    <div v-if="vm.nhomSoSanh === 'PEER_SET'" class="cfo007-a-peer-form">
+                        <nts-text-editor v-model="vm.newPeerName" placeholder="Tên đối thủ"/>
+                        <nts-button text="+ Thêm đối thủ tự khai" @click="() => vm.themDoiThu()"/>
+                    </div>
+                    <ul v-if="vm.peerList.length > 0" class="cfo007-a-peer-list">
+                        <li v-for="p in vm.peerList" :key="p">
+                            {{ p }}
+                            <button class="cfo007-a-peer-remove" type="button" @click="() => vm.xoaDoiThu(p)">×</button>
+                        </li>
+                    </ul>
+                </section>
 
-        </app-dashboard-tile>
+            </app-dashboard-tile>
         </app-dashboard-layout>
     </app-page-layout>
 </template>

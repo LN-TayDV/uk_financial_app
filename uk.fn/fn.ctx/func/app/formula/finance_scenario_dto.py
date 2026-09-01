@@ -3,14 +3,13 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from decimal import Decimal
-from typing import Optional, Sequence
+from typing import Sequence
 
 from func.app.formula.capital_structure_scenario_dto import CapitalStructureScenarioDto
 from func.dom.formula.scenario.apv_scenario_overlay import ApvScenarioOverlay
 from func.dom.formula.scenario.finance_scenario_engine import FinanceScenarioEngine
 from func.dom.formula.scenario.portfolio_scenario_input import PortfolioScenarioInput
 from func.dom.formula.scenario.portfolio_scenario_result import PortfolioScenarioResult
-from func.dom.formula.scenario.rebalance_trade import RebalanceTrade
 
 
 class FinanceScenarioDto:

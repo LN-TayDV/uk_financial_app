@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 /**
  * SET-FORM-01 — MD catalog · Phase 2 P1: nts-t-grid (CF101 SoT)
  */
@@ -76,28 +76,28 @@ watch(
 </script>
 
 <template>
-    <app-page-layout align="center" :max-width="1200" class="form101-a-page">
+    <app-page-layout :max-width="1200" align="center" class="form101-a-page">
         <template #actions>
             <div class="fn-actions fn-actions--halves">
                 <div class="fn-actions__main">
                     <nts-button text="Thêm biến" @click="() => vm.addNew()"/>
-                                <nts-button-link
-                                    text="Lưu"
-                                    :disabled="vm.selectedMaBien === null && !vm.isNew"
-                                    @click="() => vm.saveVariable()"
-                                />
-                                <nts-button
-                                    text="Hủy"
-                                    :disabled="vm.selectedMaBien === null && !vm.isNew"
-                                    @click="() => vm.cancelEdit()"
-                                />
-                                <nts-button
-                                    text="Xóa biến"
-                                    variant="danger"
-                                    :disabled="!vm.selectedMaBien"
-                                    @click="() => vm.selectedMaBien && vm.deleteVariable(vm.selectedMaBien)"
-                                />
-</div>
+                    <nts-button-link
+                        :disabled="vm.selectedMaBien === null && !vm.isNew"
+                        text="Lưu"
+                        @click="() => vm.saveVariable()"
+                    />
+                    <nts-button
+                        :disabled="vm.selectedMaBien === null && !vm.isNew"
+                        text="Hủy"
+                        @click="() => vm.cancelEdit()"
+                    />
+                    <nts-button
+                        :disabled="!vm.selectedMaBien"
+                        text="Xóa biến"
+                        variant="danger"
+                        @click="() => vm.selectedMaBien && vm.deleteVariable(vm.selectedMaBien)"
+                    />
+                </div>
                 <div class="fn-actions__support"/>
             </div>
         </template>
@@ -107,7 +107,8 @@ watch(
                 <p class="uk-app-form-row">
                     <nts-form-label text="Biến số công thức"/>
                     <nts-help-button position="right center">
-                        Biến số dùng trong biểu thức công thức ({{ '{DoanhThu}' }}, {{ '{LNST}' }}…) — mỗi biến map tới một
+                        Biến số dùng trong biểu thức công thức ({{ '{DoanhThu}' }}, {{ '{LNST}' }}…) — mỗi biến map tới
+                        một
                         chỉ tiêu BCTC (module dữ liệu) hoặc thông số hệ thống để engine tự lấy số khi Tính thử.
                     </nts-help-button>
                 </p>
@@ -133,19 +134,20 @@ watch(
                     />
 
                     <div class="uk-app-form-row">
-                        <nts-form-label text="Mã biến" required/>
+                        <nts-form-label required text="Mã biến"/>
                         <div class="uk-app-value-cell">
-                            <nts-text-editor v-model="vm.form.maBien" placeholder="{TenBien}" :constraint="{maxLength: 40}"/>
+                            <nts-text-editor v-model="vm.form.maBien" :constraint="{maxLength: 40}"
+                                             placeholder="{TenBien}"/>
                         </div>
                     </div>
                     <div class="uk-app-form-row">
-                        <nts-form-label text="Tên hiển thị" required/>
+                        <nts-form-label required text="Tên hiển thị"/>
                         <div class="uk-app-value-cell">
                             <nts-text-editor v-model="vm.form.tenBien" :constraint="{maxLength: 80}"/>
                         </div>
                     </div>
                     <div class="uk-app-form-row">
-                        <nts-form-label text="Kiểu dữ liệu" required/>
+                        <nts-form-label required text="Kiểu dữ liệu"/>
                         <div class="uk-app-value-cell">
                             <nts-combo-box
                                 v-model="vm.form.kieuDuLieu"
@@ -161,7 +163,7 @@ watch(
                         </div>
                     </div>
                     <div class="uk-app-form-row">
-                        <nts-form-label text="Nguồn dữ liệu" required/>
+                        <nts-form-label required text="Nguồn dữ liệu"/>
                         <div class="uk-app-value-cell">
                             <nts-combo-box
                                 v-model="vm.form.nguonDuLieu"
@@ -176,9 +178,10 @@ watch(
                         </div>
                     </div>
                     <div class="uk-app-form-row">
-                        <nts-form-label text="Chỉ tiêu BCTC / SYS" :required="vm.form.nguonDuLieu === 'BCTC'"/>
+                        <nts-form-label :required="vm.form.nguonDuLieu === 'BCTC'" text="Chỉ tiêu BCTC / SYS"/>
                         <div class="uk-app-value-cell">
-                            <nts-text-editor v-model="vm.form.duongDanBCTC" placeholder="vd BCTC · DT" :constraint="{maxLength: 60}"/>
+                            <nts-text-editor v-model="vm.form.duongDanBCTC" :constraint="{maxLength: 60}"
+                                             placeholder="vd BCTC · DT"/>
                         </div>
                     </div>
                     <div class="uk-app-form-row">

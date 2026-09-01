@@ -13,16 +13,12 @@ import {
     postFormulaEvaluate,
 } from '@view/func/001/a/finance-formulas/utils/finance-formula-api';
 import type {FormulaPhaseDef} from '@view/func/001/a/finance-formulas/data/finance-formula-phases';
-import {
-    formulaEntryMatchesQuery,
-    parseFormulaDesc
-} from '@view/func/001/a/finance-formulas/utils/formula-desc-parser';
+import {formulaEntryMatchesQuery, parseFormulaDesc} from '@view/func/001/a/finance-formulas/utils/formula-desc-parser';
 import {formulaIdentityLabel} from '@view/func/001/a/finance-formulas/utils/formula-i18n-vi';
 import {resolveFormulaEquation} from '@view/func/001/a/finance-formulas/utils/formula-equation-resolve';
 import FormulaParamForm from '@view/func/001/a/finance-formulas/components/form/FormulaParamForm.vue';
 import FormulaListItem from '@view/func/001/a/finance-formulas/components/catalog/FormulaListItem.vue';
-import FormulaCatalogIdentity
-    from '@view/func/001/a/finance-formulas/components/identity/FormulaCatalogIdentity.vue';
+import FormulaCatalogIdentity from '@view/func/001/a/finance-formulas/components/identity/FormulaCatalogIdentity.vue';
 import {
     parseFlowCsv,
     resolveFlowDefaults,

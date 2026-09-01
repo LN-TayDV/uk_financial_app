@@ -1,6 +1,7 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 /** HUB-CBM-00 — mục lục; CTA chỉ #actions */
 import CbmFleetNav from '../../cbm-fleet-nav.vue';
+
 const vm = getModel('CBM000_A');
 
 function roleLabel(role: string, path: string): string {
@@ -13,7 +14,7 @@ function roleLabel(role: string, path: string): string {
 
 <template>
     <app-page-layout align="start" class="cbm-desk-page cbm000-a-page">
-        <section class="cbm000-a-criteria uk-app-criteria-strip" aria-label="CBM hub">
+        <section aria-label="CBM hub" class="cbm000-a-criteria uk-app-criteria-strip">
             <CbmFleetNav current="cbm/000/a"/>
             <h1 class="cbm000-a-brand">Company Business Model</h1>
             <p class="cbm-desk-note" data-criteria-note>{{ vm.sourceNote }}</p>
@@ -48,7 +49,7 @@ function roleLabel(role: string, path: string): string {
                         variant="primary"
                         @click="() => vm.open('cbm/001/a')"
                     />
-</div>
+                </div>
                 <div class="fn-actions__support">
                     <nts-link-button :action="() => vm.open('cbm/101/a')">SET giả định</nts-link-button>
                 </div>
@@ -65,6 +66,7 @@ function roleLabel(role: string, path: string): string {
     gap: 12px;
     min-width: 0;
 }
+
 .cbm000-a-brand {
     margin: 0;
     font-size: 1.65rem;
@@ -72,12 +74,14 @@ function roleLabel(role: string, path: string): string {
     letter-spacing: -0.02em;
     line-height: 1.2;
 }
+
 .cbm000-a-waves {
     margin: 0;
     padding-left: 1.1rem;
     font-size: 0.85rem;
     opacity: 0.85;
 }
+
 .cbm-hub-role {
     font-size: 0.75rem;
     opacity: 0.7;

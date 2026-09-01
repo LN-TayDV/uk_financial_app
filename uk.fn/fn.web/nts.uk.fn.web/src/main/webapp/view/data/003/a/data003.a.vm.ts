@@ -60,35 +60,189 @@ const AS_OF_NEO = '11/07/2026';
 // TODO BE: nạp thật từ GET /data/bank/balances?asOf= khi có backend
 // Dùng LẠI đúng MOCK_ACCOUNTS của view/cf/001/a/cf001.a.vm.ts — không tự sinh số khác.
 const ACCOUNTS: Data003Account[] = [
-    {accountId: 'vcb', tenNganHang: 'Vietcombank', soTaiKhoan: '**** 4821', soDu: 82_400_000_000, asOf: AS_OF_NEO, nguonSo: 'Feed', trangThai: 'Đã cập nhật'},
-    {accountId: 'tcb', tenNganHang: 'Techcombank', soTaiKhoan: '**** 1190', soDu: 41_600_000_000, asOf: AS_OF_NEO, nguonSo: 'Feed', trangThai: 'Đã cập nhật'},
+    {
+        accountId: 'vcb',
+        tenNganHang: 'Vietcombank',
+        soTaiKhoan: '**** 4821',
+        soDu: 82_400_000_000,
+        asOf: AS_OF_NEO,
+        nguonSo: 'Feed',
+        trangThai: 'Đã cập nhật'
+    },
+    {
+        accountId: 'tcb',
+        tenNganHang: 'Techcombank',
+        soTaiKhoan: '**** 1190',
+        soDu: 41_600_000_000,
+        asOf: AS_OF_NEO,
+        nguonSo: 'Feed',
+        trangThai: 'Đã cập nhật'
+    },
     // E-CF001-01 — feed lỗi BIDV, chưa đồng bộ 2 ngày (khớp banner cf001 + Lịch sử import bên dưới).
-    {accountId: 'bidv', tenNganHang: 'BIDV', soTaiKhoan: '**** 7735', soDu: 30_200_000_000, asOf: '09/07/2026', nguonSo: 'Feed', trangThai: 'Stale'},
-    {accountId: 'quytm', tenNganHang: 'Quỹ tiền mặt', soTaiKhoan: '—', soDu: 8_000_000_000, asOf: AS_OF_NEO, nguonSo: 'Import', trangThai: 'Đã cập nhật'},
+    {
+        accountId: 'bidv',
+        tenNganHang: 'BIDV',
+        soTaiKhoan: '**** 7735',
+        soDu: 30_200_000_000,
+        asOf: '09/07/2026',
+        nguonSo: 'Feed',
+        trangThai: 'Stale'
+    },
+    {
+        accountId: 'quytm',
+        tenNganHang: 'Quỹ tiền mặt',
+        soTaiKhoan: '—',
+        soDu: 8_000_000_000,
+        asOf: AS_OF_NEO,
+        nguonSo: 'Import',
+        trangThai: 'Đã cập nhật'
+    },
 ];
 
 // TODO BE: nạp thật từ GET /data/bank/transactions?from=&to= khi có backend
 // Dùng LẠI đúng transactions thật của cf001.a.vm.ts (13 dòng, gộp cả 4 TK) — không tự sinh thêm.
 const TRANSACTIONS: Data003Transaction[] = [
-    {accountId: 'vcb', tenNganHang: 'Vietcombank', txnDate: '28/06/2026', noiDung: 'Thu tiền khách hàng Cty CP ABC', soTienThu: 4_500_000_000, soTienChi: null, soDuSauGD: 82_400_000_000, nguonSo: 'Feed'},
-    {accountId: 'vcb', tenNganHang: 'Vietcombank', txnDate: '27/06/2026', noiDung: 'Chi trả NCC Vật tư Miền Bắc', soTienThu: null, soTienChi: 1_800_000_000, soDuSauGD: 77_900_000_000, nguonSo: 'Feed'},
-    {accountId: 'vcb', tenNganHang: 'Vietcombank', txnDate: '26/06/2026', noiDung: 'Chi lương tháng 6/2026', soTienThu: null, soTienChi: 6_200_000_000, soDuSauGD: 79_700_000_000, nguonSo: 'Feed'},
-    {accountId: 'vcb', tenNganHang: 'Vietcombank', txnDate: '25/06/2026', noiDung: 'Thu tiền khách hàng Cty TNHH XYZ', soTienThu: 2_100_000_000, soTienChi: null, soDuSauGD: 85_900_000_000, nguonSo: 'Feed'},
-    {accountId: 'vcb', tenNganHang: 'Vietcombank', txnDate: '24/06/2026', noiDung: 'Chi trả lãi vay ngân hàng', soTienThu: null, soTienChi: 380_000_000, soDuSauGD: 83_800_000_000, nguonSo: 'Feed'},
-    {accountId: 'tcb', tenNganHang: 'Techcombank', txnDate: '28/06/2026', noiDung: 'Chi mua nguyên vật liệu', soTienThu: null, soTienChi: 2_400_000_000, soDuSauGD: 41_600_000_000, nguonSo: 'Feed'},
-    {accountId: 'tcb', tenNganHang: 'Techcombank', txnDate: '27/06/2026', noiDung: 'Thu tạm ứng hợp đồng D-2026-118', soTienThu: 1_600_000_000, soTienChi: null, soDuSauGD: 44_000_000_000, nguonSo: 'Feed'},
-    {accountId: 'tcb', tenNganHang: 'Techcombank', txnDate: '26/06/2026', noiDung: 'Chi phí vận chuyển & kho vận', soTienThu: null, soTienChi: 520_000_000, soDuSauGD: 42_400_000_000, nguonSo: 'Feed'},
-    {accountId: 'bidv', tenNganHang: 'BIDV', txnDate: '26/06/2026', noiDung: 'Thu tiền khách hàng Cty CP Đại Nam', soTienThu: 980_000_000, soTienChi: null, soDuSauGD: 30_200_000_000, nguonSo: 'Feed'},
-    {accountId: 'bidv', tenNganHang: 'BIDV', txnDate: '25/06/2026', noiDung: 'Chi trả bảo hiểm xã hội', soTienThu: null, soTienChi: 310_000_000, soDuSauGD: 29_220_000_000, nguonSo: 'Feed'},
-    {accountId: 'quytm', tenNganHang: 'Quỹ tiền mặt', txnDate: '26/06/2026', noiDung: 'Phiếu chi tiếp khách & sự kiện Q2', soTienThu: null, soTienChi: 400_000_000, soDuSauGD: 8_000_000_000, nguonSo: 'Feed'},
-    {accountId: 'quytm', tenNganHang: 'Quỹ tiền mặt', txnDate: '25/06/2026', noiDung: 'Phiếu chi xăng xe công tác', soTienThu: null, soTienChi: 100_000_000, soDuSauGD: 8_400_000_000, nguonSo: 'Feed'},
-    {accountId: 'quytm', tenNganHang: 'Quỹ tiền mặt', txnDate: '24/06/2026', noiDung: 'Phiếu thu hoàn ứng sự kiện', soTienThu: 100_000_000, soTienChi: null, soDuSauGD: 8_400_000_000, nguonSo: 'Feed'},
+    {
+        accountId: 'vcb',
+        tenNganHang: 'Vietcombank',
+        txnDate: '28/06/2026',
+        noiDung: 'Thu tiền khách hàng Cty CP ABC',
+        soTienThu: 4_500_000_000,
+        soTienChi: null,
+        soDuSauGD: 82_400_000_000,
+        nguonSo: 'Feed'
+    },
+    {
+        accountId: 'vcb',
+        tenNganHang: 'Vietcombank',
+        txnDate: '27/06/2026',
+        noiDung: 'Chi trả NCC Vật tư Miền Bắc',
+        soTienThu: null,
+        soTienChi: 1_800_000_000,
+        soDuSauGD: 77_900_000_000,
+        nguonSo: 'Feed'
+    },
+    {
+        accountId: 'vcb',
+        tenNganHang: 'Vietcombank',
+        txnDate: '26/06/2026',
+        noiDung: 'Chi lương tháng 6/2026',
+        soTienThu: null,
+        soTienChi: 6_200_000_000,
+        soDuSauGD: 79_700_000_000,
+        nguonSo: 'Feed'
+    },
+    {
+        accountId: 'vcb',
+        tenNganHang: 'Vietcombank',
+        txnDate: '25/06/2026',
+        noiDung: 'Thu tiền khách hàng Cty TNHH XYZ',
+        soTienThu: 2_100_000_000,
+        soTienChi: null,
+        soDuSauGD: 85_900_000_000,
+        nguonSo: 'Feed'
+    },
+    {
+        accountId: 'vcb',
+        tenNganHang: 'Vietcombank',
+        txnDate: '24/06/2026',
+        noiDung: 'Chi trả lãi vay ngân hàng',
+        soTienThu: null,
+        soTienChi: 380_000_000,
+        soDuSauGD: 83_800_000_000,
+        nguonSo: 'Feed'
+    },
+    {
+        accountId: 'tcb',
+        tenNganHang: 'Techcombank',
+        txnDate: '28/06/2026',
+        noiDung: 'Chi mua nguyên vật liệu',
+        soTienThu: null,
+        soTienChi: 2_400_000_000,
+        soDuSauGD: 41_600_000_000,
+        nguonSo: 'Feed'
+    },
+    {
+        accountId: 'tcb',
+        tenNganHang: 'Techcombank',
+        txnDate: '27/06/2026',
+        noiDung: 'Thu tạm ứng hợp đồng D-2026-118',
+        soTienThu: 1_600_000_000,
+        soTienChi: null,
+        soDuSauGD: 44_000_000_000,
+        nguonSo: 'Feed'
+    },
+    {
+        accountId: 'tcb',
+        tenNganHang: 'Techcombank',
+        txnDate: '26/06/2026',
+        noiDung: 'Chi phí vận chuyển & kho vận',
+        soTienThu: null,
+        soTienChi: 520_000_000,
+        soDuSauGD: 42_400_000_000,
+        nguonSo: 'Feed'
+    },
+    {
+        accountId: 'bidv',
+        tenNganHang: 'BIDV',
+        txnDate: '26/06/2026',
+        noiDung: 'Thu tiền khách hàng Cty CP Đại Nam',
+        soTienThu: 980_000_000,
+        soTienChi: null,
+        soDuSauGD: 30_200_000_000,
+        nguonSo: 'Feed'
+    },
+    {
+        accountId: 'bidv',
+        tenNganHang: 'BIDV',
+        txnDate: '25/06/2026',
+        noiDung: 'Chi trả bảo hiểm xã hội',
+        soTienThu: null,
+        soTienChi: 310_000_000,
+        soDuSauGD: 29_220_000_000,
+        nguonSo: 'Feed'
+    },
+    {
+        accountId: 'quytm',
+        tenNganHang: 'Quỹ tiền mặt',
+        txnDate: '26/06/2026',
+        noiDung: 'Phiếu chi tiếp khách & sự kiện Q2',
+        soTienThu: null,
+        soTienChi: 400_000_000,
+        soDuSauGD: 8_000_000_000,
+        nguonSo: 'Feed'
+    },
+    {
+        accountId: 'quytm',
+        tenNganHang: 'Quỹ tiền mặt',
+        txnDate: '25/06/2026',
+        noiDung: 'Phiếu chi xăng xe công tác',
+        soTienThu: null,
+        soTienChi: 100_000_000,
+        soDuSauGD: 8_400_000_000,
+        nguonSo: 'Feed'
+    },
+    {
+        accountId: 'quytm',
+        tenNganHang: 'Quỹ tiền mặt',
+        txnDate: '24/06/2026',
+        noiDung: 'Phiếu thu hoàn ứng sự kiện',
+        soTienThu: 100_000_000,
+        soTienChi: null,
+        soDuSauGD: 8_400_000_000,
+        nguonSo: 'Feed'
+    },
 ];
 
 // Tab "Lịch sử import" — 5 lần gần nhất, gồm đúng sự cố lỗi kết nối BIDV 09/07 (BA §10).
 function buildImportHistory(): Data003ImportHistoryRow[] {
     return [
-        {thoiGian: '11/07/2026 09:02', loai: 'Feed NH', taiKhoan: 'Vietcombank, Techcombank, Quỹ tiền mặt', ketQua: 'Thành công'},
+        {
+            thoiGian: '11/07/2026 09:02',
+            loai: 'Feed NH',
+            taiKhoan: 'Vietcombank, Techcombank, Quỹ tiền mặt',
+            ketQua: 'Thành công'
+        },
         {thoiGian: '10/07/2026 08:55', loai: 'Feed NH', taiKhoan: 'Tất cả tài khoản', ketQua: 'Thành công'},
         {
             thoiGian: '09/07/2026 09:10',
@@ -168,7 +322,7 @@ export class Data003A extends ScreenModel {
     }
 
     openImportDialog(): void {
-        ntsModal('data/003/b').onClosed((data: {imported?: boolean} | undefined) => {
+        ntsModal('data/003/b').onClosed((data: { imported?: boolean } | undefined) => {
             if (!data?.imported) return;
             void this.importFile();
         });

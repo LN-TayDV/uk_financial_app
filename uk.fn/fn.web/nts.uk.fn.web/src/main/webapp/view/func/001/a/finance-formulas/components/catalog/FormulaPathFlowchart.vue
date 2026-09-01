@@ -7,8 +7,7 @@ import type {CalculationPathDef} from '@view/func/001/a/finance-formulas/data/fo
 import FormulaPathMindMapCanvas
     from '@view/func/001/a/finance-formulas/components/catalog/FormulaPathMindMapCanvas.vue';
 
-import FormulaPathPyramidView
-    from '@view/func/001/a/finance-formulas/components/catalog/FormulaPathPyramidView.vue';
+import FormulaPathPyramidView from '@view/func/001/a/finance-formulas/components/catalog/FormulaPathPyramidView.vue';
 
 import FormulaPathStepModal from '@view/func/001/a/finance-formulas/components/catalog/FormulaPathStepModal.vue';
 

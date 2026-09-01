@@ -1,9 +1,9 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 const vm = getModel('SYS106_A');
 </script>
 
 <template>
-    <app-page-layout align="center" :max-width="560" class="sys106-a-page">
+    <app-page-layout :max-width="560" align="center" class="sys106-a-page">
         <template #actions>
             <div class="fn-actions fn-actions--halves">
                 <div class="fn-actions__main">
@@ -35,7 +35,7 @@ const vm = getModel('SYS106_A');
                     </div>
                 </div>
                 <div class="uk-app-form-row">
-                    <nts-form-label text="Đơn vị tiền mặc định" required/>
+                    <nts-form-label required text="Đơn vị tiền mặc định"/>
                     <div class="uk-app-value-cell">
                         <nts-combo-box
                             :model-value="vm.donViTienMacDinh"

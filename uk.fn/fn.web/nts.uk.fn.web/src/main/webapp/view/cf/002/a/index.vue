@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 /**
  * CF002_A — Pattern J (ANALYTICS PAIR) forecast · RULE 1.1 buttons-only #actions · criteria strip
  */
@@ -34,7 +34,7 @@ const explainOpen = vmModel(vm, 'explainOpen');
             </div>
         </template>
 
-        <section class="cf002-a-criteria uk-app-criteria-strip" aria-label="Tiêu chí dự báo">
+        <section aria-label="Tiêu chí dự báo" class="cf002-a-criteria uk-app-criteria-strip">
             <div class="cf002-a-criteria__field">
                 <nts-form-label text="Kỳ dự báo"/>
                 <nts-combo-box
@@ -71,7 +71,7 @@ const explainOpen = vmModel(vm, 'explainOpen');
             <span v-if="vm.feedFromApAr" class="cf002-a-badge cf002-a-badge--feed">
                 Feed công nợ: thu lịch phải thu · chi phải trả 7N
             </span>
-            <span class="cf002-a-badge" :class="vm.homeAlertActive ? 'cf002-a-badge--locked' : 'cf002-a-badge--draft'">
+            <span :class="vm.homeAlertActive ? 'cf002-a-badge--locked' : 'cf002-a-badge--draft'" class="cf002-a-badge">
                 HOME: {{ vm.homeStatusLabel }}
             </span>
         </div>
@@ -89,13 +89,15 @@ const explainOpen = vmModel(vm, 'explainOpen');
 
         <app-metric-strip-layout :columns="4">
             <template #metrics>
-                <app-metric-card label="Số dư đầu kỳ" :value="vm.soDuDauKy.toFixed(1) + ' tỷ'" tone="neutral"/>
-                <app-metric-card label="Tổng thu dự kiến (13 tuần)" :value="vm.tongThuDuKien.toFixed(1) + ' tỷ'" tone="up"/>
-                <app-metric-card label="Tổng chi dự kiến (13 tuần)" :value="vm.tongChiDuKien.toFixed(1) + ' tỷ'" tone="down"/>
+                <app-metric-card :value="vm.soDuDauKy.toFixed(1) + ' tỷ'" label="Số dư đầu kỳ" tone="neutral"/>
+                <app-metric-card :value="vm.tongThuDuKien.toFixed(1) + ' tỷ'" label="Tổng thu dự kiến (13 tuần)"
+                                 tone="up"/>
+                <app-metric-card :value="vm.tongChiDuKien.toFixed(1) + ' tỷ'" label="Tổng chi dự kiến (13 tuần)"
+                                 tone="down"/>
                 <app-metric-card
-                    label="Số dư cuối kỳ dự kiến"
-                    :value="vm.soDuCuoiKyDuKien.toFixed(1) + ' tỷ'"
                     :tone="vm.soDuCuoiKyDuKien >= vm.nguongTienMatAnToan ? 'up' : 'down'"
+                    :value="vm.soDuCuoiKyDuKien.toFixed(1) + ' tỷ'"
+                    label="Số dư cuối kỳ dự kiến"
                 />
             </template>
         </app-metric-strip-layout>
@@ -103,16 +105,16 @@ const explainOpen = vmModel(vm, 'explainOpen');
         <app-metric-strip-layout :columns="3">
             <template #metrics>
                 <app-metric-card
-                    label="Ngày chạm ngưỡng an toàn"
-                    :value="vm.ngayChamNguong ?? 'Không có'"
                     :tone="vm.ngayChamNguong ? 'down' : 'up'"
+                    :value="vm.ngayChamNguong ?? 'Không có'"
+                    label="Ngày chạm ngưỡng an toàn"
                 />
                 <app-metric-card
-                    label="Thiếu hụt lớn nhất so ngưỡng"
-                    :value="vm.tienThieuHutToiDa > 0 ? '−' + vm.tienThieuHutToiDa.toFixed(2) + ' tỷ' : 'Không thiếu hụt'"
                     :tone="vm.tienThieuHutToiDa > 0 ? 'down' : 'up'"
+                    :value="vm.tienThieuHutToiDa > 0 ? '−' + vm.tienThieuHutToiDa.toFixed(2) + ' tỷ' : 'Không thiếu hụt'"
+                    label="Thiếu hụt lớn nhất so ngưỡng"
                 />
-                <app-metric-card label="CFaR 95%" :value="'−' + vm.cfar95.toFixed(1) + ' tỷ'" tone="warn"/>
+                <app-metric-card :value="'−' + vm.cfar95.toFixed(1) + ' tỷ'" label="CFaR 95%" tone="warn"/>
             </template>
         </app-metric-strip-layout>
 
@@ -144,7 +146,8 @@ const explainOpen = vmModel(vm, 'explainOpen');
             <h3 class="cf002-a-section__title">
                 Actual 12 tháng gần nhất
                 <nts-help-button position="right center">
-                    Số dư cuối kỳ dự kiến = số dư đầu + thu AR − chi AP, lũy kế theo tuần. Dùng nút Giải thích trên thanh lệnh để xem lineage đầy đủ.
+                    Số dư cuối kỳ dự kiến = số dư đầu + thu AR − chi AP, lũy kế theo tuần. Dùng nút Giải thích trên
+                    thanh lệnh để xem lineage đầy đủ.
                 </nts-help-button>
             </h3>
             <nts-grid-list
@@ -163,7 +166,7 @@ const explainOpen = vmModel(vm, 'explainOpen');
             />
         </section>
 
-        <app-shell-dialog v-model="explainOpen" title="Giải thích lineage số dư cuối kỳ" :width="560">
+        <app-shell-dialog v-model="explainOpen" :width="560" title="Giải thích lineage số dư cuối kỳ">
             <p>
                 Số dư cuối kỳ dự kiến = Số dư đầu kỳ + Tổng thu dự kiến (từ Công nợ phải thu — AR) −
                 Tổng chi dự kiến (từ Lịch phải trả — AP), tính lũy kế theo từng tuần trong kỳ dự báo.

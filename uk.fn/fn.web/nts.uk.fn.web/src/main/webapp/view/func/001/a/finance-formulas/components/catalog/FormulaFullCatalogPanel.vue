@@ -4,10 +4,7 @@ import {
     FORMULA_FULL_CATALOG,
     type FormulaCatalogEntry,
 } from '@view/func/001/a/finance-formulas/data/finance-formula-full-catalog';
-import {
-    formulaEntryMatchesQuery,
-    parseFormulaDesc,
-} from '@view/func/001/a/finance-formulas/utils/formula-desc-parser';
+import {formulaEntryMatchesQuery, parseFormulaDesc,} from '@view/func/001/a/finance-formulas/utils/formula-desc-parser';
 import {
     formulaCatalogNoteVi,
     formulaIdentityLabel,
@@ -15,8 +12,7 @@ import {
 } from '@view/func/001/a/finance-formulas/utils/formula-i18n-vi';
 import {resolveFormulaEquation} from '@view/func/001/a/finance-formulas/utils/formula-equation-resolve';
 import FormulaListItem from '@view/func/001/a/finance-formulas/components/catalog/FormulaListItem.vue';
-import FormulaCatalogIdentity
-    from '@view/func/001/a/finance-formulas/components/identity/FormulaCatalogIdentity.vue';
+import FormulaCatalogIdentity from '@view/func/001/a/finance-formulas/components/identity/FormulaCatalogIdentity.vue';
 
 defineOptions({name: 'FormulaFullCatalogPanel'});
 

@@ -8,15 +8,15 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import List, Mapping
 
-from func.dom.formula.formula_catalog import FormulaCatalog
-from func.dom.formula.formula_errors import FormulaErrors
-from func.dom.formula.statdiag.statistical_diagnostics_formulas import StatisticalDiagnosticsFormulas
 from func.dom.formula.eval.formula_eval_param_spec import FormulaEvalParamSpec
 from func.dom.formula.eval.formula_eval_spec import FormulaEvalSpec
 from func.dom.formula.eval.formula_evaluate_params import FormulaEvaluateParams
 from func.dom.formula.eval.formula_evaluate_request import FormulaEvaluateRequest
 from func.dom.formula.eval.formula_evaluate_response import FormulaEvaluateResponse
 from func.dom.formula.eval.formula_ui_phase import FormulaUiPhase
+from func.dom.formula.formula_catalog import FormulaCatalog
+from func.dom.formula.formula_errors import FormulaErrors
+from func.dom.formula.statdiag.statistical_diagnostics_formulas import StatisticalDiagnosticsFormulas
 
 p = FormulaEvaluateParams.p
 optional = FormulaEvaluateParams.optional
@@ -84,33 +84,35 @@ class FormulaEvaluatePhase6:
     def specs() -> List[FormulaEvalSpec]:
         return [
             FormulaEvalSpec.of(511, [FormulaEvalParamSpec.of("rss", "RSS (tổng bình phương phần dư)", "10"),
-                                      FormulaEvalParamSpec.of("tss", "TSS (tổng bình phương toàn phần)", "50")],
-                                False, False, False, False),
+                                     FormulaEvalParamSpec.of("tss", "TSS (tổng bình phương toàn phần)", "50")],
+                               False, False, False, False),
             FormulaEvalSpec.of(512, [FormulaEvalParamSpec.of("rSquaredValue", "R2", "0.8"),
-                                      FormulaEvalParamSpec.of("n", "Số quan sát (n)", "20"),
-                                      FormulaEvalParamSpec.of("k", "Số tham số (k, gồm hằng số)", "3")],
-                                False, False, False, False),
+                                     FormulaEvalParamSpec.of("n", "Số quan sát (n)", "20"),
+                                     FormulaEvalParamSpec.of("k", "Số tham số (k, gồm hằng số)", "3")],
+                               False, False, False, False),
             FormulaEvalSpec.of(513, [FormulaEvalParamSpec.of("coefficient", "Hệ số ước lượng", "0.5"),
-                                      FormulaEvalParamSpec.of("standardError", "Sai số chuẩn", "0.1"),
-                                      FormulaEvalParamSpec.of("hypothesizedValue", "Giá trị giả thuyết (mặc định 0)", "0")],
-                                False, False, False, False),
+                                     FormulaEvalParamSpec.of("standardError", "Sai số chuẩn", "0.1"),
+                                     FormulaEvalParamSpec.of("hypothesizedValue", "Giá trị giả thuyết (mặc định 0)",
+                                                             "0")],
+                               False, False, False, False),
             FormulaEvalSpec.of(514, [FormulaEvalParamSpec.of("rSquaredValue", "R2", "0.8"),
-                                      FormulaEvalParamSpec.of("n", "Số quan sát (n)", "20"),
-                                      FormulaEvalParamSpec.of("k", "Số biến độc lập (k, không gồm hằng số)", "2")],
-                                False, False, False, False),
+                                     FormulaEvalParamSpec.of("n", "Số quan sát (n)", "20"),
+                                     FormulaEvalParamSpec.of("k", "Số biến độc lập (k, không gồm hằng số)", "2")],
+                               False, False, False, False),
             FormulaEvalSpec.withFlowDefaults(515, [], True, False, False, False,
-                                              "1.2,-0.3,0.5,-0.8,0.2", "", ""),
+                                             "1.2,-0.3,0.5,-0.8,0.2", "", ""),
             FormulaEvalSpec.withFlowDefaults(516, [], True, False, False, False,
-                                              "1.2,-0.3,0.5,-0.8,0.2", "", ""),
+                                             "1.2,-0.3,0.5,-0.8,0.2", "", ""),
             FormulaEvalSpec.of(517, [FormulaEvalParamSpec.of("rss", "RSS", "10"),
-                                      FormulaEvalParamSpec.of("n", "Số quan sát (n)", "20"),
-                                      FormulaEvalParamSpec.of("k", "Số tham số (k)", "3")],
-                                False, False, False, False),
+                                     FormulaEvalParamSpec.of("n", "Số quan sát (n)", "20"),
+                                     FormulaEvalParamSpec.of("k", "Số tham số (k)", "3")],
+                               False, False, False, False),
             FormulaEvalSpec.of(518, [FormulaEvalParamSpec.of("rss", "RSS", "10"),
-                                      FormulaEvalParamSpec.of("n", "Số quan sát (n)", "20"),
-                                      FormulaEvalParamSpec.of("k", "Số tham số (k)", "3")],
-                                False, False, False, False),
-            FormulaEvalSpec.withFlowDefaults(519, [FormulaEvalParamSpec.of("lags", "Số trễ (để trống = tự động)", "-1")],
-                                              True, False, False, False,
-                                              "10,10.5,10.3,10.8,10.6,11.0,10.9,11.3", "", ""),
+                                     FormulaEvalParamSpec.of("n", "Số quan sát (n)", "20"),
+                                     FormulaEvalParamSpec.of("k", "Số tham số (k)", "3")],
+                               False, False, False, False),
+            FormulaEvalSpec.withFlowDefaults(519,
+                                             [FormulaEvalParamSpec.of("lags", "Số trễ (để trống = tự động)", "-1")],
+                                             True, False, False, False,
+                                             "10,10.5,10.3,10.8,10.6,11.0,10.9,11.3", "", ""),
         ]

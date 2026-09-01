@@ -1,5 +1,6 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 import {formulaProvenanceNote} from '../../../_shared/provenance-note';
+
 const vm = getModel('CFO101_A');
 </script>
 
@@ -37,53 +38,54 @@ const vm = getModel('CFO101_A');
                 <div class="cfo101-a-table-wrap">
                     <table class="cfo101-a-table">
                         <thead>
-                            <tr>
-                                <th>Tham số</th>
-                                <th v-for="h in vm.historyCapm" :key="h.period">{{ h.period }}</th>
-                                <th class="cfo101-a-col-current">2026-Q2 (hiện tại)</th>
-                            </tr>
+                        <tr>
+                            <th>Tham số</th>
+                            <th v-for="h in vm.historyCapm" :key="h.period">{{ h.period }}</th>
+                            <th class="cfo101-a-col-current">2026-Q2 (hiện tại)</th>
+                        </tr>
                         </thead>
                         <tbody>
-                            <tr>
-                                <td>Lãi suất phi rủi ro — Rf (%)</td>
-                                <td v-for="h in vm.historyCapm" :key="h.period">{{ h.rf }}</td>
-                                <td class="cfo101-a-col-current">
-                                    <nts-number-editor v-model="vm.form.rf" :min="0" :max="100" :decimallength="1"/>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>Phần bù rủi ro thị trường — Rm−Rf (%)</td>
-                                <td v-for="h in vm.historyCapm" :key="h.period">{{ h.rmRf }}</td>
-                                <td class="cfo101-a-col-current">
-                                    <nts-number-editor v-model="vm.form.rmRf" :min="0" :max="100" :decimallength="1"/>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>Beta (β) <span v-if="vm.betaWarning" class="cfo101-a-warn-badge">cảnh báo &gt;3</span></td>
-                                <td v-for="h in vm.historyCapm" :key="h.period">{{ h.beta }}</td>
-                                <td class="cfo101-a-col-current">
-                                    <nts-number-editor v-model="vm.form.beta" :min="0" :max="5" :decimallength="2"/>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>Nợ/(Nợ+VCSH) — D/V (%)</td>
-                                <td v-for="h in vm.historyCapm" :key="h.period">{{ h.dv }}</td>
-                                <td class="cfo101-a-col-current">
-                                    <nts-number-editor v-model="vm.form.dv" :min="0" :max="100" :decimallength="0"/>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>Chi phí vay trước thuế — Rd (%)</td>
-                                <td v-for="h in vm.historyCapm" :key="h.period">{{ h.rdPreTax }}</td>
-                                <td class="cfo101-a-col-current">
-                                    <nts-number-editor v-model="vm.form.rdPreTax" :min="0" :max="100" :decimallength="1"/>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>Thuế TNDN (%)</td>
-                                <td v-for="h in vm.historyCapm" :key="h.period">{{ vm.thueSuatTNDN }}</td>
-                                <td class="cfo101-a-col-current cfo101-a-readonly-cell">{{ vm.thueSuatTNDN }}</td>
-                            </tr>
+                        <tr>
+                            <td>Lãi suất phi rủi ro — Rf (%)</td>
+                            <td v-for="h in vm.historyCapm" :key="h.period">{{ h.rf }}</td>
+                            <td class="cfo101-a-col-current">
+                                <nts-number-editor v-model="vm.form.rf" :decimallength="1" :max="100" :min="0"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Phần bù rủi ro thị trường — Rm−Rf (%)</td>
+                            <td v-for="h in vm.historyCapm" :key="h.period">{{ h.rmRf }}</td>
+                            <td class="cfo101-a-col-current">
+                                <nts-number-editor v-model="vm.form.rmRf" :decimallength="1" :max="100" :min="0"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Beta (β) <span v-if="vm.betaWarning" class="cfo101-a-warn-badge">cảnh báo &gt;3</span>
+                            </td>
+                            <td v-for="h in vm.historyCapm" :key="h.period">{{ h.beta }}</td>
+                            <td class="cfo101-a-col-current">
+                                <nts-number-editor v-model="vm.form.beta" :decimallength="2" :max="5" :min="0"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Nợ/(Nợ+VCSH) — D/V (%)</td>
+                            <td v-for="h in vm.historyCapm" :key="h.period">{{ h.dv }}</td>
+                            <td class="cfo101-a-col-current">
+                                <nts-number-editor v-model="vm.form.dv" :decimallength="0" :max="100" :min="0"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Chi phí vay trước thuế — Rd (%)</td>
+                            <td v-for="h in vm.historyCapm" :key="h.period">{{ h.rdPreTax }}</td>
+                            <td class="cfo101-a-col-current">
+                                <nts-number-editor v-model="vm.form.rdPreTax" :decimallength="1" :max="100" :min="0"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Thuế TNDN (%)</td>
+                            <td v-for="h in vm.historyCapm" :key="h.period">{{ vm.thueSuatTNDN }}</td>
+                            <td class="cfo101-a-col-current cfo101-a-readonly-cell">{{ vm.thueSuatTNDN }}</td>
+                        </tr>
                         </tbody>
                     </table>
                 </div>
@@ -108,7 +110,9 @@ const vm = getModel('CFO101_A');
                     </div>
                     <div class="cfo101-a-field-readonly">
                         <span class="cfo101-a-field-label">Phần vượt trần — không có lá chắn thuế</span>
-                        <span class="cfo101-a-readonly-value cfo101-a-danger">{{ vm.phanLaiVayVuotTran.toLocaleString('vi-VN') }} ₫</span>
+                        <span class="cfo101-a-readonly-value cfo101-a-danger">{{
+                                vm.phanLaiVayVuotTran.toLocaleString('vi-VN')
+                            }} ₫</span>
                     </div>
                 </div>
             </section>
@@ -116,43 +120,44 @@ const vm = getModel('CFO101_A');
             <section class="cfo101-a-card">
                 <h3 class="cfo101-a-card-title">Kết quả (tự động) theo kỳ</h3>
                 <div class="cfo101-a-metric-row">
-                    <app-metric-card label="Re — Chi phí vốn CSH" :value="vm.re.toFixed(3) + '%'" tone="neutral"/>
-                    <app-metric-card label="Rd sau thuế" :value="vm.rdAfterTax.toFixed(2) + '%'" tone="neutral"/>
-                    <app-metric-card label="WACC" :value="vm.wacc.toFixed(2) + '%'" tone="up"/>
+                    <app-metric-card :value="vm.re.toFixed(3) + '%'" label="Re — Chi phí vốn CSH" tone="neutral"/>
+                    <app-metric-card :value="vm.rdAfterTax.toFixed(2) + '%'" label="Rd sau thuế" tone="neutral"/>
+                    <app-metric-card :value="vm.wacc.toFixed(2) + '%'" label="WACC" tone="up"/>
                 </div>
                 <!-- ADR: WACC result period matrix — keep HTML -->
                 <div class="cfo101-a-table-wrap">
                     <table class="cfo101-a-table">
                         <thead>
-                            <tr>
-                                <th>Kết quả</th>
-                                <th v-for="h in vm.historyResult" :key="h.period">{{ h.period }}</th>
-                                <th class="cfo101-a-col-current">2026-Q2 (hiện tại)</th>
-                            </tr>
+                        <tr>
+                            <th>Kết quả</th>
+                            <th v-for="h in vm.historyResult" :key="h.period">{{ h.period }}</th>
+                            <th class="cfo101-a-col-current">2026-Q2 (hiện tại)</th>
+                        </tr>
                         </thead>
                         <tbody>
-                            <tr>
-                                <td>Re (%)</td>
-                                <td v-for="h in vm.historyResult" :key="h.period">{{ h.re }}</td>
-                                <td class="cfo101-a-col-current">{{ vm.re.toFixed(3) }}</td>
-                            </tr>
-                            <tr>
-                                <td>Rd sau thuế (%)</td>
-                                <td v-for="h in vm.historyResult" :key="h.period">{{ h.rdAfterTax }}</td>
-                                <td class="cfo101-a-col-current">{{ vm.rdAfterTax.toFixed(2) }}</td>
-                            </tr>
-                            <tr>
-                                <td>WACC (%)</td>
-                                <td v-for="h in vm.historyResult" :key="h.period">{{ h.wacc }}</td>
-                                <td class="cfo101-a-col-current cfo101-a-highlight">{{ vm.wacc.toFixed(2) }}</td>
-                            </tr>
+                        <tr>
+                            <td>Re (%)</td>
+                            <td v-for="h in vm.historyResult" :key="h.period">{{ h.re }}</td>
+                            <td class="cfo101-a-col-current">{{ vm.re.toFixed(3) }}</td>
+                        </tr>
+                        <tr>
+                            <td>Rd sau thuế (%)</td>
+                            <td v-for="h in vm.historyResult" :key="h.period">{{ h.rdAfterTax }}</td>
+                            <td class="cfo101-a-col-current">{{ vm.rdAfterTax.toFixed(2) }}</td>
+                        </tr>
+                        <tr>
+                            <td>WACC (%)</td>
+                            <td v-for="h in vm.historyResult" :key="h.period">{{ h.wacc }}</td>
+                            <td class="cfo101-a-col-current cfo101-a-highlight">{{ vm.wacc.toFixed(2) }}</td>
+                        </tr>
                         </tbody>
                     </table>
                 </div>
                 <p class="uk-app-form-row">
                     <nts-form-label text="Công thức WACC"/>
                     <nts-help-button position="right center">
-                        Re = Rf + β×(Rm−Rf); WACC = E/V×Re + D/V×Rd sau thuế (Rd sau thuế tách phần lãi vay vượt trần NĐ 132/2020).
+                        Re = Rf + β×(Rm−Rf); WACC = E/V×Re + D/V×Rd sau thuế (Rd sau thuế tách phần lãi vay vượt trần NĐ
+                        132/2020).
                     </nts-help-button>
                 </p>
             </section>
@@ -163,13 +168,13 @@ const vm = getModel('CFO101_A');
                     <div class="uk-app-form-row">
                         <nts-form-label text="Beta ngành (peer, chưa unlever)"/>
                         <div class="uk-app-value-cell">
-                            <nts-number-editor v-model="vm.betaNganh" :min="0" :max="5" :decimallength="2"/>
+                            <nts-number-editor v-model="vm.betaNganh" :decimallength="2" :max="5" :min="0"/>
                         </div>
                     </div>
                     <div class="uk-app-form-row">
                         <nts-form-label text="D/E bình quân ngành (peer)"/>
                         <div class="uk-app-value-cell">
-                            <nts-number-editor v-model="vm.deNganh" :min="0" :max="10" :decimallength="2"/>
+                            <nts-number-editor v-model="vm.deNganh" :decimallength="2" :max="10" :min="0"/>
                         </div>
                     </div>
                     <div class="uk-app-form-row">
@@ -194,7 +199,8 @@ const vm = getModel('CFO101_A');
                 <p class="uk-app-form-row">
                     <nts-form-label text="Beta relever"/>
                     <nts-help-button position="right center">
-                        Đọc chéo Beta từ DOL/DFL của chính DN thay vì dùng Beta ngành thô — đây chỉ là tham khảo, không tự động ghi đè Beta đang cấu hình.
+                        Đọc chéo Beta từ DOL/DFL của chính DN thay vì dùng Beta ngành thô — đây chỉ là tham khảo, không
+                        tự động ghi đè Beta đang cấu hình.
                     </nts-help-button>
                 </p>
             </section>

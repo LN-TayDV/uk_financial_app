@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 import {computed} from 'vue';
 import {navigateToScreenId} from '@common/screen';
 
@@ -26,7 +26,7 @@ function go(bean: string): void {
 </script>
 
 <template>
-    <nav class="cbm-fleet-nav" aria-label="Điều hướng CBM">
+    <nav aria-label="Điều hướng CBM" class="cbm-fleet-nav">
         <nts-link-button
             v-for="l in visibleLinks"
             :key="l.path"
@@ -46,6 +46,7 @@ function go(bean: string): void {
     align-items: center;
     min-width: 0;
 }
+
 .cbm-fleet-nav :deep(.is-current) {
     font-weight: 700;
     text-decoration: underline;

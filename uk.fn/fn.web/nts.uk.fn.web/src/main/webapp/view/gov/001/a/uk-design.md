@@ -12,7 +12,8 @@
 
 **HTML `<table>`:** keep — checkbox per-row + status badges không map sạch 1:1 sang list `nts-t-grid` trong wave này.
 
-**SoT:** `docs/rebuild/UK_FN_LAYOUT_CONTENT_TABLE_CHART_PATTERNS.md` §0.2 · matrix allowlist · `html-table-adr-allowlist.json`.
+**SoT:** `docs/rebuild/UK_FN_LAYOUT_CONTENT_TABLE_CHART_PATTERNS.md` §0.2 · matrix allowlist ·
+`html-table-adr-allowlist.json`.
 
 ## C1 / L1
 

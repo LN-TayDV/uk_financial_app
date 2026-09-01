@@ -40,20 +40,17 @@ export class Sys102A extends ScreenModel {
     readonly phuongPhapVAT = ref('KHAU_TRU');
     readonly kyKeKhaiVAT = ref('QUY');
     readonly errorMessage = ref<string | null>(null);
-
-    private savedTaxTable: Sys102TaxYearRow[] = buildDefaultTaxTable();
-    private savedPhuongPhapVAT = 'KHAU_TRU';
-    private savedKyKeKhaiVAT = 'QUY';
-
     readonly phuongPhapVATOptions = [
         {value: 'KHAU_TRU', text: 'Khấu trừ'},
         {value: 'TRUC_TIEP', text: 'Trực tiếp'},
     ];
-
     readonly kyKeKhaiVATOptions = [
         {value: 'THANG', text: 'Theo tháng'},
         {value: 'QUY', text: 'Theo quý'},
     ];
+    private savedTaxTable: Sys102TaxYearRow[] = buildDefaultTaxTable();
+    private savedPhuongPhapVAT = 'KHAU_TRU';
+    private savedKyKeKhaiVAT = 'QUY';
 
     init(): void {
     }

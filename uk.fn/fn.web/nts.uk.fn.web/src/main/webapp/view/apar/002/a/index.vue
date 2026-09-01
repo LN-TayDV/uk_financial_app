@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 /**
  * MAIN-APAR-02 · Pattern A +metric-strip · SoT tabs Tuổi nợ AP|DPO (M4) · bucket=filter B1 · chart pair cùng viewport · explain→dialog
  */
@@ -19,6 +19,7 @@ const viewTabs = [
 const ROW_H = 30;
 const HEADER_H = 40;
 const DESK_MIN = 10;
+
 function deskH(n: number): number {
     return ROW_H * Math.max(n, DESK_MIN) + HEADER_H;
 }
@@ -233,7 +234,7 @@ watch(
             </div>
         </template>
 
-        <app-shell-dialog v-model="explainOpen" title="Giải thích DPO" :width="560">
+        <app-shell-dialog v-model="explainOpen" :width="560" title="Giải thích DPO">
             <div class="apar002-a-explain">
                 <p>DPO = Phải trả bình quân / Giá vốn hàng bán × 365 — số ngày bình quân trả tiền nhà cung cấp.</p>
                 <p>Lineage: Công nợ mở AP → snapshot aging → chuỗi DPO 24 tháng → màn này.</p>
@@ -243,7 +244,7 @@ watch(
             </template>
         </app-shell-dialog>
 
-        <section class="apar002-a-criteria uk-app-criteria-strip" aria-label="Chế độ">
+        <section aria-label="Chế độ" class="apar002-a-criteria uk-app-criteria-strip">
             <div v-if="viewMode === 'aging'" class="apar002-a-criteria__field">
                 <nts-form-label text="Bucket"/>
                 <nts-combo-box
@@ -260,16 +261,18 @@ watch(
 
         <app-metric-strip-layout :columns="4">
             <template #metrics>
-                <app-metric-card label="Tổng phải trả" :value="formatMoneyCompact(vm.tongPhaiTra)" tone="neutral"/>
-                <app-metric-card label="DPO" :value="vm.dpoHienTai.toFixed(1) + ' ngày'" :tone="vm.dpoDeltaYoY >= 0 ? 'up' : 'warn'"/>
-                <app-metric-card label="Tiết kiệm CK sớm (mô phỏng)" :value="formatMoneyCompact(Math.round(vm.tietKiemCkSom))" tone="up"/>
-                <app-metric-card label="Đến hạn 7 ngày" :value="formatMoneyCompact(vm.denHan7Ngay)" tone="warn"/>
+                <app-metric-card :value="formatMoneyCompact(vm.tongPhaiTra)" label="Tổng phải trả" tone="neutral"/>
+                <app-metric-card :tone="vm.dpoDeltaYoY >= 0 ? 'up' : 'warn'" :value="vm.dpoHienTai.toFixed(1) + ' ngày'"
+                                 label="DPO"/>
+                <app-metric-card :value="formatMoneyCompact(Math.round(vm.tietKiemCkSom))"
+                                 label="Tiết kiệm CK sớm (mô phỏng)" tone="up"/>
+                <app-metric-card :value="formatMoneyCompact(vm.denHan7Ngay)" label="Đến hạn 7 ngày" tone="warn"/>
             </template>
         </app-metric-strip-layout>
 
         <nts-tab-panel v-model="viewMode" :data-source="viewTabs" direction="vertical">
             <template v-if="viewMode === 'aging'">
-                <section class="apar002-a-card" aria-label="Lịch thanh toán tuần">
+                <section aria-label="Lịch thanh toán tuần" class="apar002-a-card">
                     <h3 class="apar002-a-card-title">Lịch thanh toán tuần (7 ngày tới)</h3>
                     <div v-if="vm.lichTuan.length > 0" class="uk-app-grid-host apar002-a-week-host">
                         <nts-t-grid :options="weekGrid"/>
@@ -277,7 +280,7 @@ watch(
                     <p v-else class="apar002-a-empty">Không có khoản đến hạn tuần này.</p>
                 </section>
 
-                <section class="apar002-a-card" aria-label="Grid aging phải trả">
+                <section aria-label="Grid aging phải trả" class="apar002-a-card">
                     <h3 class="apar002-a-card-title">Hóa đơn theo tuổi nợ AP</h3>
                     <div class="apar002-a-pair">
                         <div class="apar002-a-pair__table uk-app-grid-host">
@@ -292,15 +295,17 @@ watch(
             </template>
 
             <template v-else>
-                <section class="apar002-a-card" aria-label="Bảng DPO 24 tháng">
+                <section aria-label="Bảng DPO 24 tháng" class="apar002-a-card">
                     <h3 class="apar002-a-card-title">Chuỗi DPO theo tháng</h3>
                     <div class="apar002-a-metric-row">
-                        <app-metric-card label="Δ MoM" :value="formatDelta(vm.dpoDeltaMoM)" :tone="vm.dpoDeltaMoM >= 0 ? 'up' : 'warn'"/>
-                        <app-metric-card label="Δ YoY" :value="formatDelta(vm.dpoDeltaYoY)" :tone="vm.dpoDeltaYoY >= 0 ? 'up' : 'warn'"/>
+                        <app-metric-card :tone="vm.dpoDeltaMoM >= 0 ? 'up' : 'warn'" :value="formatDelta(vm.dpoDeltaMoM)"
+                                         label="Δ MoM"/>
+                        <app-metric-card :tone="vm.dpoDeltaYoY >= 0 ? 'up' : 'warn'" :value="formatDelta(vm.dpoDeltaYoY)"
+                                         label="Δ YoY"/>
                         <app-metric-card
-                            label="CAGR 24M"
-                            :value="vm.dpoCagr === null ? '—' : (vm.dpoCagr >= 0 ? '+' : '') + vm.dpoCagr.toFixed(1) + '%/năm'"
                             :tone="vm.dpoCagr !== null && vm.dpoCagr >= 0 ? 'up' : 'warn'"
+                            :value="vm.dpoCagr === null ? '—' : (vm.dpoCagr >= 0 ? '+' : '') + vm.dpoCagr.toFixed(1) + '%/năm'"
+                            label="CAGR 24M"
                         />
                     </div>
                     <div class="apar002-a-pair">

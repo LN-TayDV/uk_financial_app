@@ -12,10 +12,14 @@ import {setDialogService} from 'nts.uk.vue.web';
 import {Home001A} from './home001.a.vm';
 
 setDialogService({
-    info: async () => {},
-    caution: async () => {},
-    error: async () => {},
-    alertError: async () => {},
+    info: async () => {
+    },
+    caution: async () => {
+    },
+    error: async () => {
+    },
+    alertError: async () => {
+    },
     confirm: async () => true,
 });
 
@@ -68,12 +72,12 @@ describe('HOME001_A — Trung tâm điều hành & Radar rủi ro', () => {
         // navigateToScreenId → dispatchNavigateToViewPath tự bảo vệ SSR-safe khi
         // typeof window === 'undefined' (return sớm) — bỏ window tạm thời để test action
         // không đụng vào hardNavigateToViewPath/happy-dom thật (test lifecycle, không test DOM).
-        const savedWindow = (globalThis as {window?: unknown}).window;
-        delete (globalThis as {window?: unknown}).window;
+        const savedWindow = (globalThis as { window?: unknown }).window;
+        delete (globalThis as { window?: unknown }).window;
         try {
             assert.doesNotThrow(() => vm.goTo('CFO002_A'));
         } finally {
-            (globalThis as {window?: unknown}).window = savedWindow;
+            (globalThis as { window?: unknown }).window = savedWindow;
         }
     });
 

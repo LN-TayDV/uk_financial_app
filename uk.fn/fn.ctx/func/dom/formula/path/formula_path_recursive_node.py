@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import List, Optional, Sequence
+from typing import Optional, Sequence
 
 from func.dom.formula.path.formula_data_source_kind import FormulaDataSourceKind
 

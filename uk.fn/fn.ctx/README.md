@@ -6,8 +6,8 @@ ffr/{dom,app,infra,ws,pub,pubimp,ac}/…   → import ffr.dom… / ffr.ws…
 func/{dom,app,infra,ws,pub,pubimp}/…     → import func.dom… / func.ws…
 ```
 
-- `dom` / `app`: no Django  
-- `ws`: thin HTTP → app  
+- `dom` / `app`: no Django
+- `ws`: thin HTTP → app
 - Depends on **`uk-core`** (`../uk.core`) via `pathsetup` / `pyproject.toml`
 - Sources Root (PyCharm) = **`uk.fn/fn.ctx`** (one root → `ffr.*` + `func.*`)
 

@@ -1,9 +1,12 @@
 """CapitalStructureScenarioInput — Java record port."""
 from __future__ import annotations
+
 from dataclasses import dataclass
 from decimal import Decimal
 from typing import Optional
+
 from func.dom.formula.formula_errors import FormulaErrors
+
 
 @dataclass(frozen=True)
 class CapitalStructureScenarioInput:
@@ -26,7 +29,8 @@ class CapitalStructureScenarioInput:
             raise FormulaErrors.sharesOutstandingMustBePositive()
 
     @staticmethod
-    def of(ebit, firmValue, sharesOutstanding, sharePrice, costOfDebt, taxRate, riskFreeRate, unleveredBeta, marketReturn):
+    def of(ebit, firmValue, sharesOutstanding, sharePrice, costOfDebt, taxRate, riskFreeRate, unleveredBeta,
+           marketReturn):
         return CapitalStructureScenarioInput(
             ebit, firmValue, sharesOutstanding, sharePrice, costOfDebt, taxRate,
             Decimal(0), riskFreeRate, unleveredBeta, marketReturn, None)

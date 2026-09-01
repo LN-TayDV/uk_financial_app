@@ -1,7 +1,6 @@
 <script lang="ts" setup>
 import {computed} from 'vue';
-import FormulaPathMindMapNode
-    from '@view/func/001/a/finance-formulas/components/catalog/FormulaPathMindMapNode.vue';
+import FormulaPathMindMapNode from '@view/func/001/a/finance-formulas/components/catalog/FormulaPathMindMapNode.vue';
 import type {RadialLayoutResult} from '@view/func/001/a/finance-formulas/utils/formula-path-radial-layout';
 import {layoutEdgeFlowPath} from '@view/func/001/a/finance-formulas/utils/formula-path-graph-edges';
 

@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 /** Wave F · nts-t-grid SoT — savedDeals catalog; ADR keep synergy + ngưỡng tap trung (inline editors) */
 import {reactive, watch} from 'vue';
 import {createTGridOptions, fmtMoney} from '@common/screen';
@@ -10,6 +10,7 @@ const vm = getModel('CFO006_A');
 const ROW_H = 30;
 const HEADER_H = 40;
 const HBAR = 18;
+
 function deskH(n: number): number {
     return ROW_H * Math.max(n, 1) + HEADER_H + HBAR;
 }
@@ -71,8 +72,10 @@ watch(
                 Thương vụ vượt ngưỡng thông báo tập trung kinh tế — cần nộp hồ sơ trước khi thực hiện.
             </p>
             <p v-if="vm.showCoInsuranceBanner" class="cfo006-a-banner">
-                Hiệu ứng đồng bảo hiểm: đòn bẩy hợp nhất dự kiến ({{ vm.donBayHopNhatDuKien }}%) thấp hơn cả 2 bên riêng lẻ
-                (DN {{ vm.donBayCongTyMe }}% · Mục tiêu {{ vm.donBayMucTieu }}%) — giá trị có thể "chuyển" từ cổ đông sang trái chủ.
+                Hiệu ứng đồng bảo hiểm: đòn bẩy hợp nhất dự kiến ({{ vm.donBayHopNhatDuKien }}%) thấp hơn cả 2 bên riêng
+                lẻ
+                (DN {{ vm.donBayCongTyMe }}% · Mục tiêu {{ vm.donBayMucTieu }}%) — giá trị có thể "chuyển" từ cổ đông
+                sang trái chủ.
             </p>
             <p v-if="vm.premiumWarning" class="cfo006-a-banner cfo006-a-banner--warn">
                 Premium vượt 20% — rà soát lại giả định synergy.
@@ -80,9 +83,9 @@ watch(
 
             <section class="cfo006-a-card">
                 <h3 class="cfo006-a-card-title">Thông tin thương vụ</h3>
-                <section class="cfo006-a-criteria uk-app-criteria-strip" aria-label="Cấu trúc thanh toán">
+                <section aria-label="Cấu trúc thanh toán" class="cfo006-a-criteria uk-app-criteria-strip">
                     <div class="cfo006-a-criteria__field">
-                        <nts-form-label text="Cấu trúc thanh toán" required/>
+                        <nts-form-label required text="Cấu trúc thanh toán"/>
                         <nts-combo-box
                             v-model="vm.cauTrucThanhToan"
                             :options="[{value: 'Tiền mặt', text: 'Tiền mặt'}, {value: 'Cổ phiếu', text: 'Cổ phiếu'}, {value: 'Hỗn hợp', text: 'Hỗn hợp'}]"
@@ -93,16 +96,16 @@ watch(
                 </section>
                 <div class="cfo006-a-field-grid">
                     <div class="cfo006-a-field">
-                        <nts-form-label text="Công ty mục tiêu" required/>
+                        <nts-form-label required text="Công ty mục tiêu"/>
                         <nts-text-editor v-model="vm.congTyMucTieu"/>
                     </div>
                     <div class="cfo006-a-field">
-                        <nts-form-label text="Giá đề xuất (₫)" required/>
+                        <nts-form-label required text="Giá đề xuất (₫)"/>
                         <nts-number-editor v-model="vm.giaDeXuat" :min="0"/>
                     </div>
                     <div class="cfo006-a-field">
                         <nts-form-label text="Lãi suất chiết khấu (%)"/>
-                        <nts-number-editor v-model="vm.laiSuatChietKhau" :min="0" :max="100" :decimallength="2"/>
+                        <nts-number-editor v-model="vm.laiSuatChietKhau" :decimallength="2" :max="100" :min="0"/>
                         <span class="cfo006-a-source-badge">Mặc định WACC</span>
                     </div>
                 </div>
@@ -114,22 +117,32 @@ watch(
                 <div class="cfo006-a-table-wrap">
                     <table class="cfo006-a-table">
                         <thead>
-                            <tr>
-                                <th>Doanh thu</th>
-                                <th>Chi phí</th>
-                                <th>Thuế</th>
-                                <th>Tài chính</th>
-                                <th class="cfo006-a-col-current">Tổng</th>
-                            </tr>
+                        <tr>
+                            <th>Doanh thu</th>
+                            <th>Chi phí</th>
+                            <th>Thuế</th>
+                            <th>Tài chính</th>
+                            <th class="cfo006-a-col-current">Tổng</th>
+                        </tr>
                         </thead>
                         <tbody>
-                            <tr>
-                                <td><nts-number-editor v-model="vm.synergyDoanhThu" :min="0"/></td>
-                                <td><nts-number-editor v-model="vm.synergyChiPhi" :min="0"/></td>
-                                <td><nts-number-editor v-model="vm.synergyThue" :min="0"/></td>
-                                <td><nts-number-editor v-model="vm.synergyTaiChinh" :min="0"/></td>
-                                <td class="cfo006-a-col-current cfo006-a-highlight">{{ vm.synergyTong.toLocaleString('vi-VN') }} ₫</td>
-                            </tr>
+                        <tr>
+                            <td>
+                                <nts-number-editor v-model="vm.synergyDoanhThu" :min="0"/>
+                            </td>
+                            <td>
+                                <nts-number-editor v-model="vm.synergyChiPhi" :min="0"/>
+                            </td>
+                            <td>
+                                <nts-number-editor v-model="vm.synergyThue" :min="0"/>
+                            </td>
+                            <td>
+                                <nts-number-editor v-model="vm.synergyTaiChinh" :min="0"/>
+                            </td>
+                            <td class="cfo006-a-col-current cfo006-a-highlight">
+                                {{ vm.synergyTong.toLocaleString('vi-VN') }} ₫
+                            </td>
+                        </tr>
                         </tbody>
                     </table>
                 </div>
@@ -138,23 +151,26 @@ watch(
             <section class="cfo006-a-card">
                 <h3 class="cfo006-a-card-title">Kết quả thẩm định</h3>
                 <div class="cfo006-a-metric-row">
-                    <app-metric-card label="NPV thương vụ (gồm synergy)" :value="formatMoneyCompact(vm.npvThuongVu)" tone="up"/>
-                    <app-metric-card label="Giá trị standalone mục tiêu" :value="formatMoneyCompact(vm.giaTriStandalone)" tone="neutral"/>
+                    <app-metric-card :value="formatMoneyCompact(vm.npvThuongVu)" label="NPV thương vụ (gồm synergy)"
+                                     tone="up"/>
+                    <app-metric-card :value="formatMoneyCompact(vm.giaTriStandalone)"
+                                     label="Giá trị standalone mục tiêu" tone="neutral"/>
                     <app-metric-card
-                        label="Premium trả thêm"
-                        :value="vm.premium.toLocaleString('vi-VN') + ' ₫ (' + vm.premiumPct.toFixed(1) + '%)'"
                         :tone="vm.premiumWarning ? 'warn' : 'neutral'"
+                        :value="vm.premium.toLocaleString('vi-VN') + ' ₫ (' + vm.premiumPct.toFixed(1) + '%)'"
+                        label="Premium trả thêm"
                     />
                 </div>
                 <p class="uk-app-form-row">
                     <nts-form-label text="NPV thương vụ"/>
                     <nts-help-button position="right center">
-                        NPV thương vụ = Tổng Synergy − Premium (giá trị standalone chỉ là mốc nền tính Premium, không cộng vào NPV).
+                        NPV thương vụ = Tổng Synergy − Premium (giá trị standalone chỉ là mốc nền tính Premium, không
+                        cộng vào NPV).
                     </nts-help-button>
                 </p>
             </section>
 
-            <section class="cfo006-a-card" :class="{'cfo006-a-card--warn': vm.vuotNguongTapTrung}">
+            <section :class="{'cfo006-a-card--warn': vm.vuotNguongTapTrung}" class="cfo006-a-card">
                 <h3 class="cfo006-a-card-title">
                     Ngưỡng tập trung kinh tế (VB-15)
                 </h3>
@@ -162,44 +178,51 @@ watch(
                 <div class="cfo006-a-table-wrap">
                     <table class="cfo006-a-table">
                         <thead>
-                            <tr>
-                                <th>Tiêu chí</th>
-                                <th>Giá trị thương vụ</th>
-                                <th>Ngưỡng</th>
-                                <th>Trạng thái</th>
-                            </tr>
+                        <tr>
+                            <th>Tiêu chí</th>
+                            <th>Giá trị thương vụ</th>
+                            <th>Ngưỡng</th>
+                            <th>Trạng thái</th>
+                        </tr>
                         </thead>
                         <tbody>
-                            <tr>
-                                <td>Thị phần kết hợp</td>
-                                <td><nts-number-editor v-model="vm.thiPhanKetHop" :min="0" :max="100" :decimallength="1" symbol-char="%"/></td>
-                                <td>{{ vm.nguongThiPhan }} %</td>
-                                <td>
+                        <tr>
+                            <td>Thị phần kết hợp</td>
+                            <td>
+                                <nts-number-editor v-model="vm.thiPhanKetHop" :decimallength="1" :max="100" :min="0"
+                                                   symbol-char="%"/>
+                            </td>
+                            <td>{{ vm.nguongThiPhan }} %</td>
+                            <td>
                                     <span :class="vm.vuotThiPhan ? 'cfo006-a-warn-badge' : 'cfo006-a-ok-badge'">
                                         {{ vm.vuotThiPhan ? 'Vượt ngưỡng' : 'Trong ngưỡng' }}
                                     </span>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>Tổng tài sản kết hợp</td>
-                                <td><nts-number-editor v-model="vm.tongTaiSanKetHop" :min="0" symbol-char="₫"/></td>
-                                <td>{{ vm.nguongTongTaiSan.toLocaleString('vi-VN') }} ₫</td>
-                                <td>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Tổng tài sản kết hợp</td>
+                            <td>
+                                <nts-number-editor v-model="vm.tongTaiSanKetHop" :min="0" symbol-char="₫"/>
+                            </td>
+                            <td>{{ vm.nguongTongTaiSan.toLocaleString('vi-VN') }} ₫</td>
+                            <td>
                                     <span :class="vm.vuotTongTaiSan ? 'cfo006-a-warn-badge' : 'cfo006-a-ok-badge'">
                                         {{ vm.vuotTongTaiSan ? 'Vượt ngưỡng' : 'Trong ngưỡng' }}
                                     </span>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>Tổng doanh thu kết hợp</td>
-                                <td><nts-number-editor v-model="vm.tongDoanhThuKetHop" :min="0" symbol-char="₫"/></td>
-                                <td>{{ vm.nguongTongDoanhThu.toLocaleString('vi-VN') }} ₫</td>
-                                <td>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Tổng doanh thu kết hợp</td>
+                            <td>
+                                <nts-number-editor v-model="vm.tongDoanhThuKetHop" :min="0" symbol-char="₫"/>
+                            </td>
+                            <td>{{ vm.nguongTongDoanhThu.toLocaleString('vi-VN') }} ₫</td>
+                            <td>
                                     <span :class="vm.vuotTongDoanhThu ? 'cfo006-a-warn-badge' : 'cfo006-a-ok-badge'">
                                         {{ vm.vuotTongDoanhThu ? 'Vượt ngưỡng' : 'Trong ngưỡng' }}
                                     </span>
-                                </td>
-                            </tr>
+                            </td>
+                        </tr>
                         </tbody>
                     </table>
                 </div>
@@ -220,12 +243,12 @@ watch(
             <section class="cfo006-a-card">
                 <h3 class="cfo006-a-card-title">Accretion/Dilution EPS</h3>
                 <div class="cfo006-a-metric-row">
-                    <app-metric-card label="EPS trước" :value="vm.epsTruoc.toFixed(0) + ' ₫/CP'" tone="neutral"/>
-                    <app-metric-card label="EPS sau" :value="vm.epsSau.toFixed(0) + ' ₫/CP'" tone="neutral"/>
+                    <app-metric-card :value="vm.epsTruoc.toFixed(0) + ' ₫/CP'" label="EPS trước" tone="neutral"/>
+                    <app-metric-card :value="vm.epsSau.toFixed(0) + ' ₫/CP'" label="EPS sau" tone="neutral"/>
                     <app-metric-card
-                        label="Accretion/(Dilution)"
-                        :value="(vm.laAccretive ? '+' : '') + vm.accretionDilutionPct.toFixed(2) + '%'"
                         :tone="vm.laAccretive ? 'up' : 'down'"
+                        :value="(vm.laAccretive ? '+' : '') + vm.accretionDilutionPct.toFixed(2) + '%'"
+                        label="Accretion/(Dilution)"
                     />
                 </div>
                 <ui-notification
@@ -243,19 +266,19 @@ watch(
             </section>
 
             <template #actions>
-            <div class="fn-actions fn-actions--halves">
-                <div class="fn-actions__main">
-                                    <nts-button text="Lưu thương vụ" @click="() => vm.luuThuongVu()"/>
-                                    <nts-button text="Xuất Excel" @click="() => vm.exportExcel()"/>
-                                    <nts-button text="→ Tham số WACC" @click="() => vm.goToWacc()"/>
-                                    <nts-button text="→ Cơ cấu vốn / APV" @click="() => vm.goToCapitalStructure()"/>
-                                    <nts-button text="→ So sánh ngành" @click="() => vm.goToBenchmark()"/>
-</div>
-                <div class="fn-actions__support">
-                    <nts-button-link text="Tính toán" @click="() => vm.tinhToan()"/>
+                <div class="fn-actions fn-actions--halves">
+                    <div class="fn-actions__main">
+                        <nts-button text="Lưu thương vụ" @click="() => vm.luuThuongVu()"/>
+                        <nts-button text="Xuất Excel" @click="() => vm.exportExcel()"/>
+                        <nts-button text="→ Tham số WACC" @click="() => vm.goToWacc()"/>
+                        <nts-button text="→ Cơ cấu vốn / APV" @click="() => vm.goToCapitalStructure()"/>
+                        <nts-button text="→ So sánh ngành" @click="() => vm.goToBenchmark()"/>
+                    </div>
+                    <div class="fn-actions__support">
+                        <nts-button-link text="Tính toán" @click="() => vm.tinhToan()"/>
+                    </div>
                 </div>
-            </div>
-        </template>
+            </template>
         </app-form-layout>
     </app-page-layout>
 </template>

@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 /** MAIN-CFO-01  — KPI + table‖chart; explain = modal; SGR = decision card */
 /** Wave F · nts-t-grid SoT (R-comp-03) */
 import {computed, reactive, ref, watch} from 'vue';
@@ -17,9 +17,11 @@ const roicChartOpen = ref(false);
 const ROW_H = 36;
 const HEADER_H = 40;
 const HBAR = 18;
+
 function deskH(n: number): number {
     return ROW_H * Math.max(n, 1) + HEADER_H + HBAR;
 }
+
 const dupontRowCount = ref(7);
 const roicRowCount = ref(2);
 const dupontDeskStyle = computed(() => ({
@@ -119,7 +121,7 @@ function fmtPercentPoints(n: number, digits = 1): string {
             <span v-if="vm.beRoeNote"> — {{ vm.beRoeNote }}</span>
             <span v-if="vm.beWaccNote"> — {{ vm.beWaccNote }}</span>
         </p>
-        <app-shell-dialog v-model="explainOpen" title="Giải thích chỉ số Dupont" :width="560">
+        <app-shell-dialog v-model="explainOpen" :width="560" title="Giải thích chỉ số Dupont">
             <div class="cfo001-a-explain">
                 <section class="cfo001-a-explain__block">
                     <h3 class="cfo001-a-explain__h">Đây là gì</h3>
@@ -140,7 +142,8 @@ function fmtPercentPoints(n: number, digits = 1): string {
                     <h3 class="cfo001-a-explain__h">Công thức</h3>
                     <p><strong>3 nhân tố</strong> ROE = Biên LN ròng × Vòng quay tài sản × Đòn bẩy tài chính.</p>
                     <p>
-                        <strong>5 nhân tố</strong> Biên LN ròng = Gánh nặng thuế × Gánh nặng lãi vay × Biên LN hoạt động;
+                        <strong>5 nhân tố</strong> Biên LN ròng = Gánh nặng thuế × Gánh nặng lãi vay × Biên LN hoạt
+                        động;
                         rồi nhân Vòng quay × Đòn bẩy.
                     </p>
                     <p>
@@ -154,17 +157,17 @@ function fmtPercentPoints(n: number, digits = 1): string {
                     <ul class="cfo001-a-explain__list">
                         <li>
                             <nts-link-button :action="() => vm.goToBctcGoc()">Xem BCTC gốc</nts-link-button>
-                             — đối chiếu số nguồn.
+                            — đối chiếu số nguồn.
                         </li>
                         <li>
                             <nts-link-button :action="() => vm.goToWaccSettings()">Tham số WACC</nts-link-button>
-                             — khi đọc Spread ROIC − WACC.
+                            — khi đọc Spread ROIC − WACC.
                         </li>
                         <li v-if="vm.sgrBreach">
                             <nts-link-button :action="() => vm.goToGrowthAnalysis()">
                                 Xem phân tích tăng trưởng
                             </nts-link-button>
-                             — khi doanh thu tăng nhanh hơn mức tự tài trợ (SGR).
+                            — khi doanh thu tăng nhanh hơn mức tự tài trợ (SGR).
                         </li>
                     </ul>
                 </section>
@@ -182,13 +185,13 @@ function fmtPercentPoints(n: number, digits = 1): string {
 
                 <div
                     v-if="vm.sgrBreach"
-                    class="uk-app-decision-row cfo001-a-decision-stack"
                     aria-label="Cảnh báo tăng trưởng"
+                    class="uk-app-decision-row cfo001-a-decision-stack"
                 >
                     <aside
+                        aria-label="Cảnh báo tăng trưởng so với SGR"
                         class="cfo001-a-decision is-warn"
                         role="status"
-                        aria-label="Cảnh báo tăng trưởng so với SGR"
                     >
                         <p class="cfo001-a-decision__title">Doanh thu tăng nhanh hơn mức tự tài trợ</p>
                         <p class="cfo001-a-decision__detail">
@@ -202,36 +205,42 @@ function fmtPercentPoints(n: number, digits = 1): string {
                 </div>
 
                 <div class="cfo001-a-kpi-band">
-                    <div class="cfo001-a-kpi-stack" aria-label="Chỉ số Dupont">
+                    <div aria-label="Chỉ số Dupont" class="cfo001-a-kpi-stack">
                         <div class="uk-app-form-row">
                             <nts-form-label text="ROE 2026-Q2"/>
                             <div class="uk-app-value-cell">
-                                <nts-number-editor :model-value="vm.roeHienTai" :enable="false" :decimallength="1" symbol-char="%"/>
+                                <nts-number-editor :decimallength="1" :enable="false" :model-value="vm.roeHienTai"
+                                                   symbol-char="%"/>
                             </div>
                         </div>
                         <div class="uk-app-form-row">
                             <nts-form-label text="ΔQoQ"/>
                             <div class="uk-app-value-cell">
-                                <nts-number-editor :model-value="vm.deltaQoQ" :enable="false" :decimallength="1" symbol-char="%"/>
+                                <nts-number-editor :decimallength="1" :enable="false" :model-value="vm.deltaQoQ"
+                                                   symbol-char="%"/>
                             </div>
                         </div>
                         <div class="uk-app-form-row">
                             <nts-form-label text="SGR"/>
                             <div class="uk-app-value-cell">
-                                <nts-number-editor :model-value="vm.sgr" :enable="false" :decimallength="1" symbol-char="%"/>
+                                <nts-number-editor :decimallength="1" :enable="false" :model-value="vm.sgr"
+                                                   symbol-char="%"/>
                             </div>
                         </div>
                         <div class="uk-app-form-row">
                             <nts-form-label text="Nguồn ROE"/>
                             <div class="uk-app-value-cell">
-                                <nts-text-editor :model-value="vm.beRoeSource" :enable="false"/>
-                                <nts-help-button v-if="vm.beRoeNote" position="right center">{{ vm.beRoeNote }}</nts-help-button>
+                                <nts-text-editor :enable="false" :model-value="vm.beRoeSource"/>
+                                <nts-help-button v-if="vm.beRoeNote" position="right center">{{
+                                        vm.beRoeNote
+                                    }}
+                                </nts-help-button>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="cfo001-a-table-chart__table" aria-label="Bảng Dupont" :style="dupontDeskStyle">
+                <div :style="dupontDeskStyle" aria-label="Bảng Dupont" class="cfo001-a-table-chart__table">
                     <p class="cfo001-a-pane-label">Bảng Dupont</p>
                     <div class="uk-app-grid-host">
                         <nts-t-grid :options="dupontGrid"/>
@@ -240,27 +249,30 @@ function fmtPercentPoints(n: number, digits = 1): string {
             </div>
 
             <div v-else class="cfo001-a-tab">
-                <div class="cfo001-a-kpi-stack" aria-label="Chỉ số ROIC">
+                <div aria-label="Chỉ số ROIC" class="cfo001-a-kpi-stack">
                     <div class="uk-app-form-row">
                         <nts-form-label text="ROIC kỳ hiện tại"/>
                         <div class="uk-app-value-cell">
-                            <nts-number-editor :model-value="vm.roicHienTai" :enable="false" :decimallength="2" symbol-char="%"/>
+                            <nts-number-editor :decimallength="2" :enable="false" :model-value="vm.roicHienTai"
+                                               symbol-char="%"/>
                         </div>
                     </div>
                     <div class="uk-app-form-row">
                         <nts-form-label text="Spread ROIC − WACC"/>
                         <div class="uk-app-value-cell">
-                            <nts-number-editor :model-value="vm.spreadHienTai" :enable="false" :decimallength="2" symbol-char="%"/>
+                            <nts-number-editor :decimallength="2" :enable="false" :model-value="vm.spreadHienTai"
+                                               symbol-char="%"/>
                         </div>
                     </div>
                     <div class="uk-app-form-row">
                         <nts-form-label text="EVA / LN kinh tế"/>
                         <div class="uk-app-value-cell">
-                            <nts-number-editor :model-value="vm.evaHienTai" :enable="false" :grouplength="3" symbol-char="₫"/>
+                            <nts-number-editor :enable="false" :grouplength="3" :model-value="vm.evaHienTai"
+                                               symbol-char="₫"/>
                         </div>
                     </div>
                 </div>
-                <div class="cfo001-a-table-chart__table" aria-label="Bảng ROIC" :style="roicDeskStyle">
+                <div :style="roicDeskStyle" aria-label="Bảng ROIC" class="cfo001-a-table-chart__table">
                     <p class="cfo001-a-pane-label">Bảng ROIC</p>
                     <div class="uk-app-grid-host">
                         <nts-t-grid :options="roicGrid"/>
@@ -271,17 +283,17 @@ function fmtPercentPoints(n: number, digits = 1): string {
 
         <table-chart-modal
             v-model="roeChartOpen"
-            title="ROE theo quý (8 quý)"
             :option="vm.weekChartOption"
             :width="880"
             chart-height="360px"
+            title="ROE theo quý (8 quý)"
         />
         <table-chart-modal
             v-model="roicChartOpen"
-            title="ROIC / WACC / EVA theo quý (8 quý)"
             :option="vm.roicChartOption"
             :width="880"
             chart-height="360px"
+            title="ROIC / WACC / EVA theo quý (8 quý)"
         />
 
         <template #actions>

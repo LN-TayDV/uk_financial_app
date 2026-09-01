@@ -102,11 +102,46 @@ const CAPITAL_HISTORY_ROWS: Cfo011CapitalRoundRow[] = [
 
 // Bảng Cơ cấu sở hữu tại Exit & ROI giả định (BA §2.3) — 5 dòng, FIN-VALUE_CWS rows 70-75.
 const EXIT_SCENARIO_ROWS: Cfo011ExitRow[] = [
-    {coDong: 'Nhà sáng lập 1', vonGop: 435_453, phanTramSoHuuExit: 27.73, giaTriExitGiaDinh: 6_939_264, roi: 15.94, isTotal: false},
-    {coDong: 'Nhà sáng lập 2', vonGop: 435_453, phanTramSoHuuExit: 27.73, giaTriExitGiaDinh: 6_939_264, roi: 15.94, isTotal: false},
-    {coDong: 'Nhà đầu tư 1', vonGop: 1_096_803, phanTramSoHuuExit: 38.61, giaTriExitGiaDinh: 9_662_409, roi: 8.81, isTotal: false},
-    {coDong: 'Nhà đầu tư 2', vonGop: 612_970, phanTramSoHuuExit: 5.93, giaTriExitGiaDinh: 1_484_436, roi: 2.42, isTotal: false},
-    {coDong: 'Tổng', vonGop: 2_580_679, phanTramSoHuuExit: 100, giaTriExitGiaDinh: 25_025_373, roi: 9.70, isTotal: true},
+    {
+        coDong: 'Nhà sáng lập 1',
+        vonGop: 435_453,
+        phanTramSoHuuExit: 27.73,
+        giaTriExitGiaDinh: 6_939_264,
+        roi: 15.94,
+        isTotal: false
+    },
+    {
+        coDong: 'Nhà sáng lập 2',
+        vonGop: 435_453,
+        phanTramSoHuuExit: 27.73,
+        giaTriExitGiaDinh: 6_939_264,
+        roi: 15.94,
+        isTotal: false
+    },
+    {
+        coDong: 'Nhà đầu tư 1',
+        vonGop: 1_096_803,
+        phanTramSoHuuExit: 38.61,
+        giaTriExitGiaDinh: 9_662_409,
+        roi: 8.81,
+        isTotal: false
+    },
+    {
+        coDong: 'Nhà đầu tư 2',
+        vonGop: 612_970,
+        phanTramSoHuuExit: 5.93,
+        giaTriExitGiaDinh: 1_484_436,
+        roi: 2.42,
+        isTotal: false
+    },
+    {
+        coDong: 'Tổng',
+        vonGop: 2_580_679,
+        phanTramSoHuuExit: 100,
+        giaTriExitGiaDinh: 25_025_373,
+        roi: 9.70,
+        isTotal: true
+    },
 ];
 
 // Phương pháp Build-up — discount rate 3 vòng (BA §2.4), [EVIDENCED] FIN-VALUE_DB rows 4-6, 12-39.

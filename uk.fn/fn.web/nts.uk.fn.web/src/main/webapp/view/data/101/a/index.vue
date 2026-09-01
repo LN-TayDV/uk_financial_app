@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 /**
  * SET-DATA-01 — MD catalog · Phase 2 P1: nts-t-grid (CF101 SoT)
  */
@@ -91,33 +91,33 @@ watch(
             <div class="fn-actions fn-actions--halves">
                 <div class="fn-actions__main">
                     <nts-button text="Thêm kênh mới" @click="() => vm.addNew()"/>
-                                <nts-button
-                                    text="Kiểm tra kết nối API"
-                                    :disabled="vm.testingConnection || vm.form.kenhNap !== 'API' || (vm.selectedId === null && !vm.isNew)"
-                                    @click="() => vm.testConnection()"
-                                />
-                                <nts-button-link
-                                    text="Lưu"
-                                    :disabled="vm.selectedId === null && !vm.isNew"
-                                    @click="() => vm.saveChannel()"
-                                />
-                                <nts-button
-                                    text="Hủy"
-                                    :disabled="vm.selectedId === null && !vm.isNew"
-                                    @click="() => vm.cancelEdit()"
-                                />
-                                <nts-button
-                                    text="Xóa kênh"
-                                    variant="danger"
-                                    :disabled="!vm.selectedId"
-                                    @click="() => vm.selectedId && vm.deleteChannel(vm.selectedId)"
-                                />
-</div>
+                    <nts-button
+                        :disabled="vm.testingConnection || vm.form.kenhNap !== 'API' || (vm.selectedId === null && !vm.isNew)"
+                        text="Kiểm tra kết nối API"
+                        @click="() => vm.testConnection()"
+                    />
+                    <nts-button-link
+                        :disabled="vm.selectedId === null && !vm.isNew"
+                        text="Lưu"
+                        @click="() => vm.saveChannel()"
+                    />
+                    <nts-button
+                        :disabled="vm.selectedId === null && !vm.isNew"
+                        text="Hủy"
+                        @click="() => vm.cancelEdit()"
+                    />
+                    <nts-button
+                        :disabled="!vm.selectedId"
+                        text="Xóa kênh"
+                        variant="danger"
+                        @click="() => vm.selectedId && vm.deleteChannel(vm.selectedId)"
+                    />
+                </div>
                 <div class="fn-actions__support"/>
             </div>
         </template>
 
-        <app-master-detail-layout class="data101-a-master-detail" :master-width="380">
+        <app-master-detail-layout :master-width="380" class="data101-a-master-detail">
             <template #master-header>
                 <h3 class="data101-a-section-title">Nguồn đã kết nối</h3>
             </template>
@@ -144,7 +144,7 @@ watch(
                     />
 
                     <div class="uk-app-form-row">
-                        <nts-form-label text="Kênh nạp" required/>
+                        <nts-form-label required text="Kênh nạp"/>
                         <div class="uk-app-value-cell">
                             <nts-combo-box
                                 v-model="vm.form.kenhNap"
@@ -165,13 +165,13 @@ watch(
                         </div>
                     </div>
                     <div class="uk-app-form-row">
-                        <nts-form-label text="Người nhận cảnh báo" required/>
+                        <nts-form-label required text="Người nhận cảnh báo"/>
                         <div class="uk-app-value-cell">
                             <nts-text-editor v-model="vm.form.ownerKTT"/>
                         </div>
                     </div>
                     <div class="uk-app-form-row">
-                        <nts-form-label text="Hệ thống nguồn cho phép" required/>
+                        <nts-form-label required text="Hệ thống nguồn cho phép"/>
                         <div class="uk-app-value-cell">
                             <div class="data101-a-checkbox-list">
                                 <nts-checkbox
@@ -187,13 +187,15 @@ watch(
                     <div class="uk-app-form-row">
                         <nts-form-label text="Trạng thái kết nối"/>
                         <div class="uk-app-value-cell">
-                            <span :class="`data101-a-badge data101-a-badge--${vm.form.trangThai === 'Hoạt động' ? 'ok' : 'error'}`">
+                            <span
+                                :class="`data101-a-badge data101-a-badge--${vm.form.trangThai === 'Hoạt động' ? 'ok' : 'error'}`">
                                 {{ vm.form.trangThai }}
                             </span>
                         </div>
                     </div>
                 </div>
-                <p v-else class="data101-a-empty-detail">Chọn một kênh nạp bên trái để xem/sửa, hoặc bấm "Thêm kênh mới".</p>
+                <p v-else class="data101-a-empty-detail">Chọn một kênh nạp bên trái để xem/sửa, hoặc bấm "Thêm kênh
+                    mới".</p>
             </template>
         </app-master-detail-layout>
     </app-page-layout>

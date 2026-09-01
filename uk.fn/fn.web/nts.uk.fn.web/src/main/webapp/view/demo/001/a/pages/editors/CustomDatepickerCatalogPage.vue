@@ -43,7 +43,8 @@ const resultRows = computed(() => [
     <CatalogPageLayout :vue-usage="vueUsage">
         <template #demo>
             <p class="catalog-ts-api-lead">
-                <code>nts-date-picker</code> (tùy chỉnh) — vẫn hiển thị <strong>dd/MM/yyyy</strong> / <strong>MM/yyyy</strong>
+                <code>nts-date-picker</code> (tùy chỉnh) — vẫn hiển thị <strong>dd/MM/yyyy</strong> /
+                <strong>MM/yyyy</strong>
                 theo chuẩn Việt; các tùy chọn bên dưới là hành vi nghiệp vụ (nhảy tháng, năm tài chính, tô màu ô).
             </p>
             <div class="custom-datepicker-page catalog-ts-api-gallery">

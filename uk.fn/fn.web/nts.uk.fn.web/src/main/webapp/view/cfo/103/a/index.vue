@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 /**
  * SET-CFO-03 — MD TCTD + roadmap matrix · Phase 2 P1: master → nts-t-grid (CF101 / DATA101 SoT)
  * Roadmap HTML table kept (ADR: editable form matrix).
@@ -93,25 +93,25 @@ watch(
             <div class="fn-actions fn-actions--halves">
                 <div class="fn-actions__main">
                     <nts-button-link text="Lưu lộ trình" @click="() => vm.save()"/>
-                                <nts-button text="Hủy lộ trình" @click="() => vm.cancel()"/>
-                                <nts-button text="Thêm TCTD" @click="() => vm.startAddTctd()"/>
-                                <nts-button-link
-                                    text="Lưu TCTD"
-                                    :disabled="vm.selectedTctdId === null && !vm.isNewTctd"
-                                    @click="() => vm.saveTctdForm()"
-                                />
-                                <nts-button
-                                    text="Hủy TCTD"
-                                    :disabled="vm.selectedTctdId === null && !vm.isNewTctd"
-                                    @click="() => vm.cancelEditTctd()"
-                                />
-                                <nts-button
-                                    text="Xóa TCTD"
-                                    variant="danger"
-                                    :disabled="!vm.selectedTctdId"
-                                    @click="() => vm.selectedTctdId && vm.deleteTctd(vm.selectedTctdId)"
-                                />
-</div>
+                    <nts-button text="Hủy lộ trình" @click="() => vm.cancel()"/>
+                    <nts-button text="Thêm TCTD" @click="() => vm.startAddTctd()"/>
+                    <nts-button-link
+                        :disabled="vm.selectedTctdId === null && !vm.isNewTctd"
+                        text="Lưu TCTD"
+                        @click="() => vm.saveTctdForm()"
+                    />
+                    <nts-button
+                        :disabled="vm.selectedTctdId === null && !vm.isNewTctd"
+                        text="Hủy TCTD"
+                        @click="() => vm.cancelEditTctd()"
+                    />
+                    <nts-button
+                        :disabled="!vm.selectedTctdId"
+                        text="Xóa TCTD"
+                        variant="danger"
+                        @click="() => vm.selectedTctdId && vm.deleteTctd(vm.selectedTctdId)"
+                    />
+                </div>
                 <div class="fn-actions__support">
                     <nts-button-link text="→ Huy động vốn & hạn mức" @click="() => vm.goToMainCfo05()"/>
                 </div>
@@ -125,41 +125,42 @@ watch(
             <div class="cfo103-a-table-wrap">
                 <table class="cfo103-a-table">
                     <thead>
-                        <tr>
-                            <th>Năm</th>
-                            <th>% hạn mức 1 khách hàng</th>
-                            <th>% hạn mức nhóm liên quan</th>
-                        </tr>
+                    <tr>
+                        <th>Năm</th>
+                        <th>% hạn mức 1 khách hàng</th>
+                        <th>% hạn mức nhóm liên quan</th>
+                    </tr>
                     </thead>
                     <tbody>
-                        <tr v-for="row in vm.roadmap" :key="row.year" :class="{'cfo103-a-row-current': row.year === vm.currentYear}">
-                            <td>
-                                {{ row.year }}
-                                <span v-if="row.year === vm.currentYear" class="cfo103-a-source-badge">hiện tại</span>
-                            </td>
-                            <td>
-                                <nts-number-editor
-                                    v-if="!row.readonly"
-                                    :model-value="row.tyLeHanMuc1KH"
-                                    :min="0"
-                                    :max="100"
-                                    :decimallength="0"
-                                    @update:model-value="(v) => vm.updateRoadmap('tyLeHanMuc1KH', Number(v))"
-                                />
-                                <span v-else class="cfo103-a-readonly-cell">{{ row.tyLeHanMuc1KH }}%</span>
-                            </td>
-                            <td>
-                                <nts-number-editor
-                                    v-if="!row.readonly"
-                                    :model-value="row.tyLeHanMucNhomLienQuan"
-                                    :min="0"
-                                    :max="100"
-                                    :decimallength="0"
-                                    @update:model-value="(v) => vm.updateRoadmap('tyLeHanMucNhomLienQuan', Number(v))"
-                                />
-                                <span v-else class="cfo103-a-readonly-cell">{{ row.tyLeHanMucNhomLienQuan }}%</span>
-                            </td>
-                        </tr>
+                    <tr v-for="row in vm.roadmap" :key="row.year"
+                        :class="{'cfo103-a-row-current': row.year === vm.currentYear}">
+                        <td>
+                            {{ row.year }}
+                            <span v-if="row.year === vm.currentYear" class="cfo103-a-source-badge">hiện tại</span>
+                        </td>
+                        <td>
+                            <nts-number-editor
+                                v-if="!row.readonly"
+                                :decimallength="0"
+                                :max="100"
+                                :min="0"
+                                :model-value="row.tyLeHanMuc1KH"
+                                @update:model-value="(v) => vm.updateRoadmap('tyLeHanMuc1KH', Number(v))"
+                            />
+                            <span v-else class="cfo103-a-readonly-cell">{{ row.tyLeHanMuc1KH }}%</span>
+                        </td>
+                        <td>
+                            <nts-number-editor
+                                v-if="!row.readonly"
+                                :decimallength="0"
+                                :max="100"
+                                :min="0"
+                                :model-value="row.tyLeHanMucNhomLienQuan"
+                                @update:model-value="(v) => vm.updateRoadmap('tyLeHanMucNhomLienQuan', Number(v))"
+                            />
+                            <span v-else class="cfo103-a-readonly-cell">{{ row.tyLeHanMucNhomLienQuan }}%</span>
+                        </td>
+                    </tr>
                     </tbody>
                 </table>
             </div>
@@ -177,7 +178,8 @@ watch(
                         @row-click="onMasterRowClick"
                     />
                 </div>
-                <p v-else class="cfo103-a-empty">Chưa cấu hình TCTD nào — thêm ít nhất 1 để màn hình Dư nợ &amp; hạn mức tính hạn mức.</p>
+                <p v-else class="cfo103-a-empty">Chưa cấu hình TCTD nào — thêm ít nhất 1 để màn hình Dư nợ &amp; hạn mức
+                    tính hạn mức.</p>
             </template>
 
             <template #detail-header>
@@ -189,15 +191,15 @@ watch(
             <template #detail>
                 <div v-if="vm.selectedTctdId !== null || vm.isNewTctd" class="cfo103-a-detail-form">
                     <div class="uk-app-form-row">
-                        <nts-form-label text="Ngân hàng" required/>
+                        <nts-form-label required text="Ngân hàng"/>
                         <div class="uk-app-value-cell">
                             <nts-text-editor v-model="vm.tctdForm.tenTCTD"/>
                         </div>
                     </div>
                     <div class="uk-app-form-row">
-                        <nts-form-label text="Vốn tự có (₫)" required/>
+                        <nts-form-label required text="Vốn tự có (₫)"/>
                         <div class="uk-app-value-cell">
-                            <nts-number-editor v-model="vm.tctdForm.vonTuCoNH" :min="0" :decimallength="0"/>
+                            <nts-number-editor v-model="vm.tctdForm.vonTuCoNH" :decimallength="0" :min="0"/>
                         </div>
                     </div>
                     <div class="uk-app-form-row">
@@ -211,7 +213,9 @@ watch(
                         ({{ vm.tyLeHanMuc1KH }}% × Vốn tự có)
                     </p>
                 </div>
-                <section v-else class="cfo103-a-detail-empty">← Chọn 1 TCTD trong danh sách để sửa, hoặc bấm "Thêm TCTD".</section>
+                <section v-else class="cfo103-a-detail-empty">← Chọn 1 TCTD trong danh sách để sửa, hoặc bấm "Thêm
+                    TCTD".
+                </section>
             </template>
         </app-master-detail-layout>
     </app-page-layout>

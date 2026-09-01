@@ -32,7 +32,7 @@ const CF103_A_REG = defineScreenRegistration({
 export const CF103_CODE_LABEL = 'Mã TCTD';
 export const CF103_CODE_PAD = 5;
 
-export const CF103_LOAI_HINH_OPTIONS: {value: LoaiHinhPhaiSinh; text: string}[] = [
+export const CF103_LOAI_HINH_OPTIONS: { value: LoaiHinhPhaiSinh; text: string }[] = [
     {value: 'Forward', text: 'Forward'},
     {value: 'Swap', text: 'Swap'},
     {value: 'Option', text: 'Option'},
@@ -72,24 +72,20 @@ export class Cf103A extends ScreenModel {
     readonly counterparties = ref<Cf103Counterparty[]>(MOCK_COUNTERPARTIES);
     readonly nguonTyGiaTrungTam = ref('NHNN — tỷ giá trung tâm công bố hàng ngày');
     readonly bienDoGiaoDich = ref(5);
-    private bienDoGiaoDichDaLuu = 5;
-
     readonly form = ref<Cf103Counterparty>(emptyForm());
     readonly isNew = ref(false);
     readonly errorMessage = ref<string | null>(null);
     readonly selectedId = ref<string | null>(null);
-
     readonly loaiHinhOptions = CF103_LOAI_HINH_OPTIONS;
-
     readonly canDelete = computed(() => !!this.selectedId.value && !this.isNew.value);
     readonly formOpen = computed(() => this.isNew.value || !!this.selectedId.value);
     readonly codeReadonly = computed(() => !this.isNew.value);
-
     readonly activeTab = ref<'tctd' | 'biendo'>('tctd');
     readonly viewModeOptions = [
         {value: 'tctd', text: 'TCTD'},
         {value: 'biendo', text: 'Biên độ tỷ giá'},
     ];
+    private bienDoGiaoDichDaLuu = 5;
 
     init(): void {
     }

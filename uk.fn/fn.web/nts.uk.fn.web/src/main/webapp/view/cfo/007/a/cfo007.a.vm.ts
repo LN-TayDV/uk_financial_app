@@ -14,10 +14,7 @@
  */
 import {Bean, defineScreenRegistration, ScreenModel} from '@common/screen';
 import {computed, ref} from 'vue';
-import {
-    formatRequestError,
-    postFormulaEvaluate,
-} from '../../../func/001/a/finance-formulas/utils/finance-formula-api';
+import {formatRequestError, postFormulaEvaluate,} from '../../../func/001/a/finance-formulas/utils/finance-formula-api';
 
 export type NhomSoSanh = 'INDUSTRY_MEDIAN' | 'PEER_SET';
 export type NguonDuLieu = 'StoxPlus' | 'Vietstock' | 'Tự nhập tay';
@@ -46,12 +43,30 @@ function buildMetrics(): Cfo007Metric[] {
     return [
         {id: 'roe', ten: 'ROE', giaTriCongTy: 18.5, p25: 10, p50: 13.8, p75: 17, reverse: false, donVi: '%'},
         {id: 'roic', ten: 'ROIC', giaTriCongTy: 15.2, p25: 8, p50: 11, p75: 14, reverse: false, donVi: '%'},
-        {id: 'spread', ten: 'Spread (ROIC−WACC)', giaTriCongTy: 15.2 - WACC, p25: 0, p50: 2, p75: 4.1, reverse: false, donVi: '%'},
+        {
+            id: 'spread',
+            ten: 'Spread (ROIC−WACC)',
+            giaTriCongTy: 15.2 - WACC,
+            p25: 0,
+            p50: 2,
+            p75: 4.1,
+            reverse: false,
+            donVi: '%'
+        },
         {id: 'bienLnRong', ten: 'Biên LN ròng', giaTriCongTy: 8.2, p25: 5, p50: 7, p75: 9, reverse: false, donVi: '%'},
         {id: 'donBay', ten: 'Đòn bẩy (D/V)', giaTriCongTy: 35, p25: 30, p50: 40, p75: 50, reverse: true, donVi: '%'},
         // TODO BE: DSO nguồn deep-link MAIN-APAR-01 chưa bootstrap — mock độc lập (BA §10)
         {id: 'dso', ten: 'DSO', giaTriCongTy: 52, p25: 40, p50: 55, p75: 70, reverse: true, donVi: 'ngày'},
-        {id: 'currentRatio', ten: 'Current ratio', giaTriCongTy: 1.35, p25: 1.0, p50: 1.2, p75: 1.5, reverse: false, donVi: 'lần'},
+        {
+            id: 'currentRatio',
+            ten: 'Current ratio',
+            giaTriCongTy: 1.35,
+            p25: 1.0,
+            p50: 1.2,
+            p75: 1.5,
+            reverse: false,
+            donVi: 'lần'
+        },
         {id: 'zScore', ten: 'Z″', giaTriCongTy: 2.71, p25: 1.8, p50: 2.5, p75: 3.2, reverse: false, donVi: ''},
     ];
 }
@@ -173,7 +188,7 @@ export class Cfo007A extends ScreenModel {
                         equityMultiplier: 2.45,
                     },
                 });
-                const raw = res.result ?? (res as {value?: number}).value;
+                const raw = res.result ?? (res as { value?: number }).value;
                 if (res.supported !== false && typeof raw === 'number' && Number.isFinite(raw)) {
                     const pct = raw * 100;
                     if (Math.abs(pct - 18.5) < 0.05) roe.giaTriCongTy = pct;
@@ -191,7 +206,7 @@ export class Cfo007A extends ScreenModel {
                     formulaNumber: 17,
                     params: {receivableTurnover: 365 / 52},
                 });
-                const raw = res.result ?? (res as {value?: number}).value;
+                const raw = res.result ?? (res as { value?: number }).value;
                 if (res.supported !== false && typeof raw === 'number' && Number.isFinite(raw)) {
                     if (Math.abs(raw - 52) < 0.05) dso.giaTriCongTy = raw;
                     notes.push('DSO ← evaluate #17');

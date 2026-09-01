@@ -12,10 +12,14 @@ import {setDialogService} from 'nts.uk.vue.web';
 import {Apar001A} from './apar001.a.vm';
 
 setDialogService({
-    info: async () => {},
-    caution: async () => {},
-    error: async () => {},
-    alertError: async () => {},
+    info: async () => {
+    },
+    caution: async () => {
+    },
+    error: async () => {
+    },
+    alertError: async () => {
+    },
     confirm: async () => true,
 });
 
@@ -64,13 +68,13 @@ describe('APAR001_A — Phân tích Phải thu & Tuổi nợ', () => {
         const vm = new Apar001A();
         // navigateToScreenId tự bảo vệ SSR-safe khi typeof window === 'undefined' — bỏ window
         // tạm thời để test action không đụng vào hardNavigateToViewPath thật dưới happy-dom.
-        const savedWindow = (globalThis as {window?: unknown}).window;
-        delete (globalThis as {window?: unknown}).window;
+        const savedWindow = (globalThis as { window?: unknown }).window;
+        delete (globalThis as { window?: unknown }).window;
         try {
             assert.doesNotThrow(() => vm.goToDataSource());
             await assert.doesNotReject(() => vm.goToCf02());
         } finally {
-            (globalThis as {window?: unknown}).window = savedWindow;
+            (globalThis as { window?: unknown }).window = savedWindow;
         }
     });
 });

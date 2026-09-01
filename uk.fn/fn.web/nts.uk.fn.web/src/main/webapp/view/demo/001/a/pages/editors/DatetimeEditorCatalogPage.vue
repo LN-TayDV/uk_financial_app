@@ -31,7 +31,8 @@ const resultRows = computed(() => [
         <template #demo>
             <p class="catalog-ts-api-lead">
                 <code>nts-datetime-pair-editor</code> / <code>nts-datetime-pair-range-editor</code> —
-                ngày <strong>dd/MM/yyyy</strong> + giờ <strong>HH:mm:ss</strong>; model lưu <code>YYYY/MM/DD H:mm:ss</code>.
+                ngày <strong>dd/MM/yyyy</strong> + giờ <strong>HH:mm:ss</strong>; model lưu <code>YYYY/MM/DD
+                H:mm:ss</code>.
                 Khoảng ngày giờ dùng dấu <code>~</code> (chuẩn VN).
             </p>
             <div class="catalog-ts-api-gallery">

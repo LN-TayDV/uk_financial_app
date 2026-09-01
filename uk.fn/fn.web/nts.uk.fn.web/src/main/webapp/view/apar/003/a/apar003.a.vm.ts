@@ -58,7 +58,7 @@ const QUARTERS: Apar003QuarterPoint[] = [
 ];
 
 /** BA §2.3 quy tắc 1+2. GVHB = 0 → trả null (BA §2.6: hiện "—", không Infinity/NaN). */
-function computeTurnoverDio(tonKhoBQ: number, gvhb: number): {vongQuay: number | null; dio: number | null} {
+function computeTurnoverDio(tonKhoBQ: number, gvhb: number): { vongQuay: number | null; dio: number | null } {
     if (gvhb <= 0) return {vongQuay: null, dio: null};
     return {
         vongQuay: gvhb / tonKhoBQ,

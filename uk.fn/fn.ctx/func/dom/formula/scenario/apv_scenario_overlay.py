@@ -1,9 +1,12 @@
 """ApvScenarioOverlay — Java record port."""
 from __future__ import annotations
+
 from dataclasses import dataclass
 from decimal import Decimal
 from typing import Sequence
+
 from func.dom.formula.formula_errors import FormulaErrors
+
 
 @dataclass(frozen=True)
 class ApvScenarioOverlay:

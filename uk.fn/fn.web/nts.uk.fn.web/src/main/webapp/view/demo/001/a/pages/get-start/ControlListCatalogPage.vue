@@ -52,9 +52,15 @@ const resultRows = computed(() => [
                             Bấm tên component để mở trang demo catalog.
                         </p>
                         <ul class="hint catalog-ts-api-hints">
-                            <li><strong>Ngày/giờ:</strong> hiển thị <code>dd/MM/yyyy</code>, tháng/năm <code>MM/yyyy</code>; model API <code>YYYY/MM/DD</code>.</li>
-                            <li><strong>Số:</strong> dấu <code>.</code> phân cách nghìn, <code>,</code> thập phân (chuẩn VN).</li>
-                            <li><strong>SSOT dữ liệu:</strong> <code>pages/_data/control-list-data.ts</code> — cập nhật khi thêm component hoặc đổi prop public.</li>
+                            <li><strong>Ngày/giờ:</strong> hiển thị <code>dd/MM/yyyy</code>, tháng/năm
+                                <code>MM/yyyy</code>; model API <code>YYYY/MM/DD</code>.
+                            </li>
+                            <li><strong>Số:</strong> dấu <code>.</code> phân cách nghìn, <code>,</code> thập phân (chuẩn
+                                VN).
+                            </li>
+                            <li><strong>SSOT dữ liệu:</strong> <code>pages/_data/control-list-data.ts</code> — cập nhật
+                                khi thêm component hoặc đổi prop public.
+                            </li>
                         </ul>
 
                         <table id="control-list" class="catalog-table control-list-table">

@@ -81,7 +81,12 @@ const beanOptionRows = [
     {name: 'registerOnly', type: 'boolean', required: 'Không', desc: 'Màn phụ modal — chỉ đăng ký lifecycle'},
     {name: 'name', type: 'string', required: 'Không', desc: 'Tên hiển thị trong registry'},
     {name: 'description', type: 'string', required: 'Không', desc: 'Ghi chú tài liệu'},
-    {name: 'constraints', type: 'ConstraintsDef', required: 'Không', desc: 'defineConstraints — tự load BE → view-context'},
+    {
+        name: 'constraints',
+        type: 'ConstraintsDef',
+        required: 'Không',
+        desc: 'defineConstraints — tự load BE → view-context'
+    },
 ];
 
 const scaffoldCmd = 'cd src/main/webapp/common\nnpm run screen:scaffold -- ffr/003 a';
