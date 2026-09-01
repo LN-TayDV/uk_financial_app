@@ -11,5 +11,6 @@ const REG = defineScreenRegistration({
 
 @Bean(REG)
 export class Cbm002A extends CbmDomainDesk {
+
     readonly screenPath = 'cbm/002/a';
 }

@@ -86,4 +86,7 @@ export abstract class CbmDomainDesk extends ScreenModel {
 
     mount(): void {
     }
+
+    destroy(): void | Promise<void> {
+    }
 }
