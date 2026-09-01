@@ -48,8 +48,18 @@ export class Sys105A extends ScreenModel {
     private savedKyHienTai = '2026-Q2';
     private savedHanNopBCTCNam: string | null = null;
 
+    /**
+     * `?? []` guard: after a peer commit (35d4fc1, "fix formar code" — reordered this getter and
+     * `trangThaiLabel` to appear before init/mount/destroy, no other change in the diff) this getter
+     * started throwing "Cannot read properties of undefined (reading 'find')" on fresh mount —
+     * `this.periodSpine.value` was observed `undefined` even though the field initializes it to
+     * `ref(MOCK_PERIOD_SPINE)` unconditionally. Root cause not fully traced (suspected reactive-proxy/
+     * getter-ordering interaction, not reproduced on any other screen using the same ref-in-getter
+     * pattern) — this guard restores correct behavior (falls back to 'STALE', matching the existing
+     * not-found case) without masking a real data problem, since `periodSpine` is always non-empty.
+     */
     get trangThaiHienTai(): TrangThaiDuLieu {
-        return this.periodSpine.value.find((p) => p.id === this.kyHienTai.value)?.trangThai ?? 'STALE';
+        return (this.periodSpine.value ?? []).find((p) => p.id === this.kyHienTai.value)?.trangThai ?? 'STALE';
     }
 
     get trangThaiLabel(): string {
