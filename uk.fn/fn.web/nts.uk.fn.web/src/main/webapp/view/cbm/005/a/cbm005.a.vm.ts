@@ -9,16 +9,19 @@
  * Eliminates the one confirmed clean TRUE_DUPLICATION found in the Excel/CBM architecture re-audit.
  * On API failure: keep the frozen catalog rows (never fabricate/interpolate a live-looking result).
  */
-import {Bean, defineScreenRegistration} from '@common/screen';
+import {Bean, defineScreenRegistration, ScreenModel} from '@common/screen';
 import {computed, ref} from 'vue';
-import {CbmDomainDesk} from '../../cbm-domain-desk';
-import {type CatalogBlock, type CatalogRow, resolveBlocks} from '../../cbm-catalog';
+import {catalog, type CatalogBlock, type CatalogRow, resolveBlocks} from '../../cbm-catalog';
 import {postFormulaEvaluate} from '../../../func/001/a/finance-formulas/utils/finance-formula-api';
 
+// The routing codegen extracts `path:` via regex on this exact literal — keep it a plain string
+// here (not the SCREEN_PATH const below), or `parse-screen-bean.cjs` silently produces an empty path.
 const REG = defineScreenRegistration({
     path: 'cbm/005/a',
     layout: {screenTitle: 'CBM — Định giá & Tỷ số'},
 });
+
+const SCREEN_PATH = 'cbm/005/a';
 
 const RATIO_SHEET = 'FIN-STMT-ANALYSIS_DB';
 
@@ -58,12 +61,12 @@ async function evalOrNull(
 }
 
 @Bean(REG)
-export class Cbm005A extends CbmDomainDesk {
-    readonly screenPath = 'cbm/005/a';
+export class Cbm005A extends ScreenModel {
+    readonly meta = computed(() => catalog.screens.find((s) => s.path === SCREEN_PATH));
     readonly ratioProvenanceNote = ref('Tỷ số — tính bằng Formula Evaluate (#11/12/14/16/18/22/25).');
     private readonly liveRatioRows = ref<Record<number, Array<number | null>> | null>(null);
     readonly blocks = computed((): CatalogBlock[] => {
-        const base = resolveBlocks(this.screenPath);
+        const base = resolveBlocks(SCREEN_PATH);
         const live = this.liveRatioRows.value;
         if (!live) return base;
         return base.map((b) => {
@@ -75,12 +78,18 @@ export class Cbm005A extends CbmDomainDesk {
         });
     });
 
+    init(): void {
+    }
+
     async mount(): Promise<void> {
         await this.refreshRatiosFromFormulaRegistry();
     }
 
+    destroy(): void {
+    }
+
     private async refreshRatiosFromFormulaRegistry(): Promise<void> {
-        const sheet = resolveBlocks(this.screenPath).find((b) => b.sheet === RATIO_SHEET);
+        const sheet = resolveBlocks(SCREEN_PATH).find((b) => b.sheet === RATIO_SHEET);
         const rows = sheet?.rows;
         if (!rows) return;
 

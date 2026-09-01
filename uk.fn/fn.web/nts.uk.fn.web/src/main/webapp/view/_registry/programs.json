@@ -301,6 +301,18 @@
       "pPath": "/view/cbm/101/a"
     },
     {
+      "programId": "SBIZ001A",
+      "webAppId": "fn",
+      "path": "sbiz/001/a",
+      "pPath": "/view/sbiz/001/a"
+    },
+    {
+      "programId": "SBIZ009A",
+      "webAppId": "fn",
+      "path": "sbiz/009/a",
+      "pPath": "/view/sbiz/009/a"
+    },
+    {
       "programId": "APAR001A",
       "webAppId": "fn",
       "path": "apar/001/a",

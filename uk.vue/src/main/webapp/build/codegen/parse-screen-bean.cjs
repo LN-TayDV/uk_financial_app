@@ -26,8 +26,8 @@ function screenIdFromPathJs(viewPath) {
 // inspection, not inference) to extend ScreenModel — so a @Bean class extending one of these is
 // still a real screen. This parser works one file at a time (no cross-file/import resolution),
 // so an indirect base class has to be named here explicitly rather than resolved automatically.
-// Verified: CbmDomainDesk (uk.fn/fn.web/nts.uk.fn.web/.../view/cbm/cbm-domain-desk.ts) `extends ScreenModel`.
-const KNOWN_SCREEN_MODEL_SUBCLASSES = ['CbmDomainDesk'];
+// (Empty for now — every current @Bean screen extends ScreenModel/ScreenModal directly.)
+const KNOWN_SCREEN_MODEL_SUBCLASSES = [];
 
 /** @param {string} code */
 function parseBeanScreen(code) {
