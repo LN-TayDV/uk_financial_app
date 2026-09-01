@@ -85,6 +85,31 @@ fabricated. Recommend confirming with whoever owns deployment/CI before either (
 Spring-properties check from `verify-ports.cjs` as dead-subsystem cruft, or (b) writing real
 `application-{local,dev,prod}.properties` files for a genuinely-still-used WAR deploy path.
 
+## 2026-09-02 — local dev backend was never actually runnable this session; now fixed
+
+Attempting to live-verify a code change (`cfo/007/a` navigation fix) found that `npm run uk -- run`
+had been failing silently for the BE leg the entire time — `uk.core/.venv` did not exist at all, so
+`run-be.cjs`'s fallback path (`python -m uvicorn ...`) ran against the **system** Python, which has
+neither `django` nor `uvicorn` installed, and BE startup timed out after 45s with no visible error in
+the top-level `uk run` log (only a one-line stderr capture in `django-platform.log`, easy to miss).
+Fixed by: `python -m venv uk.core/.venv`, then installing **both** `uk.core/requirements.txt` and
+`uk.fn/fn.ctx/requirements-formula.txt` into it (the second file is not auto-installed by anything —
+its own header comment already says to run it separately, but nothing enforces that a fresh checkout
+actually does). After both installs, `django-admin`/`manage.py runserver` come up clean and
+`/healthz` returns `200 {"status":"ok"}`; the full `npm run uk -- run --no-open` stack (Django :8082 +
+Vite/gateway :8085) now starts end-to-end in ~4s. Confirmed with a live browser check
+(`cfo/007/a`, `cfo/008/a`, `cfo/001/a`, `cfo/002/a`, `cfo/005/a` all render, no new console errors
+beyond the pre-existing i18n-404 soft-fail).
+
+**Why this matters beyond today's fix**: this means any earlier claim in this project's history of
+"Spring Boot sẵn sàng" / a successfully-running dev stack should be treated as **environment-specific,
+not durable** — a fresh clone or a wiped `.venv` silently breaks the whole BE with no clear top-level
+error, and `[verify-ports] FAILED` (the other BE-adjacent finding, above) was in practice the *only*
+loud signal anything was wrong, despite being about a different, unrelated (retired) subsystem. Worth
+a `uk.core/README.md` or `uk.cjs run` pre-flight check that fails fast with "run `pip install -r
+requirements.txt -r ../uk.fn/fn.ctx/requirements-formula.txt`" instead of a bare 45s timeout — not
+implemented today (would touch shared onboarding docs / CLI script, deferred to keep this slice small).
+
 ## Next audit
 A real Day-0 baseline (full TypeScript compile, full console/runtime sweep across the actual screen
 count from the registry, Python backend test run, CSS fleet sweep) has not been done and should be
