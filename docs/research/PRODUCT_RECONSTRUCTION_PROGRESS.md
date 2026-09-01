@@ -88,6 +88,29 @@ inline" (only 2 confirmed cases of the latter: CFO002's Z-Score weights, CFO003'
 4. Do NOT re-run the Day-1 fleet inventory — it's done; extend it only if a later pass finds it
    stale (e.g. after screens are actually remediated).
 
+## Day 2 (started)
+
+Picked the lowest-risk item off Day 1's own CONNECT list: `CFO007_A`'s and `CFO008_A`'s nav buttons
+were real and rendered but wired to no-op VM stubs ("chưa bootstrap" TODOs) whose targets (`CFO001_A`,
+`CFO002_A`, `CFO005_A`) are in fact live and registered. Implemented the 4 real `navigateToScreenId`
+calls, live-verified all 4 in the browser (screenshots + `window.location.href` checks + console-error
+check), committed (`1885baf`). Left `goToTsHub` alone — its named target `HOME00_A` isn't a real
+registered screen (the closest match, `HOME001_A`, is a different kind of screen — an executive
+dashboard, not a time-series hub), so wiring it would just be a new bug, not a fix.
+
+While verifying live, discovered the local dev **backend was not actually startable at all** this
+session — `uk.core/.venv` didn't exist, so `npm run uk -- run` was silently timing out on the BE leg
+every time. Root-caused and fixed (see `DAILY_SYSTEM_HEALTH.md`'s 2026-09-02 entries) — also finally
+resolved the long-open `[verify-ports] FAILED` "nuance": the Java/Spring backend was formally retired
+(Mandate B3/Wave 5), so that check is validating a dead subsystem, not a real gap in the live Django
+path. Both findings documented, committed (`d8c2fc6`).
+
+**Practical note for future sessions in this checkpoint chain**: the dev stack (Django :8082 + Vite/
+gateway :8085) is now running and healthy as of this checkpoint — `npm run uk -- run --no-open` from
+`uk.vue/src/main/webapp` starts cleanly in ~4s now that the venv exists locally. If a future session
+finds it broken again (e.g. venv wiped by a clean/reset), re-run: `python -m venv uk.core/.venv` then
+install both `uk.core/requirements.txt` and `uk.fn/fn.ctx/requirements-formula.txt` into it.
+
 ## Blockers
 None architectural. Real, ongoing operational constraint: this repository has multiple concurrent
 Claude Code sessions actively committing to it (confirmed multiple times today via oddly-named
