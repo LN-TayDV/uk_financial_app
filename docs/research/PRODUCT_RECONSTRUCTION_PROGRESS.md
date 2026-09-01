@@ -70,22 +70,21 @@ shape of "shared formula, independently-fabricated input" rather than "shared fo
 inline" (only 2 confirmed cases of the latter: CFO002's Z-Score weights, CFO003's break-even).
 
 ## Next Task
-1. **Day 2** per the directive's own suggested (non-binding) schedule: build/codegen/routing
-   stabilization — start from the one concrete build-health finding already on record
-   (`DAILY_SYSTEM_HEALTH.md`'s `[verify-ports] FAILED` — missing `fn` environment properties files,
-   deliberately not fixed yet, see that doc for why).
-2. Lowest-risk, highest-value remediation candidates now on record for a future slice (not started):
-   - Uncomment the already-written, already-correct `navigateToScreenId` calls in `CFO007_A`
-     (`cfo007.a.vm.ts:259,263,267`) and `CFO008_A` (`cfo008.a.vm.ts:193,198`) — their target
-     screens (CFO001/002/005) are live today, so the original blocking condition looks satisfied;
-     verify what (if anything) depends on the disabled state before flipping.
-   - Wire `CFO002_A`'s Z-Score display to the existing catalog `#256`/`#257` instead of its inline
-     6.56/3.26/6.72/1.05 weights — flagged as already a documented, deliberate ADR pending BA
-     reconciliation, not a silent oversight; don't flip without that reconciliation.
-   - Point `APAR001_A`/`APAR002_A`/`DATA004_A` at the real, already-working
-     `InsightService.aparAging()` instead of their 3 independent aging-bucket reimplementations.
-3. Do NOT re-run the SBIZ-specific or CBM-specific research already done — extend/reference it.
-4. Do NOT re-run the Day-1 fleet inventory — it's done; extend it only if a later pass finds it
+1. **Day 2, next slice: wire `APAR001_A`/`APAR002_A`/`DATA004_A` to `InsightService.aparAging()`**
+   instead of their 3 independent aging-bucket reimplementations — the single richest duplication
+   concentration in the ownership map. Scoping notes from this session (research started, not yet
+   implemented): the real chain is `ffr.ws.apar.apar_web_service` → (should call, currently doesn't)
+   `func.app.insight.insight_app_service` → `InsightService.aparAging()`; a second real consumer path
+   already exists at `func.ws.insight.insight_web_service`. This is a genuinely bigger slice than the
+   CFO007/008 fix (3 frontend screens' data pipeline + a provenance-labeling decision per the
+   NO-SILENT-MOCK-FALLBACK rule, since today's local mocks would be replaced by a real but still
+   Phase-0 backend source) — budget it as its own dedicated pass, not a quick follow-on.
+2. Wire `CFO002_A`'s Z-Score display to the existing catalog `#256`/`#257` instead of its inline
+   6.56/3.26/6.72/1.05 weights — flagged as already a documented, deliberate ADR pending BA
+   reconciliation, not a silent oversight; don't flip without that reconciliation.
+3. `CFO007_A`/`CFO008_A` nav wiring — **done this session**, see Day 2 above, do not redo.
+4. Do NOT re-run the SBIZ-specific or CBM-specific research already done — extend/reference it.
+5. Do NOT re-run the Day-1 fleet inventory — it's done; extend it only if a later pass finds it
    stale (e.g. after screens are actually remediated).
 
 ## Day 2 (started)
