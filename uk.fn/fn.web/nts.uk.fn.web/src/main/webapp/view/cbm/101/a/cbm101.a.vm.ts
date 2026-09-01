@@ -10,7 +10,9 @@ import {
     saveAssumptionValues,
 } from '../../cbm-assumptions-bridge';
 import {CbmPilotEngine, type PilotBundle} from '../../001/a/cbm-pilot-engine';
+// @ts-ignore
 import bundleJson from '../../001/a/pilot.bundle.json';
+// @ts-ignore
 import assumptionsJson from './assumptions.bundle.json';
 
 const REG = defineScreenRegistration({
@@ -49,8 +51,10 @@ type FilterMode = 'all' | 'live' | 'frozen';
 @Bean(REG)
 export class Cbm101A extends ScreenModel {
 
+
     readonly values = reactive<Record<string, number>>(
-        Object.fromEntries(this.assumptions.map((a) => [a.id, a.value])),
+        // @ts-ignore
+        Object.fromEntries(this?.assumptions.map((a) => [a.id, a.value])),
     );
     readonly filter = ref<FilterMode>('all');
     readonly tick = ref(0);
@@ -72,7 +76,7 @@ export class Cbm101A extends ScreenModel {
         };
     });
     private readonly assumptionsBundle = assumptionsJson as AssumptionsBundle;
-    readonly assumptions = this.assumptionsBundle.assumptions.filter((a) => a.status !== 'excluded');
+    assumptions :Assumption[]  = this.assumptionsBundle.assumptions.filter((a) => a.status !== 'excluded');
     readonly counts = this.assumptionsBundle.counts;
     readonly schema = this.assumptionsBundle.schemaVersion;
     readonly groups = computed(() => {

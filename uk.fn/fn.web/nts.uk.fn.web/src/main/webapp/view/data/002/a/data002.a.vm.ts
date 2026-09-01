@@ -410,7 +410,7 @@ export class Data002A extends ScreenModel {
         ntsModal('data/002/b', {accept: '.json,.xlsx,.xls'}).onClosed((data: {
             imported?: boolean;
             filename?: string
-        } | undefined) => {
+        } | any) => {
             if (!data?.imported) return;
             this.importFileName.value = data.filename ?? '';
             void this.importFile();

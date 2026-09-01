@@ -2,6 +2,7 @@
  * CBM Wave 3 — catalog helpers (Excel cache → fleet desks).
  * Import as `../cbm-catalog` from view/cbm/NNN/a (Vite-resolvable).
  */
+// @ts-ignore
 import catalogJson from './catalog.wave3.json';
 
 export type CatalogRow = {

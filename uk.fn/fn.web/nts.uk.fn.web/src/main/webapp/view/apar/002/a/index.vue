@@ -99,7 +99,7 @@ const agingGrid = reactive(
         stretch: 'content',
         fillParent: true,
         minRows: DESK_MIN,
-        maxRows: 16,
+        maxRows: 15,
         columns: [
             {key: 'doiTac', headerText: 'Nhà cung cấp', width: 180},
             {key: 'invoiceId', headerText: 'Mã HĐ', width: 140},
@@ -193,7 +193,7 @@ watch(
         agingGrid.dataSource = list as unknown as Record<string, unknown>[];
         agingGrid.minRows = DESK_MIN;
         agingGrid.maxRows = Math.max(n, DESK_MIN);
-        agingGrid.height = deskH(Math.min(Math.max(list.length, DESK_MIN), 16));
+        agingGrid.height = deskH(Math.min(Math.max(list.length, DESK_MIN), 15));
     },
     {immediate: true, deep: true},
 );
@@ -205,7 +205,7 @@ watch(
         dpoGrid.dataSource = list as unknown as Record<string, unknown>[];
         dpoGrid.minRows = DESK_MIN;
         dpoGrid.maxRows = Math.max(list.length, DESK_MIN);
-        dpoGrid.height = deskH(Math.min(Math.max(list.length, DESK_MIN), 24));
+        dpoGrid.height = deskH(Math.min(Math.max(list.length, DESK_MIN), 15));
     },
     {immediate: true, deep: true},
 );
