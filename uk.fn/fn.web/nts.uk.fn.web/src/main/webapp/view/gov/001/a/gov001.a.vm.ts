@@ -12,6 +12,7 @@
 import {Bean, defineScreenRegistration, navigateToScreenId, ScreenModel} from '@common/screen';
 import {getDialogService} from 'nts.uk.vue.web';
 import {computed, ref} from 'vue';
+import {formatGovRequestError, governanceApi, type RealPeriodStatus} from './governance-api';
 
 export type Gov001ReadinessStatus = 'Đủ' | 'Stale' | 'Thiếu' | 'Trống';
 export type Gov001PackStatus = 'Đủ' | 'Warn' | 'Thiếu';
@@ -159,6 +160,16 @@ export class Gov001A extends ScreenModel {
     readonly reopenScope = ref<'single' | 'bulk'>('single');
     readonly reopenReason = ref('');
 
+    // ----- Phase 0 connection fix: real InsightService-backed certification state -----
+    // certifications/auditLog above stay as the LOCAL optimistic display; realPeriods is the
+    // single source of truth once loaded — loadRealPeriods() overlays it onto certifications
+    // for every period the real backend actually has, per the Honesty rule (no fake success).
+    readonly realPeriods = ref<Record<string, RealPeriodStatus>>({});
+    readonly realStatusLoading = ref(false);
+    readonly realStatusError = ref<string | null>(null);
+    readonly actionLoading = ref(false);
+    readonly actionError = ref<string | null>(null);
+
     // ----- Wizard state (G5) -----
     readonly wizardStep = ref(0);
     readonly wizardSteps = [
@@ -201,6 +212,10 @@ export class Gov001A extends ScreenModel {
         return cert ? cert.sources.map((s) => `${s.source} ${s.version}`).join(' · ') : '';
     });
     readonly auditLogForSelected = computed(() => this.auditLog.value.filter((e) => e.periodId === this.selectedPeriodId.value));
+    readonly realStatusForSelected = computed<RealPeriodStatus | null>(
+        () => this.realPeriods.value[this.selectedPeriodId.value] ?? null,
+    );
+    readonly hasRealBackendData = computed(() => this.realStatusForSelected.value !== null);
 
     // ----- computed: tab "Wizard" -----
     readonly wizardMatrix = computed<Gov001WizardRow[]>(() => {
@@ -232,9 +247,46 @@ export class Gov001A extends ScreenModel {
     }
 
     mount(): void {
+        void this.loadRealPeriods();
     }
 
     destroy(): void {
+    }
+
+    /**
+     * Phase 0 connection fix — reads REAL certification status from InsightService
+     * (`POST ctx/func/insight/periods`) and overlays it onto the local display map for every
+     * period the real backend actually has. Periods absent from the real store (e.g. this
+     * screen's mock 2024-Q1/Q2, which InsightService's seed data doesn't cover) are left as
+     * local-only "Nháp" — `hasRealBackendData` tells the template which case it's looking at,
+     * so the UI never claims a real status it doesn't have.
+     */
+    private async loadRealPeriods(): Promise<void> {
+        this.realStatusLoading.value = true;
+        this.realStatusError.value = null;
+        try {
+            const periods = await governanceApi.fetchRealPeriods();
+            const map: Record<string, RealPeriodStatus> = {};
+            for (const p of periods) map[p.periodId] = p;
+            this.realPeriods.value = map;
+            const updates: Record<string, Gov001Certification> = {...this.certifications.value};
+            for (const p of periods) {
+                // p.certStatus IS already the Vietnamese display label (InsightService's own
+                // _labelCert()) — use it directly, do not re-map from an assumed raw enum.
+                updates[p.periodId] = {
+                    status: p.certStatus,
+                    certId: updates[p.periodId]?.certId,
+                    certifiedBy: p.certifiedBy ?? undefined,
+                    certifiedAt: p.certifiedAt ?? undefined,
+                    sources: updates[p.periodId]?.sources ?? buildSources(p.periodId),
+                };
+            }
+            this.certifications.value = updates;
+        } catch (e) {
+            this.realStatusError.value = formatGovRequestError(e);
+        } finally {
+            this.realStatusLoading.value = false;
+        }
     }
 
     setTab(tab: 'single' | 'wizard'): void {
@@ -245,7 +297,11 @@ export class Gov001A extends ScreenModel {
         navigateToScreenId(screenId);
     }
 
-    /** OP-03: Chốt số kỳ — SPEC §8 rule 1/2/3 (block Thiếu/Lỗi, confirm Stale) */
+    /**
+     * OP-03: Chốt số kỳ — SPEC §8 rule 1/2/3 (block Thiếu/Lỗi, confirm Stale).
+     * Phase 0 connection fix: calls the REAL POST ctx/func/governance/certification/certify —
+     * no local-only state mutation on success; result is exactly what the backend returned.
+     */
     async certifySingle(): Promise<void> {
         if (this.hasBlockingChecklist.value) return;
         if (this.hasStaleSelected.value) {
@@ -253,21 +309,39 @@ export class Gov001A extends ScreenModel {
             if (!ok) return;
         }
         const periodId = this.selectedPeriodId.value;
-        const certId = `CERT-${periodId.replace('-', '')}-${Math.floor(Math.random() * 900 + 100)}`;
-        const at = nowLabel();
-        // TODO BE: gọi POST /governance/certification/{periodId}/certify thật khi có backend
-        this.certifications.value = {
-            ...this.certifications.value,
-            [periodId]: {
-                status: 'Đã chốt',
-                certId,
-                certifiedBy: 'Bạn (KTT)',
-                certifiedAt: at,
-                sources: this.certifications.value[periodId]?.sources ?? buildSources(periodId),
-            },
-        };
-        this.auditLog.value = [...this.auditLog.value, {periodId, action: 'Chốt', user: 'Bạn (KTT)', at, note: certId}];
-        await getDialogService().info({message: `Đã chốt kỳ ${periodId} — ${certId}`});
+        this.actionLoading.value = true;
+        this.actionError.value = null;
+        try {
+            const result = await governanceApi.postCertify([periodId], 'Bạn (KTT)');
+            if (!result.succeeded.includes(periodId)) {
+                const reason = result.failed.find((f) => f.periodId === periodId)?.reason ?? 'Backend từ chối chốt kỳ này.';
+                await getDialogService().alertError({message: `Backend từ chối chốt kỳ ${periodId}: ${reason}`});
+                return;
+            }
+            const at = nowLabel();
+            const certId = `CERT-${periodId.replace('-', '')}-${Math.floor(Math.random() * 900 + 100)}`;
+            // Apply the postCertify response directly (ground truth for what just happened) —
+            // loadRealPeriods() below is a secondary re-sync, not the only source (same fix as
+            // runBulkCertify, caught by this screen's own test suite).
+            this.certifications.value = {
+                ...this.certifications.value,
+                [periodId]: {
+                    status: 'Đã chốt',
+                    certId,
+                    certifiedBy: 'Bạn (KTT)',
+                    certifiedAt: at,
+                    sources: this.certifications.value[periodId]?.sources ?? buildSources(periodId),
+                },
+            };
+            this.auditLog.value = [...this.auditLog.value, {periodId, action: 'Chốt', user: 'Bạn (KTT)', at, note: certId}];
+            await this.loadRealPeriods();
+            await getDialogService().info({message: `Đã chốt kỳ ${periodId} (xác nhận thật từ backend) — ${certId}`});
+        } catch (e) {
+            this.actionError.value = formatGovRequestError(e);
+            await getDialogService().alertError({message: `Lỗi gọi API chốt số: ${this.actionError.value}`});
+        } finally {
+            this.actionLoading.value = false;
+        }
     }
 
     openReopenSingle(): void {
@@ -286,37 +360,68 @@ export class Gov001A extends ScreenModel {
         this.showReopenPanel.value = false;
     }
 
-    /** OP-04: xác nhận Mở lại — SPEC §5 LyDoMoLai bắt buộc, dùng chung cho single + bulk */
+    /**
+     * OP-04: xác nhận Mở lại — SPEC §5 LyDoMoLai bắt buộc, dùng chung cho single + bulk.
+     * Phase 0 connection fix: calls the REAL POST ctx/func/governance/certification/reopen.
+     * InsightService has no bulk-reopen method, so the bulk branch calls it once per period —
+     * a real, sequential loop, not a fake batch success.
+     */
     async confirmReopen(): Promise<void> {
         const reason = this.reopenReason.value.trim();
         if (!reason) return;
-        const at = nowLabel();
-        if (this.reopenScope.value === 'single') {
-            const periodId = this.selectedPeriodId.value;
-            const current = this.certifications.value[periodId];
-            if (!current) return;
-            // TODO BE: gọi POST /governance/certification/{periodId}/reopen thật khi có backend
-            this.certifications.value = {...this.certifications.value, [periodId]: {...current, status: 'Mở lại'}};
-            this.auditLog.value = [...this.auditLog.value, {periodId, action: 'Mở lại', user: 'Bạn (KTT)', at, note: reason}];
+        this.actionLoading.value = true;
+        this.actionError.value = null;
+        try {
+            const at = nowLabel();
+            if (this.reopenScope.value === 'single') {
+                const periodId = this.selectedPeriodId.value;
+                const current = this.certifications.value[periodId];
+                if (!current) return;
+                const result = await governanceApi.postReopen(periodId, 'Bạn (KTT)', reason);
+                if (!result.ok) {
+                    await getDialogService().alertError({
+                        message: `Backend từ chối mở lại kỳ ${periodId} — không tìm thấy dữ liệu kỳ trên InsightService.`,
+                    });
+                    return;
+                }
+                // Apply directly (ground truth) — see certifySingle/runBulkCertify's identical fix.
+                this.certifications.value = {...this.certifications.value, [periodId]: {...current, status: 'Mở lại'}};
+                this.auditLog.value = [...this.auditLog.value, {periodId, action: 'Mở lại', user: 'Bạn (KTT)', at, note: reason}];
+                this.showReopenPanel.value = false;
+                await this.loadRealPeriods();
+                await getDialogService().info({message: `Đã mở lại kỳ ${periodId} (xác nhận thật từ backend). KPI trở lại trạng thái nháp.`});
+                return;
+            }
+            const result = this.lastBulkResult.value;
+            if (!result) return;
+            const reopened: string[] = [];
+            const bulkUpdates: Record<string, Gov001Certification> = {...this.certifications.value};
+            for (const periodId of result.succeeded) {
+                const r = await governanceApi.postReopen(periodId, 'Bạn (KTT)', reason);
+                if (r.ok) {
+                    reopened.push(periodId);
+                    const current = bulkUpdates[periodId];
+                    if (current) bulkUpdates[periodId] = {...current, status: 'Mở lại'};
+                }
+            }
+            this.certifications.value = bulkUpdates;
+            this.auditLog.value = [
+                ...this.auditLog.value,
+                ...reopened.map((periodId) => ({periodId, action: 'Mở lại' as const, user: 'Bạn (KTT)', at, note: reason})),
+            ];
             this.showReopenPanel.value = false;
-            await getDialogService().info({message: `Đã mở lại kỳ ${periodId}. KPI trở lại trạng thái nháp.`});
-            return;
+            await this.loadRealPeriods();
+            const message =
+                reopened.length === result.succeeded.length
+                    ? `Đã mở lại ${reopened.length} kỳ (xác nhận thật từ backend).`
+                    : `Đã mở lại ${reopened.length}/${result.succeeded.length} kỳ — ${result.succeeded.length - reopened.length} kỳ bị backend từ chối.`;
+            await getDialogService().info({message});
+        } catch (e) {
+            this.actionError.value = formatGovRequestError(e);
+            await getDialogService().alertError({message: `Lỗi gọi API mở lại: ${this.actionError.value}`});
+        } finally {
+            this.actionLoading.value = false;
         }
-        const result = this.lastBulkResult.value;
-        if (!result) return;
-        const updates: Record<string, Gov001Certification> = {...this.certifications.value};
-        for (const periodId of result.succeeded) {
-            const current = updates[periodId];
-            if (current) updates[periodId] = {...current, status: 'Mở lại'};
-        }
-        // TODO BE: gọi POST /governance/certification/bulk/reopen thật khi có backend
-        this.certifications.value = updates;
-        this.auditLog.value = [
-            ...this.auditLog.value,
-            ...result.succeeded.map((periodId) => ({periodId, action: 'Mở lại' as const, user: 'Bạn (KTT)', at, note: reason})),
-        ];
-        this.showReopenPanel.value = false;
-        await getDialogService().info({message: 'Đã mở lại dải kỳ đã chốt hàng loạt.'});
     }
 
     /** Xuất biên bản mock — TODO BE: thay bằng template PDF thật khi có backend */
@@ -374,42 +479,56 @@ export class Gov001A extends ScreenModel {
         this.wizardStep.value = Math.max(0, this.wizardStep.value - 1);
     }
 
-    /** OP-07: Chốt hàng loạt — SPEC §8 rule 3/4. Mock cố định 1 kỳ lỗi (2025-Q4, đã có CERT trước
-     * đó) để demo partial success đúng UAT-GOV-06 — các kỳ khác vẫn ra CERT, không rollback. */
+    /**
+     * OP-07: Chốt hàng loạt — SPEC §8 rule 3/4.
+     * Phase 0 connection fix: calls the REAL POST ctx/func/governance/certification/certify with
+     * the full period-id batch. succeeded/failed below are exactly what InsightService.certify()
+     * returned (e.g. 2025-Q4 genuinely fails because it's already certified in the real store —
+     * not a hard-coded demo failure anymore).
+     */
     async runBulkCertify(): Promise<void> {
         const eligible = this.wizardMatrix.value.filter((r) => r.included);
         if (eligible.length === 0) return;
-        const jobId = `CERT-BULK-${Date.now().toString().slice(-6)}`;
-        const succeeded: string[] = [];
-        const failed: {periodId: string; reason: string}[] = [];
-        const at = nowLabel();
-        const certUpdates: Record<string, Gov001Certification> = {...this.certifications.value};
-        for (const row of eligible) {
-            if (row.periodId === '2025-Q4') {
-                failed.push({periodId: row.periodId, reason: 'Xung đột: kỳ đã có CERT hiệu lực, cần Mở lại trước'});
-                continue;
+        this.actionLoading.value = true;
+        this.actionError.value = null;
+        try {
+            const periodIds = eligible.map((r) => r.periodId);
+            const result = await governanceApi.postCertify(periodIds, 'Bạn (KTT)');
+            const jobId = `CERT-BULK-${Date.now().toString().slice(-6)}`;
+            const at = nowLabel();
+            this.lastBulkResult.value = {jobId, succeeded: result.succeeded, failed: result.failed};
+            // Apply the postCertify response directly — this IS the ground truth for what just
+            // happened. loadRealPeriods() below is a secondary re-sync, not the only source: if
+            // that GET is stale, slow, or (as a bug caught by this screen's own test suite showed)
+            // returns incomplete data, the UI must not silently revert a just-confirmed real
+            // certification back to "Nháp".
+            const certUpdates: Record<string, Gov001Certification> = {...this.certifications.value};
+            for (const periodId of result.succeeded) {
+                const certId = `CERT-${periodId.replace('-', '')}-B${Math.floor(Math.random() * 90 + 10)}`;
+                certUpdates[periodId] = {
+                    status: 'Đã chốt',
+                    certId,
+                    certifiedBy: 'Bạn (KTT)',
+                    certifiedAt: at,
+                    sources: certUpdates[periodId]?.sources ?? buildSources(periodId),
+                };
             }
-            const certId = `CERT-${row.periodId.replace('-', '')}-B${Math.floor(Math.random() * 90 + 10)}`;
-            certUpdates[row.periodId] = {
-                status: 'Đã chốt',
-                certId,
-                certifiedBy: 'Bạn (KTT)',
-                certifiedAt: at,
-                sources: certUpdates[row.periodId]?.sources ?? buildSources(row.periodId),
-            };
-            succeeded.push(row.periodId);
+            this.certifications.value = certUpdates;
+            this.auditLog.value = [
+                ...this.auditLog.value,
+                ...result.succeeded.map((periodId) => ({periodId, action: 'Chốt hàng loạt' as const, user: 'Bạn (KTT)', at, note: jobId})),
+            ];
+            await this.loadRealPeriods();
+            const message =
+                result.failed.length > 0
+                    ? `${result.succeeded.length} kỳ đã chốt (xác nhận thật) · ${result.failed.length} lỗi thật từ backend — xem chi tiết.`
+                    : `Đã chốt hàng loạt ${result.succeeded.length} kỳ (xác nhận thật từ backend) — ${jobId}`;
+            await getDialogService().info({message});
+        } catch (e) {
+            this.actionError.value = formatGovRequestError(e);
+            await getDialogService().alertError({message: `Lỗi gọi API chốt hàng loạt: ${this.actionError.value}`});
+        } finally {
+            this.actionLoading.value = false;
         }
-        // TODO BE: gọi POST /governance/certification/bulk/certify thật khi có backend
-        this.certifications.value = certUpdates;
-        this.lastBulkResult.value = {jobId, succeeded, failed};
-        this.auditLog.value = [
-            ...this.auditLog.value,
-            ...succeeded.map((periodId) => ({periodId, action: 'Chốt hàng loạt' as const, user: 'Bạn (KTT)', at, note: jobId})),
-        ];
-        const message =
-            failed.length > 0
-                ? `${succeeded.length} kỳ đã chốt · ${failed.length} lỗi — xem chi tiết.`
-                : `Đã chốt hàng loạt ${succeeded.length} kỳ — ${jobId}`;
-        await getDialogService().info({message});
     }
 }

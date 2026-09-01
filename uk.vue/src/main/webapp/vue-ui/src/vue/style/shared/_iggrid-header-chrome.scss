@@ -9,7 +9,7 @@
     $host: '.nts-gridlist.ui-iggrid',
     $header-h: 30px,
     $body-bg: hr.$hr-bg-surface,
-    $radius: var(--uk-app-radius-lg, hr.$hr-radius-lg)
+    $radius: 0
 ) {
     #{$host} {
         position: relative;

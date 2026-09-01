@@ -4,6 +4,7 @@
 import {computed, reactive, ref, watch} from 'vue';
 import {fmtNum, vmModel} from '@common/screen';
 import {createTGridOptions} from 'nts.uk.vue.web';
+import {formulaProvenanceNote} from '../../../_shared/provenance-note';
 
 const vm = getModel('CFO001_A');
 /** Boolean Ref proxy — v-model dialog (không bind Ref object truthy) */
@@ -113,6 +114,11 @@ function fmtPercentPoints(n: number, digits = 1): string {
 
 <template>
     <app-page-layout align="start" class="cfo001-a-page">
+        <p class="cfo001-a-provenance-note">
+            {{ formulaProvenanceNote('ROE (#30) · WACC (#88)') }}
+            <span v-if="vm.beRoeNote"> — {{ vm.beRoeNote }}</span>
+            <span v-if="vm.beWaccNote"> — {{ vm.beWaccNote }}</span>
+        </p>
         <app-shell-dialog v-model="explainOpen" title="Giải thích chỉ số Dupont" :width="560">
             <div class="cfo001-a-explain">
                 <section class="cfo001-a-explain__block">

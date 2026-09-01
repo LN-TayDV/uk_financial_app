@@ -79,6 +79,58 @@ const ROIC_HISTORY: Cfo001RoicPeriod[] = [
 const NOPAT_HIEN_TAI = 19_600_000_000;
 const INVESTED_CAPITAL_HIEN_TAI = 137_370_000_000;
 
+type Cfo001DupontRowValue = Cfo001PeriodDriver & {bienLNRong: number | null; roe: number | null};
+type Cfo001DupontUnit = 'percent' | 'times' | 'ratio';
+
+interface Cfo001DupontMetricDef {
+    id: string;
+    label: string;
+    unit: Cfo001DupontUnit;
+    extendedOnly: boolean;
+    pick: (r: Cfo001DupontRowValue) => number | null;
+}
+
+// R-fmt-01…03 / R-table-05 (SoT): format tại VM trước khi bind grid — table* không có formatter cột.
+// Không dùng fmtNum/fmtPct/fmtRatio (@common/screen): formatNumber() dưới đó strip() ký tự '.' của
+// String(jsNumber) như group-separator rồi ghép lộn số nguyên/thập phân (vd 0.78 → "78,00" thay vì
+// "0,78") — bug với input là number thô (chỉ đúng khi input đã là chuỗi format sẵn). cbm-format.ts
+// đã né bug này bằng toLocaleString('vi-VN', …) — theo cùng cách ở đây thay vì sửa util dùng chung.
+function fmtDecimal(value: number | null, digits: number): string {
+    if (value === null || !Number.isFinite(value)) return '—';
+    return value.toLocaleString('vi-VN', {minimumFractionDigits: digits, maximumFractionDigits: digits});
+}
+
+function formatPercent(value: number | null, digits = 2): string {
+    const s = fmtDecimal(value, digits);
+    return s === '—' ? s : `${s}%`;
+}
+
+function formatDupontMetric(unit: Cfo001DupontUnit, value: number | null): string {
+    if (unit === 'percent') return formatPercent(value);
+    if (unit === 'times') {
+        const s = fmtDecimal(value, 2);
+        return s === '—' ? s : `${s} lần`;
+    }
+    return fmtDecimal(value, 2);
+}
+
+function formatEvaValue(value: number | null): string {
+    const s = fmtDecimal(value === null ? null : Math.round(value), 0);
+    return s === '—' ? s : `${s}₫`;
+}
+
+// Bảng Dupont là ma trận nhân tố (hàng) × quý (cột) — Pattern K (uk-design.md §C5).
+// 3 hàng cuối luôn hiện; 3 hàng "Gánh nặng…"/"Biên LN hoạt động" chỉ hiện khi bật "Mở rộng 5 nhân tố".
+const DUPONT_METRIC_DEFS: Cfo001DupontMetricDef[] = [
+    {id: 'ganhNangThue', label: 'Gánh nặng thuế', unit: 'ratio', extendedOnly: true, pick: (r) => (r.missing ? null : r.ganhNangThue)},
+    {id: 'ganhNangLaiVay', label: 'Gánh nặng lãi vay', unit: 'ratio', extendedOnly: true, pick: (r) => (r.missing ? null : r.ganhNangLaiVay)},
+    {id: 'bienLNHoatDong', label: 'Biên LN hoạt động (%)', unit: 'percent', extendedOnly: true, pick: (r) => (r.missing ? null : r.bienLNHoatDong)},
+    {id: 'bienLNRong', label: 'Biên LN ròng (%)', unit: 'percent', extendedOnly: false, pick: (r) => r.bienLNRong},
+    {id: 'vongQuayTaiSan', label: 'Vòng quay tài sản', unit: 'times', extendedOnly: false, pick: (r) => (r.missing ? null : r.vongQuayTaiSan)},
+    {id: 'heSoDonBay', label: 'Đòn bẩy tài chính', unit: 'times', extendedOnly: false, pick: (r) => (r.missing ? null : r.heSoDonBay)},
+    {id: 'roe', label: 'ROE (%)', unit: 'percent', extendedOnly: false, pick: (r) => r.roe},
+];
+
 @Bean(CFO001_A_REG)
 export class Cfo001A extends ScreenModel {
     readonly activeTab = ref<Cfo001Tab>('dupont');
@@ -102,7 +154,7 @@ export class Cfo001A extends ScreenModel {
     readonly beWaccNote = ref('');
 
     // Bảng Dupont hiển thị Biên LN ròng / ROE tính live theo từng kỳ (kỳ Trống trả về null)
-    readonly rows = computed(() =>
+    readonly rows = computed<Cfo001DupontRowValue[]>(() =>
         this.drivers.map((d) => {
             if (d.missing) return {...d, bienLNRong: null as number | null, roe: null as number | null};
             const bienLNRong = d.ganhNangThue * d.ganhNangLaiVay * (d.bienLNHoatDong / 100);
@@ -110,6 +162,23 @@ export class Cfo001A extends ScreenModel {
             return {...d, bienLNRong: bienLNRong * 100, roe: roe * 100};
         }),
     );
+
+    // Grid Bảng Dupont (nts-t-grid, Wave F) — matrix nhân tố × quý; index.vue watch(vm.dupontGrid*)
+    // bind vào dupontGrid.columns/dataSource (primaryKey 'id', fixIdentityKeys ['metric']).
+    readonly dupontGridColumns = computed(() => [
+        {key: 'metric', headerText: 'Nhân tố', width: 220},
+        ...this.drivers.map((d) => ({key: d.period, headerText: d.period, width: 96})),
+    ]);
+
+    readonly dupontGridRows = computed(() => {
+        const defs = DUPONT_METRIC_DEFS.filter((m) => !m.extendedOnly || this.extendedDupont.value);
+        const periods = this.rows.value;
+        return defs.map((def) => {
+            const row: Record<string, unknown> = {id: `dupont-${def.id}`, metric: def.label};
+            for (const r of periods) row[r.period] = formatDupontMetric(def.unit, def.pick(r));
+            return row;
+        });
+    });
 
     readonly kyHienTai = computed(() => this.rows.value.at(-1)!);
     readonly roeHienTai = computed(() => this.beRoePct.value ?? this.kyHienTai.value.roe ?? 0);
@@ -153,6 +222,23 @@ export class Cfo001A extends ScreenModel {
         ...this.roicHistory,
         {period: this.kyHienTai.value.period, roic: this.roicHienTai.value, eva: this.evaHienTai.value},
     ]);
+
+    // Grid Bảng ROIC (nts-t-grid, Wave F) — matrix 2 chỉ tiêu (ROIC/EVA) × quý.
+    readonly roicGridColumns = computed(() => [
+        {key: 'metric', headerText: 'Chỉ tiêu', width: 220},
+        ...this.roicRows.value.map((r) => ({key: r.period, headerText: r.period, width: 96})),
+    ]);
+
+    readonly roicGridRows = computed(() => {
+        const periods = this.roicRows.value;
+        const roicRow: Record<string, unknown> = {id: 'roic-roic', metric: 'ROIC (%)'};
+        const evaRow: Record<string, unknown> = {id: 'roic-eva', metric: 'EVA (₫)'};
+        for (const r of periods) {
+            roicRow[r.period] = formatPercent(r.missing ? null : r.roic);
+            evaRow[r.period] = formatEvaValue(r.missing ? null : r.eva);
+        }
+        return [roicRow, evaRow];
+    });
 
     // SGR = ROE × tỷ lệ giữ lại (retention). RevGrowth (YoY) minh hoạ cao hơn SGR để demo banner
     // cảnh báo (UAT-CFO01-06) — TODO BE: khi có BCTC YoY thật, tính RevGrowth từ Doanh thu thực tế.

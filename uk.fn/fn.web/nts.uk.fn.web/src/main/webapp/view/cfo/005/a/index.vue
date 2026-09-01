@@ -2,6 +2,7 @@
 /** Wave F · nts-t-grid SoT — TCTD readonly list; ADR keep hop_von % editors */
 import {reactive, watch} from 'vue';
 import {createTGridOptions, fmtMoney, fmtNum} from '@common/screen';
+import {formulaProvenanceNote} from '../../../_shared/provenance-note';
 
 const vm = getModel('CFO005_A');
 
@@ -99,6 +100,10 @@ watch(
 
 <template>
     <app-page-layout align="start" class="cfo005-a-page">
+        <p class="cfo005-a-provenance-note">
+            {{ formulaProvenanceNote('SGR (#146)') }}
+            <span v-if="vm.beSgrNote"> — {{ vm.beSgrNote }}</span>
+        </p>
         <template #actions>
             <div class="fn-actions fn-actions--halves">
                 <div class="fn-actions__main">

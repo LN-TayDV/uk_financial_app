@@ -183,3 +183,12 @@ td.is-error {
     color: var(--uk-app-text-muted, #6b7280);
     margin: 8px 0 0;
 }
+
+.cfo003-a-provenance-note {
+    margin: 0;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    background: #fef3c7;
+    color: #92400e;
+}

@@ -43,7 +43,7 @@ class FormulaErrors:
     @staticmethod
     def invalidPhaseId(phaseId: int) -> ValueError:
         return FormulaErrors.arg(
-            f"Phase không hợp lệ: {phaseId}. Quý vị vui lòng chọn phase từ 1 đến 5."
+            f"Phase không hợp lệ: {phaseId}. Quý vị vui lòng chọn phase từ 1 đến 6."
         )
 
     @staticmethod

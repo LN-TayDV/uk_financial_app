@@ -47,6 +47,31 @@ export const SCREEN_DEV_LOADERS: Readonly<Record<string, ScreenDevLoaderEntry>> 
         loadBean: () => import('@view/cbm/001/a/cbm001.a.vm.ts'),
         loadView: () => import('@view/cbm/001/a/index.vue'),
     },
+    'cbm/002/a': {
+        screenId: 'CBM002_A',
+        loadBean: () => import('@view/cbm/002/a/cbm002.a.vm.ts'),
+        loadView: () => import('@view/cbm/002/a/index.vue'),
+    },
+    'cbm/003/a': {
+        screenId: 'CBM003_A',
+        loadBean: () => import('@view/cbm/003/a/cbm003.a.vm.ts'),
+        loadView: () => import('@view/cbm/003/a/index.vue'),
+    },
+    'cbm/004/a': {
+        screenId: 'CBM004_A',
+        loadBean: () => import('@view/cbm/004/a/cbm004.a.vm.ts'),
+        loadView: () => import('@view/cbm/004/a/index.vue'),
+    },
+    'cbm/005/a': {
+        screenId: 'CBM005_A',
+        loadBean: () => import('@view/cbm/005/a/cbm005.a.vm.ts'),
+        loadView: () => import('@view/cbm/005/a/index.vue'),
+    },
+    'cbm/006/a': {
+        screenId: 'CBM006_A',
+        loadBean: () => import('@view/cbm/006/a/cbm006.a.vm.ts'),
+        loadView: () => import('@view/cbm/006/a/index.vue'),
+    },
     'cbm/101/a': {
         screenId: 'CBM101_A',
         loadBean: () => import('@view/cbm/101/a/cbm101.a.vm.ts'),
@@ -311,6 +336,11 @@ export const SCREEN_DEV_LOADERS: Readonly<Record<string, ScreenDevLoaderEntry>> 
         screenId: 'FUNC001_A',
         loadBean: () => import('@view/func/001/a/func001.a.vm.ts'),
         loadView: () => import('@view/func/001/a/index.vue'),
+    },
+    'func/002/a': {
+        screenId: 'FUNC002_A',
+        loadBean: () => import('@view/func/002/a/func002.a.vm.ts'),
+        loadView: () => import('@view/func/002/a/index.vue'),
     },
     'gov/001/a': {
         screenId: 'GOV001_A',

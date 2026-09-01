@@ -154,3 +154,12 @@
     color: #2646b8;
     margin-left: 6px;
 }
+
+.cfo006-a-provenance-note {
+    margin: 0;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    background: #fef3c7;
+    color: #92400e;
+}

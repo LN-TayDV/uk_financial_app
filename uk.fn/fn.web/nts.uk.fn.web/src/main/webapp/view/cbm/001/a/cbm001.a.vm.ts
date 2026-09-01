@@ -114,7 +114,7 @@ export class Cbm001A extends ScreenModel {
     readonly marginChartOption = computed(() => {
         void this.tick.value;
         return {
-            grid: {left: 56, right: 16, top: 40, bottom: 36},
+            grid: {left: 56, right: 16, top: 40, bottom: 36, containLabel: true},
             tooltip: {trigger: 'axis'},
             legend: {top: 4, data: ['Gross Margin %'], textStyle: {fontSize: 11}},
             xAxis: {type: 'category', data: this.annualLabels},
@@ -138,7 +138,7 @@ export class Cbm001A extends ScreenModel {
     readonly cashChartOption = computed(() => {
         void this.tick.value;
         return {
-            grid: {left: 64, right: 16, top: 40, bottom: 36},
+            grid: {left: 64, right: 16, top: 40, bottom: 36, containLabel: true},
             tooltip: {trigger: 'axis'},
             legend: {top: 4, data: ['Cash — ending'], textStyle: {fontSize: 11}},
             xAxis: {type: 'category', data: this.annualLabels},
@@ -158,7 +158,7 @@ export class Cbm001A extends ScreenModel {
     readonly niChartOption = computed(() => {
         void this.tick.value;
         return {
-            grid: {left: 64, right: 16, top: 40, bottom: 36},
+            grid: {left: 64, right: 16, top: 40, bottom: 36, containLabel: true},
             tooltip: {trigger: 'axis'},
             legend: {top: 4, data: ['Revenue', 'Net Income'], textStyle: {fontSize: 11}},
             xAxis: {type: 'category', data: this.monthlyLabels},

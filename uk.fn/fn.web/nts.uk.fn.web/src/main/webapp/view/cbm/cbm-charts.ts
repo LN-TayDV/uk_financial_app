@@ -70,7 +70,7 @@ export function chartToOption(chart: CbmChart): Record<string, unknown> {
         };
     });
     return {
-        grid: {left: 56, right: 16, top: 40, bottom: 36},
+        grid: {left: 56, right: 16, top: 40, bottom: 36, containLabel: true},
         tooltip: {trigger: 'axis'},
         legend: {top: 4, type: 'scroll', data: legend, textStyle: {fontSize: 11}},
         xAxis: {type: 'category', data: cats},

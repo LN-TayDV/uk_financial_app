@@ -27,6 +27,9 @@
     font-size: 0.85rem;
     font-weight: 600;
 }
+.cbm-desk-page .cbm-desk-chart-triggers {
+    margin: 0 0 12px;
+}
 .cbm-desk-page .cbm-desk-scroll {
     overflow-x: auto;
     min-width: 0;
@@ -79,11 +82,23 @@
     min-width: 0;
     width: 100%;
 }
-.cbm-desk-page .cbm-desk-criteria.uk-app-criteria-strip .cbm-desk-nav {
+.cbm-desk-page .cbm-desk-criteria .cbm-desk-nav {
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
     align-items: center;
     gap: 8px 12px;
     width: 100%;
+}
+.cbm-desk-page .ui-iggrid-header {
+    text-align: center !important;
+}
+.cbm-desk-page .cbm-grid-num {
+    text-align: right !important;
+}
+/* nts-t-grid (TGrid engine, e.g. cbm/101/a) — different DOM/class than nts-grid's GridList above;
+   dataType:'number' already right-aligns data cells on its own, only the header needs this. */
+.cbm-desk-page .mgrid-header-cell-inner {
+    text-align: center !important;
+    justify-content: center !important;
 }

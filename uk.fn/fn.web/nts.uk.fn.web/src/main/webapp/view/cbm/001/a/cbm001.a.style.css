@@ -73,7 +73,10 @@
     margin: 0 0 4px;
     font-size: 0.85rem;
     font-weight: 600;
-    text-align: center;
+}
+.cbm001-a-page .cbm001-a-chart-triggers {
+    margin: 0 0 10px;
+    font-weight: 400;
 }
 .cbm001-a-page .cbm001-a-chart2 {
     min-width: 0;
@@ -84,4 +87,10 @@
 }
 .cbm001-a-page .cbm001-a-table-scroll .cbm001-a-table {
     min-width: 52rem;
+}
+.cbm001-a-page .ui-iggrid-header {
+    text-align: center !important;
+}
+.cbm001-a-page .cbm-grid-num {
+    text-align: right !important;
 }

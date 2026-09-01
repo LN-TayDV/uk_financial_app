@@ -4,6 +4,7 @@ import {computed} from 'vue';
 import CbmFleetNav from '../../cbm-fleet-nav.vue';
 import CbmKpiStrip from '../../cbm-kpi-strip.vue';
 import {fmtMoney, fmtPct} from '../../cbm-format';
+import {createTGridOptions} from '@common/screen';
 const vm = getModel('CBM101_A');
 
 const kpiItems = computed(() => [
@@ -31,6 +32,94 @@ function statusLabel(s: string): string {
     if (s === 'frozen') return 'frozen';
     return s;
 }
+
+type InputRow = {
+    id: string;
+    status: string;
+    registryId?: string | null;
+    name: string;
+    sheet: string;
+    a1: string;
+    unit?: string;
+    note?: string;
+};
+
+/**
+ * Inputs table: `nts-t-grid` (the one CBM table with genuine inline cell editing — every other CBM
+ * table is read-only `nts-grid`). Was raw `<table>` with `nts-number-editor` per <td> (ADR-FE-07 edit
+ * UX). TGrid has no declarative per-row enable/disable for a control, so frozen rows stay visually
+ * editable; `onChange` below is a no-op for non-live rows, preserving the original guard's intent
+ * (frozen values can't actually change via the UI) without imperative enable/disable wiring.
+ *
+ * Sizing: `TGridOptions` has no `rows` prop (unlike `nts-grid`'s passthrough NtsGridList) — height
+ * must be explicit. Cap at 15 visible rows (established row/header height: cfo/003/a, cfo/007/a).
+ */
+const ROW_H = 30;
+const HEADER_H = 40;
+const HBAR = 18;
+const MAX_ROWS = 15;
+function deskH(n: number): number {
+    return ROW_H * Math.max(Math.min(n, MAX_ROWS), 1) + HEADER_H + HBAR;
+}
+
+function buildGroupGrid(group: {id: string; inputs: InputRow[]}) {
+    const rows = group.inputs.map((inp) => ({
+        id: inp.id,
+        status: inp.status,
+        registryId: inp.registryId || inp.id,
+        name: inp.name,
+        cell: `${inp.sheet}!${inp.a1}`,
+        unit: inp.unit,
+        note: inp.note,
+        value: vm.values[inp.id],
+    }));
+    const valueText = (v: unknown, row: Record<string, unknown>) => {
+        const n = Number(v);
+        if (!Number.isFinite(n)) return '';
+        const text = n.toLocaleString('vi-VN', {
+            maximumFractionDigits: decimals(row.unit as string | undefined),
+        });
+        const note = String(row.note ?? '');
+        return note.includes('RECLASS E') ? `${text} · calculated` : text;
+    };
+    return createTGridOptions({
+        primaryKey: 'id',
+        gridId: `cbm101-${group.id}`,
+        height: deskH(rows.length),
+        selectionMode: 'cell',
+        ntsControls: [{name: 'valueEditor', controlType: 'TextBox'}],
+        columns: [
+            {
+                key: 'status',
+                headerText: 'Trạng thái',
+                width: 80,
+                formatter: (v: unknown) => statusLabel(String(v)),
+            },
+            {key: 'registryId', headerText: 'ID', width: 110},
+            {key: 'name', headerText: 'Chỉ tiêu', width: 220},
+            {key: 'cell', headerText: 'Ô', width: 110},
+            {
+                key: 'value',
+                headerText: 'Giá trị',
+                width: 100,
+                dataType: 'number' as const,
+                ntsControl: 'valueEditor',
+                formatter: valueText,
+                onChange: async (_key: string, rowId: unknown, value: unknown) => {
+                    const inp = group.inputs.find((x) => x.id === String(rowId));
+                    if (!inp || inp.status !== 'live') return;
+                    const n = Number(value);
+                    if (!Number.isFinite(n)) return;
+                    vm.values[inp.id] = n;
+                    vm.onEdit(inp.id);
+                },
+            },
+        ],
+        dataSource: rows,
+    });
+}
+
+const groupGrids = computed(() => vm.groups.map((g) => ({group: g, options: buildGroupGrid(g)})));
 </script>
 
 <template>
@@ -59,58 +148,17 @@ function statusLabel(s: string): string {
         </section>
 
         <section
-            v-for="g in vm.groups"
-            :key="g.id"
+            v-for="g in groupGrids"
+            :key="g.group.id"
             class="cbm101-a-group"
-            :aria-label="g.title"
+            :aria-label="g.group.title"
         >
             <p class="cbm-desk-block__title">
-                {{ g.title }}
-                · {{ g.inputs.length }}
-                <span v-if="g.liveCount" class="cbm-desk-note"> ({{ g.liveCount }} live)</span>
+                {{ g.group.title }}
+                · {{ g.group.inputs.length }}
+                <span v-if="g.group.liveCount" class="cbm-desk-note"> ({{ g.group.liveCount }} live)</span>
             </p>
-            <!-- ADR-FE-07: inline nts-number-editor in <td> — keep HTML table (edit UX) -->
-            <div class="cbm101-a-table-wrap">
-                <table class="cbm-desk-table cbm101-a-table">
-                    <thead>
-                        <tr>
-                            <th>Trạng thái</th>
-                            <th>ID</th>
-                            <th>Chỉ tiêu</th>
-                            <th>Ô</th>
-                            <th>Giá trị</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr
-                            v-for="inp in g.inputs"
-                            :key="inp.id"
-                            :class="{'is-live': inp.status === 'live', 'is-frozen': inp.status === 'frozen'}"
-                        >
-                            <td>
-                                <span class="cbm101-a-badge" :data-status="inp.status">{{
-                                    statusLabel(inp.status)
-                                }}</span>
-                            </td>
-                            <td class="cbm101-a-id">{{ inp.registryId || inp.id }}</td>
-                            <td>{{ inp.name }}</td>
-                            <td class="cbm101-a-id">{{ inp.sheet }}!{{ inp.a1 }}</td>
-                            <td class="cbm101-a-editor">
-                                <nts-number-editor
-                                    v-model="vm.values[inp.id]"
-                                    :decimallength="decimals(inp.unit)"
-                                    :enable="inp.status === 'live'"
-                                    @update:model-value="() => vm.onEdit(inp.id)"
-                                />
-                                <span
-                                    v-if="inp.note && inp.note.includes('RECLASS E')"
-                                    class="cbm-desk-note"
-                                > · calculated</span>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+            <nts-t-grid :options="g.options"/>
         </section>
 
         <template #actions>
@@ -146,30 +194,5 @@ function statusLabel(s: string): string {
 }
 .cbm101-a-group {
     min-width: 0;
-}
-.cbm101-a-table-wrap {
-    overflow-x: auto;
-    min-width: 0;
-}
-.cbm101-a-id {
-    font-variant-numeric: tabular-nums;
-    font-size: 0.8rem;
-    opacity: 0.85;
-}
-.cbm101-a-editor {
-    min-width: 7rem;
-}
-.cbm101-a-badge {
-    display: inline-block;
-    font-size: 0.75rem;
-    padding: 2px 6px;
-    border-radius: 4px;
-    background: var(--uk-app-border, #e5e7eb);
-}
-.cbm101-a-badge[data-status='live'] {
-    background: #dcfce7;
-}
-.cbm101-a-badge[data-status='frozen'] {
-    background: #e0e7ff;
 }
 </style>

@@ -31,7 +31,7 @@ class BusinessException(Exception):
     def getMessage(self) -> str:
         return self._error_message.getMessage()
 
-    def getMessageId(self) -> str:
+    def getMessageId(self) -> object | str:
         getter = getattr(self._error_message, "getMessageId", None)
         return getter() if callable(getter) else ""
 
@@ -47,7 +47,7 @@ class BusinessException(Exception):
         return self.setSupplement(key, value)
 
     @property
-    def code(self) -> str:
+    def code(self) -> object | str:
         mid = self.getMessageId()
         return mid or "BUSINESS_ERROR"
 

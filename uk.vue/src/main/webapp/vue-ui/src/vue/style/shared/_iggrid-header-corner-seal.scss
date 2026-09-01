@@ -7,7 +7,7 @@
     $trigger: '&:has(> .ui-iggrid-headertable)',
     $bg: hr.$hr-grid-header-bg,
     $header-h: 30px,
-    $radius: var(--uk-app-radius-lg, hr.$hr-radius-lg)
+    $radius: 0
 ) {
     #{$trigger} {
         /* 上辺帯 — border 1px 分はみ出して角の白線を消す */
@@ -33,7 +33,7 @@
 @mixin iggrid-header-gutter-corner-seal(
     $selector: '.scroll-header',
     $bg: hr.$hr-grid-header-bg,
-    $radius: var(--uk-app-radius-lg, hr.$hr-radius-lg)
+    $radius: 0
 ) {
     #{$selector} {
         margin-right: -1px;

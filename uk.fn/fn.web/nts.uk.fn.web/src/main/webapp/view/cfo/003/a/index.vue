@@ -5,6 +5,7 @@
 import {reactive, watch} from 'vue';
 import {fmtMoney, fmtNum, vmModel} from '@common/screen';
 import {createTGridOptions, formatMoneyCompact} from 'nts.uk.vue.web';
+import {formulaProvenanceNote} from '../../../_shared/provenance-note';
 
 const vm = getModel('CFO003_A');
 /** Boolean Ref proxy — v-model dialog (không bind Ref object truthy) */
@@ -191,6 +192,10 @@ watch(
 
 <template>
     <app-page-layout align="start" class="cfo003-a-page" scroll-host>
+        <p class="cfo003-a-provenance-note">
+            {{ formulaProvenanceNote('NPV/IRR/MIRR/PI (#62 #63 #64 #65 #67)') }}
+            <span v-if="vm.beBudgetNote"> — {{ vm.beBudgetNote }}</span>
+        </p>
         <app-shell-dialog v-model="explainOpen" title="Giải thích WACC &amp; NPV" :width="560">
             <div class="cfo003-a-explain">
                 <section class="cfo003-a-explain__block">

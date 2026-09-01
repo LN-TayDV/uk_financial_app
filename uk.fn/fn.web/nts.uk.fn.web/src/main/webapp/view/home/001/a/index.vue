@@ -5,6 +5,7 @@
  */
 import {reactive, watch} from 'vue';
 import {createTGridOptions} from '@common/screen';
+import {formulaProvenanceNote} from '../../../_shared/provenance-note';
 
 const vm = getModel('HOME001_A');
 
@@ -50,6 +51,10 @@ watch(
 
 <template>
     <app-page-layout align="start" class="home001-a-page">
+        <p class="home001-a-provenance-note">
+            {{ formulaProvenanceNote('ROE (#30)') }}
+            <span v-if="vm.beRoeNote"> — {{ vm.beRoeNote }}</span>
+        </p>
         <template #actions>
             <div class="fn-actions fn-actions--hub">
                 <div class="fn-actions__main"/>

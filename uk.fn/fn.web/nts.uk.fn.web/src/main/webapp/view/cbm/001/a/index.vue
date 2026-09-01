@@ -1,19 +1,132 @@
 ﻿<script setup lang="ts">
 /** MAIN-CBM-01 — statements live; SET owns full assumptions */
-import CbmDeskCharts from '../../cbm-desk-charts.vue';
 import CbmFleetNav from '../../cbm-fleet-nav.vue';
 import CbmKpiStrip from '../../cbm-kpi-strip.vue';
-import {ref} from 'vue';
+import {computed, ref, watch} from 'vue';
 
 const vm = getModel('CBM001_A');
-const marginChartOpen = ref(false);
-const cashChartOpen = ref(false);
-const niChartOpen = ref(false);
+
+/** Data-group tabs (was one long vertical dump of 6 tables) — pure-analysis screen, vertical tabs
+ * per the established UK convention (same as apar/001/a's Aging|DSO split). */
+type TabId = 'pnl' | 'cf' | 'bs' | 'valuation' | 'ratio' | 'monthly';
+const activeTab = ref<TabId>('pnl');
+const tabs: Array<{id: TabId; title: string}> = [
+    {id: 'pnl', title: 'P&L năm'},
+    {id: 'cf', title: 'Cash Flow'},
+    {id: 'bs', title: 'Bảng cân đối'},
+    {id: 'valuation', title: 'Định giá'},
+    {id: 'ratio', title: 'Tỷ số'},
+    {id: 'monthly', title: 'Theo tháng'},
+];
+
+/**
+ * Chart placement: each data area (tab) shows only its OWN chart(s) — previously the 3 named charts
+ * (Gross Margin / Cash / Rev&NI) sat in the global actions bar regardless of which tab was active,
+ * and the 3 catalog charts (Cash Curve/No-Invest/Yes-Invest) were 3 separate always-shown buttons
+ * inside the Cash Flow tab. Now: one trigger per tab, always opening the shared `table-chart-modal`
+ * directly; when a tab has more than one chart, the modal itself carries an `nts-combo-box` chart
+ * picker (via TableChartModal's `#picker` slot) so switching happens in place, modal open throughout.
+ */
+type ChartEntry = {id: string; title: string; option: Record<string, unknown>};
+const chartsByTab = computed<Partial<Record<TabId, ChartEntry[]>>>(() => ({
+    pnl: [{id: 'margin', title: 'Gross Margin % (năm)', option: vm.marginChartOption}],
+    cf: [
+        {id: 'cash', title: 'Cash — ending', option: vm.cashChartOption},
+        ...vm.catalogChartOptions,
+    ],
+    monthly: [{id: 'ni', title: 'Revenue & Net Income (tháng YR1)', option: vm.niChartOption}],
+}));
+const chartsForActiveTab = computed<ChartEntry[]>(() => chartsByTab.value[activeTab.value] ?? []);
+const pickerTabs = computed(() => chartsForActiveTab.value.map((c) => ({id: c.id, title: c.title})));
+
+const selectedChartId = ref<string | null>(null);
+watch(activeTab, () => {
+    selectedChartId.value = null;
+});
+const chartModalOpen = ref(false);
+const activeChart = computed<ChartEntry | null>(() => {
+    const charts = chartsForActiveTab.value;
+    if (!charts.length) return null;
+    return charts.find((c) => c.id === selectedChartId.value) ?? charts[0];
+});
+function openChartModal(): void {
+    if (!selectedChartId.value) selectedChartId.value = chartsForActiveTab.value[0]?.id ?? null;
+    chartModalOpen.value = true;
+}
+
+/**
+ * Statement tables: `nts-grid` (read-only display, no cell editing) — was raw `<table>` (ADR-FE-07
+ * dynamic YR/month columns). All 5 period-matrix tabs share the same row shape
+ * (`{id, metric, [periodLabel]: number}`), so one column/grid builder covers them; valuation is a
+ * single fixed 'Giá trị' column, built separately.
+ *
+ * Row height (measured, not the nominal 30px `GRID_ROW_HEIGHT` token): `.nts-column` cells render at
+ * 32px (line-height 30 + 1px/1px padding), so sizing off the nominal 30 under-counts and clips the
+ * last visible row. Cap at 15 rows — beyond that, scroll inside the grid instead of growing the page.
+ * Period columns: fixed 120px width, right-aligned via `columnCssClass` (headers center via
+ * `.cbm001-a-page .ui-iggrid-header` in cbm001.a.style.css).
+ */
+const GRID_ROW_H = 32;
+const GRID_HEADER_H = 30;
+const GRID_MAX_ROWS = 15;
+const GRID_NUM_COL_W = 100;
+
+function buildStatementColumns(periods: readonly string[]) {
+    return [
+        {key: 'metric', headerText: 'Chỉ tiêu', width: 220},
+        ...periods.map((p) => ({
+            key: p,
+            headerText: p,
+            width: GRID_NUM_COL_W,
+            columnCssClass: 'cbm-grid-num',
+            dataType: 'number' as const,
+            formatter: (v: unknown, row: Record<string, unknown>) => vm.fmtCell(row.id, v).text,
+        })),
+    ];
+}
+
+function buildStatementGrid(rows: Array<Record<string, unknown>>, periods: readonly string[], gridId: string) {
+    const visibleRows = Math.min(rows.length, GRID_MAX_ROWS);
+    return {
+        primaryKey: 'id',
+        gridId,
+        height: visibleRows * GRID_ROW_H + GRID_HEADER_H,
+        columns: buildStatementColumns(periods),
+        dataSource: rows,
+    };
+}
+
+const pnlGrid = computed(() => buildStatementGrid(vm.annualRows, vm.annualLabels, 'cbm001-pnl'));
+const cfGrid = computed(() => buildStatementGrid(vm.cfRows, vm.annualLabels, 'cbm001-cf'));
+const bsGrid = computed(() => buildStatementGrid(vm.bsRows, vm.annualLabels, 'cbm001-bs'));
+const ratioGrid = computed(() => buildStatementGrid(vm.ratioRows, vm.annualLabels, 'cbm001-ratio'));
+const monthlyGrid = computed(() => buildStatementGrid(vm.monthlyRows, vm.monthlyLabels, 'cbm001-monthly'));
+
+const valuationGrid = computed(() => {
+    const visibleRows = Math.min(vm.valuationRows.length, GRID_MAX_ROWS);
+    return {
+        primaryKey: 'id',
+        gridId: 'cbm001-valuation',
+        height: visibleRows * GRID_ROW_H + GRID_HEADER_H,
+        columns: [
+            {key: 'metric', headerText: 'Chỉ tiêu', width: 220},
+            {
+                key: 'Point',
+                headerText: 'Giá trị',
+                width: GRID_NUM_COL_W,
+                columnCssClass: 'cbm-grid-num',
+                dataType: 'number' as const,
+                formatter: (v: unknown, row: Record<string, unknown>) => vm.fmtCell(row.id, v).text,
+            },
+        ],
+        dataSource: vm.valuationRows,
+    };
+});
 </script>
 
 <template>
     <app-page-layout align="start" class="cbm001-a-page">
-        <section class="cbm001-a-criteria uk-app-criteria-strip" aria-label="Điều hướng và driver">
+        <section class="cbm001-a-criteria" aria-label="Điều hướng và driver">
             <CbmFleetNav current="cbm/001/a"/>
             <p class="cbm001-a-note">{{ vm.sourceNote }}</p>
             <p v-if="vm.setBridgeNote" class="cbm001-a-note">{{ vm.setBridgeNote }}</p>
@@ -68,190 +181,102 @@ const niChartOpen = ref(false);
             </p>
         </section>
 
-        <!-- ADR-FE-07: statement period matrix (YR columns) — giữ <table> tạm -->
-        <div class="cbm001-a-stmt" role="group" aria-label="FIN-P&L annual">
-            <p class="cbm001-a-chart-title">P&L năm (YR1–YR5)</p>
-                <table class="cbm001-a-table">
-                    <thead>
-                        <tr>
-                            <th>Chỉ tiêu</th>
-                            <th v-for="p in vm.annualLabels" :key="p">{{ p }}</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr v-for="row in vm.annualRows" :key="String(row.id)">
-                            <td>{{ row.metric }}</td>
-                            <td
-                                v-for="p in vm.annualLabels"
-                                :key="p"
-                                class="cbm001-a-num"
-                                :class="{'is-neg': vm.fmtCell(row.id, row[p]).neg}"
-                            >
-                                {{ vm.fmtCell(row.id, row[p]).text }}
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-        </div>
+        <!-- Statement tables: nts-grid (see buildStatementGrid/valuationGrid, script) -->
+        <nts-tab-panel v-model="activeTab" :data-source="tabs" direction="vertical">
+            <template v-if="activeTab === 'pnl'">
+                <div class="cbm001-a-stmt" role="group" aria-label="FIN-P&L annual">
+                    <p class="cbm001-a-chart-title">P&L năm (YR1–YR5)</p>
+                    <p v-if="chartsForActiveTab.length" class="cbm001-a-chart-triggers">
+                        <nts-button
+                            :text="
+                                chartsForActiveTab.length > 1
+                                    ? `Xem biểu đồ (${chartsForActiveTab.length})`
+                                    : `Xem biểu đồ: ${chartsForActiveTab[0].title}`
+                            "
+                            @click="openChartModal"
+                        />
+                    </p>
+                    <nts-grid :options="pnlGrid"/>
+                </div>
+            </template>
 
-        <div class="cbm001-a-stmt" role="group" aria-label="Cash flow">
-            <p class="cbm001-a-chart-title">Cash Flow</p>
-                <table class="cbm001-a-table">
-                    <thead>
-                        <tr>
-                            <th>Chỉ tiêu</th>
-                            <th v-for="p in vm.annualLabels" :key="p">{{ p }}</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr v-for="row in vm.cfRows" :key="String(row.id)">
-                            <td>{{ row.metric }}</td>
-                            <td
-                                v-for="p in vm.annualLabels"
-                                :key="p"
-                                class="cbm001-a-num"
-                                :class="{
-                                    'is-neg': vm.fmtCell(row.id, row[p]).neg,
-                                    'is-input': p === 'YR 1' && row.id === 'cf_ending_cash',
-                                }"
-                            >
-                                {{ vm.fmtCell(row.id, row[p]).text }}
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-        </div>
+            <template v-else-if="activeTab === 'cf'">
+                <div class="cbm001-a-stmt" role="group" aria-label="Cash flow">
+                    <p class="cbm001-a-chart-title">Cash Flow</p>
+                    <p v-if="chartsForActiveTab.length" class="cbm001-a-chart-triggers">
+                        <nts-button
+                            :text="
+                                chartsForActiveTab.length > 1
+                                    ? `Xem biểu đồ (${chartsForActiveTab.length})`
+                                    : `Xem biểu đồ: ${chartsForActiveTab[0].title}`
+                            "
+                            @click="openChartModal"
+                        />
+                    </p>
+                    <nts-grid :options="cfGrid"/>
+                </div>
+            </template>
 
-        <div class="cbm001-a-bs" role="group" aria-label="Balance sheet">
-            <p class="cbm001-a-chart-title">Balance Sheet</p>
-            <table class="cbm001-a-table">
-                <thead>
-                    <tr>
-                        <th>Chỉ tiêu</th>
-                        <th v-for="p in vm.annualLabels" :key="p">{{ p }}</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr v-for="row in vm.bsRows" :key="String(row.id)">
-                        <td>{{ row.metric }}</td>
-                        <td
-                            v-for="p in vm.annualLabels"
-                            :key="p"
-                            class="cbm001-a-num"
-                            :class="{
-                                'is-neg': vm.fmtCell(row.id, row[p]).neg,
-                                'is-input': row.id === 'bs_cash_from_cf_yr1' && p === 'YR 1',
-                            }"
-                        >
-                            {{ vm.fmtCell(row.id, row[p]).text }}
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
+            <template v-else-if="activeTab === 'bs'">
+                <div class="cbm001-a-bs" role="group" aria-label="Balance sheet">
+                    <p class="cbm001-a-chart-title">Balance Sheet</p>
+                    <nts-grid :options="bsGrid"/>
+                </div>
+            </template>
 
-        <div class="cbm001-a-stmt" role="group" aria-label="Valuation">
-            <p class="cbm001-a-chart-title">Valuation First Round</p>
-                <table class="cbm001-a-table">
-                    <thead>
-                        <tr>
-                            <th>Chỉ tiêu</th>
-                            <th>Giá trị</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr v-for="row in vm.valuationRows" :key="String(row.id)">
-                            <td>{{ row.metric }}</td>
-                            <td
-                                class="cbm001-a-num is-input"
-                                :class="{'is-neg': vm.fmtCell(row.id, row.Point).neg}"
-                            >
-                                {{ vm.fmtCell(row.id, row.Point).text }}
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-                <p class="cbm001-a-chart-title" style="margin-top: 16px">Tỷ số tài chính</p>
-                <table class="cbm001-a-table">
-                    <thead>
-                        <tr>
-                            <th>Chỉ tiêu</th>
-                            <th v-for="p in vm.annualLabels" :key="p">{{ p }}</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr v-for="row in vm.ratioRows" :key="String(row.id)">
-                            <td>{{ row.metric }}</td>
-                            <td
-                                v-for="p in vm.annualLabels"
-                                :key="p"
-                                class="cbm001-a-num"
-                                :class="{'is-neg': vm.fmtCell(row.id, row[p]).neg}"
-                            >
-                                {{ vm.fmtCell(row.id, row[p]).text }}
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            
-        </div>
+            <template v-else-if="activeTab === 'valuation'">
+                <div class="cbm001-a-stmt" role="group" aria-label="Valuation">
+                    <p class="cbm001-a-chart-title">Valuation First Round</p>
+                    <nts-grid :options="valuationGrid"/>
+                </div>
+            </template>
 
-        <CbmDeskCharts :charts="vm.catalogChartOptions"/>
+            <template v-else-if="activeTab === 'ratio'">
+                <div class="cbm001-a-stmt" role="group" aria-label="Ratios">
+                    <p class="cbm001-a-chart-title">Tỷ số tài chính</p>
+                    <nts-grid :options="ratioGrid"/>
+                </div>
+            </template>
 
-        <div class="cbm001-a-table-scroll" aria-label="Monthly bridge">
-            <p class="cbm001-a-chart-title">Cầu tháng YR1</p>
-            <table class="cbm001-a-table">
-                <thead>
-                    <tr>
-                        <th>Chỉ tiêu</th>
-                        <th v-for="p in vm.monthlyLabels" :key="p">{{ p }}</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr v-for="row in vm.monthlyRows" :key="String(row.id)">
-                        <td>{{ row.metric }}</td>
-                        <td
-                            v-for="p in vm.monthlyLabels"
-                            :key="p"
-                            class="cbm001-a-num"
-                            :class="{'is-neg': vm.fmtCell(row.id, row[p]).neg}"
-                        >
-                            {{ vm.fmtCell(row.id, row[p]).text }}
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
+            <template v-else>
+                <div class="cbm001-a-table-scroll" aria-label="Monthly bridge">
+                    <p class="cbm001-a-chart-title">Cầu tháng YR1</p>
+                    <p v-if="chartsForActiveTab.length" class="cbm001-a-chart-triggers">
+                        <nts-button
+                            :text="
+                                chartsForActiveTab.length > 1
+                                    ? `Xem biểu đồ (${chartsForActiveTab.length})`
+                                    : `Xem biểu đồ: ${chartsForActiveTab[0].title}`
+                            "
+                            @click="openChartModal"
+                        />
+                    </p>
+                    <nts-grid :options="monthlyGrid"/>
+                </div>
+            </template>
+        </nts-tab-panel>
 
         <table-chart-modal
-            v-model="marginChartOpen"
-            title="Gross Margin % (năm)"
-            :option="vm.marginChartOption"
+            v-model="chartModalOpen"
+            :title="activeChart?.title ?? ''"
+            :option="activeChart?.option ?? {}"
             :width="880"
             chart-height="360px"
-        />
-        <table-chart-modal
-            v-model="cashChartOpen"
-            title="Cash — ending"
-            :option="vm.cashChartOption"
-            :width="880"
-            chart-height="360px"
-        />
-        <table-chart-modal
-            v-model="niChartOpen"
-            title="Revenue & Net Income (tháng YR1)"
-            :option="vm.niChartOption"
-            :width="880"
-            chart-height="360px"
-        />
+        >
+            <template v-if="chartsForActiveTab.length > 1" #picker>
+                <nts-combo-box
+                    v-model="selectedChartId"
+                    :options="pickerTabs"
+                    options-text="title"
+                    options-value="id"
+                />
+            </template>
+        </table-chart-modal>
         <template #actions>
             <div class="fn-actions fn-actions--halves">
                 <div class="fn-actions__main">
                     <nts-button text="Áp dụng" variant="primary" @click="() => vm.applyInput()"/>
                     <nts-button text="Đặt lại" @click="() => vm.resetInput()"/>
-                    <nts-button text="Biểu đồ Gross Margin" @click="() => (marginChartOpen = true)"/>
-                    <nts-button text="Biểu đồ Cash" @click="() => (cashChartOpen = true)"/>
-                    <nts-button text="Biểu đồ Rev & NI" @click="() => (niChartOpen = true)"/>
                 </div>
                 <div class="fn-actions__support">
                     <nts-link-button :action="() => vm.openSet()">Giả định</nts-link-button>

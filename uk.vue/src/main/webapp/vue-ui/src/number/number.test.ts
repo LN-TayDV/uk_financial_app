@@ -47,6 +47,26 @@ describe('formatNumber — chuẩn vi-VN', () => {
         assert.equal(DEFAULT_NUMBER_FORMAT.groupseperator, '.');
         assert.equal(DEFAULT_NUMBER_FORMAT.decimalseperator, ',');
     });
+
+    it('value là number (không phải string) với decimallength khớp đúng số chữ số thập phân thực tế — không bị nhân lệch 10x', () => {
+        // Regression: '.' của JS number string từng bị strip như groupSeperator,
+        // gộp phần thập phân vào phần nguyên (10.7299 -> "107.299,0000").
+        assert.equal(formatNumber(10.7299, {decimallength: 4}), '10,7299');
+        assert.equal(formatNumber(10.729927007299231, {decimallength: 4}), '10,7299');
+    });
+
+    it('value là number với decimallength nhỏ hơn (2/1) — vẫn đúng khi có phần thập phân khác 0', () => {
+        assert.equal(formatNumber(10.5, {decimallength: 2}), '10,50');
+        assert.equal(formatNumber(45.6, {decimallength: 1}), '45,6');
+    });
+
+    it('value là number nguyên (không có phần thập phân) — không đổi hành vi cũ', () => {
+        assert.equal(formatNumber(45, {decimallength: 2}), '45,00');
+    });
+
+    it('value là number âm với phần thập phân', () => {
+        assert.equal(formatNumber(-10.7299, {decimallength: 4}), '-10,7299');
+    });
 });
 
 describe('applyFormat', () => {

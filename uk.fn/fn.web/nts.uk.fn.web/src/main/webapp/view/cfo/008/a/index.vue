@@ -3,6 +3,7 @@
 import {reactive, ref, watch} from 'vue';
 import {createTGridOptions, fmtMoney} from '@common/screen';
 import {formatMoneyCompact} from 'nts.uk.vue.web';
+import {formulaProvenanceNote} from '../../../_shared/provenance-note';
 
 const vm = getModel('CFO008_A');
 const efnExplainOpen = ref(false);
@@ -59,6 +60,10 @@ watch(
 
 <template>
     <app-page-layout align="start" class="cfo008-a-page">
+        <p class="cfo008-a-provenance-note">
+            {{ formulaProvenanceNote('ROE dự kiến (#30)') }}
+            <span v-if="vm.beDupontNote"> — {{ vm.beDupontNote }}</span>
+        </p>
         <template #actions>
             <div class="fn-actions fn-actions--halves">
                 <div class="fn-actions__main">

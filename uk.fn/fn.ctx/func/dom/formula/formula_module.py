@@ -33,10 +33,13 @@ class FormulaModule(Enum):
     STRUCTURED_PRODUCTS = auto()
     ESG_CARBON = auto()
     ACADEMIC_FINANCE = auto()
+    STATISTICAL_DIAGNOSTICS = auto()  # additive, Phase A — #511-519
 
     @staticmethod
     def of(formulaNumber: int) -> FormulaModule:
         FormulaCatalog.validateNumber(formulaNumber)
+        if formulaNumber >= FormulaCatalog.STATISTICAL_DIAGNOSTICS_START:
+            return FormulaModule.STATISTICAL_DIAGNOSTICS
         if formulaNumber >= FormulaCatalog.FINANCE_SCENARIO_ENGINE_START:
             if formulaNumber >= FormulaCatalog.PORTFOLIO_SCENARIO_START:
                 return FormulaModule.PORTFOLIO_MANAGEMENT

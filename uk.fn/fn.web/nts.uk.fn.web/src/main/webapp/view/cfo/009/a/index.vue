@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import {ref} from 'vue';
 import {formatMoneyCompact} from 'nts.uk.vue.web';
+import {formulaProvenanceNote} from '../../../_shared/provenance-note';
 
 const vm = getModel('CFO009_A');
 const explainOpen = ref(false);
@@ -8,6 +9,10 @@ const explainOpen = ref(false);
 
 <template>
     <app-page-layout align="start" class="cfo009-a-page">
+        <p class="cfo009-a-provenance-note">
+            {{ formulaProvenanceNote('Gordon Growth (#53)') }}
+            <span v-if="vm.beGordonNote"> — {{ vm.beGordonNote }}</span>
+        </p>
         <template #actions>
             <div class="fn-actions fn-actions--halves">
                 <div class="fn-actions__main">

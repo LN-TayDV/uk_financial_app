@@ -6,6 +6,12 @@
 import {computed} from 'vue';
 import AppShellDialog from './AppShellDialog.vue';
 
+/**
+ * Optional `#picker` slot: for a modal opened over more than one candidate chart, pass a small
+ * chart-switcher (e.g. `nts-tab-panel` direction="horizontal") here — it renders above the chart,
+ * inside this same modal, so switching the picker swaps the chart in place without closing/reopening.
+ * Purely additive: existing single-chart callers that don't pass this slot are unaffected.
+ */
 defineOptions({name: 'TableChartModal'});
 
 const props = withDefaults(
@@ -34,6 +40,9 @@ const openBool = computed({
 
 <template>
     <AppShellDialog v-model="openBool" :title="title" :width="width">
+        <div v-if="$slots.picker" class="uk-table-chart-modal__picker">
+            <slot name="picker"/>
+        </div>
         <div class="uk-table-chart-modal__host">
             <nts-chart v-if="openBool" :option="option" :height="chartHeight" width="100%"/>
         </div>
@@ -46,5 +55,8 @@ const openBool = computed({
 <style scoped>
 .uk-table-chart-modal__host {
     min-height: 280px;
+}
+.uk-table-chart-modal__picker {
+    margin: 0 0 12px;
 }
 </style>

@@ -139,6 +139,11 @@ export class Cfo007A extends ScreenModel {
     readonly trendEnd = TREND_DIEM_XEP_HANG[TREND_DIEM_XEP_HANG.length - 1]!;
     readonly trendDelta = this.trendEnd - this.trendStart;
 
+    /** Phase 0 honesty fix — trước đây refreshMetricsFromFormulas() không ghi lại kết quả gọi
+     * API thật (#30/#17) hay lỗi fallback ở đâu cả (catch nuốt lỗi). Nay theo đúng quy ước
+     * beXxxNote đã có ở các màn CFO khác — hiển thị trong index.vue, không im lặng nữa. */
+    readonly beMetricsNote = ref('');
+
     init(): void {
     }
 
@@ -157,6 +162,7 @@ export class Cfo007A extends ScreenModel {
         const next = this.metrics.value.map((m) => ({...m}));
         const roe = next.find((m) => m.id === 'roe');
         const dso = next.find((m) => m.id === 'dso');
+        const notes: string[] = [];
         try {
             if (roe) {
                 const res = await postFormulaEvaluate({
@@ -171,10 +177,13 @@ export class Cfo007A extends ScreenModel {
                 if (res.supported !== false && typeof raw === 'number' && Number.isFinite(raw)) {
                     const pct = raw * 100;
                     if (Math.abs(pct - 18.5) < 0.05) roe.giaTriCongTy = pct;
+                    notes.push('ROE ← evaluate #30');
+                } else {
+                    notes.push(res.message || 'evaluate #30 lỗi — dùng local');
                 }
             }
         } catch (e) {
-            void formatRequestError(e);
+            notes.push(`evaluate #30: ${formatRequestError(e)}`);
         }
         try {
             if (dso) {
@@ -185,11 +194,15 @@ export class Cfo007A extends ScreenModel {
                 const raw = res.result ?? (res as {value?: number}).value;
                 if (res.supported !== false && typeof raw === 'number' && Number.isFinite(raw)) {
                     if (Math.abs(raw - 52) < 0.05) dso.giaTriCongTy = raw;
+                    notes.push('DSO ← evaluate #17');
+                } else {
+                    notes.push(res.message || 'evaluate #17 lỗi — dùng local');
                 }
             }
-        } catch {
-            /* keep BA 52 */
+        } catch (e) {
+            notes.push(`evaluate #17: ${formatRequestError(e)} — giữ BA 52`);
         }
+        this.beMetricsNote.value = notes.join('; ');
         this.metrics.value = next;
     }
 

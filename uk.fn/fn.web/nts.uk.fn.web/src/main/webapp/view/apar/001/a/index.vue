@@ -3,6 +3,7 @@
 import {reactive, ref, watch} from 'vue';
 import {vmModel} from '@common/screen';
 import {createTGridOptions, formatMoneyCompact} from 'nts.uk.vue.web';
+import {formulaProvenanceNote} from '../../../_shared/provenance-note';
 
 const vm = getModel('APAR001_A');
 const explainOpen = vmModel(vm, 'explainOpen');
@@ -136,6 +137,10 @@ watch(
 
 <template>
     <app-page-layout align="start" class="apar001-a-page">
+        <p class="apar001-a-provenance-note">
+            {{ formulaProvenanceNote('DSO turnover (#17)') }}
+            <span v-if="vm.beDsoNote"> — {{ vm.beDsoNote }}</span>
+        </p>
         <template #actions>
             <div class="fn-actions fn-actions--halves">
                 <div class="fn-actions__main">

@@ -39,7 +39,7 @@ nts-fixed-table {
     overflow: hidden;
     box-sizing: border-box;
     border: 1px solid hr.$hr-border-pale;
-    border-radius: var(--uk-app-radius-lg, hr.$hr-radius-lg);
+    border-radius: gtt.$gtt-radius;
     background: hr.$hr-bg-surface;
 
     /* ヘッダー帯 — 上辺の角丸を外枠に揃える（右上の白抜け防止） */

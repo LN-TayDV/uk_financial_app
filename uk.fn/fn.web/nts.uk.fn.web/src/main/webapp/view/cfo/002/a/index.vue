@@ -3,6 +3,7 @@
 /** Wave E · UK Classic MAIN · 16 — table‖chart always (pairing law) */
 /** Wave D · D-MAIN · R-fin-L-02 — tab Z|Covenant; pair within Z-Score domain */
 import {fmtNum, vmModel} from '@common/screen';
+import {formulaProvenanceNote} from '../../../_shared/provenance-note';
 const vm = getModel('CFO002_A');
 /** Boolean Ref proxy — v-model dialog (không bind Ref object truthy) */
 const explainOpen = vmModel(vm, 'explainOpen');
@@ -22,6 +23,10 @@ function vungClass(vung: string): string {
 
 <template>
     <app-page-layout align="start" class="cfo002-a-page">
+        <p class="cfo002-a-provenance-note">
+            {{ formulaProvenanceNote('Merton PD (#261)') }}
+            <span v-if="vm.beMertonNote"> — {{ vm.beMertonNote }}</span>
+        </p>
         <app-shell-dialog v-model="explainOpen" title="Giải thích chỉ số Z-Score" :width="560">
             <div class="cfo002-a-explain">
                 <section class="cfo002-a-explain__block">

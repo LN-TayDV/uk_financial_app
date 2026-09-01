@@ -7,6 +7,12 @@
       "pPath": "/view/func/001/a"
     },
     {
+      "programId": "FUNC002A",
+      "webAppId": "fn",
+      "path": "func/002/a",
+      "pPath": "/view/func/002/a"
+    },
+    {
       "programId": "CF001A",
       "webAppId": "fn",
       "path": "cf/001/a",
@@ -245,6 +251,54 @@
       "webAppId": "fn",
       "path": "cfo/104/a",
       "pPath": "/view/cfo/104/a"
+    },
+    {
+      "programId": "CBM000A",
+      "webAppId": "fn",
+      "path": "cbm/000/a",
+      "pPath": "/view/cbm/000/a"
+    },
+    {
+      "programId": "CBM001A",
+      "webAppId": "fn",
+      "path": "cbm/001/a",
+      "pPath": "/view/cbm/001/a"
+    },
+    {
+      "programId": "CBM002A",
+      "webAppId": "fn",
+      "path": "cbm/002/a",
+      "pPath": "/view/cbm/002/a"
+    },
+    {
+      "programId": "CBM003A",
+      "webAppId": "fn",
+      "path": "cbm/003/a",
+      "pPath": "/view/cbm/003/a"
+    },
+    {
+      "programId": "CBM004A",
+      "webAppId": "fn",
+      "path": "cbm/004/a",
+      "pPath": "/view/cbm/004/a"
+    },
+    {
+      "programId": "CBM005A",
+      "webAppId": "fn",
+      "path": "cbm/005/a",
+      "pPath": "/view/cbm/005/a"
+    },
+    {
+      "programId": "CBM006A",
+      "webAppId": "fn",
+      "path": "cbm/006/a",
+      "pPath": "/view/cbm/006/a"
+    },
+    {
+      "programId": "CBM101A",
+      "webAppId": "fn",
+      "path": "cbm/101/a",
+      "pPath": "/view/cbm/101/a"
     },
     {
       "programId": "APAR001A",

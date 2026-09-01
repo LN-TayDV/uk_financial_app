@@ -12,6 +12,7 @@ class FormulaUiPhase(Enum):
     P3 = (206, 405, "Phase 3 — Portfolio, valuation, extensions (#206–405)")
     P4 = (406, 455, "Phase 4 — Academic & quant (#406–455)")
     P5 = (456, 510, "Phase 5 — Capital structure & scenario (#456–510)")
+    P6 = (511, 519, "Phase 6 — Statistical diagnostics (#511–519)")
 
     def __init__(self, start: int, end: int, label: str) -> None:
         self._start = start
@@ -39,7 +40,14 @@ class FormulaUiPhase(Enum):
 
     @staticmethod
     def byId(phaseId: int) -> "FormulaUiPhase":
-        mapping = {1: FormulaUiPhase.P1, 2: FormulaUiPhase.P2, 3: FormulaUiPhase.P3, 4: FormulaUiPhase.P4, 5: FormulaUiPhase.P5}
+        mapping = {
+            1: FormulaUiPhase.P1,
+            2: FormulaUiPhase.P2,
+            3: FormulaUiPhase.P3,
+            4: FormulaUiPhase.P4,
+            5: FormulaUiPhase.P5,
+            6: FormulaUiPhase.P6,
+        }
         if phaseId not in mapping:
             raise FormulaErrors.invalidPhaseId(phaseId)
         return mapping[phaseId]

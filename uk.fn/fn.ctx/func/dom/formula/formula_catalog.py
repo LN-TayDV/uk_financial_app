@@ -8,7 +8,12 @@ class FormulaCatalog:
     """Single source of truth for catalog formula numbers (#1-510)."""
 
     MIN = 1
-    MAX = 510
+    MAX = 519
+
+    # Additive extension (Phase A, Financial Econometrics integration) — STATISTICAL_DIAGNOSTICS
+    # category, #511-519. Does not alter any #1-510 boundary below.
+    STATISTICAL_DIAGNOSTICS_START = 511
+    STATISTICAL_DIAGNOSTICS_END = 519
 
     CAPITAL_STRUCTURE_ANALYSIS_START = 456
     CAPITAL_STRUCTURE_ANALYSIS_END = 490

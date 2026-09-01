@@ -59,7 +59,7 @@ function onMatrixSelectionChange(next: unknown): void {
                     <nts-button
                         text="Chốt số kỳ"
                         variant="primary"
-                        :disabled="vm.hasBlockingChecklist"
+                        :disabled="vm.hasBlockingChecklist || vm.actionLoading"
                         :title="vm.hasBlockingChecklist ? 'Chưa đủ dữ liệu để chốt' : ''"
                         @click="() => vm.certifySingle()"
                     />
@@ -75,7 +75,7 @@ function onMatrixSelectionChange(next: unknown): void {
                     <nts-button
                         text="Chốt hàng loạt"
                         variant="primary"
-                        :disabled="!vm.hasEligibleWizardPeriod || vm.wizardStep < 2"
+                        :disabled="!vm.hasEligibleWizardPeriod || vm.wizardStep < 2 || vm.actionLoading"
                         @click="() => vm.runBulkCertify()"
                     />
                     <nts-button text="Xuất biên bản dải PDF" @click="() => vm.exportBulkPdf()"/>
@@ -106,6 +106,19 @@ function onMatrixSelectionChange(next: unknown): void {
                     </nts-help-button>
                 </section>
 
+                <p v-if="vm.realStatusLoading" class="gov001-a-provenance-note">
+                    Đang tải trạng thái chứng nhận thật từ InsightService…
+                </p>
+                <p v-else-if="vm.realStatusError" class="gov001-a-provenance-note gov001-a-provenance-note--error">
+                    Không tải được trạng thái thật từ backend: {{ vm.realStatusError }} — dữ liệu hiển thị dưới đây có thể chưa đồng bộ.
+                </p>
+                <p v-else-if="!vm.hasRealBackendData" class="gov001-a-provenance-note gov001-a-provenance-note--warn">
+                    Kỳ {{ vm.selectedPeriodId }} chưa có dữ liệu trên InsightService (backend thật) — mọi thao tác Chốt/Mở lại cho kỳ này sẽ bị backend từ chối.
+                </p>
+                <p v-else class="gov001-a-provenance-note gov001-a-provenance-note--ok">
+                    Trạng thái chứng nhận của kỳ {{ vm.selectedPeriodId }} là dữ liệu thật, đọc trực tiếp từ InsightService (nội dung nền hiện là seed/demo, chưa phải BCTC sản xuất — xem REAL_DATA_READINESS_REASSESSMENT.md).
+                </p>
+
                 <app-approval-layout
                     :status-label="vm.selectedStatus"
                     :status-tone="vm.selectedStatusTone"
@@ -131,6 +144,10 @@ function onMatrixSelectionChange(next: unknown): void {
 
                     <section class="gov001-a-checklist">
                         <h3 class="gov001-a-section__title">Checklist bắt buộc</h3>
+                        <p class="gov001-a-provenance-note gov001-a-provenance-note--warn">
+                            Ma trận sẵn sàng (BCTC/AR-AP/NH/WACC) hiện là dữ liệu minh hoạ cục bộ — chưa kết nối
+                            Trung tâm dữ liệu thật (thuộc phạm vi DATA-01, ngoài Phase 0 này).
+                        </p>
                         <ul class="gov001-a-checklist__list">
                             <li v-for="c in vm.selectedChecklist" :key="c.label">
                                 <nts-checkbox :model-value="c.checked" :text="c.label" readonly/>
@@ -143,7 +160,7 @@ function onMatrixSelectionChange(next: unknown): void {
                         />
                         <ui-notification
                             v-else-if="vm.selectedStatus === 'Đã chốt'"
-                            :message="`Kỳ này đã chốt — ${vm.selectedCert?.certId}`"
+                            :message="`Kỳ này đã chốt${vm.selectedCert?.certId ? ' — ' + vm.selectedCert.certId : ' (InsightService không lưu mã chứng nhận riêng)'}`"
                             :storage-key="`gov001-certified-${vm.selectedPeriodId}`"
                         />
                     </section>
@@ -175,7 +192,7 @@ function onMatrixSelectionChange(next: unknown): void {
                         <nts-button
                             text="Xác nhận mở lại"
                             variant="primary"
-                            :disabled="!vm.reopenReason.trim()"
+                            :disabled="!vm.reopenReason.trim() || vm.actionLoading"
                             @click="() => vm.confirmReopen()"
                         />
                     </div>

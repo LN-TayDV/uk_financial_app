@@ -439,6 +439,17 @@ export class CbmPilotEngine {
         check('FIN-P&L_CWS!E10');
         check('FIN-CASHFLOW_CWS!D5');
         check('FIN-CASHFLOW_CWS!D28');
+        // Ratio parity (EXCEL_TO_UK_MIGRATION_PLAN.md §F P1-2) — cbm/001/a's `ratioRows` (kind
+        // 'annual-ratio') independently replays 4 of the 7 FIN-STMT-ANALYSIS_DB ratio cells that
+        // cbm/005/a also shows (routed through func/001/a's canonical Formula Evaluate, P0-1). This
+        // catches divergence if the engine's SUM/ROUND replay of these formulas is ever wrong,
+        // without coupling the two screens live. The other 3 ratios (AR/Inventory/AP turnover,
+        // rows 9/10/11) aren't in cbm/001/a's bundle at all — only cbm/005/a shows those, so there's
+        // no second source to diverge from and no check is needed for them.
+        check('FIN-STMT-ANALYSIS_DB!D5');
+        check('FIN-STMT-ANALYSIS_DB!D6');
+        check('FIN-STMT-ANALYSIS_DB!D14');
+        check('FIN-STMT-ANALYSIS_DB!D15');
         const checked = samples.length;
         const p10 = this.cells.get('REV-REVCALC_CWS!P10');
         const p21 = this.cells.get('REV-REVCALC_CWS!P21');

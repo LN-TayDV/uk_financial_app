@@ -22,9 +22,18 @@ function screenIdFromPathJs(viewPath) {
 }
 
 /** @param {string} code */
+// Base classes, besides ScreenModel/ScreenModal themselves, that are known (by direct source
+// inspection, not inference) to extend ScreenModel — so a @Bean class extending one of these is
+// still a real screen. This parser works one file at a time (no cross-file/import resolution),
+// so an indirect base class has to be named here explicitly rather than resolved automatically.
+// Verified: CbmDomainDesk (uk.fn/fn.web/nts.uk.fn.web/.../view/cbm/cbm-domain-desk.ts) `extends ScreenModel`.
+const KNOWN_SCREEN_MODEL_SUBCLASSES = ['CbmDomainDesk'];
+
+/** @param {string} code */
 function parseBeanScreen(code) {
+    const baseAlternation = ['Screen(?:Model|Modal)', ...KNOWN_SCREEN_MODEL_SUBCLASSES].join('|');
     const classMatch = code.match(
-        /@Bean\s*\([\s\S]*?\)\s*(?:export\s+)?class\s+(\w+)\s+extends\s+Screen(?:Model|Modal)(?:<[^>]*>)?/,
+        new RegExp(`@Bean\\s*\\([\\s\\S]*?\\)\\s*(?:export\\s+)?class\\s+(\\w+)\\s+extends\\s+(?:${baseAlternation})(?:<[^>]*>)?`),
     );
     if (!classMatch) {
         return null;

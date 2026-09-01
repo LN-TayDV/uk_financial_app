@@ -52,6 +52,14 @@
         @include hr-mixins.hr-scrollbar-inset-edge;
     }
 
+    /* Body table never got the header table's border-collapse treatment (above) — fell back to the
+       browser default `border-spacing: 2px`, silently adding (rows+1)×2px beyond any row-count-based
+       height calc (`rows × GRID_ROW_HEIGHT [+ header]`). */
+    #{$host} > .ui-iggrid-scrolldiv > table.ui-iggrid-table {
+        border-collapse: collapse;
+        border-spacing: 0;
+    }
+
     #{$host}.gtt-gridlist-h-scroll > .ui-iggrid-scrolldiv,
     #{$host}.gtt-gridlist-h-scroll > [id$='_scrollContainer'] {
         overflow-x: auto !important;

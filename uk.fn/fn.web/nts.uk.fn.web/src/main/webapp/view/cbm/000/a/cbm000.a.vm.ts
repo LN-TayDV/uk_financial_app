@@ -22,6 +22,7 @@ const PATH_TO_BEAN: Record<string, string> = {
 
 @Bean(CBM000_A_REG)
 export class Cbm000A extends ScreenModel {
+
     readonly fleet = catalog.fleet;
     readonly wavePlan = catalog.wavePlan ?? [];
     readonly sheetCount = catalog.sheetCount;
@@ -36,5 +37,10 @@ export class Cbm000A extends ScreenModel {
     }
 
     init(): void {}
+
     mount(): void {}
+
+    destroy(): void | Promise<void> {
+        throw new Error("Method not implemented.");
+    }
 }

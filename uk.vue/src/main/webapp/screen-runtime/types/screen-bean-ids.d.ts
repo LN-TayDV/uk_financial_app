@@ -12,6 +12,11 @@ declare global {
         'APAR101_A': import('@view/apar/101/a/apar101.a.vm').Apar101A;
         'CBM000_A': import('@view/cbm/000/a/cbm000.a.vm').Cbm000A;
         'CBM001_A': import('@view/cbm/001/a/cbm001.a.vm').Cbm001A;
+        'CBM002_A': import('@view/cbm/002/a/cbm002.a.vm').Cbm002A;
+        'CBM003_A': import('@view/cbm/003/a/cbm003.a.vm').Cbm003A;
+        'CBM004_A': import('@view/cbm/004/a/cbm004.a.vm').Cbm004A;
+        'CBM005_A': import('@view/cbm/005/a/cbm005.a.vm').Cbm005A;
+        'CBM006_A': import('@view/cbm/006/a/cbm006.a.vm').Cbm006A;
         'CBM101_A': import('@view/cbm/101/a/cbm101.a.vm').Cbm101A;
         'CF001_A': import('@view/cf/001/a/cf001.a.vm').Cf001A;
         'CF002_A': import('@view/cf/002/a/cf002.a.vm').Cf002A;
@@ -65,6 +70,7 @@ declare global {
         'DEMO001_O': import('@view/demo/001/o/demo001.o.vm').Demo001O;
         'FORM101_A': import('@view/form/101/a/form101.a.vm').Form101A;
         'FUNC001_A': import('@view/func/001/a/func001.a.vm').Func001A;
+        'FUNC002_A': import('@view/func/002/a/func002.a.vm').Func002A;
         'GOV001_A': import('@view/gov/001/a/gov001.a.vm').Gov001A;
         'HOME001_A': import('@view/home/001/a/home001.a.vm').Home001A;
         'SYS101_A': import('@view/sys/101/a/sys101.a.vm').Sys101A;

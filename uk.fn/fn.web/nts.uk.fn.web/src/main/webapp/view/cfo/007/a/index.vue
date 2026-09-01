@@ -2,6 +2,7 @@
 /** Wave F · Pattern A · chart→Modal · nts-t-grid SoT — benchmark metrics readonly list */
 import {reactive, ref, watch} from 'vue';
 import {createTGridOptions, fmtNum} from '@common/screen';
+import {formulaProvenanceNote} from '../../../_shared/provenance-note';
 
 const vm = getModel('CFO007_A');
 const trendChartOpen = ref(false);
@@ -84,6 +85,10 @@ watch(
 
 <template>
     <app-page-layout class="cfo007-a-page">
+        <p class="cfo007-a-provenance-note">
+            {{ formulaProvenanceNote('ROE (#30) · DSO (#17)') }}
+            <span v-if="vm.beMetricsNote"> — {{ vm.beMetricsNote }}</span>
+        </p>
         <template #actions>
             <div class="fn-actions fn-actions--hub">
                 <div class="fn-actions__main">

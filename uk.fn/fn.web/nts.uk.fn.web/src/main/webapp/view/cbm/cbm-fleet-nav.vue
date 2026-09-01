@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import {computed} from 'vue';
 import {navigateToScreenId} from '@common/screen';
 
-defineProps<{
+const props = defineProps<{
     current?: string;
 }>();
 
@@ -16,6 +17,9 @@ const links = [
     {path: 'cbm/101/a', bean: 'CBM101_A', label: 'SET giả định'},
 ] as const;
 
+// On the hub page itself, "Mục lục" would link back to the page already showing — drop it there.
+const visibleLinks = computed(() => links.filter((l) => !(l.path === 'cbm/000/a' && props.current === 'cbm/000/a')));
+
 function go(bean: string): void {
     navigateToScreenId(bean);
 }
@@ -24,7 +28,7 @@ function go(bean: string): void {
 <template>
     <nav class="cbm-fleet-nav" aria-label="Điều hướng CBM">
         <nts-link-button
-            v-for="l in links"
+            v-for="l in visibleLinks"
             :key="l.path"
             :action="() => go(l.bean)"
             :class="{'is-current': current === l.path}"

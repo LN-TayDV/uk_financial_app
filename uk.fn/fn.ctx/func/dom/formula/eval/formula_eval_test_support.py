@@ -137,8 +137,12 @@ class FormulaEvalTestSupport:
 
     @staticmethod
     def assertCatalogBounds() -> None:
-        if FormulaCatalog.MIN != 1 or FormulaCatalog.MAX != 510:
-            raise FormulaErrors.benchmarkFailed("FormulaCatalog range expected 1–510")
+        # MAX was 510 through the original corporate-finance catalog; Phase A of the Financial
+        # Econometrics integration (docs/research/FINANCIAL_ECONOMETRICS_ARCHITECTURE_SPEC.md)
+        # added an additive STATISTICAL_DIAGNOSTICS range #511-519 (own dispatch phase, phases
+        # 1-5 untouched) — 519 is the new, intentional upper bound, not a regression.
+        if FormulaCatalog.MIN != 1 or FormulaCatalog.MAX != 519:
+            raise FormulaErrors.benchmarkFailed("FormulaCatalog range expected 1–519")
 
     @staticmethod
     def isReserved(formulaNumber: int) -> bool:

@@ -183,6 +183,30 @@
     margin-top: 12px;
 }
 
+.gov001-a-provenance-note {
+    margin: 0 0 10px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    background: #f3f4f6;
+    color: #4b5563;
+}
+
+.gov001-a-provenance-note--ok {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.gov001-a-provenance-note--warn {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.gov001-a-provenance-note--error {
+    background: #fee2e2;
+    color: #9b1c1c;
+}
+
 .gov001-a-wizard-footer {
     display: flex;
     flex-wrap: wrap;

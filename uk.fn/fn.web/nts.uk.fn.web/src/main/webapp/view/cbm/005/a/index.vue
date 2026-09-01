@@ -1,59 +1,24 @@
 <script setup lang="ts">
 /** CATALOG-CBM-05 — Định giá; period matrix ADR-FE-07 */
 import {navigateToScreenId} from '@common/screen';
-import {fmtCatalogCell} from '../../cbm-catalog';
-import CbmDeskCharts from '../../cbm-desk-charts.vue';
+import CbmDeskTabs from '../../cbm-desk-tabs.vue';
 import CbmFleetNav from '../../cbm-fleet-nav.vue';
 const vm = getModel('CBM005_A');
 </script>
 
 <template>
     <app-page-layout align="start" class="cbm-desk-page cbm005-a-page">
-        <section class="cbm-desk-criteria uk-app-criteria-strip" aria-label="Điều hướng">
+        <section class="cbm-desk-criteria" aria-label="Điều hướng">
             <CbmFleetNav current="cbm/005/a"/>
             <p class="cbm-desk-note">
                 {{ vm.meta?.title }}
                 <span v-if="vm.meta?.note"> · {{ vm.meta.note }}</span>
             </p>
             <p class="cbm-desk-note">Định giá. Live: cbm/001.</p>
+            <p class="cbm-desk-note">{{ vm.ratioProvenanceNote }}</p>
         </section>
 
-        <CbmDeskCharts :charts="vm.chartOptions"/>
-
-        <section
-            v-for="block in vm.blocks"
-            :key="block.sheet"
-            class="cbm-desk-block"
-            :aria-label="block.sheet"
-        >
-            <p class="cbm-desk-block__title">
-                {{ block.sheet }} · {{ block.rowCount ?? block.rows?.length ?? 0 }} dòng
-            </p>
-            <!-- ADR-FE-07: period/pivot matrix (dynamic columns) — keep HTML table -->
-            <div class="cbm-desk-scroll">
-                <table class="cbm-desk-table">
-                    <thead>
-                        <tr>
-                            <th>Chỉ tiêu</th>
-                            <th v-for="(p, i) in block.periodLabels" :key="i">{{ p }}</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr v-for="row in block.rows" :key="row.row">
-                            <td>{{ row.label }}</td>
-                            <td
-                                v-for="(v, i) in row.values"
-                                :key="i"
-                                class="cbm-desk-num"
-                                :class="{'is-neg': fmtCatalogCell(v).neg}"
-                            >
-                                {{ fmtCatalogCell(v).text }}
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
+        <CbmDeskTabs :blocks="vm.blocks"/>
 
         <template #actions>
             <div class="fn-actions fn-actions--halves">

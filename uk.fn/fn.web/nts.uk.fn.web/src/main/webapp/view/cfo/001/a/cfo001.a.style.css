@@ -7,6 +7,15 @@
     box-sizing: border-box;
 }
 
+.cfo001-a-provenance-note {
+    margin: 0;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    background: #fef3c7;
+    color: #92400e;
+}
+
 .cfo001-a-tab {
     display: flex;
     flex-direction: column;

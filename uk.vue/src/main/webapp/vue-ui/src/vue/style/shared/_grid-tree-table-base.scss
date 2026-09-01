@@ -23,7 +23,7 @@ $gtt-header-height: 30px !default;
 $gtt-expander-size: 14px !default;
 $gtt-rowselector-width: 40px !default;
 $gtt-search-tree-min-width: 280px !default;
-$gtt-radius: var(--uk-app-radius-lg, hr.$hr-radius-lg) !default;
+$gtt-radius: 0 !default;
 
 /* ── Global utility — legacy _ntsgrid.scss ─────────────── */
 .text-limited {

@@ -90,7 +90,15 @@ export function formatNumber(value: any, formatOption: NumberFormatOption): stri
     const decimalSeperator = opt.decimalseperator ?? viLocale.number.decimalSeparator;
     const decimalLength = opt.decimallength ?? 0;
     let formattedValue = '';
-    const stringValue = text.replaceAll(String(value).trim(), groupSeperator, '');
+    // A raw JS number always stringifies with '.' as its decimal point (never as a
+    // locale group separator, since Number#toString never inserts thousands grouping).
+    // Normalize that '.' to decimalSeperator before stripping groupSeperator below, or
+    // — when groupSeperator is also '.' (vi-VN) — the decimal point gets stripped as if
+    // it were thousands-grouping, merging the fraction into the integer part
+    // (e.g. formatNumber(10.7299, {decimallength: 4}) → "107.299,0000" instead of "10,7299").
+    const normalizedValue =
+        typeof value === 'number' ? String(value).replace('.', decimalSeperator) : String(value).trim();
+    const stringValue = text.replaceAll(normalizedValue, groupSeperator, '');
     let isMinus = stringValue.charAt(0) === '-';
     const values = isMinus
         ? stringValue.split('-')[1].split(decimalSeperator)

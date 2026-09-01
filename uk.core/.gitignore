@@ -10,6 +10,7 @@ db.sqlite3
 .media/
 staticfiles/
 .insight-store.json
+.econometrics-run-store.json
 *.egg-info/
 dist/
 build/

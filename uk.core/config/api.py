@@ -18,6 +18,8 @@ from ffr.ws.datahub import router as datahub_router
 from func.ws.ai import router as ai_router
 from func.ws.cbm import router as cbm_router
 from func.ws.cfo import router as cfo_router
+from func.ws.econometrics import compat_router as econometrics_compat_router
+from func.ws.econometrics import router as econometrics_router
 from func.ws.formula import compat_router as formulas_compat_router
 from func.ws.formula import router as formulas_router
 from func.ws.governance import router as governance_router
@@ -73,6 +75,7 @@ api.add_router("/api/v1/apar", apar_router)
 api.add_router("/api/v1/cfo", cfo_router)
 api.add_router("/api/v1/insight", insight_router)
 api.add_router("/api/v1/formulas", formulas_router)
+api.add_router("/api/v1/econometrics", econometrics_router)
 api.add_router("/api/v1/governance", governance_router)
 api.add_router("/api/v1/jobs", jobs_router)
 api.add_router("/api/v1/ai", ai_router)
@@ -80,6 +83,7 @@ api.add_router("/api/v1/cbm", cbm_router)
 
 api.add_router("/nts.uk.fn.web/webapi/ctx/func/insight", insight_compat_router)
 api.add_router("/nts.uk.fn.web/webapi/ctx/func/formula", formulas_compat_router)
+api.add_router("/nts.uk.fn.web/webapi/ctx/func/econometrics", econometrics_compat_router)
 api.add_router("/nts.uk.fn.web/webapi/ctx/ffr/cashflow", cf_compat_router)
 api.add_router("/nts.uk.fn.web/webapi/ntscommons/arc/task/async", jobs_compat_router)
 api.add_router("/nts.uk.fn.web/webapi/ntscommons/arc", platform_router)

@@ -1,9 +1,14 @@
 <script setup lang="ts">
+import {formulaProvenanceNote} from '../../../_shared/provenance-note';
 const vm = getModel('CFO101_A');
 </script>
 
 <template>
     <app-page-layout align="start" class="cfo101-a-page">
+        <p class="cfo101-a-provenance-note">
+            {{ formulaProvenanceNote('Hamada unlever/relever (#89 #90)') }}
+            <span v-if="vm.beHamadaNote"> — {{ vm.beHamadaNote }}</span>
+        </p>
         <template #actions>
             <div class="fn-actions fn-actions--halves">
                 <div class="fn-actions__main">

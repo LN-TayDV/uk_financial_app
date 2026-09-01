@@ -48,6 +48,11 @@ type FilterMode = 'all' | 'live' | 'frozen';
 
 @Bean(REG)
 export class Cbm101A extends ScreenModel {
+
+    destroy(): void | Promise<void> {
+        throw new Error("Method not implemented.");
+    }
+
     private readonly engine = new CbmPilotEngine(bundleJson as PilotBundle);
     private readonly pilot = bundleJson as PilotBundle;
     private readonly assumptionsBundle = assumptionsJson as AssumptionsBundle;

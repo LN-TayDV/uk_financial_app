@@ -10,6 +10,7 @@ from func.dom.formula.eval.formula_evaluate_phase2 import FormulaEvaluatePhase2
 from func.dom.formula.eval.formula_evaluate_phase3 import FormulaEvaluatePhase3
 from func.dom.formula.eval.formula_evaluate_phase4 import FormulaEvaluatePhase4
 from func.dom.formula.eval.formula_evaluate_phase5 import FormulaEvaluatePhase5
+from func.dom.formula.eval.formula_evaluate_phase6 import FormulaEvaluatePhase6
 from func.dom.formula.eval.formula_evaluate_request import FormulaEvaluateRequest
 from func.dom.formula.eval.formula_evaluate_response import FormulaEvaluateResponse
 from func.dom.formula.eval.formula_ui_phase import FormulaUiPhase
@@ -31,6 +32,8 @@ class FormulaEvaluateEngine:
             return FormulaEvaluatePhase4.evaluate(request)
         if phase is FormulaUiPhase.P5:
             return FormulaEvaluatePhase5.evaluate(request)
+        if phase is FormulaUiPhase.P6:
+            return FormulaEvaluatePhase6.evaluate(request)
         return FormulaEvaluateResponse.unsupported(n, phase.id())
 
     @staticmethod
@@ -46,6 +49,8 @@ class FormulaEvaluateEngine:
             return FormulaEvaluatePhase4.specs()
         if phase is FormulaUiPhase.P5:
             return FormulaEvaluatePhase5.specs()
+        if phase is FormulaUiPhase.P6:
+            return FormulaEvaluatePhase6.specs()
         return []
 
     @staticmethod
@@ -62,6 +67,8 @@ class FormulaEvaluateEngine:
             return FormulaEvaluatePhase4.supports(formulaNumber)
         if phase is FormulaUiPhase.P5:
             return FormulaEvaluatePhase5.supports(formulaNumber)
+        if phase is FormulaUiPhase.P6:
+            return FormulaEvaluatePhase6.supports(formulaNumber)
         return False
 
     @staticmethod

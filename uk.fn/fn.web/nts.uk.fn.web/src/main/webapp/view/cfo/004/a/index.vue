@@ -2,6 +2,7 @@
 /** Wave F · nts-t-grid SoT — savedPlans catalog; ADR keep heatmap / APV / lease years / leverage form */
 import {reactive, watch} from 'vue';
 import {createTGridOptions, fmtMoney, fmtNum} from '@common/screen';
+import {formulaProvenanceNote} from '../../../_shared/provenance-note';
 
 const vm = getModel('CFO004_A');
 
@@ -92,6 +93,11 @@ watch(
 
 <template>
     <app-page-layout align="start" class="cfo004-a-page">
+        <p class="cfo004-a-provenance-note">
+            {{ formulaProvenanceNote('WACC/FCFE/DFL/DCL (#88 #166 #395 #93)') }}
+            <span v-if="vm.beWcNote"> — {{ vm.beWcNote }}</span>
+            <span v-if="vm.beLeverageNote"> — {{ vm.beLeverageNote }}</span>
+        </p>
         <template #actions>
             <div class="fn-actions fn-actions--halves">
                 <div class="fn-actions__main">

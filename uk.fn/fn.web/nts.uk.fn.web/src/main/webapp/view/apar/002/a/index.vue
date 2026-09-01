@@ -5,6 +5,7 @@
 import {reactive, ref, watch} from 'vue';
 import {createTGridOptions, vmModel} from '@common/screen';
 import {formatMoneyCompact} from 'nts.uk.vue.web';
+import {formulaProvenanceNote} from '../../../_shared/provenance-note';
 
 const vm = getModel('APAR002_A');
 const explainOpen = vmModel(vm, 'explainOpen');
@@ -140,7 +141,7 @@ const dpoGrid = reactive(
         stretch: 'content',
         fillParent: true,
         minRows: DESK_MIN,
-        maxRows: 24,
+        maxRows: 15,
         columns: [
             {key: 'period', headerText: 'Tháng', width: 100},
             {
@@ -175,7 +176,7 @@ watch(
     (rows) => {
         const list = [...(rows ?? [])];
         const n = Math.max(list.length, DESK_MIN);
-        weekGrid.dataSource = list as Record<string, unknown>[];
+        weekGrid.dataSource = list as unknown as Record<string, unknown>[];
         weekGrid.minRows = DESK_MIN;
         weekGrid.maxRows = Math.max(n, DESK_MIN);
         weekGrid.height = deskH(Math.min(Math.max(list.length, DESK_MIN), 10));
@@ -188,7 +189,7 @@ watch(
     (rows) => {
         const list = [...(rows ?? [])];
         const n = Math.max(list.length, DESK_MIN);
-        agingGrid.dataSource = list as Record<string, unknown>[];
+        agingGrid.dataSource = list as unknown as Record<string, unknown>[];
         agingGrid.minRows = DESK_MIN;
         agingGrid.maxRows = Math.max(n, DESK_MIN);
         agingGrid.height = deskH(Math.min(Math.max(list.length, DESK_MIN), 16));
@@ -200,7 +201,7 @@ watch(
     () => vm.dpoTableRows,
     (rows) => {
         const list = [...(rows ?? [])];
-        dpoGrid.dataSource = list as Record<string, unknown>[];
+        dpoGrid.dataSource = list as unknown as Record<string, unknown>[];
         dpoGrid.minRows = DESK_MIN;
         dpoGrid.maxRows = Math.max(list.length, DESK_MIN);
         dpoGrid.height = deskH(Math.min(Math.max(list.length, DESK_MIN), 24));
@@ -211,6 +212,10 @@ watch(
 
 <template>
     <app-page-layout align="start" class="apar002-a-page">
+        <p class="apar002-a-provenance-note">
+            {{ formulaProvenanceNote('DPO turnover (#19)') }}
+            <span v-if="vm.beDpoNote"> — {{ vm.beDpoNote }}</span>
+        </p>
         <template #actions>
             <div class="fn-actions fn-actions--halves">
                 <div class="fn-actions__main">

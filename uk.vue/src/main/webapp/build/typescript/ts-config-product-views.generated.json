@@ -427,6 +427,12 @@
       "@view/func/001/a": [
         "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/func/001/a"
       ],
+      "@view/func/002/a/*": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/func/002/a/*"
+      ],
+      "@view/func/002/a": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/func/002/a"
+      ],
       "@view/gov/001/a/*": [
         "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/gov/001/a/*"
       ],

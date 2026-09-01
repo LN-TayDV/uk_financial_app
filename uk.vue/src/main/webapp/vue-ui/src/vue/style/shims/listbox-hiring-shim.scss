@@ -38,7 +38,7 @@ nts-listbox-hiring {
     .nts-gridlist.ui-iggrid {
         max-width: 100%;
         border: 1px solid hr.$hr-border-control;
-        border-radius: var(--uk-app-radius-lg, hr.$hr-radius-lg);
+        border-radius: gtt.$gtt-radius;
         box-sizing: border-box;
         background-color: hr.$hr-bg-surface;
 

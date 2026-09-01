@@ -82,4 +82,47 @@ describe('CFO001_A — Phân tích Dupont (ROE)', () => {
         vm.toggleExplain();
         assert.equal(vm.explainOpen.value, true);
     });
+
+    it('dupontGridColumns/Rows — matrix nhân tố × 8 quý, đủ 7 hàng khi mở rộng 5 nhân tố', () => {
+        const vm = new Cfo001A();
+        const cols = vm.dupontGridColumns.value;
+        assert.equal(cols[0].key, 'metric');
+        assert.equal(cols.length, 1 + vm.drivers.length);
+        assert.deepEqual(
+            cols.slice(1).map((c) => c.key),
+            vm.drivers.map((d) => d.period),
+        );
+
+        const rows = vm.dupontGridRows.value;
+        assert.equal(rows.length, 7, 'extendedDupont=true ⇒ 7 hàng nhân tố');
+        assert.ok(rows.every((r) => typeof r.id === 'string' && typeof r.metric === 'string'));
+
+        const roeRow = rows.find((r) => r.metric === 'ROE (%)')!;
+        assert.equal(roeRow['2024-Q3'], '—', 'kỳ Trống → ô —');
+        assert.notEqual(roeRow['2026-Q2'], '—');
+    });
+
+    it('dupontGridRows — tắt "Mở rộng 5 nhân tố" ⇒ chỉ còn 4 hàng (3 nhân tố + ROE)', () => {
+        const vm = new Cfo001A();
+        vm.extendedDupont.value = false;
+        const rows = vm.dupontGridRows.value;
+        assert.equal(rows.length, 4);
+        assert.ok(!rows.some((r) => r.metric === 'Gánh nặng thuế'));
+    });
+
+    it('roicGridColumns/Rows — 2 hàng (ROIC/EVA) × 8 quý, kỳ Trống → —', () => {
+        const vm = new Cfo001A();
+        const cols = vm.roicGridColumns.value;
+        assert.equal(cols[0].key, 'metric');
+        assert.equal(cols.length, 1 + vm.roicRows.value.length);
+
+        const rows = vm.roicGridRows.value;
+        assert.equal(rows.length, 2);
+        const roicRow = rows.find((r) => r.metric === 'ROIC (%)')!;
+        const evaRow = rows.find((r) => r.metric === 'EVA (₫)')!;
+        assert.equal(roicRow['2024-Q3'], '—');
+        assert.equal(evaRow['2024-Q3'], '—');
+        assert.notEqual(roicRow['2026-Q2'], '—');
+        assert.notEqual(evaRow['2026-Q2'], '—');
+    });
 });
