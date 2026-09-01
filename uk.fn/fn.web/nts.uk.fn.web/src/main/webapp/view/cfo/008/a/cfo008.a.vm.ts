@@ -12,7 +12,7 @@
  * **d (TyLeChiTraCoTuc) = 60% — PHẢI khớp `fn-cfo-009`** (cùng batch, dùng chung field d cho
  * SGR/EFN và cổ tức phần dư). Suy từ CFO-01: SGR = ROE×b, ROE=18,5%, SGR=7,4% ⇒ b=0,4 ⇒ d=1−b=0,6.
  */
-import {Bean, defineScreenRegistration, ScreenModel} from '@common/screen';
+import {Bean, defineScreenRegistration, navigateToScreenId, ScreenModel} from '@common/screen';
 import {getDialogService} from 'nts.uk.vue.web';
 import {computed, ref} from 'vue';
 import {formatRequestError, postFormulaEvaluate,} from '../../../func/001/a/finance-formulas/utils/finance-formula-api';
@@ -188,14 +188,14 @@ export class Cfo008A extends ScreenModel {
         });
     }
 
-    /** ← MAIN-CFO-01 — chưa bootstrap, no-op Phase 2 */
+    /** ← MAIN-CFO-01 (đã bootstrap) — về Dupont / SGR gốc */
     goToRoe(): void {
-        // TODO: kích hoạt navigateToScreenId('CFO001_A') khi fn-cfo-001 bootstrap
+        navigateToScreenId('CFO001_A');
     }
 
-    /** → Kiểm tra hạn mức tín dụng (MAIN-CFO-05) — chưa bootstrap, no-op Phase 2 */
+    /** → Kiểm tra hạn mức tín dụng (MAIN-CFO-05, đã bootstrap) */
     goToCreditLimit(): void {
-        // TODO: kích hoạt navigateToScreenId('CFO005_A') khi fn-cfo-005 bootstrap
+        navigateToScreenId('CFO005_A');
     }
 
     /** OP-03: xuất Excel client-side từ mock hiện tại — chưa phải blob BE thật */

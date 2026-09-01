@@ -12,7 +12,7 @@
  * ròng/DSO/Current ratio) chưa có màn nguồn thật — mock hợp lý, ghi rõ TODO BE.
  * DSO — nguồn deep-link `MAIN-APAR-01` CHƯA bootstrap: mock độc lập theo đúng BA §10/§9.
  */
-import {Bean, defineScreenRegistration, ScreenModel} from '@common/screen';
+import {Bean, defineScreenRegistration, navigateToScreenId, ScreenModel} from '@common/screen';
 import {computed, ref} from 'vue';
 import {formatRequestError, postFormulaEvaluate,} from '../../../func/001/a/finance-formulas/utils/finance-formula-api';
 
@@ -254,15 +254,17 @@ export class Cfo007A extends ScreenModel {
         URL.revokeObjectURL(url);
     }
 
-    /** ← MAIN-CFO-01 / → MAIN-CFO-02 / → TS Hub (HOME-00) — chưa bootstrap, no-op Phase 2 */
+    /** ← MAIN-CFO-01 (đã bootstrap) — về phân tích ROE/DuPont */
     goToRoeDetail(): void {
-        // TODO: kích hoạt navigateToScreenId('CFO001_A') khi fn-cfo-001 bootstrap
+        navigateToScreenId('CFO001_A');
     }
 
+    /** → MAIN-CFO-02 (đã bootstrap) — xem Z-Score/rủi ro tín dụng */
     goToZScoreDetail(): void {
-        // TODO: kích hoạt navigateToScreenId('CFO002_A') khi fn-cfo-002 bootstrap
+        navigateToScreenId('CFO002_A');
     }
 
+    /** → TS Hub (HOME-00) — chưa bootstrap (HOME chỉ có HOME001_A, không phải TS multiseries hub), no-op Phase 2 */
     goToTsHub(): void {
         // TODO: kích hoạt navigateToScreenId('HOME00_A') (#home00-multiseries) khi HOME bootstrap
     }
