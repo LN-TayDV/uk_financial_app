@@ -17,9 +17,9 @@
  * - DSO 24 tháng là chuỗi tự thiết kế (không có canonical khác ngoài kỳ hiện tại), tăng dần
  *   40,0 → 52,0 phản ánh chất lượng thu xấu đi, nhất quán tỷ lệ quá hạn quan sát được (35/50 tỷ).
  */
-import {Bean, defineScreenRegistration, navigateToScreenId, ScreenModel} from '@common/screen';
+import {Bean, defineScreenRegistration, navigateToScreenId, publishNotification, resolveNotification, ScreenModel} from '@common/screen';
 import {getDialogService} from 'nts.uk.vue.web';
-import {computed, ref} from 'vue';
+import {computed, ref, watch} from 'vue';
 import {formatRequestError, postFormulaEvaluate,} from '../../../func/001/a/finance-formulas/utils/finance-formula-api';
 
 export type Apar001BucketId = 'CURRENT' | 'PD1_30' | 'PD31_60' | 'PD61_90' | 'PD90P';
@@ -290,9 +290,43 @@ export class Apar001A extends ScreenModel {
 
     mount(): void {
         void this.refreshDsoSeriesFromFormula17();
+        watch(this.arRows, (rows) => this.syncCreditLimitNotifications(rows), {immediate: true});
     }
 
     destroy(): void {
+    }
+
+    /**
+     * vuotNguongCanhBao đã được tính từ trước (SET-APAR-01's ngưỡng) nhưng chưa từng render ở đâu
+     * — publish vào Global Notification Widget thay vì để im lặng trong VM. Mỗi đối tác quá ngưỡng
+     * là một notification ổn định theo doiTac (không tạo bản sao mỗi lần recompute); đối tác không
+     * còn quá ngưỡng thì resolve.
+     */
+    private syncCreditLimitNotifications(rows: Apar001ArRow[]): void {
+        const overThreshold = new Map<string, Apar001ArRow>();
+        for (const row of rows) {
+            if (row.vuotNguongCanhBao && !overThreshold.has(row.doiTac)) {
+                overThreshold.set(row.doiTac, row);
+            }
+        }
+        for (const [doiTac, row] of overThreshold) {
+            publishNotification({
+                code: 'AR_CREDIT_LIMIT_NEAR_THRESHOLD',
+                severity: row.phanTramHanMuc >= 100 ? 'CRITICAL' : 'WARNING',
+                title: 'Hạn mức tín dụng sắp/đã chạm ngưỡng',
+                message: `${doiTac} đang sử dụng ${row.phanTramHanMuc.toFixed(1)}% hạn mức tín dụng (${row.soTienConNo.toLocaleString('vi-VN')}₫ / ${row.hanMucTinDung.toLocaleString('vi-VN')}₫).`,
+                source: {module: 'apar', screen: 'APAR001_A', rule: 'AR_CREDIT_LIMIT_NEAR_THRESHOLD', entityId: doiTac},
+                persistent: false,
+                actionable: true,
+                action: {label: 'Xem', screenId: 'APAR001_A'},
+            });
+        }
+        const knownPartners = new Set(rows.map((r) => r.doiTac));
+        for (const doiTac of knownPartners) {
+            if (!overThreshold.has(doiTac)) {
+                resolveNotification('AR_CREDIT_LIMIT_NEAR_THRESHOLD', doiTac);
+            }
+        }
     }
 
     /**

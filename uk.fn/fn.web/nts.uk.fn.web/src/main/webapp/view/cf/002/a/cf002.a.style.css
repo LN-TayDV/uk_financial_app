@@ -42,11 +42,6 @@
     font-weight: 600;
 }
 
-.cf002-a-badge--locked {
-    background: #fde8e8;
-    color: #9b1c1c;
-}
-
 .cf002-a-section {
     display: flex;
     flex-direction: column;
@@ -109,9 +104,4 @@
 .cf002-a-badge--feed {
     background: var(--uk-app-surface-subtle, #eef2ff);
     color: #3730a3;
-}
-
-.cf002-a-badge--draft {
-    background: var(--uk-app-surface-subtle, #f3f4f6);
-    color: #4b5563;
 }

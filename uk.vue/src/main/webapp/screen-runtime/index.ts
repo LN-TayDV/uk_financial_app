@@ -175,6 +175,20 @@ export {
     navigateToScreenId,
 } from './src/url/routing-navigate';
 export {
+    dismissNotification,
+    markNotificationRead,
+    notificationServiceState,
+    publishNotification,
+    resolveNotification,
+} from './src/notification/notification-service-state';
+export type {
+    NotificationAction,
+    NotificationSeverity,
+    NotificationSource,
+    UkNotification,
+    UkNotificationInput,
+} from './src/notification/notification.types';
+export {
     initializeScreenRoutingCatalog,
     isScreenRoutingCatalogReady,
     listAllScreenRoutes,

@@ -4,13 +4,15 @@
  * BA: .claude/legacy/agents/projects/financial-app/screens/fn-cf-002/business-analysis.md
  * Phase 0 — chưa có BE. Dự phóng 13 tuần theo kịch bản (Cơ sở/Lạc quan/Thận trọng, cấu hình mock
  * đồng bộ tên với fn-cf-102/SET-CF-02) đối chiếu Actual 12 tháng. Cơ chế **E2**: khi
- * `lockStatus=LOCKED` VÀ có `ngayChamNguong≠null` → hiện đúng 1 badge cảnh báo — CHỈ mock
- * local trong màn này (KHÔNG publish sang module HOME thật — HOME là new-logic ngoài phạm vi).
+ * `lockStatus=LOCKED` VÀ có `ngayChamNguong≠null` → cảnh báo mức CRITICAL; còn nháp (chưa khóa)
+ * nhưng đã chạm ngưỡng → WARNING. Trước đây mock local-only (badge + ui-notification riêng, "KHÔNG
+ * publish sang module HOME thật" vì HOME chưa build) — nay HOME đã có và Global Notification Widget
+ * đã tồn tại, nên publish qua đó thay vì 3 cách render trùng lặp trong 1 màn (badge/banner/dialog).
  * Mock 13 tuần Cơ sở **cố ý có 1 đợt vi phạm ngưỡng** (tuần 6–12) để demo cơ chế cảnh báo.
  */
-import {Bean, defineScreenRegistration, navigateToScreenId, ScreenModel} from '@common/screen';
+import {Bean, defineScreenRegistration, navigateToScreenId, publishNotification, resolveNotification, ScreenModel} from '@common/screen';
 import {getDialogService} from 'nts.uk.vue.web';
-import {computed, ref} from 'vue';
+import {computed, ref, watch} from 'vue';
 
 export interface Cf002WeekRow {
     tuan: string;
@@ -115,8 +117,6 @@ export class Cf002A extends ScreenModel {
 
     // SPEC §5 FeedFromApAr — rule 1: Thu từ AR schedule; Chi từ AP + DATA-05 → true (mock tĩnh, DATA/APAR chưa có BE)
     readonly feedFromApAr = ref(true);
-    // SPEC §4 wireframe: "HOME: ● đang phát / ○ nháp" — 2 trạng thái tách riêng khỏi banner breach
-    readonly homeStatusLabel = computed(() => (this.homeAlertActive.value ? '● đang phát' : '○ nháp'));
 
     readonly weekChartOption = computed(() => ({
         grid: {left: 48, right: 16, top: 24, bottom: 32},
@@ -146,6 +146,11 @@ export class Cf002A extends ScreenModel {
 
     mount(): void {
         this.runForecast();
+        watch(
+            [this.ngayChamNguong, this.lockStatus],
+            () => this.syncLiquidityNotification(),
+            {immediate: true},
+        );
     }
 
     destroy(): void {
@@ -174,14 +179,34 @@ export class Cf002A extends ScreenModel {
         this.tienThieuHutToiDa.value = Number((this.nguongTienMatAnToan.value - minBalance).toFixed(2));
     }
 
-    /** OP-04: khóa phiên bản — chỉ set badge nội bộ, KHÔNG side-effect module HOME thật */
+    /** Thay cho badge + 2 ui-notification cũ — 1 notification logic ổn định, resolve khi hết vi phạm */
+    private syncLiquidityNotification(): void {
+        if (this.ngayChamNguong.value === null) {
+            resolveNotification('CF_LIQUIDITY_THRESHOLD_BREACH');
+            return;
+        }
+        const locked = this.lockStatus.value === 'LOCKED';
+        publishNotification({
+            code: 'CF_LIQUIDITY_THRESHOLD_BREACH',
+            severity: locked ? 'CRITICAL' : 'WARNING',
+            title: locked ? 'Thiếu hụt thanh khoản đang phát' : 'Dự báo chạm ngưỡng an toàn (nháp)',
+            message: locked
+                ? `Đã khóa phiên bản — dự báo chạm ngưỡng an toàn ngày ${this.ngayChamNguong.value}, thiếu hụt tối đa ${this.tienThieuHutToiDa.value.toFixed(2)} tỷ.`
+                : `Dự báo (chưa khóa) chạm ngưỡng an toàn ngày ${this.ngayChamNguong.value} — khóa phiên bản để phát cảnh báo chính thức.`,
+            source: {module: 'cf', screen: 'CF002_A', rule: 'CF_LIQUIDITY_THRESHOLD_BREACH'},
+            persistent: false,
+            actionable: true,
+            action: {label: 'Xem', screenId: 'CF002_A'},
+        });
+    }
+
+    /** OP-04: khóa phiên bản — confirm hành động; notification tự đồng bộ qua watch ở mount() */
     async toggleLock(): Promise<void> {
-        // TODO BE: khi có module HOME thật, publish HomeAlertPayload qua API thay vì mock local
         this.lockStatus.value = this.lockStatus.value === 'LOCKED' ? 'UNLOCKED' : 'LOCKED';
         if (this.lockStatus.value === 'LOCKED') {
             await getDialogService().info({
                 message: this.homeAlertActive.value
-                    ? 'Đã khóa phiên bản — cảnh báo thiếu hụt thanh khoản đang hiển thị (mock local, chưa đẩy sang HOME).'
+                    ? 'Đã khóa phiên bản — cảnh báo thiếu hụt thanh khoản đã phát trong Thông báo.'
                     : 'Đã khóa phiên bản.',
             });
         }

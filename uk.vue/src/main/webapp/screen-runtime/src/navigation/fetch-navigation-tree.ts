@@ -21,6 +21,8 @@ const GROUP_ORDER: readonly string[] = [
     'Phân tích CFO',
     'Nguồn dữ liệu',
     'Chốt số & tuân thủ',
+    'Mô hình CBM',
+    'Doanh nghiệp nhỏ',
     'Hệ thống',
     'Công thức',
     'Máy tính công thức',

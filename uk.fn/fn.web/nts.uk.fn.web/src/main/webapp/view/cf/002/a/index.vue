@@ -71,21 +71,7 @@ const explainOpen = vmModel(vm, 'explainOpen');
             <span v-if="vm.feedFromApAr" class="cf002-a-badge cf002-a-badge--feed">
                 Feed công nợ: thu lịch phải thu · chi phải trả 7N
             </span>
-            <span :class="vm.homeAlertActive ? 'cf002-a-badge--locked' : 'cf002-a-badge--draft'" class="cf002-a-badge">
-                HOME: {{ vm.homeStatusLabel }}
-            </span>
         </div>
-
-        <ui-notification
-            v-if="vm.homeAlertActive"
-            message="⚠ Cảnh báo: đã khóa phiên bản và chạm ngưỡng an toàn — thiếu hụt thanh khoản đang phát (mô phỏng nội bộ màn này — chưa đẩy sang module HOME thật)."
-            storage-key="cf002-home-alert"
-        />
-        <ui-notification
-            v-else-if="vm.ngayChamNguong"
-            message="⚠ Cảnh báo (nháp, chưa khóa): dự báo chạm ngưỡng an toàn — khóa phiên bản để đẩy cảnh báo chính thức sang HOME."
-            storage-key="cf002-draft-alert"
-        />
 
         <app-metric-strip-layout :columns="4">
             <template #metrics>
