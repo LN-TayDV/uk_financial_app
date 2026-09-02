@@ -7,9 +7,13 @@ repo outside the empty accounts stub, so this follows the established convention
 introducing a first-of-its-kind DB migration path for a single new module.
 
 Scope (Part 12 of the Small Business master prompt — SETTINGS only, no cost/price/transaction
-fields here): Business identity, Material master, Unit master. Product master already has a real,
-shipped, tested owner (SBIZ001A, `sbiz/001/a`) — deliberately not duplicated or split apart here;
-see SMALL_BUSINESS_IMPLEMENTATION_PROGRESS.md for the reasoning.
+fields here): Business identity, Material master, Unit master, Category lookup. Product master
+already has a real, shipped, tested owner (SBIZ001A, `sbiz/001/a`) — deliberately not duplicated
+or split apart here; see SMALL_BUSINESS_IMPLEMENTATION_PROGRESS.md for the reasoning.
+
+Collections here are consumed by three separate screens per SMALL_BUSINESS_SCREEN_BY_SCREEN_SPEC.md's
+authoritative numbering (A01/A02/A04) — one store, three FE screens, not one store per screen:
+SBIZ002A (business only), SBIZ003A (units + categories), SBIZ004A (materials).
 """
 from __future__ import annotations
 
@@ -62,6 +66,7 @@ class SbizStore:
         self.business: dict[str, Any] = {}
         self.materials: dict[str, dict[str, Any]] = {}
         self.units: dict[str, dict[str, Any]] = {}
+        self.categories: dict[str, dict[str, Any]] = {}
         loaded = False
         if self.persist_enabled and self.persist_path and self.persist_path.exists():
             try:
@@ -87,6 +92,7 @@ class SbizStore:
         self.business = {}
         self.materials.clear()
         self.units.clear()
+        self.categories.clear()
         self._seed()
         self._persist()
         return self.storeStatus()
@@ -175,6 +181,39 @@ class SbizStore:
             self._persist()
         return existed
 
+    # ── Category lookup ─────────────────────────────────────────────────
+    def listCategories(self) -> list[dict[str, Any]]:
+        return [deepcopy(c) for c in sorted(self.categories.values(), key=lambda r: r["id"])]
+
+    def saveCategory(self, row: dict[str, Any]) -> dict[str, Any]:
+        rid = row.get("id")
+        if rid and rid in self.categories:
+            existing = self.categories[rid]
+            for k in ("code", "label"):
+                if k in row and row[k] is not None:
+                    existing[k] = row[k]
+            existing["provenance"] = "USER_OBSERVED"
+            existing["updatedAt"] = _nowIso()
+            self._persist()
+            return deepcopy(existing)
+        new_id = _newId("CAT", self.categories)
+        rec = {
+            "id": new_id,
+            "code": row.get("code", ""),
+            "label": row.get("label", ""),
+            "provenance": "USER_OBSERVED",
+            "updatedAt": _nowIso(),
+        }
+        self.categories[new_id] = rec
+        self._persist()
+        return deepcopy(rec)
+
+    def deleteCategory(self, category_id: str) -> bool:
+        existed = self.categories.pop(category_id, None) is not None
+        if existed:
+            self._persist()
+        return existed
+
     # ── seed (SEED_DEMO, explicit — never presented as USER_OBSERVED) ─────
     def _seed(self) -> None:
         self.business = {
@@ -197,6 +236,10 @@ class SbizStore:
             "MAT002": {"id": "MAT002", "name": "Bún tươi", "unitCode": "kg", "unitCost": 15000.0, "supplier": "Cơ sở bún Minh Tâm", "active": True, "provenance": "SEED_DEMO", "updatedAt": _nowIso()},
             "MAT003": {"id": "MAT003", "name": "Rau sống", "unitCode": "kg", "unitCost": 25000.0, "supplier": "Chợ đầu mối Hoà Bình", "active": True, "provenance": "SEED_DEMO", "updatedAt": _nowIso()},
         }
+        self.categories = {
+            "CAT001": {"id": "CAT001", "code": "food", "label": "Thực phẩm", "provenance": "SEED_DEMO", "updatedAt": _nowIso()},
+            "CAT002": {"id": "CAT002", "code": "beverage", "label": "Đồ uống", "provenance": "SEED_DEMO", "updatedAt": _nowIso()},
+        }
 
     # ── persist ──────────────────────────────────────────────────────────
     def _persist(self) -> None:
@@ -218,6 +261,7 @@ class SbizStore:
         self.business = snap.get("business") or {}
         self.materials = {m["id"]: m for m in snap.get("materials") or []}
         self.units = {u["id"]: u for u in snap.get("units") or []}
+        self.categories = {c["id"]: c for c in snap.get("categories") or []}
         return True
 
     def _toSnapshot(self) -> dict[str, Any]:
@@ -225,4 +269,5 @@ class SbizStore:
             "business": deepcopy(self.business),
             "materials": [deepcopy(m) for m in self.materials.values()],
             "units": [deepcopy(u) for u in self.units.values()],
+            "categories": [deepcopy(c) for c in self.categories.values()],
         }

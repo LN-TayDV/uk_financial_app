@@ -3,23 +3,9 @@
     --uk-app-gap: 12px;
     display: flex;
     flex-direction: column;
-    gap: 20px !important;
+    gap: 12px !important;
     width: 100%;
-    max-width: 1400px;
     box-sizing: border-box;
-}
-.sbiz002-a-page .sbiz002-a-section {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-.sbiz002-a-page .sbiz002-a-section__title {
-    margin: 0;
-    font-size: 0.95rem;
-    font-weight: 600;
-}
-.sbiz002-a-page .sbiz002-a-form {
-    max-width: 560px;
 }
 .sbiz002-a-page .sbiz002-a-provenance {
     margin: 4px 0 0;

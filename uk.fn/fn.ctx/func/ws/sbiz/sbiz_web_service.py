@@ -40,6 +40,12 @@ class UnitBody(Schema):
     factorToBase: float | None = None
 
 
+class CategoryBody(Schema):
+    id: str | None = None
+    code: str | None = None
+    label: str | None = None
+
+
 class IdBody(Schema):
     id: str
 
@@ -76,6 +82,18 @@ def _mount(r: Router) -> None:
     @r.post("/units/delete")
     def deleteUnit(request, body: IdBody):
         return {"deleted": getSbiz().deleteUnit(body.id)}
+
+    @r.post("/categories")
+    def listCategories(request):
+        return getSbiz().listCategories()
+
+    @r.post("/categories/save")
+    def saveCategory(request, body: CategoryBody = CategoryBody()):  # noqa: B008
+        return getSbiz().saveCategory(body.dict(exclude_none=True))
+
+    @r.post("/categories/delete")
+    def deleteCategory(request, body: IdBody):
+        return {"deleted": getSbiz().deleteCategory(body.id)}
 
     @r.post("/store/status")
     def storeStatus(request):

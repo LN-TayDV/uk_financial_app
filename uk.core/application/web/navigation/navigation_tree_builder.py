@@ -63,7 +63,9 @@ _PROGRAMS: dict[str, tuple[str, str]] = {
     "CBM006A": ("Nhân sự & Công tác", "/view/cbm/006/a"),
     "CBM101A": ("Giả định mô hình CBM", "/view/cbm/101/a"),
     "SBIZ001A": ("Sản phẩm & chi phí", "/view/sbiz/001/a"),
-    "SBIZ002A": ("Cài đặt: Doanh nghiệp & Nguyên liệu", "/view/sbiz/002/a"),
+    "SBIZ002A": ("Hồ sơ doanh nghiệp", "/view/sbiz/002/a"),
+    "SBIZ003A": ("Đơn vị & danh mục", "/view/sbiz/003/a"),
+    "SBIZ004A": ("Danh mục nguyên liệu", "/view/sbiz/004/a"),
     "SBIZ009A": ("Điểm hòa vốn", "/view/sbiz/009/a"),
     # Dev SoT — UI label tiếng Việt; không hiện mã DEMO001 trên UI
     "DEMO001A": ("Thư viện thành phần (Demo)", "/view/demo/001/a"),
@@ -155,7 +157,7 @@ _GROUPS: list[tuple[int, str, list[tuple[int, str, list[str]]]]] = [
             (34, "Tham số CBM", ["CBM101A"]),
         ],
     ),
-    (31, "Doanh nghiệp nhỏ", [(35, "Kinh tế vi mô", ["SBIZ002A", "SBIZ001A", "SBIZ009A"])]),
+    (31, "Doanh nghiệp nhỏ", [(35, "Kinh tế vi mô", ["SBIZ002A", "SBIZ003A", "SBIZ004A", "SBIZ001A", "SBIZ009A"])]),
     (
         10,
         "Hệ thống",

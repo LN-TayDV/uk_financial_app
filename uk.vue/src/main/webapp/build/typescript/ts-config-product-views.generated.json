@@ -457,6 +457,18 @@
       "@view/sbiz/002/a": [
         "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/sbiz/002/a"
       ],
+      "@view/sbiz/003/a/*": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/sbiz/003/a/*"
+      ],
+      "@view/sbiz/003/a": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/sbiz/003/a"
+      ],
+      "@view/sbiz/004/a/*": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/sbiz/004/a/*"
+      ],
+      "@view/sbiz/004/a": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/sbiz/004/a"
+      ],
       "@view/sbiz/009/a/*": [
         "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/sbiz/009/a/*"
       ],

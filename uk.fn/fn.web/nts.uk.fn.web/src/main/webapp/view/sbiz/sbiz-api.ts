@@ -43,6 +43,14 @@ export interface SbizUnit {
     updatedAt: string;
 }
 
+export interface SbizCategory {
+    id: string;
+    code: string;
+    label: string;
+    provenance: SbizProvenance;
+    updatedAt: string;
+}
+
 export async function fetchBusiness(): Promise<SbizBusiness> {
     return sbizAjax('business');
 }
@@ -73,6 +81,18 @@ export async function saveUnit(row: Partial<SbizUnit>): Promise<SbizUnit> {
 
 export async function deleteUnit(id: string): Promise<{deleted: boolean}> {
     return sbizAjax('units/delete', {id});
+}
+
+export async function fetchCategories(): Promise<SbizCategory[]> {
+    return sbizAjax('categories');
+}
+
+export async function saveCategory(row: Partial<SbizCategory>): Promise<SbizCategory> {
+    return sbizAjax('categories/save', row);
+}
+
+export async function deleteCategory(id: string): Promise<{deleted: boolean}> {
+    return sbizAjax('categories/delete', {id});
 }
 
 /** Chuyển lỗi ajax/fetch thành chuỗi hiển thị — cùng shape formatRequestError (finance-formula-api.ts) */

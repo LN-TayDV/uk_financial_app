@@ -28,8 +28,10 @@ def test_seed_is_tagged_seed_demo_not_observed():
     assert store.getBusiness()["provenance"] == "SEED_DEMO"
     assert all(m["provenance"] == "SEED_DEMO" for m in store.listMaterials())
     assert all(u["provenance"] == "SEED_DEMO" for u in store.listUnits())
+    assert all(c["provenance"] == "SEED_DEMO" for c in store.listCategories())
     assert len(store.listMaterials()) == 3
     assert len(store.listUnits()) == 5
+    assert len(store.listCategories()) == 2
 
 
 def test_save_business_flips_provenance_to_user_observed():
@@ -73,6 +75,15 @@ def test_unit_crud():
     assert len(store.listUnits()) == 6
     assert store.deleteUnit(created["id"]) is True
     assert len(store.listUnits()) == 5
+
+
+def test_category_crud():
+    store = getSbiz()
+    created = store.saveCategory({"code": "dessert", "label": "Tráng miệng"})
+    assert created["id"] == "CAT003"
+    assert len(store.listCategories()) == 3
+    assert store.deleteCategory(created["id"]) is True
+    assert len(store.listCategories()) == 2
 
 
 def test_router_business_roundtrip():
