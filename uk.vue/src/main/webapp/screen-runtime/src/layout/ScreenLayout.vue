@@ -119,7 +119,14 @@ onMounted(() => {
 
     <ui-contents :fixed-height="fixedHeight">
       <div class="one-panel uk-app-screen-body">
-        <slot/>
+        <div class="uk-app-shell-grid">
+          <aside class="uk-app-shell-grid__notify">
+            <uk-notification-widget/>
+          </aside>
+          <div class="uk-app-shell-grid__content">
+            <slot/>
+          </div>
+        </div>
       </div>
     </ui-contents>
 

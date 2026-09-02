@@ -103,6 +103,7 @@ import type UiMasterLayout from '../vue-ui/src/vue/layout/UiMasterLayout.vue';
 import type UiMasterNotification from '../vue-ui/src/vue/layout/UiMasterNotification.vue';
 import type UiPgName from '../vue-ui/src/vue/layout/UiPgName.vue';
 import type UiScreenErrorPopup from '../vue-ui/src/vue/layout/UiScreenErrorPopup.vue';
+import type UkNotificationWidget from '../screen-runtime/src/layout/UkNotificationWidget.vue';
 
 type GlobalComponentsMap = {
     /** ScreenDialog — thay NtsDialog cho ntsModal */
@@ -307,6 +308,8 @@ type GlobalComponentsMap = {
     UiMasterNotification: typeof UiMasterNotification;
     UiPgName: typeof UiPgName;
     UiScreenErrorPopup: typeof UiScreenErrorPopup;
+    'uk-notification-widget': typeof UkNotificationWidget;
+    UkNotificationWidget: typeof UkNotificationWidget;
     vm: typeof UiMasterLayout;
     widget: typeof NtsWidget;
     'widget-content': typeof NtsWidgetContent;

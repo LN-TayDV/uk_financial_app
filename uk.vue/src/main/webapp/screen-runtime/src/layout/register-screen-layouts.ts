@@ -16,6 +16,7 @@ import AppTabbedDetailLayout from './AppTabbedDetailLayout.vue';
 import AppToolbarLayout from './AppToolbarLayout.vue';
 import AppWorkspaceLayout from './AppWorkspaceLayout.vue';
 import ScreenLayout from './ScreenLayout.vue';
+import UkNotificationWidget from './UkNotificationWidget.vue';
 import HeaderNavigationMenu from '../navigation/HeaderNavigationMenu.vue';
 import AppShellDialog from '../dialog/AppShellDialog.vue';
 import TableChartModal from '../dialog/TableChartModal.vue';
@@ -38,6 +39,7 @@ const LAYOUT_COMPONENTS = [
     [AppDashboardTile, 'app-dashboard-tile'],
     [AppFormLayout, 'app-form-layout'],
     [AppToolbarLayout, 'app-toolbar-layout'],
+    [UkNotificationWidget, 'uk-notification-widget'],
     [HeaderNavigationMenu, 'header-navigation-menu'],
     [AppShellDialog, 'app-shell-dialog'],
     [TableChartModal, 'table-chart-modal'],
