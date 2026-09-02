@@ -13,6 +13,18 @@ html.uk-vue-app .uk-app-shell-grid {
     overflow: hidden;
 }
 
+/*
+ * .widget-container (legacy KTG portal tile, _widget.scss) hard-codes width:470px + outer margin —
+ * fine for the old fixed-size demo/portal usage, wrong as a 12-column grid cell (leaves the rest of
+ * the cell blank). Any <widget> placed inside a grid we own (notification rail, dashboard grid)
+ * must stretch to fill its cell instead.
+ */
+html.uk-vue-app .uk-app-shell-grid .widget-container,
+html.uk-vue-app .app-dashboard__grid > .widget-container {
+    width: 100%;
+    margin: 0;
+}
+
 html.uk-vue-app .uk-app-shell-grid__notify {
     grid-column: span 2;
     min-height: 0;
@@ -20,6 +32,9 @@ html.uk-vue-app .uk-app-shell-grid__notify {
     overflow: hidden;
     display: flex;
     flex-direction: column;
+    /* chừa lề để border-radius của widget-container không bị ép sát mép cột */
+    padding: 2px 6px 2px 2px;
+    box-sizing: border-box;
 }
 
 html.uk-vue-app .uk-app-shell-grid__content {
@@ -44,14 +59,15 @@ html.uk-vue-app .uk-app-shell-grid__content {
     }
 }
 
-/* ── UkNotificationWidget ── */
+/* ── UkNotificationWidget — mỗi thông báo là 1 <widget> riêng, xếp chồng trong cột 2/12 ── */
 
 html.uk-vue-app .uk-notification-widget {
     flex: 1 1 auto;
     min-height: 0;
     display: flex;
     flex-direction: column;
-    overflow: hidden;
+    gap: var(--uk-app-gap-sm, 12px);
+    overflow-y: auto;
     position: sticky;
     top: 0;
 }
@@ -59,14 +75,18 @@ html.uk-vue-app .uk-notification-widget {
 @media (max-width: 960px) {
     html.uk-vue-app .uk-notification-widget {
         position: static;
-        max-height: 320px;
+        max-height: 480px;
     }
 }
 
-html.uk-vue-app .uk-notification-widget__title {
+html.uk-vue-app .uk-notification-widget__heading {
     display: flex;
     align-items: center;
     gap: 6px;
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--uk-app-text, #111827);
 }
 
 html.uk-vue-app .uk-notification-widget__count {
@@ -85,82 +105,43 @@ html.uk-vue-app .uk-notification-widget__count {
 }
 
 html.uk-vue-app .uk-notification-widget__empty {
+    margin: 0;
     padding: var(--uk-app-gap-sm, 12px);
     color: var(--uk-app-text-muted, #6b7280);
     font-size: 13px;
 }
 
-html.uk-vue-app .uk-notification-widget__list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: var(--uk-app-gap-sm, 12px);
-    overflow-y: auto;
-    min-height: 0;
-}
-
-html.uk-vue-app .uk-notification-widget__item {
-    border-radius: var(--uk-app-radius-lg, 8px);
-    padding: var(--uk-app-gap-sm, 12px);
-    border: 1px solid var(--uk-app-border, #e5e7eb);
-    background: var(--uk-app-surface, #fff);
-}
-
-html.uk-vue-app .uk-notification-widget__item-head {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-html.uk-vue-app .uk-notification-widget__dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 999px;
-    flex: 0 0 auto;
-    background: currentColor;
-}
-
-html.uk-vue-app .uk-notification-widget__item-title {
-    font-weight: 600;
-    font-size: 13px;
-}
-
 html.uk-vue-app .uk-notification-widget__item-message {
-    margin: 4px 0 0;
+    margin: 0;
+    padding: var(--uk-app-gap-sm, 12px);
     font-size: 12px;
     color: var(--uk-app-text-muted, #6b7280);
     line-height: 1.4;
 }
 
-html.uk-vue-app .uk-notification-widget__item--unread {
+html.uk-vue-app .uk-notification-widget__item--unread.widget-container {
     box-shadow: inset 3px 0 0 currentColor;
 }
 
-html.uk-vue-app .uk-notification-widget__item--critical,
-html.uk-vue-app .uk-notification-widget__item--error {
+html.uk-vue-app .uk-notification-widget__item--critical.widget-container,
+html.uk-vue-app .uk-notification-widget__item--error.widget-container {
     color: #9b1c1c;
-    background: #fdecec;
 }
 
-html.uk-vue-app .uk-notification-widget__item--warning {
+html.uk-vue-app .uk-notification-widget__item--warning.widget-container {
     color: #7a5b00;
-    background: #fff3cd;
 }
 
-html.uk-vue-app .uk-notification-widget__item--info {
+html.uk-vue-app .uk-notification-widget__item--info.widget-container {
     color: #1c4e9b;
-    background: #e8f1fd;
 }
 
-html.uk-vue-app .uk-notification-widget__item--success {
+html.uk-vue-app .uk-notification-widget__item--success.widget-container {
     color: #1e8e5a;
-    background: #e2f5ea;
 }
 
 html.uk-vue-app .uk-notification-widget__item-actions {
-    margin-top: 8px;
+    padding: 0 var(--uk-app-gap-sm, 12px) var(--uk-app-gap-sm, 12px);
     display: flex;
     gap: 12px;
 }

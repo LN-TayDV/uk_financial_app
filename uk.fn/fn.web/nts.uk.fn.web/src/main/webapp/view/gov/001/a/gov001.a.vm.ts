@@ -9,9 +9,9 @@
  * `navigateToScreenId('GOV001_A')` từ trước khi màn này bootstrap — xác nhận đúng screen ID.
  * Không có màn MAIN-GOV-02 — wizard chốt dải kỳ là tab trên chính màn này (SPEC §8 rule 8).
  */
-import {Bean, defineScreenRegistration, navigateToScreenId, ScreenModel} from '@common/screen';
+import {Bean, defineScreenRegistration, navigateToScreenId, publishNotification, resolveNotification, ScreenModel} from '@common/screen';
 import {getDialogService} from 'nts.uk.vue.web';
-import {computed, ref} from 'vue';
+import {computed, ref, watch} from 'vue';
 import {formatGovRequestError, governanceApi, type RealPeriodStatus} from './governance-api';
 
 export type Gov001ReadinessStatus = 'Đủ' | 'Stale' | 'Thiếu' | 'Trống';
@@ -254,9 +254,56 @@ export class Gov001A extends ScreenModel {
 
     mount(): void {
         void this.loadRealPeriods();
+        watch(
+            [this.realStatusLoading, this.realStatusError, this.hasRealBackendData, this.selectedPeriodId],
+            () => this.syncDataProvenanceNotification(),
+            {immediate: true},
+        );
+        publishNotification({
+            code: 'GOV_READINESS_MATRIX_MOCK',
+            severity: 'INFO',
+            title: 'Ma trận sẵn sàng đang là dữ liệu minh hoạ',
+            message: 'Ma trận sẵn sàng (BCTC/AR-AP/NH/WACC) hiện là dữ liệu minh hoạ cục bộ — chưa kết nối Trung tâm dữ liệu thật (thuộc phạm vi DATA-01, ngoài Phase 0 này).',
+            source: {module: 'gov', screen: 'GOV001_A', rule: 'GOV_READINESS_MATRIX_MOCK'},
+            persistent: true,
+            actionable: false,
+        });
     }
 
     destroy(): void {
+    }
+
+    /** 2 dải cảnh báo (loading/error/warn/ok) từ index.vue cũ → 1 notification ổn định theo kỳ */
+    private syncDataProvenanceNotification(): void {
+        if (this.realStatusLoading.value) return;
+        const periodId = this.selectedPeriodId.value;
+        if (this.realStatusError.value) {
+            publishNotification({
+                code: 'GOV_REAL_STATUS_FETCH_FAILED',
+                severity: 'ERROR',
+                title: 'Không tải được trạng thái chứng nhận thật',
+                message: `Không tải được trạng thái thật từ backend cho kỳ ${periodId}: ${this.realStatusError.value} — dữ liệu hiển thị có thể chưa đồng bộ.`,
+                source: {module: 'gov', screen: 'GOV001_A', rule: 'GOV_REAL_STATUS_FETCH_FAILED', entityId: periodId},
+                persistent: false,
+                actionable: false,
+            });
+            return;
+        }
+        resolveNotification('GOV_REAL_STATUS_FETCH_FAILED', periodId);
+        if (!this.hasRealBackendData.value) {
+            publishNotification({
+                code: 'GOV_PERIOD_NO_REAL_DATA',
+                severity: 'WARNING',
+                title: 'Kỳ chưa có dữ liệu thật',
+                message: `Kỳ ${periodId} chưa có dữ liệu trên InsightService (backend thật) — mọi thao tác Chốt/Mở lại cho kỳ này sẽ bị backend từ chối.`,
+                source: {module: 'gov', screen: 'GOV001_A', rule: 'GOV_PERIOD_NO_REAL_DATA', entityId: periodId},
+                persistent: false,
+                actionable: true,
+                action: {label: 'Xem', screenId: 'GOV001_A'},
+            });
+            return;
+        }
+        resolveNotification('GOV_PERIOD_NO_REAL_DATA', periodId);
     }
 
     setTab(tab: 'single' | 'wizard'): void {

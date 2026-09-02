@@ -69,14 +69,14 @@ watch(
             Kỳ {{ vm.kyHienTai }} · Trạng thái chốt số: {{ vm.certStatus }}
         </p>
 
-        <app-dashboard-layout :columns="4" :gap="16">
-            <app-dashboard-tile :span="4" class="home001-a-hero-tile">
+        <app-dashboard-layout :columns="12" :gap="16">
+            <widget :style="{gridColumn: 'span 12'}" class="home001-a-hero-tile">
                 <h1 class="home001-a-toolbar__question">
                     Doanh nghiệp đang ở đâu — việc nào cần chú ý trước?
                 </h1>
-            </app-dashboard-tile>
+            </widget>
 
-            <app-dashboard-tile :span="4" title="Việc cần làm trước">
+            <widget :style="{gridColumn: 'span 12'}" title="Việc cần làm trước">
                 <div class="home001-a-priority-grid">
                     <article v-for="p in vm.priorities" :key="p.id" class="home001-a-priority-card">
                         <span class="home001-a-priority-card__tag">{{ p.tag }}</span>
@@ -90,9 +90,9 @@ watch(
                         />
                     </article>
                 </div>
-            </app-dashboard-tile>
+            </widget>
 
-            <app-dashboard-tile :span="4" title="1 · Nhịp vận hành (Operating Pulse)">
+            <widget :style="{gridColumn: 'span 12'}" title="1 · Nhịp vận hành (Operating Pulse)">
                 <app-metric-strip-layout :columns="4">
                     <template #metrics>
                         <app-metric-card
@@ -114,9 +114,9 @@ watch(
                     message="Bấm vào thẻ để mở đúng màn nguồn (Dupont, Z-Score, Dự báo dòng tiền, Trung tâm dữ liệu)."
                     storage-key="home001-pulse-nav"
                 />
-            </app-dashboard-tile>
+            </widget>
 
-            <app-dashboard-tile :span="4" title="2 · Ưu tiên rủi ro (Radar rủi ro)">
+            <widget :style="{gridColumn: 'span 12'}" title="2 · Ưu tiên rủi ro (Radar rủi ro)">
                 <div class="home001-a-radar-grid">
                     <article v-for="r in vm.riskRadar" :key="r.id" :class="`home001-a-radar-card is-${r.tone}`">
                         <div class="home001-a-radar-card__code">{{ r.code }}</div>
@@ -131,9 +131,9 @@ watch(
                         <nts-button v-else :text="r.targetLabel" disabled title="Module chưa bootstrap — no-op"/>
                     </article>
                 </div>
-            </app-dashboard-tile>
+            </widget>
 
-            <app-dashboard-tile :span="4" title="3 · Chính sách chỉ huy → doanh nghiệp">
+            <widget :style="{gridColumn: 'span 12'}" title="3 · Chính sách chỉ huy → doanh nghiệp">
                 <div class="home001-a-g0-card">
                     <span class="home001-a-g0-card__channel">{{ vm.g0Channel }}</span>
                     <p class="home001-a-g0-card__message">{{ vm.g0Message }}</p>
@@ -147,9 +147,9 @@ watch(
                         title="Hub rủi ro đầu tư quốc gia đang ở chế độ thăm dò — chưa bật từ Trang chủ"
                     />
                 </div>
-            </app-dashboard-tile>
+            </widget>
 
-            <app-dashboard-tile :span="2" title="4 · Input Hub · đủ tín hiệu chưa?">
+            <widget :style="{gridColumn: 'span 6'}" title="4 · Input Hub · đủ tín hiệu chưa?">
                 <div class="home001-a-hub-grid">
                     <button
                         v-for="pack in vm.inputHubPacks"
@@ -162,9 +162,9 @@ watch(
                         <span>{{ pack.detail }}</span>
                     </button>
                 </div>
-            </app-dashboard-tile>
+            </widget>
 
-            <app-dashboard-tile :span="2" title="5 · Kế hoạch so với thực tế · neo chiến lược">
+            <widget :style="{gridColumn: 'span 6'}" title="5 · Kế hoạch so với thực tế · neo chiến lược">
                 <div class="uk-app-grid-host home001-a-plan-host">
                     <nts-t-grid :options="planGrid"/>
                 </div>
@@ -172,7 +172,7 @@ watch(
                     message="Minh hoạ mỏng — chưa có màn kế hoạch/ngân sách bootstrap để đọc số kế hoạch thật."
                     storage-key="home001-plan-teaser"
                 />
-            </app-dashboard-tile>
+            </widget>
         </app-dashboard-layout>
     </app-page-layout>
 </template>

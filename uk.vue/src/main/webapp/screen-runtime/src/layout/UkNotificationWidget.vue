@@ -1,6 +1,8 @@
 <script lang="ts" setup>
 /**
  * Global Notification Widget — cột 2/12 của mọi màn hình (xem ScreenLayout.vue).
+ * Dùng đúng component Widget có sẵn (nts.uk.vue.web) — mỗi notification là MỘT <widget> riêng
+ * (100 thông báo → 100 widget xếp chồng), không gộp chung vào 1 widget + list nội bộ.
  * Chỉ đọc notificationServiceState + gọi navigateToScreenId khi bấm [Xem] — không tự chứa
  * business rule; các module publish điều kiện của mình qua publishNotification().
  */
@@ -45,32 +47,28 @@ function onDismiss(n: UkNotification): void {
 </script>
 
 <template>
-    <widget class="uk-notification-widget" title="Thông báo">
-        <template #title>
-            <div class="uk-notification-widget__title">
-                <span>Thông báo</span>
-                <span v-if="unreadCount > 0" class="uk-notification-widget__count">{{ unreadCount }}</span>
-            </div>
-        </template>
+    <div class="uk-notification-widget">
+        <h3 class="uk-notification-widget__heading">
+            Thông báo
+            <span v-if="unreadCount > 0" class="uk-notification-widget__count">{{ unreadCount }}</span>
+        </h3>
 
-        <div v-if="visibleNotifications.length === 0" class="uk-notification-widget__empty">
-            Không có thông báo cần xử lý.
-        </div>
+        <widget v-if="visibleNotifications.length === 0" title="Thông báo">
+            <widget-content fixed>
+                <p class="uk-notification-widget__empty">Không có thông báo cần xử lý.</p>
+            </widget-content>
+        </widget>
 
-        <ul v-else class="uk-notification-widget__list">
-            <li
-                v-for="n in visibleNotifications"
-                :key="n.id"
-                class="uk-notification-widget__item"
-                :class="[
-                    `uk-notification-widget__item--${n.severity.toLowerCase()}`,
-                    {'uk-notification-widget__item--unread': !n.read},
-                ]"
-            >
-                <div class="uk-notification-widget__item-head">
-                    <span class="uk-notification-widget__dot" aria-hidden="true"/>
-                    <span class="uk-notification-widget__item-title">{{ n.title }}</span>
-                </div>
+        <widget
+            v-for="n in visibleNotifications"
+            :key="n.id"
+            :class="[
+                `uk-notification-widget__item--${n.severity.toLowerCase()}`,
+                {'uk-notification-widget__item--unread': !n.read},
+            ]"
+            :title="n.title"
+        >
+            <widget-content fixed>
                 <p class="uk-notification-widget__item-message">{{ n.message }}</p>
                 <div class="uk-notification-widget__item-actions">
                     <button
@@ -86,7 +84,7 @@ function onDismiss(n: UkNotification): void {
                         @click="onDismiss(n)"
                     >Bỏ qua</button>
                 </div>
-            </li>
-        </ul>
-    </widget>
+            </widget-content>
+        </widget>
+    </div>
 </template>
