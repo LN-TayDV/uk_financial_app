@@ -35,10 +35,15 @@ export interface HomePulseCard {
     sourceNote: string;
 }
 
-export interface HomeNotificationFeed {
+/**
+ * HOME architecture: 12-column Grid → 4 Group (span 3 mỗi Group, app-dashboard-tile có sẵn) →
+ * N Widget/Group (1 <widget> component/cảnh báo — KHÔNG gộp nhiều cảnh báo vào 1 widget chứa list).
+ * `widgets` đọc thẳng từ notificationServiceState (@common/screen) — không mảng giả lập.
+ */
+export interface HomeNotificationGroup {
     id: string;
     label: string;
-    items: UkNotification[];
+    widgets: UkNotification[];
 }
 
 export interface HomePlanActualRow {
@@ -180,12 +185,15 @@ export class Home001A extends ScreenModel {
     });
 
     /**
-     * Beat 3: Trung tâm cảnh báo — 4 cột feed thật, đọc trực tiếp notificationServiceState (cùng
-     * store cấp cho UkNotificationWidget ở cột 2/12 của mọi màn). KHÔNG tự tạo mảng cảnh báo giả
-     * lập ở đây — mỗi item là notification thật do màn nguồn publish (apar001/cf002/cfo002/gov001).
-     * Gom theo source.module vào 4 nhóm cố định; module nào chưa có sẽ hiện rỗng, không bịa số.
+     * Beat 3: Trung tâm cảnh báo — 4 Group cố định (span 3/12 mỗi Group), đọc trực tiếp
+     * notificationServiceState (cùng store cấp cho UkNotificationWidget ở cột 2/12 của mọi màn).
+     * KHÔNG tự tạo mảng cảnh báo giả lập ở đây — mỗi widget là notification thật do màn nguồn
+     * publish (apar001/cf002/cfo002/gov001). Gom theo source.module vào 4 Group cố định; module
+     * nào chưa có producer sẽ hiện Group rỗng (empty state), không bịa widget để lấp chỗ trống.
+     * Mỗi notification trong `widgets[]` render thành 1 <widget> riêng ở index.vue — KHÔNG gộp
+     * nhiều notification vào 1 widget chứa danh sách bên trong.
      */
-    readonly notificationFeeds = computed<HomeNotificationFeed[]>(() => {
+    readonly notificationFeeds = computed<HomeNotificationGroup[]>(() => {
         const groups: {id: string; label: string; modules: string[]}[] = [
             {id: 'apar', label: 'Công nợ', modules: ['apar']},
             {id: 'cf', label: 'Dòng tiền', modules: ['cf']},
@@ -198,7 +206,7 @@ export class Home001A extends ScreenModel {
         return groups.map((g) => ({
             id: g.id,
             label: g.label,
-            items: notificationServiceState.notifications
+            widgets: notificationServiceState.notifications
                 .filter((n) => !n.resolved && g.modules.includes(n.source.module))
                 .slice()
                 .sort((a, b) => severityOrder[a.severity] - severityOrder[b.severity] || b.timestamp - a.timestamp),

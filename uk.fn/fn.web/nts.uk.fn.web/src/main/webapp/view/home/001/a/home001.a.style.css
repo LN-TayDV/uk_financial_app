@@ -123,43 +123,30 @@
     color: var(--uk-app-text-muted, #6b7280);
 }
 
-.home001-a-feed-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
+/* Group (app-dashboard-tile, span 3) — chỉ chứa widgets[], không tự thành 1 notification */
+.home001-a-feed-group__widgets {
     display: flex;
     flex-direction: column;
     gap: var(--uk-app-gap-xs, 8px);
+    min-width: 0;
 }
 
-.home001-a-feed-item {
-    padding: 8px 10px;
-    border-left: 3px solid var(--uk-app-border, #d1d5db);
-    border-radius: 4px;
-    background: var(--uk-app-surface-subtle, #f7f7f7);
+/* Widget (1 <widget> component/cảnh báo) — severity forward qua class lên .widget-container */
+.home001-a-feed-widget.is-critical.widget-container,
+.home001-a-feed-widget.is-error.widget-container {
+    border-left: 3px solid #9b1c1c;
 }
 
-.home001-a-feed-item.is-critical,
-.home001-a-feed-item.is-error {
-    border-left-color: #9b1c1c;
+.home001-a-feed-widget.is-warning.widget-container {
+    border-left: 3px solid #c9a227;
 }
 
-.home001-a-feed-item.is-warning {
-    border-left-color: #c9a227;
+.home001-a-feed-widget.is-info.widget-container {
+    border-left: 3px solid #1c4e9b;
 }
 
-.home001-a-feed-item.is-info {
-    border-left-color: #1c4e9b;
-}
-
-.home001-a-feed-item.is-success {
-    border-left-color: #1e8e5a;
-}
-
-.home001-a-feed-item__title {
-    margin: 0;
-    font-size: 0.82rem;
-    font-weight: 600;
+.home001-a-feed-widget.is-success.widget-container {
+    border-left: 3px solid #1e8e5a;
 }
 
 .home001-a-feed-item__message {
@@ -256,6 +243,23 @@
     .home001-a-widget-row,
     .home001-a-hub-grid {
         grid-template-columns: 1fr;
+    }
+
+    /*
+     * Grid cells (top-level app-dashboard-layout AND nested rows like home001-a-widget-row) carry
+     * their desktop span as an inline style — AppDashboardTile binds :style="{gridColumn,gridRow}"
+     * which Vue/the browser serializes as the shorthand `grid-area: span 1 / span N`, NOT
+     * `grid-column`, so the selector must match that too. !important is required to beat the
+     * inline style either way — a plain class rule loses to it. Forcing every spanned cell to the
+     * full 12/12 makes it stack full-width instead of getting squeezed into N/12 of a narrow
+     * viewport (confirmed broken without this — cells stayed 4-across and unreadable).
+     */
+    .app-dashboard__grid > [style*="grid-column"],
+    .app-dashboard__grid > [style*="grid-area"],
+    .home001-a-widget-row > [style*="grid-column"],
+    .home001-a-widget-row > [style*="grid-area"] {
+        grid-column: span 12 !important;
+        grid-area: auto / span 12 !important;
     }
 }
 

@@ -120,23 +120,30 @@ watch(
             </widget>
 
             <h2 :style="{gridColumn: 'span 12'}" class="home001-a-feed-heading">
-                2 · Trung tâm cảnh báo — 4 luồng thông báo (nguồn thật từ notificationServiceState)
+                2 · Trung tâm cảnh báo — 4 Group × 3 cột, mỗi cảnh báo là 1 Widget riêng (nguồn thật
+                từ notificationServiceState, không gộp chung 1 widget)
             </h2>
-            <widget
-                v-for="feed in vm.notificationFeeds"
-                :key="feed.id"
-                :style="{gridColumn: 'span 3'}"
-                :title="feed.label"
+            <!--
+                Grid → Group → Widget (KHÔNG phải Grid → 1 mega-widget chứa notifications[]):
+                app-dashboard-tile = Group (span 3, đã có sẵn trong hệ thống, không tạo primitive mới)
+                <widget> = 1 widget/cảnh báo (đúng component dùng cho UkNotificationWidget ở cột 2/12)
+            -->
+            <app-dashboard-tile
+                v-for="group in vm.notificationFeeds"
+                :key="group.id"
+                :span="3"
+                :title="`${group.label} (${group.widgets.length})`"
+                class="home001-a-feed-group"
             >
-                <widget-content fixed>
-                    <p v-if="feed.items.length === 0" class="home001-a-feed-empty">Không có cảnh báo.</p>
-                    <ul v-else class="home001-a-feed-list">
-                        <li
-                            v-for="n in feed.items"
-                            :key="n.id"
-                            :class="`home001-a-feed-item is-${n.severity.toLowerCase()}`"
-                        >
-                            <p class="home001-a-feed-item__title">{{ n.title }}</p>
+                <div class="home001-a-feed-group__widgets">
+                    <p v-if="group.widgets.length === 0" class="home001-a-feed-empty">Không có cảnh báo.</p>
+                    <widget
+                        v-for="n in group.widgets"
+                        :key="n.id"
+                        :class="`home001-a-feed-widget is-${n.severity.toLowerCase()}`"
+                        :title="n.title"
+                    >
+                        <widget-content fixed>
                             <p class="home001-a-feed-item__message">{{ n.message }}</p>
                             <button
                                 v-if="n.actionable && n.action"
@@ -144,10 +151,10 @@ watch(
                                 type="button"
                                 @click="() => vm.goTo(n.action?.screenId)"
                             >Xem</button>
-                        </li>
-                    </ul>
-                </widget-content>
-            </widget>
+                        </widget-content>
+                    </widget>
+                </div>
+            </app-dashboard-tile>
 
             <widget :style="{gridColumn: 'span 12'}" title="3 · Chính sách chỉ huy → doanh nghiệp">
                 <div class="home001-a-g0-card">

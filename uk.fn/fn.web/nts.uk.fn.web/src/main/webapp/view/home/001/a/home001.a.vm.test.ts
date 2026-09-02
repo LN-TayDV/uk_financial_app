@@ -60,7 +60,7 @@ describe('HOME001_A — Trung tâm điều hành & Radar rủi ro', () => {
         // Không màn nguồn nào publish trong tiến trình test này (chạy tách biệt per-file) → rỗng thật,
         // không phải minh hoạ tĩnh — đúng contract "HOME không tự tạo fake notification".
         for (const f of feeds) {
-            assert.deepEqual(f.items, []);
+            assert.deepEqual(f.widgets, []);
         }
     });
 
