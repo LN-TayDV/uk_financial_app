@@ -9,3 +9,4 @@ DATABASES = {
 }
 PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
 INSIGHT_STORE_PATH = ""  # memory-only in tests
+SBIZ_STORE_PATH = ""  # memory-only in tests
