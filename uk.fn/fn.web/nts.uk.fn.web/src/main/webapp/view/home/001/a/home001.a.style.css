@@ -7,6 +7,17 @@
     box-sizing: border-box;
 }
 
+/*
+ * app-dashboard__grid's default (CSS Grid align-items:stretch) makes every cell sharing a row equal
+ * height — fine for the single-item span-12 rows on this screen, but stretches a Group with fewer
+ * widgets to match its tallest sibling, leaving large dead whitespace below its last widget. Scoped
+ * to this screen only (not the shared app-dashboard component default) since it only matters for
+ * the 4-Group row; the span-12 rows are unaffected either way (nothing to stretch against).
+ */
+.home001-a-dashboard .app-dashboard__grid {
+    align-items: start;
+}
+
 .home001-a-criteria-meta {
     margin: 0 0 4px;
     font-size: 0.88rem;

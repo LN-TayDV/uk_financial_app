@@ -69,7 +69,7 @@ watch(
             Kỳ {{ vm.kyHienTai }} · Trạng thái chốt số: {{ vm.certStatus }}
         </p>
 
-        <app-dashboard-layout :columns="12" :gap="16">
+        <app-dashboard-layout :columns="12" :gap="16" class="home001-a-dashboard">
             <widget :style="{gridColumn: 'span 12'}" class="home001-a-hero-tile">
                 <h1 class="home001-a-toolbar__question">
                     Doanh nghiệp đang ở đâu — việc nào cần chú ý trước?
