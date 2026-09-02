@@ -24,8 +24,21 @@ const REG = defineScreenRegistration({
     layout: {screenTitle: 'SBIZ — Nhà cung cấp & Kênh bán hàng'},
 });
 
-const ROW_H = 30;
+/**
+ * NOTE: the framework's declared TGrid theme default (`getDefaultBodyRowHeight()`) is 30px, but the
+ * actually-rendered row height for this grid (mixed editable/read-only columns) measured 39px via
+ * MCP/DOM inspection — using the declared default here under-allocates height and clips the last
+ * row behind a scrollbar. 40 is a safe rounded ceiling above the measured value, not the framework
+ * default.
+ */
+const ROW_H = 40;
 const HEADER_H = 40;
+const DESK_MIN = 3;
+const DESK_MAX = 20;
+
+function deskH(rowCount: number): number {
+    return ROW_H * Math.min(Math.max(rowCount, DESK_MIN), DESK_MAX) + HEADER_H;
+}
 
 @Bean(REG)
 export class Sbiz005A extends ScreenModel {
@@ -37,11 +50,10 @@ export class Sbiz005A extends ScreenModel {
 
     readonly suppliersGrid = computed(() => {
         const rows = this.suppliers;
-        const visibleRows = Math.min(Math.max(rows.length, 1), 15);
         return createTGridOptions({
             primaryKey: 'id',
             gridId: 'sbiz005-suppliers',
-            height: ROW_H * visibleRows + HEADER_H,
+            height: deskH(rows.length),
             columns: [
                 {key: 'name', headerText: 'Nhà cung cấp', width: 220, ntsControl: 'nameEditor',
                     onChange: async (_k, rowId, value) => this.editSupplier(String(rowId), 'name', value)},
@@ -63,11 +75,10 @@ export class Sbiz005A extends ScreenModel {
 
     readonly channelsGrid = computed(() => {
         const rows = this.channels;
-        const visibleRows = Math.min(Math.max(rows.length, 1), 15);
         return createTGridOptions({
             primaryKey: 'id',
             gridId: 'sbiz005-channels',
-            height: ROW_H * visibleRows + HEADER_H,
+            height: deskH(rows.length),
             columns: [
                 {key: 'name', headerText: 'Kênh bán hàng', width: 200, ntsControl: 'nameEditor',
                     onChange: async (_k, rowId, value) => this.editChannel(String(rowId), 'name', value)},

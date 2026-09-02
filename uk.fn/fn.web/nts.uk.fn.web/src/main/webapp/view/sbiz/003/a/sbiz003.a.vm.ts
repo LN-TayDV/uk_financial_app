@@ -25,8 +25,21 @@ const REG = defineScreenRegistration({
     layout: {screenTitle: 'SBIZ — Đơn vị & Danh mục'},
 });
 
-const ROW_H = 30;
+/**
+ * NOTE: the framework's declared TGrid theme default (`getDefaultBodyRowHeight()`) is 30px, but the
+ * actually-rendered row height for this grid (mixed editable/read-only columns) measured 39px via
+ * MCP/DOM inspection — using the declared default here under-allocates height and clips the last
+ * row behind a scrollbar. 40 is a safe rounded ceiling above the measured value, not the framework
+ * default.
+ */
+const ROW_H = 40;
 const HEADER_H = 40;
+const DESK_MIN = 3;
+const DESK_MAX = 20;
+
+function deskH(rowCount: number): number {
+    return ROW_H * Math.min(Math.max(rowCount, DESK_MIN), DESK_MAX) + HEADER_H;
+}
 
 @Bean(REG)
 export class Sbiz003A extends ScreenModel {
@@ -38,11 +51,10 @@ export class Sbiz003A extends ScreenModel {
 
     readonly unitsGrid = computed(() => {
         const rows = this.units;
-        const visibleRows = Math.min(Math.max(rows.length, 1), 15);
         return createTGridOptions({
             primaryKey: 'id',
             gridId: 'sbiz003-units',
-            height: ROW_H * visibleRows + HEADER_H,
+            height: deskH(rows.length),
             columns: [
                 {key: 'code', headerText: 'Mã đơn vị', width: 100, ntsControl: 'nameEditor',
                     onChange: async (_k, rowId, value) => this.editUnit(String(rowId), 'code', value)},
@@ -66,11 +78,10 @@ export class Sbiz003A extends ScreenModel {
 
     readonly categoriesGrid = computed(() => {
         const rows = this.categories;
-        const visibleRows = Math.min(Math.max(rows.length, 1), 15);
         return createTGridOptions({
             primaryKey: 'id',
             gridId: 'sbiz003-categories',
-            height: ROW_H * visibleRows + HEADER_H,
+            height: deskH(rows.length),
             columns: [
                 {key: 'code', headerText: 'Mã danh mục', width: 140, ntsControl: 'nameEditor',
                     onChange: async (_k, rowId, value) => this.editCategory(String(rowId), 'code', value)},

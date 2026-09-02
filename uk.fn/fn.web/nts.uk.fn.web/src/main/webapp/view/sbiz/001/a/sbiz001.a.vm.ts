@@ -26,7 +26,15 @@ const REG = defineScreenRegistration({
     layout: {screenTitle: 'SBIZ — Sản phẩm & chi phí'},
 });
 
-const ROW_H = 30;
+/**
+ * NOTE: the framework's declared TGrid theme default (`getDefaultBodyRowHeight()`) is 30px, but the
+ * actually-rendered row height for this grid (mixed editable/read-only columns) measured 39px via
+ * MCP/DOM inspection (found while reviewing sbiz/003-005/a, which copied this constant) — 40 is a
+ * safe rounded ceiling above the measured value, not the framework default. With only 1 seeded row
+ * this under-sizing was never visibly cramped here, but it will clip the last row once more
+ * products are added.
+ */
+const ROW_H = 40;
 const HEADER_H = 40;
 const MAX_ROWS = 15;
 
