@@ -29,9 +29,13 @@ def test_seed_is_tagged_seed_demo_not_observed():
     assert all(m["provenance"] == "SEED_DEMO" for m in store.listMaterials())
     assert all(u["provenance"] == "SEED_DEMO" for u in store.listUnits())
     assert all(c["provenance"] == "SEED_DEMO" for c in store.listCategories())
+    assert all(s["provenance"] == "SEED_DEMO" for s in store.listSuppliers())
+    assert all(c["provenance"] == "SEED_DEMO" for c in store.listChannels())
     assert len(store.listMaterials()) == 3
     assert len(store.listUnits()) == 5
     assert len(store.listCategories()) == 2
+    assert len(store.listSuppliers()) == 1
+    assert len(store.listChannels()) == 1
 
 
 def test_save_business_flips_provenance_to_user_observed():
@@ -84,6 +88,24 @@ def test_category_crud():
     assert len(store.listCategories()) == 3
     assert store.deleteCategory(created["id"]) is True
     assert len(store.listCategories()) == 2
+
+
+def test_supplier_crud():
+    store = getSbiz()
+    created = store.saveSupplier({"name": "Cơ sở bún Minh Tâm", "paymentTerms": "7 ngày", "leadTimeDays": 1})
+    assert created["id"] == "SUP002"
+    assert len(store.listSuppliers()) == 2
+    assert store.deleteSupplier(created["id"]) is True
+    assert len(store.listSuppliers()) == 1
+
+
+def test_channel_crud():
+    store = getSbiz()
+    created = store.saveChannel({"name": "Giao hàng", "type": "delivery"})
+    assert created["id"] == "CH002"
+    assert len(store.listChannels()) == 2
+    assert store.deleteChannel(created["id"]) is True
+    assert len(store.listChannels()) == 1
 
 
 def test_router_business_roundtrip():

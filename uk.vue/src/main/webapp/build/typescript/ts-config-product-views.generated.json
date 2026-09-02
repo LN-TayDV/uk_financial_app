@@ -469,6 +469,12 @@
       "@view/sbiz/004/a": [
         "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/sbiz/004/a"
       ],
+      "@view/sbiz/005/a/*": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/sbiz/005/a/*"
+      ],
+      "@view/sbiz/005/a": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/sbiz/005/a"
+      ],
       "@view/sbiz/009/a/*": [
         "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/sbiz/009/a/*"
       ],

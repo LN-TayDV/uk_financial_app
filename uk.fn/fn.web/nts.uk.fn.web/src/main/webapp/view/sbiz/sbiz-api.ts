@@ -51,6 +51,23 @@ export interface SbizCategory {
     updatedAt: string;
 }
 
+export interface SbizSupplier {
+    id: string;
+    name: string;
+    paymentTerms: string;
+    leadTimeDays: number;
+    provenance: SbizProvenance;
+    updatedAt: string;
+}
+
+export interface SbizChannel {
+    id: string;
+    name: string;
+    type: string;
+    provenance: SbizProvenance;
+    updatedAt: string;
+}
+
 export async function fetchBusiness(): Promise<SbizBusiness> {
     return sbizAjax('business');
 }
@@ -93,6 +110,30 @@ export async function saveCategory(row: Partial<SbizCategory>): Promise<SbizCate
 
 export async function deleteCategory(id: string): Promise<{deleted: boolean}> {
     return sbizAjax('categories/delete', {id});
+}
+
+export async function fetchSuppliers(): Promise<SbizSupplier[]> {
+    return sbizAjax('suppliers');
+}
+
+export async function saveSupplier(row: Partial<SbizSupplier>): Promise<SbizSupplier> {
+    return sbizAjax('suppliers/save', row);
+}
+
+export async function deleteSupplier(id: string): Promise<{deleted: boolean}> {
+    return sbizAjax('suppliers/delete', {id});
+}
+
+export async function fetchChannels(): Promise<SbizChannel[]> {
+    return sbizAjax('channels');
+}
+
+export async function saveChannel(row: Partial<SbizChannel>): Promise<SbizChannel> {
+    return sbizAjax('channels/save', row);
+}
+
+export async function deleteChannel(id: string): Promise<{deleted: boolean}> {
+    return sbizAjax('channels/delete', {id});
 }
 
 /** Chuyển lỗi ajax/fetch thành chuỗi hiển thị — cùng shape formatRequestError (finance-formula-api.ts) */

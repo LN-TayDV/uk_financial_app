@@ -7,13 +7,15 @@ repo outside the empty accounts stub, so this follows the established convention
 introducing a first-of-its-kind DB migration path for a single new module.
 
 Scope (Part 12 of the Small Business master prompt — SETTINGS only, no cost/price/transaction
-fields here): Business identity, Material master, Unit master, Category lookup. Product master
-already has a real, shipped, tested owner (SBIZ001A, `sbiz/001/a`) — deliberately not duplicated
-or split apart here; see SMALL_BUSINESS_IMPLEMENTATION_PROGRESS.md for the reasoning.
+fields here): Business identity, Material master, Unit master, Category lookup, Supplier/Channel
+directory. Product master already has a real, shipped, tested owner (SBIZ001A, `sbiz/001/a`) —
+deliberately not duplicated or split apart here; see SMALL_BUSINESS_IMPLEMENTATION_PROGRESS.md for
+the reasoning.
 
-Collections here are consumed by three separate screens per SMALL_BUSINESS_SCREEN_BY_SCREEN_SPEC.md's
-authoritative numbering (A01/A02/A04) — one store, three FE screens, not one store per screen:
-SBIZ002A (business only), SBIZ003A (units + categories), SBIZ004A (materials).
+Collections here are consumed by four separate screens per SMALL_BUSINESS_SCREEN_BY_SCREEN_SPEC.md's
+authoritative numbering (A01/A02/A04/A05) — one store, four FE screens, not one store per screen:
+SBIZ002A (business only), SBIZ003A (units + categories), SBIZ004A (materials), SBIZ005A
+(suppliers + channels).
 """
 from __future__ import annotations
 
@@ -67,6 +69,8 @@ class SbizStore:
         self.materials: dict[str, dict[str, Any]] = {}
         self.units: dict[str, dict[str, Any]] = {}
         self.categories: dict[str, dict[str, Any]] = {}
+        self.suppliers: dict[str, dict[str, Any]] = {}
+        self.channels: dict[str, dict[str, Any]] = {}
         loaded = False
         if self.persist_enabled and self.persist_path and self.persist_path.exists():
             try:
@@ -93,6 +97,8 @@ class SbizStore:
         self.materials.clear()
         self.units.clear()
         self.categories.clear()
+        self.suppliers.clear()
+        self.channels.clear()
         self._seed()
         self._persist()
         return self.storeStatus()
@@ -214,6 +220,73 @@ class SbizStore:
             self._persist()
         return existed
 
+    # ── Supplier directory ──────────────────────────────────────────────
+    def listSuppliers(self) -> list[dict[str, Any]]:
+        return [deepcopy(s) for s in sorted(self.suppliers.values(), key=lambda r: r["id"])]
+
+    def saveSupplier(self, row: dict[str, Any]) -> dict[str, Any]:
+        rid = row.get("id")
+        if rid and rid in self.suppliers:
+            existing = self.suppliers[rid]
+            for k in ("name", "paymentTerms", "leadTimeDays"):
+                if k in row and row[k] is not None:
+                    existing[k] = row[k]
+            existing["provenance"] = "USER_OBSERVED"
+            existing["updatedAt"] = _nowIso()
+            self._persist()
+            return deepcopy(existing)
+        new_id = _newId("SUP", self.suppliers)
+        rec = {
+            "id": new_id,
+            "name": row.get("name", ""),
+            "paymentTerms": row.get("paymentTerms", ""),
+            "leadTimeDays": float(row.get("leadTimeDays") or 0),
+            "provenance": "USER_OBSERVED",
+            "updatedAt": _nowIso(),
+        }
+        self.suppliers[new_id] = rec
+        self._persist()
+        return deepcopy(rec)
+
+    def deleteSupplier(self, supplier_id: str) -> bool:
+        existed = self.suppliers.pop(supplier_id, None) is not None
+        if existed:
+            self._persist()
+        return existed
+
+    # ── Sales channel directory ─────────────────────────────────────────
+    def listChannels(self) -> list[dict[str, Any]]:
+        return [deepcopy(c) for c in sorted(self.channels.values(), key=lambda r: r["id"])]
+
+    def saveChannel(self, row: dict[str, Any]) -> dict[str, Any]:
+        rid = row.get("id")
+        if rid and rid in self.channels:
+            existing = self.channels[rid]
+            for k in ("name", "type"):
+                if k in row and row[k] is not None:
+                    existing[k] = row[k]
+            existing["provenance"] = "USER_OBSERVED"
+            existing["updatedAt"] = _nowIso()
+            self._persist()
+            return deepcopy(existing)
+        new_id = _newId("CH", self.channels)
+        rec = {
+            "id": new_id,
+            "name": row.get("name", ""),
+            "type": row.get("type", ""),
+            "provenance": "USER_OBSERVED",
+            "updatedAt": _nowIso(),
+        }
+        self.channels[new_id] = rec
+        self._persist()
+        return deepcopy(rec)
+
+    def deleteChannel(self, channel_id: str) -> bool:
+        existed = self.channels.pop(channel_id, None) is not None
+        if existed:
+            self._persist()
+        return existed
+
     # ── seed (SEED_DEMO, explicit — never presented as USER_OBSERVED) ─────
     def _seed(self) -> None:
         self.business = {
@@ -240,6 +313,12 @@ class SbizStore:
             "CAT001": {"id": "CAT001", "code": "food", "label": "Thực phẩm", "provenance": "SEED_DEMO", "updatedAt": _nowIso()},
             "CAT002": {"id": "CAT002", "code": "beverage", "label": "Đồ uống", "provenance": "SEED_DEMO", "updatedAt": _nowIso()},
         }
+        self.suppliers = {
+            "SUP001": {"id": "SUP001", "name": "Chợ đầu mối Hoà Bình", "paymentTerms": "Trả ngay", "leadTimeDays": 0.0, "provenance": "SEED_DEMO", "updatedAt": _nowIso()},
+        }
+        self.channels = {
+            "CH001": {"id": "CH001", "name": "Bán tại quán", "type": "dine-in", "provenance": "SEED_DEMO", "updatedAt": _nowIso()},
+        }
 
     # ── persist ──────────────────────────────────────────────────────────
     def _persist(self) -> None:
@@ -262,6 +341,8 @@ class SbizStore:
         self.materials = {m["id"]: m for m in snap.get("materials") or []}
         self.units = {u["id"]: u for u in snap.get("units") or []}
         self.categories = {c["id"]: c for c in snap.get("categories") or []}
+        self.suppliers = {s["id"]: s for s in snap.get("suppliers") or []}
+        self.channels = {c["id"]: c for c in snap.get("channels") or []}
         return True
 
     def _toSnapshot(self) -> dict[str, Any]:
@@ -270,4 +351,6 @@ class SbizStore:
             "materials": [deepcopy(m) for m in self.materials.values()],
             "units": [deepcopy(u) for u in self.units.values()],
             "categories": [deepcopy(c) for c in self.categories.values()],
+            "suppliers": [deepcopy(s) for s in self.suppliers.values()],
+            "channels": [deepcopy(c) for c in self.channels.values()],
         }

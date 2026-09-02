@@ -46,6 +46,19 @@ class CategoryBody(Schema):
     label: str | None = None
 
 
+class SupplierBody(Schema):
+    id: str | None = None
+    name: str | None = None
+    paymentTerms: str | None = None
+    leadTimeDays: float | None = None
+
+
+class ChannelBody(Schema):
+    id: str | None = None
+    name: str | None = None
+    type: str | None = None
+
+
 class IdBody(Schema):
     id: str
 
@@ -94,6 +107,30 @@ def _mount(r: Router) -> None:
     @r.post("/categories/delete")
     def deleteCategory(request, body: IdBody):
         return {"deleted": getSbiz().deleteCategory(body.id)}
+
+    @r.post("/suppliers")
+    def listSuppliers(request):
+        return getSbiz().listSuppliers()
+
+    @r.post("/suppliers/save")
+    def saveSupplier(request, body: SupplierBody = SupplierBody()):  # noqa: B008
+        return getSbiz().saveSupplier(body.dict(exclude_none=True))
+
+    @r.post("/suppliers/delete")
+    def deleteSupplier(request, body: IdBody):
+        return {"deleted": getSbiz().deleteSupplier(body.id)}
+
+    @r.post("/channels")
+    def listChannels(request):
+        return getSbiz().listChannels()
+
+    @r.post("/channels/save")
+    def saveChannel(request, body: ChannelBody = ChannelBody()):  # noqa: B008
+        return getSbiz().saveChannel(body.dict(exclude_none=True))
+
+    @r.post("/channels/delete")
+    def deleteChannel(request, body: IdBody):
+        return {"deleted": getSbiz().deleteChannel(body.id)}
 
     @r.post("/store/status")
     def storeStatus(request):

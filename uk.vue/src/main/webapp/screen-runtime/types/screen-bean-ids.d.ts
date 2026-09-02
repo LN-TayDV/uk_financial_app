@@ -77,6 +77,7 @@ declare global {
         'SBIZ002_A': import('@view/sbiz/002/a/sbiz002.a.vm').Sbiz002A;
         'SBIZ003_A': import('@view/sbiz/003/a/sbiz003.a.vm').Sbiz003A;
         'SBIZ004_A': import('@view/sbiz/004/a/sbiz004.a.vm').Sbiz004A;
+        'SBIZ005_A': import('@view/sbiz/005/a/sbiz005.a.vm').Sbiz005A;
         'SBIZ009_A': import('@view/sbiz/009/a/sbiz009.a.vm').Sbiz009A;
         'SYS101_A': import('@view/sys/101/a/sys101.a.vm').Sys101A;
         'SYS102_A': import('@view/sys/102/a/sys102.a.vm').Sys102A;

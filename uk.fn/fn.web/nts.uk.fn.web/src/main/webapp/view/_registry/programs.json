@@ -331,6 +331,12 @@
       "pPath": "/view/sbiz/004/a"
     },
     {
+      "programId": "SBIZ005A",
+      "webAppId": "fn",
+      "path": "sbiz/005/a",
+      "pPath": "/view/sbiz/005/a"
+    },
+    {
       "programId": "APAR001A",
       "webAppId": "fn",
       "path": "apar/001/a",
