@@ -101,10 +101,10 @@ watch(
 
 <template>
     <app-page-layout align="start" class="cfo005-a-page">
-        <p class="cfo005-a-provenance-note">
+        <nts-help-button class="cfo005-a-provenance-help" position="right center">
             {{ formulaProvenanceNote('SGR (#146)') }}
             <span v-if="vm.beSgrNote"> — {{ vm.beSgrNote }}</span>
-        </p>
+        </nts-help-button>
         <template #actions>
             <div class="fn-actions fn-actions--halves">
                 <div class="fn-actions__main">

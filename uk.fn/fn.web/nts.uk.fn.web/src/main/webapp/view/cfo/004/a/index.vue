@@ -94,11 +94,11 @@ watch(
 
 <template>
     <app-page-layout align="start" class="cfo004-a-page">
-        <p class="cfo004-a-provenance-note">
+        <nts-help-button class="cfo004-a-provenance-help" position="right center">
             {{ formulaProvenanceNote('WACC/FCFE/DFL/DCL (#88 #166 #395 #93)') }}
             <span v-if="vm.beWcNote"> — {{ vm.beWcNote }}</span>
             <span v-if="vm.beLeverageNote"> — {{ vm.beLeverageNote }}</span>
-        </p>
+        </nts-help-button>
         <template #actions>
             <div class="fn-actions fn-actions--halves">
                 <div class="fn-actions__main">

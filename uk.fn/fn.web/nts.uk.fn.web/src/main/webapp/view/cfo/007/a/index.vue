@@ -86,10 +86,10 @@ watch(
 
 <template>
     <app-page-layout class="cfo007-a-page">
-        <p class="cfo007-a-provenance-note">
+        <nts-help-button class="cfo007-a-provenance-help" position="right center">
             {{ formulaProvenanceNote('ROE (#30) · DSO (#17)') }}
             <span v-if="vm.beMetricsNote"> — {{ vm.beMetricsNote }}</span>
-        </p>
+        </nts-help-button>
         <template #actions>
             <div class="fn-actions fn-actions--hub">
                 <div class="fn-actions__main">

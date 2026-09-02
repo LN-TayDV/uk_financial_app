@@ -6,10 +6,10 @@ const vm = getModel('CFO101_A');
 
 <template>
     <app-page-layout align="start" class="cfo101-a-page">
-        <p class="cfo101-a-provenance-note">
+        <nts-help-button class="cfo101-a-provenance-help" position="right center">
             {{ formulaProvenanceNote('Hamada unlever/relever (#89 #90)') }}
             <span v-if="vm.beHamadaNote"> — {{ vm.beHamadaNote }}</span>
-        </p>
+        </nts-help-button>
         <template #actions>
             <div class="fn-actions fn-actions--halves">
                 <div class="fn-actions__main">

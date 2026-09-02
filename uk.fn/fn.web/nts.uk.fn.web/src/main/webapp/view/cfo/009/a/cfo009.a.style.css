@@ -139,11 +139,7 @@
     gap: var(--uk-app-gap-xs, 8px);
 }
 
-.cfo009-a-provenance-note {
-    margin: 0;
-    padding: 6px 10px;
-    border-radius: 6px;
-    font-size: 0.78rem;
-    background: #fef3c7;
-    color: #92400e;
+.cfo009-a-provenance-help {
+    display: inline-flex;
+    margin: 0 0 4px;
 }

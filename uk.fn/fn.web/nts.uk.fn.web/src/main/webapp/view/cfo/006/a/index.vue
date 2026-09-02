@@ -62,10 +62,10 @@ watch(
 
 <template>
     <app-page-layout align="start" class="cfo006-a-page">
-        <p class="cfo006-a-provenance-note">
+        <nts-help-button class="cfo006-a-provenance-help" position="right center">
             {{ formulaProvenanceNote('WACC (#88)') }}
             <span v-if="vm.beWaccNote"> — {{ vm.beWaccNote }}</span>
-        </p>
+        </nts-help-button>
         <app-form-layout class="cfo006-a-form">
             <p v-if="vm.errorMessage" class="cfo006-a-error">{{ vm.errorMessage }}</p>
             <p v-if="vm.vuotNguongTapTrung" class="cfo006-a-banner cfo006-a-banner--warn">

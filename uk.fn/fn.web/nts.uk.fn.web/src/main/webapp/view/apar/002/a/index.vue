@@ -213,10 +213,10 @@ watch(
 
 <template>
     <app-page-layout align="start" class="apar002-a-page">
-        <p class="apar002-a-provenance-note">
+        <nts-help-button class="apar002-a-provenance-help" position="right center">
             {{ formulaProvenanceNote('DPO turnover (#19)') }}
             <span v-if="vm.beDpoNote"> — {{ vm.beDpoNote }}</span>
-        </p>
+        </nts-help-button>
         <template #actions>
             <div class="fn-actions fn-actions--halves">
                 <div class="fn-actions__main">

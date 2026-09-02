@@ -9,10 +9,10 @@ const explainOpen = ref(false);
 
 <template>
     <app-page-layout align="start" class="cfo009-a-page">
-        <p class="cfo009-a-provenance-note">
+        <nts-help-button class="cfo009-a-provenance-help" position="right center">
             {{ formulaProvenanceNote('Gordon Growth (#53)') }}
             <span v-if="vm.beGordonNote"> — {{ vm.beGordonNote }}</span>
-        </p>
+        </nts-help-button>
         <template #actions>
             <div class="fn-actions fn-actions--halves">
                 <div class="fn-actions__main">

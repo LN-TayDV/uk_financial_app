@@ -116,11 +116,11 @@ function fmtPercentPoints(n: number, digits = 1): string {
 
 <template>
     <app-page-layout align="start" class="cfo001-a-page">
-        <p class="cfo001-a-provenance-note">
+        <nts-help-button class="cfo001-a-provenance-help" position="right center">
             {{ formulaProvenanceNote('ROE (#30) · WACC (#88)') }}
             <span v-if="vm.beRoeNote"> — {{ vm.beRoeNote }}</span>
             <span v-if="vm.beWaccNote"> — {{ vm.beWaccNote }}</span>
-        </p>
+        </nts-help-button>
         <app-shell-dialog v-model="explainOpen" :width="560" title="Giải thích chỉ số Dupont">
             <div class="cfo001-a-explain">
                 <section class="cfo001-a-explain__block">

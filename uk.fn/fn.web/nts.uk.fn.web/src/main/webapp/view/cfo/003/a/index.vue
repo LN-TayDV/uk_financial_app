@@ -215,10 +215,10 @@ watch(
 
 <template>
     <app-page-layout align="start" class="cfo003-a-page" scroll-host>
-        <p class="cfo003-a-provenance-note">
+        <nts-help-button class="cfo003-a-provenance-help" position="right center">
             {{ formulaProvenanceNote('NPV/IRR/MIRR/PI (#62 #63 #64 #65 #67)') }}
             <span v-if="vm.beBudgetNote"> — {{ vm.beBudgetNote }}</span>
-        </p>
+        </nts-help-button>
         <app-shell-dialog v-model="explainOpen" :width="560" title="Giải thích WACC &amp; NPV">
             <div class="cfo003-a-explain">
                 <section class="cfo003-a-explain__block">

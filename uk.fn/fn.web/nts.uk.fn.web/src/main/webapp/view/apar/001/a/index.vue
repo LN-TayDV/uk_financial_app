@@ -138,10 +138,10 @@ watch(
 
 <template>
     <app-page-layout align="start" class="apar001-a-page">
-        <p class="apar001-a-provenance-note">
+        <nts-help-button class="apar001-a-provenance-help" position="right center">
             {{ formulaProvenanceNote('DSO turnover (#17)') }}
             <span v-if="vm.beDsoNote"> — {{ vm.beDsoNote }}</span>
-        </p>
+        </nts-help-button>
         <template #actions>
             <div class="fn-actions fn-actions--halves">
                 <div class="fn-actions__main">

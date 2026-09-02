@@ -24,10 +24,10 @@ function vungClass(vung: string): string {
 
 <template>
     <app-page-layout align="start" class="cfo002-a-page">
-        <p class="cfo002-a-provenance-note">
+        <nts-help-button class="cfo002-a-provenance-help" position="right center">
             {{ formulaProvenanceNote('Merton PD (#261)') }}
             <span v-if="vm.beMertonNote"> — {{ vm.beMertonNote }}</span>
-        </p>
+        </nts-help-button>
         <app-shell-dialog v-model="explainOpen" :width="560" title="Giải thích chỉ số Z-Score">
             <div class="cfo002-a-explain">
                 <section class="cfo002-a-explain__block">

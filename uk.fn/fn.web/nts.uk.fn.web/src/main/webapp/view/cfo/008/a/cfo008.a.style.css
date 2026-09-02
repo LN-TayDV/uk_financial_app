@@ -133,11 +133,7 @@
     margin: 0 0 6px;
 }
 
-.cfo008-a-provenance-note {
-    margin: 0;
-    padding: 6px 10px;
-    border-radius: 6px;
-    font-size: 0.78rem;
-    background: #fef3c7;
-    color: #92400e;
+.cfo008-a-provenance-help {
+    display: inline-flex;
+    margin: 0 0 4px;
 }
