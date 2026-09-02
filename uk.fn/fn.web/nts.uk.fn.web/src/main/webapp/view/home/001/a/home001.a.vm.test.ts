@@ -52,19 +52,16 @@ describe('HOME001_A — Trung tâm điều hành & Radar rủi ro', () => {
         assert.equal(readiness?.targetScreenId, 'DATA001_A');
     });
 
-    it('Risk Radar — R2 (đòn bẩy) và R3 (distress) trỏ đúng CFO-02, R1 (thanh khoản) trỏ CF-02', () => {
+    it('notificationFeeds — 4 cột cố định (Công nợ/Dòng tiền/CFO/Dữ liệu), đọc thật từ notificationServiceState, không mảng giả lập', () => {
         const vm = new Home001A();
-        const r2 = vm.riskRadar.value.find((r) => r.id === 'r2');
-        assert.equal(r2?.targetScreenId, 'CFO002_A');
-        assert.equal(r2?.tone, 'warn');
-
-        const r1 = vm.riskRadar.value.find((r) => r.id === 'r1');
-        assert.equal(r1?.targetScreenId, 'CF002_A');
-
-        // R4 (công nợ APAR) chưa bootstrap — no target, minh hoạ tĩnh
-        const r4 = vm.riskRadar.value.find((r) => r.id === 'r4');
-        assert.equal(r4?.targetScreenId, undefined);
-        assert.equal(r4?.tone, 'danger');
+        const feeds = vm.notificationFeeds.value;
+        assert.equal(feeds.length, 4);
+        assert.deepEqual(feeds.map((f) => f.id), ['apar', 'cf', 'cfo', 'data']);
+        // Không màn nguồn nào publish trong tiến trình test này (chạy tách biệt per-file) → rỗng thật,
+        // không phải minh hoạ tĩnh — đúng contract "HOME không tự tạo fake notification".
+        for (const f of feeds) {
+            assert.deepEqual(f.items, []);
+        }
     });
 
     it('goTo — screenId hợp lệ không throw (giữ nguyên contract navigateToScreenId cho môi trường không có window thật)', () => {

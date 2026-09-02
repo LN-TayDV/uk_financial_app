@@ -93,44 +93,60 @@ watch(
             </widget>
 
             <widget :style="{gridColumn: 'span 12'}" title="1 · Nhịp vận hành (Operating Pulse)">
-                <app-metric-strip-layout :columns="4">
-                    <template #metrics>
-                        <app-metric-card
-                            v-for="c in vm.pulseCards"
-                            :key="c.id"
-                            :delta="c.delta"
-                            :label="c.label"
-                            :tone="c.tone"
-                            :value="c.value"
-                            class="home001-a-pulse-card"
-                            role="button"
-                            tabindex="0"
-                            @click="() => vm.goTo(c.targetScreenId)"
-                            @keyup.enter="() => vm.goTo(c.targetScreenId)"
-                        />
-                    </template>
-                </app-metric-strip-layout>
+                <div class="home001-a-widget-row">
+                    <widget
+                        v-for="c in vm.pulseCards"
+                        :key="c.id"
+                        :class="`home001-a-pulse-widget is-${c.tone}`"
+                        :style="{gridColumn: 'span 3'}"
+                        :title="c.label"
+                    >
+                        <widget-content fixed>
+                            <button
+                                class="home001-a-pulse-widget__body"
+                                type="button"
+                                @click="() => vm.goTo(c.targetScreenId)"
+                            >
+                                <strong class="home001-a-pulse-widget__value">{{ c.value }}</strong>
+                                <span v-if="c.delta" class="home001-a-pulse-widget__delta">{{ c.delta }}</span>
+                            </button>
+                        </widget-content>
+                    </widget>
+                </div>
                 <ui-notification
                     message="Bấm vào thẻ để mở đúng màn nguồn (Dupont, Z-Score, Dự báo dòng tiền, Trung tâm dữ liệu)."
                     storage-key="home001-pulse-nav"
                 />
             </widget>
 
-            <widget :style="{gridColumn: 'span 12'}" title="2 · Ưu tiên rủi ro (Radar rủi ro)">
-                <div class="home001-a-radar-grid">
-                    <article v-for="r in vm.riskRadar" :key="r.id" :class="`home001-a-radar-card is-${r.tone}`">
-                        <div class="home001-a-radar-card__code">{{ r.code }}</div>
-                        <h3 class="home001-a-radar-card__title">{{ r.title }}</h3>
-                        <p class="home001-a-radar-card__detail">{{ r.detail }}</p>
-                        <p class="home001-a-radar-card__source">{{ r.sourceNote }}</p>
-                        <nts-button
-                            v-if="r.targetScreenId"
-                            :text="r.targetLabel"
-                            @click="() => vm.goTo(r.targetScreenId)"
-                        />
-                        <nts-button v-else :text="r.targetLabel" disabled title="Module chưa bootstrap — no-op"/>
-                    </article>
-                </div>
+            <h2 :style="{gridColumn: 'span 12'}" class="home001-a-feed-heading">
+                2 · Trung tâm cảnh báo — 4 luồng thông báo (nguồn thật từ notificationServiceState)
+            </h2>
+            <widget
+                v-for="feed in vm.notificationFeeds"
+                :key="feed.id"
+                :style="{gridColumn: 'span 3'}"
+                :title="feed.label"
+            >
+                <widget-content fixed>
+                    <p v-if="feed.items.length === 0" class="home001-a-feed-empty">Không có cảnh báo.</p>
+                    <ul v-else class="home001-a-feed-list">
+                        <li
+                            v-for="n in feed.items"
+                            :key="n.id"
+                            :class="`home001-a-feed-item is-${n.severity.toLowerCase()}`"
+                        >
+                            <p class="home001-a-feed-item__title">{{ n.title }}</p>
+                            <p class="home001-a-feed-item__message">{{ n.message }}</p>
+                            <button
+                                v-if="n.actionable && n.action"
+                                class="home001-a-feed-item__link"
+                                type="button"
+                                @click="() => vm.goTo(n.action?.screenId)"
+                            >Xem</button>
+                        </li>
+                    </ul>
+                </widget-content>
             </widget>
 
             <widget :style="{gridColumn: 'span 12'}" title="3 · Chính sách chỉ huy → doanh nghiệp">

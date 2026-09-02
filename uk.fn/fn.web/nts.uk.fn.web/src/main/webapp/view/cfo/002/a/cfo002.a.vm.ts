@@ -12,8 +12,8 @@
  * nhầm "An toàn". Ngưỡng Covenant PHẢI khớp `fn-cfo-102` (SET-CFO-02): ICR min≥3,0, Nợ/EBITDA
  * max≤3,5, DSCR min≥1,25; LGD 35% (Vietcombank — NH chính, đồng bộ `fn-cfo-103`).
  */
-import {Bean, defineScreenRegistration, navigateToScreenId, ScreenModel} from '@common/screen';
-import {computed, ref} from 'vue';
+import {Bean, defineScreenRegistration, navigateToScreenId, publishNotification, resolveNotification, ScreenModel} from '@common/screen';
+import {computed, ref, watch} from 'vue';
 import {formatRequestError, postFormulaEvaluate,} from '../../../func/001/a/finance-formulas/utils/finance-formula-api';
 
 export type Cfo002Tab = 'zscore' | 'covenant';
@@ -201,9 +201,49 @@ export class Cfo002A extends ScreenModel {
 
     mount(): void {
         void this.refreshMertonPdFromFormula261();
+        watch([this.vungRuiRo, this.zHienTai], () => this.syncZScoreNotification(), {immediate: true});
+        watch(this.dscrHeadroom, () => this.syncCovenantNotification(), {immediate: true});
     }
 
     destroy(): void {
+    }
+
+    /** Z″ đã tính sẵn (vungOf) nhưng trước đây chỉ hiện badge tại chỗ — publish để HOME/nơi khác thấy được */
+    private syncZScoreNotification(): void {
+        const vung = this.vungRuiRo.value;
+        if (vung === 'An toàn') {
+            resolveNotification('CFO_ZSCORE_DISTRESS_ZONE');
+            return;
+        }
+        publishNotification({
+            code: 'CFO_ZSCORE_DISTRESS_ZONE',
+            severity: vung === 'Nguy hiểm' ? 'CRITICAL' : 'WARNING',
+            title: `Z″ vùng ${vung}`,
+            message: `Z″ hiện tại ${this.zHienTai.value.z.toFixed(2)} — dưới ngưỡng an toàn 2,90.`,
+            source: {module: 'cfo', screen: 'CFO002_A', rule: 'CFO_ZSCORE_DISTRESS_ZONE'},
+            persistent: false,
+            actionable: true,
+            action: {label: 'Xem', screenId: 'CFO002_A'},
+        });
+    }
+
+    /** DSCR headroom đã tính sẵn nhưng chưa từng cảnh báo khi hẹp dần — publish giống Z-Score */
+    private syncCovenantNotification(): void {
+        const headroom = this.dscrHeadroom.value;
+        if (headroom >= 20) {
+            resolveNotification('CFO_COVENANT_HEADROOM_NARROW');
+            return;
+        }
+        publishNotification({
+            code: 'CFO_COVENANT_HEADROOM_NARROW',
+            severity: headroom < 0 ? 'CRITICAL' : 'WARNING',
+            title: headroom < 0 ? 'Đã vi phạm covenant DSCR' : 'Sát cam kết vay (DSCR)',
+            message: `DSCR ${this.dscrHienTai.value.toFixed(2)} lần (tối thiểu ${this.dscrToiThieu.toFixed(2)}) — dư địa còn ~${headroom.toFixed(1)}%.`,
+            source: {module: 'cfo', screen: 'CFO002_A', rule: 'CFO_COVENANT_HEADROOM_NARROW'},
+            persistent: false,
+            actionable: true,
+            action: {label: 'Xem', screenId: 'CFO002_A'},
+        });
     }
 
     /** #261 mertonDefaultProbability(distanceToDefault) = N(-DD). Z″ không evaluate #256/#257. */

@@ -8,12 +8,12 @@
  * khác), có ghi rõ file nguồn từng mục. APAR-01 (R4) đã bootstrap → navigate thật. G0 (chính
  * sách chỉ huy vĩ mô — SIIF) vẫn prototype → giữ teaser tĩnh, không navigate.
  */
-import {Bean, defineScreenRegistration, navigateToScreenId, ScreenModel} from '@common/screen';
+import {Bean, defineScreenRegistration, navigateToScreenId, notificationServiceState, ScreenModel} from '@common/screen';
+import type {UkNotification} from '@common/screen';
 import {computed, ref} from 'vue';
 import {formatRequestError, postFormulaEvaluate,} from '../../../func/001/a/finance-formulas/utils/finance-formula-api';
 
 export type HomeMetricTone = 'neutral' | 'up' | 'down' | 'warn';
-export type HomeRiskTone = 'ok' | 'warn' | 'danger';
 export type HomeHubPackStatus = 'ok' | 'warn' | 'off' | 'bad';
 
 export interface HomePriorityItem {
@@ -35,15 +35,10 @@ export interface HomePulseCard {
     sourceNote: string;
 }
 
-export interface HomeRiskLamp {
-    id: string; // R1..R4
-    code: string;
-    title: string;
-    detail: string;
-    tone: HomeRiskTone;
-    sourceNote: string;
-    targetScreenId?: string;
-    targetLabel?: string;
+export interface HomeNotificationFeed {
+    id: string;
+    label: string;
+    items: UkNotification[];
 }
 
 export interface HomePlanActualRow {
@@ -184,49 +179,31 @@ export class Home001A extends ScreenModel {
         ];
     });
 
-    // ----- Beat 3: Risk Radar R1–R4 (đèn tệ nhất lên trước) -----
-    readonly riskRadar = ref<HomeRiskLamp[]>([
-        {
-            id: 'r4',
-            code: 'R4 · VỐN LƯU ĐỘNG',
-            title: 'Công nợ xấu nhanh',
-            detail: '45% phải thu quá hạn (minh hoạ) · khách lớn tập trung — tín hiệu đang nuốt tăng trưởng.',
-            tone: 'danger',
-            sourceNote: 'Nguồn: APAR-01 (Phase 0 mock)',
-            targetScreenId: 'APAR001_A',
-            targetLabel: 'Mở công nợ (APAR-01)',
-        },
-        {
-            id: 'r2',
-            code: 'R2 · ĐÒN BẨY',
-            title: 'Sát cam kết vay',
-            detail: `DSCR ${CFO02_DSCR_HIEN_TAI.toFixed(2)} lần (tối thiểu ${CFO02_DSCR_TOI_THIEU.toFixed(2)}) — dư địa còn ~${CFO02_DSCR_HEADROOM.toFixed(1)}%, chưa vi phạm nhưng hẹp dần.`,
-            tone: 'warn',
-            sourceNote: 'Nguồn: CFO-02 · tab Covenant',
-            targetScreenId: 'CFO002_A',
-            targetLabel: 'Xem Covenant (CFO-02)',
-        },
-        {
-            id: 'r1',
-            code: 'R1 · THANH KHOẢN',
-            title: 'Dự báo có tuần chạm ngưỡng',
-            detail: `Kịch bản Cơ sở: số dư chạm đáy ${CF02_DAY_THAP_NHAT.toFixed(1)} tỷ tại ${CF02_TUAN_CHAM_NGUONG} (dưới ngưỡng an toàn ${CF02_NGUONG_AN_TOAN.toFixed(1)} tỷ). Chưa khóa phiên bản — cảnh báo E2 chưa chính thức phát.`,
-            tone: 'warn',
-            sourceNote: 'Nguồn: CF-02 · 13 tuần, kịch bản Cơ sở',
-            targetScreenId: 'CF002_A',
-            targetLabel: 'Xem dự báo (CF-02)',
-        },
-        {
-            id: 'r3',
-            code: 'R3 · DISTRESS',
-            title: `Z″ vùng ${CFO02_VUNG}`,
-            detail: `Z″ hiện tại ${CFO02_Z_HIEN_TAI.toFixed(2)} — dưới ngưỡng an toàn 2,90, giảm liên tục nhiều quý liền.`,
-            tone: 'warn',
-            sourceNote: 'Nguồn: CFO-02 · tab Z-Score',
-            targetScreenId: 'CFO002_A',
-            targetLabel: 'Xem Z-Score (CFO-02)',
-        },
-    ]);
+    /**
+     * Beat 3: Trung tâm cảnh báo — 4 cột feed thật, đọc trực tiếp notificationServiceState (cùng
+     * store cấp cho UkNotificationWidget ở cột 2/12 của mọi màn). KHÔNG tự tạo mảng cảnh báo giả
+     * lập ở đây — mỗi item là notification thật do màn nguồn publish (apar001/cf002/cfo002/gov001).
+     * Gom theo source.module vào 4 nhóm cố định; module nào chưa có sẽ hiện rỗng, không bịa số.
+     */
+    readonly notificationFeeds = computed<HomeNotificationFeed[]>(() => {
+        const groups: {id: string; label: string; modules: string[]}[] = [
+            {id: 'apar', label: 'Công nợ', modules: ['apar']},
+            {id: 'cf', label: 'Dòng tiền', modules: ['cf']},
+            {id: 'cfo', label: 'Rủi ro tài chính (CFO)', modules: ['cfo']},
+            {id: 'data', label: 'Dữ liệu & Tuân thủ', modules: ['gov', 'data', 'sys']},
+        ];
+        const severityOrder: Record<UkNotification['severity'], number> = {
+            CRITICAL: 0, ERROR: 1, WARNING: 2, INFO: 3, SUCCESS: 4,
+        };
+        return groups.map((g) => ({
+            id: g.id,
+            label: g.label,
+            items: notificationServiceState.notifications
+                .filter((n) => !n.resolved && g.modules.includes(n.source.module))
+                .slice()
+                .sort((a, b) => severityOrder[a.severity] - severityOrder[b.severity] || b.timestamp - a.timestamp),
+        }));
+    });
 
     // ----- Beat 4: G0 transmission (teaser mỏng — chưa có module macro bootstrap) -----
     readonly g0Channel = 'Kênh A · tín dụng · độ chắc soft · trễ 1–2 quý';

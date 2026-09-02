@@ -20,7 +20,8 @@ html.uk-vue-app .uk-app-shell-grid {
  * must stretch to fill its cell instead.
  */
 html.uk-vue-app .uk-app-shell-grid .widget-container,
-html.uk-vue-app .app-dashboard__grid > .widget-container {
+html.uk-vue-app .app-dashboard__grid > .widget-container,
+html.uk-vue-app [class$="-widget-row"] > .widget-container {
     width: 100%;
     margin: 0;
 }
