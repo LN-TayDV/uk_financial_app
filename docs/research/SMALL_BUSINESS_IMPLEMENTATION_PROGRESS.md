@@ -20,92 +20,133 @@ Decision. Load-bearing rules restated from that prompt (do not re-litigate these
   auto-rendered.
 - Provenance taxonomy (SEED_DEMO/USER_OBSERVED/...) — no silent fake-data fallback ever.
 
+**Authoritative screen numbering**: `docs/research/SMALL_BUSINESS_SCREEN_BY_SCREEN_SPEC.md`
+(1863 lines, all 37 screens, group A–O). Always check this doc's numbering table (§1) BEFORE
+creating a new `SBIZ0NNA` screen — the coarser `SMALL_BUSINESS_SCREEN_MAPPING.md` doc is
+superseded by it and got this session's own numbering wrong once already (see "Errors" below).
+
 ## Current Phase
-**Phase A: done** (HOME's Grid→Group→Widget architecture + global notification shell — see the
-Global Notification Widget work below, separate from SBIZ but a prerequisite the master prompt
-required first). **Phase B: in progress.**
+**Phase A: done.** **Phase B (Settings): Group A (Business Settings, A01–A05) done this session.**
+Next: Group B (Recipe/BOM, B01–B02).
 
-## Phase B (Settings) — done this session
-- **Backend**: `func/app/sbiz/sbiz_app_service.py` (`SbizStore`) — a JSON-file-snapshot singleton
-  matching this codebase's one proven persistence pattern (`InsightService`), **not** Django ORM
-  (confirmed zero real ORM models exist anywhere in this repo). Owns `business` (profile),
-  `materials` (master), `units` (master) — no Product master yet (see Next Task). Provenance
-  flips SEED_DEMO→USER_OBSERVED per write. `func/ws/sbiz/sbiz_web_service.py` — Ninja router,
-  mounted at both `/api/v1/sbiz` and the legacy-compat `ctx/func/sbiz` path the FE actually calls.
-  9 tests in `uk.core/tests/test_sbiz_api.py`, full `uk.core` suite green (0 regressions).
-- **Frontend**: `view/sbiz/sbiz-api.ts` (ajax client, mirrors `finance-formula-api.ts`) +
-  **`SBIZ002A`** at `sbiz/002/a` — "Cài đặt: Doanh nghiệp, Nguyên liệu & Đơn vị". Business-profile
-  form + 2 editable `nts-t-grid`s (Materials, Units), all round-tripping through the real backend.
-  Registered in `programs.json`, wired into the existing "Doanh nghiệp nhỏ → Kinh tế vi mô" nav
-  group (now 3 items: SBIZ002A, SBIZ001A, SBIZ009A).
-- **Routing-convention finding (reusable for every future SBIZ/uk.fn Ninja router)**: this
-  codebase's FE `ajax()` helper **always sends POST**, regardless of read/write semantics — same
-  convention as `insight_web_service.py` (every route there is `@r.post`, including pure reads,
-  via a default-instance Pydantic body). My first pass declared REST-style `GET`/`POST` pairs on
-  the same path (`GET /materials` list vs `POST /materials` save) — the GET handler was
-  unreachable from the FE, so "list" calls silently landed on the "save" handler with an empty
-  body → 422 Unprocessable Entity. Fixed by making every route POST-only with one distinct path
-  per action (`/materials` = read, `/materials/save` = write, `/materials/delete` = delete).
-  **Apply this convention from the start for Phase C's routers — don't rediscover it.**
-- MCP-verified live: seed rows render (3 materials, 5 units, business profile), "Thêm nguyên liệu"
-  round-trips through the real backend and the new row shows "Đã nhập (USER_OBSERVED)", nav shows
-  all 3 items under Doanh nghiệp nhỏ, `sbiz/001/a` unaffected, zero new console errors after the
-  routing fix.
-- **Dev-server gotcha re-confirmed**: `npm run uk -- build` (no flags) short-circuits before
-  rebuilding `dist-runtime/common.bundle.js` if layer-3 (per-screen prod-entry) fails for ANY
-  screen — and layer-3 has a **pre-existing, unrelated** failure on `cbm/000-006/101` +
-  `sbiz/009` (`sbiz-kpi-strip.vue: インライン style は Vite ビルドを使用してください`, not caused by
-  this session's work, not yet fixed). Use `npm run uk -- build --bundle --force` to rebuild just
-  the shared runtime bundle without being blocked by that unrelated failure. Also: `npm run dev`'s
-  own startup codegen can leave `routing-graph.generated.ts` newer than the last `common.bundle.js`
-  build — if a brand-new screen throws `"[Bean] path ... chưa có trong routing catalog"` even
-  though `programs.json`/`sync` look right, it means the bundle is stale relative to the routing
-  graph — rebuild with `--bundle --force`, then a real `location.reload()` (SPA soft-nav reuses
-  the already-imported ES module, so a plain re-navigate isn't enough to pick up a new bundle).
+## Phase B, Group A — done this session
+Five screens, one shared backend store (`SbizStore` — JSON-file-snapshot singleton, same pattern
+as `InsightService`, not Django ORM — confirmed zero real ORM models exist anywhere in this repo):
 
-## Next Task (Phase B continuation, then Phase C)
-1. Add **Product master** to `SbizStore`/`sbiz_web_service.py` (name/category/defaultUnitCode —
-   master data only, no cost) — this is the other half of the Screen Mapping doc's `SBIZ002A` row
-   ("Material + Product + Recipe/BOM entry"); this session shipped Material+Unit only, Product+BOM
-   deferred. Decide whether it lives on the same `sbiz/002/a` screen (adds a 3rd grid) or a new
-   `sbiz/003/a` — check `SMALL_BUSINESS_SCREEN_BY_SCREEN_SPEC.md`'s numbering scheme first.
-2. Recipe/BOM entry (product↔material qty lines) — genuinely new, no existing precedent.
-3. Then Phase C proper: Fixed-cost/Variable-cost line-item entry, Sales entry, Production/batch
-   entry — per the Screen Mapping doc's `SBIZ003A/004A/005A`.
-4. Known pre-existing gap, not yet reconciled: `sbiz/001/a`'s product rows (name/FC/price/VC) are
-   narrower than `SMALL_BUSINESS_SCREEN_BY_SCREEN_SPEC.md`'s fuller field list — reconcile once
-   Product master (step 1) exists, since `sbiz/001/a` itself mixes Settings-shaped product identity
-   with Input-Data-shaped cost/price (a scope conflict with the master prompt's Phase B/C split
-   that pre-dates this session's stricter reading of "no transaction data in Settings" — flag to
-   the user before restructuring an already-shipped, tested screen).
+| Screen | Program ID | Route | Owns |
+|---|---|---|---|
+| A01 Business Profile | `SBIZ002A` | `sbiz/002/a` | `business` (single record) |
+| A02 Unit/Category Settings | `SBIZ003A` | `sbiz/003/a` | `units`, `categories` |
+| A03 Product Master | `SBIZ001A` (pre-existing) | `sbiz/001/a` | localStorage, out of scope this session |
+| A04 Material Master | `SBIZ004A` | `sbiz/004/a` | `materials` |
+| A05 Supplier/Channel | `SBIZ005A` | `sbiz/005/a` | `suppliers`, `channels` |
+
+Backend: `func/app/sbiz/sbiz_app_service.py` (`SbizStore`) + `func/ws/sbiz/sbiz_web_service.py`
+(Ninja router, mounted at `/api/v1/sbiz` and the legacy-compat `ctx/func/sbiz` the FE actually
+calls). 12 tests in `uk.core/tests/test_sbiz_api.py`, full `uk.core` suite green throughout.
+Frontend: `view/sbiz/sbiz-api.ts` (ajax client, mirrors `finance-formula-api.ts`). All 4 new
+screens (`SBIZ002A/003A/004A/005A`) wired into the existing "Doanh nghiệp nhỏ → Kinh tế vi mô" nav
+group, in spec order, before the pre-existing `SBIZ001A`/`SBIZ009A`. MCP-verified live: every grid
+renders its seeded rows, an edit round-trips through the real backend and flips provenance to
+`USER_OBSERVED`, nav shows all 6 items in order, `sbiz/001/a` unaffected.
+
+## Errors this session (read before repeating any of these)
+
+1. **Numbering conflict, caught and fixed mid-session**: the first pass built ONE combined screen
+   (`SBIZ002A` = Business + Material + Unit) before reading
+   `SMALL_BUSINESS_SCREEN_BY_SCREEN_SPEC.md`'s numbering table closely — that doc reserves
+   `SBIZ002A`/`SBIZ003A`/`SBIZ004A` for three DIFFERENT screens (A01/A02/A04). Caught before
+   `SBIZ003A`/`004A` were built (which would have collided), fixed by splitting the combined
+   screen apart. **Always check the numbering table in that spec doc's §1 before assigning a new
+   `SBIZ0NNA` id** — do not re-derive numbering from the coarser `SMALL_BUSINESS_SCREEN_MAPPING.md`.
+
+2. **Ninja routing convention** (from the previous session pass, still true): this codebase's FE
+   `ajax()` helper **always sends POST**, regardless of read/write semantics — same convention as
+   `insight_web_service.py` (every route is `@r.post`, reads use a default-instance Pydantic body).
+   Never declare a `GET`/`POST` pair on the same path — the GET handler is unreachable from the FE.
+   One POST-only path per action (`/materials` = read, `/materials/save` = write).
+
+3. **PowerShell `Get-Content -Raw | Set-Content -Encoding utf8` corrupts Vietnamese text.** Used
+   once mid-session to touch a file for Django's autoreloader and it mojibake'd every non-ASCII
+   character (`—` → `â€"`, box-drawing `─` → `â"€`) because `Get-Content` without an explicit
+   `-Encoding utf8` reads the wrong codepage on Windows. Recovered via `git checkout --` (the file
+   was already committed) + re-applying the intended edit through the Edit tool instead. **Never
+   use PowerShell `Get-Content`/`Set-Content` to touch a UTF-8 file with non-ASCII content** — use
+   `touch` (Bash) or the Edit tool for a no-op/trivial change instead.
+
+4. **Two dev-server staleness traps, both re-encountered this session (documented previously, but
+   worth restating since they bit again on the *second* new-screen batch, not just the first)**:
+   - **New screen directory created after the FE dev-proxy started** → Vite's `@view/*` alias list
+     (computed once at proxy startup from the screen registry) doesn't include it →
+     `Failed to resolve import "@view/sbiz/00N/a/..."`. Fix: kill the `dev-proxy.cjs` process
+     (`netstat -ano | grep :8085` → the node PID, NOT its parent → `Stop-Process -Force`) and
+     `npm run dev` again from `uk.vue/src/main/webapp`. A plain rebuild is not enough — the
+     alias list is resolved at process boot, not per-request.
+   - **`npm run uk -- build` (no flags) rebuilds `common.bundle.js` in the SAME pass its later
+     "screens" layer (per-screen prod-entry) fails on** — and that layer has a **pre-existing,
+     unrelated** failure on `cbm/000-006/101` + `sbiz/009`
+     (`sbiz-kpi-strip.vue: インライン style は Vite ビルドを使用してください`). Use
+     `npm run uk -- build --bundle --force` to rebuild just the runtime bundle without being
+     gated on that unrelated failure. After rebuilding, a plain SPA re-navigate is NOT enough to
+     see the new bundle (the already-imported ES module is reused) — force a real
+     `location.reload()`.
+
+5. **New backend NEW — a local `.sbiz-store.json` (gitignored, dev-only) written by an EARLIER
+   session/turn before a new collection was added will silently keep that collection empty
+   forever** — `_loadFromDisk()` returns `True` as soon as `business`/`materials`/`units` are
+   present, so it never falls through to `_seed()`, and `snap.get("categories") or []` on an old
+   snapshot is just `[]`. Symptom: a brand-new grid (e.g. Categories, Suppliers, Channels) renders
+   with headers but zero rows, even though the Python seed code clearly has rows, and the backend
+   endpoint returns `200 OK` with an empty list (not an error — easy to miss). Fix: delete
+   `uk.core/.sbiz-store.json` (safe — gitignored, dev-only) and trigger one more Django autoreload
+   (`touch` a `.py` file in `func/app/sbiz/` or `func/ws/sbiz/`) so `_seed()` runs fresh. **Any
+   future session adding a new top-level collection to `SbizStore` should expect this and check
+   for it immediately** rather than assuming the new code is broken.
+
+## Next Task (Phase B, Group B, then Phase C)
+1. **Group B — Recipe/BOM** (`SMALL_BUSINESS_SCREEN_BY_SCREEN_SPEC.md` §5): B01 Recipe (BOM) Entry
+   → `SBIZ006A`/`sbiz/006/a` (master-detail: product picker + BOM line grid, `materialId`/qty/unit,
+   positive-qty + no-duplicate-material validation) — genuinely new, no existing precedent. B02 BOM
+   Cost Rollup → `SBIZ007A`/`sbiz/007/a` (reads B01 + A04 material costs, Σ qty×unitCost, no direct
+   input fields of its own).
+2. **A03 extension** (not yet done, flagged as a real gap): `sbiz/001/a`'s `SbizProduct` type is
+   missing `code`/`category`/`active`/`unit` fields the spec's A03 entry requires — spec says
+   **"Yes — extend, do not replace"**. This is real, shipped, tested code on localStorage (not the
+   new backend) — extending it is in scope for Group A/B but was not done this session; do it
+   before or alongside B01, since B01 needs a real product↔unit reference.
+3. Then Phase C proper: Fixed-cost/Variable-cost line-item entry (`SBIZ008A`, C01), Sales entry,
+   Production/batch entry — see the spec doc's §3 summary table for the remaining Group C–D ids.
 
 ## Screens Completed
-- SBIZ001A — `sbiz/001/a` — Product cost settings (pre-existing, localStorage-backed, out of scope
-  this session; known scope tension with the master prompt's Settings/Input-Data split, see above).
-- SBIZ002A — `sbiz/002/a` — **new this session.** Business/Material/Unit settings, backend-persisted.
-- SBIZ009A — `sbiz/009/a` — Break-even analysis (pre-existing, unchanged this session).
+- SBIZ001A — `sbiz/001/a` — Product cost settings (pre-existing, localStorage-backed; needs the A03
+  extension above).
+- SBIZ002A — `sbiz/002/a` — Business Profile (A01). New this session.
+- SBIZ003A — `sbiz/003/a` — Unit of Measure & Category Settings (A02). New this session.
+- SBIZ004A — `sbiz/004/a` — Material Master (A04). New this session.
+- SBIZ005A — `sbiz/005/a` — Supplier/Channel Settings (A05). New this session.
+- SBIZ009A — `sbiz/009/a` — Break-even analysis (pre-existing, unchanged).
 
 ## Backend Completed
-- `func/app/sbiz/` + `func/ws/sbiz/` — new this session (see above). Formula Registry: no new
-  formulas needed for Settings (pure master data, no calculation).
+- `func/app/sbiz/` + `func/ws/sbiz/` — `SbizStore` now owns 6 collections: `business`, `materials`,
+  `units`, `categories`, `suppliers`, `channels`. Formula Registry: no new formulas needed for
+  Settings (pure master data, no calculation).
 
 ## Tests
-- `uk.core/tests/test_sbiz_api.py` — 9 tests, all passing.
-- Full `uk.core` pytest suite — green, 0 regressions, both before and after the routing-convention
-  fix.
-- VM regression suite baseline is now **43/45** (not 42/45 as this doc's previous revision said) —
-  a separate HOME rewrite earlier this session fixed the `home/001/a` VM test; the 2 remaining
-  known-unrelated failures are `cf/102/a` and `cf/103/a`. No new VM test was added for `sbiz002.a`
-  this session (not yet written — consider adding one next session, matching `sbiz001.a.vm.test.ts`'s
-  shape: lifecycle, seed provenance, edit-flips-provenance, add/remove row).
+- `uk.core/tests/test_sbiz_api.py` — 12 tests, all passing.
+- Full `uk.core` pytest suite — green, 0 regressions, checked after every slice this session.
+- VM regression suite baseline: **43/45** (2 known-unrelated failures: `cf/102/a`, `cf/103/a`). No
+  new VM tests added for the 4 new SBIZ screens this session — consider adding them next session,
+  matching `sbiz001.a.vm.test.ts`'s shape (lifecycle, seed provenance, edit-flips-provenance,
+  add/remove row).
 
 ## Blockers
-None architectural. The `sbiz-kpi-strip.vue` inline-style build failure (pre-existing, affects
-`cbm/*` + `sbiz/009` in the prod-entry layer-3 build only, not the dev server) is a known nuisance
-for the full `npm run uk -- build` pipeline — not fixed this session, workaround documented above.
+None architectural. The `sbiz-kpi-strip.vue` inline-style build failure (pre-existing, layer-3
+prod-entry only, not the dev server) remains unfixed — workaround documented above (§4).
 
 ## Resume Instruction
-Continue Phase B per "Next Task" above (Product master → Recipe/BOM → Phase C entry screens), one
-vertical slice per commit, MCP/browser-verified before each commit — per the master prompt's "no
-DONE without browser evidence" rule. Do not ask the user to continue; only stop for a genuine
-irreversible-conflict/data-loss/security/unresolvable-ambiguity blocker.
+Continue Phase B Group B per "Next Task" above (A03 extension → B01 Recipe/BOM → B02 Cost Rollup →
+Phase C), one vertical slice per commit, MCP/browser-verified before each commit — per the master
+prompt's "no DONE without browser evidence" rule. Read `SMALL_BUSINESS_SCREEN_BY_SCREEN_SPEC.md`'s
+relevant `## N. Group X` section in full before building each screen — it has the exact field
+list, validation rules, and dependency graph already worked out. Do not ask the user to continue;
+only stop for a genuine irreversible-conflict/data-loss/security/unresolvable-ambiguity blocker.
