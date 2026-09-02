@@ -23,6 +23,7 @@ import {
 } from 'nts.uk.vue.web';
 
 import { ntsModal } from '../../dialog/screen-modal-service';
+import { registerScreenDialogService } from '../../dialog/register-screen-dialog-service';
 import { getModel } from '../view-model/screen-vm-registry';
 import { mountScreen } from './mount-screen';
 import { wireSoftNavigation } from '../../navigation/soft-navigation';
@@ -79,6 +80,10 @@ export function ensureCommonSyncBootstrap(): void {
     registerScreenGlobals();
     registerNtsUkGlobals();
     installScreenSoftNavigation();
+    // T-002 (docs/research/system_audit/16_STATE_MANAGEMENT_AUDIT.md): registerScreenDialogService()
+    // existed but was never called anywhere in the production bootstrap chain — getDialogService()
+    // threw "DialogService is not registered" for any of the 85 fleet-wide call sites. Idempotent.
+    registerScreenDialogService();
 }
 
 /** Phần async cần chờ trước mount — i18n, theme, constraint cache */

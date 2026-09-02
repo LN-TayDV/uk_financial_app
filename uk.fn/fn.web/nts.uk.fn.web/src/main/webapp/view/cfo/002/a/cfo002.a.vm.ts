@@ -208,7 +208,12 @@ export class Cfo002A extends ScreenModel {
     destroy(): void {
     }
 
-    /** Z″ đã tính sẵn (vungOf) nhưng trước đây chỉ hiện badge tại chỗ — publish để HOME/nơi khác thấy được */
+    /**
+     * T-001 (docs/research/system_audit/ALERT_TRUST_FINAL.md): zHienTai/vungRuiRo derive from
+     * buildZRows(), a hardcoded 12Q mock series — CRITICAL/WARNING severity is not permitted for
+     * fabricated financial data (no fake alert may render identically to a real one). Downgraded
+     * to INFO with an explicit disclosure until Transaction Capture (T-020..023) makes this real.
+     */
     private syncZScoreNotification(): void {
         const vung = this.vungRuiRo.value;
         if (vung === 'An toàn') {
@@ -217,9 +222,9 @@ export class Cfo002A extends ScreenModel {
         }
         publishNotification({
             code: 'CFO_ZSCORE_DISTRESS_ZONE',
-            severity: vung === 'Nguy hiểm' ? 'CRITICAL' : 'WARNING',
-            title: `Z″ vùng ${vung}`,
-            message: `Z″ hiện tại ${this.zHienTai.value.z.toFixed(2)} — dưới ngưỡng an toàn 2,90.`,
+            severity: 'INFO',
+            title: `[Minh hoạ] Z″ vùng ${vung}`,
+            message: `Z″ hiện tại ${this.zHienTai.value.z.toFixed(2)} — dưới ngưỡng an toàn 2,90. Dữ liệu minh hoạ cục bộ (chưa kết nối số liệu tài chính thật) — không phải cảnh báo dựa trên dữ liệu thật.`,
             source: {module: 'cfo', screen: 'CFO002_A', rule: 'CFO_ZSCORE_DISTRESS_ZONE'},
             persistent: false,
             actionable: true,
@@ -227,7 +232,10 @@ export class Cfo002A extends ScreenModel {
         });
     }
 
-    /** DSCR headroom đã tính sẵn nhưng chưa từng cảnh báo khi hẹp dần — publish giống Z-Score */
+    /**
+     * T-001: dscrHienTai is a hardcoded constant (ref(1.42)), not derived from any real EBIT/debt
+     * data — same downgrade as syncZScoreNotification, same reasoning.
+     */
     private syncCovenantNotification(): void {
         const headroom = this.dscrHeadroom.value;
         if (headroom >= 20) {
@@ -236,9 +244,9 @@ export class Cfo002A extends ScreenModel {
         }
         publishNotification({
             code: 'CFO_COVENANT_HEADROOM_NARROW',
-            severity: headroom < 0 ? 'CRITICAL' : 'WARNING',
-            title: headroom < 0 ? 'Đã vi phạm covenant DSCR' : 'Sát cam kết vay (DSCR)',
-            message: `DSCR ${this.dscrHienTai.value.toFixed(2)} lần (tối thiểu ${this.dscrToiThieu.toFixed(2)}) — dư địa còn ~${headroom.toFixed(1)}%.`,
+            severity: 'INFO',
+            title: `[Minh hoạ] ${headroom < 0 ? 'Đã vi phạm covenant DSCR' : 'Sát cam kết vay (DSCR)'}`,
+            message: `DSCR ${this.dscrHienTai.value.toFixed(2)} lần (tối thiểu ${this.dscrToiThieu.toFixed(2)}) — dư địa còn ~${headroom.toFixed(1)}%. Dữ liệu minh hoạ cục bộ (chưa kết nối số liệu tài chính thật) — không phải cảnh báo dựa trên dữ liệu thật.`,
             source: {module: 'cfo', screen: 'CFO002_A', rule: 'CFO_COVENANT_HEADROOM_NARROW'},
             persistent: false,
             actionable: true,

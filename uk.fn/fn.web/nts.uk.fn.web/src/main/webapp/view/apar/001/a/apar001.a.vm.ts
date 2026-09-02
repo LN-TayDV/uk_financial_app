@@ -310,11 +310,16 @@ export class Apar001A extends ScreenModel {
             }
         }
         for (const [doiTac, row] of overThreshold) {
+            // T-001 (docs/research/system_audit/ALERT_TRUST_FINAL.md): AR_INVOICES/CREDIT_LIMITS
+            // are hardcoded mock tables (file header: "Phase 0 - chua co BE ... mock hard-code"),
+            // not real invoice data. CRITICAL/WARNING is not permitted for fabricated financial
+            // data. Downgraded to INFO with explicit disclosure until Transaction Capture
+            // (T-020..023) makes this real.
             publishNotification({
                 code: 'AR_CREDIT_LIMIT_NEAR_THRESHOLD',
-                severity: row.phanTramHanMuc >= 100 ? 'CRITICAL' : 'WARNING',
-                title: 'Hạn mức tín dụng sắp/đã chạm ngưỡng',
-                message: `${doiTac} đang sử dụng ${row.phanTramHanMuc.toFixed(1)}% hạn mức tín dụng (${row.soTienConNo.toLocaleString('vi-VN')}₫ / ${row.hanMucTinDung.toLocaleString('vi-VN')}₫).`,
+                severity: 'INFO',
+                title: '[Minh hoạ] Hạn mức tín dụng sắp/đã chạm ngưỡng',
+                message: `${doiTac} đang sử dụng ${row.phanTramHanMuc.toFixed(1)}% hạn mức tín dụng (${row.soTienConNo.toLocaleString('vi-VN')}₫ / ${row.hanMucTinDung.toLocaleString('vi-VN')}₫). Dữ liệu minh hoạ cục bộ (chưa kết nối số liệu hoá đơn thật) — không phải cảnh báo dựa trên dữ liệu thật.`,
                 source: {module: 'apar', screen: 'APAR001_A', rule: 'AR_CREDIT_LIMIT_NEAR_THRESHOLD', entityId: doiTac},
                 persistent: false,
                 actionable: true,

@@ -179,7 +179,12 @@ export class Cf002A extends ScreenModel {
         this.tienThieuHutToiDa.value = Number((this.nguongTienMatAnToan.value - minBalance).toFixed(2));
     }
 
-    /** Thay cho badge + 2 ui-notification cũ — 1 notification logic ổn định, resolve khi hết vi phạm */
+    /**
+     * T-001 (docs/research/system_audit/ALERT_TRUST_FINAL.md): runForecast() computes this from
+     * hardcoded BASE_THU/BASE_CHI constants, client-side, no backend call — CRITICAL/WARNING
+     * severity is not permitted for fabricated financial data. Downgraded to INFO with explicit
+     * disclosure until Transaction Capture (T-020..023's pattern, extended to cash) makes this real.
+     */
     private syncLiquidityNotification(): void {
         if (this.ngayChamNguong.value === null) {
             resolveNotification('CF_LIQUIDITY_THRESHOLD_BREACH');
@@ -188,11 +193,12 @@ export class Cf002A extends ScreenModel {
         const locked = this.lockStatus.value === 'LOCKED';
         publishNotification({
             code: 'CF_LIQUIDITY_THRESHOLD_BREACH',
-            severity: locked ? 'CRITICAL' : 'WARNING',
-            title: locked ? 'Thiếu hụt thanh khoản đang phát' : 'Dự báo chạm ngưỡng an toàn (nháp)',
-            message: locked
+            severity: 'INFO',
+            title: `[Minh hoạ] ${locked ? 'Thiếu hụt thanh khoản đang phát' : 'Dự báo chạm ngưỡng an toàn (nháp)'}`,
+            message: (locked
                 ? `Đã khóa phiên bản — dự báo chạm ngưỡng an toàn ngày ${this.ngayChamNguong.value}, thiếu hụt tối đa ${this.tienThieuHutToiDa.value.toFixed(2)} tỷ.`
-                : `Dự báo (chưa khóa) chạm ngưỡng an toàn ngày ${this.ngayChamNguong.value} — khóa phiên bản để phát cảnh báo chính thức.`,
+                : `Dự báo (chưa khóa) chạm ngưỡng an toàn ngày ${this.ngayChamNguong.value} — khóa phiên bản để phát cảnh báo chính thức.`)
+                + ' Dữ liệu minh hoạ cục bộ (chưa kết nối số liệu tài chính thật) — không phải cảnh báo dựa trên dữ liệu thật.',
             source: {module: 'cf', screen: 'CF002_A', rule: 'CF_LIQUIDITY_THRESHOLD_BREACH'},
             persistent: false,
             actionable: true,
