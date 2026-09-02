@@ -2,6 +2,15 @@
 
 Date: 2026-09-02
 
+**Screen count re-scoped**: `SMALL_BUSINESS_SCREEN_COUNT_PROPOSAL.md` (new, 2026-09-02) concludes
+the 37-screen plan below is over-fragmented relative to UK's own established per-module screen
+density and proposes **24 screens** instead, mostly by executing merge candidates the by-screen
+spec's own research pass already flagged but didn't act on. Read that doc before scaffolding any
+new Group B+ screen — several of the "Next Task" items below (B01/B02, and the not-yet-reached
+F/H/I/J/L/N groups) should be built in their MERGED shape directly, not built split-then-merged.
+Also flags that Group A as shipped (4 screens: `SBIZ002A-005A`) should eventually consolidate to 3
+— not urgent, current screens work correctly.
+
 ## Mission framing (superseded the old Day-0..22 plan below)
 This module is now scoped by the "MASTER IMPLEMENTATION PROMPT — UK HOME ARCHITECTURE + SMALL
 BUSINESS MICROECONOMICS & OPTIMIZATION" directive: a unified Financial/Economic Decision
