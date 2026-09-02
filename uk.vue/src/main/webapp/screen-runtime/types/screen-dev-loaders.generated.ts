@@ -357,6 +357,11 @@ export const SCREEN_DEV_LOADERS: Readonly<Record<string, ScreenDevLoaderEntry>> 
         loadBean: () => import('@view/sbiz/001/a/sbiz001.a.vm.ts'),
         loadView: () => import('@view/sbiz/001/a/index.vue'),
     },
+    'sbiz/002/a': {
+        screenId: 'SBIZ002_A',
+        loadBean: () => import('@view/sbiz/002/a/sbiz002.a.vm.ts'),
+        loadView: () => import('@view/sbiz/002/a/index.vue'),
+    },
     'sbiz/009/a': {
         screenId: 'SBIZ009_A',
         loadBean: () => import('@view/sbiz/009/a/sbiz009.a.vm.ts'),

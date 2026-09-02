@@ -76,13 +76,15 @@ def test_unit_crud():
 
 
 def test_router_business_roundtrip():
+    """FE's ajax() always POSTs regardless of read/write semantics (insight_web_service.py
+    precedent) — every route here is POST-only, one path per action."""
     resetSbizSingleton()
     client = TestClient(router)
-    res = client.get("/business")
+    res = client.post("/business")
     assert res.status_code == 200
     assert res.json()["provenance"] == "SEED_DEMO"
 
-    res2 = client.post("/business", json={"name": "Tiệm Cà Phê Góc Phố"})
+    res2 = client.post("/business/save", json={"name": "Tiệm Cà Phê Góc Phố"})
     assert res2.status_code == 200
     assert res2.json()["name"] == "Tiệm Cà Phê Góc Phố"
     assert res2.json()["provenance"] == "USER_OBSERVED"
@@ -91,11 +93,11 @@ def test_router_business_roundtrip():
 def test_router_materials_roundtrip():
     resetSbizSingleton()
     client = TestClient(router)
-    res = client.get("/materials")
+    res = client.post("/materials")
     assert res.status_code == 200
     assert len(res.json()) == 3
 
-    res2 = client.post("/materials", json={"name": "Hành lá", "unitCode": "kg", "unitCost": 30000, "supplier": "Chợ", "active": True})
+    res2 = client.post("/materials/save", json={"name": "Hành lá", "unitCode": "kg", "unitCost": 30000, "supplier": "Chợ", "active": True})
     assert res2.status_code == 200
     assert res2.json()["id"] == "MAT004"
 

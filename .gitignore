@@ -30,6 +30,7 @@ uk.core/.media/
 uk.core/staticfiles/
 uk.core/.insight-store.json
 uk.core/.econometrics-run-store.json
+uk.core/.sbiz-store.json
 
 # Node / FE generated (KEEP source: uk.vue/src/main/webapp/build/cli)
 node_modules/

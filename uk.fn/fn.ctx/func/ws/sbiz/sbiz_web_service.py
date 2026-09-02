@@ -1,4 +1,11 @@
-"""func.ws.sbiz.SbizWebService — Ninja routers (WS owns routes), same shape as func.ws.insight."""
+"""func.ws.sbiz.SbizWebService — Ninja routers (WS owns routes), same shape as func.ws.insight.
+
+All routes are POST-only, one path per action (no path shared between a read and a write) — the
+FE's ajax() helper always sends POST regardless of the operation's semantics (see
+insight_web_service.py precedent), so a GET/POST pair on the same path is unreachable from the FE.
+Read endpoints take no required body (Ninja default-instance Pydantic param, or no body param at
+all) so a bare POST with an empty/absent JSON body still resolves.
+"""
 from __future__ import annotations
 
 from ninja import Router, Schema
@@ -38,39 +45,39 @@ class IdBody(Schema):
 
 
 def _mount(r: Router) -> None:
-    @r.get("/business")
+    @r.post("/business")
     def getBusiness(request):
         return getSbiz().getBusiness()
 
-    @r.post("/business")
-    def saveBusiness(request, body: BusinessBody):
+    @r.post("/business/save")
+    def saveBusiness(request, body: BusinessBody = BusinessBody()):  # noqa: B008
         return getSbiz().saveBusiness(body.dict(exclude_none=True))
 
-    @r.get("/materials")
+    @r.post("/materials")
     def listMaterials(request):
         return getSbiz().listMaterials()
 
-    @r.post("/materials")
-    def saveMaterial(request, body: MaterialBody):
+    @r.post("/materials/save")
+    def saveMaterial(request, body: MaterialBody = MaterialBody()):  # noqa: B008
         return getSbiz().saveMaterial(body.dict(exclude_none=True))
 
     @r.post("/materials/delete")
     def deleteMaterial(request, body: IdBody):
         return {"deleted": getSbiz().deleteMaterial(body.id)}
 
-    @r.get("/units")
+    @r.post("/units")
     def listUnits(request):
         return getSbiz().listUnits()
 
-    @r.post("/units")
-    def saveUnit(request, body: UnitBody):
+    @r.post("/units/save")
+    def saveUnit(request, body: UnitBody = UnitBody()):  # noqa: B008
         return getSbiz().saveUnit(body.dict(exclude_none=True))
 
     @r.post("/units/delete")
     def deleteUnit(request, body: IdBody):
         return {"deleted": getSbiz().deleteUnit(body.id)}
 
-    @r.get("/store/status")
+    @r.post("/store/status")
     def storeStatus(request):
         return getSbiz().storeStatus()
 
