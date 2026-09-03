@@ -39,7 +39,7 @@
 | # | UK grammar | FN | Sev | Fix |
 |---|------------|----|-----|-----|
 | G1 | Một work surface | Tab+switch OK | P1 | Siết CSS work panel = UK flat |
-| G2 | tGrid đầy pane | createTGridOptions | P0 | Verify fill sau engine |
+| G2 | tGrid đầy pane | createTGridOptions | ~~P0~~ VERIFIED 2026-09-03 (T-029) | Root cause thật: `width:'100%'` bị `parseSizePx()` parse literal thành 100px (không phải %), khung grid chỉ ~112px — không phải do `fillParent:false` (prop này không có consumer trong engine, xác nhận qua grep). Sửa: bật `autoFitWindow:true` (thay `effectiveGridWidth`/`effectiveGridHeight` cho width/height tĩnh lỗi), `minRows:10/maxRows:15` hằng số (trước đó bị watcher gán động `maxRows=n` luôn ≤ minRows, vô hiệu hoá floor). Verify qua MCP: outerWidth 112→1001px, header "Nhân tố"/"Chỉ tiêu" không còn cắt chữ, floor-to-10-rows đo chính xác qua DOM (bodyPaneHeight=319px=10×30+19, khớp `calcAutoBodyHeight()`). Xem `docs/research/system_audit/T029_TGRID_FLEET_AUDIT.md`. |
 | G3 | Không soft-card | Kiểm tra `.cfo001-a-work` | P1 | Bỏ radius/shadow còn sót |
 | G4 | Area actions | Deep-link trong Area? | P1 | Audit orphan buttons |
 

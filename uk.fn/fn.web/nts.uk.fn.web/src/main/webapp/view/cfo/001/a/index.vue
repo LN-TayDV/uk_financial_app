@@ -34,16 +34,28 @@ const roicDeskStyle = computed(() => ({
 const mapCols = (cols: Array<Record<string, unknown>>) =>
     cols.map((c) => ({...c, headerText: (c.headerText ?? c.header) as string}));
 
+/**
+ * T-029: `width: '100%'` bị `parseSizePx()` (grid-layout.ts) parse bằng `parseFloat('100%')` = 100
+ * (px, không phải %) — đây là nguyên nhân THẬT của header "Nhân tố"/"Chỉ tiêu" bị cắt chữ (khung
+ * grid chỉ rộng ~100-112px thay vì đủ chỗ cho cột metric 220px), KHÔNG phải do `fillParent:false`
+ * như suy đoán ban đầu — `fillParent` không có consumer nào trong toàn bộ engine (grep xác nhận:
+ * chỉ xuất hiện ở types.ts khai báo + create-tgrid-options.ts set default, không đâu đọc lại giá
+ * trị này). `autoFitWindow:true` sửa CẢ 2 lỗi cùng lúc: `effectiveGridWidth` (tính từ
+ * `window.innerWidth`, useTGridAutoFit.ts) thay thế hoàn toàn `parseSizePx(options.width,...)` bị
+ * lỗi ở trên, và `effectiveGridHeight` thay `height` tĩnh — cho phép minRows/maxRows thật sự có
+ * tác dụng (trước đây vô hiệu hoàn toàn vì autoFitWindow chưa từng được bật ở màn nào trong hệ
+ * thống — xác nhận qua grep toàn repo). minRows/maxRows là HẰNG SỐ 10/15 theo chuẩn T-029 — không
+ * gắn theo số dòng data thật (xem watcher bên dưới, đã bỏ phép gán minRows/maxRows/height động).
+ */
 const dupontGrid = reactive(
     createTGridOptions({
         primaryKey: 'id',
         gridId: 'cfo001-dupont',
-        width: '100%',
-        height: deskH(7),
         stretch: 'content',
-        fillParent: false,
+        fillParent: true,
+        autoFitWindow: true,
         minRows: 10,
-        maxRows: 7,
+        maxRows: 15,
         fixIdentityKeys: ['metric'],
         columns: [] as Record<string, unknown>[],
         dataSource: [] as Record<string, unknown>[],
@@ -54,12 +66,11 @@ const roicGrid = reactive(
     createTGridOptions({
         primaryKey: 'id',
         gridId: 'cfo001-roic',
-        width: '100%',
-        height: deskH(2),
         stretch: 'content',
-        fillParent: false,
+        fillParent: true,
+        autoFitWindow: true,
         minRows: 10,
-        maxRows: 2,
+        maxRows: 15,
         fixIdentityKeys: ['metric'],
         columns: [] as Record<string, unknown>[],
         dataSource: [] as Record<string, unknown>[],
@@ -80,9 +91,8 @@ watch(
         const n = Math.max(list.length, 1);
         dupontRowCount.value = n;
         dupontGrid.dataSource = list;
-        dupontGrid.minRows = Math.max(n, 10);
-        dupontGrid.maxRows = n;
-        dupontGrid.height = deskH(n);
+        /* T-029: KHÔNG còn gán minRows/maxRows/height theo n — hằng số 10/15 (autoFitWindow) đã đủ,
+         * gán động trước đây (maxRows=n) tự mâu thuẫn với minRows=10 mỗi khi n<10, vô hiệu hoá floor. */
     },
     {immediate: true, deep: true},
 );
@@ -100,9 +110,7 @@ watch(
         const n = Math.max(list.length, 1);
         roicRowCount.value = n;
         roicGrid.dataSource = list;
-        roicGrid.minRows = Math.max(n, 10);
-        roicGrid.maxRows = n;
-        roicGrid.height = deskH(n);
+        /* T-029: xem chú thích ở watcher dupontGridRows — cùng lý do bỏ gán minRows/maxRows/height. */
     },
     {immediate: true, deep: true},
 );
