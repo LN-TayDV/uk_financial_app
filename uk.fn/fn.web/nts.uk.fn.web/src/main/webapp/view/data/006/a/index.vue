@@ -69,18 +69,22 @@ const vm = getModel('DATA006_A');
         <section class="data006-a-section">
             <h3 class="data006-a-section__title">Preview ma trận kỳ × field</h3>
             <p v-if="vm.hasNoOkPeriods" class="data006-a-empty">Không có kỳ nào đạt validate.</p>
+            <!-- T-029 v2 Phần C: width theo dữ liệu thật — dt/lnst/ts/vcsh chỉ có ✓/— (cột cờ 1 ký
+                 tự, 70px đủ cho header ngắn nhất "TS"/"DT" tới dài nhất "LNST"/"VCSH"), trungVersion
+                 dài nhất "Đã CERT — chặn ghi đè" (~21 ký tự). :width tổng = 100+70*4+100+220=700. -->
             <nts-grid-list
                 v-else
                 :columns="[
-                    {key: 'periodId', header: 'Kỳ'},
-                    {key: 'dt', header: 'DT', formatter: (v) => (v ? '✓' : '—')},
-                    {key: 'lnst', header: 'LNST', formatter: (v) => (v ? '✓' : '—')},
-                    {key: 'ts', header: 'TS', formatter: (v) => (v ? '✓' : '—')},
-                    {key: 'vcsh', header: 'VCSH', formatter: (v) => (v ? '✓' : '—')},
-                    {key: 'validate', header: 'Validate'},
-                    {key: 'trungVersion', header: 'Trùng version?', formatter: (v) => (v ? 'Đã CERT — chặn ghi đè' : '—')},
+                    {key: 'periodId', header: 'Kỳ', width: 100},
+                    {key: 'dt', header: 'DT', width: 70, formatter: (v) => (v ? '✓' : '—')},
+                    {key: 'lnst', header: 'LNST', width: 70, formatter: (v) => (v ? '✓' : '—')},
+                    {key: 'ts', header: 'TS', width: 70, formatter: (v) => (v ? '✓' : '—')},
+                    {key: 'vcsh', header: 'VCSH', width: 70, formatter: (v) => (v ? '✓' : '—')},
+                    {key: 'validate', header: 'Validate', width: 100},
+                    {key: 'trungVersion', header: 'Trùng version?', width: 220, formatter: (v) => (v ? 'Đã CERT — chặn ghi đè' : '—')},
                 ]"
                 :data-source="vm.matrix"
+                :width="700"
                 :rows="10"
                 primary-key="periodId"
             />

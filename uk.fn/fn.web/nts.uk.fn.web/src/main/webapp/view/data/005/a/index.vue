@@ -55,33 +55,39 @@ const chartOpen = ref(false);
 
         <nts-tab-panel v-else v-model="vm.activeTab" :data-source="vm.tabs" direction="vertical">
             <div v-if="vm.activeTab === 'loans'" class="data005-a-panel">
+                <!-- T-029 v2 Phần C: width theo dữ liệu thật (loanId "HD-2026-001", bankName
+                     "Vietcombank" dài nhất) + :width tổng cột (120+130+110+120+110+90=680). -->
                 <nts-grid-list
                     v-if="vm.loans.length > 0"
                     :columns="[
-                        {key: 'loanId', header: 'Hợp đồng vay'},
-                        {key: 'bankName', header: 'Ngân hàng'},
-                        {key: 'dueDate', header: 'Ngày đến hạn'},
-                        {key: 'principal', header: 'Gốc (₫)', formatter: (v) => v.toLocaleString('vi-VN')},
-                        {key: 'interest', header: 'Lãi (₫)', formatter: (v) => v.toLocaleString('vi-VN')},
-                        {key: 'status', header: 'Trạng thái'},
+                        {key: 'loanId', header: 'Hợp đồng vay', width: 120},
+                        {key: 'bankName', header: 'Ngân hàng', width: 130},
+                        {key: 'dueDate', header: 'Ngày đến hạn', width: 110},
+                        {key: 'principal', header: 'Gốc (₫)', width: 120, formatter: (v) => v.toLocaleString('vi-VN')},
+                        {key: 'interest', header: 'Lãi (₫)', width: 110, formatter: (v) => v.toLocaleString('vi-VN')},
+                        {key: 'status', header: 'Trạng thái', width: 90},
                     ]"
                     :data-source="vm.loans"
+                    :width="680"
                     height="260"
                     primary-key="id"
                 />
                 <p v-else class="data005-a-empty">Chưa có lịch vay.</p>
             </div>
             <div v-else class="data005-a-panel">
+                <!-- T-029 v2 Phần C: width theo dữ liệu thật (name "Lương nhân viên" dài nhất, header
+                     "Ngày trong tháng" dài hơn data số) + :width tổng cột (150+120+130+90+90=580). -->
                 <nts-grid-list
                     v-if="vm.recurring.length > 0"
                     :columns="[
-                        {key: 'name', header: 'Tên khoản chi'},
-                        {key: 'amount', header: 'Số tiền (₫)', formatter: (v) => v.toLocaleString('vi-VN')},
-                        {key: 'dayOfMonth', header: 'Ngày trong tháng'},
-                        {key: 'active', header: 'Bật/tắt', formatter: (v) => (v ? 'Bật' : 'Tắt')},
-                        {key: 'currency', header: 'Tiền tệ'},
+                        {key: 'name', header: 'Tên khoản chi', width: 150},
+                        {key: 'amount', header: 'Số tiền (₫)', width: 120, formatter: (v) => v.toLocaleString('vi-VN')},
+                        {key: 'dayOfMonth', header: 'Ngày trong tháng', width: 130},
+                        {key: 'active', header: 'Bật/tắt', width: 90, formatter: (v) => (v ? 'Bật' : 'Tắt')},
+                        {key: 'currency', header: 'Tiền tệ', width: 90},
                     ]"
                     :data-source="vm.recurring"
+                    :width="580"
                     height="260"
                     primary-key="id"
                 />
