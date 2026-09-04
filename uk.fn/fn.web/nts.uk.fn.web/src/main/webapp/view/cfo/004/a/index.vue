@@ -24,16 +24,18 @@ function heatCellStyle(roe: number): Record<string, string> {
     return {background: bg};
 }
 
+/** T-029: autoFitWindow:true + minRows/maxRows hằng số 10/15 (trước đây watcher gán maxRows=n mỗi
+ * lần cập nhật, luôn ≤10 khi n<10 — cùng bug với cfo/001/a, xem T029_TGRID_FLEET_AUDIT.md). */
 const plansGrid = reactive(
     createTGridOptions({
         primaryKey: 'id',
         gridId: 'cfo004-plans',
         width: 680,
-        height: deskH(3),
         stretch: 'content',
-        fillParent: false,
+        fillParent: true,
+        autoFitWindow: true,
         minRows: 10,
-        maxRows: 8,
+        maxRows: 15,
         ntsControls: [
             {
                 name: 'removePlan',
@@ -81,12 +83,8 @@ const plansGrid = reactive(
 watch(
     () => vm.savedPlans,
     (rows) => {
-        const list = [...(rows ?? [])];
-        const n = Math.max(list.length, 1);
-        plansGrid.dataSource = list as Record<string, unknown>[];
-        plansGrid.minRows = Math.max(n, 10);
-        plansGrid.maxRows = n;
-        plansGrid.height = deskH(n);
+        /* T-029: KHÔNG còn gán minRows/maxRows/height theo n — hằng số 10/15 (autoFitWindow) đã đủ. */
+        plansGrid.dataSource = [...(rows ?? [])] as Record<string, unknown>[];
     },
     {immediate: true, deep: true},
 );

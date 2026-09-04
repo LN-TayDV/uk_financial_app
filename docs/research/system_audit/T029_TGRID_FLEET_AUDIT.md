@@ -1,0 +1,131 @@
+# T-029 — TGrid Fleet Audit: Row-Count Floor & Column-Width (Phase 0 inventory)
+
+**Trigger**: user screenshot of `cfo/001/a` ("Phân tích Dupont") showing headers cut mid-word ("Nhâ"
+instead of "Nhân tố") and a table frame collapsed to a handful of rows. Fixed + verified live (see
+commit `56deba7`); this document is the Phase 0 fleet-wide inventory + Phase 0.5 mechanism
+verification that scopes the rest of the fix.
+
+## Corrected root-cause diagnosis (differs from the originating prompt in 2 places)
+
+The prompt that started this task attributed the width-crush to `fillParent:false`. Direct source
+reading (`grid-layout.ts`, `useTGridShellLayout.ts`, `useTGridAutoFit.ts`, plus the engine's own
+`NtsTGrid.fill-parent-width.component.test.ts`) shows **`fillParent` has zero consumers anywhere in
+the TGrid engine** — it's declared in `types.ts`, defaulted in `create-tgrid-options.ts`, and never
+read again. The real cause on `cfo/001/a` was `width: '100%'` being fed through `parseSizePx()`
+(`parseFloat('100%') = 100`), crushing the grid to ~112px regardless of declared column widths.
+
+Second correction: `minRows`/`maxRows` are **completely inert unless `autoFitWindow: true` is also
+set** — confirmed by tracing `useTGridShellLayout.ts`'s `bodyHeight`/`totalHeightPx` computeds (both
+fall back to static `options.height`/`options.width` when `autoFit.effective*` is null, which it stays
+forever if `autoFitWindow` was never turned on) and by the engine's own existing test
+(`useTGridAutoFit.integration.test.ts`: *"effectiveBodyHeight — null when fit not applied"*). Grep
+confirms **zero business screens ever set `autoFitWindow: true` before this task** — so every
+`minRows`/`maxRows` pair found below was dead code regardless of whether the values conflicted.
+
+The fix formula that resolves both bugs at once: `autoFitWindow: true` (routes width/height through
+`effectiveGridWidth`/`effectiveGridHeight`, bypassing the broken static-string parse entirely) +
+`minRows: 10, maxRows: 15` as **constants**, never reassigned per-render by a `watch()`.
+
+## Phase 0.5 — mechanism verification (in lieu of a synthetic 3-row/20-row test)
+
+Rather than building a throwaway test screen, the fix was verified on `cfo/001/a` itself, which
+naturally provides two real, differently-sized datasets (`dupontGrid`: 7 rows, `roicGrid`: 2 rows —
+both < minRows 10, exercising the **floor**). Verified live via MCP + direct DOM measurement:
+- `outerWidth`: 112px → 1001px (width-crush fixed).
+- Headers render in full ("Nhân tố", "Chỉ tiêu", all 8 period columns) — no more truncation.
+- Floor precisely confirmed via arithmetic: `bodyPaneHeight` measured at exactly **319px**, which
+  equals `10 rows × 30px rowHeight + 19` — the exact `calcAutoBodyHeight()` formula in
+  `useTGridAutoFit.ts` for `clampRowCount(7) → 10`. This is stronger evidence than a visual check
+  since it ties the observed pixel value to the engine's own formula.
+- No screen in the 29-screen fleet below currently has >15 real rows in its default/unfiltered state,
+  so the **ceiling** (maxRows clamp + internal scroll) is not yet independently confirmed live — flagged
+  as an open item for whichever screen in a future batch first has >15 rows (candidates: `data/003/a`'s
+  `txnGrid` unfiltered = 13 rows, close but under; none found ≥16 in this pass).
+
+## Scope — 29 non-demo business screens confirmed via grep (not the old 18-screen Setting list)
+
+`grep -rln "nts-t-grid" view --include=*.vue` → 32 files; excluding the 3 `demo/001/a/pages/*` dev
+catalog files (not business screens, same exclusion convention as T-024) → **29 screens**, 40 individual
+`createTGridOptions()` call sites (several screens have 2-3 grids on one page/tabs).
+
+## Phase 0 inventory table
+
+| Screen | Grid(s) | Columns — width status | stretch/fillParent | minRows/maxRows/autoFitWindow | Height mechanism | Violation |
+|---|---|---|---|---|---|---|
+| `cfo/001/a` | dupontGrid, roicGrid | all explicit (220/96) | content/false→**fixed to true** | 10/7→**fixed 10/15**, autoFitWindow **added** | static `deskH(n)`→**fixed: autoFitWindow** | **FIXED** (commit 56deba7): min>max conflict + `width:'100%'` parse bug |
+| `cf/101/a` | master | all explicit | fill/true | 10/10 equal | static `DESK_10_ROW_H` | none |
+| `cf/102/a` | master | all explicit | fill/true | 10/10 equal | static | none |
+| `cf/103/a` | master | all explicit | fill/true | 10/10 equal | static | none |
+| `cf/004/a` | contracts | all explicit (dynamic money col width, never falls back) | content/true | 10/10 equal, static (watcher only touches columns/dataSource) | static `DESK_10_ROW_H` | none |
+| `cfo/003/a` | cashflowGrid (1/6) | all explicit | content/**false** | 10/6 **CONFLICT** at creation + watcher resets `maxRows=n` every update | `deskH(n)` | **minRows>maxRows, reactive** |
+| `cfo/003/a` | cashflowInputGrid (2/6) | all explicit | fill/true | 10/6 **CONFLICT** at creation, never revisited | static (200) | **minRows>maxRows, static (dead on arrival)** |
+| `cfo/003/a` | projectMasterGrid (3/6) | all explicit | fill/true | 12/12 equal | static (420) | none |
+| `cfo/003/a` | vongLapGrid (4/6) | all explicit | content/true | not set | static (130) | none (no floor configured, not broken) |
+| `cfo/003/a` | hoaVonGrid (5/6) | all explicit | content/true | not set | static (130) | none |
+| `cfo/003/a` | projectsGrid (6/6) | all explicit | fill/true | 12/12 equal | static (420) | none |
+| `cfo/004/a` | plansGrid | all explicit (incl. action col) | content/**false** | 10/8 **CONFLICT** + watcher resets `maxRows=n` | `deskH(n)` | **minRows>maxRows, reactive** |
+| `cfo/005/a` | bankGrid | all explicit | content/**false** | 10/4 **CONFLICT** + watcher resets `maxRows=n` (n permanently 4 — 4 fixed TCTDs) | `deskH(n)` | **minRows>maxRows, reactive, permanently stuck** |
+| `cfo/006/a` | dealsGrid | all explicit | content/**false** | 10/5 **CONFLICT** at creation, watcher only touches dataSource (never revisited) | static `deskH(5)`=208 | **minRows>maxRows, static (dead on arrival)** |
+| `cfo/007/a` | metricsGrid | all explicit | content/**false** | 10/8 **CONFLICT** + watcher resets `maxRows=n` (n fixed at 8) | `deskH(n)` | **minRows>maxRows, reactive** |
+| `cfo/008/a` | efnSensGrid | all explicit | content/**false** | 10/6 **CONFLICT** (even mismatched vs actual 5 rows at creation) + watcher resets `maxRows=n` (n fixed 5) | `deskH(n)` | **minRows>maxRows, reactive** |
+| `cfo/010/a` | rollGrid | all explicit | content/**false** | 10/8 **CONFLICT** + watcher resets `maxRows=n` (n fixed 8, static QUARTERS) | `deskH(n)` | **minRows>maxRows, reactive** |
+| `cfo/011/a` | buildupGrid (1/3) | all explicit | content/**false** | 10/3 **CONFLICT** + watcher resets `maxRows=n` (n fixed 3) | `deskH(n)` | **minRows>maxRows, reactive** |
+| `cfo/011/a` | capitalGrid (2/3) | all explicit | content/**false** | 10/4 **CONFLICT** + watcher resets `maxRows=n` (n fixed 4) | `deskH(n)` | **minRows>maxRows, reactive** |
+| `cfo/011/a` | exitGrid (3/3) | all explicit | content/**false** | 10/5 **CONFLICT** + watcher resets `maxRows=n` (n fixed 5) | `deskH(n)` | **minRows>maxRows, reactive** |
+| `cfo/102/a` | master | all explicit | fill/true | 10/10 equal, fixed paging | static `DESK_10_ROW_H` | none |
+| `cfo/103/a` | master | all explicit | fill/true | 10/10 equal, fixed paging | static `DESK_10_ROW_H` | none |
+| `data/003/a` | accountsGrid (1/3) | all explicit | content/true | 10/4 **CONFLICT** + watcher resets `maxRows=n` (n fixed 4) | `deskH(n)` | **minRows>maxRows, reactive** |
+| `data/003/a` | txnGrid (2/3) | all explicit | content/true | 10/16 OK by default (13 rows) | `deskH(n)` w/ distinct clamp formula | **conditional CONFLICT** — re-triggers when filtered to an account with <8 transactions (e.g. BIDV, 2 rows) |
+| `data/003/a` | historyGrid (3/3) | all explicit | content/true | 10/5 **CONFLICT** + watcher resets `maxRows=n` (n fixed 5) | `deskH(n)` | **minRows>maxRows, reactive** |
+| `data/101/a` | master | all explicit | fill/true | 10/10 equal, static | static `DESK_10_ROW_H` | none |
+| `data/102/a` | master (1/2), pack rules (2/2) | all explicit | fill/true | 10/10 equal both | static | none |
+| `form/101/a` | master | all explicit | fill/true | 14/14 equal, static | static `DESK_14_ROW_H` | none |
+| `apar/001/a` | agingGrid (1/2), dsoGrid (2/2) | all explicit | content/true | 10/16, 10/24 at creation; watcher grows `maxRows` upward with data — never inverts | `deskH(n)` | none — growing pattern, not the defeat-floor bug |
+| `apar/002/a` | 3 grids (week/aging/dpo) | all explicit | content/true | 10/10–15 at creation; watcher keeps `maxRows ≥ minRows` | `deskH(n)` | none |
+| `apar/003/a` | trendGrid | all explicit | content/true | 10/16 at creation; watcher grows, never inverts | `deskH(n)` + CSS var `--apar003-desk-h` (bound, unlike cfo/001's dead var) | none |
+| `apar/004/a` | invoicesGrid | all explicit | not set (defaults true/'content') | **not set at all** (no floor configured) | `deskH(n)`, DESK_MIN=3/DESK_MAX=20, rebuilt fresh via `computed()` | none — no floor to defeat, but also no 10-row guarantee (see Recommendation) |
+| `apar/101/a` | master (1/2) | all explicit | **fill** (only screen besides itself in this fleet using 'fill') | 16/16 equal, static, paging | static `DESK_16_ROW_H` | none |
+| `apar/101/a` | agingStandard ref table (2/2) | all explicit | content/true | 10/12 at creation but **watcher sets `maxRows=Math.max(n,4)`** — with fixed 5-row data, resolves to minRows=10 vs maxRows=5 | `30*Math.max(n,4)+40` | **minRows>maxRows, reactive** |
+| `cbm/101/a` | N grids (1 per assumption group) | all explicit | not set (defaults) | **not set at all** | `deskH(n)`, clamp 1–15, rebuilt via `computed()` | none |
+| `home/001/a` | planGrid | all explicit | content/true | 10/12 at creation, **watcher collapses both to `Math.max(n,10)`** (same formula for min AND max — not inverted, but abandons the original 10–12 band; no re-applied ceiling if n ever exceeds 12) | `deskH(n)` via watcher | **distinct anti-pattern** — not a conflict, but a latent ceiling gap if row count ever exceeds 12 |
+| `sbiz/001/a` | products | all explicit | not set (defaults) | **not set at all** | inline `ROW_H*visibleRows+HEADER_H`, `MAX_ROWS=15`, `rowHeight` mismatch noted (see below) | none, but see rowHeight note |
+| `sbiz/003/a` | units (1/2), categories (2/2) | all explicit | not set (defaults) | **not set at all** | `deskH(n)` clamp 3–20 | none |
+| `sbiz/004/a` | materials | all explicit | not set (defaults) | **not set at all** | `deskH(n)` clamp 3–20 | none |
+| `sbiz/005/a` | suppliers (1/2), channels (2/2) | all explicit | not set (defaults) | **not set at all** | `deskH(n)` clamp 3–20 | none |
+
+**Column-width finding**: zero instances of the plain "missing `width` → silent 80px fallback" bug
+anywhere in the 29-screen fleet — every column in every one of the 40 grids sets an explicit numeric
+`width`. The header-truncation symptom that triggered this whole task was **entirely** the
+grid-level `width:'100%'` string-parsing bug on `cfo/001/a`, not a column-width problem, and it does
+not reproduce elsewhere (`cfo/001/a` is the only screen in the fleet that ever set a string `width`/
+`height` at the `TGridOptions` level).
+
+**`rowHeight` mismatch note** (`sbiz/001,003,004,005`, 6 grids): all four files hard-code `ROW_H=40`
+for their own height-budget formula with a comment stating the actual measured row height is ~39px,
+but none of them pass `rowHeight: 40` into `createTGridOptions`, so the engine's own `rowHeight`
+silently defaults to `getDefaultBodyRowHeight()` (30px) — a latent mismatch between the configured
+row height and the height the formula budgets for. Not a floor/ceiling bug, flagged separately.
+
+## Fixed and verified this pass
+
+| Screen | Fix | Verify |
+|---|---|---|
+| `cfo/001/a` | `autoFitWindow:true`, `minRows:10/maxRows:15` constant (was 10/7 conflict, dead watcher-reassignment removed), `width:'100%'` removed, `fillParent:false→true` | MCP: outerWidth 112→1001px, headers full, floor-to-10 confirmed via DOM math. Committed `56deba7`. `uk-viewport-review.md` G2 row updated (not deleted). |
+
+## Not yet fixed — carries to T-030
+
+15 more grids across `cfo/003, 004, 005, 006, 007, 008, 010, 011` and `data/003`, `apar/101` (aging
+reference table) reproduce the exact same `minRows>maxRows` conflict pattern as `cfo/001/a` — same
+fix formula applies (`autoFitWindow:true`, `minRows:10/maxRows:15` constant, strip the `watch()`
+lines that reassign `minRows`/`maxRows`/`height`). None of these screens have the `width:'100%'`
+string bug (all use numeric grid-level width/height already), so their fix is strictly the row-count
+half of the formula — lower risk than `cfo/001/a`'s combined fix, but each still needs its own MCP
+screenshot verify per this task's own explicit rule (no batch-then-verify-at-the-end).
+
+`home/001/a`'s `planGrid` watcher anti-pattern (collapses min=max instead of inverting them) is a
+different, lower-severity shape — flagged for the same batch since the fix (stop reassigning
+min/max in the watcher, use fixed 10/15 constants) is identical in mechanism.
+
+`data/003/a`'s `txnGrid` conditional conflict (only manifests when filtered below 8 rows) needs the
+same constant-10/15 fix; verifying it needs an extra step (apply the account filter in the browser,
+not just load the default view) beyond the other screens' verification.

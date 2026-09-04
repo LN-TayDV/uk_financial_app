@@ -36,11 +36,13 @@ function deskH(n: number): number {
     return ROW_H * Math.max(n, 1) + HEADER_H + HBAR;
 }
 
+/** T-029: autoFitWindow:true + minRows/maxRows hằng số 10/15 — xem cfo/001/a's commit cho lý do
+ * (minRows>maxRows trước đây bị watcher gán maxRows=n mỗi lần cập nhật, luôn ≤10 khi n<10). */
 const cashflowGrid = reactive(createTGridOptions({
-    primaryKey: 'nam', gridId: 'cfo003-cf', width: 502,
-    height: deskH(6),
-    stretch: 'content', fillParent: false,
-    minRows: 10, maxRows: 6,
+    primaryKey: 'nam', gridId: 'cfo003-cf',
+    stretch: 'content', fillParent: true,
+    autoFitWindow: true,
+    minRows: 10, maxRows: 15,
     columns: [
         {key: 'nhan', headerText: 'Năm', width: 72},
         {key: 'cf', headerText: 'Dòng tiền (₫)', width: 140, formatter: (v) => fmtMoney(Math.round(Number(v)))},
@@ -53,12 +55,11 @@ const cashflowGrid = reactive(createTGridOptions({
 const cashflowInputGrid = reactive(createTGridOptions({
     primaryKey: 'id',
     gridId: 'cfo003-cashflow-input',
-    width: 272,
-    height: 200,
     stretch: 'fill',
     fillParent: true,
+    autoFitWindow: true,
     minRows: 10,
-    maxRows: 6,
+    maxRows: 15,
     selectionMode: 'cell',
     ntsControls: [{name: 'cashflow', controlType: 'TextBox'}],
     columns: [
@@ -158,12 +159,8 @@ watch(() => vm.mauVongLapTranNd132, (rows) => {
     vongLapGrid.dataSource = [...(rows ?? [])];
 }, {immediate: true, deep: true});
 watch(() => vm.cashflowYearRows, (rows) => {
-    const list = [...(rows ?? [])];
-    const n = Math.max(list.length, 1);
-    cashflowGrid.dataSource = list;
-    cashflowGrid.minRows = Math.max(n, 10);
-    cashflowGrid.maxRows = n;
-    cashflowGrid.height = deskH(n);
+    /* T-029: KHÔNG còn gán minRows/maxRows/height theo n — hằng số 10/15 (autoFitWindow) đã đủ. */
+    cashflowGrid.dataSource = [...(rows ?? [])];
 }, {immediate: true, deep: true});
 watch(
     () => vm.dongTien,

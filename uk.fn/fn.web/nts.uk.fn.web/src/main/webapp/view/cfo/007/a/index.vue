@@ -15,16 +15,18 @@ function deskH(n: number): number {
     return ROW_H * Math.max(n, 1) + HEADER_H + HBAR;
 }
 
+/** T-029: autoFitWindow:true + minRows/maxRows hằng số 10/15 (trước đây watcher gán maxRows=n=8
+ * cố định — vô hiệu hoá floor). */
 const metricsGrid = reactive(
     createTGridOptions({
         primaryKey: 'id',
         gridId: 'cfo007-metrics',
         width: 752,
-        height: deskH(8),
         stretch: 'content',
-        fillParent: false,
+        fillParent: true,
+        autoFitWindow: true,
         minRows: 10,
-        maxRows: 8,
+        maxRows: 15,
         columns: [
             {
                 key: 'ten',
@@ -70,15 +72,12 @@ const metricsGrid = reactive(
 watch(
     () => vm.metricsWithPercentile,
     (rows) => {
+        /* T-029: KHÔNG còn gán minRows/maxRows/height theo n — hằng số 10/15 (autoFitWindow) đã đủ. */
         const list = [...(rows ?? [])].map((m) => ({
             ...m,
             nhanDinh: m.percentile > 50 ? 'Trên trung vị' : 'Dưới trung vị',
         }));
-        const n = Math.max(list.length, 1);
         metricsGrid.dataSource = list as Record<string, unknown>[];
-        metricsGrid.minRows = Math.max(n, 10);
-        metricsGrid.maxRows = n;
-        metricsGrid.height = deskH(n);
     },
     {immediate: true, deep: true},
 );

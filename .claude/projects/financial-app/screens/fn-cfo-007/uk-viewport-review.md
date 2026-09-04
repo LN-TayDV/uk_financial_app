@@ -49,7 +49,7 @@
 |---|----|---------|----------|-----|
 | G1 | Anatomy 1-viewport UK twin | Wave E/F partial (shell/tGrid) | P1 | Đối chiếu §1–§2 vs ảnh twin |
 | G5 | Switch/tab thay vùng; không stack SaaS cards | Meta-row/switch đã có một phần | P1 | Bỏ card mềm còn sót; 1 work panel |
-| G7 | tGrid fillParent + stretch fill đầy pane | Engine fix 2026-08-06 — verify runtime | P0 | Host .uk-app-grid-host; reload FE |
+| G7 | tGrid fillParent + stretch fill đầy pane | ~~P0~~ VERIFIED 2026-09-04 (T-029) | Root cause thật KHÔNG phải fillParent — là `minRows:10,maxRows:8` mâu thuẫn (metricsGrid, 8 chỉ tiêu cố định), watcher gán `maxRows=n` mỗi lần data đổi. Sửa: `autoFitWindow:true` + `minRows:10/maxRows:15` hằng số. Verify MCP: floor-to-10 đúng (362px), header đầy đủ. Xem `docs/research/system_audit/T029_TGRID_FLEET_AUDIT.md`. |
 
 ## 4. Component map
 

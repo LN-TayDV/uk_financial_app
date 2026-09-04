@@ -18,16 +18,18 @@ function formatTy(v: number): string {
     return fmtNum(v / 1e9, 1) + ' tỷ';
 }
 
+/** T-029: autoFitWindow:true + minRows/maxRows hằng số 10/15 (trước đây bankGrid cố định 4 TCTD nên
+ * watcher gán maxRows=4 mãi mãi, luôn <10 — vô hiệu hoá floor vĩnh viễn). */
 const bankGrid = reactive(
     createTGridOptions({
         primaryKey: 'id',
         gridId: 'cfo005-banks',
         width: 1040,
-        height: deskH(4),
         stretch: 'content',
-        fillParent: false,
+        fillParent: true,
+        autoFitWindow: true,
         minRows: 10,
-        maxRows: 4,
+        maxRows: 15,
         columns: [
             {
                 key: 'tenTCTD',
@@ -88,12 +90,8 @@ const bankGrid = reactive(
 watch(
     () => vm.rows,
     (rows) => {
-        const list = [...(rows ?? [])];
-        const n = Math.max(list.length, 1);
-        bankGrid.dataSource = list as Record<string, unknown>[];
-        bankGrid.minRows = Math.max(n, 10);
-        bankGrid.maxRows = n;
-        bankGrid.height = deskH(n);
+        /* T-029: KHÔNG còn gán minRows/maxRows/height theo n — hằng số 10/15 (autoFitWindow) đã đủ. */
+        bankGrid.dataSource = [...(rows ?? [])] as Record<string, unknown>[];
     },
     {immediate: true, deep: true},
 );

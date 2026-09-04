@@ -15,16 +15,18 @@ function deskH(n: number): number {
     return ROW_H * Math.max(n, 1) + HEADER_H + HBAR;
 }
 
+/** T-029: autoFitWindow:true + minRows/maxRows hằng số 10/15 (trước đây 10/5 conflict tĩnh từ lúc
+ * tạo, không có watcher nào sửa lại — floor vô hiệu vĩnh viễn). */
 const dealsGrid = reactive(
     createTGridOptions({
         primaryKey: 'congTyMucTieu',
         gridId: 'cfo006-deals',
         width: 640,
-        height: deskH(5),
         stretch: 'content',
-        fillParent: false,
+        fillParent: true,
+        autoFitWindow: true,
         minRows: 10,
-        maxRows: 5,
+        maxRows: 15,
         columns: [
             {key: 'congTyMucTieu', headerText: 'Công ty mục tiêu', width: 220},
             {
