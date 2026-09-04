@@ -16,16 +16,19 @@ function deskH(n: number): number {
     return ROW_H * Math.max(n, 1) + HEADER_H;
 }
 
+/** T-029: autoFitWindow:true + minRows/maxRows hằng số 10/15 (trước đây watcher gán CẢ HAI
+ * minRows=maxRows=Math.max(n,10) — không mâu thuẫn nhưng bỏ dải 10-12 gốc, và không có ceiling nếu
+ * n vượt 12. Xem T029_TGRID_FLEET_AUDIT.md). */
 const planGrid = reactive(
     createTGridOptions({
         primaryKey: 'label',
         gridId: 'home001-plan-actual',
         width: 500,
-        height: deskH(4),
         stretch: 'content',
         fillParent: true,
+        autoFitWindow: true,
         minRows: 10,
-        maxRows: 12,
+        maxRows: 15,
         columns: [
             {key: 'label', headerText: 'Chỉ tiêu', width: 160},
             {key: 'plan', headerText: 'Kế hoạch Q2 (tỷ)', width: 120},
@@ -39,12 +42,8 @@ const planGrid = reactive(
 watch(
     () => vm.planVsActual,
     (rows) => {
-        const list = [...(rows ?? [])];
-        const n = Math.max(list.length, 1);
-        planGrid.dataSource = list as Record<string, unknown>[];
-        planGrid.minRows = Math.max(n, 10);
-        planGrid.maxRows = Math.max(n, 10);
-        planGrid.height = deskH(Math.max(n, 10));
+        /* T-029: KHÔNG còn gán minRows/maxRows/height theo n — hằng số 10/15 (autoFitWindow) đã đủ. */
+        planGrid.dataSource = [...(rows ?? [])] as Record<string, unknown>[];
     },
     {immediate: true, deep: true},
 );

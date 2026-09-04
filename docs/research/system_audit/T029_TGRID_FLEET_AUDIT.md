@@ -124,12 +124,16 @@ row height and the height the formula budgets for. Not a floor/ceiling bug, flag
 
 11 screens / 17 grids fixed and verified this pass (cfo/001 solo + 10-screen batch of 2/3/5).
 
-## Not yet fixed — carries to T-030
+## Fixed in T-029 v2 (Part A closeout)
 
-`home/001/a`'s `planGrid` watcher anti-pattern (collapses `minRows`/`maxRows` to always-equal
-`Math.max(n,10)` instead of inverting them — a different, lower-severity shape than the others,
-with a latent gap if row count ever exceeds 12 since no ceiling is reapplied) still needs the same
-fix (stop reassigning min/max in the watcher, use fixed 10/15 constants) — not done this pass.
+`home/001/a`'s `planGrid` — same `autoFitWindow:true` + `minRows:10/maxRows:15` constant fix (was:
+watcher collapsed `minRows`/`maxRows` to always-equal `Math.max(n,10)`, losing the original 10-12
+band and leaving no ceiling if row count ever exceeded 12). Verified MCP: h=362 (floor-to-10), 3
+real rows, headers full. This closes Part A — every list-style TGrid grid found in the Phase 0
+inventory that had a real floor/ceiling defect is now fixed (12 screens / 18 grids total across
+cfo/001, cfo/003-008, cfo/010, cfo/011, data/003, apar/101, home/001).
+
+## Not yet fixed — carries to T-030
 
 The `rowHeight` mismatch across `sbiz/001,003,004,005` (6 grids configure a `ROW_H=40` height-budget
 formula but never pass `rowHeight:40` into `createTGridOptions`, so the engine's own `rowHeight`
