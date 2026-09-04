@@ -3,13 +3,9 @@
  * SET-DATA-01 — MD catalog · Phase 2 P1: nts-t-grid (CF101 SoT)
  */
 import {reactive, watch} from 'vue';
-import {createTGridOptions, PAGE_HEIGHT, tgridPaging} from '@common/screen';
+import {createTGridOptions} from '@common/screen';
 
 const vm = getModel('DATA101_A');
-
-/** Desk đúng 10 row + V-scroll */
-const DESK_PAGE = 10;
-const DESK_10_ROW_H = 30 * DESK_PAGE + 40 + PAGE_HEIGHT;
 
 function onMasterRowClick(id: string | number): void {
     vm.editChannel(String(id));
@@ -31,22 +27,23 @@ const MASTER_COLS_TOTAL =
     MASTER_COL_W.systems +
     MASTER_COL_W.trangThai;
 
+/** T-029 v2 Phần B: bỏ tgridPaging — MOCK_CHANNELS chỉ 2 dòng cố định, không backend thật.
+ * Xem T029_TGRID_FLEET_AUDIT.md. */
 const masterGrid = reactive(
     createTGridOptions({
         primaryKey: 'id',
         gridId: 'data101-master',
         width: MASTER_COLS_TOTAL,
-        height: DESK_10_ROW_H,
         rowHeight: 30,
         headerHeight: 40,
         stretch: 'fill',
         fillParent: true,
-        minRows: DESK_PAGE,
-        maxRows: DESK_PAGE,
+        autoFitWindow: true,
+        minRows: 10,
+        maxRows: 15,
         selectionMode: 'row',
         selectedRowId: null as string | null,
         onRowClick: (rowId) => onMasterRowClick(rowId),
-        features: [tgridPaging(DESK_PAGE)],
         columns: [
             {key: 'kenhNap', headerText: 'Kênh nạp', width: MASTER_COL_W.kenhNap},
             {

@@ -133,6 +133,38 @@ real rows, headers full. This closes Part A — every list-style TGrid grid foun
 inventory that had a real floor/ceiling defect is now fixed (12 screens / 18 grids total across
 cfo/001, cfo/003-008, cfo/010, cfo/011, data/003, apar/101, home/001).
 
+## T-029 v2 Part B — fake pagination removed (2026-09-04)
+
+Confirmed mechanism: `tgridPaging()` gates `FEATURE.PAGING`; without it `pageData` returns
+`sortedData.value` unmodified (`useTGridPaging.ts:23`) — matches the originating prompt's claim
+exactly. 10 `tgridPaging(DESK_PAGE)` calls found across 9 screens, `DESK_PAGE` hard-coded per screen
+(16/14/10×8) to coincidentally match each screen's current fixed mock-row count, making every
+pagination bar permanently read "1/1".
+
+| Screen | Decision | Reason | Verify |
+|---|---|---|---|
+| `cf/101/a` | REMOVE | `MOCK_ACCOUNTS`, 2 fixed rows, no backend | PASS — no paging bar, floor OK |
+| `cf/102/a` | REMOVE | `MOCK_SCENARIOS`, 3 fixed rows, no backend | PASS |
+| `cf/103/a` | REMOVE | `MOCK_COUNTERPARTIES`, 3 fixed rows, no backend | PASS |
+| `cfo/102/a` | REMOVE | `MOCK_COVENANTS`, 3 fixed rows, no backend | PASS |
+| `cfo/103/a` | REMOVE | `buildDefaultTctds()`, 4 fixed rows, no backend | PASS |
+| `data/101/a` | REMOVE | `MOCK_CHANNELS`, 2 fixed rows, no backend | PASS |
+| `data/102/a` (master) | REMOVE | `buildMapRows()`, ~16-row fixed BCTC field-code catalog (enumerated, not user-grown), no backend — **this one naturally exercises the Part A ceiling**: 16 real rows > maxRows 15, confirmed clamped with internal scroll (`scrollHeight 497 > clientHeight 459`, `overflow-y:scroll`) | PASS |
+| `data/102/a` (pack rules) | REMOVE | computed/derived, small, no backend | PASS |
+| `form/101/a` | REMOVE | `buildDefaultVariables()`, 13-14 fixed rows, no backend | PASS |
+| `apar/101/a` | **KEEP**, pageSize 16→15 | Only screen with real backend persistence (Customer entity, T-025) — KH row count can genuinely grow via real CRUD, unlike the other 8's static mock catalogs | PASS — paging renders correctly with new pageSize; found and ruled out a **pre-existing, unrelated** total-count display bug (see below) |
+
+All 8 REMOVE screens replaced with the same `autoFitWindow:true, minRows:10, maxRows:15` formula as
+Part A; the now-unused `DESK_PAGE`/`DESK_10_ROW_H`(or `DESK_14_ROW_H`)/`tgridPaging` import were
+removed, not left as dead code.
+
+**New finding, out of scope for this gate**: `apar/101/a`'s pagination footer shows `"1-4 / 41"` —
+total 41 does not match any real count (Customer store is empty, only 4 mock NCC rows exist).
+Verified via `git stash` that this reproduces identically with the pre-v2 code (`DESK_PAGE=16`,
+unmodified) — **not** caused by this gate's change. Root cause not investigated (would require
+tracing `useTGridDataSource.ts`'s `insertions`/`buildMergedData()` merge, a separate rabbit hole);
+flagged for a future gate.
+
 ## Not yet fixed — carries to T-030
 
 The `rowHeight` mismatch across `sbiz/001,003,004,005` (6 grids configure a `ROW_H=40` height-budget

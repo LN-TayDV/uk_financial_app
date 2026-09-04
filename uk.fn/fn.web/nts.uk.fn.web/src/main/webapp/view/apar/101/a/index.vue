@@ -7,8 +7,13 @@ import {createTGridOptions, PAGE_HEIGHT, tgridPaging} from '@common/screen';
 
 const vm = getModel('APAR101_A');
 
-const DESK_PAGE = 16;
-const DESK_16_ROW_H = 30 * DESK_PAGE + 40 + PAGE_HEIGHT;
+/** T-029 v2 Phần B: apar/101/a là màn DUY NHẤT trong 9 màn Phần B GIỮ paging — phần KH đã là
+ * Customer entity thật (backend, T-025), số lượng khách hàng có thể tăng thật qua CRUD, không phải
+ * catalog cố định như 8 màn còn lại. Chỉ đổi DESK_PAGE 16→15 để khớp chuẩn maxRows Phần A (không
+ * còn là "trùng ngẫu nhiên với data hiện tại" mà là giá trị chuẩn dùng chung). Xem
+ * T029_TGRID_FLEET_AUDIT.md. */
+const DESK_PAGE = 15;
+const DESK_15_ROW_H = 30 * DESK_PAGE + 40 + PAGE_HEIGHT;
 
 function onMasterRowClick(id: string | number): void {
     vm.editPartner(String(id));
@@ -35,7 +40,7 @@ const masterGrid = reactive(
         primaryKey: 'id',
         gridId: 'apar101-master',
         width: MASTER_COLS_TOTAL,
-        height: DESK_16_ROW_H,
+        height: DESK_15_ROW_H,
         rowHeight: 30,
         headerHeight: 40,
         stretch: 'fill',

@@ -3,12 +3,9 @@
  * SET-FORM-01 — MD catalog · Phase 2 P1: nts-t-grid (CF101 SoT)
  */
 import {reactive, watch} from 'vue';
-import {createTGridOptions, PAGE_HEIGHT, tgridPaging} from '@common/screen';
+import {createTGridOptions} from '@common/screen';
 
 const vm = getModel('FORM101_A');
-
-const DESK_PAGE = 14;
-const DESK_14_ROW_H = 30 * DESK_PAGE + 40 + PAGE_HEIGHT;
 
 function onMasterRowClick(id: string | number): void {
     vm.editVariable(String(id));
@@ -30,22 +27,23 @@ const MASTER_COLS_TOTAL =
     MASTER_COL_W.duongDan +
     MASTER_COL_W.moTa;
 
+/** T-029 v2 Phần B: bỏ tgridPaging — buildDefaultVariables() chỉ ~13-14 dòng cố định (đúng khớp
+ * DESK_PAGE cũ = trang "1/1" vô nghĩa), không backend thật. Xem T029_TGRID_FLEET_AUDIT.md. */
 const masterGrid = reactive(
     createTGridOptions({
         primaryKey: 'maBien',
         gridId: 'form101-master',
         width: MASTER_COLS_TOTAL,
-        height: DESK_14_ROW_H,
         rowHeight: 30,
         headerHeight: 40,
         stretch: 'fill',
         fillParent: true,
-        minRows: DESK_PAGE,
-        maxRows: DESK_PAGE,
+        autoFitWindow: true,
+        minRows: 10,
+        maxRows: 15,
         selectionMode: 'row',
         selectedRowId: null as string | null,
         onRowClick: (rowId) => onMasterRowClick(rowId),
-        features: [tgridPaging(DESK_PAGE)],
         columns: [
             {key: 'maBien', headerText: 'Mã biến', width: MASTER_COL_W.maBien},
             {key: 'tenBien', headerText: 'Tên hiển thị', width: MASTER_COL_W.tenBien},

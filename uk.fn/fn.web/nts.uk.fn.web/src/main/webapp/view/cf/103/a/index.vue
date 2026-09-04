@@ -4,7 +4,7 @@
  * loại hình = nts-multi-checkbox (enum multi đóng — SoT)
  */
 import {reactive, ref, watch} from 'vue';
-import {createTGridOptions, PAGE_HEIGHT, tgridPaging, useFitFormLabelWidth} from '@common/screen';
+import {createTGridOptions, useFitFormLabelWidth} from '@common/screen';
 
 const vm = getModel('CF103_A');
 const viewTabs = vm.viewModeOptions.map(({value, text}) => ({id: value, title: text}));
@@ -13,8 +13,6 @@ const biendoRef = ref<HTMLElement | null>(null);
 useFitFormLabelWidth(detailRef);
 useFitFormLabelWidth(biendoRef);
 
-const DESK_PAGE = 10;
-const DESK_10_ROW_H = 30 * DESK_PAGE + 40 + PAGE_HEIGHT;
 /** Master A2 — «Mã» 110px; code+name cố định (350px), form codeLabel đầy đủ */
 const MASTER_COL_W = {code: 110, ten: 240} as const;
 const MASTER_COLS_TOTAL = MASTER_COL_W.code + MASTER_COL_W.ten;
@@ -23,22 +21,23 @@ function onMasterRowClick(id: string | number): void {
     vm.selectCounterparty(String(id));
 }
 
+/** T-029 v2 Phần B: bỏ tgridPaging — MOCK_COUNTERPARTIES chỉ 3 dòng cố định, không backend thật.
+ * Xem T029_TGRID_FLEET_AUDIT.md. */
 const masterGrid = reactive(
     createTGridOptions({
         primaryKey: 'id',
         gridId: 'cf103-master',
         width: MASTER_COLS_TOTAL,
-        height: DESK_10_ROW_H,
         rowHeight: 30,
         headerHeight: 40,
         stretch: 'fill',
         fillParent: true,
-        minRows: DESK_PAGE,
-        maxRows: DESK_PAGE,
+        autoFitWindow: true,
+        minRows: 10,
+        maxRows: 15,
         selectionMode: 'row',
         selectedRowId: null as string | null,
         onRowClick: (rowId) => onMasterRowClick(rowId),
-        features: [tgridPaging(DESK_PAGE)],
         columns: [
             {key: 'code', headerText: 'Mã', width: MASTER_COL_W.code},
             {key: 'tenTCTD', headerText: 'TCTD', width: MASTER_COL_W.ten},

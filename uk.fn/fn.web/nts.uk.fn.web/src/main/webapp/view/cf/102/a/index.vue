@@ -4,13 +4,9 @@
  * Wave F · nts-t-grid SoT (R-comp-03)
  */
 import {reactive, ref, watch} from 'vue';
-import {createTGridOptions, PAGE_HEIGHT, tgridPaging, useFitFormLabelWidth} from '@common/screen';
+import {createTGridOptions, useFitFormLabelWidth} from '@common/screen';
 
 const vm = getModel('CF102_A');
-
-/** Desk đúng 10 row + V-scroll */
-const DESK_PAGE = 10;
-const DESK_10_ROW_H = 30 * DESK_PAGE + 40 + PAGE_HEIGHT;
 
 /** Label col = max measured nts-form-label (+ required) — no wrap */
 const detailRef = ref<HTMLElement | null>(null);
@@ -24,22 +20,23 @@ function onMasterRowClick(id: string | number): void {
 const MASTER_COL_W = {code: 110, name: 188, macDinh: 88} as const;
 const MASTER_COLS_TOTAL = MASTER_COL_W.code + MASTER_COL_W.name + MASTER_COL_W.macDinh;
 
+/** T-029 v2 Phần B: bỏ tgridPaging — MOCK_SCENARIOS chỉ 3 dòng cố định, không backend thật.
+ * Xem T029_TGRID_FLEET_AUDIT.md. */
 const masterGrid = reactive(
     createTGridOptions({
         primaryKey: 'id',
         gridId: 'cf102-master',
         width: MASTER_COLS_TOTAL,
-        height: DESK_10_ROW_H,
         rowHeight: 30,
         headerHeight: 40,
         stretch: 'fill',
         fillParent: true,
-        minRows: DESK_PAGE,
-        maxRows: DESK_PAGE,
+        autoFitWindow: true,
+        minRows: 10,
+        maxRows: 15,
         selectionMode: 'row',
         selectedRowId: null as string | null,
         onRowClick: (rowId) => onMasterRowClick(rowId),
-        features: [tgridPaging(DESK_PAGE)],
         columns: [
             {key: 'code', headerText: 'Mã', width: MASTER_COL_W.code},
             {key: 'tenKichBan', headerText: 'Tên kịch bản', width: MASTER_COL_W.name},

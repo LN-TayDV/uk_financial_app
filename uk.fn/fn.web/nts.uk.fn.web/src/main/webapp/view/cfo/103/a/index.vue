@@ -4,13 +4,9 @@
  * Roadmap HTML table kept (ADR: editable form matrix).
  */
 import {reactive, watch} from 'vue';
-import {createTGridOptions, PAGE_HEIGHT, tgridPaging} from '@common/screen';
+import {createTGridOptions} from '@common/screen';
 
 const vm = getModel('CFO103_A');
-
-/** Desk đúng 10 row + V-scroll */
-const DESK_PAGE = 10;
-const DESK_10_ROW_H = 30 * DESK_PAGE + 40 + PAGE_HEIGHT;
 
 function formatMoney(v: unknown): string {
     const n = typeof v === 'number' ? v : Number(v);
@@ -34,22 +30,23 @@ const MASTER_COLS_TOTAL =
     MASTER_COL_W.hanMucToiDa +
     MASTER_COL_W.ghiChu;
 
+/** T-029 v2 Phần B: bỏ tgridPaging — buildDefaultTctds() chỉ 4 dòng cố định, không backend thật.
+ * Xem T029_TGRID_FLEET_AUDIT.md. */
 const masterGrid = reactive(
     createTGridOptions({
         primaryKey: 'id',
         gridId: 'cfo103-master',
         width: MASTER_COLS_TOTAL,
-        height: DESK_10_ROW_H,
         rowHeight: 30,
         headerHeight: 40,
         stretch: 'fill',
         fillParent: true,
-        minRows: DESK_PAGE,
-        maxRows: DESK_PAGE,
+        autoFitWindow: true,
+        minRows: 10,
+        maxRows: 15,
         selectionMode: 'row',
         selectedRowId: null as string | null,
         onRowClick: (rowId) => onMasterRowClick(rowId),
-        features: [tgridPaging(DESK_PAGE)],
         columns: [
             {key: 'tenTCTD', headerText: 'TCTD', width: MASTER_COL_W.tenTCTD},
             {

@@ -3,12 +3,10 @@
  * SET-DATA-02 — MD + pack rules · RULE 1.1 buttons-only #actions · criteria strip
  */
 import {reactive, watch} from 'vue';
-import {createTGridOptions, PAGE_HEIGHT, tgridPaging} from '@common/screen';
+import {createTGridOptions} from '@common/screen';
 
 const vm = getModel('DATA102_A');
 
-const DESK_PAGE = 10;
-const DESK_10_ROW_H = 30 * DESK_PAGE + 40 + PAGE_HEIGHT;
 const joinList = (v: unknown): string => (Array.isArray(v) ? v.join(', ') : String(v ?? '—'));
 
 function onMasterRowClick(id: string | number): void {
@@ -25,22 +23,24 @@ const MASTER_COL_W = {
 const MASTER_COLS_TOTAL =
     MASTER_COL_W.maNoiBo + MASTER_COL_W.nhan + MASTER_COL_W.cotFile + MASTER_COL_W.maDongTT + MASTER_COL_W.pack;
 
+/** T-029 v2 Phần B: bỏ tgridPaging — buildMapRows() là catalog cố định (~16 dòng mã chỉ tiêu BCTC
+ * enum sẵn, không backend thật, không CRUD thêm dòng qua UI). autoFitWindow maxRows=15 cho ceiling
+ * cuộn TRONG khung thay vì trang giả. Xem T029_TGRID_FLEET_AUDIT.md. */
 const masterGrid = reactive(
     createTGridOptions({
         primaryKey: 'id',
         gridId: 'data102-master',
         width: MASTER_COLS_TOTAL,
-        height: DESK_10_ROW_H,
         rowHeight: 30,
         headerHeight: 40,
         stretch: 'fill',
         fillParent: true,
-        minRows: DESK_PAGE,
-        maxRows: DESK_PAGE,
+        autoFitWindow: true,
+        minRows: 10,
+        maxRows: 15,
         selectionMode: 'row',
         selectedRowId: null as string | null,
         onRowClick: (rowId) => onMasterRowClick(rowId),
-        features: [tgridPaging(DESK_PAGE)],
         columns: [
             {key: 'maNoiBo', headerText: 'Mã nội bộ', width: MASTER_COL_W.maNoiBo},
             {key: 'nhan', headerText: 'Nhãn', width: MASTER_COL_W.nhan},
@@ -57,19 +57,20 @@ const masterGrid = reactive(
     }),
 );
 
+/** T-029 v2 Phần B: bỏ tgridPaging — packRules derive từ mapRows+PACK_OPTIONS, nhỏ, không backend
+ * thật. */
 const packGrid = reactive(
     createTGridOptions({
         primaryKey: 'packId',
         gridId: 'data102-pack',
         width: 520,
-        height: DESK_10_ROW_H,
         rowHeight: 30,
         headerHeight: 40,
         stretch: 'fill',
         fillParent: true,
-        minRows: DESK_PAGE,
-        maxRows: DESK_PAGE,
-        features: [tgridPaging(DESK_PAGE)],
+        autoFitWindow: true,
+        minRows: 10,
+        maxRows: 15,
         columns: [
             {key: 'label', headerText: 'Pack', width: 140},
             {

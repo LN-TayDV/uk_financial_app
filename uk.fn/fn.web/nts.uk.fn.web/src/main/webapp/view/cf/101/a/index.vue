@@ -4,15 +4,11 @@
  * P1 canonical gold · nts-t-grid SoT · fn-actions--halves
  */
 import {reactive, ref, watch} from 'vue';
-import {createTGridOptions, PAGE_HEIGHT, tgridPaging, useFitFormLabelWidth} from '@common/screen';
+import {createTGridOptions, useFitFormLabelWidth} from '@common/screen';
 
 const vm = getModel('CF101_A');
 const detailRef = ref<HTMLElement | null>(null);
 useFitFormLabelWidth(detailRef);
-
-/** Desk đúng 10 row + paging chrome (SPA Phase D) */
-const DESK_PAGE = 10;
-const DESK_10_ROW_H = 30 * DESK_PAGE + 40 + PAGE_HEIGHT;
 
 function onMasterRowClick(id: string | number): void {
     vm.selectAccount(String(id));
@@ -25,22 +21,24 @@ function onMasterRowClick(id: string | number): void {
 const MASTER_COL_W = {code: 110, name: 176, status: 100} as const;
 const MASTER_COLS_TOTAL = MASTER_COL_W.code + MASTER_COL_W.name + MASTER_COL_W.status;
 
+/** T-029 v2 Phần B: bỏ tgridPaging — MOCK_ACCOUNTS chỉ 2 dòng cố định, không có backend thật, không
+ * cách nào vượt DESK_PAGE cũ qua UI hiện có → thanh phân trang "1/1" vô nghĩa. Thay bằng
+ * autoFitWindow (cùng công thức Phần A). Xem T029_TGRID_FLEET_AUDIT.md. */
 const masterGrid = reactive(
     createTGridOptions({
         primaryKey: 'id',
         gridId: 'cf101-master',
         width: MASTER_COLS_TOTAL,
-        height: DESK_10_ROW_H,
         rowHeight: 30,
         headerHeight: 40,
         stretch: 'fill',
         fillParent: true,
-        minRows: DESK_PAGE,
-        maxRows: DESK_PAGE,
+        autoFitWindow: true,
+        minRows: 10,
+        maxRows: 15,
         selectionMode: 'row',
         selectedRowId: null as string | null,
         onRowClick: (rowId) => onMasterRowClick(rowId),
-        features: [tgridPaging(DESK_PAGE)],
         columns: [
             {key: 'code', headerText: 'Mã', width: MASTER_COL_W.code},
             {key: 'tenNganHang', headerText: 'Ngân hàng', width: MASTER_COL_W.name},
