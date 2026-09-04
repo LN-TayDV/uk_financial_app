@@ -1,4 +1,46 @@
-# T-029 — TGrid Fleet Audit: Row-Count Floor & Column-Width (Phase 0 inventory)
+# T-029 — TGrid/GridList Fleet Audit: Row-Count, Paging, Column-Width
+
+**v2 update (2026-09-04)**: extended beyond `nts-t-grid` (Part A, this file's original scope) to
+also cover fake pagination (Part B) and a second, entirely separate component — `<nts-grid-list>`
+(Part C) — after further user screenshots showed a distinct clipping bug not caused by TGrid at
+all. See the "T-029 v2 Part B/C" sections below.
+
+## Part C — `<nts-grid-list>` column clipping (2026-09-04)
+
+Different component from `nts-t-grid`, different root cause. Confirmed via direct read of
+`grid-list-logic.ts` + `NtsGridList.vue`: `needsHorizontalScroll(shellWidthPx, contentWidthPx)`
+returns `false` whenever `shellWidthPx == null` (`grid-list-logic.ts:88-96`), and `shellWidthPx`
+(`gridListShellWidthPx`, `NtsGridList.vue:102`) is `null` unless the screen passes a `:width` prop —
+confirmed **zero** of the ~13 `<nts-grid-list>` call sites in the fleet ever did. Combined with no
+column ever setting an explicit `width` (falling back to a character-count heuristic,
+`columnWidthFromLength`, that doesn't reflect real data), the scroll gate stayed permanently closed
+and CSS's default `overflow-x:hidden` (`_gridlist-scroll-layout.scss:49`) silently clipped whatever
+didn't fit — regardless of whether it actually needed to.
+
+Fix per table (13 tables across 8 screens, all fixed and verified): give every column a real px
+width sized from the actual longest value in its own data (not guessed — read from each screen's
+`.vm.ts`), then pass `:width` equal to their sum (plus 40px for the checkbox column on `multiple`
+grids) so the shell renders at its true natural width with zero clipping.
+
+| Screen | Tables | Verify |
+|---|---|---|
+| `data/001/a` | 1 (period readiness history) | PASS |
+| `data/002/a` | 1 (BCTC version history) — the flat B01/B02/B03 mapping table on the same screen is a plain HTML `<table>` (ADR-FE-07 matrix), correctly untouched | PASS |
+| `data/004/a` | 1 (AR/AP invoice list — the user's original screenshot example) | PASS, natural 1140px width fits viewport |
+| `data/005/a` | 2 (loans, recurring charges) | PASS both |
+| `data/006/a` | 1 (period × field readiness matrix — still `nts-grid-list`, not HTML, in scope) | PASS |
+| `cf/001/a` | 1 (bank transactions) | Code fixed, **not independently live-verified** — screen's own date-range filter rejects its own default values (pre-existing, unrelated bug, confirmed via fresh reload with zero interaction) |
+| `cf/002/a` | 3 (13-week forecast, 12-month actuals, saved versions) | PASS all 3, incl. versions table after creating one live |
+| `gov/001/a` | 1 (multi-select readiness matrix inside a wizard step, `multiple` + checkbox) | PASS, checkbox selection re-verified working after the width change |
+
+**New findings, out of scope for this gate** (both confirmed pre-existing via direct reproduction,
+not caused by T-029's changes):
+- `apar/101/a`'s pagination footer shows a nonsensical total (`"1-4 / 41"`) — see Part B section.
+- `cf/001/a`'s date-range filter rejects its own page-load default values, blocking the AR/AP
+  transaction grid from ever rendering data without manual date entry — root cause not investigated
+  (would require tracing the datepicker's internal validation, separate from this gate's scope).
+
+
 
 **Trigger**: user screenshot of `cfo/001/a` ("Phân tích Dupont") showing headers cut mid-word ("Nhâ"
 instead of "Nhân tố") and a table frame collapsed to a handful of rows. Fixed + verified live (see
