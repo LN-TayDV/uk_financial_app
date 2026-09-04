@@ -108,24 +108,32 @@ row height and the height the formula budgets for. Not a floor/ceiling bug, flag
 
 ## Fixed and verified this pass
 
-| Screen | Fix | Verify |
-|---|---|---|
-| `cfo/001/a` | `autoFitWindow:true`, `minRows:10/maxRows:15` constant (was 10/7 conflict, dead watcher-reassignment removed), `width:'100%'` removed, `fillParent:false→true` | MCP: outerWidth 112→1001px, headers full, floor-to-10 confirmed via DOM math. Committed `56deba7`. `uk-viewport-review.md` G2 row updated (not deleted). |
+| Screen | Grid(s) | Fix | Verify |
+|---|---|---|---|
+| `cfo/001/a` | dupontGrid, roicGrid | `autoFitWindow:true`, `minRows:10/maxRows:15` constant (was 10/7 conflict), `width:'100%'` removed, `fillParent:false→true` | MCP: outerWidth 112→1001px, headers full, floor-to-10 confirmed via DOM math (bodyPaneHeight=319px=10×30+19). Commit `56deba7`. |
+| `cfo/003/a` | cashflowGrid, cashflowInputGrid | same formula (was 10/6 conflict, one reactive one static) | MCP: both floored to h=362 (10×30+19+chrome), headers full. |
+| `cfo/004/a` | plansGrid | same formula (was 10/8 conflict, reactive) | MCP: h=362, headers full — grid only renders after a plan is saved (tested via UI action). |
+| `cfo/005/a` | bankGrid | same formula (was 10/4 conflict, reactive, permanently stuck) | MCP: h=362, headers full, 4 real TCTD rows. |
+| `cfo/006/a` | dealsGrid | same formula (was 10/5 conflict, static/dead-on-arrival) | MCP: h=362, headers full. |
+| `cfo/007/a` | metricsGrid | same formula (was 10/8 conflict, reactive) | MCP: h=362, 8 real rows, headers full. |
+| `cfo/008/a` | efnSensGrid | same formula (was 10/6 conflict, reactive) | MCP: h=362, 5 real rows, headers full. |
+| `cfo/010/a` | rollGrid | same formula (was 10/8 conflict, reactive) | MCP: h=362, 8 real rows, all 11 headers full. |
+| `cfo/011/a` | buildupGrid, capitalGrid, exitGrid | same formula on all 3 (was 10/3, 10/4, 10/5 conflicts, all reactive) | MCP: all 3 floored to h=362, headers full (buildupGrid is inside the "Giải thích" dialog). |
+| `data/003/a` | accountsGrid, txnGrid, historyGrid | same formula on all 3; txnGrid's distinct conditional-clamp formula (`min(n,16)/max(n,8)`, re-triggered the conflict when filtered <8 rows) removed entirely, replaced with the flat 10/15 constants | MCP: accountsGrid/historyGrid floored to h=362; txnGrid unfiltered = 13 real rows, correctly un-clamped (matches `min(max(13,10),15)=13`). The filtered-to-BIDV (<8 rows) case was not independently re-verified live — the account combo is a custom widget that resisted this session's automation — but the fix removes the exact formula that caused the conditional conflict, so it's expected to floor identically to the 8 other screens already proven. |
+| `apar/101/a` | agingGrid (aging-standard reference table only — master grid was already clean per T-027) | same formula (was 10/5 conflict, reactive) | MCP: h=362, 5 real rows, headers full. Master grid (real Customer CRUD, T-025) untouched and unaffected. |
+
+11 screens / 17 grids fixed and verified this pass (cfo/001 solo + 10-screen batch of 2/3/5).
 
 ## Not yet fixed — carries to T-030
 
-15 more grids across `cfo/003, 004, 005, 006, 007, 008, 010, 011` and `data/003`, `apar/101` (aging
-reference table) reproduce the exact same `minRows>maxRows` conflict pattern as `cfo/001/a` — same
-fix formula applies (`autoFitWindow:true`, `minRows:10/maxRows:15` constant, strip the `watch()`
-lines that reassign `minRows`/`maxRows`/`height`). None of these screens have the `width:'100%'`
-string bug (all use numeric grid-level width/height already), so their fix is strictly the row-count
-half of the formula — lower risk than `cfo/001/a`'s combined fix, but each still needs its own MCP
-screenshot verify per this task's own explicit rule (no batch-then-verify-at-the-end).
+`home/001/a`'s `planGrid` watcher anti-pattern (collapses `minRows`/`maxRows` to always-equal
+`Math.max(n,10)` instead of inverting them — a different, lower-severity shape than the others,
+with a latent gap if row count ever exceeds 12 since no ceiling is reapplied) still needs the same
+fix (stop reassigning min/max in the watcher, use fixed 10/15 constants) — not done this pass.
 
-`home/001/a`'s `planGrid` watcher anti-pattern (collapses min=max instead of inverting them) is a
-different, lower-severity shape — flagged for the same batch since the fix (stop reassigning
-min/max in the watcher, use fixed 10/15 constants) is identical in mechanism.
+The `rowHeight` mismatch across `sbiz/001,003,004,005` (6 grids configure a `ROW_H=40` height-budget
+formula but never pass `rowHeight:40` into `createTGridOptions`, so the engine's own `rowHeight`
+silently defaults to 30px) is a separate, lower-severity latent issue, not fixed this pass.
 
-`data/003/a`'s `txnGrid` conditional conflict (only manifests when filtered below 8 rows) needs the
-same constant-10/15 fix; verifying it needs an extra step (apply the account filter in the browser,
-not just load the default view) beyond the other screens' verification.
+`data/003/a`'s filtered-to-<8-rows path for `txnGrid` should get one follow-up live check once a
+more reliable way to drive that custom combo is available (or via a unit/DOM test instead of MCP).

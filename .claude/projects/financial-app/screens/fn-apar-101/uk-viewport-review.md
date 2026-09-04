@@ -52,7 +52,7 @@
 | G2 | Search + 絞り込み + × trên master | Filter text có; icon/spacing UK chưa chứng minh | P0 | Match UK MD filter row |
 | G3 | Header list xám đậm + chữ trắng; row select | nts-t-grid theme — verify visual | P1 | Theme token + selectionMode row |
 | G4 | Form (必須) đỏ + nhãn‖input ngang hẹp | nts-form-label required — verify density | P1 | Field width theo nội dung |
-| G7 | tGrid fillParent + stretch fill đầy pane | Engine fix 2026-08-06 — verify runtime | P0 | Host .uk-app-grid-host; reload FE |
+| G7 | tGrid fillParent + stretch fill đầy pane | ~~P0~~ VERIFIED 2026-09-04 (T-029, aging reference grid only — master grid was clean per T-027) | Root cause KHÔNG phải fillParent — agingGrid's watcher gán `maxRows=Math.max(n,4)=5` (n=5 dòng AGING_STANDARD cố định) trong khi `minRows=10` — mâu thuẫn. Sửa: `autoFitWindow:true` + `minRows:10/maxRows:15` hằng số. Verify MCP: floor-to-10 đúng (362px), header đầy đủ, master grid (KH real CRUD, T-025) không đụng tới. Xem `docs/research/system_audit/T029_TGRID_FLEET_AUDIT.md`. |
 
 ## 4. Component map
 

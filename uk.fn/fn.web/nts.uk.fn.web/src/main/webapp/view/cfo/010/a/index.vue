@@ -33,16 +33,18 @@ function formatDelta(abs: number | null, pct: number | null): string {
 
 const moneyFmt = (v: unknown) => fmtMoney(Math.round(Number(v)));
 
+/** T-029: autoFitWindow:true + minRows/maxRows hằng số 10/15 (trước đây watcher gán maxRows=n=8 cố
+ * định — vô hiệu hoá floor, xem T029_TGRID_FLEET_AUDIT.md). */
 const rollGrid = reactive(
     createTGridOptions({
         primaryKey: 'period',
         gridId: 'cfo010-roll',
         width: 1246,
-        height: deskH(8),
         stretch: 'content',
-        fillParent: false,
+        fillParent: true,
+        autoFitWindow: true,
         minRows: 10,
-        maxRows: 8,
+        maxRows: 15,
         columns: [
             {key: 'period', headerText: 'Kỳ', width: 88},
             {key: 'nguyenGiaMo', headerText: 'Nguyên giá mở', width: 120, formatter: moneyFmt},
@@ -81,12 +83,8 @@ const rollGrid = reactive(
 watch(
     () => vm.rollForwardRows,
     (rows) => {
-        const list = [...(rows ?? [])];
-        const n = Math.max(list.length, 1);
-        rollGrid.dataSource = list as Record<string, unknown>[];
-        rollGrid.minRows = Math.max(n, 10);
-        rollGrid.maxRows = n;
-        rollGrid.height = deskH(n);
+        /* T-029: KHÔNG còn gán minRows/maxRows/height theo n — hằng số 10/15 (autoFitWindow) đã đủ. */
+        rollGrid.dataSource = [...(rows ?? [])] as Record<string, unknown>[];
     },
     {immediate: true, deep: true},
 );

@@ -21,16 +21,18 @@ function formatMoneyCell(v: unknown): string {
     return fmtMoney(Number(v));
 }
 
+/** T-029: autoFitWindow:true + minRows/maxRows hằng số 10/15 (trước đây watcher gán maxRows=n=4 cố
+ * định — vô hiệu hoá floor, xem T029_TGRID_FLEET_AUDIT.md). */
 const accountsGrid = reactive(
     createTGridOptions({
         primaryKey: 'accountId',
         gridId: 'data003-accounts',
         width: 708,
-        height: deskH(4),
         stretch: 'content',
         fillParent: true,
+        autoFitWindow: true,
         minRows: 10,
-        maxRows: 4,
+        maxRows: 15,
         columns: [
             {key: 'tenNganHang', headerText: 'Ngân hàng', width: 140},
             {key: 'soTaiKhoan', headerText: 'Số TK', width: 110},
@@ -43,16 +45,19 @@ const accountsGrid = reactive(
     }),
 );
 
+/** T-029: autoFitWindow:true + minRows/maxRows hằng số 10/15 (trước đây watcher dùng công thức clamp
+ * riêng — min(n,16)/max(n,8) — tái tạo conflict 10>8 khi lọc còn <8 giao dịch, vd BIDV 2 dòng. Xem
+ * T029_TGRID_FLEET_AUDIT.md). */
 const txnGrid = reactive(
     createTGridOptions({
         primaryKey: 'txnKey',
         gridId: 'data003-txns',
         width: 978,
-        height: deskH(8),
         stretch: 'content',
         fillParent: true,
+        autoFitWindow: true,
         minRows: 10,
-        maxRows: 16,
+        maxRows: 15,
         columns: [
             {key: 'txnDate', headerText: 'Ngày GD', width: 110},
             {key: 'tenNganHang', headerText: 'TK', width: 120},
@@ -66,16 +71,18 @@ const txnGrid = reactive(
     }),
 );
 
+/** T-029: autoFitWindow:true + minRows/maxRows hằng số 10/15 (trước đây watcher gán maxRows=n=5 cố
+ * định — vô hiệu hoá floor). */
 const historyGrid = reactive(
     createTGridOptions({
         primaryKey: 'thoiGian',
         gridId: 'data003-history',
         width: 870,
-        height: deskH(5),
         stretch: 'content',
         fillParent: true,
+        autoFitWindow: true,
         minRows: 10,
-        maxRows: 5,
+        maxRows: 15,
         columns: [
             {key: 'thoiGian', headerText: 'Thời gian', width: 140},
             {key: 'loai', headerText: 'Loại', width: 110},
@@ -90,12 +97,8 @@ const historyGrid = reactive(
 watch(
     () => vm.accounts,
     (rows) => {
-        const list = [...(rows ?? [])];
-        const n = Math.max(list.length, 1);
-        accountsGrid.dataSource = list as Record<string, unknown>[];
-        accountsGrid.minRows = Math.max(n, 10);
-        accountsGrid.maxRows = n;
-        accountsGrid.height = deskH(n);
+        /* T-029: KHÔNG còn gán minRows/maxRows/height theo n — hằng số 10/15 (autoFitWindow) đã đủ. */
+        accountsGrid.dataSource = [...(rows ?? [])] as Record<string, unknown>[];
     },
     {immediate: true, deep: true},
 );
@@ -103,15 +106,12 @@ watch(
 watch(
     () => vm.filteredTransactions,
     (rows) => {
-        const list = (rows ?? []).map((t, i) => ({
+        /* T-029: KHÔNG còn gán minRows/maxRows/height theo n — hằng số 10/15 (autoFitWindow) đã đủ;
+         * công thức clamp riêng trước đây tái tạo conflict khi lọc còn <8 giao dịch (đã bỏ). */
+        txnGrid.dataSource = (rows ?? []).map((t, i) => ({
             ...t,
             txnKey: `${t.accountId}-${t.txnDate}-${i}`,
-        }));
-        const n = Math.max(list.length, 1);
-        txnGrid.dataSource = list as Record<string, unknown>[];
-        txnGrid.minRows = Math.max(Math.min(n, 16), 10);
-        txnGrid.maxRows = Math.min(Math.max(n, 8), 16);
-        txnGrid.height = deskH(Math.min(Math.max(n, 1), 16));
+        })) as Record<string, unknown>[];
     },
     {immediate: true, deep: true},
 );
@@ -119,12 +119,8 @@ watch(
 watch(
     () => vm.importHistory,
     (rows) => {
-        const list = [...(rows ?? [])];
-        const n = Math.max(list.length, 1);
-        historyGrid.dataSource = list as Record<string, unknown>[];
-        historyGrid.minRows = Math.max(n, 10);
-        historyGrid.maxRows = n;
-        historyGrid.height = deskH(n);
+        /* T-029: KHÔNG còn gán minRows/maxRows/height theo n — hằng số 10/15 (autoFitWindow) đã đủ. */
+        historyGrid.dataSource = [...(rows ?? [])] as Record<string, unknown>[];
     },
     {immediate: true, deep: true},
 );

@@ -26,16 +26,18 @@ function formatRatio(v: number): string {
     return fmtNum(v, 2) + 'x';
 }
 
+/** T-029: autoFitWindow:true + minRows/maxRows hằng số 10/15 trên cả 3 grid màn này (trước đây mỗi
+ * grid có watcher gán maxRows=n cố định — vô hiệu hoá floor, xem T029_TGRID_FLEET_AUDIT.md). */
 const buildUpGrid = reactive(
     createTGridOptions({
         primaryKey: 'vong',
         gridId: 'cfo011-buildup',
         width: 540,
-        height: deskH(3),
         stretch: 'content',
-        fillParent: false,
+        fillParent: true,
+        autoFitWindow: true,
         minRows: 10,
-        maxRows: 3,
+        maxRows: 15,
         columns: [
             {key: 'vong', headerText: 'Vòng', width: 140},
             {
@@ -55,11 +57,11 @@ const capitalGrid = reactive(
         primaryKey: 'id',
         gridId: 'cfo011-capital',
         width: 940,
-        height: deskH(4),
         stretch: 'content',
-        fillParent: false,
+        fillParent: true,
+        autoFitWindow: true,
         minRows: 10,
-        maxRows: 4,
+        maxRows: 15,
         columns: [
             {key: 'vong', headerText: 'Vòng', width: 100},
             {key: 'thoiDiem', headerText: 'Thời điểm', width: 100},
@@ -104,11 +106,11 @@ const exitGrid = reactive(
         primaryKey: 'coDong',
         gridId: 'cfo011-exit',
         width: 688,
-        height: deskH(5),
         stretch: 'content',
-        fillParent: false,
+        fillParent: true,
+        autoFitWindow: true,
         minRows: 10,
-        maxRows: 5,
+        maxRows: 15,
         columns: [
             {
                 key: 'coDong',
@@ -151,12 +153,8 @@ const exitGrid = reactive(
 watch(
     () => vm.buildUpRows,
     (rows) => {
-        const list = [...(rows ?? [])];
-        const n = Math.max(list.length, 1);
-        buildUpGrid.dataSource = list as Record<string, unknown>[];
-        buildUpGrid.minRows = Math.max(n, 10);
-        buildUpGrid.maxRows = n;
-        buildUpGrid.height = deskH(n);
+        /* T-029: KHÔNG còn gán minRows/maxRows/height theo n — hằng số 10/15 (autoFitWindow) đã đủ. */
+        buildUpGrid.dataSource = [...(rows ?? [])] as Record<string, unknown>[];
     },
     {immediate: true, deep: true},
 );
@@ -164,15 +162,11 @@ watch(
 watch(
     () => vm.capitalHistoryRows,
     (rows) => {
-        const list = [...(rows ?? [])].map((r, idx) => ({
+        /* T-029: KHÔNG còn gán minRows/maxRows/height theo n — hằng số 10/15 (autoFitWindow) đã đủ. */
+        capitalGrid.dataSource = [...(rows ?? [])].map((r, idx) => ({
             ...r,
             id: `${r.vong}-${r.nhaDauTu}-${idx}`,
-        }));
-        const n = Math.max(list.length, 1);
-        capitalGrid.dataSource = list as Record<string, unknown>[];
-        capitalGrid.minRows = Math.max(n, 10);
-        capitalGrid.maxRows = n;
-        capitalGrid.height = deskH(n);
+        })) as Record<string, unknown>[];
     },
     {immediate: true, deep: true},
 );
@@ -180,12 +174,8 @@ watch(
 watch(
     () => vm.exitScenarioRows,
     (rows) => {
-        const list = [...(rows ?? [])];
-        const n = Math.max(list.length, 1);
-        exitGrid.dataSource = list as Record<string, unknown>[];
-        exitGrid.minRows = Math.max(n, 10);
-        exitGrid.maxRows = n;
-        exitGrid.height = deskH(n);
+        /* T-029: KHÔNG còn gán minRows/maxRows/height theo n — hằng số 10/15 (autoFitWindow) đã đủ. */
+        exitGrid.dataSource = [...(rows ?? [])] as Record<string, unknown>[];
     },
     {immediate: true, deep: true},
 );

@@ -74,16 +74,19 @@ watch(
     {immediate: true},
 );
 
+/** T-029: autoFitWindow:true + minRows/maxRows hằng số 10/15 (trước đây watcher gán
+ * maxRows=Math.max(n,4)=5 cố định với n=5 dòng AGING_STANDARD — vô hiệu hoá floor 10, xem
+ * T029_TGRID_FLEET_AUDIT.md). */
 const agingGrid = reactive(
     createTGridOptions({
         primaryKey: 'bucketId',
         gridId: 'apar101-aging',
         width: 460,
-        height: 30 * 8 + 40,
         stretch: 'content',
         fillParent: true,
+        autoFitWindow: true,
         minRows: 10,
-        maxRows: 12,
+        maxRows: 15,
         columns: [
             {key: 'bucketId', headerText: 'Bucket', width: 120},
             {key: 'nhanVN', headerText: 'Nhãn VN', width: 200},
@@ -96,11 +99,8 @@ const agingGrid = reactive(
 watch(
     () => vm.agingStandard,
     (rows) => {
-        const list = [...(rows ?? [])];
-        agingGrid.dataSource = list as unknown as Record<string, unknown>[];
-        agingGrid.minRows = Math.max(list.length, 10);
-        agingGrid.maxRows = Math.max(list.length, 4);
-        agingGrid.height = 30 * Math.max(list.length, 4) + 40;
+        /* T-029: KHÔNG còn gán minRows/maxRows/height theo n — hằng số 10/15 (autoFitWindow) đã đủ. */
+        agingGrid.dataSource = [...(rows ?? [])] as unknown as Record<string, unknown>[];
     },
     {immediate: true, deep: true},
 );

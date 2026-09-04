@@ -17,16 +17,18 @@ function deskH(n: number): number {
     return ROW_H * Math.max(n, 1) + HEADER_H + HBAR;
 }
 
+/** T-029: autoFitWindow:true + minRows/maxRows hằng số 10/15 (trước đây watcher gán maxRows=n=5 cố
+ * định — vô hiệu hoá floor, xem T029_TGRID_FLEET_AUDIT.md). */
 const efnSensGrid = reactive(
     createTGridOptions({
         primaryKey: 'tangTruong',
         gridId: 'cfo008-efn-sens',
         width: 300,
-        height: deskH(6),
         stretch: 'content',
-        fillParent: false,
+        fillParent: true,
+        autoFitWindow: true,
         minRows: 10,
-        maxRows: 6,
+        maxRows: 15,
         columns: [
             {
                 key: 'tangTruong',
@@ -48,12 +50,8 @@ const efnSensGrid = reactive(
 watch(
     () => vm.bangDoNhay,
     (rows) => {
-        const list = [...(rows ?? [])];
-        const n = Math.max(list.length, 1);
-        efnSensGrid.dataSource = list as Record<string, unknown>[];
-        efnSensGrid.minRows = Math.max(n, 10);
-        efnSensGrid.maxRows = n;
-        efnSensGrid.height = deskH(n);
+        /* T-029: KHÔNG còn gán minRows/maxRows/height theo n — hằng số 10/15 (autoFitWindow) đã đủ. */
+        efnSensGrid.dataSource = [...(rows ?? [])] as Record<string, unknown>[];
     },
     {immediate: true, deep: true},
 );

@@ -48,7 +48,7 @@
 |---|----|---------|----------|-----|
 | G1 | Anatomy 1-viewport UK twin | Wave E/F partial (shell/tGrid) | P1 | Đối chiếu §1–§2 vs ảnh twin |
 | G5 | Switch/tab thay vùng; không stack SaaS cards | Meta-row/switch đã có một phần | P1 | Bỏ card mềm còn sót; 1 work panel |
-| G7 | tGrid fillParent + stretch fill đầy pane | Engine fix 2026-08-06 — verify runtime | P0 | Host .uk-app-grid-host; reload FE |
+| G7 | tGrid fillParent + stretch fill đầy pane | ~~P0~~ VERIFIED 2026-09-04 (T-029) | Root cause thật KHÔNG phải fillParent — 3 grid màn này (accountsGrid, txnGrid, historyGrid). accountsGrid/historyGrid có `minRows:10` vs `maxRows:4/5` mâu thuẫn tĩnh + watcher gán `maxRows=n`. txnGrid có công thức clamp riêng (`min(n,16)/max(n,8)`) tái tạo conflict khi lọc <8 giao dịch — đã bỏ, thay hằng số 10/15. Verify MCP: accountsGrid/historyGrid floor-to-10 đúng (362px); txnGrid mặc định 13 dòng (không cần floor, đúng công thức min(max(13,10),15)=13) — nhánh lọc <8 dòng chưa tự verify được qua MCP (combo filter custom khó tự động hoá trong lượt này) nhưng sửa đúng theo cơ chế đã xác nhận ở các màn khác. Xem `docs/research/system_audit/T029_TGRID_FLEET_AUDIT.md`. |
 
 ## 4. Component map
 
