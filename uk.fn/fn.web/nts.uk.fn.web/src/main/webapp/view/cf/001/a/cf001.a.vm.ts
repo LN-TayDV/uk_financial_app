@@ -139,14 +139,25 @@ const WEEKLY_INOUT_LABELS = ['4 tuần trước', '3 tuần trước', '2 tuần
 const WEEKLY_INOUT_THU = [40.0, 44.0, 47.0, 50.0];
 const WEEKLY_INOUT_CHI = [38.0, 41.0, 43.4, 45.8];
 
+/**
+ * T-030 Phase 2, Bug 2: mock giao dịch cố định ở 24-28/06/2026 (xem MOCK_ACCOUNTS) — mặc định cũ
+ * `denNgay = today()`/`tuNgay = daysAgo(30)` tính theo NGÀY HỆ THỐNG THẬT, nên khi "hôm nay" trôi
+ * qua xa mốc 06/2026 (đã xác nhận: ngày hệ thống hiện tại nằm sau tháng 6/2026), khoảng mặc định
+ * không còn trùng dữ liệu mock nào — bảng giao dịch luôn trống ngay lần tải đầu. ĐÃ VERIFY qua MCP:
+ * đây KHÔNG phải lỗi validate/format ngày (dateRangeError luôn null lúc mount, giá trị mặc định
+ * không hề bị chính bộ lọc từ chối) — giả thuyết "date-picker format lệch" trong prompt gốc SAI.
+ * Sửa đúng chỗ: neo mặc định theo NGÀY GIAO DỊCH MỚI NHẤT có thật trong mock, không theo Date.now().
+ */
+const MOCK_LATEST_TXN_DATE = '2026-06-28';
+
 @Bean(CF001_A_REG)
 export class Cf001A extends ScreenModel {
     readonly accounts = ref<Cf001Account[]>(MOCK_ACCOUNTS);
     readonly activeTab = ref<string>('portfolio');
 
     readonly boLocTienTe = ref<'VND' | 'USD'>('VND');
-    readonly tuNgay = ref(this.daysAgo(30));
-    readonly denNgay = ref(this.today());
+    readonly tuNgay = ref(this.daysBefore(MOCK_LATEST_TXN_DATE, 30));
+    readonly denNgay = ref(MOCK_LATEST_TXN_DATE);
 
     readonly addForm = ref({
         tenNganHang: '',
@@ -312,6 +323,14 @@ export class Cf001A extends ScreenModel {
     private daysAgo(days: number): string {
         const d = new Date();
         d.setDate(d.getDate() - days);
+        return d.toISOString().slice(0, 10);
+    }
+
+    /** Như daysAgo() nhưng neo theo 1 ngày ISO cho trước thay vì Date.now() — dùng để mặc định
+     * tuNgay theo dữ liệu mock cố định, không theo ngày hệ thống thật (xem MOCK_LATEST_TXN_DATE). */
+    private daysBefore(iso: string, days: number): string {
+        const d = new Date(`${iso}T00:00:00Z`);
+        d.setUTCDate(d.getUTCDate() - days);
         return d.toISOString().slice(0, 10);
     }
 
