@@ -109,7 +109,7 @@ watch(
 </script>
 
 <template>
-    <app-page-layout class="data102-a-page">
+    <app-page-layout :max-width="1400" class="data102-a-page">
         <template #actions>
             <div class="fn-actions fn-actions--halves">
                 <div class="fn-actions__main">
@@ -141,7 +141,7 @@ watch(
 
         <nts-tab-panel v-model="vm.activeTab" :data-source="vm.tabs" direction="horizontal">
             <div v-if="vm.activeTab === 'map'" class="data102-a-panel">
-                <app-master-detail-layout :master-width="420" class="data102-a-master-detail">
+                <app-master-detail-layout :master-width="360" class="data102-a-master-detail">
                     <template #master>
                         <p v-if="vm.hasNoMapping" class="data102-a-empty">Chưa có mapping — import có thể lỗi cột.</p>
                         <div v-else class="uk-app-grid-host data102-a-master-host">

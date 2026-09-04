@@ -69,7 +69,7 @@ watch(
 </script>
 
 <template>
-    <app-page-layout align="start" class="cf101-a-page">
+    <app-page-layout :max-width="1400" align="start" class="cf101-a-page">
         <app-master-detail-layout :master-width="360" class="cf101-a-md">
             <template #master>
                 <div class="cf101-a-md__pane-a">

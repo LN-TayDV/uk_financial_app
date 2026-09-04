@@ -76,7 +76,7 @@ watch(
 </script>
 
 <template>
-    <app-page-layout :max-width="1200" align="center" class="form101-a-page">
+    <app-page-layout :max-width="1400" align="center" class="form101-a-page">
         <template #actions>
             <div class="fn-actions fn-actions--halves">
                 <div class="fn-actions__main">
@@ -102,7 +102,7 @@ watch(
             </div>
         </template>
 
-        <app-master-detail-layout :master-width="420" class="form101-a-layout">
+        <app-master-detail-layout :master-width="360" class="form101-a-layout">
             <template #master>
                 <p class="uk-app-form-row">
                     <nts-form-label text="Biến số công thức"/>

@@ -66,7 +66,7 @@ watch(
 </script>
 
 <template>
-    <app-page-layout align="start" class="cf103-a-page">
+    <app-page-layout :max-width="1400" align="start" class="cf103-a-page">
         <nts-tab-panel v-model="vm.activeTab" :data-source="viewTabs" direction="horizontal">
             <app-master-detail-layout
                 v-if="vm.activeTab === 'tctd'"

@@ -86,7 +86,7 @@ watch(
 </script>
 
 <template>
-    <app-page-layout class="data101-a-page">
+    <app-page-layout :max-width="1400" class="data101-a-page">
         <template #actions>
             <div class="fn-actions fn-actions--halves">
                 <div class="fn-actions__main">
@@ -117,7 +117,7 @@ watch(
             </div>
         </template>
 
-        <app-master-detail-layout :master-width="380" class="data101-a-master-detail">
+        <app-master-detail-layout :master-width="360" class="data101-a-master-detail">
             <template #master-header>
                 <h3 class="data101-a-section-title">Nguồn đã kết nối</h3>
             </template>

@@ -107,7 +107,7 @@ watch(
 </script>
 
 <template>
-    <app-page-layout align="start" class="apar101-a-page">
+    <app-page-layout :max-width="1400" align="start" class="apar101-a-page">
         <template #actions>
             <div v-if="vm.activeTab === 'hanMuc'" class="fn-actions fn-actions--halves">
                 <div class="fn-actions__main">
@@ -131,7 +131,8 @@ watch(
 
         <nts-tab-panel v-model="vm.activeTab" :data-source="[...vm.tabs]" direction="horizontal">
             <section v-if="vm.activeTab === 'hanMuc'" class="apar101-a-panel">
-                <app-master-detail-layout :master-width="620" class="apar101-a-master-detail">
+                <p v-if="vm.loading" class="apar101-a-loading">Đang tải danh sách khách hàng…</p>
+                <app-master-detail-layout v-else :master-width="360" class="apar101-a-master-detail">
 
                     <template #master>
                         <div class="uk-app-grid-host apar101-a-master-host">

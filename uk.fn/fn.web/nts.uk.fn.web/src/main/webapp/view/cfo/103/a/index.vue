@@ -88,7 +88,7 @@ watch(
 </script>
 
 <template>
-    <app-page-layout class="cfo103-a-page">
+    <app-page-layout :max-width="1400" class="cfo103-a-page">
         <template #actions>
             <div class="fn-actions fn-actions--halves">
                 <div class="fn-actions__main">
@@ -166,7 +166,7 @@ watch(
             </div>
         </section>
 
-        <app-master-detail-layout :master-width="380" class="cfo103-a-layout">
+        <app-master-detail-layout :master-width="360" class="cfo103-a-layout">
             <template #master-header>
                 <h3 class="cfo103-a-card-title">Danh sách TCTD</h3>
             </template>
