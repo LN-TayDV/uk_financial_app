@@ -177,15 +177,18 @@ function formatNumberPlain(v: number): string {
             <template v-else>
                 <section class="data002-a-section">
                     <h3 class="data002-a-section__title">Lịch sử version</h3>
+                    <!-- T-029 v2 Phần C: width theo dữ liệu thật (publishedAt "15/01/2026 10:20" dài
+                         nhất) + :width tổng cột (90+100+140+90+110=530). Xem T029_TGRID_FLEET_AUDIT.md. -->
                     <nts-grid-list
                         :columns="[
-                            {key: 'version', header: 'Version'},
-                            {key: 'hash', header: 'Hash'},
-                            {key: 'publishedAt', header: 'Thời gian'},
-                            {key: 'periodId', header: 'Kỳ'},
-                            {key: 'cert', header: 'Trạng thái'},
+                            {key: 'version', header: 'Version', width: 90},
+                            {key: 'hash', header: 'Hash', width: 100},
+                            {key: 'publishedAt', header: 'Thời gian', width: 140},
+                            {key: 'periodId', header: 'Kỳ', width: 90},
+                            {key: 'cert', header: 'Trạng thái', width: 110},
                         ]"
                         :data-source="vm.versionHistory"
+                        :width="530"
                         :rows="10"
                         primary-key="version"
                     />

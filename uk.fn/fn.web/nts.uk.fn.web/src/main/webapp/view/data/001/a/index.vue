@@ -103,14 +103,18 @@ const vm = getModel('DATA001_A');
             <div v-else class="data001-a-tab">
                 <section class="data001-a-section">
                     <h3 class="data001-a-section__title">Lịch sử đa kỳ (10 quý)</h3>
+                    <!-- T-029 v2 Phần C: width theo dữ liệu thật (periodId "2024-Q1", tyLePack "Thiếu kỳ"
+                         dài nhất) + :width tổng cột (100+100+100+120=420) để bật đúng needsHorizontalScroll
+                         (shellWidthPx null trước đây → luôn không cuộn, CSS cắt cụt). -->
                     <nts-grid-list
                         :columns="[
-                            {key: 'periodId', header: 'Kỳ'},
-                            {key: 'bctcStatus', header: 'BCTC'},
-                            {key: 'arApStatus', header: 'AR/AP'},
-                            {key: 'tyLePack', header: '% pack Đủ', formatter: (v) => (v === null ? 'Thiếu kỳ' : String(v))},
+                            {key: 'periodId', header: 'Kỳ', width: 100},
+                            {key: 'bctcStatus', header: 'BCTC', width: 100},
+                            {key: 'arApStatus', header: 'AR/AP', width: 100},
+                            {key: 'tyLePack', header: '% pack Đủ', width: 120, formatter: (v) => (v === null ? 'Thiếu kỳ' : String(v))},
                         ]"
                         :data-source="vm.history"
+                        :width="420"
                         :rows="10"
                         primary-key="periodId"
                     />
