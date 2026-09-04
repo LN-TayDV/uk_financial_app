@@ -108,15 +108,18 @@ const explainOpen = vmModel(vm, 'explainOpen');
             <h3 class="cf002-a-section__title">Số dư dự kiến 13 tuần</h3>
             <div class="cf002-a-pair">
                 <div class="cf002-a-pair__table">
+                    <!-- T-029 v2 Phần C: width theo header dài nhất ("Thu/Chi dự kiến (tỷ)" 16 ký
+                         tự). :width tổng = 90+130+140+140+130=630. -->
                     <nts-grid-list
                         :columns="[
-                            {key: 'tuan', header: 'Tuần'},
-                            {key: 'ngay', header: 'Khoảng ngày'},
-                            {key: 'thuDuKien', header: 'Thu dự kiến (tỷ)'},
-                            {key: 'chiDuKien', header: 'Chi dự kiến (tỷ)'},
-                            {key: 'soDuCuoi', header: 'Số dư cuối (tỷ)'},
+                            {key: 'tuan', header: 'Tuần', width: 90},
+                            {key: 'ngay', header: 'Khoảng ngày', width: 130},
+                            {key: 'thuDuKien', header: 'Thu dự kiến (tỷ)', width: 140},
+                            {key: 'chiDuKien', header: 'Chi dự kiến (tỷ)', width: 140},
+                            {key: 'soDuCuoi', header: 'Số dư cuối (tỷ)', width: 130},
                         ]"
                         :data-source="vm.weeklyRows"
+                        :width="630"
                         :rows="13"
                         primary-key="tuan"
                     />
@@ -136,13 +139,16 @@ const explainOpen = vmModel(vm, 'explainOpen');
                     thanh lệnh để xem lineage đầy đủ.
                 </nts-help-button>
             </h3>
+            <!-- T-029 v2 Phần C: header "Thiếu hụt xấu nhất ước lượng (tỷ)" dài nhất (33 ký tự).
+                 :width tổng = 90+140+260=490. -->
             <nts-grid-list
                 :columns="[
-                    {key: 'thang', header: 'Tháng'},
-                    {key: 'soDuTrungBinh', header: 'Số dư TB (tỷ)'},
-                    {key: 'thieuHutXauNhat', header: 'Thiếu hụt xấu nhất ước lượng (tỷ)'},
+                    {key: 'thang', header: 'Tháng', width: 90},
+                    {key: 'soDuTrungBinh', header: 'Số dư TB (tỷ)', width: 140},
+                    {key: 'thieuHutXauNhat', header: 'Thiếu hụt xấu nhất ước lượng (tỷ)', width: 260},
                 ]"
                 :data-source="vm.actual12Thang"
+                :width="490"
                 :rows="12"
                 primary-key="thang"
             />
@@ -170,15 +176,19 @@ const explainOpen = vmModel(vm, 'explainOpen');
                     @click="() => vm.toggleCompare(vm.versions[0].id, vm.versions[1].id)"
                 />
             </div>
+            <!-- T-029 v2 Phần C: versions được tạo động qua "Lưu phiên bản" (không có mock cố định
+                 để đọc data thật) — width theo header dài nhất ("Đáy thấp nhất (tỷ)" 18 ký tự) + đủ
+                 chỗ cho timestamp "createdAt". :width tổng = 110+150+120+140+150=670. -->
             <nts-grid-list
                 :columns="[
-                    {key: 'nhan', header: 'Phiên bản'},
-                    {key: 'createdAt', header: 'Thời điểm lưu'},
-                    {key: 'kichBan', header: 'Kịch bản'},
-                    {key: 'soDuCuoiKyDuKien', header: 'Số dư cuối (tỷ)'},
-                    {key: 'dayThapNhat', header: 'Đáy thấp nhất (tỷ)'},
+                    {key: 'nhan', header: 'Phiên bản', width: 110},
+                    {key: 'createdAt', header: 'Thời điểm lưu', width: 150},
+                    {key: 'kichBan', header: 'Kịch bản', width: 120},
+                    {key: 'soDuCuoiKyDuKien', header: 'Số dư cuối (tỷ)', width: 140},
+                    {key: 'dayThapNhat', header: 'Đáy thấp nhất (tỷ)', width: 150},
                 ]"
                 :data-source="vm.versions"
+                :width="670"
                 :rows="vm.versions.length"
                 primary-key="id"
             />

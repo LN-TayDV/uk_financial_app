@@ -7,15 +7,22 @@ import {computed} from 'vue';
 
 const vm = getModel('GOV001_A');
 
+/**
+ * T-029 v2 Phần C: width theo dữ liệu thật — bctc/arAp/nh/wacc chỉ 'Đủ'/'Trống'/'Stale'/'Thiếu'
+ * (≤5 ký tự), actionLabel dài nhất khi packStatus='Thiếu' (formatter nối thêm "— xem Nguồn dữ
+ * liệu", tổng ~27 ký tự). :width tổng gồm cả checkbox 40px (multiple selection) =
+ * 40+90+80+80+70+80+90+260=790. Xem T029_TGRID_FLEET_AUDIT.md.
+ */
 const matrixColumns = [
-    {key: 'periodId', header: 'Kỳ'},
-    {key: 'bctc', header: 'BCTC'},
-    {key: 'arAp', header: 'AR/AP'},
-    {key: 'nh', header: 'NH'},
-    {key: 'wacc', header: 'WACC'},
+    {key: 'periodId', header: 'Kỳ', width: 90},
+    {key: 'bctc', header: 'BCTC', width: 80},
+    {key: 'arAp', header: 'AR/AP', width: 80},
+    {key: 'nh', header: 'NH', width: 70},
+    {key: 'wacc', header: 'WACC', width: 80},
     {
         key: 'packStatus',
         header: 'Pack',
+        width: 90,
         formatter: (v: unknown) => {
             const tone = v === 'Đủ' ? 'ok' : v === 'Warn' ? 'warn' : 'bad';
             return `<span class="gov001-a-badge gov001-a-badge--${tone}">${String(v)}</span>`;
@@ -24,10 +31,12 @@ const matrixColumns = [
     {
         key: 'actionLabel',
         header: 'Thao tác',
+        width: 260,
         formatter: (v: unknown, row) =>
             row.packStatus === 'Thiếu' ? `${String(v)} — xem Nguồn dữ liệu` : String(v),
     },
 ];
+const MATRIX_GRID_WIDTH = 790;
 
 /** Chỉ kỳ Thiếu là không thể chọn — khớp v-if="row.packStatus !== 'Thiếu'" cũ */
 const matrixDisabledIds = computed(() =>
@@ -257,6 +266,7 @@ function onMatrixSelectionChange(next: unknown): void {
                                 :model-value="matrixIncludedIds"
                                 :rows="10"
                                 :selection-disables="matrixDisabledIds"
+                                :width="MATRIX_GRID_WIDTH"
                                 class="gov001-a-matrix-table"
                                 multiple
                                 primary-key="periodId"

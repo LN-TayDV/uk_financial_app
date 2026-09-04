@@ -124,17 +124,21 @@ const weeklyInOutChartOpen = ref(false);
                         </span>
                         </div>
 
+                        <!-- T-029 v2 Phần C: width theo dữ liệu thật — noiDung dài nhất "Thu tiền
+                             khách hàng Cty TNHH XYZ"/"Phiếu chi tiếp khách & sự kiện Q2" (~33 ký tự),
+                             soDuSauGD tới "85.900.000.000". :width tổng = 100+320+130+130+150+90=920. -->
                         <nts-grid-list
                             v-if="vm.filteredTransactions.length > 0"
                             :columns="[
-                            {key: 'ngayGiaoDich', header: 'Ngày GD'},
-                            {key: 'noiDung', header: 'Nội dung'},
-                            {key: 'soTienThu', header: 'Thu (₫)'},
-                            {key: 'soTienChi', header: 'Chi (₫)'},
-                            {key: 'soDuSauGD', header: 'Số dư sau GD (₫)'},
-                            {key: 'nguonSo', header: 'Nguồn số'},
+                            {key: 'ngayGiaoDich', header: 'Ngày GD', width: 100},
+                            {key: 'noiDung', header: 'Nội dung', width: 320},
+                            {key: 'soTienThu', header: 'Thu (₫)', width: 130},
+                            {key: 'soTienChi', header: 'Chi (₫)', width: 130},
+                            {key: 'soDuSauGD', header: 'Số dư sau GD (₫)', width: 150},
+                            {key: 'nguonSo', header: 'Nguồn số', width: 90},
                         ]"
                             :data-source="vm.filteredTransactions"
+                            :width="920"
                             :rows="10"
                             primary-key="ngayGiaoDich"
                         />
