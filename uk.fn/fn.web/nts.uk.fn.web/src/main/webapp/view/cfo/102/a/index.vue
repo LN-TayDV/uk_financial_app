@@ -44,6 +44,8 @@ const masterGrid = reactive(
         selectionMode: 'row',
         selectedRowId: null as string | null,
         onRowClick: (rowId) => onMasterRowClick(rowId),
+        /* T-033 B4: 6 cột — cố định cột định danh "Ngân hàng cho vay", H-scroll phần còn lại. */
+        fixIdentityKeys: ['tenNganHangVay'],
         columns: [
             {key: 'tenNganHangVay', headerText: 'Ngân hàng cho vay', width: MASTER_COL_W.tenNganHangVay},
             {key: 'icrToiThieu', headerText: 'ICR tối thiểu', width: MASTER_COL_W.icrToiThieu},

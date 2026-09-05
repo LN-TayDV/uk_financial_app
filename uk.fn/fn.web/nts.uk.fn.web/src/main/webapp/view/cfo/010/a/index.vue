@@ -45,6 +45,8 @@ const rollGrid = reactive(
         autoFitWindow: true,
         minRows: 10,
         maxRows: 15,
+        /* T-033 B4: 11 cột — cố định cột định danh "Kỳ", H-scroll phần còn lại. */
+        fixIdentityKeys: ['period'],
         columns: [
             {key: 'period', headerText: 'Kỳ', width: 88},
             {key: 'nguyenGiaMo', headerText: 'Nguyên giá mở', width: 120, formatter: moneyFmt},

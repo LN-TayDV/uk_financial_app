@@ -62,6 +62,8 @@ const capitalGrid = reactive(
         autoFitWindow: true,
         minRows: 10,
         maxRows: 15,
+        /* T-033 B4: 8 cột — cố định 2 cột định danh (vòng + nhà đầu tư), H-scroll phần còn lại. */
+        fixIdentityKeys: ['vong', 'nhaDauTu'],
         columns: [
             {key: 'vong', headerText: 'Vòng', width: 100},
             {key: 'thoiDiem', headerText: 'Thời điểm', width: 100},
@@ -111,6 +113,8 @@ const exitGrid = reactive(
         autoFitWindow: true,
         minRows: 10,
         maxRows: 15,
+        /* T-033 B4: 5 cột — cố định cột định danh "Cổ đông", H-scroll phần còn lại. */
+        fixIdentityKeys: ['coDong'],
         columns: [
             {
                 key: 'coDong',
