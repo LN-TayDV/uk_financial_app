@@ -30,6 +30,8 @@ const bankGrid = reactive(
         autoFitWindow: true,
         minRows: 10,
         maxRows: 15,
+        /* T-033 B4: 8 cột — cố định cột định danh "Ngân hàng", H-scroll phần còn lại. */
+        fixIdentityKeys: ['tenTCTD'],
         columns: [
             {
                 key: 'tenTCTD',

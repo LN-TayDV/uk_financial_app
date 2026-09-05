@@ -27,6 +27,8 @@ const metricsGrid = reactive(
         autoFitWindow: true,
         minRows: 10,
         maxRows: 15,
+        /* T-033 B4: 7 cột — cố định cột định danh "Chỉ tiêu", H-scroll phần còn lại. */
+        fixIdentityKeys: ['ten'],
         columns: [
             {
                 key: 'ten',

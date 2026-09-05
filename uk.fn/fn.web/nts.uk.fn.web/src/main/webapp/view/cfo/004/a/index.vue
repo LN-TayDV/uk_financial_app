@@ -36,6 +36,8 @@ const plansGrid = reactive(
         autoFitWindow: true,
         minRows: 10,
         maxRows: 15,
+        /* T-033 B4: 8 cột — cố định cột định danh "Kế hoạch", H-scroll phần còn lại. */
+        fixIdentityKeys: ['ten'],
         ntsControls: [
             {
                 name: 'removePlan',
