@@ -300,7 +300,7 @@ function onMatrixSelectionChange(next: unknown): void {
                         </div>
                     </nts-wizard>
 
-                    <div class="gov001-a-wizard-actions">
+                    <div class="gov001-a-wizard-footer">
                         <nts-button :disabled="vm.wizardStep <= 0" text="Quay lại" @click="() => vm.wizardPrev()"/>
                         <nts-button :disabled="vm.wizardStep >= 2" text="Tiếp" @click="() => vm.wizardNext()"/>
                     </div>
