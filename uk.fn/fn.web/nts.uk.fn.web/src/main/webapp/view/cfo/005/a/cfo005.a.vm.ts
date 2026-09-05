@@ -144,15 +144,15 @@ export class Cfo005A extends ScreenModel {
                 const pct = raw * 100;
                 if (Math.abs(pct - SGR_TU_CFO001) < 0.05) {
                     this.sgr = pct;
-                    this.beSgrNote.value = 'SGR ← evaluate #146';
+                    this.beSgrNote.value = 'SGR ← tính theo công thức #146';
                     return;
                 }
                 this.sgr = SGR_TU_CFO001;
-                this.beSgrNote.value = `evaluate #146=${pct.toFixed(2)}% — giữ freeze BA`;
+                this.beSgrNote.value = `tính theo công thức #146=${pct.toFixed(2)}% — giữ freeze BA`;
                 return;
             }
             this.sgr = SGR_TU_CFO001;
-            this.beSgrNote.value = res.message || 'evaluate #146 lỗi — giữ freeze';
+            this.beSgrNote.value = res.message || 'tính theo công thức #146 lỗi — giữ freeze';
         } catch (e) {
             this.sgr = SGR_TU_CFO001;
             this.beSgrNote.value = formatRequestError(e);

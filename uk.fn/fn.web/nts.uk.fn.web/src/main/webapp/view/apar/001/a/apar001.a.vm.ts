@@ -356,7 +356,7 @@ export class Apar001A extends ScreenModel {
                 }),
             );
             this.dso24m.value = evaluated;
-            this.beDsoNote.value = 'DSO series ← evaluate #17 từng kỳ';
+            this.beDsoNote.value = 'DSO series ← tính theo công thức #17 từng kỳ';
         } catch (e) {
             this.dso24m.value = seed;
             this.beDsoNote.value = formatRequestError(e);

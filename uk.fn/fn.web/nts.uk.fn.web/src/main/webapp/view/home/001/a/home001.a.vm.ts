@@ -271,12 +271,12 @@ export class Home001A extends ScreenModel {
                 const pct = raw * 100;
                 if (Math.abs(pct - CFO01_ROE_HIEN_TAI) < 0.05) {
                     this.beRoePct.value = pct;
-                    this.beRoeNote.value = 'ROE ← evaluate #30';
+                    this.beRoeNote.value = 'ROE ← tính theo công thức #30';
                     return;
                 }
             }
             this.beRoePct.value = CFO01_ROE_HIEN_TAI;
-            this.beRoeNote.value = 'evaluate #30 lệch/ lỗi — giữ 18.5';
+            this.beRoeNote.value = 'tính theo công thức #30 lệch/ lỗi — giữ 18.5';
         } catch (e) {
             this.beRoePct.value = CFO01_ROE_HIEN_TAI;
             this.beRoeNote.value = formatRequestError(e);

@@ -391,7 +391,7 @@ export class Cfo003A extends ScreenModel {
             this.beMirrPct.value = mirrV * 100;
             this.bePi.value = piV;
             this.bePayback.value = paybackUiFromCatalog(pbV, flows);
-            this.beBudgetNote.value = 'Tab1 ← evaluate #62 #63 #64 #65 #67';
+            this.beBudgetNote.value = 'NPV/IRR/MIRR/PI ← tính theo công thức #62 #63 #64 #65 #67';
         } catch (e) {
             this.clearBudgetBe(formatRequestError(e));
         }

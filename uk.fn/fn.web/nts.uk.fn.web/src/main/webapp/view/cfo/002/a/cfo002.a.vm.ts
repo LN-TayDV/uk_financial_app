@@ -264,11 +264,11 @@ export class Cfo002A extends ScreenModel {
             const raw = res.result ?? (res as { value?: number }).value;
             if (res.supported !== false && typeof raw === 'number' && Number.isFinite(raw)) {
                 this.beMertonPdPct.value = raw * 100;
-                this.beMertonNote.value = 'MertonPD ← evaluate #261';
+                this.beMertonNote.value = 'MertonPD ← tính theo công thức #261';
                 return;
             }
             this.beMertonPdPct.value = null;
-            this.beMertonNote.value = res.message || 'evaluate #261 lỗi — CDF local';
+            this.beMertonNote.value = res.message || 'tính theo công thức #261 lỗi — CDF local';
         } catch (e) {
             this.beMertonPdPct.value = null;
             this.beMertonNote.value = formatRequestError(e);

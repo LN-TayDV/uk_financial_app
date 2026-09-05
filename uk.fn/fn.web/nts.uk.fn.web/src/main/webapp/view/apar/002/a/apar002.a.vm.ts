@@ -296,7 +296,7 @@ export class Apar002A extends ScreenModel {
                 }),
             );
             this.dpo24m.value = evaluated;
-            this.beDpoNote.value = 'DPO series ← evaluate #19 từng kỳ';
+            this.beDpoNote.value = 'DPO series ← tính theo công thức #19 từng kỳ';
         } catch (e) {
             this.dpo24m.value = seed;
             this.beDpoNote.value = formatRequestError(e);

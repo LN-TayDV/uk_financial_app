@@ -165,15 +165,15 @@ export class Cfo006A extends ScreenModel {
                 const pct = raw * 100;
                 if (Math.abs(pct - WACC_MAC_DINH) < 0.05) {
                     this.laiSuatChietKhau.value = pct;
-                    this.beWaccNote.value = 'WACC ← evaluate #88';
+                    this.beWaccNote.value = 'WACC ← tính theo công thức #88';
                     return;
                 }
                 this.laiSuatChietKhau.value = WACC_MAC_DINH;
-                this.beWaccNote.value = `evaluate #88=${pct.toFixed(2)}% — giữ freeze BA`;
+                this.beWaccNote.value = `tính theo công thức #88=${pct.toFixed(2)}% — giữ freeze BA`;
                 return;
             }
             this.laiSuatChietKhau.value = WACC_MAC_DINH;
-            this.beWaccNote.value = res.message || 'evaluate #88 lỗi — giữ freeze';
+            this.beWaccNote.value = res.message || 'tính theo công thức #88 lỗi — giữ freeze';
         } catch (e) {
             this.laiSuatChietKhau.value = WACC_MAC_DINH;
             this.beWaccNote.value = formatRequestError(e);

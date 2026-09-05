@@ -158,11 +158,11 @@ export class Cfo009A extends ScreenModel {
             const raw = res.result ?? (res as { value?: number }).value;
             if (res.supported !== false && typeof raw === 'number' && Number.isFinite(raw)) {
                 this.beGordonP0.value = raw;
-                this.beGordonNote.value = 'Gordon P0 ← evaluate #53 (k=Re)';
+                this.beGordonNote.value = 'Gordon P0 ← tính theo công thức #53 (k=Re)';
                 return;
             }
             this.beGordonP0.value = null;
-            this.beGordonNote.value = res.message || 'evaluate #53 lỗi — dùng local';
+            this.beGordonNote.value = res.message || 'tính theo công thức #53 lỗi — dùng local';
         } catch (e) {
             this.beGordonP0.value = null;
             this.beGordonNote.value = formatRequestError(e);

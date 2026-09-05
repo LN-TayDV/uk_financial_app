@@ -192,13 +192,13 @@ export class Cfo007A extends ScreenModel {
                 if (res.supported !== false && typeof raw === 'number' && Number.isFinite(raw)) {
                     const pct = raw * 100;
                     if (Math.abs(pct - 18.5) < 0.05) roe.giaTriCongTy = pct;
-                    notes.push('ROE ← evaluate #30');
+                    notes.push('ROE ← tính theo công thức #30');
                 } else {
-                    notes.push(res.message || 'evaluate #30 lỗi — dùng local');
+                    notes.push(res.message || 'tính theo công thức #30 lỗi — dùng local');
                 }
             }
         } catch (e) {
-            notes.push(`evaluate #30: ${formatRequestError(e)}`);
+            notes.push(`tính theo công thức #30: ${formatRequestError(e)}`);
         }
         try {
             if (dso) {
@@ -209,13 +209,13 @@ export class Cfo007A extends ScreenModel {
                 const raw = res.result ?? (res as { value?: number }).value;
                 if (res.supported !== false && typeof raw === 'number' && Number.isFinite(raw)) {
                     if (Math.abs(raw - 52) < 0.05) dso.giaTriCongTy = raw;
-                    notes.push('DSO ← evaluate #17');
+                    notes.push('DSO ← tính theo công thức #17');
                 } else {
-                    notes.push(res.message || 'evaluate #17 lỗi — dùng local');
+                    notes.push(res.message || 'tính theo công thức #17 lỗi — dùng local');
                 }
             }
         } catch (e) {
-            notes.push(`evaluate #17: ${formatRequestError(e)} — giữ BA 52`);
+            notes.push(`tính theo công thức #17: ${formatRequestError(e)} — giữ BA 52`);
         }
         this.beMetricsNote.value = notes.join('; ');
         this.metrics.value = next;

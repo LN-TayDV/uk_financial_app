@@ -63,7 +63,7 @@ async function evalOrNull(
 @Bean(REG)
 export class Cbm005A extends ScreenModel {
     readonly meta = computed(() => catalog.screens.find((s) => s.path === SCREEN_PATH));
-    readonly ratioProvenanceNote = ref('Tỷ số — tính bằng Formula Evaluate (#11/12/14/16/18/22/25).');
+    readonly ratioProvenanceNote = ref('Tỷ số — tính bằng công thức (#11/12/14/16/18/22/25).');
     private readonly liveRatioRows = ref<Record<number, Array<number | null>> | null>(null);
     readonly blocks = computed((): CatalogBlock[] => {
         const base = resolveBlocks(SCREEN_PATH);
@@ -152,7 +152,7 @@ export class Cbm005A extends ScreenModel {
         } catch (e) {
             // API failure mid-loop — keep whatever the frozen catalog already renders, never a
             // partially-live/partially-fabricated mix.
-            this.ratioProvenanceNote.value = `Tỷ số — vẫn hiển thị dữ liệu Excel gốc (Formula Evaluate lỗi: ${String(e)}).`;
+            this.ratioProvenanceNote.value = `Tỷ số — vẫn hiển thị dữ liệu Excel gốc (tính công thức lỗi: ${String(e)}).`;
         }
     }
 }

@@ -416,15 +416,15 @@ export class Cfo001A extends ScreenModel {
                 const pct = raw * 100;
                 if (Math.abs(pct - WACC_CANONICAL) < 0.05) {
                     this.wacc = pct;
-                    this.beWaccNote.value = 'WACC ← evaluate #88';
+                    this.beWaccNote.value = 'WACC ← tính theo công thức #88';
                     return;
                 }
                 this.wacc = WACC_CANONICAL;
-                this.beWaccNote.value = `evaluate #88=${pct.toFixed(2)}% ≠ BA ${WACC_CANONICAL}% — giữ freeze`;
+                this.beWaccNote.value = `tính theo công thức #88=${pct.toFixed(2)}% ≠ BA ${WACC_CANONICAL}% — giữ freeze`;
                 return;
             }
             this.wacc = WACC_CANONICAL;
-            this.beWaccNote.value = res.message || 'evaluate #88 lỗi — giữ WACC freeze BA';
+            this.beWaccNote.value = res.message || 'tính theo công thức #88 lỗi — giữ WACC freeze BA';
         } catch (e) {
             this.wacc = WACC_CANONICAL;
             this.beWaccNote.value = formatRequestError(e);
@@ -455,13 +455,13 @@ export class Cfo001A extends ScreenModel {
             const raw = res.result ?? (res as { value?: number }).value;
             if (res.supported !== false && typeof raw === 'number' && Number.isFinite(raw)) {
                 this.beRoePct.value = raw * 100;
-                this.beRoeSource.value = 'evaluate #30';
-                this.beRoeNote.value = 'ROE kỳ hiện tại ← evaluate #30';
+                this.beRoeSource.value = 'tính theo công thức #30';
+                this.beRoeNote.value = 'ROE kỳ hiện tại ← tính theo công thức #30';
                 return;
             }
             this.beRoePct.value = null;
             this.beRoeSource.value = 'local';
-            this.beRoeNote.value = res.message || 'evaluate #30 lỗi — dùng local Dupont';
+            this.beRoeNote.value = res.message || 'tính theo công thức #30 lỗi — dùng local Dupont';
         } catch (e) {
             this.beRoePct.value = null;
             this.beRoeSource.value = 'local';

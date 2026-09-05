@@ -164,7 +164,7 @@ export class Cfo101A extends ScreenModel {
             if (unlev.supported === false || typeof uRaw !== 'number' || !Number.isFinite(uRaw)) {
                 this.beBetaUnlevered.value = null;
                 this.beBetaRelever.value = null;
-                this.beHamadaNote.value = unlev.message || 'evaluate #89 lỗi — dùng local';
+                this.beHamadaNote.value = unlev.message || 'tính theo công thức #89 lỗi — dùng local';
                 return;
             }
             const relev = await postFormulaEvaluate({
@@ -179,12 +179,12 @@ export class Cfo101A extends ScreenModel {
             if (relev.supported === false || typeof rRaw !== 'number' || !Number.isFinite(rRaw)) {
                 this.beBetaUnlevered.value = null;
                 this.beBetaRelever.value = null;
-                this.beHamadaNote.value = relev.message || 'evaluate #90 lỗi — dùng local';
+                this.beHamadaNote.value = relev.message || 'tính theo công thức #90 lỗi — dùng local';
                 return;
             }
             this.beBetaUnlevered.value = uRaw;
             this.beBetaRelever.value = rRaw;
-            this.beHamadaNote.value = 'Hamada ← evaluate #89 / #90';
+            this.beHamadaNote.value = 'Hamada ← tính theo công thức #89 / #90';
         } catch (e) {
             this.beBetaUnlevered.value = null;
             this.beBetaRelever.value = null;
