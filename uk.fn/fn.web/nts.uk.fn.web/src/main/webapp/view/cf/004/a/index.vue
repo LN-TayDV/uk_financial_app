@@ -105,6 +105,8 @@ const contractsGrid = reactive(createTGridOptions({
     stretch: 'content',
     fillParent: true,
     minRows: 10, maxRows: 10,
+    /* T-033 B4: 8 cột — cố định 2 cột định danh (loại HĐ + TCTD đối tác), H-scroll phần còn lại. */
+    fixIdentityKeys: ['loaiHopDong', 'tctdDoiTac'],
     columns: buildColumns(),
     dataSource: [] as Record<string, unknown>[],
 }));
