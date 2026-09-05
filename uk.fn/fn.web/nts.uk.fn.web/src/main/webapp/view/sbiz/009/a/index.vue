@@ -53,10 +53,10 @@ const vm = getModel('SBIZ009_A');
             <section
                 v-if="vm.result.status !== 'INVALID'"
                 class="sbiz009-a-detail"
-                aria-label="Chi tiết kết quả (MODEL RESULT)"
+                aria-label="Chi tiết kết quả"
             >
                 <p class="sbiz009-a-detail-title">
-                    Kết quả tính toán (DERIVED — Formula Evaluate #137/#138/#396, không phải số liệu quan sát)
+                    Kết quả tính toán (đã suy ra — tính theo công thức #137/#138/#396, không phải số liệu quan sát)
                 </p>
                 <p>
                     <nts-button text="Xem biểu đồ" @click="() => vm.openChart()"/>

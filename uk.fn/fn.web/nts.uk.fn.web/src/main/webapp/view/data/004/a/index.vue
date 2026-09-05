@@ -50,7 +50,7 @@ const rowColumns = [
         formatter: (v: unknown) => formatMoney(v)
     },
     {key: 'quaHanNgay', header: 'Quá hạn (ngày)', width: 110, columnCssClass: 'data004-a-col-num'},
-    {key: 'bucketId', header: 'Bucket', width: 120, formatter: (v: unknown) => formatBucket(v)},
+    {key: 'bucketId', header: 'Nhóm tuổi nợ', width: 120, formatter: (v: unknown) => formatBucket(v)},
     {key: 'loiValidate', header: 'Lỗi', width: 100, formatter: formatLoi},
 ];
 /** Tổng 8 cột (130+200+100+100+140+140+110+120+100=1140) — truyền :width để bật đúng cơ chế

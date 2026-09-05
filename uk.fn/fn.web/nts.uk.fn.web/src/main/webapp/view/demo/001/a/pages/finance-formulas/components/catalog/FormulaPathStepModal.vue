@@ -76,7 +76,7 @@ const close = () => {
             </section>
 
             <section class="fin-calc__output-block">
-                <h5 class="fin-calc__panel-section-title">Output</h5>
+                <h5 class="fin-calc__panel-section-title">Đầu ra</h5>
                 <div class="fin-calc__output-line">
                     <code>{{ step.outputDef.key }}</code>
                     <FormulaIdentityBlock v-if="outputIdentity" v-bind="outputIdentity"/>

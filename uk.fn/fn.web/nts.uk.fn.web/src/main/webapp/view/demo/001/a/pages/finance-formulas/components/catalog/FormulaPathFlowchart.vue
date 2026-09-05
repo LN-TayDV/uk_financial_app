@@ -173,7 +173,7 @@ function outputIdentity(step: EnrichedPathStep) {
 
             <div v-if="!simple" class="fin-path-runbook__target">
 
-                <span class="fin-calc__panel-section-title">Output cuối dev cần</span>
+                <span class="fin-calc__panel-section-title">Đầu ra cuối dev cần</span>
 
                 <div class="fin-calc__panel-eq-block">
 
@@ -366,11 +366,11 @@ function outputIdentity(step: EnrichedPathStep) {
 
             <details class="fin-path-runbook__steps-fold">
 
-                <summary class="fin-path-runbook__fold-summary">③ Chi tiết từng bước evaluate (mở rộng)</summary>
+                <summary class="fin-path-runbook__fold-summary">③ Chi tiết từng bước tính (mở rộng)</summary>
 
                 <section class="fin-path-runbook__steps">
 
-                    <h5 class="fin-calc__panel-section-title">Bước evaluate</h5>
+                    <h5 class="fin-calc__panel-section-title">Bước tính</h5>
 
 
                     <article v-for="step in steps" :key="step.id" class="fin-path-runbook__step">
@@ -482,7 +482,7 @@ function outputIdentity(step: EnrichedPathStep) {
 
                         <section class="fin-calc__output-block">
 
-                            <h5 class="fin-calc__panel-section-title">Lưu output</h5>
+                            <h5 class="fin-calc__panel-section-title">Lưu đầu ra</h5>
 
                             <div class="fin-calc__output-line">
 

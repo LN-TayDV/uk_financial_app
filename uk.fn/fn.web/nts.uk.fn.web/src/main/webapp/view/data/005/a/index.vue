@@ -7,6 +7,18 @@ import {formatMoneyCompact} from 'nts.uk.vue.web';
 
 const vm = getModel('DATA005_A');
 const chartOpen = ref(false);
+
+/* T-030 Phase 3.B: cột status không có formatter, raw enum 'Due'/'Paid' hiện thẳng ra bảng — dịch
+ * tại display site, giữ nguyên giá trị gốc (convention STATUS_LABEL/BUCKET_LABEL đã dùng nơi khác). */
+const DRIVER_STATUS_LABEL: Record<string, string> = {
+    Due: 'Đến hạn',
+    Paid: 'Đã thanh toán',
+};
+
+function driverStatusLabel(v: unknown): string {
+    const s = String(v ?? '');
+    return DRIVER_STATUS_LABEL[s] ?? s;
+}
 </script>
 
 <template>
@@ -45,7 +57,7 @@ const chartOpen = ref(false);
 
         <ui-notification
             v-if="vm.pastDueWarnLoans.length > 0"
-            :message="`${vm.pastDueWarnLoans.length} khoản vay đã quá hạn (dueDate quá khứ, trạng thái Due) — kiểm tra lại trước khi publish.`"
+            :message="`${vm.pastDueWarnLoans.length} khoản vay đã quá hạn (ngày đến hạn đã qua, trạng thái Đến hạn) — kiểm tra lại trước khi publish.`"
             storage-key="data005-past-due-warn"
         />
 
@@ -56,7 +68,8 @@ const chartOpen = ref(false);
         <nts-tab-panel v-else v-model="vm.activeTab" :data-source="vm.tabs" direction="vertical">
             <div v-if="vm.activeTab === 'loans'" class="data005-a-panel">
                 <!-- T-029 v2 Phần C: width theo dữ liệu thật (loanId "HD-2026-001", bankName
-                     "Vietcombank" dài nhất) + :width tổng cột (120+130+110+120+110+90=680). -->
+                     "Vietcombank" dài nhất) + :width tổng cột (120+130+110+120+110+120=710).
+                     T-030 Phase 3.B: status width 90→120 — "Đã thanh toán" (13 ký tự) không vừa 90px. -->
                 <nts-grid-list
                     v-if="vm.loans.length > 0"
                     :columns="[
@@ -65,10 +78,10 @@ const chartOpen = ref(false);
                         {key: 'dueDate', header: 'Ngày đến hạn', width: 110},
                         {key: 'principal', header: 'Gốc (₫)', width: 120, formatter: (v) => v.toLocaleString('vi-VN')},
                         {key: 'interest', header: 'Lãi (₫)', width: 110, formatter: (v) => v.toLocaleString('vi-VN')},
-                        {key: 'status', header: 'Trạng thái', width: 90},
+                        {key: 'status', header: 'Trạng thái', width: 120, formatter: driverStatusLabel},
                     ]"
                     :data-source="vm.loans"
-                    :width="680"
+                    :width="710"
                     height="260"
                     primary-key="id"
                 />

@@ -65,7 +65,7 @@ export class Data103A extends ScreenModel {
         // TODO BE: gọi PUT /settings/data/stale-thresholds thật khi có backend
         this.savedSnapshot = {...form};
         // SPEC §8 rule 3: thay đổi -> re-evaluate ma trận DATA-01 (mock: chỉ thông báo, không gọi lại API)
-        await getDialogService().info({message: 'Đã áp dụng ngưỡng stale — ma trận DATA-01 sẽ re-evaluate.'});
+        await getDialogService().info({message: 'Đã áp dụng ngưỡng stale — ma trận DATA-01 sẽ tính lại.'});
     }
 
     cancelEdit(): void {

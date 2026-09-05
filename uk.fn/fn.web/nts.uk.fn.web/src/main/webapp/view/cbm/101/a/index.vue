@@ -29,8 +29,8 @@ function decimals(unit?: string): number {
 }
 
 function statusLabel(s: string): string {
-    if (s === 'live') return 'live';
-    if (s === 'frozen') return 'frozen';
+    if (s === 'live') return 'Đang áp dụng';
+    if (s === 'frozen') return 'Đã khoá';
     return s;
 }
 
@@ -82,7 +82,7 @@ function buildGroupGrid(group: { id: string; inputs: InputRow[] }) {
             maximumFractionDigits: decimals(row.unit as string | undefined),
         });
         const note = String(row.note ?? '');
-        return note.includes('RECLASS E') ? `${text} · calculated` : text;
+        return note.includes('RECLASS E') ? `${text} · đã tính` : text;
     };
     return createTGridOptions({
         primaryKey: 'id',

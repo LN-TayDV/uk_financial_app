@@ -35,7 +35,7 @@ const MOCK_PERIOD_SPINE: Sys105PeriodOption[] = [
 const BADGE_LABEL: Record<TrangThaiDuLieu, string> = {
     DAY_DU: 'Đầy đủ',
     THIEU: 'Thiếu',
-    STALE: 'Stale',
+    STALE: 'Đã cũ',
 };
 
 @Bean(SYS105_A_REG)

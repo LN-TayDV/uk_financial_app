@@ -16,7 +16,7 @@ function roleLabel(role: string, path: string): string {
     <app-page-layout align="start" class="cbm-desk-page cbm000-a-page">
         <section aria-label="CBM hub" class="cbm000-a-criteria uk-app-criteria-strip">
             <CbmFleetNav current="cbm/000/a"/>
-            <h1 class="cbm000-a-brand">Company Business Model</h1>
+            <h1 class="cbm000-a-brand">Mô hình CBM</h1>
             <p class="cbm-desk-note" data-criteria-note>{{ vm.sourceNote }}</p>
             <p class="cbm-desk-note" data-criteria-note>
                 Schema {{ vm.schema }} · {{ vm.sheetCount }} sheets Excel

@@ -278,7 +278,7 @@ onMounted(() => {
                 </div>
 
                 <p v-else class="fin-calc__message fin-calc__message--warn">
-                    Công thức này chưa có máy tính evaluate.
+                    Công thức này chưa có máy tính.
                     Dùng tab <strong>Tài liệu</strong> hoặc kịch bản nếu có REST.
                 </p>
 

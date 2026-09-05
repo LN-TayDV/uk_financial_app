@@ -39,8 +39,8 @@ const meta = DATA_SOURCE_TAXONOMY[props.node.kind];
                 <FormulaIdentityBlock :headline="node.label" :vi="node.labelVi"/>
             </span>
         </header>
-        <p v-if="node.stepOrder && node.kind === 'output'" class="fin-mindmap__hub-tag fin-mindmap__hub-tag--sr">OUT</p>
-        <p v-else-if="node.stepOrder && node.isLeaf" class="fin-mindmap__hub-tag fin-mindmap__hub-tag--sr">IN</p>
+        <p v-if="node.stepOrder && node.kind === 'output'" class="fin-mindmap__hub-tag fin-mindmap__hub-tag--sr">ĐẦU RA</p>
+        <p v-else-if="node.stepOrder && node.isLeaf" class="fin-mindmap__hub-tag fin-mindmap__hub-tag--sr">ĐẦU VÀO</p>
         <p v-if="!compact" :title="node.dataOrigin" class="fin-mindmap__origin">{{ node.dataOrigin }}</p>
         <p v-if="!compact && node.devAction && node.depth > 0" class="fin-mindmap__action">{{ node.devAction }}</p>
         <button
