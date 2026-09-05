@@ -10,10 +10,22 @@ import {
     saveAssumptionValues,
 } from '../../cbm-assumptions-bridge';
 import {CbmPilotEngine, type PilotBundle} from '../../001/a/cbm-pilot-engine';
+import {postFormulaEvaluate} from '../../../func/001/a/finance-formulas/utils/finance-formula-api';
 // @ts-ignore
 import bundleJson from '../../001/a/pilot.bundle.json';
 // @ts-ignore
 import assumptionsJson from './assumptions.bundle.json';
+
+/**
+ * #520/#521 — build-up discount rate & cap-table dilution, promoted to the Python FormulaCatalog
+ * from studying the CBM Excel model (docs/research/system_audit/T033_PHASE_A_CBM_EXCEL_MODEL.md).
+ * The pilot engine keeps replaying the Excel cell formulas locally (client-side, synchronous) for
+ * every other cell; these two are additionally cross-checked against the canonical backend
+ * formula so this screen's valuation KPIs are backed by the registered catalog, not only by the
+ * inline Excel-formula replay.
+ */
+const BUILDUP_ROW_START = 12;
+const BUILDUP_ROW_END = 40;
 
 const REG = defineScreenRegistration({
     path: 'cbm/101/a',
@@ -52,9 +64,15 @@ type FilterMode = 'all' | 'live' | 'frozen';
 export class Cbm101A extends ScreenModel {
 
 
+    // Reads the module-level import directly (not `this.assumptions`) — class fields initialize
+    // in declaration order, and `assumptions` is declared later in this class, so it isn't set yet
+    // when this field runs.
     readonly values = reactive<Record<string, number>>(
-        // @ts-ignore
-        Object.fromEntries(this?.assumptions.map((a) => [a.id, a.value])),
+        Object.fromEntries(
+            (assumptionsJson as AssumptionsBundle).assumptions
+                .filter((a) => a.status !== 'excluded')
+                .map((a) => [a.id, a.value]),
+        ),
     );
     readonly filter = ref<FilterMode>('all');
     readonly tick = ref(0);
@@ -63,6 +81,8 @@ export class Cbm101A extends ScreenModel {
         'SET registry W11: 18 live drivers → topo DAG. Frozen = defaults (incl. 6 Excel formulas reclass E). Teaching excluded.';
     private readonly engine = new CbmPilotEngine(bundleJson as PilotBundle);
     private readonly pilot = bundleJson as PilotBundle;
+    private readonly canonicalCapRate = ref<number | null>(null);
+    private readonly canonicalSharesIssued = ref<number | null>(null);
     readonly preview = computed(() => {
         void this.tick.value;
         return {
@@ -72,6 +92,8 @@ export class Cbm101A extends ScreenModel {
             tripM8: this.engine.metricSeries('pnl_m_trip')[7],
             capRate: this.engine.metricSeries('val_cap_rate_r1')[0],
             npv: this.engine.metricSeries('val_npv_r1')[0],
+            capRateCanonical: this.canonicalCapRate.value,
+            sharesIssuedCanonical: this.canonicalSharesIssued.value,
             pilotSchema: this.pilot.schemaVersion ?? '—',
         };
     });
@@ -125,6 +147,7 @@ export class Cbm101A extends ScreenModel {
         this.engine.setInputs(patch);
         this.persist();
         this.tick.value++;
+        void this.refreshCanonicalValuation();
     }
 
     reset(): void {
@@ -143,6 +166,7 @@ export class Cbm101A extends ScreenModel {
         }
         this.persistNote.value = 'Đã reset Excel baseline';
         this.tick.value++;
+        void this.refreshCanonicalValuation();
     }
 
     persist(): void {
@@ -177,6 +201,60 @@ export class Cbm101A extends ScreenModel {
     mount(): void {
         this.restore();
         this.apply();
+    }
+
+    /** Rows FIN-VALUE_DB!C12:C40 — the discount-rate build-up column, live inputs substituted. */
+    private buildBuildUpComponents(): number[] {
+        const values: number[] = [];
+        for (let row = BUILDUP_ROW_START; row <= BUILDUP_ROW_END; row++) {
+            const a1 = `C${row}`;
+            const liveInput = this.pilot.editableInputs.find(
+                (i) => i.sheet === 'FIN-VALUE_DB' && i.a1 === a1,
+            );
+            if (liveInput) {
+                values.push(this.engine.getInputValue(liveInput.id));
+            } else {
+                const cached = this.pilot.cells[`FIN-VALUE_DB!${a1}`];
+                values.push(typeof cached === 'number' ? cached : 0);
+            }
+        }
+        return values;
+    }
+
+    /**
+     * Cross-checks the discount-rate build-up (#520) and cap-table dilution (#521) against the
+     * canonical Python FormulaCatalog, so the valuation KPIs are backed by the registered catalog
+     * formula rather than only by the pilot engine's inline Excel-formula replay. Best-effort:
+     * failures leave the canonical KPI as "—" without blocking the (already-applied) live preview.
+     */
+    private async refreshCanonicalValuation(): Promise<void> {
+        try {
+            const components = this.buildBuildUpComponents();
+            const rateRes = await postFormulaEvaluate({formulaNumber: 520, cashFlows: components});
+            this.canonicalCapRate.value =
+                rateRes.supported && typeof rateRes.result === 'number' ? rateRes.result : null;
+        } catch {
+            this.canonicalCapRate.value = null;
+        }
+
+        try {
+            const existingShares =
+                (this.pilot.cells['FIN-VALUE_CWS!D45'] ?? 0) + (this.pilot.cells['FIN-VALUE_CWS!D46'] ?? 0);
+            const targetPct = this.pilot.cells['FIN-VALUE_CWS!G52'];
+            if (typeof targetPct === 'number' && targetPct > 0 && targetPct < 1) {
+                const sharesRes = await postFormulaEvaluate({
+                    formulaNumber: 521,
+                    params: {existingShares, newInvestorOwnershipPct: targetPct},
+                });
+                this.canonicalSharesIssued.value =
+                    sharesRes.supported && typeof sharesRes.result === 'number' ? sharesRes.result : null;
+            } else {
+                this.canonicalSharesIssued.value = null;
+            }
+        } catch {
+            this.canonicalSharesIssued.value = null;
+        }
+        this.tick.value++;
     }
 
     private restore(): void {

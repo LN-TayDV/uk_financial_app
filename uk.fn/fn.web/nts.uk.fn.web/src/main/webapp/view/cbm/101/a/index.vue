@@ -14,6 +14,16 @@ const kpiItems = computed(() => [
     {label: 'Payroll M12', cell: fmtMoney(vm.preview.payrollM12)},
     {label: 'CAP RATE', cell: fmtPct(vm.preview.capRate)},
     {label: 'NPV', cell: fmtMoney(vm.preview.npv)},
+    {
+        label: 'CAP RATE (#520)',
+        cell: fmtPct(vm.preview.capRateCanonical),
+        hint: 'Canonical FormulaCatalog',
+    },
+    {
+        label: 'CP phát hành thêm (#521)',
+        cell: fmtMoney(vm.preview.sharesIssuedCanonical, 0),
+        hint: 'Canonical FormulaCatalog',
+    },
 ]);
 
 const filterOptions = [
