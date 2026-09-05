@@ -34,10 +34,13 @@ class FormulaModule(Enum):
     ESG_CARBON = auto()
     ACADEMIC_FINANCE = auto()
     STATISTICAL_DIAGNOSTICS = auto()  # additive, Phase A — #511-519
+    CBM_VALUATION_MODEL = auto()  # additive, CBM Excel study — #520-521
 
     @staticmethod
     def of(formulaNumber: int) -> FormulaModule:
         FormulaCatalog.validateNumber(formulaNumber)
+        if formulaNumber >= FormulaCatalog.CBM_VALUATION_MODEL_START:
+            return FormulaModule.CBM_VALUATION_MODEL
         if formulaNumber >= FormulaCatalog.STATISTICAL_DIAGNOSTICS_START:
             return FormulaModule.STATISTICAL_DIAGNOSTICS
         if formulaNumber >= FormulaCatalog.FINANCE_SCENARIO_ENGINE_START:

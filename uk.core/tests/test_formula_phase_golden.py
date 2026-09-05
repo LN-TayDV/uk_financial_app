@@ -157,6 +157,22 @@ def test_p5_structure_and_scenario_vectors():
     assert apvBatch([1000, 1100], 0.2, [200, 250]) == pytest.approx([1040, 1150])
 
 
+# --- Phase 7 #520-521 (CBM_VALUATION_MODEL, additive) ---
+
+
+def test_p7_cbm_buildup_rate_and_dilution():
+    # #520 build-up discount rate: SUM of rate components (risk-free + premiums)
+    assert _eval(520, {}, [_bd("0.045"), _bd("0.055"), _bd("0.03"), _bd("0.02")]) == pytest.approx(
+        0.15, abs=1e-9
+    )
+    # #521 cap-table dilution: existingShares / (1 - targetPct) - existingShares
+    assert _eval(
+        521, {"existingShares": _bd(1_000_000), "newInvestorOwnershipPct": _bd("0.2")}
+    ) == pytest.approx(250_000, abs=1e-6)
+    with pytest.raises(Exception):
+        _eval(521, {"existingShares": _bd(1_000_000), "newInvestorOwnershipPct": _bd("1")})
+
+
 def test_phase_specs_smoke_sample():
     """Every phase: evaluate first 5 specs that succeed with defaults."""
     ok = 0

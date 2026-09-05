@@ -8,12 +8,18 @@ class FormulaCatalog:
     """Single source of truth for catalog formula numbers (#1-510)."""
 
     MIN = 1
-    MAX = 519
+    MAX = 521
 
     # Additive extension (Phase A, Financial Econometrics integration) — STATISTICAL_DIAGNOSTICS
     # category, #511-519. Does not alter any #1-510 boundary below.
     STATISTICAL_DIAGNOSTICS_START = 511
     STATISTICAL_DIAGNOSTICS_END = 519
+
+    # Additive extension (CBM Excel valuation model study) — CBM_VALUATION_MODEL category,
+    # #520-521. Learned from the CBM Excel build-up discount rate and cap-table dilution
+    # algorithms; consumed by cbm/101/a's live pilot engine. Does not alter any #1-519 boundary.
+    CBM_VALUATION_MODEL_START = 520
+    CBM_VALUATION_MODEL_END = 521
 
     CAPITAL_STRUCTURE_ANALYSIS_START = 456
     CAPITAL_STRUCTURE_ANALYSIS_END = 490
