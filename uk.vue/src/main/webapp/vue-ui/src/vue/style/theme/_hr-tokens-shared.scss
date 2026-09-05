@@ -45,7 +45,11 @@ $hr-checkbox-disabled: #d5d5d5 !default;
 $hr-checkbox-focus-ring: #e8eaed !default;
 
 /* ── Typography ──────────────────────────────────────────────── */
-$hr-font-family: 'Noto Sans JP', sans-serif !default;
+/* T-030 Phase 3.A: 'Noto Sans JP' đứng đầu làm vỡ dấu tiếng Việt (checkbox/radio/combobox label —
+ * xem hr-choice-control-wrapper, hr-choice-nts-input-reset, combobox-shim.scss). Thêm 'Segoe UI' +
+ * hệ system-font lên trước — ĐÚNG stack đã dùng ổn định ở --uk-app-font-sans (_uk-app-emit-preset.scss)
+ * — không xoá 'Noto Sans JP' vì có thể vẫn phục vụ CJK ở nơi khác. */
+$hr-font-family: 'Segoe UI', ui-sans-serif, system-ui, -apple-system, Roboto, 'Noto Sans JP', sans-serif !default;
 $hr-font-mono: 'DroidSansMono', 'Noto Sans JP', monospace !default;
 $hr-font-size-xs: 10px !default;
 $hr-font-size-sm: 12px !default;
