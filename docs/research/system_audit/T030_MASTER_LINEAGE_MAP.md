@@ -46,7 +46,7 @@ comment là "stub tầng App, chưa Dom/Infra".
 | Category | Owner/bridge | Consumer thật | Verdict |
 |---|---|---|---|
 | **Product cost inputs** | `sbiz/sbiz-products.ts` (key `sbiz001.products.v1`), ghi bởi `sbiz/001/a` | **`sbiz/009/a/sbiz009.a.vm.ts:26,63,153`** — import thật `loadProducts` | Giữ, hoạt động đúng thiết kế. `sbiz/004/a` (Material) không đọc — hợp lý vì khác domain |
-| **CBM assumptions** | `cbm/cbm-assumptions-bridge.ts` (key `cbm101.assumptions.v1`), ghi bởi `cbm/101/a` | **`cbm/001/a/cbm001.a.vm.ts:6`** — import thật `loadAssumptionValues`/`liveInputPatchFromAssumptions` | Giữ. Đúng 2/8 màn CBM (`001`,`101`) tham gia bridge; 6 màn còn lại (`000`,`002-006`) độc lập, chưa xác minh nguồn dữ liệu riêng của chúng |
+| **CBM assumptions** | `cbm/cbm-assumptions-bridge.ts` (key `cbm101.assumptions.v1`), ghi bởi `cbm/101/a` | **`cbm/001/a/cbm001.a.vm.ts:6`** — import thật `loadAssumptionValues`/`liveInputPatchFromAssumptions` | Giữ. Xác nhận `grep` lại (T-033 Phase A): đúng 2/8 màn CBM (`001`,`101`) tham chiếu bridge; 6 màn còn lại (`000`,`002-006`) import thẳng `cbm-catalog.ts` (JSON tĩnh), 0 tham chiếu bridge. Của 180 ô SET: 18 `live` (đều khớp đúng địa chỉ cell), 162 `frozen`/`excluded` = ORPHANED thật (có ở SET, downstream không đọc). **Phát hiện mới, nghiêm trọng hơn**: đọc lại trực tiếp Excel gốc (không dùng JSON đã crawl) cho thấy hàng chục cell INPUT thật (lương từng chức danh ở `STAFF_CWS`, giá bán/phí dịch vụ ở `COGS-PRICE-MARGIN_CWS`) **hoàn toàn vắng mặt** khỏi 180 ô — không phải "đã đăng ký nhưng chưa wire", mà là "chưa từng được crawl". Chi tiết: `T033_PHASE_A_CBM_EXCEL_MODEL.md` |
 
 ### Nhóm 4 — Real backend nhưng propagation "advisory" không đồng nhất (1 category, đính chính T-024)
 
