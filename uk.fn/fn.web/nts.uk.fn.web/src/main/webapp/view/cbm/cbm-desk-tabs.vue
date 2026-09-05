@@ -23,6 +23,7 @@
  */
 import {computed, ref, watch} from 'vue';
 import {type CatalogBlock, fmtCatalogCell} from './cbm-catalog';
+import {translateCbmLabel} from './cbm-i18n';
 
 type ChartOption = { id: string; title: string; sheet: string; option: Record<string, unknown> };
 
@@ -64,7 +65,7 @@ const gridOptions = computed(() => {
     if (!block) return null;
     const periods = block.periodLabels ?? [];
     const rows = (block.rows ?? []).map((row) => {
-        const rec: Record<string, unknown> = {row: row.row, label: row.label};
+        const rec: Record<string, unknown> = {row: row.row, label: translateCbmLabel(row.label)};
         periods.forEach((_, i) => {
             rec[`p${i}`] = row.values[i] ?? null;
         });

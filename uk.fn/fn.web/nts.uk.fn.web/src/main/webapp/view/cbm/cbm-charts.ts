@@ -2,6 +2,7 @@
  * CBM Wave 11 — CHARTDAT → nts-chart options (Excel-validated series; no hardcoded invent).
  */
 import chartsJson from './charts.wave10.json';
+import {translateCbmChartTitle, translateCbmSeriesName} from './cbm-i18n';
 
 export type ChartSeries = {
     row: number;
@@ -36,7 +37,10 @@ export const chartsBundle = chartsJson as CbmChartsBundle;
 export function chartsForScreen(path: string): CbmChart[] {
     const ids = chartsBundle.screenIndex[path] ?? [];
     const byId = new Map(chartsBundle.charts.map((c) => [c.id, c]));
-    return ids.map((id) => byId.get(id)).filter((c): c is CbmChart => !!c);
+    return ids
+        .map((id) => byId.get(id))
+        .filter((c): c is CbmChart => !!c)
+        .map((c) => ({...c, title: translateCbmChartTitle(c.title)}));
 }
 
 /** Overlay engine chartMetrics (`chart_<id>_r<row>`) when finite. */
@@ -58,11 +62,11 @@ export function overlayEngineSeries(
 export function chartToOption(chart: CbmChart): Record<string, unknown> {
     const cats = chart.categories;
     const isCombo = chart.chartType === 'combo';
-    const legend = chart.series.map((s) => s.name);
+    const legend = chart.series.map((s) => translateCbmSeriesName(s.name));
     const series = chart.series.map((s) => {
         const type = isCombo ? (s.role === 'bar' ? 'bar' : 'line') : 'line';
         return {
-            name: s.name,
+            name: translateCbmSeriesName(s.name),
             type,
             data: s.values.map((v) => (v == null || !Number.isFinite(v) ? null : v)),
             smooth: type === 'line',
