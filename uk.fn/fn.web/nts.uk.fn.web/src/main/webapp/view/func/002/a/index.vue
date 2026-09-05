@@ -37,6 +37,29 @@ function severityClass(sev: string): string {
     if (sev === 'SOFT_WARN') return 'func002-a-dim--warn';
     return 'func002-a-dim--pass';
 }
+
+/* T-030 Phase 3.B: BE trả raw enum tiếng Anh cho run_id table + Quantification result — dịch tại
+ * display site, giữ nguyên giá trị gốc, theo đúng convention STATUS_LABEL/BUCKET_LABEL đã dùng
+ * ở apar/004/a, data/004/a, sys/105/a. */
+const RUN_STATUS_LABEL: Record<string, string> = {
+    COMPLETED: 'Hoàn tất',
+    PENDING: 'Đang chờ',
+    FAILED: 'Thất bại',
+};
+
+function runStatusLabel(status: string): string {
+    return RUN_STATUS_LABEL[status] ?? status;
+}
+
+const RELIABILITY_LABEL: Record<string, string> = {
+    Reliable: 'Đáng tin cậy',
+    'Low-confidence': 'Độ tin cậy thấp',
+    Unreliable: 'Không đáng tin cậy',
+};
+
+function reliabilityLabel(label: string): string {
+    return RELIABILITY_LABEL[label] ?? label;
+}
 </script>
 
 <template>
@@ -212,14 +235,14 @@ function severityClass(sev: string): string {
 
             <!-- Kết quả & Định lượng — audit trail + Quantification composer (Model Run Output -> Formula Evaluate) -->
             <div v-else class="func002-a-tab">
-                <h3 class="func002-a-h3">Model Run Records</h3>
+                <h3 class="func002-a-h3">Bản ghi lượt chạy mô hình</h3>
                 <p v-if="vm.runsLoading">Đang tải…</p>
                 <p v-else-if="vm.runsError" class="func002-a-error">{{ vm.runsError }}</p>
                 <table v-else class="func002-a-table">
                     <thead>
                     <tr>
                         <th>run_id</th>
-                        <th>Model</th>
+                        <th>Mô hình</th>
                         <th>Thời gian</th>
                         <th>Độ tin cậy</th>
                         <th>Trạng thái</th>
@@ -230,13 +253,13 @@ function severityClass(sev: string): string {
                         <td>{{ r.run_id }}</td>
                         <td>{{ r.model_id }}</td>
                         <td>{{ r.timestamp }}</td>
-                        <td>{{ r.reliability_label }}</td>
-                        <td>{{ r.status }}</td>
+                        <td>{{ reliabilityLabel(r.reliability_label) }}</td>
+                        <td>{{ runStatusLabel(r.status) }}</td>
                     </tr>
                     </tbody>
                 </table>
 
-                <h3 class="func002-a-h3">Định lượng (Quantification) — Model Run Output → Formula Evaluate</h3>
+                <h3 class="func002-a-h3">Định lượng — Đầu ra lượt chạy mô hình → Tính công thức</h3>
                 <p class="func002-a-intro">
                     Không phải một engine mới — gọi lại đúng Formula Evaluate của func/001/a, chỉ thay 1 input
                     bằng kết quả một Model Run đã có (Architecture Contract điểm 1).
@@ -265,13 +288,13 @@ function severityClass(sev: string): string {
                     <nts-form-label text="Tham số bổ sung (key=value, phân cách bằng dấu phẩy)"/>
                     <nts-text-editor v-model="vm.quantifyExtraParamsText"/>
                 </div>
-                <nts-button :disabled="vm.quantifyLoading" text="Tạo Quantification" variant="primary"
+                <nts-button :disabled="vm.quantifyLoading" text="Tạo lượt định lượng" variant="primary"
                             @click="() => vm.submitQuantify()"/>
 
                 <p v-if="vm.quantifyError" class="func002-a-error">{{ vm.quantifyError }}</p>
                 <section v-if="vm.quantifyResult" class="func002-a-result">
                     <p><strong>Kết quả:</strong> {{ fmtStat(vm.quantifyResult.result, 4) }} (độ tin cậy:
-                        {{ vm.quantifyResult.reliability_label }})</p>
+                        {{ reliabilityLabel(vm.quantifyResult.reliability_label) }})</p>
                     <pre class="func002-a-pre">{{ JSON.stringify(vm.quantifyResult.steps, null, 2) }}</pre>
                 </section>
             </div>
