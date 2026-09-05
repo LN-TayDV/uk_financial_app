@@ -13,7 +13,10 @@ const vm = getModel('SBIZ005_A');
 
         <section class="sbiz005-a-section" aria-label="Nhà cung cấp">
             <h3 class="sbiz005-a-section__title">Danh mục nhà cung cấp</h3>
-            <nts-t-grid :options="vm.suppliersGrid"/>
+            <!-- T-033 B4: thiếu host .uk-app-grid-host — grid tràn thẳng vào .uk-app-gallery. -->
+            <div class="uk-app-grid-host">
+                <nts-t-grid :options="vm.suppliersGrid"/>
+            </div>
             <div class="fn-actions fn-actions--halves">
                 <div class="fn-actions__main">
                     <nts-button text="Thêm nhà cung cấp" @click="() => vm.addSupplier()"/>
@@ -24,7 +27,9 @@ const vm = getModel('SBIZ005_A');
 
         <section class="sbiz005-a-section" aria-label="Kênh bán hàng">
             <h3 class="sbiz005-a-section__title">Danh mục kênh bán hàng</h3>
-            <nts-t-grid :options="vm.channelsGrid"/>
+            <div class="uk-app-grid-host">
+                <nts-t-grid :options="vm.channelsGrid"/>
+            </div>
             <div class="fn-actions fn-actions--halves">
                 <div class="fn-actions__main">
                     <nts-button text="Thêm kênh" @click="() => vm.addChannel()"/>

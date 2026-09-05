@@ -53,6 +53,8 @@ export class Sbiz004A extends ScreenModel {
             primaryKey: 'id',
             gridId: 'sbiz004-materials',
             height: deskH(rows.length),
+            /* T-033 B4: 5 cột — cố định cột định danh "Nguyên liệu", H-scroll phần còn lại. */
+            fixIdentityKeys: ['name'],
             columns: [
                 {key: 'name', headerText: 'Nguyên liệu', width: 200, ntsControl: 'nameEditor',
                     onChange: async (_k, rowId, value) => this.editMaterial(String(rowId), 'name', value)},

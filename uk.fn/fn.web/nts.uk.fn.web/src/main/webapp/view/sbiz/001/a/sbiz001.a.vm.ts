@@ -49,6 +49,8 @@ export class Sbiz001A extends ScreenModel {
             primaryKey: 'id',
             gridId: 'sbiz001-products',
             height: ROW_H * visibleRows + HEADER_H,
+            /* T-033 B4: 5 cột — cố định cột định danh "Sản phẩm", H-scroll phần còn lại. */
+            fixIdentityKeys: ['name'],
             columns: [
                 {
                     key: 'name',

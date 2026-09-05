@@ -55,6 +55,8 @@ export class Sbiz003A extends ScreenModel {
             primaryKey: 'id',
             gridId: 'sbiz003-units',
             height: deskH(rows.length),
+            /* T-033 B4: 5 cột — cố định 2 cột định danh (mã + tên đơn vị), H-scroll phần còn lại. */
+            fixIdentityKeys: ['code', 'label'],
             columns: [
                 {key: 'code', headerText: 'Mã đơn vị', width: 100, ntsControl: 'nameEditor',
                     onChange: async (_k, rowId, value) => this.editUnit(String(rowId), 'code', value)},

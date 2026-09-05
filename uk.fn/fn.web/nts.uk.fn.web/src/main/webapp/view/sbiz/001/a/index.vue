@@ -15,7 +15,11 @@ const vm = getModel('SBIZ001_A');
             </p>
         </section>
 
-        <nts-t-grid :options="vm.grid"/>
+        <!-- T-033 B4: thiếu host .uk-app-grid-host — grid tràn thẳng vào .uk-app-gallery (overflow:
+             visible, không cuộn), MUST đã ghi (skill fn-set / R-fill-02). -->
+        <div class="uk-app-grid-host">
+            <nts-t-grid :options="vm.grid"/>
+        </div>
 
         <template #actions>
             <div class="fn-actions fn-actions--halves">

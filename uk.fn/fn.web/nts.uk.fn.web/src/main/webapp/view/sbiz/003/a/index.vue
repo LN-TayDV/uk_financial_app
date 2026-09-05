@@ -15,7 +15,10 @@ const vm = getModel('SBIZ003_A');
 
         <section class="sbiz003-a-section" aria-label="Đơn vị đo">
             <h3 class="sbiz003-a-section__title">Danh mục đơn vị đo</h3>
-            <nts-t-grid :options="vm.unitsGrid"/>
+            <!-- T-033 B4: thiếu host .uk-app-grid-host — grid tràn thẳng vào .uk-app-gallery. -->
+            <div class="uk-app-grid-host">
+                <nts-t-grid :options="vm.unitsGrid"/>
+            </div>
             <div class="fn-actions fn-actions--halves">
                 <div class="fn-actions__main">
                     <nts-button text="Thêm đơn vị" @click="() => vm.addUnit()"/>
@@ -26,7 +29,9 @@ const vm = getModel('SBIZ003_A');
 
         <section class="sbiz003-a-section" aria-label="Danh mục sản phẩm/nguyên liệu">
             <h3 class="sbiz003-a-section__title">Danh mục phân loại (sản phẩm/nguyên liệu)</h3>
-            <nts-t-grid :options="vm.categoriesGrid"/>
+            <div class="uk-app-grid-host">
+                <nts-t-grid :options="vm.categoriesGrid"/>
+            </div>
             <div class="fn-actions fn-actions--halves">
                 <div class="fn-actions__main">
                     <nts-button text="Thêm danh mục" @click="() => vm.addCategory()"/>

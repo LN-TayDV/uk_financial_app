@@ -312,6 +312,17 @@ html.uk-vue-app .demo-btn {
     flex-shrink: 0;
 }
 
+/* ── grid host (R-fill-02 MUST: body nts-t-grid host .uk-app-grid-host, width:100%) — trước pass
+   này class chỉ là marker, KHÔNG có CSS thật (chỉ 1/17+ màn tự lặp lại rule này trong CSS riêng,
+   vd cf004.a.style.css) — mọi màn khác thoát nạn nhờ ancestor tình cờ đã bị width-constrain, còn
+   4 màn sbiz/001,003,004,005/a không có div bọc + không ancestor nào constrain (`.uk-app-gallery`
+   overflow-x:visible) nên TGrid tràn thẳng, không cuộn được, mất nội dung. Xem T033 B4. */
+html.uk-vue-app .uk-app-grid-host {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
 /* ── workspace chrome ── */
 html.uk-vue-app .app-workspace__sidebar {
     margin: 12px 0 12px 12px;

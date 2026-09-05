@@ -11,7 +11,10 @@ const vm = getModel('SBIZ004_A');
             storage-key="sbiz004-error"
         />
 
-        <nts-t-grid :options="vm.materialsGrid"/>
+        <!-- T-033 B4: thiếu host .uk-app-grid-host — grid tràn thẳng vào .uk-app-gallery. -->
+        <div class="uk-app-grid-host">
+            <nts-t-grid :options="vm.materialsGrid"/>
+        </div>
 
         <template #actions>
             <div class="fn-actions fn-actions--halves">
