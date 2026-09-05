@@ -1,13 +1,92 @@
 <script lang="ts" setup>
 /**
  * CF001_A — Pattern F hub · chart→Modal · RULE 1.1 buttons-only #actions · criteria strip
+ *
+ * T-033 Phase B3: đổi tabs-theo-tài-khoản (mỗi tab = 1 bản ghi, không phải 1 chế độ phân tích —
+ * sai loại control so với LAW.md's ngoại lệ "Giữ ngang MD: CFO-003, CFO-006", vốn dành cho tab
+ * chuyển CHẾ ĐỘ) sang app-master-detail-layout (master = danh sách tài khoản, detail = nội dung
+ * đã hiển thị trong từng tab trước đây, giữ nguyên 100%). BankAccount entity CHƯA tồn tại (đã
+ * grep xác nhận trước khi sửa) — đây CHỈ là cải thiện layout trên MOCK_ACCOUNTS hiện có, KHÔNG
+ * giải quyết gốc rễ dữ liệu (accounts vẫn hard-code, chưa nối cf/101/a thật).
  */
-import {ref} from 'vue';
+import {computed, reactive, ref, watch} from 'vue';
 import {formatMoneyCompact} from 'nts.uk.vue.web';
+import {createTGridOptions} from '@common/screen';
+import type {Cf001Account} from './cf001.a.vm';
 
 const vm = getModel('CF001_A');
 const portfolioChartOpen = ref(false);
 const weeklyInOutChartOpen = ref(false);
+
+const accountsMasterGrid = reactive(createTGridOptions({
+    primaryKey: 'id',
+    gridId: 'cf001-accounts-master',
+    width: 332,
+    height: 360,
+    stretch: 'fill',
+    fillParent: true,
+    minRows: 6,
+    maxRows: 8,
+    selectionMode: 'row',
+    selectedRowId: vm.activeTab as string | null,
+    onRowClick: (rowId) => vm.selectAccount(String(rowId)),
+    columns: [
+        {key: 'tenTab', headerText: 'Tài khoản', width: 150},
+        {key: 'soTaiKhoanMasked', headerText: 'Số TK', width: 90},
+        {
+            key: 'tongSoDuKhaDung',
+            headerText: 'Số dư (₫)',
+            width: 130,
+            formatter: (v) => (v === '' ? '' : formatMoneyCompact(Number(v))),
+        },
+        {
+            key: 'trangThai',
+            headerText: 'Đồng bộ',
+            width: 90,
+            formatter: (v) => (v === 'error' ? 'Lỗi' : v === 'ok' ? 'OK' : ''),
+        },
+    ],
+    dataSource: [] as Record<string, unknown>[],
+}));
+
+const masterRows = computed(() => [
+    {id: 'portfolio', tenTab: 'Tổng quan danh mục', soTaiKhoanMasked: '', tongSoDuKhaDung: '', trangThai: ''},
+    ...vm.filteredAccounts.map((a: Cf001Account) => ({
+        id: a.id,
+        tenTab: a.tenTab,
+        soTaiKhoanMasked: a.soTaiKhoanMasked,
+        tongSoDuKhaDung: a.tongSoDuKhaDung,
+        trangThai: a.feedError ? 'error' : 'ok',
+    })),
+]);
+
+watch(masterRows, (rows) => {
+    accountsMasterGrid.dataSource = [...rows];
+}, {immediate: true, deep: true});
+
+watch(
+    () => vm.activeTab,
+    (id) => {
+        accountsMasterGrid.selectedRowId = id === 'add' ? null : id;
+    },
+);
+
+/**
+ * TGrid's `onRowClick`/`selectedRowId` options (declared in types.ts, used by cfo/003/a's own
+ * master grid the same way) are NOT actually consumed anywhere in NtsTGrid.vue/useTGrid.ts —
+ * confirmed by reading the engine source, not assumed. No row-click Vue event is emitted either.
+ * Real, working click detection here: a native click listener on the grid host, matching the
+ * clicked row's first-column text (tenTab — unique per row in this dataset) back to masterRows.
+ * This is a deliberate workaround at the consuming-screen level, not a fix to the shared TGrid
+ * engine (out of this ticket's scope — flagged in the report for whoever owns that component).
+ */
+function onMasterHostClick(e: MouseEvent): void {
+    const tr = (e.target as HTMLElement).closest('tr');
+    const label = tr?.querySelector('td, th')?.textContent?.trim();
+    if (!label) return;
+    const row = masterRows.value.find((r) => r.tenTab === label);
+    if (row) vm.selectAccount(row.id);
+}
 </script>
 
 <template>
@@ -65,10 +144,18 @@ const weeklyInOutChartOpen = ref(false);
 
         <p v-if="vm.dateRangeError" class="cf001-a-date-error">{{ vm.dateRangeError }}</p>
 
-        <app-dashboard-layout :columns="1" :gap="16">
-            <app-dashboard-tile :span="1">
-                <nts-tab-panel v-model="vm.activeTab" :data-source="vm.tabs" direction="horizontal">
-                    <!-- Tab: Tổng quan danh mục -->
+        <app-master-detail-layout :master-width="360" class="cf001-a-md">
+            <template #master>
+                <div aria-label="Danh sách tài khoản" class="cf001-a-md__master">
+                    <div class="uk-app-grid-host cf001-a-master-host" @click="onMasterHostClick">
+                        <nts-t-grid :options="accountsMasterGrid"/>
+                    </div>
+                    <nts-button text="+ Thêm tài khoản" @click="() => (vm.activeTab = 'add')"/>
+                </div>
+            </template>
+            <template #detail>
+                <div class="cf001-a-md__detail">
+                    <!-- Tài khoản chọn 'Tổng quan danh mục' -->
                     <div v-if="vm.activeTab === 'portfolio'" class="cf001-a-panel">
                         <app-metric-strip-layout :columns="2">
                             <template #metrics>
@@ -195,9 +282,9 @@ const weeklyInOutChartOpen = ref(false);
                             </template>
                         </app-form-layout>
                     </div>
-                </nts-tab-panel>
-            </app-dashboard-tile>
-        </app-dashboard-layout>
+                </div>
+            </template>
+        </app-master-detail-layout>
     </app-page-layout>
 </template>
 

@@ -61,3 +61,13 @@
     padding: 24px 0;
     text-align: center;
 }
+
+.cf001-a-md__master {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cf001-a-master-host {
+    width: 100%;
+}
