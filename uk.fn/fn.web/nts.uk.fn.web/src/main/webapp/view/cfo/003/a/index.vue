@@ -2,7 +2,7 @@
 /** Wave E · UK Classic MAIN · 16 */
 /** Wave D · D-MAIN · R-fin-L-03 — one-viewport: 6 tab facets (Dự án|MC|Kịch bản|Hòa vốn|Cây|Đã lưu) */
 /** Wave F · nts-t-grid SoT (R-comp-03) */
-import {reactive, watch} from 'vue';
+import {reactive, ref, watch} from 'vue';
 import {fmtMoney, fmtNum, vmModel} from '@common/screen';
 import {createTGridOptions, formatMoneyCompact} from 'nts.uk.vue.web';
 import {formulaProvenanceNote} from '../../../_shared/provenance-note';
@@ -10,6 +10,10 @@ import {formulaProvenanceNote} from '../../../_shared/provenance-note';
 const vm = getModel('CFO003_A');
 /** Boolean Ref proxy — v-model dialog (không bind Ref object truthy) */
 const explainOpen = vmModel(vm, 'explainOpen');
+/** Bảng DCF theo năm trước đây hiện luôn trong tab (bảng+chart chiếm hết chiều rộng, layout xấu ở
+ * viewport hẹp) — theo yêu cầu người dùng, chuyển vào modal qua 1 nút bấm, giữ đúng LAW.md's "Pair
+ * table‖chart: luôn 2 pane cùng lúc" (khi mở modal vẫn hiện cả bảng lẫn chart cùng lúc, không tách). */
+const dcfModalOpen = ref(false);
 
 function formatTy(v: number): string {
     return fmtNum(v / 1e9, 2) + ' tỷ';
@@ -253,6 +257,20 @@ watch(
             </template>
         </app-shell-dialog>
 
+        <app-shell-dialog v-model="dcfModalOpen" :width="880" title="DCF theo năm">
+            <div class="cfo003-a-pair">
+                <div class="uk-app-grid-host cfo003-a-dcf-host cfo003-a-pair__table">
+                    <nts-t-grid :options="cashflowGrid"/>
+                </div>
+                <div class="cfo003-a-chart-box">
+                    <nts-chart :option="vm.cashflowChartOption" height="360px" width="100%"/>
+                </div>
+            </div>
+            <template #actions>
+                <nts-button text="Đóng" variant="primary" @click="dcfModalOpen = false"/>
+            </template>
+        </app-shell-dialog>
+
         <nts-tab-panel v-model="vm.activeTab" :data-source="vm.tabs" direction="horizontal">
             <template v-if="vm.activeTab === 'du_an'">
                 <app-master-detail-layout :master-width="360" class="cfo003-a-md">
@@ -401,14 +419,7 @@ watch(
                                     Dòng tiền, DCF và lũy kế theo năm — cột CF + đường lũy kế DCF (điểm hoàn vốn).
                                 </nts-help-button>
                             </div>
-                            <div class="cfo003-a-pair">
-                                <div class="uk-app-grid-host cfo003-a-dcf-host cfo003-a-pair__table">
-                                    <nts-t-grid :options="cashflowGrid"/>
-                                </div>
-                                <div class="cfo003-a-chart-box">
-                                    <nts-chart :option="vm.cashflowChartOption" height="360px" width="100%"/>
-                                </div>
-                            </div>
+                            <nts-button text="Xem DCF theo năm" @click="() => (dcfModalOpen = true)"/>
                         </div>
                     </template>
                 </app-master-detail-layout>
