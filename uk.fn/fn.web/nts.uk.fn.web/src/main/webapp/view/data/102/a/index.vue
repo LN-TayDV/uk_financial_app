@@ -41,6 +41,8 @@ const masterGrid = reactive(
         selectionMode: 'row',
         selectedRowId: null as string | null,
         onRowClick: (rowId) => onMasterRowClick(rowId),
+        /* T-033 B4: 5 cột — cố định cột định danh "Mã nội bộ", H-scroll phần còn lại. */
+        fixIdentityKeys: ['maNoiBo'],
         columns: [
             {key: 'maNoiBo', headerText: 'Mã nội bộ', width: MASTER_COL_W.maNoiBo},
             {key: 'nhan', headerText: 'Nhãn', width: MASTER_COL_W.nhan},

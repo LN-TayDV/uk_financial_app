@@ -33,6 +33,8 @@ const accountsGrid = reactive(
         autoFitWindow: true,
         minRows: 10,
         maxRows: 15,
+        /* T-033 B4: 6 cột — cố định cột định danh "Ngân hàng", H-scroll phần còn lại. */
+        fixIdentityKeys: ['tenNganHang'],
         columns: [
             {key: 'tenNganHang', headerText: 'Ngân hàng', width: 140},
             {key: 'soTaiKhoan', headerText: 'Số TK', width: 110},
@@ -58,6 +60,8 @@ const txnGrid = reactive(
         autoFitWindow: true,
         minRows: 10,
         maxRows: 15,
+        /* T-033 B4: 7 cột — cố định cột định danh "Ngày GD", H-scroll phần còn lại. */
+        fixIdentityKeys: ['txnDate'],
         columns: [
             {key: 'txnDate', headerText: 'Ngày GD', width: 110},
             {key: 'tenNganHang', headerText: 'TK', width: 120},
@@ -83,6 +87,8 @@ const historyGrid = reactive(
         autoFitWindow: true,
         minRows: 10,
         maxRows: 15,
+        /* T-033 B4: 5 cột — cố định cột định danh "Thời gian", H-scroll phần còn lại. */
+        fixIdentityKeys: ['thoiGian'],
         columns: [
             {key: 'thoiGian', headerText: 'Thời gian', width: 140},
             {key: 'loai', headerText: 'Loại', width: 110},

@@ -44,6 +44,8 @@ const masterGrid = reactive(
         selectionMode: 'row',
         selectedRowId: null as string | null,
         onRowClick: (rowId) => onMasterRowClick(rowId),
+        /* T-033 B4: 5 cột — cố định cột định danh "Kênh nạp", H-scroll phần còn lại. */
+        fixIdentityKeys: ['kenhNap'],
         columns: [
             {key: 'kenhNap', headerText: 'Kênh nạp', width: MASTER_COL_W.kenhNap},
             {

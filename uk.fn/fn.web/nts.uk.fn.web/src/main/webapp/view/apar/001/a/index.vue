@@ -50,6 +50,8 @@ const agingGrid = reactive(
         fillParent: true,
         minRows: DESK_MIN,
         maxRows: 16,
+        /* T-033 B4: 8 cột — cố định 2 cột định danh (khách hàng + mã HĐ), H-scroll phần còn lại. */
+        fixIdentityKeys: ['doiTac', 'invoiceId'],
         columns: [
             {key: 'doiTac', headerText: 'Khách hàng', width: 160},
             {key: 'invoiceId', headerText: 'Mã HĐ', width: 120},
@@ -84,6 +86,8 @@ const dsoGrid = reactive(
         fillParent: true,
         minRows: DESK_MIN,
         maxRows: 24,
+        /* T-033 B4: 5 cột — cố định cột định danh "Tháng", H-scroll phần còn lại. */
+        fixIdentityKeys: ['period'],
         columns: [
             {key: 'period', headerText: 'Tháng', width: 100},
             {
