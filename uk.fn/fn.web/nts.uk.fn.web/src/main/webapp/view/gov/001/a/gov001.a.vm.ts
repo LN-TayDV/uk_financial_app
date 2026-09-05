@@ -186,6 +186,7 @@ export class Gov001A extends ScreenModel {
     readonly grain = ref<'Q' | 'M'>('Q');
     readonly bulkFrom = ref('2024-Q3');
     readonly bulkTo = ref('2026-Q2');
+    readonly presetSelection = ref<'8Q' | '12Q' | '4Q' | 'spine' | null>(null);
     readonly acceptStale = ref(false);
     readonly bulkIncludeCcc = ref(true);
     readonly skipPeriodIds = ref<Set<string>>(new Set());
@@ -259,6 +260,20 @@ export class Gov001A extends ScreenModel {
             () => this.syncDataProvenanceNotification(),
             {immediate: true},
         );
+        // Preset combobox tự reset về rỗng khi user tự sửa tay bulkFrom/bulkTo (không qua preset) —
+        // so trực tiếp với dải mà preset đang chọn LẼ RA phải tạo ra, không dùng cờ tạm (tránh đua
+        // thời điểm giữa gán ref và watch async). Xem cf001.a.vm.ts:245-248 cho pattern watch tương tự.
+        watch([this.bulkFrom, this.bulkTo], () => {
+            const preset = this.presetSelection.value;
+            if (!preset) return;
+            const ids = this.periodMatrix.value.map((r) => r.periodId);
+            const last = ids[ids.length - 1];
+            const take = preset === '8Q' ? 8 : preset === '12Q' ? 12 : preset === '4Q' ? 4 : ids.length;
+            const expectedFrom = ids[Math.max(0, ids.length - Math.min(take, ids.length))];
+            if (this.bulkFrom.value !== expectedFrom || this.bulkTo.value !== last) {
+                this.presetSelection.value = null;
+            }
+        });
         publishNotification({
             code: 'GOV_READINESS_MATRIX_MOCK',
             severity: 'INFO',
@@ -496,6 +511,7 @@ export class Gov001A extends ScreenModel {
         const from = ids[Math.max(0, ids.length - Math.min(take, ids.length))];
         this.bulkFrom.value = from;
         this.bulkTo.value = last;
+        this.presetSelection.value = preset;
         this.skipPeriodIds.value = new Set();
     }
 

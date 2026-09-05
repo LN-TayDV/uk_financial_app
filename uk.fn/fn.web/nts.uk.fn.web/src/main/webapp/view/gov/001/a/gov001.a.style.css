@@ -126,12 +126,6 @@
     padding: var(--uk-app-gap, 16px);
 }
 
-.gov001-a-preset-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--uk-app-gap-xs, 8px);
-}
-
 .gov001-a-matrix-hint {
     margin: 6px 0 0;
     font-size: 0.8rem;

@@ -235,11 +235,22 @@ function onMatrixSelectionChange(next: unknown): void {
                                     />
                                 </div>
                             </div>
-                            <div aria-label="Preset dải kỳ" class="gov001-a-preset-row">
-                                <nts-button text="8Q" @click="() => vm.applyPreset('8Q')"/>
-                                <nts-button text="12Q" @click="() => vm.applyPreset('12Q')"/>
-                                <nts-button text="4Q gần nhất" @click="() => vm.applyPreset('4Q')"/>
-                                <nts-button text="Theo lộ trình nạp đa kỳ" @click="() => vm.applyPreset('spine')"/>
+                            <div class="gov001-a-field-row uk-app-criteria-strip">
+                                <div aria-label="Preset dải kỳ" class="gov001-a-field">
+                                    <nts-form-label text="Preset dải kỳ"/>
+                                    <nts-combo-box
+                                        :model-value="vm.presetSelection"
+                                        :options="[
+                                            {value: '8Q', text: '8 quý'},
+                                            {value: '12Q', text: '12 quý'},
+                                            {value: '4Q', text: '4 quý gần nhất'},
+                                            {value: 'spine', text: 'Theo lộ trình nạp đa kỳ'},
+                                        ]"
+                                        options-text="text"
+                                        options-value="value"
+                                        @update:model-value="(v) => vm.applyPreset(v as '8Q' | '12Q' | '4Q' | 'spine')"
+                                    />
+                                </div>
                             </div>
                         </div>
 
