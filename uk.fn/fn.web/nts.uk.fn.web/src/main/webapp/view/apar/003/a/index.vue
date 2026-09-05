@@ -39,6 +39,8 @@ const trendGrid = reactive(createTGridOptions({
     height: deskH(DESK_MIN),
     stretch: 'content', fillParent: true,
     minRows: DESK_MIN, maxRows: 16,
+    /* T-033 B4: 7 cột — cố định cột định danh "Kỳ", H-scroll phần còn lại. */
+    fixIdentityKeys: ['period'],
     columns: [
         {key: 'period', headerText: 'Kỳ', width: 88},
         {key: 'tonKho', headerText: 'Tồn kho\n(VND)', width: 128, formatter: (v) => fmtMoney(v)},

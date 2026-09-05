@@ -58,6 +58,8 @@ const weekGrid = reactive(
         fillParent: true,
         minRows: DESK_MIN,
         maxRows: 10,
+        /* T-033 B4: 6 cột — cố định 2 cột định danh (nhà cung cấp + mã HĐ), H-scroll phần còn lại. */
+        fixIdentityKeys: ['doiTac', 'invoiceId'],
         columns: [
             {key: 'doiTac', headerText: 'Nhà cung cấp', width: 180},
             {key: 'invoiceId', headerText: 'Mã HĐ', width: 140},
@@ -100,6 +102,8 @@ const agingGrid = reactive(
         fillParent: true,
         minRows: DESK_MIN,
         maxRows: 15,
+        /* T-033 B4: 7 cột — cố định 2 cột định danh (nhà cung cấp + mã HĐ), H-scroll phần còn lại. */
+        fixIdentityKeys: ['doiTac', 'invoiceId'],
         columns: [
             {key: 'doiTac', headerText: 'Nhà cung cấp', width: 180},
             {key: 'invoiceId', headerText: 'Mã HĐ', width: 140},
@@ -143,6 +147,8 @@ const dpoGrid = reactive(
         fillParent: true,
         minRows: DESK_MIN,
         maxRows: 15,
+        /* T-033 B4: 5 cột — cố định cột định danh "Tháng", H-scroll phần còn lại. */
+        fixIdentityKeys: ['period'],
         columns: [
             {key: 'period', headerText: 'Tháng', width: 100},
             {

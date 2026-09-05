@@ -51,6 +51,8 @@ const masterGrid = reactive(
         selectedRowId: null as string | null,
         onRowClick: (rowId) => onMasterRowClick(rowId),
         features: [tgridPaging(DESK_PAGE)],
+        /* T-033 B4: 6 cột — cố định cột định danh "Đối tác", H-scroll phần còn lại. */
+        fixIdentityKeys: ['doiTac'],
         columns: [
             {key: 'doiTac', headerText: 'Đối tác', width: MASTER_COL_W.doiTac},
             {key: 'loaiDoiTac', headerText: 'Loại', width: MASTER_COL_W.loai},
