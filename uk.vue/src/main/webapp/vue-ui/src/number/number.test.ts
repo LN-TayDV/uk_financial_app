@@ -67,6 +67,19 @@ describe('formatNumber — chuẩn vi-VN', () => {
     it('value là number âm với phần thập phân', () => {
         assert.equal(formatNumber(-10.7299, {decimallength: 4}), '-10,7299');
     });
+
+    it('value là number âm với phần nguyên bằng 0 — không mất dấu âm', () => {
+        // Regression: isMinus từng được tính lại bằng parseFloat(stringValue) < 0, nhưng
+        // stringValue dùng ',' làm dấu thập phân nên parseFloat dừng đọc tại dấu phẩy —
+        // với phần nguyên là 0, parseFloat("-0,78") = -0, mà (-0 < 0) === false trong JS,
+        // khiến dấu âm bị mất (-0.78 -> "0,78" thay vì "-0,78").
+        assert.equal(formatNumber(-0.78, {decimallength: 2}), '-0,78');
+        assert.equal(formatNumber(-0.05, {decimallength: 2}), '-0,05');
+    });
+
+    it('value âm làm tròn về 0 — không hiển thị dấu âm thừa', () => {
+        assert.equal(formatNumber(-0.001, {decimallength: 2}), '0,00');
+    });
 });
 
 describe('applyFormat', () => {

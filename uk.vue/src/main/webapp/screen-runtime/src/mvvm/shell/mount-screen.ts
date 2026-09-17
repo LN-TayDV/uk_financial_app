@@ -9,6 +9,7 @@ import {registerComponents, VuePlugin} from 'nts.uk.vue.web';
 import ScreenDialog from '../../dialog/ScreenDialog.vue';
 import ScreenDialogFooter from '../../dialog/ScreenDialogFooter.vue';
 import ScreenDialogHost from '../../dialog/ScreenDialogHost.vue';
+import ScreenDialogServiceHost from '../../dialog/ScreenDialogServiceHost.vue';
 import {registerScreenLayoutComponents} from '../../layout/register-screen-layouts';
 import ScreenLayout from '../../layout/ScreenLayout.vue';
 import type {ScreenLayoutOptions} from '../../layout/screen-layout.types';
@@ -107,7 +108,7 @@ function createPersistentShellRoot(): Component {
                     : null;
 
                 if (shellState.layout === false) {
-                    return h(Fragment, null, [outlet, h(ScreenDialogHost)]);
+                    return h(Fragment, null, [outlet, h(ScreenDialogHost), h(ScreenDialogServiceHost)]);
                 }
 
                 const layoutProps: ScreenLayoutOptions =
@@ -120,6 +121,7 @@ function createPersistentShellRoot(): Component {
                         default: () => outlet,
                     }),
                     h(ScreenDialogHost),
+                    h(ScreenDialogServiceHost),
                 ]);
             };
         },

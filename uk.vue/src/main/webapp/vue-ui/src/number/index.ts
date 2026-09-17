@@ -103,7 +103,12 @@ export function formatNumber(value: any, formatOption: NumberFormatOption): stri
     const values = isMinus
         ? stringValue.split('-')[1].split(decimalSeperator)
         : stringValue.split(decimalSeperator);
-    isMinus = parseFloat(stringValue) < 0;
+    // parseFloat only understands '.' as a decimal point, so on a locale where
+    // decimalSeperator is ',' it truncates at the comma — for any negative value
+    // with a zero integer part (e.g. "-0,78") that reads as parseFloat("-0"), i.e.
+    // -0, and `-0 < 0` is false in JS, silently dropping the minus sign. Swap the
+    // decimal separator to '.' first so the full fractional value is parsed.
+    isMinus = parseFloat(text.replaceAll(stringValue, decimalSeperator, '.')) < 0;
     if (groupLength > 0) {
         const x = values[0].split('').reverse().join('');
         for (let i = 0; i < x.length;) {
