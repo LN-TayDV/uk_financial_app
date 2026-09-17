@@ -18,6 +18,8 @@ from ffr.ws.datahub import router as datahub_router
 from func.ws.ai import router as ai_router
 from func.ws.cbm import router as cbm_router
 from func.ws.cfo import router as cfo_router
+from func.ws.customer import compat_router as customer_compat_router
+from func.ws.customer import router as customer_router
 from func.ws.econometrics import compat_router as econometrics_compat_router
 from func.ws.econometrics import router as econometrics_router
 from func.ws.formula import compat_router as formulas_compat_router
@@ -25,6 +27,8 @@ from func.ws.formula import router as formulas_router
 from func.ws.governance import router as governance_router
 from func.ws.insight import compat_router as insight_compat_router
 from func.ws.insight import router as insight_router
+from func.ws.invoice import compat_router as invoice_compat_router
+from func.ws.invoice import router as invoice_router
 from func.ws.sbiz import compat_router as sbiz_compat_router
 from func.ws.sbiz import router as sbiz_router
 from func.ws.syssettings import router as sys_router
@@ -83,9 +87,13 @@ api.add_router("/api/v1/jobs", jobs_router)
 api.add_router("/api/v1/ai", ai_router)
 api.add_router("/api/v1/cbm", cbm_router)
 api.add_router("/api/v1/sbiz", sbiz_router)
+api.add_router("/api/v1/invoice", invoice_router)
+api.add_router("/api/v1/customer", customer_router)
 
 api.add_router("/nts.uk.fn.web/webapi/ctx/func/insight", insight_compat_router)
 api.add_router("/nts.uk.fn.web/webapi/ctx/func/sbiz", sbiz_compat_router)
+api.add_router("/nts.uk.fn.web/webapi/ctx/func/invoice", invoice_compat_router)
+api.add_router("/nts.uk.fn.web/webapi/ctx/func/customer", customer_compat_router)
 api.add_router("/nts.uk.fn.web/webapi/ctx/func/formula", formulas_compat_router)
 api.add_router("/nts.uk.fn.web/webapi/ctx/func/econometrics", econometrics_compat_router)
 api.add_router("/nts.uk.fn.web/webapi/ctx/ffr/cashflow", cf_compat_router)
