@@ -30,6 +30,19 @@
     color: var(--uk-app-text-muted, #6b7280);
 }
 
+.data004-a-ap-note {
+    font-style: italic;
+}
+
+.data004-a-loading,
+.data004-a-empty {
+    margin: 0;
+    padding: 24px 4px;
+    font-size: 13px;
+    color: var(--uk-app-text-muted, #6b7280);
+    text-align: center;
+}
+
 .data004-a-tabs {
     display: flex;
     gap: var(--uk-app-gap-xs, 8px);

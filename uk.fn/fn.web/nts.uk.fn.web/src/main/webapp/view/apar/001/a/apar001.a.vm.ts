@@ -2,29 +2,42 @@
  * APAR 001 — A: Phân tích Phải thu & Tuổi nợ (MAIN-APAR-01)
  *
  * BA: .claude/legacy/agents/projects/financial-app/screens/fn-apar-001/business-analysis.md
- * Phase 0 — chưa có BE (module `apar` mới, domain "new-logic"). Toàn bộ dữ liệu mock hard-code.
+ * T-022 (docs/research/system_audit/FINAL_IMPLEMENTATION_ORDER.md): bảng aging (arRows) nay đọc
+ * hoá đơn THẬT từ func.ws.invoice (T-020 InvoiceStore) qua invoiceApi.fetchInvoices() — KHÔNG còn
+ * mảng AR_INVOICES hard-code. Chỉ hoá đơn status=OPEN được tính là công nợ còn mở (PAID/VOID không
+ * phải phải thu tồn đọng). `asOf` nay là ngày hiện tại thật (trước là hằng số mock 2026-06-30) —
+ * bucket/quá hạn phải tính so với "hôm nay" thật để có ý nghĩa với hoá đơn người dùng vừa tạo.
  *
- * SỐ LIỆU CANONICAL (BA §10, KHÔNG bịa lại):
- * - AR 5 hoá đơn hợp lệ + Tổng phải thu 50.000.000.000₫ — khớp CHÍNH XÁC `data004.a.vm.ts`
- *   (`AR_INVOICES`, loại trừ dòng lỗi validate `INV-AR-2026-115`). Cùng công thức dpd/bucket.
- * - DSO kỳ hiện tại = 52 ngày — khớp giá trị đã dùng ở `cfo007.a.vm.ts` (metric `dso`, ghi chú
- *   "nguồn deep-link MAIN-APAR-01 chưa bootstrap"). Nay đóng vòng lặp canonical, không đặt số khác.
- * - Hạn mức tín dụng/% cảnh báo mỗi KH khớp `apar101.a.vm.ts` (SET-APAR-01) — 3/5 KH vượt ngưỡng 80%.
- * - CCC (#97 = DSO+DIO−DPO) = 52 + 16,9 − 36 = 32,9 ngày (2026-08, đóng gap cùng `fn-apar-003`).
- *   DIO=16,9 ngày là số canonical của `apar003.a.vm.ts` (DIO kỳ 2026-Q2, đọc field `data002`
- *   TON_KHO/GVHB) — hard-code lại ở đây theo đúng pattern hiện có của module (mỗi VM tự mock,
- *   khớp số bằng tay, KHÔNG import chéo VM giữa apar001/apar003). DPO=36 ngày khớp `apar002.a.vm.ts`.
- * - DSO 24 tháng là chuỗi tự thiết kế (không có canonical khác ngoài kỳ hiện tại), tăng dần
- *   40,0 → 52,0 phản ánh chất lượng thu xấu đi, nhất quán tỷ lệ quá hạn quan sát được (35/50 tỷ).
+ * T-025 (docs/research/system_audit/T024_GLOBAL_DATA_CONNECTIVITY_AUDIT.md §6): hạn mức tín dụng +
+ * ngưỡng cảnh báo mỗi khách hàng nay đọc Customer THẬT từ func.ws.customer (T-025 CustomerStore) qua
+ * customerApi.fetchCustomers() — KHÔNG còn hằng số CREDIT_LIMITS/CANH_BAO_DAT_PHAN_TRAM-per-customer
+ * hard-code. Khách hàng thật không có Customer record khớp tên vẫn hạn mức=0 (KHÔNG bịa) — hành vi
+ * này không đổi so với T-022/T-023, chỉ đổi NGUỒN dữ liệu. `CANH_BAO_DAT_PHAN_TRAM` (const) chỉ còn
+ * là NGƯỠNG MẶC ĐỊNH khi Customer chưa có alertThresholdPercent riêng.
+ *
+ * KHÔNG real (vẫn còn từ T-022/T-023, chưa đổi): APAR002A (Phải trả) và APAR003A (Tồn kho/DIO)
+ * KHÔNG có entity thật tương ứng (không có Payable/Inventory entity). Do đó:
+ * - DIO_TU_APAR003/DPO_TU_APAR002 (nguồn CCC) vẫn hard-code — CCC vẫn là số lai (DSO thật đã tính
+ *   công thức + DIO/DPO minh hoạ), không tự nâng cấp toàn CCC.
+ * - Cảnh báo AR_CREDIT_LIMIT_NEAR_THRESHOLD (syncCreditLimitNotifications) NAY ĐÃ NÂNG severity
+ *   INFO→WARNING, bỏ nhãn "[Minh hoạ]": vì hanMucTinDung=0 mặc định khi không khớp Customer thật,
+ *   vuotNguongCanhBao chỉ có thể true khi CẢ hoá đơn (T-020/T-022) VÀ Customer (T-025) đều thật —
+ *   T-023's blocker ("CREDIT_LIMITS has no real backing entity") không còn đúng nữa. Xem comment
+ *   đầy đủ tại syncCreditLimitNotifications().
+ * - dso24m/DSO_VALUES/refreshDsoSeriesFromFormula17 (chuỗi DSO 24 tháng) không thuộc phạm vi T-022
+ *   hay T-025 — giữ nguyên hoàn toàn.
  */
-import {Bean, defineScreenRegistration, navigateToScreenId, publishNotification, resolveNotification, ScreenModel} from '@common/screen';
+import {Bean, defineScreenRegistration, navigateToScreenId, notificationServiceState, publishNotification, resolveNotification, ScreenModel} from '@common/screen';
 import {getDialogService} from 'nts.uk.vue.web';
-import {computed, ref, watch} from 'vue';
+import {computed, reactive, ref, watch} from 'vue';
 import {formatRequestError, postFormulaEvaluate,} from '../../../func/001/a/finance-formulas/utils/finance-formula-api';
+import {formatInvoiceError, invoiceApi, type Invoice} from '../../invoice-api';
+import {customerApi, formatCustomerError, type Customer} from '../../customer-api';
 
 export type Apar001BucketId = 'CURRENT' | 'PD1_30' | 'PD31_60' | 'PD61_90' | 'PD90P';
 export type Apar001BucketFilter = 'ALL' | 'OVERDUE' | Apar001BucketId;
 
+/** Hình chiếu của Invoice thật (T-020) sang tên trường tiếng Việt màn này đã dùng từ trước. */
 export interface Apar001ArInvoice {
     invoiceId: string;
     doiTac: string;
@@ -57,64 +70,31 @@ const APAR001_A_REG = defineScreenRegistration({
     layout: {screenTitle: 'Phân tích Phải thu & Tuổi nợ'},
 });
 
-const AS_OF = '2026-06-30'; // Khớp wireframe SPEC §4 "asOf: 30/06/2026" và asOf của data004.a.vm.ts
 const CANH_BAO_DAT_PHAN_TRAM = 80; // Mặc định SET-APAR-01 (BA §2.2)
 
-// CCC (#97 = DSO+DIO−DPO) — đóng gap nhờ fn-apar-003 (2026-08). DIO hard-code khớp DIO kỳ 2026-Q2
-// của apar003.a.vm.ts (KHÔNG import chéo VM — mỗi VM tự mock, khớp số bằng tay, đúng pattern hiện
-// có của module). DPO khớp dpoHienTai (kỳ hiện tại) của apar002.a.vm.ts.
+// CCC (#97 = DSO+DIO−DPO) — DIO/DPO vẫn hard-code (apar002/003 không có entity thật, T-022 audit —
+// xem file header). CCC vẫn là số lai (DSO thật + DIO/DPO minh hoạ), không tự nâng cấp toàn bộ.
 const DIO_TU_APAR003 = 16.9; // Nguồn: apar003.a.vm.ts, DIO kỳ 2026-Q2 (BA fn-apar-003 §2.2)
 const DPO_TU_APAR002 = 36.0; // Nguồn: apar002.a.vm.ts, dpoHienTai (kỳ hiện tại)
 
-// TODO BE: nạp thật từ GET /apar/ar/aging?asOf= khi có backend
-// Giữ NGUYÊN 5 dòng hợp lệ từ data004.a.vm.ts (AR_INVOICES) — không tự bịa số liệu AR khác.
-const AR_INVOICES: Apar001ArInvoice[] = [
-    {
-        invoiceId: 'INV-AR-2026-101',
-        doiTac: 'Cty CP ABC',
-        ngayPhatHanh: '2026-05-15',
-        hanThanhToan: '2026-06-14',
-        soTienConNo: 20_000_000_000
-    },
-    {
-        invoiceId: 'INV-AR-2026-102',
-        doiTac: 'Cty TNHH XYZ',
-        ngayPhatHanh: '2026-06-01',
-        hanThanhToan: '2026-07-01',
-        soTienConNo: 15_000_000_000
-    },
-    {
-        invoiceId: 'INV-AR-2026-088',
-        doiTac: 'Cty CP Đại Nam',
-        ngayPhatHanh: '2026-03-20',
-        hanThanhToan: '2026-04-19',
-        soTienConNo: 8_000_000_000
-    },
-    {
-        invoiceId: 'INV-AR-2026-075',
-        doiTac: 'Cty TNHH Miền Đông',
-        ngayPhatHanh: '2026-02-10',
-        hanThanhToan: '2026-03-11',
-        soTienConNo: 5_000_000_000
-    },
-    {
-        invoiceId: 'INV-AR-2026-110',
-        doiTac: 'Cty CP Sao Mai',
-        ngayPhatHanh: '2026-06-10',
-        hanThanhToan: '2026-06-25',
-        soTienConNo: 2_000_000_000
-    },
-];
+/** Ngày hiện tại thật (local, KHÔNG dùng toISOString() — lệch múi giờ UTC/VN+7 vào cuối ngày). */
+function todayIsoVN(): string {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+}
 
-// TODO BE: đọc thật từ GET /settings/apar/credit-limits (fn-apar-101) khi có cross-module read API.
-// Khớp CHÍNH XÁC bảng ở apar101.a.vm.ts (BA §2.2) — không tự đặt số khác.
-const CREDIT_LIMITS: Record<string, number> = {
-    'Cty CP ABC': 25_000_000_000,
-    'Cty TNHH XYZ': 30_000_000_000,
-    'Cty CP Đại Nam': 8_500_000_000,
-    'Cty TNHH Miền Đông': 6_000_000_000,
-    'Cty CP Sao Mai': 10_000_000_000,
-};
+function invoiceToArInvoice(inv: Invoice): Apar001ArInvoice {
+    return {
+        invoiceId: inv.id,
+        doiTac: inv.customerName,
+        ngayPhatHanh: inv.issueDate,
+        hanThanhToan: inv.dueDate,
+        soTienConNo: inv.amount,
+    };
+}
 
 const BUCKET_LABEL: Record<Apar001BucketId, string> = {
     CURRENT: 'Trong hạn',
@@ -146,10 +126,29 @@ function diffDays(asOfIso: string, dueIso: string): number {
     return Math.round((asOf - due) / 86_400_000);
 }
 
-function buildArRows(): Apar001ArRow[] {
-    return AR_INVOICES.map((inv) => {
-        const dpd = Math.max(0, diffDays(AS_OF, inv.hanThanhToan));
-        const hanMucTinDung = CREDIT_LIMITS[inv.doiTac] ?? 0;
+export interface Apar001CustomerLimit {
+    creditLimit: number;
+    alertThresholdPercent: number;
+}
+
+/**
+ * Pure — testable without a live fetch. `invoices` phải đã lọc status=OPEN trước khi gọi.
+ * T-025: `customersByName` nay dựng từ Customer thật (customerApi.fetchCustomers(), keyed theo tên)
+ * — không còn hằng số CREDIT_LIMITS hard-code, và ngưỡng cảnh báo nay đọc TỪNG khách hàng (Customer
+ * thật có field alertThresholdPercent riêng) thay vì hằng số toàn cục CANH_BAO_DAT_PHAN_TRAM cũ.
+ * Khách hàng không có Customer thật khớp tên vẫn hạn mức=0 (KHÔNG bịa) — hành vi không đổi so với
+ * T-022/T-023, chỉ đổi NGUỒN của map và độ chi tiết (per-customer thay vì global).
+ */
+export function buildArRows(
+    invoices: Apar001ArInvoice[],
+    asOf: string,
+    customersByName: Record<string, Apar001CustomerLimit>,
+): Apar001ArRow[] {
+    return invoices.map((inv) => {
+        const dpd = Math.max(0, diffDays(asOf, inv.hanThanhToan));
+        const customer = customersByName[inv.doiTac];
+        const hanMucTinDung = customer?.creditLimit ?? 0;
+        const nguongCanhBao = customer?.alertThresholdPercent ?? CANH_BAO_DAT_PHAN_TRAM;
         const phanTramHanMuc = hanMucTinDung > 0 ? (inv.soTienConNo / hanMucTinDung) * 100 : 0;
         return {
             ...inv,
@@ -157,7 +156,7 @@ function buildArRows(): Apar001ArRow[] {
             bucketId: computeBucket(dpd),
             hanMucTinDung,
             phanTramHanMuc,
-            vuotNguongCanhBao: phanTramHanMuc >= CANH_BAO_DAT_PHAN_TRAM,
+            vuotNguongCanhBao: phanTramHanMuc >= nguongCanhBao,
         };
     });
 }
@@ -180,7 +179,7 @@ function buildDso24m(): Apar001DsoPoint[] {
 
 @Bean(APAR001_A_REG)
 export class Apar001A extends ScreenModel {
-    readonly asOf = ref(AS_OF);
+    readonly asOf = ref(todayIsoVN());
     readonly bucketFilter = ref<Apar001BucketFilter>('ALL');
     readonly bucketTabs = [
         {id: 'ALL', title: 'Tất cả'},
@@ -195,8 +194,29 @@ export class Apar001A extends ScreenModel {
     readonly bucketColor = BUCKET_COLOR;
     readonly canhBaoDatPhanTram = CANH_BAO_DAT_PHAN_TRAM;
 
-    readonly arRows = computed<Apar001ArRow[]>(() => buildArRows());
-    /** DSO series — seed mock; mount refresh từng kỳ via #17 (không #99). */
+    /** T-022 — hoá đơn thật, status=OPEN, nạp từ invoiceApi.fetchInvoices() trong mount(). */
+    readonly invoices = reactive<Invoice[]>([]);
+    /** T-025 — khách hàng thật (hạn mức + ngưỡng cảnh báo), nạp từ customerApi.fetchCustomers(). */
+    readonly customers = reactive<Customer[]>([]);
+    readonly loading = ref(true);
+    readonly errorMessage = ref('');
+
+    private readonly customersByName = computed<Record<string, Apar001CustomerLimit>>(() => {
+        const map: Record<string, Apar001CustomerLimit> = {};
+        for (const c of this.customers) {
+            map[c.name] = {creditLimit: c.creditLimit, alertThresholdPercent: c.alertThresholdPercent};
+        }
+        return map;
+    });
+
+    readonly arRows = computed<Apar001ArRow[]>(() =>
+        buildArRows(
+            this.invoices.filter((i) => i.status === 'OPEN').map(invoiceToArInvoice),
+            this.asOf.value,
+            this.customersByName.value,
+        ),
+    );
+    /** DSO series — seed mock; mount refresh từng kỳ via #17 (không #99). T-022 không đụng tới. */
     readonly dso24m = ref<Apar001DsoPoint[]>(buildDso24m());
     readonly beDsoNote = ref('');
 
@@ -288,12 +308,39 @@ export class Apar001A extends ScreenModel {
     init(): void {
     }
 
-    mount(): void {
+    async mount(): Promise<void> {
         void this.refreshDsoSeriesFromFormula17();
         watch(this.arRows, (rows) => this.syncCreditLimitNotifications(rows), {immediate: true});
+        watch(this.arRows, (rows) => this.syncSeverelyOverdueNotifications(rows), {immediate: true});
+        await this.reload();
     }
 
     destroy(): void {
+    }
+
+    /**
+     * T-022/T-025 — nạp hoá đơn thật (InvoiceStore, T-020) và khách hàng thật (CustomerStore, T-025)
+     * song song. Một trong hai lỗi không chặn cái còn lại — nếu Customer fetch lỗi, arRows vẫn hiện
+     * đúng hoá đơn thật với hạn mức=0 (không bịa), thay vì làm cả màn trắng.
+     */
+    async reload(): Promise<void> {
+        this.loading.value = true;
+        this.errorMessage.value = '';
+        const [invoicesResult, customersResult] = await Promise.allSettled([
+            invoiceApi.fetchInvoices(),
+            customerApi.fetchCustomers(),
+        ]);
+        if (invoicesResult.status === 'fulfilled') {
+            this.invoices.splice(0, this.invoices.length, ...invoicesResult.value);
+        } else {
+            this.errorMessage.value = formatInvoiceError(invoicesResult.reason);
+        }
+        if (customersResult.status === 'fulfilled') {
+            this.customers.splice(0, this.customers.length, ...customersResult.value);
+        } else if (!this.errorMessage.value) {
+            this.errorMessage.value = formatCustomerError(customersResult.reason);
+        }
+        this.loading.value = false;
     }
 
     /**
@@ -310,16 +357,22 @@ export class Apar001A extends ScreenModel {
             }
         }
         for (const [doiTac, row] of overThreshold) {
-            // T-001 (docs/research/system_audit/ALERT_TRUST_FINAL.md): AR_INVOICES/CREDIT_LIMITS
-            // are hardcoded mock tables (file header: "Phase 0 - chua co BE ... mock hard-code"),
-            // not real invoice data. CRITICAL/WARNING is not permitted for fabricated financial
-            // data. Downgraded to INFO with explicit disclosure until Transaction Capture
-            // (T-020..023) makes this real.
+            // T-025 upgrade (was T-023's permanent-INFO limitation — now resolved):
+            // hanMucTinDung defaults to 0 for any customer without a matching real Customer record
+            // (buildArRows above), and phanTramHanMuc is 0 whenever hanMucTinDung is 0 — so
+            // vuotNguongCanhBao can ONLY be true when a real Customer record with a real creditLimit
+            // exists for this exact doiTac. By construction, every notification published in this
+            // loop is therefore backed by two real fields: row.soTienConNo (T-020/T-022 Invoice) AND
+            // row.hanMucTinDung (T-025 Customer) — the "CREDIT_LIMITS has no real backing entity"
+            // blocker T-023 documented no longer applies. Upgraded INFO→WARNING and dropped the
+            // "[Minh hoạ]" label accordingly; this is the T-024-recommended payoff of building
+            // Customer as the second real entity, not a re-litigation of T-023's original (correct,
+            // at the time) reasoning.
             publishNotification({
                 code: 'AR_CREDIT_LIMIT_NEAR_THRESHOLD',
-                severity: 'INFO',
-                title: '[Minh hoạ] Hạn mức tín dụng sắp/đã chạm ngưỡng',
-                message: `${doiTac} đang sử dụng ${row.phanTramHanMuc.toFixed(1)}% hạn mức tín dụng (${row.soTienConNo.toLocaleString('vi-VN')}₫ / ${row.hanMucTinDung.toLocaleString('vi-VN')}₫). Dữ liệu minh hoạ cục bộ (chưa kết nối số liệu hoá đơn thật) — không phải cảnh báo dựa trên dữ liệu thật.`,
+                severity: 'WARNING',
+                title: 'Hạn mức tín dụng sắp/đã chạm ngưỡng',
+                message: `${doiTac} đang sử dụng ${row.phanTramHanMuc.toFixed(1)}% hạn mức tín dụng (${row.soTienConNo.toLocaleString('vi-VN')}₫ / ${row.hanMucTinDung.toLocaleString('vi-VN')}₫). Dữ liệu thật từ InvoiceStore (T-020/T-022) và CustomerStore (T-025).`,
                 source: {module: 'apar', screen: 'APAR001_A', rule: 'AR_CREDIT_LIMIT_NEAR_THRESHOLD', entityId: doiTac},
                 persistent: false,
                 actionable: true,
@@ -330,6 +383,44 @@ export class Apar001A extends ScreenModel {
         for (const doiTac of knownPartners) {
             if (!overThreshold.has(doiTac)) {
                 resolveNotification('AR_CREDIT_LIMIT_NEAR_THRESHOLD', doiTac);
+            }
+        }
+    }
+
+    /**
+     * T-023's "real AR alert" deliverable — still valuable after T-025's credit-limit alert also
+     * became real: this one needs no Customer record at all, so it still fires for AR risk even for
+     * counterparties apar/101/a hasn't been configured with. Uses only fields real since T-022 —
+     * row.bucketId (from row.hanThanhToan, a real Invoice field, against a real "today") and
+     * row.soTienConNo (a real Invoice.amount). PD90P (>90 days overdue) is the same bucket boundary
+     * already defined for the aging table (computeBucket) — reused, not a new invented threshold.
+     * Keyed per invoiceId (not per partner) since a partner can have multiple independently
+     * severely-overdue invoices. WARNING, not CRITICAL — conservative for the first real alert.
+     */
+    private syncSeverelyOverdueNotifications(rows: Apar001ArRow[]): void {
+        const severelyOverdue = rows.filter((r) => r.bucketId === 'PD90P');
+        for (const row of severelyOverdue) {
+            publishNotification({
+                code: 'AR_INVOICE_SEVERELY_OVERDUE',
+                severity: 'WARNING',
+                title: 'Hoá đơn phải thu quá hạn nghiêm trọng (>90 ngày)',
+                message: `Hoá đơn ${row.invoiceId} (${row.doiTac}) đã quá hạn ${row.quaHanNgay} ngày — còn nợ ${row.soTienConNo.toLocaleString('vi-VN')}₫. Dữ liệu thật từ InvoiceStore (T-020/T-022).`,
+                source: {module: 'apar', screen: 'APAR001_A', rule: 'AR_INVOICE_SEVERELY_OVERDUE', entityId: row.invoiceId},
+                persistent: false,
+                actionable: true,
+                action: {label: 'Xem', screenId: 'APAR001_A'},
+            });
+        }
+        // Resolve against the LIVE notification store, not `rows` membership — a deleted invoice
+        // disappears from `rows` entirely, so a "still known, no longer overdue" check (the
+        // pattern syncCreditLimitNotifications above uses, keyed by doiTac which usually survives
+        // a single invoice's deletion) would silently leave a stale WARNING forever for a deleted
+        // invoice. Querying notificationServiceState directly for this code's own un-resolved
+        // entries catches both cases: still exists but paid/dates changed, or deleted outright.
+        const stillOverdueIds = new Set(severelyOverdue.map((r) => r.invoiceId));
+        for (const n of notificationServiceState.notifications) {
+            if (n.code === 'AR_INVOICE_SEVERELY_OVERDUE' && !n.resolved && !stillOverdueIds.has(n.source.entityId ?? '')) {
+                resolveNotification('AR_INVOICE_SEVERELY_OVERDUE', n.source.entityId);
             }
         }
     }
@@ -398,6 +489,11 @@ export class Apar001A extends ScreenModel {
     /** SPEC §7 "Mở nguồn dữ liệu" — fn-data-004 đã bootstrap thật */
     goToDataSource(): void {
         navigateToScreenId('DATA004_A');
+    }
+
+    /** T-022 — empty-state CTA: nơi thật để tạo hoá đơn phải thu (T-021 Invoice Capture). */
+    goToInvoiceCapture(): void {
+        navigateToScreenId('APAR004_A');
     }
 
     /** SPEC §7 "→ CF-02 thu" — fn-cf-002 đã bootstrap thật */

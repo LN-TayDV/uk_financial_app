@@ -39,6 +39,14 @@
     margin: 12px 0;
 }
 
+.apar101-a-loading {
+    color: var(--uk-app-text-muted, #6b7280);
+    font-size: 13px;
+    text-align: center;
+    padding: 24px 4px;
+    margin: 0;
+}
+
 .apar101-a-native-input {
     padding: 6px 8px;
     border: 1px solid var(--uk-app-border, #d1d5db);

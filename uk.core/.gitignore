@@ -12,6 +12,8 @@ staticfiles/
 .insight-store.json
 .econometrics-run-store.json
 .sbiz-store.json
+.invoice-store.json
+.customer-store.json
 *.egg-info/
 dist/
 build/

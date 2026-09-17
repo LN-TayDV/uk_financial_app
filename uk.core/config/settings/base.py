@@ -99,6 +99,8 @@ REDIS_URL = os.getenv("REDIS_URL", "redis://127.0.0.1:6379/0")
 INSIGHT_STORE_PATH = os.getenv("INSIGHT_STORE_PATH", str(BASE_DIR / ".insight-store.json"))
 MODEL_RUN_STORE_PATH = os.getenv("MODEL_RUN_STORE_PATH", str(BASE_DIR / ".econometrics-run-store.json"))
 SBIZ_STORE_PATH = os.getenv("SBIZ_STORE_PATH", str(BASE_DIR / ".sbiz-store.json"))
+INVOICE_STORE_PATH = os.getenv("INVOICE_STORE_PATH", str(BASE_DIR / ".invoice-store.json"))
+CUSTOMER_STORE_PATH = os.getenv("CUSTOMER_STORE_PATH", str(BASE_DIR / ".customer-store.json"))
 
 SIMPLE_JWT = {
     "AUTH_HEADER_TYPES": ("Bearer",),

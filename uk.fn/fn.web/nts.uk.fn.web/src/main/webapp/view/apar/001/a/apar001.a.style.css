@@ -49,6 +49,22 @@
     font-size: 0.95rem;
 }
 
+.apar001-a-loading {
+    margin: 0;
+    padding: 24px 4px;
+    font-size: 13px;
+    color: var(--uk-app-text-muted, #666);
+    text-align: center;
+}
+
+.apar001-a-empty {
+    margin: 0;
+    padding: 24px 4px;
+    font-size: 13px;
+    color: var(--uk-app-text-muted, #666);
+    text-align: center;
+}
+
 .apar001-a-metric-row {
     display: flex;
     gap: var(--uk-app-gap, 16px);

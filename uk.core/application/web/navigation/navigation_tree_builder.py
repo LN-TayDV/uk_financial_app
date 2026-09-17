@@ -52,6 +52,7 @@ _PROGRAMS: dict[str, tuple[str, str]] = {
     "APAR001A": ("Phải thu (AR)", "/view/apar/001/a"),
     "APAR002A": ("Phải trả (AP)", "/view/apar/002/a"),
     "APAR003A": ("Tồn kho & CCC", "/view/apar/003/a"),
+    "APAR004A": ("Hoá đơn (Invoice Capture)", "/view/apar/004/a"),
     "APAR101A": ("Hạn mức tín dụng khách hàng", "/view/apar/101/a"),
     "FUNC002A": ("Mô hình Kinh tế lượng (Econometrics)", "/view/func/002/a"),
     "CBM000A": ("Mục lục mô hình", "/view/cbm/000/a"),
@@ -90,7 +91,7 @@ _GROUPS: list[tuple[int, str, list[tuple[int, str, list[str]]]]] = [
     (
         16,
         "Công nợ",
-        [(27, "Công nợ phải thu/phải trả", ["APAR001A", "APAR002A", "APAR003A", "APAR101A"])],
+        [(27, "Công nợ phải thu/phải trả", ["APAR001A", "APAR002A", "APAR003A", "APAR004A", "APAR101A"])],
     ),
     (
         14,

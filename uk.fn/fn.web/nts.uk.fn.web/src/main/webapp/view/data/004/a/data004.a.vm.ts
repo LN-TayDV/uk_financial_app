@@ -2,18 +2,23 @@
  * DATA 004 — A: Công nợ mở (Phải thu / Phải trả) (MAIN-DATA-04)
  *
  * BA: .claude/legacy/agents/projects/financial-app/screens/fn-data-004/business-analysis.md
- * Phase 0 — chưa có BE (module `data` mới, domain "new-logic"). Toàn bộ dữ liệu mock hard-code
- * theo field BA §2.1 (schema AR/AP open items — IMPORT-SCHEMAS.md §3/§4).
  *
- * Ghi chú khớp số liệu: Tổng "Còn nợ" hợp lệ của tab Phải thu = 50 tỷ, tab Phải trả = 45 tỷ —
- * khớp đúng field phẳng AR/AP đã dùng ở `view/data/002/a/data002.a.vm.ts` (kỳ 2026-Q2), chuẩn bị
- * sẵn cho khi APAR-01/02 bootstrap (module APAR chưa có trong registry — theo BA §9, chỉ mock
- * router path, không tạo route thật). `bucket_id`/`QuaHanNgay` tính động từ `asOf` (không hard-code
- * tay) theo đúng công thức IMPORT-SCHEMAS.md §3 "Aging snapshot": max(0, asOf − Hạn thanh toán).
+ * T-022 (docs/research/system_audit/FINAL_IMPLEMENTATION_ORDER.md): tab "Phải thu" (AR) nay đọc
+ * hoá đơn THẬT từ func.ws.invoice (T-020 InvoiceStore) qua invoiceApi.fetchInvoices() — không còn
+ * mảng AR_INVOICES hard-code, và KHÔNG còn dòng lỗi demo E-DATA004-01 (INV-AR-2026-115) vì Invoice
+ * thật luôn hợp lệ (bất biến do backend enforce — không có khái niệm "còn nợ > gốc" ở T-020). Chỉ
+ * status=OPEN được tính là công nợ mở.
+ *
+ * Tab "Phải trả" (AP) — KHÔNG wire (T-022 audit): T-020 chỉ dựng Invoice phía phải thu, không có
+ * Payable/AP entity nào trong hệ thống (xác nhận lại ở TRANSACTION_CAPTURE_GAP_FINAL.md). Tab AP
+ * vẫn dùng AP_INVOICES mock, nguyên trạng — bao gồm nguyên `AS_OF_AP_MOCK` cố định 2026-06-30 (đổi
+ * `asOf` dùng chung sang ngày hiện tại thật cho tab AR sẽ đẩy AP mock — vốn thiết kế cho mốc cố
+ * định 30/06/2026 — sang bucket quá hạn sai; tách hai `asOf` độc lập để không phá vỡ AP demo).
  */
 import {Bean, defineScreenRegistration, navigateToScreenId, ntsModal, ScreenModel} from '@common/screen';
 import {getDialogService} from 'nts.uk.vue.web';
-import {computed, ref} from 'vue';
+import {computed, reactive, ref} from 'vue';
+import {formatInvoiceError, invoiceApi, type Invoice} from '../../../apar/invoice-api';
 
 export type Data004Loai = 'AR' | 'AP';
 export type Data004BucketId = 'CURRENT' | 'PD1_30' | 'PD31_60' | 'PD61_90' | 'PD90P';
@@ -38,68 +43,24 @@ const DATA004_A_REG = defineScreenRegistration({
     layout: {screenTitle: 'Công nợ mở (Phải thu / Phải trả)'},
 });
 
-const AS_OF = '2026-06-30'; // Ngày snapshot EOM — khớp wireframe SPEC §4 "asOf: 30/06/2026"
+/**
+ * AP tab vẫn Phase-0 mock (T-022 audit — không có Payable entity thật) — mốc snapshot CỐ ĐỊNH,
+ * tách khỏi `asOf` thật (nay = hôm nay, dùng cho tab AR) để không phá vỡ bucket AP demo đã thiết kế
+ * quanh mốc 30/06/2026.
+ */
+const AS_OF_AP_MOCK = '2026-06-30'; // Ngày snapshot EOM — khớp wireframe SPEC §4 "asOf: 30/06/2026"
 
-// TODO BE: nạp thật từ GET /data/arap?type=AR&asOf= khi có backend
-// Tổng openAmount 5 dòng hợp lệ = 50 tỷ, khớp field AR ở data002.a.vm.ts (kỳ 2026-Q2).
-const AR_INVOICES: Data004Invoice[] = [
-    {
-        invoiceId: 'INV-AR-2026-101',
-        doiTac: 'Cty CP ABC',
-        ngayPhatHanh: '2026-05-15',
-        hanThanhToan: '2026-06-14',
-        soTienGoc: 20_000_000_000,
-        soTienConNo: 20_000_000_000,
-        loiValidate: null
-    },
-    {
-        invoiceId: 'INV-AR-2026-102',
-        doiTac: 'Cty TNHH XYZ',
-        ngayPhatHanh: '2026-06-01',
-        hanThanhToan: '2026-07-01',
-        soTienGoc: 15_000_000_000,
-        soTienConNo: 15_000_000_000,
-        loiValidate: null
-    },
-    {
-        invoiceId: 'INV-AR-2026-088',
-        doiTac: 'Cty CP Đại Nam',
-        ngayPhatHanh: '2026-03-20',
-        hanThanhToan: '2026-04-19',
-        soTienGoc: 8_000_000_000,
-        soTienConNo: 8_000_000_000,
-        loiValidate: null
-    },
-    {
-        invoiceId: 'INV-AR-2026-075',
-        doiTac: 'Cty TNHH Miền Đông',
-        ngayPhatHanh: '2026-02-10',
-        hanThanhToan: '2026-03-11',
-        soTienGoc: 5_000_000_000,
-        soTienConNo: 5_000_000_000,
-        loiValidate: null
-    },
-    {
-        invoiceId: 'INV-AR-2026-110',
-        doiTac: 'Cty CP Sao Mai',
-        ngayPhatHanh: '2026-06-10',
-        hanThanhToan: '2026-06-25',
-        soTienGoc: 2_000_000_000,
-        soTienConNo: 2_000_000_000,
-        loiValidate: null
-    },
-    // E-DATA004-01 — demo dòng lỗi V-AR-01 (còn nợ > gốc), phục vụ UAT-DATA04-02 + nút "Xuất lỗi dòng".
-    // Cố ý loại khỏi tổng hợp lệ (50 tỷ) cho tới khi được sửa — KHÔNG tự sửa cho hết lỗi.
-    {
-        invoiceId: 'INV-AR-2026-115',
-        doiTac: 'Cty CP Lỗi Demo',
-        ngayPhatHanh: '2026-06-20',
-        hanThanhToan: '2026-07-20',
-        soTienGoc: 3_000_000_000,
-        soTienConNo: 3_500_000_000,
-        loiValidate: 'V-AR-01'
-    },
-];
+function invoiceToData004Row(inv: Invoice): Data004Invoice {
+    return {
+        invoiceId: inv.id,
+        doiTac: inv.customerName,
+        ngayPhatHanh: inv.issueDate,
+        hanThanhToan: inv.dueDate,
+        soTienGoc: inv.amount,
+        soTienConNo: inv.amount, // T-020 chưa có khái niệm thanh toán một phần
+        loiValidate: null, // Invoice thật luôn hợp lệ (backend enforce) — không còn dòng lỗi demo
+    };
+}
 
 // TODO BE: nạp thật từ GET /data/arap?type=AP&asOf= khi có backend
 // Tổng openAmount 4 dòng = 45 tỷ, khớp field AP ở data002.a.vm.ts (kỳ 2026-Q2).
@@ -163,6 +124,15 @@ function toRows(invoices: Data004Invoice[], asOf: string): Data004InvoiceRow[] {
     });
 }
 
+/** Ngày hiện tại thật (local, KHÔNG dùng toISOString() — lệch múi giờ UTC/VN+7 vào cuối ngày). */
+function todayIsoVN(): string {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+}
+
 const BUCKET_LABEL: Record<Data004BucketId, string> = {
     CURRENT: 'Chưa đến hạn',
     PD1_30: '1–30 ngày',
@@ -173,7 +143,8 @@ const BUCKET_LABEL: Record<Data004BucketId, string> = {
 
 @Bean(DATA004_A_REG)
 export class Data004A extends ScreenModel {
-    readonly asOf = ref(AS_OF);
+    /** T-022 — asOf thật (hôm nay), CHỈ áp dụng tab AR. Tab AP dùng AS_OF_AP_MOCK cố định. */
+    readonly asOf = ref(todayIsoVN());
     readonly activeTab = ref<Data004Loai>('AR');
     readonly tabs = [
         {id: 'AR', title: 'Phải thu'},
@@ -182,8 +153,15 @@ export class Data004A extends ScreenModel {
     readonly certificationBadge = ref<'Nháp' | 'Đã chốt'>('Nháp');
     readonly bucketLabel = BUCKET_LABEL;
 
-    readonly arRows = computed<Data004InvoiceRow[]>(() => toRows(AR_INVOICES, this.asOf.value));
-    readonly apRows = computed<Data004InvoiceRow[]>(() => toRows(AP_INVOICES, this.asOf.value));
+    /** T-022 — hoá đơn AR thật, status=OPEN, nạp từ invoiceApi.fetchInvoices() trong mount(). */
+    readonly arInvoices = reactive<Invoice[]>([]);
+    readonly loading = ref(true);
+    readonly errorMessage = ref('');
+
+    readonly arRows = computed<Data004InvoiceRow[]>(() =>
+        toRows(this.arInvoices.filter((i) => i.status === 'OPEN').map(invoiceToData004Row), this.asOf.value),
+    );
+    readonly apRows = computed<Data004InvoiceRow[]>(() => toRows(AP_INVOICES, AS_OF_AP_MOCK));
 
     readonly currentRows = computed<Data004InvoiceRow[]>(() => (this.activeTab.value === 'AR' ? this.arRows.value : this.apRows.value));
 
@@ -197,10 +175,25 @@ export class Data004A extends ScreenModel {
     init(): void {
     }
 
-    mount(): void {
+    async mount(): Promise<void> {
+        await this.reload();
     }
 
     destroy(): void {
+    }
+
+    /** T-022 — nạp hoá đơn AR thật từ InvoiceStore (T-020) qua invoiceApi.fetchInvoices(). */
+    async reload(): Promise<void> {
+        this.loading.value = true;
+        this.errorMessage.value = '';
+        try {
+            const rows = await invoiceApi.fetchInvoices();
+            this.arInvoices.splice(0, this.arInvoices.length, ...rows);
+        } catch (e) {
+            this.errorMessage.value = formatInvoiceError(e);
+        } finally {
+            this.loading.value = false;
+        }
     }
 
     setTab(tab: Data004Loai): void {
@@ -270,5 +263,10 @@ export class Data004A extends ScreenModel {
 
     goToDataMatrix(): void {
         navigateToScreenId('DATA001_A');
+    }
+
+    /** T-022 — empty-state CTA: nơi thật để tạo hoá đơn phải thu (T-021 Invoice Capture). */
+    goToInvoiceCapture(): void {
+        navigateToScreenId('APAR004_A');
     }
 }
