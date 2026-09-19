@@ -31,47 +31,28 @@
 ```
 .claude/
 │
-├── screens/                    # 🎯 SCREENS - SSOT cho màn hình
-│   ├── registry.md           # Master registry
-│   └── {screen-id}/         # Mỗi màn 1 folder
-│       ├── AGENT.md         # Entry point
-│       ├── SPEC.md         # Screen spec
-│       └── ...
+├── screens/           # 🎯 SSOT cho màn hình (59 screens)
+│   └── registry.md   # Master registry
 │
-├── domain/                   # 🏗️ Domain model
-│   ├── 00-REFERENCE-DOMAIN-DESIGN.md
-│   ├── entities/
-│   ├── aggregates/
-│   └── services/
+├── domain/           # 🏗️ Domain model
 │
-├── skills/                   # 🛠️ Skills cho Claude
-│   ├── MAP.md              # Danh sách đầy đủ
-│   ├── fn-fix/             # Sửa màn hình
-│   ├── screen-agent/       # Thêm màn mới
-│   └── ...
+├── skills/           # 🛠️ Skills cho Claude
 │
-├── framework/                # ⚙️ Quy trình & Standards
-│   ├── README.md           # Tổng quan
-│   ├── process/           # Standard processes
-│   └── quality/           # Quality standards
+├── framework/        # ⚙️ Quy trình & Standards
 │
-├── fn-sceen/               # 🎨 Screen Design System
-│   ├── ARCHITECTURE.md    # ← ĐỌC TRƯỚC KHI THÊM MÀN
-│   └── vue-ui-components/  # UI components
+├── fn-sceen/        # 🎨 Screen Design System
 │
-├── research/               # 📚 Research artifacts
-│   ├── system_audit/
-│   ├── excel/
-│   └── ...
+├── research/        # 📚 Research artifacts
 │
-├── docs/                   # 📄 Reference docs
-│   ├── architecture/
-│   ├── ui-governance/
-│   └── ui-grammar/
+├── docs/            # 📄 Reference docs
+│   ├── architecture/    # Kiến trúc
+│   ├── ui-governance/   # UI rules
+│   ├── ui-grammar/     # Grammar reference
+│   └── IDE/            # Dev setup
 │
-├── fn-run/                # 🔄 FN artifacts
+├── fn-run/          # 🔄 FN artifacts
 │
-└── archive/               # ⚠️ CŨ - Cursor rules gốc (không đụng)
+└── archive/         # ⚠️ CŨ (không đụng)
 ```
 
 ---
