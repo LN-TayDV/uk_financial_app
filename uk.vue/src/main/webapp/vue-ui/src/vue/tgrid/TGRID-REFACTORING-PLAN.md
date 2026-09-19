@@ -209,10 +209,11 @@ expect(header.css('background-color')).toBe('rgb(240, 240, 240)');
 - [x] 69 CSS variables covering all tgrid tokens
 - [x] CSS file compiles correctly
 
-### Phase C: Document CSS Variable API - IN PROGRESS
-- [ ] Create usage examples
-- [ ] Document integration with Vue components
-- [ ] Provide theming examples (dark mode, compact, etc.)
+### Phase C: ✅ Document CSS Variable API - COMPLETE
+- [x] Create `TGRID-CSS-VARS-GUIDE.md` with full reference
+- [x] Document integration with Vue components (3 patterns)
+- [x] Provide theming examples (dark mode, compact, brand colors)
+- [x] Add troubleshooting section
 
 ---
 
