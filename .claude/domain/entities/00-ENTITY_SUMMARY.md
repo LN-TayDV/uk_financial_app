@@ -7,22 +7,28 @@
 ## 🎯 QUY ƯỚC MÃ HÓA
 
 ```
-{ContextPrefix}{ScreenNumber}{Section}
+Screen Code: {ContextPrefix}{ScreenNumber}{Section}
 
-Ví dụ:
-DBO001      → Dashboard Screen (MÀN CHÍNH)
-DBO001a     → Section a (Tab trong Dashboard)
-DBO001b     → Section b
-DBO001c     → Section c
+Quy tắc:
+1. Mỗi screen number phải có màn cha (a) TRƯỚC
+2. b, c, d... = Tab/Modal con của màn cha đó
+```
 
-Quy tắc: Màn "a" = MÀN HÌNH CHÍNH
-         b, c, d... = Sub-sections/Tabs
+### Ví dụ:
+```
+HOM001      → Screen 01 (number only)
+HOM001a     → Màn cha của screen 01
+HOM001b     → Tab/Modal con của HOM001a
+
+HOM002      → Screen 02 (number only)
+HOM002a     → Màn cha của screen 02
+HOM002b     → Tab/Modal con của HOM002a
 ```
 
 ### Context Prefix
 | Context | Prefix |
 |---------|--------|
-| Dashboard | DBO |
+| Home | HOM |
 | Portfolio | PFL |
 | Securities | SEC |
 | Orders | ORD |
@@ -33,200 +39,138 @@ Quy tắc: Màn "a" = MÀN HÌNH CHÍNH
 
 ---
 
-## 🏗️ CONTEXTS & SCREENS
+## 🏗️ SCREENS & TABS
 
 ---
 
-### 1. DASHBOARD (DBO**)
+### 1. HOM (Home) ✅
 
-**Entities:**
-| Entity | Screens |
-|--------|---------|
-| portfolio | DBO001 |
-| position | DBO001 |
-| risk_metrics | DBO001 |
-| notification | DBO001 |
+| Screen | Type | Parent | Status |
+|--------|-------|--------|--------|
+| HOM001 | Screen 01 | - | ✅ |
+| HOM001a | **MÀN CHA** | HOM001 | ✅ |
+| HOM001b | Quick Actions | HOM001a | ✅ |
+| HOM001c | Recent Activity | HOM001a | ✅ |
+| HOM002 | Screen 02 | - | ✅ |
+| HOM002a | **MÀN CHA** | HOM002 | ✅ |
+| HOM002b | Quick Trade Modal | HOM002a | ✅ |
 
-**Screens:**
-- DBO001: Dashboard Screen (Main)
-  - DBO001a: Overview Stats
-  - DBO001b: Portfolio Summary
-  - DBO001c: Recent Activity
-  - DBO001d: Alerts
-- DBO002: Quick Actions Modal
+**Files:** `.claude/docs/screens/HOM001_A/*`
 
 ---
 
-### 2. PORTFOLIO (PFL**)
+### 2. PFL (Portfolio) ✅
 
-**Entities:**
-| Entity | Screens |
-|--------|---------|
-| portfolio | PFL001 |
-| target_allocation | PFL001 |
-| target_allocation_entry | PFL001 |
-| portfolio_cost_settings | PFL001 |
-| portfolio_benchmark | PFL001 |
-| investment_goal | PFL002 |
+| Screen | Type | Parent | Status |
+|--------|-------|--------|--------|
+| PFL001 | Screen 01 | - | ✅ |
+| PFL001a | **MÀN CHA** | PFL001 | ✅ |
+| PFL001b | Summary | PFL001a | ✅ |
+| PFL001c | Allocation | PFL001a | ✅ |
+| PFL002 | Screen 02 | - | ✅ |
+| PFL002a | **MÀN CHA** | PFL002 | ✅ |
+| PFL002b | Create Form | PFL002a | ✅ |
 
-**Screens:**
-- PFL001: Portfolio Screen (Main)
-  - PFL001a: Portfolio List
-  - PFL001b: Summary
-  - PFL001c: Allocation
-- PFL002: Create Portfolio Modal
-  - PFL002a: Form
-- PFL003: Portfolio Detail Screen
-  - PFL003a: Holdings
-  - PFL003b: Performance
-  - PFL003c: Transactions
+**Files:** `.claude/docs/screens/PFL001_A/*`
 
 ---
 
-### 3. SECURITIES (SEC**)
+### 3. SEC (Securities)
 
-**Entities:**
-| Entity | Screens |
-|--------|---------|
-| security | SEC001, SEC002 |
-| security_metadata | SEC002 |
-| price_history | SEC002 |
-| corporate_action | SEC002 |
-| exchange | SEC001 |
-| sector | SEC001 |
-| asset_class | SEC001 |
-
-**Screens:**
-- SEC001: Security Search Screen (Main)
-  - SEC001a: Search Bar
-  - SEC001b: Results
-  - SEC001c: Filters
-- SEC002: Security Detail Screen
-  - SEC002a: Price
-  - SEC002b: Chart
-  - SEC002c: Info
-- SEC003: Watchlist Screen
-- SEC004: Corporate Actions Screen
+| Screen | Type | Parent | Domains |
+|--------|-------|--------|---------|
+| SEC001 | Screen 01 | - | |
+| SEC001a | **MÀN CHA** | SEC001 | Securities |
+| SEC001b | Search | SEC001a | Securities |
+| SEC001c | Results | SEC001a | Securities |
+| SEC002 | Screen 02 | - | |
+| SEC002a | **MÀN CHA** | SEC002 | Securities |
 
 ---
 
-### 4. ORDERS (ORD**)
+### 4. ORD (Orders)
 
-**Entities:**
-| Entity | Screens |
-|--------|---------|
-| transaction | ORD001, ORD002 |
-| dividend_detail | ORD002 |
-| cash_movement | ORD001 |
-| position | ORD003 |
-| position_lot | ORD003 |
-
-**Screens:**
-- ORD001: Order Entry Screen (Main)
-  - ORD001a: Buy/Sell Form
-  - ORD001b: Order Book
-- ORD002: Order History Screen
-  - ORD002a: Orders List
-  - ORD002b: Filters
-- ORD003: Position Screen
-  - ORD003a: Position List
-  - ORD003b: Lot Details
+| Screen | Type | Parent | Domains |
+|--------|-------|--------|---------|
+| ORD001 | Screen 01 | - | |
+| ORD001a | **MÀN CHA** | ORD001 | Orders |
+| ORD001b | Order Form | ORD001a | Orders |
+| ORD002 | Screen 02 | - | |
+| ORD002a | **MÀN CHA** | ORD002 | Orders |
 
 ---
 
-### 5. TAX (TAX**)
+### 5. TAX (Tax)
 
-**Entities:**
-| Entity | Screens |
-|--------|---------|
-| tax_lot_harvest | TAX001 |
-| wash_sale_tracking | TAX001 |
-| capital_gains_summary | TAX002 |
-| optimized_sell_order | TAX003 |
-| tax_report | TAX004 |
-| stt_calculation | TAX001 |
-
-**Screens:**
-- TAX001: Tax Overview Screen (Main)
-  - TAX001a: Summary
-  - TAX001b: Wash Sales
-  - TAX001c: Harvesting
-- TAX002: Capital Gains Screen
-- TAX003: Tax Optimization Modal
-- TAX004: Tax Report Screen
+| Screen | Type | Parent | Domains |
+|--------|-------|--------|---------|
+| TAX001 | Screen 01 | - | |
+| TAX001a | **MÀN CHA** | TAX001 | TaxLot |
+| TAX001b | Summary | TAX001a | TaxLot |
+| TAX001c | Wash Sales | TAX001a | TaxLot |
 
 ---
 
-### 6. ACCOUNTS (ACC**)
+### 6. ACC (Accounts)
 
-**Entities:**
-| Entity | Screens |
-|--------|---------|
-| account | ACC001, ACC002 |
-| account_balance | ACC001 |
-| bank_account | ACC002 |
-| cash_flow | ACC003 |
-| broker_connection | ACC002 |
-| broker | ACC002 |
-
-**Screens:**
-- ACC001: Account Screen (Main)
-  - ACC001a: Account List
-  - ACC001b: Balances
-- ACC002: Account Detail Screen
-  - ACC002a: Transactions
-  - ACC002b: Settings
-- ACC003: Cash Flow Screen
-- ACC004: Bank Linking Modal
+| Screen | Type | Parent | Domains |
+|--------|-------|--------|---------|
+| ACC001 | Screen 01 | - | |
+| ACC001a | **MÀN CHA** | ACC001 | Account |
+| ACC001b | Account List | ACC001a | Account |
+| ACC002 | Screen 02 | - | |
+| ACC002a | **MÀN CHA** | ACC002 | Account |
 
 ---
 
-### 7. ANALYTICS (ANL**)
+### 7. ANL (Analytics)
 
-**Entities:**
-| Entity | Screens |
-|--------|---------|
-| position_snapshot | ANL001 |
-| portfolio_valuation | ANL001 |
-| benchmark_value | ANL002 |
-| performance_period | ANL001 |
-| risk_metrics | ANL003 |
-| allocation_snapshot | ANL001 |
-| rebalance_trade_recommendation | ANL004 |
-
-**Screens:**
-- ANL001: Analytics Screen (Main)
-  - ANL001a: Performance
-  - ANL001b: Allocation
-  - ANL001c: History
-- ANL002: Benchmark Compare Screen
-- ANL003: Risk Analysis Screen
-- ANL004: Rebalancing Screen
+| Screen | Type | Parent | Domains |
+|--------|-------|--------|---------|
+| ANL001 | Screen 01 | - | |
+| ANL001a | **MÀN CHA** | ANL001 | Portfolio |
+| ANL001b | Performance | ANL001a | Portfolio |
 
 ---
 
-### 8. SETTINGS (SET**)
+### 8. SET (Settings)
 
-**Entities:**
-| Entity | Screens |
-|--------|---------|
-| user | SET001, SET002 |
-| user_portfolio | SET001 |
-| user_preference | SET001 |
-| notification_preference | SET003 |
-| system_settings | SET002 |
-| audit_log | SET004 |
+| Screen | Type | Parent | Domains |
+|--------|-------|--------|---------|
+| SET001 | Screen 01 | - | |
+| SET001a | **MÀN CHA** | SET001 | User |
+| SET001b | Profile | SET001a | User |
 
-**Screens:**
-- SET001: Settings Screen (Main)
-  - SET001a: Profile
-  - SET001b: Preferences
-- SET002: Security Screen
-- SET003: Notifications Screen
-- SET004: Audit Log Screen
+---
+
+## 📁 FILE LOCATIONS
+
+```
+.claude/
+├── domain/
+│   ├── entities/00-ENTITY_SUMMARY.md   ← File này
+│   ├── home/
+│   │   ├── DOMAIN_DESIGN.md
+│   │   └── API_SPEC.md
+│   └── portfolio/
+│       ├── DOMAIN_DESIGN.md
+│       └── API_SPEC.md
+│
+├── docs/screens/
+│   ├── HOM001_A/
+│   │   ├── HOM001a.html
+│   │   ├── SPEC.md
+│   │   └── i18n/
+│   └── PFL001_A/
+│       ├── PFL001a.html
+│       ├── SPEC.md
+│       └── i18n/
+│
+└── SKILL.md
+```
 
 ---
 
 ## ➡️ NEXT
 
-Gõ **"tiếp tục"** → Bắt đầu **DBO** context (Dashboard)
+Gõ **"tiếp tục"** → **SEC001a** (Securities MÀN CHA)

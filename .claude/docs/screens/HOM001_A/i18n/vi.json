@@ -1,0 +1,29 @@
+{
+  "HOM001": "Trang chủ",
+  "HOM001_1": "Tổng quan",
+  "HOM001_1_1": "Tổng giá trị",
+  "HOM001_1_2": "Lãi/Lỗ",
+  "HOM001_1_3": "Hôm nay",
+  "HOM001_1_4": "Lệnh chờ",
+
+  "HOM002": "Giao dịch nhanh",
+  "HOM002_1": "Loại lệnh",
+  "HOM002_2": "Mã chứng khoán",
+  "HOM002_3": "Số lượng",
+  "HOM002_4": "Giá",
+  "HOM002_5": "Tổng giá trị",
+  "HOM002_6": "Hủy",
+  "HOM002_7": "Xác nhận",
+
+  "ENUM": {
+    "ORDER_TYPE": {
+      "BUY": "Mua",
+      "SELL": "Bán"
+    },
+    "ORDER_STATUS": {
+      "FILLED": "Đã khớp",
+      "PENDING": "Chờ khớp",
+      "CANCELLED": "Đã hủy"
+    }
+  }
+}
