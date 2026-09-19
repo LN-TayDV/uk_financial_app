@@ -20,58 +20,58 @@
 | Sửa màn hình Vue | `/fn-fix` → `fn-fix` skill |
 | Thêm màn hình mới | `/screen` → `screen-agent` skill |
 | Audit code | `/fn-audit` → `fn-audit` skill |
-| Thiết kế decision | `/firde` → `firde` skill |
 | Công thức tài chính | `/fn-formula` → `fn-formula` skill |
 
 **Xem tất cả skills:** `.claude/skills/MAP.md`
 
 ---
 
-## 📁 CẤU TRÚC .claude
+## 📁 CẤU TRÚC .claude (DDD-aligned)
 
 ```
 .claude/
 │
-├── docs/                    # 📚 Tài liệu tham khảo
-│   ├── cbm-research/       # Research CBM/Excel
-│   ├── architecture/        # Kiến trúc hệ thống
-│   ├── excel-analysis/     # Phân tích Excel
-│   ├── rebuild/            # Kế hoạch rebuild (CẦN CẨN THẬN - nhiều script)
-│   ├── recovery/           # Matrix khôi phục
-│   └── reports/            # Báo cáo đã hoàn thành
+├── screens/                    # 🎯 SCREENS - SSOT cho màn hình
+│   ├── registry.md           # Master registry
+│   └── {screen-id}/         # Mỗi màn 1 folder
+│       ├── AGENT.md         # Entry point
+│       ├── SPEC.md         # Screen spec
+│       └── ...
 │
-├── domain/                 # 🏗️ Domain model
+├── domain/                   # 🏗️ Domain model
 │   ├── 00-REFERENCE-DOMAIN-DESIGN.md
 │   ├── entities/
 │   ├── aggregates/
+│   └── services/
+│
+├── skills/                   # 🛠️ Skills cho Claude
+│   ├── MAP.md              # Danh sách đầy đủ
+│   ├── fn-fix/             # Sửa màn hình
+│   ├── screen-agent/       # Thêm màn mới
 │   └── ...
 │
-├── fn-sceen/               # 🎨 Design screens
-│   ├── ARCHITECTURE.md     # ← ĐỌC TRƯỚC KHI THÊM MÀN
-│   ├── MASTER.md           # SSOT thiết kế màn
+├── framework/                # ⚙️ Quy trình & Standards
+│   ├── README.md           # Tổng quan
+│   ├── process/           # Standard processes
+│   └── quality/           # Quality standards
+│
+├── fn-sceen/               # 🎨 Screen Design System
+│   ├── ARCHITECTURE.md    # ← ĐỌC TRƯỚC KHI THÊM MÀN
 │   └── vue-ui-components/  # UI components
 │
-├── framework/              # ⚙️ Quy trình & process
-│   ├── README.md           # Tổng quan quy trình
-│   ├── process/            # Standard processes
-│   └── quality/            # Quality standards
-│
-├── skills/                 # 🛠️ Skills cho Claude
-│   ├── MAP.md             # Danh sách đầy đủ
-│   ├── fn-fix/            # Sửa màn hình
-│   ├── screen-agent/      # Thêm màn mới
+├── research/               # 📚 Research artifacts
+│   ├── system_audit/
+│   ├── excel/
 │   └── ...
 │
-├── projects/               # 📋 Project state
-│   └── financial-app/
-│       └── registry.md    # Trạng thái các màn hình
+├── docs/                   # 📄 Reference docs
+│   ├── architecture/
+│   ├── ui-governance/
+│   └── ui-grammar/
 │
-├── fn-run/                # 🔄 FN artifacts (queue, done)
+├── fn-run/                # 🔄 FN artifacts
 │
-├── legacy/                # ⚠️ CŨ - Không đụng trừ khi cần reference
-│   └── ARCHIVE.md
-│
-└── archive/               # ⚠️ CŨ - Cursor rules gốc
+└── archive/               # ⚠️ CŨ - Cursor rules gốc (không đụng)
 ```
 
 ---
@@ -85,7 +85,7 @@
 | "Công thức này ở đâu?" | Đọc `domain/` hoặc dùng `/fn-formula` |
 | "Cấu trúc code?" | Đọc `fn-sceen/ARCHITECTURE.md` |
 | "Quy trình test?" | Đọc `framework/README.md` |
-| "Màn nào đang làm?" | Đọc `projects/financial-app/registry.md` |
+| "Màn nào đang làm?" | Đọc `screens/registry.md` |
 
 ---
 
@@ -93,19 +93,16 @@
 
 | Thư mục | Lý do |
 |----------|-------|
-| `legacy/` | Cũ, đã thay thế bởi `fn-sceen/` và `skills/` |
 | `archive/` | Cursor rules gốc, không còn dùng |
-| `docs/rebuild/*.cjs` | Script một-lần, có thể lỗi |
-| `docs/rebuild/_*.py` | Script một-lần |
 
 ---
 
 ## 📝 GHI CHÚ
 
-- `docs/` chủ yếu là **research** và **reference**
+- `screens/` là **SSOT** cho tất cả màn hình
 - `skills/` là nơi **tôi (Claude) đọc** để làm việc
-- `projects/` track **trạng thái** các màn hình
 - `domain/` là **source of truth** cho business logic
+- `research/` là research artifacts một-lần
 
 ---
 

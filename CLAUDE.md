@@ -39,8 +39,8 @@ Chi tiết gate G1–G5: [`.claude/framework/README.md`](.claude/framework/READM
 Dùng `TaskCreate`/`TaskUpdate` để track checklist từng phase (1 task/phase, cập nhật
 `in_progress` → `completed`) — thay cho bảng checklist thủ công trong tài liệu gốc.
 
-**Registry:** [`.claude/projects/financial-app/registry.md`](.claude/projects/financial-app/registry.md) — tra status trước khi làm bất cứ gì.
-**Entry theo màn:** `.claude/projects/financial-app/screens/{screenId}/AGENT.md`
+**Registry:** [`.claude/screens/registry.md`](.claude/screens/registry.md) — tra status trước khi làm bất cứ gì.
+**Entry theo màn:** `.claude/screens/{screenId}/AGENT.md`
 
 ---
 

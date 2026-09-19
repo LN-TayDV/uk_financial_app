@@ -1,0 +1,129 @@
+/**
+ * TGrid CSS Variables - Runtime Customization
+ *
+ * File này dinh nghia CSS variables voi gia tri mac dinh tu UK Design System.
+ * Import vao app CSS hoac override cac gia tri theo nhu cau.
+ *
+ * Usage:
+ *   /* Import default values * /
+ *   @import '@/vue-ui/src/vue/tgrid/tgrid-css-vars.css';
+ *
+ *   /* Override cho specific grid * /
+ *   .my-custom-grid {
+ *     --tg-row-height: 40px;
+ *     --tg-surface: #f5f5f5;
+ *   }
+ *
+ * @see TGRID-REFACTORING-PLAN.md
+ */
+
+/* CSS Variables với giá trị mặc định - Override được ở runtime */
+.nts-tgrid {
+    /* ── Layout ──────────────────────────────── */
+    --tg-row-height: 30px;
+    --tg-header-height: 40px;
+    --tg-font-size: 14px;
+
+    /* ── Shell / Surface ─────────────────────── */
+    --tg-surface: #ffffff;
+    --tg-text-primary: #333333;
+    --tg-text-widget: #666666;
+    --tg-text-symbol: #999999;
+    --tg-text-subtle: #cccccc;
+    --tg-text-on-accent: #ffffff;
+
+    /* ── Borders ──────────────────────────────── */
+    --tg-border-control: #d0d0d0;
+    --tg-border-widget: #bbbbbb;
+    --tg-border-panel: #e0e0e0;
+    --tg-border-dotted: #cccccc;
+    --tg-border-summary: #d0d0d0;
+    --tg-border-error: #cc0000;
+
+    /* ── Pane / Background ─────────────────────── */
+    --tg-pane-bg: #ffffff;
+    --tg-summary-bg: #f8f8f8;
+    --tg-header-bg: #404040;
+    --tg-toolbar-bg: #f0f0f0;
+    --tg-header-fg: #ffffff;
+
+    /* ── Selection / Hover ─────────────────────── */
+    --tg-selected-color: #ffffff;
+    --tg-selected-row-bg: #0066cc;
+    --tg-selected-shadow: 0 0 0 2px rgba(0, 102, 204, 0.3);
+    --tg-hover-bg: #e8f4fd;
+
+    /* ── Cell States ──────────────────────────── */
+    --tg-cell-disable-bg: #f0f0f0;
+    --tg-cell-disable-fg: #999999;
+    --tg-cell-reflect-bg: #fff9e6;
+    --tg-cell-manual-edit-bg: #e6f5ff;
+    --tg-cell-manual-edit-other-bg: #f5f5f5;
+    --tg-cell-manual-edit-target-bg: #cce5ff;
+    --tg-cell-calc-bg: #e8f5e9;
+    --tg-cell-warn-bg: #fff3cd;
+    --tg-cell-error-bg: #f8d7da;
+
+    /* ── Checkbox ──────────────────────────────── */
+    --tg-checkbox-checked: #0066cc;
+    --tg-checkbox-off: #ffffff;
+    --tg-checkbox-border: #d0d0d0;
+    --tg-checkbox-disabled: #e0e0e0;
+
+    /* ── Combo / Button ───────────────────────── */
+    --tg-combo-active: #0066cc;
+    --tg-combo-hover: #0055aa;
+    --tg-combo-focus-ring: rgba(0, 102, 204, 0.3);
+    --tg-button-normal: #f0f0f0;
+    --tg-button-normal-hover: #e0e0e0;
+    --tg-button-proceed: #28a745;
+    --tg-focus-input: #0096f2;
+
+    /* ── Inline Edit ───────────────────────────── */
+    --tg-medit-outline: #0066cc;
+
+    /* ── Link / Menu ──────────────────────────── */
+    --tg-link-color: #0066cc;
+    --tg-menu-fg: #333333;
+    --tg-combo-btn-hover: #e8e8e8;
+
+    /* ── Filter ──────────────────────────────── */
+    --tg-filter-hover: #f0f0f0;
+    --tg-filter-panel-bg: #ffffff;
+    --tg-context-menu-bg: #ffffff;
+    --tg-context-hover: #f0f0f0;
+    --tg-context-active: #e0e0e0;
+
+    /* ── Summary Row ──────────────────────────── */
+    --tg-summary-row-bg: #f5f5f5;
+    --tg-placeholder-bg: #e0e0e0;
+    --tg-placeholder-shadow: inset 0 0 4px rgba(0, 0, 0, 0.1);
+
+    /* ── Error ───────────────────────────────── */
+    --tg-error-inline-bg: #fff0f0;
+    --tg-error-double: #ff6666;
+
+    /* ── Tooltip ─────────────────────────────── */
+    --tg-tooltip-warn-bg: #333333;
+    --tg-tooltip-warn-border: #333333;
+
+    /* ── Popup ───────────────────────────────── */
+    --tg-popup-scrim: rgba(0, 0, 0, 0.5);
+    --tg-popup-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+
+    /* ── Scrollbar ───────────────────────────── */
+    --tg-scrollbar-thumb: #cccccc;
+    --tg-scrollbar-thumb-hover: #999999;
+    --tg-focus-ring: rgba(0, 102, 204, 0.2);
+    --tg-focus-border: #0066cc;
+
+    /* ── Disabled ────────────────────────────── */
+    --tg-switch-disabled-selected: #cccccc;
+    --tg-text-disabled-muted: #999999;
+    --tg-text-scrollbar-disabled: #cccccc;
+}
+
+/* Filter popup portal - ensure CSS vars available */
+body > .mgrid-col-filter-content.tgrid-filter-popup-portal {
+    /* Inherit from grid context if needed */
+}
