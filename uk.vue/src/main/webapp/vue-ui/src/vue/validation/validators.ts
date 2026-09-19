@@ -1,4 +1,4 @@
-ï»¿/**
+/**
  * Core validation.ts (cho Vue)
  */
 import {countHalf} from '../../text/count-half';
@@ -17,7 +17,7 @@ export interface ConstraintLike {
     checkInputAny?: boolean;
     valueType?: string;
     mantissaMaxLength?: number;
-    /** @Msg ‚Åã‘‚«‚µ‚½ŒŸØƒƒbƒZ[ƒWIDi–¢İ’è‚Í validator Šù’è IDj */
+    /** @Msg ?o?????????????b?Z?[?WID?i??????? validator ???? ID?j */
     messageId?: string;
 }
 

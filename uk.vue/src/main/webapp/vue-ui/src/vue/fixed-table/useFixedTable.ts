@@ -1,5 +1,5 @@
-﻿/**
- * Bảng cềEđịnh header  Efixed-table-jquery-ext.ts 1:1
+/**
+ * Fixed-table header shim � mirrors fixed-table-jquery-ext.ts 1:1 layout.
  */
 import {type ComputedRef, nextTick, onBeforeUnmount, onMounted, type Ref, watch} from 'vue';
 import {isNullOrEmpty} from '@/util/object';
@@ -9,9 +9,9 @@ export interface FixedTableOptions {
     height?: number | string;
     width?: number | string;
     autoResize?: boolean;
-    /** Chọn bằng click hàng (tương đương NtsGridList) */
+    /** Ch?n b?ng click h�ng (tuong duong NtsGridList) */
     selectable?: boolean;
-    /** ĐềEđồng bềEv-model bên ngoài */
+    /** �?Ed?ng b?Ev-model b�n ngo�i */
     selectedIndex?: number;
     onSelectionChange?: (index: number) => void;
 }
@@ -27,7 +27,7 @@ interface FixedTableMount {
 const SELECTED_CELL_CLS = 'ui-iggrid-selectedcell';
 const ACTIVE_CLS = 'ui-state-active';
 
-/** Click control nhập không chọn hàng */
+/** Click control nh?p kh�ng ch?n h�ng */
 function isInteractiveTarget(target: EventTarget | null): boolean {
     if (!(target instanceof Element)) return false;
     return !!target.closest(
@@ -36,7 +36,7 @@ function isInteractiveTarget(target: EventTarget | null): boolean {
     );
 }
 
-/** Hàng tbody  Egắn class DOM igGrid + chọn bằng click */
+/** H�ng tbody  Eg?n class DOM igGrid + ch?n b?ng click */
 function setupRowSelection(
     origin: HTMLTableElement,
     options: Pick<FixedTableOptions, 'selectable' | 'onSelectionChange' | 'selectedIndex'>,
@@ -134,7 +134,7 @@ function setupRowSelection(
     };
 }
 
-/** base: tổng chiều rộng col + 1 */
+/** base: t?ng chi?u r?ng col + 1 */
 function sumColWidth(colgroup: Element): number {
     let width = 0;
     colgroup.querySelectorAll('col').forEach((col) => {
@@ -143,17 +143,17 @@ function sumColWidth(colgroup: Element): number {
     return width + 1;
 }
 
-/** hr-scrollbar-inset-edge の幁E Eガター推定�Eフォールバック */
+/** hr-scrollbar-inset-edge ??E E??????E??????? */
 const FIXED_TABLE_INSET_SCROLLBAR = 8;
 
-/** Chiều rộng scrollbar dọc  EGridList / TreeGrid 同型 */
+/** Chi?u r?ng scrollbar d?c  EGridList / TreeGrid ?? */
 function measureGutter(bodyContainer: HTMLElement, reserveScroll: boolean): number {
     if (!reserveScroll) return 0;
     const measured = Math.max(0, bodyContainer.offsetWidth - bodyContainer.clientWidth);
     if (measured > 0) {
         return measured;
     }
-    /* overflow-y:scroll でめEoverlay だと measured=0  Eヘッダー右上角�E白抜け防止 */
+    /* overflow-y:scroll ??Eoverlay ?? measured=0  E????????E????? */
     const overflowY = getComputedStyle(bodyContainer).overflowY;
     if (overflowY === 'scroll' || overflowY === 'auto') {
         return FIXED_TABLE_INSET_SCROLLBAR;
@@ -166,7 +166,7 @@ function measureGutter(bodyContainer: HTMLElement, reserveScroll: boolean): numb
     return 0;
 }
 
-/** Chiều cao header  Efixed-table-shim thead 30px と一致 */
+/** Chi?u cao header  Efixed-table-shim thead 30px ??? */
 const FIXED_TABLE_HEADER_HEIGHT = 30;
 
 function mountFixedTable(origin: HTMLTableElement, options: FixedTableOptions): FixedTableMount | null {
@@ -195,7 +195,7 @@ function mountFixedTable(origin: HTMLTableElement, options: FixedTableOptions): 
     container.className = 'nts-fixed-table';
     container.style.width = `${viewWidth}px`;
     container.style.maxWidth = `${viewWidth}px`;
-    /* 外枠はスクロールしなぁE EチE�Eタ領域のみ */
+    /* ???????????E E?E?E????? */
     container.style.overflow = 'hidden';
     origin.after(container);
 
@@ -279,12 +279,12 @@ function mountFixedTable(origin: HTMLTableElement, options: FixedTableOptions): 
     const needsVerticalScroll = () =>
         hasFixedShellHeight() && bodyContainer.scrollHeight > bodyContainer.clientHeight;
 
-    /** Nếu tổng cột+1 trong viewWidth thì không cần scroll ngang */
+    /** N?u t?ng c?t+1 trong viewWidth th� kh�ng c?n scroll ngang */
     const needsHorizontalScroll = () => width > viewWidth + 1;
 
     const applyBodyOverflow = () => {
         bodyContainer.style.overflowX = needsHorizontalScroll() ? 'auto' : 'hidden';
-        /* 固定高さ時�E scroll でガター安定！EridList 同型�E�E*/
+        /* ??????E scroll ??????!EridList ???E?E*/
         bodyContainer.style.overflowY = hasFixedShellHeight() ? 'scroll' : 'visible';
     };
 
@@ -301,7 +301,7 @@ function mountFixedTable(origin: HTMLTableElement, options: FixedTableOptions): 
         container.style.setProperty('--iggrid-header-scroll-gutter', gutterPx);
         container.classList.toggle('has-header-scroll-gutter', gutter > 0);
 
-        /* 幁E�E CSS�E�E-iggrid-header-scroll-gutter + corner-seal�E�に任せる */
+        /* ?E?E CSS?E?E-iggrid-header-scroll-gutter + corner-seal?E????? */
         headerScroll.style.removeProperty('width');
         headerScroll.style.removeProperty('flex-basis');
         headerScroll.style.removeProperty('min-width');
@@ -371,7 +371,7 @@ export function useFixedTable(
         onSelectionChange?: (index: number) => void;
     },
     hooks?: {
-        /** DOM 再生成征E Etooltip 等�E rebind 用 */
+        /** DOM ????E Etooltip ??E rebind ? */
         onRemounted?: () => void;
     },
 ): {
@@ -429,7 +429,7 @@ export function useFixedTable(
     };
 }
 
-/** BềEmặt global công khai */
+/** B?Em?t global c�ng khai */
 export const common_ui_fixed_table_useFixedTable = {
     useFixedTable,
     mountFixedTable,

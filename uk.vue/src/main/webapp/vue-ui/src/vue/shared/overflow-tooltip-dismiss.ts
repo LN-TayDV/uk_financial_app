@@ -1,10 +1,9 @@
-﻿/**
- * 省略 tooltip  Eスクロール・ホイールで即非表示�E�Eree / GridList / TGrid 共通！E */
+/** Tooltip dismiss � hide immediately on scroll/wheel, shared by Tree / GridList / TGrid */
 
 const SCROLLABLE_OVERFLOW = /auto|scroll|overlay/;
 const DISMISS_CAPTURE = {capture: true, passive: true} as const;
 
-/** root 配下�Eスクロール可能要素�E�Ecroll イベント�EバブルしなぁE��E*/
+/** root ???E??????????E?Ecroll ?????E??????E??E*/
 export function collectScrollTargets(root: HTMLElement): HTMLElement[] {
     const targets = new Set<HTMLElement>();
     const walk = (el: HTMLElement) => {
@@ -39,7 +38,7 @@ export interface OverflowTooltipDismissHandle {
     unbind: () => void;
 }
 
-/** wheel / touchmove / scroll で tooltip を閉じる */
+/** wheel / touchmove / scroll ? tooltip ???? */
 export function bindOverflowTooltipDismiss(
     root: HTMLElement,
     onDismiss: () => void,

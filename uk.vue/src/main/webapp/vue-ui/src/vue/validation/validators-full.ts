@@ -1,5 +1,5 @@
-ï»¿/**
- * base.web ui/validation.ts ? ‘S Validator ƒNƒ‰ƒX
+/**
+ * base.web ui/validation.ts ? ?S Validator ?N???X
  */
 import {countHalf} from '../../text/count-half';
 import {isNullOrEmpty, isNullOrUndefined} from '../../util/object';
@@ -30,12 +30,12 @@ function msg(id: string, params?: any[]): string {
     }
 }
 
-/** @Msg ã‘‚«ƒƒbƒZ[ƒWIDi–¢İ’è‚Í validator Šù’è IDj */
+/** @Msg — message ID for validator constraint override */
 function resolveConstraintMsgId(constraint: ConstraintLike | null | undefined, defaultId: string): string {
     return constraint?.messageId ?? defaultId;
 }
 
-/** ƒR[ƒhŒn‹¤’Ê */
+/** ?R?[?h?n???? */
 abstract class AbstractCodeValidator implements IValidator {
     constraint: ConstraintLike | null | undefined;
     charType: CharType | null;
@@ -713,7 +713,7 @@ export class TimeWithDayValidator implements IValidator {
     }
 }
 
-/** ƒOƒ[ƒoƒ‹ŒöŠJ–Êiwindow.nts.uk ? registerNtsUkGlobals ‚ªQÆBíœ•s‰Âj */
+/** ?O???[?o?????J??iwindow.nts.uk ? registerNtsUkGlobals ???Q??B???s?j */
 export const common_ui_validation_validators_full = {
     DepartmentCodeValidator,
     EmployeeCodeValidator,
