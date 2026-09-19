@@ -37,7 +37,7 @@ uk.vue/src/main/webapp/screen-runtime/.prod-entry/
 
 uk.vue/src/main/webapp/.tools/
 
-docs/excel/**
+.claude/docs/excel/**
 **/*.log
 **/*.sqlite
 **/*.sqlite3
