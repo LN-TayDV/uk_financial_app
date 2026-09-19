@@ -11,18 +11,8 @@ Screen Code: {ContextPrefix}{ScreenNumber}{Section}
 
 Quy tắc:
 1. Mỗi screen number phải có màn cha (a) TRƯỚC
-2. b, c, d... = Tab/Modal con của màn cha đó
-```
-
-### Ví dụ:
-```
-HOM001      → Screen 01 (number only)
-HOM001a     → Màn cha của screen 01
-HOM001b     → Tab/Modal con của HOM001a
-
-HOM002      → Screen 02 (number only)
-HOM002a     → Màn cha của screen 02
-HOM002b     → Tab/Modal con của HOM002a
+2. a = Màn cha (Parent)
+3. b, c, d... = Tab/Modal con
 ```
 
 ### Context Prefix
@@ -55,8 +45,6 @@ HOM002b     → Tab/Modal con của HOM002a
 | HOM002a | **MÀN CHA** | HOM002 | ✅ |
 | HOM002b | Quick Trade Modal | HOM002a | ✅ |
 
-**Files:** `.claude/docs/screens/HOM001_A/*`
-
 ---
 
 ### 2. PFL (Portfolio) ✅
@@ -71,20 +59,22 @@ HOM002b     → Tab/Modal con của HOM002a
 | PFL002a | **MÀN CHA** | PFL002 | ✅ |
 | PFL002b | Create Form | PFL002a | ✅ |
 
-**Files:** `.claude/docs/screens/PFL001_A/*`
-
 ---
 
-### 3. SEC (Securities)
+### 3. SEC (Securities) ✅
 
-| Screen | Type | Parent | Domains |
-|--------|-------|--------|---------|
-| SEC001 | Screen 01 | - | |
-| SEC001a | **MÀN CHA** | SEC001 | Securities |
-| SEC001b | Search | SEC001a | Securities |
-| SEC001c | Results | SEC001a | Securities |
+| Screen | Type | Parent | Status |
+|--------|-------|--------|--------|
+| SEC001 | Screen 01 | - | ✅ |
+| SEC001a | **MÀN CHA** | SEC001 | ✅ |
+| SEC001b | Search | SEC001a | ✅ |
+| SEC001c | Results | SEC001a | ✅ |
 | SEC002 | Screen 02 | - | |
-| SEC002a | **MÀN CHA** | SEC002 | Securities |
+| SEC002a | **MÀN CHA** | SEC002 | |
+| SEC002b | Price Chart | SEC002a | |
+| SEC002c | Statistics | SEC002a | |
+| SEC003 | Screen 03 | - | |
+| SEC003a | **MÀN CHA** | SEC003 | |
 
 ---
 
@@ -95,8 +85,6 @@ HOM002b     → Tab/Modal con của HOM002a
 | ORD001 | Screen 01 | - | |
 | ORD001a | **MÀN CHA** | ORD001 | Orders |
 | ORD001b | Order Form | ORD001a | Orders |
-| ORD002 | Screen 02 | - | |
-| ORD002a | **MÀN CHA** | ORD002 | Orders |
 
 ---
 
@@ -107,7 +95,6 @@ HOM002b     → Tab/Modal con của HOM002a
 | TAX001 | Screen 01 | - | |
 | TAX001a | **MÀN CHA** | TAX001 | TaxLot |
 | TAX001b | Summary | TAX001a | TaxLot |
-| TAX001c | Wash Sales | TAX001a | TaxLot |
 
 ---
 
@@ -118,8 +105,6 @@ HOM002b     → Tab/Modal con của HOM002a
 | ACC001 | Screen 01 | - | |
 | ACC001a | **MÀN CHA** | ACC001 | Account |
 | ACC001b | Account List | ACC001a | Account |
-| ACC002 | Screen 02 | - | |
-| ACC002a | **MÀN CHA** | ACC002 | Account |
 
 ---
 
@@ -150,20 +135,14 @@ HOM002b     → Tab/Modal con của HOM002a
 ├── domain/
 │   ├── entities/00-ENTITY_SUMMARY.md   ← File này
 │   ├── home/
-│   │   ├── DOMAIN_DESIGN.md
-│   │   └── API_SPEC.md
-│   └── portfolio/
-│       ├── DOMAIN_DESIGN.md
-│       └── API_SPEC.md
+│   ├── portfolio/
+│   └── securities/
 │
-├── docs/screens/
+├── screens/
 │   ├── HOM001_A/
-│   │   ├── HOM001a.html
-│   │   ├── SPEC.md
-│   │   └── i18n/
-│   └── PFL001_A/
-│       ├── PFL001a.html
-│       ├── SPEC.md
+│   ├── PFL001_A/
+│   └── SEC001_A/
+│       ├── SEC001a.html
 │       └── i18n/
 │
 └── SKILL.md
@@ -173,4 +152,4 @@ HOM002b     → Tab/Modal con của HOM002a
 
 ## ➡️ NEXT
 
-Gõ **"tiếp tục"** → **SEC001a** (Securities MÀN CHA)
+Gõ **"tiếp tục"** → **ORD001a** (Orders MÀN CHA)

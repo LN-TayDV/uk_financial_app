@@ -1,0 +1,24 @@
+{
+  "SEC001": "Security Search",
+  "SEC001_1": "Search",
+  "SEC001_1_1": "Enter symbol or name",
+  "SEC001_2": "Results",
+  "SEC001_2_1": "All Exchanges",
+  "SEC001_2_2": "All Sectors",
+  "SEC001_2_3": "All Types",
+  "SEC001_2_4": "securities",
+  "SEC001_2_5": "Symbol",
+  "SEC001_2_6": "Name",
+  "SEC001_2_7": "Exchange",
+  "SEC001_2_8": "Price",
+  "SEC001_2_9": "Change",
+  "SEC001_2_10": "Volume",
+
+  "ENUM": {
+    "ASSET_CLASS": {
+      "STOCK": "Stock",
+      "ETF": "ETF",
+      "BOND": "Bond"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "PFL001": "Danh mục đầu tư",
+  "PFL001_2_1": "Tổng giá trị",
+  "PFL001_2_2": "Tổng lãi/lỗ",
+  "PFL001_2_3": "Số danh mục",
+  "PFL001_3": "Danh sách",
+  "PFL001_3_1": "Tên",
+  "PFL001_3_2": "Giá trị",
+  "PFL001_3_3": "Lãi/Lỗ",
+  "PFL001_3_4": "Trạng thái",
+  "PFL001_3_5": "Hành động",
+
+  "PFL002": "Tạo danh mục mới",
+  "PFL002_1": "Tên danh mục",
+  "PFL002_2": "Mô tả",
+  "PFL002_3": "Tiền tệ",
+  "PFL002_4": "Tạo",
+  "PFL002_5": "Hủy",
+
+  "ENUM": {
+    "CURRENCY": { "VND": "Việt Nam Đồng", "USD": "US Dollar" },
+    "PORTFOLIO_STATUS": { "ACTIVE": "Hoạt động", "INACTIVE": "Không hoạt động" }
+  }
+}
