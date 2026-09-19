@@ -46,7 +46,7 @@ watch(
     () => passthroughState.modelValue,
     (v) => {
         if (isPassthrough.value) {
-            emit('selectionChange', v as any);
+            emit('selectionChange', v as GridListModelValue);
         }
     },
 );
@@ -78,7 +78,7 @@ const passthroughApi = createGridPassthroughApi({
     setMultiple: (v) => {
         passthroughState.multiple = v;
     },
-    getOuterElement: () => (gridListRef.value as any)?.getOuterElement() ?? null,
+    getOuterElement: () => gridListRef.value?.getOuterElement() ?? null,
     gridListApi: () => gridListRef.value,
 });
 

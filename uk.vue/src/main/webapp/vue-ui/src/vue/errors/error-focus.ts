@@ -1,5 +1,5 @@
 /**
- * dialog-ko-ext click dòng lỗi  EexposeOnTabPanel + focus
+ * dialog-ko-ext click dòng lỗi  EexposeOnTabPanel + focus
  * Bản Vue: vềEtrí dialog cềEđịnh (flex giữa). Click dòng chềEfocus field.
  */
 import type {ErrorControlRef, GridCellErrorExt} from './useErrors';
@@ -36,7 +36,7 @@ function resolveControlElement(control: ErrorControlRef | undefined): HTMLElemen
     return null;
 }
 
-/** Tương đương jquery-ext exposeOnTabPanel  Ehiện control trong tab ẩn */
+/** Tương đương jquery-ext exposeOnTabPanel  Ehiện control trong tab ẩn */
 export function exposeOnTabPanel(el: HTMLElement): HTMLElement {
     const tabPanel = el.closest('.ui-tabs-panel') as HTMLElement | null;
     if (!tabPanel?.id) return el;
@@ -47,9 +47,9 @@ export function exposeOnTabPanel(el: HTMLElement): HTMLElement {
         tabsContainer.dispatchEvent(
             new CustomEvent('change-tab', {detail: tabPanel.id, bubbles: true}),
         );
-        const jq = (window as any).jQuery;
+        const jq = (window as unknown as {jQuery?: unknown}).jQuery;
         if (jq) {
-            jq(tabsContainer).trigger('change-tab', tabPanel.id);
+            ((jq as unknown as {$:(selector: HTMLElement) => {trigger: (event: string, data: string) => void}}).$(tabsContainer)).trigger('change-tab', tabPanel.id);
         }
     }
     return el;
@@ -66,12 +66,12 @@ function resolveFocusTarget(el: HTMLElement): HTMLElement {
     );
 }
 
-/** Programmatic focus  Eđóng calendar nếu UK datepicker vẫn show (backup) */
+/** Programmatic focus  Eđóng calendar nếu UK datepicker vẫn show (backup) */
 function dismissDatepickerAfterProgrammaticFocus(focusTarget: HTMLElement): void {
-    const input =
-        focusTarget.matches('input.ntsDatepicker')
-            ? (focusTarget as HTMLInputElement)
-            : focusTarget.querySelector<HTMLInputElement>('input.ntsDatepicker');
+    const isDatepickerInput = focusTarget.matches('input.ntsDatepicker');
+    const input = isDatepickerInput
+        ? (focusTarget as unknown as HTMLInputElement)
+        : focusTarget.querySelector<HTMLInputElement>('input.ntsDatepicker');
     if (!input || typeof $ === 'undefined') return;
     const $input = $(input);
     if (!$input.data('datepicker')) return;
@@ -84,7 +84,7 @@ function dismissDatepickerAfterProgrammaticFocus(focusTarget: HTMLElement): void
     }, 0);
 }
 
-/** Click dòng lỗi  Efocus control đích (không di chuyển dialog) */
+/** Click dòng lỗi  Efocus control đích (không di chuyển dialog) */
 export function focusErrorControl(control: ErrorControlRef | undefined): HTMLElement | null {
     const el = resolveControlElement(control);
     if (!el) return null;
@@ -110,7 +110,7 @@ function resolveGridHost(grid: HTMLElement): HTMLElement {
     return grid;
 }
 
-/** Grid セルエラー  Etgrid-focus-cell 経由でスクロール・点滁E*/
+/** Grid セルエラー  Etgrid-focus-cell 経由でスクロール・点滁E*/
 export function focusGridCellError(error: GridCellErrorExt): void {
     const grid = error.grid;
     if (!grid) return;
