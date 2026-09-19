@@ -9,7 +9,7 @@ import {
     beginModalErrors,
     endModalErrors,
     parentErrorDialogOpen,
-    parentErrorsOccurs
+    parentErrorsOccurs,
 } from '../../errors/modal-error-scope';
 import {getErrors, setErrors, useErrors} from '../../errors/useErrors';
 import NtsErrorButton from '../NtsErrorButton.vue';
@@ -28,7 +28,7 @@ describe('NtsErrorButton', () => {
         document.body.innerHTML = '';
     });
 
-    it('エラーなぁE Eボタン非表示', async () => {
+    it('hides the button when there are no errors', async () => {
         const wrapper = mount(NtsErrorButton, {attachTo: document.body});
         await nextTick();
 
@@ -37,7 +37,7 @@ describe('NtsErrorButton', () => {
         wrapper.unmount();
     });
 
-    it('occurs=true  Eボタン表示 + ラベル', async () => {
+    it('shows the button and label when errors occur', async () => {
         const vm = getErrors();
         vm.addError({message: 'bad', errorCode: 'E1', $control: liveControl()});
 
@@ -52,82 +52,80 @@ describe('NtsErrorButton', () => {
         wrapper.unmount();
     });
 
-    it('click  Eerror dialog を開ぁE, async () => {
-    const vm = getErrors();
-    vm.addError({message: 'bad', errorCode: 'E1', $control: liveControl()});
+    it('opens the error dialog on click', async () => {
+        const vm = getErrors();
+        vm.addError({message: 'bad', errorCode: 'E1', $control: liveControl()});
 
-    const wrapper = mount(NtsErrorButton, {attachTo: document.body});
-    await nextTick();
+        const wrapper = mount(NtsErrorButton, {attachTo: document.body});
+        await nextTick();
 
-    await wrapper.find('button.btn-error').trigger('click');
-    await nextTick();
+        await wrapper.find('button.btn-error').trigger('click');
+        await nextTick();
 
-    assert.equal(vm.showDialog.value, true);
+        assert.equal(vm.showDialog.value, true);
 
-    wrapper.unmount();
-});
-
-it('modal scope  E親退避エラーは modal VM を開かなぁE, async () => {
-const vm = getErrors();
-const control = {parentElement: document.body} as HTMLElement;
-vm.addError({message: 'parent', errorCode: 'P1', $control: control});
-beginModalErrors();
-assert.equal(parentErrorsOccurs.value, true);
-
-const wrapper = mount(NtsErrorButton, {
-    attachTo: document.body,
-    props: {scope: 'screen'},
-});
-await nextTick();
-
-await wrapper.find('button.btn-error').trigger('click');
-await nextTick();
-
-assert.equal(vm.showDialog.value, false);
-assert.equal(parentErrorDialogOpen.value, true);
-
-endModalErrors();
-wrapper.unmount();
-})
-
-
-it('modal scope prop  Edialog のエラーリストを開く', async () => {
-    const vm = getErrors();
-    const control = {parentElement: document.body} as HTMLElement;
-    vm.addError({message: 'parent', errorCode: 'P1', $control: control});
-    beginModalErrors();
-    vm.addError({message: 'modal', errorCode: 'M1', $control: control});
-
-    const wrapper = mount(NtsErrorButton, {
-        attachTo: document.body,
-        props: {scope: 'modal'},
+        wrapper.unmount();
     });
-    await nextTick();
 
-    await wrapper.find('button.btn-error').trigger('click');
-    await nextTick();
+    it('opens the parent dialog for a parent error in modal scope', async () => {
+        const vm = getErrors();
+        const control = {parentElement: document.body} as HTMLElement;
+        vm.addError({message: 'parent', errorCode: 'P1', $control: control});
+        beginModalErrors();
+        assert.equal(parentErrorsOccurs.value, true);
 
-    assert.equal(vm.showDialog.value, true);
-    assert.equal(parentErrorDialogOpen.value, false);
+        const wrapper = mount(NtsErrorButton, {
+            attachTo: document.body,
+            props: {scope: 'screen'},
+        });
+        await nextTick();
 
-    endModalErrors();
-    vm.clearError();
-    wrapper.unmount();
+        await wrapper.find('button.btn-error').trigger('click');
+        await nextTick();
+
+        assert.equal(vm.showDialog.value, false);
+        assert.equal(parentErrorDialogOpen.value, true);
+
+        endModalErrors();
+        wrapper.unmount();
+    });
+
+    it('opens the dialog for a modal error in modal scope', async () => {
+        const vm = getErrors();
+        const control = {parentElement: document.body} as HTMLElement;
+        vm.addError({message: 'parent', errorCode: 'P1', $control: control});
+        beginModalErrors();
+        vm.addError({message: 'modal', errorCode: 'M1', $control: control});
+
+        const wrapper = mount(NtsErrorButton, {
+            attachTo: document.body,
+            props: {scope: 'modal'},
+        });
+        await nextTick();
+
+        await wrapper.find('button.btn-error').trigger('click');
+        await nextTick();
+
+        assert.equal(vm.showDialog.value, true);
+        assert.equal(parentErrorDialogOpen.value, false);
+
+        endModalErrors();
+        vm.clearError();
+        wrapper.unmount();
+    });
+
+    it('hides the button again after errors are cleared', async () => {
+        const vm = getErrors();
+        vm.addError({message: 'bad', errorCode: 'E1', $control: liveControl()});
+
+        const wrapper = mount(NtsErrorButton, {attachTo: document.body});
+        await nextTick();
+
+        vm.clearError();
+        await nextTick();
+
+        assert.equal(wrapper.find('button.btn-error').exists(), false);
+
+        wrapper.unmount();
+    });
 });
-
-it('clearError 征E E再�E非表示', async () => {
-    const vm = getErrors();
-    vm.addError({message: 'bad', errorCode: 'E1', $control: liveControl()});
-
-    const wrapper = mount(NtsErrorButton, {attachTo: document.body});
-    await nextTick();
-
-    vm.clearError();
-    await nextTick();
-
-    assert.equal(wrapper.find('button.btn-error').exists(), false);
-
-    wrapper.unmount();
-});
-})
-

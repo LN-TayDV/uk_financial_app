@@ -43,8 +43,10 @@ const codeColumnLabel = computed(() => viLocale.errors.codeColumn);
 
 const messageForRow = (err: ErrorListItemExt): string => resolveErrorMessageText(err);
 
-const errorCodeForRow = (err: ErrorListItemExt): string =>
-    err.errorCode ?? (typeof (err as { code?: string }).code === 'string' ? (err as { code: string }).code : '');
+const errorCodeForRow = (err: ErrorListItemExt): string => {
+    const legacyCode = (err as {code?: unknown}).code;
+    return err.errorCode ?? (typeof legacyCode === 'string' ? legacyCode : '');
+};
 
 /** Click dòng lỗi — focus control hoặc ô grid (giữ dialog mở) */
 const onErrorRowClick = (err: ErrorListItemExt) => {

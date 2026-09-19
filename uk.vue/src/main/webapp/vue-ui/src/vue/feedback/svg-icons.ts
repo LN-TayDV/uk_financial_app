@@ -33,6 +33,46 @@ export const SVG_ICONS: Record<string, string> = {
     "INFO": "<circle cx=\"6\" cy=\"6\" r=\"6\" fill=\"#008966\"/><path d=\"M5.15051 9.80005V4.61005H6.85051V9.80005H5.15051ZM6.85051 2.66005V3.96005H5.15051V2.66005H6.85051Z\" fill=\"white\"/>"
 };
 
+export const SVG_ICON_VIEW_BOXES: Record<string, string> = {
+    CALENDAR_SWITCH: '0 0 34 33',
+    ARROW_LEFT_SQUARE: '0 0 20 20',
+    ARROW_LEFT_SQUARE_DISABLE: '0 0 20 20',
+    ARROW_RIGHT_SQUARE: '0 0 20 20',
+    ARROW_RIGHT: '0 0 10 8',
+    ARROW_RIGHT_SELECT: '0 0 10 8',
+    ARROW_RIGHT_UNSELECT: '0 0 10 8',
+    AR: '0 0 10 5',
+    CHECKBOX: '0 0 33 34',
+    CHECKBOX_SELECT: '0 0 33 34',
+    CHECKBOX_UNSELECT: '0 0 33 34',
+    PEOPLES: '0 0 40 33',
+    PEOPLES_SELECT: '0 0 40 33',
+    BUILDING: '0 0 37 32',
+    NETWORK: '0 0 40 33',
+    COPY: '0 0 22 21',
+    PASTE: '0 0 21 20',
+    THREE_DOT: '14 7 3 15',
+    PAINT: '0 0 22 20',
+    LIST_PLUS: '0 0 51 34',
+    LIST_PLUS_UNSELECT: '0 0 51 34',
+    LIST_PLUS_SELECT: '0 0 51 34',
+    PLUS_SQUARE: '0 0 30 30',
+    LOCATION: '0 0 10 10',
+    FILE_PLUS: '0 0 8 10',
+    PRINTER: '0 0 12 12',
+    NO_IMAGE: '0 0 106 106',
+    SELECTED_UNSELECT: '0 0 20 20',
+    PASTE_UNSELECT: '0 0 21 20',
+    PASTE_SELECT: '0 0 21 20',
+    INFO: '0 0 12 12',
+};
+
+export function getSvgIconViewBox(name: string | undefined): string {
+    if (!name) return '0 0 24 24';
+    const key = name.toUpperCase().replace(/_(UNSELECT|SELECT)$/, '');
+    return SVG_ICON_VIEW_BOXES[key] ?? '0 0 24 24';
+}
+
 export function getSvgIconMarkup(name: string | undefined): string {
     if (!name) return '';
     const key = name.toUpperCase();

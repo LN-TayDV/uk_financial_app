@@ -14,7 +14,7 @@ function installJQueryUiReadyWithoutDraggable(): void {
             sortable: () => {
             },
         },
-    });
+    }) as unknown as JQueryStatic;
     g.$ = mock$;
     g.jQuery = mock$;
 }

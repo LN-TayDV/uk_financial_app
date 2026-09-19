@@ -22,7 +22,9 @@ export interface NtsUkGlobals {
     util: typeof ukUtil & Record<string, unknown>;
     text: typeof ukText;
     ntsNumber: typeof ukNumber;
-    request: ReturnType<typeof getLegacyRequestApi>;
+    request: ReturnType<typeof getLegacyRequestApi> & {
+        loadPrimitiveConstraints: typeof loadPrimitiveConstraints;
+    };
     time: typeof ukTime;
     sessionStorage?: Record<string, unknown>;
     localStorage?: Record<string, unknown>;

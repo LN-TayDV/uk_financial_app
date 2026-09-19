@@ -20,32 +20,28 @@ export function isNullOrUndefined(value: unknown): value is null | undefined {
 /**
  * So sánh 2 object (deep compare) - hỗ trợ nested objects
  */
-export function deepEqual<T extends Record<string, unknown>>(a: T, b: T): boolean {
+export function deepEqual<T>(a: T, b: T): boolean {
     if (a === b) return true;
-    const keysA = Object.keys(a);
-    const keysB = Object.keys(b);
+    if (a == null || b == null || typeof a !== 'object' || typeof b !== 'object') {
+        return false;
+    }
 
+    const aIsArray = Array.isArray(a);
+    const bIsArray = Array.isArray(b);
+    if (aIsArray || bIsArray) {
+        if (!aIsArray || !bIsArray || a.length !== b.length) return false;
+        return a.every((item, index) => deepEqual(item, b[index]));
+    }
+
+    const recordA = a as Record<string, unknown>;
+    const recordB = b as Record<string, unknown>;
+    const keysA = Object.keys(recordA);
+    const keysB = Object.keys(recordB);
     if (keysA.length !== keysB.length) return false;
 
     for (const key of keysA) {
-        const valA = a[key];
-        const valB = b[key];
-
-        if (valA === valB) continue;
-
-        const typeA = typeof valA;
-        const typeB = typeof valB;
-
-        if (typeA !== typeB) return false;
-
-        if (typeA === 'object' && valA !== null && valB !== null) {
-            if (Array.isArray(valA) !== Array.isArray(valB)) return false;
-            if (!deepEqual(valA as Record<string, unknown>, valB as Record<string, unknown>)) {
-                return false;
-            }
-        } else if (typeA !== 'function' && valA !== valB) {
-            return false;
-        }
+        if (!Object.prototype.hasOwnProperty.call(recordB, key)) return false;
+        if (!deepEqual(recordA[key], recordB[key])) return false;
     }
 
     return true;

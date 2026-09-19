@@ -37,7 +37,7 @@ export function installHappyDom(): void {
     g.Text = window.Text as unknown as typeof Text;
     g.DocumentFragment = window.DocumentFragment as unknown as typeof DocumentFragment;
     g.CustomEvent = window.CustomEvent as unknown as typeof CustomEvent;
-    g.getComputedStyle = window.getComputedStyle.bind(window) as typeof getComputedStyle;
+    g.getComputedStyle = window.getComputedStyle.bind(window) as unknown as typeof getComputedStyle;
     g.requestAnimationFrame = ((cb: FrameRequestCallback) => {
         cb(0);
         return 1;

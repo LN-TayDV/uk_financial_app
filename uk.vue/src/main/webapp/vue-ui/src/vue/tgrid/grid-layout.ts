@@ -1,4 +1,4 @@
-﻿import {HR_OVERFLOW_SCROLLBAR_MEASURE} from '../style/overflow-policy';
+import {HR_OVERFLOW_SCROLLBAR_MEASURE} from '../style/overflow-policy';
 import type {TGridColumn} from './types';
 import {GRID_DISTANCE, PAGE_HEIGHT, SHEET_HEIGHT} from './constants';
 import {TG_PANE_BG, TG_SUMMARY_BG} from './theme-colors';
@@ -107,6 +107,41 @@ export function parseSizePx(v: number | string | undefined, fallback: number): n
     if (typeof v === 'number') return v;
     const n = parseFloat(String(v).replace(/px$/i, ''));
     return Number.isNaN(n) ? fallback : n;
+}
+
+export function distributeStretchWidths(opts: {
+    columns: TGridColumn[];
+    baseWidthOf: (column: TGridColumn) => number;
+    totalBaseWidthPx: number;
+    availableWidthPx: number;
+}): Record<string, number> {
+    const extraWidthPx = opts.availableWidthPx - opts.totalBaseWidthPx;
+    if (extraWidthPx <= 0 || opts.columns.length === 0 || opts.totalBaseWidthPx <= 0) {
+        return {};
+    }
+
+    const weighted = opts.columns.map((column) => {
+        const baseWidth = Math.max(0, opts.baseWidthOf(column));
+        return {
+            column,
+            baseWidth,
+            exactExtra: (baseWidth / opts.totalBaseWidthPx) * extraWidthPx,
+        };
+    });
+    const result = Object.fromEntries(
+        weighted.map(({column}) => [column.key, Math.floor(weighted.find((item) => item.column === column)!.exactExtra)]),
+    );
+    let remainder = extraWidthPx - Object.values(result).reduce((sum, width) => sum + width, 0);
+    const order = [...weighted].sort(
+        (a, b) =>
+            b.exactExtra - Math.floor(b.exactExtra) - (a.exactExtra - Math.floor(a.exactExtra)) ||
+            b.baseWidth - a.baseWidth ||
+            a.column.key.localeCompare(b.column.key),
+    );
+    for (let i = 0; i < remainder; i += 1) {
+        result[order[i % order.length].column.key] += 1;
+    }
+    return result;
 }
 
 export function wrapperPaneStyle(opts: {

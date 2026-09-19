@@ -22,7 +22,7 @@ describe('UiScreenErrorPopup', () => {
         document.body.innerHTML = '';
     });
 
-    it('Teleport body  Epopup アンカー DOM', async () => {
+    it('teleports the popup anchor to the document body', async () => {
         mount(UiScreenErrorPopup, {
             props: {withPgArea: true},
             attachTo: document.body,
@@ -31,41 +31,40 @@ describe('UiScreenErrorPopup', () => {
 
         const anchor = document.body.querySelector('.ui-screen-error-popup');
         assert.ok(anchor);
-        assert.ok(anchor!.classList.contains('with-pg-area'));
+        assert.ok(anchor.classList.contains('with-pg-area'));
     });
 
-    it('withPgArea=false  Ewith-pg-area クラスなぁE, async () => {
-    mount(UiScreenErrorPopup, {
-        props: {withPgArea: false},
-        attachTo: document.body,
-    });
-    await nextTick();
+    it('omits the with-pg-area class when disabled', async () => {
+        mount(UiScreenErrorPopup, {
+            props: {withPgArea: false},
+            attachTo: document.body,
+        });
+        await nextTick();
 
-    const anchor = document.body.querySelector('.ui-screen-error-popup');
-    assert.ok(anchor);
-    assert.equal(anchor!.classList.contains('with-pg-area'), false);
-});
-
-it('エラーあり  Ec-error ボタン表示', async () => {
-    getErrors().addError({
-        message: 'invalid',
-        errorCode: 'V1',
-        $control: liveControl(),
+        const anchor = document.body.querySelector('.ui-screen-error-popup');
+        assert.ok(anchor);
+        assert.equal(anchor.classList.contains('with-pg-area'), false);
     });
 
-    mount(UiScreenErrorPopup, {attachTo: document.body});
-    await nextTick();
+    it('shows the error button when errors exist', async () => {
+        getErrors().addError({
+            message: 'invalid',
+            errorCode: 'V1',
+            $control: liveControl(),
+        });
 
-    const btn = document.body.querySelector('.ui-screen-error-popup button.btn-error');
-    assert.ok(btn);
+        mount(UiScreenErrorPopup, {attachTo: document.body});
+        await nextTick();
+
+        const btn = document.body.querySelector('.ui-screen-error-popup button.btn-error');
+        assert.ok(btn);
+    });
+
+    it('does not render the error button when there are no errors', async () => {
+        mount(UiScreenErrorPopup, {attachTo: document.body});
+        await nextTick();
+
+        const btn = document.body.querySelector('.ui-screen-error-popup button.btn-error');
+        assert.equal(btn, null);
+    });
 });
-
-it('エラーなぁE Eボタン非表示 (v-if)', async () => {
-    mount(UiScreenErrorPopup, {attachTo: document.body});
-    await nextTick();
-
-    const btn = document.body.querySelector('.ui-screen-error-popup button.btn-error');
-    assert.equal(btn, null);
-});
-})
-

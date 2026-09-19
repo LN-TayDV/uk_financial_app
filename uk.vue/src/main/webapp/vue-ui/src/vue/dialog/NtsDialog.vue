@@ -58,7 +58,7 @@ const dialogStyle = computed(() => resolveOverlayBoxStyle(props.width));
 const dialogRef = ref<any>(null);
 let destroyDrag: (() => void) | undefined;
 let releaseLayoutLock: (() => void) | undefined;
-let positionTimer: ReturnType<typeof setTimeout> | undefined;
+let positionTimer: number | undefined;
 
 const clearPositionTimer = () => {
     if (positionTimer != null) {

@@ -6,7 +6,7 @@ import {computed, nextTick, onMounted, onUnmounted, ref, watch} from 'vue';
 import {randomId} from '../../util/browser';
 import {columnWidthFromLength, GRID_MAX_WIDTH_CHAR} from './grid-constants';
 import {parseGttShellWidthProp, resolveGttShellHeightPx, resolveGttShellWidthStyle} from './gtt-shell-size';
-import type {GridColumn, GridListModelValue, GridRowRecord, GridSelectedRow} from './grid-types';
+import type {GridColumn, GridListModelValue, GridRowRecord, GridSelectionId, GridSelectedRow} from './grid-types';
 import {createGridListApi, type NtsGridListExpose} from './grid-list-api';
 import {
     allRowsSelected,
@@ -253,13 +253,14 @@ const gridListGetSelected = (): GridSelectedRow | GridSelectedRow[] | undefined 
         });
     }
     const id = props.modelValue;
-    if (id === '' || id === undefined || id === null) {
+    if (id === '' || id == null || Array.isArray(id)) {
         return undefined;
     }
+    const selectedId: Exclude<GridSelectionId, null | undefined> = id;
     const index = gridListRows.value.findIndex(
-        (row) => String(gridListRowId(row)) === String(id),
+        (row) => String(gridListRowId(row)) === String(selectedId),
     );
-    return {id, index: index >= 0 ? index : 0};
+    return {id: selectedId, index: index >= 0 ? index : 0};
 };
 
 const gridListSetSelected = (selectedId: GridListModelValue): void => {
