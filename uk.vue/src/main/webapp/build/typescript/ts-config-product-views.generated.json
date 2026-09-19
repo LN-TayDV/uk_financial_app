@@ -61,6 +61,18 @@
       "@view/apar/003/a": [
         "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/apar/003/a"
       ],
+      "@view/apar/004/a/*": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/apar/004/a/*"
+      ],
+      "@view/apar/004/a": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/apar/004/a"
+      ],
+      "@view/apar/004/b/*": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/apar/004/b/*"
+      ],
+      "@view/apar/004/b": [
+        "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/apar/004/b"
+      ],
       "@view/apar/101/a/*": [
         "../../../../uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/apar/101/a/*"
       ],

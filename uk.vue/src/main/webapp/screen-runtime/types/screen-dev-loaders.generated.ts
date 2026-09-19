@@ -32,6 +32,16 @@ export const SCREEN_DEV_LOADERS: Readonly<Record<string, ScreenDevLoaderEntry>> 
         loadBean: () => import('@view/apar/003/a/apar003.a.vm.ts'),
         loadView: () => import('@view/apar/003/a/index.vue'),
     },
+    'apar/004/a': {
+        screenId: 'APAR004_A',
+        loadBean: () => import('@view/apar/004/a/apar004.a.vm.ts'),
+        loadView: () => import('@view/apar/004/a/index.vue'),
+    },
+    'apar/004/b': {
+        screenId: 'APAR004_B',
+        loadBean: () => import('@view/apar/004/b/apar004.b.vm.ts'),
+        loadView: () => import('@view/apar/004/b/index.vue'),
+    },
     'apar/101/a': {
         screenId: 'APAR101_A',
         loadBean: () => import('@view/apar/101/a/apar101.a.vm.ts'),

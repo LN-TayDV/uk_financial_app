@@ -137,6 +137,10 @@ const {
         :class="{error: hasError, 'ui-state-disabled': !enable}"
         :style="wrapperStyle"
         class="ui-igcombo-wrapper ntsControl nts-vue-combo"
+        :role="enable ? 'combobox' : undefined"
+        :aria-expanded="enable ? open : undefined"
+        :aria-haspopup="enable ? 'listbox' : undefined"
+        :aria-disabled="!enable"
         tabindex="0"
         @keydown="onKeydown"
     >

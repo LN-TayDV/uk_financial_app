@@ -141,6 +141,8 @@ defineExpose({validate, hasError, setInitDate});
             :class="inputClasses"
             :disabled="!enable"
             :required="required"
+            :aria-label="viLocale.datepicker.formatMonthYear(new Date().getMonth() + 1, new Date().getFullYear())"
+            :aria-describedby="formatCfg.hasDayOfWeek ? `${inputId}-label` : undefined"
             autocomplete="off"
             tabindex="0"
             type="text"

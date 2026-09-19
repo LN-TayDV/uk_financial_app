@@ -9,6 +9,8 @@ declare global {
         'APAR001_A': import('@view/apar/001/a/apar001.a.vm').Apar001A;
         'APAR002_A': import('@view/apar/002/a/apar002.a.vm').Apar002A;
         'APAR003_A': import('@view/apar/003/a/apar003.a.vm').Apar003A;
+        'APAR004_A': import('@view/apar/004/a/apar004.a.vm').Apar004A;
+        'APAR004_B': import('@view/apar/004/b/apar004.b.vm').Apar004B;
         'APAR101_A': import('@view/apar/101/a/apar101.a.vm').Apar101A;
         'CBM000_A': import('@view/cbm/000/a/cbm000.a.vm').Cbm000A;
         'CBM001_A': import('@view/cbm/001/a/cbm001.a.vm').Cbm001A;

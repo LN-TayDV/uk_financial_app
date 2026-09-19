@@ -8,15 +8,24 @@ function unwrapI18nInput(text: I18nInput): string {
     return typeof v === 'string' ? v : String(v);
 }
 
-export function getMessage(messageId: string, params?: any[]): string {
+/**
+ * Lấy message với params (tương đương i18n-ko-ext)
+ * @param messageId - Key của message
+ * @param params - Các tham số để interpolate vào message
+ */
+export function getMessage(messageId: string, params?: unknown[]): string {
     try {
-        return nts.uk.resource.getMessage(messageId, params);
+        return nts.uk.resource.getMessage(messageId, params as unknown[]);
     } catch {
         return messageId;
     }
 }
 
-/** T??ng ???ng i18n-ko-ext ? cho chu?i template/prop `i18n('KEY')` */
+/**
+ * Lấy text từ i18n resource
+ * @param messageId - Key của message
+ * @param params - Các tham số để interpolate vào message
+ */
 export function i18n(messageId: string, ...params: unknown[]): string {
     if (params.length === 0) {
         try {
@@ -25,7 +34,7 @@ export function i18n(messageId: string, ...params: unknown[]): string {
             return messageId;
         }
     }
-    return getMessage(messageId, params as any[]);
+    return getMessage(messageId, params);
 }
 
 function parseI18nCall(raw: string): string | null {

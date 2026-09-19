@@ -55,6 +55,7 @@ const {
     hasError,
     fieldHasError,
     syncErrorStyle,
+    errorMessage,
 } = useNtsControlError(inputRef);
 
 const hasSymbol = computed(
@@ -210,11 +211,14 @@ defineExpose({
     <span :class="wrapperClass" :data-content="hasSymbol ? symbolContent : undefined">
         <input
             ref="inputRef"
+            :id="name ? `nts-number-${name}` : undefined"
             :data-name="name"
             :disabled="!enable"
             :readonly="readonly"
             :required="required"
             :value="draftText"
+            :aria-invalid="showError"
+            :aria-describedby="showError && errorMessage ? `nts-number-error-${name}` : undefined"
             class="nts-editor nts-input"
             inputmode="decimal"
             type="text"
@@ -225,5 +229,13 @@ defineExpose({
             @keyup="onKeyup"
             @validate="onValidateEvent"
         />
+        <span
+            v-if="showError && errorMessage"
+            :id="`nts-number-error-${name}`"
+            class="nts-number-error-message"
+            role="alert"
+        >
+            {{ errorMessage }}
+        </span>
     </span>
 </template>

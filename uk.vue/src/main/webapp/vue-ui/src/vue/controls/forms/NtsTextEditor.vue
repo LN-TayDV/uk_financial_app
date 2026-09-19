@@ -18,7 +18,7 @@ const props = withDefaults(
     defineProps<{
         modelValue?: string;
         name?: string;
-        /** KO data-bind constraint  Etên primitive hoặc { maxLength } */
+        /** KO data-bind constraint  Etên primitive hoặc { maxLength } */
         constraint?: string | { maxLength?: number };
         enable?: boolean;
         required?: boolean;
@@ -37,15 +37,15 @@ const emit = defineEmits<{
     validate: [valid: boolean];
 }>();
 
-const inputRef = ref<any>(null);
+const inputRef = ref<HTMLInputElement | null>(null);
 const {draftText, onFocus, releaseFocus} = useControlInputDraft(toRef(props, 'modelValue'));
 const {
     setError,
     clearErrors,
     clearKibanError,
-    hasError,
     fieldHasError,
     syncErrorStyle,
+    errorMessage,
 } = useNtsControlError(inputRef);
 
 const constraintName = computed(() =>
@@ -61,12 +61,13 @@ const inputStyle = computed(() => {
         maxLengthOnly.value
         ?? (constraintName.value ? getConstraint(constraintName.value)?.maxLength : undefined);
     if (max && max > 0) {
-        return {width: `${max * CHAR_WIDTH}px`};
+        return {width: `${max * CHAR_WIDTH}px}`};
     }
     return undefined;
 });
 
 const showError = computed(() => props.error || fieldHasError.value);
+const hasError = computed(() => showError.value);
 
 const validator = () => {
     if (constraintName.value) {
@@ -108,7 +109,7 @@ const applyValidationError = (result: ReturnType<typeof runValidate>, replace = 
         if (replace) clearErrors();
         setError(result.errorMessage, result.errorCode, false);
         syncErrorStyle();
-        emit('validate', false as any);
+        emit('validate', false);
         return false;
     }
     return true;
@@ -126,7 +127,7 @@ const onKeyup = (e: KeyboardEvent) => {
         setError(result.errorMessage, result.errorCode, false);
     }
     syncErrorStyle();
-    emit('validate', result.isValid as any);
+    emit('validate', result.isValid);
 };
 
 const onBlur = () => {
@@ -150,16 +151,16 @@ const onChange = () => {
         const parsed = String(result.parsedValue ?? text);
         draftText.value = parsed;
         if (props.modelValue !== parsed) {
-            emit('update:modelValue', parsed as any);
+            emit('update:modelValue', parsed);
         }
-        emit('change', parsed as any);
-        emit('validate', true as any);
+        emit('change', parsed);
+        emit('validate', true);
     } else {
         applyValidationError(result);
         draftText.value = text;
-        emit('update:modelValue', text as any);
-        emit('change', text as any);
-        emit('validate', false as any);
+        emit('update:modelValue', text);
+        emit('change', text);
+        emit('validate', false);
     }
 };
 
@@ -173,7 +174,7 @@ const onInput = (e: Event) => {
         (e.target as HTMLInputElement).value = v;
     }
     draftText.value = v;
-    emit('update:modelValue', v as any);
+    emit('update:modelValue', v);
 };
 
 const onValidateEvent = () => {
@@ -186,7 +187,7 @@ const onValidateEvent = () => {
         clearErrors();
     }
     syncErrorStyle();
-    emit('validate', result.isValid as any);
+    emit('validate', result.isValid);
 };
 
 onMounted(() => {
@@ -208,12 +209,15 @@ defineExpose({
     <div :class="{ error: showError }" class="nts-editor-wrapped ntsControl">
         <input
             ref="inputRef"
+            :id="name ? `nts-editor-${name}` : undefined"
             :data-name="name"
             :disabled="!enable"
             :readonly="readonly"
             :required="required"
             :style="inputStyle"
             :value="draftText"
+            :aria-invalid="showError"
+            :aria-describedby="showError && errorMessage ? `nts-editor-error-${name}` : undefined"
             class="nts-editor nts-input"
             type="text"
             @blur="onBlur"
@@ -223,5 +227,13 @@ defineExpose({
             @keyup="onKeyup"
             @validate="onValidateEvent"
         />
+        <span
+            v-if="showError && errorMessage"
+            :id="`nts-editor-error-${name}`"
+            class="nts-editor-error-message"
+            role="alert"
+        >
+            {{ errorMessage }}
+        </span>
     </div>
 </template>

@@ -3,7 +3,7 @@
  * ntsGrid  Etriển khai Vue (engine NtsTGrid, tương đương base.web ntsgrid-jquery-ext)
  * Khi chưa định nghĩa ntsControls dùng igGrid passthrough (NtsGridList)
  */
-import {computed, onBeforeUnmount, reactive, ref, watch} from 'vue';
+import {computed, onBeforeUnmount, reactive, ref, shallowRef, watch} from 'vue';
 import {dispatchNtsGridVueAction, toTGridOptions} from '../tgrid/adapter';
 import type {NtsGridOptions, NtsGridVueApi} from '../tgrid/adapter/types';
 import type {NtsTGridExpose} from '../tgrid/api/tGridApi';
@@ -32,13 +32,15 @@ const isPassthrough = computed(() => props.options.ntsControls === undefined);
 const tgridOptions = computed(() => toTGridOptions(props.options));
 
 const passthroughState = reactive({
-    dataSource: [...(props.options.dataSource ?? [])] as Record<string, unknown>[],
     modelValue: undefined as GridListModelValue | undefined,
     multiple: isSelectionMultiple([
         ...(props.options.features ?? []),
         ...(props.options.ntsFeatures ?? []),
     ]),
 });
+
+// Dùng shallowRef thay vì deep reactive để tránh deep comparison tốn kém
+const dataSource = shallowRef<Record<string, unknown>[]>(props.options.dataSource ?? []);
 
 watch(
     () => passthroughState.modelValue,
@@ -49,12 +51,12 @@ watch(
     },
 );
 
+// Chỉ watch reference, không deep watch - cải thiện performance đáng kể
 watch(
     () => props.options.dataSource,
     (v) => {
-        passthroughState.dataSource = [...(v ?? [])];
+        dataSource.value = v ?? [];
     },
-    {deep: true},
 );
 
 const passthroughColumns = computed(() => mapColumnsToGridList(props.options.columns ?? []));
@@ -64,9 +66,9 @@ const passthroughGridId = computed(
 
 const passthroughApi = createGridPassthroughApi({
     getOptions: () => props.options,
-    getDataSource: () => [...passthroughState.dataSource],
+    getDataSource: () => dataSource.value,
     setDataSource: (rows) => {
-        passthroughState.dataSource = [...rows];
+        dataSource.value = rows;
     },
     getSelected: () => passthroughState.modelValue,
     setSelected: (id) => {
@@ -86,10 +88,18 @@ function tGrid(): NtsTGridExpose | null {
 
 function updateRow(rowId: unknown, object: Record<string, unknown>): void {
     const api = tGrid();
-    if (!api) return;
-    Object.entries(object).forEach(([key, value]) => {
-        api.updateCell(rowId, key, value);
-    });
+    if (!api) {
+        console.warn('[NtsGrid] Grid API not available');
+        return;
+    }
+    try {
+        Object.entries(object).forEach(([key, value]) => {
+            api.updateCell(rowId, key, value);
+        });
+    } catch (err) {
+        console.error('[NtsGrid] Failed to update row:', rowId, err);
+        throw err;
+    }
 }
 
 function clearRowStates(rowIds: unknown[]): void {
@@ -159,7 +169,7 @@ onBeforeUnmount(() => {
             ref="gridListRef"
             v-model="passthroughState.modelValue"
             :columns="passthroughColumns"
-            :data-source="passthroughState.dataSource"
+            :data-source="dataSource"
             :enable-tooltip="options.enableTooltip !== false"
             :height="options.height"
             :multiple="passthroughState.multiple"

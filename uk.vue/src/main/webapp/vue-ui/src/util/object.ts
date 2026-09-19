@@ -1,62 +1,82 @@
-﻿/** Tiện ích object/mảng (không phụ thuộc jQuery) */
+﻿/**
+ * Tiện ích object/mảng (không phụ thuộc jQuery)
+ * @module util/object
+ */
 
-export function isNullOrEmpty(value: any): boolean {
+/**
+ * Kiểm tra giá trị null, undefined hoặc empty string
+ */
+export function isNullOrEmpty(value: unknown): boolean {
     return value === null || value === undefined || value === '';
 }
 
-export function isNullOrUndefined(value: any): value is null | undefined {
+/**
+ * Type guard cho null/undefined
+ */
+export function isNullOrUndefined(value: unknown): value is null | undefined {
     return value === null || value === undefined;
 }
 
-export function compare(obj1: Record<string, any>, obj2: Record<string, any>): boolean {
-    for (const p in obj1) {
-        if (Object.prototype.hasOwnProperty.call(obj1, p) !== Object.prototype.hasOwnProperty.call(obj2, p)) {
+/**
+ * So sánh 2 object (deep compare) - hỗ trợ nested objects
+ */
+export function deepEqual<T extends Record<string, unknown>>(a: T, b: T): boolean {
+    if (a === b) return true;
+    const keysA = Object.keys(a);
+    const keysB = Object.keys(b);
+
+    if (keysA.length !== keysB.length) return false;
+
+    for (const key of keysA) {
+        const valA = a[key];
+        const valB = b[key];
+
+        if (valA === valB) continue;
+
+        const typeA = typeof valA;
+        const typeB = typeof valB;
+
+        if (typeA !== typeB) return false;
+
+        if (typeA === 'object' && valA !== null && valB !== null) {
+            if (Array.isArray(valA) !== Array.isArray(valB)) return false;
+            if (!deepEqual(valA as Record<string, unknown>, valB as Record<string, unknown>)) {
+                return false;
+            }
+        } else if (typeA !== 'function' && valA !== valB) {
             return false;
         }
-        switch (typeof obj1[p]) {
-            case 'object':
-                if (
-                    obj1[p] !== null &&
-                    typeof obj2[p] === 'object' &&
-                    obj2[p] !== null &&
-                    !compare(obj1[p] as Record<string, any>, obj2[p] as Record<string, any>)
-                ) {
-                    return false;
-                }
-                break;
-            case 'function':
-                break;
-            default:
-                if (obj1[p] !== obj2[p]) return false;
-        }
     }
-    for (const p in obj2) {
-        if (typeof obj1[p] === 'undefined') return false;
-    }
+
     return true;
 }
 
-export function deepEqual(a: any, b: any): boolean {
-    if (a === b) return true;
-    if (Array.isArray(a) && Array.isArray(b)) {
-        if (a.length !== b.length) return false;
-        return a.every((item, i) => deepEqual(item, b[i]));
-    }
-    if (a !== null && b !== null && typeof a === 'object' && typeof b === 'object') {
-        return compare(a as Record<string, any>, b as Record<string, any>);
-    }
-    return false;
+/**
+ * Tìm index của item trong array theo key-value (legacy alias for deepEqual)
+ */
+export function compare<T extends Record<string, unknown>>(obj1: T, obj2: T): boolean {
+    return deepEqual(obj1, obj2);
 }
 
-export function findIndex<T extends Record<string, any>>(
+/**
+ * Tìm index của item trong array theo key và value cụ thể
+ */
+export function findIndex<T extends Record<string, unknown>>(
     arr: T[],
-    value: any,
+    value: unknown,
     key: keyof T,
 ): number {
     return arr.findIndex((item) => item[key] === value);
 }
 
-export function visitDfs<T extends Record<string, any>>(
+/**
+ * Duyệt cây theo thứ tự Depth-First Search (DFS)
+ * @param node - Node hiện tại
+ * @param visitor - Hàm callback được gọi cho mỗi node
+ * @param childField - Tên trường chứa children
+ * @param acc - Accumulator để thu thập kết quả
+ */
+export function visitDfs<T extends Record<string, unknown>>(
     node: T,
     visitor: (n: T, acc?: T[]) => void,
     childField: keyof T,
@@ -74,7 +94,12 @@ export function visitDfs<T extends Record<string, any>>(
     }
 }
 
-export function flatArray<T extends Record<string, any>>(
+/**
+ * Làm phẳng mảng cây thành mảng phẳng (flatten)
+ * @param arr - Mảng các node gốc
+ * @param childField - Tên trường chứa children
+ */
+export function flatArray<T extends Record<string, unknown>>(
     arr: T[],
     childField: keyof T,
 ): T[] {

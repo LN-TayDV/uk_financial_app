@@ -1,6 +1,6 @@
 import {deepEqual} from '../../util/object';
 
-/** ‹¤’Ê UI Œ^ */
+/** ï¿½ï¿½ï¿½ï¿½ UI ï¿½^ */
 
 export type IconState = 'SELECT' | 'UNSELECT';
 
@@ -44,7 +44,7 @@ export function isSelected<T>(current: T | T[] | undefined, value: T, multiple?:
     return deepEqual(current, value);
 }
 
-/** ƒOƒ[ƒoƒ‹ŒöŠJ–Êiwindow.nts.uk ? registerNtsUkGlobals ‚ªQÆBíœ•s‰Âj */
+/** ï¿½Oï¿½ï¿½ï¿½[ï¿½oï¿½ï¿½ï¿½ï¿½ï¿½Jï¿½Êiwindow.nts.uk ? registerNtsUkGlobals ï¿½ï¿½ï¿½Qï¿½ÆBï¿½íœï¿½sï¿½Âj */
 export const common_ui_core_types = {
     isSelected,
     resolveIconName,

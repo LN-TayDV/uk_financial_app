@@ -23,6 +23,15 @@ function createNtsErrorApi(elementRef: Ref<any>) {
         return el.dataset[DATA_HAS_ERROR] === 'true' || errorVm.getErrorByElement(el).length > 0;
     });
 
+    /** Lấy thông báo lỗi đầu tiên cho ARIA */
+    const errorMessage = computed(() => {
+        const el = elementRef.value;
+        if (!el) return '';
+        const errors = errorsApi.getErrorByElement(el);
+        if (errors.length === 0) return '';
+        return errors[0].messageText || errors[0].message || '';
+    });
+
     const syncErrorStyle = (): void => {
         const wrap = errorWrapper(elementRef.value);
         if (!wrap) return;
@@ -108,6 +117,7 @@ function createNtsErrorApi(elementRef: Ref<any>) {
         fieldHasError,
         syncErrorStyle,
         setErrorClass,
+        errorMessage,
     };
 }
 
