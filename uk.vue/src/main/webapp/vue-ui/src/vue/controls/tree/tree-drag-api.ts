@@ -1,10 +1,11 @@
 /**
- * treeview-jquery-ext ntsTreeDrag ? API imperative (thao tac dataSource tree Vue)
+ * treeview-jquery-ext ntsTreeDrag — API imperative (thao tac dataSource tree Vue)
  */
 import type {Ref} from 'vue';
 import type {createTreeViewApi} from './tree-view-api';
+import type {TreeNodeData, TreeNodeId} from './tree-types';
 
-type TreeNode = Record<string, any>;
+type TreeNode = TreeNodeData;
 
 export interface TreeDragApiOptions {
     getNodes: () => TreeNode[];
@@ -12,7 +13,7 @@ export interface TreeDragApiOptions {
     valueKey: () => string;
     childKey: () => string;
     treeViewApi: ReturnType<typeof createTreeViewApi>;
-    rootRef: Ref<any>;
+    rootRef: Ref<HTMLElement | null>;
     onSourceChanging?: () => void;
 }
 
@@ -26,14 +27,15 @@ function cloneTree(nodes: TreeNode[]): TreeNode[] {
     return JSON.parse(JSON.stringify(nodes)) as TreeNode[];
 }
 
-function resolveId(target: any, vk: string): any {
+function resolveId(target: unknown, vk: string): TreeNodeId | null {
     if (target != null && typeof target === 'object' && vk in (target as TreeNode)) {
-        return (target as TreeNode)[vk];
+        return (target as TreeNode)[vk] as TreeNodeId;
     }
-    return target;
+    if (target === null || target === undefined) return null;
+    return target as TreeNodeId;
 }
 
-function findLocation(nodes: TreeNode[], id: any, vk: string, ck: string): NodeLocation | null {
+function findLocation(nodes: TreeNode[], id: TreeNodeId, vk: string, ck: string): NodeLocation | null {
     const idx = nodes.findIndex((n) => n[vk] === id);
     if (idx >= 0) return {list: nodes, index: idx, node: nodes[idx]};
     for (const n of nodes) {
@@ -46,11 +48,11 @@ function findLocation(nodes: TreeNode[], id: any, vk: string, ck: string): NodeL
     return null;
 }
 
-function findNode(nodes: TreeNode[], id: any, vk: string, ck: string): TreeNode | null {
+function findNode(nodes: TreeNode[], id: TreeNodeId, vk: string, ck: string): TreeNode | null {
     return findLocation(nodes, id, vk, ck)?.node ?? null;
 }
 
-function findParentNode(nodes: TreeNode[], id: any, vk: string, ck: string): TreeNode | null {
+function findParentNode(nodes: TreeNode[], id: TreeNodeId, vk: string, ck: string): TreeNode | null {
     for (const n of nodes) {
         const ch = (n[ck] as TreeNode[] | undefined) ?? [];
         if (ch.some((c) => c[vk] === id)) return n;
@@ -69,27 +71,27 @@ export function createTreeDragApi(opts: TreeDragApiOptions) {
         opts.onSourceChanging?.();
     };
 
-    const wrapNode = (id: any): { id: any; data: TreeNode } | null => {
+    const wrapNode = (id: TreeNodeId): {id: TreeNodeId; data: TreeNode} | null => {
         if (id == null) return null;
         const data = findNode(opts.getNodes(), id, vk(), ck());
         if (!data) return null;
         return {id, data};
     };
 
-    function getSelected(): any {
+    function getSelected(): unknown {
         if (opts.treeViewApi.isMulti()) {
-            const ids = opts.treeViewApi.getSelected() as any[];
+            const ids = opts.treeViewApi.getSelected() as TreeNodeId[];
             return (Array.isArray(ids) ? ids : []).map((id) => wrapNode(id)).filter(Boolean);
         }
         const id = opts.treeViewApi.getSelectedID();
         return id == null ? null : wrapNode(id);
     }
 
-    function getSelectedID(): any {
+    function getSelectedID(): TreeNodeId | undefined {
         return opts.treeViewApi.getSelectedID();
     }
 
-    function setSelected(id: any | any[]): void {
+    function setSelected(id: TreeNodeId | TreeNodeId[]): void {
         opts.treeViewApi.setSelected(id);
     }
 
@@ -101,25 +103,27 @@ export function createTreeDragApi(opts: TreeDragApiOptions) {
         return opts.treeViewApi.isMulti();
     }
 
-    function getParent(target: any): { id: any; data: TreeNode } | null {
+    function getParent(target: unknown): {id: TreeNodeId; data: TreeNode} | null {
         const id = resolveId(target, vk());
         if (id == null) return null;
         const parent = findParentNode(opts.getNodes(), id, vk(), ck());
         if (!parent) return null;
-        return {id: parent[vk()], data: parent};
+        return {id: parent[vk()] as TreeNodeId, data: parent};
     }
 
-    function getPrevious(target: any): { id: any; data: TreeNode } | null {
+    function getPrevious(target: unknown): {id: TreeNodeId; data: TreeNode} | null {
         const id = resolveId(target, vk());
+        if (id == null) return null;
         const nodes = opts.getNodes();
         const loc = findLocation(nodes, id, vk(), ck());
         if (!loc || loc.index <= 0) return null;
         const prev = loc.list[loc.index - 1];
-        return {id: prev[vk()], data: prev};
+        return {id: prev[vk()] as TreeNodeId, data: prev};
     }
 
-    function moveUp(target: any): boolean {
+    function moveUp(target: unknown): boolean {
         const id = resolveId(target, vk());
+        if (id == null) return false;
         const source = cloneTree(opts.getNodes());
         const loc = findLocation(source, id, vk(), ck());
         if (!loc || loc.index <= 0) return false;
@@ -129,8 +133,9 @@ export function createTreeDragApi(opts: TreeDragApiOptions) {
         return true;
     }
 
-    function moveDown(target: any): boolean {
+    function moveDown(target: unknown): boolean {
         const id = resolveId(target, vk());
+        if (id == null) return false;
         const source = cloneTree(opts.getNodes());
         const loc = findLocation(source, id, vk(), ck());
         if (!loc || loc.index >= loc.list.length - 1) return false;
@@ -140,9 +145,10 @@ export function createTreeDragApi(opts: TreeDragApiOptions) {
         return true;
     }
 
-    function moveInto(nextParent: any, target: any): boolean {
+    function moveInto(nextParent: unknown, target: unknown): boolean {
         const parentId = resolveId(nextParent, vk());
         const targetId = resolveId(target, vk());
+        if (parentId == null || targetId == null) return false;
         const source = cloneTree(opts.getNodes());
         const targetLoc = findLocation(source, targetId, vk(), ck());
         const parentLoc = findLocation(source, parentId, vk(), ck());
@@ -154,9 +160,10 @@ export function createTreeDragApi(opts: TreeDragApiOptions) {
         return true;
     }
 
-    function moveNext(nextTo: any, target: any): boolean {
+    function moveNext(nextTo: unknown, target: unknown): boolean {
         const nextId = resolveId(nextTo, vk());
         const targetId = resolveId(target, vk());
+        if (nextId == null || targetId == null) return false;
         const source = cloneTree(opts.getNodes());
         if (!findParentNode(source, targetId, vk(), ck())) return false;
         const targetLoc = findLocation(source, targetId, vk(), ck());
@@ -172,12 +179,12 @@ export function createTreeDragApi(opts: TreeDragApiOptions) {
         return true;
     }
 
-    /** igTree getPosition ? chi?u cao tich l?y node hi?n th? */
-    function getPosition(target: any): number {
+    /** igTree getPosition — chiều cao pixel tính từ node hiển thị */
+    function getPosition(target: unknown): number {
         const id = resolveId(target, vk());
         const root = opts.rootRef.value;
         if (!root || id == null) return 0;
-        const el = root.querySelector(`[data-node-id="${String(id)}"]`) as any;
+        const el = root.querySelector(`[data-node-id="${String(id)}"]`) as HTMLElement | null;
         if (!el) return 0;
         let offset = 0;
         let current: HTMLElement | null = el;
@@ -193,14 +200,14 @@ export function createTreeDragApi(opts: TreeDragApiOptions) {
         return offset;
     }
 
-    function ntsTreeDrag(action: string, param?: any, param2?: any): any {
+    function ntsTreeDrag(action: string, param?: unknown, param2?: unknown): unknown {
         switch (action) {
             case 'getSelected':
                 return getSelected();
             case 'getSelectedID':
                 return getSelectedID();
             case 'setSelected':
-                setSelected(param as unknown);
+                setSelected(param as TreeNodeId);
                 return undefined;
             case 'deselectAll':
                 deselectAll();

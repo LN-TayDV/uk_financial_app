@@ -1,17 +1,18 @@
 <script lang="ts" setup>
-import {TREE_VIEW_INDENT_STEP_PX,} from './tree-constants';
+import {TREE_VIEW_INDENT_STEP_PX} from './tree-constants';
+import type {TreeNodeData, TreeNodeId} from './tree-types';
 
 defineOptions({name: 'NtsTreeNode'});
 
 const props = defineProps<{
-    node: Record<string, any>;
+    node: TreeNodeData;
     valueKey: string;
     textKey: string;
     childKey: string;
     depth?: number;
-    selectedIds: Set<any>;
-    expandedIds: Set<any>;
-    disabledIds: Set<any>;
+    selectedIds: Set<TreeNodeId>;
+    expandedIds: Set<TreeNodeId>;
+    disabledIds: Set<TreeNodeId>;
     multiple?: boolean;
     enable?: boolean;
     draggable?: boolean;
@@ -20,14 +21,14 @@ const props = defineProps<{
 }>();
 
 const emit = defineEmits<{
-    select: [id: any, node: Record<string, any>];
-    toggle: [id: any];
-    dragStart: [id: any];
-    drop: [targetId: any];
+    select: [id: TreeNodeId, node: TreeNodeData];
+    toggle: [id: TreeNodeId];
+    dragStart: [id: TreeNodeId];
+    drop: [targetId: TreeNodeId];
 }>();
 
 const children = () =>
-    (props.node[props.childKey] as Record<string, any>[] | undefined) ?? [];
+    (props.node[props.childKey] as TreeNodeData[] | undefined) ?? [];
 
 const id = () => props.node[props.valueKey];
 const label = () => String(props.node[props.textKey] ?? '');
@@ -51,18 +52,18 @@ const nodeClass = () => ({
 
 const onClick = () => {
     if (!props.enable || isDisabled()) return;
-    emit('select', id() as any, props.node as any);
+    emit('select', id() as TreeNodeId, props.node);
 };
 
 const onToggle = (e: Event) => {
     e.stopPropagation();
-    emit('toggle', id() as any);
+    emit('toggle', id() as TreeNodeId);
 };
 
 const onDragStart = (e: DragEvent) => {
     if (!props.draggable || !props.enable) return;
     e.stopPropagation();
-    emit('dragStart', id() as any);
+    emit('dragStart', id() as TreeNodeId);
     if (e.dataTransfer) {
         e.dataTransfer.effectAllowed = 'move';
         e.dataTransfer.setData('text/plain', String(id()));
@@ -73,7 +74,7 @@ const onDrop = (e: DragEvent) => {
     if (!props.draggable) return;
     e.preventDefault();
     e.stopPropagation();
-    emit('drop', id() as any);
+    emit('drop', id() as TreeNodeId);
 };
 
 const onDragOver = (e: DragEvent) => {
@@ -128,10 +129,10 @@ const onDragOver = (e: DragEvent) => {
                 :selected-ids="selectedIds"
                 :text-key="textKey"
                 :value-key="valueKey"
-                @drop="(nid) => $emit('drop', nid as any)"
-                @select="(nid, n) => $emit('select', nid as any, n as any)"
-                @toggle="(nid) => $emit('toggle', nid as any)"
-                @drag-start="(nid) => $emit('dragStart', nid as any)"
+                @drop="(nid) => $emit('drop', nid)"
+                @select="(nid, n) => $emit('select', nid, n)"
+                @toggle="(nid) => $emit('toggle', nid)"
+                @drag-start="(nid) => $emit('dragStart', nid)"
             />
         </ul>
     </li>

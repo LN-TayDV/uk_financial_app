@@ -1,32 +1,33 @@
 import {GRID_MAX_WIDTH_CHAR, resolveGridScrollGutterPx} from '../../grid/grid-constants';
-import {TREE_EXPANDER_PX, TREE_GRID_CELL_PAD_X, TREE_INDENT_PX,} from './tree-constants';
+import {TREE_EXPANDER_PX, TREE_GRID_CELL_PAD_X, TREE_INDENT_PX} from './tree-constants';
+import type {TreeNodeData} from './tree-types';
 
-/** TreeGrid treeColContentLength  Edepth めEchar 換算！E7�E�E*/
+/** TreeGrid treeColContentLength — depth × char width (7px/char) */
 export const treeDepthExtraChars = (depth: number, flatTextAlign = false): number => {
     if (flatTextAlign) return Math.ceil(TREE_EXPANDER_PX / 7);
     return Math.ceil((depth * TREE_INDENT_PX + TREE_EXPANDER_PX) / 7);
 };
 
-/** TreeGrid treeColumnWidthFromLength と同一 */
+/** TreeGrid treeColumnWidthFromLength — cùng logic base.web */
 export function treeColumnWidthFromLength(length: number, addScroll = false): number {
     let w = length * GRID_MAX_WIDTH_CHAR + TREE_GRID_CELL_PAD_X;
     if (addScroll) w += resolveGridScrollGutterPx();
     return w;
 }
 
-export type TreeWidthRow = { text: string; depth: number };
+export type TreeWidthRow = {text: string; depth: number};
 
-/** 全ノ�Eドを走査  E展開状態に依存しなぁE*/
+/** Duyệt tất cả node — phụ thuộc trạng thái expanded */
 export function collectTreeWidthRows(
-    nodes: Record<string, any>[],
+    nodes: TreeNodeData[],
     textKey: string,
     childKey: string,
 ): TreeWidthRow[] {
     const rows: TreeWidthRow[] = [];
-    const walk = (list: Record<string, any>[], depth: number) => {
+    const walk = (list: TreeNodeData[], depth: number) => {
         for (const node of list) {
             rows.push({text: String(node[textKey] ?? ''), depth});
-            const children = node[childKey] as Record<string, any>[] | undefined;
+            const children = node[childKey] as TreeNodeData[] | undefined;
             if (children?.length) walk(children, depth + 1);
         }
     };
@@ -34,7 +35,7 @@ export function collectTreeWidthRows(
     return rows;
 }
 
-/** TreeGrid 列幁E���Eと同型  EheaderText は TreeGrid ヘッダー相彁E*/
+/** Tính độ dài content cho TreeGrid column */
 export function computeTreeColumnContentLength(
     rows: TreeWidthRow[],
     headerText = '',
@@ -45,20 +46,20 @@ export function computeTreeColumnContentLength(
     for (const {text, depth} of rows) {
         maxLen = Math.max(maxLen, text.length + treeDepthExtraChars(depth, flatTextAlign));
     }
-    // ヘッダー省略防止  E等幁E��算と実フォント幁E�E差めE1 斁E���E吸叁E
+    // Luôn đủ cho header
     if (headerText.length > 0) {
         maxLen = Math.max(maxLen, headerText.length + 1);
     }
     return maxLen;
 }
 
-/** igTree シェル幁E ETreeGrid 1 列目と同じロジチE�� */
+/** Tính igTree shell width — cùng logic TreeGrid column 1 */
 export function computeIgTreeShellWidthFromData(
-    nodes: Record<string, any>[],
+    nodes: TreeNodeData[],
     textKey: string,
     childKey: string,
     flatTextAlign = false,
-    options?: { headerText?: string; addScrollGutter?: boolean; maxContentLength?: number },
+    options?: {headerText?: string; addScrollGutter?: boolean; maxContentLength?: number},
 ): number {
     const rows = collectTreeWidthRows(nodes, textKey, childKey);
     let len = computeTreeColumnContentLength(

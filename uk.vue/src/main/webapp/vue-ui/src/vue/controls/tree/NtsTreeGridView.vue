@@ -1,10 +1,7 @@
 <script lang="ts" setup>
 /**
-
- * treegrid-ko-ext ntsTreeGridView ? nts-treegridview + formatColumns checkbox + chi?u cao hang 30px
-
+ * treegrid-ko-ext ntsTreeGridView — nts-treegridview + formatColumns checkbox + chiều cao hàng 30px
  */
-
 import {computed, nextTick, ref, watch} from 'vue';
 
 import NtsCheckbox from '../forms/NtsCheckbox.vue';
@@ -16,7 +13,7 @@ import {randomId} from '../../../util/browser';
 import {viLocale} from '@/locale/vi';
 
 import {TREE_GRID_HEADER_HEIGHT, TREE_INDENT_PX} from './tree-constants';
-import {collectTreeWidthRows, computeTreeColumnContentLength, treeColumnWidthFromLength,} from './tree-measure';
+import {collectTreeWidthRows, computeTreeColumnContentLength, treeColumnWidthFromLength} from './tree-measure';
 import {resolveGttShellHeightPx, resolveGttShellWidthStyle} from '../../grid/gtt-shell-size';
 
 import {createTreeGridApi} from './tree-grid-api';
@@ -35,6 +32,7 @@ import {
     setTreeCellValue,
     type TreeGridFormatColumnInput,
 } from './tree-grid-format-columns';
+import type {TreeNodeData, TreeNodeId} from './tree-types';
 
 defineOptions({name: 'NtsTreeGridView'});
 
@@ -42,56 +40,35 @@ type TreeGridColumn = GridColumn & TreeGridFormatColumnInput;
 
 const props = withDefaults(
     defineProps<{
-
-        dataSource?: Record<string, any>[];
-
+        dataSource?: TreeNodeData[];
         columns?: TreeGridColumn[];
-
         primaryKey?: string;
-
         childDataKey?: string;
-
-        modelValue?: any;
-
+        modelValue?: TreeNodeId;
         height?: number;
-
         width?: number | string;
-
-        /** KO rows ? chi?u cao = rows �~ 30 + header 30 */
-
+        /** KO rows — chiều cao = rows × 30 + header 30 */
         rows?: number;
-
         initialExpandDepth?: number;
-
-        /** �ȗ��Z�� hover tooltip */
+        /** Hiển thị hover tooltip */
         enableTooltip?: boolean;
-
     }>(),
-
     {dataSource: () => [], childDataKey: 'children', initialExpandDepth: 0, enableTooltip: true},
 );
 
 const emit = defineEmits<{
-
-    'update:modelValue': [value: any];
-
-    'update:dataSource': [rows: Record<string, any>[]];
-
-    checkboxChanging: [payload: { value: boolean; rowId: any; column: string }];
-
+    'update:modelValue': [value: TreeNodeId];
+    'update:dataSource': [rows: TreeNodeData[]];
+    checkboxChanging: [payload: {value: boolean; rowId: TreeNodeId; column: string}];
 }>();
 
 const pk = () => props.primaryKey ?? 'code';
-
 const ck = () => props.childDataKey;
-
 const gridUniq = randomId();
 
-const rootRef = ref<any>(null);
-
-const dataOverride = ref<Record<string, any>[] | null>(null);
-
-const disabledIds = ref(new Set<any>());
+const rootRef = ref<HTMLElement | null>(null);
+const dataOverride = ref<TreeNodeData[] | null>(null);
+const disabledIds = ref(new Set<TreeNodeId>());
 
 const formattedCols = ref(formatTreeGridColumns(props.columns ?? [{
     key: 'name',
@@ -147,79 +124,52 @@ const flatRows = computed(() =>
     }),
 );
 
-const commitSource = (source: Record<string, any>[]) => {
-
+const commitSource = (source: TreeNodeData[]) => {
     dataOverride.value = [...source];
-
-    emit('update:dataSource', source as any);
-
+    emit('update:dataSource', source);
 };
 
 const onCheckboxChange = (row: FlatRow, col: TreeGridColumn, checked: boolean) => {
-
     if (disabledIds.value.has(row._id)) return;
 
-    const source = JSON.parse(JSON.stringify(effectiveDataSource.value)) as Record<string, any>[];
+    const source = JSON.parse(JSON.stringify(effectiveDataSource.value)) as TreeNodeData[];
 
     setTreeCellValue(source, row._id, col.key, checked, pk(), ck());
 
     if (col._parentCompute !== false) {
-
         const node = findTreeNode(source, row._id, pk(), ck());
-
         if (node) {
-
             propagateCheckboxDown(
-                node[ck()] as Record<string, any>[] | undefined,
-
+                node[ck()] as TreeNodeData[] | undefined,
                 col.key,
-
                 checked,
-
                 ck(),
             );
-
         }
-
         applyParentComputeUp(source, row._id, col.key, pk(), ck());
-
     }
 
     commitSource(source);
-
-    emit('checkboxChanging', {value: checked, rowId: row._id, column: col.key} as any);
-
+    emit('checkboxChanging', {value: checked, rowId: row._id, column: col.key});
     rootRef.value?.dispatchEvent(new CustomEvent('cellChanging'));
-
 };
 
 const treeGridApi = createTreeGridApi({
-
-    getDataSource: () => JSON.parse(JSON.stringify(effectiveDataSource.value)) as Record<string, any>[],
-
+    getDataSource: () => JSON.parse(JSON.stringify(effectiveDataSource.value)) as TreeNodeData[],
     setDataSource: (rows) => commitSource(rows),
-
     getSelected: () => props.modelValue,
-
-    setSelected: (id) => emit('update:modelValue', id as any),
-
+    setSelected: (id) => emit('update:modelValue', id),
     valueKey: pk,
-
     expandedIds,
-
 });
 
-function formatColumns(columns: TreeGridFormatColumnInput[], _features?: any) {
-
+function formatColumns(columns: TreeGridFormatColumnInput[]) {
     formattedCols.value = formatTreeGridColumns(columns, gridUniq);
-
     return formattedCols.value;
-
 }
 
-function disableRows(rowIds: any): void {
-
-    const ids = Array.isArray(rowIds) ? rowIds : rowIds == null ? [] : [rowIds];
+function disableRows(rowIds: unknown): void {
+    const ids = Array.isArray(rowIds) ? rowIds as TreeNodeId[] : rowIds == null ? [] : [rowIds as TreeNodeId];
 
     const next = new Set(disabledIds.value);
 
@@ -229,9 +179,8 @@ function disableRows(rowIds: any): void {
 
 }
 
-function enableRows(rowIds: any): void {
-
-    const ids = Array.isArray(rowIds) ? rowIds : rowIds == null ? [] : [rowIds];
+function enableRows(rowIds: unknown): void {
+    const ids = Array.isArray(rowIds) ? rowIds as TreeNodeId[] : rowIds == null ? [] : [rowIds as TreeNodeId];
 
     const next = new Set(disabledIds.value);
 
@@ -241,42 +190,24 @@ function enableRows(rowIds: any): void {
 
 }
 
-function ntsTreeView(action: string, param?: any, param2?: any): any {
-
+function ntsTreeView(action: string, param?: unknown, _param2?: unknown): unknown {
     switch (action) {
-
         case 'formatColumns':
-
-            return formatColumns(param as TreeGridFormatColumnInput[], param2);
-
+            return formatColumns(param as TreeGridFormatColumnInput[]);
         case 'disableRows':
-
             disableRows(param);
-
             return undefined;
-
         case 'enableRows':
-
             enableRows(param);
-
             return undefined;
-
         case 'getSelected':
-
             return props.modelValue;
-
         case 'setSelected':
-
-            emit('update:modelValue', param as any);
-
+            emit('update:modelValue', param as TreeNodeId);
             return undefined;
-
         default:
-
             return undefined;
-
     }
-
 }
 
 defineExpose({...treeGridApi, formatColumns, disableRows, enableRows, ntsTreeView});
@@ -469,7 +400,7 @@ const checkboxColStyle = (col: TreeGridFormatColumnInput) => {
 const onRowClick = (row: FlatRow, e: MouseEvent) => {
     const target = e.target as HTMLElement | null;
     if (target?.closest('.tree-checkbox-cell, label.ntsCheckBox, .tree-expander')) return;
-    emit('update:modelValue', row[pk()] as any);
+    emit('update:modelValue', row[pk()] as TreeNodeId);
 };
 
 const isRowSelected = (row: FlatRow) => props.modelValue === row[pk()];

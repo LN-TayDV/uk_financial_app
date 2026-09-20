@@ -1,32 +1,33 @@
 /**
- * treegrid-jquery-ext ntsTreeGrid ? imperative API
+ * treegrid-jquery-ext ntsTreeGrid — imperative API
  */
 import type {Ref} from 'vue';
+import type {TreeNodeData, TreeNodeId} from './tree-types';
 
 export interface TreeGridApiOptions {
-    getDataSource: () => Record<string, any>[];
-    setDataSource: (rows: Record<string, any>[]) => void;
-    getSelected: () => any;
-    setSelected: (id: any) => void;
+    getDataSource: () => TreeNodeData[];
+    setDataSource: (rows: TreeNodeData[]) => void;
+    getSelected: () => TreeNodeId | TreeNodeId[] | undefined;
+    setSelected: (id: TreeNodeId | TreeNodeId[]) => void;
     valueKey: () => string;
-    expandedIds: Ref<Set<any>>;
+    expandedIds: Ref<Set<TreeNodeId>>;
 }
 
 export function createTreeGridApi(opts: TreeGridApiOptions) {
-    function getDataSource(): Record<string, any>[] {
+    function getDataSource(): TreeNodeData[] {
         return opts.getDataSource();
     }
 
-    function setDataSource(sources: Record<string, any>[]) {
+    function setDataSource(sources: TreeNodeData[]): void {
         if (sources == null) return;
         opts.setDataSource(sources);
     }
 
-    function getSelected(): any {
+    function getSelected(): TreeNodeId | TreeNodeId[] | undefined {
         return opts.getSelected();
     }
 
-    function setSelected(value: any): void {
+    function setSelected(value: TreeNodeId | TreeNodeId[]): void {
         opts.setSelected(value);
         if (value != null && !Array.isArray(value)) {
             const next = new Set(opts.expandedIds.value);
@@ -35,17 +36,17 @@ export function createTreeGridApi(opts: TreeGridApiOptions) {
         }
     }
 
-    function ntsTreeGrid(action: string, param?: any): any {
+    function ntsTreeGrid(action: string, param?: unknown): unknown {
         switch (action) {
             case 'getDataSource':
                 return getDataSource();
             case 'setDataSource':
-                setDataSource(param as Record<string, any>[]);
+                setDataSource(param as TreeNodeData[]);
                 return undefined;
             case 'getSelected':
                 return getSelected();
             case 'setSelected':
-                setSelected(param);
+                setSelected(param as TreeNodeId);
                 return undefined;
             default:
                 return undefined;

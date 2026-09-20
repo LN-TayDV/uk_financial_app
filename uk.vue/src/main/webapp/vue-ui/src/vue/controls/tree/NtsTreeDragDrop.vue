@@ -1,36 +1,37 @@
 <script lang="ts" setup>
 /**
- * tree-ko-ext ntsTreeDragAndDrop  Eig-tree-background + DnD + ROW_HEIGHT 30px
+ * tree-ko-ext ntsTreeDragAndDrop — ig-tree-background + DnD + ROW_HEIGHT 30px
  */
 import {ref} from 'vue';
 import NtsTreeView from './NtsTreeView.vue';
+import type {TreeNodeData, TreeNodeId} from './tree-types';
 
 defineOptions({name: 'NtsTreeDragDrop'});
 
 const props = withDefaults(
     defineProps<{
-        dataSource?: Record<string, any>[];
+        dataSource?: TreeNodeData[];
         primaryKey?: string;
         optionsText?: string;
         primaryText?: string;
         childDataKey?: string;
-        modelValue?: any;
+        modelValue?: TreeNodeId;
         enable?: boolean;
         height?: number;
         width?: number | string;
-        /** KO rows  Echiều cao = rows ÁE30 */
+        /** KO rows — chiều cao = rows × 30 */
         rows?: number;
         initialExpandDepth?: number;
-        /** 全行テキスト左揁E���E�既定�E階層インチE��トあり！E*/
+        /** Tất cả text căn trái — không có indent cho hierarchy */
         flatTextAlign?: boolean;
     }>(),
     {enable: true, flatTextAlign: false},
 );
 
 const emit = defineEmits<{
-    'update:modelValue': [value: any];
-    'update:dataSource': [rows: Record<string, any>[]];
-    nodeMoved: [payload: { nodeId: any; targetId: any }];
+    'update:modelValue': [value: TreeNodeId];
+    'update:dataSource': [rows: TreeNodeData[]];
+    nodeMoved: [payload: {nodeId: TreeNodeId; targetId: TreeNodeId}];
     sourcechanging: [];
 }>();
 
@@ -41,11 +42,11 @@ defineExpose(
         {},
         {
             get(_target, prop: string) {
-                return (...args: any[]) => {
-                    const api = treeRef.value as Record<string, any> | null;
+                return (...args: unknown[]) => {
+                    const api = treeRef.value as Record<string, unknown> | null;
                     const fn = api?.[prop];
                     if (typeof fn === 'function') {
-                        return (fn as (...a: any[]) => any).apply(api, args);
+                        return (fn as (...a: unknown[]) => unknown).apply(api, args);
                     }
                     return fn;
                 };
@@ -72,9 +73,9 @@ defineExpose(
         class="nts-tree-dnd"
         draggable
         @sourcechanging="emit('sourcechanging')"
-        @update:model-value="emit('update:modelValue', $event as any)"
-        @update:data-source="emit('update:dataSource', $event as any)"
-        @selection-change="emit('update:modelValue', $event as any)"
-        @node-moved="emit('nodeMoved', $event as any)"
+        @update:model-value="emit('update:modelValue', $event)"
+        @update:data-source="emit('update:dataSource', $event)"
+        @selection-change="emit('update:modelValue', $event as TreeNodeId)"
+        @node-moved="emit('nodeMoved', $event)"
     />
 </template>

@@ -2,6 +2,7 @@
  * formatColumns tree grid — cột checkbox (port treeview-jquery-ext)
  */
 import {randomId} from '../../../util/browser';
+import type {TreeNodeData, TreeNodeId} from './tree-types';
 
 export interface TreeGridFormatColumnInput {
     key: string;
@@ -11,9 +12,9 @@ export interface TreeGridFormatColumnInput {
     showHeaderCheckbox?: boolean;
     parentCompute?: boolean;
     hidden?: boolean;
-    formatter?: any;
+    formatter?: (value: unknown, row: TreeNodeData) => string;
 
-    [key: string]: any;
+    [key: string]: unknown;
 }
 
 export function isCheckboxColumn(col: TreeGridFormatColumnInput): boolean {
@@ -24,7 +25,7 @@ export function isCheckboxColumn(col: TreeGridFormatColumnInput): boolean {
 export function formatTreeGridColumns(
     columns: TreeGridFormatColumnInput[],
     gridUniqId?: string,
-): Array<TreeGridFormatColumnInput & { _isCheckbox?: true; _controlPrefix?: string; _parentCompute?: boolean }> {
+): Array<TreeGridFormatColumnInput & {_isCheckbox?: true; _controlPrefix?: string; _parentCompute?: boolean}> {
     const uniq = gridUniqId ?? randomId();
     return columns.map((colO) => {
         const col = {...colO};
@@ -42,38 +43,38 @@ export function formatTreeGridColumns(
 }
 
 export function flatTreeRows(
-    list: Record<string, any>[],
+    list: TreeNodeData[],
     childKey: string,
-    out: Record<string, any>[] = [],
-): Record<string, any>[] {
+    out: TreeNodeData[] = [],
+): TreeNodeData[] {
     for (const n of list) {
         out.push(n);
-        const ch = (n[childKey] as Record<string, any>[] | undefined) ?? [];
-        if (ch.length) flatTreeRows(ch, childKey, out);
+        const ch = n[childKey] as TreeNodeData[] | undefined;
+        if (ch?.length) flatTreeRows(ch, childKey, out);
     }
     return out;
 }
 
 export function findTreeNode(
-    list: Record<string, any>[],
-    id: any,
+    list: TreeNodeData[],
+    id: TreeNodeId,
     pk: string,
     childKey: string,
-): Record<string, any> | null {
+): TreeNodeData | null {
     for (const n of list) {
         if (n[pk] === id) return n;
-        const ch = (n[childKey] as Record<string, any>[] | undefined) ?? [];
-        const found = findTreeNode(ch, id, pk, childKey);
+        const ch = n[childKey] as TreeNodeData[] | undefined;
+        const found = ch?.length ? findTreeNode(ch, id, pk, childKey) : null;
         if (found) return found;
     }
     return null;
 }
 
 export function setTreeCellValue(
-    source: Record<string, any>[],
-    rowId: any,
+    source: TreeNodeData[],
+    rowId: TreeNodeId,
     columnKey: string,
-    value: any,
+    value: unknown,
     pk: string,
     childKey: string,
 ): void {
@@ -81,20 +82,20 @@ export function setTreeCellValue(
     if (node) node[columnKey] = value;
 }
 
-/** Con ??u on thi cha c?ng on (t??ng ???ng treeview-jquery-ext checkChildSiblings) */
+/** Con đã check thì cha cũng check (tương đương treeview-jquery-ext checkChildSiblings) */
 export function allChildrenChecked(
-    node: Record<string, any>,
+    node: TreeNodeData,
     columnKey: string,
     childKey: string,
 ): boolean {
-    const ch = (node[childKey] as Record<string, any>[] | undefined) ?? [];
-    if (!ch.length) return Boolean(node[columnKey]);
+    const ch = node[childKey] as TreeNodeData[] | undefined;
+    if (!ch?.length) return Boolean(node[columnKey]);
     return ch.every((c) => Boolean(c[columnKey]));
 }
 
-/** treeview-jquery-ext updateX ? lan gia tr? cha xu?ng con chau */
+/** treeview-jquery-ext updateX — lan truyền giá trị cha xuống con cháu */
 export function propagateCheckboxDown(
-    children: Record<string, any>[] | undefined,
+    children: TreeNodeData[] | undefined,
     columnKey: string,
     value: boolean,
     childKey: string,
@@ -102,33 +103,33 @@ export function propagateCheckboxDown(
     if (!children?.length) return;
     for (const child of children) {
         child[columnKey] = value;
-        const nested = (child[childKey] as Record<string, any>[] | undefined) ?? [];
+        const nested = child[childKey] as TreeNodeData[] | undefined;
         propagateCheckboxDown(nested, columnKey, value, childKey);
     }
 }
 
-/** Ph?n anh parentCompute len cha (t??ng ???ng checkSiblings) */
+/** Phản ánh parentCompute lên cha (tương đương checkSiblings) */
 export function applyParentComputeUp(
-    source: Record<string, any>[],
-    rowId: any,
+    source: TreeNodeData[],
+    rowId: TreeNodeId,
     columnKey: string,
     pk: string,
     childKey: string,
 ): void {
-    const walk = (list: Record<string, any>[]): boolean => {
+    const walk = (list: TreeNodeData[]): boolean => {
         for (const node of list) {
-            const ch = (node[childKey] as Record<string, any>[] | undefined) ?? [];
-            if (!ch.length) continue;
+            const ch = node[childKey] as TreeNodeData[] | undefined;
+            if (!ch?.length) continue;
 
             if (ch.some((c) => c[pk] === rowId)) {
                 node[columnKey] = allChildrenChecked(node, columnKey, childKey);
-                applyParentComputeUp(source, node[pk], columnKey, pk, childKey);
+                applyParentComputeUp(source, node[pk] as TreeNodeId, columnKey, pk, childKey);
                 return true;
             }
 
             if (walk(ch)) {
                 node[columnKey] = allChildrenChecked(node, columnKey, childKey);
-                applyParentComputeUp(source, node[pk], columnKey, pk, childKey);
+                applyParentComputeUp(source, node[pk] as TreeNodeId, columnKey, pk, childKey);
                 return true;
             }
         }
@@ -138,17 +139,17 @@ export function applyParentComputeUp(
 }
 
 export function buildExpandedIdsFromDepth(
-    rows: Record<string, any>[],
+    rows: TreeNodeData[],
     childKey: string,
     pk: string,
     maxDepth: number,
     depth = 0,
-    out = new Set<any>(),
-): Set<any> {
+    out = new Set<TreeNodeId>(),
+): Set<TreeNodeId> {
     for (const row of rows) {
-        const rowId = row[pk];
-        const ch = (row[childKey] as Record<string, any>[] | undefined) ?? [];
-        if (ch.length && depth < maxDepth) {
+        const rowId = row[pk] as TreeNodeId;
+        const ch = row[childKey] as TreeNodeData[] | undefined;
+        if (ch?.length && depth < maxDepth) {
             out.add(rowId);
             buildExpandedIdsFromDepth(ch, childKey, pk, maxDepth, depth + 1, out);
         }

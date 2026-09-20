@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 /**
- * tree-ko-ext / igTree ? ig-tree-background + ROW_HEIGHT 30px
+ * tree-ko-ext / igTree — ig-tree-background + ROW_HEIGHT 30px
  */
 import {computed, nextTick, onMounted, ref, watch} from 'vue';
 import NtsTreeNode from './NtsTreeNode.vue';
@@ -11,34 +11,38 @@ import {createTreeDragApi} from './tree-drag-api';
 import {TREE_DEFAULT_TEXT_LENGTH} from './tree-constants';
 import OverflowTooltipHost from '../../shared/OverflowTooltipHost.vue';
 import {useOverflowTooltip} from '../../shared/useOverflowTooltip';
+import type {TreeNodeData, TreeNodeId} from './tree-types';
 
 defineOptions({name: 'NtsTreeView'});
 
+/** Re-export for external use */
+export type {TreeNodeData, TreeNodeId} from './tree-types';
+
 const props = withDefaults(
     defineProps<{
-        dataSource?: Record<string, any>[];
-        options?: Record<string, any>[];
+        dataSource?: TreeNodeData[];
+        options?: TreeNodeData[];
         primaryKey?: string;
         optionsValue?: string;
         primaryText?: string;
         optionsText?: string;
         childDataKey?: string;
         optionsChild?: string;
-        modelValue?: any | any[];
-        selectedValues?: any[];
+        modelValue?: string | number | (string | number)[];
+        selectedValues?: (string | number)[];
         multiple?: boolean;
         height?: number | string;
         width?: number | string;
-        /** KO rows ? chi?u cao = rows ?~ TREE_ROW_HEIGHT */
+        /** KO rows — chiều cao = rows × TREE_ROW_HEIGHT */
         rows?: number;
         enable?: boolean;
         initialExpandDepth?: number;
         draggable?: boolean;
-        /** Tree DnD ? ?K?w?C???f???g?????e?L?X?g?????? */
+        /** Tree DnD — flat text alignment */
         flatTextAlign?: boolean;
-        /** ???????????i???????j? ??? + tooltip ?p */
+        /** Giới hạn độ dài text + tooltip */
         length?: number;
-        /** ??????x?? hover tooltip */
+        /** Hiển thị hover tooltip */
         enableTooltip?: boolean;
     }>(),
     {
@@ -54,10 +58,10 @@ const props = withDefaults(
 );
 
 const emit = defineEmits<{
-    'update:modelValue': [value: any | any[]];
-    'update:dataSource': [rows: Record<string, any>[]];
-    selectionChange: [value: any | any[]];
-    nodeMoved: [payload: { nodeId: any; targetId: any }];
+    'update:modelValue': [value: string | number | (string | number)[]];
+    'update:dataSource': [rows: TreeNodeData[]];
+    selectionChange: [value: string | number | (string | number)[]];
+    nodeMoved: [payload: { nodeId: string | number; targetId: string | number }];
     sourcechanging: [];
 }>();
 
@@ -68,27 +72,28 @@ const childKey = () => props.childDataKey ?? props.optionsChild ?? 'children';
 
 const useFlatTextAlign = computed(() => !!props.flatTextAlign);
 
-const expandedIds = ref(new Set<any>());
-const disabledIds = ref(new Set<any>());
+const expandedIds = ref(new Set<string | number>());
+const disabledIds = ref(new Set<string | number>());
 const dragId = ref<unknown>(null);
 const rootRef = ref<HTMLElement | null>(null);
-const localNodes = ref<Record<string, any>[]>([]);
-/** DOM ?????? ? max-content ??????? ul/li ???e????????L???????? */
+const localNodes = ref<TreeNodeData[]>([]);
+/** DOM wrapper — max-content cho ul/li tree content width */
 const contentWidthPx = ref<number | null>(null);
 
 watch(
     () => nodes.value,
     (v) => {
-        localNodes.value = JSON.parse(JSON.stringify(v ?? [])) as Record<string, any>[];
+        localNodes.value = JSON.parse(JSON.stringify(v ?? [])) as TreeNodeData[];
     },
     {immediate: true, deep: true},
 );
 
-const expandDepth = (list: Record<string, any>[], depth: number, current = 0) => {
+const expandDepth = (list: TreeNodeData[], depth: number, current = 0) => {
     if (current >= depth) return;
     for (const n of list) {
-        expandedIds.value.add(n[valueKey()]);
-        const ch = n[childKey()] as Record<string, any>[] | undefined;
+        const key = n[valueKey()];
+        if (key !== undefined) expandedIds.value.add(key as string | number);
+        const ch = n[childKey()] as TreeNodeData[] | undefined;
         if (ch?.length) expandDepth(ch, depth, current + 1);
     }
 };
@@ -106,10 +111,10 @@ const selectedSet = computed(() => {
     const v = props.modelValue ?? props.selectedValues;
     if (Array.isArray(v)) return new Set(v);
     if (v != null) return new Set([v]);
-    return new Set<any>();
+    return new Set<string | number>();
 });
 
-/** TreeGrid ????????? ? ?f?[?^?S???E?W?J/?I????????? */
+/** TreeGrid — resize observer cho tree content width */
 const lockContentWidth = () => {
     if (props.width != null && props.width !== '') {
         contentWidthPx.value = null;
@@ -185,7 +190,7 @@ const shellStyle = computed(() => {
     return style;
 });
 
-/** ?g?????X?N???[?? ? ?O?g?? overflow:hidden?A???? .ui-igtree-scrollbody ??X?N???[?? */
+/** Scroll container — overflow hidden để TreeGrid content không bị crop */
 const scrollStyle = computed(() => {
     const fixed = hasFixedScrollHeight.value;
     const style: Record<string, string> = {
@@ -199,42 +204,43 @@ const scrollStyle = computed(() => {
     return style;
 });
 
-const onSelect = (id: any) => {
+const onSelect = (id: TreeNodeId) => {
     if (!props.enable || disabledIds.value.has(id)) return;
     if (props.multiple) {
         const list = [...selectedSet.value];
         const idx = list.indexOf(id);
         if (idx >= 0) list.splice(idx, 1);
         else list.push(id);
-        emit('update:modelValue', list as any);
-        emit('selectionChange', list as any);
+        emit('update:modelValue', list);
+        emit('selectionChange', list);
     } else {
-        emit('update:modelValue', id as any);
-        emit('selectionChange', id as any);
+        emit('update:modelValue', id);
+        emit('selectionChange', id);
     }
 };
 
-const onToggle = (id: any) => {
+const onToggle = (id: TreeNodeId) => {
     const s = new Set(expandedIds.value);
     if (s.has(id)) s.delete(id);
     else s.add(id);
     expandedIds.value = s;
 };
 
-const onDragStart = (id: any) => {
+const onDragStart = (id: TreeNodeId) => {
     if (!props.draggable || !props.enable) return;
     dragId.value = id;
 };
 
-const onDrop = (targetId: any) => {
+const onDrop = (targetId: TreeNodeId) => {
     if (dragId.value == null || dragId.value === targetId) return;
-    emit('nodeMoved', {nodeId: dragId.value, targetId} as any);
+    emit('nodeMoved', {nodeId: dragId.value, targetId});
     dragId.value = null;
 };
 
 const deselectAll = () => {
-    emit('update:modelValue', props.multiple ? [] : '' as any);
-    emit('selectionChange', props.multiple ? [] : '' as any);
+    const empty: TreeNodeId[] = [];
+    emit('update:modelValue', props.multiple ? empty : ('' as unknown as TreeNodeId));
+    emit('selectionChange', props.multiple ? empty : ('' as unknown as TreeNodeId));
 };
 
 const treeApi = createTreeViewApi({
@@ -255,7 +261,7 @@ const dragApi = createTreeDragApi({
     getNodes: () => localNodes.value,
     setNodes: (rows) => {
         localNodes.value = rows;
-        emit('update:dataSource', rows as any);
+        emit('update:dataSource', rows);
         emit('sourcechanging');
     },
     valueKey,

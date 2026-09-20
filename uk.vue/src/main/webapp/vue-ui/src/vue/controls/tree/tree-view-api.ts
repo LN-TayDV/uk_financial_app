@@ -1,31 +1,32 @@
 /**
- * treeview-jquery-ext / ntsTreeDrag ? imperative API
+ * treeview-jquery-ext / ntsTreeDrag — imperative API
  */
 import type {Ref} from 'vue';
+import type {TreeNodeData, TreeNodeId} from './tree-types';
 
 export interface TreeViewApiOptions {
-    nodes: Ref<Record<string, any>[]>;
+    nodes: Ref<TreeNodeData[]>;
     valueKey: () => string;
     childKey: () => string;
-    selectedSet: Ref<Set<any>>;
-    expandedIds: Ref<Set<any>>;
-    disabledIds: Ref<Set<any>>;
+    selectedSet: Ref<Set<TreeNodeId>>;
+    expandedIds: Ref<Set<TreeNodeId>>;
+    disabledIds: Ref<Set<TreeNodeId>>;
     multiple: () => boolean;
     enable: () => boolean;
-    onSelect: (id: any) => void;
+    onSelect: (id: TreeNodeId) => void;
     onDeselectAll: () => void;
-    rootRef: Ref<any>;
+    rootRef: Ref<HTMLElement | null>;
 }
 
 function flattenTree(
-    list: Record<string, any>[],
+    list: TreeNodeData[],
     childKey: string,
     valueKey: string,
-    out: Record<string, any>[] = [],
-): Record<string, any>[] {
+    out: TreeNodeData[] = [],
+): TreeNodeData[] {
     for (const n of list) {
         out.push(n);
-        const ch = n[childKey] as Record<string, any>[] | undefined;
+        const ch = n[childKey] as TreeNodeData[] | undefined;
         if (ch?.length) flattenTree(ch, childKey, valueKey, out);
     }
     return out;
@@ -34,19 +35,19 @@ function flattenTree(
 export function createTreeViewApi(opts: TreeViewApiOptions) {
     const flat = () => flattenTree(opts.nodes.value, opts.childKey(), opts.valueKey());
 
-    function getSelected(): any | any[] | undefined {
+    function getSelected(): TreeNodeId | TreeNodeId[] | undefined {
         const set = opts.selectedSet.value;
         if (opts.multiple()) return [...set];
         const first = [...set][0];
         return first ?? undefined;
     }
 
-    function getSelectedID(): any {
+    function getSelectedID(): TreeNodeId | undefined {
         const s = getSelected();
         return Array.isArray(s) ? s[0] : s;
     }
 
-    function setSelected(id: any | any[]): void {
+    function setSelected(id: TreeNodeId | TreeNodeId[]): void {
         if (!opts.enable()) return;
         if (Array.isArray(id)) {
             for (const v of id) opts.onSelect(v);
@@ -63,38 +64,38 @@ export function createTreeViewApi(opts: TreeViewApiOptions) {
         const id = getSelectedID();
         if (id == null) return;
         const root = opts.rootRef.value;
-        const node = root?.querySelector(`[data-node-id="${String(id)}"]`) as any;
+        const node = root?.querySelector(`[data-node-id="${String(id)}"]`) as HTMLElement | null;
         node?.scrollIntoView({block: 'nearest'});
     }
 
-    function expandToNode(id: any): void {
+    function expandToNode(id: TreeNodeId): void {
         opts.expandedIds.value.add(id);
         virtualScrollTo('0px');
     }
 
-    function normalizeIds(ids: any): any[] {
+    function normalizeIds(ids: unknown): TreeNodeId[] {
         if (ids == null) return [];
-        return Array.isArray(ids) ? ids : [ids];
+        return Array.isArray(ids) ? ids as TreeNodeId[] : [ids as TreeNodeId];
     }
 
-    function disableRows(rowIds: any): void {
+    function disableRows(rowIds: unknown): void {
         const next = new Set(opts.disabledIds.value);
         for (const id of normalizeIds(rowIds)) next.add(id);
         opts.disabledIds.value = next;
     }
 
-    function enableRows(rowIds: any): void {
+    function enableRows(rowIds: unknown): void {
         const next = new Set(opts.disabledIds.value);
         for (const id of normalizeIds(rowIds)) next.delete(id);
         opts.disabledIds.value = next;
     }
 
-    function ntsTreeView(action: string, param?: any, _param2?: any): any {
+    function ntsTreeView(action: string, param?: unknown, _param2?: unknown): unknown {
         switch (action) {
             case 'getSelected':
                 return getSelected();
             case 'setSelected':
-                setSelected(param as unknown);
+                setSelected(param as TreeNodeId);
                 return undefined;
             case 'deselectAll':
                 deselectAll();
@@ -114,7 +115,10 @@ export function createTreeViewApi(opts: TreeViewApiOptions) {
     }
 
     function expandAll(): void {
-        for (const n of flat()) opts.expandedIds.value.add(n[opts.valueKey()]);
+        for (const n of flat()) {
+            const key = n[opts.valueKey()];
+            if (key !== undefined) opts.expandedIds.value.add(key as TreeNodeId);
+        }
     }
 
     function collapseAll(): void {
