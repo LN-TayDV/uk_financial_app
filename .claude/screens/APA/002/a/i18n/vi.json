@@ -1,30 +1,36 @@
 {
   "screenId": "APA-002",
-  "screenName": "APA-002 — Phân tích Phải trả & Lịch đến hạn",
+  "screenName": "Phải trả & Lịch đến hạn",
   "fields": {
+    "asOf": "Ngày snapshot",
     "TongPhaiTra": "Tổng phải trả",
-    "DPO": "Kỳ trả nợ BQ",
+    "DPO": "DPO",
     "TietKiemCKSom": "Tiết kiệm CK sớm",
-    "LichTuan": "Lịch tuần",
-    "days_past_due": "Quá hạn (ngày)",
-    "bucket_id": "Bucket AP"
+    "DenHan7Ngay": "Đến hạn 7 ngày",
+    "NhaCungCap": "Nhà cung cấp",
+    "HopDong": "Hợp đồng",
+    "HanThanhToan": "Hạn thanh toán",
+    "SoTien": "Số tiền",
+    "ChietKhau": "% CK sớm"
   },
   "messages": {
+    "exportSchedule": "Xuất lịch TT",
+    "addToCF02": "Đưa vào CF-02",
     "loading": "Đang tải...",
-    "error": "Đã xảy ra lỗi",
-    "noData": "Không có dữ liệu",
-    "save": "Lưu",
-    "cancel": "Hủy",
-    "delete": "Xóa",
-    "edit": "Sửa",
-    "add": "Thêm",
-    "export": "Xuất Excel",
-    "refresh": "Làm mới",
-    "search": "Tìm kiếm",
-    "filter": "Lọc",
-    "confirm": "Xác nhận",
-    "success": "Thành công",
-    "required": "Bắt buộc",
-    "invalid": "Không hợp lệ"
+    "error": "Đã xảy ra lỗi"
+  },
+  "sections": {
+    "weeklySchedule": "Lịch thanh toán tuần này",
+    "dpo24m": "DPO 24 tháng",
+    "chart": "Biểu đồ"
+  },
+  "ENUM": {
+    "BUCKET": {
+      "CURRENT": "Trong hạn",
+      "PD1_30": "1–30",
+      "PD31_60": "31–60",
+      "PD61_90": "61–90",
+      "PD90P": ">90"
+    }
   }
 }
