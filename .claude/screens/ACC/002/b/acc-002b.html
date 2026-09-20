@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ACC-002b — Nạp tiền</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --text-light: #64748b;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    .container { max-width: 500px; margin: 0 auto; padding: 24px; }
+
+    .modal-overlay { display: flex; align-items: center; justify-content: center; min-height: 100vh; background: rgba(0,0,0,0.5); }
+    .modal { background: var(--card-bg); border-radius: 12px; width: 100%; max-width: 500px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); }
+    .modal__header { padding: 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .modal__title { font-size: 18px; font-weight: 600; }
+    .modal__close { background: none; border: none; font-size: 24px; cursor: pointer; color: var(--text-light); padding: 0; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 6px; }
+    .modal__close:hover { background: var(--bg); }
+    .modal__body { padding: 20px; }
+    .modal__footer { padding: 20px; border-top: 1px solid var(--border); display: flex; gap: 12px; justify-content: flex-end; }
+
+    .form-group { margin-bottom: 20px; }
+    .form-label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 8px; color: var(--text); }
+    .form-label .required { color: var(--danger); }
+    .form-input, .form-select { width: 100%; padding: 12px 16px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; transition: border-color 0.2s; }
+    .form-input:focus, .form-select:focus { outline: none; border-color: var(--primary); }
+    .form-input:disabled { background: var(--bg); color: var(--text-light); }
+
+    .info-box { background: var(--bg); border-radius: 8px; padding: 16px; margin-top: 16px; }
+    .info-box__title { font-size: 13px; color: var(--text-light); margin-bottom: 12px; text-transform: uppercase; }
+    .info-box__row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; }
+    .info-box__row:last-child { margin-bottom: 0; }
+    .info-box__label { color: var(--text-light); }
+    .info-box__value { font-weight: 500; }
+
+    .btn { padding: 12px 24px; border-radius: 8px; font-weight: 500; cursor: pointer; border: none; font-size: 14px; transition: all 0.2s; }
+    .btn--primary { background: var(--primary); color: white; }
+    .btn--primary:hover { background: var(--primary-dark); }
+    .btn--success { background: var(--success); color: white; }
+    .btn--outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+
+    .input-group { position: relative; }
+    .input-prefix { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-light); }
+    .input-with-prefix { padding-left: 40px; }
+    .input-suffix { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--text-light); }
+
+    .amount-input { font-size: 20px; font-weight: 600; }
+
+    .copy-btn { padding: 4px 8px; background: var(--bg); border: 1px solid var(--border); border-radius: 4px; font-size: 12px; cursor: pointer; }
+    .copy-btn:hover { background: var(--border); }
+  </style>
+</head>
+<body>
+  <div class="modal-overlay">
+    <div class="modal">
+      <div class="modal__header">
+        <h2 class="modal__title">Nạp tiền</h2>
+        <button class="modal__close">&times;</button>
+      </div>
+      <div class="modal__body">
+        <!-- Account Info -->
+        <div class="form-group">
+          <label class="form-label">Tài khoản nhận</label>
+          <input type="text" class="form-input" value="1234567890 - VietinBank" disabled>
+        </div>
+
+        <!-- Amount -->
+        <div class="form-group">
+          <label class="form-label">Số tiền nạp <span class="required">*</span></label>
+          <div class="input-group">
+            <span class="input-prefix">đ</span>
+            <input type="text" class="form-input input-with-prefix amount-input" id="amountInput" placeholder="0" oninput="formatAmount()">
+          </div>
+        </div>
+
+        <!-- Payment Method -->
+        <div class="form-group">
+          <label class="form-label">Phương thức thanh toán <span class="required">*</span></label>
+          <select class="form-select" id="paymentMethod">
+            <option value="BANK_TRANSFER">Chuyển khoản ngân hàng</option>
+            <option value="CARD">Thẻ ATM</option>
+          </select>
+        </div>
+
+        <!-- Bank Transfer Info -->
+        <div class="info-box">
+          <div class="info-box__title">Thông tin chuyển khoản</div>
+          <div class="info-box__row">
+            <span class="info-box__label">Ngân hàng</span>
+            <span class="info-box__value">VietinBank</span>
+          </div>
+          <div class="info-box__row">
+            <span class="info-box__label">Số tài khoản</span>
+            <span class="info-box__value">1234567890 <button class="copy-btn" onclick="copyToClipboard('1234567890')">Copy</button></span>
+          </div>
+          <div class="info-box__row">
+            <span class="info-box__label">Tên tài khoản</span>
+            <span class="info-box__value">Công ty TNHH Đầu tư</span>
+          </div>
+          <div class="info-box__row">
+            <span class="info-box__label">Nội dung CK</span>
+            <span class="info-box__value" id="refCode">NAP_1234567890 <button class="copy-btn" onclick="copyToClipboard('NAP_1234567890')">Copy</button></span>
+          </div>
+        </div>
+
+        <!-- Note -->
+        <div style="margin-top: 16px; padding: 12px; background: #fef3c7; border-radius: 8px; font-size: 13px; color: #92400e;">
+          <strong>Lưu ý:</strong> Vui lòng ghi đúng nội dung chuyển khoản để hệ thống tự động xử lý.
+        </div>
+      </div>
+      <div class="modal__footer">
+        <button class="btn btn--outline" onclick="closeModal()">Hủy</button>
+        <button class="btn btn--success" onclick="submitDeposit()">Xác nhận nạp</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function formatAmount() {
+      const input = document.getElementById('amountInput');
+      let value = input.value.replace(/[^\d]/g, '');
+      if (value) {
+        value = parseInt(value).toLocaleString('vi-VN');
+      }
+      input.value = value;
+    }
+
+    function copyToClipboard(text) {
+      navigator.clipboard.writeText(text);
+      alert('Đã copy: ' + text);
+    }
+
+    function closeModal() {
+      alert('Đóng modal');
+    }
+
+    function submitDeposit() {
+      const amount = document.getElementById('amountInput').value;
+      if (!amount || amount === '0') {
+        alert('Vui lòng nhập số tiền');
+        return;
+      }
+      alert('Nạp tiền thành công!');
+      closeModal();
+    }
+  </script>
+</body>
+</html>
