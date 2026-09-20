@@ -29,10 +29,10 @@ const props = withDefaults(
 );
 
 const emit = defineEmits<{
-    'update:modelValue': [value: TreeNodeId | TreeNodeId[]];
-    'update:dataSource': [rows: TreeNodeData[]];
-    nodeMoved: [payload: {nodeId: TreeNodeId; targetId: TreeNodeId}];
-    sourcechanging: [];
+    (e: 'update:modelValue', value: TreeNodeId | TreeNodeId[]): void;
+    (e: 'update:dataSource', rows: TreeNodeData[]): void;
+    (e: 'nodeMoved', payload: {nodeId: TreeNodeId; targetId: TreeNodeId}): void;
+    (e: 'sourcechanging'): void;
 }>();
 
 const onNodeMoved = (payload: {nodeId: TreeNodeId; targetId: TreeNodeId}) => {

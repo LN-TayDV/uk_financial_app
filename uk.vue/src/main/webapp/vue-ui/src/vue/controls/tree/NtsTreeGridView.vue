@@ -57,9 +57,9 @@ const props = withDefaults(
 );
 
 const emit = defineEmits<{
-    'update:modelValue': [value: TreeNodeId];
-    'update:dataSource': [rows: TreeNodeData[]];
-    checkboxChanging: [payload: {value: boolean; rowId: TreeNodeId; column: string}];
+    (e: 'update:modelValue', value: TreeNodeId): void;
+    (e: 'update:dataSource', rows: TreeNodeData[]): void;
+    (e: 'checkboxChanging', payload: {value: boolean; rowId: TreeNodeId; column: string}): void;
 }>();
 
 const pk = () => props.primaryKey ?? 'code';

@@ -58,11 +58,11 @@ const props = withDefaults(
 );
 
 const emit = defineEmits<{
-    'update:modelValue': [value: string | number | (string | number)[]];
-    'update:dataSource': [rows: TreeNodeData[]];
-    selectionChange: [value: string | number | (string | number)[]];
-    nodeMoved: [payload: { nodeId: string | number; targetId: string | number }];
-    sourcechanging: [];
+    (e: 'update:modelValue', value: string | number | (string | number)[]): void;
+    (e: 'update:dataSource', rows: TreeNodeData[]): void;
+    (e: 'selectionChange', value: string | number | (string | number)[]): void;
+    (e: 'nodeMoved', payload: { nodeId: string | number; targetId: string | number }): void;
+    (e: 'sourcechanging'): void;
 }>();
 
 const nodes = computed(() => props.dataSource ?? props.options ?? []);

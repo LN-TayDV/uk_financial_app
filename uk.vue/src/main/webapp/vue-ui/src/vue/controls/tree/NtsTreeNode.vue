@@ -21,10 +21,10 @@ const props = defineProps<{
 }>();
 
 const emit = defineEmits<{
-    select: [id: TreeNodeId, node: TreeNodeData];
-    toggle: [id: TreeNodeId];
-    dragStart: [id: TreeNodeId];
-    drop: [targetId: TreeNodeId];
+    (e: 'select', id: TreeNodeId, node: TreeNodeData): void;
+    (e: 'toggle', id: TreeNodeId): void;
+    (e: 'dragStart', id: TreeNodeId): void;
+    (e: 'drop', targetId: TreeNodeId): void;
 }>();
 
 const children = () =>
@@ -129,9 +129,9 @@ const onDragOver = (e: DragEvent) => {
                 :selected-ids="selectedIds"
                 :text-key="textKey"
                 :value-key="valueKey"
-                @drop="(nid) => $emit('drop', nid)"
-                @select="(nid, n) => $emit('select', nid, n)"
-                @toggle="(nid) => $emit('toggle', nid)"
+                @drop="(nid: TreeNodeId) => $emit('drop', nid)"
+                @select="(nid: TreeNodeId, n: TreeNodeData) => $emit('select', nid, n)"
+                @toggle="(nid: TreeNodeId) => $emit('toggle', nid)"
                 @drag-start="(nid) => $emit('dragStart', nid)"
             />
         </ul>
