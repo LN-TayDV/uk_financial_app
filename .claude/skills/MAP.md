@@ -49,14 +49,12 @@
 | **U1** UI law | `fn-sceen/vue-ui-components/09-uk-fn-vue-design-constitution.md` |
 | **U1b** JSF evidence | `UniversalK-UI-Design-Constitution.md` (không apply Vue) |
 | **Screen role map** | `fn-sceen/SCREEN-ROLE-MAP.md` (`main` · `set-modal` · `tab-of` · `chrome`) |
-| UK fleet refactor | `_tools/UK-FLEET-INVENTORY.md` · `UK-FLEET-WAVE-PLAN.md` · `UK-FLEET-REFACTOR-LOG.md` |
-| Catalog | `Skill(vue-ui-components)` |
+| Catalog | `fn-sceen/vue-ui-components/README.md` |
 | Shell on-demand | `00` · `00b` · `Skill(fn-ui-stack)` |
-| Component pick | `15-component-selection-matrix.md` |
-| Fill / density / chrome | `10` · `11` · `14` |
-| Layout archetype | `13` · `Skill(fn-ui-stack)` — **sau** financial-ui type |
+| Component pick | `fn-sceen/vue-ui-components/15-component-selection-matrix.md` |
+| Fill / density / chrome | `fn-sceen/vue-ui-components/10-fill-width-layout.md` · `11` · `14` |
+| Layout archetype | `fn-sceen/vue-ui-components/13-financial-layout-systems-library.md` · `Skill(fn-ui-stack)` |
 | Enforce | `.claude/fn-uk-constitution.md` · `Skill(fn-ui-stack)` |
-| Seal SoI (AP0=0) | `fn-sceen/vue-ui-components/_tools/MASTER-SEAL-REPORT.md` |
 
 ## Lane D — Screen Agent
 

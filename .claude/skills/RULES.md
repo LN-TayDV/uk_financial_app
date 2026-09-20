@@ -18,7 +18,7 @@
 | `/fn-set` | `fn-set` | C |
 | `/fn-main` | `fn-main` | C |
 | `/fn-audit` | `fn-audit` | C (read-only) |
-| `/fn-ui` | `fn-ui` | C (group 1–2) |
+| `/fn-ui` | `fn-ui-stack` | C (group 1–2) |
 | UK CSS | `fn-uk-css` | C |
 | Formula | `fn-formula` | BE |
 | Artifacts | `.claude/fn-run/` | queue · VALIDATE · report |
@@ -30,7 +30,7 @@
 | `uk.fn/**/view/**` UI-only | **C** | **`Skill(fn-ui-stack)`** purpose/type →**U0** + **U1** →13/14/15 |
 | `/fn` · `/fn-fix` · `/fn-set` · `/fn-main` | **C** | Skills mỏng trên; SoT vẫn U0+U1 + `.mdc` |
 | `/fn-ui` · làm lại / cải tạo màn | **C** | **`Skill(fn-ui-stack)`** — XXXX = **entry**; refactor **cả parent group** + report |
-| layout IA / museum / entity tabs | **C** | `skills/financial-ui/**` (evolve rules; không cộng dồn) |
+| layout IA / museum / entity tabs | **C** | `fn-ui-stack/principles/` (evolve rules; không cộng dồn) |
 | registry / BA→coder→test | **D** | `screen-agent`; Coder = U0+U1 |
 | `fn-sceen/MASTER` / SPEC / scope | **A** | BA — không đụng view vì “align UI — |
 | FIRDE / decision graph | **B** | `rules/09-product-ba/` — UI last; **không** SPA |
@@ -46,4 +46,4 @@
 
 ## Skills top-level hợp lềE
 
-`rules/` · `fn-screen/` (E) · `screen-*` · `fn-*` · `fn-commands` · `fn-fix` · `fn-set` · `fn-main` · `fn-audit` · `vue-ui-components` · `financial-ui` · `fn-ui` — [`MAP.md`](./MAP.md).
+`rules/` · `archive/fn-screen/` (E) · `screen-*` · `fn-*` · `fn-commands` · `fn-fix` · `fn-set` · `fn-main` · `fn-audit` · `vue-ui-components` · `fn-ui-stack` — [`MAP.md`](./MAP.md).
