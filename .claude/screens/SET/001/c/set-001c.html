@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SET-001c — Notifications</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --text-light: #64748b;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    .container { max-width: 800px; margin: 0 auto; padding: 24px; }
+
+    .card { background: var(--card-bg); border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); overflow: hidden; margin-bottom: 24px; }
+    .card__header { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; }
+    .card__icon { font-size: 20px; }
+    .card__title { font-size: 16px; font-weight: 600; }
+    .card__body { padding: 0; }
+
+    .notification-item { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--border); }
+    .notification-item:last-child { border-bottom: none; }
+    .notification-item__info { flex: 1; }
+    .notification-item__title { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+    .notification-item__desc { font-size: 13px; color: var(--text-light); }
+
+    .toggle { position: relative; width: 48px; height: 26px; }
+    .toggle input { opacity: 0; width: 0; height: 0; }
+    .toggle__slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--border); transition: 0.3s; border-radius: 26px; }
+    .toggle__slider:before { position: absolute; content: ""; height: 20px; width: 20px; left: 3px; bottom: 3px; background-color: white; transition: 0.3s; border-radius: 50%; }
+    .toggle input:checked + .toggle__slider { background-color: var(--success); }
+    .toggle input:checked + .toggle__slider:before { transform: translateX(22px); }
+
+    .btn { padding: 10px 20px; border-radius: 8px; font-weight: 500; cursor: pointer; border: none; font-size: 14px; transition: all 0.2s; }
+    .btn--primary { background: var(--primary); color: white; }
+    .btn--primary:hover { background: var(--primary-dark); }
+    .btn--outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+
+    .action-bar { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Email Notifications -->
+    <div class="card">
+      <div class="card__header">
+        <span class="card__icon">📧</span>
+        <h2 class="card__title">Email Notifications</h2>
+      </div>
+      <div class="card__body">
+        <div class="notification-item">
+          <div class="notification-item__info">
+            <div class="notification-item__title">Thông báo đơn hàng</div>
+            <div class="notification-item__desc">Nhận email khi có cập nhật về đơn hàng</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" checked>
+            <span class="toggle__slider"></span>
+          </label>
+        </div>
+        <div class="notification-item">
+          <div class="notification-item__info">
+            <div class="notification-item__title">Thông báo cổ tức</div>
+            <div class="notification-item__desc">Nhận email khi có cổ tức được thanh toán</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" checked>
+            <span class="toggle__slider"></span>
+          </label>
+        </div>
+        <div class="notification-item">
+          <div class="notification-item__info">
+            <div class="notification-item__title">Báo cáo hàng tuần</div>
+            <div class="notification-item__desc">Nhận báo cáo tổng hợp hàng tuần qua email</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" checked>
+            <span class="toggle__slider"></span>
+          </label>
+        </div>
+        <div class="notification-item">
+          <div class="notification-item__info">
+            <div class="notification-item__title">Báo cáo hàng tháng</div>
+            <div class="notification-item__desc">Nhận báo cáo chi tiết hàng tháng</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox">
+            <span class="toggle__slider"></span>
+          </label>
+        </div>
+        <div class="notification-item">
+          <div class="notification-item__info">
+            <div class="notification-item__title">Khuyến mãi</div>
+            <div class="notification-item__desc">Nhận thông tin về ưu đãi và khuyến mãi</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox">
+            <span class="toggle__slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Push Notifications -->
+    <div class="card">
+      <div class="card__header">
+        <span class="card__icon">🔔</span>
+        <h2 class="card__title">Push Notifications</h2>
+      </div>
+      <div class="card__body">
+        <div class="notification-item">
+          <div class="notification-item__info">
+            <div class="notification-item__title">Thông báo đơn hàng</div>
+            <div class="notification-item__desc">Nhận thông báo khi có cập nhật đơn hàng</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" checked>
+            <span class="toggle__slider"></span>
+          </label>
+        </div>
+        <div class="notification-item">
+          <div class="notification-item__info">
+            <div class="notification-item__title">Thông báo cổ tức</div>
+            <div class="notification-item__desc">Nhận thông báo khi có cổ tức</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" checked>
+            <span class="toggle__slider"></span>
+          </label>
+        </div>
+        <div class="notification-item">
+          <div class="notification-item__info">
+            <div class="notification-item__title">Thông báo giá</div>
+            <div class="notification-item__desc">Nhận cảnh báo khi giá đạt ngưỡng</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox">
+            <span class="toggle__slider"></span>
+          </label>
+        </div>
+        <div class="notification-item">
+          <div class="notification-item__info">
+            <div class="notification-item__title">Tin tức thị trường</div>
+            <div class="notification-item__desc">Nhận tin tức và cập nhật thị trường</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox">
+            <span class="toggle__slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- SMS Notifications -->
+    <div class="card">
+      <div class="card__header">
+        <span class="card__icon">📱</span>
+        <h2 class="card__title">SMS Notifications</h2>
+      </div>
+      <div class="card__body">
+        <div class="notification-item">
+          <div class="notification-item__info">
+            <div class="notification-item__title">Thông báo OTP</div>
+            <div class="notification-item__desc">Nhận mã xác thực qua SMS</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox">
+            <span class="toggle__slider"></span>
+          </label>
+        </div>
+        <div class="notification-item">
+          <div class="notification-item__info">
+            <div class="notification-item__title">Cảnh báo bảo mật</div>
+            <div class="notification-item__desc">Nhận cảnh báo khi có hoạt động bất thường</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" checked>
+            <span class="toggle__slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="action-bar">
+      <button class="btn btn--outline">Khôi phục mặc định</button>
+      <button class="btn btn--primary">Lưu thay đổi</button>
+    </div>
+  </div>
+</body>
+</html>

@@ -80,7 +80,7 @@
 | TAX-001 | Main | a | ✅ | Tax Management |
 | TAX-001b | Tab | b | 🔲 | Tax Lots |
 | TAX-001c | Tab | c | 🔲 | Wash Sales |
-| TAX-002 | Main | a | 🔲 | Tax Report |
+| TAX-002 | Main | a | ✅ | Tax Report |
 
 ### ANL — Analytics
 
@@ -90,7 +90,7 @@
 | ANL-001b | Tab | b | 🔲 | Performance |
 | ANL-001c | Tab | c | 🔲 | Allocation |
 | ANL-001d | Tab | d | 🔲 | Risk |
-| ANL-002 | Main | a | 🔲 | Rebalance |
+| ANL-002 | Main | a | ✅ | Rebalance |
 
 ### SET — Settings
 
@@ -184,7 +184,7 @@ HOM-001_2_1  → Item 1 in section 2
 
 1. ✅ Hoàn thành PFL-002 (Detail + Tabs + Domain + Entity)
 2. ✅ Hoàn thành SEC-002 (Detail + Tabs + Domain + Entity)
-3. 🔲 Hoàn thiện ORD-002, ACC-002
+3. ✅ Hoàn thiện ORD-002, ACC-002, TAX-002, ANL-002
 4. 🔲 Cập nhật screens cũ (APA, CAS, CFN...)
 5. 🔲 Review và merge với screens cũ
 
