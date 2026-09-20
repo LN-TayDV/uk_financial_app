@@ -79,6 +79,7 @@ const wrapperClass = computed(() => {
 
 const symbolContent = computed(() => {
     if (props.currencyformat === 'JPY') return '\u00A5';
+    if (props.currencyformat === 'VND') return '\u20AB';
     if (props.currencyformat) return '$';
     return props.symbolChar ?? '';
 });

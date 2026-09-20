@@ -730,6 +730,10 @@ module nts.uk {
                 "ja": new NumberUnit("JPY", "円", "right", "ja"),
                 "en": new NumberUnit("JPY", "\u00A5", "left", "en")
             },
+            "VND": {
+                "vi": new NumberUnit("VND", "\u20AB", "right", "vi"),
+                "en": new NumberUnit("VND", "\u20AB", "right", "en")
+            },
             "PERCENT": {
                 "ja": new NumberUnit("PERCENT", "%", "right", "ja"),
                 "en": new NumberUnit("PERCENT", "%", "right", "en")
