@@ -11,7 +11,7 @@ description: >-
 
 > **SoT:** [`fn-sceen/vue-ui-components/13-financial-layout-systems-library.md`](../../fn-sceen/vue-ui-components/13-financial-layout-systems-library.md)  
 > **Chrome budget:** [`14-chrome-density-budget.md`](../../fn-sceen/vue-ui-components/14-chrome-density-budget.md)  
-> **FIRDE memo:** [`fn-sceen/ba-prototype/research/financial-layout-systems-firde.md`](../../fn-sceen/ba-prototype/research/financial-layout-systems-firde.md)  
+> **FIRDE memo:** Decision spine research memos under [`skills/rules/09-product-ba/`](../../skills/rules/09-product-ba/)
 > **Rule gate:** `.claude/rules/fn-financial-layout.mdc`.  
 > **Sau skill này:** `fn-screen-shell` (00) · `fn-component-selection` (09) · `fn-component-interaction` (12).
 

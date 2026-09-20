@@ -1,7 +1,6 @@
 # Research memos (RKE / FIRDE) — Lane B corpus (under fn-screen archive tree)
 
-> **Round 2.1:** Product research SoT for new memos =  
-> `.claude/fn-sceen/ba-prototype/research/` + Decision spine  
+> **Round 2.1:** Product research SoT for new memos = Decision spine  
 > `skills/rules/09-product-ba/03_decision-spine/SKILL.md`.  
 > Folder này giữ memos lịch sử D1–D5 + live kits.
 
