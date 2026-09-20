@@ -1,150 +1,76 @@
 # TGrid Code Organization Plan
 
-## Current State
+## Status
 
-- **150 files** in tgrid folder
-- **30+ composables** in flat structure
-- **15+ utility files** in root
-- **Types scattered** across multiple locations
+### ✅ Option C (Hybrid) - COMPLETE
 
-## Target Structure
+**Completed:**
+- ✅ Created `types/` with centralized type exports
+- ✅ Created `utils/` with barrel exports
+- ✅ Moved utilities to `utils/`
+- ✅ Updated `index.ts` with proper barrel exports
+- ✅ TypeScript compiles without errors
+
+### ⏳ Future Improvements
+
+- Move formatting files to `formatting/` (grid-date-format.ts, grid-time-format.ts)
+- Move filter files to `filter/` (filter-*.ts)
+- Move layout files to `layout/` (grid-layout.ts, synthesize-headers.ts)
+
+---
+
+## Current Structure (After Option C)
 
 ```
 tgrid/
-├── NtsTGrid.vue              # Main component (keep at root)
-├── useTGrid.ts               # Core composable (keep at root)
-├── index.ts                  # Public exports (keep at root)
+├── NtsTGrid.vue              # Main component
+├── useTGrid.ts               # Core composable
+├── index.ts                  # Public exports
 │
-├── types/                    # Types集中管理
-│   ├── index.ts
-│   ├── tgrid.types.ts       # TGridOptions, TGridFeature, etc.
-│   ├── cell.types.ts         # Cell state, value, format
-│   ├── column.types.ts       # Column definitions
-│   ├── row.types.ts          # Row types
-│   └── api.types.ts          # API types
+├── types/                    # ✅ NEW - Type exports
+│   └── index.ts             # Barrel export
 │
-├── core/                     # Core functionality
-│   ├── useTGridCore.ts      # Core state management
-│   ├── useTGridDataSource.ts
-│   └── useTGridShellLayout.ts
-│
-├── features/                 # Feature modules
-│   ├── selection/
-│   │   ├── index.ts
-│   │   ├── useTGridSelection.ts
-│   │   └── useTGridHeaderCheckbox.ts
-│   │
-│   ├── editing/
-│   │   ├── index.ts
-│   │   ├── useTGridEditing.ts
-│   │   ├── useTGridValidation.ts
-│   │   └── useTGridUndo.ts
-│   │
-│   ├── filtering/
-│   │   ├── index.ts
-│   │   ├── useTGridFiltering.ts
-│   │   ├── useTGridSort.ts
-│   │   └── filter-*.ts
-│   │
-│   ├── display/
-│   │   ├── index.ts
-│   │   ├── useTGridColumns.ts
-│   │   ├── useTGridCellFormatter.ts
-│   │   ├── useTGridCellMerging.ts
-│   │   └── useTGridSummaries.ts
-│   │
-│   ├── navigation/
-│   │   ├── index.ts
-│   │   ├── useTGridCellNavigation.ts
-│   │   ├── useTGridVirtualScroll.ts
-│   │   └── useTGridVertWheel.ts
-│   │
-│   ├── resize/
-│   │   ├── index.ts
-│   │   ├── useTGridColumnResize.ts
-│   │   └── useTGridColumnMoving.ts
-│   │
-│   ├── paste/
-│   │   ├── index.ts
-│   │   ├── useTGridCopyPaste.ts
-│   │   └── paste-normalize.ts
-│   │
-│   ├── paging/
-│   │   ├── index.ts
-│   │   └── useTGridPaging.ts
-│   │
-│   └── sheet/
-│       ├── index.ts
-│       └── useTGridSheet.ts
-│
-├── cells/                    # Cell renderers
-│   ├── TGridCell.vue
-│   ├── TGridImageCell.vue
-│   ├── TGridLinkLabel.vue
-│   ├── TGridReferCell.vue
-│   ├── TGridRamassEditor.vue
-│   ├── cell-renderer.ts     # Cell type → component mapping
-│   └── cell-colors.ts       # Cell state colors
-│
-├── controls/                 # In-grid controls
-│   ├── TGridMCombo.vue
-│   ├── TGridMButton.vue
-│   ├── TGridSwitchButtons.vue
-│   └── control-options.ts
-│
-├── layout/                   # Layout components
-│   ├── TGridPane.vue
-│   ├── TGridResizeAgency.vue
-│   ├── TGridSummaryPane.vue
-│   └── shell/               # Shell layout
-│       ├── grid-layout.ts
-│       ├── grid-metrics.ts
-│       └── synthesize-headers.ts
-│
-├── filter/                   # Filter components
-│   ├── TGridFilterPopup.vue
-│   ├── TGridFilterDetailDialog.vue
-│   ├── TGridDateFilterTree.vue
-│   ├── filter-advanced.ts
-│   ├── filter-detail-dom.ts
-│   ├── filter-icons.ts
-│   ├── filter-options.ts
-│   └── date-filter-tree.ts
-│
-├── formatting/               # Data formatting
-│   ├── grid-date-format.ts
-│   ├── grid-time-format.ts
-│   └── tgrid-display-utils.ts
-│
-├── i18n/                     # Internationalization
-│   └── tgrid-i18n.ts
-│
-├── api/                      # API
-│   ├── tGridApi.ts
-│   └── useTGridExposeApi.ts
-│
-├── adapter/                  # Option adapter
-│   ├── index.ts
-│   ├── to-tgrid-options.ts
-│   └── types.ts
-│
-├── utils/                    # Utilities
-│   ├── index.ts
-│   ├── dom-ref.ts
+├── utils/                    # ✅ NEW - Utility functions
+│   ├── index.ts             # Barrel export
 │   ├── constants.ts
+│   ├── dom-ref.ts
 │   ├── row-id-utils.ts
 │   ├── sheet-utils.ts
 │   ├── error-context-cache.ts
 │   ├── grid-cell-focus.ts
 │   └── width-memory.ts
 │
-├── theme/                    # Theme
-│   ├── theme-colors.ts
-│   ├── theme-defaults.ts
-│   └── tgrid-css-vars.css
+├── composables/             # Kept flat (already well-named)
+│   ├── index.ts
+│   └── useTGrid*.ts        # 30+ composables
 │
-└── test/                     # Tests (có thể move ra ngoài)
+├── adapter/                 # Option adapter
+├── api/                      # API definitions
+├── cells/                    # Cell renderers
+├── controls/                 # In-grid controls
+├── filter/                   # Filter components
+├── formatting/               # Data formatting
+├── layout/                   # Layout components
+├── theme/                    # Theme
+└── test/                     # Tests
 ```
+
+## Migration Notes
+
+### Import Changes
+
+Old imports still work via barrel exports:
+```typescript
+// Old - still works
+import { TGridOptions, FEATURE } from './types';
+
+// New - recommended
+import { TGridOptions, FEATURE } from './types/index';
+```
+
+### Backward Compatibility
+
+All exports maintained in `index.ts` for backward compatibility.
 
 ## Migration Steps
 
