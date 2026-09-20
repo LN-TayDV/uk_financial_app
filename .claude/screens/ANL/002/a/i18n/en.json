@@ -1,0 +1,46 @@
+{
+  "screenId": "ANL-002",
+  "screenName": "Portfolio Rebalance",
+  "fields": {
+    "portfolio": "Portfolio",
+    "targetAllocation": "Target Allocation",
+    "actualAllocation": "Actual Allocation",
+    "drift": "Drift",
+    "maxDrift": "Max Drift",
+    "tradesNeeded": "Trades Needed",
+    "estimatedFee": "Estimated Fee",
+    "sector": "Sector",
+    "target": "Target",
+    "actual": "Actual",
+    "action": "Action",
+    "amount": "Amount",
+    "quantity": "Quantity",
+    "price": "Price",
+    "value": "Value"
+  },
+  "messages": {
+    "executeRebalance": "Execute Rebalance",
+    "updateTarget": "Update Target",
+    "cancel": "Cancel",
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "noTradesNeeded": "No rebalance needed"
+  },
+  "sections": {
+    "driftSummary": "Drift Summary",
+    "allocationComparison": "Allocation Comparison",
+    "proposedTrades": "Proposed Trades"
+  },
+  "ENUM": {
+    "ACTION": {
+      "BUY": "Buy",
+      "SELL": "Sell",
+      "HOLD": "Hold"
+    },
+    "DRIFT_DIRECTION": {
+      "OVER": "Overweight",
+      "UNDER": "Underweight",
+      "ON_TARGET": "On Target"
+    }
+  }
+}

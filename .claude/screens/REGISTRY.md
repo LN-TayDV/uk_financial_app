@@ -69,9 +69,9 @@
 | Screen | Type | Section | Status | Mô tả |
 |--------|-------|----------|--------|--------|
 | ACC-001 | Main | a | ✅ | Account Balance |
-| ACC-002 | Main | a | 🔲 | Account Detail |
-| ACC-002b | Modal | b | 🔲 | Deposit |
-| ACC-002c | Modal | c | 🔲 | Withdraw |
+| ACC-002 | Main | a | ✅ | Account Detail |
+| ACC-002b | Modal | b | ✅ | Deposit |
+| ACC-002c | Modal | c | ✅ | Withdraw |
 
 ### TAX — Tax
 

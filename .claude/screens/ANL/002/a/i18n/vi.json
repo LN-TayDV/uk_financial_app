@@ -1,0 +1,46 @@
+{
+  "screenId": "ANL-002",
+  "screenName": "Cân bằng danh mục",
+  "fields": {
+    "portfolio": "Danh mục",
+    "targetAllocation": "Target Allocation",
+    "actualAllocation": "Actual Allocation",
+    "drift": "Drift",
+    "maxDrift": "Max Drift",
+    "tradesNeeded": "Số trades cần thiết",
+    "estimatedFee": "Phí ước tính",
+    "sector": "Sector",
+    "target": "Target",
+    "actual": "Actual",
+    "action": "Hành động",
+    "amount": "Amount",
+    "quantity": "Số lượng",
+    "price": "Giá",
+    "value": "Giá trị"
+  },
+  "messages": {
+    "executeRebalance": "Thực hiện Rebalance",
+    "updateTarget": "Cập nhật Target",
+    "cancel": "Hủy",
+    "loading": "Đang tải...",
+    "error": "Đã xảy ra lỗi",
+    "noTradesNeeded": "Không cần rebalance"
+  },
+  "sections": {
+    "driftSummary": "Tổng kết Drift",
+    "allocationComparison": "So sánh Allocation",
+    "proposedTrades": "Trades đề xuất"
+  },
+  "ENUM": {
+    "ACTION": {
+      "BUY": "Mua",
+      "SELL": "Bán",
+      "HOLD": "Giữ"
+    },
+    "DRIFT_DIRECTION": {
+      "OVER": "Overweight",
+      "UNDER": "Underweight",
+      "ON_TARGET": "On Target"
+    }
+  }
+}
