@@ -88,7 +88,8 @@ const allChecked = computed({
 
 /** flt.openFilterPopup  Ebody + fixed.mgrid overflow:hidden avoid clipping */
 function resolveAnchorTd(el: Element): HTMLElement {
-    return el.closest?.('td.mfilter') ?? el;
+    const found = el.closest?.('td.mfilter');
+    return (found ?? el) as HTMLElement;
 }
 
 const positionTick = ref(0);

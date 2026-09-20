@@ -34,7 +34,7 @@ const emit = defineEmits<{
             :text="optionText ? String(opt[optionText]) : undefined"
             :value="optionValue ? opt[optionValue] : opt"
             multiple
-            @update:model-value="emit('update:modelValue', $event)"
+            @update:model-value="emit('update:modelValue', $event as unknown[])"
         />
     </div>
 </template>

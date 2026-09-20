@@ -1,6 +1,6 @@
-import type {TGridColumn, TGridOptions} from '../types';
+import type {TGridColumn, TGridOptions, TGridRowId} from '../types';
 
-/** tgrid.ts updatedCells ? pk / pkType number use parseFloat when */
+/** tgrid.ts updatedCells — pk/pkType number use parseFloat when */
 export function shouldUseNumericRowId(options: TGridOptions): boolean {
     const pk = options.primaryKey;
     const pkType = options.primaryKeyDataType?.toLowerCase();
@@ -21,7 +21,8 @@ export function shouldUseNumericRowId(options: TGridOptions): boolean {
     return pkCol?.dataType?.toLowerCase() === 'number';
 }
 
-export function normalizeUpdatedRowId(idKey: string, options: TGridOptions): any {
+/** Normalize row ID — convert string to number if pkType is number */
+export function normalizeUpdatedRowId(idKey: string, options: TGridOptions): TGridRowId {
     if (!shouldUseNumericRowId(options)) return idKey;
     const n = parseFloat(idKey);
     return Number.isNaN(n) ? idKey : n;

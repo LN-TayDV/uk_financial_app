@@ -1,18 +1,20 @@
 /**
  * Làm phẳng cây NtsTreeGridView — logic thuần, test được
  */
-export type TreeFlatRow = Record<string, unknown> & {
+import type {TreeNodeData, TreeNodeId} from './tree-types';
+
+export type TreeFlatRow = TreeNodeData & {
     _depth: number;
     _hasChildren: boolean;
-    _id: unknown;
+    _id: TreeNodeId;
 };
 
 export function flattenTreeRows(
-    list: Record<string, unknown>[],
+    list: TreeNodeData[],
     options: {
         primaryKey: string;
         childDataKey: string;
-        expandedIds: Set<unknown>;
+        expandedIds: Set<TreeNodeId>;
         depth?: number;
         output?: TreeFlatRow[];
     },
@@ -21,8 +23,8 @@ export function flattenTreeRows(
     const out = options.output ?? [];
 
     for (const node of list) {
-        const rowId = node[options.primaryKey];
-        const children = (node[options.childDataKey] as Record<string, unknown>[]) ?? [];
+        const rowId = node[options.primaryKey] as TreeNodeId;
+        const children = (node[options.childDataKey] as TreeNodeData[] | undefined) ?? [];
 
         out.push({
             ...node,

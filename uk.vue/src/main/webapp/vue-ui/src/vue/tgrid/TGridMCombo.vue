@@ -85,7 +85,7 @@ function positionDropdown() {
     dd.style.width = `${ddWidth}px`;
     dd.style.minWidth = `${ddWidth}px`;
     dd.style.maxHeight = `${maxH}px`;
-    const list = dd.querySelector('.mcombo-list');
+    const list = dd.querySelector('.mcombo-list') as HTMLElement | null;
     if (list) list.style.maxHeight = `${maxH}px`;
 
     const ddHeight = maxH;
@@ -100,7 +100,8 @@ function positionDropdown() {
     const items = dd.querySelectorAll('.mcombo-listitem');
     let scrollTop = 0;
     let found = false;
-    items.forEach((li: HTMLElement) => {
+    items.forEach((li: Element) => {
+        const liEl = li as HTMLElement;
         if (found) return;
         if (li.classList.contains('selecteditem')) {
             found = true;

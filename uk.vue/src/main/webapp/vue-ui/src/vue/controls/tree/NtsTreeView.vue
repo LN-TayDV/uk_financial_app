@@ -233,7 +233,7 @@ const onDragStart = (id: TreeNodeId) => {
 
 const onDrop = (targetId: TreeNodeId) => {
     if (dragId.value == null || dragId.value === targetId) return;
-    emit('nodeMoved', {nodeId: dragId.value, targetId});
+    emit('nodeMoved', {nodeId: dragId.value as TreeNodeId, targetId});
     dragId.value = null;
 };
 

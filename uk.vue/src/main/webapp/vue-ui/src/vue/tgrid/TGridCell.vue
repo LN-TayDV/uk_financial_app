@@ -266,9 +266,9 @@ watch(
     },
 );
 
-const onSelect = (e: MouseEvent) => emit('select', e as TGridCellValue);
+const onSelect = (e: MouseEvent) => emit('select', e);
 
-const onDblSelect = (e: MouseEvent) => emit('dblselect', e as TGridCellValue);
+const onDblSelect = (e: MouseEvent) => emit('dblselect', e);
 
 const isOverflowTooltipCandidate = computed(
     () =>
@@ -283,15 +283,14 @@ const isOverflowTooltipCandidate = computed(
 const onCellMouseEnter = (e: MouseEvent) => {
     const td = e.currentTarget as HTMLElement;
     if (props.tooltipText) {
-        emit('tooltipEnter', props.tooltipText as TGridCellValue, td as TGridCellValue);
+        emit('tooltipEnter', props.tooltipText, td);
         return;
     }
     if (!props.tooltipEnabled || !isOverflowTooltipCandidate.value) return;
     const text = displayText.value;
     if (!text?.trim()) return;
-    const measureEl = getCellTooltipMeasureEl(td);
     if (isCellTextOverflowed(td)) {
-        emit('tooltipEnter', text, td as TGridCellValue);
+        emit('tooltipEnter', text, td);
     }
 };
 
@@ -330,13 +329,9 @@ const onButtonClick = () => {
 const onDeleteClick = () => {
 
     if (props.controlDef?.deleteRow) {
-
         props.controlDef.deleteRow(props.row, props.rowId, props.column.key);
-
     } else {
-
-        emit('deleteRow', props.rowId as TGridCellValue);
-
+        emit('deleteRow', props.rowId);
     }
 
 };

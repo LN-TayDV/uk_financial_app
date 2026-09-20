@@ -1,4 +1,4 @@
-<script lang="ts" setup>
+﻿<script lang="ts" setup>
 /**
  * treegrid-ko-ext ntsTreeGridView — nts-treegridview + formatColumns checkbox + chiều cao hàng 30px
  */
@@ -130,7 +130,7 @@ const commitSource = (source: TreeNodeData[]) => {
 };
 
 const onCheckboxChange = (row: FlatRow, col: TreeGridColumn, checked: boolean) => {
-    if (disabledIds.value.has(row._id)) return;
+    if (disabledIds.value.has(row._id as TreeNodeId)) return;
 
     const source = JSON.parse(JSON.stringify(effectiveDataSource.value)) as TreeNodeData[];
 
@@ -150,7 +150,7 @@ const onCheckboxChange = (row: FlatRow, col: TreeGridColumn, checked: boolean) =
     }
 
     commitSource(source);
-    emit('checkboxChanging', {value: checked, rowId: row._id, column: col.key});
+    emit('checkboxChanging', {value: checked, rowId: row._id as TreeNodeId, column: col.key});
     rootRef.value?.dispatchEvent(new CustomEvent('cellChanging'));
 };
 
@@ -158,7 +158,7 @@ const treeGridApi = createTreeGridApi({
     getDataSource: () => JSON.parse(JSON.stringify(effectiveDataSource.value)) as TreeNodeData[],
     setDataSource: (rows) => commitSource(rows),
     getSelected: () => props.modelValue,
-    setSelected: (id) => emit('update:modelValue', id),
+    setSelected: (id) => emit('update:modelValue', id as TreeNodeId),
     valueKey: pk,
     expandedIds,
 });
@@ -387,7 +387,7 @@ const toggle = (row: FlatRow, e: Event) => {
 
 };
 
-const isRowDisabled = (row: FlatRow) => disabledIds.value.has(row._id);
+const isRowDisabled = (row: FlatRow) => disabledIds.value.has(row._id as TreeNodeId);
 
 const checkboxChecked = (row: FlatRow, key: string) => Boolean(row[key]);
 

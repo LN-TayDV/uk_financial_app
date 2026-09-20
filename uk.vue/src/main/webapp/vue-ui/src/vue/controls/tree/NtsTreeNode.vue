@@ -33,9 +33,9 @@ const children = () =>
 const id = () => props.node[props.valueKey];
 const label = () => String(props.node[props.textKey] ?? '');
 const hasChildren = () => children().length > 0;
-const isExpanded = () => props.expandedIds.has(id());
-const isSelected = () => props.selectedIds.has(id());
-const isDisabled = () => props.disabledIds.has(id());
+const isExpanded = () => props.expandedIds.has(id() as TreeNodeId);
+const isSelected = () => props.selectedIds.has(id() as TreeNodeId);
+const isDisabled = () => props.disabledIds.has(id() as TreeNodeId);
 const nodeDepth = () => props.depth ?? 0;
 
 const rowStyle = () => ({

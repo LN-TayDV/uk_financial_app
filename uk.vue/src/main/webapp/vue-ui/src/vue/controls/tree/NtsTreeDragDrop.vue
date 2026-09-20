@@ -29,11 +29,15 @@ const props = withDefaults(
 );
 
 const emit = defineEmits<{
-    'update:modelValue': [value: TreeNodeId];
+    'update:modelValue': [value: TreeNodeId | TreeNodeId[]];
     'update:dataSource': [rows: TreeNodeData[]];
     nodeMoved: [payload: {nodeId: TreeNodeId; targetId: TreeNodeId}];
     sourcechanging: [];
 }>();
+
+const onNodeMoved = (payload: {nodeId: TreeNodeId; targetId: TreeNodeId}) => {
+    emit('nodeMoved', payload);
+};
 
 const treeRef = ref<InstanceType<typeof NtsTreeView> | null>(null);
 
@@ -73,9 +77,9 @@ defineExpose(
         class="nts-tree-dnd"
         draggable
         @sourcechanging="emit('sourcechanging')"
-        @update:model-value="emit('update:modelValue', $event)"
-        @update:data-source="emit('update:dataSource', $event)"
-        @selection-change="emit('update:modelValue', $event as TreeNodeId)"
-        @node-moved="emit('nodeMoved', $event)"
+        @update:model-value="emit('update:modelValue', $event as TreeNodeId | TreeNodeId[])"
+        @update:data-source="emit('update:dataSource', $event as TreeNodeData[])"
+        @selection-change="emit('update:modelValue', $event as TreeNodeId | TreeNodeId[])"
+        @node-moved="onNodeMoved"
     />
 </template>
