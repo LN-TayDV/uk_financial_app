@@ -61,8 +61,8 @@
 | Screen | Type | Section | Status | Mô tả |
 |--------|-------|----------|--------|--------|
 | ORD-001 | Main | a | ✅ | Order List |
-| ORD-002 | Main | a | 🔲 | Order Detail |
-| ORD-002b | Modal | b | 🔲 | Create Order |
+| ORD-002 | Main | a | ✅ | Order Detail |
+| ORD-002b | Modal | b | ✅ | Create Order |
 
 ### ACC — Accounts
 
