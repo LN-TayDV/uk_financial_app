@@ -18,12 +18,12 @@ export const FEATURE = {
 } as const;
 
 /** legacy tgrid compatibility ? rowId / cell / row where row/cell types are loose */
-export type TGridRowId = any;
-export type TGridCellValue = any;
-export type TGridRow = Record<string, any>;
+export type TGridRowId = string | number;
+export type TGridCellValue = unknown;
+export type TGridRow = Record<string, unknown>;
 export type TGridRowList = TGridRow[];
 /** Vue template ref / DOM ? IntelliJ compatibility */
-export type TGridDomEl = any;
+export type TGridDomEl = HTMLElement;
 
 export interface TGridColumnConstraint {
     /** nts-text-editor / nts-number-editor ?? constraint ????? primitive ?? */
@@ -45,50 +45,50 @@ export interface TGridColumn {
     constraint?: TGridColumnConstraint;
     ntsControl?: string;
     ntsControls?: string[];
-    control?: (row: Record<string, any>, key: string) => string;
+    control?: (row: TGridRow, key: string) => string;
     /** CheckBox column ? header select all */
     checkbox?: boolean;
     group?: TGridColumn[];
     hidden?: boolean;
     colspan?: number;
     rowspan?: number;
-    formatter?: (value: any, row: Record<string, any>) => string;
-    inputProcess?: (value: any, row: Record<string, any>) => any;
+    formatter?: (value: TGridCellValue, row: TGridRow) => string;
+    inputProcess?: (value: TGridCellValue, row: TGridRow) => TGridCellValue;
     /** ntsgrid specialColumn ? code / comboCode */
     ntsType?: 'code' | 'comboCode' | string;
     onChange?: (
         columnKey: string,
-        rowId: any,
-        value: any,
-        prevData: any,
-    ) => Promise<any>;
+        rowId: TGridRowId,
+        value: TGridCellValue,
+        prevData: TGridRow,
+    ) => Promise<TGridCellValue | void>;
 }
 
 export interface TGridNtsControl {
     name: string;
     controlType: string;
     /** ComboBox static list */
-    options?: Record<string, any>[];
+    options?: TGridRow[];
     /** ComboBox / ReferButton ? list[rowId] ?? pattern key */
-    list?: Record<string, any> | Record<string, any>[];
-    pattern?: Record<string, Record<string, any>[]> | Record<string, any>[];
+    list?: TGridRow | TGridRow[];
+    pattern?: Record<string, TGridRow[]> | TGridRow[];
     optionsText?: string;
     optionsValue?: string;
     displayMode?: string;
     width?: number | string;
     /** DatePicker ? ymd / ym / y or yyyy/mm/dd */
     format?: string;
-    inputProcess?: (value: any, row: Record<string, any>) => any;
+    inputProcess?: (value: TGridCellValue, row: TGridRow) => TGridCellValue;
     text?: string;
-    click?: (...args: any[]) => void;
-    deleteRow?: (row: Record<string, any>, rowId: any, columnKey: string) => void;
+    click?: (...args: unknown[]) => void;
+    deleteRow?: (row: TGridRow, rowId: TGridRowId, columnKey: string) => void;
     source?: string;
     labelPosition?: 'before' | 'after';
     notFound?: string;
     /** CheckBox labelcontrolDef.options[optionsText] */
-    optionsMap?: Record<string, any>;
+    optionsMap?: Record<string, TGridRow>;
     /** SwitchButtons ? rowId shown per option value list */
-    distinction?: Record<string, any[]>;
+    distinction?: Record<string, TGridRow[]>;
 }
 
 export interface TGridFeatureColumnFix {
@@ -100,7 +100,7 @@ export interface TGridFeaturePaging {
     name: typeof FEATURE.PAGING;
     pageSize: number;
     currentPageIndex?: number;
-    loadConfiguration?: any;
+    loadConfiguration?: unknown;
     beforeLoading?: () => void;
     loaded?: () => void;
 }
@@ -143,7 +143,7 @@ export interface TGridFeatureWidthSave {
 
 export interface TGridFeatureCellStyles {
     name: typeof FEATURE.CELL_STYLE;
-    states?: { rowId: any; columnKey: string; state: string[] }[];
+    states?: { rowId: TGridRowId; columnKey: string; state: string[] }[];
 }
 
 export interface TGridFeatureTooltip {
