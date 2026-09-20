@@ -30,8 +30,8 @@
 | User FIRDE charter | `~/.claude/skills/firde/SKILL.md` (binds to `.claude/fn-sceen`) |
 | Constitution / Best-First | `skills/rules/01-constitution/` |
 | Domain modules | `skills/rules/10-domain/` |
-| Research memos (project) | `fn-sceen/ba-prototype/research/` |
-| Research memos (historic D*) | `skills/fn-screen/research/` |
+| Research memos (project) | `skills/rules/09-product-ba/03_decision-spine/` |
+| Research memos (historic D*) | `archive/fn-screen/research/` |
 
 ## Lane C — Vue FE
 

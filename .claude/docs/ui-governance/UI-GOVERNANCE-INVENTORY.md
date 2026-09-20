@@ -54,7 +54,7 @@
 | G029 | `financial-ui/audits/*` | Audit | Low | History | Pilots | SUPPORTING |
 | G030 | `grammar/UI-RULE-CONFLICT-MATRIX.md` | Audit | Low | Conflicts | Prior matrix | SUPPORTING →superseded by this pack |
 | G031 | `skills/fn-financial-layout/SKILL.md` | Skill | Medium | Archetype | Downstream of grammar | DERIVED L6 |
-| G032 | `skills/vue-ui-components` / `fn-component-*` | Skill | Medium | Components | Tag pick | OUT OF SCOPE layout grammar |
+| G032 | `fn-sceen/vue-ui-components` / `fn-component-*` | Skill | Medium | Components | Tag pick | OUT OF SCOPE layout grammar |
 | G033 | Product rules 06-visual / 08-validation | Product | Medium | SPA/product | Not Vue `/fn-ui` SoT | LEGACY for Lane E / product |
 
 ---

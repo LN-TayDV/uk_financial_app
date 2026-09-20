@@ -55,7 +55,7 @@ Thêm vào output BA (sau §9 Rủi ro & matching, trước dòng "⛔ Xác nh�
 | # | Nguồn | Đọc gì | Bắt buộc khi |
 |---|---|---|---|
 | R1 | Repository (BA §1–§5 đã đọc) | `workflow.md`, `risk-matrix.md`, file đang sửa | Luôn |
-| R2 | Skill/rule hiện có | `.claude/LAW.md`, `.claude/skills/vue-ui-components`, `.claude/fn-uk-constitution.md`, `CLAUDE.md` § component/layout | Luôn |
+| R2 | Skill/rule hiện có | `.claude/LAW.md`, `.claude/fn-sceen/vue-ui-components`, `.claude/fn-uk-constitution.md`, `CLAUDE.md` § component/layout | Luôn |
 | R2b | UI Constitution P1 | [`09-uk-fn-vue-design-constitution.md`](../../fn-sceen/vue-ui-components/09-uk-fn-vue-design-constitution.md) — Articles I–III tối thiểu | Task chạm `uk.fn/**/view/**` |
 | R3 | Design system | 00/07/08 vue-ui-components (shell, tone, spacing, KPI card) | Task chạm dashboard/KPI/chart hoặc shell |
 | R4 | TGrid | 03-grid-tree-list.md — API cột/gutter/span/responsive của `NtsGrid`/`NtsTGrid` | Task chạm bảng/grid layout |

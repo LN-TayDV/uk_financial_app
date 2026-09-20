@@ -29,7 +29,7 @@ disable-model-invocation: true
 |--|--|
 | Decision spine / graph | [`../../09-product-ba/03_decision-spine/SKILL.md`](../../09-product-ba/03_decision-spine/SKILL.md) |
 | Product BA index | [`../../09-product-ba/SKILL.md`](../../09-product-ba/SKILL.md) |
-| Research memos (project) | `.claude/fn-sceen/ba-prototype/research/` |
+| Research memos (project) | `skills/rules/09-product-ba/03_decision-spine/` |
 | SPA Gate (Lane E only) | [`../01_gate/SKILL.md`](../01_gate/SKILL.md) |
 
 **Not** a second constitution · **Not** a UI generator.
