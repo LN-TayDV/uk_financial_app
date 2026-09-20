@@ -78,8 +78,8 @@
 | Screen | Type | Section | Status | Mô tả |
 |--------|-------|----------|--------|--------|
 | TAX-001 | Main | a | ✅ | Tax Management |
-| TAX-001b | Tab | b | 🔲 | Tax Lots |
-| TAX-001c | Tab | c | 🔲 | Wash Sales |
+| TAX-001b | Tab | b | ✅ | Tax Lots |
+| TAX-001c | Tab | c | ✅ | Wash Sales |
 | TAX-002 | Main | a | ✅ | Tax Report |
 
 ### ANL — Analytics
@@ -87,9 +87,9 @@
 | Screen | Type | Section | Status | Mô tả |
 |--------|-------|----------|--------|--------|
 | ANL-001 | Main | a | ✅ | Portfolio Analytics |
-| ANL-001b | Tab | b | 🔲 | Performance |
-| ANL-001c | Tab | c | 🔲 | Allocation |
-| ANL-001d | Tab | d | 🔲 | Risk |
+| ANL-001b | Tab | b | ✅ | Performance |
+| ANL-001c | Tab | c | ✅ | Allocation |
+| ANL-001d | Tab | d | ✅ | Risk |
 | ANL-002 | Main | a | ✅ | Rebalance |
 
 ### SET — Settings
@@ -97,9 +97,9 @@
 | Screen | Type | Section | Status | Mô tả |
 |--------|-------|----------|--------|--------|
 | SET-001 | Main | a | ✅ | Settings |
-| SET-001b | Tab | b | 🔲 | Profile |
-| SET-001c | Tab | c | 🔲 | Notifications |
-| SET-001d | Tab | d | 🔲 | Security |
+| SET-001b | Tab | b | ✅ | Profile |
+| SET-001c | Tab | c | ✅ | Notifications |
+| SET-001d | Tab | d | ✅ | Security |
 
 ---
 
@@ -182,11 +182,10 @@ HOM-001_2_1  → Item 1 in section 2
 
 ## WORKFLOW
 
-1. ✅ Hoàn thành PFL-002 (Detail + Tabs + Domain + Entity)
-2. ✅ Hoàn thành SEC-002 (Detail + Tabs + Domain + Entity)
-3. ✅ Hoàn thiện ORD-002, ACC-002, TAX-002, ANL-002
-4. 🔲 Cập nhật screens cũ (APA, CAS, CFN...)
-5. 🔲 Review và merge với screens cũ
+1. ✅ Hoàn thành tất cả main screens (PFL, SEC, ORD, ACC, TAX, ANL, SET, HOM)
+2. ✅ Hoàn thiện tất cả tabs/modals cho các màn chính
+3. 🔲 Cập nhật screens cũ (APA, CAS, CFN...)
+4. 🔲 Review và merge với screens cũ
 
 ---
 
