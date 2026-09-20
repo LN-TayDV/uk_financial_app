@@ -1,0 +1,27 @@
+{
+  "screenId": "SET-FORM-02",
+  "screenName": "SET-FORM-02 — Môi trường Kiểm thử Công thức",
+  "fields": {
+    "CongThucChon": "Công thức",
+    "KetQuaKyVong": "Kỳ vọng",
+    "PassFail": "PASS/FAIL"
+  },
+  "messages": {
+    "loading": "Đang tải...",
+    "error": "Đã xảy ra lỗi",
+    "noData": "Không có dữ liệu",
+    "save": "Lưu",
+    "cancel": "Hủy",
+    "delete": "Xóa",
+    "edit": "Sửa",
+    "add": "Thêm",
+    "export": "Xuất Excel",
+    "refresh": "Làm mới",
+    "search": "Tìm kiếm",
+    "filter": "Lọc",
+    "confirm": "Xác nhận",
+    "success": "Thành công",
+    "required": "Bắt buộc",
+    "invalid": "Không hợp lệ"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "screenId": "SET-FORM-01",
+  "screenName": "SET-FORM-01",
+  "fields": {
+    "MaBien": "Mã biến",
+    "TenBien": "Tên hiển thị",
+    "KieuDuLieu": "Kiểu",
+    "NguonDuLieu": "Nguồn",
+    "DuongDanBCTC": "Chỉ tiêu BCTC",
+    "MoTa": "Mô tả"
+  },
+  "messages": {
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "noData": "No data",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "add": "Add",
+    "export": "Export Excel",
+    "refresh": "Refresh",
+    "search": "Search",
+    "filter": "Filter",
+    "confirm": "Confirm",
+    "success": "Success",
+    "required": "Required",
+    "invalid": "Invalid"
+  }
+}

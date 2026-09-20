@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MAIN-DATA-02 — MAIN-DATA-02 — Bộ BCTC (B01 / B02 / B03)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --text-light: #64748b;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    .container { max-width: 1400px; margin: 0 auto; padding: 24px; }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+    .header__title { font-size: 22px; font-weight: 700; }
+    .header__meta { font-size: 13px; color: var(--text-light); margin-top: 4px; }
+    .btn { padding: 10px 20px; border-radius: 8px; font-weight: 500; cursor: pointer; border: none; font-size: 14px; transition: all 0.2s; }
+    .btn--primary { background: var(--primary); color: white; }
+    .btn--primary:hover { opacity: 0.9; }
+    .btn--outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .kpi-card { background: var(--card-bg); border-radius: 10px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    .kpi-card__label { font-size: 13px; color: var(--text-light); margin-bottom: 4px; }
+    .kpi-card__value { font-size: 22px; font-weight: 700; }
+    .kpi-card__change { font-size: 12px; margin-top: 4px; }
+    .kpi-card__change--up { color: var(--success); }
+    .kpi-card__change--down { color: var(--danger); }
+    .filters { display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .filter-control { display: flex; flex-direction: column; gap: 4px; }
+    .filter-control label { font-size: 12px; color: var(--text-light); font-weight: 500; }
+    .filter-control input, .filter-control select { padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; min-width: 140px; }
+    .wire-block { background: var(--card-bg); border-radius: 10px; padding: 20px; margin-bottom: 24px; border: 1px solid var(--border); }
+    .wire-block__label { font-size: 11px; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; }
+    .wire-block__content { font-family: 'Courier New', monospace; font-size: 13px; line-height: 1.6; white-space: pre-wrap; color: var(--text); background: #f8fafc; padding: 16px; border-radius: 6px; border: 1px dashed var(--border); overflow-x: auto; }
+    .wire-block__content mark { background: #fef9c3; padding: 0 4px; border-radius: 3px; }
+    .placeholder { background: var(--card-bg); border-radius: 10px; padding: 48px; text-align: center; color: var(--text-light); border: 2px dashed var(--border); margin-bottom: 24px; }
+    .placeholder__icon { font-size: 32px; margin-bottom: 8px; }
+    .placeholder__title { font-size: 16px; font-weight: 600; margin-bottom: 4px; color: var(--text); }
+    .placeholder__desc { font-size: 13px; }
+    .status { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; padding: 4px 12px; border-radius: 20px; }
+    .status--draft { background: #fef3c7; color: #92400e; }
+    .status--ready { background: #dcfce7; color: #166534; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <div class="header__title">MAIN-DATA-02</div>
+        <div class="header__meta">MAIN-DATA-02 — Bộ BCTC (B01 / B02 / B03)</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span class="status status--draft">Draft</span>
+        <button class="btn btn--outline">Xuất Excel</button>
+        <button class="btn btn--primary">Làm mới</button>
+      </div>
+    </div>
+
+    <div class="wire-block">
+      <div class="wire-block__label">Wire — SPEC §4</div>
+      <div class="wire-block__content">-- Tab: <mark>Bộ chỉ tiêu phẳng</mark> <mark>B01 CDKT</mark> <mark>B02 KQHĐ</mark> <mark>B03 LCTT</mark> <mark>Lịch sử version</mark> ---
+- Kỳ: <mark>2026-Q2 ▼</mark>  TT99  <mark>Import JSON/Excel</mark> <mark>Xem trước</mark> <mark>So với kỳ trước</mark>       -
+- <mark>Publish nháp BCTC</mark>                                                              -
+-- Grid: Mã | Nhãn VN | Giá trị | Đơn vị | Bắt buộc pack | Nguồn cột | Lỗi -----┤
+- DT | Doanh thu thuần | 180.000.000.000 | ₫ | Dupont,DSO | col_DT |            -
+------------------------------------------------------------------------------------</div>
+    </div>
+
+    <div class="placeholder">
+      <div class="placeholder__icon">🎨</div>
+      <div class="placeholder__title">HTML mẫu — thiết kế chi tiết</div>
+      <div class="placeholder__desc">Cần triển khai đầy đủ theo wire + entity/domain/i18n định nghĩa trong thư mục này</div>
+    </div>
+
+    <div class="kpi-strip">
+      <div class="kpi-card">
+        <div class="kpi-card__label">KPI 1</div>
+        <div class="kpi-card__value">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-card__label">KPI 2</div>
+        <div class="kpi-card__value">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-card__label">KPI 3</div>
+        <div class="kpi-card__value">—</div>
+      </div>
+    </div>
+
+    <div class="filters">
+      <div class="filter-control">
+        <label>Từ ngày</label>
+        <input type="date" />
+      </div>
+      <div class="filter-control">
+        <label>Đến ngày</label>
+        <input type="date" />
+      </div>
+    </div>
+  </div>
+</body>
+</html>

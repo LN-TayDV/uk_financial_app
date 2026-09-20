@@ -1,0 +1,31 @@
+{
+  "screenId": "MAIN-DATA-01",
+  "screenName": "MAIN-DATA-01 — Trung tâm & Ma trận sẵn sàng dữ liệu",
+  "fields": {
+    "KyPhanTich": "Kỳ phân tích",
+    "BangSanSang": "Ma trận pack×source",
+    "TyLeSanSang": "% pack Đủ",
+    "DanhSachViecThieu": "Việc cần làm",
+    "CertificationBadge": "Nháp / Đã chốt",
+    "TrangThaiO": "Đủ / Thiếu / Stale / Lỗi / Thiếu kỳ",
+    "TabLichSu": "Lịch sử đa kỳ"
+  },
+  "messages": {
+    "loading": "Đang tải...",
+    "error": "Đã xảy ra lỗi",
+    "noData": "Không có dữ liệu",
+    "save": "Lưu",
+    "cancel": "Hủy",
+    "delete": "Xóa",
+    "edit": "Sửa",
+    "add": "Thêm",
+    "export": "Xuất Excel",
+    "refresh": "Làm mới",
+    "search": "Tìm kiếm",
+    "filter": "Lọc",
+    "confirm": "Xác nhận",
+    "success": "Thành công",
+    "required": "Bắt buộc",
+    "invalid": "Không hợp lệ"
+  }
+}

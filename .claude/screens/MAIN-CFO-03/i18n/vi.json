@@ -1,0 +1,29 @@
+{
+  "screenId": "MAIN-CFO-03",
+  "screenName": "MAIN-CFO-03 — Thẩm định Dự án Đầu tư",
+  "fields": {
+    "TenDuAn": "Tên dự án",
+    "MoTaDuAn": "Mô tả",
+    "ChiPhiDauTu": "Chi phí đầu tư ban đầu",
+    "DongTienNamN": "Dòng tiền từng năm",
+    "KetLuan": "Khuyến nghị"
+  },
+  "messages": {
+    "loading": "Đang tải...",
+    "error": "Đã xảy ra lỗi",
+    "noData": "Không có dữ liệu",
+    "save": "Lưu",
+    "cancel": "Hủy",
+    "delete": "Xóa",
+    "edit": "Sửa",
+    "add": "Thêm",
+    "export": "Xuất Excel",
+    "refresh": "Làm mới",
+    "search": "Tìm kiếm",
+    "filter": "Lọc",
+    "confirm": "Xác nhận",
+    "success": "Thành công",
+    "required": "Bắt buộc",
+    "invalid": "Không hợp lệ"
+  }
+}

@@ -1,0 +1,126 @@
+# MAIN-CF-01 — Bảng điều khiển Dòng tiền
+
+| | |
+|--|--|
+| **Loại** | Main |
+| **Phân hệ** | CF |
+| **Parent** | [01-phan-he-dong-tien.md](../../01-phan-he-dong-tien.md) |
+| **Menu** | Dòng tiền → Bảng điều khiển |
+| **Persona chính** | CFO, KTT, GD |
+| **Priority MVP** | P0 |
+| **Độ chín** | B |
+
+---
+
+## 1. Mục đích (1–2 câu)
+
+Xem số dư thực tế và biến động thu/chi theo thời gian — thanh khoản phục vụ quyết định.
+
+## 2. User story
+
+> Là **CFO**, tôi muốn **xem số dư từng TK NH và giao dịch 30 ngày**, để **nắm vị thế tiền mặt hôm nay**.
+
+## 3. Điều kiện vào / Deep-link
+
+| Từ | Điều kiện | Đến tiếp |
+|----|-----------|----------|
+| HOME KPI Tiền | Click | CF-01 |
+| SET-CF-01 | Sau cấu hình | CF-01 |
+| Deep-link | `?accountId=` | Tab TK |
+
+## 4. Bố cục (wire)
+
+```
+┌─ Tab tài khoản: [VCB 1234567890] [TCB 9876543210] [Quỹ tiền mặt] [+Thêm] ─┐
+│ Tổng số dư khả dụng: 154.230.000.000 ₫    Hệ số thanh toán nhanh: 1,42    │
+├────────────────────────────┬───────────────────────────────────────────────┤
+│ Donut: Phân bổ theo NH     │ Cột: Thu / Chi theo tuần (4 tuần gần nhất)   │
+├────────────────────────────┴───────────────────────────────────────────────┤
+│ Bộ lọc: [Loại tiền ▼] [Từ ngày] [Đến ngày]  [Làm mới] [Xuất Excel]         │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ Bảng giao dịch (20 dòng/trang)                                               │
+│ Ngày GD | Nội dung | Thu | Chi | Số dư | Đối chiếu | Thao tác              │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+## 5. Trường & control
+
+| Mã | Nhãn VN | Kiểu | BB | Nguồn / Ghi chú |
+|----|---------|------|:--:|-----------------|
+| `TaiKhoanNH` | Tài khoản NH | Tab | ✓ | SET-CF-01 |
+| `BoLocTienTe` | Loại tiền | Dropdown | | VND default |
+| `TuNgay` / `DenNgay` | Từ/Đến ngày | Date | ✓ | −30 ngày |
+| `TongSoDuKhaDung` | Tổng số dư KĐ | Tiền | | readonly |
+| `DongTienThuanLuyKe` | DT thuần LK | Tiền | | readonly |
+| `HeSoThanhToanNhanh` | HS thanh toán nhanh | Số | | `#12` |
+| `HeSoTienMat` | HS tiền mặt | Số | | `#13` |
+| `NgayGiaoDich` | Ngày GD | Date | | Grid |
+| `NoiDungGD` | Nội dung | Text | | |
+| `SoTienThu` / `SoTienChi` | Thu / Chi | Tiền | | |
+| `SoDuSauGD` | Số dư sau GD | Tiền | | |
+| `NguonSo` | Nguồn số | Badge | | Import/Feed |
+
+## 6. Table · Chart · Đa kỳ
+
+| | Giá trị |
+|--|---------|
+| AnalysisMode mặc định | RANGE 30–90D (GD grid) |
+| Grain · Horizon | D/W · CF-01: 30–90D |
+| Bảng | Giao dịch 20/trang |
+| Chart | Donut phân bổ + cột Thu/Chi tuần |
+| series_id | `cf.balance`, `cf.inout.weekly` |
+| TC-01…05 | N/A snapshot liquidity |
+
+## 7. Hành động
+
+| Nút | Kết quả | Quyền |
+|-----|---------|-------|
+| **Làm mới số dư** | Feed/import DATA | CFO, KTT |
+| **Xuất Excel** | Tải .xlsx | CFO, KTT |
+| **Nguồn dữ liệu** | DATA-01 / SET-CF-01 | KTT, QTV |
+| **Xem dự báo** | → CF-02 | CFO |
+
+## 8. Quy tắc & validation
+
+1. Đồng bộ theo lịch DATA/feed; lỗi → banner vàng.
+2. Số dư = khả dụng thanh khoản (không khớp sổ 112 bắt buộc).
+3. TuNgay ≤ DenNgay ≤ hôm nay.
+
+## 9. API / dữ liệu
+
+| Method | Resource |
+|--------|----------|
+| GET | `/cf/position?accountId=&from=&to=` |
+| GET | `/cf/position/summary` |
+| POST | `/cf/position/refresh` |
+
+## 10. Empty / Error / Stale
+
+| State | Copy VN |
+|-------|---------|
+| Chưa cấu hình NH | *"Chưa liên kết tài khoản ngân hàng. [Cấu hình ngay]"* |
+| Không có GD | *"Không có giao dịch trong khoảng thời gian đã chọn."* |
+| Feed lỗi | Banner vàng + chi tiết |
+
+## 11. UAT tối thiểu
+
+| ID | Given | When | Then |
+|----|-------|------|------|
+| UAT-CF01-01 | 2 TK + GD 30 ngày | Mở CF-01 | Tổng = Σ TK; grid có dòng |
+| UAT-CF01-02 | Chưa SET-CF-01 | Mở | Empty state + link cấu hình |
+| UAT-CF01-03 | Xuất Excel | Bấm | File có cột grid |
+
+## 12. Cần bổ sung? (review)
+
+| # | Thiếu | Mức | Đề xuất |
+|---|-------|:---:|---------|
+| 1 | **Portfolio: THIN** | P0 | Bỏ cảm giác workstation sao kê; KPI + donut + spark đủ |
+| 2 | Grid GD chi tiết | P2 | Giữ ở DATA-03 |
+
+*DATA-03 = import/sao kê; CF-01 = tóm tắt thanh khoản quyết định.*
+
+## 13. Liên kết
+
+- Parent: [01-phan-he-dong-tien.md](../../01-phan-he-dong-tien.md)
+- DATA-03: [MAIN-DATA-03.md](../MAIN-DATA-03/)
+- SET-CF-01: [SET-CF-01.md](../SET-CF-01/)
