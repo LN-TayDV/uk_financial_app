@@ -22,17 +22,17 @@
 
 | Mã | Loại | Tên |
 |----|------|-----|
-| MAIN-TS-01 | Main | Workspace Đa kỳ (bảng × chart) |
-| MAIN-TS-02 | Main | Ma trận chỉ tiêu × kỳ (heatmap/table) |
-| MAIN-TS-03 | Main | So sánh kỳ & YoY / TTM / CAGR |
-| SET-TS-01 | Setting | Bộ metric yêu thích & dải kỳ mặc định |
-| SET-TS-02 | Setting | Period spine & horizon hệ thống |
+| TSX-001 | Main | Workspace Đa kỳ (bảng × chart) |
+| TSX-002 | Main | Ma trận chỉ tiêu × kỳ (heatmap/table) |
+| TSX-003 | Main | So sánh kỳ & YoY / TTM / CAGR |
+| TSX-101 | Setting | Bộ metric yêu thích & dải kỳ mặc định |
+| TSX-102 | Setting | Period spine & horizon hệ thống |
 
 **Số màn:** 3 Main + 2 Setting.
 
 ---
 
-## 2. MAIN-TS-01 — Workspace Đa kỳ
+## 2. TSX-001 — Workspace Đa kỳ
 
 ### 2.1 Bố cục (bắt buộc Table + Chart)
 
@@ -54,7 +54,7 @@
 | Mã | Nhãn | Mô tả |
 |----|------|-------|
 | `Grain` | Tháng/Quý/Năm | |
-| `TuKy` / `DenKy` | Dải | Max theo SET-TS-02 |
+| `TuKy` / `DenKy` | Dải | Max theo TSX-102 |
 | `AnalysisMode` | SINGLE/COMPARE/RANGE/YOY/TTM | |
 | `MetricIds[]` | 1..N | `#CT` hoặc kpiCode |
 | `OnlyCertified` | bool | |
@@ -69,7 +69,7 @@
 
 ---
 
-## 3. MAIN-TS-02 — Ma trận chỉ tiêu × kỳ
+## 3. TSX-002 — Ma trận chỉ tiêu × kỳ
 
 ### 3.1 Mục đích
 
@@ -86,7 +86,7 @@ Bảng kiểu “financial model”: **hàng = metric**, **cột = kỳ** (12–
 | Distress | Z-Score |
 | Dòng tiền | OCF, FCF |
 
-Preset lưu SET-TS-01.
+Preset lưu TSX-101.
 
 ### 3.3 Visual phụ
 
@@ -94,7 +94,7 @@ Heatmap Δ% (xanh/đỏ) overlay tùy chọn — không thay bảng số gốc.
 
 ---
 
-## 4. MAIN-TS-03 — So sánh & chỉ số biến động
+## 4. TSX-003 — So sánh & chỉ số biến động
 
 | Chế độ | Input | Output bảng |
 |--------|-------|-------------|
@@ -109,7 +109,7 @@ Chart: slope chart (2 kỳ) hoặc line YoY%.
 
 ## 5. Setting
 
-### SET-TS-01 — View & preset
+### TSX-101 — View & preset
 
 | Mã | Mô tả |
 |----|-------|
@@ -119,7 +119,7 @@ Chart: slope chart (2 kỳ) hoặc line YoY%.
 | `PresetPacks` | JSON packs §3.2 |
 | `OpenMode` | RANGE mặc định |
 
-### SET-TS-02 — Period spine hệ thống
+### TSX-102 — Period spine hệ thống
 
 | Mã | Mô tả | Mặc định |
 |----|-------|----------|

@@ -55,7 +55,7 @@ Component: `uk.vue/src/main/webapp/screen-runtime/src/layout/AppPairLayout.vue`.
 
 **Khác `app-compare-layout`** (đã có sẵn) — `app-compare-layout` dùng cho đối chiếu/reconciliation (tỷ lệ chỉnh được 0.2–0.8, có divider "⇄", pane header có tiêu đề) — semantics khác hẳn, **không dùng thay cho nhau**. `app-pair-layout` không có divider, không chỉnh tỷ lệ, không pane header — nhẹ hơn, đúng cho "2 thứ đọc như 1".
 
-**Trạng thái áp dụng thật (2026-08-04):** đã migrate 5 màn — `cf/001`, `cfo/007`, `cfo/010`, `apar/001`, `apar/002` (thay `{screen}-a-chart-row`/`-chart-grid` tay bằng `app-pair-layout`). Ứng viên đã kiểm tra nhưng **không migrate** vì không thật sự là cặp 50/50: `cf/003` (2 chart xếp dọc, 1 chart có điều kiện theo view-mode, không phải "đọc như 1"), `cfo/002` (gauge nhỏ + chart chính khác vai trò/kích cỡ, không phải cặp cân xứng).
+**Trạng thái áp dụng thật (2026-08-04):** đã migrate 5 màn — `CAS/001/a`, `cfo/007`, `cfo/010`, `APA/001/a`, `APA/002/a` (thay `{screen}-a-chart-row`/`-chart-grid` tay bằng `app-pair-layout`). Ứng viên đã kiểm tra nhưng **không migrate** vì không thật sự là cặp 50/50: `CAS/003/a` (2 chart xếp dọc, 1 chart có điều kiện theo view-mode, không phải "đọc như 1"), `CFN/002/a` (gauge nhỏ + chart chính khác vai trò/kích cỡ, không phải cặp cân xứng).
 
 ---
 
@@ -65,7 +65,7 @@ Không có component mới — `<nts-tab-panel>` (`04-dialog-feedback-layout.md`
 
 **Quy tắc R21:** màn hoặc modal có **≥2 khối** bảng/bảng‖chart/chart → bọc trong `<nts-tab-panel>`, **không** tự dựng tab bằng `v-if`/`v-else` + `nts-button` toggle.
 
-**Trạng thái áp dụng thật (2026-08-04):** đã chuyển cả 4 màn vi phạm — `cfo/001` (2 tab), `cfo/002` (2 tab), `cfo/003` (4 tab), `cfo/004` (4 tab, không còn nút toolbar nào khác nên bỏ luôn header) — từ tab-toggle tay sang `<nts-tab-panel v-model="vm.activeTab" :data-source="vm.tabs" .../>`. Mỗi `.vm.ts` được thêm 1 `readonly tabs = computed(() => [{id, title}, ...])` theo đúng shape `TabModel` (`vue-ui/src/vue/controls/layout/NtsTabPanel.vue`) — nội dung từng tab (khối `v-if`/`v-else`/`template`) giữ nguyên, chỉ đổi phần chọn tab. Đã kiểm chứng bằng click thật (Playwright) — chuyển tab đúng nhãn, đúng nội dung, 0 lỗi console.
+**Trạng thái áp dụng thật (2026-08-04):** đã chuyển cả 4 màn vi phạm — `CFN/001/a` (2 tab), `CFN/002/a` (2 tab), `CFN/003/a` (4 tab), `CFN/004/a` (4 tab, không còn nút toolbar nào khác nên bỏ luôn header) — từ tab-toggle tay sang `<nts-tab-panel v-model="vm.activeTab" :data-source="vm.tabs" .../>`. Mỗi `.vm.ts` được thêm 1 `readonly tabs = computed(() => [{id, title}, ...])` theo đúng shape `TabModel` (`vue-ui/src/vue/controls/layout/NtsTabPanel.vue`) — nội dung từng tab (khối `v-if`/`v-else`/`template`) giữ nguyên, chỉ đổi phần chọn tab. Đã kiểm chứng bằng click thật (Playwright) — chuyển tab đúng nhãn, đúng nội dung, 0 lỗi console.
 
 **Quy tắc R19 (cho `nts-dialog`/`nts-modal`):** khi modal có nhiều tab, kích thước modal nên đo 1 lần lúc mở (dựa trên tab cần nhiều chỗ nhất) rồi giữ cố định — không co giãn lại mỗi lần chuyển tab (gây giật layout). Hiện `NtsDialog`/`NtsModal` chưa có cơ chế này sẵn; nếu 1 màn thật cần, làm qua `width`/`height` prop cố định thay vì để tự động theo nội dung tab hiện tại.
 
@@ -89,7 +89,7 @@ Không phải component mới — `nts-dialog`/`nts-modal` (`04-dialog-feedback-
 
 Component: `uk.vue/src/main/webapp/vue-ui/src/vue/layout/NtsScreenHeader.vue`. Đăng ký trong `vue-ui/src/vue/components/registry.ts` (cùng cơ chế `nts-chart`).
 
-Chuẩn hoá pattern đã lặp tay ở 16 màn (`cfo/001-005/010/011`, `apar/001-003`, `data/001-004/102`, `form/002`): period badge + nút Export + nút "?"-giải thích + link nguồn dữ liệu + deep-link chéo màn.
+Chuẩn hoá pattern đã lặp tay ở 16 màn (`CFN/001/a-005/010/011`, `APA/001/a-003`, `DAT/001/a-004/102`, `form/002`): period badge + nút Export + nút "?"-giải thích + link nguồn dữ liệu + deep-link chéo màn.
 
 ```vue
 <nts-screen-header
@@ -107,13 +107,13 @@ Chuẩn hoá pattern đã lặp tay ở 16 màn (`cfo/001-005/010/011`, `apar/00
 
 Props (đều optional — không truyền thì phần tương ứng không render): `periodLabel` (mặc định "Kỳ phân tích (asOf)"), `periodValue`, `exportText`, `explainText`, `dataSourceText`, `deepLinkText`.
 
-Slot mở rộng (thêm 2026-08-04 khi migrate `apar/001`, `apar/002`, `data/003`, `data/004` — không phải màn nào cũng khớp thẳng vào 6 prop chuẩn):
+Slot mở rộng (thêm 2026-08-04 khi migrate `APA/001/a`, `APA/002/a`, `DAT/003/a`, `DAT/004/a` — không phải màn nào cũng khớp thẳng vào 6 prop chuẩn):
 - `#period` — thay hẳn khối period-badge mặc định, dùng khi 1 màn cần **control sống** (vd. `nts-date-picker` cho phép đổi ngày) thay vì badge chỉ đọc.
 - `#badges` — render ngay sau period, trước `#fields` — dùng cho badge trạng thái phụ (vd. "Mode: RANGE 24M", badge "Đã chốt"/"Nháp").
 - `#fields` (đã có từ đầu) — nút/control tuỳ biến xuất hiện **trước** 4 nút chuẩn (Export/Explain/DataSource/DeepLink).
 - Slot mặc định (đã có từ đầu) — nút thêm xuất hiện **sau** deep-link, khi 1 màn cần >1 deep-link.
 
-**Trạng thái áp dụng thật (2026-08-04):** đã migrate `cfo/001`, `cfo/002`, `cfo/003`, `cfo/010`, `cfo/011`, `apar/001`, `apar/002`, `apar/003`, `cfo/005`, `data/003`, `data/004` (11/16 màn — `cfo/001-003` chỉ dùng phần nút hành động, phần chọn tab tách sang `nts-tab-panel` ở mục 3). `cfo/004` bỏ hẳn header (không còn nút nào ngoài tab). 4 màn `data/001`, `data/002`, `data/102`, `form/002` không khớp pattern nào, giữ nguyên.
+**Trạng thái áp dụng thật (2026-08-04):** đã migrate `CFN/001/a`, `CFN/002/a`, `CFN/003/a`, `cfo/010`, `cfo/011`, `APA/001/a`, `APA/002/a`, `apar/003`, `cfo/005`, `DAT/003/a`, `DAT/004/a` (11/16 màn — `CFN/001/a-003` chỉ dùng phần nút hành động, phần chọn tab tách sang `nts-tab-panel` ở mục 3). `CFN/004/a` bỏ hẳn header (không còn nút nào ngoài tab). 4 màn `DAT/001/a`, `DAT/002/a`, `DAT/102/a`, `form/002` không khớp pattern nào, giữ nguyên.
 
 ---
 
@@ -139,9 +139,9 @@ formatMoneyCompact(2_000_000, {unit: ' USD'}); // đơn vị khác ₫ — overr
 | `formatMoneyCompact` | KPI card, tiêu đề, nơi cần đọc nhanh 1 con số lớn (làm tròn theo bậc, mất độ chính xác) |
 | `formatNumber` (đã có) / `toLocaleString('vi-VN')` | Ô bảng, nơi cần giá trị chính xác đầy đủ chữ số |
 
-**Trạng thái áp dụng thật (2026-08-04):** đã áp `formatMoneyCompact` cho **toàn bộ giá trị KPI card tiền tệ** ở 13 màn: `cf/001` (4 card), `cf/004` (1 card, unit USD), `cfo/001`, `cfo/003` (4 card), `cfo/006` (2 card), `cfo/008` (2 card), `cfo/009` (3 card), `cfo/010` (2 card), `apar/001`, `apar/002` (3 card), `apar/003`, `data/005` (3 card). Quy tắc đã áp nhất quán: **chỉ đổi giá trị `app-metric-card`**, giữ nguyên toàn bộ giá trị `<td>` trong bảng chi tiết (cần chính xác đầy đủ chữ số, không rút gọn).
+**Trạng thái áp dụng thật (2026-08-04):** đã áp `formatMoneyCompact` cho **toàn bộ giá trị KPI card tiền tệ** ở 13 màn: `CAS/001/a` (4 card), `cf/004` (1 card, unit USD), `CFN/001/a`, `CFN/003/a` (4 card), `cfo/006` (2 card), `cfo/008` (2 card), `cfo/009` (3 card), `cfo/010` (2 card), `APA/001/a`, `APA/002/a` (3 card), `apar/003`, `DAT/005/a` (3 card). Quy tắc đã áp nhất quán: **chỉ đổi giá trị `app-metric-card`**, giữ nguyên toàn bộ giá trị `<td>` trong bảng chi tiết (cần chính xác đầy đủ chữ số, không rút gọn).
 
-**Cố ý bỏ qua** (không phải sót): tỷ giá/giá per-share (`cf/004` tỷ giá tham chiếu ₫/USD, `cfo/009` giá tham chiếu P0 ₫/CP — rate/đơn giá, rút gọn sẽ sai ngữ nghĩa); số liệu tuân thủ pháp lý ở `cfo/101` (trần lãi vay NĐ132 — cần chính xác tuyệt đối, không rút gọn); giá trị echo lại input vừa nhập (`cfo/008` S0). Các màn đã tự có helper compact riêng từ trước (`formatTy` ở `cfo/003`/`cfo/004`/`cfo/005`) **giữ nguyên, chưa hợp nhất** về `formatMoneyCompact` chung — cùng đạt mục tiêu "đọc nhanh" nhưng qua 2 con đường khác nhau; hợp nhất là việc dọn dẹp nhỏ, không phải bug, để lại cho lần sau.
+**Cố ý bỏ qua** (không phải sót): tỷ giá/giá per-share (`cf/004` tỷ giá tham chiếu ₫/USD, `cfo/009` giá tham chiếu P0 ₫/CP — rate/đơn giá, rút gọn sẽ sai ngữ nghĩa); số liệu tuân thủ pháp lý ở `CFN/101/a` (trần lãi vay NĐ132 — cần chính xác tuyệt đối, không rút gọn); giá trị echo lại input vừa nhập (`cfo/008` S0). Các màn đã tự có helper compact riêng từ trước (`formatTy` ở `CFN/003/a`/`CFN/004/a`/`cfo/005`) **giữ nguyên, chưa hợp nhất** về `formatMoneyCompact` chung — cùng đạt mục tiêu "đọc nhanh" nhưng qua 2 con đường khác nhau; hợp nhất là việc dọn dẹp nhỏ, không phải bug, để lại cho lần sau.
 
 ---
 
@@ -151,7 +151,7 @@ formatMoneyCompact(2_000_000, {unit: ' USD'}); // đơn vị khác ₫ — overr
 
 **Runner `run-ui-tests.cjs`/`number.test.ts` đang lỗi từ trước** (49/53 file `ERR_MODULE_NOT_FOUND`, xác nhận qua git-stash so sánh baseline — không phải do các thay đổi ở đây) — không dùng được làm gate tự động cho tới khi có task riêng sửa runner này. Test case cho `formatMoneyCompact` đã thêm vào `number.test.ts` (7 case) — sẽ chạy được ngay khi runner được sửa.
 
-**Bonus fix ngoài phạm vi Kinjiro** (phát hiện khi kiểm chứng, cùng loại lỗi với `NtsChart` đã sửa trước đó): `NtsSlider.vue` tồn tại nhưng chưa từng đăng ký trong `registry.ts` — vỡ ở `cfo/003`/`cfo/004` (dùng `<nts-slider>`). Đã đăng ký theo đúng pattern hiện có; đã quét toàn bộ `vue-ui/src/vue/**/*.vue` đối chiếu `registry.ts`, xác nhận không còn component top-level nào khác bị thiếu (phần còn sót đều là sub-component nội bộ của `NtsTGrid`/`NtsComboBox`/`NtsTreeView`, không cần đăng ký global).
+**Bonus fix ngoài phạm vi Kinjiro** (phát hiện khi kiểm chứng, cùng loại lỗi với `NtsChart` đã sửa trước đó): `NtsSlider.vue` tồn tại nhưng chưa từng đăng ký trong `registry.ts` — vỡ ở `CFN/003/a`/`CFN/004/a` (dùng `<nts-slider>`). Đã đăng ký theo đúng pattern hiện có; đã quét toàn bộ `vue-ui/src/vue/**/*.vue` đối chiếu `registry.ts`, xác nhận không còn component top-level nào khác bị thiếu (phần còn sót đều là sub-component nội bộ của `NtsTGrid`/`NtsComboBox`/`NtsTreeView`, không cần đăng ký global).
 
 ---
 
@@ -159,8 +159,8 @@ formatMoneyCompact(2_000_000, {unit: ' USD'}); // đơn vị khác ₫ — overr
 
 - Migrate phần còn lại của 55 màn (chưa dùng `nts-screen-header`/`app-pair-layout`/`formatMoneyCompact` vì không khớp pattern rõ, xem trạng thái áp dụng ở mục 2/5/6) — cần BA riêng nếu muốn ép vào, không nên ép cho đủ số.
 - Bậc spacing lẻ (4/6/10/14/20px, ~96 khai báo `gap:`) chưa tokenize — xem lý do ở mục 1.
-- Hợp nhất `formatTy` (helper compact cục bộ ở `cfo/003`/`cfo/004`/`cfo/005`) về `formatMoneyCompact` chung — dọn dẹp nhỏ, không phải bug.
-- `NtsTGrid` chưa được dùng ở `cfo/001`, `cfo/010`, `apar/003` (đang viết `<table>` tay dù `NtsTGrid` đã hỗ trợ freeze/pin/subtotal) — không liên quan Kinjiro, cần audit riêng.
+- Hợp nhất `formatTy` (helper compact cục bộ ở `CFN/003/a`/`CFN/004/a`/`cfo/005`) về `formatMoneyCompact` chung — dọn dẹp nhỏ, không phải bug.
+- `NtsTGrid` chưa được dùng ở `CFN/001/a`, `cfo/010`, `apar/003` (đang viết `<table>` tay dù `NtsTGrid` đã hỗ trợ freeze/pin/subtotal) — không liên quan Kinjiro, cần audit riêng.
 - Không có thang z-index nào trong app thật (toàn số rải rác: 10005, 120050, 90012...) — Kinjiro cũng không có SSOT để port, cần thiết kế mới từ đầu.
 - Không có SSOT màu/theme cho `NtsChart`/ECharts — mỗi màn tự viết `EChartsOption` từ đầu, có đoạn boilerplate lặp lại (`grid:{left:64,...}`) — Kinjiro cũng không có theme SSOT (màu hardcode tay trong JS mockup) nên không có gì để port, đây sẽ là việc thiết kế mới.
 - Hai lớp token song song (`$hr-*` SCSS cũ vs `--uk-app-*` CSS runtime) — patch này chỉ làm việc trong lớp runtime, không gộp 2 lớp.

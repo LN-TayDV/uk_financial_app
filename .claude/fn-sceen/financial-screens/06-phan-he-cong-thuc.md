@@ -21,10 +21,10 @@
 
 | Mã | Loại | Tên màn |
 |----|------|---------|
-| MAIN-FORM-01 | Main | Thư viện Công thức |
-| MAIN-FORM-02 | Main | Soạn thảo Công thức |
-| SET-FORM-01 | Setting | Quản lý Biến số Hệ thống |
-| SET-FORM-02 | Setting | Môi trường Kiểm thử Công thức |
+| FRM-001 | Main | Thư viện Công thức |
+| FRM-002 | Main | Soạn thảo Công thức |
+| FRM-101 | Setting | Quản lý Biến số Hệ thống |
+| FRM-102 | Setting | Môi trường Kiểm thử Công thức |
 
 ### 1.2 Nhóm công thức (tab tra cứu)
 
@@ -48,14 +48,14 @@
 
 ---
 
-## 2. MAIN-FORM-01 — Thư viện Công thức
+## 2. FRM-001 — Thư viện Công thức
 
 ### 2.1 Thông tin chung
 
 | Hạng mục | Giá trị |
 |----------|---------|
 | **Menu** | Công thức → Thư viện |
-| **Setting** | SET-FORM-01 |
+| **Setting** | FRM-101 |
 
 ### 2.2 Bố cục
 
@@ -98,12 +98,12 @@
 |--------|-------|-------|
 | **Tính thử** | CFO+ | Modal nhập biến → kết quả |
 | **Xem lộ trình** | Tất cả | Sơ đồ phụ thuộc công thức |
-| **Nhân bản** | QTV | → MAIN-FORM-02 |
+| **Nhân bản** | QTV | → FRM-002 |
 | **Đóng băng** | QTV | Không cho sửa/xóa |
 
 ---
 
-## 3. MAIN-FORM-02 — Soạn thảo Công thức
+## 3. FRM-002 — Soạn thảo Công thức
 
 ### 3.1 Bố cục
 
@@ -114,7 +114,7 @@
 │ {TaiSanBinhQuan}                    │                                                 │
 │ {VCSH} ...                          │  [Kiểm tra cú pháp]                             │
 ├─ Mô tả nghiệp vụ (textarea) ────────┴───────────────────────────────────────────────┤
-└─ [Hủy] [Lưu nháp] [Lưu & Kích hoạt] [Chạy thử → SET-FORM-02] ──────────────────────┘
+└─ [Hủy] [Lưu nháp] [Lưu & Kích hoạt] [Chạy thử → FRM-102] ──────────────────────┘
 ```
 
 ### 3.2 Bảng trường
@@ -125,7 +125,7 @@
 | `MaCongThuc` | Mã | Text | | Auto hoặc custom |
 | `NhomCongThuc` | Nhóm | Dropdown | ✓ | |
 | `BieuThuc` | Biểu thức | Editor | ✓ | Cú pháp engine |
-| `BienSuDung` | Biến sử dụng | List | | Từ SET-FORM-01 |
+| `BienSuDung` | Biến sử dụng | List | | Từ FRM-101 |
 | `MoTa` | Mô tả nghiệp vụ | Textarea | | |
 | `TrangThai` | Trạng thái | Dropdown | | Nháp / Hoạt động |
 
@@ -135,12 +135,12 @@
 |--------|-------|
 | **Kiểm tra cú pháp** | Báo lỗi ngoặc, biến không tồn tại |
 | **Lưu nháp** | Chưa dùng trên MAIN |
-| **Lưu & Kích hoạt** | Hiện trên MAIN-FORM-01 |
-| **Chạy thử** | → SET-FORM-02 |
+| **Lưu & Kích hoạt** | Hiện trên FRM-001 |
+| **Chạy thử** | → FRM-102 |
 
 ---
 
-## 4. SET-FORM-01 — Quản lý Biến số Hệ thống
+## 4. FRM-101 — Quản lý Biến số Hệ thống
 
 | Mã | Nhãn VN | Kiểu | BB | Mô tả |
 |----|---------|------|:--:|-------|
@@ -162,7 +162,7 @@
 
 ---
 
-## 5. SET-FORM-02 — Môi trường Kiểm thử Công thức
+## 5. FRM-102 — Môi trường Kiểm thử Công thức
 
 ### 5.1 Bố cục
 
@@ -192,10 +192,10 @@
 
 | Màn | NV | KT | KTT | CFO | GD | QTV |
 |-----|:--:|:--:|:---:|:---:|:--:|:---:|
-| MAIN-FORM-01 | — | — | ✓ | ✓ | — | ✓ |
-| MAIN-FORM-02 | — | — | — | ✓ | — | ✓ |
-| SET-FORM-01 | — | — | — | ✓ | — | ✓ |
-| SET-FORM-02 | — | — | ✓ | ✓ | — | ✓ |
+| FRM-001 | — | — | ✓ | ✓ | — | ✓ |
+| FRM-002 | — | — | — | ✓ | — | ✓ |
+| FRM-101 | — | — | — | ✓ | — | ✓ |
+| FRM-102 | — | — | ✓ | ✓ | — | ✓ |
 
 ---
 

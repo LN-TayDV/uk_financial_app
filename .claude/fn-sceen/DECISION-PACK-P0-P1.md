@@ -31,7 +31,7 @@
 | # | #CT | Câu quyết định | Màn chủ | HOME | Inputs BCTC/khác | VN wrapper | API stub kế tiếp |
 |---|-----|----------------|---------|------|------------------|------------|------------------|
 | 1 | **#256/#257 Z″** | Có nguy cơ distress? | **CFO-02** | Pulse Z + vùng | WC, LN_GIU_LAI, EBIT, VCSH, NO, TS (, DT) | **Cấm #236** DN chưa NY; ngưỡng 2.9 / 1.1 | `POST …/zscore` |
-| 2 | **#399 DSCR** | Còn headroom covenant? | CFO-02 tab | R2 radar | EBITDA, Capex?, lãi+gốc (stub SET) | ngưỡng min 1.25 (SET-CFO-02) | `POST …/covenant` |
+| 2 | **#399 DSCR** | Còn headroom covenant? | CFO-02 tab | R2 radar | EBITDA, Capex?, lãi+gốc (stub SET) | ngưỡng min 1.25 (CFN-102) | `POST …/covenant` |
 | 3 | **#128 TIE / #397 Debt/EBITDA** | Đòn bẩy / trả lãi | CFO-02 tab | headroom strip | EBIT, lãi; Nợ, EBITDA | ICR≥3; D/EBITDA≤3.5 | cùng `covenant` |
 | 4 | **#11 Current** | Thanh khoản ngắn hạn | CF-01 / HOME | KPI phụ | TS_NHANH, NO_NHANH | — | derive từ periods |
 | 5 | **#12 Quick** | Thanh khoản nhanh | CF-01 | — | TS_NHANH−tồnkho, NO_NHANH | không gắn nhầm #11 | CF-01 sau |
@@ -45,9 +45,9 @@
 
 | # | #CT | Câu quyết định | Màn | Inputs | Ghi chú |
 |---|-----|----------------|-----|--------|---------|
-| 9 | **#88 WACC** | Chi phí vốn dùng discount | SET-CFO-01 → CFO-03 | Rf, ERP, β, Rd, Tc | SET trước |
+| 9 | **#88 WACC** | Chi phí vốn dùng discount | CFN-101 → CFO-03 | Rf, ERP, β, Rd, Tc | SET trước |
 | 10 | **#62–67** | Dự án có NPV+? | CFO-03 | CF array, WACC | Scenario |
-| 11 | **#81 / #87** | Ke (CAPM) | SET-CFO-01 | Rf, β, ERP | Feed WACC |
+| 11 | **#81 / #87** | Ke (CAPM) | CFN-101 | Rf, β, ERP | Feed WACC |
 | 12 | **#133 / #146** | SGR vs tăng trưởng DT | CFO-01 banner | ROE, retention, ΔDT | đã có banner mock |
 | 13 | **#173–174** | Burn / runway | CF / HOME | cash burn | startup-ish |
 | 14 | **#1 / #2 NWC** | Δ vốn lưu động | CF-03 | WC series | |

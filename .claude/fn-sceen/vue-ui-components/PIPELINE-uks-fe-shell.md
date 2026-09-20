@@ -6,7 +6,7 @@
 | **1b** FRONTIER ADR | **SEALED** | ADR-FE-01…05 |
 | **2** Skill + rule | **SEALED** | `skills/fn-screen-shell` · `rules/fn-screen-shell.mdc` |
 | **3** Shell runtime | **SEALED** | `AppPageLayout` + `fmt.ts` + `AppShellDialog` |
-| **4** Migrate 2 mẫu | **SEALED** | `cfo/001` · `cf/004` |
+| **4** Migrate 2 mẫu | **SEALED** | `CFN/001/a` · `cf/004` |
 | **5** Audit + lô A/B/C | **SEALED** | `_tools/audit_screen_shell.py` · report · P0=0 |
 | **6** Interaction playbook | **SEALED** (re-verify) | `00b-uks-fe-interaction-playbook.md` (I-01…I-10 + I-10b) |
 | **7** Recursive Best-First | **SEALED** (re-run) | P0=0 · FRONTIER=ADR only · `_tools/PROMPT7-recursive-report.md` |
@@ -24,8 +24,8 @@ Muốn mở lại: chỉ khi P0 regression · BA mở ADR-FE-01…03/06 · hoặ
 |------|-------------|
 | Audit trước PR FE | `npm run audit:screen-shell` (cwd `uk.vue/.../webapp`) hoặc `python .claude/fn-sceen/vue-ui-components/_tools/audit_screen_shell.py --fail-on-p0` |
 | Smoke static màn nóng | `_tools/SMOKE-hot-screens.md` |
-| App thật | `npm run uk -- run` · `dev home/001` · `demo` (catalog `demo/001/c`) |
-| Blocker `uk run` | ~~`func/001` esbuild miss Vite~~ → **FIXED** `moduleNeedsFullVite` (không sticky-cache esbuild; scss/katex/nested `.vue` → Vite). Verify: Vite build `func/001` OK |
+| App thật | `npm run uk -- run` · `dev HOM/001/a` · `demo` (catalog `demo/001/c`) |
+| Blocker `uk run` | ~~`TSX/001/a` esbuild miss Vite~~ → **FIXED** `moduleNeedsFullVite` (không sticky-cache esbuild; scss/katex/nested `.vue` → Vite). Verify: Vite build `TSX/001/a` OK |
 | Nghiệp vụ / bug | Skill `fn-screen-shell` bắt buộc — **không** research layout thêm |
 
 ## Re-run audit

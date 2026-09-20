@@ -20,14 +20,14 @@
 
 | Mã | Loại | Tên |
 |----|------|-----|
-| MAIN-GOV-01 | Main | Chốt số kỳ phân tích |
-| UI-EXPLAIN | Component | Panel Giải thích chỉ số (nhúng HOME/CFO/CF/APAR) |
+| GOV-001 | Main | Chốt số kỳ phân tích |
+| UID-001 | Component | Panel Giải thích chỉ số (nhúng HOME/CFO/CF/APAR) |
 
 ---
 
-## 2. MAIN-GOV-01 — Chốt số kỳ (Certify metrics)
+## 2. GOV-001 — Chốt số kỳ (Certify metrics)
 
-> SSOT wire + G5: [`screens/MAIN-GOV-01/SPEC.md`](./screens/MAIN-GOV-01/SPEC.md) · mock HTML cùng folder.  
+> SSOT wire + G5: [`screens/GOV-001/SPEC.md`](./screens/GOV-001/SPEC.md) · mock HTML cùng folder.  
 > **Không** tạo MAIN-GOV-02 — bulk = tab wizard trên GOV-01.
 
 ### 2.1 Tab A — Chốt một kỳ
@@ -81,7 +81,7 @@ Lịch sử nhiều kỳ: DATA-06 → wizard bước 1.
 
 ---
 
-## 3. UI-EXPLAIN — Panel Giải thích chỉ số (Explain-the-number)
+## 3. UID-001 — Panel Giải thích chỉ số (Explain-the-number)
 
 ### 3.1 Trigger
 
@@ -121,7 +121,7 @@ Mọi KPI card / điểm chart quan trọng có icon **?** hoặc click vào s�
 
 | Màn | KPI tối thiểu |
 |-----|----------------|
-| HOME-00 | Tiền khả dụng, PT quá hạn, Current, Covenant headroom |
+| HOM-001 | Tiền khả dụng, PT quá hạn, Current, Covenant headroom |
 | CFO-01 | ROE + 3 nhân tố |
 | CFO-02 | Z + từng Xi |
 | CFO-03 | NPV, IRR, WACC dùng chiết khấu |
@@ -130,7 +130,7 @@ Mọi KPI card / điểm chart quan trọng có icon **?** hoặc click vào s�
 
 ---
 
-## 4. Version / Lock scenario — MAIN-CF-02 (bổ sung P0)
+## 4. Version / Lock scenario — CAS-002 (bổ sung P0)
 
 > Chi tiết bố cục CF: [01-phan-he-dong-tien.md](./01-phan-he-dong-tien.md). Mục này là **yêu cầu governance bắt buộc**.
 

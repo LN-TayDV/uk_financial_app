@@ -53,7 +53,7 @@ Mọi màn insight mặc định theo hướng **table-first + chuỗi thời gi
 | TT 99/2025 | DN lớn từ 01/01/2026 |
 | TT 133/2016 | DN vừa & nhỏ |
 
-Chọn tại **SET-SYS-01**. Mapping dòng BCTC khi **Import** (MAIN-DATA-01) — không duy trì CoA editor trong sản phẩm.
+Chọn tại **SYS-101**. Mapping dòng BCTC khi **Import** (DAT-001) — không duy trì CoA editor trong sản phẩm.
 
 ---
 
@@ -84,7 +84,7 @@ Chọn tại **SET-SYS-01**. Mapping dòng BCTC khi **Import** (MAIN-DATA-01) �
 | `GhiChu` | Ghi chú | Textarea | ≤ 500 ký tự |
 | `FormulaRef` | Mã công thức | Tooltip | `#17`, `#88`… |
 
-**Thanh kỳ chung (P0):** mọi màn insight nhúng component [`UI-PERIOD-BAR`](./screens/UI-PERIOD-BAR/SPEC.md) (`grain` · `TuKy`/`DenKy` · `AnalysisMode` · preset). Chi tiết spine/mode: [00-quy-tac-bang…](./00-quy-tac-bang-time-series-da-ky.md).
+**Thanh kỳ chung (P0):** mọi màn insight nhúng component [`UID-002`](./screens/UID-002/SPEC.md) (`grain` · `TuKy`/`DenKy` · `AnalysisMode` · preset). Chi tiết spine/mode: [00-quy-tac-bang…](./00-quy-tac-bang-time-series-da-ky.md).
 
 ---
 
@@ -92,15 +92,15 @@ Chọn tại **SET-SYS-01**. Mapping dòng BCTC khi **Import** (MAIN-DATA-01) �
 
 | Icon | Nhãn | Màn vào |
 |------|------|---------|
-| 🏠 | Trang chủ | HOME-00 |
-| 📊 | Phân tích CFO | MAIN-CFO-04 |
-| 📈 | Phân tích đa kỳ | MAIN-TS-01 |
-| 🧮 | Công thức | MAIN-FORM-01 |
-| 💧 | Dòng tiền | MAIN-CF-02 |
-| 🤝 | Công nợ | MAIN-APAR-01 |
-| 📥 | Nguồn dữ liệu ★ | MAIN-DATA-01 |
-| ✅ | Chốt số kỳ | MAIN-GOV-01 |
-| ⚙️ | Cài đặt | SET-SYS-01 |
+| 🏠 | Trang chủ | HOM-001 |
+| 📊 | Phân tích CFO | CFN-004 |
+| 📈 | Phân tích đa kỳ | TSX-001 |
+| 🧮 | Công thức | FRM-001 |
+| 💧 | Dòng tiền | CAS-002 |
+| 🤝 | Công nợ | APA-001 |
+| 📥 | Nguồn dữ liệu ★ | DAT-001 |
+| ✅ | Chốt số kỳ | GOV-001 |
+| ⚙️ | Cài đặt | SYS-101 |
 
 ---
 

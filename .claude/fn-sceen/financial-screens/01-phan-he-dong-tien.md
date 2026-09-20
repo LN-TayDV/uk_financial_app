@@ -22,29 +22,29 @@
 
 | Mã | Loại | Tên màn (tiếng Việt) |
 |----|------|----------------------|
-| MAIN-CF-01 | Main | Bảng điều khiển Dòng tiền |
-| MAIN-CF-02 | Main | Dự báo Dòng tiền |
-| MAIN-CF-03 | Main | Báo cáo Lưu chuyển Tiền tệ |
-| SET-CF-01 | Setting | Cấu hình Nguồn dữ liệu Dòng tiền |
-| SET-CF-02 | Setting | Kịch bản Dự báo Dòng tiền |
+| CAS-001 | Main | Bảng điều khiển Dòng tiền |
+| CAS-002 | Main | Dự báo Dòng tiền |
+| CAS-003 | Main | Báo cáo Lưu chuyển Tiền tệ |
+| CAS-101 | Setting | Cấu hình Nguồn dữ liệu Dòng tiền |
+| CAS-102 | Setting | Kịch bản Dự báo Dòng tiền |
 
 ### 1.2 Sơ đồ phụ thuộc Setting → Main
 
 ```mermaid
 flowchart TB
-    DATA[MAIN-DATA-01\nImport] --> SET_CF01[SET-CF-01]
-    SET_SYS03[SET-SYS-03] --> SET_CF01
-    SET_CF01 --> MAIN_CF01[MAIN-CF-01]
-    SET_CF02[SET-CF-02] --> MAIN_CF02[MAIN-CF-02]
+    DATA[DAT-001\nImport] --> SET_CF01[CAS-101]
+    SET_SYS03[SYS-103] --> SET_CF01
+    SET_CF01 --> MAIN_CF01[CAS-001]
+    SET_CF02[CAS-102] --> MAIN_CF02[CAS-002]
     MAIN_CF01 --> MAIN_CF02
-    DATA --> MAIN_CF03[MAIN-CF-03 B03]
+    DATA --> MAIN_CF03[CAS-003 B03]
 ```
 
-**Thứ tự:** SET-SYS-03 → SET-CF-01 → DATA import → CF-01 → SET-CF-02 → CF-02 → CF-03
+**Thứ tự:** SYS-103 → CAS-101 → DATA import → CF-01 → CAS-102 → CF-02 → CF-03
 
 ---
 
-## 2. MAIN-CF-01 — Bảng điều khiển Dòng tiền
+## 2. CAS-001 — Bảng điều khiển Dòng tiền
 
 ### 2.1 Thông tin chung
 
@@ -52,7 +52,7 @@ flowchart TB
 |----------|---------|
 | **Mục đích** | Xem số dư thực tế và biến động thu/chi theo thời gian |
 | **Menu** | Dòng tiền → Bảng điều khiển |
-| **Setting bắt buộc** | SET-CF-01, SET-SYS-03 |
+| **Setting bắt buộc** | CAS-101, SYS-103 |
 
 ### 2.2 Bố cục giao diện
 
@@ -73,7 +73,7 @@ flowchart TB
 
 | Mã | Nhãn VN | Kiểu | BB | Validation | Ghi chú |
 |----|---------|------|:--:|------------|---------|
-| `TaiKhoanNH` | Tài khoản ngân hàng | Tab | ✓ | Phải có trong SET-CF-01 | Số TK + tên NH |
+| `TaiKhoanNH` | Tài khoản ngân hàng | Tab | ✓ | Phải có trong CAS-101 | Số TK + tên NH |
 | `BoLocTienTe` | Loại tiền | Dropdown | | VND/USD/EUR | Mặc định VND |
 | `TuNgay` | Từ ngày | Date | ✓ | ≤ DenNgay | Mặc định: −30 ngày |
 | `DenNgay` | Đến ngày | Date | ✓ | ≤ hôm nay | |
@@ -93,7 +93,7 @@ flowchart TB
 |--------|-----------|---------|
 | **Làm mới số dư** | CFO/KTT | Feed NH hoặc nhắc import DATA |
 | **Xuất Excel** | Có dữ liệu | Tải file `.xlsx` |
-| **Nguồn dữ liệu** | KTT, QTV | → MAIN-DATA-01 / SET-CF-01 |
+| **Nguồn dữ liệu** | KTT, QTV | → DAT-001 / CAS-101 |
 
 ### 2.5 Quy tắc nghiệp vụ
 
@@ -109,15 +109,15 @@ flowchart TB
 
 ---
 
-## 3. MAIN-CF-02 — Dự báo Dòng tiền
+## 3. CAS-002 — Dự báo Dòng tiền
 
 ### 3.1 Thông tin chung
 
 | Hạng mục | Giá trị |
 |----------|---------|
 | **Mục đích** | Dự phóng tiền vào/ra; cảnh báo thiếu hụt tiền mặt |
-| **Setting** | SET-CF-02 (bắt buộc) |
-| **Dữ liệu đầu vào** | MAIN-CF-01 (số dư), MAIN-APAR-01/02, DATA-05 |
+| **Setting** | CAS-102 (bắt buộc) |
+| **Dữ liệu đầu vào** | CAS-001 (số dư), APA-001/02, DATA-05 |
 | **UI đa kỳ** | Bảng **13 tuần** (Fwd) + bảng/chart **Actual 12 tháng** cạnh (không trộn scenario) |
 
 ### 3.2 Bố cục
@@ -148,7 +148,7 @@ flowchart TB
 | `SoDuCuoiKyDuKien` | Số dư cuối kỳ dự kiến | Tiền | | readonly |
 | `NgayChamNguong` | Ngày chạm ngưỡng an toàn | Date | | readonly; null nếu OK |
 | `TienThieuHutToiDa` | Thiếu hụt lớn nhất | Tiền | | readonly |
-| `NguongAnToan` | Ngưỡng tiền mặt an toàn | Tiền | | Từ SET-CF-02 |
+| `NguongAnToan` | Ngưỡng tiền mặt an toàn | Tiền | | Từ CAS-102 |
 
 ### 3.4 Hành động
 
@@ -159,20 +159,20 @@ flowchart TB
 | **Khóa phiên bản** | Lock cho HOME/báo cáo |
 | **So sánh 2 phiên bản** | Overlay closing |
 | **Xuất báo cáo** | PDF/Excel |
-| **Cài đặt kịch bản** | → SET-CF-02 |
+| **Cài đặt kịch bản** | → CAS-102 |
 
 ### 3.5 Quy tắc tính toán (mô tả nghiệp vụ)
 
 | Thành phần | Nguồn |
 |------------|-------|
-| Thu dự kiến | Lịch thu AR × giả định thu (MAIN-APAR-01) |
-| Chi dự kiến | AP đến hạn (MAIN-APAR-02) + vay/định kỳ (Phase 1.1) |
-| Kịch bản Thận trọng | Hệ số SET-CF-02 |
+| Thu dự kiến | Lịch thu AR × giả định thu (APA-001) |
+| Chi dự kiến | AP đến hạn (APA-002) + vay/định kỳ (Phase 1.1) |
+| Kịch bản Thận trọng | Hệ số CAS-102 |
 | Governance | Chỉ scenario **Đã khóa** feed alert HOME mặc định |
 
 ---
 
-## 4. MAIN-CF-03 — Báo cáo Lưu chuyển Tiền tệ
+## 4. CAS-003 — Báo cáo Lưu chuyển Tiền tệ
 
 ### 4.1 Thông tin chung
 
@@ -180,7 +180,7 @@ flowchart TB
 |----------|---------|
 | **Mục đích** | Lập B03 theo chuẩn VN; xuất nộp / nội bộ |
 | **Căn cứ** | VAS 03; Phụ lục B03 TT200 hoặc TT99 |
-| **Setting** | SET-SYS-01, SET-SYS-05; nguồn MAIN-DATA-01 |
+| **Setting** | SYS-101, SYS-105; nguồn DAT-001 |
 
 ### 4.2 Bố cục (chốt G4 — dual view)
 
@@ -195,7 +195,7 @@ flowchart TB
 └──────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-Chi tiết field/UAT: [`screens/MAIN-CF-03/SPEC.md`](./screens/MAIN-CF-03/SPEC.md).
+Chi tiết field/UAT: [`screens/CAS-003/SPEC.md`](./screens/CAS-003/SPEC.md).
 
 ### 4.3 Bảng trường
 
@@ -209,23 +209,23 @@ Chi tiết field/UAT: [`screens/MAIN-CF-03/SPEC.md`](./screens/MAIN-CF-03/SPEC.m
 | `DongTienDT` | II. Hoạt động đầu tư | Nhóm dòng | | |
 | `DongTienTC` | III. Hoạt động tài chính | Nhóm dòng | | |
 | `TienDauKy` | Tiền đầu kỳ | Tiền | | TK 111+112 |
-| `TienCuoiKy` | Tiền cuối kỳ | Tiền | | Phải khớp MAIN-CF-01 |
+| `TienCuoiKy` | Tiền cuối kỳ | Tiền | | Phải khớp CAS-001 |
 
 ### 4.4 Hành động
 
 | Nút VN | Mô tả |
 |--------|-------|
 | **Tạo / tải báo cáo** | Từ BCTC import (DATA) hoặc tính gián tiếp nếu đủ số |
-| **Xuất PDF** | Luôn FILING_2COL + header DN (SET-SYS-01) |
+| **Xuất PDF** | Luôn FILING_2COL + header DN (SYS-101) |
 
 ### 4.5 Quy tắc
 
-- Tiền cuối kỳ B03 = tổng số dư MAIN-CF-01 (cùng kỳ); lệch → cảnh báo đỏ.
-- Nguồn ưu tiên: B03 đã import tại MAIN-DATA-01.
+- Tiền cuối kỳ B03 = tổng số dư CAS-001 (cùng kỳ); lệch → cảnh báo đỏ.
+- Nguồn ưu tiên: B03 đã import tại DAT-001.
 
 ---
 
-## 5. SET-CF-01 — Cấu hình Nguồn dữ liệu Dòng tiền
+## 5. CAS-101 — Cấu hình Nguồn dữ liệu Dòng tiền
 
 ### 5.1 Thông tin chung
 
@@ -233,7 +233,7 @@ Chi tiết field/UAT: [`screens/MAIN-CF-03/SPEC.md`](./screens/MAIN-CF-03/SPEC.m
 |----------|---------|
 | **Ai cấu hình** | KTT, QTV |
 | **Khi nào** | Lần đầu triển khai; thêm TK mới |
-| **Ảnh hưởng** | MAIN-CF-01 |
+| **Ảnh hưởng** | CAS-001 |
 
 ### 5.2 Bố cục — Danh sách + Form chi tiết
 
@@ -270,7 +270,7 @@ Chi tiết field/UAT: [`screens/MAIN-CF-03/SPEC.md`](./screens/MAIN-CF-03/SPEC.m
 
 ---
 
-## 6. SET-CF-02 — Kịch bản Dự báo Dòng tiền
+## 6. CAS-102 — Kịch bản Dự báo Dòng tiền
 
 ### 6.1 Bảng trường
 
@@ -297,11 +297,11 @@ Chi tiết field/UAT: [`screens/MAIN-CF-03/SPEC.md`](./screens/MAIN-CF-03/SPEC.m
 
 | Màn | NV | KT | KTT | CFO | GD | QTV |
 |-----|:--:|:--:|:---:|:---:|:--:|:---:|
-| MAIN-CF-01 | — | ✓ | ✓ | ✓ | ✓ | ✓ |
-| MAIN-CF-02 | — | — | ✓ | ✓ | ✓ | ✓ |
-| MAIN-CF-03 | — | ✓ | ✓ | ✓ | ✓ | ✓ |
-| SET-CF-01 | — | — | ✓ | ✓ | — | ✓ |
-| SET-CF-02 | — | — | ✓ | ✓ | — | ✓ |
+| CAS-001 | — | ✓ | ✓ | ✓ | ✓ | ✓ |
+| CAS-002 | — | — | ✓ | ✓ | ✓ | ✓ |
+| CAS-003 | — | ✓ | ✓ | ✓ | ✓ | ✓ |
+| CAS-101 | — | — | ✓ | ✓ | — | ✓ |
+| CAS-102 | — | — | ✓ | ✓ | — | ✓ |
 
 ---
 
@@ -312,4 +312,4 @@ Chi tiết field/UAT: [`screens/MAIN-CF-03/SPEC.md`](./screens/MAIN-CF-03/SPEC.m
 | Home | [00-home.md](./00-home.md) |
 | Nguồn dữ liệu (B03/NH) | [04-nguon-du-lieu.md](./04-nguon-du-lieu.md) |
 | Công nợ (DSO/DPO) | [03-phan-he-cong-no.md](./03-phan-he-cong-no.md) |
-| Cài đặt NH | [07-cai-dat-he-thong.md](./07-cai-dat-he-thong.md) — SET-SYS-03 |
+| Cài đặt NH | [07-cai-dat-he-thong.md](./07-cai-dat-he-thong.md) — SYS-103 |

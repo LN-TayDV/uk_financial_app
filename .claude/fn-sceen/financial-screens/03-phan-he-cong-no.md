@@ -22,9 +22,9 @@
 
 | Mã | Loại | Tên |
 |----|------|-----|
-| MAIN-APAR-01 | Main | Phân tích Phải thu & Tuổi nợ |
-| MAIN-APAR-02 | Main | Phân tích Phải trả & Lịch đến hạn |
-| SET-APAR-01 | Setting | Hạn mức tín dụng & kỳ hạn |
+| APA-001 | Main | Phân tích Phải thu & Tuổi nợ |
+| APA-002 | Main | Phân tích Phải trả & Lịch đến hạn |
+| APA-101 | Setting | Hạn mức tín dụng & kỳ hạn |
 
 **Đã xóa:** SET-APAR-02 Nhắc nợ Email/Zalo/SMS.
 
@@ -32,9 +32,9 @@
 
 ```mermaid
 flowchart LR
-  DATA[MAIN-DATA-01] --> AR[APAR-01]
+  DATA[DAT-001] --> AR[APAR-01]
   DATA --> AP[APAR-02]
-  SET01[SET-APAR-01] --> AR
+  SET01[APA-101] --> AR
   SET01 --> AP
   AR --> CF[CF-02 thu]
   AP --> CF2[CF-02 chi]
@@ -44,7 +44,7 @@ flowchart LR
 
 ---
 
-## 2. MAIN-APAR-01 — Phải thu & tuổi nợ
+## 2. APA-001 — Phải thu & tuổi nợ
 
 ### KPI
 
@@ -96,20 +96,20 @@ Mode mặc định RANGE 24M; deep-link TS Hub metric DSO.
 |-----|-------|
 | **Xuất Excel** | Danh sách aging (+ cột bucket) |
 | **Lọc quá hạn** | Filter 4 bucket PD* |
-| **Mở nguồn dữ liệu** | MAIN-DATA-04 |
+| **Mở nguồn dữ liệu** | DAT-004 |
 
 **Đã bỏ:** Gửi nhắc nợ, ghi nhận thu → sổ KT.
 
 ### Quy tắc
 
 - Σ bucket = tổng còn nợ (±1₫)  
-- Vượt hạn mức SET-APAR-01 → đỏ  
+- Vượt hạn mức APA-101 → đỏ  
 - DSO tooltip `#17`  
 - Bucket theo bảng chuẩn phía trên (không còn 3-cột 0–30 / 31–60 / >60)
 
 ---
 
-## 3. MAIN-APAR-02 — Phải trả & lịch đến hạn
+## 3. APA-002 — Phải trả & lịch đến hạn
 
 ### KPI
 
@@ -136,7 +136,7 @@ Mode RANGE 24M; không tạo lệnh chi.
 
 ---
 
-## 4. SET-APAR-01 — Hạn mức & kỳ hạn
+## 4. APA-101 — Hạn mức & kỳ hạn
 
 | Mã | Nhãn | Mô tả |
 |----|------|-------|
@@ -152,8 +152,8 @@ Mode RANGE 24M; không tạo lệnh chi.
 
 | Màn | KTT | CFO | GD | QTV |
 |-----|:---:|:---:|:--:|:---:|
-| MAIN-APAR-01/02 | ✓ | ✓ | ✓ | ✓ |
-| SET-APAR-01 | ✓ | ✓ | — | ✓ |
+| APA-001/02 | ✓ | ✓ | ✓ | ✓ |
+| APA-101 | ✓ | ✓ | — | ✓ |
 
 ---
 

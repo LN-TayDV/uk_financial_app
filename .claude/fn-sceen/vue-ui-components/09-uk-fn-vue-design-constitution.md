@@ -76,7 +76,7 @@ continuation of the JSF Article II, not a reinterpretation.
 | `nts-tab-panel` screens | **16** |
 | `nts-accordion` screens | **1** |
 | `ntsModal()` call sites | **3** (low — most screens are still Phase 0 single-page mocks, few child-dialog flows) |
-| `variant="primary"` occurrences (raw grep — **understates real compliance**, see §07.2) | **4** (`gov/001`, `data/001`, `cf/001`) |
+| `variant="primary"` occurrences (raw grep — **understates real compliance**, see §07.2) | **4** (`GOV/001/a`, `DAT/001/a`, `CAS/001/a`) |
 | Primary Action zoning, full per-screen audit (62 screens) | **56 already-OK** (mostly via `nts-button-link` "Lưu", which has no `variant` prop by convention) / **4 genuinely missing** / **2 ambiguous** |
 | `variant="danger"` occurrences | **10** |
 | `useErrors()` call sites | **0** |
@@ -191,7 +191,7 @@ by [`02-forms-va-buttons.md`](./02-forms-va-buttons.md), not a new composite.
 | `ntsFixedTable` | `nts-fixed-table` | — |
 
 **Rules (unchanged in spirit from JSF Article IX):**
-1. `nts-grid-list` for simple selectable lists (3 filters/results screens found: `data/003`, `cf/002`, plus catalog demo pages).
+1. `nts-grid-list` for simple selectable lists (3 filters/results screens found: `DAT/003/a`, `CAS/002/a`, plus catalog demo pages).
 2. `nts-grid` (→ `NtsTGrid`) when cells are editable or rich `ntsControls` config is required.
 3. Prefer virtualization (`useTGridVirtualScroll`) over manual paging for large lists — same principle as JSF Article IX, engine is different but the rule carries over.
 4. TGrid is the **single grid system** — see [`ui-research-standard.md`](../../framework/quality/ui-research-standard.md) §9 (extended detail, capability matrix template, "no parallel grid system" rule).

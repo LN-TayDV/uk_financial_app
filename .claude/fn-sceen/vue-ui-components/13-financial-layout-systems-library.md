@@ -91,17 +91,17 @@
 
 | Màn / panel | Master | Detail | Tab bọc? |
 |-------------|--------|--------|----------|
-| `data/101` | Nguồn đã kết nối | Chi tiết kênh nạp | Không |
-| `data/102` | Danh sách mapping | Chi tiết mapping | Có (facet Pack rules) |
-| `data/001` | Pack matrix | Chi tiết pack / todo | Có (Kỳ hiện tại) |
-| `apar/101` | Đối tác | Form đối tác | Có |
-| `cf/101` | Tài khoản NH | Form sửa | Không |
-| `cf/102` | Kịch bản CF | Form hệ số | Không |
-| `cf/103` | TCTD | Chi tiết | Không |
-| `cfo/102` | Covenant | Form covenant | Không |
-| `form/001` | Thư viện CT | Preview | Không |
-| `form/101` | Biến số | Form biến | Không |
-| `func/001` FullCatalog / PhaseCalculator | List catalog | Preview prose | Trong hub |
+| `DAT/101/a` | Nguồn đã kết nối | Chi tiết kênh nạp | Không |
+| `DAT/102/a` | Danh sách mapping | Chi tiết mapping | Có (facet Pack rules) |
+| `DAT/001/a` | Pack matrix | Chi tiết pack / todo | Có (Kỳ hiện tại) |
+| `APA/101/a` | Đối tác | Form đối tác | Có |
+| `CAS/101/a` | Tài khoản NH | Form sửa | Không |
+| `CAS/102/a` | Kịch bản CF | Form hệ số | Không |
+| *(OUT)* | TCTD | Chi tiết | Không |
+| `CFN/102/a` | Covenant | Form covenant | Không |
+| `FRM/001/a` | Thư viện CT | Preview | Không |
+| `FRM/101/a` | Biến số | Form biến | Không |
+| `TSX/001/a` FullCatalog / PhaseCalculator | List catalog | Preview prose | Trong hub |
 
 **Không phải L-03:** `form/002` (`uk-app-split--table-detail` = editor ‖ chip lib); mọi `--table-chart` (L-06).  
 **Cấm:** thêm tab chỉ để tách list/detail khi đã L-03. `#actions` theo R-area-08 (Lưu đầu · danger cuối nhóm phụ).

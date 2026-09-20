@@ -3,7 +3,8 @@
 > SSOT UI = cột **Mới**. Cột cũ chỉ tham chiếu / archive.
 > Menu mega: GROUP_FOV/FRP/FRS/FST/FSE **đã ẩn** (2026-07-31).
 > **Cleanup 2026-08-01:** xóa cây view `fov/frp/frs/fst/fse`; gỡ FFR/SIIF/CFO-05…09 khỏi `ProgramsManager` + menu (FN+COM).
-> **Đợt 2 (cùng ngày):** xóa nốt view mồ côi trong uk.fn — `ffr/001`, `ffr/003`, `cfo/005–009`, `cfo/103–104`, `siif/001`, và bản sao `demo/001` (bản gốc ở COM) + `hbm/001` (bản gốc ở AT). View ↔ `ProgramsManager` nay khớp 1-1; màn mặc định dev = `home/001/a`.
+> **Đợt 2 (cùng ngày):** xóa nốt view mồ côi trong uk.fn — `ffr/001`, `ffr/003`, `cfo/005–009`, `cfo/103–104`, `siif/001`, và bản sao `demo/001` (bản gốc ở COM) + `hbm/001` (bản gốc ở AT). View ↔ `ProgramsManager` nay khớp 1-1; màn mặc định dev = `HOM/001/a/a`.
+> **Cleanup 2026-09-20:** Đợt 2 đã hoàn tất. 30 màn thừa archived tại `.claude/archive/extra-screens/`. 42 màn chính thức: `HOM/001/a` → `UID/002/a`.
 
 | Cũ (screen) | Mới (screen) | Ghi chú |
 |-------------|--------------|---------|

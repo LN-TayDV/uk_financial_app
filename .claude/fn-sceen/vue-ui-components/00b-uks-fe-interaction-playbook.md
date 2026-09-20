@@ -22,7 +22,7 @@
 
 | Chủ đề | uks.fe | FN |
 |--------|--------|-----|
-| Local dialog | `templates/qmo029/index.vue:308-316` (`isOpenDeleteDialog`) | `cfo/001/a/index.vue:266-309` (`app-shell-dialog` + `ref`) |
+| Local dialog | `templates/qmo029/index.vue:308-316` (`isOpenDeleteDialog`) | `CFN/001/a/a/index.vue:266-309` (`app-shell-dialog` + `ref`) |
 | Store notify | `layouts/default.vue:36-46`, `store/modules/settings/index.ts:482-487` | `getDialogService()` / host inject — `dialog-service.ts` |
 | Stack z-index | `default.vue:58-73` (`9999 + index`, offset) | `NtsDialog` modal stack — tránh 2 host song song |
 | Delete confirm | `dialog/index.vue:137-161` (`isConfirmDelete`, `btn-delete-yes`) | `shellConfirm` + `app-shell-dialog` + `variant="danger"` |
@@ -37,7 +37,7 @@
 
 **Nút trong `#actions` (Teleport → `#functions-area`) chỉ được:** gọi handler mở dialog (`openModal` / `v-model` dialog / `getDialogService`) hoặc toggle state dialog — **không** expand/collapse khối giải thích inline trong `.content-area`.
 
-- **Evidence SoT:** R-dlg-01 · AP-06 (confirm/explain quan trọng → dialog); PROMPT 4 `cfo/001/a`: nút “Giải thích chỉ số” → `vm.toggleExplain()` → `<app-shell-dialog>`, không phình panel L1.
+- **Evidence SoT:** R-dlg-01 · AP-06 (confirm/explain quan trọng → dialog); PROMPT 4 `CFN/001/a/a`: nút “Giải thích chỉ số” → `vm.toggleExplain()` → `<app-shell-dialog>`, không phình panel L1.
 - **FN map:** `AppPageLayout` slot `#actions` + `<app-shell-dialog>` bên trong layout (ngoài `#actions`), xem [01-screen-layouts.md](./01-screen-layouts.md) § AppPageLayout mapping.
 - **Cấm:** `@click` trên `#actions` set `showExplainPanel = true` để hiện `<section v-if>` full-width dưới grid.
 
@@ -89,7 +89,7 @@
   2. Gọi flow permission/error platform → **một** dialog global; không stack trùng local cùng lúc (trừ I-02).
   3. Sau đóng notify có callback (redirect/focus) — xem I-06.
 
-**Evidence:** uks.fe `R-js-03`; FN `shell-dialog.ts`, `AppShellDialog.vue`, `cfo/001/a/index.vue`.
+**Evidence:** uks.fe `R-js-03`; FN `shell-dialog.ts`, `AppShellDialog.vue`, `CFN/001/a/a/index.vue`.
 
 ---
 
@@ -472,7 +472,7 @@
   2. Đóng dialog → layout grid/metric giữ nguyên scroll position.
   3. Grep màn: không `v-if="showExplain"` khối lớn trong default slot khi đã có dialog.
 
-**Evidence:** `cfo/001/a/index.vue:77-94,266-294`; `AppPageLayout.vue` `#actions` Teleport; contract AP-06 · R-dlg-01.
+**Evidence:** `CFN/001/a/a/index.vue:77-94,266-294`; `AppPageLayout.vue` `#actions` Teleport; contract AP-06 · R-dlg-01.
 
 ### I-10b — Master-detail CRUD: Thêm/Xóa trên `#actions` (không list-actions)
 
@@ -507,7 +507,7 @@
   2. Xóa → confirm danger (I-03) rồi mới mutate.
   3. Grep: không còn class `list-actions` trên màn đã migrate.
 
-**Evidence:** `cf/103/a` dialog · `cf/101|102`, `cfo/102`, `data/101`, `form/101` `#actions`; audit `AP-modal-*`.
+**Evidence:** `cf/103/a` dialog · `CAS/101/a|102`, `CFN/102/a`, `DAT/101/a`, `FRM/101/a` `#actions`; audit `AP-modal-*`.
 
 ---
 
@@ -527,7 +527,7 @@
 ## TERMINATION PROMPT 6
 
 - [x] I-01 … I-10 (≥ I-09 theo scope) + I-10b (CRUD `#actions` sau P5)
-- [x] Evidence uks.fe + map FN (re-verify 2026-08-01: `default.vue:58-73`, `dialog/index.vue:137-161`, `AppShellDialog`, `cfo/001`)
+- [x] Evidence uks.fe + map FN (re-verify 2026-08-01: `default.vue:58-73`, `dialog/index.vue:137-161`, `AppShellDialog`, `CFN/001/a`)
 - [x] ADR-FE-05 → DONE (path file này)
 - [x] Link README + `fn-screen-shell` skill + rule `.mdc`
 - [x] User review — **cấm** migrate màn chỉ vì playbook (chỉ sửa khi ticket / P4–5)

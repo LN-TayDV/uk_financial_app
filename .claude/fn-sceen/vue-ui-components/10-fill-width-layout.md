@@ -2,7 +2,7 @@
 
 > **PHASE:** `FILL_WIDTH_FE`  
 > **Conflict:** `00` thắng hành vi shell · `09` thắng chọn tag · **file này thắng chiều rộng page/grid**  
-> **GOLD_BUG:** `data/005/a` — `max-width=1080` + `nts-grid-list` không `width` → shrink cột  
+> **GOLD_BUG:** `DAT/005/a/a` — `max-width=1080` + `nts-grid-list` không `width` → shrink cột  
 > **SSOT code:** `AppPageLayout.vue` · `uk-app-components.scss` (`.uk-app-page` max-width) · `NtsGridList.vue` · `gtt-shell-size.ts`  
 > **Skill:** `fn-screen-shell` + `fn-component-selection` · Rule: `.claude/rules/fn-fill-width.mdc`
 

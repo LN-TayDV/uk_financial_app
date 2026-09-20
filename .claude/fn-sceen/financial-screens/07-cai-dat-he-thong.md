@@ -12,25 +12,25 @@
 
 | Mã | Tên | Ai cấu hình |
 |----|-----|-------------|
-| SET-SYS-01 | Doanh nghiệp & chế độ BCTC (TT) | QTV, KTT |
-| SET-SYS-02 | Thuế suất mô hình (TNDN / VAT tham chiếu) | KTT, QTV |
-| SET-SYS-03 | Tài khoản ngân hàng (nguồn thanh khoản) | KTT, QTV |
-| SET-SYS-04 | Phân quyền màn hình | QTV |
-| SET-SYS-05 | Kỳ phân tích & báo cáo | KTT |
-| SET-SYS-07 | Ngôn ngữ & định dạng | QTV |
+| SYS-101 | Doanh nghiệp & chế độ BCTC (TT) | QTV, KTT |
+| SYS-102 | Thuế suất mô hình (TNDN / VAT tham chiếu) | KTT, QTV |
+| SYS-103 | Tài khoản ngân hàng (nguồn thanh khoản) | KTT, QTV |
+| SYS-104 | Phân quyền màn hình | QTV |
+| SYS-105 | Kỳ phân tích & báo cáo | KTT |
+| SYS-107 | Ngôn ngữ & định dạng | QTV |
 
 **Đã xóa:** SET-SYS-06 Hóa đơn điện tử (phục vụ EXP).
 
 ### Thứ tự cấu hình lần đầu
 
 ```
-SET-SYS-07 → SET-SYS-01 → SET-SYS-02 → SET-SYS-05 → SET-SYS-04 → SET-SYS-03
-→ tiếp MAIN-DATA-01 (import)
+SYS-107 → SYS-101 → SYS-102 → SYS-105 → SYS-104 → SYS-103
+→ tiếp DAT-001 (import)
 ```
 
 ---
 
-## 2. SET-SYS-01 — Doanh nghiệp & chế độ BCTC
+## 2. SYS-101 — Doanh nghiệp & chế độ BCTC
 
 Thông tin DN in trên báo cáo phân tích + thông tư để **interpret** BCTC import.
 
@@ -46,7 +46,7 @@ Không còn link wizard SET-ACC-03 (đã xóa phân hệ kế toán). Đổi TT 
 
 ---
 
-## 3. SET-SYS-02 — Thuế suất cho mô hình
+## 3. SYS-102 — Thuế suất cho mô hình
 
 | Mã | Nhãn | Mô tả |
 |----|------|-------|
@@ -58,18 +58,18 @@ Không còn link wizard SET-ACC-03 (đã xóa phân hệ kế toán). Đổi TT 
 
 ---
 
-## 4. SET-SYS-03 — Ngân hàng (nguồn CF)
+## 4. SYS-103 — Ngân hàng (nguồn CF)
 
 | Mã | Nhãn | Mô tả |
 |----|------|-------|
-| Link | Mở SET-CF-01 | Chi tiết TK |
+| Link | Mở CAS-101 | Chi tiết TK |
 | `TaiKhoanHienThiMacDinh` | TK ưu tiên trên CF-01 | |
 
 **Đã bỏ:** hạn mức CK/ngày, lệnh chi hàng loạt (ops thanh toán).
 
 ---
 
-## 5. SET-SYS-04 — Phân quyền
+## 5. SYS-104 — Phân quyền
 
 Ma trận: Hàng = màn Core; Cột = Xem / Cấu hình.
 
@@ -84,7 +84,7 @@ Ma trận: Hàng = màn Core; Cột = Xem / Cấu hình.
 
 ---
 
-## 6. SET-SYS-05 — Kỳ phân tích
+## 6. SYS-105 — Kỳ phân tích
 
 | Mã | Nhãn | Mô tả |
 |----|------|-------|
@@ -96,7 +96,7 @@ Ma trận: Hàng = màn Core; Cột = Xem / Cấu hình.
 
 ---
 
-## 7. SET-SYS-07 — Ngôn ngữ & định dạng
+## 7. SYS-107 — Ngôn ngữ & định dạng
 
 | Mã | Giá trị |
 |----|---------|
@@ -111,7 +111,7 @@ Ma trận: Hàng = màn Core; Cột = Xem / Cấu hình.
 | SET | Ảnh hưởng |
 |-----|-----------|
 | SYS-01 | DATA mapping, CF-03, CFO |
-| SYS-02 | SET-CFO-01 WACC |
+| SYS-02 | CFN-101 WACC |
 | SYS-03 | CF-01 |
 | SYS-04 | Toàn bộ |
 | SYS-05 | Kỳ trên mọi màn phân tích |

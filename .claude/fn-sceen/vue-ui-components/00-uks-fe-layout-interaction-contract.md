@@ -329,7 +329,7 @@ Dialog
 ```
 
 - **Tinh chỉnh riêng màn:** chỉ qua token `--uk-app-split-gap`, `--uk-app-split-min-height`, `--uk-app-split-detail-width` trên class riêng của màn — cấm khai lại `display:grid` / `grid-template-columns`.
-- **Evidence FN:** `uk-app-components.scss` `.uk-app-split*`; đã gom 5 bản tự chế (`home/001`, `cfo/001`, `cfo/002`, `cf/002`, `apar/001`)
+- **Evidence FN:** `uk-app-components.scss` `.uk-app-split*`; đã gom 5 bản tự chế (`HOM/001/a`, `CFN/001/a`, `CFN/002/a`, `CAS/002/a`, `APA/001/a`)
 - **Cấm đi kèm:** `@media (max-width: 640px)` riêng từng màn để bẻ 1 cột — shell đã có breakpoint 900px
 - **Checklist verify:** `rg "viz-pair|grid-template-columns:\s*1fr 1fr" view/**/*.css` = 0
 
@@ -680,10 +680,10 @@ Dialog
 | AP-18 | Port `swap-list` demo thay SelectOutputItem | `swap-list` 0 imports; SelectOutputItem 4 | R-body-08c |
 | AP-19 | Custom button-tabs trong dialog thay TabComponent | `qet015/contentDialog/index.vue:46-58` | R-tab-01 |
 | AP-20 | Raw `<button class="link">` navigate trong body | `qmd029/index.vue:37-53` | `type:'link'` trong Area hoặc router |
-| AP-21 | ≥2 nút `variant="primary"` cùng `#actions` (2 màu xanh tranh nhau) | FN `data/006`, `data/002` (trước fix) | R-area-08 |
-| AP-22 | Nút điều hướng `Mở <Màn> (MÃ)` xám lẫn nhóm hành động | FN `data/002…005` (trước fix) | R-area-08 nhóm 3 + R-area-09 |
-| AP-23 | Toggle bật/tắt render bằng `:variant="cond ? 'primary' : 'default'"` | FN `data/002` (trước fix) | R-area-09 → `nts-checkbox` vùng filter |
-| AP-24 | Badge trạng thái (`Đã publish`) nằm trong `#actions` | FN `data/005` (trước fix) | R-status-01 → `#alert` |
+| AP-21 | ≥2 nút `variant="primary"` cùng `#actions` (2 màu xanh tranh nhau) | FN `DAT/006/a`, `DAT/002/a` (trước fix) | R-area-08 |
+| AP-22 | Nút điều hướng `Mở <Màn> (MÃ)` xám lẫn nhóm hành động | FN `DAT/002/a…005` (trước fix) | R-area-08 nhóm 3 + R-area-09 |
+| AP-23 | Toggle bật/tắt render bằng `:variant="cond ? 'primary' : 'default'"` | FN `DAT/002/a` (trước fix) | R-area-09 → `nts-checkbox` vùng filter |
+| AP-24 | Badge trạng thái (`Đã publish`) nằm trong `#actions` | FN `DAT/005/a` (trước fix) | R-status-01 → `#alert` |
 
 ---
 
@@ -717,7 +717,7 @@ Dialog
 | `.page-container` + toolbar + content | `screen-layout` + content layout | Luôn bọc `screen-layout`; chọn 1 content layout từ `01-screen-layouts.md` |
 | `.toolbar-area` + `TitleComponent` | `pg-name` / layout `title` prop | Không tự h1 trong body |
 | `AreaComponent` + `ButtonItem[]` | `#actions` Teleport / `ui-function-bar` + `nts-button` / `nts-button-link` | Map type: proceed→primary/Lưu, default→nts-button, danger→danger, link→nts-link-button |
-| `DialogComponent` | `nts-dialog` / `nts-modal` + `dialog-service` **hoặc** `app-shell-dialog` | Footer `#footer`/`#actions` bắt buộc; error title; không tự overlay. **Màn mới:** ưu tiên `app-shell-dialog`. **Sub-component catalog** (vd `func/001` FormulaPathStepModal) giữ `nts-modal`+#footer = SoT OK |
+| `DialogComponent` | `nts-dialog` / `nts-modal` + `dialog-service` **hoặc** `app-shell-dialog` | Footer `#footer`/`#actions` bắt buộc; error title; không tự overlay. **Màn mới:** ưu tiên `app-shell-dialog`. **Sub-component catalog** (vd `TSX/001/a` FormulaPathStepModal) giữ `nts-modal`+#footer = SoT OK |
 | `StatusMessage` | `c-error` + `nts-error-dialog` | Nút lỗi → bảng lỗi |
 | Loading store + overlay | platform loading / disable | Không tự `v-overlay` màn |
 | `.card` ‖ `.card-right` | `app-master-detail-layout` / viz-pair | Dùng layout sẵn; token border tương đương |

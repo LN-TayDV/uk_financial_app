@@ -14,8 +14,8 @@
 | Field | Value |
 |-------|-------|
 | Ngày | 2026-08-01 |
-| Phản ví dụ | `view/cfo/002/a` — `<table class="cfo002-a-table">` Z-Score (số dễ phình nếu thiếu `fmt*`) |
-| Mẫu vàng shell | `cfo/001/a` · `cf/004/a` |
+| Phản ví dụ | `view/CFN/002/a/a` — `<table class="cfo002-a-table">` Z-Score (số dễ phình nếu thiếu `fmt*`) |
+| Mẫu vàng shell | `CFN/001/a/a` · `cf/004/a` |
 | Dual-list / EmployeeFilter / StepProgress CSS | ADR-FE-01…03 — không port |
 
 ### Conflict priority
@@ -223,7 +223,7 @@ const opts = {
 
 ### 3.5 Ví dụ tối thiểu trong doc (không migrate phase này)
 
-`cfo/002/a` hiện `<table class="cfo002-a-table">` + `fmtRatio` trong cell — **đã fmt*** nhưng vẫn AP table.  
+`CFN/002/a/a` hiện `<table class="cfo002-a-table">` + `fmtRatio` trong cell — **đã fmt*** nhưng vẫn AP table.  
 Hướng migrate sau (ticket): transpose → `nts-t-grid` §3.4(b). Giữ `<table>` tạm = **ADR-FE-07** (đề xuất) nếu header kỳ cần button phức tạp sau khi thử TGrid.
 
 ---
@@ -296,7 +296,7 @@ Playbook: I-10 / I-10b · skill `fn-screen-shell`.
 ### R-comp-01 — Bảng nghiệp vụ = grid family
 - **Bắt buộc**
 - **Mô tả:** Mặc định `nts-grid`; số qua `formatter`→`fmt*`.
-- **Evidence:** `NtsGrid.vue` passthrough/TGrid; `fmt.ts`; phản ví dụ `cfo/002` table.
+- **Evidence:** `NtsGrid.vue` passthrough/TGrid; `fmt.ts`; phản ví dụ `CFN/002/a` table.
 - **Cấm:** `<table>`+`v-for` cho bảng số liệu.
 
 ### R-comp-02 — ADR mới được giữ HTML table

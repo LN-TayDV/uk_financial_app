@@ -22,29 +22,29 @@
 
 | Mã | Loại | Tên màn |
 |----|------|---------|
-| MAIN-CFO-01 | Main | Phân tích Dupont (ROE) **+ tab ROIC/Kinh tế** |
-| MAIN-CFO-02 | Main | Z-Score **+ tab Covenant headroom** |
-| MAIN-CFO-03 | Main | Thẩm định Dự án Đầu tư |
-| MAIN-CFO-04 | Main | Buồng Chỉ huy **+ tab Cơ cấu vốn/APV Phase5** |
-| SET-CFO-01 | Setting | Tham số WACC & CAPM |
-| SET-CFO-02 | Setting | Cam kết Tín dụng (Covenant) |
+| CFN-001 | Main | Phân tích Dupont (ROE) **+ tab ROIC/Kinh tế** |
+| CFN-002 | Main | Z-Score **+ tab Covenant headroom** |
+| CFN-003 | Main | Thẩm định Dự án Đầu tư |
+| CFN-004 | Main | Buồng Chỉ huy **+ tab Cơ cấu vốn/APV Phase5** |
+| CFN-101 | Setting | Tham số WACC & CAPM |
+| CFN-102 | Setting | Cam kết Tín dụng (Covenant) |
 
 ### 1.2 Luồng dữ liệu
 
 ```mermaid
 flowchart TB
-    BCTC[MAIN-DATA-01 BCTC] --> CFO01[MAIN-CFO-01 Dupont]
-    BCTC --> CFO02[MAIN-CFO-02 Z-Score]
-    SET01[SET-CFO-01 WACC] --> CFO03[MAIN-CFO-03 NPV]
-    SET01 --> CFO04[MAIN-CFO-04 Command]
-    SET02[SET-CFO-02 Covenant] --> HOME[HOME-00 cảnh báo]
+    BCTC[DAT-001 BCTC] --> CFO01[CFN-001 Dupont]
+    BCTC --> CFO02[CFN-002 Z-Score]
+    SET01[CFN-101 WACC] --> CFO03[CFN-003 NPV]
+    SET01 --> CFO04[CFN-004 Command]
+    SET02[CFN-102 Covenant] --> HOME[HOM-001 cảnh báo]
     APAR[MAIN-APAR DSO/DPO] --> CFO04
-    CF[MAIN-CF-02] --> CFO04
+    CF[CAS-002] --> CFO04
 ```
 
 ---
 
-## 2. MAIN-CFO-01 — Phân tích Dupont (ROE)
+## 2. CFN-001 — Phân tích Dupont (ROE)
 
 ### 2.1 Thông tin chung
 
@@ -92,13 +92,13 @@ flowchart TB
 | **Xuất Excel** | Đúng bảng đa kỳ |
 | **Xem BCTC gốc** | → DATA-02 kỳ đang chọn |
 | **Mở Phân tích đa kỳ** | → TS-01 cùng metric/dải |
-| **Giải thích số (? )** | Panel [UI-EXPLAIN](./08-quan-tri-so-lieu-va-giai-thich.md) — `#30` |
+| **Giải thích số (? )** | Panel [UID-001](./08-quan-tri-so-lieu-va-giai-thich.md) — `#30` |
 
 **Quy tắc:** thiếu kỳ giữa dải → cột `—`; TC-01…05; không mặc định chỉ SINGLE.
 
 ---
 
-## 3. MAIN-CFO-02 — Đánh giá Sức khỏe Tài chính (Z-Score)
+## 3. CFN-002 — Đánh giá Sức khỏe Tài chính (Z-Score)
 
 ### 3.1 Bố cục
 
@@ -132,7 +132,7 @@ flowchart TB
 
 ---
 
-## 4. MAIN-CFO-03 — Thẩm định Dự án Đầu tư
+## 4. CFN-003 — Thẩm định Dự án Đầu tư
 
 ### 4.1 Bố cục (form + kết quả)
 
@@ -157,7 +157,7 @@ flowchart TB
 | `TenDuAn` | Tên dự án | Text | ✓ | |
 | `MoTaDuAn` | Mô tả | Textarea | | |
 | `ChiPhiDauTu` | Chi phí đầu tư ban đầu | Tiền | ✓ | CapEx |
-| `LaiSuatChietKhau` | Lãi suất chiết khấu | % | ✓ | Mặc định WACC (SET-CFO-01) |
+| `LaiSuatChietKhau` | Lãi suất chiết khấu | % | ✓ | Mặc định WACC (CFN-101) |
 | `DongTienNamN` | Dòng tiền từng năm | Grid | ✓ | N ≥ 1 |
 | `NPV` | Giá trị hiện tại ròng | Tiền out | | Xanh nếu > 0 |
 | `IRR` | Tỷ suất hoàn vốn nội bộ | % out | | |
@@ -167,11 +167,11 @@ flowchart TB
 ### 4.3 Quy tắc
 
 - NPV > 0 và IRR > WACC → *Nên đầu tư* (xanh).
-- Lãi suất chiết khấu lấy từ SET-CFO-01; CFO có thể override từng dự án.
+- Lãi suất chiết khấu lấy từ CFN-101; CFO có thể override từng dự án.
 
 ---
 
-## 5. MAIN-CFO-04 — Buồng Chỉ huy Chiến lược
+## 5. CFN-004 — Buồng Chỉ huy Chiến lược
 
 ### 5.1 Thông tin chung
 
@@ -215,7 +215,7 @@ flowchart TB
 
 ---
 
-## 6. SET-CFO-01 — Tham số WACC & CAPM
+## 6. CFN-101 — Tham số WACC & CAPM
 
 | Mã | Nhãn VN | Kiểu | BB | Mô tả |
 |----|---------|------|:--:|-------|
@@ -224,7 +224,7 @@ flowchart TB
 | `Beta` | Hệ số beta | Số | ✓ | |
 | `TyLeNoVCSH` | Tỷ lệ nợ / (nợ + VCSH) | % | ✓ | |
 | `ChiPhiVayTruocThue` | Chi phí vay trước thuế | % | ✓ | |
-| `ThueSuatTNDN` | Thuế suất TNDN | % | | Từ SET-SYS-02 |
+| `ThueSuatTNDN` | Thuế suất TNDN | % | | Từ SYS-102 |
 | `ChiPhiVaySauThue` | Chi phí vay sau thuế | % | | Auto |
 | `WACC` | WACC | % | | Auto — readonly |
 
@@ -233,7 +233,7 @@ Re = Rf + β × (Rm − Rf); WACC = E/V × Re + D/V × Rd × (1 − T)
 
 ---
 
-## 7. SET-CFO-02 — Cam kết Tín dụng (Covenant)
+## 7. CFN-102 — Cam kết Tín dụng (Covenant)
 
 | Mã | Nhãn VN | Kiểu | BB | Mô tả |
 |----|---------|------|:--:|-------|
@@ -241,7 +241,7 @@ Re = Rf + β × (Rm − Rf); WACC = E/V × Re + D/V × Rd × (1 − T)
 | `ICRToiThieu` | ICR tối thiểu | Số | ✓ | Interest Coverage |
 | `NoTrenEBITDAToiDa` | Nợ / EBITDA tối đa | Số | ✓ | |
 | `HeSoThanhToanToiThieu` | Hệ số thanh toán tối thiểu | Số | ✓ | |
-| `NguongCanhBao` | Ngưỡng cảnh báo (% mục tiêu) | % | | 90% → vàng HOME-00 |
+| `NguongCanhBao` | Ngưỡng cảnh báo (% mục tiêu) | % | | 90% → vàng HOM-001 |
 
 **Ví dụ hợp đồng vay VN:** ICR ≥ 2,0; Nợ/EBITDA ≤ 3,5; Current Ratio ≥ 1,2
 
@@ -251,12 +251,12 @@ Re = Rf + β × (Rm − Rf); WACC = E/V × Re + D/V × Rd × (1 − T)
 
 | Màn | NV | KT | KTT | CFO | GD | QTV |
 |-----|:--:|:--:|:---:|:---:|:--:|:---:|
-| MAIN-CFO-01 | — | — | ✓ | ✓ | ✓ | ✓ |
-| MAIN-CFO-02 | — | — | ✓ | ✓ | ✓ | ✓ |
-| MAIN-CFO-03 | — | — | ✓ | ✓ | ✓ | ✓ |
-| MAIN-CFO-04 | — | — | ✓ | ✓ | ✓ | ✓ |
-| SET-CFO-01 | — | — | — | ✓ | — | ✓ |
-| SET-CFO-02 | — | — | ✓ | ✓ | — | ✓ |
+| CFN-001 | — | — | ✓ | ✓ | ✓ | ✓ |
+| CFN-002 | — | — | ✓ | ✓ | ✓ | ✓ |
+| CFN-003 | — | — | ✓ | ✓ | ✓ | ✓ |
+| CFN-004 | — | — | ✓ | ✓ | ✓ | ✓ |
+| CFN-101 | — | — | — | ✓ | — | ✓ |
+| CFN-102 | — | — | ✓ | ✓ | — | ✓ |
 
 ---
 

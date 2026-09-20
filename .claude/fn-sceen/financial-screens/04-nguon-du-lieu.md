@@ -45,15 +45,15 @@ Nguồn ngoài (KT / NH / Excel / thị trường)
 
 | Mã | Loại | Tên màn (VN) |
 |----|------|----------------|
-| MAIN-DATA-01 | Main | Trung tâm & Ma trận sẵn sàng dữ liệu |
-| MAIN-DATA-02 | Main | Bộ BCTC (B01 / B02 / B03) |
-| MAIN-DATA-03 | Main | Tiền mặt & Sao kê ngân hàng |
-| MAIN-DATA-04 | Main | Công nợ mở (Phải thu / Phải trả) |
-| MAIN-DATA-05 | Main | Giả định vận hành phục vụ dự báo (vay, định kỳ) |
-| MAIN-DATA-06 | Main | **Nạp lịch sử đa kỳ** (bulk nhiều tháng/quý/năm) |
-| SET-DATA-01 | Setting | Kết nối nguồn & lịch nạp |
-| SET-DATA-02 | Setting | Mapping chỉ tiêu & quy tắc validate |
-| SET-DATA-03 | Setting | Ngưỡng stale / cảnh báo thiếu field |
+| DAT-001 | Main | Trung tâm & Ma trận sẵn sàng dữ liệu |
+| DAT-002 | Main | Bộ BCTC (B01 / B02 / B03) |
+| DAT-003 | Main | Tiền mặt & Sao kê ngân hàng |
+| DAT-004 | Main | Công nợ mở (Phải thu / Phải trả) |
+| DAT-005 | Main | Giả định vận hành phục vụ dự báo (vay, định kỳ) |
+| DAT-006 | Main | **Nạp lịch sử đa kỳ** (bulk nhiều tháng/quý/năm) |
+| DAT-101 | Setting | Kết nối nguồn & lịch nạp |
+| DAT-102 | Setting | Mapping chỉ tiêu & quy tắc validate |
+| DAT-103 | Setting | Ngưỡng stale / cảnh báo thiếu field |
 
 **Số màn:** 6 Main + 3 Setting.  
 **Rule đa kỳ:** [00-quy-tac-bang-time-series-da-ky.md](./00-quy-tac-bang-time-series-da-ky.md) · Hub [09](./09-phan-he-phan-tich-da-ky.md).
@@ -88,7 +88,7 @@ flowchart TB
   BANK --> D03
   ARAP --> D04
   LOAN --> D05
-  MKT --> SETCFO[SET-CFO-01 / SET-MKT]
+  MKT --> SETCFO[CFN-101 / SET-MKT]
   D02 & D03 & D04 & D05 --> D01
   SETCFO --> D01
   D01 --> GOV --> CFO & CF & APAR & FORM & HOME
@@ -141,16 +141,16 @@ Thiếu ≥1 kỳ trong dải đang mở trên CFO/TS → banner: “Dải phân
 | Tiền / sao kê | `SRC_BANK` | DATA-03 | §5 | `bank_cash.json` |
 | Phải thu mở | `SRC_AR` | DATA-04 | §3 | `ar_open_items.json` |
 | Phải trả mở | `SRC_AP` | DATA-04 | §4 | `ap_open_items.json` |
-| Thị trường | `SRC_MKT` | SET-CFO-01 (+ SET-MKT) | params catalog | — |
+| Thị trường | `SRC_MKT` | CFN-101 (+ SET-MKT) | params catalog | — |
 | Ngành peer | `SRC_IND` | SET-IND / SYS | params catalog | — |
 | Drivers dự báo | `SRC_DRV` | DATA-05 | § dưới | — |
-| Covenant HĐ vay | `SRC_COV` | SET-CFO-02 | — | — |
+| Covenant HĐ vay | `SRC_COV` | CFN-102 | — | — |
 
 Mỗi artifact lưu: `sourceSystem`, `exportedAt`, `schemaVersion`, `periodId`, `contentHash`, `status`.
 
 ---
 
-## 4. MAIN-DATA-01 — Trung tâm & Ma trận sẵn sàng
+## 4. DAT-001 — Trung tâm & Ma trận sẵn sàng
 
 ### 4.1 Mục đích
 
@@ -187,7 +187,7 @@ Một màn để KTT/CFO trả lời: **“Kỳ này đã đủ dữ liệu đ�
 | **Làm mới ma trận** | Re-validate |
 | **Nạp / mở nguồn…** | → DATA-02/03/04/05 |
 | **Publish nháp tổng** | Gắn kỳ — chưa CERT |
-| **Chốt số kỳ** | → MAIN-GOV-01 (chỉ khi pack bắt buộc Đủ) |
+| **Chốt số kỳ** | → GOV-001 (chỉ khi pack bắt buộc Đủ) |
 | **Tải bộ mẫu** | Link `mock/samples` |
 
 ### 4.5 Quy tắc
@@ -198,7 +198,7 @@ Một màn để KTT/CFO trả lời: **“Kỳ này đã đủ dữ liệu đ�
 
 ---
 
-## 5. MAIN-DATA-02 — Bộ BCTC (B01 / B02 / B03)
+## 5. DAT-002 — Bộ BCTC (B01 / B02 / B03)
 
 ### 5.1 Mục đích
 
@@ -223,8 +223,8 @@ Quản lý bộ chỉ tiêu báo cáo tài chính **theo kỳ** dùng cho mô h�
 
 | UI | Mô tả |
 |----|-------|
-| `CheDoKeToan` | Từ SET-SYS-01 |
-| Bảng map mã nội bộ ↔ mã dòng BCTC theo TT | SET-DATA-02 |
+| `CheDoKeToan` | Từ SYS-101 |
+| Bảng map mã nội bộ ↔ mã dòng BCTC theo TT | DAT-102 |
 | Đổi TT | Cảnh báo remap + không tự xóa số cũ |
 
 ### 5.5 Hành động / quy tắc
@@ -235,7 +235,7 @@ Quản lý bộ chỉ tiêu báo cáo tài chính **theo kỳ** dùng cho mô h�
 
 ---
 
-## 6. MAIN-DATA-03 — Tiền mặt & Sao kê ngân hàng
+## 6. DAT-003 — Tiền mặt & Sao kê ngân hàng
 
 ### 6.1 Mục đích
 
@@ -253,18 +253,18 @@ Schema: IMPORT-SCHEMAS §5 · Sample: `bank_cash.json`.
 
 ### 6.3 Liên kết Setting
 
-- SET-SYS-03 / SET-CF-01: danh mục TK hiển thị.  
+- SYS-103 / CAS-101: danh mục TK hiển thị.  
 - DATA là nơi **nạp số**; CF-01 là nơi **xem insight**.
 
 ### 6.4 Quy tắc
 
 - V-BANK-01: Σ TK = totalAvailable.  
-- Lệch `|TIEN_BCTC − Tổng NH|` > ngưỡng SET-DATA-03 → warn trên DATA-01 & CF.  
+- Lệch `|TIEN_BCTC − Tổng NH|` > ngưỡng DAT-103 → warn trên DATA-01 & CF.  
 - Stale theo `asOf`.
 
 ---
 
-## 7. MAIN-DATA-04 — Công nợ mở (AR / AP)
+## 7. DAT-004 — Công nợ mở (AR / AP)
 
 ### 7.1 Mục đích
 
@@ -289,11 +289,11 @@ Import · Preview · Publish nháp AR/AP · Xuất lỗi dòng · Mở APAR (ins
 
 - V-AR-01/02.  
 - Không có màn “ghi nhận thu/chi” kế toán — chỉ refresh từ file/API.  
-- Hạn mức tín dụng (SET-APAR-01) dùng trên APAR; master hạn mức có thể import phụ (phase sau) hoặc nhập setting.
+- Hạn mức tín dụng (APA-101) dùng trên APAR; master hạn mức có thể import phụ (phase sau) hoặc nhập setting.
 
 ---
 
-## 8. MAIN-DATA-05 — Giả định vận hành cho dự báo (drivers)
+## 8. DAT-005 — Giả định vận hành cho dự báo (drivers)
 
 > Phase 1.1 nên có sớm nếu CF-02 là sản phẩm bán hàng — **mô tả đủ trong phân hệ DATA**, không giấu vào CF.
 
@@ -324,11 +324,11 @@ Nguồn `Chi chắc / Thu chắc` bổ sung ngoài AR/AP: **lịch trả nợ va
 
 ### 8.3 Feed & schema
 
-→ MAIN-CF-02 cột Chi chắc / Chi ước.  
+→ CAS-002 cột Chi chắc / Chi ước.  
 → SET-CFO Kd / Debt metrics (số dư vay — optional field).
 
 **SSOT import:** [IMPORT-SCHEMAS §6](../ba-prototype/mock/IMPORT-SCHEMAS.md) · sample [`cf_drivers.json`](../ba-prototype/mock/samples/cf_drivers.json).  
-**Màn:** [`screens/MAIN-DATA-05/SPEC.md`](./screens/MAIN-DATA-05/SPEC.md).
+**Màn:** [`screens/DAT-005/SPEC.md`](./screens/DAT-005/SPEC.md).
 
 | Validate | Rule |
 |----------|------|
@@ -338,7 +338,7 @@ Nguồn `Chi chắc / Thu chắc` bổ sung ngoài AR/AP: **lịch trả nợ va
 | V-DRV-04 | Due quá khứ → warn |
 ---
 
-## 8b. MAIN-DATA-06 — Nạp lịch sử đa kỳ (bulk)
+## 8b. DAT-006 — Nạp lịch sử đa kỳ (bulk)
 
 > Bắt buộc cho định hướng **table + time-series nhiều tháng/năm**. Một lần import 1 quý **không đủ**.
 
@@ -383,7 +383,7 @@ Xem [IMPORT-SCHEMAS — bulk periods](../ba-prototype/mock/IMPORT-SCHEMAS.md). T
 |----|---------|
 | H-01 | Mỗi phần tử `periods[]` = 1 ImportBatch con (version riêng) hoặc 1 batch cha + child period |
 | H-02 | CERT vẫn **theo từng kỳ** — bulk publish ≠ bulk certify |
-| H-03 | Dải tối đa = SET-TS-02 / MaxHistory (60M / 20Q / 10Y) |
+| H-03 | Dải tối đa = TSX-102 / MaxHistory (60M / 20Q / 10Y) |
 | H-04 | Kỳ trống giữa dải được phép nhưng gắn flag `gap` → TS/CFO hiện `—` |
 | H-05 | Trùng `periodId` đã CERT → chặn ghi đè; phải Mở lại GOV trước |
 
@@ -395,7 +395,7 @@ Xem [IMPORT-SCHEMAS — bulk periods](../ba-prototype/mock/IMPORT-SCHEMAS.md). T
 
 ## 9. Setting
 
-### 9.1 SET-DATA-01 — Kết nối & lịch nạp
+### 9.1 DAT-101 — Kết nối & lịch nạp
 
 | Mã | Nhãn | Mô tả |
 |----|------|-------|
@@ -404,7 +404,7 @@ Xem [IMPORT-SCHEMAS — bulk periods](../ba-prototype/mock/IMPORT-SCHEMAS.md). T
 | `OwnerKTT` | Người nhận cảnh báo | |
 | `AllowedSourceSystems` | MISA, Excel, … | |
 
-### 9.2 SET-DATA-02 — Mapping & validate
+### 9.2 DAT-102 — Mapping & validate
 
 | Mã | Nhãn | Mô tả |
 |----|------|-------|
@@ -412,7 +412,7 @@ Xem [IMPORT-SCHEMAS — bulk periods](../ba-prototype/mock/IMPORT-SCHEMAS.md). T
 | `PackFieldRules` | Field bắt buộc theo pack | Copy từ ma trận §2 |
 | `ChoPhepTinhWCTuCA_CL` | Checkbox | Auto WC |
 
-### 9.3 SET-DATA-03 — Stale & cảnh báo
+### 9.3 DAT-103 — Stale & cảnh báo
 
 | Mã | Nhãn | Mặc định gợi ý |
 |----|------|----------------|

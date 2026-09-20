@@ -26,7 +26,7 @@
 | **Mục lục HTML** | [`screens/index.html`](./screens/index.html) ← mở bằng browser |
 | Mục lục MD | [`screens/README.md`](./screens/README.md) |
 | Gap “còn cần gì?” | [`screens/_GAP-REVIEW.md`](./screens/_GAP-REVIEW.md) |
-| Ví dụ | [`screens/HOME-00/`](./screens/HOME-00/index.html) · [`SPEC.md`](./screens/HOME-00/SPEC.md) |
+| Ví dụ | [`screens/HOM-001/`](./screens/HOM-001/index.html) · [`SPEC.md`](./screens/HOM-001/SPEC.md) |
 
 Mỗi folder màn: `SPEC.md` (đặc tả) + `index.html` (preview gắn spec).
 ---
@@ -70,7 +70,7 @@ Mỗi folder màn: `SPEC.md` (đặc tả) + `index.html` (preview gắn spec).
 ## Sơ đồ phân hệ
 
 ```
-HOME-00 ──┬── ★ Nguồn dữ liệu (DATA) ← nền tảng (+ bulk lịch sử)
+HOM-001 ──┬── ★ Nguồn dữ liệu (DATA) ← nền tảng (+ bulk lịch sử)
           ├── Quản trị số liệu (GOV + Explain)
           ├── Phân tích CFO (RANGE table+chart)
           ├── ★ Phân tích đa kỳ (TS Hub)

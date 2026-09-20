@@ -1,4 +1,4 @@
-# Phân hệ 0 — Trung tâm Ra quyết định Tài chính (HOME-00)
+# Phân hệ 0 — Trung tâm Ra quyết định Tài chính (HOM-001)
 
 > **File:** `00-home.md`  
 > **Vai trò:** Hub insight sau đăng nhập — **không** phải inbox việc KT/NV  
@@ -11,17 +11,17 @@
 | Hạng mục | Nội dung |
 |----------|----------|
 | **Tên** | Trung tâm Ra quyết định Tài chính |
-| **Mã** | `HOME-00` |
+| **Mã** | `HOM-001` |
 | **Người dùng** | CFO, GD (đầy đủ); KTT (xem + trạng thái dữ liệu) |
 
 ### Setting liên quan
 
 | Mã | Ảnh hưởng |
 |----|-----------|
-| SET-SYS-01/07 | Tên DN, định dạng |
-| SET-SYS-05 | Kỳ phân tích hiện tại |
-| SET-CFO-02 | Covenant alerts |
-| MAIN-DATA-01 | Badge stale dữ liệu |
+| SYS-101/07 | Tên DN, định dạng |
+| SYS-105 | Kỳ phân tích hiện tại |
+| CFN-102 | Covenant alerts |
+| DAT-001 | Badge stale dữ liệu |
 
 ---
 
@@ -29,7 +29,7 @@
 
 ```mermaid
 flowchart LR
-  Login[Đăng nhập] --> HOME[HOME-00]
+  Login[Đăng nhập] --> HOME[HOM-001]
   HOME --> CFO
   HOME --> FORM
   HOME --> CF
@@ -54,7 +54,7 @@ flowchart LR
 ```
 
 **Rule:** HOME cũng Table + time-series — [00-quy-tac…](./00-quy-tac-bang-time-series-da-ky.md).  
-**E1/E2:** SSOT [`screens/HOME-00/SPEC.md`](./screens/HOME-00/SPEC.md).
+**E1/E2:** SSOT [`screens/HOM-001/SPEC.md`](./screens/HOM-001/SPEC.md).
 
 ---
 
@@ -66,15 +66,15 @@ flowchart LR
 | `PhaiThuQuaHan` | Phải thu quá hạn | APAR-01 |
 | `PhaiTraTuanNay` | Phải trả 7 ngày | APAR-02 |
 | `HeSoThanhToan` | Hệ số thanh toán hiện hành | BCTC · `#11` |
-| `CanhBaoCovenant` | Số covenant cảnh báo | SET-CFO-02 |
+| `CanhBaoCovenant` | Số covenant cảnh báo | CFN-102 |
 | `TrangThaiDuLieu` | BCTC/NH stale? | DATA-01 |
 
 **Đã bỏ (ops):** Ngân sách EXP, đề xuất chờ duyệt, đối chiếu NH, tạo đề xuất chi.
 
 ### Explain & chứng nhận
 
-- Mỗi KPI có nút **?** → panel [UI-EXPLAIN](./08-quan-tri-so-lieu-va-giai-thich.md).  
-- Badge kỳ: `Đã chốt CERT-…` hoặc `Nháp` (từ MAIN-GOV-01).  
+- Mỗi KPI có nút **?** → panel [UID-001](./08-quan-tri-so-lieu-va-giai-thich.md).  
+- Badge kỳ: `Đã chốt CERT-…` hoặc `Nháp` (từ GOV-001).  
 - Alert lấy scenario CF **Đã khóa** khi cảnh báo thiếu hụt.
 
 ---
@@ -84,11 +84,11 @@ flowchart LR
 | Nút | Chuyển tới |
 |-----|------------|
 | **Làm mới** | Reload KPI |
-| **Xem dự báo tiền** | MAIN-CF-02 |
-| **Phân tích Dupont** | MAIN-CFO-01 |
-| **Nguồn dữ liệu** | MAIN-DATA-01 |
-| **Chốt số kỳ** | MAIN-GOV-01 |
-| **Cài đặt** | SET-SYS-01 |
+| **Xem dự báo tiền** | CAS-002 |
+| **Phân tích Dupont** | CFN-001 |
+| **Nguồn dữ liệu** | DAT-001 |
+| **Chốt số kỳ** | GOV-001 |
+| **Cài đặt** | SYS-101 |
 
 ---
 

@@ -52,7 +52,7 @@
 | Tuần `W` | 13–26 tuần (CF) | 13 tuần |
 | Ngày `D` | 90–365 ngày (CF) | 30 / 90 ngày |
 
-Cấu hình: SET-SYS-05 + SET-DATA (giới hạn import lịch sử).
+Cấu hình: SYS-105 + SET-DATA (giới hạn import lịch sử).
 
 ---
 
@@ -69,9 +69,9 @@ Cấu hình: SET-SYS-05 + SET-DATA (giới hạn import lịch sử).
 
 **Mặc định mở màn CFO/APAR:** `RANGE` 12–24 tháng hoặc 8 quý (không mặc định SINGLE).
 
-### 3.1 Component thanh kỳ — UI-PERIOD-BAR (G1)
+### 3.1 Component thanh kỳ — UID-002 (G1)
 
-SSOT control: [`screens/UI-PERIOD-BAR/SPEC.md`](./screens/UI-PERIOD-BAR/SPEC.md).
+SSOT control: [`screens/UID-002/SPEC.md`](./screens/UID-002/SPEC.md).
 
 | Bắt buộc | Chi tiết |
 |----------|----------|
