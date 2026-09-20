@@ -1,0 +1,60 @@
+{
+  "pageId": "fixed-table",
+  "tag": "nts-fixed-table",
+  "steps": [
+    {
+      "title": "Bảng cố định",
+      "desc": "colgroup + bố cục thead/tbody"
+    },
+    {
+      "title": "Chọn dòng",
+      "desc": "selectable + v-model chỉ số dòng"
+    }
+  ],
+  "script": "import { ref } from 'vue';\n\nconst selectedIndex = ref(-1);",
+  "template": "<nts-fixed-table\n  v-model=\"selectedIndex\"\n  :height=\"300\"\n  :selectable=\"true\"\n>\n  <colgroup>\n    <col style=\"width: 80px\" />\n    <col />\n  </colgroup>\n  <thead><tr><th>Code</th><th>Name</th></tr></thead>\n  <tbody>\n    <tr><td>001</td><td>A</td></tr>\n  </tbody>\n</nts-fixed-table>",
+  "props": [
+    {
+      "name": "height",
+      "type": "string | number",
+      "default": "auto",
+      "desc": "Chiều cao bảng"
+    },
+    {
+      "name": "width",
+      "type": "number",
+      "desc": "Chiều rộng bảng (px)"
+    },
+    {
+      "name": "selectable",
+      "type": "boolean",
+      "default": "false",
+      "desc": "chọn dòng"
+    },
+    {
+      "name": "v-model",
+      "type": "number",
+      "desc": "chỉ số dòng chọn"
+    },
+    {
+      "name": "autoResize",
+      "type": "boolean",
+      "desc": "Tự đổi kích thước"
+    }
+  ],
+  "events": [
+    {
+      "name": "selectionChange",
+      "desc": "Khi đổi lựa chọn"
+    },
+    {
+      "name": "rowClick",
+      "desc": "Click dòng"
+    }
+  ],
+  "expose": [
+    "getSelectedIndex()",
+    "setSelectedIndex(index)",
+    "clearSelection()"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "pageId": "app-page-layout",
+  "tag": "app-page-layout",
+  "steps": [
+    {
+      "title": "Khung trang",
+      "desc": "Tiêu đề + vùng nội dung"
+    },
+    {
+      "title": "tokens",
+      "desc": "Theme uk-app tự áp dụng"
+    }
+  ],
+  "script": "import { ref } from 'vue';\nconst name = ref('');",
+  "template": "<app-page-layout title=\"Screen title\" subtitle=\"Description\" :max-width=\"960\">\n <nts-text-editor v-model=\"name\" />\n</app-page-layout>",
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "desc": "Tiêu đề chính"
+    },
+    {
+      "name": "subtitle",
+      "type": "string",
+      "desc": "Phụ đề"
+    },
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "desc": "Nhãn phía trên tiêu đề"
+    },
+    {
+      "name": "maxWidth",
+      "type": "number",
+      "default": "960",
+      "desc": "Chiều rộng tối đa (px)"
+    }
+  ],
+  "events": [],
+  "expose": []
+}

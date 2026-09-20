@@ -1,0 +1,84 @@
+{
+  "pageId": "layout-patterns",
+  "tag": "layout-patterns",
+  "steps": [
+    {
+      "title": "Shell màn hình",
+      "desc": "ScreenLayout bọc mọi màn (header + function bar + contents)"
+    },
+    {
+      "title": "Nội dung mặc định",
+      "desc": "app-page-layout — tiêu đề + một form hoặc grid (đa số màn tra cứu / bảo trì)"
+    },
+    {
+      "title": "Trường hợp đặc biệt",
+      "desc": "Tra cứu (tiêu chí+grid), list+detail, bản ghi tab, bảng tổng hợp, xem báo cáo, form, trang xử lý"
+    }
+  ],
+  "script": "import { mountScreen, FINANCIAL_LAYOUT_GUIDE } from '@common/screen';",
+  "template": "<app-page-layout title=\"Account inquiry\">\n  <!-- default: one grid or form -->\n</app-page-layout>",
+  "props": [
+    {
+      "name": "app-page-layout",
+      "type": "component",
+      "desc": "Mặc định — title, subtitle, maxWidth, thân trang"
+    },
+    {
+      "name": "app-workspace-layout",
+      "type": "component",
+      "desc": "Menu trái + vùng chính cuộn (catalog, hub module)"
+    },
+    {
+      "name": "app-master-detail-layout",
+      "type": "component",
+      "desc": "Tra cứu khách hàng/tài khoản — list trái, chi tiết phải"
+    },
+    {
+      "name": "app-form-layout",
+      "type": "component",
+      "desc": "Đăng ký master — help bên + field + Đăng ký/Hủy"
+    },
+    {
+      "name": "app-toolbar-layout",
+      "type": "component",
+      "desc": "Màn phê duyệt — breadcrumb + action bar + grid"
+    },
+    {
+      "name": "app-inquiry-layout",
+      "type": "component",
+      "desc": "Tra cứu giao dịch — tiêu chí thu gọn + grid kết quả"
+    },
+    {
+      "name": "app-tabbed-detail-layout",
+      "type": "component",
+      "desc": "Chi tiết tài khoản — header + tab + nội dung section"
+    },
+    {
+      "name": "app-dashboard-layout",
+      "type": "component",
+      "desc": "Trang tổng hợp — lưới tile KPI phẳng"
+    },
+    {
+      "name": "app-report-layout",
+      "type": "component",
+      "desc": "In báo cáo — toolbar + vùng xem trước"
+    },
+    {
+      "name": "app-approval-layout",
+      "type": "component",
+      "desc": "Phê duyệt chứng từ — badge trạng thái + meta + action + tài liệu + lịch sử"
+    },
+    {
+      "name": "app-compare-layout",
+      "type": "component",
+      "desc": "Đối chiếu — hai pane ngân hàng vs GL cạnh nhau"
+    },
+    {
+      "name": "app-metric-strip-layout",
+      "type": "component",
+      "desc": "Dải KPI trên grid — dùng với app-metric-card"
+    }
+  ],
+  "events": [],
+  "expose": []
+}

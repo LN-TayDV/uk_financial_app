@@ -1,0 +1,78 @@
+.cf004-a-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uk-app-gap-sm, 12px);
+    width: 100%;
+    max-width: 1400px;
+    box-sizing: border-box;
+}
+
+.cf004-a-criteria,
+.cf004-a-page .cf-group-control {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--uk-app-gap, 16px);
+    width: fit-content;
+    border: 1px solid var(--uk-app-border, #d1d5db);
+    border-radius: 8px;
+    padding: var(--uk-app-gap, 16px);
+    margin-bottom: 4px;
+}
+
+.cf004-a-criteria__fields,
+.cf004-a-page .cf-group-control__fields {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+    width: 100%;
+}
+
+.cf004-a-page .cf-group-control .uk-app-field {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 160px;
+}
+
+.cf004-a-page .cf-group-result {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    width: 100%;
+}
+
+.cf004-a-page .uk-app-form-row.cf004-a-kpi-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin: 0;
+}
+
+/* C2 — form-row vertical gap 10px (keep shared sibling rule) */
+.cf004-a-page .uk-app-form-row.cf004-a-kpi-row + .uk-app-form-row.cf004-a-kpi-row {
+    margin-top: 10px;
+}
+
+.cf004-a-page .cf-group-grid--content,
+.cf004-a-page .cf004-a-contracts-host,
+.cf004-a-page .uk-app-grid-host {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.cf004-a-page .cf-group-empty {
+    margin: 0;
+    padding: 8px 0;
+    font-size: 0.85rem;
+    color: var(--uk-app-text-muted, #6b7280);
+}
+

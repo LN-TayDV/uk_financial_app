@@ -1,0 +1,49 @@
+{
+  "pageId": "context-menu",
+  "tag": "openPopup",
+  "steps": [
+    {
+      "title": "Menu ngữ cảnh",
+      "desc": "openPopup + DOM menu tương đương ContextMenu UK"
+    },
+    {
+      "title": "Tạo menu DOM",
+      "desc": "ul / li — element menuField tạo động"
+    },
+    {
+      "title": "Hiển thị openPopup",
+      "desc": "Neo phần tử; modal: false; tọa độ vị trí"
+    },
+    {
+      "title": "Đóng sau khi chọn",
+      "desc": "Giá trị trả về openPopup là hàm đóng; dọn dẹp trong onClose"
+    }
+  ],
+  "script": "import { onUnmounted, ref } from 'vue';\nimport { openPopup } from 'nts.uk.vue.web';\nimport { openPopup } from 'nts.uk.vue.web';\n\nconst dataList = ref(\n  Array.from({ length: 11 }, (_, i) => ({ id: i, name: `Item ${i}` })),\n);\nconst enableMenu = ref(true);\nconst enableCut = ref(true);\nconst visibleCopy = ref(true);\nconst log = ref('—');\nconst extraItems = ref<MenuItem[]>([]);",
+  "props": [
+    {
+      "name": "anchor",
+      "type": "HTMLElement",
+      "desc": "Phần tử neo vị trí"
+    },
+    {
+      "name": "modal",
+      "type": "boolean",
+      "default": "false",
+      "desc": "Menu ngữ cảnh — thường false"
+    },
+    {
+      "name": "position",
+      "type": "object",
+      "desc": "my / at / collision — căn chỉnh"
+    },
+    {
+      "name": "onClose",
+      "type": "function",
+      "desc": "Callback khi đóng"
+    }
+  ],
+  "template": "import { onUnmounted } from 'vue';\nimport { openPopup } from 'nts.uk.vue.web';\n\nlet closeMenu: (() => void) | undefined;\n\nconst onContextMenu = (event: MouseEvent) => {\n  event.preventDefault();\n  if (!enableMenu) return;\n  const menu = document.createElement('ul');\n  // ... items\n  closeMenu = openPopup(menu, {\n    anchor: event.currentTarget as HTMLElement,\n    modal: false,\n    width: 180,\n    position: { my: 'left top', at: 'left bottom', collision: 'flipfit' },\n  });\n};\n\nonUnmounted(() => closeMenu?.());",
+  "events": [],
+  "expose": []
+}

@@ -1,0 +1,30 @@
+{
+  "screenId": "APA-002",
+  "screenName": "APA-002 — Phân tích Phải trả & Lịch đến hạn",
+  "fields": {
+    "TongPhaiTra": "Tổng phải trả",
+    "DPO": "Kỳ trả nợ BQ",
+    "TietKiemCKSom": "Tiết kiệm CK sớm",
+    "LichTuan": "Lịch tuần",
+    "days_past_due": "Quá hạn (ngày)",
+    "bucket_id": "Bucket AP"
+  },
+  "messages": {
+    "loading": "Đang tải...",
+    "error": "Đã xảy ra lỗi",
+    "noData": "Không có dữ liệu",
+    "save": "Lưu",
+    "cancel": "Hủy",
+    "delete": "Xóa",
+    "edit": "Sửa",
+    "add": "Thêm",
+    "export": "Xuất Excel",
+    "refresh": "Làm mới",
+    "search": "Tìm kiếm",
+    "filter": "Lọc",
+    "confirm": "Xác nhận",
+    "success": "Thành công",
+    "required": "Bắt buộc",
+    "invalid": "Không hợp lệ"
+  }
+}

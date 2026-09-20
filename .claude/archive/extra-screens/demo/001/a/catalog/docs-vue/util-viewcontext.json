@@ -1,0 +1,39 @@
+{
+  "pageId": "util-viewcontext",
+  "tag": "View Context",
+  "steps": [
+    {
+      "title": "getViewContext",
+      "desc": "Lấy view context và constraint từ BE"
+    },
+    {
+      "title": "writeConstraint",
+      "desc": "Ghi constraint lên editor"
+    },
+    {
+      "title": "editor constraint and linked",
+      "desc": "nts-text-editor constraint prop item…"
+    }
+  ],
+  "script": "import { computed, ref } from 'vue';\nimport { getConstraintFromContext, getViewContext, writeConstraint } from 'nts.uk.vue.web';\n\nconst itemCode = ref('DemoItem');\nconst fieldVal = ref('Sample');\nconst maxLength = ref(10);\nconst required = ref(true);\nconst charType = ref('Any');",
+  "template": "import { getViewContext, writeConstraint, getConstraintFromContext } from 'nts.uk.vue.web';\n\nwriteConstraint('PersonId', {\n  itemCode: 'PersonId',\n  maxLength: 10,\n  charType: 'Any',\n  required: true,\n});\n\nconst c = getConstraintFromContext('PersonId');\nconst ctx = getViewContext();",
+  "props": [
+    {
+      "name": "getViewContext()",
+      "type": "() => ViewContextLike",
+      "desc": "screenContext"
+    },
+    {
+      "name": "writeConstraint(name, c)",
+      "type": "function",
+      "desc": "Merge single constraint"
+    },
+    {
+      "name": "getConstraintFromContext(name)",
+      "type": "function",
+      "desc": "Get registered constraints"
+    }
+  ],
+  "events": [],
+  "expose": []
+}

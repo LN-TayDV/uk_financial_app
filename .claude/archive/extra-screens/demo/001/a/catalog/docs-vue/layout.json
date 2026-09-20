@@ -1,0 +1,44 @@
+{
+  "pageId": "layout",
+  "tag": "ui-master-layout",
+  "steps": [
+    {
+      "title": "Layout chuẩn",
+      "desc": "header + function-bar + contents"
+    },
+    {
+      "title": "Foundation",
+      "desc": "ui-kiban-layout + ErrorDialog"
+    },
+    {
+      "title": "Nút floating",
+      "desc": "ui-floating #floating"
+    }
+  ],
+  "script": "import { ref } from 'vue';\nconst floatingOn = ref(true);",
+  "template": "<ui-master-layout>\n <template #header><ui-header pg-name=\"Screen title\" /></template>\n <ui-function-bar button-group><button class=\"proceed\">Save</button></ui-function-bar>\n <ui-contents>Content</ui-contents>\n</ui-master-layout>",
+  "props": [
+    {
+      "name": "preview",
+      "type": "boolean",
+      "desc": "Hiển thị gọn cho catalog"
+    },
+    {
+      "name": "fixed-height",
+      "type": "boolean",
+      "desc": "Chiều cao cố định, cuộn nội dung"
+    },
+    {
+      "name": "button-group",
+      "type": "boolean",
+      "desc": "Bố cục nhóm nút"
+    },
+    {
+      "name": "position",
+      "type": "'top' | 'bottom'",
+      "desc": "Vị trí function-bar"
+    }
+  ],
+  "events": [],
+  "expose": []
+}

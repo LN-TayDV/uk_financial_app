@@ -1,0 +1,31 @@
+{
+  "screenId": "CAS-101",
+  "screenName": "CAS-101 — Cấu hình Nguồn dữ liệu Dòng tiền",
+  "fields": {
+    "TenNganHang": "Ngân hàng",
+    "SoTaiKhoan": "Số tài khoản",
+    "TenChuTK": "Tên chủ TK",
+    "MaAPI": "Mã kết nối API",
+    "TaiKhoanKeToan": "TK KT ánh xạ",
+    "TrangThaiKetNoi": "Trạng thái",
+    "LanDongBoCuoi": "Đồng bộ cuối"
+  },
+  "messages": {
+    "loading": "Đang tải...",
+    "error": "Đã xảy ra lỗi",
+    "noData": "Không có dữ liệu",
+    "save": "Lưu",
+    "cancel": "Hủy",
+    "delete": "Xóa",
+    "edit": "Sửa",
+    "add": "Thêm",
+    "export": "Xuất Excel",
+    "refresh": "Làm mới",
+    "search": "Tìm kiếm",
+    "filter": "Lọc",
+    "confirm": "Xác nhận",
+    "success": "Thành công",
+    "required": "Bắt buộc",
+    "invalid": "Không hợp lệ"
+  }
+}

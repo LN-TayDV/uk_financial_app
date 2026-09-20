@@ -1,0 +1,46 @@
+{
+  "pageId": "radiobox",
+  "tag": "nts-radio-box",
+  "steps": [
+    {
+      "title": "Chọn một",
+      "desc": "value + text một trường"
+    }
+  ],
+  "script": "import { ref } from 'vue';\n\nconst picked = ref('a');",
+  "template": "<nts-radio-box v-model=\"picked\" value=\"a\" text=\"optionsA\" name=\"grp\" />",
+  "props": [
+    {
+      "name": "v-model",
+      "type": "any",
+      "desc": "Giá trị được chọn"
+    },
+    {
+      "name": "value",
+      "type": "any",
+      "desc": "Giá trị của trường này"
+    },
+    {
+      "name": "text",
+      "type": "string",
+      "desc": "Nhãn"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "desc": "Tên nhóm"
+    },
+    {
+      "name": ":enable",
+      "type": "boolean",
+      "desc": "Cho phép tương tác"
+    }
+  ],
+  "events": [
+    {
+      "name": "update:modelValue",
+      "desc": "Khi đổi lựa chọn"
+    }
+  ],
+  "expose": []
+}

@@ -1,0 +1,76 @@
+{
+  "pageId": "treegrid",
+  "tag": "nts-tree-grid-view",
+  "steps": [
+    {
+      "title": "Lưới cây",
+      "desc": "data-source + child-data-key"
+    },
+    {
+      "title": "Cột checkbox",
+      "desc": "columns formatType: checkbox"
+    },
+    {
+      "title": "parentCompute",
+      "desc": "parentCompute tổng hợp cha-con"
+    }
+  ],
+  "script": "import { ref } from 'vue';\n\nconst selected = ref('ORG1');\nconst treeData = ref([{ code: 'ORG1', name: 'Head office', children: [] }]);\nconst columns = [{ key: 'name', header: 'Name' }, { key: 'selected', header: 'select', formatType: 'checkbox', parentCompute: true }];",
+  "template": "<nts-tree-grid-view\n  v-model=\"selected\"\n  :data-source=\"treeData\"\n  :columns=\"columns\"\n  primary-key=\"code\"\n  child-data-key=\"children\"\n  :rows=\"5\"\n  :initial-expand-depth=\"1\"\n/>",
+  "props": [
+    {
+      "name": "v-model",
+      "type": "any",
+      "desc": "ID nút chọn"
+    },
+    {
+      "name": "data-source",
+      "type": "array",
+      "desc": "Dữ liệu TreeRow"
+    },
+    {
+      "name": "columns",
+      "type": "array",
+      "desc": "Định nghĩa cột (formatType, v.v.)"
+    },
+    {
+      "name": "primary-key",
+      "type": "string",
+      "default": "code",
+      "desc": "khóa chính"
+    },
+    {
+      "name": "child-data-key",
+      "type": "string",
+      "default": "children",
+      "desc": "key mảng nút con"
+    },
+    {
+      "name": "rows",
+      "type": "number",
+      "desc": "Số dòng hiển thị"
+    },
+    {
+      "name": "initialExpandDepth",
+      "type": "number",
+      "default": "0",
+      "desc": "Cấp mở rộng ban đầu"
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "desc": "chiều cao (px)"
+    }
+  ],
+  "events": [
+    {
+      "name": "checkboxChanging",
+      "desc": "khi đổi check"
+    },
+    {
+      "name": "update:dataSource",
+      "desc": "khi cập nhật dữ liệu"
+    }
+  ],
+  "expose": []
+}

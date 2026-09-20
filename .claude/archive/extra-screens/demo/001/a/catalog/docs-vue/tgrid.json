@@ -1,0 +1,61 @@
+{
+  "pageId": "tgrid",
+  "tag": "nts-t-grid",
+  "steps": [
+    {
+      "title": "TGrid live",
+      "desc": "nts-t-grid · tgridRef cho validate / viewErrors / setState"
+    },
+    {
+      "title": "Sửa ô",
+      "desc": "TextBox · DatePicker · ComboBox · SwitchButtons — double-click / F2 / gõ để sửa"
+    },
+    {
+      "title": "Kiểm tra hợp lệ",
+      "desc": "columns[].constraint · errorColumns · errorOccurred → hộp thoại c-error"
+    },
+    {
+      "title": "Tùy chọn",
+      "desc": "columns · dataSource · features · ntsControls"
+    },
+    {
+      "title": "Lọc header",
+      "desc": "FEATURE.FILTERING columnSettings whitelist; cột control tự loại"
+    },
+    {
+      "title": "ntsControls",
+      "desc": "SwitchButtons · ComboBox · CheckBox · Button theo cột"
+    }
+  ],
+  "script": "import { reactive, ref } from 'vue';\nimport { createTGridOptions, FEATURE, CELL_COLOR, errors as errorsApi, getErrors } from 'nts.uk.vue.web';\n\nconst tgridRef = ref(null);\nconst gridHostRef = ref(null);\nconst errorVm = getErrors();\n\nconst tgridOptions = reactive(createTGridOptions({\n  primaryKey: 'id',\n  gridId: 'demo-tgrid',\n  width: 1080,\n  height: 300,\n  columns: [\n    { key: 'name', headerText: 'Name', ntsControl: 'NameEditor', constraint: { required: true } },\n    { key: 'qty', headerText: 'Qty', ntsControl: 'QtyEditor', dataType: 'number', constraint: { primitiveValue: 'HalfInt' } },\n    { key: 'workTime', headerText: 'Time', dataType: 'time', ntsControl: 'TimeEditor', constraint: { primitiveValue: 'StandardTimeWithDay' } },\n  ],\n  errorColumns: ['name', 'qty', 'workTime'],\n  dataSource: [{ id: 1, name: 'A', qty: 10, workTime: '09:30' }, { id: 2, name: 'B', qty: 5, workTime: 'ddd' }],\n  errorOccurred: () => { /* sync to errorsApi.addCell + c-error */ },\n  features: [{ name: FEATURE.PAGING, pageSize: 10 }],\n  ntsControls: [\n    { name: 'NameEditor', controlType: 'TextBox' },\n    { name: 'QtyEditor', controlType: 'TextBox' },\n    { name: 'TimeEditor', controlType: 'TextBox' },\n  ],\n}));\n\n// ref API\ntgridRef.value?.validate(true);\ntgridRef.value?.viewErrors();",
+  "template": "<div ref=\"gridHostRef\"><nts-t-grid ref=\"tgridRef\" :options=\"tgridOptions\" /></div>",
+  "props": [
+    {
+      "name": "options",
+      "type": "TGridOptions",
+      "desc": "createTGridDanh sách tùy chọn() — columns, dataSource, features, ntsControls, constraint, errorColumns"
+    }
+  ],
+  "events": [],
+  "expose": [
+    "validate(showAll?)",
+    "viewErrors()",
+    "clearErrors()",
+    "getErrors()",
+    "checkAll(columnKey)",
+    "uncheckAll(columnKey)",
+    "setState(rowId, columnKey, states[])",
+    "clearState(rowIds[])",
+    "disableNtsControlAt(rowId, columnKey)",
+    "enableNtsControlAt(rowId, columnKey)",
+    "updateCell(rowId, key, value)",
+    "getDataSource()"
+  ],
+  "notes": [
+    "TextBox/Time: double-click, F2, or type-to-edit. DatePicker/ComboBox: click cell.",
+    "columns[].constraint — primitiveValue / required / min / max (same as nts-editor constraint prop). Validation does NOT infer from dataType.",
+    "validate() on mount; re-validates after commit edit. Error cells highlighted; error dialog row click focuses cell.",
+    "errorOccurred + errors.addCell integrates with c-error button (legacy MGrid error list).",
+    "Full demo: catalog/bootstrap/catalog-state.ts · snippets: catalog/shared/catalog-tgrid-usage.ts"
+  ]
+}

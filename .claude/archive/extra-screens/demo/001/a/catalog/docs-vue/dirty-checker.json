@@ -1,0 +1,23 @@
+{
+  "pageId": "dirty-checker",
+  "tag": "DirtyChecker",
+  "steps": [
+    {
+      "title": "Mốc gốc (baseline)",
+      "desc": "Khi load màn lưu ref baseline để reset dirty."
+    },
+    {
+      "title": "So sánh",
+      "desc": "So giá trị đã sửa với baseline."
+    },
+    {
+      "title": "Lưu / kiểm tra trước khi chuyển trang",
+      "desc": "Khi isDirty = true, hiện hộp thoại xác nhận trước khi lưu hoặc điều hướng."
+    }
+  ],
+  "script": "import { computed, ref } from 'vue';\n\nconst value = ref(12);\nconst baseline = ref(12);\nconst log = ref('—');\nconst value = ref(12);\nconst baseline = ref(12);",
+  "template": "const value = ref(12);\nconst baseline = ref(12);\nconst isDirty = computed(() => value.value !== baseline.value);\n\nconst reset = () => { baseline.value = value.value; };\nconst checkDirty = () => alert(isDirty.value ? 'changed' : 'unchanged');",
+  "props": [],
+  "events": [],
+  "expose": []
+}

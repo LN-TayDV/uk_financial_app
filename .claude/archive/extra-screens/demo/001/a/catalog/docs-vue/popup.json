@@ -1,0 +1,30 @@
+{
+  "pageId": "popup",
+  "tag": "openPopup",
+  "steps": [
+    {
+      "title": "openPopup",
+      "desc": "Mở popup neo hoặc modal qua openPopup API"
+    },
+    {
+      "title": "showPopup / hidePopup",
+      "desc": "imperative API"
+    }
+  ],
+  "script": "import { onMounted, onUnmounted, ref, computed } from 'vue';\nimport { hidePopup, initPopup, openPopup, showPopup, togglePopup } from 'nts.uk.vue.web';\n\nconst triggerRef = ref<HTMLElement | null>(null);\nconst panelRef = ref<HTMLElement | null>(null);\nconst log = ref('—');",
+  "template": "import { initPopup, showPopup, openPopup } from 'nts.uk.vue.web';\n\nawait initPopup(panelEl, { trigger: btnEl, dismissible: true });\nawait showPopup(panelEl);\n\nclose = openPopup(content, {\n  anchor: btnEl,\n  modal: false,\n  position: { my: 'left top', at: 'left bottom' },\n});\n\nclose = openPopup(content, { modal: true, dismissible: false });",
+  "props": [
+    {
+      "name": "trigger",
+      "type": "HTMLElement",
+      "desc": "Trigger element"
+    },
+    {
+      "name": "dismissible",
+      "type": "boolean",
+      "desc": "Close on outside click"
+    }
+  ],
+  "events": [],
+  "expose": []
+}

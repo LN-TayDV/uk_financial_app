@@ -1,0 +1,71 @@
+{
+  "pageId": "util-request",
+  "tag": "Request Utility",
+  "steps": [
+    {
+      "title": "1. REST API — ajaxPost / useAjax",
+      "desc": "Gọi BE qua path webapi/ (POST). URL tự ghép theo WebApp hiện tại — không hardcode origin."
+    },
+    {
+      "title": "2. resolvePath / buildWebApiUrl",
+      "desc": "Ghép URL tuyệt đối từ path tương đối (view/ hoặc webapi/)."
+    },
+    {
+      "title": "3. Chuyển màn + transfer data",
+      "desc": "navigateTo(path, data) → sessionStorage → màn đích readTransferData() trong onMounted."
+    },
+    {
+      "title": "4. Program routing (Java SSOT)",
+      "desc": "ProgramsManager.java → sync → navigateToProgramId / viewScreenUrlForProgramId (@common/screen)."
+    },
+    {
+      "title": "5. WebApp khác",
+      "desc": "navigateToApp('at', 'view/...', data) — cross-app theo WEB_APP_NAME."
+    },
+    {
+      "title": "6. Composable useNavigate",
+      "desc": "Gói go / goApp / consumeTransferData / clearTransfer cho *.vm.ts hoặc setup()."
+    }
+  ],
+  "script": "import { onMounted, ref } from 'vue';\nimport { ajaxPost, useAjax, useNavigate } from 'nts.uk.vue.web';\nimport {\n  navigateToProgramId,\n  viewScreenUrlForProgramId,\n  PROGRAM_REGISTRY,\n} from '@common/screen';\n\nconst { loading, data, post } = useAjax<{ links: unknown[] }>();\nawait post('navigation/tree');\n\nconst nav = useNavigate<{ orderId: string }>();\nonMounted(() => nav.consumeTransferData());\n\nnavigateToProgramId('DEMO001A');",
+  "template": "import { ajaxPost, navigateTo, readTransferData, resolvePath } from 'nts.uk.vue.web';\nimport { viewScreenUrlForProgramId, navigateToProgramId } from '@common/screen';\n\nconst tree = await ajaxPost('navigation/tree');\nconst url = viewScreenUrlForProgramId('FFR001A');\nnavigateTo('view/ffr/001/a', { from: 'catalog' });",
+  "props": [
+    {
+      "name": "ajaxPost(path, body?, options?)",
+      "type": "Promise<T>",
+      "desc": "POST một lần tới /{webApp}/webapi/{path}"
+    },
+    {
+      "name": "useAjax()",
+      "type": "composable",
+      "desc": "loading / error / data + post() cho form hoặc panel"
+    },
+    {
+      "name": "resolvePath(path)",
+      "type": "(path: string) => string",
+      "desc": "Path tương đối → URL tuyệt đối (cùng WebApp)"
+    },
+    {
+      "name": "navigateTo(path, data?)",
+      "type": "(path, data?) => void",
+      "desc": "Full reload + optional sessionStorage transfer"
+    },
+    {
+      "name": "navigateToProgramId(id)",
+      "type": "@common/screen",
+      "desc": "ProgramIdConsts / ProgramsManager.java"
+    },
+    {
+      "name": "viewScreenUrlForProgramId(id)",
+      "type": "@common/screen",
+      "desc": "Lấy URL màn từ registry sync Java"
+    },
+    {
+      "name": "readTransferData<T>()",
+      "type": "() => T | null",
+      "desc": "Đọc payload từ màn nguồn (clearTransferData khi xong)"
+    }
+  ],
+  "events": [],
+  "expose": []
+}

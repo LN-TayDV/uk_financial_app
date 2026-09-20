@@ -1,0 +1,23 @@
+{
+  "pageId": "bundled-error",
+  "tag": "Bundled BusinessException",
+  "steps": [
+    {
+      "title": "Lỗi gom",
+      "desc": "businessException === true — mảng errors…"
+    },
+    {
+      "title": "Đăng ký",
+      "desc": "mỗi mục addError、$control phần tử HTML trên màn…"
+    },
+    {
+      "title": "Hộp thoại",
+      "desc": "nts-error-dialog（layout kiban） và v-model…"
+    }
+  ],
+  "script": "import { computed, ref } from 'vue';\nimport { getErrors } from 'nts.uk.vue.web';\n\nconst log = ref('—');\nconst isBundled = ref<boolean | null>(null);\nconst anchorRef = ref<HTMLElement | null>(null);",
+  "template": "import { getErrors } from 'nts.uk.vue.web';\n\nconst errorVm = getErrors();\n\n// check server response\nconst isBundled = (res: unknown) =>\n !!(res as any)?.businessException && Array.isArray((res as any)?.errors);\n\n// listDisplay ($control in the documentelement pass)\nres.errors.forEach((err) => {\n errorVm.addError({\n messageText: err.messageText,\n errorCode: err.messageId,\n businessError: true,\n $control: anchorEl,\n });\n});\nerrorVm.open();",
+  "props": [],
+  "events": [],
+  "expose": []
+}

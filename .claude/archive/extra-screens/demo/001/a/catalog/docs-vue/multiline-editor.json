@@ -1,0 +1,42 @@
+{
+  "pageId": "multiline-editor",
+  "tag": "nts-multiline-editor",
+  "steps": [
+    {
+      "title": "Đặt chiều cao rows",
+      "desc": "Văn bản nhiều dòng"
+    }
+  ],
+  "script": "import { computed, ref } from 'vue';\n\nconst value = ref('multiplerow\\nText');\nconst enable = ref(true);\nconst readonly = ref(false);\nconst required = ref(false);\nconst value = ref('multiplerow\\\\nText');\nconst enable = ref(true);",
+  "template": "import { ref } from 'vue';\n\nconst value = ref('multiplerow\\\\nText');\nconst enable = ref(true);\n\n<nts-form-label text=\"multiplerow\" />\n<nts-multiline-editor\n v-model=\"value\"\n :rows=\"4\"\n :enable=\"enable\"\n :readonly=\"readonly\"\n :required=\"required\"\n/>",
+  "props": [
+    {
+      "name": "v-model",
+      "type": "string",
+      "desc": "Giá trị nhập"
+    },
+    {
+      "name": ":rows",
+      "type": "number",
+      "desc": "Số dòng hiển thị"
+    },
+    {
+      "name": ":enable",
+      "type": "boolean",
+      "default": "true",
+      "desc": "Cho phép tương tác"
+    },
+    {
+      "name": ":readonly",
+      "type": "boolean",
+      "desc": "Chỉ đọc"
+    }
+  ],
+  "events": [
+    {
+      "name": "update:modelValue",
+      "desc": "Giá trị thay đổi"
+    }
+  ],
+  "expose": []
+}

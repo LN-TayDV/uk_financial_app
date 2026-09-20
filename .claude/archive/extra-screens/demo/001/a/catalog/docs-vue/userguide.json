@@ -1,0 +1,37 @@
+{
+  "pageId": "userguide",
+  "tag": "nts-user-guide",
+  "steps": [
+    {
+      "title": "Hướng dẫn người dùng",
+      "desc": "CSS selector mục tiêu (vd. #my-button)"
+    },
+    {
+      "title": "Nội dung",
+      "desc": "Default slot — userguide-box với data-direction / data-margin"
+    },
+    {
+      "title": "ref API",
+      "desc": "template ref .show() / .hide()"
+    }
+  ],
+  "script": "import { ref } from 'vue';\n\nconst guideRef = ref<{ show: () => void; hide: () => void } | null>(null);",
+  "template": "<button id=\"help-target\" type=\"button\">Help</button>\n\n<nts-user-guide ref=\"guideRef\" target=\"#help-target\" direction=\"bottom\">\n  <div class=\"userguide-box\" data-direction=\"top\" data-margin=\"16\">\n    Guide text here.\n  </div>\n</nts-user-guide>\n\n<button type=\"button\" @click=\"guideRef?.show()\">Show guide</button>",
+  "props": [
+    {
+      "name": "target",
+      "type": "string",
+      "desc": "CSS selector phần tử neo"
+    },
+    {
+      "name": "direction",
+      "type": "string",
+      "desc": "Hướng popover (top, bottom, left, right)"
+    }
+  ],
+  "events": [],
+  "expose": [
+    "show()",
+    "hide()"
+  ]
+}

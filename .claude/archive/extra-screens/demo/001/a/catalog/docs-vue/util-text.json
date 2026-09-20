@@ -1,0 +1,40 @@
+{
+  "pageId": "util-text",
+  "tag": "Text Utility",
+  "steps": [
+    {
+      "title": "countHalf",
+      "desc": "nửa độ rộng=1, toàn=2; dùng cho maxLength validation và độ rộng editor…"
+    },
+    {
+      "title": "padLeft/padRight",
+      "desc": "Tạo chuỗi độ dài cố định (zero-pad, v.v.)."
+    }
+  ],
+  "script": "import { computed, ref } from 'vue';\nimport { countHalf, padLeft, padRight, replaceAll } from 'nts.uk.vue.web';\n\nconst input = ref('ＡＢＣ123');\nconst padChar = ref('0');\nconst padLen = ref(6);",
+  "template": "import { countHalf, padLeft, padRight, replaceAll } from 'nts.uk.vue.web';\n\ncountHalf('ＡＢ'); // 4（full-width=2）\npadLeft('42', '0', 5); // '00042'\npadRight('x', '-', 4); // 'x---'\nreplaceAll('a,b', ',', '');",
+  "props": [
+    {
+      "name": "countHalf(text)",
+      "type": "(text: string) => number",
+      "desc": "Độ rộng theo đơn vị nửa độ rộng"
+    },
+    {
+      "name": "padLeft(text, char, len)",
+      "type": "function",
+      "desc": "Pad trái"
+    },
+    {
+      "name": "padRight(text, char, len)",
+      "type": "function",
+      "desc": "Pad phải"
+    },
+    {
+      "name": "replaceAll(str, find, rep)",
+      "type": "function",
+      "desc": "thay chuỗi"
+    }
+  ],
+  "events": [],
+  "expose": []
+}

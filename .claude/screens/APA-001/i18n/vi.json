@@ -1,0 +1,31 @@
+{
+  "screenId": "APA-001",
+  "screenName": "APA-001 — Phân tích Phải thu & Tuổi nợ",
+  "fields": {
+    "asOf": "Ngày snapshot",
+    "TongPhaiThu": "Tổng phải thu",
+    "DSO": "Kỳ thu tiền BQ",
+    "CCC": "Chu kỳ tiền mặt",
+    "AnalysisMode": "Mode",
+    "days_past_due": "Quá hạn (ngày)",
+    "bucket_id": "Bucket"
+  },
+  "messages": {
+    "loading": "Đang tải...",
+    "error": "Đã xảy ra lỗi",
+    "noData": "Không có dữ liệu",
+    "save": "Lưu",
+    "cancel": "Hủy",
+    "delete": "Xóa",
+    "edit": "Sửa",
+    "add": "Thêm",
+    "export": "Xuất Excel",
+    "refresh": "Làm mới",
+    "search": "Tìm kiếm",
+    "filter": "Lọc",
+    "confirm": "Xác nhận",
+    "success": "Thành công",
+    "required": "Bắt buộc",
+    "invalid": "Không hợp lệ"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "pageId": "listbox",
+  "tag": "nts-list-box",
+  "steps": [
+    {
+      "title": "Danh sách chọn",
+      "desc": "Danh sách tùy chọn + Danh sách tùy chọn-value / Danh sách tùy chọn-text"
+    },
+    {
+      "title": "Chọn đa",
+      "desc": "multiple — gắn mảng"
+    }
+  ],
+  "script": "import { ref } from 'vue';\n\nconst selected = ref('001');\nconst options = ref([{ code: '001', name: 'A' }]);",
+  "template": "<nts-list-box\n  v-model=\"selected\"\n  :options=\"options\"\n  options-value=\"code\"\n  options-text=\"name\"\n/>",
+  "props": [
+    {
+      "name": "v-model",
+      "type": "string | string[]",
+      "desc": "Giá trị được chọn"
+    },
+    {
+      "name": "options",
+      "type": "array",
+      "desc": "Dữ liệu tùy chọn"
+    },
+    {
+      "name": "options-value",
+      "type": "string",
+      "desc": "Trường giá trị"
+    },
+    {
+      "name": "options-text",
+      "type": "string",
+      "desc": "Trường hiển thị"
+    },
+    {
+      "name": "multiple",
+      "type": "boolean",
+      "desc": "Chọn đa"
+    },
+    {
+      "name": "columns",
+      "type": "array",
+      "desc": "Định nghĩa cột dropdown"
+    },
+    {
+      "name": ":enable",
+      "type": "boolean",
+      "default": "true",
+      "desc": "Bật tương tác"
+    },
+    {
+      "name": "rows",
+      "type": "number",
+      "desc": "Số dòng hiển thị"
+    }
+  ],
+  "events": [
+    {
+      "name": "update:modelValue",
+      "desc": "Khi đổi lựa chọn"
+    }
+  ],
+  "expose": []
+}

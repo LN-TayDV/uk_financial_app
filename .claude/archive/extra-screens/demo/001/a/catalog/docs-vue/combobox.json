@@ -1,0 +1,56 @@
+{
+  "pageId": "combobox",
+  "tag": "nts-combo-box",
+  "steps": [
+    {
+      "title": "options + options-value/text",
+      "desc": "Mảng dữ liệu và cột hiển thị"
+    },
+    {
+      "title": "Gắn v-model",
+      "desc": "Giá trị chọn từ trường Danh sách tùy chọn-value"
+    }
+  ],
+  "script": "import { computed, ref } from 'vue';\n\nconst isEnable = ref(true);\nconst isEditable = ref(true);\nconst isRequired = ref(false);\nconst selectFirstIfNull = ref(false);\nconst attachToBody = ref(true);\nconst selectedCode = ref('A01');\nconst selectedCodeWide = ref('A02');\nconst selectedMultiCol = ref('A03');\nconst selectedNull = ref<string | null>(null);\nconst demoKey = ref(0);",
+  "template": "<nts-combo-box\n  v-model=\"code\"\n  :options=\"items\"\n  options-value=\"code\"\n  options-text=\"name\"\n  :enable=\"true\"\n  :editable=\"true\"\n  :width=\"300\"\n  :drop-down-attached-to-body=\"true\"\n  :select-first-if-null=\"false\"\n/>\n\n<nts-combo-box\n  v-model=\"code\"\n  :options=\"items\"\n  :columns=\"[{ prop: 'code', width: 60 }, { prop: 'name' }]\"\n  options-value=\"code\"\n/>",
+  "props": [
+    {
+      "name": "v-model",
+      "type": "string",
+      "desc": "Mã được chọn"
+    },
+    {
+      "name": ":options",
+      "type": "array",
+      "desc": "Danh sách tùy chọn"
+    },
+    {
+      "name": "options-value",
+      "type": "string",
+      "desc": "Tên trường giá trị"
+    },
+    {
+      "name": "options-text",
+      "type": "string",
+      "desc": "Tên trường hiển thị"
+    },
+    {
+      "name": ":enable",
+      "type": "boolean",
+      "default": "true",
+      "desc": "Cho phép tương tác"
+    },
+    {
+      "name": ":editable",
+      "type": "boolean",
+      "desc": "Cho phép gõ trực tiếp để lọc"
+    }
+  ],
+  "events": [
+    {
+      "name": "update:modelValue",
+      "desc": "Khi đổi lựa chọn"
+    }
+  ],
+  "expose": []
+}

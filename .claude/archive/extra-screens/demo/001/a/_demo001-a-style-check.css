@@ -1,0 +1,17 @@
+/* Error: Can't find stylesheet to import.
+ *   ,
+ * 6 | @use '../../../../common/vue-ui/src/vue/style/demo/demo-shim-hosts.scss';
+ *   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ *   '
+ *   uk.com\com.web\nts.uk.com.web\src\main\webapp\view\demo\001\a\demo001.a.style.scss 6:1  root stylesheet */
+
+body::before {
+    font-family: "Source Code Pro", "SF Mono", Monaco, Inconsolata, "Fira Mono",
+    "Droid Sans Mono", monospace, monospace;
+    white-space: pre;
+    display: block;
+    padding: 1em;
+    margin-bottom: 1em;
+    border-bottom: 2px solid black;
+    content: "Error: Can't find stylesheet to import.\a   \2577 \a 6 \2502  @use '../../../../common/vue-ui/src/vue/style/demo/demo-shim-hosts.scss';\a   \2502  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\a   \2575 \a   uk.com\\com.web\\nts.uk.com.web\\src\\main\\webapp\\view\\demo\\001\\a\\demo001.a.style.scss 6:1  root stylesheet";
+}

@@ -1,0 +1,59 @@
+{
+  "pageId": "nts-grid",
+  "tag": "nts-grid",
+  "steps": [
+    {
+      "title": "Tùy chọn lưới",
+      "desc": "primaryKey, columns, dataSource, features — tương thích igGrid"
+    },
+    {
+      "title": "Chọn dòng",
+      "desc": "features: [{ name: 'Selection', mode: 'row' }] + @selection-change"
+    },
+    {
+      "title": "TGrid engine",
+      "desc": "Thêm Danh sách tùy chọn.ntsControls để chuyển NtsTGrid — xem trang TGrid"
+    }
+  ],
+  "script": "import { ref } from 'vue';\nimport type { NtsGridOptions } from 'nts.uk.vue.web';\n\nconst rows = ref([{ code: '001', name: 'A' }]);\nconst selected = ref<string>();",
+  "template": "<nts-grid\n  :options=\"{\n    primaryKey: 'code',\n    gridId: 'my-grid',\n    columns: [\n      { key: 'code', headerText: 'Code', width: 72 },\n      { key: 'name', headerText: 'Name', width: 216 },\n    ],\n    dataSource: rows,\n    features: [{ name: 'Selection', mode: 'row' }],\n    rows: 10,\n  }\"\n  @selection-change=\"(v) => (selected = v)\"\n/>",
+  "props": [
+    {
+      "name": "options.primaryKey",
+      "type": "string",
+      "desc": "Trường id dòng"
+    },
+    {
+      "name": "options.columns",
+      "type": "array",
+      "desc": "Định nghĩa cột"
+    },
+    {
+      "name": "options.dataSource",
+      "type": "array",
+      "desc": "Dữ liệu dòng"
+    },
+    {
+      "name": "options.features",
+      "type": "array",
+      "desc": "Selection, Paging, Sorting, …"
+    },
+    {
+      "name": "options.rows",
+      "type": "number",
+      "desc": "Số dòng body hiển thị (chiều cao)"
+    },
+    {
+      "name": "options.ntsControls",
+      "type": "array",
+      "desc": "Khi set → engine NtsTGrid"
+    }
+  ],
+  "events": [
+    {
+      "name": "selection-change",
+      "desc": "Khóa dòng được chọn"
+    }
+  ],
+  "expose": []
+}

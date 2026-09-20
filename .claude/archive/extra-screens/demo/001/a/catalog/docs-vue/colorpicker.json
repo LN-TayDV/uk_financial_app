@@ -1,0 +1,36 @@
+{
+  "pageId": "colorpicker",
+  "tag": "nts-color-picker",
+  "steps": [
+    {
+      "title": "Chọn màu",
+      "desc": "v-model #RRGGBB"
+    }
+  ],
+  "script": "import { ref } from 'vue';\n\nconst color = ref('#ff0000');",
+  "template": "<nts-color-picker v-model=\"color\" :enable=\"true\" />",
+  "props": [
+    {
+      "name": "v-model",
+      "type": "string",
+      "desc": "Giá trị màu (#RRGGBB)"
+    },
+    {
+      "name": "width",
+      "type": "number",
+      "desc": "Chiều rộng (px)"
+    },
+    {
+      "name": ":enable",
+      "type": "boolean",
+      "desc": "Cho phép tương tác"
+    }
+  ],
+  "events": [
+    {
+      "name": "update:modelValue",
+      "desc": "Màu thay đổi"
+    }
+  ],
+  "expose": []
+}

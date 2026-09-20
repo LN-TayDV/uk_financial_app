@@ -1,0 +1,39 @@
+{
+  "pageId": "ts-api",
+  "tag": "Validation & Errors",
+  "steps": [
+    {
+      "title": "Validation",
+      "desc": "StringValidator · DepartmentCodeValidator · errors API"
+    },
+    {
+      "title": "editor + constraint validate",
+      "desc": "Set nts-text-editor constraint; on blur…"
+    },
+    {
+      "title": "errors API",
+      "desc": "errors.add / clearAll register field errors; error dia…"
+    }
+  ],
+  "script": "import { computed } from 'vue';",
+  "template": "import { parseMoment, formatDate, errors } from 'nts.uk.vue.web';\n\nconst r = parseMoment('2026/06/04', 'date');\nformatDate(new Date(), 'yyyy/MM/dd');\n\n<nts-text-editor\n  v-model=\"code\"\n  name=\"Field name\"\n  constraint=\"BusinessCode\"\n  required\n/>\n\nerrors.add({ errorCode: 'DEMO', message: '...', $control: inputEl });",
+  "props": [
+    {
+      "name": "parseMoment(val, type)",
+      "type": "function",
+      "desc": "Date/Time parse"
+    },
+    {
+      "name": "formatDate(date, pattern)",
+      "type": "function",
+      "desc": "Date format"
+    },
+    {
+      "name": "errors.add / clearAll",
+      "type": "API",
+      "desc": "fieldErrorRegister · allclear"
+    }
+  ],
+  "events": [],
+  "expose": []
+}

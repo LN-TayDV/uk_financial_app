@@ -1,0 +1,48 @@
+{
+  "pageId": "checkbox",
+  "tag": "nts-checkbox",
+  "steps": [
+    {
+      "title": "v-model trạng thái checked",
+      "desc": "Nhãn text và kiểu hiển thị"
+    }
+  ],
+  "script": "import { computed, ref } from 'vue';\n\nconst checked = ref(true);\nconst enable = ref(true);\nconst readonly = ref(false);\nconst styleMode = ref<'normal' | 'button' | 'warnpanel'>('normal');",
+  "template": "<nts-checkbox\n v-model=\"checked\"\n text=\"Label\"\n :enable=\"true\"\n :readonly=\"false\"\n style=\"normal\"\n/>",
+  "props": [
+    {
+      "name": "v-model",
+      "type": "boolean",
+      "desc": "Trạng thái checked"
+    },
+    {
+      "name": "text",
+      "type": "string",
+      "desc": "Nhãn hiển thị"
+    },
+    {
+      "name": ":enable",
+      "type": "boolean",
+      "default": "true",
+      "desc": "Bật tương tác"
+    },
+    {
+      "name": ":readonly",
+      "type": "boolean",
+      "default": "false",
+      "desc": "Chỉ đọc"
+    },
+    {
+      "name": "style",
+      "type": "'normal' | 'button' | 'warnpanel'",
+      "desc": "Kiểu hiển thị"
+    }
+  ],
+  "events": [
+    {
+      "name": "update:modelValue",
+      "desc": "Thay đổi trạng thái check"
+    }
+  ],
+  "expose": []
+}

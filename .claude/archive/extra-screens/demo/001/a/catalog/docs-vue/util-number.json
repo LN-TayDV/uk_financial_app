@@ -1,0 +1,21 @@
+{
+  "pageId": "util-number",
+  "tag": "Number Utility",
+  "steps": [
+    {
+      "title": "formatNumber",
+      "desc": "formatId: Number_Separated — dấu phân cách nghìn/thập phân…"
+    }
+  ],
+  "script": "import { computed, ref } from 'vue';\nimport { formatNumber } from 'nts.uk.vue.web';\n\nconst amount = ref(1234567.89);\nconst decLen = ref(2);\nconst groupLen = ref(3);",
+  "template": "import { formatNumber } from 'nts.uk.vue.web';\n\nformatNumber(1234567.89, {\n  formatId: 'Number_Separated',\n  grouplength: 3,\n  decimallength: 2,\n});",
+  "props": [
+    {
+      "name": "formatNumber(value, option)",
+      "type": "(value, option) => string",
+      "desc": "Chuyển số sang chuỗi định dạng chuẩn UK"
+    }
+  ],
+  "events": [],
+  "expose": []
+}

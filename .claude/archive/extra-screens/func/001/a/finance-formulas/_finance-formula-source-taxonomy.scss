@@ -1,0 +1,128 @@
+/**
+ * 9 loại nguồn dữ liệu — SSOT màu (finance-formulas only).
+ * Dùng chung: source row, runbook legend, mind map node/badge, checklist, scenario badge.
+ */
+@use 'sass:map';
+
+$fin-calc-source-kinds: bctc market statistical assumption reference flow_array calculate chain;
+
+$fin-calc-source-taxonomy: (
+    bctc: (
+        accent: #3b82f6,
+        surface: #eff6ff,
+        border: #93c5fd,
+        badge-bg: #dbeafe,
+        badge-text: #1d4ed8,
+    ),
+    market: (
+        accent: #eab308,
+        surface: #fefce8,
+        border: #fcd34d,
+        badge-bg: #fef08a,
+        badge-text: #854d0e,
+    ),
+    statistical: (
+        accent: #a855f7,
+        surface: #f5f3ff,
+        border: #c4b5fd,
+        badge-bg: #ddd6fe,
+        badge-text: #5b21b6,
+    ),
+    assumption: (
+        accent: #ec4899,
+        surface: #fdf2f8,
+        border: #f9a8d4,
+        badge-bg: #fbcfe8,
+        badge-text: #9d174d,
+    ),
+    reference: (
+        accent: #8b5cf6,
+        surface: #faf5ff,
+        border: #d8b4fe,
+        badge-bg: #e9d5ff,
+        badge-text: #6b21a8,
+    ),
+    flow_array: (
+        accent: #14b8a6,
+        surface: #f0fdfa,
+        border: #5eead4,
+        badge-bg: #99f6e4,
+        badge-text: #115e59,
+    ),
+    calculate: (
+        accent: #f97316,
+        surface: #fff7ed,
+        border: #fdba74,
+        badge-bg: #fed7aa,
+        badge-text: #9a3412,
+    ),
+    chain: (
+        accent: #22c55e,
+        surface: #f0fdf4,
+        border: #86efac,
+        badge-bg: #bbf7d0,
+        badge-text: #166534,
+    ),
+);
+
+@mixin fin-calc-source-taxonomy-vars($kind) {
+    $t: map.get($fin-calc-source-taxonomy, $kind);
+    --fin-src-accent: #{map.get($t, accent)};
+    --fin-src-surface: #{map.get($t, surface)};
+    --fin-src-border: #{map.get($t, border)};
+    --fin-src-badge-bg: #{map.get($t, badge-bg)};
+    --fin-src-badge-text: #{map.get($t, badge-text)};
+}
+
+@mixin fin-calc-source-chip-surface {
+    background: var(--fin-src-surface);
+    border-color: var(--fin-src-border);
+}
+
+@mixin fin-calc-source-badge-fill {
+    background: var(--fin-src-badge-bg);
+    color: var(--fin-src-badge-text);
+}
+
+@each $kind in $fin-calc-source-kinds {
+    .fin-calc__source-row--#{$kind} {
+        @include fin-calc-source-taxonomy-vars($kind);
+        border-left-color: var(--fin-src-accent);
+
+        .fin-calc__source-badge {
+            @include fin-calc-source-badge-fill;
+        }
+    }
+
+    .fin-path-runbook__legend-item--#{$kind},
+    .fin-path-runbook__scenario-badge--#{$kind},
+    .fin-path-runbook__leaf-chip--#{$kind} {
+        @include fin-calc-source-taxonomy-vars($kind);
+        @include fin-calc-source-chip-surface;
+    }
+
+    .fin-path-runbook__checklist-item--#{$kind},
+    .fin-mindmap__node--#{$kind} {
+        @include fin-calc-source-taxonomy-vars($kind);
+        border-left-color: var(--fin-src-accent);
+    }
+
+    .fin-mindmap__badge--#{$kind} {
+        @include fin-calc-source-taxonomy-vars($kind);
+        @include fin-calc-source-badge-fill;
+    }
+}
+
+/* manual → alias BCTC (taxonomy FE) */
+.fin-path-runbook__legend-item--manual,
+.fin-path-runbook__checklist-item--manual {
+    @include fin-calc-source-taxonomy-vars(bctc);
+}
+
+.fin-path-runbook__legend-item--manual {
+    @include fin-calc-source-chip-surface;
+}
+
+.fin-path-runbook__checklist-item--manual {
+    border-left-color: var(--fin-src-accent);
+}

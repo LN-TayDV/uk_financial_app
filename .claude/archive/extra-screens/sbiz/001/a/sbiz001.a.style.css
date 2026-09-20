@@ -1,0 +1,15 @@
+.sbiz001-a-page.uk-app-page,
+.sbiz001-a-page {
+    --uk-app-gap: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px !important;
+    width: 100%;
+    max-width: 1400px;
+    box-sizing: border-box;
+}
+.sbiz001-a-page .sbiz001-a-note {
+    margin: 0;
+    font-size: 0.85rem;
+    opacity: 0.85;
+}
