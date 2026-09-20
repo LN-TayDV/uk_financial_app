@@ -15,7 +15,7 @@ Read `.claude/LAW.md` first. Do not load FINAL-UI-CONSTITUTION / archive 15 mdc 
 > **SOLE AUTHORITY (layout):** `.claude/docs/ui-governance/FINAL-UI-CONSTITUTION.md` v2 (Layers 1 — )  
 > **CORE cards:** `.claude/docs/ui-governance/CORE-RULES.md` · **A–M:** `.claude/docs/ui-governance/UK-ARCHETYPE-MAP.md`  
 > **L2 Grammar:** `.claude/docs/ui-grammar/` · **Coverage:** `.claude/docs/ui-grammar/UK-VIEW-COVERAGE.md`  
-> **L1:** `constitution/00` · `13` · `12` · **Procedure:** `Skill(financial-ui-grammar-engine)` · this skill  
+> **L1:** `constitution/00` · `13` · `12` · **Procedure:** `Skill(fn-ui-stack)` · this skill  
 > **Test case ≠ SoT:** Dòng tiền / any group validates; UK is evidence.  
 > **Most important:** DO NOT DESIGN FROM EXISTING CODE. Stop only when every important placement is explained.
 
