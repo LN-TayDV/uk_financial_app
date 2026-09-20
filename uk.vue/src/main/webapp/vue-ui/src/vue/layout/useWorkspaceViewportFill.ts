@@ -6,7 +6,7 @@ const isLayoutFrozenForModal = (): boolean =>
     document.body.querySelector('.nts-dialog-layer, .nts-modal-layer') != null;
 
 /**
- * app-workspace  Efit chiều cao còn lại trong #contents-area / #master-content.
+ * app-workspace  Efit chiều cao còn lại trọng #contents-area / #master-content.
  * ChềEgán height cho .app-workspace; cột main/scroll dùng flex CSS (không inline).
  */
 export function useWorkspaceViewportFill(workspaceRef: Ref<HTMLElement | null>): void {

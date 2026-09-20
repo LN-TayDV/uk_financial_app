@@ -30,7 +30,7 @@ describe('NumberValidator', () => {
         assert.equal(r.isValid, false);
     });
 
-    it('trong khoảng — thành công và bỏ số 0 đầu', () => {
+    it('trọng khoảng — thành công và bỏ số 0 đầu', () => {
         const v = new NumberValidator('Số tiền', 'TestAmount', {});
         const r = v.validate('050');
         assert.equal(r.isValid, true);

@@ -26,10 +26,10 @@ describe('resolveErrorMessageText', () => {
     it('nhiều tham số MsgB_58', () => {
         const text = resolveErrorMessageText({
             errorCode: 'MsgB_58',
-            message: '{0} phải trong vòng {1} năm.',
+            message: '{0} phải trọng vòng {1} năm.',
             messageParams: ['Giai đoạn', 3],
         });
-        assert.equal(text, 'Giai đoạn phải trong vòng 3 năm.');
+        assert.equal(text, 'Giai đoạn phải trọng vòng 3 năm.');
     });
 
     it('chuỗi đã resolve — không resolve lại', () => {
@@ -41,7 +41,7 @@ describe('resolveErrorMessageText', () => {
     });
 
     it('hasUnresolvedMessagePlaceholders', () => {
-        assert.equal(hasUnresolvedMessagePlaceholders('{0} phải trong vòng {1} năm.'), true);
+        assert.equal(hasUnresolvedMessagePlaceholders('{0} phải trọng vòng {1} năm.'), true);
         assert.equal(hasUnresolvedMessagePlaceholders('Kỳ kết thúc phải sau hoặc bằng ngày bắt đầu.'), false);
     });
 });

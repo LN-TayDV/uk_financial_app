@@ -36,7 +36,7 @@ function resolveControlElement(control: ErrorControlRef | undefined): HTMLElemen
     return null;
 }
 
-/** Tương đương jquery-ext exposeOnTabPanel  Ehiện control trong tab ẩn */
+/** Tương đương jquery-ext exposeOnTabPanel  Ehiện control trọng tab ẩn */
 export function exposeOnTabPanel(el: HTMLElement): HTMLElement {
     const tabPanel = el.closest('.ui-tabs-panel') as HTMLElement | null;
     if (!tabPanel?.id) return el;

@@ -12,7 +12,7 @@ import {vLabelConstraint} from './vLabelConstraint';
 const DIRECTIVES: Record<string, Directive> = {
     i18n: vI18n,
     draggable: vDraggable,
-    /** SafeClick ? uk-click ?? khong xung ??t ten v?i @click c?a DOM */
+    /** SafeClick ? uk-click ?? không xung đột ten v?i @click c?a DOM */
     ukClick: vClick,
     sortable: vSortable,
     floating: vFloating,
@@ -30,7 +30,7 @@ export function registerDirectives(app: App): void {
 
 export {vI18n, vDraggable, vClick, vSortable, vFloating, vDate, vTime, vMutable, vLabelConstraint};
 
-/** B? m?t global cong khai (window.nts.uk ? ???c registerNtsUkGlobals tham chi?u. Khong ???c xoa) */
+/** Bề mặt global công khai (window.nts.uk — được registerNtsUkGlobals tham chiếu. Không được xóa) */
 export const common_ui_directives_index = {
     registerDirectives,
     vClick,

@@ -26,7 +26,7 @@ export function unregisterSearchTarget(comId: string): void {
     registry.delete(comId);
 }
 
-/** ko resolveIgGridFromComId ? gi?i grid trong listbox-wrapper */
+/** ko resolveIgGridFromComId ? gi?i grid trọng listbox-wrapper */
 function resolveIgGridHost(comId: string): HTMLElement | null {
     const host = document.getElementById(comId);
     if (!host) return null;

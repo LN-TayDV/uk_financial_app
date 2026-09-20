@@ -1,5 +1,5 @@
 /**
- * datepicker-ko-ext addTime ? khong ph? thu?c jQuery (cho nut jump Vue)
+ * datepicker-ko-ext addTime ? không ph? thuộc jQuery (cho nut jump Vue)
  */
 import dayjs from 'dayjs';
 import customParseFormat from 'dayjs/plugin/customParseFormat';

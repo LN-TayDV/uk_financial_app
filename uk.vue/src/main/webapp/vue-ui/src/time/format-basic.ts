@@ -5,7 +5,7 @@ import * as text from '../text/string-ops';
 import * as ntsNumber from '../number';
 import {viLocale} from '../locale/vi';
 
-/** Thứ trong tuần — dùng cho dateWeek / dateWeekFull (vi-VN) */
+/** Thứ trọng tuần — dùng cho dateWeek / dateWeekFull (vi-VN) */
 export function formatWeekday(date: Date, style: 'short' | 'full'): string {
     const idx = date.getDay();
     const names = style === 'full' ? viLocale.time.weekdaysFull : viLocale.time.weekdaysShort;

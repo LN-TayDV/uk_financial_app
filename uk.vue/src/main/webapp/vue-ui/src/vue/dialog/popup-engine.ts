@@ -1,6 +1,6 @@
 /**
 
- * ntsPopup ? tri?n khai Vue/DOM (theo popup-jquery-ext: bam trigger, khong modal)
+ * ntsPopup ? tri?n khai Vue/DOM (theo popup-jquery-ext: bam trigger, không modal)
 
  */
 
@@ -117,7 +117,7 @@ function flipEdge(edge: string, horizontal: boolean): string {
 
  * T??ng ???ng jQuery UI position ? my/at/of + collision(flip/fit)
 
- * T?a ?? fixed (khong b? ?nh h??ng offset parent)
+ * T?a ?? fixed (không b? ?nh h??ng offset parent)
 
  */
 
@@ -527,7 +527,7 @@ export function destroyPopupPanel(panel: HTMLElement): void {
 }
 
 
-/** B? m?t global cong khai */
+/** Bề mặt global cong khai */
 
 export const common_ui_dialog_popup_engine = {
 

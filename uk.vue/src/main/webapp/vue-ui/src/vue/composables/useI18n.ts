@@ -59,7 +59,7 @@ export function useI18nText(text: I18nInput): ComputedRef<string> {
     return computed(() => resolveI18nKey(text));
 }
 
-/** B? m?t global cong khai (window.nts.uk ? ???c registerNtsUkGlobals tham chi?u. Khong ???c xoa) */
+/** Bề mặt global công khai (window.nts.uk — được registerNtsUkGlobals tham chiếu. Không được xóa) */
 export const common_ui_composables_useI18n = {
     getMessage,
     i18n,

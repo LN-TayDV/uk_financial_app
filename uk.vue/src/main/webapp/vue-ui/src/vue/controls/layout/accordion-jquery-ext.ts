@@ -102,7 +102,7 @@ interface AccordionWidgetInstance {
     _eventHandler: (event: KeyboardEvent) => void;
 }
 
-/** B? m?t global cong khai */
+/** Bề mặt global cong khai */
 export const common_ui_controls_layout_accordion_jquery_ext = {
     patchAccordionWidget,
 } as const;

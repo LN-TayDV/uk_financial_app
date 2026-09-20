@@ -1,5 +1,5 @@
 /**
- * ntsColorPicker ? tri?n khai Vue thu?n (khong ph? thu?c spectrum)
+ * ntsColorPicker ? tri?n khai Vue thu?n (không ph? thuộc spectrum)
  */
 import {onMounted, onUnmounted, ref, type Ref, watch} from 'vue';
 import {NTS_COLOR_PICKER_I18N, NTS_COLOR_PICKER_PALETTE} from './colorpicker-palette';

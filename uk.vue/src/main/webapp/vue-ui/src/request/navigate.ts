@@ -13,7 +13,7 @@ export function resolvePath(path: string): string {
     return location.current.mergeRelativePath(path).serialize();
 }
 
-/** Chuyển màn trong cùng WebApp — transfer data dùng sessionStorage */
+/** Chuyển màn trọng cùng WebApp — transfer data dùng sessionStorage */
 export function navigateTo(path: string, data?: unknown): void {
     if (data === undefined) {
         sessionStorage.removeItem(STORAGE_KEY_TRANSFER_DATA);

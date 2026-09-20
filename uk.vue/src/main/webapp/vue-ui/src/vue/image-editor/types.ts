@@ -41,7 +41,7 @@ export interface ImageLoadedPayload {
     fileType: string;
 }
 
-/** B? m?t global cong khai (window.nts.uk ? ???c registerNtsUkGlobals tham chi?u. Khong ???c xoa) */
+/** Bề mặt global công khai (window.nts.uk — được registerNtsUkGlobals tham chiếu. Không được xóa) */
 export const common_ui_image_editor_types = {
     ImageStatus,
 } as const;

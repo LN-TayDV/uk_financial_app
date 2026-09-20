@@ -1,5 +1,5 @@
 /**
- * Tương đương editor-ko-ext NumberEditorProcessor.getValidator
+ * TÆ°Æ¡ng Ä‘Æ°Æ¡ng editor-ko-ext NumberEditorProcessor.getValidator
  */
 import {viLocale} from '../../locale/vi';
 import type {IValidator} from './types';
@@ -61,7 +61,7 @@ export function createNumberEditorValidator(opts: NumberEditorValidatorOptions):
     return validator;
 }
 
-/** B? m?t global cong khai (window.nts.uk ? ???c registerNtsUkGlobals tham chi?u. Khong ???c xoa) */
+/** Bề mặt global công khai (window.nts.uk — được registerNtsUkGlobals tham chiếu. Không được xóa) */
 export const common_ui_validation_number_editor_validator_factory = {
     createNumberEditorValidator,
 } as const;

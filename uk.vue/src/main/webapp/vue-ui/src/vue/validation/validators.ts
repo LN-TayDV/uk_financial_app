@@ -85,7 +85,7 @@ export function validateRequired(
     return new RequiredValidator(fieldName).validate(value, {required});
 }
 
-/** B? m?t global cong khai (window.nts.uk ? ???c registerNtsUkGlobals tham chi?u. Khong ???c xoa) */
+/** Bề mặt global công khai (window.nts.uk — được registerNtsUkGlobals tham chiếu. Không được xóa) */
 export const common_ui_validation_validators = {
     MaxLengthValidator,
     RequiredValidator,

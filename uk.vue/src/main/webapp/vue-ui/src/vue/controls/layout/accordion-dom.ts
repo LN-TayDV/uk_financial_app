@@ -122,7 +122,7 @@ export function mountNtsAccordionDom(
     };
 }
 
-/** B? m?t global cong khai */
+/** Bề mặt global cong khai */
 export const common_ui_controls_layout_accordion_dom = {
     mountNtsAccordionDom,
 } as const;

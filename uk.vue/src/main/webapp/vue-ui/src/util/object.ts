@@ -48,14 +48,14 @@ export function deepEqual<T>(a: T, b: T): boolean {
 }
 
 /**
- * Tìm index của item trong array theo key-value (legacy alias for deepEqual)
+ * Tìm index của item trọng array theo key-value (legacy alias for deepEqual)
  */
 export function compare<T extends Record<string, unknown>>(obj1: T, obj2: T): boolean {
     return deepEqual(obj1, obj2);
 }
 
 /**
- * Tìm index của item trong array theo key và value cụ thể
+ * Tìm index của item trọng array theo key và value cụ thể
  */
 export function findIndex<T extends Record<string, unknown>>(
     arr: T[],

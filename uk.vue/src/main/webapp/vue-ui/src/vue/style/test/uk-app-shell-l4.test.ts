@@ -15,7 +15,7 @@ describe('uk-app-l0-leaks  EchềEvá L0, không định nghĩa shell', () => 
         assert.doesNotMatch(css, /uk-app-page-max-width/);
     });
 
-    it('STYLE_L4_POLICY cấm shell geometry trong L4', () => {
+    it('STYLE_L4_POLICY cấm shell geometry trọng L4', () => {
         assert.ok(STYLE_L4_POLICY.forbidden.includes('shell geometry'));
         assert.ok(STYLE_L4_POLICY.allowed.some((x) => x.includes('#fff')));
     });

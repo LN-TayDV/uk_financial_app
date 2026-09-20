@@ -47,7 +47,7 @@ describe('checkRequired', () => {
 describe('checkMaxLength / checkExpression', () => {
     beforeEach(() => installNtsUkResourceMock());
 
-    it('trong maxLength  Enull', () => {
+    it('trọng maxLength  Enull', () => {
         assert.equal(checkMaxLength('f', 'abc', {maxLength: 10}, 'MsgB_2'), null);
     });
 

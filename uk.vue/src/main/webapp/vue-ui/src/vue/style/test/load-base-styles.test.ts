@@ -25,7 +25,7 @@ describe('load-base-styles  Ecascade inject', () => {
     beforeEach(() => {
         installDom();
     });
-    it('STYLE_RUNTIME_ORDER  Evendor trước bundle trong DOM', () => {
+    it('STYLE_RUNTIME_ORDER  Evendor trước bundle trọng DOM', () => {
         const vendor = STYLE_RUNTIME_ORDER.indexOf('l0-vendor');
         const bundle = STYLE_RUNTIME_ORDER.indexOf('bundle');
         const l4 = STYLE_RUNTIME_ORDER.indexOf('l4-post-base-inline');
@@ -33,7 +33,7 @@ describe('load-base-styles  Ecascade inject', () => {
         assert.ok(l4 > bundle);
     });
 
-    it('hasPrebuiltCommonBundleCss  Edetect link trong head', () => {
+    it('hasPrebuiltCommonBundleCss  Edetect link trọng head', () => {
         setupHead();
         assert.equal(hasPrebuiltCommonBundleCss(), false);
 

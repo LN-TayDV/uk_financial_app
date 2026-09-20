@@ -30,7 +30,7 @@ export class SearchBox {
         return this.filterWithSource(searchKey, this.source, ignoreCase);
     }
 
-    /** Vị trí mục đang chọn trong dataSource (dùng cho tìm vòng) */
+    /** Vị trí mục đang chọn trọng dataSource (dùng cho tìm vòng) */
     computeSelectingIndex(
         dataSource: Record<string, unknown>[],
         selectedItems: unknown,

@@ -41,7 +41,7 @@ export interface NtsSpectrumColor {
     toHexString(): string;
 }
 
-/** B? m?t global cong khai */
+/** Bề mặt global cong khai */
 export const common_ui_colorpicker_load_spectrum = {
     ensureSpectrum,
 } as const;

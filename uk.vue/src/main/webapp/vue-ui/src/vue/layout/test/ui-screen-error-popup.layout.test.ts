@@ -27,15 +27,15 @@ function readLayoutScss(): string {
     return fs.readFileSync(layoutScss, 'utf8');
 }
 
-describe('ui-screen-error-popup — layout CSS', () => {
-    it('SCSS — fixed, left 50px, vị trí dưới pg-area', () => {
+describe('ui-screen-error-popup â€” layout CSS', () => {
+    it('SCSS â€” fixed, left 50px, vá»‹ trÃ­ dÆ°á»›i pg-area', () => {
         const css = readLayoutScss();
         assert.match(css, /position:\s*fixed/);
         assert.match(css, /left:\s*50px/);
         assert.match(css, /\.with-pg-area[\s\S]*uk_header_pg_area_height/);
     });
 
-    it('SCSS — pill chrome dùng chung feedback-shim', () => {
+    it('SCSS â€” pill chrome dÃ¹ng chung feedback-shim', () => {
         const feedbackShim = join(UI_SRC, 'vue/style/shims/feedback-shim.scss');
         const css = fs.readFileSync(feedbackShim, 'utf8');
         assert.match(css, /error-button-pill-host/);
@@ -45,20 +45,20 @@ describe('ui-screen-error-popup — layout CSS', () => {
         assert.match(pill, /border-radius:[\s\S]*hr-radius-pill/);
     });
 
-    it('index.scss — gồm popup layout trong bundle', () => {
+    it('index.scss â€” gá»“m popup layout trọng bundle', () => {
         const index = fs.readFileSync(indexScss, 'utf8');
         assert.match(index, /ui-screen-error-popup\.layout\.scss/);
     });
 
-    it('style-stack L1-layouts — đăng ký popup SCSS', () => {
+    it('style-stack L1-layouts â€” Ä‘Äƒng kÃ½ popup SCSS', () => {
         const stack = fs.readFileSync(styleStackTs, 'utf8');
         assert.match(stack, /ui-screen-error-popup\.layout\.scss/);
         assert.ok(STYLE_CASCADE_ORDER.includes('l1-layouts'));
     });
 });
 
-describe('ui-screen-error-popup — component registry', () => {
-    it('tag ui-screen-error-popup đã đăng ký', () => {
+describe('ui-screen-error-popup â€” component registry', () => {
+    it('tag ui-screen-error-popup Ä‘Ã£ Ä‘Äƒng kÃ½', () => {
         const registry = fs.readFileSync(registryTs, 'utf8');
         assert.match(registry, /tags:\s*\['ui-screen-error-popup'\]/);
         assert.match(registry, /exportName:\s*'UiScreenErrorPopup'/);

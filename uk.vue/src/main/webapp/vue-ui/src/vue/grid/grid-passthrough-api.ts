@@ -1,5 +1,5 @@
 /**
- * NtsGrid passthrough ? API t??ng thich igGrid/igGridSelection khi khong co ntsControls
+ * NtsGrid passthrough ? API t??ng thich igGrid/igGridSelection khi không co ntsControls
  */
 import type {GridListModelValue, GridSelectionId, IgGridSelectionRow} from './grid-types';
 import type {GridListApi} from './grid-list-api';
@@ -127,7 +127,7 @@ export function createGridPassthroughApi(options: GridPassthroughOptions) {
 
 export type GridPassthroughApi = ReturnType<typeof createGridPassthroughApi>;
 
-/** B? m?t global cong khai (window.nts.uk ? ???c registerNtsUkGlobals tham chi?u. Khong ???c xoa) */
+/** Bề mặt global công khai (window.nts.uk — được registerNtsUkGlobals tham chiếu. Không được xóa) */
 export const common_ui_grid_gridPassthroughApi = {
     createGridPassthroughApi,
 } as const;

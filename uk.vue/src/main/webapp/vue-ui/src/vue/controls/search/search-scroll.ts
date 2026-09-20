@@ -22,7 +22,7 @@ function scrollElementIntoView(container: HTMLElement, target: HTMLElement): voi
     }
 }
 
-/** Hi?n th? hang/o ?a ch?n trong vung cu?n */
+/** Hi?n th? hang/o ?a ch?n trọng vung cu?n */
 export function exposeSelectedRow(control: HTMLElement, _virtualization?: boolean): void {
     const selectedCell = control.querySelector<HTMLElement>('.ui-iggrid-selectedcell');
     const selected =

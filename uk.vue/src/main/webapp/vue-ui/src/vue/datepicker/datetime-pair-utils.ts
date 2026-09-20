@@ -1,5 +1,5 @@
 /**
- * Ghép / tách ngày-giờ trong editor cặp — port datetimeeditor-ko.ext
+ * Ghép / tách ngày-giờ trọng editor cặp — port datetimeeditor-ko.ext
  */
 import dayjs from 'dayjs';
 import customParseFormat from 'dayjs/plugin/customParseFormat';

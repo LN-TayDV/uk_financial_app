@@ -48,7 +48,7 @@ describe('grid-list-logic', () => {
         assert.equal(isRowSelected(rows[0], 'code', true, ['A', 'B']), true);
     });
 
-    it('toggleRowSelection — thêm/bỏ trong multiple', () => {
+    it('toggleRowSelection — thêm/bỏ trọng multiple', () => {
         assert.deepEqual(toggleRowSelection(rows[0], 'code', true, []), ['A']);
         assert.deepEqual(toggleRowSelection(rows[0], 'code', true, ['A']), []);
         assert.equal(toggleRowSelection(rows[1], 'code', false, 'A'), 'B');

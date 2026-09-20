@@ -13,7 +13,7 @@
     return text.length;
 }
 
-/** Cắt trong maxLength quy đổi nửa-width */
+/** Cắt trọng maxLength quy đổi nửa-width */
 export function limitText(str: string, maxlength: number, index = 0): string {
     return str.substring(index, findIdxFullHalf(str, maxlength, index));
 }

@@ -9,11 +9,11 @@ export const DATEPICKER_LANGUAGE = 'vi-VN' as const;
 /** Stock datepicker gắn yearSuffix sau sềEnăm  EđềEtrống, nhãn do datepicker-vi-labels.ts */
 export const DATEPICKER_YEAR_SUFFIX = '';
 
-/** Hậu tềEnăm tài chính (khi fiscalMonth !== 1)  Edùng trong yearText() */
+/** Hậu tềEnăm tài chính (khi fiscalMonth !== 1)  Edùng trọng yearText() */
 export const DATEPICKER_FISCAL_SUFFIX = ` ${viLocale.datepicker.fiscalYearSuffix}`;
 
 /**
- * Hậu tềEtháng khi so khớp ô tháng  Ephải khớp monthsShort trong datepicker.vi-VN.js
+ * Hậu tềEtháng khi so khớp ô tháng  Ephải khớp monthsShort trọng datepicker.vi-VN.js
  * (monthsShort dùng sềEthuần: '1'..'12')
  */
 export const DATEPICKER_MONTH_SUFFIX = '';

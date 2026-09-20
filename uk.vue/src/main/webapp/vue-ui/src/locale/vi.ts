@@ -12,7 +12,7 @@ export const viLocale = {
         formatYearRange(startYear: number, endYear: number): string {
             return `${startYear} – ${endYear}`;
         },
-        /** Prefix trong ô year / fiscalYear (đọc trái → phải: Năm 2027) */
+        /** Prefix trọng ô year / fiscalYear (đọc trái → phải: Năm 2027) */
         yearSuffix: 'Năm',
         fiscalYearSuffix: 'Năm tài chính',
         today: 'Hôm nay',

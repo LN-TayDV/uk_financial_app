@@ -1,5 +1,5 @@
 /**
- * Dialog PDF preview ? tri?n khai Vue (khong ph? thu?c jQuery UI dialog)
+ * Dialog PDF preview ? tri?n khai Vue (không ph? thuộc jQuery UI dialog)
  */
 import {createApp, h} from 'vue';
 import {viLocale} from '@/locale/vi';
@@ -48,7 +48,7 @@ export function openPdfPreviewDialog(fileIds: string[], files: { name: string; u
     });
 }
 
-/** B? m?t global cong khai (window.nts.uk ? ???c registerNtsUkGlobals tham chi?u. Khong ???c xoa) */
+/** Bề mặt global công khai (window.nts.uk — được registerNtsUkGlobals tham chiếu. Không được xóa) */
 export const common_ui_fileupload_open_pdf_preview_dialog = {
     openPdfPreviewDialog,
 } as const;

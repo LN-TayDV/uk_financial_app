@@ -174,7 +174,7 @@ export class NativeNtsSortableController {
     }
 }
 
-/** B? m?t global cong khai (window.nts.uk ? ???c registerNtsUkGlobals tham chi?u. Khong ???c xoa) */
+/** Bề mặt global công khai (window.nts.uk — được registerNtsUkGlobals tham chiếu. Không được xóa) */
 export const common_ui_sortable_nts_sortable_native = {
     NativeNtsSortableController,
 } as const;

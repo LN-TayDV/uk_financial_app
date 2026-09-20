@@ -40,7 +40,7 @@ function mockInput(startDate?: string, endDate?: string): any {
 }
 
 describe('validateMinMax', () => {
-    it('trong khoảng — true, không setError', () => {
+    it('trọng khoảng — true, không setError', () => {
         installNtsUkResourceMock();
         const errors: any[] = [];
         const ok = validateMinMax(

@@ -22,7 +22,7 @@ export function formatFunctionPanelWidth(width: number | string | undefined): st
     return typeof width === 'number' ? `${width}px` : String(width ?? '100px');
 }
 
-/** Controlled mode: đóng panel khi chuột rời (trừ khi vào hamburger hoặc còn trong panel) */
+/** Controlled mode: đóng panel khi chuột rời (trừ khi vào hamburger hoặc còn trọng panel) */
 export function shouldCloseFunctionPanelOnLeave(
     isControlled: boolean,
     relatedTarget: EventTarget | null,

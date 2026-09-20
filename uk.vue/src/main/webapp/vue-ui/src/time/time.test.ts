@@ -8,7 +8,7 @@ import dayjs from 'dayjs';
 import {viLocale} from '../locale/vi';
 import {parseTime, parseTimeWithSecond} from './parse-time';
 import {formatYearMonth, formatWeekday, getISOFormat} from './format-basic';
-import {JapanDate, JapanYear, JapanYearMonth} from './japan-era';
+import {JapanDate, JapanYear, JapanYearMonth} from './japan-era.optional';
 import {create, parseString} from './minutesbased/duration';
 import {create as createWithDay, DayAttr, parseString as parseWithDay} from './minutesbased/dayattr';
 
@@ -83,7 +83,7 @@ describe('dayjs-parse — thông báo lỗi tiếng Việt', () => {
 });
 
 describe('format-basic — vi-VN', () => {
-    it('formatWeekday — thứ trong tuần tiếng Việt', () => {
+    it('formatWeekday — thứ trọng tuần tiếng Việt', () => {
         const monday = new Date(2026, 5, 29);
         assert.equal(formatWeekday(monday, 'full'), 'Thứ hai');
         assert.equal(formatWeekday(monday, 'short'), 'T2');

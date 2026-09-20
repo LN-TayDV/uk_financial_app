@@ -16,7 +16,7 @@ describe('style-stack  Ecây CSS rềE�Elá', () => {
         const l3 = STYLE_CASCADE_ORDER.indexOf('l3-overrides');
         const l4 = STYLE_CASCADE_ORDER.indexOf('l4-post-base-inline');
         assert.ok(l2 >= 0 && l3 > l2, 'l3-overrides phải sau l2-theme');
-        assert.ok(l4 > l3, 'l4 phải sau l3 trong cascade logic');
+        assert.ok(l4 > l3, 'l4 phải sau l3 trọng cascade logic');
     });
 
     it('STYLE_BUNDLE_ORDER  EL3 sau L2, không có L4', () => {

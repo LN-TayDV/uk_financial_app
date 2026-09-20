@@ -16,7 +16,7 @@ import {wireLegacyUtilToWindow} from '@/util/base-web-archive';
 
 let wired = false;
 
-/** Dùng tham chiếu bare `request` / `deferred` bên trong legacy-request */
+/** Dùng tham chiếu bare `request` / `deferred` bên trọng legacy-request */
 function attachLegacyRequestAliases(w: Record<string, any>): void {
     w.request = w.nts.uk.request;
     w.deferred = w.nts.uk.deferred;

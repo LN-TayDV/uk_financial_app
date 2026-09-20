@@ -138,7 +138,7 @@ export function isConstraintCached(fqcn: string): boolean {
     return !!ctx[fqcn];
 }
 
-/** jQuery UI warmup — màn thứ 2+ trong cùng session có thể bỏ qua */
+/** jQuery UI warmup — màn thứ 2+ trọng cùng session có thể bỏ qua */
 export function isPlatformWarmupDoneInSession(): boolean {
     if (typeof sessionStorage === 'undefined') {
         return false;

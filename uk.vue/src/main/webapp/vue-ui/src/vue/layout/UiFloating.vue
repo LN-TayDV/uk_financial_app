@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 /**
- * v-layout floating  Egắn .floating-btn + absolute lên element (trong #functions-area)
+ * v-layout floating  Egắn .floating-btn + absolute lên element (trọng #functions-area)
  * KO: data-bind="floating: true, left: 100, bottom: -15"
  */
 import {computed} from 'vue';

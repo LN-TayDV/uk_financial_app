@@ -109,12 +109,12 @@ export class ImageEditorHelper {
     }
 }
 
-/** B? m?t global cong khai */
+/** Bề mặt global cong khai */
 export const common_ui_image_editor_helper = {
     ImageEditorHelper,
 } as const;
 
-/** B? m?t global cong khai (window.nts.uk ? ???c registerNtsUkGlobals tham chi?u. Khong ???c xoa) */
+/** Bề mặt global công khai (window.nts.uk — được registerNtsUkGlobals tham chiếu. Không được xóa) */
 export const common_ui_image_editor_image_editor_helper = {
     ImageEditorHelper,
 } as const;

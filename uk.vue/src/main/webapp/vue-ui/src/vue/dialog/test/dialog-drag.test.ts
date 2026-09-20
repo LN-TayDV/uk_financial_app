@@ -6,7 +6,7 @@ import {centerDialogElement, enableDialogDrag} from '../dialog-drag';
 
 loadHappyDom();
 
-/** Tranh ensureSortable treo khi load script jQuery UI trong happy-dom. */
+/** Tranh ensureSortable treo khi load script jQuery UI trọng happy-dom. */
 function installJQueryUiReadyWithoutDraggable(): void {
     const g = globalThis as typeof globalThis & { $?: unknown; jQuery?: unknown };
     const mock$ = Object.assign(() => ({}), {
@@ -20,7 +20,7 @@ function installJQueryUiReadyWithoutDraggable(): void {
 }
 
 describe('dialog-drag', () => {
-    it('centerDialogElement � fixed gi?a m�n h�nh', () => {
+    it('centerDialogElement ï¿½ fixed gi?a mï¿½n hï¿½nh', () => {
         const dialog = document.createElement('div');
         document.body.appendChild(dialog);
         Object.defineProperty(dialog, 'offsetWidth', {value: 200});
@@ -34,7 +34,7 @@ describe('dialog-drag', () => {
         dialog.remove();
     });
 
-    it('enableDialogDrag � titlebar k�o th?', async () => {
+    it('enableDialogDrag ï¿½ titlebar kï¿½o th?', async () => {
         installJQueryUiReadyWithoutDraggable();
         const dialog = document.createElement('div');
         dialog.className = 'ui-dialog';

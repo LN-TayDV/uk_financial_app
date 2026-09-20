@@ -132,7 +132,7 @@ export function ntsAccordionDestroy(element: HTMLElement): void {
 }
 
 
-/** B? m?t global cong khai */
+/** Bề mặt global cong khai */
 
 export const common_ui_controls_layout_nts_accordion_ko_ext = {
 

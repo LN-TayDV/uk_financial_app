@@ -120,7 +120,7 @@ onBeforeUnmount(() => {
     scheduleReleaseLayoutModalLock();
 });
 
-/** ntsDialogEx centerUp  Ecăn giữa dialog lồng / trong iframe */
+/** ntsDialogEx centerUp  Ecăn giữa dialog lồng / trọng iframe */
 function centerUp(winContainer?: { isRoot?: boolean; $dialog?: HTMLElement | null }): void {
     const dialog = (dialogRef.value?.closest("div[role='dialog']") ??
         dialogRef.value) as HTMLElement | null;

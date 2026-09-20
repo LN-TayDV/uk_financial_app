@@ -40,7 +40,7 @@ function isViteDevRuntime(): boolean {
 }
 
 /**
- * Chế đềEload CSS platform  Exem STYLE_LOAD_MODES trong style-stack.ts.
+ * Chế đềEload CSS platform  Exem STYLE_LOAD_MODES trọng style-stack.ts.
  * ChềEinjectBaseStyles() quyết định L0/L4; L1–L3 đến từ bundle link hoặc Vite import index.scss.
  */
 export function resolveStyleLoadMode(): StyleLoadMode {
@@ -60,7 +60,7 @@ function findPrebuiltCommonBundleLink(): HTMLLinkElement | null {
     return document.querySelector<HTMLLinkElement>(BUNDLE_CSS_SELECTOR);
 }
 
-/** Gỡ link Google Fonts từ build cũ  ECJK ~30 woff2 trong 1 CSS */
+/** Gỡ link Google Fonts từ build cũ  ECJK ~30 woff2 trọng 1 CSS */
 function removeStaleGoogleFontLinks(): void {
     if (typeof document === 'undefined') {
         return;

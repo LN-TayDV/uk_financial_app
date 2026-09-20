@@ -79,7 +79,7 @@ export function getSvgIconMarkup(name: string | undefined): string {
     return SVG_ICONS[key] ?? SVG_ICONS[key.replace(/_(UN)?SELECT$/g, '')] ?? '';
 }
 
-/** B? m?t global cong khai (window.nts.uk ? ???c registerNtsUkGlobals tham chi?u. Khong ???c xoa) */
+/** Bề mặt global công khai (window.nts.uk — được registerNtsUkGlobals tham chiếu. Không được xóa) */
 export const common_ui_feedback_svg_icons = {
     SVG_ICONS,
     getSvgIconMarkup,

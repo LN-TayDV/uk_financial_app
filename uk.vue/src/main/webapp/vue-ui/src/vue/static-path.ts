@@ -104,7 +104,7 @@ export function useS6LiteBaseCss(): boolean {
     return false;
 }
 
-/** Giữ demo URL ?s6lite=1 trong sessionStorage (lite L0 sau chuyển màn) */
+/** Giữ demo URL ?s6lite=1 trọng sessionStorage (lite L0 sau chuyển màn) */
 export function persistS6LiteFromQuery(): void {
     if (typeof window === 'undefined') {
         return;
@@ -120,7 +120,7 @@ export function persistS6LiteFromQuery(): void {
     }
 }
 
-/** Thay URL base.css trong mảng BASIC bằng base-lite.css (kiểm tra S6) */
+/** Thay URL base.css trọng mảng BASIC bằng base-lite.css (kiểm tra S6) */
 export function resolveBasicStylesheetUrls(
     staticPrefix = VUE_WEB_STATIC,
     useLite = useS6LiteBaseCss(),

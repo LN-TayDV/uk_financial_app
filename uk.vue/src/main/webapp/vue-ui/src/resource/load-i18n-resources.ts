@@ -82,7 +82,7 @@ export function loadI18nResources(appId?: WebAppId): Promise<void> {
         return Promise.resolve();
     }
 
-    /* session singleton — màn 2+ trong cùng phiên: hydrate từ map, không gọi BE */
+    /* session singleton — màn 2+ trọng cùng phiên: hydrate từ map, không gọi BE */
     if (hydrateI18nFromSessionCache(resolved)) {
         notifyI18nLoaded();
         return Promise.resolve();

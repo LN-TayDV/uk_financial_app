@@ -1,18 +1,18 @@
 ﻿/**
  * Danh mục component/binding — nguồn: webapp/lib/nittsu
- * Cập nhật khi port từ base.web; không dùng knockout/jquery trong vue.web.
+ * Cập nhật khi port từ base.web; không dùng knockout/jquery trọng vue.web.
  */
 export type ComponentKind = 'vue' | 'ts' | 'pending';
 export type SourceLayer = 'ko-ext' | 'v-ui' | 'jquery-ext' | 'core' | 'grid';
 
 export interface ComponentManifestEntry {
-    /** Tên dùng trong markup cũ (data-bind / component name) */
+    /** Tên dùng trọng markup cũ (data-bind / component name) */
     binding: string;
     /** File nguồn dưới lib/nittsu */
     source: string;
     layer: SourceLayer;
     kind: ComponentKind;
-    /** Vue component / export trong vue.web (nếu có) */
+    /** Vue component / export trọng vue.web (nếu có) */
     vueTarget?: string;
 }
 

@@ -8,7 +8,7 @@ export function ensureSortable(staticPrefix: string = VUE_WEB_STATIC): Promise<v
     return ensureJQueryUi(staticPrefix);
 }
 
-/** B? m?t global cong khai */
+/** Bề mặt global cong khai */
 export const common_ui_sortable_load_sortable = {
     ensureSortable,
 } as const;

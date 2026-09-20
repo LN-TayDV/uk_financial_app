@@ -9,7 +9,7 @@ import NtsTGrid from '../NtsTGrid.vue';
 import {readColgroupPixelWidths} from '../tgrid-table-metrics';
 import {resetHappyDomBody} from './happy-dom-env';
 
-/** DATA-001 "Bảng 10 quý" — 4 cột hẹp trong nửa split rộng */
+/** DATA-001 "Bảng 10 quý" — 4 cột hẹp trọng nửa split rộng */
 const historyColumns = [
     {key: 'periodId', headerText: 'Kỳ', width: 100},
     {key: 'bctc', headerText: 'BCTC', width: 90},
@@ -35,7 +35,7 @@ async function flushDom(): Promise<void> {
 /**
  * happy-dom không layout nên `clientWidth` luôn 0, mà `fillParent` đo chính thẻ cha
  * (test-utils còn chèn 1 div trung gian). Stub: khối lấy số đo của tổ tiên gần nhất
- * có inline size — đúng hành vi block element trong trình duyệt.
+ * có inline size — đúng hành vi block element trọng trình duyệt.
  */
 function pxFromStyleChain(el: HTMLElement | null, prop: 'width' | 'height'): number {
     for (let node = el; node; node = node.parentElement) {

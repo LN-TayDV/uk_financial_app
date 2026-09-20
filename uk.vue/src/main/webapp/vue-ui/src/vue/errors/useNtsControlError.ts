@@ -23,7 +23,7 @@ function createNtsErrorApi(elementRef: Ref<any>) {
         return el.dataset[DATA_HAS_ERROR] === 'true' || errorVm.getErrorByElement(el).length > 0;
     });
 
-    /** Lấy thông báo lỗi đầu tiên cho ARIA */
+    /** Láº¥y thÃ´ng bÃ¡o lá»—i Ä‘áº§u tiÃªn cho ARIA */
     const errorMessage = computed(() => {
         const el = elementRef.value;
         if (!el) return '';
@@ -125,12 +125,12 @@ export function useNtsControlError(inputRef: Ref<any>) {
     return createNtsErrorApi(inputRef as Ref<any>);
 }
 
-/** Label kho?ng th?i gian v.v. ? cho element ntsControl khong ph?i input */
+/** Label kho?ng th?i gian v.v. ? cho element ntsControl không ph?i input */
 export function useNtsElementError(elementRef: Ref<any>) {
     return createNtsErrorApi(elementRef);
 }
 
-/** B? m?t global cong khai (window.nts.uk ? ???c registerNtsUkGlobals tham chi?u. Khong ???c xoa) */
+/** Bề mặt global công khai (window.nts.uk — được registerNtsUkGlobals tham chiếu. Không được xóa) */
 export const common_ui_errors_useNtsControlError = {
     useNtsControlError,
     useNtsElementError,

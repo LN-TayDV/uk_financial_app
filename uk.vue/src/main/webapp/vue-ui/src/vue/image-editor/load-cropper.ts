@@ -50,7 +50,7 @@ export function ensureCropper(staticPrefix = VUE_WEB_STATIC): Promise<CropperCon
     return loadPromise!;
 }
 
-/** B? m?t global cong khai (window.nts.uk ? ???c registerNtsUkGlobals tham chi?u. Khong ???c xoa) */
+/** Bề mặt global công khai (window.nts.uk — được registerNtsUkGlobals tham chiếu. Không được xóa) */
 export const common_ui_image_editor_load_cropper = {
     ensureCropper,
 } as const;

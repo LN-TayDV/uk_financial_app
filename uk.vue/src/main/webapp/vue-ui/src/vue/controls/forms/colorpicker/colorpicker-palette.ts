@@ -12,7 +12,7 @@ export const NTS_COLOR_PICKER_PALETTE = [
 
 import {viLocale} from '@/locale/vi';
 
-/** toBeResource�iui.ts�j ? ti?ng Vi?t */
+/** toBeResourceï¿½iui.tsï¿½j ? ti?ng Vi?t */
 export const NTS_COLOR_PICKER_I18N = {
     otherColors: viLocale.colorPicker.otherColors,
     hide: viLocale.colorPicker.hide,
@@ -20,7 +20,7 @@ export const NTS_COLOR_PICKER_I18N = {
     cancel: viLocale.colorPicker.cancel,
 } as const;
 
-/** B? m?t global cong khai (window.nts.uk ? ???c registerNtsUkGlobals tham chi?u. Khong ???c xoa) */
+/** Bề mặt global công khai (window.nts.uk — được registerNtsUkGlobals tham chiếu. Không được xóa) */
 export const common_ui_colorpicker_colorpicker_palette = {
     NTS_COLOR_PICKER_I18N,
     NTS_COLOR_PICKER_PALETTE,

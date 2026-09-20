@@ -71,7 +71,7 @@ export function createEditorValidator(opts: EditorValidatorOptions): IValidator 
 
 export type {ValidationOption};
 
-/** B? m?t global cong khai (window.nts.uk ? ???c registerNtsUkGlobals tham chi?u. Khong ???c xoa) */
+/** Bề mặt global công khai (window.nts.uk — được registerNtsUkGlobals tham chiếu. Không được xóa) */
 export const common_ui_validation_editor_validator_factory = {
     createEditorValidator,
 } as const;

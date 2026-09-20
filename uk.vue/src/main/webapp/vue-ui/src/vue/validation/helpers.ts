@@ -118,7 +118,7 @@ export function checkExpression(
     return null;
 }
 
-/** B? m?t global cong khai (window.nts.uk ? ???c registerNtsUkGlobals tham chi?u. Khong ???c xoa) */
+/** Bề mặt global công khai (window.nts.uk — được registerNtsUkGlobals tham chiếu. Không được xóa) */
 export const common_ui_validation_helpers = {
     VIEW_ALPHABET,
     VIEW_ALPHA_NUMERIC,

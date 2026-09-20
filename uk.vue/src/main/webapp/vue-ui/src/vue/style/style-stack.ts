@@ -1,5 +1,5 @@
 /**
- * ══════════════════════════════════════════════════════════════════════════╁E * STYLE STACK  EĐọc từ Bước 1 ↁEBước 10 (A ↁEB: yếu ↁEmạnh trong cascade)
+ * ══════════════════════════════════════════════════════════════════════════╁E * STYLE STACK  EĐọc từ Bước 1 ↁEBước 10 (A ↁEB: yếu ↁEmạnh trọng cascade)
  * ══════════════════════════════════════════════════════════════════════════╁E *
  *   Bước   Layer              Nguồn chính
  *   ────   ─────              ───────────
@@ -49,7 +49,7 @@ export const STYLE_CASCADE_ORDER = [
 
 export type StyleCascadePhase = (typeof STYLE_CASCADE_ORDER)[number];
 
-/** Sub-layer trong cùng bước cascade (vd. tgrid theme sau L2 token) */
+/** Sub-layer trọng cùng bước cascade (vd. tgrid theme sau L2 token) */
 export type StyleLayerSubId = 'l2-tgrid-theme';
 
 export type StyleLayerId = StyleCascadePhase | StyleLayerSubId;
@@ -69,10 +69,10 @@ export const STYLE_RUNTIME_ORDER = [
 export type StyleRuntimePhase = (typeof STYLE_RUNTIME_ORDER)[number];
 
 // ───────────────────────────────────────────────────────────────────────────
-// Kênh bundle  Egộp trong common.bundle.css (build: index.scss)
+// Kênh bundle  Egộp trọng common.bundle.css (build: index.scss)
 // ───────────────────────────────────────────────────────────────────────────
 
-/** Thứ tự @use trong index.scss  EBước 3 ↁE9 */
+/** Thứ tự @use trọng index.scss  EBước 3 ↁE9 */
 export const STYLE_BUNDLE_ORDER = [
     'l1-shell',
     'l1-shims',
@@ -93,9 +93,9 @@ export interface StyleLayerDef {
     /** Khớp STYLE_CASCADE_ORDER hoặc sub-layer (vd. l2-tgrid-theme) */
     id: StyleLayerId;
     phase: StyleRuntimePhase | StyleBundlePhase;
-    /** Bước trong cascade (1 = A, 10 = B) */
+    /** Bước trọng cascade (1 = A, 10 = B) */
     step: number;
-    /** ID layer cha (cha trong cascade) */
+    /** ID layer cha (cha trọng cascade) */
     parent: string | null;
     owner: string;
     important: boolean;
@@ -324,7 +324,7 @@ export const STYLE_TIERS = {
         id: 'tier-1-base',
         label: 'Base chung (rềE+ thân)',
         sources: ['legacy-ref/', 'shims/frame-shim.scss', 'layout/', 'theme/hr-theme.scss'],
-        rule: 'Không !important  Enhánh html.uk-vue-app trong frame-shim',
+        rule: 'Không !important  Enhánh html.uk-vue-app trọng frame-shim',
     },
     /** uk.fn token + màu + component */
     app: {

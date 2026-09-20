@@ -28,7 +28,7 @@ export function setSidebarCurrentTab(index: number, isInit = false): void {
     currentTabIndex = index;
 }
 
-/** V? tri thong bao l?i (??n gi?n ? khong ph? thu?c jQuery position) */
+/** V? tri thong bao l?i (??n gi?n ? không ph? thuộc jQuery position) */
 export function repositionSidebarErrors(headerEl: HTMLElement | null): void {
     window.setTimeout(() => {
         const notifier = document.getElementById('func-notifier-errors');
@@ -42,7 +42,7 @@ export function repositionSidebarErrors(headerEl: HTMLElement | null): void {
     }, 10);
 }
 
-/** B? m?t global cong khai (window.nts.uk ? ???c registerNtsUkGlobals tham chi?u. Khong ???c xoa) */
+/** Bề mặt global công khai (window.nts.uk — được registerNtsUkGlobals tham chiếu. Không được xóa) */
 export const common_ui_sidebar_useSidebarErrors = {
     repositionSidebarErrors,
     restoreSidebarTabErrors,

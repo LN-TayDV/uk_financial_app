@@ -17,7 +17,7 @@ import {common_time_dayjs_parse as surface_12} from '../time/dayjs-parse';
 import {common_time_duration as surface_13} from '../time/duration';
 import {common_time_format_basic as surface_14} from '../time/format-basic';
 import {common_time_format_by_id as surface_14b} from '../time/format-by-id';
-import {common_time_japan_era as surface_15} from '../time/japan-era';
+import {common_time_japan_era as surface_15} from '../time/japan-era.optional';
 import {common_time_minutesbased_clock as surface_16} from '../time/minutesbased/clock';
 import {common_time_minutesbased_dayattr as surface_17} from '../time/minutesbased/dayattr';
 import {common_time_minutesbased_duration as surface_18} from '../time/minutesbased/duration';

@@ -1,5 +1,5 @@
 /**
- * createChartOptions — SoT cho option ECharts trong uk-vue-app (R-compose-04).
+ * createChartOptions — SoT cho option ECharts trọng uk-vue-app (R-compose-04).
  *
  * 画面は grid / fontSize を手書きしない。回転ラベル・下部凡例の余白は自動計算し、
  * `containLabel: true` を強制するので軸ラベルが切れて消えることがない。

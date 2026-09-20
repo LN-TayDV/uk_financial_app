@@ -50,7 +50,7 @@ function measureContentsPanels(): void {
     contentsPanelCount.value = contentsRef.value?.children.length ?? 0;
 }
 
-/** KO update: chuyển hiển thị panel trong .contents (scoped query, không query root) */
+/** KO update: chuyển hiển thị panel trọng .contents (scoped query, không query root) */
 function syncContentVisibility(): void {
     const contents = contentsRef.value;
     if (!contents) {
