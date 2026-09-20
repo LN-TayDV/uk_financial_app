@@ -128,10 +128,10 @@ const rangeTabIndex = computed(() => {
 
 const patch = (part: Partial<DateRangeModel>) => {
     const next: DateRangeModel = {startDate: startDate.value, endDate: endDate.value, ...part};
-    emit('update:modelValue', next as any);
-    emit('change', next as any);
-    if ('startDate' in part) emit('update:start', part.startDate ?? null as any);
-    if ('endDate' in part) emit('update:end', part.endDate ?? null as any);
+    emit('update:modelValue', next);
+    emit('change', next);
+    if ('startDate' in part) emit('update:start', part.startDate ?? null);
+    if ('endDate' in part) emit('update:end', part.endDate ?? null);
 };
 
 /** KO validateProcess */
@@ -211,7 +211,7 @@ onMounted(() => {
 watch(
     () => pickerEnabled.value,
     (en) => {
-        (rangeAreaRef.value as any)?.querySelectorAll('.ntsDateRange_Component').forEach((el: any) => {
+        rangeAreaRef.value?.querySelectorAll('.ntsDateRange_Component').forEach((el) => {
             if (!en) el.removeAttribute('tabindex');
             else el.setAttribute('tabindex', rangeTabIndex.value);
         });

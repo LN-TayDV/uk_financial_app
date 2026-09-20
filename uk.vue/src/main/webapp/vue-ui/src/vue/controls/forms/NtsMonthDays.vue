@@ -66,8 +66,8 @@ const emitCombined = () => {
     const day = Number(dayVal.value) || 0;
     const next = month && day ? month * 100 + day : 0;
     if (next === (props.modelValue ?? 0)) return;
-    emit('update:modelValue', next as any);
-    emit('change', next as any);
+    emit('update:modelValue', next);
+    emit('change', next);
 };
 
 watch(monthVal, (m) => {

@@ -5,12 +5,15 @@ import {useI18nText} from '../../composables/useI18n';
 
 defineOptions({name: 'NtsRadioBox'});
 
+/** Value type cho radio option */
+export type RadioValue = string | number | boolean;
+
 const props = withDefaults(
     defineProps<{
-        modelValue?: any;
+        modelValue?: RadioValue;
         name?: string;
         text?: string;
-        value: any;
+        value: RadioValue;
         readonly?: boolean;
         disabled?: boolean;
         enable?: boolean;
@@ -21,8 +24,8 @@ const props = withDefaults(
 );
 
 const emit = defineEmits<{
-    'update:modelValue': [value: any];
-    change: [value: any];
+    'update:modelValue': [value: RadioValue];
+    change: [value: RadioValue];
 }>();
 
 const label = useI18nText(() => props.text || props.name);
@@ -39,8 +42,8 @@ const wrapperClass = computed(() => [
 
 const onChange = () => {
     if (isDisabled.value) return;
-    emit('update:modelValue', props.value as any);
-    emit('change', props.value as any);
+    emit('update:modelValue', props.value);
+    emit('change', props.value);
 };
 </script>
 

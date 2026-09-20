@@ -94,8 +94,8 @@ const {inputId, dayOfWeekLabel, validate, hasError, setInitDate, jumpDate} = use
     acceptJapaneseCalendar: toRef(props, 'acceptJapaneseCalendar'),
     clickTimeButtons: toRef(props, 'clickTimeButtons'),
     funcChangeYearOnTooltip: props.funcChangeYearOnTooltip,
-    onUpdate: (v) => emit('update:modelValue', v as any),
-    onChange: (v) => emit('change', v as any),
+    onUpdate: (v) => emit('update:modelValue', v),
+    onChange: (v) => emit('change', v),
     onValidate: () => emit('validate'),
 });
 

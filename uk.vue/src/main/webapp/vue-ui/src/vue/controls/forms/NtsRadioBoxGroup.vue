@@ -10,6 +10,7 @@ export interface RadioOption {
     icon?: string;
     enable?: boolean;
     visible?: boolean;
+    [key: string]: unknown;
 }
 
 const props = withDefaults(
@@ -20,9 +21,9 @@ const props = withDefaults(
         optionsValue?: string;
         direction?: 'horizontal' | 'vertical' | 'vertical-link';
         tabindex?: number | string;
-        /** ntsSwitchButton  Eswitchbox-wrappers */
+        /** ntsSwitchButton — switchbox-wrappers */
         switchbox?: boolean;
-        /** KO group / name  Ethuộc tính name input radio */
+        /** KO group / name — thuộc tính name input radio */
         group?: string;
         name?: string;
         error?: boolean;
@@ -35,22 +36,21 @@ const emit = defineEmits<{
     change: [value: string | number | undefined];
 }>();
 
-const labelOf = (o: RadioOption) => String((o as Record<string, any>)[props.optionsText] ?? o.title ?? '');
-const valueOf = (o: RadioOption) => (o as Record<string, any>)[props.optionsValue] ?? o.id;
+const labelOf = (o: RadioOption) => String(o[props.optionsText] ?? o.title ?? '');
+const valueOf = (o: RadioOption) => (o[props.optionsValue] ?? o.id) as string | number;
 
 const visibleOptions = () => props.options.filter((o) => o.visible !== false);
 
 const select = (o: RadioOption) => {
     if (o.enable === false) return;
-    const v = valueOf(o) as string | number;
-    emit('update:modelValue', v as any);
-    emit('change', v as any);
+    const v = valueOf(o);
+    emit('update:modelValue', v);
+    emit('change', v);
 };
 
-const onLinkValueChange = (value: any) => {
-    const v = value as string | number | undefined;
-    emit('update:modelValue', v as any);
-    emit('change', v as any);
+const onLinkValueChange = (value: string | number) => {
+    emit('update:modelValue', value);
+    emit('change', value);
 };
 
 const radioName = () => props.group || props.name;
@@ -64,7 +64,7 @@ const itemClass = (opt: RadioOption) => [
 
 <template>
     <div
-        :class="{ 'switchbox-wrappers': switchbox, error: error }"
+        :class="{'switchbox-wrappers': switchbox, error: error}"
         class="radio-wrappers nts-input"
         tabindex="-1"
     >

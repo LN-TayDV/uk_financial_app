@@ -23,8 +23,8 @@ const emit = defineEmits<{
     change: [value: string | null];
 }>();
 
-const containerRef = ref<any>(null);
-const inputRef = ref<any>(null);
+const containerRef = ref<HTMLElement | null>(null);
+const inputRef = ref<HTMLInputElement | null>(null);
 
 useNtsColorPicker({
     inputRef,
@@ -34,8 +34,8 @@ useNtsColorPicker({
     required: toRef(props, 'required'),
     width: toRef(props, 'width'),
     name: toRef(props, 'name'),
-    onUpdate: (v) => emit('update:modelValue', v as any),
-    onChange: (v) => emit('change', v as any),
+    onUpdate: (v) => emit('update:modelValue', v),
+    onChange: (v) => emit('change', v),
 });
 </script>
 

@@ -93,8 +93,8 @@ const commitValue = (raw: string): void => {
     const model = toTimeEditorModelValue(normalized, formats.value);
     const display = toTimeEditorDisplay(model, formats.value);
     displayText.value = display;
-    emit('update:modelValue', model as any);
-    emit('change', model as any);
+    emit('update:modelValue', model);
+    emit('change', model);
 };
 
 const onInput = (e: Event) => {

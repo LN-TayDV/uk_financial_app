@@ -32,8 +32,8 @@ const timeValue = computed(() => parseTimePart(props.modelValue));
 
 const emitCombined = (date: string, time: string) => {
     const next = combineDateTime(date, time);
-    emit('update:modelValue', next as any);
-    emit('change', next as any);
+    emit('update:modelValue', next);
+    emit('change', next);
 };
 
 const onDateChange = (date: string | Date | null) => {

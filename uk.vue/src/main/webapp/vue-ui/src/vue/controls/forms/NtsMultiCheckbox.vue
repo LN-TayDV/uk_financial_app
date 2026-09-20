@@ -4,20 +4,28 @@ import NtsCheckbox from './NtsCheckbox.vue';
 
 defineOptions({name: 'NtsMultiCheckbox'});
 
-defineProps<{
-    modelValue?: any[];
-    options?: Record<string, any>[];
-    optionText?: string;
-    optionValue?: string;
-    enable?: boolean;
-    error?: boolean;
-}>();
+/** Option item trong checkbox group */
+export type CheckboxOption<T = unknown> = Record<string, T>;
 
-defineEmits<{ 'update:modelValue': [value: any[]] }>();
+const props = withDefaults(
+    defineProps<{
+        modelValue?: unknown[];
+        options?: CheckboxOption[];
+        optionText?: string;
+        optionValue?: string;
+        enable?: boolean;
+        error?: boolean;
+    }>(),
+    {options: () => []},
+);
+
+const emit = defineEmits<{
+    'update:modelValue': [value: unknown[]];
+}>();
 </script>
 
 <template>
-    <div :class="{ error }" class="checkbox-wrappers nts-input" tabindex="-1">
+    <div :class="{error}" class="checkbox-wrappers nts-input" tabindex="-1">
         <NtsCheckbox
             v-for="(opt, i) in options"
             :key="i"
@@ -26,7 +34,7 @@ defineEmits<{ 'update:modelValue': [value: any[]] }>();
             :text="optionText ? String(opt[optionText]) : undefined"
             :value="optionValue ? opt[optionValue] : opt"
             multiple
-            @update:model-value="$emit('update:modelValue', $event as any[])"
+            @update:model-value="emit('update:modelValue', $event)"
         />
     </div>
 </template>

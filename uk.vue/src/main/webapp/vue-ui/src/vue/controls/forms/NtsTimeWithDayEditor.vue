@@ -39,8 +39,8 @@ const displayText = computed(() => {
 
 const setTotal = (d: number, h: number, m: number) => {
     const total = d * props.minutesPerDay + h * 60 + m;
-    emit('update:modelValue', total as any);
-    emit('change', total as any);
+    emit('update:modelValue', total);
+    emit('change', total);
 };
 
 const onInput = (e: Event) => {
