@@ -1,4 +1,4 @@
-import * as duration from './duration';
+﻿import * as duration from './duration';
 
 export const secondsBased = {duration};
 

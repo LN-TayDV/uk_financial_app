@@ -7,7 +7,7 @@ defineOptions({name: 'UiContents'});
 
 const props = withDefaults(
     defineProps<{
-        /** Khi false thÃ¬ chiá»u cao tá»± Ä‘á»™ng (preview trong demo) */
+        /** Khi false thì chiều cao tự động (preview trong demo) */
         fixedHeight?: boolean;
         preview?: boolean;
     }>(),

@@ -8128,7 +8128,7 @@ module nts.uk.ui.tgrid {
             $container.appendChild($pageArea);
             let $recDesc = document.createElement("span");
             $recDesc.classList.add("mgrid-pagerecordlabel");
-            $recDesc.textContent = _pageSize + " ãƒ¬ã‚³ãƒ¼ãƒ‰";
+            $recDesc.textContent = _pageSize + " レコード";
             $pageArea.appendChild($recDesc);
             let $gridPaging = _prtDiv.cloneNode();
             $gridPaging.classList.add("mgrid-paging-nav");
@@ -8907,8 +8907,8 @@ module nts.uk.ui.tgrid {
         export const PICKER_PANEL = "datepicker-panel";
         export const MUTED = "muted";
         export const PICKED = "picked";
-        export const YM = "YYYYå¹´MMæœˆ";
-        export const Y = "YYYYå¹´";
+        export const YM = "YYYY年MM月";
+        export const Y = "YYYY年";
         export const WEEK_DAYS = toBeResource.weekDaysShort;
 
         const userAgent = navigator.userAgent.toLowerCase();
@@ -9293,7 +9293,7 @@ module nts.uk.ui.tgrid {
             $comboBtn.classList.add("ui-state-default");
             let $comboBtnIcon = comboDiv.cloneNode();
             $comboBtnIcon.classList.add("mcombo-buttonicon");
-            $comboBtnIcon.textContent = "â–¼";
+            $comboBtnIcon.textContent = "▼";
 //            $comboBtnIcon.classList.add("ui-icon-triangle-1-s");
 //            $comboBtnIcon.classList.add("ui-icon");
             $comboBtn.appendChild($comboBtnIcon);
@@ -9569,7 +9569,7 @@ module nts.uk.ui.tgrid {
             let $yearsPrev = li.cloneNode(), $yearsCurrent = li.cloneNode(), $yearsNext = li.cloneNode(),
                 $monthsNav, $months, $yearPrev, $yearCurrent, $yearNext;
             $yearsPrev.setAttribute("data-view", "years prev");
-            $yearsPrev.innerHTML = "â€¹";
+            $yearsPrev.innerHTML = "‹";
             $yearsPrev.addXEventListener(ssk.MOUSE_DOWN, evt => {
                 let mDate = $.data(_ramass[format], "date");
                 mDate.subtract(10, "y");
@@ -9581,7 +9581,7 @@ module nts.uk.ui.tgrid {
             $yearsCurrent.classList.add("disabled");
             $yearsNav.appendChild($yearsCurrent);
             $yearsNext.setAttribute("data-view", "years next");
-            $yearsNext.innerHTML = "â€º";
+            $yearsNext.innerHTML = "›";
             $yearsNext.addXEventListener(ssk.MOUSE_DOWN, evt => {
                 let mDate = $.data(_ramass[format], "date");
                 mDate.add(10, "y");
@@ -9636,7 +9636,7 @@ module nts.uk.ui.tgrid {
                 $monthsPick.appendChild($months);
                 $yearPrev = li.cloneNode(); $yearCurrent = li.cloneNode(); $yearNext = li.cloneNode();
                 $yearPrev.setAttribute("data-view", "year prev");
-                $yearPrev.innerHTML = "â€¹";
+                $yearPrev.innerHTML = "‹";
                 $yearPrev.addXEventListener(ssk.MOUSE_DOWN, evt => {
                     let mDate = $.data(_ramass[format], "date");
                     mDate.subtract(1, "y");
@@ -9654,7 +9654,7 @@ module nts.uk.ui.tgrid {
                 });
                 $monthsNav.appendChild($yearCurrent);
                 $yearNext.setAttribute("data-view", "year next");
-                $yearNext.innerHTML = "â€º";
+                $yearNext.innerHTML = "›";
                 $yearNext.addXEventListener(ssk.MOUSE_DOWN, evt => {
                     let mDate = $.data(_ramass[format], "date");
                     mDate.add(1, "y");
@@ -9667,7 +9667,7 @@ module nts.uk.ui.tgrid {
                 for (let i = 1; i < 13; i++) {
                     let $month = li.cloneNode();
                     $month.setAttribute("data-view", "month");
-                    $month.innerHTML = i + "æœˆ";
+                    $month.innerHTML = i + "月";
                     $month.addXEventListener(ssk.MOUSE_DOWN, evt => {
                         let value = $.data($month, "value"),
                             $input = dkn.getTextBox().my.querySelector("input.medit");
@@ -9713,7 +9713,7 @@ module nts.uk.ui.tgrid {
                 $daysPick.appendChild($days);
                 let $monthPrev = li.cloneNode(), $monthCurrent = li.cloneNode(), $monthNext = li.cloneNode();
                 $monthPrev.setAttribute("data-view", "month prev");
-                $monthPrev.innerHTML = "â€¹";
+                $monthPrev.innerHTML = "‹";
                 $monthPrev.addXEventListener(ssk.MOUSE_DOWN, evt => {
                     let mDate = $.data(_ramass[format], "date");
                     if (mDate) {
@@ -9730,7 +9730,7 @@ module nts.uk.ui.tgrid {
                     evt.stopPropagation();
                 });
                 $monthNext.setAttribute("data-view", "month next");
-                $monthNext.innerHTML = "â€º";
+                $monthNext.innerHTML = "›";
                 $monthNext.addXEventListener(ssk.MOUSE_DOWN, evt => {
                     let mDate = $.data(_ramass[format], "date");
                     if (mDate) {
@@ -9794,7 +9794,7 @@ module nts.uk.ui.tgrid {
                             li.setAttribute("data-view", "year picked");
                         } else li.classList.remove(PICKED);
                     });
-                    $yearsCurrent.innerHTML = begin + "å¹´ - " + end + "å¹´";
+                    $yearsCurrent.innerHTML = begin + "年 - " + end + "年";
                 } else if (board) {
                     let mDateSet = $.data(_ramass[format], "dateSet");
                     $yearCurrent.innerHTML = mDisplayDate.format(Y);
@@ -11106,7 +11106,7 @@ module nts.uk.ui.tgrid {
                 try {
                     const coord = ti.getCellCoord(el);
                     if (coord?.columnKey === columnKey) {
-                        // CHá»ˆ add class icon náº¿u columnKey Ä‘Æ°á»£c phÃ©p filter
+                        // CHỈ add class icon nếu columnKey được phép filter
                         if (flt._filterableCols.has(columnKey)) {
                             el.classList.add(FILTER_CLS);
                         }
@@ -11442,14 +11442,14 @@ module nts.uk.ui.tgrid {
             const isDateColumn = column?.[0]?.dataType === "date";
 
             if (isDateColumn) {
-                // cÃ³ tick blank khÃ´ng? (null/undefined/"" hoáº·c object rá»—ng hoáº·c moment invalid)
+                // có tick blank không? (null/undefined/"" hoặc object rỗng hoặc moment invalid)
                 const wantsBlank = (values ?? []).some(v => normalizeDate(v) === null);
 
                 const normalizedFilters = (values ?? [])
                     .map(normalizeDate)
                     .filter((x): x is string => !!x);
 
-                // chá»‰ chá»n blank
+                // chỉ chọn blank
                 if (normalizedFilters.length === 0) {
                     if (wantsBlank) {
                         return _.filter(data, row => normalizeDate(row[columnKey]) === null);
@@ -11459,7 +11459,7 @@ module nts.uk.ui.tgrid {
 
                 const filterSet = new Set(normalizedFilters);
 
-                // chá»n cáº£ date + blank
+                // chọn cả date + blank
                 return _.filter(data, row => {
                     const n = normalizeDate(row[columnKey]);
                     if (n) return filterSet.has(n);
@@ -11503,7 +11503,7 @@ module nts.uk.ui.tgrid {
             return filtered;
         }
 
-        // Clear cache khi cáº§n
+        // Clear cache khi cần
         export function clearDateCache() {
             _dateCache.clear();
         }
@@ -11589,13 +11589,13 @@ module nts.uk.ui.tgrid {
                     const hostRect = hostEl.getBoundingClientRect();
                     const popupRect = popup.getBoundingClientRect();
 
-                    let top = cellRect.bottom - hostRect.top; // dÆ°á»›i header
-                    let left = cellRect.left - hostRect.left; // canh theo Ã´
+                    let top = cellRect.bottom - hostRect.top; // dưới header
+                    let left = cellRect.left - hostRect.left; // canh theo ô
 
                     const padding = 4;
                     const maxLeft = hostRect.width - popupRect.width - padding;
 
-                    // káº¹p trong biÃªn container Ä‘á»ƒ khÃ´ng bá»‹ che mÃ©p trÃ¡i/pháº£i
+                    // kẹp trong biên container để không bị che mép trái/phải
                     if (left < padding) left = padding;
                     if (left > maxLeft) left = maxLeft;
 
@@ -11606,10 +11606,10 @@ module nts.uk.ui.tgrid {
                     const outside = (e: MouseEvent) => {
                         const target = e.target as HTMLElement;
 
-                        // click trong popup hoáº·c click láº¡i chÃ­nh header -> khÃ´ng Ä‘Ã³ng
+                        // click trong popup hoặc click lại chính header -> không đóng
                         if (popup.contains(target) || td.contains(target)) return;
 
-                        // bá» qua click trong cÃ¡c dropdown/datepicker ná»•i
+                        // bỏ qua click trong các dropdown/datepicker nổi
                         const skip =
                             target.closest(".ui-igcombo") ||
                             target.closest(".ui-igcombo-dropdown") ||
@@ -11626,7 +11626,7 @@ module nts.uk.ui.tgrid {
                     document.addEventListener("mousedown", outside, true);
                     (popup as any).__outsideHandler = outside;
                 } else {
-                    // fallback cÅ©
+                    // fallback cũ
                     document.body.appendChild(flt._filterbulle);
                     dkn.openDD(flt._filterbulle, td, true, true);
                 }
@@ -11662,9 +11662,9 @@ module nts.uk.ui.tgrid {
         };
 
         class TextFilter {
-            filterText = "ãƒ†ã‚­ã‚¹ãƒˆã€€ãƒ•ã‚£ãƒ«ã‚¿ãƒ¼";
-            spaceText = "(ç©ºç™½)";
-            allText = "(å…¨é¸æŠž)";
+            filterText = "テキスト　フィルター";
+            spaceText = "(空白)";
+            allText = "(全選択)";
             td: any;
             column: any;
             source: any[];
@@ -11698,7 +11698,7 @@ module nts.uk.ui.tgrid {
 
                 if (typeof v === "object" && !Array.isArray(v) && Object.keys(v).length === 0) return true;
 
-                // array rá»—ng []
+                // array rỗng []
                 if (Array.isArray(v) && v.length === 0) return true;
 
                 return false;
@@ -11822,7 +11822,7 @@ module nts.uk.ui.tgrid {
                 selectContainer.classList.add("filter-option-select");
 
                 const labelEl = document.createElement("label");
-                labelEl.textContent = "ãƒ•ã‚£ãƒ«ã‚¿ãƒ¼ã®ç¨®é¡ž";
+                labelEl.textContent = "フィルターの種類";
                 selectContainer.appendChild(labelEl);
 
                 const host = document.createElement("div");
@@ -11994,13 +11994,13 @@ module nts.uk.ui.tgrid {
                 return hasError;
             }
 
-            createFilterInput(placeholder: string = "å€¤ã‚’å…¥åŠ›ã—ã¦ãã ã•ã„...") {
+            createFilterInput(placeholder: string = "値を入力してください...") {
                 const self = this;
                 const inputContainer = document.createElement("div");
                 inputContainer.classList.add("filter-value-input");
 
                 const inputLabel = document.createElement("label");
-                inputLabel.textContent = "å€¤";
+                inputLabel.textContent = "値";
                 inputContainer.appendChild(inputLabel);
 
                 const input = document.createElement("input");
@@ -12038,7 +12038,7 @@ module nts.uk.ui.tgrid {
                 const container = document.createElement("div");
 
                 const closeBtn = document.createElement("button");
-                closeBtn.innerHTML = "Ã—";
+                closeBtn.innerHTML = "×";
                 closeBtn.type = "button";
                 closeBtn.classList.add("filter-close-btn");
                 closeBtn.addEventListener("click", (evt) => {
@@ -12136,11 +12136,11 @@ module nts.uk.ui.tgrid {
                 const applyBtn = document.createElement("button");
                 applyBtn.setAttribute("type", "button");
                 applyBtn.classList.add("filter-apply-btn");
-                applyBtn.innerHTML = "é©ç”¨";
+                applyBtn.innerHTML = "適用";
                 applyBtn.classList.add("proceed");
                 const cancelBtn = document.createElement("button");
                 cancelBtn.setAttribute("type", "button");
-                cancelBtn.innerHTML = "ã‚­ãƒ£ãƒ³ã‚»ãƒ«";
+                cancelBtn.innerHTML = "キャンセル";
 
                 footer.appendChild(applyBtn);
                 footer.appendChild(cancelBtn);
@@ -12255,7 +12255,7 @@ module nts.uk.ui.tgrid {
                 const btn = document.createElement("div");
                 btn.classList.add("btn-clear-current", "btn-filter-detail");
                 btn.innerHTML = `
-                    <span class="btn-filter-detail-text">è©³ç´°ãƒ•ã‚£ãƒ«ã‚¿ãƒ¼</span>
+                    <span class="btn-filter-detail-text">詳細フィルター</span>
                     <span class="btn-filter-detail-icon">&gt;</span>
                 `;
 
@@ -12316,7 +12316,7 @@ module nts.uk.ui.tgrid {
                 const btn = document.createElement("button");
                 btn.type = "button";
                 btn.classList.add("btn-clear-current");
-                btn.innerHTML = "ãƒ•ã‚£ãƒ«ã‚¿ãƒ¼ã‚’ã‚¯ãƒªã‚¢"; // clear filter for this column
+                btn.innerHTML = "フィルターをクリア"; // clear filter for this column
 
                 btn.addXEventListener(ssk.CLICK_EVT, evt => {
                     evt.stopPropagation();
@@ -12362,12 +12362,12 @@ module nts.uk.ui.tgrid {
                 const sortAsc = document.createElement("div");
                 sortAsc.classList.add("filter-sort-item");
                 sortAsc.innerHTML =
-                    `<span class="sort-icon">${ico.getIcon2("asc")}</span> æ˜‡é †ã§ä¸¦ã¹æ›¿ãˆ`;
+                    `<span class="sort-icon">${ico.getIcon2("asc")}</span> 昇順で並べ替え`;
 
                 const sortDesc = document.createElement("div");
                 sortDesc.classList.add("filter-sort-item");
                 sortDesc.innerHTML =
-                    `<span class="sort-icon">${ico.getIcon2("desc")}</span> é™é †ã§ä¸¦ã¹æ›¿ãˆ`;
+                    `<span class="sort-icon">${ico.getIcon2("desc")}</span> 降順で並べ替え`;
 
                 const setSortSelection = (mode: "asc" | "desc" | null) => {
                     sortAsc.classList.remove("selected");
@@ -12429,12 +12429,12 @@ module nts.uk.ui.tgrid {
 
 
             updateSortButtonText(button, text) {
-                if (text === 'æ˜‡é †') {
-                    button.innerHTML = '<span style="font-size:11px;">â†‘</span>';
-                } else if (text === 'é™é †') {
-                    button.innerHTML = '<span style="font-size:11px;">â†“</span>';
+                if (text === '昇順') {
+                    button.innerHTML = '<span style="font-size:11px;">↑</span>';
+                } else if (text === '降順') {
+                    button.innerHTML = '<span style="font-size:11px;">↓</span>';
                 } else {
-                    button.innerHTML = 'â–¼';
+                    button.innerHTML = '▼';
                 }
             }
 
@@ -12488,7 +12488,7 @@ module nts.uk.ui.tgrid {
 
                 const ok = document.createElement("button");
                 ok.type = "button";
-                ok.innerHTML = "é©ç”¨";
+                ok.innerHTML = "適用";
                 ok.classList.add("proceed");
                 container.appendChild(ok);
 
@@ -12532,7 +12532,7 @@ module nts.uk.ui.tgrid {
                         selectedValues = filtered.map(row => row[self._currentFilterCol]);
                         advEnabled = true;
                     } else {
-                        // fallback logic cÅ©
+                        // fallback logic cũ
                         selectedValues = getSelectedValuesOrEmpty(self);
                         advEnabled = false;
                     }
@@ -12565,7 +12565,7 @@ module nts.uk.ui.tgrid {
 
                 const cancel = document.createElement("button");
                 cancel.type = "button";
-                cancel.innerHTML = "ã‚­ãƒ£ãƒ³ã‚»ãƒ«";
+                cancel.innerHTML = "キャンセル";
                 container.appendChild(cancel);
 
                 cancel.addXEventListener(ssk.CLICK_EVT, evt => {
@@ -12628,7 +12628,7 @@ module nts.uk.ui.tgrid {
                     const rows = grouped[TextFilter.BLANK];
                     const isChecked = rows.some(row => displayedSet.has(row[self.coord.columnKey]));
                     container.appendChild(self.drawRowItem(TextFilter.BLANK, self.spaceText, false, false, isChecked));
-                    delete grouped[TextFilter.BLANK]; // XÃ³a Ä‘á»ƒ khÃ´ng render láº¡i á»Ÿ bÆ°á»›c 3
+                    delete grouped[TextFilter.BLANK]; // Xóa để không render lại ở bước 3
                 }
 
                 Object.keys(grouped).forEach(k => {
@@ -12728,7 +12728,7 @@ module nts.uk.ui.tgrid {
 
                 $checkBoxLabel.addXEventListener(ssk.MOUSE_DOWN, evt => evt.stopPropagation());
 
-                // giá»¯ nguyÃªn handler change cá»§a báº¡n (all / leaf), chá»‰ lÆ°u Ã½: leaf bÃ¢y giá» cÃ³ thá»ƒ unchecked tá»« Ä‘áº§u
+                // giữ nguyên handler change của bạn (all / leaf), chỉ lưu ý: leaf bây giờ có thể unchecked từ đầu
                 $checkBox.addXEventListener("change", () => {
                     self.markCheckboxUsed();
                     if (isAll) {
@@ -12773,10 +12773,10 @@ module nts.uk.ui.tgrid {
         }
 
         class TimeFilter extends TextFilter {
-            filterText = "æ™‚é–“ã€€ãƒ•ã‚£ãƒ«ã‚¿ãƒ¼";
+            filterText = "時間　フィルター";
 
             filterType: string = "specificTime";
-            filterMinutes: number | null = null; // LÆ°u sá»‘ phÃºt
+            filterMinutes: number | null = null; // Lưu số phút
 
             filterFromMinutes: number | null = null;
             filterToMinutes: number | null = null;
@@ -12866,7 +12866,7 @@ module nts.uk.ui.tgrid {
                     }, true);
                 };
 
-                // ntsTimeEditor cÃ³ thá»ƒ thay input async => hook sau 1 tick
+                // ntsTimeEditor có thể thay input async => hook sau 1 tick
                 setTimeout(hookNavKeys, 0);
 
                 return container;
@@ -12910,16 +12910,16 @@ module nts.uk.ui.tgrid {
                     }
                 };
 
-                // Gá»i sync láº§n Ä‘áº§u
+                // Gọi sync lần đầu
                 setTimeout(syncVisible, 50);
 
-                // Theo dÃµi thay Ä‘á»•i filterType (giá»‘ng DateFilter)
+                // Theo dõi thay đổi filterType (giống DateFilter)
                 let lastType = self.filterType;
                 const timer = window.setInterval(() => {
                     if (lastType !== self.filterType) {
                         lastType = self.filterType;
 
-                        // Reset values khi Ä‘á»•i type
+                        // Reset values khi đổi type
                         if (self.filterType === "between") {
                             self.filterMinutes = null;
                         } else {
@@ -12931,7 +12931,7 @@ module nts.uk.ui.tgrid {
                     }
                 }, 100);
 
-                // Cleanup timer khi dialog Ä‘Ã³ng (trÃ¡nh memory leak)
+                // Cleanup timer khi dialog đóng (tránh memory leak)
                 (container as any).__disposeTimer__ = () => clearInterval(timer);
             }
 
@@ -12963,7 +12963,7 @@ module nts.uk.ui.tgrid {
                 container.classList.add("filter-value-input");
 
                 const label = document.createElement("label");
-                label.textContent = "å€¤";
+                label.textContent = "値";
                 container.appendChild(label);
 
                 const host = document.createElement("div");
@@ -13019,12 +13019,12 @@ module nts.uk.ui.tgrid {
                 const container = document.createElement("div");
                 container.classList.add("filter-value-range");
 
-                // Cá»™t trÃ¡i
+                // Cột trái
                 const left = document.createElement("div");
                 left.classList.add("filter-range-col");
 
                 const leftLabel = document.createElement("label");
-                leftLabel.textContent = "å€¤";
+                leftLabel.textContent = "値";
                 left.appendChild(leftLabel);
 
                 const leftHost = document.createElement("div");
@@ -13043,17 +13043,17 @@ module nts.uk.ui.tgrid {
   `;
                 left.appendChild(leftHost);
 
-                // Dáº¥u ngÄƒn giá»¯a
+                // Dấu ngăn giữa
                 const sep = document.createElement("div");
                 sep.classList.add("filter-range-sep");
-                sep.textContent = "ï½ž";
+                sep.textContent = "～";
 
-                // Cá»™t pháº£i
+                // Cột phải
                 const right = document.createElement("div");
                 right.classList.add("filter-range-col");
 
                 const rightLabel = document.createElement("label");
-                rightLabel.textContent = "å€¤";
+                rightLabel.textContent = "値";
                 right.appendChild(rightLabel);
 
                 const rightHost = document.createElement("div");
@@ -13094,7 +13094,7 @@ module nts.uk.ui.tgrid {
                     self.filterToMinutes = isNaN(n as any) ? null : n;
                 });
 
-                // Enter/Escape: báº¯t á»Ÿ container Ä‘á»ƒ Ã¡p cho cáº£ 2 input
+                // Enter/Escape: bắt ở container để áp cho cả 2 input
                 container.addXEventListener("keydown", (evt: KeyboardEvent) => {
                     if (evt.key === "Enter") {
                         evt.stopPropagation();
@@ -13149,8 +13149,8 @@ module nts.uk.ui.tgrid {
 
                 let ok = document.createElement("button");
                 ok.setAttribute("type", "button");
-                ok.innerHTML = "é©ç”¨";
-                ok.classList.add("proceed", "filter-apply-btn"); // ThÃªm class Ä‘á»ƒ dá»… tÃ¬m
+                ok.innerHTML = "適用";
+                ok.classList.add("proceed", "filter-apply-btn"); // Thêm class để dễ tìm
                 container.appendChild(ok);
 
                 ok.addXEventListener(ssk.CLICK_EVT, evt => {
@@ -13164,7 +13164,7 @@ module nts.uk.ui.tgrid {
                     const allChecked = all > 0 && checked === all;
                     const partialChecked = checked > 0 && checked < all;
 
-                    // advanced state (cÃ³ input hoáº·c no-input option)
+                    // advanced state (có input hoặc no-input option)
                     const noInputOptions = self.getNoInputOptions();
                     const hasAdv =
                         noInputOptions.includes(self.filterType) ||
@@ -13172,34 +13172,34 @@ module nts.uk.ui.tgrid {
                             ? (self.filterFromMinutes !== null && self.filterToMinutes !== null)
                             : (self.filterMinutes !== null && self.filterMinutes !== undefined));
 
-                    // quyáº¿t Ä‘á»‹nh nhÃ¡nh theo â€œcÃ¡i dÃ¹ng sauâ€
+                    // quyết định nhánh theo “cái dùng sau”
                     let useAdv = false;
                     if (last === "advanced") useAdv = true;
                     else if (last === "checkbox") useAdv = false;
-                    else useAdv = hasAdv; // máº·c Ä‘á»‹nh náº¿u chÆ°a cÃ³ hÃ nh Ä‘á»™ng nÃ o
+                    else useAdv = hasAdv; // mặc định nếu chưa có hành động nào
 
                     let selectedValues: any[] = [];
                     let advEnabled = false;
 
                     if (!useAdv) {
-                        // Æ¯U TIÃŠN CHECKBOX (ká»ƒ cáº£ check all => values = [])
+                        // ƯU TIÊN CHECKBOX (kể cả check all => values = [])
                         if (partialChecked) {
                             selectedValues = self._fltCheckedSource.map(cb => $.data(cb, "fValue"));
                         } else if (allChecked) {
-                            selectedValues = [];            // all => coi nhÆ° khÃ´ng filter
+                            selectedValues = [];            // all => coi như không filter
                         } else {
-                            // checked=0 cÅ©ng coi nhÆ° clear filter
+                            // checked=0 cũng coi như clear filter
                             selectedValues = [];
                         }
                         advEnabled = false;
                     } else {
-                        // Æ¯U TIÃŠN ADVANCED
+                        // ƯU TIÊN ADVANCED
                         if (hasAdv) {
                             const filtered = self.applyAdvancedFilter(self.source);
                             selectedValues = filtered.map(row => row[self._currentFilterCol]);
                             advEnabled = true;
                         } else {
-                            // advanced rá»—ng => fallback checkbox
+                            // advanced rỗng => fallback checkbox
                             selectedValues = getSelectedValuesOrEmpty(self);
                             advEnabled = false;
                         }
@@ -13230,7 +13230,7 @@ module nts.uk.ui.tgrid {
 
                 let cancel = document.createElement("button");
                 cancel.setAttribute("type", "button");
-                cancel.innerHTML = "ã‚­ãƒ£ãƒ³ã‚»ãƒ«";
+                cancel.innerHTML = "キャンセル";
                 container.appendChild(cancel);
 
                 cancel.addXEventListener(ssk.CLICK_EVT, evt => {
@@ -13256,7 +13256,7 @@ module nts.uk.ui.tgrid {
             }
         }
         class NumberFilter extends TextFilter {
-            filterText = "æ•°å­—ã€€ãƒ•ã‚£ãƒ«ã‚¿ãƒ¼";
+            filterText = "数字　フィルター";
 
             filterType: string = "equals";
             filterValue: string = "";
@@ -13290,7 +13290,7 @@ module nts.uk.ui.tgrid {
 
             protected createFilterInputs(container: HTMLElement): void {
                 const self = this;
-                const placeholder = "æ•°å­—ã‚’å…¥åŠ›ã—ã¦ãã ã•ã„...";
+                const placeholder = "数字を入力してください...";
 
                 const singleWrap = self.createFilterInput(placeholder);
                 const singleInput = singleWrap.querySelector("input") as HTMLInputElement;
@@ -13303,14 +13303,14 @@ module nts.uk.ui.tgrid {
 
                 const rangeWrap = document.createElement("div");
                 rangeWrap.classList.add("filter-range-input");
-                rangeWrap.style.display = "none"; // máº·c Ä‘á»‹nh áº©n, show khi between
+                rangeWrap.style.display = "none"; // mặc định ẩn, show khi between
 
                 // Left (from)
                 const left = document.createElement("div");
                 left.classList.add("filter-range-item");
 
                 const leftLb = document.createElement("label");
-                leftLb.textContent = "å€¤";
+                leftLb.textContent = "値";
                 left.appendChild(leftLb);
 
                 const leftInput = document.createElement("input");
@@ -13318,21 +13318,21 @@ module nts.uk.ui.tgrid {
                 leftInput.classList.add("filter-text-input");
                 leftInput.value = self.filterValue || "";
                 leftInput.setAttribute("placeholder", placeholder);
-                // TÄƒng kÃ­ch thÆ°á»›c input
+                // Tăng kích thước input
                 leftInput.style.width = "220px";
                 leftInput.style.minWidth = "220px";
                 left.appendChild(leftInput);
 
-                // Separator ï½ž
+                // Separator ～
                 const sep = document.createElement("span");
                 sep.classList.add("filter-range-sep");
-                sep.textContent = "ï½ž";
+                sep.textContent = "～";
 
                 const right = document.createElement("div");
                 right.classList.add("filter-range-item");
 
                 const rightLb = document.createElement("label");
-                rightLb.textContent = "å€¤";
+                rightLb.textContent = "値";
                 right.appendChild(rightLb);
 
                 const rightInput = document.createElement("input");
@@ -13354,7 +13354,7 @@ module nts.uk.ui.tgrid {
                 leftInput.addXEventListener("input", (evt) => {
                     evt.stopPropagation();
                     self.filterValue = leftInput.value;
-                    if (singleInput) singleInput.value = leftInput.value; // sync vá» single
+                    if (singleInput) singleInput.value = leftInput.value; // sync về single
                 });
 
                 rightInput.addXEventListener("input", (evt) => {
@@ -13430,7 +13430,7 @@ module nts.uk.ui.tgrid {
 
                 const dialog = document.createElement("div");
                 dialog.classList.add("mgrid-filter-detail-dialog");
-                // Báº¯t Ä‘áº§u vá»›i kÃ­ch thÆ°á»›c máº·c Ä‘á»‹nh
+                // Bắt đầu với kích thước mặc định
                 dialog.style.minWidth = "400px";
                 dialog.style.transition = "min-width 0.2s ease";
 
@@ -13458,11 +13458,11 @@ module nts.uk.ui.tgrid {
                 const applyBtn = document.createElement("button");
                 applyBtn.setAttribute("type", "button");
                 applyBtn.classList.add("filter-apply-btn");
-                applyBtn.innerHTML = "é©ç”¨";
+                applyBtn.innerHTML = "適用";
                 applyBtn.classList.add("proceed");
                 const cancelBtn = document.createElement("button");
                 cancelBtn.setAttribute("type", "button");
-                cancelBtn.innerHTML = "ã‚­ãƒ£ãƒ³ã‚»ãƒ«";
+                cancelBtn.innerHTML = "キャンセル";
 
                 footer.appendChild(applyBtn);
                 footer.appendChild(cancelBtn);
@@ -13618,15 +13618,15 @@ module nts.uk.ui.tgrid {
                 const s = v.trim();
                 if (!s) return null;
 
-                // Ä‘Ã£ lÃ  YYYYMMDD
+                // đã là YYYYMMDD
                 if (/^\d{8}$/.test(s)) return s;
 
-                // parse strict cÃ¡c format hay gáº·p
+                // parse strict các format hay gặp
                 const m = moment(s, ["YYYY/MM/DD", "YYYY-MM-DD", "YYYYMMDD"], true);
                 return m.isValid() ? m.format("YYYYMMDD") : null;
             }
 
-            // object tá»« control (náº¿u cÃ³ _i / value)
+            // object từ control (nếu có _i / value)
             if (typeof v === "object") {
                 const raw = (v as any)._i ?? (v as any).value;
                 if (raw !== undefined) return normalizeDate(raw);
@@ -13643,7 +13643,7 @@ module nts.uk.ui.tgrid {
         type YearNode = { year: number; months: MonthNode[] };
 
         class DateFilter extends TextFilter {
-            filterText = "æ—¥ä»˜ã€€ãƒ•ã‚£ãƒ«ã‚¿ãƒ¼";
+            filterText = "日付　フィルター";
             filterType: string = "equals";
             // filterDate: string = "";
             filterDateFrom: string = "";
@@ -13718,11 +13718,11 @@ module nts.uk.ui.tgrid {
                 const applyBtn = document.createElement("button");
                 applyBtn.setAttribute("type", "button");
                 applyBtn.classList.add("filter-apply-btn", "proceed");
-                applyBtn.innerHTML = "é©ç”¨";
+                applyBtn.innerHTML = "適用";
 
                 const cancelBtn = document.createElement("button");
                 cancelBtn.setAttribute("type", "button");
-                cancelBtn.innerHTML = "ã‚­ãƒ£ãƒ³ã‚»ãƒ«";
+                cancelBtn.innerHTML = "キャンセル";
 
                 footer.appendChild(applyBtn);
                 footer.appendChild(cancelBtn);
@@ -13811,13 +13811,13 @@ module nts.uk.ui.tgrid {
             protected createFilterInputs(container: HTMLElement): void {
                 const self = this;
 
-                const placeholder = "æ—¥ä»˜ã‚’å…¥åŠ›ã—ã¦ãã ã•ã„...";
+                const placeholder = "日付を入力してください...";
 
                 const singleWrap = document.createElement("div");
                 singleWrap.classList.add("filter-value-input");
 
                 const singleLb = document.createElement("label");
-                singleLb.textContent = "å€¤";
+                singleLb.textContent = "値";
                 singleWrap.appendChild(singleLb);
 
                 const singleHost = document.createElement("div");
@@ -13831,7 +13831,7 @@ module nts.uk.ui.tgrid {
                 left.classList.add("filter-range-item");
 
                 const leftLb = document.createElement("label");
-                leftLb.textContent = "å€¤";
+                leftLb.textContent = "値";
                 left.appendChild(leftLb);
 
                 const leftHost = document.createElement("div");
@@ -13839,13 +13839,13 @@ module nts.uk.ui.tgrid {
 
                 const sep = document.createElement("span");
                 sep.classList.add("filter-range-sep");
-                sep.textContent = "ï½ž";
+                sep.textContent = "～";
 
                 const right = document.createElement("div");
                 right.classList.add("filter-range-item");
 
                 const rightLb = document.createElement("label");
-                rightLb.textContent = "å€¤";
+                rightLb.textContent = "値";
                 right.appendChild(rightLb);
 
                 const rightHost = document.createElement("div");
@@ -13935,7 +13935,7 @@ module nts.uk.ui.tgrid {
                     });
                 };
 
-                // ntsDatePicker táº¡o input async nÃªn delay 1 nhá»‹p
+                // ntsDatePicker tạo input async nên delay 1 nhịp
                 setTimeout(() => {
                     setupInput(singleBindEl);
                     setupInput(leftBindEl);
@@ -13964,7 +13964,7 @@ module nts.uk.ui.tgrid {
                     }
                 };
 
-                // theo dÃµi thay Ä‘á»•i filterType (vÃ¬ filterType Ä‘á»•i tá»« combobox)
+                // theo dõi thay đổi filterType (vì filterType đổi từ combobox)
                 let lastType = self.filterType;
                 const timer = window.setInterval(() => {
                     if (lastType !== self.filterType) {
@@ -13974,7 +13974,7 @@ module nts.uk.ui.tgrid {
                     }
                 }, 100);
 
-                // náº¿u dialog Ä‘Ã³ng thÃ¬ clear interval (trÃ¡nh leak)
+                // nếu dialog đóng thì clear interval (tránh leak)
                 (container as any).__disposeTimer__ = () => clearInterval(timer);
             }
 
@@ -13997,7 +13997,7 @@ module nts.uk.ui.tgrid {
                 const self = this;
                 const container = document.createElement("div");
                 container.classList.add("filter-value-input", "filter-date-inputs");
-                // cho phÃ©p 2 input khi between
+                // cho phép 2 input khi between
                 container.style.display = "flex";
                 container.style.flexDirection = "flex-end";
                 container.style.gap = "10px";
@@ -14031,8 +14031,8 @@ module nts.uk.ui.tgrid {
                     return { row, $bindingDiv, placeholder };
                 };
 
-                const fromUI = mkDatePicker("filterDateFrom", "å€¤", "æ—¥ä»˜ã‚’å…¥åŠ›ã—ã¦ãã ã•ã„...");
-                const toUI   = mkDatePicker("filterDateTo",   "å€¤", "æ—¥ä»˜ã‚’å…¥åŠ›ã—ã¦ãã ã•ã„...");
+                const fromUI = mkDatePicker("filterDateFrom", "値", "日付を入力してください...");
+                const toUI   = mkDatePicker("filterDateTo",   "値", "日付を入力してください...");
 
 
                 container.appendChild(fromUI.row);
@@ -14054,11 +14054,11 @@ module nts.uk.ui.tgrid {
                     const noInputOptions = self.getNoInputOptions();
                     const needsInput = !noInputOptions.includes(self.filterType);
 
-                    // áº©n cáº£ cá»¥m náº¿u lÃ  no-input
+                    // ẩn cả cụm nếu là no-input
                     (container as HTMLElement).style.display = needsInput ? "flex" : "none";
                     if (!needsInput) return;
 
-                    // between => show both, cÃ²n láº¡i => chá»‰ show from
+                    // between => show both, còn lại => chỉ show from
                     (toUI.row as HTMLElement).style.display = (self.filterType === "between") ? "flex" : "none";
                 };
 
@@ -14101,7 +14101,7 @@ module nts.uk.ui.tgrid {
                     self.updateApplyButtonState(container);
                 }, 100);
 
-                syncVisibility(); // cháº¡y láº§n Ä‘áº§u
+                syncVisibility(); // chạy lần đầu
 
                 let lastType = self.filterType;
                 const timer = window.setInterval(() => {
@@ -14213,18 +14213,18 @@ module nts.uk.ui.tgrid {
 
                     const k = normalizeDate(raw);
 
-                    // FIX: Náº¿u cÃ³ giÃ¡ trá»‹ nhÆ°ng khÃ´ng parse Ä‘Æ°á»£c ngÃ y â†’ coi nhÆ° blank
+                    // FIX: Nếu có giá trị nhưng không parse được ngày → coi như blank
                     if (!k) {
                         addBlank(raw);
                         return;
                     }
 
-                    // THÃŠM ÄOáº N NÃ€Y: LÆ°u raw value vÃ o map
+                    // THÊM ĐOẠN NÀY: Lưu raw value vào map
                     if (!this._dayKeyToRawValues.has(k)) {
                         this._dayKeyToRawValues.set(k, new Set());
                     }
                     this._dayKeyToRawValues.get(k)!.add(raw);
-                    // ^^^ QUAN TRá»ŒNG ^^^
+                    // ^^^ QUAN TRỌNG ^^^
 
                     const m = moment(k, "YYYYMMDD", true);
                     const y = m.year();
@@ -14242,7 +14242,7 @@ module nts.uk.ui.tgrid {
                     }
                 });
 
-                const monthNames = ["1æœˆ","2æœˆ","3æœˆ","4æœˆ","5æœˆ","6æœˆ","7æœˆ","8æœˆ","9æœˆ","10æœˆ","11æœˆ","12æœˆ"];
+                const monthNames = ["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"];
 
                 const years: YearNode[] = Array.from(yearMap.entries())
                     .sort(([a], [b]) => b - a)
@@ -14489,7 +14489,7 @@ module nts.uk.ui.tgrid {
                 let ok = document.createElement("button");
                 ok.setAttribute("type", "button");
                 ok.classList.add("proceed");
-                ok.innerHTML = "é©ç”¨";
+                ok.innerHTML = "適用";
                 container.appendChild(ok);
 
                 ok.addXEventListener(ssk.CLICK_EVT, (evt: any) => {
@@ -14577,7 +14577,7 @@ module nts.uk.ui.tgrid {
 
                 let cancel = document.createElement("button");
                 cancel.setAttribute("type", "button");
-                cancel.innerHTML = "ã‚­ãƒ£ãƒ³ã‚»ãƒ«";
+                cancel.innerHTML = "キャンセル";
                 container.appendChild(cancel);
 
                 cancel.addXEventListener(ssk.CLICK_EVT, (evt: any) => {
@@ -14620,7 +14620,7 @@ module nts.uk.ui.tgrid {
                 if (hasBlank) {
                     const blankChecked = defaultAllChecked ? true : self._selectedDayKeys.has(self._blankKey);
                     container.appendChild(
-                        self.drawRowItem(null, "(ç©ºç™½)", false, false, blankChecked, { role: "leaf", key: self._blankKey })
+                        self.drawRowItem(null, "(空白)", false, false, blankChecked, { role: "leaf", key: self._blankKey })
                     );
                 }
 
@@ -14648,7 +14648,7 @@ module nts.uk.ui.tgrid {
                     const yearRow = mkRow("year");
                     const yearToggle = mkToggle();
 
-                    const yearCheckbox = self.drawCheckBox(`year_${y.year}`, `${y.year}å¹´`, false, true, false, {
+                    const yearCheckbox = self.drawCheckBox(`year_${y.year}`, `${y.year}年`, false, true, false, {
                         role: "year",
                         year: y.year
                     });
@@ -14701,7 +14701,7 @@ module nts.uk.ui.tgrid {
                             const leafChecked = defaultAllChecked ? true : self._selectedDayKeys.has(d.key);
                             const dayRow = self.drawRowItem(
                                 d.raw,
-                                `${d.day}æ—¥`,
+                                `${d.day}日`,
                                 false,
                                 false,
                                 leafChecked,
@@ -14739,11 +14739,11 @@ module nts.uk.ui.tgrid {
         }
 
         class BooleanFilter extends TextFilter {
-            filterText = "ãƒ–ãƒ¼ãƒ«ã€€ãƒ•ã‚£ãƒ«ã‚¿ãƒ¼";
+            filterText = "ブール　フィルター";
 
             private _boolOptions = [
-                { flag: true,  label: "ãƒã‚§ãƒƒã‚¯ã‚ã‚Š" },
-                { flag: false, label: "ãƒã‚§ãƒƒã‚¯ãªã—" }
+                { flag: true,  label: "チェックあり" },
+                { flag: false, label: "チェックなし" }
             ];
 
             private _rawTrueValues: any[] = [];
@@ -14768,8 +14768,8 @@ module nts.uk.ui.tgrid {
                 if (["TRUE", "T", "Y", "YES", "1", "ON"].includes(up)) return true;
                 if (["FALSE", "F", "N", "NO", "0", "OFF"].includes(up)) return false;
 
-                if (s === "ã€‡" || s === "â—‹" || s === "âœ“" || s === "âœ”") return true;
-                if (s === "Ã—" || s === "âœ•") return false;
+                if (s === "〇" || s === "○" || s === "✓" || s === "✔") return true;
+                if (s === "×" || s === "✕") return false;
 
                 return true;
             }
@@ -14881,7 +14881,7 @@ module nts.uk.ui.tgrid {
 
                 const ok = document.createElement("button");
                 ok.type = "button";
-                ok.innerHTML = "é©ç”¨";
+                ok.innerHTML = "適用";
                 ok.classList.add("proceed")
                 container.appendChild(ok);
 
@@ -14923,7 +14923,7 @@ module nts.uk.ui.tgrid {
 
                 const cancel = document.createElement("button");
                 cancel.type = "button";
-                cancel.innerHTML = "ã‚­ãƒ£ãƒ³ã‚»ãƒ«";
+                cancel.innerHTML = "キャンセル";
                 container.appendChild(cancel);
 
                 cancel.addXEventListener(ssk.CLICK_EVT, evt => {
@@ -14957,7 +14957,7 @@ module nts.uk.ui.tgrid {
         }
 
         class CircleBlankFilter extends TextFilter {
-            filterText = "ã€‡/ç©ºç™½ ãƒ•ã‚£ãƒ«ã‚¿ãƒ¼";
+            filterText = "〇/空白 フィルター";
 
             private _rawCircleValues: any[] = [];
             private _rawBlankValues: any[] = [];
@@ -14971,7 +14971,7 @@ module nts.uk.ui.tgrid {
             }
 
             private isCircle(v: any): boolean {
-                if (v === "ã€‡" || v === "â—‹" || v === "âœ“" || v === "âœ”") return true;
+                if (v === "〇" || v === "○" || v === "✓" || v === "✔") return true;
                 return false;
             }
 
@@ -14982,13 +14982,13 @@ module nts.uk.ui.tgrid {
 
                 (this.source || []).forEach(row => {
                     const raw = row?.[col];
-                    // â€œtrá»‘ngâ€ theo logic TextFilter cá»§a báº¡n (null/undefined/""/"   "/{} /[])
+                    // “trống” theo logic TextFilter của bạn (null/undefined/""/"   "/{} /[])
                     if (this.isDisplayedBlank(raw)) {
                         blank.add(raw);
                     } else if (this.isCircle(raw)) {
                         circle.add(raw);
                     } else {
-                        // náº¿u muá»‘n: coi má»i thá»© khÃ¡c lÃ  â€œtrá»‘ngâ€ hoáº·c bá» qua
+                        // nếu muốn: coi mọi thứ khác là “trống” hoặc bỏ qua
                         // blank.add(raw);
                     }
                 });
@@ -14997,7 +14997,7 @@ module nts.uk.ui.tgrid {
                 this._rawBlankValues = Array.from(blank.values());
             }
 
-            // chá»‰ hiá»ƒn thá»‹ 2 lá»±a chá»n: ã€‡ vÃ  (ç©ºç™½)
+            // chỉ hiển thị 2 lựa chọn: 〇 và (空白)
             drawFilterItemList(_ignored: any[]) {
                 const self = this;
                 self.rebuildBuckets();
@@ -15015,7 +15015,7 @@ module nts.uk.ui.tgrid {
                 container.appendChild(self.drawRowItem(-1, self.allText, true));
 
                 container.appendChild(
-                    self.drawRowItem("__CIRCLE__", "ã€‡", false, false, isGroupChecked(self._rawCircleValues))
+                    self.drawRowItem("__CIRCLE__", "〇", false, false, isGroupChecked(self._rawCircleValues))
                 );
                 container.appendChild(
                     self.drawRowItem(TextFilter["BLANK"], self.spaceText, false, false, isGroupChecked(self._rawBlankValues))
@@ -15030,7 +15030,7 @@ module nts.uk.ui.tgrid {
                 return container;
             }
 
-            // search box: filter theo "ã€‡" hoáº·c "(ç©ºç™½)" lÃ  Ä‘á»§
+            // search box: filter theo "〇" hoặc "(空白)" là đủ
             drawSearchBox() {
                 const self = this;
                 const container = document.createElement("div");
@@ -15044,7 +15044,7 @@ module nts.uk.ui.tgrid {
                     self._searchText = kw;
 
                     const opts = [
-                        { code: "__CIRCLE__", label: "ã€‡" },
+                        { code: "__CIRCLE__", label: "〇" },
                         { code: TextFilter["BLANK"], label: self.spaceText }
                     ].filter(o => !kw || o.label.includes(kw));
 
@@ -15092,7 +15092,7 @@ module nts.uk.ui.tgrid {
 
                 const ok = document.createElement("button");
                 ok.type = "button";
-                ok.innerHTML = "é©ç”¨";
+                ok.innerHTML = "適用";
                 ok.classList.add("proceed");
                 container.appendChild(ok);
 
@@ -15108,8 +15108,8 @@ module nts.uk.ui.tgrid {
                     if (picked.includes("__CIRCLE__")) selectedValues = selectedValues.concat(self._rawCircleValues);
                     if (picked.includes(TextFilter["BLANK"])) selectedValues = selectedValues.concat(self._rawBlankValues);
 
-                    // náº¿u chá»n BLANK marker thÃ¬ expand Ä‘Ãºng raw blank values (null/undefined/"") luÃ´n
-                    // (Ä‘Ã£ lÃ m báº±ng concat _rawBlankValues nÃªn khÃ´ng cáº§n Ä‘oáº¡n includes(BLANK) nhÆ° TextFilter)
+                    // nếu chọn BLANK marker thì expand đúng raw blank values (null/undefined/"") luôn
+                    // (đã làm bằng concat _rawBlankValues nên không cần đoạn includes(BLANK) như TextFilter)
 
                     if (self.sortOrder === "asc" || self.sortOrder === "desc") {
                         flt.clearOtherSort(self._currentFilterCol);
@@ -15130,7 +15130,7 @@ module nts.uk.ui.tgrid {
 
                 const cancel = document.createElement("button");
                 cancel.type = "button";
-                cancel.innerHTML = "ã‚­ãƒ£ãƒ³ã‚»ãƒ«";
+                cancel.innerHTML = "キャンセル";
                 container.appendChild(cancel);
 
                 cancel.addXEventListener(ssk.CLICK_EVT, evt => {
@@ -15165,7 +15165,7 @@ module nts.uk.ui.tgrid {
 
 
         class ScoreFilter extends TextFilter {
-            filterText = "ã‚¹ã‚³ã‚¢ ãƒ•ã‚£ãƒ«ã‚¿ãƒ¼";
+            filterText = "スコア フィルター";
 
             protected allowDetailFilter(): boolean {
                 return false;
@@ -15262,8 +15262,8 @@ module nts.uk.ui.tgrid {
             apply?: (cell: any, filter: any) => boolean;
             specialHandler?: (rows: any[], col: string) => any[];
         }
-        // dÃ¹ng chung cho TIME FILTERS)
-        const TIME_BE_SCALE = 1; // BE tráº£ phÃºt * 100 (vd 600000 => 6000 phÃºt)
+        // dùng chung cho TIME FILTERS)
+        const TIME_BE_SCALE = 1; // BE trả phút * 100 (vd 600000 => 6000 phút)
 
         function parseHHmmToMinutes(timeStr: any): number | null {
             const s = (timeStr ?? "").toString().trim();
@@ -15299,7 +15299,7 @@ module nts.uk.ui.tgrid {
             const s = filterValue.toString().trim();
             if (!s) return null;
 
-            // náº¿u lá»¡ truyá»n "HH:mm"
+            // nếu lỡ truyền "HH:mm"
             if (s.includes(":")) return parseHHmmToMinutes(s);
 
             const n = parseInt(s, 10);
@@ -15310,7 +15310,7 @@ module nts.uk.ui.tgrid {
             // SCORE
             {
                 value: "lessThan",
-                label: "ã‚ˆã‚Šå°ã•ã„",
+                label: "より小さい",
                 icon: "",
                 targets: ["score"],
                 requiresInput: true,
@@ -15323,7 +15323,7 @@ module nts.uk.ui.tgrid {
             },
             {
                 value: "lessThanOrEqualTo",
-                label: "ä»¥ä¸‹",
+                label: "以下",
                 icon: "",
                 targets: ["score"],
                 requiresInput: true,
@@ -15336,7 +15336,7 @@ module nts.uk.ui.tgrid {
             },
             {
                 value: "greaterThan",
-                label: "ã‚ˆã‚Šå¤§ãã„",
+                label: "より大きい",
                 icon: "",
                 targets: ["score"],
                 requiresInput: true,
@@ -15349,7 +15349,7 @@ module nts.uk.ui.tgrid {
             },
             {
                 value: "greaterThanOrEqualTo",
-                label: "ä»¥ä¸Š",
+                label: "以上",
                 icon: "",
                 targets: ["score"],
                 requiresInput: true,
@@ -15363,19 +15363,19 @@ module nts.uk.ui.tgrid {
             // TEXT FILTERS
             {
                 value: "equals",
-                label: "ã«ç­‰ã—ã„",
+                label: "に等しい",
                 icon: "",
                 targets: ["text"],
                 requiresInput: true,
                 apply: (cellValue: any, filterValue: any) => {
-                    const c = (cellValue ?? "").toString().toLowerCase();  // THÃŠM toLowerCase
-                    const f = (filterValue ?? "").toString().toLowerCase();  // THÃŠM toLowerCase
+                    const c = (cellValue ?? "").toString().toLowerCase();  // THÊM toLowerCase
+                    const f = (filterValue ?? "").toString().toLowerCase();  // THÊM toLowerCase
                     return c === f;
                 }
             },
             {
                 value: "doesNotEquals",
-                label: "ã«ç­‰ã—ããªã„",
+                label: "に等しくない",
                 icon: "",
                 targets: ["text"],
                 requiresInput: true,
@@ -15387,7 +15387,7 @@ module nts.uk.ui.tgrid {
             },
             {
                 value: "beginWith",
-                label: "ã§å§‹ã¾ã‚‹",
+                label: "で始まる",
                 icon: "",
                 targets: ["text"],
                 requiresInput: true,
@@ -15399,7 +15399,7 @@ module nts.uk.ui.tgrid {
             },
             {
                 value: "endWith",
-                label: "ã§çµ‚ã‚ã‚‹",
+                label: "で終わる",
                 icon: "",
                 targets: ["text"],
                 requiresInput: true,
@@ -15411,7 +15411,7 @@ module nts.uk.ui.tgrid {
             },
             {
                 value: "contains",
-                label: "ã‚’å«ã‚€",
+                label: "を含む",
                 icon: "",
                 targets: ["text"],
                 requiresInput: true,
@@ -15423,7 +15423,7 @@ module nts.uk.ui.tgrid {
             },
             {
                 value: "doesNotContain",
-                label: "ã‚’å«ã¾ãªã„",
+                label: "を含まない",
                 icon: "",
                 targets: ["text"],
                 requiresInput: true,
@@ -15436,7 +15436,7 @@ module nts.uk.ui.tgrid {
             // NUMBER FILTERS
             {
                 value: "equals",
-                label: "ã«ç­‰ã—ã„",
+                label: "に等しい",
                 icon: "",
                 targets: ["number"],
                 requiresInput: true,
@@ -15448,7 +15448,7 @@ module nts.uk.ui.tgrid {
             },
             {
                 value: "doesNotEquals",
-                label: "ã«ç­‰ã—ããªã„",
+                label: "に等しくない",
                 icon: "",
                 targets: ["number"],
                 requiresInput: true,
@@ -15460,7 +15460,7 @@ module nts.uk.ui.tgrid {
             },
             {
                 value: "greaterThan",
-                label: "ã‚ˆã‚Šå¤§ãã„",
+                label: "より大きい",
                 icon: "",
                 targets: ["number"],
                 requiresInput: true,
@@ -15472,7 +15472,7 @@ module nts.uk.ui.tgrid {
             },
             {
                 value: "greaterThanOrEqualTo",
-                label: "ä»¥ä¸Š",
+                label: "以上",
                 icon: "",
                 targets: ["number"],
                 requiresInput: true,
@@ -15484,7 +15484,7 @@ module nts.uk.ui.tgrid {
             },
             {
                 value: "lessThan",
-                label: "ã‚ˆã‚Šå°ã•ã„",
+                label: "より小さい",
                 icon: "",
                 targets: ["number"],
                 requiresInput: true,
@@ -15496,7 +15496,7 @@ module nts.uk.ui.tgrid {
             },
             {
                 value: "lessThanOrEqualTo",
-                label: "ä»¥ä¸‹",
+                label: "以下",
                 icon: "",
                 targets: ["number"],
                 requiresInput: true,
@@ -15508,14 +15508,14 @@ module nts.uk.ui.tgrid {
             },
             {
                 value: "between",
-                label: "ç¯„å›²æŒ‡å®š",
+                label: "範囲指定",
                 icon: "",
                 targets: ["number"],
                 requiresInput: true
             },
             {
                 value: "top10",
-                label: "ä¸Šä½ 10 ä»¶",
+                label: "上位 10 件",
                 icon: "",
                 targets: ["number"],
                 requiresInput: false,
@@ -15525,7 +15525,7 @@ module nts.uk.ui.tgrid {
             },
             {
                 value: "aboveAverage",
-                label: "å¹³å‡ã‚ˆã‚Šä¸Š",
+                label: "平均より上",
                 icon: "",
                 targets: ["number"],
                 requiresInput: false,
@@ -15542,7 +15542,7 @@ module nts.uk.ui.tgrid {
             },
             {
                 value: "belowAverage",
-                label: "å¹³å‡ã‚ˆã‚Šä¸‹",
+                label: "平均より下",
                 icon: "",
                 targets: ["number"],
                 requiresInput: false,
@@ -15561,7 +15561,7 @@ module nts.uk.ui.tgrid {
             // TIME FILTERS
             {
                 value: "specificTime",
-                label: "ç‰¹å®šã®æ™‚é–“",
+                label: "特定の時間",
                 icon: "",
                 targets: ["time"],
                 requiresInput: true,
@@ -15573,7 +15573,7 @@ module nts.uk.ui.tgrid {
             },
             {
                 value: "notSpecificTime",
-                label: "ç‰¹å®šã®æ™‚é–“ä»¥å¤–",
+                label: "特定の時間以外",
                 icon: "",
                 targets: ["time"],
                 requiresInput: true,
@@ -15585,7 +15585,7 @@ module nts.uk.ui.tgrid {
             },
             {
                 value: "before",
-                label: "ã®å‰",
+                label: "の前",
                 icon: "",
                 targets: ["time"],
                 requiresInput: true,
@@ -15597,7 +15597,7 @@ module nts.uk.ui.tgrid {
             },
             {
                 value: "after",
-                label: "ã®å¾Œ",
+                label: "の後",
                 icon: "",
                 targets: ["time"],
                 requiresInput: true,
@@ -15609,7 +15609,7 @@ module nts.uk.ui.tgrid {
             },
             {
                 value: "beforeOrEqual",
-                label: "ä»¥å‰",
+                label: "以前",
                 icon: "",
                 targets: ["time"],
                 requiresInput: true,
@@ -15621,7 +15621,7 @@ module nts.uk.ui.tgrid {
             },
             {
                 value: "afterOrEqual",
-                label: "ä»¥å¾Œ",
+                label: "以後",
                 icon: "",
                 targets: ["time"],
                 requiresInput: true,
@@ -15633,7 +15633,7 @@ module nts.uk.ui.tgrid {
             },
             {
                 value: "between",
-                label: "ç¯„å›²æŒ‡å®š",
+                label: "範囲指定",
                 icon: "",
                 targets: ["time"],
                 requiresInput: true,
@@ -15658,7 +15658,7 @@ module nts.uk.ui.tgrid {
             // DATE FILTERS
             {
                 value: "equals",
-                label: "æŒ‡å®šã®å€¤ã«ç­‰ã—ã„",
+                label: "指定の値に等しい",
                 icon: "",
                 targets: ["date"],
                 requiresInput: true,
@@ -15670,7 +15670,7 @@ module nts.uk.ui.tgrid {
             },
             {
                 value: "after",
-                label: "æŒ‡å®šã®å€¤ã‚ˆã‚Šå¾Œ",
+                label: "指定の値より後",
                 icon: "",
                 targets: ["date"],
                 requiresInput: true,
@@ -15682,7 +15682,7 @@ module nts.uk.ui.tgrid {
             },
             {
                 value: "before",
-                label: "æŒ‡å®šã®å€¤ã‚ˆã‚Šå‰",
+                label: "指定の値より前",
                 icon: "",
                 targets: ["date"],
                 requiresInput: true,
@@ -15694,7 +15694,7 @@ module nts.uk.ui.tgrid {
             },
             {
                 value: "between",
-                label: "æŒ‡å®šã®ç¯„å›²å†…",
+                label: "指定の範囲内",
                 icon: "",
                 targets: ["date"],
                 requiresInput: true,
@@ -15710,11 +15710,11 @@ module nts.uk.ui.tgrid {
 
                     if (!d.isValid() || !f.isValid() || !t.isValid()) return false;
 
-                    // náº¿u user nháº­p ngÆ°á»£c (from > to) thÃ¬ tá»± swap
+                    // nếu user nhập ngược (from > to) thì tự swap
                     const start = f.isAfter(t, "day") ? t : f;
                     const end = f.isAfter(t, "day") ? f : t;
 
-                    // bao gá»“m cáº£ 2 Ä‘áº§u mÃºt
+                    // bao gồm cả 2 đầu mút
                     return d.isSameOrAfter(start, "day") && d.isSameOrBefore(end, "day");
                 }
             },
@@ -17321,11 +17321,11 @@ module nts.uk.ui.tgrid {
                     <li class="mgrid-page-button ui-state-default ui-state-active" m-bind="text: name, css: { ui-state-active: selected }, click: $c.goToPage"></li>
                 </ul>
                 <ul class="mgrid-page-buttonlist" m-bind="if: !cType">
-                    <span class="mgrid-pagecombolabel">ãƒšãƒ¼ã‚¸</span>
+                    <span class="mgrid-pagecombolabel">ページ</span>
                     <div class="mcombo-wrapper" style="width: 70px;" m-bind="with: combo">
                         <div class="mcombo ui-state-default" m-bind="css: { mcombo-state-active: opened }">
                             <div class="mcombo-button ui-state-default" m-bind="click: $c.toggleList">
-                                <div class="mcombo-buttonicon">â–¼</div>
+                                <div class="mcombo-buttonicon">▼</div>
                             </div>
                             <div class="mcombo-value">
                                 <div class="mcombo-item">

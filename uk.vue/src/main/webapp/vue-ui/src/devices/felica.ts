@@ -1,7 +1,7 @@
-/** Felica â€” port tá»« base.web */
+/** Felica — port từ base.web */
 
 /* eslint-disable */
-// @ts-nocheck â€” táº§ng port legacy. Dá»± kiáº¿n tÃ¡ch dáº§n sang ES module.
+// @ts-nocheck — tầng port legacy. Dự kiến tách dần sang ES module.
 
 declare const nts: any;
 declare const _: any;
@@ -128,5 +128,5 @@ module nts.uk.devices {
     }
 }
 
-/** DÃ¹ng cho isolatedModules â€” file lÆ°u trá»¯ legacy */
+/** Dùng cho isolatedModules — file lưu trữ legacy */
 export {};

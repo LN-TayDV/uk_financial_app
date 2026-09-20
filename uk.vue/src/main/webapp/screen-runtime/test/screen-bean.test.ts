@@ -9,18 +9,18 @@ class Demo001A {}
 class Ffr001B {}
 
 describe('resolveBeanScreenId', () => {
-    it('Æ°u tiÃªn screenId khai bÃ¡o trong @Bean', () => {
+    it('ưu tiên screenId khai báo trong @Bean', () => {
         assert.equal(
             resolveBeanScreenId({ path: 'ffr/001/a', screenId: 'CUSTOM_ID' }),
             'CUSTOM_ID',
         );
     });
 
-    it('path cÃ³ trong routing catalog â€” láº¥y screenId tá»« sync', () => {
+    it('path có trong routing catalog — lấy screenId từ sync', () => {
         assert.equal(resolveBeanScreenId({ path: 'ffr/001/a' }), 'FFR001_A');
     });
 
-    it('path khÃ´ng cÃ³ trong catalog â€” throw (khÃ´ng suy runtime)', () => {
+    it('path không có trong catalog — throw (không suy runtime)', () => {
         assert.throws(
             () => resolveBeanScreenId({ path: 'foo/bar/baz' }),
             /routing catalog/,
@@ -33,7 +33,7 @@ describe('screenBeanRegistry', () => {
         clearScreenBeanRegistry();
     });
 
-    it('register / getByPath â€” path æ­£è¦åŒ–', () => {
+    it('register / getByPath — path 正規化', () => {
         screenBeanRegistry.register(Demo001A as ScreenViewConstructor, {
             path: 'demo/001/a',
             registerOnly: true,
@@ -43,14 +43,14 @@ describe('screenBeanRegistry', () => {
         assert.equal(screenBeanRegistry.getByClass(Demo001A as ScreenViewConstructor)?.path, 'demo/001/a');
     });
 
-    it('list â€” path æ˜‡é †', () => {
+    it('list — path 昇順', () => {
         screenBeanRegistry.register(Ffr001B as ScreenViewConstructor, {path: 'ffr/001/b'});
         screenBeanRegistry.register(Demo001A as ScreenViewConstructor, {path: 'demo/001/a'});
         const paths = screenBeanRegistry.list().map((r) => r.path);
         assert.deepEqual(paths, ['demo/001/a', 'ffr/001/b']);
     });
 
-    it('clear â€” ç©ºã«ãªã‚‹', () => {
+    it('clear — 空になる', () => {
         screenBeanRegistry.register(Demo001A as ScreenViewConstructor, {path: 'demo/001/a'});
         clearScreenBeanRegistry();
         assert.equal(screenBeanRegistry.list().length, 0);

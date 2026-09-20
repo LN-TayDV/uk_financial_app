@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-/** 1 section â€Eh3 + div (cáº¥u trÃºc máº·c Ä‘á»‹nh sample/template.js / ntsAccordion) */
+/** 1 section  Eh3 + div (cấu trúc mặc định sample/template.js / ntsAccordion) */
 defineOptions({name: 'NtsAccordionItem'});
 </script>
 

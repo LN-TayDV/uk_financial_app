@@ -1,5 +1,5 @@
 /**
- * Vá»‹ trÃ­ popup help â€” port helpbutton-ko-ext (caret, margin, text width)
+ * Vị trí popup help — port helpbutton-ko-ext (caret, margin, text width)
  */
 import {countHalf} from '../../../text/count-half';
 import {reverseDirection} from '../../../text/string-ops';
@@ -10,13 +10,13 @@ export interface HelpButtonPositionConfig {
     my: [string, string];
     at: [string, string];
     caretDirection: string;
-    /** Vá»‹ trÃ­ caret trÃªn cáº¡nh popup */
+    /** Vị trí caret trên cạnh popup */
     caretEdge: 'left' | 'top';
     marginCss: 'margin-top' | 'margin-left';
     marginSign: number;
 }
 
-/** KO init â€” tÃ¡ch position (khÃ´ng filter, swap giá»‘ng nhau) */
+/** KO init — tách position (không filter, swap giống nhau) */
 export function parseHelpButtonPosition(position: string): HelpButtonPositionConfig {
     const myPositions = position.replace(/[^a-zA-Z ]/gim, '').split(' ');
     const atPositions = position.split(' ');
@@ -52,14 +52,14 @@ export function parseHelpButtonPosition(position: string): HelpButtonPositionCon
     };
 }
 
-/** Sau khi hiá»‡n popup â€” Ã©p layout Ä‘á»ƒ Ä‘o width/height (left/right cáº§n kÃ­ch thÆ°á»›c tháº­t) */
+/** Sau khi hiện popup — ép layout để đo width/height (left/right cần kích thước thật) */
 export function ensurePopupMeasurable(popup: HTMLElement): void {
     popup.style.display = 'block';
     void popup.offsetWidth;
     void popup.offsetHeight;
 }
 
-/** Äo há»™p popup â€” Æ°u tiÃªn offsetWidth, fallback scrollWidth */
+/** Đo hộp popup — ưu tiên offsetWidth, fallback scrollWidth */
 export function measureHelpButtonPopupBox(popup: HTMLElement): { width: number; height: number } {
     ensurePopupMeasurable(popup);
     const rect = popup.getBoundingClientRect();
@@ -83,7 +83,7 @@ function alignEdge(size: number, token: string): number {
     return 0;
 }
 
-/** CÄƒn caret theo cáº¡nh popup hoáº·c giá»¯a trigger */
+/** Căn caret theo cạnh popup hoặc giữa trigger */
 function alignHelpButtonCaret(
     popup: HTMLElement,
     trigger: HTMLElement,
@@ -114,7 +114,7 @@ function alignHelpButtonCaret(
 }
 
 /**
- * Äáº·t popup tuyá»‡t Ä‘á»‘i so vá»›i offset parent â€” margin caret giá»‘ng KO/jQuery UI
+ * Đặt popup tuyệt đối so với offset parent — margin caret giống KO/jQuery UI
  */
 export function applyHelpButtonPopupPosition(
     popup: HTMLElement,
@@ -164,7 +164,7 @@ export function applyHelpButtonPopupPosition(
     return true;
 }
 
-/** Popup text â€” countHalf * 7 + 5, tá»‘i Ä‘a 300px */
+/** Popup text — countHalf * 7 + 5, tối đa 300px */
 export function calcHelpButtonTextWidth(text: string): number {
     const lines = text.split(/\r\n/g);
     let maxHalf = 0;

@@ -9,12 +9,12 @@ import {
 } from '../header-mega-menu-layout';
 
 describe('header-mega-menu-layout', () => {
-    it('resolveMegaMenuSheetWidthPx â€” theo sá»‘ cá»™t subGroup', () => {
+    it('resolveMegaMenuSheetWidthPx — theo số cột subGroup', () => {
         assert.equal(resolveMegaMenuSheetWidthPx(1), 212);
         assert.equal(resolveMegaMenuSheetWidthPx(2), 422);
     });
 
-    it('resolveMegaMenuSheetWidthPx â€” khÃ´ng vÆ°á»£t viewport', () => {
+    it('resolveMegaMenuSheetWidthPx — không vượt viewport', () => {
         assert.equal(resolveMegaMenuSheetWidthPx(5, 400), 376);
     });
 

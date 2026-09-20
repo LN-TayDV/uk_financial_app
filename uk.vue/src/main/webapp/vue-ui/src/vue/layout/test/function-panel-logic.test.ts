@@ -4,7 +4,7 @@ import {describe, it} from 'node:test';
 import {formatFunctionPanelWidth, resolveFunctionPanelItems,} from '../../controls/misc/function-panel-logic';
 
 describe('function-panel-logic', () => {
-    it('resolveFunctionPanelItems â€” Æ°u tiÃªn dataSource', () => {
+    it('resolveFunctionPanelItems — ưu tiên dataSource', () => {
         const items = [{text: 'A'}];
         const dataSource = [{text: 'B'}];
         assert.deepEqual(resolveFunctionPanelItems(dataSource, items), dataSource);

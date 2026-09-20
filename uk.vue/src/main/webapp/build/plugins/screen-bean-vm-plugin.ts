@@ -4,7 +4,7 @@ const { transformScreenBeanVm } = require('../codegen/transform-screen-bean-vm.c
     transformScreenBeanVm: (code: string) => string | null;
 };
 
-/** *.vm.ts â€” @Bean táº¡o vm, tá»± Ä‘á»™ng inject export const vm */
+/** *.vm.ts — @Bean tạo vm, tự động inject export const vm */
 export function createScreenBeanVmPlugin(): Plugin {
     return {
         name: 'screen-bean-vm-export',

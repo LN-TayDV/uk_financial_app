@@ -1,10 +1,10 @@
 <script lang="ts" setup>
 /**
- * Dialog má»ng â€” SoT R-dlg-02: title | content | actions (footer).
- * Map semantics DialogComponent â†’ NtsDialog (Teleport overlay; closed = not in DOM).
+ * Dialog mỏng — SoT R-dlg-02: title | content | actions (footer).
+ * Map semantics DialogComponent → NtsDialog (Teleport overlay; closed = not in DOM).
  *
  * v-model must be boolean. Reject truthy non-boolean (e.g. accidental Ref object).
- * Explain dialogs: prefer width 520â€“640 (default 560).
+ * Explain dialogs: prefer width 520–640 (default 560).
  */
 import {computed} from 'vue';
 // eslint-disable-next-line import/no-relative-packages
@@ -30,7 +30,7 @@ const props = withDefaults(
 
 const open = defineModel<boolean>({default: false});
 
-/** Strict boolean â€” Ref/object never counts as open */
+/** Strict boolean — Ref/object never counts as open */
 const openBool = computed({
     get: () => open.value === true,
     set: (v: boolean) => {
@@ -38,7 +38,7 @@ const openBool = computed({
     },
 });
 
-const dialogTitle = computed(() => props.title || (props.error ? 'Lá»—i' : 'ThÃ´ng bÃ¡o'));
+const dialogTitle = computed(() => props.title || (props.error ? 'Lỗi' : 'Thông báo'));
 </script>
 
 <template>
@@ -73,7 +73,7 @@ const dialogTitle = computed(() => props.title || (props.error ? 'Lá»—i' : '
     gap: 10px;
 }
 
-/* R-area-04 / R-dlg â€” chá»‰ min-width, khÃ´ng Ã©p height/width */
+/* R-area-04 / R-dlg — chỉ min-width, không ép height/width */
 .uk-app-shell-dialog__actions :deep(button),
 .uk-app-shell-dialog__actions :deep(.nts-button) {
     min-width: 100px;

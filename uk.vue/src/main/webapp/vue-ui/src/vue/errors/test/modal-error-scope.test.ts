@@ -23,12 +23,12 @@ function installControlHarness(): void {
 }
 
 describe('modal-error-scope', () => {
-    it('begin/end â€” áº©n lá»—i cha, khÃ´i phá»¥c sau khi Ä‘Ã³ng modal', () => {
+    it('begin/end — ẩn lỗi cha, khôi phục sau khi đóng modal', () => {
         installControlHarness();
         errorsApi.clearAll();
         const control = {parentElement: document.body} as HTMLElement;
         errorsApi.add({
-            message: 'Lá»—i mÃ n cha',
+            message: 'Lỗi màn cha',
             errorCode: 'P001',
             $control: control,
         });
@@ -40,7 +40,7 @@ describe('modal-error-scope', () => {
         assert.equal(parentErrorsOccurs.value, true);
 
         errorsApi.add({
-            message: 'Lá»—i modal',
+            message: 'Lỗi modal',
             errorCode: 'M001',
             $control: control,
         });
@@ -54,19 +54,19 @@ describe('modal-error-scope', () => {
         errorsApi.clearAll();
     });
 
-    it('modal lá»“ng nhau â€” stack begin/end', () => {
+    it('modal lồng nhau — stack begin/end', () => {
         installControlHarness();
         errorsApi.clearAll();
         const control = {parentElement: document.body} as HTMLElement;
         errorsApi.add({
-            message: 'Lá»—i gá»‘c',
+            message: 'Lỗi gốc',
             errorCode: 'R001',
             $control: control,
         });
 
         beginModalErrors();
         errorsApi.add({
-            message: 'Lá»—i modal A',
+            message: 'Lỗi modal A',
             errorCode: 'A001',
             $control: control,
         });
@@ -75,7 +75,7 @@ describe('modal-error-scope', () => {
         assert.equal(errorsApi.hasError(), false);
 
         errorsApi.add({
-            message: 'Lá»—i modal B',
+            message: 'Lỗi modal B',
             errorCode: 'B001',
             $control: control,
         });

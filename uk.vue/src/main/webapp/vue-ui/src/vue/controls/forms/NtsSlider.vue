@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 /**
- * Slider kÃ©o real-time (v-model number) â€” chÆ°a cÃ³ control nÃ o tÆ°Æ¡ng Ä‘Æ°Æ¡ng trong catalog cÅ©,
- * dÃ¹ng cho khá»‘i "thá»­ giáº£ Ä‘á»‹nh" (thay input[type=range] thuáº§n tá»± viáº¿t tay á»Ÿ tá»«ng mÃ n).
+ * Slider kéo real-time (v-model number) — chưa có control nào tương đương trong catalog cũ,
+ * dùng cho khối "thử giả định" (thay input[type=range] thuần tự viết tay ở từng màn).
  */
 import {computed} from 'vue';
 

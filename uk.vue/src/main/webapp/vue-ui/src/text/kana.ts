@@ -1,4 +1,4 @@
-/** base.web text.ts — chuyển đổi kana/byte */
+﻿/** base.web text.ts — chuyển đổi kana/byte */
 
 export function toOneByteAlphaNumberic(text: string): string {
     return text.replace(/[！-～　]/g, (s) => {

@@ -171,7 +171,7 @@ module nts.uk.ui.jqueryExtentions {
                 var $formLabel = $("<div>", { text: label });
                 $formLabel.prependTo($container);
                 (<any>ko).bindingHandlers["ntsFormLabel"].init($formLabel[0], function() {
-                    return {};ã€€
+                    return {};　
                 });
                 minusWidth += $formLabel.outerWidth(true);
             }
@@ -204,7 +204,7 @@ module nts.uk.ui.jqueryExtentions {
             $input.attr("placeholder", placeHolder);
             $input.attr("data-name", nts.uk.ui.toBeResource.searchBox);
             $input.outerWidth($container.outerWidth(true) - minusWidth - 6);
-            $input.css('margin-right', '6px');ã€€ã€€
+            $input.css('margin-right', '6px');　　
             
             let primaryKey = options.targetKey;
             let searchObject = new koExtentions.SearchPub(primaryKey, searchMode, dataSource, fields, childField);

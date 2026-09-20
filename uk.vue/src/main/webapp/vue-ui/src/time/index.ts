@@ -17,7 +17,7 @@ import * as formatBasic from './format-basic';
 import * as dayjsParse from './dayjs-parse';
 import * as japanEra from './japan-era';
 
-/** TÆ°Æ¡ng thÃ­ch namespace nts.uk.time â€” Æ°u tiÃªn vi-VN; japanEra cho dá»¯ liá»‡u niÃªn hiá»‡u Nháº­t legacy */
+/** Tương thích namespace nts.uk.time — ưu tiên vi-VN; japanEra cho dữ liệu niên hiệu Nhật legacy */
 export const time = {
     ...parseTime,
     ...formatBasic,
@@ -31,7 +31,7 @@ export const time = {
     secondsBased,
 };
 
-/** Bá» máº·t global cÃ´ng khai (window.nts.uk â€” Ä‘Æ°á»£c registerNtsUkGlobals tham chiáº¿u. KhÃ´ng Ä‘Æ°á»£c xÃ³a) */
+/** Bề mặt global công khai (window.nts.uk — được registerNtsUkGlobals tham chiếu. Không được xóa) */
 export const common_time_index = {
     minutesBased,
     secondsBased,

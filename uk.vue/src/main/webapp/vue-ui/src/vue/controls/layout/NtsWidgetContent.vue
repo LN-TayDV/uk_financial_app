@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 /**
- * wiget-ko-ext `widget-content` â€Eresize/iframe/scroll/lÆ°u chiá»u cao
+ * wiget-ko-ext `widget-content`  Eresize/iframe/scroll/lưu chiều cao
  */
 import {nextTick, onMounted, onUnmounted, ref, watch} from 'vue';
 import {loadWidgetHeight, writeWidgetSize} from './widget-storage';
@@ -9,15 +9,15 @@ defineOptions({name: 'NtsWidgetContent'});
 
 const props = withDefaults(
     defineProps<{
-        /** GiÃ¡ trá»Ebinding widget-content = minHeight */
+        /** Giá trềEbinding widget-content = minHeight */
         minHeight?: number;
         /** allBindings default */
         defaultHeight?: number;
         src?: string;
         resizable?: boolean;
-        /** cpg-002 v.v. â€E.widget-fixed (khÃ´ng handle resize) */
+        /** cpg-002 v.v.  E.widget-fixed (không handle resize) */
         fixed?: boolean;
-        /** viewModel.widget â€Ekey WIDGET_SIZE */
+        /** viewModel.widget  Ekey WIDGET_SIZE */
         widgetId?: string;
     }>(),
     {resizable: true, fixed: false},
@@ -112,7 +112,7 @@ function onResizeEnd() {
     triggerWgResize();
 }
 
-/** Legacy â€Edblclick handle toggle chiá»u cao Ä‘Ã£ lÆ°u */
+/** Legacy  Edblclick handle toggle chiều cao đã lưu */
 function onHandleDblClick() {
     const el = rootRef.value;
     if (!el || !props.widgetId) return;

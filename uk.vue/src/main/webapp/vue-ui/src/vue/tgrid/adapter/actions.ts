@@ -1,5 +1,5 @@
 /**
- * ntsgrid ? $.fn.ntsGrid('action') ¬Å¬® Vue API dispatch
+ * ntsgrid ? $.fn.ntsGrid('action') Å® Vue API dispatch
  */
 import {NTS_GRID_ACTION} from './constants';
 import type {NtsGridActionName, NtsGridVueApi} from './types';

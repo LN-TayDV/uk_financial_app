@@ -2,7 +2,7 @@ import {ref, shallowRef} from 'vue';
 import {ajax, type AjaxOptions} from '../ajax';
 import type {WebAppId} from '../locator';
 
-/** Vue composable â€” ajax fetch (tÆ°Æ¡ng Ä‘Æ°Æ¡ng nts.uk.request.ajax) */
+/** Vue composable — ajax fetch (tương đương nts.uk.request.ajax) */
 export function useAjax<T = unknown>() {
     const loading = ref(false);
     const error = shallowRef<unknown>(null);
@@ -56,7 +56,7 @@ export function useAjax<T = unknown>() {
     return {loading, error, data, execute, post, reset};
 }
 
-/** Helper POST má»™t láº§n */
+/** Helper POST một lần */
 export async function ajaxPost<T = unknown>(
     path: string,
     body?: unknown,
@@ -72,13 +72,13 @@ export type AjaxRequest = {
     method?: 'get' | 'post';
 };
 
-/** TÆ°Æ¡ng thÃ­ch legacy window.nts.uk â€” webId + path (luÃ´n POST) */
+/** Tương thích legacy window.nts.uk — webId + path (luôn POST) */
 export function ajaxRequest<T = unknown>(req: AjaxRequest): Promise<T> {
     const fullPath = req.path.startsWith('/') ? req.path : `/${req.path}`;
     return ajaxPost<T>(fullPath, req.data);
 }
 
-/** Bá» máº·t global (registerNtsUkGlobals) â€” khÃ´ng xÃ³a key legacy */
+/** Bề mặt global (registerNtsUkGlobals) — không xóa key legacy */
 export const common_ui_composables_useAjax = {
     ajaxRequest,
     ukAjax: ajaxRequest,

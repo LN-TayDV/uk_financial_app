@@ -15,7 +15,7 @@ describe('width-memory localStorage', () => {
         (globalThis as any).localStorage = original;
     });
 
-    it('getWidthStorageKey  â€” urlPath/gridId', () => {
+    it('getWidthStorageKey  — urlPath/gridId', () => {
         assert.equal(getWidthStorageKey('/demo/001', 'grid1'), '/demo/001/grid1');
     });
 
@@ -26,14 +26,14 @@ describe('width-memory localStorage', () => {
         assert.deepEqual(readWidthStore('missing'), {});
     });
 
-    it('replenLargeur  â€” append-save column width', () => {
+    it('replenLargeur  — append-save column width', () => {
         const storageKey = 'k1';
         replenLargeur(storageKey, 'default', 'name', 150);
         const store = readWidthStore(storageKey);
         assert.equal(store.default.name, 150);
     });
 
-    it('turfSurf  â€” save initial widths on first run', () => {
+    it('turfSurf  — save initial widths on first run', () => {
         const storageKey = 'k2';
         const cols = [{key: 'a', width: 80}, {key: 'b', width: 120}];
         const overrides = turfSurf(storageKey, cols, 'default', false);
@@ -43,14 +43,14 @@ describe('width-memory localStorage', () => {
         assert.equal(store.default.b, 120);
     });
 
-    it('turfSurf  â€” return saved widths as overrides', () => {
+    it('turfSurf  — return saved widths as overrides', () => {
         const storageKey = 'k3';
         writeWidthStore(storageKey, {default: {a: 200, b: 90}});
         const overrides = turfSurf(storageKey, [{key: 'a'}, {key: 'b'}], 'default', false);
         assert.deepEqual(overrides, {a: 200, b: 90});
     });
 
-    it('turfSurf reset  â€” clear sheet cache', () => {
+    it('turfSurf reset  — clear sheet cache', () => {
         const storageKey = 'k4';
         writeWidthStore(storageKey, {default: {a: 50}});
         const overrides = turfSurf(storageKey, [{key: 'a', width: 80}], 'default', true);

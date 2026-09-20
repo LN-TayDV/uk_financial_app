@@ -10,7 +10,7 @@ import {
 import {createHelpButtonFixture, installHelpButtonComputedStyle, MockHelpEl} from './helpbutton-dom-harness';
 
 describe('parseHelpButtonPosition', () => {
-    it('bottom center â€” Ä‘á»•i my/at + caret phÃ­a trÃªn', () => {
+    it('bottom center — đổi my/at + caret phía trên', () => {
         const cfg = parseHelpButtonPosition('bottom center');
         assert.deepEqual(cfg.my, ['center', 'top']);
         assert.deepEqual(cfg.at, ['center', 'bottom']);
@@ -20,7 +20,7 @@ describe('parseHelpButtonPosition', () => {
         assert.equal(cfg.marginSign, 1);
     });
 
-    it('top center â€” margin Ã¢m', () => {
+    it('top center — margin âm', () => {
         const cfg = parseHelpButtonPosition('top center');
         assert.deepEqual(cfg.my, ['center', 'bottom']);
         assert.deepEqual(cfg.at, ['center', 'top']);
@@ -28,7 +28,7 @@ describe('parseHelpButtonPosition', () => {
         assert.equal(cfg.marginSign, -1);
     });
 
-    it('left center â€” popup bÃªn trÃ¡i nÃºt, khÃ´ng che nÃºt', () => {
+    it('left center — popup bên trái nút, không che nút', () => {
         const cfg = parseHelpButtonPosition('left center');
         assert.deepEqual(cfg.my, ['right', 'center']);
         assert.deepEqual(cfg.at, ['left', 'center']);
@@ -38,7 +38,7 @@ describe('parseHelpButtonPosition', () => {
         assert.equal(cfg.marginSign, -1);
     });
 
-    it('right center â€” popup bÃªn pháº£i nÃºt', () => {
+    it('right center — popup bên phải nút', () => {
         const cfg = parseHelpButtonPosition('right center');
         assert.deepEqual(cfg.my, ['left', 'center']);
         assert.deepEqual(cfg.at, ['right', 'center']);
@@ -48,18 +48,18 @@ describe('parseHelpButtonPosition', () => {
 });
 
 describe('calcHelpButtonTextWidth', () => {
-    it('tá»‘i Ä‘a 300px', () => {
+    it('tối đa 300px', () => {
         const long = 'a'.repeat(200);
         assert.equal(calcHelpButtonTextWidth(long), 300);
     });
 
-    it('Ä‘áº¿m ná»­a kÃ½ tá»± (half-width)', () => {
+    it('đếm nửa ký tự (half-width)', () => {
         assert.equal(calcHelpButtonTextWidth('abc'), 7 * 3 + 5);
     });
 });
 
 describe('measureHelpButtonPopupBox', () => {
-    it('Æ°u tiÃªn offsetWidth hÆ¡n scrollWidth', () => {
+    it('ưu tiên offsetWidth hơn scrollWidth', () => {
         const el = {
             style: {display: ''},
             offsetWidth: 120,
@@ -79,7 +79,7 @@ describe('applyHelpButtonPopupPosition', () => {
         installHelpButtonComputedStyle();
     });
 
-    it('left center â€” popup sÃ¡t bÃªn trÃ¡i nÃºt (khoáº£ng cÃ¡ch ~20px)', () => {
+    it('left center — popup sát bên trái nút (khoảng cách ~20px)', () => {
         const {trigger, popup, caret} = createHelpButtonFixture();
         const cfg = parseHelpButtonPosition('left center');
         const ok = applyHelpButtonPopupPosition(
@@ -98,7 +98,7 @@ describe('applyHelpButtonPopupPosition', () => {
         assert.ok(gap >= 15 && gap <= 25, `gap=${gap}px`);
     });
 
-    it('right center ï¿½ popup sï¿½t bï¿½n ph?i nï¿½t', () => {
+    it('right center � popup s�t b�n ph?i n�t', () => {
         const {trigger, popup, caret} = createHelpButtonFixture();
         const cfg = parseHelpButtonPosition('right center');
         applyHelpButtonPopupPosition(
@@ -113,7 +113,7 @@ describe('applyHelpButtonPopupPosition', () => {
         assert.ok(gap >= 15 && gap <= 25, `gap=${gap}px`);
     });
 
-    it('width/height=0 ï¿½ tr? v? false', () => {
+    it('width/height=0 � tr? v? false', () => {
         const {trigger, popup, caret} = createHelpButtonFixture();
         const mockPopup = popup as MockHelpEl;
         mockPopup.offsetWidth = 0;

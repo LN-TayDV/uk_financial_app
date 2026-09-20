@@ -1,7 +1,7 @@
 /**
- * API má»Ÿ modal imperative â€” `ntsModal('ffr/001/b', param).onClosed(data => {})`.
+ * API mở modal imperative — `ntsModal('ffr/001/b', param).onClosed(data => {})`.
  *
- * State reactive toÃ n cá»¥c â€” ScreenDialogHost Ä‘á»c vÃ  render ScreenDialog.
+ * State reactive toàn cục — ScreenDialogHost đọc và render ScreenDialog.
  */
 
 /// <reference path="../../types/ambient.d.ts" />
@@ -18,8 +18,8 @@ import { dispatchNavigateToViewPath } from '../navigation/view-path-navigate';
 let modalBackdropRelease: (() => void) | undefined;
 
 /**
- * [Má»Ÿ] KhÃ³a layout ná»n ngay khi click â€” trÆ°á»›c Vue watch.
- * TrÃ¡nh ResizeObserver nháº£y chiá»u cao shell khi dialog xuáº¥t hiá»‡n.
+ * [Mở] Khóa layout nền ngay khi click — trước Vue watch.
+ * Tránh ResizeObserver nhảy chiều cao shell khi dialog xuất hiện.
  */
 export function lockScreenModalBackdrop(): void {
     if (modalBackdropRelease) {
@@ -30,7 +30,7 @@ export function lockScreenModalBackdrop(): void {
     modalBackdropRelease = acquireLayoutModalLock();
 }
 
-/** [ÄÃ³ng] Nháº£ khÃ³a layout â€” gá»i sau khi dialog áº©n */
+/** [Đóng] Nhả khóa layout — gọi sau khi dialog ẩn */
 export function unlockScreenModalBackdrop(): void {
     modalBackdropRelease?.();
     modalBackdropRelease = undefined;
@@ -38,7 +38,7 @@ export function unlockScreenModalBackdrop(): void {
     scheduleReleaseLayoutModalLock();
 }
 
-/** width/modal/error/draggable â€” title vÃ  overlay click láº¥y tá»« @Bean layout, máº·c Ä‘á»‹nh overlay=false */
+/** width/modal/error/draggable — title và overlay click lấy từ @Bean layout, mặc định overlay=false */
 export type ScreenModalOpenOptions = {
     width?: number | string;
     modal?: boolean;
@@ -80,12 +80,12 @@ export function useScreenModalState(): ScreenModalRuntimeState {
     return state;
 }
 
-/** MÃ n phá»¥ gá»i khi Ä‘Ã³ng â€” lÆ°u payload tráº£ vá» mÃ n cha */
+/** Màn phụ gọi khi đóng — lưu payload trả về màn cha */
 export function setScreenModalCloseData(data: unknown): void {
     state.pendingCloseData = data;
 }
 
-/** [ÄÃ³ng] Cháº¡y onClosed handlers vÃ  dá»n state má»Ÿ láº§n sau */
+/** [Đóng] Chạy onClosed handlers và dọn state mở lần sau */
 export function finishClose(): void {
     const data = state.pendingCloseData;
     state.pendingCloseData = undefined;
@@ -95,18 +95,18 @@ export function finishClose(): void {
     state.params = undefined;
 }
 
-/** ÄÃ³ng modal tá»« VM hoáº·c nÃºt footer */
+/** Đóng modal từ VM hoặc nút footer */
 export function closeScreenModal(data?: unknown): void {
     state.pendingCloseData = data;
     state.open = false;
 }
 
 /**
- * Má»Ÿ mÃ n hÃ¬nh phá»¥ trong modal.
+ * Mở màn hình phụ trong modal.
  *
- * - Title: @Bean layout.screenTitle cá»§a mÃ n phá»¥
- * - Overlay click: luÃ´n false (khÃ´ng Ä‘Ã³ng nháº§m)
- * - Kiá»ƒu params/result: path literal â†’ UkScreenBeanPathMap (ambient.d.ts)
+ * - Title: @Bean layout.screenTitle của màn phụ
+ * - Overlay click: luôn false (không đóng nhầm)
+ * - Kiểu params/result: path literal → UkScreenBeanPathMap (ambient.d.ts)
  *
  * @example ntsModal('ffr/001/b', { name }).onClosed((data) => { ... })
  */
@@ -149,12 +149,12 @@ export function ntsModal(
         handlers.length = 0;
     };
 
-    // Validate path Ä‘Ã£ sync trong routing graph
+    // Validate path đã sync trong routing graph
     const routing = screenRoutingCatalog.requireByPath(screen);
-    // Main screens (registerOnly: false) must navigate â€” never open as modal
+    // Main screens (registerOnly: false) must navigate — never open as modal
     if (!routing.registerOnly) {
         console.warn(
-            `[ntsModal] "${screen}" is a main screen â€” navigating instead of opening as modal`,
+            `[ntsModal] "${screen}" is a main screen — navigating instead of opening as modal`,
         );
         dispatchNavigateToViewPath(routing.path);
         return handle;

@@ -1,8 +1,8 @@
 <script lang="ts" setup>
 /**
- * Khung trang cho mÃ n hÃ¬nh nghiá»‡p vá»¥ â€” token uk-app (dÃ¹ng chung toÃ n bá»™ mÃ n hÃ¬nh)
- * C10: desk/list máº·c Ä‘á»‹nh full width + contents inset 15px (shell).
- * Pattern D form háº¹p: truyá»n maxWidth + align="center" â†’ class uk-app-page--narrow (ADR).
+ * Khung trang cho màn hình nghiệp vụ — token uk-app (dùng chung toàn bộ màn hình)
+ * C10: desk/list mặc định full width + contents inset 15px (shell).
+ * Pattern D form hẹp: truyền maxWidth + align="center" → class uk-app-page--narrow (ADR).
  */
 import {computed, onMounted, ref} from 'vue';
 
@@ -13,11 +13,11 @@ const props = withDefaults(
         eyebrow?: string;
         title?: string;
         subtitle?: string;
-        /** Chiá»u rá»™ng tá»‘i Ä‘a â€” chá»‰ Pattern D form háº¹p (ADR). Desk/list: Ä‘á»ƒ trá»‘ng = full. */
+        /** Chiều rộng tối đa — chỉ Pattern D form hẹp (ADR). Desk/list: để trống = full. */
         maxWidth?: number;
-        /** Chá»‰ trong app-workspace â€” á»§y scroll ra ngoÃ i (mÃ n Ä‘Æ¡n láº» Ä‘áº·t false) */
+        /** Chỉ trong app-workspace — ủy scroll ra ngoài (màn đơn lẻ đặt false) */
         scrollHost?: boolean;
-        /** start = full-bleed desk (máº·c Ä‘á»‹nh); center = form háº¹p vá»›i maxWidth */
+        /** start = full-bleed desk (mặc định); center = form hẹp với maxWidth */
         align?: 'center' | 'start';
     }>(),
     {
@@ -49,7 +49,7 @@ const rootStyle = computed(() => ({
           }),
 }));
 
-/** #functions-area do ScreenLayout dá»±ng sáºµn â€” khÃ´ng cÃ³ (dialog/catalog demo) thÃ¬ rÆ¡i vá» footer táº¡i chá»— */
+/** #functions-area do ScreenLayout dựng sẵn — không có (dialog/catalog demo) thì rơi về footer tại chỗ */
 const teleportToFunctionsArea = ref(false);
 onMounted(() => {
     teleportToFunctionsArea.value = !!document.querySelector('#functions-area .button-group');

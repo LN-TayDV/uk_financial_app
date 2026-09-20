@@ -1,10 +1,10 @@
 <script lang="ts" setup>
 /**
- * Sidebar + vÃ¹ng chÃ­nh â€” khung workspace dÃ¹ng chung toÃ n bá»™ mÃ n hÃ¬nh
+ * Sidebar + vùng chính — khung workspace dùng chung toàn bộ màn hình
  *
  * Scroll contract:
- * - KhÃ´ng cÃ³ .app-workspace__scroll-host â†’ .app-workspace__scroll cuá»™n (pane mode)
- * - CÃ³ scroll-host bÃªn trong â†’ scroll á»§y quyá»n cho host; footer cá»‘ Ä‘á»‹nh dÆ°á»›i cÃ¹ng
+ * - Không có .app-workspace__scroll-host → .app-workspace__scroll cuộn (pane mode)
+ * - Có scroll-host bên trong → scroll ủy quyền cho host; footer cố định dưới cùng
  */
 import {nextTick, onMounted, onUnmounted, ref} from 'vue';
 import {useWorkspaceViewportFill} from '../../../vue-ui/src/vue/layout/useWorkspaceViewportFill';
@@ -13,7 +13,7 @@ defineOptions({name: 'AppWorkspaceLayout'});
 
 withDefaults(
     defineProps<{
-      /** Chiá»u rá»™ng sidebar (px) */
+      /** Chiều rộng sidebar (px) */
       sidebarWidth?: number;
     }>(),
     {sidebarWidth: 260},
@@ -26,7 +26,7 @@ const scrollDelegated = ref(false);
 
 useWorkspaceViewportFill(workspaceRef);
 
-/** Báº­t class --delegated khi main cÃ³ scroll-host (Ä‘á»•i page / v-if) */
+/** Bật class --delegated khi main có scroll-host (đổi page / v-if) */
 function syncScrollDelegated(): void {
   const main = mainRef.value;
   const scroll = scrollRef.value;
@@ -53,7 +53,7 @@ onUnmounted(() => {
   scrollHostObserver?.disconnect();
 });
 
-/** Pháº§n tá»­ thá»±c sá»± scroll â€” Æ°u tiÃªn scroll-host bÃªn trong panel */
+/** Phần tử thực sự scroll — ưu tiên scroll-host bên trong panel */
 const resolveScrollEl = (): HTMLElement | null => {
   const root = mainRef.value;
   if (!root) {

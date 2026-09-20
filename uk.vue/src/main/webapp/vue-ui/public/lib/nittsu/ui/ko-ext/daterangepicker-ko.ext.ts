@@ -141,7 +141,7 @@ module nts.uk.ui.koExtentions {
             self.$datePickerArea = self.$container.find(".ntsDateRange_Container"); 
             
             self.$datePickerArea.append("<div class='ntsDateRangeComponent ntsControl ntsDateRange'>" + 
-                "<div class='ntsDateRangeComponent ntsStartDate ntsControl nts-datepicker-wrapper'></div><div class='ntsDateRangeComponent ntsRangeLabel'><label>ï½ž</label></div>" +
+                "<div class='ntsDateRangeComponent ntsStartDate ntsControl nts-datepicker-wrapper'></div><div class='ntsDateRangeComponent ntsRangeLabel'><label>～</label></div>" +
                 "<div class='ntsDateRangeComponent ntsEndDate ntsControl nts-datepicker-wrapper' ></div></div>");
             
             self.$datePickerArea.data("required", required);
@@ -176,9 +176,9 @@ module nts.uk.ui.koExtentions {
 //                weekStart: 0
 //            });
             
-            self.rangeName = nts.uk.util.isNullOrUndefined(rangeName) ? "æœŸé–“å…¥åŠ›ãƒ•ã‚©ãƒ¼ãƒ " : nts.uk.resource.getControlName(rangeName);
-            self.startName = nts.uk.util.isNullOrUndefined(startName) ? self.rangeName + "é–‹å§‹" : nts.uk.resource.getControlName(startName);
-            self.endName = nts.uk.util.isNullOrUndefined(endName) ? self.rangeName + "çµ‚äº†" : nts.uk.resource.getControlName(endName);
+            self.rangeName = nts.uk.util.isNullOrUndefined(rangeName) ? "期間入力フォーム" : nts.uk.resource.getControlName(rangeName);
+            self.startName = nts.uk.util.isNullOrUndefined(startName) ? self.rangeName + "開始" : nts.uk.resource.getControlName(startName);
+            self.endName = nts.uk.util.isNullOrUndefined(endName) ? self.rangeName + "終了" : nts.uk.resource.getControlName(endName);
             self.getMessage = nts.uk.resource.getMessage;
             
             ko.bindingHandlers["ntsDatePicker"].init(self.$start[0], function() {
@@ -213,8 +213,8 @@ module nts.uk.ui.koExtentions {
             self.$datePickerArea.prepend("<div class='ntsDateRangeComponent ntsDatePreviousButton_Container ntsRangeButton_Container'>" + 
                 "<button class = 'ntsDatePrevButton ntsButton ntsDateRangeButton ntsDateRange_Component auto-height'/></div>"); 
             
-            let $nextButton = self.$container.find(".ntsDateNextButton").text("â–¶").css("margin-left", "3px");
-            let $prevButton = self.$container.find(".ntsDatePrevButton").text("â—€").css("margin-right", "3px");
+            let $nextButton = self.$container.find(".ntsDateNextButton").text("▶").css("margin-left", "3px");
+            let $prevButton = self.$container.find(".ntsDatePrevButton").text("◀").css("margin-right", "3px");
             
             $nextButton.click(function (evt, ui){
                 self.jump(true, jumpUnit);      

@@ -1,11 +1,11 @@
-/** ntsPopup â€EÄ‘á»‹nh nghÄ©a kiá»ƒu (triá»ƒn khai Vue/DOM) */
+/** ntsPopup  Eđịnh nghĩa kiểu (triển khai Vue/DOM) */
 
 export interface PopupPosition {
-    /** Äiá»ƒm neo trÃªn popup â€Evd: left top */
+    /** Điểm neo trên popup  Evd: left top */
     my?: string;
-    /** Äiá»ƒm neo trÃªn trigger â€Evd: left bottom */
+    /** Điểm neo trên trigger  Evd: left bottom */
     at?: string;
-    /** Element neo (selector hoáº·c HTMLElement) */
+    /** Element neo (selector hoặc HTMLElement) */
     of?: string | HTMLElement;
     collision?: string;
 }
@@ -20,9 +20,9 @@ export interface PopupSetting {
 export interface PopupOpenOptions {
     width?: number;
     height?: number;
-    /** true = modal giá»¯a mÃ n / false = bÃ¡m trigger (hÃ nh vi gá»‘c popup) */
+    /** true = modal giữa màn / false = bám trigger (hành vi gốc popup) */
     modal?: boolean;
-    /** ÄÃ­ch bÃ¡m theo â€EdÃ¹ng khi modal:false */
+    /** Đích bám theo  Edùng khi modal:false */
     anchor?: string | HTMLElement;
     position?: PopupPosition;
     title?: string;

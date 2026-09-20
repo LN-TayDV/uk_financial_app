@@ -1,38 +1,38 @@
 /**
- * â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•E * STYLE STACK â€EÄá»c tá»« BÆ°á»›c 1 â†EBÆ°á»›c 10 (A â†EB: yáº¿u â†Emáº¡nh trong cascade)
- * â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•E *
- *   BÆ°á»›c   Layer              Nguá»“n chÃ­nh
- *   â”€â”€â”€â”€   â”€â”€â”€â”€â”€              â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
- *    1  A  l0-vendor          jQuery UI Â· IgniteUI Â· Spectrum
+ * ══════════════════════════════════════════════════════════════════════════╁E * STYLE STACK  EĐọc từ Bước 1 ↁEBước 10 (A ↁEB: yếu ↁEmạnh trong cascade)
+ * ══════════════════════════════════════════════════════════════════════════╁E *
+ *   Bước   Layer              Nguồn chính
+ *   ────   ─────              ───────────
+ *    1  A  l0-vendor          jQuery UI · IgniteUI · Spectrum
  *    2     l0-base            base.css / base-lite.css
  *    3     l1-shell           shims/shell-shim.scss
  *    4     l1-shims           shims/_index.scss
- *    5     l1-grids           tgrid Â· ntsgridï¿½Eï¿½Enification å¯¾è±¡å¤–ï¼E *    6     l1-layouts         ui-header Â· master-layout Â· function-bar
- *    7     l2-theme           hr-theme Â· uk-app-shell Â· uk-app-components
+ *    5     l1-grids           tgrid · ntsgrid�E�Enification 対象外！E *    6     l1-layouts         ui-header · master-layout · function-bar
+ *    7     l2-theme           hr-theme · uk-app-shell · uk-app-components
  *    8     l3-overrides       _hr-base-overrides-*.scss
- *    9     utilities          .hidden !important (cuá»‘i bundle)
+ *    9     utilities          .hidden !important (cuối bundle)
  *   10  B  l4-post-base-inline  uk-app-l0-leaks.ts + scrollbar/overflow
  *
- * â”€â”€ CÃ¢y CSSï¿½Eï¿½Eá»Eâ†ElÃ¡ â€EkhÃ´ng cháº¯p vÃ¡ï¿½Eï¿½â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
- *   Rá»E  L0 legacy-ref     â€¦ KO gá»‘c, khÃ´ng sá»­a cho Vue
- *   ThÃ¢n L1 frame-shim     â€¦ geometry html.uk-vue-appï¿½Eï¿½EhÃ´ng !importantï¿½Eï¿½E *   CÃ nh L2 uk-app-*       â€¦ token + mÃ u + component chrome
- *   LÃ¡   Tier 3 view/*     â€¦ mÃ n hÃ¬nh / catalog
- *   L4   chá»EL0 leak       â€¦ base.css #fff sau parseï¿½Eï¿½EhÃ´ng Ä‘á»‹nh nghÄ©a shellï¿½Eï¿½E *
- * Hai kÃªnh load (cÃ¹ng thá»© tá»± logic trÃªn):
- *   â€¢ common.bundle.css  â†EBÆ°á»›c 3â€E  (build: index.scss, HTML <link>)
- *   â€¢ injectBaseStyles() â†EBÆ°á»›c 1 vendor (chÃ¨n TRÆ¯á»šC bundle link) + BÆ°á»›c 2 base (skip náº¿u cÃ³ bundle) + BÆ°á»›c 10 L4
+ * ── Cây CSS�E�EềEↁElá  Ekhông chắp vá�E�────────────────────────────────────
+ *   RềE  L0 legacy-ref     … KO gốc, không sửa cho Vue
+ *   Thân L1 frame-shim     … geometry html.uk-vue-app�E�Ehông !important�E�E *   Cành L2 uk-app-*       … token + màu + component chrome
+ *   Lá   Tier 3 view/*     … màn hình / catalog
+ *   L4   chềEL0 leak       … base.css #fff sau parse�E�Ehông định nghĩa shell�E�E *
+ * Hai kênh load (cùng thứ tự logic trên):
+ *   • common.bundle.css  ↁEBước 3 E  (build: index.scss, HTML <link>)
+ *   • injectBaseStyles() ↁEBước 1 vendor (chèn TRƯỚC bundle link) + Bước 2 base (skip nếu có bundle) + Bước 10 L4
  *
- * Dev: JS nts.uk.vue.web = source; CSS = prebuild common.bundle.css (khÃ´ng HMR trÃ¹ng â€Eregister-bundle-styles.ts)
+ * Dev: JS nts.uk.vue.web = source; CSS = prebuild common.bundle.css (không HMR trùng  Eregister-bundle-styles.ts)
  *
- * L0 static (/lib/*): vue-ui/public/lib â€Ehub-common-dev-plugin (dev) Â· arc.fe.common.dir (Spring)
+ * L0 static (/lib/*): vue-ui/public/lib  Ehub-common-dev-plugin (dev) · arc.fe.common.dir (Spring)
  *
- * Äá»•i layer/shim: cáº­p nháº­t section M28 (lÆ°u Ä‘á»E vÃ  cháº¡y npm run verify:style-stack
- * Theme MSN: theme/_uk-app-theme-msn.scss â†EBÆ°á»›c 7 (--uk-app-* / --cat-* / --hr-*)
+ * Đổi layer/shim: cập nhật section M28 (lưu đềE và chạy npm run verify:style-stack
+ * Theme MSN: theme/_uk-app-theme-msn.scss ↁEBước 7 (--uk-app-* / --cat-* / --hr-*)
  */
 
-// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-// BÆ°á»›c 1 â†E10 â€Ethá»© tá»± cascade (Ä‘á»c má»™t láº§n lÃ  hiá»ƒu toÃ n bá»Estack)
-// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ───────────────────────────────────────────────────────────────────────────
+// Bước 1 ↁE10  Ethứ tự cascade (đọc một lần là hiểu toàn bềEstack)
+// ───────────────────────────────────────────────────────────────────────────
 
 export const STYLE_CASCADE_ORDER = [
     'l0-vendor',
@@ -49,16 +49,16 @@ export const STYLE_CASCADE_ORDER = [
 
 export type StyleCascadePhase = (typeof STYLE_CASCADE_ORDER)[number];
 
-/** Sub-layer trong cÃ¹ng bÆ°á»›c cascade (vd. tgrid theme sau L2 token) */
+/** Sub-layer trong cùng bước cascade (vd. tgrid theme sau L2 token) */
 export type StyleLayerSubId = 'l2-tgrid-theme';
 
 export type StyleLayerId = StyleCascadePhase | StyleLayerSubId;
 
-// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-// KÃªnh runtime â€Einject vÃ o <head> (async, sau common.bundle.css)
-// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ───────────────────────────────────────────────────────────────────────────
+// Kênh runtime  Einject vào <head> (async, sau common.bundle.css)
+// ───────────────────────────────────────────────────────────────────────────
 
-/** Thá»© tá»± DOM thá»±c táº¿: vendor (inject trÆ°á»›c bundle) â†Ebundle (HTML) â†Ebase (skip) â†EL4 */
+/** Thứ tự DOM thực tế: vendor (inject trước bundle) ↁEbundle (HTML) ↁEbase (skip) ↁEL4 */
 export const STYLE_RUNTIME_ORDER = [
     'l0-vendor',
     'bundle',
@@ -68,11 +68,11 @@ export const STYLE_RUNTIME_ORDER = [
 
 export type StyleRuntimePhase = (typeof STYLE_RUNTIME_ORDER)[number];
 
-// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-// KÃªnh bundle â€Egá»™p trong common.bundle.css (build: index.scss)
-// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ───────────────────────────────────────────────────────────────────────────
+// Kênh bundle  Egộp trong common.bundle.css (build: index.scss)
+// ───────────────────────────────────────────────────────────────────────────
 
-/** Thá»© tá»± @use trong index.scss â€EBÆ°á»›c 3 â†E9 */
+/** Thứ tự @use trong index.scss  EBước 3 ↁE9 */
 export const STYLE_BUNDLE_ORDER = [
     'l1-shell',
     'l1-shims',
@@ -85,29 +85,29 @@ export const STYLE_BUNDLE_ORDER = [
 
 export type StyleBundlePhase = (typeof STYLE_BUNDLE_ORDER)[number];
 
-// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-// Äá»‹nh nghÄ©a tá»«ng layer â€Ethá»© tá»± máº£ng = STYLE_CASCADE_ORDER (BÆ°á»›c 1 â†E10)
-// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ───────────────────────────────────────────────────────────────────────────
+// Định nghĩa từng layer  Ethứ tự mảng = STYLE_CASCADE_ORDER (Bước 1 ↁE10)
+// ───────────────────────────────────────────────────────────────────────────
 
 export interface StyleLayerDef {
-    /** Khá»›p STYLE_CASCADE_ORDER hoáº·c sub-layer (vd. l2-tgrid-theme) */
+    /** Khớp STYLE_CASCADE_ORDER hoặc sub-layer (vd. l2-tgrid-theme) */
     id: StyleLayerId;
     phase: StyleRuntimePhase | StyleBundlePhase;
-    /** BÆ°á»›c trong cascade (1 = A, 10 = B) */
+    /** Bước trong cascade (1 = A, 10 = B) */
     step: number;
     /** ID layer cha (cha trong cascade) */
     parent: string | null;
     owner: string;
     important: boolean;
-    /** Thuá»™c tÃ­nh phá»¥ trÃ¡ch */
+    /** Thuộc tính phụ trách */
     owns: readonly string[];
     sources: readonly string[];
     notes?: string;
 }
 
-/** Cha â†Econ â€Emá»—i bÆ°á»›c sau ghi Ä‘Ã¨ bÆ°á»›c trÆ°á»›c; BÆ°á»›c 10 vÃ¡ lá»Ehá»•ng L0 cÃ²n sÃ³t */
+/** Cha ↁEcon  Emỗi bước sau ghi đè bước trước; Bước 10 vá lềEhổng L0 còn sót */
 export const STYLE_LAYERS: readonly StyleLayerDef[] = [
-    // â”€â”€ BÆ°á»›c 1 Â· L0-vendor (A) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // ── Bước 1 · L0-vendor (A) ─────────────────────────────────────────────
     {
         id: 'l0-vendor',
         phase: 'l0-vendor',
@@ -121,9 +121,9 @@ export const STYLE_LAYERS: readonly StyleLayerDef[] = [
             'public/lib/generic/igniteui/css/structure/infragistics.css',
             'public/lib/generic/spectrum/spectrum.css',
         ],
-        notes: 'injectBaseStyles â€EtÆ°Æ¡ng Ä‘Æ°Æ¡ng 3 URL Ä‘áº§u BASIC_STYLESHEET_URLS',
+        notes: 'injectBaseStyles  Etương đương 3 URL đầu BASIC_STYLESHEET_URLS',
     },
-    // â”€â”€ BÆ°á»›c 2 Â· L0-base â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // ── Bước 2 · L0-base ────────────────────────────────────────────────────
     {
         id: 'l0-base',
         phase: 'l0-base',
@@ -133,12 +133,12 @@ export const STYLE_LAYERS: readonly StyleLayerDef[] = [
         important: true,
         owns: ['legacy-uk-components', 'html/body', 'global-scrollbar-10px'],
         sources: [
-            'legacy-ref/base.scss â†Epublic/.../base.css',
-            'legacy-ref/base-s6-lite.scss â†Ebase-lite.css (kiá»ƒm tra S6)',
+            'legacy-ref/base.scss ↁEpublic/.../base.css',
+            'legacy-ref/base-s6-lite.scss ↁEbase-lite.css (kiểm tra S6)',
         ],
-        notes: 'Inject async. prod táº£i sau bundle',
+        notes: 'Inject async. prod tải sau bundle',
     },
-    // â”€â”€ BÆ°á»›c 3 Â· L1-shell â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // ── Bước 3 · L1-shell ───────────────────────────────────────────────────
     {
         id: 'l1-shell',
         phase: 'l1-shell',
@@ -149,7 +149,7 @@ export const STYLE_LAYERS: readonly StyleLayerDef[] = [
         owns: ['html/body overflow', 'document font-size', 'demo FOUC'],
         sources: ['shims/shell-shim.scss'],
     },
-    // â”€â”€ BÆ°á»›c 4 Â· L1-shims â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // ── Bước 4 · L1-shims ───────────────────────────────────────────────────
     {
         id: 'l1-shims',
         phase: 'l1-shims',
@@ -159,9 +159,9 @@ export const STYLE_LAYERS: readonly StyleLayerDef[] = [
         important: false,
         owns: ['geometry', 'vue-dom', 'vendor-neutralize'],
         sources: ['shims/_index.scss', 'shared/_vendor-ignite-reset.scss'],
-        notes: 'MÃ u chuyá»ƒn sang BÆ°á»›c 7. !important chá»Echo vendor-reset',
+        notes: 'Màu chuyển sang Bước 7. !important chềEcho vendor-reset',
     },
-    // â”€â”€ BÆ°á»›c 5 Â· L1-grids â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // ── Bước 5 · L1-grids ───────────────────────────────────────────────────
     {
         id: 'l1-grids',
         phase: 'l1-grids',
@@ -172,7 +172,7 @@ export const STYLE_LAYERS: readonly StyleLayerDef[] = [
         owns: ['mgrid/tgrid geometry', 'ntsgrid layout'],
         sources: ['../tgrid/tgrid.scss', '../ntsgrid/style/index.scss'],
     },
-    // â”€â”€ BÆ°á»›c 6 Â· L1-layouts â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // ── Bước 6 · L1-layouts ─────────────────────────────────────────────────
     {
         id: 'l1-layouts',
         phase: 'l1-layouts',
@@ -189,7 +189,7 @@ export const STYLE_LAYERS: readonly StyleLayerDef[] = [
             '../layout/nts-screen-header.layout.scss',
         ],
     },
-    // â”€â”€ BÆ°á»›c 7 Â· L2-theme â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // ── Bước 7 · L2-theme ───────────────────────────────────────────────────
     {
         id: 'l2-theme',
         phase: 'l2-theme',
@@ -211,7 +211,7 @@ export const STYLE_LAYERS: readonly StyleLayerDef[] = [
             'theme/_uk-app-tokens.scss',
             'theme/_uk-app-primitives.scss',
         ],
-        notes: 'uk-app-theme = aggregator shell+components. tgrid ã¯ Tier 1 L5 ã§åˆEï¿½ï¿½',
+        notes: 'uk-app-theme = aggregator shell+components. tgrid は Tier 1 L5 で刁E��',
     },
     {
         id: 'l2-tgrid-theme',
@@ -222,9 +222,9 @@ export const STYLE_LAYERS: readonly StyleLayerDef[] = [
         important: false,
         owns: ['tgrid uk-vue-app spacious chrome'],
         sources: ['../tgrid/theme/tgrid-uk-app.scss', '../tgrid/theme/_tgrid-spacing.scss'],
-        notes: 'L2 token å¾Eâ€E--uk-app-* / --hr-* å‚ï¿½Eã€‚legacy geometry ã¯ tgrid.scss',
+        notes: 'L2 token 征E E--uk-app-* / --hr-* 参�E。legacy geometry は tgrid.scss',
     },
-    // â”€â”€ BÆ°á»›c 8 Â· L3-overrides â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // ── Bước 8 · L3-overrides ───────────────────────────────────────────────
     {
         id: 'l3-overrides',
         phase: 'l3-overrides',
@@ -237,9 +237,9 @@ export const STYLE_LAYERS: readonly StyleLayerDef[] = [
             'theme/_hr-base-overrides-core.scss',
             'theme/_hr-base-overrides-s6.scss',
         ],
-        notes: 'mixin $important: true. scrollbar/overflow chá»Eá»EBÆ°á»›c 10',
+        notes: 'mixin $important: true. scrollbar/overflow chềEềEBước 10',
     },
-    // â”€â”€ BÆ°á»›c 9 Â· utilities â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // ── Bước 9 · utilities ──────────────────────────────────────────────────
     {
         id: 'utilities',
         phase: 'l3-overrides',
@@ -250,7 +250,7 @@ export const STYLE_LAYERS: readonly StyleLayerDef[] = [
         owns: ['.hidden utilities'],
         sources: ['index.scss'],
     },
-    // â”€â”€ BÆ°á»›c 10 Â· L4-post-base-inline (B) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // ── Bước 10 · L4-post-base-inline (B) ───────────────────────────────────
     {
         id: 'l4-post-base-inline',
         phase: 'l4-post-base-inline',
@@ -260,13 +260,13 @@ export const STYLE_LAYERS: readonly StyleLayerDef[] = [
         important: true,
         owns: ['scrollbar-bullet-pill', 'overflow-y-auto-hosts', 'error-dialog-footer-border', 'help-button-popup'],
         sources: ['post-base-inline-css.ts', 'uk-app-l0-leaks.ts', 'load-base-styles.ts'],
-        notes: 'L4 chá»Euk-app-l0-leaks (#fff). Shell = L1 frame-shim nhÃ¡nh uk-vue-app',
+        notes: 'L4 chềEuk-app-l0-leaks (#fff). Shell = L1 frame-shim nhánh uk-vue-app',
     },
 ] as const;
 
-// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-// L1 shim registry â€Eimport qua shims/_index.scss (thuá»™c BÆ°á»›c 4)
-// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ───────────────────────────────────────────────────────────────────────────
+// L1 shim registry  Eimport qua shims/_index.scss (thuộc Bước 4)
+// ───────────────────────────────────────────────────────────────────────────
 
 export const SHIM_REGISTRY = [
     'shell-shim',
@@ -302,9 +302,9 @@ export const SHIM_REGISTRY = [
     'tabrounded-shim',
 ] as const;
 
-// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-// BÆ°á»›c 10 â€Erule inline (Ä‘á»“ng bá»Epost-base-inline-css.ts)
-// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ───────────────────────────────────────────────────────────────────────────
+// Bước 10  Erule inline (đồng bềEpost-base-inline-css.ts)
+// ───────────────────────────────────────────────────────────────────────────
 
 export const POST_BASE_INLINE_RULE_IDS = [
     'scrollbar-bullet',
@@ -317,41 +317,41 @@ export const POST_BASE_INLINE_RULE_IDS = [
 
 export const POST_BASE_STYLE_ELEMENT_ID = 'hr-post-base-inline';
 
-/** 3 tier + nguyÃªn táº¯c cÃ¢y â€Ethiáº¿t káº¿ CSS */
+/** 3 tier + nguyên tắc cây  Ethiết kế CSS */
 export const STYLE_TIERS = {
-    /** L0â€“L6: legacy + shims + layouts â€Egeometry trÆ°á»›c, mÃ u sau */
+    /** L0–L6: legacy + shims + layouts  Egeometry trước, màu sau */
     base: {
         id: 'tier-1-base',
-        label: 'Base chung (rá»E+ thÃ¢n)',
+        label: 'Base chung (rềE+ thân)',
         sources: ['legacy-ref/', 'shims/frame-shim.scss', 'layout/', 'theme/hr-theme.scss'],
-        rule: 'KhÃ´ng !important â€EnhÃ¡nh html.uk-vue-app trong frame-shim',
+        rule: 'Không !important  Enhánh html.uk-vue-app trong frame-shim',
     },
-    /** uk.fn token + mÃ u + component */
+    /** uk.fn token + màu + component */
     app: {
         id: 'tier-2-app',
-        label: 'Base riÃªng (cÃ nh)',
+        label: 'Base riêng (cành)',
         sources: ['uk-app-shell.scss', 'uk-app-components.scss', 'workspace-layout.scss'],
-        rule: 'Chá»Etoken/mÃ u/æŒ™å‹• â€EkhÃ´ng Ä‘á»‹nh nghÄ©a láº¡i geometry L1',
+        rule: 'ChềEtoken/màu/挙動  Ekhông định nghĩa lại geometry L1',
     },
     /** Per-screen */
     detail: {
         id: 'tier-3-detail',
-        label: 'Detail (lÃ¡)',
+        label: 'Detail (lá)',
         sources: ['view/**/*.style.css', 'view/demo/**/*.scss', 'catalog-theme.scss'],
         excludes: ['tgrid/'],
-        rule: 'Override cá»¥c bá»Eâ€EkhÃ´ng sá»­a shell chung',
+        rule: 'Override cục bềE Ekhông sửa shell chung',
     },
 } as const;
 
-/** L4 â€Echá»Ekhi L0 leak khÃ´ng sá»­a Ä‘Æ°á»£c á»Erá»E*/
+/** L4  EchềEkhi L0 leak không sửa được ềErềE*/
 export const STYLE_L4_POLICY = {
     allowed: ['scrollbar L0', 'overflow hosts', 'L0 #fff canvas leak', 'dialog border L0'],
     forbidden: ['shell geometry', 'pad-shell', 'pg-area layout', 'uk-app-page width'],
 } as const;
 
 /**
- * L2 hr-button-neutral â€Eclass do L1 shim sá»Ehá»¯u (geometry + variant riÃªng).
- * hr-theme.scss pháº£i :not(.class) cho má»—i entry â€Everify-style-stack.cjs kiá»ƒm tra.
+ * L2 hr-button-neutral  Eclass do L1 shim sềEhữu (geometry + variant riêng).
+ * hr-theme.scss phải :not(.class) cho mỗi entry  Everify-style-stack.cjs kiểm tra.
  */
 export const THEME_NEUTRAL_BUTTON_EXCLUDE_CLASSES = [
     'proceed',
@@ -376,17 +376,17 @@ export const THEME_NEUTRAL_BUTTON_EXCLUDE_CLASSES = [
 ] as const;
 
 /**
- * Ba cháº¿ Ä‘á»Eload CSS platform â€EkhÃ´ng trá»™n láº«n:
+ * Ba chế đềEload CSS platform  Ekhông trộn lẫn:
  *
- * 1. platform-bundle (dev/prod mÃ n hÃ¬nh): HTML `<link common.bundle.css>` + inject L0 vendor + L4.
- *    registerBundleStylesSideEffect() khÃ´ng import index.scss (trÃ¡nh trÃ¹ng).
- * 2. vite-inline (test/demo khÃ´ng cÃ³ bundle link): Vite import index.scss + inject L0 vendor + L4.
- *    KhÃ´ng load base.css / POST_BASE bundle.
- * 3. legacy-base (S6 lite / KO): inject L0 + base.css (+ POST_BASE náº¿u cáº§n overlay migration).
+ * 1. platform-bundle (dev/prod màn hình): HTML `<link common.bundle.css>` + inject L0 vendor + L4.
+ *    registerBundleStylesSideEffect() không import index.scss (tránh trùng).
+ * 2. vite-inline (test/demo không có bundle link): Vite import index.scss + inject L0 vendor + L4.
+ *    Không load base.css / POST_BASE bundle.
+ * 3. legacy-base (S6 lite / KO): inject L0 + base.css (+ POST_BASE nếu cần overlay migration).
  */
 export const STYLE_LOAD_MODES = ['platform-bundle', 'vite-inline', 'legacy-base'] as const;
 
 export type StyleLoadMode = (typeof STYLE_LOAD_MODES)[number];
 
-/** ID style cÅ© trÃªn DOM â€” xÃ³a khi inject L4 má»›i */
+/** ID style cũ trên DOM — xóa khi inject L4 mới */
 export const LEGACY_POST_BASE_STYLE_ELEMENT_ID = 'hr-scrollbar-override';

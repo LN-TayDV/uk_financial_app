@@ -1,6 +1,6 @@
 /// <reference types="node" />
 /**
- * Discovery re-export â€” single source: discover-screen-modules.cjs
+ * Discovery re-export — single source: discover-screen-modules.cjs
  */
 import { createRequire } from 'node:module';
 import path from 'path';

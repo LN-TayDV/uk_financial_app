@@ -1,9 +1,9 @@
 /**
- * __viewContext â€” primitiveValueConstraints vÃ  rootPath (merge khi khá»Ÿi Ä‘á»™ng app)
+ * __viewContext — primitiveValueConstraints và rootPath (merge khi khởi động app)
  */
 export interface PrimitiveValueConstraint {
     itemCode?: string;
-    /** Java SimpleName â€” :constraint="RetirementAge" */
+    /** Java SimpleName — :constraint="RetirementAge" */
     simpleName?: string;
     valueType?: string;
     maxLength?: number;
@@ -12,11 +12,11 @@ export interface PrimitiveValueConstraint {
     charType?: string;
     stringExpression?: RegExp;
     required?: boolean;
-    /** Cho phÃ©p má»i kÃ½ tá»± â€” báº­t kiá»ƒm tra nháº­p */
+    /** Cho phép mọi ký tự — bật kiểm tra nhập */
     checkInputAny?: boolean;
-    /** Decimal / Currency â€” sá»‘ chá»¯ sá»‘ tháº­p phÃ¢n tá»‘i Ä‘a */
+    /** Decimal / Currency — số chữ số thập phân tối đa */
     mantissaMaxLength?: number;
-    /** @Msg â€” mÃ£ message validation tÃ¹y chá»‰nh tá»« BE */
+    /** @Msg — mã message validation tùy chỉnh từ BE */
     messageId?: string;
 }
 
@@ -48,13 +48,13 @@ export function writeConstraint(name: string, constraint: PrimitiveValueConstrai
     ctx.primitiveValueConstraints[name] = constraint;
 }
 
-/** Láº¥y SimpleName tá»« FQCN (pháº§n sau dáº¥u cháº¥m cuá»‘i) */
+/** Lấy SimpleName từ FQCN (phần sau dấu chấm cuối) */
 function simpleNameFromItemCode(itemCode: string): string {
     const dot = itemCode.lastIndexOf('.');
     return dot >= 0 ? itemCode.substring(dot + 1) : itemCode;
 }
 
-/** Ghi constraint tá»« BE â€” tra cá»©u Ä‘Æ°á»£c báº±ng FQCN vÃ  SimpleName */
+/** Ghi constraint từ BE — tra cứu được bằng FQCN và SimpleName */
 export function writeConstraints(constraints: PrimitiveValueConstraint[]): void {
     for (const c of constraints) {
         if (!c.itemCode) {
@@ -73,7 +73,7 @@ export function getConstraintFromContext(primitiveValueName: string): PrimitiveV
     return c ?? null;
 }
 
-/** Gáº¯n global __viewContext (proxy Ä‘á»c/ghi ctx) */
+/** Gắn global __viewContext (proxy đọc/ghi ctx) */
 export function attachGlobalViewContext(): void {
     const w = window as Window & {
         __viewContext?: ViewContextLike;
@@ -91,7 +91,7 @@ export function attachGlobalViewContext(): void {
     });
 }
 
-/** Bá» máº·t global cÃ´ng khai (window.nts.uk â€” Ä‘Æ°á»£c registerNtsUkGlobals tham chiáº¿u. KhÃ´ng Ä‘Æ°á»£c xÃ³a) */
+/** Bề mặt global công khai (window.nts.uk — được registerNtsUkGlobals tham chiếu. Không được xóa) */
 export const common_view_context = {
     attachGlobalViewContext,
     getConstraintFromContext,

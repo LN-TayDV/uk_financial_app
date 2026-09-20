@@ -1,18 +1,18 @@
 /**
- * RÃ ng buá»™c BE â€” map SimpleName â†’ FQCN domain; applyConstraints náº¡p vÃ o view-context.
+ * Ràng buộc BE — map SimpleName → FQCN domain; applyConstraints nạp vào view-context.
  *
  * @example
  * const C = defineConstraints({ RetirementAge: 'application.domain.primitive.RetirementAge' });
  * @Bean({ constraints: C })
- * // Template: constraint="RetirementAge" â€” khÃ´ng cáº§n vm.cst
+ * // Template: constraint="RetirementAge" — không cần vm.cst
  */
 import type { WebAppId } from '../../../../vue-ui/src/request/locator';
 import {loadPrimitiveConstraints} from '../../../../vue-ui/src/request/load-primitive-constraints';
 
-/** SimpleName â†’ Java FQCN (domain PrimitiveValue) */
+/** SimpleName → Java FQCN (domain PrimitiveValue) */
 export type ConstraintMap = Record<string, string>;
 
-/** Káº¿t quáº£ defineConstraints â€” truyá»n vÃ o @Bean constraints */
+/** Kết quả defineConstraints — truyền vào @Bean constraints */
 export type ConstraintsDefShape = {
     readonly fqcn: Record<string, string>;
     readonly fqcnList: readonly string[];
@@ -22,7 +22,7 @@ export type ConstraintsDef<T extends ConstraintMap> = ConstraintsDefShape & {
     readonly [K in keyof T]: K;
 };
 
-/** vm.ts â€” SimpleName â†” domain FQCN */
+/** vm.ts — SimpleName ↔ domain FQCN */
 export function defineConstraints<T extends ConstraintMap>(
     map: T,
 ): ConstraintsDef<T> {
@@ -44,7 +44,7 @@ export type ApplyConstraintsOptions = {
     webAppId?: WebAppId;
 };
 
-/** Load BE primitives vÃ o view-context â€” mount lifecycle gá»i má»™t láº§n */
+/** Load BE primitives vào view-context — mount lifecycle gọi một lần */
 export async function applyConstraints(
     defined: ConstraintsDefShape,
     options?: ApplyConstraintsOptions,
@@ -54,14 +54,14 @@ export async function applyConstraints(
     }
 }
 
-/** @Bean constraints â†’ danh sÃ¡ch FQCN hoáº·c ConstraintsDef */
+/** @Bean constraints → danh sách FQCN hoặc ConstraintsDef */
 export function resolveBeanConstraints(
     bean?: {constraints?: string[] | ConstraintsDefShape},
 ): string[] | ConstraintsDefShape | undefined {
     return bean?.constraints;
 }
 
-/** Chá»‰ ConstraintsDef â€” máº£ng FQCN thuáº§n tráº£ undefined */
+/** Chỉ ConstraintsDef — mảng FQCN thuần trả undefined */
 export function resolveConstraintsDef(
     constraints?: string[] | ConstraintsDefShape,
 ): ConstraintsDefShape | undefined {
@@ -71,7 +71,7 @@ export function resolveConstraintsDef(
     return constraints;
 }
 
-/** @Bean constraints â†’ danh sÃ¡ch FQCN cho loadPrimitiveConstraints */
+/** @Bean constraints → danh sách FQCN cho loadPrimitiveConstraints */
 export function resolveConstraintFqcnList(
     constraints?: string[] | ConstraintsDefShape,
 ): string[] {

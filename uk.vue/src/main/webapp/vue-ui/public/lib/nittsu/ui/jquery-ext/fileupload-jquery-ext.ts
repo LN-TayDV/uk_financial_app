@@ -55,8 +55,8 @@ module nts.uk.ui.jqueryExtentions {
                         }
                     }).fail(function(jqXHR, textStatus, errorThrown) {
                         
-                        // 413ã¯nginxãŒè¿”ã™
-                        // ãŸã ã€Wildflyã«ã‚‚æœ€å¤§å€¤ãŒè¨­å®šã•ã‚Œã¦ã„ã‚‹ã®ã§æ³¨æ„ï¼ˆã“ã¡ã‚‰ã¯ã‚ªãƒ¼ãƒãƒ¼ã™ã‚‹ã¨500ãŒè¿”ã‚‹ï¼‰
+                        // 413はnginxが返す
+                        // ただ、Wildflyにも最大値が設定されているので注意（こちらはオーバーすると500が返る）
                         if (jqXHR.status === 413) {
                             dfd.reject(resource.getMessageObj("Msg_1494"));
                         } else {

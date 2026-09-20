@@ -1,4 +1,4 @@
-/** tgrid unit-test â€Eshared fixtures */
+/** tgrid unit-test  Eshared fixtures */
 import type {TGridOptions} from '../types';
 
 export function baseTGridOptions(overrides: Partial<TGridOptions> = {}): TGridOptions {

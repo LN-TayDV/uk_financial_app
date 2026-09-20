@@ -4,14 +4,14 @@ import {describe, it} from 'node:test';
 import {mountExposeApi} from './dom-harness';
 
 describe('useTGridExposeApi DOM', () => {
-    it('updateCell / cellAt  â€” imperative API', () => {
+    it('updateCell / cellAt  — imperative API', () => {
         const {expose, unmount} = mountExposeApi();
         expose.updateCell('2', 'name', 'Expose Updated');
         assert.equal(expose.cellAt('2', 'name'), 'Expose Updated');
         unmount();
     });
 
-    it('dataSource  â€” return merged rows', () => {
+    it('dataSource  — return merged rows', () => {
         const {expose, unmount} = mountExposeApi();
         const ds = expose.dataSource();
         assert.equal(ds.length, 3);
@@ -33,7 +33,7 @@ describe('useTGridExposeApi DOM', () => {
         unmount();
     });
 
-    it('viewErrors  â€” scrollToRowIndex callback', () => {
+    it('viewErrors  — scrollToRowIndex callback', () => {
         const {expose, scrolled, unmount} = mountExposeApi({
             columns: [{key: 'id'}, {key: 'name', constraint: {required: true}}],
             dataSource: [{id: '1', name: ''}],

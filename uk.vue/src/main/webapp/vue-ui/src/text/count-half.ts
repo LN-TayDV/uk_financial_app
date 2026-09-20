@@ -1,4 +1,4 @@
-/** Tương đương text.ts countHalf */
+﻿/** Tương đương text.ts countHalf */
 
 export function countHalf(text: string): number {
     let count = 0;

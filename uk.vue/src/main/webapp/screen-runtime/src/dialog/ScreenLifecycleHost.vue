@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Modal mÃ n hÃ¬nh phá»¥ â€” ná»‘i lifecycle (@Bean registerScreenView) vá»›i View.
+ * Modal màn hình phụ — nối lifecycle (@Bean registerScreenView) với View.
  * Modal: getModel(screenId) + setupView() trong index.vue; constraints qua buildScreenLifecycle.
  */
 import { getScreenMainLifecycle } from '../mvvm/lifecycle/screen-lifecycle-registry';

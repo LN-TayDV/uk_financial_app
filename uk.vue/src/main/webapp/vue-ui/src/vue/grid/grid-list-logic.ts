@@ -1,5 +1,5 @@
 /**
- * Logic thuáº§n NtsGridList â€” cá»™t, scroll, chá»n hÃ ng (test Ä‘Æ°á»£c khÃ´ng cáº§n DOM)
+ * Logic thuần NtsGridList — cột, scroll, chọn hàng (test được không cần DOM)
  */
 import {
     columnWidthFromLength,
@@ -11,7 +11,7 @@ import type {GridColumn, GridListModelValue, GridRowRecord, GridSelectionId} fro
 
 export const GRID_LIST_CHECKBOX_WIDTH = 40;
 
-/** Cá»™t khÃ´ng thÃªm class text-limited (selector, icon, checkbox) */
+/** Cột không thêm class text-limited (selector, icon, checkbox) */
 export function skipTextLimitedColumn(css: string): boolean {
     return /ui-iggrid-rowselector|nts-listbox-hiring-col-icon|tree-checkbox-col/i.test(css);
 }

@@ -34,7 +34,7 @@ describe('useNtsControlError', () => {
         setErrors(useErrors());
     });
 
-    it('setError â€EthÃªm lá»—i + class error trÃªn wrapper', () => {
+    it('setError  Ethêm lỗi + class error trên wrapper', () => {
         const el = markRaw(createInput());
         const inputRef = ref(el);
         const api = useNtsControlError(inputRef);
@@ -45,7 +45,7 @@ describe('useNtsControlError', () => {
         assert.ok(el.parentElement?.classList.contains('error'));
     });
 
-    it('setError trÃ¹ng â€EkhÃ´ng nhÃ¢n Ä‘Ã´i', () => {
+    it('setError trùng  Ekhông nhân đôi', () => {
         const el = markRaw(createInput());
         const api = useNtsControlError(ref(el));
         api.setError('dup', 'D1');
@@ -53,7 +53,7 @@ describe('useNtsControlError', () => {
         assert.equal(getErrors().errors.value.length, 1);
     });
 
-    it('clearErrors â€Egá»¡ lá»—i vÃ  class error', () => {
+    it('clearErrors  Egỡ lỗi và class error', () => {
         const el = markRaw(createInput());
         const api = useNtsControlError(ref(el));
         api.setError('x', 'X');
@@ -62,7 +62,7 @@ describe('useNtsControlError', () => {
         assert.ok(!el.parentElement?.classList.contains('error'));
     });
 
-    it('clearByCode â€Echá»Egá»¡ code chá»EÄ‘á»‹nh', () => {
+    it('clearByCode  EchềEgỡ code chềEđịnh', () => {
         const el = markRaw(createInput());
         const api = useNtsControlError(ref(el));
         api.setError('a', 'A');

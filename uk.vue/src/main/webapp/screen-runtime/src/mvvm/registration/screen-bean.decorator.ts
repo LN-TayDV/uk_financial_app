@@ -1,11 +1,11 @@
 /**
- * Táº§ng Ä‘Äƒng kÃ½ â€” `@Bean(registration)` gáº¯n metadata lÃªn class ViewModel.
+ * Tầng đăng ký — `@Bean(registration)` gắn metadata lên class ViewModel.
  *
  * Side effect khi evaluate *.vm.ts:
  * [1] registry path/screenId
  * [2] createScreenVm (singleton main / placeholder modal)
- * [3] registerScreenView â€” lifecycle cho modal
- * [4] auto-bootstrap náº¿u lÃ  entry HTML mÃ n chÃ­nh
+ * [3] registerScreenView — lifecycle cho modal
+ * [4] auto-bootstrap nếu là entry HTML màn chính
  */
 import type { Component } from 'vue';
 import type { App } from 'vue';
@@ -37,7 +37,7 @@ export { defineScreenRegistration, isScreenRegistration };
 
 const BEAN_METADATA_KEY = Symbol('screenBeanMetadata');
 
-/** Láº¥y cáº¥u hÃ¬nh @Bean gáº¯n trÃªn class */
+/** Lấy cấu hình @Bean gắn trên class */
 export function getBeanMetadata(ctor: ScreenViewConstructor): ScreenRegistration | undefined {
     return (ctor as any as Record<symbol, ScreenRegistration | undefined>)[BEAN_METADATA_KEY];
 }
@@ -46,10 +46,10 @@ function attachBeanMetadata(BeanClass: ScreenViewConstructor, options: ScreenReg
     (BeanClass as any as Record<symbol, ScreenRegistration>)[BEAN_METADATA_KEY] = options;
     const registration = screenBeanRegistry.register(BeanClass, options);
 
-    // [2] VM sáºµn sÃ ng â€” getModel(screenId) vÃ  bootstrap dÃ¹ng cÃ¹ng instance
+    // [2] VM sẵn sàng — getModel(screenId) và bootstrap dùng cùng instance
     createScreenVm(BeanClass, options);
 
-    // [3] Modal â€” lifecycle theo path; má»Ÿ qua ntsModal, khÃ´ng auto-mount route
+    // [3] Modal — lifecycle theo path; mở qua ntsModal, không auto-mount route
     registerScreenView(options.path, () => resolveScreenViewInstance(BeanClass), {
         constraints: resolveBeanConstraints(options),
         registerOnly: options.registerOnly,
@@ -63,7 +63,7 @@ function attachBeanMetadata(BeanClass: ScreenViewConstructor, options: ScreenReg
 }
 
 /**
- * Class decorator â€” `@Bean(registration)` gáº¯n metadata + bootstrap.
+ * Class decorator — `@Bean(registration)` gắn metadata + bootstrap.
  *
  * @example
  * const FFR003_A = defineScreenRegistration({ path: 'ffr/003/a', layout: { screenTitle: 'FFR 003' } });
@@ -78,7 +78,7 @@ export function Bean(options: ScreenRegistration) {
 }
 
 /**
- * ÄÄƒng kÃ½ ViewModel khÃ´ng dÃ¹ng decorator â€” cÃ¹ng pipeline vá»›i @Bean.
+ * Đăng ký ViewModel không dùng decorator — cùng pipeline với @Bean.
  */
 export function registerScreenModel(
     BeanClass: ScreenViewConstructor,
@@ -88,7 +88,7 @@ export function registerScreenModel(
 }
 
 /**
- * Bean kiá»ƒu hÃ m â€” API hiá»‡n Ä‘áº¡i, khÃ´ng cáº§n decorator.
+ * Bean kiểu hàm — API hiện đại, không cần decorator.
  *
  * @example
  * const ffr003a = defineScreenBean({
@@ -136,7 +136,7 @@ export function defineScreenBean(options: DefineScreenBeanOptions): ScreenBeanHa
     };
 }
 
-/** Khá»Ÿi Ä‘á»™ng ScreenModel cÃ³ @Bean */
+/** Khởi động ScreenModel có @Bean */
 export async function mountBean(
     BeanClass: ScreenViewConstructor,
     rootComponent: Component,
@@ -147,7 +147,7 @@ export async function mountBean(
     }
     if (meta.registerOnly) {
         throw new Error(
-            `[Bean] ${BeanClass.name} is registerOnly â€” use import only; do not call mountBean`,
+            `[Bean] ${BeanClass.name} is registerOnly — use import only; do not call mountBean`,
         );
     }
 
@@ -159,17 +159,17 @@ export async function mountBean(
     });
 }
 
-/** Danh sÃ¡ch Bean Ä‘Ã£ Ä‘Äƒng kÃ½ */
+/** Danh sách Bean đã đăng ký */
 export function listScreenBeans(): ScreenBeanRegistration[] {
     return screenBeanRegistry.list();
 }
 
-/** Láº¥y Ä‘á»‹nh nghÄ©a Bean theo path */
+/** Lấy định nghĩa Bean theo path */
 export function getScreenBean(path: string): ScreenBeanRegistration | undefined {
     return screenBeanRegistry.getByPath(path);
 }
 
-/** Láº¥y Ä‘á»‹nh nghÄ©a Bean tá»« class */
+/** Lấy định nghĩa Bean từ class */
 export function getScreenBeanByClass(
     BeanClass: ScreenViewConstructor,
 ): ScreenBeanRegistration | undefined {

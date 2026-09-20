@@ -122,7 +122,7 @@ function onMonthChange(year: number, month: number, e: Event) {
 </script>
 
 <template>
-    <!-- DateFilter.drawFilterItemList â€Elegacy _tgrid.scss date-filter-tree -->
+    <!-- DateFilter.drawFilterItemList  Elegacy _tgrid.scss date-filter-tree -->
     <div class="filter-list date-filter-tree">
         <div class="filter-item">
             <div class="checkbox-wrapper nts-input style-normal with-text">

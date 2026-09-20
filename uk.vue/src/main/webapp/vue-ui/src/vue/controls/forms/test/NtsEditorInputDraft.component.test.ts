@@ -59,7 +59,7 @@ function mountNumberEditor(options: {
     name?: string;
     constraint?: string;
 }): VueWrapper {
-    const {model, name = 'å¹´åº¦', constraint} = options;
+    const {model, name = '年度', constraint} = options;
     return mount(NtsNumberEditor, {
         attachTo: document.body,
         props: {
@@ -124,12 +124,12 @@ describe('NtsNumberEditor DOM shell', () => {
 
     it('renders the editor wrapper and data-name', async () => {
         const model = ref<number | null>(null);
-        const wrapper = mountNumberEditor({model, name: 'Tuá»•i nghá» hÆ°u'});
+        const wrapper = mountNumberEditor({model, name: 'Tuổi nghề hưu'});
         await nextTick();
 
         assert.equal(wrapper.find('.nts-editor-wrapped.ntsControl').exists(), true);
         assert.equal(wrapper.find('input.nts-editor.nts-input').exists(), true);
-        assert.equal(queryInput(wrapper).dataset.name, 'Tuá»•i nghá» hÆ°u');
+        assert.equal(queryInput(wrapper).dataset.name, 'Tuổi nghề hưu');
 
         wrapper.unmount();
     });
@@ -148,7 +148,7 @@ describe('NtsNumberEditor DOM shell', () => {
         const model = ref<number | null>(2024);
         const wrapper = mount(NtsNumberEditor, {
             attachTo: document.body,
-            props: {modelValue: model.value, name: 'å¹´åº¦'},
+            props: {modelValue: model.value, name: '年度'},
         });
         await nextTick();
 
@@ -176,7 +176,7 @@ describe('NtsNumberEditor DOM input', () => {
 
     it('keeps a non-numeric draft in the DOM without changing the model', async () => {
         const model = ref<number | null>(null);
-        const wrapper = mountNumberEditor({model, name: 'å¹´åº¦'});
+        const wrapper = mountNumberEditor({model, name: '年度'});
         await nextTick();
 
         const input = queryInput(wrapper);
@@ -190,7 +190,7 @@ describe('NtsNumberEditor DOM input', () => {
 
     it('keeps a long non-numeric draft in the DOM', async () => {
         const model = ref<number | null>(null);
-        const wrapper = mountNumberEditor({model, name: 'å¹´åº¦'});
+        const wrapper = mountNumberEditor({model, name: '年度'});
         await nextTick();
 
         const input = queryInput(wrapper);
@@ -204,7 +204,7 @@ describe('NtsNumberEditor DOM input', () => {
 
     it('updates the model after each numeric character', async () => {
         const model = ref<number | null>(null);
-        const wrapper = mountNumberEditor({model, name: 'å¹´åº¦'});
+        const wrapper = mountNumberEditor({model, name: '年度'});
         await nextTick();
 
         const input = queryInput(wrapper);
@@ -227,7 +227,7 @@ describe('NtsNumberEditor DOM input', () => {
         const model = ref<number | null>(null);
         const wrapper = mountNumberEditor({
             model,
-            name: 'å‹¤å‹™çŽ‡',
+            name: '勤務率',
             constraint: 'WorkRate',
         });
         await nextTick();
@@ -246,7 +246,7 @@ describe('NtsNumberEditor DOM input', () => {
 
     it('keeps a non-numeric value after blur', async () => {
         const model = ref<number | null>(null);
-        const wrapper = mountNumberEditor({model, name: 'å¹´åº¦'});
+        const wrapper = mountNumberEditor({model, name: '年度'});
         await nextTick();
 
         const input = queryInput(wrapper);
@@ -262,7 +262,7 @@ describe('NtsNumberEditor DOM input', () => {
 
     it('clears the error class after a valid blur', async () => {
         const model = ref<number | null>(null);
-        const wrapper = mountNumberEditor({model, name: 'å¹´åº¦'});
+        const wrapper = mountNumberEditor({model, name: '年度'});
         await nextTick();
 
         const input = queryInput(wrapper);
@@ -372,7 +372,7 @@ describe('NtsTextEditor DOM input', () => {
         const model = ref('');
         const wrapper = mountTextEditor({
             model,
-            name: 'éƒ¨é–€ã‚³ãƒ¼ãƒ',
+            name: '部門コーチ',
             constraint: 'DepartmentCode',
         });
         await nextTick();
@@ -439,22 +439,22 @@ describe('FFR001 editor DOM', () => {
         const dept = ref('');
 
         const nameWrap = mountTextEditor({model: name, name: 'FFR001_1'});
-        const yearWrap = mountNumberEditor({model: year, name: 'å¹´åº¦', constraint: 'Year'});
+        const yearWrap = mountNumberEditor({model: year, name: '年度', constraint: 'Year'});
         const deptWrap = mountTextEditor({
             model: dept,
-            name: 'éƒ¨é–€ã‚³ãƒ¼ãƒ',
+            name: '部門コーチ',
             constraint: 'DepartmentCode',
         });
         await nextTick();
 
-        await typeChars(nameWrap, 'è©¦');
+        await typeChars(nameWrap, '試');
         await typeChars(yearWrap, 'f');
         await typeChars(deptWrap, 'A');
 
-        assert.equal(queryInput(nameWrap).value, 'è©¦');
+        assert.equal(queryInput(nameWrap).value, '試');
         assert.equal(queryInput(yearWrap).value, 'f');
         assert.equal(queryInput(deptWrap).value, 'A');
-        assert.equal(name.value, 'è©¦');
+        assert.equal(name.value, '試');
         assert.equal(year.value, null);
         assert.equal(dept.value, 'A');
 

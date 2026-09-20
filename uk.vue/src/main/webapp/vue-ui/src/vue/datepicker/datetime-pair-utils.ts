@@ -1,5 +1,5 @@
 /**
- * GhÃ©p / tÃ¡ch ngÃ y-giá» trong editor cáº·p â€” port datetimeeditor-ko.ext
+ * Ghép / tách ngày-giờ trong editor cặp — port datetimeeditor-ko.ext
  */
 import dayjs from 'dayjs';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
@@ -12,7 +12,7 @@ import {
 
 dayjs.extend(customParseFormat);
 
-/** Äá»‹nh dáº¡ng chá»‰ giá» (khÃ´ng ngÃ y) */
+/** Định dạng chỉ giờ (không ngày) */
 const TIME_FORMAT: string = 'H:mm:ss';
 
 const PARSE_DATE_FORMATS = [
@@ -32,17 +32,17 @@ function parseDateTimeValue(value: string): dayjs.Dayjs | null {
     return null;
 }
 
-/** Chuá»—i cÃ³ pháº§n ngÃ y (dáº¥u /) */
+/** Chuỗi có phần ngày (dấu /) */
 export function isExistDate(val: string): boolean {
     return val.indexOf('/') > 0;
 }
 
-/** Chuá»—i cÃ³ pháº§n giá» (dáº¥u :) */
+/** Chuỗi có phần giờ (dấu :) */
 export function isExistTime(val: string): boolean {
     return val.indexOf(':') > 0;
 }
 
-/** Suy Ä‘á»‹nh dáº¡ng dayjs tá»« chuá»—i ngÆ°á»i dÃ¹ng nháº­p */
+/** Suy định dạng dayjs từ chuỗi người dùng nhập */
 export function getDateTimePairFormat(val: string): string {
     const parsed = parseDateTimeValue(val.trim());
     if (!parsed?.isValid()) {
@@ -93,7 +93,7 @@ export function parseTimePart(value: string | null | undefined): string {
     return parsed.isValid() ? parsed.format(TIME_FORMAT) : '';
 }
 
-/** GhÃ©p pháº§n ngÃ y vÃ  giá» thÃ nh má»™t chuá»—i giÃ¡ trá»‹ */
+/** Ghép phần ngày và giờ thành một chuỗi giá trị */
 export function combineDateTime(date: string, time: string): string {
     const d: string = date.trim().replace(/-/g, '/');
     const t: string = time.trim();

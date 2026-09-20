@@ -1,4 +1,4 @@
-/** LÆ°u/khÃ´i phá»¥c localStorage + Promise */
+/** Lưu/khôi phục localStorage + Promise */
 
 const OBJECT_KEY_PREFIX = 'nts.uk.util.objectKey.';
 
@@ -33,7 +33,7 @@ export function restoreByObjectKey<T = any>(key: any): Promise<T | null> {
     return restore(OBJECT_KEY_PREFIX + String(key));
 }
 
-/** Bá» máº·t global cÃ´ng khai (window.nts.uk â€” Ä‘Æ°á»£c registerNtsUkGlobals tham chiáº¿u. KhÃ´ng Ä‘Æ°á»£c xÃ³a) */
+/** Bề mặt global công khai (window.nts.uk — được registerNtsUkGlobals tham chiếu. Không được xóa) */
 export const common_util_storage = {
     remove,
     restore,

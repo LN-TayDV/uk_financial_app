@@ -34,7 +34,7 @@ describe('screen-cache', () => {
         installDom();
     });
 
-    it('ensureScreenStylesOnce â€” åŒä¸€ CSS URL ã¯ 1 link ã®ã¿', () => {
+    it('ensureScreenStylesOnce — 同一 CSS URL は 1 link のみ', () => {
         const url = '/common/screen-runtime/dist/ffr/001/assets/b.css';
         assert.equal(ensureScreenStylesOnce(url), true);
         assert.equal(ensureScreenStylesOnce(url), false);
@@ -42,21 +42,21 @@ describe('screen-cache', () => {
         assert.equal(getScreenCacheStats().styleUrls, 1);
     });
 
-    it('normalizeScreenAssetUrl â€” query/hash ã‚’é™¤åŽ»', () => {
+    it('normalizeScreenAssetUrl — query/hash を除去', () => {
         assert.equal(
             normalizeScreenAssetUrl('/assets/a.css?v=2#x'),
             '/assets/a.css',
         );
     });
 
-    it('cacheScreenVm â€” path æ­£è¦åŒ–ã§ get/set', () => {
+    it('cacheScreenVm — path 正規化で get/set', () => {
         const stub = {} as any;
         cacheScreenVm('ffr/001/b', stub);
         assert.equal(getCachedScreenVm('ffr/001/b'), stub);
         assert.equal(getCachedScreenVm('ffr/001/b/'), stub);
     });
 
-    it('getOrLoadScreenScript â€” åŒä¸€ JS ã¯ loader 1 å›ž', async () => {
+    it('getOrLoadScreenScript — 同一 JS は loader 1 回', async () => {
         let calls = 0;
         const loader = async () => {
             calls += 1;
@@ -72,13 +72,13 @@ describe('screen-cache', () => {
         assert.equal(isScreenScriptLoaded(url), true);
     });
 
-    it('markScreenBeanLoaded â€” bean import æ¸ˆã¿ãƒ•ãƒ©ã‚°', () => {
+    it('markScreenBeanLoaded — bean import 済みフラグ', () => {
         assert.equal(isScreenBeanLoaded('ffr/001/b'), false);
         markScreenBeanLoaded('ffr/001/b');
         assert.equal(isScreenBeanLoaded('ffr/001/b/'), true);
     });
 
-    it('prefetchScreenAssets â€” modulepreload ã‚’ 1 å›žã ã‘æ³¨å…¥', () => {
+    it('prefetchScreenAssets — modulepreload を 1 回だけ注入', () => {
         prefetchScreenAssets({
             js: '/common/screen-runtime/dist/ffr/001/assets/a.js',
             css: '/common/screen-runtime/dist/ffr/001/assets/a.css',
@@ -90,7 +90,7 @@ describe('screen-cache', () => {
         assert.equal(document.querySelectorAll('link[data-screen-asset-css]').length, 1);
     });
 
-    it('clearScreenCache â€” å…¨ã‚¯ãƒªã‚¢', () => {
+    it('clearScreenCache — 全クリア', () => {
         cacheScreenVm('ffr/001/b', {} as any);
         markScreenScriptLoaded('/a.js');
         markScreenBeanLoaded('ffr/001/b');
@@ -103,7 +103,7 @@ describe('screen-cache', () => {
         assert.equal(getCachedScreenVm('ffr/001/b'), undefined);
     });
 
-    it('prefetchScreenAssets â€” registerOnly modal khi includeRegisterOnly', () => {
+    it('prefetchScreenAssets — registerOnly modal khi includeRegisterOnly', () => {
         prefetchScreenAssets(
             {
                 js: '/common/screen-runtime/dist/ffr/001/assets/b.js',

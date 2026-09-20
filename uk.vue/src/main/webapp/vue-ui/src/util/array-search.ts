@@ -1,4 +1,4 @@
-import {flatArray} from './object';
+﻿import {flatArray} from './object';
 
 /** base.web util.searchArray */
 export function searchArray<T extends Record<string, any>>(

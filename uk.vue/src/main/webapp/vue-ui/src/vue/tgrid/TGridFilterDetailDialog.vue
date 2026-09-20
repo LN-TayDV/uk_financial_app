@@ -10,7 +10,7 @@ import type {TGridTemplateApi} from './useTGrid';
 import {forceCloseNtsDatePicker} from './filter-detail-dom';
 import {TGRID_I18N} from './tgrid-i18n';
 
-/** tgrid.ts createFilterDropdown â€EvisibleItemsCount: 7 */
+/** tgrid.ts createFilterDropdown  EvisibleItemsCount: 7 */
 const FILTER_COMBO_VISIBLE_ITEMS = 7;
 
 const props = defineProps<{
@@ -54,12 +54,12 @@ const isDate = computed(() => target.value === 'date');
 const isText = computed(() => target.value === 'text');
 const needsInput = computed(() => !noInputOptions.value.includes(form.value.type));
 
-/** flt.createFilterDropdown â€Esingle / range view toggle */
+/** flt.createFilterDropdown  Esingle / range view toggle */
 const showSinglePanel = computed(() => needsInput.value && !(isBetween.value && !isText.value));
 const showRangePanel = computed(() => needsInput.value && isBetween.value && (isNumber.value || isDate.value));
 const showTimeRangePanel = computed(() => needsInput.value && isBetween.value && isTime.value);
 
-/** DateFilter â€Etype remount datepicker on type change */
+/** DateFilter  Etype remount datepicker on type change */
 const datePickerMountKey = computed(() => `${form.value.type}-${needsInput.value}`);
 
 const numberPlaceholder = TGRID_I18N.numberPlaceholder;
@@ -104,7 +104,7 @@ watch(dateToDisplay, () => {
     form.value.dateTo = normalizeDateKey(dateToDisplay.value) ?? '';
 });
 
-/** TimeFilter â€Ebetween reset values on toggletgrid.ts L12917â€E2923 */
+/** TimeFilter  Ebetween reset values on toggletgrid.ts L12917 E2923 */
 watch(
     () => form.value.type,
     (next, prev) => {
@@ -122,7 +122,7 @@ function onFilterTypeChange(code: any) {
     form.value.type = String(code ?? defaultType(target.value));
 }
 
-/** createFilterDropdown â€Emousedown: close DatePicker before Combo interaction */
+/** createFilterDropdown  Emousedown: close DatePicker before Combo interaction */
 function onFilterTypeHostMousedown() {
     forceCloseNtsDatePicker(dialogScope());
 }
@@ -170,7 +170,7 @@ function onKeydownEscape(e: KeyboardEvent) {
 </script>
 
 <template>
-    <!-- flt.openFilterDetailDialog â€Ents-dialog + legacy DOM structure -->
+    <!-- flt.openFilterDetailDialog  Ents-dialog + legacy DOM structure -->
     <NtsDialog
         ref="ntsDialogRef"
         :close-on-overlay-click="true"
@@ -255,7 +255,7 @@ function onKeydownEscape(e: KeyboardEvent) {
                 </template>
             </div>
 
-            <!-- NumberFilter / DateFilter.createFilterInputs â€Erange -->
+            <!-- NumberFilter / DateFilter.createFilterInputs  Erange -->
             <div v-if="showRangePanel" class="filter-range-input">
                 <div class="filter-range-item">
                     <label>{{ TGRID_I18N.value }}</label>

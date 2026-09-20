@@ -1,5 +1,5 @@
 /**
- * Vue helper â€” re-fit form label column on mount / DOM / locale-driven text changes.
+ * Vue helper — re-fit form label column on mount / DOM / locale-driven text changes.
  */
 import {
     nextTick,

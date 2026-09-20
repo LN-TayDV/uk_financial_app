@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-/** Báº£ng lá»—i (#error-board) â€” port dialog-ko-ext ntsErrorDialog */
+/** Bảng lỗi (#error-board) — port dialog-ko-ext ntsErrorDialog */
 import {computed, toValue} from 'vue';
 import NtsDialog from './NtsDialog.vue';
 import {focusErrorControl, focusGridCellError, isGridCellError} from '../errors/error-focus';
@@ -12,13 +12,13 @@ defineOptions({name: 'NtsErrorDialog'});
 const props = defineProps<{
     modelValue?: boolean;
     errors?: ErrorListItemExt[];
-    /** panel â€” lá»›p con trong modal cha (z-index cao hÆ¡n ná»™i dung modal) */
+    /** panel — lớp con trong modal cha (z-index cao hơn nội dung modal) */
     compose?: 'layer' | 'panel';
 }>();
 
 const emit = defineEmits<{ 'update:modelValue': [open: boolean] }>();
 
-/** ScreenModel bind Ref â€” unwrap Ä‘á»ƒ NtsDialog / v-for nháº­n giÃ¡ trá»‹ thuáº§n */
+/** ScreenModel bind Ref — unwrap để NtsDialog / v-for nhận giá trị thuần */
 const dialogOpen = computed({
     get: () => Boolean(toValue(props.modelValue)),
     set: (open: boolean) => emit('update:modelValue', open),
@@ -48,7 +48,7 @@ const errorCodeForRow = (err: ErrorListItemExt): string => {
     return err.errorCode ?? (typeof legacyCode === 'string' ? legacyCode : '');
 };
 
-/** Click dÃ²ng lá»—i â€” focus control hoáº·c Ã´ grid (giá»¯ dialog má»Ÿ) */
+/** Click dòng lỗi — focus control hoặc ô grid (giữ dialog mở) */
 const onErrorRowClick = (err: ErrorListItemExt) => {
     if (isGridCellError(err)) {
         focusGridCellError(err);

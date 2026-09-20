@@ -9,9 +9,9 @@ function unwrapI18nInput(text: I18nInput): string {
 }
 
 /**
- * Láº¥y message vá»›i params (tÆ°Æ¡ng Ä‘Æ°Æ¡ng i18n-ko-ext)
- * @param messageId - Key cá»§a message
- * @param params - CÃ¡c tham sá»‘ Ä‘á»ƒ interpolate vÃ o message
+ * Lấy message với params (tương đương i18n-ko-ext)
+ * @param messageId - Key của message
+ * @param params - Các tham số để interpolate vào message
  */
 export function getMessage(messageId: string, params?: unknown[]): string {
     try {
@@ -22,9 +22,9 @@ export function getMessage(messageId: string, params?: unknown[]): string {
 }
 
 /**
- * Láº¥y text tá»« i18n resource
- * @param messageId - Key cá»§a message
- * @param params - CÃ¡c tham sá»‘ Ä‘á»ƒ interpolate vÃ o message
+ * Lấy text từ i18n resource
+ * @param messageId - Key của message
+ * @param params - Các tham số để interpolate vào message
  */
 export function i18n(messageId: string, ...params: unknown[]): string {
     if (params.length === 0) {

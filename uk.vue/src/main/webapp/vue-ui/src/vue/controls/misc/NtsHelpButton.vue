@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 /**
- * Nï¿½t tr? giï¿½p popup ? port helpbutton-ko-ext (logic gi?ng KO)
+ * N�t tr? gi�p popup ? port helpbutton-ko-ext (logic gi?ng KO)
  */
 import {computed, getCurrentInstance, nextTick, onMounted, onUnmounted, ref, watch} from 'vue';
 import {getMessage} from '../../composables/useI18n';
@@ -37,7 +37,7 @@ const contentRef = ref<HTMLElement | null>(null);
 
 const instance = getCurrentInstance();
 
-/** Cï¿½ bind prop tr?n vnode (t??ng ï¿½??ng KO _.has) */
+/** C� bind prop tr?n vnode (t??ng �??ng KO _.has) */
 const bindingHas = (key: string) => {
     const vnodeProps = instance?.vnode.props ?? {};
     return key in vnodeProps;
@@ -94,7 +94,7 @@ const layoutPopup = async () => {
     );
 };
 
-/** Click trigger ? ï¿½ang m? th? ï¿½ï¿½ng, khï¿½ng th? m? v? cï¿½n v? trï¿½ */
+/** Click trigger ? �ang m? th? ��ng, kh�ng th? m? v? c�n v? tr� */
 const onTriggerClick = async () => {
     if (!props.enable) return;
     if (open.value) {
@@ -106,12 +106,12 @@ const onTriggerClick = async () => {
     await layoutPopup();
 };
 
-/** R?i chu?t kh?i trigger ? ï¿½ï¿½ng popup */
+/** R?i chu?t kh?i trigger ? ��ng popup */
 const onTriggerMouseLeave = () => {
     if (open.value) open.value = false;
 };
 
-/** Click ngo?i container ? ï¿½ï¿½ng popup */
+/** Click ngo?i container ? ��ng popup */
 const onHtmlClick = (event: MouseEvent) => {
     const container = containerRef.value;
     if (!container) return;
@@ -119,7 +119,7 @@ const onHtmlClick = (event: MouseEvent) => {
     open.value = false;
 };
 
-/** G?n n?i dung #popUpId cï¿½ s?n v?o popup */
+/** G?n n?i dung #popUpId c� s?n v?o popup */
 const mountPopUpContent = () => {
     if (!bindingHas('popUpId') || !props.popUpId) return;
     const popup = popupRef.value;

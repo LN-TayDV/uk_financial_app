@@ -1,9 +1,9 @@
 /**
- * Overlay loading toÃ n viewport â€” port tá»‘i thiá»ƒu `nts.uk.ui.block`
+ * Overlay loading toàn viewport — port tối thiểu `nts.uk.ui.block`
  * (`grayout` / `invisible` / `clear`).
  *
- * Stack/ref-count: hide chá»‰ khi stack rá»—ng (soft-nav + ajax lá»“ng nhau).
- * z-index trÃªn content/header, dÆ°á»›i `.nts-dialog-layer` / `.nts-modal-layer`.
+ * Stack/ref-count: hide chỉ khi stack rỗng (soft-nav + ajax lồng nhau).
+ * z-index trên content/header, dưới `.nts-dialog-layer` / `.nts-modal-layer`.
  */
 export const SCREEN_LOADING_ROOT_ID = 'uk-screen-loading';
 
@@ -116,17 +116,17 @@ function pop(): void {
     syncDom();
 }
 
-/** Overlay + spinner (tÆ°Æ¡ng Ä‘Æ°Æ¡ng `nts.uk.ui.block.grayout`) */
+/** Overlay + spinner (tương đương `nts.uk.ui.block.grayout`) */
 export function showScreenLoading(): void {
     push('grayout');
 }
 
-/** Overlay trong suá»‘t, cháº·n pointer (tÆ°Æ¡ng Ä‘Æ°Æ¡ng `block.invisible`) */
+/** Overlay trong suốt, chặn pointer (tương đương `block.invisible`) */
 export function invisibleScreenLoading(): void {
     push('invisible');
 }
 
-/** Giáº£m stack 1; gá»¡ overlay khi count = 0 (tÆ°Æ¡ng Ä‘Æ°Æ¡ng `block.clear`) */
+/** Giảm stack 1; gỡ overlay khi count = 0 (tương đương `block.clear`) */
 export function hideScreenLoading(): void {
     pop();
 }
@@ -146,7 +146,7 @@ export async function withScreenLoading<T>(
         if (timeoutMs > 0) {
             watchdog = setTimeout(() => {
                 if (isScreenLoadingActive()) {
-                    console.warn(`[screen-loading] timeout ${timeoutMs}ms â€” clear overlay`);
+                    console.warn(`[screen-loading] timeout ${timeoutMs}ms — clear overlay`);
                     resetScreenLoading();
                 }
             }, timeoutMs);
@@ -170,7 +170,7 @@ export function getScreenLoadingCount(): number {
     return stack.length;
 }
 
-/** Test / HMR â€” gá»¡ overlay dÃ¹ stack lá»‡ch */
+/** Test / HMR — gỡ overlay dù stack lệch */
 export function resetScreenLoading(): void {
     stack.length = 0;
     syncDom();

@@ -25,13 +25,13 @@ class MainA {
     destroy() {}
 }
 
-describe('modal screen VM â€” recreate / release', () => {
+describe('modal screen VM — recreate / release', () => {
     beforeEach(() => {
         clearScreenBeanRegistry();
         clearScreenVmRegistry();
     });
 
-    it('recreateScreenVm â€” instance má»›i má»—i láº§n prepare', () => {
+    it('recreateScreenVm — instance mới mỗi lần prepare', () => {
         screenBeanRegistry.register(ModalB as ScreenViewConstructor, {
             path: 'ffr/001/b',
             registerOnly: true,
@@ -56,7 +56,7 @@ describe('modal screen VM â€” recreate / release', () => {
         assert.throws(() => getModel('FFR001_B'), /not registered/);
     });
 
-    it('releaseScreenVmByPath â€” xÃ³a registry vÃ  WeakMap', () => {
+    it('releaseScreenVmByPath — xóa registry và WeakMap', () => {
         screenBeanRegistry.register(ModalB as ScreenViewConstructor, {
             path: 'ffr/001/b',
             registerOnly: true,
@@ -74,7 +74,7 @@ describe('modal screen VM â€” recreate / release', () => {
         assert.notEqual(first, second);
     });
 
-    it('releaseScreenVmByPath â€” bá» qua main screen', () => {
+    it('releaseScreenVmByPath — bỏ qua main screen', () => {
         screenBeanRegistry.register(MainA as ScreenViewConstructor, {
             path: 'demo/001/a',
             screenId: 'DEMO001_A',
@@ -88,7 +88,7 @@ describe('modal screen VM â€” recreate / release', () => {
         assert.ok(getModel('DEMO001_A'));
     });
 
-    it('recreateScreenVm â€” direct API', () => {
+    it('recreateScreenVm — direct API', () => {
         const options = { path: 'ffr/001/b', registerOnly: true, screenId: 'FFR001_B' };
         screenBeanRegistry.register(ModalB as ScreenViewConstructor, options);
         const a = recreateScreenVm(ModalB as ScreenViewConstructor, options);

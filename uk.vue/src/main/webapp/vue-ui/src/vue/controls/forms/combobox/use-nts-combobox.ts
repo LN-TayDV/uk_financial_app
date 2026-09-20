@@ -1,5 +1,5 @@
 /**
- * Composable NtsComboBox â€” má»Ÿ/Ä‘Ã³ng, lá»c, vá»‹ trÃ­ dropdown, phÃ­m táº¯t
+ * Composable NtsComboBox — mở/đóng, lọc, vị trí dropdown, phím tắt
  */
 import {computed, nextTick, onMounted, onUnmounted, ref, watch} from 'vue';
 

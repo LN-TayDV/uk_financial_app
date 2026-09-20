@@ -1,5 +1,5 @@
 /**
- * Logic thuáº§n NtsComboBox â€” cá»™t, lá»c, kÃ­ch thÆ°á»›c dropdown (test Ä‘Æ°á»£c khÃ´ng cáº§n DOM)
+ * Logic thuần NtsComboBox — cột, lọc, kích thước dropdown (test được không cần DOM)
  */
 import {countHalf} from '@/text/count-half';
 

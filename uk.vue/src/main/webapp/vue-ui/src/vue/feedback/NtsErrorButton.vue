@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-/** c-error â€Eã‚¨ãƒ©ãƒ¼æ™‚è¡¨ç¤ºã€click ã§æ‰€å±žç”»é¢ã® error dialog ã‚’é–‹ãE*/
+/** c-error  Eエラー時表示、click で所属画面の error dialog を開ぁE*/
 import {computed, inject} from 'vue';
 import {useI18nText} from '../composables/useI18n';
 import {viLocale} from '@/locale/vi';
@@ -15,7 +15,7 @@ import {getErrors} from '../errors/useErrors';
 defineOptions({name: 'NtsErrorButton'});
 
 const props = defineProps<{
-    /** inject ã‚ˆã‚Šå„ªå…Eâ€Edialog footer ç­‰ã§æ˜Žç¤ºæŒEï¿½ï¿½E*/
+    /** inject より優允E Edialog footer 等で明示持E��E*/
     scope?: ErrorScope;
 }>();
 

@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 /**
  * widget-title classic (pattern KTG / sample ccg-widget-1)
- * Portal cpg-000-* dÃ¹ng widget-header-title á»Ecomponent riÃªng
+ * Portal cpg-000-* dùng widget-header-title ềEcomponent riêng
  */
 defineOptions({name: 'NtsWidgetTitle'});
 

@@ -21,7 +21,7 @@ describe('toTGridOptions', () => {
         assert.notEqual(out.dataSource, [{code: '1', name: 'A'}]);
     });
 
-    it('showHeaderCheckbox â†Eattach checkbox', () => {
+    it('showHeaderCheckbox ↁEattach checkbox', () => {
         const out = toTGridOptions({
             primaryKey: 'id',
             columns: [{key: 'sel', showHeaderCheckbox: true}],

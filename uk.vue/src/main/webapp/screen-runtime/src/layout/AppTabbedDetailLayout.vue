@@ -1,4 +1,4 @@
-<script lang="ts" setup>
+﻿<script lang="ts" setup>
 /**
  * Tabbed record detail — header + tab rail + scroll body (account / customer sections)
  */

@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 /**
  * editor-ko-ext ntsTimeWithDayEditor
- * Sá»EngÃ y + giá»EphÃºt (Ä‘Æ¡n vá»EphÃºt)
+ * SềEngày + giềEphút (đơn vềEphút)
  */
 import {computed} from 'vue';
 import {viLocale} from '@/locale/vi';
@@ -45,7 +45,7 @@ const setTotal = (d: number, h: number, m: number) => {
 
 const onInput = (e: Event) => {
     const raw = (e.target as HTMLInputElement).value.trim();
-    const dayMatch = raw.match(/^(\d+)\s*ngÃ y\s*(\d{1,2}):(\d{2})$/i);
+    const dayMatch = raw.match(/^(\d+)\s*ngày\s*(\d{1,2}):(\d{2})$/i);
     const timeMatch = raw.match(/^(\d{1,2}):(\d{2})$/);
     if (dayMatch) {
         setTotal(Number(dayMatch[1]), Number(dayMatch[2]), Number(dayMatch[3]));

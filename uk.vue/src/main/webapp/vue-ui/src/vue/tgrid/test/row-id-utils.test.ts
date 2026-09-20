@@ -43,13 +43,13 @@ describe('shouldUseNumericRowId', () => {
 });
 
 describe('normalizeUpdatedRowId', () => {
-    it('numeric primary key  â€” return rowId via parseFloat', () => {
+    it('numeric primary key  — return rowId via parseFloat', () => {
         const opts = baseTGridOptions({primaryKeyDataType: 'number'});
         assert.equal(normalizeUpdatedRowId('42', opts), 42);
         assert.equal(normalizeUpdatedRowId('3.14', opts), 3.14);
     });
 
-    it('string PK column  â€” idKey return as-is', () => {
+    it('string PK column  — idKey return as-is', () => {
         assert.equal(normalizeUpdatedRowId('row-1', baseTGridOptions()), 'row-1');
     });
 

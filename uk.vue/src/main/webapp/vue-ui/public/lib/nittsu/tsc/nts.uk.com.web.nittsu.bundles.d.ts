@@ -164,11 +164,11 @@ declare module nts.uk {
     var localStorage: WebStorageWrapper;
     module characteristics {
         const LoginMode: {
-            /** é€šå¸¸ãƒ­ã‚°ã‚¤ãƒ³ãƒšãƒ¼ã‚¸ã‹ã‚‰ã®ãƒ­ã‚°ã‚¤ãƒ³ */
+            /** 通常ログインページからのログイン */
             readonly NORMAL: "normal";
             /** WindowsLogOn */
             readonly ADSSO: "adsso";
-            /** è‡ªå‹•SAMLèªè¨¼ */
+            /** 自動SAML認証 */
             readonly AUTO_SAML: "autoSaml";
         };
     }

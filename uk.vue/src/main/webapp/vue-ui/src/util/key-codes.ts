@@ -1,4 +1,4 @@
-/** Hằng key code (tương đương base.web lib/nittsu/util.ts) */
+﻿/** Hằng key code (tương đương base.web lib/nittsu/util.ts) */
 export const KeyCodes = {
     Tab: 9,
     Enter: 13,

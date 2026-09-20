@@ -1,5 +1,5 @@
 /**
- * lightweight DOM mock â€EuseTGrid standalone (VertWheel
+ * lightweight DOM mock  EuseTGrid standalone (VertWheel
  */
 export class MockElement {
     tagName: string;

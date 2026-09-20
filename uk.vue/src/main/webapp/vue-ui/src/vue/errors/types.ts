@@ -1,10 +1,10 @@
-/** base.web ui/errors.ts â€EÄ‘á»‹nh nghÄ©a kiá»ƒu (cho Vue) */
+/** base.web ui/errors.ts  Eđịnh nghĩa kiểu (cho Vue) */
 
 export interface ErrorListItem {
     errorCode: string;
     messageText?: string;
     message?: any;
-    /** getMessage ç”¨ â€EDateRange ç­E{0},{1} è¤E•°ãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿ */
+    /** getMessage 用  EDateRange 筁E{0},{1} 褁E��パラメータ */
     messageParams?: unknown[];
     location?: string;
     tab?: string;

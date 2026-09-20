@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 /**
- * Xem trÆ°á»›c PDF â€” port pdf-preview-jquery-ext (tÆ°Æ¡ng Ä‘Æ°Æ¡ng base.web ntsPdfPreview)
+ * Xem trước PDF — port pdf-preview-jquery-ext (tương đương base.web ntsPdfPreview)
  */
 import {computed, nextTick, onBeforeUnmount, onMounted, ref, watch} from 'vue';
 import {

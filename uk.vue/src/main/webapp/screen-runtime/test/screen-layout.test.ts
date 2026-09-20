@@ -8,27 +8,27 @@ import {resolveBeanLayout} from '../src/mvvm/registration/screen-bean.resolve';
 const runtimeRoot = path.join(__dirname, '..');
 const screenLayoutVue = path.join(runtimeRoot, 'src/layout/ScreenLayout.vue');
 
-describe('resolveBeanLayout â€” showErrorButton', () => {
-    it('layout=false â€” shell ç„¡åŠ¹', () => {
+describe('resolveBeanLayout — showErrorButton', () => {
+    it('layout=false — shell 無効', () => {
         assert.equal(resolveBeanLayout({shell: false}), false);
     });
 
-    it('showErrorButton æ˜Žç¤º â€” layout ã«åæ˜ ', () => {
+    it('showErrorButton 明示 — layout に反映', () => {
         assert.deepEqual(
             resolveBeanLayout({showErrorButton: false}),
             {showErrorButton: false},
         );
     });
 
-    it('screenTitle ã®ã¿ â€” showErrorButton çœç•¥ï¼ˆScreenLayout default trueï¼‰', () => {
-        assert.deepEqual(resolveBeanLayout({title: 'FFR 001 â€” A'}), {
-            screenTitle: 'FFR 001 â€” A',
+    it('screenTitle のみ — showErrorButton 省略（ScreenLayout default true）', () => {
+        assert.deepEqual(resolveBeanLayout({title: 'FFR 001 — A'}), {
+            screenTitle: 'FFR 001 — A',
         });
     });
 });
 
-describe('ScreenLayout.vue â€” error popup shell', () => {
-    it('toolbar ãªã— â€” functions-area è¡Œ + c-errorï¼ˆheader ç›´ä¸‹ Teleport ãªã—ï¼‰', () => {
+describe('ScreenLayout.vue — error popup shell', () => {
+    it('toolbar なし — functions-area 行 + c-error（header 直下 Teleport なし）', () => {
         const src = fs.readFileSync(screenLayoutVue, 'utf8');
         assert.match(src, /showTopFunctionBar/);
         assert.match(src, /showErrorInTopFunctionBar/);
@@ -36,18 +36,18 @@ describe('ScreenLayout.vue â€” error popup shell', () => {
         assert.doesNotMatch(src, /Teleport[\s\S]*to="body"[\s\S]*NtsErrorButton/);
     });
 
-    it('footer ã®ã¿ â€” error ã¯ footer function area', () => {
+    it('footer のみ — error は footer function area', () => {
         const src = fs.readFileSync(screenLayoutVue, 'utf8');
         assert.match(src, /showErrorInFooterFunctionBar/);
         assert.match(src, /!!slots\.footer && !slots\.toolbar/);
     });
 
-    it('toolbar ã‚ã‚Š â€” error-only ui-function-bar ã‚’äºŒé‡ã«ã—ãªã„', () => {
+    it('toolbar あり — error-only ui-function-bar を二重にしない', () => {
         const src = fs.readFileSync(screenLayoutVue, 'utf8');
         assert.doesNotMatch(src, /ui-function-bar[\s\S]{0,120}v-if="showErrorButton && !\$slots\.toolbar"/);
     });
 
-    it('ãƒ¢ãƒ¼ãƒ€ãƒ«è¡¨ç¤ºä¸­ â€” è¦ª / å­ã§ error dialog ã‚’åˆ†é›¢', () => {
+    it('モーダル表示中 — 親 / 子で error dialog を分離', () => {
         const src = fs.readFileSync(screenLayoutVue, 'utf8');
         assert.match(src, /ERROR_SCOPE_KEY/);
         assert.match(src, /getParentDisplayErrors/);
@@ -56,10 +56,10 @@ describe('ScreenLayout.vue â€” error popup shell', () => {
     });
 });
 
-describe('ScreenDialog.vue â€” modal error scope', () => {
+describe('ScreenDialog.vue — modal error scope', () => {
     const screenDialogVue = path.join(runtimeRoot, 'src/dialog/ScreenDialog.vue');
 
-    it('open watch â€” beginModalErrors ã‚’åˆå›ž mount ã‹ã‚‰å®Ÿè¡Œ', () => {
+    it('open watch — beginModalErrors を初回 mount から実行', () => {
         const src = fs.readFileSync(screenDialogVue, 'utf8');
         assert.match(src, /beginScreenModalErrors\(\)/);
         assert.match(src, /\{ immediate: true \}/);

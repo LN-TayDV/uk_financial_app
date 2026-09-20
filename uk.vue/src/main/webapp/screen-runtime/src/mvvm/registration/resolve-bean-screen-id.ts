@@ -2,8 +2,8 @@ import type { ScreenRegistration } from './screen-bean.types';
 import { screenRoutingCatalog } from '../../url/screen-routing-catalog';
 
 /**
- * @Bean â€” screenId tá»« registration hoáº·c screenRoutingCatalog (sync @Bean).
- * KhÃ´ng suy path string táº¡i runtime â€” logic Ä‘Ã³ chá»‰ á»Ÿ build/codegen.
+ * @Bean — screenId từ registration hoặc screenRoutingCatalog (sync @Bean).
+ * Không suy path string tại runtime — logic đó chỉ ở build/codegen.
  */
 export function resolveBeanScreenId(options: ScreenRegistration): string {
     const explicit = options.screenId?.trim();
@@ -15,6 +15,6 @@ export function resolveBeanScreenId(options: ScreenRegistration): string {
         return fromCatalog;
     }
     throw new Error(
-        `[Bean] path "${options.path}" chÆ°a cÃ³ trong routing catalog â€” cháº¡y: npm run uk -- sync`,
+        `[Bean] path "${options.path}" chưa có trong routing catalog — chạy: npm run uk -- sync`,
     );
 }

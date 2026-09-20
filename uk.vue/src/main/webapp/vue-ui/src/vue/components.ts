@@ -1,4 +1,4 @@
-/** UK Vue ﾆ坦ﾆ停愴竹?Eﾆ値ﾆ停愴蛋E?Ebarrel?E?Eegistry 窶堋ｪ窶儕ﾋ�ﾃｪﾆ箪ﾂーﾆ湛?E?E*/
+/** UK Vue コンポ?EネンチE?Ebarrel?E?Eegistry が単一ソース?E?E*/
 export {
     vueComponents,
     componentRegistry,

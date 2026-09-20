@@ -1,12 +1,12 @@
 /**
- * datepicker-ko-ext init â€” giáº£i dateFormat / type / ISOFormat
+ * datepicker-ko-ext init — giải dateFormat / type / ISOFormat
  */
 import {getISOFormat} from '@/time/format-basic';
 import {viLocale} from '@/locale/vi';
 
-/** Hiá»ƒn thá»‹ ngÆ°á»i Viá»‡t â€” input / calendar */
+/** Hiển thị người Việt — input / calendar */
 export const VI_DATE_DISPLAY_FORMAT = viLocale.time.displayDate;
-/** LÆ°u model / API â€” tÆ°Æ¡ng thÃ­ch legacy */
+/** Lưu model / API — tương thích legacy */
 export const VI_DATE_VALUE_FORMAT = viLocale.time.valueDate;
 export const VI_YEAR_MONTH_DISPLAY_FORMAT = viLocale.time.displayYearMonth;
 export const VI_YEAR_MONTH_VALUE_FORMAT = viLocale.time.valueYearMonth;

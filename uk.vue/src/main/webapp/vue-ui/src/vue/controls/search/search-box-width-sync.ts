@@ -1,11 +1,11 @@
 /**
- * Äá»“ng bá»™ chiá»u rá»™ng NtsSearchBox theo Ä‘á»‘i tÆ°á»£ng comId (Tree / GridList / ListBox)
+ * Đồng bộ chiều rộng NtsSearchBox theo đối tượng comId (Tree / GridList / ListBox)
  */
 import {onBeforeUnmount, onMounted, type Ref, watch} from 'vue';
 
 export const SEARCH_TREE_MIN_WIDTH_PX = 280;
 
-/** TÃ¬m khung hiá»ƒn thá»‹ thá»±c cá»§a Ä‘á»‘i tÆ°á»£ng tÃ¬m kiáº¿m */
+/** Tìm khung hiển thị thực của đối tượng tìm kiếm */
 export function resolveSearchTargetShell(target: HTMLElement): HTMLElement {
     if (target.classList.contains('ig-tree-background')) {
         return target;
@@ -38,7 +38,7 @@ export function resolveSearchTargetShell(target: HTMLElement): HTMLElement {
     return target;
 }
 
-/** Äo chiá»u rá»™ng khung â€” Tree cÃ³ thá»ƒ khÃ³a bá»Ÿi gtt-tree-has-width */
+/** Đo chiều rộng khung — Tree có thể khóa bởi gtt-tree-has-width */
 export function measureSearchTargetWidth(shell: HTMLElement): number {
     if (shell.classList.contains('ig-tree-background') && shell.classList.contains('gtt-tree-has-width')) {
         const locked = shell.offsetWidth;

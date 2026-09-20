@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 /**
- * Resizable split pane â€” VS Code / Figma style dual panels
+ * Resizable split pane — VS Code / Figma style dual panels
  */
 import {computed, ref} from 'vue';
 import type {SplitDirection} from './useSplitResize';

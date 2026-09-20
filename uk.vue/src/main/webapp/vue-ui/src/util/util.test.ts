@@ -14,16 +14,16 @@ describe('searchArray', () => {
         {code: 'B02', name: 'Beta'},
     ];
 
-    it('tÃ¬m kiáº¿m chá»©a chuá»—i con', () => {
+    it('tìm kiếm chứa chuỗi con', () => {
         assert.equal(searchArray(data, 'alp', ['name']).length, 1);
         assert.equal(searchArray(data, 'alp', ['name'])[0]!.code, 'A01');
     });
 
-    it('term rá»—ng â€” tráº£ vá» táº¥t cáº£', () => {
+    it('term rỗng — trả về tất cả', () => {
         assert.equal(searchArray(data, '', ['name']).length, 2);
     });
 
-    it('cÃ¢y cÃ³ node con', () => {
+    it('cây có node con', () => {
         const tree = [{code: 'p', name: 'Parent', children: [{code: 'c', name: 'Child'}]}];
         const found = searchArray(tree as Record<string, any>[], 'child', ['name'], 'children');
         assert.equal(found.length, 1);
@@ -34,15 +34,15 @@ describe('searchArray', () => {
 describe('nextSelectionSearch', () => {
     const arr = [{id: 1}, {id: 2}, {id: 3}];
 
-    it('pháº§n tá»­ káº¿ tiáº¿p', () => {
+    it('phần tử kế tiếp', () => {
         assert.equal(nextSelectionSearch(1, arr, 'id'), 2);
     });
 
-    it('cuá»‘i danh sÃ¡ch â€” quay vá» Ä‘áº§u', () => {
+    it('cuối danh sách — quay về đầu', () => {
         assert.equal(nextSelectionSearch(3, arr, 'id'), 1);
     });
 
-    it('chÆ°a chá»n â€” láº¥y pháº§n tá»­ Ä‘áº§u', () => {
+    it('chưa chọn — lấy phần tử đầu', () => {
         assert.equal(nextSelectionSearch(null, arr, 'id'), 1);
     });
 });
@@ -57,7 +57,7 @@ describe('util helpers', () => {
 });
 
 describe('isNullOrEmpty (object)', () => {
-    it('null / undefined / rá»—ng', () => {
+    it('null / undefined / rỗng', () => {
         assert.equal(isNullOrEmpty(null), true);
         assert.equal(isNullOrEmpty(''), true);
         assert.equal(isNullOrEmpty(0), false);
@@ -65,24 +65,24 @@ describe('isNullOrEmpty (object)', () => {
 });
 
 describe('compare / deepEqual', () => {
-    it('so sÃ¡nh object nÃ´ng', () => {
+    it('so sánh object nông', () => {
         assert.equal(compare({a: 1, b: 2}, {a: 1, b: 2}), true);
         assert.equal(compare({a: 1}, {a: 2}), false);
     });
 
-    it('deepEqual lá»“ng nhau', () => {
+    it('deepEqual lồng nhau', () => {
         assert.equal(deepEqual({x: {y: [1]}}, {x: {y: [1]}}), true);
         assert.equal(deepEqual({x: {y: [1]}}, {x: {y: [2]}}), false);
     });
 
-    it('deepEqual máº£ng', () => {
+    it('deepEqual mảng', () => {
         assert.equal(deepEqual([1, 2], [1, 2]), true);
         assert.equal(deepEqual([1], [1, 2]), false);
     });
 });
 
 describe('findIndex', () => {
-    it('tÃ¬m theo khÃ³a', () => {
+    it('tìm theo khóa', () => {
         const arr = [{id: 'a'}, {id: 'b'}];
         assert.equal(findIndex(arr, 'b', 'id'), 1);
         assert.equal(findIndex(arr, 'z', 'id'), -1);
@@ -90,7 +90,7 @@ describe('findIndex', () => {
 });
 
 describe('visitDfs / flatArray', () => {
-    it('lÃ m pháº³ng cÃ¢y', () => {
+    it('làm phẳng cây', () => {
         const tree = [
             {id: 'root', children: [{id: 'c1', children: []}, {id: 'c2', children: []}]},
         ];
@@ -99,7 +99,7 @@ describe('visitDfs / flatArray', () => {
         assert.equal(flat.map((n) => n.id).join(','), 'root,c1,c2');
     });
 
-    it('visitDfs â€” duyá»‡t má»i node', () => {
+    it('visitDfs — duyệt mọi node', () => {
         const visited: string[] = [];
         visitDfs({id: 'a', children: [{id: 'b', children: []}]}, (n) => visited.push(n.id), 'children');
         assert.deepEqual(visited, ['a', 'b']);
@@ -107,13 +107,13 @@ describe('visitDfs / flatArray', () => {
 });
 
 describe('KeyCodes', () => {
-    it('háº±ng sá»‘ phÃ­m chÃ­nh', () => {
+    it('hằng số phím chính', () => {
         assert.equal(KeyCodes.Enter, 13);
         assert.equal(KeyCodes.Tab, 9);
         assert.equal(KeyCodes.Ctrl, 17);
     });
 
-    it('NotValueKeys cÃ³ Tab', () => {
+    it('NotValueKeys có Tab', () => {
         assert.equal(KeyCodes.NotValueKeys.includes(9), true);
     });
 });

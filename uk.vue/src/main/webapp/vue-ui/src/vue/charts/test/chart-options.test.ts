@@ -1,5 +1,5 @@
 /**
- * R-compose-04 â€” createChartOptions ã¯è»¸ãƒ©ãƒ™ãƒ«ãŒåˆ‡ã‚Œãªã„ grid ã‚’ä¿è¨¼ã™ã‚‹ã€‚
+ * R-compose-04 — createChartOptions は軸ラベルが切れない grid を保証する。
  */
 import assert from 'node:assert/strict';
 import {describe, it} from 'node:test';
@@ -13,8 +13,8 @@ function gridOf(option: Record<string, unknown>): Grid {
     return option.grid as Grid;
 }
 
-describe('createChartOptions â€” R-compose-04', () => {
-    it('containLabel ã¯å¸¸ã« trueï¼ˆç”»é¢ãŒ false ã‚’æ¸¡ã—ã¦ã‚‚ä¸Šæ›¸ãï¼‰', () => {
+describe('createChartOptions — R-compose-04', () => {
+    it('containLabel は常に true（画面が false を渡しても上書き）', () => {
         const option = createChartOptions({
             grid: {containLabel: false},
             xAxis: {type: 'category', data: ['a']},
@@ -23,7 +23,7 @@ describe('createChartOptions â€” R-compose-04', () => {
         assert.equal(gridOf(option).containLabel, true);
     });
 
-    it('å›žè»¢ãƒ©ãƒ™ãƒ«ã¯ bottom ã«ä½™ç™½ã‚’è‡ªå‹•åŠ ç®—', () => {
+    it('回転ラベルは bottom に余白を自動加算', () => {
         const flat = createChartOptions({xAxis: {type: 'category', data: ['a']}, series: []});
         const rotated = createChartOptions({
             xAxis: {type: 'category', data: ['a'], axisLabel: {rotate: 40}},
@@ -32,7 +32,7 @@ describe('createChartOptions â€” R-compose-04', () => {
         assert.ok(gridOf(rotated).bottom > gridOf(flat).bottom);
     });
 
-    it('ä¸‹éƒ¨å‡¡ä¾‹ã¯ legendReserve åˆ†ã ã‘ bottom ã‚’åºƒã’ã‚‹', () => {
+    it('下部凡例は legendReserve 分だけ bottom を広げる', () => {
         const noLegend = createChartOptions({xAxis: {type: 'category'}, series: []});
         const withLegend = createChartOptions({
             legend: {bottom: 0},
@@ -45,7 +45,7 @@ describe('createChartOptions â€” R-compose-04', () => {
         );
     });
 
-    it('ç”»é¢ãŒå°ã•ã™ãŽã‚‹ bottom ã‚’æŒ‡å®šã—ã¦ã‚‚å®‰å…¨å´ã®æœ€å°å€¤ã‚’ä¸‹å›žã‚‰ãªã„', () => {
+    it('画面が小さすぎる bottom を指定しても安全側の最小値を下回らない', () => {
         const option = createChartOptions({
             grid: {bottom: 0},
             legend: {bottom: 0},
@@ -56,21 +56,21 @@ describe('createChartOptions â€” R-compose-04', () => {
         assert.equal(gridOf(option).bottom, safe.bottom);
     });
 
-    it('ç”»é¢ãŒåºƒã„ bottom ã‚’æŒ‡å®šã—ãŸå ´åˆã¯ãã®å€¤ã‚’å°Šé‡', () => {
+    it('画面が広い bottom を指定した場合はその値を尊重', () => {
         const option = createChartOptions({grid: {bottom: 120}, xAxis: {type: 'category'}, series: []});
         assert.equal(gridOf(option).bottom, 120);
     });
 
-    it('left/right/top ã¯ç”»é¢æŒ‡å®šãŒå„ªå…ˆ', () => {
+    it('left/right/top は画面指定が優先', () => {
         const option = createChartOptions({grid: {left: 70, top: 4}, series: []});
         assert.equal(gridOf(option).left, 70);
         assert.equal(gridOf(option).top, 4);
     });
 
-    it('axis name ã¯ top/side inset ã‚’å®‰å…¨å´ã« clamp ã™ã‚‹', () => {
+    it('axis name は top/side inset を安全側に clamp する', () => {
         const option = createChartOptions({
             grid: {left: 4, right: 4, top: 4},
-            yAxis: {type: 'value', name: 'tá»· â‚«'},
+            yAxis: {type: 'value', name: 'tỷ ₫'},
             series: [],
         });
         assert.equal(gridOf(option).top, CHART_METRICS.axisNameTopReserve);
@@ -82,8 +82,8 @@ describe('createChartOptions â€” R-compose-04', () => {
         const option = createChartOptions({
             grid: {left: 4, right: 4, top: 4},
             yAxis: [
-                {type: 'value', name: '% dÃ¹ng'},
-                {type: 'value', name: 'tá»· â‚«', position: 'right'},
+                {type: 'value', name: '% dùng'},
+                {type: 'value', name: 'tỷ ₫', position: 'right'},
             ],
             series: [],
         });
@@ -112,7 +112,7 @@ describe('createChartOptions â€” R-compose-04', () => {
         assert.equal(yAxis.nameTextStyle.overflow, 'break');
     });
 
-    it('è»¸ãƒ»å‡¡ä¾‹ã®ãƒ•ã‚©ãƒ³ãƒˆã¯ density scale ã‚’æ—¢å®šã«ã—ã€ç”»é¢æŒ‡å®šã‚’å£Šã•ãªã„', () => {
+    it('軸・凡例のフォントは density scale を既定にし、画面指定を壊さない', () => {
         const option = createChartOptions({
             legend: {bottom: 0},
             xAxis: {type: 'category', axisLabel: {fontSize: 14}},
@@ -127,7 +127,7 @@ describe('createChartOptions â€” R-compose-04', () => {
         assert.equal(legend.textStyle.fontSize, CHART_METRICS.legendFontSize);
     });
 
-    it('series/data ã¯ä¸€åˆ‡æ›¸ãæ›ãˆãªã„', () => {
+    it('series/data は一切書き換えない', () => {
         const series = [{type: 'bar', data: [1, 2, 3]}];
         const option = createChartOptions({xAxis: {type: 'category'}, series});
         assert.deepEqual(option.series, series);

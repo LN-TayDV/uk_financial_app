@@ -281,7 +281,7 @@ export function useTGridActions(p: UseTGridActionsParams) {
         }
     }
 
-    /** ï¿½_ï¿½uï¿½ï¿½ï¿½Nï¿½ï¿½ï¿½bï¿½N ? TextBox / Time / Date / Combo ï¿½ð‘¦•ÒWï¿½ilegacy MGrid ï¿½ï¿½ï¿½ï¿½ï¿½j */
+    /** �_�u���N���b�N ? TextBox / Time / Date / Combo �𑦕ҏW�ilegacy MGrid �����j */
     function handleCellDoubleClick(
         rowIndex: number,
         rowId: any,
@@ -439,7 +439,7 @@ export function useTGridActions(p: UseTGridActionsParams) {
         }
     }
 
-    /** ï¿½Gï¿½ï¿½ï¿½[ï¿½_ï¿½Cï¿½Aï¿½ï¿½ï¿½Oï¿½sï¿½Nï¿½ï¿½ï¿½bï¿½N ? ï¿½Yï¿½ï¿½ï¿½Zï¿½ï¿½ï¿½ÖƒXï¿½Nï¿½ï¿½ï¿½[ï¿½ï¿½ï¿½Eï¿½Iï¿½ï¿½ï¿½Eï¿½_ï¿½ï¿½ */
+    /** �G���[�_�C�A���O�s�N���b�N ? �Y���Z���փX�N���[���E�I���E�_�� */
     async function focusCellById(rowId: any, columnKey: string): Promise<void> {
         const pk = optionsRef.value.primaryKey;
         const rows = pipelineData.value;

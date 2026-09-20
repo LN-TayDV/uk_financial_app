@@ -7,7 +7,7 @@ import NtsSvgIcon from '../feedback/NtsSvgIcon.vue';
 defineOptions({name: 'UiPgName'});
 
 const props = defineProps<{
-    /** Resource ID hoáº·c chuá»—i hiá»ƒn thá»E*/
+    /** Resource ID hoặc chuỗi hiển thềE*/
     name?: string | boolean;
     back?: string;
 }>();

@@ -19,7 +19,7 @@ describe('defaultFilterType', () => {
 });
 
 describe('minutesToTimeInput / timeInputToMinutes', () => {
-    it('minutes â†EHH:mm convert', () => {
+    it('minutes ↁEHH:mm convert', () => {
         assert.equal(minutesToTimeInput(90), '01:30');
         assert.equal(minutesToTimeInput('01:30'), '01:30');
         assert.equal(timeInputToMinutes('01:30'), 90);
@@ -38,7 +38,7 @@ describe('loadAdvancedForm', () => {
         assert.equal(form.dateTo, '20241231');
     });
 
-    it('time between  â€” timeValue object expand into form', () => {
+    it('time between  — timeValue object expand into form', () => {
         const form = loadAdvancedForm('time', {
             type: 'between',
             timeValue: {from: 60, to: 120},
@@ -65,7 +65,7 @@ describe('hasAdvancedFilter', () => {
         );
     });
 
-    it('date between  â€” from/to required', () => {
+    it('date between  — from/to required', () => {
         const base = {
             type: 'between',
             value: '',
@@ -82,7 +82,7 @@ describe('hasAdvancedFilter', () => {
 });
 
 describe('formToAdvancedState', () => {
-    it('date  â€” advanced state map to', () => {
+    it('date  — advanced state map to', () => {
         const state = formToAdvancedState(
             'date',
             {

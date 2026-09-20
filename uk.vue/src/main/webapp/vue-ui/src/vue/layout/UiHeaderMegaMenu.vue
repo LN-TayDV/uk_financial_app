@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 /**
- * Header mega menu â€” master (function-panel) / group (tab) / subGroup (cá»™t) / link
+ * Header mega menu — master (function-panel) / group (tab) / subGroup (cột) / link
  */
 import {computed, nextTick, onBeforeUnmount, onMounted, ref, watch} from 'vue';
 import {viLocale} from '@/locale/vi';
@@ -47,8 +47,8 @@ const sheetLeftPx = ref(12);
 const bridgeTopPx = ref(0);
 const bridgeHeightPx = ref(8);
 
-/** tab â†Esheet ã®ãƒ›ãƒãƒ¼æ©‹ï¼Exï¿½Eï¿½E*/
-/** navbar ä¸‹ç«¯ã¨ sheetï¿½Eï¿½Exï¿½Eï¿½E*/
+/** tab ↁEsheet のホバー橋！Ex�E�E*/
+/** navbar 下端と sheet�E�Ex�E�E*/
 const LINKS_PER_SUB_GROUP = MEGA_MENU_LINKS_PER_SUB_GROUP;
 
 
@@ -120,7 +120,7 @@ const openSubGroups = computed((): NavSubGroup[] => {
     return subGroupsForGroup(openGroup.value.id);
 });
 
-/** subGroup æ•° ÃEåˆ—å¹Eï¿½ï¿½E åˆEâ‰E20 linkï¿½Eï¿½E*/
+/** subGroup 数 ÁE列幁E��E 刁E≁E20 link�E�E*/
 const sheetWidthPx = computed((): number =>
     resolveMegaMenuSheetWidthPx(
         Math.max(1, openSubGroups.value.length),
@@ -141,7 +141,7 @@ const bridgeStyle = computed(() => ({
     height: `${bridgeHeightPx.value}px`,
 }));
 
-/** tab / bridge / sheet é–“ï¿½Eç§»å‹•ã§ã¯é–‰ã˜ãªãE*/
+/** tab / bridge / sheet 間�E移動では閉じなぁE*/
 const isMegaMenuNode = (target: EventTarget | null): boolean => {
     const node = eventDomElement(target) ?? (target instanceof Node ? target : null);
     if (!node) {
@@ -157,7 +157,7 @@ const isMegaMenuNode = (target: EventTarget | null): boolean => {
     );
 };
 
-/** hamburger â†Emaster panel é–“ï¿½Eç§»å‹•ã§ã¯é–‰ã˜ãªãE*/
+/** hamburger ↁEmaster panel 間�E移動では閉じなぁE*/
 const isMasterPanelNode = (target: EventTarget | null): boolean => {
     const node = eventDomElement(target) ?? (target instanceof Node ? target : null);
     if (!node) {
@@ -254,7 +254,7 @@ const cancelSheetClose = (): void => {
     }
 };
 
-/** tab â†Esheet é–“ï¿½Eéš™é–“ã§ mouseleave ãŒé€£æ‰“ã•ã‚ŒãªãEï¿½ï¿½ãEï¿½ï¿½å»¶é–‰ã˜ */
+/** tab ↁEsheet 間�E隙間で mouseleave が連打されなぁE��ぁE��延閉じ */
 const scheduleSheetClose = (): void => {
     cancelSheetClose();
     closeTimer = setTimeout(() => {
@@ -275,7 +275,7 @@ const cancelMasterPanelClose = (): void => {
     }
 };
 
-/** Háº¹n Ä‘Ã³ng master panel â€” trÃ¡nh Ä‘Ã³ng khi chuá»™t Ä‘i qua khe hamburgerâ†”panel */
+/** Hẹn đóng master panel — tránh đóng khi chuột đi qua khe hamburger↔panel */
 const scheduleMasterPanelClose = (): void => {
     cancelMasterPanelClose();
     masterCloseTimer = setTimeout(() => {

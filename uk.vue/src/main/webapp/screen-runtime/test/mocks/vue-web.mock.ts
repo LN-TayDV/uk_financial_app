@@ -1,6 +1,6 @@
 import type { App } from 'vue';
 
-/** mount-screen.test â€” loadPrimitiveConstraints å‘¼ã³å‡ºã—è¨˜éŒ² */
+/** mount-screen.test — loadPrimitiveConstraints 呼び出し記録 */
 export const constraintLoadLog: string[][] = [];
 
 export async function loadPrimitiveConstraints(codes: string[]): Promise<unknown[]> {

@@ -24,8 +24,8 @@ describe('buildDateFilterTree', () => {
         assert.equal(data.tree.length, 1);
         assert.equal(data.tree[0].year, 2024);
         assert.equal(data.tree[0].months.length, 2);
-        assert.equal(data.tree[0].months[0].label, 'ThÃ¡ng 5');
-        assert.equal(data.tree[0].months[1].label, 'ThÃ¡ng 6');
+        assert.equal(data.tree[0].months[0].label, 'Tháng 5');
+        assert.equal(data.tree[0].months[1].label, 'Tháng 6');
         assert.ok(data.hasBlank);
         assert.ok(data.allDayKeys.includes(BLANK_DATE_KEY));
         assert.ok(data.allDayKeys.includes('20240608'));

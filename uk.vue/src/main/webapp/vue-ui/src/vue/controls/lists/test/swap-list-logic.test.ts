@@ -12,36 +12,36 @@ import {
 
 describe('swap-list-logic', () => {
     const dataSource = [
-        {code: '1', name: 'Má»™t'},
+        {code: '1', name: 'Một'},
         {code: '2', name: 'Hai'},
         {code: '3', name: 'Ba'},
     ];
 
-    it('normalizeSwapRightValue â€” id hoáº·c object', () => {
+    it('normalizeSwapRightValue — id hoặc object', () => {
         assert.deepEqual(
             normalizeSwapRightValue(['2'], dataSource, 'code'),
             [{code: '2', name: 'Hai'}],
         );
         assert.deepEqual(
-            normalizeSwapRightValue([{code: '9', name: 'ChÃ­n'}], dataSource, 'code'),
-            [{code: '9', name: 'ChÃ­n'}],
+            normalizeSwapRightValue([{code: '9', name: 'Chín'}], dataSource, 'code'),
+            [{code: '9', name: 'Chín'}],
         );
     });
 
-    it('computeLeftRows â€” loáº¡i hÃ ng Ä‘Ã£ sang pháº£i', () => {
+    it('computeLeftRows — loại hàng đã sang phải', () => {
         const right = [{code: '2', name: 'Hai'}];
         const left = computeLeftRows(dataSource, right, 'code');
         assert.equal(left.length, 2);
         assert.equal(left[0].code, '1');
     });
 
-    it('filterSwapListBySearch â€” lá»c theo criterion', () => {
+    it('filterSwapListBySearch — lọc theo criterion', () => {
         const filtered = filterSwapListBySearch(dataSource, ['name'], 'Hai');
         assert.equal(filtered.length, 1);
         assert.equal(filtered[0].code, '2');
     });
 
-    it('checkSwapListLimit â€” giá»›i háº¡n trÃ¡i/pháº£i', () => {
+    it('checkSwapListLimit — giới hạn trái/phải', () => {
         assert.equal(checkSwapListLimit(true, 2, {right: 3}, 2, 2), false);
         assert.equal(checkSwapListLimit(false, 1, {left: 5}, 3, 1), true);
     });

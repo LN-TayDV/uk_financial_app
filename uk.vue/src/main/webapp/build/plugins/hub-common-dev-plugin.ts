@@ -1,9 +1,9 @@
 /// <reference types="node" />
 /**
- * Dev â€” map hub static URLs â†’ disk (khÃ´ng phá»¥ thuá»™c Vite publicDir / webapp root).
+ * Dev — map hub static URLs → disk (không phụ thuộc Vite publicDir / webapp root).
  *
- *   /common/* â†’ {commonRoot}/*
- *   /lib/*    â†’ {commonRoot}/vue-ui/public/lib/*
+ *   /common/* → {commonRoot}/*
+ *   /lib/*    → {commonRoot}/vue-ui/public/lib/*
  */
 import fs from 'node:fs';
 import { resolve } from 'node:path';

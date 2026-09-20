@@ -24,7 +24,7 @@ function scrollablePane(className: string): HTMLElement {
 }
 
 describe('collectScrollTargets', () => {
-    it('láº¥y pháº§n tá»­ overflow:auto khi scrollHeight > clientHeight', () => {
+    it('lấy phần tử overflow:auto khi scrollHeight > clientHeight', () => {
         const root = document.createElement('div');
         document.body.appendChild(root);
         const pane = scrollablePane('ui-igtree-scrollbody');
@@ -35,7 +35,7 @@ describe('collectScrollTargets', () => {
         assert.ok(targets[0].classList.contains('ui-igtree-scrollbody'));
     });
 
-    it('bá» qua pháº§n tá»­ overflow:visible', () => {
+    it('bỏ qua phần tử overflow:visible', () => {
         const root = document.createElement('div');
         const plain = document.createElement('div');
         plain.textContent = 'plain';
@@ -47,7 +47,7 @@ describe('collectScrollTargets', () => {
 });
 
 describe('bindOverflowTooltipDismiss', () => {
-    it('unbind â€” gá»¡ listener scroll', () => {
+    it('unbind — gỡ listener scroll', () => {
         const root = document.createElement('div');
         document.body.appendChild(root);
         const pane = scrollablePane('ui-igtree-scrollbody');
@@ -63,7 +63,7 @@ describe('bindOverflowTooltipDismiss', () => {
         assert.equal(dismissed, 0);
     });
 
-    it('scroll â€” gá»i onDismiss qua container cuá»™n', () => {
+    it('scroll — gọi onDismiss qua container cuộn', () => {
         const root = document.createElement('div');
         document.body.appendChild(root);
         const pane = scrollablePane('ui-igtree-scrollbody');
@@ -82,7 +82,7 @@ describe('bindOverflowTooltipDismiss', () => {
         assert.equal(dismissed, 1);
     });
 
-    it('refreshScrollTargets â€” theo dÃµi vÃ¹ng cuá»™n thÃªm sau', () => {
+    it('refreshScrollTargets — theo dõi vùng cuộn thêm sau', () => {
         const root = document.createElement('div');
         document.body.appendChild(root);
 

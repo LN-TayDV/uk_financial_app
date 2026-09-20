@@ -1,5 +1,5 @@
 /**
- * PhÃ¢n tÃ­ch ngÃ y/giá» dayjs â€” Æ°u tiÃªn dd/MM/yyyy
+ * Phân tích ngày/giờ dayjs — ưu tiên dd/MM/yyyy
  */
 import dayjs, {type Dayjs} from 'dayjs';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
@@ -37,7 +37,7 @@ const DEFAULT_INPUT_FORMAT = [
     'YYYY',
 ];
 
-/** Sinh biáº¿n thá»ƒ D/DD, M/MM cho cÃ¹ng separator */
+/** Sinh biến thể D/DD, M/MM cho cùng separator */
 function expandInputFormats(format: string): string[] {
     const parts = format.split(' ');
     const datePart = parts[0] ?? format;
@@ -53,7 +53,7 @@ function expandInputFormats(format: string): string[] {
     const hasTime = parts.length > 1;
     const result: string[] = [format];
 
-    // dd/MM/yyyy â€” Æ°u tiÃªn biáº¿n thá»ƒ ngÃ y/thÃ¡ng má»™t hoáº·c hai chá»¯ sá»‘
+    // dd/MM/yyyy — ưu tiên biến thể ngày/tháng một hoặc hai chữ số
     if (/^D+\/M+\/Y+/i.test(datePart)) {
         result.push('DD/MM/YYYY', 'D/M/YYYY', 'DD/M/YYYY', 'D/MM/YYYY');
     }
@@ -181,7 +181,7 @@ export function parseMoment(
             : expandInputFormats(inputFormat)
         : findFormat(outputFormat);
     const text = String(datetime);
-    // NgÃ y khÃ´ng giá»: parse local â€” dayjs.utc gÃ¢y lá»‡ch 1 ngÃ y vá»›i dd/MM/yyyy
+    // Ngày không giờ: parse local — dayjs.utc gây lệch 1 ngày với dd/MM/yyyy
     const momentObject = isDateOnlyInput(text)
         ? dayjs(text, inputFormats, true)
         : (dayjs as { utc: (t: string, f: string | string[], strict?: boolean) => ReturnType<typeof dayjs> }).utc(
@@ -232,7 +232,7 @@ export function formatPattern(
     outputFormat?: string,
 ): string {
     const out = getISOFormat(outputFormat);
-    // Chuá»—i rá»—ng â†’ dÃ¹ng defaultInputFormat
+    // Chuỗi rỗng → dùng defaultInputFormat
     const inf = inputFormat
         ? (Array.isArray(inputFormat) ? inputFormat : inputFormat)
         : DEFAULT_INPUT_FORMAT;
@@ -257,7 +257,7 @@ export async function now(): Promise<Dayjs> {
     }
 }
 
-/** Bá» máº·t global cÃ´ng khai (window.nts.uk â€” Ä‘Æ°á»£c registerNtsUkGlobals tham chiáº¿u. KhÃ´ng Ä‘Æ°á»£c xÃ³a) */
+/** Bề mặt global công khai (window.nts.uk — được registerNtsUkGlobals tham chiếu. Không được xóa) */
 export const common_time_dayjs_parse = {
     MomentResult,
     formatPattern,

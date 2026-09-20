@@ -7,9 +7,9 @@ export const HEADER = 'mgrid-header';
 export const BODY = 'mgrid-body';
 
 /**
- * Default column width theo dataType khi column khÃ´ng set `width` â€” thay fallback cá»©ng 80px
- * cÅ© (tháº¥p hÆ¡n má»i default phá»• biáº¿n AG Grid 200px/MUI 100px/TanStack 150px), xem
- * `.claude/fn-sceen/vue-ui-components/03-grid-tree-list.md` má»¥c "Pixel-precise column/row rules".
+ * Default column width theo dataType khi column không set `width` — thay fallback cứng 80px
+ * cũ (thấp hơn mọi default phổ biến AG Grid 200px/MUI 100px/TanStack 150px), xem
+ * `.claude/fn-sceen/vue-ui-components/03-grid-tree-list.md` mục "Pixel-precise column/row rules".
  */
 export const DEFAULT_COLUMN_WIDTH = {
     checkbox: 48,

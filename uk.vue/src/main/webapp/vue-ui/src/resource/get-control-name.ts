@@ -1,5 +1,5 @@
 /**
- * TÃªn control â€” tÆ°Æ¡ng Ä‘Æ°Æ¡ng nts.uk.resource.getControlName (legacy-util)
+ * Tên control — tương đương nts.uk.resource.getControlName (legacy-util)
  */
 function getTextSafe(code: string, params?: string[]): string {
     const getText = (nts.uk.resource as { getText?: (id: string, p?: any[]) => string }).getText;
@@ -9,7 +9,7 @@ function getTextSafe(code: string, params?: string[]): string {
     return params?.length ? `${code}(${params.join(', ')})` : code;
 }
 
-/** #{NameCode,paramâ€¦} hoáº·c chuá»—i literal */
+/** #{NameCode,param…} hoặc chuỗi literal */
 export function getControlName(name: string): string {
     if (!name) return name;
     const hashIdx = name.indexOf('#');
@@ -22,7 +22,7 @@ export function getControlName(name: string): string {
     return getTextSafe(names[0]!.trim());
 }
 
-/** Bá» máº·t global cÃ´ng khai */
+/** Bề mặt global công khai */
 export const common_resource_get_control_name = {
     getControlName,
 } as const;

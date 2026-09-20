@@ -38,8 +38,8 @@ split:
 
 changes:
 - [x] Absorbed _.sortByAll into _.sortBy
-- [x] Changed the category of _.at to â€œObjectâ€
-- [x] Changed the category of _.bindAll to â€œUtilityâ€
+- [x] Changed the category of _.at to “Object”
+- [x] Changed the category of _.bindAll to “Utility”
 - [x] Made _.capitalize uppercase the first character & lowercase the rest
 - [x] Made _.functions return only own method names
 
@@ -157,15 +157,15 @@ Other changes
 - [x] Added support for deep paths to _.zipObject
 - [x] Changed UMD to export to window or self when available regardless of other exports
 - [x] Ensured debounce cancel clears args & thisArg references
-- [x] Ensured _.add, _.subtract, & _.sum donâ€™t skip NaN values
+- [x] Ensured _.add, _.subtract, & _.sum don’t skip NaN values
 - [x] Ensured _.clone treats generators like functions
-- [x] Ensured _.clone produces clones with the sourceâ€™s [[Prototype]]
+- [x] Ensured _.clone produces clones with the source’s [[Prototype]]
 - [x] Ensured _.defaults assigns properties that shadow Object.prototype
-- [x] Ensured _.defaultsDeep doesnâ€™t merge a string into an array
-- [x] Ensured _.defaultsDeep & _.merge donâ€™t modify sources
+- [x] Ensured _.defaultsDeep doesn’t merge a string into an array
+- [x] Ensured _.defaultsDeep & _.merge don’t modify sources
 - [x] Ensured _.defaultsDeep works with circular references
-- [x] Ensured _.keys skips â€œlengthâ€ on strict mode arguments objects in Safari 9
-- [x] Ensured _.merge doesnâ€™t convert strings to arrays
+- [x] Ensured _.keys skips “length” on strict mode arguments objects in Safari 9
+- [x] Ensured _.merge doesn’t convert strings to arrays
 - [x] Ensured _.merge merges plain-objects onto non plain-objects
 - [x] Ensured _#plant resets iterator data of cloned sequences
 - [x] Ensured _.random swaps min & max if min is greater than max
@@ -178,7 +178,7 @@ Other changes
 Misc:
 - [ ] Made _.forEach, _.forIn, _.forOwn, & _.times implicitly end a chain sequence
 - [ ] Removed thisArg params from most methods
-- [ ] Made â€œByâ€ methods provide a single param to iteratees
+- [ ] Made “By” methods provide a single param to iteratees
 - [ ] Made _.words chainable by default
 - [ ] Removed isDeep params from _.clone & _.flatten
 - [ ] Removed _.bindAll support for binding all methods when no names are provided
@@ -188,7 +188,7 @@ Misc:
 - [ ] Added clear method to _.memoize.Cache
 - [ ] Added support for ES6 maps, sets, & symbols to _.clone, _.isEqual, & _.toArray
 - [ ] Enabled _.flow & _.flowRight to accept an array of functions
-- [ ] Ensured â€œCollectionâ€ methods treat functions as objects
+- [ ] Ensured “Collection” methods treat functions as objects
 - [ ] Ensured _.assign, _.defaults, & _.merge coerce object values to objects
 - [ ] Ensured _.bindKey bound functions call object[key] when called with the new operator
 - [ ] Ensured _.isFunction returns true for generator functions
@@ -408,7 +408,7 @@ declare module _ {
     //_.chunk
     interface LoDashStatic {
         /**
-         * Creates an array of elements split into groups the length of size. If collection canâ€™t be split evenly, the
+         * Creates an array of elements split into groups the length of size. If collection can’t be split evenly, the
          * final chunk will be the remaining elements.
          *
          * @param array The array to process.
@@ -1896,7 +1896,7 @@ declare module _ {
     //_.flatten
     interface LoDashStatic {
         /**
-         * Flattens a nested array. If isDeep is true the array is recursively flattened, otherwise itâ€™s only
+         * Flattens a nested array. If isDeep is true the array is recursively flattened, otherwise it’s only
          * flattened a single level.
          *
          * @param array The array to flatten.
@@ -7702,7 +7702,7 @@ declare module _ {
     interface LoDashStatic {
         /**
          * Checks if target is in collection using SameValueZero for equality comparisons. If fromIndex is negative,
-         * itâ€™s used as the offset from the end of collection.
+         * it’s used as the offset from the end of collection.
          *
          * @param collection The collection to search.
          * @param target The value to search for.
@@ -9707,7 +9707,7 @@ declare module _ {
     //_.after
     interface LoDashStatic {
         /**
-         * The opposite of _.before; this method creates a function that invokes func once itâ€™s called n or more times.
+         * The opposite of _.before; this method creates a function that invokes func once it’s called n or more times.
          *
          * @param n The number of calls before func is invoked.
          * @param func The function to restrict.
@@ -9771,7 +9771,7 @@ declare module _ {
     interface LoDashStatic {
         /**
          * Creates a function that invokes func, with the this binding and arguments of the created function, while
-         * itâ€™s called less than n times. Subsequent calls to the created function return the result of the last func
+         * it’s called less than n times. Subsequent calls to the created function return the result of the last func
          * invocation.
          *
          * @param n The number of calls at which func is no longer invoked.
@@ -9910,7 +9910,7 @@ declare module _ {
          * to those provided to the bound function.
          *
          * This method differs from _.bind by allowing bound functions to reference methods that may be redefined
-         * or donâ€™t yet exist. See Peter Michauxâ€™s article for more details.
+         * or don’t yet exist. See Peter Michaux’s article for more details.
          *
          * The _.bindKey.placeholder value, which defaults to _ in monolithic builds, may be used as a placeholder
          * for partially applied arguments.
@@ -10154,7 +10154,7 @@ declare module _ {
         leading?: boolean;
 
         /**
-         * The maximum time func is allowed to be delayed before itâ€™s invoked.
+         * The maximum time func is allowed to be delayed before it’s invoked.
          */
         maxWait?: number;
 
@@ -10175,13 +10175,13 @@ declare module _ {
          * Note: If leading and trailing options are true, func is invoked on the trailing edge of the timeout only
          * if the the debounced function is invoked more than once during the wait timeout.
          *
-         * See David Corbachoâ€™s article for details over the differences between _.debounce and _.throttle.
+         * See David Corbacho’s article for details over the differences between _.debounce and _.throttle.
          *
          * @param func The function to debounce.
          * @param wait The number of milliseconds to delay.
          * @param options The options object.
          * @param options.leading Specify invoking on the leading edge of the timeout.
-         * @param options.maxWait The maximum time func is allowed to be delayed before itâ€™s invoked.
+         * @param options.maxWait The maximum time func is allowed to be delayed before it’s invoked.
          * @param options.trailing Specify invoking on the trailing edge of the timeout.
          * @return Returns the new debounced function.
          */
@@ -10216,7 +10216,7 @@ declare module _ {
     interface LoDashStatic {
         /**
          * Defers invoking the func until the current call stack has cleared. Any additional arguments are provided to
-         * func when itâ€™s invoked.
+         * func when it’s invoked.
          *
          * @param func The function to defer.
          * @param args The arguments to invoke the function with.
@@ -10245,7 +10245,7 @@ declare module _ {
     //_.delay
     interface LoDashStatic {
         /**
-         * Invokes func after wait milliseconds. Any additional arguments are provided to func when itâ€™s invoked.
+         * Invokes func after wait milliseconds. Any additional arguments are provided to func when it’s invoked.
          *
          * @param func The function to delay.
          * @param wait The number of milliseconds to delay invocation.
@@ -10977,7 +10977,7 @@ declare module _ {
     //_.castArray
     interface LoDashStatic {
         /**
-         * Casts value as an array if itâ€™s not one.
+         * Casts value as an array if it’s not one.
          *
          * @param value The value to inspect.
          * @return Returns the cast array.
@@ -11766,7 +11766,7 @@ declare module _ {
     //_.isEmpty
     interface LoDashStatic {
         /**
-         * Checks if value is empty. A value is considered empty unless itâ€™s an arguments object, array, string, or
+         * Checks if value is empty. A value is considered empty unless it’s an arguments object, array, string, or
          * jQuery-like collection with a length greater than 0 or an object with own enumerable properties.
          *
          * @param value The value to inspect.
@@ -13710,7 +13710,7 @@ declare module _ {
     //_.inRange
     interface LoDashStatic {
         /**
-         * Checks if n is between start and up to but not including, end. If end is not specified itâ€™s set to start
+         * Checks if n is between start and up to but not including, end. If end is not specified it’s set to start
          * with start then set to 0.
          *
          * @param n The number to check.
@@ -16605,7 +16605,7 @@ declare module _ {
     //_.result
     interface LoDashStatic {
         /**
-         * This method is like _.get except that if the resolved value is a function itâ€™s invoked with the this binding
+         * This method is like _.get except that if the resolved value is a function it’s invoked with the this binding
          * of its parent object and its result is returned.
          *
          * @param object The object to query.
@@ -16692,7 +16692,7 @@ declare module _ {
     //_.set
     interface LoDashStatic {
         /**
-         * Sets the value at path of object. If a portion of path doesnâ€™t exist itâ€™s created. Arrays are created for
+         * Sets the value at path of object. If a portion of path doesn’t exist it’s created. Arrays are created for
          * missing index properties while objects are created for all other missing properties. Use _.setWith to
          * customize path creation.
          *
@@ -17281,8 +17281,8 @@ declare module _ {
          *
          * Note: No other characters are escaped. To escape additional characters use a third-party library like he.
          *
-         * hough the ">" character is escaped for symmetry, characters like ">" and "/" donâ€™t need escaping in HTML
-         * and have no special meaning unless they're part of a tag or unquoted attribute value. See Mathias Bynensâ€™s
+         * hough the ">" character is escaped for symmetry, characters like ">" and "/" don’t need escaping in HTML
+         * and have no special meaning unless they're part of a tag or unquoted attribute value. See Mathias Bynens’s
          * article (under "semi-related fun fact") for more details.
          *
          * Backticks are escaped because in IE < 9, they can break out of attribute values or HTML comments. See #59,
@@ -17414,8 +17414,8 @@ declare module _ {
     //_.pad
     interface LoDashStatic {
         /**
-         * Pads string on the left and right sides if itâ€™s shorter than length. Padding characters are truncated if
-         * they canâ€™t be evenly divided by length.
+         * Pads string on the left and right sides if it’s shorter than length. Padding characters are truncated if
+         * they can’t be evenly divided by length.
          *
          * @param string The string to pad.
          * @param length The padding length.
@@ -17452,7 +17452,7 @@ declare module _ {
     //_.padEnd
     interface LoDashStatic {
         /**
-         * Pads string on the right side if itâ€™s shorter than length. Padding characters are truncated if they exceed
+         * Pads string on the right side if it’s shorter than length. Padding characters are truncated if they exceed
          * length.
          *
          * @param string The string to pad.
@@ -17490,7 +17490,7 @@ declare module _ {
     //_.padStart
     interface LoDashStatic {
         /**
-         * Pads string on the left side if itâ€™s shorter than length. Padding characters are truncated if they exceed
+         * Pads string on the left side if it’s shorter than length. Padding characters are truncated if they exceed
          * length.
          *
          * @param string The string to pad.
@@ -18016,8 +18016,8 @@ declare module _ {
 
     interface LoDashStatic {
         /**
-         * Truncates string if itâ€™s longer than the given maximum string length. The last characters of the truncated
-         * string are replaced with the omission string which defaults to "â€¦".
+         * Truncates string if it’s longer than the given maximum string length. The last characters of the truncated
+         * string are replaced with the omission string which defaults to "…".
          *
          * @param string The string to truncate.
          * @param options The options object or maximum string length.
@@ -18159,7 +18159,7 @@ declare module _ {
     interface LoDashStatic {
         /**
          * Attempts to invoke func, returning either the result or the caught error object. Any additional arguments
-         * are provided to func when itâ€™s invoked.
+         * are provided to func when it’s invoked.
          *
          * @param func The function to attempt.
          * @return Returns the func result or error object.
@@ -18889,7 +18889,7 @@ declare module _ {
     interface LoDashStatic {
         /**
          * Creates an array of numbers (positive and/or negative) progressing from start up to, but not including, end.
-         * If end is not specified itâ€™s set to start with start then set to 0. If end is less than start a zero-length
+         * If end is not specified it’s set to start with start then set to 0. If end is less than start a zero-length
          * range is created unless a negative step is specified.
          *
          * @param start The start of the range.

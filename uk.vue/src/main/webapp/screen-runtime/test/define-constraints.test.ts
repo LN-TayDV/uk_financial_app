@@ -27,13 +27,13 @@ describe('defineConstraints', () => {
         });
     });
 
-    it('empty map â€” fqcnList rá»—ng', () => {
+    it('empty map — fqcnList rỗng', () => {
         const c = defineConstraints({});
         assert.deepEqual(c.fqcnList, []);
         assert.deepEqual(Object.keys(c.fqcn), []);
     });
 
-    it('fqcn map frozen â€” khÃ´ng mutate Ä‘Æ°á»£c', () => {
+    it('fqcn map frozen — không mutate được', () => {
         const c = defineConstraints({Year: 'nts.arc.time.calendar.Year'});
         assert.throws(() => {
             (c.fqcnList as string[]).push('x');
@@ -42,12 +42,12 @@ describe('defineConstraints', () => {
 });
 
 describe('resolveConstraintFqcnList', () => {
-    it('undefined / empty â†’ []', () => {
+    it('undefined / empty → []', () => {
         assert.deepEqual(resolveConstraintFqcnList(undefined), []);
         assert.deepEqual(resolveConstraintFqcnList([]), []);
     });
 
-    it('FQCN array â€” passthrough', () => {
+    it('FQCN array — passthrough', () => {
         const list = [
             'application.domain.primitive.RetirementAge',
             'nts.arc.time.calendar.Year',
@@ -55,7 +55,7 @@ describe('resolveConstraintFqcnList', () => {
         assert.deepEqual(resolveConstraintFqcnList(list), list);
     });
 
-    it('ConstraintsDef â€” láº¥y fqcnList', () => {
+    it('ConstraintsDef — lấy fqcnList', () => {
         const c = defineConstraints({
             RetirementAge: 'application.domain.primitive.RetirementAge',
         });
@@ -66,12 +66,12 @@ describe('resolveConstraintFqcnList', () => {
 });
 
 describe('resolveConstraintsDef', () => {
-    it('ConstraintsDef â€” tráº£ vá» def', () => {
+    it('ConstraintsDef — trả về def', () => {
         const c = defineConstraints({Year: 'nts.arc.time.calendar.Year'});
         assert.equal(resolveConstraintsDef(c), c);
     });
 
-    it('FQCN array â€” undefined', () => {
+    it('FQCN array — undefined', () => {
         assert.equal(
             resolveConstraintsDef(['application.domain.primitive.RetirementAge']),
             undefined,

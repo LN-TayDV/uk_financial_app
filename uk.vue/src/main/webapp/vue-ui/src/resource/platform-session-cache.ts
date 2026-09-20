@@ -1,7 +1,7 @@
 /**
- * Cache session ná»n táº£ng â€” i18n / constraint / warmup sau reload trang
+ * Cache session nền tảng — i18n / constraint / warmup sau reload trang
  *
- * Singleton: láº§n Ä‘áº§u gá»i BE, cÃ¡c láº§n sau hydrate tá»« sessionStorage.
+ * Singleton: lần đầu gọi BE, các lần sau hydrate từ sessionStorage.
  */
 import type {WebAppId} from '../request/locator';
 import type {PrimitiveValueConstraint} from '../view-context';
@@ -49,7 +49,7 @@ function removeKey(key: string): void {
     }
 }
 
-/** i18n â€” khÃ´i phá»¥c window.names / messages tá»« session */
+/** i18n — khôi phục window.names / messages từ session */
 export function hydrateI18nFromSessionCache(appId: WebAppId): boolean {
     if (typeof window === 'undefined') {
         return false;
@@ -78,7 +78,7 @@ export function hydrateI18nFromSessionCache(appId: WebAppId): boolean {
     return true;
 }
 
-/** i18n â€” lÆ°u vÃ o session sau khi náº¡p script BE thÃ nh cÃ´ng */
+/** i18n — lưu vào session sau khi nạp script BE thành công */
 export function persistI18nToSessionCache(appId: WebAppId): void {
     if (typeof window === 'undefined') {
         return;
@@ -99,7 +99,7 @@ export function persistI18nToSessionCache(appId: WebAppId): void {
     });
 }
 
-/** constraint â€” merge tá»« session vÃ o viewContext */
+/** constraint — merge từ session vào viewContext */
 export function hydrateConstraintsFromSessionCache(): number {
     const cached = readJson(STORAGE_CONSTRAINTS) as Record<string, PrimitiveValueConstraint> | null;
     if (!cached) {
@@ -117,7 +117,7 @@ function readConstraintSessionMap(): Record<string, PrimitiveValueConstraint> {
     return (readJson(STORAGE_CONSTRAINTS) as Record<string, PrimitiveValueConstraint>) ?? {};
 }
 
-/** constraint â€” ghi thÃªm tá»«ng FQCN vÃ o session */
+/** constraint — ghi thêm từng FQCN vào session */
 export function persistConstraintsToSessionCache(constraints: PrimitiveValueConstraint[]): void {
     if (!constraints.length) {
         return;
@@ -132,13 +132,13 @@ export function persistConstraintsToSessionCache(constraints: PrimitiveValueCons
     writeJson(STORAGE_CONSTRAINTS, map);
 }
 
-/** viewContext Ä‘Ã£ cÃ³ constraint theo FQCN chÆ°a */
+/** viewContext đã có constraint theo FQCN chưa */
 export function isConstraintCached(fqcn: string): boolean {
     const ctx = getViewContext().primitiveValueConstraints;
     return !!ctx[fqcn];
 }
 
-/** jQuery UI warmup â€” mÃ n thá»© 2+ trong cÃ¹ng session cÃ³ thá»ƒ bá» qua */
+/** jQuery UI warmup — màn thứ 2+ trong cùng session có thể bỏ qua */
 export function isPlatformWarmupDoneInSession(): boolean {
     if (typeof sessionStorage === 'undefined') {
         return false;
@@ -161,7 +161,7 @@ export function markPlatformWarmupDoneInSession(): void {
     }
 }
 
-/** Äá»•i ngÃ´n ngá»¯ / test â€” xÃ³a cache session */
+/** Đổi ngôn ngữ / test — xóa cache session */
 export function resetPlatformSessionCache(): void {
     removeKey(STORAGE_I18N);
     removeKey(STORAGE_CONSTRAINTS);
@@ -169,7 +169,7 @@ export function resetPlatformSessionCache(): void {
     removeKey(STORAGE_MANIFEST);
 }
 
-/** Bá» máº·t global cÃ´ng khai (window.nts.uk â€” Ä‘Æ°á»£c registerNtsUkGlobals tham chiáº¿u. KhÃ´ng Ä‘Æ°á»£c xÃ³a) */
+/** Bề mặt global công khai (window.nts.uk — được registerNtsUkGlobals tham chiếu. Không được xóa) */
 export const common_resource_platform_session_cache = {
     hydrateI18nFromSessionCache,
     persistI18nToSessionCache,

@@ -11,27 +11,27 @@ const EMPTY_TREE: ScreenNavigationTree = {
 };
 
 /**
- * Mega menu group order â€” NAV-001 / HOME-NAV-SIMPLICITY-P0 / N2
- * HOME â†’ CF â†’ APAR â†’ CFO â†’ DATA â†’ GOV â†’ SYS â†’ FORM â†’ FUNC â†’ SIIF
+ * Mega menu group order — NAV-001 / HOME-NAV-SIMPLICITY-P0 / N2
+ * HOME → CF → APAR → CFO → DATA → GOV → SYS → FORM → FUNC → SIIF
  */
 const GROUP_ORDER: readonly string[] = [
-    'Trang chá»§',
-    'DÃ²ng tiá»n',
-    'CÃ´ng ná»£',
-    'PhÃ¢n tÃ­ch CFO',
-    'Nguá»“n dá»¯ liá»‡u',
-    'Chá»‘t sá»‘ & tuÃ¢n thá»§',
-    'MÃ´ hÃ¬nh CBM',
-    'Doanh nghiá»‡p nhá»',
-    'Há»‡ thá»‘ng',
-    'CÃ´ng thá»©c',
-    'MÃ¡y tÃ­nh cÃ´ng thá»©c',
-    'Rá»§i ro Äáº§u tÆ° Quá»‘c gia (thÄƒm dÃ²)',
+    'Trang chủ',
+    'Dòng tiền',
+    'Công nợ',
+    'Phân tích CFO',
+    'Nguồn dữ liệu',
+    'Chốt số & tuân thủ',
+    'Mô hình CBM',
+    'Doanh nghiệp nhỏ',
+    'Hệ thống',
+    'Công thức',
+    'Máy tính công thức',
+    'Rủi ro Đầu tư Quốc gia (thăm dò)',
 ];
 
 /**
  * Navigation tree webapp resolution:
- * - Primary: FN (`location.currentAppId` â†’ usually `fn`) â€” SSOT Django
+ * - Primary: FN (`location.currentAppId` → usually `fn`) — SSOT Django
  * - Fallback: COM path for multi-webapp WAR stacks
  */
 const NAV_FALLBACK_WEBAPP_ID: WebAppId = 'com';
@@ -50,8 +50,8 @@ async function fetchTreeFromWebApp(webAppId: WebAppId): Promise<ScreenNavigation
 /** Reorder / rename groups for mega menu (never trust DB registration order). */
 export function normalizeNavigationTree(raw: ScreenNavigationTree): ScreenNavigationTree {
     const renamedGroups = raw.groups.map((g) => {
-        if (g.title === 'CÃ´ng thá»©c tÃ i chÃ­nh') {
-            return {...g, title: 'MÃ¡y tÃ­nh cÃ´ng thá»©c'};
+        if (g.title === 'Công thức tài chính') {
+            return {...g, title: 'Máy tính công thức'};
         }
         return g;
     });
@@ -92,7 +92,7 @@ export function normalizeNavigationTree(raw: ScreenNavigationTree): ScreenNaviga
     };
 }
 
-/** POST â€¦/webapi/navigation/tree â€” FN Django SSOT; COM fallback for legacy. */
+/** POST …/webapi/navigation/tree — FN Django SSOT; COM fallback for legacy. */
 export async function fetchNavigationTree(): Promise<ScreenNavigationTree> {
     if (cachedTree) {
         return cachedTree;

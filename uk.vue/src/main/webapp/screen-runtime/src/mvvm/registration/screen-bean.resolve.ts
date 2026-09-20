@@ -1,7 +1,7 @@
 import type { ScreenLayoutOptions } from '../../layout/screen-layout.types';
 import type { ScreenRegistration } from './screen-bean.types';
 
-/** Chuyá»ƒn ScreenRegistration â†’ tham sá»‘ layout cá»§a mountScreen */
+/** Chuyển ScreenRegistration → tham số layout của mountScreen */
 export function resolveBeanLayout(options: ScreenRegistration): ScreenLayoutOptions | false {
     if (options.layout !== undefined) {
         return options.layout;

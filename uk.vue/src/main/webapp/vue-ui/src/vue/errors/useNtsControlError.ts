@@ -23,7 +23,7 @@ function createNtsErrorApi(elementRef: Ref<any>) {
         return el.dataset[DATA_HAS_ERROR] === 'true' || errorVm.getErrorByElement(el).length > 0;
     });
 
-    /** Láº¥y thÃ´ng bÃ¡o lá»—i Ä‘áº§u tiÃªn cho ARIA */
+    /** Lấy thông báo lỗi đầu tiên cho ARIA */
     const errorMessage = computed(() => {
         const el = elementRef.value;
         if (!el) return '';

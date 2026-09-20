@@ -1,5 +1,5 @@
 /**
- * Logic thuáº§n NtsWizard â€” bÆ°á»›c, selector ná»™i dung (test khÃ´ng cáº§n DOM)
+ * Logic thuần NtsWizard — bước, selector nội dung (test không cần DOM)
  */
 export interface WizardStepDef {
     content: string;

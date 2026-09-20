@@ -6,7 +6,7 @@ import NtsSvgIcon from '../NtsSvgIcon.vue';
 
 describe('NtsSvgIcon', () => {
     before(() => {
-        // happy-dom-setup khong export DOMParser ra global â€” component can no de parse fragment SVG
+        // happy-dom-setup khong export DOMParser ra global — component can no de parse fragment SVG
         const g = globalThis as Record<string, unknown>;
         const win = g.window as {DOMParser?: unknown} | undefined;
         if (!g.DOMParser && win?.DOMParser) g.DOMParser = win.DOMParser;
@@ -38,7 +38,7 @@ describe('NtsSvgIcon', () => {
         assert.equal(svg.getElementsByTagName('path').length, 1);
     });
 
-    it('doi name â€” ve lai noi dung va viewBox moi', async () => {
+    it('doi name — ve lai noi dung va viewBox moi', async () => {
         const wrapper = mount(NtsSvgIcon, {props: {name: 'ARROW_LEFT_SQUARE', size: 20}});
 
         await wrapper.setProps({name: 'INFO'});
@@ -49,7 +49,7 @@ describe('NtsSvgIcon', () => {
         assert.equal(svg.getElementsByTagName('circle').length, 1);
     });
 
-    it('name khong ton tai â€” svg rong, khong loi', () => {
+    it('name khong ton tai — svg rong, khong loi', () => {
         const wrapper = mount(NtsSvgIcon, {props: {name: 'KHONG_CO_ICON_NAY', size: 16}});
 
         assert.equal((wrapper.element as SVGSVGElement).childNodes.length, 0);

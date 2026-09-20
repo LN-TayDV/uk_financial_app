@@ -233,7 +233,7 @@ export function useMultiFileUpload(optionsRef: Ref<NtsMultiFileUploadOptions>) {
 
         if (nts.uk.request.location.isHcWeb()) {
             if (isNullOrEmpty(optionsRef.value.fileType)) {
-                showLegacyDialogAlert('Æ’tÆ’@Æ’CÆ’â€¹Å½Ã­â€”ÃÂÃâ€™Ã¨â€šÂµâ€šÃ„â€šÂ­â€šÂ¾â€šÂ³â€šÂ¢');
+                showLegacyDialogAlert('ƒtƒ@ƒCƒ‹í—Şİ’è‚µ‚Ä‚­‚¾‚³‚¢');
                 throw new Error('fileType required');
             }
             const ids = await hcUploadFiles();

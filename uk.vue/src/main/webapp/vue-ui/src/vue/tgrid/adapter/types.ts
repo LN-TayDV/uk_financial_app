@@ -1,5 +1,5 @@
 /**
- * ntsgrid â€Etypes (igGrid $.fn.ntsGrid
+ * ntsgrid  Etypes (igGrid $.fn.ntsGrid
  */
 import type {TGridColumn, TGridFeature, TGridNtsControl, TGridOptions} from '../types';
 

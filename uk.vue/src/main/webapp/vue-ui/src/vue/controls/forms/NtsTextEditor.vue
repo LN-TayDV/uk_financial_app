@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-/** Ã” nháº­p má»™t dÃ²ng â€” port editor-ko-ext ntsTextEditor */
+/** Ô nhập một dòng — port editor-ko-ext ntsTextEditor */
 import {computed, nextTick, onMounted, ref, toRef} from 'vue';
 import {countHalf} from '../../../text/count-half';
 import {createEditorValidator} from '../../validation/editor-validator-factory';
@@ -11,14 +11,14 @@ import {useControlInputDraft} from './useControlInputDraft';
 
 defineOptions({name: 'NtsTextEditor'});
 
-/** TÆ°Æ¡ng Ä‘Æ°Æ¡ng KO editor-ko-ext characterWidth */
+/** Tương đương KO editor-ko-ext characterWidth */
 const CHAR_WIDTH = 9;
 
 const props = withDefaults(
     defineProps<{
         modelValue?: string;
         name?: string;
-        /** KO data-bind constraint â€ƒEtÃªn primitive hoáº·c { maxLength } */
+        /** KO data-bind constraint  Etên primitive hoặc { maxLength } */
         constraint?: string | { maxLength?: number };
         enable?: boolean;
         required?: boolean;

@@ -1,11 +1,11 @@
 /**
- * dialog-ko-ext click dÃ²ng lá»—i â€ƒEexposeOnTabPanel + focus
- * Báº£n Vue: vá»EtrÃ­ dialog cá»EÄ‘á»‹nh (flex giá»¯a). Click dÃ²ng chá»Efocus field.
+ * dialog-ko-ext click dòng lỗi  EexposeOnTabPanel + focus
+ * Bản Vue: vềEtrí dialog cềEđịnh (flex giữa). Click dòng chềEfocus field.
  */
 import type {ErrorControlRef, GridCellErrorExt} from './useErrors';
 import {requestGridCellFocus} from '../tgrid/composables/grid-cell-focus';
 
-/** Giáº£i target focus tá»« jQuery / HTMLElement */
+/** Giải target focus từ jQuery / HTMLElement */
 function resolveControlElement(control: ErrorControlRef | undefined): HTMLElement | null {
     if (!control) return null;
     if (control instanceof HTMLElement) return control;
@@ -36,7 +36,7 @@ function resolveControlElement(control: ErrorControlRef | undefined): HTMLElemen
     return null;
 }
 
-/** TÆ°Æ¡ng Ä‘Æ°Æ¡ng jquery-ext exposeOnTabPanel â€ƒEhiá»‡n control trong tab áº©n */
+/** Tương đương jquery-ext exposeOnTabPanel  Ehiện control trong tab ẩn */
 export function exposeOnTabPanel(el: HTMLElement): HTMLElement {
     const tabPanel = el.closest('.ui-tabs-panel') as HTMLElement | null;
     if (!tabPanel?.id) return el;
@@ -66,7 +66,7 @@ function resolveFocusTarget(el: HTMLElement): HTMLElement {
     );
 }
 
-/** Programmatic focus â€ƒEÄ‘Ã³ng calendar náº¿u UK datepicker váº«n show (backup) */
+/** Programmatic focus  Eđóng calendar nếu UK datepicker vẫn show (backup) */
 function dismissDatepickerAfterProgrammaticFocus(focusTarget: HTMLElement): void {
     const isDatepickerInput = focusTarget.matches('input.ntsDatepicker');
     const input = isDatepickerInput
@@ -79,12 +79,12 @@ function dismissDatepickerAfterProgrammaticFocus(focusTarget: HTMLElement): void
         try {
             $input.datepicker('hide');
         } catch {
-            /* picker chÆ°a init */
+            /* picker chưa init */
         }
     }, 0);
 }
 
-/** Click dÃ²ng lá»—i â€ƒEfocus control Ä‘Ã­ch (khÃ´ng di chuyá»ƒn dialog) */
+/** Click dòng lỗi  Efocus control đích (không di chuyển dialog) */
 export function focusErrorControl(control: ErrorControlRef | undefined): HTMLElement | null {
     const el = resolveControlElement(control);
     if (!el) return null;
@@ -110,7 +110,7 @@ function resolveGridHost(grid: HTMLElement): HTMLElement {
     return grid;
 }
 
-/** Grid ã‚»ãƒ«ã‚¨ãƒ©ãƒ¼ â€ƒEtgrid-focus-cell çµŒç”±ã§ã‚¹ã‚¯ãƒ­ãƒ¼ãƒ«ãƒ»ç‚¹æ»E*/
+/** Grid セルエラー  Etgrid-focus-cell 経由でスクロール・点滁E*/
 export function focusGridCellError(error: GridCellErrorExt): void {
     const grid = error.grid;
     if (!grid) return;

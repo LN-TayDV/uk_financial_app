@@ -1,4 +1,4 @@
-/** Chuyển đổi giờ/phút (chỉ logic — triển khai tối thiểu tương đương base.web lib/nittsu/time) */
+﻿/** Chuyển đổi giờ/phút (chỉ logic — triển khai tối thiểu tương đương base.web lib/nittsu/time) */
 
 export function minutesToHoursMinutes(totalMinutes: number): { hours: number; minutes: number } {
     const hours = Math.floor(totalMinutes / 60);

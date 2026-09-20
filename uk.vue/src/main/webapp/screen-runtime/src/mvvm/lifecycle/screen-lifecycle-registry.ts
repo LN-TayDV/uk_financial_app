@@ -1,11 +1,11 @@
 import type { ScreenMainLifecycle } from './screen-lifecycle.types';
 import { normalizeScreenPath } from '../../url/screen-paths';
 
-/** path â†’ lifecycle hooks â€” @Bean Ä‘Äƒng kÃ½ lÃºc evaluate *.vm.ts */
+/** path → lifecycle hooks — @Bean đăng ký lúc evaluate *.vm.ts */
 const lifecycleByPath = new Map<string, ScreenMainLifecycle>();
 
 /**
- * [Registration] Gáº¯n init/mount/destroy cho path â€” modal dÃ¹ng ScreenLifecycleHost Ä‘á»c láº¡i.
+ * [Registration] Gắn init/mount/destroy cho path — modal dùng ScreenLifecycleHost đọc lại.
  */
 export function registerScreenMainLifecycle(
     viewPath: string,

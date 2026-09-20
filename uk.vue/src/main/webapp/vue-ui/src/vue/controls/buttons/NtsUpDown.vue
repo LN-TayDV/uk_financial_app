@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 /**
  * updown-button-ko-ext ntsUpDown
- * Cha xá»­ lÃ½ sáº¯p xáº¿p selectedIds vÃ  dataSource
+ * Cha xử lý sắp xếp selectedIds và dataSource
  */
 import {computed} from 'vue';
 
@@ -21,7 +21,7 @@ const emit = defineEmits<{
     moveDown: [];
 }>();
 
-/** KO: Ä‘áº·t height cho cáº£ .ntsUpDown vÃ  .upDown-container */
+/** KO: đặt height cho cả .ntsUpDown và .upDown-container */
 const sizeStyle = computed(() => {
     if (props.height === undefined || props.height === null || props.height === '') {
         return undefined;

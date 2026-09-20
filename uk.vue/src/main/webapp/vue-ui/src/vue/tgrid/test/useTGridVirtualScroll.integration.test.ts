@@ -13,7 +13,7 @@ describe('useTGridVirtualScroll integration', () => {
         assert.equal(vs.windowState.value.visibleRows.length, 3);
     });
 
-    it('when enabled  â€” slice with buffer', () => {
+    it('when enabled  — slice with buffer', () => {
         const rows = ref(Array.from({length: 50}, (_, i) => ({id: String(i), name: `r${i}`})));
         const vs = useTGridVirtualScroll(rows, ref(33), ref(true));
         vs.setViewportHeight(200);
@@ -25,7 +25,7 @@ describe('useTGridVirtualScroll integration', () => {
         assert.equal(win.totalBodyHeightPx, 50 * 33);
     });
 
-    it('rowCount  â€” clamp with minRows / maxRows', () => {
+    it('rowCount  — clamp with minRows / maxRows', () => {
         const rows = ref([{id: '1'}]);
         const vs = useTGridVirtualScroll(
             rows,
@@ -39,7 +39,7 @@ describe('useTGridVirtualScroll integration', () => {
         assert.equal(vs.rowCount.value, 10);
     });
 
-    it('onScroll  â€” sync scrollTop', () => {
+    it('onScroll  — sync scrollTop', () => {
         const rows = ref([...sampleRows]);
         const vs = useTGridVirtualScroll(rows, ref(33), ref(true));
         vs.onScroll({scrollTop: 99});

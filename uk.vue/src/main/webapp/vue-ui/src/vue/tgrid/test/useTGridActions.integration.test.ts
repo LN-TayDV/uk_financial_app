@@ -4,7 +4,7 @@ import {describe, it} from 'node:test';
 import {mountActions} from './integration-harness';
 
 describe('useTGridActions integration', () => {
-    it('updateCell  â€” undo history and value update', () => {
+    it('updateCell  — undo history and value update', () => {
         const {actions, undo, getCellValue, columns, mergedData} = mountActions();
         const col = columns.activeFlatColumns.value.find((c) => c.key === 'name')!;
         const oldVal = getCellValue(mergedData.value[0], col);
@@ -21,7 +21,7 @@ describe('useTGridActions integration', () => {
         assert.equal(actions.getColumnValues('dept').length, 3);
     });
 
-    it('checkAll / uncheckAll  â€” checkcolumn', () => {
+    it('checkAll / uncheckAll  — checkcolumn', () => {
         const {actions, headerCheckbox} = mountActions({
             columns: [{key: 'id'}, {key: 'done', checkbox: true}],
             dataSource: [
@@ -35,7 +35,7 @@ describe('useTGridActions integration', () => {
         assert.equal(headerCheckbox.isHeaderChecked('done'), false);
     });
 
-    it('onHeaderClick  â€” Filtering when enabled open popup', () => {
+    it('onHeaderClick  — Filtering when enabled open popup', () => {
         const {actions, filtering} = mountActions({
             features: [{name: 'Filtering', columnSettings: []}],
         });
@@ -48,7 +48,7 @@ describe('useTGridActions integration', () => {
         assert.equal(filtering.activeFilterColumn.value, 'name');
     });
 
-    it('destroyGrid  â€” clear selection and undo', () => {
+    it('destroyGrid  — clear selection and undo', () => {
         const {actions, selection, undo, editing} = mountActions();
         selection.selectCell(0, 'id');
         undo.recordChange('1', 'name', 'a', 'b');
@@ -59,7 +59,7 @@ describe('useTGridActions integration', () => {
         assert.equal(editing.activeEditor.value, null);
     });
 
-    it('ComboBox  â€” beginEdit, updateCell + commitEdit persists value', () => {
+    it('ComboBox  — beginEdit, updateCell + commitEdit persists value', () => {
         const {actions, editing, mergedData} = mountActions({
             columns: [
                 {key: 'id'},
@@ -89,7 +89,7 @@ describe('useTGridActions integration', () => {
         assert.equal(mergedData.value[0].status, 'B');
     });
 
-    it('optionsList  â€” ComboBox returns static list', () => {
+    it('optionsList  — ComboBox returns static list', () => {
         const {actions} = mountActions({
             columns: [{key: 'id'}, {key: 'status', ntsControl: 'StatusEditor'}],
             ntsControls: [
@@ -107,7 +107,7 @@ describe('useTGridActions integration', () => {
         assert.equal(list![0].code, 'A');
     });
 
-    it('DatePicker commit  â€” stores YYYYMMDD not slash format', () => {
+    it('DatePicker commit  — stores YYYYMMDD not slash format', () => {
         const {actions, editing, mergedData} = mountActions({
             columns: [
                 {key: 'id'},
@@ -122,7 +122,7 @@ describe('useTGridActions integration', () => {
         assert.equal(mergedData.value[0].workDate, '20250608');
     });
 
-    it('Time commit  â€” normalizes to HH:mm', () => {
+    it('Time commit  — normalizes to HH:mm', () => {
         const {actions, editing, mergedData} = mountActions({
             columns: [
                 {key: 'id'},

@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 /**
- * Form page â€” help aside + fields + action bar (Ant Design Pro settings)
+ * Form page — help aside + fields + action bar (Ant Design Pro settings)
  */
 import {onMounted, ref} from 'vue';
 
@@ -10,7 +10,7 @@ withDefaults(
     defineProps<{
       /** Aside column width (px) */
       asideWidth?: number;
-      /** Pin action bar to bottom of scroll area â€” chá»‰ Ã¡p dá»¥ng khi khÃ´ng teleport lÃªn function-area */
+      /** Pin action bar to bottom of scroll area — chỉ áp dụng khi không teleport lên function-area */
       stickyActions?: boolean;
     }>(),
     {
@@ -19,7 +19,7 @@ withDefaults(
     },
 );
 
-/** #functions-area do ScreenLayout dá»±ng sáºµn â€” khÃ´ng cÃ³ (dialog/catalog demo) thÃ¬ rÆ¡i vá» footer cÅ© */
+/** #functions-area do ScreenLayout dựng sẵn — không có (dialog/catalog demo) thì rơi về footer cũ */
 const teleportToFunctionsArea = ref(false);
 onMounted(() => {
   teleportToFunctionsArea.value = !!document.querySelector('#functions-area .button-group');

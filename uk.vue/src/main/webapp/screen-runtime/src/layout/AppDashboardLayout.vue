@@ -1,12 +1,12 @@
 <script lang="ts" setup>
 /**
- * Dashboard grid â€” Stripe / Grafana widget board
+ * Dashboard grid — Stripe / Grafana widget board
  */
 defineOptions({name: 'AppDashboardLayout'});
 
 withDefaults(
     defineProps<{
-      /** Grid column count (1â€“6) */
+      /** Grid column count (1–6) */
       columns?: number;
       /** Grid gap (px) */
       gap?: number;

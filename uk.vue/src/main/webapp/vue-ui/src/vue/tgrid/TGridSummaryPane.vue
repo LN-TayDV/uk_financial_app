@@ -14,7 +14,7 @@ const props = defineProps<{
 
 const leafColumns = computed(() => flattenColumns(props.columns));
 
-/** DÃ²ng tá»•ng cÄƒn theo cÃ¹ng quy táº¯c vá»›i cell dá»¯ liá»‡u â€” sá»‘ cÄƒn pháº£i, cÃ²n láº¡i cÄƒn giá»¯a */
+/** Dòng tổng căn theo cùng quy tắc với cell dữ liệu — số căn phải, còn lại căn giữa */
 const summaryCellClass = (col: TGridColumn) => (col.dataType === 'number' ? 'halign-right' : 'halign-center');
 
 const colWidth = (col: TGridColumn) => {
@@ -47,7 +47,7 @@ const tableStyle = computed(() => ({
 </script>
 
 <template>
-    <!-- mgrid-fixed-summaries / mgrid-free-summaries inner tabletgrid.ts start() â€Etd uses _prtCell only, no classes -->
+    <!-- mgrid-fixed-summaries / mgrid-free-summaries inner tabletgrid.ts start()  Etd uses _prtCell only, no classes -->
     <table :style="tableStyle">
         <colgroup>
             <col v-for="col in leafColumns" :key="col.key" :style="{ width: colWidth(col) }"/>

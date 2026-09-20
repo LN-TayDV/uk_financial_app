@@ -1,4 +1,4 @@
-/** TGrid date cell â€” ti.dateFormat / ramass equivalent */
+/** TGrid date cell — ti.dateFormat / ramass equivalent */
 import {VI_DATE_DISPLAY_FORMAT} from '../datepicker/datepicker-config';
 
 export type DateFormatKind = 'ymd' | 'ym' | 'y' | string;
@@ -13,7 +13,7 @@ function normalizeFormatKind(format?: string): DateFormatKind {
     return 'ymd';
 }
 
-/** display format â€” legacy moment.format(formats[0]) */
+/** display format — legacy moment.format(formats[0]) */
 export function formatGridDateDisplay(v: any, format?: string): string {
     const s = String(v ?? '').trim();
     if (!s) return '';
@@ -67,7 +67,7 @@ export function normalizeGridDateStore(v: any, format?: string): any {
     return s.replace(/\//g, '');
 }
 
-/** datepicker UI â€” dd/MM/yyyy (dayjs: MM = month) */
+/** datepicker UI — dd/MM/yyyy (dayjs: MM = month) */
 export function datePickerUiFormat(format?: string): string {
     const kind = normalizeFormatKind(format);
     if (kind === 'y') return 'YYYY';
@@ -75,7 +75,7 @@ export function datePickerUiFormat(format?: string): string {
     return VI_DATE_DISPLAY_FORMAT;
 }
 
-/** Global export surface window.nts.uk â€” registerNtsUkGlobals used by do not remove */
+/** Global export surface window.nts.uk — registerNtsUkGlobals used by do not remove */
 export const common_ui_tgrid_grid_date_format = {
     datePickerUiFormat,
     formatGridDateDisplay,

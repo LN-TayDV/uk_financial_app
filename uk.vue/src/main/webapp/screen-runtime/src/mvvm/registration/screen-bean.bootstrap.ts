@@ -1,7 +1,7 @@
 /**
- * Auto-bootstrap mÃ n chÃ­nh â€” phÃ¡t hiá»‡n entry HTML *.vm.ts vÃ  mount index.vue.
+ * Auto-bootstrap màn chính — phát hiện entry HTML *.vm.ts và mount index.vue.
  *
- * Modal registerOnly khÃ´ng auto-mount; chá»‰ Ä‘Äƒng kÃ½ lifecycle qua registerScreenView.
+ * Modal registerOnly không auto-mount; chỉ đăng ký lifecycle qua registerScreenView.
  */
 import type { App } from 'vue';
 import { loadScreenVm } from '../view/loaders/load-screen-vm';
@@ -13,10 +13,10 @@ import { isScreenMounted } from '../shell/mount-screen';
 import { mountScreenView, type ScreenModel } from '../view-model/screen-model';
 import { resolveRegisteredScreenVm } from '../view-model/screen-vm-registry';
 
-/** URL module *.vm.ts entry â€” Vite plugin gá»i markScreenVmHtmlEntry(import.meta.url) Ä‘áº§u file */
+/** URL module *.vm.ts entry — Vite plugin gọi markScreenVmHtmlEntry(import.meta.url) đầu file */
 let screenVmEntryModuleUrl: string | null = null;
 
-/** ÄÃ¡nh dáº¥u module Ä‘ang load (chá»‰ *.vm.ts cÃ³ @Bean) â€” pháº£i gá»i trÆ°á»›c khi decorator cháº¡y */
+/** Đánh dấu module đang load (chỉ *.vm.ts có @Bean) — phải gọi trước khi decorator chạy */
 export function markScreenVmHtmlEntry(moduleUrl: string): void {
     screenVmEntryModuleUrl = moduleUrl;
 }
@@ -30,20 +30,20 @@ function normalizeModuleUrl(url: string): string {
     }
 }
 
-/** Náº¿u Ä‘Ã£ createScreenVm() thÃ¬ template vÃ  bootstrap dÃ¹ng chung vm */
+/** Nếu đã createScreenVm() thì template và bootstrap dùng chung vm */
 export function resolveScreenViewInstance(BeanClass: ScreenViewConstructor): ScreenModel {
     return resolveRegisteredScreenVm(BeanClass) ?? new BeanClass();
 }
 
 /**
- * CÃ³ pháº£i entry &lt;script src="*.vm.ts"&gt; trong index.html khÃ´ng.
- * KhÃ´ng dÃ¹ng import.meta.url cá»§a file bootstrap â€” so khá»›p URL do vm.ts Ä‘Ã¡nh dáº¥u.
+ * Có phải entry &lt;script src="*.vm.ts"&gt; trong index.html không.
+ * Không dùng import.meta.url của file bootstrap — so khớp URL do vm.ts đánh dấu.
  */
 function isScreenVmHtmlEntry(): boolean {
     if (typeof document === 'undefined' || !screenVmEntryModuleUrl) {
         return false;
     }
-    // Prod esbuild â€” mountBean(Index) trong prod-entry, khÃ´ng auto-bootstrap
+    // Prod esbuild — mountBean(Index) trong prod-entry, không auto-bootstrap
     if (screenVmEntryModuleUrl.startsWith('prod:')) {
         return false;
     }
@@ -66,7 +66,7 @@ function isScreenVmHtmlEntry(): boolean {
     return false;
 }
 
-/** Chá»‰ auto mount vá»›i entry HTML *.vm.ts (modal dynamic load chá»‰ Ä‘Äƒng kÃ½ lifecycle) */
+/** Chỉ auto mount với entry HTML *.vm.ts (modal dynamic load chỉ đăng ký lifecycle) */
 export function shouldAutoMountBean(options: ScreenRegistration): boolean {
     if (options.registerOnly) {
         return false;
@@ -81,8 +81,8 @@ export function shouldAutoMountBean(options: ScreenRegistration): boolean {
 }
 
 /**
- * Load index.vue tá»« path rá»“i khá»Ÿi Ä‘á»™ng mÃ n hÃ¬nh.
- * Chá»‰ cáº§n viáº¿t @Bean trong *.vm.ts â€” khÃ´ng cáº§n import View / mountBean.
+ * Load index.vue từ path rồi khởi động màn hình.
+ * Chỉ cần viết @Bean trong *.vm.ts — không cần import View / mountBean.
  */
 export async function autoBootstrapBean(BeanClass: ScreenViewConstructor): Promise<App> {
     const registration = screenBeanRegistry.getByClass(BeanClass);
@@ -91,7 +91,7 @@ export async function autoBootstrapBean(BeanClass: ScreenViewConstructor): Promi
     }
     const meta = registration.options;
     if (meta.registerOnly) {
-        throw new Error(`[Bean] ${BeanClass.name} is registerOnly â€” cannot auto-bootstrap`);
+        throw new Error(`[Bean] ${BeanClass.name} is registerOnly — cannot auto-bootstrap`);
     }
 
     const view = await loadScreenVm(meta.path);
@@ -103,7 +103,7 @@ export async function autoBootstrapBean(BeanClass: ScreenViewConstructor): Promi
     });
 }
 
-/** Äáº·t lá»‹ch bootstrap báº¥t Ä‘á»“ng bá»™ sau khi Ã¡p dá»¥ng decorator */
+/** Đặt lịch bootstrap bất đồng bộ sau khi áp dụng decorator */
 export function scheduleAutoBootstrapBean(
     BeanClass: ScreenViewConstructor,
     options: ScreenRegistration,
@@ -111,7 +111,7 @@ export function scheduleAutoBootstrapBean(
     if (!shouldAutoMountBean(options)) {
         return;
     }
-    // HMR / @Bean evaluate láº¡i â€” khÃ´ng unmount app Ä‘ang cháº¡y (trÃ¡nh layout nháº£y)
+    // HMR / @Bean evaluate lại — không unmount app đang chạy (tránh layout nhảy)
     if (isScreenMounted()) {
         return;
     }

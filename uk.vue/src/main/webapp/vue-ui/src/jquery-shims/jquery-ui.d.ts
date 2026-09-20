@@ -1,5 +1,5 @@
 /**
- * jQuery UI / plugin UK â€” dÃ¹ng $() sau ensureJQueryUi()
+ * jQuery UI / plugin UK — dùng $() sau ensureJQueryUi()
  */
 interface JQuery {
     accordion(options?: any): JQuery;

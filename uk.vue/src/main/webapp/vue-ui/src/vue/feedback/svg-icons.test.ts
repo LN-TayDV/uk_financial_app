@@ -32,7 +32,7 @@ describe('svg-icons viewBox', () => {
         assert.deepEqual(missing, []);
     });
 
-    it('viewBox bao tron hinh ve â€” khong cat mat net', () => {
+    it('viewBox bao tron hinh ve — khong cat mat net', () => {
         for (const [name, markup] of Object.entries(SVG_ICONS)) {
             const box = parseBox(getSvgIconViewBox(name));
 
@@ -59,7 +59,7 @@ describe('svg-icons viewBox', () => {
         assert.equal(getSvgIconViewBox('CHECKBOX'), '0 0 33 34');
         assert.equal(getSvgIconViewBox('NO_IMAGE'), '0 0 106 106');
         assert.equal(getSvgIconViewBox('FILE_PLUS'), '0 0 8 10');
-        // icon co noi dung lech khoi goc toa do â€” viewBox phai bat dau tu chinh vung ve
+        // icon co noi dung lech khoi goc toa do — viewBox phai bat dau tu chinh vung ve
         assert.equal(getSvgIconViewBox('THREE_DOT'), '14 7 3 15');
     });
 
@@ -69,7 +69,7 @@ describe('svg-icons viewBox', () => {
         assert.equal(getSvgIconMarkup('INFO_SELECT'), SVG_ICONS.INFO);
     });
 
-    it('ten khong ton tai â€” markup rong, viewBox mac dinh', () => {
+    it('ten khong ton tai — markup rong, viewBox mac dinh', () => {
         assert.equal(getSvgIconMarkup('KHONG_CO_ICON_NAY'), '');
         assert.equal(getSvgIconMarkup(undefined), '');
         assert.equal(getSvgIconViewBox('KHONG_CO_ICON_NAY'), '0 0 24 24');

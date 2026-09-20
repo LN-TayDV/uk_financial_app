@@ -1,7 +1,7 @@
 /// <reference types="node" />
 /**
- * Rewrite import/@use/glob cÃ³ Ä‘Æ°á»ng dáº«n tÆ°Æ¡ng Ä‘á»‘i `../.../common/vue-ui|screen-runtime/...`
- * â†’ uk.vue hub (product webapp khÃ´ng cáº§n thÆ° má»¥c webapp/common).
+ * Rewrite import/@use/glob có đường dẫn tương đối `../.../common/vue-ui|screen-runtime/...`
+ * → uk.vue hub (product webapp không cần thư mục webapp/common).
  */
 import fs from 'node:fs';
 import { resolve } from 'node:path';

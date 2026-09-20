@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-/** v-icon svg-icon â€EtÆ°Æ¡ng Ä‘Æ°Æ¡ng v-icon.ts (inline SVG) */
+/** v-icon svg-icon  Etương đương v-icon.ts (inline SVG) */
 import {computed} from 'vue';
 import {getSvgIconMarkup} from './svg-icons';
 

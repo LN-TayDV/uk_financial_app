@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 /**
- * Tableâ€–Chart pairing â€” fixed 50/50, auto-stack below `stackBelow` (R4).
- * Not for reconciliation/compare UI (variable ratio, divider) â€” see AppCompareLayout for that.
+ * Table‖Chart pairing — fixed 50/50, auto-stack below `stackBelow` (R4).
+ * Not for reconciliation/compare UI (variable ratio, divider) — see AppCompareLayout for that.
  */
 defineOptions({name: 'AppPairLayout'});
 

@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 /**
- * Ã” nháº­p nhiá»u dÃ²ng â€” port editor-ko-ext ntsMultilineEditor
+ * Ô nhập nhiều dòng — port editor-ko-ext ntsMultilineEditor
  */
 import {countHalf} from '../../../text/count-half';
 

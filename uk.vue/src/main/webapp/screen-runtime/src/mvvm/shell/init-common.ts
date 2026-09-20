@@ -1,8 +1,8 @@
 /**
- * Khá»Ÿi táº¡o chung má»i mÃ n â€” routing catalog, globals, i18n, warmup ná»n.
+ * Khởi tạo chung mọi màn — routing catalog, globals, i18n, warmup nền.
  *
- * Ã nghÄ©a: mount-screen chá»‰ chá» pháº§n Ä‘á»“ng bá»™; jQuery UI / datepicker cháº¡y ná»n
- * Ä‘á»ƒ reload mÃ n â‰ˆ1s (mÃ n sau trong session bá» qua warmup Ä‘Ã£ xong).
+ * Ý nghĩa: mount-screen chỉ chờ phần đồng bộ; jQuery UI / datepicker chạy nền
+ * để reload màn ≈1s (màn sau trong session bỏ qua warmup đã xong).
  */
 import {
     ensureAccordion,
@@ -32,7 +32,7 @@ import { initializeScreenRoutingCatalog } from '../../url/screen-routing-catalog
 let initPromise: Promise<void> | null = null;
 let softNavigationInstalled = false;
 
-/** Äá»“ng bá»™ viewContext tá»« window.__viewContext (BE inject vÃ o HTML) */
+/** Đồng bộ viewContext từ window.__viewContext (BE inject vào HTML) */
 function syncViewContextFromWindow(): void {
     if (typeof window === 'undefined') {
         return;
@@ -43,7 +43,7 @@ function syncViewContextFromWindow(): void {
     }
 }
 
-/** Expose ntsModal / mountScreen / getModel lÃªn window â€” legacy script vÃ  soft nav */
+/** Expose ntsModal / mountScreen / getModel lên window — legacy script và soft nav */
 function registerScreenGlobals(): void {
     if (typeof window === 'undefined') {
         return;
@@ -64,7 +64,7 @@ function registerScreenGlobals(): void {
     w.nts.uk.ui.mountScreen = mountScreen;
 }
 
-/** Soft navigation â€” intercept link + popstate (cÃ i má»™t láº§n) */
+/** Soft navigation — intercept link + popstate (cài một lần) */
 function installScreenSoftNavigation(): void {
     if (softNavigationInstalled || typeof window === 'undefined') {
         return;
@@ -73,7 +73,7 @@ function installScreenSoftNavigation(): void {
     wireSoftNavigation();
 }
 
-/** [Sync] Báº¯t buá»™c trÆ°á»›c má»i ajax / mount â€” khÃ´ng I/O */
+/** [Sync] Bắt buộc trước mọi ajax / mount — không I/O */
 export function ensureCommonSyncBootstrap(): void {
     initializeScreenRoutingCatalog();
     syncViewContextFromWindow();
@@ -81,29 +81,29 @@ export function ensureCommonSyncBootstrap(): void {
     registerNtsUkGlobals();
     installScreenSoftNavigation();
     // T-002 (docs/research/system_audit/16_STATE_MANAGEMENT_AUDIT.md): registerScreenDialogService()
-    // existed but was never called anywhere in the production bootstrap chain â€” getDialogService()
+    // existed but was never called anywhere in the production bootstrap chain — getDialogService()
     // threw "DialogService is not registered" for any of the 85 fleet-wide call sites. Idempotent.
     registerScreenDialogService();
 }
 
-/** Pháº§n async cáº§n chá» trÆ°á»›c mount â€” i18n, theme, constraint cache */
+/** Phần async cần chờ trước mount — i18n, theme, constraint cache */
 async function initCommonForMount(): Promise<void> {
     ensureCommonSyncBootstrap();
-    // Hydrate constraint tá»« session â€” loadPrimitiveConstraints cÃ³ thá»ƒ bá» qua API
+    // Hydrate constraint từ session — loadPrimitiveConstraints có thể bỏ qua API
     hydrateConstraintsFromSessionCache();
-    // i18n soft-fail â€” BE down/404 khÃ´ng cháº·n mount
+    // i18n soft-fail — BE down/404 không chặn mount
     try {
         await loadI18nResources();
     } catch (err) {
-        console.warn('[init-common] i18n load failed â€” continuing mount', err);
+        console.warn('[init-common] i18n load failed — continuing mount', err);
     }
-    // Theme brand â€” chá»‰ uk-fn-theme-* (trÃ¡nh trÃ¹ng CSS trÃªn html cha)
+    // Theme brand — chỉ uk-fn-theme-* (tránh trùng CSS trên html cha)
     applyThemeVariant();
-    // Prod Ä‘Ã£ cÃ³ common.bundle.css â€” bá» warmup base.css legacy
+    // Prod đã có common.bundle.css — bỏ warmup base.css legacy
     prepareStylesWhenPlatformBundlePresent();
 }
 
-/** jQuery UI / widget CSS â€” ná»n; mÃ n thá»© 2+ trong session bá» qua náº¿u Ä‘Ã£ warmup */
+/** jQuery UI / widget CSS — nền; màn thứ 2+ trong session bỏ qua nếu đã warmup */
 function startCommonWarmup(): void {
     if (warmupPromise || isPlatformWarmupDoneInSession()) {
         return;
@@ -127,8 +127,8 @@ function startCommonWarmup(): void {
 let warmupPromise: Promise<void> | null = null;
 
 /**
- * initCommon â€” singleton; láº§n gá»i sau tráº£ cÃ¹ng Promise.
- * TÃ i nguyÃªn náº·ng (datepicker, v.v.) cháº¡y ná»n sau khi mount Ä‘Æ°á»£c phÃ©p.
+ * initCommon — singleton; lần gọi sau trả cùng Promise.
+ * Tài nguyên nặng (datepicker, v.v.) chạy nền sau khi mount được phép.
  */
 export async function initCommon(): Promise<void> {
     if (initPromise) {
@@ -151,7 +151,7 @@ export function isCommonInitialized(): boolean {
     return initPromise !== null;
 }
 
-/** Test / SPA reset â€” xÃ³a singleton init vÃ  warmup */
+/** Test / SPA reset — xóa singleton init và warmup */
 export function resetCommonInit(): void {
     initPromise = null;
     warmupPromise = null;
@@ -159,7 +159,7 @@ export function resetCommonInit(): void {
     void import('../../url/screen-routing-catalog').then((m) => m.resetScreenRoutingCatalogForTests());
 }
 
-/** Chá» warmup ná»n â€” khi mÃ n cáº§n datepicker ngay sau mount */
+/** Chờ warmup nền — khi màn cần datepicker ngay sau mount */
 export function whenCommonWarmupDone(): Promise<void> {
     return warmupPromise ?? Promise.resolve();
 }

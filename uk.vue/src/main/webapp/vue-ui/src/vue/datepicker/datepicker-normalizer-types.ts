@@ -1,18 +1,18 @@
 /**
- * datepicker-ko-ext DatePickerNormalizer â€Ekiá»ƒu/háº±ng
+ * datepicker-ko-ext DatePickerNormalizer  Ekiểu/hằng
  */
 
-/** cssRanger â€Echá»EÄ‘á»‹nh class CSS cho Ã´ nÄƒm/thÃ¡ng/ngÃ y (tÆ°Æ¡ng Ä‘Æ°Æ¡ng KO cssRanger) */
+/** cssRanger  EchềEđịnh class CSS cho ô năm/tháng/ngày (tương đương KO cssRanger) */
 export type CssRanger = Record<string, any> | any[];
 
-/** Káº¿t quáº£ parse chuá»—i ngÃ y */
+/** Kết quả parse chuỗi ngày */
 export interface ParsedDate {
     year: number;
     month: number;
     date?: number;
 }
 
-/** Options ná»™i bá»EUK datepicker */
+/** Options nội bềEUK datepicker */
 export interface DatepickerOptions {
     format?: string;
     mutedClass?: string;
@@ -21,24 +21,24 @@ export interface DatepickerOptions {
     monthsShort?: string[];
 }
 
-/** Callback khi Ä‘á»•i tooltip nÄƒm (tÆ°Æ¡ng thÃ­ch jQuery Deferred .done) */
+/** Callback khi đổi tooltip năm (tương thích jQuery Deferred .done) */
 export interface FuncChangeYearOnTooltip {
     (year: number): { done: (cb: () => void) => void };
 }
 
-/** TÃ´ mÃ u cssRanger â€Evá»EtrÃ­ view prev/current/next */
+/** Tô màu cssRanger  EvềEtrí view prev/current/next */
 export enum ViewLocation {
     PREV,
     CURRENT,
     NEXT,
 }
 
-/** Thao tÃ¡c DOM ná»™i bá»EUK datepicker â€EdÃ¹ng $() sau ensureDatepicker() */
+/** Thao tác DOM nội bềEUK datepicker  Edùng $() sau ensureDatepicker() */
 export function jq(selector: any): JQuery {
     return $(selector as string | Element | Document | Window);
 }
 
-/** Háº±ng format ngÃ y (tÆ°Æ¡ng Ä‘Æ°Æ¡ng KO DatePickerNormalizer) */
+/** Hằng format ngày (tương đương KO DatePickerNormalizer) */
 export const DATEPICKER_FORMAT = {
     NAMESPACE: 'datepicker',
     YEARS: 'years',
@@ -49,9 +49,9 @@ export const DATEPICKER_FORMAT = {
     YEAR: 'year',
     MONTH: 'month',
     DAY: 'day',
-    YEAR_TEXT: ' nÄƒm',
+    YEAR_TEXT: ' năm',
     MONTH_TEXT: '',
-    PERIOD_TEXT: ' tÃ i chÃ­nh',
+    PERIOD_TEXT: ' tài chính',
     Y: 'YYYY',
     YM: 'YYYY/MM',
     YMD: 'YYYY/MM/DD',

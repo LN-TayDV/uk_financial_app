@@ -13,35 +13,35 @@ const core = require(path.join(buildDir, 'discover-screen-modules.cjs')) as {
     discoverHtmlScreens: (moduleRoot: string, modulePath: string) => string[];
 };
 
-/** Cho Vite â€” danh sÃ¡ch screen id dÆ°á»›i module (a, b, â€¦) */
+/** Cho Vite — danh sách screen id dưới module (a, b, …) */
 export function discoverScreens(moduleRoot: string, modulePath: string): string[] {
     return core.discoverScreens(moduleRoot, modulePath);
 }
 
-/** HTML entry â€” bá» registerOnly (modal) */
+/** HTML entry — bỏ registerOnly (modal) */
 export function discoverHtmlScreens(moduleRoot: string, modulePath: string): string[] {
     return core.discoverHtmlScreens(moduleRoot, modulePath);
 }
 
 export type SyncEntryHtmlOptions = {
     /**
-     * prod Vite build â€” common.bundle.css do import map plugin inject nÃªn
-     * khÃ´ng Ä‘Æ°a vÃ o entry HTML (náº¿u cÃ³ thÃ¬ Vite rebundle 173KB má»—i mÃ n hÃ¬nh)
+     * prod Vite build — common.bundle.css do import map plugin inject nên
+     * không đưa vào entry HTML (nếu có thì Vite rebundle 173KB mỗi màn hình)
      */
     prodBuild?: boolean;
-    /** Dev gateway â€” script src cÃ³ prefix nts.uk.*.web (giá»‘ng URL trÃ¬nh duyá»‡t) */
+    /** Dev gateway — script src có prefix nts.uk.*.web (giống URL trình duyệt) */
     webAppId?: WebAppId;
 };
 
 /**
- * Prod Vite staging under `.generated/{module}/.prod-entry/` â€”
+ * Prod Vite staging under `.generated/{module}/.prod-entry/` —
  * NEVER overwrite live hub entries (`{screenId}/index.html`) that `uk run` serves.
  */
 export function moduleProdEntryHtmlRoot(generatedRoot: string): string {
     return path.join(generatedRoot, '.prod-entry');
 }
 
-/** HTML entry â€” prodBuild writes under `.prod-entry`; otherwise live `.generated/{screenId}` */
+/** HTML entry — prodBuild writes under `.prod-entry`; otherwise live `.generated/{screenId}` */
 export function syncEntryHtml(
     modulePath: string,
     screenIds: string[],
@@ -71,7 +71,7 @@ export function syncEntryHtml(
     pruneStaleGeneratedHtml(htmlRoot, screenIds);
 }
 
-/** XÃ³a HTML dev cá»§a mÃ n Ä‘Ã£ gá»¡ / Ä‘á»•i tÃªn */
+/** Xóa HTML dev của màn đã gỡ / đổi tên */
 function pruneStaleGeneratedHtml(generatedRoot: string, activeScreenIds: string[]): void {
     if (!fs.existsSync(generatedRoot)) {
         return;
@@ -104,7 +104,7 @@ function screenMainScriptSrc(
     return `/${webAppName(options.webAppId)}/${rel}`;
 }
 
-/** Vite-only â€” inject loadDevScreenView vÃ o prebuilt common.bundle */
+/** Vite-only — inject loadDevScreenView vào prebuilt common.bundle */
 const DEV_SCREEN_LOADER_SRC =
     '/common/screen-runtime/src/mvvm/view/loaders/register-vite-dev-screen-loader.ts';
 
@@ -119,7 +119,7 @@ const {
 function screenHtmlTemplate(mainScriptSrc: string, prodBuild = false): string {
     /**
      * Dev: importmap FIRST, then CSS/modulepreload.
-     * Spec: modulepreload before importmap â†’ map ignored â†’ bare "vue" fails.
+     * Spec: modulepreload before importmap → map ignored → bare "vue" fails.
      */
     const importMap = createScreenImportMapScriptTag();
     const resources = createScreenResourceHeadLines().join('\n  ');
@@ -128,7 +128,7 @@ function screenHtmlTemplate(mainScriptSrc: string, prodBuild = false): string {
         : `  ${importMap}
   ${resources}
 `;
-    // Hai tháº» script[src] â€” giá»¯ isScreenVmHtmlEntry (khá»›p *.vm.ts); module cháº¡y theo thá»© tá»±
+    // Hai thẻ script[src] — giữ isScreenVmHtmlEntry (khớp *.vm.ts); module chạy theo thứ tự
     const bodyScripts = prodBuild
         ? `  <script type="module" src="${mainScriptSrc}"></script>`
         : `  <script type="module" src="${DEV_SCREEN_LOADER_SRC}"></script>

@@ -1,5 +1,5 @@
 /**
- * Validate khoáº£ng ngÃ y-giá» â€” port datetimerangeeditor-ko.ext
+ * Validate khoảng ngày-giờ — port datetimerangeeditor-ko.ext
  */
 import dayjs from 'dayjs';
 import customParseFormat from 'dayjs/plugin/customParseFormat';

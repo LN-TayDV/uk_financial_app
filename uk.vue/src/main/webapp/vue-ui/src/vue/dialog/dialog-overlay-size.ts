@@ -1,5 +1,5 @@
 /**
- * nts-dialog / nts-modal â€Ewidthãƒ»height ã‚Einline style ã«å¤‰æ›
+ * nts-dialog / nts-modal  Ewidth・height めEinline style に変換
  */
 
 export function resolveOverlayBoxStyle(

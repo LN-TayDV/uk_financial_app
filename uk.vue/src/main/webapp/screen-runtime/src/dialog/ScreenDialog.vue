@@ -1,14 +1,14 @@
 <script setup lang="ts">
 /**
- * Dialog mÃ n hÃ¬nh â€” hai cháº¿ Ä‘á»™:
- * - `screen="ffr/001/b"` â€” load VM mÃ n phá»¥ + lifecycle host
- * - KhÃ´ng cÃ³ screen â€” nts-dialog thÆ°á»ng (slot tÃ¹y Ã½)
+ * Dialog màn hình — hai chế độ:
+ * - `screen="ffr/001/b"` — load VM màn phụ + lifecycle host
+ * - Không có screen — nts-dialog thường (slot tùy ý)
  *
- * Luá»“ng má»Ÿ modal:
- * [1] watch screen â†’ load/cache SFC + prepareModalScreenVm
- * [2] ScreenLifecycleHost â†’ init/mount/destroy @Bean
- * [3] provide params/close â†’ useScreenModal trong VM
- * [4] Ä‘Ã³ng â†’ setScreenModalCloseData â†’ finishClose (Host)
+ * Luồng mở modal:
+ * [1] watch screen → load/cache SFC + prepareModalScreenVm
+ * [2] ScreenLifecycleHost → init/mount/destroy @Bean
+ * [3] provide params/close → useScreenModal trong VM
+ * [4] đóng → setScreenModalCloseData → finishClose (Host)
  */
 import { NtsDialog, NtsErrorDialog, ERROR_SCOPE_KEY, getErrors } from 'nts.uk.vue.web';
 import type { Component } from 'vue';
@@ -32,9 +32,9 @@ defineOptions({ name: 'ScreenDialog', inheritAttrs: false });
 const props = withDefaults(
     defineProps<{
         modelValue?: boolean;
-        /** Path mÃ n hÃ¬nh phá»¥ â€” vÃ­ dá»¥: `ffr/001/b` */
+        /** Path màn hình phụ — ví dụ: `ffr/001/b` */
         screen?: string;
-        /** Param truyá»n cho mÃ n hÃ¬nh phá»¥ (tham sá»‘ thá»© 2 cá»§a ntsModal imperative) */
+        /** Param truyền cho màn hình phụ (tham số thứ 2 của ntsModal imperative) */
         params?: unknown;
         title?: string;
         width?: number | string;
@@ -82,7 +82,7 @@ const hasCustomFooter = ref(false);
 
 const isScreenMode = computed(() => Boolean(props.screen));
 
-/** Chá»‰ hiá»ƒn thá»‹ sau khi load xong VM mÃ n hÃ¬nh phá»¥ â€” trÃ¡nh nháº£y chiá»u cao */
+/** Chỉ hiển thị sau khi load xong VM màn hình phụ — tránh nhảy chiều cao */
 const dialogVisible = computed({
     get: () => open.value && (!isScreenMode.value || loadedVm.value != null),
     set: (visible: boolean) => {
@@ -119,7 +119,7 @@ watch(
             loadedVm.value = null;
             return;
         }
-        // [1] SFC cache â€” VM váº«n recreate (trÃ¡nh state/param cÅ©)
+        // [1] SFC cache — VM vẫn recreate (tránh state/param cũ)
         const cached = getCachedScreenVm(viewPath);
         if (cached) {
             prepareModalScreenVm(viewPath);
@@ -202,7 +202,7 @@ onBeforeUnmount(() => {
                         class="normal large"
                         @click="closeDialog"
                     >
-                        é–‰ã˜ã‚‹
+                        閉じる
                     </button>
                 </ui-function-bar>
             </template>

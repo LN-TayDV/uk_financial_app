@@ -1,5 +1,5 @@
 /**
- * Logic thuáº§n UiHeaderMegaMenu â€” bá»‘ cá»¥c sheet, khÃ´ng phá»¥ thuá»™c DOM
+ * Logic thuần UiHeaderMegaMenu — bố cục sheet, không phụ thuộc DOM
  */
 
 export const MEGA_MENU_SHEET_BRIDGE_HEIGHT_PX = 8;
@@ -17,7 +17,7 @@ export function resolveMegaMenuSheetWidthPx(
     viewportWidth?: number,
 ): number {
     const count = Math.max(1, subGroupCount);
-    // Gap chá»‰ giá»¯a cá»™t (nâˆ’1), khÃ´ng cá»™ng thÃªm á»Ÿ mÃ©p pháº£i sheet
+    // Gap chỉ giữa cột (n−1), không cộng thêm ở mép phải sheet
     const raw =
         count * MEGA_MENU_SUB_GROUP_COLUMN_WIDTH_PX +
         Math.max(0, count - 1) * MEGA_MENU_SUB_GROUP_COLUMN_GAP_PX +

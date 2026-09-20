@@ -10,5 +10,5 @@ export {
     getConstraintFromContext,
 } from '../../view-context';
 
-/** Báº£n gá»‘c base.web ui/validation.ts â€Evue/validation/base-web-archive.ts */
+/** Bản gốc base.web ui/validation.ts  Evue/validation/base-web-archive.ts */
 export type {LegacyValidationArchive} from './legacy-archive';

@@ -4,7 +4,7 @@ import {describe, it} from 'node:test';
 import {runScreenLifecycleHook} from '../src/mvvm/lifecycle/screen-lifecycle-runner';
 
 describe('runScreenLifecycleHook', () => {
-    it('cháº¡y hook thÃ nh cÃ´ng', async () => {
+    it('chạy hook thành công', async () => {
         const order: string[] = [];
         await runScreenLifecycleHook('init', async () => {
             order.push('init');
@@ -12,7 +12,7 @@ describe('runScreenLifecycleHook', () => {
         assert.deepEqual(order, ['init']);
     });
 
-    it('exception â€” log, khÃ´ng throw', async () => {
+    it('exception — log, không throw', async () => {
         const original = console.error;
         const logs: unknown[] = [];
         console.error = (...args: unknown[]) => logs.push(args);

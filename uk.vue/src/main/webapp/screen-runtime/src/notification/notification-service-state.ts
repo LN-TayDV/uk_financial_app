@@ -1,7 +1,7 @@
 /**
- * Store thÃ´ng bÃ¡o dÃ¹ng chung cho toÃ n bá»™ UK app â€” cÃ¹ng máº«u reactive() singleton + hÃ m má»‡nh lá»‡nh
- * Ä‘Ã£ dÃ¹ng cho screen-dialog-service-state.ts (khÃ´ng cÃ³ Pinia/Vuex trong repo nÃ y, khÃ´ng tá»± thÃªm má»›i).
- * UkNotificationWidget chá»‰ Ä‘á»c state nÃ y â€” khÃ´ng tá»± chá»©a business rule.
+ * Store thông báo dùng chung cho toàn bộ UK app — cùng mẫu reactive() singleton + hàm mệnh lệnh
+ * đã dùng cho screen-dialog-service-state.ts (không có Pinia/Vuex trong repo này, không tự thêm mới).
+ * UkNotificationWidget chỉ đọc state này — không tự chứa business rule.
  */
 import {reactive} from 'vue';
 import type {UkNotification, UkNotificationInput} from './notification.types';
@@ -25,9 +25,9 @@ function logicalKey(code: string, key?: string): string {
 }
 
 /**
- * Publish má»™t Ä‘iá»u kiá»‡n nghiá»‡p vá»¥. CÃ¹ng (code + key) â†’ cáº­p nháº­t notification hiá»‡n cÃ³ táº¡i chá»—
- * (khÃ´ng táº¡o báº£n sao má»—i láº§n render/poll) vÃ  tá»± Ä‘Æ°a resolved vá» false náº¿u trÆ°á»›c Ä‘Ã³ Ä‘Ã£ resolved
- * rá»“i Ä‘iá»u kiá»‡n láº¡i phÃ¡t sinh.
+ * Publish một điều kiện nghiệp vụ. Cùng (code + key) → cập nhật notification hiện có tại chỗ
+ * (không tạo bản sao mỗi lần render/poll) và tự đưa resolved về false nếu trước đó đã resolved
+ * rồi điều kiện lại phát sinh.
  */
 export function publishNotification(input: UkNotificationInput): UkNotification {
     const {key, ...rest} = input;
@@ -58,7 +58,7 @@ export function publishNotification(input: UkNotificationInput): UkNotification 
     return created;
 }
 
-/** Äiá»u kiá»‡n nghiá»‡p vá»¥ Ä‘Ã£ háº¿t â€” Ä‘Ã¡nh dáº¥u resolved, khÃ´ng xoÃ¡ khá»i lá»‹ch sá»­ ngay */
+/** Điều kiện nghiệp vụ đã hết — đánh dấu resolved, không xoá khỏi lịch sử ngay */
 export function resolveNotification(code: string, key?: string): void {
     const wantedKey = logicalKey(code, key);
     const target = notificationServiceState.notifications.find(

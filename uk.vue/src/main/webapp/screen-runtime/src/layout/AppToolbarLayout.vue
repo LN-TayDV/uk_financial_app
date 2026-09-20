@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 /**
- * Toolbar page â€” breadcrumb rail + action bar + scroll body (SAP Fiori / Material)
+ * Toolbar page — breadcrumb rail + action bar + scroll body (SAP Fiori / Material)
  */
 import type {AppBreadcrumbItem} from './app-layout.types';
 

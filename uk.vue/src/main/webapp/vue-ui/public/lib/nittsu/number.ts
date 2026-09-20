@@ -1,4 +1,4 @@
-module nts.uk.ntsNumber {
+﻿module nts.uk.ntsNumber {
 
     function isInteger(value: any, option?: any) {
         if (option !== undefined && option.groupseperator !== undefined) {

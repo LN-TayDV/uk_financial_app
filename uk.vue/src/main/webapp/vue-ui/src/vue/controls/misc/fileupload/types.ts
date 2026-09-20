@@ -1,5 +1,5 @@
 /**
- * NtsMultiFileUpload â€Ekiá»ƒu option (tÆ°Æ¡ng Ä‘Æ°Æ¡ng base.web fileupload-multi)
+ * NtsMultiFileUpload  Ekiểu option (tương đương base.web fileupload-multi)
  */
 export interface NtsMultiFileUploadOptions {
     multiple?: boolean;

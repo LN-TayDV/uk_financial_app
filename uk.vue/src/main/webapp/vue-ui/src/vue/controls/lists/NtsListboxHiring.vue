@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 /**
- * listbox-hiring-ko-ext â€Echo mÃ n tuyá»ƒn dá»¥ng (cá»™t icon + listbox-hiring-wrapper)
+ * listbox-hiring-ko-ext  Echo màn tuyển dụng (cột icon + listbox-hiring-wrapper)
  */
 import {computed, onMounted, onUnmounted, ref, watch} from 'vue';
 import {refreshHiringListScroll} from '../../grid/grid-scroll';
@@ -23,7 +23,7 @@ const props = withDefaults(
         rows?: number;
         width?: number | string;
         enable?: boolean;
-        /** çœç•¥ã‚»ãƒ« hover tooltip */
+        /** 省略セル hover tooltip */
         enableTooltip?: boolean;
         isShowColumnIcon?: boolean;
         miniMode?: boolean;
@@ -40,13 +40,13 @@ const wrapperId = computed(() => props.id ?? `listbox_hiring_${randomId()}`);
 const pk = () => props.optionsValue ?? 'code';
 const textKey = () => props.optionsText ?? 'name';
 
-/** åˆECSS â€Etext-limited ã§è¡Œå¹Eï¿½ï¿½å†Eï¿½ï¿½ã«å¼•ãä¼¸ã°ã•ã‚ŒãªãE*/
+/** 刁ECSS  Etext-limited で行幁E��冁E��に引き伸ばされなぁE*/
 const withTextLimited = (css?: string) => {
     const base = (css ?? 'nts-column').trim();
     return base.includes('text-limited') ? base : `${base} text-limited`.trim();
 };
 
-/** width æŒEï¿½ï¿½æ™‚ â€Eåç§°åˆ—ãŒ shell å¹Eï¿½ï¿½ã£ã±ãEï¿½ï¿½è¡Œï¿½Eä¼¸ã³ãªãEï¿½ï¿½E*/
+/** width 持E��時  E名称列が shell 幁E��っぱぁE��行�E伸びなぁE��E*/
 const hiringNameColWidth = (): number | undefined => {
     const w = props.width;
     if (w == null || w === '') return undefined;

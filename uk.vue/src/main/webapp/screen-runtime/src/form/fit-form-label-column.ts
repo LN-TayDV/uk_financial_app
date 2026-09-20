@@ -36,7 +36,7 @@ function fontFor(el: HTMLElement): string {
     return `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
 }
 
-/** Visible label string including required suffix `(Báº¯t buá»™c)`. */
+/** Visible label string including required suffix `(Bắt buộc)`. */
 export function formLabelDisplayText(el: HTMLElement): string {
     return (el.textContent ?? '').replace(/\s+/g, ' ').trim();
 }
@@ -70,7 +70,7 @@ export function measureFormLabelColumnWidth(
             w = el.scrollWidth || el.getBoundingClientRect().width;
         }
         if (!(w > 0)) {
-            // No canvas / layout (e.g. happy-dom): estimate from font-size Ã— length.
+            // No canvas / layout (e.g. happy-dom): estimate from font-size × length.
             const fs = parseFloat(getComputedStyle(probe).fontSize) || 13;
             w = text.length * fs * 0.62;
         }

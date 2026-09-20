@@ -1,11 +1,11 @@
 /**
- * Base composable cho form controls - trÃ­ch xuáº¥t logic chung tá»« NtsTextEditor, NtsNumberEditor
+ * Base composable cho form controls - trích xuất logic chung từ NtsTextEditor, NtsNumberEditor
  * @module composables/useNtsControl
  */
 import {computed, type ComputedRef, type Ref} from 'vue';
 import {useNtsControlError} from '../errors/useNtsControlError';
 
-/** Props chuáº©n cho control cÃ³ validation */
+/** Props chuẩn cho control có validation */
 export interface NtsControlProps {
     name?: string;
     enable?: boolean;
@@ -15,36 +15,36 @@ export interface NtsControlProps {
     constraint?: string;
 }
 
-/** Emit chuáº©n cho control cÃ³ validation */
+/** Emit chuẩn cho control có validation */
 export interface NtsControlEmits {
     (e: 'update:modelValue', value: unknown): void;
     (e: 'change', value: unknown): void;
     (e: 'validate', valid: boolean): void;
 }
 
-/** Result tá»« useNtsControl */
+/** Result từ useNtsControl */
 export interface UseNtsControlReturn {
-    /** Ref Ä‘áº¿n input element */
+    /** Ref đến input element */
     inputRef: Ref<HTMLElement | null>;
-    /** Control cÃ³ lá»—i khÃ´ng */
+    /** Control có lỗi không */
     hasError: ComputedRef<boolean>;
-    /** Control cÃ³ lá»—i (hÃ m) */
+    /** Control có lỗi (hàm) */
     fieldHasError: ComputedRef<boolean>;
-    /** ThÃ´ng bÃ¡o lá»—i hiá»‡n táº¡i */
+    /** Thông báo lỗi hiện tại */
     errorMessage: ComputedRef<string>;
-    /** Wrapper class vá»›i error state */
+    /** Wrapper class với error state */
     wrapperClass: ComputedRef<string[]>;
     /** ID cho input element */
     inputId: ComputedRef<string | undefined>;
-    /** Sync error style lÃªn DOM */
+    /** Sync error style lên DOM */
     syncErrorStyle: () => void;
 }
 
 /**
- * Composable base cho form controls - trÃ­ch xuáº¥t logic chung
- * @param inputRef - Ref Ä‘áº¿n input element
- * @param props - Props cá»§a component
- * @param extraErrorClass - ThÃªm class error tÃ¹y chá»‰nh
+ * Composable base cho form controls - trích xuất logic chung
+ * @param inputRef - Ref đến input element
+ * @param props - Props của component
+ * @param extraErrorClass - Thêm class error tùy chỉnh
  */
 export function useNtsControl<T extends NtsControlProps>(
     inputRef: Ref<HTMLElement | null>,
@@ -91,7 +91,7 @@ export function useNtsControl<T extends NtsControlProps>(
 }
 
 /**
- * Hook Ä‘á»ƒ bind validation cho control
+ * Hook để bind validation cho control
  */
 export function useControlValidation<T>(
     inputRef: Ref<HTMLElement | null>,

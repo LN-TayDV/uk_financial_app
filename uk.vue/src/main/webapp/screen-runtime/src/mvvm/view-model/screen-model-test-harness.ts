@@ -1,6 +1,6 @@
 import type { ScreenMainLifecycle } from '../lifecycle/screen-lifecycle.types';
 
-/** ViewModel tá»‘i thiá»ƒu â€” test lifecycle khÃ´ng DOM / khÃ´ng Vue mount */
+/** ViewModel tối thiểu — test lifecycle không DOM / không Vue mount */
 export type ScreenModelLike = {
     init(): void | Promise<void>;
     mount(): void | Promise<void>;
@@ -11,15 +11,15 @@ export type ScreenModelLike = {
 export type ScreenModelLifecyclePhase = 'init' | 'mount' | 'unmounted' | 'destroy';
 
 export type RunScreenModelLifecycleOptions = {
-    /** Máº·c Ä‘á»‹nh: init â†’ mount â†’ unmounted â†’ destroy */
+    /** Mặc định: init → mount → unmounted → destroy */
     phases?: ScreenModelLifecyclePhase[];
 };
 
 const DEFAULT_PHASES: ScreenModelLifecyclePhase[] = ['init', 'mount', 'unmounted', 'destroy'];
 
 /**
- * Cháº¡y lifecycle ViewModel thuáº§n â€” khÃ´ng createApp, khÃ´ng DOM.
- * DÃ¹ng trong `*.vm.ts` unit test hoáº·c test logic nghiá»‡p vá»¥.
+ * Chạy lifecycle ViewModel thuần — không createApp, không DOM.
+ * Dùng trong `*.vm.ts` unit test hoặc test logic nghiệp vụ.
  */
 export async function runScreenModelLifecycle(
     model: ScreenModelLike,
@@ -39,7 +39,7 @@ export async function runScreenModelLifecycle(
     return log;
 }
 
-/** Spy thá»© tá»± phase â€” assert trong test */
+/** Spy thứ tự phase — assert trong test */
 export function createScreenModelLifecycleSpy(): ScreenModelLike & { phases: ScreenModelLifecyclePhase[] } {
     const phases: ScreenModelLifecyclePhase[] = [];
     return {
@@ -59,7 +59,7 @@ export function createScreenModelLifecycleSpy(): ScreenModelLike & { phases: Scr
     };
 }
 
-/** Map sang hook mountScreen â€” test buildScreenLifecycle integration */
+/** Map sang hook mountScreen — test buildScreenLifecycle integration */
 export function toScreenMainLifecycle(model: ScreenModelLike): ScreenMainLifecycle {
     return {
         init: () => model.init(),

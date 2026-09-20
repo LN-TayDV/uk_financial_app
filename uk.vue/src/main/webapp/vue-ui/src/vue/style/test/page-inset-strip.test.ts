@@ -1,5 +1,5 @@
 /**
- * UI-MSG-002 â€” Warning / ui-notification layout owned by the component,
+ * UI-MSG-002 — Warning / ui-notification layout owned by the component,
  * not page CSS or legacy absolute #operation-info.
  */
 import assert from 'node:assert/strict';
@@ -31,7 +31,7 @@ describe('ui-notification CSS isolation (UI-MSG-002)', () => {
         assert.doesNotMatch(notification, /id="operation-info"/);
     });
 
-    it('master chrome mixin is flex strip â€” not absolute icon/close', () => {
+    it('master chrome mixin is flex strip — not absolute icon/close', () => {
         assert.match(opInfoLayout, /@mixin ui-notification-strip-layout/);
         assert.match(opInfoLayout, /display:\s*flex/);
         assert.match(opInfoLayout, /position:\s*static/);

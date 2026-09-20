@@ -4,7 +4,7 @@ import {describe, it} from 'node:test';
 import {distributeStretchWidths} from '../grid-layout';
 import type {TGridColumn} from '../types';
 
-/** R-table-07 â€” báº£ng trong `.uk-app-split__pane` pháº£i láº¥p Ä‘áº§y pane, khÃ´ng chá»«a vÃ¹ng cháº¿t */
+/** R-table-07 — bảng trong `.uk-app-split__pane` phải lấp đầy pane, không chừa vùng chết */
 describe('distributeStretchWidths', () => {
     const columns: TGridColumn[] = [
         {key: 'periodId', width: 100},
@@ -15,7 +15,7 @@ describe('distributeStretchWidths', () => {
     const baseWidthOf = (col: TGridColumn) => Number(col.width ?? 80);
     const totalBaseWidthPx = 390;
 
-    it('chia háº¿t pháº§n dÆ° â€” tá»•ng cá»™t khá»›p Ä‘Ãºng pane', () => {
+    it('chia hết phần dư — tổng cột khớp đúng pane', () => {
         const extra = distributeStretchWidths({
             columns,
             baseWidthOf,
@@ -24,10 +24,10 @@ describe('distributeStretchWidths', () => {
         });
         const grown = columns.reduce((sum, c) => sum + baseWidthOf(c) + extra[c.key], 0);
         assert.equal(grown, 650);
-        assert.ok(extra.periodId > extra.bctc, 'cá»™t rá»™ng hÆ¡n nháº­n pháº§n lá»›n hÆ¡n');
+        assert.ok(extra.periodId > extra.bctc, 'cột rộng hơn nhận phần lớn hơn');
     });
 
-    it('cá»™t Ä‘Ã£ vá»«a hoáº·c trÃ n pane thÃ¬ khÃ´ng giÃ£n', () => {
+    it('cột đã vừa hoặc tràn pane thì không giãn', () => {
         assert.deepEqual(
             distributeStretchWidths({
                 columns,
@@ -48,7 +48,7 @@ describe('distributeStretchWidths', () => {
         );
     });
 
-    it('khÃ´ng cÃ³ cá»™t giÃ£n Ä‘Æ°á»£c thÃ¬ tráº£ rá»—ng', () => {
+    it('không có cột giãn được thì trả rỗng', () => {
         assert.deepEqual(
             distributeStretchWidths({
                 columns: [],

@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-/** ntsgrid-jquery-ext SwitchButtons â€Ents-switch-container */
+/** ntsgrid-jquery-ext SwitchButtons  Ents-switch-container */
 import {computed} from 'vue';
 
 const props = defineProps<{

@@ -1,10 +1,10 @@
-/** Dung chung gridlist/listbox (base.web ROW_HEIGHT v.v.) */
+ï»¿/** Dung chung gridlist/listbox (base.web ROW_HEIGHT v.v.) */
 export const GRID_ROW_HEIGHT = 30;
 export const GRID_HEADER_HEIGHT = 30;
 export const GRID_SCROLL_WIDTH = 17;
 export const GRID_MAX_WIDTH_CHAR = 15;
 
-/** ï¿½cï¿½Xï¿½Nï¿½ï¿½ï¿½[ï¿½ï¿½ï¿½oï¿½[ï¿½ï¿½ ? CSS ï¿½Ïï¿½ï¿½Æï¿½ï¿½ï¿½ï¿½ï¿½Dï¿½ï¿½ */
+/** cƒXƒNƒ[ƒ‹ƒo[• ? CSS •Ï”‚ÆÀ‘ª‚ğ—Dæ */
 export function resolveGridScrollGutterPx(): number {
     if (typeof document !== 'undefined') {
         const raw = getComputedStyle(document.documentElement)

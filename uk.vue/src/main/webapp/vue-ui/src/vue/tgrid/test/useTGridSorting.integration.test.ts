@@ -5,7 +5,7 @@ import {useTGridSorting} from '../composables/useTGridSorting';
 import {mountCore, sampleColumns, sampleRows} from './integration-harness';
 
 describe('useTGridSorting integration', () => {
-    it('name column  â€” localeCompare ascending', () => {
+    it('name column  — localeCompare ascending', () => {
         const {core} = mountCore({features: []});
         const sorting = useTGridSorting(core);
         sorting.toggleSort('name');
@@ -16,7 +16,7 @@ describe('useTGridSorting integration', () => {
         );
     });
 
-    it('amount column  â€” numeric sort descending', () => {
+    it('amount column  — numeric sort descending', () => {
         const {core} = mountCore({features: [], columns: sampleColumns});
         const sorting = useTGridSorting(core);
         sorting.toggleSort('amount');
@@ -28,7 +28,7 @@ describe('useTGridSorting integration', () => {
         );
     });
 
-    it('date column  â€” YYYYMMDD sort', () => {
+    it('date column  — YYYYMMDD sort', () => {
         const {core} = mountCore({features: [], columns: sampleColumns});
         const sorting = useTGridSorting(core);
         sorting.toggleSort('date');

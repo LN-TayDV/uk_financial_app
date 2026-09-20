@@ -1,5 +1,5 @@
 /**
- * useNtsDatepicker â€Ekiá»ƒu public
+ * useNtsDatepicker  Ekiểu public
  */
 import type {MaybeRef, Ref} from 'vue';
 import type {DatePickerValueType} from './datepicker-config';
@@ -22,15 +22,15 @@ export interface UseNtsDatepickerOptions {
     startDate?: Ref<string | Date | null | undefined>;
     endDate?: Ref<string | Date | null | undefined>;
     autoHide?: boolean;
-    /** Hiá»ƒn thá»Edatepicker sau khá»Ÿi táº¡o (tÆ°Æ¡ng Ä‘Æ°Æ¡ng tgrid ramass) */
+    /** Hiển thềEdatepicker sau khởi tạo (tương đương tgrid ramass) */
     autoOpen?: boolean;
-    /** false â€Egiá»¯ picker trÃªn body (xá»­ lÃ½ overflow tgrid) */
+    /** false  Egiữ picker trên body (xử lý overflow tgrid) */
     flipPicker?: boolean;
-    /** true â€Eshow sau khi click Ã´ xong (trÃ¡nh Ä‘Ã³ng ngay bá»Ÿi clickDoc) */
+    /** true  Eshow sau khi click ô xong (tránh đóng ngay bởi clickDoc) */
     deferShowUntilClickEnd?: boolean;
-    /** z-index picker (TGrid cáº§n cao hÆ¡n mgrid overlay) */
+    /** z-index picker (TGrid cần cao hơn mgrid overlay) */
     zIndex?: number;
-    /** pick.datepicker â€Egrid inline commit sau khi chá»n ngÃ y trÃªn lá»‹ch */
+    /** pick.datepicker  Egrid inline commit sau khi chọn ngày trên lịch */
     onPickerPick?: () => void;
     pickOnly?: MaybeRef<boolean>;
     fiscalYear?: MaybeRef<boolean>;

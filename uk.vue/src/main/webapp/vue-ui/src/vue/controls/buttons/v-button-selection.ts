@@ -1,9 +1,9 @@
 /**
- * v-button.ts links / schedules â€Echuyá»ƒn state (KO 1:1)
+ * v-button.ts links / schedules  Echuyển state (KO 1:1)
  */
 import {deepEqual} from '../../../util/object';
 
-/** KO v-button: mousedown / click cÃ¹ng toggle */
+/** KO v-button: mousedown / click cùng toggle */
 export function toggleVButtonState(
     current: any | any[] | undefined,
     value: any | undefined,

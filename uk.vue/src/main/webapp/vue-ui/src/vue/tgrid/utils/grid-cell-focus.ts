@@ -1,4 +1,4 @@
-/** ï¿½Gï¿½ï¿½ï¿½[ï¿½_ï¿½Cï¿½Aï¿½ï¿½ï¿½O ? ï¿½Yï¿½ï¿½ï¿½Zï¿½ï¿½ï¿½ÖƒXï¿½Nï¿½ï¿½ï¿½[ï¿½ï¿½ï¿½Eï¿½Iï¿½ï¿½ï¿½Eï¿½_ï¿½ï¿½ */
+/** �G���[�_�C�A���O ? �Y���Z���փX�N���[���E�I���E�_�� */
 
 export const TGRID_FOCUS_CELL_EVENT = 'tgrid-focus-cell';
 
@@ -7,7 +7,7 @@ export interface TGridFocusCellDetail {
     columnKey: string;
 }
 
-/** rowId / columnKey ï¿½ï¿½ body td ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ */
+/** rowId / columnKey �� body td ������ */
 export function findGridCellElement(
     gridRoot: HTMLElement,
     rowId: any,
@@ -21,7 +21,7 @@ export function findGridCellElement(
     if (hit) {
         return hit;
     }
-    // happy-dom ? attribute value selector ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½È‚ï¿½ï¿½Â‹ï¿½ï¿½ï¿½ï¿½ï¿½ fallback
+    // happy-dom ? attribute value selector �������Ȃ������� fallback
     const cells = Array.from(
         gridRoot.querySelectorAll('td[data-tg-row-id][data-tg-col-key]'),
     );
@@ -45,7 +45,7 @@ function cssEscape(value: string): string {
 
 let blinkTimer: ReturnType<typeof setTimeout> | undefined;
 
-/** ï¿½Aï¿½ï¿½ï¿½}ï¿½Eï¿½ï¿½ï¿½gï¿½ï¿½ ? ï¿½_ï¿½Åƒ^ï¿½Cï¿½}ï¿½[ï¿½ï¿½ï¿½ï¿½ */
+/** �A���}�E���g�� ? �_�Ń^�C�}�[���� */
 export function clearGridCellBlink(): void {
     if (blinkTimer) {
         clearTimeout(blinkTimer);
@@ -53,14 +53,14 @@ export function clearGridCellBlink(): void {
     }
 }
 
-/** legacy input ï¿½ï¿½ï¿½ï¿½ ? ï¿½Ô˜gï¿½_ï¿½ï¿½ */
+/** legacy input ���� ? �Ԙg�_�� */
 export function blinkGridCell(td: HTMLElement, cycles = 3, intervalMs = 280): void {
     if (blinkTimer) {
         clearTimeout(blinkTimer);
         blinkTimer = undefined;
     }
     td.classList.remove('tgrid-cell-error-focus');
-    // reflow ï¿½ï¿½ animation ï¿½ÄŠJ
+    // reflow �� animation �ĊJ
     void td.offsetWidth;
     td.classList.add('tgrid-cell-error-focus');
 
@@ -70,7 +70,7 @@ export function blinkGridCell(td: HTMLElement, cycles = 3, intervalMs = 280): vo
     }, cycles * intervalMs * 2);
 }
 
-/** grid ï¿½zï¿½Xï¿½gï¿½Öƒtï¿½Hï¿½[ï¿½Jï¿½Xï¿½vï¿½ï¿½ ? NtsTGrid ï¿½ï¿½ï¿½ï¿½M */
+/** grid �z�X�g�փt�H�[�J�X�v�� ? NtsTGrid ����M */
 export function requestGridCellFocus(
     grid: HTMLElement,
     rowId: any,

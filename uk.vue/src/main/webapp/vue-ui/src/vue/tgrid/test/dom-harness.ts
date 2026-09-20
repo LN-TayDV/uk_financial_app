@@ -1,5 +1,5 @@
 /**
- * DOM integration test â€EVue mount + useTGrid / ShellLayout
+ * DOM integration test  EVue mount + useTGrid / ShellLayout
  */
 import {computed, createApp, h, nextTick, ref, type Ref} from 'vue';
 
@@ -14,7 +14,7 @@ import {createOptionsRef} from './integration-harness';
 
 export type MockElement = DomMockElement;
 
-/** Vue mount for â€Ewindow / extensions DOM API */
+/** Vue mount for  Ewindow / extensions DOM API */
 export function setupMinimalDom(): void {
     setupDomBase();
     if ((globalThis as any).__tgridVueDom) return;
@@ -54,14 +54,14 @@ export function setupMinimalDom(): void {
     g.__tgridVueDom = true;
 }
 
-/** Vue template ref â€EMockElement ã§ã‚‚ç¢ºå®Ÿã« bind */
+/** Vue template ref  EMockElement でも確実に bind */
 function bindVueRef(target: Ref<unknown>) {
     return (el: unknown) => {
         target.value = el;
     };
 }
 
-/** useTGrid â€EVue mount + lifecycle */
+/** useTGrid  EVue mount + lifecycle */
 export function mountUseTGrid(overrides: Partial<TGridOptions> = {}) {
     setupMinimalDom();
     const optionsRef = createOptionsRef(overrides);
@@ -101,7 +101,7 @@ export interface ShellMountResult {
     unmount: () => void;
 }
 
-/** useTGridShellLayout â€Etemplate ref mount with refs */
+/** useTGridShellLayout  Etemplate ref mount with refs */
 export function mountShellLayout(overrides: Partial<TGridOptions> = {}): ShellMountResult {
     setupMinimalDom();
     const optionsRef = createOptionsRef({height: 400, width: 720, gridId: 'dom-shell-grid', ...overrides});

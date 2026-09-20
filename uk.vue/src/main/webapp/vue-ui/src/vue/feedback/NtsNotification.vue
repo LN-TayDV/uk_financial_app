@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 /**
- * ui-notification â€” flex strip SoT (UI-MSG-002)
+ * ui-notification — flex strip SoT (UI-MSG-002)
  * In-content: class only. Master chrome: id=operation-info via masterChrome.
  */
 import {onMounted, onUnmounted, ref, watch} from 'vue';
@@ -14,7 +14,7 @@ const props = defineProps<{
     storageKey?: string;
     /** Demo / force show */
     preview?: boolean;
-    /** Master shell strip â€” sets id="operation-info" + .operation-info */
+    /** Master shell strip — sets id="operation-info" + .operation-info */
     masterChrome?: boolean;
 }>();
 

@@ -1,5 +1,5 @@
 /// <reference types="node" />
-// webapp/view/ffr/001/a/ â€” index.vue + ffr001.a.vm.ts (ScreenModel)
+// webapp/view/ffr/001/a/ — index.vue + ffr001.a.vm.ts (ScreenModel)
 
 import path from 'path';
 
@@ -24,17 +24,17 @@ export function moduleKeyFromPath(modulePath: string): string {
     return modulePath.replace(/\\/g, '/').replace(/\//g, '');
 }
 
-/** Template mÃ n hÃ¬nh â€” tÃªn cá»‘ Ä‘á»‹nh */
+/** Template màn hình — tên cố định */
 export function screenViewFile(): string {
     return SCREEN_VIEW_FILE;
 }
 
-/** ScreenModel + entry @Bean â€” logic TypeScript + View binding */
+/** ScreenModel + entry @Bean — logic TypeScript + View binding */
 export function screenModelFile(modulePath: string, screenId: string): string {
     return `${moduleKeyFromPath(modulePath)}.${screenId}.vm.ts`;
 }
 
-/** @deprecated *.main.ts bá» â€” giá»‘ng screenModelFile */
+/** @deprecated *.main.ts bỏ — giống screenModelFile */
 export function screenMainFile(modulePath: string, screenId: string): string {
     return screenModelFile(modulePath, screenId);
 }
@@ -43,7 +43,7 @@ export function screenStyleFile(modulePath: string, screenId: string): string {
     return `${moduleKeyFromPath(modulePath)}.${screenId}.style.css`;
 }
 
-/** @deprecated *.vm.vue cÅ© â€” dÃ¹ng khi migrate */
+/** @deprecated *.vm.vue cũ — dùng khi migrate */
 export function screenVmFile(modulePath: string, screenId: string): string {
     return `${moduleKeyFromPath(modulePath)}.${screenId}.vm.vue`;
 }

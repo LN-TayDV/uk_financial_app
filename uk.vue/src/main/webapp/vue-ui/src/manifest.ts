@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Danh mục component/binding — nguồn: webapp/lib/nittsu
  * Cập nhật khi port từ base.web; không dùng knockout/jquery trong vue.web.
  */

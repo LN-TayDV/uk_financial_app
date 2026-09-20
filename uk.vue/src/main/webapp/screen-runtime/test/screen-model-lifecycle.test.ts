@@ -11,8 +11,8 @@ import {
     toScreenMainLifecycle,
 } from '../src/mvvm/view-model/screen-model-test-harness';
 
-describe('defineScreenRegistration â€” P3', () => {
-    it('freeze + path báº¯t buá»™c', () => {
+describe('defineScreenRegistration — P3', () => {
+    it('freeze + path bắt buộc', () => {
         const reg = defineScreenRegistration({ path: 'ffr/001/a', layout: { screenTitle: 'A' } });
         assert.equal(reg.path, 'ffr/001/a');
         assert.throws(() => {
@@ -31,15 +31,15 @@ describe('defineScreenRegistration â€” P3', () => {
     });
 });
 
-describe('runScreenModelLifecycle â€” P4', () => {
-    it('cháº¡y init â†’ mount â†’ unmounted â†’ destroy khÃ´ng DOM', async () => {
+describe('runScreenModelLifecycle — P4', () => {
+    it('chạy init → mount → unmounted → destroy không DOM', async () => {
         const spy = createScreenModelLifecycleSpy();
         const log = await runScreenModelLifecycle(spy);
         assert.deepEqual(log, ['init', 'mount', 'unmounted', 'destroy']);
         assert.deepEqual(spy.phases, log);
     });
 
-    it('chá»‰ cháº¡y phases Ä‘Æ°á»£c chá»n', async () => {
+    it('chỉ chạy phases được chọn', async () => {
         const calls: string[] = [];
         const model = {
             init: () => {
@@ -56,7 +56,7 @@ describe('runScreenModelLifecycle â€” P4', () => {
         assert.deepEqual(log, ['init', 'destroy']);
     });
 
-    it('toScreenMainLifecycle â€” map hook', async () => {
+    it('toScreenMainLifecycle — map hook', async () => {
         const spy = createScreenModelLifecycleSpy();
         const lifecycle = toScreenMainLifecycle(spy);
         await lifecycle.init?.();

@@ -77,7 +77,7 @@ module nts.uk.ui.koExtentions {
                         width: legendSize + 'px',
                         height: legendSize + 'px'
                     })
-                    .text('ã€€'))
+                    .text('　'))
                 .append($('<div/>')
                     .addClass('legend-item-label')
                     .text(item.labelText))

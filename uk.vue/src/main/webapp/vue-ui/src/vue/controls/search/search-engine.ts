@@ -1,5 +1,5 @@
 /**
- * CÃ´ng cá»¥ tÃ¬m kiáº¿m Ã´ search â€” port searchbox-ko-ext SearchBox / SearchPub
+ * Công cụ tìm kiếm ô search — port searchbox-ko-ext SearchBox / SearchPub
  */
 import {flatArray} from '../../../util/object';
 
@@ -7,13 +7,13 @@ function cloneDeep<T>(v: T): T {
     return JSON.parse(JSON.stringify(v)) as T;
 }
 
-/** Káº¿t quáº£ tÃ¬m â€” danh sÃ¡ch nguá»“n + má»¥c Ä‘Æ°á»£c chá»n sau lá»c */
+/** Kết quả tìm — danh sách nguồn + mục được chọn sau lọc */
 export class SearchResult {
     options: Record<string, unknown>[] = [];
     selectItems: Record<string, unknown>[] = [];
 }
 
-/** Lá»c máº£ng pháº³ng theo trÆ°á»ng tÃ¬m kiáº¿m */
+/** Lọc mảng phẳng theo trường tìm kiếm */
 export class SearchBox {
     private source: Record<string, unknown>[];
 
@@ -30,7 +30,7 @@ export class SearchBox {
         return this.filterWithSource(searchKey, this.source, ignoreCase);
     }
 
-    /** Vá»‹ trÃ­ má»¥c Ä‘ang chá»n trong dataSource (dÃ¹ng cho tÃ¬m vÃ²ng) */
+    /** Vị trí mục đang chọn trong dataSource (dùng cho tìm vòng) */
     computeSelectingIndex(
         dataSource: Record<string, unknown>[],
         selectedItems: unknown,
@@ -45,7 +45,7 @@ export class SearchBox {
         return dataSource.findIndex((item) => String(item[key]) === firstId);
     }
 
-    /** TÃ¬m má»¥c káº¿ tiáº¿p khá»›p tá»« khÃ³a (vÃ²ng quanh vá»‹ trÃ­ hiá»‡n táº¡i) */
+    /** Tìm mục kế tiếp khớp từ khóa (vòng quanh vị trí hiện tại) */
     search(searchKey: string, selectedItems: unknown): Record<string, unknown> | null {
         const flatArr = this.childField
             ? flatArray(this.source, this.childField as keyof Record<string, unknown>)

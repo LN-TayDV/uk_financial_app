@@ -7,7 +7,7 @@ import {calcFittedBodyHeight} from '../grid-layout';
 import {flushPromises, mountShellLayout} from './dom-harness';
 
 describe('useTGridShellLayout DOM', () => {
-    it('rootStyle / bodyHeight  â€” dimension computed', async () => {
+    it('rootStyle / bodyHeight  — dimension computed', async () => {
         const {layout, unmount} = mountShellLayout({height: 400, width: 720});
         await flushPromises();
         const expectedBody = calcFittedBodyHeight(400, HEADER_HEIGHT, 0, 0, 0);
@@ -18,7 +18,7 @@ describe('useTGridShellLayout DOM', () => {
         await flushPromises();
     });
 
-    it('syncVerticalScroll  â€” fixed / free sync scrollTop', async () => {
+    it('syncVerticalScroll  — fixed / free sync scrollTop', async () => {
         const {layout, refs, unmount} = mountShellLayout();
         await flushPromises();
         const free = refs.freeBodyRef.value!;
@@ -33,7 +33,7 @@ describe('useTGridShellLayout DOM', () => {
         await flushPromises();
     });
 
-    it('syncFreeScrollX  â€” header / summary sync scrollLeft', async () => {
+    it('syncFreeScrollX  — header / summary sync scrollLeft', async () => {
         const {layout, refs, unmount} = mountShellLayout();
         await flushPromises();
         const free = refs.freeBodyRef.value!;
@@ -47,7 +47,7 @@ describe('useTGridShellLayout DOM', () => {
         await flushPromises();
     });
 
-    it('scrollToRowIndex  â€” DOM scrollTop and sync with virtualScroll', async () => {
+    it('scrollToRowIndex  — DOM scrollTop and sync with virtualScroll', async () => {
         const {layout, grid, refs, unmount} = mountShellLayout();
         await flushPromises();
         layout.scrollToRowIndex(3);
@@ -59,7 +59,7 @@ describe('useTGridShellLayout DOM', () => {
         await flushPromises();
     });
 
-    it('paging + summary  â€” reflect chrome height', async () => {
+    it('paging + summary  — reflect chrome height', async () => {
         const {layout, unmount} = mountShellLayout({
             features: [
                 {name: FEATURE.PAGING, pageSize: 10},
@@ -74,7 +74,7 @@ describe('useTGridShellLayout DOM', () => {
         await flushPromises();
     });
 
-    it('recordLabel  â€” page record label', async () => {
+    it('recordLabel  — page record label', async () => {
         const {layout, unmount} = mountShellLayout({
             features: [{name: FEATURE.PAGING, pageSize: 2}],
         });

@@ -7,7 +7,7 @@ import {useTGridPaging} from '../composables/useTGridPaging';
 import {mountCore, sampleRows} from './integration-harness';
 
 describe('useTGridPaging integration', () => {
-    it('pageData  â€” pageSize slice by', () => {
+    it('pageData  — pageSize slice by', () => {
         const {core} = mountCore({
             features: [{name: FEATURE.PAGING, pageSize: 2}],
         });
@@ -18,7 +18,7 @@ describe('useTGridPaging integration', () => {
         assert.equal(paging.totalRowCount.value, 3);
     });
 
-    it('goPage  â€” ignore out-of-range', () => {
+    it('goPage  — ignore out-of-range', () => {
         const {core} = mountCore({
             features: [{name: FEATURE.PAGING, pageSize: 2}],
         });

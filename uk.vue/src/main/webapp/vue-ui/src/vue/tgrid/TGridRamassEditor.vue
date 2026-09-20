@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 /**
- * tgrid.ts dkn.ramass â€Emedit input + datepicker (shared medit equivalent)
- * commit: Enter Â· chá»n ngÃ y trÃªn lá»‹ch Â· click ngoÃ i Ã´ (document endEdit)
+ * tgrid.ts dkn.ramass  Emedit input + datepicker (shared medit equivalent)
+ * commit: Enter · chọn ngày trên lịch · click ngoài ô (document endEdit)
  */
 import {nextTick, onMounted, onUnmounted, toRef, watch} from 'vue';
 
@@ -11,7 +11,7 @@ import {domRef} from './dom-ref';
 
 declare const $: JQueryStatic;
 
-/** CÃ¹ng táº§ng ComboBox/filter popup â€EtrÃ¡nh bá»Eche bá»Ÿi mgrid overlay */
+/** Cùng tầng ComboBox/filter popup  Etránh bềEche bởi mgrid overlay */
 const GRID_DATEPICKER_Z = 10000020;
 
 const props = defineProps<{
@@ -47,7 +47,7 @@ function onWrapperPointerDown(e: MouseEvent) {
 }
 
 function onWrapperClick(e: MouseEvent) {
-    /* chenfengyuan globalClick â€Eclick td/padding coi lÃ  outside â†Ehide ngay */
+    /* chenfengyuan globalClick  Eclick td/padding coi là outside ↁEhide ngay */
     e.stopPropagation();
     openPicker();
 }
@@ -90,7 +90,7 @@ onMounted(async () => {
 });
 
 onUnmounted(() => {
-    /* noop â€Elifecycle tied to parent edit session */
+    /* noop  Elifecycle tied to parent edit session */
 });
 </script>
 

@@ -35,7 +35,7 @@ describe('tgrid-table-metrics', () => {
         assert.equal(parsePixelWidth(''), null);
     });
 
-    it('assertHeaderBodyAligned  â€” colgroup khá»›p', () => {
+    it('assertHeaderBodyAligned  — colgroup khớp', () => {
         installHappyDom();
         resetHappyDomBody();
 

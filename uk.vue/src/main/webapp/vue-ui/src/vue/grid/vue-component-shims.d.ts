@@ -1,6 +1,6 @@
 /**
- * Kiá»ƒu ref Vue SFC â€EIntelliJ / Volar (resolve defineExpose)
- * Khá»›p import path (@/ alias)
+ * Kiểu ref Vue SFC  EIntelliJ / Volar (resolve defineExpose)
+ * Khớp import path (@/ alias)
  */
 import type {DefineComponent} from 'vue';
 import type {NtsGridListExpose} from '@/vue/grid/grid-list-api';

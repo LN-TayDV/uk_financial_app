@@ -1,7 +1,7 @@
-/** @module nts.uk.ui.validation â€Ebase.web validation.ts ã‚ˆã‚Šç§»æ¤E*/
+/** @module nts.uk.ui.validation  Ebase.web validation.ts より移椁E*/
 
 /* eslint-disable */
-// @ts-nocheck â€Eãƒ¬ã‚¬ã‚·ãƒ¼ç§»æ¤å±¤ã€‚æ®µéšŽçš„ã« ES module ã¸åˆE§£äºˆå®šã€E
+// @ts-nocheck  Eレガシー移植層。段階的に ES module へ刁E��予定、E
 
 declare const nts: any;
 declare const _: any;

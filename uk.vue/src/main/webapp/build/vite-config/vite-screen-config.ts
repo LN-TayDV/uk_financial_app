@@ -1,8 +1,8 @@
 /// <reference types="node" />
 /**
  * Entry Vite cho build/dev screen module.
- * - `SCREEN_MODULE=ffr/001` â€” má»™t module (npm run dev -- ffr/001)
- * - `UK_VITE_WEBAPP=1` + `UK_WEBAPP=fn` â€” dev stack: má»™t Vite / webapp (ffr/001 + ffr/003)
+ * - `SCREEN_MODULE=ffr/001` — một module (npm run dev -- ffr/001)
+ * - `UK_VITE_WEBAPP=1` + `UK_WEBAPP=fn` — dev stack: một Vite / webapp (ffr/001 + ffr/003)
  */
 import { createScreenViteConfig, createWebAppViteConfig } from './screen-vite-base';
 

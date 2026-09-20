@@ -1,5 +1,5 @@
 /**
- * hpl.ColumnFieldValidator ? columns[].constraint â€šÃŒâ€šÃâ€šÃ…Å’Å¸ÂÃ˜Âints-input â€šÃ†â€œÂ¯â€šÂ¶Âj
+ * hpl.ColumnFieldValidator ? columns[].constraint ‚Ì‚İ‚ÅŒŸØints-input ‚Æ“¯‚¶j
  */
 import {createEditorValidator} from '../validation/editor-validator-factory';
 import {createNumberEditorValidator} from '../validation/number-editor-validator-factory';
@@ -24,7 +24,7 @@ function resolveFieldName(col: TGridColumn): string {
     }
 }
 
-/** primitive / viewContext.valueType â€šÂ©â€šÃ§ validator Å½Ã­â€¢ÃŠâ€šÃ°Å’Ë†â€™Ã¨ÂidataType â€šÃÅ½gâ€šÃ­â€šÃˆâ€šÂ¢Âj */
+/** primitive / viewContext.valueType ‚©‚ç validator í•Ê‚ğŒˆ’èidataType ‚Íg‚í‚È‚¢j */
 function classifyPrimitive(primitive: string): ConstraintKind {
     const ctx = getConstraint(primitive);
     const valueType = String(ctx?.valueType ?? primitive);
@@ -66,7 +66,7 @@ function resolveColumnConstraint(col: TGridColumn): {
     };
 }
 
-/** DatePicker â€”Ã± ? grid â€¢Ã›â€˜Â¶â€™l YYYYMMDD */
+/** DatePicker —ñ ? grid •Û‘¶’l YYYYMMDD */
 function createGridDateValidator(
     name: string,
     primitive: string,
@@ -77,12 +77,12 @@ function createGridDateValidator(
         outputFormat: 'YYYYMMDD',
         valueType: 'string',
         acceptJapaneseCalendar: true,
-        // â€¢Ã›â€˜Â¶â€™lâ€šÃ compact ? YYYY/MM/DD â€šÂ¾â€šÂ¯â€šÂ¾â€šÃ† 20250601 â€šÂª MsgB_18 â€šÃ‰â€šÃˆâ€šÃ©
+        // •Û‘¶’l‚Í compact ? YYYY/MM/DD ‚¾‚¯‚¾‚Æ 20250601 ‚ª MsgB_18 ‚É‚È‚é
         inputFormat: 'YYYYMMDD',
     });
 }
 
-/** build Validator ? columns[].constraint.primitiveValue â€šÂª nts-editor constraint â€šÃ†â€œÂ¯Ë†Ãª */
+/** build Validator ? columns[].constraint.primitiveValue ‚ª nts-editor constraint ‚Æ“¯ˆê */
 export function createColumnFieldValidator(col: TGridColumn): IValidator | null {
     const name = resolveFieldName(col);
     const {primitive, required, checkInputAny, min, max, decimallength} = resolveColumnConstraint(col);

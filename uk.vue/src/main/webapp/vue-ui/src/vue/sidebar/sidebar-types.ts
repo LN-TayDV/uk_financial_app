@@ -1,4 +1,4 @@
-/** Sidebar CPS â€EtÆ°Æ¡ng Ä‘Æ°Æ¡ng base.web sidebar-jquery-ext (kiá»ƒu cho Vue) */
+/** Sidebar CPS  Etương đương base.web sidebar-jquery-ext (kiểu cho Vue) */
 export interface SidebarActivateInfo {
     oldIndex: number;
     newIndex: number;

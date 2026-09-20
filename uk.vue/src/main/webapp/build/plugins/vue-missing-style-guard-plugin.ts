@@ -12,7 +12,7 @@ const WEBAPP_ROOT = resolve(COMMON_ROOT, '..');
 function resolveVueFilePath(filename: string): string {
     const norm = filename.replace(/\\/g, '/');
 
-    // Windows: Vite cÃ³ thá»ƒ resolve /common/... â†’ C:/common/... (absolute sai)
+    // Windows: Vite có thể resolve /common/... → C:/common/... (absolute sai)
     const commonMarker = '/common/';
     const commonIdx = norm.indexOf(commonMarker);
     if (commonIdx !== -1) {
@@ -56,8 +56,8 @@ function resolveVueFilePath(filename: string): string {
 }
 
 /**
- * style block ãŒç„¡ã„ .vue ã« ?vue&type=style ãŒæ¥ãŸã¨ãã€
- * ç”Ÿ SFC å…¨ä½“ã‚’ Sass ã«æ¸¡ã—ã¦è½ã¡ã‚‹ã®ã‚’é˜²ãï¼ˆVite HMR ç­‰ï¼‰
+ * style block が無い .vue に ?vue&type=style が来たとき、
+ * 生 SFC 全体を Sass に渡して落ちるのを防ぐ（Vite HMR 等）
  */
 export function createVueMissingStyleGuardPlugin(): Plugin {
     return {
@@ -70,7 +70,7 @@ export function createVueMissingStyleGuardPlugin(): Plugin {
             }
 
             const filePath = resolveVueFilePath(filename);
-            // style src external (*.style.css) â€” plugin nÃ y chá»‰ guard SFC .vue
+            // style src external (*.style.css) — plugin này chỉ guard SFC .vue
             if (!/\.vue$/i.test(filePath) || !fs.existsSync(filePath)) {
                 return null;
             }

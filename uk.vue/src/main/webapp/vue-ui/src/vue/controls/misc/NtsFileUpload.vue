@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 /**
- * Upload tá»‡p Ä‘Æ¡n â€” port fileupload-ko.ext / ntsFileUpload
+ * Upload tệp đơn — port fileupload-ko.ext / ntsFileUpload
  */
 import {computed, ref, watch} from 'vue';
 import {clearFileUploadInput, type FileUploadOption, uploadSingleFile} from './fileupload/useSingleFileUpload';
@@ -15,9 +15,9 @@ const props = withDefaults(
         enable?: boolean;
         maxSize?: number;
         accept?: string;
-        /** KO aslink: true â†’ filenamelabel, false â†’ nts-editor */
+        /** KO aslink: true → filenamelabel, false → nts-editor */
         aslink?: boolean;
-        /** NhÃ£n nÃºt chá»n tá»‡p */
+        /** Nhãn nút chọn tệp */
         text?: string;
         stereoType?: string;
     }>(),
@@ -69,7 +69,7 @@ const onLabelClick = () => {
     }
 };
 
-/** $.fn.ntsFileUpload â€” upload lÃªn server */
+/** $.fn.ntsFileUpload — upload lên server */
 async function upload(option?: Partial<FileUploadOption>): Promise<unknown> {
     const opts: FileUploadOption = {
         stereoType: option?.stereoType ?? props.stereoType,

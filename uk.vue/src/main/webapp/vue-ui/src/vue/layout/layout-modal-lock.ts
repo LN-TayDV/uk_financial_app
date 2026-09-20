@@ -1,5 +1,5 @@
 /**
- * Modal è¡¨ç¤ºä¸­ã¯èƒŒé¢ãƒ¬ã‚¤ã‚¢ã‚¦ãƒˆãEå†è¨ˆç®—ã‚’æ­¢ã‚ã‚‹EEk-vue-modal-openEE
+ * Modal 表示中は背面レイアウト�E再計算を止める�E�Ek-vue-modal-open�E�E
  */
 
 let lockCount = 0;
@@ -9,7 +9,7 @@ const APP_ROOT_ID = 'app';
 const hasBlockingOverlay = (): boolean =>
     document.body.querySelector('.nts-dialog-layer, .nts-modal-layer, .uk-popup-overlay.modal') != null;
 
-/** #app é…ä¸‹ãEæ“ä½œã‚’æ­¢ã‚ã‚‹ â€Einert + uk-vue-modal-open */
+/** #app 配下�E操作を止める  Einert + uk-vue-modal-open */
 function setAppInteractionBlocked(blocked: boolean): void {
     const root = document.documentElement;
     const app = document.getElementById(APP_ROOT_ID);
@@ -26,7 +26,7 @@ function setAppInteractionBlocked(blocked: boolean): void {
     app?.removeAttribute('aria-hidden');
 }
 
-/** èƒŒé¢ãƒ¬ã‚¤ã‚¢ã‚¦ãƒˆå›ºå®Eâ€Erelease ã‚’å¿Ešå‘¼ã¶ */
+/** 背面レイアウト固宁E Erelease を忁E��呼ぶ */
 export function acquireLayoutModalLock(): () => void {
     lockCount += 1;
     setAppInteractionBlocked(true);
@@ -44,7 +44,7 @@ export function scheduleReleaseLayoutModalLock(): void {
     }, 0);
 }
 
-/** é«˜ã•ã‚¤ãƒ³ãƒ©ã‚¤ãƒ³æ›´æ–° â€EåŒå€¤ãªã‚EDOM è§¦ã‚‰ãªãE¼ˆã‚¸ãƒ£ãƒ³ãƒ—é˜²æ­¢EE*/
+/** 高さインライン更新  E同値なめEDOM 触らなぁE��ジャンプ防止�E�E*/
 export function applyStablePixelHeight(el: HTMLElement, heightPx: number, cache: { last: number }): boolean {
     const h = Math.max(0, Math.floor(heightPx));
     if (cache.last === h) {
@@ -63,7 +63,7 @@ export function clearStablePixelHeight(el: HTMLElement, cache: { last: number })
     el.style.minHeight = '';
 }
 
-/** ResizeObserver é€£æ‰“ã‚’ 1 ãƒ•ãƒ¬ãƒ¼ãƒ ã«ã¾ã¨ã‚ã‚‹ */
+/** ResizeObserver 連打を 1 フレームにまとめる */
 export function createRafHeightScheduler(run: () => void): () => void {
     let scheduled = false;
     return () => {

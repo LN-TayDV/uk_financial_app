@@ -1,21 +1,21 @@
 /**
- * Há»£p Ä‘á»“ng lifecycle mÃ n hÃ¬nh cho Modalâ€“Viewâ€“ViewModel.
+ * Hợp đồng lifecycle màn hình cho Modal–View–ViewModel.
  *
- * MÃ n hÃ¬nh nghiá»‡p vá»¥ káº¿ thá»«a `ScreenModel` vÃ  override init / mount / destroy.
- * useScreenLifecycle lÃ  API cáº¥p tháº¥p â€” product code dÃ¹ng ScreenModel + mountScreen pipeline.
+ * Màn hình nghiệp vụ kế thừa `ScreenModel` và override init / mount / destroy.
+ * useScreenLifecycle là API cấp thấp — product code dùng ScreenModel + mountScreen pipeline.
  *
- * | Phase     | Thá»i Ä‘iá»ƒm                          | VÃ­ dá»¥ dÃ¹ng                          |
+ * | Phase     | Thời điểm                          | Ví dụ dùng                          |
  * |-------------|-------------------------------------|---------------------------------|
- * | init        | Ngay sau setup (trÆ°á»›c DOM)                | Khá»Ÿi táº¡o state Â· Ä‘Äƒng kÃ½ rÃ ng buá»™c            |
- * | mount       | Sau khi mount DOM                      | Gá»i API Â· khá»Ÿi táº¡o grid        |
- * | unmounted   | Ngay trÆ°á»›c gá»¡ DOM (tÃ¹y chá»n)                | Dá»«ng watcher Â· Ä‘Ã³ng dialog  |
- * | destroy     | Sau khi gá»¡ DOM (báº¯t buá»™c override)         | Há»§y popup/grid rÃµ rÃ ng           |
+ * | init        | Ngay sau setup (trước DOM)                | Khởi tạo state · đăng ký ràng buộc            |
+ * | mount       | Sau khi mount DOM                      | Gọi API · khởi tạo grid        |
+ * | unmounted   | Ngay trước gỡ DOM (tùy chọn)                | Dừng watcher · đóng dialog  |
+ * | destroy     | Sau khi gỡ DOM (bắt buộc override)         | Hủy popup/grid rõ ràng           |
  */
 export type ScreenLifecyclePhase = 'init' | 'mount' | 'unmounted' | 'destroy';
 
 export type ScreenLifecycleHook = () => void | Promise<void>;
 
-/** Ba phase báº¯t buá»™c trong ScreenModel / *.vm.ts entry (cÃ³ thá»ƒ Ä‘á»ƒ rá»—ng) */
+/** Ba phase bắt buộc trong ScreenModel / *.vm.ts entry (có thể để rỗng) */
 export type ScreenMainLifecycle = {
     init: ScreenLifecycleHook;
     mount: ScreenLifecycleHook;
@@ -24,12 +24,12 @@ export type ScreenMainLifecycle = {
 };
 
 export interface ScreenLifecycle {
-    /** TrÆ°á»›c khi mount DOM â€” cháº¡y ngay trong setup */
+    /** Trước khi mount DOM — chạy ngay trong setup */
     init?: ScreenLifecycleHook;
     /** Sau khi mount DOM */
     mount?: ScreenLifecycleHook;
-    /** Ngay trÆ°á»›c khi gá»¡ DOM */
+    /** Ngay trước khi gỡ DOM */
     unmounted?: ScreenLifecycleHook;
-    /** Sau khi gá»¡ DOM â€” giáº£i phÃ³ng tÃ i nguyÃªn (khuyáº¿n nghá»‹ Â· tá»‘i thiá»ƒu chá»‰ cáº§n phase nÃ y) */
+    /** Sau khi gỡ DOM — giải phóng tài nguyên (khuyến nghị · tối thiểu chỉ cần phase này) */
     destroy?: ScreenLifecycleHook;
 }

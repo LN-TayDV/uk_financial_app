@@ -1,6 +1,6 @@
 /**
- * @generated uk-build â€” routing SSOT (ProgramsManager + @Bean). KhÃ´ng sá»­a tay.
- * Path list duy nháº¥t: ROUTING_GRAPH[].path
+ * @generated uk-build — routing SSOT (ProgramsManager + @Bean). Không sửa tay.
+ * Path list duy nhất: ROUTING_GRAPH[].path
  */
 
 export type RoutingGraphEntry = {
@@ -20,7 +20,7 @@ export type RoutingBuildModule = {
     readonly modulePath: string;
 };
 
-/** Má»i @Bean screen â€” modal/catalog tab ká»ƒ cáº£ khi khÃ´ng cÃ³ trong ProgramsManager. */
+/** Mọi @Bean screen — modal/catalog tab kể cả khi không có trong ProgramsManager. */
 export const ROUTING_GRAPH: readonly RoutingGraphEntry[] = [
     { screenId: 'APAR001_A', path: 'apar/001/a', modulePath: 'apar/001', webAppId: 'fn', registerOnly: false, navigable: true, isProgram: true, programId: 'APAR001A', programPath: '/view/apar/001/a' },
     { screenId: 'APAR002_A', path: 'apar/002/a', modulePath: 'apar/002', webAppId: 'fn', registerOnly: false, navigable: true, isProgram: true, programId: 'APAR002A', programPath: '/view/apar/002/a' },
@@ -105,7 +105,7 @@ export const ROUTING_GRAPH: readonly RoutingGraphEntry[] = [
     { screenId: 'SYS106_A', path: 'sys/106/a', modulePath: 'sys/106', webAppId: 'fn', registerOnly: false, navigable: true, isProgram: true, programId: 'SYS106A', programPath: '/view/sys/106/a' },
 ] as const;
 
-/** Module build Vite â€” chá»‰ module cÃ³ program trong programs.json registry. */
+/** Module build Vite — chỉ module có program trong programs.json registry. */
 export const ROUTING_BUILD_MODULES: readonly RoutingBuildModule[] = [
     { webAppId: 'fn', modulePath: 'apar/001' },
     { webAppId: 'fn', modulePath: 'apar/002' },

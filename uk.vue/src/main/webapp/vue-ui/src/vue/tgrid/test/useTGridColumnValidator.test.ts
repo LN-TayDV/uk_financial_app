@@ -12,7 +12,7 @@ describe('createColumnFieldValidator', () => {
         assert.equal(r.isValid, false);
     });
 
-    it('HalfInt  â€” nts-number-editor ã¨åŒã˜ NumberValidator', () => {
+    it('HalfInt  — nts-number-editor と同じ NumberValidator', () => {
         const v = createColumnFieldValidator({
             key: 'qty',
             headerText: 'Qty',
@@ -24,7 +24,7 @@ describe('createColumnFieldValidator', () => {
         assert.equal(v!.validate('10').isValid, true);
     });
 
-    it('StandardTimeWithDay  â€” TimeWithDayValidator', () => {
+    it('StandardTimeWithDay  — TimeWithDayValidator', () => {
         const v = createColumnFieldValidator({
             key: 'workTime',
             dataType: 'time',
@@ -41,7 +41,7 @@ describe('createColumnFieldValidator', () => {
         assert.equal(v, null);
     });
 
-    it('dataType number ã§ã‚Eprimitive ãŒå„ªå…E â€” EmployeeCode', () => {
+    it('dataType number でめEprimitive が優允E — EmployeeCode', () => {
         const v = createColumnFieldValidator({
             key: 'code',
             dataType: 'number',
@@ -51,7 +51,7 @@ describe('createColumnFieldValidator', () => {
         assert.equal(v!.constructor.name, 'EmployeeCodeValidator');
     });
 
-    it('Date  â€” YYYYMMDD ä¿å­˜å€¤ã¯ valid', () => {
+    it('Date  — YYYYMMDD 保存値は valid', () => {
         const v = createColumnFieldValidator({
             key: 'workDate',
             constraint: {primitiveValue: 'Date'},
@@ -62,7 +62,7 @@ describe('createColumnFieldValidator', () => {
         assert.equal(v!.validate('invalid').isValid, false);
     });
 
-    it('DepartmentCode  â€” nts-text-editor constraint åŒå', () => {
+    it('DepartmentCode  — nts-text-editor constraint 同名', () => {
         const v = createColumnFieldValidator({
             key: 'dept',
             constraint: {primitiveValue: 'DepartmentCode'},

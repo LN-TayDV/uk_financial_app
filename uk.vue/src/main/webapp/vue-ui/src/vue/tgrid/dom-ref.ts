@@ -8,7 +8,7 @@ export function domRef(initial: any = null): TGridDomRef {
     return ref<any>(initial);
 }
 
-/** Event.target ? DOM element from target (text node ï¿½ï¿½ parentElement) */
+/** Event.target ? DOM element from target (text node �� parentElement) */
 export function eventTargetEl(e: Event): any {
     return eventDomElement(e.target) ?? e.target;
 }

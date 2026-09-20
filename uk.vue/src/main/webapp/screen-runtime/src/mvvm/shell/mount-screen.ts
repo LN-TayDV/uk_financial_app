@@ -1,7 +1,7 @@
 /**
- * Táº§ng Shell â€” mount #app má»™t láº§n / session; soft-nav chá»‰ Ä‘á»•i screen outlet.
+ * Tầng Shell — mount #app một lần / session; soft-nav chỉ đổi screen outlet.
  *
- * Phase C (SPA perf): ScreenLayout + HeaderNavigationMenu + DialogHost sá»‘ng qua navigation.
+ * Phase C (SPA perf): ScreenLayout + HeaderNavigationMenu + DialogHost sống qua navigation.
  */
 import type {App, Component, Plugin} from 'vue';
 import {Fragment, createApp, defineComponent, h, markRaw, reactive} from 'vue';
@@ -28,7 +28,7 @@ let mountedApp: App | null = null;
 let currentScreenPath: string | null = null;
 
 type ShellState = {
-    /** Bump â†’ remount ScreenOutlet only (destroy old VM lifecycle) */
+    /** Bump → remount ScreenOutlet only (destroy old VM lifecycle) */
     generation: number;
     screen: Component | null;
     lifecycle: ScreenMainLifecycle | null;
@@ -42,7 +42,7 @@ const shellState = reactive<ShellState>({
     layout: {},
 });
 
-/** Soft navigation â€” path mÃ n Ä‘ang hiá»ƒn thá»‹ (vd. ffr/001/a) */
+/** Soft navigation — path màn đang hiển thị (vd. ffr/001/a) */
 export function getCurrentScreenPath(): string | null {
     return currentScreenPath;
 }
@@ -51,7 +51,7 @@ export function setCurrentScreenPath(viewPath: string | null): void {
     currentScreenPath = viewPath ? normalizeScreenPath(viewPath) : null;
 }
 
-/** ÄÃ£ mount Vue vÃ o #app â€” HMR / soft-nav */
+/** Đã mount Vue vào #app — HMR / soft-nav */
 export function isScreenMounted(): boolean {
     return mountedApp !== null;
 }
@@ -59,26 +59,26 @@ export function isScreenMounted(): boolean {
 export type {ScreenLayoutOptions} from '../../layout/screen-layout.types';
 
 export type MountScreenOptions = {
-    /** Selector mount â€” máº·c Ä‘á»‹nh #app */
+    /** Selector mount — mặc định #app */
     selector?: string;
-    /** false = VM thuáº§n khÃ´ng shell layout (demo, catalog hub) */
+    /** false = VM thuần không shell layout (demo, catalog hub) */
     layout?: ScreenLayoutOptions | false;
     /**
-     * Path mÃ n â€” vd. ffr/003/a
-     * ÄÄƒng kÃ½ lifecycle vÃ o registry (modal mÃ n phá»¥ Ä‘á»c láº¡i qua ScreenLifecycleHost)
+     * Path màn — vd. ffr/003/a
+     * Đăng ký lifecycle vào registry (modal màn phụ đọc lại qua ScreenLifecycleHost)
      */
     screenPath?: string;
-    /** MÃ£ PrimitiveValue â€” gá»i BE trÆ°á»›c lifecycle.init */
+    /** Mã PrimitiveValue — gọi BE trước lifecycle.init */
     constraintCodes?: string[];
-    /** WebApp BE â€” máº·c Ä‘á»‹nh suy tá»« screenPath hoáº·c URL */
+    /** WebApp BE — mặc định suy từ screenPath hoặc URL */
     webAppId?: WebAppId;
-    /** init / mount / destroy â€” báº¯t buá»™c tá»« *.vm.ts hoáº·c prod-entry */
+    /** init / mount / destroy — bắt buộc từ *.vm.ts hoặc prod-entry */
     lifecycle: ScreenMainLifecycle;
 };
 
 /**
- * Outlet â€” remount theo `shellState.generation`.
- * init Ä‘Ã£ cháº¡y trong mountScreen; á»Ÿ Ä‘Ã¢y chá»‰ mount/unmounted/destroy (giá»‘ng createScreenRoot cÅ©).
+ * Outlet — remount theo `shellState.generation`.
+ * init đã chạy trong mountScreen; ở đây chỉ mount/unmounted/destroy (giống createScreenRoot cũ).
  */
 const ScreenOutlet = defineComponent({
     name: 'ScreenOutlet',
@@ -97,7 +97,7 @@ const ScreenOutlet = defineComponent({
     },
 });
 
-/** Root persistent â€” ScreenLayout + DialogHost khÃ´ng destroy khi soft-nav */
+/** Root persistent — ScreenLayout + DialogHost không destroy khi soft-nav */
 function createPersistentShellRoot(): Component {
     return defineComponent({
         name: 'PersistentShellRoot',
@@ -154,14 +154,14 @@ function applyScreenToShell(
     rootComponent: Component,
     options: MountScreenOptions,
 ): void {
-    // Component khÃ´ng Ä‘Æ°á»£c bá»c reactive â€” trÃ¡nh Vue warn "Component made reactive"
+    // Component không được bọc reactive — tránh Vue warn "Component made reactive"
     shellState.screen = markRaw(rootComponent);
     shellState.lifecycle = options.lifecycle;
     shellState.layout = options.layout === false ? false : (options.layout ?? {});
     shellState.generation += 1;
 }
 
-/** Há»§y toÃ n bá»™ app â€” test / HMR / hard reset. Soft-nav khÃ´ng gá»i. */
+/** Hủy toàn bộ app — test / HMR / hard reset. Soft-nav không gọi. */
 export function unmountScreen(): void {
     if (!mountedApp) {
         return;
@@ -176,7 +176,7 @@ export function unmountScreen(): void {
 }
 
 /**
- * Entry mÃ n chÃ­nh â€” *.vm.ts HTML hoáº·c prod-entry / soft-nav.
+ * Entry màn chính — *.vm.ts HTML hoặc prod-entry / soft-nav.
  *
  * [1] initCommon + constraints song song
  * [2] lifecycle.init

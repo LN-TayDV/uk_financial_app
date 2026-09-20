@@ -18,7 +18,7 @@ import {installSessionStorageMock, resetViewContext} from '../test/test-harness'
 import {resetPlatformSessionCache} from '../resource/platform-session-cache';
 
 describe('Locator', () => {
-    it('serialize â€” URL kÃ¨m query', () => {
+    it('serialize — URL kèm query', () => {
         const loc = new Locator('/app/page?x=1');
         assert.equal(loc.rawUrl, '/app/page');
         assert.equal(loc.serialize(), '/app/page?x=1');
@@ -53,19 +53,19 @@ describe('location', () => {
         }
     });
 
-    it('current â€” lÃ  Locator', () => {
+    it('current — là Locator', () => {
         assert.ok(location.current instanceof Locator);
     });
 
-    it('isHcWeb â€” false (á»©ng dá»¥ng fn)', () => {
+    it('isHcWeb — false (ứng dụng fn)', () => {
         assert.equal(location.isHcWeb(), false);
     });
 
-    it('WEB_APP_NAME cÃ³ fn', () => {
+    it('WEB_APP_NAME có fn', () => {
         assert.equal(WEB_APP_NAME.fn, 'nts.uk.fn.web');
     });
 
-    it('currentAppId â€” fn view URL', () => {
+    it('currentAppId — fn view URL', () => {
         (globalThis as any).window.location = {
             href: 'http://localhost:8085/nts.uk.fn.web/view/ffr/001/a/',
             pathname: '/nts.uk.fn.web/view/ffr/001/a/',
@@ -74,7 +74,7 @@ describe('location', () => {
         assert.equal(location.currentAppId, 'fn');
     });
 
-    it('buildWebApiUrl â€” fallback fn khi khÃ´ng detect Ä‘Æ°á»£c app', () => {
+    it('buildWebApiUrl — fallback fn khi không detect được app', () => {
         (globalThis as any).window.location = {
             href: 'http://localhost:8085/view/ffr/001/a/',
             pathname: '/view/ffr/001/a/',
@@ -155,7 +155,7 @@ describe('loadPrimitiveConstraints', () => {
         resetViewContext();
     });
 
-    it('FQCN list â€” gá»i API vÃ  writeConstraints', async () => {
+    it('FQCN list — gọi API và writeConstraints', async () => {
         const {loadPrimitiveConstraints} = await import('./load-primitive-constraints');
 
         fetchHandler = async (_input, init) => {
@@ -183,7 +183,7 @@ describe('loadPrimitiveConstraints', () => {
         assert.equal(getConstraintFromContext('RetirementAge')?.messageId, 'Msg_88888');
     });
 
-    it('SimpleName â€” bá» qua, khÃ´ng gá»i API', async () => {
+    it('SimpleName — bỏ qua, không gọi API', async () => {
         const {loadPrimitiveConstraints} = await import('./load-primitive-constraints');
         let called = false;
 
@@ -198,7 +198,7 @@ describe('loadPrimitiveConstraints', () => {
         assert.equal(called, false);
     });
 
-    it('empty list â€” khÃ´ng gá»i API', async () => {
+    it('empty list — không gọi API', async () => {
         const {loadPrimitiveConstraints} = await import('./load-primitive-constraints');
         let called = false;
 
@@ -211,7 +211,7 @@ describe('loadPrimitiveConstraints', () => {
         assert.equal(called, false);
     });
 
-    it('response khÃ´ng pháº£i array â€” []', async () => {
+    it('response không phải array — []', async () => {
         const {loadPrimitiveConstraints} = await import('./load-primitive-constraints');
 
         fetchHandler = async () =>
@@ -224,7 +224,7 @@ describe('loadPrimitiveConstraints', () => {
         assert.deepEqual(list, []);
     });
 
-    it('FQCN Ä‘Ã£ cache â€” khÃ´ng gá»i API', async () => {
+    it('FQCN đã cache — không gọi API', async () => {
         const {loadPrimitiveConstraints, resetPrimitiveConstraintsLoadState} = await import(
             './load-primitive-constraints'
             );

@@ -1,4 +1,4 @@
-function findIdxFullHalf(text: string, max: number, index: number): number {
+﻿function findIdxFullHalf(text: string, max: number, index: number): number {
     let total = 0;
     for (let i = index; i < text.length; i++) {
         const c = text.charCodeAt(i);

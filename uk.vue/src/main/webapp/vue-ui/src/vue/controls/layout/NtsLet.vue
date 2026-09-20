@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-/** let-ko-ext â€Etruyá»n biáº¿n scope vÃ o slot con (tÆ°Æ¡ng Ä‘Æ°Æ¡ng bindingContext.extend) */
+/** let-ko-ext  Etruyền biến scope vào slot con (tương đương bindingContext.extend) */
 defineOptions({name: 'NtsLet'});
 
 defineProps<{

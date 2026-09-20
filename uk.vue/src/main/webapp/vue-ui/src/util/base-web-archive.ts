@@ -1,7 +1,7 @@
-/** @module nts.uk.util â€” base.web util.ts ã‚ˆã‚Šç§»æ¤ (ä¸€éƒ¨ jQuery ä¾å­˜ã¯ã‚¹ã‚¿ãƒ–) */
+/** @module nts.uk.util — base.web util.ts より移植 (一部 jQuery 依存はスタブ) */
 
 /* eslint-disable */
-// @ts-nocheck â€” ãƒ¬ã‚¬ã‚·ãƒ¼ç§»æ¤å±¤ã€‚æ®µéšŽçš„ã« ES module ã¸åˆ†è§£äºˆå®šã€‚
+// @ts-nocheck — レガシー移植層。段階的に ES module へ分解予定。
 
 declare const nts: any;
 declare const _: any;
@@ -17,7 +17,7 @@ declare const util: any;
 declare const time: any;
 declare const ntsNumber: any;
 
-ï»¿module nts.uk {
+﻿module nts.uk {
 
     export namespace KeyCodes {
         export const Tab = 9;
@@ -54,7 +54,7 @@ declare const ntsNumber: any;
         }
 
         /**
-         * å¸¸ã«trueã‚’è¿”ã™é–¢æ•°ãŒå¿…è¦ã«ãªã£ãŸã‚‰ã“ã‚Œ
+         * 常にtrueを返す関数が必要になったらこれ
          */
         export function alwaysTrue() {
             return true;
@@ -246,8 +246,8 @@ declare const ntsNumber: any;
         }
 
         /**
-         * valueMaybeEmptyãŒnullã¾ãŸã¯undefinedã®å ´åˆã€defaultValueã‚’è¿”ã™ã€‚
-         * ãã†ã§ãªã‘ã‚Œã°ã€valueMaybeEmptyã‚’è¿”ã™ã€‚
+         * valueMaybeEmptyがnullまたはundefinedの場合、defaultValueを返す。
+         * そうでなければ、valueMaybeEmptyを返す。
          */
         export function orDefault(valueMaybeEmpty: any, defaultValue: any) {
             return isNullOrUndefined(valueMaybeEmpty) ? defaultValue : valueMaybeEmpty;
@@ -273,10 +273,10 @@ declare const ntsNumber: any;
                     case 'Date':
                     case 'Time':
                     case 'Clock':
-                    case 'Duration': // ValidatorScriptã§ã¯ãªã„ã€‚DynamicConstraintã§ä½¿ã†ï¼Ÿ
-                    case 'TimePoint': // ValidatorScriptã§ã¯ãªã„ã€‚DynamicConstraintã§ä½¿ã†ï¼Ÿ
+                    case 'Duration': // ValidatorScriptではない。DynamicConstraintで使う？
+                    case 'TimePoint': // ValidatorScriptではない。DynamicConstraintで使う？
                         constraintText += (constraintText.length > 0) ? "/" : "";
-                        constraintText += constraint.min + "ï½ž" + constraint.max;
+                        constraintText += constraint.min + "～" + constraint.max;
                         break;
                     default:
                         constraintText += 'ERROR';
@@ -962,11 +962,11 @@ declare const ntsNumber: any;
         }
 
         export const LoginMode = {
-            /** é€šå¸¸ãƒ­ã‚°ã‚¤ãƒ³ãƒšãƒ¼ã‚¸ã‹ã‚‰ã®ãƒ­ã‚°ã‚¤ãƒ³ */
+            /** 通常ログインページからのログイン */
             NORMAL: "normal",
             /** WindowsLogOn */
             ADSSO: "adsso",
-            /** è‡ªå‹•SAMLèªè¨¼ */
+            /** 自動SAML認証 */
             AUTO_SAML: "autoSaml",
         } as const;
     }
@@ -1011,7 +1011,7 @@ declare const ntsNumber: any;
     }
 }
 
-/** init æ™‚ã« window.nts.uk ã¸ base.web util å…¨ä½“ã‚’ãƒžãƒ¼ã‚¸ */
+/** init 時に window.nts.uk へ base.web util 全体をマージ */
 export function wireLegacyUtilToWindow(): void {
     const w = globalThis as typeof globalThis & { nts?: { uk?: Record<string, unknown> }; cookie?: unknown };
     w.nts = w.nts ?? {};
@@ -1021,7 +1021,7 @@ export function wireLegacyUtilToWindow(): void {
     target.KeyCodes = nts.uk.KeyCodes;
     target.util = {...(target.util as object | undefined), ...nts.uk.util};
     target.deferred = nts.uk.deferred;
-    // resource ã¯ i18n ãƒ­ãƒ¼ãƒ‰å¾Œ registerNtsUkGlobals ãŒä¸Šæ›¸ãå¯èƒ½
+    // resource は i18n ロード後 registerNtsUkGlobals が上書き可能
     if (!(target.resource as { getText?: unknown } | undefined)?.getText) {
         target.resource = nts.uk.resource;
     }

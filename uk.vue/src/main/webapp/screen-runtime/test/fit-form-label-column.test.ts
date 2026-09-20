@@ -19,15 +19,15 @@ describe('fit-form-label-column', () => {
         const el = document.createElement('label');
         el.className = 'form-label';
         el.innerHTML =
-            '<span class="text"><span class="text-body">NgÆ°á»¡ng tiá»n máº·t an toÃ n</span><sub class="required-mark">(Báº¯t buá»™c)</sub></span>';
-        assert.equal(formLabelDisplayText(el), 'NgÆ°á»¡ng tiá»n máº·t an toÃ n(Báº¯t buá»™c)');
+            '<span class="text"><span class="text-body">Ngưỡng tiền mặt an toàn</span><sub class="required-mark">(Bắt buộc)</sub></span>';
+        assert.equal(formLabelDisplayText(el), 'Ngưỡng tiền mặt an toàn(Bắt buộc)');
     });
 
     it('measures max label width above floor', () => {
         const root = document.createElement('div');
         root.innerHTML = `
           <label class="form-label"><span class="text"><span class="text-body">A</span></span></label>
-          <label class="form-label"><span class="text"><span class="text-body">NgÆ°á»¡ng tiá»n máº·t an toÃ n</span><sub class="required-mark">(Báº¯t buá»™c)</sub></span></label>
+          <label class="form-label"><span class="text"><span class="text-body">Ngưỡng tiền mặt an toàn</span><sub class="required-mark">(Bắt buộc)</sub></span></label>
         `;
         document.body.appendChild(root);
         const px = measureFormLabelColumnWidth(root, {paddingPx: 8, minPx: 40});

@@ -1,5 +1,5 @@
 /**
- * Image editor â€Ecomposable (tÆ°Æ¡ng Ä‘Æ°Æ¡ng base.web imageeditor-ko.ext + jquery-ext)
+ * Image editor  Ecomposable (tương đương base.web imageeditor-ko.ext + jquery-ext)
  */
 import {computed, type ComputedRef, onBeforeUnmount, ref, type Ref, shallowRef, watch} from 'vue';
 import {ajax} from '@/request/ajax';
@@ -129,7 +129,7 @@ export function useImageEditor(opts: UseImageEditorOptions) {
     async function onImageLoad() {
         const img = imageRef.value;
         if (!img) return;
-        imageSizeLabel.value = ` (${img.naturalHeight}x${img.naturalWidth}px Â· ${helper.value.getFileSize(fileSize.value)})`;
+        imageSizeLabel.value = ` (${img.naturalHeight}x${img.naturalWidth}px · ${helper.value.getFileSize(fileSize.value)})`;
         await initCropper();
     }
 
@@ -349,7 +349,7 @@ export function useImageEditor(opts: UseImageEditorOptions) {
     };
 }
 
-/** Bá»Emáº·t global cÃ´ng khai (window.nts.uk â€EÄ‘Æ°á»£c registerNtsUkGlobals tham chiáº¿u. KhÃ´ng Ä‘Æ°á»£c xÃ³a) */
+/** BềEmặt global công khai (window.nts.uk  Eđược registerNtsUkGlobals tham chiếu. Không được xóa) */
 export const common_ui_image_editor_useImageEditor = {
     useImageEditor,
 } as const;

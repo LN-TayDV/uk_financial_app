@@ -34,19 +34,19 @@ describe('patchDatepickerOpenOnUserFocusOnly', () => {
         patchDatepickerOpenOnUserFocusOnly($input as any);
     });
 
-    it('trusted focus â€Eshow picker', () => {
+    it('trusted focus  Eshow picker', () => {
         focusHandler?.({originalEvent: {isTrusted: true} as FocusEvent});
         assert.equal(showCount, 1);
         assert.equal(hideCount, 0);
     });
 
-    it('programmatic focus â€” khÃ´ng show', () => {
+    it('programmatic focus — không show', () => {
         focusHandler?.({originalEvent: {isTrusted: false} as FocusEvent});
         assert.equal(showCount, 0);
         assert.equal(hideCount, 0);
     });
 
-    it('focus khÃ´ng cÃ³ originalEvent (sau pick) â€” khÃ´ng show', () => {
+    it('focus không có originalEvent (sau pick) — không show', () => {
         focusHandler?.({});
         assert.equal(showCount, 0);
         assert.equal(hideCount, 0);

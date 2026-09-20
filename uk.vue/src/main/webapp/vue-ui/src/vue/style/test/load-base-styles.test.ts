@@ -21,11 +21,11 @@ function setupHead(): void {
     document.head.innerHTML = '';
 }
 
-describe('load-base-styles â€Ecascade inject', () => {
+describe('load-base-styles  Ecascade inject', () => {
     beforeEach(() => {
         installDom();
     });
-    it('STYLE_RUNTIME_ORDER â€Evendor trÆ°á»›c bundle trong DOM', () => {
+    it('STYLE_RUNTIME_ORDER  Evendor trước bundle trong DOM', () => {
         const vendor = STYLE_RUNTIME_ORDER.indexOf('l0-vendor');
         const bundle = STYLE_RUNTIME_ORDER.indexOf('bundle');
         const l4 = STYLE_RUNTIME_ORDER.indexOf('l4-post-base-inline');
@@ -33,7 +33,7 @@ describe('load-base-styles â€Ecascade inject', () => {
         assert.ok(l4 > bundle);
     });
 
-    it('hasPrebuiltCommonBundleCss â€Edetect link trong head', () => {
+    it('hasPrebuiltCommonBundleCss  Edetect link trong head', () => {
         setupHead();
         assert.equal(hasPrebuiltCommonBundleCss(), false);
 
@@ -44,7 +44,7 @@ describe('load-base-styles â€Ecascade inject', () => {
         assert.equal(hasPrebuiltCommonBundleCss(), true);
     });
 
-    it('resolveStyleLoadMode â€Eplatform-bundle khi cÃ³ link', () => {
+    it('resolveStyleLoadMode  Eplatform-bundle khi có link', () => {
         setupHead();
         assert.equal(resolveStyleLoadMode(), 'legacy-base');
 
@@ -55,7 +55,7 @@ describe('load-base-styles â€Ecascade inject', () => {
         assert.equal(resolveStyleLoadMode(), 'platform-bundle');
     });
 
-    it('injectBaseStyles â€Ebundle mode: vendor trÆ°á»›c bundle, skip base.css', async () => {
+    it('injectBaseStyles  Ebundle mode: vendor trước bundle, skip base.css', async () => {
         setupHead();
 
         const bundle = document.createElement('link');
@@ -82,7 +82,7 @@ describe('load-base-styles â€Ecascade inject', () => {
         assert.equal(l4, document.head.lastElementChild);
     });
 
-    it('prepareStylesWhenPlatformBundlePresent â€EkhÃ´ng inject L4 sá»›m', () => {
+    it('prepareStylesWhenPlatformBundlePresent  Ekhông inject L4 sớm', () => {
         setupHead();
 
         const bundle = document.createElement('link');

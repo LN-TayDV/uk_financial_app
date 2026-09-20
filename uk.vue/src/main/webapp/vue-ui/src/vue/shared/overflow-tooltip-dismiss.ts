@@ -1,4 +1,4 @@
-/** Tooltip dismiss â€” hide immediately on scroll/wheel, shared by Tree / GridList / TGrid */
+/** Tooltip dismiss — hide immediately on scroll/wheel, shared by Tree / GridList / TGrid */
 
 const SCROLLABLE_OVERFLOW = /auto|scroll|overlay/;
 const DISMISS_CAPTURE = {capture: true, passive: true} as const;

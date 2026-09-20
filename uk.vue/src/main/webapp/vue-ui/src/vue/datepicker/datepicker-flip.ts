@@ -1,12 +1,12 @@
 /**
- * datepicker-jquery-ext.ts bindFlip â€Emá»Erá»™ng 1:1 KO
- * Thay UK place() â€Ebody + fixed (trÃ¡nh cáº¯t overflow/nháº£y layout)
+ * datepicker-jquery-ext.ts bindFlip  EmềErộng 1:1 KO
+ * Thay UK place()  Ebody + fixed (tránh cắt overflow/nhảy layout)
  */
 import type {NtsDatepickerJQueryInstance} from './load-datepicker';
 
 const CONTAINER_CLASSES: string[] = ['arrow-bottom', 'arrow-top', 'arrow-right', 'arrow-left'];
 
-/** Margin cho phÃ¡n Ä‘oÃ¡n láº­t viewport */
+/** Margin cho phán đoán lật viewport */
 const FLIP_MARGIN = 10;
 const PICKER_ARROW_GAP = 5;
 
@@ -104,7 +104,7 @@ export function detachDatepickerFlip($input: NtsDatepickerJQueryInstance): void 
     ($input as any as FlipCleanupHolder)._ntsFlipCleanup?.();
 }
 
-/** Ghi Ä‘Ã¨ UK place() â€EtrÃ¡nh nháº£y do Ä‘áº·t kÃ©p */
+/** Ghi đè UK place()  Etránh nhảy do đặt kép */
 function patchPlaceMethod($input: NtsDatepickerJQueryInstance): void {
     const dp = $input.data('datepicker') as DatepickerInstanceData | undefined;
     if (!dp || dp._ntsOriginalPlace) {
@@ -191,7 +191,7 @@ function resolveFixedCoords(
     return {top: inputRect.bottom + PICKER_ARROW_GAP, left: inputRect.left};
 }
 
-/** Äáº·t body + fixed (fade-in chá»Ekhi má»E */
+/** Đặt body + fixed (fade-in chềEkhi mềE */
 function applyFixedPickerPosition(
     $input: NtsDatepickerJQueryInstance,
     opts: { reveal: boolean },

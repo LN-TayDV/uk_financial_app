@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import type {RadioOption} from '../forms/NtsRadioBoxGroup.vue';
-/** switch-button-ko-ext â€Ewrapper ntsRadioBoxGroup */
+/** switch-button-ko-ext  Ewrapper ntsRadioBoxGroup */
 import NtsRadioBoxGroup from '../forms/NtsRadioBoxGroup.vue';
 
 defineOptions({name: 'NtsSwitchButton'});

@@ -23,7 +23,7 @@ function mockRect(left: number, top: number, width: number, height: number) {
 }
 
 describe('resolveCellTooltipPosition', () => {
-    it('top  â€” ã‚»ãƒ«ä¸‹ç«¯ã«æŽ¥ã™ã‚‹', () => {
+    it('top  — セル下端に接する', () => {
         setupMinimalDom();
         const grid = document.createElement('div');
         grid.className = 'nts-tgrid';
@@ -58,7 +58,7 @@ describe('resolveCellTooltipPosition', () => {
 });
 
 describe('useTGridTooltip integration', () => {
-    it('showAt / hide  â€” position and text', () => {
+    it('showAt / hide  — position and text', () => {
         setupMinimalDom();
         const optionsRef = createOptionsRef({features: [{name: FEATURE.INFOBULLE}]});
         const tooltip = useTGridTooltip(optionsRef);
@@ -90,7 +90,7 @@ describe('useTGridTooltip integration', () => {
         assert.equal(tooltip.tooltipState.value.visible, false);
     });
 
-    it('isTextOverflowed  â€” scrollWidth vs clientWidth', () => {
+    it('isTextOverflowed  — scrollWidth vs clientWidth', () => {
         setupMinimalDom();
         const el = document.createElement('span');
         Object.defineProperty(el, 'scrollWidth', {value: 120});

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 /**
- * Host dialog toÃ n cá»¥c â€” mountScreen luÃ´n render cáº¡nh mÃ n chÃ­nh.
+ * Host dialog toàn cục — mountScreen luôn render cạnh màn chính.
  *
- * Äá»c state tá»« ntsModal(); khi Ä‘Ã³ng: nháº£ layout lock + gá»i onClosed handlers.
+ * Đọc state từ ntsModal(); khi đóng: nhả layout lock + gọi onClosed handlers.
  */
 import {onBeforeUnmount, watch} from 'vue';
 import ScreenDialog from './ScreenDialog.vue';

@@ -1,6 +1,6 @@
 /**
- * Sá»­a nhÃ£n lá»‹ch @chenfengyuan/datepicker cho vi-VN.
- * Stock ghÃ©p `${thÃ¡ng} ${nÄƒm}${yearSuffix}` â†E"ThÃ¡ng 6 2026 nÄƒm" (sai ngá»¯ phÃ¡p).
+ * Sửa nhãn lịch @chenfengyuan/datepicker cho vi-VN.
+ * Stock ghép `${tháng} ${năm}${yearSuffix}` ↁE"Tháng 6 2026 năm" (sai ngữ pháp).
  */
 import {DATEPICKER_LANGUAGE} from './datepicker-locale';
 import {viLocale} from '@/locale/vi';

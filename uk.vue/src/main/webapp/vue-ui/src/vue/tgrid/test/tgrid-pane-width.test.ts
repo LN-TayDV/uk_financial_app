@@ -4,7 +4,7 @@ import {describe, it} from 'node:test';
 import {calcPaneWidth} from '../grid-layout';
 import type {TGridColumn} from '../types';
 
-/** TGridPane tableWidthPx / header tableStyle â€EcÃ¹ng calcPaneWidth */
+/** TGridPane tableWidthPx / header tableStyle  Ecùng calcPaneWidth */
 describe('TGridPane column width sync', () => {
     const columns: TGridColumn[] = [
         {key: 'code', headerText: 'Code', width: 80},
@@ -20,7 +20,7 @@ describe('TGridPane column width sync', () => {
         },
     };
 
-    it('header vÃ  body dÃ¹ng chung tá»•ng px cá»™t', () => {
+    it('header và body dùng chung tổng px cột', () => {
         const total = calcPaneWidth(columns, grid);
         assert.equal(total, 288);
     });

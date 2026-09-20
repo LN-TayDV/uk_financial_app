@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-/** v-layout ui-master-notification â€” #operation-info (bao gá»“m c-notification) */
+/** v-layout ui-master-notification — #operation-info (bao gồm c-notification) */
 import NtsNotification from '../feedback/NtsNotification.vue';
 
 defineOptions({name: 'UiMasterNotification', inheritAttrs: false});

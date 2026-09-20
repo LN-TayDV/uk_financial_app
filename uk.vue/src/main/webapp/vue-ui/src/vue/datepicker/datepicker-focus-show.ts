@@ -1,5 +1,5 @@
 /**
- * UK datepicker.js â€Einput focus â†Eshow. Chá»Emá»Ekhi user focus (click/tab), khÃ´ng má»Ekhi focus() programmatic.
+ * UK datepicker.js  Einput focus ↁEshow. ChềEmềEkhi user focus (click/tab), không mềEkhi focus() programmatic.
  */
 import type {NtsDatepickerJQueryInstance} from './load-datepicker';
 
@@ -7,8 +7,8 @@ export function patchDatepickerOpenOnUserFocusOnly($input: NtsDatepickerJQueryIn
     $input.off('focus.datepicker');
     $input.on('focus.datepicker', (e: JQueryEventObject) => {
         const orig = e.originalEvent as FocusEvent | undefined;
-        // Chá»‰ má»Ÿ khi user focus tháº­t (click/tab). focus() sau pick thÆ°á»ng khÃ´ng cÃ³ originalEvent
-        // hoáº·c isTrusted=false â€” khÃ´ng Ä‘Æ°á»£c má»Ÿ láº¡i popup vá»«a autoHide.
+        // Chỉ mở khi user focus thật (click/tab). focus() sau pick thường không có originalEvent
+        // hoặc isTrusted=false — không được mở lại popup vừa autoHide.
         if (orig?.isTrusted === true) {
             $input.datepicker('show');
         }

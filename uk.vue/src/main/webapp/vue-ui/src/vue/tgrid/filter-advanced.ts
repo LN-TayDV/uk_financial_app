@@ -1,4 +1,4 @@
-/** flt ? Advanced filter state / hasAdvancedFiltertgrid.ts Filter classesequivalent */
+Ôªø/** flt ? Advanced filter state / hasAdvancedFiltertgrid.ts Filter classesequivalent */
 
 import {type AdvancedFilterState, FilterOptions, type FilterTarget, parseHHmmToMinutes,} from './filter-options';
 
@@ -8,7 +8,7 @@ export function defaultFilterType(target: FilterTarget): string {
     return 'equals';
 }
 
-/** legacy getAdvancedFilterState ÔøΩÔøΩ Vue form model */
+/** legacy getAdvancedFilterState Å® Vue form model */
 export interface AdvancedFilterForm {
     type: string;
     value: string;

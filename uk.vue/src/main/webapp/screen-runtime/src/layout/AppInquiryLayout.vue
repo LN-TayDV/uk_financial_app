@@ -1,4 +1,4 @@
-<script lang="ts" setup>
+﻿<script lang="ts" setup>
 /**
  * Inquiry page — collapsible search criteria + results grid (banking inquiry screens)
  */

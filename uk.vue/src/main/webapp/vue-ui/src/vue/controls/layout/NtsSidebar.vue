@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 /**
- * Sidebar CPS â€Etriá»ƒn khai Vue (tÆ°Æ¡ng Ä‘Æ°Æ¡ng sidebar-jquery-ext)
+ * Sidebar CPS  Etriển khai Vue (tương đương sidebar-jquery-ext)
  */
 import {computed, onMounted, onUnmounted, ref} from 'vue';
 import {repositionSidebarErrors, setSidebarCurrentTab} from '../../sidebar/useSidebarErrors';
@@ -36,7 +36,7 @@ const emit = defineEmits<{
     beforeActivate: [event: Event, info: SidebarActivateInfo];
 }>();
 
-/** KO: thuá»™c tÃ­nh disabled lÃ  "disabled" / "true" thÃ¬ vÃ´ hiá»‡u click */
+/** KO: thuộc tính disabled là "disabled" / "true" thì vô hiệu click */
 function isNavDisabled(disabled?: boolean): boolean {
     return disabled === true;
 }
@@ -70,7 +70,7 @@ function activateTab(index: number, event?: Event, isInit = false): void {
     const oldIndex = activeIndex.value;
     const info: SidebarActivateInfo = {oldIndex, newIndex: index};
 
-    // KO: beforeActivate â†Eactive â†Eactivate
+    // KO: beforeActivate ↁEactive ↁEactivate
     if (!isInit && event) {
         emit('beforeActivate', event as any, info as any);
     }
@@ -90,7 +90,7 @@ function activateTab(index: number, event?: Event, isInit = false): void {
 function onNavClick(event: Event, index: number, tab: SidebarTab): void {
     event.preventDefault();
     if (isNavDisabled(tab.disabled)) return;
-    // KO: active chá»Ekhi cÃ³ href
+    // KO: active chềEkhi có href
     if (tab.id) {
         activateTab(index, event);
     }

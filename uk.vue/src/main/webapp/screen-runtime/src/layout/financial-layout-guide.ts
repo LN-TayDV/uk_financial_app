@@ -1,4 +1,4 @@
-/** Financial app â€” layout pick guide (plain labels for developers) */
+/** Financial app — layout pick guide (plain labels for developers) */
 export type FinancialLayoutTier = 'shell' | 'content';
 
 export type FinancialLayoutGuideItem = {
@@ -10,13 +10,13 @@ export type FinancialLayoutGuideItem = {
     example: string;
     /** Recommended default for new screens */
     primary?: boolean;
-    /** UK Design Grammar pattern id (Aâ€“K) when mapped */
+    /** UK Design Grammar pattern id (A–K) when mapped */
     ukPattern?: string;
 };
 
 /**
- * UK Pattern â†’ FN layout (SSOT: docs/rebuild/UK_UI_DESIGN_RULES.md)
- * Pick pattern from IA first, then this map â€” never invent layout from components.
+ * UK Pattern → FN layout (SSOT: docs/rebuild/UK_UI_DESIGN_RULES.md)
+ * Pick pattern from IA first, then this map — never invent layout from components.
  */
 export const UK_PATTERN_TO_FN_LAYOUT: Record<string, string> = {
     A: 'app-page-layout + nts-t-grid',
@@ -24,7 +24,7 @@ export const UK_PATTERN_TO_FN_LAYOUT: Record<string, string> = {
     C: 'app-master-detail-layout (detail = settings)',
     D: 'app-page-layout + app-form-layout + .uk-app-form-row',
     E: 'app-workspace-layout',
-    F: 'app-dashboard-layout (hub Â· .fn-actions--hub)',
+    F: 'app-dashboard-layout (hub · .fn-actions--hub)',
     G: 'ScreenDialog + #functions-area-bottom',
     H: 'stepped wizard (rare)',
     I: 'app-page-layout + #actions criteria + report table',
@@ -32,11 +32,11 @@ export const UK_PATTERN_TO_FN_LAYOUT: Record<string, string> = {
     K: 'app-page-layout + matrix (HTML ADR OK)',
 };
 
-/** Action bar markup â€” CRUD|Excel left Â· nts-link right */
+/** Action bar markup — CRUD|Excel left · nts-link right */
 export const FN_ACTIONS_HALVES_MARKUP =
     '.fn-actions.fn-actions--halves > .fn-actions__main + .fn-actions__support';
 
-/** Top â†’ bottom: pick one shell, then one content layout inside contents */
+/** Top → bottom: pick one shell, then one content layout inside contents */
 export const FINANCIAL_LAYOUT_STACK = [
     'ScreenLayout',
     'app-page-layout | app-workspace-layout | content pattern',
@@ -48,7 +48,7 @@ export const FINANCIAL_LAYOUT_GUIDE: FinancialLayoutGuideItem[] = [
         tag: 'screen-layout',
         tier: 'shell',
         label: 'Screen shell',
-        when: 'Every business screen â€” header, function bar, scrollable content',
+        when: 'Every business screen — header, function bar, scrollable content',
         example: '@Bean({ path, title }) + mountBean(Class, Index)',
         primary: true,
     },
@@ -57,7 +57,7 @@ export const FINANCIAL_LAYOUT_GUIDE: FinancialLayoutGuideItem[] = [
         tag: 'app-page-layout',
         tier: 'content',
         label: 'Standard page',
-        when: 'Default â€” title + one form or one grid (inquiry, simple entry)',
+        when: 'Default — title + one form or one grid (inquiry, simple entry)',
         example: 'Account balance inquiry, parameter maintenance',
         primary: true,
     },
@@ -75,7 +75,7 @@ export const FINANCIAL_LAYOUT_GUIDE: FinancialLayoutGuideItem[] = [
         tier: 'content',
         label: 'List + detail',
         when: 'Pick a row on the left, show details on the right',
-        example: 'Customer list â†’ account details',
+        example: 'Customer list → account details',
         ukPattern: 'B|C',
     },
     {
@@ -109,14 +109,14 @@ export const FINANCIAL_LAYOUT_GUIDE: FinancialLayoutGuideItem[] = [
         tier: 'content',
         label: 'Tabbed detail',
         when: 'One record with multiple sections switched by tabs',
-        example: 'Account â†’ overview / transactions / limits',
+        example: 'Account → overview / transactions / limits',
     },
     {
         id: 'summary',
         tag: 'app-dashboard-layout',
         tier: 'content',
         label: 'Summary board',
-        when: 'Home or module landing â€” KPI tiles in a flat grid',
+        when: 'Home or module landing — KPI tiles in a flat grid',
         example: 'Treasury dashboard, branch daily summary',
         ukPattern: 'F',
     },
@@ -150,15 +150,15 @@ export const FINANCIAL_LAYOUT_GUIDE: FinancialLayoutGuideItem[] = [
         tag: 'app-metric-strip-layout',
         tier: 'content',
         label: 'Metric strip',
-        when: 'KPI row above grid or panel â€” compact daily summary',
+        when: 'KPI row above grid or panel — compact daily summary',
         example: 'Treasury position above payment queue',
     },
     {
         id: 'pair',
         tag: 'app-pair-layout',
         tier: 'content',
-        label: 'Tableâ€–Chart pair',
-        when: 'A table and its companion chart, or exactly 2 charts, must read as one comparison â€” fixed 50/50, never a resizable/asymmetric split (see app-compare-layout for that). Auto-stacks below 960px.',
+        label: 'Table‖Chart pair',
+        when: 'A table and its companion chart, or exactly 2 charts, must read as one comparison — fixed 50/50, never a resizable/asymmetric split (see app-compare-layout for that). Auto-stacks below 960px.',
         example: 'CAPEX trend table beside its chart, revenue vs budget side-by-side',
         ukPattern: 'J',
     },

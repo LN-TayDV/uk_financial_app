@@ -5,7 +5,7 @@ import {useTGridDataSource} from '../composables/useTGridDataSource';
 import {createOptionsRef} from './integration-harness';
 
 describe('useTGridDataSource integration', () => {
-    it('updateCell  â€” update dirties and merged rows', () => {
+    it('updateCell  — update dirties and merged rows', () => {
         const optionsRef = createOptionsRef();
         const ds = useTGridDataSource(optionsRef);
         const merged = ds.buildMergedData();
@@ -14,7 +14,7 @@ describe('useTGridDataSource integration', () => {
         assert.deepEqual(ds.getUpdatedCells(), [{rowId: '2', columnKey: 'name', value: 'Alice Updated'}]);
     });
 
-    it('insertRow + hideRow  â€” exclude from merged', () => {
+    it('insertRow + hideRow  — exclude from merged', () => {
         const optionsRef = createOptionsRef();
         const ds = useTGridDataSource(optionsRef);
         ds.insertRow({id: '99', name: 'New', dept: 'X', amount: 1, date: '20240101'});
@@ -24,7 +24,7 @@ describe('useTGridDataSource integration', () => {
         assert.ok(merged.every((r) => r.id !== '1'));
     });
 
-    it('resetOrigDataSource  â€” restore snapshot', () => {
+    it('resetOrigDataSource  — restore snapshot', () => {
         const optionsRef = createOptionsRef();
         const ds = useTGridDataSource(optionsRef);
         ds.captureOrigDataSource();
@@ -34,7 +34,7 @@ describe('useTGridDataSource integration', () => {
         assert.equal(optionsRef.value.dataSource[0].id, '1');
     });
 
-    it('replaceColumn  â€” conditional bulk update', () => {
+    it('replaceColumn  — conditional bulk update', () => {
         const optionsRef = createOptionsRef();
         const ds = useTGridDataSource(optionsRef);
         const merged = ds.buildMergedData();
@@ -49,7 +49,7 @@ describe('useTGridDataSource integration', () => {
         assert.equal(merged.find((r) => r.id === '3')?.amount, 120);
     });
 
-    it('numeric primaryKey  â€” updatedCells rowId conversion', () => {
+    it('numeric primaryKey  — updatedCells rowId conversion', () => {
         const optionsRef = createOptionsRef({
             primaryKey: 'id',
             primaryKeyDataType: 'number',

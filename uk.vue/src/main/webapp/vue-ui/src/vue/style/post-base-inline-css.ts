@@ -1,17 +1,17 @@
 /**
- * L4 â€Einject sau khi base.css parse (cuá»‘i head)
- * scrollbar-bullet: ghi Ä‘Ã¨ L0 base.css (mÅ©i tÃªn Windows) â€EÄ‘á»“ng bá»EL1 pill MSN
+ * L4  Einject sau khi base.css parse (cuối head)
+ * scrollbar-bullet: ghi đè L0 base.css (mũi tên Windows)  Eđồng bềEL1 pill MSN
  */
 import {HR_OVERFLOW_Y_AUTO_HOSTS, HR_SCROLL_INSET_EDGE_HOSTS_BY_SHIM} from './overflow-policy';
 import {buildUkAppL0LeakCss} from './uk-app-l0-leaks';
 import {POST_BASE_INLINE_RULE_IDS} from './style-stack';
 
-/** L4: overflow-y-auto-hosts â€Ethá»‘ng nháº¥t inline overflow-scroll thÃ nh auto */
+/** L4: overflow-y-auto-hosts  Ethống nhất inline overflow-scroll thành auto */
 export const HR_OVERFLOW_Y_AUTO_HOSTS_CSS = `
 ${HR_OVERFLOW_Y_AUTO_HOSTS.join(',')}{overflow-y:auto!important}
 `.trim();
 
-/** L4: dialog-error-footer-border â€EL0 .ui-dialog-error buttonpane border:none */
+/** L4: dialog-error-footer-border  EL0 .ui-dialog-error buttonpane border:none */
 export const HR_DIALOG_ERROR_FOOTER_BORDER_CSS = `
 .ui-dialog.ui-widget.ui-dialog-error.ui-widget-content>.ui-dialog-buttonpane,
 .nts-dialog-layer>.ui-dialog.ui-dialog-error>.ui-dialog-buttonpane{
@@ -19,7 +19,7 @@ border-top:1px solid var(--hr-border-pale,#e8eaed)!important;
 border-left:none!important;border-right:none!important;border-bottom:none!important}
 `.trim();
 
-/** L4: scrollbar pill 10px â€Eghi Ä‘Ã¨ base.css (áº©n mÅ©i tÃªn Chrome/Edge) */
+/** L4: scrollbar pill 10px  Eghi đè base.css (ẩn mũi tên Chrome/Edge) */
 export const HR_SCROLLBAR_BULLET_CSS = `
 html,body,*{scrollbar-width:thin!important;scrollbar-color:var(--hr-scrollbar-thumb,#c4c4c4) var(--hr-scrollbar-track,#f0f0f0)!important}
 ::-webkit-scrollbar,*::-webkit-scrollbar{width:var(--hr-scrollbar-size,10px)!important;height:var(--hr-scrollbar-size,10px)!important;-webkit-appearance:none!important;appearance:none!important}
@@ -33,7 +33,7 @@ html,body,*{scrollbar-width:thin!important;scrollbar-color:var(--hr-scrollbar-th
 ::-webkit-scrollbar-corner,*::-webkit-scrollbar-corner{background:var(--hr-scrollbar-track,#f0f0f0)!important}
 `.trim();
 
-/** L4: component inset scroll â€Etá»«ng shim má»™t block (ghi Ä‘Ã¨ margin pill global) */
+/** L4: component inset scroll  Etừng shim một block (ghi đè margin pill global) */
 function buildScrollbarEdgeBlock(hosts: readonly string[]): string {
     if (!hosts.length) {
         return '';
@@ -67,7 +67,7 @@ function buildScrollbarInsetEdgeCss(): string {
 
 export const HR_SCROLLBAR_INSET_EDGE_CSS = buildScrollbarInsetEdgeCss();
 
-/** L4: help button â€Esticky note #E0F59E (legacy base-lite) */
+/** L4: help button  Esticky note #E0F59E (legacy base-lite) */
 export const HR_HELP_BUTTON_POPUP_CSS = `
 .ntsHelpButton .nts-help-button-image{
 --hr-help-popup-bg:#e0f59e!important;
@@ -85,7 +85,7 @@ color:var(--hr-help-popup-bg,#e0f59e)!important}
 color:rgba(0,0,0,.15)!important}
 `.trim();
 
-/** L4: L0 base.css leak â€E#fff trÃªn contents-areaï¿½Eï¿½Ehell å®šç¾©ã¯ L1/L2ï¿½Eï¿½E*/
+/** L4: L0 base.css leak  E#fff trên contents-area�E�Ehell 定義は L1/L2�E�E*/
 export const HR_UK_APP_L0_LEAK_CSS = buildUkAppL0LeakCss();
 
 const POST_BASE_BLOCKS: Record<(typeof POST_BASE_INLINE_RULE_IDS)[number], string> = {
@@ -97,7 +97,7 @@ const POST_BASE_BLOCKS: Record<(typeof POST_BASE_INLINE_RULE_IDS)[number], strin
     'uk-app-l0-leaks': HR_UK_APP_L0_LEAK_CSS,
 };
 
-/** Gá»™p toÃ n bá»Eblock L4 (thá»© tá»± inject = POST_BASE_INLINE_RULE_IDS) */
+/** Gộp toàn bềEblock L4 (thứ tự inject = POST_BASE_INLINE_RULE_IDS) */
 export function buildPostBaseInlineCss(): string {
     return POST_BASE_INLINE_RULE_IDS.map((id) => POST_BASE_BLOCKS[id]).join('\n');
 }

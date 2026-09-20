@@ -59,7 +59,7 @@ module nts.uk.ui.koExtentions {
             let afterAllL = nts.uk.util.isNullOrUndefined(data.afterAllLeft) ? $.noop : data.afterAllLeft;
             let afterAllR = nts.uk.util.isNullOrUndefined(data.afterAllRight) ? $.noop : data.afterAllRight;
             
-            // å‹•ä½œãŒä¸å®‰å®šãªã®ã§ã€ä½¿ã‚ãªã„ã‚ˆã†ã«ã™ã‚‹
+            // 動作が不安定なので、使わないようにする
             data.draggable = false;
     
             $swap.wrap("<div class= 'ntsComponent ntsSwapList' id='" + elementId + "_container' tabindex='-1'></div>");
@@ -89,7 +89,7 @@ module nts.uk.ui.koExtentions {
             
             var grid1Id = "#" + elementId + "-grid1";
             var grid2Id = "#" + elementId + "-grid2";
-            //var defaultSearchText = "ã‚³ãƒ¼ãƒ‰ãƒ»åç§°ã§æ¤œç´¢ãƒ»ãƒ»ãƒ»"; // nts.uk.resource.getText("");
+            //var defaultSearchText = "コード・名称で検索・・・"; // nts.uk.resource.getText("");
             if (!util.isNullOrUndefined(showSearchBox) && (showSearchBox.showLeft || showSearchBox.showRight)) {
                 
                 var initSearchArea = function ($SearchArea, searchMode, searchText){

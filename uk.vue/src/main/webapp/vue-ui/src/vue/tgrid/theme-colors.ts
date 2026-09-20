@@ -1,5 +1,5 @@
 /**
- * tgrid runtime inline styles ﾃ｢竄ｬﾂ・theme/tgrid-uk-app.scss ﾃ｣ﾂ�ﾂｨﾃ･ﾂ税津ｦﾅ毒ｸﾂ・ﾂ・allbackﾂ・ﾂ・ */
+ * tgrid runtime inline styles 窶・theme/tgrid-uk-app.scss 縺ｨ蜷梧悄・・allback・・ */
 export const TG_PANE_BG = 'var(--uk-app-canvas, #f5f5f5)';
 export const TG_SUMMARY_BG = 'var(--uk-app-surface-sunken, #f0f0f0)';
 export const TG_TOOLBAR_BG = 'var(--uk-app-surface, #ffffff)';

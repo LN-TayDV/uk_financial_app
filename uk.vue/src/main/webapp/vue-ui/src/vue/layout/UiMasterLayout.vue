@@ -1,4 +1,4 @@
-<script lang="ts" setup>/** TÆ°Æ¡ng Ä‘Æ°Æ¡ng v-layout vm / #master-wrapper */
+<script lang="ts" setup>/** Tương đương v-layout vm / #master-wrapper */
 import UiHeader from '@/vue/layout/UiHeader.vue';
 import UiMasterNotification from '@/vue/layout/UiMasterNotification.vue';
 

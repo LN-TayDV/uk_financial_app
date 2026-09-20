@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-/** TÆ°Æ¡ng Ä‘Æ°Æ¡ng btn-functional */
+/** Tương đương btn-functional */
 import {nextTick, onMounted, onUnmounted, ref} from 'vue';
 import NtsDropdownContent from './NtsDropdownContent.vue';
 
@@ -21,7 +21,7 @@ const dropdownRef = ref<any>(null);
 const show = ref(false);
 const selectedIndex = ref(-1);
 
-/** Teleport + fixed â€EcÄƒn ngay dÆ°á»›i trigger ká»Ecáº£ scroll lá»“ng (.catalog-content v.v.) */
+/** Teleport + fixed  Ecăn ngay dưới trigger kềEcả scroll lồng (.catalog-content v.v.) */
 const positionDropdown = () => {
     const btn = btnRef.value;
     const dd = dropdownRef.value;
@@ -58,12 +58,12 @@ const close = () => {
     selectedIndex.value = -1;
 };
 
-/** legacy: click element luÃ´n open + cáº­p nháº­t vá»EtrÃ­ */
+/** legacy: click element luôn open + cập nhật vềEtrí */
 const onButtonClick = () => {
     void open();
 };
 
-/** legacy: dr.click â€Eclick ngoÃ i nÃºt thÃ¬ close */
+/** legacy: dr.click  Eclick ngoài nút thì close */
 const onDocumentClick = (evt: MouseEvent) => {
     const t = evt.target as Node;
     if (btnRef.value?.contains(t) || dropdownRef.value?.contains(t)) return;

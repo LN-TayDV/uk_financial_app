@@ -22,7 +22,7 @@ const ddMmYyyyFormats: DatePickerFormatConfig = {
 };
 
 const ddMmYyyyCtx: DatepickerValidationContext = {
-    name: 'NgÃ y',
+    name: 'Ngày',
     required: false,
     valueType: 'string',
     acceptJapaneseCalendar: false,
@@ -30,7 +30,7 @@ const ddMmYyyyCtx: DatepickerValidationContext = {
 };
 
 describe('formatDatepickerDisplayText', () => {
-    it('giá»¯ sá»‘ 0 Ä‘áº§u ngÃ y dd/MM/yyyy', () => {
+    it('giữ số 0 đầu ngày dd/MM/yyyy', () => {
         assert.equal(
             formatDatepickerDisplayText('2026/04/09', 'YYYY/MM/DD', 'DD/MM/YYYY'),
             '09/04/2026',
@@ -41,13 +41,13 @@ describe('formatDatepickerDisplayText', () => {
 describe('createDatepickerValidator DD/MM/YYYY', () => {
     const validator = createDatepickerValidator(ddMmYyyyCtx);
 
-    it('cháº¥p nháº­n 09/04/2026', () => {
+    it('chấp nhận 09/04/2026', () => {
         const result = validator.validate('09/04/2026');
         assert.equal(result.isValid, true);
         assert.equal(result.parsedValue, '2026/04/09');
     });
 
-    it('cháº¥p nháº­n 9/04/2026 (má»™t chá»¯ sá»‘ ngÃ y)', () => {
+    it('chấp nhận 9/04/2026 (một chữ số ngày)', () => {
         const result = validator.validate('9/04/2026');
         assert.equal(result.isValid, true);
         assert.equal(result.parsedValue, '2026/04/09');
@@ -55,7 +55,7 @@ describe('createDatepickerValidator DD/MM/YYYY', () => {
 });
 
 describe('parsedValueToDisplayDate', () => {
-    it('model YYYY/MM/DD â†’ Date local', () => {
+    it('model YYYY/MM/DD → Date local', () => {
         const d = parsedValueToDisplayDate('2026/04/09', ddMmYyyyCtx);
         assert.ok(d instanceof Date);
         assert.equal(d?.getFullYear(), 2026);

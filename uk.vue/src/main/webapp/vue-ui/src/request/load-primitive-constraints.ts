@@ -1,7 +1,7 @@
 /**
- * Náº¡p PrimitiveValue constraint tá»« BE â†’ viewContext (session cache + dedupe inflight)
+ * Nạp PrimitiveValue constraint từ BE → viewContext (session cache + dedupe inflight)
  *
- * `codes` chá»‰ nháº­n FQCN (package.Class) â€” khÃ´ng dÃ¹ng SimpleName.
+ * `codes` chỉ nhận FQCN (package.Class) — không dùng SimpleName.
  */
 import {ajax} from './ajax';
 import {DEFAULT_WEB_APP_ID, location, type WebAppId} from './locator';
@@ -21,12 +21,12 @@ import {
 function assertFqcn(code: string): boolean {
     const ok = code.includes('.') && !code.startsWith('.') && !code.endsWith('.');
     if (!ok && typeof console !== 'undefined') {
-        console.warn(`[loadPrimitiveConstraints] Cáº§n FQCN (package.Class), nháº­n: ${code}`);
+        console.warn(`[loadPrimitiveConstraints] Cần FQCN (package.Class), nhận: ${code}`);
     }
     return ok;
 }
 
-/** Dedupe request Ä‘ang cháº¡y cho cÃ¹ng táº­p FQCN */
+/** Dedupe request đang chạy cho cùng tập FQCN */
 const inflightByKey = new Map<string, Promise<PrimitiveValueConstraint[]>>();
 
 function cacheKey(fqcnList: readonly string[]): string {
@@ -45,7 +45,7 @@ function collectCached(fqcnList: readonly string[]): PrimitiveValueConstraint[] 
     return out;
 }
 
-/** TÆ°Æ¡ng thÃ­ch writeDynamicConstraint â€” API hiá»‡n Ä‘áº¡i */
+/** Tương thích writeDynamicConstraint — API hiện đại */
 export async function loadPrimitiveConstraints(
     codes: string[],
     webAppId?: WebAppId,
@@ -88,12 +88,12 @@ export async function loadPrimitiveConstraints(
     return collectCached(fqcnList);
 }
 
-/** Reset inflight â€” dÃ¹ng cho test / HMR */
+/** Reset inflight — dùng cho test / HMR */
 export function resetPrimitiveConstraintsLoadState(): void {
     inflightByKey.clear();
 }
 
-/** Bá» máº·t global cÃ´ng khai (window.nts.uk â€” Ä‘Æ°á»£c registerNtsUkGlobals tham chiáº¿u. KhÃ´ng Ä‘Æ°á»£c xÃ³a) */
+/** Bề mặt global công khai (window.nts.uk — được registerNtsUkGlobals tham chiếu. Không được xóa) */
 export const common_request_load_primitive_constraints = {
     loadPrimitiveConstraints,
     resetPrimitiveConstraintsLoadState,

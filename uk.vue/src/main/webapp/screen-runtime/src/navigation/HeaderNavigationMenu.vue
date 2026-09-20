@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Header mega menu â€” load navigation/tree API (cache dÃ¹ng chung qua useNavigationTree).
+ * Header mega menu — load navigation/tree API (cache dùng chung qua useNavigationTree).
  */
 import {onMounted} from 'vue';
 import {navigateProgramLink} from '../url/routing-navigate';

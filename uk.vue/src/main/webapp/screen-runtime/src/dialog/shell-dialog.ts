@@ -1,5 +1,5 @@
 /**
- * Imperative thin wrappers â€” SoT dialog via getDialogService (title|message|actions host).
+ * Imperative thin wrappers — SoT dialog via getDialogService (title|message|actions host).
  * Prefer <app-shell-dialog> for custom body + footer slots.
  */
 import {getDialogService} from '../../../vue-ui/src/vue/dialog/dialog-service';

@@ -40,7 +40,7 @@ export function isAlwaysInteractiveControl(type: string): boolean {
     );
 }
 
-/** Æ’wÆ’bÆ’_ filter â€¢sâ€”v ? checkbox / button â€”Ã± */
+/** ƒwƒbƒ_ filter •s—v ? checkbox / button —ñ */
 export function isColumnFilterExcluded(
     col: Pick<TGridColumn, 'checkbox' | 'ntsControl' | 'ntsControls'>,
     getControlDef: (name: string | null | undefined) => { controlType?: string } | undefined,

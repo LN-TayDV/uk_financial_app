@@ -1,6 +1,6 @@
 /// <reference types="node" />
 /**
- * å±¤ â‘  â€” vue-ui ãƒ©ã‚¤ãƒ–ãƒ©ãƒªå˜ä½“ãƒ“ãƒ«ãƒ‰
+ * 層 ① — vue-ui ライブラリ単体ビルド
  * Output: vue-ui/dist/nts.uk.vue.web.js + style.css
  */
 import { dirname, resolve } from 'node:path';

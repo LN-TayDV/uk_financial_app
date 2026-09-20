@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 /**
- * å›ºå®šï¿½EãƒEï¿½ï¿½ãƒEï¿½Eãƒ–ãƒ« â€Efixed-table-jquery-ext.ts / _fixedtable.scss 1:1
+ * 固定�EチE��チE�Eブル  Efixed-table-jquery-ext.ts / _fixedtable.scss 1:1
  */
 import {computed, nextTick, onMounted, ref, toRef} from 'vue';
 import {useFixedTable} from '../../fixed-table/useFixedTable';
@@ -14,14 +14,14 @@ const props = withDefaults(
     defineProps<{
         height?: number | string;
         width?: number | string;
-        /** KO rows â€Eå¤–æž  = rows ÃE30 + header 30 */
+        /** KO rows  E外枠 = rows ÁE30 + header 30 */
         rows?: number;
         autoResize?: boolean;
-        /** Chá»n báº±ng click hÃ ng (giao diá»‡n tÆ°Æ¡ng Ä‘Æ°Æ¡ng NtsGridList) */
+        /** Chọn bằng click hàng (giao diện tương đương NtsGridList) */
         selectable?: boolean;
-        /** Chá»Esá»EhÃ ng Ä‘Æ°á»£c chá»n (báº¯t Ä‘áº§u tá»« 0) */
+        /** ChềEsềEhàng được chọn (bắt đầu từ 0) */
         modelValue?: number;
-        /** çœç•¥ã‚»ãƒ« hover tooltip */
+        /** 省略セル hover tooltip */
         enableTooltip?: boolean;
     }>(),
     {

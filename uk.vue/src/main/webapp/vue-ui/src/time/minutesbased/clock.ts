@@ -103,7 +103,7 @@ export function create(...args: number[]): ClockMinutesBasedTime {
     };
 }
 
-/** Bá» máº·t global cÃ´ng khai (window.nts.uk â€” Ä‘Æ°á»£c registerNtsUkGlobals tham chiáº¿u. KhÃ´ng Ä‘Æ°á»£c xÃ³a) */
+/** Bề mặt global công khai (window.nts.uk — được registerNtsUkGlobals tham chiếu. Không được xóa) */
 export const common_time_minutesbased_clock = {
     DayAttr,
     DayAttrNs,

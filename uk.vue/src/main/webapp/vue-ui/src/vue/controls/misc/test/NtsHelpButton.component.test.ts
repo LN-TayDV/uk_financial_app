@@ -19,14 +19,14 @@ function popupVisible(wrapper: any): boolean {
 
 describe('NtsHelpButton', () => {
     beforeEach(() => {
-        installNtsUkResourceMock({'HLP001': 'Ná»™i dung trá»£ giÃºp'});
+        installNtsUkResourceMock({'HLP001': 'Nội dung trợ giúp'});
     });
 
     afterEach(() => {
         document.body.innerHTML = '';
     });
 
-    it('click â€Emá»Epopup textId', async () => {
+    it('click  EmềEpopup textId', async () => {
         const wrapper: any = mount(NtsHelpButton, {
             props: {textId: 'HLP001', position: 'left center'},
             attachTo: document.body,
@@ -38,12 +38,12 @@ describe('NtsHelpButton', () => {
 
         const popup = wrapper.find('.nts-help-button-image');
         assert.equal(popupVisible(wrapper), true);
-        assert.ok(popup.text().includes('Ná»™i dung trá»£ giÃºp'));
+        assert.ok(popup.text().includes('Nội dung trợ giúp'));
 
         wrapper.unmount();
     });
 
-    it('click láº§n 2 â€EÄ‘Ã³ng popup', async () => {
+    it('click lần 2  Eđóng popup', async () => {
         const wrapper: any = mount(NtsHelpButton, {
             props: {textId: 'HLP001'},
             attachTo: document.body,
@@ -61,7 +61,7 @@ describe('NtsHelpButton', () => {
         wrapper.unmount();
     });
 
-    it('top center â€Ecaret-bottom (mÅ©i tooltip cÃ¹ng mÃ u sticky note)', async () => {
+    it('top center  Ecaret-bottom (mũi tooltip cùng màu sticky note)', async () => {
         const wrapper: any = mount(NtsHelpButton, {
             props: {textId: 'HLP001', position: 'top center'},
             attachTo: document.body,

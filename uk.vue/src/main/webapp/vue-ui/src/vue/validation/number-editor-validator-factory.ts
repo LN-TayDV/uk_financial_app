@@ -1,5 +1,5 @@
 /**
- * TÆ°Æ¡ng Ä‘Æ°Æ¡ng editor-ko-ext NumberEditorProcessor.getValidator
+ * Tương đương editor-ko-ext NumberEditorProcessor.getValidator
  */
 import {viLocale} from '../../locale/vi';
 import type {IValidator} from './types';

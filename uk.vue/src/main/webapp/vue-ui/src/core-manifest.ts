@@ -1,6 +1,6 @@
 /**
- * Báº£ng Ã¡nh xáº¡ module TS base.web lib/nittsu
- * kind: 'ported' = Ä‘Ã£ triá»ƒn khai ES module | 'legacy' = lÆ°u báº£n gá»‘c legacy-*.ts | 'ui-vue' = chuyá»ƒn sang Vue
+ * Bảng ánh xạ module TS base.web lib/nittsu
+ * kind: 'ported' = đã triển khai ES module | 'legacy' = lưu bản gốc legacy-*.ts | 'ui-vue' = chuyển sang Vue
  */
 export type CoreModuleStatus = 'ported' | 'legacy' | 'ui-vue' | 'pending' | 'partial';
 
@@ -12,15 +12,15 @@ export interface CoreModuleEntry {
 }
 
 export const CORE_TS_MANIFEST: CoreModuleEntry[] = [
-    {source: 'util.ts', vueTarget: 'util/', status: 'ported', note: 'báº£n gá»‘c lÆ°u util/base-web-archive.ts'},
-    {source: 'text.ts', vueTarget: 'text/', status: 'ported', note: 'báº£n gá»‘c lÆ°u text/base-web-archive.ts'},
-    {source: 'number.ts', vueTarget: 'number/', status: 'ported', note: 'báº£n gá»‘c lÆ°u number/base-web-archive.ts'},
-    {source: 'time.ts', vueTarget: 'time/', status: 'legacy', note: 'phá»¥ thuá»™c moment â€” time/base-web-archive.ts'},
+    {source: 'util.ts', vueTarget: 'util/', status: 'ported', note: 'bản gốc lưu util/base-web-archive.ts'},
+    {source: 'text.ts', vueTarget: 'text/', status: 'ported', note: 'bản gốc lưu text/base-web-archive.ts'},
+    {source: 'number.ts', vueTarget: 'number/', status: 'ported', note: 'bản gốc lưu number/base-web-archive.ts'},
+    {source: 'time.ts', vueTarget: 'time/', status: 'legacy', note: 'phụ thuộc moment — time/base-web-archive.ts'},
     {
         source: 'request.ts',
         vueTarget: 'request/',
         status: 'ported',
-        note: 'ajax=fetch; báº£n jQuery lÆ°u request/jquery-request.ts'
+        note: 'ajax=fetch; bản jQuery lưu request/jquery-request.ts'
     },
     {
         source: 'ui/validation.ts',
@@ -38,24 +38,24 @@ export const CORE_TS_MANIFEST: CoreModuleEntry[] = [
         status: 'ui-vue',
         note: 'adapter ntsgrid (vue/tgrid/adapter/)'
     },
-    {source: 'ui/mgrid.ts', vueTarget: 'â€”', status: 'pending', note: 'gá»™p vÃ o tgrid'},
+    {source: 'ui/mgrid.ts', vueTarget: '—', status: 'pending', note: 'gộp vào tgrid'},
     {
         source: 'ui/ntsgrid',
         vueTarget: 'vue/tgrid/adapter/',
         status: 'ported',
-        note: 'TS shim Ä‘Ã£ xÃ³a â€” chá»‰ giá»¯ ntsgrid/style SCSS'
+        note: 'TS shim đã xóa — chỉ giữ ntsgrid/style SCSS'
     },
     {source: 'devices/felica.ts', vueTarget: 'devices/felica.ts', status: 'legacy'},
     {source: 'ui/ko-ext/*.ts', vueTarget: 'vue/controls/', status: 'ui-vue'},
     {source: 'ui/jquery-ext/*.ts', vueTarget: 'vue/controls/', status: 'ui-vue'},
-    {source: 'reference.ts', vueTarget: 'view/lib/nittsu/reference.ts', status: 'pending', note: 'chá»‰ Ä‘á»‹nh nghÄ©a kiá»ƒu'},
+    {source: 'reference.ts', vueTarget: 'view/lib/nittsu/reference.ts', status: 'pending', note: 'chỉ định nghĩa kiểu'},
 ];
 
 export function coreByStatus(status: CoreModuleStatus): CoreModuleEntry[] {
     return CORE_TS_MANIFEST.filter((e) => e.status === status);
 }
 
-/** Bá» máº·t global cÃ´ng khai (window.nts.uk â€” Ä‘Æ°á»£c registerNtsUkGlobals tham chiáº¿u. KhÃ´ng Ä‘Æ°á»£c xÃ³a) */
+/** Bề mặt global công khai (window.nts.uk — được registerNtsUkGlobals tham chiếu. Không được xóa) */
 export const common_core_manifest = {
     CORE_TS_MANIFEST,
     coreByStatus,

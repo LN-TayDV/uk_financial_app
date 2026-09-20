@@ -1,4 +1,4 @@
-<script lang="ts" setup>
+﻿<script lang="ts" setup>
 /**
  * Report viewer — compact toolbar + full-width preview canvas (statements, ledgers)
  */

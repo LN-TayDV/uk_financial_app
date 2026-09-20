@@ -9,7 +9,7 @@ import {useTGridPaging} from '../composables/useTGridPaging';
 import {ref} from 'vue';
 
 describe('useTGridLoadOnDemand integration', () => {
-    it('initialize + loadPageRange  â€” merge records via ajax transport', async () => {
+    it('initialize + loadPageRange  — merge records via ajax transport', async () => {
         const optionsRef = createOptionsRef({
             primaryKey: 'id',
             features: [
@@ -45,7 +45,7 @@ describe('useTGridLoadOnDemand integration', () => {
         assert.equal(optionsRef.value.dataSource[2].name, 'loaded-k3');
     });
 
-    it('isLoadOnDemand  â€” false without feature', () => {
+    it('isLoadOnDemand  — false without feature', () => {
         const optionsRef = createOptionsRef({features: []});
         const core = useTGridCore(optionsRef);
         const paging = useTGridPaging(core, ref([]));

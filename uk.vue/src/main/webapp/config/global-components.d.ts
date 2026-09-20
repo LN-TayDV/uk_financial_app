@@ -1,7 +1,7 @@
 /**
- * @generated uk-build â€” GlobalComponents SSOT. KhÃ´ng sá»­a tay.
- * Cáº­p nháº­t: npm run uk -- sync
- * Nguá»“n: vue-ui/.../registry.ts + register-screen-layouts.ts
+ * @generated uk-build — GlobalComponents SSOT. Không sửa tay.
+ * Cập nhật: npm run uk -- sync
+ * Nguồn: vue-ui/.../registry.ts + register-screen-layouts.ts
  */
 
 import type ScreenDialog from '../screen-runtime/src/dialog/ScreenDialog.vue';
@@ -106,7 +106,7 @@ import type UiScreenErrorPopup from '../vue-ui/src/vue/layout/UiScreenErrorPopup
 import type UkNotificationWidget from '../screen-runtime/src/layout/UkNotificationWidget.vue';
 
 type GlobalComponentsMap = {
-    /** ScreenDialog â€” thay NtsDialog cho ntsModal */
+    /** ScreenDialog — thay NtsDialog cho ntsModal */
     'nts-dialog': typeof ScreenDialog;
     NtsDialog: typeof ScreenDialog;
     'app-approval-layout': typeof AppApprovalLayout;

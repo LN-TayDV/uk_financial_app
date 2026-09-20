@@ -1,17 +1,17 @@
 /**
- * Ambient globals â€” IDE + runtime.
- * Path SSOT: ROUTING_GRAPH[].path â†’ UkScreenBeanPathMap (suy ra, khÃ´ng list path láº§n 2).
+ * Ambient globals — IDE + runtime.
+ * Path SSOT: ROUTING_GRAPH[].path → UkScreenBeanPathMap (suy ra, không list path lần 2).
  */
 /// <reference path="../../vue-ui/types/env.d.ts" />
 
 import type { ROUTING_GRAPH } from './routing-graph.generated';
 
 declare global {
-    /** screenId â†’ VM class â€” uk-build má»Ÿ rá»™ng táº¡i screen-bean-ids.d.ts */
+    /** screenId → VM class — uk-build mở rộng tại screen-bean-ids.d.ts */
     interface UkScreenBeanMap {}
 
     /**
-     * path â†’ VM class cho ntsModal(path) â€” map tá»« ROUTING_GRAPH, khÃ´ng codegen path/import riÃªng.
+     * path → VM class cho ntsModal(path) — map từ ROUTING_GRAPH, không codegen path/import riêng.
      */
     type UkScreenBeanPathMap = {
         [E in (typeof ROUTING_GRAPH)[number] as E['path']]: UkScreenBeanMap[E['screenId']];

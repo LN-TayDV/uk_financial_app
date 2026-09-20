@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 /**
- * ntsGrid â€Etriá»ƒn khai Vue (engine NtsTGrid, tÆ°Æ¡ng Ä‘Æ°Æ¡ng base.web ntsgrid-jquery-ext)
- * Khi chÆ°a Ä‘á»‹nh nghÄ©a ntsControls dÃ¹ng igGrid passthrough (NtsGridList)
+ * ntsGrid  Etriển khai Vue (engine NtsTGrid, tương đương base.web ntsgrid-jquery-ext)
+ * Khi chưa định nghĩa ntsControls dùng igGrid passthrough (NtsGridList)
  */
 import {computed, onBeforeUnmount, reactive, ref, shallowRef, watch} from 'vue';
 import {dispatchNtsGridVueAction, toTGridOptions} from '../tgrid/adapter';
@@ -24,7 +24,7 @@ const emit = defineEmits<{
     selectionChange: [value: GridListModelValue];
 }>();
 
-/** Kiá»ƒu defineExpose â€EInstanceType<typeof NtsTGrid> IDE khÃ´ng resolve Ä‘Æ°á»£c */
+/** Kiểu defineExpose  EInstanceType<typeof NtsTGrid> IDE không resolve được */
 const gridRef = ref<NtsTGridExpose | null>(null);
 const gridListRef = ref<NtsGridListExpose | null>(null);
 
@@ -39,7 +39,7 @@ const passthroughState = reactive({
     ]),
 });
 
-// DÃ¹ng shallowRef thay vÃ¬ deep reactive Ä‘á»ƒ trÃ¡nh deep comparison tá»‘n kÃ©m
+// Dùng shallowRef thay vì deep reactive để tránh deep comparison tốn kém
 const dataSource = shallowRef<Record<string, unknown>[]>(props.options.dataSource ?? []);
 
 watch(
@@ -51,7 +51,7 @@ watch(
     },
 );
 
-// Chá»‰ watch reference, khÃ´ng deep watch - cáº£i thiá»‡n performance Ä‘Ã¡ng ká»ƒ
+// Chỉ watch reference, không deep watch - cải thiện performance đáng kể
 watch(
     () => props.options.dataSource,
     (v) => {
@@ -133,7 +133,7 @@ const vueApi: NtsGridVueApi = {
     destroy,
 };
 
-/** $.fn.ntsGrid('action') â€Ehá»Etrá»£ cáº£ passthrough / TGrid */
+/** $.fn.ntsGrid('action')  EhềEtrợ cả passthrough / TGrid */
 function ntsGrid(method: string, ...params: unknown[]): unknown {
     if (isPassthrough.value) {
         if (method === 'getSelected') {

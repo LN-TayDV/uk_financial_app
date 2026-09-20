@@ -1,14 +1,14 @@
 import type { Plugin } from 'vite';
 
-/** Text trong slot `i18n('KEY')` â†’ `{{ i18n('KEY') }}` */
+/** Text trong slot `i18n('KEY')` → `{{ i18n('KEY') }}` */
 const SLOT_I18N_TEXT =
     />([^<]*?)i18n\(\s*(['"])([^'"]+)\2\s*\)([^<]*?)</g;
 
-/** Attribute `text="i18n('KEY')"` â†’ `:text="i18n('KEY')"` (khá»›p esbuild prod) */
+/** Attribute `text="i18n('KEY')"` → `:text="i18n('KEY')"` (khớp esbuild prod) */
 const ATTR_I18N_TEXT =
     /(\s)(:?)([\w-]+)="i18n\(\s*(['"])([^'"]+)\4\s*\)"/g;
 
-/** Chuyá»ƒn Ä‘á»•i cÃº phÃ¡p i18n cho template index.vue mÃ n hÃ¬nh */
+/** Chuyển đổi cú pháp i18n cho template index.vue màn hình */
 export function createVmI18nTemplatePlugin(): Plugin {
     return {
         name: 'vm-i18n-template',

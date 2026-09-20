@@ -1,5 +1,5 @@
 /**
- * Navigation tree â€” fetch API má»™t láº§n cho toÃ n app (nhiá»u HeaderNavigationMenu dÃ¹ng chung).
+ * Navigation tree — fetch API một lần cho toàn app (nhiều HeaderNavigationMenu dùng chung).
  */
 import { ref, shallowRef } from 'vue';
 import { fetchNavigationTree } from './fetch-navigation-tree';
@@ -35,7 +35,7 @@ function installLocationListener(): void {
     });
 }
 
-/** State dÃ¹ng chung â€” má»i instance HeaderNavigationMenu inject cÃ¹ng ref */
+/** State dùng chung — mọi instance HeaderNavigationMenu inject cùng ref */
 export function useNavigationTree() {
     const ensureLoaded = async (): Promise<void> => {
         installLocationListener();
@@ -76,7 +76,7 @@ export function useNavigationTree() {
     };
 }
 
-/** Soft nav â€” Ä‘á»“ng bá»™ tab master menu theo URL mÃ n hiá»‡n táº¡i */
+/** Soft nav — đồng bộ tab master menu theo URL màn hiện tại */
 export function syncNavigationMasterForCurrentScreen(): void {
     if (tree.value) {
         syncActiveMaster(tree.value);

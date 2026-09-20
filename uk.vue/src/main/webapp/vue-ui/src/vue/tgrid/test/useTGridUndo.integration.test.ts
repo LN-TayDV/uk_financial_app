@@ -5,7 +5,7 @@ import {useTGridUndo} from '../composables/useTGridUndo';
 import {mountGridStack} from './integration-harness';
 
 describe('useTGridUndo integration', () => {
-    it('recordChange + annuler  â€” restore cell value', () => {
+    it('recordChange + annuler  — restore cell value', () => {
         const {applyCellValue, getCellValue, columns, mergedData} = mountGridStack();
         const undo = useTGridUndo(applyCellValue);
         const row = mergedData.value[0];
@@ -17,7 +17,7 @@ describe('useTGridUndo integration', () => {
         assert.equal(getCellValue(mergedData.value[0], col), oldVal);
     });
 
-    it('recordBatch  â€” batch undo multiple cells', () => {
+    it('recordBatch  — batch undo multiple cells', () => {
         const {applyCellValue, getCellValue, columns, mergedData} = mountGridStack();
         const undo = useTGridUndo(applyCellValue);
         const nameCol = columns.activeFlatColumns.value.find((c) => c.key === 'name')!;
@@ -35,7 +35,7 @@ describe('useTGridUndo integration', () => {
         assert.equal(getCellValue(mergedData.value[0], amtCol), oldAmt);
     });
 
-    it('recordChange  â€” skip duplicate values in history', () => {
+    it('recordChange  — skip duplicate values in history', () => {
         const {applyCellValue} = mountGridStack();
         const undo = useTGridUndo(applyCellValue);
         undo.recordChange('1', 'name', 'same', 'same');

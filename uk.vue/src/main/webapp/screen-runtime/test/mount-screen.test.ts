@@ -28,7 +28,7 @@ function setupDom(): void {
     document.body.innerHTML = '<div id="app"></div>';
 }
 
-describe('mountScreen â€” lifecycle order', () => {
+describe('mountScreen — lifecycle order', () => {
     beforeEach(() => {
         setupDom();
         resetCommonInit();
@@ -41,7 +41,7 @@ describe('mountScreen â€” lifecycle order', () => {
         unmountScreen();
     });
 
-    it('initCommon â†’ init hook â†’ mount sau DOM', async () => {
+    it('initCommon → init hook → mount sau DOM', async () => {
         const order: string[] = [];
         const Screen = defineComponent({name: 'TestScreen', template: '<div class="screen"/>'});
 
@@ -70,7 +70,7 @@ describe('mountScreen â€” lifecycle order', () => {
         assert.ok(order.includes('mount'));
     });
 
-    it('mount láº§n 2 â€” persistent shell (cÃ¹ng App instance)', async () => {
+    it('mount lần 2 — persistent shell (cùng App instance)', async () => {
         const Screen = defineComponent({name: 'S', template: '<span/>'});
         const lifecycle = {
             init: async () => {},
@@ -84,7 +84,7 @@ describe('mountScreen â€” lifecycle order', () => {
         assert.ok(isScreenMounted());
     });
 
-    it('constraintCodes â€” loadPrimitiveConstraints trÆ°á»›c init', async () => {
+    it('constraintCodes — loadPrimitiveConstraints trước init', async () => {
         const order: string[] = [];
         const Screen = defineComponent({name: 'CstScreen', template: '<div/>'});
         const fqcn = 'application.domain.primitive.RetirementAge';

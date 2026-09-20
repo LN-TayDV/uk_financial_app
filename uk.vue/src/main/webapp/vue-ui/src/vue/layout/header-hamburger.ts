@@ -1,4 +1,4 @@
-/** NÃºt menu header UK â€” SSOT thay querySelector ráº£i rÃ¡c */
+/** Nút menu header UK — SSOT thay querySelector rải rác */
 
 export function getHeaderHamburgerElement(): HTMLElement | null {
     return (

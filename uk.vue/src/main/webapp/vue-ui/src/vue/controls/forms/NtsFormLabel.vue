@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-/** NhÃ£n form â€” port formlabel-ko-ext; chá»¯ hiá»ƒn thá»‹ qua i18n BE hoáº·c viLocale */
+/** Nhãn form — port formlabel-ko-ext; chữ hiển thị qua i18n BE hoặc viLocale */
 import {computed} from 'vue';
 import {viLocale} from '@/locale/vi';
 import {useI18nText} from '../../composables/useI18n';
@@ -18,7 +18,7 @@ const props = defineProps<{
 const htmlText = useI18nText(() => props.html ?? props.text ?? '');
 const constraintText = computed(() => props.constraint ?? '');
 
-/** Báº¯t buá»™c: props.required hoáº·c constraint BE */
+/** Bắt buộc: props.required hoặc constraint BE */
 const isRequired = computed(() => {
     if (props.required) return true;
     const meta = getConstraint(constraintText.value);

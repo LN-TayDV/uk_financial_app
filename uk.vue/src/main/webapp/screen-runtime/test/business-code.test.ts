@@ -24,7 +24,7 @@ describe('business-code', () => {
         assert.equal(parseBusinessCodeNumber(''), 0);
     });
 
-    it('newEntityId â€” random, khÃ´ng trÃ¹ng hai láº§n liÃªn tiáº¿p', () => {
+    it('newEntityId — random, không trùng hai lần liên tiếp', () => {
         const a = newEntityId();
         const b = newEntityId();
         assert.ok(a.length > 8);

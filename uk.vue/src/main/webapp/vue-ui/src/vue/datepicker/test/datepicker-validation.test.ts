@@ -19,7 +19,7 @@ const baseFormats: DatePickerFormatConfig = {
 };
 
 const baseCtx: DatepickerValidationContext = {
-    name: 'NgÃ y',
+    name: 'Ngày',
     required: false,
     valueType: 'date',
     acceptJapaneseCalendar: false,
@@ -40,43 +40,43 @@ function mockInput(startDate?: string, endDate?: string): any {
 }
 
 describe('validateMinMax', () => {
-    it('trong khoáº£ng â€” true, khÃ´ng setError', () => {
+    it('trong khoảng — true, không setError', () => {
         installNtsUkResourceMock();
         const errors: any[] = [];
         const ok = validateMinMax(
             mockInput('2024/01/01', '2024/12/31'),
             '2024/06/15',
             baseCtx,
-            'NgÃ y',
+            'Ngày',
             () => errors.push('err'),
         );
         assert.equal(ok, true);
         assert.equal(errors.length, 0);
     });
 
-    it('ngoÃ i max â€” false + setError (thÃ´ng bÃ¡o dd/MM/yyyy)', () => {
+    it('ngoài max — false + setError (thông báo dd/MM/yyyy)', () => {
         installNtsUkResourceMock();
         const errors: any[] = [];
         const ok = validateMinMax(
             mockInput('2024/01/01', '2024/06/30'),
             '2024/12/01',
             baseCtx,
-            'NgÃ y',
+            'Ngày',
             (msg: any) => errors.push(msg),
         );
         assert.equal(ok, false);
         assert.equal(errors.length, 1);
         assert.equal(errors[0]?.messageId, 'MsgB_18');
-        assert.deepEqual(errors[0]?.messageParams, ['NgÃ y', '01/01/2024', '30/06/2024']);
+        assert.deepEqual(errors[0]?.messageParams, ['Ngày', '01/01/2024', '30/06/2024']);
     });
 
-    it('rá»—ng â€” bá» qua min/max', () => {
+    it('rỗng — bỏ qua min/max', () => {
         const errors: any[] = [];
         const ok = validateMinMax(
             mockInput('2024/01/01', '2024/12/31'),
             '',
             baseCtx,
-            'NgÃ y',
+            'Ngày',
             () => errors.push('err'),
         );
         assert.equal(ok, true);

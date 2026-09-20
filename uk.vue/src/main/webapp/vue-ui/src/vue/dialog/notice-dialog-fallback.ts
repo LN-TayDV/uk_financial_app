@@ -1,5 +1,5 @@
 /**
- * Dialog lá»—i/cáº£nh bÃ¡o legacy â€” fallback khÃ´ng phá»¥ thuá»™c jQuery UI
+ * Dialog lỗi/cảnh báo legacy — fallback không phụ thuộc jQuery UI
  */
 export interface NoticeDialogMessage {
     messageId?: string;
@@ -15,7 +15,7 @@ function resolveText(message: NoticeDialogMessage): string {
     return '';
 }
 
-/** Dialog lá»—i legacy nts.uk.ui.dialog.error */
+/** Dialog lỗi legacy nts.uk.ui.dialog.error */
 export function showLegacyDialogError(message: NoticeDialogMessage): void {
     const legacyDialog = (window as Window & {
         nts?: { uk?: { ui?: { dialog?: { error?: (m: NoticeDialogMessage) => void } } } }
@@ -28,7 +28,7 @@ export function showLegacyDialogError(message: NoticeDialogMessage): void {
     window.alert(resolveText(message));
 }
 
-/** Dialog cáº£nh bÃ¡o legacy nts.uk.ui.dialog.alert */
+/** Dialog cảnh báo legacy nts.uk.ui.dialog.alert */
 export function showLegacyDialogAlert(message: string): void {
     const legacyDialog = (window as Window & {
         nts?: { uk?: { ui?: { dialog?: { alert?: (m: string) => void } } } }

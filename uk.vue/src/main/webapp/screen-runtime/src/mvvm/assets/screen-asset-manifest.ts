@@ -2,8 +2,8 @@ import { prefetchScreenAssets } from './screen-cache';
 import { normalizeScreenPath } from '../../url/screen-paths';
 
 /**
- * Prod modal asset map â€” RUNTIME chá»‰ fetch JSON, khÃ´ng discovery.
- * Sinh bá»Ÿi build/codegen/generate-screen-asset-manifest.cjs (infra, cÃ¹ng nguá»“n @Bean parse).
+ * Prod modal asset map — RUNTIME chỉ fetch JSON, không discovery.
+ * Sinh bởi build/codegen/generate-screen-asset-manifest.cjs (infra, cùng nguồn @Bean parse).
  * Prod modal: screen-asset-manifest.json. Dev modal: screen-dev-loaders.generated.ts (sync catalog).
  */
 export type ScreenAssetEntry = {
@@ -50,7 +50,7 @@ function persistManifestSession(manifest: ScreenAssetManifest): void {
     }
 }
 
-/** Prod â€” táº£i manifest má»™t láº§n (session hydrate â†’ networkï¼‰ */
+/** Prod — tải manifest một lần (session hydrate → network） */
 export async function loadScreenAssetManifest(): Promise<ScreenAssetManifest> {
     if (manifestMemory) {
         return manifestMemory;
@@ -85,7 +85,7 @@ export async function loadScreenAssetManifest(): Promise<ScreenAssetManifest> {
     return manifestPromise;
 }
 
-/** Test / deploy â€” xÃ³a cache manifest trong memory vÃ  sessionStorage */
+/** Test / deploy — xóa cache manifest trong memory và sessionStorage */
 export function resetScreenAssetManifestCache(): void {
     manifestPromise = null;
     manifestMemory = null;
@@ -98,7 +98,7 @@ export function resetScreenAssetManifestCache(): void {
     }
 }
 
-/** Prod â€” entry theo path chuáº©n `ffr/001/b` */
+/** Prod — entry theo path chuẩn `ffr/001/b` */
 export async function getScreenAssetEntry(viewPath: string): Promise<ScreenAssetEntry | undefined> {
     const manifest = await loadScreenAssetManifest();
     return manifest[normalizeScreenPath(viewPath)];
@@ -106,7 +106,7 @@ export async function getScreenAssetEntry(viewPath: string): Promise<ScreenAsset
 
 export type PrefetchPriority = 'idle' | 'eager';
 
-/** idle = requestIdleCallback; eager = ngay (hover / trÆ°á»›c soft-nav / modal) */
+/** idle = requestIdleCallback; eager = ngay (hover / trước soft-nav / modal) */
 export function prefetchScreenAssetsForPath(
     viewPath: string,
     priority: PrefetchPriority = 'idle',

@@ -4,18 +4,18 @@ import { resetModalRefs, type RefResetValues } from './screen-vm-reset';
 import { useScreenModal } from '../../dialog/use-screen-modal';
 
 /**
- * Lá»›p cÆ¡ sá»Ÿ mÃ n hÃ¬nh phá»¥ (registerOnly) â€” params/result cÃ³ kiá»ƒu.
+ * Lớp cơ sở màn hình phụ (registerOnly) — params/result có kiểu.
  *
- * Má»—i láº§n ntsModal má»Ÿ â†’ VM má»›i; Ä‘Ã³ng â†’ destroy + releaseModalScreenVm.
+ * Mỗi lần ntsModal mở → VM mới; đóng → destroy + releaseModalScreenVm.
  *
- * [1] init â€” resetModalRefs: ref vá» máº·c Ä‘á»‹nh (trá»« params tá»« cha)
- * [2] setupView â€” inject params qua useScreenModal (báº¯t buá»™c Ä‘áº§u index.vue)
- * [3] destroy â€” buildScreenLifecycle gá»i releaseModalScreenVm
+ * [1] init — resetModalRefs: ref về mặc định (trừ params từ cha)
+ * [2] setupView — inject params qua useScreenModal (bắt buộc đầu index.vue)
+ * [3] destroy — buildScreenLifecycle gọi releaseModalScreenVm
  */
 export abstract class ScreenModal<TParams = unknown, TResult = unknown> extends ScreenModel {
     private modalApi: ReturnType<typeof useScreenModal<TParams, TResult>> | undefined;
 
-    /** Override khi field cáº§n giÃ¡ trá»‹ khá»Ÿi táº¡o khÃ¡c inferResetValue */
+    /** Override khi field cần giá trị khởi tạo khác inferResetValue */
     protected modalResetOverrides(): RefResetValues {
         return {};
     }
@@ -34,7 +34,7 @@ export abstract class ScreenModal<TParams = unknown, TResult = unknown> extends 
 
     protected onModalViewSetup(): void | Promise<void> {}
 
-    /** Params tá»« ntsModal(path, params) cá»§a mÃ n cha */
+    /** Params từ ntsModal(path, params) của màn cha */
     get params(): ComputedRef<TParams | undefined> {
         return this.modalApi!.params;
     }
@@ -46,7 +46,7 @@ export abstract class ScreenModal<TParams = unknown, TResult = unknown> extends 
         });
     }
 
-    /** Má»™t field trong params â€” template: vm.getParam('name') */
+    /** Một field trong params — template: vm.getParam('name') */
     getParam<K extends keyof TParams & string>(key: K): TParams[K] | undefined {
         const p = this.params.value;
         if (p == null || typeof p !== 'object') {
@@ -55,7 +55,7 @@ export abstract class ScreenModal<TParams = unknown, TResult = unknown> extends 
         return (p as TParams)[key];
     }
 
-    /** ÄÃ³ng modal vÃ  tráº£ data vá» mÃ n cha (onClosed) */
+    /** Đóng modal và trả data về màn cha (onClosed) */
     protected closeWith(data?: TResult): void {
         this.modalApi!.close(data);
     }
@@ -64,17 +64,17 @@ export abstract class ScreenModal<TParams = unknown, TResult = unknown> extends 
         this.modalApi!.close(undefined);
     }
 
-    /** Reset state giá»¯a cÃ¡c thao tÃ¡c trong cÃ¹ng phiÃªn má»Ÿ */
+    /** Reset state giữa các thao tác trong cùng phiên mở */
     protected resetModalState(): void {
         resetModalRefs(this, this.modalResetOverrides());
     }
 }
 
-/** TrÃ­ch TParams tá»« class ScreenModal (ScreenModel thuáº§n â†’ unknown) */
+/** Trích TParams từ class ScreenModal (ScreenModel thuần → unknown) */
 export type ScreenModalParamsOf<T> =
     T extends ScreenModal<infer P, unknown> ? P : unknown;
 
-/** TrÃ­ch TResult tá»« class ScreenModal */
+/** Trích TResult từ class ScreenModal */
 export type ScreenModalResultOf<T> =
     T extends ScreenModal<unknown, infer R> ? R : unknown;
 

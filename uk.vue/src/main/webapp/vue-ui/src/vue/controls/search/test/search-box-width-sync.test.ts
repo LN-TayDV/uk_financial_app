@@ -7,7 +7,7 @@ import {resolveSearchBoxWidthPx, resolveSearchTargetShell, SEARCH_TREE_MIN_WIDTH
 loadHappyDom();
 
 describe('search-box-width-sync', () => {
-    it('resolveSearchTargetShell â€” Æ°u tiÃªn ig-tree-background', () => {
+    it('resolveSearchTargetShell — ưu tiên ig-tree-background', () => {
         const root = document.createElement('div');
         root.id = 'host';
         const tree = document.createElement('div');
@@ -21,7 +21,7 @@ describe('search-box-width-sync', () => {
         }
     });
 
-    it('resolveSearchTargetShell â€” gridlist', () => {
+    it('resolveSearchTargetShell — gridlist', () => {
         const grid = document.createElement('div');
         grid.className = 'nts-gridlist ui-iggrid';
         document.body.appendChild(grid);
@@ -32,7 +32,7 @@ describe('search-box-width-sync', () => {
         }
     });
 
-    it('resolveSearchBoxWidthPx â€” tree chÆ°a khÃ³a width dÃ¹ng min', () => {
+    it('resolveSearchBoxWidthPx — tree chưa khóa width dùng min', () => {
         const shell = document.createElement('div');
         shell.className = 'ig-tree-background';
         Object.defineProperty(shell, 'offsetWidth', {value: 100, configurable: true});

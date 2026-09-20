@@ -139,11 +139,11 @@ module nts.uk.request {
             var parts = relativePath.split('?')[0].split('/');
             var queryStringToAdd = QueryString.parseUrl(relativePath);
 
-            // æœ€å¾Œã®ãƒ•ã‚¡ã‚¤ãƒ«åã¯é™¤å¤–
-            // (æœ€å¾ŒãŒãƒ•ã‚©ãƒ«ãƒ€åã§ã—ã‹ã‚‚ / ã§çµ‚ã‚ã£ã¦ã„ãªã„å ´åˆã¯è€ƒæ…®ã—ãªã„)
+            // 最後のファイル名は除外
+            // (最後がフォルダ名でしかも / で終わっていない場合は考慮しない)
             stack.pop();
 
-            // relativePathã®å…ˆé ­ãŒ '/' ã®å ´åˆã€ãã‚Œã‚’å–ã‚Šé™¤ã
+            // relativePathの先頭が '/' の場合、それを取り除く
             if (parts[0] === '') {
                 parts.shift();
             }
@@ -308,7 +308,7 @@ module nts.uk.request {
                     dfd.resolve(res);
                 }
             }).fail(function (jqXHR, textStatus, errorThrown) {
-                // ãƒ‡ãƒƒãƒ‰ãƒ­ãƒƒã‚¯ã®å ´åˆã€å¾…æ©Ÿæ™‚é–“ã‚’å°‘ã—ãšã¤å¢—ã‚„ã—ãªãŒã‚‰ãƒªãƒˆãƒ©ã‚¤ï¼ˆã¨ã‚Šã‚ãˆãš10å›žã¾ã§ã¨ã™ã‚‹ï¼‰
+                // デッドロックの場合、待機時間を少しずつ増やしながらリトライ（とりあえず10回までとする）
                 if (jqXHR.responseJSON && jqXHR.responseJSON.deadLock === true && countRetryByDeadLock < 10) {
                     countRetryByDeadLock++;
                     setTimeout(ajaxFunc, 300 + countRetryByDeadLock * 100);

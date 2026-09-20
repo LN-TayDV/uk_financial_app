@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 /**
- * v-layout ui-function-bar â€E#functions-area / #functions-area-bottom
- * KO sample/layout/old: pg-name â†Efloating â†Ebutton (khÃ´ng .button-group)
+ * v-layout ui-function-bar  E#functions-area / #functions-area-bottom
+ * KO sample/layout/old: pg-name ↁEfloating ↁEbutton (không .button-group)
  */
 import NtsErrorButton from '../feedback/NtsErrorButton.vue';
 import NtsSvgIcon from '../feedback/NtsSvgIcon.vue';
@@ -15,10 +15,10 @@ const props = withDefaults(
         title?: string | boolean;
         back?: string;
         sidebar?: boolean;
-        /** Khi true cÄƒn pháº£i báº±ng .button-group (ngay sau pg-name) */
+        /** Khi true căn phải bằng .button-group (ngay sau pg-name) */
         buttonGroup?: boolean;
         showErrorButton?: boolean;
-        /** c-error ã®æ‰€å±Eâ€Edialog footer ã¯ modal */
+        /** c-error の所屁E Edialog footer は modal */
         errorScope?: ErrorScope;
         preview?: boolean;
     }>(),
@@ -74,7 +74,7 @@ const onTitleClick = () => {
                 <span v-if="typeof title === 'string'">{{ title }}</span>
             </slot>
         </div>
-        <!-- floating: giá»¯a pg-name vÃ  nÃºt thÆ°á»ng (sample/layout/old) -->
+        <!-- floating: giữa pg-name và nút thường (sample/layout/old) -->
         <slot name="floating"/>
         <div v-if="buttonGroup && $slots.default" class="button-group">
             <slot/>

@@ -3,30 +3,30 @@ import { runScreenLifecycleHook } from './screen-lifecycle-runner';
 import type { ScreenLifecycle } from './screen-lifecycle.types';
 
 /**
- * Gáº¯n lifecycle ScreenModel vÃ o vÃ²ng Ä‘á»i Vue component.
- * Ã nghÄ©a: dev override init/mount/destroy trong *.vm.ts â€” runtime gá»i Ä‘Ãºng thá»© tá»±.
+ * Gắn lifecycle ScreenModel vào vòng đời Vue component.
+ * Ý nghĩa: dev override init/mount/destroy trong *.vm.ts — runtime gọi đúng thứ tự.
  */
 export function useScreenLifecycle(lifecycle: ScreenLifecycle): void {
-    // [1] init â€” trÆ°á»›c khi DOM hiá»ƒn thá»‹ (modal: reset ref; main: load constraint)
+    // [1] init — trước khi DOM hiển thị (modal: reset ref; main: load constraint)
     if (lifecycle.init) {
         void runScreenLifecycleHook('init', lifecycle.init);
     }
 
-    // [2] mount â€” sau khi gáº¯n DOM â€” gá»i API, subscribe event
+    // [2] mount — sau khi gắn DOM — gọi API, subscribe event
     onMounted(() => {
         if (lifecycle.mount) {
             void runScreenLifecycleHook('mount', lifecycle.mount);
         }
     });
 
-    // [3] unmounted â€” sáº¯p gá»¡ DOM â€” dá»«ng timer, há»§y listener nháº¹
+    // [3] unmounted — sắp gỡ DOM — dừng timer, hủy listener nhẹ
     onBeforeUnmount(() => {
         if (lifecycle.unmounted) {
             void runScreenLifecycleHook('unmounted', lifecycle.unmounted);
         }
     });
 
-    // [4] destroy â€” sau gá»¡ DOM â€” modal: release VM; popup/grid: teardown náº·ng
+    // [4] destroy — sau gỡ DOM — modal: release VM; popup/grid: teardown nặng
     onUnmounted(() => {
         if (lifecycle.destroy) {
             void runScreenLifecycleHook('destroy', lifecycle.destroy);

@@ -1,6 +1,6 @@
 /**
- * Bridge tÆ°Æ¡ng thÃ­ch window.nts.uk (giá»¯ global API base.web)
- * Khi khá»Ÿi Ä‘á»™ng Vue app: import { registerNtsUkGlobals } from 'nts.uk.vue.web'; registerNtsUkGlobals();
+ * Bridge tương thích window.nts.uk (giữ global API base.web)
+ * Khi khởi động Vue app: import { registerNtsUkGlobals } from 'nts.uk.vue.web'; registerNtsUkGlobals();
  */
 import * as ukUtil from '../util';
 import * as ukText from '../text';
@@ -53,7 +53,7 @@ export function registerNtsUkGlobals(resourceApi?: NtsUkGlobals['resource']): vo
     assertNtsUkGlobalSurfaces(ntsUkModuleSurfaces);
     attachGlobalViewContext();
 
-    // Sau khi náº¡p jQuery â€” jquery-request / base-web-archive / cookie / sessionStorage
+    // Sau khi nạp jQuery — jquery-request / base-web-archive / cookie / sessionStorage
     wireLegacyGlobals();
     const legacyRequest = getLegacyRequestApi();
 

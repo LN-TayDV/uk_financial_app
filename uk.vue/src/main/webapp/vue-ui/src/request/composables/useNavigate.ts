@@ -9,7 +9,7 @@ import {
 } from '../navigate';
 import type {WebAppId} from '../locator';
 
-/** MÃ n hÃ¬nh Vue â€” chuyá»ƒn mÃ n + transfer data */
+/** Màn hình Vue — chuyển màn + transfer data */
 export function useNavigate<TTransfer = unknown>() {
     const transferData = ref<TTransfer | null>(null);
 

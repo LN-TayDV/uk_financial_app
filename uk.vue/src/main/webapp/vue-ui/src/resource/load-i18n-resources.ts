@@ -13,11 +13,11 @@ function notifyI18nLoaded(): void {
             refresh();
         }
     } catch {
-        /* nts.uk chÆ°a Ä‘Äƒng kÃ½ */
+        /* nts.uk chưa đăng ký */
     }
 }
 
-/** URL script i18n WebApp hiá»‡n táº¡i â€” WebAppRoutingFilter chá»‰ qua webapi/ */
+/** URL script i18n WebApp hiện tại — WebAppRoutingFilter chỉ qua webapi/ */
 function i18nScreenScriptUrl(appId?: WebAppId): string {
     const resolved: WebAppId = appId ?? location.currentAppId ?? 'fn';
     const root = ajaxRootDir.endsWith('/') ? ajaxRootDir : `${ajaxRootDir}/`;
@@ -26,7 +26,7 @@ function i18nScreenScriptUrl(appId?: WebAppId): string {
 
 let loadPromise: Promise<void> | null = null;
 let loadPromiseAppId: WebAppId | null = null;
-/** TrÃ¡nh spam console khi soft-nav nhiá»u mÃ n cÃ¹ng BE down */
+/** Tránh spam console khi soft-nav nhiều màn cùng BE down */
 let i18nFailWarned = false;
 
 type ResourceWindow = Window & {
@@ -55,8 +55,8 @@ function markI18nReady(w: ResourceWindow, resolved: WebAppId): void {
 }
 
 /**
- * Soft-fail khi BE 404 / network fail â€” hydrate empty maps, resolve Promise.
- * Dev: BE :8082 down váº«n mount Ä‘Æ°á»£c. Prod váº«n warn 1 láº§n (khÃ´ng unhandled rejection).
+ * Soft-fail khi BE 404 / network fail — hydrate empty maps, resolve Promise.
+ * Dev: BE :8082 down vẫn mount được. Prod vẫn warn 1 lần (không unhandled rejection).
  */
 function softFailI18n(w: ResourceWindow, url: string, resolve: () => void): void {
     ensureEmptyI18nMaps(w);
@@ -69,7 +69,7 @@ function softFailI18n(w: ResourceWindow, url: string, resolve: () => void): void
     resolve();
 }
 
-/** Náº¡p names / messages tá»« BE (I18NResourcesWebService#getResourceForScreen) */
+/** Nạp names / messages từ BE (I18NResourcesWebService#getResourceForScreen) */
 export function loadI18nResources(appId?: WebAppId): Promise<void> {
     if (typeof document === 'undefined') {
         return Promise.resolve();
@@ -82,7 +82,7 @@ export function loadI18nResources(appId?: WebAppId): Promise<void> {
         return Promise.resolve();
     }
 
-    /* session singleton â€” mÃ n 2+ trong cÃ¹ng phiÃªn: hydrate tá»« map, khÃ´ng gá»i BE */
+    /* session singleton — màn 2+ trong cùng phiên: hydrate từ map, không gọi BE */
     if (hydrateI18nFromSessionCache(resolved)) {
         notifyI18nLoaded();
         return Promise.resolve();
@@ -128,7 +128,7 @@ export function loadI18nResources(appId?: WebAppId): Promise<void> {
             const url = i18nScreenScriptUrl(resolved);
             softFailI18n(w, url, resolve);
             if (typeof console !== 'undefined' && console.debug) {
-                console.debug('[i18n] load threw â€” soft-fail', err);
+                console.debug('[i18n] load threw — soft-fail', err);
             }
         }
     });
@@ -136,7 +136,7 @@ export function loadI18nResources(appId?: WebAppId): Promise<void> {
     return loadPromise;
 }
 
-/** DÃ¹ng cho test / HMR */
+/** Dùng cho test / HMR */
 export function resetI18nResourceLoadState(): void {
     loadPromise = null;
     loadPromiseAppId = null;

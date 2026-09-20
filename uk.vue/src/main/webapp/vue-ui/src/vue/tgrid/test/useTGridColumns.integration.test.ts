@@ -5,26 +5,26 @@ import {FEATURE} from '../types';
 import {mountGridStack, sampleColumns} from './integration-harness';
 
 describe('useTGridColumns integration', () => {
-    it('hideColumn  â€” remove from activeFlatColumns', () => {
+    it('hideColumn  — remove from activeFlatColumns', () => {
         const {columns} = mountGridStack();
         columns.hideColumn('dept');
         assert.ok(!columns.activeFlatColumns.value.some((c) => c.key === 'dept'));
     });
 
-    it('setHeaderText  â€” override header text', () => {
+    it('setHeaderText  — override header text', () => {
         const {columns} = mountGridStack();
         columns.setHeaderText('name', 'Name');
         const col = columns.activeFlatColumns.value.find((c) => c.key === 'name');
         assert.equal(col?.headerText, 'Name');
     });
 
-    it('reorderColumns  â€” reorder free columns', () => {
+    it('reorderColumns  — reorder free columns', () => {
         const {columns} = mountGridStack();
         columns.reorderColumns(['date', 'amount', 'name', 'dept', 'id']);
         assert.deepEqual(columns.flatFreeColumnKeys(), ['date', 'amount', 'name', 'dept', 'id']);
     });
 
-    it('ColumnFixing  â€” fixed / free split', () => {
+    it('ColumnFixing  — fixed / free split', () => {
         const {columns} = mountGridStack({
             features: [
                 {
@@ -41,7 +41,7 @@ describe('useTGridColumns integration', () => {
         assert.deepEqual(columns.columnOrder().slice(0, 2), ['id', 'name']);
     });
 
-    it('sheet sync  â€” columns for current sheet only', () => {
+    it('sheet sync  — columns for current sheet only', () => {
         const {columns, sheet} = mountGridStack({
             columns: sampleColumns,
             features: [

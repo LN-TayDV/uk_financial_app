@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-/** TÆ°Æ¡ng Ä‘Æ°Æ¡ng checkbox-ko-ext / ntsCheckBox */
+/** Tương đương checkbox-ko-ext / ntsCheckBox */
 
 import {computed, ref} from 'vue';
 
@@ -26,12 +26,12 @@ const props = withDefaults(
         enable?: boolean;
         style?: 'normal' | string;
         tabindex?: number | string;
-        /** KO textAlign â€ƒE'left' thÃ¬ class text-left */
+        /** KO textAlign  E'left' thì class text-left */
         textAlign?: string;
-        /** Lá»—i validation â€ƒE.error / .checkbox-wrappers.error */
+        /** Lỗi validation  E.error / .checkbox-wrappers.error */
         error?: boolean;
         multiple?: boolean;
-        /** ÃETGrid â€ƒElegacy label.ntsCheckBox + span.box */
+        /** ÁETGrid  Elegacy label.ntsCheckBox + span.box */
         variant?: 'default' | 'grid';
     }>(),
     {style: 'normal', enable: true, multiple: false, variant: 'default'},
@@ -107,7 +107,7 @@ const onChange = () => {
 </script>
 
 <template>
-    <!-- TGrid â€ƒEtgrid.ts checkBox(): label.ntsCheckBox -->
+    <!-- TGrid  Etgrid.ts checkBox(): label.ntsCheckBox -->
     <label
         v-if="variant === 'grid'"
         class="ntsCheckBox"

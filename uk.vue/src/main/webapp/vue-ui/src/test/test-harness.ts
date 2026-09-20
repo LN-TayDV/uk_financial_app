@@ -1,21 +1,21 @@
 /**
- * UI ãƒ¢ã‚¸ãƒ¥ãƒ¼ãƒ«å˜ä½“ãƒ†ã‚¹ãƒˆç”¨ â€” ã‚°ãƒ­ãƒ¼ãƒãƒ« mock / viewContext ãƒªã‚»ãƒƒãƒˆ
+ * UI モジュール単体テスト用 — グローバル mock / viewContext リセット
  */
 import {join} from 'node:path';
 
 import {setViewContext} from '../view-context';
 
-/** Gá»‘c nguá»“n vue-ui/src (á»•n Ä‘á»‹nh khi test cháº¡y tá»« bundle test-dist). */
+/** Gốc nguồn vue-ui/src (ổn định khi test chạy từ bundle test-dist). */
 export function uiSrcRoot(): string {
     return join(process.cwd(), 'vue-ui/src');
 }
 
-/** Náº¡p happy-dom cho test cáº§n document/window tháº­t. */
+/** Nạp happy-dom cho test cần document/window thật. */
 export function loadHappyDom(): void {
     require(join(uiSrcRoot(), 'test/happy-dom-setup.cjs'));
 }
 
-/** nts.uk.resource ã®æœ€å° mock */
+/** nts.uk.resource の最小 mock */
 export function installNtsUkResourceMock(textMap: Record<string, string> = {}): void {
     const g = globalThis as any;
     g.nts = g.nts ?? {};
@@ -32,7 +32,7 @@ export function installNtsUkResourceMock(textMap: Record<string, string> = {}): 
     };
 }
 
-/** viewContext ã‚’åˆæœŸçŠ¶æ…‹ã¸æˆ»ã™ */
+/** viewContext を初期状態へ戻す */
 export function resetViewContext(): void {
     setViewContext({
         rootPath: '/',
@@ -40,7 +40,7 @@ export function resetViewContext(): void {
     });
 }
 
-/** sessionStorage ã® in-memory mockï¼ˆplatform-session-cache ç­‰ï¼‰ */
+/** sessionStorage の in-memory mock（platform-session-cache 等） */
 export function installSessionStorageMock(): Map<string, string> {
     const store = new Map<string, string>();
     const sessionStorage = {
@@ -69,7 +69,7 @@ export function installSessionStorageMock(): Map<string, string> {
     return store;
 }
 
-/** document / window ã®æœ€å° mockï¼ˆtheme-variant ç­‰ï¼‰ */
+/** document / window の最小 mock（theme-variant 等） */
 export function installMinimalDom(): void {
     const g = globalThis as any;
     const classes = new Set<string>();

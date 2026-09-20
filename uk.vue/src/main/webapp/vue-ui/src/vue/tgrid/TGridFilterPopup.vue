@@ -13,7 +13,7 @@ const props = defineProps<{
     columnKey: string;
     /** header td.mfilterflt.bindHeaderCell */
     anchor: any;
-    /**.mgrid host â€Eflt.currentMgrid.hostElement equivalent */
+    /**.mgrid host  Eflt.currentMgrid.hostElement equivalent */
     host: any;
 }>();
 
@@ -26,7 +26,7 @@ const timeSearch = ref('');
 const sortOrder = ref<'asc' | 'desc' | null>(null);
 const checked = ref<Set<any>>(new Set());
 const dateFilterValues = ref<any[]>([]);
-/** only when popup opens â€Edo not re-inject into childrenprevent recursive updates */
+/** only when popup opens  Edo not re-inject into childrenprevent recursive updates */
 const dateFilterSeed = ref<any[] | undefined>(undefined);
 
 const filterTarget = computed(() => props.grid.getFilterTarget(props.columnKey));
@@ -86,7 +86,7 @@ const allChecked = computed({
     },
 });
 
-/** flt.openFilterPopup â€Ebody + fixed.mgrid overflow:hidden avoid clipping */
+/** flt.openFilterPopup  Ebody + fixed.mgrid overflow:hidden avoid clipping */
 function resolveAnchorTd(el: any): any {
     return el.closest?.('td.mfilter') ?? el;
 }
@@ -241,7 +241,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-    <!-- flt._filterbulle â€Ebody Teleportgrid overflow avoid clipping -->
+    <!-- flt._filterbulle  Ebody Teleportgrid overflow avoid clipping -->
     <Teleport to="body">
         <div v-if="anchor" :style="popupStyle" class="mgrid-col-filter-content tgrid-filter-popup-portal">
             <div class="mgrid-filter-container">

@@ -3,17 +3,17 @@ import {describe, it} from 'node:test';
 
 import {buildPostBaseInlineCss, HR_HELP_BUTTON_POPUP_CSS} from '../post-base-inline-css';
 
-describe('post-base-inline-css â€” popup nÃºt trá»£ giÃºp', () => {
-    it('ná»n popup lÃ  #e0f59e (sticky note)', () => {
+describe('post-base-inline-css — popup nút trợ giúp', () => {
+    it('nền popup là #e0f59e (sticky note)', () => {
         assert.match(HR_HELP_BUTTON_POPUP_CSS, /--hr-help-popup-bg:#e0f59e/i);
         assert.match(HR_HELP_BUTTON_POPUP_CSS, /background:var\(--hr-help-popup-bg\)/i);
     });
 
-    it('mÅ©i tÃªn caret dÃ¹ng fill #e0f59e', () => {
+    it('mũi tên caret dùng fill #e0f59e', () => {
         assert.match(HR_HELP_BUTTON_POPUP_CSS, /caret-helpbutton:after[\s\S]*#e0f59e/i);
     });
 
-    it('caret ::after cÃ³ content â€” tam giÃ¡c cÃ¹ng mÃ u tooltip', () => {
+    it('caret ::after có content — tam giác cùng màu tooltip', () => {
         assert.match(HR_HELP_BUTTON_POPUP_CSS, /caret-helpbutton:after[\s\S]*content:""\s*!important/i);
         assert.match(
             HR_HELP_BUTTON_POPUP_CSS,
@@ -21,7 +21,7 @@ describe('post-base-inline-css â€” popup nÃºt trá»£ giÃºp', () => {
         );
     });
 
-    it('buildPostBaseInlineCss chá»©a help-button-popup', () => {
+    it('buildPostBaseInlineCss chứa help-button-popup', () => {
         const css = buildPostBaseInlineCss();
         assert.match(css, /#e0f59e/i);
         assert.match(css, /\.ntsHelpButton \.nts-help-button-image/);

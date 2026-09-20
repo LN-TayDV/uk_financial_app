@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-/** Ã” nháº­p sá»‘ â€” port editor-ko-ext ntsNumberEditor */
+/** Ô nhập số — port editor-ko-ext ntsNumberEditor */
 import {computed, nextTick, onMounted, ref, toRef} from 'vue';
 import {createNumberEditorValidator} from '../../validation/number-editor-validator-factory';
 import {useNtsControlError} from '../../errors/useNtsControlError';
@@ -13,7 +13,7 @@ const props = withDefaults(
     defineProps<{
         modelValue?: number | string | null;
         name?: string;
-        /** KO data-bind constraint â€EtÃªn primitiveValue */
+        /** KO data-bind constraint  Etên primitiveValue */
         constraint?: string;
         enable?: boolean;
         required?: boolean;
@@ -31,7 +31,7 @@ const props = withDefaults(
         /** KO currencyformat / currencyposition */
         currencyformat?: string;
         currencyposition?: 'left' | 'right';
-        /** KO immediateValidate â€Erun validate() once after mount */
+        /** KO immediateValidate  Erun validate() once after mount */
         immediateValidate?: boolean;
         error?: boolean;
     }>(),

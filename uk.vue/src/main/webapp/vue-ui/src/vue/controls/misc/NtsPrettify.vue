@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 /**
- * prettify / markdown binding â€Eclass prettyprint
+ * prettify / markdown binding  Eclass prettyprint
  */
 import {computed, onMounted, ref} from 'vue';
 

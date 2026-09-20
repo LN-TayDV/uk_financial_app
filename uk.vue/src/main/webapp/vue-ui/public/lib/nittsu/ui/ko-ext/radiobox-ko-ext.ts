@@ -242,16 +242,16 @@ module nts.uk.ui.koExtentions {
 
                 ko.applyBindingsToNode(element, { foreach: $options }, bindingContext);
 
-                // XÃ³a data-bind attribute trÆ°á»›c khi xá»­ lÃ½
+                // Xóa data-bind attribute trước khi xử lý
                 // $element.removeAttr('data-bind');
-                // // Táº¡o template vÃ  render thá»§ cÃ´ng
+                // // Tạo template và render thủ công
                 // ko.computed({
                 //     read: () => {
                 //         const options = $options();
-                //         // Clear ná»™i dung cÅ©
+                //         // Clear nội dung cũ
                 //         $element.empty();
                 //
-                //         // Táº¡o tá»«ng radio button
+                //         // Tạo từng radio button
                 //         options.forEach((opt) => {
                 //             const label = $('<label>').appendTo($element);
                 //             ko.applyBindingsToNode(label.get(0), { ntsRadioButton: opt }, bindingContext);

@@ -1,5 +1,5 @@
 /**
- * happy-dom â€Emount TGrid / component DOM tests
+ * happy-dom  Emount TGrid / component DOM tests
  */
 import {Window} from 'happy-dom';
 

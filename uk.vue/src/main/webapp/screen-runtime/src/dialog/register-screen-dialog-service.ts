@@ -1,7 +1,7 @@
 /**
- * Implementation tháº­t cá»§a DialogService cho production uk.fn â€” thay báº£n demo
- * (view/demo/001/a/catalog/bootstrap/dialog-service.ts) chá»‰ dÃ¹ng window.alert/confirm.
- * Gá»i 1 láº§n tá»« ensureCommonSyncBootstrap() â€” singleton toÃ n app, khÃ´ng phá»¥ thuá»™c mÃ n nÃ o.
+ * Implementation thật của DialogService cho production uk.fn — thay bản demo
+ * (view/demo/001/a/catalog/bootstrap/dialog-service.ts) chỉ dùng window.alert/confirm.
+ * Gọi 1 lần từ ensureCommonSyncBootstrap() — singleton toàn app, không phụ thuộc màn nào.
  */
 import {type DialogMessage, type DialogService, setDialogService} from 'nts.uk.vue.web';
 import {openScreenServiceDialog} from './screen-dialog-service-state';
@@ -44,7 +44,7 @@ const screenDialogService: DialogService = {
     },
 };
 
-/** Idempotent â€” gá»i nhiá»u láº§n (nhiá»u láº§n mount mÃ n) chá»‰ set 1 láº§n */
+/** Idempotent — gọi nhiều lần (nhiều lần mount màn) chỉ set 1 lần */
 export function registerScreenDialogService(): void {
     if (registered) {
         return;

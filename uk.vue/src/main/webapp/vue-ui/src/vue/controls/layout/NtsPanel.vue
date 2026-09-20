@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-/** panel-ko-ext ntsPanel (panel thu gá»n) */
+/** panel-ko-ext ntsPanel (panel thu gọn) */
 import {computed, ref} from 'vue';
 
 defineOptions({name: 'NtsPanel'});

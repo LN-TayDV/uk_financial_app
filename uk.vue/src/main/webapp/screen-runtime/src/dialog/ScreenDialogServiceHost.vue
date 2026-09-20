@@ -1,8 +1,8 @@
 <script setup lang="ts">
 /**
- * Host cho DialogService tháº­t (info/caution/error/alertError/confirm) â€” dÃ¹ng NtsDialog tháº­t
- * (import trá»±c tiáº¿p, KHÃ”NG qua tag global <nts-dialog> vÃ¬ mount-screen alias tag Ä‘Ã³ thÃ nh
- * ScreenDialog â€” component khÃ¡c, dÃ¹ng Ä‘á»ƒ má»Ÿ 1 mÃ n con lÃ m modal, khÃ´ng pháº£i message box).
+ * Host cho DialogService thật (info/caution/error/alertError/confirm) — dùng NtsDialog thật
+ * (import trực tiếp, KHÔNG qua tag global <nts-dialog> vì mount-screen alias tag đó thành
+ * ScreenDialog — component khác, dùng để mở 1 màn con làm modal, không phải message box).
  */
 import {computed} from 'vue';
 // eslint-disable-next-line import/no-relative-packages
@@ -10,14 +10,14 @@ import NtsDialog from '../../../vue-ui/src/vue/dialog/NtsDialog.vue';
 import {closeScreenServiceDialog, screenDialogServiceState} from './screen-dialog-service-state';
 
 const TITLE_BY_LEVEL: Record<string, string> = {
-    info: 'ThÃ´ng bÃ¡o',
-    caution: 'ChÃº Ã½',
-    error: 'Lá»—i',
-    alert: 'Lá»—i',
-    confirm: 'XÃ¡c nháº­n',
+    info: 'Thông báo',
+    caution: 'Chú ý',
+    error: 'Lỗi',
+    alert: 'Lỗi',
+    confirm: 'Xác nhận',
 };
 
-const title = computed(() => TITLE_BY_LEVEL[screenDialogServiceState.level] ?? 'ThÃ´ng bÃ¡o');
+const title = computed(() => TITLE_BY_LEVEL[screenDialogServiceState.level] ?? 'Thông báo');
 const isConfirm = computed(() => screenDialogServiceState.level === 'confirm');
 const isError = computed(() => screenDialogServiceState.level === 'error' || screenDialogServiceState.level === 'alert');
 
@@ -44,7 +44,7 @@ function onUpdateModelValue(open: boolean) {
                 type="button"
                 @click="closeScreenServiceDialog(false)"
             >
-                Há»§y
+                Hủy
             </button>
             <button
                 class="screen-dialog-service__btn screen-dialog-service__btn--primary"

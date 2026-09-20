@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 /**
- * tree-ko-ext ntsTreeDragAndDrop â€Eig-tree-background + DnD + ROW_HEIGHT 30px
+ * tree-ko-ext ntsTreeDragAndDrop  Eig-tree-background + DnD + ROW_HEIGHT 30px
  */
 import {ref} from 'vue';
 import NtsTreeView from './NtsTreeView.vue';
@@ -18,10 +18,10 @@ const props = withDefaults(
         enable?: boolean;
         height?: number;
         width?: number | string;
-        /** KO rows â€Echiá»u cao = rows ÃE30 */
+        /** KO rows  Echiều cao = rows ÁE30 */
         rows?: number;
         initialExpandDepth?: number;
-        /** å…¨è¡Œãƒ†ã‚­ã‚¹ãƒˆå·¦æEï¿½ï¿½ï¿½Eï¿½æ—¢å®šï¿½EéšŽå±¤ã‚¤ãƒ³ãƒEï¿½ï¿½ãƒˆã‚ã‚Šï¼E*/
+        /** 全行テキスト左揁E���E�既定�E階層インチE��トあり！E*/
         flatTextAlign?: boolean;
     }>(),
     {enable: true, flatTextAlign: false},

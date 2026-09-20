@@ -4,7 +4,7 @@ module nts.uk.ui.jqueryExtentions {
 
     export module ntsPdfPreview {
         $.widget("custom.ntsPdfPreview", {
-            // --- Options máº·c Ä‘á»‹nh ---
+            // --- Options mặc định ---
             options: {
                 fileIds: [],
                 files: [],
@@ -80,7 +80,7 @@ module nts.uk.ui.jqueryExtentions {
                     });
                 });
 
-                // fileIds[] giá»¯ thá»© tá»±
+                // fileIds[] giữ thứ tự
                 const ordered: any[] = new Array(self.options.fileIds.length);
                 _.forEach(self.options.fileIds, (id, idx) => {
                     let t: JQueryPromise<any>;
@@ -287,7 +287,7 @@ module nts.uk.ui.jqueryExtentions {
                                 'background-color': 'transparent'
                             })
                             .find('.ui-igcombo-buttonicon')
-                            .html('â–¼')
+                            .html('▼')
                             .css({
                                 'right': '0px',
                                 'font-size': '0.85rem',
@@ -379,7 +379,7 @@ module nts.uk.ui.jqueryExtentions {
                 }).appendTo(self.fileNameRow);
                 $("<span>", {
                     class: "space-page",
-                    text: "ãƒšãƒ¼ã‚¸ï¼š"
+                    text: "ページ："
                 }).appendTo(self.pages);
                 self.currentPage = $("<span>", {
                     class: "current-page",
@@ -608,7 +608,7 @@ module nts.uk.ui.jqueryExtentions {
                             nts.uk.ui.block.clear();
                             nts.uk.ui.dialog.error({
                                 messageId: "Msg_0000570",
-                                message: "ãƒ•ã‚¡ã‚¤ãƒ«ãŒç ´æã—ã¦ã„ã‚‹ã‹ã€æ­£ã—ã„PDFå½¢å¼ã§ã¯ã‚ã‚Šã¾ã›ã‚“ã€‚"
+                                message: "ファイルが破損しているか、正しいPDF形式ではありません。"
                             });
                             return;
                         }
@@ -645,7 +645,7 @@ module nts.uk.ui.jqueryExtentions {
                         nts.uk.ui.block.clear();
                         nts.uk.ui.dialog.error({
                             messageId: "Msg_0000570",
-                            message: "ãƒ•ã‚¡ã‚¤ãƒ«ãŒç ´æã—ã¦ã„ã‚‹ã‹ã€æ­£ã—ã„PDFå½¢å¼ã§ã¯ã‚ã‚Šã¾ã›ã‚“ã€‚"
+                            message: "ファイルが破損しているか、正しいPDF形式ではありません。"
                         });
                     });
                 });

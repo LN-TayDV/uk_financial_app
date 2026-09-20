@@ -5,8 +5,8 @@ module nts.uk.ui.guide {
     const ROW_HEIGHT = 20;
     
     module resource {
-        export let linkHide = "æ“ä½œã‚¬ã‚¤ãƒ‰ã€€éžè¡¨ç¤º";
-        export let linkShow = "æ“ä½œã‚¬ã‚¤ãƒ‰ã€€è¡¨ç¤º";
+        export let linkHide = "操作ガイド　非表示";
+        export let linkShow = "操作ガイド　表示";
     }
     
     export function operateCurrent(path: string, data: any, page: Page) {

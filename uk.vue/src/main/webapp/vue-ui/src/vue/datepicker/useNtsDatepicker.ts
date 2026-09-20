@@ -1,5 +1,5 @@
 /**
- * datepicker-ko-ext â€EntsDatePicker bindingï¿½Eï¿½Eue composableï¿½Eï¿½E */
+ * datepicker-ko-ext  EntsDatePicker binding�E�Eue composable�E�E */
 import {nextTick, onMounted, onUnmounted, ref, unref, watch} from 'vue';
 import {formatPattern} from '@/time/dayjs-parse';
 import {getControlName} from '@/resource/get-control-name';
@@ -392,7 +392,7 @@ export function useNtsDatepicker(opts: UseNtsDatepickerOptions): UseNtsDatepicke
         hasError,
         setInitDate: (date: Date | null): void => {
             if ($input && date) {
-                // Stock @chenfengyuan/datepicker â€EsetDate thay cho setInitDate (UK fork cÅ©)
+                // Stock @chenfengyuan/datepicker  EsetDate thay cho setInitDate (UK fork cũ)
                 $input.datepicker('setDate', date);
             }
         },

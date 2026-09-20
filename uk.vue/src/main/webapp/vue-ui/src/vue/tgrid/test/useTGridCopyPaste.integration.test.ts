@@ -4,7 +4,7 @@ import {describe, it} from 'node:test';
 import {mountCopyPaste} from './integration-harness';
 
 describe('useTGridCopyPaste integration', () => {
-    it('copieData  â€” serialize selection to TSV', async () => {
+    it('copieData  — serialize selection to TSV', async () => {
         const {selection, copyPaste, paging} = mountCopyPaste();
         selection.selectRange(0, 1, 'name', 'name', ['id', 'name', 'dept', 'amount', 'date']);
         const text = await copyPaste.copieData(false);
@@ -12,7 +12,7 @@ describe('useTGridCopyPaste integration', () => {
         assert.equal(copyPaste.clipboardText.value, text);
     });
 
-    it('copieData(coupe)  â€” clear editable cells', async () => {
+    it('copieData(coupe)  — clear editable cells', async () => {
         const {selection, copyPaste, getCellValue, columns, paging} = mountCopyPaste();
         selection.selectCell(1, 'name');
         await copyPaste.copieData(true);
@@ -21,7 +21,7 @@ describe('useTGridCopyPaste integration', () => {
         assert.equal(getCellValue(row, col), '');
     });
 
-    it('collerData  â€” paste TSV', async () => {
+    it('collerData  — paste TSV', async () => {
         const {selection, copyPaste, getCellValue, columns, paging} = mountCopyPaste();
         selection.selectCell(0, 'name');
         await copyPaste.collerData('Pasted');
@@ -30,7 +30,7 @@ describe('useTGridCopyPaste integration', () => {
         assert.equal(getCellValue(row0, nameCol), 'Pasted');
     });
 
-    it('collerData  â€” collerData works when Copy disabled', async () => {
+    it('collerData  — collerData works when Copy disabled', async () => {
         const {selection, copyPaste, getCellValue, columns, paging} = mountCopyPaste({features: []});
         selection.selectCell(2, 'name');
         await copyPaste.collerData('Bob2');
@@ -39,7 +39,7 @@ describe('useTGridCopyPaste integration', () => {
         assert.equal(getCellValue(row, col), 'Bob2');
     });
 
-    it('enabled  â€” whether Copy feature exists', () => {
+    it('enabled  — whether Copy feature exists', () => {
         const withCopy = mountCopyPaste();
         const without = mountCopyPaste({features: []});
         assert.equal(withCopy.copyPaste.enabled(), true);

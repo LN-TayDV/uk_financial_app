@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-/** Editor khoáº£ng ngÃ y-giá» â€” port datetimerangeeditor-ko.ext */
+/** Editor khoảng ngày-giờ — port datetimerangeeditor-ko.ext */
 import {computed, ref} from 'vue';
 import NtsDateTimePairEditor from './NtsDateTimePairEditor.vue';
 import {validateDateTimeRange} from '../../datepicker/datetime-pair-range-validation';

@@ -16,7 +16,7 @@ import {
 } from '../datepicker-config';
 
 describe('resolveDateRangeFormats', () => {
-    it('máº·c Ä‘á»‹nh â€” display dd/MM, value YYYY/MM/DD', () => {
+    it('mặc định — display dd/MM, value YYYY/MM/DD', () => {
         assert.deepEqual(resolveDateRangeFormats(), {
             display: VI_DATE_DISPLAY_FORMAT,
             value: VI_DATE_VALUE_FORMAT,
@@ -35,9 +35,9 @@ describe('resolveDateRangeFormats', () => {
 
 describe('validateDateRange', () => {
     const fmt = VI_DATE_VALUE_FORMAT;
-    const name = 'Khoáº£ng ngÃ y';
+    const name = 'Khoảng ngày';
 
-    it('há»£p lá»‡ khi end >= start', () => {
+    it('hợp lệ khi end >= start', () => {
         assert.deepEqual(validateDateRange('2024/01/01', '2024/06/30', fmt, name), {ok: true});
     });
 
@@ -57,7 +57,7 @@ describe('validateDateRange', () => {
 describe('jumpDateRange', () => {
     const fmt = VI_DATE_VALUE_FORMAT;
 
-    it('next month â€” giá»¯ cuá»‘i thÃ¡ng', () => {
+    it('next month — giữ cuối tháng', () => {
         const r = jumpDateRange('2024/01/31', '2024/01/31', fmt, true, 'month');
         assert.equal(r.startDate, '2024/02/29');
         assert.equal(r.endDate, '2024/02/29');
@@ -73,7 +73,7 @@ describe('jumpDateRange', () => {
 describe('resolveEndInitDate', () => {
     const fmt = VI_DATE_VALUE_FORMAT;
 
-    it('end trÆ°á»›c start â€” tráº£ start', () => {
+    it('end trước start — trả start', () => {
         const d = resolveEndInitDate('2024/06/01', '2024/01/01', fmt);
         assert.ok(d instanceof Date);
         assert.equal(d?.getFullYear(), 2024);

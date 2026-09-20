@@ -1,15 +1,15 @@
 /**
- * NtsGridList / igGrid passthrough â€Ekiá»ƒu chung (tÃ¡ch khá»i .vue Ä‘á»EIDE resolve á»•n Ä‘á»‹nh)
+ * NtsGridList / igGrid passthrough  Ekiểu chung (tách khỏi .vue đềEIDE resolve ổn định)
  */
 
 export interface GridRowRecord {
     [key: string]: unknown;
 }
 
-/** GiÃ¡ trá»EprimaryKey cá»§a hÃ ng */
+/** Giá trềEprimaryKey của hàng */
 export type GridSelectionId = string | number | boolean | null | undefined;
 
-/** v-model â€Emá»™t ID hoáº·c máº£ng nhiá»u ID */
+/** v-model  Emột ID hoặc mảng nhiều ID */
 export type GridListModelValue = GridSelectionId | GridSelectionId[];
 
 export interface GridColumn {
@@ -29,7 +29,7 @@ export interface GridSelectedRow {
     index: number;
 }
 
-/** Má»™t pháº§n tá»­ igGridSelection.selectedRow / selectedRows */
+/** Một phần tử igGridSelection.selectedRow / selectedRows */
 export interface IgGridSelectionRow {
     id: GridSelectionId;
     index: number;

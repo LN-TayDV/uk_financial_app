@@ -545,7 +545,7 @@ module nts.uk.ui.header {
                         vm.selectSet(firstSet);
                     }
                 } else {
-                    //ãƒ­ã‚°ã‚¤ãƒ³è€…ã¨åŒã˜employeeIdã‚’æŒã¤menuã‚’æŽ¢ã™
+                    //ログイン者と同じemployeeIdを持つmenuを探す
                     let key = employeeId ? employeeId : __viewContext.user.companyId + "_" + __viewContext.user.userId;
                     const latestMyUkMenu = _.find(ukMenu, (u: string) => u.includes(key));
                     const lastSelected = _.find(menuSet, (m: MenuSet) => latestMyUkMenu === `${m.companyId}:${key}:${m.webMenuCode}`);
@@ -1020,23 +1020,23 @@ module nts.uk.ui.header {
                     // cookie.remove("nts.uk.sescon", { path: "/" });
 
 
-                    console.log('ãƒ¢ãƒ¼ãƒ‰ãƒã‚§ãƒƒã‚¯')
+                    console.log('モードチェック')
                     nts.uk.characteristics
                         .restore("loginMode")
                         .done(function (mode) {
                             var rgc = nts.uk.ui.windows.rgc();
                             switch(mode){
                                 case characteristics.LoginMode.ADSSO :
-                                    console.log('SSOãƒ¢ãƒ¼ãƒ‰')
-                                    nts.uk.request.jump("com", "/view/ccg/007/sso/adsso.xhtml", { 'errAcc': false, 'errMsg': "ãƒ­ã‚°ã‚¢ã‚¦ãƒˆã—ã¾ã—ãŸã€‚" });
+                                    console.log('SSOモード')
+                                    nts.uk.request.jump("com", "/view/ccg/007/sso/adsso.xhtml", { 'errAcc': false, 'errMsg': "ログアウトしました。" });
                                     // request.login.jumpToUsedSSOLoginPage();
                                     break;
                                 case characteristics.LoginMode.AUTO_SAML :
-                                    console.log('autoSamlãƒ¢ãƒ¼ãƒ‰');
-                                    nts.uk.request.jump("com", "/view/ccg/007/saml/saml.xhtml", { 'errAcc': false, 'errMsg': "ãƒ­ã‚°ã‚¢ã‚¦ãƒˆã—ã¾ã—ãŸã€‚" });
+                                    console.log('autoSamlモード');
+                                    nts.uk.request.jump("com", "/view/ccg/007/saml/saml.xhtml", { 'errAcc': false, 'errMsg': "ログアウトしました。" });
                                     break;
                                 default:
-                                    console.log('é€šå¸¸ãƒ¢ãƒ¼ãƒ‰')
+                                    console.log('通常モード')
                                     request.login.jumpToUsedLoginPage();
                                     break;
                             }

@@ -5,10 +5,10 @@ import type { ScreenRegistration } from './screen-registration';
 
 export type { ScreenRegistration };
 
-/** Constructor lá»›p ScreenModel cá»¥ thá»ƒ */
+/** Constructor lớp ScreenModel cụ thể */
 export type ScreenViewConstructor = new () => ScreenModel;
 
-/** Má»™t báº£n ghi registry */
+/** Một bản ghi registry */
 export type ScreenBeanRegistration = {
     path: string;
     name: string;
@@ -17,7 +17,7 @@ export type ScreenBeanRegistration = {
     BeanClass: ScreenViewConstructor;
 };
 
-/** GiÃ¡ trá»‹ tráº£ vá» cá»§a defineScreenBean */
+/** Giá trị trả về của defineScreenBean */
 export type ScreenBeanHandle = {
     readonly path: string;
     readonly name: string;
@@ -25,7 +25,7 @@ export type ScreenBeanHandle = {
     mount(view: Component): Promise<App>;
 };
 
-/** DÃ¹ng cho defineScreenBean */
+/** Dùng cho defineScreenBean */
 export type DefineScreenBeanOptions = ScreenRegistration & {
     init(): void | Promise<void>;
     mount(): void | Promise<void>;

@@ -19,7 +19,7 @@ describe('static-path', () => {
         assert.ok(numberedIconUrl('162').includes('162.svg?v=1'));
     });
 
-    it('VUE_WEB_STATIC å®šæ•°', () => {
+    it('VUE_WEB_STATIC 定数', () => {
         assert.equal(VUE_WEB_STATIC, '/lib');
     });
 });

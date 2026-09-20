@@ -2,7 +2,7 @@ import {QueryString} from './query-string';
 
 export type WebAppId = 'comjs' | 'com' | 'pr' | 'at' | 'hr' | 'cloud' | 'in' | 'hc' | 'lc' | 'fn';
 
-/** Fallback khi URL chÆ°a cÃ³ prefix nts.uk.*.web (dev Vite base=/) */
+/** Fallback khi URL chưa có prefix nts.uk.*.web (dev Vite base=/) */
 export const DEFAULT_WEB_APP_ID: WebAppId = 'fn';
 
 export const WEB_APP_NAME: Record<WebAppId, string> = {
@@ -22,8 +22,8 @@ export const IS_FROM_MENU = 'nts.uk.ui.FROM_MENU';
 export const ajaxRootDir = 'webapi/';
 
 /**
- * WebAPI ã®çµ¶å¯¾ URL â€” origin + /{webApp}/webapi/{path}
- * SPA ã®æ·±ã„ view ã§ã‚‚ siteRoot ã®ç›¸å¯¾è§£æ±ºã«ä¾å­˜ã—ãªã„
+ * WebAPI の絶対 URL — origin + /{webApp}/webapi/{path}
+ * SPA の深い view でも siteRoot の相対解決に依存しない
  */
 export function buildWebApiUrl(path: string, webAppId?: WebAppId): string {
     const id: WebAppId = webAppId ?? location.currentAppId ?? DEFAULT_WEB_APP_ID;
@@ -89,7 +89,7 @@ function detectAppIdFromPathname(): WebAppId | undefined {
         return undefined;
     }
     const path = window.location.pathname;
-    /** Longest prefix first â€” trÃ¡nh com khá»›p nháº§m trÆ°á»›c comjs / fn */
+    /** Longest prefix first — tránh com khớp nhầm trước comjs / fn */
     const ids = (Object.keys(WEB_APP_NAME) as WebAppId[]).sort(
         (a, b) => WEB_APP_NAME[b].length - WEB_APP_NAME[a].length,
     );
@@ -131,7 +131,7 @@ export const location: any = {
     },
 };
 
-/** Bá» máº·t global cÃ´ng khai (window.nts.uk â€” Ä‘Æ°á»£c registerNtsUkGlobals tham chiáº¿u. KhÃ´ng Ä‘Æ°á»£c xÃ³a) */
+/** Bề mặt global công khai (window.nts.uk — được registerNtsUkGlobals tham chiếu. Không được xóa) */
 export const common_request_locator = {
     IS_FROM_MENU,
     Locator,

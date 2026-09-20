@@ -1,9 +1,9 @@
 /// <reference types="node" />
 /**
- * Vite dev/build â€” quy Æ°á»›c path xem build/paths/dev-urls.ts.
+ * Vite dev/build — quy ước path xem build/paths/dev-urls.ts.
  *
- * dev:  base=/  â†’ assets lÃ  /common/..., /view/... (khÃ´ng gáº¯n viewBase)
- * prod: base=viewBase â†’ build output
+ * dev:  base=/  → assets là /common/..., /view/... (không gắn viewBase)
+ * prod: base=viewBase → build output
  */
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
@@ -80,13 +80,13 @@ const { uiSrcRoot, screenPackageRoot, commonBundleJs, commonBundleCss, uiEntry }
 
 /**
  * Dev optimizeDeps.
- * KhÃ´ng prebundle `vue` â€” pháº£i cÃ¹ng instance vá»›i common.bundle (`from "vue"` â†’ importmap
- * vue.runtime.esm-bundler.js). Prebundle deps/vue.js â†’ dual Vue â†’ mount tráº¯ng.
+ * Không prebundle `vue` — phải cùng instance với common.bundle (`from "vue"` → importmap
+ * vue.runtime.esm-bundler.js). Prebundle deps/vue.js → dual Vue → mount trắng.
  */
 function createDevOptimizeDeps() {
     const source = useViteSourcePlatform();
     return {
-        // Chá» prebundle xong trÆ°á»›c request Ä‘áº§u â€” trÃ¡nh transform on-the-fly hÃ ng phÃºt
+        // Chờ prebundle xong trước request đầu — tránh transform on-the-fly hàng phút
         holdUntilCrawlEnd: true,
         include: ['dayjs', 'katex'],
         exclude: source
@@ -94,7 +94,7 @@ function createDevOptimizeDeps() {
             : ['vue', 'nts.uk.vue.web', '@common/screen'],
         ...(source
             ? {
-                  // Crawl platform source má»™t láº§n khi Vite start
+                  // Crawl platform source một lần khi Vite start
                   entries: [uiEntry, resolve(screenPackageRoot, 'index.ts')],
               }
             : {}),
@@ -111,7 +111,7 @@ function viteDevLogLevel(): 'info' | 'warn' | 'error' {
     return 'warn';
 }
 
-/** Build prod mÃ n hÃ¬nh â€” common / UI qua import map, chá»‰ bundle dÆ°á»›i view */
+/** Build prod màn hình — common / UI qua import map, chỉ bundle dưới view */
 function isScreenBuildExternal(id: string): boolean {
     if (SCREEN_BUILD_EXTERNALS.has(id)) {
         return true;
@@ -149,7 +149,7 @@ function isScreenProdBuild(): boolean {
         || ev === 'demo:build';
 }
 
-/** HTML prod â€” importmap already first inside createScreenHtmlHeadLines */
+/** HTML prod — importmap already first inside createScreenHtmlHeadLines */
 function createScreenProdImportMapPlugin(webAppId: string): Plugin {
     const headInject = createScreenHtmlHeadLines(webAppId).join('\n  ');
 
@@ -167,8 +167,8 @@ function createScreenProdImportMapPlugin(webAppId: string): Plugin {
 }
 
 /**
- * Sau prod build â€” Ä‘áº£m báº£o HTML á»Ÿ dist/{module}/{screenId}/index.html.
- * Dev entry trÃªn hub â†’ Vite thÆ°á»ng output pháº³ng; legacy junction â†’ nested common/screen-runtime/.generated/.
+ * Sau prod build — đảm bảo HTML ở dist/{module}/{screenId}/index.html.
+ * Dev entry trên hub → Vite thường output phẳng; legacy junction → nested common/screen-runtime/.generated/.
  */
 function createFlattenScreenDistPlugin(
     modulePath: string,
@@ -223,7 +223,7 @@ function createRegenerateManifestPlugin(): Plugin {
     };
 }
 
-/** Gateway :8085 â€” HMR qua IPv4 loopback (trÃ¡nh hang localhost â†’ ::1) */
+/** Gateway :8085 — HMR qua IPv4 loopback (tránh hang localhost → ::1) */
 function gatewayHmrConfig(proxyPort: string | undefined): {
     hmr: false | { host: string; clientPort: number };
     origin?: string;
@@ -243,7 +243,7 @@ function gatewayHmrConfig(proxyPort: string | undefined): {
         },
     };
 }
-/** KhÃ´ng full reload khi prebuilt common.bundle thay Ä‘á»•i */
+/** Không full reload khi prebuilt common.bundle thay đổi */
 function createIgnoreCommonBundleHmrPlugin(): Plugin {
     return {
         name: 'ignore-common-bundle-hmr',
@@ -260,7 +260,7 @@ function createIgnoreCommonBundleHmrPlugin(): Plugin {
     };
 }
 
-/** Prod build root=hub â€” HTML entry script `/view/...` trá» vá» product webapp/view */
+/** Prod build root=hub — HTML entry script `/view/...` trỏ về product webapp/view */
 function createProductViewRootResolvePlugin(webappRoot: string): Plugin {
     return {
         name: 'product-view-root-resolve',
@@ -276,7 +276,7 @@ function createProductViewRootResolvePlugin(webappRoot: string): Plugin {
     };
 }
 
-/** browser URL â†’ hub `.generated/.../index.html` (há»— trá»£ full + legacy /view/) */
+/** browser URL → hub `.generated/.../index.html` (hỗ trợ full + legacy /view/) */
 function createViewRoutingPlugin(
     viewBase: string,
     modulePath: string,
@@ -357,9 +357,9 @@ function createViewRoutingPlugin(
 }
 
 /**
- * Module product (programs.json) + catalog demo/001 trÃªn Vite webapp fn.
- * Demo khÃ´ng vÃ o product WAR; chá»‰ gáº¯n á»Ÿ createWebAppViteConfig (dev) Ä‘á»ƒ
- * http://127.0.0.1:8085/.../view/demo/001/a/ khÃ´ng 404.
+ * Module product (programs.json) + catalog demo/001 trên Vite webapp fn.
+ * Demo không vào product WAR; chỉ gắn ở createWebAppViteConfig (dev) để
+ * http://127.0.0.1:8085/.../view/demo/001/a/ không 404.
  */
 function listWebAppModulePaths(webAppId: string): string[] {
     const paths = screenModulesFor(commonRoot, webAppId);
@@ -375,13 +375,13 @@ function listWebAppModulePaths(webAppId: string): string[] {
     }
 }
 
-/** Dev stack â€” má»™t Vite / webapp; má»i screenModules dÃ¹ng chung port (vd fn: ffr/001 + ffr/003) */
+/** Dev stack — một Vite / webapp; mọi screenModules dùng chung port (vd fn: ffr/001 + ffr/003) */
 export function createWebAppViteConfig(webAppId: string): UserConfigExport {
     const webappRoot = webappRootForApp(commonRoot, webAppId);
     const webappConfigDir = resolve(commonRoot, 'config');
     const modulePaths = listWebAppModulePaths(webAppId);
     if (modulePaths.length === 0) {
-        throw new Error(`No ProgramsManager modules for webApp: ${webAppId} â€” npm run uk -- sync`);
+        throw new Error(`No ProgramsManager modules for webApp: ${webAppId} — npm run uk -- sync`);
     }
 
     const vitePort = Number(process.env.SCREEN_VITE_PORT ?? defaultDevPortForWebApp(webAppId));
@@ -418,7 +418,7 @@ export function createWebAppViteConfig(webAppId: string): UserConfigExport {
     return defineConfig(({ command }) => {
         const isDev = command === 'serve';
         if (!isDev) {
-            throw new Error('createWebAppViteConfig is dev-only â€” prod build uses createScreenViteConfig per module');
+            throw new Error('createWebAppViteConfig is dev-only — prod build uses createScreenViteConfig per module');
         }
 
         return {
@@ -522,7 +522,7 @@ export function createScreenViteConfig(modulePath: string): UserConfigExport {
 
     const prodBuild = isScreenProdBuild();
 
-    // Prod stubs go under `.prod-entry/` â€” never clobber hub `.generated/{id}/index.html`
+    // Prod stubs go under `.prod-entry/` — never clobber hub `.generated/{id}/index.html`
     // (those files are served by `uk run` and must keep the vue importmap).
     syncEntryHtml(moduleDef.modulePath, htmlScreenIds, generatedRoot, {
         prodBuild,
@@ -566,7 +566,7 @@ export function createScreenViteConfig(modulePath: string): UserConfigExport {
             ],
             base: isDev ? '/' : viewBase,
             root: isDev ? webappRoot : commonRoot,
-            // .env / optimizeDeps theo common (trÃ¡nh láº¥y ~/.node_modules á»Ÿ thÆ° má»¥c cha webapp)
+            // .env / optimizeDeps theo common (tránh lấy ~/.node_modules ở thư mục cha webapp)
             envDir: commonRoot,
             cacheDir: moduleCacheDir,
             publicDir: uiPublicDir,

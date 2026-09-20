@@ -1,4 +1,4 @@
-/**
+﻿/**
  * base.web secondsbased_duration.ts
  */
 import * as text from '../../text/string-ops';

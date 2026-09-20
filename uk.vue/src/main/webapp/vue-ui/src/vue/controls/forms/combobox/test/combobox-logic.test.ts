@@ -21,19 +21,19 @@ describe('combobox-logic', () => {
         {code: 'C', name: 'Gamma'},
     ];
 
-    it('comboTextKey / comboValueKey â€” máº·c Ä‘á»‹nh name/code', () => {
+    it('comboTextKey / comboValueKey — mặc định name/code', () => {
         assert.equal(comboTextKey(), 'name');
         assert.equal(comboValueKey(), 'code');
         assert.equal(comboTextKey('label'), 'label');
         assert.equal(comboValueKey('id'), 'id');
     });
 
-    it('validComboOptions â€” bá» pháº§n tá»­ null/khÃ´ng pháº£i object', () => {
+    it('validComboOptions — bỏ phần tử null/không phải object', () => {
         const raw = [options[0], null, undefined, 'x', options[1]] as unknown[];
         assert.deepEqual(validComboOptions(raw as never), [options[0], options[1]]);
     });
 
-    it('filterComboOptions â€” editable lá»c theo cá»™t', () => {
+    it('filterComboOptions — editable lọc theo cột', () => {
         const columns = [{prop: 'name'}, {prop: 'code'}];
         assert.equal(
             filterComboOptions(options, columns, 'bet', true).length,
@@ -45,18 +45,18 @@ describe('combobox-logic', () => {
         );
     });
 
-    it('computeComboColumnWidths â€” tÃ­nh theo ná»™i dung', () => {
+    it('computeComboColumnWidths — tính theo nội dung', () => {
         const widths = computeComboColumnWidths([{prop: 'name'}], options, 9);
         assert.ok(widths.name >= 9 * 'Gamma'.length);
     });
 
-    it('resolveComboLayoutWidthPx â€” width cá»‘ Ä‘á»‹nh hoáº·c tá»•ng cá»™t + 60', () => {
+    it('resolveComboLayoutWidthPx — width cố định hoặc tổng cột + 60', () => {
         const widths = {name: 100, code: 80};
         assert.equal(resolveComboLayoutWidthPx(200, widths), 200);
         assert.equal(resolveComboLayoutWidthPx('auto', widths), 240);
     });
 
-    it('comboHasRequiredError â€” required + enable + rá»—ng', () => {
+    it('comboHasRequiredError — required + enable + rỗng', () => {
         assert.equal(comboHasRequiredError(true, true, null), true);
         assert.equal(comboHasRequiredError(true, true, ''), true);
         assert.equal(comboHasRequiredError(true, false, null), false);
@@ -64,7 +64,7 @@ describe('combobox-logic', () => {
         assert.equal(comboHasRequiredError(true, true, 'A'), false);
     });
 
-    it('resolveDefaultComboValue â€” selectFirstIfNull', () => {
+    it('resolveDefaultComboValue — selectFirstIfNull', () => {
         assert.equal(
             resolveDefaultComboValue(options, 'code', null, true),
             'A',
