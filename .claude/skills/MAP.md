@@ -62,6 +62,7 @@
 |-------|-------|
 | Orchestrator | `screen-agent` |
 | Discovery…Test | `screen-discovery` · `screen-ba` · `screen-coder` · `screen-review` · `screen-unit-test` |
+| Screen Design | `screen-design` — thiết kế màn hình mới |
 | Registry SoT | `projects/financial-app/registry.md` |
 
 ## Lane E — Archive SPA

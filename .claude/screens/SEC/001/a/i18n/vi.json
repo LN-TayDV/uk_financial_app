@@ -1,0 +1,38 @@
+{
+  "screenId": "SEC-001",
+  "screenName": "Tìm kiếm chứng khoán",
+  "fields": {
+    "symbol": "Mã",
+    "name": "Tên",
+    "exchange": "Sàn",
+    "currentPrice": "Giá",
+    "dayChange": "Thay đổi",
+    "volume": "KLGD",
+    "searchQuery": "Tìm kiếm"
+  },
+  "messages": {
+    "search": "Tìm kiếm",
+    "noResults": "Không tìm thấy chứng khoán nào",
+    "loading": "Đang tìm kiếm...",
+    "error": "Đã xảy ra lỗi khi tải dữ liệu",
+    "addToWatchlist": "Thêm vào watchlist",
+    "removeFromWatchlist": "Xóa khỏi watchlist"
+  },
+  "sections": {
+    "searchBox": "Tìm kiếm",
+    "filters": "Bộ lọc",
+    "results": "Kết quả"
+  },
+  "ENUM": {
+    "ASSET_CLASS": {
+      "STOCK": "Cổ phiếu",
+      "ETF": "ETF",
+      "BOND": "Trái phiếu"
+    },
+    "EXCHANGE": {
+      "HOSE": "HOSE",
+      "HNX": "HNX",
+      "UPCOM": "UPCOM"
+    }
+  }
+}

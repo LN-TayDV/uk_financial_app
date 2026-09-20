@@ -1,0 +1,25 @@
+{
+  "screenId": "SET-001",
+  "screenName": "Settings",
+  "fields": {
+    "profile": "Profile",
+    "preferences": "Preferences",
+    "notifications": "Notifications",
+    "security": "Security",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone"
+  },
+  "messages": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "editProfile": "Edit Profile",
+    "changePassword": "Change Password",
+    "enable2FA": "Enable 2FA",
+    "success": "Saved successfully",
+    "error": "An error occurred"
+  },
+  "sections": {
+    "tabs": "Tabs"
+  }
+}

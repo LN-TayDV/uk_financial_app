@@ -1,0 +1,38 @@
+{
+  "screenId": "SEC-001",
+  "screenName": "Security Search",
+  "fields": {
+    "symbol": "Symbol",
+    "name": "Name",
+    "exchange": "Exchange",
+    "currentPrice": "Price",
+    "dayChange": "Change",
+    "volume": "Volume",
+    "searchQuery": "Search"
+  },
+  "messages": {
+    "search": "Search",
+    "noResults": "No securities found",
+    "loading": "Searching...",
+    "error": "An error occurred while loading data",
+    "addToWatchlist": "Add to watchlist",
+    "removeFromWatchlist": "Remove from watchlist"
+  },
+  "sections": {
+    "searchBox": "Search",
+    "filters": "Filters",
+    "results": "Results"
+  },
+  "ENUM": {
+    "ASSET_CLASS": {
+      "STOCK": "Stock",
+      "ETF": "ETF",
+      "BOND": "Bond"
+    },
+    "EXCHANGE": {
+      "HOSE": "HOSE",
+      "HNX": "HNX",
+      "UPCOM": "UPCOM"
+    }
+  }
+}

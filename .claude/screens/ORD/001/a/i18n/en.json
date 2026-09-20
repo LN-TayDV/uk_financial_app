@@ -1,0 +1,48 @@
+{
+  "screenId": "ORD-001",
+  "screenName": "Order List",
+  "fields": {
+    "orderId": "ID",
+    "createdAt": "Date",
+    "symbol": "Symbol",
+    "type": "Type",
+    "quantity": "Quantity",
+    "price": "Price",
+    "totalAmount": "Total",
+    "status": "Status"
+  },
+  "messages": {
+    "newOrder": "New Order",
+    "buy": "Buy",
+    "sell": "Sell",
+    "cancel": "Cancel",
+    "cancelOrder": "Cancel Order",
+    "search": "Search",
+    "noOrders": "No orders yet",
+    "loading": "Loading...",
+    "error": "An error occurred while loading orders",
+    "confirmCancel": "Are you sure you want to cancel this order?"
+  },
+  "sections": {
+    "filters": "Filters",
+    "orderList": "Order List"
+  },
+  "ENUM": {
+    "ORDER_TYPE": {
+      "BUY": "Buy",
+      "SELL": "Sell"
+    },
+    "ORDER_STATUS": {
+      "PENDING": "Pending",
+      "PARTIAL": "Partial",
+      "FILLED": "Filled",
+      "CANCELLED": "Cancelled",
+      "REJECTED": "Rejected"
+    },
+    "ORDER_TYPE_ENUM": {
+      "MARKET": "Market",
+      "LIMIT": "Limit",
+      "STOP": "Stop"
+    }
+  }
+}
