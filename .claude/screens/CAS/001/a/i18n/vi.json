@@ -1,34 +1,21 @@
 {
   "screenId": "CAS-001",
-  "screenName": "CAS-001 — Bảng điều khiển Dòng tiền",
+  "screenName": "Bảng điều khiển Dòng tiền",
   "fields": {
-    "TaiKhoanNH": "Tài khoản NH",
-    "BoLocTienTe": "Loại tiền",
-    "TongSoDuKhaDung": "Tổng số dư KĐ",
-    "DongTienThuanLuyKe": "DT thuần LK",
-    "HeSoThanhToanNhanh": "HS thanh toán nhanh",
-    "HeSoTienMat": "HS tiền mặt",
-    "NgayGiaoDich": "Ngày GD",
-    "NoiDungGD": "Nội dung",
-    "SoDuSauGD": "Số dư sau GD",
-    "NguonSo": "Nguồn số"
+    "account": "Tài khoản",
+    "balance": "Số dư",
+    "quickRatio": "Hệ số thanh toán nhanh",
+    "cashRatio": "Hệ số tiền mặt",
+    "date": "Ngày",
+    "description": "Nội dung",
+    "inflow": "Thu",
+    "outflow": "Chi",
+    "runningBalance": "Số dư"
   },
   "messages": {
-    "loading": "Đang tải...",
-    "error": "Đã xảy ra lỗi",
-    "noData": "Không có dữ liệu",
-    "save": "Lưu",
-    "cancel": "Hủy",
-    "delete": "Xóa",
-    "edit": "Sửa",
-    "add": "Thêm",
-    "export": "Xuất Excel",
     "refresh": "Làm mới",
-    "search": "Tìm kiếm",
-    "filter": "Lọc",
-    "confirm": "Xác nhận",
-    "success": "Thành công",
-    "required": "Bắt buộc",
-    "invalid": "Không hợp lệ"
+    "export": "Xuất Excel",
+    "addAccount": "Thêm",
+    "loading": "Đang tải..."
   }
 }
