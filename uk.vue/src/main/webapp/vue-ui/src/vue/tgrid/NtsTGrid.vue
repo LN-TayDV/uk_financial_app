@@ -3,7 +3,7 @@
  * nts.uk.ui.tgrid ? Vue implementation (mgrid / tgrid.ts 1:1 DOMAPI compliant)
  * Styles: base.web _mgrid.scss / _tgrid.scssbase.css
  */
-import {computed, toRef} from 'vue';
+import {computed, ref, toRef} from 'vue';
 import type {TGridOptions} from './types';
 import {parseSizePx} from './grid-layout';
 import {domRef} from './dom-ref';
@@ -78,6 +78,18 @@ defineExpose(useTGridExposeApi(grid, scrollToRowIndex));
 
 /** IntelliJ template ? nested Ref.value access */
 const tg: TGridTemplateApi = grid;
+
+/** Keyboard shortcuts hint visibility */
+const showKeyboardHint = ref(false);
+
+/** Show keyboard hint on ? key press */
+function handleKeyDown(e: KeyboardEvent) {
+    if (e.key === '?') {
+        showKeyboardHint.value = !showKeyboardHint.value;
+        return;
+    }
+    tg.onGridKeyDown(e);
+}
 </script>
 
 <template>
@@ -87,8 +99,12 @@ const tg: TGridTemplateApi = grid;
         :style="rootStyle"
         class="mgrid nts-tgrid"
         tabindex="0"
-        @keydown="tg.onGridKeyDown"
+        @keydown="handleKeyDown"
     >
+        <!-- Loading state indicator -->
+        <div v-if="tg.loading?.value" class="tgrid-loading-overlay">
+            <div class="tgrid-loading-spinner"/>
+        </div>
         <div v-if="tg.hasFixed.value" :style="fixedHeaderStyle" class="mgrid-fixed mgrid-header">
             <TGridResizeAgency
                 :columns="tg.fixedColumns.value"
@@ -279,6 +295,50 @@ const tg: TGridTemplateApi = grid;
             >
                 {{ sheetLabel(name) }}
             </button>
+        </div>
+
+        <!-- Keyboard shortcuts hint overlay -->
+        <div v-if="showKeyboardHint" class="tgrid-keyboard-hint-overlay">
+            <div class="tgrid-shortcut-panel">
+                <div class="tgrid-shortcut-title">Keyboard Shortcuts</div>
+                <div class="tgrid-shortcut-row">
+                    <kbd>Arrows</kbd>
+                    <span>Navigate cells</span>
+                </div>
+                <div class="tgrid-shortcut-row">
+                    <kbd>Enter</kbd>
+                    <span>Move to next cell</span>
+                </div>
+                <div class="tgrid-shortcut-row">
+                    <kbd>Tab</kbd>
+                    <span>Move to next cell</span>
+                </div>
+                <div class="tgrid-shortcut-row">
+                    <kbd>F2</kbd>
+                    <span>Edit cell</span>
+                </div>
+                <div class="tgrid-shortcut-row">
+                    <kbd>Delete</kbd>
+                    <span>Clear cell</span>
+                </div>
+                <div class="tgrid-shortcut-row">
+                    <kbd>Space</kbd>
+                    <span>Toggle checkbox</span>
+                </div>
+                <div class="tgrid-shortcut-row">
+                    <kbd>Ctrl+Z</kbd>
+                    <span>Undo</span>
+                </div>
+                <div class="tgrid-shortcut-row">
+                    <kbd>Ctrl+C</kbd>
+                    <span>Copy</span>
+                </div>
+                <div class="tgrid-shortcut-row">
+                    <kbd>Ctrl+V</kbd>
+                    <span>Paste</span>
+                </div>
+                <button class="tgrid-shortcut-close" @click="showKeyboardHint = false">Close</button>
+            </div>
         </div>
     </div>
 </template>

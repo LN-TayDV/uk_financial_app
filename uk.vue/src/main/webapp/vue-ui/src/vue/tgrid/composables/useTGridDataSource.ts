@@ -16,6 +16,8 @@ export function useTGridDataSource(optionsRef: Ref<TGridOptions>) {
     const hideZeroActive = ref(!!optionsRef.value.hideZero);
     /** resetOrigDataSource snapshot for */
     const origDataSource = ref<Record<string, any>[] | null>(null);
+    /** loading state for async operations */
+    const loading = ref(false);
 
     function resetDataState() {
         dirties.value = {};
@@ -199,6 +201,7 @@ export function useTGridDataSource(optionsRef: Ref<TGridOptions>) {
         disabledCells,
         hiddenRowIds,
         hideZeroActive,
+        loading,
         resetDataState,
         getCellValue,
         getRowValue,

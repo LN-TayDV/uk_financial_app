@@ -21,6 +21,21 @@ nts-t-grid {
     overflow: hidden;
 }
 
+/* UX: visible focus ring for keyboard navigation */
+.nts-tgrid.mgrid:focus {
+    outline: 2px solid tg.$border-focus;
+    outline-offset: -2px;
+}
+
+.nts-tgrid.mgrid:focus:not(:focus-visible) {
+    outline: none;
+}
+
+.nts-tgrid.mgrid:focus-visible {
+    outline: 2px solid tg.$border-focus;
+    outline-offset: -2px;
+}
+
 /* body table — width px inline (TGridPane); colgroup giữ cột khớp header */
 .nts-tgrid .mgrid-fixed:not(.mgrid-header) table,
 .nts-tgrid .mgrid-free:not(.mgrid-header) table {
@@ -185,6 +200,7 @@ nts-t-grid {
 
 .nts-tgrid .mgrid-free:not(.mgrid-header) {
     overflow: scroll;
+    scroll-behavior: smooth;
 }
 
 .nts-tgrid .mgrid-fixed:not(.mgrid-header) {
@@ -1385,5 +1401,121 @@ body > .mgrid-col-filter-content .date-filter-tree .month-node > .filter-group-c
 .nts-tgrid .gtt-cell-overflow-tooltip {
     --gtt-cell-tooltip-bg: #{tg.$tooltip-warn-bg};
     --gtt-cell-tooltip-border: #{tg.$tooltip-warn-border};
+}
+
+/* UX: loading state overlay */
+.tgrid-loading-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(tg.$surface, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.tgrid-loading-spinner {
+    width: 32px;
+    height: 32px;
+    border: 3px solid tg.$border-control;
+    border-top-color: tg.$link-color;
+    border-radius: 50%;
+    animation: tgrid-spin 0.8s linear infinite;
+}
+
+@keyframes tgrid-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* UX: keyboard shortcuts hint */
+.tgrid-keyboard-hint {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    font-size: 11px;
+    color: tg.$text-muted;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    pointer-events: none;
+    z-index: 100;
+}
+
+.nts-tgrid.mgrid:focus ~ .tgrid-keyboard-hint,
+.nts-tgrid.mgrid:focus-within ~ .tgrid-keyboard-hint {
+    opacity: 1;
+}
+
+/* UX: keyboard shortcuts overlay panel */
+.tgrid-keyboard-hint-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(tg.$surface, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1001;
+}
+
+.tgrid-shortcut-panel {
+    background-color: tg.$surface;
+    border: 1px solid tg.$border-control;
+    border-radius: 8px;
+    padding: 16px 20px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    max-width: 320px;
+    width: 90%;
+}
+
+.tgrid-shortcut-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: tg.$text-primary;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid tg.$border-control;
+}
+
+.tgrid-shortcut-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 0;
+    font-size: 12px;
+    color: tg.$text-primary;
+}
+
+.tgrid-shortcut-row kbd {
+    background-color: tg.$pane-bg;
+    border: 1px solid tg.$border-control;
+    border-radius: 3px;
+    padding: 2px 6px;
+    font-family: 'DroidSansMono', 'Noto Sans JP', monospace;
+    font-size: 11px;
+    color: tg.$text-primary;
+}
+
+.tgrid-shortcut-close {
+    margin-top: 12px;
+    width: 100%;
+    padding: 8px;
+    background-color: tg.$link-color;
+    color: tg.$surface;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+
+    &:hover {
+        opacity: 0.9;
+    }
 }
 

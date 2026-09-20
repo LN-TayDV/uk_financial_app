@@ -286,6 +286,7 @@ export function useTGrid(optionsRef: Ref<TGridOptions>, hostRef?: Ref<any>) {
         getErrors: validation.getErrors,
         setErrors: validation.setErrors,
         clearErrors: validation.clearErrors,
+        loading: dataSource.loading,
         validate: (allPages = false) =>
             validation.validate(
                 allPages ? pipelineData.value : paging.pageData.value,
