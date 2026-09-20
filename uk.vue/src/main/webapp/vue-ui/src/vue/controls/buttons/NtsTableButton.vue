@@ -1,19 +1,9 @@
 <script lang="ts" setup>
 /** buttontable-ko-ext / ntsButtonTable */
 import {computed, reactive, watch} from 'vue';
-import {bindTableButtonExpose, useTableButtonState} from './useTableButton';
+import {bindTableButtonExpose, useTableButtonState, type TableButtonCell} from './useTableButton';
 
 defineOptions({name: 'NtsTableButton'});
-
-export interface TableButtonCell {
-    id?: string;
-    label?: string;
-    text?: string;
-    row: number;
-    col: number;
-    enable?: boolean;
-    tooltip?: string;
-}
 
 const props = withDefaults(
     defineProps<{

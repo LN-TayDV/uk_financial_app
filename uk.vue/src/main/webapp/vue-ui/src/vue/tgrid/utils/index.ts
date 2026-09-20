@@ -32,11 +32,11 @@ export {
 } from './constants';
 export { defaultColumnWidth } from './constants';
 
-/** Row ID utilities */
+/** Row ID utilities — từ composables/ (utils/ duplicate đã xóa) */
 export {
     shouldUseNumericRowId,
     normalizeUpdatedRowId,
-} from './row-id-utils';
+} from '../composables/row-id-utils';
 
 /** Sheet utilities */
 export {
@@ -46,11 +46,11 @@ export {
     getSheetLabel,
 } from './sheet-utils';
 
-/** Error context cache */
+/** Error context cache — từ composables/ (utils/ duplicate đã xóa) */
 export {
     errorContextKey,
     mergeAllPageErrors,
-} from './error-context-cache';
+} from '../composables/error-context-cache';
 
 /** Grid cell focus */
 export {
