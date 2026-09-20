@@ -151,7 +151,7 @@ P1: AP-chrome-02 (hai strip mở liên tiếp trong cùng file template gần nh
 | External GAP | [08](./08-external-refs-gap-map.md) |
 | Viz tone | [07](./07-financial-dashboard-visual-patterns.md) |
 | FIRDE | [`../ba-prototype/research/financial-layout-systems-firde.md`](../ba-prototype/research/financial-layout-systems-firde.md) |
-| Skill | `Skill(fn-financial-layout)` |
+| Skill | `Skill(fn-ui-stack)` |
 
 ---
 

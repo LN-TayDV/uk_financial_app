@@ -19,6 +19,6 @@
 | [UI-GOVERNANCE-MIGRATION.md](./UI-GOVERNANCE-MIGRATION.md) | Migration |
 | [GOVERNANCE-FINAL-REPORT.md](./GOVERNANCE-FINAL-REPORT.md) | Before/After (v1 + pointer to v2) |
 
-Grammar pack: `../ui-grammar/` · Execution: `Skill(fn-ui)` · **Do not add rules** without Abstraction Test (Constitution § Change control).
+Grammar pack: `../ui-grammar/` · Execution: `Skill(fn-ui-stack)` · **Do not add rules** without Abstraction Test (Constitution § Change control).
 
 **UK evidence root:** `…/nts.uk.com.web/src/main/webapp/view` · Coverage: `../ui-grammar/UK-VIEW-COVERAGE.md` (`NOT_ANALYZED=0`).

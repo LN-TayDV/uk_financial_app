@@ -2,7 +2,7 @@
 # UK-Inspired Spatial & Interaction Layout Intelligence
 # Version: 1.0
 
-> Skill entry: `Skill(financial-ui-grammar-engine)/SKILL.md`  
+> Skill entry: `Skill(fn-ui-stack)/SKILL.md`  
 > Living rules: `UK-UI-GRAMMAR.md` · Design authority: `financial-ui/grammar/FINANCIAL-UI-DESIGN-GRAMMAR.md`
 
 ---
@@ -458,7 +458,7 @@ USER / SPATIAL / INFORMATION / UK / FINANCIAL checklists (Engine SKILL + quality
 
 # 60. FINAL OUTPUT
 
-Báo cáo theo `Skill(fn-ui)/GROUP-REPORT-TEMPLATE.md` + Grammar KEEP/UPDATE/REPLACE/REMOVE/MERGE + scores /100 + PASS/FAIL.
+Báo cáo theo `Skill(fn-ui-stack)/GROUP-REPORT-TEMPLATE.md` + Grammar KEEP/UPDATE/REPLACE/REMOVE/MERGE + scores /100 + PASS/FAIL.
 
 ---
 

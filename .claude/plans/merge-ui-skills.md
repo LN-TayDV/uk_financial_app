@@ -137,7 +137,7 @@ Sau khi commit:
 1. `git diff HEAD~1 --stat` — verify chỉ add/move/delete, không có text thay đổi ngoài SKILL.md mới
 2. `ls .claude/skills/` — phải thấy `fn-ui-stack/` thay vì 9 folder cũ
 3. `ls .claude/skills/fn-ui-stack/slash/` — 7 files (slash commands)
-4. `grep -rln "Skill(financial-ui\|Skill(fn-ui)\|Skill(fn-component-" .claude` — phải = 0
+4. `grep -rln "Skill(financial-ui\|Skill(fn-ui-stack)\|Skill(fn-component-" .claude` — phải = 0
 5. `grep -rln "Skill(fn-ui-stack)" .claude` — phải ≥ 15
 6. `du -sh .claude/skills/fn-ui-stack/` — phải ≈ 371K (bằng tổng 9 folder cũ)
 

@@ -22,7 +22,7 @@ Read `.claude/LAW.md` first. Do not load FINAL-UI-CONSTITUTION / archive 15 mdc 
 | `/fn-set <screen\|group>` | `Skill(fn-set)` |
 | `/fn-main <screen\|group>` | `Skill(fn-main)` |
 | `/fn-audit <path>` | `Skill(fn-audit)` |
-| `/fn-ui …` (group reconstruct) | existing `Skill(fn-ui)` Phases 1–12 |
+| `/fn-ui …` (group reconstruct) | existing `Skill(fn-ui-stack)` Phases 1–12 |
 | `/firde …` / decision graph | user `firde` · Lane B |
 | `/screen <id>` registry | `Skill(screen-agent)` · Lane D |
 

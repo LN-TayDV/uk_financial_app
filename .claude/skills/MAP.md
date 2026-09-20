@@ -40,22 +40,22 @@
 | **Slash commands** | `skills/fn-commands` · `fn-fix` · `fn-set` · `fn-main` · `fn-audit` |
 | **Command artifacts** | `.claude/fn-run/` (`queue.example.yaml` · `VALIDATE.md` · `done.json`) |
 | **UI Governance (SOLE `/fn-ui` layout SoT)** | `docs/ui-governance/FINAL-UI-CONSTITUTION.md` v2 · `CORE-RULES.md` · pack `docs/ui-governance/` |
-| **`/fn-ui-governance`** | `skills/fn-ui-governance/SKILL.md` — consolidate rules; no UI edits |
+| **`/fn-ui-governance`** | `skills/fn-ui-stack/slash/fn-ui-governance.md` — consolidate rules; no UI edits |
 | **UK UI Grammar library (L2)** | `docs/ui-grammar/` — UK-VIEW-COVERAGE + LAYOUT/TABLE/MD/LINT |
-| **Grammar Engine (L6 procedure)** | `skills/financial-ui-grammar-engine/` — execution; not competing SoT |
-| **Financial UI principles (L1 annex)** | `skills/financial-ui/` — 00/12/13 + patterns/anti/validators |
-| **`/fn-ui` reconstruct** | `skills/fn-ui/SKILL.md` — Phases 1–2 under FINAL-UI-CONSTITUTION |
+| **Grammar Engine (L6 procedure)** | `skills/fn-ui-stack/grammar-engine/` — execution; not competing SoT |
+| **Financial UI principles (L1 annex)** | `skills/fn-ui-stack/principles/` — 00/12/13 + patterns/anti/validators |
+| **`/fn-ui` reconstruct** | `skills/fn-ui-stack/slash/fn-ui.md` — Phases 1–2 under FINAL-UI-CONSTITUTION |
 | **U0** checklist | `fn-sceen/vue-ui-components/CHECKLIST-vue-edit.md` |
 | **U1** UI law | `fn-sceen/vue-ui-components/09-uk-fn-vue-design-constitution.md` |
 | **U1b** JSF evidence | `UniversalK-UI-Design-Constitution.md` (không apply Vue) |
 | **Screen role map** | `fn-sceen/SCREEN-ROLE-MAP.md` (`main` · `set-modal` · `tab-of` · `chrome`) |
 | UK fleet refactor | `_tools/UK-FLEET-INVENTORY.md` · `UK-FLEET-WAVE-PLAN.md` · `UK-FLEET-REFACTOR-LOG.md` |
 | Catalog | `Skill(vue-ui-components)` |
-| Shell on-demand | `00` · `00b` · `Skill(fn-screen-shell)` |
+| Shell on-demand | `00` · `00b` · `Skill(fn-ui-stack)` |
 | Component pick | `15-component-selection-matrix.md` |
 | Fill / density / chrome | `10` · `11` · `14` |
-| Layout archetype | `13` · `Skill(fn-financial-layout)` — **sau** financial-ui type |
-| Enforce | `.claude/fn-uk-constitution.md` · `Skill(fn-screen-shell)` |
+| Layout archetype | `13` · `Skill(fn-ui-stack)` — **sau** financial-ui type |
+| Enforce | `.claude/fn-uk-constitution.md` · `Skill(fn-ui-stack)` |
 | Seal SoI (AP0=0) | `fn-sceen/vue-ui-components/_tools/MASTER-SEAL-REPORT.md` |
 
 ## Lane D — Screen Agent

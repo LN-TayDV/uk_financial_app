@@ -1,7 +1,7 @@
 # Migration — Component Interaction Behavior (file 12)
 
 **SoT:** [12-component-interaction-behavior.md](../12-component-interaction-behavior.md)  
-**Rule:** `.claude/rules/fn-component-interaction.mdc` · `Skill(fn-component-interaction)`  
+**Rule:** `.claude/rules/fn-component-interaction.mdc` · `Skill(fn-ui-stack)`  
 **Ngày:** 2026-08-01
 
 ## Gate (mọi PR đụng view/**)
@@ -33,6 +33,6 @@ Agent **bắt buộc** đọc 12 + checklist §3 trước khi sửa màn. Đư�
 ## Cách đại tu màn khác
 
 1. Mở ticket lot (vd Lot A HOME/CFO).  
-2. Agent: `Skill(fn-component-interaction)` + checklist §3.  
+2. Agent: `Skill(fn-ui-stack)` + checklist §3.  
 3. Diff chỉ màn lot — gap control mới → ADR / sửa vue-ui, không fork.  
 4. Cập nhật AGENT màn + dòng nhật ký.

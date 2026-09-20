@@ -2,7 +2,7 @@
 
 > Nguồn thật (SSOT): `uk.vue/src/main/webapp/screen-runtime/src/layout/register-screen-layouts.ts`  
 > Bảng chọn layout: `.../financial-layout-guide.ts` (`FINANCIAL_LAYOUT_GUIDE` · `FINANCIAL_ARCHETYPE_TREE` · field `archetype` R-fin-L-*).  
-> **Archetype:** [13-financial-layout-systems-library.md](./13-financial-layout-systems-library.md) + `Skill(fn-financial-layout)` **trước** khi gắn tag.
+> **Archetype:** [13-financial-layout-systems-library.md](./13-financial-layout-systems-library.md) + `Skill(fn-ui-stack)` **trước** khi gắn tag.
 >
 > **Mọi màn hình mới đều dựng từ đây trước** — chọn 1 shell + 1 content layout, KHÔNG viết CSS layout tay trong `index.vue`.
 

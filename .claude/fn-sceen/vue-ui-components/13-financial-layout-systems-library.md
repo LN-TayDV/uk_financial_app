@@ -4,7 +4,7 @@
 > **Không** port chrome Bloomberg/FactSet. **Không** tạo component mới trong `view/` — gap → ADR + hỏi BA.  
 > **Conflict:** `00`/`01-playbook` thắng shell-dialog · `12` thắng keyboard/selection · `11` thắng spacing/L0 · `14` thắng chrome budget/KPI pack · `10` thắng fill-width · `09` thắng chọn tag · **file này** thắng *chọn archetype nghiệp vụ → layout stack* khi 01-guide còn mơ hồ.  
 > **FIRDE order:** Knowledge → Reasoning → Decision → Workflow → Interaction → Visualization → Implementation (UI cuối).  
-> **Skill / rule:** `Skill(fn-financial-layout)` · `.claude/rules/fn-financial-layout.mdc`.
+> **Skill / rule:** `Skill(fn-ui-stack)` · `.claude/rules/fn-financial-layout.mdc`.
 
 ---
 

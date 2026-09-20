@@ -2,7 +2,7 @@
 
 > Living executable grammar from UK reverse-engineering.  
 > **Coverage proof (mandatory):** `docs/ui-grammar/UK-VIEW-COVERAGE.md` — `NOT_ANALYZED=0`.  
-> Engine: `Skill(financial-ui-grammar-engine)` · Library: `docs/ui-grammar/*` · Evidence pack: `financial-ui/grammar/UK-*`  
+> Engine: `Skill(fn-ui-stack)` · Library: `docs/ui-grammar/*` · Evidence pack: `financial-ui/grammar/UK-*`  
 > **Before trusting any rule:** verify against UK_REFERENCE_IMPLEMENTATION; fix wrong rules; do not inherit blindly.
 
 **UK_REFERENCE_IMPLEMENTATION:**  

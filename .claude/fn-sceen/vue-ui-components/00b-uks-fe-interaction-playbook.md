@@ -4,7 +4,7 @@
 > **PHASE:** PROMPT 6 — JS/state machine chi tiết cho Coder.  
 > **SoT hành vi:** [00-uks-fe-layout-interaction-contract.md](./00-uks-fe-layout-interaction-contract.md) (§0–§15).  
 > **SoT tên component FN:** [01-screen-layouts.md](./01-screen-layouts.md) · [04-dialog-feedback-layout.md](./04-dialog-feedback-layout.md).  
-> **Skill gate:** `Skill(fn-screen-shell)` · rule `.claude/rules/fn-screen-shell.mdc`.  
+> **Skill gate:** `Skill(fn-ui-stack)` · rule `.claude/rules/fn-screen-shell.mdc`.  
 > **ADR-FE-05:** ✅ DONE — file này thay FRONTIER “Interaction Playbook sâu (I-nn)”.
 
 ---

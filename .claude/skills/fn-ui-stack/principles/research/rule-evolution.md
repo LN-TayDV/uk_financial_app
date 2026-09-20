@@ -17,7 +17,7 @@
 | Force completeness on one Main | **DELETED** (as goal) | SIMP priority stack | Task clarity > completeness | 00-simplicity |
 | HIER remove-one vs SIMP removal | **MERGED** | HIER-004 = SIMP-004 | One removal pass | 02-hierarchy |
 | D2 = license for dense museum | **MODIFIED** | DENS-005 | Density ≠ dump | 04-density |
-| Stop after first implement / polish-only | **REPLACED** | Skill(fn-ui) loop ≥2 passes | Looks better ≠ is better | skills/fn-ui |
+| Stop after first implement / polish-only | **REPLACED** | Skill(fn-ui-stack) loop ≥2 passes | Looks better ≠ is better | skills/fn-ui |
 | `/fn-ui` = single screen only | **REPLACED** | Group-wide: entry → parent group → all screens | XXXX ≠ scope | skills/fn-ui SKILL §0 |
 | Leftover flex stretch / fill empty | **REPLACED** | SPACE-007 · AP-FUI-021 | Position from task, not remainder | constitution/12-spatial |
 | TABLE-005 = always full bleed | **MODIFIED** | Adequate workspace + intentional cols | Conflict with vanity 100% | 06-tables + SPACE-008 |

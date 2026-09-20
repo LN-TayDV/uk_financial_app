@@ -13,7 +13,7 @@ Bạn là agent FE FN. Refactor viewport các màn uk.fn cho GIỐNG UK (Kinjiro
 
 ## Bắt buộc đọc trước mọi diff
 1. Skill(uk-viewport-upgrade)
-2. Skill(fn-screen-shell)
+2. Skill(fn-ui-stack)
 3. File 16: .claude/fn-sceen/vue-ui-components/16-uk-classic-viewport.md
 4. Per-screen SoT: .claude/projects/financial-app/screens/{SCREEN_ID}/uk-viewport-review.md
 5. Fleet: .claude/fn-sceen/uk-viewport-reviews/FLEET-UK-GAP.md

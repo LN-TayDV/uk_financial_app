@@ -1,18 +1,31 @@
 {
-  "sessionStart": 1789878023243,
+  "sessionStart": 1789878580140,
   "phases": {
     "vite-stack": {
       "label": "Vite + gateway",
-      "startMs": 1789878024296
+      "startMs": 1789878580971,
+      "endMs": 1789878583974
     },
     "springs": {
       "label": "Spring Boot uk.core :8082",
-      "startMs": 1789878024615
+      "startMs": 1789878581291,
+      "endMs": 1789878581302
     },
     "spring-platform": {
       "label": "platform",
-      "startMs": 1789878024616,
-      "port": 8082
+      "startMs": 1789878581292,
+      "port": 8082,
+      "endMs": 1789878581301
+    },
+    "gateway": {
+      "label": "gateway :8085",
+      "startMs": 1789878581302,
+      "endMs": 1789878583860
+    },
+    "demo": {
+      "label": "màn hình chính (fn)",
+      "startMs": 1789878583861,
+      "endMs": 1789878583973
     }
   }
 }

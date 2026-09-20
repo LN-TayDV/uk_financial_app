@@ -12,7 +12,7 @@ description: >-
 > **Global archetype SoT:** [`16-uk-classic-viewport.md`](../../fn-sceen/vue-ui-components/16-uk-classic-viewport.md)  
 > **Per-screen SoT (thắng chi tiết màn):** `.claude/projects/financial-app/screens/fn-{id}/uk-viewport-review.md`  
 > **Fleet index / prompt:** [`fn-sceen/uk-viewport-reviews/`](../../fn-sceen/uk-viewport-reviews/README.md)  
-> **Shell / Area:** `Skill(fn-screen-shell)` + `00` / CHECKLIST
+> **Shell / Area:** `Skill(fn-ui-stack)` + `00` / CHECKLIST
 
 ## Khi nào bắt buộc
 

@@ -26,7 +26,7 @@ L2 docs/ui-grammar
 L3 constitution/01–11 (derived annex)
 L4 patterns · anti-patterns
 L5 validators + UI-LAYOUT-LINT
-L6 Skill(fn-ui) · grammar-engine · U0/U1
+L6 Skill(fn-ui-stack) · grammar-engine · U0/U1
 ```
 
 ## When to use

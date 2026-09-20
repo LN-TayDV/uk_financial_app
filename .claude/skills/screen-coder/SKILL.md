@@ -32,7 +32,7 @@ description: >-
 > Màn chưa có `workflow-coder-map.md` → đọc workflow Phần 2 + business-analysis; **không đoán logic**.
 
 **Nếu task đụng file `.vue`/`.vm.ts` (FE):** trước khi viết bất kỳ template/component nào,
-(1) màn `uk.fn/**/view/**` → `Skill(fn-screen-shell)` + contract
+(1) màn `uk.fn/**/view/**` → `Skill(fn-ui-stack)` + contract
 [`00-uks-fe-layout-interaction-contract.md`](../../fn-sceen/vue-ui-components/00-uks-fe-layout-interaction-contract.md)
 (hành vi SoT; cấm R-area-04 ép size nút · R-status-01 banner full-width), rồi
 (2) `Skill(vue-ui-components)` — chọn layout màn + component có sẵn (form, grid, dialog...).

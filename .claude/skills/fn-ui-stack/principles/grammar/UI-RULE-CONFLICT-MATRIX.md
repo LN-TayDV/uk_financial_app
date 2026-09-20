@@ -72,7 +72,7 @@ L6 Generic UI assumptions
 1. **New design authority:** `grammar/FINANCIAL-UI-DESIGN-GRAMMAR.md`  
 2. **UK evidence pack:** inventory / pattern / spatial / interaction (this folder)  
 3. **Quality gate:** `UI-REFACTOR-QUALITY-GATE.md`  
-4. **`Skill(fn-ui)` + `Skill(financial-ui)`** rewired to **mandate** the Grammar before U0/U1 implementation  
+4. **`Skill(fn-ui-stack)` + `Skill(fn-ui-stack)`** rewired to **mandate** the Grammar before U0/U1 implementation  
 5. Legacy `01–13` remain as **detail annex**; on conflict, Grammar wins (except L1 task + U1 shell zoning)
 
 ---

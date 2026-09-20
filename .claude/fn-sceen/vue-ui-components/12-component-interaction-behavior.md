@@ -3,7 +3,7 @@
 > **PHASE:** SoT hành vi **primitive / composite** — mọi màn `uk.fn/**/view/**` và mọi sửa `vue-ui` control phải tuân.  
 > **Chuẩn ngoài:** [WAI-ARIA APG Patterns](https://www.w3.org/WAI/ARIA/apg/patterns/) · [React Aria (adobe/react-spectrum)](https://github.com/adobe/react-spectrum) (tham chiếu hành vi, **không** port runtime) · [Primer interactive states](https://github.com/primer/primitives).  
 > **SoT UK liên quan:** [00](./00-uks-fe-layout-interaction-contract.md) shell · [01-playbook](./00b-uks-fe-interaction-playbook.md) dialog/focus màn · [09](./15-component-selection-matrix.md) chọn tag · [03](./03-grid-tree-list.md) API grid.  
-> **Skill / rule:** `Skill(fn-component-interaction)` · `.claude/rules/fn-component-interaction.mdc`.  
+> **Skill / rule:** `Skill(fn-ui-stack)` · `.claude/rules/fn-component-interaction.mdc`.  
 > **Chỉnh sửa:** được phép khi BA/APG lệch thực tế uk.vue — ghi **CHANGELOG** cuối file + cập nhật gap table §5; **không** sửa lặng lẽ từng màn lệch SoT mới.
 
 ---

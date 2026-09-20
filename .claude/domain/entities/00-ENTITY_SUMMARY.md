@@ -47,7 +47,7 @@ Quy tắc:
 
 ---
 
-### 2. PFL (Portfolio) ✅
+### 2. PFL (Portfolio) ✅ [ARCHIVED — moved to `archive/screens-legacy/`]
 
 | Screen | Type | Parent | Status |
 |--------|-------|--------|--------|
@@ -139,11 +139,9 @@ Quy tắc:
 │   └── securities/
 │
 ├── screens/
-│   ├── HOM001_A/
-│   ├── PFL001_A/
-│   └── SEC001_A/
-│       ├── SEC001a.html
-│       └── i18n/
+│   ├── HOM001_A/      [ARCHIVED → `archive/screens-legacy/`]
+│   ├── PFL001_A/     [ARCHIVED → `archive/screens-legacy/`]
+│   └── SEC001_A/     [ARCHIVED → `archive/screens-legacy/`]
 │
 └── SKILL.md
 ```

@@ -25,7 +25,7 @@ L2  UI GRAMMAR PACK — docs/ui-grammar/*  + UK-VIEW-COVERAGE + CORE-RULES
 L3  OPERATIONAL ANNEX — financial-ui/constitution 01–11 (derived; no parallel SoT)
 L4  PATTERNS / ANTI-PATTERNS — financial-ui/patterns · anti-patterns
 L5  LINT — UI-LAYOUT-LINT (LAYOUT-001…015) + validators
-L6  PROCEDURE — Skill(fn-ui) · grammar-engine · U0/U1 shell
+L6  PROCEDURE — Skill(fn-ui-stack) · grammar-engine · U0/U1 shell
 ```
 
 Lower level MUST NOT silently override higher.  

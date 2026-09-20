@@ -1,7 +1,7 @@
 # Migration — Financial Layout Systems Library (file 13)
 
 **SoT:** [13-financial-layout-systems-library.md](../13-financial-layout-systems-library.md)  
-**Skill:** `Skill(fn-financial-layout)` · rule `fn-financial-layout.mdc`  
+**Skill:** `Skill(fn-ui-stack)` · rule `fn-financial-layout.mdc`  
 **Code guide:** `financial-layout-guide.ts` (`FINANCIAL_ARCHETYPE_TREE`)  
 **Ngày:** 2026-08-01 · Wave **G2-LAYOUT**
 

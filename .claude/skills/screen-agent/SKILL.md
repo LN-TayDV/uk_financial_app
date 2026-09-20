@@ -53,7 +53,7 @@ Track bằng `TaskCreate` (1 task/phase), cập nhật status khi chạy:
   `uk.fn/**/view/**/*.{vue,ts}` →Lane C: **U0** [`CHECKLIST-vue-edit.md`](../../fn-sceen/vue-ui-components/CHECKLIST-vue-edit.md)
   + **U1** [`09-uk-fn-vue-design-constitution.md`](../../fn-sceen/vue-ui-components/09-uk-fn-vue-design-constitution.md)
   Articles I–III + [`fn-uk-constitution.md`](../../fn-uk-constitution.md).
-  On-demand: `Skill(fn-screen-shell)` + [`00`](../../fn-sceen/vue-ui-components/00-uks-fe-layout-interaction-contract.md)
+  On-demand: `Skill(fn-ui-stack)` + [`00`](../../fn-sceen/vue-ui-components/00-uks-fe-layout-interaction-contract.md)
   rồi `Skill(vue-ui-components)`. Router: [`fn-router.md`](../../fn-router.md).
   **Không** mặc định pipeline `fn-screen` / spa (Lane E). Registry SoT: `projects/financial-app/registry.md`.
 

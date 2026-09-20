@@ -27,9 +27,9 @@
 
 | Path / câu hỏi | Lane | Làm gì |
 |----------------|------|--------|
-| `uk.fn/**/view/**` UI-only | **C** | **`Skill(financial-ui)`** purpose/type →**U0** + **U1** →13/14/15 |
+| `uk.fn/**/view/**` UI-only | **C** | **`Skill(fn-ui-stack)`** purpose/type →**U0** + **U1** →13/14/15 |
 | `/fn` · `/fn-fix` · `/fn-set` · `/fn-main` | **C** | Skills mỏng trên; SoT vẫn U0+U1 + `.mdc` |
-| `/fn-ui` · làm lại / cải tạo màn | **C** | **`Skill(fn-ui)`** — XXXX = **entry**; refactor **cả parent group** + report |
+| `/fn-ui` · làm lại / cải tạo màn | **C** | **`Skill(fn-ui-stack)`** — XXXX = **entry**; refactor **cả parent group** + report |
 | layout IA / museum / entity tabs | **C** | `skills/financial-ui/**` (evolve rules; không cộng dồn) |
 | registry / BA→coder→test | **D** | `screen-agent`; Coder = U0+U1 |
 | `fn-sceen/MASTER` / SPEC / scope | **A** | BA — không đụng view vì “align UI — |
