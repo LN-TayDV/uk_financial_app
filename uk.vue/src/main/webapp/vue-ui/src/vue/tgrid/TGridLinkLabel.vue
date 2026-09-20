@@ -17,7 +17,7 @@ const emit = defineEmits<{
         :style="disabled ? { color: TG_LINK_DISABLED, cursor: 'default' } : undefined"
         class="mlink-button"
         href="javascript:void(0)"
-        @click.prevent.stop="!disabled && emit('click', $event as any)"
+        @click.prevent.stop="!disabled && emit('click', $event)"
     >
         {{ text }}
     </a>

@@ -19,6 +19,6 @@ const emit = defineEmits<{
 
 <template>
     <span v-if="labelBefore && label" class="mgrid-refer-text mg-right-margin">{{ label }}</span>
-    <TGridMButton :disabled="disabled" :text="buttonText" @click="emit('click', $event as any)"/>
+    <TGridMButton :disabled="disabled" :text="buttonText" @click="emit('click', $event)"/>
     <span v-if="!labelBefore && label" class="mgrid-refer-text">{{ label }}</span>
 </template>

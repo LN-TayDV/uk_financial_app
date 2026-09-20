@@ -223,13 +223,13 @@ const onCellDoubleClick = (rowIndex: number, row: Record<string, any>, col: TGri
 
 };
 
-const onCellChange = (row: Record<string, any>, col: TGridColumn, value: any) => {
+const onCellChange = (row: Record<string, unknown>, col: TGridColumn, value: unknown) => {
 
     props.grid.updateCell(rowId(row), col.key, value);
 
 };
 
-const onCellCommit = (value: any) => {
+const onCellCommit = (value: unknown) => {
 
     props.grid.commitEdit(value);
 

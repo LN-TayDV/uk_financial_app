@@ -12,9 +12,9 @@ const props = defineProps<{
     grid: TGridTemplateApi;
     columnKey: string;
     /** header td.mfilterflt.bindHeaderCell */
-    anchor: any;
+    anchor: HTMLElement;
     /**.mgrid host  Eflt.currentMgrid.hostElement equivalent */
-    host: any;
+    host: HTMLElement;
 }>();
 
 const emit = defineEmits<{
@@ -24,10 +24,10 @@ const emit = defineEmits<{
 const searchText = ref('');
 const timeSearch = ref('');
 const sortOrder = ref<'asc' | 'desc' | null>(null);
-const checked = ref<Set<any>>(new Set());
-const dateFilterValues = ref<any[]>([]);
+const checked = ref<Set<unknown>>(new Set());
+const dateFilterValues = ref<unknown[]>([]);
 /** only when popup opens  Edo not re-inject into childrenprevent recursive updates */
-const dateFilterSeed = ref<any[] | undefined>(undefined);
+const dateFilterSeed = ref<unknown[] | undefined>(undefined);
 
 const filterTarget = computed(() => props.grid.getFilterTarget(props.columnKey));
 const isDateFilter = computed(() => filterTarget.value === 'date');
@@ -87,7 +87,7 @@ const allChecked = computed({
 });
 
 /** flt.openFilterPopup  Ebody + fixed.mgrid overflow:hidden avoid clipping */
-function resolveAnchorTd(el: any): any {
+function resolveAnchorTd(el: Element): HTMLElement {
     return el.closest?.('td.mfilter') ?? el;
 }
 
@@ -99,9 +99,9 @@ function bumpPopupPosition() {
 
 const popupStyle = computed(() => {
     void positionTick.value;
-    const td: any = resolveAnchorTd(props.anchor);
+    const td = resolveAnchorTd(props.anchor);
     if (!td?.getBoundingClientRect) return {display: 'none'};
-    const cellRect: any = td.getBoundingClientRect();
+    const cellRect = td.getBoundingClientRect();
     const padding = 8;
     const gap = 2;
     const viewportH = window.innerHeight;
@@ -134,14 +134,14 @@ const popupStyle = computed(() => {
     };
 });
 
-function toggleItem(value: any) {
+function toggleItem(value: unknown) {
     const next = new Set(checked.value);
     if (next.has(value)) next.delete(value);
     else next.add(value);
     checked.value = next;
 }
 
-function isChecked(value: any) {
+function isChecked(value: unknown) {
     return checked.value.has(value);
 }
 
@@ -171,7 +171,7 @@ function cancel() {
     emit('close');
 }
 
-function sameValueList(a: readonly any[], b: readonly any[]): boolean {
+function sameValueList(a: readonly unknown[], b: readonly unknown[]): boolean {
     if (a.length !== b.length) return false;
     for (let i = 0; i < a.length; i++) {
         if (a[i] !== b[i]) return false;
@@ -179,7 +179,7 @@ function sameValueList(a: readonly any[], b: readonly any[]): boolean {
     return true;
 }
 
-function onDateValues(values: any[]) {
+function onDateValues(values: unknown[]) {
     if (sameValueList(dateFilterValues.value, values)) return;
     dateFilterValues.value = values;
 }

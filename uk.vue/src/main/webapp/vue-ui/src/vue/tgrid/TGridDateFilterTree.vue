@@ -12,13 +12,13 @@ import {
 import {TGRID_I18N} from './tgrid-i18n';
 
 const props = defineProps<{
-    source: Record<string, any>[];
+    source: Record<string, unknown>[];
     columnKey: string;
-    initialValues?: any[];
+    initialValues?: string[];
 }>();
 
 const emit = defineEmits<{
-    (e: 'update:values', values: any[]): void;
+    (e: 'update:values', values: string[]): void;
 }>();
 
 const expandedYears = ref<Set<number>>(new Set());
@@ -46,7 +46,7 @@ watch(
 );
 
 function emitValues() {
-    emit('update:values', dayKeysToFilterValues(selectedKeys.value, treeData.value.dayKeyToRawValues) as any);
+    emit('update:values', dayKeysToFilterValues(selectedKeys.value, treeData.value.dayKeyToRawValues);
 }
 
 function toggleExpandYear(year: number) {

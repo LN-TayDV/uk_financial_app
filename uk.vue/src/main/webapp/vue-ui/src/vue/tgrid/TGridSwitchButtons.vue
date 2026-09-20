@@ -1,19 +1,19 @@
 <script lang="ts" setup>
-/** ntsgrid-jquery-ext SwitchButtons  Ents-switch-container */
+/** ntsgrid-jquery-ext SwitchButtons — nts-switch-container */
 import {computed} from 'vue';
 
 const props = defineProps<{
-    modelValue?: any;
-    options?: Record<string, any>[];
+    modelValue?: unknown;
+    options?: Record<string, unknown>[];
     optionsText?: string;
     optionsValue?: string;
-    distinction?: Record<string, any[]>;
-    rowId?: any;
+    distinction?: Record<string, unknown[]>;
+    rowId?: string | number;
     disabled?: boolean;
 }>();
 
 const emit = defineEmits<{
-    (e: 'update:modelValue', value: any): void;
+    (e: 'update:modelValue', value: unknown): void;
 }>();
 
 const textKey = () => props.optionsText ?? 'name';
@@ -23,15 +23,15 @@ const visibleOptions = computed(() => {
     const opts = props.options ?? [];
     const dist = props.distinction;
     if (dist && props.rowId != null && dist[String(props.rowId)]) {
-        const allowed = new Set(dist[String(props.rowId)] as any[]);
+        const allowed = new Set(dist[String(props.rowId)]);
         return opts.filter((o) => allowed.has(o[valueKey()]));
     }
     return opts;
 });
 
-function select(opt: Record<string, any>) {
+function select(opt: Record<string, unknown>) {
     if (props.disabled) return;
-    emit('update:modelValue', opt[valueKey()] as any);
+    emit('update:modelValue', opt[valueKey()]);
 }
 </script>
 

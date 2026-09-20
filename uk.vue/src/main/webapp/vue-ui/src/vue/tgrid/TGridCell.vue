@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import {computed, nextTick, ref, watch} from 'vue';
 
-import type {TGridColumn, TGridNtsControl} from './types';
+import type {TGridColumn, TGridNtsControl, TGridRow, TGridRowId, TGridCellValue} from './types';
 
 import {CONTROL_TYPE, normalizeControlType} from './control-types';
 
@@ -34,19 +34,12 @@ import {getCellTooltipMeasureEl, isCellTextOverflowed} from './composables/useTG
 import {domRef} from './dom-ref';
 
 const props = defineProps<{
-
     column: TGridColumn;
-
-    row: Record<string, any>;
-
+    row: TGridRow;
     rowIndex: number;
-
-    rowId: any;
-
-    value: any;
-
+    rowId: TGridRowId;
+    value: TGridCellValue;
     controlName: string | null;
-
     controlDef?: TGridNtsControl;
 
     disabled?: boolean;
@@ -83,12 +76,12 @@ const props = defineProps<{
 }>();
 
 const emit = defineEmits<{
-    (e: 'change', value: any): void;
-    (e: 'commit', value: any): void;
+    (e: 'change', value: TGridCellValue): void;
+    (e: 'commit', value: TGridCellValue): void;
     (e: 'select', event: MouseEvent): void;
     (e: 'dblselect', event: MouseEvent): void;
-    (e: 'deleteRow', rowId: any): void;
-    (e: 'tooltipEnter', text: string, anchor: any): void;
+    (e: 'deleteRow', rowId: TGridRowId): void;
+    (e: 'tooltipEnter', text: string, anchor: HTMLElement): void;
     (e: 'tooltipLeave'): void;
 }>();
 
@@ -273,9 +266,9 @@ watch(
     },
 );
 
-const onSelect = (e: MouseEvent) => emit('select', e as any);
+const onSelect = (e: MouseEvent) => emit('select', e as TGridCellValue);
 
-const onDblSelect = (e: MouseEvent) => emit('dblselect', e as any);
+const onDblSelect = (e: MouseEvent) => emit('dblselect', e as TGridCellValue);
 
 const isOverflowTooltipCandidate = computed(
     () =>
@@ -290,7 +283,7 @@ const isOverflowTooltipCandidate = computed(
 const onCellMouseEnter = (e: MouseEvent) => {
     const td = e.currentTarget as HTMLElement;
     if (props.tooltipText) {
-        emit('tooltipEnter', props.tooltipText as any, td as any);
+        emit('tooltipEnter', props.tooltipText as TGridCellValue, td as TGridCellValue);
         return;
     }
     if (!props.tooltipEnabled || !isOverflowTooltipCandidate.value) return;
@@ -298,7 +291,7 @@ const onCellMouseEnter = (e: MouseEvent) => {
     if (!text?.trim()) return;
     const measureEl = getCellTooltipMeasureEl(td);
     if (isCellTextOverflowed(td)) {
-        emit('tooltipEnter', text, td as any);
+        emit('tooltipEnter', text, td as TGridCellValue);
     }
 };
 
@@ -306,11 +299,11 @@ const onCellMouseLeave = () => {
     emit('tooltipLeave');
 };
 
-const emitProcessed = (value: any, asCommit = false) => {
+const emitProcessed = (value: TGridCellValue, asCommit = false) => {
 
-    emit('change', value as any);
+    emit('change', value as TGridCellValue);
 
-    if (asCommit) emit('commit', value as any);
+    if (asCommit) emit('commit', value as TGridCellValue);
 
 };
 
@@ -342,7 +335,7 @@ const onDeleteClick = () => {
 
     } else {
 
-        emit('deleteRow', props.rowId as any);
+        emit('deleteRow', props.rowId as TGridCellValue);
 
     }
 

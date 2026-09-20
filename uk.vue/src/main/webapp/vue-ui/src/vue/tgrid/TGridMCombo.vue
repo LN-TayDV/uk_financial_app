@@ -8,8 +8,8 @@ import {domRef} from './dom-ref';
 
 const props = withDefaults(
     defineProps<{
-        modelValue?: any;
-        options?: Record<string, any>[];
+        modelValue?: unknown;
+        options?: Record<string, unknown>[];
         optionsText?: string;
         optionsValue?: string;
         displayMode?: string;
@@ -24,8 +24,8 @@ const props = withDefaults(
 );
 
 const emit = defineEmits<{
-    (e: 'update:modelValue', value: any): void;
-    (e: 'commit', value: any): void;
+    (e: 'update:modelValue', value: unknown): void;
+    (e: 'commit', value: unknown): void;
 }>();
 
 const wrapperRef = domRef();
@@ -72,10 +72,10 @@ function hideDropdown() {
 
 /** dkn.openDD  Emcombo-dropdown (Teleport body ↁEposition:fixed) */
 function positionDropdown() {
-    const w: any = wrapperRef.value;
-    const dd: any = dropdownRef.value;
+    const w = wrapperRef.value as HTMLElement;
+    const dd = dropdownRef.value as HTMLElement;
     if (!w || !dd) return;
-    const rect: any = w.getBoundingClientRect();
+    const rect = w.getBoundingClientRect();
     const maxH = listMaxHeightPx.value;
     const ddWidth = dropdownWidthPx(w.offsetWidth);
     dd.style.position = 'fixed';
@@ -85,7 +85,7 @@ function positionDropdown() {
     dd.style.width = `${ddWidth}px`;
     dd.style.minWidth = `${ddWidth}px`;
     dd.style.maxHeight = `${maxH}px`;
-    const list: any = dd.querySelector('.mcombo-list');
+    const list = dd.querySelector('.mcombo-list');
     if (list) list.style.maxHeight = `${maxH}px`;
 
     const ddHeight = maxH;
@@ -100,7 +100,7 @@ function positionDropdown() {
     const items = dd.querySelectorAll('.mcombo-listitem');
     let scrollTop = 0;
     let found = false;
-    items.forEach((li: any) => {
+    items.forEach((li: HTMLElement) => {
         if (found) return;
         if (li.classList.contains('selecteditem')) {
             found = true;
@@ -130,16 +130,16 @@ function toggleList(e: MouseEvent) {
     else void openDropdown();
 }
 
-function selectItem(opt: Record<string, any>, e: MouseEvent) {
+function selectItem(opt: Record<string, unknown>, e: MouseEvent) {
     e.preventDefault();
     e.stopPropagation();
     const next = opt[valueKey()];
-    emit('update:modelValue', next as any);
+    emit('update:modelValue', next);
     emit('commit', next);
     closeDropdown();
 }
 
-function isSelected(opt: Record<string, any>) {
+function isSelected(opt: Record<string, unknown>) {
     return opt[valueKey()] === props.modelValue;
 }
 

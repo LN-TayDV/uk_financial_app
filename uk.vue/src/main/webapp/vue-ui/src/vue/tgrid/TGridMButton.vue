@@ -16,7 +16,7 @@ const emit = defineEmits<{
         class="mbutton"
         tabindex="-1"
         type="button"
-        @click.stop="emit('click', $event as any)"
+        @click.stop="emit('click', $event)"
     >
         {{ text }}
     </button>

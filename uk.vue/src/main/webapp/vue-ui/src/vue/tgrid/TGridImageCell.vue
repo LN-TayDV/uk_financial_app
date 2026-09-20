@@ -16,6 +16,6 @@ const emit = defineEmits<{
         v-if="source"
         :class="source"
         :style="clickable && !disabled ? { cursor: 'pointer' } : undefined"
-        @click.stop="clickable && !disabled && emit('click', $event as any)"
+        @click.stop="clickable && !disabled && emit('click', $event)"
     />
 </template>

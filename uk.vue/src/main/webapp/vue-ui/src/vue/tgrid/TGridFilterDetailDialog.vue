@@ -118,7 +118,7 @@ watch(
     },
 );
 
-function onFilterTypeChange(code: any) {
+function onFilterTypeChange(code: unknown) {
     form.value.type = String(code ?? defaultType(target.value));
 }
 

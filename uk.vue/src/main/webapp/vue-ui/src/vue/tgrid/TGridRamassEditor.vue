@@ -70,7 +70,7 @@ useNtsDatepicker({
 watch(
     () => props.modelValue,
     (v) => {
-        const el: any = inputRef.value;
+        const el = inputRef.value as HTMLInputElement;
         if (!el || document.activeElement === el) return;
         el.value = v ?? '';
     },
