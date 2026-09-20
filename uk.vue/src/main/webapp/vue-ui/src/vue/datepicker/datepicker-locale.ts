@@ -1,20 +1,20 @@
 /**
- * UK datepicker — locale vi-VN (bootstrap-datepicker + DatePickerNormalizer)
+ * UK datepicker â€” locale vi-VN (bootstrap-datepicker + DatePickerNormalizer)
  */
 import {viLocale} from '@/locale/vi';
 
-/** Mã locale bootstrap-datepicker */
+/** MÃ£ locale bootstrap-datepicker */
 export const DATEPICKER_LANGUAGE = 'vi-VN' as const;
 
-/** Stock datepicker gắn yearSuffix sau sềEnăm  EđềEtrống, nhãn do datepicker-vi-labels.ts */
+/** Stock datepicker gáº¯n yearSuffix sau sá»EnÄƒm â€EÄ‘á»Etrá»‘ng, nhÃ£n do datepicker-vi-labels.ts */
 export const DATEPICKER_YEAR_SUFFIX = '';
 
-/** Hậu tềEnăm tài chính (khi fiscalMonth !== 1)  Edùng trong yearText() */
+/** Háº­u tá»EnÄƒm tÃ i chÃ­nh (khi fiscalMonth !== 1) â€EdÃ¹ng trong yearText() */
 export const DATEPICKER_FISCAL_SUFFIX = ` ${viLocale.datepicker.fiscalYearSuffix}`;
 
 /**
- * Hậu tềEtháng khi so khớp ô tháng  Ephải khớp monthsShort trong datepicker.vi-VN.js
- * (monthsShort dùng sềEthuần: '1'..'12')
+ * Háº­u tá»EthÃ¡ng khi so khá»›p Ã´ thÃ¡ng â€Epháº£i khá»›p monthsShort trong datepicker.vi-VN.js
+ * (monthsShort dÃ¹ng sá»Ethuáº§n: '1'..'12')
  */
 export const DATEPICKER_MONTH_SUFFIX = '';
 

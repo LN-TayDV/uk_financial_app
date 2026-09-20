@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 /**
  * monthdays-ko.ext ntsMonthDays
- * value = month * 100 + day (API legacy, vd: 15/3 → 315). UI VN: chọn Ngày rồi Tháng.
+ * value = month * 100 + day (API legacy, vd: 15/3 â†’ 315). UI VN: chá»n NgÃ y rá»“i ThÃ¡ng.
  */
 import {computed, ref, watch} from 'vue';
 import NtsComboBox from './NtsComboBox.vue';

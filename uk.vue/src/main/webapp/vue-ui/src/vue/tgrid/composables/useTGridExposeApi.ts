@@ -1,5 +1,5 @@
 /**
- * NtsTGrid  EdefineExpose imperative API equivalent to defineExpose
+ * NtsTGrid â€EdefineExpose imperative API equivalent to defineExpose
  */
 import type {TGridCellError} from '../types';
 import type {useTGrid} from '../useTGrid';

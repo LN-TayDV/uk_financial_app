@@ -36,7 +36,7 @@ export interface TGridSelectedCell {
     columnKey: string;
 }
 
-/** composables composition  EMGrid equivalent */
+/** composables composition â€EMGrid equivalent */
 export function useTGrid(optionsRef: Ref<TGridOptions>, hostRef?: Ref<any>) {
     const core = useTGridCore(optionsRef);
     const dataSource = useTGridDataSource(optionsRef);
@@ -351,10 +351,10 @@ export function useTGrid(optionsRef: Ref<TGridOptions>, hostRef?: Ref<any>) {
 /** composable return type(for script) */
 export type TGridApi = ReturnType<typeof useTGrid>;
 
-/** template / IntelliJ  Enested Ref.value access */
+/** template / IntelliJ â€Enested Ref.value access */
 export type TGridTemplateApi = ReturnType<typeof useTGrid> & Record<string, any>;
 
-/** Global export surfacewindow.nts.uk  EregisterNtsUkGlobals used bydo not remove */
+/** Global export surfacewindow.nts.uk â€EregisterNtsUkGlobals used bydo not remove */
 export const common_ui_tgrid_useTGrid = {
     useTGrid,
 } as const;

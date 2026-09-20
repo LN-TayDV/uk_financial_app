@@ -1,6 +1,6 @@
 /**
 
- * View-path navigation contract — soft-nav registers handler; default = hard reload.
+ * View-path navigation contract â€” soft-nav registers handler; default = hard reload.
 
  */
 
@@ -26,7 +26,7 @@ let inAppNavigator: ViewPathNavigator | null = null;
 
 
 
-/** Soft-navigation đăng ký handler — gọi một lần từ wireSoftNavigation */
+/** Soft-navigation Ä‘Äƒng kÃ½ handler â€” gá»i má»™t láº§n tá»« wireSoftNavigation */
 
 export function registerInAppViewPathNavigator(navigator: ViewPathNavigator | null): void {
 
@@ -86,7 +86,7 @@ function hardNavigateToViewPath(viewPath: string): void {
 
 
 
-/** Chuyển màn theo view path — cross-app hoặc soft/hard trong cùng webApp */
+/** Chuyá»ƒn mÃ n theo view path â€” cross-app hoáº·c soft/hard trong cÃ¹ng webApp */
 
 export function dispatchNavigateToViewPath(viewPath: string): void {
 
@@ -136,7 +136,7 @@ export function dispatchNavigateToViewPath(viewPath: string): void {
 
 
 
-/** Test — reset registered navigator */
+/** Test â€” reset registered navigator */
 
 export function resetInAppViewPathNavigatorForTests(): void {
 

@@ -2,11 +2,11 @@ import { normalizeScreenPath } from '../../url/screen-paths';
 import type { ScreenBeanRegistration, ScreenRegistration, ScreenViewConstructor } from './screen-bean.types';
 
 /**
- * Registry Bean màn hình — tra cứu @Bean đã đăng ký khi module *.vm.ts được evaluate.
+ * Registry Bean mÃ n hÃ¬nh â€” tra cá»©u @Bean Ä‘Ã£ Ä‘Äƒng kÃ½ khi module *.vm.ts Ä‘Æ°á»£c evaluate.
  *
- * KHÔNG quét filesystem — chỉ Map in-memory (Spring ApplicationContext nhẹ).
- * Danh sách đầy đủ screenId/path cho routing & IDE: types/*.generated.ts (infra sync).
- * Registry runtime = bean đã import trong session hiện tại (main screen + modal đã mở).
+ * KHÃ”NG quÃ©t filesystem â€” chá»‰ Map in-memory (Spring ApplicationContext nháº¹).
+ * Danh sÃ¡ch Ä‘áº§y Ä‘á»§ screenId/path cho routing & IDE: types/*.generated.ts (infra sync).
+ * Registry runtime = bean Ä‘Ã£ import trong session hiá»‡n táº¡i (main screen + modal Ä‘Ã£ má»Ÿ).
  */
 class ScreenBeanRegistry {
     private readonly byPath = new Map<string, ScreenBeanRegistration>();
@@ -52,7 +52,7 @@ class ScreenBeanRegistry {
 
 export const screenBeanRegistry = new ScreenBeanRegistry();
 
-/** Dùng cho test */
+/** DÃ¹ng cho test */
 export function clearScreenBeanRegistry(): void {
     screenBeanRegistry.clear();
 }

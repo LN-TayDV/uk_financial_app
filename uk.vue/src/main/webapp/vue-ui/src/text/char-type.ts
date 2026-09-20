@@ -1,5 +1,5 @@
 /**
- * Loại ký tự CharType — getCharType / getCharTypeByType
+ * Loáº¡i kÃ½ tá»± CharType â€” getCharType / getCharTypeByType
  */
 import * as validators from './char-validators';
 import {ValidationResult} from '../vue/validation/types';
@@ -53,7 +53,7 @@ const charTypes: Record<string, CharType> = {
     KanaAddress: new CharType(viLocale.constraint.kana, 1, validators.allFullKatakanaAddress),
 };
 
-/** Lấy CharType từ tên primitiveValue */
+/** Láº¥y CharType tá»« tÃªn primitiveValue */
 export function getCharType(primitiveValueName: string): CharType | null {
     const constraint = getConstraintFromContext(primitiveValueName);
     if (!constraint) return null;
@@ -77,7 +77,7 @@ export function getCharTypeByType(charTypeName: string): CharType {
     return charType;
 }
 
-/** Bề mặt global công khai (window.nts.uk — được registerNtsUkGlobals tham chiếu. Không được xóa) */
+/** Bá» máº·t global cÃ´ng khai (window.nts.uk â€” Ä‘Æ°á»£c registerNtsUkGlobals tham chiáº¿u. KhÃ´ng Ä‘Æ°á»£c xÃ³a) */
 export const common_text_char_type = {
     CharType,
     getCharType,

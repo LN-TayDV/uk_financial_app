@@ -1,11 +1,11 @@
 /**
- * chính sách overflow  Eshell màn auto, TGrid free pane theo legacy tgrid.ts
+ * chÃ­nh sÃ¡ch overflow â€Eshell mÃ n auto, TGrid free pane theo legacy tgrid.ts
  */
 
-/** scroll dọc/ngang  EchềEhiện khi cần (chuẩn) */
+/** scroll dá»c/ngang â€Echá»Ehiá»‡n khi cáº§n (chuáº©n) */
 export const HR_OVERFLOW_AUTO = 'auto' as const;
 
-/** tgrid.ts bodyPart.overflow  Efree pane (luôn tính chiều rộng scrollbar vào layout) */
+/** tgrid.ts bodyPart.overflow â€Efree pane (luÃ´n tÃ­nh chiá»u rá»™ng scrollbar vÃ o layout) */
 export const HR_OVERFLOW_SCROLL = 'scroll' as const;
 
 export const HR_OVERFLOW_HIDDEN = 'hidden' as const;
@@ -13,12 +13,12 @@ export const HR_OVERFLOW_HIDDEN = 'hidden' as const;
 export const HR_OVERFLOW_VISIBLE = 'visible' as const;
 
 /**
- * chềEđo chiều rộng scrollbar overflow:scroll (DOM ngoài màn · tức thời)
+ * chá»EÄ‘o chiá»u rá»™ng scrollbar overflow:scroll (DOM ngoÃ i mÃ n Â· tá»©c thá»i)
  * @see grid-layout.ts measureScrollbarWidth
  */
 export const HR_OVERFLOW_SCROLLBAR_MEASURE = 'scroll' as const;
 
-/** L3/L4 host áp overflow-y:auto!important (đồng bềEstyle-stack) */
+/** L3/L4 host Ã¡p overflow-y:auto!important (Ä‘á»“ng bá»Estyle-stack) */
 export const HR_OVERFLOW_Y_AUTO_HOSTS = [
     '.ui-iggrid-scrolldiv',
     '.ui-igtree-scrollbody',
@@ -32,7 +32,7 @@ export const HR_OVERFLOW_Y_AUTO_HOSTS = [
 ] as const;
 
 /**
- * L4  Escrollbar sát mép: mỗi shim một nhóm selector riêng (không selector chung)
+ * L4 â€Escrollbar sÃ¡t mÃ©p: má»—i shim má»™t nhÃ³m selector riÃªng (khÃ´ng selector chung)
  * @see post-base-inline-css.ts buildScrollbarInsetEdgeCss
  */
 export const HR_SCROLL_INSET_EDGE_HOSTS_BY_SHIM = {
@@ -50,5 +50,5 @@ export const HR_SCROLL_INSET_EDGE_HOSTS_BY_SHIM = {
 
 export type HrScrollInsetEdgeShim = keyof typeof HR_SCROLL_INSET_EDGE_HOSTS_BY_SHIM;
 
-/** Gộp phẳng  EchềEdùng khi build L4, không style chung L1 */
+/** Gá»™p pháº³ng â€Echá»EdÃ¹ng khi build L4, khÃ´ng style chung L1 */
 export const HR_SCROLL_INSET_EDGE_HOSTS = Object.values(HR_SCROLL_INSET_EDGE_HOSTS_BY_SHIM).flat();

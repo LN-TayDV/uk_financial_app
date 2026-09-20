@@ -1,5 +1,5 @@
 /**
- * Lịch niên hiệu Nhật — port base.web (dùng __viewContext.env.japaneseEras)
+ * Lá»‹ch niÃªn hiá»‡u Nháº­t â€” port base.web (dÃ¹ng __viewContext.env.japaneseEras)
  */
 import dayjs from 'dayjs';
 import utc from 'dayjs/plugin/utc';
@@ -13,7 +13,7 @@ dayjs.extend(utc);
 dayjs.extend(customParseFormat);
 dayjs.extend(isSameOrBefore);
 
-/** customParseFormat — hỗ trợ nhiều format (bổ sung type dayjs) */
+/** customParseFormat â€” há»— trá»£ nhiá»u format (bá»• sung type dayjs) */
 function parseUtc(value: string, format: string | string[]) {
     return dayjs.utc(value, format as string);
 }
@@ -131,7 +131,7 @@ export function convertJapaneseDateToGlobal(japaneseDate: string): string {
     return japaneseDate;
 }
 
-/** Bề mặt global công khai (window.nts.uk — được registerNtsUkGlobals tham chiếu. Không được xóa) */
+/** Bá» máº·t global cÃ´ng khai (window.nts.uk â€” Ä‘Æ°á»£c registerNtsUkGlobals tham chiáº¿u. KhÃ´ng Ä‘Æ°á»£c xÃ³a) */
 export const common_time_japan_era = {
     JapanDate,
     JapanYear,

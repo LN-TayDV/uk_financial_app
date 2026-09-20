@@ -1,6 +1,6 @@
 /**
  * Path string utilities + public navigateToViewPath entry.
- * Lookup/validate → routing-graph.ts | Navigate actions → routing-navigate.ts
+ * Lookup/validate â†’ routing-graph.ts | Navigate actions â†’ routing-navigate.ts
  */
 import { dispatchNavigateToViewPath, isCurrentViewPath } from '../navigation/view-path-navigate';
 import { viewScreenUrl } from './view-url';
@@ -17,7 +17,7 @@ export { normalizeViewPath, parseScreenViewPath, type ParsedScreenViewPath };
 export { isCurrentViewPath };
 export { dispatchNavigateToViewPath as navigateToViewPath };
 
-/** Dev gateway URL — `/nts.uk.fn.web/view/ffr/001/a/index.vue` */
+/** Dev gateway URL â€” `/nts.uk.fn.web/view/ffr/001/a/index.vue` */
 export function viewModuleDevUrl(viewPath: string, filename: string): string {
     const { modulePath, screenId } = parseScreenViewPath(viewPath);
     const entry = screenRoutingCatalog.getByPath(viewPath);
@@ -25,19 +25,19 @@ export function viewModuleDevUrl(viewPath: string, filename: string): string {
     return `/${webAppName(appId)}/view/${modulePath}/${screenId}/${filename}`;
 }
 
-/** modulePath + screenId → view path — ví dụ ('ffr/001', 'a') → 'ffr/001/a' */
+/** modulePath + screenId â†’ view path â€” vÃ­ dá»¥ ('ffr/001', 'a') â†’ 'ffr/001/a' */
 export function joinViewPath(modulePath: string, screenId: string): string {
     const mod = normalizeViewPath(modulePath);
     const sid = screenId.replace(/^\/+|\/+$/g, '');
     return mod ? `${mod}/${sid}` : sid;
 }
 
-/** BE Program.pPath — '/view/demo/001/a' → 'demo/001/a' */
+/** BE Program.pPath â€” '/view/demo/001/a' â†’ 'demo/001/a' */
 export function viewPathFromProgramPath(programPath: string): string {
     return normalizeViewPath(programPath);
 }
 
-/** URL tuyệt đối hoặc path — trích view path từ viewScreenUrl output */
+/** URL tuyá»‡t Ä‘á»‘i hoáº·c path â€” trÃ­ch view path tá»« viewScreenUrl output */
 export function viewPathFromScreenHref(href: string): string {
     if (!href.trim()) {
         return '';
@@ -55,7 +55,7 @@ export function viewPathFromScreenHref(href: string): string {
     return normalizeViewPath(href);
 }
 
-/** URL + query — dùng webAppId từ routing graph khi có */
+/** URL + query â€” dÃ¹ng webAppId tá»« routing graph khi cÃ³ */
 export function viewScreenUrlWithQuery(
     viewPath: string,
     query?: Record<string, string | undefined>,
@@ -78,7 +78,7 @@ export function viewScreenUrlWithQuery(
     return qs ? `${base}?${qs}` : base;
 }
 
-/** URL màn hình — joinViewPath rồi viewScreenUrl */
+/** URL mÃ n hÃ¬nh â€” joinViewPath rá»“i viewScreenUrl */
 export function viewScreenUrlForModule(modulePath: string, screenId: string): string {
     return viewScreenUrl(joinViewPath(modulePath, screenId));
 }

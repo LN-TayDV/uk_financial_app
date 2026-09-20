@@ -1,4 +1,4 @@
-/** Dùng cho registerNtsUkGlobals — gom các common_* surface lên window.nts.uk */
+/** DÃ¹ng cho registerNtsUkGlobals â€” gom cÃ¡c common_* surface lÃªn window.nts.uk */
 import {common_core_manifest as surface_0} from '../core-manifest';
 import {common_manifest as surface_1} from '../manifest';
 import {common_number_index as surface_2} from '../number/index';
@@ -217,7 +217,7 @@ import {common_util_object as surface_122} from '../util/object';
 import {common_util_storage as surface_123} from '../util/storage';
 import {common_view_context as surface_124} from '../view-context';
 
-/** Danh sách module surface cho registerNtsUkGlobals */
+/** Danh sÃ¡ch module surface cho registerNtsUkGlobals */
 export const ntsUkModuleSurfaces = {
     'core-manifest': surface_0,
     'manifest': surface_1,
@@ -362,7 +362,7 @@ export const ntsUkModuleSurfaces = {
     'view-context': surface_124,
 } as const;
 
-/** Tránh tree-shake lúc build — được tham chiếu từ register */
+/** TrÃ¡nh tree-shake lÃºc build â€” Ä‘Æ°á»£c tham chiáº¿u tá»« register */
 export function assertNtsUkGlobalSurfaces(registry: typeof ntsUkModuleSurfaces): void {
     void registry;
 }

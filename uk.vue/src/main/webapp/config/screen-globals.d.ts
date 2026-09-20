@@ -1,5 +1,5 @@
 /**
- * @generated uk-build — npm run uk -- sync
+ * @generated uk-build â€” npm run uk -- sync
  */
 /// <reference path="../screen-runtime/types/ambient.d.ts" />
 /// <reference path="../screen-runtime/types/screen-bean-ids.d.ts" />

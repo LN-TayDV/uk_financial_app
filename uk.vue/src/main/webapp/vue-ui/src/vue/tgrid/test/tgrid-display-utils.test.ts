@@ -35,10 +35,10 @@ describe('formatDisplayValue', () => {
             10,
             col,
             false,
-            (v) => `¥${v}`,
+            (v) => `Â¥${v}`,
             {amt: 10},
         );
-        assert.equal(formatted, '¥10');
+        assert.equal(formatted, 'Â¥10');
     });
 
     it('null becomes empty string', () => {

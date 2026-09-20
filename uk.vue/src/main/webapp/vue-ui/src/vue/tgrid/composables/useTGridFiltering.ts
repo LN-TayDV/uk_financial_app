@@ -420,7 +420,7 @@ export function useTGridFiltering(
         return state;
     }
 
-    /** flt.restoreFilterState ? filterableCols �� initFilterMaster ���ʂ��ێ� */
+    /** flt.restoreFilterState ? filterableCols ï¿½ï¿½ initFilterMaster ï¿½ï¿½ï¿½Ê‚ï¿½ï¿½ÛŽï¿½ */
     function restoreFilterState(savedState?: {
         columnFilterStates?: Record<string, ColumnFilterState>;
         filterStack?: string[];

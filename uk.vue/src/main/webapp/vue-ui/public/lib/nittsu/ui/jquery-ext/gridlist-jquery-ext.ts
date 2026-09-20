@@ -409,7 +409,7 @@ module nts.uk.ui.jqueryExtentions {
 
             $grid.bind('pointerdown', function(e) {
 
-                // グリッド内がマウスダウンされていない場合は処理なしで終了
+                // ã‚°ãƒªãƒƒãƒ‰å†…ãŒãƒžã‚¦ã‚¹ãƒ€ã‚¦ãƒ³ã•ã‚Œã¦ã„ãªã„å ´åˆã¯å‡¦ç†ãªã—ã§çµ‚äº†
                 var $container = $grid.closest('.ui-iggrid-scrolldiv');
                 if ($(e.target).closest('.ui-iggrid-table').length === 0) {
                     return;
@@ -487,7 +487,7 @@ module nts.uk.ui.jqueryExtentions {
                     return;
                 }
 
-                // 以前のドラッグ範囲の選択を一旦解除する
+                // ä»¥å‰ã®ãƒ‰ãƒ©ãƒƒã‚°ç¯„å›²ã®é¸æŠžã‚’ä¸€æ—¦è§£é™¤ã™ã‚‹
                 // TODO: probably this code has problem of perfomance when select many rows
                 // should process only "differences" instead of "all"
                 for (var i = 0, i_len = dragSelectRange.length; i < i_len; i++) {

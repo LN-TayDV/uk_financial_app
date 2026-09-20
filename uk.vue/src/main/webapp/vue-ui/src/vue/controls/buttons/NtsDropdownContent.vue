@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-/** dropdown-content  Emục dropdown functional v-button.ts */
+/** dropdown-content â€Emá»¥c dropdown functional v-button.ts */
 import {resolveI18nKey} from '../../composables/useI18n';
 
 defineOptions({name: 'NtsDropdownContent'});

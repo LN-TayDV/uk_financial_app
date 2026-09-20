@@ -1,12 +1,12 @@
 /**
- * MVVM runtime — public barrel (nội bộ screen-runtime).
- * Consumer nên import từ `@common/screen` (index.ts).
+ * MVVM runtime â€” public barrel (ná»™i bá»™ screen-runtime).
+ * Consumer nÃªn import tá»« `@common/screen` (index.ts).
  */
 
 export type { MvvmPipelineStage, MvvmArtifacts } from './pipeline';
 export { MVVM_PIPELINE_ORDER } from './pipeline';
 
-/** Registration — @Bean metadata & registry */
+/** Registration â€” @Bean metadata & registry */
 export {
     Bean,
     defineScreenBean,
@@ -32,7 +32,7 @@ export {
 export { resolveBeanLayout } from './registration/screen-bean.resolve';
 export { resolveBeanScreenId } from './registration/resolve-bean-screen-id';
 
-/** ViewModel — ScreenModel + registry + bindings */
+/** ViewModel â€” ScreenModel + registry + bindings */
 export {
     ScreenModel,
     buildScreenLifecycle,
@@ -57,11 +57,11 @@ export {
     type RunScreenModelLifecycleOptions,
 } from './view-model/screen-model-test-harness';
 
-/** View — dynamic load index.vue */
+/** View â€” dynamic load index.vue */
 export { loadScreenVm } from './view/loaders/load-screen-vm';
 export { loadDevScreenView } from './view/loaders/load-screen-vm.dev';
 
-/** Shell — mount #app + common init */
+/** Shell â€” mount #app + common init */
 export {
     mountScreen,
     unmountScreen,

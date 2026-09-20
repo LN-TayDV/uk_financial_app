@@ -12,7 +12,7 @@ export const NTS_COLOR_PICKER_PALETTE = [
 
 import {viLocale} from '@/locale/vi';
 
-/** toBeResource�iui.ts�j ? ti?ng Vi?t */
+/** toBeResourceï¿½iui.tsï¿½j ? ti?ng Vi?t */
 export const NTS_COLOR_PICKER_I18N = {
     otherColors: viLocale.colorPicker.otherColors,
     hide: viLocale.colorPicker.hide,

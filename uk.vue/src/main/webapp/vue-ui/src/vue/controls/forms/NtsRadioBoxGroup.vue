@@ -20,9 +20,9 @@ const props = withDefaults(
         optionsValue?: string;
         direction?: 'horizontal' | 'vertical' | 'vertical-link';
         tabindex?: number | string;
-        /** ntsSwitchButton  Eswitchbox-wrappers */
+        /** ntsSwitchButton â€Eswitchbox-wrappers */
         switchbox?: boolean;
-        /** KO group / name  Ethuộc tính name input radio */
+        /** KO group / name â€Ethuá»™c tÃ­nh name input radio */
         group?: string;
         name?: string;
         error?: boolean;

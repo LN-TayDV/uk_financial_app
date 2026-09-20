@@ -15,7 +15,7 @@ describe('view-context', () => {
         resetViewContext();
     });
 
-    it('setViewContext — cập nhật rootPath', () => {
+    it('setViewContext â€” cáº­p nháº­t rootPath', () => {
         setViewContext({rootPath: '/hr/'});
         assert.equal(getViewContext().rootPath, '/hr/');
     });
@@ -27,7 +27,7 @@ describe('view-context', () => {
         assert.equal(c?.required, true);
     });
 
-    it('writeConstraints — merge theo khóa itemCode', () => {
+    it('writeConstraints â€” merge theo khÃ³a itemCode', () => {
         writeConstraints([
             {itemCode: 'X', maxLength: 5},
             {itemCode: 'Y', valueType: 'STRING'},
@@ -37,7 +37,7 @@ describe('view-context', () => {
         assert.equal(getConstraintFromContext('MISSING'), null);
     });
 
-    it('writeConstraints — FQCN + SimpleName hai khóa', () => {
+    it('writeConstraints â€” FQCN + SimpleName hai khÃ³a', () => {
         writeConstraints([
             {
                 itemCode: 'application.domain.primitive.RetirementAge',
@@ -59,7 +59,7 @@ describe('view-context', () => {
         assert.equal(bySimple?.min, 0);
     });
 
-    it('writeConstraints — thiếu simpleName thì lấy phần cuối FQCN', () => {
+    it('writeConstraints â€” thiáº¿u simpleName thÃ¬ láº¥y pháº§n cuá»‘i FQCN', () => {
         writeConstraints([
             {
                 itemCode: 'nts.arc.time.calendar.Year',
@@ -73,7 +73,7 @@ describe('view-context', () => {
         );
     });
 
-    it('writeConstraints — itemCode rỗng thì bỏ qua', () => {
+    it('writeConstraints â€” itemCode rá»—ng thÃ¬ bá» qua', () => {
         writeConstraints([{maxLength: 3} as { itemCode?: string; maxLength?: number }]);
         assert.equal(Object.keys(getViewContext().primitiveValueConstraints).length, 0);
     });

@@ -6,7 +6,7 @@ import {mountGridStack} from './integration-harness';
 import {useTGridSelection} from '../composables/useTGridSelection';
 
 describe('useTGridCellNavigation integration', () => {
-    it('Tab  — move right', () => {
+    it('Tab  â€” move right', () => {
         const stack = mountGridStack();
         const selection = useTGridSelection();
         const nav = useTGridCellNavigation(
@@ -25,7 +25,7 @@ describe('useTGridCellNavigation integration', () => {
         assert.equal(selection.lastSelected.value?.columnKey, 'name');
     });
 
-    it('Enter down  — move to next row', () => {
+    it('Enter down  â€” move to next row', () => {
         const stack = mountGridStack({enter: 'down'});
         const selection = useTGridSelection();
         const nav = useTGridCellNavigation(
@@ -44,7 +44,7 @@ describe('useTGridCellNavigation integration', () => {
         assert.equal(selection.lastSelected.value?.columnKey, 'name');
     });
 
-    it('ArrowRight  — next column', () => {
+    it('ArrowRight  â€” next column', () => {
         const stack = mountGridStack();
         const selection = useTGridSelection();
         const nav = useTGridCellNavigation(
@@ -62,7 +62,7 @@ describe('useTGridCellNavigation integration', () => {
         assert.equal(selection.lastSelected.value?.columnKey, 'dept');
     });
 
-    it('directEnter  — toggle direction', () => {
+    it('directEnter  â€” toggle direction', () => {
         const stack = mountGridStack();
         const selection = useTGridSelection();
         const nav = useTGridCellNavigation(

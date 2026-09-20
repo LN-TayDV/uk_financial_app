@@ -1,6 +1,6 @@
 /**
- * Model chung cho Global Notification Widget — mọi module publish qua cùng một shape,
- * không tự vẽ badge/banner riêng cho các cảnh báo cross-module.
+ * Model chung cho Global Notification Widget â€” má»i module publish qua cÃ¹ng má»™t shape,
+ * khÃ´ng tá»± váº½ badge/banner riÃªng cho cÃ¡c cáº£nh bÃ¡o cross-module.
  */
 
 export type NotificationSeverity = 'CRITICAL' | 'ERROR' | 'WARNING' | 'INFO' | 'SUCCESS';
@@ -33,8 +33,8 @@ export interface UkNotification {
     metadata?: Record<string, unknown>;
 }
 
-/** Input cho publishNotification — id/timestamp/read/resolved do store tự quản lý */
+/** Input cho publishNotification â€” id/timestamp/read/resolved do store tá»± quáº£n lÃ½ */
 export type UkNotificationInput = Omit<UkNotification, 'id' | 'timestamp' | 'read' | 'resolved'> & {
-    /** Khoá định danh logic (vd: bankId, partnerId) — ghép với `code` để chống trùng lặp mỗi lần render */
+    /** KhoÃ¡ Ä‘á»‹nh danh logic (vd: bankId, partnerId) â€” ghÃ©p vá»›i `code` Ä‘á»ƒ chá»‘ng trÃ¹ng láº·p má»—i láº§n render */
     key?: string;
 };

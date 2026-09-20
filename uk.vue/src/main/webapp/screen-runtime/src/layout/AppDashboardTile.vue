@@ -1,13 +1,13 @@
 <script lang="ts" setup>
 /**
- * Dashboard cell — use inside AppDashboardLayout grid
+ * Dashboard cell â€” use inside AppDashboardLayout grid
  */
 defineOptions({name: 'AppDashboardTile'});
 
 withDefaults(
     defineProps<{
       title?: string;
-      /** Column span (1–6) */
+      /** Column span (1â€“6) */
       span?: number;
       /** Row span */
       rowSpan?: number;

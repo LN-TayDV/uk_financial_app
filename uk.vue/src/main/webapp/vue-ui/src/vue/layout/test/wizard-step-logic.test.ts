@@ -11,8 +11,8 @@ import {
 describe('wizard-step-logic', () => {
     it('stepContentSelector / stepSidebarLabel', () => {
         assert.equal(stepContentSelector('.step-a'), '.step-a');
-        assert.equal(stepContentSelector({content: '.x', label: 'Bước 1'}), '.x');
-        assert.equal(stepSidebarLabel({content: '.x', label: 'Bước 1'}), 'Bước 1');
+        assert.equal(stepContentSelector({content: '.x', label: 'BÆ°á»›c 1'}), '.x');
+        assert.equal(stepSidebarLabel({content: '.x', label: 'BÆ°á»›c 1'}), 'BÆ°á»›c 1');
         assert.equal(stepSidebarLabel('.only'), '');
     });
 

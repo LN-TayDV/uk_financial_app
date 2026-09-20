@@ -20,12 +20,12 @@ describe('grid-list-logic', () => {
         {code: 'B', name: 'Beta'},
     ];
 
-    it('withTextLimitedClass — thêm text-limited trừ cột đặc biệt', () => {
+    it('withTextLimitedClass â€” thÃªm text-limited trá»« cá»™t Ä‘áº·c biá»‡t', () => {
         assert.equal(withTextLimitedClass('nts-column'), 'nts-column text-limited');
         assert.equal(withTextLimitedClass('ui-iggrid-rowselector'), 'ui-iggrid-rowselector');
     });
 
-    it('normalizeGridListColumns — suy cột từ dataSource', () => {
+    it('normalizeGridListColumns â€” suy cá»™t tá»« dataSource', () => {
         const cols = normalizeGridListColumns(undefined, rows);
         assert.equal(cols.length, 2);
         assert.equal(cols[0].key, 'code');
@@ -42,13 +42,13 @@ describe('grid-list-logic', () => {
         assert.equal(fillsShellWidth(300, false), true);
     });
 
-    it('isRowSelected — đơn và nhiều', () => {
+    it('isRowSelected â€” Ä‘Æ¡n vÃ  nhiá»u', () => {
         assert.equal(isRowSelected(rows[0], 'code', false, 'A'), true);
         assert.equal(isRowSelected(rows[0], 'code', true, ['B']), false);
         assert.equal(isRowSelected(rows[0], 'code', true, ['A', 'B']), true);
     });
 
-    it('toggleRowSelection — thêm/bỏ trong multiple', () => {
+    it('toggleRowSelection â€” thÃªm/bá» trong multiple', () => {
         assert.deepEqual(toggleRowSelection(rows[0], 'code', true, []), ['A']);
         assert.deepEqual(toggleRowSelection(rows[0], 'code', true, ['A']), []);
         assert.equal(toggleRowSelection(rows[1], 'code', false, 'A'), 'B');
@@ -59,7 +59,7 @@ describe('grid-list-logic', () => {
         assert.deepEqual(selectAllRowIds(rows, 'code', ['B']), ['A']);
     });
 
-    it('formatGridCellText — formatter tùy chỉnh', () => {
+    it('formatGridCellText â€” formatter tÃ¹y chá»‰nh', () => {
         const col = {
             key: 'name',
             formatter: (val: unknown) => `*${val}*`,

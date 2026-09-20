@@ -123,7 +123,7 @@ const isContentsAreaEl = (el: HTMLElement): boolean =>
     el.classList.contains('contents-area') ||
     el.id.startsWith('contents-area');
 
-/** uk-vue-app ? c?n chu?i #app ¨ master-wrapper ¨ master-content theo 100dvh */
+/** uk-vue-app ? c?n chu?i #app ÂÂ¨ master-wrapper ÂÂ¨ master-content theo 100dvh */
 const syncUkVueAppShellHeights = (shellCaches: {
     wrapper: { last: number };
     masterContent: { last: number };
@@ -176,8 +176,8 @@ const syncUkVueAppContentsHeight = (el: HTMLElement, cache: { last: number }): b
 };
 
 /**
- * ƒ‚[ƒ_ƒ‹’¼‘O ? Œ»İ‚Ì shell / contents ‚‚³‚ğ inline ŒÅ’è‚µ‚Ä‚©‚ç uk-vue-modal-open
- * iƒNƒŠƒbƒNŒã‚Ì ResizeObserver ÄŒvZ‚Å‰¡‚¸‚êEƒKƒ^‚Â‚«‚ªo‚é‚Ì‚ğ–h‚®j
+ * Æ’â€šÂ[Æ’_Æ’â€¹â€™Â¼â€˜O ? Å’Â»ÂÃâ€šÃŒ shell / contents Ââ€šâ€šÂ³â€šÃ° inline Å’Ã…â€™Ã¨â€šÂµâ€šÃ„â€šÂ©â€šÃ§ uk-vue-modal-open
+ * ÂiÆ’NÆ’Å Æ’bÆ’NÅ’Ã£â€šÃŒ ResizeObserver ÂÃ„Å’vÅ½Zâ€šÃ…â€°Â¡â€šÂ¸â€šÃªÂEÆ’KÆ’^â€šÃ‚â€šÂ«â€šÂªÂoâ€šÃ©â€šÃŒâ€šÃ°â€“hâ€šÂ®Âj
  */
 export function flushUkVueAppLayoutHeights(): void {
     if (!document.documentElement.classList.contains('uk-vue-app')) {
@@ -196,7 +196,7 @@ export function flushUkVueAppLayoutHeights(): void {
     }
 }
 
-/** ƒ‚[ƒ_ƒ‹’† ? one-panel ‚Ì padding ‚ğƒNƒŠƒbƒN“_‚ÅŒÅ’èilegacy 80px ã‘‚«‘Îôj */
+/** Æ’â€šÂ[Æ’_Æ’â€¹â€™â€  ? one-panel â€šÃŒ padding â€šÃ°Æ’NÆ’Å Æ’bÆ’NÅ½Å¾â€œ_â€šÃ…Å’Ã…â€™Ã¨Âilegacy 80px ÂÃ£Ââ€˜â€šÂ«â€˜ÃÂÃ´Âj */
 export function freezeUkVueAppShellPadding(): void {
     if (!document.documentElement.classList.contains('uk-vue-app')) {
         return;

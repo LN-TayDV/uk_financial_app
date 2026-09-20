@@ -1,18 +1,18 @@
 /**
- * SET/MD — entity = `id` (random PK) + `code` (mã UI zero-pad).
- * UI chỉ hiện `code` (nhãn domain); grid primaryKey / select = `id`.
+ * SET/MD â€” entity = `id` (random PK) + `code` (mÃ£ UI zero-pad).
+ * UI chá»‰ hiá»‡n `code` (nhÃ£n domain); grid primaryKey / select = `id`.
  */
 
 export const DEFAULT_BUSINESS_CODE_PAD = 5;
 
-/** PK kỹ thuật — random/UUID; không hiển thị làm mã. */
+/** PK ká»¹ thuáº­t â€” random/UUID; khÃ´ng hiá»ƒn thá»‹ lÃ m mÃ£. */
 export function newEntityId(): string {
     const c = typeof globalThis !== 'undefined' ? (globalThis as {crypto?: Crypto}).crypto : undefined;
     if (c && typeof c.randomUUID === 'function') return c.randomUUID();
     return `id-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 11)}`;
 }
 
-/** Parse phần số của mã (`00012` → 12; `KB-3` → 3). */
+/** Parse pháº§n sá»‘ cá»§a mÃ£ (`00012` â†’ 12; `KB-3` â†’ 3). */
 export function parseBusinessCodeNumber(code: string): number {
     const digits = String(code ?? '').replace(/\D/g, '');
     if (!digits) return 0;
@@ -25,7 +25,7 @@ export function formatBusinessCode(n: number, pad = DEFAULT_BUSINESS_CODE_PAD): 
     return String(safe).padStart(pad, '0');
 }
 
-/** max(code)+1 zero-pad — dùng khi Thêm trên SET master. */
+/** max(code)+1 zero-pad â€” dÃ¹ng khi ThÃªm trÃªn SET master. */
 export function nextBusinessCode(
     codes: Iterable<string>,
     pad = DEFAULT_BUSINESS_CODE_PAD,

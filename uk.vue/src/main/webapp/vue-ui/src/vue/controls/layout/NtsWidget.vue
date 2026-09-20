@@ -1,11 +1,11 @@
 <script lang="ts" setup>
 /**
- * wiget-ko-ext binding `widget`  EchềE.widget-container (nội dung do component màn hình định nghĩa)
+ * wiget-ko-ext binding `widget` â€Echá»E.widget-container (ná»™i dung do component mÃ n hÃ¬nh Ä‘á»‹nh nghÄ©a)
  *
- * Ví dụ pattern:
- * - Classic: #title hoặc prop title + <widget-content>
+ * VÃ­ dá»¥ pattern:
+ * - Classic: #title hoáº·c prop title + <widget-content>
  * - Portal cpg-*: slot header cpg-000-a + widget-content
- * - ChềEiframe: <widget-content src="..." />
+ * - Chá»Eiframe: <widget-content src="..." />
  */
 import './widget.scss';
 import NtsWidgetTitle from './NtsWidgetTitle.vue';
@@ -13,7 +13,7 @@ import NtsWidgetTitle from './NtsWidgetTitle.vue';
 defineOptions({name: 'NtsWidget', inheritAttrs: false});
 
 defineProps<{
-    /** Dùng demo/KTG đơn giản. Portal production chèn cpg-000 v.v. qua slot #title */
+    /** DÃ¹ng demo/KTG Ä‘Æ¡n giáº£n. Portal production chÃ¨n cpg-000 v.v. qua slot #title */
     title?: string;
 }>();
 </script>

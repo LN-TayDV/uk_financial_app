@@ -1,5 +1,5 @@
 /**
- * NtsTGrid  Elayout size, scroll sync, mount side effects
+ * NtsTGrid â€Elayout size, scroll sync, mount side effects
  */
 import {computed, type ComputedRef, nextTick, onMounted, ref, type Ref, watch} from 'vue';
 import {HR_OVERFLOW_HIDDEN, HR_OVERFLOW_SCROLL} from '../../style/overflow-policy';
@@ -58,7 +58,7 @@ export function useTGridShellLayout(
     const freeWidthPx = computed(() => calcPaneWidth(freeCols.value, grid));
 
     const scrollBarPx = ref(0);
-    /** free 横スクロールバ�E高さ  Efixed/free 行墁E��同期 */
+    /** free æ¨ªã‚¹ã‚¯ãƒ­ãƒ¼ãƒ«ãƒï¿½Eé«˜ã• â€Efixed/free è¡Œå¢Eï¿½ï¿½åŒæœŸ */
     const hScrollBarPx = ref(0);
 
     const freeBodyOuterPx = computed(() => freeWidthPx.value + scrollBarPx.value);
@@ -116,7 +116,7 @@ export function useTGridShellLayout(
         wrapperPaneStyle({
             top: 0,
             left: fixedWidthPx.value + (grid.hasFixed.value ? getDefaultGridDistance() : 0),
-            /* tgrid.ts createWrapper  Eheader maxWidth = column total (không + scrollWidth) */
+            /* tgrid.ts createWrapper â€Eheader maxWidth = column total (khÃ´ng + scrollWidth) */
             width: freeWidthPx.value,
             maxWidth: freeWidthPx.value,
             height: headerHeightPx.value,
@@ -132,7 +132,7 @@ export function useTGridShellLayout(
             left: 0,
             width: fixedWidthPx.value,
             height: bodyHeight.value,
-            /* tgrid.ts  Efixed: overflowX scroll + bindVertWheelvertical hidden */
+            /* tgrid.ts â€Efixed: overflowX scroll + bindVertWheelvertical hidden */
             overflowX: HR_OVERFLOW_SCROLL,
             overflowY: HR_OVERFLOW_HIDDEN,
             padRight: true,
@@ -148,7 +148,7 @@ export function useTGridShellLayout(
             width: freeBodyOuterPx.value,
             maxWidth: freeBodyOuterPx.value,
             height: bodyHeight.value,
-            /* tgrid.ts  Efree: bodyPart.overflow = "scroll" */
+            /* tgrid.ts â€Efree: bodyPart.overflow = "scroll" */
             overflow: HR_OVERFLOW_SCROLL,
             padRight: true,
             boxSizing: 'border-box',
@@ -303,7 +303,7 @@ export function useTGridShellLayout(
         syncBodyRowHeights();
     }
 
-    /** tgrid.ts  Efree overflow:scroll unchangedhorizontal scroll via syncFreeScrollX header sync */
+    /** tgrid.ts â€Efree overflow:scroll unchangedhorizontal scroll via syncFreeScrollX header sync */
     function syncFreeBodyOverflowX() {
         const el: any = freeBodyRef.value;
         if (!el) return;

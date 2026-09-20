@@ -12,29 +12,29 @@ describe('theme-variant', () => {
         delete w.window?.__ukFnThemeVariant;
     });
 
-    it('mặc định là standard', () => {
+    it('máº·c Ä‘á»‹nh lÃ  standard', () => {
         assert.equal(resolveThemeVariant(), 'standard');
     });
 
-    it('đọc __viewContext.themeVariant joobee', () => {
+    it('Ä‘á»c __viewContext.themeVariant joobee', () => {
         const w = globalThis as unknown as { window: Record<string, unknown> };
         w.window.__viewContext = {themeVariant: 'joobee'};
         assert.equal(resolveThemeVariant(), 'joobee');
     });
 
-    it('applyThemeVariant không ném lỗi với variant hợp lệ', () => {
+    it('applyThemeVariant khÃ´ng nÃ©m lá»—i vá»›i variant há»£p lá»‡', () => {
         assert.doesNotThrow(() => applyThemeVariant('standard'));
         assert.doesNotThrow(() => applyThemeVariant('joobee'));
     });
 
-    it('applyThemeVariant gắn class uk-vue-app lên html', () => {
+    it('applyThemeVariant gáº¯n class uk-vue-app lÃªn html', () => {
         applyThemeVariant('standard');
         const root = (globalThis as { document: { documentElement: HTMLElement } }).document.documentElement;
         assert.ok(root.classList.contains('uk-vue-app'));
         assert.ok(root.classList.contains('uk-fn-hr-theme'));
     });
 
-    it('applyThemeVariant gắn data-uk-app-theme=msn', () => {
+    it('applyThemeVariant gáº¯n data-uk-app-theme=msn', () => {
         applyThemeVariant('standard');
         const root = (globalThis as { document: { documentElement: HTMLElement } }).document.documentElement;
         assert.equal(root.dataset.ukAppTheme, UK_APP_THEME_NAME);

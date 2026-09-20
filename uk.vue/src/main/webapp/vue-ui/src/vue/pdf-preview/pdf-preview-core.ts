@@ -67,7 +67,7 @@ export function pdfPreviewBlockClear(): void {
     uiBlock('clear');
 }
 
-/** N?p pdf.js (tranh trung) — vendor t?i vue-ui/public/lib/generic/pdfjs (restore-vendor-libs) */
+/** N?p pdf.js (tranh trung) â€” vendor t?i vue-ui/public/lib/generic/pdfjs (restore-vendor-libs) */
 export function ensurePdfJsLib(staticPrefix = VUE_WEB_STATIC): Promise<PdfJsLib> {
     const w = window as Window & { pdfjsLib?: PdfJsLib };
     if (w.pdfjsLib) return Promise.resolve(w.pdfjsLib);
@@ -82,7 +82,7 @@ export function ensurePdfJsLib(staticPrefix = VUE_WEB_STATIC): Promise<PdfJsLib>
                 const lib = w.pdfjsLib;
                 if (!lib?.getDocument) {
                     throw new Error(
-                        '[NtsPdfPreview] pdf.js failed to load — chạy npm install trong uk.vue/src/main/webapp (restore-vendor-libs)',
+                        '[NtsPdfPreview] pdf.js failed to load â€” cháº¡y npm install trong uk.vue/src/main/webapp (restore-vendor-libs)',
                     );
                 }
                 if (lib.GlobalWorkerOptions) {
@@ -270,7 +270,7 @@ export async function renderPdfPage(
     }).promise;
 }
 
-/** Render PDF vào buffer rồi swap — giữ nội dung cũ đến khi render xong (prev/next không chớp). */
+/** Render PDF vÃ o buffer rá»“i swap â€” giá»¯ ná»™i dung cÅ© Ä‘áº¿n khi render xong (prev/next khÃ´ng chá»›p). */
 export async function renderPdfDocumentBuffered(
     pdfjsLib: PdfJsLib,
     item: PdfPreviewFileItem,

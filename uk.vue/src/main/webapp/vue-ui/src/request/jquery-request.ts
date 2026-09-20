@@ -1,7 +1,7 @@
-/** @module nts.uk.request — base.web request.ts より移植 */
+/** @module nts.uk.request â€” base.web request.ts ã‚ˆã‚Šç§»æ¤ */
 
 /* eslint-disable */
-// @ts-nocheck — レガシー移植層。段階的に ES module へ分解予定。
+// @ts-nocheck â€” ãƒ¬ã‚¬ã‚·ãƒ¼ç§»æ¤å±¤ã€‚æ®µéšŽçš„ã« ES module ã¸åˆ†è§£äºˆå®šã€‚
 
 import {
     bindLegacyRequestRuntimeGlobals,
@@ -58,7 +58,7 @@ module csrf {
 export const STORAGE_KEY_TRANSFER_DATA = "nts.uk.request.STORAGE_KEY_TRANSFER_DATA";
 export const MENU_SET_KEY = "nts.uk.session.MENU_SET";
 export const IS_FROM_MENU = LOCATOR_IS_FROM_MENU;
-/** レガシー jQuery — mobile のみ locator 未登録 */
+/** ãƒ¬ã‚¬ã‚·ãƒ¼ jQuery â€” mobile ã®ã¿ locator æœªç™»éŒ² */
 export type WebAppId = CoreWebAppId | 'mobile';
 export const WEB_APP_NAME: Record<WebAppId, string> = {
     ...CORE_WEB_APP_NAME,
@@ -174,11 +174,11 @@ export class Locator {
         const parts = relativePath.split('?')[0].split('/');
         const queryStringToAdd = QueryString.parseUrl(relativePath);
 
-        // 最後のファイル名は除外
-        // (最後がフォルダ名でしかも / で終わっていない場合は考慮しない)
+        // æœ€å¾Œã®ãƒ•ã‚¡ã‚¤ãƒ«åã¯é™¤å¤–
+        // (æœ€å¾ŒãŒãƒ•ã‚©ãƒ«ãƒ€åã§ã—ã‹ã‚‚ / ã§çµ‚ã‚ã£ã¦ã„ãªã„å ´åˆã¯è€ƒæ…®ã—ãªã„)
         stack.pop();
 
-        // relativePathの先頭が '/' の場合、それを取り除く
+        // relativePathã®å…ˆé ­ãŒ '/' ã®å ´åˆã€ãã‚Œã‚’å–ã‚Šé™¤ã
         if (parts[0] === '') {
             parts.shift();
         }
@@ -349,7 +349,7 @@ export function ajax(webAppId: WebAppId, path: string, data?: any, options?: any
                 dfd.resolve(res);
             }
         }).fail(function (jqXHR, textStatus, errorThrown) {
-            // デッドロックの場合、待機時間を少しずつ増やしながらリトライ（とりあえず10回までとする）
+            // ãƒ‡ãƒƒãƒ‰ãƒ­ãƒƒã‚¯ã®å ´åˆã€å¾…æ©Ÿæ™‚é–“ã‚’å°‘ã—ãšã¤å¢—ã‚„ã—ãªãŒã‚‰ãƒªãƒˆãƒ©ã‚¤ï¼ˆã¨ã‚Šã‚ãˆãš10å›žã¾ã§ã¨ã™ã‚‹ï¼‰
             if (jqXHR.responseJSON && jqXHR.responseJSON.deadLock === true && countRetryByDeadLock < 10) {
                 countRetryByDeadLock++;
                 setTimeout(ajaxFunc, 300 + countRetryByDeadLock * 100);

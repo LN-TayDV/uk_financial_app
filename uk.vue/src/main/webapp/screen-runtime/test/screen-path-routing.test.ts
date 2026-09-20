@@ -11,11 +11,11 @@ import {
 } from '../src/url/screen-path-routing';
 
 describe('view-path navigation', () => {
-    it('viewPathFromScreenHref — legacy pathname không có nts.uk.*.web', () => {
+    it('viewPathFromScreenHref â€” legacy pathname khÃ´ng cÃ³ nts.uk.*.web', () => {
         assert.equal(viewPathFromScreenHref('/fn/web/view/demo/001/a'), 'demo/001/a');
     });
 
-    it('navigateToViewPath — cùng fn → in-app navigator', () => {
+    it('navigateToViewPath â€” cÃ¹ng fn â†’ in-app navigator', () => {
         let called: string | null = null;
         registerInAppViewPathNavigator((path) => {
             called = path;
@@ -42,7 +42,7 @@ describe('view-path navigation', () => {
         }
     });
 
-    it('navigateToViewPath — com → fn → navigateToApp', () => {
+    it('navigateToViewPath â€” com â†’ fn â†’ navigateToApp', () => {
         let called: string | null = null;
         registerInAppViewPathNavigator((path) => {
             called = path;
@@ -86,7 +86,7 @@ describe('view-path navigation', () => {
         }
     });
 
-    it('navigateToViewPath — từ chối path không có trong ROUTING_GRAPH', () => {
+    it('navigateToViewPath â€” tá»« chá»‘i path khÃ´ng cÃ³ trong ROUTING_GRAPH', () => {
         const g = globalThis as typeof globalThis & { window?: Window };
         const prevWindow = g.window;
         g.window = {

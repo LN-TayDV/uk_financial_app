@@ -44,10 +44,10 @@ module nts.uk.time.minutesBased {
             
             export function toText(dayAttr: DayAttr) {
                 switch (dayAttr) {
-                    case DayAttr.THE_PREVIOUS_DAY: return "前日";
+                    case DayAttr.THE_PREVIOUS_DAY: return "å‰æ—¥";
                     case DayAttr.THE_PRESENT_DAY: return "";
-                    case DayAttr.THE_NEXT_DAY: return "翌日";
-                    case DayAttr.TWO_DAY_LATER: return "翌々日";
+                    case DayAttr.THE_NEXT_DAY: return "ç¿Œæ—¥";
+                    case DayAttr.TWO_DAY_LATER: return "ç¿Œã€…æ—¥";
                     default: new Error("invalid dayAttr: " + dayAttr);
                 }
             }
@@ -56,7 +56,7 @@ module nts.uk.time.minutesBased {
         
         export type ClockFormatId
             = "Clock_Short_HM"          // 5:03
-            | "ClockDay_Short_HM";      // 当日5:03
+            | "ClockDay_Short_HM";      // å½“æ—¥5:03
         
         export interface ClockMinutesBasedTime extends MinutesBasedTime<ClockMinutesBasedTime> {
             daysOffset: number;

@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-/** Tương đương icon-ko-ext ntsIcon  EURL từ static-path (SSOT /lib/...) */
+/** TÆ°Æ¡ng Ä‘Æ°Æ¡ng icon-ko-ext ntsIcon â€EURL tá»« static-path (SSOT /lib/...) */
 import {computed} from 'vue';
 import {numberedIconUrl} from '../static-path';
 
@@ -7,7 +7,7 @@ defineOptions({name: 'NtsIcon'});
 
 const props = withDefaults(
     defineProps<{
-        /** Icon sềE(no của icon-ko-ext) */
+        /** Icon sá»E(no cá»§a icon-ko-ext) */
         no?: number | string;
         width?: number | string;
         height?: number | string;

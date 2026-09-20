@@ -1,5 +1,5 @@
 /**
- * datepicker-ko-ext  ETimeValidator / min-max / label thứ
+ * datepicker-ko-ext â€ETimeValidator / min-max / label thá»©
  */
 import dayjs from 'dayjs';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
@@ -29,7 +29,7 @@ export type DatepickerErrorMessage =
     | string
     | { messageId: string; messageParams?: string[] };
 
-/** Hiển thị input — giữ dd/MM/yyyy có số 0; KO removeFromStart chỉ hợp format bắt đầu bằng năm */
+/** Hiá»ƒn thá»‹ input â€” giá»¯ dd/MM/yyyy cÃ³ sá»‘ 0; KO removeFromStart chá»‰ há»£p format báº¯t Ä‘áº§u báº±ng nÄƒm */
 export function formatDatepickerDisplayText(
     parsedValue: any,
     valueFormat: string,
@@ -53,7 +53,7 @@ export function createDatepickerValidator(ctx: DatepickerValidationContext): Tim
     });
 }
 
-/** KO change/blur  EformatPattern(newText, "", dayofWeekFormat) */
+/** KO change/blur â€EformatPattern(newText, "", dayofWeekFormat) */
 const DAY_PARSE_FORMATS: string[] = [
     'DD/MM/YYYY',
     'D/M/YYYY',
@@ -99,7 +99,7 @@ export function formatDayOfWeekLabelFromText(
     return `(${dow})`;
 }
 
-/** KO update  EformatPattern(value(), valueFormat, dayofWeekFormat) */
+/** KO update â€EformatPattern(value(), valueFormat, dayofWeekFormat) */
 export function formatDayOfWeekLabelFromValue(
     value: any,
     valueFormat: string,

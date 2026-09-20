@@ -10,7 +10,7 @@ describe('SearchBox', () => {
         {id: '3', code: 'C03', name: 'Gamma'},
     ];
 
-    it('filter — khớp một phần', () => {
+    it('filter â€” khá»›p má»™t pháº§n', () => {
         const box = new SearchBox(source, ['name', 'code']);
         const r = box.filter('Al', true);
         assert.equal(r.length, 1);
@@ -23,13 +23,13 @@ describe('SearchBox', () => {
         assert.equal(box.filter('BETA', false).length, 0);
     });
 
-    it('search — ưu tiên vị trí kế tiếp', () => {
+    it('search â€” Æ°u tiÃªn vá»‹ trÃ­ káº¿ tiáº¿p', () => {
         const box = new SearchBox(source, ['name'], undefined, 'id');
         const next = box.search('a', '1');
         assert.equal(next?.id, '2');
     });
 
-    it('setDataSource — deep clone', () => {
+    it('setDataSource â€” deep clone', () => {
         const box = new SearchBox(source, ['name']);
         const newData = JSON.parse(JSON.stringify(source)) as typeof source;
         newData[0]!.name = 'Changed';

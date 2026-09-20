@@ -35,7 +35,7 @@ function overflowEl(text = 'long text') {
 }
 
 describe('cell-overflow-tooltip core', () => {
-    it('isTextOverflowed  — width と height', () => {
+    it('isTextOverflowed  â€” width ã¨ height', () => {
         setupMinimalDom();
         const el = document.createElement('span');
         Object.defineProperty(el, 'scrollWidth', {value: 120});
@@ -58,7 +58,7 @@ describe('cell-overflow-tooltip core', () => {
         const td = document.createElement('td');
         td.className = 'nts-column text-limited';
         const span = document.createElement('span');
-        span.textContent = 'Product A  Elong truncated name';
+        span.textContent = 'Product A â€Elong truncated name';
         Object.defineProperty(span, 'scrollWidth', {value: 80, configurable: true});
         Object.defineProperty(span, 'clientWidth', {value: 80, configurable: true});
         Object.defineProperty(span, 'scrollHeight', {value: 16, configurable: true});
@@ -73,7 +73,7 @@ describe('cell-overflow-tooltip core', () => {
         assert.equal(isCellTextOverflowed(td), true);
     });
 
-    it('isCellTextOverflowed  — span また�E td のどちらかが省略なめEtrue', () => {
+    it('isCellTextOverflowed  â€” span ã¾ãŸï¿½E td ã®ã©ã¡ã‚‰ã‹ãŒçœç•¥ãªã‚Etrue', () => {
         setupMinimalDom();
         const td = document.createElement('td');
         const span = document.createElement('span');
@@ -90,7 +90,7 @@ describe('cell-overflow-tooltip core', () => {
         assert.equal(isCellTextOverflowed(td), true);
     });
 
-    it('getCellTooltipMeasureEl  — mlabel > span > td', () => {
+    it('getCellTooltipMeasureEl  â€” mlabel > span > td', () => {
         setupMinimalDom();
         const td = document.createElement('td');
         const plain = document.createElement('span');
@@ -128,7 +128,7 @@ describe('cell-overflow-tooltip core', () => {
         assert.equal(getCellTooltipMeasureEl(label), label);
     });
 
-    it('findTooltipContainerBounds  — 褁E��クラス .ui-iggrid.nts-gridlist', () => {
+    it('findTooltipContainerBounds  â€” è¤Eï¿½ï¿½ã‚¯ãƒ©ã‚¹ .ui-iggrid.nts-gridlist', () => {
         setupMinimalDom();
         const grid = document.createElement('div');
         grid.className = 'ui-iggrid nts-gridlist';
@@ -141,7 +141,7 @@ describe('cell-overflow-tooltip core', () => {
         assert.equal(bounds.right - bounds.left, 320);
     });
 
-    it('findTooltipContainerBounds  — TreeGrid .nts-treegridview', () => {
+    it('findTooltipContainerBounds  â€” TreeGrid .nts-treegridview', () => {
         setupMinimalDom();
         const host = document.createElement('div');
         host.className = 'nts-treegridview ui-igtreegrid';
@@ -155,10 +155,10 @@ describe('cell-overflow-tooltip core', () => {
     });
 });
 
-describe('resolveCellTooltipPosition  Econtainer 別', () => {
+describe('resolveCellTooltipPosition â€Econtainer åˆ¥', () => {
     const GRIDLIST_BOUNDS = ['.ui-iggrid.nts-gridlist', '.nts-gridlist', '.ui-iggrid'];
 
-    it('TGrid  — セル下端・左揁E��', () => {
+    it('TGrid  â€” ã‚»ãƒ«ä¸‹ç«¯ãƒ»å·¦æEï¿½ï¿½', () => {
         setupMinimalDom();
         const grid = document.createElement('div');
         grid.className = 'nts-tgrid';
@@ -190,7 +190,7 @@ describe('resolveCellTooltipPosition  Econtainer 別', () => {
         assert.equal(pos.minWidth, 52);
     });
 
-    it('maxWidth  — 狭ぁEcontainer は grid 幁E��合わせる', () => {
+    it('maxWidth  â€” ç‹­ãEcontainer ã¯ grid å¹Eï¿½ï¿½åˆã‚ã›ã‚‹', () => {
         setupMinimalDom();
         const grid = document.createElement('div');
         grid.className = 'nts-tgrid';
@@ -205,7 +205,7 @@ describe('resolveCellTooltipPosition  Econtainer 別', () => {
 });
 
 describe('showOverflowTooltipIfNeeded', () => {
-    it('省略時�Eみ showAt を呼ぶ', () => {
+    it('çœç•¥æ™‚ï¿½Eã¿ showAt ã‚’å‘¼ã¶', () => {
         setupMinimalDom();
         const td = document.createElement('td');
         const span = overflowEl('truncated label');
@@ -220,7 +220,7 @@ describe('showOverflowTooltipIfNeeded', () => {
         assert.equal(calls[0].anchor, td);
     });
 
-    it('非省略・空斁E���EスキチE�E', () => {
+    it('éžçœç•¥ãƒ»ç©ºæ–Eï¿½ï¿½ï¿½Eã‚¹ã‚­ãƒEï¿½E', () => {
         setupMinimalDom();
         const td = document.createElement('td');
         const span = document.createElement('span');

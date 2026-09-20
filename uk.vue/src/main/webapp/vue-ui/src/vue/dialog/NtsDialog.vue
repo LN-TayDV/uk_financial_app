@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-/** dialog-ko-ext / ntsDialogEx centerUp  Ecấu trúc jQuery UI .ui-dialog */
+/** dialog-ko-ext / ntsDialogEx centerUp â€Ecáº¥u trÃºc jQuery UI .ui-dialog */
 import {computed, nextTick, onBeforeUnmount, ref, watch} from 'vue';
 import {centerDialogElement, enableDialogDrag} from './dialog-drag';
 import {resolveOverlayBoxStyle} from './dialog-overlay-size';
@@ -13,16 +13,16 @@ const props = withDefaults(
         title?: string;
         width?: number | string;
         modal?: boolean;
-        /** Dialog lỗi (ui-dialog-error) */
+        /** Dialog lá»—i (ui-dialog-error) */
         error?: boolean;
-        /** Kéo bằng title bar (mặc định legacy jQuery UI dialog) */
+        /** KÃ©o báº±ng title bar (máº·c Ä‘á»‹nh legacy jQuery UI dialog) */
         draggable?: boolean;
-        /** Click overlay đềEđóng (mặc định: không đóng  EchềEnút rõ ràng) */
+        /** Click overlay Ä‘á»EÄ‘Ã³ng (máº·c Ä‘á»‹nh: khÃ´ng Ä‘Ã³ng â€Echá»EnÃºt rÃµ rÃ ng) */
         closeOnOverlayClick?: boolean;
-        /** Class bềEsung ui-dialog */
+        /** Class bá»Esung ui-dialog */
         dialogClass?: string;
         /**
-         * layer  ETeleport + overlay�E�既定！E         * panel  E親モーダル layer 冁E�E前面パネル�E�Error list 等！E         */
+         * layer â€ETeleport + overlayï¿½Eï¿½æ—¢å®šï¼E         * panel â€Eè¦ªãƒ¢ãƒ¼ãƒ€ãƒ« layer å†Eï¿½Eå‰é¢ãƒ‘ãƒãƒ«ï¿½Eï¿½Error list ç­‰ï¼E         */
         compose?: 'layer' | 'panel';
     }>(),
     {
@@ -72,7 +72,7 @@ const setupDialogPosition = async () => {
     const dialog = dialogRef.value as HTMLElement | null;
     if (!dialog || !props.modelValue) return;
 
-    // Ẩn trước khi layout lần đầu ổn định  Etránh nhảy chiều cao contents-area phía sau
+    // áº¨n trÆ°á»›c khi layout láº§n Ä‘áº§u á»•n Ä‘á»‹nh â€EtrÃ¡nh nháº£y chiá»u cao contents-area phÃ­a sau
     dialog.classList.add('disappear');
     clearPositionTimer();
 
@@ -120,7 +120,7 @@ onBeforeUnmount(() => {
     scheduleReleaseLayoutModalLock();
 });
 
-/** ntsDialogEx centerUp  Ecăn giữa dialog lồng / trong iframe */
+/** ntsDialogEx centerUp â€EcÄƒn giá»¯a dialog lá»“ng / trong iframe */
 function centerUp(winContainer?: { isRoot?: boolean; $dialog?: HTMLElement | null }): void {
     const dialog = (dialogRef.value?.closest("div[role='dialog']") ??
         dialogRef.value) as HTMLElement | null;

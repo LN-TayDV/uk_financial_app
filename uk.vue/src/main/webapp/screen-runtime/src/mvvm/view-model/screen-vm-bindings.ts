@@ -2,19 +2,19 @@ import { computed, isRef, unref, type ComputedRef, type Ref, type UnwrapRef } fr
 
 type WritableComputedRef<T> = ComputedRef<T> & { readonly value: T };
 
-/** Kiểu template — tự unwrap Ref trên VM */
+/** Kiá»ƒu template â€” tá»± unwrap Ref trÃªn VM */
 export type VmView<T> = {
     [K in keyof T]: T[K] extends Ref<infer V> ? V : T[K] extends (...args: infer A) => infer R ? (...args: A) => R : T[K];
 };
 
 const vmViewRaw = new WeakMap<object, object>();
 
-/** Instance gốc từ getModel() — khi script cần Ref thật */
+/** Instance gá»‘c tá»« getModel() â€” khi script cáº§n Ref tháº­t */
 export function getVmRaw<T extends object>(view: T): T {
     return (vmViewRaw.get(view) as T | undefined) ?? view;
 }
 
-/** Proxy template — v-model="vm.field" gán trực tiếp không cần .value */
+/** Proxy template â€” v-model="vm.field" gÃ¡n trá»±c tiáº¿p khÃ´ng cáº§n .value */
 export function createVmView<T extends object>(vm: T): VmView<T> {
     if (vmViewRaw.has(vm)) {
         return vm as VmView<T>;
@@ -46,8 +46,8 @@ export function createVmView<T extends object>(vm: T): VmView<T> {
 }
 
 /**
- * v-model hai chiều từ script — template dùng vm.field trực tiếp thì không cần.
- * Truyền xuống con: vmModel(vm, 'fieldName')
+ * v-model hai chiá»u tá»« script â€” template dÃ¹ng vm.field trá»±c tiáº¿p thÃ¬ khÃ´ng cáº§n.
+ * Truyá»n xuá»‘ng con: vmModel(vm, 'fieldName')
  */
 export function vmModel<T extends object, K extends keyof T>(
     vm: T,
@@ -80,7 +80,7 @@ export function vmModel<T extends object, K extends keyof T>(
     });
 }
 
-/** Unwrap Ref/computed cho prop hoặc v-if — dùng được trên proxy getModel */
+/** Unwrap Ref/computed cho prop hoáº·c v-if â€” dÃ¹ng Ä‘Æ°á»£c trÃªn proxy getModel */
 export function vmReadonly<T>(source: () => T | Ref<T> | ComputedRef<T>): ComputedRef<T> {
     return computed(() => unref(source() as Ref<T>));
 }

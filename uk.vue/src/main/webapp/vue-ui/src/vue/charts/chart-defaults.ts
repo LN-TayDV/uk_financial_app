@@ -1,8 +1,8 @@
 /**
- * Chart layout metrics — R-compose-04 (11-spatial-density-contract).
+ * Chart layout metrics â€” R-compose-04 (11-spatial-density-contract).
  *
- * ECharts は canvas 内に軸ラベル/凡例を描くため、grid inset が足りないとラベルが
- * 切れて消える。画面ごとに grid を手書きせず、この既定値から組み立てる。
+ * ECharts ã¯ canvas å†…ã«è»¸ãƒ©ãƒ™ãƒ«/å‡¡ä¾‹ã‚’æããŸã‚ã€grid inset ãŒè¶³ã‚Šãªã„ã¨ãƒ©ãƒ™ãƒ«ãŒ
+ * åˆ‡ã‚Œã¦æ¶ˆãˆã‚‹ã€‚ç”»é¢ã”ã¨ã« grid ã‚’æ‰‹æ›¸ãã›ãšã€ã“ã®æ—¢å®šå€¤ã‹ã‚‰çµ„ã¿ç«‹ã¦ã‚‹ã€‚
  */
 
 export interface ChartGridInset {
@@ -13,9 +13,9 @@ export interface ChartGridInset {
     containLabel: true;
 }
 
-/** UK desktop density — 軸ラベル 10px / 凡例 11px を前提にした余白 */
+/** UK desktop density â€” è»¸ãƒ©ãƒ™ãƒ« 10px / å‡¡ä¾‹ 11px ã‚’å‰æã«ã—ãŸä½™ç™½ */
 export const CHART_METRICS = {
-    /** grid 基本 inset（containLabel:true なので軸ラベル分は自動で追加される） */
+    /** grid åŸºæœ¬ insetï¼ˆcontainLabel:true ãªã®ã§è»¸ãƒ©ãƒ™ãƒ«åˆ†ã¯è‡ªå‹•ã§è¿½åŠ ã•ã‚Œã‚‹ï¼‰ */
     insetLeft: 8,
     insetRight: 8,
     insetTop: 24,
@@ -24,11 +24,11 @@ export const CHART_METRICS = {
     axisNameTopReserve: 40,
     axisNameSideReserve: 48,
     dualAxisNameTopReserve: 48,
-    /** 凡例を下に置くときの追加余白 */
+    /** å‡¡ä¾‹ã‚’ä¸‹ã«ç½®ãã¨ãã®è¿½åŠ ä½™ç™½ */
     legendReserve: 22,
-    /** x 軸ラベルを回転させるときの追加余白（rotate 度あたり） */
+    /** x è»¸ãƒ©ãƒ™ãƒ«ã‚’å›žè»¢ã•ã›ã‚‹ã¨ãã®è¿½åŠ ä½™ç™½ï¼ˆrotate åº¦ã‚ãŸã‚Šï¼‰ */
     rotateReservePerDeg: 0.55,
-    /** チャート pane の最小高さ — これを下回るとラベルが潰れる */
+    /** ãƒãƒ£ãƒ¼ãƒˆ pane ã®æœ€å°é«˜ã• â€” ã“ã‚Œã‚’ä¸‹å›žã‚‹ã¨ãƒ©ãƒ™ãƒ«ãŒæ½°ã‚Œã‚‹ */
     minHostHeight: 200,
     axisLabelFontSize: 10,
     legendFontSize: 11,
@@ -36,11 +36,11 @@ export const CHART_METRICS = {
 } as const;
 
 export interface ChartGridInput {
-    /** x 軸ラベルの回転角（度） */
+    /** x è»¸ãƒ©ãƒ™ãƒ«ã®å›žè»¢è§’ï¼ˆåº¦ï¼‰ */
     rotate?: number;
-    /** 下部に凡例を置くか */
+    /** ä¸‹éƒ¨ã«å‡¡ä¾‹ã‚’ç½®ãã‹ */
     legendBottom?: boolean;
-    /** 個別に上書きしたい inset */
+    /** å€‹åˆ¥ã«ä¸Šæ›¸ãã—ãŸã„ inset */
     left?: number;
     right?: number;
     top?: number;
@@ -48,8 +48,8 @@ export interface ChartGridInput {
 }
 
 /**
- * grid inset を算出する。`containLabel` は常に true（R-compose-04 必須）。
- * 回転ラベル・下部凡例の分を bottom に自動加算するので画面側で数値を持たない。
+ * grid inset ã‚’ç®—å‡ºã™ã‚‹ã€‚`containLabel` ã¯å¸¸ã« trueï¼ˆR-compose-04 å¿…é ˆï¼‰ã€‚
+ * å›žè»¢ãƒ©ãƒ™ãƒ«ãƒ»ä¸‹éƒ¨å‡¡ä¾‹ã®åˆ†ã‚’ bottom ã«è‡ªå‹•åŠ ç®—ã™ã‚‹ã®ã§ç”»é¢å´ã§æ•°å€¤ã‚’æŒãŸãªã„ã€‚
  */
 export function resolveChartGrid(input: ChartGridInput = {}): ChartGridInset {
     const rotate = Math.abs(input.rotate ?? 0);

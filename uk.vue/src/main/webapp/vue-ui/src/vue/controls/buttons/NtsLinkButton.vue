@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 /**
  * linkbutton-ko-ext / ntsLinkButton
- * KO: gắn .link-button lên element (không dùng thẻ button  Etránh base.css %btn-default)
+ * KO: gáº¯n .link-button lÃªn element (khÃ´ng dÃ¹ng tháº» button â€EtrÃ¡nh base.css %btn-default)
  */
 import {computed, useAttrs} from 'vue';
 import {isNullOrEmpty} from '../../../util/object';
@@ -11,7 +11,7 @@ defineOptions({name: 'NtsLinkButton', inheritAttrs: false});
 const props = defineProps<{
     jump?: { webId?: string; path?: string };
     action?: () => void;
-    /** function-panel v.v.  Ekhông .link-button (legacy <a class="function-item">) */
+    /** function-panel v.v. â€EkhÃ´ng .link-button (legacy <a class="function-item">) */
     plain?: boolean;
 }>();
 

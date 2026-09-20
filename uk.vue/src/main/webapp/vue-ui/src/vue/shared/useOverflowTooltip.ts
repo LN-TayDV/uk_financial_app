@@ -1,5 +1,5 @@
 /**
- * セル省略 tooltip  Eコンポ�Eネント別に resolveCell / bounds を渡ぁE */
+ * ã‚»ãƒ«çœç•¥ tooltip â€Eã‚³ãƒ³ãƒï¿½Eãƒãƒ³ãƒˆåˆ¥ã« resolveCell / bounds ã‚’æ¸¡ãE */
 import {onMounted, onUnmounted, ref, type Ref, watch} from 'vue';
 import {
     CELL_OVERFLOW_TOOLTIP_MAX_WIDTH,
@@ -11,13 +11,13 @@ import {
 import {bindOverflowTooltipDismiss, type OverflowTooltipDismissHandle,} from './overflow-tooltip-dismiss';
 
 export interface OverflowTooltipOptions {
-    /** ホバー対象セル�E�Eull なら無視！E*/
+    /** ãƒ›ãƒãƒ¼å¯¾è±¡ã‚»ãƒ«ï¿½Eï¿½Eull ãªã‚‰ç„¡è¦–ï¼E*/
     resolveCell: (target: HTMLElement) => HTMLElement | null;
-    /** チE�Eルチップを収める墁E�� */
+    /** ãƒEï¿½Eãƒ«ãƒãƒƒãƒ—ã‚’åŽã‚ã‚‹å¢Eï¿½ï¿½ */
     boundsSelectors: string[];
-    /** false のとぁEroot 委譲を使わず onCellMouseEnter めEtd に直接付丁E*/
+    /** false ã®ã¨ãEroot å§”è­²ã‚’ä½¿ã‚ãš onCellMouseEnter ã‚Etd ã«ç›´æŽ¥ä»˜ä¸E*/
     delegate?: boolean;
-    /** false で tooltip 無効�E�EnableTooltip prop�E�E*/
+    /** false ã§ tooltip ç„¡åŠ¹ï¿½Eï¿½EnableTooltip propï¿½Eï¿½E*/
     enabled?: Ref<boolean> | (() => boolean);
 }
 
@@ -106,7 +106,7 @@ export function useOverflowTooltip(rootSource: RootSource, options: OverflowTool
         hide();
     };
 
-    /** TGrid 同槁E Etd へ直接付与！EridList 等！E*/
+    /** TGrid åŒæ§Eâ€Etd ã¸ç›´æŽ¥ä»˜ä¸Žï¼EridList ç­‰ï¼E*/
     const onCellMouseEnter = (e: MouseEvent) => {
         const cell = e.currentTarget instanceof HTMLElement ? e.currentTarget : null;
         if (!cell) return;

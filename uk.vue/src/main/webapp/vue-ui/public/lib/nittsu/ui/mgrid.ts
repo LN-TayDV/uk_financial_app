@@ -7849,7 +7849,7 @@ module nts.uk.ui.mgrid {
             $container.appendChild($pageArea);
             let $recDesc = document.createElement("span");
             $recDesc.classList.add("mgrid-pagerecordlabel");
-            $recDesc.textContent = _pageSize + " レコード";
+            $recDesc.textContent = _pageSize + " ãƒ¬ã‚³ãƒ¼ãƒ‰";
             $pageArea.appendChild($recDesc);
             let $gridPaging = _prtDiv.cloneNode();
             $gridPaging.classList.add("mgrid-paging-nav");
@@ -8628,8 +8628,8 @@ module nts.uk.ui.mgrid {
         export const PICKER_PANEL = "datepicker-panel";
         export const MUTED = "muted";
         export const PICKED = "picked";
-        export const YM = "YYYY年MM月";
-        export const Y = "YYYY年";
+        export const YM = "YYYYå¹´MMæœˆ";
+        export const Y = "YYYYå¹´";
         export const WEEK_DAYS = toBeResource.weekDaysShort;
 
         const userAgent = navigator.userAgent.toLowerCase();
@@ -8913,7 +8913,7 @@ module nts.uk.ui.mgrid {
             $comboBtn.classList.add("ui-state-default");
             let $comboBtnIcon = comboDiv.cloneNode();
             $comboBtnIcon.classList.add("mcombo-buttonicon");
-            $comboBtnIcon.textContent = "▼";
+            $comboBtnIcon.textContent = "â–¼";
 //            $comboBtnIcon.classList.add("ui-icon-triangle-1-s");
 //            $comboBtnIcon.classList.add("ui-icon");
             $comboBtn.appendChild($comboBtnIcon);
@@ -9182,7 +9182,7 @@ module nts.uk.ui.mgrid {
             let $yearsPrev = li.cloneNode(), $yearsCurrent = li.cloneNode(), $yearsNext = li.cloneNode(),
                 $monthsNav, $months, $yearPrev, $yearCurrent, $yearNext;
             $yearsPrev.setAttribute("data-view", "years prev");
-            $yearsPrev.innerHTML = "‹";
+            $yearsPrev.innerHTML = "â€¹";
             $yearsPrev.addXEventListener(ssk.MOUSE_DOWN, evt => {
                 let mDate = $.data(_ramass[format], "date");
                 mDate.subtract(10, "y");
@@ -9194,7 +9194,7 @@ module nts.uk.ui.mgrid {
             $yearsCurrent.classList.add("disabled");
             $yearsNav.appendChild($yearsCurrent);
             $yearsNext.setAttribute("data-view", "years next");
-            $yearsNext.innerHTML = "›";
+            $yearsNext.innerHTML = "â€º";
             $yearsNext.addXEventListener(ssk.MOUSE_DOWN, evt => {
                 let mDate = $.data(_ramass[format], "date");
                 mDate.add(10, "y");
@@ -9249,7 +9249,7 @@ module nts.uk.ui.mgrid {
                 $monthsPick.appendChild($months);
                 $yearPrev = li.cloneNode(); $yearCurrent = li.cloneNode(); $yearNext = li.cloneNode();
                 $yearPrev.setAttribute("data-view", "year prev");
-                $yearPrev.innerHTML = "‹";
+                $yearPrev.innerHTML = "â€¹";
                 $yearPrev.addXEventListener(ssk.MOUSE_DOWN, evt => {
                     let mDate = $.data(_ramass[format], "date");
                     mDate.subtract(1, "y");
@@ -9267,7 +9267,7 @@ module nts.uk.ui.mgrid {
                 });
                 $monthsNav.appendChild($yearCurrent);
                 $yearNext.setAttribute("data-view", "year next");
-                $yearNext.innerHTML = "›";
+                $yearNext.innerHTML = "â€º";
                 $yearNext.addXEventListener(ssk.MOUSE_DOWN, evt => {
                     let mDate = $.data(_ramass[format], "date");
                     mDate.add(1, "y");
@@ -9280,7 +9280,7 @@ module nts.uk.ui.mgrid {
                 for (let i = 1; i < 13; i++) {
                     let $month = li.cloneNode();
                     $month.setAttribute("data-view", "month");
-                    $month.innerHTML = i + "月";
+                    $month.innerHTML = i + "æœˆ";
                     $month.addXEventListener(ssk.MOUSE_DOWN, evt => {
                         let value = $.data($month, "value"),
                             $input = dkn.controlType[dkn.TEXTBOX].my.querySelector("input.medit");
@@ -9326,7 +9326,7 @@ module nts.uk.ui.mgrid {
                 $daysPick.appendChild($days);
                 let $monthPrev = li.cloneNode(), $monthCurrent = li.cloneNode(), $monthNext = li.cloneNode();
                 $monthPrev.setAttribute("data-view", "month prev");
-                $monthPrev.innerHTML = "‹";
+                $monthPrev.innerHTML = "â€¹";
                 $monthPrev.addXEventListener(ssk.MOUSE_DOWN, evt => {
                     let mDate = $.data(_ramass[format], "date");
                     if (mDate) {
@@ -9343,7 +9343,7 @@ module nts.uk.ui.mgrid {
                     evt.stopPropagation();
                 });
                 $monthNext.setAttribute("data-view", "month next");
-                $monthNext.innerHTML = "›";
+                $monthNext.innerHTML = "â€º";
                 $monthNext.addXEventListener(ssk.MOUSE_DOWN, evt => {
                     let mDate = $.data(_ramass[format], "date");
                     if (mDate) {
@@ -9407,7 +9407,7 @@ module nts.uk.ui.mgrid {
                             li.setAttribute("data-view", "year picked");
                         } else li.classList.remove(PICKED);
                     });
-                    $yearsCurrent.innerHTML = begin + "年 - " + end + "年";
+                    $yearsCurrent.innerHTML = begin + "å¹´ - " + end + "å¹´";
                 } else if (board) {
                     let mDateSet = $.data(_ramass[format], "dateSet");
                     $yearCurrent.innerHTML = mDisplayDate.format(Y);
@@ -11908,11 +11908,11 @@ module nts.uk.ui.mgrid {
                     <li class="mgrid-page-button ui-state-default ui-state-active" m-bind="text: name, css: { ui-state-active: selected }, click: $c.goToPage"></li>
                 </ul>
                 <ul class="mgrid-page-buttonlist" m-bind="if: !cType">
-                    <span class="mgrid-pagecombolabel">ページ</span>
+                    <span class="mgrid-pagecombolabel">ãƒšãƒ¼ã‚¸</span>
                     <div class="mcombo-wrapper" style="width: 70px;" m-bind="with: combo">
                         <div class="mcombo ui-state-default" m-bind="css: { mcombo-state-active: opened }">
                             <div class="mcombo-button ui-state-default" m-bind="click: $c.toggleList">
-                                <div class="mcombo-buttonicon">▼</div>
+                                <div class="mcombo-buttonicon">â–¼</div>
                             </div>
                             <div class="mcombo-value">
                                 <div class="mcombo-item">

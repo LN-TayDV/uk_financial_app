@@ -3,7 +3,7 @@ import type { Plugin } from 'vite';
 
 const require = createRequire(import.meta.url);
 
-/** index.vue — tự động inject getModel / vmModel / vmReadonly / i18n + component registry (dev / Vite build) */
+/** index.vue â€” tá»± Ä‘á»™ng inject getModel / vmModel / vmReadonly / i18n + component registry (dev / Vite build) */
 export function createScreenViewImportPlugin(): Plugin {
     return {
         name: 'screen-view-import',
@@ -13,7 +13,7 @@ export function createScreenViewImportPlugin(): Plugin {
             if (!/\/view\/.+\/index\.vue$/.test(cleanId.replace(/\\/g, '/'))) {
                 return null;
             }
-            // Lazy require — không load fs/registry lúc Vite đọc config (ESM bundle)
+            // Lazy require â€” khÃ´ng load fs/registry lÃºc Vite Ä‘á»c config (ESM bundle)
             const { injectScreenViewImports } = require('./screen-view-import.cjs') as {
                 injectScreenViewImports: (source: string, filePath?: string) => string;
             };

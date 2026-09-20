@@ -1,11 +1,11 @@
 /**
- * Định dạng ngày/giờ cơ bản — chuẩn hiển thị vi-VN (dd/MM/yyyy, thứ tiếng Việt)
+ * Äá»‹nh dáº¡ng ngÃ y/giá» cÆ¡ báº£n â€” chuáº©n hiá»ƒn thá»‹ vi-VN (dd/MM/yyyy, thá»© tiáº¿ng Viá»‡t)
  */
 import * as text from '../text/string-ops';
 import * as ntsNumber from '../number';
 import {viLocale} from '../locale/vi';
 
-/** Thứ trong tuần — dùng cho dateWeek / dateWeekFull (vi-VN) */
+/** Thá»© trong tuáº§n â€” dÃ¹ng cho dateWeek / dateWeekFull (vi-VN) */
 export function formatWeekday(date: Date, style: 'short' | 'full'): string {
     const idx = date.getDay();
     const names = style === 'full' ? viLocale.time.weekdaysFull : viLocale.time.weekdaysShort;
@@ -45,14 +45,14 @@ export function formatDate(date: Date, format?: string): string {
     return fmt;
 }
 
-/** Hiển thị tháng/năm — MM/yyyy (chuẩn VN) */
+/** Hiá»ƒn thá»‹ thÃ¡ng/nÄƒm â€” MM/yyyy (chuáº©n VN) */
 export function formatYearMonth(yearMonth: number): string {
     return viLocale.time.formatYearMonthNumeric(yearMonth);
 }
 
 /**
- * Ánh xạ format logic → dayjs.
- * `date` / `yyyy/mm/dd` = giá trị lưu API; `dd/mm/yyyy` = hiển thị người Việt.
+ * Ãnh xáº¡ format logic â†’ dayjs.
+ * `date` / `yyyy/mm/dd` = giÃ¡ trá»‹ lÆ°u API; `dd/mm/yyyy` = hiá»ƒn thá»‹ ngÆ°á»i Viá»‡t.
  */
 export function getISOFormat(format?: string): string {
     const f = format ?? 'ISO';
@@ -67,11 +67,11 @@ export function getISOFormat(format?: string): string {
     if (lower === 'time') return 'HH:mm';
     if (lower === 'datetime') return viLocale.time.displayDateTime;
     if (lower === 'yyyy') return 'YYYY';
-    // Chuẩn hóa Y; giữ d/dd cho dateWeek
+    // Chuáº©n hÃ³a Y; giá»¯ d/dd cho dateWeek
     return f.replace(/y/g, 'Y');
 }
 
-/** Bề mặt global công khai (window.nts.uk — được registerNtsUkGlobals tham chiếu. Không được xóa) */
+/** Bá» máº·t global cÃ´ng khai (window.nts.uk â€” Ä‘Æ°á»£c registerNtsUkGlobals tham chiáº¿u. KhÃ´ng Ä‘Æ°á»£c xÃ³a) */
 export const common_time_format_basic = {
     formatDate,
     formatSeconds,

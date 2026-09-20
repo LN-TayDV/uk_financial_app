@@ -36,14 +36,14 @@ const updatePanelPosition = async () => {
     const btn = btnRef.value;
     if (!btn) return;
     const rect = btn.getBoundingClientRect();
-    // KO: jQuery position my left top / at left bottom (tọa đềEdocument)
+    // KO: jQuery position my left top / at left bottom (tá»a Ä‘á»Edocument)
     panelPos.value = {
         top: rect.bottom + window.scrollY,
         left: rect.left + window.scrollX,
     };
 };
 
-/** KO: click hiển thềEpanel (không phải toggle) */
+/** KO: click hiá»ƒn thá»Epanel (khÃ´ng pháº£i toggle) */
 const onClick = async () => {
     if (!props.enable) return;
     open.value = true;

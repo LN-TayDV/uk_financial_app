@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Tiện ích object/mảng (không phụ thuộc jQuery)
  * @module util/object
  */

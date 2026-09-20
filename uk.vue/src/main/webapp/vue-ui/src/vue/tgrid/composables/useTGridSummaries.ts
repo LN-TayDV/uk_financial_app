@@ -28,7 +28,7 @@ export function formatMinutesAsTime(totalMinutes: number): string {
     return `${sign}${h}:${String(m).padStart(2, '0')}`;
 }
 
-/** �����֐� ? �\���s���� summary �l���Z�o�itgrid.ts Summaries feature �����j */
+/** ï¿½ï¿½ï¿½ï¿½ï¿½Öï¿½ ? ï¿½\ï¿½ï¿½ï¿½sï¿½ï¿½ï¿½ï¿½ summary ï¿½lï¿½ï¿½ï¿½Zï¿½oï¿½itgrid.ts Summaries feature ï¿½ï¿½ï¿½ï¿½ï¿½j */
 export function computeSummariesFromRows(
     settings: SummaryColumnSetting[],
     rows: Record<string, unknown>[],
@@ -62,7 +62,7 @@ export function useTGridSummaries(
     dataSource: TGridDataSourceApi,
     paging: TGridPagingApi,
     columns: { activeFlatColumns: { value: TGridColumn[] } },
-    /** useTGrid pipelineData ? removeRow / filter ��� summary ��Ǐ] */
+    /** useTGrid pipelineData ? removeRow / filter ï¿½ï¿½ï¿½ summary ï¿½ï¿½Ç] */
     pipelineData?: { value: Record<string, unknown>[] },
 ) {
     function computeSummaries(_cols: TGridColumn[]): Record<string, string | number> {
@@ -74,7 +74,7 @@ export function useTGridSummaries(
     }
 
     const summaryValues = computed(() => {
-        // �� tgrid �̕s��΍� ? �����I�ˑ��ŃZ���ҏW�E�s�ǉ��폜�Efilter�Epage �ؑւ�ǐ�
+        // ï¿½ï¿½ tgrid ï¿½Ì•sï¿½ï‡ï¿½Îï¿½ ? ï¿½ï¿½ï¿½ï¿½ï¿½Iï¿½Ë‘ï¿½ï¿½ÅƒZï¿½ï¿½ï¿½ÒWï¿½Eï¿½sï¿½Ç‰ï¿½ï¿½íœï¿½Efilterï¿½Epage ï¿½Ø‘Ö‚ï¿½Çï¿½
         void dataSource.dirties.value;
         void dataSource.insertions.value;
         void dataSource.hiddenRowIds.value;

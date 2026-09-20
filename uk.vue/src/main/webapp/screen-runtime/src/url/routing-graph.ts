@@ -1,7 +1,7 @@
 /**
- * Routing graph — internal Map O(1) từ sync catalog.
+ * Routing graph â€” internal Map O(1) tá»« sync catalog.
  *
- * Runtime code: dùng `screen-routing-catalog.ts` (Singleton API) — không import file này trực tiếp.
+ * Runtime code: dÃ¹ng `screen-routing-catalog.ts` (Singleton API) â€” khÃ´ng import file nÃ y trá»±c tiáº¿p.
  */
 import type { WebAppId } from './view-routing';
 import {
@@ -70,7 +70,7 @@ export function requireNavigableViewPath(viewPath: string): RoutingGraphEntry {
     const entry = requireRoutingByPath(viewPath);
     if (!entry.navigable) {
         throw new Error(
-            `[routing] "${entry.path}" is registerOnly (modal) — use loadScreenVm / ntsModal, not URL navigation`,
+            `[routing] "${entry.path}" is registerOnly (modal) â€” use loadScreenVm / ntsModal, not URL navigation`,
         );
     }
     return entry;
@@ -140,7 +140,7 @@ export function requireRoutingByProgramId(programId: string): RoutingGraphEntry 
     return entry;
 }
 
-/** programPath (/view/...) → view path — ví dụ demo/001/a */
+/** programPath (/view/...) â†’ view path â€” vÃ­ dá»¥ demo/001/a */
 export function resolveViewPathFromProgramPath(programPath: string): string | undefined {
     const entry = resolveRoutingByProgramPath(programPath);
     if (entry) {

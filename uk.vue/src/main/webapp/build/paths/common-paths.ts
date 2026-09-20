@@ -5,15 +5,15 @@ import type { Alias } from 'vite';
 
 /**
  * ??nh ngh?a ???ng d?n t?p trung cho monorepo `common/`.
- * Single source of truth cho Vite aliases, TypeScript paths v� build output.
+ * Single source of truth cho Vite aliases, TypeScript paths vï¿½ build output.
  */
 const configDir = dirname(fileURLToPath(import.meta.url));
 const commonRoot = resolve(configDir, '../..');
 
 /**
- * C?u tr�c `common/`:
+ * C?u trï¿½c `common/`:
  * - vue-ui ? component Vue (`nts.uk.vue.web`)
- * - screen-runtime ? runtime m�n h�nh (`@common/screen`)
+ * - screen-runtime ? runtime mï¿½n hï¿½nh (`@common/screen`)
  * - build/ ? plugins, build, engine, tools
  */
 export const COMMON_PATHS = {
@@ -41,7 +41,7 @@ export const COMMON_PATHS = {
 
 export type ViteAliasMap = Record<string, string>;
 
-/** Vite resolve — ưu tiên .ts trước .js (tránh file CJS cũ trong vue-ui/src che source TS) */
+/** Vite resolve â€” Æ°u tiÃªn .ts trÆ°á»›c .js (trÃ¡nh file CJS cÅ© trong vue-ui/src che source TS) */
 export const VITE_RESOLVE_EXTENSIONS = [
     '.ts',
     '.tsx',
@@ -87,13 +87,13 @@ export function moduleDistDir(modulePath: string): string {
     return resolve(COMMON_PATHS.screenPackageRoot, 'dist', modulePath.replace(/\\/g, '/'));
 }
 
-/** HTML entry tạm Vite: `screen-runtime/.generated/{module-key}` */
+/** HTML entry táº¡m Vite: `screen-runtime/.generated/{module-key}` */
 export function moduleGeneratedDir(modulePath: string): string {
     const key = modulePath.replace(/\\/g, '/').replace(/\//g, '-');
     return resolve(COMMON_PATHS.screenPackageRoot, '.generated', key);
 }
 
-/** HTML entry trên hub (không qua webapp/common junction) */
+/** HTML entry trÃªn hub (khÃ´ng qua webapp/common junction) */
 export function generatedHtmlEntry(modulePath: string, screenId: string): string {
     return resolve(moduleGeneratedDir(modulePath), screenId, 'index.html');
 }
@@ -104,8 +104,8 @@ export function createViteAliasesForProdBuild(viewScreenAliases: Alias[] = []): 
 
 /**
  * Dev aliases.
- * Mặc định: JS → common.bundle.js (RAW qua serve-prebuilt-common-plugin).
- * UK_VITE_SOURCE_PLATFORM=1: map source để HMR platform (cold load chậm — chấp nhận).
+ * Máº·c Ä‘á»‹nh: JS â†’ common.bundle.js (RAW qua serve-prebuilt-common-plugin).
+ * UK_VITE_SOURCE_PLATFORM=1: map source Ä‘á»ƒ HMR platform (cold load cháº­m â€” cháº¥p nháº­n).
  */
 export function createViteAliasesForDev(viewScreenAliases: Alias[] = []): Alias[] {
     const { screenPackageRoot, uiEntry, commonBundleCss } = COMMON_PATHS;
@@ -118,11 +118,11 @@ export function createViteAliasesForDev(viewScreenAliases: Alias[] = []): Alias[
             ...viteCoreAliases(viewScreenAliases),
         ];
     }
-    // RAW qua serve-prebuilt-common-plugin — alias phải trỏ ĐÚNG public URL (không phải path
-    // tuyệt đối trên đĩa), nếu không Vite sẽ tự rewrite sang /@fs/<path> cho các module nó tự
-    // transform (.vue/.ts), khác URL mà <script src="/common/...">/import map trình duyệt dùng
-    // → 2 URL khác nhau = 2 instance ES module riêng biệt = 2 bản screenBeanRegistry tách rời
-    // (bean đăng ký ở bản này, lookup ở bản kia → "Bean screenId ... is not registered").
+    // RAW qua serve-prebuilt-common-plugin â€” alias pháº£i trá» ÄÃšNG public URL (khÃ´ng pháº£i path
+    // tuyá»‡t Ä‘á»‘i trÃªn Ä‘Ä©a), náº¿u khÃ´ng Vite sáº½ tá»± rewrite sang /@fs/<path> cho cÃ¡c module nÃ³ tá»±
+    // transform (.vue/.ts), khÃ¡c URL mÃ  <script src="/common/...">/import map trÃ¬nh duyá»‡t dÃ¹ng
+    // â†’ 2 URL khÃ¡c nhau = 2 instance ES module riÃªng biá»‡t = 2 báº£n screenBeanRegistry tÃ¡ch rá»i
+    // (bean Ä‘Äƒng kÃ½ á»Ÿ báº£n nÃ y, lookup á»Ÿ báº£n kia â†’ "Bean screenId ... is not registered").
     return [
         { find: 'nts.uk.vue.web/style.css', replacement: '/common/screen-runtime/dist-runtime/common.bundle.css' },
         { find: 'nts.uk.vue.web', replacement: '/common/screen-runtime/dist-runtime/common.bundle.js' },

@@ -1,4 +1,4 @@
-﻿<script lang="ts" setup>
+<script lang="ts" setup>
 /**
  * Metric card — use inside AppMetricStripLayout
  */

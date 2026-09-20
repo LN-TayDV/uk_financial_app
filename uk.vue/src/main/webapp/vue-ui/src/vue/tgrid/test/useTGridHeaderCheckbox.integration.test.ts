@@ -5,7 +5,7 @@ import {mountGridStack} from './integration-harness';
 import {useTGridHeaderCheckbox} from '../composables/useTGridHeaderCheckbox';
 
 describe('useTGridHeaderCheckbox integration', () => {
-    it('initAllChecks  — aggregate checkbox column', () => {
+    it('initAllChecks  â€” aggregate checkbox column', () => {
         const stack = mountGridStack({
             columns: [
                 {key: 'id'},
@@ -23,7 +23,7 @@ describe('useTGridHeaderCheckbox integration', () => {
         assert.equal(hdr.isHeaderChecked('done'), false);
     });
 
-    it('onCheckboxCellChange  — update select-all state', () => {
+    it('onCheckboxCellChange  â€” update select-all state', () => {
         const stack = mountGridStack({
             columns: [{key: 'id'}, {key: 'done', checkbox: true}],
             dataSource: [
@@ -38,7 +38,7 @@ describe('useTGridHeaderCheckbox integration', () => {
         assert.equal(hdr.isHeaderChecked('done'), false);
     });
 
-    it('syncAllCheck  — header bulk check', () => {
+    it('syncAllCheck  â€” header bulk check', () => {
         const stack = mountGridStack({
             columns: [{key: 'id'}, {key: 'done', checkbox: true}],
             dataSource: [{id: '1', done: false}, {id: '2', done: false}],

@@ -647,7 +647,7 @@ module nts.uk.ui.viewmodel {
 		}
 	});
 
-	// Hàm blockui được wrapper lại để gọi cho thống nhất
+	// HÃ m blockui Ä‘Æ°á»£c wrapper láº¡i Ä‘á»ƒ gá»i cho thá»‘ng nháº¥t
 	BaseViewModel.prototype.$blockui = function $blockui(act: 'show' | 'hide' | 'clear' | 'invisible' | 'grayout' | 'grayoutView' | 'invisibleView' | 'clearView' | 'invisibleElement' | 'clearElement') {
 		const vm = this;
 
@@ -757,20 +757,20 @@ module nts.uk.ui.viewmodel {
 
 		return $.Deferred()
 			.resolve(true)
-			/** Nếu có lỗi thì trả về false, không thì true */
+			/** Náº¿u cÃ³ lá»—i thÃ¬ tráº£ vá» false, khÃ´ng thÃ¬ true */
 			.then(() => !$('.nts-input').ntsError('hasError'));;
 	};
 
-	// Hàm validate được wrapper lại để có thể thực hiện promisse
+	// HÃ m validate Ä‘Æ°á»£c wrapper láº¡i Ä‘á»ƒ cÃ³ thá»ƒ thá»±c hiá»‡n promisse
 	const $validate = function $validate(act: string[]) {
 		const args: string[] = Array.prototype.slice.apply(arguments);
 
 		if (args.length === 0) {
 			return $.Deferred()
 				.resolve(true)
-				/** Gọi xử lý validate của kiban */
+				/** Gá»i xá»­ lÃ½ validate cá»§a kiban */
 				.then(() => $('.nts-input').trigger("validate"))
-				/** Nếu có lỗi thì trả về false, không thì true */
+				/** Náº¿u cÃ³ lá»—i thÃ¬ tráº£ vá» false, khÃ´ng thÃ¬ true */
 				.then(() => !$('.nts-input').ntsError('hasError'));
 		} else if (args.length === 1) {
 			let selectors = '';
@@ -783,18 +783,18 @@ module nts.uk.ui.viewmodel {
 
 			return $.Deferred()
 				.resolve(true)
-				/** Gọi xử lý validate của kiban */
+				/** Gá»i xá»­ lÃ½ validate cá»§a kiban */
 				.then(() => $(selectors).trigger("validate"))
-				/** Nếu có lỗi thì trả về false, không thì true */
+				/** Náº¿u cÃ³ lá»—i thÃ¬ tráº£ vá» false, khÃ´ng thÃ¬ true */
 				.then(() => !$(selectors).ntsError('hasError'));
 		} else {
 			let selectors = args.join(', ');
 
 			return $.Deferred()
 				.resolve(true)
-				/** Gọi xử lý validate của kiban */
+				/** Gá»i xá»­ lÃ½ validate cá»§a kiban */
 				.then(() => $(selectors).trigger("validate"))
-				/** Nếu có lỗi thì trả về false, không thì true */
+				/** Náº¿u cÃ³ lá»—i thÃ¬ tráº£ vá» false, khÃ´ng thÃ¬ true */
 				.then(() => !$(selectors).ntsError('hasError'));
 		}
 	};

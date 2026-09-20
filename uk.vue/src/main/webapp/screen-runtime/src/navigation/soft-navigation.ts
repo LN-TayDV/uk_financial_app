@@ -1,7 +1,7 @@
 /**
- * Soft navigation — chuyển màn không reload common.bundle / không destroy App Shell.
+ * Soft navigation â€” chuyá»ƒn mÃ n khÃ´ng reload common.bundle / khÃ´ng destroy App Shell.
  *
- * Phase C: teardown modal only → load chunk → mountScreen (swap ScreenOutlet).
+ * Phase C: teardown modal only â†’ load chunk â†’ mountScreen (swap ScreenOutlet).
  */
 import { getOrLoadScreenScript, ensureScreenStylesOnce } from '../mvvm/assets/screen-cache';
 import { getScreenAssetEntry, prefetchScreenAssetsForPath } from '../mvvm/assets/screen-asset-manifest';
@@ -31,7 +31,7 @@ export type SoftNavigateOptions = {
     fallbackHardNav?: boolean;
 };
 
-/** common.bundle builds with DEV=false — Vite gateway still needs SFC loaders via hub */
+/** common.bundle builds with DEV=false â€” Vite gateway still needs SFC loaders via hub */
 const isDev = typeof import.meta !== 'undefined' && !!import.meta.env?.DEV;
 function useDevScreenLoaders(): boolean {
     return isDev || isViteScreenHub();
@@ -49,7 +49,7 @@ export function isSoftNavigationEnabled(): boolean {
     return softNavEnabled;
 }
 
-/** Có thể soft nav — platform đã init và màn đang mount trên #app */
+/** CÃ³ thá»ƒ soft nav â€” platform Ä‘Ã£ init vÃ  mÃ n Ä‘ang mount trÃªn #app */
 export function canSoftNavigate(): boolean {
     if (typeof window === 'undefined' || !softNavEnabled) {
         return false;
@@ -60,14 +60,14 @@ export function canSoftNavigate(): boolean {
     return isCommonInitialized() && isScreenMounted();
 }
 
-/** [Teardown] đóng modal + clear lỗi — KHÔNG unmount App Shell (Phase C).
- *  Destroy VM cũ xảy ra khi mountScreen() bump ScreenOutlet key. */
+/** [Teardown] Ä‘Ã³ng modal + clear lá»—i â€” KHÃ”NG unmount App Shell (Phase C).
+ *  Destroy VM cÅ© xáº£y ra khi mountScreen() bump ScreenOutlet key. */
 async function teardownCurrentScreen(): Promise<void> {
     closeScreenModal();
     resetModalErrorsScope();
 }
 
-/** Prod — load chunk; trả module (có thể có mountScreen từ prod-entry mới). */
+/** Prod â€” load chunk; tráº£ module (cÃ³ thá»ƒ cÃ³ mountScreen tá»« prod-entry má»›i). */
 async function loadProdMainChunk(viewPath: string): Promise<{ mountScreen?: () => Promise<unknown> }> {
     const entry = await getScreenAssetEntry(viewPath);
     if (!entry) {
@@ -84,7 +84,7 @@ async function loadProdMainChunk(viewPath: string): Promise<{ mountScreen?: () =
     return (mod ?? {}) as { mountScreen?: () => Promise<unknown> };
 }
 
-/** Prod main chunk (`*.prod-entry`) — ưu tiên mountScreen(); fallback chờ side-effect (chunk cũ). */
+/** Prod main chunk (`*.prod-entry`) â€” Æ°u tiÃªn mountScreen(); fallback chá» side-effect (chunk cÅ©). */
 async function waitForProdMainMount(viewPath: string, timeoutMs = 8000): Promise<void> {
     const deadline = Date.now() + timeoutMs;
     while (Date.now() < deadline) {
@@ -99,10 +99,10 @@ async function waitForProdMainMount(viewPath: string, timeoutMs = 8000): Promise
 }
 
 /**
- * Mount màn chính.
+ * Mount mÃ n chÃ­nh.
  * - Dev / Vite hub: load index.vue qua loadScreenVm + mountScreenView.
- * - Prod WAR: gọi `mountScreen()` từ chunk (hoặc chờ auto-mount chunk cũ).
- *   Không dùng loadScreenVm — API đó chỉ cho registerOnly / ntsModal (trừ Vite hub).
+ * - Prod WAR: gá»i `mountScreen()` tá»« chunk (hoáº·c chá» auto-mount chunk cÅ©).
+ *   KhÃ´ng dÃ¹ng loadScreenVm â€” API Ä‘Ã³ chá»‰ cho registerOnly / ntsModal (trá»« Vite hub).
  */
 async function mountRegisteredScreen(viewPath: string): Promise<void> {
     const route = screenRoutingCatalog.requireNavigable(viewPath);
@@ -177,7 +177,7 @@ export async function navigateToViewPathSoft(
             screenPerfMark('soft-nav:end');
             return true;
         } catch (error) {
-            console.warn('[soft-nav] failed — fallback to full reload', error);
+            console.warn('[soft-nav] failed â€” fallback to full reload', error);
             if (options.fallbackHardNav !== false) {
                 window.location.assign(viewScreenUrl(normalized));
             }
@@ -194,7 +194,7 @@ function hardNavigateToViewPath(viewPath: string): void {
     window.location.assign(viewScreenUrl(normalizeViewPath(viewPath)));
 }
 
-/** Soft nav nếu được; không thì full reload */
+/** Soft nav náº¿u Ä‘Æ°á»£c; khÃ´ng thÃ¬ full reload */
 export function navigateToViewPathWithCache(viewPath: string): void {
     const normalized = normalizeViewPath(viewPath);
     if (!normalized || typeof window === 'undefined' || isCurrentViewPath(normalized)) {
@@ -238,7 +238,7 @@ function viewPathFromLink(event: MouseEvent): string | null {
     }
 }
 
-/** Gắn handler navigate + intercept link nội bộ + popstate */
+/** Gáº¯n handler navigate + intercept link ná»™i bá»™ + popstate */
 export function wireSoftNavigation(): void {
     if (typeof window === 'undefined' || handlersInstalled) {
         return;

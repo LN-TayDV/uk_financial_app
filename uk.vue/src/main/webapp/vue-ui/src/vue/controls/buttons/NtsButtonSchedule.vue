@@ -43,7 +43,7 @@ const iconName = computed(() => {
     });
 });
 
-/** KO: không có text ↁE.icon */
+/** KO: khÃ´ng cÃ³ text â†E.icon */
 const isIconOnly = computed(() => !label.value?.trim());
 
 const onMouseDown = () => {

@@ -1,10 +1,10 @@
 import { isReadonly, isRef, type Ref } from 'vue';
 
-/** Giá trị gán lại cho từng ref — dùng khi biết rõ field cần reset */
+/** GiÃ¡ trá»‹ gÃ¡n láº¡i cho tá»«ng ref â€” dÃ¹ng khi biáº¿t rÃµ field cáº§n reset */
 export type RefResetValues = Record<string, unknown>;
 
 /**
- * Reset ref theo danh sách hoặc map — dùng màn chính khi cần làm sạch state có chủ đích.
+ * Reset ref theo danh sÃ¡ch hoáº·c map â€” dÃ¹ng mÃ n chÃ­nh khi cáº§n lÃ m sáº¡ch state cÃ³ chá»§ Ä‘Ã­ch.
  */
 export function resetRefs(
     target: object,
@@ -25,8 +25,8 @@ export function resetRefs(
 }
 
 /**
- * [Modal init] Tự reset mọi ref writable trên VM — dev không phải gán tay từng field.
- * Override qua modalResetOverrides() khi field cần giá trị khởi tạo đặc biệt.
+ * [Modal init] Tá»± reset má»i ref writable trÃªn VM â€” dev khÃ´ng pháº£i gÃ¡n tay tá»«ng field.
+ * Override qua modalResetOverrides() khi field cáº§n giÃ¡ trá»‹ khá»Ÿi táº¡o Ä‘áº·c biá»‡t.
  */
 export function resetModalRefs(target: object, overrides: RefResetValues = {}): void {
     const record = target as Record<string, unknown>;
@@ -59,7 +59,7 @@ function resetRefField(
     field.value = value;
 }
 
-/** Suy giá trị mặc định từ kiểu hiện tại của ref (string→'', number→null, …) */
+/** Suy giÃ¡ trá»‹ máº·c Ä‘á»‹nh tá»« kiá»ƒu hiá»‡n táº¡i cá»§a ref (stringâ†’'', numberâ†’null, â€¦) */
 function inferResetValue(field: unknown): unknown {
     if (!isRef(field)) {
         return undefined;

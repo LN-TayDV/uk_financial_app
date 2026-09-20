@@ -1,7 +1,7 @@
 import {nextTick, onMounted, onUnmounted, type Ref, watch, type WatchSource} from 'vue';
 import {resolveGridScrollGutterPx} from './grid-constants';
 
-/** Đo gutter thanh cuộn dọc — ưu tiên CSS --hr-scrollbar-size */
+/** Äo gutter thanh cuá»™n dá»c â€” Æ°u tiÃªn CSS --hr-scrollbar-size */
 function measureScrollGutter(scrollEl: HTMLElement): number {
     const measured = Math.max(0, scrollEl.offsetWidth - scrollEl.clientWidth);
     if (measured > 0) {
@@ -14,12 +14,12 @@ function measureScrollGutter(scrollEl: HTMLElement): number {
 }
 
 export type IgGridHeaderScrollSyncOptions = {
-    /** Bật đồng bộ scrollLeft header ↔ body khi có scroll ngang */
+    /** Báº­t Ä‘á»“ng bá»™ scrollLeft header â†” body khi cÃ³ scroll ngang */
     horizontalScroll?: () => boolean;
 };
 
 /**
- * Header igGrid cố định — đồng bộ gutter và scroll ngang với vùng body
+ * Header igGrid cá»‘ Ä‘á»‹nh â€” Ä‘á»“ng bá»™ gutter vÃ  scroll ngang vá»›i vÃ¹ng body
  */
 export function useIgGridHeaderScrollSync(
     outerRef: Ref<HTMLElement | null>,

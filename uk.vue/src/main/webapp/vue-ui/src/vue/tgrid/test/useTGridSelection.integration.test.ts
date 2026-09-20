@@ -13,7 +13,7 @@ describe('useTGridSelection integration', () => {
         assert.equal(sel.isCellSelected(0, 'name'), false);
     });
 
-    it('selectRange  — rectangular selection', () => {
+    it('selectRange  â€” rectangular selection', () => {
         const sel = useTGridSelection();
         sel.selectRange(0, 2, 'id', 'name', columnKeys);
         assert.equal(sel.isCellSelected(1, 'dept'), false);
@@ -21,7 +21,7 @@ describe('useTGridSelection integration', () => {
         assert.equal(sel.isCellSelected(0, 'id'), true);
     });
 
-    it('handleCellMouseDown  — Shift rangeextensions', () => {
+    it('handleCellMouseDown  â€” Shift rangeextensions', () => {
         const sel = useTGridSelection();
         sel.handleCellMouseDown(0, 'id', columnKeys, {shiftKey: false, ctrlKey: false} as MouseEvent);
         sel.handleCellMouseDown(2, 'name', columnKeys, {shiftKey: true, ctrlKey: false} as MouseEvent);

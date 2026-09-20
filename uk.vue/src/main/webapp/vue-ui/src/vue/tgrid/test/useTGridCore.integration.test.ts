@@ -16,12 +16,12 @@ describe('useTGridCore integration', () => {
         });
         assert.equal(core.pagingFeature.value?.pageSize, 25);
         assert.ok(core.filteringFeature.value);
-        // WidthMemory WidthSaving alias  Ekeeps original name
+        // WidthMemory WidthSaving alias â€Ekeeps original name
         assert.ok(core.widthSaveFeature.value);
         assert.ok(['WidthSaving', 'WidthMemory'].includes(core.widthSaveFeature.value!.name));
     });
 
-    it('sheet feature  — valid sheets only', () => {
+    it('sheet feature  â€” valid sheets only', () => {
         const {core} = mountCore({
             features: [{name: FEATURE.SHEET, sheets: [{name: 's1', columns: ['id']}]}],
         });

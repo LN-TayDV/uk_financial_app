@@ -1,5 +1,5 @@
 /**
- * Header mega menu — master (☰) → group (tab) → subGroup (column) → program link
+ * Header mega menu â€” master (â˜°) â†’ group (tab) â†’ subGroup (column) â†’ program link
  */
 export type ScreenNavigationMasterDef = {
     id: string;

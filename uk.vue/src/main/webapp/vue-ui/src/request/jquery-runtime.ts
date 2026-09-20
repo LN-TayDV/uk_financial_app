@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Dùng cho jquery-request.ts — cookie / uk / __viewContext v.v. được cung cấp ngầm trong bundle base.web
  */
 /* eslint-disable @typescript-eslint/no-explicit-any */

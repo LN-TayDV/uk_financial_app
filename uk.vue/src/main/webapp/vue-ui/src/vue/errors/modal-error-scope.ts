@@ -1,5 +1,5 @@
 /**
- * モーダル表示中のエラーリスチE E親画面と刁E���E�Eidebar タチEmemento と同型�E�E */
+ * ãƒ¢ãƒ¼ãƒ€ãƒ«è¡¨ç¤ºä¸­ã®ã‚¨ãƒ©ãƒ¼ãƒªã‚¹ãƒEâ€Eè¦ªç”»é¢ã¨åˆEï¿½ï¿½ï¿½Eï¿½Eidebar ã‚¿ãƒEmemento ã¨åŒåž‹ï¿½Eï¿½E */
 import {computed, ref} from 'vue';
 import {
     clearAll,
@@ -13,13 +13,13 @@ import {type ErrorListItemExt, getErrors, mementoHasLiveErrors} from './useError
 
 const mementoStack: ErrorViewModelMemento[] = [];
 
-/** モーダル表示中  E親 / 子でエラー UI を�E岁E*/
+/** ãƒ¢ãƒ¼ãƒ€ãƒ«è¡¨ç¤ºä¸­ â€Eè¦ª / å­ã§ã‚¨ãƒ©ãƒ¼ UI ã‚’ï¿½Eå²E*/
 export const modalErrorsActive = ref(false);
 
-/** 親画面の error dialog  Eモーダル中は active VM と独竁E*/
+/** è¦ªç”»é¢ã® error dialog â€Eãƒ¢ãƒ¼ãƒ€ãƒ«ä¸­ã¯ active VM ã¨ç‹¬ç«E*/
 export const parentErrorDialogOpen = ref(false);
 
-/** 退避中の親エラー一覧�E�モーダル中の c-error 用�E�E*/
+/** é€€é¿ä¸­ã®è¦ªã‚¨ãƒ©ãƒ¼ä¸€è¦§ï¿½Eï¿½ãƒ¢ãƒ¼ãƒ€ãƒ«ä¸­ã® c-error ç”¨ï¿½Eï¿½E*/
 export function getParentDisplayErrors(): ErrorListItemExt[] {
     if (mementoStack.length === 0) {
         return [];
@@ -27,7 +27,7 @@ export function getParentDisplayErrors(): ErrorListItemExt[] {
     return mementoStack[mementoStack.length - 1]?.errors ?? [];
 }
 
-/** 親画面にエラーがあるか�E�モーダル表示中の退避刁E EDOM 丁Elive のみ�E�E*/
+/** è¦ªç”»é¢ã«ã‚¨ãƒ©ãƒ¼ãŒã‚ã‚‹ã‹ï¿½Eï¿½ãƒ¢ãƒ¼ãƒ€ãƒ«è¡¨ç¤ºä¸­ã®é€€é¿åˆEâ€EDOM ä¸Elive ã®ã¿ï¿½Eï¿½E*/
 export const parentErrorsOccurs = computed(() => {
     if (!modalErrorsActive.value || mementoStack.length === 0) {
         return false;
@@ -47,7 +47,7 @@ export function hideParentErrorDialog(): void {
     parentErrorDialogOpen.value = false;
 }
 
-/** モーダル open  E親のエラーを退避してリストを空にする */
+/** ãƒ¢ãƒ¼ãƒ€ãƒ« open â€Eè¦ªã®ã‚¨ãƒ©ãƒ¼ã‚’é€€é¿ã—ã¦ãƒªã‚¹ãƒˆã‚’ç©ºã«ã™ã‚‹ */
 export function beginModalErrors(): void {
     hide();
     hideParentErrorDialog();
@@ -55,7 +55,7 @@ export function beginModalErrors(): void {
     modalErrorsActive.value = true;
 }
 
-/** モーダル close  Eモーダル側エラーを破棁E��親を復允E*/
+/** ãƒ¢ãƒ¼ãƒ€ãƒ« close â€Eãƒ¢ãƒ¼ãƒ€ãƒ«å´ã‚¨ãƒ©ãƒ¼ã‚’ç ´æ£Eï¿½ï¿½è¦ªã‚’å¾©å…E*/
 export function endModalErrors(): void {
     if (mementoStack.length === 0) {
         modalErrorsActive.value = false;
@@ -70,7 +70,7 @@ export function endModalErrors(): void {
     modalErrorsActive.value = mementoStack.length > 0;
 }
 
-/** 画面 mount  Esingleton errors / 退避スタチE��を�E期化 */
+/** ç”»é¢ mount â€Esingleton errors / é€€é¿ã‚¹ã‚¿ãƒEï¿½ï¿½ã‚’ï¿½EæœŸåŒ– */
 export function resetModalErrorsScope(): void {
     hide();
     hideParentErrorDialog();

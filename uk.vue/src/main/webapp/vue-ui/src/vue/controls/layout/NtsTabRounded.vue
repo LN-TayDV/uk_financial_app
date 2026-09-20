@@ -13,7 +13,7 @@ const props = withDefaults(
     defineProps<{
         modelValue?: string;
         tabs?: RoundedTab[];
-        /** hover で active 刁E���E�Eeader mega menu 用�E�E*/
+        /** hover ã§ active åˆEï¿½ï¿½ï¿½Eï¿½Eeader mega menu ç”¨ï¿½Eï¿½E*/
         selectOnHover?: boolean;
     }>(),
     {tabs: () => [], selectOnHover: false},

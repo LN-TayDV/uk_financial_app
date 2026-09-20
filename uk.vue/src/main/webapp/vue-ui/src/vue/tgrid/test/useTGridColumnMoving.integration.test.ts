@@ -6,7 +6,7 @@ import {useTGridColumnMoving} from '../composables/useTGridColumnMoving';
 import {mountGridStack} from './integration-harness';
 
 describe('useTGridColumnMoving integration', () => {
-    it('onHeaderDrop  — swap column order', () => {
+    it('onHeaderDrop  â€” swap column order', () => {
         const stack = mountGridStack({
             features: [{name: FEATURE.MOVING}],
         });

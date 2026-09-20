@@ -23,7 +23,7 @@ module nts.uk.ui.koExtentions {
                         optionsText: 'text',
                         width: '60px',
                         enable: data.enable,
-                        name: _.size(source) == 13 ? (nts.uk.resource.getControlName(ko.toJS(data.name) || "") + "の月") : (nts.uk.resource.getControlName(ko.toJS(data.name) || "") + "の日"),
+                        name: _.size(source) == 13 ? (nts.uk.resource.getControlName(ko.toJS(data.name) || "") + "ã®æœˆ") : (nts.uk.resource.getControlName(ko.toJS(data.name) || "") + "ã®æ—¥"),
                         required: _.size(source) == 13 ? data.required : ko.computed(() => !!ko.toJS(data.required) || !!ko.toJS(monthValueAccessor.value))
                     });
                 },
@@ -32,7 +32,7 @@ module nts.uk.ui.koExtentions {
                     let list = _.range(0, (moment(month, "MM").daysInMonth() + 1))
                     .map(m => ({ text: m === 0 ? "" : m, value: m === 0 ? "" : m }));
                     if (data.displayFebruaryLastDay && month === 2) {
-                        list.push({text: "末日", value: 29});
+                        list.push({text: "æœ«æ—¥", value: 29});
                     }
                     return list;
                 },
@@ -42,9 +42,9 @@ module nts.uk.ui.koExtentions {
             // init binding element
             element.innerHTML = `
                 <div tabindex='${element.getAttribute('tabindex') || 0}' class='ntsMonthPicker ntsComboBox ntsMonthDays_Component' id='${nts.uk.util.randomId()}' data-bind='ntsComboBox: $month'></div>
-                <div class='ntsMonthLabel ntsLabel ntsMonthDays_Component' id='${nts.uk.util.randomId()}'><label data-bind="text: '月'"></label></div>
+                <div class='ntsMonthLabel ntsLabel ntsMonthDays_Component' id='${nts.uk.util.randomId()}'><label data-bind="text: 'æœˆ'"></label></div>
                 <div tabindex='${element.getAttribute('tabindex') || 0}' class='ntsDayPicker ntsComboBox ntsMonthDays_Component' id='${nts.uk.util.randomId()}' data-bind='ntsComboBox: $dayOfMonth'></div>
-                <div class='ntsDayPicker ntsLabel ntsMonthDays_Component' id='${nts.uk.util.randomId()}'><label data-bind="text: '日'"></label></div>
+                <div class='ntsDayPicker ntsLabel ntsMonthDays_Component' id='${nts.uk.util.randomId()}'><label data-bind="text: 'æ—¥'"></label></div>
                 `;
 
             // set default attr to element

@@ -1,5 +1,5 @@
 /**
- * formatColumns tree grid — cột checkbox (port treeview-jquery-ext)
+ * formatColumns tree grid â€” cá»™t checkbox (port treeview-jquery-ext)
  */
 import {randomId} from '../../../util/browser';
 
@@ -20,7 +20,7 @@ export function isCheckboxColumn(col: TreeGridFormatColumnInput): boolean {
     return String(col.formatType ?? '').toLowerCase() === 'checkbox';
 }
 
-/** Tương đương ntsTreeView('formatColumns', columns, features) */
+/** TÆ°Æ¡ng Ä‘Æ°Æ¡ng ntsTreeView('formatColumns', columns, features) */
 export function formatTreeGridColumns(
     columns: TreeGridFormatColumnInput[],
     gridUniqId?: string,

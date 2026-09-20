@@ -1,5 +1,5 @@
 /**
- * sortable-ko-ext.ts ? NtsSortableBindingHandler 1:1（Vue / jQuery UI）
+ * sortable-ko-ext.ts ? NtsSortableBindingHandler 1:1ﾂ（Vue / jQuery UIﾂ）
  */
 import {isRef, unref, watch, type WatchStopHandle} from 'vue';
 import {NativeNtsSortableController} from './nts-sortable-native';

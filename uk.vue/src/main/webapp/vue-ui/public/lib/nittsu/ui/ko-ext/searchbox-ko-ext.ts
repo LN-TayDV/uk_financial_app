@@ -260,7 +260,7 @@ module nts.uk.ui.koExtentions {
             $input.attr("placeholder", placeHolder);
             $input.attr("data-name", nts.uk.ui.toBeResource.searchBox);
             $input.outerWidth($container.outerWidth(true) - minusWidth - 6);
-            $input.css('margin-right', '6px');　
+            $input.css('margin-right', '6px');ã€€
             
             let primaryKey = ko.unwrap(data.targetKey);
             let searchObject = new SearchPub(primaryKey, searchMode, dataSource, fields, childField);

@@ -1,10 +1,10 @@
-ï»¿/**
- * ??nh ngh?a c?t igGrid ¨ c?t NtsGridList (cho passthrough)
+/**
+ * ??nh ngh?a c?t igGrid ï¿½ï¿½ c?t NtsGridList (cho passthrough)
  */
 import type {GridColumn, GridRowRecord} from './grid-types';
 import type {NtsGridColumn} from '../tgrid/adapter/types';
 
-/** igGrid columns ¨ grid-list columns */
+/** igGrid columns ï¿½ï¿½ grid-list columns */
 export function mapColumnsToGridList(columns: NtsGridColumn[] = []): GridColumn[] {
     return columns.map((c) => ({
         key: c.key,

@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 /**
- * Tương đương ui-header  Ecấu trúc DOM c-header.ts
- * Chi tiết menu/Ajax v.v. port từng bước
+ * TÆ°Æ¡ng Ä‘Æ°Æ¡ng ui-header â€Ecáº¥u trÃºc DOM c-header.ts
+ * Chi tiáº¿t menu/Ajax v.v. port tá»«ng bÆ°á»›c
  */
 import {computed, ref, useSlots} from 'vue';
 import {viLocale} from '@/locale/vi';
@@ -14,9 +14,9 @@ const props = withDefaults(
         companyName?: string;
         pgName?: string;
         visible?: boolean;
-        /** Hiển thềEmenu hamburger */
+        /** Hiá»ƒn thá»Emenu hamburger */
         hamburger?: boolean;
-        /** Preview lồng không gắn #header */
+        /** Preview lá»“ng khÃ´ng gáº¯n #header */
         preview?: boolean;
     }>(),
     {visible: true, hamburger: true, preview: false},
@@ -24,7 +24,7 @@ const props = withDefaults(
 
 const slots = useSlots();
 
-/** Tên màn hình  Eheader pg-area như demo (chềEhiện khi có pgName) */
+/** TÃªn mÃ n hÃ¬nh â€Eheader pg-area nhÆ° demo (chá»Ehiá»‡n khi cÃ³ pgName) */
 const showPgArea = computed(
     () => !!(props.pgName && props.pgName.trim()) || !!slots['pg-name'],
 );

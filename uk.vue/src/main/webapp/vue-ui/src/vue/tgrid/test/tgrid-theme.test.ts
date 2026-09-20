@@ -11,7 +11,7 @@ const themeDir = join(TGRID_SRC, 'theme');
 const indexScss = join(uiSrcRoot(), 'vue/style/index.scss');
 
 describe('tgrid uk-app theme', () => {
-    it('theme-defaults  — uk-app metrics は spacing と legacy 寸法に同期', () => {
+    it('theme-defaults  â€” uk-app metrics ã¯ spacing ã¨ legacy å¯¸æ³•ã«åŒæœŸ', () => {
         assert.equal(TGRID_UK_APP_METRICS.bodyRowHeight, 30);
         assert.equal(TGRID_UK_APP_METRICS.headerHeight, 40);
         assert.equal(TGRID_UK_APP_METRICS.sumHeight, 27);
@@ -19,11 +19,11 @@ describe('tgrid uk-app theme', () => {
         assert.deepEqual(TGRID_UK_APP_METRICS, TGRID_LEGACY_METRICS);
     });
 
-    it('getTGridThemeMetrics  — document なし�E legacy', () => {
+    it('getTGridThemeMetrics  â€” document ãªã—ï¿½E legacy', () => {
         assert.deepEqual(getTGridThemeMetrics(), TGRID_LEGACY_METRICS);
     });
 
-    it('tgrid-uk-app.scss  — 主要EUI セクション', () => {
+    it('tgrid-uk-app.scss  â€” ä¸»è¦EUI ã‚»ã‚¯ã‚·ãƒ§ãƒ³', () => {
         const css = readFileSync(join(themeDir, 'tgrid-uk-app.scss'), 'utf8');
         assert.match(css, /html\.uk-vue-app/);
         assert.match(css, /--tg-row-height/);
@@ -34,7 +34,7 @@ describe('tgrid uk-app theme', () => {
         assert.match(css, /var\(--uk-app-/);
     });
 
-    it('tgrid-uk-app.scss  — filter popup compact tokens', () => {
+    it('tgrid-uk-app.scss  â€” filter popup compact tokens', () => {
         const css = readFileSync(join(themeDir, 'tgrid-uk-app.scss'), 'utf8');
         const compact = readFileSync(join(themeDir, '_tgrid-filter-popup-compact.scss'), 'utf8');
         const spacing = readFileSync(join(themeDir, '_tgrid-spacing.scss'), 'utf8');
@@ -45,7 +45,7 @@ describe('tgrid uk-app theme', () => {
         assert.match(compact, /btn-clear-current/);
     });
 
-    it('style index  — tgrid theme めEhr-base-overrides 後に import', () => {
+    it('style index  â€” tgrid theme ã‚Ehr-base-overrides å¾Œã« import', () => {
         const src = readFileSync(indexScss, 'utf8');
         assert.match(src, /tgrid\/theme\/tgrid-uk-app/);
         const themePos = src.indexOf('tgrid/theme/tgrid-uk-app');

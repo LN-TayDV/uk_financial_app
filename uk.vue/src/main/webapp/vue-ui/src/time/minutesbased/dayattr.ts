@@ -1,5 +1,5 @@
 /**
- * base.web minutesbased_withdayattr.ts — ca làm việc theo ngày (nhãn tiếng Việt)
+ * base.web minutesbased_withdayattr.ts â€” ca lÃ m viá»‡c theo ngÃ y (nhÃ£n tiáº¿ng Viá»‡t)
  */
 import {MINUTES_IN_DAY, parseString as parseDuration} from './duration';
 import * as clock from './clock';
@@ -132,11 +132,11 @@ export function create(minutesFromZeroOclock: number): TimeWithDayAttr {
     };
 }
 
-/** Khởi tạo sau khi định nghĩa enum (tránh TDZ do thứ tự nạp module) */
+/** Khá»Ÿi táº¡o sau khi Ä‘á»‹nh nghÄ©a enum (trÃ¡nh TDZ do thá»© tá»± náº¡p module) */
 export const MAX_VALUE = create(4319);
 export const MIN_VALUE = create(-720);
 
-/** Bề mặt global công khai (window.nts.uk — được registerNtsUkGlobals tham chiếu. Không được xóa) */
+/** Bá» máº·t global cÃ´ng khai (window.nts.uk â€” Ä‘Æ°á»£c registerNtsUkGlobals tham chiáº¿u. KhÃ´ng Ä‘Æ°á»£c xÃ³a) */
 export const common_time_minutesbased_dayattr = {
     DayAttr,
     MAX_VALUE,

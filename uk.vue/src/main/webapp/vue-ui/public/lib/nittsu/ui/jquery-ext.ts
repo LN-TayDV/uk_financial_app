@@ -108,7 +108,7 @@ module nts.uk.ui.jqueryExtentions {
         let tabId = $tabPanel.attr("id");
         let $tabsContainer = $tabPanel.closest(".ui-tabs");
 
-        // 先に親から
+        // å…ˆã«è¦ªã‹ã‚‰
         $tabsContainer.exposeOnTabPanel();
 
         $tabsContainer.trigger("change-tab", tabId);

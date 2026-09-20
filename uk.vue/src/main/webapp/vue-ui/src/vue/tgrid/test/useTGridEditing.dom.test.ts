@@ -7,7 +7,7 @@ import {useTGridEditing} from '../composables/useTGridEditing';
 import {setupMinimalDom} from './dom-harness';
 
 describe('useTGridEditing DOM', () => {
-    it('eventDomElement  — text node resolves to parent for closest()', () => {
+    it('eventDomElement  â€” text node resolves to parent for closest()', () => {
         setupMinimalDom();
         const dropdown = document.createElement('div');
         dropdown.className = 'mcombo-dropdown';
@@ -18,7 +18,7 @@ describe('useTGridEditing DOM', () => {
         assert.ok(el!.closest('.mcombo-dropdown'));
     });
 
-    it('document endEdit  — ignores mousedown on text inside mcombo-dropdown', async () => {
+    it('document endEdit  â€” ignores mousedown on text inside mcombo-dropdown', async () => {
         setupMinimalDom();
         const editing = useTGridEditing();
         let ended = 0;
@@ -45,7 +45,7 @@ describe('useTGridEditing DOM', () => {
         editing.detachDocumentEndEdit();
     });
 
-    it('document endEdit  — ignores mousedown on padding inside active date cell td', async () => {
+    it('document endEdit  â€” ignores mousedown on padding inside active date cell td', async () => {
         setupMinimalDom();
         const editing = useTGridEditing();
         let ended = 0;
@@ -72,7 +72,7 @@ describe('useTGridEditing DOM', () => {
         editing.detachDocumentEndEdit();
     });
 
-    it('document endEdit  — closes edit on outside mousedown', async () => {
+    it('document endEdit  â€” closes edit on outside mousedown', async () => {
         setupMinimalDom();
         const editing = useTGridEditing();
         let ended = 0;

@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 /**
- * Nút hành động thường (không phải link/toggle) — dùng class native sẵn có ở _button.scss
- * (proceed/green, danger/red, transparent, small/large/x-large) thay vì .link (min-width 393px).
+ * NÃºt hÃ nh Ä‘á»™ng thÆ°á»ng (khÃ´ng pháº£i link/toggle) â€” dÃ¹ng class native sáºµn cÃ³ á»Ÿ _button.scss
+ * (proceed/green, danger/red, transparent, small/large/x-large) thay vÃ¬ .link (min-width 393px).
  */
 import {computed, useSlots} from 'vue';
 import {useI18nText} from '../../composables/useI18n';

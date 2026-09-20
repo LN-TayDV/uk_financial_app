@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Tương thích base.web — nối jquery-request / base-web-archive / cookie / sessionStorage lên window
  */
 /* eslint-disable @typescript-eslint/no-explicit-any */

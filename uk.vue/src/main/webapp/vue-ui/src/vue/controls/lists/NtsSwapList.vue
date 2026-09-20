@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 /**
- * swaplist-ko-ext ntsSwapList  EDOM / tìm kiếm / move / value (list phải = mảng object)
+ * swaplist-ko-ext ntsSwapList â€EDOM / tÃ¬m kiáº¿m / move / value (list pháº£i = máº£ng object)
  */
 import {computed, ref, shallowRef, watch} from 'vue';
 import NtsGridList from '../../grid/NtsGridList.vue';
@@ -41,7 +41,7 @@ const props = withDefaults(
         columns?: GridColumn[];
         width?: number | string;
         height?: number;
-        /** KO rows  E外枠 = rows ÁE30 + chrome 20 */
+        /** KO rows â€Eå¤–æž  = rows ÃE30 + chrome 20 */
         rows?: number;
         showSearchBox?: boolean | { showLeft?: boolean; showRight?: boolean };
         searchMode?: 'filter' | 'highlight';
@@ -58,7 +58,7 @@ const props = withDefaults(
         beforeMoveRight?: (forward: boolean, oldDest: SwapListRow[], ids: unknown[]) => boolean | void;
         afterMoveLeft?: (forward: boolean, oldDest: SwapListRow[], newDest: SwapListRow[]) => void;
         afterMoveRight?: (forward: boolean, oldDest: SwapListRow[], newDest: SwapListRow[]) => void;
-        /** 省略セル hover tooltip */
+        /** çœç•¥ã‚»ãƒ« hover tooltip */
         enableTooltip?: boolean;
     }>(),
     {
@@ -113,7 +113,7 @@ const showRightSearch = computed(() => {
     return s?.showRight ?? false;
 });
 
-/** swaplist-ko-ext  Eshell height / grid height / rows */
+/** swaplist-ko-ext â€Eshell height / grid height / rows */
 const shellHeight = computed(() =>
     resolveSwapListShellHeightPx({height: props.height, rows: props.rows}),
 );
@@ -135,7 +135,7 @@ const gridRows = computed(() =>
     }),
 );
 
-/** swaplist-ko-ext  E検索幁E�EグリチE��幁E��同一ベ�Eスに揁E��めE*/
+/** swaplist-ko-ext â€Eæ¤œç´¢å¹Eï¿½Eã‚°ãƒªãƒEï¿½ï¿½å¹Eï¿½ï¿½åŒä¸€ãƒ™ï¿½Eã‚¹ã«æEï¿½ï¿½ã‚E*/
 const swapTableWidth = computed(
     () => leftPaneWidth.value + MOVE_AREA_CELL_WIDTH + rightPaneWidth.value,
 );

@@ -1,10 +1,10 @@
 /**
- * R-fill-03 — `uk-app-page--fill` の高さ配分。
+ * R-fill-03 â€” `uk-app-page--fill` ã®é«˜ã•é…åˆ†ã€‚
  *
- * ページカードは `overflow: hidden` なので、chrome 帯が既定の `flex-shrink: 1` のままだと
- * 内容が高いとき潰れる。とくに `#alert` は `min-height: 0` を持つため 0 まで縮み、
- * テキストが次の帯（criteria ボックス等）に重なって見える。
- * 帯は縮まず、本文だけが残りを取る — この骨格を L1 で保証する。
+ * ãƒšãƒ¼ã‚¸ã‚«ãƒ¼ãƒ‰ã¯ `overflow: hidden` ãªã®ã§ã€chrome å¸¯ãŒæ—¢å®šã® `flex-shrink: 1` ã®ã¾ã¾ã ã¨
+ * å†…å®¹ãŒé«˜ã„ã¨ãæ½°ã‚Œã‚‹ã€‚ã¨ãã« `#alert` ã¯ `min-height: 0` ã‚’æŒã¤ãŸã‚ 0 ã¾ã§ç¸®ã¿ã€
+ * ãƒ†ã‚­ã‚¹ãƒˆãŒæ¬¡ã®å¸¯ï¼ˆcriteria ãƒœãƒƒã‚¯ã‚¹ç­‰ï¼‰ã«é‡ãªã£ã¦è¦‹ãˆã‚‹ã€‚
+ * å¸¯ã¯ç¸®ã¾ãšã€æœ¬æ–‡ã ã‘ãŒæ®‹ã‚Šã‚’å–ã‚‹ â€” ã“ã®éª¨æ ¼ã‚’ L1 ã§ä¿è¨¼ã™ã‚‹ã€‚
  */
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -13,7 +13,7 @@ import {describe, it} from 'node:test';
 
 import {uiSrcRoot} from '../../../test/test-harness';
 
-/** 宣言だけを見る — 解説コメント内の記述を誤検出しない */
+/** å®£è¨€ã ã‘ã‚’è¦‹ã‚‹ â€” è§£èª¬ã‚³ãƒ¡ãƒ³ãƒˆå†…ã®è¨˜è¿°ã‚’èª¤æ¤œå‡ºã—ãªã„ */
 function declarationsOf(file: string): string {
     return readFileSync(join(uiSrcRoot(), file), 'utf8')
         .replace(/\/\*[\s\S]*?\*\//g, '')
@@ -41,12 +41,12 @@ function blockOf(css: string, startPattern: RegExp): string {
 }
 
 describe('page fill skeleton', () => {
-    it('#alert 帯は縮まない（min-height:0 のまま潰れて重なるのを防ぐ）', () => {
+    it('#alert å¸¯ã¯ç¸®ã¾ãªã„ï¼ˆmin-height:0 ã®ã¾ã¾æ½°ã‚Œã¦é‡ãªã‚‹ã®ã‚’é˜²ãï¼‰', () => {
         const alert = blockOf(appComponents, /^html\.uk-vue-app \.uk-app-page-alert\s*\{/m);
         assert.match(alert, /flex:\s*0\s+0\s+auto/);
     });
 
-    it('fill の chrome 帯（header · alert · tabs · actions）が flex:0 0 auto', () => {
+    it('fill ã® chrome å¸¯ï¼ˆheader Â· alert Â· tabs Â· actionsï¼‰ãŒ flex:0 0 auto', () => {
         const chrome = blockOf(
             frameShim,
             /\.uk-app-page--fill\s*>\s*\.uk-app-page-actions\s*\{/,
@@ -56,12 +56,12 @@ describe('page fill skeleton', () => {
             assert.match(
                 frameShim,
                 new RegExp(`\\.uk-app-page--fill\\s*>\\s*\\.uk-app-page-${band},`),
-                `chrome 帯が抜けている: ${band}`,
+                `chrome å¸¯ãŒæŠœã‘ã¦ã„ã‚‹: ${band}`,
             );
         }
     });
 
-    it('本文が残り高さを所有する（スクロールは内側ペイン）', () => {
+    it('æœ¬æ–‡ãŒæ®‹ã‚Šé«˜ã•ã‚’æ‰€æœ‰ã™ã‚‹ï¼ˆã‚¹ã‚¯ãƒ­ãƒ¼ãƒ«ã¯å†…å´ãƒšã‚¤ãƒ³ï¼‰', () => {
         const body = blockOf(frameShim, /\.uk-app-page--fill\s*>\s*\.uk-app-page-body\s*\{/);
         assert.match(body, /flex:\s*1\s+1\s+auto/);
         assert.match(body, /min-height:\s*0/);

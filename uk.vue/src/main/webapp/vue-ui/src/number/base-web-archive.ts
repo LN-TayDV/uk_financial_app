@@ -1,7 +1,7 @@
-/** @module nts.uk.ntsNumber — port từ base.web number.ts */
+/** @module nts.uk.ntsNumber â€” port tá»« base.web number.ts */
 
 /* eslint-disable */
-// @ts-nocheck — tầng port legacy. Dự kiến tách dần sang ES module.
+// @ts-nocheck â€” táº§ng port legacy. Dá»± kiáº¿n tÃ¡ch dáº§n sang ES module.
 
 declare const nts: any;
 declare const _: any;
@@ -150,5 +150,5 @@ module nts.uk.ntsNumber {
     }
 }
 
-/** Dùng cho isolatedModules — file lưu trữ legacy */
+/** DÃ¹ng cho isolatedModules â€” file lÆ°u trá»¯ legacy */
 export {};

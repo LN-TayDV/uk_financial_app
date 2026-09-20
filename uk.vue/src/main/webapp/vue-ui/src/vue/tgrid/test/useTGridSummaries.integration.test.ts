@@ -6,32 +6,32 @@ import {useTGridSummaries} from '../composables/useTGridSummaries';
 import {mountActions, mountSummaries} from './integration-harness';
 
 describe('useTGridSummaries integration', () => {
-    it('summaryValues  — sum amount on current page', () => {
+    it('summaryValues  â€” sum amount on current page', () => {
         const {summaries} = mountSummaries();
-        // pageSize=2 ↁEpage 1: Charlie(30) + Alice(10) = 40
+        // pageSize=2 â†Epage 1: Charlie(30) + Alice(10) = 40
         assert.equal(summaries.summaryValues.value.amount, 40);
     });
 
-    it('goPage  — total changes on page switch', () => {
+    it('goPage  â€” total changes on page switch', () => {
         const {summaries, paging} = mountSummaries();
         paging.goPage(1);
         assert.equal(summaries.summaryValues.value.amount, 20);
     });
 
-    it('updateCell  — dirty cell recalculates summary on current page', () => {
+    it('updateCell  â€” dirty cell recalculates summary on current page', () => {
         const stack = mountSummaries();
         stack.applyCellValue('1', 'amount', 100);
         assert.equal(stack.summaries.summaryValues.value.amount, 110);
     });
 
-    it('removeRow  — summary excludes deleted row', () => {
+    it('removeRow  â€” summary excludes deleted row', () => {
         const stack = mountSummaries();
         stack.ds.removeRow('2');
-        // Alice(10) 削除 ↁEpage1: Charlie(30) + Bob(20) = 50
+        // Alice(10) å‰Šé™¤ â†Epage1: Charlie(30) + Bob(20) = 50
         assert.equal(stack.summaries.summaryValues.value.amount, 50);
     });
 
-    it('insertRow  — summary includes inserted row on current page', () => {
+    it('insertRow  â€” summary includes inserted row on current page', () => {
         const stack = mountSummaries({
             features: [
                 {name: FEATURE.SUMMARIES, columnSettings: [{columnKey: 'amount', summaryCalculator: 'Number'}]},
@@ -42,7 +42,7 @@ describe('useTGridSummaries integration', () => {
         assert.equal(stack.summaries.summaryValues.value.amount, 67);
     });
 
-    it('hideRow  — hidden row excluded from summary', () => {
+    it('hideRow  â€” hidden row excluded from summary', () => {
         const stack = mountSummaries({
             features: [
                 {name: FEATURE.SUMMARIES, columnSettings: [{columnKey: 'amount', summaryCalculator: 'Number'}]},
@@ -53,7 +53,7 @@ describe('useTGridSummaries integration', () => {
         assert.equal(stack.summaries.summaryValues.value.amount, 50);
     });
 
-    it('filtering  — summary follows filtered visible rows', () => {
+    it('filtering  â€” summary follows filtered visible rows', () => {
         const stack = mountActions({
             features: [
                 {name: FEATURE.SUMMARIES, columnSettings: [{columnKey: 'amount', summaryCalculator: 'Number'}]},
@@ -70,14 +70,14 @@ describe('useTGridSummaries integration', () => {
         assert.equal(summaries.summaryValues.value.amount, 30);
     });
 
-    it('no paging  — sums all visible rows', () => {
+    it('no paging  â€” sums all visible rows', () => {
         const stack = mountSummaries({
             features: [{name: FEATURE.SUMMARIES, columnSettings: [{columnKey: 'amount', summaryCalculator: 'Number'}]}],
         });
         assert.equal(stack.summaries.summaryValues.value.amount, 60);
     });
 
-    it('Time calculator  — HH:mm sum', () => {
+    it('Time calculator  â€” HH:mm sum', () => {
         const stack = mountSummaries({
             features: [
                 {
@@ -97,7 +97,7 @@ describe('useTGridSummaries integration', () => {
         assert.equal(stack.summaries.summaryValues.value.time, '2:15');
     });
 
-    it('hasSummaries  — false when feature missing', () => {
+    it('hasSummaries  â€” false when feature missing', () => {
         const stack = mountSummaries({features: []});
         assert.equal(stack.summaries.hasSummaries.value, false);
     });

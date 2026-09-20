@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-/** 大きいプレビュー向け共通モーダル  Ents-dialog 同型 + width / height */
+/** å¤§ãã„ãƒ—ãƒ¬ãƒ“ãƒ¥ãƒ¼å‘ã‘å…±é€šãƒ¢ãƒ¼ãƒ€ãƒ« â€Ents-dialog åŒåž‹ + width / height */
 import {computed, nextTick, onBeforeUnmount, provide, ref, watch} from 'vue';
 import {centerDialogElement, enableDialogDrag} from './dialog-drag';
 import {resolveOverlayBoxStyle} from './dialog-overlay-size';
@@ -17,11 +17,11 @@ const props = withDefaults(
         width?: number | string;
         height?: number | string;
         modal?: boolean;
-        /** タイトルバ�EでドラチE�� */
+        /** ã‚¿ã‚¤ãƒˆãƒ«ãƒï¿½Eã§ãƒ‰ãƒ©ãƒEï¿½ï¿½ */
         draggable?: boolean;
-        /** オーバ�EレイクリチE��で閉じめE*/
+        /** ã‚ªãƒ¼ãƒï¿½Eãƒ¬ã‚¤ã‚¯ãƒªãƒEï¿½ï¿½ã§é–‰ã˜ã‚E*/
         closeOnOverlayClick?: boolean;
-        /** ui-dialog 追加クラス */
+        /** ui-dialog è¿½åŠ ã‚¯ãƒ©ã‚¹ */
         dialogClass?: string;
     }>(),
     {
@@ -147,7 +147,7 @@ onBeforeUnmount(() => {
     scheduleReleaseLayoutModalLock();
 });
 
-/** ntsDialogEx centerUp  Eネストモーダル用 */
+/** ntsDialogEx centerUp â€Eãƒã‚¹ãƒˆãƒ¢ãƒ¼ãƒ€ãƒ«ç”¨ */
 function centerUp(winContainer?: { isRoot?: boolean; $dialog?: HTMLElement | null }): void {
     const dialog = (dialogRef.value?.closest("div[role='dialog']") ??
         dialogRef.value) as HTMLElement | null;

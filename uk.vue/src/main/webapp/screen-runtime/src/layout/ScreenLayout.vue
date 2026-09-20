@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-// Shell màn hình — cấu trúc DOM như demo001.a.vm, v.v.
+// Shell mÃ n hÃ¬nh â€” cáº¥u trÃºc DOM nhÆ° demo001.a.vm, v.v.
 import {computed, onMounted, provide, ref, useSlots, watch} from 'vue';
 import {
   ERROR_SCOPE_KEY,
@@ -16,7 +16,7 @@ import type {ScreenLayoutOptions} from './screen-layout.types';
 defineOptions({name: 'ScreenLayout'});
 
 const props = withDefaults(defineProps<ScreenLayoutOptions>(), {
-  userName: 'ユーザー',
+  userName: 'ãƒ¦ãƒ¼ã‚¶ãƒ¼',
   companyName: '',
   screenTitle: true,
   showErrorButton: true,
@@ -37,12 +37,12 @@ const screenDisplayErrors = computed(() => {
   return errorVm.displayErrors.value;
 });
 
-/** Thanh function phía trên — có toolbar, hoặc không footer (chỉ hàng lỗi) */
+/** Thanh function phÃ­a trÃªn â€” cÃ³ toolbar, hoáº·c khÃ´ng footer (chá»‰ hÃ ng lá»—i) */
 const showTopFunctionBar = computed(
     () => !!slots.toolbar || !slots.footer,
 );
 
-/** c-error — ưu tiên function area trên; không toolbar thì hiện ở footer */
+/** c-error â€” Æ°u tiÃªn function area trÃªn; khÃ´ng toolbar thÃ¬ hiá»‡n á»Ÿ footer */
 const showErrorInTopFunctionBar = computed(
     () => props.showErrorButton && (!!slots.toolbar || !slots.footer),
 );
@@ -83,7 +83,7 @@ const headerPgName = computed(() =>
 );
 
 onMounted(() => {
-  // HMR / SPA — dọn lỗi orphan ngoài DOM hiện tại
+  // HMR / SPA â€” dá»n lá»—i orphan ngoÃ i DOM hiá»‡n táº¡i
   pruneOrphanErrors();
 });
 </script>

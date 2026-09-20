@@ -1,4 +1,4 @@
-/** Thao tác chuỗi — tiện ích text (port base.web) */
+/** Thao tÃ¡c chuá»—i â€” tiá»‡n Ã­ch text (port base.web) */
 
 export function padStart(text: string, paddingChar: string, length: number): string {
     let s = text ?? '';
@@ -119,7 +119,7 @@ export function splitOrPadRight(originalString: string, length: number, char = '
     return originalString.slice(0, length);
 }
 
-/** Bề mặt global công khai (window.nts.uk — được registerNtsUkGlobals tham chiếu. Không được xóa) */
+/** Bá» máº·t global cÃ´ng khai (window.nts.uk â€” Ä‘Æ°á»£c registerNtsUkGlobals tham chiáº¿u. KhÃ´ng Ä‘Æ°á»£c xÃ³a) */
 export const common_text_string_ops = {
     charPadding,
     formatCode,

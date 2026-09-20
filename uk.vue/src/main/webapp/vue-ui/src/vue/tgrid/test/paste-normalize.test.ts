@@ -11,7 +11,7 @@ describe('normalizePasteValue', () => {
         assert.equal(normalizePasteValue('  ', col, row, 'r1', 'TextBox'), '');
     });
 
-    it('ComboBox  — resolve valueKey by display name or code', () => {
+    it('ComboBox  â€” resolve valueKey by display name or code', () => {
         const val = normalizePasteValue(
             'Beta',
             col,
@@ -28,14 +28,14 @@ describe('normalizePasteValue', () => {
         assert.equal(val, 'b');
     });
 
-    it('ComboBox  — unmatched keeps raw input', () => {
+    it('ComboBox  â€” unmatched keeps raw input', () => {
         const val = normalizePasteValue('Unknown', col, row, 'r1', 'ComboBox', {
             options: [{code: 'a', name: 'Alpha'}],
         } as any);
         assert.equal(val, 'Unknown');
     });
 
-    it('DatePicker  — normalize date to store format', () => {
+    it('DatePicker  â€” normalize date to store format', () => {
         const val = normalizePasteValue('2024/6/8', col, row, 'r1', 'DatePicker', {format: 'ymd'} as any);
         assert.equal(val, '20240608');
     });

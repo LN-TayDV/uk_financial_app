@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 /**
- * Upload nhiều file  Etriển khai Vue (tương đương base.web ntsMultiFileUpload)
+ * Upload nhiá»u file â€Etriá»ƒn khai Vue (tÆ°Æ¡ng Ä‘Æ°Æ¡ng base.web ntsMultiFileUpload)
  */
 import {toRef, watch} from 'vue';
 import type {NtsMultiFileUploadOptions} from './fileupload/types';

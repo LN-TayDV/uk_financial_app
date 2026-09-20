@@ -1,5 +1,5 @@
 /**
- * File API — triển khai fetch (không phụ thuộc jQuery.ajax / legacy-request)
+ * File API â€” triá»ƒn khai fetch (khÃ´ng phá»¥ thuá»™c jQuery.ajax / legacy-request)
  */
 import {ajax, getCsrfToken} from './ajax';
 import {buildWebApiUrl, location, WEB_APP_NAME} from './locator';
@@ -35,7 +35,7 @@ export function liveViewImage(fileId: string): string {
         .serialize();
 }
 
-/** Upload file — POST FormData */
+/** Upload file â€” POST FormData */
 export async function uploadFile(data: FormData): Promise<unknown> {
     const appId = resolveAppId();
     const path = appId === 'hc'
@@ -76,7 +76,7 @@ export function isFileExist(fileId: string) {
     return ajax('com', `/shr/infra/file/storage/isexist/${fileId}`);
 }
 
-/** Bề mặt global công khai */
+/** Bá» máº·t global cÃ´ng khai */
 export const common_request_file_api = {
     liveView,
     liveViewImage,

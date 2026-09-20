@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 /**
- * combobox-ko-ext / ntsComboBox — DOM igCombo + base.css (không phụ thuộc jQuery)
+ * combobox-ko-ext / ntsComboBox â€” DOM igCombo + base.css (khÃ´ng phá»¥ thuá»™c jQuery)
  */
 import {toRefs} from 'vue';
 
@@ -27,7 +27,7 @@ const props = withDefaults(
         visibleItemsCount?: number;
         dropDownAttachedToBody?: boolean;
         width?: number | string;
-        /** KO selectFirstIfNull — mặc định true */
+        /** KO selectFirstIfNull â€” máº·c Ä‘á»‹nh true */
         selectFirstIfNull?: boolean;
     }>(),
     {
@@ -175,7 +175,7 @@ const {
                 class="ui-igcombo-button ui-state-default ui-unselectable ui-igcombo-button-ltr"
                 @click.stop="toggleOpen"
             >
-                <div class="ui-igcombo-buttonicon">▼</div>
+                <div class="ui-igcombo-buttonicon">â–¼</div>
             </div>
 
             <div

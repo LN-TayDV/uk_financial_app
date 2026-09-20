@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 /**
- * Toolbar hàng đầu màn phân tích — chuẩn hoá pattern đã lặp lại tay ở 16 màn
- * (period badge + Export + "?"-explain + link nguồn dữ liệu + deep-link chéo màn).
+ * Toolbar hÃ ng Ä‘áº§u mÃ n phÃ¢n tÃ­ch â€” chuáº©n hoÃ¡ pattern Ä‘Ã£ láº·p láº¡i tay á»Ÿ 16 mÃ n
+ * (period badge + Export + "?"-explain + link nguá»“n dá»¯ liá»‡u + deep-link chÃ©o mÃ n).
  */
 defineOptions({name: 'NtsScreenHeader'});
 
@@ -15,7 +15,7 @@ withDefaults(
       deepLinkText?: string;
     }>(),
     {
-      periodLabel: 'Kỳ phân tích (asOf)',
+      periodLabel: 'Ká»³ phÃ¢n tÃ­ch (asOf)',
     },
 );
 

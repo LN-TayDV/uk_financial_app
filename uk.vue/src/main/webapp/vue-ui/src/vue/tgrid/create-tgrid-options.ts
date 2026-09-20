@@ -2,7 +2,7 @@ import type {TGridFeatureColumnFix, TGridFeaturePaging, TGridOptions} from './ty
 import {FEATURE} from './types';
 import {getDefaultBodyRowHeight, getDefaultHeaderHeight} from './theme-defaults';
 
-/** COLUMN_FIX cho cột định danh (code + name) — H-scroll phần còn lại. */
+/** COLUMN_FIX cho cá»™t Ä‘á»‹nh danh (code + name) â€” H-scroll pháº§n cÃ²n láº¡i. */
 export function tgridIdentityFix(...columnKeys: string[]): TGridFeatureColumnFix {
     return {
         name: FEATURE.COLUMN_FIX,
@@ -10,7 +10,7 @@ export function tgridIdentityFix(...columnKeys: string[]): TGridFeatureColumnFix
     };
 }
 
-/** Client paging — catalogs with maxRows desk height (SPA Phase D). */
+/** Client paging â€” catalogs with maxRows desk height (SPA Phase D). */
 export function tgridPaging(pageSize: number, currentPageIndex = 0): TGridFeaturePaging {
     return {
         name: FEATURE.PAGING,
@@ -23,7 +23,7 @@ export function tgridPaging(pageSize: number, currentPageIndex = 0): TGridFeatur
  * Legacy `new nts.uk.ui.tgrid.MGrid(container, options)` factory
  * In Vue apps <NtsTGrid :options="opts" /> recommended
  *
- * Default `stretch: 'content'` — giữ width cột tường minh, H-scroll khi tổng > pane.
+ * Default `stretch: 'content'` â€” giá»¯ width cá»™t tÆ°á»ng minh, H-scroll khi tá»•ng > pane.
  */
 export function createTGridOptions(partial: TGridOptions): TGridOptions {
     const identityKeys = partial.fixIdentityKeys?.filter(Boolean) ?? [];

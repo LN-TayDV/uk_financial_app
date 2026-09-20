@@ -1,94 +1,94 @@
 /**
- * Chuỗi UI mặc định — uk.vue phục vụ người Việt (fallback khi chưa có i18n DB).
+ * Chuá»—i UI máº·c Ä‘á»‹nh â€” uk.vue phá»¥c vá»¥ ngÆ°á»i Viá»‡t (fallback khi chÆ°a cÃ³ i18n DB).
  */
 export const viLocale = {
     datepicker: {
         formatMonthYear(month1Based: number, year: number): string {
-            return `Tháng ${month1Based} Năm ${year}`;
+            return `ThÃ¡ng ${month1Based} NÄƒm ${year}`;
         },
         formatYear(year: number, fiscal = false): string {
-            return fiscal ? `Năm tài chính ${year}` : `Năm ${year}`;
+            return fiscal ? `NÄƒm tÃ i chÃ­nh ${year}` : `NÄƒm ${year}`;
         },
         formatYearRange(startYear: number, endYear: number): string {
-            return `${startYear} – ${endYear}`;
+            return `${startYear} â€“ ${endYear}`;
         },
-        /** Prefix trong ô year / fiscalYear (đọc trái → phải: Năm 2027) */
-        yearSuffix: 'Năm',
-        fiscalYearSuffix: 'Năm tài chính',
-        today: 'Hôm nay',
-        clear: 'Xóa',
-        prev: '‹',
-        next: '›',
+        /** Prefix trong Ã´ year / fiscalYear (Ä‘á»c trÃ¡i â†’ pháº£i: NÄƒm 2027) */
+        yearSuffix: 'NÄƒm',
+        fiscalYearSuffix: 'NÄƒm tÃ i chÃ­nh',
+        today: 'HÃ´m nay',
+        clear: 'XÃ³a',
+        prev: 'â€¹',
+        next: 'â€º',
     },
     dateRange: {
-        label: 'Khoảng ngày',
-        start: 'bắt đầu',
-        end: 'kết thúc',
-        input: 'Nhập liệu',
-        startDate: 'Ngày bắt đầu',
-        endDate: 'Ngày kết thúc',
+        label: 'Khoáº£ng ngÃ y',
+        start: 'báº¯t Ä‘áº§u',
+        end: 'káº¿t thÃºc',
+        input: 'Nháº­p liá»‡u',
+        startDate: 'NgÃ y báº¯t Ä‘áº§u',
+        endDate: 'NgÃ y káº¿t thÃºc',
         rangeSeparator: '~',
         maxRangeExceeded(max: number, unitLabel: string): string {
-            return `Khoảng thời gian tối đa là ${max} ${unitLabel}`;
+            return `Khoáº£ng thá»i gian tá»‘i Ä‘a lÃ  ${max} ${unitLabel}`;
         },
     },
     rangeUnits: {
-        years: 'năm',
-        months: 'tháng',
-        days: 'ngày',
-        weeks: 'tuần',
-        hours: 'giờ',
+        years: 'nÄƒm',
+        months: 'thÃ¡ng',
+        days: 'ngÃ y',
+        weeks: 'tuáº§n',
+        hours: 'giá»',
     } as Record<string, string>,
     errors: {
-        available: 'Có lỗi',
-        dialogTitle: 'Danh sách lỗi',
-        messageColumn: 'Nội dung',
-        codeColumn: 'Mã lỗi',
-        undefinedCode: 'Mã không xác định',
+        available: 'CÃ³ lá»—i',
+        dialogTitle: 'Danh sÃ¡ch lá»—i',
+        messageColumn: 'Ná»™i dung',
+        codeColumn: 'MÃ£ lá»—i',
+        undefinedCode: 'MÃ£ khÃ´ng xÃ¡c Ä‘á»‹nh',
     },
     common: {
-        search: 'Tìm kiếm',
-        filter: 'Lọc',
-        close: 'Đóng',
-        confirm: 'Xác nhận',
-        cancel: 'Hủy',
-        apply: 'Áp dụng',
-        browse: 'Chọn tệp',
-        logout: 'Đăng xuất',
-        legend: 'Chú thích',
-        fileName: 'Tên tệp',
+        search: 'TÃ¬m kiáº¿m',
+        filter: 'Lá»c',
+        close: 'ÄÃ³ng',
+        confirm: 'XÃ¡c nháº­n',
+        cancel: 'Há»§y',
+        apply: 'Ãp dá»¥ng',
+        browse: 'Chá»n tá»‡p',
+        logout: 'ÄÄƒng xuáº¥t',
+        legend: 'ChÃº thÃ­ch',
+        fileName: 'TÃªn tá»‡p',
         page: 'Trang',
-        month: 'Tháng',
-        day: 'Ngày',
-        name: 'Tên',
-        codeAndNameSearch: 'Tìm theo mã hoặc tên...',
-        otherColors: 'Màu khác',
-        hide: 'Ẩn',
-        pdfCorrupt: 'Tệp bị hỏng hoặc không đúng định dạng PDF.',
-        imageBrowse: 'Chọn ảnh',
-        cropSelectArea: 'Chọn vùng hiển thị',
-        cropApplyMain: 'Áp dụng vùng chọn làm hiển thị chính',
-        cropDragHint: 'Kéo để thay đổi vùng',
+        month: 'ThÃ¡ng',
+        day: 'NgÃ y',
+        name: 'TÃªn',
+        codeAndNameSearch: 'TÃ¬m theo mÃ£ hoáº·c tÃªn...',
+        otherColors: 'MÃ u khÃ¡c',
+        hide: 'áº¨n',
+        pdfCorrupt: 'Tá»‡p bá»‹ há»ng hoáº·c khÃ´ng Ä‘Ãºng Ä‘á»‹nh dáº¡ng PDF.',
+        imageBrowse: 'Chá»n áº£nh',
+        cropSelectArea: 'Chá»n vÃ¹ng hiá»ƒn thá»‹',
+        cropApplyMain: 'Ãp dá»¥ng vÃ¹ng chá»n lÃ m hiá»ƒn thá»‹ chÃ­nh',
+        cropDragHint: 'KÃ©o Ä‘á»ƒ thay Ä‘á»•i vÃ¹ng',
         formatTimeWithDay(days: number, hours: string, minutes: string): string {
-            if (days > 0) return `${days} ngày ${hours}:${minutes}`;
+            if (days > 0) return `${days} ngÃ y ${hours}:${minutes}`;
             return `${hours}:${minutes}`;
         },
         formatYearLabel(year: number): string {
-            return `Năm ${year}`;
+            return `NÄƒm ${year}`;
         },
         formatDayLabel(day: number): string {
-            return `Ngày ${day}`;
+            return `NgÃ y ${day}`;
         },
-        /** monthDays model (315 = 15/03) → ngày 15 tháng 3 */
+        /** monthDays model (315 = 15/03) â†’ ngÃ y 15 thÃ¡ng 3 */
         formatMonthDaysLong(value: number): string {
             const n = Number(value);
             if (!n) return '';
             const month = Math.floor(n / 100);
             const day = n % 100;
             if (!month || !day) return '';
-            return `ngày ${day} tháng ${month}`;
+            return `ngÃ y ${day} thÃ¡ng ${month}`;
         },
-        /** monthDays model → dd/MM (chỉ ngày/tháng, không năm) */
+        /** monthDays model â†’ dd/MM (chá»‰ ngÃ y/thÃ¡ng, khÃ´ng nÄƒm) */
         formatMonthDaysShort(value: number): string {
             const n = Number(value);
             if (!n) return '';
@@ -98,49 +98,49 @@ export const viLocale = {
             return `${String(day).padStart(2, '0')}/${String(month).padStart(2, '0')}`;
         },
         monthNames: [
-            'Tháng 1',
-            'Tháng 2',
-            'Tháng 3',
-            'Tháng 4',
-            'Tháng 5',
-            'Tháng 6',
-            'Tháng 7',
-            'Tháng 8',
-            'Tháng 9',
-            'Tháng 10',
-            'Tháng 11',
-            'Tháng 12',
+            'ThÃ¡ng 1',
+            'ThÃ¡ng 2',
+            'ThÃ¡ng 3',
+            'ThÃ¡ng 4',
+            'ThÃ¡ng 5',
+            'ThÃ¡ng 6',
+            'ThÃ¡ng 7',
+            'ThÃ¡ng 8',
+            'ThÃ¡ng 9',
+            'ThÃ¡ng 10',
+            'ThÃ¡ng 11',
+            'ThÃ¡ng 12',
         ] as const,
     },
     navigation: {
-        defaultMenu: 'Danh mục',
+        defaultMenu: 'Danh má»¥c',
     },
     search: {
-        targetNotFound: 'Không tìm thấy đối tượng',
+        targetNotFound: 'KhÃ´ng tÃ¬m tháº¥y Ä‘á»‘i tÆ°á»£ng',
     },
     time: {
-        invalidFormat: 'Định dạng không hợp lệ',
-        /** Hiển thị người dùng (ô nhập, lịch) */
+        invalidFormat: 'Äá»‹nh dáº¡ng khÃ´ng há»£p lá»‡',
+        /** Hiá»ƒn thá»‹ ngÆ°á»i dÃ¹ng (Ã´ nháº­p, lá»‹ch) */
         displayDate: 'DD/MM/YYYY',
-        /** Lưu model / API — tương thích legacy */
+        /** LÆ°u model / API â€” tÆ°Æ¡ng thÃ­ch legacy */
         valueDate: 'YYYY/MM/DD',
-        /** Tháng/năm — hiển thị MM/yyyy (đọc trái → phải) */
+        /** ThÃ¡ng/nÄƒm â€” hiá»ƒn thá»‹ MM/yyyy (Ä‘á»c trÃ¡i â†’ pháº£i) */
         displayYearMonth: 'MM/YYYY',
-        /** Tháng/năm — model */
+        /** ThÃ¡ng/nÄƒm â€” model */
         valueYearMonth: 'YYYY/MM',
         displayDateTime: 'DD/MM/YYYY HH:mm',
         defaultDisplayPattern: 'dd/MM/yyyy HH:mm:ss',
         weekdaysFull: [
-            'Chủ nhật',
-            'Thứ hai',
-            'Thứ ba',
-            'Thứ tư',
-            'Thứ năm',
-            'Thứ sáu',
-            'Thứ bảy',
+            'Chá»§ nháº­t',
+            'Thá»© hai',
+            'Thá»© ba',
+            'Thá»© tÆ°',
+            'Thá»© nÄƒm',
+            'Thá»© sÃ¡u',
+            'Thá»© báº£y',
         ] as const,
         weekdaysShort: ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'] as const,
-        /** yearMonth số (202606) → MM/yyyy */
+        /** yearMonth sá»‘ (202606) â†’ MM/yyyy */
         formatYearMonthNumeric(yearMonth: number): string {
             const n = parseInt(String(yearMonth), 10);
             const year = Math.floor(n / 100);
@@ -148,81 +148,81 @@ export const viLocale = {
             const mm = String(month).padStart(2, '0');
             return `${mm}/${year}`;
         },
-        /** Nhãn tháng/năm đọc được (picker yearmonth) */
+        /** NhÃ£n thÃ¡ng/nÄƒm Ä‘á»c Ä‘Æ°á»£c (picker yearmonth) */
         formatYearMonthLabel(month1Based: number, year: number): string {
-            return `Tháng ${month1Based}/${year}`;
+            return `ThÃ¡ng ${month1Based}/${year}`;
         },
-        /** Ghép nhãn ca (Ngày sau 8:00) — có khoảng trắng chuẩn tiếng Việt */
+        /** GhÃ©p nhÃ£n ca (NgÃ y sau 8:00) â€” cÃ³ khoáº£ng tráº¯ng chuáº©n tiáº¿ng Viá»‡t */
         formatDayAttrWithClock(dayAttrLabel: string, clock: string): string {
             return dayAttrLabel ? `${dayAttrLabel} ${clock}` : clock;
         },
     },
     number: {
-        /** Chuẩn VN: 1.234.567 */
+        /** Chuáº©n VN: 1.234.567 */
         groupSeparator: '.',
-        /** Chuẩn VN: 12,5 */
+        /** Chuáº©n VN: 12,5 */
         decimalSeparator: ',',
     },
     japanEra: {
         formatYear(empire: string, year: number): string {
-            return `${empire} năm ${year}`;
+            return `${empire} nÄƒm ${year}`;
         },
         formatYearMonth(empire: string, year: number, month: number): string {
-            return `${empire} năm ${year} tháng ${month}`;
+            return `${empire} nÄƒm ${year} thÃ¡ng ${month}`;
         },
         formatDate(empire: string, year: number, month: number, day: number): string {
-            return `${empire} năm ${year} tháng ${month} ngày ${day}`;
+            return `${empire} nÄƒm ${year} thÃ¡ng ${month} ngÃ y ${day}`;
         },
     },
     runtime: {
-        jqueryLoadFailed: 'Không tải được jQuery',
+        jqueryLoadFailed: 'KhÃ´ng táº£i Ä‘Æ°á»£c jQuery',
         jqueryUiLoadFailed:
-            'Không tải được jQuery UI (thiếu widget sortable — kiểm tra /lib/generic/jqueryui/jquery-ui.min.js)',
+            'KhÃ´ng táº£i Ä‘Æ°á»£c jQuery UI (thiáº¿u widget sortable â€” kiá»ƒm tra /lib/generic/jqueryui/jquery-ui.min.js)',
         i18nLoadFailed(url: string): string {
-            return `Không tải được tài nguyên i18n: ${url}`;
+            return `KhÃ´ng táº£i Ä‘Æ°á»£c tÃ i nguyÃªn i18n: ${url}`;
         },
     },
     fileUpload: {
         maxSizeExceeded(mb: number): string {
-            return `Kích thước tệp vượt quá ${mb} MB`;
+            return `KÃ­ch thÆ°á»›c tá»‡p vÆ°á»£t quÃ¡ ${mb} MB`;
         },
     },
     pdf: {
         fileNotFound(ids: string): string {
-            return `Không tìm thấy tệp có mã "${ids}"`;
+            return `KhÃ´ng tÃ¬m tháº¥y tá»‡p cÃ³ mÃ£ "${ids}"`;
         },
     },
     dayAttr: {
-        previousDay: 'Ngày trước',
-        presentDay: 'Cùng ngày',
-        nextDay: 'Ngày sau',
-        twoDaysLater: 'Hai ngày sau',
+        previousDay: 'NgÃ y trÆ°á»›c',
+        presentDay: 'CÃ¹ng ngÃ y',
+        nextDay: 'NgÃ y sau',
+        twoDaysLater: 'Hai ngÃ y sau',
     },
     constraint: {
-        halfWidth: 'Nửa chiều (ASCII)',
-        fullWidth: 'Toàn chiều (Unicode)',
-        alphaNumeric: 'Chữ và số Latin',
-        alphabet: 'Chữ cái Latin',
-        numeric: 'Chỉ chữ số',
-        kana: 'Katakana (nhập liệu Nhật)',
-        halfInt: 'Số nguyên hoặc bước 0,5',
+        halfWidth: 'Ná»­a chiá»u (ASCII)',
+        fullWidth: 'ToÃ n chiá»u (Unicode)',
+        alphaNumeric: 'Chá»¯ vÃ  sá»‘ Latin',
+        alphabet: 'Chá»¯ cÃ¡i Latin',
+        numeric: 'Chá»‰ chá»¯ sá»‘',
+        kana: 'Katakana (nháº­p liá»‡u Nháº­t)',
+        halfInt: 'Sá»‘ nguyÃªn hoáº·c bÆ°á»›c 0,5',
         maxCharsSuffix(max: number): string {
-            return `, tối đa ${max} ký tự`;
+            return `, tá»‘i Ä‘a ${max} kÃ½ tá»±`;
         },
     },
     formLabel: {
-        /** Nhãn bắt buộc — tương đương Required / （必須） */
-        requiredMark: '(Bắt buộc)',
+        /** NhÃ£n báº¯t buá»™c â€” tÆ°Æ¡ng Ä‘Æ°Æ¡ng Required / ï¼ˆå¿…é ˆï¼‰ */
+        requiredMark: '(Báº¯t buá»™c)',
     },
     colorPicker: {
-        otherColors: 'Màu khác',
-        hide: 'Ẩn',
-        decide: 'Xác nhận',
-        cancel: 'Hủy',
+        otherColors: 'MÃ u khÃ¡c',
+        hide: 'áº¨n',
+        decide: 'XÃ¡c nháº­n',
+        cancel: 'Há»§y',
     },
 } as const;
 
-/** Chrome UI — luôn dùng tiếng Việt (tránh fallback ja từ BE khi chưa có bản vi). */
+/** Chrome UI â€” luÃ´n dÃ¹ng tiáº¿ng Viá»‡t (trÃ¡nh fallback ja tá»« BE khi chÆ°a cÃ³ báº£n vi). */
 export function getViUiText(_resourceId: string, viText: string): string {
     return viText;
 }

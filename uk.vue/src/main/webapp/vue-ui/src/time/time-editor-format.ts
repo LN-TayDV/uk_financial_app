@@ -1,5 +1,5 @@
 /**
- * TimeEditor — tách hiển thị vi-VN (dd/MM, MM/yyyy) và giá trị model (YYYY/MM/DD).
+ * TimeEditor â€” tÃ¡ch hiá»ƒn thá»‹ vi-VN (dd/MM, MM/yyyy) vÃ  giÃ¡ trá»‹ model (YYYY/MM/DD).
  */
 import {viLocale} from '../locale/vi';
 import {parseMoment} from './dayjs-parse';

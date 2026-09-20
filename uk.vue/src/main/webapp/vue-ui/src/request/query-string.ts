@@ -1,4 +1,4 @@
-﻿/** base.web nts.uk.request.QueryString */
+/** base.web nts.uk.request.QueryString */
 
 export class QueryString {
     items: Record<string, string> = {};

@@ -1,7 +1,7 @@
-/** @module nts.uk.time — base.web time.ts より移植 (moment 要) */
+/** @module nts.uk.time â€” base.web time.ts ã‚ˆã‚Šç§»æ¤ (moment è¦) */
 
 /* eslint-disable */
-// @ts-nocheck — レガシー移植層。段階的に ES module へ分解予定。
+// @ts-nocheck â€” ãƒ¬ã‚¬ã‚·ãƒ¼ç§»æ¤å±¤ã€‚æ®µéšŽçš„ã« ES module ã¸åˆ†è§£äºˆå®šã€‚
 
 declare const nts: any;
 declare const _: any;
@@ -36,11 +36,11 @@ const defaultInputFormat = [
     "Hmm",
     "YYYY"];
 
-const dotW = ["日曜日", "月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日"];
+const dotW = ["æ—¥æ›œæ—¥", "æœˆæ›œæ—¥", "ç«æ›œæ—¥", "æ°´æ›œæ—¥", "æœ¨æ›œæ—¥", "é‡‘æ›œæ—¥", "åœŸæ›œæ—¥"];
 
 function getYearMonthJapan(year, month?) {
     if (month)
-        return year + "年 " + month + " 月";
+        return year + "å¹´ " + month + " æœˆ";
     return year;
 }
 
@@ -80,7 +80,7 @@ export class JapanYear {
     }
 
     public toString() {
-        return `${this.empire}${this.year}年`;
+        return `${this.empire}${this.year}å¹´`;
     }
 }
 
@@ -98,7 +98,7 @@ export class JapanYearMonth extends JapanYear {
     }
 
     public toString() {
-        return `${this.empire}${this.year}年${this.month}`;
+        return `${this.empire}${this.year}å¹´${this.month}`;
     }
 }
 
@@ -115,7 +115,7 @@ export class JapanDate extends JapanYearMonth {
     }
 
     public toString() {
-        return `${this.empire}${this.year}年${this.month}月${this.date}日`;
+        return `${this.empire}${this.year}å¹´${this.month}æœˆ${this.date}æ—¥`;
     }
 }
 
@@ -915,15 +915,15 @@ export class DateTimeFormatter {
     shortYmdwPattern = /^\d{4}\/\d{1,2}\/\d{1,2}\(\w+\)$/;
     shortYmPattern = /^\d{4}\/\d{1,2}$/;
     shortMdPattern = /^\d{1,2}\/\d{1,2}$/;
-    longYmdPattern = /^\d{4}年\d{1,2}月d{1,2}日$/;
-    longYmdwPattern = /^\d{4}年\d{1,2}月d{1,2}日\(\w+\)$/;
-    longFPattern = /^\d{4}年度$/;
-    longJmdPattern = /^\w{2}\d{1,3}年\d{1,2}月d{1,2}日$/;
-    longJmPattern = /^\w{2}\d{1,3}年\d{1,2}月$/;
+    longYmdPattern = /^\d{4}å¹´\d{1,2}æœˆd{1,2}æ—¥$/;
+    longYmdwPattern = /^\d{4}å¹´\d{1,2}æœˆd{1,2}æ—¥\(\w+\)$/;
+    longFPattern = /^\d{4}å¹´åº¦$/;
+    longJmdPattern = /^\w{2}\d{1,3}å¹´\d{1,2}æœˆd{1,2}æ—¥$/;
+    longJmPattern = /^\w{2}\d{1,3}å¹´\d{1,2}æœˆ$/;
     fullDateTimeShortPattern = /^\d{4}\/\d{1,2}\/\d{1,2} \d+:\d{2}:\d{2}$/;
     timeShortHmsPattern = /^\d+:\d{2}:\d{2}$/;
     timeShortHmPattern = /^\d+:\d{2}$/;
-    days = ['日', '月', '火', '水', '木', '金', '土'];
+    days = ['æ—¥', 'æœˆ', 'ç«', 'æ°´', 'æœ¨', 'é‡‘', 'åœŸ'];
 
     shortYmd(date: string) {
         let d = this.dateOf(date);
@@ -976,7 +976,7 @@ export class DateTimeFormatter {
     }
 
     toLongJpDate(d: Date) {
-        return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日';
+        return d.getFullYear() + 'å¹´' + (d.getMonth() + 1) + 'æœˆ' + d.getDate() + 'æ—¥';
     }
 
     longF(date: string) {
@@ -984,7 +984,7 @@ export class DateTimeFormatter {
         if (this.longFPattern.test(d)) return d;
         if (this.shortYmdPattern.test(d)) {
             let mDate = new Date(d);
-            return this.fiscalYearOf(mDate) + '年度';
+            return this.fiscalYearOf(mDate) + 'å¹´åº¦';
         }
     }
 
@@ -998,7 +998,7 @@ export class DateTimeFormatter {
         let d = this.dateOf(date);
         if (this.longJmPattern.test(d)) return d;
         let jpDate = this.fullJapaneseDateOf(d);
-        let start = jpDate.indexOf("月");
+        let start = jpDate.indexOf("æœˆ");
         if (start !== -1) {
             return jpDate.substring(0, start + 1);
         }

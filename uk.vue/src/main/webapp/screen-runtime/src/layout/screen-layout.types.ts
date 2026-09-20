@@ -1,13 +1,13 @@
-/** Dùng cho shell ScreenLayout — API cấp thấp. Màn hình nghiệp vụ dùng title / shell của @Bean */
+/** DÃ¹ng cho shell ScreenLayout â€” API cáº¥p tháº¥p. MÃ n hÃ¬nh nghiá»‡p vá»¥ dÃ¹ng title / shell cá»§a @Bean */
 export type ScreenLayoutOptions = {
-    /** Tên màn hình trên header. false để ẩn */
+    /** TÃªn mÃ n hÃ¬nh trÃªn header. false Ä‘á»ƒ áº©n */
     screenTitle?: string | boolean;
-    /** Từ session (không khai báo trong Bean) */
+    /** Tá»« session (khÃ´ng khai bÃ¡o trong Bean) */
     userName?: string;
-    /** Từ session (không khai báo trong Bean) */
+    /** Tá»« session (khÃ´ng khai bÃ¡o trong Bean) */
     companyName?: string;
-    /** Nút lỗi trên function-bar — click mở error dialog (vị trí legacy) */
+    /** NÃºt lá»—i trÃªn function-bar â€” click má»Ÿ error dialog (vá»‹ trÃ­ legacy) */
     showErrorButton?: boolean;
-    /** Chế độ chiều cao cố định cho ui-contents */
+    /** Cháº¿ Ä‘á»™ chiá»u cao cá»‘ Ä‘á»‹nh cho ui-contents */
     fixedHeight?: boolean;
 };

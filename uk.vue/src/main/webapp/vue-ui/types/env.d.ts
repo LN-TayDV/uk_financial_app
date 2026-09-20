@@ -2,12 +2,12 @@
 /// <reference path="../public/lib/generic/jquery/jquery.d.ts" />
 /// <reference path="../src/jquery-shims/jquery-ui.d.ts" />
 
-/** Vue 3 script setup — IDE（IntelliJ / vue-tsc）用 */
+/** Vue 3 script setup â€” IDEï¼ˆIntelliJ / vue-tscï¼‰ç”¨ */
 /// <reference types="vue/macros-global" />
 
 declare module '*.vue' {
   import type { DefineComponent } from 'vue';
-  /** Volar suy luận props từ SFC — fallback cho phép attr/slot không khai báo cứng */
+  /** Volar suy luáº­n props tá»« SFC â€” fallback cho phÃ©p attr/slot khÃ´ng khai bÃ¡o cá»©ng */
   const component: DefineComponent<
     Record<string, unknown>,
     Record<string, unknown>,
@@ -31,7 +31,7 @@ declare module '*.css' {
   export default content;
 }
 
-/** UK グローバルコンテキスト（実行時にホストアプリが注入） */
+/** UK ã‚°ãƒ­ãƒ¼ãƒãƒ«ã‚³ãƒ³ãƒ†ã‚­ã‚¹ãƒˆï¼ˆå®Ÿè¡Œæ™‚ã«ãƒ›ã‚¹ãƒˆã‚¢ãƒ—ãƒªãŒæ³¨å…¥ï¼‰ */
 declare const __viewContext: {
   user: {
     employeeId?: string;
@@ -45,7 +45,7 @@ declare const __viewContext: {
 
 declare namespace nts {
   namespace uk {
-    /** registerNtsUkGlobals() で注入 — 型は vue-ui/src と同期 */
+    /** registerNtsUkGlobals() ã§æ³¨å…¥ â€” åž‹ã¯ vue-ui/src ã¨åŒæœŸ */
     const util: typeof import('../src/util');
     const text: typeof import('../src/text');
     const ntsNumber: typeof import('../src/number');
@@ -67,7 +67,7 @@ declare namespace nts {
       function setItem(key: string, value: string): void;
       function removeItem(key: string): void;
     }
-    /** wireLegacyGlobals — base.web 互換 */
+    /** wireLegacyGlobals â€” base.web äº’æ› */
     let localStorage: unknown;
     let cookie: unknown;
   }
@@ -78,6 +78,6 @@ declare type JQueryPromise<T> = Promise<T>;
 interface Window {
     $: JQueryStatic;
     jQuery: JQueryStatic;
-    /** S6検証 — trueでbase-lite.cssを読込 */
+    /** S6æ¤œè¨¼ â€” trueã§base-lite.cssã‚’èª­è¾¼ */
     __UK_FN_S6_LITE_BASE__?: boolean;
 }

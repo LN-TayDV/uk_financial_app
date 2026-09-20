@@ -1,9 +1,9 @@
 /**
- * Tương đương dialog-jquery-ext dialogPositionControl / jQuery UI .dialog draggable
+ * TÆ°Æ¡ng Ä‘Æ°Æ¡ng dialog-jquery-ext dialogPositionControl / jQuery UI .dialog draggable
  */
 import {ensureSortable} from '../sortable/load-sortable';
 
-/** Hiển thềElần đầu  Egiữa viewport (tương đương ntsDialogEx centerUp) */
+/** Hiá»ƒn thá»Eláº§n Ä‘áº§u â€Egiá»¯a viewport (tÆ°Æ¡ng Ä‘Æ°Æ¡ng ntsDialogEx centerUp) */
 export function centerDialogElement(dialog: HTMLElement): void {
     dialog.style.position = 'fixed';
     dialog.style.margin = '0';
@@ -18,12 +18,12 @@ export function centerDialogElement(dialog: HTMLElement): void {
     dialog.style.left = `${left}px`;
 }
 
-/** Teleport layer  EjQuery draggable は position:fixed を壊すため native のみ */
+/** Teleport layer â€EjQuery draggable ã¯ position:fixed ã‚’å£Šã™ãŸã‚ native ã®ã¿ */
 function isDialogLayerHost(dialog: HTMLElement): boolean {
     return !!dialog.closest('.nts-dialog-layer, .nts-modal-layer');
 }
 
-/** Kéo bằng title bar (hành vi mặc định legacy jQuery UI dialog) */
+/** KÃ©o báº±ng title bar (hÃ nh vi máº·c Ä‘á»‹nh legacy jQuery UI dialog) */
 export async function enableDialogDrag(dialog: HTMLElement): Promise<() => void> {
     if (isDialogLayerHost(dialog)) {
         return attachNativeDialogDrag(dialog);
@@ -60,7 +60,7 @@ export async function enableDialogDrag(dialog: HTMLElement): Promise<() => void>
     return attachNativeDialogDrag(dialog);
 }
 
-/** Fallback khi chưa nạp jQuery UI */
+/** Fallback khi chÆ°a náº¡p jQuery UI */
 function attachNativeDialogDrag(dialog: HTMLElement): () => void {
     const titleBar = dialog.querySelector('.ui-dialog-titlebar') as HTMLElement | null;
     if (!titleBar) return () => {

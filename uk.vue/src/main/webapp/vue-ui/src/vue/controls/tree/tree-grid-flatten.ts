@@ -1,5 +1,5 @@
 /**
- * Làm phẳng cây NtsTreeGridView — logic thuần, test được
+ * LÃ m pháº³ng cÃ¢y NtsTreeGridView â€” logic thuáº§n, test Ä‘Æ°á»£c
  */
 export type TreeFlatRow = Record<string, unknown> & {
     _depth: number;

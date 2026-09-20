@@ -5,16 +5,16 @@ import {viLocale} from '@/locale/vi';
 import {validateDateTimeRange} from '../datetime-pair-range-validation';
 
 describe('validateDateTimeRange', () => {
-    const name = 'Khoảng thời gian';
+    const name = 'Khoáº£ng thá»i gian';
 
-    it('hợp lệ — model YYYY/MM/DD H:mm:ss', () => {
+    it('há»£p lá»‡ â€” model YYYY/MM/DD H:mm:ss', () => {
         assert.deepEqual(
             validateDateTimeRange('2024/01/01 9:00:00', '2024/01/02 18:00:00', name),
             {ok: true},
         );
     });
 
-    it('hợp lệ — hiển thị DD/MM/YYYY H:mm:ss', () => {
+    it('há»£p lá»‡ â€” hiá»ƒn thá»‹ DD/MM/YYYY H:mm:ss', () => {
         assert.deepEqual(
             validateDateTimeRange('01/01/2024 9:00:00', '02/01/2024 18:00:00', name),
             {ok: true},
@@ -27,7 +27,7 @@ describe('validateDateTimeRange', () => {
         assert.equal(r.messageId, 'MsgB_21');
     });
 
-    it('maxRange vượt quá', () => {
+    it('maxRange vÆ°á»£t quÃ¡', () => {
         const r = validateDateTimeRange(
             '2024/01/01 0:00:00',
             '2026/01/02 0:00:00',

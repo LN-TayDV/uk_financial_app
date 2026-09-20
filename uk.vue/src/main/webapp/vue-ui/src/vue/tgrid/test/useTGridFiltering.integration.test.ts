@@ -5,14 +5,14 @@ import {FEATURE} from '../types';
 import {mountFiltering, sampleRows} from './integration-harness';
 
 describe('useTGridFiltering integration', () => {
-    it('applyColumnFilter  — filter rows by value', () => {
+    it('applyColumnFilter  â€” filter rows by value', () => {
         const {filtering} = mountFiltering();
         filtering.applyColumnFilter('dept', ['A'], null);
         const ids = filtering.sortedFilteredData.value.map((r) => r.id);
         assert.deepEqual(ids.sort(), ['2', '3']);
     });
 
-    it('filter stack  — apply multiple columns in order', () => {
+    it('filter stack  â€” apply multiple columns in order', () => {
         const {filtering} = mountFiltering();
         filtering.applyColumnFilter('dept', ['A'], null);
         filtering.applyColumnFilter('amount', [10], null);
@@ -20,14 +20,14 @@ describe('useTGridFiltering integration', () => {
         assert.equal(filtering.sortedFilteredData.value[0].id, '2');
     });
 
-    it('date column  — YYYYMMDD format filter', () => {
+    it('date column  â€” YYYYMMDD format filter', () => {
         const {filtering} = mountFiltering();
         filtering.applyColumnFilter('date', ['20240608'], null);
         assert.equal(filtering.sortedFilteredData.value.length, 1);
         assert.equal(filtering.sortedFilteredData.value[0].id, '3');
     });
 
-    it('sortOrder  — ascending sort (blanks last)', () => {
+    it('sortOrder  â€” ascending sort (blanks last)', () => {
         const {filtering, mergedData} = mountFiltering();
         mergedData.value = [
             ...sampleRows,
@@ -40,7 +40,7 @@ describe('useTGridFiltering integration', () => {
         assert.equal(names[names.length - 1], '');
     });
 
-    it('clearColumnFilter  — filterclear', () => {
+    it('clearColumnFilter  â€” filterclear', () => {
         const {filtering} = mountFiltering();
         filtering.applyColumnFilter('dept', ['B'], null);
         assert.equal(filtering.sortedFilteredData.value.length, 1);
@@ -55,7 +55,7 @@ describe('useTGridFiltering integration', () => {
         assert.equal(filtering.getHeaderFilterIconClass('dept'), 'flt-sort-filter-asc');
     });
 
-    it('checkbox / button / switch 刁E — isFilterable false', () => {
+    it('checkbox / button / switch åˆE â€” isFilterable false', () => {
         const {filtering} = mountFiltering({
             columns: [
                 {key: 'id'},
@@ -78,7 +78,7 @@ describe('useTGridFiltering integration', () => {
         assert.equal(filtering.isFilterable('name'), true);
     });
 
-    it('columnSettings 持E��時  — リスト外�Eは filter 不可', () => {
+    it('columnSettings æŒEï¿½ï¿½æ™‚  â€” ãƒªã‚¹ãƒˆå¤–ï¿½Eã¯ filter ä¸å¯', () => {
         const {filtering} = mountFiltering({
             features: [{
                 name: FEATURE.FILTERING,

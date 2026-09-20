@@ -2,7 +2,7 @@ import { buildWebApiUrl, type WebAppId } from '@/request/locator';
 import { resolveWebAppId, webAppName } from './view-routing';
 
 /**
- * URL màn hình — cùng WebApp: `viewScreenUrl('ffr/001/b')` / WebApp khác: `viewScreenUrl('at', 'hbm/001/a')`
+ * URL mÃ n hÃ¬nh â€” cÃ¹ng WebApp: `viewScreenUrl('ffr/001/b')` / WebApp khÃ¡c: `viewScreenUrl('at', 'hbm/001/a')`
  */
 export function viewScreenUrl(viewPath: string): string;
 export function viewScreenUrl(appId: WebAppId, viewPath: string): string;
@@ -14,7 +14,7 @@ export function viewScreenUrl(a: string, b?: string): string {
     return typeof window !== 'undefined' ? `${window.location.origin}${path}` : path;
 }
 
-/** REST API — giống buildWebApiUrl (bỏ appId thì resolveWebAppId từ URL) */
+/** REST API â€” giá»‘ng buildWebApiUrl (bá» appId thÃ¬ resolveWebAppId tá»« URL) */
 export function webApiUrl(path: string): string;
 export function webApiUrl(webAppId: WebAppId, path: string): string;
 export function webApiUrl(a: WebAppId | string, b?: string): string {

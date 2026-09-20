@@ -39,13 +39,13 @@ describe('resolveComboOptions', () => {
 });
 
 describe('comboDisplayLabel / referDisplayLabel', () => {
-    it('combo  — value from display label', () => {
+    it('combo  â€” value from display label', () => {
         const options = [{code: 'x', name: 'X-Ray'}];
         assert.equal(comboDisplayLabel({optionsValue: 'code', optionsText: 'name'} as any, 'x', options), 'X-Ray');
         assert.equal(comboDisplayLabel(undefined, 'missing', options), 'missing');
     });
 
-    it('refer  — pattern/list from label', () => {
+    it('refer  â€” pattern/list from label', () => {
         const label = referDisplayLabel(
             {
                 list: {r1: 't1'},

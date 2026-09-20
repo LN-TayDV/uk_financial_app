@@ -1,6 +1,6 @@
 /// <reference types="node" />
 /**
- * Cấu hình build/dev module màn hình — build/screen-discovery là single-source
+ * Cáº¥u hÃ¬nh build/dev module mÃ n hÃ¬nh â€” build/screen-discovery lÃ  single-source
  */
 import path from 'node:path';
 import {

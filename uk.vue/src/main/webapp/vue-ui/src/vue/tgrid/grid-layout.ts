@@ -155,7 +155,7 @@ export function wrapperPaneStyle(opts: {
     overflowY?: string;
     /** tgrid.ts createWrapper ? FREE/FIXED only padding-right:1px */
     padRight?: boolean;
-    /** free 横スクロールバー分 ? fixed 行境界を揃える */
+    /** free 窶ｰﾂ｡ﾆ湛ﾆ誰ﾆ陳債ーﾆ停ｹﾆ弛ﾂー窶｢ﾂｪ ? fixed ﾂ行窶ｹﾂｫﾅE窶堙ｰ窶伉ｵ窶堋ｦ窶堙ｩ */
     padBottom?: number;
     boxSizing?: 'border-box' | 'content-box';
     backgroundColor?: string;

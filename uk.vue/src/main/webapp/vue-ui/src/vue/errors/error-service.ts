@@ -93,7 +93,7 @@ export function clearAll(): void {
     errorsViewModel().clearError();
 }
 
-/** DOM から消えた control のエラーを除去（catalog タブ切替など） */
+/** DOM 窶堋ｩ窶堙ｧﾂ湘≫堋ｦ窶堋ｽ control 窶堙姑竪ﾆ停ｰﾂー窶堙ｰﾂ焦凪ｹﾅｽﾂ（catalog ﾆ耽ﾆ置ﾂ静倪佚問堙遺堙�ﾂ） */
 export function pruneOrphanErrors(): void {
     errorsViewModel().pruneOrphanErrors();
 }

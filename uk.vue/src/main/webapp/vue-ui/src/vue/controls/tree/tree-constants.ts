@@ -1,38 +1,38 @@
 /** tree-ko-ext / treegrid-ko-ext ? chi?u cao hang (tree DnD 30px) */
 export const TREE_ROW_HEIGHT = 30;
 
-/** treegrid-ko-ext ? chi?u cao headeritreegrid-shim thead 30px ‚Æˆê’vj */
+/** treegrid-ko-ext ? chi?u cao headerÂitreegrid-shim thead 30px â€šÃ†Ë†Ãªâ€™vÂj */
 export const TREE_GRID_HEADER_HEIGHT = 30;
 
-/** treegrid ? ŠK‘wƒCƒ“ƒfƒ“ƒgEexpanderi•Zo‚Æ•\¦‚Å‹¤—pj */
+/** treegrid ? Å Kâ€˜wÆ’CÆ’â€œÆ’fÆ’â€œÆ’gÂEexpanderÂiâ€¢ÂÅ½ZÂoâ€šÃ†â€¢\Å½Â¦â€šÃ…â€¹Â¤â€”pÂj */
 export const TREE_INDENT_PX = 8;
 export const TREE_EXPANDER_PX = 14;
 export const TREE_GRID_CELL_PAD_X = 20;
 
-/** igTree ? qŠK‘wƒCƒ“ƒfƒ“ƒg stepiTreeGrid TREE_INDENT_PX ‚Æ“¯Šúj */
+/** igTree ? Å½qÅ Kâ€˜wÆ’CÆ’â€œÆ’fÆ’â€œÆ’g stepÂiTreeGrid TREE_INDENT_PX â€šÃ†â€œÂ¯Å ÃºÂj */
 export const TREE_VIEW_INDENT_STEP_PX = TREE_INDENT_PX;
 export const TREE_VIEW_CELL_PAD_X = 8;
 
-/** ƒ‹[ƒg^qƒm[ƒh‚Ì¶ƒIƒtƒZƒbƒgipxj? •Zo—p */
+/** Æ’â€¹Â[Æ’gÂ^Å½qÆ’mÂ[Æ’hâ€šÃŒÂÂ¶Æ’IÆ’tÆ’ZÆ’bÆ’gÂipxÂj? â€¢ÂÅ½ZÂoâ€”p */
 export const treeViewNodeIndentPx = (depth: number): number => {
     if (depth <= 0) return TREE_EXPANDER_PX;
     return TREE_EXPANDER_PX + depth * TREE_VIEW_INDENT_STEP_PX;
 };
 
-/** ƒm[ƒhƒ‰ƒxƒ‹¶—]”’ ? depth ‚²‚Æ‚É’i·‚ğ•t‚¯‚é */
+/** Æ’mÂ[Æ’hÆ’â€°Æ’xÆ’â€¹ÂÂ¶â€”]â€â€™ ? depth â€šÂ²â€šÃ†â€šÃ‰â€™iÂÂ·â€šÃ°â€¢tâ€šÂ¯â€šÃ© */
 export const treeViewAnchorPaddingPx = (depth: number, hasChildren: boolean): number => {
     if (depth <= 0) return hasChildren ? TREE_EXPANDER_PX : 0;
     return TREE_EXPANDER_PX + depth * TREE_VIEW_INDENT_STEP_PX;
 };
 
-/** expander â‘Î”z’u‚Ì left */
+/** expander ÂÃ¢â€˜Ãâ€zâ€™uâ€šÃŒ left */
 export const treeViewExpanderLeftPx = (depth: number): number => depth * TREE_VIEW_INDENT_STEP_PX;
 
-/** Tree DnD ? ‘SsƒeƒLƒXƒg¶‘µ‚¦iŠK‘wƒCƒ“ƒfƒ“ƒg‚È‚µj */
+/** Tree DnD ? â€˜SÂsÆ’eÆ’LÆ’XÆ’gÂÂ¶â€˜Âµâ€šÂ¦ÂiÅ Kâ€˜wÆ’CÆ’â€œÆ’fÆ’â€œÆ’gâ€šÃˆâ€šÂµÂj */
 export const treeDndAnchorPaddingPx = (): number => TREE_EXPANDER_PX;
 export const treeDndExpanderLeftPx = (): number => 0;
 
-/** È—ª tooltip —p ? ©“®•‚ÌãŒÀi•¶š”j */
+/** ÂÃˆâ€”Âª tooltip â€”p ? Å½Â©â€œÂ®â€¢Ââ€šÃŒÂÃ£Å’Ã€Âiâ€¢Â¶Å½Å¡Ââ€Âj */
 export const TREE_DEFAULT_TEXT_LENGTH = 14;
 
 /** B? m?t global cong khai (window.nts.uk ? ???c registerNtsUkGlobals tham chi?u. Khong ???c xoa) */

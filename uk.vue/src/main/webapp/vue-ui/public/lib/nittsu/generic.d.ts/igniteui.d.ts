@@ -7025,7 +7025,7 @@ interface OlapFlatDataSourceOptionsMetadataCubeDimensionHierarchieLevel {
 
 	/**
  	 * A function called for each item of the data source array when level members are created.
-	 *                                     Based on the item parameter the function should return a value that will form the $.ig.Member’s name and caption.
+	 *                                     Based on the item parameter the function should return a value that will form the $.ig.Memberâ€™s name and caption.
 	 */
 	memberProvider?: Function;
 
@@ -43838,7 +43838,7 @@ interface IgGridScrollSettings {
 	smoothingStep?: number;
 
 	/**
- 	 * Sets or gets the modifier for how long the scroll ‘animation’ lasts when using the mouse wheel once. This is used only for the [smooth scrolling behavior](ui.iggrid#options:scrollSettings.smoothing).
+ 	 * Sets or gets the modifier for how long the scroll â€˜animationâ€™ lasts when using the mouse wheel once. This is used only for the [smooth scrolling behavior](ui.iggrid#options:scrollSettings.smoothing).
 	 *
 	 */
 	smoothingDuration?: number;
@@ -58148,7 +58148,7 @@ interface IgGridUpdatingColumnSetting {
 	editorType?: string;
 
 	/**
- 	 * Specifies а custom editor provider instance. More information about editor providers can be found [here](http://www.igniteui.com/help/implementing-custom-editor-provider) and [here](http://www.igniteui.com/help/working-with-combo-editor-provider).
+ 	 * Specifies Ð° custom editor provider instance. More information about editor providers can be found [here](http://www.igniteui.com/help/implementing-custom-editor-provider) and [here](http://www.igniteui.com/help/working-with-combo-editor-provider).
 	 * It should either extend $.ig.EditorProvider or have definitions for the following methods:
 	 * $.ig.EditorProvider = $.ig.EditorProvider|| $.ig.EditorProvider.extend({
 	 * createEditor: function (callbacks, key, editorOptions, tabIndex, format, element) {},
@@ -66178,7 +66178,7 @@ interface IgPivotDataSelectorDataSourceOptionsXmlaOptionsRequestOptions {
 	withCredentials?: boolean;
 
 	/**
- 	 * A callback to be invoked right before the request is send to the server. Extends beforeSend callback of jQuery.ajax’s options object.
+ 	 * A callback to be invoked right before the request is send to the server. Extends beforeSend callback of jQuery.ajaxâ€™s options object.
 	 */
 	beforeSend?: Function;
 
@@ -66352,7 +66352,7 @@ interface IgPivotDataSelectorDataSourceOptionsFlatDataOptionsMetadataCubeDimensi
 
 	/**
  	 * A function called for each item of the data source array when level members are created.
-	 *                                             Based on the item parameter the function should return a value that will form the $.ig.Member’s name and caption.
+	 *                                             Based on the item parameter the function should return a value that will form the $.ig.Memberâ€™s name and caption.
 	 */
 	memberProvider?: Function;
 
@@ -69795,7 +69795,7 @@ interface IgPivotViewDataSourceOptionsXmlaOptionsRequestOptions {
 	withCredentials?: boolean;
 
 	/**
- 	 * A callback to be invoked right before the request is send to the server. Extends beforeSend callback of jQuery.ajax’s options object.
+ 	 * A callback to be invoked right before the request is send to the server. Extends beforeSend callback of jQuery.ajaxâ€™s options object.
 	 */
 	beforeSend?: Function;
 
@@ -69969,7 +69969,7 @@ interface IgPivotViewDataSourceOptionsFlatDataOptionsMetadataCubeDimensionHierar
 
 	/**
  	 * A function called for each item of the data source array when level members are created.
-	 * Based on the item parameter the function should return a value that will form the $.ig.Member’s name and caption.
+	 * Based on the item parameter the function should return a value that will form the $.ig.Memberâ€™s name and caption.
 	 */
 	memberProvider?: Function;
 
@@ -70269,12 +70269,12 @@ interface IgPivotViewPivotGridOptions {
 	isParentInFrontForRows?: boolean;
 
 	/**
- 	 * A boolean value indicating wheter the column headers should be arranged for compact header layout – each hieararchy is in a single row.
+ 	 * A boolean value indicating wheter the column headers should be arranged for compact header layout â€“ each hieararchy is in a single row.
 	 */
 	compactColumnHeaders?: boolean;
 
 	/**
- 	 * A value indicating wheter the layout that row headers should be arranged. For compact header layout – each hieararchy is in a single column.
+ 	 * A value indicating wheter the layout that row headers should be arranged. For compact header layout â€“ each hieararchy is in a single column.
 	 */
 	rowHeadersLayout?: any;
 
@@ -74277,7 +74277,7 @@ interface IgScroll {
 	smoothingStep?: number;
 
 	/**
- 	 * Sets or gets the modifier for how long the scroll ‘animation’ lasts when using the mouse wheel once. This is used only for the smooth scrolling behavior.
+ 	 * Sets or gets the modifier for how long the scroll â€˜animationâ€™ lasts when using the mouse wheel once. This is used only for the smooth scrolling behavior.
 	 *
 	 */
 	smoothingDuration?: number;
@@ -74611,13 +74611,13 @@ interface JQuery {
 	igScroll(optionLiteral: 'option', optionName: "smoothingStep", optionValue: number): void;
 
 	/**
-	 * Sets or gets the modifier for how long the scroll ‘animation’ lasts when using the mouse wheel once. This is used only for the smooth scrolling behavior.
+	 * Sets or gets the modifier for how long the scroll â€˜animationâ€™ lasts when using the mouse wheel once. This is used only for the smooth scrolling behavior.
 	 *
 	 */
 	igScroll(optionLiteral: 'option', optionName: "smoothingDuration"): number;
 
 	/**
-	 * Sets or gets the modifier for how long the scroll ‘animation’ lasts when using the mouse wheel once. This is used only for the smooth scrolling behavior.
+	 * Sets or gets the modifier for how long the scroll â€˜animationâ€™ lasts when using the mouse wheel once. This is used only for the smooth scrolling behavior.
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -80973,7 +80973,7 @@ interface IgTreeMethods {
 	/**
  	 * Adds a new array of nodes to the tree. New nodes are appended to the root or to a specified parent node, at a specified index.
 	 *
-	 * @param node     Specifies the data used to create the new nodeс.
+	 * @param node     Specifies the data used to create the new nodeÑ.
 	 * @param parent     Specifies the element of the parent node the nodes are to be appended to.
 	 * @param nodeIndex     Specifies the index at which the nodes to be inserted.
 	 */

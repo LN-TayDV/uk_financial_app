@@ -1,5 +1,5 @@
 /**
- * Logic thuần NtsSwapList — tìm kiếm, chuẩn hóa value, giới hạn di chuyển
+ * Logic thuáº§n NtsSwapList â€” tÃ¬m kiáº¿m, chuáº©n hÃ³a value, giá»›i háº¡n di chuyá»ƒn
  */
 import type {GridColumn} from '../../grid/grid-types';
 import {
@@ -48,7 +48,7 @@ export function showSwapSearchSide(
         : (showSearchBox.showRight ?? false);
 }
 
-/** Chuẩn hóa modelValue phải thành mảng object đầy đủ */
+/** Chuáº©n hÃ³a modelValue pháº£i thÃ nh máº£ng object Ä‘áº§y Ä‘á»§ */
 export function normalizeSwapRightValue(
     value: unknown[] | undefined,
     dataSource: SwapListRow[],

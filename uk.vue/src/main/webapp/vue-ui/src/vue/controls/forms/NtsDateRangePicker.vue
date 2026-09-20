@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-/** daterangepicker-ko.ext ntsDateRangePicker  EDateRangeHelper */
+/** daterangepicker-ko.ext ntsDateRangePicker â€EDateRangeHelper */
 import {computed, onMounted, ref, watch} from 'vue';
 import NtsDatePicker from './NtsDatePicker.vue';
 import {
@@ -184,7 +184,7 @@ const onRangeJump = (isNext: boolean) => {
     runRangeValidation();
 };
 
-/** KO: input validate  Erange check only when start/end inputs are valid */
+/** KO: input validate â€Erange check only when start/end inputs are valid */
 const onPickerValidate = () => {
     if (startPickerRef.value?.hasError() || endPickerRef.value?.hasError()) {
         syncRangeErrorStyle();
@@ -219,7 +219,7 @@ watch(
     {immediate: true},
 );
 
-/** Sau validate riêng bắt đầu/kết thúc mới validate khoảng (tương đương KO validateProcess) */
+/** Sau validate riÃªng báº¯t Ä‘áº§u/káº¿t thÃºc má»›i validate khoáº£ng (tÆ°Æ¡ng Ä‘Æ°Æ¡ng KO validateProcess) */
 const validateAll = (): void => {
     startPickerRef.value?.validate?.();
     endPickerRef.value?.validate?.();
@@ -250,7 +250,7 @@ defineExpose({validate: validateAll, hasError: hasRangeError});
                     type="button"
                     @click="onRangeJump(false)"
                 >
-                    ◀
+                    â—€
                 </button>
             </div>
 
@@ -304,7 +304,7 @@ defineExpose({validate: validateAll, hasError: hasRangeError});
                     type="button"
                     @click="onRangeJump(true)"
                 >
-                    ▶
+                    â–¶
                 </button>
             </div>
         </div>

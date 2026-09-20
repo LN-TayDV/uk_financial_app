@@ -12,8 +12,8 @@ import {
     viewScreenUrlForProgramId,
 } from '../src/url/routing-graph';
 
-describe('routing-graph — SSOT (@Bean + ProgramsManager)', () => {
-    it('program DEMO001A ↔ path demo/001/a (FN — com đã gộp vào fn 2026-07-27)', () => {
+describe('routing-graph â€” SSOT (@Bean + ProgramsManager)', () => {
+    it('program DEMO001A â†” path demo/001/a (FN â€” com Ä‘Ã£ gá»™p vÃ o fn 2026-07-27)', () => {
         const entry = resolveRoutingByProgramId('DEMO001A');
         assert.ok(entry);
         assert.equal(entry.path, 'demo/001/a');
@@ -25,26 +25,26 @@ describe('routing-graph — SSOT (@Bean + ProgramsManager)', () => {
         assert.equal(resolveViewPathFromProgramPath('/view/demo/001/a'), 'demo/001/a');
     });
 
-    it('program FFR001A ↔ path ffr/001/a (FN)', () => {
+    it('program FFR001A â†” path ffr/001/a (FN)', () => {
         const entry = resolveRoutingByProgramId('FFR001A');
         assert.ok(entry);
         assert.equal(entry.path, 'ffr/001/a');
         assert.equal(entry.webAppId, 'fn');
     });
 
-    it('program FFR003A ↔ path ffr/003/a (FN)', () => {
+    it('program FFR003A â†” path ffr/003/a (FN)', () => {
         const entry = resolveRoutingByProgramId('FFR003A');
         assert.ok(entry);
         assert.equal(entry.path, 'ffr/003/a');
         assert.equal(entry.webAppId, 'fn');
     });
 
-    it('unknown programId — undefined (DEMO001B không phải program menu)', () => {
+    it('unknown programId â€” undefined (DEMO001B khÃ´ng pháº£i program menu)', () => {
         assert.equal(resolveRoutingByProgramId('DEMO001B'), undefined);
         assert.equal(resolveRoutingByProgramId('UNKNOWN'), undefined);
     });
 
-    it('modal ffr/001/b — known nhưng không navigable (registerOnly)', () => {
+    it('modal ffr/001/b â€” known nhÆ°ng khÃ´ng navigable (registerOnly)', () => {
         const entry = resolveRoutingByPath('ffr/001/b');
         assert.ok(entry);
         assert.equal(entry.registerOnly, true);
@@ -52,23 +52,23 @@ describe('routing-graph — SSOT (@Bean + ProgramsManager)', () => {
         assert.throws(() => requireNavigableViewPath('ffr/001/b'), /registerOnly/);
     });
 
-    it('unknown path — reject', () => {
+    it('unknown path â€” reject', () => {
         assert.equal(resolveRoutingByPath('foo/bar/baz'), undefined);
         assert.throws(() => requireNavigableViewPath('foo/bar/baz'), /unknown view path/);
     });
 
-    it('viewScreenUrlForProgramId — dùng webAppId từ graph', () => {
+    it('viewScreenUrlForProgramId â€” dÃ¹ng webAppId tá»« graph', () => {
         const url = viewScreenUrlForProgramId('DEMO001A');
         assert.ok(url.includes('nts.uk.fn.web'));
         assert.ok(url.includes('view/demo/001/a'));
     });
 
-    it('ROUTING_BUILD_MODULES — khớp catalog sync', () => {
+    it('ROUTING_BUILD_MODULES â€” khá»›p catalog sync', () => {
         const modules = ROUTING_BUILD_MODULES.map((m) => `${m.webAppId}/${m.modulePath}`).sort();
-        // com/at đã gộp vào fn (2026-07-27) — toàn bộ 58 module hiện đều webAppId=fn.
-        // (64 → 58 sau khi xóa 19 màn cũ frp/001{a,b,c},frs/001a,frs/002{a,b,c},frs/003{a,b},
-        // frs/004a,fst/001a,fst/002a,fst/003{a,b},fst/004{a,b},fse/001{a,b},fse/002a —
-        // 6 module fully xóa: frp/001, frs/002, frs/003, fse/001, fst/003, fst/004.)
+        // com/at Ä‘Ã£ gá»™p vÃ o fn (2026-07-27) â€” toÃ n bá»™ 58 module hiá»‡n Ä‘á»u webAppId=fn.
+        // (64 â†’ 58 sau khi xÃ³a 19 mÃ n cÅ© frp/001{a,b,c},frs/001a,frs/002{a,b,c},frs/003{a,b},
+        // frs/004a,fst/001a,fst/002a,fst/003{a,b},fst/004{a,b},fse/001{a,b},fse/002a â€”
+        // 6 module fully xÃ³a: frp/001, frs/002, frs/003, fse/001, fst/003, fst/004.)
         assert.deepEqual(modules, [
             'fn/apar/001',
             'fn/apar/002',

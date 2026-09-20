@@ -2089,8 +2089,8 @@ module nts.uk.ui.jqueryExtentions {
             export const PICKER_PANEL_CLASS = "datepicker-panel";
             export const MUTED_CLASS = "muted";
             export const PICKED_CLASS = "picked";
-            export const YM = "YYYY年MM月";
-            export const Y = "YYYY年";
+            export const YM = "YYYYå¹´MMæœˆ";
+            export const Y = "YYYYå¹´";
             
             export const WEEK_DAYS = toBeResource.weekDaysShort;
 
@@ -2824,7 +2824,7 @@ module nts.uk.ui.jqueryExtentions {
                     let $yearsPrev = li.cloneNode(), $yearsCurrent = li.cloneNode(), $yearsNext = li.cloneNode(),
                         $monthsNav, $months, $yearPrev, $yearCurrent, $yearNext;
                     $yearsPrev.setAttribute("data-view", "years prev");
-                    $yearsPrev.innerHTML = "‹";
+                    $yearsPrev.innerHTML = "â€¹";
                     $($yearsPrev).on(events.Handler.MOUSE_DOWN, evt => {
                         let mDate = $.data(internal._datePickerBoard[format], "date");
                         mDate.subtract(10, "y");
@@ -2836,7 +2836,7 @@ module nts.uk.ui.jqueryExtentions {
                     $yearsCurrent.classList.add("disabled");
                     $yearsNav.appendChild($yearsCurrent);
                     $yearsNext.setAttribute("data-view", "years next");
-                    $yearsNext.innerHTML = "›";
+                    $yearsNext.innerHTML = "â€º";
                     $($yearsNext).on(events.Handler.MOUSE_DOWN, evt => {
                         let mDate = $.data(internal._datePickerBoard[format], "date");
                         mDate.add(10, "y");
@@ -2918,7 +2918,7 @@ module nts.uk.ui.jqueryExtentions {
                         $monthsPick.appendChild($months);
                         $yearPrev = li.cloneNode(); $yearCurrent = li.cloneNode(); $yearNext = li.cloneNode();
                         $yearPrev.setAttribute("data-view", "year prev");
-                        $yearPrev.innerHTML = "‹";
+                        $yearPrev.innerHTML = "â€¹";
                         $($yearPrev).on(events.Handler.MOUSE_DOWN, evt => {
                             let mDate = $.data(internal._datePickerBoard[format], "date");
                             mDate.subtract(1, "y");
@@ -2936,7 +2936,7 @@ module nts.uk.ui.jqueryExtentions {
                         });
                         $monthsNav.appendChild($yearCurrent);
                         $yearNext.setAttribute("data-view", "year next");
-                        $yearNext.innerHTML = "›";
+                        $yearNext.innerHTML = "â€º";
                         $($yearNext).on(events.Handler.MOUSE_DOWN, evt => {
                             let mDate = $.data(internal._datePickerBoard[format], "date");
                             mDate.add(1, "y");
@@ -2949,7 +2949,7 @@ module nts.uk.ui.jqueryExtentions {
                         for (let i = 1; i < 13; i++) {
                             let $month = li.cloneNode();
                             $month.setAttribute("data-view", "month");
-                            $month.innerHTML = i + "月";
+                            $month.innerHTML = i + "æœˆ";
                             $($month).on(events.Handler.MOUSE_DOWN, evt => {
                                 let value = $.data($month, "value"),
                                     $input = $.data(internal._datePickerBoard[format], internal.JQUERY_INPUT_PICKER_ATTACH);
@@ -3025,7 +3025,7 @@ module nts.uk.ui.jqueryExtentions {
                         $daysPick.appendChild($days);
                         let $monthPrev = li.cloneNode(), $monthCurrent = li.cloneNode(), $monthNext = li.cloneNode();
                         $monthPrev.setAttribute("data-view", "month prev");
-                        $monthPrev.innerHTML = "‹";
+                        $monthPrev.innerHTML = "â€¹";
                         $($monthPrev).on(events.Handler.MOUSE_DOWN, evt => {
                             let mDate = $.data(internal._datePickerBoard[format], "date");
                             if (mDate) {
@@ -3042,7 +3042,7 @@ module nts.uk.ui.jqueryExtentions {
                             evt.stopPropagation();
                         });
                         $monthNext.setAttribute("data-view", "month next");
-                        $monthNext.innerHTML = "›";
+                        $monthNext.innerHTML = "â€º";
                         $($monthNext).on(events.Handler.MOUSE_DOWN, evt => {
                             let mDate = $.data(internal._datePickerBoard[format], "date");
                             if (mDate) {
@@ -3148,7 +3148,7 @@ module nts.uk.ui.jqueryExtentions {
                                     li.setAttribute("data-view", "year picked");
                                 } else li.classList.remove(PICKED_CLASS);
                             });
-                            $yearsCurrent.innerHTML = begin + "年 - " + end + "年";
+                            $yearsCurrent.innerHTML = begin + "å¹´ - " + end + "å¹´";
                         } else if (board) {
                             let mDateSet = $.data(internal._datePickerBoard[format], "dateSet");
                             $yearCurrent.innerHTML = mDisplayDate.format(Y);

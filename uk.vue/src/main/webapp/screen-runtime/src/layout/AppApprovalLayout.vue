@@ -1,4 +1,4 @@
-﻿<script lang="ts" setup>
+<script lang="ts" setup>
 /**
  * Approval page — status banner + meta row + actions + document (+ optional history)
  */

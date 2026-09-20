@@ -1,10 +1,10 @@
 /// <reference types="node" />
 /**
- * Dev — phục vụ /common/.../common.bundle.js|css RAW (không Vite-transform).
- * Tránh 500 khi bundle còn relative chunk, và tránh crawl graph hàng phút.
+ * Dev â€” phá»¥c vá»¥ /common/.../common.bundle.js|css RAW (khÃ´ng Vite-transform).
+ * TrÃ¡nh 500 khi bundle cÃ²n relative chunk, vÃ  trÃ¡nh crawl graph hÃ ng phÃºt.
  *
- * resolveId: map bare `nts.uk.vue.web` / `@common/screen` → virtual re-export URL
- * (trừ khi UK_VITE_SOURCE_PLATFORM=1 — dùng alias source + optimizeDeps).
+ * resolveId: map bare `nts.uk.vue.web` / `@common/screen` â†’ virtual re-export URL
+ * (trá»« khi UK_VITE_SOURCE_PLATFORM=1 â€” dÃ¹ng alias source + optimizeDeps).
  */
 import fs from 'node:fs';
 import type {Plugin} from 'vite';
@@ -72,7 +72,7 @@ export function createServePrebuiltCommonPlugin(): Plugin {
         },
         load(id) {
             if (id === VIRTUAL_PLATFORM) {
-                // Browser nạp bundle qua URL tĩnh (middleware raw) — không transform
+                // Browser náº¡p bundle qua URL tÄ©nh (middleware raw) â€” khÃ´ng transform
                 return `export * from ${JSON.stringify(BUNDLE_URL)};\n`;
             }
             return null;

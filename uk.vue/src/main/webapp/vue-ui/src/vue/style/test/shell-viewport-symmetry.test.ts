@@ -1,10 +1,10 @@
 /**
- * R-shell-symmetry — 画面カードの左右余白が一致すること。
+ * R-shell-symmetry â€” ç”»é¢ã‚«ãƒ¼ãƒ‰ã®å·¦å³ä½™ç™½ãŒä¸€è‡´ã™ã‚‹ã“ã¨ã€‚
  *
- * `overflow: hidden` の要素に `scrollbar-gutter: stable` を付けると、出ることのない
- * スクロールバーのために右端だけ溝を確保する。さらに body が `width: 100vw`
- * （溝を含む幅）だと html の内容ボックスからはみ出し、右端が切り落とされて
- * ページカードの右上角と枠線が消える。
+ * `overflow: hidden` ã®è¦ç´ ã« `scrollbar-gutter: stable` ã‚’ä»˜ã‘ã‚‹ã¨ã€å‡ºã‚‹ã“ã¨ã®ãªã„
+ * ã‚¹ã‚¯ãƒ­ãƒ¼ãƒ«ãƒãƒ¼ã®ãŸã‚ã«å³ç«¯ã ã‘æºã‚’ç¢ºä¿ã™ã‚‹ã€‚ã•ã‚‰ã« body ãŒ `width: 100vw`
+ * ï¼ˆæºã‚’å«ã‚€å¹…ï¼‰ã ã¨ html ã®å†…å®¹ãƒœãƒƒã‚¯ã‚¹ã‹ã‚‰ã¯ã¿å‡ºã—ã€å³ç«¯ãŒåˆ‡ã‚Šè½ã¨ã•ã‚Œã¦
+ * ãƒšãƒ¼ã‚¸ã‚«ãƒ¼ãƒ‰ã®å³ä¸Šè§’ã¨æž ç·šãŒæ¶ˆãˆã‚‹ã€‚
  */
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -13,7 +13,7 @@ import {describe, it} from 'node:test';
 
 import {uiSrcRoot} from '../../../test/test-harness';
 
-/** 宣言だけを見る — 解説コメント内の記述を誤検出しない */
+/** å®£è¨€ã ã‘ã‚’è¦‹ã‚‹ â€” è§£èª¬ã‚³ãƒ¡ãƒ³ãƒˆå†…ã®è¨˜è¿°ã‚’èª¤æ¤œå‡ºã—ãªã„ */
 function declarationsOf(file: string): string {
     return readFileSync(join(uiSrcRoot(), file), 'utf8')
         .replace(/\/\*[\s\S]*?\*\//g, '')
@@ -24,7 +24,7 @@ const shellShim = declarationsOf('vue/style/shims/shell-shim.scss');
 const frameShim = declarationsOf('vue/style/shims/frame-shim.scss');
 const appShell = declarationsOf('vue/style/uk-app-shell.scss');
 
-/** `selector { ... }` の中身を取り出す（ネストは 1 段だけ想定） */
+/** `selector { ... }` ã®ä¸­èº«ã‚’å–ã‚Šå‡ºã™ï¼ˆãƒã‚¹ãƒˆã¯ 1 æ®µã ã‘æƒ³å®šï¼‰ */
 function blockOf(css: string, startPattern: RegExp): string {
     const head = css.search(startPattern);
     assert.notEqual(head, -1, `block not found: ${startPattern}`);
@@ -43,28 +43,28 @@ function blockOf(css: string, startPattern: RegExp): string {
 }
 
 describe('shell viewport symmetry', () => {
-    it('body は 100vw を使わない（html の溝を無視して右端が切れる）', () => {
+    it('body ã¯ 100vw ã‚’ä½¿ã‚ãªã„ï¼ˆhtml ã®æºã‚’ç„¡è¦–ã—ã¦å³ç«¯ãŒåˆ‡ã‚Œã‚‹ï¼‰', () => {
         assert.doesNotMatch(shellShim, /width:\s*100vw/);
         assert.match(blockOf(shellShim, /^\s*body\s*\{/m), /width:\s*100%/);
     });
 
-    it('html は overflow:hidden なので溝を確保しない', () => {
+    it('html ã¯ overflow:hidden ãªã®ã§æºã‚’ç¢ºä¿ã—ãªã„', () => {
         const html = blockOf(shellShim, /^html\s*\{/m);
         assert.match(html, /overflow:\s*hidden/);
         assert.doesNotMatch(html, /scrollbar-gutter:\s*stable/);
     });
 
-    it('contents-area は overflow:hidden なので溝を確保しない', () => {
+    it('contents-area ã¯ overflow:hidden ãªã®ã§æºã‚’ç¢ºä¿ã—ãªã„', () => {
         const contentsArea = blockOf(frameShim, />\s*div\[id\^='contents-area'\]\s*\{/);
         assert.match(contentsArea, /overflow:\s*hidden/);
         assert.doesNotMatch(contentsArea, /scrollbar-gutter:\s*stable/);
     });
 
-    it('モーダル開閉で contents-area の溝が変わらない', () => {
+    it('ãƒ¢ãƒ¼ãƒ€ãƒ«é–‹é–‰ã§ contents-area ã®æºãŒå¤‰ã‚ã‚‰ãªã„', () => {
         assert.doesNotMatch(appShell, /scrollbar-gutter:\s*stable\s*!important/);
     });
 
-    it('実際に縦スクロールするページカードは溝を維持する（both-edges で左右対称）', () => {
+    it('å®Ÿéš›ã«ç¸¦ã‚¹ã‚¯ãƒ­ãƒ¼ãƒ«ã™ã‚‹ãƒšãƒ¼ã‚¸ã‚«ãƒ¼ãƒ‰ã¯æºã‚’ç¶­æŒã™ã‚‹ï¼ˆboth-edges ã§å·¦å³å¯¾ç§°ï¼‰', () => {
         const scrollingPage = blockOf(
             frameShim,
             /\.uk-app-screen-body\s*>\s*\.uk-app-page:not\(\.app-workspace__scroll-host\)\s*\{/,
@@ -74,13 +74,13 @@ describe('shell viewport symmetry', () => {
         assert.match(scrollingPage, /min-width:\s*0/);
     });
 
-    it('one-panel は min-width:0（flex min-content で右角が切れない）', () => {
+    it('one-panel ã¯ min-width:0ï¼ˆflex min-content ã§å³è§’ãŒåˆ‡ã‚Œãªã„ï¼‰', () => {
         const panel = blockOf(frameShim, /\.uk-app-screen-body\s*\{/);
         assert.match(panel, /min-width:\s*0/);
         assert.match(panel, /max-width:\s*100%/);
     });
 
-    it('fill カードは overflow:hidden なので gutter を外す（右角クリップ防止）', () => {
+    it('fill ã‚«ãƒ¼ãƒ‰ã¯ overflow:hidden ãªã®ã§ gutter ã‚’å¤–ã™ï¼ˆå³è§’ã‚¯ãƒªãƒƒãƒ—é˜²æ­¢ï¼‰', () => {
         const fillPage = blockOf(
             frameShim,
             /\.uk-app-screen-body\s*>\s*\.uk-app-page--fill:not\(\.app-workspace__scroll-host\)\s*\{/,
@@ -89,7 +89,7 @@ describe('shell viewport symmetry', () => {
         assert.match(fillPage, /scrollbar-gutter:\s*auto/);
     });
 
-    it('page card は border-box + max-width min(100%, token)', () => {
+    it('page card ã¯ border-box + max-width min(100%, token)', () => {
         const appComponents = declarationsOf('vue/style/uk-app-components.scss');
         const page = blockOf(appComponents, /^html\.uk-vue-app \.uk-app-page\s*\{/m);
         assert.match(page, /box-sizing:\s*border-box/);

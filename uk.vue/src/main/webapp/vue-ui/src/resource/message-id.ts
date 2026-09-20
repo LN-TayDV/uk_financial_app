@@ -1,4 +1,4 @@
-/** MsgB_1 / Msg_3512 — nhận diện khóa từ điển thông báo */
+/** MsgB_1 / Msg_3512 â€” nháº­n diá»‡n khÃ³a tá»« Ä‘iá»ƒn thÃ´ng bÃ¡o */
 const RESOURCE_MESSAGE_ID = /^Msg([A-Za-z]_)?\d+$/;
 
 export function isResourceMessageId(value: string | undefined | null): boolean {

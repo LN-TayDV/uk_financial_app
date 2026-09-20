@@ -5,7 +5,7 @@ import {handleFixedBodyWheel, handleFreeBodyWheel} from '../composables/useTGrid
 import {createScrollPane, setupMinimalDom} from './dom-minimal';
 
 describe('useTGridVertWheel DOM', () => {
-    it('handleFreeBodyWheel  — scrollTop advance', () => {
+    it('handleFreeBodyWheel  â€” scrollTop advance', () => {
         setupMinimalDom();
         const free = createScrollPane({scrollTop: 100, scrollHeight: 500, clientHeight: 200});
         let ended = false;
@@ -20,7 +20,7 @@ describe('useTGridVertWheel DOM', () => {
         assert.equal(ended, true);
     });
 
-    it('handleFixedBodyWheel  — free forward to', () => {
+    it('handleFixedBodyWheel  â€” free forward to', () => {
         setupMinimalDom();
         const free = createScrollPane({scrollTop: 0, scrollHeight: 500, clientHeight: 200});
         handleFixedBodyWheel({
@@ -39,7 +39,7 @@ describe('useTGridVertWheel DOM', () => {
 
     it(' contents-area delegate scroll to', () => {
         setupMinimalDom();
-        // scrollTop  Elegacy bottom detect: scrollHeight - top + gutter ≁EclientHeight
+        // scrollTop â€Elegacy bottom detect: scrollHeight - top + gutter â‰EclientHeight
         const scrollTop = 500 - 200 + 17;
         const free = createScrollPane({
             scrollTop,

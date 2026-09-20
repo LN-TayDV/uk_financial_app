@@ -1,9 +1,9 @@
 /**
- * Provide/inject context cho ScreenDialog ↔ VM màn phụ.
+ * Provide/inject context cho ScreenDialog â†” VM mÃ n phá»¥.
  *
- * - params: tham số ntsModal(path, params)
- * - close: đóng dialog và trả data về onClosed
- * - footer host: teleport nút tùy chỉnh vào function bar
+ * - params: tham sá»‘ ntsModal(path, params)
+ * - close: Ä‘Ã³ng dialog vÃ  tráº£ data vá» onClosed
+ * - footer host: teleport nÃºt tÃ¹y chá»‰nh vÃ o function bar
  */
 import type { InjectionKey, Ref } from 'vue';
 

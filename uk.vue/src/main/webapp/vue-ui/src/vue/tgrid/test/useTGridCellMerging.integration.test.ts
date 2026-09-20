@@ -5,14 +5,14 @@ import {useTGridCellMerging} from '../composables/useTGridCellMerging';
 import {createOptionsRef, sampleColumns, sampleRows} from './integration-harness';
 
 describe('useTGridCellMerging integration', () => {
-    it('without feature  — empty map', () => {
+    it('without feature  â€” empty map', () => {
         const optionsRef = createOptionsRef({features: []});
         const merge = useTGridCellMerging(optionsRef);
         const map = merge.buildMergeMap(sampleRows, sampleColumns);
         assert.deepEqual(map, {});
     });
 
-    it('rowMergeStrategy  — colspan=2', () => {
+    it('rowMergeStrategy  â€” colspan=2', () => {
         const optionsRef = createOptionsRef({
             features: [
                 {
@@ -28,7 +28,7 @@ describe('useTGridCellMerging integration', () => {
         assert.equal(map[0].dept.skip, true);
     });
 
-    it('column mergeStrategy  — rowspan=2', () => {
+    it('column mergeStrategy  â€” rowspan=2', () => {
         const optionsRef = createOptionsRef({
             features: [
                 {

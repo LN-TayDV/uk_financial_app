@@ -7,15 +7,15 @@ describe('tree-grid-flatten', () => {
     const tree = [
         {
             code: 'root',
-            name: 'Gốc',
+            name: 'Gá»‘c',
             children: [
                 {code: 'c1', name: 'Con 1', children: []},
-                {code: 'c2', name: 'Con 2', children: [{code: 'gc', name: 'Cháu'}]},
+                {code: 'c2', name: 'Con 2', children: [{code: 'gc', name: 'ChÃ¡u'}]},
             ],
         },
     ];
 
-    it('flattenTreeRows — chỉ node đã expand', () => {
+    it('flattenTreeRows â€” chá»‰ node Ä‘Ã£ expand', () => {
         const flat = flattenTreeRows(tree, {
             primaryKey: 'code',
             childDataKey: 'children',
@@ -27,7 +27,7 @@ describe('tree-grid-flatten', () => {
         assert.equal(flat[2]._hasChildren, true);
     });
 
-    it('flattenTreeRows — expand sâu hơn', () => {
+    it('flattenTreeRows â€” expand sÃ¢u hÆ¡n', () => {
         const flat = flattenTreeRows(tree, {
             primaryKey: 'code',
             childDataKey: 'children',

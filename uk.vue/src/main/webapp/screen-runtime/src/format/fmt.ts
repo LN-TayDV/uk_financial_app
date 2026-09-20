@@ -1,49 +1,49 @@
 /**
- * Format helpers FN (SoT R-fmt-01…03) — wrap vue-ui `formatNumber` (vi-VN).
- * Format tại VM trước bind grid; table* không có formatter SoT.
+ * Format helpers FN (SoT R-fmt-01â€¦03) â€” wrap vue-ui `formatNumber` (vi-VN).
+ * Format táº¡i VM trÆ°á»›c bind grid; table* khÃ´ng cÃ³ formatter SoT.
  */
 import {formatNumber} from '../../../vue-ui/src/number';
 
 function emptyDash(value: unknown): string | null {
     if (value === null || value === undefined || value === '') {
-        return '—';
+        return 'â€”';
     }
     return null;
 }
 
-/** Số thường — `decimals` chữ số thập phân */
+/** Sá»‘ thÆ°á»ng â€” `decimals` chá»¯ sá»‘ tháº­p phÃ¢n */
 export function fmtNum(value: unknown, decimals = 0): string {
     const empty = emptyDash(value);
     if (empty) return empty;
     const n = typeof value === 'number' ? value : Number(value);
-    if (!Number.isFinite(n)) return '—';
+    if (!Number.isFinite(n)) return 'â€”';
     const rounded = Number(n.toFixed(decimals));
     return formatNumber(rounded, {decimallength: decimals});
 }
 
-/** Tiền / số lớn — mặc định 0 lẻ (VND) */
+/** Tiá»n / sá»‘ lá»›n â€” máº·c Ä‘á»‹nh 0 láº» (VND) */
 export function fmtMoney(value: unknown, decimals = 0): string {
     return fmtNum(value, decimals);
 }
 
-/** Phần trăm đã là % (vd 12.5 → "12,5%") — không ×100 */
+/** Pháº§n trÄƒm Ä‘Ã£ lÃ  % (vd 12.5 â†’ "12,5%") â€” khÃ´ng Ã—100 */
 export function fmtPct(value: unknown, decimals = 1): string {
     const empty = emptyDash(value);
     if (empty) return empty;
     const n = typeof value === 'number' ? value : Number(value);
-    if (!Number.isFinite(n)) return '—';
+    if (!Number.isFinite(n)) return 'â€”';
     const rounded = Number(n.toFixed(decimals));
     return `${formatNumber(rounded, {decimallength: decimals})}%`;
 }
 
-/** Tỷ lệ (ROE, Current…) — mặc định 2 lẻ */
+/** Tá»· lá»‡ (ROE, Currentâ€¦) â€” máº·c Ä‘á»‹nh 2 láº» */
 export function fmtRatio(value: unknown, decimals = 2): string {
     return fmtNum(value, decimals);
 }
 
 /**
- * CAGR năm từ chuỗi tháng (DSO/DPO…): (end/start)^(12/(n−1)) − 1.
- * Trả % đã scale (vd 14.7); null nếu không hợp lệ / |CAGR| > 500 (chống số khổng lồ).
+ * CAGR nÄƒm tá»« chuá»—i thÃ¡ng (DSO/DPOâ€¦): (end/start)^(12/(nâˆ’1)) âˆ’ 1.
+ * Tráº£ % Ä‘Ã£ scale (vd 14.7); null náº¿u khÃ´ng há»£p lá»‡ / |CAGR| > 500 (chá»‘ng sá»‘ khá»•ng lá»“).
  */
 export function cagrAnnualPercent(series: ReadonlyArray<number>): number | null {
     if (series.length < 2) return null;
@@ -60,14 +60,14 @@ export function cagrAnnualPercent(series: ReadonlyArray<number>): number | null 
     return cagr;
 }
 
-/** Hiển thị CAGR: `+14,7%/năm` — không số khổng lồ */
+/** Hiá»ƒn thá»‹ CAGR: `+14,7%/nÄƒm` â€” khÃ´ng sá»‘ khá»•ng lá»“ */
 export function fmtCagr(value: unknown, decimals = 1): string {
     if (value === null || value === undefined || typeof value !== 'number' || !Number.isFinite(value)) {
-        return '—';
+        return 'â€”';
     }
-    if (Math.abs(value) > 500) return '—';
+    if (Math.abs(value) > 500) return 'â€”';
     const sign = value > 0 ? '+' : '';
-    return `${sign}${fmtNum(value, decimals)}%/năm`;
+    return `${sign}${fmtNum(value, decimals)}%/nÄƒm`;
 }
 
 export type GridColumnLike = {
@@ -77,8 +77,8 @@ export type GridColumnLike = {
 };
 
 /**
- * Bắt cột grid có `format` (PROMPT 3) — gọi khi đăng ký columns.
- * @throws nếu thiếu format
+ * Báº¯t cá»™t grid cÃ³ `format` (PROMPT 3) â€” gá»i khi Ä‘Äƒng kÃ½ columns.
+ * @throws náº¿u thiáº¿u format
  */
 export function ensureGridColumnFormats(columns: ReadonlyArray<GridColumnLike>): void {
     const missing = columns.filter((c) => !c.format);

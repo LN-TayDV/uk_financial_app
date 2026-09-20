@@ -32,7 +32,7 @@ describe('isColumnFilterExcluded', () => {
         );
     });
 
-    it('チE�Eタ刁E — filter 可', () => {
+    it('ãƒEï¿½Eã‚¿åˆE â€” filter å¯', () => {
         assert.equal(
             isColumnFilterExcluded(
                 {ntsControl: 'nameLabel'},
@@ -49,7 +49,7 @@ describe('isColumnFilterExcluded', () => {
         );
     });
 
-    it('control 未定義  — filter 可', () => {
+    it('control æœªå®šç¾©  â€” filter å¯', () => {
         assert.equal(isColumnFilterExcluded({}, defs({})), false);
     });
 });

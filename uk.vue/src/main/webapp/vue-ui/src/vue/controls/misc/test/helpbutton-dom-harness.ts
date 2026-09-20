@@ -1,5 +1,5 @@
 /**
- * helpbutton DOM チE��チE ENode 上�E最封EHTMLElement モチE��
+ * helpbutton DOM ãƒEï¿½ï¿½ãƒEâ€ENode ä¸Šï¿½Eæœ€å°EHTMLElement ãƒ¢ãƒEï¿½ï¿½
  */
 
 type StyleMap = Record<string, string>;
@@ -68,7 +68,7 @@ export class MockHelpEl {
     }
 }
 
-/** 親 100,80 / trigger 110,90 (22ÁE2) / popup 150ÁE0 */
+/** è¦ª 100,80 / trigger 110,90 (22ÃE2) / popup 150ÃE0 */
 export function createHelpButtonFixture() {
     const parent = new MockHelpEl('div', 100, 80, 200, 200);
     parent.style.position = 'relative';
@@ -79,7 +79,7 @@ export function createHelpButtonFixture() {
     return {parent, trigger, popup, caret};
 }
 
-/** getComputedStyle の最封Emock */
+/** getComputedStyle ã®æœ€å°Emock */
 export function installHelpButtonComputedStyle(): void {
     const g = globalThis as any;
     g.getComputedStyle = (el: MockHelpEl) => ({

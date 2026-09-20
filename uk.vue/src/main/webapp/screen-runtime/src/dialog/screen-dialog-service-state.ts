@@ -1,6 +1,6 @@
 /**
- * State dùng chung cho ScreenDialogServiceHost — tách khỏi component để dễ gọi từ
- * register-screen-dialog-service.ts (implementation thật của DialogService).
+ * State dÃ¹ng chung cho ScreenDialogServiceHost â€” tÃ¡ch khá»i component Ä‘á»ƒ dá»… gá»i tá»«
+ * register-screen-dialog-service.ts (implementation tháº­t cá»§a DialogService).
  */
 import {reactive} from 'vue';
 import type {DialogLevel} from 'nts.uk.vue.web';
@@ -19,10 +19,10 @@ export const screenDialogServiceState = reactive<ScreenDialogServiceState>({
     resolve: null,
 });
 
-/** Mở dialog service — resolve khi user bấm OK (true) / Hủy hoặc đóng (false) */
+/** Má»Ÿ dialog service â€” resolve khi user báº¥m OK (true) / Há»§y hoáº·c Ä‘Ã³ng (false) */
 export function openScreenServiceDialog(level: DialogLevel, text: string): Promise<boolean> {
     return new Promise((resolve) => {
-        // Dialog trước đó (nếu còn treo) coi như bị huỷ khi có dialog mới đè lên
+        // Dialog trÆ°á»›c Ä‘Ã³ (náº¿u cÃ²n treo) coi nhÆ° bá»‹ huá»· khi cÃ³ dialog má»›i Ä‘Ã¨ lÃªn
         screenDialogServiceState.resolve?.(false);
         screenDialogServiceState.level = level;
         screenDialogServiceState.text = text;

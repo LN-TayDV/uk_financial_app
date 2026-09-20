@@ -45,7 +45,7 @@ const LAYOUT_COMPONENTS = [
     [TableChartModal, 'table-chart-modal'],
 ] as const;
 
-/** Đăng ký layout shell @common/screen lên Vue app (mount-screen gọi một lần) */
+/** ÄÄƒng kÃ½ layout shell @common/screen lÃªn Vue app (mount-screen gá»i má»™t láº§n) */
 export function registerScreenLayoutComponents(app: App): void {
     for (const [component, kebab] of LAYOUT_COMPONENTS) {
         app.component(component.name ?? kebab, component);

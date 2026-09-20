@@ -1,4 +1,4 @@
-﻿<script lang="ts" setup>
+<script lang="ts" setup>
 /**
  * Metric strip — KPI row above main content (inquiry / work pages)
  */

@@ -1,7 +1,7 @@
 /**
- * Loader dev — import *.vm.ts + index.vue qua codegen (screen-dev-loaders.generated).
+ * Loader dev â€” import *.vm.ts + index.vue qua codegen (screen-dev-loaders.generated).
  *
- * Khác prod: không dùng manifest chunk; sync catalog là SSOT đường dẫn import.
+ * KhÃ¡c prod: khÃ´ng dÃ¹ng manifest chunk; sync catalog lÃ  SSOT Ä‘Æ°á»ng dáº«n import.
  */
 import type { Component } from 'vue';
 
@@ -22,13 +22,13 @@ function resolveDevLoader(viewPath: string): ScreenDevLoaderEntry {
     const entry = SCREEN_DEV_LOADERS[normalized];
     if (!entry) {
         throw new Error(
-            `[ntsModal] No dev loader for "${normalized}" — run: npm run uk -- sync`,
+            `[ntsModal] No dev loader for "${normalized}" â€” run: npm run uk -- sync`,
         );
     }
     return entry;
 }
 
-/** [Bean] Import *.vm.ts một lần — @Bean đăng ký screenId + lifecycle */
+/** [Bean] Import *.vm.ts má»™t láº§n â€” @Bean Ä‘Äƒng kÃ½ screenId + lifecycle */
 async function ensureScreenBeanLoaded(viewPath: string, loader: ScreenDevLoaderEntry): Promise<void> {
     const normalized = normalizeScreenPath(viewPath);
     if (screenBeanRegistry.has(normalized) || isScreenBeanLoaded(normalized)) {
@@ -45,7 +45,7 @@ async function ensureScreenBeanLoaded(viewPath: string, loader: ScreenDevLoaderE
     }
 }
 
-/** Dev — load index.vue; prepareModalScreenVm trước khi VM bind template */
+/** Dev â€” load index.vue; prepareModalScreenVm trÆ°á»›c khi VM bind template */
 export async function loadDevScreenView(viewPath: string): Promise<Component> {
     const loader = resolveDevLoader(viewPath);
     await ensureScreenBeanLoaded(viewPath, loader);

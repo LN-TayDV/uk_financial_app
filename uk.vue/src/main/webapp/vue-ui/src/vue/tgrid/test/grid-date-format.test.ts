@@ -4,15 +4,15 @@ import {describe, it} from 'node:test';
 import {datePickerUiFormat, formatGridDateDisplay, normalizeGridDateStore,} from '../grid-date-format';
 
 describe('formatGridDateDisplay', () => {
-    it('ymd — YYYYMMDD → dd/MM/yyyy', () => {
+    it('ymd â€” YYYYMMDD â†’ dd/MM/yyyy', () => {
         assert.equal(formatGridDateDisplay('20240608', 'ymd'), '08/06/2024');
     });
 
-    it('ymd — YYYY/M/D → dd/MM/yyyy', () => {
+    it('ymd â€” YYYY/M/D â†’ dd/MM/yyyy', () => {
         assert.equal(formatGridDateDisplay('2024/6/8', 'ymd'), '08/06/2024');
     });
 
-    it('ym — YYYYMM format with slashes', () => {
+    it('ym â€” YYYYMM format with slashes', () => {
         assert.equal(formatGridDateDisplay('202406', 'ym'), '2024/06');
     });
 
@@ -23,19 +23,19 @@ describe('formatGridDateDisplay', () => {
 });
 
 describe('normalizeGridDateStore', () => {
-    it('ymd — dd/MM/yyyy → YYYYMMDD', () => {
+    it('ymd â€” dd/MM/yyyy â†’ YYYYMMDD', () => {
         assert.equal(normalizeGridDateStore('08/06/2024', 'ymd'), '20240608');
     });
 
-    it('ymd — YYYY/M/D normalize to YYYYMMDD', () => {
+    it('ymd â€” YYYY/M/D normalize to YYYYMMDD', () => {
         assert.equal(normalizeGridDateStore('2024/6/8', 'ymd'), '20240608');
     });
 
-    it('ym — YYYY/M normalize to YYYYMM', () => {
+    it('ym â€” YYYY/M normalize to YYYYMM', () => {
         assert.equal(normalizeGridDateStore('2024/6', 'ym'), '202406');
     });
 
-    it('y — strip slashes', () => {
+    it('y â€” strip slashes', () => {
         assert.equal(normalizeGridDateStore('2024/', 'y'), '2024');
     });
 

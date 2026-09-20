@@ -1,8 +1,8 @@
 /**
- * Runtime routing API — Singleton duy nhất cho mọi tra cứu / navigate / validate path.
+ * Runtime routing API â€” Singleton duy nháº¥t cho má»i tra cá»©u / navigate / validate path.
  *
- * Dữ liệu: `types/routing-graph.generated.ts` (sync @Bean + ProgramsManager).
- * Implementation Map O(1): `routing-graph.ts` (internal — không import trực tiếp từ src khác).
+ * Dá»¯ liá»‡u: `types/routing-graph.generated.ts` (sync @Bean + ProgramsManager).
+ * Implementation Map O(1): `routing-graph.ts` (internal â€” khÃ´ng import trá»±c tiáº¿p tá»« src khÃ¡c).
  */
 import {
     ROUTING_GRAPH,
@@ -38,7 +38,7 @@ export {
 
 let initialized = false;
 
-/** Warm-up singleton — gọi sớm từ ensureCommonSyncBootstrap (đồng bộ, không I/O). */
+/** Warm-up singleton â€” gá»i sá»›m tá»« ensureCommonSyncBootstrap (Ä‘á»“ng bá»™, khÃ´ng I/O). */
 export function initializeScreenRoutingCatalog(): void {
     if (initialized) {
         return;
@@ -50,12 +50,12 @@ export function isScreenRoutingCatalogReady(): boolean {
     return initialized;
 }
 
-/** Toàn bộ route đã sync — readonly snapshot. */
+/** ToÃ n bá»™ route Ä‘Ã£ sync â€” readonly snapshot. */
 export function listAllScreenRoutes(): readonly RoutingGraphEntry[] {
     return ROUTING_GRAPH;
 }
 
-/** Facade Singleton — mọi routing runtime dùng API này. */
+/** Facade Singleton â€” má»i routing runtime dÃ¹ng API nÃ y. */
 export const screenRoutingCatalog = {
     initialize: initializeScreenRoutingCatalog,
     isReady: isScreenRoutingCatalogReady,
@@ -79,7 +79,7 @@ export const screenRoutingCatalog = {
     viewUrlForProgramPath: viewScreenUrlForProgramPath,
 } as const;
 
-/** Test / HMR — reset guard khởi tạo */
+/** Test / HMR â€” reset guard khá»Ÿi táº¡o */
 export function resetScreenRoutingCatalogForTests(): void {
     initialized = false;
 }

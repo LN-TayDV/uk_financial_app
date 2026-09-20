@@ -1,4 +1,4 @@
-﻿/** base.web util — window/frame */
+/** base.web util — window/frame */
 
 export function randomId(): string {
     return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {

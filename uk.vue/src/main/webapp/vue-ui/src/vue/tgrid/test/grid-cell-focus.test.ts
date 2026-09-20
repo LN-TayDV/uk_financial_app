@@ -39,7 +39,7 @@ describe('grid-cell-focus', () => {
         assert.equal(found, td);
     });
 
-    it('requestGridCellFocus  — tgrid-focus-cell めEdispatch', () => {
+    it('requestGridCellFocus  â€” tgrid-focus-cell ã‚Edispatch', () => {
         installDom();
         const grid = document.createElement('div');
         document.body.appendChild(grid);

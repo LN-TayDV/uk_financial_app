@@ -5,7 +5,7 @@
 import type {TGridCellError, TGridUpdatedCell} from '../types';
 import type {TGridApi} from '../useTGrid';
 
-/** Phase P0  Eimplemented */
+/** Phase P0 â€Eimplemented */
 export interface TGridWidgetApiP0 {
     dataSource(): Record<string, any>[];
 
@@ -38,7 +38,7 @@ export interface TGridWidgetApiP0 {
     getGrid(): TGridApi;
 }
 
-/** Phase P1  Eedit, selection, disable */
+/** Phase P1 â€Eedit, selection, disable */
 export interface TGridWidgetApiP1 extends TGridWidgetApiP0 {
     disableNtsControlAt?(id: any, key: string, hidden?: boolean): void;
 
@@ -73,7 +73,7 @@ export interface TGridWidgetApiP1 extends TGridWidgetApiP0 {
     optionsList?(id: any, key: string): Record<string, any>[] | null;
 }
 
-/** Phase P2  Efilter, copy, resize, row hide */
+/** Phase P2 â€Efilter, copy, resize, row hide */
 export interface TGridWidgetApiP2 extends TGridWidgetApiP1 {
     viewErrors?(): void;
 
@@ -96,12 +96,12 @@ export interface TGridWidgetApiP2 extends TGridWidgetApiP1 {
     resetOrigDataSource?(ds?: Record<string, any>[]): void;
 }
 
-/** Phase P3  Evirtual, destroy */
+/** Phase P3 â€Evirtual, destroy */
 export interface TGridWidgetApiP3 extends TGridWidgetApiP2 {
     destroy?(): void;
 }
 
 export type TGridWidgetApi = TGridWidgetApiP3;
 
-/** NtsTGrid.vue defineExpose  Eref IDE / vue-tsc ) */
+/** NtsTGrid.vue defineExpose â€Eref IDE / vue-tsc ) */
 export type NtsTGridExpose = TGridWidgetApi;

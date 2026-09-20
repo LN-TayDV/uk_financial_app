@@ -1,13 +1,13 @@
 /**
- * @common/screen — entry runtime màn hình (mount, @Bean, layout, dialog).
+ * @common/screen â€” entry runtime mÃ n hÃ¬nh (mount, @Bean, layout, dialog).
  *
- * ── Entity scan contract (Screen Bean) ──
- * Quét filesystem CHỈ ở tầng infra (build/codegen, build/screen-discovery) — Phase 0 sync.
- * Runtime (layer ②) bundle file này + src/** — KHÔNG walk view/, KHÔNG import.meta.glob (mục tiêu).
+ * â”€â”€ Entity scan contract (Screen Bean) â”€â”€
+ * QuÃ©t filesystem CHá»ˆ á»Ÿ táº§ng infra (build/codegen, build/screen-discovery) â€” Phase 0 sync.
+ * Runtime (layer â‘¡) bundle file nÃ y + src/** â€” KHÃ”NG walk view/, KHÃ”NG import.meta.glob (má»¥c tiÃªu).
  *
- * Luồng dữ liệu:
- *   INFRA sync → types/*.generated.ts, screen-asset-manifest.json
- *   RUNTIME    → screenRoutingCatalog (Singleton), registry in-memory (@Bean evaluate)
+ * Luá»“ng dá»¯ liá»‡u:
+ *   INFRA sync â†’ types/*.generated.ts, screen-asset-manifest.json
+ *   RUNTIME    â†’ screenRoutingCatalog (Singleton), registry in-memory (@Bean evaluate)
  *
  * Dev/prod modal load: screen-dev-loaders.generated.ts (dev) + screen-asset-manifest.json (prod).
  *
@@ -16,18 +16,18 @@
  * - Dev Vite: common-paths.ts
  * - Prod browser: common.bundle.js (ui + runtime)
  *
- * mvvm/ — kiến trúc MVVM (xem src/mvvm/README.md, docs/MVVM.md):
+ * mvvm/ â€” kiáº¿n trÃºc MVVM (xem src/mvvm/README.md, docs/MVVM.md):
  *   registration/  @Bean, defineScreenRegistration, registry
  *   view-model/    ScreenModel, getModel, bindings, modal
  *   view/loaders/  dynamic load index.vue
  *   shell/         mountScreen, initCommon
- *   lifecycle/     init → mount → destroy
- *   constraints/   defineConstraints → applyConstraints
+ *   lifecycle/     init â†’ mount â†’ destroy
+ *   constraints/   defineConstraints â†’ applyConstraints
  *   assets/        cache, manifest
  * layout/ + dialog/  View presentation shells
- * url/ + navigation/  Platform routing (ngoài MVVM core)
+ * url/ + navigation/  Platform routing (ngoÃ i MVVM core)
  *
- * Build 3 layer (infra): build/cli/build-layers.cjs — incremental mtime + esbuild fast path
+ * Build 3 layer (infra): build/cli/build-layers.cjs â€” incremental mtime + esbuild fast path
  */
 /// <reference path="./types/ambient.d.ts" />
 export { mountScreen, unmountScreen, getCurrentScreenPath, type MountScreenOptions } from './src/mvvm/shell/mount-screen';

@@ -1,7 +1,7 @@
 import {computed} from 'vue';
 import {ajaxRootDir, buildWebApiUrl, location, WEB_APP_NAME, type WebAppId} from '../locator';
 
-/** Vue composable — giải locator / URL */
+/** Vue composable â€” giáº£i locator / URL */
 export function useLocation() {
     const currentUrl = computed(() => location.current.serialize());
     const currentAppId = computed(() => location.currentAppId as WebAppId | undefined);

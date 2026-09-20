@@ -1,19 +1,19 @@
 /**
- * Định dạng tiền rút gọn vi-VN (tỷ/triệu/nghìn) — dùng cho KPI/hàng tiêu đề cần đọc nhanh.
- * Khác `formatNumber`: đây LÀM TRÒN theo bậc lớn nhất, không giữ đủ chữ số — không dùng
- * cho ô bảng cần giá trị chính xác (dùng `formatNumber`/`toLocaleString('vi-VN')` cho việc đó).
+ * Äá»‹nh dáº¡ng tiá»n rÃºt gá»n vi-VN (tá»·/triá»‡u/nghÃ¬n) â€” dÃ¹ng cho KPI/hÃ ng tiÃªu Ä‘á» cáº§n Ä‘á»c nhanh.
+ * KhÃ¡c `formatNumber`: Ä‘Ã¢y LÃ€M TRÃ’N theo báº­c lá»›n nháº¥t, khÃ´ng giá»¯ Ä‘á»§ chá»¯ sá»‘ â€” khÃ´ng dÃ¹ng
+ * cho Ã´ báº£ng cáº§n giÃ¡ trá»‹ chÃ­nh xÃ¡c (dÃ¹ng `formatNumber`/`toLocaleString('vi-VN')` cho viá»‡c Ä‘Ã³).
  */
 import {viLocale} from '../locale/vi';
 
 export interface MoneyCompactOption {
-    /** Hậu tố đơn vị tiền, mặc định " ₫" (đặt '' nếu không cần) */
+    /** Háº­u tá»‘ Ä‘Æ¡n vá»‹ tiá»n, máº·c Ä‘á»‹nh " â‚«" (Ä‘áº·t '' náº¿u khÃ´ng cáº§n) */
     unit?: string;
-    /** Số chữ số thập phân sau dấu phẩy ở mỗi bậc, mặc định 1 */
+    /** Sá»‘ chá»¯ sá»‘ tháº­p phÃ¢n sau dáº¥u pháº©y á»Ÿ má»—i báº­c, máº·c Ä‘á»‹nh 1 */
     decimals?: number;
 }
 
 const DEFAULT_OPTION: Required<MoneyCompactOption> = {
-    unit: ' ₫',
+    unit: ' â‚«',
     decimals: 1,
 };
 
@@ -25,14 +25,14 @@ function trimTrailingZero(fixed: string, decimalSeparator: string): string {
 }
 
 /**
- * `formatMoneyCompact(1_234_000_000)` → "1,2 tỷ ₫"
- * `formatMoneyCompact(4_500_000)` → "4,5 triệu ₫"
- * `formatMoneyCompact(12_000)` → "12 nghìn ₫"
- * `formatMoneyCompact(999)` → "999 ₫"
+ * `formatMoneyCompact(1_234_000_000)` â†’ "1,2 tá»· â‚«"
+ * `formatMoneyCompact(4_500_000)` â†’ "4,5 triá»‡u â‚«"
+ * `formatMoneyCompact(12_000)` â†’ "12 nghÃ¬n â‚«"
+ * `formatMoneyCompact(999)` â†’ "999 â‚«"
  */
 export function formatMoneyCompact(value: number, option?: MoneyCompactOption): string {
     if (value === null || value === undefined || Number.isNaN(value)) {
-        return '—';
+        return 'â€”';
     }
     const opt = {...DEFAULT_OPTION, ...option};
     const decimalSeparator = viLocale.number.decimalSeparator;
@@ -43,13 +43,13 @@ export function formatMoneyCompact(value: number, option?: MoneyCompactOption): 
     let unitLabel = '';
     if (abs >= 1e9) {
         magnitude = (abs / 1e9).toFixed(opt.decimals);
-        unitLabel = 'tỷ';
+        unitLabel = 'tá»·';
     } else if (abs >= 1e6) {
         magnitude = (abs / 1e6).toFixed(opt.decimals);
-        unitLabel = 'triệu';
+        unitLabel = 'triá»‡u';
     } else if (abs >= 1e3) {
         magnitude = (abs / 1e3).toFixed(opt.decimals);
-        unitLabel = 'nghìn';
+        unitLabel = 'nghÃ¬n';
     } else {
         return `${sign}${abs}${opt.unit}`;
     }

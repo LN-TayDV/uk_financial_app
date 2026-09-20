@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-/** Tương đương radiobox-ko-ext (chọn đơn) */
+/** TÆ°Æ¡ng Ä‘Æ°Æ¡ng radiobox-ko-ext (chá»n Ä‘Æ¡n) */
 import {computed} from 'vue';
 import {useI18nText} from '../../composables/useI18n';
 

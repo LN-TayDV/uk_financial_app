@@ -21,11 +21,11 @@ module nts.uk.time {
         "Hmm",
         "YYYY"];
     
-    var dotW = ["日曜日", "月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日"];
+    var dotW = ["æ—¥æ›œæ—¥", "æœˆæ›œæ—¥", "ç«æ›œæ—¥", "æ°´æ›œæ—¥", "æœ¨æ›œæ—¥", "é‡‘æ›œæ—¥", "åœŸæ›œæ—¥"];
 
     function getYearMonthJapan(year, month?) {
         if (month)
-            return year + "年 " + month + " 月";
+            return year + "å¹´ " + month + " æœˆ";
         return year;
     }
     
@@ -65,7 +65,7 @@ module nts.uk.time {
         }
 
         public toString() {
-            return `${this.empire}${this.year}年`;
+            return `${this.empire}${this.year}å¹´`;
         }
     }
 
@@ -83,7 +83,7 @@ module nts.uk.time {
         }
 
         public toString() {
-            return `${this.empire}${this.year}年${this.month}`;
+            return `${this.empire}${this.year}å¹´${this.month}`;
         }
     }
 
@@ -100,7 +100,7 @@ module nts.uk.time {
         }
 
         public toString() {
-            return `${this.empire}${this.year}年${this.month}月${this.date}日`;
+            return `${this.empire}${this.year}å¹´${this.month}æœˆ${this.date}æ—¥`;
         }
     }
 
@@ -874,15 +874,15 @@ module nts.uk.time {
         shortYmdwPattern = /^\d{4}\/\d{1,2}\/\d{1,2}\(\w+\)$/;
         shortYmPattern = /^\d{4}\/\d{1,2}$/;
         shortMdPattern = /^\d{1,2}\/\d{1,2}$/;
-        longYmdPattern = /^\d{4}年\d{1,2}月d{1,2}日$/;
-        longYmdwPattern = /^\d{4}年\d{1,2}月d{1,2}日\(\w+\)$/;
-        longFPattern = /^\d{4}年度$/;
-        longJmdPattern = /^\w{2}\d{1,3}年\d{1,2}月d{1,2}日$/;
-        longJmPattern = /^\w{2}\d{1,3}年\d{1,2}月$/;
+        longYmdPattern = /^\d{4}å¹´\d{1,2}æœˆd{1,2}æ—¥$/;
+        longYmdwPattern = /^\d{4}å¹´\d{1,2}æœˆd{1,2}æ—¥\(\w+\)$/;
+        longFPattern = /^\d{4}å¹´åº¦$/;
+        longJmdPattern = /^\w{2}\d{1,3}å¹´\d{1,2}æœˆd{1,2}æ—¥$/;
+        longJmPattern = /^\w{2}\d{1,3}å¹´\d{1,2}æœˆ$/;
         fullDateTimeShortPattern = /^\d{4}\/\d{1,2}\/\d{1,2} \d+:\d{2}:\d{2}$/;
         timeShortHmsPattern = /^\d+:\d{2}:\d{2}$/;
         timeShortHmPattern = /^\d+:\d{2}$/;
-        days = ['日', '月', '火', '水', '木', '金', '土'];
+        days = ['æ—¥', 'æœˆ', 'ç«', 'æ°´', 'æœ¨', 'é‡‘', 'åœŸ'];
 
         shortYmd(date: string) {
             let d = this.dateOf(date);
@@ -935,7 +935,7 @@ module nts.uk.time {
         }
 
         toLongJpDate(d: Date) {
-            return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日';
+            return d.getFullYear() + 'å¹´' + (d.getMonth() + 1) + 'æœˆ' + d.getDate() + 'æ—¥';
         }
 
         longF(date: string) {
@@ -943,7 +943,7 @@ module nts.uk.time {
             if (this.longFPattern.test(d)) return d;
             if (this.shortYmdPattern.test(d)) {
                 let mDate = new Date(d);
-                return this.fiscalYearOf(mDate) + '年度';
+                return this.fiscalYearOf(mDate) + 'å¹´åº¦';
             }
         }
 
@@ -957,7 +957,7 @@ module nts.uk.time {
             let d = this.dateOf(date);
             if (this.longJmPattern.test(d)) return d;
             let jpDate = this.fullJapaneseDateOf(d);
-            let start = jpDate.indexOf("月");
+            let start = jpDate.indexOf("æœˆ");
             if (start !== -1) {
                 return jpDate.substring(0, start + 1);
             }

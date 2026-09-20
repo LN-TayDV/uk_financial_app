@@ -1,5 +1,5 @@
 /**
- * Thông báo PDF preview — chuỗi hiển thị tiếng Việt
+ * ThÃ´ng bÃ¡o PDF preview â€” chuá»—i hiá»ƒn thá»‹ tiáº¿ng Viá»‡t
  */
 import {viLocale} from '@/locale/vi';
 

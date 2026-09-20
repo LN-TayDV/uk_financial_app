@@ -5,7 +5,7 @@ import { ref } from 'vue';
 import { resetRefs, resetModalRefs } from '../src/mvvm/view-model/screen-vm-reset';
 
 describe('resetRefs', () => {
-    it('object map — gán giá trị ref rõ ràng', () => {
+    it('object map â€” gÃ¡n giÃ¡ trá»‹ ref rÃµ rÃ ng', () => {
         const vm = {
             amount: ref<number | null>(99),
             name: ref('dirty'),
@@ -17,7 +17,7 @@ describe('resetRefs', () => {
         assert.equal(vm.name.value, '');
     });
 
-    it('key list — suy luận null / rỗng', () => {
+    it('key list â€” suy luáº­n null / rá»—ng', () => {
         const vm = {
             amount: ref<number | null>(42),
             name: ref('x'),
@@ -35,7 +35,7 @@ describe('resetRefs', () => {
 });
 
 describe('resetModalRefs', () => {
-    it('tự reset mọi writable ref trên instance', () => {
+    it('tá»± reset má»i writable ref trÃªn instance', () => {
         const vm = {
             amount: ref<number | null>(99),
             name: ref('dirty'),
@@ -47,7 +47,7 @@ describe('resetModalRefs', () => {
         assert.equal(vm.name.value, '');
     });
 
-    it('override giá trị cụ thể', () => {
+    it('override giÃ¡ trá»‹ cá»¥ thá»ƒ', () => {
         const vm = { amount: ref(42) };
 
         resetModalRefs(vm, { amount: 0 });

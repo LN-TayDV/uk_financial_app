@@ -1,7 +1,7 @@
 /**
- * @generated uk-build — UkScreenBeanMap (screenId → VM). Không sửa tay.
- * Path / ntsModal: UkScreenBeanPathMap suy từ ROUTING_GRAPH (ambient.d.ts).
- * Cập nhật: npm run uk -- sync
+ * @generated uk-build â€” UkScreenBeanMap (screenId â†’ VM). KhÃ´ng sá»­a tay.
+ * Path / ntsModal: UkScreenBeanPathMap suy tá»« ROUTING_GRAPH (ambient.d.ts).
+ * Cáº­p nháº­t: npm run uk -- sync
  */
 
 declare global {

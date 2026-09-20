@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 /**
- * charset-setting-ko-ext  EntsComboBox (tương đương igCombo)
+ * charset-setting-ko-ext â€EntsComboBox (tÆ°Æ¡ng Ä‘Æ°Æ¡ng igCombo)
  */
 import {computed} from 'vue';
 import NtsComboBox from '../forms/NtsComboBox.vue';

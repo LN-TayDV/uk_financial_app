@@ -5,7 +5,7 @@ import {buildSpecialColumnMaps, SPECIAL_COMBO_CODE, useTGridSpecialColumn,} from
 import {mountActions} from './integration-harness';
 
 describe('useTGridSpecialColumn integration', () => {
-    it('buildSpecialColumnMaps  — comboCode and bounce', () => {
+    it('buildSpecialColumnMaps  â€” comboCode and bounce', () => {
         const columns = [
             {key: 'codeCol', ntsType: SPECIAL_COMBO_CODE},
             {key: 'nameCol'},
@@ -15,7 +15,7 @@ describe('useTGridSpecialColumn integration', () => {
         assert.equal(bounceCombos.nameCol, 'codeCol');
     });
 
-    it('trySpecialPaste  — comboCode update next column via comboCode', async () => {
+    it('trySpecialPaste  â€” comboCode update next column via comboCode', async () => {
         const stack = mountActions({
             columns: [
                 {key: 'id'},

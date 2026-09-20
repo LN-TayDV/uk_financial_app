@@ -1,7 +1,7 @@
-/** @module nts.uk.text — base.web text.ts より移植 */
+/** @module nts.uk.text â€” base.web text.ts ã‚ˆã‚Šç§»æ¤ */
 
 /* eslint-disable */
-// @ts-nocheck — レガシー移植層。段階的に ES module へ分解予定。
+// @ts-nocheck â€” ãƒ¬ã‚¬ã‚·ãƒ¼ç§»æ¤å±¤ã€‚æ®µéšŽçš„ã« ES module ã¸åˆ†è§£äºˆå®šã€‚
 
 declare const nts: any;
 declare const _: any;
@@ -42,16 +42,16 @@ module nts.uk {
             allHalfNumeric: /^\d*$/,
             allHalfAlphabet: /^[a-zA-Z]*$/,
             allHalfAlphanumeric: /^[a-zA-Z0-9]*$/,
-            allHalfKatakanaReg: /^[ｱ-ﾝｧ-ｫｬ-ｮｯｦ ﾞﾟ｡.ｰ､･'-]*$/,
-            allFullKatakanaReg: /^[ァ-ー　。．ー、・’－ヴヽヾ]*$/,
-            allHiragana: /^[ぁ-ん　ー ]*$/,
+            allHalfKatakanaReg: /^[ï½±-ï¾ï½§-ï½«ï½¬-ï½®ï½¯ï½¦ ï¾žï¾Ÿï½¡.ï½°ï½¤ï½¥'-]*$/,
+            allFullKatakanaReg: /^[ã‚¡-ãƒ¼ã€€ã€‚ï¼Žãƒ¼ã€ãƒ»â€™ï¼ãƒ´ãƒ½ãƒ¾]*$/,
+            allHiragana: /^[ã-ã‚“ã€€ãƒ¼ ]*$/,
             workplaceCode: /^[a-zA-Z0-9_-]{1,10}$/,
             employeeCode: /^[a-zA-Z0-9 ]*$/
         };
 
         /**
-         * 文字列の半角文字数を数える（Unicode用）
-         * @param text 解析対象の文字列
+         * æ–‡å­—åˆ—ã®åŠè§’æ–‡å­—æ•°ã‚’æ•°ãˆã‚‹ï¼ˆUnicodeç”¨ï¼‰
+         * @param text è§£æžå¯¾è±¡ã®æ–‡å­—åˆ—
          */
         export function countHalf(text: string) {
             let count = 0;
@@ -59,8 +59,8 @@ module nts.uk {
             for (let i = 0; i < (text || "").length; i++) {
                 let c = text.charCodeAt(i);
 
-                // 0x20 ～ 0x80: 半角記号と半角英数字
-                // 0xff61 ～ 0xff9f: 半角カタカナ
+                // 0x20 ï½ž 0x80: åŠè§’è¨˜å·ã¨åŠè§’è‹±æ•°å­—
+                // 0xff61 ï½ž 0xff9f: åŠè§’ã‚«ã‚¿ã‚«ãƒŠ
                 if ((0x20 <= c && c <= 0x7e) || (0xff61 <= c && c <= 0xff9f)) {
                     count += 1;
                 } else {
@@ -82,8 +82,8 @@ module nts.uk {
             for (let i = index; i < text.length; i++) {
                 const c = text.charCodeAt(i);
                 let charLength = 2;
-                // 0x20 ～ 0x80: 半角記号と半角英数字
-                // 0xff61 ～ 0xff9f: 半角カタカナ
+                // 0x20 ï½ž 0x80: åŠè§’è¨˜å·ã¨åŠè§’è‹±æ•°å­—
+                // 0xff61 ï½ž 0xff9f: åŠè§’ã‚«ã‚¿ã‚«ãƒŠ
                 if ((0x20 <= c && c <= 0x7e) || (0xff61 <= c && c <= 0xff9f)) {
                     charLength = 1;
                 }
@@ -98,8 +98,8 @@ module nts.uk {
         }
 
         export function toOneByteAlphaNumberic(text: string) {
-            return text.replace(/[！-～　]/g, function (s) {
-                if (s === "　") {
+            return text.replace(/[ï¼-ï½žã€€]/g, function (s) {
+                if (s === "ã€€") {
                     return String.fromCharCode(s.charCodeAt(0) - 12256)
                 }
                 return String.fromCharCode(s.charCodeAt(0) - 0xFEE0);
@@ -116,62 +116,62 @@ module nts.uk {
         }
 
         export function katakanaToHiragana(text: string) {
-            text = text.replace(/[ァ-ヴ]/g, function (s) {
+            text = text.replace(/[ã‚¡-ãƒ´]/g, function (s) {
                 return String.fromCharCode(s.charCodeAt(0) - 0x60);
-            }).replace(/ﾞ/g, '゛').replace(/ﾟ/g, '゜')
-                .replace(/(う゛)/g, 'ゔ').replace(/ヷ/g, 'わ゛')
-                .replace(/ヸ/g, 'ゐ゛').replace(/ヹ/g, 'ゑ゛')
-                .replace(/ヺ/g, 'を゛').replace(/(ヽ゛)/g, 'ゞ')
-                .replace(/ヽ/g, 'ゝ').replace(/ヾ/g, 'ゞ');
+            }).replace(/ï¾ž/g, 'ã‚›').replace(/ï¾Ÿ/g, 'ã‚œ')
+                .replace(/(ã†ã‚›)/g, 'ã‚”').replace(/ãƒ·/g, 'ã‚ã‚›')
+                .replace(/ãƒ¸/g, 'ã‚ã‚›').replace(/ãƒ¹/g, 'ã‚‘ã‚›')
+                .replace(/ãƒº/g, 'ã‚’ã‚›').replace(/(ãƒ½ã‚›)/g, 'ã‚ž')
+                .replace(/ãƒ½/g, 'ã‚').replace(/ãƒ¾/g, 'ã‚ž');
             return text;
         }
 
         export function hiraganaToKatakana(text: string, opt?: boolean) {
-            text = text.replace(/[ぁ-ゔ]/g, function (s) {
+            text = text.replace(/[ã-ã‚”]/g, function (s) {
                 return String.fromCharCode(s.charCodeAt(0) + 0x60);
-            }).replace(/ﾞ/g, '゛').replace(/ﾟ/g, '゜')
-                .replace(/(ウ゛)/g, 'ヴ').replace(/(ワ゛)/g, 'ヷ')
-                .replace(/(ヰ゛)/g, 'ヸ').replace(/(ヱ゛)/g, 'ヹ')
-                .replace(/(ヲ゛)/g, 'ヺ').replace(/(ゝ゛)/g, 'ヾ')
-                .replace(/ゝ/g, 'ヽ').replace(/ゞ/g, 'ヾ');
+            }).replace(/ï¾ž/g, 'ã‚›').replace(/ï¾Ÿ/g, 'ã‚œ')
+                .replace(/(ã‚¦ã‚›)/g, 'ãƒ´').replace(/(ãƒ¯ã‚›)/g, 'ãƒ·')
+                .replace(/(ãƒ°ã‚›)/g, 'ãƒ¸').replace(/(ãƒ±ã‚›)/g, 'ãƒ¹')
+                .replace(/(ãƒ²ã‚›)/g, 'ãƒº').replace(/(ã‚ã‚›)/g, 'ãƒ¾')
+                .replace(/ã‚/g, 'ãƒ½').replace(/ã‚ž/g, 'ãƒ¾');
             if (opt !== false) {
-                text = text.replace(/ゕ/g, 'ヵ').replace(/ゖ/g, 'ヶ');
+                text = text.replace(/ã‚•/g, 'ãƒµ').replace(/ã‚–/g, 'ãƒ¶');
             }
             return text;
         }
 
         /**
-         * 半角カタカナを全角カタカナに変換
+         * åŠè§’ã‚«ã‚¿ã‚«ãƒŠã‚’å…¨è§’ã‚«ã‚¿ã‚«ãƒŠã«å¤‰æ›
          *
-         * @param {String} str 変換したい文字列
+         * @param {String} str å¤‰æ›ã—ãŸã„æ–‡å­—åˆ—
          */
         export function oneByteKatakanaToTwoByte(text: string) {
             const katakanaMap = {
-                'ｶﾞ': 'ガ', 'ｷﾞ': 'ギ', 'ｸﾞ': 'グ', 'ｹﾞ': 'ゲ', 'ｺﾞ': 'ゴ',
-                'ｻﾞ': 'ザ', 'ｼﾞ': 'ジ', 'ｽﾞ': 'ズ', 'ｾﾞ': 'ゼ', 'ｿﾞ': 'ゾ',
-                'ﾀﾞ': 'ダ', 'ﾁﾞ': 'ヂ', 'ﾂﾞ': 'ヅ', 'ﾃﾞ': 'デ', 'ﾄﾞ': 'ド',
-                'ﾊﾞ': 'バ', 'ﾋﾞ': 'ビ', 'ﾌﾞ': 'ブ', 'ﾍﾞ': 'ベ', 'ﾎﾞ': 'ボ',
-                'ﾊﾟ': 'パ', 'ﾋﾟ': 'ピ', 'ﾌﾟ': 'プ', 'ﾍﾟ': 'ペ', 'ﾎﾟ': 'ポ',
-                'ｳﾞ': 'ヴ', 'ﾜﾞ': 'ヷ', 'ｦﾞ': 'ヺ',
-                'ｱ': 'ア', 'ｲ': 'イ', 'ｳ': 'ウ', 'ｴ': 'エ', 'ｵ': 'オ',
-                'ｶ': 'カ', 'ｷ': 'キ', 'ｸ': 'ク', 'ｹ': 'ケ', 'ｺ': 'コ',
-                'ｻ': 'サ', 'ｼ': 'シ', 'ｽ': 'ス', 'ｾ': 'セ', 'ｿ': 'ソ',
-                'ﾀ': 'タ', 'ﾁ': 'チ', 'ﾂ': 'ツ', 'ﾃ': 'テ', 'ﾄ': 'ト',
-                'ﾅ': 'ナ', 'ﾆ': 'ニ', 'ﾇ': 'ヌ', 'ﾈ': 'ネ', 'ﾉ': 'ノ',
-                'ﾊ': 'ハ', 'ﾋ': 'ヒ', 'ﾌ': 'フ', 'ﾍ': 'ヘ', 'ﾎ': 'ホ',
-                'ﾏ': 'マ', 'ﾐ': 'ミ', 'ﾑ': 'ム', 'ﾒ': 'メ', 'ﾓ': 'モ',
-                'ﾔ': 'ヤ', 'ﾕ': 'ユ', 'ﾖ': 'ヨ',
-                'ﾗ': 'ラ', 'ﾘ': 'リ', 'ﾙ': 'ル', 'ﾚ': 'レ', 'ﾛ': 'ロ',
-                'ﾜ': 'ワ', 'ｦ': 'ヲ', 'ﾝ': 'ン',
-                'ｧ': 'ァ', 'ｨ': 'ィ', 'ｩ': 'ゥ', 'ｪ': 'ェ', 'ｫ': 'ォ',
-                'ｯ': 'ッ', 'ｬ': 'ャ', 'ｭ': 'ュ', 'ｮ': 'ョ',
-                '｡': '。', '､': '、', 'ｰ': 'ー', '｢': '「', '｣': '」', '･': '・'
+                'ï½¶ï¾ž': 'ã‚¬', 'ï½·ï¾ž': 'ã‚®', 'ï½¸ï¾ž': 'ã‚°', 'ï½¹ï¾ž': 'ã‚²', 'ï½ºï¾ž': 'ã‚´',
+                'ï½»ï¾ž': 'ã‚¶', 'ï½¼ï¾ž': 'ã‚¸', 'ï½½ï¾ž': 'ã‚º', 'ï½¾ï¾ž': 'ã‚¼', 'ï½¿ï¾ž': 'ã‚¾',
+                'ï¾€ï¾ž': 'ãƒ€', 'ï¾ï¾ž': 'ãƒ‚', 'ï¾‚ï¾ž': 'ãƒ…', 'ï¾ƒï¾ž': 'ãƒ‡', 'ï¾„ï¾ž': 'ãƒ‰',
+                'ï¾Šï¾ž': 'ãƒ', 'ï¾‹ï¾ž': 'ãƒ“', 'ï¾Œï¾ž': 'ãƒ–', 'ï¾ï¾ž': 'ãƒ™', 'ï¾Žï¾ž': 'ãƒœ',
+                'ï¾Šï¾Ÿ': 'ãƒ‘', 'ï¾‹ï¾Ÿ': 'ãƒ”', 'ï¾Œï¾Ÿ': 'ãƒ—', 'ï¾ï¾Ÿ': 'ãƒš', 'ï¾Žï¾Ÿ': 'ãƒ',
+                'ï½³ï¾ž': 'ãƒ´', 'ï¾œï¾ž': 'ãƒ·', 'ï½¦ï¾ž': 'ãƒº',
+                'ï½±': 'ã‚¢', 'ï½²': 'ã‚¤', 'ï½³': 'ã‚¦', 'ï½´': 'ã‚¨', 'ï½µ': 'ã‚ª',
+                'ï½¶': 'ã‚«', 'ï½·': 'ã‚­', 'ï½¸': 'ã‚¯', 'ï½¹': 'ã‚±', 'ï½º': 'ã‚³',
+                'ï½»': 'ã‚µ', 'ï½¼': 'ã‚·', 'ï½½': 'ã‚¹', 'ï½¾': 'ã‚»', 'ï½¿': 'ã‚½',
+                'ï¾€': 'ã‚¿', 'ï¾': 'ãƒ', 'ï¾‚': 'ãƒ„', 'ï¾ƒ': 'ãƒ†', 'ï¾„': 'ãƒˆ',
+                'ï¾…': 'ãƒŠ', 'ï¾†': 'ãƒ‹', 'ï¾‡': 'ãƒŒ', 'ï¾ˆ': 'ãƒ', 'ï¾‰': 'ãƒŽ',
+                'ï¾Š': 'ãƒ', 'ï¾‹': 'ãƒ’', 'ï¾Œ': 'ãƒ•', 'ï¾': 'ãƒ˜', 'ï¾Ž': 'ãƒ›',
+                'ï¾': 'ãƒž', 'ï¾': 'ãƒŸ', 'ï¾‘': 'ãƒ ', 'ï¾’': 'ãƒ¡', 'ï¾“': 'ãƒ¢',
+                'ï¾”': 'ãƒ¤', 'ï¾•': 'ãƒ¦', 'ï¾–': 'ãƒ¨',
+                'ï¾—': 'ãƒ©', 'ï¾˜': 'ãƒª', 'ï¾™': 'ãƒ«', 'ï¾š': 'ãƒ¬', 'ï¾›': 'ãƒ­',
+                'ï¾œ': 'ãƒ¯', 'ï½¦': 'ãƒ²', 'ï¾': 'ãƒ³',
+                'ï½§': 'ã‚¡', 'ï½¨': 'ã‚£', 'ï½©': 'ã‚¥', 'ï½ª': 'ã‚§', 'ï½«': 'ã‚©',
+                'ï½¯': 'ãƒƒ', 'ï½¬': 'ãƒ£', 'ï½­': 'ãƒ¥', 'ï½®': 'ãƒ§',
+                'ï½¡': 'ã€‚', 'ï½¤': 'ã€', 'ï½°': 'ãƒ¼', 'ï½¢': 'ã€Œ', 'ï½£': 'ã€', 'ï½¥': 'ãƒ»'
             };
 
             const expression = new RegExp('(' + Object.keys(katakanaMap).join('|') + ')', 'g');
             return text.replace(expression, function (match) {
                 return katakanaMap[match];
-            }).replace(/ﾞ/g, '゛').replace(/ﾟ/g, '゜');
+            }).replace(/ï¾ž/g, 'ã‚›').replace(/ï¾Ÿ/g, 'ã‚œ');
         }
 
         export function anyChar(text: string) {
@@ -182,8 +182,8 @@ module nts.uk {
         }
 
         /**
-         * 文字列が半角数字のみで構成された1文字以上の文字列かどうか判断する
-         * @param text 解析対象の文字列
+         * æ–‡å­—åˆ—ãŒåŠè§’æ•°å­—ã®ã¿ã§æ§‹æˆã•ã‚ŒãŸ1æ–‡å­—ä»¥ä¸Šã®æ–‡å­—åˆ—ã‹ã©ã†ã‹åˆ¤æ–­ã™ã‚‹
+         * @param text è§£æžå¯¾è±¡ã®æ–‡å­—åˆ—
          */
         export function allHalfNumeric(text: string) {
             return {
@@ -193,8 +193,8 @@ module nts.uk {
         }
 
         /**
-         * 文字列が半角英字のみで構成された1文字以上の文字列かどうか判断する
-         * @param text 解析対象の文字列
+         * æ–‡å­—åˆ—ãŒåŠè§’è‹±å­—ã®ã¿ã§æ§‹æˆã•ã‚ŒãŸ1æ–‡å­—ä»¥ä¸Šã®æ–‡å­—åˆ—ã‹ã©ã†ã‹åˆ¤æ–­ã™ã‚‹
+         * @param text è§£æžå¯¾è±¡ã®æ–‡å­—åˆ—
          */
         export function allHalfAlphabet(text: string) {
             return {
@@ -204,8 +204,8 @@ module nts.uk {
         }
 
         /**
-         * 文字列が半角英数字のみで構成された1文字以上の文字列かどうか判断する
-         * @param text 解析対象の文字列
+         * æ–‡å­—åˆ—ãŒåŠè§’è‹±æ•°å­—ã®ã¿ã§æ§‹æˆã•ã‚ŒãŸ1æ–‡å­—ä»¥ä¸Šã®æ–‡å­—åˆ—ã‹ã©ã†ã‹åˆ¤æ–­ã™ã‚‹
+         * @param text è§£æžå¯¾è±¡ã®æ–‡å­—åˆ—
          */
         export function allHalfAlphanumeric(text: string) {
             return {
@@ -215,8 +215,8 @@ module nts.uk {
         }
 
         /**
-         * 文字列が半角カナのみで構成された1文字以上の文字列かどうか判断する
-         * @param text 解析対象の文字列
+         * æ–‡å­—åˆ—ãŒåŠè§’ã‚«ãƒŠã®ã¿ã§æ§‹æˆã•ã‚ŒãŸ1æ–‡å­—ä»¥ä¸Šã®æ–‡å­—åˆ—ã‹ã©ã†ã‹åˆ¤æ–­ã™ã‚‹
+         * @param text è§£æžå¯¾è±¡ã®æ–‡å­—åˆ—
          */
         export function allHalfKatakana(text: string) {
             return {
@@ -226,8 +226,8 @@ module nts.uk {
         }
 
         /**
-         * 文字列が全角カナのみで構成された1文字以上の文字列かどうか判断する
-         * @param text 解析対象の文字列
+         * æ–‡å­—åˆ—ãŒå…¨è§’ã‚«ãƒŠã®ã¿ã§æ§‹æˆã•ã‚ŒãŸ1æ–‡å­—ä»¥ä¸Šã®æ–‡å­—åˆ—ã‹ã©ã†ã‹åˆ¤æ–­ã™ã‚‹
+         * @param text è§£æžå¯¾è±¡ã®æ–‡å­—åˆ—
          */
         export function allFullKatakana(text: string) {
             return {
@@ -237,8 +237,8 @@ module nts.uk {
         }
 
         /**
-         * 文字列が半角文字のみで構成された1文字以上の文字列かどうか判断する
-         * @param text 解析対象の文字列
+         * æ–‡å­—åˆ—ãŒåŠè§’æ–‡å­—ã®ã¿ã§æ§‹æˆã•ã‚ŒãŸ1æ–‡å­—ä»¥ä¸Šã®æ–‡å­—åˆ—ã‹ã©ã†ã‹åˆ¤æ–­ã™ã‚‹
+         * @param text è§£æžå¯¾è±¡ã®æ–‡å­—åˆ—
          */
         export function allHalf(text: string) {
             return {
@@ -248,8 +248,8 @@ module nts.uk {
         }
 
         /**
-         * 文字列が平仮名のみで構成された1文字以上の文字列かどうか判断する
-         * @param text 解析対象の文字列
+         * æ–‡å­—åˆ—ãŒå¹³ä»®åã®ã¿ã§æ§‹æˆã•ã‚ŒãŸ1æ–‡å­—ä»¥ä¸Šã®æ–‡å­—åˆ—ã‹ã©ã†ã‹åˆ¤æ–­ã™ã‚‹
+         * @param text è§£æžå¯¾è±¡ã®æ–‡å­—åˆ—
          */
         export function allHiragana(text: string) {
             return {
@@ -259,8 +259,8 @@ module nts.uk {
         }
 
         /**
-         * 文字列がカタカナのみで構成された1文字以上の文字列かどうか判断する
-         * @param text 解析対象の文字列
+         * æ–‡å­—åˆ—ãŒã‚«ã‚¿ã‚«ãƒŠã®ã¿ã§æ§‹æˆã•ã‚ŒãŸ1æ–‡å­—ä»¥ä¸Šã®æ–‡å­—åˆ—ã‹ã©ã†ã‹åˆ¤æ–­ã™ã‚‹
+         * @param text è§£æžå¯¾è±¡ã®æ–‡å­—åˆ—
          */
         export function allKatakana(text: string) {
             return {
@@ -309,8 +309,8 @@ module nts.uk {
         }
 
         /**
-         * 文字列中のHTML記号をサニタイズする
-         * @param text 変換対象の文字列
+         * æ–‡å­—åˆ—ä¸­ã®HTMLè¨˜å·ã‚’ã‚µãƒ‹ã‚¿ã‚¤ã‚ºã™ã‚‹
+         * @param text å¤‰æ›å¯¾è±¡ã®æ–‡å­—åˆ—
          */
         export function htmlEncode(text: string) {
             const element = document.createElement('pre');
@@ -323,16 +323,16 @@ module nts.uk {
         }
 
         /**
-         * 1文字目のみ小文字に変換する
-         * @param text 変換対象の文字列
+         * 1æ–‡å­—ç›®ã®ã¿å°æ–‡å­—ã«å¤‰æ›ã™ã‚‹
+         * @param text å¤‰æ›å¯¾è±¡ã®æ–‡å­—åˆ—
          */
         export function toLowerCaseFirst(text: string) {
             return text.charAt(0).toLowerCase() + text.slice(1);
         }
 
         /**
-         * 1文字目のみ大文字に変換する
-         * @param text 変換対象の文字列
+         * 1æ–‡å­—ç›®ã®ã¿å¤§æ–‡å­—ã«å¤‰æ›ã™ã‚‹
+         * @param text å¤‰æ›å¯¾è±¡ã®æ–‡å­—åˆ—
          */
         export function toUpperCaseFirst(text: string) {
             return text.charAt(0).toUpperCase() + text.slice(1);
@@ -349,8 +349,8 @@ module nts.uk {
         }
 
         /**
-         * 指定された文字列が、null、undefined、Emptyか判定する
-         * @param text 判定対象の文字列
+         * æŒ‡å®šã•ã‚ŒãŸæ–‡å­—åˆ—ãŒã€nullã€undefinedã€Emptyã‹åˆ¤å®šã™ã‚‹
+         * @param text åˆ¤å®šå¯¾è±¡ã®æ–‡å­—åˆ—
          */
         export function isNullOrEmpty(text: any) {
             let result = true;
@@ -362,9 +362,9 @@ module nts.uk {
         }
 
         /**
-         * 指定した文字列の各書式項目を、対応するオブジェクトの値と等価のテキストに置換する
-         * @param text 書式文字列
-         * @param args 置換の文字列（配列可）
+         * æŒ‡å®šã—ãŸæ–‡å­—åˆ—ã®å„æ›¸å¼é …ç›®ã‚’ã€å¯¾å¿œã™ã‚‹ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®å€¤ã¨ç­‰ä¾¡ã®ãƒ†ã‚­ã‚¹ãƒˆã«ç½®æ›ã™ã‚‹
+         * @param text æ›¸å¼æ–‡å­—åˆ—
+         * @param args ç½®æ›ã®æ–‡å­—åˆ—ï¼ˆé…åˆ—å¯ï¼‰
          */
         export function format(format: string, ...args: any[]) {
             let replaceFunction: any = undefined;
@@ -383,31 +383,31 @@ module nts.uk {
         }
 
         /**
-         * 変換文字列の先頭に、文字数分の指定文字列を追加する
-         * @param text 変換対象の文字列
-         * @param paddingChar 指定文字列
-         * @param length 文字数
+         * å¤‰æ›æ–‡å­—åˆ—ã®å…ˆé ­ã«ã€æ–‡å­—æ•°åˆ†ã®æŒ‡å®šæ–‡å­—åˆ—ã‚’è¿½åŠ ã™ã‚‹
+         * @param text å¤‰æ›å¯¾è±¡ã®æ–‡å­—åˆ—
+         * @param paddingChar æŒ‡å®šæ–‡å­—åˆ—
+         * @param length æ–‡å­—æ•°
          */
         export function padLeft(text: string, paddingChar: string, length: number) {
             return _.padStart(text, length, paddingChar);
         }
 
         /**
-         * 変換文字列の末尾に、文字数分の指定文字列を追加する
-         * @param text 変換対象の文字列
-         * @param paddingChar 指定文字列
-         * @param length 文字数
+         * å¤‰æ›æ–‡å­—åˆ—ã®æœ«å°¾ã«ã€æ–‡å­—æ•°åˆ†ã®æŒ‡å®šæ–‡å­—åˆ—ã‚’è¿½åŠ ã™ã‚‹
+         * @param text å¤‰æ›å¯¾è±¡ã®æ–‡å­—åˆ—
+         * @param paddingChar æŒ‡å®šæ–‡å­—åˆ—
+         * @param length æ–‡å­—æ•°
          */
         export function padRight(text: string, paddingChar: string, length: number) {
             return _.padEnd(text, length, paddingChar);
         }
 
         /**
-         * 指定した文字列に、指定した文字列数分、指定文字列を追加する
-         * @param text 変換対象の文字列
-         * @param paddingChar 埋める文字列
-         * @param isPadLeft 左埋めフラグ（false：右埋め）
-         * @param length 文字数
+         * æŒ‡å®šã—ãŸæ–‡å­—åˆ—ã«ã€æŒ‡å®šã—ãŸæ–‡å­—åˆ—æ•°åˆ†ã€æŒ‡å®šæ–‡å­—åˆ—ã‚’è¿½åŠ ã™ã‚‹
+         * @param text å¤‰æ›å¯¾è±¡ã®æ–‡å­—åˆ—
+         * @param paddingChar åŸ‹ã‚ã‚‹æ–‡å­—åˆ—
+         * @param isPadLeft å·¦åŸ‹ã‚ãƒ•ãƒ©ã‚°ï¼ˆfalseï¼šå³åŸ‹ã‚ï¼‰
+         * @param length æ–‡å­—æ•°
          */
         export function charPadding(text: string, paddingChar: string, isPadLeft: boolean, length: number) {
             return isPadLeft ? _.padStart(text, length, paddingChar) : _.padEnd(text, length, paddingChar);
@@ -473,7 +473,7 @@ module nts.uk {
             }
 
             buildConstraintText(maxLength: number) {
-                return this.viewName + this.getViewLength(maxLength) + '文字';
+                return this.viewName + this.getViewLength(maxLength) + 'æ–‡å­—';
             }
 
             getViewLength(length) {
@@ -483,43 +483,43 @@ module nts.uk {
 
         const charTypes: { [key: string]: CharType } = {
             AnyHalfWidth: new CharType(
-                '半角',
+                'åŠè§’',
                 0.5,
                 nts.uk.text.allHalf),
             AlphaNumeric: new CharType(
-                '半角英数字',
+                'åŠè§’è‹±æ•°å­—',
                 0.5,
                 nts.uk.text.allHalfAlphanumeric),
             Alphabet: new CharType(
-                '半角英字',
+                'åŠè§’è‹±å­—',
                 0.5,
                 nts.uk.text.allHalfAlphabet),
             Numeric: new CharType(
-                '半角数字',
+                'åŠè§’æ•°å­—',
                 0.5,
                 nts.uk.text.allHalfNumeric),
             Any: new CharType(
-                '全角',
+                'å…¨è§’',
                 1,
                 nts.uk.text.anyChar),
             Kana: new CharType(
-                'カナ',
+                'ã‚«ãƒŠ',
                 1,
                 nts.uk.text.allFullKatakana),
             HalfInt: new CharType(
-                '半整数',
+                'åŠæ•´æ•°',
                 0.5,
                 nts.uk.text.halfInt),
             WorkplaceCode: new CharType(
-                '半角英数字',
+                'åŠè§’è‹±æ•°å­—',
                 0.5,
                 nts.uk.text.workplaceCode),
             EmployeeCode: new CharType(
-                '半角英数字',
+                'åŠè§’è‹±æ•°å­—',
                 0.5,
                 nts.uk.text.employeeCode),
             KanaAddress: new CharType(
-                'カナ',
+                'ã‚«ãƒŠ',
                 1,
                 nts.uk.text.allFullKatakanaAddress)
         };
@@ -588,8 +588,8 @@ module nts.uk {
 
         export function formatCurrency(amount: number, locale: string) {
             let result = addSeperation("" + amount);
-            if (locale == 'en' || locale == 'EN') return "￥" + result;
-            return result + "円";
+            if (locale == 'en' || locale == 'EN') return "ï¿¥" + result;
+            return result + "å††";
         }
 
         export function reverseDirection(direction: string): string {
@@ -727,7 +727,7 @@ module nts.uk {
 
         const units = {
             "JPY": {
-                "ja": new NumberUnit("JPY", "円", "right", "ja"),
+                "ja": new NumberUnit("JPY", "å††", "right", "ja"),
                 "en": new NumberUnit("JPY", "\u00A5", "left", "en")
             },
             "PERCENT": {
@@ -735,28 +735,28 @@ module nts.uk {
                 "en": new NumberUnit("PERCENT", "%", "right", "en")
             },
             "DAYS": {
-                "ja": new NumberUnit("DAYS", "日", "right", "ja")
+                "ja": new NumberUnit("DAYS", "æ—¥", "right", "ja")
             },
             "DAYS_BEFORE": {
-                "ja": new NumberUnit("DAYS_BEFORE", "日前", "right", "ja")
+                "ja": new NumberUnit("DAYS_BEFORE", "æ—¥å‰", "right", "ja")
             },
             "MONTHS": {
-                "ja": new NumberUnit("MONTHS", "ヶ月", "right", "ja")
+                "ja": new NumberUnit("MONTHS", "ãƒ¶æœˆ", "right", "ja")
             },
             "YEARS": {
-                "ja": new NumberUnit("YEARS", "年", "right", "ja")
+                "ja": new NumberUnit("YEARS", "å¹´", "right", "ja")
             },
             "FIS_MONTH": {
-                "ja": new NumberUnit("FIS_MONTH", "月度", "right", "ja")
+                "ja": new NumberUnit("FIS_MONTH", "æœˆåº¦", "right", "ja")
             },
             "FIS_YEAR": {
-                "ja": new NumberUnit("FIS_YEAR", "年度", "right", "ja")
+                "ja": new NumberUnit("FIS_YEAR", "å¹´åº¦", "right", "ja")
             },
             "TIMES": {
-                "ja": new NumberUnit("TIMES", "回", "right", "ja")
+                "ja": new NumberUnit("TIMES", "å›ž", "right", "ja")
             },
             "AGE": {
-                "ja": new NumberUnit("AGE", "歳", "right", "ja")
+                "ja": new NumberUnit("AGE", "æ­³", "right", "ja")
             }
         };
 
@@ -771,5 +771,5 @@ module nts.uk {
     }
 }
 
-/** isolatedModules 用 — レガシー保管ファイル */
+/** isolatedModules ç”¨ â€” ãƒ¬ã‚¬ã‚·ãƒ¼ä¿ç®¡ãƒ•ã‚¡ã‚¤ãƒ« */
 export {};

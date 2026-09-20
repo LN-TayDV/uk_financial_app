@@ -1,5 +1,5 @@
 /**
- * nts.uk.resource — tương đương resource legacy-util.ts (ES module)
+ * nts.uk.resource â€” tÆ°Æ¡ng Ä‘Æ°Æ¡ng resource legacy-util.ts (ES module)
  * BE `/i18n/resources/screen` inject window.names / window.messages
  */
 
@@ -14,7 +14,7 @@ type ResourceWindow = Window & {
     };
 };
 
-/** Bỏ qua BE chưa dịch (giá trị trùng khóa) hoặc chuỗi rỗng */
+/** Bá» qua BE chÆ°a dá»‹ch (giÃ¡ trá»‹ trÃ¹ng khÃ³a) hoáº·c chuá»—i rá»—ng */
 function mergeResourceMaps(
     ...overlays: Array<Record<string, string> | undefined>
 ): Record<string, string> {
@@ -55,7 +55,7 @@ function formatParams(message: string, args?: unknown[]): string {
     });
 }
 
-/** {#NameCode} — văn bản tùy chỉnh công ty */
+/** {#NameCode} â€” vÄƒn báº£n tÃ¹y chá»‰nh cÃ´ng ty */
 function formatCompCustomizeResource(message: string, getTextFn: (code: string) => string): string {
     return message.replace(/\{#(\w*)\}/g, (_match, code: string) => getTextFn(code));
 }
@@ -64,7 +64,7 @@ function normalizeNewlines(text: string): string {
     return text.replace(/\\r\\n/g, '\r\n');
 }
 
-/** MsgB_57 / msgB_58 — không phân biệt hoa thường khi tra cứu */
+/** MsgB_57 / msgB_58 â€” khÃ´ng phÃ¢n biá»‡t hoa thÆ°á»ng khi tra cá»©u */
 function resolveMessageKey(messages: Record<string, string>, messageId: string): string | undefined {
     if (messages[messageId] != null) {
         return messages[messageId];
@@ -80,7 +80,7 @@ export type I18nResourceApi = {
     getTextOrMes: (resId: string, params?: unknown[]) => string;
 };
 
-/** Dùng cho registerNtsUkGlobals — tham chiếu từ điển names / messages */
+/** DÃ¹ng cho registerNtsUkGlobals â€” tham chiáº¿u tá»« Ä‘iá»ƒn names / messages */
 export function createI18nResourceApi(): I18nResourceApi {
     const getText = (code: string, params?: unknown[]): string => {
         const {names} = readMaps();

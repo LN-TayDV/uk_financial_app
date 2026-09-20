@@ -1,11 +1,11 @@
 /**
- * Nạp động ECharts (public/lib/generic/echarts) — không bundle npm vào common.bundle.
- * Khuôn: load-cropper.ts / pdf.js vendor script.
+ * Náº¡p Ä‘á»™ng ECharts (public/lib/generic/echarts) â€” khÃ´ng bundle npm vÃ o common.bundle.
+ * KhuÃ´n: load-cropper.ts / pdf.js vendor script.
  */
 import {loadScriptOnce} from '../load-script';
 import {STATIC_REL, staticUrl, VUE_WEB_STATIC} from '../static-path';
 
-/** API tối thiểu dùng bởi NtsChart — tránh import type từ npm 'echarts'. */
+/** API tá»‘i thiá»ƒu dÃ¹ng bá»Ÿi NtsChart â€” trÃ¡nh import type tá»« npm 'echarts'. */
 export interface EChartsInstance {
     setOption(option: Record<string, unknown>, notMerge?: boolean): void;
     resize(): void;
@@ -41,7 +41,7 @@ export function ensureEcharts(staticPrefix = VUE_WEB_STATIC): Promise<EChartsGlo
                 throw new Error(
                     `ECharts failed to load from ${jsUrl}. ` +
                         'Run `npm install` (echarts in devDependencies) then `node build/cli/restore-vendor-libs.cjs`, ' +
-                        'or copy node_modules/echarts/dist/echarts.min.js → vue-ui/public/lib/generic/echarts/echarts.min.js.',
+                        'or copy node_modules/echarts/dist/echarts.min.js â†’ vue-ui/public/lib/generic/echarts/echarts.min.js.',
                 );
             }
             return w.echarts;
@@ -50,7 +50,7 @@ export function ensureEcharts(staticPrefix = VUE_WEB_STATIC): Promise<EChartsGlo
     return loadPromise!;
 }
 
-/** Bộ mặt global công khai (window.nts.uk — registerNtsUkGlobals tham chiếu. Không được xóa) */
+/** Bá»™ máº·t global cÃ´ng khai (window.nts.uk â€” registerNtsUkGlobals tham chiáº¿u. KhÃ´ng Ä‘Æ°á»£c xÃ³a) */
 export const common_ui_charts_load_echarts = {
     ensureEcharts,
 } as const;

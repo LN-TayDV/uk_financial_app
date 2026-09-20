@@ -7,7 +7,7 @@ type PopperHost = HTMLElement & {
     __ukConstraintDismiss?: OverflowTooltipDismissHandle | null;
 };
 
-/** label-constraint binding  Etooltip ràng buộc c-form-label.ts / formlabel */
+/** label-constraint binding â€Etooltip rÃ ng buá»™c c-form-label.ts / formlabel */
 function hideConstraint(el: PopperHost): void {
     el.__ukConstraintDismiss?.unbind();
     el.__ukConstraintDismiss = null;
@@ -35,7 +35,7 @@ function showConstraint(el: PopperHost, html: string): void {
     popper.style.top = `${top >= 0 ? top : bottom}px`;
     popper.style.left = `${bound.left + bound.width / 2 - pbound.width / 2 + 4}px`;
 
-    // スクロール中めEmouseleave が遅れる  E即非表示
+    // ã‚¹ã‚¯ãƒ­ãƒ¼ãƒ«ä¸­ã‚Emouseleave ãŒé…ã‚Œã‚‹ â€Eå³éžè¡¨ç¤º
     el.__ukConstraintDismiss = bindOverflowTooltipDismiss(document.documentElement, () => {
         hideConstraint(el);
     });
@@ -69,7 +69,7 @@ export const vLabelConstraint: Directive<PopperHost, string | undefined> = {
     },
 };
 
-/** BềEmặt global công khai (window.nts.uk  Eđược registerNtsUkGlobals tham chiếu. Không được xóa) */
+/** Bá»Emáº·t global cÃ´ng khai (window.nts.uk â€EÄ‘Æ°á»£c registerNtsUkGlobals tham chiáº¿u. KhÃ´ng Ä‘Æ°á»£c xÃ³a) */
 export const common_ui_directives_vLabelConstraint = {
     vLabelConstraint,
 } as const;

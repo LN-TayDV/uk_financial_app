@@ -1,5 +1,5 @@
 /**
- * AJAX fetch — tương đương nts.uk.request.ajax (không phụ thuộc jQuery)
+ * AJAX fetch â€” tÆ°Æ¡ng Ä‘Æ°Æ¡ng nts.uk.request.ajax (khÃ´ng phá»¥ thuá»™c jQuery)
  */
 import {buildWebApiUrl, DEFAULT_WEB_APP_ID, location, type WebAppId} from './locator';
 
@@ -144,7 +144,7 @@ export function ajax(
     return promise;
 }
 
-/** Tương đương đồng bộ không khuyến nghị — bản async */
+/** TÆ°Æ¡ng Ä‘Æ°Æ¡ng Ä‘á»“ng bá»™ khÃ´ng khuyáº¿n nghá»‹ â€” báº£n async */
 export async function syncAjax(
     webAppId: WebAppId,
     path: string,
@@ -152,7 +152,7 @@ export async function syncAjax(
     return ajax(webAppId, path);
 }
 
-/** Bề mặt global công khai (window.nts.uk — được registerNtsUkGlobals tham chiếu. Không được xóa) */
+/** Bá» máº·t global cÃ´ng khai (window.nts.uk â€” Ä‘Æ°á»£c registerNtsUkGlobals tham chiáº¿u. KhÃ´ng Ä‘Æ°á»£c xÃ³a) */
 export const common_request_ajax = {
     ajax,
     getCsrfToken,

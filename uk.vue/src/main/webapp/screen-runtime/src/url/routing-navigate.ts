@@ -1,5 +1,5 @@
 /**
- * Điều hướng theo program / screenId — tra screenRoutingCatalog rồi delegate view-path.
+ * Äiá»u hÆ°á»›ng theo program / screenId â€” tra screenRoutingCatalog rá»“i delegate view-path.
  */
 import type { WebAppId } from './view-routing';
 import { location, resolveWebAppId } from './view-routing';
@@ -7,7 +7,7 @@ import { navigateToApp } from '../../../vue-ui/src/request/navigate';
 import { dispatchNavigateToViewPath } from '../navigation/view-path-navigate';
 import { screenRoutingCatalog } from './screen-routing-catalog';
 
-/** Chuyển màn theo screenId (vd. FFR001_A) */
+/** Chuyá»ƒn mÃ n theo screenId (vd. FFR001_A) */
 export function navigateToScreenId(screenId: string): void {
     const entry = screenRoutingCatalog.getByScreenId(screenId);
     if (!entry) {
@@ -23,7 +23,7 @@ export function navigateToScreenId(screenId: string): void {
     dispatchNavigateToViewPath(entry.path);
 }
 
-/** Chuyển màn theo programId — đổi webApp nếu khác app hiện tại */
+/** Chuyá»ƒn mÃ n theo programId â€” Ä‘á»•i webApp náº¿u khÃ¡c app hiá»‡n táº¡i */
 export function navigateToProgramId(programId: string): void {
     const routing = screenRoutingCatalog.getByProgramId(programId);
     if (!routing?.programId) {
@@ -48,7 +48,7 @@ export function navigateToProgramPath(programPath: string): void {
     navigateToProgramId(routing.programId);
 }
 
-/** Menu navigation tree — ưu tiên programId */
+/** Menu navigation tree â€” Æ°u tiÃªn programId */
 export function navigateProgramLink(link: { id: string; path?: string }): void {
     if (link.id) {
         const routing = screenRoutingCatalog.getByProgramId(link.id);
@@ -63,5 +63,5 @@ export function navigateProgramLink(link: { id: string; path?: string }): void {
         navigateToProgramPath(link.path);
         return;
     }
-    console.warn('[routing] navigateProgramLink — missing id/path', link);
+    console.warn('[routing] navigateProgramLink â€” missing id/path', link);
 }

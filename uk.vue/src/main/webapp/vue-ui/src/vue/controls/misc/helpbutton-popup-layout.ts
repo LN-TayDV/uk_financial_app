@@ -1,5 +1,5 @@
 /**
- * Ổn định kích thước popup help — lặp đo/đặt đến khi width/height không đổi
+ * á»”n Ä‘á»‹nh kÃ­ch thÆ°á»›c popup help â€” láº·p Ä‘o/Ä‘áº·t Ä‘áº¿n khi width/height khÃ´ng Ä‘á»•i
  */
 export async function stabilizeHelpPopupLayout(
     place: () => boolean,

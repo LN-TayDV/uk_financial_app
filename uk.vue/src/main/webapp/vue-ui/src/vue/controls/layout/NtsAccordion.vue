@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-/** data-bind="ntsAccordion: { ... }"  Eaccordion-ko-ext.ts 1:1�E�EQuery UI animation�E�E*/
+/** data-bind="ntsAccordion: { ... }" â€Eaccordion-ko-ext.ts 1:1ï¿½Eï¿½EQuery UI animationï¿½Eï¿½E*/
 import {nextTick, onBeforeUnmount, onMounted, onUpdated, ref, watch} from 'vue';
 import {type AccordionDomController, mountNtsAccordionDom} from './accordion-dom';
 import {ensureAccordion} from './load-accordion';

@@ -92,7 +92,7 @@ export interface ComponentRegistryItem {
     namedExport?: boolean;
 }
 
-/** Ten KO component/binding �� Vue (theo base.web lib/nittsu/ui) */
+/** Ten KO component/binding ï¿½ï¿½ Vue (theo base.web lib/nittsu/ui) */
 export const componentRegistry: ComponentRegistryItem[] = [
     {tags: ['nts-icon'], component: NtsIcon, exportName: 'NtsIcon'},
     {tags: ['svg-icon'], component: NtsSvgIcon, exportName: 'NtsSvgIcon'},

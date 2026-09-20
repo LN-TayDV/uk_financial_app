@@ -1,5 +1,5 @@
 /**
- * Chọn master menu (FN / COM / AT) theo màn hình đang mở — không mặc định masters[0].
+ * Chá»n master menu (FN / COM / AT) theo mÃ n hÃ¬nh Ä‘ang má»Ÿ â€” khÃ´ng máº·c Ä‘á»‹nh masters[0].
  */
 import type { ScreenNavigationTree } from './screen-navigation.types';
 import { viewPathFromPathname } from '../url/screen-paths';
@@ -35,7 +35,7 @@ function resolveProgramIdFromLocation(): string | undefined {
     return screenRoutingCatalog.getByPath(viewPath)?.programId;
 }
 
-/** Master id (m-0 / m-1 / m-2) khớp program đang xem */
+/** Master id (m-0 / m-1 / m-2) khá»›p program Ä‘ang xem */
 export function resolveActiveMasterIdFromLocation(
     tree: ScreenNavigationTree,
 ): string | undefined {

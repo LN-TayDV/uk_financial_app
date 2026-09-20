@@ -16,16 +16,16 @@ function resolveHelpbuttonShimPath(): string {
     throw new Error('helpbutton-shim.scss not found');
 }
 
-describe('helpbutton-shim — caret cùng màu tooltip', () => {
+describe('helpbutton-shim â€” caret cÃ¹ng mÃ u tooltip', () => {
     const scss = fs.readFileSync(resolveHelpbuttonShimPath(), 'utf8');
 
-    it('popup và caret dùng biến --hr-help-popup-bg', () => {
+    it('popup vÃ  caret dÃ¹ng biáº¿n --hr-help-popup-bg', () => {
         assert.match(scss, /--hr-help-popup-bg:\s*#\{\$help-popup-bg\}/);
         assert.match(scss, /background:\s*var\(--hr-help-popup-bg\)/);
         assert.match(scss, /color:\s*var\(--hr-help-popup-bg/);
     });
 
-    it('caret ::after có content — vẽ tam giác fill', () => {
+    it('caret ::after cÃ³ content â€” váº½ tam giÃ¡c fill', () => {
         const caretBlock = scss.slice(scss.indexOf('.caret-helpbutton'));
         assert.match(caretBlock, /&::after[\s\S]*content:\s*''/);
     });

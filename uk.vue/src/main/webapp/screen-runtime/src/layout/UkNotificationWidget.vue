@@ -1,10 +1,10 @@
 <script lang="ts" setup>
 /**
- * Global Notification Widget — cột 2/12 của mọi màn hình (xem ScreenLayout.vue).
- * Dùng đúng component Widget có sẵn (nts.uk.vue.web) — mỗi notification là MỘT <widget> riêng
- * (100 thông báo → 100 widget xếp chồng), không gộp chung vào 1 widget + list nội bộ.
- * Chỉ đọc notificationServiceState + gọi navigateToScreenId khi bấm [Xem] — không tự chứa
- * business rule; các module publish điều kiện của mình qua publishNotification().
+ * Global Notification Widget â€” cá»™t 2/12 cá»§a má»i mÃ n hÃ¬nh (xem ScreenLayout.vue).
+ * DÃ¹ng Ä‘Ãºng component Widget cÃ³ sáºµn (nts.uk.vue.web) â€” má»—i notification lÃ  Má»˜T <widget> riÃªng
+ * (100 thÃ´ng bÃ¡o â†’ 100 widget xáº¿p chá»“ng), khÃ´ng gá»™p chung vÃ o 1 widget + list ná»™i bá»™.
+ * Chá»‰ Ä‘á»c notificationServiceState + gá»i navigateToScreenId khi báº¥m [Xem] â€” khÃ´ng tá»± chá»©a
+ * business rule; cÃ¡c module publish Ä‘iá»u kiá»‡n cá»§a mÃ¬nh qua publishNotification().
  */
 import {computed} from 'vue';
 import {
@@ -49,13 +49,13 @@ function onDismiss(n: UkNotification): void {
 <template>
     <div class="uk-notification-widget">
         <h3 class="uk-notification-widget__heading">
-            Thông báo
+            ThÃ´ng bÃ¡o
             <span v-if="unreadCount > 0" class="uk-notification-widget__count">{{ unreadCount }}</span>
         </h3>
 
-        <widget v-if="visibleNotifications.length === 0" title="Thông báo">
+        <widget v-if="visibleNotifications.length === 0" title="ThÃ´ng bÃ¡o">
             <widget-content fixed>
-                <p class="uk-notification-widget__empty">Không có thông báo cần xử lý.</p>
+                <p class="uk-notification-widget__empty">KhÃ´ng cÃ³ thÃ´ng bÃ¡o cáº§n xá»­ lÃ½.</p>
             </widget-content>
         </widget>
 
@@ -82,7 +82,7 @@ function onDismiss(n: UkNotification): void {
                         type="button"
                         class="uk-notification-widget__link uk-notification-widget__link--muted"
                         @click="onDismiss(n)"
-                    >Bỏ qua</button>
+                    >Bá» qua</button>
                 </div>
             </widget-content>
         </widget>

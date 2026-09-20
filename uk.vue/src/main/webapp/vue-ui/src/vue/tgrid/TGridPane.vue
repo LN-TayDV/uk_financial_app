@@ -196,7 +196,7 @@ const headerCellClass = (col: TGridColumn) => {
 };
 
 const sortIconClass = (key: string) => {
-    /* Filtering �L���� ? sort �� filter popup �o�R �E inline icon �Ȃ� */
+    /* Filtering ï¿½Lï¿½ï¿½ï¿½ï¿½ ? sort ï¿½ï¿½ filter popup ï¿½oï¿½R ï¿½E inline icon ï¿½È‚ï¿½ */
     if (props.grid.filteringFeature.value) return '';
     return props.grid.sortIconClass(key);
 };

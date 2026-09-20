@@ -1,6 +1,6 @@
 /**
- * View / API URL — tuân theo locator.ts (WEB_APP_NAME, location).
- * Mọi WebApp (fn, com, at, …) dùng resolveWebAppId + WEB_APP_NAME — không hardcode path.
+ * View / API URL â€” tuÃ¢n theo locator.ts (WEB_APP_NAME, location).
+ * Má»i WebApp (fn, com, at, â€¦) dÃ¹ng resolveWebAppId + WEB_APP_NAME â€” khÃ´ng hardcode path.
  */
 import {
     ajaxRootDir,
@@ -13,7 +13,7 @@ import { DEFAULT_WEB_APP_ID } from './app-config';
 export { DEFAULT_WEB_APP_ID };
 export { ajaxRootDir, location, WEB_APP_NAME, type WebAppId };
 
-/** Runtime: location.currentAppId → nếu không phát hiện thì DEFAULT_WEB_APP_ID */
+/** Runtime: location.currentAppId â†’ náº¿u khÃ´ng phÃ¡t hiá»‡n thÃ¬ DEFAULT_WEB_APP_ID */
 export function resolveWebAppId(appId?: WebAppId): WebAppId {
     if (appId) {
         return appId;
@@ -24,18 +24,18 @@ export function resolveWebAppId(appId?: WebAppId): WebAppId {
     return DEFAULT_WEB_APP_ID;
 }
 
-/** Tên WebApp — ví dụ: fn → nts.uk.fn.web */
+/** TÃªn WebApp â€” vÃ­ dá»¥: fn â†’ nts.uk.fn.web */
 export function webAppName(appId?: WebAppId): string {
     return WEB_APP_NAME[resolveWebAppId(appId)];
 }
 
-/** modulePath → view base — ví dụ: ffr/001 → /nts.uk.fn.web/view/ffr/001/ */
+/** modulePath â†’ view base â€” vÃ­ dá»¥: ffr/001 â†’ /nts.uk.fn.web/view/ffr/001/ */
 export function viewBaseFor(modulePath: string, appId?: WebAppId): string {
     const normalized = modulePath.replace(/\\/g, '/').replace(/^\/+|\/+$/g, '');
     return `/${webAppName(appId)}/view/${normalized}/`;
 }
 
-/** REST API prefix — giống ajax.ts: webapi/ */
+/** REST API prefix â€” giá»‘ng ajax.ts: webapi/ */
 export function webApiBaseFor(appId?: WebAppId): string {
     const root = ajaxRootDir.endsWith('/') ? ajaxRootDir.slice(0, -1) : ajaxRootDir;
     return `/${webAppName(appId)}/${root}`;

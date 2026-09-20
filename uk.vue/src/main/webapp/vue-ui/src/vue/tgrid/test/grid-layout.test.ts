@@ -43,7 +43,7 @@ describe('layout calc functions', () => {
         assert.equal(calcBodyHeight(400, 40), 360);
     });
 
-    it('calcFittedBodyHeight  — subtract chrome height', () => {
+    it('calcFittedBodyHeight  â€” subtract chrome height', () => {
         const body = calcFittedBodyHeight(500, 40, PAGE_HEIGHT, 45, 27);
         assert.equal(body, 500 - 40 - GRID_DISTANCE - PAGE_HEIGHT - 45 - 27);
     });
@@ -58,7 +58,7 @@ describe('layout calc functions', () => {
         assert.equal(calcSheetTop(h, false, PAGE_HEIGHT), h + GRID_DISTANCE);
     });
 
-    it('calcBottomBandWidth  — add gap when fixed columns exist', () => {
+    it('calcBottomBandWidth  â€” add gap when fixed columns exist', () => {
         assert.equal(calcBottomBandWidth(500, 100, 200, 17, true), Math.min(500, 100 + 200 + 1) + 17);
         assert.equal(calcBottomBandWidth(500, 0, 200, 17, false), Math.min(500, 200) + 17);
     });
@@ -82,7 +82,7 @@ describe('wrapperPaneStyle', () => {
         assert.equal(style.width, '150px');
     });
 
-    it('summaryPaneWrapperStyle  — no padding-right', () => {
+    it('summaryPaneWrapperStyle  â€” no padding-right', () => {
         const style = summaryPaneWrapperStyle({top: 0, left: 0, width: 100, height: 20});
         assert.equal(style.zIndex, '1');
         assert.equal(style.overflowX, 'hidden');

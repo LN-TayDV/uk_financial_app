@@ -1,6 +1,6 @@
 import type {Ref} from 'vue';
 
-/** Tham sềEsortable-ko-ext beforeMove / afterMove */
+/** Tham sá»Esortable-ko-ext beforeMove / afterMove */
 export interface NtsSortableMoveArg {
     item: any;
     sourceParent: any[] | null;
@@ -11,7 +11,7 @@ export interface NtsSortableMoveArg {
     cancelDrop: boolean;
 }
 
-/** Callback ui update jQuery UI sortable (tối giản) */
+/** Callback ui update jQuery UI sortable (tá»‘i giáº£n) */
 export interface NtsSortableUi {
     item: JQueryLike;
     sender?: JQueryLike;
@@ -37,7 +37,7 @@ export interface NtsSortableJQueryEvent {
     target?: EventTarget | null;
 }
 
-/** Tương đương data-bind="ntsSortable: { ... }" */
+/** TÆ°Æ¡ng Ä‘Æ°Æ¡ng data-bind="ntsSortable: { ... }" */
 export interface NtsSortableBindingValue {
     data?: MaybeRef<any[]>;
     template?: string;

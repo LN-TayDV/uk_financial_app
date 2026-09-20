@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-/** Panel dropdown NtsComboBox — dùng chung Teleport / inline */
+/** Panel dropdown NtsComboBox â€” dÃ¹ng chung Teleport / inline */
 import {viLocale} from '@/locale/vi';
 
 import type {ComboColumn, ComboOption, ComboScalar} from './combobox.types';

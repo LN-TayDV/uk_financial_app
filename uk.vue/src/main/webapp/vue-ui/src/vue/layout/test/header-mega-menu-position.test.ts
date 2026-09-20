@@ -4,7 +4,7 @@ import {describe, it} from 'node:test';
 import {computeMegaMenuSheetLayout, eventDomElement} from '../header-mega-menu-position';
 
 describe('header-mega-menu-position', () => {
-    it('computeMegaMenuSheetLayout — ưu tiên tab active', () => {
+    it('computeMegaMenuSheetLayout â€” Æ°u tiÃªn tab active', () => {
         const layout = computeMegaMenuSheetLayout(
             {
                 navbarBottom: 80,
@@ -20,7 +20,7 @@ describe('header-mega-menu-position', () => {
         assert.equal(layout.bridgeTopPx, 69);
     });
 
-    it('eventDomElement — text node → parent', () => {
+    it('eventDomElement â€” text node â†’ parent', () => {
         const parent = {closest: () => null, nodeType: 1} as unknown as Element;
         const text = {nodeType: 3, parentElement: parent} as unknown as Text;
         assert.equal(eventDomElement(text), parent);

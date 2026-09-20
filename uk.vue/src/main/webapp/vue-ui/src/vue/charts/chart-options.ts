@@ -1,8 +1,8 @@
 /**
- * createChartOptions — SoT cho option ECharts trong uk-vue-app (R-compose-04).
+ * createChartOptions â€” SoT cho option ECharts trong uk-vue-app (R-compose-04).
  *
- * 画面は grid / fontSize を手書きしない。回転ラベル・下部凡例の余白は自動計算し、
- * `containLabel: true` を強制するので軸ラベルが切れて消えることがない。
+ * ç”»é¢ã¯ grid / fontSize ã‚’æ‰‹æ›¸ãã—ãªã„ã€‚å›žè»¢ãƒ©ãƒ™ãƒ«ãƒ»ä¸‹éƒ¨å‡¡ä¾‹ã®ä½™ç™½ã¯è‡ªå‹•è¨ˆç®—ã—ã€
+ * `containLabel: true` ã‚’å¼·åˆ¶ã™ã‚‹ã®ã§è»¸ãƒ©ãƒ™ãƒ«ãŒåˆ‡ã‚Œã¦æ¶ˆãˆã‚‹ã“ã¨ãŒãªã„ã€‚
  */
 import {CHART_METRICS, resolveChartGrid, type ChartGridInput} from './chart-defaults';
 
@@ -75,8 +75,8 @@ function withAxisDefaults(axis: unknown): unknown {
 }
 
 /**
- * Bọc option thô thành option chuẩn UK: grid tính theo rotate/legend, font theo density.
- * Giá trị do màn truyền vào luôn thắng — factory chỉ điền phần thiếu.
+ * Bá»c option thÃ´ thÃ nh option chuáº©n UK: grid tÃ­nh theo rotate/legend, font theo density.
+ * GiÃ¡ trá»‹ do mÃ n truyá»n vÃ o luÃ´n tháº¯ng â€” factory chá»‰ Ä‘iá»n pháº§n thiáº¿u.
  */
 export function createChartOptions(input: CreateChartOptionsInput | ChartOption): ChartOption {
     const isWrapped = 'option' in input && typeof (input as CreateChartOptionsInput).option === 'object';
@@ -96,7 +96,7 @@ export function createChartOptions(input: CreateChartOptionsInput | ChartOption)
         : option.legend;
 
     const safeGrid = resolveChartGrid({...gridInput, rotate, legendBottom});
-    // 画面が bottom を明示しても、回転ラベル/凡例に必要な最小余白は下回らせない
+    // ç”»é¢ãŒ bottom ã‚’æ˜Žç¤ºã—ã¦ã‚‚ã€å›žè»¢ãƒ©ãƒ™ãƒ«/å‡¡ä¾‹ã«å¿…è¦ãªæœ€å°ä½™ç™½ã¯ä¸‹å›žã‚‰ã›ãªã„
     const explicitBottom = explicitGrid.bottom;
     const bottom = typeof explicitBottom === 'number'
         ? Math.max(explicitBottom, safeGrid.bottom)

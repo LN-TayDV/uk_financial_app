@@ -3,22 +3,22 @@ module nts.uk.time {
         
         export type DateFormatId
             = "Short_YMD"               // 2017/4/20
-            | "Short_YMDW"              // 2017/4/20(木)
+            | "Short_YMDW"              // 2017/4/20(æœ¨)
             | "Short_YM"                // 2017/4
             | "Short_MD"                // 4/20
             | "Short_D"                 // 20
-            | "Short_W"                 // 木
-            | "Short_MDW"               // 4/20(木)
-            | "Long_YMD"                // 2017年4月20日
-            | "Long_YMDW"               // 2017年4月20日(木)
-            | "Long_YM"                 // 2017年4月
-            | "Long_MD"                 // 4月20日
-            | "Long_F"                  // 2017年度
-            | "Long_JMD"                // 平成29年4月20日
-            | "Long_JM";                // 平成29年4月
+            | "Short_W"                 // æœ¨
+            | "Short_MDW"               // 4/20(æœ¨)
+            | "Long_YMD"                // 2017å¹´4æœˆ20æ—¥
+            | "Long_YMDW"               // 2017å¹´4æœˆ20æ—¥(æœ¨)
+            | "Long_YM"                 // 2017å¹´4æœˆ
+            | "Long_MD"                 // 4æœˆ20æ—¥
+            | "Long_F"                  // 2017å¹´åº¦
+            | "Long_JMD"                // å¹³æˆ29å¹´4æœˆ20æ—¥
+            | "Long_JM";                // å¹³æˆ29å¹´4æœˆ
         
         export type DateTimeFormatId
-            = "DateTime_Short_YMDHMS";  // 2017/4/20　8:39:04
+            = "DateTime_Short_YMDHMS";  // 2017/4/20ã€€8:39:04
         
         export type DurationHmsFormatId
             = "Time_Short_HMS"          // 105:03:58
@@ -35,11 +35,11 @@ module nts.uk.time {
             Short_D: "d",
             Short_W: "D",
             Short_MDW: "M/d(D)",
-            Long_YMD: "yyyy年M月d日",
-            Long_YMDW: "yyyy年M月d日(D)",
-            Long_YM: "yyyy年M月",
-            Long_MD: "M月d日",
-            Long_F: "yyyy年度"
+            Long_YMD: "yyyyå¹´Mæœˆdæ—¥",
+            Long_YMDW: "yyyyå¹´Mæœˆdæ—¥(D)",
+            Long_YM: "yyyyå¹´Mæœˆ",
+            Long_MD: "Mæœˆdæ—¥",
+            Long_F: "yyyyå¹´åº¦"
         };
         
         export function byId(formatId: FormatId, value: any) {

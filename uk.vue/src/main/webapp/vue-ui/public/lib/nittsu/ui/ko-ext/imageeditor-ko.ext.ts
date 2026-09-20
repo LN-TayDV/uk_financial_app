@@ -203,7 +203,7 @@ module nts.uk.ui.koExtentions {
                 var image = new Image();
                 image.src = self.$imagePreview.attr("src");
                 image.onload = function() {
-                    self.$imageSizeLbl.text("　(大きさ " + this.height + "x" + this.width + "　　サイズ " + self.helper.getFileSize(self.$root.data("size")) + ")");
+                    self.$imageSizeLbl.text("ã€€(å¤§ãã• " + this.height + "x" + this.width + "ã€€ã€€ã‚µã‚¤ã‚º " + self.helper.getFileSize(self.$root.data("size")) + ")");
 
                     if (!nts.uk.util.isNullOrUndefined(self.cropper)) {
                         self.cropper.destroy();

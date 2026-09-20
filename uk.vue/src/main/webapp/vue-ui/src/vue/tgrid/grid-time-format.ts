@@ -1,8 +1,8 @@
-/** TGrid time cell  EparseTime / display (StandardTimeWithDay, Clock) */
+/** TGrid time cell â€EparseTime / display (StandardTimeWithDay, Clock) */
 import * as text from '../../text/string-ops';
 import {parseTime} from '../../time/parse-time';
 
-/** Stored / displayed HH:mm (pad hours  Ecatalog 09:30) */
+/** Stored / displayed HH:mm (pad hours â€Ecatalog 09:30) */
 export function normalizeGridTimeStore(v: any): string {
     const s = String(v ?? '').trim();
     if (!s) return '';
@@ -13,7 +13,7 @@ export function normalizeGridTimeStore(v: any): string {
     return `${r.minus ? '-' : ''}${hours}:${minutes}`;
 }
 
-/** Display  Enormalize when parseable, else raw (invalid demo values) */
+/** Display â€Enormalize when parseable, else raw (invalid demo values) */
 export function formatGridTimeDisplay(v: any): string {
     const s = String(v ?? '').trim();
     if (!s) return '';

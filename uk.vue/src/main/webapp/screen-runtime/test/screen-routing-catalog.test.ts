@@ -10,8 +10,8 @@ import {
     screenRoutingCatalog,
 } from '../src/url/screen-routing-catalog';
 
-describe('screen-routing-catalog — runtime Singleton', () => {
-    it('initialize — load toàn bộ path từ sync một lần', () => {
+describe('screen-routing-catalog â€” runtime Singleton', () => {
+    it('initialize â€” load toÃ n bá»™ path tá»« sync má»™t láº§n', () => {
         resetScreenRoutingCatalogForTests();
         assert.equal(isScreenRoutingCatalogReady(), false);
         initializeScreenRoutingCatalog();
@@ -20,7 +20,7 @@ describe('screen-routing-catalog — runtime Singleton', () => {
         assert.equal(screenRoutingCatalog.list().length, ROUTING_GRAPH.length);
     });
 
-    it('getByPath — tra cứu O(1) sau init', () => {
+    it('getByPath â€” tra cá»©u O(1) sau init', () => {
         initializeScreenRoutingCatalog();
         const entry = screenRoutingCatalog.getByPath('ffr/001/a');
         assert.ok(entry);
@@ -28,7 +28,7 @@ describe('screen-routing-catalog — runtime Singleton', () => {
         assert.equal(entry.programId, 'FFR001A');
     });
 
-    it('getByProgramId — menu click', () => {
+    it('getByProgramId â€” menu click', () => {
         initializeScreenRoutingCatalog();
         const entry = screenRoutingCatalog.getByProgramId('DEMO001A');
         assert.ok(entry);

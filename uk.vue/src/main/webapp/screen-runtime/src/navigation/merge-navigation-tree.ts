@@ -1,6 +1,6 @@
 import type { ScreenNavigationTree } from './screen-navigation.types';
 
-/** Gộp navigation/tree từ nhiều webapp */
+/** Gá»™p navigation/tree tá»« nhiá»u webapp */
 export function mergeNavigationTrees(trees: ScreenNavigationTree[]): ScreenNavigationTree {
     const masters = [];
     const groups = [];

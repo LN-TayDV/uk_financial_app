@@ -109,7 +109,7 @@ export function buildDateFilterTree(
     return {tree, allDayKeys, dayKeyToRawValues, hasBlank};
 }
 
-/** selected dayKey �� filter valuesraw */
+/** selected dayKey ï¿½ï¿½ filter valuesraw */
 export function dayKeysToFilterValues(
     selectedKeys: Set<string>,
     dayKeyToRawValues: Map<string, Set<any>>,
@@ -122,7 +122,7 @@ export function dayKeysToFilterValues(
     return values;
 }
 
-/** state.values �� selected day keys */
+/** state.values ï¿½ï¿½ selected day keys */
 export function filterValuesToDayKeys(
     values: any[] | undefined,
     dayKeyToRawValues: Map<string, Set<any>>,

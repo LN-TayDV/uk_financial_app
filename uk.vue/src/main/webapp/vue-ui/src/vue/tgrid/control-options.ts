@@ -9,7 +9,7 @@ export function getOptionKeys(controlDef?: TGridNtsControl) {
     };
 }
 
-/** comboBox / stuffList ? list[rowId] Å® pattern[listType] */
+/** comboBox / stuffList ? list[rowId] ¬Å¬® pattern[listType] */
 export function resolveComboOptions(
     controlDef: TGridNtsControl | undefined,
     row: Record<string, any>,

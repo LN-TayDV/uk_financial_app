@@ -1,5 +1,5 @@
 /**
- * daterangepicker-ko.ext — DateRangeHelper
+ * daterangepicker-ko.ext â€” DateRangeHelper
  */
 import dayjs from 'dayjs';
 import isSameOrAfter from 'dayjs/plugin/isSameOrAfter';
@@ -41,7 +41,7 @@ export function resolveDateRangeFormats(type?: string): DateRangeFormats {
     return {display: VI_DATE_DISPLAY_FORMAT, value: VI_DATE_VALUE_FORMAT};
 }
 
-/** Giá trị model (YYYY/MM/DD) — dùng validate / jump */
+/** GiÃ¡ trá»‹ model (YYYY/MM/DD) â€” dÃ¹ng validate / jump */
 export function resolveDateRangeFormat(type?: string): string {
     return resolveDateRangeFormats(type).value;
 }

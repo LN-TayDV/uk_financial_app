@@ -9,7 +9,7 @@ import {
 } from '../src/dialog/screen-modal-errors';
 import * as errorsApi from '../../vue-ui/src/vue/errors/error-service';
 
-/** DOM 最小 — clearAll / add が document を参照する */
+/** DOM æœ€å° â€” clearAll / add ãŒ document ã‚’å‚ç…§ã™ã‚‹ */
 function installControlHarness(): void {
     const g = globalThis as any;
     if (!g.document?.createElement) {
@@ -24,7 +24,7 @@ function installControlHarness(): void {
 }
 
 describe('screen-modal-errors', () => {
-    it('begin/end — 親エラーを退避しモーダル終了後に復元', () => {
+    it('begin/end â€” è¦ªã‚¨ãƒ©ãƒ¼ã‚’é€€é¿ã—ãƒ¢ãƒ¼ãƒ€ãƒ«çµ‚äº†å¾Œã«å¾©å…ƒ', () => {
         installControlHarness();
         errorsApi.clearAll();
         const control = {parentElement: document.body} as HTMLElement;
@@ -56,7 +56,7 @@ describe('screen-modal-errors', () => {
         errorsApi.clearAll();
     });
 
-    it('nested begin — 二重呼び出しは stack として扱う', () => {
+    it('nested begin â€” äºŒé‡å‘¼ã³å‡ºã—ã¯ stack ã¨ã—ã¦æ‰±ã†', () => {
         installControlHarness();
         errorsApi.clearAll();
         const control = {parentElement: document.body} as HTMLElement;

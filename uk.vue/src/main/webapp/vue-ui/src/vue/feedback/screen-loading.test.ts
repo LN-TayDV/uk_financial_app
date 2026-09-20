@@ -24,7 +24,7 @@ describe('screen-loading', () => {
         resetScreenLoading();
     });
 
-    it('show — overlay + spinner ngay, hide khi count=0', () => {
+    it('show â€” overlay + spinner ngay, hide khi count=0', () => {
         showScreenLoading();
         const el = document.getElementById(SCREEN_LOADING_ROOT_ID);
         assert.ok(el);
@@ -38,7 +38,7 @@ describe('screen-loading', () => {
         assert.equal(document.body.getAttribute('aria-busy'), 'false');
     });
 
-    it('nested show/hide — chỉ gỡ overlay khi count=0', () => {
+    it('nested show/hide â€” chá»‰ gá»¡ overlay khi count=0', () => {
         showScreenLoading();
         showScreenLoading();
         assert.equal(getScreenLoadingCount(), 2);
@@ -53,14 +53,14 @@ describe('screen-loading', () => {
         assert.equal(document.getElementById(SCREEN_LOADING_ROOT_ID), null);
     });
 
-    it('hide khi count=0 — no-op, không âm', () => {
+    it('hide khi count=0 â€” no-op, khÃ´ng Ã¢m', () => {
         hideScreenLoading();
         hideScreenLoading();
         assert.equal(getScreenLoadingCount(), 0);
         assert.equal(document.getElementById(SCREEN_LOADING_ROOT_ID), null);
     });
 
-    it('invisible — overlay không spinner nhìn thấy; grayout thắng khi lồng', () => {
+    it('invisible â€” overlay khÃ´ng spinner nhÃ¬n tháº¥y; grayout tháº¯ng khi lá»“ng', () => {
         invisibleScreenLoading();
         const el = document.getElementById(SCREEN_LOADING_ROOT_ID);
         assert.ok(el);
@@ -75,7 +75,7 @@ describe('screen-loading', () => {
         assert.equal(document.getElementById(SCREEN_LOADING_ROOT_ID), null);
     });
 
-    it('withScreenLoading — finally luôn hide (success + throw)', async () => {
+    it('withScreenLoading â€” finally luÃ´n hide (success + throw)', async () => {
         const ok = await withScreenLoading(async () => 7);
         assert.equal(ok, 7);
         assert.equal(isScreenLoadingActive(), false);
@@ -92,7 +92,7 @@ describe('screen-loading', () => {
         assert.equal(document.getElementById(SCREEN_LOADING_ROOT_ID), null);
     });
 
-    it('withScreenLoading — timeout clear overlay, work vẫn chạy xong', async () => {
+    it('withScreenLoading â€” timeout clear overlay, work váº«n cháº¡y xong', async () => {
         const p = withScreenLoading(
             () => new Promise((resolve) => setTimeout(() => resolve('late'), 80)),
             20,

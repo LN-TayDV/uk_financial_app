@@ -1,10 +1,10 @@
 /**
- * Giải i18n cho dòng lỗi — dùng chung mọi control
+ * Giáº£i i18n cho dÃ²ng lá»—i â€” dÃ¹ng chung má»i control
  */
 import {isResourceMessageId} from '../../resource/message-id';
 import type {ErrorControlRef, ErrorListItemExt} from './useErrors';
 
-/** {0} / {1:fmt} còn sót chưa thay thế */
+/** {0} / {1:fmt} cÃ²n sÃ³t chÆ°a thay tháº¿ */
 export function hasUnresolvedMessagePlaceholders(text: string): boolean {
     return /\{\d+(:\w+)?\}/.test(text);
 }
@@ -68,7 +68,7 @@ function isResolvedDisplayText(text: string): boolean {
     return text.length > 0 && !isResourceMessageId(text) && !hasUnresolvedMessagePlaceholders(text);
 }
 
-/** Chuỗi hiển thị cho một dòng lỗi — tái giải mã sau khi nạp từ điển */
+/** Chuá»—i hiá»ƒn thá»‹ cho má»™t dÃ²ng lá»—i â€” tÃ¡i giáº£i mÃ£ sau khi náº¡p tá»« Ä‘iá»ƒn */
 export function resolveErrorMessageText(error: ErrorListItemExt): string {
     if (!error) {
         return '';

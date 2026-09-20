@@ -1,5 +1,5 @@
 /**
- * Logic thuần NtsFunctionPanel — danh sách mục, đóng khi rời chuột
+ * Logic thuáº§n NtsFunctionPanel â€” danh sÃ¡ch má»¥c, Ä‘Ã³ng khi rá»i chuá»™t
  */
 import {isNodeInsideHeaderHamburger} from '../../layout/header-hamburger';
 
@@ -22,7 +22,7 @@ export function formatFunctionPanelWidth(width: number | string | undefined): st
     return typeof width === 'number' ? `${width}px` : String(width ?? '100px');
 }
 
-/** Controlled mode: đóng panel khi chuột rời (trừ khi vào hamburger hoặc còn trong panel) */
+/** Controlled mode: Ä‘Ã³ng panel khi chuá»™t rá»i (trá»« khi vÃ o hamburger hoáº·c cÃ²n trong panel) */
 export function shouldCloseFunctionPanelOnLeave(
     isControlled: boolean,
     relatedTarget: EventTarget | null,

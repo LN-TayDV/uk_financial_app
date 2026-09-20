@@ -1,6 +1,6 @@
 import type { ScreenLifecycleHook, ScreenLifecyclePhase } from './screen-lifecycle.types';
 
-/** Chạy hook lifecycle — log lỗi, không nuốt exception (phase khác vẫn chạy) */
+/** Cháº¡y hook lifecycle â€” log lá»—i, khÃ´ng nuá»‘t exception (phase khÃ¡c váº«n cháº¡y) */
 export async function runScreenLifecycleHook(
     phase: ScreenLifecyclePhase,
     hook: ScreenLifecycleHook,

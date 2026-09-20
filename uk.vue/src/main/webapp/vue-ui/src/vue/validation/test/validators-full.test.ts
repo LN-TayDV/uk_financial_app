@@ -17,34 +17,34 @@ describe('NumberValidator', () => {
         });
     });
 
-    it('bắt buộc mà trống — MsgB_1', () => {
-        const v = new NumberValidator('Số tiền', 'TestAmount', {required: true});
+    it('báº¯t buá»™c mÃ  trá»‘ng â€” MsgB_1', () => {
+        const v = new NumberValidator('Sá»‘ tiá»n', 'TestAmount', {required: true});
         const r = v.validate('');
         assert.equal(r.isValid, false);
         assert.equal(r.errorCode, 'MsgB_1');
     });
 
-    it('không phải số — thất bại', () => {
-        const v = new NumberValidator('Số tiền', 'TestAmount', {});
+    it('khÃ´ng pháº£i sá»‘ â€” tháº¥t báº¡i', () => {
+        const v = new NumberValidator('Sá»‘ tiá»n', 'TestAmount', {});
         const r = v.validate('abc');
         assert.equal(r.isValid, false);
     });
 
-    it('trong khoảng — thành công và bỏ số 0 đầu', () => {
-        const v = new NumberValidator('Số tiền', 'TestAmount', {});
+    it('trong khoáº£ng â€” thÃ nh cÃ´ng vÃ  bá» sá»‘ 0 Ä‘áº§u', () => {
+        const v = new NumberValidator('Sá»‘ tiá»n', 'TestAmount', {});
         const r = v.validate('050');
         assert.equal(r.isValid, true);
         assert.equal(r.parsedValue, '50');
     });
 
-    it('vượt max — thất bại', () => {
-        const v = new NumberValidator('Số tiền', 'TestAmount', {});
+    it('vÆ°á»£t max â€” tháº¥t báº¡i', () => {
+        const v = new NumberValidator('Sá»‘ tiá»n', 'TestAmount', {});
         const r = v.validate('150');
         assert.equal(r.isValid, false);
     });
 
-    it('bỏ dấu phân cách nhóm VN (.) rồi kiểm tra', () => {
-        const v = new NumberValidator('Số tiền', 'TestAmount', {groupseperator: '.'});
+    it('bá» dáº¥u phÃ¢n cÃ¡ch nhÃ³m VN (.) rá»“i kiá»ƒm tra', () => {
+        const v = new NumberValidator('Sá»‘ tiá»n', 'TestAmount', {groupseperator: '.'});
         const r = v.validate('1.234');
         assert.equal(r.isValid, false);
     });
@@ -62,8 +62,8 @@ describe('TaskCodeValidator', () => {
         });
     });
 
-    it('chữ thường — chuyển hoa và thành công', () => {
-        const v = new TaskCodeValidator('Mã tác vụ', 'TaskCode');
+    it('chá»¯ thÆ°á»ng â€” chuyá»ƒn hoa vÃ  thÃ nh cÃ´ng', () => {
+        const v = new TaskCodeValidator('MÃ£ tÃ¡c vá»¥', 'TaskCode');
         const r = v.validate('ab12');
         assert.equal(r.isValid, true);
         assert.equal(r.parsedValue, 'AB12');
@@ -82,15 +82,15 @@ describe('StringValidator', () => {
         });
     });
 
-    it('bán ký tự Anh số — chuyển hoa', () => {
-        const v = new StringValidator('Mã', 'AlphaField');
+    it('bÃ¡n kÃ½ tá»± Anh sá»‘ â€” chuyá»ƒn hoa', () => {
+        const v = new StringValidator('MÃ£', 'AlphaField');
         const r = v.validate('ab');
         assert.equal(r.isValid, true);
         assert.equal(r.parsedValue, 'AB');
     });
 
-    it('vượt maxLength (đếm nửa ký tự) — thất bại', () => {
-        const v = new StringValidator('Mã', 'AlphaField');
+    it('vÆ°á»£t maxLength (Ä‘áº¿m ná»­a kÃ½ tá»±) â€” tháº¥t báº¡i', () => {
+        const v = new StringValidator('MÃ£', 'AlphaField');
         const r = v.validate('ABCD');
         assert.equal(r.isValid, false);
     });

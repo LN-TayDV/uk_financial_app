@@ -18,7 +18,7 @@ declare module nts.uk {
     module util {
         function compare(obj1: any, obj2: any): boolean;
         /**
-         * 常にtrueを返す関数が必要になったらこれ
+         * å¸¸ã«trueã‚’è¿”ã™é–¢æ•°ãŒå¿…è¦ã«ãªã£ãŸã‚‰ã“ã‚Œ
          */
         function alwaysTrue(): boolean;
         /**
@@ -65,8 +65,8 @@ declare module nts.uk {
          */
         function isInFrame(): boolean;
         /**
-         * valueMaybeEmptyがnullまたはundefinedの場合、defaultValueを返す。
-         * そうでなければ、valueMaybeEmptyを返す。
+         * valueMaybeEmptyãŒnullã¾ãŸã¯undefinedã®å ´åˆã€defaultValueã‚’è¿”ã™ã€‚
+         * ãã†ã§ãªã‘ã‚Œã°ã€valueMaybeEmptyã‚’è¿”ã™ã€‚
          */
         function orDefault(valueMaybeEmpty: any, defaultValue: any): any;
         function getConstraintMes(primitiveValues: any): string;
@@ -206,8 +206,8 @@ declare module nts.uk {
     }
     module text {
         /**
-         * 文字列の半角文字数を数える（Unicode用）
-         * @param text 解析対象の文字列
+         * æ–‡å­—åˆ—ã®åŠè§’æ–‡å­—æ•°ã‚’æ•°ãˆã‚‹ï¼ˆUnicodeç”¨ï¼‰
+         * @param text è§£æžå¯¾è±¡ã®æ–‡å­—åˆ—
          */
         function countHalf(text: string): number;
         function limitText(str: string, maxlength: number, index?: number): string;
@@ -216,9 +216,9 @@ declare module nts.uk {
         function katakanaToHiragana(text: string): string;
         function hiraganaToKatakana(text: string, opt?: boolean): string;
         /**
-         * 半角カタカナを全角カタカナに変換
+         * åŠè§’ã‚«ã‚¿ã‚«ãƒŠã‚’å…¨è§’ã‚«ã‚¿ã‚«ãƒŠã«å¤‰æ›
          *
-         * @param {String} str 変換したい文字列
+         * @param {String} str å¤‰æ›ã—ãŸã„æ–‡å­—åˆ—
          */
         function oneByteKatakanaToTwoByte(text: string): string;
         function anyChar(text: string): {
@@ -226,64 +226,64 @@ declare module nts.uk {
             messageId: string;
         };
         /**
-         * 文字列が半角数字のみで構成された1文字以上の文字列かどうか判断する
-         * @param text 解析対象の文字列
+         * æ–‡å­—åˆ—ãŒåŠè§’æ•°å­—ã®ã¿ã§æ§‹æˆã•ã‚ŒãŸ1æ–‡å­—ä»¥ä¸Šã®æ–‡å­—åˆ—ã‹ã©ã†ã‹åˆ¤æ–­ã™ã‚‹
+         * @param text è§£æžå¯¾è±¡ã®æ–‡å­—åˆ—
          */
         function allHalfNumeric(text: string): {
             probe: boolean;
             messageId: string;
         };
         /**
-         * 文字列が半角英字のみで構成された1文字以上の文字列かどうか判断する
-         * @param text 解析対象の文字列
+         * æ–‡å­—åˆ—ãŒåŠè§’è‹±å­—ã®ã¿ã§æ§‹æˆã•ã‚ŒãŸ1æ–‡å­—ä»¥ä¸Šã®æ–‡å­—åˆ—ã‹ã©ã†ã‹åˆ¤æ–­ã™ã‚‹
+         * @param text è§£æžå¯¾è±¡ã®æ–‡å­—åˆ—
          */
         function allHalfAlphabet(text: string): {
             probe: boolean;
             messageId: string;
         };
         /**
-         * 文字列が半角英数字のみで構成された1文字以上の文字列かどうか判断する
-         * @param text 解析対象の文字列
+         * æ–‡å­—åˆ—ãŒåŠè§’è‹±æ•°å­—ã®ã¿ã§æ§‹æˆã•ã‚ŒãŸ1æ–‡å­—ä»¥ä¸Šã®æ–‡å­—åˆ—ã‹ã©ã†ã‹åˆ¤æ–­ã™ã‚‹
+         * @param text è§£æžå¯¾è±¡ã®æ–‡å­—åˆ—
          */
         function allHalfAlphanumeric(text: string): {
             probe: boolean;
             messageId: string;
         };
         /**
-         * 文字列が半角カナのみで構成された1文字以上の文字列かどうか判断する
-         * @param text 解析対象の文字列
+         * æ–‡å­—åˆ—ãŒåŠè§’ã‚«ãƒŠã®ã¿ã§æ§‹æˆã•ã‚ŒãŸ1æ–‡å­—ä»¥ä¸Šã®æ–‡å­—åˆ—ã‹ã©ã†ã‹åˆ¤æ–­ã™ã‚‹
+         * @param text è§£æžå¯¾è±¡ã®æ–‡å­—åˆ—
          */
         function allHalfKatakana(text: string): {
             probe: boolean;
             messageId: string;
         };
         /**
-         * 文字列が全角カナのみで構成された1文字以上の文字列かどうか判断する
-         * @param text 解析対象の文字列
+         * æ–‡å­—åˆ—ãŒå…¨è§’ã‚«ãƒŠã®ã¿ã§æ§‹æˆã•ã‚ŒãŸ1æ–‡å­—ä»¥ä¸Šã®æ–‡å­—åˆ—ã‹ã©ã†ã‹åˆ¤æ–­ã™ã‚‹
+         * @param text è§£æžå¯¾è±¡ã®æ–‡å­—åˆ—
          */
         function allFullKatakana(text: string): {
             probe: boolean;
             messageId: string;
         };
         /**
-         * 文字列が半角文字のみで構成された1文字以上の文字列かどうか判断する
-         * @param text 解析対象の文字列
+         * æ–‡å­—åˆ—ãŒåŠè§’æ–‡å­—ã®ã¿ã§æ§‹æˆã•ã‚ŒãŸ1æ–‡å­—ä»¥ä¸Šã®æ–‡å­—åˆ—ã‹ã©ã†ã‹åˆ¤æ–­ã™ã‚‹
+         * @param text è§£æžå¯¾è±¡ã®æ–‡å­—åˆ—
          */
         function allHalf(text: string): {
             probe: boolean;
             messageId: string;
         };
         /**
-         * 文字列が平仮名のみで構成された1文字以上の文字列かどうか判断する
-         * @param text 解析対象の文字列
+         * æ–‡å­—åˆ—ãŒå¹³ä»®åã®ã¿ã§æ§‹æˆã•ã‚ŒãŸ1æ–‡å­—ä»¥ä¸Šã®æ–‡å­—åˆ—ã‹ã©ã†ã‹åˆ¤æ–­ã™ã‚‹
+         * @param text è§£æžå¯¾è±¡ã®æ–‡å­—åˆ—
          */
         function allHiragana(text: string): {
             probe: boolean;
             messageId: string;
         };
         /**
-         * 文字列がカタカナのみで構成された1文字以上の文字列かどうか判断する
-         * @param text 解析対象の文字列
+         * æ–‡å­—åˆ—ãŒã‚«ã‚¿ã‚«ãƒŠã®ã¿ã§æ§‹æˆã•ã‚ŒãŸ1æ–‡å­—ä»¥ä¸Šã®æ–‡å­—åˆ—ã‹ã©ã†ã‹åˆ¤æ–­ã™ã‚‹
+         * @param text è§£æžå¯¾è±¡ã®æ–‡å­—åˆ—
          */
         function allKatakana(text: string): {
             probe: boolean;
@@ -306,18 +306,18 @@ declare module nts.uk {
             messageId: string;
         };
         /**
-         * 文字列中のHTML記号をサニタイズする
-         * @param text 変換対象の文字列
+         * æ–‡å­—åˆ—ä¸­ã®HTMLè¨˜å·ã‚’ã‚µãƒ‹ã‚¿ã‚¤ã‚ºã™ã‚‹
+         * @param text å¤‰æ›å¯¾è±¡ã®æ–‡å­—åˆ—
          */
         function htmlEncode(text: string): string;
         /**
-         * 1文字目のみ小文字に変換する
-         * @param text 変換対象の文字列
+         * 1æ–‡å­—ç›®ã®ã¿å°æ–‡å­—ã«å¤‰æ›ã™ã‚‹
+         * @param text å¤‰æ›å¯¾è±¡ã®æ–‡å­—åˆ—
          */
         function toLowerCaseFirst(text: string): string;
         /**
-         * 1文字目のみ大文字に変換する
-         * @param text 変換対象の文字列
+         * 1æ–‡å­—ç›®ã®ã¿å¤§æ–‡å­—ã«å¤‰æ›ã™ã‚‹
+         * @param text å¤‰æ›å¯¾è±¡ã®æ–‡å­—åˆ—
          */
         function toUpperCaseFirst(text: string): string;
         /**
@@ -326,36 +326,36 @@ declare module nts.uk {
          */
         function toUpperCase(text: string): string;
         /**
-        * 指定された文字列が、null、undefined、Emptyか判定する
-        * @param text 判定対象の文字列
+        * æŒ‡å®šã•ã‚ŒãŸæ–‡å­—åˆ—ãŒã€nullã€undefinedã€Emptyã‹åˆ¤å®šã™ã‚‹
+        * @param text åˆ¤å®šå¯¾è±¡ã®æ–‡å­—åˆ—
         */
         function isNullOrEmpty(text: any): boolean;
         /**
-        * 指定した文字列の各書式項目を、対応するオブジェクトの値と等価のテキストに置換する
-        * @param text 書式文字列
-        * @param args 置換の文字列（配列可）
+        * æŒ‡å®šã—ãŸæ–‡å­—åˆ—ã®å„æ›¸å¼é …ç›®ã‚’ã€å¯¾å¿œã™ã‚‹ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®å€¤ã¨ç­‰ä¾¡ã®ãƒ†ã‚­ã‚¹ãƒˆã«ç½®æ›ã™ã‚‹
+        * @param text æ›¸å¼æ–‡å­—åˆ—
+        * @param args ç½®æ›ã®æ–‡å­—åˆ—ï¼ˆé…åˆ—å¯ï¼‰
         */
         function format(format: string, ...args: any[]): string;
         /**
-        * 変換文字列の先頭に、文字数分の指定文字列を追加する
-        * @param text 変換対象の文字列
-        * @param paddingChar 指定文字列
-        * @param length 文字数
+        * å¤‰æ›æ–‡å­—åˆ—ã®å…ˆé ­ã«ã€æ–‡å­—æ•°åˆ†ã®æŒ‡å®šæ–‡å­—åˆ—ã‚’è¿½åŠ ã™ã‚‹
+        * @param text å¤‰æ›å¯¾è±¡ã®æ–‡å­—åˆ—
+        * @param paddingChar æŒ‡å®šæ–‡å­—åˆ—
+        * @param length æ–‡å­—æ•°
         */
         function padLeft(text: string, paddingChar: string, length: number): string;
         /**
-        * 変換文字列の末尾に、文字数分の指定文字列を追加する
-        * @param text 変換対象の文字列
-        * @param paddingChar 指定文字列
-        * @param length 文字数
+        * å¤‰æ›æ–‡å­—åˆ—ã®æœ«å°¾ã«ã€æ–‡å­—æ•°åˆ†ã®æŒ‡å®šæ–‡å­—åˆ—ã‚’è¿½åŠ ã™ã‚‹
+        * @param text å¤‰æ›å¯¾è±¡ã®æ–‡å­—åˆ—
+        * @param paddingChar æŒ‡å®šæ–‡å­—åˆ—
+        * @param length æ–‡å­—æ•°
         */
         function padRight(text: string, paddingChar: string, length: number): string;
         /**
-        * 指定した文字列に、指定した文字列数分、指定文字列を追加する
-        * @param text 変換対象の文字列
-        * @param paddingChar 埋める文字列
-        * @param isPadLeft 左埋めフラグ（false：右埋め）
-        * @param length 文字数
+        * æŒ‡å®šã—ãŸæ–‡å­—åˆ—ã«ã€æŒ‡å®šã—ãŸæ–‡å­—åˆ—æ•°åˆ†ã€æŒ‡å®šæ–‡å­—åˆ—ã‚’è¿½åŠ ã™ã‚‹
+        * @param text å¤‰æ›å¯¾è±¡ã®æ–‡å­—åˆ—
+        * @param paddingChar åŸ‹ã‚ã‚‹æ–‡å­—åˆ—
+        * @param isPadLeft å·¦åŸ‹ã‚ãƒ•ãƒ©ã‚°ï¼ˆfalseï¼šå³åŸ‹ã‚ï¼‰
+        * @param length æ–‡å­—æ•°
         */
         function charPadding(text: string, paddingChar: string, isPadLeft: boolean, length: number): string;
         function replaceAll(originalString: string, find: string, replace: string): string;

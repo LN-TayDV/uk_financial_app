@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 /**
- * Master-detail — list pane + detail pane (Outlook, Salesforce record view)
+ * Master-detail â€” list pane + detail pane (Outlook, Salesforce record view)
  */
 import {ref} from 'vue';
 

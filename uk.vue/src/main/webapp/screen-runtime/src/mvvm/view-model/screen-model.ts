@@ -15,36 +15,36 @@ import { screenRoutingCatalog } from '../../url/screen-routing-catalog';
 import { releaseModalScreenVm } from './prepare-modal-screen-vm';
 
 /**
- * Tầng ViewModel — lớp cơ sở ScreenModel + pipeline mount/đăng ký.
+ * Táº§ng ViewModel â€” lá»›p cÆ¡ sá»Ÿ ScreenModel + pipeline mount/Ä‘Äƒng kÃ½.
  *
- * Ý nghĩa với dev:
- * - Registration (@Bean) gắn metadata → class này
- * - View (index.vue) chỉ bind template, gọi getModel(screenId)
- * - Shell (mount-screen) bọc layout + dialog host
- * - Lifecycle chạy init → mount → unmounted → destroy
+ * Ã nghÄ©a vá»›i dev:
+ * - Registration (@Bean) gáº¯n metadata â†’ class nÃ y
+ * - View (index.vue) chá»‰ bind template, gá»i getModel(screenId)
+ * - Shell (mount-screen) bá»c layout + dialog host
+ * - Lifecycle cháº¡y init â†’ mount â†’ unmounted â†’ destroy
  */
 export abstract class ScreenModel {
-    /** Khi tạo màn hình — trước createApp (main) hoặc trước mount (modal) */
+    /** Khi táº¡o mÃ n hÃ¬nh â€” trÆ°á»›c createApp (main) hoáº·c trÆ°á»›c mount (modal) */
     abstract init(): void | Promise<void>;
 
-    /** Sau khi hiển thị màn hình — tương đương onMounted */
+    /** Sau khi hiá»ƒn thá»‹ mÃ n hÃ¬nh â€” tÆ°Æ¡ng Ä‘Æ°Æ¡ng onMounted */
     abstract mount(): void | Promise<void>;
 
-    /** Sau khi hủy màn hình — tương đương onUnmounted */
+    /** Sau khi há»§y mÃ n hÃ¬nh â€” tÆ°Æ¡ng Ä‘Æ°Æ¡ng onUnmounted */
     abstract destroy(): void | Promise<void>;
 
-    /** Ngay trước khi ẩn màn hình — override tùy chọn */
+    /** Ngay trÆ°á»›c khi áº©n mÃ n hÃ¬nh â€” override tÃ¹y chá»n */
     unmounted(): void | Promise<void> {
-        // Mặc định rỗng
+        // Máº·c Ä‘á»‹nh rá»—ng
     }
 
     /**
-     * Gọi đầu script setup index.vue — modal inject params qua useScreenModal.
-     * registerOnly: setupView() mỗi lần mở; VM mới do prepareModalScreenVm trước render.
+     * Gá»i Ä‘áº§u script setup index.vue â€” modal inject params qua useScreenModal.
+     * registerOnly: setupView() má»—i láº§n má»Ÿ; VM má»›i do prepareModalScreenVm trÆ°á»›c render.
      */
     setupView(): void {}
 
-    /** Đối tượng lifecycle truyền cho mountScreen */
+    /** Äá»‘i tÆ°á»£ng lifecycle truyá»n cho mountScreen */
     toLifecycle(): ScreenMainLifecycle {
         return {
             init: () => this.init(),
@@ -56,15 +56,15 @@ export abstract class ScreenModel {
 }
 
 export type BuildScreenLifecycleOptions = {
-    /** Modal — load BE primitives trong init (main screen dùng mountScreen song song initCommon) */
+    /** Modal â€” load BE primitives trong init (main screen dÃ¹ng mountScreen song song initCommon) */
     loadPrimitiveConstraints?: boolean;
     webAppId?: WebAppId;
-    /** Modal registerOnly — release VM sau destroy */
+    /** Modal registerOnly â€” release VM sau destroy */
     registerOnly?: boolean;
     viewPath?: string;
 };
 
-/** [Lifecycle] Ràng buộc BE + primitives + init của dev — modal thêm release VM khi destroy */
+/** [Lifecycle] RÃ ng buá»™c BE + primitives + init cá»§a dev â€” modal thÃªm release VM khi destroy */
 export function buildScreenLifecycle(
     resolve: () => ScreenModel,
     constraints?: string[] | ConstraintsDefShape,
@@ -104,7 +104,7 @@ export type MountScreenViewOptions = Omit<MountScreenOptions, 'lifecycle' | 'con
     constraints?: string[] | ConstraintsDefShape;
 };
 
-/** *.vm.ts — khởi động ScreenModel (main screen) */
+/** *.vm.ts â€” khá»Ÿi Ä‘á»™ng ScreenModel (main screen) */
 export async function mountScreenView(
     view: ScreenModel,
     rootComponent: Component,
@@ -117,7 +117,7 @@ export async function mountScreenView(
     });
 }
 
-/** Cho modal màn hình phụ — lifecycle + constraints giống main (không initCommon) */
+/** Cho modal mÃ n hÃ¬nh phá»¥ â€” lifecycle + constraints giá»‘ng main (khÃ´ng initCommon) */
 export function registerScreenView(
     viewPath: string,
     resolve: () => ScreenModel,

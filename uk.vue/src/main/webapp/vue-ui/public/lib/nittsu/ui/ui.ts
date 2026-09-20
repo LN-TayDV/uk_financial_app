@@ -3,52 +3,52 @@
 module nts.uk.ui {
 
     export module toBeResource {
-	export const confirmCheckBox = "上記内容を確認し、同意しました。";
-        export const conclude = "決定";
-        export const yes = "はい";
-        export const no = "いいえ";
-        export const cancel = "キャンセル";
-        export const close = "閉じる";
-        export const info = "情報";
-        export const warn = "警告";
-        export const error = "エラー";
-        export const confirm = "確認";
-        export const unset = "未設定";
-        export const errorContent = "エラー内容";
-        export const errorCode = "エラーコード";
-        export const errorList = "エラー一覧";
-        export const errorPoint = "エラー箇所";
-        export const errorDetail = "エラー詳細";
-        export const tab = "タブ";
-        export const plzWait = "お待ちください";
-        export const targetNotFound = "対象データがありません"; // FND_E_SEARCH_NOHITと統合したい
-        export const clear = "解除";
-        export const searchBox = "検索テキストボックス";
-        export const addNewRow = "新規行の追加";
-        export const deconsteRow = "行の削除";
-        export const selectMenu = "メニュー選択";
-        export const manual = "マニュアル";
-        export const logout = "ログアウト";
-        export const settingPersonal = "個人情報の設定";
-        export const weekDaysShort = ["日", "月", "火", "水", "木", "金", "土"];
-        export const searchByCodeName = "コード・名称で検索・・・";
-        export const search = "検索";
-        export const filter = "絞り込み";
-        export const code = "コード";
-        export const codeAndName = "コード／名称";
-        export const alphabet = "半角英字";
-        export const alphaNumeric = "半角英数字";
-        export const katakana = "カタカナ";
-        export const kana = "カナ";
-        export const otherColors = "その他の色";
-        export const hide = "隠す";
-        export const decide = "確定";
-        export const refer = "参照";
-        export const selectViewArea = "表示エリアを選択する";
-        export const showInsideAreaToMain = "のエリア内をメイン画面に表示します。";
-        export const dragAndDropToChangeArea = "マウスのドラッグ＆ドロップでエリアを変更できます。";
-        export const invalidImageData = "不正な画像データです。";
-        export const legendExample = "凡例";
+	export const confirmCheckBox = "ä¸Šè¨˜å†…å®¹ã‚’ç¢ºèªã—ã€åŒæ„ã—ã¾ã—ãŸã€‚";
+        export const conclude = "æ±ºå®š";
+        export const yes = "ã¯ã„";
+        export const no = "ã„ã„ãˆ";
+        export const cancel = "ã‚­ãƒ£ãƒ³ã‚»ãƒ«";
+        export const close = "é–‰ã˜ã‚‹";
+        export const info = "æƒ…å ±";
+        export const warn = "è­¦å‘Š";
+        export const error = "ã‚¨ãƒ©ãƒ¼";
+        export const confirm = "ç¢ºèª";
+        export const unset = "æœªè¨­å®š";
+        export const errorContent = "ã‚¨ãƒ©ãƒ¼å†…å®¹";
+        export const errorCode = "ã‚¨ãƒ©ãƒ¼ã‚³ãƒ¼ãƒ‰";
+        export const errorList = "ã‚¨ãƒ©ãƒ¼ä¸€è¦§";
+        export const errorPoint = "ã‚¨ãƒ©ãƒ¼ç®‡æ‰€";
+        export const errorDetail = "ã‚¨ãƒ©ãƒ¼è©³ç´°";
+        export const tab = "ã‚¿ãƒ–";
+        export const plzWait = "ãŠå¾…ã¡ãã ã•ã„";
+        export const targetNotFound = "å¯¾è±¡ãƒ‡ãƒ¼ã‚¿ãŒã‚ã‚Šã¾ã›ã‚“"; // FND_E_SEARCH_NOHITã¨çµ±åˆã—ãŸã„
+        export const clear = "è§£é™¤";
+        export const searchBox = "æ¤œç´¢ãƒ†ã‚­ã‚¹ãƒˆãƒœãƒƒã‚¯ã‚¹";
+        export const addNewRow = "æ–°è¦è¡Œã®è¿½åŠ ";
+        export const deconsteRow = "è¡Œã®å‰Šé™¤";
+        export const selectMenu = "ãƒ¡ãƒ‹ãƒ¥ãƒ¼é¸æŠž";
+        export const manual = "ãƒžãƒ‹ãƒ¥ã‚¢ãƒ«";
+        export const logout = "ãƒ­ã‚°ã‚¢ã‚¦ãƒˆ";
+        export const settingPersonal = "å€‹äººæƒ…å ±ã®è¨­å®š";
+        export const weekDaysShort = ["æ—¥", "æœˆ", "ç«", "æ°´", "æœ¨", "é‡‘", "åœŸ"];
+        export const searchByCodeName = "ã‚³ãƒ¼ãƒ‰ãƒ»åç§°ã§æ¤œç´¢ãƒ»ãƒ»ãƒ»";
+        export const search = "æ¤œç´¢";
+        export const filter = "çµžã‚Šè¾¼ã¿";
+        export const code = "ã‚³ãƒ¼ãƒ‰";
+        export const codeAndName = "ã‚³ãƒ¼ãƒ‰ï¼åç§°";
+        export const alphabet = "åŠè§’è‹±å­—";
+        export const alphaNumeric = "åŠè§’è‹±æ•°å­—";
+        export const katakana = "ã‚«ã‚¿ã‚«ãƒŠ";
+        export const kana = "ã‚«ãƒŠ";
+        export const otherColors = "ãã®ä»–ã®è‰²";
+        export const hide = "éš ã™";
+        export const decide = "ç¢ºå®š";
+        export const refer = "å‚ç…§";
+        export const selectViewArea = "è¡¨ç¤ºã‚¨ãƒªã‚¢ã‚’é¸æŠžã™ã‚‹";
+        export const showInsideAreaToMain = "ã®ã‚¨ãƒªã‚¢å†…ã‚’ãƒ¡ã‚¤ãƒ³ç”»é¢ã«è¡¨ç¤ºã—ã¾ã™ã€‚";
+        export const dragAndDropToChangeArea = "ãƒžã‚¦ã‚¹ã®ãƒ‰ãƒ©ãƒƒã‚°ï¼†ãƒ‰ãƒ­ãƒƒãƒ—ã§ã‚¨ãƒªã‚¢ã‚’å¤‰æ›´ã§ãã¾ã™ã€‚";
+        export const invalidImageData = "ä¸æ­£ãªç”»åƒãƒ‡ãƒ¼ã‚¿ã§ã™ã€‚";
+        export const legendExample = "å‡¡ä¾‹";
     }
 
     export function localize(textId: string): string {
@@ -282,9 +282,9 @@ module nts.uk.ui {
     }
 
     module buttonExtension {
-        // ボタンの上部分をクリックすると、ボタンの範囲からマウスカーソルが外れてしまい、
-        // clickイベントが発生しなくなる不具合がある。
-        // ダミーのdivを生成し、そこでmouseupイベントを拾うことで不具合を回避。
+        // ãƒœã‚¿ãƒ³ã®ä¸Šéƒ¨åˆ†ã‚’ã‚¯ãƒªãƒƒã‚¯ã™ã‚‹ã¨ã€ãƒœã‚¿ãƒ³ã®ç¯„å›²ã‹ã‚‰ãƒžã‚¦ã‚¹ã‚«ãƒ¼ã‚½ãƒ«ãŒå¤–ã‚Œã¦ã—ã¾ã„ã€
+        // clickã‚¤ãƒ™ãƒ³ãƒˆãŒç™ºç”Ÿã—ãªããªã‚‹ä¸å…·åˆãŒã‚ã‚‹ã€‚
+        // ãƒ€ãƒŸãƒ¼ã®divã‚’ç”Ÿæˆã—ã€ãã“ã§mouseupã‚¤ãƒ™ãƒ³ãƒˆã‚’æ‹¾ã†ã“ã¨ã§ä¸å…·åˆã‚’å›žé¿ã€‚
 
         // Emulate click event by cache & trigger
         $(() => {

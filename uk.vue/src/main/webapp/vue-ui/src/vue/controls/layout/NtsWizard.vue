@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 /**
- * Tương đương wizard-ko-ext / wizard-jquery-ext (ntsWizard)
- * steps: chuỗi CSS selector hoặc { content: '.step-1', label?: '...' }
+ * TÆ°Æ¡ng Ä‘Æ°Æ¡ng wizard-ko-ext / wizard-jquery-ext (ntsWizard)
+ * steps: chuá»—i CSS selector hoáº·c { content: '.step-1', label?: '...' }
  */
 import {computed, nextTick, onMounted, ref, watch} from 'vue';
 import {
@@ -50,7 +50,7 @@ function measureContentsPanels(): void {
     contentsPanelCount.value = contentsRef.value?.children.length ?? 0;
 }
 
-/** KO update: chuyển hiển thị panel trong .contents (scoped query, không query root) */
+/** KO update: chuyá»ƒn hiá»ƒn thá»‹ panel trong .contents (scoped query, khÃ´ng query root) */
 function syncContentVisibility(): void {
     const contents = contentsRef.value;
     if (!contents) {
@@ -85,7 +85,7 @@ function setActive(index: number): void {
 
 const goto = (index: number) => setActive(index);
 
-/** API legacy — trả về modelValue, không đọc DOM */
+/** API legacy â€” tráº£ vá» modelValue, khÃ´ng Ä‘á»c DOM */
 const getCurrentStep = (): number => active.value;
 
 const begin = () => {

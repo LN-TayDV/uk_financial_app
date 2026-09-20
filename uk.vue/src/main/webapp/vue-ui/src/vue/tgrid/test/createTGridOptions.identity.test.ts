@@ -4,24 +4,24 @@ import {describe, it} from 'node:test';
 import {createTGridOptions} from '../create-tgrid-options';
 import {FEATURE} from '../types';
 
-describe('createTGridOptions — fleet defaults', () => {
-    it('mặc định stretch content (H-scroll khi tổng cột > pane)', () => {
+describe('createTGridOptions â€” fleet defaults', () => {
+    it('máº·c Ä‘á»‹nh stretch content (H-scroll khi tá»•ng cá»™t > pane)', () => {
         const opts = createTGridOptions({
             primaryKey: 'id',
-            columns: [{key: 'code', headerText: 'Mã', width: 110}],
+            columns: [{key: 'code', headerText: 'MÃ£', width: 110}],
             dataSource: [],
         });
         assert.equal(opts.stretch, 'content');
         assert.equal(opts.fillParent, true);
     });
 
-    it('fixIdentityKeys → COLUMN_FIX isFixed cho code + name; không leak field', () => {
+    it('fixIdentityKeys â†’ COLUMN_FIX isFixed cho code + name; khÃ´ng leak field', () => {
         const opts = createTGridOptions({
             primaryKey: 'id',
             fixIdentityKeys: ['code', 'tenBien'],
             columns: [
-                {key: 'code', headerText: 'Mã', width: 110},
-                {key: 'tenBien', headerText: 'Tên', width: 240},
+                {key: 'code', headerText: 'MÃ£', width: 110},
+                {key: 'tenBien', headerText: 'TÃªn', width: 240},
             ],
             dataSource: [],
         });
@@ -37,11 +37,11 @@ describe('createTGridOptions — fleet defaults', () => {
         );
     });
 
-    it('tgridPaging → FEATURE.PAGING', async () => {
+    it('tgridPaging â†’ FEATURE.PAGING', async () => {
         const {tgridPaging} = await import('../create-tgrid-options');
         const opts = createTGridOptions({
             primaryKey: 'id',
-            columns: [{key: 'code', headerText: 'Mã', width: 110}],
+            columns: [{key: 'code', headerText: 'MÃ£', width: 110}],
             dataSource: [],
             features: [tgridPaging(10)],
         });

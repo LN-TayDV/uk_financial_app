@@ -1,4 +1,4 @@
-/** composable integration test  EVue ref harness */
+/** composable integration test â€EVue ref harness */
 import {computed, ref, type Ref} from 'vue';
 
 import {FEATURE, type TGridColumn, type TGridOptions} from '../types';
@@ -106,7 +106,7 @@ export function mountGridStack(overrides: Partial<TGridOptions> = {}) {
     };
 }
 
-/** Copy/Paste  ETextBox with column */
+/** Copy/Paste â€ETextBox with column */
 export function mountCopyPaste(overrides: Partial<TGridOptions> = {}) {
     const editableColumns: TGridColumn[] = sampleColumns.map((c) =>
         c.key === 'name' ? {...c, ntsControl: 'nameCtrl'} : c,
@@ -130,7 +130,7 @@ export function mountCopyPaste(overrides: Partial<TGridOptions> = {}) {
     return {...stack, selection, copyPaste};
 }
 
-/** useTGrid と同じ pipeline  Esummary の自動�E計算を正しく検証 */
+/** useTGrid ã¨åŒã˜ pipeline â€Esummary ã®è‡ªå‹•åEè¨ˆç®—ã‚’æ­£ã—ãæ¤œè¨¼ */
 export function mountSummaries(overrides: Partial<TGridOptions> = {}) {
     const stack = mountGridStack({
         features: [

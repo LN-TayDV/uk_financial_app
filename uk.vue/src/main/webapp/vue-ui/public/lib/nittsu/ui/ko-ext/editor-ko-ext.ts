@@ -392,7 +392,7 @@ module nts.uk.ui.koExtentions {
                 self.setWidthByConstraint(constraintName, $input);
             }
             
-            // このif文は何のため？ ユーザが入力操作をしたときしかtrueにならないか？
+            // ã“ã®ifæ–‡ã¯ä½•ã®ãŸã‚ï¼Ÿ ãƒ¦ãƒ¼ã‚¶ãŒå…¥åŠ›æ“ä½œã‚’ã—ãŸã¨ãã—ã‹trueã«ãªã‚‰ãªã„ã‹ï¼Ÿ
             if (!$input.ntsError('hasError') && data.value() !== $input.val()) { 
                 valueChanging.markUserChange($input);
                 data.value($input.val());
@@ -623,18 +623,18 @@ module nts.uk.ui.koExtentions {
                 }
                 
                 // ival = ival
-                //     .replace(/。/, '.')
-                //     .replace(/ー/, '-')
-                //     .replace(/０/, '0')
-                //     .replace(/１/, '1')
-                //     .replace(/２/, '2')
-                //     .replace(/３/, '3')
-                //     .replace(/４/, '4')
-                //     .replace(/５/, '5')
-                //     .replace(/６/, '6')
-                //     .replace(/７/, '7')
-                //     .replace(/８/, '8')
-                //     .replace(/９/, '9')
+                //     .replace(/ã€‚/, '.')
+                //     .replace(/ãƒ¼/, '-')
+                //     .replace(/ï¼/, '0')
+                //     .replace(/ï¼‘/, '1')
+                //     .replace(/ï¼’/, '2')
+                //     .replace(/ï¼“/, '3')
+                //     .replace(/ï¼”/, '4')
+                //     .replace(/ï¼•/, '5')
+                //     .replace(/ï¼–/, '6')
+                //     .replace(/ï¼—/, '7')
+                //     .replace(/ï¼˜/, '8')
+                //     .replace(/ï¼™/, '9')
                 //     .replace(/./g, k => {
                 //         if (['.', '-', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9'].indexOf(k) == -1) {
                 //             return '';
@@ -982,7 +982,7 @@ module nts.uk.ui.koExtentions {
             $input.css(css);        
             
             if (width.trim() != "") {
-                $input.innerWidth(parseInt(width) - 2);//　-　$input.innerWidth() + $input.width()) - ($input.outerWidth() - $input.innerWidth());
+                $input.innerWidth(parseInt(width) - 2);//ã€€-ã€€$input.innerWidth() + $input.width()) - ($input.outerWidth() - $input.innerWidth());
             }
         }
 

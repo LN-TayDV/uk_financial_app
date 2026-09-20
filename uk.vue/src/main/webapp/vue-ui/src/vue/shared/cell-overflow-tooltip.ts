@@ -1,16 +1,16 @@
 /**
- * �Z���ȗ����c�[���`�b�v ? TGrid / GridList / TreeGrid ����
+ * ï¿½Zï¿½ï¿½ï¿½È—ï¿½ï¿½ï¿½ï¿½cï¿½[ï¿½ï¿½ï¿½`ï¿½bï¿½v ? TGrid / GridList / TreeGrid ï¿½ï¿½ï¿½ï¿½
  */
 export const CELL_OVERFLOW_TOOLTIP_MAX_WIDTH = 300;
 
-/** �ȗ� tooltip ? ���� DOM class�iTGrid �� .tgrid-cell-tooltip �� alias�j */
+/** ï¿½È—ï¿½ tooltip ? ï¿½ï¿½ï¿½ï¿½ DOM classï¿½iTGrid ï¿½ï¿½ .tgrid-cell-tooltip ï¿½ï¿½ aliasï¿½j */
 export const CELL_OVERFLOW_TOOLTIP_CLASS = 'gtt-cell-overflow-tooltip';
 
 export interface CellOverflowTooltipPosition {
     left: number;
     top: number;
     maxWidth: number;
-    /** �Z���� ? overlay ���ɍŏ����Ƃ��Ďg�� */
+    /** ï¿½Zï¿½ï¿½ï¿½ï¿½ ? overlay ï¿½ï¿½ï¿½ÉÅï¿½ï¿½ï¿½ï¿½Æ‚ï¿½ï¿½ÄŽgï¿½ï¿½ */
     minWidth: number;
 }
 
@@ -19,7 +19,7 @@ export interface CellOverflowTooltipState extends CellOverflowTooltipPosition {
     text: string;
 }
 
-/** Range �Ŏ����𑪒� ? boundary �� table-cell�itext-limited ���j */
+/** Range ï¿½ÅŽï¿½ï¿½ï¿½ï¿½ð‘ª’ï¿½ ? boundary ï¿½ï¿½ table-cellï¿½itext-limited ï¿½ï¿½ï¿½j */
 function isTextOverflowedByRange(el: HTMLElement, boundary?: HTMLElement): boolean {
     const text = el.textContent?.trim();
     if (!text) return false;
@@ -35,7 +35,7 @@ function isTextOverflowedByRange(el: HTMLElement, boundary?: HTMLElement): boole
     }
 }
 
-/** �Z�����e�L�X�g���ȗ��i�c�j����Ă��邩 */
+/** ï¿½Zï¿½ï¿½ï¿½ï¿½ï¿½eï¿½Lï¿½Xï¿½gï¿½ï¿½ï¿½È—ï¿½ï¿½iï¿½cï¿½jï¿½ï¿½ï¿½ï¿½Ä‚ï¿½ï¿½é‚© */
 export function isTextOverflowed(el: HTMLElement): boolean {
     if (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1) {
         return true;
@@ -43,7 +43,7 @@ export function isTextOverflowed(el: HTMLElement): boolean {
     return isTextOverflowedByRange(el);
 }
 
-/** ����v�f�ƃZ���{�̗̂����ŏȗ��𔻒�itext-limited / table-layout:fixed �Ή��j */
+/** ï¿½ï¿½ï¿½ï¿½vï¿½fï¿½ÆƒZï¿½ï¿½ï¿½{ï¿½Ì‚Ì—ï¿½ï¿½ï¿½ï¿½ÅÈ—ï¿½ï¿½ð”»’ï¿½itext-limited / table-layout:fixed ï¿½Î‰ï¿½ï¿½j */
 export function isCellTextOverflowed(cell: HTMLElement): boolean {
     const measure = getCellTooltipMeasureEl(cell);
     const text = (measure.textContent ?? '').trim();
@@ -85,7 +85,7 @@ function matchesSelector(el: HTMLElement, selector: string): boolean {
     }
 }
 
-/** �c�悩��R���e�i���E��T�� */
+/** ï¿½cï¿½æ‚©ï¿½ï¿½Rï¿½ï¿½ï¿½eï¿½iï¿½ï¿½ï¿½Eï¿½ï¿½Tï¿½ï¿½ */
 export function findTooltipContainerBounds(
     anchor: HTMLElement,
     containerSelectors: string[],
@@ -107,7 +107,7 @@ export function findTooltipContainerBounds(
     return anchor.getBoundingClientRect();
 }
 
-/** �ȗ�����̑���v�f ? tree-text / tree-node-label / .mlabel / span */
+/** ï¿½È—ï¿½ï¿½ï¿½ï¿½ï¿½Ì‘ï¿½ï¿½ï¿½vï¿½f ? tree-text / tree-node-label / .mlabel / span */
 export function getCellTooltipMeasureEl(cell: HTMLElement): HTMLElement {
     if (elementHasClass(cell, 'tree-node-label') || elementHasClass(cell, 'tree-text')) {
         return cell;
@@ -135,7 +135,7 @@ export function getCellTooltipMeasureEl(cell: HTMLElement): HTMLElement {
     return cell;
 }
 
-/** �Z�����[�ɐڂ��� tooltip ���W�iTGrid INFOBULLE �����j */
+/** ï¿½Zï¿½ï¿½ï¿½ï¿½ï¿½[ï¿½ÉÚ‚ï¿½ï¿½ï¿½ tooltip ï¿½ï¿½ï¿½Wï¿½iTGrid INFOBULLE ï¿½ï¿½ï¿½ï¿½ï¿½j */
 export function resolveCellTooltipPosition(
     anchor: HTMLElement,
     _text: string,
@@ -164,7 +164,7 @@ export function resolveCellTooltipPosition(
     return {left, top, maxWidth, minWidth};
 }
 
-/** mouseenter ���ɏȗ��Z���Ȃ� tooltip �\�� */
+/** mouseenter ï¿½ï¿½ï¿½ÉÈ—ï¿½ï¿½Zï¿½ï¿½ï¿½È‚ï¿½ tooltip ï¿½\ï¿½ï¿½ */
 export function showOverflowTooltipIfNeeded(
     cell: HTMLElement,
     showAt: (text: string, anchor: HTMLElement) => void,

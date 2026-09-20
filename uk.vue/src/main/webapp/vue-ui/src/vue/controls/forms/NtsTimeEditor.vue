@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-/** editor-ko-ext ntsTimeEditor — hiển thị vi-VN, model legacy */
+/** editor-ko-ext ntsTimeEditor â€” hiá»ƒn thá»‹ vi-VN, model legacy */
 import {computed, ref, watch} from 'vue';
 import {viLocale} from '@/locale/vi';
 import {resolveTimeEditorFormats, toTimeEditorDisplay, toTimeEditorModelValue,} from '@/time/time-editor-format';
@@ -12,13 +12,13 @@ const props = withDefaults(
         enable?: boolean;
         required?: boolean;
         readonly?: boolean;
-        /** Tương đương TimeEditorOption.width (px) */
+        /** TÆ°Æ¡ng Ä‘Æ°Æ¡ng TimeEditorOption.width (px) */
         width?: string;
-        /** Tương đương KO inputFormat */
+        /** TÆ°Æ¡ng Ä‘Æ°Æ¡ng KO inputFormat */
         inputFormat?: string;
-        /** Trong cặp ngày giờ — gắn time-editor / datetimepair-component */
+        /** Trong cáº·p ngÃ y giá» â€” gáº¯n time-editor / datetimepair-component */
         variant?: 'default' | 'datetimepair';
-        /** KO mode year / fiscal — hiển thị đơn vị symbol-left */
+        /** KO mode year / fiscal â€” hiá»ƒn thá»‹ Ä‘Æ¡n vá»‹ symbol-left */
         mode?: 'year' | 'fiscal' | string;
         error?: boolean;
     }>(),

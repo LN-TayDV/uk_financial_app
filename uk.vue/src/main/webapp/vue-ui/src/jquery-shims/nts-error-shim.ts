@@ -1,4 +1,4 @@
-﻿/**
+/**
  * error-jquery-ext — shim global $.fn.ntsError
  */
 import * as errorsApi from '@/vue/errors/error-service';

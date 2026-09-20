@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 /**
  * functionpanel-ko-ext ntsFunctionPanel
- * Header/mục: ntsLinkButton plain (tương đương legacy <a class="function-item">)
+ * Header/má»¥c: ntsLinkButton plain (tÆ°Æ¡ng Ä‘Æ°Æ¡ng legacy <a class="function-item">)
  */
 import {computed, onMounted, ref} from 'vue';
 import {randomId} from '../../../util/browser';
@@ -25,7 +25,7 @@ const props = withDefaults(
         width?: number | string;
         enable?: boolean;
         readonly?: boolean;
-        /** header mega menu — mở/đóng controlled từ cha */
+        /** header mega menu â€” má»Ÿ/Ä‘Ã³ng controlled tá»« cha */
         open?: boolean;
     }>(),
     {items: () => [], headerText: '', width: 100, enable: true, readonly: true},
@@ -36,7 +36,7 @@ const emit = defineEmits<{
 }>();
 
 const panelId = ref('');
-/** true = ẩn mục (KO: .function-item-container.hide) */
+/** true = áº©n má»¥c (KO: .function-item-container.hide) */
 const itemsHidden = ref(true);
 
 const isControlledOpen = computed(() => props.open !== undefined);

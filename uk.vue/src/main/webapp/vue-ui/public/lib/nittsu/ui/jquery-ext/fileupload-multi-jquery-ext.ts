@@ -3,7 +3,7 @@
 module nts.uk.ui.jqueryExtentions {
     export module ntsFileUpload {
         $.widget("custom.ntsMultiFileUpload", {
-            // --- Options mặc định ---
+            // --- Options máº·c Ä‘á»‹nh ---
             options: {
                 multiple: false,
                 accept: "",
@@ -532,7 +532,7 @@ module nts.uk.ui.jqueryExtentions {
                         });
                     } else {
                         if (nts.uk.util.isNullOrEmpty(self.options.fileType)) {
-                            nts.uk.ui.dialog.alert("ファイル種類設定してください");
+                            nts.uk.ui.dialog.alert("ãƒ•ã‚¡ã‚¤ãƒ«ç¨®é¡žè¨­å®šã—ã¦ãã ã•ã„");
                             dfd.reject();
                         }
                         self._hcUploadFiles().done((ids: string[]) => {

@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-/** Tương đương btn-link / v-button links */
+/** TÆ°Æ¡ng Ä‘Æ°Æ¡ng btn-link / v-button links */
 import {computed, ref, useSlots} from 'vue';
 import {useI18nText} from '../../composables/useI18n';
 import {resolveIconName} from '../../core/types';
@@ -53,7 +53,7 @@ const arrowIcon = computed(() =>
     }),
 );
 
-/** KO: có icon và không .large thì thêm .icon */
+/** KO: cÃ³ icon vÃ  khÃ´ng .large thÃ¬ thÃªm .icon */
 const showIconLayout = computed(() => hasIcon.value && !props.large);
 
 const applyToggle = () => {

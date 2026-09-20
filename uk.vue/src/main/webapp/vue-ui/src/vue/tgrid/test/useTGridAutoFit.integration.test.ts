@@ -7,7 +7,7 @@ import {useTGridAutoFit} from '../composables/useTGridAutoFit';
 import {createOptionsRef} from './integration-harness';
 
 describe('useTGridAutoFit integration', () => {
-    it('clampRowCount  — clamp with minRows / maxRows', () => {
+    it('clampRowCount  â€” clamp with minRows / maxRows', () => {
         const optionsRef = createOptionsRef({minRows: 3, maxRows: 10});
         const autoFit = useTGridAutoFit(
             optionsRef,
@@ -23,7 +23,7 @@ describe('useTGridAutoFit integration', () => {
         assert.equal(autoFit.clampRowCount(5), 5);
     });
 
-    it('effectiveGridHeight  — add chrome height', () => {
+    it('effectiveGridHeight  â€” add chrome height', () => {
         const optionsRef = createOptionsRef({autoFitWindow: true});
         const autoFit = useTGridAutoFit(
             optionsRef,
@@ -40,7 +40,7 @@ describe('useTGridAutoFit integration', () => {
         assert.equal(autoFit.effectiveGridHeight.value, expected);
     });
 
-    it('effectiveBodyHeight  — null when fit not applied', () => {
+    it('effectiveBodyHeight  â€” null when fit not applied', () => {
         const optionsRef = createOptionsRef();
         const autoFit = useTGridAutoFit(
             optionsRef,

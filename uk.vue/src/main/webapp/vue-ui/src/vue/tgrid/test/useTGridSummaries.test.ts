@@ -11,7 +11,7 @@ describe('computeSummariesFromRows', () => {
     ];
     const get = (row: Record<string, unknown>, key: string) => row[key];
 
-    it('Number  — sum numeric and string values, skip NaN', () => {
+    it('Number  â€” sum numeric and string values, skip NaN', () => {
         const result = computeSummariesFromRows(
             [{columnKey: 'qty', summaryCalculator: 'Number'}],
             rows,
@@ -20,7 +20,7 @@ describe('computeSummariesFromRows', () => {
         assert.equal(result.qty, 35);
     });
 
-    it('Time  — HH:mm sum across rows', () => {
+    it('Time  â€” HH:mm sum across rows', () => {
         const result = computeSummariesFromRows(
             [{columnKey: 'time', summaryCalculator: 'Time'}],
             rows,
@@ -29,7 +29,7 @@ describe('computeSummariesFromRows', () => {
         assert.equal(result.time, '1:30');
     });
 
-    it('unknown calculator  — empty string', () => {
+    it('unknown calculator  â€” empty string', () => {
         const result = computeSummariesFromRows(
             [{columnKey: 'qty', summaryCalculator: 'Custom'}],
             rows,
@@ -38,7 +38,7 @@ describe('computeSummariesFromRows', () => {
         assert.equal(result.qty, '');
     });
 
-    it('empty rows  — Number sum is 0', () => {
+    it('empty rows  â€” Number sum is 0', () => {
         const result = computeSummariesFromRows(
             [{columnKey: 'qty', summaryCalculator: 'Number'}],
             [],

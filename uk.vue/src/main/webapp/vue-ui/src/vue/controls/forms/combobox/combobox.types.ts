@@ -1,4 +1,4 @@
-/** Kiểu dữ liệu NtsComboBox — tách khỏi .vue để test logic thuần */
+/** Kiá»ƒu dá»¯ liá»‡u NtsComboBox â€” tÃ¡ch khá»i .vue Ä‘á»ƒ test logic thuáº§n */
 
 export type ComboScalar = string | number | boolean | null | undefined;
 

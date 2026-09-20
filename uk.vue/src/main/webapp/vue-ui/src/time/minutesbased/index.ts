@@ -1,4 +1,4 @@
-﻿/** base.web nts.uk.time.minutesBased */
+/** base.web nts.uk.time.minutesBased */
 import * as duration from './duration';
 import * as clock from './clock';
 import * as dayattr from './dayattr';

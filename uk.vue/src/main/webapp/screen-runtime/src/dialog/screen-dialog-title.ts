@@ -2,7 +2,7 @@ import { resolveBeanLayout } from '../mvvm/registration/screen-bean.resolve';
 import { screenBeanRegistry } from '../mvvm/registration/screen-bean.registry';
 import { defaultScreenDialogTitle } from '../url/screen-paths';
 
-/** Title từ @Bean layout.screenTitle — fallback defaultScreenDialogTitle */
+/** Title tá»« @Bean layout.screenTitle â€” fallback defaultScreenDialogTitle */
 export function resolveScreenDialogTitle(viewPath: string): string {
     const registration = screenBeanRegistry.getByPath(viewPath);
     if (registration) {

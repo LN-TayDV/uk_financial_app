@@ -6,13 +6,13 @@ import {getConstraintFromContext, writeConstraints} from '../view-context';
 import {getConstraint} from '../vue/validation/validators';
 import {NumberValidator} from '../vue/validation/validators-full';
 
-describe('FE constraint — vm.cst → validate', () => {
+describe('FE constraint â€” vm.cst â†’ validate', () => {
     beforeEach(() => {
         installNtsUkResourceMock();
         resetViewContext();
     });
 
-    it('writeConstraints + getConstraint — lookup theo SimpleName', () => {
+    it('writeConstraints + getConstraint â€” lookup theo SimpleName', () => {
         writeConstraints([
             {
                 itemCode: 'application.domain.primitive.RetirementAge',
@@ -30,7 +30,7 @@ describe('FE constraint — vm.cst → validate', () => {
         assert.equal(c?.messageId, 'Msg_88888');
     });
 
-    it('NumberValidator — rule từ context (max vượt)', () => {
+    it('NumberValidator â€” rule tá»« context (max vÆ°á»£t)', () => {
         writeConstraints([
             {
                 itemCode: 'application.domain.primitive.RetirementAge',
@@ -42,13 +42,13 @@ describe('FE constraint — vm.cst → validate', () => {
             },
         ]);
 
-        const validator = new NumberValidator('Tuổi nghỉ hưu', 'RetirementAge', {});
+        const validator = new NumberValidator('Tuá»•i nghá»‰ hÆ°u', 'RetirementAge', {});
         const result = validator.validate('100');
 
         assert.equal(result.isValid, false);
     });
 
-    it('NumberValidator — trong range', () => {
+    it('NumberValidator â€” trong range', () => {
         writeConstraints([
             {
                 itemCode: 'application.domain.primitive.RetirementAge',
@@ -59,7 +59,7 @@ describe('FE constraint — vm.cst → validate', () => {
             },
         ]);
 
-        const validator = new NumberValidator('Tuổi nghỉ hưu', 'RetirementAge', {});
+        const validator = new NumberValidator('Tuá»•i nghá»‰ hÆ°u', 'RetirementAge', {});
         const result = validator.validate('65');
 
         assert.equal(result.isValid, true);
@@ -75,7 +75,7 @@ describe('getConstraintFromContext', () => {
         resetViewContext();
     });
 
-    it('unknown name → null / undefined', () => {
+    it('unknown name â†’ null / undefined', () => {
         assert.equal(getConstraintFromContext('UnknownPv'), null);
         assert.equal(getConstraint('UnknownPv'), undefined);
     });

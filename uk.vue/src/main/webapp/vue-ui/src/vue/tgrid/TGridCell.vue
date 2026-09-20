@@ -77,7 +77,7 @@ const props = defineProps<{
 
     tooltipText?: string;
 
-    /** FEATURE.INFOBULLE  E省略時に全斁E��ールチッチE*/
+    /** FEATURE.INFOBULLE â€Eçœç•¥æ™‚ã«å…¨æ–Eï¿½ï¿½ãƒ¼ãƒ«ãƒãƒƒãƒE*/
     tooltipEnabled?: boolean;
 
 }>();
@@ -94,7 +94,7 @@ const emit = defineEmits<{
 
 const inputRef = domRef();
 
-/** TextBox / Time  Elocal draft avoids controlled-input reset during edit */
+/** TextBox / Time â€Elocal draft avoids controlled-input reset during edit */
 const editDraft = ref('');
 
 const controlType = computed(() => normalizeControlType(props.controlDef?.controlType));
@@ -143,7 +143,7 @@ const isTextBox = computed(() =>
     controlType.value === CONTROL_TYPE.TEXTBOX && !isLabel.value && !isDate.value && !isTime.value,
 );
 
-/** Cột control / sềE/ ngày  Ecăn giữa ô (legacy mgrid) */
+/** Cá»™t control / sá»E/ ngÃ y â€EcÄƒn giá»¯a Ã´ (legacy mgrid) */
 const isCenterAligned = computed(
     () =>
         isCheckbox.value
@@ -156,7 +156,7 @@ const isCenterAligned = computed(
         || isReferButton.value,
 );
 
-/** Cột số/tiền tệ căn phải — chuẩn ngành (Ant Design/Material Design), xem 03-grid-tree-list.md */
+/** Cá»™t sá»‘/tiá»n tá»‡ cÄƒn pháº£i â€” chuáº©n ngÃ nh (Ant Design/Material Design), xem 03-grid-tree-list.md */
 const isRightAligned = computed(() => props.column.dataType === 'number');
 
 const dateFormatKind = computed(() => props.controlDef?.format ?? 'ymd');

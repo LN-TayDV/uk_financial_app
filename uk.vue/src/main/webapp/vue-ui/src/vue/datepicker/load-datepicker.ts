@@ -1,5 +1,5 @@
 /**
- * Nạp UK bootstrap-datepicker (cần datepicker-ko-ext)
+ * Náº¡p UK bootstrap-datepicker (cáº§n datepicker-ko-ext)
  */
 import {loadScriptOnce} from '../load-script';
 import {ensureJQueryUi} from '@/jquery-shims/load-jquery-ui';
@@ -37,7 +37,7 @@ export function ensureDatepicker(staticPrefix: string = VUE_WEB_STATIC): Promise
     return loadPromise;
 }
 
-/** Chain jQuery UK datepicker  Esau ensureDatepicker() cùng kiểu $() */
+/** Chain jQuery UK datepicker â€Esau ensureDatepicker() cÃ¹ng kiá»ƒu $() */
 export type NtsDatepickerJQueryInstance = JQuery;
 
 export const common_ui_datepicker_load_datepicker = {

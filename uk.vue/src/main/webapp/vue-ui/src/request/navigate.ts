@@ -2,7 +2,7 @@ import {location, WEB_APP_NAME, type WebAppId} from './locator';
 
 export const STORAGE_KEY_TRANSFER_DATA = 'nts.uk.request.STORAGE_KEY_TRANSFER_DATA';
 
-/** Chuyển path tương đối thành URL tuyệt đối — tương đương legacy resolvePath */
+/** Chuyá»ƒn path tÆ°Æ¡ng Ä‘á»‘i thÃ nh URL tuyá»‡t Ä‘á»‘i â€” tÆ°Æ¡ng Ä‘Æ°Æ¡ng legacy resolvePath */
 export function resolvePath(path: string): string {
     if (path.startsWith('http://') || path.startsWith('https://')) {
         return path;
@@ -13,7 +13,7 @@ export function resolvePath(path: string): string {
     return location.current.mergeRelativePath(path).serialize();
 }
 
-/** Chuyển màn trong cùng WebApp — transfer data dùng sessionStorage */
+/** Chuyá»ƒn mÃ n trong cÃ¹ng WebApp â€” transfer data dÃ¹ng sessionStorage */
 export function navigateTo(path: string, data?: unknown): void {
     if (data === undefined) {
         sessionStorage.removeItem(STORAGE_KEY_TRANSFER_DATA);
@@ -23,7 +23,7 @@ export function navigateTo(path: string, data?: unknown): void {
     window.location.href = resolvePath(path);
 }
 
-/** Local / dev spring port — khớp build/config/ports.json */
+/** Local / dev spring port â€” khá»›p build/config/ports.json */
 const WEBAPP_SPRING_PORTS: Partial<Record<WebAppId, { local: number; dev: number }>> = {
     fn: {local: 8085, dev: 8082},
     com: {local: 8087, dev: 8089},
@@ -32,7 +32,7 @@ const WEBAPP_SPRING_PORTS: Partial<Record<WebAppId, { local: number; dev: number
 
 const DEV_GATEWAY_PORT = 8085;
 
-/** Chuyển sang WebApp khác — gateway :8085 dùng path; local multi-port dùng origin riêng */
+/** Chuyá»ƒn sang WebApp khÃ¡c â€” gateway :8085 dÃ¹ng path; local multi-port dÃ¹ng origin riÃªng */
 export function navigateToApp(webAppId: WebAppId, path: string, data?: unknown): void {
     if (data === undefined) {
         sessionStorage.removeItem(STORAGE_KEY_TRANSFER_DATA);
@@ -75,7 +75,7 @@ function resolveWebAppOrigin(webAppId: WebAppId): string | null {
     return `${window.location.protocol}//${window.location.hostname}:${port}`;
 }
 
-/** Lấy data do màn nguồn truyền (không xóa sau khi đọc — màn hình tự clear) */
+/** Láº¥y data do mÃ n nguá»“n truyá»n (khÃ´ng xÃ³a sau khi Ä‘á»c â€” mÃ n hÃ¬nh tá»± clear) */
 export function readTransferData<T = unknown>(): T | null {
     try {
         const raw = sessionStorage.getItem(STORAGE_KEY_TRANSFER_DATA);

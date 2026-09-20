@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-/** Ô tìm kiếm / lọc — port searchbox-ko-ext; nhãn nút qua viLocale + i18n BE */
+/** Ã” tÃ¬m kiáº¿m / lá»c â€” port searchbox-ko-ext; nhÃ£n nÃºt qua viLocale + i18n BE */
 import {computed, ref, useAttrs, watch} from 'vue';
 
 import {resolveI18nKey} from '../../composables/useI18n';

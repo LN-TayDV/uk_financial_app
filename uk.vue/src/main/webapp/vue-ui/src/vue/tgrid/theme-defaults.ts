@@ -1,5 +1,5 @@
 /**
- * TGrid layout metrics  Etgrid/theme/_tgrid-spacing.scss の CSS 変数と同期
+ * TGrid layout metrics â€Etgrid/theme/_tgrid-spacing.scss ã® CSS å¤‰æ•°ã¨åŒæœŸ
  */
 
 export interface TGridThemeMetrics {
@@ -17,7 +17,7 @@ export const TGRID_LEGACY_METRICS: TGridThemeMetrics = {
     gridDistance: 1,
 };
 
-/** uk-vue-app  Etgrid-uk-app.scss の --tg-* と同期 */
+/** uk-vue-app â€Etgrid-uk-app.scss ã® --tg-* ã¨åŒæœŸ */
 export const TGRID_UK_APP_METRICS: TGridThemeMetrics = {
     bodyRowHeight: 30,
     headerHeight: 40,
@@ -30,7 +30,7 @@ export function isUkVueAppDocument(): boolean {
         && document.documentElement.classList.contains('uk-vue-app');
 }
 
-/** 実行時  Ehtml.uk-vue-app なめEuk-app metrics、それ以夁Elegacy */
+/** å®Ÿè¡Œæ™‚ â€Ehtml.uk-vue-app ãªã‚Euk-app metricsã€ãã‚Œä»¥å¤Elegacy */
 export function getTGridThemeMetrics(): TGridThemeMetrics {
     return isUkVueAppDocument() ? TGRID_UK_APP_METRICS : TGRID_LEGACY_METRICS;
 }

@@ -6,14 +6,14 @@ import {createMemoryStorage} from './helpers';
 import {mountCore, sampleColumns} from './integration-harness';
 
 describe('useTGridColumnResize integration', () => {
-    it('setColumnWidth  — override width', () => {
+    it('setColumnWidth  â€” override width', () => {
         const {core} = mountCore({features: [{name: 'Resizing'}]});
         const resize = useTGridColumnResize(core);
         resize.setColumnWidth('name', 120);
         assert.equal(resize.getEffectiveWidth({key: 'name', width: 80}), 120);
     });
 
-    it('onDragMove  — resize on drag', () => {
+    it('onDragMove  â€” resize on drag', () => {
         const {core} = mountCore({features: [{name: 'Resizing'}]});
         const resize = useTGridColumnResize(core);
         resize.startDrag('name', 100, 80, 'default');
@@ -23,7 +23,7 @@ describe('useTGridColumnResize integration', () => {
         assert.equal(resize.dragging.value, null);
     });
 
-    it('loadWidths  — WidthMemory restore from', () => {
+    it('loadWidths  â€” WidthMemory restore from', () => {
         const storage = createMemoryStorage();
         const orig = globalThis.localStorage;
         (globalThis as any).localStorage = storage;

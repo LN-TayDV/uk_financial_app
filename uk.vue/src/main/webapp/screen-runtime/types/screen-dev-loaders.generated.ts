@@ -1,9 +1,9 @@
 /**
- * @generated uk-build — dev screen loaders (sync catalog). Không sửa tay.
- * Path SSOT: ROUTING_GRAPH[].path — keys ở đây khớp path, không có path array riêng.
+ * @generated uk-build â€” dev screen loaders (sync catalog). KhÃ´ng sá»­a tay.
+ * Path SSOT: ROUTING_GRAPH[].path â€” keys á»Ÿ Ä‘Ã¢y khá»›p path, khÃ´ng cÃ³ path array riÃªng.
  * SSOT codegen: build/codegen/generate-routing-graph.cjs
  */
-// @ts-nocheck — import @view/* chỉ resolve bởi Vite dev (alias)
+// @ts-nocheck â€” import @view/* chá»‰ resolve bá»Ÿi Vite dev (alias)
 
 import type { Component } from 'vue';
 
@@ -15,7 +15,7 @@ export type ScreenDevLoaderEntry = {
     readonly loadView: () => Promise<ScreenDevViewModule>;
 };
 
-/** Dev — literal import(); Record keys = ROUTING_GRAPH[].path */
+/** Dev â€” literal import(); Record keys = ROUTING_GRAPH[].path */
 export const SCREEN_DEV_LOADERS: Readonly<Record<string, ScreenDevLoaderEntry>> = {
     'apar/001/a': {
         screenId: 'APAR001_A',

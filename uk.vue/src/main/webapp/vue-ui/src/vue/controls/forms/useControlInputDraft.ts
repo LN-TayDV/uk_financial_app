@@ -10,7 +10,7 @@ export function formatModelAsInputText(value: ModelValue): string {
 }
 
 /**
- * フォーカス中は draft を維持E E:value と model の競合で入力が消える�Eを防ぁE
+ * ãƒ•ã‚©ãƒ¼ã‚«ã‚¹ä¸­ã¯ draft ã‚’ç¶­æŒEâ€E:value ã¨ model ã®ç«¶åˆã§å…¥åŠ›ãŒæ¶ˆãˆã‚‹ï¿½Eã‚’é˜²ãE
  */
 export function useControlInputDraft(
     modelValue: Ref<ModelValue> | ComputedRef<ModelValue>,
@@ -49,7 +49,7 @@ export function useControlInputDraft(
     };
 }
 
-/** 数値 editor  E入力途中は model 更新を保留�E�Ekip�E�E*/
+/** æ•°å€¤ editor â€Eå…¥åŠ›é€”ä¸­ã¯ model æ›´æ–°ã‚’ä¿ç•™ï¿½Eï¿½Ekipï¿½Eï¿½E*/
 export function resolveNumberModelEmit(raw: string): number | null | 'skip' {
     if (raw === '') {
         return null;

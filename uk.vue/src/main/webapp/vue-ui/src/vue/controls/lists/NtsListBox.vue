@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 /**
- * listbox-ko-ext ntsListBox  EntsGridList + listbox-wrapper
+ * listbox-ko-ext ntsListBox â€EntsGridList + listbox-wrapper
  */
 import {computed, onMounted, onUnmounted, ref} from 'vue';
 import {randomId} from '../../../util/browser';
@@ -27,7 +27,7 @@ const props = withDefaults(
         height?: number;
         width?: number | string;
         enable?: boolean;
-        /** 省略セル hover tooltip */
+        /** çœç•¥ã‚»ãƒ« hover tooltip */
         enableTooltip?: boolean;
         required?: boolean;
         name?: string;
@@ -50,7 +50,7 @@ const GRID_CMD = 'nts-gridlist-cmd';
 const pk = () => props.primaryKey ?? props.optionsValue ?? 'code';
 const textKey = () => props.primaryText ?? props.optionsText ?? 'name';
 
-/** 刁ECSS  E旧 KO setupTooltip(showLimited) と同様に text-limited を付丁E*/
+/** åˆECSS â€Eæ—§ KO setupTooltip(showLimited) ã¨åŒæ§˜ã« text-limited ã‚’ä»˜ä¸E*/
 const withTextLimited = (css?: string) => {
     const base = (css ?? 'nts-column').trim();
     return base.includes('text-limited') ? base : `${base} text-limited`.trim();
@@ -94,7 +94,7 @@ const igColumns = computed((): GridColumn[] => {
     ];
 });
 
-/** height 優先、なければ rows めEGridList へ委譲 */
+/** height å„ªå…ˆã€ãªã‘ã‚Œã° rows ã‚EGridList ã¸å§”è­² */
 const shellHeight = computed(() =>
     resolveGttShellHeightPx({height: props.height, rows: props.rows, includeHeader: false}),
 );

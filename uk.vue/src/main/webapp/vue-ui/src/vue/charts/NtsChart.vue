@@ -1,9 +1,9 @@
 <script lang="ts" setup>
 /**
- * Wrapper ECharts — lazy-loads vendor script (SPA perf P0).
+ * Wrapper ECharts â€” lazy-loads vendor script (SPA perf P0).
  * Does NOT import npm `echarts` into common.bundle.
  *
- * `deferUntilVisible` — Phase D: skip ECharts init until host intersects viewport
+ * `deferUntilVisible` â€” Phase D: skip ECharts init until host intersects viewport
  * (below-fold / long Pattern J pages).
  */
 import {computed, onBeforeUnmount, onMounted, ref, shallowRef, watch} from 'vue';
@@ -13,7 +13,7 @@ defineOptions({name: 'NtsChart'});
 
 const props = withDefaults(
     defineProps<{
-        /** ECharts option object — kept as loose record to avoid npm type import */
+        /** ECharts option object â€” kept as loose record to avoid npm type import */
         option: Record<string, unknown>;
         height?: string | number;
         width?: string | number;

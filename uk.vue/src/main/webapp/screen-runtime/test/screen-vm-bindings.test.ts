@@ -25,7 +25,7 @@ describe('createVmView', () => {
         assert.equal(getVmRaw(vm), raw);
     });
 
-    it('getVmRaw trả về instance gốc', () => {
+    it('getVmRaw tráº£ vá» instance gá»‘c', () => {
         const raw = {year: ref(30)};
         const vm = createVmView(raw);
         assert.equal(getVmRaw(vm), raw);

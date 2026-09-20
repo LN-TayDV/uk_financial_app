@@ -226,7 +226,7 @@ module nts.uk.ui.koExtentions {
                                 'background-color': 'transparent'
                             })
                             .find('.ui-igcombo-buttonicon')
-                            .html('▼')
+                            .html('â–¼')
                             .css({
                                 'right': '0px',
                                 'font-size': '0.85rem',

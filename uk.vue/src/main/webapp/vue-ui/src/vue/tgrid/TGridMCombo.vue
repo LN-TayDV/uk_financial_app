@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 /**
- * tgrid.ts dkn.comboBox / mcombo  Efor in-cell editigCombo not used
+ * tgrid.ts dkn.comboBox / mcombo â€Efor in-cell editigCombo not used
  */
 import {computed, nextTick, onMounted, onUnmounted, ref, watch} from 'vue';
 import {BODY_ROW_HEIGHT} from './constants';
@@ -45,7 +45,7 @@ const listMaxHeightPx = computed(() => {
     return Math.min(208, Math.max(itemH, props.options.length * itemH + borderPad));
 });
 
-/** ラベル全斁E��見える最小幁E��セル幁E��り庁E��ても可�E�E*/
+/** ãƒ©ãƒ™ãƒ«å…¨æ–Eï¿½ï¿½è¦‹ãˆã‚‹æœ€å°å¹Eï¿½ï¿½ã‚»ãƒ«å¹Eï¿½ï¿½ã‚ŠåºEï¿½ï¿½ã¦ã‚‚å¯ï¿½Eï¿½E*/
 function dropdownWidthPx(cellWidth: number): number {
     const horizontalPad = 24;
     const charPx = 7.5;
@@ -70,7 +70,7 @@ function hideDropdown() {
     dd.style.visibility = 'hidden';
 }
 
-/** dkn.openDD  Emcombo-dropdown (Teleport body ↁEposition:fixed) */
+/** dkn.openDD â€Emcombo-dropdown (Teleport body â†Eposition:fixed) */
 function positionDropdown() {
     const w: any = wrapperRef.value;
     const dd: any = dropdownRef.value;
@@ -165,7 +165,7 @@ watch(opened, (v) => {
             @mousedown.stop
         >
             <div class="mcombo-button ui-state-default" @click="toggleList">
-                <div class="mcombo-buttonicon">▼</div>
+                <div class="mcombo-buttonicon">â–¼</div>
             </div>
             <div class="mcombo-value">
                 <div class="mcombo-item">

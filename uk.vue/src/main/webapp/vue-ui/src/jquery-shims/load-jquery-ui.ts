@@ -1,5 +1,5 @@
 /**
- * jQuery + jQuery UI — lazy load (sau nạp dùng $() như project thường)
+ * jQuery + jQuery UI â€” lazy load (sau náº¡p dÃ¹ng $() nhÆ° project thÆ°á»ng)
  */
 import {installNtsErrorShim} from './nts-error-shim';
 import {loadScriptOnce} from '@/vue/load-script';
@@ -12,7 +12,7 @@ function isJQueryUiReady(): boolean {
     return typeof window !== 'undefined' && typeof $ !== 'undefined' && typeof $.fn?.sortable === 'function';
 }
 
-/** Nạp jQuery + jQuery UI 1 lần — sau đó dùng global $() */
+/** Náº¡p jQuery + jQuery UI 1 láº§n â€” sau Ä‘Ã³ dÃ¹ng global $() */
 export function ensureJQueryUi(staticPrefix: string = VUE_WEB_STATIC): Promise<void> {
     if (typeof window === 'undefined') {
         return Promise.resolve();
@@ -39,10 +39,10 @@ export function ensureJQueryUi(staticPrefix: string = VUE_WEB_STATIC): Promise<v
     return loadPromise;
 }
 
-/** Alias của ensureJQueryUi */
+/** Alias cá»§a ensureJQueryUi */
 export const ensureJQuery = ensureJQueryUi;
 
-/** Bề mặt global công khai */
+/** Bá» máº·t global cÃ´ng khai */
 export const common_jquery_shims_load_jquery_ui = {
     ensureJQuery,
     ensureJQueryUi,

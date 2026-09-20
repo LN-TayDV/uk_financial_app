@@ -1,6 +1,6 @@
 /**
- * Kích thước shell GTT — Grid / Tree / SwapList dùng chung
- * Ưu tiên: height cố định > rows × rowHeight (+ header nếu có)
+ * KÃ­ch thÆ°á»›c shell GTT â€” Grid / Tree / SwapList dÃ¹ng chung
+ * Æ¯u tiÃªn: height cá»‘ Ä‘á»‹nh > rows Ã— rowHeight (+ header náº¿u cÃ³)
  */
 import {GRID_HEADER_HEIGHT, GRID_ROW_HEIGHT} from './grid-constants';
 
@@ -8,12 +8,12 @@ export type GttShellSizeInput = {
     height?: number | string | null;
     rows?: number | null;
     rowHeight?: number;
-    /** GridList / TreeGrid — tính thêm hàng header vào chiều cao */
+    /** GridList / TreeGrid â€” tÃ­nh thÃªm hÃ ng header vÃ o chiá»u cao */
     includeHeader?: boolean;
     headerHeight?: number;
 };
 
-/** Chuẩn hóa giá trị width/height sang px dương */
+/** Chuáº©n hÃ³a giÃ¡ trá»‹ width/height sang px dÆ°Æ¡ng */
 export function parseGttSizePx(value: number | string | null | undefined): number | undefined {
     if (value == null || value === '') {
         return undefined;
@@ -29,7 +29,7 @@ export function parseGttSizePx(value: number | string | null | undefined): numbe
     return Number.isFinite(parsed) && parsed > 0 ? parsed : undefined;
 }
 
-/** Chiều cao khung ngoài — rows × 30 (+ header 30 nếu bật) */
+/** Chiá»u cao khung ngoÃ i â€” rows Ã— 30 (+ header 30 náº¿u báº­t) */
 export function resolveGttShellHeightPx(input: GttShellSizeInput): number | undefined {
     if (input.height != null && input.height !== '') {
         const px = parseGttSizePx(input.height);
@@ -56,7 +56,7 @@ export function parseGttShellWidthProp(width: number | string | null | undefined
     return parseGttSizePx(width ?? undefined);
 }
 
-/** width cố định — khung không co/giãn (box-sizing border-box) */
+/** width cá»‘ Ä‘á»‹nh â€” khung khÃ´ng co/giÃ£n (box-sizing border-box) */
 export function resolveGttShellWidthStyle(
     width: number | string | null | undefined,
 ): Record<string, string> {
@@ -75,10 +75,10 @@ export function resolveGttShellWidthStyle(
     };
 }
 
-/** SwapList — chrome ngoài vùng grid (KO: −20px) */
+/** SwapList â€” chrome ngoÃ i vÃ¹ng grid (KO: âˆ’20px) */
 export const GTT_SWAPLIST_CHROME_HEIGHT = 20;
 
-/** SwapList — hàng tìm kiếm (KO: −45px) */
+/** SwapList â€” hÃ ng tÃ¬m kiáº¿m (KO: âˆ’45px) */
 export const GTT_SWAPLIST_SEARCH_HEIGHT = 45;
 
 export function resolveSwapListShellHeightPx(options: {
@@ -112,7 +112,7 @@ export function resolveSwapListGridHeightPx(options: {
     return Math.max(80, height);
 }
 
-/** Khi height cố định — không truyền rows cho grid con */
+/** Khi height cá»‘ Ä‘á»‹nh â€” khÃ´ng truyá»n rows cho grid con */
 export function resolveSwapListGridRows(options: {
     height?: number;
     rows?: number;

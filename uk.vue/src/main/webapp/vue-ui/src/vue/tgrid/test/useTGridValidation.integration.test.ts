@@ -7,7 +7,7 @@ import {useTGridValidation} from '../composables/useTGridValidation';
 import {createOptionsRef, sampleRows} from './integration-harness';
 
 describe('useTGridValidation integration', () => {
-    it('validate  — detect errors on required column', () => {
+    it('validate  â€” detect errors on required column', () => {
         const optionsRef = createOptionsRef({
             columns: [
                 {key: 'id'},
@@ -22,7 +22,7 @@ describe('useTGridValidation integration', () => {
         assert.equal(errs[0].columnKey, 'name');
     });
 
-    it('validate  — HalfInt constraint', () => {
+    it('validate  â€” HalfInt constraint', () => {
         const optionsRef = createOptionsRef({
             columns: [
                 {key: 'id'},
@@ -39,7 +39,7 @@ describe('useTGridValidation integration', () => {
         assert.equal(errs[0].id, '1');
     });
 
-    it('skip  — skip disabled cells', () => {
+    it('skip  â€” skip disabled cells', () => {
         const optionsRef = createOptionsRef({
             columns: [{key: 'id'}, {key: 'name', constraint: {required: true}}],
             dataSource: [{id: '1', name: ''}],
@@ -53,7 +53,7 @@ describe('useTGridValidation integration', () => {
         assert.equal(errs.length, 0);
     });
 
-    it('errorColumns  — validate specified columns only', () => {
+    it('errorColumns  â€” validate specified columns only', () => {
         const optionsRef = createOptionsRef({
             errorColumns: ['name'],
             columns: [
@@ -68,7 +68,7 @@ describe('useTGridValidation integration', () => {
         assert.equal(errs[0].columnKey, 'name');
     });
 
-    it('setErrors / clearErrors  — fires callback', () => {
+    it('setErrors / clearErrors  â€” fires callback', () => {
         let occurred = 0;
         let resolved = 0;
         const optionsRef = ref<TGridOptions>({

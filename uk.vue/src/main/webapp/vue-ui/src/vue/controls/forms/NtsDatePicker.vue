@@ -16,7 +16,7 @@ const props = withDefaults(
         required?: boolean;
         name?: string;
         constraint?: string;
-        /** KO type  Eyearmonth / year / fiscalYear / dateWeek / dateWeekFull */
+        /** KO type â€Eyearmonth / year / fiscalYear / dateWeek / dateWeekFull */
         type?: string;
         dateFormat?: string;
         valueFormat?: string;
@@ -60,7 +60,7 @@ const formatCfg = computed(() =>
     }),
 );
 
-/** KO: isoFormat === YYYY — prefix Năm / Năm tài chính (đọc trái → phải) */
+/** KO: isoFormat === YYYY â€” prefix NÄƒm / NÄƒm tÃ i chÃ­nh (Ä‘á»c trÃ¡i â†’ pháº£i) */
 const showYearPrefix = computed(() => formatCfg.value.yearOnlyPicker);
 const yearPrefix = computed(() =>
     formatCfg.value.fiscalYear ? viLocale.datepicker.fiscalYearSuffix : viLocale.datepicker.yearSuffix,
@@ -111,7 +111,7 @@ const inputClasses = computed(() => {
     return classes;
 });
 
-/** KO ntsDateNextButton / ntsDatePrevButton  EVue @click (chắc chắn hơn jQuery bind) */
+/** KO ntsDateNextButton / ntsDatePrevButton â€EVue @click (cháº¯c cháº¯n hÆ¡n jQuery bind) */
 const onPrevJump = (): void => {
     jumpDate(-1);
 };

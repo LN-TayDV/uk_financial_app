@@ -1,4 +1,4 @@
-/** Bật bằng window.__UK_SCREEN_PERF__ = true — ghi performance.mark khi debug tốc độ mount */
+/** Báº­t báº±ng window.__UK_SCREEN_PERF__ = true â€” ghi performance.mark khi debug tá»‘c Ä‘á»™ mount */
 export function screenPerfMark(name: string): void {
     if (
         typeof performance !== 'undefined' &&
@@ -23,6 +23,6 @@ export function screenPerfMeasure(name: string, start: string, end: string): voi
             console.info(`[screen-perf] ${name}: ${Math.round(entry.duration)}ms`);
         }
     } catch {
-        /* mark chưa tồn tại — bỏ qua measure */
+        /* mark chÆ°a tá»“n táº¡i â€” bá» qua measure */
     }
 }

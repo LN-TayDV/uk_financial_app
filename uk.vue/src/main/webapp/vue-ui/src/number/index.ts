@@ -1,5 +1,5 @@
 /**
- * Định dạng và kiểm tra số — chuẩn vi-VN (`.` nhóm nghìn, `,` thập phân)
+ * Äá»‹nh dáº¡ng vÃ  kiá»ƒm tra sá»‘ â€” chuáº©n vi-VN (`.` nhÃ³m nghÃ¬n, `,` tháº­p phÃ¢n)
  */
 import * as text from '../text/string-ops';
 import {viLocale} from '../locale/vi';
@@ -93,9 +93,9 @@ export function formatNumber(value: any, formatOption: NumberFormatOption): stri
     // A raw JS number always stringifies with '.' as its decimal point (never as a
     // locale group separator, since Number#toString never inserts thousands grouping).
     // Normalize that '.' to decimalSeperator before stripping groupSeperator below, or
-    // — when groupSeperator is also '.' (vi-VN) — the decimal point gets stripped as if
+    // â€” when groupSeperator is also '.' (vi-VN) â€” the decimal point gets stripped as if
     // it were thousands-grouping, merging the fraction into the integer part
-    // (e.g. formatNumber(10.7299, {decimallength: 4}) → "107.299,0000" instead of "10,7299").
+    // (e.g. formatNumber(10.7299, {decimallength: 4}) â†’ "107.299,0000" instead of "10,7299").
     const normalizedValue =
         typeof value === 'number' ? String(value).replace('.', decimalSeperator) : String(value).trim();
     const stringValue = text.replaceAll(normalizedValue, groupSeperator, '');
@@ -104,7 +104,7 @@ export function formatNumber(value: any, formatOption: NumberFormatOption): stri
         ? stringValue.split('-')[1].split(decimalSeperator)
         : stringValue.split(decimalSeperator);
     // parseFloat only understands '.' as a decimal point, so on a locale where
-    // decimalSeperator is ',' it truncates at the comma — for any negative value
+    // decimalSeperator is ',' it truncates at the comma â€” for any negative value
     // with a zero integer part (e.g. "-0,78") that reads as parseFloat("-0"), i.e.
     // -0, and `-0 < 0` is false in JS, silently dropping the minus sign. Swap the
     // decimal separator to '.' first so the full fractional value is parsed.
@@ -161,7 +161,7 @@ export function applyFormat(format: string, target: string, formatter?: NumberFo
     }
 }
 
-/** Bề mặt global công khai (window.nts.uk — được registerNtsUkGlobals tham chiếu. Không được xóa) */
+/** Bá» máº·t global cÃ´ng khai (window.nts.uk â€” Ä‘Æ°á»£c registerNtsUkGlobals tham chiáº¿u. KhÃ´ng Ä‘Æ°á»£c xÃ³a) */
 export const common_number_index = {
     DEFAULT_NUMBER_FORMAT,
     NumberFormatter,

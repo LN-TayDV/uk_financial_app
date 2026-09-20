@@ -1,5 +1,5 @@
 /**
- * Phân tích giờ/phút — định dạng 24h (H:mm)
+ * PhÃ¢n tÃ­ch giá»/phÃºt â€” Ä‘á»‹nh dáº¡ng 24h (H:mm)
  */
 import * as text from '../text/string-ops';
 import * as ntsNumber from '../number';
@@ -174,7 +174,7 @@ export function parseTimeWithSecond(time: any, isMinutes?: boolean): ResultParse
     );
 }
 
-/** Bề mặt global công khai (window.nts.uk — được registerNtsUkGlobals tham chiếu. Không được xóa) */
+/** Bá» máº·t global cÃ´ng khai (window.nts.uk â€” Ä‘Æ°á»£c registerNtsUkGlobals tham chiáº¿u. KhÃ´ng Ä‘Æ°á»£c xÃ³a) */
 export const common_time_parse_time = {
     ResultParseTime,
     ResultParseTimeWithSecond,

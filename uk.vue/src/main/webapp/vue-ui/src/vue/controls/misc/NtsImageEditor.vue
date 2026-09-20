@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 /**
- * imageeditor  Etriển khai Vue (tương đương base.web imageeditor-ko.ext + jquery-ext)
+ * imageeditor â€Etriá»ƒn khai Vue (tÆ°Æ¡ng Ä‘Æ°Æ¡ng base.web imageeditor-ko.ext + jquery-ext)
  */
 import {computed, ref, toRef} from 'vue';
 import {VUE_WEB_STATIC} from '../../static-path';
@@ -118,7 +118,7 @@ defineExpose({
                 </button>
                 <div class="uk-app-file-meta">
                     <span class="image-name-lbl limited-label">{{
-                            editor.fileName.value || '—'
+                            editor.fileName.value || 'â€”'
                         }}</span>
                     <span v-if="editor.imageSizeLabel.value" class="image-info-lbl info-label">{{
                             editor.imageSizeLabel.value

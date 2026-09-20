@@ -4581,11 +4581,11 @@ module nts.uk.ui.exTable {
                 
                 if (vtor.required && (_.isUndefined(value) || _.isEmpty(value))) {
                     isValid = false;
-                    message = uk.resource.getMessage('MsgB_1', [ columnText || "時間" ]);
+                    message = uk.resource.getMessage('MsgB_1', [ columnText || "æ™‚é–“" ]);
                 } else if (!_.isUndefined(value) && !_.isEmpty(value)) {
                     if (vtor.actValid === internal.TIME) {
                         isValid = isTimeClock(value);
-                        message = uk.resource.getMessage("MsgB_16", [ columnText || "時刻", "0:00", "23:59" ]);
+                        message = uk.resource.getMessage("MsgB_16", [ columnText || "æ™‚åˆ»", "0:00", "23:59" ]);
                         formatValue = formatTime(value); 
                     } else if (vtor.actValid === internal.DURATION) {
                         isValid = isTimeDuration(value, vtor.max, vtor.min);
@@ -4597,7 +4597,7 @@ module nts.uk.ui.exTable {
                             vtor.min = "0:00";
                         }
                         
-                        message = uk.resource.getMessage("MsgB_16", [ columnText || "時間", vtor.min, vtor.max ]);
+                        message = uk.resource.getMessage("MsgB_16", [ columnText || "æ™‚é–“", vtor.min, vtor.max ]);
                         formatValue = formatTime(value);
                     } else if (vtor.actValid === internal.NUMBER) {
                         isValid = isNumber(value, vtor.max, vtor.min);

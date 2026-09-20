@@ -1,4 +1,4 @@
-/** Re-export phạm vi lỗi modal từ vue-ui — ScreenDialog dùng error-scope="modal" */
+/** Re-export pháº¡m vi lá»—i modal tá»« vue-ui â€” ScreenDialog dÃ¹ng error-scope="modal" */
 export {
     beginModalErrors as beginScreenModalErrors,
     endModalErrors as endScreenModalErrors,

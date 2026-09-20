@@ -1,4 +1,4 @@
-﻿/**
+/**
  * popup-jquery-ext — shim global $.fn.ntsPopup (1:1 base.web)
  */
 import {

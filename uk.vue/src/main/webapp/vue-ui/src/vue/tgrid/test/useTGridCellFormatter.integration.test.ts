@@ -5,7 +5,7 @@ import {useTGridCellFormatter} from '../composables/useTGridCellFormatter';
 import {createOptionsRef} from './integration-harness';
 
 describe('useTGridCellFormatter integration', () => {
-    it('TextColor  — hex uses style, class uses cssClass', () => {
+    it('TextColor  â€” hex uses style, class uses cssClass', () => {
         const optionsRef = createOptionsRef({
             features: [
                 {
@@ -25,7 +25,7 @@ describe('useTGridCellFormatter integration', () => {
         assert.deepEqual(fmt.getCellTextClasses('2', 'name'), ['text-warn']);
     });
 
-    it('CellColor  — background color', () => {
+    it('CellColor  â€” background color', () => {
         const optionsRef = createOptionsRef({
             features: [
                 {
@@ -41,7 +41,7 @@ describe('useTGridCellFormatter integration', () => {
         assert.deepEqual(fmt.getCellBackgroundStyle('1', 'amount'), {backgroundColor: '#eeeeee'});
     });
 
-    it('HeaderStyles  — header style / class', () => {
+    it('HeaderStyles  â€” header style / class', () => {
         const optionsRef = createOptionsRef({
             features: [
                 {

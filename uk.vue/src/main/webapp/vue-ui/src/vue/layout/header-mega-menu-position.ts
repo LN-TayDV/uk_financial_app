@@ -1,5 +1,5 @@
 /**
- * Vị trí sheet mega menu từ rect DOM — logic thuần (test không cần document)
+ * Vá»‹ trÃ­ sheet mega menu tá»« rect DOM â€” logic thuáº§n (test khÃ´ng cáº§n document)
  */
 import {
     clampMegaMenuSheetLeftPx,
@@ -23,7 +23,7 @@ export interface MegaMenuSheetLayout {
     bridgeHeightPx: number;
 }
 
-/** Tính top/left sheet và bridge từ rect navbar / tab / menu-set */
+/** TÃ­nh top/left sheet vÃ  bridge tá»« rect navbar / tab / menu-set */
 export function computeMegaMenuSheetLayout(
     rects: MegaMenuDomRects,
     sheetWidthPx: number,
@@ -57,7 +57,7 @@ export function computeMegaMenuSheetLayout(
     return {sheetTopPx, sheetLeftPx, bridgeTopPx, bridgeHeightPx};
 }
 
-/** Event.target → Element (text node → parentElement) */
+/** Event.target â†’ Element (text node â†’ parentElement) */
 export function eventDomElement(target: EventTarget | null | undefined): Element | null {
     if (target == null) {
         return null;
@@ -72,7 +72,7 @@ export function eventDomElement(target: EventTarget | null | undefined): Element
     return null;
 }
 
-/** Tạo bộ hẹn giờ đóng panel (debounce mouseleave) */
+/** Táº¡o bá»™ háº¹n giá» Ä‘Ã³ng panel (debounce mouseleave) */
 export function createHoverCloseScheduler(delayMs: number, onClose: () => void) {
     let timer: ReturnType<typeof setTimeout> | null = null;
 

@@ -51,7 +51,7 @@ function onLineDown(columnKey: string, e: MouseEvent) {
 </script>
 
 <template>
-    <!-- kt.ColumnAdjuster.handle  Eagency before table, height 0legacy equivalent -->
+    <!-- kt.ColumnAdjuster.handle â€Eagency before table, height 0legacy equivalent -->
     <div
         v-if="grid.columnResize.enabled()"
         :style="{

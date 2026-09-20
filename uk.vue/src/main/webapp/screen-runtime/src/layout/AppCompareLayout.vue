@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 /**
- * Compare page — dual pane for reconciliation / before-after review
+ * Compare page â€” dual pane for reconciliation / before-after review
  */
 import {computed} from 'vue';
 
@@ -10,7 +10,7 @@ const props = withDefaults(
     defineProps<{
       leftTitle?: string;
       rightTitle?: string;
-      /** Left pane width ratio (0.2–0.8) */
+      /** Left pane width ratio (0.2â€“0.8) */
       leftRatio?: number;
     }>(),
     {
@@ -43,7 +43,7 @@ const rightFr = computed(() => 1 - clampedRatio.value);
 
     <div aria-hidden="true" class="app-compare-layout__divider">
       <slot name="divider">
-        <span class="app-compare-layout__divider-icon">⇄</span>
+        <span class="app-compare-layout__divider-icon">â‡„</span>
       </slot>
     </div>
 

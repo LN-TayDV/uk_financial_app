@@ -2,7 +2,7 @@
 
 module nts.uk.time.minutesBased.clock {
     
-    // このファイルはminutesbased_clockに統合したい
+    // ã“ã®ãƒ•ã‚¡ã‚¤ãƒ«ã¯minutesbased_clockã«çµ±åˆã—ãŸã„
     
     export module dayattr {
         
@@ -18,10 +18,10 @@ module nts.uk.time.minutesBased.clock {
         
         function getDayAttrText(dayAttr: DayAttr) {
             switch (dayAttr) {
-                case DayAttr.THE_PREVIOUS_DAY: return "前日";
-                case DayAttr.THE_PRESENT_DAY: return "当日";
-                case DayAttr.THE_NEXT_DAY: return "翌日";
-                case DayAttr.TWO_DAY_LATER: return "翌々日";
+                case DayAttr.THE_PREVIOUS_DAY: return "å‰æ—¥";
+                case DayAttr.THE_PRESENT_DAY: return "å½“æ—¥";
+                case DayAttr.THE_NEXT_DAY: return "ç¿Œæ—¥";
+                case DayAttr.TWO_DAY_LATER: return "ç¿Œã€…æ—¥";
                 default: throw new Error("invalid value: " + dayAttr);
             } 
         }
@@ -58,7 +58,7 @@ module nts.uk.time.minutesBased.clock {
             
             let foundAttr = cutDayAttrTextIfExists(source);
             if (foundAttr.found) {
-                // full text (ex) 翌日2:30
+                // full text (ex) ç¿Œæ—¥2:30
                 let daysOffset = getDaysOffset(foundAttr.attr);
                 let parsedAsDuration = duration.parseString(foundAttr.clockPartText);
                 if (!parsedAsDuration.success) {

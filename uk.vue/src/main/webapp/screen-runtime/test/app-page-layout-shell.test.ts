@@ -9,16 +9,16 @@ const fmtTs = path.join(runtimeRoot, 'src/format/fmt.ts');
 const shellDialogVue = path.join(runtimeRoot, 'src/dialog/AppShellDialog.vue');
 const registerTs = path.join(runtimeRoot, 'src/layout/register-screen-layouts.ts');
 
-describe('AppPageLayout.vue — PROMPT 3 additive shell', () => {
+describe('AppPageLayout.vue â€” PROMPT 3 additive shell', () => {
     const src = fs.readFileSync(appPageLayoutVue, 'utf8');
 
-    it('giữ Teleport #functions-area .button-group + fallback footer', () => {
+    it('giá»¯ Teleport #functions-area .button-group + fallback footer', () => {
         assert.match(src, /#functions-area \.button-group/);
         assert.match(src, /app-form-layout__actions/);
         assert.match(src, /teleportToFunctionsArea/);
     });
 
-    it('có slots alert / actions + tabs + layout presets', () => {
+    it('cÃ³ slots alert / actions + tabs + layout presets', () => {
         assert.match(src, /\$slots\.alert/);
         assert.match(src, /\$slots\.actions/);
         assert.match(src, /uk-app-page-tabs/);
@@ -28,14 +28,14 @@ describe('AppPageLayout.vue — PROMPT 3 additive shell', () => {
         assert.match(src, /defineModel<string>\('tab'/);
     });
 
-    it('default props cũ không bắt buộc layout/tabs', () => {
+    it('default props cÅ© khÃ´ng báº¯t buá»™c layout/tabs', () => {
         assert.match(src, /maxWidth: 960/);
         assert.match(src, /scrollHost: false/);
         assert.match(src, /align: 'center'/);
     });
 });
 
-describe('fmt.ts — column format gate', () => {
+describe('fmt.ts â€” column format gate', () => {
     it('export fmt* + ensureGridColumnFormats', () => {
         const src = fs.readFileSync(fmtTs, 'utf8');
         assert.match(src, /export function fmtNum/);
@@ -46,10 +46,10 @@ describe('fmt.ts — column format gate', () => {
     });
 });
 
-describe('screen-runtime/index.ts — public surface re-exports', () => {
+describe('screen-runtime/index.ts â€” public surface re-exports', () => {
     const barrel = path.join(runtimeRoot, 'index.ts');
 
-    it('re-exports fmtMoney (và fmt*) từ ./src/format/fmt', () => {
+    it('re-exports fmtMoney (vÃ  fmt*) tá»« ./src/format/fmt', () => {
         const src = fs.readFileSync(barrel, 'utf8');
         assert.match(src, /from\s+['"]\.\/src\/format\/fmt['"]/);
         assert.match(src, /\bfmtMoney\b/);
@@ -67,7 +67,7 @@ describe('screen-runtime/index.ts — public surface re-exports', () => {
 });
 
 describe('AppShellDialog + register', () => {
-    it('dialog có title | content | #actions footer', () => {
+    it('dialog cÃ³ title | content | #actions footer', () => {
         const src = fs.readFileSync(shellDialogVue, 'utf8');
         assert.match(src, /\$slots\.actions/);
         assert.match(src, /#footer/);
@@ -75,7 +75,7 @@ describe('AppShellDialog + register', () => {
         assert.match(src, /min-width: 100px/);
     });
 
-    it('đăng ký app-shell-dialog', () => {
+    it('Ä‘Äƒng kÃ½ app-shell-dialog', () => {
         const src = fs.readFileSync(registerTs, 'utf8');
         assert.match(src, /AppShellDialog/);
         assert.match(src, /'app-shell-dialog'/);

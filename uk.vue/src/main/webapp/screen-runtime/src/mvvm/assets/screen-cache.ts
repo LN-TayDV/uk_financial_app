@@ -1,12 +1,12 @@
 /**
- * Cache màn hình — tránh load trùng VM / CSS / JS / @Bean (SSOT runtime).
+ * Cache mÃ n hÃ¬nh â€” trÃ¡nh load trÃ¹ng VM / CSS / JS / @Bean (SSOT runtime).
  *
- * Chính sách:
- * - CSS platform → common.bundle.css (HTML / import map)
- * - CSS màn → inject <link> một lần theo path
- * - JS chunk → chia sẻ Promise dynamic import theo URL (parse một lần)
- * - VM (SFC) → cache Component (dev/prod); HMR dispose xóa cache
- * - @Bean → bỏ qua import *.vm.ts nếu path đã load trong session
+ * ChÃ­nh sÃ¡ch:
+ * - CSS platform â†’ common.bundle.css (HTML / import map)
+ * - CSS mÃ n â†’ inject <link> má»™t láº§n theo path
+ * - JS chunk â†’ chia sáº» Promise dynamic import theo URL (parse má»™t láº§n)
+ * - VM (SFC) â†’ cache Component (dev/prod); HMR dispose xÃ³a cache
+ * - @Bean â†’ bá» qua import *.vm.ts náº¿u path Ä‘Ã£ load trong session
  */
 import type { Component } from 'vue';
 
@@ -30,7 +30,7 @@ const loadedScriptUrls = new Set<string>();
 const screenScriptPromises = new Map<string, Promise<unknown>>();
 const loadedBeanPaths = new Set<string>();
 
-/** LRU — tránh giữ VM không giới hạn trên session dài */
+/** LRU â€” trÃ¡nh giá»¯ VM khÃ´ng giá»›i háº¡n trÃªn session dÃ i */
 const MAX_VM_CACHE = 32;
 
 function touchVmCache(key: string, component: Component): void {
@@ -47,7 +47,7 @@ function touchVmCache(key: string, component: Component): void {
     }
 }
 
-/** Chuẩn hóa URL asset — bỏ query/hash, dùng làm cache key */
+/** Chuáº©n hÃ³a URL asset â€” bá» query/hash, dÃ¹ng lÃ m cache key */
 export function normalizeScreenAssetUrl(url: string): string {
     if (!url) {
         return '';
@@ -62,7 +62,7 @@ export function normalizeScreenAssetUrl(url: string): string {
     }
 }
 
-/** Prod/modal — lấy SFC đã cache (VM vẫn recreate qua prepareModalScreenVm) */
+/** Prod/modal â€” láº¥y SFC Ä‘Ã£ cache (VM váº«n recreate qua prepareModalScreenVm) */
 export function getCachedScreenVm(viewPath: string): Component | undefined {
     return vmComponents.get(normalizeScreenPath(viewPath));
 }
@@ -71,7 +71,7 @@ export function cacheScreenVm(viewPath: string, component: Component): void {
     touchVmCache(normalizeScreenPath(viewPath), component);
 }
 
-/** CSS màn phụ — cùng URL chỉ một <link> trong DOM */
+/** CSS mÃ n phá»¥ â€” cÃ¹ng URL chá»‰ má»™t <link> trong DOM */
 export function ensureScreenStylesOnce(cssUrl: string | undefined): boolean {
     if (!cssUrl || typeof document === 'undefined') {
         return false;
@@ -94,7 +94,7 @@ export function ensureScreenStylesOnce(cssUrl: string | undefined): boolean {
     return true;
 }
 
-/** Đánh dấu script URL đã dynamic import */
+/** ÄÃ¡nh dáº¥u script URL Ä‘Ã£ dynamic import */
 export function markScreenScriptLoaded(jsUrl: string): void {
     const key = normalizeScreenAssetUrl(jsUrl);
     if (key) {
@@ -106,7 +106,7 @@ export function isScreenScriptLoaded(jsUrl: string): boolean {
     return loadedScriptUrls.has(normalizeScreenAssetUrl(jsUrl));
 }
 
-/** *.vm.ts đã evaluate — modal mở lại bỏ qua import bean */
+/** *.vm.ts Ä‘Ã£ evaluate â€” modal má»Ÿ láº¡i bá» qua import bean */
 export function markScreenBeanLoaded(viewPath: string): void {
     loadedBeanPaths.add(normalizeScreenPath(viewPath));
 }
@@ -116,8 +116,8 @@ export function isScreenBeanLoaded(viewPath: string): boolean {
 }
 
 /**
- * Chunk JS màn — chia sẻ Promise import theo URL (độc lập cache SFC).
- * Lần hai trở đi resolve ngay, không tải/parse lại.
+ * Chunk JS mÃ n â€” chia sáº» Promise import theo URL (Ä‘á»™c láº­p cache SFC).
+ * Láº§n hai trá»Ÿ Ä‘i resolve ngay, khÃ´ng táº£i/parse láº¡i.
  */
 export function getOrLoadScreenScript<T>(
     jsUrl: string,
@@ -144,7 +144,7 @@ export function getOrLoadScreenScript<T>(
     return promise;
 }
 
-/** Kiểm tra common.bundle.css đã có trong head */
+/** Kiá»ƒm tra common.bundle.css Ä‘Ã£ cÃ³ trong head */
 export function isPlatformBundleCssLoaded(): boolean {
     if (typeof document === 'undefined') {
         return false;
@@ -155,8 +155,8 @@ export function isPlatformBundleCssLoaded(): boolean {
 const MODULE_PRELOAD_ATTR = 'data-screen-asset-preload';
 
 /**
- * Prefetch JS/CSS màn — hover menu / trước soft nav (tăng tốc chuyển màn).
- * Cùng URL chỉ inject một link modulepreload.
+ * Prefetch JS/CSS mÃ n â€” hover menu / trÆ°á»›c soft nav (tÄƒng tá»‘c chuyá»ƒn mÃ n).
+ * CÃ¹ng URL chá»‰ inject má»™t link modulepreload.
  */
 export function prefetchScreenAssets(
     entry: {
@@ -190,7 +190,7 @@ export function prefetchScreenAssets(
     document.head.appendChild(link);
 }
 
-/** HMR / test — xóa toàn bộ cache runtime */
+/** HMR / test â€” xÃ³a toÃ n bá»™ cache runtime */
 export function clearScreenCache(options?: { includeBeanRegistry?: boolean }): void {
     vmComponents.clear();
     loadedStyleUrls.clear();

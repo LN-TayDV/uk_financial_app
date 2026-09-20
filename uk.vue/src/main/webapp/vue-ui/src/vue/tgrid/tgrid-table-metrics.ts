@@ -1,5 +1,5 @@
 /**
- * Đo cột table TGrid  Eheader/body phải khớp colgroup + biên cột.
+ * Äo cá»™t table TGrid â€Eheader/body pháº£i khá»›p colgroup + biÃªn cá»™t.
  */
 export function parsePixelWidth(raw: string | null | undefined): number | null {
     if (!raw) return null;
@@ -38,7 +38,7 @@ function firstHeaderRow(table: HTMLTableElement): HTMLTableRowElement | null {
     return table.querySelector('tbody tr') as HTMLTableRowElement | null;
 }
 
-/** Biên trái/phải từng cột (px) so với mép trái table */
+/** BiÃªn trÃ¡i/pháº£i tá»«ng cá»™t (px) so vá»›i mÃ©p trÃ¡i table */
 export function readColumnBoundariesPx(
     table: HTMLTableElement,
     row: HTMLTableRowElement | null,
@@ -144,7 +144,7 @@ export function assertHeaderBodyAligned(
     return report;
 }
 
-/** từng cột  Eheader td.offsetWidth phải khớp body (icon filter không được đẩy rộng td) */
+/** tá»«ng cá»™t â€Eheader td.offsetWidth pháº£i khá»›p body (icon filter khÃ´ng Ä‘Æ°á»£c Ä‘áº©y rá»™ng td) */
 export function assertHeaderBodyCellWidthsMatch(
     headerTable: HTMLTableElement,
     bodyTable: HTMLTableElement,

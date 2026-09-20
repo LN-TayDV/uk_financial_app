@@ -1,11 +1,11 @@
 /**
- * Loader VM màn hình — dev (Vite) và prod (manifest chunk).
+ * Loader VM mÃ n hÃ¬nh â€” dev (Vite) vÃ  prod (manifest chunk).
  *
- * Cache SFC (Component) ≠ cache VM instance:
- * modal registerOnly luôn prepareModalScreenVm trước render dù SFC đã cache.
+ * Cache SFC (Component) â‰  cache VM instance:
+ * modal registerOnly luÃ´n prepareModalScreenVm trÆ°á»›c render dÃ¹ SFC Ä‘Ã£ cache.
  *
- * Prebuilt common.bundle có import.meta.env.DEV=false — khi chạy qua Vite gateway
- * (`register-vite-dev-screen-loader.ts`) phải dùng hub loader, không đi loadProdScreenView.
+ * Prebuilt common.bundle cÃ³ import.meta.env.DEV=false â€” khi cháº¡y qua Vite gateway
+ * (`register-vite-dev-screen-loader.ts`) pháº£i dÃ¹ng hub loader, khÃ´ng Ä‘i loadProdScreenView.
  */
 import type { Component } from 'vue';
 import {
@@ -32,21 +32,21 @@ if (isDev && import.meta.hot) {
 }
 
 /**
- * Prod — load chunk từ screen-asset-manifest.json.
- * Chỉ cho màn phụ `registerOnly` (modal-entry export index.vue, không mountBean).
- * Màn chính dùng soft-nav → import chunk tự mountBean; không đi qua API này.
+ * Prod â€” load chunk tá»« screen-asset-manifest.json.
+ * Chá»‰ cho mÃ n phá»¥ `registerOnly` (modal-entry export index.vue, khÃ´ng mountBean).
+ * MÃ n chÃ­nh dÃ¹ng soft-nav â†’ import chunk tá»± mountBean; khÃ´ng Ä‘i qua API nÃ y.
  */
 async function loadProdScreenView(viewPath: string): Promise<Component> {
     const normalized = normalizeScreenPath(viewPath);
     const entry = await getScreenAssetEntry(normalized);
     if (!entry) {
         throw new Error(
-            `[ntsModal] No manifest entry for "${normalized}" — run: npm run uk -- sync && npm run build -- <module>`,
+            `[ntsModal] No manifest entry for "${normalized}" â€” run: npm run uk -- sync && npm run build -- <module>`,
         );
     }
     if (!entry.registerOnly) {
         throw new Error(
-            `[ntsModal] "${normalized}" is a main screen (registerOnly: false) — use navigateToScreenId / soft-nav, not ntsModal`,
+            `[ntsModal] "${normalized}" is a main screen (registerOnly: false) â€” use navigateToScreenId / soft-nav, not ntsModal`,
         );
     }
 
@@ -65,7 +65,7 @@ async function loadProdScreenView(viewPath: string): Promise<Component> {
     return component;
 }
 
-/** Vite hub / import.meta.env.DEV — load index.vue via codegen loaders */
+/** Vite hub / import.meta.env.DEV â€” load index.vue via codegen loaders */
 async function loadDevOrHubScreenView(viewPath: string): Promise<Component> {
     if (isDev) {
         const { loadDevScreenView } = await import('./load-screen-vm.dev');
@@ -74,17 +74,17 @@ async function loadDevOrHubScreenView(viewPath: string): Promise<Component> {
     const injected = getInjectedDevScreenLoader();
     if (!injected) {
         throw new Error(
-            `[ntsModal] Vite screen hub active but loader missing — ensure register-vite-dev-screen-loader.ts runs before *.vm.ts`,
+            `[ntsModal] Vite screen hub active but loader missing â€” ensure register-vite-dev-screen-loader.ts runs before *.vm.ts`,
         );
     }
     return injected(viewPath);
 }
 
 /**
- * Dynamic load index.vue — dev và prod dùng chung cache SFC.
+ * Dynamic load index.vue â€” dev vÃ  prod dÃ¹ng chung cache SFC.
  *
- * [1] Cache hit → prepareModalScreenVm (VM mới) → trả Component cũ
- * [2] Cache miss → load dev/hub/prod → cache → trả Component
+ * [1] Cache hit â†’ prepareModalScreenVm (VM má»›i) â†’ tráº£ Component cÅ©
+ * [2] Cache miss â†’ load dev/hub/prod â†’ cache â†’ tráº£ Component
  */
 export async function loadScreenVm(viewPath: string): Promise<Component> {
     const cacheKey = normalizeScreenPath(viewPath);
@@ -99,7 +99,7 @@ export async function loadScreenVm(viewPath: string): Promise<Component> {
         isDev || isViteScreenHub()
             ? await loadDevOrHubScreenView(viewPath)
             : await loadProdScreenView(viewPath);
-    // Hub loader may skip prepare — safe no-op for main screens (registerOnly only)
+    // Hub loader may skip prepare â€” safe no-op for main screens (registerOnly only)
     prepareModalScreenVm(cacheKey);
     cacheScreenVm(cacheKey, component);
     return component;

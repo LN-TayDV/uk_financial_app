@@ -44,18 +44,18 @@ describe('getCharTypeByType', () => {
         const ct = getCharTypeByType('AlphaNumeric');
         assert.equal(ct.viewName, viLocale.constraint.alphaNumeric);
         assert.equal(ct.validate('ABC').isValid, true);
-        assert.equal(ct.validate('あ').isValid, false);
+        assert.equal(ct.validate('ã‚').isValid, false);
     });
 
-    it('Any — cho phép mọi ký tự', () => {
-        assert.equal(getCharTypeByType('Any').validate('あい').isValid, true);
+    it('Any â€” cho phÃ©p má»i kÃ½ tá»±', () => {
+        assert.equal(getCharTypeByType('Any').validate('ã‚ã„').isValid, true);
     });
 });
 
 describe('getCharType', () => {
     beforeEach(() => resetViewContext());
 
-    it('constraint — giải CharType', () => {
+    it('constraint â€” giáº£i CharType', () => {
         writeConstraint('CODE1', {itemCode: 'CODE1', charType: 'Numeric'});
         const ct = getCharType('CODE1');
         assert.equal(ct?.viewName, viLocale.constraint.numeric);
@@ -63,37 +63,37 @@ describe('getCharType', () => {
 });
 
 describe('char-validators', () => {
-    it('anyChar — luôn hợp lệ', () => {
-        assert.equal(anyChar('あい').probe, true);
+    it('anyChar â€” luÃ´n há»£p lá»‡', () => {
+        assert.equal(anyChar('ã‚ã„').probe, true);
         assert.equal(anyChar('').probe, true);
     });
 
-    it('allHalfNumeric — chỉ chữ số nửa width', () => {
+    it('allHalfNumeric â€” chá»‰ chá»¯ sá»‘ ná»­a width', () => {
         assert.equal(allHalfNumeric('123').probe, true);
         assert.equal(allHalfNumeric('12a').probe, false);
     });
 
     it('allHalfAlphanumeric', () => {
         assert.equal(allHalfAlphanumeric('Abc09').probe, true);
-        assert.equal(allHalfAlphanumeric('あ').probe, false);
+        assert.equal(allHalfAlphanumeric('ã‚').probe, false);
     });
 
-    it('allHalf — đếm half-width', () => {
+    it('allHalf â€” Ä‘áº¿m half-width', () => {
         assert.equal(allHalf('abc').probe, true);
-        assert.equal(allHalf('あ').probe, false);
+        assert.equal(allHalf('ã‚').probe, false);
     });
 
-    it('workplaceCode — mã 1–10 ký tự', () => {
+    it('workplaceCode â€” mÃ£ 1â€“10 kÃ½ tá»±', () => {
         assert.equal(workplaceCode('A1_b').probe, true);
         assert.equal(workplaceCode('').probe, false);
     });
 });
 
 describe('countHalf', () => {
-    it('nửa chiều = 1, toàn chiều = 2', () => {
+    it('ná»­a chiá»u = 1, toÃ n chiá»u = 2', () => {
         assert.equal(countHalf('abc'), 3);
-        assert.equal(countHalf('あ'), 2);
-        assert.equal(countHalf('aあ'), 3);
+        assert.equal(countHalf('ã‚'), 2);
+        assert.equal(countHalf('aã‚'), 3);
     });
 
     it('isNullOrEmpty', () => {
@@ -103,40 +103,40 @@ describe('countHalf', () => {
 });
 
 describe('kana conversion', () => {
-    it('hiragana → katakana', () => {
-        assert.equal(hiraganaToKatakana('あい'), 'アイ');
+    it('hiragana â†’ katakana', () => {
+        assert.equal(hiraganaToKatakana('ã‚ã„'), 'ã‚¢ã‚¤');
     });
 
-    it('katakana → hiragana', () => {
-        assert.equal(katakanaToHiragana('アイ'), 'あい');
+    it('katakana â†’ hiragana', () => {
+        assert.equal(katakanaToHiragana('ã‚¢ã‚¤'), 'ã‚ã„');
     });
 
-    it('full-width → nửa chiều', () => {
-        assert.equal(toOneByteAlphaNumberic('ＡＢ'), 'AB');
+    it('full-width â†’ ná»­a chiá»u', () => {
+        assert.equal(toOneByteAlphaNumberic('ï¼¡ï¼¢'), 'AB');
     });
 
-    it('nửa chiều → full-width', () => {
-        assert.equal(toTwoByteAlphaNumberic('AB'), 'ＡＢ');
+    it('ná»­a chiá»u â†’ full-width', () => {
+        assert.equal(toTwoByteAlphaNumberic('AB'), 'ï¼¡ï¼¢');
     });
 });
 
 describe('limitText', () => {
-    it('cắt theo độ rộng half-width', () => {
+    it('cáº¯t theo Ä‘á»™ rá»™ng half-width', () => {
         assert.equal(limitText('abcdef', 3), 'abc');
     });
 
-    it('ký tự full-width đếm 2', () => {
-        assert.equal(limitText('あい', 3), 'あ');
-        assert.equal(limitText('あい', 4), 'あい');
+    it('kÃ½ tá»± full-width Ä‘áº¿m 2', () => {
+        assert.equal(limitText('ã‚ã„', 3), 'ã‚');
+        assert.equal(limitText('ã‚ã„', 4), 'ã‚ã„');
     });
 });
 
 describe('padStart / padEnd', () => {
-    it('pad trái', () => {
+    it('pad trÃ¡i', () => {
         assert.equal(padStart('1', '0', 3), '001');
     });
 
-    it('pad phải', () => {
+    it('pad pháº£i', () => {
         assert.equal(padEnd('a', ' ', 4), 'a   ');
     });
 });

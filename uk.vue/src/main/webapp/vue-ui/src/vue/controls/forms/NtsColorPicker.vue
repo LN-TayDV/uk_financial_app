@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 /**
- * colorpicker-ko.ext / ntsColorPicker  Espectrum.js
+ * colorpicker-ko.ext / ntsColorPicker â€Espectrum.js
  */
 import {ref, toRef} from 'vue';
 import {useNtsColorPicker} from './colorpicker/useNtsColorPicker';

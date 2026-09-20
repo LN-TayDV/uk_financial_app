@@ -98,9 +98,9 @@ module nts.uk.ui.koExtentions {
             let $prevButton, $nextButton;
             if (jumpButtonsDisplay) {
                 $prevButton = $("<button/>").addClass("ntsDateNextButton ntsButton ntsDatePickerButton ntsDatePicker_Component auto-height")
-                    .text("＜").css("margin-right", "3px").attr("tabIndex", tabIndex);
+                    .text("ï¼œ").css("margin-right", "3px").attr("tabIndex", tabIndex);
                 $nextButton = $("<button/>").addClass("ntsDatePrevButton ntsButton ntsDatePickerButton ntsDatePicker_Component auto-height")
-                    .text("＞").css("margin-left", "3px").attr("tabIndex", tabIndex);
+                    .text("ï¼ž").css("margin-left", "3px").attr("tabIndex", tabIndex);
                 $input.before($prevButton).after($nextButton);
             }
             if (data.dateFormat === "YYYY") {
@@ -110,7 +110,7 @@ module nts.uk.ui.koExtentions {
                         "line-height": "35px",
                         "right": jumpButtonsDisplay ? "40px" : "5px"
                     });
-                let labelText = fiscalYear ? "年度" : "年";
+                let labelText = fiscalYear ? "å¹´åº¦" : "å¹´";
                 $yearType.text(labelText);
                 container.append($yearType);
             }
@@ -130,7 +130,7 @@ module nts.uk.ui.koExtentions {
                 endDate: endDate,
                 autoHide: autoHide,
                 weekStart: 0,
-                zIndex:　11000
+                zIndex:ã€€11000
             }).data("dateNormalizer", DatePickerNormalizer.getInstance($input, $prevButton, $nextButton, clickTimeButtons, funcChangeYearOnTooltip).setCssRanger(data.cssRanger)
                                 .fiscalMonthsMode(data.fiscalMonthsMode)
                                 .setDefaultCss(data.defaultClass || ""));
@@ -188,7 +188,7 @@ module nts.uk.ui.koExtentions {
                             let date = new Date(dateFormatValue.replace(/-/g, "/"));
                             if (isNaN(date)) {
                                 if (valueFormat === "YYYY/MM" || valueFormat === "YYYYMM") {
-                                    date = new Date(dateFormatValue.replace(/\//g, "-") + "-02");   // 1日だとタイムゾーンによっては前月扱いになってしまうため
+                                    date = new Date(dateFormatValue.replace(/\//g, "-") + "-02");   // 1æ—¥ã ã¨ã‚¿ã‚¤ãƒ ã‚¾ãƒ¼ãƒ³ã«ã‚ˆã£ã¦ã¯å‰æœˆæ‰±ã„ã«ãªã£ã¦ã—ã¾ã†ãŸã‚
                                 } else {
                                     date = new Date(dateFormatValue.replace(/\//g, "-"));
                                 }
@@ -364,7 +364,7 @@ module nts.uk.ui.koExtentions {
                     let date = new Date(dateFormatValue.replace(/-/g, "/"));
                     if (isNaN(date)) {
                         if (valueFormat === "YYYY/MM" || valueFormat === "YYYYMM") {
-                            date = new Date(dateFormatValue.replace(/\//g, "-") + "-02");   // 1日だとタイムゾーンによっては前月扱いになってしまうため
+                            date = new Date(dateFormatValue.replace(/\//g, "-") + "-02");   // 1æ—¥ã ã¨ã‚¿ã‚¤ãƒ ã‚¾ãƒ¼ãƒ³ã«ã‚ˆã£ã¦ã¯å‰æœˆæ‰±ã„ã«ãªã£ã¦ã—ã¾ã†ãŸã‚
                         }
                         else {
                             date = new Date(dateFormatValue.replace(/\//g, "-"));
@@ -474,9 +474,9 @@ module nts.uk.ui.koExtentions {
         YEAR: string = "year";
         MONTH: string = "month";
         DAY: string = "day";
-        YEAR_TEXT: string = "年";
-        MONTH_TEXT: string = "月";
-        PERIOD_TEXT: string = "度";
+        YEAR_TEXT: string = "å¹´";
+        MONTH_TEXT: string = "æœˆ";
+        PERIOD_TEXT: string = "åº¦";
         structure = { 0: this.YEARS, 1: this.MONTHS, 2: this.DAYS };
         EVENT_SHOW: string = "show." + this.NAMESPACE;
         EVENT_KEYUP: string = "keyup." + this.NAMESPACE;

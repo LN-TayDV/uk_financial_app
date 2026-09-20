@@ -39,7 +39,7 @@ describe('exposeOnTabPanel', () => {
         document.body.innerHTML = '';
     });
 
-    it('tab ẩn  Edispatch change-tab', () => {
+    it('tab áº©n â€Edispatch change-tab', () => {
         const input = document.createElement('input');
         const panel = document.createElement('div');
         panel.id = 'tab-panel-1';
@@ -86,7 +86,7 @@ describe('focusErrorControl', () => {
         assert.equal(focused, input);
     });
 
-    it('focusGridCellError  Ewrapper 冁E�E nts-t-grid へ dispatch', () => {
+    it('focusGridCellError â€Ewrapper å†EE nts-t-grid ã¸ dispatch', () => {
         const wrap = document.createElement('div');
         const grid = document.createElement('div');
         grid.className = 'nts-tgrid';

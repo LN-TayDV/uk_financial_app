@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 /**
- * sortable-ko-ext ntsSortable  Edata-bind="ntsSortable: { data, isEnabled, beforeMove, ... }"
+ * sortable-ko-ext ntsSortable â€Edata-bind="ntsSortable: { data, isEnabled, beforeMove, ... }"
  */
 import {computed, nextTick, onMounted, onUnmounted, ref, unref, watch} from 'vue';
 import {attachNtsSortable, resolveSortableList} from '../../sortable/nts-sortable-engine';
@@ -9,7 +9,7 @@ import type {NtsSortableBindingValue} from '../../sortable/types';
 defineOptions({name: 'NtsSortable'});
 
 const props = defineProps<{
-    /** Toàn bềEdata-bind="ntsSortable: options" */
+    /** ToÃ n bá»Edata-bind="ntsSortable: options" */
     options?: NtsSortableBindingValue;
 }>();
 

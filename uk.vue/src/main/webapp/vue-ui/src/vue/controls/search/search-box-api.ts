@@ -1,5 +1,5 @@
 /**
- * API ô tìm kiếm — port searchbox-jquery-ext (init, nextSearch, clearFilter)
+ * API Ã´ tÃ¬m kiáº¿m â€” port searchbox-jquery-ext (init, nextSearch, clearFilter)
  */
 import type {Ref} from 'vue';
 import {viLocale} from '@/locale/vi';
@@ -86,7 +86,7 @@ export function createSearchBoxController(
         return result.selectItems.map((row) => row[primaryKey]);
     }
 
-    /** KO update — merge item mới vào nguồn khi đang lọc */
+    /** KO update â€” merge item má»›i vÃ o nguá»“n khi Ä‘ang lá»c */
     function syncItemsUpdate(options: SearchBoxInitOptions): void {
         if (!options.targetKey || !options.fields?.length) return;
         if (!searchPub) rebuildSearchPub(options);

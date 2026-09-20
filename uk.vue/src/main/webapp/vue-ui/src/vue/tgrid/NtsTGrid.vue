@@ -34,7 +34,7 @@ const grid = useTGrid(optionsRef, rootRef);
 
 const headerHeightPx = computed(() => parseSizePx(props.options.headerHeight, getDefaultHeaderHeight()));
 const sumRowHeight = getDefaultSumHeight();
-/** summary �s ? template �p computed�i�Z���ҏW����m���ɍĕ`��j */
+/** summary ï¿½s ? template ï¿½p computedï¿½iï¿½Zï¿½ï¿½ï¿½ÒWï¿½ï¿½ï¿½ï¿½mï¿½ï¿½ï¿½ÉÄ•`ï¿½ï¿½j */
 const summaryValues = computed(() => grid.summaryValues.value);
 
 const autoFit = useTGridAutoFit(

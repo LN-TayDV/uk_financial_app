@@ -36,7 +36,7 @@ describe('TGridFilterPopup compact rows (DOM)', () => {
         resetHappyDomBody();
     });
 
-    it('sort / advanced / clear / search  Eheight ≤ 32px (~30px target)', async () => {
+    it('sort / advanced / clear / search â€Eheight â‰¤ 32px (~30px target)', async () => {
         const options = createTGridOptions({
             primaryKey: 'id',
             gridId: 'filter-compact-test',
@@ -88,6 +88,6 @@ describe('TGridFilterPopup compact rows (DOM)', () => {
         assert.ok(rowHeight(search) <= MAX_ROW_PX, `search height ${rowHeight(search)}px`);
 
         const labelSpan = popup!.querySelector('.filter-item .mgrid-filter-item-text');
-        assert.ok(labelSpan, 'filter label span  Epadding-left 26px via tgrid.scss');
+        assert.ok(labelSpan, 'filter label span â€Epadding-left 26px via tgrid.scss');
     });
 });

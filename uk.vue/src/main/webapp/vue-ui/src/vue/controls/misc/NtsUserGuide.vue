@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 /**
- * Hướng dẫn thao tác  Etriển khai Vue (tương đương userguide-jquery-ext)
+ * HÆ°á»›ng dáº«n thao tÃ¡c â€Etriá»ƒn khai Vue (tÆ°Æ¡ng Ä‘Æ°Æ¡ng userguide-jquery-ext)
  */
 import {computed, onBeforeUnmount, onMounted, ref} from 'vue';
 

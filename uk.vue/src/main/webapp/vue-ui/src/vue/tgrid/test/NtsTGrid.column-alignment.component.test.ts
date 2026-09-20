@@ -13,7 +13,7 @@ import {
 } from '../tgrid-table-metrics';
 import {resetHappyDomBody} from './happy-dom-env';
 
-/** Catalog-like columns  Efixed code + free pane with filter columns */
+/** Catalog-like columns â€Efixed code + free pane with filter columns */
 const catalogLikeColumns = [
     {key: 'code', headerText: 'Code', width: 80},
     {key: 'name', headerText: 'Name', width: 96},
@@ -139,7 +139,7 @@ describe('NtsTGrid column alignment (DOM)', () => {
         resetHappyDomBody();
     });
 
-    it('fixed + free  Eheader/body colgroup và biên cột khớp', async () => {
+    it('fixed + free â€Eheader/body colgroup vÃ  biÃªn cá»™t khá»›p', async () => {
         const options = createTGridOptions({
             primaryKey: 'id',
             gridId: 'dom-align-test',
@@ -190,7 +190,7 @@ describe('NtsTGrid column alignment (DOM)', () => {
         assert.ok(mfilterHeaders.length >= 3, 'expected filter header cells');
         for (const td of mfilterHeaders) {
             const style = window.getComputedStyle(td as HTMLElement);
-            assert.equal(style.paddingRight, style.paddingLeft, 'mfilter td padding phải đối xứng');
+            assert.equal(style.paddingRight, style.paddingLeft, 'mfilter td padding pháº£i Ä‘á»‘i xá»©ng');
         }
 
         const expectedFreeTotal = catalogLikeColumns.slice(1).reduce((s, c) => s + (c.width as number), 0);

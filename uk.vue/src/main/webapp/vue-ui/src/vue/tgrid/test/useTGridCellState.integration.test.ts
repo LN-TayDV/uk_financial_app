@@ -6,14 +6,14 @@ import {useTGridCellState} from '../composables/useTGridCellState';
 import {createOptionsRef, mountGridStack} from './integration-harness';
 
 describe('useTGridCellState integration', () => {
-    it('setState Lock  — isCellLocked', () => {
+    it('setState Lock  â€” isCellLocked', () => {
         const {ds} = mountGridStack();
         const state = useTGridCellState(ds);
         state.setState('1', 'name', [CELL_COLOR.Lock]);
         assert.equal(state.isCellLocked('1', 'name'), true);
     });
 
-    it('setState Disable  — sync with dataSource disable', () => {
+    it('setState Disable  â€” sync with dataSource disable', () => {
         const {ds} = mountGridStack();
         const state = useTGridCellState(ds);
         state.setState('2', 'amount', [CELL_COLOR.Disable]);
@@ -21,7 +21,7 @@ describe('useTGridCellState integration', () => {
         assert.equal(ds.isCellDisabled('2', 'amount'), true);
     });
 
-    it('applyInitialCellStyles  — CellStyles feature', () => {
+    it('applyInitialCellStyles  â€” CellStyles feature', () => {
         const optionsRef = createOptionsRef({
             features: [
                 {
@@ -36,7 +36,7 @@ describe('useTGridCellState integration', () => {
         assert.deepEqual(state.getCellStateClasses('1', 'name'), [CELL_COLOR.Alarm]);
     });
 
-    it('clearState  — clear Disable state', () => {
+    it('clearState  â€” clear Disable state', () => {
         const {ds} = mountGridStack();
         const state = useTGridCellState(ds);
         state.setState('1', 'name', [CELL_COLOR.Disable]);

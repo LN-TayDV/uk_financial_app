@@ -57,13 +57,13 @@ const props = withDefaults(
 
         width?: number | string;
 
-        /** KO rows ? chi?u cao = rows �~ 30 + header 30 */
+        /** KO rows ? chi?u cao = rows ï¿½~ 30 + header 30 */
 
         rows?: number;
 
         initialExpandDepth?: number;
 
-        /** �ȗ��Z�� hover tooltip */
+        /** ï¿½È—ï¿½ï¿½Zï¿½ï¿½ hover tooltip */
         enableTooltip?: boolean;
 
     }>(),
@@ -291,7 +291,7 @@ const treeGridHeight = computed(() =>
     }),
 );
 
-/** �� ? TreeGrid / igTree ���ʁilength �~ 15 + pad�j */
+/** ï¿½ï¿½ ? TreeGrid / igTree ï¿½ï¿½ï¿½Êilength ï¿½~ 15 + padï¿½j */
 const treeColContentLength = (col: TreeGridColumn, colIndex: number): number => {
     if (col.length != null && col.length > 0) {
         return col.length;
@@ -308,7 +308,7 @@ const treeColContentLength = (col: TreeGridColumn, colIndex: number): number => 
     return computeTreeColumnContentLength(rows, headerText);
 };
 
-/** �񕝁i�R���e���c�̂݁j? �X�N���[���]���͊O�g���ɉ��Z */
+/** ï¿½ñ•iï¿½Rï¿½ï¿½ï¿½eï¿½ï¿½ï¿½cï¿½Ì‚Ýj? ï¿½Xï¿½Nï¿½ï¿½ï¿½[ï¿½ï¿½ï¿½]ï¿½ï¿½ï¿½ÍŠOï¿½gï¿½ï¿½ï¿½É‰ï¿½ï¿½Z */
 const treeColContentWidthPx = (col: TreeGridColumn, colIndex: number): number => {
     if (isCheckboxColumn(col)) {
         return typeof col.width === 'number' ? col.width : 60;
@@ -321,7 +321,7 @@ const treeColContentWidthPx = (col: TreeGridColumn, colIndex: number): number =>
     return treeColumnWidthFromLength(len, false);
 };
 
-/** �񕝍��v�i�R���e���c�̂݁j? props.width �ł��� px �͈ێ� */
+/** ï¿½ñ•ï¿½ï¿½vï¿½iï¿½Rï¿½ï¿½ï¿½eï¿½ï¿½ï¿½cï¿½Ì‚Ýj? props.width ï¿½Å‚ï¿½ï¿½ï¿½ px ï¿½ÍˆÛŽï¿½ */
 const gridColumnsWidthPx = computed((): number | null => {
     let w = 0;
     cols.value.forEach((col, i) => {
@@ -337,7 +337,7 @@ const parseShellWidthProp = (width: number | string | undefined): number | undef
     return Number.isFinite(n) && n > 0 ? n : undefined;
 };
 
-/** �O�g�� ? ���� width �D��A�Ȃ���Η񍇌v�{�X�N���[���K�^�[ */
+/** ï¿½Oï¿½gï¿½ï¿½ ? ï¿½ï¿½ï¿½ï¿½ width ï¿½Dï¿½ï¿½Aï¿½È‚ï¿½ï¿½ï¿½Î—ñ‡Œvï¿½{ï¿½Xï¿½Nï¿½ï¿½ï¿½[ï¿½ï¿½ï¿½Kï¿½^ï¿½[ */
 const shellContentWidthPx = computed((): number | null => {
     const explicit = parseShellWidthProp(props.width);
     if (explicit != null) return explicit;
@@ -360,7 +360,7 @@ const treeColWidthStyle = (col: TreeGridColumn, colIndex: number) => {
     return {width: `${treeColContentWidthPx(col, colIndex)}px`};
 };
 
-/** �e�[�u���� ? % �ł͂Ȃ� px �Œ�i�e card �֐L�тȂ��j */
+/** ï¿½eï¿½[ï¿½uï¿½ï¿½ï¿½ï¿½ ? % ï¿½Å‚Í‚È‚ï¿½ px ï¿½Å’ï¿½iï¿½e card ï¿½ÖLï¿½Ñ‚È‚ï¿½ï¿½j */
 const gridTableStyle = computed((): Record<string, string> => {
     const w = gridColumnsWidthPx.value;
     if (w == null) return {};
@@ -368,7 +368,7 @@ const gridTableStyle = computed((): Record<string, string> => {
     return {width: px, minWidth: px, maxWidth: px};
 });
 
-/** �w�b�_�[�e�[�u�� ? �񕝂̂݁i�K�^�[�� ::after�j */
+/** ï¿½wï¿½bï¿½_ï¿½[ï¿½eï¿½[ï¿½uï¿½ï¿½ ? ï¿½ñ•‚Ì‚Ýiï¿½Kï¿½^ï¿½[ï¿½ï¿½ ::afterï¿½j */
 const headerTableStyle = computed((): Record<string, string> => {
     return gridTableStyle.value;
 });
@@ -390,20 +390,20 @@ const shellStyle = computed(() => {
         const columnsPx = `${gridColumnsWidthPx.value}px`;
         Object.assign(style, resolveGttShellWidthStyle(shellContentWidthPx.value));
         style.flex = '0 0 auto';
-        /* SCSS �� % ���� px �ɒu�� ? �e card �֐L�тȂ� */
+        /* SCSS ï¿½ï¿½ % ï¿½ï¿½ï¿½ï¿½ px ï¿½É’uï¿½ï¿½ ? ï¿½e card ï¿½ÖLï¿½Ñ‚È‚ï¿½ */
         style['--gtt-treegrid-shell-width'] = shellPx;
         style['--gtt-treegrid-columns-width'] = columnsPx;
     }
     const h = treeGridHeight.value;
     if (h != null) {
         style.height = `${h}px`;
-        /* �O�g�̓X�N���[�����Ȃ� ? �X�N���[���o�[�̓f�[�^�̈�̂� */
+        /* ï¿½Oï¿½gï¿½ÍƒXï¿½Nï¿½ï¿½ï¿½[ï¿½ï¿½ï¿½ï¿½ï¿½È‚ï¿½ ? ï¿½Xï¿½Nï¿½ï¿½ï¿½[ï¿½ï¿½ï¿½oï¿½[ï¿½Íƒfï¿½[ï¿½^ï¿½Ìˆï¿½Ì‚ï¿½ */
         style.overflow = 'hidden';
     }
     return style;
 });
 
-/** �w�b�_�[�Œ� ? GridList ���^�i�f�[�^�̈�ɌŒ荂���A�X�N���[���o�[�̓w�b�_�[���̂݁j */
+/** ï¿½wï¿½bï¿½_ï¿½[ï¿½Å’ï¿½ ? GridList ï¿½ï¿½ï¿½^ï¿½iï¿½fï¿½[ï¿½^ï¿½Ìˆï¿½ÉŒÅ’è‚ï¿½ï¿½ï¿½Aï¿½Xï¿½Nï¿½ï¿½ï¿½[ï¿½ï¿½ï¿½oï¿½[ï¿½Íƒwï¿½bï¿½_ï¿½[ï¿½ï¿½ï¿½Ì‚Ýj */
 const treeGridScrollStyle = computed((): Record<string, string> => {
     const total = treeGridHeight.value;
     const style: Record<string, string> = {
