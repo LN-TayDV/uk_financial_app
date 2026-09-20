@@ -3,111 +3,117 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DAT-006 — DAT-006 — Nạp lịch sử đa kỳ (bulk)</title>
+  <title>DAT-006 — Nạp lịch sử đa kỳ</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --primary: #2563eb;
-      --success: #16a34a;
-      --danger: #dc2626;
-      --warning: #d97706;
-      --bg: #f8fafc;
-      --card-bg: #ffffff;
-      --border: #e2e8f0;
-      --text: #1e293b;
-      --text-light: #64748b;
-    }
+    :root { --primary: #2563eb; --success: #16a34a; --success-bg: #dcfce7; --danger: #dc2626; --danger-bg: #fee2e2; --warning: #d97706; --warning-bg: #fef3c7; --bg: #f8fafc; --card-bg: #ffffff; --border: #e2e8f0; --text: #1e293b; --text-light: #64748b; }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
     .container { max-width: 1400px; margin: 0 auto; padding: 24px; }
-    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
-    .header__title { font-size: 22px; font-weight: 700; }
-    .header__meta { font-size: 13px; color: var(--text-light); margin-top: 4px; }
-    .btn { padding: 10px 20px; border-radius: 8px; font-weight: 500; cursor: pointer; border: none; font-size: 14px; transition: all 0.2s; }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
+    .header__title { font-size: 24px; font-weight: 700; }
+    .card { background: var(--card-bg); border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); overflow: hidden; margin-bottom: 20px; padding: 20px; }
+    .card__title { font-size: 16px; font-weight: 600; margin-bottom: 16px; }
+    .form-row { display: flex; gap: 16px; align-items: center; margin-bottom: 16px; flex-wrap: wrap; }
+    .form-group { display: flex; align-items: center; gap: 8px; }
+    .form-label { font-size: 14px; color: var(--text-light); }
+    .radio-group { display: flex; gap: 16px; }
+    .radio-item { display: flex; align-items: center; gap: 6px; font-size: 14px; }
+    .data-table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+    .data-table th, .data-table td { padding: 10px 12px; border: 1px solid var(--border); text-align: center; font-size: 13px; }
+    .data-table th { background: #f8fafc; font-weight: 500; }
+    .data-table td:first-child { text-align: left; }
+    .status-ok { background: var(--success-bg); color: var(--success); }
+    .status-warning { background: var(--warning-bg); color: var(--warning); }
+    .status-error { background: var(--danger-bg); color: var(--danger); }
+    .input, .select { padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; }
+    .btn { padding: 8px 16px; border-radius: 6px; font-weight: 500; cursor: pointer; border: none; font-size: 14px; }
     .btn--primary { background: var(--primary); color: white; }
-    .btn--primary:hover { opacity: 0.9; }
     .btn--outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
-    .kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
-    .kpi-card { background: var(--card-bg); border-radius: 10px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
-    .kpi-card__label { font-size: 13px; color: var(--text-light); margin-bottom: 4px; }
-    .kpi-card__value { font-size: 22px; font-weight: 700; }
-    .kpi-card__change { font-size: 12px; margin-top: 4px; }
-    .kpi-card__change--up { color: var(--success); }
-    .kpi-card__change--down { color: var(--danger); }
-    .filters { display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
-    .filter-control { display: flex; flex-direction: column; gap: 4px; }
-    .filter-control label { font-size: 12px; color: var(--text-light); font-weight: 500; }
-    .filter-control input, .filter-control select { padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; min-width: 140px; }
-    .wire-block { background: var(--card-bg); border-radius: 10px; padding: 20px; margin-bottom: 24px; border: 1px solid var(--border); }
-    .wire-block__label { font-size: 11px; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; }
-    .wire-block__content { font-family: 'Courier New', monospace; font-size: 13px; line-height: 1.6; white-space: pre-wrap; color: var(--text); background: #f8fafc; padding: 16px; border-radius: 6px; border: 1px dashed var(--border); overflow-x: auto; }
-    .wire-block__content mark { background: #fef9c3; padding: 0 4px; border-radius: 3px; }
-    .placeholder { background: var(--card-bg); border-radius: 10px; padding: 48px; text-align: center; color: var(--text-light); border: 2px dashed var(--border); margin-bottom: 24px; }
-    .placeholder__icon { font-size: 32px; margin-bottom: 8px; }
-    .placeholder__title { font-size: 16px; font-weight: 600; margin-bottom: 4px; color: var(--text); }
-    .placeholder__desc { font-size: 13px; }
-    .status { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; padding: 4px 12px; border-radius: 20px; }
-    .status--draft { background: #fef3c7; color: #92400e; }
-    .status--ready { background: #dcfce7; color: #166534; }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="header">
-      <div>
-        <div class="header__title">DAT-006</div>
-        <div class="header__meta">DAT-006 — Nạp lịch sử đa kỳ (bulk)</div>
+      <h1 class="header__title">Nạp lịch sử đa kỳ</h1>
+    </div>
+
+    <div class="card">
+      <h2 class="card__title">Nguồn dữ liệu</h2>
+      <div class="form-row">
+        <div class="form-group">
+          <span class="form-label">Nguồn:</span>
+          <select class="select">
+            <option>File Excel đa sheet</option>
+            <option>JSON periods[]</option>
+            <option>API kéo dải</option>
+          </select>
+        </div>
       </div>
-      <div style="display:flex;align-items:center;gap:12px;">
-        <span class="status status--draft">Draft</span>
-        <button class="btn btn--outline">Xuất Excel</button>
-        <button class="btn btn--primary">Làm mới</button>
+      <div class="form-row">
+        <span class="form-label">Grain đích:</span>
+        <div class="radio-group">
+          <label class="radio-item"><input type="radio" name="grain"> M</label>
+          <label class="radio-item"><input type="radio" name="grain" checked> Q</label>
+          <label class="radio-item"><input type="radio" name="grain"> Y</label>
+        </div>
+      </div>
+      <div class="form-row">
+        <span class="form-label">Dải spine:</span>
+        <input type="text" class="input" value="2021-Q1 → 2026-Q2" style="min-width: 200px;">
+      </div>
+      <div class="form-row">
+        <button class="btn btn--outline">Tải mẫu đa kỳ</button>
+        <button class="btn btn--outline">Upload</button>
+        <button class="btn btn--primary">Preview</button>
       </div>
     </div>
 
-    <div class="wire-block">
-      <div class="wire-block__label">Wire — SPEC §4</div>
-      <div class="wire-block__content">-- Nguồn: <mark>File Excel đa sheet / JSON periods[</mark> / API kéo dải] --------------------
-- Grain đích: ( ) M (•) Q ( ) Y   Dải spine: 2021-Q1 → 2026-Q2                     -
-- <mark>Tải mẫu đa kỳ</mark> <mark>Upload</mark> <mark>Preview ma trận kỳ×field</mark>                              -
--- Kết quả preview ----------------------------------------------------------------┤
-- Kỳ      | DT | LNST | TS | VCSH | … | Validate | Trùng version?                  -
-- 2026-Q2 | ✓  | ✓    | ✓  | ✓    |   | OK       | Ghi đè nháp?                    -
-- 2026-Q1 | ✓  | ✗    | ✓  | ✓    |   | Thiếu LNST| —                              -
-- 2024-Q3 | —  | —    | —  | —    |   | Trống    | Bỏ qua / đánh dấu lỗ            -
--- <mark>Publish nháp từng kỳ đạt</mark> <mark>Publish tất cả OK</mark> <mark>Tạo lỗ kỳ trống trên spine</mark> ---┤
-------------------------------------------------------------------------------------</div>
-    </div>
-
-    <div class="placeholder">
-      <div class="placeholder__icon">🎨</div>
-      <div class="placeholder__title">HTML mẫu — thiết kế chi tiết</div>
-      <div class="placeholder__desc">Cần triển khai đầy đủ theo wire + entity/domain/i18n định nghĩa trong thư mục này</div>
-    </div>
-
-    <div class="kpi-strip">
-      <div class="kpi-card">
-        <div class="kpi-card__label">KPI 1</div>
-        <div class="kpi-card__value">—</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-card__label">KPI 2</div>
-        <div class="kpi-card__value">—</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-card__label">KPI 3</div>
-        <div class="kpi-card__value">—</div>
-      </div>
-    </div>
-
-    <div class="filters">
-      <div class="filter-control">
-        <label>Từ ngày</label>
-        <input type="date" />
-      </div>
-      <div class="filter-control">
-        <label>Đến ngày</label>
-        <input type="date" />
+    <div class="card">
+      <h2 class="card__title">Kết quả Preview</h2>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Kỳ</th>
+            <th>DT</th>
+            <th>LNST</th>
+            <th>TS</th>
+            <th>VCSH</th>
+            <th>Validate</th>
+            <th>Trùng version</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>2026-Q2</td>
+            <td class="status-ok">✓</td>
+            <td class="status-ok">✓</td>
+            <td class="status-ok">✓</td>
+            <td class="status-ok">✓</td>
+            <td><span class="status-ok" style="padding: 2px 8px; border-radius: 4px;">OK</span></td>
+            <td>Ghi đè nháp?</td>
+          </tr>
+          <tr>
+            <td>2026-Q1</td>
+            <td class="status-ok">✓</td>
+            <td class="status-error">✗</td>
+            <td class="status-ok">✓</td>
+            <td class="status-ok">✓</td>
+            <td><span class="status-warning" style="padding: 2px 8px; border-radius: 4px;">Thiếu LNST</span></td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>2024-Q3</td>
+            <td colspan="4" class="status-error">Trống</td>
+            <td><span class="status-error" style="padding: 2px 8px; border-radius: 4px;">Trống</span></td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="margin-top: 16px; display: flex; gap: 12px;">
+        <button class="btn btn--outline">Publish nháp từng kỳ đạt</button>
+        <button class="btn btn--primary">Publish tất cả OK</button>
+        <button class="btn btn--outline">Tạo lỗ kỳ trống</button>
       </div>
     </div>
   </div>
