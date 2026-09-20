@@ -109,7 +109,7 @@ export class ImageEditorHelper {
     }
 }
 
-/** Bề mặt global cong khai */
+/** Bề mặt global công khai */
 export const common_ui_image_editor_helper = {
     ImageEditorHelper,
 } as const;

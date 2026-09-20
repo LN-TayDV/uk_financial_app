@@ -1,5 +1,5 @@
 /**
- * accordion-jquery-ext.ts ? port ??y ?? base.web ui/jquery-ext
+ * accordion-jquery-ext.ts — port nguyên bản base.web ui/jquery-ext
  */
 
 let patched = false;
@@ -15,7 +15,7 @@ const KEY = {
     END: 35,
 };
 
-/** M? r?ng UK ui.accordion (tabindex / keyboard) */
+/** Mở rộng UK ui.accordion (tabindex / keyboard) */
 export function patchAccordionWidget(): void {
     if (patched) return;
     if (typeof $.widget !== 'function' || !$.ui?.accordion) return;
@@ -102,7 +102,7 @@ interface AccordionWidgetInstance {
     _eventHandler: (event: KeyboardEvent) => void;
 }
 
-/** Bề mặt global cong khai */
+/** Bề mặt global công khai */
 export const common_ui_controls_layout_accordion_jquery_ext = {
     patchAccordionWidget,
 } as const;

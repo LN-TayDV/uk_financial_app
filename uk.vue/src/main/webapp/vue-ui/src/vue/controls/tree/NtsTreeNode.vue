@@ -15,7 +15,7 @@ const props = defineProps<{
     multiple?: boolean;
     enable?: boolean;
     draggable?: boolean;
-    /** Tree DnD �E????????E�� */
+    /** Tree DnD — flat text alignment */
     flatTextAlign?: boolean;
 }>();
 
@@ -83,7 +83,7 @@ const onDragOver = (e: DragEvent) => {
 </script>
 
 <template>
-    <!-- igTree DOM �Einfragistics.ui.tree.css + _treedrag.scss -->
+    <!-- igTree DOM —Einfragistics.ui.tree.css + _treedrag.scss -->
     <li
         :class="[nodeClass(), { 'row-disabled': isDisabled() }]"
         :data-node-id="String(id())"

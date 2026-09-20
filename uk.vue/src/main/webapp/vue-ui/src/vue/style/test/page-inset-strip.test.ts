@@ -1,5 +1,5 @@
 /**
- * UI-MSG-002 — Warning / ui-notification layout owned by the component,
+ * UI-MSG-002 â€” Warning / ui-notification layout owned by the component,
  * not page CSS or legacy absolute #operation-info.
  */
 import assert from 'node:assert/strict';
@@ -23,7 +23,7 @@ const frameShim = declarationsOf('vue/style/shims/frame-shim.scss');
 describe('ui-notification CSS isolation (UI-MSG-002)', () => {
     it('owns flex strip (icon | message | close); in-page has no fixed #operation-info', () => {
         assert.match(notification, /class="ui-notification nts-ui-notification"/);
-        assert.match(notification, /masterChrome \? 'operation-info'/);
+        assert.match(notification, /masterChrome được 'operation-info'/);
         assert.match(notification, /display:\s*flex/);
         assert.match(notification, /\.ui-notification__text\s*\{[\s\S]*?flex:\s*1\s+1\s+auto/);
         assert.match(notification, /\.ui-notification__close\s*\{[\s\S]*?position:\s*static/);
@@ -31,7 +31,7 @@ describe('ui-notification CSS isolation (UI-MSG-002)', () => {
         assert.doesNotMatch(notification, /id="operation-info"/);
     });
 
-    it('master chrome mixin is flex strip — not absolute icon/close', () => {
+    it('master chrome mixin is flex strip â€” not absolute icon/close', () => {
         assert.match(opInfoLayout, /@mixin ui-notification-strip-layout/);
         assert.match(opInfoLayout, /display:\s*flex/);
         assert.match(opInfoLayout, /position:\s*static/);

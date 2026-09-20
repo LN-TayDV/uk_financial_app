@@ -174,8 +174,8 @@ function openAnchoredPopup(contentEl: HTMLElement, options: PopupOpenOptions): (
 
 /**
  * Popup ??ng
- * - modal: true ï¿½Â¨ gi?a man hinh (modal)
- * - modal: false + anchor ï¿½Â¨ bam trigger (t??ng ???ng ntsPopup)
+ * - modal: true —ộ gi?a man hinh (modal)
+ * - modal: false + anchor —ộ bam trigger (t??ng ???ng ntsPopup)
  */
 export function openPopup(contentEl: HTMLElement, options: PopupOpenOptions = {}): () => void {
     const anchor = options.anchor ?? options.position?.of;
@@ -193,7 +193,7 @@ export function closeAllPopups(): void {
     });
 }
 
-/** Bề mặt global cong khai */
+/** Bề mặt global công khai */
 export const common_ui_dialog_popup_service = {
     closeAllPopups,
     destroyPopup,

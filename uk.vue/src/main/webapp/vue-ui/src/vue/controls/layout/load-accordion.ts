@@ -1,5 +1,5 @@
 /**
- * ntsAccordion ? jQuery UI accordion + lazy load m? r?ng UK
+ * ntsAccordion — jQuery UI accordion + lazy load mở rộng UK
  */
 import {ensureJQueryUi} from '@/jquery-shims/load-jquery-ui';
 import {patchAccordionWidget} from './accordion-jquery-ext';
@@ -11,7 +11,7 @@ function isAccordionReady(): boolean {
     return typeof $.fn?.accordion === 'function';
 }
 
-/** Chu?n b? jQuery UI accordion + accordion-jquery-ext 1 l?n */
+/** Chuẩn bị jQuery UI accordion + accordion-jquery-ext 1 lần */
 export function ensureAccordion(staticPrefix: string = VUE_WEB_STATIC): Promise<void> {
     if (typeof window === 'undefined') {
         return Promise.resolve();

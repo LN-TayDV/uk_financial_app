@@ -125,7 +125,7 @@ export function useNtsControlError(inputRef: Ref<any>) {
     return createNtsErrorApi(inputRef as Ref<any>);
 }
 
-/** Label kho?ng th?i gian v.v. ? cho element ntsControl không ph?i input */
+/** Label không th?i gian v.v. ? cho element ntsControl không ph?i input */
 export function useNtsElementError(elementRef: Ref<any>) {
     return createNtsErrorApi(elementRef);
 }

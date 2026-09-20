@@ -527,7 +527,7 @@ export function destroyPopupPanel(panel: HTMLElement): void {
 }
 
 
-/** Bề mặt global cong khai */
+/** Bề mặt global công khai */
 
 export const common_ui_dialog_popup_engine = {
 

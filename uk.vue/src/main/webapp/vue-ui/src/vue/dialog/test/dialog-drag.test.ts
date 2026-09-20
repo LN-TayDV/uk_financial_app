@@ -20,7 +20,7 @@ function installJQueryUiReadyWithoutDraggable(): void {
 }
 
 describe('dialog-drag', () => {
-    it('centerDialogElement ï¿½ fixed gi?a mï¿½n hï¿½nh', () => {
+    it('centerDialogElement — fixed gi?a m—n h—nh', () => {
         const dialog = document.createElement('div');
         document.body.appendChild(dialog);
         Object.defineProperty(dialog, 'offsetWidth', {value: 200});
@@ -34,7 +34,7 @@ describe('dialog-drag', () => {
         dialog.remove();
     });
 
-    it('enableDialogDrag ï¿½ titlebar kï¿½o th?', async () => {
+    it('enableDialogDrag — titlebar k—o th?', async () => {
         installJQueryUiReadyWithoutDraggable();
         const dialog = document.createElement('div');
         dialog.className = 'ui-dialog';

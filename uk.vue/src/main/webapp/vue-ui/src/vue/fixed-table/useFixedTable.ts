@@ -1,5 +1,5 @@
 /**
- * Fixed-table header shim ï¿½ mirrors fixed-table-jquery-ext.ts 1:1 layout.
+ * Fixed-table header shim — mirrors fixed-table-jquery-ext.ts 1:1 layout.
  */
 import {type ComputedRef, nextTick, onBeforeUnmount, onMounted, type Ref, watch} from 'vue';
 import {isNullOrEmpty} from '@/util/object';
@@ -9,9 +9,9 @@ export interface FixedTableOptions {
     height?: number | string;
     width?: number | string;
     autoResize?: boolean;
-    /** Ch?n b?ng click hï¿½ng (tuong duong NtsGridList) */
+    /** Ch?n b?ng click h—ng (tuong duong NtsGridList) */
     selectable?: boolean;
-    /** ï¿½?Ed?ng b?Ev-model bï¿½n ngoï¿½i */
+    /** —?Ed?ng b?Ev-model b—n ngo—i */
     selectedIndex?: number;
     onSelectionChange?: (index: number) => void;
 }
@@ -36,7 +36,7 @@ function isInteractiveTarget(target: EventTarget | null): boolean {
     );
 }
 
-/** Hï¿½ng tbody  Eg?n class DOM igGrid + ch?n b?ng click */
+/** H—ng tbody  Eg?n class DOM igGrid + ch?n b?ng click */
 function setupRowSelection(
     origin: HTMLTableElement,
     options: Pick<FixedTableOptions, 'selectable' | 'onSelectionChange' | 'selectedIndex'>,
@@ -279,7 +279,7 @@ function mountFixedTable(origin: HTMLTableElement, options: FixedTableOptions): 
     const needsVerticalScroll = () =>
         hasFixedShellHeight() && bodyContainer.scrollHeight > bodyContainer.clientHeight;
 
-    /** N?u t?ng c?t+1 trọng viewWidth thï¿½ khï¿½ng c?n scroll ngang */
+    /** N?u t?ng c?t+1 trọng viewWidth th— kh—ng c?n scroll ngang */
     const needsHorizontalScroll = () => width > viewWidth + 1;
 
     const applyBodyOverflow = () => {
@@ -429,7 +429,7 @@ export function useFixedTable(
     };
 }
 
-/** B?Em?t global cï¿½ng khai */
+/** B?Em?t global c—ng khai */
 export const common_ui_fixed_table_useFixedTable = {
     useFixedTable,
     mountFixedTable,

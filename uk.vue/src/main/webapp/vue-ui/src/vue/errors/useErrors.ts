@@ -1,5 +1,5 @@
 /**
- * ErrorsViewModel ï¿½ b?n Vue reactive (port base.web)
+ * ErrorsViewModel — b?n Vue reactive (port base.web)
  */
 import {computed, ref, toRaw, watch} from 'vue';
 import {viLocale} from '@/locale/vi';
@@ -13,7 +13,7 @@ export interface ErrorDialogOption {
     forGrid?: boolean;
 }
 
-/** Tham chi?u control t??ng thï¿½ch jQuery */
+/** Tham chi?u control t??ng th—ch jQuery */
 export type ErrorControlRef =
     | HTMLElement
     | {
@@ -77,7 +77,7 @@ function sameControl(a: ErrorControlRef | undefined, b: ErrorControlRef | undefi
     return rawA instanceof HTMLElement && rawB instanceof HTMLElement && rawA === rawB;
 }
 
-/** L?i c-error ï¿½ ch? khi control cï¿½n trọng DOM */
+/** L?i c-error — ch? khi control c—n trọng DOM */
 function isLiveFieldError(error: ErrorListItemExt | undefined): boolean {
     if (!error) return false;
     if (!error.$control) return false;
@@ -113,7 +113,7 @@ function normalizeMessage(error: ErrorListItemExt): void {
     }
 }
 
-/** Memento cï¿½n l?i live ï¿½ dï¿½ng cho parent c-error khi m? modal con */
+/** Memento c—n l?i live — d—ng cho parent c-error khi m? modal con */
 export function mementoHasLiveErrors(memento: ErrorViewModelMemento): boolean {
     return liveFieldErrors(memento.errors).length > 0 || liveGridErrors(memento.gridErrors).length > 0;
 }
@@ -131,7 +131,7 @@ export function useErrors(dialogOptions?: { forGrid?: boolean }) {
             liveGridErrors(gridErrors.value).length > 0,
     );
 
-    /** init.ts errors.isEmpty ï¿½ ch?a phï¿½t sinh l?i hi?n th? */
+    /** init.ts errors.isEmpty — ch?a ph—t sinh l?i hi?n th? */
     const isEmpty = computed(() => !occurs.value);
 
     const displayErrors = computed(() => {
@@ -307,7 +307,7 @@ export function useErrors(dialogOptions?: { forGrid?: boolean }) {
     };
 }
 
-/** Singleton error VM dï¿½ng chung mï¿½n hï¿½nh */
+/** Singleton error VM d—ng chung m—n h—nh */
 let sharedVm: ReturnType<typeof useErrors> | null = null;
 
 export function refreshErrorsI18n(): void {
@@ -327,7 +327,7 @@ export function setErrors(vm: ReturnType<typeof useErrors>): void {
     sharedVm = vm;
 }
 
-/** M?t global cï¿½ng khai (window.nts.uk ï¿½ registerNtsUkGlobals tham chi?u; khï¿½ng xï¿½a) */
+/** M?t global c—ng khai (window.nts.uk — registerNtsUkGlobals tham chi?u; kh—ng x—a) */
 export const common_ui_errors_useErrors = {
     getErrors,
     setErrors,

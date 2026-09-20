@@ -1,4 +1,4 @@
-/** �G���[�_�C�A���O ? �Y���Z���փX�N���[���E�I���E�_�� */
+/** —G———[—_—C—A———O ? —Y———Z———ÖƒX—N———[———E—I———E—_—— */
 
 export const TGRID_FOCUS_CELL_EVENT = 'tgrid-focus-cell';
 
@@ -7,7 +7,7 @@ export interface TGridFocusCellDetail {
     columnKey: string;
 }
 
-/** rowId / columnKey �� body td ������ */
+/** rowId / columnKey —— body td —————— */
 export function findGridCellElement(
     gridRoot: HTMLElement,
     rowId: any,
@@ -21,7 +21,7 @@ export function findGridCellElement(
     if (hit) {
         return hit;
     }
-    // happy-dom ? attribute value selector �������Ȃ������� fallback
+    // happy-dom ? attribute value selector ———————È‚——Â‹————— fallback
     const cells = Array.from(
         gridRoot.querySelectorAll('td[data-tg-row-id][data-tg-col-key]'),
     );
@@ -45,7 +45,7 @@ function cssEscape(value: string): string {
 
 let blinkTimer: ReturnType<typeof setTimeout> | undefined;
 
-/** �A���}�E���g�� ? �_�Ń^�C�}�[���� */
+/** —A———}—E———g—— ? —_—Åƒ^—C—}—[———— */
 export function clearGridCellBlink(): void {
     if (blinkTimer) {
         clearTimeout(blinkTimer);
@@ -53,14 +53,14 @@ export function clearGridCellBlink(): void {
     }
 }
 
-/** legacy input ���� ? �Ԙg�_�� */
+/** legacy input ———— ? —Ô˜g—_—— */
 export function blinkGridCell(td: HTMLElement, cycles = 3, intervalMs = 280): void {
     if (blinkTimer) {
         clearTimeout(blinkTimer);
         blinkTimer = undefined;
     }
     td.classList.remove('tgrid-cell-error-focus');
-    // reflow �� animation �ĊJ
+    // reflow —— animation —ÄŠJ
     void td.offsetWidth;
     td.classList.add('tgrid-cell-error-focus');
 
@@ -70,7 +70,7 @@ export function blinkGridCell(td: HTMLElement, cycles = 3, intervalMs = 280): vo
     }, cycles * intervalMs * 2);
 }
 
-/** grid �z�X�g�փt�H�[�J�X�v�� ? NtsTGrid ����M */
+/** grid —z—X—g—Öƒt—H—[—J—X—v—— ? NtsTGrid ————M */
 export function requestGridCellFocus(
     grid: HTMLElement,
     rowId: any,
