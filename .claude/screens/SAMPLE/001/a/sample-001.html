@@ -33,50 +33,69 @@
       height: 100vh;
     }
 
-    /* ===== FUNCTION BAR (TOOLBAR) ===== */
-    .function-bar {
+    /* ===== FUNCTION AREA - UK Pattern ===== */
+    .function-area {
       background: var(--uk-app-surface);
       border-bottom: 1px solid var(--uk-app-border);
-      padding: 0;
+      padding: 8px 16px;
       flex-shrink: 0;
     }
-    .function-bar__toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 16px;
-      min-height: 48px;
-    }
-    .toolbar-filters {
-      display: flex;
-      gap: var(--uk-app-gap);
-      align-items: center;
-    }
-    .toolbar-actions {
+    .function-area__actions {
       display: flex;
       gap: 8px;
-      margin-left: auto;
-    }
-    .filter-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .filter-label {
-      font-size: 13px;
-      color: var(--uk-app-text-light);
     }
 
-    /* ===== CONTENT LAYOUT (Master-Detail) ===== */
-    .master-detail-layout {
+    /* ===== BUTTONS ===== */
+    .nts-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 16px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      transition: all 0.15s ease;
+      gap: 6px;
+    }
+    .nts-button--primary {
+      background: var(--uk-app-primary);
+      color: white;
+    }
+    .nts-button--primary:hover {
+      background: #1565a8;
+    }
+    .nts-button--default {
+      background: white;
+      border: 1px solid var(--uk-app-border);
+      color: var(--uk-app-text);
+    }
+    .nts-button--default:hover {
+      background: #f5f5f5;
+    }
+    .nts-button--danger {
+      background: var(--uk-app-danger);
+      color: white;
+    }
+    .nts-button--danger:hover {
+      background: #c44649;
+    }
+    .nts-button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* ===== CONTENT AREA - Master Detail ===== */
+    .content-area {
       display: flex;
       flex: 1;
       overflow: hidden;
     }
 
-    /* ===== MASTER PANEL - Narrow (table only 3 cols) ===== */
+    /* ===== MASTER PANEL - Table ===== */
     .master-panel {
-      width: 350px;
+      width: 400px;
       flex-shrink: 0;
       border-right: 1px solid var(--uk-app-border);
       display: flex;
@@ -127,7 +146,7 @@
       cursor: pointer;
     }
 
-    /* ===== DETAIL PANEL - Form vertical ===== */
+    /* ===== DETAIL PANEL - Form ===== */
     .detail-panel {
       flex: 1;
       display: flex;
@@ -143,7 +162,7 @@
       font-weight: 600;
     }
 
-    /* ===== FORM LAYOUT (Vertical - label above input) ===== */
+    /* ===== FORM LAYOUT (Vertical) ===== */
     .form-layout {
       padding: 20px;
       flex: 1;
@@ -158,29 +177,14 @@
     .form-field:last-child {
       margin-bottom: 0;
     }
-    .form-field--required .form-label::after {
-      content: ' *';
-      color: var(--uk-app-danger);
-    }
-    .form-field--horizontal {
-      flex-direction: row;
-      align-items: center;
-      gap: var(--uk-app-gap);
-    }
-    .form-field--horizontal .form-label {
-      min-width: 150px;
-      margin-bottom: 0;
-    }
-    .form-field--horizontal .form-control {
-      flex: 1;
-      max-width: 300px;
-    }
-
-    /* ===== FORM CONTROLS ===== */
     .form-label {
       font-size: 12px;
       font-weight: 500;
       color: var(--uk-app-text);
+    }
+    .form-label--required::after {
+      content: ' *';
+      color: var(--uk-app-danger);
     }
     .form-control {
       padding: 8px 10px;
@@ -208,45 +212,14 @@
       min-height: 80px;
     }
 
-    /* ===== BUTTONS ===== */
-    .nts-button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 6px 16px;
-      border-radius: 4px;
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-      border: none;
-      transition: all 0.15s ease;
-      gap: 6px;
-    }
-    .nts-button--primary {
-      background: var(--uk-app-primary);
-      color: white;
-    }
-    .nts-button--primary:hover {
-      background: #1565a8;
-    }
-    .nts-button--default {
-      background: white;
-      border: 1px solid var(--uk-app-border);
-      color: var(--uk-app-text);
-    }
-    .nts-button--default:hover {
-      background: #f5f5f5;
-    }
-    .nts-button--danger {
-      background: var(--uk-app-danger);
-      color: white;
-    }
-    .nts-button--danger:hover {
-      background: #c44649;
-    }
-    .nts-button:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
+    /* ===== ACTIONS BAR ===== */
+    .actions-bar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: var(--uk-app-gap);
+      border-top: 1px solid var(--uk-app-border);
+      background: #fafafa;
     }
     .nts-button-link {
       display: inline-flex;
@@ -263,16 +236,6 @@
       text-decoration: underline;
     }
 
-    /* ===== ACTIONS BAR ===== */
-    .actions-bar {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      padding: var(--uk-app-gap);
-      border-top: 1px solid var(--uk-app-border);
-      background: #fafafa;
-    }
-
     /* ===== STATUS BADGE ===== */
     .status-badge {
       display: inline-flex;
@@ -285,7 +248,7 @@
     .status-badge--inactive { background: #f1f5f9; color: #475569; }
     .status-badge--blocked { background: #fee2e2; color: #991b1b; }
 
-    /* ===== UK PATTERN LABELS ===== */
+    /* ===== PATTERN LABELS ===== */
     .pattern-tag {
       position: fixed;
       top: 8px;
@@ -301,44 +264,22 @@
   </style>
 </head>
 <body>
-  <div class="pattern-tag">UK Pattern: Master (3 cols) + Detail (Vertical Form)</div>
+  <div class="pattern-tag">UK Pattern: Function Area + Master-Detail</div>
 
   <div class="screen-shell">
-    <!-- ===== FUNCTION BAR (TOOLBAR) ===== -->
-    <div class="function-bar">
-      <div class="function-bar__toolbar">
-        <div class="toolbar-filters">
-          <div class="filter-group">
-            <span class="filter-label">Ngân hàng:</span>
-            <select class="form-control" style="width: 180px;">
-              <option value="">Tất cả</option>
-              <option value="VCB">Vietcombank</option>
-              <option value="VTB">VietinBank</option>
-              <option value="ACB">ACB</option>
-              <option value="BIDV">BIDV</option>
-            </select>
-          </div>
-          <div class="filter-group">
-            <span class="filter-label">Trạng thái:</span>
-            <select class="form-control" style="width: 140px;">
-              <option value="">Tất cả</option>
-              <option value="ACTIVE">Hoạt động</option>
-              <option value="INACTIVE">Không hoạt động</option>
-              <option value="BLOCKED">Bị khóa</option>
-            </select>
-          </div>
-        </div>
-        <div class="toolbar-actions">
-          <button class="nts-button nts-button--primary">+ Thêm</button>
-          <button class="nts-button nts-button--default">Sửa</button>
-          <button class="nts-button nts-button--danger">Xóa</button>
-        </div>
+    <!-- ===== FUNCTION AREA ===== -->
+    <div class="function-area">
+      <div class="function-area__actions">
+        <button class="nts-button nts-button--primary">+ Tạo mới</button>
+        <button class="nts-button nts-button--default">Sửa</button>
+        <button class="nts-button nts-button--danger">Xóa</button>
+        <button class="nts-button nts-button--default">Đăng ký</button>
       </div>
     </div>
 
-    <!-- ===== MASTER-DETAIL LAYOUT ===== -->
-    <div class="master-detail-layout">
-      <!-- Master Panel - 3 cột -->
+    <!-- ===== CONTENT AREA ===== -->
+    <div class="content-area">
+      <!-- MASTER PANEL - Table -->
       <div class="master-panel">
         <div class="master-panel__title">Danh sách tài khoản</div>
         <div class="grid-container">
@@ -381,23 +322,22 @@
         </div>
       </div>
 
-      <!-- Detail Panel - Form dọc -->
+      <!-- DETAIL PANEL - Form -->
       <div class="detail-panel">
         <div class="detail-panel__title">Chi tiết tài khoản: VCB-001</div>
         <div class="form-layout">
-          <!-- Form fields dọc -->
           <div class="form-field form-field--required">
-            <label class="form-label">Mã tài khoản</label>
+            <label class="form-label form-label--required">Mã tài khoản</label>
             <input type="text" class="form-control" value="VCB-001" disabled>
           </div>
 
           <div class="form-field form-field--required">
-            <label class="form-label">Tên ngân hàng</label>
+            <label class="form-label form-label--required">Tên ngân hàng</label>
             <input type="text" class="form-control" value="Vietcombank" disabled>
           </div>
 
           <div class="form-field form-field--required">
-            <label class="form-label">Số tài khoản</label>
+            <label class="form-label form-label--required">Số tài khoản</label>
             <input type="text" class="form-control" value="1234567890" disabled>
           </div>
 
