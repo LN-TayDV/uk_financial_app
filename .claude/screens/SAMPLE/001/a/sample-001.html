@@ -171,6 +171,23 @@
       width: 100%;
     }
 
+    /* ===== FORM LABEL ROW (label + link button) ===== */
+    .form-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .form-label-row .nts-button-link {
+      padding: 2px 8px;
+      font-size: 12px;
+      color: var(--uk-app-primary);
+      text-decoration: none;
+    }
+    .form-label-row .nts-button-link:hover {
+      text-decoration: underline;
+    }
+
     /* ===== ACTIONS BAR ===== */
     .actions-bar {
       display: flex;
@@ -296,9 +313,12 @@
             <input type="text" class="form-control" value="1234567890" disabled>
           </div>
 
-          <!-- Loại tài khoản - Cần màn đăng ký riêng -->
+          <!-- Loại tài khoản - Có link mở màn đăng ký -->
           <div class="form-field">
-            <label class="form-label">Loại tài khoản</label>
+            <div class="form-label-row">
+              <label class="form-label">Loại tài khoản</label>
+              <a href="sample-001b.html" class="nts-button-link" target="_blank">Mở màn đăng ký</a>
+            </div>
             <select class="form-control" disabled>
               <option selected>Tài khoản thanh toán</option>
             </select>
