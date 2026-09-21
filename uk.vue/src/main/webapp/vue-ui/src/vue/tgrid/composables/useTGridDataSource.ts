@@ -1,13 +1,13 @@
 import {ref, type Ref} from 'vue';
 
-import type {TGridColumn, TGridOptions} from '../types';
+import type {TGridColumn, TGridOptions, TGridRowId} from '../types';
 import {normalizeUpdatedRowId} from './row-id-utils';
 import {cloneDeep} from './utils';
 
 /** data source and dirty tracking */
 export function useTGridDataSource(optionsRef: Ref<TGridOptions>) {
     const dirties = ref<Record<string, Record<string, any>>>({});
-    const insertions = ref<Record<string, any>[]>([]);
+    const insertions = ref<Record<string, unknown>[]>([]);
     const disabledCells = ref<Record<string, Set<string>>>({});
     const disabledHeaderColumns = ref<Set<string>>(new Set());
     /** v._voilerRows ? hideRow hidden rows */
@@ -15,7 +15,7 @@ export function useTGridDataSource(optionsRef: Ref<TGridOptions>) {
     /** hideZero ? tgrid.ts _zeroHidden */
     const hideZeroActive = ref(!!optionsRef.value.hideZero);
     /** resetOrigDataSource snapshot for */
-    const origDataSource = ref<Record<string, any>[] | null>(null);
+    const origDataSource = ref<Record<string, unknown>[] | null>(null);
     /** loading state for async operations */
     const loading = ref(false);
 
@@ -31,7 +31,7 @@ export function useTGridDataSource(optionsRef: Ref<TGridOptions>) {
     }
 
     /** ntsAction resetOrigDataSource */
-    function resetOrigDataSource(ds?: Record<string, any>[]): void {
+    function resetOrigDataSource(ds?: Record<string, unknown>[]): void {
         if (ds) {
             optionsRef.value.dataSource = cloneDeep(ds);
             origDataSource.value = cloneDeep(ds);
@@ -41,18 +41,18 @@ export function useTGridDataSource(optionsRef: Ref<TGridOptions>) {
         resetDataState();
     }
 
-    function getCellValue(row: Record<string, any>, col: TGridColumn): any {
+    function getCellValue(row: Record<string, unknown>, col: TGridColumn): unknown {
         const pk = optionsRef.value.primaryKey;
         const id = String(row[pk]);
         if (dirties.value[id]?.[col.key] !== undefined) return dirties.value[id][col.key];
         return row[col.key];
     }
 
-    function getRowValue(id: any, mergedRows: Record<string, any>[]): Record<string, any> | undefined {
+    function getRowValue(id: TGridRowId, mergedRows: Record<string, unknown>[]): Record<string, unknown> | undefined {
         return mergedRows.find((r) => r[optionsRef.value.primaryKey] === id);
     }
 
-    function updateCell(id: any, key: string, value: any, mergedRows: Record<string, any>[]): boolean {
+    function updateCell(id: TGridRowId, key: string, value: unknown, mergedRows: Record<string, unknown>[]): boolean {
         const sid = String(id);
         if (!dirties.value[sid]) dirties.value[sid] = {};
         dirties.value[sid][key] = value;
@@ -62,13 +62,13 @@ export function useTGridDataSource(optionsRef: Ref<TGridOptions>) {
         return true;
     }
 
-    function getDataSource(mergedRows: Record<string, any>[]): Record<string, any>[] {
+    function getDataSource(mergedRows: Record<string, unknown>[]): Record<string, unknown>[] {
         return cloneDeep(mergedRows);
     }
 
     /** tgrid.ts updatedCells ? rowId primaryKeyDataType / pk column dataType convert to match */
-    function getUpdatedCells(): { rowId: any; columnKey: string; value: any }[] {
-        const arr: { rowId: any; columnKey: string; value: any }[] = [];
+    function getUpdatedCells(): { rowId: TGridRowId; columnKey: string; value: unknown }[] {
+        const arr: { rowId: TGridRowId; columnKey: string; value: unknown }[] = [];
         const opts = optionsRef.value;
         for (const id of Object.keys(dirties.value)) {
             const rowId = normalizeUpdatedRowId(id, opts);
@@ -79,28 +79,28 @@ export function useTGridDataSource(optionsRef: Ref<TGridOptions>) {
         return arr;
     }
 
-    function getInsertions(): Record<string, any>[] {
+    function getInsertions(): Record<string, unknown>[] {
         return cloneDeep(insertions.value);
     }
 
-    function isCellDisabled(id: any, key: string): boolean {
+    function isCellDisabled(id: TGridRowId, key: string): boolean {
         return disabledCells.value[String(id)]?.has(key) ?? false;
     }
 
-    function disableNtsControlAt(id: any, key: string) {
+    function disableNtsControlAt(id: TGridRowId, key: string) {
         const sid = String(id);
         if (!disabledCells.value[sid]) disabledCells.value[sid] = new Set();
         disabledCells.value[sid].add(key);
     }
 
-    function enableNtsControlAt(id: any, key: string) {
+    function enableNtsControlAt(id: TGridRowId, key: string) {
         disabledCells.value[String(id)]?.delete(key);
     }
 
     function disableNtsControls(columnKey: string, _controlType?: string, header?: boolean) {
         const pk = optionsRef.value.primaryKey;
         for (const row of buildMergedData()) {
-            disableNtsControlAt(row[pk], columnKey);
+            disableNtsControlAt(row[pk] as TGridRowId, columnKey);
         }
         if (header) {
             disabledHeaderColumns.value.add(columnKey);
@@ -110,7 +110,7 @@ export function useTGridDataSource(optionsRef: Ref<TGridOptions>) {
     function enableNtsControls(columnKey: string, _controlType?: string, header?: boolean) {
         const pk = optionsRef.value.primaryKey;
         for (const row of buildMergedData()) {
-            enableNtsControlAt(row[pk], columnKey);
+            enableNtsControlAt(row[pk] as TGridRowId, columnKey);
         }
         if (header) {
             disabledHeaderColumns.value.delete(columnKey);
@@ -121,7 +121,7 @@ export function useTGridDataSource(optionsRef: Ref<TGridOptions>) {
         return disabledHeaderColumns.value.has(columnKey);
     }
 
-    function buildMergedData(): Record<string, any>[] {
+    function buildMergedData(): Record<string, unknown>[] {
         const pk = optionsRef.value.primaryKey;
         const ds = cloneDeep([...optionsRef.value.dataSource, ...insertions.value]).filter(
             (r) => !hiddenRowIds.value.has(String(r[pk])),
@@ -133,7 +133,7 @@ export function useTGridDataSource(optionsRef: Ref<TGridOptions>) {
         return ds;
     }
 
-    function hideRow(id: any): void {
+    function hideRow(id: TGridRowId): void {
         hiddenRowIds.value.add(String(id));
     }
 
@@ -141,7 +141,7 @@ export function useTGridDataSource(optionsRef: Ref<TGridOptions>) {
         hiddenRowIds.value = new Set();
     }
 
-    function isRowHidden(id: any): boolean {
+    function isRowHidden(id: TGridRowId): boolean {
         return hiddenRowIds.value.has(String(id));
     }
 
@@ -151,7 +151,7 @@ export function useTGridDataSource(optionsRef: Ref<TGridOptions>) {
     }
 
     /** encarterRow ? insert row */
-    function insertRow(row: Record<string, any>): void {
+    function insertRow(row: Record<string, unknown>): void {
         insertions.value.push(cloneDeep(row));
     }
 
@@ -159,17 +159,17 @@ export function useTGridDataSource(optionsRef: Ref<TGridOptions>) {
         insertions.value = [];
     }
 
-    function getColumnValues(key: string, mergedRows: Record<string, any>[]): { key: any; value: any }[] {
+    function getColumnValues(key: string, mergedRows: Record<string, unknown>[]): { key: TGridRowId; value: unknown }[] {
         const pk = optionsRef.value.primaryKey;
-        return mergedRows.map((row) => ({key: row[pk], value: row[key]}));
+        return mergedRows.map((row) => ({key: row[pk] as TGridRowId, value: row[key]}));
     }
 
-    /** replace ? conditional bulk update */
+    /** replace — conditional bulk update */
     function replaceColumn(
         key: string,
-        condition: (value: any, row: Record<string, any>) => boolean,
-        valueFn: (value: any, row: Record<string, any>) => any,
-        mergedRows: Record<string, any>[],
+        condition: (value: unknown, row: Record<string, unknown>) => boolean,
+        valueFn: (value: unknown, row: Record<string, unknown>) => unknown,
+        mergedRows: Record<string, unknown>[],
     ): number {
         const pk = optionsRef.value.primaryKey;
         let count = 0;
@@ -177,14 +177,14 @@ export function useTGridDataSource(optionsRef: Ref<TGridOptions>) {
             const old = row[key];
             if (!condition(old, row)) continue;
             const next = valueFn(old, row);
-            updateCell(row[pk], key, next, mergedRows);
+            updateCell(row[pk] as TGridRowId, key, next, mergedRows);
             count++;
         }
         return count;
     }
 
     /** su.deleteRow ? DeleteButton for */
-    function removeRow(id: any): boolean {
+    function removeRow(id: TGridRowId): boolean {
         const pk = optionsRef.value.primaryKey;
         const dsBefore = optionsRef.value.dataSource.length;
         const insBefore = insertions.value.length;

@@ -1,6 +1,6 @@
 import {ref} from 'vue';
 
-import type {TGridColumn} from '../types';
+import type {TGridColumn, TGridRowId} from '../types';
 
 import type {UndoCellEntry} from './useTGridUndo';
 
@@ -14,7 +14,7 @@ import type {TGridPagingApi} from './useTGridPaging';
 
 import type {TGridSelectionApi} from './useTGridSelection';
 
-/** su.copieData / collerData ? copy and paste */
+/** su.copieData / collerData — copy and paste */
 
 export function useTGridCopyPaste(
     core: TGridCoreApi,
@@ -22,14 +22,14 @@ export function useTGridCopyPaste(
     paging: TGridPagingApi,
     columns: { activeFlatColumns: { value: TGridColumn[] } },
     controls: TGridControlsApi,
-    getCellValue: (row: Record<string, any>, col: TGridColumn) => any,
-    applyCellValue: (id: any, key: string, value: any) => boolean,
+    getCellValue: (row: Record<string, unknown>, col: TGridColumn) => unknown,
+    applyCellValue: (id: TGridRowId, key: string, value: unknown) => boolean,
     recordBatch?: (entries: UndoCellEntry[]) => void,
     trySpecialPaste?: (
-        rowId: any,
+        rowId: TGridRowId,
         columnKey: string,
         pastedText: string,
-        origValue: any,
+        origValue: unknown,
     ) => Promise<boolean>,
 ) {
 

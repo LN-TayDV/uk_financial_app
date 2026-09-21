@@ -42,7 +42,7 @@ describe('useTGridVirtualScroll integration', () => {
     it('onScroll  — sync scrollTop', () => {
         const rows = ref([...sampleRows]);
         const vs = useTGridVirtualScroll(rows, ref(33), ref(true));
-        vs.onScroll({scrollTop: 99});
+        vs.onScroll({scrollTop: 99} as unknown as Event);
         assert.equal(vs.scrollTop.value, 99);
     });
 });

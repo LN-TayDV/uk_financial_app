@@ -10,7 +10,7 @@ function err(id: any, columnKey: string): TGridCellError {
 
 describe('errorContextKey', () => {
     it('page and sheet join with pipe', () => {
-        assert.equal(errorContextKey(0, 'default'), '0|default');
+        assert.equal(errorContextKey(0 as string | number, 'default'), '0|default');
         assert.equal(errorContextKey('all', 'sheetB'), 'all|sheetB');
     });
 });

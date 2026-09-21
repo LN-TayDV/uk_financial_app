@@ -1,26 +1,50 @@
 import {computed, type Ref} from 'vue';
 
-import {FEATURE, type TGridColumn, type TGridOptions} from '../types';
+import {
+    FEATURE,
+    type TGridColumn,
+    type TGridFeature,
+    type TGridFeatureColumnFix,
+    type TGridFeatureFiltering,
+    type TGridFeaturePaging,
+    type TGridFeatureSheet,
+    type TGridFeatureSorting,
+    type TGridFeatureSummaries,
+    type TGridFeatureWidthSave,
+    type TGridOptions,
+} from '../types';
 import {findFeature} from './utils';
 import {hasValidSheetFeature} from './sheet-utils';
 
-/** tn ? feature flags */
+/** tn — feature flags */
 export function useTGridCore(optionsRef: Ref<TGridOptions>) {
-    const pagingFeature = computed(() => findFeature(optionsRef.value.features, FEATURE.PAGING));
+    const pagingFeature = computed(() =>
+        findFeature<TGridFeaturePaging>(optionsRef.value.features, FEATURE.PAGING),
+    );
     const sheetFeature = computed(() => {
-        const f = findFeature(optionsRef.value.features, FEATURE.SHEET);
+        const f = findFeature<TGridFeatureSheet>(optionsRef.value.features, FEATURE.SHEET);
         return hasValidSheetFeature(f) ? f : undefined;
     });
-    const fixFeature = computed(() => findFeature(optionsRef.value.features, FEATURE.COLUMN_FIX));
-    const summariesFeature = computed(() => findFeature(optionsRef.value.features, FEATURE.SUMMARIES));
-    const sortingFeature = computed(() => findFeature(optionsRef.value.features, FEATURE.SORTING));
-    const filteringFeature = computed(() => findFeature(optionsRef.value.features, FEATURE.FILTERING));
-    const copyFeature = computed(() => findFeature(optionsRef.value.features, FEATURE.COPY));
-    const resizingFeature = computed(() => findFeature(optionsRef.value.features, FEATURE.RESIZING));
+    const fixFeature = computed(() =>
+        findFeature<TGridFeatureColumnFix>(optionsRef.value.features, FEATURE.COLUMN_FIX),
+    );
+    const summariesFeature = computed(() =>
+        findFeature<TGridFeatureSummaries>(optionsRef.value.features, FEATURE.SUMMARIES),
+    );
+    const sortingFeature = computed(() =>
+        findFeature<TGridFeatureSorting>(optionsRef.value.features, FEATURE.SORTING),
+    );
+    const filteringFeature = computed(() =>
+        findFeature<TGridFeatureFiltering>(optionsRef.value.features, FEATURE.FILTERING),
+    );
+    const copyFeature = computed(() =>
+        findFeature<TGridFeature>(optionsRef.value.features, FEATURE.COPY) as TGridFeature | undefined,
+    );
+    const resizingFeature = computed(() =>
+        findFeature<TGridFeature>(optionsRef.value.features, FEATURE.RESIZING) as TGridFeature | undefined,
+    );
     const widthSaveFeature = computed(() =>
-        findFeature(optionsRef.value.features, FEATURE.WIDTH_SAVE) as
-            | { name: typeof FEATURE.WIDTH_SAVE; reset?: boolean }
-            | undefined,
+        findFeature<TGridFeatureWidthSave>(optionsRef.value.features, FEATURE.WIDTH_SAVE),
     );
 
     const primaryKey = computed(() => optionsRef.value.primaryKey);

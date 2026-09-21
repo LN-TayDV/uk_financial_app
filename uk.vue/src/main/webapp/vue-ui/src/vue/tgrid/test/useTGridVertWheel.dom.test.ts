@@ -13,7 +13,7 @@ describe('useTGridVertWheel DOM', () => {
             deltaY: 120, preventDefault() {
             }, stopPropagation() {
             }
-        } as WheelEvent, free, () => {
+        } as unknown as WheelEvent, free as unknown as HTMLElement, () => {
             ended = true;
         });
         assert.equal(free.scrollTop, 150);
@@ -27,13 +27,13 @@ describe('useTGridVertWheel DOM', () => {
             deltaY: -60, preventDefault() {
             }, stopPropagation() {
             }
-        } as WheelEvent, free);
+        } as unknown as WheelEvent, free as unknown as HTMLElement);
         assert.equal(free.scrollTop, 0);
         handleFixedBodyWheel({
             deltaY: 80, preventDefault() {
             }, stopPropagation() {
             }
-        } as WheelEvent, free);
+        } as unknown as WheelEvent, free as unknown as HTMLElement);
         assert.equal(free.scrollTop, 50);
     });
 
@@ -53,7 +53,7 @@ describe('useTGridVertWheel DOM', () => {
             deltaY: 100, preventDefault() {
             }, stopPropagation() {
             }
-        } as WheelEvent, free);
+        } as unknown as WheelEvent, free as unknown as HTMLElement);
         assert.equal(contents.scrollTop, 50);
         assert.equal(free.scrollTop, scrollTop + 50);
     });

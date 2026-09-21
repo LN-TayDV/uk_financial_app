@@ -15,7 +15,7 @@ import {TGRID_I18N} from '../tgrid-i18n';
 import {isColumnFilterExcluded} from '../control-types';
 
 export type ColumnFilterState = {
-    values?: any[];
+    values?: unknown[];
     sortOrder?: 'asc' | 'desc' | null;
     advancedFilter?: AdvancedFilterState;
 };
@@ -23,11 +23,11 @@ export type ColumnFilterState = {
 const BLANK = '__BLANK__';
 
 /** YYYYMMDD / Date ? filter-options uses same logic as */
-function normalizeDate(v: any): string | null {
+function normalizeDate(v: unknown): string | null {
     return normalizeDateKey(v);
 }
 
-function isBlankValue(v: any): boolean {
+function isBlankValue(v: unknown): boolean {
     if (v === null || v === undefined) return true;
     if (v === '') return true;
     if (typeof v === 'string' && v.trim() === '') return true;
@@ -35,11 +35,11 @@ function isBlankValue(v: any): boolean {
 }
 
 function applyFilter(
-    data: Record<string, any>[],
+    data: Record<string, unknown>[],
     columnKey: string,
     filterState: ColumnFilterState | undefined,
     dataType?: string,
-): Record<string, any>[] {
+): Record<string, unknown>[] {
     if (!filterState) return data;
     const advEnabled = !!filterState.advancedFilter?.enabled;
     const values = filterState.values;
@@ -74,16 +74,16 @@ function hasFilterState(st: ColumnFilterState | undefined): boolean {
 export function useTGridFiltering(
     core: TGridCoreApi,
     columns: { activeFlatColumns: { value: TGridColumn[] } },
-    mergedData: { value: Record<string, any>[] },
+    mergedData: { value: Record<string, unknown>[] },
     controls?: Pick<TGridControlsApi, 'getControlDef'>,
 ) {
     const columnFilterStates = ref<Record<string, ColumnFilterState>>({});
     const filterStack = ref<string[]>([]);
-    const filterBackupSource = ref<Record<string, any>[]>([]);
+    const filterBackupSource = ref<Record<string, unknown>[]>([]);
     const filterableCols = ref<Set<string>>(new Set());
 
     const activeFilterColumn = ref<string | null>(null);
-    const filterPopupAnchor = ref<any>(null);
+    const filterPopupAnchor = ref<unknown>(null);
     const activeDetailColumn = ref<string | null>(null);
 
     function getFilterTarget(columnKey: string): FilterTarget {
@@ -121,7 +121,7 @@ export function useTGridFiltering(
         {deep: true},
     );
 
-    function applyFiltersInOrder(source?: Record<string, any>[]): Record<string, any>[] {
+    function applyFiltersInOrder(source?: Record<string, unknown>[]): Record<string, unknown>[] {
         let filtered = (source ?? filterBackupSource.value).slice();
         for (const columnKey of filterStack.value) {
             const col = columns.activeFlatColumns.value.find((c) => c.key === columnKey);
@@ -130,7 +130,7 @@ export function useTGridFiltering(
         return filtered;
     }
 
-    function getSourceForColumn(columnKey: string): Record<string, any>[] {
+    function getSourceForColumn(columnKey: string): Record<string, unknown>[] {
         const columnIndex = filterStack.value.indexOf(columnKey);
         if (columnIndex === -1) return applyFiltersInOrder();
         let filtered = filterBackupSource.value.slice();
@@ -177,7 +177,7 @@ export function useTGridFiltering(
         columnFilterStates.value = {...columnFilterStates.value};
     }
 
-    function applySortedData(data: Record<string, any>[]): Record<string, any>[] {
+    function applySortedData(data: Record<string, unknown>[]): Record<string, unknown>[] {
         let sortCol: string | null = null;
         let sortOrder: 'asc' | 'desc' | null = null;
         for (const k of Object.keys(columnFilterStates.value)) {
@@ -193,7 +193,7 @@ export function useTGridFiltering(
         const col = columns.activeFlatColumns.value.find((c) => c.key === sortCol);
         const type = col?.dataType;
         const ds = data.map((row, i) => ({...row, _originalIndex: i})) as Array<
-            Record<string, any> & { _originalIndex: number }
+            Record<string, unknown> & { _originalIndex: number }
         >;
 
         ds.sort((a, b) => {
@@ -226,7 +226,7 @@ export function useTGridFiltering(
 
     function buildComboTextMap(controlDef?: TGridNtsControl): Map<any, string> {
         const map = new Map<any, string>();
-        const items = (controlDef?.list ?? controlDef?.pattern ?? []) as Record<string, any>[];
+        const items = (controlDef?.list ?? controlDef?.pattern ?? []) as Record<string, unknown>[];
         for (const it of items) {
             if (it) map.set(it.code, String(it.name ?? it.code));
         }
@@ -236,8 +236,8 @@ export function useTGridFiltering(
     function getUniqueValues(
         columnKey: string,
         controlDef?: TGridNtsControl,
-        sourceOverride?: Record<string, any>[],
-    ): { value: any; label: string }[] {
+        sourceOverride?: Record<string, unknown>[],
+    ): { value: unknown; label: string }[] {
         const source = sourceOverride ?? getSourceForColumn(columnKey);
         const isCombo = controlDef?.controlType === 'ComboBox';
         const textMap = isCombo ? buildComboTextMap(controlDef) : null;
@@ -256,7 +256,7 @@ export function useTGridFiltering(
             }
         }
 
-        const items: { value: any; label: string }[] = [];
+        const items: { value: unknown; label: string }[] = [];
         if (hasBlank) items.push({value: BLANK, label: TGRID_I18N.blank});
         for (const [value, label] of seen.entries()) {
             items.push({value, label});

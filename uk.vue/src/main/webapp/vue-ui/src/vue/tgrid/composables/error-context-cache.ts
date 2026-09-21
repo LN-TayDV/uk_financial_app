@@ -1,9 +1,9 @@
 import type {TGridCellError} from '../types';
 import {cloneDeep} from './utils';
 
-/** tgrid.ts _mafollicle[page][sheet] ? error keys */
-export function errorContextKey(page: any, sheet: string): string {
-    return `${String(page)}|${sheet}`;
+/** tgrid.ts _mafollicle[page][sheet] — error keys */
+export function errorContextKey(page: string | number, sheet: string): string {
+    return `${page}|${sheet}`;
 }
 
 /**

@@ -1,7 +1,7 @@
 import {ref, type Ref} from 'vue';
 
 import {CELL_COLOR, CELL_COLOR_ALL} from '../cell-colors';
-import {FEATURE, type TGridOptions} from '../types';
+import {FEATURE, type TGridOptions, type TGridRowId} from '../types';
 import {findFeature} from './utils';
 import type {TGridDataSourceApi} from './useTGridDataSource';
 
@@ -15,9 +15,7 @@ export function useTGridCellState(
     /** CellStyles feature ? apply initial states */
     function applyInitialCellStyles(): void {
         if (!optionsRef) return;
-        const ft = findFeature(optionsRef.value.features, FEATURE.CELL_STYLE) as
-            | { states?: { rowId: any; columnKey: string; state: string[] }[] }
-            | undefined;
+        const ft = findFeature<{ name: typeof FEATURE.CELL_STYLE; states?: { rowId: TGridRowId; columnKey: string; state: string[] }[] }>(optionsRef.value.features, FEATURE.CELL_STYLE);
         const states = ft?.states ?? [];
         for (const s of states) {
             if (!s.rowId || !s.columnKey || !s.state?.length) continue;
@@ -25,19 +23,19 @@ export function useTGridCellState(
         }
     }
 
-    function getCellStateClasses(id: any, key: string): string[] {
+    function getCellStateClasses(id: TGridRowId, key: string): string[] {
         return cellStates.value[String(id)]?.[key] ?? [];
     }
 
-    function isCellLocked(id: any, key: string): boolean {
+    function isCellLocked(id: TGridRowId, key: string): boolean {
         return getCellStateClasses(id, key).includes(CELL_COLOR.Lock);
     }
 
-    function isCellStateDisabled(id: any, key: string): boolean {
+    function isCellStateDisabled(id: TGridRowId, key: string): boolean {
         return getCellStateClasses(id, key).includes(CELL_COLOR.Disable);
     }
 
-    function setState(id: any, key: string, states: string[]) {
+    function setState(id: TGridRowId, key: string, states: string[]) {
         const sid = String(id);
         if (!cellStates.value[sid]) cellStates.value[sid] = {};
         const unique = [...new Set(states)];
@@ -47,7 +45,7 @@ export function useTGridCellState(
         }
     }
 
-    function clearState(ids: any[], key?: string) {
+    function clearState(ids: TGridRowId[], key?: string) {
         for (const id of ids) {
             const sid = String(id);
             if (key) {
@@ -82,7 +80,7 @@ export function useTGridCellState(
         cellStates.value = {};
     }
 
-    function popState(id: any, key: string, states?: string[]) {
+    function popState(id: TGridRowId, key: string, states?: string[]) {
         const sid = String(id);
         const current = cellStates.value[sid]?.[key];
         if (!current) return;

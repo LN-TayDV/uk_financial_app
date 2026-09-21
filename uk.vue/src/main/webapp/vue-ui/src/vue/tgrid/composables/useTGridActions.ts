@@ -6,7 +6,7 @@ import {eventDomElement} from '../dom-ref';
 import {blinkGridCell, findGridCellElement} from './grid-cell-focus';
 import {applyInputProcess, resolveComboOptions} from '../control-options';
 import {normalizeCellStoreValue} from '../grid-cell-value';
-import type {TGridColumn, TGridOptions} from '../types';
+import type {TGridColumn, TGridOptions, TGridRowId} from '../types';
 import type {TGridCellStateApi} from './useTGridCellState';
 import type {TGridColumnsApi} from './useTGridColumns';
 import type {TGridControlsApi} from './useTGridControls';
@@ -63,12 +63,12 @@ export interface UseTGridActionsParams {
     columnResize: TGridColumnResizeApi;
     sheet: TGridSheetApi;
     destroyed: Ref<boolean>;
-    mergedData: ComputedRef<Record<string, any>[]>;
-    pipelineData: ComputedRef<Record<string, any>[]>;
-    applyCellValueSilent: (id: any, key: string, value: any) => boolean;
-    getCellValue: (row: Record<string, any>, col: TGridColumn) => any;
+    mergedData: ComputedRef<Record<string, unknown>[]>;
+    pipelineData: ComputedRef<Record<string, unknown>[]>;
+    applyCellValueSilent: (id: TGridRowId, key: string, value: unknown) => boolean;
+    getCellValue: (row: Record<string, unknown>, col: TGridColumn) => any;
     scrollToCell?: (rowIndex: number, columnKey: string) => void;
-    rootRef?: Ref<any>;
+    rootRef?: Ref<unknown>;
 }
 
 export function useTGridActions(p: UseTGridActionsParams) {
@@ -102,7 +102,7 @@ export function useTGridActions(p: UseTGridActionsParams) {
         rootRef,
     } = p;
 
-    function updateCell(id: any, key: string, value: any): boolean {
+    function updateCell(id: TGridRowId, key: string, value: unknown): boolean {
         const row = dataSource.getRowValue(id, mergedData.value);
         const col = columns.activeFlatColumns.value.find((c) => c.key === key);
         const controlName = col && row ? controls.getControlName(col, row) : null;
@@ -129,7 +129,7 @@ export function useTGridActions(p: UseTGridActionsParams) {
         return ok;
     }
 
-    function cellAt(id: any, key: string): any {
+    function cellAt(id: TGridRowId, key: string): unknown {
         const row = dataSource.getRowValue(id, mergedData.value);
         if (!row) return undefined;
         const col = columns.activeFlatColumns.value.find((c) => c.key === key);
@@ -137,27 +137,27 @@ export function useTGridActions(p: UseTGridActionsParams) {
         return getCellValue(row, col);
     }
 
-    function getCellValueById(id: any, key: string): any {
+    function getCellValueById(id: TGridRowId, key: string): unknown {
         return cellAt(id, key);
     }
 
-    function getColumnValues(key: string): { key: any; value: any }[] {
+    function getColumnValues(key: string): { key: TGridRowId; value: unknown }[] {
         return dataSource.getColumnValues(key, mergedData.value);
     }
 
-    function insertRow(row: Record<string, any>): void {
+    function insertRow(row: Record<string, unknown>): void {
         dataSource.insertRow(row);
     }
 
     function replace(
         key: string,
-        condition: (value: any, row: Record<string, any>) => boolean,
-        valueFn: (value: any, row: Record<string, any>) => any,
+        condition: (value: unknown, row: Record<string, unknown>) => boolean,
+        valueFn: (value: unknown, row: Record<string, unknown>) => any,
     ): number {
         return dataSource.replaceColumn(key, condition, valueFn, mergedData.value);
     }
 
-    function optionsList(id: any, key: string): Record<string, any>[] | null {
+    function optionsList(id: TGridRowId, key: string): Record<string, unknown>[] | null {
         const row = dataSource.getRowValue(id, mergedData.value);
         if (!row) return null;
         const col = columns.activeFlatColumns.value.find((c) => c.key === key);
@@ -169,8 +169,8 @@ export function useTGridActions(p: UseTGridActionsParams) {
             return resolveComboOptions(controlDef, row, id);
         }
         if (type === 'ReferButton' && controlDef?.pattern && controlDef.list) {
-            const listMap = controlDef.list as Record<string, any>;
-            const pattern = controlDef.pattern as Record<string, Record<string, any>[]>;
+            const listMap = controlDef.list as Record<string, unknown>;
+            const pattern = controlDef.pattern as Record<string, Record<string, unknown>[]>;
             return pattern[String(listMap[String(id)])] ?? null;
         }
         return null;
@@ -180,7 +180,7 @@ export function useTGridActions(p: UseTGridActionsParams) {
         if (!headerCheckbox.checkboxKeys.value.includes(key)) return;
         const pk = optionsRef.value.primaryKey;
         for (const row of mergedData.value) {
-            const id = row[pk];
+            const id = row[pk] as TGridRowId;
             const r = dataSource.getRowValue(id, mergedData.value);
             const col = columns.activeFlatColumns.value.find((c) => c.key === key);
             const oldValue = r && col ? getCellValue(r, col) : undefined;
@@ -195,7 +195,7 @@ export function useTGridActions(p: UseTGridActionsParams) {
         if (!headerCheckbox.checkboxKeys.value.includes(key)) return;
         const pk = optionsRef.value.primaryKey;
         for (const row of mergedData.value) {
-            const id = row[pk];
+            const id = row[pk] as TGridRowId;
             const r = dataSource.getRowValue(id, mergedData.value);
             const col = columns.activeFlatColumns.value.find((c) => c.key === key);
             const oldValue = r && col ? getCellValue(r, col) : undefined;
@@ -206,7 +206,7 @@ export function useTGridActions(p: UseTGridActionsParams) {
         headerCheckbox.syncAllCheck(key, false);
     }
 
-    function commitEdit(value?: any): void {
+    function commitEdit(value?: unknown): void {
         const ed = editing.activeEditor.value;
         if (!ed) return;
 
@@ -242,7 +242,7 @@ export function useTGridActions(p: UseTGridActionsParams) {
 
     function handleCellSelect(
         rowIndex: number,
-        rowId: any,
+        rowId: TGridRowId,
         columnKey: string,
         columnKeys: string[],
         e: MouseEvent,
@@ -284,7 +284,7 @@ export function useTGridActions(p: UseTGridActionsParams) {
     /** �_�u���N���b�N ? TextBox / Time / Date / Combo �𑦕ҏW�ilegacy MGrid �����j */
     function handleCellDoubleClick(
         rowIndex: number,
-        rowId: any,
+        rowId: TGridRowId,
         columnKey: string,
         columnKeys: string[],
         e: MouseEvent,
@@ -440,7 +440,7 @@ export function useTGridActions(p: UseTGridActionsParams) {
     }
 
     /** �G���[�_�C�A���O�s�N���b�N ? �Y���Z���փX�N���[���E�I���E�_�� */
-    async function focusCellById(rowId: any, columnKey: string): Promise<void> {
+    async function focusCellById(rowId: TGridRowId, columnKey: string): Promise<void> {
         const pk = optionsRef.value.primaryKey;
         const rows = pipelineData.value;
         const globalIndex = rows.findIndex((r) => r[pk] == rowId);
@@ -519,7 +519,7 @@ export function useTGridActions(p: UseTGridActionsParams) {
         tooltip.hide();
     }
 
-    function handleBodyScroll(el: any): void {
+    function handleBodyScroll(el: HTMLElement): void {
         virtualScroll.onScroll(el);
     }
 
@@ -527,13 +527,13 @@ export function useTGridActions(p: UseTGridActionsParams) {
         virtualScroll.setViewportHeight(h);
     }
 
-    function getCellTooltipText(row: Record<string, any>, col: TGridColumn): string | undefined {
-        const fn = (col as TGridColumn & { tooltip?: (row: Record<string, any>) => string }).tooltip;
+    function getCellTooltipText(row: Record<string, unknown>, col: TGridColumn): string | undefined {
+        const fn = (col as TGridColumn & { tooltip?: (row: Record<string, unknown>) => string }).tooltip;
         if (typeof fn === 'function') return fn(row);
         return undefined;
     }
 
-    function getCellErrorMessage(rowId: any, columnKey: string): string | undefined {
+    function getCellErrorMessage(rowId: TGridRowId, columnKey: string): string | undefined {
         return validation.errors.value.find((e) => e.id === rowId && e.columnKey === columnKey)?.message;
     }
 

@@ -1,14 +1,14 @@
 /**
  * NtsTGrid  EdefineExpose imperative API equivalent to defineExpose
  */
-import type {TGridCellError} from '../types';
+import type {TGridCellError, TGridRowId} from '../types';
 import type {useTGrid} from '../useTGrid';
 
 export function useTGridExposeApi(
     grid: ReturnType<typeof useTGrid>,
     scrollToRowIndex: (rowIndex: number) => void,
 ) {
-    function dataSource(): Record<string, any>[] {
+    function dataSource(): Record<string, unknown>[] {
         return grid.getDataSource();
     }
 
@@ -100,8 +100,8 @@ export function useTGridExposeApi(
         grid.setState(id, key, states);
     }
 
-    function clearState(idArr: any[], key?: string) {
-        grid.clearState(idArr, key);
+    function clearState(idArr: unknown[], key?: string) {
+        grid.clearState(idArr as TGridRowId[], key);
     }
 
     function disableNtsControlAt(id: any, key: string) {
@@ -128,7 +128,7 @@ export function useTGridExposeApi(
         grid.setHeaderText(key, text, group);
     }
 
-    function resetOrigDataSource(ds?: Record<string, any>[]) {
+    function resetOrigDataSource(ds?: Record<string, unknown>[]) {
         grid.resetOrigDataSource(ds);
     }
 
@@ -152,14 +152,14 @@ export function useTGridExposeApi(
         grid.showHiddenRows();
     }
 
-    function insertRow(row: Record<string, any>) {
+    function insertRow(row: Record<string, unknown>) {
         grid.insertRow(row);
     }
 
     function replace(
         key: string,
-        condition: (value: any, row: Record<string, any>) => boolean,
-        valueFn: (value: any, row: Record<string, any>) => any,
+        condition: (value: any, row: Record<string, unknown>) => boolean,
+        valueFn: (value: any, row: Record<string, unknown>) => any,
     ) {
         return grid.replace(key, condition, valueFn);
     }

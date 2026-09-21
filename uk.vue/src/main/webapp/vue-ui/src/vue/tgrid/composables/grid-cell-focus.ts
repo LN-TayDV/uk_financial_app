@@ -1,16 +1,19 @@
-/** —G———[—_—C—A———O ? —Y———Z———ÖƒX—N———[———E—I———E—_—— */
+/**
+ * Grid cell focus — tìm ô, blink, request focus
+ */
+import type {TGridRowId} from '../types';
 
 export const TGRID_FOCUS_CELL_EVENT = 'tgrid-focus-cell';
 
 export interface TGridFocusCellDetail {
-    rowId: any;
+    rowId: TGridRowId;
     columnKey: string;
 }
 
-/** rowId / columnKey —— body td —————— */
+/** Tìm td theo rowId / columnKey */
 export function findGridCellElement(
     gridRoot: HTMLElement,
-    rowId: any,
+    rowId: TGridRowId,
     columnKey: string,
 ): HTMLElement | null {
     const id = String(rowId);
@@ -18,19 +21,17 @@ export function findGridCellElement(
     const hit = gridRoot.querySelector<HTMLElement>(
         `td[data-tg-row-id="${cssEscape(id)}"][data-tg-col-key="${cssEscape(key)}"]`,
     );
-    if (hit) {
-        return hit;
-    }
-    // happy-dom ? attribute value selector ———————È‚——Â‹————— fallback
+    if (hit) return hit;
+    // fallback: querySelectorAll
     const cells = Array.from(
-        gridRoot.querySelectorAll('td[data-tg-row-id][data-tg-col-key]'),
+        gridRoot.querySelectorAll<HTMLElement>('td[data-tg-row-id][data-tg-col-key]'),
     );
     for (const cell of cells) {
         if (
             cell.getAttribute('data-tg-row-id') === id
             && cell.getAttribute('data-tg-col-key') === key
         ) {
-            return cell as HTMLElement;
+            return cell;
         }
     }
     return null;
@@ -45,7 +46,7 @@ function cssEscape(value: string): string {
 
 let blinkTimer: ReturnType<typeof setTimeout> | undefined;
 
-/** —A———}—E———g—— ? —_—Åƒ^—C—}—[———— */
+/** Xóa blink animation */
 export function clearGridCellBlink(): void {
     if (blinkTimer) {
         clearTimeout(blinkTimer);
@@ -53,14 +54,14 @@ export function clearGridCellBlink(): void {
     }
 }
 
-/** legacy input ———— ? —Ô˜g—_—— */
+/** Blink ô lỗi để user thấy */
 export function blinkGridCell(td: HTMLElement, cycles = 3, intervalMs = 280): void {
     if (blinkTimer) {
         clearTimeout(blinkTimer);
         blinkTimer = undefined;
     }
     td.classList.remove('tgrid-cell-error-focus');
-    // reflow —— animation —ÄŠJ
+    // reflow để restart animation
     void td.offsetWidth;
     td.classList.add('tgrid-cell-error-focus');
 
@@ -70,10 +71,10 @@ export function blinkGridCell(td: HTMLElement, cycles = 3, intervalMs = 280): vo
     }, cycles * intervalMs * 2);
 }
 
-/** grid —z—X—g—Öƒt—H—[—J—X—v—— ? NtsTGrid ————M */
+/** Gửi event để tgrid focus vào ô */
 export function requestGridCellFocus(
     grid: HTMLElement,
-    rowId: any,
+    rowId: TGridRowId,
     columnKey: string,
 ): void {
     grid.dispatchEvent(

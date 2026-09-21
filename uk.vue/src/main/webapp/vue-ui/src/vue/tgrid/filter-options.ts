@@ -57,7 +57,7 @@ function normalizeFilterMinutes(filterValue: any): number | null {
     return Number.isNaN(n) ? null : n;
 }
 
-export function normalizeDateKey(v: any): string | null {
+export function normalizeDateKey(v: unknown): string | null {
     if (v === null || v === undefined) return null;
     if (typeof v === 'string') {
         const s = v.trim();

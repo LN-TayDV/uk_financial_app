@@ -1,25 +1,25 @@
 import type {Ref} from 'vue';
 import {ref} from 'vue';
 
-import type {TGridCellError, TGridColumn, TGridOptions} from '../types';
+import type {TGridCellError, TGridColumn, TGridOptions, TGridRowId} from '../types';
 import {createColumnFieldValidator} from '../useTGridColumnValidator';
 import {errorContextKey, mergeAllPageErrors} from './error-context-cache';
 import {cloneDeep} from './utils';
 
 export interface TGridValidationSkip {
     isColumnHidden?: (columnKey: string) => boolean;
-    isCellLocked?: (rowId: any, columnKey: string) => boolean;
-    isCellDisabled?: (rowId: any, columnKey: string) => boolean;
+    isCellLocked?: (rowId: TGridRowId, columnKey: string) => boolean;
+    isCellDisabled?: (rowId: TGridRowId, columnKey: string) => boolean;
 }
 
 export interface TGridValidationContext {
-    getErrorContext?: () => { page: any; sheet: string };
+    getErrorContext?: () => { page: string | number; sheet: string };
 }
 
-/** khl ? validationerror displayhpl.ColumnFieldValidator equivalent */
+/** khl — validation error display, ColumnFieldValidator equivalent */
 export function useTGridValidation(
     optionsRef: Ref<TGridOptions>,
-    getCellValue: (row: Record<string, any>, col: TGridColumn) => any,
+    getCellValue: (row: Record<string, unknown>, col: TGridColumn) => unknown,
     skip?: TGridValidationSkip,
     context?: TGridValidationContext,
 ) {
@@ -65,7 +65,7 @@ export function useTGridValidation(
         optionsRef.value.errorResolved?.();
     }
 
-    function validateCell(row: Record<string, any>, col: TGridColumn): TGridCellError | null {
+    function validateCell(row: Record<string, unknown>, col: TGridColumn): TGridCellError | null {
         const pk = optionsRef.value.primaryKey;
         const validator = createColumnFieldValidator(col);
         if (!validator) return null;
@@ -74,7 +74,7 @@ export function useTGridValidation(
         const result = validator.validate(text);
         if (result.isValid) return null;
         return {
-            id: row[pk],
+            id: row[pk] as TGridRowId,
             columnKey: col.key,
             message: result.errorMessage,
             messageId: result.errorCode,
@@ -82,7 +82,7 @@ export function useTGridValidation(
     }
 
     function validate(
-        rows: Record<string, any>[],
+        rows: Record<string, unknown>[],
         columns: TGridColumn[],
         allPages = false,
     ): TGridCellError[] {
@@ -97,7 +97,7 @@ export function useTGridValidation(
             const rowId = row[pk];
             for (const col of cols) {
                 if (skip?.isColumnHidden?.(col.key)) continue;
-                if (skip?.isCellLocked?.(rowId, col.key) || skip?.isCellDisabled?.(rowId, col.key)) {
+                if (skip?.isCellLocked?.(rowId as TGridRowId, col.key) || skip?.isCellDisabled?.(rowId as TGridRowId, col.key)) {
                     continue;
                 }
                 const err = validateCell(row, col);

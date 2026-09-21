@@ -1,5 +1,5 @@
 /**
- * tc.bindVertWheel ? vertical wheeltgrid.ts 3907+
+ * tc.bindVertWheel — vertical wheel scroll tgrid.ts 3907+
  */
 import type {Ref} from 'vue';
 
@@ -7,20 +7,20 @@ import {measureScrollbarWidth} from '../grid-layout';
 
 const WHEEL_STEP = 50;
 
-/** tgrid.ts ? bottom edge detectionscrollHeight - scrollTop + scrollWidth ? clientHeight */
+/** Kiểm tra đã cuộn đến đáy chưa */
 function isAtScrollBottom(el: HTMLElement, scrollTop: number): boolean {
     const gutter = measureScrollbarWidth();
     return Math.abs(el.scrollHeight - scrollTop + gutter - el.clientHeight) < 2;
 }
 
 export interface TGridVertWheelDeps {
-    freeBodyRef: Ref<any>;
-    fixedBodyRef: Ref<any>;
+    freeBodyRef: Ref<HTMLElement | null>;
+    fixedBodyRef: Ref<HTMLElement | null>;
     onEndEdit?: () => void;
 }
 
-/** fixed pane ? overflow-y:hidden forward to free pane when */
-export function handleFixedBodyWheel(e: WheelEvent, freeBody: any): void {
+/** Fixed pane — overflow-y:hidden → forward sang free pane */
+export function handleFixedBodyWheel(e: WheelEvent, freeBody: HTMLElement | null): void {
     if (!freeBody) return;
     e.preventDefault();
     e.stopPropagation();
@@ -34,10 +34,10 @@ export function handleFixedBodyWheel(e: WheelEvent, freeBody: any): void {
     freeBody.scrollTop = Math.max(0, value + direction * os);
 }
 
-/** free pane ? legacy bindVertWheel($body, true) */
+/** Free pane — legacy bindVertWheel($body, true) */
 export function handleFreeBodyWheel(
     e: WheelEvent,
-    freeBody: any,
+    freeBody: HTMLElement | null,
     onEndEdit?: () => void,
 ): void {
     if (!freeBody) return;

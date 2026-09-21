@@ -3,7 +3,7 @@
  */
 import type {Ref} from 'vue';
 import {resolveComboOptions} from '../control-options';
-import type {TGridColumn, TGridNtsControl, TGridOptions} from '../types';
+import type {TGridColumn, TGridNtsControl, TGridOptions, TGridRowId} from '../types';
 import type {TGridColumnsApi} from './useTGridColumns';
 import type {TGridControlsApi} from './useTGridControls';
 
@@ -14,13 +14,13 @@ export interface SpecialColumnDef {
     type: string;
     onChange: (
         columnKey: string,
-        rowId: any,
-        value: any,
-        prevData: any,
-    ) => Promise<any>;
+        rowId: TGridRowId,
+        value: unknown,
+        prevData: Record<string, unknown>,
+    ) => Promise<unknown>;
 }
 
-function comboCodeIdentity(_key: string, _id: any, value: any): Promise<any> {
+function comboCodeIdentity(_key: string, _id: any, value: unknown): Promise<unknown> {
     if (value == null || value === '') return Promise.resolve('-1');
     return Promise.resolve(value);
 }
@@ -53,9 +53,9 @@ export function useTGridSpecialColumn(
     optionsRef: Ref<TGridOptions>,
     columns: TGridColumnsApi,
     controls: TGridControlsApi,
-    getCellValue: (row: Record<string, any>, col: TGridColumn) => any,
-    getRowById: (id: any) => Record<string, any> | undefined,
-    updateCell: (id: any, key: string, value: any) => boolean,
+    getCellValue: (row: Record<string, unknown>, col: TGridColumn) => any,
+    getRowById: (id: TGridRowId) => Record<string, unknown> | undefined,
+    updateCell: (id: any, key: string, value: unknown) => boolean,
 ) {
     function nextColumnKey(columnKey: string): string | null {
         const flat = columns.activeFlatColumns.value;
@@ -69,7 +69,7 @@ export function useTGridSpecialColumn(
     }
 
     async function trySpecialPaste(
-        rowId: any,
+        rowId: TGridRowId,
         columnKey: string,
         pastedText: string,
         origValue: any,
@@ -84,7 +84,7 @@ export function useTGridSpecialColumn(
         const row = getRowById(rowId);
         if (!row) return true;
 
-        let res: any;
+        let res: unknown;
         try {
             res = await special.onChange(columnKey, rowId, pastedText, origValue);
         } catch {

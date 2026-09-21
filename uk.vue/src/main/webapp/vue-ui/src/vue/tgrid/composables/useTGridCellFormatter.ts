@@ -1,9 +1,9 @@
 /**
- * CellColor / TextColor / TextStyle / HeaderStyles ? ntsgrid color.CellFormatter equivalent
+ * CellColor / TextColor / TextStyle / HeaderStyles — ntsgrid color.CellFormatter equivalent
  */
 import {computed, type Ref} from 'vue';
 import {findFeature} from './utils';
-import type {TGridOptions} from '../types';
+import type {TGridOptions, TGridRowId} from '../types';
 
 const NTS_TEXT_COLOR = 'TextColor';
 const NTS_TEXT_STYLE = 'TextStyle';
@@ -14,14 +14,14 @@ interface TextColorFeature {
     rowId: string;
     columnKey: string;
     color: string;
-    colorsTable: Record<string, any>[];
+    colorsTable: Record<string, unknown>[];
 }
 
 interface TextStyleFeature {
     rowId: string;
     columnKey: string;
     style: string;
-    styles: Record<string, any>[];
+    styles: Record<string, unknown>[];
 }
 
 interface HeaderStyleColumn {
@@ -31,7 +31,7 @@ interface HeaderStyleColumn {
     cssClass?: string;
 }
 
-function groupByField<T extends Record<string, any>>(
+function groupByField<T extends Record<string, unknown>>(
     rows: T[],
     rowField: string,
     colField: string,
@@ -66,19 +66,19 @@ export function useTGridCellFormatter(optionsRef: Ref<TGridOptions>) {
     const cellColorMap = computed(() => {
         const ft = cellColorFt.value;
         if (!ft?.colorsTable) return null;
-        return groupByField(ft.colorsTable as Record<string, any>[], ft.rowId, ft.columnKey);
+        return groupByField(ft.colorsTable, ft.rowId, ft.columnKey);
     });
 
     const textColorMap = computed(() => {
         const ft = textColorFt.value;
         if (!ft?.colorsTable) return null;
-        return groupByField(ft.colorsTable as Record<string, any>[], ft.rowId, ft.columnKey);
+        return groupByField(ft.colorsTable, ft.rowId, ft.columnKey);
     });
 
     const textStyleMap = computed(() => {
         const ft = textStyleFt.value;
         if (!ft?.styles) return null;
-        return groupByField(ft.styles as Record<string, any>[], ft.rowId, ft.columnKey);
+        return groupByField(ft.styles, ft.rowId, ft.columnKey);
     });
 
     const headerStyleMap = computed(() => {
@@ -88,13 +88,13 @@ export function useTGridCellFormatter(optionsRef: Ref<TGridOptions>) {
         return map;
     });
 
-    function getCellTextStyle(rowId: any, columnKey: string): Record<string, string> {
+    function getCellTextStyle(rowId: TGridRowId, columnKey: string): Record<string, string> {
         const style: Record<string, string> = {};
         const ft = textColorFt.value;
         const map = textColorMap.value;
         if (ft && map) {
-            const entry: any = map[String(rowId)]?.[columnKey]?.[0];
-            const colorVal: any = entry?.[ft.color];
+            const entry = map[String(rowId)]?.[columnKey]?.[0] as Record<string, unknown> | undefined;
+            const colorVal = entry?.[ft.color] as string | undefined;
             if (typeof colorVal === 'string' && colorVal.startsWith('#')) {
                 style.color = colorVal;
             }
@@ -102,13 +102,13 @@ export function useTGridCellFormatter(optionsRef: Ref<TGridOptions>) {
         return style;
     }
 
-    function getCellTextClasses(rowId: any, columnKey: string): string[] {
+    function getCellTextClasses(rowId: TGridRowId, columnKey: string): string[] {
         const classes: string[] = [];
         const colorFt = textColorFt.value;
         const colorMap = textColorMap.value;
         if (colorFt && colorMap) {
-            const entry = colorMap[String(rowId)]?.[columnKey]?.[0];
-            const colorVal = entry?.[colorFt.color];
+            const entry = colorMap[String(rowId)]?.[columnKey]?.[0] as Record<string, unknown> | undefined;
+            const colorVal = entry?.[colorFt.color] as string | undefined;
             if (typeof colorVal === 'string' && !colorVal.startsWith('#')) {
                 classes.push(colorVal);
             }
@@ -116,8 +116,8 @@ export function useTGridCellFormatter(optionsRef: Ref<TGridOptions>) {
         const styleFt = textStyleFt.value;
         const styleMap = textStyleMap.value;
         if (styleFt && styleMap) {
-            const entry: any = styleMap[String(rowId)]?.[columnKey]?.[0];
-            const cls: any = entry?.[styleFt.style];
+            const entry = styleMap[String(rowId)]?.[columnKey]?.[0] as Record<string, unknown> | undefined;
+            const cls = entry?.[styleFt.style] as string | undefined;
             if (typeof cls === 'string') classes.push(cls);
         }
         return classes;
@@ -137,13 +137,13 @@ export function useTGridCellFormatter(optionsRef: Ref<TGridOptions>) {
         return col?.cssClass ? [col.cssClass] : [];
     }
 
-    function getCellBackgroundStyle(rowId: any, columnKey: string): Record<string, string> {
+    function getCellBackgroundStyle(rowId: TGridRowId, columnKey: string): Record<string, string> {
         const style: Record<string, string> = {};
         const ft = cellColorFt.value;
         const map = cellColorMap.value;
         if (ft && map) {
-            const entry: any = map[String(rowId)]?.[columnKey]?.[0];
-            const colorVal: any = entry?.[ft.color];
+            const entry = map[String(rowId)]?.[columnKey]?.[0] as Record<string, unknown> | undefined;
+            const colorVal = entry?.[ft.color] as string | undefined;
             if (typeof colorVal === 'string' && colorVal.startsWith('#')) {
                 style.backgroundColor = colorVal;
             }
@@ -151,13 +151,13 @@ export function useTGridCellFormatter(optionsRef: Ref<TGridOptions>) {
         return style;
     }
 
-    function getCellBackgroundClasses(rowId: any, columnKey: string): string[] {
+    function getCellBackgroundClasses(rowId: TGridRowId, columnKey: string): string[] {
         const classes: string[] = [];
         const ft = cellColorFt.value;
         const map = cellColorMap.value;
         if (ft && map) {
-            const entry: any = map[String(rowId)]?.[columnKey]?.[0];
-            const colorVal: any = entry?.[ft.color];
+            const entry = map[String(rowId)]?.[columnKey]?.[0] as Record<string, unknown> | undefined;
+            const colorVal = entry?.[ft.color] as string | undefined;
             if (typeof colorVal === 'string' && !colorVal.startsWith('#')) {
                 classes.push(colorVal);
             }

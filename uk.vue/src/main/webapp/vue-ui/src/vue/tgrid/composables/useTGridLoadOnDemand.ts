@@ -6,7 +6,7 @@ import {ajax} from '../../../request/ajax';
 import {cloneDeep} from './utils';
 import type {TGridCoreApi} from './useTGridCore';
 import type {TGridPagingApi} from './useTGridPaging';
-import type {TGridOptions} from '../types';
+import type {TGridOptions, TGridRowId} from '../types';
 
 export interface TGridLoadOnDemandFeature {
     name: 'LoadOnDemand';
@@ -14,9 +14,9 @@ export interface TGridLoadOnDemandFeature {
     pageRecordsPath: string;
 }
 
-function promiseFromJq<T = any>(p: any): Promise<T> {
+function promiseFromJq<T = any>(p: unknown): Promise<T> {
     return new Promise((resolve, reject) => {
-        const jqP = p as { done?: (fn: (v: T) => void) => { fail?: (fn: (e: any) => void) => void } };
+        const jqP = p as { done?: (fn: (v: T) => void) => { fail?: (fn: (e: unknown) => void) => void } };
         if (jqP?.done) {
             jqP.done((v) => resolve(v)).fail?.((e) => reject(e));
             return;
@@ -27,7 +27,7 @@ function promiseFromJq<T = any>(p: any): Promise<T> {
 
 export type TGridLoadOnDemandDeps = {
     /** transport for tests / replacement */
-    ajaxFn?: (path: string, data?: any) => any;
+    ajaxFn?: (path: string, data?: unknown) => any;
 };
 
 export function useTGridLoadOnDemand(
@@ -52,7 +52,7 @@ export function useTGridLoadOnDemand(
 
     async function loadLazy(
         path: string,
-        keys: any[],
+        keys: TGridRowId[],
         startIndex: number,
         endIndex: number,
         dataSource: Record<string, any>[],

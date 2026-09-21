@@ -1,10 +1,11 @@
 import {ref} from 'vue';
+import type {TGridRowId} from '../types';
 
-/** su.annuler ? edit historyCtrl+Z */
+/** su.annuler — edit history Ctrl+Z */
 export interface UndoCellEntry {
-    rowId: any;
+    rowId: TGridRowId;
     columnKey: string;
-    oldValue: any;
+    oldValue: unknown;
 }
 
 export interface UndoSession {
@@ -13,7 +14,7 @@ export interface UndoSession {
 }
 
 export function useTGridUndo(
-    applyCellValue: (rowId: any, columnKey: string, value: any) => void,
+    applyCellValue: (rowId: TGridRowId, columnKey: string, value: unknown) => void,
 ) {
     const history = ref<UndoSession[]>([]);
     let suppressRecord = false;
@@ -27,7 +28,7 @@ export function useTGridUndo(
         if (history.value.length > 50) history.value.shift();
     }
 
-    function recordChange(rowId: any, columnKey: string, oldValue: any, newValue: any) {
+    function recordChange(rowId: TGridRowId, columnKey: string, oldValue: unknown, newValue: unknown) {
         if (suppressRecord) return;
         if (oldValue === newValue) return;
         pushSession([{rowId, columnKey, oldValue}]);
@@ -74,7 +75,7 @@ export function useTGridUndo(
 
 export type TGridUndoApi = ReturnType<typeof useTGridUndo>;
 
-/** Global export surfacewindow.nts.uk ? registerNtsUkGlobals used bydo not remove */
+/** Global export surfacewindow.nts.uk — registerNtsUkGlobals used bydo not remove */
 export const common_ui_tgrid_composables_useTGridUndo = {
     useTGridUndo,
 } as const;

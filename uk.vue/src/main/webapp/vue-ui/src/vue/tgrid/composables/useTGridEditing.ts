@@ -1,8 +1,8 @@
 import {ref} from 'vue';
 
 import {CONTROL_TYPE, isClickToEditControl} from '../control-types';
-
 import {eventDomElement} from '../dom-ref';
+import type {TGridRowId} from '../types';
 
 /** su ? inline edit */
 
@@ -19,7 +19,7 @@ export interface TGridActiveEditor {
 
     rowIndex: number;
 
-    rowId: any;
+    rowId: TGridRowId;
 
     columnKey: string;
 
@@ -37,7 +37,7 @@ export function useTGridEditing() {
 
     let docHandler: ((e: MouseEvent) => void) | null = null;
 
-    function isEditing(rowId: any, columnKey: string): boolean {
+    function isEditing(rowId: TGridRowId, columnKey: string): boolean {
 
         const e = activeEditor.value;
 
@@ -47,7 +47,7 @@ export function useTGridEditing() {
 
     function beginEdit(
         rowIndex: number,
-        rowId: any,
+        rowId: TGridRowId,
         columnKey: string,
         controlType: string,
         dataType?: string,
@@ -68,7 +68,7 @@ export function useTGridEditing() {
 
     function tryBeginEdit(
         rowIndex: number,
-        rowId: any,
+        rowId: TGridRowId,
         columnKey: string,
         controlType: string,
         alreadySelected: boolean,

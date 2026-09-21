@@ -4,7 +4,7 @@
 import {computed, ref, type Ref} from 'vue';
 
 export interface VirtualRowItem {
-    row: Record<string, any>;
+    row: Record<string, unknown>;
     /** real index inside pageData */
     index: number;
 }
@@ -20,7 +20,7 @@ export interface VirtualScrollWindow {
 const DEFAULT_BUFFER = 3;
 
 export function useTGridVirtualScroll(
-    rows: Ref<Record<string, any>[]>,
+    rows: Ref<Record<string, unknown>[]>,
     rowHeightPx: Ref<number>,
     enabled: Ref<boolean>,
     minRows?: Ref<number | undefined>,
@@ -33,8 +33,9 @@ export function useTGridVirtualScroll(
         viewportHeight.value = Math.max(1, h);
     }
 
-    function onScroll(el: any): void {
-        scrollTop.value = el.scrollTop;
+    function onScroll(el: HTMLElement | Event): void {
+        const target = el instanceof Event ? el.currentTarget as HTMLElement : el;
+        scrollTop.value = target.scrollTop;
     }
 
     const rowCount = computed(() => {

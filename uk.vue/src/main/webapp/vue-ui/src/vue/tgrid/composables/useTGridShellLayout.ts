@@ -207,11 +207,11 @@ export function useTGridShellLayout(
     let vertScrollSyncing = false;
 
     const syncFreeScrollX = (e: Event) => {
-        const el: any = eventTargetEl(e);
+        const el = eventTargetEl(e) as HTMLElement;
         grid.handleBodyScroll(el);
         const scrollLeft: number = el?.scrollLeft ?? 0;
-        const headerEl: any = freeHeaderRef.value;
-        const summaryEl: any = freeSummaryRef.value;
+        const headerEl = freeHeaderRef.value as HTMLElement;
+        const summaryEl = freeSummaryRef.value as HTMLElement;
         if (headerEl) headerEl.scrollLeft = scrollLeft;
         if (summaryEl) summaryEl.scrollLeft = scrollLeft;
         syncScrollBarFromFreeBody();
@@ -219,10 +219,10 @@ export function useTGridShellLayout(
 
     const syncVerticalScroll = (e: Event) => {
         if (vertScrollSyncing) return;
-        const el: any = eventTargetEl(e);
+        const el = eventTargetEl(e) as HTMLElement;
         grid.handleBodyScroll(el);
-        const free: any = freeBodyRef.value;
-        const fixed: any = fixedBodyRef.value;
+        const free = freeBodyRef.value as HTMLElement;
+        const fixed = fixedBodyRef.value as HTMLElement;
         if (!free || !fixed) return;
         vertScrollSyncing = true;
         const scrollTop: number = el?.scrollTop ?? 0;
@@ -238,16 +238,16 @@ export function useTGridShellLayout(
     function scrollToRowIndex(rowIndex: number) {
         const rh = grid.rowHeightPx.value;
         const top: number = rowIndex * rh;
-        const free: any = freeBodyRef.value;
-        const fixed: any = fixedBodyRef.value;
+        const free = freeBodyRef.value as HTMLElement;
+        const fixed = fixedBodyRef.value as HTMLElement;
         if (free) free.scrollTop = top;
         if (fixed) fixed.scrollTop = top;
         grid.virtualScroll.scrollToRow(rowIndex);
     }
 
     function syncVerticalScrollFromFree() {
-        const free: any = freeBodyRef.value;
-        const fixed: any = fixedBodyRef.value;
+        const free = freeBodyRef.value as HTMLElement;
+        const fixed = fixedBodyRef.value as HTMLElement;
         if (!free || !fixed || vertScrollSyncing) return;
         vertScrollSyncing = true;
         fixed.scrollTop = free.scrollTop;
@@ -265,8 +265,8 @@ export function useTGridShellLayout(
 
     function resetBodyScroll() {
         nextTick(() => {
-            const free: any = freeBodyRef.value;
-            const fixed: any = fixedBodyRef.value;
+            const free = freeBodyRef.value as HTMLElement;
+            const fixed = fixedBodyRef.value as HTMLElement;
             if (free) free.scrollTop = 0;
             if (fixed) fixed.scrollTop = 0;
         });
@@ -289,7 +289,7 @@ export function useTGridShellLayout(
     }
 
     function syncScrollBarFromFreeBody() {
-        const fb: any = freeBodyRef.value;
+        const fb = freeBodyRef.value as HTMLElement;
         if (!fb) return;
         const gw: number = Math.max(0, fb.offsetWidth - fb.clientWidth);
         const gh: number = Math.max(0, fb.offsetHeight - fb.clientHeight);
@@ -305,7 +305,7 @@ export function useTGridShellLayout(
 
     /** tgrid.ts  Efree overflow:scroll unchangedhorizontal scroll via syncFreeScrollX header sync */
     function syncFreeBodyOverflowX() {
-        const el: any = freeBodyRef.value;
+        const el = freeBodyRef.value as HTMLElement;
         if (!el) return;
         el.style.overflow = HR_OVERFLOW_SCROLL;
     }
@@ -325,7 +325,7 @@ export function useTGridShellLayout(
     );
 
     onMounted(() => {
-        const rootEl: any = rootRef.value;
+        const rootEl = rootRef.value as HTMLElement;
         grid.registerScrollToRow(scrollToRowIndex);
         grid.loadSavedWidths(rootEl?.id);
         grid.setBodyViewportHeight(bodyHeight.value);

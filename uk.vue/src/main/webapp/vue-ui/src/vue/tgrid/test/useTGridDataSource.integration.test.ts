@@ -40,8 +40,8 @@ describe('useTGridDataSource integration', () => {
         const merged = ds.buildMergedData();
         const n = ds.replaceColumn(
             'amount',
-            (v) => v <= 20,
-            (v) => v + 100,
+            (v) => (v as number) <= 20,
+            (v) => (v as number) + 100,
             merged,
         );
         assert.equal(n, 2);

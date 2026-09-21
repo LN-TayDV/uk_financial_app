@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {describe, it} from 'node:test';
 
+import type {TGridRowId} from '../types';
 import {useTGridUndo} from '../composables/useTGridUndo';
 import {mountGridStack} from './integration-harness';
 
@@ -12,7 +13,7 @@ describe('useTGridUndo integration', () => {
         const col = columns.activeFlatColumns.value.find((c) => c.key === 'name')!;
         const oldVal = getCellValue(row, col);
         applyCellValue(row.id, 'name', 'Changed');
-        undo.recordChange(row.id, 'name', oldVal, 'Changed');
+        undo.recordChange(row.id as TGridRowId, 'name', oldVal, 'Changed');
         undo.annuler();
         assert.equal(getCellValue(mergedData.value[0], col), oldVal);
     });
