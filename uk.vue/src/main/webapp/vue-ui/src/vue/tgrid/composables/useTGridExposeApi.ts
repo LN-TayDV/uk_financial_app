@@ -12,7 +12,7 @@ export function useTGridExposeApi(
         return grid.getDataSource();
     }
 
-    function updateCell(id: TGridRowId, key: string, value: any): boolean {
+    function updateCell(id: TGridRowId, key: string, value: unknown): boolean {
         return grid.updateCell(id, key, value);
     }
 
