@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAMPLE-001 — Danh sách Tài khoản Ngân hàng (UK Style)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --uk-app-primary: #1973B5;
+      --uk-app-danger: #DB4F51;
+      --uk-app-border: #e8e8e8;
+      --uk-app-gap: 16px;
+      --uk-app-gap-sm: 12px;
+      --uk-app-bg: #f5f5f5;
+      --uk-app-surface: #ffffff;
+      --uk-app-text: #1a1a1a;
+      --uk-app-text-light: #666666;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--uk-app-bg);
+      color: var(--uk-app-text);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* ===== SCREEN SHELL ===== */
+    .screen-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    /* ===== FUNCTION BAR (TOOLBAR) ===== */
+    .function-bar {
+      background: var(--uk-app-surface);
+      border-bottom: 1px solid var(--uk-app-border);
+      padding: 0;
+      flex-shrink: 0;
+    }
+    .function-bar__toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 16px;
+      min-height: 48px;
+    }
+    .toolbar-filters {
+      display: flex;
+      gap: var(--uk-app-gap);
+      align-items: center;
+    }
+    .toolbar-actions {
+      display: flex;
+      gap: 8px;
+      margin-left: auto;
+    }
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .filter-label {
+      font-size: 13px;
+      color: var(--uk-app-text-light);
+    }
+
+    /* ===== CONTENT LAYOUT (Master-Detail) ===== */
+    .master-detail-layout {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+    .master-panel {
+      width: 40%;
+      border-right: 1px solid var(--uk-app-border);
+      display: flex;
+      flex-direction: column;
+      background: var(--uk-app-surface);
+    }
+    .detail-panel {
+      width: 60%;
+      display: flex;
+      flex-direction: column;
+      background: var(--uk-app-surface);
+      overflow: auto;
+    }
+
+    /* ===== GRID (Master) ===== */
+    .grid-container {
+      flex: 1;
+      overflow: auto;
+    }
+    .data-grid {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .data-grid th,
+    .data-grid td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--uk-app-border);
+    }
+    .data-grid th {
+      background: #fafafa;
+      font-weight: 500;
+      color: var(--uk-app-text-light);
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.5px;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+    .data-grid tr:hover td {
+      background: #f8f8f8;
+    }
+    .data-grid tr.selected td {
+      background: #e8f4fc;
+    }
+    .data-grid tr {
+      cursor: pointer;
+    }
+    .cell-currency {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ===== FORM LAYOUT (Detail) ===== */
+    .form-layout {
+      padding: var(--uk-app-gap);
+      flex: 1;
+    }
+    .form-section {
+      background: var(--uk-app-surface);
+      border: 1px solid var(--uk-app-border);
+      border-radius: 4px;
+      padding: var(--uk-app-gap);
+      margin-bottom: var(--uk-app-gap);
+    }
+    .form-section__title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: var(--uk-app-gap);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--uk-app-border);
+    }
+
+    /* ===== B2 CRITERIA LAYOUT ===== */
+    .criteria-row {
+      display: flex;
+      gap: var(--uk-app-gap);
+      margin-bottom: var(--uk-app-gap-sm);
+    }
+    .criteria-row:last-child {
+      margin-bottom: 0;
+    }
+    .criteria-box {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .criteria-box--half { flex: 1; }
+    .criteria-box--third { flex: 1; min-width: 150px; }
+
+    /* ===== FORM CONTROLS ===== */
+    .form-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--uk-app-text);
+    }
+    .form-label--required::after {
+      content: ' *';
+      color: var(--uk-app-danger);
+    }
+    .form-control {
+      padding: 8px 10px;
+      border: 1px solid var(--uk-app-border);
+      border-radius: 4px;
+      font-size: 14px;
+      background: white;
+      min-height: 32px;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--uk-app-primary);
+      box-shadow: 0 0 0 2px rgba(25, 115, 181, 0.1);
+    }
+    .form-control:disabled {
+      background: #f5f5f5;
+      color: var(--uk-app-text-light);
+    }
+    .form-control--currency {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    select.form-control {
+      cursor: pointer;
+    }
+
+    /* ===== BUTTONS ===== */
+    .nts-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 16px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      transition: all 0.15s ease;
+      gap: 6px;
+    }
+    .nts-button--primary {
+      background: var(--uk-app-primary);
+      color: white;
+    }
+    .nts-button--primary:hover {
+      background: #1565a8;
+    }
+    .nts-button--default {
+      background: white;
+      border: 1px solid var(--uk-app-border);
+      color: var(--uk-app-text);
+    }
+    .nts-button--default:hover {
+      background: #f5f5f5;
+    }
+    .nts-button--danger {
+      background: var(--uk-app-danger);
+      color: white;
+    }
+    .nts-button--danger:hover {
+      background: #c44649;
+    }
+    .nts-button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .nts-button-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      font-size: 14px;
+      color: var(--uk-app-primary);
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+    .nts-button-link:hover {
+      text-decoration: underline;
+    }
+
+    /* ===== ACTIONS BAR ===== */
+    .actions-bar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: var(--uk-app-gap);
+      border-top: 1px solid var(--uk-app-border);
+      background: #fafafa;
+    }
+
+    /* ===== STATUS BADGE ===== */
+    .status-badge {
+      display: inline-flex;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+    .status-badge--active { background: #dcfce7; color: #166534; }
+    .status-badge--inactive { background: #f1f5f9; color: #475569; }
+    .status-badge--blocked { background: #fee2e2; color: #991b1b; }
+
+    /* ===== UK PATTERN LABELS ===== */
+    .pattern-tag {
+      position: fixed;
+      top: 8px;
+      right: 8px;
+      background: rgba(0,0,0,0.7);
+      color: white;
+      padding: 4px 12px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-family: monospace;
+      z-index: 1000;
+    }
+
+    /* ===== EMPTY STATE ===== */
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
+      color: var(--uk-app-text-light);
+      text-align: center;
+    }
+    .empty-state__icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+      opacity: 0.5;
+    }
+    .empty-state__text {
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="pattern-tag">UK Pattern: Master-Detail + Form B2</div>
+
+  <div class="screen-shell">
+    <!-- ===== FUNCTION BAR (TOOLBAR) ===== -->
+    <div class="function-bar">
+      <div class="function-bar__toolbar">
+        <div class="toolbar-filters">
+          <div class="filter-group">
+            <span class="filter-label">Ngân hàng:</span>
+            <select class="form-control" style="width: 180px;">
+              <option value="">Tất cả</option>
+              <option value="VCB">Vietcombank</option>
+              <option value="VTB">VietinBank</option>
+              <option value="ACB">ACB</option>
+              <option value="BIDV">BIDV</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <span class="filter-label">Trạng thái:</span>
+            <select class="form-control" style="width: 140px;">
+              <option value="">Tất cả</option>
+              <option value="ACTIVE">Hoạt động</option>
+              <option value="INACTIVE">Không hoạt động</option>
+              <option value="BLOCKED">Bị khóa</option>
+            </select>
+          </div>
+        </div>
+        <div class="toolbar-actions">
+          <button class="nts-button nts-button--primary">+ Thêm</button>
+          <button class="nts-button nts-button--default">Sửa</button>
+          <button class="nts-button nts-button--danger">Xóa</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== MASTER-DETAIL LAYOUT ===== -->
+    <div class="master-detail-layout">
+      <!-- Master Panel -->
+      <div class="master-panel">
+        <div class="grid-container">
+          <table class="data-grid">
+            <thead>
+              <tr>
+                <th>Mã TK</th>
+                <th>Ngân hàng</th>
+                <th>Số TK</th>
+                <th style="text-align: right;">Số dư</th>
+                <th>Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="selected">
+                <td>VCB-001</td>
+                <td>Vietcombank</td>
+                <td>1234567890</td>
+                <td class="cell-currency">100.000.000.000 ₫</td>
+                <td><span class="status-badge status-badge--active">Hoạt động</span></td>
+              </tr>
+              <tr>
+                <td>VCB-002</td>
+                <td>Vietcombank</td>
+                <td>9876543210</td>
+                <td class="cell-currency">45.000.000.000 ₫</td>
+                <td><span class="status-badge status-badge--active">Hoạt động</span></td>
+              </tr>
+              <tr>
+                <td>VTB-001</td>
+                <td>VietinBank</td>
+                <td>5555666677</td>
+                <td class="cell-currency">30.000.000.000 ₫</td>
+                <td><span class="status-badge status-badge--active">Hoạt động</span></td>
+              </tr>
+              <tr>
+                <td>ACB-001</td>
+                <td>ACB</td>
+                <td>8888999900</td>
+                <td class="cell-currency">15.000.000.000 ₫</td>
+                <td><span class="status-badge status-badge--inactive">Không hoạt động</span></td>
+              </tr>
+              <tr>
+                <td>BIDV-001</td>
+                <td>BIDV</td>
+                <td>1122334455</td>
+                <td class="cell-currency">200.000.000.000 ₫</td>
+                <td><span class="status-badge status-badge--blocked">Bị khóa</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Detail Panel -->
+      <div class="detail-panel">
+        <div class="form-layout">
+          <!-- Thông tin tài khoản -->
+          <div class="form-section">
+            <div class="form-section__title">Thông tin tài khoản</div>
+            <div class="criteria-row">
+              <div class="criteria-box criteria-box--half">
+                <label class="form-label form-label--required">Mã tài khoản</label>
+                <input type="text" class="form-control" value="VCB-001" disabled>
+              </div>
+              <div class="criteria-box criteria-box--half">
+                <label class="form-label form-label--required">Ngân hàng</label>
+                <select class="form-control" disabled>
+                  <option selected>Vietcombank</option>
+                </select>
+              </div>
+            </div>
+            <div class="criteria-row">
+              <div class="criteria-box criteria-box--half">
+                <label class="form-label form-label--required">Số tài khoản</label>
+                <input type="text" class="form-control" value="1234567890" disabled>
+              </div>
+              <div class="criteria-box criteria-box--half">
+                <label class="form-label">Loại tài khoản</label>
+                <select class="form-control" disabled>
+                  <option selected>Tài khoản thanh toán</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Thông tin tài chính -->
+          <div class="form-section">
+            <div class="form-section__title">Thông tin tài chính</div>
+            <div class="criteria-row">
+              <div class="criteria-box criteria-box--third">
+                <label class="form-label">Số dư hiện tại</label>
+                <input type="text" class="form-control form-control--currency" value="100.000.000.000 ₫" disabled>
+              </div>
+              <div class="criteria-box criteria-box--third">
+                <label class="form-label">Ngày mở</label>
+                <input type="text" class="form-control" value="01/01/2024" disabled>
+              </div>
+              <div class="criteria-box criteria-box--third">
+                <label class="form-label">Trạng thái</label>
+                <select class="form-control" disabled>
+                  <option selected>Hoạt động</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ghi chú -->
+          <div class="form-section">
+            <div class="form-section__title">Ghi chú</div>
+            <textarea class="form-control" rows="3" disabled placeholder="Không có ghi chú">Tài khoản chính của công ty TNHH ABC. Dùng cho các giao dịch xuất nhập khẩu.</textarea>
+          </div>
+        </div>
+
+        <!-- Actions Bar -->
+        <div class="actions-bar">
+          <button class="nts-button-link">Quay lại</button>
+          <button class="nts-button nts-button--primary" disabled>Lưu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
