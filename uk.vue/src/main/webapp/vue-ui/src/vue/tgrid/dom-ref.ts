@@ -1,19 +1,19 @@
 import {ref, type Ref} from 'vue';
 
-/** Vue template ref ? DOM element (IntelliJ / legacy compatibility */
-export type TGridDomRef = Ref<any>;
+/** Vue template ref — DOM element (IntelliJ / legacy compatibility) */
+export type TGridDomRef = Ref<HTMLElement | null>;
 
 /** DOM template ref */
-export function domRef(initial: any = null): TGridDomRef {
-    return ref<any>(initial);
+export function domRef(initial: HTMLElement | null = null): TGridDomRef {
+    return ref<HTMLElement | null>(initial);
 }
 
-/** Event.target ? DOM element from target (text node —— parentElement) */
-export function eventTargetEl(e: Event): any {
-    return eventDomElement(e.target) ?? e.target;
+/** Event.target — DOM element from target (text node — parentElement) */
+export function eventTargetEl(e: Event): HTMLElement | null {
+    return eventDomElement(e.target) as HTMLElement | null ?? e.target as HTMLElement | null;
 }
 
-/** Resolve EventTarget to Element ? closest() fails on text nodes */
+/** Resolve EventTarget to Element — closest() fails on text nodes */
 export function eventDomElement(target: EventTarget | null | undefined): Element | null {
     if (target == null) return null;
     if (typeof (target as Element).closest === 'function') {

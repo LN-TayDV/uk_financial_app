@@ -259,7 +259,7 @@ watch(
 
             inputRef.value?.focus();
 
-            inputRef.value?.select();
+            (inputRef.value as HTMLInputElement | null)?.select();
 
         }
 

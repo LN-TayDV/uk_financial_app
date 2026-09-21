@@ -51,7 +51,7 @@ export function loadAdvancedForm(
     return form;
 }
 
-export function minutesToTimeInput(v: any): string {
+export function minutesToTimeInput(v: unknown): string {
     if (v == null || v === '') return '';
     if (typeof v === 'string' && v.includes(':')) return v;
     const n = typeof v === 'number' ? v : parseInt(String(v), 10);

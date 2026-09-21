@@ -46,7 +46,7 @@ watch(
 );
 
 function emitValues() {
-    emit('update:values', dayKeysToFilterValues(selectedKeys.value, treeData.value.dayKeyToRawValues));
+    emit('update:values', dayKeysToFilterValues(selectedKeys.value, treeData.value.dayKeyToRawValues) as string[]);
 }
 
 function toggleExpandYear(year: number) {

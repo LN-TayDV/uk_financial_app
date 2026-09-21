@@ -7,7 +7,7 @@ export const BLANK_DATE_KEY = '__BLANK__';
 
 export interface DayNode {
     key: string;
-    raw: any;
+    raw: unknown;
     day: number;
     label: string;
 }
@@ -31,7 +31,7 @@ export interface DateFilterTreeData {
     hasBlank: boolean;
 }
 
-function isBlankRaw(v: any): boolean {
+function isBlankRaw(v: unknown): boolean {
     if (v === null || v === undefined) return true;
     if (typeof v === 'string' && v.trim() === '') return true;
     return false;
@@ -53,7 +53,7 @@ export function buildDateFilterTree(
     const dayKeyToRawValues = new Map<string, Set<any>>();
     const yearMap = new Map<number, Map<number, Map<string, DayNode>>>();
 
-    const addBlank = (raw: any) => {
+    const addBlank = (raw: unknown) => {
         if (!dayKeyToRawValues.has(BLANK_DATE_KEY)) {
             dayKeyToRawValues.set(BLANK_DATE_KEY, new Set());
         }
@@ -113,8 +113,8 @@ export function buildDateFilterTree(
 export function dayKeysToFilterValues(
     selectedKeys: Set<string>,
     dayKeyToRawValues: Map<string, Set<any>>,
-): any[] {
-    const values: any[] = [];
+): unknown[] {
+    const values: unknown[] = [];
     for (const key of selectedKeys) {
         const raws = dayKeyToRawValues.get(key);
         if (raws) raws.forEach((v) => values.push(v));
@@ -124,7 +124,7 @@ export function dayKeysToFilterValues(
 
 /** state.values —— selected day keys */
 export function filterValuesToDayKeys(
-    values: any[] | undefined,
+    values: unknown[] | undefined,
     dayKeyToRawValues: Map<string, Set<any>>,
 ): Set<string> {
     const selected = new Set<string>();
