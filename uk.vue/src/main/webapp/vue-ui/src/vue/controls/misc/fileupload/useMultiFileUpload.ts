@@ -11,15 +11,15 @@ import {showLegacyDialogAlert, showLegacyDialogError} from '@/vue/dialog/notice-
 import {openPdfPreviewDialog} from './open-pdf-preview-dialog';
 import type {NtsMultiFileUploadOptions, UploadListItem} from './types';
 
-function isBusinessError(res: any): boolean {
+function isBusinessError(res: unknown): boolean {
     return res != null && typeof res === 'object' && Boolean((res as {
         businessException?: boolean
     }).businessException);
 }
 
-function promiseFromJq<T = any>(p: any): Promise<T> {
+function promiseFromJq<T>(p: unknown): Promise<T> {
     return new Promise((resolve, reject) => {
-        const jqP = p as { done?: (fn: (v: T) => void) => { fail?: (fn: (e: any) => void) => void } };
+        const jqP = p as { done?: (fn: (v: T) => void) => { fail?: (fn: (e: unknown) => void) => void } };
         if (jqP?.done) {
             jqP.done((v) => resolve(v)).fail?.((e) => reject(e));
             return;
@@ -233,7 +233,7 @@ export function useMultiFileUpload(optionsRef: Ref<NtsMultiFileUploadOptions>) {
 
         if (nts.uk.request.location.isHcWeb()) {
             if (isNullOrEmpty(optionsRef.value.fileType)) {
-                showLegacyDialogAlert('ƒtƒ@ƒCƒ‹í—Şİ’è‚µ‚Ä‚­‚¾‚³‚¢');
+                showLegacyDialogAlert('ï¿½tï¿½@ï¿½Cï¿½ï¿½ï¿½ï¿½Şİ’è‚µï¿½Ä‚ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½');
                 throw new Error('fileType required');
             }
             const ids = await hcUploadFiles();

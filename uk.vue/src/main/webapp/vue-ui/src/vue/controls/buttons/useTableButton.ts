@@ -1,5 +1,5 @@
 /**
- * buttontable-jquery-ext ? imperative API
+ * buttontable-jquery-ext — imperative API
  */
 import type {Reactive, Ref} from 'vue';
 
@@ -167,7 +167,7 @@ export function useTableButtonState(initial: Partial<TableButtonState> = {}) {
     }
 
     /** Dispatch $.fn.ntsButtonTable(method, ...) */
-    function dispatch(method: string, option?: any, option2?: any, option3?: any): any {
+    function dispatch(method: string, option?: unknown, option2?: unknown, option3?: unknown): unknown {
         switch (method) {
             case 'init':
                 return init((option ?? {}) as Partial<TableButtonState> & { source?: TableButtonCell[] });
@@ -226,7 +226,7 @@ export function useTableButtonState(initial: Partial<TableButtonState> = {}) {
 }
 
 export function bindTableButtonExpose(
-    dispatch: (method: string, option?: any, option2?: any, option3?: any) => any,
+    dispatch: (method: string, option?: unknown, option2?: unknown, option3?: unknown) => unknown,
     stateRef: Ref<TableButtonState> | Reactive<TableButtonState>,
 ) {
     const assign = (patch: Partial<TableButtonState>) => {

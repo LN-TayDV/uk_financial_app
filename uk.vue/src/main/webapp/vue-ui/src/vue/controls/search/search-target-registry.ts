@@ -1,15 +1,15 @@
 /**
- * ntsSearchBox ? registry component ??i t??ng tim ki?m (gi?i comId)
+ * ntsSearchBox — registry component cho đối tượng tìm kiếm (giao comId)
  */
 export type SearchTargetMode = 'igGrid' | 'igTree' | 'igTreeDrag';
 
 export interface SearchTargetApi {
     mode: SearchTargetMode;
     element: HTMLElement;
-    getSelected: () => any;
-    setSelected: (ids: any | any[]) => void;
-    setDataSource?: (rows: Record<string, any>[]) => void;
-    getDataSource?: () => Record<string, any>[];
+    getSelected: () => unknown;
+    setSelected: (ids: unknown) => void;
+    setDataSource?: (rows: Record<string, unknown>[]) => void;
+    getDataSource?: () => Record<string, unknown>[];
     triggerSelectChange: () => void;
     isMulti: () => boolean;
     setFiltered?: (filtered: boolean) => void;
@@ -26,7 +26,7 @@ export function unregisterSearchTarget(comId: string): void {
     registry.delete(comId);
 }
 
-/** ko resolveIgGridFromComId ? gi?i grid trọng listbox-wrapper */
+/** Legacy integration: resolve grid from listbox-wrapper */
 function resolveIgGridHost(comId: string): HTMLElement | null {
     const host = document.getElementById(comId);
     if (!host) return null;
@@ -41,7 +41,7 @@ function resolveFromDom(comId: string): SearchTargetApi | null {
     if (!host) return null;
     const listboxInner = host.querySelector<HTMLElement>('.ntsListBox, .ntsListboxHiring, .ui-iggrid');
     const el = listboxInner ?? host;
-    const exposed = (el as HTMLElement & { __vueParentComponent?: { exposed?: Record<string, any> } })
+    const exposed = (el as HTMLElement & { __vueParentComponent?: { exposed?: Record<string, unknown> } })
         .__vueParentComponent?.exposed;
     if (!exposed) return null;
 
@@ -51,37 +51,37 @@ function resolveFromDom(comId: string): SearchTargetApi | null {
             element: el,
             getSelected: () => {
                 if (typeof exposed.ntsGridList === 'function') {
-                    return (exposed.ntsGridList as (a: string) => any)('getSelected');
+                    return (exposed.ntsGridList as (a: string) => unknown)('getSelected');
                 }
                 if (typeof exposed.getSelected === 'function') {
-                    return (exposed.getSelected as () => any)();
+                    return (exposed.getSelected as () => unknown)();
                 }
                 return undefined;
             },
             setSelected: (ids) => {
                 if (typeof exposed.ntsGridList === 'function') {
-                    (exposed.ntsGridList as (a: string, p: any) => void)('setSelected', ids);
+                    (exposed.ntsGridList as (a: string, p: unknown) => void)('setSelected', ids);
                 } else if (typeof exposed.setSelected === 'function') {
-                    (exposed.setSelected as (p: any) => void)(ids);
+                    (exposed.setSelected as (p: unknown) => void)(ids);
                 }
             },
             setDataSource: (rows) => {
                 if (typeof exposed.igGrid === 'function') {
-                    (exposed.igGrid as (a: string, b: string, c: any) => void)('option', 'dataSource', rows);
+                    (exposed.igGrid as (a: string, b: string, c: unknown) => void)('option', 'dataSource', rows);
                     (exposed as { dataBind?: () => void }).dataBind?.();
                 } else if (typeof exposed.setDataSource === 'function') {
-                    (exposed.setDataSource as (r: Record<string, any>[]) => void)(rows);
+                    (exposed.setDataSource as (r: Record<string, unknown>[]) => void)(rows);
                 }
             },
             getDataSource: () => {
                 if (typeof exposed.igGrid === 'function') {
-                    return (exposed.igGrid as (a: string, b: string) => any)('option', 'dataSource') as Record<
+                    return (exposed.igGrid as (a: string, b: string) => unknown)('option', 'dataSource') as Record<
                         string,
                         unknown
                     >[];
                 }
                 return typeof exposed.getDataSource === 'function'
-                    ? ((exposed.getDataSource as () => Record<string, any>[])() ?? [])
+                    ? ((exposed.getDataSource as () => Record<string, unknown>[])() ?? [])
                     : [];
             },
             triggerSelectChange: () => {
@@ -90,7 +90,7 @@ function resolveFromDom(comId: string): SearchTargetApi | null {
             },
             isMulti: () =>
                 typeof exposed.igGridSelection === 'function'
-                    ? Boolean((exposed.igGridSelection as (a: string, b: string) => any)('option', 'multipleSelection'))
+                    ? Boolean((exposed.igGridSelection as (a: string, b: string) => unknown)('option', 'multipleSelection'))
                     : false,
             setFiltered: (v) => el.setAttribute('filtered', v ? 'true' : 'false'),
         };
@@ -100,10 +100,10 @@ function resolveFromDom(comId: string): SearchTargetApi | null {
         return {
             mode: 'igTreeDrag',
             element: el,
-            getSelected: () => (exposed.ntsTreeDrag as (a: string) => any)('getSelected'),
-            setSelected: (ids) => (exposed.ntsTreeDrag as (a: string, p: any) => void)('setSelected', ids),
+            getSelected: () => (exposed.ntsTreeDrag as (a: string) => unknown)('getSelected'),
+            setSelected: (ids) => (exposed.ntsTreeDrag as (a: string, p: unknown) => void)('setSelected', ids),
             triggerSelectChange: () => el.dispatchEvent(new CustomEvent('selectChange')),
-            isMulti: () => Boolean((exposed.ntsTreeDrag as (a: string) => any)('isMulti')),
+            isMulti: () => Boolean((exposed.ntsTreeDrag as (a: string) => unknown)('isMulti')),
         };
     }
 
@@ -111,8 +111,8 @@ function resolveFromDom(comId: string): SearchTargetApi | null {
         return {
             mode: 'igTree',
             element: el,
-            getSelected: () => (exposed.getSelected as () => any)(),
-            setSelected: (ids) => (exposed.setSelected as (p: any) => void)(ids),
+            getSelected: () => (exposed.getSelected as () => unknown)(),
+            setSelected: (ids) => (exposed.setSelected as (p: unknown) => void)(ids),
             triggerSelectChange: () => {
                 el.dispatchEvent(new CustomEvent('selectionchanged'));
                 queueMicrotask(() => el.dispatchEvent(new CustomEvent('selectChange')));

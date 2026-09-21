@@ -1,12 +1,12 @@
 /**
- * NtsMultiFileUpload  Ekiểu option (tương đương base.web fileupload-multi)
+ * NtsMultiFileUpload — kiểu option (tương đương base.web fileupload-multi)
  */
 export interface NtsMultiFileUploadOptions {
     multiple?: boolean;
     accept?: string | string[];
     onUploadComplete?: (() => void) | null;
     maxFiles?: number;
-    onRemove?: ((file: any) => void) | null;
+    onRemove?: ((file: File | UploadListItem) => void) | null;
     stereoType?: string;
     require?: boolean;
     name?: string;

@@ -1,27 +1,27 @@
 /**
- * accordion-ko-ext.ts ? jQuery UI .accordion 1:1 (g?m animation)
+ * accordion-ko-ext.ts — jQuery UI .accordion 1:1 (gốm animation)
  */
 import {isNumber} from '@/number';
 
 export interface AccordionDomUi {
-    oldHeader?: any;
-    newHeader?: any;
-    oldPanel: any;
-    newPanel: any;
-    panel?: any;
-    header?: any;
+    oldHeader?: unknown;
+    newHeader?: unknown;
+    oldPanel: unknown;
+    newPanel: unknown;
+    panel?: unknown;
+    header?: unknown;
 }
 
 export interface AccordionDomOptions {
     active: number | false;
-    animate?: boolean | Record<string, any>;
+    animate?: boolean | Record<string, unknown>;
     collapsible?: boolean;
     event?: string;
     header?: string;
     heightStyle?: string;
     enable?: boolean;
-    activate?: (event: any, ui: AccordionDomUi) => void;
-    create?: (event: any, ui: AccordionDomUi) => void;
+    activate?: (event: unknown, ui: AccordionDomUi) => void;
+    create?: (event: unknown, ui: AccordionDomUi) => void;
     onActiveChange?: (active: number | false) => void;
 }
 
@@ -40,7 +40,7 @@ function resolveRealActive(active: number | false): number | false {
 function buildAccordionOptions(
     $container: JQuery,
     options: AccordionDomOptions,
-): Record<string, any> {
+): Record<string, unknown> {
     return {
         active: resolveRealActive(options.active),
         animate: options.animate !== undefined ? options.animate : {},
@@ -49,20 +49,20 @@ function buildAccordionOptions(
         header: options.header !== undefined ? options.header : '> li > :first-child,> :not(li):even',
         heightStyle: options.heightStyle !== undefined ? options.heightStyle : 'content',
         disabled: options.enable !== undefined ? !options.enable : false,
-        beforeActivate(_event: any, ui: { newPanel: JQuery }) {
+        beforeActivate(_event: unknown, ui: { newPanel: JQuery }) {
             ui.newPanel.removeClass('disappear');
             ui.newPanel.stop(false, false);
         },
-        activate(event: any, ui: { oldPanel: JQuery; newPanel: JQuery }) {
+        activate(event: unknown, ui: { oldPanel: JQuery; newPanel: JQuery }) {
             if (options.onActiveChange) {
-                const current = $container.accordion('option', 'active') as any as number | false;
+                const current = $container.accordion('option', 'active') as unknown as number | false;
                 options.onActiveChange(current);
             }
             ui.oldPanel.addClass('disappear');
             ui.newPanel.removeClass('disappear');
             options.activate?.(event, ui as AccordionDomUi);
         },
-        create(event: any, ui: { panel: JQuery }) {
+        create(event: unknown, ui: { panel: JQuery }) {
             $container.find('.nts-accordion-content').addClass('disappear');
             ui.panel.removeClass('disappear');
             options.create?.(event, ui as AccordionDomUi);
@@ -75,7 +75,7 @@ function buildAccordionOptions(
     };
 }
 
-/** KO binding init ? container.accordion({ ... }) */
+/** KO binding init — container.accordion({ ... }) */
 export function mountNtsAccordionDom(
     root: HTMLElement,
     initial: AccordionDomOptions,
@@ -116,7 +116,7 @@ export function mountNtsAccordionDom(
             try {
                 $container.accordion('destroy');
             } catch {
-                /* ?a destroy r?i */
+                /* đã destroy rồi */
             }
         },
     };

@@ -1,18 +1,23 @@
 /**
- * T??ng ???ng swaplist-ko-ext ListItemTransporter
+ * Tương đương swaplist-ko-ext ListItemTransporter
  */
+import type {SwapListRow} from './swap-list-logic';
+
+export type {SwapListRow} from './swap-list-logic';
+export type TransporterRow = SwapListRow;
+
 export class SwapListTransporter {
     startAt = '';
     direction = '';
     primaryKey = '';
-    targetIds: any[] = [];
-    adjacentIncomeId: any = null;
+    targetIds: (string | number)[] = [];
+    adjacentIncomeId: string | number = null as unknown as string | number;
     outcomeIndex = 0;
     incomeIndex = 0;
-    private firstList: Record<string, any>[];
-    private secondList: Record<string, any>[];
+    private firstList: TransporterRow[];
+    private secondList: TransporterRow[];
 
-    constructor(firstList: Record<string, any>[], secondList: Record<string, any>[]) {
+    constructor(firstList: TransporterRow[], secondList: TransporterRow[]) {
         this.firstList = firstList;
         this.secondList = secondList;
     }
@@ -32,17 +37,17 @@ export class SwapListTransporter {
         return this;
     }
 
-    target(targetIds: any[]): this {
+    target(targetIds: (string | number)[]): this {
         this.targetIds = targetIds;
         return this;
     }
 
-    toAdjacent(adjId: any): this {
-        this.adjacentIncomeId = adjId == null ? 'ceil' : adjId;
+    toAdjacent(adjId: string | number | null): this {
+        this.adjacentIncomeId = adjId == null ? 'ceil' as const : adjId;
         return this;
     }
 
-    indexOf(list: Record<string, any>[], targetId: any): number {
+    indexOf(list: TransporterRow[], targetId: string | number): number {
         return list.findIndex((elm) => String(elm[this.primaryKey]) === String(targetId));
     }
 
@@ -65,19 +70,19 @@ export class SwapListTransporter {
         }
     }
 
-    getFirst(): Record<string, any>[] {
+    getFirst(): TransporterRow[] {
         return this.firstList;
     }
 
-    getSecond(): Record<string, any>[] {
+    getSecond(): TransporterRow[] {
         return this.secondList;
     }
 
-    setFirst(first: Record<string, any>[]): void {
+    setFirst(first: TransporterRow[]): void {
         this.firstList = first;
     }
 
-    setSecond(second: Record<string, any>[]): void {
+    setSecond(second: TransporterRow[]): void {
         this.secondList = second;
     }
 
@@ -90,7 +95,7 @@ export class SwapListTransporter {
         return 'insideSecond';
     }
 
-    private move(src: Record<string, any>[], dest: Record<string, any>[], moveAll: boolean): void {
+    private move(src: TransporterRow[], dest: TransporterRow[], moveAll: boolean): void {
         if (moveAll) {
             dest.push(...src);
             src.splice(0, src.length);
@@ -100,7 +105,7 @@ export class SwapListTransporter {
             this.outcomeIndex = this.indexOf(src, this.targetIds[i]);
             if (this.outcomeIndex === -1) return;
             const target = src.splice(this.outcomeIndex, 1);
-            this.incomeIndex = this.indexOf(dest, this.adjacentIncomeId) + 1;
+            this.incomeIndex = this.indexOf(dest, this.adjacentIncomeId as string | number) + 1;
             if (this.incomeIndex === 0) {
                 if (this.adjacentIncomeId === 'ceil') this.incomeIndex = 0;
                 else if (target[0] !== undefined) {

@@ -98,7 +98,7 @@ interface AccordionWidgetInstance {
     element: JQuery;
     headers: JQuery;
     active: JQuery;
-    _super: (...args: any[]) => any;
+    _super: (...args: unknown[]) => unknown;
     _eventHandler: (event: KeyboardEvent) => void;
 }
 

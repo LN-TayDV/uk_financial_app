@@ -290,15 +290,15 @@ const runMove = (forward: boolean) => {
     if (!checkLimit(forward, sourceIds.length)) return;
 
     const adj =
-        forward && second.length > 0 ? second[second.length - 1][key] : !forward && first.length > 0
+        (forward && second.length > 0 ? second[second.length - 1][key] : !forward && first.length > 0
             ? first[first.length - 1][key]
-            : 'ceil';
+            : null) ?? 'ceil';
 
     transporter
         .at(forward ? 'first' : 'second')
         .directTo(forward ? 'second' : 'first')
         .target(sourceIds)
-        .toAdjacent(adj)
+        .toAdjacent((adj != null && typeof adj !== 'boolean' ? adj : null) as string | number | null)
         .update(false);
 
     leftOriginal.value = transporter.getFirst();

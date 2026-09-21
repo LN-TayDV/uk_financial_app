@@ -9,9 +9,9 @@ export interface FileUploadOption {
     onFail?: () => void;
 }
 
-function promiseFromJq<T = any>(p: any): Promise<T> {
+function promiseFromJq<T>(p: unknown): Promise<T> {
     return new Promise((resolve, reject) => {
-        const jqP = p as { done?: (fn: (v: T) => void) => { fail?: (fn: (e: any) => void) => void } };
+        const jqP = p as { done?: (fn: (v: T) => void) => { fail?: (fn: (e: unknown) => void) => void } };
         if (jqP?.done) {
             jqP.done((v) => resolve(v)).fail?.((e) => reject(e));
             return;
@@ -20,7 +20,7 @@ function promiseFromJq<T = any>(p: any): Promise<T> {
     });
 }
 
-function isBusinessError(res: any): boolean {
+function isBusinessError(res: unknown): boolean {
     return res != null && typeof res === 'object' && Boolean((res as {
         businessException?: boolean
     }).businessException);
@@ -33,7 +33,7 @@ function getMessageObj(id: string): { messageId: string; message?: string } {
 export async function uploadSingleFile(
     fileInput: HTMLInputElement | null,
     option: FileUploadOption,
-): Promise<any> {
+): Promise<unknown> {
     if (!fileInput) {
         throw getMessageObj('Msg_1497');
     }
@@ -59,7 +59,7 @@ export async function uploadSingleFile(
         }
         option.onSuccess?.();
         return data;
-    } catch (err: any) {
+    } catch (err: unknown) {
         const status = (err as { status?: number })?.status;
         if (status === 413) {
             throw getMessageObj('Msg_1494');

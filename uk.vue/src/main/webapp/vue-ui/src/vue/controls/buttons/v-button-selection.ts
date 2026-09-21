@@ -1,13 +1,13 @@
 /**
- * v-button.ts links / schedules  Echuyển state (KO 1:1)
+ * v-button.ts links / schedules — chuyn state (KO 1:1)
  */
 import {deepEqual} from '../../../util/object';
 
 /** KO v-button: mousedown / click cùng toggle */
 export function toggleVButtonState(
-    current: any | any[] | undefined,
-    value: any | undefined,
-): any | any[] {
+    current: unknown | unknown[] | undefined,
+    value: unknown | undefined,
+): unknown | unknown[] {
     if (value === undefined) {
         return !current;
     }
@@ -22,8 +22,8 @@ export function toggleVButtonState(
 }
 
 export function isVButtonSelected(
-    state: any | any[] | undefined,
-    value: any | undefined,
+    state: unknown | unknown[] | undefined,
+    value: unknown | undefined,
 ): boolean {
     if (value === undefined) return !!state;
     if (Array.isArray(state)) return state.some((c) => deepEqual(c, value));
