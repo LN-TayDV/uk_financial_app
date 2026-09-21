@@ -71,8 +71,8 @@
       flex: 1;
       overflow: hidden;
       padding: 1px;
-      background: var(--uk-app-surface);
       gap: 16px;
+      background: var(--uk-app-surface);
     }
 
     /* ===== TABLE ===== */
@@ -82,7 +82,7 @@
       display: flex;
       flex-direction: column;
       background: var(--uk-app-surface);
-      margin: 16px;
+      margin: 16px 0 16px 16px;
     }
     .grid-container {
       flex: 1;
@@ -128,7 +128,7 @@
     .form-layout {
       padding: 20px;
       flex: 1;
-      max-width: 500px;
+      max-width: 600px;
     }
     .form-field {
       display: flex;
@@ -142,6 +142,7 @@
       color: var(--uk-app-text);
     }
     .form-label--required::after { content: ' *'; color: var(--uk-app-danger); }
+
     .form-control {
       padding: 8px 10px;
       border: 1px solid var(--uk-app-border);
@@ -159,6 +160,16 @@
     .form-control:disabled { background: #f5f5f5; color: var(--uk-app-text-light); }
     select.form-control { cursor: pointer; }
     textarea.form-control { resize: vertical; min-height: 80px; }
+
+    /* ===== COMBINED FIELD (Bank code + Account code) ===== */
+    .form-field--combined {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 8px;
+    }
+    .form-field--combined .form-control--small {
+      width: 100%;
+    }
 
     /* ===== ACTIONS BAR ===== */
     .actions-bar {
@@ -192,6 +203,13 @@
     .status-badge--active { background: #dcfce7; color: #166534; }
     .status-badge--inactive { background: #f1f5f9; color: #475569; }
     .status-badge--blocked { background: #fee2e2; color: #991b1b; }
+
+    /* ===== FIELD HIGHLIGHT (red border - focus indicator) ===== */
+    .field-highlight {
+      border: 2px solid var(--uk-app-danger) !important;
+      padding: 1px;
+      border-radius: 4px;
+    }
   </style>
 </head>
 <body>
@@ -253,14 +271,24 @@
       <!-- DETAIL FORM -->
       <div class="detail-panel">
         <div class="form-layout">
+          <!-- Mã tài khoản: Tách thành Mã NH + Mã Code -->
           <div class="form-field">
             <label class="form-label form-label--required">Mã tài khoản</label>
-            <input type="text" class="form-control" value="VCB-001" disabled>
+            <div class="form-field--combined">
+              <select class="form-control form-control--small" id="bankCodeSelect" onchange="onBankCodeChange()">
+                <option value="VCB">VCB - Vietcombank</option>
+                <option value="VTB">VTB - VietinBank</option>
+                <option value="ACB">ACB - ACB</option>
+                <option value="BIDV">BIDV - BIDV</option>
+              </select>
+              <input type="text" class="form-control form-control--small" value="001" disabled>
+            </div>
           </div>
 
+          <!-- Tên ngân hàng (auto-fill từ Mã NH) -->
           <div class="form-field">
             <label class="form-label form-label--required">Tên ngân hàng</label>
-            <input type="text" class="form-control" value="Vietcombank" disabled>
+            <input type="text" class="form-control" id="bankNameField" value="Vietcombank" disabled>
           </div>
 
           <div class="form-field">
@@ -268,6 +296,7 @@
             <input type="text" class="form-control" value="1234567890" disabled>
           </div>
 
+          <!-- Loại tài khoản - Cần màn đăng ký riêng -->
           <div class="form-field">
             <label class="form-label">Loại tài khoản</label>
             <select class="form-control" disabled>
@@ -305,5 +334,20 @@
       </div>
     </div>
   </div>
+
+  <script>
+    // Auto-fill tên ngân hàng khi chọn Mã NH
+    function onBankCodeChange() {
+      const bankMap = {
+        'VCB': 'Vietcombank',
+        'VTB': 'VietinBank',
+        'ACB': 'ACB',
+        'BIDV': 'BIDV'
+      };
+      const select = document.getElementById('bankCodeSelect');
+      const bankNameField = document.getElementById('bankNameField');
+      bankNameField.value = bankMap[select.value] || '';
+    }
+  </script>
 </body>
 </html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAMPLE-001b — Đăng ký Loại tài khoản</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --uk-app-primary: #1973B5;
+      --uk-app-danger: #DB4F51;
+      --uk-app-border: #e8e8e8;
+      --uk-app-gap: 16px;
+      --uk-app-bg: #f5f5f5;
+      --uk-app-surface: #ffffff;
+      --uk-app-text: #1a1a1a;
+      --uk-app-text-light: #666666;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--uk-app-bg);
+      color: var(--uk-app-text);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* ===== SCREEN SHELL ===== */
+    .screen-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    /* ===== FUNCTION AREA ===== */
+    .function-area {
+      background: var(--uk-app-surface);
+      padding: 12px 20px;
+      flex-shrink: 0;
+    }
+    .function-area__actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* ===== BUTTONS ===== */
+    .nts-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 16px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      transition: all 0.15s ease;
+      gap: 6px;
+    }
+    .nts-button--primary { background: var(--uk-app-primary); color: white; }
+    .nts-button--primary:hover { background: #1565a8; }
+    .nts-button--default { background: white; border: 1px solid var(--uk-app-border); color: var(--uk-app-text); }
+    .nts-button--default:hover { background: #f5f5f5; }
+    .nts-button--danger { background: var(--uk-app-danger); color: white; }
+    .nts-button--danger:hover { background: #c44649; }
+    .nts-button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* ===== CONTENT AREA ===== */
+    .content-area {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+      padding: 1px;
+      gap: 16px;
+      background: var(--uk-app-surface);
+    }
+
+    /* ===== TABLE ===== */
+    .master-panel {
+      width: 400px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--uk-app-surface);
+      margin: 16px 0 16px 16px;
+    }
+    .grid-container {
+      flex: 1;
+      overflow: auto;
+    }
+    .data-grid {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .data-grid th,
+    .data-grid td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--uk-app-border);
+    }
+    .data-grid th {
+      background: #fafafa;
+      font-weight: 500;
+      color: var(--uk-app-text-light);
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.5px;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+    .data-grid tr:hover td { background: #f8f8f8; }
+    .data-grid tr.selected td { background: #e8f4fc; }
+    .data-grid tr { cursor: pointer; }
+
+    /* ===== DETAIL FORM ===== */
+    .detail-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: var(--uk-app-surface);
+      overflow: auto;
+      margin: 16px 16px 16px 0;
+    }
+
+    /* ===== FORM LAYOUT ===== */
+    .form-layout {
+      padding: 20px;
+      flex: 1;
+      max-width: 500px;
+    }
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: var(--uk-app-gap);
+    }
+    .form-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--uk-app-text);
+    }
+    .form-label--required::after { content: ' *'; color: var(--uk-app-danger); }
+    .form-control {
+      padding: 8px 10px;
+      border: 1px solid var(--uk-app-border);
+      border-radius: 4px;
+      font-size: 14px;
+      background: white;
+      min-height: 32px;
+      width: 100%;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--uk-app-primary);
+      box-shadow: 0 0 0 2px rgba(25, 115, 181, 0.1);
+    }
+    .form-control:disabled { background: #f5f5f5; color: var(--uk-app-text-light); }
+    select.form-control { cursor: pointer; }
+    textarea.form-control { resize: vertical; min-height: 80px; }
+
+    /* ===== ACTIONS BAR ===== */
+    .actions-bar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: var(--uk-app-gap);
+      background: #fafafa;
+    }
+    .nts-button-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      font-size: 14px;
+      color: var(--uk-app-primary);
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+    .nts-button-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="screen-shell">
+    <!-- FUNCTION AREA -->
+    <div class="function-area">
+      <div class="function-area__actions">
+        <button class="nts-button nts-button--primary">+ Tạo mới</button>
+        <button class="nts-button nts-button--default">Sửa</button>
+        <button class="nts-button nts-button--danger">Xóa</button>
+      </div>
+    </div>
+
+    <!-- CONTENT AREA -->
+    <div class="content-area">
+      <!-- TABLE - Danh sách loại tài khoản -->
+      <div class="master-panel">
+        <div class="grid-container">
+          <table class="data-grid">
+            <thead>
+              <tr>
+                <th>Mã loại</th>
+                <th>Tên loại</th>
+                <th>Mô tả</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="selected">
+                <td>CHECKING</td>
+                <td>Tài khoản thanh toán</td>
+                <td>TK dùng cho giao dịch hàng ngày</td>
+              </tr>
+              <tr>
+                <td>SAVINGS</td>
+                <td>Tài khoản tiết kiệm</td>
+                <td>TK có lãi suất tiết kiệm</td>
+              </tr>
+              <tr>
+                <td>TERM</td>
+                <td>Tiền gửi có kỳ hạn</td>
+                <td>TK có kỳ hạn cố định</td>
+              </tr>
+              <tr>
+                <td>FOREIGN</td>
+                <td>Tài khoản ngoại tệ</td>
+                <td>TK giao dịch ngoại tệ USD/EUR</td>
+              </tr>
+              <tr>
+                <td>CREDIT</td>
+                <td>Tài khoản tín dụng</td>
+                <td>TK vay/thấu chi ngân hàng</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- DETAIL FORM - Chi tiết loại tài khoản -->
+      <div class="detail-panel">
+        <div class="form-layout">
+          <div class="form-field">
+            <label class="form-label form-label--required">Mã loại tài khoản</label>
+            <input type="text" class="form-control" value="CHECKING" disabled>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label form-label--required">Tên loại tài khoản</label>
+            <input type="text" class="form-control" value="Tài khoản thanh toán" disabled>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label">Mô tả</label>
+            <textarea class="form-control" rows="3" disabled>TK dùng cho giao dịch hàng ngày, có thể rút tiền mặt, chuyển khoản bất kỳ lúc nào.</textarea>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label">Áp dụng cho</label>
+            <select class="form-control" disabled>
+              <option selected>Tất cả ngân hàng</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label">Trạng thái</label>
+            <select class="form-control" disabled>
+              <option selected>Đang sử dụng</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="actions-bar">
+          <button class="nts-button-link">Quay lại</button>
+          <button class="nts-button nts-button--primary" disabled>Lưu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
