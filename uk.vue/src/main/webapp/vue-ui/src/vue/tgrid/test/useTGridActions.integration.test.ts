@@ -44,7 +44,7 @@ describe('useTGridActions integration', () => {
         actions.onHeaderClick(col, {
             stopPropagation() {
             }
-        } as MouseEvent, anchor);
+        } as unknown as MouseEvent, anchor as HTMLElement);
         assert.equal(filtering.activeFilterColumn.value, 'name');
     });
 

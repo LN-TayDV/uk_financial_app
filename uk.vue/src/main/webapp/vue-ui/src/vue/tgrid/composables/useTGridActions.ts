@@ -212,8 +212,8 @@ export function useTGridActions(p: UseTGridActionsParams) {
 
         let next = value;
         if (next === undefined && typeof document !== 'undefined') {
-            const el: any = document.activeElement;
-            if (el?.classList.contains('medit')) next = el.value;
+            const el = document.activeElement as HTMLElement | null;
+            if (el?.classList.contains('medit')) next = (el as HTMLInputElement).value;
         }
 
         const col = columns.activeFlatColumns.value.find((c) => c.key === ed.columnKey);
@@ -318,7 +318,7 @@ export function useTGridActions(p: UseTGridActionsParams) {
         }
     }
 
-    function onHeaderClick(col: TGridColumn, e: MouseEvent, anchor: any): void {
+    function onHeaderClick(col: TGridColumn, e: MouseEvent, anchor: HTMLElement): void {
         if (!col.key || col.group?.length) return;
 
         if (core.filteringFeature.value) {
@@ -433,7 +433,7 @@ export function useTGridActions(p: UseTGridActionsParams) {
         if (pageRowIndex >= 0) scrollToRow?.(pageRowIndex);
         void focusCellById(first.id, first.columnKey);
         /* legacy falcon events */
-        const host: any = rootRef?.value;
+        const host = rootRef?.value as HTMLElement | null;
         if (host) {
             host.dispatchEvent(new CustomEvent('falcon', {bubbles: true, detail: {errors: errs}}));
         }
@@ -503,7 +503,7 @@ export function useTGridActions(p: UseTGridActionsParams) {
     function destroyGrid(): void {
         if (core.filteringFeature.value) {
             const saved = filtering.saveCurrentFilterState();
-            const host: any = rootRef?.value;
+            const host = rootRef?.value as HTMLElement | null;
             if (host) {
                 try {
                     host.setAttribute('data-saved-filter', JSON.stringify(saved));

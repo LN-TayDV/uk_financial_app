@@ -12,7 +12,7 @@ export function useTGridExposeApi(
         return grid.getDataSource();
     }
 
-    function updateCell(id: any, key: string, value: any): boolean {
+    function updateCell(id: TGridRowId, key: string, value: any): boolean {
         return grid.updateCell(id, key, value);
     }
 
@@ -32,11 +32,11 @@ export function useTGridExposeApi(
         return grid.getInsertions();
     }
 
-    function cellAt(id: any, key: string) {
+    function cellAt(id: TGridRowId, key: string) {
         return grid.cellAt(id, key);
     }
 
-    function getRowValue(id: any) {
+    function getRowValue(id: TGridRowId) {
         return grid.getRowValue(id);
     }
 
@@ -96,7 +96,7 @@ export function useTGridExposeApi(
         grid.uncheckAll(columnKey);
     }
 
-    function setState(id: any, key: string, states: string[]) {
+    function setState(id: TGridRowId, key: string, states: string[]) {
         grid.setState(id, key, states);
     }
 
@@ -104,11 +104,11 @@ export function useTGridExposeApi(
         grid.clearState(idArr as TGridRowId[], key);
     }
 
-    function disableNtsControlAt(id: any, key: string) {
+    function disableNtsControlAt(id: TGridRowId, key: string) {
         grid.disableNtsControlAt(id, key);
     }
 
-    function enableNtsControlAt(id: any, key: string) {
+    function enableNtsControlAt(id: TGridRowId, key: string) {
         grid.enableNtsControlAt(id, key);
     }
 
@@ -132,7 +132,7 @@ export function useTGridExposeApi(
         grid.resetOrigDataSource(ds);
     }
 
-    function getCellValue(id: any, key: string) {
+    function getCellValue(id: TGridRowId, key: string) {
         return grid.getCellValueById(id, key);
     }
 
@@ -144,7 +144,7 @@ export function useTGridExposeApi(
         return grid.hideZero(hide);
     }
 
-    function hideRow(id: any) {
+    function hideRow(id: TGridRowId) {
         grid.hideRow(id);
     }
 
@@ -158,13 +158,13 @@ export function useTGridExposeApi(
 
     function replace(
         key: string,
-        condition: (value: any, row: Record<string, unknown>) => boolean,
-        valueFn: (value: any, row: Record<string, unknown>) => any,
+        condition: (value: unknown, row: Record<string, unknown>) => boolean,
+        valueFn: (value: unknown, row: Record<string, unknown>) => any,
     ) {
         return grid.replace(key, condition, valueFn);
     }
 
-    function optionsList(id: any, key: string) {
+    function optionsList(id: TGridRowId, key: string) {
         return grid.optionsList(id, key);
     }
 

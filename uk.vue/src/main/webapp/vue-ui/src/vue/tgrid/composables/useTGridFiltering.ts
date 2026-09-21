@@ -265,7 +265,7 @@ export function useTGridFiltering(
         return items;
     }
 
-    function openFilterPopup(columnKey: string, anchor: any) {
+    function openFilterPopup(columnKey: string, anchor: Element) {
         if (!filterableCols.value.has(columnKey)) return;
         activeFilterColumn.value = columnKey;
         filterPopupAnchor.value = anchor;
@@ -292,7 +292,7 @@ export function useTGridFiltering(
     ) {
         const target = getFilterTarget(columnKey);
         const enabled = !!advanced.enabled;
-        let selectedValues: any[] = [];
+        let selectedValues: unknown[] = [];
 
         if (enabled) {
             const source = getSourceForColumn(columnKey);
@@ -344,7 +344,7 @@ export function useTGridFiltering(
         };
     }
 
-    function applyColumnFilter(columnKey: string, values: any[], sortOrder: 'asc' | 'desc' | null) {
+    function applyColumnFilter(columnKey: string, values: unknown[], sortOrder: 'asc' | 'desc' | null) {
         if (!columnFilterStates.value[columnKey]) {
             columnFilterStates.value[columnKey] = {};
         }
@@ -388,9 +388,9 @@ export function useTGridFiltering(
         closeFilterPopup();
     }
 
-    function getCurrentFilterState(columnKey: string): { checkedValues: any[]; sortOrder: 'asc' | 'desc' | null } {
+    function getCurrentFilterState(columnKey: string): { checkedValues: unknown[]; sortOrder: 'asc' | 'desc' | null } {
         const st = columnFilterStates.value[columnKey];
-        const checked: any[] = [];
+        const checked: unknown[] = [];
         if (st?.values) {
             for (const v of st.values) {
                 if (v === null || v === '') checked.push(BLANK);
