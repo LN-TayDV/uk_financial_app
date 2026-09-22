@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UK PATTERN: RISK METRICS</title>
+  <style>
+    :root {
+      --uk-app-primary: #1973B5;
+      --uk-app-success: #007c58;
+      --uk-app-danger: #9b1c1c;
+      --uk-app-warning: #c9a227;
+      --uk-app-border: #e8e8e8;
+      --uk-app-canvas: #f5f5f5;
+      --uk-app-surface: #ffffff;
+      --uk-app-surface-sunken: #fafafa;
+      --uk-app-text: #1a1a1a;
+      --uk-app-text-muted: #666666;
+      --uk-app-radius-lg: 8px;
+      --uk-app-action-height: 30px;
+      font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: var(--uk-app-canvas);
+      color: var(--uk-app-text);
+      font-size: 14px;
+    }
+
+    #functions-area {
+      background: var(--uk-app-surface);
+      border-bottom: 1px solid var(--uk-app-border);
+      padding: 8px 16px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .page-title { font-size: 16px; font-weight: 600; }
+    .button-group { display: flex; gap: 12px; }
+    .button-group button {
+      height: var(--uk-app-action-height);
+      padding: 0 16px;
+      border-radius: 5px;
+      border: none;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .button-group button.default { background: #CFCFCF; color: #545454; }
+
+    #contents-area {
+      flex: 1;
+      padding: 16px;
+      overflow: auto;
+      background: var(--uk-app-canvas);
+    }
+
+    /* Metric Strip */
+    .metric-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .metric-card {
+      background: var(--uk-app-surface);
+      border: 1px solid var(--uk-app-border);
+      border-radius: var(--uk-app-radius-lg);
+      padding: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .metric-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+    }
+    .metric-card--up::before { background: var(--uk-app-success); }
+    .metric-card--down::before { background: var(--uk-app-danger); }
+    .metric-card--warn::before { background: var(--uk-app-warning); }
+    .metric-card--neutral::before { background: #ccc; }
+
+    .metric-card__label {
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      color: var(--uk-app-text-muted);
+      margin-bottom: 8px;
+    }
+    .metric-card__value {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--uk-app-text);
+      margin-bottom: 4px;
+    }
+    .metric-card__subtitle {
+      font-size: 12px;
+      color: var(--uk-app-text-muted);
+    }
+
+    /* Risk Chart Area */
+    .risk-chart-section {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .chart-card {
+      background: var(--uk-app-surface);
+      border: 1px solid var(--uk-app-border);
+      border-radius: var(--uk-app-radius-lg);
+      overflow: hidden;
+    }
+    .chart-card__header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--uk-app-border);
+      background: var(--uk-app-surface-sunken);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .chart-card__body {
+      padding: 16px;
+    }
+
+    /* Scatter Plot */
+    .scatter-plot {
+      height: 280px;
+      background: #f8fafc;
+      border-radius: 4px;
+      position: relative;
+    }
+    .scatter-axis {
+      position: absolute;
+      font-size: 10px;
+      color: var(--uk-app-text-muted);
+    }
+    .scatter-axis--x { bottom: 4px; left: 50%; }
+    .scatter-axis--y { left: 4px; top: 50%; transform: rotate(-90deg); transform-origin: left center; }
+
+    .scatter-dot {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ccc;
+    }
+    .scatter-dot--portfolio {
+      width: 14px;
+      height: 14px;
+      background: var(--uk-app-primary);
+      border: 2px solid white;
+      box-shadow: 0 0 0 2px var(--uk-app-primary);
+    }
+
+    /* VaR Bar */
+    .var-chart {
+      height: 200px;
+      display: flex;
+      flex-direction: column;
+    }
+    .var-bar-group {
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+      gap: 24px;
+      padding: 0 16px;
+    }
+    .var-bar-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .var-bar {
+      width: 40px;
+      background: var(--uk-app-primary);
+      border-radius: 4px 4px 0 0;
+      transition: height 0.3s;
+    }
+    .var-bar--danger { background: var(--uk-app-danger); }
+    .var-label {
+      font-size: 11px;
+      color: var(--uk-app-text-muted);
+      text-align: center;
+    }
+    .var-value {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Risk Table */
+    .risk-table-card {
+      background: var(--uk-app-surface);
+      border: 1px solid var(--uk-app-border);
+      border-radius: var(--uk-app-radius-lg);
+      overflow: hidden;
+    }
+    .risk-table-card__header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--uk-app-border);
+      background: var(--uk-app-surface-sunken);
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .nts-t-grid {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .nts-t-grid th {
+      background: var(--uk-app-surface-sunken);
+      padding: 10px 12px;
+      text-align: left;
+      font-weight: 500;
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--uk-app-text-muted);
+      border-bottom: 1px solid var(--uk-app-border);
+    }
+    .nts-t-grid td {
+      padding: 12px;
+      border-bottom: 1px solid var(--uk-app-border);
+    }
+    .nts-t-grid tr:hover td { background: #fafafa; }
+    .cell-right { text-align: right; }
+
+    .indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .indicator--up { color: var(--uk-app-success); }
+    .indicator--down { color: var(--uk-app-danger); }
+    .indicator--neutral { color: var(--uk-app-text-muted); }
+
+    .pattern-tag {
+      position: fixed;
+      top: 8px;
+      right: 8px;
+      background: rgba(0,0,0,0.8);
+      color: white;
+      padding: 6px 16px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-family: monospace;
+      z-index: 1000;
+    }
+  </style>
+</head>
+<body class="uk-vue-app">
+  <div id="app">
+    <div id="functions-area">
+      <div class="page-title">Risk Metrics</div>
+      <div class="button-group">
+        <button class="default">Export</button>
+        <button class="default">Settings</button>
+      </div>
+    </div>
+
+    <div id="contents-area">
+      <!-- Metric Strip -->
+      <div class="metric-strip">
+        <div class="metric-card metric-card--up">
+          <div class="metric-card__label">Sharpe Ratio</div>
+          <div class="metric-card__value">1.42</div>
+          <div class="metric-card__subtitle">▲ Above 1.0 threshold</div>
+        </div>
+        <div class="metric-card metric-card--up">
+          <div class="metric-card__label">Sortino Ratio</div>
+          <div class="metric-card__value">1.85</div>
+          <div class="metric-card__subtitle">▲ Above 1.5 threshold</div>
+        </div>
+        <div class="metric-card metric-card--neutral">
+          <div class="metric-card__label">Beta</div>
+          <div class="metric-card__value">0.95</div>
+          <div class="metric-card__subtitle">▼ Slightly below 1.0</div>
+        </div>
+        <div class="metric-card metric-card--up">
+          <div class="metric-card__label">Alpha (Ann)</div>
+          <div class="metric-card__value">+4.3%</div>
+          <div class="metric-card__subtitle">▲ Positive excess return</div>
+        </div>
+        <div class="metric-card metric-card--up">
+          <div class="metric-card__label">Information Ratio</div>
+          <div class="metric-card__value">0.85</div>
+          <div class="metric-card__subtitle">▲ Above 0.5 threshold</div>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="risk-chart-section">
+        <!-- Risk vs Return Scatter -->
+        <div class="chart-card">
+          <div class="chart-card__header">Risk vs Return Scatter (3-Year)</div>
+          <div class="chart-card__body">
+            <div class="scatter-plot">
+              <!-- Grid lines -->
+              <div style="position: absolute; inset: 20px; border-left: 1px solid #eee; border-bottom: 1px solid #eee;">
+                <div style="position: absolute; left: 25%; bottom: 0; width: 1px; height: 100%; background: #f0f0f0;"></div>
+                <div style="position: absolute; left: 50%; bottom: 0; width: 1px; height: 100%; background: #f0f0f0;"></div>
+                <div style="position: absolute; left: 75%; bottom: 0; width: 1px; height: 100%; background: #f0f0f0;"></div>
+                <div style="position: absolute; left: 0; bottom: 25%; height: 1px; width: 100%; background: #f0f0f0;"></div>
+                <div style="position: absolute; left: 0; bottom: 50%; height: 1px; width: 100%; background: #f0f0f0;"></div>
+                <div style="position: absolute; left: 0; bottom: 75%; height: 1px; width: 100%; background: #f0f0f0;"></div>
+              </div>
+
+              <!-- Portfolio dot -->
+              <div class="scatter-dot scatter-dot--portfolio" style="left: 55%; bottom: 68%;"></div>
+
+              <!-- Peer dots -->
+              <div class="scatter-dot" style="left: 40%; bottom: 45%;"></div>
+              <div class="scatter-dot" style="left: 50%; bottom: 55%;"></div>
+              <div class="scatter-dot" style="left: 65%; bottom: 50%;"></div>
+              <div class="scatter-dot" style="left: 35%; bottom: 40%;"></div>
+              <div class="scatter-dot" style="left: 70%; bottom: 60%;"></div>
+              <div class="scatter-dot" style="left: 45%; bottom: 48%;"></div>
+              <div class="scatter-dot" style="left: 60%; bottom: 52%;"></div>
+
+              <!-- Labels -->
+              <div class="scatter-axis scatter-axis--x">Risk (Std Dev)</div>
+              <div class="scatter-axis scatter-axis--y">Return</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VaR Display -->
+        <div class="chart-card">
+          <div class="chart-card__header">Value at Risk (VaR)</div>
+          <div class="chart-card__body">
+            <div class="var-chart">
+              <div class="var-bar-group">
+                <div class="var-bar-item">
+                  <div class="var-value" style="color: var(--uk-app-danger);">-₫1.25B</div>
+                  <div class="var-bar var-bar--danger" style="height: 50px;"></div>
+                  <div class="var-label">1 Day</div>
+                  <div class="var-label" style="color: var(--uk-app-text-muted);">1.0%</div>
+                </div>
+                <div class="var-bar-item">
+                  <div class="var-value" style="color: var(--uk-app-danger);">-₫3.15B</div>
+                  <div class="var-bar var-bar--danger" style="height: 100px;"></div>
+                  <div class="var-label">1 Week</div>
+                  <div class="var-label" style="color: var(--uk-app-text-muted);">2.5%</div>
+                </div>
+                <div class="var-bar-item">
+                  <div class="var-value" style="color: var(--uk-app-danger);">-₫6.80B</div>
+                  <div class="var-bar var-bar--danger" style="height: 180px;"></div>
+                  <div class="var-label">1 Month</div>
+                  <div class="var-label" style="color: var(--uk-app-text-muted);">5.4%</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Risk Attribution Table -->
+      <div class="risk-table-card">
+        <div class="risk-table-card__header">
+          <span>Risk Attribution</span>
+          <span style="font-weight: normal; font-size: 12px; color: var(--uk-app-text-muted);">Total VaR: 5.2%</span>
+        </div>
+        <table class="nts-t-grid">
+          <thead>
+            <tr>
+              <th>Factor</th>
+              <th class="cell-right">Risk Contribution</th>
+              <th class="cell-right">% of Total</th>
+              <th class="cell-right">Marginal</th>
+              <th class="cell-right">Active Contrib</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Market Risk</strong></td>
+              <td class="cell-right">3.1%</td>
+              <td class="cell-right">59.6%</td>
+              <td class="cell-right">+0.8%</td>
+              <td class="cell-right">+1.2%</td>
+              <td><span class="indicator indicator--up">▲</span></td>
+            </tr>
+            <tr style="background: #fafafa;">
+              <td style="padding-left: 24px;">VN-Index Beta</td>
+              <td class="cell-right">2.4%</td>
+              <td class="cell-right">—</td>
+              <td class="cell-right">+0.6%</td>
+              <td class="cell-right">+0.9%</td>
+              <td></td>
+            </tr>
+            <tr style="background: #fafafa;">
+              <td style="padding-left: 24px;">Sector Beta</td>
+              <td class="cell-right">0.7%</td>
+              <td class="cell-right">—</td>
+              <td class="cell-right">+0.2%</td>
+              <td class="cell-right">+0.3%</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>Size Risk</strong></td>
+              <td class="cell-right">0.8%</td>
+              <td class="cell-right">15.4%</td>
+              <td class="cell-right">+0.2%</td>
+              <td class="cell-right">+0.3%</td>
+              <td><span class="indicator indicator--up">▲</span></td>
+            </tr>
+            <tr>
+              <td><strong>Value Risk</strong></td>
+              <td class="cell-right">0.5%</td>
+              <td class="cell-right">9.6%</td>
+              <td class="cell-right">+0.1%</td>
+              <td class="cell-right">-0.1%</td>
+              <td><span class="indicator indicator--down">▼</span></td>
+            </tr>
+            <tr>
+              <td><strong>Momentum Risk</strong></td>
+              <td class="cell-right">0.4%</td>
+              <td class="cell-right">7.7%</td>
+              <td class="cell-right">+0.1%</td>
+              <td class="cell-right">+0.2%</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>Idiosyncratic</strong></td>
+              <td class="cell-right">0.4%</td>
+              <td class="cell-right">7.7%</td>
+              <td class="cell-right">—</td>
+              <td class="cell-right">+0.1%</td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="pattern-tag">FN: RISK METRICS</div>
+</body>
+</html>
