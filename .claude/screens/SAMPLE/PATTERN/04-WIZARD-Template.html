@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PATTERN-04: WIZARD Template</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --uk-app-primary: #1973B5;
+      --uk-app-danger: #DB4F51;
+      --uk-app-border: #e8e8e8;
+      --uk-app-gap: 16px;
+      --uk-app-bg: #f5f5f5;
+      --uk-app-surface: #ffffff;
+      --uk-app-text: #1a1a1a;
+      --uk-app-text-light: #666666;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--uk-app-bg);
+      color: var(--uk-app-text);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .screen-shell { display: flex; flex-direction: column; height: 100vh; }
+
+    /* STEP INDICATOR */
+    .step-indicator {
+      background: var(--uk-app-surface);
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--uk-app-border);
+    }
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .step__circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .step--completed .step__circle { background: var(--uk-app-primary); color: white; }
+    .step--active .step__circle { background: var(--uk-app-primary); color: white; box-shadow: 0 0 0 4px rgba(25, 115, 181, 0.2); }
+    .step--pending .step__circle { background: #e0e0e0; color: var(--uk-app-text-light); }
+    .step__label { font-size: 13px; color: var(--uk-app-text-light); }
+    .step--active .step__label { color: var(--uk-app-primary); font-weight: 500; }
+    .step__line {
+      width: 60px;
+      height: 2px;
+      background: #e0e0e0;
+    }
+    .step__line--completed { background: var(--uk-app-primary); }
+
+    /* CONTENT */
+    .wizard-content {
+      flex: 1;
+      padding: 30px;
+      overflow: auto;
+    }
+    .step-title { font-size: 18px; font-weight: 600; margin-bottom: 24px; }
+    .step-description { color: var(--uk-app-text-light); margin-bottom: 24px; }
+
+    /* FORM */
+    .form-layout { max-width: 500px; }
+    .form-field { display: flex; flex-direction: column; gap: 4px; margin-bottom: var(--uk-app-gap); }
+    .form-label { font-size: 12px; font-weight: 500; }
+    .form-label--required::after { content: ' *'; color: var(--uk-app-danger); }
+    .form-control {
+      padding: 8px 10px; border: 1px solid var(--uk-app-border); border-radius: 4px;
+      font-size: 14px; background: white; min-height: 36px; width: 100%;
+    }
+    .form-control:focus { outline: none; border-color: var(--uk-app-primary); }
+    select.form-control { cursor: pointer; }
+
+    /* CHECKBOX */
+    .form-field--checkbox { flex-direction: row; align-items: center; gap: 8px; }
+    .form-field--checkbox .form-label { margin-bottom: 0; }
+    .checkbox { width: 18px; height: 18px; }
+
+    /* FOOTER */
+    .wizard-footer {
+      background: var(--uk-app-surface);
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--uk-app-border);
+    }
+
+    /* BUTTONS */
+    .nts-button {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 8px 20px; border-radius: 4px; font-size: 14px;
+      font-weight: 500; cursor: pointer; border: none;
+      transition: all 0.15s ease; gap: 6px;
+    }
+    .nts-button--primary { background: var(--uk-app-primary); color: white; }
+    .nts-button--default { background: white; border: 1px solid var(--uk-app-border); color: var(--uk-app-text); }
+    .nts-button-group { display: flex; gap: 8px; }
+
+    /* PATTERN LABEL */
+    .pattern-tag { position: fixed; top: 8px; right: 8px; background: rgba(0,0,0,0.8); color: white; padding: 6px 16px; border-radius: 4px; font-size: 12px; font-family: monospace; z-index: 1000; }
+  </style>
+</head>
+<body>
+  <div class="pattern-tag">PATTERN 04: WIZARD (Multi-step)</div>
+
+  <div class="screen-shell">
+    <!-- STEP INDICATOR -->
+    <div class="step-indicator">
+      <div class="step step--completed">
+        <div class="step__circle">✓</div>
+        <span class="step__label">Bước 1</span>
+      </div>
+      <div class="step__line step__line--completed"></div>
+      <div class="step step--active">
+        <div class="step__circle">2</div>
+        <span class="step__label">Bước 2</span>
+      </div>
+      <div class="step__line"></div>
+      <div class="step step--pending">
+        <div class="step__circle">3</div>
+        <span class="step__label">Bước 3</span>
+      </div>
+      <div class="step__line"></div>
+      <div class="step step--pending">
+        <div class="step__circle">4</div>
+        <span class="step__label">Hoàn tất</span>
+      </div>
+    </div>
+
+    <!-- WIZARD CONTENT -->
+    <div class="wizard-content">
+      <h2 class="step-title">Bước 2: Cấu hình</h2>
+      <p class="step-description">Nhập thông tin cấu hình cho đối tượng mới.</p>
+
+      <div class="form-layout">
+        <div class="form-field">
+          <label class="form-label form-label--required">Tên</label>
+          <input type="text" class="form-control" placeholder="Nhập tên...">
+        </div>
+
+        <div class="form-field">
+          <label class="form-label form-label--required">Loại</label>
+          <select class="form-control">
+            <option value="">Chọn loại...</option>
+            <option value="1">Loại A</option>
+            <option value="2">Loại B</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label">Mô tả</label>
+          <textarea class="form-control" rows="4" placeholder="Nhập mô tả..."></textarea>
+        </div>
+
+        <div class="form-field form-field--checkbox">
+          <input type="checkbox" class="checkbox" id="active">
+          <label class="form-label" for="active">Kích hoạt ngay</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- WIZARD FOOTER -->
+    <div class="wizard-footer">
+      <div>
+        <button class="nts-button nts-button--default">Hủy</button>
+      </div>
+      <div class="nts-button-group">
+        <button class="nts-button nts-button--default">← Quay lại</button>
+        <button class="nts-button nts-button--primary">Tiếp tục →</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

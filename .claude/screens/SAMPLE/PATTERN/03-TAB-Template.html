@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PATTERN-03: TAB Template</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --uk-app-primary: #1973B5;
+      --uk-app-danger: #DB4F51;
+      --uk-app-border: #e8e8e8;
+      --uk-app-gap: 16px;
+      --uk-app-bg: #f5f5f5;
+      --uk-app-surface: #ffffff;
+      --uk-app-text: #1a1a1a;
+      --uk-app-text-light: #666666;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--uk-app-bg);
+      color: var(--uk-app-text);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .screen-shell { display: flex; flex-direction: column; height: 100vh; }
+
+    /* FUNCTION AREA */
+    .function-area { background: var(--uk-app-surface); padding: 12px 20px; flex-shrink: 0; }
+    .function-area__actions { display: flex; gap: 8px; }
+
+    /* BUTTONS */
+    .nts-button {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 6px 16px; border-radius: 4px; font-size: 14px;
+      font-weight: 500; cursor: pointer; border: none;
+      transition: all 0.15s ease; gap: 6px;
+    }
+    .nts-button--primary { background: var(--uk-app-primary); color: white; }
+    .nts-button--default { background: white; border: 1px solid var(--uk-app-border); color: var(--uk-app-text); }
+    .nts-button--danger { background: var(--uk-app-danger); color: white; }
+
+    /* TABS */
+    .tabs-bar {
+      background: var(--uk-app-surface);
+      border-bottom: 1px solid var(--uk-app-border);
+      padding: 0 20px;
+      display: flex;
+      gap: 0;
+    }
+    .tab-item {
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--uk-app-text-light);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      transition: all 0.15s ease;
+    }
+    .tab-item:hover { color: var(--uk-app-text); }
+    .tab-item.active {
+      color: var(--uk-app-primary);
+      border-bottom-color: var(--uk-app-primary);
+    }
+
+    /* CONTENT */
+    .tab-content { flex: 1; overflow: auto; padding: 20px; }
+
+    /* FORM in tab */
+    .form-layout { max-width: 600px; }
+    .form-field { display: flex; flex-direction: column; gap: 4px; margin-bottom: var(--uk-app-gap); }
+    .form-label { font-size: 12px; font-weight: 500; }
+    .form-control {
+      padding: 8px 10px; border: 1px solid var(--uk-app-border); border-radius: 4px;
+      font-size: 14px; background: white; min-height: 32px; width: 100%;
+    }
+    .form-control:disabled { background: #f5f5f5; color: var(--uk-app-text-light); }
+    select.form-control { cursor: pointer; }
+
+    /* TABLE in tab */
+    .data-grid { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .data-grid th, .data-grid td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--uk-app-border); }
+    .data-grid th { background: #fafafa; font-weight: 500; color: var(--uk-app-text-light); text-transform: uppercase; font-size: 11px; }
+    .data-grid tr:hover td { background: #f8f8f8; }
+
+    /* PATTERN LABEL */
+    .pattern-tag { position: fixed; top: 8px; right: 8px; background: rgba(0,0,0,0.8); color: white; padding: 6px 16px; border-radius: 4px; font-size: 12px; font-family: monospace; z-index: 1000; }
+  </style>
+</head>
+<body>
+  <div class="pattern-tag">PATTERN 03: TAB (Multi-aspect)</div>
+
+  <div class="screen-shell">
+    <!-- FUNCTION AREA -->
+    <div class="function-area">
+      <div class="function-area__actions">
+        <button class="nts-button nts-button--primary">+ Tạo mới</button>
+        <button class="nts-button nts-button--default">Đăng ký</button>
+        <button class="nts-button nts-button--danger">Xóa</button>
+      </div>
+    </div>
+
+    <!-- TABS BAR -->
+    <div class="tabs-bar">
+      <div class="tab-item active">Thông tin</div>
+      <div class="tab-item">Giao dịch</div>
+      <div class="tab-item">Lịch sử</div>
+      <div class="tab-item">Cài đặt</div>
+    </div>
+
+    <!-- TAB CONTENT -->
+    <div class="tab-content">
+      <!-- Tab 1: Thông tin - Form -->
+      <div class="form-layout">
+        <div class="form-field">
+          <label class="form-label">Mã</label>
+          <input type="text" class="form-control" value="001" disabled>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Tên</label>
+          <input type="text" class="form-control" value="Đối tượng A" disabled>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Trạng thái</label>
+          <select class="form-control" disabled>
+            <option selected>Hoạt động</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Mô tả</label>
+          <textarea class="form-control" rows="4" disabled>Mô tả chi tiết...</textarea>
+        </div>
+      </div>
+
+      <!-- Tab 2: Giao dịch - Table (hidden for demo) -->
+      <!-- Tab 3: Lịch sử - Table (hidden for demo) -->
+      <!-- Tab 4: Cài đặt - Form (hidden for demo) -->
+    </div>
+  </div>
+</body>
+</html>
