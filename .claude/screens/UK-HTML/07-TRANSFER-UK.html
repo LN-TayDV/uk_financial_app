@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UK PATTERN: TRANSFER - Chuyển khoản</title>
+  <style>
+    :root {
+      --uk-app-primary: #1973B5;
+      --uk-app-primary-hover: #1565a8;
+      --uk-app-danger: #DB4F51;
+      --uk-app-border: #e8e8e8;
+      --uk-app-canvas: #f5f5f5;
+      --uk-app-surface: #ffffff;
+      --uk-app-surface-sunken: #fafafa;
+      --uk-app-text: #1a1a1a;
+      --uk-app-text-muted: #666666;
+      --uk-app-radius-lg: 8px;
+      --uk-app-action-height: 30px;
+      --uk-app-action-gap: 12px;
+      font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: var(--uk-app-canvas);
+      color: var(--uk-app-text);
+      font-size: 14px;
+    }
+
+    #functions-area {
+      background: var(--uk-app-surface);
+      border-bottom: 1px solid var(--uk-app-border);
+      padding: 8px 16px;
+      flex-shrink: 0;
+    }
+    .button-group { display: flex; gap: var(--uk-app-action-gap); }
+    .button-group button {
+      height: var(--uk-app-action-height);
+      padding: 0 16px;
+      border-radius: 5px;
+      border: none;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .button-group button.default { background: #CFCFCF; color: #545454; }
+    .button-group button.primary { background: var(--uk-app-primary); color: white; }
+    .button-group button.primary:hover { background: var(--uk-app-primary-hover); }
+
+    #contents-area {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+      background: var(--uk-app-canvas);
+    }
+
+    .form-card {
+      background: var(--uk-app-surface);
+      border: 1px solid var(--uk-app-border);
+      border-radius: var(--uk-app-radius-lg);
+      width: 100%;
+      max-width: 600px;
+    }
+    .form-card__header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--uk-app-border);
+    }
+    .form-card__header h2 {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .form-card__body {
+      padding: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group:last-child { margin-bottom: 0; }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--uk-app-text);
+      margin-bottom: 6px;
+    }
+    .form-label.required::after { content: ' *'; color: var(--uk-app-danger); }
+
+    .ntsControl {
+      height: 36px;
+      border: 1px solid var(--uk-app-border);
+      border-radius: 4px;
+      background: white;
+      display: flex;
+      align-items: center;
+    }
+    .ntsControl input,
+    .ntsControl select {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 8px 12px;
+      font-size: 14px;
+      outline: none;
+      height: 100%;
+    }
+    .ntsControl select { cursor: pointer; }
+    .ntsControl.combo .nts-toggle { padding: 0 10px; color: var(--uk-app-text-muted); }
+
+    .ntsControl--full { width: 100%; }
+    .ntsControl--half { width: calc(50% - 6px); display: inline-flex; }
+    .ntsControl--third { width: calc(33.33% - 8px); display: inline-flex; margin-right: 8px; }
+
+    .balance-display {
+      font-size: 13px;
+      color: var(--uk-app-text-muted);
+      margin-top: 4px;
+    }
+    .balance-display strong { color: var(--uk-app-text); }
+
+    .amount-input {
+      position: relative;
+    }
+    .amount-input input {
+      padding-right: 40px;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .amount-suffix {
+      position: absolute;
+      right: 12px;
+      color: var(--uk-app-text-muted);
+      font-size: 14px;
+    }
+
+    .total-display {
+      background: var(--uk-app-surface-sunken);
+      padding: 16px 20px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .total-display__label {
+      font-size: 14px;
+      color: var(--uk-app-text-muted);
+    }
+    .total-display__value {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--uk-app-primary);
+    }
+
+    .form-card__footer {
+      padding: 16px 20px;
+      border-top: 1px solid var(--uk-app-border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .error-text { color: var(--uk-app-danger); font-size: 12px; margin-top: 4px; }
+    .info-text { color: var(--uk-app-text-muted); font-size: 12px; margin-top: 4px; }
+
+    .pattern-tag {
+      position: fixed;
+      top: 8px;
+      right: 8px;
+      background: rgba(0,0,0,0.8);
+      color: white;
+      padding: 6px 16px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-family: monospace;
+      z-index: 1000;
+    }
+  </style>
+</head>
+<body class="uk-vue-app">
+  <div id="app">
+    <div id="functions-area">
+      <div class="button-group">
+        <button class="default">Hủy</button>
+        <button class="primary">Chuyển tiền</button>
+      </div>
+    </div>
+
+    <div id="contents-area">
+      <div class="form-card">
+        <header class="form-card__header">
+          <h2>Chuyển tiền</h2>
+        </header>
+
+        <div class="form-card__body">
+          <!-- Tài khoản nguồn -->
+          <div class="form-group">
+            <label class="form-label required">Tài khoản nguồn</label>
+            <div class="ntsControl ntsControl--full combo">
+              <select>
+                <option value="VCB-001">VCB-001 | Vietcombank | Số dư: 100,000,000 đ</option>
+                <option value="VTB-001">VTB-001 | VietinBank | Số dư: 50,000,000 đ</option>
+              </select>
+              <span class="nts-toggle">▼</span>
+            </div>
+            <div class="balance-display">Số dư khả dụng: <strong>100,000,000 đ</strong></div>
+          </div>
+
+          <!-- Tài khoản đích -->
+          <div class="form-group">
+            <label class="form-label required">Tài khoản đích</label>
+            <div class="ntsControl ntsControl--full combo">
+              <select>
+                <option value="">-- Chọn tài khoản --</option>
+                <option value="ACB-001">ACB-001 | ACB | Nguyễn Văn A</option>
+                <option value="BIDV-001">BIDV-001 | BIDV | Trần Thị B</option>
+              </select>
+              <span class="nts-toggle">▼</span>
+            </div>
+            <div class="info-text">Hoặc nhập số tài khoản người thụ hưởng</div>
+          </div>
+
+          <!-- Số tài khoản đích (input tay) -->
+          <div class="form-group">
+            <label class="form-label">Số tài khoản</label>
+            <div class="ntsControl ntsControl--full">
+              <input type="text" placeholder="Nhập số tài khoản...">
+            </div>
+          </div>
+
+          <!-- Số tiền -->
+          <div class="form-group">
+            <label class="form-label required">Số tiền</label>
+            <div class="ntsControl ntsControl--full amount-input">
+              <input type="text" value="50,000,000" placeholder="0">
+              <span class="amount-suffix">đ</span>
+            </div>
+            <div class="info-text">Số tiền bằng chữ: Năm mươi triệu đồng</div>
+          </div>
+
+          <!-- Ngày giao dịch -->
+          <div class="form-group">
+            <label class="form-label required">Ngày giao dịch</label>
+            <div class="ntsControl ntsControl--third">
+              <input type="date" value="2024-09-20">
+            </div>
+          </div>
+
+          <!-- Nội dung -->
+          <div class="form-group">
+            <label class="form-label">Nội dung</label>
+            <div class="ntsControl ntsControl--full">
+              <input type="text" placeholder="Nhập nội dung chuyển tiền...">
+            </div>
+          </div>
+
+          <!-- Phí giao dịch -->
+          <div class="form-group">
+            <div class="ntsControl ntsControl--full combo">
+              <select>
+                <option value="sender">Người gửi chịu phí</option>
+                <option value="receiver">Người nhận chịu phí</option>
+                <option value="both">Chia đều</option>
+              </select>
+              <span class="nts-toggle">▼</span>
+            </div>
+          </div>
+
+          <!-- Tổng thanh toán -->
+          <div class="total-display">
+            <span class="total-display__label">Tổng thanh toán</span>
+            <span class="total-display__value">50,000,000 đ</span>
+          </div>
+        </div>
+
+        <footer class="form-card__footer">
+          <button class="default">Hủy</button>
+          <button class="primary">Chuyển tiền</button>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <div class="pattern-tag">FN: TRANSFER (Chuyển khoản)</div>
+</body>
+</html>
