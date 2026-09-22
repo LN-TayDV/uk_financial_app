@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>UK PATTERN: DCF VALUATION</title>
+  <title>UK PATTERN: DCF VALUATION (Tabbed)</title>
   <style>
     :root {
       --uk-app-primary: #1973B5;
@@ -28,12 +28,14 @@
       font-size: 14px;
     }
 
+    /* Function Bar */
     #functions-area {
       background: var(--uk-app-surface);
       border-bottom: 1px solid var(--uk-app-border);
       padding: 8px 16px;
       display: flex;
       justify-content: space-between;
+      align-items: center;
     }
     .page-title { font-size: 16px; font-weight: 600; }
     .button-group { display: flex; gap: 12px; }
@@ -49,50 +51,168 @@
     .button-group button.default { background: #CFCFCF; color: #545454; }
     .button-group button.primary { background: var(--uk-app-primary); color: white; }
 
+    /* Contents */
     #contents-area {
       flex: 1;
-      padding: 16px;
-      overflow: auto;
+      display: flex;
+      flex-direction: column;
+      padding: 12px;
       background: var(--uk-app-canvas);
+      overflow: hidden;
     }
 
-    /* Split Layout */
-    .dcf-layout {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-bottom: 16px;
-    }
-
-    /* Cards */
-    .dcf-card {
+    /* Company Selector Bar */
+    .company-bar {
       background: var(--uk-app-surface);
       border: 1px solid var(--uk-app-border);
       border-radius: var(--uk-app-radius-lg);
+      padding: 12px 16px;
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .company-bar__item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .company-bar__label {
+      font-size: 11px;
+      color: var(--uk-app-text-muted);
+      text-transform: uppercase;
+    }
+    .ntsControl {
+      height: 32px;
+      border: 1px solid var(--uk-app-border);
+      border-radius: 4px;
+      background: white;
+      display: flex;
+      align-items: center;
+    }
+    .ntsControl select,
+    .ntsControl input {
+      border: none;
+      background: transparent;
+      padding: 6px 10px;
+      font-size: 13px;
+      outline: none;
+      height: 100%;
+    }
+    .ntsControl select { cursor: pointer; }
+    .ntsControl--sm { width: 130px; }
+    .ntsControl--md { width: 160px; }
+
+    /* Summary Strip (visible across tabs) */
+    .summary-strip {
+      background: linear-gradient(135deg, #f0f7ff 0%, #e8f4fc 100%);
+      border: 1px solid #b8daef;
+      border-radius: var(--uk-app-radius-lg);
+      padding: 16px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+    .summary-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .summary-item__label {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--uk-app-text-muted);
+    }
+    .summary-item__value {
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .summary-item__value--success { color: var(--uk-app-success); }
+    .summary-item__value--primary { color: var(--uk-app-primary); }
+
+    /* Tabs (NtsTabPanel) */
+    .tab-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--uk-app-surface);
+      border: 1px solid var(--uk-app-border);
+      border-radius: var(--uk-app-radius-lg);
+    }
+    .tab-header {
+      display: flex;
+      border-bottom: 1px solid var(--uk-app-border);
+      padding: 0 8px;
+      background: var(--uk-app-surface-sunken);
+    }
+    .tab-item {
+      padding: 12px 20px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--uk-app-text-muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tab-item:hover { color: var(--uk-app-text); }
+    .tab-item.active {
+      color: var(--uk-app-primary);
+      border-bottom-color: var(--uk-app-primary);
+      background: var(--uk-app-surface);
+    }
+    .tab-item__badge {
+      background: var(--uk-app-primary);
+      color: white;
+      padding: 2px 6px;
+      border-radius: 8px;
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    .tab-content {
+      flex: 1;
+      overflow: auto;
+      padding: 16px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--uk-app-surface);
+      border: 1px solid var(--uk-app-border);
+      border-radius: var(--uk-app-radius-lg);
+      margin-bottom: 16px;
       overflow: hidden;
     }
-    .dcf-card__header {
+    .card__header {
       padding: 12px 16px;
       border-bottom: 1px solid var(--uk-app-border);
       background: var(--uk-app-surface-sunken);
       font-size: 13px;
       font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
-    .dcf-card__body {
-      padding: 16px;
-    }
+    .card__body { padding: 16px; }
 
     /* Form Controls */
-    .form-group {
-      margin-bottom: 16px;
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
     }
+    .form-group { margin-bottom: 16px; }
     .form-group:last-child { margin-bottom: 0; }
     .form-label {
       display: block;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 500;
-      color: var(--uk-app-text-muted);
-      margin-bottom: 4px;
+      color: var(--uk-app-text);
+      margin-bottom: 6px;
     }
     .form-row {
       display: grid;
@@ -110,6 +230,10 @@
       border-radius: 4px 0 0 4px;
       padding: 0 8px;
       font-size: 13px;
+      outline: none;
+    }
+    .input-group input:focus {
+      border-color: var(--uk-app-primary);
     }
     .input-group .suffix {
       height: 32px;
@@ -123,71 +247,71 @@
       font-size: 12px;
       color: var(--uk-app-text-muted);
     }
+    .input-group--narrow { max-width: 120px; }
 
-    /* Value Card */
-    .value-card {
-      background: linear-gradient(135deg, #f0f7ff 0%, #e8f4fc 100%);
-      border: 1px solid #b8daef;
-      border-radius: var(--uk-app-radius-lg);
-      padding: 20px;
-      margin-bottom: 16px;
-    }
-    .value-card__row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-    .value-card__row:last-child { margin-bottom: 0; }
-    .value-card__label {
-      font-size: 12px;
+    /* Sections */
+    .section-title {
+      font-size: 11px;
+      text-transform: uppercase;
       color: var(--uk-app-text-muted);
+      margin: 16px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--uk-app-border);
     }
-    .value-card__value {
-      font-size: 16px;
-      font-weight: 600;
-    }
-    .value-card__value--large {
-      font-size: 28px;
-      font-weight: 700;
-      color: var(--uk-app-primary);
-    }
-    .value-card__value--success {
-      color: var(--uk-app-success);
-    }
+    .section-title:first-child { margin-top: 0; }
 
-    .divider {
-      height: 1px;
-      background: var(--uk-app-border);
-      margin: 12px 0;
+    /* Value Display */
+    .value-bridge {
+      display: flex;
+      flex-direction: column;
     }
-
-    /* Bridge */
     .bridge-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 8px 0;
-      font-size: 13px;
-    }
-    .bridge-row__label { color: var(--uk-app-text-muted); }
-    .bridge-row__value { font-weight: 600; }
-
-    /* FCF Table */
-    .fcf-table-card {
-      background: var(--uk-app-surface);
-      border: 1px solid var(--uk-app-border);
-      border-radius: var(--uk-app-radius-lg);
-      overflow: hidden;
-    }
-    .fcf-table-card__header {
-      padding: 12px 16px;
+      padding: 10px 0;
       border-bottom: 1px solid var(--uk-app-border);
+    }
+    .bridge-row:last-child { border-bottom: none; }
+    .bridge-row__label { color: var(--uk-app-text-muted); font-size: 13px; }
+    .bridge-row__value { font-weight: 600; font-size: 14px; }
+    .bridge-row__value--positive { color: var(--uk-app-success); }
+    .bridge-row__value--negative { color: var(--uk-app-danger); }
+    .bridge-row__value--primary { color: var(--uk-app-primary); font-size: 16px; }
+    .bridge-row--total {
       background: var(--uk-app-surface-sunken);
-      font-size: 13px;
+      margin: 8px -16px -16px -16px;
+      padding: 12px 16px !important;
+      border-top: 2px solid var(--uk-app-border);
+    }
+
+    /* Sensitivity Table */
+    .sensitivity-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    .sensitivity-table th,
+    .sensitivity-table td {
+      padding: 8px 10px;
+      border: 1px solid var(--uk-app-border);
+      text-align: center;
+    }
+    .sensitivity-table th {
+      background: var(--uk-app-surface-sunken);
       font-weight: 600;
     }
+    .sensitivity-table td:first-child,
+    .sensitivity-table th:first-child {
+      background: var(--uk-app-surface-sunken);
+      font-weight: 600;
+      text-align: left;
+    }
+    .cell-green { background: #dcfce7; color: var(--uk-app-success); }
+    .cell-yellow { background: #fef3c7; }
+    .cell-red { background: #fee2e2; color: var(--uk-app-danger); }
 
+    /* FCF Table */
     .nts-t-grid {
       width: 100%;
       border-collapse: collapse;
@@ -217,13 +341,12 @@
     }
     .nts-t-grid tr.highlight td {
       background: #e8f4fc;
-      font-weight: 600;
+      font-weight: 700;
     }
-
     .cell-positive { color: var(--uk-app-success); }
     .cell-negative { color: var(--uk-app-danger); }
-    .cell-muted { color: var(--uk-app-text-muted); }
 
+    /* Pattern Tag */
     .pattern-tag {
       position: fixed;
       top: 8px;
@@ -240,283 +363,620 @@
 </head>
 <body class="uk-vue-app">
   <div id="app">
+    <!-- Function Bar -->
     <div id="functions-area">
-      <div class="page-title">DCF Valuation</div>
+      <div class="page-title">DCF Valuation - FPT Corporation</div>
       <div class="button-group">
         <button class="default">Reset</button>
+        <button class="default">Save Scenario</button>
         <button class="primary">Run Model</button>
       </div>
     </div>
 
+    <!-- Contents Area -->
     <div id="contents-area">
-      <!-- Split Layout: Assumptions | Results -->
-      <div class="dcf-layout">
-        <!-- Left: Assumptions -->
-        <div class="dcf-card">
-          <div class="dcf-card__header">Assumptions</div>
-          <div class="dcf-card__body">
-            <div class="form-group">
-              <label class="form-label">Revenue Growth (Y1-Y5)</label>
-              <div class="form-row">
-                <div class="input-group">
-                  <input type="text" value="15.0">
-                  <span class="suffix">%</span>
-                </div>
-                <div class="input-group">
-                  <input type="text" value="12.0">
-                  <span class="suffix">%</span>
-                </div>
-                <div class="input-group">
-                  <input type="text" value="10.0">
-                  <span class="suffix">%</span>
-                </div>
-                <div class="input-group">
-                  <input type="text" value="8.0">
-                  <span class="suffix">%</span>
-                </div>
-                <div class="input-group">
-                  <input type="text" value="6.0">
-                  <span class="suffix">%</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label">EBITDA Margin</label>
-              <div class="input-group" style="max-width: 120px;">
-                <input type="text" value="28.5">
-                <span class="suffix">%</span>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label">D&A (% of Revenue)</label>
-              <div class="input-group" style="max-width: 120px;">
-                <input type="text" value="3.0">
-                <span class="suffix">%</span>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label">CapEx (% of Revenue)</label>
-              <div class="input-group" style="max-width: 120px;">
-                <input type="text" value="4.0">
-                <span class="suffix">%</span>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label">NWC (% of Revenue)</label>
-              <div class="input-group" style="max-width: 120px;">
-                <input type="text" value="8.0">
-                <span class="suffix">%</span>
-              </div>
-            </div>
-
-            <div class="divider"></div>
-
-            <div class="form-group">
-              <label class="form-label">Discount Rate (WACC)</label>
-              <div class="input-group" style="max-width: 120px;">
-                <input type="text" value="11.7">
-                <span class="suffix">%</span>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label">Terminal Growth Rate</label>
-              <div class="input-group" style="max-width: 120px;">
-                <input type="text" value="2.5">
-                <span class="suffix">%</span>
-              </div>
-            </div>
+      <!-- Company Selector -->
+      <div class="company-bar">
+        <div class="company-bar__item">
+          <span class="company-bar__label">Company:</span>
+          <div class="ntsControl ntsControl--md">
+            <select>
+              <option>FPT Corporation (FPT)</option>
+              <option>Vinhomes JSC (VHM)</option>
+              <option>Vietcombank (VCB)</option>
+            </select>
           </div>
         </div>
-
-        <!-- Right: Current Value -->
-        <div class="dcf-card">
-          <div class="dcf-card__header">Current Value</div>
-          <div class="dcf-card__body">
-            <div class="value-card">
-              <div class="value-card__row">
-                <span class="value-card__label">Equity Value</span>
-                <span class="value-card__value">₫142.5B</span>
-              </div>
-              <div class="value-card__row">
-                <span class="value-card__label">Shares Outstanding</span>
-                <span class="value-card__value">385.2M</span>
-              </div>
-              <div class="divider"></div>
-              <div class="value-card__row">
-                <span class="value-card__label">Share Value</span>
-                <span class="value-card__value value-card__value--large">₫370,000</span>
-              </div>
-              <div class="value-card__row">
-                <span class="value-card__label">Current Market Price</span>
-                <span class="value-card__value">₫125,000</span>
-              </div>
-              <div class="divider"></div>
-              <div class="value-card__row">
-                <span class="value-card__label">Upside</span>
-                <span class="value-card__value value-card__value--success" style="font-size: 20px;">
-                  +196.0% ▲▲▲
-                </span>
-              </div>
-            </div>
-
-            <div class="dcf-card__header" style="background: none; border: none; padding: 0 0 8px 0;">
-              Value Bridge
-            </div>
-            <div class="bridge-row">
-              <span class="bridge-row__label">PV of FCF (Y1-Y5)</span>
-              <span class="bridge-row__value">₫40.2B</span>
-            </div>
-            <div class="bridge-row">
-              <span class="bridge-row__label">PV of Terminal Value</span>
-              <span class="bridge-row__value">₫102.3B</span>
-            </div>
-            <div class="bridge-row">
-              <span class="bridge-row__label">Enterprise Value</span>
-              <span class="bridge-row__value">₫142.5B</span>
-            </div>
-            <div class="bridge-row">
-              <span class="bridge-row__label">Less: Net Debt</span>
-              <span class="bridge-row__value cell-negative">(₫8.5B)</span>
-            </div>
-            <div class="divider"></div>
-            <div class="bridge-row">
-              <span class="bridge-row__label" style="font-weight: 600;">Equity Value</span>
-              <span class="bridge-row__value" style="font-size: 16px; color: var(--uk-app-primary);">
-                ₫142.5B
-              </span>
-            </div>
+        <div class="company-bar__item">
+          <span class="company-bar__label">Base Date:</span>
+          <div class="ntsControl ntsControl--sm">
+            <input type="date" value="2025-09-26">
+          </div>
+        </div>
+        <div class="company-bar__item">
+          <span class="company-bar__label">Currency:</span>
+          <div class="ntsControl ntsControl--sm">
+            <select>
+              <option>VND</option>
+              <option>USD</option>
+            </select>
           </div>
         </div>
       </div>
 
-      <!-- FCF Projections Table -->
-      <div class="fcf-table-card">
-        <div class="fcf-table-card__header">
-          Free Cash Flow Projections
+      <!-- Summary Strip (always visible) -->
+      <div class="summary-strip">
+        <div class="summary-item">
+          <span class="summary-item__label">Share Value</span>
+          <span class="summary-item__value summary-item__value--primary">₫370,000</span>
         </div>
-        <table class="nts-t-grid">
-          <thead>
-            <tr>
-              <th>(₫B)</th>
-              <th>2025E</th>
-              <th>2026E</th>
-              <th>2027E</th>
-              <th>2028E</th>
-              <th>2029E</th>
-              <th>2030E</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Revenue</td>
-              <td>48.5</td>
-              <td>55.8</td>
-              <td>63.1</td>
-              <td>71.8</td>
-              <td>80.0</td>
-              <td>87.2</td>
-            </tr>
-            <tr>
-              <td>EBITDA</td>
-              <td>13.7</td>
-              <td>15.9</td>
-              <td>18.0</td>
-              <td>20.4</td>
-              <td>22.8</td>
-              <td>24.8</td>
-            </tr>
-            <tr>
-              <td>D&A</td>
-              <td class="cell-negative">(1.5)</td>
-              <td class="cell-negative">(1.7)</td>
-              <td class="cell-negative">(1.9)</td>
-              <td class="cell-negative">(2.2)</td>
-              <td class="cell-negative">(2.4)</td>
-              <td class="cell-negative">(2.6)</td>
-            </tr>
-            <tr>
-              <td>EBIT</td>
-              <td>12.2</td>
-              <td>14.2</td>
-              <td>16.1</td>
-              <td>18.2</td>
-              <td>20.4</td>
-              <td>22.2</td>
-            </tr>
-            <tr>
-              <td>Taxes</td>
-              <td class="cell-negative">(2.4)</td>
-              <td class="cell-negative">(2.8)</td>
-              <td class="cell-negative">(3.2)</td>
-              <td class="cell-negative">(3.6)</td>
-              <td class="cell-negative">(4.1)</td>
-              <td class="cell-negative">(4.4)</td>
-            </tr>
-            <tr class="subtotal">
-              <td>NOPAT</td>
-              <td>9.8</td>
-              <td>11.4</td>
-              <td>12.9</td>
-              <td>14.6</td>
-              <td>16.3</td>
-              <td>17.8</td>
-            </tr>
-            <tr>
-              <td>+ D&A</td>
-              <td>1.5</td>
-              <td>1.7</td>
-              <td>1.9</td>
-              <td>2.2</td>
-              <td>2.4</td>
-              <td>2.6</td>
-            </tr>
-            <tr>
-              <td>- CapEx</td>
-              <td class="cell-negative">(1.9)</td>
-              <td class="cell-negative">(2.2)</td>
-              <td class="cell-negative">(2.5)</td>
-              <td class="cell-negative">(2.9)</td>
-              <td class="cell-negative">(3.2)</td>
-              <td class="cell-negative">(3.5)</td>
-            </tr>
-            <tr>
-              <td>- Δ NWC</td>
-              <td class="cell-negative">(0.8)</td>
-              <td class="cell-negative">(1.2)</td>
-              <td class="cell-negative">(1.2)</td>
-              <td class="cell-negative">(1.4)</td>
-              <td class="cell-negative">(1.3)</td>
-              <td class="cell-negative">(1.2)</td>
-            </tr>
-            <tr class="highlight">
-              <td>Free Cash Flow</td>
-              <td>8.6</td>
-              <td>9.7</td>
-              <td>11.1</td>
-              <td>12.5</td>
-              <td>14.2</td>
-              <td>15.7</td>
-            </tr>
-            <tr>
-              <td>PV of FCF</td>
-              <td>7.7</td>
-              <td>7.8</td>
-              <td>8.0</td>
-              <td>8.1</td>
-              <td>8.3</td>
-              <td>8.2</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="summary-item">
+          <span class="summary-item__label">Current Price</span>
+          <span class="summary-item__value">₫125,000</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-item__label">Upside</span>
+          <span class="summary-item__value summary-item__value--success">+196.0%</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-item__label">Recommendation</span>
+          <span class="summary-item__value summary-item__value--success">STRONG BUY ▲</span>
+        </div>
+      </div>
+
+      <!-- Tabbed Detail (NtsTabPanel) -->
+      <div class="tab-panel">
+        <div class="tab-header">
+          <div class="tab-item active" data-tab="assumptions">
+            1. Assumptions
+          </div>
+          <div class="tab-item" data-tab="projections">
+            2. FCF Projections
+            <span class="tab-item__badge">6Y</span>
+          </div>
+          <div class="tab-item" data-tab="valuation">
+            3. Valuation
+          </div>
+          <div class="tab-item" data-tab="sensitivity">
+            4. Sensitivity
+          </div>
+          <div class="tab-item" data-tab="scenarios">
+            5. Scenarios
+          </div>
+        </div>
+
+        <div class="tab-content">
+          <!-- TAB 1: ASSUMPTIONS -->
+          <div id="tab-assumptions" class="tab-pane">
+            <div class="form-grid">
+              <div>
+                <div class="section-title">Operating Assumptions</div>
+
+                <div class="form-group">
+                  <label class="form-label">Revenue Growth (Y1 - Y5)</label>
+                  <div class="form-row">
+                    <div class="input-group"><input type="text" value="15.0"><span class="suffix">%</span></div>
+                    <div class="input-group"><input type="text" value="12.0"><span class="suffix">%</span></div>
+                    <div class="input-group"><input type="text" value="10.0"><span class="suffix">%</span></div>
+                    <div class="input-group"><input type="text" value="8.0"><span class="suffix">%</span></div>
+                    <div class="input-group"><input type="text" value="6.0"><span class="suffix">%</span></div>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">EBITDA Margin</label>
+                  <div class="input-group input-group--narrow">
+                    <input type="text" value="28.5"><span class="suffix">%</span>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">D&A (% of Revenue)</label>
+                  <div class="input-group input-group--narrow">
+                    <input type="text" value="3.0"><span class="suffix">%</span>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">CapEx (% of Revenue)</label>
+                  <div class="input-group input-group--narrow">
+                    <input type="text" value="4.0"><span class="suffix">%</span>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">NWC (% of Revenue)</label>
+                  <div class="input-group input-group--narrow">
+                    <input type="text" value="8.0"><span class="suffix">%</span>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Effective Tax Rate</label>
+                  <div class="input-group input-group--narrow">
+                    <input type="text" value="20.0"><span class="suffix">%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div class="section-title">Discount Rate & Terminal</div>
+
+                <div class="form-group">
+                  <label class="form-label">Risk-free Rate</label>
+                  <div class="input-group input-group--narrow">
+                    <input type="text" value="3.5"><span class="suffix">%</span>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Equity Risk Premium</label>
+                  <div class="input-group input-group--narrow">
+                    <input type="text" value="7.0"><span class="suffix">%</span>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Levered Beta</label>
+                  <div class="input-group input-group--narrow">
+                    <input type="text" value="1.10">
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Cost of Equity (CAPM)</label>
+                  <div class="input-group input-group--narrow">
+                    <input type="text" value="11.2"><span class="suffix">%</span>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Cost of Debt (After-tax)</label>
+                  <div class="input-group input-group--narrow">
+                    <input type="text" value="7.5"><span class="suffix">%</span>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Debt / Equity Ratio</label>
+                  <div class="input-group input-group--narrow">
+                    <input type="text" value="30.0"><span class="suffix">%</span>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label"><strong>WACC</strong></label>
+                  <div class="input-group input-group--narrow">
+                    <input type="text" value="11.7" style="font-weight: 600;"><span class="suffix">%</span>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Terminal Growth Rate</label>
+                  <div class="input-group input-group--narrow">
+                    <input type="text" value="2.5"><span class="suffix">%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: FCF PROJECTIONS -->
+          <div id="tab-projections" class="tab-pane" style="display: none;">
+            <div class="card">
+              <div class="card__header">
+                <span>Free Cash Flow Projections (₫B)</span>
+                <span style="font-size: 12px; color: var(--uk-app-text-muted); font-weight: normal;">
+                  5-Year explicit + Terminal
+                </span>
+              </div>
+              <table class="nts-t-grid">
+                <thead>
+                  <tr>
+                    <th>(₫B)</th>
+                    <th>2025E</th>
+                    <th>2026E</th>
+                    <th>2027E</th>
+                    <th>2028E</th>
+                    <th>2029E</th>
+                    <th>Terminal</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Revenue</td>
+                    <td>48.5</td>
+                    <td>55.8</td>
+                    <td>63.1</td>
+                    <td>71.8</td>
+                    <td>80.0</td>
+                    <td>85.6</td>
+                  </tr>
+                  <tr>
+                    <td>EBITDA</td>
+                    <td>13.7</td>
+                    <td>15.9</td>
+                    <td>18.0</td>
+                    <td>20.4</td>
+                    <td>22.8</td>
+                    <td>24.4</td>
+                  </tr>
+                  <tr>
+                    <td>D&A</td>
+                    <td class="cell-negative">(1.5)</td>
+                    <td class="cell-negative">(1.7)</td>
+                    <td class="cell-negative">(1.9)</td>
+                    <td class="cell-negative">(2.2)</td>
+                    <td class="cell-negative">(2.4)</td>
+                    <td class="cell-negative">(2.6)</td>
+                  </tr>
+                  <tr>
+                    <td>EBIT</td>
+                    <td>12.2</td>
+                    <td>14.2</td>
+                    <td>16.1</td>
+                    <td>18.2</td>
+                    <td>20.4</td>
+                    <td>21.8</td>
+                  </tr>
+                  <tr>
+                    <td>Taxes</td>
+                    <td class="cell-negative">(2.4)</td>
+                    <td class="cell-negative">(2.8)</td>
+                    <td class="cell-negative">(3.2)</td>
+                    <td class="cell-negative">(3.6)</td>
+                    <td class="cell-negative">(4.1)</td>
+                    <td class="cell-negative">(4.4)</td>
+                  </tr>
+                  <tr class="subtotal">
+                    <td>NOPAT</td>
+                    <td>9.8</td>
+                    <td>11.4</td>
+                    <td>12.9</td>
+                    <td>14.6</td>
+                    <td>16.3</td>
+                    <td>17.4</td>
+                  </tr>
+                  <tr>
+                    <td>+ D&A</td>
+                    <td>1.5</td>
+                    <td>1.7</td>
+                    <td>1.9</td>
+                    <td>2.2</td>
+                    <td>2.4</td>
+                    <td>2.6</td>
+                  </tr>
+                  <tr>
+                    <td>- CapEx</td>
+                    <td class="cell-negative">(1.9)</td>
+                    <td class="cell-negative">(2.2)</td>
+                    <td class="cell-negative">(2.5)</td>
+                    <td class="cell-negative">(2.9)</td>
+                    <td class="cell-negative">(3.2)</td>
+                    <td class="cell-negative">(3.4)</td>
+                  </tr>
+                  <tr>
+                    <td>- Δ NWC</td>
+                    <td class="cell-negative">(0.8)</td>
+                    <td class="cell-negative">(1.2)</td>
+                    <td class="cell-negative">(1.2)</td>
+                    <td class="cell-negative">(1.4)</td>
+                    <td class="cell-negative">(1.3)</td>
+                    <td class="cell-negative">(1.4)</td>
+                  </tr>
+                  <tr class="highlight">
+                    <td>Free Cash Flow</td>
+                    <td>8.6</td>
+                    <td>9.7</td>
+                    <td>11.1</td>
+                    <td>12.5</td>
+                    <td>14.2</td>
+                    <td>15.2</td>
+                  </tr>
+                  <tr class="subtotal">
+                    <td>PV of FCF</td>
+                    <td>7.7</td>
+                    <td>7.8</td>
+                    <td>8.0</td>
+                    <td>8.1</td>
+                    <td>8.3</td>
+                    <td>102.3</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- TAB 3: VALUATION -->
+          <div id="tab-valuation" class="tab-pane" style="display: none;">
+            <div class="form-grid">
+              <div>
+                <div class="section-title">Equity Value Calculation</div>
+                <div class="value-bridge">
+                  <div class="bridge-row">
+                    <span class="bridge-row__label">Sum of PV of FCF (Y1-Y5)</span>
+                    <span class="bridge-row__value">₫40.2B</span>
+                  </div>
+                  <div class="bridge-row">
+                    <span class="bridge-row__label">PV of Terminal Value</span>
+                    <span class="bridge-row__value">₫102.3B</span>
+                  </div>
+                  <div class="bridge-row">
+                    <span class="bridge-row__label">Enterprise Value</span>
+                    <span class="bridge-row__value bridge-row__value--primary">₫142.5B</span>
+                  </div>
+                  <div class="bridge-row">
+                    <span class="bridge-row__label">+ Cash & Equivalents</span>
+                    <span class="bridge-row__value bridge-row__value--positive">+₫3.2B</span>
+                  </div>
+                  <div class="bridge-row">
+                    <span class="bridge-row__label">- Total Debt</span>
+                    <span class="bridge-row__value bridge-row__value--negative">-₫10.5B</span>
+                  </div>
+                  <div class="bridge-row">
+                    <span class="bridge-row__label">- Minority Interest</span>
+                    <span class="bridge-row__value bridge-row__value--negative">-₫1.2B</span>
+                  </div>
+                  <div class="bridge-row bridge-row--total">
+                    <span class="bridge-row__label" style="font-weight: 700; font-size: 14px;">Equity Value</span>
+                    <span class="bridge-row__value bridge-row__value--primary" style="font-size: 18px;">₫134.0B</span>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div class="section-title">Per-Share Calculation</div>
+                <div class="value-bridge">
+                  <div class="bridge-row">
+                    <span class="bridge-row__label">Equity Value</span>
+                    <span class="bridge-row__value">₫134.0B</span>
+                  </div>
+                  <div class="bridge-row">
+                    <span class="bridge-row__label">÷ Shares Outstanding</span>
+                    <span class="bridge-row__value">385.2M</span>
+                  </div>
+                  <div class="bridge-row bridge-row--total">
+                    <span class="bridge-row__label" style="font-weight: 700;">Share Value (DCF)</span>
+                    <span class="bridge-row__value bridge-row__value--primary" style="font-size: 18px;">₫347,800</span>
+                  </div>
+                </div>
+
+                <div class="section-title">Comparison</div>
+                <div class="value-bridge">
+                  <div class="bridge-row">
+                    <span class="bridge-row__label">DCF Share Value</span>
+                    <span class="bridge-row__value">₫347,800</span>
+                  </div>
+                  <div class="bridge-row">
+                    <span class="bridge-row__label">Current Market Price</span>
+                    <span class="bridge-row__value">₫125,000</span>
+                  </div>
+                  <div class="bridge-row">
+                    <span class="bridge-row__label">Absolute Upside</span>
+                    <span class="bridge-row__value bridge-row__value--positive">+₫222,800</span>
+                  </div>
+                  <div class="bridge-row bridge-row--total">
+                    <span class="bridge-row__label" style="font-weight: 700;">Upside</span>
+                    <span class="bridge-row__value bridge-row__value--success" style="font-size: 18px;">+178.2%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: SENSITIVITY -->
+          <div id="tab-sensitivity" class="tab-pane" style="display: none;">
+            <div class="card">
+              <div class="card__header">
+                <span>Sensitivity: Share Value vs WACC & Terminal Growth</span>
+                <span style="font-size: 11px; color: var(--uk-app-text-muted); font-weight: normal;">
+                  Base: ₫347,800 @ WACC 11.7%, g=2.5%
+                </span>
+              </div>
+              <table class="sensitivity-table">
+                <thead>
+                  <tr>
+                    <th>WACC \ Terminal Growth</th>
+                    <th>1.5%</th>
+                    <th>2.0%</th>
+                    <th>2.5%</th>
+                    <th>3.0%</th>
+                    <th>3.5%</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>9.7%</td>
+                    <td class="cell-green">₫285K</td>
+                    <td class="cell-green">₫315K</td>
+                    <td class="cell-green">₫360K</td>
+                    <td class="cell-green">₫415K</td>
+                    <td class="cell-green">₫495K</td>
+                  </tr>
+                  <tr>
+                    <td>10.7%</td>
+                    <td class="cell-green">₫245K</td>
+                    <td class="cell-green">₫270K</td>
+                    <td class="cell-green">₫305K</td>
+                    <td class="cell-green">₫350K</td>
+                    <td class="cell-green">₫415K</td>
+                  </tr>
+                  <tr>
+                    <td>11.7%</td>
+                    <td class="cell-green">₫215K</td>
+                    <td class="cell-green">₫240K</td>
+                    <td class="cell-green" style="font-weight: 700;">₫348K</td>
+                    <td class="cell-green">₫310K</td>
+                    <td class="cell-green">₫360K</td>
+                  </tr>
+                  <tr>
+                    <td>12.7%</td>
+                    <td class="cell-green">₫185K</td>
+                    <td class="cell-green">₫205K</td>
+                    <td class="cell-green">₫235K</td>
+                    <td class="cell-green">₫265K</td>
+                    <td class="cell-green">₫310K</td>
+                  </tr>
+                  <tr>
+                    <td>13.7%</td>
+                    <td class="cell-yellow">₫160K</td>
+                    <td class="cell-green">₫180K</td>
+                    <td class="cell-green">₫205K</td>
+                    <td class="cell-green">₫235K</td>
+                    <td class="cell-green">₫275K</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="card">
+              <div class="card__header">
+                <span>Sensitivity: Share Value vs Revenue Growth & EBITDA Margin</span>
+              </div>
+              <table class="sensitivity-table">
+                <thead>
+                  <tr>
+                    <th>Rev Growth \ EBITDA Margin</th>
+                    <th>26.5%</th>
+                    <th>27.5%</th>
+                    <th>28.5%</th>
+                    <th>29.5%</th>
+                    <th>30.5%</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>8% / 6% / 4%</td>
+                    <td class="cell-green">₫285K</td>
+                    <td class="cell-green">₫315K</td>
+                    <td class="cell-green">₫345K</td>
+                    <td class="cell-green">₫375K</td>
+                    <td class="cell-green">₫405K</td>
+                  </tr>
+                  <tr>
+                    <td>10% / 8% / 6%</td>
+                    <td class="cell-green">₫310K</td>
+                    <td class="cell-green">₫340K</td>
+                    <td class="cell-green" style="font-weight: 700;">₫370K</td>
+                    <td class="cell-green">₫400K</td>
+                    <td class="cell-green">₫430K</td>
+                  </tr>
+                  <tr>
+                    <td>12% / 10% / 8%</td>
+                    <td class="cell-green">₫340K</td>
+                    <td class="cell-green">₫370K</td>
+                    <td class="cell-green">₫400K</td>
+                    <td class="cell-green">₫430K</td>
+                    <td class="cell-green">₫460K</td>
+                  </tr>
+                  <tr>
+                    <td>14% / 12% / 10%</td>
+                    <td class="cell-green">₫370K</td>
+                    <td class="cell-green">₫400K</td>
+                    <td class="cell-green">₫430K</td>
+                    <td class="cell-green">₫460K</td>
+                    <td class="cell-green">₫490K</td>
+                  </tr>
+                  <tr>
+                    <td>16% / 14% / 12%</td>
+                    <td class="cell-green">₫400K</td>
+                    <td class="cell-green">₫430K</td>
+                    <td class="cell-green">₫460K</td>
+                    <td class="cell-green">₫490K</td>
+                    <td class="cell-green">₫520K</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- TAB 5: SCENARIOS -->
+          <div id="tab-scenarios" class="tab-pane" style="display: none;">
+            <div class="card">
+              <div class="card__header">
+                <span>Scenario Comparison</span>
+                <span style="font-size: 11px; color: var(--uk-app-text-muted); font-weight: normal;">
+                  Bear / Base / Bull cases
+                </span>
+              </div>
+              <table class="nts-t-grid">
+                <thead>
+                  <tr>
+                    <th style="text-align: left;">Metric</th>
+                    <th style="text-align: center; color: var(--uk-app-danger);">▼ Bear</th>
+                    <th style="text-align: center; color: var(--uk-app-primary);">● Base</th>
+                    <th style="text-align: center; color: var(--uk-app-success);">▲ Bull</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="text-align: left;">Revenue Growth (Y1-Y5)</td>
+                    <td>8% / 6% / 4%</td>
+                    <td>15% / 12% / 10%</td>
+                    <td>20% / 18% / 15%</td>
+                  </tr>
+                  <tr>
+                    <td style="text-align: left;">EBITDA Margin</td>
+                    <td>26.5%</td>
+                    <td>28.5%</td>
+                    <td>30.5%</td>
+                  </tr>
+                  <tr>
+                    <td style="text-align: left;">WACC</td>
+                    <td>13.0%</td>
+                    <td>11.7%</td>
+                    <td>10.5%</td>
+                  </tr>
+                  <tr>
+                    <td style="text-align: left;">Terminal Growth</td>
+                    <td>1.5%</td>
+                    <td>2.5%</td>
+                    <td>3.5%</td>
+                  </tr>
+                  <tr class="subtotal">
+                    <td style="text-align: left;">Share Value</td>
+                    <td style="color: var(--uk-app-danger);">₫195,000</td>
+                    <td style="color: var(--uk-app-primary); font-weight: 700;">₫347,800</td>
+                    <td style="color: var(--uk-app-success);">₫520,000</td>
+                  </tr>
+                  <tr class="highlight">
+                    <td style="text-align: left;">Upside vs Current</td>
+                    <td style="color: var(--uk-app-danger);">+56.0%</td>
+                    <td style="color: var(--uk-app-success);">+178.2%</td>
+                    <td style="color: var(--uk-app-success);">+316.0%</td>
+                  </tr>
+                  <tr>
+                    <td style="text-align: left;">Probability</td>
+                    <td>25%</td>
+                    <td>50%</td>
+                    <td>25%</td>
+                  </tr>
+                  <tr class="subtotal">
+                    <td style="text-align: left;">Expected Value</td>
+                    <td colspan="3" style="text-align: center; color: var(--uk-app-primary);">₫352,700</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
-  <div class="pattern-tag">FN: DCF VALUATION</div>
+  <script>
+    // Simple tab switching
+    document.querySelectorAll('.tab-item').forEach(item => {
+      item.addEventListener('click', function() {
+        const tab = this.dataset.tab;
+        document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+        this.classList.add('active');
+        document.querySelectorAll('.tab-pane').forEach(p => p.style.display = 'none');
+        document.getElementById('tab-' + tab).style.display = 'block';
+      });
+    });
+  </script>
+
+  <div class="pattern-tag">FN: DCF VALUATION (Tabbed)</div>
 </body>
 </html>
