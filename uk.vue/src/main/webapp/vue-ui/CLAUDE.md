@@ -3,7 +3,7 @@
 Shared UK components (`uk.vue/.../vue-ui`). **Ưu tiên #1: người dùng Việt đọc UI thuận mắt.**
 
 **Trước khi thêm/sửa component ở đây:** tra `Skill(vue-ui-components)` — catalog đầy đủ những
-gì đã có ở [`.claude/fn-sceen/vue-ui-components/README.md`](../../../../../.claude/fn-sceen/vue-ui-components/README.md).
+gì đã có ở [`.claude/fn-sceen/vue-ui-components/README.md`](../../../../../.claude/archive/fn-sceen/vue-ui-components/README.md).
 Thêm component trùng chức năng với cái đã liệt kê ở đó là vi phạm mục "Hàm/API trùng" bên dưới.
 
 ## Người Việt trước tiên

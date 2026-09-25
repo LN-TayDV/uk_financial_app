@@ -3,11 +3,14 @@
 ## UI / formula / FIRDE
 - Entry: `.claude/fn-router.md` (import qua `@.claude/fn-router.md` trong `CLAUDE.md` — luôn nạp,
   thay cho `alwaysApply` của Cursor) + `.claude/LAW.md` (living UI SoT).
-- Lane C mặc định: đọc LAW rồi `Skill(fn-fix)`. Reconstruct group → `/fn-ui`.
-- Đừng đọc `skills/MAP.md` / `docs/ui-governance/FINAL-UI-CONSTITUTION.md` trừ khi skill chỉ định **một** file.
+- **Skill duy nhất** cho UI/UX + screen design + layout + responsive + UI QA:
+  `.claude/skills/uk-design/` → đọc `uk-design/SKILL.md` (entry point) + `uk-design/RULES.md`.
+- Lane C mặc định: đọc LAW rồi `uk-design/workflow/implementation.md`. Reconstruct group → `uk-design/workflow/design.md`.
+- Đừng đọc `uk-design/MAP.md` / `.claude/archive/docs/ui-governance/FINAL-UI-CONSTITUTION.md` trừ khi skill chỉ định **một** file.
 - Path-scoped (đọc khi path khớp — Claude Code không có glob auto-attach như Cursor):
   `.claude/fn-uk-constitution.md` (`uk.fn/**/view/**`) · `.claude/fn-be-python-ddd.md`
-  (`uk.core/**`, `uk.fn/fn.ctx/**`) · `.claude/skills/fn-screen/README.md` § "Đệ quy → SPA" (Lane E).
+  (`uk.core/**`, `uk.fn/fn.ctx/**`) · `.claude/fn-formula.md` (formula BE) ·
+  `.claude/archive/fn-sceen/vue-ui-components/README.md` § "Đệ quy → SPA" (Lane E).
 - Cursor `.mdc` gốc (lịch sử) = `.claude/archive/cursor-rules-mdc-source/`. Xung đột → LAW thắng.
 - Formula: Python `FormulaCatalog`; VM không nhân bản toán. UK chrome: KO sass SoT; shim = glue.
 - `/fn-fix` · `/fn-set` · `/fn-main` · `/fn-audit` · `/fn-ui` · `/firde` · `/screen` — xem router.

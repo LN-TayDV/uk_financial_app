@@ -8,51 +8,55 @@
 
 | Nhu cầu | File |
 |----------|------|
-| Bắt đầu task mới | `CLAUDE.md` |
-| Sửa bug / thêm feature | `fn-router.md` → rồi dùng skill tương ứng |
+| Bắt đầu task mới | [`CLAUDE.md`](../CLAUDE.md) (repo root) |
+| Sửa bug / thêm feature | [`fn-router.md`](./fn-router.md) → rồi `uk-design` |
 
 ---
 
 ## 🎯 SKILLS (Làm việc)
 
-| Nhu cầu | Skill |
-|----------|-------|
-| Sửa màn hình Vue | `/fn-fix` → `fn-fix` skill |
-| Thêm màn hình mới | `/screen` → `screen-agent` skill |
-| Audit code | `/fn-audit` → `fn-audit` skill |
-| Công thức tài chính | `/fn-formula` → `fn-formula` skill |
+> `.claude/skills/` có **đúng một** skill: **`uk-design`** — SoT cho toàn bộ UI/UX + screen design + layout + responsive + UI QA.
 
-**Xem tất cả skills:** `.claude/skills/MAP.md`
+| Nhu cầu | Đi tới |
+|----------|--------|
+| Entry point | [`skills/uk-design/SKILL.md`](./skills/uk-design/SKILL.md) |
+| Luật bắt buộc / cấm | [`skills/uk-design/RULES.md`](./skills/uk-design/RULES.md) |
+| Sửa màn hình Vue | `/fn-fix` → `skills/uk-design/workflow/implementation.md` |
+| Thêm màn hình mới | `/screen` → `skills/uk-design/workflow/discovery.md` |
+| Thiết kế lại màn/group | `/fn-ui` → `skills/uk-design/workflow/design.md` |
+| Audit UI (read-only) | `/fn-audit` → `skills/uk-design/qa/audit.md` |
+| Nâng viewport giống UK | `skills/uk-design/responsive/viewport.md` |
+| Review UI | `skills/uk-design/qa/review.md` |
+| Test UI | `skills/uk-design/qa/testing.md` |
+| Công thức tài chính | [`fn-formula.md`](./fn-formula.md) — **không** thuộc UI skill |
+
+**Lịch sử hợp nhất:** [`skills/uk-design/MAP.md`](./skills/uk-design/MAP.md)
 
 ---
 
-## 📁 CẤU TRÚC .claude (DDD-aligned)
+## 📁 CẤU TRÚC .claude
 
 ```
 .claude/
 │
-├── screens/           # 🎯 SSOT cho màn hình (59 screens)
-│   └── registry.md   # Master registry
+├── skills/uk-design/   # 🛠️ Skill DUY NHẤT — UI/UX + screen + layout + responsive + QA
 │
-├── domain/           # 🏗️ Domain model
+├── screens/            # 🎯 SSOT cho màn hình + registry + _MASTER_SCREEN_INDEX
 │
-├── skills/           # 🛠️ Skills cho Claude
+├── rules/              # 📜 Corpus FIRDE / SPA Lane B·E (không phải UI authority)
 │
-├── framework/        # ⚙️ Quy trình & Standards
+├── LAW.md              # 🔴 Living UI SoT — thắng uk-design
+├── fn-router.md        # Lane + slash routing
+├── fn-uk-constitution.md  # Path-scoped: uk.fn/**/view/**
+├── fn-be-python-ddd.md    # Path-scoped: uk.core/**, uk.fn/fn.ctx/**
+├── fn-formula.md         # Công thức Python (BE)
 │
-├── fn-sceen/        # 🎨 Screen Design System
-│
-├── research/        # 📚 Research artifacts
-│
-├── docs/            # 📄 Reference docs
-│   ├── architecture/    # Kiến trúc
-│   ├── ui-governance/   # UI rules
-│   ├── ui-grammar/     # Grammar reference
-│   └── IDE/            # Dev setup
-│
-├── fn-run/          # 🔄 FN artifacts
-│
-└── archive/         # ⚠️ CŨ (không đụng)
+└── archive/            # ⚠️ Tài liệu cũ — tra cứu, KHÔNG phải SoT
+    ├── fn-sceen/       # Screen design system, vue-ui-components (U0/U1)
+    ├── framework/      # Quy trình & standards
+    ├── docs/           # ui-grammar, ui-governance, architecture
+    ├── fn-run/         # FN artifacts (queue / done / report / VALIDATE)
+    └── fn-screen/      # Lane E SPA prototype
 ```
 
 ---
@@ -61,35 +65,37 @@
 
 | Câu hỏi | Trả lời |
 |----------|----------|
-| "Thêm màn mới" | Đọc `fn-sceen/ARCHITECTURE.md` §6, dùng `/screen` |
-| "Sửa bug UI" | Dùng `/fn-fix` |
-| "Công thức này ở đâu?" | Đọc `domain/` hoặc dùng `/fn-formula` |
-| "Cấu trúc code?" | Đọc `fn-sceen/ARCHITECTURE.md` |
-| "Quy trình test?" | Đọc `framework/README.md` |
-| "Màn nào đang làm?" | Đọc `screens/registry.md` |
+| "Thêm màn mới" | `uk-design/workflow/discovery.md` (Phase 0 + BA) |
+| "Sửa bug UI" | `uk-design/workflow/implementation.md` |
+| "Thiết kế lại màn này" | `uk-design/workflow/design.md` |
+| "Công thức này ở đâu?" | [`fn-formula.md`](./fn-formula.md) |
+| "Cấu trúc code / component có sẵn?" | `archive/fn-sceen/vue-ui-components/README.md` |
+| "Quy trình test?" | `archive/framework/README.md` + `uk-design/qa/testing.md` |
+| "Màn nào đang làm?" | [`screens/registry.md`](./screens/registry.md) |
 
 ---
 
-## 🚫 KHÔNG ĐỤNG
+## ❌ KHÔNG ĐỤNG
 
 | Thư mục | Lý do |
-|----------|-------|
-| `archive/` | Cursor rules gốc, không còn dùng |
+|---------|-------|
+| `archive/` | Tài liệu lịch sử — tra cứu, không phải SoT |
 
 ---
 
 ## 📝 GHI CHÚ
 
+- `LAW.md` là **SoT tuyệt đối** cho routine screen edit (Lane C)
+- `skills/uk-design/` là **SoT skill** cho toàn bộ UI/UX + screen design
 - `screens/` là **SSOT** cho tất cả màn hình
-- `skills/` là nơi **tôi (Claude) đọc** để làm việc
-- `domain/` là **source of truth** cho business logic
-- `research/` là research artifacts một-lần
+- `rules/` là corpus Lane B/E — **không** phải UI authority
+- `archive/` là reference; **không** được override LAW hay uk-design
 
 ---
 
 ## 🆘 KHI BỊ LẠC
 
-1. Đọc `CLAUDE.md` 
-2. Đọc `fn-router.md`
-3. Hoặc hỏi: "Tôi cần [mô tả] — file nào đọc?"
-
+1. Đọc [`CLAUDE.md`](../CLAUDE.md)
+2. Đọc [`fn-router.md`](./fn-router.md)
+3. Đọc [`skills/uk-design/SKILL.md`](./skills/uk-design/SKILL.md) — có bảng "Bạn đang cần… → mở file này"
+4. Hoặc hỏi: "Tôi cần [mô tích] — file nào đọc?"

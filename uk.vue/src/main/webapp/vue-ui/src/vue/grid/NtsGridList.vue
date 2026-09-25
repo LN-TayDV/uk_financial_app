@@ -377,7 +377,7 @@ onMounted(() => {
             mode: 'igGrid',
             element: host,
             getSelected: () => gridListApi.getSelected(),
-            setSelected: (ids) => gridListApi.setSelected(ids),
+            setSelected: (ids) => gridListApi.setSelected(ids as unknown as never),
             setDataSource: (rows) => gridListApi.setDataSource(rows),
             getDataSource: () => gridListApi.getDataSource(),
             triggerSelectChange: () => {

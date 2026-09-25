@@ -33,4 +33,4 @@ User action → screenRoutingCatalog.getByPath / getByProgramId
 ## Tham chiếu
 
 - [../docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md)
-- Agent: `.claude/skills/screen-agent/SKILL.md` § MVVM / Routing
+- Agent: `.claude/skills/uk-design/implementation/ui-stack.md` §8 (MVVM / Routing)

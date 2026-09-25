@@ -17,7 +17,7 @@
 
 ## Formula
 - SSOT số: `FormulaCatalog` (#1–510). Native = toán; `*Formulas` = dCall; eval = map ID.
-- Tests: `uk.core/tests/test_formula_*.py`. Skill: `fn-formula`.
+- Tests: `uk.core/tests/test_formula_*.py`. Tài liệu: `.claude/fn-formula.md`.
 - CẤM numpy/pandas/scipy trong `uk.core` common source.
 
 ## Naming

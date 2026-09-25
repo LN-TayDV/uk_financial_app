@@ -2,7 +2,7 @@
 
 > ## DO NOT APPLY TO VUE (`uk.fn`) — **U1b evidence only**
 > **JSF Facelets + Knockout.** Luật UI màn FN Vue = **U1**  
-> [`fn-sceen/vue-ui-components/09-uk-fn-vue-design-constitution.md`](./fn-sceen/vue-ui-components/09-uk-fn-vue-design-constitution.md).  
+> [`fn-sceen/vue-ui-components/09-uk-fn-vue-design-constitution.md`](archive/fn-sceen/vue-ui-components/09-uk-fn-vue-design-constitution.md).  
 > **Cấm** copy `.xhtml` / `data-bind="nts*"` / Knockout vào `.vue`.  
 > Router: `.claude/fn-router.md` · **U0:** `CHECKLIST-vue-edit.md`.
 >
