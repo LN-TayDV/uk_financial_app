@@ -1,7 +1,7 @@
 # FN Router
 
 > Ported from Cursor's `.cursor/rules/fn-router.mdc` (`alwaysApply: true`). Imported by root
-> `CLAUDE.md` via `@.claude/fn-router.md` so it loads on every task — same effect as Cursor's
+> `AGENTS.md` via `@.claude/fn-router.md` so it loads on every task — same effect as Cursor's
 > alwaysApply, using Claude Code's native file-import mechanism instead of `.mdc` frontmatter.
 
 Entry: `.claude/LAW.md` (living UI). UI SoT: **`.claude/skills/uk-design/`** (đừng đọc hết mỗi task).
@@ -17,21 +17,21 @@ Entry: `.claude/LAW.md` (living UI). UI SoT: **`.claude/skills/uk-design/`** (đ
 | `/fn-ui` | `uk-design` → `workflow/design.md` (reconstruct group) |
 | UK viewport · "giống UK" | `uk-design` → `responsive/viewport.md` |
 | `/screen` | `uk-design` → `workflow/discovery.md` → design → implementation → `qa/review.md` |
-| `/firde` | user `firde` · Lane B |
+| `/firde` | **KHÔNG ACTIVE** (Lane B) — user `firde` · corpus đã archive |
 | UK CSS / nts-* / shims | KO sass SoT · shim Vue = glue |
 | Formula catalog / WACC / #1–510 | `.claude/fn-formula.md` (**không** thuộc UI skill) |
 
-NL ngắn («sửa màn», «fix SET») → cùng bảng. Artifacts: `.claude/archive/fn-run/`.
+NL ngắn («sửa màn», «fix SET») → cùng bảng. Artifacts: .
 
 ## Lane (1 task = 1 lane)
 
 | Lane | Khi | Đọc | Cấm |
 |------|-----|-----|-----|
-| **A** Product/BA | scope, quyết định, pháp lý | `.claude/archive/fn-sceen/MASTER.md` | Sửa view vì "đẹp" |
-| **B** FIRDE | decision graph trước UX nặng | `.claude/rules/09-product-ba/` | `spa.html`; đụng view hàng loạt |
+| **A** Product/BA | scope, quyết định, pháp lý | Lane B đã **ngừng** (xem dưới) | Sửa view vì "đẹp" |
+| **B** FIRDE | **KHÔNG ACTIVE** — không còn skill/command/code nào gọi | — (corpus đã archive) | Được cho là active |
 | **C** Vue FE | UI `uk.fn/**/view/**` | **LAW.md** rồi `uk-design` | SPA Gate #0–29 / FIN* |
 | **D** Screen Agent | registry BA→coder | `uk-design/workflow/` | Đệ quy spa |
-| **E** Archive SPA | «đệ quy» / `fn-screen/**` | `.claude/archive/fn-screen/README.md` | Dùng FIN* làm SoT Vue |
+| **E** Archive SPA | «đệ quy» / `fn-screen/**` | *corpus Lane E đã archive* (chỉ khi được hỏi, không tự mở) | Dùng FIN* làm SoT Vue |
 
 **Default:** path `view/**` hoặc «sửa màn …» → **C**. Reconstruct cả group → `/fn-ui`.
 
@@ -43,5 +43,7 @@ NL ngắn («sửa màn», «fix SET») → cùng bảng. Artifacts: `.claude/ar
 - UI-only → C. Bug có `AGENT.md` → D. Research nghiệp vụ → B rồi mới C/D.
 - Cấm Gate SPA trong C hoặc D.
 
-> **2026-09-25:** `.claude/skills/` đã hợp nhất còn **một** skill `uk-design` (UI/UX + screen design + layout + responsive + UI QA).
-> Các skill `fn-*` / `screen-*` / `rules/` cũ không còn. Xem `.claude/skills/uk-design/MAP.md`.
+> **2026-09-25 — Round 6 (cleanup):** `.claude/skills/` còn **một** skill `uk-design`. Corpus `.claude/rules/`
+> (50 file, FIRDE/SPA Lane B·E) **đã archive** vào `.claude/archive/`. Lane B không còn active.
+> Nhật ký consolidation + bản ghi audit nằm trong `archive/history/` — **không** tự mở
+> (xem `AGENTS.md` §"Đừng đọc `archive/`").

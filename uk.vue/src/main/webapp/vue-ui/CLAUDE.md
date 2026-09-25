@@ -2,8 +2,13 @@
 
 Shared UK components (`uk.vue/.../vue-ui`). **Ưu tiên #1: người dùng Việt đọc UI thuận mắt.**
 
-**Trước khi thêm/sửa component ở đây:** tra `Skill(vue-ui-components)` — catalog đầy đủ những
-gì đã có ở [`.claude/fn-sceen/vue-ui-components/README.md`](../../../../../.claude/archive/fn-sceen/vue-ui-components/README.md).
+**Trước khi thêm/sửa component ở đây:** tra skill [`uk-design`](../../../../../.claude/skills/uk-design/SKILL.md)
+→ [`implementation/ui-stack.md`](../../../../../.claude/skills/uk-design/implementation/ui-stack.md) ·
+[`implementation/patterns.md`](../../../../../.claude/skills/uk-design/implementation/patterns.md) ·
+[`implementation/interaction.md`](../../../../../.claude/skills/uk-design/implementation/interaction.md),
+rồi catalog đầy đủ những gì đã có ở
+[`.claude/archive/fn-screen/vue-ui-components/README.md`](../../../../../.claude/archive/fn-screen/vue-ui-components/README.md)
+(+ `15-component-selection-matrix.md` cho chọn layout archetype).
 Thêm component trùng chức năng với cái đã liệt kê ở đó là vi phạm mục "Hàm/API trùng" bên dưới.
 
 ## Người Việt trước tiên

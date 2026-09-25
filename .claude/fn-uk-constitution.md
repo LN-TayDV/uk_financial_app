@@ -3,7 +3,7 @@
 > Ported from Cursor's `.cursor/rules/fn-uk-constitution.mdc` (`globs:
 > financial-app/**/uk.fn/**/view/**/*.{vue,ts}, **/nts.uk.fn.web/**/view/**/*.{vue,ts}`,
 > `alwaysApply: false`). Claude Code has no path-glob auto-attach, so read this explicitly —
-> `CLAUDE.md`'s "Component & layout FE" rule already points here — whenever touching
+> `AGENTS.md`'s "Catalogue component/layout có sẵn" rule already points here — whenever touching
 > `uk.fn/**/view/**/*.{vue,ts}` or `nts.uk.fn.web/**/view/**/*.{vue,ts}`.
 
 Stop if violated. Layout/gap/unit/cards/pair → `.claude/LAW.md`.

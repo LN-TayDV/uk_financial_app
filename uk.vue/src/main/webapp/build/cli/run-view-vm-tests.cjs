@@ -35,7 +35,7 @@ const BUNDLE_DIR = path.join(commonRoot, 'build/view-vm-test-dist');
 const HAPPY_DOM_SETUP = path.join(commonRoot, 'vue-ui/src/test/happy-dom-setup.cjs');
 const nodeExe = resolveProjectNode() || process.execPath;
 
-/** Product webapp modules có view/ — hiện tại chỉ uk.fn (uk.com/uk.at đã gộp, xem CLAUDE.md) */
+/** Product webapp modules có view/ — hiện tại chỉ uk.fn (uk.com/uk.at đã gộp, xem AGENTS.md §Runtime SoT) */
 const PRODUCT_MODULES = ['uk.fn', 'uk.com', 'uk.at'];
 
 const SKIP_DIR_NAMES = new Set(['node_modules', '.git', '.gradle', 'build', 'target', 'out', 'test-dist']);

@@ -1,6 +1,6 @@
 /**
  * Client InsightStore stub app — DATA / GOV / CFO / HOME / CF / APAR.
- * Spec: .claude/fn-sceen/VERTICAL-SLICE.md (stub tầng App, chưa Dom/Infra)
+ * Spec: .claude/archive/fn-screen/VERTICAL-SLICE.md (stub tầng App, chưa Dom/Infra)
  */
 import {ajaxPost} from 'nts.uk.vue.web';
 import {fmtPct} from '@common/screen';

@@ -12,7 +12,7 @@
 5. Archive / U1 (`09-uk-fn-vue-design-constitution.md`) / `FINAL-UI-CONSTITUTION.md` = tra cứu chi
    tiết/rationale khi LAW.md không nói rõ 1 pattern cụ thể — **không MUST**, không được override
    LAW.md khi 2 bên khác nhau. (Thống nhất 2026-08-31 — 3 file này trước đó tự nhận là SoT/authority
-   cùng lúc, xem `CONSOLIDATION.md` Round 4.)
+    cùng lúc, xem  Round 4 — **tra cứu, không phải input runtime**.)
 
 ## MUST
 - Desk: Criteria B1 → (nếu có) hàng card → content (KPI/B2, MD, table‖chart) → `#actions`.

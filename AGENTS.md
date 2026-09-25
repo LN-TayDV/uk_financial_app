@@ -1,24 +1,45 @@
 # Agent notes — financial-app
 
+> **Entry canonical duy nhất.** `CLAUDE.md` root đã bỏ (2026-09-25) — nội dung còn đúng đã merge vào đây.
+> Lịch sử consolidation + audit nằm trong `.claude/archive/` (**không** đọc trừ khi skill chỉ định; xem `RULES.md §7 C-12`).
+
 ## UI / formula / FIRDE
-- Entry: `.claude/fn-router.md` (import qua `@.claude/fn-router.md` trong `CLAUDE.md` — luôn nạp,
+- Entry: `.claude/fn-router.md` (import qua `@.claude/fn-router.md` **trong file này** — luôn nạp,
   thay cho `alwaysApply` của Cursor) + `.claude/LAW.md` (living UI SoT).
 - **Skill duy nhất** cho UI/UX + screen design + layout + responsive + UI QA:
   `.claude/skills/uk-design/` → đọc `uk-design/SKILL.md` (entry point) + `uk-design/RULES.md`.
 - Lane C mặc định: đọc LAW rồi `uk-design/workflow/implementation.md`. Reconstruct group → `uk-design/workflow/design.md`.
-- Đừng đọc `uk-design/MAP.md` / `.claude/archive/docs/ui-governance/FINAL-UI-CONSTITUTION.md` trừ khi skill chỉ định **một** file.
+- Đừng đọc `archive/` (history, constitution pack cũ, migration log) trừ khi skill chỉ định **một** file rõ tên.
+  `archive/` = REFERENCE ONLY, không bao giờ override `LAW.md` / `uk-design`.
 - Path-scoped (đọc khi path khớp — Claude Code không có glob auto-attach như Cursor):
   `.claude/fn-uk-constitution.md` (`uk.fn/**/view/**`) · `.claude/fn-be-python-ddd.md`
-  (`uk.core/**`, `uk.fn/fn.ctx/**`) · `.claude/fn-formula.md` (formula BE) ·
-  `.claude/archive/fn-sceen/vue-ui-components/README.md` § "Đệ quy → SPA" (Lane E).
-- Cursor `.mdc` gốc (lịch sử) = `.claude/archive/cursor-rules-mdc-source/`. Xung đột → LAW thắng.
+  (`uk.core/**`, `uk.fn/fn.ctx/**`) · `.claude/fn-formula.md` (formula BE).
+- Cursor `.mdc` gốc (lịch sử, đã archive) — chỉ tra khi cần hiểu quyết định cũ. Xung đột → LAW thắng.
 - Formula: Python `FormulaCatalog`; VM không nhân bản toán. UK chrome: KO sass SoT; shim = glue.
-- `/fn-fix` · `/fn-set` · `/fn-main` · `/fn-audit` · `/fn-ui` · `/firde` · `/screen` — xem router.
+- `/fn-fix` · `/fn-set` · `/fn-main` · `/fn-audit` · `/fn-ui` · `/screen` — xem router. (`/firde` đã **ngừng** — Lane B không active.)
+- **Catalogue component/layout có sẵn (tra trước khi tạo mới):**
+  `uk-design/implementation/{ui-stack.md,patterns.md,interaction.md}` — `patterns.md` §3 là
+  layout-archetype matrix. Chỉ tạo component mới khi catalog không đáp ứng — dừng, hỏi user.
+- **Dashboard/overview (KPI · chart · tone màu):** tra `uk-design/screen/dashboard.md` trước khi code.
+- **Đăng ký màn vào menu (ProgramsManager, 4 file Java):** `uk-design/screen/navigation.md` §menu.
+- **`.claude/reference/screens/**` là REFERENCE, KHÔNG phải SSOT.** Khi spec mâu thuẫn code → `uk.fn/**/view/**` thắng (`RULES.md §7 C-11`).
+
+## Luật cứng khi sửa màn hình
+- Sửa **surgical** — "hỏng ở đâu sửa ở đó". Không rewrite, không refactor màn chưa có bug, không dọn tiện tay.
+- Không đổi I/O contract (JSON/Blob) của API nếu chưa có BA ghi rõ.
+- Không tạo script `.py`/`.cjs`/`.mjs` rải ngoài `uk.vue/.../build/**` (trừ SSOT `finance-formulas/scripts/`).
+- Không tạo `.md` one-off mới trong source product — kiến thức agent ghi vào `.claude/skills/uk-design/`.
+- Chỉ user kết luận "giao hàng"/"xong".
+- Sửa code: match style file đang sửa; comment theo ngôn ngữ file xung quanh.
+- `view/{module}/{screen}/a/` = riêng màn; `vue-ui/` = shared, diff tối thiểu.
+- Hygiene chi tiết: `uk.vue/src/main/webapp/vue-ui/CLAUDE.md` · `uk.vue/src/main/webapp/screen-runtime/CLAUDE.md`.
 
 ## Runtime SoT
 - `uk.core` = common lib (`nts.arc`, `application`) + thin Django host
 - `uk.fn/fn.ctx` = feature BE DDD (uses uk.core as library)
 - `uk.fn/fn.web` + `uk.vue` = Vue-TS FE
+- `uk.fn/shr` = shared
+- **Đã gộp:** `uk.com` · `uk.at` không còn tồn tại (đã gộp vào `uk.fn`) — `build/cli/run-view-vm-tests.cjs` chỉ còn `uk.fn`.
 - **Forbidden:** `backend/`, `uk.be/`, Gradle/JDK toolchain
 
 ## Button run — bấm ▶ ở góc phải mỗi khối

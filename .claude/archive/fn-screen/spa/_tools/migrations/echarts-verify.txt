@@ -1,7 +1,0 @@
-echarts_cdn=True
-chart_host=33
-ech_ids=28
-svg_left=1
-polyline_left=0
-preserve_none=0
-init_script=True

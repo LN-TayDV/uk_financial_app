@@ -165,7 +165,7 @@ npm run build
 
 ## References
 
-- [Component Catalog](./.claude/fn-sceen/vue-ui-components/README.md)
-- [UI Constitution](./.claude/fn-sceen/vue-ui-components/09-uk-fn-vue-design-constitution.md)
+- [Component Catalog](../../../../../.claude/archive/fn-screen/vue-ui-components/README.md)
+- [UI Constitution](../../../../../.claude/archive/fn-screen/vue-ui-components/09-uk-fn-vue-design-constitution.md)
 - [Refactoring Progress](./REFACTORING-PROGRESS.md)
 - [jQuery Migration](./JQUERY-SHIMS-MIGRATION.md)
