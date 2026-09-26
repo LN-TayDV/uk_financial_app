@@ -1,0 +1,146 @@
+---
+name: investment-architecture
+description: >-
+  Business architecture SoT: Domain → Business Concept → Entity Research → Entity Model →
+  Data → Calculation → Analytics → API → Screen Mapping. Dùng khi task hỏi về nghiệp vụ,
+  domain, entity, quan hệ/lifecycle, business rule, data model, công thức tài chính,
+  analytics, API contract, hoặc mapping domain→screen. KHÔNG dùng cho UI layout/CSS/
+  component/responsive/viewport — các việc đó thuộc `uk-design`.
+version: 2.0
+---
+
+# investment-architecture — Business & Analytics Architecture SoT
+
+## 1. SCOPE
+
+| Thuộc skill này | Không thuộc skill này |
+|---|---|
+| Domain / business concept | UI layout · CSS · spacing · color |
+| Entity research · modeling · lifecycle | Component · visual hierarchy |
+| Business rules · source of truth | Responsive · viewport |
+| Data model · persistence intent | UI implementation · UI QA |
+| Calculation model (CAGR, XIRR, TWR, MWR, VaR…) | Screen architecture (S1–S12) |
+| Analytics model (Performance, Risk, CAPM, MPT) | |
+| API contract · domain→screen mapping | |
+
+**Không được dùng Screen làm nguồn gốc để suy ra business model.**
+
+## 2. PRECEDENCE
+
+```text
+USER MESSAGE
+    ↓
+LAW.md / active project rules
+    ↓
+investment-architecture          (business/architecture)
+    ↓
+uk-design                        (UI/screen presentation)
+    ↓
+path-scoped backend rules        (fn-be-python-ddd.md · fn-formula.md)
+    ↓
+existing project docs            (.claude/screens/**)
+    ↓
+archive/                         REFERENCE ONLY — never overrides
+```
+
+Xung đột → **không tự chọn âm thầm**: ghi evidence → chỉ ra nguồn nào là SoT → đề xuất resolution.
+
+## 3. CANONICAL FLOW
+
+```text
+DOMAIN → BUSINESS CONCEPT → ENTITY RESEARCH → ENTITY MODEL
+       → BUSINESS RULES → DATA → CALCULATION → ANALYTICS → API
+       → SCREEN MAPPING  ──(handoff)──▶ uk-design
+```
+
+Ba luật cứng:
+
+```text
+CẤM  SCREEN      → ENTITY            (UI không sinh ra business object)
+CẤM  DATABASE    → ENTITY            (schema không định nghĩa entity)
+CẤM  CALCULATION → ENTITY            (metric không tự thành entity)
+BẮT  DOMAIN → ENTITY RESEARCH → ENTITY MODEL là bước bắt buộc
+```
+
+Một metric chỉ có **một** canonical definition và **một** source of truth.
+
+## 4. ROUTING — câu hỏi → nơi trả lời
+
+| Task | Vào | Đọc |
+|---|---|---|
+| "Portfolio có những Entity nào?" | đây | `ARCHITECTURE.md` §6, §7, §9 |
+| "Entity X này lifecycle thế nào?" | đây | `ARCHITECTURE.md` §11, §34 |
+| "XIRR tính thế nào / định nghĩa chuẩn?" | đây | `ARCHITECTURE.md` §14, §17, §18 |
+| "Data model của domain Y?" | đây | `ARCHITECTURE.md` §15, §16, §41 |
+| "Analytics/risk/CAPM/MPT thuộc đâu?" | đây | `ARCHITECTURE.md` §19, §20, §43 |
+| "API contract cho capability Z?" | đây | `ARCHITECTURE.md` §25 |
+| "Domain này map sang màn nào?" | đây | `ARCHITECTURE.md` §21, §26, §44 |
+| "Audit kiến trúc" | đây | `ARCHITECTURE.md` §30–§33 |
+| "Sửa / làm đẹp / layout màn" | **`uk-design`** | — |
+| "Chạy test / build / lint" | không skill nào | đọc `AGENTS.md` §Dev |
+
+## 5. READ POLICY
+
+```text
+READ FIRST
+  .claude/LAW.md            (precedence chung, phần MUST/MUST NOT)
+  .claude/fn-formula.md     (chỉ khi chạm calculation/formula BE)
+
+READ IF NEEDED
+  ARCHITECTURE.md           theo đúng § trong bảng routing ở §4
+  .claude/screens/{CTX}/{NNN}/{sec}/domain/design.md   (spec domain của 1 màn)
+  .claude/screens/{CTX}/{NNN}/{sec}/entity/design.md   (spec entity của 1 màn)
+  .claude/fn-be-python-ddd.md                          (chạm uk.core / fn.ctx)
+
+DO NOT READ
+  uk-design/RULES.md và toàn bộ section UI      (không liên quan business)
+  .claude/archive/**                            trừ khi skill trỏ đúng 1 file tên
+  toàn bộ .claude/screens/**                     (chỉ đọc domain/entity của màn đang làm)
+  file code thay vì tài liệu domain/entity      (đọc code khi cần verify, không để sinh Entity)
+
+HAND OFF TO
+  uk-design           khi đã có API/Domain/Analytics/Screen Mapping và cần trình bày
+  .claude/fn-formula.md   khi cần implement công thức vào FormulaCatalog
+```
+
+**Cascade-read guard:** mỗi lần định đọc file thứ 2 trở đi, hỏi *"file này có materially ảnh hưởng task hiện tại không?"* — không thì **STOP**, không đọc.
+
+## 6. WORKFLOW (có stop condition)
+
+```text
+START
+  ↓ CLASSIFY   task ở tầng nào? (domain/entity/data/calc/analytics/api/screen-mapping)
+  ↓ READ       §4 routing → đúng 1 section của ARCHITECTURE.md
+  ↓ DECIDE     đủ 16 câu hỏi §9 chưa?  chưa → ENTITY = NOT READY
+  ↓ ACT        ghi vào .claude/screens/.../{domain,entity}/design.md (theo template §39/§40)
+  ↓ VERIFY     checklist DoD đúng nhóm (§34/§35/§36/§37)
+  ↓ STOP       báo cáo + nêu GAP/OPEN QUESTION.  KHÔNG tự sửa gap, KHÔNG handoff để code UI
+```
+
+**STOP — không đọc thêm, không audit thêm, không refactor thêm.** Chỉ tiếp tục khi user yêu cầu.
+Phát hiện gap → ghi `evidence · impact · owner · recommended resolution` (§32) rồi **dừng**.
+
+## 7. HANDOFF CONTRACT
+
+```text
+investment-architecture  ──(Domain/Entity/Data/Calculation/Analytics/API/Screen Mapping)──▶ uk-design
+uk-design               ──(cần business meaning chưa rõ)──▶ investment-architecture
+```
+
+- `uk-design` **không** tự định nghĩa business meaning và **không** tự sinh Entity.
+- skill này **không** tự thiết kế UI layout/CSS/component/viewport.
+- Vấn đề chạm cả hai → **luôn** business trước, rồi mới presentation. Không đảo thứ tự.
+
+## 8. TÀI LIỆU ĐẦU RA
+
+Mỗi domain dùng `design.md` theo convention hiện hành của repo:
+
+```text
+.claude/screens/{CTX}/{NNN}/{section}/
+├── domain/design.md      # template §39
+├── entity/design.md      # template §40
+└── (data|calculation|analytics|api)/design.md   # template §41–§43 — chỉ tạo khi thật cần
+```
+
+> **Lưu ý hướng:** thư mục lưu theo màn chỉ là **nơi lưu**, không phải nguồn gốc.
+> `entity/design.md` **phải** trả lời từ Domain — không được suy ngược từ bảng DB hay từ UI.

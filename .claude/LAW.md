@@ -5,14 +5,21 @@
 ## PRECEDENCE
 1. User message phiên này
 2. File này (`LAW.md`) — **SSOT duy nhất** cho routine screen edit (Lane C), toàn bộ `uk.fn/**/view/**`
-3. Skill đang invoke
+3. `uk-design/RULES.md` — canonical rule UI ngoài phạm vi LAW
 4. Path-scoped reference (đọc khi path khớp, không auto-attach — Claude Code không có glob hard
    như Cursor `.mdc` cũ): [`fn-uk-constitution.md`](./fn-uk-constitution.md) (`uk.fn/**/view/**`) ·
    [`fn-be-python-ddd.md`](./fn-be-python-ddd.md) (`uk.core/**`, `uk.fn/fn.ctx/**`)
-5. Archive / U1 (`09-uk-fn-vue-design-constitution.md`) / `FINAL-UI-CONSTITUTION.md` = tra cứu chi
-   tiết/rationale khi LAW.md không nói rõ 1 pattern cụ thể — **không MUST**, không được override
-   LAW.md khi 2 bên khác nhau. (Thống nhất 2026-08-31 — 3 file này trước đó tự nhận là SoT/authority
-    cùng lúc, xem  Round 4 — **tra cứu, không phải input runtime**.)
+5. `.claude/archive/**` (gồm constitution pack cũ `09-uk-fn-vue-design-constitution.md`,
+   `FINAL-UI-CONSTITUTION.md`, `.mdc` gốc) = tra cứu chi tiết/rationale khi LAW.md không nói rõ
+   1 pattern cụ thể — **không MUST**, **không** được override LAW.md khi 2 bên khác nhau.
+
+> Nguyên tắc chung của cả hệ thống (đọc policy, cascade-read guard, audit scope) do
+> `AGENTS.md` sở hữu. File này chỉ sở hữu **luật UI**.
+
+## BOUNDARY
+- `LAW.md` / `uk-design` quyết định **UI**: layout, spacing, gap, unit, chrome, card, table/chart pair, tab, component, viewport.
+- **Không** quyết định business: entity, data model, công thức, analytics → `investment-architecture`.
+- Không tạo Entity / tự tính lại metric chỉ vì UI cần. Cần business meaning → handoff `investment-architecture`.
 
 ## MUST
 - Desk: Criteria B1 → (nếu có) hàng card → content (KPI/B2, MD, table‖chart) → `#actions`.
@@ -31,6 +38,6 @@
 
 ## MUST NOT
 - Gate SPA #0–29 / `build-spa` / `spa.html` ở lane C hoặc D.
-- Đọc 15 constitution / `FINAL-UI-CONSTITUTION` / `MAP.md` trừ khi skill chỉ định **một** file.
 - Invent Vue chrome; đè `.nts-input` / `.proceed` / help / tab / combo trong CSS màn (width cell OK).
+- Quyết định entity / data model / công thức / analytics (thuộc `investment-architecture`).
 - Commit / `npm run dev` trừ khi user xin.

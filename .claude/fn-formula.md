@@ -8,7 +8,8 @@ disable-model-invocation: false
 
 # fn-formula — catalog toán
 
-Read `.claude/LAW.md` first. Do not load FINAL-UI-CONSTITUTION / 15 mdc unless a step names ONE file.
+Đọc `.claude/LAW.md` trước (precedence chung). File này **không** thuộc UI skill — đừng nạp
+`uk-design/**` trừ khi task có phần UI. `.claude/archive/` = reference only, không override.
 
 ## SoT
 - Số: `FormulaCatalog` (`uk.fn/fn.ctx/.../dom/formula/formula_catalog.py`) #1–510.
@@ -20,8 +21,9 @@ Read `.claude/LAW.md` first. Do not load FINAL-UI-CONSTITUTION / 15 mdc unless a
 0. Inventory `#ID | file | hàm | VM copy | test` — không refactor.
 1. Dedup native vs `*Formulas` vs eval (một implementation).
 2. Kernel dùng nhiều: WACC/CAPM, Dupont/ROE, NPV/IRR, DSO/DPO/DIO, Z-Score + golden.
-3. VM CFO/APAR/CF: `evaluate(#ID)`; giữ số canonical BA. List: `.claude/fn-run/FORMULA-W3.md`.
-4. Phần còn lại theo band catalog. Residual ADR: `.claude/fn-run/FORMULA-W4-ADR.md`.
+3. VM CFO/APAR/CF: `evaluate(#ID)`; giữ số canonical BA — duyệt theo `formula/inventory.md`.
+4. Phần còn lại theo band catalog. Residual phải ghi ADR ngay trong `uk.fn/fn.ctx/…/dom/formula/`
+   (không tạo file kế hoạch rải ở `.claude/`).
 
 ## MUST NOT
 - Đụng UI/CSS / Excel Pro / CBM / `spa.html`.

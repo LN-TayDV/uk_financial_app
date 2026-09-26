@@ -122,7 +122,15 @@
 
 ---
 
-## CSS VARIABLES (SSOT)
+## CSS VARIABLES
+
+> **KHÔNG phải SoT.** Theo `uk-design/RULES.md §7 C-09`: token thật của hệ thống là
+> **KO sass** `uk.fn/.../lib/nittsu/ui/style/sass/` (`nts-*`).
+> Vue shim chỉ là **glue**. Bản hex dưới đây chỉ là **giá trị màu màn hình dùng khi
+> dựng wireframe HTML** — dùng để tra cứu, **không** được copy làm token sản phẩm.
+> Sửa token → sửa ở sass SoT, không sửa ở file này.
+
+<!-- wireframe-only reference values -->
 
 ```css
 --primary: #2563eb;
@@ -149,13 +157,18 @@
 ├── SPEC.md              # BA Spec chi tiết
 ├── {context-001}.html  # HTML Wireframe
 ├── domain/
-│   └── design.md       # Domain Design (TypeScript)
+│   └── design.md       # Domain Design — nguồn gốc nghiệp vụ của màn
 ├── entity/
-│   └── design.md       # Entity Design (Tables)
+│   └── design.md       # Entity Model — suy ra TỪ domain, KHÔNG từ bảng DB
 └── i18n/
     ├── vi.json         # Tiếng Việt
     └── en.json         # English
 ```
+
+> **Hướng bắt buộc** (`investment-architecture`): `domain/design.md` → `entity/design.md`.
+> `entity/design.md` **không** được suy ngược từ database table hay từ field của UI.
+> Một `entity/design.md` chỉ hợp lệ khi đã trả lời đủ câu hỏi entity research
+> (`investment-architecture/ARCHITECTURE.md` §9); chưa đủ thì `ENTITY = NOT READY`.
 
 ---
 
