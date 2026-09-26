@@ -3,189 +3,269 @@
 | | |
 |--|--|
 | **Loại** | Main |
-| **Phân hệ** | HOME |
-| **Parent** | [00-home.md](../../00-home.md) |
-| **Menu** | Mặc định sau đăng nhập |
-| **Persona chính** | CFO, GD, KTT (xem) |
-| **Priority MVP** | P0 |
-| **Độ chín** | A |
+| **Phân hệ** | HOM (Home / Decision Hub) |
+| **Parent** | — (entry point) |
+| **Menu** | Sidebar → "Trung tâm quyết định" |
+| **Priority** | P0 |
+| **Độ chính** | A |
+| **Screen Type** | S1 — Decision + Hub |
+| **Pattern** | R-fin-L-01 (Decision dashboard) + R-fin-L-12 (Hub) |
+| **Density** | D1 |
 
 ---
 
 ## 1. Mục đích (1–2 câu)
 
-Hub insight sau đăng nhập — **một CTA quyết định chính**, KPI có ngưỡng màu, cảnh báo (gồm thiếu hụt CF đã khóa); **không** phải inbox việc kế toán.
+HOM-001 là trung tâm ra quyết định tài chính duy nhất cho ban giám đốc tài chính. Màn hình này tổng hợp các tín hiệu quyết định then chốt (thanhf khoản, covenant, cảnh báo dòng tiền) và điểm dẫn tới các màn hình chuyên sâu xử lý từng vấn đề. Mục tiêu: **biết ngay vấn đề gì cần hành động và hành động ngay**.
 
 ## 2. User story
 
-> Là **CFO**, tôi muốn **thấy ngay việc cần làm hôm nay + sức khỏe kỳ + cảnh báo dòng tiền đã khóa**, để **ưu tiên hành động mà không mở từng phân hệ**.
+> Là **Trưởng phòng Tài chính**, tôi muốn **thấy tổng quan các rủ bang tài chính công ty và cảnh báo quyết định ngay khi đăng nhập**, để **ưu tiên xử lý vi phạm/ngưỡng và điều hướng tới màn hình chuyên sâu** trong vòng 3 click.
 
 ## 3. Điều kiện vào / Deep-link
 
-| Từ | Điều kiện | Đến tiếp |
-|----|-----------|----------|
-| Đăng nhập | Có quyền Xem HOME | HOM-001 |
-| Bất kỳ màn | Logo / Trang chủ | HOM-001 |
-| **CTA chính** | Theo `PrimaryDecision.href` | CF-02 / CFO-02 / DATA… |
-| Click KPI Tiền mặt | — | MAIN-CF-01 |
-| Click PT quá hạn | — | MAIN-APAR-01 |
-| Click AP 7 ngày | — | MAIN-APAR-02 |
-| Click Current | — | MAIN-CFO-01 |
-| Click CCC | Thiếu DIO | MAIN-DATA-01 (nạp nguồn); khi có DIO → MAIN-APAR-01 |
-| Click Covenant headroom | — | MAIN-CFO-02 |
-| Alert thiếu hụt CF | Scenario **Đã khóa** | MAIN-CF-02 |
-| Cảnh báo stale | Banner vàng | MAIN-DATA-01 |
-| Cảnh báo lỗ kỳ dải | — | MAIN-DATA-06 |
+### Điều kiện vào
+- Người dùng đã xác thực với vai trò `CFO` / `FinanceManager`
+- Hệ thống đã tải dữ liệu kỳ hiện tại (Q3 2026)
+- Dữ liệu đã được chứng thực (cert status = `certified` hoặc `stamped`)
 
-## 4. Bố cục (wire)
+### Deep-link
+- `goToScreen('cf-02')` → CF-02 — Dòng tiền: Dự báo (xử lý thiếu hụt CF)
+- `goToScreen('cfo-02')` → CFO-02 — Covenant (headroom ICR)
+- `goToScreen('cfo-01')` → CFO-01 — ROE/Dupont
+- `goToScreen('tsx-01')` → TSX-001 — Workspace Đa kỳ
+- `goToScreen('form-01')` → FRM-001 — Thư viện công thức
+- `goToScreen('cf-01')` → CF-001 — Bảng điều khiển Dòng tiền
+- `goToScreen('apar-01')` → APAR-001 — Phải thu quá hạn
+- `goToScreen('data-01')` → DAT-001 — Nguồn số
+- `goToScreen('gov-01')` → GOV-001 — Chứng thực số
 
+## 4. Dữ liệu & công thức
+
+### Result DTO / View Model
+
+```typescript
+interface HomeDecisionCenterVM {
+  company: CompanyVM               // Company context
+  currentPeriod: ReportingPeriodVM  // Q3 2026
+  certification: CertificationVM     // Đã chốt (22/09)
+  cashPosition: CashPositionVM       // liquidityAmount, safetyThreshold, status
+  cashShortfall: CashShortfallVM | null  // shortfallAmount, breachDate, scenario
+  kpis: FinancialKPIStripVM[]       // 6 KPIs
+  quarterlyMetrics: QuarterlyMetricVM[]  // 12M mini table
+  cashTrend: CashTrendVM            // line chart data
+  alerts: DecisionAlertVM[]         // right panel alerts
+  shortcuts: NavigationShortcutVM[] // bottom shortcuts
+}
+
+interface CompanyVM {
+  name: string        // "Công ty TNHH Đầu tư và Thương mại ABC"
+  displayName: string  // "ABC"
+  industry: string
+}
+
+interface ReportingPeriodVM {
+  label: string            // "Q3 2026"
+  fiscalQuarter: number     // 3
+  fiscalYear: number        // 2026
+  startDate: Date
+  endDate: Date
+  isForecast: boolean       // false for Q3 2026, true for Q4 2026 forecast
+}
+
+interface CertificationVM {
+  status: 'certified' | 'stamped' | 'not_certified'
+  certDate?: Date           // 22/09/2026
+  label: string             // "✓ Đã chốt (22/09)"
+}
+
+interface CashPositionVM {
+  liquidityAmount: Money    // 154.23 tỷ
+  safetyThreshold: Money    // 120 tỷ (CF-02)
+  isSafe: boolean           // >= threshold
+}
+
+interface CashShortfallVM {
+  shortfallAmount: Money    // 2,3 tỷ
+  breachDate: Date          // 25/08/2026
+  scenario: string          // "Đã khóa v2"
+  cfLocked: boolean         // true — CF cannot be adjusted
+}
+
+interface FinancialKPIVM {
+  id: string
+  label: string
+  value: string
+  detail: string
+  trend: number[]           // sparkline data
+  status: 'ok' | 'warn' | 'danger' | 'neutral'
+  tooltip: string
+  // Domain mapping:
+  domainField: string       // DTO field on backend VM
+}
+
+interface QuarterlyMetricVM {
+  period: string            // "2025-Q4"
+  roePercentage: number     // 12.5
+  dsoDays: number           // 22
+  cccDays: number           // 45
+  cashAmount: Money         // 145.3 tỷ
+  isCurrent: boolean        // highlight current period
+}
+
+interface CashTrendVM {
+  portfolio: CashTrendPoint[]
+  benchmark: CashTrendPoint[]
+}
+
+interface CashTrendPoint {
+  period: string  // "Q4'25"
+  value: number   // billion
+}
+
+interface DecisionAlertVM {
+  id: string
+  severity: 'critical' | 'warn' | 'info'
+  title: string
+  detail: string
+  targetScreen: string
+  feedSource?: string    // e.g., "Feed APAR"
+  actionLabel: string
+}
+
+interface NavigationShortcutVM {
+  id: string
+  label: string
+  icon: string
+  targetScreen: string
+}
 ```
-┌ Header: Logo + Tên DN + Kỳ + CERT + user ───────────────────────────────────────┐
-├ ★ CTA QUYẾT ĐỊNH (E1) — 1 nút lớn + 1 dòng lý do ───────────────────────────────┤
-│   VD: [Xử lý thiếu hụt tiền W34 →]  “Chạm ngưỡng 25/08 — thiếu 2,3 tỷ (CF đã khóa)”│
-├ Banner vàng (stale / gap) nếu có ─────────────────────────────────────────────────┤
-├ KPI (màu OK/WARN/DANGER theo §8.2): Tiền | PT QH | AP 7N | Current | CCC | Headroom ┤
-├ BẢNG mini 12M ──┬─ Cảnh báo quyết định (ưu tiên: CF thiếu hụt → covenant → data) ─┤
-├ CHART ──────────┤ • ⚠ Thiếu hụt CF · 25/08 · −2,3 tỷ     [→ CF-02]   (E2)        │
-│                 │ • Covenant ICR headroom 18%            [→ CFO-02]               │
-│                 │ • Stale NH / Lỗ kỳ                     [→ DATA]                 │
-├ Lối tắt phụ (không cạnh tranh CTA): CFO · TS · FORM · APAR · DATA · GOV ─────────┤
-└──────────────────────────────────────────────────────────────────────────────────┘
+
+### Calculations (domain formulas)
+
+| Metric | Công thức | Nguồn dữ liệu |
+|--------|-----------|---------------|
+| Current Ratio | Current Assets / Current Liabilities | Báncáo cân đối |
+| DSO | (Accounts Receivable / Revenue) × 365 | CFO-001, CF-002 |
+| CCC | DSO + DIO − DPO | CFO-001 |
+| Headroom % | (ICR actual − covenant threshold) / covenant threshold × 100 | CFO-02 |
+| Cash Safety Status | Liquidity vs Safety Threshold (CF-02) | CF-002 |
+
+## 5. Layout — pattern · S-type · density · PRIMARY anchor
+
+- **Pattern**: R-fin-L-01 (Decision dashboard) + Hub navigation
+- **S-type**: S1 (Decision)
+- **Density**: D1 (high — Financial Decision Dense)
+- **PRIMARY anchor**: Decision Alerts panel (right) — nơi user quyết định hành động
+
+### Layout structure (per LAW.md §Precedence)
+
+```text
+CONTEXT ZONE (L0)
+  ├─ Header: Company | Period selector | Cert badge | User
+
+PRIMARY DECISION (L1)
+  ├─ Primary CTA Banner     → CashShortfall → hành động CF-02
+
+CONTEXT SIGNALS (L2)
+  ├─ KPI Strip (≤3 decision + supporting) → FinancialKPIVM[]
+
+PRIMARY + SUPPORTING (L3 → L4)
+  ├─ LEFT:    Mini 12M Table (domain projection: QuarterlyMetric)
+  ├─ LEFT:    Cash Trend Chart (analytical: CashTrendVM)
+  └─ RIGHT:   Decision Alerts  (PRIMARY — action targets)
+
+NAVIGATION HUB (L5)
+  └─ Shortcuts strip → deep-link tới các màn chuyên sâu
 ```
 
-## 5. Trường & control
+### Spatial grammar
+- `max-width: 1400px` (analysis desk — LAW.md §PAGE_WIDTH)
+- `--uk-app-gap: 15px` cho section gap
+- Card KPI: 1/4 width, `overflow-x: auto` khi ≥5 (LAW.md §3 Cards)
+- Bảng + chart pair: luôn hiện cùng lúc (LAW.md §3 Pair table‖chart)
+- Alerts: primary action rõ ràng trong mỗi alert
 
-| Mã | Nhãn VN | Kiểu | BB | Nguồn / Ghi chú |
-|----|---------|------|:--:|-----------------|
-| `PrimaryDecision` | CTA quyết định chính | Object | | E1 — xem §8.1 |
-| `PrimaryDecision.label` | Nhãn nút | Text | | VD *Xử lý thiếu hụt tiền* |
-| `PrimaryDecision.reason` | Lý do 1 dòng | Text | | |
-| `PrimaryDecision.href` | Deep-link | URL | | CF-02 / CFO-02 / DATA-01… |
-| `PrimaryDecision.severity` | Mức | enum | | `critical` \| `high` \| `info` |
-| `TienMatKhaDung` | Tiền mặt khả dụng | Tiền + spark + tone | | CF-01 |
-| `PhaiThuQuaHan` | Phải thu quá hạn | Tiền + spark + tone | | APAR-01 |
-| `PhaiTraTuanNay` | Phải trả 7 ngày | Tiền + spark + tone | | APAR-02 |
-| `HeSoThanhToan` | Current #11 | Số + tone | | BCTC |
-| `CCC` | CCC #97 | Ngày + tone | | |
-| `CovenantHeadroom` | Headroom min % | % + tone | | SET-CFO-02 |
-| `CfLiquidityAlert` | Cảnh báo thiếu hụt CF | Object \| null | | E2 — chỉ scenario **Đã khóa** |
-| `CfLiquidityAlert.firstBreachDate` | Ngày chạm ngưỡng | Date | | |
-| `CfLiquidityAlert.maxShortfall` | Thiếu tối đa | Tiền | | |
-| `CfLiquidityAlert.scenarioVersionId` | Phiên bản khóa | Id | | CF-02 |
-| `CfLiquidityAlert.feedFromApAr` | Badge feed | Bool | | true nếu thu/chi từ APAR |
-| `CanhBaoCovenant` | Số covenant cảnh báo | Số | | |
-| `TrangThaiDuLieu` | Trạng thái dữ liệu | Badge | | DATA-01 |
-| `KyPhanTich` | Kỳ phân tích | Label | ✓ | SET-SYS-05 |
-| `CertificationBadge` | Đã chốt / Nháp | Badge | | GOV-01 |
-| `BangMini12M` / `ChartKPI` | Bảng / chart | | | 12–24M |
+## 6. Interaction & hành động
 
-## 6. Table · Chart · Đa kỳ
+| Thành phần | Trigger | Hành động | Use Case |
+|------------|---------|-----------|----------|
+| Period selector | Change | Reload all data for new period | SelectReportingPeriod |
+| Primary CTA button | Click | Navigate to CF-02 | NavigateToScreen('cf-02') |
+| KPI card | Click | Drill to relevant detail screen (per KPI) | NavigateToScreen |
+| Mini table row | Click | Highlight + sync chart | SelectQuarterlyMetric |
+| Alert item | Click | Navigate to target screen | NavigateToScreen |
+| Shortcut button | Click | Navigate to target screen | NavigateToScreen |
 
-| | Giá trị |
-|--|---------|
-| AnalysisMode mặc định | RANGE 12M |
-| Grain · Horizon | M · 12–24 tháng |
-| Bảng | Kỳ \| ROE \| DSO \| CCC \| Tiền |
-| series_id | `home.roe`, `home.dso`, `home.ccc`, `home.cash` |
-| TC-01…05 | Có |
+### KPI → navigation mapping
 
-## 7. Hành động
+| KPI | Click → Screen |
+|-----|-----------------|
+| Tiền mặt | CF-001 (Cash flow dashboard) |
+| PT quá hạn | APAR-001 (AR aging) |
+| AP 7 ngày | CF-001 (Cash flow dashboard) |
+| Current ratio | CFO-001 (ROE/Dupont) |
+| CCC | CFO-001 (Cash conversion) |
+| Headroom | CFO-02 (Covenant) |
 
-| Nút | Kết quả | Quyền |
-|-----|---------|-------|
-| **CTA chính** (`PrimaryDecision`) | Navigate 1 đích | CFO, GD, KTT |
-| **Làm mới** | Reload KPI + alert | Xem HOME |
-| Lối tắt phụ | CFO / TS / FORM / CF / APAR / DATA / GOV | Theo quyền |
-| **?** trên KPI | UI-EXPLAIN | Xem |
+## 7. Empty / loading / error
 
-## 8. Quy tắc & validation
+| State | UX |
+|-------|-----|
+| **Loading** | Skeleton loaders cho KPI cards + table rows + chart. Context zone hiển thị "Đang tải…" |
+| **Empty** | Nếu không có cảnh báo: "Không có cảnh báo nào cần hành động." + hướng dẫn "Kiểm tra kỳ khác." |
+| **Error** | StatusMessage `#alert` với error dialog nếu data fetch thất bại. Không banner full-width cắt toolbar |
+| **Invalid** | Nếu period chưa certified: overlay thông báo "Dữ liệu chưa chứng thực" + liên kết tới GOV-001 |
 
-### 8.1 Chọn CTA chính (E1) — đúng 1 nút
+## 8. Acceptance criteria (Given / When / Then)
 
-Ưu tiên **cao → thấp**; lấy **hạng đầu tiên có thật**:
+### AC-1: Primary CTA
+```
+Given: User mở HOM-001 với kỳ Q3 2026, CF-02 báo shortfall 2,3 tỷ
+When:  Hệ thống tính toán cashPosition < safetyThreshold
+Then:  CTA banner hiện "⚠ Chạm ngưỡng 25/08" + nút "Xử lý thiếu hụt tiền 25/08"
+And:   Click nút → mở CF-02 với scenario "Đã khóa v2"
+```
 
-| # | Điều kiện | CTA label (mặc định) | href |
-|---|-----------|----------------------|------|
-| 1 | `CfLiquidityAlert` ≠ null | Xử lý thiếu hụt tiền | MAIN-CF-02 |
-| 2 | Covenant headroom ≤ WARN | Kiểm tra covenant | MAIN-CFO-02 |
-| 3 | Pack DATA thiếu / lỗi | Nạp / sửa nguồn | MAIN-DATA-01 |
-| 4 | Kỳ Nháp, pack Đủ | Chốt số kỳ | MAIN-GOV-01 |
-| 5 | Fallback | Xem phân tích Dupont | MAIN-CFO-01 |
+### AC-2: KPI strip (compact, not wall)
+```
+Given: Hệ thống có 6 KPIs
+Then:  KPIs hiển thị trong 1 strip compact, mỗi card 1/4 width
+And:   ≥5 card → overflow-x: auto
+And:   Mỗi card có label + value + detail + sparkline + tooltip
+```
 
-Không hiển thị ≥2 nút primary cạnh nhau.
+### AC-3: Table + chart pair
+```
+Given: User xem HOM-001
+Then:  Mini 12M table (bên trái) và Cash trend chart (bên trái) hiển thị cùng lúc
+And:   Cash trend chart thể hiện cash by period Portfolio ‖ Benchmark
+And:   Cột hiện tại trong table được highlight
+```
 
-### 8.2 Ngưỡng màu KPI (E1) — OK / WARN / DANGER
+### AC-4: Decision alerts
+```
+Given: Có cảnh báo CF shortfall (critical) + covenant headroom (warn)
+Then:  Alerts hiển thị ở right panel theo severity order
+And:   Mỗi alert có title + detail + action link → screen
+```
 
-| KPI | OK (xanh) | WARN (vàng) | DANGER (đỏ) | Nguồn ngưỡng |
-|-----|-----------|-------------|-------------|--------------|
-| Tiền mặt | ≥ ngưỡng an toàn CF | &lt; ngưỡng · ≥ 80% ngưỡng | &lt; 80% ngưỡng | SET-CF-02 |
-| PT quá hạn | = 0 hoặc ≤ mục tiêu DSO pack | &gt; 0 và ≤ 2× mục tiêu | &gt; 2× hoặc tăng &gt;10% MoM | SET-APAR |
-| AP 7 ngày | Trong ngân sách chi tuần | 80–100% ngân sách | Vượt ngân sách / trùng CF breach | SET-CF-02 |
-| Current #11 | ≥ 1,5 | 1,0 – &lt;1,5 | &lt; 1,0 | SET-CFO-01 (có thể override) |
-| CCC #97 | ≤ mục tiêu (VD 60N) | ≤ mục tiêu +15N | &gt; mục tiêu +15N | SET-APAR / ngành |
-| Covenant headroom | &gt; 25% | 10–25% | ≤ 10% hoặc vi phạm | SET-CFO-02 |
+### AC-5: Shortcuts
+```
+Given: User scroll xuống
+Then:  Shortcuts strip hiển thị 7 núi tắt
+And:   Click mỗi nút → navigate tới màn hình đúng
+```
 
-Tone = class CSS `kpi-ok` \| `kpi-warn` \| `kpi-danger` trên card.
+### AC-6: Period change
+```
+Given: User đang xem Q3 2026
+When:  Chọn "2026-Q4 (dự báo)"
+Then:  KPIs, table, chart, alerts đều cập nhật theo forecast data
+```
 
-### 8.3 Alert CF → HOME (E2)
-
-1. Chỉ phát khi scenario CF-02 **`LockStatus = Đã khóa`**.
-2. Copy: *"Dự kiến chạm ngưỡng {date} — thiếu {amount} (kịch bản {name} v{n} đã khóa)"*.
-3. Luôn đứng **đầu** danh sách cảnh báo quyết định.
-4. Badge *Feed APAR* nếu `feedFromApAr=true`.
-5. Nháp / chưa khóa → **không** hiện trên HOME (tránh nhiễu).
-
-### 8.4 Khác
-
-1. Click KPI → màn insight (không sổ KT).
-2. BCTC/NH stale → banner vàng header.
-3. Mỗi KPI có **?**.
-
-## 9. API / dữ liệu
-
-| Method | Resource |
-|--------|----------|
-| GET | `/home/dashboard?periodId=&grain=M&horizon=12` |
-| GET | `/home/primary-decision?periodId=` |
-| GET | `/cf/forecast/home-alert?periodId=` → `CfLiquidityAlert` \| null |
-| GET | `/analytics/series?series_id=home.*&from=&to=` |
-| GET | `/data/readiness/summary?periodId=` |
-| GET | `/governance/certification/status?periodId=` |
-
-## 10. Empty / Error / Stale
-
-| State | Copy VN |
-|-------|---------|
-| Chưa nạp BCTC | *"Chưa có dữ liệu BCTC kỳ này. [Nạp dữ liệu]"* — CTA → DATA |
-| Stale NH | Banner vàng + CTA có thể = DATA |
-| Lỗ kỳ trên dải | *"Dải có lỗ dữ liệu — [Nạp lịch sử]"* |
-| Không thiếu hụt CF | Ẩn `CfLiquidityAlert`; CTA theo §8.1 #2… |
-| Không covenant | Ẩn widget headroom |
-
-## 11. UAT tối thiểu
-
-| ID | Given | When | Then |
-|----|-------|------|------|
-| UAT-HOME-01 | Pack đủ | Mở HOME | KPI + bảng + chart |
-| UAT-HOME-02 | NH stale | Mở HOME | Banner vàng |
-| UAT-HOME-03 | Click Tiền mặt | Navigate | CF-01 |
-| UAT-HOME-04 | CERT | Badge Đã chốt | |
-| UAT-HOME-05 | CF khóa + breach | Mở HOME | CTA = thiếu hụt; alert #1 = CF |
-| UAT-HOME-06 | CF chỉ nháp breach | Mở HOME | **Không** alert CF; CTA ≠ thiếu hụt |
-| UAT-HOME-07 | Current 1,2 | Mở HOME | Card `kpi-warn` |
-| UAT-HOME-08 | Headroom 8% | Mở HOME | Card `kpi-danger`; nếu không CF → CTA covenant |
-
-## 12. Cần bổ sung? (review)
-
-| # | Thiếu | Mức | Đề xuất |
-|---|-------|:---:|---------|
-| 1 | Override ngưỡng per org UI | P2 | SET-CFO-01 panel |
-
-**Đã đóng E1+E2:** CTA 1 nút · ngưỡng màu · CF locked → HOME.
-
-## 13. Liên kết
-
-- Parent: [00-home.md](../../00-home.md)
-- CF-02: [MAIN-CF-02/SPEC.md](../MAIN-CF-02/SPEC.md)
-- GOV / Explain: [08-…](../../08-quan-tri-so-lieu-va-giai-thich.md)
-- Gap: [_GAP-REVIEW](../_GAP-REVIEW.md)
+### AC-7: No orphan UI
+```
+Given: Mọi screen item
+Then:  Mỗi item đều có domain mapping → DTO field → use case → state → interaction
+```

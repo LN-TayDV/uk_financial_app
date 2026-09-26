@@ -1,29 +1,82 @@
 {
-  "screenId": "HOM-001",
-  "screenName": "HOM-001 — Trung tâm Ra quyết định Tài chính",
-  "fields": {
-    "PrimaryDecision": "CTA quyết định chính",
-    "CanhBaoCovenant": "Số covenant cảnh báo",
-    "TrangThaiDuLieu": "Trạng thái dữ liệu",
-    "KyPhanTich": "Kỳ phân tích",
-    "CertificationBadge": "Đã chốt / Nháp"
-  },
-  "messages": {
-    "loading": "Đang tải...",
-    "error": "Đã xảy ra lỗi",
-    "noData": "Không có dữ liệu",
-    "save": "Lưu",
-    "cancel": "Hủy",
-    "delete": "Xóa",
-    "edit": "Sửa",
-    "add": "Thêm",
-    "export": "Xuất Excel",
-    "refresh": "Làm mới",
-    "search": "Tìm kiếm",
-    "filter": "Lọc",
-    "confirm": "Xác nhận",
-    "success": "Thành công",
-    "required": "Bắt buộc",
-    "invalid": "Không hợp lệ"
+  "HOM-001": {
+    "title": "Trung tâm Ra quyết định Tài chính",
+    "_1": {
+      "logo": "ABC",
+      "companyName": "Công ty TNHH Đầu tư và Thương mại ABC",
+      "certLabel": "CERT: ✓ Đã chốt (22/09)",
+      "periodLabel": "Kỳ",
+      "userLabel": "Nguyễn Văn A"
+    },
+    "_2": {
+      "ctaTitle": "Quyết định ưu tiên",
+      "ctaReason": "Chạm ngưỡng 25/08 — thiếu 2,3 tỷ (CF đã khóa, v2)",
+      "ctaButton": "Xử lý thiếu hụt tiền 25/08 →"
+    },
+    "_3": {
+      "sectionLabel": "Chỉ số tài chính",
+      "_1": {
+        "label": "Tiền mặt",
+        "value": "154.23 tỷ",
+        "detail": "≥ ngưỡng an toàn CF",
+        "tooltip": "Tiền khả dụng thanh khoản hôm nay. Ngưỡng an toàn = 120 tỷ (CF-02)."
+      },
+      "_2": {
+        "label": "PT quá hạn",
+        "value": "8.5 tỷ",
+        "detail": "DSO 25 ngày > mục tiêu 20",
+        "tooltip": "Phải thu quá hạn (>30 ngày). DSO 25 ngày vượ quá mục tiêu 20 ngày."
+      },
+      "_3": {
+        "label": "AP 7 ngày",
+        "value": "12.3 tỷ",
+        "detail": "89% ngân sách",
+        "tooltip": "Chi trả 7 ngày tới. Chiếm 89% ngân sách, trong giới hạn an toàn."
+      },
+      "_4": {
+        "label": "Current ratio",
+        "value": "1.82",
+        "detail": "≥ 1.5 (mục tiêu)",
+        "tooltip": "Hệ số thanh toán nhanh. Current assets / Current liabilities = 1.82."
+      },
+      "_5": {
+        "label": "CCC",
+        "value": "45 ngày",
+        "detail": "≤ mục tiêu 60",
+        "tooltip": "Cash Conversion Cycle: DSO+DIO-DPO = 45 ngày. Ngưỡng an toàn ≤ 60 ngày."
+      },
+      "_6": {
+        "label": "Headroom",
+        "value": "22%",
+        "detail": "10–25% (WARN)",
+        "tooltip": "Headroom % còn lại trước khi vi phạm covenant ICR. Ngưỡng cảnh báo 10%."
+      }
+    },
+    "_4": {
+      "tableTitle": "Bảng mẫu 12 tháng (mini)",
+      "tableHint": "Cột = kỳ | Hàng = metric",
+      "chartTitle": "Hi xu hướng tiền mặt (12M)",
+      "chartPortfolio": "━━ Portfolio",
+      "chartBenchmark": "- - Benchmark"
+    },
+    "_5": {
+      "sectionLabel": "Cảnh báo quyết định"
+    },
+    "_6": {
+      "shortcutsLabel": "Lối tắp nhanh:",
+      "_1": "🔍 CFO (ROE/Dupont)",
+      "_2": "📊 TS (Đa kỳ)",
+      "_3": "ƒ Formula",
+      "_4": "💰 CF (Dòng tiền)",
+      "_5": "📈 APAR (DSO)",
+      "_6": "📁 DATA",
+      "_7": "⚙ GOV"
+    },
+    "_7": {
+      "loading": "Đang tải dữ liệu…",
+      "emptyAlerts": "Không có cảnh báo nào cần hành động.",
+      "emptyHint": "Chọn kỳ khác để kiểm tra.",
+      "error": "Không thể tải dữ liệu. Vui lòng thử lại."
+    }
   }
 }

@@ -22,6 +22,7 @@ Canonical rules:
 
 | Lệnh | Đi tới |
 |------|--------|
+| `/uk-design` | `uk-design` → SKILL.md (mandatory full workflow: DOMAIN → BOUNDED CONTEXT → ENTITY/VALUE OBJECT/ENUM → RELATIONSHIP → RULE/INVARIANT → USE CASE → REQUEST DTO → RESULT DTO/VIEW MODEL → SCREEN → SCREEN ITEM → STATE → INTERACTION → UI) |
 | `/fn` · `/fn-fix` | `uk-design` → `implementation/commands.md` → `workflow/implementation.md` |
 | `/fn-set` | `uk-design` → `screen/form.md` |
 | `/fn-main` | `uk-design` → `screen/dashboard.md` |
