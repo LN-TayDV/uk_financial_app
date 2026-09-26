@@ -360,7 +360,34 @@ Re-evaluated (new alerts may raise)
 
 ---
 
-## 8. Domain events visible on screen
+## 8. Domain Service
+
+### 8.1 DecisionSupportService
+
+**Mục đích**: Đánh giá tình trạng tài chính công ty và sinh ra các tín hiệu ra quyết định.
+
+| Method | Input | Output | Domain Rule |
+|--------|-------|--------|-------------|
+| `evaluateCashShortfall(period, company)` | ReportingPeriod + Company | `CashShortfall \| null` | BR-HOM-001, BR-HOM-006 |
+| `evaluateCovenantStatus(period, company)` | ReportingPeriod + Company | `Headroom` | BR-HOM-005 |
+| `evaluateDSOStatus(period, company)` | ReportingPeriod + Company | `FinancialRatios.dso` | BR-HOM-002 |
+| `evaluateAlerts(period, company)` | ReportingPeriod + Company | `DecisionAlert[]` | Alert priority ordering (§3.3) |
+| `classifyScenario(period)` | ReportingPeriod | `Scenario` | Scenario state (LockedV1/LockedV2/Optimized) |
+| `checkDataFreshness(period)` | ReportingPeriod | boolean | BR-HOM-007 |
+
+> HOM-001: MockHomeDecisionService trong component factory ánh xạ tới DecisionSupportService này. Service được inject qua Dependency Injection tại layer ứng dụng (Application Service).
+
+### 8.2 Application Service (Use Case Orchestrator)
+
+| Service | Methods |
+|--------|---------|
+| `HomeDecisionCenterApplicationService` | `getHomeDecisionCenter(request: HomeDecisionCenterRequest): HomeDecisionCenterResponse` |
+
+Flow: Request DTO → Application Service → DecisionSupportService (domain logic) → Result DTO → Screen VM
+
+---
+
+## 9. Domain events visible on screen
 
 | Event | Screen effect |
 |-------|---------------|

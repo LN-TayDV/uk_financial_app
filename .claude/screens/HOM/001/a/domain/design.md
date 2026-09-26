@@ -214,26 +214,101 @@ HOM-001 Screen
 
 ### 6.1 Screen item traceability
 
-| Screen Item | Domain Meaning | DTO Field | Use Case | State | Interaction |
-|-------------|----------------|-----------|----------|-------|-------------|
-| Company logo/name | Company identity | company.displayName | UC-HOM-001 | loaded | — |
-| Period selector | Reporting scope | currentPeriod.label | UC-HOM-002 | idle → loading → loaded | Change → reload |
-| Cert badge | Certification status | certification.status | UC-HOM-001 | loaded | — |
-| User button | Session user | UserVM.name | UC-HOM-001 | loaded | Dropdown menu |
-| CTA banner | Cash shortfall | cashShortfall | UC-HOM-003 | loaded | Click → CF-02 |
-| CTA button | Action | cashShortfall.cfLocked | UC-HOM-003 | loaded | Navigate |
-| KPI: Tiền mặt | Cash position | kpis[0] | UC-HOM-005 | loaded | Click → CF-001 |
-| KPI: PT quá hạn | Receivables aging | kpis[1] | UC-HOM-005 | loaded | Click → APAR-001 |
-| KPI: AP 7 ngày | Payables planned | kpis[2] | UC-HOM-005 | loaded | Click → CF-001 |
-| KPI: Current ratio | Liquidity ratio | kpis[3] | UC-HOM-005 | loaded | Click → CFO-001 |
-| KPI: CCC | Cash conversion | kpis[4] | UC-HOM-005 | loaded | Click → CFO-001 |
-| KPI: Headroom | Covenant buffer | kpis[5] | UC-HOM-005 | loaded | Click → CFO-002 |
-| Mini table | Quarterly metrics | quarterlyMetrics[] | UC-HOM-001 | loaded | Click row → sync |
-| Chart | Cash trend | cashTrend | UC-HOM-001 | loaded | Hover → tooltip |
-| Alert 1 | CF shortfall | alerts[0] | UC-HOM-004 | loaded | Click → CF-02 |
-| Alert 2 | Covenant headroom | alerts[1] | UC-HOM-004 | loaded | Click → CFO-02 |
-| Alert 3 | Data freshness | alerts[2] | UC-HOM-001 | loaded | — (info only) |
-| Shortcut 1–7 | Navigation hub | shortcuts[] | UC-HOM-006 | loaded | Click → target |
+#### 6.1.1 Header zone
+
+| Screen Item | Type | Domain Meaning | DTO Field | Request DTO | Use Case | State | Interaction | Trace |
+|-------------|------|----------------|-----------|-------------|----------|-------|-------------|-------|
+| Company logo | brand | Company identity | company.displayName | — | UC-HOM-001 | loaded | — | Entity → Display |
+| Company name | text | Legal entity name | company.name | — | UC-HOM-001 | loaded | — | Entity → Display |
+| Period selector | **select** | Chọn kỳ báo cáo | currentPeriod.label | HomeDecisionCenterRequest.periodId | UC-HOM-002 | idle → selected → loading → loaded | Chọn → tải lại | SelectReportingPeriod (Query) |
+| Period dot separator | decoration | Dấu phân cách | — | — | UC-HOM-001 | loaded | — | — |
+| Cert badge | **badge/status** | Trạng thái chứng thực | certification.status | — | UC-HOM-001 | loaded | Hover → tooltip | CertificationVO.status |
+| User button | **button** | Mở menu người dùng | UserVM.name | — | UC-HOM-001 | loaded | Click → dropdown menu | UserVO → Menu |
+
+#### 6.1.2 Primary decision zone
+
+| Screen Item | Type | Domain Meaning | DTO Field | Use Case | State | Interaction | Trace |
+|-------------|------|----------------|-----------|----------|-------|-------------|-------|
+| CTA banner | container | Cảnh báo thiếu tiền | cashShortfall | UC-HOM-003 | hidden → shown | Click → navigate | CashShortfall entity |
+| CTA icon | symbol | Biểu tượng mức độ | cashShortfall.scenario | — | shown | — | CrisisSignal |
+| CTA title | text | Nhãn hành động | — | — | shown | — | — |
+| CTA reason | text | Chi tiết breach (ngày, số tiền) | cashShortfall.breachDate, shortfallAmount | — | shown | — | CashShortfallVO |
+| CTA button | **button** | Thực hiện quyết định | cashShortfall.cfLocked | UC-HOM-003 | loaded | Click → CF-02 | DecisionCommand → NavigateToScreen('cf-02') |
+
+#### 6.1.3 KPI context signals
+
+| Screen Item | Type | Domain Meaning | DTO Field | Use Case | State | Interaction | Trace |
+|-------------|------|----------------|-----------|----------|-------|-------------|-------|
+| KPI card | **KPI/card** | Tín hiệu tài chính | kpis[i] | UC-HOM-005 | loading → loaded → error | Click → chi tiết | FinancialRatiosVO / CashPositionVO |
+| KPI label | text | Tên chỉ số | kpis[i].label | — | loaded | — | domainField mapping |
+| KPI value | text | Giá trị hiện tại | kpis[i].value | — | loaded | — | Entity → VM → Display |
+| KPI detail | text | Trạng thái mô tả | kpis[i].detail | — | loaded | — | Business rule → Status |
+| KPI sparkline | chart | Xu hưởng lịch sử | kpis[i].trend | — | loaded | Hover → data point | HistoricalFinancialRatios |
+| KPI status symbol | **badge/status** | Mức độ cảnh báo | kpis[i].status | — | loaded | — | A11Y-001: màu + ký tự |
+
+#### 6.1.4 Primary + supporting data zone
+
+| Screen Item | Type | Domain Meaning | DTO Field | Request DTO | Use Case | State | Interaction | Trace |
+|-------------|------|----------------|-----------|-------------|----------|-------|-------------|-------|
+| Mini table | **table** (domain projection) | Bảng số liệu 12 tháng | quarterlyMetrics[] | HomeDecisionCenterRequest.periodId | UC-HOM-001 | loading → loaded → empty → error | Hover row, click row | FinancialPosition.projection |
+| Table row | table row | Một kỳ dữ liệu | quarterlyMetrics[i] | — | UC-HOM-001 | loaded | Click → sync chart | RowSelection |
+| Table column Kỳ | table column | Nhãn kỳ | quarterlyMetrics.period | — | — | loaded | — | ReportingPeriodVO |
+| Table column Lợi nhuận | table column | Tỷ lệ lợi nhuận | quarterlyMetrics.roePercentage | — | — | loaded | — | FinancialRatiosVO.roe |
+| Table column Thu tiền | table column | Hiệu quả thu nợ | quarterlyMetrics.dsoDays | — | — | loaded | — | FinancialRatiosVO.dso |
+| Table column Vòng quay | table column | Vòng quay tiền | quarterlyMetrics.cccDays | — | — | loaded | — | FinancialRatiosVO.ccc |
+| Table column Tiền | table column | Số tiền mặt | quarterlyMetrics.cashAmount | — | — | loaded | — | CashPositionVO.liquidity |
+| Current row highlight | decoration | Đánh dấu kỳ hiện tại | quarterlyMetrics.isCurrent | — | — | loaded | — | ReportingPeriodVO.isCurrent |
+
+| Screen Item | Type | Domain Meaning | DTO Field | Use Case | State | Interaction | Trace |
+|-------------|------|----------------|-----------|----------|-------|-------------|-------|
+| Cash trend chart | **chart** (analytical) | Số tiền thực tế vs mục tiêu | cashTrend | UC-HOM-001 | loading → loaded → empty → error | Hover → tooltip; click → drill | CashTrendVO |
+| Chart legend | decoration | Nhận diện series | — | — | loaded | — | — |
+| Chart caption | text | Câu hỏi phân tích (A11Y-002) | — | — | loaded | — | — |
+| Breach marker | **badge/status** | Ngày breach CashShortfall | cashShortfall.breachDate | — | loaded | — | CashShortfallVO.breachDate |
+
+#### 6.1.5 Decision alerts panel (PRIMARY anchor)
+
+| Screen Item | Type | Domain Meaning | DTO Field | Use Case | State | Interaction | Trace |
+|-------------|------|----------------|-----------|----------|-------|-------------|-------|
+| Alert item | container | Mục cần hành động | alerts[i] | UC-HOM-004 | loading → loaded → empty → error | Click → navigate | DecisionAlert entity |
+| Alert border | **badge/status** | Mức độ cảnh báo | alerts[i].severity | — | loaded | — | AlertSeverity enum |
+| Alert title | text | Tên vấn đề | alerts[i].title | — | loaded | — | DecisionAlert.title |
+| Alert badge (nguồn) | **badge/status** | Nguồn dữ liệu | alerts[i].feedSource | — | loaded | — | FeedSourceVO |
+| Alert detail | text | Mô tả chi tiết | alerts[i].detail | — | loaded | — | DecisionAlert.detail |
+| Alert link | **button** | Đi tới xử lý | alerts[i].targetScreen | UC-HOM-004 | loaded | Click → màn hình | NavigateToScreen command |
+
+#### 6.1.6 Navigation hub
+
+| Screen Item | Type | Domain Meaning | DTO Field | Use Case | State | Interaction | Trace |
+|-------------|------|----------------|-----------|----------|-------|-------------|-------|
+| Shortcut label | text | Nhãn thanh nhanh | — | — | loaded | — | — |
+| Shortcut button | **button** | Đi tới nhanh | shortcuts[i].targetScreen | UC-HOM-006 | loaded | Click → màn hình | NavigationShortcutVM |
+
+#### 6.1.7 State management items
+
+| Screen Item | Type | Domain Meaning | State Mapping |
+|-------------|------|----------------|---------------|
+| Loading skeleton | **loading state** | Đang tải dữ liệu | state = LOADING → skeleton cho KPI + table + chart + alerts |
+| Empty state | **empty state** | Không có cảnh báo | state = LOADED, alerts.length = 0 → thông báo trống |
+| Error state | **error state** | Tải dữ liệu lỗi | state = ERROR → thông báo lỗi + nút thử lại |
+
+### 6.2 Screen item → Domain trace summary
+
+```text
+DOMAIN ENTITIES/VOS                     → VIEW MODEL FIELDS             → SCREEN ITEMS
+Company (displayName, name)             → company.displayName           → Logo + Name
+ReportingPeriod (label, isCurrent)      → currentPeriod                 → Period selector
+CertificationStatus                     → certification.status            → Cert badge
+CashPosition (liquidityAmount, isSafe)  → cashPosition                  → KPI: Tiền mặt
+FinancialRatios (dso, ccc, currentRatio)→ kpis[1-4]                      → KPI cards
+Headroom (percentage, status)           → kpis[5], alerts[1]            → KPI + Alert
+CashShortfall (breachDate, scenario)    → cashShortfall                 → CTA banner + chart marker
+QuarterlyMetric (roe, dso, ccc, cash)   → quarterlyMetrics[]            → Table rows/columns
+CashTrend (portfolio, benchmark)        → cashTrend                     → Chart
+DecisionAlert (severity, title, detail) → alerts[]                      → Alert items
+NavigationShortcut (label, target)      → shortcuts[]                   → Shortcut buttons
+UserVO (name)                          → UserVM                        → User button
+```
 
 ---
 

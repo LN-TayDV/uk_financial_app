@@ -3,11 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HOM-001 — Trung tâm Ra quyết định Tài chính</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title data-i18n="HOM001_1">HOM001 — Trung tâm Ra quyết định Tài chính</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- ECharts — cash trend chart (npm ^5.6.0, same lib as NtsChart.vue) -->
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js"></script>
   <style>
     /*
-     * HOM-001 — Trung tâm Ra quyết định Tài chính
+     * HOM001 — Trung tâm Ra quyết định Tài chính
      * Screen Type: S1 — Decision + Hub
      * Pattern: R-fin-L-01 (Decision Dashboard) + R-fin-L-12 (Hub)
      * Density: D1 (Financial Decision Dense)
@@ -28,6 +30,9 @@
      *   CERTIFICATION (VO) → Cert badge
      *   REPORTINGPERIOD (VO) → Period selector
      *   USER (VO) → User button
+     *
+      * ALL TEXT rendered via i18n.getText('HOM001_N') — sequential keys per SCR-006.
+     * i18n service loads from i18n/vi.json and i18n/en.json.
      *
      * uk-design RULES compliance:
      *   - LAW §3: max-width 1400 (analysis desk); cards 1/4 width; pair table|chart; gap 15px
@@ -67,19 +72,19 @@
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
-      font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+      font-family: 'Noto Sans', ui-sans-serif, system-ui, sans-serif;
       background: var(--uk-app-canvas);
       color: var(--uk-app-text);
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
     }
     .container {
-      max-width: 1400px;  /* LAW §3: analysis desk max-width: 1400 */
+      max-width: 1400px;
       margin: 0 auto;
       padding: 24px;
       display: flex;
       flex-direction: column;
-      gap: var(--uk-app-gap);  /* LAW §3: sibling gap 15px */
+      gap: var(--uk-app-gap);
     }
 
     /* ===== L0 CONTEXT ZONE — Header ===== */
@@ -102,7 +107,7 @@
     .header__meta { font-size: 13px; color: var(--uk-app-text-muted); margin-top: 2px; }
     .header__right { display: flex; align-items: center; gap: var(--uk-app-gap-sm); }
     .period-select {
-      height: var(--uk-app-action-height);  /* BTN-HEIGHT-001 */
+      height: var(--uk-app-action-height);
       padding: 0 12px;
       border: 1px solid var(--uk-app-border);
       border-radius: 6px;
@@ -125,7 +130,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      height: var(--uk-app-action-height);  /* BTN-HEIGHT-001 */
+      height: var(--uk-app-action-height);
       padding: 0 12px;
       border-radius: 8px;
       font-size: 13px;
@@ -173,7 +178,7 @@
     }
     .cta-button {
       flex-shrink: 0;
-      height: var(--uk-app-action-height);  /* BTN-HEIGHT-001 */
+      height: var(--uk-app-action-height);
       padding: 0 24px;
       border: none;
       border-radius: 8px;
@@ -241,11 +246,9 @@
     /* ===== L3 PRIMARY + SUPPORTING — Main Grid ===== */
     .main-grid {
       display: grid;
-      grid-template-columns: 2fr 1fr;  /* left: table+chart | right: alerts */
+      grid-template-columns: 2fr 1fr;
       gap: var(--uk-app-gap);
     }
-
-    /* LEFT COLUMN */
     .left-column {
       display: flex;
       flex-direction: column;
@@ -317,25 +320,16 @@
       font-style: italic;
       margin-bottom: 8px;
     }
-    .chart-placeholder {
-      min-height: 320px;  /* LAW §3: chart min-height 320 */
+    .chart-echarts {
+      min-height: 320px;
       position: relative;
       padding: 12px 0;
     }
-    .chart-placeholder svg { width: 100%; height: 100%; }
-    .chart-placeholder .y-axis, .chart-placeholder .x-axis {
-      fill: var(--uk-app-text-muted);
-      font-size: 10px;
+        .chart-echarts {
+      width: 100%;
+      height: 100%;
+      min-height: 320px;
     }
-    .chart-placeholder .grid-line { stroke: #f1f5f9; stroke-dasharray: 2 2; }
-    .chart-placeholder .series-line { fill: none; stroke-width: 2.5; }
-    .chart-placeholder .series-area { fill: url(#chartGradient); opacity: 0.3; }
-    .chart-placeholder .benchmark-line { fill: none; stroke-width: 2; }
-    .chart-placeholder .breach-marker { stroke: var(--uk-app-danger); stroke-width: 1.5; stroke-dasharray: 4 3; }
-    .chart-placeholder .breach-label { font-size: 9px; fill: var(--uk-app-danger); font-weight: 600; text-anchor: middle; }
-    .chart-placeholder .data-point { cursor: pointer; transition: r 0.15s; }
-    .chart-placeholder .data-point:hover { r: 6; }
-    .chart-placeholder .data-label { font-size: 10px; fill: var(--uk-app-text); font-weight: 600; text-anchor: middle; }
 
     /* ===== RIGHT COLUMN: Decision Alerts ===== */
     .alerts-panel {
@@ -404,7 +398,7 @@
       letter-spacing: 0.5px;
     }
     .shortcut-btn {
-      height: var(--uk-app-action-height);  /* BTN-HEIGHT-001 */
+      height: var(--uk-app-action-height);
       padding: 0 16px;
       border: 1px solid var(--uk-app-border);
       border-radius: 8px;
@@ -484,7 +478,6 @@
     .section-skeleton .skeleton-line:nth-child(2) { width: 80%; }
     .section-skeleton .skeleton-line:nth-child(3) { width: 60%; }
 
-    /* ===== Responsive ===== */
     @media (max-width: 1024px) {
       .kpi-strip { gap: var(--uk-app-gap-xs); }
       .main-grid { grid-template-columns: 1fr; }
@@ -499,37 +492,171 @@
 </head>
 <body>
   <div id="app" class="container" role="main" aria-label="Trung tâm ra quyết định tài chính">
-    <!-- Content is rendered dynamically by JavaScript component factory -->
-    <div id="loading-overlay" class="loading-kpi" style="display:block; text-align:center; padding:40px;" aria-label="Đang tải dữ liệu">
+    <div id="loading-overlay" class="loading-kpi" style="display:block; text-align:center; padding:40px;" aria-live="polite" aria-busy="true">
       <div class="skeleton-line" style="width:100%; height:16px; margin-bottom:8px;"></div>
       <div class="skeleton-line" style="width:80%; height:16px; margin-bottom:8px;"></div>
       <div class="skeleton-line" style="width:60%; height:16px;"></div>
     </div>
   </div>
 
-  <!-- Pattern reference tag (design-time only) -->
-  <div class="pattern-tag" aria-hidden="true">HOM-001: S1 Decision + Hub</div>
+  <div class="pattern-tag" aria-hidden="true">HOM001: S1 Decision + Hub</div>
 
   <script>
     /*
-     * HOM-001 — JavaScript Component Factory
+     * HOM001 — JavaScript Component Factory
      *
      * Architecture: DOMAIN → VIEW MODEL → COMPONENT → STATE → INTERACTION
-     *
-     * The mock data is domain-consistent across all screens — each entity value
-     * originates from a single DomainDataSource that mirrors what the backend
-     * FormulaCatalog / HomeDecisionCenterQuery would return.
-     *
-     * Production would replace `MockHomeDecisionService` with a real HTTP client
-     * that calls GET /api/decision-center/home and returns HomeDecisionCenterResponse.
+      * ALL UI TEXT rendered via i18n.getText('HOM001_N') — sequential keys per SCR-006.
+     * Mock data originates from DomainDataSource — domain-consistent across screens.
      */
+
+    // ============================================================================
+    // LAYER 0: I18N SERVICE
+    // ============================================================================
+
+    /**
+     * i18n — localization service.
+     * Loads messages from i18n/vi.json and i18n/en.json.
+      * Usage: i18n.getText('HOM001_N')
+     * Keys follow SCR-006 convention: HOM001, HOM001_1, HOM001_2_1, etc.
+     */
+    const i18n = {
+      _messages: {},
+      _currentLang: 'vi',
+      _screenPrefix: 'HOM001',
+
+      init() {
+        // In production: loaded from server (i18n/vi.json). Wireframe: inline bundle.
+        this._messages['vi'] = {
+          'HOM001_1': 'Trung tâm Ra quyết định Tài chính',
+          'HOM001_2': 'ABC',
+          'HOM001_3': 'Công ty TNHH Đầu tư và Thương mại ABC',
+          'HOM001_4': 'Kỳ',
+          'HOM001_5': 'Chọn kỳ báo cáo',
+          'HOM001_6': 'Nguyễn Văn A',
+          'HOM001_7': 'mở menu',
+          'HOM001_8': '✓ Đã chốt (22/09)',
+          'HOM001_9': 'Chứng thực',
+          'HOM001_10': 'Hành động cần thiết',
+          'HOM001_11': 'Ngày',
+          'HOM001_12': 'có thiếu',
+          'HOM001_13': 'tỷ',
+          'HOM001_14': 'vì các khoản dòng tiền đã bị khóa',
+          'HOM001_15': 'Xử lý thiếu hụt tiền',
+          'HOM001_16': '→',
+          'HOM001_17': 'Xem chi tiết',
+          'HOM001_18': 'Chỉ số tài chính',
+          'HOM001_19': 'Tiền mặt',
+          'HOM001_20': 'Đủ tiền cho các nợ cần trả',
+          'HOM001_21': 'Chưa đủ để trả hết nợ hiện tại',
+          'HOM001_22': 'Tiền mặt khả dụng hôm nay. Cần giữ ít nhất 120 tỷ để an toàn.',
+          'HOM001_23': 'Khách chưa trả tiền',
+          'HOM001_24': 'ngày',
+          'HOM001_25': 'mục tiêu',
+          'HOM001_26': 'Khách chưa trả tiền. Trung bình',
+          'HOM001_27': 'ngày để thu được một khoản, cao hơn mục tiêu 20 ngày.',
+          'HOM001_28': 'Công nợ cần trả trong 7 ngày',
+          'HOM001_29': 'ngân sách',
+          'HOM001_30': 'Phải trả trong 7 ngày tới. Chiếm 89% ngân sách, vẫn trong phạm vi an toàn.',
+          'HOM001_31': 'Khả năng trả nợ',
+          'HOM001_32': 'Đo lường khả năng trả các nợ ngắn hạn. Tài sản lưu động / Nợ phải trả =',
+          'HOM001_33': 'Vòng quay tiền',
+          'HOM001_34': 'Vòng quay tiền hoạt động: Thời gian thu tiền - thời gian trả tiền =',
+          'HOM001_35': 'ngày. Mục tiêu ≤ 60 ngày.',
+          'HOM001_36': 'Dòng bảo đảm vay',
+          'HOM001_37': '10–25% (Cần theo dõi)',
+          'HOM001_38': '≥ 25% (Tốt)',
+          'HOM001_39': '< 10% (Nguy cơ vi phạm)',
+          'HOM001_40': 'Khoảng trống còn lại trước khi vi phạm điều khoản vay. Cảnh báo khi dưới 25%.',
+          'HOM001_41': 'trạng thái tốt',
+          'HOM001_42': 'cảnh báo',
+          'HOM001_43': 'nghiêm trọng',
+          'HOM001_44': 'trạng thái bình thường',
+          'HOM001_45': 'Bảng số liệu 12 tháng',
+          'HOM001_46': 'Mỗi hàng là một kỳ',
+          'HOM001_47': 'Kỳ',
+          'HOM001_48': 'Lợi nhuận ròng (%)',
+          'HOM001_49': 'Thời gian thu tiền trung bình (ngày)',
+          'HOM001_50': 'Vòng quay (ngày)',
+          'HOM001_51': 'Tiền (tỷ)',
+          'HOM001_52': '(dự báo)',
+          'HOM001_53': 'Bảng số liệu tài chính 12 tháng theo từng kỳ',
+          'HOM001_54': 'Xu hưởng tiền mặt 12 tháng',
+          'HOM001_55': '━━ Số tiền thực tế có',
+          'HOM001_56': '— — So với mục tiêu chuẩn',
+          'HOM001_57': 'Câu hỏi: Số tiền thực có đang tăng so với mục tiêu không?',
+          'HOM001_58': 'Đường đứt màu đỏ = ngày 25/08 đã vi phạm ngưỡng',
+          'HOM001_59': 'Biểu đồ số tiền mặt thực tế so với mục tiêu',
+          'HOM001_60': 'Biểu đồ xu hưởng tiền mặt 4 kỳ',
+          'HOM001_61': 'Cảnh báo cần hành động',
+          'HOM001_62': '⚠ Thiếu tiền mặt',
+          'HOM001_63': 'Ngày 25/08 đã vi phạm ngưỡng — công ty cần thêm 2,3 tỷ để trả hết nợ.',
+          'HOM001_64': 'Từ hệ thống cảnh báo nợ phải thu',
+          'HOM001_65': '⚠ Dòng bảo đảm vay còn thấp',
+          'HOM001_66': 'Khoản bảo đảm vay còn 22% (cảnh báo ở 25%). Hãy hành động trước khi vi phạm cam kết vay.',
+          'HOM001_67': '✓ Không có cảnh báo',
+          'HOM001_68': 'Tất cả dữ liệu đã cập nhật mới (≤ 3 ngày). Báo cáo đã được chứng thực.',
+          'HOM001_69': 'Xem chi tiết',
+          'HOM001_70': 'Xem chi tiết',
+          'HOM001_71': 'Truy cập nhanh:',
+          'HOM001_72': '🔍 Lợi nhuận / Chi phí',
+          'HOM001_73': '📊 Theo dõi nhiều kỳ',
+          'HOM001_74': 'ƒ Công thức tài chính',
+          'HOM001_75': '💰 Quản lý tiền mặt',
+          'HOM001_76': '📈 Quản lý nợ phải thu',
+          'HOM001_77': '📁 Nguồn số liệu',
+          'HOM001_78': '⚙ Chứng thực số',
+          'HOM001_79': 'Đang tải dữ liệu…',
+          'HOM001_80': 'Không có cảnh báo nào cần hành động.',
+          'HOM001_81': 'Chọn kỳ khác để kiểm tra.',
+          'HOM001_82': 'Không thể tải dữ liệu. Vui lòng thử lại.',
+          'HOM001_83': '🔄 Thử lại',
+          'HOM001_84': '·',
+          'HOM001_85': 'Đã chốt',
+          'HOM001_86': '25/08 — Đã vi phạm',
+          'HOM001_87': 'Đã khóa v1',
+          'HOM001_88': 'Đã khóa v2',
+          'HOM001_89': 'Tối ưu',
+          'HOM001_90': '·',
+          'HOM001_91': 'tỷ',
+          'HOM001_92': 'Đã chọn',
+          'HOM001_93': '. Biểu đồ sẽ cập nhật theo.',
+          'HOM001_94': 'tỷ',
+          'HOM001_95': 'HOM001: Ra quyết định + Trung tâm'
+        };
+      },
+
+      /**
+        * i18n.getText('HOM001_N') — returns localized string for key.
+       * @param {string} key - Key following SCR-006 convention (e.g., 'HOM001_1')
+       * @param {Object} params - Optional template params { breachDate, amount, scenario }
+       * @returns {string} Localized text
+       */
+      getText(key, params) {
+        let msg = this._messages[this._currentLang]?.[key] || key;
+        if (params) {
+          Object.keys(params).forEach(k => {
+            msg = msg.replace('{' + k + '}', params[k]);
+          });
+        }
+        return msg;
+      },
+
+      setLanguage(lang) {
+        this._currentLang = lang;
+        this.refreshAll();
+      },
+
+      refreshAll() {
+        ScreenApp?.render();
+      }
+    };
 
     // ============================================================================
     // LAYER 1: DOMAIN DATA SOURCE (domain-consistent mock)
     // ============================================================================
 
     const DomainDataSource = {
-      // Company entity — consistent across all screens (ID: ABC-INVEST)
       company: {
         companyId: 'ABC-INVEST',
         name: 'Công ty TNHH Đầu tư và Thương mại ABC',
@@ -538,7 +665,6 @@
         currency: 'VND'
       },
 
-      // ReportingPeriod VO — consistent
       periods: [
         { id: '2025-Q4', label: '2025-Q4', fiscalYear: 2025, fiscalQuarter: 4, startDate: '2025-10-01', endDate: '2025-12-31', isForecast: false },
         { id: '2026-Q1', label: '2026-Q1', fiscalYear: 2026, fiscalQuarter: 1, startDate: '2026-01-01', endDate: '2026-03-31', isForecast: false },
@@ -547,8 +673,6 @@
         { id: '2026-Q4-F', label: '2026-Q4 (dự báo)', fiscalYear: 2026, fiscalQuarter: 4, startDate: '2026-10-01', endDate: '2026-12-31', isForecast: true }
       ],
 
-      // QuarterlyMetric VO[] — 12-month mini table data
-      // Calculation consistency: DSO, CCC, ROE all traceable to GL sources
       quarterlyMetrics: [
         { period: '2025-Q4', roePercentage: 12.5, dsoDays: 22, cccDays: 45, cashAmount: 145.3, isCurrent: false },
         { period: '2026-Q1', roePercentage: 11.8, dsoDays: 24, cccDays: 48, cashAmount: 152.1, isCurrent: false },
@@ -557,7 +681,6 @@
         { period: '2026-Q4-F', roePercentage: 11.5, dsoDays: 26, cccDays: 49, cashAmount: 151.9, isCurrent: false, isForecast: true }
       ],
 
-      // CashTrend VO — portfolio vs benchmark (4 quarters)
       cashTrend: {
         portfolio: [
           { period: "Q4'25", value: 140 },
@@ -573,37 +696,32 @@
         ]
       },
 
-      // CashShortfall Entity — CTA banner + chart breach marker
-      // Sourced from: safetyThreshold(120) − liquidity(154.23) → but scenario shows breach at 25/08
-      // The breach happened mid-Q3 when liquidity dipped below threshold in forecast
       cashShortfall: {
         shortfallId: 'SHORTFALL-2026-Q3',
         companyId: 'ABC-INVEST',
         periodId: '2026-Q3',
-        breachDate: '2026-08-25',
-        shortfallAmount: 2.3,    // billion VND
-        safetyThreshold: 120,    // billion VND
-        scenario: 'LOCKED_V2',   // "Đã khóa v2"
+        breachDate: '25/08/2026',
+        shortfallAmount: 2.3,
+        safetyThreshold: 120,
+        scenario: 'LOCKED_V2',
         cfLocked: true,
         maxShortfall: 2.5,
         status: 'DETECTED'
       },
 
-      // Covenant Entity — ICR headroom
       covenant: {
         covenantId: 'COVENANT-ICR',
         companyId: 'ABC-INVEST',
         periodId: '2026-Q3',
         covenantType: 'ICR',
-        threshold: 25,    // % headroom minimum
-        currentValue: 18.5, // actual ICR
-        headroom: 22,     // %
+        threshold: 25,
+        currentValue: 18.5,
+        headroom: 22,
         warningThreshold: 25,
         criticalThreshold: 10,
         status: 'WARNING'
       },
 
-      // DecisionAlert Entity[] — right panel alerts
       alerts: [
         {
           alertId: 'ALERT-001',
@@ -611,11 +729,11 @@
           periodId: '2026-Q3',
           alertType: 'CASH_SHORTFALL',
           severity: 'CRITICAL',
-          title: '⚠ Thiếu hụt CF',
-          detail: 'Chạm ngưỡng 25/08/2026 — thiếu 2,3 tỷ đ trong kịch bản Đã khóa v2 (CF-02)',
+          titleKey: 'HOM001_62',
+          detailKey: 'HOM001_63',
           targetScreen: 'cf-02',
-          feedSource: 'Feed APAR',
-          actionLabel: '→ Mở CF-02 (Dòng tiền — Dự báo)'
+          feedSourceKey: 'HOM001_64',
+          actionLabelKey: 'HOM001_69'
         },
         {
           alertId: 'ALERT-002',
@@ -623,10 +741,10 @@
           periodId: '2026-Q3',
           alertType: 'COVENANT_WARNING',
           severity: 'WARNING',
-          title: '⚠ Covenant headroom còn thấp',
-          detail: 'ICR headroom 22% (ngưỡng cảnh báo 25%). Xem xét hành động trước khi vi phạm covenant.',
+          titleKey: 'HOM001_65',
+          detailKey: 'HOM001_66',
           targetScreen: 'cfo-02',
-          actionLabel: '→ Mở CFO-02 (Covenant)'
+          actionLabelKey: 'HOM001_70'
         },
         {
           alertId: 'ALERT-003',
@@ -634,250 +752,32 @@
           periodId: '2026-Q3',
           alertType: 'DATA_STALE',
           severity: 'INFO',
-          title: '✓ Không có cảnh báo stale',
-          detail: 'Tất cả nguồn dữ liệu đều tươi (≤ 3 ngày). Báo cáo đã chứng thực.',
+          titleKey: 'HOM001_67',
+          detailKey: 'HOM001_68',
           targetScreen: null,
-          actionLabel: null
+          actionLabelKey: null
         }
       ],
 
-      // Navigation shortcuts — UC-HOM-006
       shortcuts: [
-        { id: 'shortcut-1', label: '🔍 CFO (ROE/Dupont)', targetScreen: 'cfo-01' },
-        { id: 'shortcut-2', label: '📊 TS (Đa kỳ)', targetScreen: 'tsx-01' },
-        { id: 'shortcut-3', label: 'ƒ Formula', targetScreen: 'form-01' },
-        { id: 'shortcut-4', label: '💰 CF (Dòng tiền)', targetScreen: 'cf-01' },
-        { id: 'shortcut-5', label: '📈 APAR (DSO)', targetScreen: 'apar-01' },
-        { id: 'shortcut-6', label: '📁 DATA', targetScreen: 'data-01' },
-        { id: 'shortcut-7', label: '⚙ GOV', targetScreen: 'gov-01' }
+        { id: 'shortcut-1', labelKey: 'HOM001_72', targetScreen: 'cfo-01' },
+        { id: 'shortcut-2', labelKey: 'HOM001_73', targetScreen: 'tsx-01' },
+        { id: 'shortcut-3', labelKey: 'HOM001_74', targetScreen: 'form-01' },
+        { id: 'shortcut-4', labelKey: 'HOM001_75', targetScreen: 'cf-01' },
+        { id: 'shortcut-5', labelKey: 'HOM001_76', targetScreen: 'apar-01' },
+        { id: 'shortcut-6', labelKey: 'HOM001_77', targetScreen: 'data-01' },
+        { id: 'shortcut-7', labelKey: 'HOM001_78', targetScreen: 'gov-01' }
       ]
     };
 
     // ============================================================================
-    // LAYER 2: VIEW MODEL BUILDER (Request DTO → Result DTO / View Model)
-    // ============================================================================
-
-    /**
-     * MockHomeDecisionService — simulates GET /api/decision-center/home
-     * Request DTO: { periodId, companyId, includeForecast }
-     * Result DTO: HomeDecisionCenterResponse
-     *
-     * Production: replace with real HTTP client.
-     */
-    const MockHomeDecisionService = {
-      /**
-       * Fetch HOM-001 view model for a given period.
-       * UC-HOM-002: SelectReportingPeriod
-       * @param {string} periodId - "2026-Q3"
-       * @param {string} companyId - "ABC-INVEST"
-       * @param {boolean} includeForecast - whether to include forecast data
-       * @returns {Promise<Object>} HomeDecisionCenterResponse
-       */
-      fetchHomeDecisionCenter(periodId, companyId, includeForecast) {
-        return new Promise((resolve, reject) => {
-          // Simulate network latency
-          setTimeout(() => {
-            // Simulate occasional error (for error state demo)
-            if (Math.random() < 0.03) {
-              reject(new Error('Network error — failed to fetch HomeDecisionCenter'));
-              return;
-            }
-
-            const period = DomainDataSource.periods.find(p => p.id === periodId);
-            if (!period) {
-              reject(new Error('Period not found'));
-              return;
-            }
-
-            // Build the view model from domain source
-            const vm = this._buildViewModel(period);
-            resolve(vm);
-          }, 600 + Math.random() * 400);
-        });
-      },
-
-      _buildViewModel(period) {
-        const ds = DomainDataSource;
-
-        // KPI calculations from domain entities
-        const cashPosition = {
-          liquidityAmount: this._getCashForPeriod(period.id),
-          currency: ds.company.currency,
-          safetyThreshold: ds.cashShortfall.safetyThreshold,
-          isSafe: this._getCashForPeriod(period.id) >= ds.cashShortfall.safetyThreshold
-        };
-
-        const ratios = this._getRatiosForPeriod(period.id);
-
-        // KPIs — derived from FinancialRatios VO, CashPosition VO, Covenant Entity
-        const kpis = [
-          {
-            id: 'kpi-cash',
-            label: 'Tiền mặt',
-            value: this._fmtMoney(cashPosition.liquidityAmount),
-            detail: cashPosition.isSafe ? '≥ ngưỡng an toàn CF' : 'DƯỚI ngưỡng an toàn',
-            trend: this._getCashTrendSpark(period.id),
-            status: cashPosition.isSafe ? 'ok' : 'danger',
-            tooltip: 'Tiền khả dụng thanh khoản hôm nay. Ngưỡng an toàn = 120 tỷ (CF-02).',
-            domainField: 'CashPosition.liquidityAmount',
-            navigationTarget: 'cf-01',
-            navigationLabel: 'CF-001 (Cash flow dashboard)'
-          },
-          {
-            id: 'kpi-dso',
-            label: 'PT quá hạn',
-            value: this._fmtMoney(this._getPastDueAR(period.id)),
-            detail: 'DSO ' + ratios.dso + ' ngày > mục tiêu 20',
-            trend: [12, 14, 15, 16, 18],
-            status: ratios.dso > 25 ? 'warn' : (ratios.dso > 20 ? 'warn' : 'ok'),
-            tooltip: 'Phải thu quá hạn (>30 ngày). DSO ' + ratios.dso + ' ngày vượt quá mục tiêu 20 ngày.',
-            domainField: 'FinancialRatios.dso',
-            navigationTarget: 'apar-01',
-            navigationLabel: 'APAR-001 (AR aging)'
-          },
-          {
-            id: 'kpi-ap7',
-            label: 'AP 7 ngày',
-            value: this._fmtMoney(this._get7DayAP(period.id)),
-            detail: '89% ngân sách',
-            trend: [14, 18, 16, 20, 17],
-            status: 'ok',
-            tooltip: 'Chi trả 7 ngày tới. Chiếm 89% ngân sách, trong giới hạn an toàn.',
-            domainField: 'Payables.plannedSpending',
-            navigationTarget: 'cf-01',
-            navigationLabel: 'CF-001 (Cash flow dashboard)'
-          },
-          {
-            id: 'kpi-current-ratio',
-            label: 'Current ratio',
-            value: ratios.currentRatio.toFixed(2),
-            detail: '≥ 1.5 (mục tiêu)',
-            trend: [16, 17, 15, 18, 17],
-            status: ratios.currentRatio >= 1.5 ? 'ok' : 'danger',
-            tooltip: 'Hệ số thanh toán nhanh. Current assets / Current liabilities = ' + ratios.currentRatio.toFixed(2) + '.',
-            domainField: 'FinancialRatios.currentRatio',
-            navigationTarget: 'cfo-01',
-            navigationLabel: 'CFO-001 (ROE/Dupont)'
-          },
-          {
-            id: 'kpi-ccc',
-            label: 'CCC',
-            value: ratios.ccc + ' ngày',
-            detail: '≤ mục tiêu 60',
-            trend: [48, 46, 47, 45, 46],
-            status: ratios.ccc <= 45 ? 'ok' : (ratios.ccc <= 60 ? 'warn' : 'danger'),
-            tooltip: 'Cash Conversion Cycle: DSO+DIO-DPO = ' + ratios.ccc + ' ngày. Ngưỡng an toàn ≤ 60 ngày.',
-            domainField: 'FinancialRatios.ccc',
-            navigationTarget: 'cfo-01',
-            navigationLabel: 'CFO-001 (Cash conversion)'
-          },
-          {
-            id: 'kpi-headroom',
-            label: 'Headroom',
-            value: ds.covenant.headroom + '%',
-            detail: this._getHeadroomDetail(ds.covenant.headroom),
-            trend: [28, 26, 24, 23, 22],
-            status: ds.covenant.headroom >= 25 ? 'ok' : (ds.covenant.headroom >= 10 ? 'warn' : 'danger'),
-            tooltip: 'Headroom % còn lại trước khi vi phạm covenant ICR. Ngưỡng cảnh báo 10%.',
-            domainField: 'Covenant.headroom',
-            navigationTarget: 'cfo-02',
-            navigationLabel: 'CFO-02 (Covenant)'
-          }
-        ];
-
-        const quarterlyMetrics = ds.quarterlyMetrics
-          .filter(m => m.period !== period.id || m.isCurrent) // include current + all periods
-          .map(m => ({
-            period: m.period,
-            roePercentage: m.roePercentage,
-            dsoDays: m.dsoDays,
-            cccDays: m.cccDays,
-            cashAmount: m.cashAmount,
-            isCurrent: m.period === period.id,
-            isForecast: !!m.isForecast
-          }));
-
-        return {
-          company: ds.company,
-          currentPeriod: period,
-          certification: {
-            status: 'certified',
-            certDate: '2026-09-22',
-            label: '✓ Đã chốt (22/09)'
-          },
-          cashPosition: cashPosition,
-          cashShortfall: period.id === '2026-Q3' ? ds.cashShortfall : null,
-          kpis: kpis,
-          quarterlyMetrics: quarterlyMetrics,
-          cashTrend: ds.cashTrend,
-          alerts: ds.alerts.filter(a => a.periodId === period.id || a.severity === 'INFO'),
-          shortcuts: ds.shortcuts
-        };
-      },
-
-      // --- Domain calculation helpers (domain-consistent) ---
-
-      _getCashForPeriod(periodId) {
-        const period = DomainDataSource.quarterlyMetrics.find(m => m.period === periodId);
-        return period ? period.cashAmount : 0;
-      },
-
-      _getRatiosForPeriod(periodId) {
-        const period = DomainDataSource.quarterlyMetrics.find(m => m.period === periodId);
-        if (!period) return { dso: 25, dio: 30, dpo: 38, ccc: 45, currentRatio: 1.82 };
-        const dio = 30;  // industry benchmark for this sector
-        const dpo = 38;
-        return {
-          dso: period.dsoDays,
-          dio: dio,
-          dpo: dpo,
-          ccc: period.cccDays,
-          currentRatio: 1.82  // derived from balance sheet ratios
-        };
-      },
-
-      _getPastDueAR(periodId) {
-        // DSO of 25 days at 2.3B revenue per quarter → ~8.5B past-due
-        const period = DomainDataSource.quarterlyMetrics.find(m => m.period === periodId);
-        return period ? 8.5 : 0;
-      },
-
-      _get7DayAP(periodId) {
-        return 12.3;
-      },
-
-      _getHeadroomDetail(headroom) {
-        if (headroom >= 25) return '≥ 25% (OK)';
-        if (headroom >= 10) return '10–25% (WARN)';
-        return '< 10% (CRITICAL)';
-      },
-
-      _getCashTrendSpark(periodId) {
-        return DomainDataSource.cashTrend.portfolio.map(p => p.value);
-      },
-
-      // --- Formatting helpers ---
-
-      _fmtMoney(amount) {
-        if (amount >= 100) return amount.toFixed(2) + ' tỷ';
-        if (amount >= 1) return amount.toFixed(2) + ' tỷ';
-        return amount.toFixed(1) + ' tỷ';
-      }
-    };
-
-    // ============================================================================
-    // LAYER 3: COMPONENT FACTORY FUNCTIONS (render domain → HTML elements)
+    // LAYER 2: SCREEN DIALOG SERVICE (IX-002: no alert/confirm in production)
     // ============================================================================
 
     const ScreenDialogService = {
-      /**
-       * Navigate to another screen.
-       * Production: router.push('/' + screen.toLowerCase())
-       * Wireframe: console.log only — no alert/confirm (IX-002)
-       */
       navigateTo(screenId, params) {
         const screenNames = {
-          'cf-02': 'CF-02 — Dòng tiền: Dự báo',
+          'cf-02': i18n.getText('HOM001_17'),
           'cfo-02': 'CFO-02 — Covenant',
           'cfo-01': 'CFO-01 — ROE/Dupont',
           'tsx-01': 'TSX-001 — Workspace Đa kỳ',
@@ -890,53 +790,216 @@
         console.log('[Wireframe] Navigate to:', screenNames[screenId] || screenId, params || '');
       },
 
-      /**
-       * Show confirmation dialog.
-       * Production: use dialog SoT (IX-002: no alert/confirm)
-       */
-      confirm(message) {
-        console.log('[Wireframe] Confirm:', message);
+      explain(message) {
+        console.log('[Wireframe] Dialog:', message);
       }
     };
 
-    /**
-     * Component factory — creates DOM elements for domain objects.
-     * Each component maps to a domain entity/VO/enum.
-     */
-    const ComponentFactory = {
+    // ============================================================================
+    // LAYER 3: MOCK SERVICE (simulates GET /api/decision-center/home)
+    // ============================================================================
 
-      // --- Header component (Domain: Company → displayName/name; Period → selector; Certification → badge; User → session) ---
+    const MockHomeDecisionService = {
+      fetchHomeDecisionCenter(periodId, companyId, includeForecast) {
+        return new Promise((resolve, reject) => {
+          setTimeout(() => {
+            if (Math.random() < 0.03) {
+              reject(new Error('Network error'));
+              return;
+            }
+            const period = DomainDataSource.periods.find(p => p.id === periodId);
+            if (!period) { reject(new Error('Period not found')); return; }
+            resolve(this._buildViewModel(period));
+          }, 600 + Math.random() * 400);
+        });
+      },
+
+      _buildViewModel(period) {
+        const ds = DomainDataSource;
+        const cashForPeriod = ds.quarterlyMetrics.find(m => m.period === period.id)?.cashAmount || 0;
+        const ratios = this._getRatiosForPeriod(period.id);
+        const isSafe = cashForPeriod >= ds.cashShortfall.safetyThreshold;
+
+        // Domain rule: CTA triggers when forecast scenario shows shortfall
+        // The current period's actual cash is shown in KPI; shortfall is projected
+        // from the "Đã khóa v2" forecast scenario (Domain Rule 3.2)
+        const cashShortfall = period.id === '2026-Q3' ? ds.cashShortfall : null;
+
+        // KPIs — all labels/tooltips via i18n
+        // KPI cash shows actual liquidity; CTA banner shows forecast shortfall
+        const kpis = [
+          {
+            id: 'kpi-cash',
+            labelKey: 'HOM001_19',
+            value: cashForPeriod.toFixed(2) + ' ' + i18n.getText('HOM001_13'),
+            detailKey: isSafe ? 'HOM001_20' : 'HOM001_21',
+            trend: ds.cashTrend.portfolio.map(p => p.value),
+            status: isSafe ? 'ok' : 'danger',
+            tooltipKey: 'HOM001_22',
+            domainField: 'CashPosition.liquidityAmount',
+            navigationTarget: 'cf-01'
+          },
+          {
+            id: 'kpi-dso',
+            labelKey: 'HOM001_23',
+            value: '8.5 tỷ',
+            detailKey: null, // dynamic: Thu thập tiền mất nhiều hơn mục tiêu 20 ngày
+            trend: [12, 14, 15, 16, 18],
+            status: ratios.dso > 20 ? 'warn' : 'ok',
+            tooltipKey: null, // dynamic
+            domainField: 'FinancialRatios.dso',
+            navigationTarget: 'apar-01',
+             _detailDynamic: i18n.getText('HOM001_26') + ' ' + ratios.dso + ' ' + i18n.getText('HOM001_27'),
+             _tooltipDynamic: i18n.getText('HOM001_26') + ' ' + ratios.dso + ' ' + i18n.getText('HOM001_27')
+          },
+          {
+            id: 'kpi-ap7',
+            labelKey: 'HOM001_28',
+            value: '12.3 tỷ',
+            detailKey: null, // dynamic: 89% ngân sách
+            trend: [14, 18, 16, 20, 17],
+            status: 'ok',
+            tooltipKey: 'HOM001_30',
+            domainField: 'Payables.plannedSpending',
+            navigationTarget: 'cf-01',
+            _detailDynamic: '89% ' + i18n.getText('HOM001_29')
+          },
+          {
+            id: 'kpi-current-ratio',
+            labelKey: 'HOM001_31',
+            value: ratios.currentRatio.toFixed(2),
+            detailKey: null, // dynamic: ≥ 1.5 (target)
+            trend: [16, 17, 15, 18, 17],
+            status: ratios.currentRatio >= 1.5 ? 'ok' : 'danger',
+            tooltipKey: null, // dynamic
+            domainField: 'FinancialRatios.currentRatio',
+            navigationTarget: 'cfo-01',
+            _detailDynamic: '≥ 1.5 (' + i18n.getText('HOM001_25') + ')',
+            _tooltipDynamic: i18n.getText('HOM001_32') + ' ' + ratios.currentRatio.toFixed(2) + '.'
+          },
+          {
+            id: 'kpi-ccc',
+            labelKey: 'HOM001_33',
+            value: ratios.ccc + ' ' + i18n.getText('HOM001_24'),
+            detailKey: null,
+            trend: [48, 46, 47, 45, 46],
+            status: ratios.ccc <= 45 ? 'ok' : (ratios.ccc <= 60 ? 'warn' : 'danger'),
+            tooltipKey: null, // dynamic
+            domainField: 'FinancialRatios.ccc',
+            navigationTarget: 'cfo-01',
+            _detailDynamic: '≤ ' + i18n.getText('HOM001_25') + ' 60',
+            _tooltipDynamic: i18n.getText('HOM001_34') + ' ' + ratios.ccc + ' ' + i18n.getText('HOM001_35')
+          },
+          {
+            id: 'kpi-headroom',
+            labelKey: 'HOM001_36',
+            value: ds.covenant.headroom + '%',
+            detailKey: this._getHeadroomDetailKey(ds.covenant.headroom),
+            trend: [28, 26, 24, 23, 22],
+            status: ds.covenant.headroom >= 25 ? 'ok' : (ds.covenant.headroom >= 10 ? 'warn' : 'danger'),
+            tooltipKey: 'HOM001_40',
+            domainField: 'Covenant.headroom',
+            navigationTarget: 'cfo-02'
+          }
+        ];
+
+        const quarterlyMetrics = ds.quarterlyMetrics.map(m => ({
+          period: m.period,
+          roePercentage: m.roePercentage,
+          dsoDays: m.dsoDays,
+          cccDays: m.cccDays,
+          cashAmount: m.cashAmount,
+          isCurrent: m.period === period.id,
+          isForecast: !!m.isForecast
+        }));
+
+        return {
+          company: ds.company,
+          currentPeriod: period,
+          certification: {
+            status: 'certified',
+            certDate: '2026-09-22',
+            labelKey: 'HOM001_8',
+            labelAriaKey: 'HOM001_85'  // "Đã chốt" for ARIA
+          },
+          cashPosition: {
+            liquidityAmount: cashForPeriod,
+            currency: ds.company.currency,
+            safetyThreshold: ds.cashShortfall.safetyThreshold,
+            isSafe: isSafe
+          },
+          cashShortfall: period.id === '2026-Q3' ? ds.cashShortfall : null,
+          kpis: kpis,
+          quarterlyMetrics: quarterlyMetrics,
+          cashTrend: ds.cashTrend,
+          alerts: ds.alerts.filter(a => a.periodId === period.id || a.severity === 'INFO'),
+          shortcuts: ds.shortcuts
+        };
+      },
+
+      _getRatiosForPeriod(periodId) {
+        const period = DomainDataSource.quarterlyMetrics.find(m => m.period === periodId);
+        if (!period) return { dso: 25, dio: 30, dpo: 38, ccc: 45, currentRatio: 1.82 };
+        return {
+          dso: period.dsoDays,
+          dio: 30,
+          dpo: 38,
+          ccc: period.cccDays,
+          currentRatio: 1.82
+        };
+      },
+
+      _getHeadroomDetailKey(headroom) {
+        if (headroom >= 25) return 'HOM001_38';
+        if (headroom >= 10) return 'HOM001_37';
+        return 'HOM001_39';
+      }
+    };
+
+    // ============================================================================
+    // LAYER 4: COMPONENT FACTORY — renders domain VM to HTML
+     // All text via i18n.getText('HOM001_N')
+    // ============================================================================
+
+    const ComponentFactory = {
+      // --- Header (Domain: Company → displayName/name; Period → selector; Certification → badge; User) ---
       createHeader(vm) {
         const header = document.createElement('header');
         header.className = 'header';
         header.setAttribute('role', 'banner');
 
-        // Left: company identity
         const left = document.createElement('div');
         left.className = 'header__left';
 
         const logo = document.createElement('div');
         logo.className = 'header__logo';
-        logo.setAttribute('aria-label', vm.company.displayName + ' logo');
-        logo.textContent = vm.company.displayName;
+        logo.setAttribute('aria-label', i18n.getText('HOM001_2') + ' logo');
+        logo.textContent = i18n.getText('HOM001_2');
 
         const titleContainer = document.createElement('div');
+
         const title = document.createElement('div');
         title.className = 'header__title';
         title.textContent = vm.company.name;
+
         const meta = document.createElement('div');
         meta.className = 'header__meta';
 
         const periodLabel = document.createElement('span');
+        periodLabel.setAttribute('aria-label', i18n.getText('HOM001_4'));
         periodLabel.textContent = vm.currentPeriod.label;
+
+        const dot = document.createElement('span');
+        dot.textContent = i18n.getText('HOM001_84');
+        dot.style.margin = '0 4px';
 
         const certBadge = document.createElement('span');
         certBadge.className = 'cert-badge';
-        certBadge.setAttribute('aria-label', 'Chứng thực: ' + vm.certification.label);
-        certBadge.textContent = vm.certification.label;
+        certBadge.setAttribute('aria-label', i18n.getText('HOM001_9') + ': ' + i18n.getText('HOM001_8'));
+        certBadge.textContent = i18n.getText('HOM001_8');
 
         meta.appendChild(periodLabel);
-        meta.appendChild(document.createTextNode(' · '));
+        meta.appendChild(dot);
         meta.appendChild(certBadge);
         titleContainer.appendChild(title);
         titleContainer.appendChild(meta);
@@ -944,14 +1007,13 @@
         left.appendChild(logo);
         left.appendChild(titleContainer);
 
-        // Right: period selector + user
         const right = document.createElement('div');
         right.className = 'header__right';
 
-        // Period selector — Domain: UC-HOM-002 SelectReportingPeriod → requestDTO: periodId
+        // Period selector — Domain: UC-HOM-002 → requestDTO: periodId
         const select = document.createElement('select');
         select.className = 'period-select';
-        select.setAttribute('aria-label', 'Chọn kỳ báo cáo');
+        select.setAttribute('aria-label', i18n.getText('HOM001_5'));
         select.setAttribute('id', 'period-select');
 
         DomainDataSource.periods.forEach(p => {
@@ -963,34 +1025,28 @@
         });
 
         select.addEventListener('change', (e) => {
-          const newPeriodId = e.target.value;
-          ScreenApp.handlePeriodChange(newPeriodId, DomainDataSource.company.companyId);
+          ScreenApp.handlePeriodChange(e.target.value, DomainDataSource.company.companyId);
         });
 
-        // User button
         const userBtn = document.createElement('div');
         userBtn.className = 'user-btn';
-        userBtn.setAttribute('aria-label', 'Nguyễn Văn A — mở menu');
+        userBtn.setAttribute('aria-label', i18n.getText('HOM001_6') + ' — ' + i18n.getText('HOM001_7'));
         userBtn.setAttribute('role', 'button');
         userBtn.setAttribute('tabindex', '0');
-        userBtn.textContent = 'Nguyễn Văn A ▼';
+        userBtn.textContent = i18n.getText('HOM001_6') + ' ▼';
 
         right.appendChild(select);
         right.appendChild(userBtn);
 
         header.appendChild(left);
         header.appendChild(right);
-
         return header;
       },
 
-      // --- CTA Banner — Domain: CashShortfall → primary decision trigger ===
+      // --- CTA Banner (Domain: CashShortfall → UC-HOM-003 → CF-02) ===
       createCTABanner(vm) {
         const wrapper = document.createElement('div');
-
-        // Hidden when no shortfall
         if (!vm.cashShortfall) {
-          wrapper.className = 'cta-banner--hidden';
           wrapper.style.display = 'none';
           return wrapper;
         }
@@ -1011,30 +1067,29 @@
         const title = document.createElement('div');
         title.id = 'cta-title';
         title.className = 'cta-banner__title';
-        title.textContent = 'Quyết định ưu tiên';
+        title.textContent = i18n.getText('HOM001_10');
 
         const reason = document.createElement('div');
         reason.id = 'cta-reason';
         reason.className = 'cta-banner__reason';
 
-        // A11Y-001: color (danger) + text content (amount) — not color alone
-        const shortfallSpan = document.createElement('span');
-        shortfallSpan.style.color = 'var(--uk-app-danger)';
-        shortfallSpan.style.fontWeight = '600';
-        shortfallSpan.textContent = vm.cashShortfall.shortfallAmount.toFixed(1) + ' tỷ đ';
+        // A11Y-001: color + text content (not color alone)
+        const span = document.createElement('span');
+        span.style.color = 'var(--uk-app-danger)';
+        span.style.fontWeight = '600';
+        span.textContent = ' ' + vm.cashShortfall.shortfallAmount.toFixed(1) + ' ' + i18n.getText('HOM001_13');
 
-        reason.appendChild(document.createTextNode('Chạm ngưỡng ' + vm.cashShortfall.breachDate + ' — thiếu '));
-        reason.appendChild(shortfallSpan);
-        reason.appendChild(document.createTextNode(' trong kịch bản ' + this._scenarioLabel(vm.cashShortfall.scenario)));
+        reason.textContent = i18n.getText('HOM001_11') + ' ' + vm.cashShortfall.breachDate + ' ' + i18n.getText('HOM001_12');
+        reason.appendChild(span);
+        reason.appendChild(document.createTextNode(' ' + i18n.getText('HOM001_14') + ' ' + this._scenarioLabel(vm.cashShortfall.scenario)));
 
         content.appendChild(title);
         content.appendChild(reason);
 
-        // Button → Use Case UC-HOM-003 → CF-02
         const button = document.createElement('button');
         button.className = 'cta-button';
-        button.setAttribute('aria-label', 'Xử lý thiếu hụt tiền ' + vm.cashShortfall.breachDate + ' → CF-02');
-        button.innerHTML = 'Xử lý thiếu hụt tiền ' + vm.cashShortfall.breachDate + ' →';
+        button.setAttribute('aria-label', i18n.getText('HOM001_15') + ' ' + vm.cashShortfall.breachDate + ' → CF-02');
+        button.textContent = i18n.getText('HOM001_15') + ' ' + vm.cashShortfall.breachDate + ' ' + i18n.getText('HOM001_16');
         button.addEventListener('click', () => {
           ScreenDialogService.navigateTo('cf-02', { scenario: vm.cashShortfall.scenario });
         });
@@ -1042,27 +1097,25 @@
         wrapper.appendChild(icon);
         wrapper.appendChild(content);
         wrapper.appendChild(button);
-
         return wrapper;
       },
 
       _scenarioLabel(scenario) {
-        const map = { 'LOCKED_V1': 'Đã khóa v1', 'LOCKED_V2': 'Đã khóa v2', 'OPTIMIZED': 'Tối ưu' };
-        return map[scenario] || scenario;
+        return i18n.getText(scenario === 'LOCKED_V1' ? 'HOM001_87' :
+              scenario === 'LOCKED_V2' ? 'HOM001_88' :
+              scenario === 'OPTIMIZED' ? 'HOM001_89' : scenario);
       },
 
-      // --- KPI Strip — Domain: FinancialPosition.ratios → kpis[] ---
+      // --- KPI Strip (Domain: FinancialPosition.ratios → kpis[]) ===
       createKPIStrip(kpis) {
         const section = document.createElement('section');
         section.className = 'kpi-strip';
         section.setAttribute('role', 'region');
-        section.setAttribute('aria-label', 'Chỉ số tài chính');
+        section.setAttribute('aria-label', i18n.getText('HOM001_18'));
 
         kpis.forEach(kpi => {
-          const card = this.createKPICard(kpi);
-          section.appendChild(card);
+          section.appendChild(this.createKPICard(kpi));
         });
-
         return section;
       },
 
@@ -1071,9 +1124,8 @@
         card.className = 'kpi-card kpi-card--' + kpi.status;
         card.setAttribute('role', 'button');
         card.setAttribute('tabindex', '0');
-        card.setAttribute('aria-label', kpi.label + ': ' + kpi.value + ' — nhấn để mở ' + kpi.navigationLabel);
+        card.setAttribute('aria-label', i18n.getText(kpi.labelKey) + ': ' + kpi.value + ' — nhấn để mở');
 
-        // Click → UC-HOM-005 → NavigateToScreen
         const navHandler = () => ScreenDialogService.navigateTo(kpi.navigationTarget);
         card.addEventListener('click', navHandler);
         card.addEventListener('keydown', (e) => {
@@ -1083,15 +1135,14 @@
           }
         });
 
-        // Label — A11Y-001: label + value (color not sole signal)
         const label = document.createElement('div');
         label.className = 'kpi-card__label';
-        label.textContent = kpi.label;
+        label.textContent = i18n.getText(kpi.labelKey);
 
-        // Status indicator — A11Y-001: symbol + color
+        // A11Y-001: status symbol + color
         const statusSymbol = document.createElement('span');
         statusSymbol.setAttribute('aria-label', this._statusAriaLabel(kpi.status));
-        statusSymbol.textContent = this._statusSymbol(kpi.status);
+        statusSymbol.textContent = ' ' + this._statusSymbol(kpi.status);
 
         label.appendChild(statusSymbol);
 
@@ -1101,12 +1152,11 @@
 
         const detail = document.createElement('div');
         detail.className = 'kpi-card__detail';
-        detail.textContent = kpi.detail;
+        detail.textContent = kpi.detailKey ? i18n.getText(kpi.detailKey) : kpi._detailDynamic;
 
-        // Sparkline (mini bar chart) — Domain: trend[] data points
+        // Sparkline
         const spark = document.createElement('div');
         spark.className = 'kpi-card__spark';
-
         const maxVal = Math.max(...kpi.trend);
         kpi.trend.forEach(val => {
           const bar = document.createElement('span');
@@ -1115,72 +1165,64 @@
           spark.appendChild(bar);
         });
 
-        // Tooltip — domainField reference
+        // Tooltip
         const tooltip = document.createElement('div');
         tooltip.className = 'tooltip-text';
-        tooltip.textContent = kpi.tooltip;
+        tooltip.textContent = kpi.tooltipKey ? i18n.getText(kpi.tooltipKey) : (kpi._tooltipDynamic || '');
+        tooltip.setAttribute('aria-hidden', 'true');
 
         card.appendChild(label);
         card.appendChild(value);
         card.appendChild(detail);
         card.appendChild(spark);
         card.appendChild(tooltip);
-
         return card;
       },
 
       _statusSymbol(status) {
-        const map = { 'ok': '●', 'warn': '●', 'danger': '●', 'neutral': '●' };
-        return map[status] || '●';
+        return '●';
       },
 
       _statusAriaLabel(status) {
-        const map = { 'ok': 'trạng thái tốt', 'warn': 'cảnh báo', 'danger': 'nghiêm trọng', 'neutral': 'trạng thái trung bình' };
-        return map[status] || 'trạng thái không xác định';
+        const mapping = { 'ok': 'HOM001_41', 'warn': 'HOM001_42', 'danger': 'HOM001_43', 'neutral': 'HOM001_44' };
+        return i18n.getText(mapping[status] || 'HOM001_44');
       },
 
-      // --- Main Grid: Table + Chart (REL-007: paired, same domain object) ===
+      // --- Main Grid: Table + Chart + Alerts ===
       createMainGrid(vm) {
         const grid = document.createElement('div');
         grid.className = 'main-grid';
 
-        // Left column: mini table + chart
         const leftCol = document.createElement('div');
         leftCol.className = 'left-column';
-
-        // Mini 12M Table — Domain: QuarterlyMetricVO[]
-        leftCol.appendChild(this.createMiniTable(vm.quarterlyMetrics));
-
-        // Cash Trend Chart — Domain: CashTrendVO → portfolio/benchmark time series
+        leftCol.appendChild(this.createMiniTable(vm));
         leftCol.appendChild(this.createChartCard(vm));
 
-        // Right column: Decision Alerts (PRIMARY anchor)
         const rightCol = this.createAlertsPanel(vm.alerts);
 
         grid.appendChild(leftCol);
         grid.appendChild(rightCol);
-
         return grid;
       },
 
-      // --- Mini 12M Table — Domain: QuarterlyMetricVO[] ===
-      createMiniTable(quarterlyMetrics) {
+      // --- Mini 12M Table (Domain: QuarterlyMetricVO[]) ===
+      createMiniTable(vm) {
         const card = document.createElement('div');
         card.className = 'card';
         card.setAttribute('role', 'region');
-        card.setAttribute('aria-label', 'Bảng mẫu 12 tháng');
+        card.setAttribute('aria-label', i18n.getText('HOM001_45'));
 
         const header = document.createElement('div');
         header.className = 'card__header';
 
         const titleSpan = document.createElement('span');
-        titleSpan.textContent = 'Bảng mẫu 12 tháng (mini)';
+        titleSpan.textContent = i18n.getText('HOM001_45');
 
         const hintSpan = document.createElement('span');
         hintSpan.style.fontSize = '11px';
         hintSpan.style.color = 'var(--uk-app-text-muted)';
         hintSpan.setAttribute('aria-hidden', 'true');
-        hintSpan.textContent = 'Cột = kỳ';
+        hintSpan.textContent = i18n.getText('HOM001_46');
 
         header.appendChild(titleSpan);
         header.appendChild(hintSpan);
@@ -1188,24 +1230,34 @@
         const body = document.createElement('div');
         body.className = 'card__body';
 
-        // Caption for screen readers (A11Y-002)
-        const caption = document.createElement('caption');
-        caption.className = 'sr-only';
-        caption.textContent = 'Bảng dữ liệu tài chính 12 tháng theo kỳ';
+        // sr-only caption (A11Y-002)
+        const srCaption = document.createElement('div');
+        srCaption.className = 'sr-only';
+        srCaption.textContent = i18n.getText('HOM001_53');
 
         const table = document.createElement('table');
         table.className = 'mini-table';
+
+        const caption = document.createElement('caption');
+        caption.className = 'sr-only';
+        caption.textContent = i18n.getText('HOM001_53');
         table.appendChild(caption);
 
         const thead = document.createElement('thead');
         const headerRow = document.createElement('tr');
 
-        const headers = ['Kỳ', 'ROE (%)', 'DSO (ngày)', 'CCC (ngày)', 'Tiền (tỷ)'];
+        const headers = [
+          { key: 'HOM001_47', right: false },
+          { key: 'HOM001_48', right: true },
+          { key: 'HOM001_49', right: true },
+          { key: 'HOM001_50', right: true },
+          { key: 'HOM001_51', right: true }
+        ];
         headers.forEach(h => {
           const th = document.createElement('th');
           th.setAttribute('scope', 'col');
-          th.textContent = h;
-          if (h !== 'Kỳ') th.classList.add('cell-right');
+          th.textContent = i18n.getText(h.key);
+          if (h.right) th.classList.add('cell-right');
           headerRow.appendChild(th);
         });
 
@@ -1214,54 +1266,52 @@
 
         const tbody = document.createElement('tbody');
 
-        quarterlyMetrics.forEach(m => {
+        vm.quarterlyMetrics.forEach(m => {
           const row = document.createElement('tr');
           if (m.isCurrent) {
             row.classList.add('current-row');
             row.setAttribute('aria-current', 'true');
           }
 
-          // Click row → sync chart (UC-HOM-xxx)
           row.addEventListener('click', () => {
-            console.log('[Wireframe] Row clicked:', m.period);
-            ScreenDialogService.confirm('Đã chọn ' + m.period + '. Biểu đồ sẽ cập nhật.');
+            const selectedMsg = i18n.getText('HOM001_92') + ' ' + m.period + i18n.getText('HOM001_93');
+            ScreenDialogService.explain(selectedMsg);
           });
           row.style.cursor = 'pointer';
 
-          const cells = [m.period, m.roePercentage.toFixed(1) + '%', m.dsoDays, m.cccDays, m.cashAmount.toFixed(1)];
+          const cells = [
+            { text: m.period, className: '', isFirst: true },
+            { text: m.roePercentage.toFixed(1) + '%', className: 'positive' },
+            { text: m.dsoDays, className: '' },
+            { text: m.cccDays, className: '' },
+            { text: m.cashAmount.toFixed(1) + ' ' + i18n.getText('HOM001_91'), className: m.cashAmount > 150 ? 'positive' : 'negative' }
+          ];
+
           cells.forEach((cell, i) => {
             const td = document.createElement('td');
-            td.textContent = cell;
-
-            if (i === 0) {
-              td.style.fontWeight = '600';
-              if (m.isForecast) td.textContent += ' (dự báo)';
+            if (cell.isFirst && m.isForecast) {
+              td.textContent = m.period + ' ' + i18n.getText('HOM001_52');
+            } else {
+              td.textContent = cell.text;
             }
             if (i > 0) td.classList.add('cell-right');
-
-            // A11Y-001: color + symbol for pos/neg
-            if (i === 1) {  // ROE column
-              td.classList.add(m.roePercentage >= 12 ? 'positive' : 'negative');
-            }
-            if (i === 4) {  // Cash column
-              td.classList.add(m.cashAmount > 150 ? 'positive' : 'negative');
-            }
+            if (cell.className) td.classList.add(cell.className);
+            if (m.isCurrent && i === 0) td.style.fontWeight = 'bold';
             if (m.isCurrent) td.style.fontWeight = 'bold';
-
             row.appendChild(td);
           });
           tbody.appendChild(row);
         });
 
         table.appendChild(tbody);
+        body.appendChild(srCaption);
         body.appendChild(table);
         card.appendChild(header);
         card.appendChild(body);
-
         return card;
       },
 
-      // --- Cash Trend Chart (JS-rendered SVG) — Domain: CashTrendVO ===
+      // --- Cash Trend Chart (JS-rendered SVG) ===
       createChartCard(vm) {
         const card = document.createElement('div');
         card.className = 'card';
@@ -1270,257 +1320,165 @@
         header.className = 'card__header';
 
         const titleSpan = document.createElement('span');
-        titleSpan.textContent = 'Hi xu hướng tiền mặt (12M)';
+        titleSpan.textContent = i18n.getText('HOM001_54');
 
         const legend = document.createElement('div');
         legend.className = 'chart-header';
         const portfolioLegend = document.createElement('span');
         portfolioLegend.className = 'chart-header__item';
-        portfolioLegend.textContent = '━━ Portfolio';
+        portfolioLegend.textContent = i18n.getText('HOM001_55');
         const benchmarkLegend = document.createElement('span');
         benchmarkLegend.className = 'chart-header__item';
-        benchmarkLegend.textContent = '— — Benchmark';
-
+        benchmarkLegend.textContent = i18n.getText('HOM001_56');
         legend.appendChild(portfolioLegend);
         legend.appendChild(benchmarkLegend);
-
         header.appendChild(titleSpan);
         header.appendChild(legend);
 
         const body = document.createElement('div');
         body.className = 'card__body';
 
-        // A11Y-002: chart caption nêu câu hỏa trả lời
         const caption = document.createElement('div');
         caption.className = 'chart-caption';
-        caption.textContent = 'Câu hỏi: Portfolio tiền mặt có giữ đà tăng so với benchmark không?';
+        caption.textContent = i18n.getText('HOM001_57');
         const breachNote = document.createElement('span');
         breachNote.style.display = 'block';
         breachNote.style.marginTop = '4px';
         breachNote.style.fontSize = '11px';
-        breachNote.textContent = 'Đường đứt màu đỏ = ngày 25/08 breach (CashShortfall.breachDate → CF-02)';
+        breachNote.textContent = i18n.getText('HOM001_58');
         caption.appendChild(breachNote);
-
         body.appendChild(caption);
 
-        // Chart placeholder — rendered by JS
         const placeholder = document.createElement('div');
-        placeholder.className = 'chart-placeholder';
+        placeholder.className = 'chart-echarts';
         placeholder.setAttribute('role', 'img');
-        placeholder.setAttribute('aria-label', 'Biểu đồ xu hướng tiền mặt 4 kỳ');
+        placeholder.setAttribute('aria-label', i18n.getText('HOM001_60'));
 
-        const svg = this._renderChartSVG(vm.cashTrend, vm.cashShortfall);
-        placeholder.appendChild(svg);
-
+        this._renderChartECharts(vm.cashTrend, vm.cashShortfall, placeholder);
+        // ECharts renders directly on placeholder container
         body.appendChild(placeholder);
+
         card.appendChild(header);
         card.appendChild(body);
-
         return card;
       },
 
-      _renderChartSVG(cashTrend, cashShortfall) {
-        const svgNS = 'http://www.w3.org/2000/svg';
-        const svg = document.createElementNS(svgNS, 'svg');
-        svg.setAttribute('viewBox', '0 0 500 200');
-        svg.setAttribute('preserveAspectRatio', 'none');
-        svg.setAttribute('role', 'img');
-        svg.setAttribute('aria-label', 'Biểu đồ xu hướng tiền mặt Portfolio vs Benchmark');
+      _renderChartECharts(cashTrend, cashShortfall, container) {
+        // Domain: CashTrendVO → analytical result → ECharts visualization
+        // Uses ECharts (npm ^5.6.0) — same lib as NtsChart.vue in uk.vue codebase
+        // Lazy-loaded via CDN; falls back gracefully
 
-        // Extract data
-        const portfolio = cashTrend.portfolio;
-        const benchmark = cashTrend.benchmark;
+        const portfolioData = cashTrend.portfolio.map(p => ({ name: p.period, value: p.value }));
+        const benchmarkData = cashTrend.benchmark.map(b => ({ name: b.period, value: b.value }));
+        const breachDate = cashShortfall ? cashShortfall.breachDate : null;
 
-        // Scale: map values to SVG coordinates
-        const padding = { top: 20, right: 20, bottom: 40, left: 40 };
-        const chartWidth = 500 - padding.left - padding.right;
-        const chartHeight = 200 - padding.top - padding.bottom;
+        // ECharts option — domain-consistent with CashTrendVO
+        var option = {
+            tooltip: {
+                trigger: 'axis',
+                axisPointer: { type: 'cross', label: { backgroundColor: '#ffffff' } },
+                formatter: function(params) {
+                    var name = params[0].name;
+                    var html = '<div style="font-size:12px"><strong>' + name + '</strong><br>';
+                    params.forEach(function(p) {
+                        html += '<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:' + p.color + ';margin-right:4px"></span>' + p.seriesName + ': ' + p.value + ' ' + i18n.getText('HOM001_91') + '<br>';
+                    });
+                    html += '</div>';
+                    return html;
+                }
+            },
+            legend: {
+                data: [i18n.getText('HOM001_55'), i18n.getText('HOM001_56')],
+                top: 0,
+                textStyle: { fontSize: 11, color: '#64748b' }
+            },
+            grid: { left: '3%', right: '4%', bottom: '15%', containLabel: true },
+            xAxis: {
+                type: 'category',
+                data: portfolioData.map(function(p) { return p.name; }),
+                boundaryGap: false,
+                axisLabel: { color: '#64748b', fontSize: 10 },
+                axisLine: { show: false },
+                axisTick: { show: false }
+            },
+            yAxis: {
+                type: 'value',
+                name: i18n.getText('HOM001_91'),
+                nameTextStyle: { color: '#64748b', fontSize: 10 },
+                axisLabel: { color: '#94a3b8', fontSize: 10 },
+                splitLine: { show: true, lineStyle: { color: '#f1f5f9', type: 'dashed' } }
+            },
+            series: [
+                {
+                    name: i18n.getText('HOM001_55'),
+                    type: 'line',
+                    data: portfolioData.map(function(p) { return p.value; }),
+                    symbol: 'circle',
+                    symbolSize: 5,
+                    lineStyle: { color: '#2563eb', width: 2.5 },
+                    itemStyle: { color: '#2563eb' },
+                    areaStyle: {
+                        color: 'rgba(37,99,235,0.15)'
+                    },
+                    emphasis: { symbol: 'circle', symbolSize: 8 }
+                },
+                {
+                    name: i18n.getText('HOM001_56'),
+                    type: 'line',
+                    data: benchmarkData.map(function(b) { return b.value; }),
+                    symbol: 'circle',
+                    symbolSize: 4,
+                    lineStyle: { color: '#94a3b8', width: 2, type: 'dashed' },
+                    itemStyle: { color: '#94a3b8' }
+                }
+            ]
+        };
 
-        const allValues = [...portfolio.map(p => p.value), ...benchmark.map(b => b.value)];
-        const minVal = Math.min(...allValues) - 5;
-        const maxVal = Math.max(...allValues) + 5;
-
-        const yScale = (val) => padding.top + chartHeight - ((val - minVal) / (maxVal - minVal)) * chartHeight;
-        const xScale = (i) => padding.left + (i / (portfolio.length - 1)) * chartWidth;
-
-        // Background
-        const bg = document.createElementNS(svgNS, 'rect');
-        bg.setAttribute('x', '0');
-        bg.setAttribute('y', '0');
-        bg.setAttribute('width', '500');
-        bg.setAttribute('height', '200');
-        bg.setAttribute('fill', 'white');
-        svg.appendChild(bg);
-
-        // Grid lines
-        for (let i = 0; i <= 4; i++) {
-          const y = padding.top + (chartHeight / 4) * i;
-          const line = document.createElementNS(svgNS, 'line');
-          line.setAttribute('x1', padding.left);
-          line.setAttribute('y1', y);
-          line.setAttribute('x2', padding.left + chartWidth);
-          line.setAttribute('y2', y);
-          line.setAttribute('class', 'grid-line');
-          svg.appendChild(line);
+        // Breach marker (Domain: CashShortfall.breachDate → 25/08/2026)
+        if (breachDate) {
+            option.series[0].markLine = {
+                symbol: ['none', 'none'],
+                label: { show: false },
+                lineStyle: { color: '#dc2626', width: 1.5, type: 'dashed' },
+                data: [{
+                    name: i18n.getText('HOM001_86'),
+                    xAxis: portfolioData[2].name,
+                    label: { formatter: i18n.getText('HOM001_86'), color: '#dc2626', fontSize: 10 },
+                    lineStyle: { color: '#dc2626', width: 1.5, type: 'dashed' }
+                }]
+            };
         }
 
-        // Y-axis labels
-        for (let i = 0; i <= 4; i++) {
-          const val = maxVal - ((maxVal - minVal) / 4) * i;
-          const y = padding.top + (chartHeight / 4) * i;
-          const text = document.createElementNS(svgNS, 'text');
-          text.setAttribute('class', 'y-axis');
-          text.setAttribute('x', padding.left - 8);
-          text.setAttribute('y', y + 4);
-          text.setAttribute('text-anchor', 'end');
-          text.textContent = val.toFixed(0);
-          svg.appendChild(text);
+        try {
+            if (typeof echarts !== 'undefined' && container) {
+                var chartInstance = echarts.getInstanceByDom(container);
+                if (!chartInstance) {
+                    chartInstance = echarts.init(container, undefined, { renderer: 'svg' });
+                }
+                chartInstance.setOption(option);
+                container.setAttribute('tabindex', '0');
+                container.setAttribute('role', 'img');
+                container.setAttribute('aria-label', i18n.getText('HOM001_59'));
+                container._echartsInstance = chartInstance;
+            }
+        } catch(err) {
+            console.warn('[HOM001] ECharts init failed:', err.message);
         }
+    },
 
-        // Y-axis unit label
-        const yUnit = document.createElementNS(svgNS, 'text');
-        yUnit.setAttribute('class', 'y-axis');
-        yUnit.setAttribute('x', padding.left - 30);
-        yUnit.setAttribute('y', padding.top + chartHeight / 2);
-        yUnit.setAttribute('text-anchor', 'middle');
-        yUnit.setAttribute('transform', 'rotate(-90 ' + (padding.left - 30) + ' ' + (padding.top + chartHeight / 2) + ')');
-        yUnit.textContent = 'tỷ đ';
-        svg.appendChild(yUnit);
-
-        // X-axis labels
-        portfolio.forEach((p, i) => {
-          const x = xScale(i);
-          const text = document.createElementNS(svgNS, 'text');
-          text.setAttribute('class', 'x-axis');
-          text.setAttribute('x', x);
-          text.setAttribute('y', padding.top + chartHeight + 15);
-          text.setAttribute('text-anchor', 'middle');
-          text.textContent = p.period;
-          svg.appendChild(text);
-        });
-
-        // Benchmark line (dashed)
-        const benchPoints = benchmark.map((b, i) => xScale(i) + ',' + yScale(b.value)).join(' ');
-        const benchLine = document.createElementNS(svgNS, 'polyline');
-        benchLine.setAttribute('points', benchPoints);
-        benchLine.setAttribute('class', 'benchmark-line');
-        benchLine.setAttribute('fill', 'none');
-        benchLine.setAttribute('stroke', '#94a3b8');
-        benchLine.setAttribute('stroke-width', '2');
-        benchLine.setAttribute('stroke-dasharray', '5,5');
-        svg.appendChild(benchLine);
-
-        // Benchmark data points
-        benchmark.forEach((b, i) => {
-          const circle = document.createElementNS(svgNS, 'circle');
-          circle.setAttribute('cx', xScale(i));
-          circle.setAttribute('cy', yScale(b.value));
-          circle.setAttribute('r', '3');
-          circle.setAttribute('fill', '#94a3b8');
-          circle.setAttribute('aria-label', b.period + ': ' + b.value + ' tỷ (benchmark)');
-          svg.appendChild(circle);
-        });
-
-        // Portfolio area + line
-        // Create gradient
-        const defs = document.createElementNS(svgNS, 'defs');
-        const grad = document.createElementNS(svgNS, 'linearGradient');
-        grad.setAttribute('id', 'chartGradient');
-        grad.setAttribute('x1', '0');
-        grad.setAttribute('y1', '0');
-        grad.setAttribute('x2', '0');
-        grad.setAttribute('y2', '1');
-
-        const stop1 = document.createElementNS(svgNS, 'stop');
-        stop1.setAttribute('offset', '0%');
-        stop1.setAttribute('stop-color', '#2563eb');
-        stop1.setAttribute('stop-opacity', '0.3');
-
-        const stop2 = document.createElementNS(svgNS, 'stop');
-        stop2.setAttribute('offset', '100%');
-        stop2.setAttribute('stop-color', '#2563eb');
-        stop2.setAttribute('stop-opacity', '0');
-
-        grad.appendChild(stop1);
-        grad.appendChild(stop2);
-        defs.appendChild(grad);
-        svg.appendChild(defs);
-
-        const areaPoints = portfolio.map((p, i) => xScale(i) + ',' + yScale(p.value)).join(' ');
-        const area = document.createElementNS(svgNS, 'polygon');
-        area.setAttribute('points', areaPoints + ' ' + (padding.left + chartWidth) + ',' + (padding.top + chartHeight) + ' ' + padding.left + ',' + (padding.top + chartHeight));
-        area.setAttribute('class', 'series-area');
-        svg.appendChild(area);
-
-        const linePoints = portfolio.map((p, i) => xScale(i) + ',' + yScale(p.value)).join(' ');
-        const line = document.createElementNS(svgNS, 'polyline');
-        line.setAttribute('points', linePoints);
-        line.setAttribute('class', 'series-line');
-        line.setAttribute('fill', 'none');
-        line.setAttribute('stroke', '#2563eb');
-        svg.appendChild(line);
-
-        // Portfolio data points (interactive — hover shows tooltip)
-        portfolio.forEach((p, i) => {
-          const circle = document.createElementNS(svgNS, 'circle');
-          circle.setAttribute('cx', xScale(i));
-          circle.setAttribute('cy', yScale(p.value));
-          circle.setAttribute('r', '4');
-          circle.setAttribute('fill', '#2563eb');
-          circle.setAttribute('class', 'data-point');
-          circle.setAttribute('aria-label', p.period + ': ' + p.value + ' tỷ (portfolio)');
-          circle.setAttribute('tabindex', '0');
-          svg.appendChild(circle);
-
-          // Data label
-          const label = document.createElementNS(svgNS, 'text');
-          label.setAttribute('class', 'data-label');
-          label.setAttribute('x', xScale(i));
-          label.setAttribute('y', yScale(p.value) - 8);
-          label.setAttribute('text-anchor', 'middle');
-          label.textContent = p.value;
-          svg.appendChild(label);
-        });
-
-        // Breach date marker — Domain: CashShortfall.breachDate
-        if (cashShortfall) {
-          // Aug 25 is ~60% through Q3 (Jul 1 = day 1, Sep 30 = day 92)
-          // In a 5-point chart, breach falls between Q2 and Q3 (index ~2.6)
-          const breachX = xScale(2.6);
-
-          const marker = document.createElementNS(svgNS, 'line');
-          marker.setAttribute('class', 'breach-marker');
-          marker.setAttribute('x1', breachX);
-          marker.setAttribute('y1', padding.top);
-          marker.setAttribute('x2', breachX);
-          marker.setAttribute('y2', padding.top + chartHeight);
-          svg.appendChild(marker);
-
-          const breachLabel = document.createElementNS(svgNS, 'text');
-          breachLabel.setAttribute('class', 'breach-label');
-          breachLabel.setAttribute('x', breachX);
-          breachLabel.setAttribute('y', padding.top + 15);
-          breachLabel.setAttribute('text-anchor', 'middle');
-          breachLabel.textContent = '25/08 Breach';
-          svg.appendChild(breachLabel);
-        }
-
-        return svg;
-      },
-
-      // --- Alerts Panel — PRIMARY anchor — Domain: DecisionAlert[] ===
+      // --- Alerts Panel (PRIMARY anchor, Domain: DecisionAlert[]) ===
       createAlertsPanel(alerts) {
         const panel = document.createElement('div');
         panel.className = 'alerts-panel';
         panel.setAttribute('role', 'region');
-        panel.setAttribute('aria-label', 'Cảnh báo quyết định');
+        panel.setAttribute('aria-label', i18n.getText('HOM001_61'));
 
         if (alerts.length === 0) {
           // A11Y-004: empty state
           const empty = document.createElement('div');
           empty.className = 'empty-state';
           empty.setAttribute('role', 'status');
-          empty.setAttribute('aria-label', 'Không có cảnh báo nào cần hành động');
+          empty.setAttribute('aria-label', i18n.getText('HOM001_80'));
 
           const icon = document.createElement('div');
           icon.className = 'icon';
@@ -1528,12 +1486,12 @@
           icon.textContent = '✓';
 
           const msg = document.createElement('p');
-          msg.textContent = 'Không có cảnh báo nào cần hành động.';
+          msg.textContent = i18n.getText('HOM001_80');
 
           const hint = document.createElement('a');
           hint.href = '#';
           hint.className = 'link';
-          hint.textContent = 'Chọn kỳ khác để kiểm tra.';
+          hint.textContent = i18n.getText('HOM001_81');
 
           empty.appendChild(icon);
           empty.appendChild(msg);
@@ -1542,7 +1500,7 @@
           return panel;
         }
 
-        // Alerts ordered by severity (critical → warn → info)
+        // Severity ordering: CRITICAL → WARNING → INFO
         const sortedAlerts = alerts.slice().sort((a, b) => {
           const order = { 'CRITICAL': 0, 'WARNING': 1, 'INFO': 2 };
           return (order[a.severity] || 3) - (order[b.severity] || 3);
@@ -1551,7 +1509,6 @@
         sortedAlerts.forEach(alert => {
           panel.appendChild(this.createAlertItem(alert));
         });
-
         return panel;
       },
 
@@ -1563,10 +1520,9 @@
         if (alert.targetScreen) {
           item.setAttribute('role', 'button');
           item.setAttribute('tabindex', '0');
-          item.setAttribute('aria-label', alert.title + ' — nhấn để mở ' + alert.targetScreen);
-          item.addEventListener('click', () => {
-            ScreenDialogService.navigateTo(alert.targetScreen);
-          });
+          const ariaText = i18n.getText(alert.titleKey) + ' — ' + i18n.getText('HOM001_86');
+          item.setAttribute('aria-label', i18n.getText(alert.titleKey));
+          item.addEventListener('click', () => ScreenDialogService.navigateTo(alert.targetScreen));
           item.addEventListener('keydown', (e) => {
             if (e.key === 'Enter' || e.key === ' ') {
               e.preventDefault();
@@ -1575,7 +1531,7 @@
           });
         } else {
           item.setAttribute('role', 'status');
-          item.setAttribute('aria-label', alert.title);
+          item.setAttribute('aria-label', i18n.getText(alert.titleKey));
         }
 
         const header = document.createElement('div');
@@ -1583,64 +1539,55 @@
 
         const title = document.createElement('span');
         title.className = 'alert-title';
-        title.textContent = alert.title;
-
+        title.textContent = i18n.getText(alert.titleKey);
         header.appendChild(title);
 
-        if (alert.feedSource) {
+        if (alert.feedSourceKey) {
           const badge = document.createElement('span');
           badge.className = 'alert-badge alert-badge--feed';
-          badge.textContent = alert.feedSource;
+          badge.textContent = i18n.getText(alert.feedSourceKey);
           header.appendChild(badge);
         }
 
         const detail = document.createElement('div');
         detail.className = 'alert-detail';
-        detail.textContent = alert.detail;
+        detail.textContent = i18n.getText(alert.detailKey);
+
+        const link = document.createElement('div');
+        link.className = 'alert-link';
+        link.textContent = alert.actionLabelKey ? i18n.getText(alert.actionLabelKey) : '';
 
         item.appendChild(header);
         item.appendChild(detail);
-
-        if (alert.actionLabel && alert.targetScreen) {
-          const link = document.createElement('div');
-          link.className = 'alert-link';
-          link.textContent = alert.actionLabel;
-          item.appendChild(link);
-        }
-
+        if (alert.actionLabelKey) item.appendChild(link);
         return item;
       },
 
-      // --- Shortcuts — Domain: Navigation shortcuts → UC-HOM-006 ===
+      // --- Shortcuts (Domain: Navigation → UC-HOM-006) ===
       createShortcuts(shortcuts) {
         const wrapper = document.createElement('div');
         wrapper.className = 'shortcuts';
 
         const label = document.createElement('span');
         label.className = 'shortcuts__label';
-        label.textContent = 'Lối tắp nhanh:';
+        label.textContent = i18n.getText('HOM001_71');
 
         wrapper.appendChild(label);
-
         shortcuts.forEach(sc => {
           const btn = document.createElement('button');
           btn.className = 'shortcut-btn';
-          btn.setAttribute('aria-label', sc.targetScreen + ' — ' + sc.label);
-          btn.textContent = sc.label;
-          btn.addEventListener('click', () => {
-            ScreenDialogService.navigateTo(sc.targetScreen);
-          });
+          btn.setAttribute('aria-label', sc.targetScreen + ' — ' + i18n.getText(sc.labelKey));
+          btn.textContent = i18n.getText(sc.labelKey);
+          btn.addEventListener('click', () => ScreenDialogService.navigateTo(sc.targetScreen));
           wrapper.appendChild(btn);
         });
-
         return wrapper;
       },
 
-      // --- Loading skeleton ===
+      // --- Loading skeleton (A11Y-004: LOADING state) ===
       createLoadingSkeleton() {
         const fragment = document.createDocumentFragment();
 
-        // KPI skeleton: 6 cards
         const kpiStrip = document.createElement('div');
         kpiStrip.className = 'kpi-strip';
         kpiStrip.setAttribute('aria-hidden', 'true');
@@ -1652,22 +1599,17 @@
 
           const label = document.createElement('div');
           label.className = 'skeleton-line';
-          label.style.width = '60%';
-          label.style.height = '12px';
+          label.style.width = '60%'; label.style.height = '12px';
 
           const value = document.createElement('div');
           value.className = 'skeleton-line';
-          value.style.width = '40%';
-          value.style.height = '20px';
-          value.style.marginTop = '8px';
+          value.style.width = '40%'; value.style.height = '20px'; value.style.marginTop = '8px';
 
-          card.appendChild(label);
-          card.appendChild(value);
+          card.appendChild(label); card.appendChild(value);
           kpiStrip.appendChild(card);
         }
         fragment.appendChild(kpiStrip);
 
-        // Table + chart skeleton
         const mainGrid = document.createElement('div');
         mainGrid.className = 'main-grid';
 
@@ -1676,133 +1618,86 @@
 
         for (let i = 0; i < 2; i++) {
           const card = document.createElement('div');
-          card.className = 'card';
-          card.style.minHeight = '180px';
+          card.className = 'card'; card.style.minHeight = '180px';
 
           const header = document.createElement('div');
           header.className = 'skeleton-line';
-          header.style.width = '30%';
-          header.style.height = '16px';
-          header.style.marginBottom = '12px';
-          card.appendChild(header);
+          header.style.width = '30%'; header.style.height = '16px'; header.style.marginBottom = '12px';
 
           const body = document.createElement('div');
           body.className = 'section-skeleton';
-          card.appendChild(body);
-          // card__body wrapper
+
           const cardBody = document.createElement('div');
           cardBody.className = 'card__body';
-          cardBody.appendChild(header);
-          cardBody.appendChild(body);
-          card.innerHTML = '';
+          cardBody.appendChild(header); cardBody.appendChild(body);
           card.appendChild(cardBody);
-
           leftCol.appendChild(card);
         }
 
         const rightCol = document.createElement('div');
         rightCol.className = 'alerts-panel';
-
         for (let i = 0; i < 3; i++) {
           const alert = document.createElement('div');
-          alert.className = 'alert-item';
-          alert.style.minHeight = '80px';
+          alert.className = 'alert-item'; alert.style.minHeight = '80px';
 
           const h = document.createElement('div');
-          h.className = 'skeleton-line';
-          h.style.width = '60%';
-          h.style.height = '14px';
+          h.className = 'skeleton-line'; h.style.width = '60%'; h.style.height = '14px';
 
           const d = document.createElement('div');
-          d.className = 'skeleton-line';
-          d.style.width = '90%';
-          d.style.height = '12px';
-          d.style.marginTop = '8px';
+          d.className = 'skeleton-line'; d.style.width = '90%'; d.style.height = '12px'; d.style.marginTop = '8px';
 
-          alert.appendChild(h);
-          alert.appendChild(d);
+          alert.appendChild(h); alert.appendChild(d);
           rightCol.appendChild(alert);
         }
 
-        mainGrid.appendChild(leftCol);
-        mainGrid.appendChild(rightCol);
+        mainGrid.appendChild(leftCol); mainGrid.appendChild(rightCol);
         fragment.appendChild(mainGrid);
-
         return fragment;
       },
 
-      // --- Error state — Domain: data fetch failure ===
-      createErrorState(errorMessage) {
+      // --- Error state (A11Y-004: ERROR state) ===
+      createErrorState(message) {
         const state = document.createElement('div');
         state.className = 'error-state';
         state.setAttribute('role', 'alert');
         state.setAttribute('aria-live', 'polite');
 
         const icon = document.createElement('div');
-        icon.className = 'icon';
-        icon.setAttribute('aria-hidden', 'true');
+        icon.className = 'icon'; icon.setAttribute('aria-hidden', 'true');
         icon.textContent = '⚠';
 
         const msg = document.createElement('p');
-        msg.textContent = errorMessage || 'Không thể tải dữ liệu. Vui lòng thử lại.';
+        msg.textContent = message || i18n.getText('HOM001_82');
 
         const retryBtn = document.createElement('button');
         retryBtn.className = 'shortcut-btn';
         retryBtn.style.marginTop = '12px';
-        retryBtn.setAttribute('aria-label', 'Thử lại');
-        retryBtn.textContent = '🔄 Thử lại';
-        retryBtn.addEventListener('click', () => {
-          ScreenApp.refresh();
-        });
+        retryBtn.setAttribute('aria-label', i18n.getText('HOM001_83'));
+        retryBtn.textContent = i18n.getText('HOM001_83');
+        retryBtn.addEventListener('click', () => ScreenApp.refresh());
 
-        state.appendChild(icon);
-        state.appendChild(msg);
-        state.appendChild(retryBtn);
-
+        state.appendChild(icon); state.appendChild(msg); state.appendChild(retryBtn);
         return state;
       }
     };
 
     // ============================================================================
-    // LAYER 4: SCREEN CONTROLLER (State machine: Initial → Loading → Loaded/Error/Empty)
+    // LAYER 5: SCREEN CONTROLLER (State machine)
     // ============================================================================
 
-    /**
-     * ScreenApp — HOM-001 state machine and orchestration.
-     *
-     * States:
-     *   Initial → Loading → Loaded (renders all components from VM)
-     *              ↓
-     *              Error (renders error state + retry)
-     *
-     * Sub-states per component:
-     *   KPI cards: loading-skeleton → loaded → error
-     *   Mini table: loading-skeleton → loaded → empty → error
-     *   Chart: loading-skeleton → loaded → empty → error
-     *   Alerts: loading-skeleton → loaded → empty (no alerts) → error
-     */
     const ScreenApp = {
-      state: 'INITIAL',  // INITIAL | LOADING | LOADED | ERROR | EMPTY
+      state: 'INITIAL',
       currentPeriodId: '2026-Q3',
       currentCompanyId: 'ABC-INVEST',
 
-      /**
-       * Initialize screen — called on page load.
-       * UC-HOM-001: Xem trung tâm ra quyết định
-       */
       init() {
-        console.log('[HOM-001] Initializing screen...');
+        console.log('[HOM001] Initializing screen...');
         this.state = 'INITIAL';
         this.renderLoading();
         this.loadData();
       },
 
-      /**
-       * UC-HOM-002: SelectReportingPeriod
-       * Domain: ReportingPeriod → requestDTO: periodId
-       */
       handlePeriodChange(periodId, companyId) {
-        console.log('[HOM-001] Period changed:', periodId);
         this.currentPeriodId = periodId;
         this.currentCompanyId = companyId;
         this.state = 'LOADING';
@@ -1810,12 +1705,8 @@
         this.loadData();
       },
 
-      /**
-       * Fetch data via MockHomeDecisionService (simulates GET /api/decision-center/home)
-       */
       loadData() {
         const includeForecast = DomainDataSource.periods.find(p => p.id === this.currentPeriodId)?.isForecast || false;
-
         MockHomeDecisionService
           .fetchHomeDecisionCenter(this.currentPeriodId, this.currentCompanyId, includeForecast)
           .then(vm => {
@@ -1828,109 +1719,65 @@
           });
       },
 
-      /**
-       * Render loading skeleton (A11Y-004: LOADING state)
-       */
       renderLoading() {
         const app = document.getElementById('app');
         app.innerHTML = '';
         app.appendChild(ComponentFactory.createLoadingSkeleton());
       },
 
-      /**
-       * Render error state (A11Y-004: ERROR state)
-       */
       renderError(message) {
         const app = document.getElementById('app');
         app.innerHTML = '';
         app.appendChild(ComponentFactory.createErrorState(message));
       },
 
-      /**
-       * Render the full screen from view model.
-       * State: Loaded — all components rendered from HomeDecisionCenterResponse
-       */
       renderScreen(vm) {
         const app = document.getElementById('app');
         app.innerHTML = '';
-
-        // L0: Header (Company → displayName; Period → selector; Certification → badge; User)
         app.appendChild(ComponentFactory.createHeader(vm));
-
-        // L1: Primary CTA (CashShortfall → decision trigger → CF-02)
         app.appendChild(ComponentFactory.createCTABanner(vm));
-
-        // L2: KPI Strip (FinancialPosition.ratios → kpis[])
         app.appendChild(ComponentFactory.createKPIStrip(vm.kpis));
-
-        // L3/L4: Main Grid — Table + Chart (paired, same domain object) + Alerts (PRIMARY anchor)
         app.appendChild(ComponentFactory.createMainGrid(vm));
-
-        // L5: Navigation Hub (shortcuts → deep-link to detail screens)
         app.appendChild(ComponentFactory.createShortcuts(vm.shortcuts));
-
-        // Attach global keyboard handlers (R-ix-01: 1 Tab stop per composite)
         this.attachKeyboardHandlers();
       },
 
-      /**
-       * Refresh screen — called from error retry button
-       */
       refresh() {
         this.loadData();
       },
 
-      /**
-       * A11Y-003: Keyboard navigation for composite components
-       * R-ix-01: Arrow keys navigate within composite; Enter/Space triggers
-       * R-ix-07: All click-actions are keyboard accessible
-       */
       attachKeyboardHandlers() {
-        // KPI cards, alert items, shortcut buttons — all keyboard accessible
         document.addEventListener('keydown', (e) => {
-          // KPI cards: Enter/Space → navigate
           if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.kpi-card')) {
             e.preventDefault();
             e.target.closest('.kpi-card').click();
           }
-          // Alert items: Enter/Space → navigate (only if clickable)
           if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.alert-item[role="button"]')) {
             e.preventDefault();
             e.target.closest('.alert-item[role="button"]').click();
           }
-          // Period selector: Enter/Space → trigger change
           if (e.key === 'Enter' && e.target.matches('#period-select')) {
             e.preventDefault();
-            const event = new Event('change', { bubbles: true });
-            e.target.dispatchEvent(event);
+            e.target.dispatchEvent(new Event('change', { bubbles: true }));
           }
         });
 
-        // Tab navigation for chart data points (R-ix-01: 1 Tab stop per composite)
         document.querySelectorAll('.data-point').forEach(point => {
           point.addEventListener('keydown', (e) => {
             if (e.key === 'Enter' || e.key === ' ') {
               e.preventDefault();
               const idx = Array.from(document.querySelectorAll('.data-point')).indexOf(e.target);
               const period = DomainDataSource.cashTrend.portfolio[idx];
-              console.log('[HOM-001] Chart data point clicked:', period.period, period.value, 'tỷ');
+              console.log('[HOM001] Chart data point:', period.period, period.value);
             }
           });
         });
       }
     };
 
-    // ============================================================================
-    // LAYER 5: INITIALIZATION
-    // ============================================================================
-
-    // Initialize screen on DOM ready
-    // Production: this would be a Vue component with @Bean + getModel
-    // Wireframe: vanilla JS for standalone HTML demonstration
-    document.addEventListener('DOMContentLoaded', function() {
-      ScreenApp.init();
-    });
-
+    // Initialize
+    i18n.init();
+    document.addEventListener('DOMContentLoaded', () => ScreenApp.init());
   </script>
 </body>
 </html>

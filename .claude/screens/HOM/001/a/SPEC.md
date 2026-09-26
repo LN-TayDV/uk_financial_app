@@ -188,25 +188,48 @@ NAVIGATION HUB (L5)
 
 ## 6. Interaction & hành động
 
-| Thành phần | Trigger | Hành động | Use Case |
-|------------|---------|-----------|----------|
-| Period selector | Change | Reload all data for new period | SelectReportingPeriod |
-| Primary CTA button | Click | Navigate to CF-02 | NavigateToScreen('cf-02') |
-| KPI card | Click | Drill to relevant detail screen (per KPI) | NavigateToScreen |
-| Mini table row | Click | Highlight + sync chart | SelectQuarterlyMetric |
-| Alert item | Click | Navigate to target screen | NavigateToScreen |
-| Shortcut button | Click | Navigate to target screen | NavigateToScreen |
+| Thành phần | Trigger | Hành động | Use Case | Request DTO | Screen Item Type |
+|------------|---------|-----------|----------|-------------|------------------|
+| Period selector | Change | Reload all data for new period | UC-HOM-002 | HomeDecisionCenterRequest.periodId | **select** |
+| Primary CTA button | Click | Navigate to CF-02 | UC-HOM-003 | — | **button** |
+| KPI card | Click | Drill to relevant detail screen | UC-HOM-005 | — | KPI/card |
+| Mini table row | Click | Sync chart to period | UC-HOM-001 | — | table row |
+| Alert item | Click | Navigate to target screen | UC-HOM-004 | — | **button** |
+| Shortcut button | Click | Navigate to target screen | UC-HOM-006 | — | **button** |
+| Retry button | Click | Retry data fetch | UC-HOM-001 | — | **button** |
+| User button | Click | Open session menu | UC-HOM-001 | — | **button** |
+| Chart data point | Hover/Click | Show tooltip / log value | UC-HOM-001 | — | chart |
 
-### KPI → navigation mapping
+Xem chi tiết **screen-item traceability** tại `domain/design.md §6.1` — 30+ screen items được map đầy đủ từ Domain → DTO → Use Case → State → Interaction.
 
-| KPI | Click → Screen |
-|-----|-----------------|
-| Tiền mặt | CF-001 (Cash flow dashboard) |
-| PT quá hạn | APAR-001 (AR aging) |
-| AP 7 ngày | CF-001 (Cash flow dashboard) |
-| Current ratio | CFO-001 (ROE/Dupont) |
-| CCC | CFO-001 (Cash conversion) |
-| Headroom | CFO-02 (Covenant) |
+### Screen item type mapping
+
+| Item type | Mapped tới | Request DTO | Use Case |
+|-----------|------------|-------------|----------|
+| **select** (Period) | ReportingPeriodVO | HomeDecisionCenterRequest.periodId | UC-HOM-002 (SelectReportingPeriod) |
+| **button** (CTA) | CashShortfall | — | UC-HOM-003 (NavigateToScreen) |
+| **button** (Alert link) | DecisionAlert | — | UC-HOM-004 |
+| **button** (Shortcut) | NavigationShortcut | — | UC-HOM-006 |
+| **button** (User menu) | UserVO | — | UC-HOM-001 |
+| **button** (Retry) | — | — | UC-HOM-001 |
+| **table** | QuarterlyMetric[] projection | HomeDecisionCenterRequest.periodId | UC-HOM-001 |
+| **chart** | CashTrendVO | — | UC-HOM-001 |
+| KPI/card | FinancialRatiosVO / CashPositionVO | — | UC-HOM-005 |
+| badge/status | AlertSeverity enum / CertificationStatus | — | UC-HOM-001 |
+| loading state | — | — | state = LOADING |
+| empty state | — | — | state = LOADED, alerts = [] |
+| error state | — | — | state = ERROR |
+
+### KPI → màn hình chi tiết
+
+| KPI | Nhấn vào → Màn hình |
+|-----|---------------------|
+| Tiền mặt | CF-001 — Bảng điều khiển tiền mặt |
+| Khách chưa trả tiền | APAR-001 — Nợ phải thu quá hạn |
+| Công nợ 7 ngày tới | CF-001 — Bảng điều khiển tiền mặt |
+| Khả năng trả nợ | CFO-001 — Lợi nhuận / Chi phí |
+| Vòng quay tiền | CFO-001 — Vòng quay tiền |
+| Dòng bảo đảm vay | CFO-002 — Covenant |
 
 ## 7. Empty / loading / error
 
