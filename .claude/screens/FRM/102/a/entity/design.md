@@ -4,11 +4,11 @@
 
 ## Entity List
 
-| Entity | Type | Fields |
-|--------|------|--------|
+| Entity         | Type        | Fields    |
+|----------------|-------------|-----------|
 | `CongThucChon` | ValueObject | Công thức |
-| `KetQuaKyVong` | ValueObject | Kỳ vọng |
-| `PassFail` | ValueObject | PASS/FAIL |
+| `KetQuaKyVong` | ValueObject | Kỳ vọng   |
+| `PassFail`     | ValueObject | PASS/FAIL |
 
 ## Relationships
 

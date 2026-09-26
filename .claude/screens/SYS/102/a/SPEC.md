@@ -1,14 +1,14 @@
 # SYS-102 — Thuế suất mô hình (TNDN / VAT tham chiếu)
 
-| | |
-|--|--|
-| **Loại** | Setting |
-| **Phân hệ** | SYS |
-| **Parent** | [07-cai-dat-he-thong.md](../../07-cai-dat-he-thong.md) |
-| **Menu** | Cài đặt → Thuế suất mô hình |
-| **Persona chính** | KTT, QTV |
-| **Priority MVP** | P0 |
-| **Độ chín** | C |
+|                   |                                                        |
+|-------------------|--------------------------------------------------------|
+| **Loại**          | Setting                                                |
+| **Phân hệ**       | SYS                                                    |
+| **Parent**        | [07-cai-dat-he-thong.md](../../07-cai-dat-he-thong.md) |
+| **Menu**          | Cài đặt → Thuế suất mô hình                            |
+| **Persona chính** | KTT, QTV                                               |
+| **Priority MVP**  | P0                                                     |
+| **Độ chín**       | C                                                      |
 
 ---
 
@@ -22,10 +22,10 @@ Thuế TNDN cho mô hình WACC `(1−T)` và meta VAT tham chiếu — **không*
 
 ## 3. Điều kiện vào / Deep-link
 
-| Từ | Điều kiện | Đến tiếp |
-|----|-----------|----------|
-| Triển khai | Sau SYS-01 | SYS-102 |
-| SET-CFO-01 | Thuế readonly | SYS-102 |
+| Từ         | Điều kiện     | Đến tiếp |
+|------------|---------------|----------|
+| Triển khai | Sau SYS-01    | SYS-102  |
+| SET-CFO-01 | Thuế readonly | SYS-102  |
 
 ## 4. Bố cục (wire)
 
@@ -40,11 +40,11 @@ Thuế TNDN cho mô hình WACC `(1−T)` và meta VAT tham chiếu — **không*
 
 ## 5. Trường & control
 
-| Mã | Nhãn VN | Kiểu | BB | Nguồn / Ghi chú |
-|----|---------|------|:--:|-----------------|
-| `ThueSuatTNDN` | Thuế TNDN | % | ✓ | Mặc định 20% |
-| `PhuongPhapVAT` | PP VAT | Dropdown | | Meta only |
-| `KyKeKhaiVAT` | Kỳ kê khai VAT | Dropdown | | Tuỳ chọn |
+| Mã              | Nhãn VN        | Kiểu     | BB | Nguồn / Ghi chú |
+|-----------------|----------------|----------|:--:|-----------------|
+| `ThueSuatTNDN`  | Thuế TNDN      | %        | ✓  | Mặc định 20%    |
+| `PhuongPhapVAT` | PP VAT         | Dropdown |    | Meta only       |
+| `KyKeKhaiVAT`   | Kỳ kê khai VAT | Dropdown |    | Tuỳ chọn        |
 
 ## 6. Table · Chart · Đa kỳ
 
@@ -52,10 +52,10 @@ N/A.
 
 ## 7. Hành động
 
-| Nút | Kết quả | Quyền |
-|-----|---------|-------|
+| Nút     | Kết quả         | Quyền    |
+|---------|-----------------|----------|
 | **Lưu** | Feed SET-CFO-01 | KTT, QTV |
-| **Hủy** | Discard | |
+| **Hủy** | Discard         |          |
 
 ## 8. Quy tắc & validation
 
@@ -64,28 +64,28 @@ N/A.
 
 ## 9. API / dữ liệu
 
-| Method | Resource |
-|--------|----------|
+| Method  | Resource                  |
+|---------|---------------------------|
 | GET/PUT | `/settings/sys/tax-model` |
 
 ## 10. Empty / Error / Stale
 
-| State | Copy VN |
-|-------|---------|
+| State    | Copy VN          |
+|----------|------------------|
 | Mặc định | 20% nếu chưa lưu |
 
 ## 11. UAT tối thiểu
 
-| ID | Given | When | Then |
-|----|-------|------|------|
-| UAT-SETSYS02-01 | TNDN 20% | SET-CFO-01 WACC | Rd sau thuế đúng |
-| UAT-SETSYS02-02 | Đổi T 15% | Lưu | WACC recalc |
+| ID              | Given     | When            | Then             |
+|-----------------|-----------|-----------------|------------------|
+| UAT-SETSYS02-01 | TNDN 20%  | SET-CFO-01 WACC | Rd sau thuế đúng |
+| UAT-SETSYS02-02 | Đổi T 15% | Lưu             | WACC recalc      |
 
 ## 12. Cần bổ sung? (review)
 
-| # | Thiếu | Mức | Đề xuất |
-|---|-------|:---:|---------|
-| 1 | **Form layout** | P0 | §4 invented |
+| # | Thiếu           | Mức | Đề xuất     |
+|---|-----------------|:---:|-------------|
+| 1 | **Form layout** | P0  | §4 invented |
 
 ## 13. Liên kết
 

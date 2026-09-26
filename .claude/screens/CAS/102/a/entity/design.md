@@ -4,11 +4,11 @@
 
 ## Entity List
 
-| Entity | Type | Fields |
-|--------|------|--------|
-| `TenKichBan` | ValueObject | Tên kịch bản |
+| Entity                | Type        | Fields            |
+|-----------------------|-------------|-------------------|
+| `TenKichBan`          | ValueObject | Tên kịch bản      |
 | `NguongTienMatAnToan` | ValueObject | Ngưỡng TM an toàn |
-| `MacDinh` | ValueObject | Mặc định |
+| `MacDinh`             | ValueObject | Mặc định          |
 
 ## Relationships
 

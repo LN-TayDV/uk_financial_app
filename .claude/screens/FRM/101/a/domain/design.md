@@ -4,14 +4,14 @@
 
 ## Ubiquitous Language
 
-| Term | Definition |
-|-----|------------|
-| `MaBien` | Mã biến |
-| `TenBien` | Tên hiển thị |
-| `KieuDuLieu` | Kiểu |
-| `NguonDuLieu` | Nguồn |
+| Term           | Definition    |
+|----------------|---------------|
+| `MaBien`       | Mã biến       |
+| `TenBien`      | Tên hiển thị  |
+| `KieuDuLieu`   | Kiểu          |
+| `NguonDuLieu`  | Nguồn         |
 | `DuongDanBCTC` | Chỉ tiêu BCTC |
-| `MoTa` | Mô tả |
+| `MoTa`         | Mô tả         |
 
 ## Business Rules
 

@@ -4,12 +4,12 @@
 
 ## Ubiquitous Language
 
-| Term | Definition |
-|-----|------------|
-| `MaTranQuyen` | Ma trận |
-| `QuyenXem` | Xem |
-| `QuyenCauHinh` | Cấu hình |
-| `VaiTro` | Vai trò |
+| Term           | Definition |
+|----------------|------------|
+| `MaTranQuyen`  | Ma trận    |
+| `QuyenXem`     | Xem        |
+| `QuyenCauHinh` | Cấu hình   |
+| `VaiTro`       | Vai trò    |
 
 ## Business Rules
 

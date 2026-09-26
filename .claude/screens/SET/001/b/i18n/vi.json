@@ -1,35 +1,35 @@
 {
-  "screenId": "SET-001b",
-  "screenName": "Hồ sơ",
-  "fields": {
-    "fullName": "Họ tên",
-    "email": "Email",
-    "phone": "Số điện thoại",
-    "dateOfBirth": "Ngày sinh",
-    "address": "Địa chỉ",
-    "avatar": "Ảnh đại diện",
-    "joinDate": "Ngày tham gia",
-    "status": "Trạng thái"
-  },
-  "messages": {
-    "changeAvatar": "Thay đổi ảnh",
-    "removeAvatar": "Xóa ảnh",
-    "save": "Lưu thay đổi",
-    "cancel": "Hủy",
-    "loading": "Đang tải...",
-    "error": "Đã xảy ra lỗi",
-    "success": "Cập nhật thành công"
-  },
-  "sections": {
-    "personalInfo": "Thông tin cá nhân",
-    "address": "Địa chỉ",
-    "accountInfo": "Thông tin tài khoản"
-  },
-  "ENUM": {
-    "USER_STATUS": {
-      "ACTIVE": "Hoạt động",
-      "SUSPENDED": "Bị khóa",
-      "DELETED": "Đã xóa"
+    "screenId": "SET-001b",
+    "screenName": "Hồ sơ",
+    "fields": {
+        "fullName": "Họ tên",
+        "email": "Email",
+        "phone": "Số điện thoại",
+        "dateOfBirth": "Ngày sinh",
+        "address": "Địa chỉ",
+        "avatar": "Ảnh đại diện",
+        "joinDate": "Ngày tham gia",
+        "status": "Trạng thái"
+    },
+    "messages": {
+        "changeAvatar": "Thay đổi ảnh",
+        "removeAvatar": "Xóa ảnh",
+        "save": "Lưu thay đổi",
+        "cancel": "Hủy",
+        "loading": "Đang tải...",
+        "error": "Đã xảy ra lỗi",
+        "success": "Cập nhật thành công"
+    },
+    "sections": {
+        "personalInfo": "Thông tin cá nhân",
+        "address": "Địa chỉ",
+        "accountInfo": "Thông tin tài khoản"
+    },
+    "ENUM": {
+        "USER_STATUS": {
+            "ACTIVE": "Hoạt động",
+            "SUSPENDED": "Bị khóa",
+            "DELETED": "Đã xóa"
+        }
     }
-  }
 }

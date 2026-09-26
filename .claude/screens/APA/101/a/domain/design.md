@@ -4,11 +4,11 @@
 
 ## Ubiquitous Language
 
-| Term | Definition |
-|-----|------------|
-| `LoaiDoiTac` | KH / NCC |
-| `HanMucTinDung` | Hạn mức |
-| `SoNgayChoNo` | Số ngày nợ |
+| Term            | Definition |
+|-----------------|------------|
+| `LoaiDoiTac`    | KH / NCC   |
+| `HanMucTinDung` | Hạn mức    |
+| `SoNgayChoNo`   | Số ngày nợ |
 
 ## Business Rules
 

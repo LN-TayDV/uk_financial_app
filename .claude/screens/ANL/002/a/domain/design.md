@@ -4,13 +4,13 @@
 
 ## Ubiquitous Language
 
-| Term | Definition |
-|-----|------------|
+| Term              | Definition                                |
+|-------------------|-------------------------------------------|
 | Target Allocation | Tỷ trọng mục tiêu theo sector/asset class |
-| Actual Allocation | Tỷ trọng thực tế hiện tại |
-| Drift | Chênh lệch giữa actual và target |
-| Rebalance | Tái cân bằng danh mục |
-| Threshold | Ngưỡng chênh lệch cho phép |
+| Actual Allocation | Tỷ trọng thực tế hiện tại                 |
+| Drift             | Chênh lệch giữa actual và target          |
+| Rebalance         | Tái cân bằng danh mục                     |
+| Threshold         | Ngưỡng chênh lệch cho phép                |
 
 ---
 
@@ -182,8 +182,8 @@ interface TargetAllocationUpdated {
    ```
    drift = actual_percent - target_percent
    ```
-   - Positive drift → overweight → SELL
-   - Negative drift → underweight → BUY
+    - Positive drift → overweight → SELL
+    - Negative drift → underweight → BUY
 
 2. **Trade Decision**
    ```
@@ -203,13 +203,13 @@ interface TargetAllocationUpdated {
    ```
 
 5. **Execution Options**
-   - ALL_AT_ONCE: Execute all trades immediately
-   - GRADUAL: Spread trades over time to minimize impact
+    - ALL_AT_ONCE: Execute all trades immediately
+    - GRADUAL: Spread trades over time to minimize impact
 
 6. **Constraints**
-   - Min trade value: 100.000 VND
-   - Max single trade: No limit
-   - Threshold range: 1-20%
+    - Min trade value: 100.000 VND
+    - Max single trade: No limit
+    - Threshold range: 1-20%
 
 ---
 

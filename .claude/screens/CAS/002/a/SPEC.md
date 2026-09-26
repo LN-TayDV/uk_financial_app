@@ -1,14 +1,14 @@
 # CAS-002 — Dự báo Dòng tiền
 
-| | |
-|--|--|
-| **Loại** | Main |
-| **Phân hệ** | CF |
-| **Parent** | [01-phan-he-dong-tien.md](../../01-phan-he-dong-tien.md) |
-| **Menu** | Dòng tiền → Dự báo |
-| **Persona chính** | CFO, KTT |
-| **Priority MVP** | P0 |
-| **Độ chín** | A |
+|                   |                                                          |
+|-------------------|----------------------------------------------------------|
+| **Loại**          | Main                                                     |
+| **Phân hệ**       | CF                                                       |
+| **Parent**        | [01-phan-he-dong-tien.md](../../01-phan-he-dong-tien.md) |
+| **Menu**          | Dòng tiền → Dự báo                                       |
+| **Persona chính** | CFO, KTT                                                 |
+| **Priority MVP**  | P0                                                       |
+| **Độ chín**       | A                                                        |
 
 ---
 
@@ -18,16 +18,17 @@ Dự phóng tiền vào/ra 13 tuần + Actual 12 tháng; **khóa phiên bản** 
 
 ## 2. User story
 
-> Là **CFO**, tôi muốn **chạy dự báo, khóa phiên bản và thấy alert trên HOME**, để **board và hub dùng cùng forecast đã khóa**.
+> Là **CFO**, tôi muốn **chạy dự báo, khóa phiên bản và thấy alert trên HOME**, để **board và hub dùng cùng forecast đã
+khóa**.
 
 ## 3. Điều kiện vào / Deep-link
 
-| Từ | Điều kiện | Đến tiếp |
-|----|-----------|----------|
+| Từ                  | Điều kiện         | Đến tiếp                    |
+|---------------------|-------------------|-----------------------------|
 | HOME CTA / alert E2 | Thiếu hụt đã khóa | CF-02 `?scenarioVersionId=` |
-| HOME | Xem dự báo tiền | CF-02 |
-| APAR-02 | Đưa vào giả định | CF-02 feed AP |
-| Deep-link | `?scenarioId=` | Load scenario |
+| HOME                | Xem dự báo tiền   | CF-02                       |
+| APAR-02             | Đưa vào giả định  | CF-02 feed AP               |
+| Deep-link           | `?scenarioId=`    | Load scenario               |
 
 ## 4. Bố cục (wire)
 
@@ -42,46 +43,46 @@ Dự phóng tiền vào/ra 13 tuần + Actual 12 tháng; **khóa phiên bản** 
 
 ## 5. Trường & control
 
-| Mã | Nhãn VN | Kiểu | BB | Nguồn / Ghi chú |
-|----|---------|------|:--:|-----------------|
-| `KyDuBao` | Kỳ dự báo | Dropdown | ✓ | 30/90/180 ngày |
-| `KichBan` | Kịch bản | Dropdown | ✓ | SET-CF-02 |
-| `SoDuDauKy` | Số dư đầu kỳ | Tiền | | CF-01 |
-| `TongThuDuKien` / `TongChiDuKien` | Tổng thu/chi DK | Tiền | | readonly |
-| `SoDuCuoiKyDuKien` | Số dư cuối DK | Tiền | | |
-| `NgayChamNguong` | Ngày chạm ngưỡng | Date | | null nếu OK |
-| `TienThieuHutToiDa` | Thiếu hụt lớn nhất | Tiền | | |
-| `NguongAnToan` | Ngưỡng an toàn | Tiền | | SET-CF-02 |
-| `ScenarioRunId` | Mã lần chạy | Hidden | | GOV §4 |
-| `Version` / `LockStatus` | Phiên bản / Khóa | Badge | | 08 §4 |
-| `PublishToHome` | Đẩy alert HOME | Flag | | true khi Đã khóa + có breach |
-| `FeedFromApAr` | Dùng lịch AR/AP | Badge | | E2 badge trên HOME |
-| `HomeAlertPayload` | Payload E2 | Object | | Xem §8.2 |
+| Mã                                | Nhãn VN            | Kiểu     | BB | Nguồn / Ghi chú              |
+|-----------------------------------|--------------------|----------|:--:|------------------------------|
+| `KyDuBao`                         | Kỳ dự báo          | Dropdown | ✓  | 30/90/180 ngày               |
+| `KichBan`                         | Kịch bản           | Dropdown | ✓  | SET-CF-02                    |
+| `SoDuDauKy`                       | Số dư đầu kỳ       | Tiền     |    | CF-01                        |
+| `TongThuDuKien` / `TongChiDuKien` | Tổng thu/chi DK    | Tiền     |    | readonly                     |
+| `SoDuCuoiKyDuKien`                | Số dư cuối DK      | Tiền     |    |                              |
+| `NgayChamNguong`                  | Ngày chạm ngưỡng   | Date     |    | null nếu OK                  |
+| `TienThieuHutToiDa`               | Thiếu hụt lớn nhất | Tiền     |    |                              |
+| `NguongAnToan`                    | Ngưỡng an toàn     | Tiền     |    | SET-CF-02                    |
+| `ScenarioRunId`                   | Mã lần chạy        | Hidden   |    | GOV §4                       |
+| `Version` / `LockStatus`          | Phiên bản / Khóa   | Badge    |    | 08 §4                        |
+| `PublishToHome`                   | Đẩy alert HOME     | Flag     |    | true khi Đã khóa + có breach |
+| `FeedFromApAr`                    | Dùng lịch AR/AP    | Badge    |    | E2 badge trên HOME           |
+| `HomeAlertPayload`                | Payload E2         | Object   |    | Xem §8.2                     |
 
 ## 6. Table · Chart · Đa kỳ
 
-| | Giá trị |
-|--|---------|
+|                       | Giá trị                                |
+|-----------------------|----------------------------------------|
 | AnalysisMode mặc định | Fwd 13W + Actual 12M cạnh (không trộn) |
-| Grain · Horizon | W · 13W + 12M actual |
-| Bảng | 13 tuần + bảng Actual 12 tháng |
-| Chart | Line closing balance + ngưỡng đỏ |
-| series_id | `cf.forecast.closing`, `cf.actual.12m` |
-| TC-01…05 | N/A forecast |
+| Grain · Horizon       | W · 13W + 12M actual                   |
+| Bảng                  | 13 tuần + bảng Actual 12 tháng         |
+| Chart                 | Line closing balance + ngưỡng đỏ       |
+| series_id             | `cf.forecast.closing`, `cf.actual.12m` |
+| TC-01…05              | N/A forecast                           |
 
 ## 7. Hành động
 
-| Nút | Kết quả | Quyền |
-|-----|---------|-------|
-| **Chạy dự báo** | Tính lại | CFO, KTT |
-| **Lưu phiên bản** | Snapshot immutable | CFO, KTT |
-| **Khóa phiên bản** | Lock + `PublishToHome` nếu breach | CFO, KTT |
-| **Mở khóa** | Ngắt alert HOME ngay | CFO, KTT |
-| **So sánh 2 phiên bản** | Overlay line | CFO |
-| **Xuất báo cáo** | PDF/Excel | CFO |
-| **Cài đặt kịch bản** | SET-CF-02 | KTT |
-| **? Explain** | UI-EXPLAIN closing | CFO |
-| Link **Xem trên HOME** | Preview alert E2 | CFO |
+| Nút                     | Kết quả                           | Quyền    |
+|-------------------------|-----------------------------------|----------|
+| **Chạy dự báo**         | Tính lại                          | CFO, KTT |
+| **Lưu phiên bản**       | Snapshot immutable                | CFO, KTT |
+| **Khóa phiên bản**      | Lock + `PublishToHome` nếu breach | CFO, KTT |
+| **Mở khóa**             | Ngắt alert HOME ngay              | CFO, KTT |
+| **So sánh 2 phiên bản** | Overlay line                      | CFO      |
+| **Xuất báo cáo**        | PDF/Excel                         | CFO      |
+| **Cài đặt kịch bản**    | SET-CF-02                         | KTT      |
+| **? Explain**           | UI-EXPLAIN closing                | CFO      |
+| Link **Xem trên HOME**  | Preview alert E2                  | CFO      |
 
 ## 8. Quy tắc & validation
 
@@ -110,39 +111,39 @@ Dự phóng tiền vào/ra 13 tuần + Actual 12 tháng; **khóa phiên bản** 
 
 ## 9. API / dữ liệu
 
-| Method | Resource |
-|--------|----------|
-| POST | `/cf/forecast/run` |
-| POST | `/cf/forecast/versions` |
-| POST | `/cf/forecast/versions/{id}/lock` |
-| POST | `/cf/forecast/versions/{id}/unlock` |
-| GET | `/cf/forecast/home-alert?periodId=` |
-| GET | `/cf/forecast/compare?a=&b=` |
+| Method | Resource                            |
+|--------|-------------------------------------|
+| POST   | `/cf/forecast/run`                  |
+| POST   | `/cf/forecast/versions`             |
+| POST   | `/cf/forecast/versions/{id}/lock`   |
+| POST   | `/cf/forecast/versions/{id}/unlock` |
+| GET    | `/cf/forecast/home-alert?periodId=` |
+| GET    | `/cf/forecast/compare?a=&b=`        |
 
 ## 10. Empty / Error / Stale
 
-| State | Copy VN |
-|-------|---------|
-| Chưa SET-CF-02 | *"Chưa có kịch bản — [Cài đặt]"* |
-| Thiếu AR/AP | *"Thiếu công nợ mở — dự báo thu/chi không đầy đủ."* |
-| Dưới ngưỡng | Banner ⚠ + ngày thiếu hụt |
+| State          | Copy VN                                             |
+|----------------|-----------------------------------------------------|
+| Chưa SET-CF-02 | *"Chưa có kịch bản — [Cài đặt]"*                    |
+| Thiếu AR/AP    | *"Thiếu công nợ mở — dự báo thu/chi không đầy đủ."* |
+| Dưới ngưỡng    | Banner ⚠ + ngày thiếu hụt                           |
 
 ## 11. UAT tối thiểu
 
-| ID | Given | When | Then |
-|----|-------|------|------|
-| UAT-CF02-01 | AR/AP+CF-01 đủ | Chạy dự báo | Bảng 13W + chart |
-| UAT-CF02-02 | Khóa scenario có breach | HOME | Alert #1 + CTA thiếu hụt |
-| UAT-CF02-03 | 2 version | So sánh | Overlay 2 line |
-| UAT-CF02-04 | ? closing tuần 8 | Explain | Lineage AR/AP |
-| UAT-CF02-05 | Breach nhưng **chưa** khóa | HOME | Không alert CF |
-| UAT-CF02-06 | Mở khóa sau khi đã phát | HOME | Alert biến mất ngay |
+| ID          | Given                      | When        | Then                     |
+|-------------|----------------------------|-------------|--------------------------|
+| UAT-CF02-01 | AR/AP+CF-01 đủ             | Chạy dự báo | Bảng 13W + chart         |
+| UAT-CF02-02 | Khóa scenario có breach    | HOME        | Alert #1 + CTA thiếu hụt |
+| UAT-CF02-03 | 2 version                  | So sánh     | Overlay 2 line           |
+| UAT-CF02-04 | ? closing tuần 8           | Explain     | Lineage AR/AP            |
+| UAT-CF02-05 | Breach nhưng **chưa** khóa | HOME        | Không alert CF           |
+| UAT-CF02-06 | Mở khóa sau khi đã phát    | HOME        | Alert biến mất ngay      |
 
 ## 12. Cần bổ sung? (review)
 
-| # | Thiếu | Mức | Đề xuất |
-|---|-------|:---:|---------|
-| 1 | Layout Actual 12M cạnh 13W chi tiết | P1 | Wire refine |
+| # | Thiếu                               | Mức | Đề xuất     |
+|---|-------------------------------------|:---:|-------------|
+| 1 | Layout Actual 12M cạnh 13W chi tiết | P1  | Wire refine |
 
 **Đã đóng E2:** Khóa → `home-alert` · Feed APAR badge · unlock cắt HOME.
 

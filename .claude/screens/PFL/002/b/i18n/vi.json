@@ -1,25 +1,25 @@
 {
-  "screenId": "PFL-002b",
-  "screenName": "Tạo/Sửa danh mục",
-  "fields": {
-    "name": "Tên danh mục",
-    "description": "Mô tả",
-    "currency": "Tiền tệ"
-  },
-  "messages": {
-    "create": "Tạo",
-    "edit": "Sửa",
-    "cancel": "Hủy",
-    "save": "Lưu",
-    "required": "Bắt buộc",
-    "validationNameRequired": "Tên danh mục là bắt buộc",
-    "apiError": "Đã xảy ra lỗi khi lưu",
-    "success": "Thành công"
-  },
-  "ENUM": {
-    "CURRENCY": {
-      "VND": "Việt Nam Đồng",
-      "USD": "US Dollar"
+    "screenId": "PFL-002b",
+    "screenName": "Tạo/Sửa danh mục",
+    "fields": {
+        "name": "Tên danh mục",
+        "description": "Mô tả",
+        "currency": "Tiền tệ"
+    },
+    "messages": {
+        "create": "Tạo",
+        "edit": "Sửa",
+        "cancel": "Hủy",
+        "save": "Lưu",
+        "required": "Bắt buộc",
+        "validationNameRequired": "Tên danh mục là bắt buộc",
+        "apiError": "Đã xảy ra lỗi khi lưu",
+        "success": "Thành công"
+    },
+    "ENUM": {
+        "CURRENCY": {
+            "VND": "Việt Nam Đồng",
+            "USD": "US Dollar"
+        }
     }
-  }
 }

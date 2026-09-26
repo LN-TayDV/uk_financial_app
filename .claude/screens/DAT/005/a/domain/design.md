@@ -4,16 +4,16 @@
 
 ## Ubiquitous Language
 
-| Term | Definition |
-|-----|------------|
-| `loanId` | Hợp đồng vay |
-| `bankName` | Ngân hàng |
-| `dueDate` | Ngày đến hạn |
-| `principal` | Gốc |
-| `interest` | Lãi |
-| `status` | Trạng thái |
-| `name` | Tên khoản chi |
-| `amount` | Số tiền |
+| Term        | Definition    |
+|-------------|---------------|
+| `loanId`    | Hợp đồng vay  |
+| `bankName`  | Ngân hàng     |
+| `dueDate`   | Ngày đến hạn  |
+| `principal` | Gốc           |
+| `interest`  | Lãi           |
+| `status`    | Trạng thái    |
+| `name`      | Tên khoản chi |
+| `amount`    | Số tiền       |
 
 ## Business Rules
 

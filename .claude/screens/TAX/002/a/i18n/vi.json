@@ -1,49 +1,49 @@
 {
-  "screenId": "TAX-002",
-  "screenName": "Báo cáo thuế",
-  "fields": {
-    "taxYear": "Năm thuế",
-    "totalIncome": "Tổng thu nhập",
-    "shortTermGains": "Lãi ngắn hạn",
-    "longTermGains": "Lãi dài hạn",
-    "totalGains": "Tổng lãi",
-    "totalLosses": "Tổng lỗ",
-    "netGainLoss": "Lãi/Lỗ ròng",
-    "totalDividends": "Tổng cổ tức",
-    "taxLiability": "Thuế phải nộp",
-    "paidTax": "Thuế đã nộp",
-    "outstandingTax": "Thuế còn phải nộp",
-    "capitalGain": "Lãi vốn",
-    "holdingPeriod": "Thời gian nắm giữ",
-    "costBasis": "Giá mua",
-    "proceeds": "Giá bán"
-  },
-  "messages": {
-    "exportPdf": "Xuất PDF",
-    "exportExcel": "Xuất Excel",
-    "generate": "Tạo báo cáo",
-    "loading": "Đang tải...",
-    "error": "Đã xảy ra lỗi",
-    "noData": "Chưa có dữ liệu"
-  },
-  "sections": {
-    "summary": "Tổng hợp",
-    "incomeSummary": "Tổng hợp thu nhập",
-    "taxLots": "Chi tiết lô chứng khoán",
-    "dividends": "Cổ tức"
-  },
-  "ENUM": {
-    "TAX_STATUS": {
-      "OPEN": "Mở",
-      "SOLD": "Đã bán",
-      "WASH_SALE": "Wash Sale",
-      "EXEMPT": "Miễn thuế"
+    "screenId": "TAX-002",
+    "screenName": "Báo cáo thuế",
+    "fields": {
+        "taxYear": "Năm thuế",
+        "totalIncome": "Tổng thu nhập",
+        "shortTermGains": "Lãi ngắn hạn",
+        "longTermGains": "Lãi dài hạn",
+        "totalGains": "Tổng lãi",
+        "totalLosses": "Tổng lỗ",
+        "netGainLoss": "Lãi/Lỗ ròng",
+        "totalDividends": "Tổng cổ tức",
+        "taxLiability": "Thuế phải nộp",
+        "paidTax": "Thuế đã nộp",
+        "outstandingTax": "Thuế còn phải nộp",
+        "capitalGain": "Lãi vốn",
+        "holdingPeriod": "Thời gian nắm giữ",
+        "costBasis": "Giá mua",
+        "proceeds": "Giá bán"
     },
-    "REPORT_STATUS": {
-      "DRAFT": "Nháp",
-      "CALCULATED": "Đã tính",
-      "SUBMITTED": "Đã nộp",
-      "APPROVED": "Đã duyệt"
+    "messages": {
+        "exportPdf": "Xuất PDF",
+        "exportExcel": "Xuất Excel",
+        "generate": "Tạo báo cáo",
+        "loading": "Đang tải...",
+        "error": "Đã xảy ra lỗi",
+        "noData": "Chưa có dữ liệu"
+    },
+    "sections": {
+        "summary": "Tổng hợp",
+        "incomeSummary": "Tổng hợp thu nhập",
+        "taxLots": "Chi tiết lô chứng khoán",
+        "dividends": "Cổ tức"
+    },
+    "ENUM": {
+        "TAX_STATUS": {
+            "OPEN": "Mở",
+            "SOLD": "Đã bán",
+            "WASH_SALE": "Wash Sale",
+            "EXEMPT": "Miễn thuế"
+        },
+        "REPORT_STATUS": {
+            "DRAFT": "Nháp",
+            "CALCULATED": "Đã tính",
+            "SUBMITTED": "Đã nộp",
+            "APPROVED": "Đã duyệt"
+        }
     }
-  }
 }

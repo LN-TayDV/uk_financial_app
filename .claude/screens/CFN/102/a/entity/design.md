@@ -4,11 +4,11 @@
 
 ## Entity List
 
-| Entity | Type | Fields |
-|--------|------|--------|
-| `TenNganHangVay` | ValueObject | Ngân hàng cho vay |
-| `ICRToiThieu` | ValueObject | ICR tối thiểu |
-| `NoTrenEBITDAToiDa` | ValueObject | Nợ/EBITDA tối đa |
+| Entity                  | Type        | Fields              |
+|-------------------------|-------------|---------------------|
+| `TenNganHangVay`        | ValueObject | Ngân hàng cho vay   |
+| `ICRToiThieu`           | ValueObject | ICR tối thiểu       |
+| `NoTrenEBITDAToiDa`     | ValueObject | Nợ/EBITDA tối đa    |
 | `HeSoThanhToanToiThieu` | ValueObject | Hệ số thanh toán TT |
 
 ## Relationships

@@ -4,13 +4,13 @@
 
 ## Ubiquitous Language
 
-| Term | Definition |
-|-----|------------|
-| User | Người dùng |
-| Profile | Thông tin cá nhân |
+| Term                  | Definition        |
+|-----------------------|-------------------|
+| User                  | Người dùng        |
+| Profile               | Thông tin cá nhân |
 | Notification Settings | Cài đặt thông báo |
-| Security Settings | Cài đặt bảo mật |
-| Session | Phiên đăng nhập |
+| Security Settings     | Cài đặt bảo mật   |
+| Session               | Phiên đăng nhập   |
 
 ---
 
@@ -184,25 +184,25 @@ interface SessionRevoked {
 ## Business Rules
 
 1. **Password Policy**
-   - Min 8 characters
-   - At least 1 uppercase letter
-   - At least 1 number
-   - Cannot reuse last 5 passwords
+    - Min 8 characters
+    - At least 1 uppercase letter
+    - At least 1 number
+    - Cannot reuse last 5 passwords
 
 2. **Two-Factor Authentication**
-   - Method: SMS or Authenticator App
-   - Required for: Password change, withdrawal
-   - SMS: 6-digit code, expires in 5 minutes
+    - Method: SMS or Authenticator App
+    - Required for: Password change, withdrawal
+    - SMS: 6-digit code, expires in 5 minutes
 
 3. **Session Management**
-   - Max 5 active sessions
-   - Session expires after 30 days of inactivity
-   - Can revoke individual sessions or all at once
+    - Max 5 active sessions
+    - Session expires after 30 days of inactivity
+    - Can revoke individual sessions or all at once
 
 4. **Avatar**
-   - Max size: 5MB
-   - Formats: JPG, PNG, GIF
-   - Auto-resize to 200x200px
+    - Max size: 5MB
+    - Formats: JPG, PNG, GIF
+    - Auto-resize to 200x200px
 
 ---
 

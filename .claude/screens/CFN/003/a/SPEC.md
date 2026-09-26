@@ -1,14 +1,14 @@
 # CFN-003 — Thẩm định Dự án Đầu tư
 
-| | |
-|--|--|
-| **Loại** | Main |
-| **Phân hệ** | CFO |
-| **Parent** | [05-phan-he-phan-tich-cfo.md](../../05-phan-he-phan-tich-cfo.md) |
-| **Menu** | Phân tích CFO → Thẩm định đầu tư |
-| **Persona chính** | CFO |
-| **Priority MVP** | P1 |
-| **Độ chín** | B |
+|                   |                                                                  |
+|-------------------|------------------------------------------------------------------|
+| **Loại**          | Main                                                             |
+| **Phân hệ**       | CFO                                                              |
+| **Parent**        | [05-phan-he-phan-tich-cfo.md](../../05-phan-he-phan-tich-cfo.md) |
+| **Menu**          | Phân tích CFO → Thẩm định đầu tư                                 |
+| **Persona chính** | CFO                                                              |
+| **Priority MVP**  | P1                                                               |
+| **Độ chín**       | B                                                                |
 
 ---
 
@@ -22,10 +22,10 @@ Tính NPV, IRR, thời gian hoàn vốn cho dự án đầu tư — lãi suất 
 
 ## 3. Điều kiện vào / Deep-link
 
-| Từ | Điều kiện | Đến tiếp |
-|----|-----------|----------|
-| Menu CFO | — | CFO-03 |
-| Thiếu WACC | Banner | SET-CFO-01 |
+| Từ         | Điều kiện | Đến tiếp   |
+|------------|-----------|------------|
+| Menu CFO   | —         | CFO-03     |
+| Thiếu WACC | Banner    | SET-CFO-01 |
 
 ## 4. Bố cục (wire)
 
@@ -41,37 +41,37 @@ Tính NPV, IRR, thời gian hoàn vốn cho dự án đầu tư — lãi suất 
 
 ## 5. Trường & control
 
-| Mã | Nhãn VN | Kiểu | BB | Nguồn / Ghi chú |
-|----|---------|------|:--:|-----------------|
-| `TenDuAn` | Tên dự án | Text | ✓ | |
-| `MoTaDuAn` | Mô tả | Textarea | | |
-| `ChiPhiDauTu` | Chi phí đầu tư ban đầu | Tiền | ✓ | CapEx |
-| `LaiSuatChietKhau` | Lãi suất chiết khấu | % | ✓ | SET-CFO-01 WACC |
-| `DongTienNamN` | Dòng tiền từng năm | Grid | ✓ | N ≥ 1 |
-| `NPV` | NPV | Tiền out | | Xanh nếu > 0 |
-| `IRR` | IRR | % out | | |
-| `ThoiGianHoanVon` | Thời gian hoàn vốn | Năm out | | |
-| `KetLuan` | Khuyến nghị | Label | | Nên / Không nên |
+| Mã                 | Nhãn VN                | Kiểu     | BB | Nguồn / Ghi chú |
+|--------------------|------------------------|----------|:--:|-----------------|
+| `TenDuAn`          | Tên dự án              | Text     | ✓  |                 |
+| `MoTaDuAn`         | Mô tả                  | Textarea |    |                 |
+| `ChiPhiDauTu`      | Chi phí đầu tư ban đầu | Tiền     | ✓  | CapEx           |
+| `LaiSuatChietKhau` | Lãi suất chiết khấu    | %        | ✓  | SET-CFO-01 WACC |
+| `DongTienNamN`     | Dòng tiền từng năm     | Grid     | ✓  | N ≥ 1           |
+| `NPV`              | NPV                    | Tiền out |    | Xanh nếu > 0    |
+| `IRR`              | IRR                    | % out    |    |                 |
+| `ThoiGianHoanVon`  | Thời gian hoàn vốn     | Năm out  |    |                 |
+| `KetLuan`          | Khuyến nghị            | Label    |    | Nên / Không nên |
 
 ## 6. Table · Chart · Đa kỳ
 
-| | Giá trị |
-|--|---------|
-| AnalysisMode mặc định | N/A — dự án đơn |
-| Grain · Horizon | Năm · N năm dự án |
-| Bảng | Grid dòng tiền theo năm |
-| Chart | Bar/line dòng tiền (P1) |
-| series_id | N/A |
-| TC-01…05 | N/A |
+|                       | Giá trị                 |
+|-----------------------|-------------------------|
+| AnalysisMode mặc định | N/A — dự án đơn         |
+| Grain · Horizon       | Năm · N năm dự án       |
+| Bảng                  | Grid dòng tiền theo năm |
+| Chart                 | Bar/line dòng tiền (P1) |
+| series_id             | N/A                     |
+| TC-01…05              | N/A                     |
 
 ## 7. Hành động
 
-| Nút | Kết quả | Quyền |
-|-----|---------|-------|
-| **Tính toán** | Tính NPV/IRR/Payback | CFO |
-| **Lưu dự án** | Persist entity | CFO |
-| **So sánh dự án** | Tab so sánh 2+ dự án | CFO |
-| **? Explain** | WACC + NPV lineage | CFO |
+| Nút               | Kết quả              | Quyền |
+|-------------------|----------------------|-------|
+| **Tính toán**     | Tính NPV/IRR/Payback | CFO   |
+| **Lưu dự án**     | Persist entity       | CFO   |
+| **So sánh dự án** | Tab so sánh 2+ dự án | CFO   |
+| **? Explain**     | WACC + NPV lineage   | CFO   |
 
 ## 8. Quy tắc & validation
 
@@ -81,33 +81,33 @@ Tính NPV, IRR, thời gian hoàn vốn cho dự án đầu tư — lãi suất 
 
 ## 9. API / dữ liệu
 
-| Method | Resource |
-|--------|----------|
-| POST | `/cfo/projects/evaluate` |
-| GET/POST | `/cfo/projects` |
-| GET | `/settings/cfo/wacc` |
+| Method   | Resource                 |
+|----------|--------------------------|
+| POST     | `/cfo/projects/evaluate` |
+| GET/POST | `/cfo/projects`          |
+| GET      | `/settings/cfo/wacc`     |
 
 ## 10. Empty / Error / Stale
 
-| State | Copy VN |
-|-------|---------|
-| Chưa WACC | *"Chưa cấu hình WACC. [Tham số WACC]"* |
+| State            | Copy VN                                       |
+|------------------|-----------------------------------------------|
+| Chưa WACC        | *"Chưa cấu hình WACC. [Tham số WACC]"*        |
 | IRR không hội tụ | *"Không tính được IRR — kiểm tra dòng tiền."* |
 
 ## 11. UAT tối thiểu
 
-| ID | Given | When | Then |
-|----|-------|------|------|
-| UAT-CFO03-01 | NPV+ dòng tiền | Tính toán | Khuyến nghị *Nên đầu tư* |
-| UAT-CFO03-02 | WACC 12%, IRR 22% | Tính | IRR > WACC xanh |
-| UAT-CFO03-03 | Lưu dự án | Reload | Giữ grid dòng tiền |
+| ID           | Given             | When      | Then                     |
+|--------------|-------------------|-----------|--------------------------|
+| UAT-CFO03-01 | NPV+ dòng tiền    | Tính toán | Khuyến nghị *Nên đầu tư* |
+| UAT-CFO03-02 | WACC 12%, IRR 22% | Tính      | IRR > WACC xanh          |
+| UAT-CFO03-03 | Lưu dự án         | Reload    | Giữ grid dòng tiền       |
 
 ## 12. Cần bổ sung? (review)
 
-| # | Thiếu | Mức | Đề xuất |
-|---|-------|:---:|---------|
-| 1 | Chart dòng tiền tích lũy | P1 | UX |
-| 2 | List dự án đã lưu (màn riêng?) | P1 | Entity list |
+| # | Thiếu                          | Mức | Đề xuất     |
+|---|--------------------------------|:---:|-------------|
+| 1 | Chart dòng tiền tích lũy       | P1  | UX          |
+| 2 | List dự án đã lưu (màn riêng?) | P1  | Entity list |
 
 ## 13. Liên kết
 

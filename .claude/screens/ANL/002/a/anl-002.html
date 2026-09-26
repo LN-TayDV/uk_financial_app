@@ -1,256 +1,465 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ANL-002 — Cân bằng danh mục</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --primary: #2563eb;
-      --primary-dark: #1d4ed8;
-      --success: #16a34a;
-      --success-bg: #dcfce7;
-      --danger: #dc2626;
-      --danger-bg: #fee2e2;
-      --warning: #d97706;
-      --warning-bg: #fef3c7;
-      --bg: #f8fafc;
-      --card-bg: #ffffff;
-      --border: #e2e8f0;
-      --text: #1e293b;
-      --text-light: #64748b;
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
-    .container { max-width: 1400px; margin: 0 auto; padding: 24px; }
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>ANL-002 — Cân bằng danh mục</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --success: #16a34a;
+            --success-bg: #dcfce7;
+            --danger: #dc2626;
+            --danger-bg: #fee2e2;
+            --warning: #d97706;
+            --warning-bg: #fef3c7;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+            --text: #1e293b;
+            --text-light: #64748b;
+        }
 
-    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
-    .header__left { display: flex; align-items: center; gap: 16px; }
-    .header__title { font-size: 24px; font-weight: 700; }
-    .select { padding: 10px 16px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; min-width: 200px; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    .btn { padding: 10px 20px; border-radius: 8px; font-weight: 500; cursor: pointer; border: none; font-size: 14px; transition: all 0.2s; }
-    .btn--primary { background: var(--primary); color: white; }
-    .btn--primary:hover { background: var(--primary-dark); }
-    .btn--outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
-    .btn--success { background: var(--success); color: white; }
-    .btn--danger { background: var(--danger); color: white; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
 
-    .kpi-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 24px; }
-    .kpi-card { background: var(--card-bg); border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); text-align: center; }
-    .kpi-card__label { font-size: 14px; color: var(--text-light); margin-bottom: 8px; }
-    .kpi-card__value { font-size: 32px; font-weight: 700; margin-bottom: 4px; }
-    .kpi-card__sub { font-size: 13px; color: var(--text-light); }
-    .kpi-card--warning .kpi-card__value { color: var(--warning); }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 24px;
+        }
 
-    .card { background: var(--card-bg); border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); overflow: hidden; margin-bottom: 24px; }
-    .card__header { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
-    .card__title { font-size: 16px; font-weight: 600; }
-    .card__body { padding: 0; }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
 
-    .data-table { width: 100%; border-collapse: collapse; }
-    .data-table th, .data-table td { text-align: left; padding: 14px 20px; border-bottom: 1px solid var(--border); }
-    .data-table th { font-size: 13px; color: var(--text-light); font-weight: 500; background: #f8fafc; }
-    .data-table td { font-size: 14px; }
-    .data-table tr:last-child td { border-bottom: none; }
+        .header__left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
 
-    .drift-bar { display: flex; align-items: center; gap: 8px; }
-    .drift-bar__track { flex: 1; height: 8px; background: var(--border); border-radius: 4px; position: relative; }
-    .drift-bar__fill { position: absolute; height: 100%; background: var(--primary); border-radius: 4px; }
-    .drift-bar__fill--over { background: var(--danger); }
-    .drift-bar__fill--under { background: var(--success); }
-    .drift-value { font-size: 13px; font-weight: 500; min-width: 40px; text-align: right; }
-    .drift-value--positive { color: var(--danger); }
-    .drift-value--negative { color: var(--success); }
+        .header__title {
+            font-size: 24px;
+            font-weight: 700;
+        }
 
-    .badge { padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 500; }
-    .badge--sell { background: var(--danger-bg); color: var(--danger); }
-    .badge--buy { background: var(--success-bg); color: var(--success); }
-    .badge--hold { background: var(--bg); color: var(--text-light); }
+        .select {
+            padding: 10px 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            min-width: 200px;
+        }
 
-    .action-bar { background: var(--card-bg); border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); display: flex; justify-content: flex-end; gap: 12px; }
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
 
-    @media (max-width: 768px) { .kpi-strip { grid-template-columns: 1fr; } .header { flex-direction: column; gap: 16px; align-items: flex-start; } }
-  </style>
+        .btn--primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn--primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn--outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .btn--success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn--danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .kpi-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .kpi-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .kpi-card__label {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 8px;
+        }
+
+        .kpi-card__value {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .kpi-card__sub {
+            font-size: 13px;
+            color: var(--text-light);
+        }
+
+        .kpi-card--warning .kpi-card__value {
+            color: var(--warning);
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+
+        .card__header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card__title {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .card__body {
+            padding: 0;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th, .data-table td {
+            text-align: left;
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .data-table th {
+            font-size: 13px;
+            color: var(--text-light);
+            font-weight: 500;
+            background: #f8fafc;
+        }
+
+        .data-table td {
+            font-size: 14px;
+        }
+
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .drift-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .drift-bar__track {
+            flex: 1;
+            height: 8px;
+            background: var(--border);
+            border-radius: 4px;
+            position: relative;
+        }
+
+        .drift-bar__fill {
+            position: absolute;
+            height: 100%;
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        .drift-bar__fill--over {
+            background: var(--danger);
+        }
+
+        .drift-bar__fill--under {
+            background: var(--success);
+        }
+
+        .drift-value {
+            font-size: 13px;
+            font-weight: 500;
+            min-width: 40px;
+            text-align: right;
+        }
+
+        .drift-value--positive {
+            color: var(--danger);
+        }
+
+        .drift-value--negative {
+            color: var(--success);
+        }
+
+        .badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .badge--sell {
+            background: var(--danger-bg);
+            color: var(--danger);
+        }
+
+        .badge--buy {
+            background: var(--success-bg);
+            color: var(--success);
+        }
+
+        .badge--hold {
+            background: var(--bg);
+            color: var(--text-light);
+        }
+
+        .action-bar {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .kpi-strip {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 16px;
+                align-items: flex-start;
+            }
+        }
+    </style>
 </head>
 <body>
-  <div class="container">
+<div class="container">
     <header class="header">
-      <div class="header__left">
-        <h1 class="header__title">Cân bằng danh mục</h1>
-        <select class="select">
-          <option>Danh mục chính</option>
-          <option>Danh mục dài hạn</option>
-        </select>
-      </div>
-      <div>
-        <button class="btn btn--outline">Cài đặt Target</button>
-      </div>
+        <div class="header__left">
+            <h1 class="header__title">Cân bằng danh mục</h1>
+            <select class="select">
+                <option>Danh mục chính</option>
+                <option>Danh mục dài hạn</option>
+            </select>
+        </div>
+        <div>
+            <button class="btn btn--outline">Cài đặt Target</button>
+        </div>
     </header>
 
     <section class="kpi-strip">
-      <div class="kpi-card">
-        <div class="kpi-card__label">Max Drift</div>
-        <div class="kpi-card__value">5%</div>
-        <div class="kpi-card__sub">Technology</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-card__label">Số trades cần thiết</div>
-        <div class="kpi-card__value">3</div>
-        <div class="kpi-card__sub">Để về target</div>
-      </div>
-      <div class="kpi-card kpi-card--warning">
-        <div class="kpi-card__label">Phí ước tính</div>
-        <div class="kpi-card__value">75.000 đ</div>
-        <div class="kpi-card__sub">3 giao dịch</div>
-      </div>
+        <div class="kpi-card">
+            <div class="kpi-card__label">Max Drift</div>
+            <div class="kpi-card__value">5%</div>
+            <div class="kpi-card__sub">Technology</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-card__label">Số trades cần thiết</div>
+            <div class="kpi-card__value">3</div>
+            <div class="kpi-card__sub">Để về target</div>
+        </div>
+        <div class="kpi-card kpi-card--warning">
+            <div class="kpi-card__label">Phí ước tính</div>
+            <div class="kpi-card__value">75.000 đ</div>
+            <div class="kpi-card__sub">3 giao dịch</div>
+        </div>
     </section>
 
     <div class="card">
-      <div class="card__header">
-        <h2 class="card__title">So sánh Allocation</h2>
-      </div>
-      <div class="card__body" style="padding: 0;">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Sector</th>
-              <th style="text-align: right;">Target</th>
-              <th style="text-align: right;">Actual</th>
-              <th>Drift</th>
-              <th style="text-align: center;">Action</th>
-              <th style="text-align: right;">Amount</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Technology</strong></td>
-              <td style="text-align: right;">30%</td>
-              <td style="text-align: right;">35%</td>
-              <td>
-                <div class="drift-bar">
-                  <div class="drift-bar__track">
-                    <div class="drift-bar__fill drift-bar__fill--over" style="left: 0; width: 35%;"></div>
-                    <div class="drift-bar__fill" style="left: 0; width: 30%; background: var(--text-light); opacity: 0.3;"></div>
-                  </div>
-                  <span class="drift-value drift-value--positive">+5%</span>
-                </div>
-              </td>
-              <td style="text-align: center;"><span class="badge badge--sell">Sell</span></td>
-              <td style="text-align: right; font-weight: 500;">-2.500.000 đ</td>
-            </tr>
-            <tr>
-              <td><strong>Finance</strong></td>
-              <td style="text-align: right;">20%</td>
-              <td style="text-align: right;">15%</td>
-              <td>
-                <div class="drift-bar">
-                  <div class="drift-bar__track">
-                    <div class="drift-bar__fill drift-bar__fill--under" style="left: 0; width: 15%;"></div>
-                    <div class="drift-bar__fill" style="left: 0; width: 20%; background: var(--text-light); opacity: 0.3;"></div>
-                  </div>
-                  <span class="drift-value drift-value--negative">-5%</span>
-                </div>
-              </td>
-              <td style="text-align: center;"><span class="badge badge--buy">Buy</span></td>
-              <td style="text-align: right; font-weight: 500;">+2.500.000 đ</td>
-            </tr>
-            <tr>
-              <td><strong>Healthcare</strong></td>
-              <td style="text-align: right;">15%</td>
-              <td style="text-align: right;">16%</td>
-              <td>
-                <div class="drift-bar">
-                  <div class="drift-bar__track">
-                    <div class="drift-bar__fill drift-bar__fill--over" style="left: 0; width: 16%;"></div>
-                    <div class="drift-bar__fill" style="left: 0; width: 15%; background: var(--text-light); opacity: 0.3;"></div>
-                  </div>
-                  <span class="drift-value drift-value--positive">+1%</span>
-                </div>
-              </td>
-              <td style="text-align: center;"><span class="badge badge--hold">Hold</span></td>
-              <td style="text-align: right; font-weight: 500;">-</td>
-            </tr>
-            <tr>
-              <td><strong>Consumer</strong></td>
-              <td style="text-align: right;">20%</td>
-              <td style="text-align: right;">19%</td>
-              <td>
-                <div class="drift-bar">
-                  <div class="drift-bar__track">
-                    <div class="drift-bar__fill drift-bar__fill--under" style="left: 0; width: 19%;"></div>
-                    <div class="drift-bar__fill" style="left: 0; width: 20%; background: var(--text-light); opacity: 0.3;"></div>
-                  </div>
-                  <span class="drift-value drift-value--negative">-1%</span>
-                </div>
-              </td>
-              <td style="text-align: center;"><span class="badge badge--hold">Hold</span></td>
-              <td style="text-align: right; font-weight: 500;">-</td>
-            </tr>
-            <tr>
-              <td><strong>Energy</strong></td>
-              <td style="text-align: right;">15%</td>
-              <td style="text-align: right;">15%</td>
-              <td>
-                <div class="drift-bar">
-                  <div class="drift-bar__track">
-                    <div class="drift-bar__fill" style="left: 0; width: 15%; background: var(--text-light); opacity: 0.3;"></div>
-                  </div>
-                  <span class="drift-value">0%</span>
-                </div>
-              </td>
-              <td style="text-align: center;"><span class="badge badge--hold">Hold</span></td>
-              <td style="text-align: right; font-weight: 500;">-</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+        <div class="card__header">
+            <h2 class="card__title">So sánh Allocation</h2>
+        </div>
+        <div class="card__body" style="padding: 0;">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>Sector</th>
+                    <th style="text-align: right;">Target</th>
+                    <th style="text-align: right;">Actual</th>
+                    <th>Drift</th>
+                    <th style="text-align: center;">Action</th>
+                    <th style="text-align: right;">Amount</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td><strong>Technology</strong></td>
+                    <td style="text-align: right;">30%</td>
+                    <td style="text-align: right;">35%</td>
+                    <td>
+                        <div class="drift-bar">
+                            <div class="drift-bar__track">
+                                <div class="drift-bar__fill drift-bar__fill--over" style="left: 0; width: 35%;"></div>
+                                <div class="drift-bar__fill"
+                                     style="left: 0; width: 30%; background: var(--text-light); opacity: 0.3;"></div>
+                            </div>
+                            <span class="drift-value drift-value--positive">+5%</span>
+                        </div>
+                    </td>
+                    <td style="text-align: center;"><span class="badge badge--sell">Sell</span></td>
+                    <td style="text-align: right; font-weight: 500;">-2.500.000 đ</td>
+                </tr>
+                <tr>
+                    <td><strong>Finance</strong></td>
+                    <td style="text-align: right;">20%</td>
+                    <td style="text-align: right;">15%</td>
+                    <td>
+                        <div class="drift-bar">
+                            <div class="drift-bar__track">
+                                <div class="drift-bar__fill drift-bar__fill--under" style="left: 0; width: 15%;"></div>
+                                <div class="drift-bar__fill"
+                                     style="left: 0; width: 20%; background: var(--text-light); opacity: 0.3;"></div>
+                            </div>
+                            <span class="drift-value drift-value--negative">-5%</span>
+                        </div>
+                    </td>
+                    <td style="text-align: center;"><span class="badge badge--buy">Buy</span></td>
+                    <td style="text-align: right; font-weight: 500;">+2.500.000 đ</td>
+                </tr>
+                <tr>
+                    <td><strong>Healthcare</strong></td>
+                    <td style="text-align: right;">15%</td>
+                    <td style="text-align: right;">16%</td>
+                    <td>
+                        <div class="drift-bar">
+                            <div class="drift-bar__track">
+                                <div class="drift-bar__fill drift-bar__fill--over" style="left: 0; width: 16%;"></div>
+                                <div class="drift-bar__fill"
+                                     style="left: 0; width: 15%; background: var(--text-light); opacity: 0.3;"></div>
+                            </div>
+                            <span class="drift-value drift-value--positive">+1%</span>
+                        </div>
+                    </td>
+                    <td style="text-align: center;"><span class="badge badge--hold">Hold</span></td>
+                    <td style="text-align: right; font-weight: 500;">-</td>
+                </tr>
+                <tr>
+                    <td><strong>Consumer</strong></td>
+                    <td style="text-align: right;">20%</td>
+                    <td style="text-align: right;">19%</td>
+                    <td>
+                        <div class="drift-bar">
+                            <div class="drift-bar__track">
+                                <div class="drift-bar__fill drift-bar__fill--under" style="left: 0; width: 19%;"></div>
+                                <div class="drift-bar__fill"
+                                     style="left: 0; width: 20%; background: var(--text-light); opacity: 0.3;"></div>
+                            </div>
+                            <span class="drift-value drift-value--negative">-1%</span>
+                        </div>
+                    </td>
+                    <td style="text-align: center;"><span class="badge badge--hold">Hold</span></td>
+                    <td style="text-align: right; font-weight: 500;">-</td>
+                </tr>
+                <tr>
+                    <td><strong>Energy</strong></td>
+                    <td style="text-align: right;">15%</td>
+                    <td style="text-align: right;">15%</td>
+                    <td>
+                        <div class="drift-bar">
+                            <div class="drift-bar__track">
+                                <div class="drift-bar__fill"
+                                     style="left: 0; width: 15%; background: var(--text-light); opacity: 0.3;"></div>
+                            </div>
+                            <span class="drift-value">0%</span>
+                        </div>
+                    </td>
+                    <td style="text-align: center;"><span class="badge badge--hold">Hold</span></td>
+                    <td style="text-align: right; font-weight: 500;">-</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 
     <div class="card">
-      <div class="card__header">
-        <h2 class="card__title">Trades đề xuất</h2>
-      </div>
-      <div class="card__body" style="padding: 0;">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Mã</th>
-              <th>Sector</th>
-              <th style="text-align: center;">Hành động</th>
-              <th style="text-align: right;">Số lượng</th>
-              <th style="text-align: right;">Giá</th>
-              <th style="text-align: right;">Giá trị</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong style="color: var(--primary);">TECH</strong></td>
-              <td>Technology</td>
-              <td style="text-align: center;"><span class="badge badge--sell">Sell</span></td>
-              <td style="text-align: right;">50</td>
-              <td style="text-align: right;">100.000 đ</td>
-              <td style="text-align: right; font-weight: 500;">5.000.000 đ</td>
-            </tr>
-            <tr>
-              <td><strong style="color: var(--primary);">FINA</strong></td>
-              <td>Finance</td>
-              <td style="text-align: center;"><span class="badge badge--buy">Buy</span></td>
-              <td style="text-align: right;">100</td>
-              <td style="text-align: right;">25.000 đ</td>
-              <td style="text-align: right; font-weight: 500;">2.500.000 đ</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+        <div class="card__header">
+            <h2 class="card__title">Trades đề xuất</h2>
+        </div>
+        <div class="card__body" style="padding: 0;">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>Mã</th>
+                    <th>Sector</th>
+                    <th style="text-align: center;">Hành động</th>
+                    <th style="text-align: right;">Số lượng</th>
+                    <th style="text-align: right;">Giá</th>
+                    <th style="text-align: right;">Giá trị</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td><strong style="color: var(--primary);">TECH</strong></td>
+                    <td>Technology</td>
+                    <td style="text-align: center;"><span class="badge badge--sell">Sell</span></td>
+                    <td style="text-align: right;">50</td>
+                    <td style="text-align: right;">100.000 đ</td>
+                    <td style="text-align: right; font-weight: 500;">5.000.000 đ</td>
+                </tr>
+                <tr>
+                    <td><strong style="color: var(--primary);">FINA</strong></td>
+                    <td>Finance</td>
+                    <td style="text-align: center;"><span class="badge badge--buy">Buy</span></td>
+                    <td style="text-align: right;">100</td>
+                    <td style="text-align: right;">25.000 đ</td>
+                    <td style="text-align: right; font-weight: 500;">2.500.000 đ</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 
     <div class="action-bar">
-      <button class="btn btn--outline">Hủy</button>
-      <button class="btn btn--primary">Cập nhật Target</button>
-      <button class="btn btn--success">Thực hiện Rebalance</button>
+        <button class="btn btn--outline">Hủy</button>
+        <button class="btn btn--primary">Cập nhật Target</button>
+        <button class="btn btn--success">Thực hiện Rebalance</button>
     </div>
-  </div>
+</div>
 </body>
 </html>

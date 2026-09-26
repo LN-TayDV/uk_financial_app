@@ -4,12 +4,12 @@
 
 ## Entity List
 
-| Entity | Type | Fields |
-|--------|------|--------|
-| `NgonNgu` | ValueObject | Ngôn ngữ |
-| `DinhDangNgay` | ValueObject | Định dạng ngày |
-| `DinhDangTien` | ValueObject | Định dạng tiền |
-| `DonViTienMacDinh` | ValueObject | Đơn vị tiền |
+| Entity             | Type        | Fields         |
+|--------------------|-------------|----------------|
+| `NgonNgu`          | ValueObject | Ngôn ngữ       |
+| `DinhDangNgay`     | ValueObject | Định dạng ngày |
+| `DinhDangTien`     | ValueObject | Định dạng tiền |
+| `DonViTienMacDinh` | ValueObject | Đơn vị tiền    |
 
 ## Relationships
 

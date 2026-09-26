@@ -4,9 +4,9 @@
 
 ## Entity List
 
-| Entity | Type | Fields |
-|--------|------|--------|
-| `LinkSetCf01` | ValueObject | Cấu hình chi tiết |
+| Entity                   | Type        | Fields            |
+|--------------------------|-------------|-------------------|
+| `LinkSetCf01`            | ValueObject | Cấu hình chi tiết |
 | `TaiKhoanHienThiMacDinh` | ValueObject | TK mặc định CF-01 |
 
 ## Relationships

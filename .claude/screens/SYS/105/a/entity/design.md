@@ -4,11 +4,11 @@
 
 ## Entity List
 
-| Entity | Type | Fields |
-|--------|------|--------|
-| `KyHienTai` | ValueObject | Kỳ đang xem |
+| Entity              | Type        | Fields        |
+|---------------------|-------------|---------------|
+| `KyHienTai`         | ValueObject | Kỳ đang xem   |
 | `TrangThaiDuLieuKy` | ValueObject | Trạng thái DL |
-| `HanNopBCTCNam` | ValueObject | Nhắc lịch nộp |
+| `HanNopBCTCNam`     | ValueObject | Nhắc lịch nộp |
 
 ## Relationships
 

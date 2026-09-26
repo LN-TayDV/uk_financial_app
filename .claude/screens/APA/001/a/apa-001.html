@@ -1,228 +1,441 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>APA-001 — Phải thu & Tuổi nợ</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --primary: #2563eb;
-      --success: #16a34a;
-      --success-bg: #dcfce7;
-      --danger: #dc2626;
-      --danger-bg: #fee2e2;
-      --warning: #d97706;
-      --warning-bg: #fef3c7;
-      --bg: #f8fafc;
-      --card-bg: #ffffff;
-      --border: #e2e8f0;
-      --text: #1e293b;
-      --text-light: #64748b;
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
-    .container { max-width: 1400px; margin: 0 auto; padding: 24px; }
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>APA-001 — Phải thu & Tuổi nợ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --success: #16a34a;
+            --success-bg: #dcfce7;
+            --danger: #dc2626;
+            --danger-bg: #fee2e2;
+            --warning: #d97706;
+            --warning-bg: #fef3c7;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+            --text: #1e293b;
+            --text-light: #64748b;
+        }
 
-    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
-    .header__title { font-size: 24px; font-weight: 700; }
-    .header__filters { display: flex; gap: 12px; align-items: center; }
-    .header__actions { display: flex; gap: 12px; }
-    .input { padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; }
-    .select { padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    .btn { padding: 8px 16px; border-radius: 6px; font-weight: 500; cursor: pointer; border: none; font-size: 14px; }
-    .btn--primary { background: var(--primary); color: white; }
-    .btn--outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
-    .btn--sm { padding: 4px 8px; font-size: 13px; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
 
-    .kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
-    .kpi-card { background: var(--card-bg); border-radius: 10px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
-    .kpi-card__label { font-size: 13px; color: var(--text-light); margin-bottom: 6px; }
-    .kpi-card__value { font-size: 24px; font-weight: 700; }
-    .kpi-card__value--danger { color: var(--danger); }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 24px;
+        }
 
-    .chips { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
-    .chip { padding: 6px 12px; border-radius: 20px; font-size: 13px; cursor: pointer; border: 1px solid var(--border); background: white; }
-    .chip.active { background: var(--primary); color: white; border-color: var(--primary); }
-    .chip.danger { border-color: var(--danger); color: var(--danger); }
-    .chip.danger.active { background: var(--danger); color: white; }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
 
-    .card { background: var(--card-bg); border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); overflow: hidden; margin-bottom: 20px; }
-    .card__header { padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
-    .card__title { font-size: 15px; font-weight: 600; }
-    .card__body { padding: 0; }
+        .header__title {
+            font-size: 24px;
+            font-weight: 700;
+        }
 
-    .data-table { width: 100%; border-collapse: collapse; }
-    .data-table th, .data-table td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--border); }
-    .data-table th { font-size: 12px; color: var(--text-light); font-weight: 500; background: #f8fafc; text-transform: uppercase; }
-    .data-table td { font-size: 14px; }
-    .data-table tr:last-child td { border-bottom: none; }
-    .data-table tr.danger { background: var(--danger-bg); }
-    .data-table tr.danger td { color: var(--danger); }
+        .header__filters {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
 
-    .badge { padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 500; }
-    .badge--current { background: var(--success-bg); color: var(--success); }
-    .badge--warning { background: var(--warning-bg); color: var(--warning); }
-    .badge--danger { background: var(--danger-bg); color: var(--danger); }
+        .header__actions {
+            display: flex;
+            gap: 12px;
+        }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-    .chart-placeholder { height: 250px; background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); display: flex; align-items: center; justify-content: center; color: var(--text-light); font-size: 14px; border-radius: 8px; margin: 16px; }
+        .input {
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 14px;
+        }
 
-    @media (max-width: 1024px) { .kpi-strip { grid-template-columns: repeat(2, 1fr); } .grid-2 { grid-template-columns: 1fr; } }
-    @media (max-width: 640px) { .kpi-strip { grid-template-columns: 1fr; } .header { flex-direction: column; gap: 16px; align-items: flex-start; } }
-  </style>
+        .select {
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            font-size: 14px;
+        }
+
+        .btn--primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn--outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .btn--sm {
+            padding: 4px 8px;
+            font-size: 13px;
+        }
+
+        .kpi-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .kpi-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 16px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .kpi-card__label {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-bottom: 6px;
+        }
+
+        .kpi-card__value {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .kpi-card__value--danger {
+            color: var(--danger);
+        }
+
+        .chips {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .chip {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            background: white;
+        }
+
+        .chip.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .chip.danger {
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        .chip.danger.active {
+            background: var(--danger);
+            color: white;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .card__header {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card__title {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .card__body {
+            padding: 0;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th, .data-table td {
+            text-align: left;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .data-table th {
+            font-size: 12px;
+            color: var(--text-light);
+            font-weight: 500;
+            background: #f8fafc;
+            text-transform: uppercase;
+        }
+
+        .data-table td {
+            font-size: 14px;
+        }
+
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .data-table tr.danger {
+            background: var(--danger-bg);
+        }
+
+        .data-table tr.danger td {
+            color: var(--danger);
+        }
+
+        .badge {
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .badge--current {
+            background: var(--success-bg);
+            color: var(--success);
+        }
+
+        .badge--warning {
+            background: var(--warning-bg);
+            color: var(--warning);
+        }
+
+        .badge--danger {
+            background: var(--danger-bg);
+            color: var(--danger);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .chart-placeholder {
+            height: 250px;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            font-size: 14px;
+            border-radius: 8px;
+            margin: 16px;
+        }
+
+        @media (max-width: 1024px) {
+            .kpi-strip {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .kpi-strip {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 16px;
+                align-items: flex-start;
+            }
+        }
+    </style>
 </head>
 <body>
-  <div class="container">
+<div class="container">
     <header class="header">
-      <h1 class="header__title">Phải thu & Tuổi nợ</h1>
-      <div class="header__filters">
-        <span style="font-size: 13px; color: var(--text-light);">asOf:</span>
-        <input type="date" class="input" value="2026-06-30">
-        <select class="select">
-          <option>24 tháng</option>
-          <option>12 tháng</option>
-          <option>6 tháng</option>
-        </select>
-      </div>
-      <div class="header__actions">
-        <button class="btn btn--outline">Xuất Excel</button>
-        <button class="btn btn--primary">Lọc quá hạn</button>
-      </div>
+        <h1 class="header__title">Phải thu & Tuổi nợ</h1>
+        <div class="header__filters">
+            <span style="font-size: 13px; color: var(--text-light);">asOf:</span>
+            <input class="input" type="date" value="2026-06-30">
+            <select class="select">
+                <option>24 tháng</option>
+                <option>12 tháng</option>
+                <option>6 tháng</option>
+            </select>
+        </div>
+        <div class="header__actions">
+            <button class="btn btn--outline">Xuất Excel</button>
+            <button class="btn btn--primary">Lọc quá hạn</button>
+        </div>
     </header>
 
     <section class="kpi-strip">
-      <div class="kpi-card">
-        <div class="kpi-card__label">Tổng phải thu</div>
-        <div class="kpi-card__value">12.5 tỷ</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-card__label">Tỷ lệ quá hạn</div>
-        <div class="kpi-card__value kpi-card__value--danger">8.2%</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-card__label">DSO</div>
-        <div class="kpi-card__value">17 ngày</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-card__label">DSO YoY</div>
-        <div class="kpi-card__value" style="color: var(--success);">↓ -3</div>
-      </div>
+        <div class="kpi-card">
+            <div class="kpi-card__label">Tổng phải thu</div>
+            <div class="kpi-card__value">12.5 tỷ</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-card__label">Tỷ lệ quá hạn</div>
+            <div class="kpi-card__value kpi-card__value--danger">8.2%</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-card__label">DSO</div>
+            <div class="kpi-card__value">17 ngày</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-card__label">DSO YoY</div>
+            <div class="kpi-card__value" style="color: var(--success);">↓ -3</div>
+        </div>
     </section>
 
     <div class="chips">
-      <span class="chip active">All</span>
-      <span class="chip">Trong hạn</span>
-      <span class="chip danger">1–30</span>
-      <span class="chip danger">31–60</span>
-      <span class="chip danger">61–90</span>
-      <span class="chip danger">>90</span>
+        <span class="chip active">All</span>
+        <span class="chip">Trong hạn</span>
+        <span class="chip danger">1–30</span>
+        <span class="chip danger">31–60</span>
+        <span class="chip danger">61–90</span>
+        <span class="chip danger">>90</span>
     </div>
 
     <div class="card">
-      <div class="card__header">
-        <h2 class="card__title">Aging theo khách hàng</h2>
-      </div>
-      <div class="card__body" style="padding: 0;">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Khách hàng</th>
-              <th>Hợp đồng</th>
-              <th>Ngày phát hành</th>
-              <th>Hạn thanh toán</th>
-              <th>Còn nợ</th>
-              <th>DPD</th>
-              <th>Bucket</th>
-              <th>% Hạn mức</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Công ty ABC</td>
-              <td>HD-001</td>
-              <td>15/06/2026</td>
-              <td>30/06/2026</td>
-              <td>500 triệu</td>
-              <td>—</td>
-              <td><span class="badge badge--current">Trong hạn</span></td>
-              <td>45%</td>
-            </tr>
-            <tr class="danger">
-              <td>Công ty XYZ</td>
-              <td>HD-002</td>
-              <td>10/05/2026</td>
-              <td>15/06/2026</td>
-              <td>800 triệu</td>
-              <td>45</td>
-              <td><span class="badge badge--danger">31–60</span></td>
-              <td>92%</td>
-            </tr>
-            <tr>
-              <td>Công ty DEF</td>
-              <td>HD-003</td>
-              <td>20/04/2026</td>
-              <td>20/07/2026</td>
-              <td>300 triệu</td>
-              <td>—</td>
-              <td><span class="badge badge--current">Trong hạn</span></td>
-              <td>28%</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+        <div class="card__header">
+            <h2 class="card__title">Aging theo khách hàng</h2>
+        </div>
+        <div class="card__body" style="padding: 0;">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>Khách hàng</th>
+                    <th>Hợp đồng</th>
+                    <th>Ngày phát hành</th>
+                    <th>Hạn thanh toán</th>
+                    <th>Còn nợ</th>
+                    <th>DPD</th>
+                    <th>Bucket</th>
+                    <th>% Hạn mức</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>Công ty ABC</td>
+                    <td>HD-001</td>
+                    <td>15/06/2026</td>
+                    <td>30/06/2026</td>
+                    <td>500 triệu</td>
+                    <td>—</td>
+                    <td><span class="badge badge--current">Trong hạn</span></td>
+                    <td>45%</td>
+                </tr>
+                <tr class="danger">
+                    <td>Công ty XYZ</td>
+                    <td>HD-002</td>
+                    <td>10/05/2026</td>
+                    <td>15/06/2026</td>
+                    <td>800 triệu</td>
+                    <td>45</td>
+                    <td><span class="badge badge--danger">31–60</span></td>
+                    <td>92%</td>
+                </tr>
+                <tr>
+                    <td>Công ty DEF</td>
+                    <td>HD-003</td>
+                    <td>20/04/2026</td>
+                    <td>20/07/2026</td>
+                    <td>300 triệu</td>
+                    <td>—</td>
+                    <td><span class="badge badge--current">Trong hạn</span></td>
+                    <td>28%</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 
     <div class="grid-2">
-      <div class="card">
-        <div class="card__header">
-          <h2 class="card__title">DSO 24 tháng</h2>
-          <span style="font-size: 12px; color: var(--text-light);">#17 Kỳ thu tiền bình quân</span>
+        <div class="card">
+            <div class="card__header">
+                <h2 class="card__title">DSO 24 tháng</h2>
+                <span style="font-size: 12px; color: var(--text-light);">#17 Kỳ thu tiền bình quân</span>
+            </div>
+            <div class="card__body">
+                <table class="data-table">
+                    <thead>
+                    <tr>
+                        <th>Tháng</th>
+                        <th style="text-align: right;">DSO</th>
+                        <th style="text-align: right;">Δ</th>
+                        <th style="text-align: right;">YoY</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>2026-06</td>
+                        <td style="text-align: right;">17</td>
+                        <td style="text-align: right; color: var(--success);">↓ -2</td>
+                        <td style="text-align: right;">-3</td>
+                    </tr>
+                    <tr>
+                        <td>2026-05</td>
+                        <td style="text-align: right;">19</td>
+                        <td style="text-align: right;">+1</td>
+                        <td style="text-align: right;">-2</td>
+                    </tr>
+                    <tr>
+                        <td>2026-04</td>
+                        <td style="text-align: right;">18</td>
+                        <td style="text-align: right;">-1</td>
+                        <td style="text-align: right;">-1</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
-        <div class="card__body">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Tháng</th>
-                <th style="text-align: right;">DSO</th>
-                <th style="text-align: right;">Δ</th>
-                <th style="text-align: right;">YoY</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>2026-06</td>
-                <td style="text-align: right;">17</td>
-                <td style="text-align: right; color: var(--success);">↓ -2</td>
-                <td style="text-align: right;">-3</td>
-              </tr>
-              <tr>
-                <td>2026-05</td>
-                <td style="text-align: right;">19</td>
-                <td style="text-align: right;">+1</td>
-                <td style="text-align: right;">-2</td>
-              </tr>
-              <tr>
-                <td>2026-04</td>
-                <td style="text-align: right;">18</td>
-                <td style="text-align: right;">-1</td>
-                <td style="text-align: right;">-1</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
 
-      <div class="card">
-        <div class="card__header">
-          <h2 class="card__title">Stacked Aging + DSO</h2>
+        <div class="card">
+            <div class="card__header">
+                <h2 class="card__title">Stacked Aging + DSO</h2>
+            </div>
+            <div class="chart-placeholder">
+                [Chart: Stacked 5-bucket aging + Line DSO 24M]
+            </div>
         </div>
-        <div class="chart-placeholder">
-          [Chart: Stacked 5-bucket aging + Line DSO 24M]
-        </div>
-      </div>
     </div>
-  </div>
+</div>
 </body>
 </html>

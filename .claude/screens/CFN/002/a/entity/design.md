@@ -4,14 +4,14 @@
 
 ## Entity List
 
-| Entity | Type | Fields |
-|--------|------|--------|
-| `ZScore` | ValueObject | Điểm Z |
-| `BoTrongSo` | ValueObject | Bộ trọng số |
-| `GaugeZ` | ValueObject | Đồng hồ Z |
-| `ICR` | ValueObject | Khả năng trả lãi |
-| `DebtEBITDA` | ValueObject | Nợ / EBITDA |
-| `DSCR` | ValueObject | DSCR |
+| Entity       | Type        | Fields           |
+|--------------|-------------|------------------|
+| `ZScore`     | ValueObject | Điểm Z           |
+| `BoTrongSo`  | ValueObject | Bộ trọng số      |
+| `GaugeZ`     | ValueObject | Đồng hồ Z        |
+| `ICR`        | ValueObject | Khả năng trả lãi |
+| `DebtEBITDA` | ValueObject | Nợ / EBITDA      |
+| `DSCR`       | ValueObject | DSCR             |
 
 ## Relationships
 

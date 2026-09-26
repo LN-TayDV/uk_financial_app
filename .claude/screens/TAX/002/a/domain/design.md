@@ -4,13 +4,13 @@
 
 ## Ubiquitous Language
 
-| Term | Definition |
-|-----|------------|
-| Tax Lot | Lô chứng khoán để tính thuế |
-| Capital Gain | Lãi vốn (giá bán - giá mua) |
-| Holding Period | Thời gian nắm giữ |
-| Wash Sale | Bán lỗ rồi mua lại trong 30 ngày |
-| Tax Year | Năm thuế |
+| Term           | Definition                       |
+|----------------|----------------------------------|
+| Tax Lot        | Lô chứng khoán để tính thuế      |
+| Capital Gain   | Lãi vốn (giá bán - giá mua)      |
+| Holding Period | Thời gian nắm giữ                |
+| Wash Sale      | Bán lỗ rồi mua lại trong 30 ngày |
+| Tax Year       | Năm thuế                         |
 
 ---
 
@@ -219,28 +219,28 @@ interface TaxReportGenerated {
 ## Business Rules
 
 1. **Capital Gains Tax (Vietnam)**
-   - Short-term (< 1 year): 20% of gains
-   - Long-term (≥ 1 year): 10% of gains
-   - Losses can offset gains within same year
-   - Excess losses carried forward (max 3 years)
+    - Short-term (< 1 year): 20% of gains
+    - Long-term (≥ 1 year): 10% of gains
+    - Losses can offset gains within same year
+    - Excess losses carried forward (max 3 years)
 
 2. **Dividend Tax**
-   - Tax rate: 5% withheld at source
-   - No additional tax filing required for dividends
+    - Tax rate: 5% withheld at source
+    - No additional tax filing required for dividends
 
 3. **Wash Sale Rule**
-   - Loss disallowed if replacement purchased within 30 days before/after
-   - Disallowed loss added to replacement lot's cost basis
-   - Applies to same security only
+    - Loss disallowed if replacement purchased within 30 days before/after
+    - Disallowed loss added to replacement lot's cost basis
+    - Applies to same security only
 
 4. **Holding Period Calculation**
-   - Start: Day after purchase
-   - End: Day of sale
-   - Long-term: ≥ 365 days
+    - Start: Day after purchase
+    - End: Day of sale
+    - Long-term: ≥ 365 days
 
 5. **Tax Year**
-   - January 1 to December 31
-   - Report due: April 30 of following year
+    - January 1 to December 31
+    - Report due: April 30 of following year
 
 ---
 

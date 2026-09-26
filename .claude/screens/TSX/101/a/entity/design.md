@@ -4,11 +4,11 @@
 
 ## Entity List
 
-| Entity | Type | Fields |
-|--------|------|--------|
-| `DefaultGrain` | ValueObject | Grain mặc định |
-| `DefaultHorizonBack` | ValueObject | Horizon lùi |
-| `OpenMode` | ValueObject | Mode mở |
+| Entity               | Type        | Fields         |
+|----------------------|-------------|----------------|
+| `DefaultGrain`       | ValueObject | Grain mặc định |
+| `DefaultHorizonBack` | ValueObject | Horizon lùi    |
+| `OpenMode`           | ValueObject | Mode mở        |
 
 ## Relationships
 

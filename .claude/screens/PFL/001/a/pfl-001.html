@@ -1,363 +1,738 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PFL-001 — Danh sách danh mục đầu tư</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --primary: #2563eb;
-      --primary-dark: #1d4ed8;
-      --success: #16a34a;
-      --success-bg: #dcfce7;
-      --danger: #dc2626;
-      --danger-bg: #fee2e2;
-      --warning: #d97706;
-      --warning-bg: #fef3c7;
-      --bg: #f8fafc;
-      --card-bg: #ffffff;
-      --border: #e2e8f0;
-      --text: #1e293b;
-      --text-light: #64748b;
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
-    .container { max-width: 1400px; margin: 0 auto; padding: 24px; }
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>PFL-001 — Danh sách danh mục đầu tư</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --success: #16a34a;
+            --success-bg: #dcfce7;
+            --danger: #dc2626;
+            --danger-bg: #fee2e2;
+            --warning: #d97706;
+            --warning-bg: #fef3c7;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+            --text: #1e293b;
+            --text-light: #64748b;
+        }
 
-    /* ===== HEADER ===== */
-    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
-    .header__title { font-size: 24px; font-weight: 700; color: var(--text); }
-    .header__actions { display: flex; gap: 12px; }
-    .btn { padding: 10px 20px; border-radius: 8px; font-weight: 500; cursor: pointer; border: none; font-size: 14px; transition: all 0.2s; }
-    .btn--primary { background: var(--primary); color: white; }
-    .btn--primary:hover { background: var(--primary-dark); }
-    .btn--outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
-    .btn--outline:hover { background: var(--bg); }
-    .btn--icon { padding: 8px 12px; display: flex; align-items: center; gap: 4px; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    /* ===== KPI STRIP ===== */
-    .kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 24px; }
-    .kpi-card { background: var(--card-bg); border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); display: flex; flex-direction: column; gap: 6px; }
-    .kpi-card__label { font-size: 14px; color: var(--text-light); margin-bottom: 8px; }
-    .kpi-card__value { font-size: 28px; font-weight: 700; margin-bottom: 4px; }
-    .kpi-card__change { font-size: 13px; display: flex; align-items: center; gap: 4px; }
-    .kpi-card__change--positive { color: var(--success); }
-    .kpi-card__change--negative { color: var(--danger); }
-    .kpi-card__subtitle { font-size: 12px; color: var(--text-light); }
-    .kpi-card__spark {
-      margin-top: 6px;
-      height: 16px;
-      display: flex;
-      align-items: flex-end;
-      gap: 2px;
-    }
-    .kpi-card__spark span { display: block; width: 3px; background: var(--text-light); opacity: 0.3; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
 
-    /* ===== SEARCH BAR ===== */
-    .search-bar { display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; align-items: center; }
-    .search-input { flex: 1; padding: 10px 16px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; min-width: 250px; }
-    .search-input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1); }
-    .filter-select { padding: 10px 16px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; background: white; cursor: pointer; min-width: 140px; }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 24px;
+        }
 
-    /* ===== TABLE ===== */
-    .table-container { background: var(--card-bg); border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); overflow: hidden; }
-    .table-header { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
-    .table-title { font-size: 16px; font-weight: 600; color: var(--text); }
-    .table-subtitle { font-size: 13px; color: var(--text-light); }
-    .data-table { width: 100%; border-collapse: collapse; }
-    .data-table th, .data-table td { text-align: left; padding: 14px 20px; border-bottom: 1px solid var(--border); font-size: 14px; }
-    .data-table th { font-size: 12px; color: var(--text-light); font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; }
-    .data-table td { font-weight: 500; }
-    .data-table tbody tr:hover { background: #f8fafc; }
-    .data-table tbody tr:last-child td { border-bottom: none; }
-    .data-table .cell-right { text-align: right; }
-    .data-table .cell-center { text-align: center; }
-    .symbol { font-weight: 600; color: var(--primary); cursor: pointer; }
-    .amount--positive { color: var(--success); font-weight: 600; }
-    .amount--negative { color: var(--danger); font-weight: 600; }
-    .gain--positive { color: var(--success); font-weight: 600; }
-    .gain--negative { color: var(--danger); font-weight: 600; }
+        /* ===== HEADER ===== */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
 
-    .badge { padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 500; display: inline-block; }
-    .badge--active { background: var(--success-bg); color: var(--success); }
-    .badge--inactive { background: var(--bg); color: var(--text-light); border: 1px solid var(--border); }
+        .header__title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text);
+        }
 
-    .action-btn { padding: 6px 12px; border-radius: 6px; font-size: 13px; cursor: pointer; border: 1px solid var(--border); background: white; margin-right: 8px; transition: all 0.15s; }
-    .action-btn:hover { background: var(--bg); }
-    .action-btn--danger { color: var(--danger); border-color: var(--danger); }
-    .action-btn--danger:hover { background: var(--danger-bg); }
+        .header__actions {
+            display: flex;
+            gap: 12px;
+        }
 
-    /* ===== MODAL ===== */
-    .modal-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); align-items: center; justify-content: center; z-index: 1000; }
-    .modal-overlay.active { display: flex; }
-    .modal { background: var(--card-bg); border-radius: 12px; width: 100%; max-width: 500px; box-shadow: 0 20px 60px rgba(0,0,0,0.15); }
-    .modal__header { padding: 20px 24px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
-    .modal__title { font-size: 18px; font-weight: 600; color: var(--text); }
-    .modal__close { background: none; border: none; font-size: 24px; cursor: pointer; color: var(--text-light); padding: 4px 8px; }
-    .modal__close:hover { color: var(--text); }
-    .modal__body { padding: 20px 24px; }
-    .form-group { margin-bottom: 20px; }
-    .form-group:last-child { margin-bottom: 0; }
-    .form-label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 6px; color: var(--text); }
-    .form-label.required::after { content: ' *'; color: var(--danger); }
-    .form-input, .form-select, .form-textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; font-family: inherit; }
-    .form-input:focus, .form-select:focus, .form-textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1); }
-    .form-textarea { resize: vertical; min-height: 80px; }
-    .modal__footer { padding: 20px 24px; border-top: 1px solid var(--border); display: flex; gap: 12px; justify-content: flex-end; }
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
 
-    /* Delete confirm modal */
-    .modal--danger .modal__header { border-bottom-color: var(--danger-bg); }
-    .modal--danger .modal__title { color: var(--danger); }
-    .btn--danger { background: var(--danger); color: white; }
-    .btn--danger:hover { opacity: 0.9; }
+        .btn--primary {
+            background: var(--primary);
+            color: white;
+        }
 
-    .pattern-tag {
-      position: fixed;
-      top: 8px;
-      right: 8px;
-      background: rgba(0,0,0,0.75);
-      color: white;
-      padding: 4px 12px;
-      border-radius: 4px;
-      font-size: 11px;
-      font-family: monospace;
-      z-index: 1000;
-    }
+        .btn--primary:hover {
+            background: var(--primary-dark);
+        }
 
-    @media (max-width: 1024px) { .kpi-strip { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 640px) { .kpi-strip { grid-template-columns: 1fr; } .header { flex-direction: column; gap: 16px; align-items: flex-start; } }
-  </style>
+        .btn--outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .btn--outline:hover {
+            background: var(--bg);
+        }
+
+        .btn--icon {
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* ===== KPI STRIP ===== */
+        .kpi-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .kpi-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .kpi-card__label {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 8px;
+        }
+
+        .kpi-card__value {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .kpi-card__change {
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .kpi-card__change--positive {
+            color: var(--success);
+        }
+
+        .kpi-card__change--negative {
+            color: var(--danger);
+        }
+
+        .kpi-card__subtitle {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        .kpi-card__spark {
+            margin-top: 6px;
+            height: 16px;
+            display: flex;
+            align-items: flex-end;
+            gap: 2px;
+        }
+
+        .kpi-card__spark span {
+            display: block;
+            width: 3px;
+            background: var(--text-light);
+            opacity: 0.3;
+        }
+
+        /* ===== SEARCH BAR ===== */
+        .search-bar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 10px 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            min-width: 250px;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+        }
+
+        .filter-select {
+            padding: 10px 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            background: white;
+            cursor: pointer;
+            min-width: 140px;
+        }
+
+        /* ===== TABLE ===== */
+        .table-container {
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .table-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .table-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .table-subtitle {
+            font-size: 13px;
+            color: var(--text-light);
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th, .data-table td {
+            text-align: left;
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+        }
+
+        .data-table th {
+            font-size: 12px;
+            color: var(--text-light);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .data-table td {
+            font-weight: 500;
+        }
+
+        .data-table tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        .data-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .data-table .cell-right {
+            text-align: right;
+        }
+
+        .data-table .cell-center {
+            text-align: center;
+        }
+
+        .symbol {
+            font-weight: 600;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        .amount--positive {
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        .amount--negative {
+            color: var(--danger);
+            font-weight: 600;
+        }
+
+        .gain--positive {
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        .gain--negative {
+            color: var(--danger);
+            font-weight: 600;
+        }
+
+        .badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            display: inline-block;
+        }
+
+        .badge--active {
+            background: var(--success-bg);
+            color: var(--success);
+        }
+
+        .badge--inactive {
+            background: var(--bg);
+            color: var(--text-light);
+            border: 1px solid var(--border);
+        }
+
+        .action-btn {
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            background: white;
+            margin-right: 8px;
+            transition: all 0.15s;
+        }
+
+        .action-btn:hover {
+            background: var(--bg);
+        }
+
+        .action-btn--danger {
+            color: var(--danger);
+            border-color: var(--danger);
+        }
+
+        .action-btn--danger:hover {
+            background: var(--danger-bg);
+        }
+
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--card-bg);
+            border-radius: 12px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .modal__header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal__title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .modal__close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-light);
+            padding: 4px 8px;
+        }
+
+        .modal__close:hover {
+            color: var(--text);
+        }
+
+        .modal__body {
+            padding: 20px 24px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 6px;
+            color: var(--text);
+        }
+
+        .form-label.required::after {
+            content: ' *';
+            color: var(--danger);
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .modal__footer {
+            padding: 20px 24px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+        }
+
+        /* Delete confirm modal */
+        .modal--danger .modal__header {
+            border-bottom-color: var(--danger-bg);
+        }
+
+        .modal--danger .modal__title {
+            color: var(--danger);
+        }
+
+        .btn--danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn--danger:hover {
+            opacity: 0.9;
+        }
+
+        .pattern-tag {
+            position: fixed;
+            top: 8px;
+            right: 8px;
+            background: rgba(0, 0, 0, 0.75);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-family: monospace;
+            z-index: 1000;
+        }
+
+        @media (max-width: 1024px) {
+            .kpi-strip {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .kpi-strip {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 16px;
+                align-items: flex-start;
+            }
+        }
+    </style>
 </head>
 <body>
-  <div class="container">
+<div class="container">
     <!-- ===== HEADER ===== -->
     <header class="header">
-      <h1 class="header__title">Danh mục đầu tư</h1>
-      <div class="header__actions">
-        <button class="btn btn--outline btn--icon" onclick="exportExcel()">
-          <span>📥</span> Xuất Excel
-        </button>
-        <button class="btn btn--primary" onclick="showModal('create')">+ Tạo mới</button>
-      </div>
+        <h1 class="header__title">Danh mục đầu tư</h1>
+        <div class="header__actions">
+            <button class="btn btn--outline btn--icon" onclick="exportExcel()">
+                <span>📥</span> Xuất Excel
+            </button>
+            <button class="btn btn--primary" onclick="showModal('create')">+ Tạo mới</button>
+        </div>
     </header>
 
     <!-- ===== KPI STRIP (aggregate) ===== -->
     <!-- Total AUM = 150+80+20 = 250M; Total P/L = 15+5-0.5 = 19.5M; PL% = 19.5/230.5 = 8.46% -->
     <section class="kpi-strip">
-      <div class="kpi-card">
-        <div class="kpi-card__label">Tổng giá trị</div>
-        <div class="kpi-card__value">250.000.000 đ</div>
-        <div class="kpi-card__change kpi-card__change--positive">▲ 8.46% từ chi phí</div>
-        <div class="kpi-card__subtitle">Tất cả danh mục · 2 hoạt động</div>
-        <div class="kpi-card__spark">
-          <span style="height: 8px;"></span><span style="height: 12px;"></span><span style="height: 16px;"></span><span style="height: 14px;"></span><span style="height: 10px;"></span>
+        <div class="kpi-card">
+            <div class="kpi-card__label">Tổng giá trị</div>
+            <div class="kpi-card__value">250.000.000 đ</div>
+            <div class="kpi-card__change kpi-card__change--positive">▲ 8.46% từ chi phí</div>
+            <div class="kpi-card__subtitle">Tất cả danh mục · 2 hoạt động</div>
+            <div class="kpi-card__spark">
+                <span style="height: 8px;"></span><span style="height: 12px;"></span><span style="height: 16px;"></span><span
+                style="height: 14px;"></span><span style="height: 10px;"></span>
+            </div>
         </div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-card__label">Tổng lãi/lợ</div>
-        <div class="kpi-card__value amount--positive">+19.500.000 đ</div>
-        <div class="kpi-card__change kpi-card__change--positive">▲ 8.46%</div>
-        <div class="kpi-card__subtitle">Từ 3 danh mục</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-card__label">Số danh mục</div>
-        <div class="kpi-card__value">3</div>
-        <div class="kpi-card__change kpi-card__change--positive">▲ 2 hoạt động</div>
-        <div class="kpi-card__subtitle">1 ngưng hoạt động</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-card__label">Lệnh chờ</div>
-        <div class="kpi-card__value">2</div>
-        <div class="kpi-card__change kpi-card__change--positive">▲ Chờ khớp</div>
-        <div class="kpi-card__subtitle">TRC buy 100 · VNM sell 50</div>
-      </div>
+        <div class="kpi-card">
+            <div class="kpi-card__label">Tổng lãi/lợ</div>
+            <div class="kpi-card__value amount--positive">+19.500.000 đ</div>
+            <div class="kpi-card__change kpi-card__change--positive">▲ 8.46%</div>
+            <div class="kpi-card__subtitle">Từ 3 danh mục</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-card__label">Số danh mục</div>
+            <div class="kpi-card__value">3</div>
+            <div class="kpi-card__change kpi-card__change--positive">▲ 2 hoạt động</div>
+            <div class="kpi-card__subtitle">1 ngưng hoạt động</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-card__label">Lệnh chờ</div>
+            <div class="kpi-card__value">2</div>
+            <div class="kpi-card__change kpi-card__change--positive">▲ Chờ khớp</div>
+            <div class="kpi-card__subtitle">TRC buy 100 · VNM sell 50</div>
+        </div>
     </section>
 
     <!-- ===== SEARCH & FILTER ===== -->
     <div class="search-bar">
-      <input type="text" class="search-input" placeholder="Tìm kiếm danh mục..." oninput="filterPortfolios()">
-      <select class="filter-select" onchange="filterPortfolios()">
-        <option>Tất cả trạng thái</option>
-        <option>Hoạt động</option>
-        <option>Ko hoạt động</option>
-      </select>
+        <input class="search-input" oninput="filterPortfolios()" placeholder="Tìm kiếm danh mục..." type="text">
+        <select class="filter-select" onchange="filterPortfolios()">
+            <option>Tất cả trạng thái</option>
+            <option>Hoạt động</option>
+            <option>Ko hoạt động</option>
+        </select>
     </div>
 
     <!-- ===== PORTFOLIO TABLE ===== -->
     <section class="table-container">
-      <div class="table-header">
-        <h2 class="table-title">Danh sách danh mục</h2>
-        <span class="table-subtitle">3 danh mục</span>
-      </div>
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th>Tên danh mục</th>
-            <th class="cell-right">Giá trị (đ)</th>
-            <th class="cell-right">Lãi/Lỏ (đ)</th>
-            <th class="cell-right">%</th>
-            <th class="cell-right">Positions</th>
-            <th class="cell-center">Trạng thái</th>
-            <th class="cell-center">Hành động</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr onclick="viewPortfolio('pfl-001', 'Danh mục chính')" id="row-pfl-001">
-            <td><strong class="symbol">Danh mục chính</strong></td>
-            <td class="cell-right">150.000.000</td>
-            <td class="cell-right gain--positive">+15.000.000</td>
-            <td class="cell-right gain--positive">+11.11%</td>
-            <td class="cell-right">5</td>
-            <td class="cell-center"><span class="badge badge--active">Hoạt động</span></td>
-            <td class="cell-center">
-              <button class="action-btn" onclick="event.stopPropagation(); viewPortfolio('pfl-001', 'Danh mục chính')">Xem</button>
-              <button class="action-btn" onclick="event.stopPropagation(); editPortfolio('pfl-001')">Sửa</button>
-              <button class="action-btn action-btn--danger" onclick="event.stopPropagation(); confirmDelete('pfl-001', 'Danh mục chính')">Xóa</button>
-            </td>
-          </tr>
-          <tr onclick="viewPortfolio('pfl-002', 'Danh mục dài hạn')" id="row-pfl-002">
-            <td><strong class="symbol">Danh mục dài hạn</strong></td>
-            <td class="cell-right">80.000.000</td>
-            <td class="cell-right gain--positive">+5.000.000</td>
-            <td class="cell-right gain--positive">+6.67%</td>
-            <td class="cell-right">3</td>
-            <td class="cell-center"><span class="badge badge--active">Hoạt động</span></td>
-            <td class="cell-center">
-              <button class="action-btn" onclick="event.stopPropagation(); viewPortfolio('pfl-002', 'Danh mục dài hạn')">Xem</button>
-              <button class="action-btn" onclick="event.stopPropagation(); editPortfolio('pfl-002')">Sửa</button>
-              <button class="action-btn action-btn--danger" onclick="event.stopPropagation(); confirmDelete('pfl-002', 'Danh mục dài hạn')">Xóa</button>
-            </td>
-          </tr>
-          <tr onclick="viewPortfolio('pfl-003', 'Danh mục ngắn hạn')" id="row-pfl-003">
-            <td><strong class="symbol">Danh mục ngắn hạn</strong></td>
-            <td class="cell-right">20.000.000</td>
-            <td class="cell-right gain--negative">-500.000</td>
-            <td class="cell-right gain--negative">-2.44%</td>
-            <td class="cell-right">2</td>
-            <td class="cell-center"><span class="badge badge--inactive">Ngưng</span></td>
-            <td class="cell-center">
-              <button class="action-btn" onclick="event.stopPropagation(); viewPortfolio('pfl-003', 'Danh mục ngắn hạn')">Xem</button>
-              <button class="action-btn" onclick="event.stopPropagation(); editPortfolio('pfl-003')">Sửa</button>
-              <button class="action-btn action-btn--danger" onclick="event.stopPropagation(); confirmDelete('pfl-003', 'Danh mục ngắn hạn')">Xóa</button>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+        <div class="table-header">
+            <h2 class="table-title">Danh sách danh mục</h2>
+            <span class="table-subtitle">3 danh mục</span>
+        </div>
+        <table class="data-table">
+            <thead>
+            <tr>
+                <th>Tên danh mục</th>
+                <th class="cell-right">Giá trị (đ)</th>
+                <th class="cell-right">Lãi/Lỏ (đ)</th>
+                <th class="cell-right">%</th>
+                <th class="cell-right">Positions</th>
+                <th class="cell-center">Trạng thái</th>
+                <th class="cell-center">Hành động</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr id="row-pfl-001" onclick="viewPortfolio('pfl-001', 'Danh mục chính')">
+                <td><strong class="symbol">Danh mục chính</strong></td>
+                <td class="cell-right">150.000.000</td>
+                <td class="cell-right gain--positive">+15.000.000</td>
+                <td class="cell-right gain--positive">+11.11%</td>
+                <td class="cell-right">5</td>
+                <td class="cell-center"><span class="badge badge--active">Hoạt động</span></td>
+                <td class="cell-center">
+                    <button class="action-btn"
+                            onclick="event.stopPropagation(); viewPortfolio('pfl-001', 'Danh mục chính')">Xem
+                    </button>
+                    <button class="action-btn" onclick="event.stopPropagation(); editPortfolio('pfl-001')">Sửa</button>
+                    <button class="action-btn action-btn--danger"
+                            onclick="event.stopPropagation(); confirmDelete('pfl-001', 'Danh mục chính')">Xóa
+                    </button>
+                </td>
+            </tr>
+            <tr id="row-pfl-002" onclick="viewPortfolio('pfl-002', 'Danh mục dài hạn')">
+                <td><strong class="symbol">Danh mục dài hạn</strong></td>
+                <td class="cell-right">80.000.000</td>
+                <td class="cell-right gain--positive">+5.000.000</td>
+                <td class="cell-right gain--positive">+6.67%</td>
+                <td class="cell-right">3</td>
+                <td class="cell-center"><span class="badge badge--active">Hoạt động</span></td>
+                <td class="cell-center">
+                    <button class="action-btn"
+                            onclick="event.stopPropagation(); viewPortfolio('pfl-002', 'Danh mục dài hạn')">Xem
+                    </button>
+                    <button class="action-btn" onclick="event.stopPropagation(); editPortfolio('pfl-002')">Sửa</button>
+                    <button class="action-btn action-btn--danger"
+                            onclick="event.stopPropagation(); confirmDelete('pfl-002', 'Danh mục dài hạn')">Xóa
+                    </button>
+                </td>
+            </tr>
+            <tr id="row-pfl-003" onclick="viewPortfolio('pfl-003', 'Danh mục ngắn hạn')">
+                <td><strong class="symbol">Danh mục ngắn hạn</strong></td>
+                <td class="cell-right">20.000.000</td>
+                <td class="cell-right gain--negative">-500.000</td>
+                <td class="cell-right gain--negative">-2.44%</td>
+                <td class="cell-right">2</td>
+                <td class="cell-center"><span class="badge badge--inactive">Ngưng</span></td>
+                <td class="cell-center">
+                    <button class="action-btn"
+                            onclick="event.stopPropagation(); viewPortfolio('pfl-003', 'Danh mục ngắn hạn')">Xem
+                    </button>
+                    <button class="action-btn" onclick="event.stopPropagation(); editPortfolio('pfl-003')">Sửa</button>
+                    <button class="action-btn action-btn--danger"
+                            onclick="event.stopPropagation(); confirmDelete('pfl-003', 'Danh mục ngắn hạn')">Xóa
+                    </button>
+                </td>
+            </tr>
+            </tbody>
+        </table>
     </section>
-  </div>
+</div>
 
-  <!-- ===== CREATE MODAL ===== -->
-  <div class="modal-overlay" id="modal-create">
+<!-- ===== CREATE MODAL ===== -->
+<div class="modal-overlay" id="modal-create">
     <div class="modal">
-      <div class="modal__header">
-        <h2 class="modal__title">Tạo danh mục mới</h2>
-        <button class="modal__close" onclick="hideModal('create')">&times;</button>
-      </div>
-      <div class="modal__body">
-        <div class="form-group">
-          <label class="form-label required">Tên danh mục</label>
-          <input type="text" class="form-input" placeholder="VD: Danh mục chính">
+        <div class="modal__header">
+            <h2 class="modal__title">Tạo danh mục mới</h2>
+            <button class="modal__close" onclick="hideModal('create')">&times;</button>
         </div>
-        <div class="form-group">
-          <label class="form-label">Mô tả</label>
-          <textarea class="form-textarea" placeholder="Mô tả chiến lược đầu tư danh mục..."></textarea>
+        <div class="modal__body">
+            <div class="form-group">
+                <label class="form-label required">Tên danh mục</label>
+                <input class="form-input" placeholder="VD: Danh mục chính" type="text">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Mô tả</label>
+                <textarea class="form-textarea" placeholder="Mô tả chiến lược đầu tư danh mục..."></textarea>
+            </div>
+            <div class="form-group">
+                <label class="form-label required">Tiền tệ</label>
+                <select class="form-select">
+                    <option value="VND">Việt Nam Đồng (VND)</option>
+                    <option value="USD">US Dollar (USD)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Trạng thái</label>
+                <select class="form-select">
+                    <option value="ACTIVE">Hoạt động</option>
+                    <option value="INACTIVE">Ngưng hoạt động</option>
+                </select>
+            </div>
         </div>
-        <div class="form-group">
-          <label class="form-label required">Tiền tệ</label>
-          <select class="form-select">
-            <option value="VND">Việt Nam Đồng (VND)</option>
-            <option value="USD">US Dollar (USD)</option>
-          </select>
+        <div class="modal__footer">
+            <button class="btn btn--outline" onclick="hideModal('create')">Hủy</button>
+            <button class="btn btn--primary" onclick="createPortfolio()">Tạo</button>
         </div>
-        <div class="form-group">
-          <label class="form-label">Trạng thái</label>
-          <select class="form-select">
-            <option value="ACTIVE">Hoạt động</option>
-            <option value="INACTIVE">Ngưng hoạt động</option>
-          </select>
-        </div>
-      </div>
-      <div class="modal__footer">
-        <button class="btn btn--outline" onclick="hideModal('create')">Hủy</button>
-        <button class="btn btn--primary" onclick="createPortfolio()">Tạo</button>
-      </div>
     </div>
-  </div>
+</div>
 
-  <!-- ===== DELETE CONFIRM MODAL ===== -->
-  <div class="modal-overlay modal--danger" id="modal-delete">
+<!-- ===== DELETE CONFIRM MODAL ===== -->
+<div class="modal-overlay modal--danger" id="modal-delete">
     <div class="modal">
-      <div class="modal__header">
-        <h2 class="modal__title">Xác nhận xóa</h2>
-        <button class="modal__close" onclick="hideModal('delete')">&times;</button>
-      </div>
-      <div class="modal__body">
-        <p>Bạn có chắc muốn xóa danh mục <strong id="delete-portfolio-name"></strong> không?</p>
-        <p style="margin-top: 8px; color: var(--text-light); font-size: 13px;">Hành động này không thể hoàn tác.</p>
-      </div>
-      <div class="modal__footer">
-        <button class="btn btn--outline" onclick="hideModal('delete')">Hủy</button>
-        <button class="btn btn--danger" onclick="deletePortfolio()">Xóa</button>
-      </div>
+        <div class="modal__header">
+            <h2 class="modal__title">Xác nhận xóa</h2>
+            <button class="modal__close" onclick="hideModal('delete')">&times;</button>
+        </div>
+        <div class="modal__body">
+            <p>Bạn có chắc muốn xóa danh mục <strong id="delete-portfolio-name"></strong> không?</p>
+            <p style="margin-top: 8px; color: var(--text-light); font-size: 13px;">Hành động này không thể hoàn tác.</p>
+        </div>
+        <div class="modal__footer">
+            <button class="btn btn--outline" onclick="hideModal('delete')">Hủy</button>
+            <button class="btn btn--danger" onclick="deletePortfolio()">Xóa</button>
+        </div>
     </div>
-  </div>
+</div>
 
-  <div class="pattern-tag">PFL-001: Portfolio List (P1)</div>
+<div class="pattern-tag">PFL-001: Portfolio List (P1)</div>
 
-  <script>
+<script>
     let selectedDeleteId = null;
     let selectedDeleteName = null;
 
     function showModal(id) {
-      document.getElementById('modal-' + id).classList.add('active');
+        document.getElementById('modal-' + id).classList.add('active');
     }
 
     function hideModal(id) {
-      document.getElementById('modal-' + id).classList.remove('active');
+        document.getElementById('modal-' + id).classList.remove('active');
     }
 
     // Close modals on backdrop click
     document.querySelectorAll('.modal-overlay').forEach(o => {
-      o.addEventListener('click', e => { if (e.target === o) o.classList.remove('active'); });
+        o.addEventListener('click', e => {
+            if (e.target === o) o.classList.remove('active');
+        });
     });
 
     function filterPortfolios() {
-      // Mock: filter logic
-      alert('Mock: lọc danh sách danh mục theo tìm kiếm + trạng thái');
+        // Mock: filter logic
+        alert('Mock: lọc danh sách danh mục theo tìm kiếm + trạng thái');
     }
 
     function viewPortfolio(id, name) {
-      // Navigate to PFL-002 (detail screen)
-      alert('→ Mở ' + name + ' (' + id.toUpperCase() + ')\n(Mock: navigate to PFL-002 detail)');
+        // Navigate to PFL-002 (detail screen)
+        alert('→ Mở ' + name + ' (' + id.toUpperCase() + ')\n(Mock: navigate to PFL-002 detail)');
     }
 
     function editPortfolio(id) {
-      alert('→ Sửa danh mục ' + id.toUpperCase() + '\n(Mock: mở modal chỉnh sửa)');
-      showModal('create');
+        alert('→ Sửa danh mục ' + id.toUpperCase() + '\n(Mock: mở modal chỉnh sửa)');
+        showModal('create');
     }
 
     function confirmDelete(id, name) {
-      selectedDeleteId = id;
-      selectedDeleteName = name;
-      document.getElementById('delete-portfolio-name').textContent = name;
-      showModal('delete');
+        selectedDeleteId = id;
+        selectedDeleteName = name;
+        document.getElementById('delete-portfolio-name').textContent = name;
+        showModal('delete');
     }
 
     function createPortfolio() {
-      alert('✓ Đã tạo danh mục mới\n(Mock: POST /api/portfolios)');
-      hideModal('create');
+        alert('✓ Đã tạo danh mục mới\n(Mock: POST /api/portfolios)');
+        hideModal('create');
     }
 
     function deletePortfolio() {
-      alert('✓ Đã xóa danh mục ' + selectedDeleteName);
-      hideModal('delete');
-      // In real app: remove row from table
+        alert('✓ Đã xóa danh mục ' + selectedDeleteName);
+        hideModal('delete');
+        // In real app: remove row from table
     }
 
     function exportExcel() {
-      alert('📥 Xuất Excel: Danh sách danh mục (3 dòng)\n(Mock: download portfolio-list.xlsx)');
+        alert('📥 Xuất Excel: Danh sách danh mục (3 dòng)\n(Mock: download portfolio-list.xlsx)');
     }
-  </script>
+</script>
 </body>
 </html>

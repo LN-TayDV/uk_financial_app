@@ -4,11 +4,11 @@
 
 ## Entity List
 
-| Entity | Type | Fields |
-|--------|------|--------|
-| `PresetPack` | ValueObject | Gói chỉ tiêu |
-| `HeatmapDelta` | ValueObject | Heatmap Δ% |
-| `CellValue` | ValueObject | Giá trị ô |
+| Entity         | Type        | Fields       |
+|----------------|-------------|--------------|
+| `PresetPack`   | ValueObject | Gói chỉ tiêu |
+| `HeatmapDelta` | ValueObject | Heatmap Δ%   |
+| `CellValue`    | ValueObject | Giá trị ô    |
 
 ## Relationships
 

@@ -4,13 +4,13 @@
 
 ## Ubiquitous Language
 
-| Term | Definition |
-|-----|------------|
-| `Grain` | Tháng/Quý/Năm |
-| `AnalysisMode` | Mode |
-| `OnlyCertified` | Chỉ CERT |
-| `Scenario` | Kịch bản |
-| `TablePivot` | Pivot |
+| Term            | Definition    |
+|-----------------|---------------|
+| `Grain`         | Tháng/Quý/Năm |
+| `AnalysisMode`  | Mode          |
+| `OnlyCertified` | Chỉ CERT      |
+| `Scenario`      | Kịch bản      |
+| `TablePivot`    | Pivot         |
 
 ## Business Rules
 

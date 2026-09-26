@@ -4,13 +4,13 @@
 
 ## Entity List
 
-| Entity | Type | Fields |
-|--------|------|--------|
-| `MaxHistoryMonths` | ValueObject | Max tháng |
-| `MaxHistoryYears` | ValueObject | Max năm |
-| `FiscalYearStartMonth` | ValueObject | Tháng NT |
-| `AllowFutureActual` | ValueObject | Future actual |
-| `ShowUncertified` | ValueObject | Hiện nháp |
+| Entity                 | Type        | Fields        |
+|------------------------|-------------|---------------|
+| `MaxHistoryMonths`     | ValueObject | Max tháng     |
+| `MaxHistoryYears`      | ValueObject | Max năm       |
+| `FiscalYearStartMonth` | ValueObject | Tháng NT      |
+| `AllowFutureActual`    | ValueObject | Future actual |
+| `ShowUncertified`      | ValueObject | Hiện nháp     |
 
 ## Relationships
 

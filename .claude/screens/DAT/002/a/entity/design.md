@@ -4,16 +4,16 @@
 
 ## Entity List
 
-| Entity | Type | Fields |
-|--------|------|--------|
-| `KyBaoCao` | ValueObject | Kỳ báo cáo |
-| `CheDoKeToan` | ValueObject | Chế độ kế toán |
-| `MaChiTieu` | ValueObject | Mã chỉ tiêu |
-| `NhanVN` | ValueObject | Nhãn VN |
-| `DonVi` | ValueObject | Đơn vị |
-| `PackBatBuoc` | ValueObject | Pack bắt buộc |
+| Entity         | Type        | Fields          |
+|----------------|-------------|-----------------|
+| `KyBaoCao`     | ValueObject | Kỳ báo cáo      |
+| `CheDoKeToan`  | ValueObject | Chế độ kế toán  |
+| `MaChiTieu`    | ValueObject | Mã chỉ tiêu     |
+| `NhanVN`       | ValueObject | Nhãn VN         |
+| `DonVi`        | ValueObject | Đơn vị          |
+| `PackBatBuoc`  | ValueObject | Pack bắt buộc   |
 | `NguonCotFile` | ValueObject | Cột file import |
-| `LoiValidate` | ValueObject | Lỗi |
+| `LoiValidate`  | ValueObject | Lỗi             |
 
 ## Relationships
 

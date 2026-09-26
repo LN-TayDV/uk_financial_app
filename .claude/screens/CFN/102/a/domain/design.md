@@ -4,11 +4,11 @@
 
 ## Ubiquitous Language
 
-| Term | Definition |
-|-----|------------|
-| `TenNganHangVay` | Ngân hàng cho vay |
-| `ICRToiThieu` | ICR tối thiểu |
-| `NoTrenEBITDAToiDa` | Nợ/EBITDA tối đa |
+| Term                    | Definition          |
+|-------------------------|---------------------|
+| `TenNganHangVay`        | Ngân hàng cho vay   |
+| `ICRToiThieu`           | ICR tối thiểu       |
+| `NoTrenEBITDAToiDa`     | Nợ/EBITDA tối đa    |
 | `HeSoThanhToanToiThieu` | Hệ số thanh toán TT |
 
 ## Business Rules

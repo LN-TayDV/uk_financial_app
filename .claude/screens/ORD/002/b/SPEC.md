@@ -1,12 +1,12 @@
 # ORD-002b — Create Order Modal
 
-| | |
-|--|--|
-| **Loại** | Modal |
-| **Phân hệ** | ORD |
-| **Parent** | [ORD-001a](../001/a/SPEC.md), [ORD-002a](../002/a/SPEC.md) |
-| **Priority** | P0 |
-| **Độ chín** | A |
+|              |                                                            |
+|--------------|------------------------------------------------------------|
+| **Loại**     | Modal                                                      |
+| **Phân hệ**  | ORD                                                        |
+| **Parent**   | [ORD-001a](../001/a/SPEC.md), [ORD-002a](../002/a/SPEC.md) |
+| **Priority** | P0                                                         |
+| **Độ chín**  | A                                                          |
 
 ---
 
@@ -20,11 +20,11 @@ Modal tạo lệnh mới — nhập thông tin mua/bán chứng khoán.
 
 ## 3. Điều kiện vào
 
-| Từ | Điều kiện |
-|-----|-----------|
+| Từ      | Điều kiện                        |
+|---------|----------------------------------|
 | ORD-001 | Click "Mua", "Bán", "+ Lệnh mới" |
-| ORD-002 | Click "Tạo lệnh mới" |
-| SEC-002 | Click "Mua", "Bán" |
+| ORD-002 | Click "Tạo lệnh mới"             |
+| SEC-002 | Click "Mua", "Bán"               |
 
 ## 4. Bố cục (wire)
 
@@ -57,40 +57,40 @@ Modal tạo lệnh mới — nhập thông tin mua/bán chứng khoán.
 
 ## 5. Trường & control
 
-| Mã | Nhãn | Kiểu | BB | Validation |
-|----|-------|------|:--:|------------|
-| side | Loại | Radio | ✓ | BUY hoặc SELL |
-| symbol | Mã CK | Autocomplete | ✓ | Required, phải tồn tại |
-| orderType | Order Type | Radio | ✓ | MARKET hoặc LIMIT |
-| quantity | Số lượng | Number | ✓ | > 0 |
-| price | Giá | Number | | Required nếu LIMIT, > 0 |
-| portfolioId | Danh mục | Select | ✓ | Required |
+| Mã          | Nhãn       | Kiểu         | BB | Validation              |
+|-------------|------------|--------------|:--:|-------------------------|
+| side        | Loại       | Radio        | ✓  | BUY hoặc SELL           |
+| symbol      | Mã CK      | Autocomplete | ✓  | Required, phải tồn tại  |
+| orderType   | Order Type | Radio        | ✓  | MARKET hoặc LIMIT       |
+| quantity    | Số lượng   | Number       | ✓  | > 0                     |
+| price       | Giá        | Number       |    | Required nếu LIMIT, > 0 |
+| portfolioId | Danh mục   | Select       | ✓  | Required                |
 
 ## 6. Validation Rules
 
-| Rule | Message |
-|------|---------|
-| symbol required | "Vui lòng nhập mã chứng khoán" |
-| quantity > 0 | "Số lượng phải lớn hơn 0" |
-| price > 0 (LIMIT) | "Giá phải lớn hơn 0" |
-| enough balance (BUY) | "Số dư không đủ" |
-| enough shares (SELL) | "Không đủ cổ phiếu để bán" |
+| Rule                 | Message                        |
+|----------------------|--------------------------------|
+| symbol required      | "Vui lòng nhập mã chứng khoán" |
+| quantity > 0         | "Số lượng phải lớn hơn 0"      |
+| price > 0 (LIMIT)    | "Giá phải lớn hơn 0"           |
+| enough balance (BUY) | "Số dư không đủ"               |
+| enough shares (SELL) | "Không đủ cổ phiếu để bán"     |
 
 ## 7. Hành động
 
-| Nút | Kết quả |
-|-----|---------|
+| Nút          | Kết quả          |
+|--------------|------------------|
 | **Đặt lệnh** | POST /api/orders |
-| **Hủy** | Đóng modal |
-| **X** | Đóng modal |
+| **Hủy**      | Đóng modal       |
+| **X**        | Đóng modal       |
 
 ## 8. API / dữ liệu
 
-| Method | Resource |
-|--------|----------|
-| POST | /api/orders |
-| GET | /api/securities?q= |
-| GET | /api/portfolios |
+| Method | Resource           |
+|--------|--------------------|
+| POST   | /api/orders        |
+| GET    | /api/securities?q= |
+| GET    | /api/portfolios    |
 
 ## 9. Order Summary Calculation
 

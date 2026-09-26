@@ -4,16 +4,16 @@
 
 ## Ubiquitous Language
 
-| Term | Definition |
-|-----|------------|
-| `KyBaoCao` | Kỳ báo cáo |
-| `CheDoKeToan` | Chế độ kế toán |
-| `MaChiTieu` | Mã chỉ tiêu |
-| `NhanVN` | Nhãn VN |
-| `DonVi` | Đơn vị |
-| `PackBatBuoc` | Pack bắt buộc |
+| Term           | Definition      |
+|----------------|-----------------|
+| `KyBaoCao`     | Kỳ báo cáo      |
+| `CheDoKeToan`  | Chế độ kế toán  |
+| `MaChiTieu`    | Mã chỉ tiêu     |
+| `NhanVN`       | Nhãn VN         |
+| `DonVi`        | Đơn vị          |
+| `PackBatBuoc`  | Pack bắt buộc   |
 | `NguonCotFile` | Cột file import |
-| `LoiValidate` | Lỗi |
+| `LoiValidate`  | Lỗi             |
 
 ## Business Rules
 

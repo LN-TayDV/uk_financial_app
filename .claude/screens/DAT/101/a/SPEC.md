@@ -1,14 +1,14 @@
 # DAT-101 — Kết nối nguồn & lịch nạp
 
-| | |
-|--|--|
-| **Loại** | Setting |
-| **Phân hệ** | DATA |
-| **Parent** | [04-nguon-du-lieu.md](../../04-nguon-du-lieu.md) |
-| **Menu** | Nguồn dữ liệu → Cài đặt → Kết nối |
-| **Persona chính** | QTV, KTT |
-| **Priority MVP** | P1 |
-| **Độ chín** | C |
+|                   |                                                  |
+|-------------------|--------------------------------------------------|
+| **Loại**          | Setting                                          |
+| **Phân hệ**       | DATA                                             |
+| **Parent**        | [04-nguon-du-lieu.md](../../04-nguon-du-lieu.md) |
+| **Menu**          | Nguồn dữ liệu → Cài đặt → Kết nối                |
+| **Persona chính** | QTV, KTT                                         |
+| **Priority MVP**  | P1                                               |
+| **Độ chín**       | C                                                |
 
 ---
 
@@ -18,14 +18,15 @@ Cấu hình kênh nạp dữ liệu (file/API), lịch nhắc và owner nhận c
 
 ## 2. User story
 
-> Là **QTV**, tôi muốn **định nghĩa kênh import và lịch nhắc KTT**, để **dữ liệu được nạp đúng hạn mà không phụ thuộc nhớ tay**.
+> Là **QTV**, tôi muốn **định nghĩa kênh import và lịch nhắc KTT**, để **dữ liệu được nạp đúng hạn mà không phụ thuộc
+nhớ tay**.
 
 ## 3. Điều kiện vào / Deep-link
 
-| Từ | Điều kiện | Đến tiếp |
-|----|-----------|----------|
-| SET-SYS menu | Cài đặt DATA | DAT-101 |
-| Triển khai lần đầu | Sau SYS-05 | DAT-101 |
+| Từ                 | Điều kiện    | Đến tiếp |
+|--------------------|--------------|----------|
+| SET-SYS menu       | Cài đặt DATA | DAT-101  |
+| Triển khai lần đầu | Sau SYS-05   | DAT-101  |
 
 ## 4. Bố cục (wire)
 
@@ -40,12 +41,12 @@ Cấu hình kênh nạp dữ liệu (file/API), lịch nhắc và owner nhận c
 
 ## 5. Trường & control
 
-| Mã | Nhãn VN | Kiểu | BB | Nguồn / Ghi chú |
-|----|---------|------|:--:|-----------------|
-| `KenhNap` | Kênh nạp | Dropdown | ✓ | File / API / Email inbox |
-| `LichNhac` | Lịch nhắc nạp | Cron text | | Gợi ý hàng quý |
-| `OwnerKTT` | Người nhận cảnh báo | User picker | ✓ | |
-| `AllowedSourceSystems` | Hệ thống nguồn | Multi | ✓ | MISA, Excel… |
+| Mã                     | Nhãn VN             | Kiểu        | BB | Nguồn / Ghi chú          |
+|------------------------|---------------------|-------------|:--:|--------------------------|
+| `KenhNap`              | Kênh nạp            | Dropdown    | ✓  | File / API / Email inbox |
+| `LichNhac`             | Lịch nhắc nạp       | Cron text   |    | Gợi ý hàng quý           |
+| `OwnerKTT`             | Người nhận cảnh báo | User picker | ✓  |                          |
+| `AllowedSourceSystems` | Hệ thống nguồn      | Multi       | ✓  | MISA, Excel…             |
 
 ## 6. Table · Chart · Đa kỳ
 
@@ -53,11 +54,11 @@ N/A — màn Setting.
 
 ## 7. Hành động
 
-| Nút | Kết quả | Quyền |
-|-----|---------|-------|
-| **Lưu** | Persist config | QTV, KTT |
-| **Hủy** | Discard | QTV |
-| **Kiểm tra kết nối API** | Test stub | QTV |
+| Nút                      | Kết quả        | Quyền    |
+|--------------------------|----------------|----------|
+| **Lưu**                  | Persist config | QTV, KTT |
+| **Hủy**                  | Discard        | QTV      |
+| **Kiểm tra kết nối API** | Test stub      | QTV      |
 
 ## 8. Quy tắc & validation
 
@@ -66,31 +67,31 @@ N/A — màn Setting.
 
 ## 9. API / dữ liệu
 
-| Method | Resource |
-|--------|----------|
-| GET/PUT | `/settings/data/intake` |
-| POST | `/settings/data/intake/test-connection` |
+| Method  | Resource                                |
+|---------|-----------------------------------------|
+| GET/PUT | `/settings/data/intake`                 |
+| POST    | `/settings/data/intake/test-connection` |
 
 ## 10. Empty / Error / Stale
 
-| State | Copy VN |
-|-------|---------|
+| State         | Copy VN                                           |
+|---------------|---------------------------------------------------|
 | Chưa cấu hình | *"Chưa thiết lập kênh nạp — dùng mặc định File."* |
-| API lỗi | *"Không kết nối được — kiểm tra token."* |
+| API lỗi       | *"Không kết nối được — kiểm tra token."*          |
 
 ## 11. UAT tối thiểu
 
-| ID | Given | When | Then |
-|----|-------|------|------|
-| UAT-SETDATA01-01 | Form hợp lệ | Lưu | Reload giữ giá trị |
-| UAT-SETDATA01-02 | Thiếu Owner | Lưu | Validation lỗi |
+| ID               | Given       | When | Then               |
+|------------------|-------------|------|--------------------|
+| UAT-SETDATA01-01 | Form hợp lệ | Lưu  | Reload giữ giá trị |
+| UAT-SETDATA01-02 | Thiếu Owner | Lưu  | Validation lỗi     |
 
 ## 12. Cần bổ sung? (review)
 
-| # | Thiếu | Mức | Đề xuất |
-|---|-------|:---:|---------|
-| 1 | **Layout CRUD đầy đủ** | P0 | §4 invented |
-| 2 | Email inbox channel spec | P1 | product/14 |
+| # | Thiếu                    | Mức | Đề xuất     |
+|---|--------------------------|:---:|-------------|
+| 1 | **Layout CRUD đầy đủ**   | P0  | §4 invented |
+| 2 | Email inbox channel spec | P1  | product/14  |
 
 ## 13. Liên kết
 

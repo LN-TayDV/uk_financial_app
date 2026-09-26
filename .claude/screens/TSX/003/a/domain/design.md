@@ -4,9 +4,9 @@
 
 ## Ubiquitous Language
 
-| Term | Definition |
-|-----|------------|
-| `AnalysisMode` | Chế độ |
+| Term           | Definition |
+|----------------|------------|
+| `AnalysisMode` | Chế độ     |
 
 ## Business Rules
 

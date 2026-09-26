@@ -4,13 +4,13 @@
 
 ## Ubiquitous Language
 
-| Term | Definition |
-|-----|------------|
-| Account | Tài khoản người dùng |
-| Balance | Số dư tài khoản |
+| Term        | Definition                   |
+|-------------|------------------------------|
+| Account     | Tài khoản người dùng         |
+| Balance     | Số dư tài khoản              |
 | Transaction | Giao dịch (nạp, rút, chuyển) |
-| Deposit | Nạp tiền |
-| Withdrawal | Rút tiền |
+| Deposit     | Nạp tiền                     |
+| Withdrawal  | Rút tiền                     |
 
 ---
 
@@ -206,21 +206,21 @@ interface WithdrawalCompleted {
 ## Business Rules
 
 1. **Balance Management**
-   - `availableBalance` = totalBalance - pendingBalance
-   - `totalBalance` = Σ all COMPLETED transactions
+    - `availableBalance` = totalBalance - pendingBalance
+    - `totalBalance` = Σ all COMPLETED transactions
 
 2. **Deposit Rules**
-   - `amount > 0`
-   - `amount <= dailyDepositLimit`
-   - Reference must be unique (NAP_xxx)
-   - Payment method required
+    - `amount > 0`
+    - `amount <= dailyDepositLimit`
+    - Reference must be unique (NAP_xxx)
+    - Payment method required
 
 3. **Withdrawal Rules**
-   - `amount > 0`
-   - `amount <= availableBalance`
-   - `amount <= dailyWithdrawLimit`
-   - Bank account info required
-   - Fee = amount × 0.001 (0.1%, min 10.000, max 50.000)
+    - `amount > 0`
+    - `amount <= availableBalance`
+    - `amount <= dailyWithdrawLimit`
+    - Bank account info required
+    - Fee = amount × 0.001 (0.1%, min 10.000, max 50.000)
 
 4. **Fee Calculation**
    ```typescript
@@ -231,8 +231,8 @@ interface WithdrawalCompleted {
    ```
 
 5. **Processing Time**
-   - Deposit: Instant (bank transfer confirmed)
-   - Withdrawal: 1-3 business days
+    - Deposit: Instant (bank transfer confirmed)
+    - Withdrawal: 1-3 business days
 
 ---
 

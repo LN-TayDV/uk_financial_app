@@ -4,14 +4,14 @@
 
 ## Ubiquitous Language
 
-| Term | Definition |
-|-----|------------|
-| `TenDoanhNghiep` | Tên DN |
-| `MaSoThue` | MST |
-| `DiaChiTruSo` | Địa chỉ |
-| `NganhNghe` | Ngành / mã |
-| `LoaiHinhDN` | Loại hình |
-| `CheDoKeToan` | Thông tư |
+| Term             | Definition |
+|------------------|------------|
+| `TenDoanhNghiep` | Tên DN     |
+| `MaSoThue`       | MST        |
+| `DiaChiTruSo`    | Địa chỉ    |
+| `NganhNghe`      | Ngành / mã |
+| `LoaiHinhDN`     | Loại hình  |
+| `CheDoKeToan`    | Thông tư   |
 
 ## Business Rules
 

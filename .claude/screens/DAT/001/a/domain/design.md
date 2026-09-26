@@ -4,15 +4,15 @@
 
 ## Ubiquitous Language
 
-| Term | Definition |
-|-----|------------|
-| `KyPhanTich` | Kỳ phân tích |
-| `BangSanSang` | Ma trận pack×source |
-| `TyLeSanSang` | % pack Đủ |
-| `DanhSachViecThieu` | Việc cần làm |
-| `CertificationBadge` | Nháp / Đã chốt |
-| `TrangThaiO` | Đủ / Thiếu / Stale / Lỗi / Thiếu kỳ |
-| `TabLichSu` | Lịch sử đa kỳ |
+| Term                 | Definition                          |
+|----------------------|-------------------------------------|
+| `KyPhanTich`         | Kỳ phân tích                        |
+| `BangSanSang`        | Ma trận pack×source                 |
+| `TyLeSanSang`        | % pack Đủ                           |
+| `DanhSachViecThieu`  | Việc cần làm                        |
+| `CertificationBadge` | Nháp / Đã chốt                      |
+| `TrangThaiO`         | Đủ / Thiếu / Stale / Lỗi / Thiếu kỳ |
+| `TabLichSu`          | Lịch sử đa kỳ                       |
 
 ## Business Rules
 

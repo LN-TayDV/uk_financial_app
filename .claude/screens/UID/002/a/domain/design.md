@@ -4,16 +4,16 @@
 
 ## Ubiquitous Language
 
-| Term | Definition |
-|-----|------------|
-| `fromPeriodId` | Từ kỳ |
-| `toPeriodId` | Đến kỳ |
-| `analysisMode` | Chế độ kỳ |
-| `anchorPeriodId` | Kỳ neo |
-| `comparePeriodId` | Kỳ so |
-| `horizonPreset` | Preset |
-| `scenario` | Kịch bản |
-| `certOnly` | Chỉ CERT |
+| Term              | Definition |
+|-------------------|------------|
+| `fromPeriodId`    | Từ kỳ      |
+| `toPeriodId`      | Đến kỳ     |
+| `analysisMode`    | Chế độ kỳ  |
+| `anchorPeriodId`  | Kỳ neo     |
+| `comparePeriodId` | Kỳ so      |
+| `horizonPreset`   | Preset     |
+| `scenario`        | Kịch bản   |
+| `certOnly`        | Chỉ CERT   |
 
 ## Business Rules
 

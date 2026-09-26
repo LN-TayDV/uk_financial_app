@@ -4,16 +4,16 @@
 
 ## Ubiquitous Language
 
-| Term | Definition |
-|-----|------------|
-| `accountId` | Mã tài khoản |
-| `TenNganHang` | Ngân hàng |
-| `SoTaiKhoan` | Số tài khoản |
-| `SoDu` | Số dư |
-| `asOf` | Cập nhật đến |
-| `totalAvailable` | Tổng khả dụng |
-| `txnDate` | Ngày giao dịch |
-| `NoiDung` | Nội dung |
+| Term             | Definition     |
+|------------------|----------------|
+| `accountId`      | Mã tài khoản   |
+| `TenNganHang`    | Ngân hàng      |
+| `SoTaiKhoan`     | Số tài khoản   |
+| `SoDu`           | Số dư          |
+| `asOf`           | Cập nhật đến   |
+| `totalAvailable` | Tổng khả dụng  |
+| `txnDate`        | Ngày giao dịch |
+| `NoiDung`        | Nội dung       |
 
 ## Business Rules
 

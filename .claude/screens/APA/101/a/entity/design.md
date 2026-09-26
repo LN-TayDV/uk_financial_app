@@ -4,11 +4,11 @@
 
 ## Entity List
 
-| Entity | Type | Fields |
-|--------|------|--------|
-| `LoaiDoiTac` | ValueObject | KH / NCC |
-| `HanMucTinDung` | ValueObject | Hạn mức |
-| `SoNgayChoNo` | ValueObject | Số ngày nợ |
+| Entity          | Type        | Fields     |
+|-----------------|-------------|------------|
+| `LoaiDoiTac`    | ValueObject | KH / NCC   |
+| `HanMucTinDung` | ValueObject | Hạn mức    |
+| `SoNgayChoNo`   | ValueObject | Số ngày nợ |
 
 ## Relationships
 

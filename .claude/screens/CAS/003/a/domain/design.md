@@ -4,12 +4,12 @@
 
 ## Ubiquitous Language
 
-| Term | Definition |
-|-----|------------|
-| `KyBaoCao` | Kỳ neo / kỳ nộp |
-| `PhuongPhap` | Phương pháp |
-| `CheDoKeToan` | Chế độ KT |
-| `ViewMode` | Hiển thị |
+| Term          | Definition      |
+|---------------|-----------------|
+| `KyBaoCao`    | Kỳ neo / kỳ nộp |
+| `PhuongPhap`  | Phương pháp     |
+| `CheDoKeToan` | Chế độ KT       |
+| `ViewMode`    | Hiển thị        |
 
 ## Business Rules
 

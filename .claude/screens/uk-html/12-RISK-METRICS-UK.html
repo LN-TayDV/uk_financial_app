@@ -1,825 +1,974 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>UK PATTERN: RISK METRICS (Tabbed)</title>
-  <style>
-    :root {
-      --uk-app-primary: #1973B5;
-      --uk-app-success: #007c58;
-      --uk-app-danger: #9b1c1c;
-      --uk-app-warning: #c9a227;
-      --uk-app-border: #e8e8e8;
-      --uk-app-canvas: #f5f5f5;
-      --uk-app-surface: #ffffff;
-      --uk-app-surface-sunken: #fafafa;
-      --uk-app-text: #1a1a1a;
-      --uk-app-text-muted: #666666;
-      --uk-app-radius-lg: 8px;
-      --uk-app-action-height: 30px;
-      font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { background: var(--uk-app-canvas); color: var(--uk-app-text); font-size: 14px; }
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>UK PATTERN: RISK METRICS (Tabbed)</title>
+    <style>
+        :root {
+            --uk-app-primary: #1973B5;
+            --uk-app-success: #007c58;
+            --uk-app-danger: #9b1c1c;
+            --uk-app-warning: #c9a227;
+            --uk-app-border: #e8e8e8;
+            --uk-app-canvas: #f5f5f5;
+            --uk-app-surface: #ffffff;
+            --uk-app-surface-sunken: #fafafa;
+            --uk-app-text: #1a1a1a;
+            --uk-app-text-muted: #666666;
+            --uk-app-radius-lg: 8px;
+            --uk-app-action-height: 30px;
+            font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
 
-    /* Function Bar */
-    #functions-area {
-      background: var(--uk-app-surface);
-      border-bottom: 1px solid var(--uk-app-border);
-      padding: 8px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .page-title { font-size: 16px; font-weight: 600; }
-    .button-group { display: flex; gap: 12px; }
-    .button-group button {
-      height: var(--uk-app-action-height);
-      padding: 0 16px;
-      border-radius: 5px;
-      border: none;
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-    }
-    .button-group button.default { background: #CFCFCF; color: #545454; }
-    .button-group button.primary { background: var(--uk-app-primary); color: white; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    /* Contents */
-    #contents-area {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      padding: 12px;
-      background: var(--uk-app-canvas);
-      overflow: hidden;
-    }
+        body {
+            background: var(--uk-app-canvas);
+            color: var(--uk-app-text);
+            font-size: 14px;
+        }
 
-    /* Toolbar */
-    .toolbar {
-      background: var(--uk-app-surface);
-      border: 1px solid var(--uk-app-border);
-      border-radius: var(--uk-app-radius-lg);
-      padding: 12px 16px;
-      display: flex;
-      gap: 16px;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-    .toolbar__item { display: flex; align-items: center; gap: 8px; }
-    .toolbar__label {
-      font-size: 11px;
-      text-transform: uppercase;
-      color: var(--uk-app-text-muted);
-    }
-    .ntsControl {
-      height: 32px;
-      border: 1px solid var(--uk-app-border);
-      border-radius: 4px;
-      background: white;
-      display: flex;
-      align-items: center;
-    }
-    .ntsControl select, .ntsControl input {
-      border: none;
-      background: transparent;
-      padding: 6px 10px;
-      font-size: 13px;
-      outline: none;
-      height: 100%;
-    }
-    .ntsControl select { cursor: pointer; }
-    .ntsControl--sm { width: 140px; }
-    .ntsControl--md { width: 160px; }
+        /* Function Bar */
+        #functions-area {
+            background: var(--uk-app-surface);
+            border-bottom: 1px solid var(--uk-app-border);
+            padding: 8px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
 
-    /* Summary Strip */
-    .summary-strip {
-      background: var(--uk-app-surface);
-      border: 1px solid var(--uk-app-border);
-      border-radius: var(--uk-app-radius-lg);
-      padding: 16px;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 16px;
-      margin-bottom: 12px;
-    }
-    .summary-card {
-      position: relative;
-      padding-left: 12px;
-    }
-    .summary-card::before {
-      content: '';
-      position: absolute;
-      left: 0; top: 0; bottom: 0;
-      width: 3px;
-      border-radius: 2px;
-    }
-    .summary-card--up::before { background: var(--uk-app-success); }
-    .summary-card--down::before { background: var(--uk-app-danger); }
-    .summary-card--warn::before { background: var(--uk-app-warning); }
-    .summary-card--neutral::before { background: #ccc; }
-    .summary-card__label {
-      font-size: 10px;
-      text-transform: uppercase;
-      color: var(--uk-app-text-muted);
-      margin-bottom: 4px;
-    }
-    .summary-card__value {
-      font-size: 18px;
-      font-weight: 700;
-      margin-bottom: 2px;
-    }
-    .summary-card__subtitle { font-size: 11px; color: var(--uk-app-text-muted); }
+        .page-title {
+            font-size: 16px;
+            font-weight: 600;
+        }
 
-    /* Tab Panel */
-    .tab-panel {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      background: var(--uk-app-surface);
-      border: 1px solid var(--uk-app-border);
-      border-radius: var(--uk-app-radius-lg);
-    }
-    .tab-header {
-      display: flex;
-      border-bottom: 1px solid var(--uk-app-border);
-      padding: 0 8px;
-      background: var(--uk-app-surface-sunken);
-    }
-    .tab-item {
-      padding: 12px 20px;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--uk-app-text-muted);
-      cursor: pointer;
-      border-bottom: 2px solid transparent;
-    }
-    .tab-item:hover { color: var(--uk-app-text); }
-    .tab-item.active {
-      color: var(--uk-app-primary);
-      border-bottom-color: var(--uk-app-primary);
-      background: var(--uk-app-surface);
-    }
+        .button-group {
+            display: flex;
+            gap: 12px;
+        }
 
-    .tab-content {
-      flex: 1;
-      overflow: auto;
-      padding: 16px;
-    }
+        .button-group button {
+            height: var(--uk-app-action-height);
+            padding: 0 16px;
+            border-radius: 5px;
+            border: none;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+        }
 
-    /* Cards */
-    .card {
-      background: var(--uk-app-surface);
-      border: 1px solid var(--uk-app-border);
-      border-radius: var(--uk-app-radius-lg);
-      margin-bottom: 16px;
-      overflow: hidden;
-    }
-    .card:last-child { margin-bottom: 0; }
-    .card__header {
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--uk-app-border);
-      background: var(--uk-app-surface-sunken);
-      font-size: 13px;
-      font-weight: 600;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .card__body { padding: 16px; }
+        .button-group button.default {
+            background: #CFCFCF;
+            color: #545454;
+        }
 
-    /* Grid */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
+        .button-group button.primary {
+            background: var(--uk-app-primary);
+            color: white;
+        }
 
-    /* Charts */
-    .scatter-plot {
-      height: 280px;
-      background: #f8fafc;
-      border-radius: 4px;
-      position: relative;
-    }
-    .scatter-dot {
-      position: absolute;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #ccc;
-    }
-    .scatter-dot--portfolio {
-      width: 14px;
-      height: 14px;
-      background: var(--uk-app-primary);
-      border: 2px solid white;
-      box-shadow: 0 0 0 2px var(--uk-app-primary);
-    }
+        /* Contents */
+        #contents-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 12px;
+            background: var(--uk-app-canvas);
+            overflow: hidden;
+        }
 
-    /* VaR Bars */
-    .var-bars {
-      display: flex;
-      align-items: flex-end;
-      gap: 32px;
-      padding: 16px 0;
-      height: 200px;
-    }
-    .var-bar-item {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      height: 100%;
-      justify-content: flex-end;
-    }
-    .var-value {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--uk-app-danger);
-    }
-    .var-bar {
-      width: 60px;
-      background: var(--uk-app-danger);
-      border-radius: 4px 4px 0 0;
-      transition: height 0.3s;
-    }
-    .var-label {
-      font-size: 12px;
-      text-align: center;
-      color: var(--uk-app-text);
-    }
-    .var-percent {
-      font-size: 11px;
-      color: var(--uk-app-text-muted);
-    }
+        /* Toolbar */
+        .toolbar {
+            background: var(--uk-app-surface);
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg);
+            padding: 12px 16px;
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            margin-bottom: 12px;
+        }
 
-    /* Histogram */
-    .histogram {
-      height: 220px;
-      background: #f8fafc;
-      border-radius: 4px;
-      display: flex;
-      align-items: flex-end;
-      padding: 16px;
-      gap: 2px;
-    }
-    .hist-bar {
-      flex: 1;
-      background: var(--uk-app-primary);
-      border-radius: 2px 2px 0 0;
-    }
-    .hist-bar--tail { background: var(--uk-app-danger); }
-    .hist-bar--mean { background: var(--uk-app-warning); }
+        .toolbar__item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
 
-    /* Tables */
-    .nts-t-grid {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-    .nts-t-grid th {
-      background: var(--uk-app-surface-sunken);
-      padding: 10px 12px;
-      text-align: left;
-      font-weight: 500;
-      font-size: 11px;
-      text-transform: uppercase;
-      color: var(--uk-app-text-muted);
-      border-bottom: 1px solid var(--uk-app-border);
-    }
-    .nts-t-grid td {
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--uk-app-border);
-    }
-    .nts-t-grid tr:hover td { background: #fafafa; }
-    .cell-right { text-align: right; }
-    .indicator--up { color: var(--uk-app-success); }
-    .indicator--down { color: var(--uk-app-danger); }
+        .toolbar__label {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: var(--uk-app-text-muted);
+        }
 
-    /* Pattern Tag */
-    .pattern-tag {
-      position: fixed;
-      top: 8px;
-      right: 8px;
-      background: rgba(0,0,0,0.8);
-      color: white;
-      padding: 6px 16px;
-      border-radius: 4px;
-      font-size: 12px;
-      font-family: monospace;
-      z-index: 1000;
-    }
-  </style>
+        .ntsControl {
+            height: 32px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: 4px;
+            background: white;
+            display: flex;
+            align-items: center;
+        }
+
+        .ntsControl select, .ntsControl input {
+            border: none;
+            background: transparent;
+            padding: 6px 10px;
+            font-size: 13px;
+            outline: none;
+            height: 100%;
+        }
+
+        .ntsControl select {
+            cursor: pointer;
+        }
+
+        .ntsControl--sm {
+            width: 140px;
+        }
+
+        .ntsControl--md {
+            width: 160px;
+        }
+
+        /* Summary Strip */
+        .summary-strip {
+            background: var(--uk-app-surface);
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg);
+            padding: 16px;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 16px;
+            margin-bottom: 12px;
+        }
+
+        .summary-card {
+            position: relative;
+            padding-left: 12px;
+        }
+
+        .summary-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            border-radius: 2px;
+        }
+
+        .summary-card--up::before {
+            background: var(--uk-app-success);
+        }
+
+        .summary-card--down::before {
+            background: var(--uk-app-danger);
+        }
+
+        .summary-card--warn::before {
+            background: var(--uk-app-warning);
+        }
+
+        .summary-card--neutral::before {
+            background: #ccc;
+        }
+
+        .summary-card__label {
+            font-size: 10px;
+            text-transform: uppercase;
+            color: var(--uk-app-text-muted);
+            margin-bottom: 4px;
+        }
+
+        .summary-card__value {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .summary-card__subtitle {
+            font-size: 11px;
+            color: var(--uk-app-text-muted);
+        }
+
+        /* Tab Panel */
+        .tab-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background: var(--uk-app-surface);
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg);
+        }
+
+        .tab-header {
+            display: flex;
+            border-bottom: 1px solid var(--uk-app-border);
+            padding: 0 8px;
+            background: var(--uk-app-surface-sunken);
+        }
+
+        .tab-item {
+            padding: 12px 20px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--uk-app-text-muted);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+        }
+
+        .tab-item:hover {
+            color: var(--uk-app-text);
+        }
+
+        .tab-item.active {
+            color: var(--uk-app-primary);
+            border-bottom-color: var(--uk-app-primary);
+            background: var(--uk-app-surface);
+        }
+
+        .tab-content {
+            flex: 1;
+            overflow: auto;
+            padding: 16px;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--uk-app-surface);
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg);
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+
+        .card:last-child {
+            margin-bottom: 0;
+        }
+
+        .card__header {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--uk-app-border);
+            background: var(--uk-app-surface-sunken);
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card__body {
+            padding: 16px;
+        }
+
+        /* Grid */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        /* Charts */
+        .scatter-plot {
+            height: 280px;
+            background: #f8fafc;
+            border-radius: 4px;
+            position: relative;
+        }
+
+        .scatter-dot {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #ccc;
+        }
+
+        .scatter-dot--portfolio {
+            width: 14px;
+            height: 14px;
+            background: var(--uk-app-primary);
+            border: 2px solid white;
+            box-shadow: 0 0 0 2px var(--uk-app-primary);
+        }
+
+        /* VaR Bars */
+        .var-bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 32px;
+            padding: 16px 0;
+            height: 200px;
+        }
+
+        .var-bar-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            height: 100%;
+            justify-content: flex-end;
+        }
+
+        .var-value {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--uk-app-danger);
+        }
+
+        .var-bar {
+            width: 60px;
+            background: var(--uk-app-danger);
+            border-radius: 4px 4px 0 0;
+            transition: height 0.3s;
+        }
+
+        .var-label {
+            font-size: 12px;
+            text-align: center;
+            color: var(--uk-app-text);
+        }
+
+        .var-percent {
+            font-size: 11px;
+            color: var(--uk-app-text-muted);
+        }
+
+        /* Histogram */
+        .histogram {
+            height: 220px;
+            background: #f8fafc;
+            border-radius: 4px;
+            display: flex;
+            align-items: flex-end;
+            padding: 16px;
+            gap: 2px;
+        }
+
+        .hist-bar {
+            flex: 1;
+            background: var(--uk-app-primary);
+            border-radius: 2px 2px 0 0;
+        }
+
+        .hist-bar--tail {
+            background: var(--uk-app-danger);
+        }
+
+        .hist-bar--mean {
+            background: var(--uk-app-warning);
+        }
+
+        /* Tables */
+        .nts-t-grid {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .nts-t-grid th {
+            background: var(--uk-app-surface-sunken);
+            padding: 10px 12px;
+            text-align: left;
+            font-weight: 500;
+            font-size: 11px;
+            text-transform: uppercase;
+            color: var(--uk-app-text-muted);
+            border-bottom: 1px solid var(--uk-app-border);
+        }
+
+        .nts-t-grid td {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--uk-app-border);
+        }
+
+        .nts-t-grid tr:hover td {
+            background: #fafafa;
+        }
+
+        .cell-right {
+            text-align: right;
+        }
+
+        .indicator--up {
+            color: var(--uk-app-success);
+        }
+
+        .indicator--down {
+            color: var(--uk-app-danger);
+        }
+
+        /* Pattern Tag */
+        .pattern-tag {
+            position: fixed;
+            top: 8px;
+            right: 8px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-family: monospace;
+            z-index: 1000;
+        }
+    </style>
 </head>
 <body class="uk-vue-app">
-  <div id="app">
+<div id="app">
     <!-- Function Bar -->
     <div id="functions-area">
-      <div class="page-title">Risk Metrics - Growth Fund</div>
-      <div class="button-group">
-        <button class="default">Settings</button>
-        <button class="default">Export</button>
-        <button class="primary">Run Analysis</button>
-      </div>
+        <div class="page-title">Risk Metrics - Growth Fund</div>
+        <div class="button-group">
+            <button class="default">Settings</button>
+            <button class="default">Export</button>
+            <button class="primary">Run Analysis</button>
+        </div>
     </div>
 
     <!-- Contents -->
     <div id="contents-area">
-      <!-- Toolbar -->
-      <div class="toolbar">
-        <div class="toolbar__item">
-          <span class="toolbar__label">Portfolio:</span>
-          <div class="ntsControl ntsControl--md">
-            <select>
-              <option>Growth Fund</option>
-              <option>Balanced Fund</option>
-              <option>Fixed Income Fund</option>
-            </select>
-          </div>
-        </div>
-        <div class="toolbar__item">
-          <span class="toolbar__label">Date:</span>
-          <div class="ntsControl ntsControl--sm">
-            <input type="date" value="2025-09-26">
-          </div>
-        </div>
-        <div class="toolbar__item">
-          <span class="toolbar__label">Benchmark:</span>
-          <div class="ntsControl ntsControl--sm">
-            <select>
-              <option>VN-Index</option>
-              <option>VN30</option>
-              <option>HNX-Index</option>
-            </select>
-          </div>
-        </div>
-      </div>
-
-      <!-- Summary Strip (always visible) -->
-      <div class="summary-strip">
-        <div class="summary-card summary-card--up">
-          <div class="summary-card__label">Sharpe Ratio</div>
-          <div class="summary-card__value">1.42</div>
-          <div class="summary-card__subtitle">▲ Above 1.0</div>
-        </div>
-        <div class="summary-card summary-card--up">
-          <div class="summary-card__label">Sortino Ratio</div>
-          <div class="summary-card__value">1.85</div>
-          <div class="summary-card__subtitle">▲ Above 1.5</div>
-        </div>
-        <div class="summary-card summary-card--neutral">
-          <div class="summary-card__label">Beta</div>
-          <div class="summary-card__value">0.95</div>
-          <div class="summary-card__subtitle">▼ Below 1.0</div>
-        </div>
-        <div class="summary-card summary-card--up">
-          <div class="summary-card__label">Alpha (Ann)</div>
-          <div class="summary-card__value">+4.3%</div>
-          <div class="summary-card__subtitle">▲ Positive</div>
-        </div>
-        <div class="summary-card summary-card--down">
-          <div class="summary-card__label">VaR (95%, 1M)</div>
-          <div class="summary-card__value">-5.4%</div>
-          <div class="summary-card__subtitle">Within limit</div>
-        </div>
-      </div>
-
-      <!-- Tabbed Detail -->
-      <div class="tab-panel">
-        <div class="tab-header">
-          <div class="tab-item active" data-tab="overview">1. Overview</div>
-          <div class="tab-item" data-tab="var">2. VaR Analysis</div>
-          <div class="tab-item" data-tab="volatility">3. Volatility</div>
-          <div class="tab-item" data-tab="stress">4. Stress Test</div>
-          <div class="tab-item" data-tab="attribution">5. Attribution</div>
-        </div>
-
-        <div class="tab-content">
-
-          <!-- TAB 1: OVERVIEW -->
-          <div id="tab-overview" class="tab-pane">
-            <div class="grid-2">
-              <!-- Risk vs Return -->
-              <div class="card">
-                <div class="card__header">Risk vs Return (3-Year)</div>
-                <div class="card__body">
-                  <div class="scatter-plot">
-                    <div style="position: absolute; inset: 20px; border-left: 1px solid #eee; border-bottom: 1px solid #eee;">
-                      <div style="position: absolute; left: 25%; bottom: 0; width: 1px; height: 100%; background: #f0f0f0;"></div>
-                      <div style="position: absolute; left: 50%; bottom: 0; width: 1px; height: 100%; background: #f0f0f0;"></div>
-                      <div style="position: absolute; left: 75%; bottom: 0; width: 1px; height: 100%; background: #f0f0f0;"></div>
-                      <div style="position: absolute; left: 0; bottom: 25%; height: 1px; width: 100%; background: #f0f0f0;"></div>
-                      <div style="position: absolute; left: 0; bottom: 50%; height: 1px; width: 100%; background: #f0f0f0;"></div>
-                      <div style="position: absolute; left: 0; bottom: 75%; height: 1px; width: 100%; background: #f0f0f0;"></div>
-                    </div>
-                    <div class="scatter-dot scatter-dot--portfolio" style="left: 55%; bottom: 68%;"></div>
-                    <div class="scatter-dot" style="left: 40%; bottom: 45%;"></div>
-                    <div class="scatter-dot" style="left: 50%; bottom: 55%;"></div>
-                    <div class="scatter-dot" style="left: 65%; bottom: 50%;"></div>
-                    <div class="scatter-dot" style="left: 35%; bottom: 40%;"></div>
-                    <div class="scatter-dot" style="left: 70%; bottom: 60%;"></div>
-                    <div class="scatter-dot" style="left: 45%; bottom: 48%;"></div>
-                    <div class="scatter-dot" style="left: 60%; bottom: 52%;"></div>
-                    <div style="position: absolute; left: 8px; top: 8px; font-size: 10px; color: var(--uk-app-text-muted);">● Portfolio   ● Peers</div>
-                  </div>
+        <!-- Toolbar -->
+        <div class="toolbar">
+            <div class="toolbar__item">
+                <span class="toolbar__label">Portfolio:</span>
+                <div class="ntsControl ntsControl--md">
+                    <select>
+                        <option>Growth Fund</option>
+                        <option>Balanced Fund</option>
+                        <option>Fixed Income Fund</option>
+                    </select>
                 </div>
-              </div>
-
-              <!-- Key Metrics Table -->
-              <div class="card">
-                <div class="card__header">Risk-Return Metrics</div>
-                <table class="nts-t-grid">
-                  <thead>
-                    <tr>
-                      <th>Metric</th>
-                      <th class="cell-right">Value</th>
-                      <th>vs Threshold</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>Sharpe Ratio</td>
-                      <td class="cell-right">1.42</td>
-                      <td><span class="indicator--up">▲ Good (≥1.0)</span></td>
-                    </tr>
-                    <tr>
-                      <td>Sortino Ratio</td>
-                      <td class="cell-right">1.85</td>
-                      <td><span class="indicator--up">▲ Good (≥1.5)</span></td>
-                    </tr>
-                    <tr>
-                      <td>Beta</td>
-                      <td class="cell-right">0.95</td>
-                      <td><span class="indicator--down">▼ Low (≤1.0)</span></td>
-                    </tr>
-                    <tr>
-                      <td>Alpha (Ann)</td>
-                      <td class="cell-right">+4.3%</td>
-                      <td><span class="indicator--up">▲ Good (>0)</span></td>
-                    </tr>
-                    <tr>
-                      <td>Information Ratio</td>
-                      <td class="cell-right">0.85</td>
-                      <td><span class="indicator--up">▲ Good (≥0.5)</span></td>
-                    </tr>
-                    <tr>
-                      <td>Treynor Ratio</td>
-                      <td class="cell-right">15.2%</td>
-                      <td><span class="indicator--up">▲ Good</span></td>
-                    </tr>
-                    <tr>
-                      <td>R-Squared</td>
-                      <td class="cell-right">0.78</td>
-                      <td><span class="indicator--up">▲ High</span></td>
-                    </tr>
-                    <tr>
-                      <td>Tracking Error</td>
-                      <td class="cell-right">5.1%</td>
-                      <td><span class="indicator--up">▲ Acceptable</span></td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
             </div>
-          </div>
-
-          <!-- TAB 2: VaR ANALYSIS -->
-          <div id="tab-var" class="tab-pane" style="display: none;">
-            <div class="grid-2">
-              <div class="card">
-                <div class="card__header">VaR by Time Horizon (95% Confidence)</div>
-                <div class="card__body">
-                  <div class="var-bars">
-                    <div class="var-bar-item">
-                      <div class="var-value">-₫1.25B</div>
-                      <div class="var-bar" style="height: 50px;"></div>
-                      <div class="var-label">1 Day</div>
-                      <div class="var-percent">1.0%</div>
-                    </div>
-                    <div class="var-bar-item">
-                      <div class="var-value">-₫3.15B</div>
-                      <div class="var-bar" style="height: 100px;"></div>
-                      <div class="var-label">1 Week</div>
-                      <div class="var-percent">2.5%</div>
-                    </div>
-                    <div class="var-bar-item">
-                      <div class="var-value">-₫6.80B</div>
-                      <div class="var-bar" style="height: 180px;"></div>
-                      <div class="var-label">1 Month</div>
-                      <div class="var-percent">5.4%</div>
-                    </div>
-                  </div>
+            <div class="toolbar__item">
+                <span class="toolbar__label">Date:</span>
+                <div class="ntsControl ntsControl--sm">
+                    <input type="date" value="2025-09-26">
                 </div>
-              </div>
-
-              <div class="card">
-                <div class="card__header">VaR Distribution (Historical Simulation)</div>
-                <div class="card__body">
-                  <div class="histogram">
-                    <div class="hist-bar" style="height: 30%;"></div>
-                    <div class="hist-bar" style="height: 60%;"></div>
-                    <div class="hist-bar" style="height: 90%;"></div>
-                    <div class="hist-bar" style="height: 100%;"></div>
-                    <div class="hist-bar hist-bar--mean" style="height: 95%;"></div>
-                    <div class="hist-bar" style="height: 85%;"></div>
-                    <div class="hist-bar" style="height: 70%;"></div>
-                    <div class="hist-bar" style="height: 55%;"></div>
-                    <div class="hist-bar" style="height: 40%;"></div>
-                    <div class="hist-bar" style="height: 30%;"></div>
-                    <div class="hist-bar hist-bar--tail" style="height: 20%;"></div>
-                    <div class="hist-bar hist-bar--tail" style="height: 12%;"></div>
-                    <div class="hist-bar hist-bar--tail" style="height: 8%;"></div>
-                    <div class="hist-bar hist-bar--tail" style="height: 4%;"></div>
-                  </div>
-                  <div style="display: flex; justify-content: space-between; margin-top: 8px; font-size: 11px; color: var(--uk-app-text-muted);">
-                    <span>-5%</span><span>-3%</span><span>0% (Mean)</span><span>+3%</span><span>+5%</span>
-                  </div>
+            </div>
+            <div class="toolbar__item">
+                <span class="toolbar__label">Benchmark:</span>
+                <div class="ntsControl ntsControl--sm">
+                    <select>
+                        <option>VN-Index</option>
+                        <option>VN30</option>
+                        <option>HNX-Index</option>
+                    </select>
                 </div>
-              </div>
+            </div>
+        </div>
+
+        <!-- Summary Strip (always visible) -->
+        <div class="summary-strip">
+            <div class="summary-card summary-card--up">
+                <div class="summary-card__label">Sharpe Ratio</div>
+                <div class="summary-card__value">1.42</div>
+                <div class="summary-card__subtitle">▲ Above 1.0</div>
+            </div>
+            <div class="summary-card summary-card--up">
+                <div class="summary-card__label">Sortino Ratio</div>
+                <div class="summary-card__value">1.85</div>
+                <div class="summary-card__subtitle">▲ Above 1.5</div>
+            </div>
+            <div class="summary-card summary-card--neutral">
+                <div class="summary-card__label">Beta</div>
+                <div class="summary-card__value">0.95</div>
+                <div class="summary-card__subtitle">▼ Below 1.0</div>
+            </div>
+            <div class="summary-card summary-card--up">
+                <div class="summary-card__label">Alpha (Ann)</div>
+                <div class="summary-card__value">+4.3%</div>
+                <div class="summary-card__subtitle">▲ Positive</div>
+            </div>
+            <div class="summary-card summary-card--down">
+                <div class="summary-card__label">VaR (95%, 1M)</div>
+                <div class="summary-card__value">-5.4%</div>
+                <div class="summary-card__subtitle">Within limit</div>
+            </div>
+        </div>
+
+        <!-- Tabbed Detail -->
+        <div class="tab-panel">
+            <div class="tab-header">
+                <div class="tab-item active" data-tab="overview">1. Overview</div>
+                <div class="tab-item" data-tab="var">2. VaR Analysis</div>
+                <div class="tab-item" data-tab="volatility">3. Volatility</div>
+                <div class="tab-item" data-tab="stress">4. Stress Test</div>
+                <div class="tab-item" data-tab="attribution">5. Attribution</div>
             </div>
 
-            <div class="card">
-              <div class="card__header">VaR by Method</div>
-              <table class="nts-t-grid">
-                <thead>
-                  <tr>
-                    <th>Method</th>
-                    <th class="cell-right">VaR (1D, 95%)</th>
-                    <th class="cell-right">VaR (1W, 95%)</th>
-                    <th class="cell-right">VaR (1M, 95%)</th>
-                    <th>Note</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr style="background: #e8f4fc;">
-                    <td><strong>Historical Simulation</strong> (selected)</td>
-                    <td class="cell-right"><strong>-₫1.25B (1.0%)</strong></td>
-                    <td class="cell-right"><strong>-₫3.15B (2.5%)</strong></td>
-                    <td class="cell-right"><strong>-₫6.80B (5.4%)</strong></td>
-                    <td>Uses last 252 days</td>
-                  </tr>
-                  <tr>
-                    <td>Parametric (Normal)</td>
-                    <td class="cell-right">-₫1.18B (0.94%)</td>
-                    <td class="cell-right">-₫2.98B (2.38%)</td>
-                    <td class="cell-right">-₫6.45B (5.14%)</td>
-                    <td>μ-1.65σ assumption</td>
-                  </tr>
-                  <tr>
-                    <td>Monte Carlo</td>
-                    <td class="cell-right">-₫1.31B (1.04%)</td>
-                    <td class="cell-right">-₫3.28B (2.62%)</td>
-                    <td class="cell-right">-₫7.05B (5.62%)</td>
-                    <td>10,000 simulations</td>
-                  </tr>
-                  <tr>
-                    <td>Cornish-Fisher</td>
-                    <td class="cell-right">-₫1.42B (1.13%)</td>
-                    <td class="cell-right">-₫3.58B (2.85%)</td>
-                    <td class="cell-right">-₫7.65B (6.10%)</td>
-                    <td>Adjusted for skew/kurt</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
+            <div class="tab-content">
 
-          <!-- TAB 3: VOLATILITY -->
-          <div id="tab-volatility" class="tab-pane" style="display: none;">
-            <div class="grid-2">
-              <div class="card">
-                <div class="card__header">Volatility Window Comparison</div>
-                <div class="card__body">
-                  <div style="display: flex; gap: 8px; margin-bottom: 16px;">
-                    <button style="background: var(--uk-app-primary); color: white; padding: 6px 14px; border: none; border-radius: 4px; font-size: 12px;">20-day</button>
-                    <button style="background: #CFCFCF; color: #545454; padding: 6px 14px; border: none; border-radius: 4px; font-size: 12px;">60-day</button>
-                    <button style="background: #CFCFCF; color: #545454; padding: 6px 14px; border: none; border-radius: 4px; font-size: 12px;">252-day</button>
-                  </div>
-                  <div style="background: #f8fafc; height: 180px; border-radius: 4px; padding: 16px; position: relative;">
-                    <svg viewBox="0 0 400 150" width="100%" height="100%">
-                      <polyline points="0,100 50,95 100,80 150,70 200,50 250,45 300,55 350,65 400,60"
-                        fill="none" stroke="#1973B5" stroke-width="2.5"/>
-                      <polyline points="0,110 50,105 100,95 150,85 200,75 250,70 300,72 350,75 400,72"
-                        fill="none" stroke="#16a34a" stroke-width="2" stroke-dasharray="5,5"/>
-                      <polyline points="0,120 50,118 100,115 150,110 200,105 250,108 300,105 350,102 400,100"
-                        fill="none" stroke="#c9a227" stroke-width="2" stroke-dasharray="2,2"/>
-                    </svg>
-                    <div style="position: absolute; top: 8px; right: 8px; display: flex; gap: 12px; font-size: 10px;">
-                      <span style="color: #1973B5;">━━ 20-day</span>
-                      <span style="color: #16a34a;">┄┄ 60-day</span>
-                      <span style="color: #c9a227;">┈┈ 252-day</span>
+                <!-- TAB 1: OVERVIEW -->
+                <div class="tab-pane" id="tab-overview">
+                    <div class="grid-2">
+                        <!-- Risk vs Return -->
+                        <div class="card">
+                            <div class="card__header">Risk vs Return (3-Year)</div>
+                            <div class="card__body">
+                                <div class="scatter-plot">
+                                    <div
+                                        style="position: absolute; inset: 20px; border-left: 1px solid #eee; border-bottom: 1px solid #eee;">
+                                        <div
+                                            style="position: absolute; left: 25%; bottom: 0; width: 1px; height: 100%; background: #f0f0f0;"></div>
+                                        <div
+                                            style="position: absolute; left: 50%; bottom: 0; width: 1px; height: 100%; background: #f0f0f0;"></div>
+                                        <div
+                                            style="position: absolute; left: 75%; bottom: 0; width: 1px; height: 100%; background: #f0f0f0;"></div>
+                                        <div
+                                            style="position: absolute; left: 0; bottom: 25%; height: 1px; width: 100%; background: #f0f0f0;"></div>
+                                        <div
+                                            style="position: absolute; left: 0; bottom: 50%; height: 1px; width: 100%; background: #f0f0f0;"></div>
+                                        <div
+                                            style="position: absolute; left: 0; bottom: 75%; height: 1px; width: 100%; background: #f0f0f0;"></div>
+                                    </div>
+                                    <div class="scatter-dot scatter-dot--portfolio"
+                                         style="left: 55%; bottom: 68%;"></div>
+                                    <div class="scatter-dot" style="left: 40%; bottom: 45%;"></div>
+                                    <div class="scatter-dot" style="left: 50%; bottom: 55%;"></div>
+                                    <div class="scatter-dot" style="left: 65%; bottom: 50%;"></div>
+                                    <div class="scatter-dot" style="left: 35%; bottom: 40%;"></div>
+                                    <div class="scatter-dot" style="left: 70%; bottom: 60%;"></div>
+                                    <div class="scatter-dot" style="left: 45%; bottom: 48%;"></div>
+                                    <div class="scatter-dot" style="left: 60%; bottom: 52%;"></div>
+                                    <div
+                                        style="position: absolute; left: 8px; top: 8px; font-size: 10px; color: var(--uk-app-text-muted);">
+                                        ● Portfolio ● Peers
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Key Metrics Table -->
+                        <div class="card">
+                            <div class="card__header">Risk-Return Metrics</div>
+                            <table class="nts-t-grid">
+                                <thead>
+                                <tr>
+                                    <th>Metric</th>
+                                    <th class="cell-right">Value</th>
+                                    <th>vs Threshold</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr>
+                                    <td>Sharpe Ratio</td>
+                                    <td class="cell-right">1.42</td>
+                                    <td><span class="indicator--up">▲ Good (≥1.0)</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Sortino Ratio</td>
+                                    <td class="cell-right">1.85</td>
+                                    <td><span class="indicator--up">▲ Good (≥1.5)</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Beta</td>
+                                    <td class="cell-right">0.95</td>
+                                    <td><span class="indicator--down">▼ Low (≤1.0)</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Alpha (Ann)</td>
+                                    <td class="cell-right">+4.3%</td>
+                                    <td><span class="indicator--up">▲ Good (>0)</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Information Ratio</td>
+                                    <td class="cell-right">0.85</td>
+                                    <td><span class="indicator--up">▲ Good (≥0.5)</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Treynor Ratio</td>
+                                    <td class="cell-right">15.2%</td>
+                                    <td><span class="indicator--up">▲ Good</span></td>
+                                </tr>
+                                <tr>
+                                    <td>R-Squared</td>
+                                    <td class="cell-right">0.78</td>
+                                    <td><span class="indicator--up">▲ High</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Tracking Error</td>
+                                    <td class="cell-right">5.1%</td>
+                                    <td><span class="indicator--up">▲ Acceptable</span></td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
-                  </div>
                 </div>
-              </div>
 
-              <div class="card">
-                <div class="card__header">Volatility Regime Analysis</div>
-                <div class="card__body">
-                  <div style="padding: 16px; background: var(--uk-app-surface-sunken); border-radius: 6px; margin-bottom: 16px;">
-                    <div style="font-size: 11px; text-transform: uppercase; color: var(--uk-app-text-muted);">Current Regime</div>
-                    <div style="font-size: 18px; font-weight: 700; color: var(--uk-app-warning); margin-top: 4px;">⚠ HIGH VOLATILITY (σ > 20%)</div>
-                  </div>
-                  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
-                    <div style="padding: 12px; border: 1px solid var(--uk-app-border); border-radius: 4px;">
-                      <div style="font-size: 11px; color: var(--uk-app-text-muted);">Days in Current</div>
-                      <div style="font-size: 16px; font-weight: 700;">45 of 252</div>
-                      <div style="font-size: 11px; color: var(--uk-app-text-muted);">17.9%</div>
+                <!-- TAB 2: VaR ANALYSIS -->
+                <div class="tab-pane" id="tab-var" style="display: none;">
+                    <div class="grid-2">
+                        <div class="card">
+                            <div class="card__header">VaR by Time Horizon (95% Confidence)</div>
+                            <div class="card__body">
+                                <div class="var-bars">
+                                    <div class="var-bar-item">
+                                        <div class="var-value">-₫1.25B</div>
+                                        <div class="var-bar" style="height: 50px;"></div>
+                                        <div class="var-label">1 Day</div>
+                                        <div class="var-percent">1.0%</div>
+                                    </div>
+                                    <div class="var-bar-item">
+                                        <div class="var-value">-₫3.15B</div>
+                                        <div class="var-bar" style="height: 100px;"></div>
+                                        <div class="var-label">1 Week</div>
+                                        <div class="var-percent">2.5%</div>
+                                    </div>
+                                    <div class="var-bar-item">
+                                        <div class="var-value">-₫6.80B</div>
+                                        <div class="var-bar" style="height: 180px;"></div>
+                                        <div class="var-label">1 Month</div>
+                                        <div class="var-percent">5.4%</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card__header">VaR Distribution (Historical Simulation)</div>
+                            <div class="card__body">
+                                <div class="histogram">
+                                    <div class="hist-bar" style="height: 30%;"></div>
+                                    <div class="hist-bar" style="height: 60%;"></div>
+                                    <div class="hist-bar" style="height: 90%;"></div>
+                                    <div class="hist-bar" style="height: 100%;"></div>
+                                    <div class="hist-bar hist-bar--mean" style="height: 95%;"></div>
+                                    <div class="hist-bar" style="height: 85%;"></div>
+                                    <div class="hist-bar" style="height: 70%;"></div>
+                                    <div class="hist-bar" style="height: 55%;"></div>
+                                    <div class="hist-bar" style="height: 40%;"></div>
+                                    <div class="hist-bar" style="height: 30%;"></div>
+                                    <div class="hist-bar hist-bar--tail" style="height: 20%;"></div>
+                                    <div class="hist-bar hist-bar--tail" style="height: 12%;"></div>
+                                    <div class="hist-bar hist-bar--tail" style="height: 8%;"></div>
+                                    <div class="hist-bar hist-bar--tail" style="height: 4%;"></div>
+                                </div>
+                                <div
+                                    style="display: flex; justify-content: space-between; margin-top: 8px; font-size: 11px; color: var(--uk-app-text-muted);">
+                                    <span>-5%</span><span>-3%</span><span>0% (Mean)</span><span>+3%</span><span>+5%</span>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <div style="padding: 12px; border: 1px solid var(--uk-app-border); border-radius: 4px;">
-                      <div style="font-size: 11px; color: var(--uk-app-text-muted);">Historical Avg</div>
-                      <div style="font-size: 16px; font-weight: 700;">15.0%</div>
-                      <div style="font-size: 11px; color: var(--uk-app-text-muted);">σ baseline</div>
+
+                    <div class="card">
+                        <div class="card__header">VaR by Method</div>
+                        <table class="nts-t-grid">
+                            <thead>
+                            <tr>
+                                <th>Method</th>
+                                <th class="cell-right">VaR (1D, 95%)</th>
+                                <th class="cell-right">VaR (1W, 95%)</th>
+                                <th class="cell-right">VaR (1M, 95%)</th>
+                                <th>Note</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr style="background: #e8f4fc;">
+                                <td><strong>Historical Simulation</strong> (selected)</td>
+                                <td class="cell-right"><strong>-₫1.25B (1.0%)</strong></td>
+                                <td class="cell-right"><strong>-₫3.15B (2.5%)</strong></td>
+                                <td class="cell-right"><strong>-₫6.80B (5.4%)</strong></td>
+                                <td>Uses last 252 days</td>
+                            </tr>
+                            <tr>
+                                <td>Parametric (Normal)</td>
+                                <td class="cell-right">-₫1.18B (0.94%)</td>
+                                <td class="cell-right">-₫2.98B (2.38%)</td>
+                                <td class="cell-right">-₫6.45B (5.14%)</td>
+                                <td>μ-1.65σ assumption</td>
+                            </tr>
+                            <tr>
+                                <td>Monte Carlo</td>
+                                <td class="cell-right">-₫1.31B (1.04%)</td>
+                                <td class="cell-right">-₫3.28B (2.62%)</td>
+                                <td class="cell-right">-₫7.05B (5.62%)</td>
+                                <td>10,000 simulations</td>
+                            </tr>
+                            <tr>
+                                <td>Cornish-Fisher</td>
+                                <td class="cell-right">-₫1.42B (1.13%)</td>
+                                <td class="cell-right">-₫3.58B (2.85%)</td>
+                                <td class="cell-right">-₫7.65B (6.10%)</td>
+                                <td>Adjusted for skew/kurt</td>
+                            </tr>
+                            </tbody>
+                        </table>
                     </div>
-                  </div>
                 </div>
-              </div>
-            </div>
-          </div>
 
-          <!-- TAB 4: STRESS TEST -->
-          <div id="tab-stress" class="tab-pane" style="display: none;">
-            <div class="card">
-              <div class="card__header">Stress Test Scenarios</div>
-              <table class="nts-t-grid">
-                <thead>
-                  <tr>
-                    <th>Scenario</th>
-                    <th class="cell-right">Market Change</th>
-                    <th class="cell-right">Portfolio Value</th>
-                    <th class="cell-right">Loss</th>
-                    <th class="cell-right">% Impact</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr style="background: #e8f4fc;">
-                    <td><strong>● Base Case</strong></td>
-                    <td class="cell-right">—</td>
-                    <td class="cell-right">₫125.4B</td>
-                    <td class="cell-right">—</td>
-                    <td class="cell-right">—</td>
-                  </tr>
-                  <tr style="background: var(--uk-app-surface-sunken);">
-                    <td colspan="5" style="font-size: 11px; text-transform: uppercase; color: var(--uk-app-text-muted);">▼ Market Stress</td>
-                  </tr>
-                  <tr>
-                    <td style="padding-left: 24px;">Market Crash 2008</td>
-                    <td class="cell-right">-40%</td>
-                    <td class="cell-right">₫75.2B</td>
-                    <td class="cell-right" style="color: var(--uk-app-danger);">-₫50.2B</td>
-                    <td class="cell-right" style="color: var(--uk-app-danger);">-40.0%</td>
-                  </tr>
-                  <tr>
-                    <td style="padding-left: 24px;">VN-Index -30%</td>
-                    <td class="cell-right">-30%</td>
-                    <td class="cell-right">₫87.8B</td>
-                    <td class="cell-right" style="color: var(--uk-app-danger);">-₫37.6B</td>
-                    <td class="cell-right" style="color: var(--uk-app-danger);">-30.0%</td>
-                  </tr>
-                  <tr>
-                    <td style="padding-left: 24px;">Rate +200bps</td>
-                    <td class="cell-right">-10%</td>
-                    <td class="cell-right">₫113.0B</td>
-                    <td class="cell-right" style="color: var(--uk-app-danger);">-₫12.4B</td>
-                    <td class="cell-right" style="color: var(--uk-app-danger);">-9.9%</td>
-                  </tr>
-                  <tr>
-                    <td style="padding-left: 24px;">Credit Spread +100bp</td>
-                    <td class="cell-right">-5%</td>
-                    <td class="cell-right">₫119.2B</td>
-                    <td class="cell-right" style="color: var(--uk-app-danger);">-₫6.2B</td>
-                    <td class="cell-right" style="color: var(--uk-app-danger);">-4.9%</td>
-                  </tr>
-                  <tr style="background: var(--uk-app-surface-sunken);">
-                    <td colspan="5" style="font-size: 11px; text-transform: uppercase; color: var(--uk-app-text-muted);">▼ Tail Scenarios</td>
-                  </tr>
-                  <tr>
-                    <td style="padding-left: 24px;">Black Monday</td>
-                    <td class="cell-right">-50%</td>
-                    <td class="cell-right">₫62.7B</td>
-                    <td class="cell-right" style="color: var(--uk-app-danger);">-₫62.7B</td>
-                    <td class="cell-right" style="color: var(--uk-app-danger);">-50.0%</td>
-                  </tr>
-                  <tr>
-                    <td style="padding-left: 24px;">Global Recession</td>
-                    <td class="cell-right">-35%</td>
-                    <td class="cell-right">₫81.5B</td>
-                    <td class="cell-right" style="color: var(--uk-app-danger);">-₫43.9B</td>
-                    <td class="cell-right" style="color: var(--uk-app-danger);">-35.0%</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
+                <!-- TAB 3: VOLATILITY -->
+                <div class="tab-pane" id="tab-volatility" style="display: none;">
+                    <div class="grid-2">
+                        <div class="card">
+                            <div class="card__header">Volatility Window Comparison</div>
+                            <div class="card__body">
+                                <div style="display: flex; gap: 8px; margin-bottom: 16px;">
+                                    <button
+                                        style="background: var(--uk-app-primary); color: white; padding: 6px 14px; border: none; border-radius: 4px; font-size: 12px;">
+                                        20-day
+                                    </button>
+                                    <button
+                                        style="background: #CFCFCF; color: #545454; padding: 6px 14px; border: none; border-radius: 4px; font-size: 12px;">
+                                        60-day
+                                    </button>
+                                    <button
+                                        style="background: #CFCFCF; color: #545454; padding: 6px 14px; border: none; border-radius: 4px; font-size: 12px;">
+                                        252-day
+                                    </button>
+                                </div>
+                                <div
+                                    style="background: #f8fafc; height: 180px; border-radius: 4px; padding: 16px; position: relative;">
+                                    <svg height="100%" viewBox="0 0 400 150" width="100%">
+                                        <polyline fill="none"
+                                                  points="0,100 50,95 100,80 150,70 200,50 250,45 300,55 350,65 400,60" stroke="#1973B5" stroke-width="2.5"/>
+                                        <polyline fill="none"
+                                                  points="0,110 50,105 100,95 150,85 200,75 250,70 300,72 350,75 400,72" stroke="#16a34a" stroke-dasharray="5,5" stroke-width="2"/>
+                                        <polyline
+                                            fill="none"
+                                            points="0,120 50,118 100,115 150,110 200,105 250,108 300,105 350,102 400,100" stroke="#c9a227" stroke-dasharray="2,2" stroke-width="2"/>
+                                    </svg>
+                                    <div
+                                        style="position: absolute; top: 8px; right: 8px; display: flex; gap: 12px; font-size: 10px;">
+                                        <span style="color: #1973B5;">━━ 20-day</span>
+                                        <span style="color: #16a34a;">┄┄ 60-day</span>
+                                        <span style="color: #c9a227;">┈┈ 252-day</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
 
-          <!-- TAB 5: ATTRIBUTION -->
-          <div id="tab-attribution" class="tab-pane" style="display: none;">
-            <div class="card">
-              <div class="card__header">
-                <span>Risk Attribution by Factor</span>
-                <span style="font-size: 11px; color: var(--uk-app-text-muted); font-weight: normal;">
+                        <div class="card">
+                            <div class="card__header">Volatility Regime Analysis</div>
+                            <div class="card__body">
+                                <div
+                                    style="padding: 16px; background: var(--uk-app-surface-sunken); border-radius: 6px; margin-bottom: 16px;">
+                                    <div
+                                        style="font-size: 11px; text-transform: uppercase; color: var(--uk-app-text-muted);">
+                                        Current Regime
+                                    </div>
+                                    <div
+                                        style="font-size: 18px; font-weight: 700; color: var(--uk-app-warning); margin-top: 4px;">
+                                        ⚠ HIGH VOLATILITY (σ > 20%)
+                                    </div>
+                                </div>
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                                    <div
+                                        style="padding: 12px; border: 1px solid var(--uk-app-border); border-radius: 4px;">
+                                        <div style="font-size: 11px; color: var(--uk-app-text-muted);">Days in Current
+                                        </div>
+                                        <div style="font-size: 16px; font-weight: 700;">45 of 252</div>
+                                        <div style="font-size: 11px; color: var(--uk-app-text-muted);">17.9%</div>
+                                    </div>
+                                    <div
+                                        style="padding: 12px; border: 1px solid var(--uk-app-border); border-radius: 4px;">
+                                        <div style="font-size: 11px; color: var(--uk-app-text-muted);">Historical Avg
+                                        </div>
+                                        <div style="font-size: 16px; font-weight: 700;">15.0%</div>
+                                        <div style="font-size: 11px; color: var(--uk-app-text-muted);">σ baseline</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 4: STRESS TEST -->
+                <div class="tab-pane" id="tab-stress" style="display: none;">
+                    <div class="card">
+                        <div class="card__header">Stress Test Scenarios</div>
+                        <table class="nts-t-grid">
+                            <thead>
+                            <tr>
+                                <th>Scenario</th>
+                                <th class="cell-right">Market Change</th>
+                                <th class="cell-right">Portfolio Value</th>
+                                <th class="cell-right">Loss</th>
+                                <th class="cell-right">% Impact</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr style="background: #e8f4fc;">
+                                <td><strong>● Base Case</strong></td>
+                                <td class="cell-right">—</td>
+                                <td class="cell-right">₫125.4B</td>
+                                <td class="cell-right">—</td>
+                                <td class="cell-right">—</td>
+                            </tr>
+                            <tr style="background: var(--uk-app-surface-sunken);">
+                                <td colspan="5"
+                                    style="font-size: 11px; text-transform: uppercase; color: var(--uk-app-text-muted);">
+                                    ▼ Market Stress
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding-left: 24px;">Market Crash 2008</td>
+                                <td class="cell-right">-40%</td>
+                                <td class="cell-right">₫75.2B</td>
+                                <td class="cell-right" style="color: var(--uk-app-danger);">-₫50.2B</td>
+                                <td class="cell-right" style="color: var(--uk-app-danger);">-40.0%</td>
+                            </tr>
+                            <tr>
+                                <td style="padding-left: 24px;">VN-Index -30%</td>
+                                <td class="cell-right">-30%</td>
+                                <td class="cell-right">₫87.8B</td>
+                                <td class="cell-right" style="color: var(--uk-app-danger);">-₫37.6B</td>
+                                <td class="cell-right" style="color: var(--uk-app-danger);">-30.0%</td>
+                            </tr>
+                            <tr>
+                                <td style="padding-left: 24px;">Rate +200bps</td>
+                                <td class="cell-right">-10%</td>
+                                <td class="cell-right">₫113.0B</td>
+                                <td class="cell-right" style="color: var(--uk-app-danger);">-₫12.4B</td>
+                                <td class="cell-right" style="color: var(--uk-app-danger);">-9.9%</td>
+                            </tr>
+                            <tr>
+                                <td style="padding-left: 24px;">Credit Spread +100bp</td>
+                                <td class="cell-right">-5%</td>
+                                <td class="cell-right">₫119.2B</td>
+                                <td class="cell-right" style="color: var(--uk-app-danger);">-₫6.2B</td>
+                                <td class="cell-right" style="color: var(--uk-app-danger);">-4.9%</td>
+                            </tr>
+                            <tr style="background: var(--uk-app-surface-sunken);">
+                                <td colspan="5"
+                                    style="font-size: 11px; text-transform: uppercase; color: var(--uk-app-text-muted);">
+                                    ▼ Tail Scenarios
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding-left: 24px;">Black Monday</td>
+                                <td class="cell-right">-50%</td>
+                                <td class="cell-right">₫62.7B</td>
+                                <td class="cell-right" style="color: var(--uk-app-danger);">-₫62.7B</td>
+                                <td class="cell-right" style="color: var(--uk-app-danger);">-50.0%</td>
+                            </tr>
+                            <tr>
+                                <td style="padding-left: 24px;">Global Recession</td>
+                                <td class="cell-right">-35%</td>
+                                <td class="cell-right">₫81.5B</td>
+                                <td class="cell-right" style="color: var(--uk-app-danger);">-₫43.9B</td>
+                                <td class="cell-right" style="color: var(--uk-app-danger);">-35.0%</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- TAB 5: ATTRIBUTION -->
+                <div class="tab-pane" id="tab-attribution" style="display: none;">
+                    <div class="card">
+                        <div class="card__header">
+                            <span>Risk Attribution by Factor</span>
+                            <span style="font-size: 11px; color: var(--uk-app-text-muted); font-weight: normal;">
                   Total VaR: 5.2%
                 </span>
-              </div>
-              <table class="nts-t-grid">
-                <thead>
-                  <tr>
-                    <th>Factor</th>
-                    <th class="cell-right">Risk Contribution</th>
-                    <th class="cell-right">% of Total</th>
-                    <th class="cell-right">Marginal</th>
-                    <th class="cell-right">Active</th>
-                    <th></th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>Market Risk</strong></td>
-                    <td class="cell-right">3.1%</td>
-                    <td class="cell-right">59.6%</td>
-                    <td class="cell-right">+0.8%</td>
-                    <td class="cell-right">+1.2%</td>
-                    <td><span class="indicator--up">▲</span></td>
-                  </tr>
-                  <tr style="background: #fafafa;">
-                    <td style="padding-left: 24px;">VN-Index Beta</td>
-                    <td class="cell-right">2.4%</td>
-                    <td class="cell-right">—</td>
-                    <td class="cell-right">+0.6%</td>
-                    <td class="cell-right">+0.9%</td>
-                    <td></td>
-                  </tr>
-                  <tr style="background: #fafafa;">
-                    <td style="padding-left: 24px;">Sector Beta</td>
-                    <td class="cell-right">0.7%</td>
-                    <td class="cell-right">—</td>
-                    <td class="cell-right">+0.2%</td>
-                    <td class="cell-right">+0.3%</td>
-                    <td></td>
-                  </tr>
-                  <tr>
-                    <td><strong>Size Risk</strong></td>
-                    <td class="cell-right">0.8%</td>
-                    <td class="cell-right">15.4%</td>
-                    <td class="cell-right">+0.2%</td>
-                    <td class="cell-right">+0.3%</td>
-                    <td><span class="indicator--up">▲</span></td>
-                  </tr>
-                  <tr>
-                    <td><strong>Value Risk</strong></td>
-                    <td class="cell-right">0.5%</td>
-                    <td class="cell-right">9.6%</td>
-                    <td class="cell-right">+0.1%</td>
-                    <td class="cell-right">-0.1%</td>
-                    <td><span class="indicator--down">▼</span></td>
-                  </tr>
-                  <tr>
-                    <td><strong>Momentum Risk</strong></td>
-                    <td class="cell-right">0.4%</td>
-                    <td class="cell-right">7.7%</td>
-                    <td class="cell-right">+0.1%</td>
-                    <td class="cell-right">+0.2%</td>
-                    <td></td>
-                  </tr>
-                  <tr>
-                    <td><strong>Idiosyncratic</strong></td>
-                    <td class="cell-right">0.4%</td>
-                    <td class="cell-right">7.7%</td>
-                    <td class="cell-right">—</td>
-                    <td class="cell-right">+0.1%</td>
-                    <td></td>
-                  </tr>
-                </tbody>
-              </table>
+                        </div>
+                        <table class="nts-t-grid">
+                            <thead>
+                            <tr>
+                                <th>Factor</th>
+                                <th class="cell-right">Risk Contribution</th>
+                                <th class="cell-right">% of Total</th>
+                                <th class="cell-right">Marginal</th>
+                                <th class="cell-right">Active</th>
+                                <th></th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr>
+                                <td><strong>Market Risk</strong></td>
+                                <td class="cell-right">3.1%</td>
+                                <td class="cell-right">59.6%</td>
+                                <td class="cell-right">+0.8%</td>
+                                <td class="cell-right">+1.2%</td>
+                                <td><span class="indicator--up">▲</span></td>
+                            </tr>
+                            <tr style="background: #fafafa;">
+                                <td style="padding-left: 24px;">VN-Index Beta</td>
+                                <td class="cell-right">2.4%</td>
+                                <td class="cell-right">—</td>
+                                <td class="cell-right">+0.6%</td>
+                                <td class="cell-right">+0.9%</td>
+                                <td></td>
+                            </tr>
+                            <tr style="background: #fafafa;">
+                                <td style="padding-left: 24px;">Sector Beta</td>
+                                <td class="cell-right">0.7%</td>
+                                <td class="cell-right">—</td>
+                                <td class="cell-right">+0.2%</td>
+                                <td class="cell-right">+0.3%</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Size Risk</strong></td>
+                                <td class="cell-right">0.8%</td>
+                                <td class="cell-right">15.4%</td>
+                                <td class="cell-right">+0.2%</td>
+                                <td class="cell-right">+0.3%</td>
+                                <td><span class="indicator--up">▲</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Value Risk</strong></td>
+                                <td class="cell-right">0.5%</td>
+                                <td class="cell-right">9.6%</td>
+                                <td class="cell-right">+0.1%</td>
+                                <td class="cell-right">-0.1%</td>
+                                <td><span class="indicator--down">▼</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Momentum Risk</strong></td>
+                                <td class="cell-right">0.4%</td>
+                                <td class="cell-right">7.7%</td>
+                                <td class="cell-right">+0.1%</td>
+                                <td class="cell-right">+0.2%</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Idiosyncratic</strong></td>
+                                <td class="cell-right">0.4%</td>
+                                <td class="cell-right">7.7%</td>
+                                <td class="cell-right">—</td>
+                                <td class="cell-right">+0.1%</td>
+                                <td></td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
-          </div>
         </div>
-      </div>
     </div>
-  </div>
+</div>
 
-  <script>
+<script>
     document.querySelectorAll('.tab-item').forEach(item => {
-      item.addEventListener('click', function() {
-        const tab = this.dataset.tab;
-        document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
-        this.classList.add('active');
-        document.querySelectorAll('.tab-pane').forEach(p => p.style.display = 'none');
-        document.getElementById('tab-' + tab).style.display = 'block';
-      });
+        item.addEventListener('click', function () {
+            const tab = this.dataset.tab;
+            document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+            this.classList.add('active');
+            document.querySelectorAll('.tab-pane').forEach(p => p.style.display = 'none');
+            document.getElementById('tab-' + tab).style.display = 'block';
+        });
     });
-  </script>
+</script>
 
-  <div class="pattern-tag">FN: RISK METRICS (Tabbed)</div>
+<div class="pattern-tag">FN: RISK METRICS (Tabbed)</div>
 </body>
 </html>

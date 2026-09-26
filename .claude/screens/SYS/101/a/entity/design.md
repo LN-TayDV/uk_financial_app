@@ -4,14 +4,14 @@
 
 ## Entity List
 
-| Entity | Type | Fields |
-|--------|------|--------|
-| `TenDoanhNghiep` | ValueObject | Tên DN |
-| `MaSoThue` | ValueObject | MST |
-| `DiaChiTruSo` | ValueObject | Địa chỉ |
-| `NganhNghe` | ValueObject | Ngành / mã |
-| `LoaiHinhDN` | ValueObject | Loại hình |
-| `CheDoKeToan` | ValueObject | Thông tư |
+| Entity           | Type        | Fields     |
+|------------------|-------------|------------|
+| `TenDoanhNghiep` | ValueObject | Tên DN     |
+| `MaSoThue`       | ValueObject | MST        |
+| `DiaChiTruSo`    | ValueObject | Địa chỉ    |
+| `NganhNghe`      | ValueObject | Ngành / mã |
+| `LoaiHinhDN`     | ValueObject | Loại hình  |
+| `CheDoKeToan`    | ValueObject | Thông tư   |
 
 ## Relationships
 

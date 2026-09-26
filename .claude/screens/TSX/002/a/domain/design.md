@@ -4,11 +4,11 @@
 
 ## Ubiquitous Language
 
-| Term | Definition |
-|-----|------------|
-| `PresetPack` | Gói chỉ tiêu |
-| `HeatmapDelta` | Heatmap Δ% |
-| `CellValue` | Giá trị ô |
+| Term           | Definition   |
+|----------------|--------------|
+| `PresetPack`   | Gói chỉ tiêu |
+| `HeatmapDelta` | Heatmap Δ%   |
+| `CellValue`    | Giá trị ô    |
 
 ## Business Rules
 

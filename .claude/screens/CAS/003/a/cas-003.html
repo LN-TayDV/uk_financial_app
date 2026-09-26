@@ -1,232 +1,417 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CAS-003 — Báo cáo Lưu chuyển Tiền tệ</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root { --primary: #2563eb; --success: #16a34a; --success-bg: #dcfce7; --danger: #dc2626; --danger-bg: #fee2e2; --bg: #f8fafc; --card-bg: #ffffff; --border: #e2e8f0; --text: #1e293b; --text-light: #64748b; }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
-    .container { max-width: 1400px; margin: 0 auto; padding: 24px; }
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>CAS-003 — Báo cáo Lưu chuyển Tiền tệ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --success: #16a34a;
+            --success-bg: #dcfce7;
+            --danger: #dc2626;
+            --danger-bg: #fee2e2;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+            --text: #1e293b;
+            --text-light: #64748b;
+        }
 
-    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
-    .header__title { font-size: 24px; font-weight: 700; }
-    .header__controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .header__actions { display: flex; gap: 8px; }
-    .input, .select { padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; }
-    .btn { padding: 8px 16px; border-radius: 6px; font-weight: 500; cursor: pointer; border: none; font-size: 14px; }
-    .btn--primary { background: var(--primary); color: white; }
-    .btn--outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    .view-tabs { display: flex; gap: 4px; margin-bottom: 20px; background: var(--card-bg); padding: 4px; border-radius: 8px; width: fit-content; }
-    .view-tab { padding: 8px 16px; border-radius: 6px; font-size: 14px; cursor: pointer; border: none; background: transparent; color: var(--text-light); }
-    .view-tab.active { background: var(--primary); color: white; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
 
-    .card { background: var(--card-bg); border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); overflow: hidden; margin-bottom: 20px; }
-    .card__header { padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
-    .card__title { font-size: 15px; font-weight: 600; }
-    .card__body { padding: 0; }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 24px;
+        }
 
-    .data-table { width: 100%; border-collapse: collapse; }
-    .data-table th, .data-table td { text-align: left; padding: 10px 16px; border-bottom: 1px solid var(--border); }
-    .data-table th { font-size: 12px; color: var(--text-light); font-weight: 500; background: #f8fafc; text-transform: uppercase; }
-    .data-table td { font-size: 14px; }
-    .data-table tr:last-child td { border-bottom: none; }
-    .data-table .section-row { background: #f0f9ff; font-weight: 600; }
-    .data-table .total-row { background: #e0f2fe; font-weight: 700; }
-    .data-table .indent { padding-left: 32px; }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
 
-    .chart-placeholder { height: 200px; background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); display: flex; align-items: center; justify-content: center; color: var(--text-light); margin: 16px; border-radius: 8px; }
+        .header__title {
+            font-size: 24px;
+            font-weight: 700;
+        }
 
-    .method-tabs { display: flex; gap: 16px; margin-bottom: 16px; }
-    .method-tab { padding: 8px 16px; border-radius: 6px; font-size: 14px; cursor: pointer; border: 1px solid var(--border); background: transparent; color: var(--text-light); }
-    .method-tab.active { background: var(--card-bg); color: var(--text); border-color: var(--primary); border-bottom: 2px solid var(--primary); }
+        .header__controls {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
 
-    @media (max-width: 768px) { .header { flex-direction: column; align-items: flex-start; } .data-table { font-size: 12px; } .data-table th, .data-table td { padding: 8px; } }
-  </style>
+        .header__actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .input, .select {
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            font-size: 14px;
+        }
+
+        .btn--primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn--outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .view-tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 20px;
+            background: var(--card-bg);
+            padding: 4px;
+            border-radius: 8px;
+            width: fit-content;
+        }
+
+        .view-tab {
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            color: var(--text-light);
+        }
+
+        .view-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .card__header {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card__title {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .card__body {
+            padding: 0;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th, .data-table td {
+            text-align: left;
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .data-table th {
+            font-size: 12px;
+            color: var(--text-light);
+            font-weight: 500;
+            background: #f8fafc;
+            text-transform: uppercase;
+        }
+
+        .data-table td {
+            font-size: 14px;
+        }
+
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .data-table .section-row {
+            background: #f0f9ff;
+            font-weight: 600;
+        }
+
+        .data-table .total-row {
+            background: #e0f2fe;
+            font-weight: 700;
+        }
+
+        .data-table .indent {
+            padding-left: 32px;
+        }
+
+        .chart-placeholder {
+            height: 200px;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            margin: 16px;
+            border-radius: 8px;
+        }
+
+        .method-tabs {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .method-tab {
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-light);
+        }
+
+        .method-tab.active {
+            background: var(--card-bg);
+            color: var(--text);
+            border-color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .data-table {
+                font-size: 12px;
+            }
+
+            .data-table th, .data-table td {
+                padding: 8px;
+            }
+        }
+    </style>
 </head>
 <body>
-  <div class="container">
+<div class="container">
     <div class="header">
-      <h1 class="header__title">Báo cáo Lưu chuyển Tiền tệ (B03)</h1>
-      <div class="header__controls">
-        <select class="select">
-          <option>2026</option>
-          <option>2025</option>
-          <option>2024</option>
-          <option>2023</option>
-          <option>2022</option>
-        </select>
-        <select class="select">
-          <option>Năm</option>
-          <option>Quý</option>
-        </select>
-        <div class="method-tabs">
-          <button class="method-tab active">Trực tiếp</button>
-          <button class="method-tab">Gián tiếp</button>
+        <h1 class="header__title">Báo cáo Lưu chuyển Tiền tệ (B03)</h1>
+        <div class="header__controls">
+            <select class="select">
+                <option>2026</option>
+                <option>2025</option>
+                <option>2024</option>
+                <option>2023</option>
+                <option>2022</option>
+            </select>
+            <select class="select">
+                <option>Năm</option>
+                <option>Quý</option>
+            </select>
+            <div class="method-tabs">
+                <button class="method-tab active">Trực tiếp</button>
+                <button class="method-tab">Gián tiếp</button>
+            </div>
         </div>
-      </div>
-      <div class="header__actions">
-        <button class="btn btn--outline">Tạo báo cáo</button>
-        <button class="btn btn--outline">Đối chiếu CF-01</button>
-        <button class="btn btn--primary">Xuất PDF</button>
-      </div>
+        <div class="header__actions">
+            <button class="btn btn--outline">Tạo báo cáo</button>
+            <button class="btn btn--outline">Đối chiếu CF-01</button>
+            <button class="btn btn--primary">Xuất PDF</button>
+        </div>
     </div>
 
     <div class="view-tabs">
-      <button class="view-tab active">RANGE 5 năm</button>
-      <button class="view-tab">2 cột (Filing)</button>
+        <button class="view-tab active">RANGE 5 năm</button>
+        <button class="view-tab">2 cột (Filing)</button>
     </div>
 
     <div class="card">
-      <div class="card__header">
-        <h2 class="card__title">Báo cáo Lưu chuyển Tiền tệ — 2022-2026</h2>
-        <span style="font-size: 12px; color: var(--text-light);">Đơn vị: VND</span>
-      </div>
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th>Chỉ tiêu</th>
-            <th style="text-align: right;">2026</th>
-            <th style="text-align: right;">2025</th>
-            <th style="text-align: right;">2024</th>
-            <th style="text-align: right;">2023</th>
-            <th style="text-align: right;">2022</th>
-          </tr>
-        </thead>
-        <tbody>
-          <!-- I. Lưu chuyển tiền tệ từ hoạt động kinh doanh -->
-          <tr class="section-row">
-            <td colspan="6">I. Lưu chuyển tiền tệ từ hoạt động kinh doanh</td>
-          </tr>
-          <tr>
-            <td class="indent">1. Tiền thu từ bán hàng</td>
-            <td style="text-align: right;">500 tỷ</td>
-            <td style="text-align: right;">480 tỷ</td>
-            <td style="text-align: right;">450 tỷ</td>
-            <td style="text-align: right;">420 tỷ</td>
-            <td style="text-align: right;">400 tỷ</td>
-          </tr>
-          <tr>
-            <td class="indent">2. Tiền thu từ cổ tức, lãi tiền vay</td>
-            <td style="text-align: right;">25 tỷ</td>
-            <td style="text-align: right;">22 tỷ</td>
-            <td style="text-align: right;">20 tỷ</td>
-            <td style="text-align: right;">18 tỷ</td>
-            <td style="text-align: right;">15 tỷ</td>
-          </tr>
-          <tr>
-            <td class="indent">3. Tiền chi trả cho người bán</td>
-            <td style="text-align: right;">-350 tỷ</td>
-            <td style="text-align: right;">-330 tỷ</td>
-            <td style="text-align: right;">-310 tỷ</td>
-            <td style="text-align: right;">-290 tỷ</td>
-            <td style="text-align: right;">-270 tỷ</td>
-          </tr>
-          <tr>
-            <td class="indent">4. Tiền chi trả lãi vay</td>
-            <td style="text-align: right;">-30 tỷ</td>
-            <td style="text-align: right;">-28 tỷ</td>
-            <td style="text-align: right;">-25 tỷ</td>
-            <td style="text-align: right;">-22 tỷ</td>
-            <td style="text-align: right;">-20 tỷ</td>
-          </tr>
-          <tr>
-            <td class="indent">5. Tiền chi trả cho NLĐ</td>
-            <td style="text-align: right;">-80 tỷ</td>
-            <td style="text-align: right;">-75 tỷ</td>
-            <td style="text-align: right;">-70 tỷ</td>
-            <td style="text-align: right;">-65 tỷ</td>
-            <td style="text-align: right;">-60 tỷ</td>
-          </tr>
-          <tr class="section-row">
-            <td><strong>Lưu chuyển tiền tệ ròng từ HĐKD (I)</strong></td>
-            <td style="text-align: right;"><strong>65 tỷ</strong></td>
-            <td style="text-align: right;"><strong>69 tỷ</strong></td>
-            <td style="text-align: right;"><strong>65 tỷ</strong></td>
-            <td style="text-align: right;"><strong>61 tỷ</strong></td>
-            <td style="text-align: right;"><strong>65 tỷ</strong></td>
-          </tr>
+        <div class="card__header">
+            <h2 class="card__title">Báo cáo Lưu chuyển Tiền tệ — 2022-2026</h2>
+            <span style="font-size: 12px; color: var(--text-light);">Đơn vị: VND</span>
+        </div>
+        <table class="data-table">
+            <thead>
+            <tr>
+                <th>Chỉ tiêu</th>
+                <th style="text-align: right;">2026</th>
+                <th style="text-align: right;">2025</th>
+                <th style="text-align: right;">2024</th>
+                <th style="text-align: right;">2023</th>
+                <th style="text-align: right;">2022</th>
+            </tr>
+            </thead>
+            <tbody>
+            <!-- I. Lưu chuyển tiền tệ từ hoạt động kinh doanh -->
+            <tr class="section-row">
+                <td colspan="6">I. Lưu chuyển tiền tệ từ hoạt động kinh doanh</td>
+            </tr>
+            <tr>
+                <td class="indent">1. Tiền thu từ bán hàng</td>
+                <td style="text-align: right;">500 tỷ</td>
+                <td style="text-align: right;">480 tỷ</td>
+                <td style="text-align: right;">450 tỷ</td>
+                <td style="text-align: right;">420 tỷ</td>
+                <td style="text-align: right;">400 tỷ</td>
+            </tr>
+            <tr>
+                <td class="indent">2. Tiền thu từ cổ tức, lãi tiền vay</td>
+                <td style="text-align: right;">25 tỷ</td>
+                <td style="text-align: right;">22 tỷ</td>
+                <td style="text-align: right;">20 tỷ</td>
+                <td style="text-align: right;">18 tỷ</td>
+                <td style="text-align: right;">15 tỷ</td>
+            </tr>
+            <tr>
+                <td class="indent">3. Tiền chi trả cho người bán</td>
+                <td style="text-align: right;">-350 tỷ</td>
+                <td style="text-align: right;">-330 tỷ</td>
+                <td style="text-align: right;">-310 tỷ</td>
+                <td style="text-align: right;">-290 tỷ</td>
+                <td style="text-align: right;">-270 tỷ</td>
+            </tr>
+            <tr>
+                <td class="indent">4. Tiền chi trả lãi vay</td>
+                <td style="text-align: right;">-30 tỷ</td>
+                <td style="text-align: right;">-28 tỷ</td>
+                <td style="text-align: right;">-25 tỷ</td>
+                <td style="text-align: right;">-22 tỷ</td>
+                <td style="text-align: right;">-20 tỷ</td>
+            </tr>
+            <tr>
+                <td class="indent">5. Tiền chi trả cho NLĐ</td>
+                <td style="text-align: right;">-80 tỷ</td>
+                <td style="text-align: right;">-75 tỷ</td>
+                <td style="text-align: right;">-70 tỷ</td>
+                <td style="text-align: right;">-65 tỷ</td>
+                <td style="text-align: right;">-60 tỷ</td>
+            </tr>
+            <tr class="section-row">
+                <td><strong>Lưu chuyển tiền tệ ròng từ HĐKD (I)</strong></td>
+                <td style="text-align: right;"><strong>65 tỷ</strong></td>
+                <td style="text-align: right;"><strong>69 tỷ</strong></td>
+                <td style="text-align: right;"><strong>65 tỷ</strong></td>
+                <td style="text-align: right;"><strong>61 tỷ</strong></td>
+                <td style="text-align: right;"><strong>65 tỷ</strong></td>
+            </tr>
 
-          <!-- II. Lưu chuyển tiền tệ từ hoạt động đầu tư -->
-          <tr class="section-row">
-            <td colspan="6">II. Lưu chuyển tiền tệ từ hoạt động đầu tư</td>
-          </tr>
-          <tr>
-            <td class="indent">1. Tiền mua TSCĐ</td>
-            <td style="text-align: right;">-50 tỷ</td>
-            <td style="text-align: right;">-45 tỷ</td>
-            <td style="text-align: right;">-40 tỷ</td>
-            <td style="text-align: right;">-35 tỷ</td>
-            <td style="text-align: right;">-30 tỷ</td>
-          </tr>
-          <tr class="section-row">
-            <td><strong>Lưu chuyển tiền tệ ròng từ HĐĐT (II)</strong></td>
-            <td style="text-align: right;"><strong>-50 tỷ</strong></td>
-            <td style="text-align: right;"><strong>-45 tỷ</strong></td>
-            <td style="text-align: right;"><strong>-40 tỷ</strong></td>
-            <td style="text-align: right;"><strong>-35 tỷ</strong></td>
-            <td style="text-align: right;"><strong>-30 tỷ</strong></td>
-          </tr>
+            <!-- II. Lưu chuyển tiền tệ từ hoạt động đầu tư -->
+            <tr class="section-row">
+                <td colspan="6">II. Lưu chuyển tiền tệ từ hoạt động đầu tư</td>
+            </tr>
+            <tr>
+                <td class="indent">1. Tiền mua TSCĐ</td>
+                <td style="text-align: right;">-50 tỷ</td>
+                <td style="text-align: right;">-45 tỷ</td>
+                <td style="text-align: right;">-40 tỷ</td>
+                <td style="text-align: right;">-35 tỷ</td>
+                <td style="text-align: right;">-30 tỷ</td>
+            </tr>
+            <tr class="section-row">
+                <td><strong>Lưu chuyển tiền tệ ròng từ HĐĐT (II)</strong></td>
+                <td style="text-align: right;"><strong>-50 tỷ</strong></td>
+                <td style="text-align: right;"><strong>-45 tỷ</strong></td>
+                <td style="text-align: right;"><strong>-40 tỷ</strong></td>
+                <td style="text-align: right;"><strong>-35 tỷ</strong></td>
+                <td style="text-align: right;"><strong>-30 tỷ</strong></td>
+            </tr>
 
-          <!-- III. Lưu chuyển tiền tệ từ hoạt động tài chính -->
-          <tr class="section-row">
-            <td colspan="6">III. Lưu chuyển tiền tệ từ hoạt động tài chính</td>
-          </tr>
-          <tr>
-            <td class="indent">1. Tiền vay ngắn hạn</td>
-            <td style="text-align: right;">+100 tỷ</td>
-            <td style="text-align: right;">+80 tỷ</td>
-            <td style="text-align: right;">+70 tỷ</td>
-            <td style="text-align: right;">+60 tỷ</td>
-            <td style="text-align: right;">+50 tỷ</td>
-          </tr>
-          <tr class="section-row">
-            <td><strong>Lưu chuyển tiền tệ ròng từ HĐTC (III)</strong></td>
-            <td style="text-align: right;"><strong>+100 tỷ</strong></td>
-            <td style="text-align: right;"><strong>+80 tỷ</strong></td>
-            <td style="text-align: right;"><strong>+70 tỷ</strong></td>
-            <td style="text-align: right;"><strong>+60 tỷ</strong></td>
-            <td style="text-align: right;"><strong>+50 tỷ</strong></td>
-          </tr>
+            <!-- III. Lưu chuyển tiền tệ từ hoạt động tài chính -->
+            <tr class="section-row">
+                <td colspan="6">III. Lưu chuyển tiền tệ từ hoạt động tài chính</td>
+            </tr>
+            <tr>
+                <td class="indent">1. Tiền vay ngắn hạn</td>
+                <td style="text-align: right;">+100 tỷ</td>
+                <td style="text-align: right;">+80 tỷ</td>
+                <td style="text-align: right;">+70 tỷ</td>
+                <td style="text-align: right;">+60 tỷ</td>
+                <td style="text-align: right;">+50 tỷ</td>
+            </tr>
+            <tr class="section-row">
+                <td><strong>Lưu chuyển tiền tệ ròng từ HĐTC (III)</strong></td>
+                <td style="text-align: right;"><strong>+100 tỷ</strong></td>
+                <td style="text-align: right;"><strong>+80 tỷ</strong></td>
+                <td style="text-align: right;"><strong>+70 tỷ</strong></td>
+                <td style="text-align: right;"><strong>+60 tỷ</strong></td>
+                <td style="text-align: right;"><strong>+50 tỷ</strong></td>
+            </tr>
 
-          <!-- Total -->
-          <tr class="total-row">
-            <td><strong>Lưu chuyển tiền thuần trong năm (I+II+III)</strong></td>
-            <td style="text-align: right;"><strong>115 tỷ</strong></td>
-            <td style="text-align: right;"><strong>104 tỷ</strong></td>
-            <td style="text-align: right;"><strong>95 tỷ</strong></td>
-            <td style="text-align: right;"><strong>86 tỷ</strong></td>
-            <td style="text-align: right;"><strong>85 tỷ</strong></td>
-          </tr>
-          <tr>
-            <td>Tiền đầu năm</td>
-            <td style="text-align: right;">39 tỷ</td>
-            <td style="text-align: right;">35 tỷ</td>
-            <td style="text-align: right;">30 tỷ</td>
-            <td style="text-align: right;">25 tỷ</td>
-            <td style="text-align: right;">20 tỷ</td>
-          </tr>
-          <tr class="total-row">
-            <td><strong>Tiền cuối năm</strong></td>
-            <td style="text-align: right;"><strong>154 tỷ</strong></td>
-            <td style="text-align: right;"><strong>139 tỷ</strong></td>
-            <td style="text-align: right;"><strong>125 tỷ</strong></td>
-            <td style="text-align: right;"><strong>111 tỷ</strong></td>
-            <td style="text-align: right;"><strong>105 tỷ</strong></td>
-          </tr>
-        </tbody>
-      </table>
+            <!-- Total -->
+            <tr class="total-row">
+                <td><strong>Lưu chuyển tiền thuần trong năm (I+II+III)</strong></td>
+                <td style="text-align: right;"><strong>115 tỷ</strong></td>
+                <td style="text-align: right;"><strong>104 tỷ</strong></td>
+                <td style="text-align: right;"><strong>95 tỷ</strong></td>
+                <td style="text-align: right;"><strong>86 tỷ</strong></td>
+                <td style="text-align: right;"><strong>85 tỷ</strong></td>
+            </tr>
+            <tr>
+                <td>Tiền đầu năm</td>
+                <td style="text-align: right;">39 tỷ</td>
+                <td style="text-align: right;">35 tỷ</td>
+                <td style="text-align: right;">30 tỷ</td>
+                <td style="text-align: right;">25 tỷ</td>
+                <td style="text-align: right;">20 tỷ</td>
+            </tr>
+            <tr class="total-row">
+                <td><strong>Tiền cuối năm</strong></td>
+                <td style="text-align: right;"><strong>154 tỷ</strong></td>
+                <td style="text-align: right;"><strong>139 tỷ</strong></td>
+                <td style="text-align: right;"><strong>125 tỷ</strong></td>
+                <td style="text-align: right;"><strong>111 tỷ</strong></td>
+                <td style="text-align: right;"><strong>105 tỷ</strong></td>
+            </tr>
+            </tbody>
+        </table>
     </div>
 
     <div class="card">
-      <div class="card__header">
-        <h2 class="card__title">Tiền cuối kỳ — 5 năm</h2>
-      </div>
-      <div class="chart-placeholder">[Chart: Line Tiền cuối kỳ 5 năm]</div>
+        <div class="card__header">
+            <h2 class="card__title">Tiền cuối kỳ — 5 năm</h2>
+        </div>
+        <div class="chart-placeholder">[Chart: Line Tiền cuối kỳ 5 năm]</div>
     </div>
-  </div>
+</div>
 </body>
 </html>

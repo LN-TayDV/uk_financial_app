@@ -1,14 +1,14 @@
 # DAT-001 — Trung tâm & Ma trận sẵn sàng dữ liệu
 
-| | |
-|--|--|
-| **Loại** | Main |
-| **Phân hệ** | DATA |
-| **Parent** | [04-nguon-du-lieu.md](../../04-nguon-du-lieu.md) |
-| **Menu** | Nguồn dữ liệu → Trung tâm sẵn sàng |
-| **Persona chính** | KTT, CFO (xem), QTV |
-| **Priority MVP** | P0 |
-| **Độ chín** | A |
+|                   |                                                  |
+|-------------------|--------------------------------------------------|
+| **Loại**          | Main                                             |
+| **Phân hệ**       | DATA                                             |
+| **Parent**        | [04-nguon-du-lieu.md](../../04-nguon-du-lieu.md) |
+| **Menu**          | Nguồn dữ liệu → Trung tâm sẵn sàng               |
+| **Persona chính** | KTT, CFO (xem), QTV                              |
+| **Priority MVP**  | P0                                               |
+| **Độ chín**       | A                                                |
 
 ---
 
@@ -18,16 +18,17 @@ Một màn trả lời: *"Kỳ này đã đủ dữ liệu để quyết định
 
 ## 2. User story
 
-> Là **KTT**, tôi muốn **xem ma trận sẵn sàng theo kỳ và dải lịch sử**, để **biết cần nạp gì trước khi CFO phân tích hoặc chốt số**.
+> Là **KTT**, tôi muốn **xem ma trận sẵn sàng theo kỳ và dải lịch sử**, để **biết cần nạp gì trước khi CFO phân tích
+hoặc chốt số**.
 
 ## 3. Điều kiện vào / Deep-link
 
-| Từ | Điều kiện | Đến tiếp |
-|----|-----------|----------|
-| HOME banner stale | Click | DATA-01 highlight pack |
-| CFO thiếu BCTC | Redirect soft | DATA-01 pack Dupont |
-| Deep-link | `?pack=Dupont&periodId=` | Highlight ô ma trận |
-| Tab Lịch sử | — | Spine đa kỳ |
+| Từ                | Điều kiện                | Đến tiếp               |
+|-------------------|--------------------------|------------------------|
+| HOME banner stale | Click                    | DATA-01 highlight pack |
+| CFO thiếu BCTC    | Redirect soft            | DATA-01 pack Dupont    |
+| Deep-link         | `?pack=Dupont&periodId=` | Highlight ô ma trận    |
+| Tab Lịch sử       | —                        | Spine đa kỳ            |
 
 ## 4. Bố cục (wire)
 
@@ -45,38 +46,38 @@ Một màn trả lời: *"Kỳ này đã đủ dữ liệu để quyết định
 
 ## 5. Trường & control
 
-| Mã | Nhãn VN | Kiểu | BB | Nguồn / Ghi chú |
-|----|---------|------|:--:|-----------------|
-| `KyPhanTich` | Kỳ phân tích | Dropdown | ✓ | SET-SYS-05 |
-| `TuKy` / `DenKy` | Dải (tab Lịch sử) | Period | | Spine |
-| `BangSanSang` | Ma trận pack×source | Grid | ✓ | §2 parent |
-| `TyLeSanSang` | % pack Đủ | Số | | readonly |
-| `DanhSachViecThieu` | Việc cần làm | List | | Deep-link |
-| `CertificationBadge` | Nháp / Đã chốt | Badge | | GOV |
-| `TrangThaiO` | Đủ / Thiếu / Stale / Lỗi / Thiếu kỳ | Badge | | Per cell |
-| `TabLichSu` | Lịch sử đa kỳ | Tab | | periodId × BCTC |
+| Mã                   | Nhãn VN                             | Kiểu     | BB | Nguồn / Ghi chú |
+|----------------------|-------------------------------------|----------|:--:|-----------------|
+| `KyPhanTich`         | Kỳ phân tích                        | Dropdown | ✓  | SET-SYS-05      |
+| `TuKy` / `DenKy`     | Dải (tab Lịch sử)                   | Period   |    | Spine           |
+| `BangSanSang`        | Ma trận pack×source                 | Grid     | ✓  | §2 parent       |
+| `TyLeSanSang`        | % pack Đủ                           | Số       |    | readonly        |
+| `DanhSachViecThieu`  | Việc cần làm                        | List     |    | Deep-link       |
+| `CertificationBadge` | Nháp / Đã chốt                      | Badge    |    | GOV             |
+| `TrangThaiO`         | Đủ / Thiếu / Stale / Lỗi / Thiếu kỳ | Badge    |    | Per cell        |
+| `TabLichSu`          | Lịch sử đa kỳ                       | Tab      |    | periodId × BCTC |
 
 ## 6. Table · Chart · Đa kỳ
 
-| | Giá trị |
-|--|---------|
-| AnalysisMode mặc định | SINGLE (kỳ hiện tại) + tab RANGE spine |
-| Grain · Horizon | Q/M/Y · theo SET-TS-02 |
-| Bảng | Tab Lịch sử: periodId \| BCTC \| AR/AP \| % pack |
-| Chart | N/A (có thể spark % đủ — P1) |
-| series_id | N/A |
-| TC-01…05 | Có trên tab Lịch sử — lỗ kỳ |
+|                       | Giá trị                                          |
+|-----------------------|--------------------------------------------------|
+| AnalysisMode mặc định | SINGLE (kỳ hiện tại) + tab RANGE spine           |
+| Grain · Horizon       | Q/M/Y · theo SET-TS-02                           |
+| Bảng                  | Tab Lịch sử: periodId \| BCTC \| AR/AP \| % pack |
+| Chart                 | N/A (có thể spark % đủ — P1)                     |
+| series_id             | N/A                                              |
+| TC-01…05              | Có trên tab Lịch sử — lỗ kỳ                      |
 
 ## 7. Hành động
 
-| Nút | Kết quả | Quyền |
-|-----|---------|-------|
-| **Làm mới ma trận** | Re-validate | KTT, QTV |
-| **Nạp / mở nguồn…** | → DATA-02/03/04/05 | KTT, QTV |
-| **Nạp lịch sử** | → MAIN-DATA-06 | KTT, QTV |
-| **Publish nháp tổng** | Gắn kỳ — chưa CERT | KTT |
-| **Chốt số kỳ** | → MAIN-GOV-01 | KTT (khi Đủ) |
-| **Tải bộ mẫu** | Link mock/samples | Tất cả |
+| Nút                   | Kết quả            | Quyền        |
+|-----------------------|--------------------|--------------|
+| **Làm mới ma trận**   | Re-validate        | KTT, QTV     |
+| **Nạp / mở nguồn…**   | → DATA-02/03/04/05 | KTT, QTV     |
+| **Nạp lịch sử**       | → MAIN-DATA-06     | KTT, QTV     |
+| **Publish nháp tổng** | Gắn kỳ — chưa CERT | KTT          |
+| **Chốt số kỳ**        | → MAIN-GOV-01      | KTT (khi Đủ) |
+| **Tải bộ mẫu**        | Link mock/samples  | Tất cả       |
 
 ## 8. Quy tắc & validation
 
@@ -87,35 +88,35 @@ Một màn trả lời: *"Kỳ này đã đủ dữ liệu để quyết định
 
 ## 9. API / dữ liệu
 
-| Method | Resource |
-|--------|----------|
-| GET | `/data/readiness/matrix?periodId=` |
-| GET | `/data/readiness/history?from=&to=&grain=` |
-| POST | `/data/readiness/refresh` |
-| POST | `/data/publish-draft?periodId=` |
+| Method | Resource                                   |
+|--------|--------------------------------------------|
+| GET    | `/data/readiness/matrix?periodId=`         |
+| GET    | `/data/readiness/history?from=&to=&grain=` |
+| POST   | `/data/readiness/refresh`                  |
+| POST   | `/data/publish-draft?periodId=`            |
 
 ## 10. Empty / Error / Stale
 
-| State | Copy VN |
-|-------|---------|
+| State             | Copy VN                                      |
+|-------------------|----------------------------------------------|
 | Chưa cấu hình SYS | *"Chưa thiết lập kỳ và thông tư. [Cài đặt]"* |
-| 0/8 pack Đủ | *"Chưa có dữ liệu kỳ này. Bắt đầu từ BCTC."* |
-| Stale ô | Badge *Stale* + màu vàng |
+| 0/8 pack Đủ       | *"Chưa có dữ liệu kỳ này. Bắt đầu từ BCTC."* |
+| Stale ô           | Badge *Stale* + màu vàng                     |
 
 ## 11. UAT tối thiểu
 
-| ID | Given | When | Then |
-|----|-------|------|------|
-| UAT-DATA01-01 | BCTC Q2 đủ Dupont | Mở ma trận | Ô Dupont BCTC = Đủ |
-| UAT-DATA01-02 | Thiếu NH cho CF-01 | Xem CF pack | Ô NH = Thiếu; việc cần làm link DATA-03 |
-| UAT-DATA01-03 | Lỗ 2024-Q3 trên spine | Tab Lịch sử | Hiện Thiếu kỳ |
-| UAT-DATA01-04 | Pack đủ | Chốt số kỳ | Navigate GOV-01 |
+| ID            | Given                 | When        | Then                                    |
+|---------------|-----------------------|-------------|-----------------------------------------|
+| UAT-DATA01-01 | BCTC Q2 đủ Dupont     | Mở ma trận  | Ô Dupont BCTC = Đủ                      |
+| UAT-DATA01-02 | Thiếu NH cho CF-01    | Xem CF pack | Ô NH = Thiếu; việc cần làm link DATA-03 |
+| UAT-DATA01-03 | Lỗ 2024-Q3 trên spine | Tab Lịch sử | Hiện Thiếu kỳ                           |
+| UAT-DATA01-04 | Pack đủ               | Chốt số kỳ  | Navigate GOV-01                         |
 
 ## 12. Cần bổ sung? (review)
 
-| # | Thiếu | Mức | Đề xuất |
-|---|-------|:---:|---------|
-| 1 | Spark chart % sẵn sàng theo thời gian | P1 | Optional widget |
+| # | Thiếu                                 | Mức | Đề xuất         |
+|---|---------------------------------------|:---:|-----------------|
+| 1 | Spark chart % sẵn sàng theo thời gian | P1  | Optional widget |
 
 ## 13. Liên kết
 

@@ -4,9 +4,9 @@
 
 ## Ubiquitous Language
 
-| Term | Definition |
-|-----|------------|
-| `LinkSetCf01` | Cấu hình chi tiết |
+| Term                     | Definition        |
+|--------------------------|-------------------|
+| `LinkSetCf01`            | Cấu hình chi tiết |
 | `TaiKhoanHienThiMacDinh` | TK mặc định CF-01 |
 
 ## Business Rules

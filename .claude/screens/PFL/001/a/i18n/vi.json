@@ -1,46 +1,46 @@
 {
-  "screenId": "PFL-001",
-  "screenName": "Danh sách danh mục đầu tư",
-  "fields": {
-    "totalValue": "Tổng giá trị",
-    "totalGainLoss": "Tổng lãi/lỗ",
-    "totalPortfolioCount": "Số danh mục",
-    "pendingOrderCount": "Lệnh chờ",
-    "portfolioName": "Tên danh mục",
-    "portfolioValue": "Giá trị",
-    "gainLoss": "Lãi/Lỗ",
-    "gainLossPercent": "%",
-    "status": "Trạng thái",
-    "actions": "Hành động"
-  },
-  "messages": {
-    "loading": "Đang tải...",
-    "error": "Đã xảy ra lỗi",
-    "noData": "Không có dữ liệu",
-    "save": "Lưu",
-    "cancel": "Hủy",
-    "delete": "Xóa",
-    "edit": "Sửa",
-    "add": "Thêm",
-    "create": "Tạo mới",
-    "export": "Xuất Excel",
-    "refresh": "Làm mới",
-    "confirm": "Xác nhận",
-    "success": "Thành công",
-    "view": "Xem",
-    "noPortfolios": "Chưa có danh mục nào",
-    "createFirst": "Tạo danh mục đầu tiên"
-  },
-  "sections": {
-    "header": "Tiêu đề",
-    "kpi": "Tổng quan",
-    "list": "Danh sách"
-  },
-  "ENUM": {
-    "PORTFOLIO_STATUS": {
-      "ACTIVE": "Hoạt động",
-      "INACTIVE": "Không hoạt động",
-      "ARCHIVED": "Đã lưu trữ"
+    "screenId": "PFL-001",
+    "screenName": "Danh sách danh mục đầu tư",
+    "fields": {
+        "totalValue": "Tổng giá trị",
+        "totalGainLoss": "Tổng lãi/lỗ",
+        "totalPortfolioCount": "Số danh mục",
+        "pendingOrderCount": "Lệnh chờ",
+        "portfolioName": "Tên danh mục",
+        "portfolioValue": "Giá trị",
+        "gainLoss": "Lãi/Lỗ",
+        "gainLossPercent": "%",
+        "status": "Trạng thái",
+        "actions": "Hành động"
+    },
+    "messages": {
+        "loading": "Đang tải...",
+        "error": "Đã xảy ra lỗi",
+        "noData": "Không có dữ liệu",
+        "save": "Lưu",
+        "cancel": "Hủy",
+        "delete": "Xóa",
+        "edit": "Sửa",
+        "add": "Thêm",
+        "create": "Tạo mới",
+        "export": "Xuất Excel",
+        "refresh": "Làm mới",
+        "confirm": "Xác nhận",
+        "success": "Thành công",
+        "view": "Xem",
+        "noPortfolios": "Chưa có danh mục nào",
+        "createFirst": "Tạo danh mục đầu tiên"
+    },
+    "sections": {
+        "header": "Tiêu đề",
+        "kpi": "Tổng quan",
+        "list": "Danh sách"
+    },
+    "ENUM": {
+        "PORTFOLIO_STATUS": {
+            "ACTIVE": "Hoạt động",
+            "INACTIVE": "Không hoạt động",
+            "ARCHIVED": "Đã lưu trữ"
+        }
     }
-  }
 }

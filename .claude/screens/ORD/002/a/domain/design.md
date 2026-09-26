@@ -4,14 +4,14 @@
 
 ## Ubiquitous Language
 
-| Term | Definition |
-|-----|------------|
-| Order | Lệnh giao dịch mua/bán chứng khoán |
-| Fill | Lần khớp lệnh |
-| Side | Hướng lệnh (BUY/SELL) |
-| Order Type | Loại lệnh (MARKET/LIMIT) |
-| Status | Trạng thái lệnh |
-| Commission | Phí giao dịch |
+| Term       | Definition                         |
+|------------|------------------------------------|
+| Order      | Lệnh giao dịch mua/bán chứng khoán |
+| Fill       | Lần khớp lệnh                      |
+| Side       | Hướng lệnh (BUY/SELL)              |
+| Order Type | Loại lệnh (MARKET/LIMIT)           |
+| Status     | Trạng thái lệnh                    |
+| Commission | Phí giao dịch                      |
 
 ---
 
@@ -197,34 +197,34 @@ interface OrderCancelled {
 ## Business Rules
 
 1. **Order Validation**
-   - `quantity > 0`
-   - `price > 0` for LIMIT orders
-   - Portfolio must exist and be active
-   - Security must exist
+    - `quantity > 0`
+    - `price > 0` for LIMIT orders
+    - Portfolio must exist and be active
+    - Security must exist
 
 2. **Balance Check (BUY)**
-   - `available_balance >= total_amount + fee`
-   - Total = quantity × price
-   - Fee = total × 0.003 (0.3%)
+    - `available_balance >= total_amount + fee`
+    - Total = quantity × price
+    - Fee = total × 0.003 (0.3%)
 
 3. **Position Check (SELL)**
-   - `position.quantity >= order.quantity`
-   - Position must be in the same portfolio
+    - `position.quantity >= order.quantity`
+    - Position must be in the same portfolio
 
 4. **Fill Processing**
-   - Fills are recorded immediately
-   - `filledQuantity` increases with each fill
-   - `remainingQuantity = quantity - filledQuantity`
-   - When `remainingQuantity = 0`, order becomes FILLED
+    - Fills are recorded immediately
+    - `filledQuantity` increases with each fill
+    - `remainingQuantity = quantity - filledQuantity`
+    - When `remainingQuantity = 0`, order becomes FILLED
 
 5. **Cancellation**
-   - Only PENDING and PARTIAL orders can be cancelled
-   - FILLED, CANCELLED, REJECTED orders cannot be cancelled
+    - Only PENDING and PARTIAL orders can be cancelled
+    - FILLED, CANCELLED, REJECTED orders cannot be cancelled
 
 6. **Fee Calculation**
-   - Fee rate: 0.3%
-   - `fee = filledAmount × 0.003`
-   - Minimum fee: 0 (no minimum for MVP)
+    - Fee rate: 0.3%
+    - `fee = filledAmount × 0.003`
+    - Minimum fee: 0 (no minimum for MVP)
 
 ---
 

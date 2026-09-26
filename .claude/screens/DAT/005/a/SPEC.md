@@ -1,31 +1,33 @@
 # DAT-005 — Giả định vận hành phục vụ dự báo
 
-| | |
-|--|--|
-| **Loại** | Main |
-| **Phân hệ** | DATA |
-| **Parent** | [04-nguon-du-lieu.md](../../04-nguon-du-lieu.md) |
-| **Menu** | Nguồn dữ liệu → Drivers dự báo |
-| **Persona chính** | KTT, CFO |
-| **Priority MVP** | P1 |
-| **Độ chín** | B |
+|                   |                                                  |
+|-------------------|--------------------------------------------------|
+| **Loại**          | Main                                             |
+| **Phân hệ**       | DATA                                             |
+| **Parent**        | [04-nguon-du-lieu.md](../../04-nguon-du-lieu.md) |
+| **Menu**          | Nguồn dữ liệu → Drivers dự báo                   |
+| **Persona chính** | KTT, CFO                                         |
+| **Priority MVP**  | P1                                               |
+| **Độ chín**       | B                                                |
 
 ---
 
 ## 1. Mục đích (1–2 câu)
 
-Nguồn *Chi chắc / Thu chắc* bổ sung ngoài AR/AP: lịch trả nợ vay và chi định kỳ — feed MAIN-CF-02 theo schema import SSOT.
+Nguồn *Chi chắc / Thu chắc* bổ sung ngoài AR/AP: lịch trả nợ vay và chi định kỳ — feed MAIN-CF-02 theo schema import
+SSOT.
 
 ## 2. User story
 
-> Là **CFO**, tôi muốn **import/nhập lịch vay và chi cố định**, để **dự báo dòng tiền 13 tuần không chỉ dựa trên công nợ mở**.
+> Là **CFO**, tôi muốn **import/nhập lịch vay và chi cố định**, để **dự báo dòng tiền 13 tuần không chỉ dựa trên công nợ
+mở**.
 
 ## 3. Điều kiện vào / Deep-link
 
-| Từ | Điều kiện | Đến tiếp |
-|----|-----------|----------|
-| DATA-01 | CF-02 pack thiếu Vay | DATA-05 |
-| CF-02 | Thiếu driver | DATA-05 |
+| Từ      | Điều kiện            | Đến tiếp |
+|---------|----------------------|----------|
+| DATA-01 | CF-02 pack thiếu Vay | DATA-05  |
+| CF-02   | Thiếu driver         | DATA-05  |
 
 ## 4. Bố cục (wire)
 
@@ -41,40 +43,40 @@ Nguồn *Chi chắc / Thu chắc* bổ sung ngoài AR/AP: lịch trả nợ vay 
 
 ## 5. Trường & control
 
-| Mã | Nhãn VN | Kiểu | BB | Nguồn / Ghi chú |
-|----|---------|------|:--:|-----------------|
-| `loanId` | Hợp đồng vay | Text | ✓ | Tab A · unique với dueDate |
-| `bankName` | Ngân hàng | Text | ✓ | |
-| `dueDate` | Ngày đến hạn | Date | ✓ | `yyyy-MM-dd` |
-| `principal` | Gốc | Tiền | ✓ | VND |
-| `interest` | Lãi | Tiền | ✓ | Có thể 0 |
-| `status` | Trạng thái | Enum | ✓ | `Due` \| `Paid` |
-| `name` | Tên khoản chi | Text | ✓ | Tab B |
-| `amount` | Số tiền | Tiền | ✓ | |
-| `dayOfMonth` | Ngày trong tháng | Số | ✓ | 1–28 |
-| `active` | Bật/tắt | Bool | ✓ | |
-| `currency` | Tiền tệ | Text | ✓ | VND (meta) |
+| Mã           | Nhãn VN          | Kiểu | BB | Nguồn / Ghi chú            |
+|--------------|------------------|------|:--:|----------------------------|
+| `loanId`     | Hợp đồng vay     | Text | ✓  | Tab A · unique với dueDate |
+| `bankName`   | Ngân hàng        | Text | ✓  |                            |
+| `dueDate`    | Ngày đến hạn     | Date | ✓  | `yyyy-MM-dd`               |
+| `principal`  | Gốc              | Tiền | ✓  | VND                        |
+| `interest`   | Lãi              | Tiền | ✓  | Có thể 0                   |
+| `status`     | Trạng thái       | Enum | ✓  | `Due` \| `Paid`            |
+| `name`       | Tên khoản chi    | Text | ✓  | Tab B                      |
+| `amount`     | Số tiền          | Tiền | ✓  |                            |
+| `dayOfMonth` | Ngày trong tháng | Số   | ✓  | 1–28                       |
+| `active`     | Bật/tắt          | Bool | ✓  |                            |
+| `currency`   | Tiền tệ          | Text | ✓  | VND (meta)                 |
 
 ## 6. Table · Chart · Đa kỳ
 
-| | Giá trị |
-|--|---------|
-| AnalysisMode | Preview calendar 13W (grain W) |
-| Grain · Horizon | D theo dueDate; M cho recurring |
-| Bảng | 2 grid tab |
-| Chart | Bar chi chắc 13 tuần |
-| series_id | `cf.forecast.committed_out` (sau publish) |
-| TC-01…05 | N/A trên DATA; CF-02 sau feed |
+|                 | Giá trị                                   |
+|-----------------|-------------------------------------------|
+| AnalysisMode    | Preview calendar 13W (grain W)            |
+| Grain · Horizon | D theo dueDate; M cho recurring           |
+| Bảng            | 2 grid tab                                |
+| Chart           | Bar chi chắc 13 tuần                      |
+| series_id       | `cf.forecast.committed_out` (sau publish) |
+| TC-01…05        | N/A trên DATA; CF-02 sau feed             |
 
 ## 7. Hành động
 
-| Nút | Kết quả | Quyền |
-|-----|---------|-------|
-| **Tải mẫu** | `cf_drivers.json` | KTT |
-| **Import** | Validate V-DRV-* | KTT, QTV |
-| **Thêm dòng** | Row mới | KTT, CFO |
-| **Publish nháp drivers** | DATA-01 pack CF-02 | KTT |
-| **Xem trên CF-02** | Deep-link forecast | CFO |
+| Nút                      | Kết quả            | Quyền    |
+|--------------------------|--------------------|----------|
+| **Tải mẫu**              | `cf_drivers.json`  | KTT      |
+| **Import**               | Validate V-DRV-*   | KTT, QTV |
+| **Thêm dòng**            | Row mới            | KTT, CFO |
+| **Publish nháp drivers** | DATA-01 pack CF-02 | KTT      |
+| **Xem trên CF-02**       | Deep-link forecast | CFO      |
 
 ## 8. Quy tắc & validation
 
@@ -86,39 +88,40 @@ Nguồn *Chi chắc / Thu chắc* bổ sung ngoài AR/AP: lịch trả nợ vay 
 
 ## 9. API / dữ liệu
 
-| Method | Resource |
-|--------|----------|
-| GET | `/data/drivers/loans` |
-| GET | `/data/drivers/recurring` |
-| POST | `/data/drivers/import` |
-| POST | `/data/drivers/publish-draft` |
-| GET | `/data/drivers/preview-13w?asOf=` |
+| Method | Resource                          |
+|--------|-----------------------------------|
+| GET    | `/data/drivers/loans`             |
+| GET    | `/data/drivers/recurring`         |
+| POST   | `/data/drivers/import`            |
+| POST   | `/data/drivers/publish-draft`     |
+| GET    | `/data/drivers/preview-13w?asOf=` |
 
-Schema + sample: [IMPORT-SCHEMAS §6](../../../ba-prototype/mock/IMPORT-SCHEMAS.md) · [`cf_drivers.json`](../../../ba-prototype/mock/samples/cf_drivers.json).
+Schema + sample: [IMPORT-SCHEMAS §6](../../../ba-prototype/mock/IMPORT-SCHEMAS.md) · [
+`cf_drivers.json`](../../../ba-prototype/mock/samples/cf_drivers.json).
 
 ## 10. Empty / Error / Stale
 
-| State | Copy VN |
-|-------|---------|
-| Chưa có driver | *"Chưa có lịch vay/chi định kỳ — CF-02 có thể thiếu chi chắc."* |
-| Import lỗi | *"{n} dòng lỗi — [Xuất lỗi] / xem V-DRV."* |
-| Trùng loanId+dueDate | *"Dòng trùng — kiểm tra lại."* |
+| State                | Copy VN                                                         |
+|----------------------|-----------------------------------------------------------------|
+| Chưa có driver       | *"Chưa có lịch vay/chi định kỳ — CF-02 có thể thiếu chi chắc."* |
+| Import lỗi           | *"{n} dòng lỗi — [Xuất lỗi] / xem V-DRV."*                      |
+| Trùng loanId+dueDate | *"Dòng trùng — kiểm tra lại."*                                  |
 
 ## 11. UAT tối thiểu
 
-| ID | Given | When | Then |
-|----|-------|------|------|
-| UAT-DATA05-01 | Sample `cf_drivers.json` | Import + Publish | DATA-01 CF-02 Vay = Đủ |
-| UAT-DATA05-02 | Chi lương ngày 5 | CF-02 | Xuất hiện tuần tương ứng |
-| UAT-DATA05-03 | status=Paid | Preview 13W | Không cộng vào tổng |
-| UAT-DATA05-04 | dayOfMonth=31 | Import | Lỗi V-DRV-03 |
+| ID            | Given                    | When             | Then                     |
+|---------------|--------------------------|------------------|--------------------------|
+| UAT-DATA05-01 | Sample `cf_drivers.json` | Import + Publish | DATA-01 CF-02 Vay = Đủ   |
+| UAT-DATA05-02 | Chi lương ngày 5         | CF-02            | Xuất hiện tuần tương ứng |
+| UAT-DATA05-03 | status=Paid              | Preview 13W      | Không cộng vào tổng      |
+| UAT-DATA05-04 | dayOfMonth=31            | Import           | Lỗi V-DRV-03             |
 
 ## 12. Cần bổ sung? (review)
 
-| # | Thiếu | Mức | Đề xuất |
-|---|-------|:---:|---------|
-| 1 | Thu chắc / lịch thu ngoài AR | P1 | Mở rộng schema `inflows[]` |
-| 2 | Multi-currency drivers | Out | MVP VND only |
+| # | Thiếu                        | Mức | Đề xuất                    |
+|---|------------------------------|:---:|----------------------------|
+| 1 | Thu chắc / lịch thu ngoài AR | P1  | Mở rộng schema `inflows[]` |
+| 2 | Multi-currency drivers       | Out | MVP VND only               |
 
 **Đã đóng:** Schema import + sample + wire preview 13W (G2 dư).
 

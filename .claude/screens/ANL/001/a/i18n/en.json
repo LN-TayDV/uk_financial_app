@@ -1,34 +1,34 @@
 {
-  "screenId": "ANL-001",
-  "screenName": "Portfolio Analytics",
-  "fields": {
-    "totalReturn": "Total Return",
-    "ytdReturn": "YTD Return",
-    "year1Return": "1 Year",
-    "year3Return": "3 Years",
-    "alpha": "Alpha",
-    "beta": "Beta",
-    "sharpeRatio": "Sharpe Ratio",
-    "maxDrawdown": "Max Drawdown",
-    "sector": "Sector",
-    "allocation": "Allocation",
-    "value": "Value",
-    "percentage": "%"
-  },
-  "messages": {
-    "performance": "Performance",
-    "allocation": "Allocation",
-    "risk": "Risk",
-    "rebalance": "Rebalance",
-    "export": "Export",
-    "compare": "Compare",
-    "noData": "No data available",
-    "loading": "Calculating..."
-  },
-  "sections": {
-    "kpi": "Metrics",
-    "performanceChart": "Performance Chart",
-    "allocationChart": "Allocation Chart",
-    "holdings": "Holdings"
-  }
+    "screenId": "ANL-001",
+    "screenName": "Portfolio Analytics",
+    "fields": {
+        "totalReturn": "Total Return",
+        "ytdReturn": "YTD Return",
+        "year1Return": "1 Year",
+        "year3Return": "3 Years",
+        "alpha": "Alpha",
+        "beta": "Beta",
+        "sharpeRatio": "Sharpe Ratio",
+        "maxDrawdown": "Max Drawdown",
+        "sector": "Sector",
+        "allocation": "Allocation",
+        "value": "Value",
+        "percentage": "%"
+    },
+    "messages": {
+        "performance": "Performance",
+        "allocation": "Allocation",
+        "risk": "Risk",
+        "rebalance": "Rebalance",
+        "export": "Export",
+        "compare": "Compare",
+        "noData": "No data available",
+        "loading": "Calculating..."
+    },
+    "sections": {
+        "kpi": "Metrics",
+        "performanceChart": "Performance Chart",
+        "allocationChart": "Allocation Chart",
+        "holdings": "Holdings"
+    }
 }

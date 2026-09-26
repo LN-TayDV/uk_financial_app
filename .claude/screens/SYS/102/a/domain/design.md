@@ -4,10 +4,10 @@
 
 ## Ubiquitous Language
 
-| Term | Definition |
-|-----|------------|
-| `PhuongPhapVAT` | PP VAT |
-| `KyKeKhaiVAT` | Kỳ kê khai VAT |
+| Term            | Definition     |
+|-----------------|----------------|
+| `PhuongPhapVAT` | PP VAT         |
+| `KyKeKhaiVAT`   | Kỳ kê khai VAT |
 
 ## Business Rules
 

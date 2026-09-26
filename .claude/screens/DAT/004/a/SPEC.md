@@ -1,14 +1,14 @@
 # DAT-004 — Công nợ mở (Phải thu / Phải trả)
 
-| | |
-|--|--|
-| **Loại** | Main |
-| **Phân hệ** | DATA |
-| **Parent** | [04-nguon-du-lieu.md](../../04-nguon-du-lieu.md) |
-| **Menu** | Nguồn dữ liệu → Công nợ mở |
-| **Persona chính** | KTT, QTV |
-| **Priority MVP** | P0 |
-| **Độ chín** | B |
+|                   |                                                  |
+|-------------------|--------------------------------------------------|
+| **Loại**          | Main                                             |
+| **Phân hệ**       | DATA                                             |
+| **Parent**        | [04-nguon-du-lieu.md](../../04-nguon-du-lieu.md) |
+| **Menu**          | Nguồn dữ liệu → Công nợ mở                       |
+| **Persona chính** | KTT, QTV                                         |
+| **Priority MVP**  | P0                                               |
+| **Độ chín**       | B                                                |
 
 ---
 
@@ -18,14 +18,15 @@ Nạp open items AR/AP chi tiết cho aging, DSO/DPO và feed thu/chi chắc và
 
 ## 2. User story
 
-> Là **KTT**, tôi muốn **import danh sách hóa đơn phải thu/trả còn mở**, để **APAR phân tích và CF dự báo dùng lịch thu/chi thực**.
+> Là **KTT**, tôi muốn **import danh sách hóa đơn phải thu/trả còn mở**, để **APAR phân tích và CF dự báo dùng lịch
+thu/chi thực**.
 
 ## 3. Điều kiện vào / Deep-link
 
-| Từ | Điều kiện | Đến tiếp |
-|----|-----------|----------|
-| DATA-01 | AR/AP Thiếu | DATA-04 tab tương ứng |
-| APAR-01/02 | Mở nguồn | DATA-04 |
+| Từ         | Điều kiện   | Đến tiếp              |
+|------------|-------------|-----------------------|
+| DATA-01    | AR/AP Thiếu | DATA-04 tab tương ứng |
+| APAR-01/02 | Mở nguồn    | DATA-04               |
 
 ## 4. Bố cục (wire)
 
@@ -41,39 +42,39 @@ Nạp open items AR/AP chi tiết cho aging, DSO/DPO và feed thu/chi chắc và
 
 ## 5. Trường & control
 
-| Mã | Nhãn VN | Kiểu | BB | Nguồn / Ghi chú |
-|----|---------|------|:--:|-----------------|
-| `invoiceId` | Mã hóa đơn | Text | ✓ | |
-| `DoiTac` | Đối tác (KH/NCC) | Text | ✓ | |
-| `NgayPhatHanh` | Ngày phát hành | Date | ✓ | |
-| `HanThanhToan` | Hạn thanh toán | Date | ✓ | |
-| `SoTienGoc` | Số tiền gốc | Tiền | ✓ | |
-| `SoTienConNo` | Còn nợ | Tiền | ✓ | |
-| `QuaHanNgay` | Quá hạn (ngày) | Số | | `max(0, asOf−Hạn)` — preview map bucket G3 |
-| `bucket_id` | Bucket | Enum | | Preview theo chuẩn APAR (CURRENT…PD90P) |
-| `Loai` | Phải thu / Phải trả | Tab | ✓ | SRC_AR / SRC_AP |
-| `asOf` | Ngày snapshot | Date | ✓ | EOM khuyến nghị |
+| Mã             | Nhãn VN             | Kiểu | BB | Nguồn / Ghi chú                            |
+|----------------|---------------------|------|:--:|--------------------------------------------|
+| `invoiceId`    | Mã hóa đơn          | Text | ✓  |                                            |
+| `DoiTac`       | Đối tác (KH/NCC)    | Text | ✓  |                                            |
+| `NgayPhatHanh` | Ngày phát hành      | Date | ✓  |                                            |
+| `HanThanhToan` | Hạn thanh toán      | Date | ✓  |                                            |
+| `SoTienGoc`    | Số tiền gốc         | Tiền | ✓  |                                            |
+| `SoTienConNo`  | Còn nợ              | Tiền | ✓  |                                            |
+| `QuaHanNgay`   | Quá hạn (ngày)      | Số   |    | `max(0, asOf−Hạn)` — preview map bucket G3 |
+| `bucket_id`    | Bucket              | Enum |    | Preview theo chuẩn APAR (CURRENT…PD90P)    |
+| `Loai`         | Phải thu / Phải trả | Tab  | ✓  | SRC_AR / SRC_AP                            |
+| `asOf`         | Ngày snapshot       | Date | ✓  | EOM khuyến nghị                            |
 
 ## 6. Table · Chart · Đa kỳ
 
-| | Giá trị |
-|--|---------|
-| AnalysisMode mặc định | SINGLE snapshot asOf |
-| Grain · Horizon | Snapshot theo kỳ EOM |
-| Bảng | Grid open items |
-| Chart | N/A (APAR có aging chart) |
-| series_id | N/A |
-| TC-01…05 | N/A |
+|                       | Giá trị                   |
+|-----------------------|---------------------------|
+| AnalysisMode mặc định | SINGLE snapshot asOf      |
+| Grain · Horizon       | Snapshot theo kỳ EOM      |
+| Bảng                  | Grid open items           |
+| Chart                 | N/A (APAR có aging chart) |
+| series_id             | N/A                       |
+| TC-01…05              | N/A                       |
 
 ## 7. Hành động
 
-| Nút | Kết quả | Quyền |
-|-----|---------|-------|
-| **Import** | Validate V-AR/AP | KTT, QTV |
-| **Xem trước** | Preview | KTT |
-| **Publish nháp AR/AP** | DATA-01 cập nhật | KTT |
-| **Xuất lỗi dòng** | Excel lỗi | KTT |
-| **Mở APAR insight** | → APAR-01/02 | CFO, KTT |
+| Nút                    | Kết quả          | Quyền    |
+|------------------------|------------------|----------|
+| **Import**             | Validate V-AR/AP | KTT, QTV |
+| **Xem trước**          | Preview          | KTT      |
+| **Publish nháp AR/AP** | DATA-01 cập nhật | KTT      |
+| **Xuất lỗi dòng**      | Excel lỗi        | KTT      |
+| **Mở APAR insight**    | → APAR-01/02     | CFO, KTT |
 
 ## 8. Quy tắc & validation
 
@@ -83,36 +84,36 @@ Nạp open items AR/AP chi tiết cho aging, DSO/DPO và feed thu/chi chắc và
 
 ## 9. API / dữ liệu
 
-| Method | Resource |
-|--------|----------|
-| GET | `/data/arap?type=AR|AP&asOf=` |
-| POST | `/data/arap/import` |
-| POST | `/data/arap/publish-draft` |
-| GET | `/data/arap/validation-errors` |
+| Method | Resource                       |
+|--------|--------------------------------|
+| GET    | `/data/arap?type=AR            |AP&asOf=` |
+| POST   | `/data/arap/import`            |
+| POST   | `/data/arap/publish-draft`     |
+| GET    | `/data/arap/validation-errors` |
 
 Schema §3–§4: `ar_open_items.json`, `ap_open_items.json`.
 
 ## 10. Empty / Error / Stale
 
-| State | Copy VN |
-|-------|---------|
+| State       | Copy VN                                  |
+|-------------|------------------------------------------|
 | Chưa import | *"Chưa có dữ liệu công nợ mở. [Import]"* |
-| Dòng lỗi | *"{n} dòng không hợp lệ — [Xuất lỗi]"* |
-| Stale asOf | Badge *Stale* theo SET-DATA-03 |
+| Dòng lỗi    | *"{n} dòng không hợp lệ — [Xuất lỗi]"*   |
+| Stale asOf  | Badge *Stale* theo SET-DATA-03           |
 
 ## 11. UAT tối thiểu
 
-| ID | Given | When | Then |
-|----|-------|------|------|
-| UAT-DATA04-01 | Sample AR hợp lệ | Publish | DATA-01 AR = Đủ |
-| UAT-DATA04-02 | Còn nợ > gốc | Import | Lỗi validate |
-| UAT-DATA04-03 | Đủ AR | Mở APAR | Link APAR-01 hoạt động |
+| ID            | Given            | When    | Then                   |
+|---------------|------------------|---------|------------------------|
+| UAT-DATA04-01 | Sample AR hợp lệ | Publish | DATA-01 AR = Đủ        |
+| UAT-DATA04-02 | Còn nợ > gốc     | Import  | Lỗi validate           |
+| UAT-DATA04-03 | Đủ AR            | Mở APAR | Link APAR-01 hoạt động |
 
 ## 12. Cần bổ sung? (review)
 
-| # | Thiếu | Mức | Đề xuất |
-|---|-------|:---:|---------|
-| 1 | Import master hạn mức đối tác | P1 | SET-APAR |
+| # | Thiếu                         | Mức | Đề xuất  |
+|---|-------------------------------|:---:|----------|
+| 1 | Import master hạn mức đối tác | P1  | SET-APAR |
 
 **Đã đóng:** Layout Import/Publish + preview bucket (G2/G3 liên kết).
 

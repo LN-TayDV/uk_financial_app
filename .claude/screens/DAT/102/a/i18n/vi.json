@@ -1,30 +1,30 @@
 {
-  "screenId": "DAT-102",
-  "screenName": "DAT-102 — Mapping chỉ tiêu & quy tắc validate",
-  "fields": {
-    "BangMapBCTC": "Bảng map BCTC",
-    "MaNoiBo": "Mã nội bộ",
-    "CotFile": "Cột file",
-    "MaDongTT": "Mã dòng thông tư",
-    "PackFieldRules": "Field theo pack",
-    "ChoPhepTinhWCTuCA_CL": "Tính WC từ CA−CL"
-  },
-  "messages": {
-    "loading": "Đang tải...",
-    "error": "Đã xảy ra lỗi",
-    "noData": "Không có dữ liệu",
-    "save": "Lưu",
-    "cancel": "Hủy",
-    "delete": "Xóa",
-    "edit": "Sửa",
-    "add": "Thêm",
-    "export": "Xuất Excel",
-    "refresh": "Làm mới",
-    "search": "Tìm kiếm",
-    "filter": "Lọc",
-    "confirm": "Xác nhận",
-    "success": "Thành công",
-    "required": "Bắt buộc",
-    "invalid": "Không hợp lệ"
-  }
+    "screenId": "DAT-102",
+    "screenName": "DAT-102 — Mapping chỉ tiêu & quy tắc validate",
+    "fields": {
+        "BangMapBCTC": "Bảng map BCTC",
+        "MaNoiBo": "Mã nội bộ",
+        "CotFile": "Cột file",
+        "MaDongTT": "Mã dòng thông tư",
+        "PackFieldRules": "Field theo pack",
+        "ChoPhepTinhWCTuCA_CL": "Tính WC từ CA−CL"
+    },
+    "messages": {
+        "loading": "Đang tải...",
+        "error": "Đã xảy ra lỗi",
+        "noData": "Không có dữ liệu",
+        "save": "Lưu",
+        "cancel": "Hủy",
+        "delete": "Xóa",
+        "edit": "Sửa",
+        "add": "Thêm",
+        "export": "Xuất Excel",
+        "refresh": "Làm mới",
+        "search": "Tìm kiếm",
+        "filter": "Lọc",
+        "confirm": "Xác nhận",
+        "success": "Thành công",
+        "required": "Bắt buộc",
+        "invalid": "Không hợp lệ"
+    }
 }

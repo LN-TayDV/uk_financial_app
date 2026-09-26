@@ -4,9 +4,9 @@
 
 ## Entity List
 
-| Entity | Type | Fields |
-|--------|------|--------|
-| `Beta` | ValueObject | Beta |
+| Entity | Type        | Fields |
+|--------|-------------|--------|
+| `Beta` | ValueObject | Beta   |
 
 ## Relationships
 

@@ -4,12 +4,12 @@
 
 ## Entity List
 
-| Entity | Type | Fields |
-|--------|------|--------|
-| `KyBaoCao` | ValueObject | Kỳ neo / kỳ nộp |
-| `PhuongPhap` | ValueObject | Phương pháp |
-| `CheDoKeToan` | ValueObject | Chế độ KT |
-| `ViewMode` | ValueObject | Hiển thị |
+| Entity        | Type        | Fields          |
+|---------------|-------------|-----------------|
+| `KyBaoCao`    | ValueObject | Kỳ neo / kỳ nộp |
+| `PhuongPhap`  | ValueObject | Phương pháp     |
+| `CheDoKeToan` | ValueObject | Chế độ KT       |
+| `ViewMode`    | ValueObject | Hiển thị        |
 
 ## Relationships
 

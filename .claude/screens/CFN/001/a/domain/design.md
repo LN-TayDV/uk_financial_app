@@ -4,13 +4,13 @@
 
 ## Ubiquitous Language
 
-| Term | Definition |
-|-----|------------|
-| `AnalysisMode` | Chế độ |
-| `OnlyCertified` | Chỉ CERT |
-| `VongQuayTaiSan` | Vòng quay TS |
-| `HeSoDonBay` | Đòn bẩy |
-| `EVA` | EVA / LN kinh tế |
+| Term             | Definition       |
+|------------------|------------------|
+| `AnalysisMode`   | Chế độ           |
+| `OnlyCertified`  | Chỉ CERT         |
+| `VongQuayTaiSan` | Vòng quay TS     |
+| `HeSoDonBay`     | Đòn bẩy          |
+| `EVA`            | EVA / LN kinh tế |
 
 ## Business Rules
 

@@ -1,14 +1,14 @@
 # CFN-002 — Đánh giá Sức khỏe Tài chính (Z-Score)
 
-| | |
-|--|--|
-| **Loại** | Main |
-| **Phân hệ** | CFO |
-| **Parent** | [05-phan-he-phan-tich-cfo.md](../../05-phan-he-phan-tich-cfo.md) |
-| **Menu** | Phân tích CFO → Z-Score |
-| **Persona chính** | CFO, GD, KTT |
-| **Priority MVP** | P0 |
-| **Độ chín** | B |
+|                   |                                                                  |
+|-------------------|------------------------------------------------------------------|
+| **Loại**          | Main                                                             |
+| **Phân hệ**       | CFO                                                              |
+| **Parent**        | [05-phan-he-phan-tich-cfo.md](../../05-phan-he-phan-tich-cfo.md) |
+| **Menu**          | Phân tích CFO → Z-Score                                          |
+| **Persona chính** | CFO, GD, KTT                                                     |
+| **Priority MVP**  | P0                                                               |
+| **Độ chín**       | B                                                                |
 
 ---
 
@@ -18,14 +18,15 @@
 
 ## 2. User story
 
-> Là **CFO**, tôi muốn **xem Z-Score và vùng rủi ro theo thời gian**, để **phát hiện xu hướng suy giảm sức khỏe tài chính sớm**.
+> Là **CFO**, tôi muốn **xem Z-Score và vùng rủi ro theo thời gian**, để **phát hiện xu hướng suy giảm sức khỏe tài
+chính sớm**.
 
 ## 3. Điều kiện vào / Deep-link
 
-| Từ | Điều kiện | Đến tiếp |
-|----|-----------|----------|
-| TS Hub | metric `cfo.zscore` | CFO-02 |
-| Deep-link | `?from=&to=` | Prefill 12Q |
+| Từ        | Điều kiện           | Đến tiếp    |
+|-----------|---------------------|-------------|
+| TS Hub    | metric `cfo.zscore` | CFO-02      |
+| Deep-link | `?from=&to=`        | Prefill 12Q |
 
 ## 4. Bố cục (wire)
 
@@ -39,37 +40,37 @@
 
 ## 5. Trường & control
 
-| Mã | Nhãn VN | Kiểu | BB | Nguồn / Ghi chú |
-|----|---------|------|:--:|-----------------|
-| `TuKy` / `DenKy` | Dải | Period | ✓ | Mặc định 12Q |
-| `ZScore` | Điểm Z | Số | | `#236` |
-| `VungRuiRo` | Vùng rủi ro | Label màu | | An toàn / Cảnh báo / Nguy hiểm |
-| `X1_WC_TA` … `X5_DT_TA` | Thành phần Altman | Số | | Tooltip VN |
-| `BoTrongSo` | Bộ trọng số | Dropdown | | Altman gốc / Điều chỉnh VN |
-| `GaugeZ` | Đồng hồ Z | Gauge | | Kỳ chọn |
-| `ICR` | Khả năng trả lãi | Lần | | `#128` · tab headroom |
-| `DebtEBITDA` | Nợ / EBITDA | Lần | | `#397` |
-| `DSCR` | DSCR | Lần | | `#399` |
-| `HeadroomPct` | % còn tới ngưỡng | % | | UI:COV_HEADROOM |
+| Mã                      | Nhãn VN           | Kiểu      | BB | Nguồn / Ghi chú                |
+|-------------------------|-------------------|-----------|:--:|--------------------------------|
+| `TuKy` / `DenKy`        | Dải               | Period    | ✓  | Mặc định 12Q                   |
+| `ZScore`                | Điểm Z            | Số        |    | `#236`                         |
+| `VungRuiRo`             | Vùng rủi ro       | Label màu |    | An toàn / Cảnh báo / Nguy hiểm |
+| `X1_WC_TA` … `X5_DT_TA` | Thành phần Altman | Số        |    | Tooltip VN                     |
+| `BoTrongSo`             | Bộ trọng số       | Dropdown  |    | Altman gốc / Điều chỉnh VN     |
+| `GaugeZ`                | Đồng hồ Z         | Gauge     |    | Kỳ chọn                        |
+| `ICR`                   | Khả năng trả lãi  | Lần       |    | `#128` · tab headroom          |
+| `DebtEBITDA`            | Nợ / EBITDA       | Lần       |    | `#397`                         |
+| `DSCR`                  | DSCR              | Lần       |    | `#399`                         |
+| `HeadroomPct`           | % còn tới ngưỡng  | %         |    | UI:COV_HEADROOM                |
 
 ## 6. Table · Chart · Đa kỳ
 
-| | Giá trị |
-|--|---------|
-| AnalysisMode mặc định | RANGE 12Q |
-| Grain · Horizon | Q · 12Q |
-| Bảng | Kỳ \| Z \| X1–X5 \| Vùng \| CERT |
-| Chart | Line Z + band vùng |
-| series_id | `cfo.zscore` |
-| TC-01…05 | Có |
+|                       | Giá trị                          |
+|-----------------------|----------------------------------|
+| AnalysisMode mặc định | RANGE 12Q                        |
+| Grain · Horizon       | Q · 12Q                          |
+| Bảng                  | Kỳ \| Z \| X1–X5 \| Vùng \| CERT |
+| Chart                 | Line Z + band vùng               |
+| series_id             | `cfo.zscore`                     |
+| TC-01…05              | Có                               |
 
 ## 7. Hành động
 
-| Nút | Kết quả | Quyền |
-|-----|---------|-------|
-| **Xuất Excel** | Export bảng | CFO, GD |
-| **? Explain** | UI-EXPLAIN Z + Xi | Xem |
-| **→ TS Hub** | MAIN-TS-01 | CFO |
+| Nút            | Kết quả           | Quyền   |
+|----------------|-------------------|---------|
+| **Xuất Excel** | Export bảng       | CFO, GD |
+| **? Explain**  | UI-EXPLAIN Z + Xi | Xem     |
+| **→ TS Hub**   | MAIN-TS-01        | CFO     |
 
 ## 8. Quy tắc & validation
 
@@ -79,32 +80,32 @@
 
 ## 9. API / dữ liệu
 
-| Method | Resource |
-|--------|----------|
-| GET | `/analytics/matrix?metrics=ZScore,X1,...` |
-| GET | `/explain?kpiCode=ZScore&periodId=` |
+| Method | Resource                                  |
+|--------|-------------------------------------------|
+| GET    | `/analytics/matrix?metrics=ZScore,X1,...` |
+| GET    | `/explain?kpiCode=ZScore&periodId=`       |
 
 ## 10. Empty / Error / Stale
 
-| State | Copy VN |
-|-------|---------|
+| State         | Copy VN                              |
+|---------------|--------------------------------------|
 | Thiếu EBIT/WC | *"Thiếu chỉ tiêu BCTC cho Z-Score."* |
-| Nháp | Badge *Nháp* trên bảng |
+| Nháp          | Badge *Nháp* trên bảng               |
 
 ## 11. UAT tối thiểu
 
-| ID | Given | When | Then |
-|----|-------|------|------|
-| UAT-CFO02-01 | 12Q Z đủ | RANGE | Line + bảng 12 cột |
-| UAT-CFO02-02 | Click kỳ Q1 | Select row | Gauge cập nhật Z Q1 |
-| UAT-CFO02-03 | Z < ngưỡng xám | Hiển thị | Vùng *Cảnh báo* màu vàng |
+| ID           | Given          | When       | Then                     |
+|--------------|----------------|------------|--------------------------|
+| UAT-CFO02-01 | 12Q Z đủ       | RANGE      | Line + bảng 12 cột       |
+| UAT-CFO02-02 | Click kỳ Q1    | Select row | Gauge cập nhật Z Q1      |
+| UAT-CFO02-03 | Z < ngưỡng xám | Hiển thị   | Vùng *Cảnh báo* màu vàng |
 
 ## 12. Cần bổ sung? (review)
 
-| # | Thiếu | Mức | Đề xuất |
-|---|-------|:---:|---------|
-| 1 | Export PDF one-pager | P1 | P1-2 gap |
-| 2 | Ngưỡng vùng VN chính xác | P1 | BA sign-off |
+| # | Thiếu                    | Mức | Đề xuất     |
+|---|--------------------------|:---:|-------------|
+| 1 | Export PDF one-pager     | P1  | P1-2 gap    |
+| 2 | Ngưỡng vùng VN chính xác | P1  | BA sign-off |
 
 **Đã chốt tận dụng:** tab Covenant headroom `#128/#397/#399` (formulas-map §8).
 

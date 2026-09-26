@@ -4,17 +4,17 @@
 
 ## Entity List
 
-| Entity | Type | Fields |
-|--------|------|--------|
-| `kpiCode` | ValueObject | Mã KPI |
-| `formulaRef` | ValueObject | Tham chiếu công thức |
-| `TenChiSo` | ValueObject | Tên chỉ số |
-| `value` | ValueObject | Giá trị |
-| `unit` | ValueObject | Đơn vị |
-| `periodId` | ValueObject | Kỳ |
-| `certificationId` | ValueObject | Mã chứng nhận |
-| `asOf` | ValueObject | Cập nhật lúc |
-| `paramHash` | ValueObject | Hash tham số |
+| Entity            | Type        | Fields               |
+|-------------------|-------------|----------------------|
+| `kpiCode`         | ValueObject | Mã KPI               |
+| `formulaRef`      | ValueObject | Tham chiếu công thức |
+| `TenChiSo`        | ValueObject | Tên chỉ số           |
+| `value`           | ValueObject | Giá trị              |
+| `unit`            | ValueObject | Đơn vị               |
+| `periodId`        | ValueObject | Kỳ                   |
+| `certificationId` | ValueObject | Mã chứng nhận        |
+| `asOf`            | ValueObject | Cập nhật lúc         |
+| `paramHash`       | ValueObject | Hash tham số         |
 
 ## Relationships
 

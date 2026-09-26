@@ -1,14 +1,14 @@
 # SYS-104 — Phân quyền màn hình
 
-| | |
-|--|--|
-| **Loại** | Setting |
-| **Phân hệ** | SYS |
-| **Parent** | [07-cai-dat-he-thong.md](../../07-cai-dat-he-thong.md) |
-| **Menu** | Cài đặt → Phân quyền |
-| **Persona chính** | QTV |
-| **Priority MVP** | P0 |
-| **Độ chín** | C |
+|                   |                                                        |
+|-------------------|--------------------------------------------------------|
+| **Loại**          | Setting                                                |
+| **Phân hệ**       | SYS                                                    |
+| **Parent**        | [07-cai-dat-he-thong.md](../../07-cai-dat-he-thong.md) |
+| **Menu**          | Cài đặt → Phân quyền                                   |
+| **Persona chính** | QTV                                                    |
+| **Priority MVP**  | P0                                                     |
+| **Độ chín**       | C                                                      |
 
 ---
 
@@ -22,9 +22,9 @@ Ma trận vai trò × màn (Xem / Cấu hình) cho HOME, CFO, FORM, CF, APAR, DA
 
 ## 3. Điều kiện vào / Deep-link
 
-| Từ | Điều kiện | Đến tiếp |
-|----|-----------|----------|
-| Triển khai | Sau SYS-05 | SYS-104 |
+| Từ         | Điều kiện  | Đến tiếp |
+|------------|------------|----------|
+| Triển khai | Sau SYS-05 | SYS-104  |
 
 ## 4. Bố cục (wire)
 
@@ -40,12 +40,12 @@ Ma trận vai trò × màn (Xem / Cấu hình) cho HOME, CFO, FORM, CF, APAR, DA
 
 ## 5. Trường & control
 
-| Mã | Nhãn VN | Kiểu | BB | Nguồn / Ghi chú |
-|----|---------|------|:--:|-----------------|
-| `MaTranQuyen` | Ma trận | Grid | ✓ | Screen × Role |
-| `QuyenXem` | Xem | Enum | | |
-| `QuyenCauHinh` | Cấu hình | Enum | | |
-| `VaiTro` | Vai trò | Column | ✓ | KTT/CFO/GD/QTV |
+| Mã             | Nhãn VN  | Kiểu   | BB | Nguồn / Ghi chú |
+|----------------|----------|--------|:--:|-----------------|
+| `MaTranQuyen`  | Ma trận  | Grid   | ✓  | Screen × Role   |
+| `QuyenXem`     | Xem      | Enum   |    |                 |
+| `QuyenCauHinh` | Cấu hình | Enum   |    |                 |
+| `VaiTro`       | Vai trò  | Column | ✓  | KTT/CFO/GD/QTV  |
 
 **Mặc định tham chiếu parent §5:** KTT DATA Full; CFO CFO Full; GD xem; QTV Full.
 
@@ -55,11 +55,11 @@ N/A.
 
 ## 7. Hành động
 
-| Nút | Kết quả | Quyền |
-|-----|---------|-------|
-| **Lưu** | Áp dụng RBAC | QTV |
-| **Hủy** | Discard | QTV |
-| **Khôi phục mặc định** | Factory matrix | QTV |
+| Nút                    | Kết quả        | Quyền |
+|------------------------|----------------|-------|
+| **Lưu**                | Áp dụng RBAC   | QTV   |
+| **Hủy**                | Discard        | QTV   |
+| **Khôi phục mặc định** | Factory matrix | QTV   |
 
 ## 8. Quy tắc & validation
 
@@ -69,29 +69,29 @@ N/A.
 
 ## 9. API / dữ liệu
 
-| Method | Resource |
-|--------|----------|
+| Method  | Resource                    |
+|---------|-----------------------------|
 | GET/PUT | `/settings/sys/permissions` |
 
 ## 10. Empty / Error / Stale
 
-| State | Copy VN |
-|-------|---------|
+| State         | Copy VN                              |
+|---------------|--------------------------------------|
 | Khóa QTV Full | Validation *"Không thể thu hẹp QTV"* |
 
 ## 11. UAT tối thiểu
 
-| ID | Given | When | Then |
-|----|-------|------|------|
-| UAT-SETSYS04-01 | GD Xem only CFO | Login GD | Vào CFO-01 OK; SET deny |
-| UAT-SETSYS04-02 | KTT DATA Full | Login KTT | Publish DATA OK |
+| ID              | Given           | When      | Then                    |
+|-----------------|-----------------|-----------|-------------------------|
+| UAT-SETSYS04-01 | GD Xem only CFO | Login GD  | Vào CFO-01 OK; SET deny |
+| UAT-SETSYS04-02 | KTT DATA Full   | Login KTT | Publish DATA OK         |
 
 ## 12. Cần bổ sung? (review)
 
-| # | Thiếu | Mức | Đề xuất |
-|---|-------|:---:|---------|
-| 1 | Granularity per-screen file 41 | P1 | Map screenId |
-| 2 | **Matrix UI wire** | P0 | §4 invented |
+| # | Thiếu                          | Mức | Đề xuất      |
+|---|--------------------------------|:---:|--------------|
+| 1 | Granularity per-screen file 41 | P1  | Map screenId |
+| 2 | **Matrix UI wire**             | P0  | §4 invented  |
 
 ## 13. Liên kết
 

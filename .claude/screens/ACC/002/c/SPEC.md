@@ -1,12 +1,12 @@
 # ACC-002c — Rút tiền Modal
 
-| | |
-|--|--|
-| **Loại** | Modal |
-| **Phân hệ** | ACC |
-| **Parent** | [ACC-001a](../../001/a/SPEC.md), [ACC-002a](../a/SPEC.md) |
-| **Priority** | P0 |
-| **Độ chín** | A |
+|              |                                                           |
+|--------------|-----------------------------------------------------------|
+| **Loại**     | Modal                                                     |
+| **Phân hệ**  | ACC                                                       |
+| **Parent**   | [ACC-001a](../../001/a/SPEC.md), [ACC-002a](../a/SPEC.md) |
+| **Priority** | P0                                                        |
+| **Độ chín**  | A                                                         |
 
 ---
 
@@ -20,8 +20,8 @@ Modal rút tiền từ tài khoản.
 
 ## 3. Điều kiện vào
 
-| Từ | Điều kiện |
-|-----|-----------|
+| Từ      | Điều kiện        |
+|---------|------------------|
 | ACC-001 | Click "Rút tiền" |
 | ACC-002 | Click "Rút tiền" |
 
@@ -60,37 +60,37 @@ Modal rút tiền từ tài khoản.
 
 ## 5. Trường & control
 
-| Mã | Nhãn | Kiểu | BB | Validation |
-|----|-------|------|:--:|------------|
-| accountId | Tài khoản | Display | | Read-only |
-| availableBalance | Khả dụng | Display | | Read-only |
-| amount | Số tiền | Number | ✓ | > 0, ≤ available_balance, ≤ max_withdraw |
-| bankCode | Ngân hàng | Select | ✓ | Required |
-| bankAccountNumber | STK | Text | ✓ | Required, valid bank account |
-| bankAccountName | Tên chủ TK | Text | ✓ | Required |
+| Mã                | Nhãn       | Kiểu    | BB | Validation                               |
+|-------------------|------------|---------|:--:|------------------------------------------|
+| accountId         | Tài khoản  | Display |    | Read-only                                |
+| availableBalance  | Khả dụng   | Display |    | Read-only                                |
+| amount            | Số tiền    | Number  | ✓  | > 0, ≤ available_balance, ≤ max_withdraw |
+| bankCode          | Ngân hàng  | Select  | ✓  | Required                                 |
+| bankAccountNumber | STK        | Text    | ✓  | Required, valid bank account             |
+| bankAccountName   | Tên chủ TK | Text    | ✓  | Required                                 |
 
 ## 6. Validation Rules
 
-| Rule | Message |
-|------|---------|
-| amount > 0 | "Số tiền phải lớn hơn 0" |
+| Rule                        | Message                           |
+|-----------------------------|-----------------------------------|
+| amount > 0                  | "Số tiền phải lớn hơn 0"          |
 | amount <= available_balance | "Số tiền vượt quá số dư khả dụng" |
-| amount <= max_withdraw | "Số tiền vượt quá hạn mức rút" |
-| bankAccountNumber required | "Vui lòng nhập số tài khoản" |
-| bankAccountName required | "Vui lòng nhập tên chủ tài khoản" |
+| amount <= max_withdraw      | "Số tiền vượt quá hạn mức rút"    |
+| bankAccountNumber required  | "Vui lòng nhập số tài khoản"      |
+| bankAccountName required    | "Vui lòng nhập tên chủ tài khoản" |
 
 ## 7. Hành động
 
-| Nút | Kết quả |
-|-----|---------|
+| Nút              | Kết quả                         |
+|------------------|---------------------------------|
 | **Xác nhận rút** | POST /api/accounts/:id/withdraw |
-| **Hủy** | Đóng modal |
+| **Hủy**          | Đóng modal                      |
 
 ## 8. API / dữ liệu
 
-| Method | Resource |
-|--------|----------|
-| POST | /api/accounts/:id/withdraw |
+| Method | Resource                   |
+|--------|----------------------------|
+| POST   | /api/accounts/:id/withdraw |
 
 ## 9. Withdrawal Summary Calculation
 

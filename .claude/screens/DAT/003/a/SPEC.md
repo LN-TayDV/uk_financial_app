@@ -1,32 +1,34 @@
 # DAT-003 — Tiền mặt & Sao kê ngân hàng
 
-| | |
-|--|--|
-| **Loại** | Main |
-| **Phân hệ** | DATA |
-| **Parent** | [04-nguon-du-lieu.md](../../04-nguon-du-lieu.md) |
-| **Menu** | Nguồn dữ liệu → Tiền mặt & Sao kê |
-| **Persona chính** | KTT, QTV |
-| **Priority MVP** | P0 |
-| **Độ chín** | B |
+|                   |                                                  |
+|-------------------|--------------------------------------------------|
+| **Loại**          | Main                                             |
+| **Phân hệ**       | DATA                                             |
+| **Parent**        | [04-nguon-du-lieu.md](../../04-nguon-du-lieu.md) |
+| **Menu**          | Nguồn dữ liệu → Tiền mặt & Sao kê                |
+| **Persona chính** | KTT, QTV                                         |
+| **Priority MVP**  | P0                                               |
+| **Độ chín**       | B                                                |
 
 ---
 
 ## 1. Mục đích (1–2 câu)
 
-Nạp số dư và giao dịch ngân hàng phục vụ thanh khoản thực (CF-01/02) — đối chiếu mềm với TIEN trên BCTC, không bank-rec kế toán.
+Nạp số dư và giao dịch ngân hàng phục vụ thanh khoản thực (CF-01/02) — đối chiếu mềm với TIEN trên BCTC, không bank-rec
+kế toán.
 
 ## 2. User story
 
-> Là **KTT**, tôi muốn **import sao kê và xem tổng khả dụng theo tài khoản**, để **CF dashboard và dự báo dùng số thực**.
+> Là **KTT**, tôi muốn **import sao kê và xem tổng khả dụng theo tài khoản**, để **CF dashboard và dự báo dùng số thực
+**.
 
 ## 3. Điều kiện vào / Deep-link
 
-| Từ | Điều kiện | Đến tiếp |
-|----|-----------|----------|
-| DATA-01 | Ô NH Thiếu/Stale | DATA-03 |
-| SET-CF-01 | Cấu hình TK | DATA-03 danh sách TK |
-| CF-01 | Nguồn dữ liệu | DATA-03 |
+| Từ        | Điều kiện        | Đến tiếp             |
+|-----------|------------------|----------------------|
+| DATA-01   | Ô NH Thiếu/Stale | DATA-03              |
+| SET-CF-01 | Cấu hình TK      | DATA-03 danh sách TK |
+| CF-01     | Nguồn dữ liệu    | DATA-03              |
 
 ## 4. Bố cục (wire)
 
@@ -43,42 +45,42 @@ Nạp số dư và giao dịch ngân hàng phục vụ thanh khoản thực (CF-
 
 ## 5. Trường & control
 
-| Mã | Nhãn VN | Kiểu | BB | Nguồn / Ghi chú |
-|----|---------|------|:--:|-----------------|
-| `accountId` | Mã tài khoản | Text | ✓ | |
-| `TenNganHang` | Ngân hàng | Text | ✓ | SET-CF-01 |
-| `SoTaiKhoan` | Số tài khoản | Text | ✓ | |
-| `SoDu` | Số dư | Tiền | ✓ | |
-| `asOf` | Cập nhật đến | Date | ✓ | Stale rule |
-| `totalAvailable` | Tổng khả dụng | Tiền | | Σ TK |
-| `txnDate` | Ngày giao dịch | Date | | Tab GD |
-| `NoiDung` | Nội dung | Text | | |
-| `SoTienThu` | Thu | Tiền | | |
-| `SoTienChi` | Chi | Tiền | | |
-| `SoDuSauGD` | Số dư sau GD | Tiền | | |
-| `NguonSo` | Nguồn | Badge | | Import / Feed |
-| `LechBctcNh` | Lệch BCTC–NH | % | | SET-DATA-03 |
+| Mã               | Nhãn VN        | Kiểu  | BB | Nguồn / Ghi chú |
+|------------------|----------------|-------|:--:|-----------------|
+| `accountId`      | Mã tài khoản   | Text  | ✓  |                 |
+| `TenNganHang`    | Ngân hàng      | Text  | ✓  | SET-CF-01       |
+| `SoTaiKhoan`     | Số tài khoản   | Text  | ✓  |                 |
+| `SoDu`           | Số dư          | Tiền  | ✓  |                 |
+| `asOf`           | Cập nhật đến   | Date  | ✓  | Stale rule      |
+| `totalAvailable` | Tổng khả dụng  | Tiền  |    | Σ TK            |
+| `txnDate`        | Ngày giao dịch | Date  |    | Tab GD          |
+| `NoiDung`        | Nội dung       | Text  |    |                 |
+| `SoTienThu`      | Thu            | Tiền  |    |                 |
+| `SoTienChi`      | Chi            | Tiền  |    |                 |
+| `SoDuSauGD`      | Số dư sau GD   | Tiền  |    |                 |
+| `NguonSo`        | Nguồn          | Badge |    | Import / Feed   |
+| `LechBctcNh`     | Lệch BCTC–NH   | %     |    | SET-DATA-03     |
 
 ## 6. Table · Chart · Đa kỳ
 
-| | Giá trị |
-|--|---------|
-| AnalysisMode mặc định | SINGLE (asOf snapshot) |
-| Grain · Horizon | D cho GD; M cho tổng |
-| Bảng | TK + GD grid |
-| Chart | N/A trên màn DATA (CF-01 có chart) |
-| series_id | N/A |
-| TC-01…05 | N/A |
+|                       | Giá trị                            |
+|-----------------------|------------------------------------|
+| AnalysisMode mặc định | SINGLE (asOf snapshot)             |
+| Grain · Horizon       | D cho GD; M cho tổng               |
+| Bảng                  | TK + GD grid                       |
+| Chart                 | N/A trên màn DATA (CF-01 có chart) |
+| series_id             | N/A                                |
+| TC-01…05              | N/A                                |
 
 ## 7. Hành động
 
-| Nút | Kết quả | Quyền |
-|-----|---------|-------|
+| Nút                 | Kết quả            | Quyền    |
+|---------------------|--------------------|----------|
 | **Import CSV/JSON** | Validate V-BANK-01 | KTT, QTV |
-| **Feed NH** | Đồng bộ API | QTV |
-| **Publish nháp** | Cập nhật DATA-01 | KTT |
-| **Mở SET-CF-01** | Cấu hình TK | KTT, QTV |
-| **Mở CF-01** | Xem insight | CFO, KTT |
+| **Feed NH**         | Đồng bộ API        | QTV      |
+| **Publish nháp**    | Cập nhật DATA-01   | KTT      |
+| **Mở SET-CF-01**    | Cấu hình TK        | KTT, QTV |
+| **Mở CF-01**        | Xem insight        | CFO, KTT |
 
 ## 8. Quy tắc & validation
 
@@ -89,38 +91,38 @@ Nạp số dư và giao dịch ngân hàng phục vụ thanh khoản thực (CF-
 
 ## 9. API / dữ liệu
 
-| Method | Resource |
-|--------|----------|
-| GET | `/data/bank/balances?asOf=` |
-| GET | `/data/bank/transactions?from=&to=` |
-| POST | `/data/bank/import` |
-| POST | `/data/bank/sync` |
-| POST | `/data/bank/publish-draft` |
+| Method | Resource                            |
+|--------|-------------------------------------|
+| GET    | `/data/bank/balances?asOf=`         |
+| GET    | `/data/bank/transactions?from=&to=` |
+| POST   | `/data/bank/import`                 |
+| POST   | `/data/bank/sync`                   |
+| POST   | `/data/bank/publish-draft`          |
 
 Schema: IMPORT-SCHEMAS §5 · `bank_cash.json`.
 
 ## 10. Empty / Error / Stale
 
-| State | Copy VN |
-|-------|---------|
+| State            | Copy VN                                      |
+|------------------|----------------------------------------------|
 | Chưa liên kết TK | *"Chưa cấu hình tài khoản. [Cấu hình ngay]"* |
-| Stale | *"Số dư chưa cập nhật {n} ngày."* |
-| Import lỗi | *"File không đúng schema — xem mẫu."* |
+| Stale            | *"Số dư chưa cập nhật {n} ngày."*            |
+| Import lỗi       | *"File không đúng schema — xem mẫu."*        |
 
 ## 11. UAT tối thiểu
 
-| ID | Given | When | Then |
-|----|-------|------|------|
-| UAT-DATA03-01 | Sample bank_cash.json | Import | Tổng = Σ TK |
-| UAT-DATA03-02 | Lệch BCTC > ngưỡng | Publish | Warn trên DATA-01 |
-| UAT-DATA03-03 | asOf > 2 ngày | Mở ma trận | Ô NH = Stale |
+| ID            | Given                 | When       | Then              |
+|---------------|-----------------------|------------|-------------------|
+| UAT-DATA03-01 | Sample bank_cash.json | Import     | Tổng = Σ TK       |
+| UAT-DATA03-02 | Lệch BCTC > ngưỡng    | Publish    | Warn trên DATA-01 |
+| UAT-DATA03-03 | asOf > 2 ngày         | Mở ma trận | Ô NH = Stale      |
 
 ## 12. Cần bổ sung? (review)
 
-| # | Thiếu | Mức | Đề xuất |
-|---|-------|:---:|---------|
-| 1 | Luồng Feed NH vs Import file | P1 | product/14 integrations |
-| 2 | UAT thêm feed lỗi | P1 | |
+| # | Thiếu                        | Mức | Đề xuất                 |
+|---|------------------------------|:---:|-------------------------|
+| 1 | Luồng Feed NH vs Import file | P1  | product/14 integrations |
+| 2 | UAT thêm feed lỗi            | P1  |                         |
 
 **Đã đóng:** Wire layout tab + Import/Publish (G2 một phần).
 

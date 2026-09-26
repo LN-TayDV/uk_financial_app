@@ -4,16 +4,16 @@
 
 ## Ubiquitous Language
 
-| Term | Definition |
-|-----|------------|
-| `kpiCode` | Mã KPI |
-| `formulaRef` | Tham chiếu công thức |
-| `TenChiSo` | Tên chỉ số |
-| `value` | Giá trị |
-| `unit` | Đơn vị |
-| `periodId` | Kỳ |
-| `certificationId` | Mã chứng nhận |
-| `asOf` | Cập nhật lúc |
+| Term              | Definition           |
+|-------------------|----------------------|
+| `kpiCode`         | Mã KPI               |
+| `formulaRef`      | Tham chiếu công thức |
+| `TenChiSo`        | Tên chỉ số           |
+| `value`           | Giá trị              |
+| `unit`            | Đơn vị               |
+| `periodId`        | Kỳ                   |
+| `certificationId` | Mã chứng nhận        |
+| `asOf`            | Cập nhật lúc         |
 
 ## Business Rules
 

@@ -1,14 +1,14 @@
 # CAS-102 — Kịch bản Dự báo Dòng tiền
 
-| | |
-|--|--|
-| **Loại** | Setting |
-| **Phân hệ** | CF |
-| **Parent** | [01-phan-he-dong-tien.md](../../01-phan-he-dong-tien.md) |
-| **Menu** | Dòng tiền → Cài đặt → Kịch bản dự báo |
-| **Persona chính** | KTT, CFO |
-| **Priority MVP** | P0 |
-| **Độ chín** | C |
+|                   |                                                          |
+|-------------------|----------------------------------------------------------|
+| **Loại**          | Setting                                                  |
+| **Phân hệ**       | CF                                                       |
+| **Parent**        | [01-phan-he-dong-tien.md](../../01-phan-he-dong-tien.md) |
+| **Menu**          | Dòng tiền → Cài đặt → Kịch bản dự báo                    |
+| **Persona chính** | KTT, CFO                                                 |
+| **Priority MVP**  | P0                                                       |
+| **Độ chín**       | C                                                        |
 
 ---
 
@@ -22,9 +22,9 @@
 
 ## 3. Điều kiện vào / Deep-link
 
-| Từ | Điều kiện | Đến tiếp |
-|----|-----------|----------|
-| CF-02 | Cài đặt kịch bản | CAS-102 |
+| Từ    | Điều kiện        | Đến tiếp |
+|-------|------------------|----------|
+| CF-02 | Cài đặt kịch bản | CAS-102  |
 
 ## 4. Bố cục (wire)
 
@@ -39,14 +39,14 @@
 
 ## 5. Trường & control
 
-| Mã | Nhãn VN | Kiểu | BB | Nguồn / Ghi chú |
-|----|---------|------|:--:|-----------------|
-| `TenKichBan` | Tên kịch bản | Text | ✓ | VD: Thận trọng Q3 |
-| `HeSoGiamDoanhThu` | Giảm doanh thu | % | | 10–30% xấu |
-| `SoNgayTreThu` | Trễ thu thêm | Số nguyên | | +7/+15/+30 |
-| `BienDongLaiSuat` | Biến động lãi vay | % | | |
-| `NguongTienMatAnToan` | Ngưỡng TM an toàn | Tiền | ✓ | CF-02 alert |
-| `MacDinh` | Mặc định | Checkbox | | Chỉ 1/DN |
+| Mã                    | Nhãn VN           | Kiểu      | BB | Nguồn / Ghi chú   |
+|-----------------------|-------------------|-----------|:--:|-------------------|
+| `TenKichBan`          | Tên kịch bản      | Text      | ✓  | VD: Thận trọng Q3 |
+| `HeSoGiamDoanhThu`    | Giảm doanh thu    | %         |    | 10–30% xấu        |
+| `SoNgayTreThu`        | Trễ thu thêm      | Số nguyên |    | +7/+15/+30        |
+| `BienDongLaiSuat`     | Biến động lãi vay | %         |    |                   |
+| `NguongTienMatAnToan` | Ngưỡng TM an toàn | Tiền      | ✓  | CF-02 alert       |
+| `MacDinh`             | Mặc định          | Checkbox  |    | Chỉ 1/DN          |
 
 ## 6. Table · Chart · Đa kỳ
 
@@ -54,12 +54,12 @@ N/A.
 
 ## 7. Hành động
 
-| Nút | Kết quả | Quyền |
-|-----|---------|-------|
-| **Thêm kịch bản** | Row mới | KTT, CFO |
-| **Lưu** | Lưu tất cả | KTT, CFO |
-| **Đặt mặc định** | Bỏ tick khác | CFO |
-| **Hủy** | Discard | KTT |
+| Nút               | Kết quả      | Quyền    |
+|-------------------|--------------|----------|
+| **Thêm kịch bản** | Row mới      | KTT, CFO |
+| **Lưu**           | Lưu tất cả   | KTT, CFO |
+| **Đặt mặc định**  | Bỏ tick khác | CFO      |
+| **Hủy**           | Discard      | KTT      |
 
 ## 8. Quy tắc & validation
 
@@ -69,30 +69,30 @@ N/A.
 
 ## 9. API / dữ liệu
 
-| Method | Resource |
-|--------|----------|
+| Method  | Resource                 |
+|---------|--------------------------|
 | GET/PUT | `/settings/cf/scenarios` |
 
 ## 10. Empty / Error / Stale
 
-| State | Copy VN |
-|-------|---------|
-| Chưa kịch bản | CF-02 block *"Chưa có kịch bản"* |
-| Không mặc định | Warn — dùng Cơ sở đầu tiên |
+| State          | Copy VN                          |
+|----------------|----------------------------------|
+| Chưa kịch bản  | CF-02 block *"Chưa có kịch bản"* |
+| Không mặc định | Warn — dùng Cơ sở đầu tiên       |
 
 ## 11. UAT tối thiểu
 
-| ID | Given | When | Then |
-|----|-------|------|------|
-| UAT-SETCF02-01 | 2 kịch bản, đặt mặc định | Lưu | CF-02 prefill đúng |
-| UAT-SETCF02-02 | Thiếu ngưỡng an toàn | Lưu | Validation lỗi |
+| ID             | Given                    | When | Then               |
+|----------------|--------------------------|------|--------------------|
+| UAT-SETCF02-01 | 2 kịch bản, đặt mặc định | Lưu  | CF-02 prefill đúng |
+| UAT-SETCF02-02 | Thiếu ngưỡng an toàn     | Lưu  | Validation lỗi     |
 
 ## 12. Cần bổ sung? (review)
 
-| # | Thiếu | Mức | Đề xuất |
-|---|-------|:---:|---------|
-| 1 | **Grid layout + inline edit** | P0 | §4 invented |
-| 2 | Preview tác động lên CF-02 | P1 | UX |
+| # | Thiếu                         | Mức | Đề xuất     |
+|---|-------------------------------|:---:|-------------|
+| 1 | **Grid layout + inline edit** | P0  | §4 invented |
+| 2 | Preview tác động lên CF-02    | P1  | UX          |
 
 ## 13. Liên kết
 

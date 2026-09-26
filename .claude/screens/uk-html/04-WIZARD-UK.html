@@ -1,356 +1,413 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>UK PATTERN 04: WIZARD - Multi-step</title>
-  <style>
-    :root {
-      --uk-app-primary: #1973B5;
-      --uk-app-primary-hover: #1565a8;
-      --uk-app-danger: #DB4F51;
-      --uk-app-border: #e8e8e8;
-      --uk-app-gap: 16px;
-      --uk-app-canvas: #f5f5f5;
-      --uk-app-surface: #ffffff;
-      --uk-app-surface-sunken: #fafafa;
-      --uk-app-text: #1a1a1a;
-      --uk-app-text-muted: #666666;
-      --uk-app-radius-lg: 8px;
-      --uk-app-action-height: 30px;
-      --uk-app-action-gap: 12px;
-      font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      background: var(--uk-app-canvas);
-      color: var(--uk-app-text);
-      font-size: 14px;
-      line-height: 1.5;
-    }
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>UK PATTERN 04: WIZARD - Multi-step</title>
+    <style>
+        :root {
+            --uk-app-primary: #1973B5;
+            --uk-app-primary-hover: #1565a8;
+            --uk-app-danger: #DB4F51;
+            --uk-app-border: #e8e8e8;
+            --uk-app-gap: 16px;
+            --uk-app-canvas: #f5f5f5;
+            --uk-app-surface: #ffffff;
+            --uk-app-surface-sunken: #fafafa;
+            --uk-app-text: #1a1a1a;
+            --uk-app-text-muted: #666666;
+            --uk-app-radius-lg: 8px;
+            --uk-app-action-height: 30px;
+            --uk-app-action-gap: 12px;
+            font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
 
-    /* ===== APP SHELL ===== */
-    #app {
-      display: flex;
-      flex-direction: column;
-      height: 100vh;
-    }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    /* ===== FUNCTION BAR ===== */
-    #functions-area {
-      background: var(--uk-app-surface);
-      border-bottom: 1px solid var(--uk-app-border);
-      padding: 8px 16px;
-      flex-shrink: 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .button-group {
-      display: flex;
-      gap: var(--uk-app-action-gap);
-    }
-    .button-group button {
-      height: var(--uk-app-action-height);
-      padding: 0 16px;
-      border-radius: 5px;
-      border: none;
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-    }
-    .button-group button.default { background: #CFCFCF; color: #545454; }
-    .button-group button.default:hover { background: #EAE8E8; }
-    .button-group button.primary { background: var(--uk-app-primary); color: white; }
-    .button-group button.primary:hover { background: var(--uk-app-primary-hover); }
+        body {
+            background: var(--uk-app-canvas);
+            color: var(--uk-app-text);
+            font-size: 14px;
+            line-height: 1.5;
+        }
 
-    /* ===== WIZARD CONTAINER ===== */
-    .wizard-container {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      padding: 12px;
-      background: var(--uk-app-canvas);
-    }
+        /* ===== APP SHELL ===== */
+        #app {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
 
-    /* ===== STEP INDICATOR ===== */
-    .wizard-steps {
-      background: var(--uk-app-surface);
-      border: 1px solid var(--uk-app-border);
-      border-radius: var(--uk-app-radius-lg);
-      padding: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 12px;
-      flex-shrink: 0;
-    }
-    .step {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      z-index: 1;
-    }
-    .step__circle {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 14px;
-      font-weight: 600;
-      background: #e0e0e0;
-      color: var(--uk-app-text-muted);
-    }
-    .step.is-completed .step__circle,
-    .step.is-active .step__circle {
-      background: var(--uk-app-primary);
-      color: white;
-    }
-    .step.is-active .step__circle {
-      box-shadow: 0 0 0 4px rgba(25, 115, 181, 0.2);
-    }
-    .step__label {
-      font-size: 13px;
-      color: var(--uk-app-text-muted);
-    }
-    .step.is-active .step__label {
-      color: var(--uk-app-primary);
-      font-weight: 500;
-    }
-    .step__line {
-      width: 80px;
-      height: 2px;
-      background: #e0e0e0;
-      margin: 0 12px;
-      margin-bottom: 24px;
-    }
-    .step__line.is-completed {
-      background: var(--uk-app-primary);
-    }
+        /* ===== FUNCTION BAR ===== */
+        #functions-area {
+            background: var(--uk-app-surface);
+            border-bottom: 1px solid var(--uk-app-border);
+            padding: 8px 16px;
+            flex-shrink: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
 
-    /* ===== WIZARD CONTENT ===== */
-    .wizard-content {
-      flex: 1;
-      background: var(--uk-app-surface);
-      border: 1px solid var(--uk-app-border);
-      border-radius: var(--uk-app-radius-lg);
-      padding: 30px;
-      overflow: auto;
-    }
-    .wizard-content__title {
-      font-size: 20px;
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-    .wizard-content__description {
-      color: var(--uk-app-text-muted);
-      margin-bottom: 24px;
-    }
+        .button-group {
+            display: flex;
+            gap: var(--uk-app-action-gap);
+        }
 
-    /* ===== FORM ===== */
-    .uk-app-form-stack {
-      max-width: 500px;
-    }
-    .uk-app-form-row {
-      display: grid;
-      grid-template-columns: 140px 1fr;
-      gap: 12px;
-      align-items: start;
-      margin-bottom: 16px;
-    }
-    .form-label {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--uk-app-text);
-      padding-top: 6px;
-    }
-    .form-label.required::after { content: '*'; color: var(--uk-app-danger); margin-left: 2px; }
+        .button-group button {
+            height: var(--uk-app-action-height);
+            padding: 0 16px;
+            border-radius: 5px;
+            border: none;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+        }
 
-    .ntsControl {
-      height: 32px;
-      border: 1px solid var(--uk-app-border);
-      border-radius: 4px;
-      background: white;
-      display: flex;
-      align-items: center;
-    }
-    .ntsControl input,
-    .ntsControl select,
-    .ntsControl textarea {
-      flex: 1;
-      border: none;
-      background: transparent;
-      padding: 6px 10px;
-      font-size: 14px;
-      outline: none;
-    }
-    .ntsControl select { cursor: pointer; }
-    .ntsControl.combo .nts-toggle-dropdown { padding: 0 8px; color: var(--uk-app-text-muted); }
-    .ntsControl textarea { height: auto; min-height: 80px; resize: vertical; }
+        .button-group button.default {
+            background: #CFCFCF;
+            color: #545454;
+        }
 
-    /* ===== CHECKBOX ===== */
-    .checkbox-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      height: 32px;
-    }
-    .checkbox-row input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      cursor: pointer;
-    }
-    .checkbox-row label {
-      font-size: 14px;
-      cursor: pointer;
-    }
+        .button-group button.default:hover {
+            background: #EAE8E8;
+        }
 
-    /* ===== CONFIRM SECTION ===== */
-    .confirm-section {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .confirm-item {
-      display: flex;
-      gap: 16px;
-      padding: 12px 16px;
-      background: var(--uk-app-surface-sunken);
-      border-radius: 4px;
-    }
-    .confirm-label {
-      font-weight: 500;
-      min-width: 100px;
-      color: var(--uk-app-text-muted);
-    }
-    .confirm-value {
-      color: var(--uk-app-text);
-    }
+        .button-group button.primary {
+            background: var(--uk-app-primary);
+            color: white;
+        }
 
-    /* ===== WIZARD FOOTER ===== */
-    .wizard-footer {
-      background: var(--uk-app-surface);
-      border: 1px solid var(--uk-app-border);
-      border-radius: var(--uk-app-radius-lg);
-      padding: 16px 20px;
-      display: flex;
-      justify-content: space-between;
-      margin-top: 12px;
-      flex-shrink: 0;
-    }
+        .button-group button.primary:hover {
+            background: var(--uk-app-primary-hover);
+        }
 
-    /* ===== PATTERN LABEL ===== */
-    .pattern-tag {
-      position: fixed;
-      top: 8px;
-      right: 8px;
-      background: rgba(0,0,0,0.8);
-      color: white;
-      padding: 6px 16px;
-      border-radius: 4px;
-      font-size: 12px;
-      font-family: monospace;
-      z-index: 1000;
-    }
-  </style>
+        /* ===== WIZARD CONTAINER ===== */
+        .wizard-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            padding: 12px;
+            background: var(--uk-app-canvas);
+        }
+
+        /* ===== STEP INDICATOR ===== */
+        .wizard-steps {
+            background: var(--uk-app-surface);
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+            flex-shrink: 0;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            z-index: 1;
+        }
+
+        .step__circle {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 600;
+            background: #e0e0e0;
+            color: var(--uk-app-text-muted);
+        }
+
+        .step.is-completed .step__circle,
+        .step.is-active .step__circle {
+            background: var(--uk-app-primary);
+            color: white;
+        }
+
+        .step.is-active .step__circle {
+            box-shadow: 0 0 0 4px rgba(25, 115, 181, 0.2);
+        }
+
+        .step__label {
+            font-size: 13px;
+            color: var(--uk-app-text-muted);
+        }
+
+        .step.is-active .step__label {
+            color: var(--uk-app-primary);
+            font-weight: 500;
+        }
+
+        .step__line {
+            width: 80px;
+            height: 2px;
+            background: #e0e0e0;
+            margin: 0 12px;
+            margin-bottom: 24px;
+        }
+
+        .step__line.is-completed {
+            background: var(--uk-app-primary);
+        }
+
+        /* ===== WIZARD CONTENT ===== */
+        .wizard-content {
+            flex: 1;
+            background: var(--uk-app-surface);
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg);
+            padding: 30px;
+            overflow: auto;
+        }
+
+        .wizard-content__title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .wizard-content__description {
+            color: var(--uk-app-text-muted);
+            margin-bottom: 24px;
+        }
+
+        /* ===== FORM ===== */
+        .uk-app-form-stack {
+            max-width: 500px;
+        }
+
+        .uk-app-form-row {
+            display: grid;
+            grid-template-columns: 140px 1fr;
+            gap: 12px;
+            align-items: start;
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--uk-app-text);
+            padding-top: 6px;
+        }
+
+        .form-label.required::after {
+            content: '*';
+            color: var(--uk-app-danger);
+            margin-left: 2px;
+        }
+
+        .ntsControl {
+            height: 32px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: 4px;
+            background: white;
+            display: flex;
+            align-items: center;
+        }
+
+        .ntsControl input,
+        .ntsControl select,
+        .ntsControl textarea {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 6px 10px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .ntsControl select {
+            cursor: pointer;
+        }
+
+        .ntsControl.combo .nts-toggle-dropdown {
+            padding: 0 8px;
+            color: var(--uk-app-text-muted);
+        }
+
+        .ntsControl textarea {
+            height: auto;
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        /* ===== CHECKBOX ===== */
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            height: 32px;
+        }
+
+        .checkbox-row input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .checkbox-row label {
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        /* ===== CONFIRM SECTION ===== */
+        .confirm-section {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .confirm-item {
+            display: flex;
+            gap: 16px;
+            padding: 12px 16px;
+            background: var(--uk-app-surface-sunken);
+            border-radius: 4px;
+        }
+
+        .confirm-label {
+            font-weight: 500;
+            min-width: 100px;
+            color: var(--uk-app-text-muted);
+        }
+
+        .confirm-value {
+            color: var(--uk-app-text);
+        }
+
+        /* ===== WIZARD FOOTER ===== */
+        .wizard-footer {
+            background: var(--uk-app-surface);
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg);
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            margin-top: 12px;
+            flex-shrink: 0;
+        }
+
+        /* ===== PATTERN LABEL ===== */
+        .pattern-tag {
+            position: fixed;
+            top: 8px;
+            right: 8px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-family: monospace;
+            z-index: 1000;
+        }
+    </style>
 </head>
 <body class="uk-vue-app">
-  <div id="app">
+<div id="app">
     <!-- FUNCTION BAR -->
     <div id="functions-area">
-      <div class="button-group">
-        <button class="default">Hủy</button>
-      </div>
-      <div class="button-group">
-        <button class="default">← Quay lại</button>
-        <button class="primary">Tiếp tục →</button>
-      </div>
+        <div class="button-group">
+            <button class="default">Hủy</button>
+        </div>
+        <div class="button-group">
+            <button class="default">← Quay lại</button>
+            <button class="primary">Tiếp tục →</button>
+        </div>
     </div>
 
     <!-- WIZARD CONTAINER -->
     <div class="wizard-container">
-      <!-- STEP INDICATOR -->
-      <div class="wizard-steps">
-        <div class="step is-completed">
-          <div class="step__circle">✓</div>
-          <span class="step__label">Bước 1</span>
-        </div>
-        <div class="step__line is-completed"></div>
-        <div class="step is-active">
-          <div class="step__circle">2</div>
-          <span class="step__label">Bước 2</span>
-        </div>
-        <div class="step__line"></div>
-        <div class="step">
-          <div class="step__circle">3</div>
-          <span class="step__label">Bước 3</span>
-        </div>
-        <div class="step__line"></div>
-        <div class="step">
-          <div class="step__circle">4</div>
-          <span class="step__label">Hoàn tất</span>
-        </div>
-      </div>
-
-      <!-- STEP CONTENT -->
-      <div class="wizard-content">
-        <h2 class="wizard-content__title">Bước 2: Cấu hình</h2>
-        <p class="wizard-content__description">Nhập thông tin cấu hình cho đối tượng mới.</p>
-
-        <div class="uk-app-form-stack">
-          <div class="uk-app-form-row">
-            <label class="form-label required">Tên</label>
-            <div class="ntsControl">
-              <input type="text" placeholder="Nhập tên...">
+        <!-- STEP INDICATOR -->
+        <div class="wizard-steps">
+            <div class="step is-completed">
+                <div class="step__circle">✓</div>
+                <span class="step__label">Bước 1</span>
             </div>
-          </div>
-
-          <div class="uk-app-form-row">
-            <label class="form-label required">Loại</label>
-            <div class="ntsControl combo">
-              <select>
-                <option value="">Chọn loại...</option>
-                <option value="A">Loại A</option>
-                <option value="B">Loại B</option>
-              </select>
-              <span class="nts-toggle-dropdown">▼</span>
+            <div class="step__line is-completed"></div>
+            <div class="step is-active">
+                <div class="step__circle">2</div>
+                <span class="step__label">Bước 2</span>
             </div>
-          </div>
-
-          <div class="uk-app-form-row">
-            <label class="form-label">Mô tả</label>
-            <div class="ntsControl">
-              <textarea placeholder="Nhập mô tả..."></textarea>
+            <div class="step__line"></div>
+            <div class="step">
+                <div class="step__circle">3</div>
+                <span class="step__label">Bước 3</span>
             </div>
-          </div>
-
-          <div class="uk-app-form-row">
-            <div class="checkbox-row">
-              <input type="checkbox" id="notify">
-              <label for="notify">Bật thông báo</label>
+            <div class="step__line"></div>
+            <div class="step">
+                <div class="step__circle">4</div>
+                <span class="step__label">Hoàn tất</span>
             </div>
-          </div>
         </div>
-      </div>
 
-      <!-- FOOTER -->
-      <div class="wizard-footer">
-        <div class="button-group">
-          <button class="default">Hủy</button>
+        <!-- STEP CONTENT -->
+        <div class="wizard-content">
+            <h2 class="wizard-content__title">Bước 2: Cấu hình</h2>
+            <p class="wizard-content__description">Nhập thông tin cấu hình cho đối tượng mới.</p>
+
+            <div class="uk-app-form-stack">
+                <div class="uk-app-form-row">
+                    <label class="form-label required">Tên</label>
+                    <div class="ntsControl">
+                        <input placeholder="Nhập tên..." type="text">
+                    </div>
+                </div>
+
+                <div class="uk-app-form-row">
+                    <label class="form-label required">Loại</label>
+                    <div class="ntsControl combo">
+                        <select>
+                            <option value="">Chọn loại...</option>
+                            <option value="A">Loại A</option>
+                            <option value="B">Loại B</option>
+                        </select>
+                        <span class="nts-toggle-dropdown">▼</span>
+                    </div>
+                </div>
+
+                <div class="uk-app-form-row">
+                    <label class="form-label">Mô tả</label>
+                    <div class="ntsControl">
+                        <textarea placeholder="Nhập mô tả..."></textarea>
+                    </div>
+                </div>
+
+                <div class="uk-app-form-row">
+                    <div class="checkbox-row">
+                        <input id="notify" type="checkbox">
+                        <label for="notify">Bật thông báo</label>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="button-group">
-          <button class="default">← Quay lại</button>
-          <button class="primary">Tiếp tục →</button>
+
+        <!-- FOOTER -->
+        <div class="wizard-footer">
+            <div class="button-group">
+                <button class="default">Hủy</button>
+            </div>
+            <div class="button-group">
+                <button class="default">← Quay lại</button>
+                <button class="primary">Tiếp tục →</button>
+            </div>
         </div>
-      </div>
     </div>
-  </div>
+</div>
 
-  <div class="pattern-tag">UK 04: WIZARD (Multi-step)</div>
+<div class="pattern-tag">UK 04: WIZARD (Multi-step)</div>
 </body>
 </html>

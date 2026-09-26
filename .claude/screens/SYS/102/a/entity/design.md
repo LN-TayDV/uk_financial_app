@@ -4,10 +4,10 @@
 
 ## Entity List
 
-| Entity | Type | Fields |
-|--------|------|--------|
-| `PhuongPhapVAT` | ValueObject | PP VAT |
-| `KyKeKhaiVAT` | ValueObject | Kỳ kê khai VAT |
+| Entity          | Type        | Fields         |
+|-----------------|-------------|----------------|
+| `PhuongPhapVAT` | ValueObject | PP VAT         |
+| `KyKeKhaiVAT`   | ValueObject | Kỳ kê khai VAT |
 
 ## Relationships
 

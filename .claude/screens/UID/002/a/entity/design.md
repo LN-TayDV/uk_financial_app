@@ -4,18 +4,18 @@
 
 ## Entity List
 
-| Entity | Type | Fields |
-|--------|------|--------|
-| `fromPeriodId` | ValueObject | Từ kỳ |
-| `toPeriodId` | ValueObject | Đến kỳ |
-| `analysisMode` | ValueObject | Chế độ kỳ |
-| `anchorPeriodId` | ValueObject | Kỳ neo |
-| `comparePeriodId` | ValueObject | Kỳ so |
-| `horizonPreset` | ValueObject | Preset |
-| `scenario` | ValueObject | Kịch bản |
-| `certOnly` | ValueObject | Chỉ CERT |
-| `allowedGrains` | ValueObject | Giới hạn |
-| `allowedModes` | ValueObject | Giới hạn |
+| Entity            | Type        | Fields    |
+|-------------------|-------------|-----------|
+| `fromPeriodId`    | ValueObject | Từ kỳ     |
+| `toPeriodId`      | ValueObject | Đến kỳ    |
+| `analysisMode`    | ValueObject | Chế độ kỳ |
+| `anchorPeriodId`  | ValueObject | Kỳ neo    |
+| `comparePeriodId` | ValueObject | Kỳ so     |
+| `horizonPreset`   | ValueObject | Preset    |
+| `scenario`        | ValueObject | Kịch bản  |
+| `certOnly`        | ValueObject | Chỉ CERT  |
+| `allowedGrains`   | ValueObject | Giới hạn  |
+| `allowedModes`    | ValueObject | Giới hạn  |
 
 ## Relationships
 

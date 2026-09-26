@@ -1,25 +1,25 @@
 {
-  "screenId": "SET-001",
-  "screenName": "Cài đặt",
-  "fields": {
-    "profile": "Hồ sơ",
-    "preferences": "Tùy chỉnh",
-    "notifications": "Thông báo",
-    "security": "Bảo mật",
-    "name": "Họ tên",
-    "email": "Email",
-    "phone": "Số điện thoại"
-  },
-  "messages": {
-    "save": "Lưu",
-    "cancel": "Hủy",
-    "editProfile": "Sửa hồ sơ",
-    "changePassword": "Đổi mật khẩu",
-    "enable2FA": "Kích hoạt 2FA",
-    "success": "Lưu thành công",
-    "error": "Đã xảy ra lỗi"
-  },
-  "sections": {
-    "tabs": "Tabs"
-  }
+    "screenId": "SET-001",
+    "screenName": "Cài đặt",
+    "fields": {
+        "profile": "Hồ sơ",
+        "preferences": "Tùy chỉnh",
+        "notifications": "Thông báo",
+        "security": "Bảo mật",
+        "name": "Họ tên",
+        "email": "Email",
+        "phone": "Số điện thoại"
+    },
+    "messages": {
+        "save": "Lưu",
+        "cancel": "Hủy",
+        "editProfile": "Sửa hồ sơ",
+        "changePassword": "Đổi mật khẩu",
+        "enable2FA": "Kích hoạt 2FA",
+        "success": "Lưu thành công",
+        "error": "Đã xảy ra lỗi"
+    },
+    "sections": {
+        "tabs": "Tabs"
+    }
 }

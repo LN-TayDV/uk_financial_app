@@ -1,12 +1,12 @@
 # TAX-002 — Báo cáo thuế
 
-| | |
-|--|--|
-| **Loại** | Main |
-| **Phân hệ** | TAX |
-| **Menu** | Tax → Báo cáo |
-| **Priority** | P1 |
-| **Độ chín** | A |
+|              |               |
+|--------------|---------------|
+| **Loại**     | Main          |
+| **Phân hệ**  | TAX           |
+| **Menu**     | Tax → Báo cáo |
+| **Priority** | P1            |
+| **Độ chín**  | A             |
 
 ---
 
@@ -20,10 +20,10 @@ Xem báo cáo thuế — tổng hợp thu nhập, thuế phải nộp theo năm.
 
 ## 3. Điều kiện vào / Deep-link
 
-| Từ | Điều kiện | Đến tiếp |
-|-----|-----------|-----------|
-| Menu | Có quyền | TAX-002 |
-| TAX-001 | Click "Báo cáo" | TAX-002 |
+| Từ      | Điều kiện       | Đến tiếp |
+|---------|-----------------|----------|
+| Menu    | Có quyền        | TAX-002  |
+| TAX-001 | Click "Báo cáo" | TAX-002  |
 
 ## 4. Bố cục (wire)
 
@@ -54,29 +54,29 @@ Xem báo cáo thuế — tổng hợp thu nhập, thuế phải nộp theo năm.
 
 ## 5. Trường & control
 
-| Mã | Nhãn | Kiểu | BB | Nguồn |
-|----|-------|------|:--:|--------|
-| taxYear | Năm thuế | Select | ✓ | |
-| totalIncome | Tổng thu nhập | Money | | API |
-| totalTax | Thuế TNCN | Money | | API |
-| netIncome | Thu nhập ròng | Money | | API |
-| paidTax | Thuế đã nộp | Money | | API |
-| outstandingTax | Thuế còn phải nộp | Money | | API |
+| Mã             | Nhãn              | Kiểu   | BB | Nguồn |
+|----------------|-------------------|--------|:--:|-------|
+| taxYear        | Năm thuế          | Select | ✓  |       |
+| totalIncome    | Tổng thu nhập     | Money  |    | API   |
+| totalTax       | Thuế TNCN         | Money  |    | API   |
+| netIncome      | Thu nhập ròng     | Money  |    | API   |
+| paidTax        | Thuế đã nộp       | Money  |    | API   |
+| outstandingTax | Thuế còn phải nộp | Money  |    | API   |
 
 ## 6. Hành động
 
-| Nút | Kết quả | Quyền |
-|-----|---------|--------|
-| **Xuất PDF** | Generate + download PDF | View |
-| **Xuất Excel** | Generate + download Excel | View |
+| Nút            | Kết quả                   | Quyền |
+|----------------|---------------------------|-------|
+| **Xuất PDF**   | Generate + download PDF   | View  |
+| **Xuất Excel** | Generate + download Excel | View  |
 
 ## 7. API / dữ liệu
 
-| Method | Resource |
-|--------|----------|
-| GET | /api/tax/report?year= |
-| GET | /api/tax/income?year= |
-| GET | /api/tax/lots?year= |
+| Method | Resource              |
+|--------|-----------------------|
+| GET    | /api/tax/report?year= |
+| GET    | /api/tax/income?year= |
+| GET    | /api/tax/lots?year=   |
 
 ## 8. Liên kết
 

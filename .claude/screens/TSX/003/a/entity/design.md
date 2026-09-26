@@ -4,8 +4,8 @@
 
 ## Entity List
 
-| Entity | Type | Fields |
-|--------|------|--------|
+| Entity         | Type        | Fields |
+|----------------|-------------|--------|
 | `AnalysisMode` | ValueObject | Chế độ |
 
 ## Relationships

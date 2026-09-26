@@ -4,12 +4,12 @@
 
 ## Ubiquitous Language
 
-| Term | Definition |
-|-----|------------|
-| `SoNgayStale_BCTC` | Stale BCTC (ngày) |
-| `SoNgayStale_BANK` | Stale NH (ngày) |
+| Term               | Definition         |
+|--------------------|--------------------|
+| `SoNgayStale_BCTC` | Stale BCTC (ngày)  |
+| `SoNgayStale_BANK` | Stale NH (ngày)    |
 | `SoNgayStale_ARAP` | Stale AR/AP (ngày) |
-| `EmailCanhBao` | Email cảnh báo |
+| `EmailCanhBao`     | Email cảnh báo     |
 
 ## Business Rules
 

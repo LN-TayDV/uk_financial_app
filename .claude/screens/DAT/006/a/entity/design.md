@@ -4,14 +4,14 @@
 
 ## Entity List
 
-| Entity | Type | Fields |
-|--------|------|--------|
-| `NguonBulk` | ValueObject | Loại nguồn |
-| `Grain` | ValueObject | Grain đích |
-| `PreviewMatrix` | ValueObject | Ma trận kỳ×field |
-| `TrangThaiKy` | ValueObject | OK / Thiếu / Trống |
-| `TrungVersion` | ValueObject | Trùng CERT? |
-| `GhiDeNhap` | ValueObject | Ghi đè nháp |
+| Entity          | Type        | Fields             |
+|-----------------|-------------|--------------------|
+| `NguonBulk`     | ValueObject | Loại nguồn         |
+| `Grain`         | ValueObject | Grain đích         |
+| `PreviewMatrix` | ValueObject | Ma trận kỳ×field   |
+| `TrangThaiKy`   | ValueObject | OK / Thiếu / Trống |
+| `TrungVersion`  | ValueObject | Trùng CERT?        |
+| `GhiDeNhap`     | ValueObject | Ghi đè nháp        |
 
 ## Relationships
 

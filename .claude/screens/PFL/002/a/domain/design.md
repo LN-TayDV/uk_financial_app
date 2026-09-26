@@ -4,14 +4,14 @@
 
 ## Ubiquitous Language
 
-| Term | Definition |
-|-----|------------|
-| Portfolio | Tập hợp các positions đầu tư |
-| Position | Số lượng chứng khoán đang nắm giữ |
-| Transaction | Giao dịch mua/bán chứng khoán |
-| Cost Basis | Giá mua trung bình |
-| Unrealized Gain/Loss | Lãi/lỗ chưa thực hiện |
-| Realized Gain/Loss | Lãi/lỗ đã thực hiện |
+| Term                 | Definition                        |
+|----------------------|-----------------------------------|
+| Portfolio            | Tập hợp các positions đầu tư      |
+| Position             | Số lượng chứng khoán đang nắm giữ |
+| Transaction          | Giao dịch mua/bán chứng khoán     |
+| Cost Basis           | Giá mua trung bình                |
+| Unrealized Gain/Loss | Lãi/lỗ chưa thực hiện             |
+| Realized Gain/Loss   | Lãi/lỗ đã thực hiện               |
 
 ---
 
@@ -254,26 +254,26 @@ interface TransactionExecuted {
 ## Business Rules
 
 1. **Portfolio Validation**
-   - Name: required, max 255 chars
-   - Currency: VND or USD
-   - Status: default ACTIVE
+    - Name: required, max 255 chars
+    - Currency: VND or USD
+    - Status: default ACTIVE
 
 2. **Position Validation**
-   - Quantity: > 0
-   - Price: > 0
-   - Security: must exist
+    - Quantity: > 0
+    - Price: > 0
+    - Security: must exist
 
 3. **Position Calculations**
-   - `marketValue = quantity * currentPrice`
-   - `costBasis = quantity * averageCost`
-   - `unrealizedGainLoss = marketValue - costBasis`
-   - `unrealizedGainLossPercent = (unrealizedGainLoss / costBasis) * 100`
+    - `marketValue = quantity * currentPrice`
+    - `costBasis = quantity * averageCost`
+    - `unrealizedGainLoss = marketValue - costBasis`
+    - `unrealizedGainLossPercent = (unrealizedGainLoss / costBasis) * 100`
 
 4. **Portfolio Calculations**
-   - `totalValue = Σ(positions.marketValue)`
-   - `totalCost = Σ(positions.costBasis)`
-   - `totalGainLoss = totalValue - totalCost`
-   - `totalGainLossPercent = (totalGainLoss / totalCost) * 100`
+    - `totalValue = Σ(positions.marketValue)`
+    - `totalCost = Σ(positions.costBasis)`
+    - `totalGainLoss = totalValue - totalCost`
+    - `totalGainLossPercent = (totalGainLoss / totalCost) * 100`
 
 ---
 

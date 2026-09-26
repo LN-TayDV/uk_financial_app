@@ -4,15 +4,15 @@
 
 ## Entity List
 
-| Entity | Type | Fields |
-|--------|------|--------|
-| `KyPhanTich` | ValueObject | Kỳ phân tích |
-| `BangSanSang` | ValueObject | Ma trận pack×source |
-| `TyLeSanSang` | ValueObject | % pack Đủ |
-| `DanhSachViecThieu` | ValueObject | Việc cần làm |
-| `CertificationBadge` | ValueObject | Nháp / Đã chốt |
-| `TrangThaiO` | ValueObject | Đủ / Thiếu / Stale / Lỗi / Thiếu kỳ |
-| `TabLichSu` | ValueObject | Lịch sử đa kỳ |
+| Entity               | Type        | Fields                              |
+|----------------------|-------------|-------------------------------------|
+| `KyPhanTich`         | ValueObject | Kỳ phân tích                        |
+| `BangSanSang`        | ValueObject | Ma trận pack×source                 |
+| `TyLeSanSang`        | ValueObject | % pack Đủ                           |
+| `DanhSachViecThieu`  | ValueObject | Việc cần làm                        |
+| `CertificationBadge` | ValueObject | Nháp / Đã chốt                      |
+| `TrangThaiO`         | ValueObject | Đủ / Thiếu / Stale / Lỗi / Thiếu kỳ |
+| `TabLichSu`          | ValueObject | Lịch sử đa kỳ                       |
 
 ## Relationships
 

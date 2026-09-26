@@ -4,16 +4,16 @@
 
 ## Ubiquitous Language
 
-| Term | Definition |
-|-----|------------|
-| `invoiceId` | Mã hóa đơn |
-| `DoiTac` | Đối tác (KH/NCC) |
-| `NgayPhatHanh` | Ngày phát hành |
-| `HanThanhToan` | Hạn thanh toán |
-| `SoTienGoc` | Số tiền gốc |
-| `SoTienConNo` | Còn nợ |
-| `QuaHanNgay` | Quá hạn (ngày) |
-| `bucket_id` | Bucket |
+| Term           | Definition       |
+|----------------|------------------|
+| `invoiceId`    | Mã hóa đơn       |
+| `DoiTac`       | Đối tác (KH/NCC) |
+| `NgayPhatHanh` | Ngày phát hành   |
+| `HanThanhToan` | Hạn thanh toán   |
+| `SoTienGoc`    | Số tiền gốc      |
+| `SoTienConNo`  | Còn nợ           |
+| `QuaHanNgay`   | Quá hạn (ngày)   |
+| `bucket_id`    | Bucket           |
 
 ## Business Rules
 

@@ -4,13 +4,13 @@
 
 ## Ubiquitous Language
 
-| Term | Definition |
-|-----|------------|
-| `TenDuAn` | Tên dự án |
-| `MoTaDuAn` | Mô tả |
-| `ChiPhiDauTu` | Chi phí đầu tư ban đầu |
-| `DongTienNamN` | Dòng tiền từng năm |
-| `KetLuan` | Khuyến nghị |
+| Term           | Definition             |
+|----------------|------------------------|
+| `TenDuAn`      | Tên dự án              |
+| `MoTaDuAn`     | Mô tả                  |
+| `ChiPhiDauTu`  | Chi phí đầu tư ban đầu |
+| `DongTienNamN` | Dòng tiền từng năm     |
+| `KetLuan`      | Khuyến nghị            |
 
 ## Business Rules
 

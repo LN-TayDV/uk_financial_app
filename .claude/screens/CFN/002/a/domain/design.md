@@ -4,14 +4,14 @@
 
 ## Ubiquitous Language
 
-| Term | Definition |
-|-----|------------|
-| `ZScore` | Điểm Z |
-| `BoTrongSo` | Bộ trọng số |
-| `GaugeZ` | Đồng hồ Z |
-| `ICR` | Khả năng trả lãi |
-| `DebtEBITDA` | Nợ / EBITDA |
-| `DSCR` | DSCR |
+| Term         | Definition       |
+|--------------|------------------|
+| `ZScore`     | Điểm Z           |
+| `BoTrongSo`  | Bộ trọng số      |
+| `GaugeZ`     | Đồng hồ Z        |
+| `ICR`        | Khả năng trả lãi |
+| `DebtEBITDA` | Nợ / EBITDA      |
+| `DSCR`       | DSCR             |
 
 ## Business Rules
 

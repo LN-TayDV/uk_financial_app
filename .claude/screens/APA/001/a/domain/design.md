@@ -4,15 +4,15 @@
 
 ## Ubiquitous Language
 
-| Term | Definition |
-|-----|------------|
-| `asOf` | Ngày snapshot |
-| `TongPhaiThu` | Tổng phải thu |
-| `DSO` | Kỳ thu tiền BQ |
-| `CCC` | Chu kỳ tiền mặt |
-| `AnalysisMode` | Mode |
-| `days_past_due` | Quá hạn (ngày) |
-| `bucket_id` | Bucket |
+| Term            | Definition      |
+|-----------------|-----------------|
+| `asOf`          | Ngày snapshot   |
+| `TongPhaiThu`   | Tổng phải thu   |
+| `DSO`           | Kỳ thu tiền BQ  |
+| `CCC`           | Chu kỳ tiền mặt |
+| `AnalysisMode`  | Mode            |
+| `days_past_due` | Quá hạn (ngày)  |
+| `bucket_id`     | Bucket          |
 
 ## Business Rules
 

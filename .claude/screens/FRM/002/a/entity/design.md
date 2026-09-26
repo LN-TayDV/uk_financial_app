@@ -4,15 +4,15 @@
 
 ## Entity List
 
-| Entity | Type | Fields |
-|--------|------|--------|
-| `TenCongThuc` | ValueObject | Tên |
-| `MaCongThuc` | ValueObject | Mã |
-| `NhomCongThuc` | ValueObject | Nhóm |
-| `BieuThuc` | ValueObject | Biểu thức |
-| `BienSuDung` | ValueObject | Biến dùng |
-| `MoTa` | ValueObject | Mô tả |
-| `TrangThai` | ValueObject | Trạng thái |
+| Entity         | Type        | Fields     |
+|----------------|-------------|------------|
+| `TenCongThuc`  | ValueObject | Tên        |
+| `MaCongThuc`   | ValueObject | Mã         |
+| `NhomCongThuc` | ValueObject | Nhóm       |
+| `BieuThuc`     | ValueObject | Biểu thức  |
+| `BienSuDung`   | ValueObject | Biến dùng  |
+| `MoTa`         | ValueObject | Mô tả      |
+| `TrangThai`    | ValueObject | Trạng thái |
 
 ## Relationships
 

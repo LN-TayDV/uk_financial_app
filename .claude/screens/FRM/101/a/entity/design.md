@@ -4,14 +4,14 @@
 
 ## Entity List
 
-| Entity | Type | Fields |
-|--------|------|--------|
-| `MaBien` | ValueObject | Mã biến |
-| `TenBien` | ValueObject | Tên hiển thị |
-| `KieuDuLieu` | ValueObject | Kiểu |
-| `NguonDuLieu` | ValueObject | Nguồn |
+| Entity         | Type        | Fields        |
+|----------------|-------------|---------------|
+| `MaBien`       | ValueObject | Mã biến       |
+| `TenBien`      | ValueObject | Tên hiển thị  |
+| `KieuDuLieu`   | ValueObject | Kiểu          |
+| `NguonDuLieu`  | ValueObject | Nguồn         |
 | `DuongDanBCTC` | ValueObject | Chỉ tiêu BCTC |
-| `MoTa` | ValueObject | Mô tả |
+| `MoTa`         | ValueObject | Mô tả         |
 
 ## Relationships
 

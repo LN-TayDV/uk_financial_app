@@ -4,11 +4,11 @@
 
 ## Ubiquitous Language
 
-| Term | Definition |
-|-----|------------|
-| `DefaultGrain` | Grain mặc định |
-| `DefaultHorizonBack` | Horizon lùi |
-| `OpenMode` | Mode mở |
+| Term                 | Definition     |
+|----------------------|----------------|
+| `DefaultGrain`       | Grain mặc định |
+| `DefaultHorizonBack` | Horizon lùi    |
+| `OpenMode`           | Mode mở        |
 
 ## Business Rules
 

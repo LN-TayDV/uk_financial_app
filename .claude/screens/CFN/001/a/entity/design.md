@@ -4,13 +4,13 @@
 
 ## Entity List
 
-| Entity | Type | Fields |
-|--------|------|--------|
-| `AnalysisMode` | ValueObject | Chế độ |
-| `OnlyCertified` | ValueObject | Chỉ CERT |
-| `VongQuayTaiSan` | ValueObject | Vòng quay TS |
-| `HeSoDonBay` | ValueObject | Đòn bẩy |
-| `EVA` | ValueObject | EVA / LN kinh tế |
+| Entity           | Type        | Fields           |
+|------------------|-------------|------------------|
+| `AnalysisMode`   | ValueObject | Chế độ           |
+| `OnlyCertified`  | ValueObject | Chỉ CERT         |
+| `VongQuayTaiSan` | ValueObject | Vòng quay TS     |
+| `HeSoDonBay`     | ValueObject | Đòn bẩy          |
+| `EVA`            | ValueObject | EVA / LN kinh tế |
 
 ## Relationships
 

@@ -4,18 +4,18 @@
 
 ## Entity List
 
-| Entity | Type | Fields |
-|--------|------|--------|
-| `TaiKhoanNH` | ValueObject | Tài khoản NH |
-| `BoLocTienTe` | ValueObject | Loại tiền |
-| `TongSoDuKhaDung` | ValueObject | Tổng số dư KĐ |
-| `DongTienThuanLuyKe` | ValueObject | DT thuần LK |
+| Entity               | Type        | Fields              |
+|----------------------|-------------|---------------------|
+| `TaiKhoanNH`         | ValueObject | Tài khoản NH        |
+| `BoLocTienTe`        | ValueObject | Loại tiền           |
+| `TongSoDuKhaDung`    | ValueObject | Tổng số dư KĐ       |
+| `DongTienThuanLuyKe` | ValueObject | DT thuần LK         |
 | `HeSoThanhToanNhanh` | ValueObject | HS thanh toán nhanh |
-| `HeSoTienMat` | ValueObject | HS tiền mặt |
-| `NgayGiaoDich` | ValueObject | Ngày GD |
-| `NoiDungGD` | ValueObject | Nội dung |
-| `SoDuSauGD` | ValueObject | Số dư sau GD |
-| `NguonSo` | ValueObject | Nguồn số |
+| `HeSoTienMat`        | ValueObject | HS tiền mặt         |
+| `NgayGiaoDich`       | ValueObject | Ngày GD             |
+| `NoiDungGD`          | ValueObject | Nội dung            |
+| `SoDuSauGD`          | ValueObject | Số dư sau GD        |
+| `NguonSo`            | ValueObject | Nguồn số            |
 
 ## Relationships
 

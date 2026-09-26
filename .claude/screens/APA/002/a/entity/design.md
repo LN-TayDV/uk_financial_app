@@ -4,14 +4,14 @@
 
 ## Entity List
 
-| Entity | Type | Fields |
-|--------|------|--------|
-| `TongPhaiTra` | ValueObject | Tổng phải trả |
-| `DPO` | ValueObject | Kỳ trả nợ BQ |
+| Entity          | Type        | Fields           |
+|-----------------|-------------|------------------|
+| `TongPhaiTra`   | ValueObject | Tổng phải trả    |
+| `DPO`           | ValueObject | Kỳ trả nợ BQ     |
 | `TietKiemCKSom` | ValueObject | Tiết kiệm CK sớm |
-| `LichTuan` | ValueObject | Lịch tuần |
-| `days_past_due` | ValueObject | Quá hạn (ngày) |
-| `bucket_id` | ValueObject | Bucket AP |
+| `LichTuan`      | ValueObject | Lịch tuần        |
+| `days_past_due` | ValueObject | Quá hạn (ngày)   |
+| `bucket_id`     | ValueObject | Bucket AP        |
 
 ## Relationships
 

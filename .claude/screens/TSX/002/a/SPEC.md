@@ -1,14 +1,14 @@
 # TSX-002 — Ma trận chỉ tiêu × kỳ (heatmap)
 
-| | |
-|--|--|
-| **Loại** | Main |
-| **Phân hệ** | TS |
-| **Parent** | [09-phan-he-phan-tich-da-ky.md](../../09-phan-he-phan-tich-da-ky.md) |
-| **Menu** | Phân tích đa kỳ → Ma trận chỉ tiêu |
-| **Persona chính** | CFO, GD |
-| **Priority MVP** | P1 |
-| **Độ chín** | B |
+|                   |                                                                      |
+|-------------------|----------------------------------------------------------------------|
+| **Loại**          | Main                                                                 |
+| **Phân hệ**       | TS                                                                   |
+| **Parent**        | [09-phan-he-phan-tich-da-ky.md](../../09-phan-he-phan-tich-da-ky.md) |
+| **Menu**          | Phân tích đa kỳ → Ma trận chỉ tiêu                                   |
+| **Persona chính** | CFO, GD                                                              |
+| **Priority MVP**  | P1                                                                   |
+| **Độ chín**       | B                                                                    |
 
 ---
 
@@ -18,14 +18,15 @@ Bảng financial model: hàng = metric pack, cột = kỳ (12–60) — optional
 
 ## 2. User story
 
-> Là **CFO**, tôi muốn **xem một lưới ROE, DSO, Z, OCF trên nhiều quý**, để **soát nhanh toàn bộ mô hình như spreadsheet**.
+> Là **CFO**, tôi muốn **xem một lưới ROE, DSO, Z, OCF trên nhiều quý**, để **soát nhanh toàn bộ mô hình như spreadsheet
+**.
 
 ## 3. Điều kiện vào / Deep-link
 
-| Từ | Điều kiện | Đến tiếp |
-|----|-----------|----------|
-| TS-01 | Chuyển ma trận | TS-02 cùng dải |
-| SET-TS-01 preset | Pack Sinh lời | TS-02 load hàng |
+| Từ               | Điều kiện      | Đến tiếp        |
+|------------------|----------------|-----------------|
+| TS-01            | Chuyển ma trận | TS-02 cùng dải  |
+| SET-TS-01 preset | Pack Sinh lời  | TS-02 load hàng |
 
 ## 4. Bố cục (wire)
 
@@ -41,34 +42,34 @@ Bảng financial model: hàng = metric pack, cột = kỳ (12–60) — optional
 
 ## 5. Trường & control
 
-| Mã | Nhãn VN | Kiểu | BB | Nguồn / Ghi chú |
-|----|---------|------|:--:|-----------------|
-| `PresetPack` | Gói chỉ tiêu | Dropdown | ✓ | SET-TS-01 |
-| `TuKy` / `DenKy` | Dải | Period | ✓ | |
-| `MetricRows[]` | Hàng metric | List | ✓ | Pack §3.2 parent |
-| `HeatmapDelta` | Heatmap Δ% | Toggle | | Overlay |
-| `CellValue` | Giá trị ô | Số | | `—` nếu gap |
+| Mã               | Nhãn VN      | Kiểu     | BB | Nguồn / Ghi chú  |
+|------------------|--------------|----------|:--:|------------------|
+| `PresetPack`     | Gói chỉ tiêu | Dropdown | ✓  | SET-TS-01        |
+| `TuKy` / `DenKy` | Dải          | Period   | ✓  |                  |
+| `MetricRows[]`   | Hàng metric  | List     | ✓  | Pack §3.2 parent |
+| `HeatmapDelta`   | Heatmap Δ%   | Toggle   |    | Overlay          |
+| `CellValue`      | Giá trị ô    | Số       |    | `—` nếu gap      |
 
 **Preset packs:** Sinh lời, Thanh khoản, WC, Đòn bẩy, Distress, Dòng tiền.
 
 ## 6. Table · Chart · Đa kỳ
 
-| | Giá trị |
-|--|---------|
-| AnalysisMode mặc định | RANGE |
-| Grain · Horizon | Q · 12–60 cột |
-| Bảng | Metric × period matrix |
-| Chart | N/A (link TS-01) |
-| series_id | Batch query matrix |
-| TC-01…05 | Có |
+|                       | Giá trị                |
+|-----------------------|------------------------|
+| AnalysisMode mặc định | RANGE                  |
+| Grain · Horizon       | Q · 12–60 cột          |
+| Bảng                  | Metric × period matrix |
+| Chart                 | N/A (link TS-01)       |
+| series_id             | Batch query matrix     |
+| TC-01…05              | Có                     |
 
 ## 7. Hành động
 
-| Nút | Kết quả | Quyền |
-|-----|---------|-------|
-| **Xuất Excel** | Full matrix | CFO |
-| **Mở TS-01 chart** | 1 metric chart | CFO |
-| **Lưu preset** | → SET-TS-01 | CFO |
+| Nút                | Kết quả        | Quyền |
+|--------------------|----------------|-------|
+| **Xuất Excel**     | Full matrix    | CFO   |
+| **Mở TS-01 chart** | 1 metric chart | CFO   |
+| **Lưu preset**     | → SET-TS-01    | CFO   |
 
 ## 8. Quy tắc & validation
 
@@ -78,30 +79,30 @@ Bảng financial model: hàng = metric pack, cột = kỳ (12–60) — optional
 
 ## 9. API / dữ liệu
 
-| Method | Resource |
-|--------|----------|
-| GET | `/analytics/matrix?metrics=pack:SinhLoi&...` |
+| Method | Resource                                     |
+|--------|----------------------------------------------|
+| GET    | `/analytics/matrix?metrics=pack:SinhLoi&...` |
 
 ## 10. Empty / Error / Stale
 
-| State | Copy VN |
-|-------|---------|
+| State      | Copy VN                                    |
+|------------|--------------------------------------------|
 | Pack trống | *"Chọn gói chỉ tiêu hoặc tùy chỉnh hàng."* |
 
 ## 11. UAT tối thiểu
 
-| ID | Given | When | Then |
-|----|-------|------|------|
-| UAT-TS02-01 | Pack Sinh lời 8Q | Mở | ≥4 hàng × 8 cột |
-| UAT-TS02-02 | Bật heatmap | Toggle | Màu Δ% không đổi số gốc |
-| UAT-TS-02 | Thiếu 1 quý | Matrix | Ô `—` |
+| ID          | Given            | When   | Then                    |
+|-------------|------------------|--------|-------------------------|
+| UAT-TS02-01 | Pack Sinh lời 8Q | Mở     | ≥4 hàng × 8 cột         |
+| UAT-TS02-02 | Bật heatmap      | Toggle | Màu Δ% không đổi số gốc |
+| UAT-TS-02   | Thiếu 1 quý      | Matrix | Ô `—`                   |
 
 ## 12. Cần bổ sung? (review)
 
-| # | Thiếu | Mức | Đề xuất |
-|---|-------|:---:|---------|
-| 1 | **Portfolio: THIN / optional tab TS-01** | P1 | Không cạnh tranh CFO matrix; heat map = power user |
-| 2 | Export | P1 | Theo TS-01 |
+| # | Thiếu                                    | Mức | Đề xuất                                            |
+|---|------------------------------------------|:---:|----------------------------------------------------|
+| 1 | **Portfolio: THIN / optional tab TS-01** | P1  | Không cạnh tranh CFO matrix; heat map = power user |
+| 2 | Export                                   | P1  | Theo TS-01                                         |
 
 ## 13. Liên kết
 

@@ -1,12 +1,12 @@
 # ACC-002b — Nạp tiền Modal
 
-| | |
-|--|--|
-| **Loại** | Modal |
-| **Phân hệ** | ACC |
-| **Parent** | [ACC-001a](../../001/a/SPEC.md), [ACC-002a](../a/SPEC.md) |
-| **Priority** | P0 |
-| **Độ chín** | A |
+|              |                                                           |
+|--------------|-----------------------------------------------------------|
+| **Loại**     | Modal                                                     |
+| **Phân hệ**  | ACC                                                       |
+| **Parent**   | [ACC-001a](../../001/a/SPEC.md), [ACC-002a](../a/SPEC.md) |
+| **Priority** | P0                                                        |
+| **Độ chín**  | A                                                         |
 
 ---
 
@@ -20,8 +20,8 @@ Modal nạp tiền vào tài khoản.
 
 ## 3. Điều kiện vào
 
-| Từ | Điều kiện |
-|-----|-----------|
+| Từ      | Điều kiện        |
+|---------|------------------|
 | ACC-001 | Click "Nạp tiền" |
 | ACC-002 | Click "Nạp tiền" |
 
@@ -56,33 +56,33 @@ Modal nạp tiền vào tài khoản.
 
 ## 5. Trường & control
 
-| Mã | Nhãn | Kiểu | BB | Validation |
-|----|-------|------|:--:|------------|
-| accountId | Tài khoản | Display | | Read-only |
-| amount | Số tiền | Number | ✓ | > 0, ≤ max_deposit |
-| paymentMethod | Phương thức | Select | ✓ | BANK_TRANSFER, CARD |
-| reference | Nội dung CK | Text | | Auto-generated |
+| Mã            | Nhãn        | Kiểu    | BB | Validation          |
+|---------------|-------------|---------|:--:|---------------------|
+| accountId     | Tài khoản   | Display |    | Read-only           |
+| amount        | Số tiền     | Number  | ✓  | > 0, ≤ max_deposit  |
+| paymentMethod | Phương thức | Select  | ✓  | BANK_TRANSFER, CARD |
+| reference     | Nội dung CK | Text    |    | Auto-generated      |
 
 ## 6. Validation Rules
 
-| Rule | Message |
-|------|---------|
-| amount > 0 | "Số tiền phải lớn hơn 0" |
-| amount <= max_deposit | "Số tiền vượt quá hạn mức" |
+| Rule                   | Message                     |
+|------------------------|-----------------------------|
+| amount > 0             | "Số tiền phải lớn hơn 0"    |
+| amount <= max_deposit  | "Số tiền vượt quá hạn mức"  |
 | paymentMethod required | "Vui lòng chọn phương thức" |
 
 ## 7. Hành động
 
-| Nút | Kết quả |
-|-----|---------|
+| Nút              | Kết quả                        |
+|------------------|--------------------------------|
 | **Xác nhận nạp** | POST /api/accounts/:id/deposit |
-| **Hủy** | Đóng modal |
+| **Hủy**          | Đóng modal                     |
 
 ## 8. API / dữ liệu
 
-| Method | Resource |
-|--------|----------|
-| POST | /api/accounts/:id/deposit |
+| Method | Resource                  |
+|--------|---------------------------|
+| POST   | /api/accounts/:id/deposit |
 
 ## 9. Success Flow
 

@@ -4,9 +4,9 @@
 
 ## Ubiquitous Language
 
-| Term | Definition |
-|-----|------------|
-| `Beta` | Beta |
+| Term   | Definition |
+|--------|------------|
+| `Beta` | Beta       |
 
 ## Business Rules
 

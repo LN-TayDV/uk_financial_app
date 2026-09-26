@@ -4,9 +4,9 @@
 
 ## Ubiquitous Language
 
-| Term | Definition |
-|-----|------------|
-| `KenhNap` | Kênh nạp |
+| Term                   | Definition     |
+|------------------------|----------------|
+| `KenhNap`              | Kênh nạp       |
 | `AllowedSourceSystems` | Hệ thống nguồn |
 
 ## Business Rules

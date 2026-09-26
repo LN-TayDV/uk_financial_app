@@ -1,12 +1,12 @@
 # SEC-003 — Watchlist
 
-| | |
-|--|--|
-| **Loại** | Main |
-| **Phân hệ** | SEC |
-| **Menu** | Securities → Watchlist |
-| **Priority** | P1 |
-| **Độ chín** | A |
+|              |                        |
+|--------------|------------------------|
+| **Loại**     | Main                   |
+| **Phân hệ**  | SEC                    |
+| **Menu**     | Securities → Watchlist |
+| **Priority** | P1                     |
+| **Độ chín**  | A                      |
 
 ---
 
@@ -20,11 +20,11 @@ Quản lý danh sách theo dõi chứng khoán yêu thích.
 
 ## 3. Điều kiện vào / Deep-link
 
-| Từ | Điều kiện | Đến tiếp |
-|-----|-----------|-----------|
-| Menu | Có quyền | SEC-003 |
-| SEC-001 | Click ★ | SEC-003 |
-| SEC-002 | Click ★ | SEC-003 |
+| Từ      | Điều kiện | Đến tiếp |
+|---------|-----------|----------|
+| Menu    | Có quyền  | SEC-003  |
+| SEC-001 | Click ★   | SEC-003  |
+| SEC-002 | Click ★   | SEC-003  |
 
 ## 4. Bố cục (wire)
 
@@ -45,34 +45,34 @@ Quản lý danh sách theo dõi chứng khoán yêu thích.
 
 ## 5. Trường & control
 
-| Mã | Nhãn | Kiểu | BB | Nguồn |
-|----|-------|------|:--:|--------|
-| watchlists | Danh sách | Tabs | | API |
-| securities | Chứng khoán | Grid | | API |
-| securities[].symbol | Mã | Link | | |
-| securities[].name | Tên | Text | | |
-| securities[].price | Giá | Money | | |
-| securities[].change | Thay đổi | Percentage | | |
-| securities[].volume | KLGD | Number | | |
+| Mã                  | Nhãn        | Kiểu       | BB | Nguồn |
+|---------------------|-------------|------------|:--:|-------|
+| watchlists          | Danh sách   | Tabs       |    | API   |
+| securities          | Chứng khoán | Grid       |    | API   |
+| securities[].symbol | Mã          | Link       |    |       |
+| securities[].name   | Tên         | Text       |    |       |
+| securities[].price  | Giá         | Money      |    |       |
+| securities[].change | Thay đổi    | Percentage |    |       |
+| securities[].volume | KLGD        | Number     |    |       |
 
 ## 6. Hành động
 
-| Nút | Kết quả | Quyền |
-|-----|---------|--------|
-| **Tạo mới** | Modal tạo watchlist | Edit |
-| **Thêm** | Thêm vào watchlist | Edit |
-| **Xóa khỏi** | Xóa khỏi watchlist | Edit |
-| **Xóa watchlist** | Xóa toàn bộ watchlist | Edit |
+| Nút               | Kết quả               | Quyền |
+|-------------------|-----------------------|-------|
+| **Tạo mới**       | Modal tạo watchlist   | Edit  |
+| **Thêm**          | Thêm vào watchlist    | Edit  |
+| **Xóa khỏi**      | Xóa khỏi watchlist    | Edit  |
+| **Xóa watchlist** | Xóa toàn bộ watchlist | Edit  |
 
 ## 7. API / dữ liệu
 
-| Method | Resource |
-|--------|----------|
-| GET | /api/watchlists |
-| POST | /api/watchlists |
-| PUT | /api/watchlists/:id |
-| DELETE | /api/watchlists/:id |
-| POST | /api/watchlists/:id/securities |
+| Method | Resource                               |
+|--------|----------------------------------------|
+| GET    | /api/watchlists                        |
+| POST   | /api/watchlists                        |
+| PUT    | /api/watchlists/:id                    |
+| DELETE | /api/watchlists/:id                    |
+| POST   | /api/watchlists/:id/securities         |
 | DELETE | /api/watchlists/:id/securities/:symbol |
 
 ## 8. Liên kết

@@ -4,11 +4,11 @@
 
 ## Ubiquitous Language
 
-| Term | Definition |
-|-----|------------|
-| `CongThucChon` | Công thức |
-| `KetQuaKyVong` | Kỳ vọng |
-| `PassFail` | PASS/FAIL |
+| Term           | Definition |
+|----------------|------------|
+| `CongThucChon` | Công thức  |
+| `KetQuaKyVong` | Kỳ vọng    |
+| `PassFail`     | PASS/FAIL  |
 
 ## Business Rules
 

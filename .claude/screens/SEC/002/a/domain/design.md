@@ -4,14 +4,14 @@
 
 ## Ubiquitous Language
 
-| Term | Definition |
-|-----|------------|
-| Security | Chứng khoán (cổ phiếu, trái phiếu, ETF) |
-| Quote | Báo giá real-time |
-| Price History | Lịch sử giá |
-| Statistics | Các chỉ số tài chính |
-| Corporate Action | Sự kiện doanh nghiệp (cổ tức, split) |
-| Watchlist | Danh sách theo dõi |
+| Term             | Definition                              |
+|------------------|-----------------------------------------|
+| Security         | Chứng khoán (cổ phiếu, trái phiếu, ETF) |
+| Quote            | Báo giá real-time                       |
+| Price History    | Lịch sử giá                             |
+| Statistics       | Các chỉ số tài chính                    |
+| Corporate Action | Sự kiện doanh nghiệp (cổ tức, split)    |
+| Watchlist        | Danh sách theo dõi                      |
 
 ---
 
@@ -276,21 +276,21 @@ interface WatchlistSecurityRemoved {
 ## Business Rules
 
 1. **Price Validation**
-   - Price must be > 0
-   - Bid < Ask
-   - High >= Low
+    - Price must be > 0
+    - Bid < Ask
+    - High >= Low
 
 2. **Volume Validation**
-   - Volume >= 0
-   - Avg Volume calculated from last 30 days
+    - Volume >= 0
+    - Avg Volume calculated from last 30 days
 
 3. **Statistics Validation**
-   - P/E: only for profitable companies (EPS > 0)
-   - Market Cap = shares outstanding * price
+    - P/E: only for profitable companies (EPS > 0)
+    - Market Cap = shares outstanding * price
 
 4. **Watchlist Validation**
-   - Max 50 securities per watchlist
-   - Duplicate symbols not allowed
+    - Max 50 securities per watchlist
+    - Duplicate symbols not allowed
 
 ---
 

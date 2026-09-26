@@ -4,18 +4,18 @@
 
 ## Entity List
 
-| Entity | Type | Fields |
-|--------|------|--------|
-| `KyDuBao` | ValueObject | Kỳ dự báo |
-| `KichBan` | ValueObject | Kịch bản |
-| `SoDuDauKy` | ValueObject | Số dư đầu kỳ |
-| `SoDuCuoiKyDuKien` | ValueObject | Số dư cuối DK |
-| `NgayChamNguong` | ValueObject | Ngày chạm ngưỡng |
+| Entity              | Type        | Fields             |
+|---------------------|-------------|--------------------|
+| `KyDuBao`           | ValueObject | Kỳ dự báo          |
+| `KichBan`           | ValueObject | Kịch bản           |
+| `SoDuDauKy`         | ValueObject | Số dư đầu kỳ       |
+| `SoDuCuoiKyDuKien`  | ValueObject | Số dư cuối DK      |
+| `NgayChamNguong`    | ValueObject | Ngày chạm ngưỡng   |
 | `TienThieuHutToiDa` | ValueObject | Thiếu hụt lớn nhất |
-| `NguongAnToan` | ValueObject | Ngưỡng an toàn |
-| `ScenarioRunId` | ValueObject | Mã lần chạy |
-| `PublishToHome` | ValueObject | Đẩy alert HOME |
-| `FeedFromApAr` | ValueObject | Dùng lịch AR/AP |
+| `NguongAnToan`      | ValueObject | Ngưỡng an toàn     |
+| `ScenarioRunId`     | ValueObject | Mã lần chạy        |
+| `PublishToHome`     | ValueObject | Đẩy alert HOME     |
+| `FeedFromApAr`      | ValueObject | Dùng lịch AR/AP    |
 
 ## Relationships
 

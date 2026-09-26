@@ -4,12 +4,12 @@
 
 ## Entity List
 
-| Entity | Type | Fields |
-|--------|------|--------|
-| `SoNgayStale_BCTC` | ValueObject | Stale BCTC (ngày) |
-| `SoNgayStale_BANK` | ValueObject | Stale NH (ngày) |
+| Entity             | Type        | Fields             |
+|--------------------|-------------|--------------------|
+| `SoNgayStale_BCTC` | ValueObject | Stale BCTC (ngày)  |
+| `SoNgayStale_BANK` | ValueObject | Stale NH (ngày)    |
 | `SoNgayStale_ARAP` | ValueObject | Stale AR/AP (ngày) |
-| `EmailCanhBao` | ValueObject | Email cảnh báo |
+| `EmailCanhBao`     | ValueObject | Email cảnh báo     |
 
 ## Relationships
 

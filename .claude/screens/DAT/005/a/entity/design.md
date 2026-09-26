@@ -4,18 +4,18 @@
 
 ## Entity List
 
-| Entity | Type | Fields |
-|--------|------|--------|
-| `loanId` | ValueObject | Hợp đồng vay |
-| `bankName` | ValueObject | Ngân hàng |
-| `dueDate` | ValueObject | Ngày đến hạn |
-| `principal` | ValueObject | Gốc |
-| `interest` | ValueObject | Lãi |
-| `status` | ValueObject | Trạng thái |
-| `name` | ValueObject | Tên khoản chi |
-| `amount` | ValueObject | Số tiền |
+| Entity       | Type        | Fields           |
+|--------------|-------------|------------------|
+| `loanId`     | ValueObject | Hợp đồng vay     |
+| `bankName`   | ValueObject | Ngân hàng        |
+| `dueDate`    | ValueObject | Ngày đến hạn     |
+| `principal`  | ValueObject | Gốc              |
+| `interest`   | ValueObject | Lãi              |
+| `status`     | ValueObject | Trạng thái       |
+| `name`       | ValueObject | Tên khoản chi    |
+| `amount`     | ValueObject | Số tiền          |
 | `dayOfMonth` | ValueObject | Ngày trong tháng |
-| `active` | ValueObject | Bật/tắt |
+| `active`     | ValueObject | Bật/tắt          |
 
 ## Relationships
 

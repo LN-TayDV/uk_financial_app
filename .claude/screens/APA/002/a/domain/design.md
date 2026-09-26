@@ -4,14 +4,14 @@
 
 ## Ubiquitous Language
 
-| Term | Definition |
-|-----|------------|
-| `TongPhaiTra` | Tổng phải trả |
-| `DPO` | Kỳ trả nợ BQ |
+| Term            | Definition       |
+|-----------------|------------------|
+| `TongPhaiTra`   | Tổng phải trả    |
+| `DPO`           | Kỳ trả nợ BQ     |
 | `TietKiemCKSom` | Tiết kiệm CK sớm |
-| `LichTuan` | Lịch tuần |
-| `days_past_due` | Quá hạn (ngày) |
-| `bucket_id` | Bucket AP |
+| `LichTuan`      | Lịch tuần        |
+| `days_past_due` | Quá hạn (ngày)   |
+| `bucket_id`     | Bucket AP        |
 
 ## Business Rules
 

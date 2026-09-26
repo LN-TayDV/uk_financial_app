@@ -1,14 +1,14 @@
 # DAT-102 — Mapping chỉ tiêu & quy tắc validate
 
-| | |
-|--|--|
-| **Loại** | Setting |
-| **Phân hệ** | DATA |
-| **Parent** | [04-nguon-du-lieu.md](../../04-nguon-du-lieu.md) |
-| **Menu** | Nguồn dữ liệu → Cài đặt → Mapping |
-| **Persona chính** | QTV, KTT |
-| **Priority MVP** | P1 |
-| **Độ chín** | C |
+|                   |                                                  |
+|-------------------|--------------------------------------------------|
+| **Loại**          | Setting                                          |
+| **Phân hệ**       | DATA                                             |
+| **Parent**        | [04-nguon-du-lieu.md](../../04-nguon-du-lieu.md) |
+| **Menu**          | Nguồn dữ liệu → Cài đặt → Mapping                |
+| **Persona chính** | QTV, KTT                                         |
+| **Priority MVP**  | P1                                               |
+| **Độ chín**       | C                                                |
 
 ---
 
@@ -22,10 +22,10 @@
 
 ## 3. Điều kiện vào / Deep-link
 
-| Từ | Điều kiện | Đến tiếp |
-|----|-----------|----------|
-| Đổi SET-SYS-01 TT | Cảnh báo remap | DAT-102 |
-| DATA-02 import lỗi map | — | DAT-102 |
+| Từ                     | Điều kiện      | Đến tiếp |
+|------------------------|----------------|----------|
+| Đổi SET-SYS-01 TT      | Cảnh báo remap | DAT-102  |
+| DATA-02 import lỗi map | —              | DAT-102  |
 
 ## 4. Bố cục (wire)
 
@@ -41,14 +41,14 @@
 
 ## 5. Trường & control
 
-| Mã | Nhãn VN | Kiểu | BB | Nguồn / Ghi chú |
-|----|---------|------|:--:|-----------------|
-| `BangMapBCTC` | Bảng map BCTC | Grid | ✓ | Theo CheDoKeToan |
-| `MaNoiBo` | Mã nội bộ | Text | ✓ | DT, LNST… |
-| `CotFile` | Cột file | Text | ✓ | |
-| `MaDongTT` | Mã dòng thông tư | Text | | |
-| `PackFieldRules` | Field theo pack | Grid | ✓ | Copy ma trận §2 |
-| `ChoPhepTinhWCTuCA_CL` | Tính WC từ CA−CL | Checkbox | | Auto WC |
+| Mã                     | Nhãn VN          | Kiểu     | BB | Nguồn / Ghi chú  |
+|------------------------|------------------|----------|:--:|------------------|
+| `BangMapBCTC`          | Bảng map BCTC    | Grid     | ✓  | Theo CheDoKeToan |
+| `MaNoiBo`              | Mã nội bộ        | Text     | ✓  | DT, LNST…        |
+| `CotFile`              | Cột file         | Text     | ✓  |                  |
+| `MaDongTT`             | Mã dòng thông tư | Text     |    |                  |
+| `PackFieldRules`       | Field theo pack  | Grid     | ✓  | Copy ma trận §2  |
+| `ChoPhepTinhWCTuCA_CL` | Tính WC từ CA−CL | Checkbox |    | Auto WC          |
 
 ## 6. Table · Chart · Đa kỳ
 
@@ -56,11 +56,11 @@ N/A.
 
 ## 7. Hành động
 
-| Nút | Kết quả | Quyền |
-|-----|---------|-------|
-| **Lưu** | Persist mapping | QTV, KTT |
-| **Hủy** | Discard | QTV |
-| **Import map** | Upload map template | QTV |
+| Nút            | Kết quả             | Quyền    |
+|----------------|---------------------|----------|
+| **Lưu**        | Persist mapping     | QTV, KTT |
+| **Hủy**        | Discard             | QTV      |
+| **Import map** | Upload map template | QTV      |
 
 ## 8. Quy tắc & validation
 
@@ -70,31 +70,31 @@ N/A.
 
 ## 9. API / dữ liệu
 
-| Method | Resource |
-|--------|----------|
+| Method  | Resource                         |
+|---------|----------------------------------|
 | GET/PUT | `/settings/data/mapping?regime=` |
-| GET | `/settings/data/pack-rules` |
+| GET     | `/settings/data/pack-rules`      |
 
 ## 10. Empty / Error / Stale
 
-| State | Copy VN |
-|-------|---------|
-| Chưa map | *"Chưa có mapping — import có thể lỗi cột."* |
-| Xung đột cột | *"Hai mã trùng cột file."* |
+| State        | Copy VN                                      |
+|--------------|----------------------------------------------|
+| Chưa map     | *"Chưa có mapping — import có thể lỗi cột."* |
+| Xung đột cột | *"Hai mã trùng cột file."*                   |
 
 ## 11. UAT tối thiểu
 
-| ID | Given | When | Then |
-|----|-------|------|------|
-| UAT-SETDATA02-01 | Map DT → col_A | Import BCTC | Giá trị DT đúng |
-| UAT-SETDATA02-02 | Bật WC auto | Thiếu WC field | Tính từ CA−CL |
+| ID               | Given          | When           | Then            |
+|------------------|----------------|----------------|-----------------|
+| UAT-SETDATA02-01 | Map DT → col_A | Import BCTC    | Giá trị DT đúng |
+| UAT-SETDATA02-02 | Bật WC auto    | Thiếu WC field | Tính từ CA−CL   |
 
 ## 12. Cần bổ sung? (review)
 
-| # | Thiếu | Mức | Đề xuất |
-|---|-------|:---:|---------|
-| 1 | Template map theo TT200/133/99 | P0 | mock samples |
-| 2 | **Wire grid edit inline** | P0 | §4 invented |
+| # | Thiếu                          | Mức | Đề xuất      |
+|---|--------------------------------|:---:|--------------|
+| 1 | Template map theo TT200/133/99 | P0  | mock samples |
+| 2 | **Wire grid edit inline**      | P0  | §4 invented  |
 
 ## 13. Liên kết
 

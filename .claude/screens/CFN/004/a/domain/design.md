@@ -4,13 +4,13 @@
 
 ## Ubiquitous Language
 
-| Term | Definition |
-|-----|------------|
-| `GiaDinhDSO` | Giả định DSO (ngày) |
-| `GiaDinhDPO` | Giả định DPO (ngày) |
-| `ScenarioId` | Kịch bản Phase5 |
-| `MaxApv` | Max APV / kết quả |
-| `HeatmapNhay` | Ma trận nhạy |
+| Term          | Definition          |
+|---------------|---------------------|
+| `GiaDinhDSO`  | Giả định DSO (ngày) |
+| `GiaDinhDPO`  | Giả định DPO (ngày) |
+| `ScenarioId`  | Kịch bản Phase5     |
+| `MaxApv`      | Max APV / kết quả   |
+| `HeatmapNhay` | Ma trận nhạy        |
 
 ## Business Rules
 

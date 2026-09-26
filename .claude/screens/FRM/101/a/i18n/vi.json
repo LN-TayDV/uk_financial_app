@@ -1,30 +1,30 @@
 {
-  "screenId": "FRM-101",
-  "screenName": "FRM-101 — Quản lý Biến số Hệ thống",
-  "fields": {
-    "MaBien": "Mã biến",
-    "TenBien": "Tên hiển thị",
-    "KieuDuLieu": "Kiểu",
-    "NguonDuLieu": "Nguồn",
-    "DuongDanBCTC": "Chỉ tiêu BCTC",
-    "MoTa": "Mô tả"
-  },
-  "messages": {
-    "loading": "Đang tải...",
-    "error": "Đã xảy ra lỗi",
-    "noData": "Không có dữ liệu",
-    "save": "Lưu",
-    "cancel": "Hủy",
-    "delete": "Xóa",
-    "edit": "Sửa",
-    "add": "Thêm",
-    "export": "Xuất Excel",
-    "refresh": "Làm mới",
-    "search": "Tìm kiếm",
-    "filter": "Lọc",
-    "confirm": "Xác nhận",
-    "success": "Thành công",
-    "required": "Bắt buộc",
-    "invalid": "Không hợp lệ"
-  }
+    "screenId": "FRM-101",
+    "screenName": "FRM-101 — Quản lý Biến số Hệ thống",
+    "fields": {
+        "MaBien": "Mã biến",
+        "TenBien": "Tên hiển thị",
+        "KieuDuLieu": "Kiểu",
+        "NguonDuLieu": "Nguồn",
+        "DuongDanBCTC": "Chỉ tiêu BCTC",
+        "MoTa": "Mô tả"
+    },
+    "messages": {
+        "loading": "Đang tải...",
+        "error": "Đã xảy ra lỗi",
+        "noData": "Không có dữ liệu",
+        "save": "Lưu",
+        "cancel": "Hủy",
+        "delete": "Xóa",
+        "edit": "Sửa",
+        "add": "Thêm",
+        "export": "Xuất Excel",
+        "refresh": "Làm mới",
+        "search": "Tìm kiếm",
+        "filter": "Lọc",
+        "confirm": "Xác nhận",
+        "success": "Thành công",
+        "required": "Bắt buộc",
+        "invalid": "Không hợp lệ"
+    }
 }

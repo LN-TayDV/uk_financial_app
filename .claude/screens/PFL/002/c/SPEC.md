@@ -1,12 +1,12 @@
 # PFL-002c — Positions Tab
 
-| | |
-|--|--|
-| **Loại** | Tab |
-| **Phân hệ** | PFL |
-| **Parent** | [PFL-002a](../a/SPEC.md) |
-| **Priority** | P0 |
-| **Độ chín** | A |
+|              |                          |
+|--------------|--------------------------|
+| **Loại**     | Tab                      |
+| **Phân hệ**  | PFL                      |
+| **Parent**   | [PFL-002a](../a/SPEC.md) |
+| **Priority** | P0                       |
+| **Độ chín**  | A                        |
 
 ---
 
@@ -16,7 +16,8 @@ Tab hiển thị danh sách positions (chứng khoán đang nắm giữ) trong d
 
 ## 2. User story
 
-> Là **nhà đầu tư**, tôi muốn **xem positions với giá mua, giá hiện tại và lãi/lỗ**, để **đánh giá hiệu suất từng position**.
+> Là **nhà đầu tư**, tôi muốn **xem positions với giá mua, giá hiện tại và lãi/lỗ**, để **đánh giá hiệu suất từng
+position**.
 
 ## 3. Bố cục (wire)
 
@@ -37,33 +38,33 @@ Tab hiển thị danh sách positions (chứng khoán đang nắm giữ) trong d
 
 ## 4. Trường & control
 
-| Mã | Nhãn | Kiểu | BB | Nguồn |
-|----|-------|------|:--:|--------|
-| positions | Danh sách | Table | | API |
-| positions[].securityId | Mã CK | Link | | |
-| positions[].securityName | Tên | Text | | |
-| positions[].quantity | Số lượng | Number | | |
-| positions[].averageCost | Giá mua TB | Money | | |
-| positions[].currentPrice | Giá hiện tại | Money | | |
-| positions[].marketValue | Giá trị | Money | | |
-| positions[].gainLoss | Lãi/Lỗ | Money | | |
-| positions[].gainLossPercent | % | Percentage | | |
+| Mã                          | Nhãn         | Kiểu       | BB | Nguồn |
+|-----------------------------|--------------|------------|:--:|-------|
+| positions                   | Danh sách    | Table      |    | API   |
+| positions[].securityId      | Mã CK        | Link       |    |       |
+| positions[].securityName    | Tên          | Text       |    |       |
+| positions[].quantity        | Số lượng     | Number     |    |       |
+| positions[].averageCost     | Giá mua TB   | Money      |    |       |
+| positions[].currentPrice    | Giá hiện tại | Money      |    |       |
+| positions[].marketValue     | Giá trị      | Money      |    |       |
+| positions[].gainLoss        | Lãi/Lỗ       | Money      |    |       |
+| positions[].gainLossPercent | %            | Percentage |    |       |
 
 ## 5. Hành động
 
-| Nút | Kết quả | Quyền |
-|-----|---------|--------|
-| **Thêm Position** | Mở modal thêm | Edit |
-| **Edit** | Mở modal sửa | Edit |
-| **Delete** | Confirm + DELETE | Edit |
+| Nút               | Kết quả          | Quyền |
+|-------------------|------------------|-------|
+| **Thêm Position** | Mở modal thêm    | Edit  |
+| **Edit**          | Mở modal sửa     | Edit  |
+| **Delete**        | Confirm + DELETE | Edit  |
 
 ## 6. API / dữ liệu
 
-| Method | Resource |
-|--------|----------|
-| GET | /api/portfolios/:id/positions |
-| POST | /api/portfolios/:id/positions |
-| PUT | /api/portfolios/:id/positions/:positionId |
+| Method | Resource                                  |
+|--------|-------------------------------------------|
+| GET    | /api/portfolios/:id/positions             |
+| POST   | /api/portfolios/:id/positions             |
+| PUT    | /api/portfolios/:id/positions/:positionId |
 | DELETE | /api/portfolios/:id/positions/:positionId |
 
 ## 7. Liên kết

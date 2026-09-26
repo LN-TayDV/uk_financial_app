@@ -1,20 +1,21 @@
 # APA-101 — Hạn mức tín dụng & kỳ hạn
 
-| | |
-|--|--|
-| **Loại** | Setting |
-| **Phân hệ** | APAR |
-| **Parent** | [03-phan-he-cong-no.md](../../03-phan-he-cong-no.md) |
-| **Menu** | Công nợ → Cài đặt → Hạn mức & kỳ hạn |
-| **Persona chính** | KTT, CFO, QTV |
-| **Priority MVP** | P1 |
-| **Độ chín** | B |
+|                   |                                                      |
+|-------------------|------------------------------------------------------|
+| **Loại**          | Setting                                              |
+| **Phân hệ**       | APAR                                                 |
+| **Parent**        | [03-phan-he-cong-no.md](../../03-phan-he-cong-no.md) |
+| **Menu**          | Công nợ → Cài đặt → Hạn mức & kỳ hạn                 |
+| **Persona chính** | KTT, CFO, QTV                                        |
+| **Priority MVP**  | P1                                                   |
+| **Độ chín**       | B                                                    |
 
 ---
 
 ## 1. Mục đích (1–2 câu)
 
-Master hạn mức tín dụng, số ngày nợ và % CK sớm theo đối tác — dùng cảnh báo analytics APAR. Hiển thị **chuẩn bucket aging** (readonly) — không chặn giao dịch.
+Master hạn mức tín dụng, số ngày nợ và % CK sớm theo đối tác — dùng cảnh báo analytics APAR. Hiển thị **chuẩn bucket
+aging** (readonly) — không chặn giao dịch.
 
 ## 2. User story
 
@@ -22,10 +23,10 @@ Master hạn mức tín dụng, số ngày nợ và % CK sớm theo đối tác 
 
 ## 3. Điều kiện vào / Deep-link
 
-| Từ | Điều kiện | Đến tiếp |
-|----|-----------|----------|
-| APAR settings | — | APA-101 |
-| APAR-01 vượt HM | Banner | APA-101 sửa đối tác |
+| Từ              | Điều kiện | Đến tiếp            |
+|-----------------|-----------|---------------------|
+| APAR settings   | —         | APA-101             |
+| APAR-01 vượt HM | Banner    | APA-101 sửa đối tác |
 
 ## 4. Bố cục (wire)
 
@@ -41,14 +42,14 @@ Master hạn mức tín dụng, số ngày nợ và % CK sớm theo đối tác 
 
 ## 5. Trường & control
 
-| Mã | Nhãn VN | Kiểu | BB | Nguồn / Ghi chú |
-|----|---------|------|:--:|-----------------|
-| `DoiTac` | Đối tác | Search/lookup | ✓ | |
-| `LoaiDoiTac` | KH / NCC | Dropdown | ✓ | |
-| `HanMucTinDung` | Hạn mức | Tiền | ✓ | Analytics |
-| `SoNgayChoNo` | Số ngày nợ | Số | | Mặc định 30 — tham chiếu tenor, **không** thay cutoffs bucket |
-| `ChietKhauThanhToanSom` | % CK sớm | % | | Mô phỏng APAR-02 |
-| `CanhBaoDatPhanTram` | % cảnh báo | % | | Mặc định 80% |
+| Mã                      | Nhãn VN    | Kiểu          | BB | Nguồn / Ghi chú                                               |
+|-------------------------|------------|---------------|:--:|---------------------------------------------------------------|
+| `DoiTac`                | Đối tác    | Search/lookup | ✓  |                                                               |
+| `LoaiDoiTac`            | KH / NCC   | Dropdown      | ✓  |                                                               |
+| `HanMucTinDung`         | Hạn mức    | Tiền          | ✓  | Analytics                                                     |
+| `SoNgayChoNo`           | Số ngày nợ | Số            |    | Mặc định 30 — tham chiếu tenor, **không** thay cutoffs bucket |
+| `ChietKhauThanhToanSom` | % CK sớm   | %             |    | Mô phỏng APAR-02                                              |
+| `CanhBaoDatPhanTram`    | % cảnh báo | %             |    | Mặc định 80%                                                  |
 
 ### 5.1 Chuẩn aging (readonly — SSOT G3)
 
@@ -60,12 +61,12 @@ N/A (master CRUD).
 
 ## 7. Hành động
 
-| Nút | Kết quả | Quyền |
-|-----|---------|-------|
-| **Lưu** | Persist | KTT, CFO, QTV |
-| **Hủy** | Discard | |
-| **Thêm đối tác** | Form mới | KTT |
-| **Import master** | Bulk (P1) | QTV |
+| Nút               | Kết quả   | Quyền         |
+|-------------------|-----------|---------------|
+| **Lưu**           | Persist   | KTT, CFO, QTV |
+| **Hủy**           | Discard   |               |
+| **Thêm đối tác**  | Form mới  | KTT           |
+| **Import master** | Bulk (P1) | QTV           |
 
 ## 8. Quy tắc & validation
 
@@ -76,32 +77,32 @@ N/A (master CRUD).
 
 ## 9. API / dữ liệu
 
-| Method | Resource |
-|--------|----------|
-| GET/PUT | `/settings/apar/credit-limits` |
-| GET | `/settings/apar/aging-buckets` → fixed catalog |
+| Method  | Resource                                       |
+|---------|------------------------------------------------|
+| GET/PUT | `/settings/apar/credit-limits`                 |
+| GET     | `/settings/apar/aging-buckets` → fixed catalog |
 
 ## 10. Empty / Error / Stale
 
-| State | Copy VN |
-|-------|---------|
-| Chưa HM | APAR không tô đỏ % HM |
+| State         | Copy VN                    |
+|---------------|----------------------------|
+| Chưa HM       | APAR không tô đỏ % HM      |
 | Không đối tác | *"Chưa cấu hình hạn mức."* |
 
 ## 11. UAT tối thiểu
 
-| ID | Given | When | Then |
-|----|-------|------|------|
-| UAT-SETAPAR01-01 | HM 500M, nợ 450M, CB 80% | APAR-01 | Cảnh báo vàng/đỏ |
-| UAT-SETAPAR01-02 | Lưu CK 2% | APAR-02 | Tiết kiệm mô phỏng dùng 2% |
-| UAT-SETAPAR01-03 | Tab aging | Xem | 5 bucket đúng copy; không sửa được |
+| ID               | Given                    | When    | Then                               |
+|------------------|--------------------------|---------|------------------------------------|
+| UAT-SETAPAR01-01 | HM 500M, nợ 450M, CB 80% | APAR-01 | Cảnh báo vàng/đỏ                   |
+| UAT-SETAPAR01-02 | Lưu CK 2%                | APAR-02 | Tiết kiệm mô phỏng dùng 2%         |
+| UAT-SETAPAR01-03 | Tab aging                | Xem     | 5 bucket đúng copy; không sửa được |
 
 ## 12. Cần bổ sung? (review)
 
-| # | Thiếu | Mức | Đề xuất |
-|---|-------|:---:|---------|
-| 1 | Import master từ ERP | P1 | DATA / tích hợp |
-| 2 | Sửa cutoffs bucket | Out | P2 |
+| # | Thiếu                | Mức | Đề xuất         |
+|---|----------------------|:---:|-----------------|
+| 1 | Import master từ ERP | P1  | DATA / tích hợp |
+| 2 | Sửa cutoffs bucket   | Out | P2              |
 
 **Đã đóng:** Form Lưu/Hủy + tab chuẩn aging readonly (G3).
 

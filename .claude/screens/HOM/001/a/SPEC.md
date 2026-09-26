@@ -1,35 +1,40 @@
 # HOM-001 — Trung tâm Ra quyết định Tài chính
 
-| | |
-|--|--|
-| **Loại** | Main |
-| **Phân hệ** | HOM (Home / Decision Hub) |
-| **Parent** | — (entry point) |
-| **Menu** | Sidebar → "Trung tâm quyết định" |
-| **Priority** | P0 |
-| **Độ chính** | A |
-| **Screen Type** | S1 — Decision + Hub |
-| **Pattern** | R-fin-L-01 (Decision dashboard) + R-fin-L-12 (Hub) |
-| **Density** | D1 |
+|                 |                                                    |
+|-----------------|----------------------------------------------------|
+| **Loại**        | Main                                               |
+| **Phân hệ**     | HOM (Home / Decision Hub)                          |
+| **Parent**      | — (entry point)                                    |
+| **Menu**        | Sidebar → "Trung tâm quyết định"                   |
+| **Priority**    | P0                                                 |
+| **Độ chính**    | A                                                  |
+| **Screen Type** | S1 — Decision + Hub                                |
+| **Pattern**     | R-fin-L-01 (Decision dashboard) + R-fin-L-12 (Hub) |
+| **Density**     | D1                                                 |
 
 ---
 
 ## 1. Mục đích (1–2 câu)
 
-HOM-001 là trung tâm ra quyết định tài chính duy nhất cho ban giám đốc tài chính. Màn hình này tổng hợp các tín hiệu quyết định then chốt (thanhf khoản, covenant, cảnh báo dòng tiền) và điểm dẫn tới các màn hình chuyên sâu xử lý từng vấn đề. Mục tiêu: **biết ngay vấn đề gì cần hành động và hành động ngay**.
+HOM-001 là trung tâm ra quyết định tài chính duy nhất cho ban giám đốc tài chính. Màn hình này tổng hợp các tín hiệu
+quyết định then chốt (thanhf khoản, covenant, cảnh báo dòng tiền) và điểm dẫn tới các màn hình chuyên sâu xử lý từng vấn
+đề. Mục tiêu: **biết ngay vấn đề gì cần hành động và hành động ngay**.
 
 ## 2. User story
 
-> Là **Trưởng phòng Tài chính**, tôi muốn **thấy tổng quan các rủ bang tài chính công ty và cảnh báo quyết định ngay khi đăng nhập**, để **ưu tiên xử lý vi phạm/ngưỡng và điều hướng tới màn hình chuyên sâu** trong vòng 3 click.
+> Là **Trưởng phòng Tài chính**, tôi muốn **thấy tổng quan các rủ bang tài chính công ty và cảnh báo quyết định ngay khi
+đăng nhập**, để **ưu tiên xử lý vi phạm/ngưỡng và điều hướng tới màn hình chuyên sâu** trong vòng 3 click.
 
 ## 3. Điều kiện vào / Deep-link
 
 ### Điều kiện vào
+
 - Người dùng đã xác thực với vai trò `CFO` / `FinanceManager`
 - Hệ thống đã tải dữ liệu kỳ hiện tại (Q3 2026)
 - Dữ liệu đã được chứng thực (cert status = `certified` hoặc `stamped`)
 
 ### Deep-link
+
 - `goToScreen('cf-02')` → CF-02 — Dòng tiền: Dự báo (xử lý thiếu hụt CF)
 - `goToScreen('cfo-02')` → CFO-02 — Covenant (headroom ICR)
 - `goToScreen('cfo-01')` → CFO-01 — ROE/Dupont
@@ -143,13 +148,13 @@ interface NavigationShortcutVM {
 
 ### Calculations (domain formulas)
 
-| Metric | Công thức | Nguồn dữ liệu |
-|--------|-----------|---------------|
-| Current Ratio | Current Assets / Current Liabilities | Báncáo cân đối |
-| DSO | (Accounts Receivable / Revenue) × 365 | CFO-001, CF-002 |
-| CCC | DSO + DIO − DPO | CFO-001 |
-| Headroom % | (ICR actual − covenant threshold) / covenant threshold × 100 | CFO-02 |
-| Cash Safety Status | Liquidity vs Safety Threshold (CF-02) | CF-002 |
+| Metric             | Công thức                                                    | Nguồn dữ liệu   |
+|--------------------|--------------------------------------------------------------|-----------------|
+| Current Ratio      | Current Assets / Current Liabilities                         | Báncáo cân đối  |
+| DSO                | (Accounts Receivable / Revenue) × 365                        | CFO-001, CF-002 |
+| CCC                | DSO + DIO − DPO                                              | CFO-001         |
+| Headroom %         | (ICR actual − covenant threshold) / covenant threshold × 100 | CFO-02          |
+| Cash Safety Status | Liquidity vs Safety Threshold (CF-02)                        | CF-002          |
 
 ## 5. Layout — pattern · S-type · density · PRIMARY anchor
 
@@ -180,6 +185,7 @@ NAVIGATION HUB (L5)
 ```
 
 ### Spatial grammar
+
 - `max-width: 1400px` (analysis desk — LAW.md §PAGE_WIDTH)
 - `--uk-app-gap: 15px` cho section gap
 - Card KPI: 1/4 width, `overflow-x: auto` khi ≥5 (LAW.md §3 Cards)
@@ -188,61 +194,63 @@ NAVIGATION HUB (L5)
 
 ## 6. Interaction & hành động
 
-| Thành phần | Trigger | Hành động | Use Case | Request DTO | Screen Item Type |
-|------------|---------|-----------|----------|-------------|------------------|
-| Period selector | Change | Reload all data for new period | UC-HOM-002 | HomeDecisionCenterRequest.periodId | **select** |
-| Primary CTA button | Click | Navigate to CF-02 | UC-HOM-003 | — | **button** |
-| KPI card | Click | Drill to relevant detail screen | UC-HOM-005 | — | KPI/card |
-| Mini table row | Click | Sync chart to period | UC-HOM-001 | — | table row |
-| Alert item | Click | Navigate to target screen | UC-HOM-004 | — | **button** |
-| Shortcut button | Click | Navigate to target screen | UC-HOM-006 | — | **button** |
-| Retry button | Click | Retry data fetch | UC-HOM-001 | — | **button** |
-| User button | Click | Open session menu | UC-HOM-001 | — | **button** |
-| Chart data point | Hover/Click | Show tooltip / log value | UC-HOM-001 | — | chart |
+| Thành phần         | Trigger     | Hành động                       | Use Case   | Request DTO                        | Screen Item Type |
+|--------------------|-------------|---------------------------------|------------|------------------------------------|------------------|
+| Period selector    | Change      | Reload all data for new period  | UC-HOM-002 | HomeDecisionCenterRequest.periodId | **select**       |
+| Primary CTA button | Click       | Navigate to CF-02               | UC-HOM-003 | —                                  | **button**       |
+| KPI card           | Click       | Drill to relevant detail screen | UC-HOM-005 | —                                  | KPI/card         |
+| Mini table row     | Click       | Sync chart to period            | UC-HOM-001 | —                                  | table row        |
+| Alert item         | Click       | Navigate to target screen       | UC-HOM-004 | —                                  | **button**       |
+| Shortcut button    | Click       | Navigate to target screen       | UC-HOM-006 | —                                  | **button**       |
+| Retry button       | Click       | Retry data fetch                | UC-HOM-001 | —                                  | **button**       |
+| User button        | Click       | Open session menu               | UC-HOM-001 | —                                  | **button**       |
+| Chart data point   | Hover/Click | Show tooltip / log value        | UC-HOM-001 | —                                  | chart            |
 
-Xem chi tiết **screen-item traceability** tại `domain/design.md §6.1` — 30+ screen items được map đầy đủ từ Domain → DTO → Use Case → State → Interaction.
+Xem chi tiết **screen-item traceability** tại `domain/design.md §6.1` — 30+ screen items được map đầy đủ từ Domain →
+DTO → Use Case → State → Interaction.
 
 ### Screen item type mapping
 
-| Item type | Mapped tới | Request DTO | Use Case |
-|-----------|------------|-------------|----------|
-| **select** (Period) | ReportingPeriodVO | HomeDecisionCenterRequest.periodId | UC-HOM-002 (SelectReportingPeriod) |
-| **button** (CTA) | CashShortfall | — | UC-HOM-003 (NavigateToScreen) |
-| **button** (Alert link) | DecisionAlert | — | UC-HOM-004 |
-| **button** (Shortcut) | NavigationShortcut | — | UC-HOM-006 |
-| **button** (User menu) | UserVO | — | UC-HOM-001 |
-| **button** (Retry) | — | — | UC-HOM-001 |
-| **table** | QuarterlyMetric[] projection | HomeDecisionCenterRequest.periodId | UC-HOM-001 |
-| **chart** | CashTrendVO | — | UC-HOM-001 |
-| KPI/card | FinancialRatiosVO / CashPositionVO | — | UC-HOM-005 |
-| badge/status | AlertSeverity enum / CertificationStatus | — | UC-HOM-001 |
-| loading state | — | — | state = LOADING |
-| empty state | — | — | state = LOADED, alerts = [] |
-| error state | — | — | state = ERROR |
+| Item type               | Mapped tới                               | Request DTO                        | Use Case                           |
+|-------------------------|------------------------------------------|------------------------------------|------------------------------------|
+| **select** (Period)     | ReportingPeriodVO                        | HomeDecisionCenterRequest.periodId | UC-HOM-002 (SelectReportingPeriod) |
+| **button** (CTA)        | CashShortfall                            | —                                  | UC-HOM-003 (NavigateToScreen)      |
+| **button** (Alert link) | DecisionAlert                            | —                                  | UC-HOM-004                         |
+| **button** (Shortcut)   | NavigationShortcut                       | —                                  | UC-HOM-006                         |
+| **button** (User menu)  | UserVO                                   | —                                  | UC-HOM-001                         |
+| **button** (Retry)      | —                                        | —                                  | UC-HOM-001                         |
+| **table**               | QuarterlyMetric[] projection             | HomeDecisionCenterRequest.periodId | UC-HOM-001                         |
+| **chart**               | CashTrendVO                              | —                                  | UC-HOM-001                         |
+| KPI/card                | FinancialRatiosVO / CashPositionVO       | —                                  | UC-HOM-005                         |
+| badge/status            | AlertSeverity enum / CertificationStatus | —                                  | UC-HOM-001                         |
+| loading state           | —                                        | —                                  | state = LOADING                    |
+| empty state             | —                                        | —                                  | state = LOADED, alerts = []        |
+| error state             | —                                        | —                                  | state = ERROR                      |
 
 ### KPI → màn hình chi tiết
 
-| KPI | Nhấn vào → Màn hình |
-|-----|---------------------|
-| Tiền mặt | CF-001 — Bảng điều khiển tiền mặt |
-| Khách chưa trả tiền | APAR-001 — Nợ phải thu quá hạn |
-| Công nợ 7 ngày tới | CF-001 — Bảng điều khiển tiền mặt |
-| Khả năng trả nợ | CFO-001 — Lợi nhuận / Chi phí |
-| Vòng quay tiền | CFO-001 — Vòng quay tiền |
-| Dòng bảo đảm vay | CFO-002 — Covenant |
+| KPI                 | Nhấn vào → Màn hình               |
+|---------------------|-----------------------------------|
+| Tiền mặt            | CF-001 — Bảng điều khiển tiền mặt |
+| Khách chưa trả tiền | APAR-001 — Nợ phải thu quá hạn    |
+| Công nợ 7 ngày tới  | CF-001 — Bảng điều khiển tiền mặt |
+| Khả năng trả nợ     | CFO-001 — Lợi nhuận / Chi phí     |
+| Vòng quay tiền      | CFO-001 — Vòng quay tiền          |
+| Dòng bảo đảm vay    | CFO-002 — Covenant                |
 
 ## 7. Empty / loading / error
 
-| State | UX |
-|-------|-----|
-| **Loading** | Skeleton loaders cho KPI cards + table rows + chart. Context zone hiển thị "Đang tải…" |
-| **Empty** | Nếu không có cảnh báo: "Không có cảnh báo nào cần hành động." + hướng dẫn "Kiểm tra kỳ khác." |
-| **Error** | StatusMessage `#alert` với error dialog nếu data fetch thất bại. Không banner full-width cắt toolbar |
-| **Invalid** | Nếu period chưa certified: overlay thông báo "Dữ liệu chưa chứng thực" + liên kết tới GOV-001 |
+| State       | UX                                                                                                   |
+|-------------|------------------------------------------------------------------------------------------------------|
+| **Loading** | Skeleton loaders cho KPI cards + table rows + chart. Context zone hiển thị "Đang tải…"               |
+| **Empty**   | Nếu không có cảnh báo: "Không có cảnh báo nào cần hành động." + hướng dẫn "Kiểm tra kỳ khác."        |
+| **Error**   | StatusMessage `#alert` với error dialog nếu data fetch thất bại. Không banner full-width cắt toolbar |
+| **Invalid** | Nếu period chưa certified: overlay thông báo "Dữ liệu chưa chứng thực" + liên kết tới GOV-001        |
 
 ## 8. Acceptance criteria (Given / When / Then)
 
 ### AC-1: Primary CTA
+
 ```
 Given: User mở HOM-001 với kỳ Q3 2026, CF-02 báo shortfall 2,3 tỷ
 When:  Hệ thống tính toán cashPosition < safetyThreshold
@@ -251,6 +259,7 @@ And:   Click nút → mở CF-02 với scenario "Đã khóa v2"
 ```
 
 ### AC-2: KPI strip (compact, not wall)
+
 ```
 Given: Hệ thống có 6 KPIs
 Then:  KPIs hiển thị trong 1 strip compact, mỗi card 1/4 width
@@ -259,6 +268,7 @@ And:   Mỗi card có label + value + detail + sparkline + tooltip
 ```
 
 ### AC-3: Table + chart pair
+
 ```
 Given: User xem HOM-001
 Then:  Mini 12M table (bên trái) và Cash trend chart (bên trái) hiển thị cùng lúc
@@ -267,6 +277,7 @@ And:   Cột hiện tại trong table được highlight
 ```
 
 ### AC-4: Decision alerts
+
 ```
 Given: Có cảnh báo CF shortfall (critical) + covenant headroom (warn)
 Then:  Alerts hiển thị ở right panel theo severity order
@@ -274,6 +285,7 @@ And:   Mỗi alert có title + detail + action link → screen
 ```
 
 ### AC-5: Shortcuts
+
 ```
 Given: User scroll xuống
 Then:  Shortcuts strip hiển thị 7 núi tắt
@@ -281,6 +293,7 @@ And:   Click mỗi nút → navigate tới màn hình đúng
 ```
 
 ### AC-6: Period change
+
 ```
 Given: User đang xem Q3 2026
 When:  Chọn "2026-Q4 (dự báo)"
@@ -288,6 +301,7 @@ Then:  KPIs, table, chart, alerts đều cập nhật theo forecast data
 ```
 
 ### AC-7: No orphan UI
+
 ```
 Given: Mọi screen item
 Then:  Mỗi item đều có domain mapping → DTO field → use case → state → interaction

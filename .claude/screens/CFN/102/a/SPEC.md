@@ -1,14 +1,14 @@
 # CFN-102 — Cam kết Tín dụng (Covenant)
 
-| | |
-|--|--|
-| **Loại** | Setting |
-| **Phân hệ** | CFO |
-| **Parent** | [05-phan-he-phan-tich-cfo.md](../../05-phan-he-phan-tich-cfo.md) |
-| **Menu** | Phân tích CFO → Cài đặt → Covenant |
-| **Persona chính** | KTT, CFO, QTV |
-| **Priority MVP** | P1 |
-| **Độ chín** | C |
+|                   |                                                                  |
+|-------------------|------------------------------------------------------------------|
+| **Loại**          | Setting                                                          |
+| **Phân hệ**       | CFO                                                              |
+| **Parent**        | [05-phan-he-phan-tich-cfo.md](../../05-phan-he-phan-tich-cfo.md) |
+| **Menu**          | Phân tích CFO → Cài đặt → Covenant                               |
+| **Persona chính** | KTT, CFO, QTV                                                    |
+| **Priority MVP**  | P1                                                               |
+| **Độ chín**       | C                                                                |
 
 ---
 
@@ -22,9 +22,9 @@ Nhập ngưỡng covenant hợp đồng vay (ICR, Nợ/EBITDA, Current ratio) �
 
 ## 3. Điều kiện vào / Deep-link
 
-| Từ | Điều kiện | Đến tiếp |
-|----|-----------|----------|
-| HOME covenant widget | Cấu hình | CFN-102 |
+| Từ                   | Điều kiện | Đến tiếp |
+|----------------------|-----------|----------|
+| HOME covenant widget | Cấu hình  | CFN-102  |
 
 ## 4. Bố cục (wire)
 
@@ -40,13 +40,13 @@ Nhập ngưỡng covenant hợp đồng vay (ICR, Nợ/EBITDA, Current ratio) �
 
 ## 5. Trường & control
 
-| Mã | Nhãn VN | Kiểu | BB | Nguồn / Ghi chú |
-|----|---------|------|:--:|-----------------|
-| `TenNganHangVay` | Ngân hàng cho vay | Dropdown | ✓ | |
-| `ICRToiThieu` | ICR tối thiểu | Số | ✓ | VD ≥ 2,0 |
-| `NoTrenEBITDAToiDa` | Nợ/EBITDA tối đa | Số | ✓ | VD ≤ 3,5 |
-| `HeSoThanhToanToiThieu` | Hệ số thanh toán TT | Số | ✓ | VD ≥ 1,2 |
-| `NguongCanhBao` | Ngưỡng cảnh báo | % | | 90% → vàng HOME |
+| Mã                      | Nhãn VN             | Kiểu     | BB | Nguồn / Ghi chú |
+|-------------------------|---------------------|----------|:--:|-----------------|
+| `TenNganHangVay`        | Ngân hàng cho vay   | Dropdown | ✓  |                 |
+| `ICRToiThieu`           | ICR tối thiểu       | Số       | ✓  | VD ≥ 2,0        |
+| `NoTrenEBITDAToiDa`     | Nợ/EBITDA tối đa    | Số       | ✓  | VD ≤ 3,5        |
+| `HeSoThanhToanToiThieu` | Hệ số thanh toán TT | Số       | ✓  | VD ≥ 1,2        |
+| `NguongCanhBao`         | Ngưỡng cảnh báo     | %        |    | 90% → vàng HOME |
 
 ## 6. Table · Chart · Đa kỳ
 
@@ -54,12 +54,12 @@ N/A.
 
 ## 7. Hành động
 
-| Nút | Kết quả | Quyền |
-|-----|---------|-------|
-| **Lưu** | Persist | KTT, CFO, QTV |
-| **Hủy** | Discard | |
-| **Thêm covenant** | Row mới | KTT, QTV |
-| **Xóa** | Modal xác nhận | QTV |
+| Nút               | Kết quả        | Quyền         |
+|-------------------|----------------|---------------|
+| **Lưu**           | Persist        | KTT, CFO, QTV |
+| **Hủy**           | Discard        |               |
+| **Thêm covenant** | Row mới        | KTT, QTV      |
+| **Xóa**           | Modal xác nhận | QTV           |
 
 ## 8. Quy tắc & validation
 
@@ -69,30 +69,30 @@ N/A.
 
 ## 9. API / dữ liệu
 
-| Method | Resource |
-|--------|----------|
-| GET/PUT | `/settings/cfo/covenants` |
-| GET | `/analytics/covenant/headroom?periodId=` |
+| Method  | Resource                                 |
+|---------|------------------------------------------|
+| GET/PUT | `/settings/cfo/covenants`                |
+| GET     | `/analytics/covenant/headroom?periodId=` |
 
 ## 10. Empty / Error / Stale
 
-| State | Copy VN |
-|-------|---------|
+| State         | Copy VN                                         |
+|---------------|-------------------------------------------------|
 | Chưa cấu hình | HOME ẩn hoặc *"Chưa cấu hình cam kết tín dụng"* |
 
 ## 11. UAT tối thiểu
 
-| ID | Given | When | Then |
-|----|-------|------|------|
-| UAT-SETCFO02-01 | ICR min 2, thực tế 1,9 | HOME | Covenant cảnh báo |
-| UAT-SETCFO02-02 | Lưu covenant | Reload | Giữ giá trị |
+| ID              | Given                  | When   | Then              |
+|-----------------|------------------------|--------|-------------------|
+| UAT-SETCFO02-01 | ICR min 2, thực tế 1,9 | HOME   | Covenant cảnh báo |
+| UAT-SETCFO02-02 | Lưu covenant           | Reload | Giữ giá trị       |
 
 ## 12. Cần bổ sung? (review)
 
-| # | Thiếu | Mức | Đề xuất |
-|---|-------|:---:|---------|
-| 1 | Multi HĐ vay / NH | P1 | Phase 1.1 |
-| 2 | **CRUD layout** | P0 | §4 invented |
+| # | Thiếu             | Mức | Đề xuất     |
+|---|-------------------|:---:|-------------|
+| 1 | Multi HĐ vay / NH | P1  | Phase 1.1   |
+| 2 | **CRUD layout**   | P0  | §4 invented |
 
 ## 13. Liên kết
 

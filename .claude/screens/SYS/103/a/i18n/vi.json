@@ -1,26 +1,26 @@
 {
-  "screenId": "SYS-103",
-  "screenName": "SYS-103 — Tài khoản ngân hàng (nguồn thanh khoản)",
-  "fields": {
-    "LinkSetCf01": "Cấu hình chi tiết",
-    "TaiKhoanHienThiMacDinh": "TK mặc định CF-01"
-  },
-  "messages": {
-    "loading": "Đang tải...",
-    "error": "Đã xảy ra lỗi",
-    "noData": "Không có dữ liệu",
-    "save": "Lưu",
-    "cancel": "Hủy",
-    "delete": "Xóa",
-    "edit": "Sửa",
-    "add": "Thêm",
-    "export": "Xuất Excel",
-    "refresh": "Làm mới",
-    "search": "Tìm kiếm",
-    "filter": "Lọc",
-    "confirm": "Xác nhận",
-    "success": "Thành công",
-    "required": "Bắt buộc",
-    "invalid": "Không hợp lệ"
-  }
+    "screenId": "SYS-103",
+    "screenName": "SYS-103 — Tài khoản ngân hàng (nguồn thanh khoản)",
+    "fields": {
+        "LinkSetCf01": "Cấu hình chi tiết",
+        "TaiKhoanHienThiMacDinh": "TK mặc định CF-01"
+    },
+    "messages": {
+        "loading": "Đang tải...",
+        "error": "Đã xảy ra lỗi",
+        "noData": "Không có dữ liệu",
+        "save": "Lưu",
+        "cancel": "Hủy",
+        "delete": "Xóa",
+        "edit": "Sửa",
+        "add": "Thêm",
+        "export": "Xuất Excel",
+        "refresh": "Làm mới",
+        "search": "Tìm kiếm",
+        "filter": "Lọc",
+        "confirm": "Xác nhận",
+        "success": "Thành công",
+        "required": "Bắt buộc",
+        "invalid": "Không hợp lệ"
+    }
 }

@@ -1,14 +1,14 @@
 # FRM-102 — Môi trường Kiểm thử Công thức
 
-| | |
-|--|--|
-| **Loại** | Setting |
-| **Phân hệ** | FORM |
-| **Parent** | [06-phan-he-cong-thuc.md](../../06-phan-he-cong-thuc.md) |
-| **Menu** | Công thức → Kiểm thử |
-| **Persona chính** | KTT, CFO, QTV |
-| **Priority MVP** | P1 |
-| **Độ chín** | B |
+|                   |                                                          |
+|-------------------|----------------------------------------------------------|
+| **Loại**          | Setting                                                  |
+| **Phân hệ**       | FORM                                                     |
+| **Parent**        | [06-phan-he-cong-thuc.md](../../06-phan-he-cong-thuc.md) |
+| **Menu**          | Công thức → Kiểm thử                                     |
+| **Persona chính** | KTT, CFO, QTV                                            |
+| **Priority MVP**  | P1                                                       |
+| **Độ chín**       | B                                                        |
 
 ---
 
@@ -22,10 +22,10 @@ Chạy thử công thức với giá trị biến — so sánh kỳ vọng PASS/
 
 ## 3. Điều kiện vào / Deep-link
 
-| Từ | Điều kiện | Đến tiếp |
-|----|-----------|----------|
-| FORM-02 | Chạy thử | FRM-102 prefill formula |
-| FORM-01 | Tính thử nâng cao | FRM-102 |
+| Từ      | Điều kiện         | Đến tiếp                |
+|---------|-------------------|-------------------------|
+| FORM-02 | Chạy thử          | FRM-102 prefill formula |
+| FORM-01 | Tính thử nâng cao | FRM-102                 |
 
 ## 4. Bố cục (wire)
 
@@ -39,14 +39,14 @@ Chạy thử công thức với giá trị biến — so sánh kỳ vọng PASS/
 
 ## 5. Trường & control
 
-| Mã | Nhãn VN | Kiểu | BB | Nguồn / Ghi chú |
-|----|---------|------|:--:|-----------------|
-| `CongThucChon` | Công thức | Dropdown | ✓ | |
-| `GiaTriBien` | Giá trị biến | Dynamic form | ✓ | Theo công thức |
-| `KetQuaThucTe` | Kết quả thực tế | Số out | | |
-| `KetQuaKyVong` | Kỳ vọng | Số | | So sánh |
-| `PassFail` | PASS/FAIL | Badge | | |
-| `LogTungBuoc` | Nhật ký bước | Text out | | Debug |
+| Mã             | Nhãn VN         | Kiểu         | BB | Nguồn / Ghi chú |
+|----------------|-----------------|--------------|:--:|-----------------|
+| `CongThucChon` | Công thức       | Dropdown     | ✓  |                 |
+| `GiaTriBien`   | Giá trị biến    | Dynamic form | ✓  | Theo công thức  |
+| `KetQuaThucTe` | Kết quả thực tế | Số out       |    |                 |
+| `KetQuaKyVong` | Kỳ vọng         | Số           |    | So sánh         |
+| `PassFail`     | PASS/FAIL       | Badge        |    |                 |
+| `LogTungBuoc`  | Nhật ký bước    | Text out     |    | Debug           |
 
 ## 6. Table · Chart · Đa kỳ
 
@@ -54,10 +54,10 @@ N/A.
 
 ## 7. Hành động
 
-| Nút | Kết quả | Quyền |
-|-----|---------|-------|
-| **Chạy thử** | Evaluate + log | KTT, CFO, QTV |
-| **Lưu test case** | Persist regression | QTV |
+| Nút               | Kết quả            | Quyền         |
+|-------------------|--------------------|---------------|
+| **Chạy thử**      | Evaluate + log     | KTT, CFO, QTV |
+| **Lưu test case** | Persist regression | QTV           |
 
 ## 8. Quy tắc & validation
 
@@ -66,31 +66,31 @@ N/A.
 
 ## 9. API / dữ liệu
 
-| Method | Resource |
-|--------|----------|
-| POST | `/formulas/{id}/test-run` |
-| GET/POST | `/formulas/test-cases` |
+| Method   | Resource                  |
+|----------|---------------------------|
+| POST     | `/formulas/{id}/test-run` |
+| GET/POST | `/formulas/test-cases`    |
 
 ## 10. Empty / Error / Stale
 
-| State | Copy VN |
-|-------|---------|
+| State      | Copy VN                   |
+|------------|---------------------------|
 | Thiếu biến | *"Nhập đủ biến đầu vào."* |
-| FAIL | Badge đỏ + diff số |
+| FAIL       | Badge đỏ + diff số        |
 
 ## 11. UAT tối thiểu
 
-| ID | Given | When | Then |
-|----|-------|------|------|
+| ID               | Given         | When     | Then            |
+|------------------|---------------|----------|-----------------|
 | UAT-SETFORM02-01 | #4 OCF sample | Chạy thử | PASS + log bước |
-| UAT-SETFORM02-02 | Kỳ vọng sai | Chạy | FAIL hiển thị |
+| UAT-SETFORM02-02 | Kỳ vọng sai   | Chạy     | FAIL hiển thị   |
 
 ## 12. Cần bổ sung? (review)
 
-| # | Thiếu | Mức | Đề xuất |
-|---|-------|:---:|---------|
-| 1 | **Portfolio: MERGE → FORM-01** panel Tính thử | P1 | Suite CI có thể giữ backend; UI demo gộp |
-| 2 | Suite test CI | P1 | BE pipeline |
+| # | Thiếu                                         | Mức | Đề xuất                                  |
+|---|-----------------------------------------------|:---:|------------------------------------------|
+| 1 | **Portfolio: MERGE → FORM-01** panel Tính thử | P1  | Suite CI có thể giữ backend; UI demo gộp |
+| 2 | Suite test CI                                 | P1  | BE pipeline                              |
 
 ## 13. Liên kết
 

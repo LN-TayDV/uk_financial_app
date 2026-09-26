@@ -1,13 +1,13 @@
 # ANL-002 — Cân bằng danh mục
 
-| | |
-|--|--|
-| **Loại** | Main |
-| **Phân hệ** | ANL |
-| **Parent** | [ANL-001a](../001/a/SPEC.md) |
-| **Menu** | Analytics → Rebalance |
-| **Priority** | P1 |
-| **Độ chín** | A |
+|              |                              |
+|--------------|------------------------------|
+| **Loại**     | Main                         |
+| **Phân hệ**  | ANL                          |
+| **Parent**   | [ANL-001a](../001/a/SPEC.md) |
+| **Menu**     | Analytics → Rebalance        |
+| **Priority** | P1                           |
+| **Độ chín**  | A                            |
 
 ---
 
@@ -21,10 +21,10 @@ Tái cân bằng danh mục — so sánh target allocation với actual, đề x
 
 ## 3. Điều kiện vào / Deep-link
 
-| Từ | Điều kiện | Đến tiếp |
-|-----|-----------|-----------|
-| ANL-001 | Click "Rebalance" | ANL-002 |
-| Menu | Có quyền | ANL-002 |
+| Từ      | Điều kiện         | Đến tiếp |
+|---------|-------------------|----------|
+| ANL-001 | Click "Rebalance" | ANL-002  |
+| Menu    | Có quyền          | ANL-002  |
 
 ## 4. Bố cục (wire)
 
@@ -59,28 +59,28 @@ Tái cân bằng danh mục — so sánh target allocation với actual, đề x
 
 ## 5. Trường & control
 
-| Mã | Nhãn | Kiểu | BB | Nguồn |
-|----|-------|------|:--:|--------|
-| portfolioId | Danh mục | Select | ✓ | |
-| targetAllocation | Target | Table | | SET-ANL |
-| actualAllocation | Actual | Table | | API |
-| drift | Drift | Percentage | | Calculated |
-| proposedTrades | Trades đề xuất | Table | | Calculated |
-| estimatedFee | Phí ước tính | Money | | Calculated |
+| Mã               | Nhãn           | Kiểu       | BB | Nguồn      |
+|------------------|----------------|------------|:--:|------------|
+| portfolioId      | Danh mục       | Select     | ✓  |            |
+| targetAllocation | Target         | Table      |    | SET-ANL    |
+| actualAllocation | Actual         | Table      |    | API        |
+| drift            | Drift          | Percentage |    | Calculated |
+| proposedTrades   | Trades đề xuất | Table      |    | Calculated |
+| estimatedFee     | Phí ước tính   | Money      |    | Calculated |
 
 ## 6. Hành động
 
-| Nút | Kết quả | Quyền |
-|-----|---------|--------|
-| **Thực hiện Rebalance** | Tạo orders | Edit |
-| **Cập nhật Target** | Mở modal SET-ANL | Edit |
+| Nút                     | Kết quả          | Quyền |
+|-------------------------|------------------|-------|
+| **Thực hiện Rebalance** | Tạo orders       | Edit  |
+| **Cập nhật Target**     | Mở modal SET-ANL | Edit  |
 
 ## 7. API / dữ liệu
 
-| Method | Resource |
-|--------|----------|
-| GET | /api/portfolios/:id/rebalance?threshold=5 |
-| POST | /api/portfolios/:id/rebalance |
+| Method | Resource                                  |
+|--------|-------------------------------------------|
+| GET    | /api/portfolios/:id/rebalance?threshold=5 |
+| POST   | /api/portfolios/:id/rebalance             |
 
 ## 8. Rebalance Rules
 

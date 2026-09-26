@@ -1,14 +1,14 @@
 # CAS-101 — Cấu hình Nguồn dữ liệu Dòng tiền
 
-| | |
-|--|--|
-| **Loại** | Setting |
-| **Phân hệ** | CF |
-| **Parent** | [01-phan-he-dong-tien.md](../../01-phan-he-dong-tien.md) |
-| **Menu** | Dòng tiền → Cài đặt → Nguồn dữ liệu |
-| **Persona chính** | KTT, QTV |
-| **Priority MVP** | P0 |
-| **Độ chín** | B |
+|                   |                                                          |
+|-------------------|----------------------------------------------------------|
+| **Loại**          | Setting                                                  |
+| **Phân hệ**       | CF                                                       |
+| **Parent**        | [01-phan-he-dong-tien.md](../../01-phan-he-dong-tien.md) |
+| **Menu**          | Dòng tiền → Cài đặt → Nguồn dữ liệu                      |
+| **Persona chính** | KTT, QTV                                                 |
+| **Priority MVP**  | P0                                                       |
+| **Độ chín**       | B                                                        |
 
 ---
 
@@ -22,11 +22,11 @@ Liên kết tài khoản ngân hàng (API/ánh xạ TK KT) — bắt buộc trư
 
 ## 3. Điều kiện vào / Deep-link
 
-| Từ | Điều kiện | Đến tiếp |
-|----|-----------|----------|
-| CF-01 empty | Cấu hình | CAS-101 |
-| SET-SYS-03 | Link | CAS-101 |
-| Triển khai | Sau SYS-03 | CAS-101 |
+| Từ          | Điều kiện  | Đến tiếp |
+|-------------|------------|----------|
+| CF-01 empty | Cấu hình   | CAS-101  |
+| SET-SYS-03  | Link       | CAS-101  |
+| Triển khai  | Sau SYS-03 | CAS-101  |
 
 ## 4. Bố cục (wire)
 
@@ -42,15 +42,15 @@ Liên kết tài khoản ngân hàng (API/ánh xạ TK KT) — bắt buộc trư
 
 ## 5. Trường & control
 
-| Mã | Nhãn VN | Kiểu | BB | Nguồn / Ghi chú |
-|----|---------|------|:--:|-----------------|
-| `TenNganHang` | Ngân hàng | Dropdown | ✓ | VCB, TCB, BIDV… |
-| `SoTaiKhoan` | Số tài khoản | Text | ✓ | 10–20 số |
-| `TenChuTK` | Tên chủ TK | Text | ✓ | Khớp sao kê |
-| `MaAPI` | Mã kết nối API | Password | ✓ | Open Banking |
-| `TaiKhoanKeToan` | TK KT ánh xạ | Dropdown | ✓ | 1111, 1121… |
-| `TrangThaiKetNoi` | Trạng thái | Badge | | Hoạt động/Lỗi |
-| `LanDongBoCuoi` | Đồng bộ cuối | Datetime | | readonly |
+| Mã                | Nhãn VN        | Kiểu     | BB | Nguồn / Ghi chú |
+|-------------------|----------------|----------|:--:|-----------------|
+| `TenNganHang`     | Ngân hàng      | Dropdown | ✓  | VCB, TCB, BIDV… |
+| `SoTaiKhoan`      | Số tài khoản   | Text     | ✓  | 10–20 số        |
+| `TenChuTK`        | Tên chủ TK     | Text     | ✓  | Khớp sao kê     |
+| `MaAPI`           | Mã kết nối API | Password | ✓  | Open Banking    |
+| `TaiKhoanKeToan`  | TK KT ánh xạ   | Dropdown | ✓  | 1111, 1121…     |
+| `TrangThaiKetNoi` | Trạng thái     | Badge    |    | Hoạt động/Lỗi   |
+| `LanDongBoCuoi`   | Đồng bộ cuối   | Datetime |    | readonly        |
 
 ## 6. Table · Chart · Đa kỳ
 
@@ -58,12 +58,12 @@ N/A.
 
 ## 7. Hành động
 
-| Nút | Kết quả | Quyền |
-|-----|---------|-------|
+| Nút                  | Kết quả        | Quyền    |
+|----------------------|----------------|----------|
 | **Kiểm tra kết nối** | Test API ✓/lỗi | KTT, QTV |
-| **Lưu** | Lưu cấu hình | KTT, QTV |
-| **Xóa liên kết** | Modal xác nhận | QTV |
-| **Hủy** | Discard form | KTT |
+| **Lưu**              | Lưu cấu hình   | KTT, QTV |
+| **Xóa liên kết**     | Modal xác nhận | QTV      |
+| **Hủy**              | Discard form   | KTT      |
 
 ## 8. Quy tắc & validation
 
@@ -73,32 +73,32 @@ N/A.
 
 ## 9. API / dữ liệu
 
-| Method | Resource |
-|--------|----------|
-| GET/PUT | `/settings/cf/accounts` |
-| POST | `/settings/cf/accounts/test-connection` |
-| DELETE | `/settings/cf/accounts/{id}` |
+| Method  | Resource                                |
+|---------|-----------------------------------------|
+| GET/PUT | `/settings/cf/accounts`                 |
+| POST    | `/settings/cf/accounts/test-connection` |
+| DELETE  | `/settings/cf/accounts/{id}`            |
 
 ## 10. Empty / Error / Stale
 
-| State | Copy VN |
-|-------|---------|
+| State           | Copy VN                                |
+|-----------------|----------------------------------------|
 | Danh sách trống | *"Chưa liên kết tài khoản ngân hàng."* |
-| API lỗi | *"Kết nối thất bại: {chi tiết}"* |
+| API lỗi         | *"Kết nối thất bại: {chi tiết}"*       |
 
 ## 11. UAT tối thiểu
 
-| ID | Given | When | Then |
-|----|-------|------|------|
-| UAT-SETCF01-01 | Form hợp lệ + test OK | Lưu | CF-01 hiện tab TK |
-| UAT-SETCF01-02 | Số TK trùng | Lưu | Validation lỗi |
-| UAT-SETCF01-03 | Xóa TK | Confirm | CF-01 mất tab |
+| ID             | Given                 | When    | Then              |
+|----------------|-----------------------|---------|-------------------|
+| UAT-SETCF01-01 | Form hợp lệ + test OK | Lưu     | CF-01 hiện tab TK |
+| UAT-SETCF01-02 | Số TK trùng           | Lưu     | Validation lỗi    |
+| UAT-SETCF01-03 | Xóa TK                | Confirm | CF-01 mất tab     |
 
 ## 12. Cần bổ sung? (review)
 
-| # | Thiếu | Mức | Đề xuất |
-|---|-------|:---:|---------|
-| 1 | Open Banking provider matrix | P1 | product/14 |
+| # | Thiếu                        | Mức | Đề xuất    |
+|---|------------------------------|:---:|------------|
+| 1 | Open Banking provider matrix | P1  | product/14 |
 
 ## 13. Liên kết
 

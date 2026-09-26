@@ -4,16 +4,16 @@
 
 ## Ubiquitous Language
 
-| Term | Definition |
-|-----|------------|
-| `BoLocNhom` | Nhóm |
-| `TuKhoa` | Tìm kiếm |
-| `MaCongThuc` | Mã |
-| `TenCongThuc` | Tên |
-| `NhomCongThuc` | Nhóm |
-| `TrangThai` | Trạng thái |
-| `PhienBan` | Phiên bản |
-| `CongThucToan` | Biểu thức |
+| Term           | Definition |
+|----------------|------------|
+| `BoLocNhom`    | Nhóm       |
+| `TuKhoa`       | Tìm kiếm   |
+| `MaCongThuc`   | Mã         |
+| `TenCongThuc`  | Tên        |
+| `NhomCongThuc` | Nhóm       |
+| `TrangThai`    | Trạng thái |
+| `PhienBan`     | Phiên bản  |
+| `CongThucToan` | Biểu thức  |
 
 ## Business Rules
 

@@ -1,12 +1,12 @@
 # SET-001c — Notifications Tab
 
-| | |
-|--|--|
-| **Loại** | Tab |
-| **Phân hệ** | SET |
-| **Parent** | [SET-001a](../a/SPEC.md) |
-| **Priority** | P2 |
-| **Độ chín** | A |
+|              |                          |
+|--------------|--------------------------|
+| **Loại**     | Tab                      |
+| **Phân hệ**  | SET                      |
+| **Parent**   | [SET-001a](../a/SPEC.md) |
+| **Priority** | P2                       |
+| **Độ chín**  | A                        |
 
 ---
 
@@ -53,33 +53,33 @@ Tab quản lý cài đặt thông báo của người dùng.
 
 ## 4. Trường & control
 
-| Mã | Nhãn | Kiểu | BB | Description |
-|----|-------|------|:--:|-------------|
-| emailOrder | Thông báo đơn hàng | Toggle | | Email |
-| emailDividend | Thông báo cổ tức | Toggle | | Email |
-| emailWeekly | Báo cáo hàng tuần | Toggle | | Email |
-| emailMonthly | Báo cáo hàng tháng | Toggle | | Email |
-| emailPromo | Khuyến mãi | Toggle | | Email |
-| pushOrder | Thông báo đơn hàng | Toggle | | Push |
-| pushDividend | Thông báo cổ tức | Toggle | | Push |
-| pushPriceAlert | Thông báo giá | Toggle | | Push |
-| pushNews | Tin tức thị trường | Toggle | | Push |
-| smsOtp | Thông báo OTP | Toggle | | SMS |
-| smsSecurity | Cảnh báo bảo mật | Toggle | | SMS |
+| Mã             | Nhãn               | Kiểu   | BB | Description |
+|----------------|--------------------|--------|:--:|-------------|
+| emailOrder     | Thông báo đơn hàng | Toggle |    | Email       |
+| emailDividend  | Thông báo cổ tức   | Toggle |    | Email       |
+| emailWeekly    | Báo cáo hàng tuần  | Toggle |    | Email       |
+| emailMonthly   | Báo cáo hàng tháng | Toggle |    | Email       |
+| emailPromo     | Khuyến mãi         | Toggle |    | Email       |
+| pushOrder      | Thông báo đơn hàng | Toggle |    | Push        |
+| pushDividend   | Thông báo cổ tức   | Toggle |    | Push        |
+| pushPriceAlert | Thông báo giá      | Toggle |    | Push        |
+| pushNews       | Tin tức thị trường | Toggle |    | Push        |
+| smsOtp         | Thông báo OTP      | Toggle |    | SMS         |
+| smsSecurity    | Cảnh báo bảo mật   | Toggle |    | SMS         |
 
 ## 5. Hành động
 
-| Nút | Kết quả |
-|-----|---------|
+| Nút              | Kết quả                      |
+|------------------|------------------------------|
 | **Lưu thay đổi** | PUT /api/users/notifications |
-| **Toggle** | Enable/disable notification |
+| **Toggle**       | Enable/disable notification  |
 
 ## 6. API / dữ liệu
 
-| Method | Resource |
-|--------|----------|
-| GET | /api/users/notifications |
-| PUT | /api/users/notifications |
+| Method | Resource                 |
+|--------|--------------------------|
+| GET    | /api/users/notifications |
+| PUT    | /api/users/notifications |
 
 ## 7. Liên kết
 

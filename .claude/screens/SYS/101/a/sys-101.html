@@ -1,99 +1,207 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SYS-101 — Doanh nghiệp & BCTC</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root { --primary: #2563eb; --success: #16a34a; --warning: #d97706; --warning-bg: #fef3c7; --bg: #f8fafc; --card-bg: #ffffff; --border: #e2e8f0; --text: #1e293b; --text-light: #64748b; }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
-    .container { max-width: 800px; margin: 0 auto; padding: 24px; }
-    .card { background: var(--card-bg); border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 24px; margin-bottom: 20px; }
-    .card__title { font-size: 16px; font-weight: 600; margin-bottom: 20px; }
-    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-    .form-group { }
-    .form-label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 6px; }
-    .form-label .required { color: #dc2626; }
-    .form-input, .form-select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; }
-    .form-input:focus, .form-select:focus { outline: none; border-color: var(--primary); }
-    .form-hint { font-size: 12px; color: var(--text-light); margin-top: 4px; }
-    .alert { padding: 12px 16px; border-radius: 8px; background: var(--warning-bg); border: 1px solid var(--warning); font-size: 14px; color: #92400e; margin-bottom: 20px; }
-    .action-bar { display: flex; justify-content: flex-end; gap: 12px; padding-top: 16px; border-top: 1px solid var(--border); }
-    .btn { padding: 10px 20px; border-radius: 6px; font-weight: 500; cursor: pointer; border: none; font-size: 14px; }
-    .btn--primary { background: var(--primary); color: white; }
-    .btn--outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
-    @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
-  </style>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>SYS-101 — Doanh nghiệp & BCTC</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --success: #16a34a;
+            --warning: #d97706;
+            --warning-bg: #fef3c7;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+            --text: #1e293b;
+            --text-light: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        .card__title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .form-group {
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .form-label .required {
+            color: #dc2626;
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-hint {
+            font-size: 12px;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
+
+        .alert {
+            padding: 12px 16px;
+            border-radius: 8px;
+            background: var(--warning-bg);
+            border: 1px solid var(--warning);
+            font-size: 14px;
+            color: #92400e;
+            margin-bottom: 20px;
+        }
+
+        .action-bar {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            font-size: 14px;
+        }
+
+        .btn--primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn--outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        @media (max-width: 640px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 <body>
-  <div class="container">
+<div class="container">
     <h1 style="font-size: 24px; font-weight: 700; margin-bottom: 24px;">Doanh nghiệp & BCTC</h1>
 
     <div class="alert">
-      ⚠ Đổi thông tư → nhắc remap SET-DATA-02
+        ⚠ Đổi thông tư → nhắc remap SET-DATA-02
     </div>
 
     <div class="card">
-      <h2 class="card__title">Thông tin doanh nghiệp</h2>
-      <div class="form-grid">
-        <div class="form-group">
-          <label class="form-label">Tên doanh nghiệp <span class="required">*</span></label>
-          <input type="text" class="form-input" value="Công ty TNHH Sản xuất Thương mại ABC">
+        <h2 class="card__title">Thông tin doanh nghiệp</h2>
+        <div class="form-grid">
+            <div class="form-group">
+                <label class="form-label">Tên doanh nghiệp <span class="required">*</span></label>
+                <input class="form-input" type="text" value="Công ty TNHH Sản xuất Thương mại ABC">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Mã số thuế <span class="required">*</span></label>
+                <input class="form-input" type="text" value="0123456789">
+            </div>
+            <div class="form-group" style="grid-column: span 2;">
+                <label class="form-label">Địa chỉ trụ sở <span class="required">*</span></label>
+                <input class="form-input" type="text" value="123 Nguyễn Huệ, Quận 1, TP.HCM">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Ngành nghề</label>
+                <input class="form-input" type="text" value="Sản xuất và Thương mại">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Loại hình DN <span class="required">*</span></label>
+                <select class="form-select">
+                    <option>Công ty TNHH</option>
+                    <option>Công ty cổ phần</option>
+                    <option>Doanh nghiệp nhà nước</option>
+                </select>
+            </div>
         </div>
-        <div class="form-group">
-          <label class="form-label">Mã số thuế <span class="required">*</span></label>
-          <input type="text" class="form-input" value="0123456789">
-        </div>
-        <div class="form-group" style="grid-column: span 2;">
-          <label class="form-label">Địa chỉ trụ sở <span class="required">*</span></label>
-          <input type="text" class="form-input" value="123 Nguyễn Huệ, Quận 1, TP.HCM">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Ngành nghề</label>
-          <input type="text" class="form-input" value="Sản xuất và Thương mại">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Loại hình DN <span class="required">*</span></label>
-          <select class="form-select">
-            <option>Công ty TNHH</option>
-            <option>Công ty cổ phần</option>
-            <option>Doanh nghiệp nhà nước</option>
-          </select>
-        </div>
-      </div>
     </div>
 
     <div class="card">
-      <h2 class="card__title">Chế độ BCTC</h2>
-      <div class="form-grid">
-        <div class="form-group">
-          <label class="form-label">Thông tư áp dụng <span class="required">*</span></label>
-          <select class="form-select">
-            <option>TT 99/2025/TT-BTC</option>
-            <option>TT 200/2014/TT-BTC</option>
-            <option>TT 133/2016/TT-BTC</option>
-          </select>
-          <div class="form-hint">Chế độ kế toán áp dụng</div>
+        <h2 class="card__title">Chế độ BCTC</h2>
+        <div class="form-grid">
+            <div class="form-group">
+                <label class="form-label">Thông tư áp dụng <span class="required">*</span></label>
+                <select class="form-select">
+                    <option>TT 99/2025/TT-BTC</option>
+                    <option>TT 200/2014/TT-BTC</option>
+                    <option>TT 133/2016/TT-BTC</option>
+                </select>
+                <div class="form-hint">Chế độ kế toán áp dụng</div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Năm tài chính bắt đầu <span class="required">*</span></label>
+                <select class="form-select">
+                    <option>Tháng 1</option>
+                    <option>Tháng 4</option>
+                    <option>Tháng 7</option>
+                    <option>Tháng 10</option>
+                </select>
+                <div class="form-hint">Tháng bắt đầu năm tài chính</div>
+            </div>
         </div>
-        <div class="form-group">
-          <label class="form-label">Năm tài chính bắt đầu <span class="required">*</span></label>
-          <select class="form-select">
-            <option>Tháng 1</option>
-            <option>Tháng 4</option>
-            <option>Tháng 7</option>
-            <option>Tháng 10</option>
-          </select>
-          <div class="form-hint">Tháng bắt đầu năm tài chính</div>
-        </div>
-      </div>
     </div>
 
     <div class="action-bar">
-      <button class="btn btn--outline">Hủy</button>
-      <button class="btn btn--primary">Lưu thay đổi</button>
+        <button class="btn btn--outline">Hủy</button>
+        <button class="btn btn--primary">Lưu thay đổi</button>
     </div>
-  </div>
+</div>
 </body>
 </html>

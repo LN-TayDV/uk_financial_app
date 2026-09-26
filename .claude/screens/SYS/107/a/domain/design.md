@@ -4,12 +4,12 @@
 
 ## Ubiquitous Language
 
-| Term | Definition |
-|-----|------------|
-| `NgonNgu` | Ngôn ngữ |
-| `DinhDangNgay` | Định dạng ngày |
-| `DinhDangTien` | Định dạng tiền |
-| `DonViTienMacDinh` | Đơn vị tiền |
+| Term               | Definition     |
+|--------------------|----------------|
+| `NgonNgu`          | Ngôn ngữ       |
+| `DinhDangNgay`     | Định dạng ngày |
+| `DinhDangTien`     | Định dạng tiền |
+| `DonViTienMacDinh` | Đơn vị tiền    |
 
 ## Business Rules
 

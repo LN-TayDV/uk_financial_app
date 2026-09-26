@@ -1,14 +1,14 @@
 # CFN-101 — Tham số WACC & CAPM
 
-| | |
-|--|--|
-| **Loại** | Setting |
-| **Phân hệ** | CFO |
-| **Parent** | [05-phan-he-phan-tich-cfo.md](../../05-phan-he-phan-tich-cfo.md) |
-| **Menu** | Phân tích CFO → Cài đặt → WACC |
-| **Persona chính** | CFO, QTV |
-| **Priority MVP** | P1 |
-| **Độ chín** | B |
+|                   |                                                                  |
+|-------------------|------------------------------------------------------------------|
+| **Loại**          | Setting                                                          |
+| **Phân hệ**       | CFO                                                              |
+| **Parent**        | [05-phan-he-phan-tich-cfo.md](../../05-phan-he-phan-tich-cfo.md) |
+| **Menu**          | Phân tích CFO → Cài đặt → WACC                                   |
+| **Persona chính** | CFO, QTV                                                         |
+| **Priority MVP**  | P1                                                               |
+| **Độ chín**       | B                                                                |
 
 ---
 
@@ -22,10 +22,10 @@ Cấu hình Rf, β, cơ cấu vốn và chi phí vay để tính WACC — feed C
 
 ## 3. Điều kiện vào / Deep-link
 
-| Từ | Điều kiện | Đến tiếp |
-|----|-----------|----------|
-| CFO-03 thiếu WACC | Banner | CFN-101 |
-| GOV checklist | WACC params | CFN-101 |
+| Từ                | Điều kiện   | Đến tiếp |
+|-------------------|-------------|----------|
+| CFO-03 thiếu WACC | Banner      | CFN-101  |
+| GOV checklist     | WACC params | CFN-101  |
 
 ## 4. Bố cục (wire)
 
@@ -45,17 +45,17 @@ Cấu hình Rf, β, cơ cấu vốn và chi phí vay để tính WACC — feed C
 
 ## 5. Trường & control
 
-| Mã | Nhãn VN | Kiểu | BB | Nguồn / Ghi chú |
-|----|---------|------|:--:|-----------------|
-| `LaiSuatPhiiRuiRo` | Rf | % | ✓ | Trái CP VN 10Y |
-| `PhanBuRuiRoTM` | Rm−Rf | % | ✓ | VN-Index equity premium |
-| `Beta` | Beta | Số | ✓ | ≥ 0 |
-| `TyLeNoVCSH` | Nợ/(nợ+VCSH) | % | ✓ | D/V; E/V = 1 − D/V |
-| `ChiPhiVayTruocThue` | Chi phí vay TT | % | ✓ | Rd trước thuế |
-| `ThueSuatTNDN` | Thuế TNDN | % | | SET-SYS-02 readonly |
-| `ChiPhiVonCoPhan` | Re | % | | Auto: Rf + β×(Rm−Rf) |
-| `ChiPhiVaySauThue` | Rd sau thuế | % | | Auto: Rd×(1−T) |
-| `WACC` | WACC | % | | Auto readonly |
+| Mã                   | Nhãn VN        | Kiểu | BB | Nguồn / Ghi chú         |
+|----------------------|----------------|------|:--:|-------------------------|
+| `LaiSuatPhiiRuiRo`   | Rf             | %    | ✓  | Trái CP VN 10Y          |
+| `PhanBuRuiRoTM`      | Rm−Rf          | %    | ✓  | VN-Index equity premium |
+| `Beta`               | Beta           | Số   | ✓  | ≥ 0                     |
+| `TyLeNoVCSH`         | Nợ/(nợ+VCSH)   | %    | ✓  | D/V; E/V = 1 − D/V      |
+| `ChiPhiVayTruocThue` | Chi phí vay TT | %    | ✓  | Rd trước thuế           |
+| `ThueSuatTNDN`       | Thuế TNDN      | %    |    | SET-SYS-02 readonly     |
+| `ChiPhiVonCoPhan`    | Re             | %    |    | Auto: Rf + β×(Rm−Rf)    |
+| `ChiPhiVaySauThue`   | Rd sau thuế    | %    |    | Auto: Rd×(1−T)          |
+| `WACC`               | WACC           | %    |    | Auto readonly           |
 
 **Công thức:** Re = Rf + β×(Rm−Rf); WACC = E/V×Re + D/V×Rd×(1−T).
 
@@ -65,11 +65,11 @@ N/A — tham số scalar; lịch sử đổi param → audit GOV (paramHash).
 
 ## 7. Hành động
 
-| Nút | Kết quả | Quyền |
-|-----|---------|-------|
-| **Lưu** | Persist + cập nhật paramHash draft | CFO, QTV |
-| **Hủy** | Discard về giá trị đã lưu | CFO |
-| **Lấy Rf từ thị trường** | Prefill Rf (P1 SET-MKT) | CFO |
+| Nút                      | Kết quả                            | Quyền    |
+|--------------------------|------------------------------------|----------|
+| **Lưu**                  | Persist + cập nhật paramHash draft | CFO, QTV |
+| **Hủy**                  | Discard về giá trị đã lưu          | CFO      |
+| **Lấy Rf từ thị trường** | Prefill Rf (P1 SET-MKT)            | CFO      |
 
 ## 8. Quy tắc & validation
 
@@ -80,32 +80,32 @@ N/A — tham số scalar; lịch sử đổi param → audit GOV (paramHash).
 
 ## 9. API / dữ liệu
 
-| Method | Resource |
-|--------|----------|
-| GET/PUT | `/settings/cfo/wacc` |
-| GET | `/settings/cfo/wacc/preview` — body field → computed Re, Rd*, WACC |
+| Method  | Resource                                                           |
+|---------|--------------------------------------------------------------------|
+| GET/PUT | `/settings/cfo/wacc`                                               |
+| GET     | `/settings/cfo/wacc/preview` — body field → computed Re, Rd*, WACC |
 
 ## 10. Empty / Error / Stale
 
-| State | Copy VN |
-|-------|---------|
-| Chưa cấu hình | *"Chưa có WACC — bắt buộc cho NPV."* |
-| Sau CERT | *"Đã CERT — đổi WACC sẽ mở lại kiểm soát tham số trên GOV."* |
+| State         | Copy VN                                                      |
+|---------------|--------------------------------------------------------------|
+| Chưa cấu hình | *"Chưa có WACC — bắt buộc cho NPV."*                         |
+| Sau CERT      | *"Đã CERT — đổi WACC sẽ mở lại kiểm soát tham số trên GOV."* |
 
 ## 11. UAT tối thiểu
 
-| ID | Given | When | Then |
-|----|-------|------|------|
-| UAT-SETCFO01-01 | Nhập đủ field | Lưu | WACC = công thức đúng (±0,01%) |
-| UAT-SETCFO01-02 | Đổi beta | Preview | WACC đổi realtime trước Lưu |
-| UAT-SETCFO01-03 | Beta = −1 | Lưu | Lỗi validation |
-| UAT-SETCFO01-04 | Sau CERT đổi Rf | Lưu | Banner GOV paramHash |
+| ID              | Given           | When    | Then                           |
+|-----------------|-----------------|---------|--------------------------------|
+| UAT-SETCFO01-01 | Nhập đủ field   | Lưu     | WACC = công thức đúng (±0,01%) |
+| UAT-SETCFO01-02 | Đổi beta        | Preview | WACC đổi realtime trước Lưu    |
+| UAT-SETCFO01-03 | Beta = −1       | Lưu     | Lỗi validation                 |
+| UAT-SETCFO01-04 | Sau CERT đổi Rf | Lưu     | Banner GOV paramHash           |
 
 ## 12. Cần bổ sung? (review)
 
-| # | Thiếu | Mức | Đề xuất |
-|---|-------|:---:|---------|
-| 1 | SET-MKT feed Rf live | P1 | G6 gap |
+| # | Thiếu                | Mức | Đề xuất |
+|---|----------------------|:---:|---------|
+| 1 | SET-MKT feed Rf live | P1  | G6 gap  |
 
 **Đã đóng:** Form layout 3 card + Lưu/Hủy + validation + preview API.
 

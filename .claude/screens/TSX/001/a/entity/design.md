@@ -4,13 +4,13 @@
 
 ## Entity List
 
-| Entity | Type | Fields |
-|--------|------|--------|
-| `Grain` | ValueObject | Tháng/Quý/Năm |
-| `AnalysisMode` | ValueObject | Mode |
-| `OnlyCertified` | ValueObject | Chỉ CERT |
-| `Scenario` | ValueObject | Kịch bản |
-| `TablePivot` | ValueObject | Pivot |
+| Entity          | Type        | Fields        |
+|-----------------|-------------|---------------|
+| `Grain`         | ValueObject | Tháng/Quý/Năm |
+| `AnalysisMode`  | ValueObject | Mode          |
+| `OnlyCertified` | ValueObject | Chỉ CERT      |
+| `Scenario`      | ValueObject | Kịch bản      |
+| `TablePivot`    | ValueObject | Pivot         |
 
 ## Relationships
 

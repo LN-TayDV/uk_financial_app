@@ -4,11 +4,11 @@
 
 ## Ubiquitous Language
 
-| Term | Definition |
-|-----|------------|
-| `TenKichBan` | Tên kịch bản |
+| Term                  | Definition        |
+|-----------------------|-------------------|
+| `TenKichBan`          | Tên kịch bản      |
 | `NguongTienMatAnToan` | Ngưỡng TM an toàn |
-| `MacDinh` | Mặc định |
+| `MacDinh`             | Mặc định          |
 
 ## Business Rules
 

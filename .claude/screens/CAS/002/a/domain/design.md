@@ -4,16 +4,16 @@
 
 ## Ubiquitous Language
 
-| Term | Definition |
-|-----|------------|
-| `KyDuBao` | Kỳ dự báo |
-| `KichBan` | Kịch bản |
-| `SoDuDauKy` | Số dư đầu kỳ |
-| `SoDuCuoiKyDuKien` | Số dư cuối DK |
-| `NgayChamNguong` | Ngày chạm ngưỡng |
+| Term                | Definition         |
+|---------------------|--------------------|
+| `KyDuBao`           | Kỳ dự báo          |
+| `KichBan`           | Kịch bản           |
+| `SoDuDauKy`         | Số dư đầu kỳ       |
+| `SoDuCuoiKyDuKien`  | Số dư cuối DK      |
+| `NgayChamNguong`    | Ngày chạm ngưỡng   |
 | `TienThieuHutToiDa` | Thiếu hụt lớn nhất |
-| `NguongAnToan` | Ngưỡng an toàn |
-| `ScenarioRunId` | Mã lần chạy |
+| `NguongAnToan`      | Ngưỡng an toàn     |
+| `ScenarioRunId`     | Mã lần chạy        |
 
 ## Business Rules
 

@@ -1,12 +1,12 @@
 # SET-001d — Security Tab
 
-| | |
-|--|--|
-| **Loại** | Tab |
-| **Phân hệ** | SET |
-| **Parent** | [SET-001a](../a/SPEC.md) |
-| **Priority** | P2 |
-| **Độ chín** | A |
+|              |                          |
+|--------------|--------------------------|
+| **Loại**     | Tab                      |
+| **Phân hệ**  | SET                      |
+| **Parent**   | [SET-001a](../a/SPEC.md) |
+| **Priority** | P2                       |
+| **Độ chín**  | A                        |
 
 ---
 
@@ -59,34 +59,34 @@ Tab quản lý bảo mật tài khoản — đổi mật khẩu, 2FA, thiết b�
 
 ## 4. Trường & control
 
-| Mã | Nhãn | Kiểu | BB | Validation |
-|----|-------|------|:--:|------------|
-| currentPassword | Mật khẩu hiện tại | Password | ✓ | Required |
-| newPassword | Mật khẩu mới | Password | ✓ | Min 8 chars, 1 uppercase, 1 number |
-| confirmPassword | Xác nhận mật khẩu | Password | ✓ | Must match newPassword |
-| twoFactorEnabled | 2FA | Toggle | | |
-| phone | Số điện thoại | Tel | | Valid phone |
-| sessions | Sessions | List | | |
+| Mã               | Nhãn              | Kiểu     | BB | Validation                         |
+|------------------|-------------------|----------|:--:|------------------------------------|
+| currentPassword  | Mật khẩu hiện tại | Password | ✓  | Required                           |
+| newPassword      | Mật khẩu mới      | Password | ✓  | Min 8 chars, 1 uppercase, 1 number |
+| confirmPassword  | Xác nhận mật khẩu | Password | ✓  | Must match newPassword             |
+| twoFactorEnabled | 2FA               | Toggle   |    |                                    |
+| phone            | Số điện thoại     | Tel      |    | Valid phone                        |
+| sessions         | Sessions          | List     |    |                                    |
 
 ## 5. Hành động
 
-| Nút | Kết quả |
-|-----|---------|
-| **Đổi mật khẩu** | PUT /api/users/password |
-| **Bật 2FA** | Mở modal setup 2FA |
-| **Tắt 2FA** | Disable 2FA |
+| Nút                 | Kết quả                  |
+|---------------------|--------------------------|
+| **Đổi mật khẩu**    | PUT /api/users/password  |
+| **Bật 2FA**         | Mở modal setup 2FA       |
+| **Tắt 2FA**         | Disable 2FA              |
 | **Thu hồi session** | DELETE /api/sessions/:id |
 
 ## 6. API / dữ liệu
 
-| Method | Resource |
-|--------|----------|
-| PUT | /api/users/password |
-| GET | /api/users/2fa |
-| POST | /api/users/2fa/enable |
-| DELETE | /api/users/2fa |
-| GET | /api/sessions |
-| DELETE | /api/sessions/:id |
+| Method | Resource              |
+|--------|-----------------------|
+| PUT    | /api/users/password   |
+| GET    | /api/users/2fa        |
+| POST   | /api/users/2fa/enable |
+| DELETE | /api/users/2fa        |
+| GET    | /api/sessions         |
+| DELETE | /api/sessions/:id     |
 
 ## 7. Liên kết
 

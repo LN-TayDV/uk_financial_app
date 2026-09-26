@@ -4,15 +4,15 @@
 
 ## Ubiquitous Language
 
-| Term | Definition |
-|-----|------------|
-| `TenCongThuc` | Tên |
-| `MaCongThuc` | Mã |
-| `NhomCongThuc` | Nhóm |
-| `BieuThuc` | Biểu thức |
-| `BienSuDung` | Biến dùng |
-| `MoTa` | Mô tả |
-| `TrangThai` | Trạng thái |
+| Term           | Definition |
+|----------------|------------|
+| `TenCongThuc`  | Tên        |
+| `MaCongThuc`   | Mã         |
+| `NhomCongThuc` | Nhóm       |
+| `BieuThuc`     | Biểu thức  |
+| `BienSuDung`   | Biến dùng  |
+| `MoTa`         | Mô tả      |
+| `TrangThai`    | Trạng thái |
 
 ## Business Rules
 

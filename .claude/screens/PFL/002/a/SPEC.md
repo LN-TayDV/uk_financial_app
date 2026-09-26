@@ -1,13 +1,13 @@
 # PFL-002 — Chi tiết danh mục đầu tư
 
-| | |
-|--|--|
-| **Loại** | Main |
-| **Phân hệ** | PFL |
-| **Parent** | [PFL-001a](../001/a/SPEC.md) |
-| **Menu** | Portfolio → Chi tiết |
-| **Priority** | P0 |
-| **Độ chín** | A |
+|              |                              |
+|--------------|------------------------------|
+| **Loại**     | Main                         |
+| **Phân hệ**  | PFL                          |
+| **Parent**   | [PFL-001a](../001/a/SPEC.md) |
+| **Menu**     | Portfolio → Chi tiết         |
+| **Priority** | P0                           |
+| **Độ chín**  | A                            |
 
 ---
 
@@ -21,10 +21,10 @@ Xem chi tiết một danh mục đầu tư — hiệu suất, positions, transac
 
 ## 3. Điều kiện vào / Deep-link
 
-| Từ | Điều kiện | Đến tiếp |
-|-----|-----------|-----------|
-| PFL-001 | Click vào danh mục | PFL-002 |
-| Deep-link | `/portfolios/:id` | PFL-002 |
+| Từ        | Điều kiện          | Đến tiếp |
+|-----------|--------------------|----------|
+| PFL-001   | Click vào danh mục | PFL-002  |
+| Deep-link | `/portfolios/:id`  | PFL-002  |
 
 ## 4. Bố cục (wire)
 
@@ -93,48 +93,48 @@ Xem chi tiết một danh mục đầu tư — hiệu suất, positions, transac
 
 ## 6. Trường & control
 
-| Mã | Nhãn | Kiểu | BB | Nguồn |
-|----|-------|------|:--:|--------|
-| portfolioId | Portfolio ID | UUID | ✓ | URL param |
-| name | Tên danh mục | Text | | |
-| totalValue | Tổng giá trị | Money | | API |
-| totalGainLoss | Tổng lãi/lỗ | Money | | API |
-| totalGainLossPercent | % Lãi/Lỗ | Percentage | | API |
-| positions | Positions | Table | | API |
-| transactions | Transactions | Table | | API |
-| performance | Performance | Object | | API |
+| Mã                   | Nhãn         | Kiểu       | BB | Nguồn     |
+|----------------------|--------------|------------|:--:|-----------|
+| portfolioId          | Portfolio ID | UUID       | ✓  | URL param |
+| name                 | Tên danh mục | Text       |    |           |
+| totalValue           | Tổng giá trị | Money      |    | API       |
+| totalGainLoss        | Tổng lãi/lỗ  | Money      |    | API       |
+| totalGainLossPercent | % Lãi/Lỗ     | Percentage |    | API       |
+| positions            | Positions    | Table      |    | API       |
+| transactions         | Transactions | Table      |    | API       |
+| performance          | Performance  | Object     |    | API       |
 
 ## 7. Hành động
 
-| Nút | Kết quả | Quyền |
-|-----|---------|--------|
-| **Sửa** | Mở modal PFL-002b | Edit |
-| **Xóa** | Confirm + DELETE | Edit |
-| **Thêm Position** | Mở modal | Edit |
-| **Edit Position** | Mở modal | Edit |
-| **Delete Position** | Confirm + DELETE | Edit |
+| Nút                 | Kết quả           | Quyền |
+|---------------------|-------------------|-------|
+| **Sửa**             | Mở modal PFL-002b | Edit  |
+| **Xóa**             | Confirm + DELETE  | Edit  |
+| **Thêm Position**   | Mở modal          | Edit  |
+| **Edit Position**   | Mở modal          | Edit  |
+| **Delete Position** | Confirm + DELETE  | Edit  |
 
 ## 8. API / dữ liệu
 
-| Method | Resource |
-|--------|----------|
-| GET | /api/portfolios/:id |
-| PUT | /api/portfolios/:id |
-| DELETE | /api/portfolios/:id |
-| GET | /api/portfolios/:id/positions |
-| POST | /api/portfolios/:id/positions |
-| PUT | /api/portfolios/:id/positions/:positionId |
+| Method | Resource                                  |
+|--------|-------------------------------------------|
+| GET    | /api/portfolios/:id                       |
+| PUT    | /api/portfolios/:id                       |
+| DELETE | /api/portfolios/:id                       |
+| GET    | /api/portfolios/:id/positions             |
+| POST   | /api/portfolios/:id/positions             |
+| PUT    | /api/portfolios/:id/positions/:positionId |
 | DELETE | /api/portfolios/:id/positions/:positionId |
-| GET | /api/portfolios/:id/transactions |
-| GET | /api/portfolios/:id/performance |
+| GET    | /api/portfolios/:id/transactions          |
+| GET    | /api/portfolios/:id/performance           |
 
 ## 9. Empty / Error
 
-| State | Copy |
-|-------|------|
-| Không có positions | "Chưa có position nào. [Thêm position]" |
-| Không có transactions | "Chưa có giao dịch nào" |
-| Lỗi | "Đã xảy ra lỗi khi tải dữ liệu" |
+| State                 | Copy                                    |
+|-----------------------|-----------------------------------------|
+| Không có positions    | "Chưa có position nào. [Thêm position]" |
+| Không có transactions | "Chưa có giao dịch nào"                 |
+| Lỗi                   | "Đã xảy ra lỗi khi tải dữ liệu"         |
 
 ## 10. Liên kết
 

@@ -4,11 +4,11 @@
 
 ## Ubiquitous Language
 
-| Term | Definition |
-|-----|------------|
-| `KyHienTai` | Kỳ đang xem |
+| Term                | Definition    |
+|---------------------|---------------|
+| `KyHienTai`         | Kỳ đang xem   |
 | `TrangThaiDuLieuKy` | Trạng thái DL |
-| `HanNopBCTCNam` | Nhắc lịch nộp |
+| `HanNopBCTCNam`     | Nhắc lịch nộp |
 
 ## Business Rules
 

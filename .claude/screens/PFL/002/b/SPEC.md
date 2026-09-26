@@ -1,12 +1,12 @@
 # PFL-002b — Tạo/Sửa danh mục (Modal)
 
-| | |
-|--|--|
-| **Loại** | Modal |
-| **Phân hệ** | PFL |
-| **Parent** | PFL-001a |
-| **Priority** | P0 |
-| **Độ chín** | A |
+|              |          |
+|--------------|----------|
+| **Loại**     | Modal    |
+| **Phân hệ**  | PFL      |
+| **Parent**   | PFL-001a |
+| **Priority** | P0       |
+| **Độ chín**  | A        |
 
 ---
 
@@ -20,9 +20,9 @@ Modal tạo mới hoặc sửa thông tin danh mục đầu tư.
 
 ## 3. Điều kiện vào
 
-| Từ | Điều kiện |
-|-----|-----------|
-| PFL-001a | Click "Tạo mới" |
+| Từ       | Điều kiện                 |
+|----------|---------------------------|
+| PFL-001a | Click "Tạo mới"           |
 | PFL-001a | Click "Sửa" trên danh mục |
 
 ## 4. Bố cục (wire)
@@ -47,26 +47,26 @@ Modal tạo mới hoặc sửa thông tin danh mục đầu tư.
 
 ## 5. Trường & control
 
-| Mã | Nhãn | Kiểu | BB | Validation |
-|----|-------|------|:--:|------------|
-| name | Tên danh mục | Text | ✓ | Required, max 255 |
-| description | Mô tả | Textarea | | Optional |
-| currency | Tiền tệ | Select | ✓ | Default VND |
+| Mã          | Nhãn         | Kiểu     | BB | Validation        |
+|-------------|--------------|----------|:--:|-------------------|
+| name        | Tên danh mục | Text     | ✓  | Required, max 255 |
+| description | Mô tả        | Textarea |    | Optional          |
+| currency    | Tiền tệ      | Select   | ✓  | Default VND       |
 
 ## 6. Hành động
 
-| Nút | Kết quả |
-|-----|---------|
+| Nút         | Kết quả                  |
+|-------------|--------------------------|
 | **Tạo/Sửa** | POST/PUT /api/portfolios |
-| **Hủy** | Đóng modal |
-| **X** | Đóng modal |
+| **Hủy**     | Đóng modal               |
+| **X**       | Đóng modal               |
 
 ## 7. API / dữ liệu
 
-| Method | Resource |
-|--------|----------|
-| POST | /api/portfolios |
-| PUT | /api/portfolios/:id |
+| Method | Resource            |
+|--------|---------------------|
+| POST   | /api/portfolios     |
+| PUT    | /api/portfolios/:id |
 
 ## 8. Validation
 
@@ -75,11 +75,11 @@ Modal tạo mới hoặc sửa thông tin danh mục đầu tư.
 
 ## 9. Empty / Error
 
-| State | Copy |
-|-------|------|
+| State            | Copy                       |
+|------------------|----------------------------|
 | Validation error | "Tên danh mục là bắt buộc" |
-| API error | "Đã xảy ra lỗi khi lưu" |
-| Success | Đóng modal, reload PFL-001 |
+| API error        | "Đã xảy ra lỗi khi lưu"    |
+| Success          | Đóng modal, reload PFL-001 |
 
 ## 10. Liên kết
 

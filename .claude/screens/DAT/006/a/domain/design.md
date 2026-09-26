@@ -4,14 +4,14 @@
 
 ## Ubiquitous Language
 
-| Term | Definition |
-|-----|------------|
-| `NguonBulk` | Loại nguồn |
-| `Grain` | Grain đích |
-| `PreviewMatrix` | Ma trận kỳ×field |
-| `TrangThaiKy` | OK / Thiếu / Trống |
-| `TrungVersion` | Trùng CERT? |
-| `GhiDeNhap` | Ghi đè nháp |
+| Term            | Definition         |
+|-----------------|--------------------|
+| `NguonBulk`     | Loại nguồn         |
+| `Grain`         | Grain đích         |
+| `PreviewMatrix` | Ma trận kỳ×field   |
+| `TrangThaiKy`   | OK / Thiếu / Trống |
+| `TrungVersion`  | Trùng CERT?        |
+| `GhiDeNhap`     | Ghi đè nháp        |
 
 ## Business Rules
 

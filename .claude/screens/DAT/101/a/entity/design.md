@@ -4,9 +4,9 @@
 
 ## Entity List
 
-| Entity | Type | Fields |
-|--------|------|--------|
-| `KenhNap` | ValueObject | Kênh nạp |
+| Entity                 | Type        | Fields         |
+|------------------------|-------------|----------------|
+| `KenhNap`              | ValueObject | Kênh nạp       |
 | `AllowedSourceSystems` | ValueObject | Hệ thống nguồn |
 
 ## Relationships

@@ -4,12 +4,12 @@
 
 ## Entity List
 
-| Entity | Type | Fields |
-|--------|------|--------|
-| `MaTranQuyen` | ValueObject | Ma trận |
-| `QuyenXem` | ValueObject | Xem |
+| Entity         | Type        | Fields   |
+|----------------|-------------|----------|
+| `MaTranQuyen`  | ValueObject | Ma trận  |
+| `QuyenXem`     | ValueObject | Xem      |
 | `QuyenCauHinh` | ValueObject | Cấu hình |
-| `VaiTro` | ValueObject | Vai trò |
+| `VaiTro`       | ValueObject | Vai trò  |
 
 ## Relationships
 

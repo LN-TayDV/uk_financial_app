@@ -1,14 +1,14 @@
 # TSX-102 — Period spine & horizon hệ thống
 
-| | |
-|--|--|
-| **Loại** | Setting |
-| **Phân hệ** | TS |
-| **Parent** | [09-phan-he-phan-tich-da-ky.md](../../09-phan-he-phan-tich-da-ky.md) |
-| **Menu** | Phân tích đa kỳ → Cài đặt → Period spine |
-| **Persona chính** | QTV, KTT |
-| **Priority MVP** | P1 |
-| **Độ chín** | C |
+|                   |                                                                      |
+|-------------------|----------------------------------------------------------------------|
+| **Loại**          | Setting                                                              |
+| **Phân hệ**       | TS                                                                   |
+| **Parent**        | [09-phan-he-phan-tich-da-ky.md](../../09-phan-he-phan-tich-da-ky.md) |
+| **Menu**          | Phân tích đa kỳ → Cài đặt → Period spine                             |
+| **Persona chính** | QTV, KTT                                                             |
+| **Priority MVP**  | P1                                                                   |
+| **Độ chín**       | C                                                                    |
 
 ---
 
@@ -22,9 +22,9 @@ Giới hạn lịch sử (60M/20Q/10Y), năm tài chính và quy tắc hiển th
 
 ## 3. Điều kiện vào / Deep-link
 
-| Từ | Điều kiện | Đến tiếp |
-|----|-----------|----------|
-| Triển khai | Sau SYS-01 | TSX-102 |
+| Từ         | Điều kiện  | Đến tiếp |
+|------------|------------|----------|
+| Triển khai | Sau SYS-01 | TSX-102  |
 
 ## 4. Bố cục (wire)
 
@@ -39,13 +39,13 @@ Giới hạn lịch sử (60M/20Q/10Y), năm tài chính và quy tắc hiển th
 
 ## 5. Trường & control
 
-| Mã | Nhãn VN | Kiểu | BB | Nguồn / Ghi chú |
-|----|---------|------|:--:|-----------------|
-| `MaxHistoryMonths` | Max tháng | Số | ✓ | 60 |
-| `MaxHistoryYears` | Max năm | Số | ✓ | 10 |
-| `FiscalYearStartMonth` | Tháng NT | Số | | Từ SYS-01 |
-| `AllowFutureActual` | Future actual | Checkbox | | false |
-| `ShowUncertified` | Hiện nháp | Checkbox | | true + badge |
+| Mã                     | Nhãn VN       | Kiểu     | BB | Nguồn / Ghi chú |
+|------------------------|---------------|----------|:--:|-----------------|
+| `MaxHistoryMonths`     | Max tháng     | Số       | ✓  | 60              |
+| `MaxHistoryYears`      | Max năm       | Số       | ✓  | 10              |
+| `FiscalYearStartMonth` | Tháng NT      | Số       |    | Từ SYS-01       |
+| `AllowFutureActual`    | Future actual | Checkbox |    | false           |
+| `ShowUncertified`      | Hiện nháp     | Checkbox |    | true + badge    |
 
 ## 6. Table · Chart · Đa kỳ
 
@@ -53,10 +53,10 @@ N/A.
 
 ## 7. Hành động
 
-| Nút | Kết quả | Quyền |
-|-----|---------|-------|
+| Nút     | Kết quả              | Quyền    |
+|---------|----------------------|----------|
 | **Lưu** | Persist spine config | QTV, KTT |
-| **Hủy** | Discard | QTV |
+| **Hủy** | Discard              | QTV      |
 
 ## 8. Quy tắc & validation
 
@@ -65,29 +65,29 @@ N/A.
 
 ## 9. API / dữ liệu
 
-| Method | Resource |
-|--------|----------|
+| Method  | Resource             |
+|---------|----------------------|
 | GET/PUT | `/settings/ts/spine` |
 
 ## 10. Empty / Error / Stale
 
-| State | Copy VN |
-|-------|---------|
+| State                      | Copy VN                             |
+|----------------------------|-------------------------------------|
 | Giảm max < dữ liệu hiện có | Warn *"Một số view có thể cắt dải"* |
 
 ## 11. UAT tối thiểu
 
-| ID | Given | When | Then |
-|----|-------|------|------|
-| UAT-SETTS02-01 | Max 20Q | DATA-06 upload 25Q | Từ chối vượt max |
-| UAT-SETTS02-02 | ShowUncertified=false | TS Only CERT | Ẩn nháp |
+| ID             | Given                 | When               | Then             |
+|----------------|-----------------------|--------------------|------------------|
+| UAT-SETTS02-01 | Max 20Q               | DATA-06 upload 25Q | Từ chối vượt max |
+| UAT-SETTS02-02 | ShowUncertified=false | TS Only CERT       | Ẩn nháp          |
 
 ## 12. Cần bổ sung? (review)
 
-| # | Thiếu | Mức | Đề xuất |
-|---|-------|:---:|---------|
-| 1 | MaxHistoryQuarters explicit field | P1 | Sync H-03 |
-| 2 | **Form layout** | P0 | §4 invented |
+| # | Thiếu                             | Mức | Đề xuất     |
+|---|-----------------------------------|:---:|-------------|
+| 1 | MaxHistoryQuarters explicit field | P1  | Sync H-03   |
+| 2 | **Form layout**                   | P0  | §4 invented |
 
 ## 13. Liên kết
 

@@ -4,13 +4,13 @@
 
 ## Ubiquitous Language
 
-| Term | Definition |
-|-----|------------|
-| `MaxHistoryMonths` | Max tháng |
-| `MaxHistoryYears` | Max năm |
-| `FiscalYearStartMonth` | Tháng NT |
-| `AllowFutureActual` | Future actual |
-| `ShowUncertified` | Hiện nháp |
+| Term                   | Definition    |
+|------------------------|---------------|
+| `MaxHistoryMonths`     | Max tháng     |
+| `MaxHistoryYears`      | Max năm       |
+| `FiscalYearStartMonth` | Tháng NT      |
+| `AllowFutureActual`    | Future actual |
+| `ShowUncertified`      | Hiện nháp     |
 
 ## Business Rules
 

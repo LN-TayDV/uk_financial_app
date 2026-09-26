@@ -1,12 +1,12 @@
 # SET-001b — Profile Tab
 
-| | |
-|--|--|
-| **Loại** | Tab |
-| **Phân hệ** | SET |
-| **Parent** | [SET-001a](../a/SPEC.md) |
-| **Priority** | P2 |
-| **Độ chín** | A |
+|              |                          |
+|--------------|--------------------------|
+| **Loại**     | Tab                      |
+| **Phân hệ**  | SET                      |
+| **Parent**   | [SET-001a](../a/SPEC.md) |
+| **Priority** | P2                       |
+| **Độ chín**  | A                        |
 
 ---
 
@@ -56,29 +56,29 @@ Tab quản lý thông tin cá nhân của người dùng.
 
 ## 4. Trường & control
 
-| Mã | Nhãn | Kiểu | BB | Validation |
-|----|-------|------|:--:|------------|
-| fullName | Họ tên | Text | ✓ | Required, 2-100 chars |
-| email | Email | Email | ✓ | Required, valid email |
-| phone | SĐT | Tel | | Valid phone format |
-| dateOfBirth | Ngày sinh | Date | | Must be past |
-| address | Địa chỉ | Textarea | | Max 500 chars |
-| avatar | Avatar | File | | Image only, max 5MB |
+| Mã          | Nhãn      | Kiểu     | BB | Validation            |
+|-------------|-----------|----------|:--:|-----------------------|
+| fullName    | Họ tên    | Text     | ✓  | Required, 2-100 chars |
+| email       | Email     | Email    | ✓  | Required, valid email |
+| phone       | SĐT       | Tel      |    | Valid phone format    |
+| dateOfBirth | Ngày sinh | Date     |    | Must be past          |
+| address     | Địa chỉ   | Textarea |    | Max 500 chars         |
+| avatar      | Avatar    | File     |    | Image only, max 5MB   |
 
 ## 5. Hành động
 
-| Nút | Kết quả |
-|-----|---------|
-| **Thay đổi ảnh** | File picker |
+| Nút              | Kết quả                |
+|------------------|------------------------|
+| **Thay đổi ảnh** | File picker            |
 | **Lưu thay đổi** | PUT /api/users/profile |
 
 ## 6. API / dữ liệu
 
-| Method | Resource |
-|--------|----------|
-| GET | /api/users/profile |
-| PUT | /api/users/profile |
-| POST | /api/users/avatar |
+| Method | Resource           |
+|--------|--------------------|
+| GET    | /api/users/profile |
+| PUT    | /api/users/profile |
+| POST   | /api/users/avatar  |
 
 ## 7. Liên kết
 

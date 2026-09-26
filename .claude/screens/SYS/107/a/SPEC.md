@@ -1,14 +1,14 @@
 # SYS-107 — Ngôn ngữ & định dạng
 
-| | |
-|--|--|
-| **Loại** | Setting |
-| **Phân hệ** | SYS |
-| **Parent** | [07-cai-dat-he-thong.md](../../07-cai-dat-he-thong.md) |
-| **Menu** | Cài đặt → Ngôn ngữ & định dạng |
-| **Persona chính** | QTV |
-| **Priority MVP** | P0 |
-| **Độ chín** | C |
+|                   |                                                        |
+|-------------------|--------------------------------------------------------|
+| **Loại**          | Setting                                                |
+| **Phân hệ**       | SYS                                                    |
+| **Parent**        | [07-cai-dat-he-thong.md](../../07-cai-dat-he-thong.md) |
+| **Menu**          | Cài đặt → Ngôn ngữ & định dạng                         |
+| **Persona chính** | QTV                                                    |
+| **Priority MVP**  | P0                                                     |
+| **Độ chín**       | C                                                      |
 
 ---
 
@@ -22,9 +22,9 @@ Locale VN cố định: tiếng Việt, ngày `dd/MM/yyyy`, tiền `#.### ₫` �
 
 ## 3. Điều kiện vào / Deep-link
 
-| Từ | Điều kiện | Đến tiếp |
-|----|-----------|----------|
-| Triển khai | **Bước 1** đầu tiên | SYS-107 |
+| Từ         | Điều kiện           | Đến tiếp |
+|------------|---------------------|----------|
+| Triển khai | **Bước 1** đầu tiên | SYS-107  |
 
 ## 4. Bố cục (wire)
 
@@ -42,12 +42,12 @@ Locale VN cố định: tiếng Việt, ngày `dd/MM/yyyy`, tiền `#.### ₫` �
 
 ## 5. Trường & control
 
-| Mã | Nhãn VN | Kiểu | BB | Nguồn / Ghi chú |
-|----|---------|------|:--:|-----------------|
-| `NgonNgu` | Ngôn ngữ | Label | ✓ | Tiếng Việt — MVP lock |
-| `DinhDangNgay` | Định dạng ngày | Label | | dd/MM/yyyy |
-| `DinhDangTien` | Định dạng tiền | Label | | #.### ₫ |
-| `DonViTienMacDinh` | Đơn vị tiền | Dropdown | ✓ | VND default |
+| Mã                 | Nhãn VN        | Kiểu     | BB | Nguồn / Ghi chú       |
+|--------------------|----------------|----------|:--:|-----------------------|
+| `NgonNgu`          | Ngôn ngữ       | Label    | ✓  | Tiếng Việt — MVP lock |
+| `DinhDangNgay`     | Định dạng ngày | Label    |    | dd/MM/yyyy            |
+| `DinhDangTien`     | Định dạng tiền | Label    |    | #.### ₫               |
+| `DonViTienMacDinh` | Đơn vị tiền    | Dropdown | ✓  | VND default           |
 
 ## 6. Table · Chart · Đa kỳ
 
@@ -55,10 +55,10 @@ N/A.
 
 ## 7. Hành động
 
-| Nút | Kết quả | Quyền |
-|-----|---------|-------|
-| **Lưu** | Persist locale | QTV |
-| **Hủy** | Discard | QTV |
+| Nút     | Kết quả        | Quyền |
+|---------|----------------|-------|
+| **Lưu** | Persist locale | QTV   |
+| **Hủy** | Discard        | QTV   |
 
 ## 8. Quy tắc & validation
 
@@ -68,29 +68,29 @@ N/A.
 
 ## 9. API / dữ liệu
 
-| Method | Resource |
-|--------|----------|
+| Method  | Resource               |
+|---------|------------------------|
 | GET/PUT | `/settings/sys/locale` |
 
 ## 10. Empty / Error / Stale
 
-| State | Copy VN |
-|-------|---------|
+| State            | Copy VN               |
+|------------------|-----------------------|
 | Mặc định factory | VN / dd/MM/yyyy / VND |
 
 ## 11. UAT tối thiểu
 
-| ID | Given | When | Then |
-|----|-------|------|------|
+| ID              | Given           | When          | Then                |
+|-----------------|-----------------|---------------|---------------------|
 | UAT-SETSYS07-01 | Số 154230000000 | Hiển thị HOME | `154.230.000.000 ₫` |
-| UAT-SETSYS07-02 | Date field | Nhập | Mask dd/MM/yyyy |
+| UAT-SETSYS07-02 | Date field      | Nhập          | Mask dd/MM/yyyy     |
 
 ## 12. Cần bổ sung? (review)
 
-| # | Thiếu | Mức | Đề xuất |
-|---|-------|:---:|---------|
-| 1 | Đa tiền tệ CF (USD tab) vs locale | P1 | CF-01 BoLocTienTe |
-| 2 | **Form layout** | P0 | §4 invented |
+| # | Thiếu                             | Mức | Đề xuất           |
+|---|-----------------------------------|:---:|-------------------|
+| 1 | Đa tiền tệ CF (USD tab) vs locale | P1  | CF-01 BoLocTienTe |
+| 2 | **Form layout**                   | P0  | §4 invented       |
 
 ## 13. Liên kết
 

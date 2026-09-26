@@ -7,25 +7,25 @@
 
 ## TỔNG QUAN THEO CONTEXT
 
-| Context | Tên | Screens | Priority |
-|---------|------|---------|----------|
-| **HOM** | Home | HOM-001 | P0 |
-| **PFL** | Portfolio | PFL-001, PFL-002(a,b,c,d) | P0 |
-| **SEC** | Securities | SEC-001, SEC-002(a,b,c), SEC-003 | P0 |
-| **ORD** | Orders | ORD-001, ORD-002(a,b) | P0 |
-| **ACC** | Accounts | ACC-001, ACC-002(a,b,c) | P0 |
-| **TAX** | Tax | TAX-001, TAX-002 | P1 |
-| **ANL** | Analytics | ANL-001, ANL-002 | P1 |
-| **SET** | Settings | SET-001, SET-002, SET-003 | P2 |
-| **APA** | Phải thu | APA-001, APA-002, APA-101 | P0 |
-| **CAS** | Cash Flow | CAS-001~003, CAS-101~102 | P0 |
-| **CFN** | CFO Analytics | CFN-001~004, CFN-101~102 | P0 |
-| **DAT** | Data | DAT-001~006, DAT-101~103 | P0 |
-| **FRM** | Forecasting | FRM-001~002, FRM-101~102 | P1 |
-| **GOV** | Governance | GOV-001 | P0 |
-| **SYS** | System | SYS-101~107 | P2 |
-| **TSX** | Treasury | TSX-001~003, TSX-101~102 | P1 |
-| **UID** | UID | UID-001~002 | P2 |
+| Context | Tên           | Screens                          | Priority |
+|---------|---------------|----------------------------------|----------|
+| **HOM** | Home          | HOM-001                          | P0       |
+| **PFL** | Portfolio     | PFL-001, PFL-002(a,b,c,d)        | P0       |
+| **SEC** | Securities    | SEC-001, SEC-002(a,b,c), SEC-003 | P0       |
+| **ORD** | Orders        | ORD-001, ORD-002(a,b)            | P0       |
+| **ACC** | Accounts      | ACC-001, ACC-002(a,b,c)          | P0       |
+| **TAX** | Tax           | TAX-001, TAX-002                 | P1       |
+| **ANL** | Analytics     | ANL-001, ANL-002                 | P1       |
+| **SET** | Settings      | SET-001, SET-002, SET-003        | P2       |
+| **APA** | Phải thu      | APA-001, APA-002, APA-101        | P0       |
+| **CAS** | Cash Flow     | CAS-001~003, CAS-101~102         | P0       |
+| **CFN** | CFO Analytics | CFN-001~004, CFN-101~102         | P0       |
+| **DAT** | Data          | DAT-001~006, DAT-101~103         | P0       |
+| **FRM** | Forecasting   | FRM-001~002, FRM-101~102         | P1       |
+| **GOV** | Governance    | GOV-001                          | P0       |
+| **SYS** | System        | SYS-101~107                      | P2       |
+| **TSX** | Treasury      | TSX-001~003, TSX-101~102         | P1       |
+| **UID** | UID           | UID-001~002                      | P2       |
 
 ---
 
@@ -33,74 +33,74 @@
 
 ### HOM — Home
 
-| Screen | Type | Section | Status | Mô tả |
-|--------|-------|----------|--------|--------|
-| HOM-001 | Main | a | ✅ | CFO Dashboard |
+| Screen  | Type | Section | Status | Mô tả         |
+|---------|------|---------|--------|---------------|
+| HOM-001 | Main | a       | ✅      | CFO Dashboard |
 
 ### PFL — Portfolio
 
-| Screen | Type | Section | Status | Mô tả |
-|--------|-------|----------|--------|--------|
-| PFL-001 | Main | a | ✅ | Portfolio List |
-| PFL-002 | Main | a | ✅ | Portfolio Detail |
-| PFL-002b | Modal | b | ✅ | Create/Edit Portfolio |
-| PFL-002c | Tab | c | ✅ | Positions Tab |
-| PFL-002d | Tab | d | ✅ | Transactions Tab |
+| Screen   | Type  | Section | Status | Mô tả                 |
+|----------|-------|---------|--------|-----------------------|
+| PFL-001  | Main  | a       | ✅      | Portfolio List        |
+| PFL-002  | Main  | a       | ✅      | Portfolio Detail      |
+| PFL-002b | Modal | b       | ✅      | Create/Edit Portfolio |
+| PFL-002c | Tab   | c       | ✅      | Positions Tab         |
+| PFL-002d | Tab   | d       | ✅      | Transactions Tab      |
 
 ### SEC — Securities
 
-| Screen | Type | Section | Status | Mô tả |
-|--------|-------|----------|--------|--------|
-| SEC-001 | Main | a | ✅ | Security Search |
-| SEC-002 | Main | a | ✅ | Security Detail |
-| SEC-002b | Tab | b | ✅ | Price Chart |
-| SEC-002c | Tab | c | ✅ | Statistics |
-| SEC-003 | Main | a | ✅ | Watchlist |
+| Screen   | Type | Section | Status | Mô tả           |
+|----------|------|---------|--------|-----------------|
+| SEC-001  | Main | a       | ✅      | Security Search |
+| SEC-002  | Main | a       | ✅      | Security Detail |
+| SEC-002b | Tab  | b       | ✅      | Price Chart     |
+| SEC-002c | Tab  | c       | ✅      | Statistics      |
+| SEC-003  | Main | a       | ✅      | Watchlist       |
 
 ### ORD — Orders
 
-| Screen | Type | Section | Status | Mô tả |
-|--------|-------|----------|--------|--------|
-| ORD-001 | Main | a | ✅ | Order List |
-| ORD-002 | Main | a | ✅ | Order Detail |
-| ORD-002b | Modal | b | ✅ | Create Order |
+| Screen   | Type  | Section | Status | Mô tả        |
+|----------|-------|---------|--------|--------------|
+| ORD-001  | Main  | a       | ✅      | Order List   |
+| ORD-002  | Main  | a       | ✅      | Order Detail |
+| ORD-002b | Modal | b       | ✅      | Create Order |
 
 ### ACC — Accounts
 
-| Screen | Type | Section | Status | Mô tả |
-|--------|-------|----------|--------|--------|
-| ACC-001 | Main | a | ✅ | Account Balance |
-| ACC-002 | Main | a | ✅ | Account Detail |
-| ACC-002b | Modal | b | ✅ | Deposit |
-| ACC-002c | Modal | c | ✅ | Withdraw |
+| Screen   | Type  | Section | Status | Mô tả           |
+|----------|-------|---------|--------|-----------------|
+| ACC-001  | Main  | a       | ✅      | Account Balance |
+| ACC-002  | Main  | a       | ✅      | Account Detail  |
+| ACC-002b | Modal | b       | ✅      | Deposit         |
+| ACC-002c | Modal | c       | ✅      | Withdraw        |
 
 ### TAX — Tax
 
-| Screen | Type | Section | Status | Mô tả |
-|--------|-------|----------|--------|--------|
-| TAX-001 | Main | a | ✅ | Tax Management |
-| TAX-001b | Tab | b | ✅ | Tax Lots |
-| TAX-001c | Tab | c | ✅ | Wash Sales |
-| TAX-002 | Main | a | ✅ | Tax Report |
+| Screen   | Type | Section | Status | Mô tả          |
+|----------|------|---------|--------|----------------|
+| TAX-001  | Main | a       | ✅      | Tax Management |
+| TAX-001b | Tab  | b       | ✅      | Tax Lots       |
+| TAX-001c | Tab  | c       | ✅      | Wash Sales     |
+| TAX-002  | Main | a       | ✅      | Tax Report     |
 
 ### ANL — Analytics
 
-| Screen | Type | Section | Status | Mô tả |
-|--------|-------|----------|--------|--------|
-| ANL-001 | Main | a | ✅ | Portfolio Analytics |
-| ANL-001b | Tab | b | ✅ | Performance |
-| ANL-001c | Tab | c | ✅ | Allocation |
-| ANL-001d | Tab | d | ✅ | Risk |
-| ANL-002 | Main | a | ✅ | Rebalance |
+| Screen   | Type | Section | Status | Mô tả               |
+|----------|------|---------|--------|---------------------|
+| ANL-001  | Main | a       | ✅      | Portfolio Analytics |
+| ANL-001b | Tab  | b       | ✅      | Performance         |
+| ANL-001c | Tab  | c       | ✅      | Allocation          |
+| ANL-001d | Tab  | d       | ✅      | Risk                |
+| ANL-002  | Main | a       | ✅      | Rebalance           |
 
 ### SET — Settings
 
-| Screen | Type | Section | Status | Mô tả |
-|--------|-------|----------|--------|--------|
-| SET-001 | Main | a | ✅ | Settings |
-| SET-001b | Tab | b | ✅ | Profile |
-| SET-001c | Tab | c | ✅ | Notifications |
-| SET-001d | Tab | d | ✅ | Security |
+| Screen   | Type | Section | Status | Mô tả         |
+|----------|------|---------|--------|---------------|
+| SET-001  | Main | a       | ✅      | Settings      |
+| SET-001b | Tab  | b       | ✅      | Profile       |
+| SET-001c | Tab  | c       | ✅      | Notifications |
+| SET-001d | Tab  | d       | ✅      | Security      |
 
 ---
 
@@ -108,17 +108,17 @@
 
 > Các màn này cần được review và cập nhật theo format mới
 
-| Context | Count | Status |
-|---------|-------|--------|
-| APA | 3 | ⚠️ Cần review |
-| CAS | 5 | ⚠️ Cần review |
-| CFN | 6 | ⚠️ Cần review |
-| DAT | 9 | ⚠️ Cần review |
-| FRM | 4 | ⚠️ Cần review |
-| GOV | 1 | ⚠️ Cần review |
-| SYS | 7 | ⚠️ Cần review |
-| TSX | 5 | ⚠️ Cần review |
-| UID | 2 | ⚠️ Cần review |
+| Context | Count | Status        |
+|---------|-------|---------------|
+| APA     | 3     | ⚠️ Cần review |
+| CAS     | 5     | ⚠️ Cần review |
+| CFN     | 6     | ⚠️ Cần review |
+| DAT     | 9     | ⚠️ Cần review |
+| FRM     | 4     | ⚠️ Cần review |
+| GOV     | 1     | ⚠️ Cần review |
+| SYS     | 7     | ⚠️ Cần review |
+| TSX     | 5     | ⚠️ Cần review |
+| UID     | 2     | ⚠️ Cần review |
 
 ---
 
@@ -175,6 +175,7 @@
 ## QUY ƯỚC MÃ HÓA
 
 ### Screen ID
+
 ```
 HOM-001      → Main screen
 HOM-001a     → Màn cha (section a)
@@ -185,6 +186,7 @@ SEC-002c     → Tab c của SEC-002
 ```
 
 ### I18N Keys
+
 ```
 HOM-001      → Screen name
 HOM-001_1    → Section 1
@@ -204,6 +206,7 @@ HOM-001_2_1  → Item 1 in section 2
 ---
 
 **Legend:**
+
 - ✅ = Hoàn thành
 - 🔲 = Cần làm
 - ⚠️ = Cần review

@@ -1,13 +1,13 @@
 # ACC-002 — Chi tiết tài khoản
 
-| | |
-|--|--|
-| **Loại** | Main |
-| **Phân hệ** | ACC |
-| **Parent** | [ACC-001a](../001/a/SPEC.md) |
-| **Menu** | Accounts → Chi tiết |
-| **Priority** | P0 |
-| **Độ chín** | A |
+|              |                              |
+|--------------|------------------------------|
+| **Loại**     | Main                         |
+| **Phân hệ**  | ACC                          |
+| **Parent**   | [ACC-001a](../001/a/SPEC.md) |
+| **Menu**     | Accounts → Chi tiết          |
+| **Priority** | P0                           |
+| **Độ chín**  | A                            |
 
 ---
 
@@ -21,10 +21,10 @@ Xem chi tiết tài khoản — số dư, lịch sử giao dịch, thông tin t�
 
 ## 3. Điều kiện vào / Deep-link
 
-| Từ | Điều kiện | Đến tiếp |
-|-----|-----------|-----------|
-| ACC-001 | Click vào tài khoản | ACC-002 |
-| Deep-link | `/accounts/:id` | ACC-002 |
+| Từ        | Điều kiện           | Đến tiếp |
+|-----------|---------------------|----------|
+| ACC-001   | Click vào tài khoản | ACC-002  |
+| Deep-link | `/accounts/:id`     | ACC-002  |
 
 ## 4. Bố cục (wire)
 
@@ -59,40 +59,40 @@ Xem chi tiết tài khoản — số dư, lịch sử giao dịch, thông tin t�
 
 ## 5. Trường & control
 
-| Mã | Nhãn | Kiểu | BB | Nguồn |
-|----|-------|------|:--:|--------|
-| accountId | Account ID | UUID | ✓ | URL param |
-| accountNumber | Số tài khoản | Text | | |
-| bankName | Ngân hàng | Text | | |
-| accountType | Loại tài khoản | Enum | | |
-| availableBalance | Tiền khả dụng | Money | | API |
-| pendingBalance | Tiền đang xử lý | Money | | API |
-| totalBalance | Tổng số dư | Money | | API |
-| transactions | Transactions | Table | | API |
+| Mã               | Nhãn            | Kiểu  | BB | Nguồn     |
+|------------------|-----------------|-------|:--:|-----------|
+| accountId        | Account ID      | UUID  | ✓  | URL param |
+| accountNumber    | Số tài khoản    | Text  |    |           |
+| bankName         | Ngân hàng       | Text  |    |           |
+| accountType      | Loại tài khoản  | Enum  |    |           |
+| availableBalance | Tiền khả dụng   | Money |    | API       |
+| pendingBalance   | Tiền đang xử lý | Money |    | API       |
+| totalBalance     | Tổng số dư      | Money |    | API       |
+| transactions     | Transactions    | Table |    | API       |
 
 ## 6. Hành động
 
-| Nút | Kết quả | Quyền |
-|-----|---------|--------|
-| **Nạp tiền** | Mở modal ACC-002b | Edit |
-| **Rút tiền** | Mở modal ACC-002c | Edit |
+| Nút          | Kết quả           | Quyền |
+|--------------|-------------------|-------|
+| **Nạp tiền** | Mở modal ACC-002b | Edit  |
+| **Rút tiền** | Mở modal ACC-002c | Edit  |
 
 ## 7. API / dữ liệu
 
-| Method | Resource |
-|--------|----------|
-| GET | /api/accounts/:id |
-| PUT | /api/accounts/:id |
-| GET | /api/accounts/:id/transactions |
-| POST | /api/accounts/:id/deposit |
-| POST | /api/accounts/:id/withdraw |
+| Method | Resource                       |
+|--------|--------------------------------|
+| GET    | /api/accounts/:id              |
+| PUT    | /api/accounts/:id              |
+| GET    | /api/accounts/:id/transactions |
+| POST   | /api/accounts/:id/deposit      |
+| POST   | /api/accounts/:id/withdraw     |
 
 ## 8. Empty / Error
 
-| State | Copy |
-|-------|------|
-| Không có giao dịch | "Chưa có giao dịch nào" |
-| Lỗi | "Đã xảy ra lỗi khi tải dữ liệu" |
+| State              | Copy                            |
+|--------------------|---------------------------------|
+| Không có giao dịch | "Chưa có giao dịch nào"         |
+| Lỗi                | "Đã xảy ra lỗi khi tải dữ liệu" |
 
 ## 9. Liên kết
 

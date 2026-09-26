@@ -4,13 +4,13 @@
 
 ## Ubiquitous Language
 
-| Term | Definition |
-|-----|------------|
-| `BangMapBCTC` | Bảng map BCTC |
-| `MaNoiBo` | Mã nội bộ |
-| `CotFile` | Cột file |
-| `MaDongTT` | Mã dòng thông tư |
-| `PackFieldRules` | Field theo pack |
+| Term                   | Definition       |
+|------------------------|------------------|
+| `BangMapBCTC`          | Bảng map BCTC    |
+| `MaNoiBo`              | Mã nội bộ        |
+| `CotFile`              | Cột file         |
+| `MaDongTT`             | Mã dòng thông tư |
+| `PackFieldRules`       | Field theo pack  |
 | `ChoPhepTinhWCTuCA_CL` | Tính WC từ CA−CL |
 
 ## Business Rules
