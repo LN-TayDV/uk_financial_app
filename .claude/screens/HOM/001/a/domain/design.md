@@ -371,6 +371,63 @@ Loading → Loaded (all data reloaded)
 
 ---
 
+## 8. Cash trend chart — domain design & ECharts integration
+
+### 8.1 Domain mapping
+
+| ECharts element | Domain meaning | DTO field |
+|-----------------|-----------------|-----------|
+| Line series (portfolio) | Actual cash position over time | cashTrend.portfolio[] |
+| Line series (benchmark) | Industry/benchmark comparison | cashTrend.benchmark[] |
+| Area under line | Liquidity accumulation | CashPosition.liquidityAmount |
+| MarkLine (breach) | CashShortfall.breachDate violation point | cashShortfall.breachDate |
+| Tooltip | Period-specific data point | CashTrendPoint {period, value} |
+| Legend | Series identification | — |
+| Y-axis | Value in billion | — |
+| X-axis | Reporting period | ReportingPeriod.label |
+
+### 8.2 ECharts configuration (domain-driven)
+
+**Library**: ECharts 5.6.0 (`npm: echarts@^5.6.0`) — same as `NtsChart.vue` in uk.vue codebase
+**Loading**: CDN lazy-load (`https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js`)
+**Renderer**: SVG (for crisp scaling, matches uk-design visual system)
+**Theme**: Default (uk-design tokens applied via CSS variables)
+
+### 8.3 Chart options
+
+```javascript
+{
+  tooltip: { trigger: 'axis', formatter: /* portfolio vs benchmark per period */ },
+  legend: { data: [portfolioLabel, benchmarkLabel] },
+  grid: { left: '3%', right: '4%', bottom: '15%', containLabel: true },
+  xAxis: { type: 'category', data: periods },
+  yAxis: { type: 'value', name: currencyLabel },
+  series: [
+    { name: portfolioLabel, type: 'line', data: portfolioValues, areaStyle: true },
+    { name: benchmarkLabel, type: 'line', data: benchmarkValues, lineStyle: { type: 'dashed' } }
+  ],
+  // Breach marker — domain: CashShortfall.breachDate
+  series[0].markLine: { data: [{ xAxis: breachPeriod, name: 'breach date' }] }
+}
+```
+
+### 8.4 Breach marker logic
+
+Domain rule: When `cashShortfall` exists, a `markLine` is rendered at the period closest to `breachDate`:
+- Breach date: 25/08/2026 → Q3 period (portfolio[2])
+- Line style: red dashed (`--uk-app-danger`)
+- Label: `HOM001_86` ("25/08 — Đã vi phạm")
+- Accessibility: included in ECharts tooltip + SVG aria-label
+
+### 8.5 A11Y compliance
+
+- `role="img"` on chart container
+- `aria-label` = `HOM001_59` (chart description)
+- ECharts tooltip provides data point details
+- Keyboard: `tabindex="0"` on container for focus management
+
+---
+
 ## 9. Financial data lineage (source → calculation → screen)
 
 ### 9.1 Calculation chain

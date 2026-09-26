@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title data-i18n="HOM001_1">HOM001 — Trung tâm Ra quyết định Tài chính</title>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <!-- ECharts — cash trend chart (npm ^5.6.0, same lib as NtsChart.vue) -->
-  <script src="https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js"></script>
+  <!-- ECharts — cash trend chart (npm ^5.6.0, same lib as NtsChart.vue) → CDN with fallback -->
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js" onerror="window.__echartsFallback=true;"></script>
   <style>
     /*
      * HOM001 — Trung tâm Ra quyết định Tài chính
@@ -324,11 +324,9 @@
       min-height: 320px;
       position: relative;
       padding: 12px 0;
-    }
-        .chart-echarts {
       width: 100%;
       height: 100%;
-      min-height: 320px;
+    }
     }
 
     /* ===== RIGHT COLUMN: Decision Alerts ===== */
@@ -1363,23 +1361,30 @@
         return card;
       },
 
+      _renderChart(cashTrend, cashShortfall, container) {
+        // Domain: CashTrendVO → analytical result → chart visualization
+        // Primary: ECharts (npm ^5.6.0) — same lib as NtsChart.vue
+        // Fallback: native SVG (always works in wireframe)
+        
+        if (typeof echarts !== 'undefined' && !window.__echartsFallback) {
+            this._renderChartECharts(cashTrend, cashShortfall, container);
+        } else {
+            this._renderChartSVG(cashTrend, cashShortfall, container);
+        }
+      },
+
       _renderChartECharts(cashTrend, cashShortfall, container) {
-        // Domain: CashTrendVO → analytical result → ECharts visualization
-        // Uses ECharts (npm ^5.6.0) — same lib as NtsChart.vue in uk.vue codebase
-        // Lazy-loaded via CDN; falls back gracefully
+        // ECharts implementation — domain consistent with CashTrendVO
+        var portfolioData = cashTrend.portfolio.map(function(p) { return { name: p.period, value: p.value }; });
+        var benchmarkData = cashTrend.benchmark.map(function(b) { return { name: b.period, value: b.value }; });
+        var breachDate = cashShortfall ? cashShortfall.breachDate : null;
 
-        const portfolioData = cashTrend.portfolio.map(p => ({ name: p.period, value: p.value }));
-        const benchmarkData = cashTrend.benchmark.map(b => ({ name: b.period, value: b.value }));
-        const breachDate = cashShortfall ? cashShortfall.breachDate : null;
-
-        // ECharts option — domain-consistent with CashTrendVO
         var option = {
             tooltip: {
                 trigger: 'axis',
                 axisPointer: { type: 'cross', label: { backgroundColor: '#ffffff' } },
                 formatter: function(params) {
-                    var name = params[0].name;
-                    var html = '<div style="font-size:12px"><strong>' + name + '</strong><br>';
+                    var html = '<div style="font-size:12px"><strong>' + params[0].name + '</strong><br>';
                     params.forEach(function(p) {
                         html += '<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:' + p.color + ';margin-right:4px"></span>' + p.seriesName + ': ' + p.value + ' ' + i18n.getText('HOM001_91') + '<br>';
                     });
@@ -1417,9 +1422,7 @@
                     symbolSize: 5,
                     lineStyle: { color: '#2563eb', width: 2.5 },
                     itemStyle: { color: '#2563eb' },
-                    areaStyle: {
-                        color: 'rgba(37,99,235,0.15)'
-                    },
+                    areaStyle: { color: 'rgba(37,99,235,0.15)' },
                     emphasis: { symbol: 'circle', symbolSize: 8 }
                 },
                 {
@@ -1434,7 +1437,6 @@
             ]
         };
 
-        // Breach marker (Domain: CashShortfall.breachDate → 25/08/2026)
         if (breachDate) {
             option.series[0].markLine = {
                 symbol: ['none', 'none'],
@@ -1450,23 +1452,165 @@
         }
 
         try {
-            if (typeof echarts !== 'undefined' && container) {
-                var chartInstance = echarts.getInstanceByDom(container);
-                if (!chartInstance) {
-                    chartInstance = echarts.init(container, undefined, { renderer: 'svg' });
-                }
-                chartInstance.setOption(option);
-                container.setAttribute('tabindex', '0');
-                container.setAttribute('role', 'img');
-                container.setAttribute('aria-label', i18n.getText('HOM001_59'));
-                container._echartsInstance = chartInstance;
+            var chartInstance = echarts.getInstanceByDom(container);
+            if (!chartInstance) {
+                chartInstance = echarts.init(container, undefined, { renderer: 'svg' });
             }
+            chartInstance.setOption(option);
+            container.setAttribute('tabindex', '0');
+            container.setAttribute('role', 'img');
+            container.setAttribute('aria-label', i18n.getText('HOM001_59'));
         } catch(err) {
-            console.warn('[HOM001] ECharts init failed:', err.message);
+            console.warn('[HOM001] ECharts failed, falling back to SVG:', err.message);
+            this._renderChartSVG(cashTrend, cashShortfall, container);
         }
-    },
+      },
 
-      // --- Alerts Panel (PRIMARY anchor, Domain: DecisionAlert[]) ===
+      _renderChartSVG(cashTrend, cashShortfall, container) {
+        // Native SVG fallback — domain consistent with CashTrendVO
+        // Used when ECharts CDN fails to load
+        var svgNS = 'http://www.w3.org/2000/svg';
+        var svg = document.createElementNS(svgNS, 'svg');
+        svg.setAttribute('viewBox', '0 0 500 200');
+        svg.setAttribute('preserveAspectRatio', 'none');
+        svg.setAttribute('role', 'img');
+        svg.setAttribute('aria-label', i18n.getText('HOM001_59'));
+
+        var portfolio = cashTrend.portfolio;
+        var benchmark = cashTrend.benchmark;
+        var padding = { top: 20, right: 20, bottom: 40, left: 40 };
+        var chartWidth = 500 - padding.left - padding.right;
+        var chartHeight = 200 - padding.top - padding.bottom;
+        var allValues = portfolio.map(function(p) { return p.value; }).concat(benchmark.map(function(b) { return b.value; }));
+        var minVal = Math.min.apply(null, allValues) - 5;
+        var maxVal = Math.max.apply(null, allValues) + 5;
+        var yScale = function(val) { return padding.top + chartHeight - ((val - minVal) / (maxVal - minVal)) * chartHeight; };
+        var xScale = function(i) { return padding.left + (i / (portfolio.length - 1)) * chartWidth; };
+
+        var bg = document.createElementNS(svgNS, 'rect');
+        bg.setAttribute('x', '0'); bg.setAttribute('y', '0'); bg.setAttribute('width', '500'); bg.setAttribute('height', '200');
+        bg.setAttribute('fill', 'white');
+        svg.appendChild(bg);
+
+        for (var i = 0; i <= 4; i++) {
+            var y = padding.top + (chartHeight / 4) * i;
+            var line = document.createElementNS(svgNS, 'line');
+            line.setAttribute('x1', padding.left); line.setAttribute('y1', y);
+            line.setAttribute('x2', padding.left + chartWidth); line.setAttribute('y2', y);
+            line.setAttribute('class', 'grid-line');
+            svg.appendChild(line);
+        }
+
+        for (var j = 0; j <= 4; j++) {
+            var val = maxVal - ((maxVal - minVal) / 4) * j;
+            var y2 = padding.top + (chartHeight / 4) * j;
+            var text = document.createElementNS(svgNS, 'text');
+            text.setAttribute('class', 'y-axis');
+            text.setAttribute('x', padding.left - 8); text.setAttribute('y', y2 + 4);
+            text.setAttribute('text-anchor', 'end');
+            text.textContent = val.toFixed(0);
+            svg.appendChild(text);
+        }
+
+        var yUnit = document.createElementNS(svgNS, 'text');
+        yUnit.setAttribute('class', 'y-axis');
+        yUnit.setAttribute('x', padding.left - 30);
+        yUnit.setAttribute('y', padding.top + chartHeight / 2);
+        yUnit.setAttribute('text-anchor', 'middle');
+        yUnit.setAttribute('transform', 'rotate(-90 ' + (padding.left - 30) + ' ' + (padding.top + chartHeight / 2) + ')');
+        yUnit.textContent = i18n.getText('HOM001_91');
+        svg.appendChild(yUnit);
+
+        portfolio.forEach(function(p, idx) {
+            var x = xScale(idx);
+            var text = document.createElementNS(svgNS, 'text');
+            text.setAttribute('class', 'x-axis');
+            text.setAttribute('x', x);
+            text.setAttribute('y', padding.top + chartHeight + 15);
+            text.setAttribute('text-anchor', 'middle');
+            text.textContent = p.period;
+            svg.appendChild(text);
+        });
+
+        var benchPoints = benchmark.map(function(b, idx) { return xScale(idx) + ',' + yScale(b.value); }).join(' ');
+        var benchLine = document.createElementNS(svgNS, 'polyline');
+        benchLine.setAttribute('points', benchPoints);
+        benchLine.setAttribute('fill', 'none');
+        benchLine.setAttribute('stroke', '#94a3b8');
+        benchLine.setAttribute('stroke-width', '2');
+        benchLine.setAttribute('stroke-dasharray', '5,5');
+        svg.appendChild(benchLine);
+
+        benchmark.forEach(function(b, idx) {
+            var circle = document.createElementNS(svgNS, 'circle');
+            circle.setAttribute('cx', xScale(idx)); circle.setAttribute('cy', yScale(b.value));
+            circle.setAttribute('r', '3'); circle.setAttribute('fill', '#94a3b8');
+            circle.setAttribute('aria-label', b.period + ': ' + b.value + ' ' + i18n.getText('HOM001_91') + ' (benchmark)');
+            svg.appendChild(circle);
+        });
+
+        var defs = document.createElementNS(svgNS, 'defs');
+        var grad = document.createElementNS(svgNS, 'linearGradient');
+        grad.setAttribute('id', 'chartGradient'); grad.setAttribute('x1', '0'); grad.setAttribute('y1', '0');
+        grad.setAttribute('x2', '0'); grad.setAttribute('y2', '1');
+        var stop1 = document.createElementNS(svgNS, 'stop');
+        stop1.setAttribute('offset', '0%'); stop1.setAttribute('stop-color', '#2563eb'); stop1.setAttribute('stop-opacity', '0.3');
+        var stop2 = document.createElementNS(svgNS, 'stop');
+        stop2.setAttribute('offset', '100%'); stop2.setAttribute('stop-color', '#2563eb'); stop2.setAttribute('stop-opacity', '0');
+        grad.appendChild(stop1); grad.appendChild(stop2); defs.appendChild(grad); svg.appendChild(defs);
+
+        var areaPoints = portfolio.map(function(p, idx) { return xScale(idx) + ',' + yScale(p.value); }).join(' ');
+        var area = document.createElementNS(svgNS, 'polygon');
+        area.setAttribute('points', areaPoints + ' ' + (padding.left + chartWidth) + ',' + (padding.top + chartHeight) + ' ' + padding.left + ',' + (padding.top + chartHeight));
+        area.setAttribute('class', 'series-area');
+        svg.appendChild(area);
+
+        var linePoints = portfolio.map(function(p, idx) { return xScale(idx) + ',' + yScale(p.value); }).join(' ');
+        var line = document.createElementNS(svgNS, 'polyline');
+        line.setAttribute('points', linePoints);
+        line.setAttribute('class', 'series-line');
+        line.setAttribute('fill', 'none');
+        line.setAttribute('stroke', '#2563eb');
+        svg.appendChild(line);
+
+        portfolio.forEach(function(p, idx) {
+            var circle = document.createElementNS(svgNS, 'circle');
+            circle.setAttribute('cx', xScale(idx)); circle.setAttribute('cy', yScale(p.value));
+            circle.setAttribute('r', '4'); circle.setAttribute('fill', '#2563eb');
+            circle.setAttribute('class', 'data-point');
+            circle.setAttribute('aria-label', p.period + ': ' + p.value + ' ' + i18n.getText('HOM001_91') + ' (actual)');
+            circle.setAttribute('tabindex', '0');
+            svg.appendChild(circle);
+
+            var label = document.createElementNS(svgNS, 'text');
+            label.setAttribute('class', 'data-label');
+            label.setAttribute('x', xScale(idx));
+            label.setAttribute('y', yScale(p.value) - 8);
+            label.setAttribute('text-anchor', 'middle');
+            label.textContent = p.value;
+            svg.appendChild(label);
+        });
+
+        if (cashShortfall) {
+            var breachX = xScale(2.6);
+            var marker = document.createElementNS(svgNS, 'line');
+            marker.setAttribute('class', 'breach-marker');
+            marker.setAttribute('x1', breachX); marker.setAttribute('y1', padding.top);
+            marker.setAttribute('x2', breachX); marker.setAttribute('y2', padding.top + chartHeight);
+            svg.appendChild(marker);
+
+            var breachLabel = document.createElementNS(svgNS, 'text');
+            breachLabel.setAttribute('class', 'breach-label');
+            breachLabel.setAttribute('x', breachX); breachLabel.setAttribute('y', padding.top + 15);
+            breachLabel.setAttribute('text-anchor', 'middle');
+            breachLabel.textContent = i18n.getText('HOM001_86');
+            svg.appendChild(breachLabel);
+        }
+
+        container.appendChild(svg);
+      },
+
+    // --- Alerts Panel (PRIMARY anchor, Domain: DecisionAlert[]) ===
       createAlertsPanel(alerts) {
         const panel = document.createElement('div');
         panel.className = 'alerts-panel';
