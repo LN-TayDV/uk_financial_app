@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANL-001 — Phân tích danh mục</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --text-light: #64748b;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    .container { max-width: 1400px; margin: 0 auto; padding: 24px; }
+
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .header__title { font-size: 24px; font-weight: 700; }
+    .header__actions { display: flex; gap: 12px; }
+    .select { padding: 10px 16px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; background: white; min-width: 200px; }
+    .btn { padding: 10px 20px; border-radius: 8px; font-weight: 500; cursor: pointer; border: none; font-size: 14px; transition: all 0.2s; }
+    .btn--primary { background: var(--primary); color: white; }
+    .btn--outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+
+    .tabs { display: flex; gap: 4px; margin-bottom: 24px; background: var(--card-bg); padding: 4px; border-radius: 10px; width: fit-content; }
+    .tab { padding: 10px 20px; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; border: none; background: transparent; color: var(--text-light); }
+    .tab:hover { background: var(--bg); }
+    .tab.active { background: var(--primary); color: white; }
+
+    .kpi-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-bottom: 24px; }
+    .kpi-card { background: var(--card-bg); border-radius: 12px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); text-align: center; }
+    .kpi-card__label { font-size: 12px; color: var(--text-light); margin-bottom: 8px; }
+    .kpi-card__value { font-size: 20px; font-weight: 700; }
+    .kpi-card__value--positive { color: var(--success); }
+    .kpi-card__value--negative { color: var(--danger); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px; }
+    .card { background: var(--card-bg); border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); overflow: hidden; }
+    .card__header { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .card__title { font-size: 16px; font-weight: 600; }
+    .card__body { padding: 20px; }
+
+    .chart-placeholder { height: 300px; background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--text-light); flex-direction: column; gap: 8px; }
+    .chart-placeholder__icon { font-size: 48px; opacity: 0.5; }
+    .chart-placeholder__text { font-size: 14px; }
+
+    .pie-chart-placeholder { width: 200px; height: 200px; background: conic-gradient(var(--primary) 0deg 90deg, var(--success) 90deg 180deg, var(--warning) 180deg 270deg, var(--danger) 270deg 360deg); border-radius: 50%; margin: 0 auto; }
+
+    .data-table { width: 100%; border-collapse: collapse; }
+    .data-table th, .data-table td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+    .data-table th { font-size: 12px; color: var(--text-light); font-weight: 500; background: #f8fafc; }
+    .data-table td { font-size: 14px; }
+    .data-table tr:last-child td { border-bottom: none; }
+
+    .bar { height: 8px; background: var(--bg); border-radius: 4px; overflow: hidden; display: flex; }
+    .bar__fill { height: 100%; }
+    .bar__fill--primary { background: var(--primary); }
+    .bar__fill--success { background: var(--success); }
+    .bar__fill--warning { background: var(--warning); }
+    .bar__fill--danger { background: var(--danger); }
+
+    @media (max-width: 1200px) { .kpi-strip { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 768px) { .kpi-strip { grid-template-columns: repeat(2, 1fr); } .grid-2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1 class="header__title">Phân tích danh mục</h1>
+      <div class="header__actions">
+        <select class="select">
+          <option>Danh mục chính</option>
+          <option>Danh mục dài hạn</option>
+        </select>
+        <button class="btn btn--outline">So sánh</button>
+        <button class="btn btn--primary">Xuất Excel</button>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab active">Performance</button>
+      <button class="tab">Allocation</button>
+      <button class="tab">Risk</button>
+      <button class="tab">Rebalance</button>
+    </div>
+
+    <section class="kpi-strip">
+      <div class="kpi-card">
+        <div class="kpi-card__label">Total Return</div>
+        <div class="kpi-card__value kpi-card__value--positive">+15.5%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-card__label">YTD</div>
+        <div class="kpi-card__value kpi-card__value--positive">+12.3%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-card__label">1 Year</div>
+        <div class="kpi-card__value kpi-card__value--positive">+18.7%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-card__label">3 Years</div>
+        <div class="kpi-card__value kpi-card__value--positive">+45.2%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-card__label">Alpha</div>
+        <div class="kpi-card__value kpi-card__value--positive">+2.3%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-card__label">Beta</div>
+        <div class="kpi-card__value">0.85</div>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card__header">
+          <h2 class="card__title">Performance Chart</h2>
+        </div>
+        <div class="card__body">
+          <div class="chart-placeholder">
+            <div class="chart-placeholder__icon">📈</div>
+            <div class="chart-placeholder__text">Line Chart - Portfolio vs Benchmark</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__header">
+          <h2 class="card__title">Sector Allocation</h2>
+        </div>
+        <div class="card__body">
+          <div style="display: flex; gap: 24px; align-items: center;">
+            <div class="pie-chart-placeholder"></div>
+            <div class="data-table" style="flex: 1;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Sector</th>
+                    <th>%</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Công nghệ</td>
+                    <td>25%</td>
+                    <td><div class="bar"><div class="bar__fill bar__fill--primary" style="width: 25%"></div></div></td>
+                  </tr>
+                  <tr>
+                    <td>Tài chính</td>
+                    <td>25%</td>
+                    <td><div class="bar"><div class="bar__fill bar__fill--success" style="width: 25%"></div></div></td>
+                  </tr>
+                  <tr>
+                    <td>Tiêu dùng</td>
+                    <td>25%</td>
+                    <td><div class="bar"><div class="bar__fill bar__fill--warning" style="width: 25%"></div></div></td>
+                  </tr>
+                  <tr>
+                    <td>Khác</td>
+                    <td>25%</td>
+                    <td><div class="bar"><div class="bar__fill bar__fill--danger" style="width: 25%"></div></div></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card__header">
+        <h2 class="card__title">Top Holdings</h2>
+      </div>
+      <div class="card__body">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Symbol</th>
+              <th>Sector</th>
+              <th>Value</th>
+              <th>%</th>
+              <th>Gain/Loss</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong style="color: var(--primary)">VNM</strong></td>
+              <td>Tiêu dùng</td>
+              <td>30.000.000 đ</td>
+              <td>20%</td>
+              <td style="color: var(--success)">+15.5%</td>
+              <td><div class="bar"><div class="bar__fill bar__fill--primary" style="width: 20%"></div></div></td>
+            </tr>
+            <tr>
+              <td><strong style="color: var(--primary)">FPT</strong></td>
+              <td>Công nghệ</td>
+              <td>25.000.000 đ</td>
+              <td>16.7%</td>
+              <td style="color: var(--success)">+22.3%</td>
+              <td><div class="bar"><div class="bar__fill bar__fill--primary" style="width: 16.7%"></div></div></td>
+            </tr>
+            <tr>
+              <td><strong style="color: var(--primary)">VPB</strong></td>
+              <td>Tài chính</td>
+              <td>20.000.000 đ</td>
+              <td>13.3%</td>
+              <td style="color: var(--danger)">-5.2%</td>
+              <td><div class="bar"><div class="bar__fill bar__fill--primary" style="width: 13.3%"></div></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

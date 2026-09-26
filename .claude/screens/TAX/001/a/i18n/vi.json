@@ -1,0 +1,41 @@
+{
+  "screenId": "TAX-001",
+  "screenName": "Quản lý thuế",
+  "fields": {
+    "taxLiabilities": "Thuế phải nộp",
+    "realizedGains": "Đã thực hiện",
+    "unrealizedGains": "Chưa thực hiện",
+    "symbol": "Mã",
+    "quantity": "Số lượng",
+    "costBasis": "Giá mua",
+    "marketValue": "Giá trị thị trường",
+    "gainLoss": "Lãi/Lỗ",
+    "holdingTerm": "Kỳ hạn",
+    "washStatus": "Wash Status"
+  },
+  "messages": {
+    "createReport": "Tạo báo cáo",
+    "harvest": "Harvest",
+    "export": "Xuất Excel",
+    "noData": "Không có dữ liệu",
+    "loading": "Đang tải...",
+    "error": "Đã xảy ra lỗi"
+  },
+  "sections": {
+    "summary": "Tổng quan",
+    "taxLots": "Tax Lots",
+    "washSales": "Wash Sales",
+    "harvesting": "Harvesting",
+    "reports": "Báo cáo"
+  },
+  "ENUM": {
+    "HOLDING_TERM": {
+      "SHORT_TERM": "Ngắn hạn",
+      "LONG_TERM": "Dài hạn"
+    },
+    "WASH_STATUS": {
+      "WASHED": "Đã wash",
+      "NOT_WASHED": "Chưa wash"
+    }
+  }
+}

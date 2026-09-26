@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APA-002 — Phải trả & Lịch đến hạn</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --text-light: #64748b;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    .container { max-width: 1400px; margin: 0 auto; padding: 24px; }
+
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .header__title { font-size: 24px; font-weight: 700; }
+    .header__filters { display: flex; gap: 12px; align-items: center; }
+    .header__actions { display: flex; gap: 12px; }
+    .input { padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; }
+    .select { padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; }
+
+    .btn { padding: 8px 16px; border-radius: 6px; font-weight: 500; cursor: pointer; border: none; font-size: 14px; }
+    .btn--primary { background: var(--primary); color: white; }
+    .btn--outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn--success { background: var(--success); color: white; }
+
+    .kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+    .kpi-card { background: var(--card-bg); border-radius: 10px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    .kpi-card__label { font-size: 13px; color: var(--text-light); margin-bottom: 6px; }
+    .kpi-card__value { font-size: 24px; font-weight: 700; }
+    .kpi-card__value--warning { color: var(--warning); }
+
+    .chips { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .chip { padding: 6px 12px; border-radius: 20px; font-size: 13px; cursor: pointer; border: 1px solid var(--border); background: white; }
+    .chip.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+    .card { background: var(--card-bg); border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); overflow: hidden; margin-bottom: 20px; }
+    .card__header { padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .card__title { font-size: 15px; font-weight: 600; }
+    .card__body { padding: 0; }
+
+    .data-table { width: 100%; border-collapse: collapse; }
+    .data-table th, .data-table td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+    .data-table th { font-size: 12px; color: var(--text-light); font-weight: 500; background: #f8fafc; text-transform: uppercase; }
+    .data-table td { font-size: 14px; }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table tr.warning { background: var(--warning-bg); }
+
+    .badge { padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 500; }
+    .badge--current { background: var(--success-bg); color: var(--success); }
+    .badge--warning { background: var(--warning-bg); color: var(--warning); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .chart-placeholder { height: 250px; background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); display: flex; align-items: center; justify-content: center; color: var(--text-light); font-size: 14px; border-radius: 8px; margin: 16px; }
+
+    @media (max-width: 1024px) { .kpi-strip { grid-template-columns: repeat(2, 1fr); } .grid-2 { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .kpi-strip { grid-template-columns: 1fr; } .header { flex-direction: column; gap: 16px; align-items: flex-start; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1 class="header__title">Phải trả & Lịch đến hạn</h1>
+      <div class="header__filters">
+        <span style="font-size: 13px; color: var(--text-light);">asOf:</span>
+        <input type="date" class="input" value="2026-06-30">
+        <select class="select">
+          <option>24 tháng</option>
+          <option>12 tháng</option>
+        </select>
+      </div>
+      <div class="header__actions">
+        <button class="btn btn--outline">Xuất lịch TT</button>
+        <button class="btn btn--success">Đưa vào CF-02</button>
+      </div>
+    </header>
+
+    <section class="kpi-strip">
+      <div class="kpi-card">
+        <div class="kpi-card__label">Tổng phải trả</div>
+        <div class="kpi-card__value">8.2 tỷ</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-card__label">DPO</div>
+        <div class="kpi-card__value">25 ngày</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-card__label">Tiết kiệm CK sớm</div>
+        <div class="kpi-card__value" style="color: var(--success);">15 triệu</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-card__label">Đến hạn 7 ngày</div>
+        <div class="kpi-card__value kpi-card__value--warning">2.1 tỷ</div>
+      </div>
+    </section>
+
+    <div class="chips">
+      <span class="chip active">All</span>
+      <span class="chip">Trong hạn</span>
+      <span class="chip">1–30</span>
+      <span class="chip">31–60</span>
+      <span class="chip">61–90</span>
+      <span class="chip">>90</span>
+    </div>
+
+    <div class="card">
+      <div class="card__header">
+        <h2 class="card__title">Lịch thanh toán tuần này</h2>
+      </div>
+      <div class="card__body" style="padding: 0;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Nhà cung cấp</th>
+              <th>Hợp đồng</th>
+              <th>Hạn thanh toán</th>
+              <th>Số tiền</th>
+              <th>% CK sớm</th>
+              <th>Tiết kiệm</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Công ty Cung ứng A</td>
+              <td>PO-001</td>
+              <td>25/06/2026</td>
+              <td>500 triệu</td>
+              <td>2%</td>
+              <td style="color: var(--success);">10 triệu</td>
+            </tr>
+            <tr class="warning">
+              <td>Công ty Logistics B</td>
+              <td>PO-002</td>
+              <td>27/06/2026</td>
+              <td>300 triệu</td>
+              <td>1%</td>
+              <td style="color: var(--success);">3 triệu</td>
+            </tr>
+            <tr>
+              <td>Công ty Bảo hiểm C</td>
+              <td>PO-003</td>
+              <td>28/06/2026</td>
+              <td>200 triệu</td>
+              <td>—</td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card__header">
+          <h2 class="card__title">DPO 24 tháng</h2>
+          <span style="font-size: 12px; color: var(--text-light);">#19 Kỳ trả nợ bình quân</span>
+        </div>
+        <div class="card__body">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Tháng</th>
+                <th style="text-align: right;">DPO</th>
+                <th style="text-align: right;">Δ</th>
+                <th style="text-align: right;">YoY</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>2026-06</td>
+                <td style="text-align: right;">25</td>
+                <td style="text-align: right;">+2</td>
+                <td style="text-align: right;">+3</td>
+              </tr>
+              <tr>
+                <td>2026-05</td>
+                <td style="text-align: right;">23</td>
+                <td style="text-align: right;">-1</td>
+                <td style="text-align: right;">+2</td>
+              </tr>
+              <tr>
+                <td>2026-04</td>
+                <td style="text-align: right;">24</td>
+                <td style="text-align: right;">+2</td>
+                <td style="text-align: right;">+1</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__header">
+          <h2 class="card__title">DPO + AP Aging</h2>
+        </div>
+        <div class="chart-placeholder">
+          [Chart: Line DPO + Stacked 5-bucket AP aging]
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

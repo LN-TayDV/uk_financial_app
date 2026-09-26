@@ -1,0 +1,64 @@
+{
+  "screenId": "ORD-002",
+  "screenName": "Order Detail",
+  "fields": {
+    "orderId": "Order ID",
+    "orderNumber": "Order #",
+    "status": "Status",
+    "side": "Side",
+    "orderType": "Order Type",
+    "symbol": "Symbol",
+    "quantity": "Quantity",
+    "filledQuantity": "Filled",
+    "remainingQuantity": "Remaining",
+    "price": "Price",
+    "totalAmount": "Total",
+    "filledAmount": "Filled Amount",
+    "fee": "Fee",
+    "createdAt": "Time",
+    "fills": "Fills",
+    "portfolio": "Portfolio"
+  },
+  "messages": {
+    "back": "Back",
+    "cancelOrder": "Cancel Order",
+    "newOrder": "New Order",
+    "createOrder": "Create Order",
+    "submit": "Place Order",
+    "close": "Close",
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "success": "Success",
+    "confirmCancel": "Are you sure you want to cancel this order?",
+    "orderNotFound": "Order not found"
+  },
+  "sections": {
+    "orderStatus": "Order Status",
+    "orderDetails": "Order Details",
+    "security": "Security",
+    "fills": "Fill History",
+    "summary": "Summary"
+  },
+  "tabs": {
+    "details": "Details",
+    "fills": "Fills"
+  },
+  "ENUM": {
+    "ORDER_SIDE": {
+      "BUY": "Buy",
+      "SELL": "Sell"
+    },
+    "ORDER_TYPE": {
+      "MARKET": "Market",
+      "LIMIT": "Limit"
+    },
+    "ORDER_STATUS": {
+      "PENDING": "Pending",
+      "PARTIAL": "Partial",
+      "FILLED": "Filled",
+      "CANCELLED": "Cancelled",
+      "REJECTED": "Rejected",
+      "EXPIRED": "Expired"
+    }
+  }
+}

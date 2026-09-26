@@ -1,0 +1,34 @@
+{
+  "screenId": "DAT-004",
+  "screenName": "DAT-004 — Công nợ mở (Phải thu / Phải trả)",
+  "fields": {
+    "invoiceId": "Mã hóa đơn",
+    "DoiTac": "Đối tác (KH/NCC)",
+    "NgayPhatHanh": "Ngày phát hành",
+    "HanThanhToan": "Hạn thanh toán",
+    "SoTienGoc": "Số tiền gốc",
+    "SoTienConNo": "Còn nợ",
+    "QuaHanNgay": "Quá hạn (ngày)",
+    "bucket_id": "Bucket",
+    "Loai": "Phải thu / Phải trả",
+    "asOf": "Ngày snapshot"
+  },
+  "messages": {
+    "loading": "Đang tải...",
+    "error": "Đã xảy ra lỗi",
+    "noData": "Không có dữ liệu",
+    "save": "Lưu",
+    "cancel": "Hủy",
+    "delete": "Xóa",
+    "edit": "Sửa",
+    "add": "Thêm",
+    "export": "Xuất Excel",
+    "refresh": "Làm mới",
+    "search": "Tìm kiếm",
+    "filter": "Lọc",
+    "confirm": "Xác nhận",
+    "success": "Thành công",
+    "required": "Bắt buộc",
+    "invalid": "Không hợp lệ"
+  }
+}

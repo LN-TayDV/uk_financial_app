@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SYS-103 — Ngân hàng</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --primary: #2563eb; --success: #16a34a; --success-bg: #dcfce7; --bg: #f8fafc; --card-bg: #ffffff; --border: #e2e8f0; --text: #1e293b; --text-light: #64748b; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    .container { max-width: 800px; margin: 0 auto; padding: 24px; }
+    .card { background: var(--card-bg); border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 24px; margin-bottom: 20px; }
+    .card__title { font-size: 16px; font-weight: 600; margin-bottom: 20px; }
+    .account-list { margin-bottom: 20px; }
+    .account-item { display: flex; justify-content: space-between; align-items: center; padding: 12px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px; }
+    .account-item__info { }
+    .account-item__bank { font-weight: 500; }
+    .account-item__number { font-size: 13px; color: var(--text-light); }
+    .account-item__default { font-size: 12px; color: var(--success); background: var(--success-bg); padding: 2px 8px; border-radius: 4px; }
+    .form-group { margin-bottom: 20px; }
+    .form-label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+    .form-select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; }
+    .action-bar { display: flex; justify-content: flex-end; gap: 12px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .btn { padding: 10px 20px; border-radius: 6px; font-weight: 500; cursor: pointer; border: none; font-size: 14px; }
+    .btn--primary { background: var(--primary); color: white; }
+    .btn--outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 style="font-size: 24px; font-weight: 700; margin-bottom: 24px;">Ngân hàng</h1>
+
+    <div class="card">
+      <h2 class="card__title">Tài khoản nguồn thanh khoản</h2>
+      <div class="account-list">
+        <div class="account-item">
+          <div class="account-item__info">
+            <div class="account-item__bank">Vietcombank</div>
+            <div class="account-item__number">1234567890</div>
+          </div>
+          <span class="account-item__default">Mặc định</span>
+        </div>
+        <div class="account-item">
+          <div class="account-item__info">
+            <div class="account-item__bank">VietinBank</div>
+            <div class="account-item__number">9876543210</div>
+          </div>
+        </div>
+        <div class="account-item">
+          <div class="account-item__info">
+            <div class="account-item__bank">Quỹ tiền mặt</div>
+            <div class="account-item__number">CASH-001</div>
+          </div>
+        </div>
+      </div>
+      <button class="btn btn--outline" style="width: 100%;">Mở cấu hình chi tiết</button>
+    </div>
+
+    <div class="card">
+      <h2 class="card__title">Tài khoản mặc định</h2>
+      <div class="form-group">
+        <label class="form-label">Hiển thị mặc định trên CF-01</label>
+        <select class="form-select">
+          <option>Vietcombank — 1234567890</option>
+          <option>VietinBank — 9876543210</option>
+          <option>Quỹ tiền mặt — CASH-001</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="action-bar">
+      <button class="btn btn--outline">Hủy</button>
+      <button class="btn btn--primary">Lưu thay đổi</button>
+    </div>
+  </div>
+</body>
+</html>

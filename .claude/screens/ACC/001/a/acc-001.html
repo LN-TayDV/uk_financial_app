@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ACC-001 — Tài khoản</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --text-light: #64748b;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    .container { max-width: 1400px; margin: 0 auto; padding: 24px; }
+
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .header__title { font-size: 24px; font-weight: 700; }
+    .btn { padding: 10px 20px; border-radius: 8px; font-weight: 500; cursor: pointer; border: none; font-size: 14px; transition: all 0.2s; }
+    .btn--primary { background: var(--primary); color: white; }
+    .btn--success { background: var(--success); color: white; }
+    .btn--danger { background: var(--danger); color: white; }
+
+    .balance-card { background: linear-gradient(135deg, var(--primary), #1d4ed8); color: white; border-radius: 16px; padding: 32px; margin-bottom: 24px; }
+    .balance-card__label { font-size: 14px; opacity: 0.8; margin-bottom: 8px; }
+    .balance-card__value { font-size: 40px; font-weight: 700; margin-bottom: 16px; }
+    .balance-card__detail { display: flex; gap: 32px; }
+    .balance-card__item { }
+    .balance-card__item-label { font-size: 12px; opacity: 0.7; }
+    .balance-card__item-value { font-size: 18px; font-weight: 600; }
+
+    .table-container { background: var(--card-bg); border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); overflow: hidden; }
+    .table-header { padding: 16px 20px; border-bottom: 1px solid var(--border); }
+    .table-title { font-size: 16px; font-weight: 600; }
+    .data-table { width: 100%; border-collapse: collapse; }
+    .data-table th, .data-table td { text-align: left; padding: 14px 20px; border-bottom: 1px solid var(--border); }
+    .data-table th { font-size: 13px; color: var(--text-light); font-weight: 500; background: #f8fafc; }
+    .data-table td { font-size: 14px; }
+    .data-table tr:last-child td { border-bottom: none; }
+    .amount--positive { color: var(--success); font-weight: 600; }
+    .amount--negative { color: var(--danger); font-weight: 600; }
+    .badge { padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 500; }
+    .badge--completed { background: var(--success-bg); color: var(--success); }
+    .badge--pending { background: #fef3c7; color: #d97706; }
+
+    @media (max-width: 768px) { .balance-card__detail { flex-direction: column; gap: 16px; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1 class="header__title">Tài khoản</h1>
+      <div style="display: flex; gap: 12px;">
+        <button class="btn btn--success">+ Nạp tiền</button>
+        <button class="btn btn--danger">- Rút tiền</button>
+      </div>
+    </header>
+
+    <section class="balance-card">
+      <div class="balance-card__label">Tổng số dư</div>
+      <div class="balance-card__value">55.000.000 đ</div>
+      <div class="balance-card__detail">
+        <div class="balance-card__item">
+          <div class="balance-card__item-label">Khả dụng</div>
+          <div class="balance-card__item-value">50.000.000 đ</div>
+        </div>
+        <div class="balance-card__item">
+          <div class="balance-card__item-label">Đang xử lý</div>
+          <div class="balance-card__item-value">5.000.000 đ</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="table-container">
+      <div class="table-header">
+        <h2 class="table-title">Lịch sử giao dịch</h2>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Ngày</th>
+            <th>Loại</th>
+            <th>Số tiền</th>
+            <th>Trạng thái</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>19/09/2026 14:30</td>
+            <td>Nạp tiền</td>
+            <td class="amount--positive">+10.000.000 đ</td>
+            <td><span class="badge badge--completed">Hoàn thành</span></td>
+          </tr>
+          <tr>
+            <td>18/09/2026 10:00</td>
+            <td>Mua VNM</td>
+            <td class="amount--negative">-8.500.000 đ</td>
+            <td><span class="badge badge--completed">Hoàn thành</span></td>
+          </tr>
+          <tr>
+            <td>17/09/2026 16:00</td>
+            <td>Cổ tức VNM</td>
+            <td class="amount--positive">+500.000 đ</td>
+            <td><span class="badge badge--completed">Hoàn thành</span></td>
+          </tr>
+          <tr>
+            <td>16/09/2026 09:00</td>
+            <td>Nạp tiền</td>
+            <td class="amount--positive">+5.000.000 đ</td>
+            <td><span class="badge badge--pending">Đang xử lý</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</body>
+</html>

@@ -1,0 +1,34 @@
+{
+  "screenId": "ANL-001",
+  "screenName": "Phân tích danh mục",
+  "fields": {
+    "totalReturn": "Tổng lợi nhuận",
+    "ytdReturn": "Lợi nhuận YTD",
+    "year1Return": "1 năm",
+    "year3Return": "3 năm",
+    "alpha": "Alpha",
+    "beta": "Beta",
+    "sharpeRatio": "Sharpe Ratio",
+    "maxDrawdown": "Max Drawdown",
+    "sector": "Ngành",
+    "allocation": "Phân bổ",
+    "value": "Giá trị",
+    "percentage": "%"
+  },
+  "messages": {
+    "performance": "Performance",
+    "allocation": "Phân bổ",
+    "risk": "Rủi ro",
+    "rebalance": "Cân bằng lại",
+    "export": "Xuất Excel",
+    "compare": "So sánh",
+    "noData": "Chưa có dữ liệu",
+    "loading": "Đang tính toán..."
+  },
+  "sections": {
+    "kpi": "Chỉ số",
+    "performanceChart": "Biểu đồ hiệu suất",
+    "allocationChart": "Biểu đồ phân bổ",
+    "holdings": "Danh sách"
+  }
+}

@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UK PATTERN: PORTFOLIO DASHBOARD (Tabbed)</title>
+  <style>
+    :root {
+      --uk-app-primary: #1973B5;
+      --uk-app-success: #007c58;
+      --uk-app-danger: #9b1c1c;
+      --uk-app-warning: #c9a227;
+      --uk-app-border: #e8e8e8;
+      --uk-app-canvas: #f5f5f5;
+      --uk-app-surface: #ffffff;
+      --uk-app-surface-sunken: #fafafa;
+      --uk-app-text: #1a1a1a;
+      --uk-app-text-muted: #666666;
+      --uk-app-radius-lg: 8px;
+      --uk-app-action-height: 30px;
+      font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: var(--uk-app-canvas); color: var(--uk-app-text); font-size: 14px; }
+
+    /* Function Bar */
+    #functions-area {
+      background: var(--uk-app-surface);
+      border-bottom: 1px solid var(--uk-app-border);
+      padding: 8px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .page-title { font-size: 16px; font-weight: 600; }
+    .button-group { display: flex; gap: 12px; }
+    .button-group button {
+      height: var(--uk-app-action-height);
+      padding: 0 16px;
+      border-radius: 5px;
+      border: none;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .button-group button.default { background: #CFCFCF; color: #545454; }
+    .button-group button.primary { background: var(--uk-app-primary); color: white; }
+
+    /* Contents */
+    #contents-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 12px;
+      background: var(--uk-app-canvas);
+      overflow: hidden;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      background: var(--uk-app-surface);
+      border: 1px solid var(--uk-app-border);
+      border-radius: var(--uk-app-radius-lg);
+      padding: 12px 16px;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .toolbar__item { display: flex; align-items: center; gap: 8px; }
+    .toolbar__label {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--uk-app-text-muted);
+    }
+    .ntsControl {
+      height: 32px;
+      border: 1px solid var(--uk-app-border);
+      border-radius: 4px;
+      background: white;
+      display: flex;
+      align-items: center;
+    }
+    .ntsControl select, .ntsControl input {
+      border: none;
+      background: transparent;
+      padding: 6px 10px;
+      font-size: 13px;
+      outline: none;
+      height: 100%;
+    }
+    .ntsControl select { cursor: pointer; }
+    .ntsControl--sm { width: 140px; }
+    .ntsControl--md { width: 180px; }
+
+    /* Summary Strip (always visible) */
+    .summary-strip {
+      background: var(--uk-app-surface);
+      border: 1px solid var(--uk-app-border);
+      border-radius: var(--uk-app-radius-lg);
+      padding: 16px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+    .summary-card {
+      position: relative;
+      padding-left: 12px;
+    }
+    .summary-card::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      border-radius: 2px;
+    }
+    .summary-card--up::before { background: var(--uk-app-success); }
+    .summary-card--down::before { background: var(--uk-app-danger); }
+    .summary-card--neutral::before { background: #ccc; }
+    .summary-card__label {
+      font-size: 10px;
+      text-transform: uppercase;
+      color: var(--uk-app-text-muted);
+      margin-bottom: 4px;
+    }
+    .summary-card__value {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .summary-card__subtitle { font-size: 11px; color: var(--uk-app-text-muted); }
+
+    /* Tab Panel */
+    .tab-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--uk-app-surface);
+      border: 1px solid var(--uk-app-border);
+      border-radius: var(--uk-app-radius-lg);
+    }
+    .tab-header {
+      display: flex;
+      border-bottom: 1px solid var(--uk-app-border);
+      padding: 0 8px;
+      background: var(--uk-app-surface-sunken);
+    }
+    .tab-item {
+      padding: 12px 20px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--uk-app-text-muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+    }
+    .tab-item:hover { color: var(--uk-app-text); }
+    .tab-item.active {
+      color: var(--uk-app-primary);
+      border-bottom-color: var(--uk-app-primary);
+      background: var(--uk-app-surface);
+    }
+
+    .tab-content {
+      flex: 1;
+      overflow: auto;
+      padding: 16px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--uk-app-surface);
+      border: 1px solid var(--uk-app-border);
+      border-radius: var(--uk-app-radius-lg);
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+    .card:last-child { margin-bottom: 0; }
+    .card__header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--uk-app-border);
+      background: var(--uk-app-surface-sunken);
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .card__body { padding: 16px; }
+
+    /* Grid layouts */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+    /* Charts */
+    .pie-chart {
+      width: 100%;
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pie-legend {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .pie-legend__item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .pie-legend__dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+    .pie-legend__value {
+      margin-left: auto;
+      font-weight: 600;
+    }
+
+    .line-chart {
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(180deg, #f0f7ff 0%, #e8f4fc 100%);
+      border-radius: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Tables */
+    .nts-t-grid {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .nts-t-grid th {
+      background: var(--uk-app-surface-sunken);
+      padding: 10px 12px;
+      text-align: left;
+      font-weight: 500;
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--uk-app-text-muted);
+      border-bottom: 1px solid var(--uk-app-border);
+    }
+    .nts-t-grid td {
+      padding: 12px;
+      border-bottom: 1px solid var(--uk-app-border);
+    }
+    .nts-t-grid tr:hover td { background: #fafafa; }
+    .cell-right { text-align: right; }
+    .positive { color: var(--uk-app-success); }
+    .negative { color: var(--uk-app-danger); }
+
+    /* Allocation Table */
+    .allocation-bar {
+      display: flex;
+      height: 24px;
+      border-radius: 4px;
+      overflow: hidden;
+      margin: 12px 0;
+    }
+    .allocation-bar__segment {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    /* Pattern Tag */
+    .pattern-tag {
+      position: fixed;
+      top: 8px;
+      right: 8px;
+      background: rgba(0,0,0,0.8);
+      color: white;
+      padding: 6px 16px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-family: monospace;
+      z-index: 1000;
+    }
+  </style>
+</head>
+<body class="uk-vue-app">
+  <div id="app">
+    <!-- Function Bar -->
+    <div id="functions-area">
+      <div class="page-title">Portfolio Overview - Growth Fund</div>
+      <div class="button-group">
+        <button class="default">Export</button>
+        <button class="default">Refresh</button>
+        <button class="primary">Rebalance</button>
+      </div>
+    </div>
+
+    <!-- Contents -->
+    <div id="contents-area">
+      <!-- Toolbar -->
+      <div class="toolbar">
+        <div class="toolbar__item">
+          <span class="toolbar__label">Portfolio:</span>
+          <div class="ntsControl ntsControl--md">
+            <select>
+              <option>Growth Fund</option>
+              <option>Balanced Fund</option>
+              <option>Income Fund</option>
+            </select>
+          </div>
+        </div>
+        <div class="toolbar__item">
+          <span class="toolbar__label">Date:</span>
+          <div class="ntsControl ntsControl--sm">
+            <input type="date" value="2025-09-26">
+          </div>
+        </div>
+        <div class="toolbar__item">
+          <span class="toolbar__label">Benchmark:</span>
+          <div class="ntsControl ntsControl--sm">
+            <select>
+              <option>VN-Index</option>
+              <option>VN30</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary Strip (always visible) -->
+      <div class="summary-strip">
+        <div class="summary-card summary-card--neutral">
+          <div class="summary-card__label">Total AUM</div>
+          <div class="summary-card__value">₫125.4B</div>
+          <div class="summary-card__subtitle">45 positions</div>
+        </div>
+        <div class="summary-card summary-card--up">
+          <div class="summary-card__label">Daily P&L</div>
+          <div class="summary-card__value positive">+₫2.1B</div>
+          <div class="summary-card__subtitle">▲ 1.7%</div>
+        </div>
+        <div class="summary-card summary-card--up">
+          <div class="summary-card__label">MTD Return</div>
+          <div class="summary-card__value positive">+3.2%</div>
+          <div class="summary-card__subtitle">▲ vs BM</div>
+        </div>
+        <div class="summary-card summary-card--up">
+          <div class="summary-card__label">YTD Return</div>
+          <div class="summary-card__value positive">+12.8%</div>
+          <div class="summary-card__subtitle">▲ vs BM</div>
+        </div>
+        <div class="summary-card summary-card--up">
+          <div class="summary-card__label">Sharpe Ratio</div>
+          <div class="summary-card__value">1.42</div>
+          <div class="summary-card__subtitle">Above threshold</div>
+        </div>
+      </div>
+
+      <!-- Tabbed Detail -->
+      <div class="tab-panel">
+        <div class="tab-header">
+          <div class="tab-item active" data-tab="overview">1. Overview</div>
+          <div class="tab-item" data-tab="holdings">2. Holdings</div>
+          <div class="tab-item" data-tab="allocation">3. Allocation</div>
+          <div class="tab-item" data-tab="performance">4. Performance</div>
+          <div class="tab-item" data-tab="rebalance">5. Rebalance</div>
+        </div>
+
+        <div class="tab-content">
+
+          <!-- TAB 1: OVERVIEW -->
+          <div id="tab-overview" class="tab-pane">
+            <div class="grid-2">
+              <!-- Asset Allocation -->
+              <div class="card">
+                <div class="card__header">Asset Allocation</div>
+                <div class="card__body">
+                  <div class="allocation-bar">
+                    <div class="allocation-bar__segment" style="width: 65%; background: #1973B5;">65%</div>
+                    <div class="allocation-bar__segment" style="width: 25%; background: #16a34a;">25%</div>
+                    <div class="allocation-bar__segment" style="width: 5%; background: #c9a227;">5%</div>
+                    <div class="allocation-bar__segment" style="width: 5%; background: #6b7280;">5%</div>
+                  </div>
+                  <div class="pie-legend">
+                    <div class="pie-legend__item">
+                      <span class="pie-legend__dot" style="background: #1973B5"></span>
+                      <span>Equity</span>
+                      <span class="pie-legend__value">65%</span>
+                    </div>
+                    <div class="pie-legend__item">
+                      <span class="pie-legend__dot" style="background: #16a34a"></span>
+                      <span>Fixed Income</span>
+                      <span class="pie-legend__value">25%</span>
+                    </div>
+                    <div class="pie-legend__item">
+                      <span class="pie-legend__dot" style="background: #c9a227"></span>
+                      <span>Cash</span>
+                      <span class="pie-legend__value">5%</span>
+                    </div>
+                    <div class="pie-legend__item">
+                      <span class="pie-legend__dot" style="background: #6b7280"></span>
+                      <span>Alternatives</span>
+                      <span class="pie-legend__value">5%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Performance Chart -->
+              <div class="card">
+                <div class="card__header">Performance vs Benchmark</div>
+                <div class="card__body">
+                  <div class="line-chart">
+                    <svg viewBox="0 0 400 180" width="100%" height="100%">
+                      <defs>
+                        <linearGradient id="portfolioGradient" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#1973B5" stop-opacity="0.3"/>
+                          <stop offset="100%" stop-color="#1973B5" stop-opacity="0"/>
+                        </linearGradient>
+                      </defs>
+                      <polyline points="0,140 50,130 100,115 150,100 200,80 250,65 300,50 350,40 400,25"
+                        fill="none" stroke="#999" stroke-width="2" stroke-dasharray="5,5"/>
+                      <polygon points="0,140 50,120 100,100 150,85 200,60 250,50 300,35 350,25 400,10 400,180 0,180"
+                        fill="url(#portfolioGradient)"/>
+                      <polyline points="0,140 50,120 100,100 150,85 200,60 250,50 300,35 350,25 400,10"
+                        fill="none" stroke="#1973B5" stroke-width="2.5"/>
+                    </svg>
+                    <div style="position: absolute; top: 8px; right: 8px; display: flex; gap: 12px; font-size: 11px;">
+                      <span style="color: #1973B5;">━━ Portfolio</span>
+                      <span style="color: #999;">- - Benchmark</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Top Holdings -->
+            <div class="card">
+              <div class="card__header">
+                <span>Top Holdings</span>
+                <button style="background: none; border: none; color: var(--uk-app-primary); font-size: 12px; cursor: pointer;">View All →</button>
+              </div>
+              <table class="nts-t-grid">
+                <thead>
+                  <tr>
+                    <th>Symbol</th>
+                    <th>Name</th>
+                    <th class="cell-right">Shares</th>
+                    <th class="cell-right">Market Value</th>
+                    <th class="cell-right">Weight</th>
+                    <th class="cell-right">Day %</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>FPT</strong></td>
+                    <td>FPT Corporation</td>
+                    <td class="cell-right">50,000</td>
+                    <td class="cell-right">₫8.5B</td>
+                    <td class="cell-right">6.8%</td>
+                    <td class="cell-right positive">+1.2%</td>
+                  </tr>
+                  <tr>
+                    <td><strong>VCB</strong></td>
+                    <td>Vietcombank</td>
+                    <td class="cell-right">25,000</td>
+                    <td class="cell-right">₫7.2B</td>
+                    <td class="cell-right">5.7%</td>
+                    <td class="cell-right positive">+0.8%</td>
+                  </tr>
+                  <tr>
+                    <td><strong>VHM</strong></td>
+                    <td>Vinhomes JSC</td>
+                    <td class="cell-right">40,000</td>
+                    <td class="cell-right">₫5.8B</td>
+                    <td class="cell-right">4.6%</td>
+                    <td class="cell-right negative">-0.3%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- TAB 2: HOLDINGS -->
+          <div id="tab-holdings" class="tab-pane" style="display: none;">
+            <div class="card">
+              <div class="card__header">
+                <span>All Holdings (45 positions)</span>
+                <button style="background: #CFCFCF; border: none; padding: 6px 12px; border-radius: 4px; font-size: 12px; cursor: pointer;">Export CSV</button>
+              </div>
+              <table class="nts-t-grid">
+                <thead>
+                  <tr>
+                    <th>Symbol</th>
+                    <th>Name</th>
+                    <th class="cell-right">Shares</th>
+                    <th class="cell-right">Avg Cost</th>
+                    <th class="cell-right">Mkt Price</th>
+                    <th class="cell-right">Mkt Value</th>
+                    <th class="cell-right">Weight</th>
+                    <th class="cell-right">Unreal P/L</th>
+                    <th class="cell-right">Day %</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>FPT</strong></td>
+                    <td>FPT Corporation</td>
+                    <td class="cell-right">50,000</td>
+                    <td class="cell-right">₫125,000</td>
+                    <td class="cell-right">₫170,000</td>
+                    <td class="cell-right">₫8.5B</td>
+                    <td class="cell-right">6.8%</td>
+                    <td class="cell-right positive">+36.0%</td>
+                    <td class="cell-right positive">+1.2%</td>
+                  </tr>
+                  <tr>
+                    <td><strong>VCB</strong></td>
+                    <td>Vietcombank</td>
+                    <td class="cell-right">25,000</td>
+                    <td class="cell-right">₫180,000</td>
+                    <td class="cell-right">₫287,500</td>
+                    <td class="cell-right">₫7.2B</td>
+                    <td class="cell-right">5.7%</td>
+                    <td class="cell-right positive">+59.7%</td>
+                    <td class="cell-right positive">+0.8%</td>
+                  </tr>
+                  <tr>
+                    <td><strong>VHM</strong></td>
+                    <td>Vinhomes JSC</td>
+                    <td class="cell-right">40,000</td>
+                    <td class="cell-right">₫95,000</td>
+                    <td class="cell-right">₫145,000</td>
+                    <td class="cell-right">₫5.8B</td>
+                    <td class="cell-right">4.6%</td>
+                    <td class="cell-right positive">+52.6%</td>
+                    <td class="cell-right negative">-0.3%</td>
+                  </tr>
+                  <tr>
+                    <td><strong>VN30</strong></td>
+                    <td>VN30 ETF</td>
+                    <td class="cell-right">100,000</td>
+                    <td class="cell-right">₫85,000</td>
+                    <td class="cell-right">₫52,000</td>
+                    <td class="cell-right">₫5.2B</td>
+                    <td class="cell-right">4.1%</td>
+                    <td class="cell-right negative">-38.8%</td>
+                    <td class="cell-right positive">+0.5%</td>
+                  </tr>
+                  <tr>
+                    <td><strong>BIDV</strong></td>
+                    <td>BIDV Bank</td>
+                    <td class="cell-right">30,000</td>
+                    <td class="cell-right">₫120,000</td>
+                    <td class="cell-right">₫160,000</td>
+                    <td class="cell-right">₫4.8B</td>
+                    <td class="cell-right">3.8%</td>
+                    <td class="cell-right positive">+33.3%</td>
+                    <td class="cell-right positive">+0.2%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- TAB 3: ALLOCATION -->
+          <div id="tab-allocation" class="tab-pane" style="display: none;">
+            <div class="grid-2">
+              <div class="card">
+                <div class="card__header">Target vs Actual Allocation</div>
+                <table class="nts-t-grid">
+                  <thead>
+                    <tr>
+                      <th>Asset Class</th>
+                      <th class="cell-right">Target</th>
+                      <th class="cell-right">Actual</th>
+                      <th class="cell-right">Diff</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Equity</td>
+                      <td class="cell-right">60.0%</td>
+                      <td class="cell-right">65.0%</td>
+                      <td class="cell-right" style="color: var(--uk-app-danger);">+5.0%</td>
+                      <td><span style="color: var(--uk-app-warning);">⚠️ Overweight</span></td>
+                    </tr>
+                    <tr>
+                      <td>Fixed Income</td>
+                      <td class="cell-right">30.0%</td>
+                      <td class="cell-right">25.0%</td>
+                      <td class="cell-right" style="color: var(--uk-app-danger);">-5.0%</td>
+                      <td><span style="color: var(--uk-app-warning);">⚠️ Underweight</span></td>
+                    </tr>
+                    <tr>
+                      <td>Cash</td>
+                      <td class="cell-right">5.0%</td>
+                      <td class="cell-right">5.0%</td>
+                      <td class="cell-right">0.0%</td>
+                      <td><span style="color: var(--uk-app-success);">✓ On Target</span></td>
+                    </tr>
+                    <tr>
+                      <td>Alternatives</td>
+                      <td class="cell-right">5.0%</td>
+                      <td class="cell-right">5.0%</td>
+                      <td class="cell-right">0.0%</td>
+                      <td><span style="color: var(--uk-app-success);">✓ On Target</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="card">
+                <div class="card__header">Drift Analysis</div>
+                <div class="card__body">
+                  <div style="margin-bottom: 16px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                      <span style="font-size: 12px;">Equity</span>
+                      <span style="font-size: 12px;">65% / 60%</span>
+                    </div>
+                    <div style="display: flex; height: 20px; border-radius: 4px; overflow: hidden; background: #eee;">
+                      <div style="width: 65%; background: var(--uk-app-primary);"></div>
+                      <div style="width: 5%; background: var(--uk-app-success); border-left: 2px dashed var(--uk-app-text);"></div>
+                    </div>
+                  </div>
+                  <div style="margin-bottom: 16px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                      <span style="font-size: 12px;">Fixed Income</span>
+                      <span style="font-size: 12px;">25% / 30%</span>
+                    </div>
+                    <div style="display: flex; height: 20px; border-radius: 4px; overflow: hidden; background: #eee;">
+                      <div style="width: 25%; background: var(--uk-app-primary);"></div>
+                      <div style="width: 5%; background: var(--uk-app-danger); border-left: 2px dashed var(--uk-app-text);"></div>
+                    </div>
+                  </div>
+                  <div style="margin-bottom: 16px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                      <span style="font-size: 12px;">Cash</span>
+                      <span style="font-size: 12px;">5% / 5%</span>
+                    </div>
+                    <div style="display: flex; height: 20px; border-radius: 4px; overflow: hidden; background: #eee;">
+                      <div style="width: 5%; background: var(--uk-app-primary);"></div>
+                      <div style="width: 0%; border-left: 2px dashed var(--uk-app-text);"></div>
+                    </div>
+                  </div>
+                  <div style="padding: 12px; background: var(--uk-app-surface-sunken); border-radius: 6px; text-align: center;">
+                    <div style="font-size: 11px; color: var(--uk-app-text-muted); text-transform: uppercase;">Max Drift</div>
+                    <div style="font-size: 24px; font-weight: 700; color: var(--uk-app-warning);">5.0%</div>
+                    <div style="font-size: 11px; color: var(--uk-app-warning);">⚠️ Rebalancing recommended</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: PERFORMANCE -->
+          <div id="tab-performance" class="tab-pane" style="display: none;">
+            <div class="card">
+              <div class="card__header">
+                <span>Returns Matrix</span>
+                <div style="display: flex; gap: 8px;">
+                  <button style="background: var(--uk-app-primary); color: white; padding: 6px 12px; border: none; border-radius: 4px; font-size: 12px;">1Y</button>
+                  <button style="background: #CFCFCF; padding: 6px 12px; border: none; border-radius: 4px; font-size: 12px;">YTD</button>
+                  <button style="background: #CFCFCF; padding: 6px 12px; border: none; border-radius: 4px; font-size: 12px;">3Y</button>
+                </div>
+              </div>
+              <table class="nts-t-grid">
+                <thead>
+                  <tr>
+                    <th>Period</th>
+                    <th class="cell-right">Portfolio</th>
+                    <th class="cell-right">Benchmark</th>
+                    <th class="cell-right">Alpha</th>
+                    <th class="cell-right">Rank</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1 Month</td>
+                    <td class="cell-right positive">+2.1%</td>
+                    <td class="cell-right">+1.5%</td>
+                    <td class="cell-right positive">+0.6%</td>
+                    <td class="cell-right">45th (Top 55%)</td>
+                  </tr>
+                  <tr>
+                    <td>3 Months</td>
+                    <td class="cell-right positive">+5.8%</td>
+                    <td class="cell-right">+4.2%</td>
+                    <td class="cell-right positive">+1.6%</td>
+                    <td class="cell-right">32nd (Top 68%)</td>
+                  </tr>
+                  <tr>
+                    <td>6 Months</td>
+                    <td class="cell-right positive">+12.3%</td>
+                    <td class="cell-right">+9.1%</td>
+                    <td class="cell-right positive">+3.2%</td>
+                    <td class="cell-right">28th (Top 72%)</td>
+                  </tr>
+                  <tr style="background: #e8f4fc;">
+                    <td><strong>YTD</strong></td>
+                    <td class="cell-right positive"><strong>+12.8%</strong></td>
+                    <td class="cell-right"><strong>+9.6%</strong></td>
+                    <td class="cell-right positive"><strong>+3.2%</strong></td>
+                    <td class="cell-right"><strong>22nd (Top 78%)</strong></td>
+                  </tr>
+                  <tr>
+                    <td>1 Year</td>
+                    <td class="cell-right positive">+18.5%</td>
+                    <td class="cell-right">+14.2%</td>
+                    <td class="cell-right positive">+4.3%</td>
+                    <td class="cell-right">18th (Top 82%)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- TAB 5: REBALANCE -->
+          <div id="tab-rebalance" class="tab-pane" style="display: none;">
+            <div class="card">
+              <div class="card__header">
+                <span>Proposed Rebalancing Trades</span>
+                <button class="primary" style="background: var(--uk-app-primary); color: white; padding: 6px 16px; border: none; border-radius: 4px; font-size: 12px; cursor: pointer;">Run Rebalance</button>
+              </div>
+              <table class="nts-t-grid">
+                <thead>
+                  <tr>
+                    <th>Action</th>
+                    <th>Symbol</th>
+                    <th>Name</th>
+                    <th class="cell-right">Shares</th>
+                    <th class="cell-right">Amount</th>
+                    <th>From/To</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span style="color: var(--uk-app-danger); font-weight: 600;">SELL</span></td>
+                    <td><strong>FPT</strong></td>
+                    <td>FPT Corporation</td>
+                    <td class="cell-right">-5,000</td>
+                    <td class="cell-right negative">-₫850M</td>
+                    <td>Brokerage → Cash</td>
+                  </tr>
+                  <tr>
+                    <td><span style="color: var(--uk-app-danger); font-weight: 600;">SELL</span></td>
+                    <td><strong>VCB</strong></td>
+                    <td>Vietcombank</td>
+                    <td class="cell-right">-3,000</td>
+                    <td class="cell-right negative">-₫540M</td>
+                    <td>Brokerage → Cash</td>
+                  </tr>
+                  <tr>
+                    <td><span style="color: var(--uk-app-success); font-weight: 600;">BUY</span></td>
+                    <td><strong>BND</strong></td>
+                    <td>VN30 Bond ETF</td>
+                    <td class="cell-right">+50,000</td>
+                    <td class="cell-right positive">+₫1.05B</td>
+                    <td>Cash → Fixed Income</td>
+                  </tr>
+                  <tr>
+                    <td><span style="color: var(--uk-app-success); font-weight: 600;">BUY</span></td>
+                    <td><strong>VCB</strong></td>
+                    <td>VietinBank Bond</td>
+                    <td class="cell-right">+10,000</td>
+                    <td class="cell-right positive">+₫340M</td>
+                    <td>Cash → Fixed Income</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div style="padding: 16px; background: var(--uk-app-surface-sunken); border-top: 1px solid var(--uk-app-border);">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <div>
+                    <span style="font-size: 12px; color: var(--uk-app-text-muted);">Total Trades: <strong>4</strong></span>
+                    <span style="margin-left: 16px; font-size: 12px; color: var(--uk-app-text-muted);">Est. Fees: <strong>₫2.5M</strong></span>
+                  </div>
+                  <div style="font-size: 14px;">
+                    <span style="color: var(--uk-app-text-muted);">Net Cash Flow: </span>
+                    <span style="font-weight: 600;">₫0</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll('.tab-item').forEach(item => {
+      item.addEventListener('click', function() {
+        const tab = this.dataset.tab;
+        document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+        this.classList.add('active');
+        document.querySelectorAll('.tab-pane').forEach(p => p.style.display = 'none');
+        document.getElementById('tab-' + tab).style.display = 'block';
+      });
+    });
+  </script>
+
+  <div class="pattern-tag">FN: PORTFOLIO DASHBOARD (Tabbed)</div>
+</body>
+</html>

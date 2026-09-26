@@ -1,0 +1,36 @@
+{
+  "screenId": "APA-002",
+  "screenName": "Phải trả & Lịch đến hạn",
+  "fields": {
+    "asOf": "Ngày snapshot",
+    "TongPhaiTra": "Tổng phải trả",
+    "DPO": "DPO",
+    "TietKiemCKSom": "Tiết kiệm CK sớm",
+    "DenHan7Ngay": "Đến hạn 7 ngày",
+    "NhaCungCap": "Nhà cung cấp",
+    "HopDong": "Hợp đồng",
+    "HanThanhToan": "Hạn thanh toán",
+    "SoTien": "Số tiền",
+    "ChietKhau": "% CK sớm"
+  },
+  "messages": {
+    "exportSchedule": "Xuất lịch TT",
+    "addToCF02": "Đưa vào CF-02",
+    "loading": "Đang tải...",
+    "error": "Đã xảy ra lỗi"
+  },
+  "sections": {
+    "weeklySchedule": "Lịch thanh toán tuần này",
+    "dpo24m": "DPO 24 tháng",
+    "chart": "Biểu đồ"
+  },
+  "ENUM": {
+    "BUCKET": {
+      "CURRENT": "Trong hạn",
+      "PD1_30": "1–30",
+      "PD31_60": "31–60",
+      "PD61_90": "61–90",
+      "PD90P": ">90"
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "screenId": "ACC-001",
+  "screenName": "Accounts",
+  "fields": {
+    "availableBalance": "Available Balance",
+    "pendingBalance": "Pending Balance",
+    "totalBalance": "Total",
+    "amount": "Amount",
+    "date": "Date",
+    "type": "Type",
+    "status": "Status"
+  },
+  "messages": {
+    "deposit": "Deposit",
+    "withdraw": "Withdraw",
+    "transactionHistory": "Transaction History",
+    "noTransactions": "No transactions yet",
+    "loading": "Loading...",
+    "error": "An error occurred"
+  },
+  "sections": {
+    "balance": "Balance",
+    "history": "History"
+  },
+  "ENUM": {
+    "TRANSACTION_TYPE": {
+      "DEPOSIT": "Deposit",
+      "WITHDRAW": "Withdraw",
+      "TRADE": "Trade",
+      "DIVIDEND": "Dividend",
+      "FEE": "Fee"
+    },
+    "TRANSACTION_STATUS": {
+      "PENDING": "Pending",
+      "COMPLETED": "Completed",
+      "FAILED": "Failed",
+      "CANCELLED": "Cancelled"
+    }
+  }
+}

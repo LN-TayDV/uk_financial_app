@@ -1,0 +1,26 @@
+{
+  "screenId": "CAS-003",
+  "screenName": "Báo cáo Lưu chuyển Tiền tệ",
+  "fields": {
+    "period": "Kỳ báo cáo",
+    "method": "Phương pháp",
+    "cashFromOperations": "Tiền từ hoạt động KD",
+    "cashFromInvesting": "Tiền từ hoạt động đầu tư",
+    "cashFromFinancing": "Tiền từ hoạt động tài chính",
+    "netCashFlow": "Lưu chuyển tiền thuần",
+    "openingCash": "Tiền đầu năm",
+    "closingCash": "Tiền cuối năm"
+  },
+  "messages": {
+    "createReport": "Tạo báo cáo",
+    "exportPdf": "Xuất PDF",
+    "reconcile": "Đối chiếu",
+    "viewRange5Y": "RANGE 5 năm",
+    "viewFiling": "2 cột (Filing)"
+  },
+  "SECTIONS": {
+    "OPERATING": "I. Lưu chuyển tiền tệ từ hoạt động kinh doanh",
+    "INVESTING": "II. Lưu chuyển tiền tệ từ hoạt động đầu tư",
+    "FINANCING": "III. Lưu chuyển tiền tệ từ hoạt động tài chính"
+  }
+}

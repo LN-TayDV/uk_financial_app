@@ -1,0 +1,21 @@
+{
+  "screenId": "CAS-001",
+  "screenName": "Bảng điều khiển Dòng tiền",
+  "fields": {
+    "account": "Tài khoản",
+    "balance": "Số dư",
+    "quickRatio": "Hệ số thanh toán nhanh",
+    "cashRatio": "Hệ số tiền mặt",
+    "date": "Ngày",
+    "description": "Nội dung",
+    "inflow": "Thu",
+    "outflow": "Chi",
+    "runningBalance": "Số dư"
+  },
+  "messages": {
+    "refresh": "Làm mới",
+    "export": "Xuất Excel",
+    "addAccount": "Thêm",
+    "loading": "Đang tải..."
+  }
+}

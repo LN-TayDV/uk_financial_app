@@ -1,0 +1,49 @@
+{
+  "screenId": "TAX-002",
+  "screenName": "Tax Report",
+  "fields": {
+    "taxYear": "Tax Year",
+    "totalIncome": "Total Income",
+    "shortTermGains": "Short-term Gains",
+    "longTermGains": "Long-term Gains",
+    "totalGains": "Total Gains",
+    "totalLosses": "Total Losses",
+    "netGainLoss": "Net Gain/Loss",
+    "totalDividends": "Total Dividends",
+    "taxLiability": "Tax Liability",
+    "paidTax": "Tax Paid",
+    "outstandingTax": "Outstanding Tax",
+    "capitalGain": "Capital Gain",
+    "holdingPeriod": "Holding Period",
+    "costBasis": "Cost Basis",
+    "proceeds": "Proceeds"
+  },
+  "messages": {
+    "exportPdf": "Export PDF",
+    "exportExcel": "Export Excel",
+    "generate": "Generate Report",
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "noData": "No data"
+  },
+  "sections": {
+    "summary": "Summary",
+    "incomeSummary": "Income Summary",
+    "taxLots": "Tax Lots Detail",
+    "dividends": "Dividends"
+  },
+  "ENUM": {
+    "TAX_STATUS": {
+      "OPEN": "Open",
+      "SOLD": "Sold",
+      "WASH_SALE": "Wash Sale",
+      "EXEMPT": "Exempt"
+    },
+    "REPORT_STATUS": {
+      "DRAFT": "Draft",
+      "CALCULATED": "Calculated",
+      "SUBMITTED": "Submitted",
+      "APPROVED": "Approved"
+    }
+  }
+}

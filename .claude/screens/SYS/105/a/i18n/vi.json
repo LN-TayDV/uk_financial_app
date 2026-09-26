@@ -1,0 +1,27 @@
+{
+  "screenId": "SYS-105",
+  "screenName": "SYS-105 — Kỳ phân tích & báo cáo",
+  "fields": {
+    "KyHienTai": "Kỳ đang xem",
+    "TrangThaiDuLieuKy": "Trạng thái DL",
+    "HanNopBCTCNam": "Nhắc lịch nộp"
+  },
+  "messages": {
+    "loading": "Đang tải...",
+    "error": "Đã xảy ra lỗi",
+    "noData": "Không có dữ liệu",
+    "save": "Lưu",
+    "cancel": "Hủy",
+    "delete": "Xóa",
+    "edit": "Sửa",
+    "add": "Thêm",
+    "export": "Xuất Excel",
+    "refresh": "Làm mới",
+    "search": "Tìm kiếm",
+    "filter": "Lọc",
+    "confirm": "Xác nhận",
+    "success": "Thành công",
+    "required": "Bắt buộc",
+    "invalid": "Không hợp lệ"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "screenId": "APA-001",
+  "screenName": "Phải thu & Tuổi nợ",
+  "fields": {
+    "asOf": "Ngày snapshot",
+    "TongPhaiThu": "Tổng phải thu",
+    "TyLeNoXau": "Tỷ lệ quá hạn",
+    "DSO": "DSO",
+    "DPD": "DPD",
+    "Bucket": "Bucket",
+    "PhanTramHanMuc": "% hạn mức",
+    "KhachHang": "Khách hàng",
+    "HopDong": "Hợp đồng",
+    "NgayPhatHanh": "Ngày phát hành",
+    "HanThanhToan": "Hạn thanh toán",
+    "ConNo": "Còn nợ"
+  },
+  "messages": {
+    "exportExcel": "Xuất Excel",
+    "filterOverdue": "Lọc quá hạn",
+    "loading": "Đang tải...",
+    "error": "Đã xảy ra lỗi"
+  },
+  "sections": {
+    "agingGrid": "Aging theo khách hàng",
+    "dso24m": "DSO 24 tháng",
+    "chart": "Biểu đồ"
+  },
+  "ENUM": {
+    "BUCKET": {
+      "CURRENT": "Trong hạn",
+      "PD1_30": "1–30",
+      "PD31_60": "31–60",
+      "PD61_90": "61–90",
+      "PD90P": ">90"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "screenId": "ORD-001",
+  "screenName": "Danh sách lệnh",
+  "fields": {
+    "orderId": "ID",
+    "createdAt": "Ngày",
+    "symbol": "Mã",
+    "type": "Loại",
+    "quantity": "Số lượng",
+    "price": "Giá",
+    "totalAmount": "Tổng",
+    "status": "Trạng thái"
+  },
+  "messages": {
+    "newOrder": "Lệnh mới",
+    "buy": "Mua",
+    "sell": "Bán",
+    "cancel": "Hủy",
+    "cancelOrder": "Hủy lệnh",
+    "search": "Tìm kiếm",
+    "noOrders": "Chưa có lệnh nào",
+    "loading": "Đang tải...",
+    "error": "Đã xảy ra lỗi khi tải lệnh",
+    "confirmCancel": "Bạn có chắc muốn hủy lệnh này?"
+  },
+  "sections": {
+    "filters": "Bộ lọc",
+    "orderList": "Danh sách lệnh"
+  },
+  "ENUM": {
+    "ORDER_TYPE": {
+      "BUY": "Mua",
+      "SELL": "Bán"
+    },
+    "ORDER_STATUS": {
+      "PENDING": "Chờ khớp",
+      "PARTIAL": "Khớp một phần",
+      "FILLED": "Đã khớp",
+      "CANCELLED": "Đã hủy",
+      "REJECTED": "Từ chối"
+    },
+    "ORDER_TYPE_ENUM": {
+      "MARKET": "Thị trường",
+      "LIMIT": "Giới hạn",
+      "STOP": "Dừng"
+    }
+  }
+}

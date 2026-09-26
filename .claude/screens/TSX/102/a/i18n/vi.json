@@ -1,0 +1,29 @@
+{
+  "screenId": "TSX-102",
+  "screenName": "TSX-102 — Period spine & horizon hệ thống",
+  "fields": {
+    "MaxHistoryMonths": "Max tháng",
+    "MaxHistoryYears": "Max năm",
+    "FiscalYearStartMonth": "Tháng NT",
+    "AllowFutureActual": "Future actual",
+    "ShowUncertified": "Hiện nháp"
+  },
+  "messages": {
+    "loading": "Đang tải...",
+    "error": "Đã xảy ra lỗi",
+    "noData": "Không có dữ liệu",
+    "save": "Lưu",
+    "cancel": "Hủy",
+    "delete": "Xóa",
+    "edit": "Sửa",
+    "add": "Thêm",
+    "export": "Xuất Excel",
+    "refresh": "Làm mới",
+    "search": "Tìm kiếm",
+    "filter": "Lọc",
+    "confirm": "Xác nhận",
+    "success": "Thành công",
+    "required": "Bắt buộc",
+    "invalid": "Không hợp lệ"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "screenId": "ORD-002",
+  "screenName": "Chi tiết lệnh",
+  "fields": {
+    "orderId": "Mã lệnh",
+    "orderNumber": "Số lệnh",
+    "status": "Trạng thái",
+    "side": "Loại",
+    "orderType": "Order Type",
+    "symbol": "Mã CK",
+    "quantity": "Số lượng",
+    "filledQuantity": "Đã khớp",
+    "remainingQuantity": "Còn lại",
+    "price": "Giá",
+    "totalAmount": "Tổng",
+    "filledAmount": "Đã khớp",
+    "fee": "Phí",
+    "createdAt": "Thời gian",
+    "fills": "Fills",
+    "portfolio": "Danh mục"
+  },
+  "messages": {
+    "back": "Quay lại",
+    "cancelOrder": "Hủy lệnh",
+    "newOrder": "Lệnh mới",
+    "createOrder": "Tạo lệnh",
+    "submit": "Đặt lệnh",
+    "close": "Đóng",
+    "loading": "Đang tải...",
+    "error": "Đã xảy ra lỗi",
+    "success": "Thành công",
+    "confirmCancel": "Bạn có chắc muốn hủy lệnh này?",
+    "orderNotFound": "Không tìm thấy lệnh"
+  },
+  "sections": {
+    "orderStatus": "Trạng thái lệnh",
+    "orderDetails": "Chi tiết lệnh",
+    "security": "Chứng khoán",
+    "fills": "Lịch sử fill",
+    "summary": "Tổng kết"
+  },
+  "tabs": {
+    "details": "Chi tiết",
+    "fills": "Fills"
+  },
+  "ENUM": {
+    "ORDER_SIDE": {
+      "BUY": "Mua",
+      "SELL": "Bán"
+    },
+    "ORDER_TYPE": {
+      "MARKET": "Thị trường",
+      "LIMIT": "Giới hạn"
+    },
+    "ORDER_STATUS": {
+      "PENDING": "Chờ khớp",
+      "PARTIAL": "Khớp một phần",
+      "FILLED": "Đã khớp",
+      "CANCELLED": "Đã hủy",
+      "REJECTED": "Từ chối",
+      "EXPIRED": "Hết hạn"
+    }
+  }
+}
