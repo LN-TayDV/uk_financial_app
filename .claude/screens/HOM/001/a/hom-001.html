@@ -5,8 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title data-i18n="HOM001_1">HOM001 — Trung tâm Ra quyết định Tài chính</title>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <!-- ECharts — cash trend chart (npm ^5.6.0, same lib as NtsChart.vue) → CDN with fallback -->
-  <script src="https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js" onerror="window.__echartsFallback=true;"></script>
+  <!-- ECharts will be lazy-loaded via _loadEcharts() (mirrors load-echarts.ts pattern) -->
   <style>
     /*
      * HOM001 — Trung tâm Ra quyết định Tài chính
@@ -1352,8 +1351,8 @@
         placeholder.setAttribute('role', 'img');
         placeholder.setAttribute('aria-label', i18n.getText('HOM001_60'));
 
-        this._renderChartECharts(vm.cashTrend, vm.cashShortfall, placeholder);
-        // ECharts renders directly on placeholder container
+        this._renderChart(vm.cashTrend, vm.cashShortfall, placeholder);
+        // ECharts (or SVG fallback) renders directly on placeholder container
         body.appendChild(placeholder);
 
         card.appendChild(header);
@@ -1364,17 +1363,71 @@
       _renderChart(cashTrend, cashShortfall, container) {
         // Domain: CashTrendVO → analytical result → chart visualization
         // Primary: ECharts (npm ^5.6.0) — same lib as NtsChart.vue
-        // Fallback: native SVG (always works in wireframe)
+        // Lazy-loaded via dynamic script injection (mirrors load-echarts.ts)
+        // Fallback: native SVG (always works if ECharts CDN unavailable)
         
-        if (typeof echarts !== 'undefined' && !window.__echartsFallback) {
-            this._renderChartECharts(cashTrend, cashShortfall, container);
-        } else {
+        this._loadEcharts().then(function(echartsLib) {
+            this._renderChartECharts(cashTrend, cashShortfall, container, echartsLib);
+        }.bind(this)).catch(function(err) {
+            console.warn('[HOM001] ECharts unavailable, using SVG:', err.message);
             this._renderChartSVG(cashTrend, cashShortfall, container);
-        }
+        }.bind(this));
       },
 
-      _renderChartECharts(cashTrend, cashShortfall, container) {
+      _loadEcharts() {
+        // Mirrors load-echarts.ts: dynamic script injection with promise caching
+        return new Promise(function(resolve, reject) {
+            if (typeof echarts !== 'undefined' && echarts.init) {
+                resolve(echarts);
+                return;
+            }
+            var scriptId = 'echarts-vendor';
+            if (document.getElementById(scriptId)) {
+                var pollCount = 0;
+                var pollInterval = setInterval(function() {
+                    pollCount++;
+                    if (typeof echarts !== 'undefined' && echarts.init) {
+                        clearInterval(pollInterval);
+                        resolve(echarts);
+                    } else if (pollCount > 100) {
+                        clearInterval(pollInterval);
+                        reject(new Error('ECharts script timed out'));
+                    }
+                }, 300);
+                return;
+            }
+            var script = document.createElement('script');
+            script.id = scriptId;
+            script.src = 'https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js';
+            script.onload = function() {
+                if (typeof echarts !== 'undefined' && echarts.init) {
+                    resolve(echarts);
+                } else {
+                    reject(new Error('ECharts loaded but init not found'));
+                }
+            };
+            script.onerror = function() {
+                var altScript = document.createElement('script');
+                altScript.src = 'https://unpkg.com/echarts@5.6.0/dist/echarts.min.js';
+                altScript.onload = function() {
+                    if (typeof echarts !== 'undefined' && echarts.init) {
+                        resolve(echarts);
+                    } else {
+                        reject(new Error('ECharts alt CDN failed'));
+                    }
+                };
+                altScript.onerror = function() {
+                    reject(new Error('ECharts CDN unavailable'));
+                };
+                document.head.appendChild(altScript);
+            };
+            document.head.appendChild(script);
+        }.bind(this));
+      },
+
+      _renderChartECharts(cashTrend, cashShortfall, container, echartsLib) {
         // ECharts implementation — domain consistent with CashTrendVO
+        // Uses echartsLib (passed from _loadEcharts) instead of global echarts
         var portfolioData = cashTrend.portfolio.map(function(p) { return { name: p.period, value: p.value }; });
         var benchmarkData = cashTrend.benchmark.map(function(b) { return { name: b.period, value: b.value }; });
         var breachDate = cashShortfall ? cashShortfall.breachDate : null;
@@ -1452,9 +1505,9 @@
         }
 
         try {
-            var chartInstance = echarts.getInstanceByDom(container);
+            var chartInstance = echartsLib.getInstanceByDom(container);
             if (!chartInstance) {
-                chartInstance = echarts.init(container, undefined, { renderer: 'svg' });
+                chartInstance = echartsLib.init(container, undefined, { renderer: 'svg' });
             }
             chartInstance.setOption(option);
             container.setAttribute('tabindex', '0');
