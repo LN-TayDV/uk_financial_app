@@ -3,114 +3,640 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HOM-001 — HOM-001 — Trung tâm Ra quyết định Tài chính</title>
+  <title>HOM-001 — Trung tâm Ra quyết định Tài chính</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --primary: #2563eb;
+      --primary-dark: #1d4ed8;
       --success: #16a34a;
+      --success-bg: #dcfce7;
       --danger: #dc2626;
+      --danger-bg: #fee2e2;
       --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --info: #3b82f6;
+      --info-bg: #dbeafe;
       --bg: #f8fafc;
       --card-bg: #ffffff;
       --border: #e2e8f0;
       --text: #1e293b;
       --text-light: #64748b;
+      --radius-lg: 10px;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
     .container { max-width: 1400px; margin: 0 auto; padding: 24px; }
-    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
-    .header__title { font-size: 22px; font-weight: 700; }
-    .header__meta { font-size: 13px; color: var(--text-light); margin-top: 4px; }
-    .btn { padding: 10px 20px; border-radius: 8px; font-weight: 500; cursor: pointer; border: none; font-size: 14px; transition: all 0.2s; }
-    .btn--primary { background: var(--primary); color: white; }
-    .btn--primary:hover { opacity: 0.9; }
-    .btn--outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
-    .kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
-    .kpi-card { background: var(--card-bg); border-radius: 10px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
-    .kpi-card__label { font-size: 13px; color: var(--text-light); margin-bottom: 4px; }
-    .kpi-card__value { font-size: 22px; font-weight: 700; }
-    .kpi-card__change { font-size: 12px; margin-top: 4px; }
-    .kpi-card__change--up { color: var(--success); }
-    .kpi-card__change--down { color: var(--danger); }
-    .filters { display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
-    .filter-control { display: flex; flex-direction: column; gap: 4px; }
-    .filter-control label { font-size: 12px; color: var(--text-light); font-weight: 500; }
-    .filter-control input, .filter-control select { padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; min-width: 140px; }
-    .wire-block { background: var(--card-bg); border-radius: 10px; padding: 20px; margin-bottom: 24px; border: 1px solid var(--border); }
-    .wire-block__label { font-size: 11px; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; }
-    .wire-block__content { font-family: 'Courier New', monospace; font-size: 13px; line-height: 1.6; white-space: pre-wrap; color: var(--text); background: #f8fafc; padding: 16px; border-radius: 6px; border: 1px dashed var(--border); overflow-x: auto; }
-    .wire-block__content mark { background: #fef9c3; padding: 0 4px; border-radius: 3px; }
-    .placeholder { background: var(--card-bg); border-radius: 10px; padding: 48px; text-align: center; color: var(--text-light); border: 2px dashed var(--border); margin-bottom: 24px; }
-    .placeholder__icon { font-size: 32px; margin-bottom: 8px; }
-    .placeholder__title { font-size: 16px; font-weight: 600; margin-bottom: 4px; color: var(--text); }
-    .placeholder__desc { font-size: 13px; }
-    .status { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; padding: 4px 12px; border-radius: 20px; }
-    .status--draft { background: #fef3c7; color: #92400e; }
-    .status--ready { background: #dcfce7; color: #166534; }
+
+    /* ===== HEADER ===== */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .header__left { display: flex; align-items: center; gap: 16px; }
+    .header__logo { font-size: 20px; font-weight: 700; color: var(--primary); }
+    .header__title { font-size: 18px; font-weight: 600; color: var(--text); }
+    .header__meta { font-size: 13px; color: var(--text-light); margin-top: 2px; }
+    .header__right { display: flex; align-items: center; gap: 16px; }
+    .period-select { padding: 6px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; background: white; cursor: pointer; }
+    .cert-badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 16px; font-size: 12px; font-weight: 500; background: var(--success-bg); color: var(--success); }
+    .user-btn { display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 500; background: white; border: 1px solid var(--border); cursor: pointer; }
+
+    /* ===== E1 PRIMARY CTA ===== */
+    .cta-banner {
+      background: var(--card-bg);
+      border: 2px solid var(--danger-bg);
+      border-radius: var(--radius-lg);
+      padding: 16px 24px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .cta-banner .cta-icon {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--danger-bg);
+      color: var(--danger);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+    .cta-banner__content { flex: 1; }
+    .cta-banner__title {
+      font-size: 14px;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+    .cta-banner__reason {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .cta-button {
+      flex-shrink: 0;
+      padding: 10px 24px;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--danger);
+      color: white;
+      transition: opacity 0.15s;
+    }
+    .cta-button:hover { opacity: 0.9; }
+
+    .cta-banner--warn {
+      border-color: #fde68a;
+      background: #fffbeb;
+    }
+    .cta-banner--warn .cta-icon { background: var(--warning-bg); color: var(--warning); }
+    .cta-button--warn { background: var(--warning); }
+
+    .cta-banner--info {
+      border-color: #bfdbfe;
+      background: #eff6ff;
+    }
+    .cta-banner--info .cta-icon { background: var(--info-bg); color: var(--info); }
+    .cta-button--info { background: var(--info); }
+
+    /* ===== KPI STRIP ===== */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid transparent;
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      cursor: help;
+      transition: box-shadow 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .kpi-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    .kpi-card__label { font-size: 12px; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px; }
+    .kpi-card__value { font-size: 20px; font-weight: 700; color: var(--text); }
+    .kpi-card__detail { font-size: 11px; color: var(--text-light); }
+    .kpi-card__spark {
+      margin-top: 6px;
+      height: 20px;
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+    }
+    .kpi-card__spark span { display: block; width: 3px; background: var(--text-light); opacity: 0.4; }
+    .kpi-card--ok { border-left-color: var(--success); }
+    .kpi-card--warn { border-left-color: var(--warning); }
+    .kpi-card--danger { border-left-color: var(--danger); }
+    .kpi-card--neutral { border-left-color: #ccc; }
+    .tooltip {
+      position: relative;
+    }
+    .tooltip .tooltip-text {
+      visibility: hidden;
+      opacity: 0;
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--text);
+      color: white;
+      padding: 6px 10px;
+      border-radius: 4px;
+      font-size: 11px;
+      white-space: nowrap;
+      pointer-events: none;
+      transition: opacity 0.15s;
+      z-index: 10;
+      max-width: 240px;
+      text-align: center;
+    }
+    .tooltip:hover .tooltip-text { visibility: visible; opacity: 1; }
+    .kpi-card__help { margin-left: 4px; color: var(--text-light); cursor: help; font-size: 11px; }
+
+    /* ===== MAIN GRID ===== */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 16px;
+    }
+
+    /* ===== LEFT COLUMN: TABLE + CHART ===== */
+    .left-column { display: flex; flex-direction: column; gap: 16px; }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .card__header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: #f8fafc;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .card__body { padding: 16px; }
+
+    /* Mini 12M Table */
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .mini-table th {
+      text-align: left;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-light);
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .mini-table th:first-child { text-align: left; }
+    .mini-table td {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .mini-table td:first-child { font-weight: 600; }
+    .mini-table tr:hover td { background: #f8fafc; }
+    .mini-table .current-row td { background: #e8f4fc; font-weight: 600; }
+    .mini-table .positive { color: var(--success); font-weight: 600; }
+    .mini-table .negative { color: var(--danger); font-weight: 600; }
+    .mini-table .cell-right { text-align: right; }
+
+    /* Chart */
+    .chart-container { position: relative; }
+    .chart-header {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      font-size: 11px;
+      color: var(--text-light);
+    }
+    .chart-placeholder {
+      height: 220px;
+      position: relative;
+      padding: 12px 0;
+    }
+    .chart-placeholder svg { width: 100%; height: 100%; }
+    .chart-placeholder .y-axis, .chart-placeholder .x-axis { stroke: #e2e8f0; fill: var(--text-light); font-size: 10px; }
+    .chart-placeholder .grid-line { stroke: #f1f5f9; stroke-dasharray: 2 2; }
+    .chart-placeholder .series-line { fill: none; stroke-width: 2.5; }
+    .chart-placeholder .series-area { fill: url(#chartGradient); opacity: 0.3; }
+
+    /* ===== RIGHT COLUMN: ALERTS ===== */
+    .alerts-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .alert-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .alert-item:hover { border-color: var(--primary); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .alert-item--critical { border-left: 4px solid var(--danger); }
+    .alert-item--warn { border-left: 4px solid var(--warning); }
+    .alert-item--info { border-left: 4px solid var(--info); }
+    .alert-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .alert-title { font-size: 13px; font-weight: 600; color: var(--text); }
+    .alert-badge {
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .alert-badge--feed { background: var(--info-bg); color: var(--info); }
+    .alert-detail { font-size: 12px; color: var(--text-light); line-height: 1.5; }
+    .alert-link {
+      font-size: 11px;
+      color: var(--primary);
+      text-decoration: none;
+      margin-top: 4px;
+    }
+    .alert-link:hover { text-decoration: underline; }
+
+    /* ===== SECONDARY SHORTCUTS ===== */
+    .shortcuts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .shortcuts__label {
+      font-size: 11px;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-right: 8px;
+    }
+    .shortcut-btn {
+      padding: 8px 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      background: var(--card-bg);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .shortcut-btn:hover { background: var(--bg); border-color: var(--primary); }
+    .shortcut-btn--outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .pattern-tag {
+      position: fixed;
+      top: 8px;
+      right: 8px;
+      background: rgba(0,0,0,0.75);
+      color: white;
+      padding: 4px 12px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-family: monospace;
+      z-index: 1000;
+    }
+
+    @media (max-width: 1024px) {
+      .kpi-strip { grid-template-columns: repeat(3, 1fr); }
+      .main-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+      .header__right { flex-basis: 100%; }
+      .cta-banner { flex-direction: column; text-align: center; }
+    }
   </style>
 </head>
 <body>
   <div class="container">
-    <div class="header">
-      <div>
-        <div class="header__title">HOM-001</div>
-        <div class="header__meta">HOM-001 — Trung tâm Ra quyết định Tài chính</div>
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+      <div class="header__left">
+        <div class="header__logo">🏢 ABC</div>
+        <div>
+          <div class="header__title">Công ty TNHH Đầu tư và Thương mại ABC</div>
+          <div class="header__meta">Kỳ 09/2026 (Q3 2026) · CERT: <span class="cert-badge">✓ Đã chốt (22/09)</span></div>
+        </div>
       </div>
-      <div style="display:flex;align-items:center;gap:12px;">
-        <span class="status status--draft">Draft</span>
-        <button class="btn btn--outline">Xuất Excel</button>
-        <button class="btn btn--primary">Làm mới</button>
+      <div class="header__right">
+        <select class="period-select" onchange="changePeriod()">
+          <option>2025-Q4</option>
+          <option>2026-Q1</option>
+          <option>2026-Q2</option>
+          <option selected>2026-Q3</option>
+          <option>2026-Q4 (dự báo)</option>
+        </select>
+        <div class="user-btn">Nguyễn Văn A ▼</div>
       </div>
+    </header>
+
+    <!-- ===== E1 PRIMARY DECISION CTA ===== -->
+    <div class="cta-banner" id="primaryCta">
+      <div class="cta-icon">⚠</div>
+      <div class="cta-banner__content">
+        <div class="cta-banner__title">Quyết định ưu tiên</div>
+        <div class="cta-banner__reason">Chạm ngưỡng 25/08 — thiếu 2,3 tỷ (CF đã khóa, v2)</div>
+      </div>
+      <button class="cta-button" onclick="showCtaAction()">Xử lý thiếu hụt tiền 25/08 →</button>
     </div>
 
-    <div class="wire-block">
-      <div class="wire-block__label">Wire — SPEC §4</div>
-      <div class="wire-block__content">- Header: Logo - Tên DN - Kỳ - CERT - user ----------------------------------------
-- ★ CTA QUYẾT ĐỊNH (E1) — 1 nút lớn - 1 dòng lý do -------------------------------┤
--   VD: <mark>Xử lý thiếu hụt tiền W34 →</mark>  “Chạm ngưỡng 25/08 — thiếu 2,3 tỷ (CF đã khóa)”-
-- Banner vàng (stale / gap) nếu có -------------------------------------------------┤
-- KPI (màu OK/WARN/DANGER theo §8.2): Tiền | PT QH | AP 7N | Current | CCC | Headroom ┤
-- BẢNG mini 12M ---- Cảnh báo quyết định (ưu tiên: CF thiếu hụt → covenant → data) -┤
-- CHART ----------┤ • ⚠ Thiếu hụt CF · 25/08 · −2,3 tỷ     <mark>→ CF-02</mark>   (E2)        -
--                 - • Covenant ICR headroom 18%            <mark>→ CFO-02</mark>               -
--                 - • Stale NH / Lỗ kỳ                     <mark>→ DATA</mark>                 -
-- Lối tắt phụ (không cạnh tranh CTA): CFO · TS · FORM · APAR · DATA · GOV ---------┤
-------------------------------------------------------------------------------------</div>
-    </div>
-
-    <div class="placeholder">
-      <div class="placeholder__icon">🎨</div>
-      <div class="placeholder__title">HTML mẫu — thiết kế chi tiết</div>
-      <div class="placeholder__desc">Cần triển khai đầy đủ theo wire + entity/domain/i18n định nghĩa trong thư mục này</div>
-    </div>
-
+    <!-- ===== KPI STRIP (6 cards) ===== -->
     <div class="kpi-strip">
-      <div class="kpi-card">
-        <div class="kpi-card__label">KPI 1</div>
-        <div class="kpi-card__value">—</div>
+      <div class="kpi-card kpi-card--ok tooltip">
+        <div class="kpi-card__label">Tiền mặt <span class="kpi-card__help">?</span></div>
+        <div class="kpi-card__value">154.23 tỷ</div>
+        <div class="kpi-card__detail">≥ ngưỡng an toàn CF</div>
+        <div class="tooltip-text">Tiền khả dụng thanh khoản hóa đơn hôm nay. Ngưỡng an toàn = 120 tỷ (CF-02).</div>
       </div>
-      <div class="kpi-card">
-        <div class="kpi-card__label">KPI 2</div>
-        <div class="kpi-card__value">—</div>
+      <div class="kpi-card kpi-card--warn tooltip">
+        <div class="kpi-card__label">PT quá hạn <span class="kpi-card__help">?</span></div>
+        <div class="kpi-card__value">8.5 tỷ</div>
+        <div class="kpi-card__detail">DSO 25 ngày > mục tiêu 20</div>
+        <div class="kpi-card__spark">
+          <span style="height: 12px;"></span><span style="height: 16px;"></span><span style="height: 18px;"></span><span style="height: 14px;"></span><span style="height: 20px;"></span>
+        </div>
+        <div class="tooltip-text">Phải thu quá hạn (>30 ngày). DSO 25 ngày vượ quá mục tiêu 20 ngày.</div>
       </div>
-      <div class="kpi-card">
-        <div class="kpi-card__label">KPI 3</div>
-        <div class="kpi-card__value">—</div>
+      <div class="kpi-card kpi-card--ok tooltip">
+        <div class="kpi-card__label">AP 7 ngày <span class="kpi-card__help">?</span></div>
+        <div class="kpi-card__value">12.3 tỷ</div>
+        <div class="kpi-card__detail">89% ngân sách</div>
+        <div class="kpi-card__spark">
+          <span style="height: 14px;"></span><span style="height: 18px;"></span><span style="height: 16px;"></span><span style="height: 20px;"></span><span style="height: 17px;"></span>
+        </div>
+        <div class="tooltip-text">Chi trả 7 ngày tới. Chiếm 89% ngân sách, trong giới hạn an toàn.</div>
+      </div>
+      <div class="kpi-card kpi-card--ok tooltip">
+        <div class="kpi-card__label">Current ratio <span class="kpi-card__help">?</span></div>
+        <div class="kpi-card__value">1.82</div>
+        <div class="kpi-card__detail">≥ 1.5 (mục tiêu)</div>
+        <div class="kpi-card__spark">
+          <span style="height: 14px;"></span><span style="height: 18px;"></span><span style="height: 16px;"></span><span class="hidden" style="height:0;"></span><span style="height: 17px;"></span>
+        </div>
+        <div class="tooltip-text">Hệ số thanh toán nhanh. Current assets / Current liabilities = 1.82.</div>
+      </div>
+      <div class="kpi-card kpi-card--ok tooltip">
+        <div class="kpi-card__label">CCC <span class="kpi-card__help">?</span></div>
+        <div class="kpi-card__value">45 ngày</div>
+        <div class="kpi-card__detail">≤ mục tiêu 60</div>
+        <div class="kpi-card__spark">
+          <span style="height: 16px;"></span><span style="height: 14px;"></span><span style="height: 20px;"></span><span style="height: 18px;"></span><span style="height: 15px;"></span>
+        </div>
+        <div class="tooltip-text">Cash Conversion Cycle: DSO+DIO-DPO = 45 ngày. Ngưỡng an toàn ≤ 60 ngày.</div>
+      </div>
+      <div class="kpi-card kpi-card--warn tooltip">
+        <div class="kpi-card__label">Headroom <span class="kpi-card__help">?</span></div>
+        <div class="kpi-card__value">22%</div>
+        <div class="kpi-card__detail">10–25% (WARN)</div>
+        <div class="kpi-card__spark">
+          <span style="height: 14px;"></span><span style="height: 18px;"></span><span style="height: 12px;"></span><span style="height: 16px;"></span><span style="height: 15px;"></span>
+        </div>
+        <div class="tooltip-text">Headroom % còn lại trước khi vi phạm covenant ICR. Ngưỡng cảnh báo 10%.</div>
       </div>
     </div>
 
-    <div class="filters">
-      <div class="filter-control">
-        <label>Từ ngày</label>
-        <input type="date" />
+    <!-- ===== MAIN GRID: TABLE + CHART | ALERTS ===== -->
+    <div class="main-grid">
+      <!-- LEFT COLUMN -->
+      <div class="left-column">
+        <!-- Mini 12M Table -->
+        <div class="card">
+          <div class="card__header">
+            <span>Bảng mẫu 12 tháng (mini)</span>
+            <span style="font-size: 11px; color: var(--text-light);">Cột = kỳ | Hàng = metric</span>
+          </div>
+          <div class="card__body">
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>Kỳ</th>
+                  <th class="cell-right">ROE (%)</th>
+                  <th class="cell-right">DSO (ngày)</th>
+                  <th class="cell-right">CCC (ngày)</th>
+                  <th class="cell-right">Tiền (tỷ)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>2025-Q4</td>
+                  <td class="cell-right positive">12.5%</td>
+                  <td class="cell-right">22</td>
+                  <td class="cell-right">45</td>
+                  <td class="cell-right">145.3</td>
+                </tr>
+                <tr>
+                  <td>2026-Q1</td>
+                  <td class="cell-right positive">11.8%</td>
+                  <td class="cell-right">24</td>
+                  <td class="cell-right">48</td>
+                  <td class="cell-right">152.1</td>
+                </tr>
+                <tr>
+                  <td>2026-Q2</td>
+                  <td class="cell-right positive">12.1%</td>
+                  <td class="cell-right">23</td>
+                  <td class="cell-right">46</td>
+                  <td class="cell-right">148.7</td>
+                </tr>
+                <tr class="current-row">
+                  <td>2026-Q3</td>
+                  <td class="cell-right positive"><strong>12.8%</strong></td>
+                  <td class="cell-right">25</td>
+                  <td class="cell-right">45</td>
+                  <td class="cell-right"><strong>154.2</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Cash Trend Chart -->
+        <div class="card">
+          <div class="card__header">
+            <span>Hi xu hưởng tiền mặt (12M)</span>
+            <div class="chart-header">
+              <span class="chart-header__item">━━ Portfolio</span>
+              <span class="chart-header__item">- - Benchmark</span>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="chart-placeholder">
+              <svg viewBox="0 0 500 180" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#2563eb" stop-opacity="0.3"/>
+                    <stop offset="100%" stop-color="#2563eb" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <!-- Grid lines -->
+                <line class="grid-line" x1="0" y1="140" x2="500" y2="140"/>
+                <line class="grid-line" x1="0" y1="105" x2="500" y2="105"/>
+                <line class="grid-line" x1="0" y1="70" x2="500" y2="70"/>
+                <line class="grid-line" x1="0" y1="35" x2="500" y2="35"/>
+                <!-- Y-axis labels -->
+                <text class="y-axis" x="-10" y="145" text-anchor="end">140</text>
+                <text class="y-axis" x="-10" y="110" text-anchor="end">145</text>
+                <text class="y-axis" x="-10" y="75" text-anchor="end">150</text>
+                <text class="y-axis" x="-10" y="40" text-anchor="end">155</text>
+                <text class="y-axis" x="-10" y="180" text-anchor="end">tỷ đ</text>
+                <!-- X-axis labels -->
+                <text class="x-axis" x="0" y="160" text-anchor="middle">Q4'25</text>
+                <text class="x-axis" x="167" y="160" text-anchor="middle">Q1'26</text>
+                <text class="x-axis" x="333" y="160" text-anchor="middle">Q2'26</text>
+                <text class="x-axis" x="500" y="160" text-anchor="middle">Q3'26</text>
+                <!-- Benchmark line (dashed) — values: 143, 148, 146, 150 → y: 119, 84, 98, 70 -->
+                <polyline points="0,119 167,84 333,98 500,70"
+                          fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5,5"/>
+                <!-- Portfolio area + line — values: 145.3, 152.1, 148.7, 154.2 → y: 103, 55, 79, 41 -->
+                <polygon points="0,103 167,55 333,79 500,41 500,180 0,180"
+                          class="series-area"/>
+                <polyline points="0,103 167,55 333,79 500,41"
+                          class="series-line" stroke="#2563eb"/>
+                <!-- Data points -->
+                <circle cx="0" cy="103" r="4" fill="#2563eb"/>
+                <circle cx="167" cy="55" r="4" fill="#2563eb"/>
+                <circle cx="333" cy="79" r="4" fill="#2563eb"/>
+                <circle cx="500" cy="41" r="4" fill="#2563eb"/>
+              </svg>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="filter-control">
-        <label>Đến ngày</label>
-        <input type="date" />
+
+      <!-- RIGHT COLUMN: DECISION ALERTS -->
+      <div class="alerts-panel">
+        <div class="alert-item alert-item--critical" onclick="goToScreen('cf-02')">
+          <div class="alert-header">
+            <span class="alert-title">⚠ Thiếu hụt CF</span>
+            <span class="alert-badge alert-badge--feed">Feed APAR</span>
+          </div>
+          <div class="alert-detail">
+            <strong>Chạm ngưỡng 25/08/2026</strong> — thiếu <span style="color: var(--danger); font-weight: 600;">2,3 tỷ đ</span> trong kịch bản Đã khóa v2 (CF-02)
+          </div>
+          <div class="alert-link">→ Mở CF-02 (Dòng tiền — Dự báo)</div>
+        </div>
+
+        <div class="alert-item alert-item--warn" onclick="goToScreen('cfo-02')">
+          <div class="alert-header">
+            <span class="alert-title">⚠ Covenant headroom còn thấp</span>
+          </div>
+          <div class="alert-detail">
+            ICR headroom <strong>22%</strong> (ngưỡng cảnh báo 25%). Xem xét hành động trước khi vi phạm covenant.
+          </div>
+          <div class="alert-link">→ Mở CFO-02 (Covenant)</div>
+        </div>
+
+        <div class="alert-item alert-item--info">
+          <div class="alert-header">
+            <span class="alert-title">✓ Không có cảnh báo stale</span>
+          </div>
+          <div class="alert-detail">
+            Tất cả nguồn dữ liệu đều tươi (≤ 3 ngày). Báo cáo đã chứng thực.
+          </div>
+        </div>
       </div>
+    </div>
+
+    <!-- ===== SECONDARY SHORTCUTS ===== -->
+    <div class="shortcuts">
+      <span class="shortcuts__label">Lối tắp nhanh:</span>
+      <button class="shortcut-btn" onclick="goToScreen('cfo-01')">🔍 CFO (ROE/Dupont)</button>
+      <button class="shortcut-btn" onclick="goToScreen('tsx-01')">📊 TS (Đa kỳ)</button>
+      <button class="shortcut-btn" onclick="goToScreen('form-01')">ƒ Formula</button>
+      <button class="shortcut-btn" onclick="goToScreen('cf-01')">💰 CF (Dòng tiền)</button>
+      <button class="shortcut-btn" onclick="goToScreen('apar-01')">📈 APAR (DSO)</button>
+      <button class="shortcut-btn" onclick="goToScreen('data-01')">📁 DATA</button>
+      <button class="shortcut-btn" onclick="goToScreen('gov-01')">⚙ GOV</button>
     </div>
   </div>
+
+  <div class="pattern-tag">HOM-001: S1 Decision + Hub</div>
+
+  <script>
+    function changePeriod() {
+      // Mock: period change would reload KPI + alert
+      alert('Đổi kỳ sẽ tải lại KPI + cảnh báo. (Mock interaction)\nChọn kỳ khác để xem dữ liệu cập nhật.');
+    }
+
+    function showCtaAction() {
+      // Primary CTA follows §8.1 #1: CF locked → CF-02
+      alert('→ Điều hướng đến CF-02 (Dòng tiền — Dự báo)\n\nScenario Đã khóa v2 · firstBreachDate: 25/08/2026 · maxShortfall: 2,3 tỷ\n\n(Mock: sẽ mở CF-02 để xử lý thiếu hụt.)');
+    }
+
+    function goToScreen(screen) {
+      const screenNames = {
+        'cf-02': 'CF-02 — Dòng tiền: Dự báo',
+        'cfo-02': 'CFO-02 — Covenant',
+        'cfo-01': 'CFO-01 — ROE/Dupont',
+        'tsx-01': 'TSX-001 — Workspace Đa kỳ',
+        'form-01': 'FORM — Thư viện công thức',
+        'cf-01': 'CAS-001 — Bảng điều khiển Dòng tiền',
+        'apar-01': 'APAR-001 — Phải thu quá hạn',
+        'data-01': 'DATA-01 — Nguồn số',
+        'gov-01': 'GOV-001 — Chứng thực số'
+      };
+      alert('→ Deep-link: ' + (screenNames[screen] || screen) + '\n(Mock navigation)');
+    }
+
+    // Tooltip help icons
+    document.querySelectorAll('.kpi-card__help').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const card = el.closest('.kpi-card');
+        const text = card.querySelector('.tooltip-text').textContent;
+        alert(text);
+      });
+    });
+  </script>
 </body>
 </html>
