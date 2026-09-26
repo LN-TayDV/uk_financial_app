@@ -57,7 +57,9 @@
       "tableHint": "Cột = kỳ | Hàng = metric",
       "chartTitle": "Hi xu hướng tiền mặt (12M)",
       "chartPortfolio": "━━ Portfolio",
-      "chartBenchmark": "- - Benchmark"
+      "chartBenchmark": "- - Benchmark",
+      "chartBreach": "25/08 Breach",
+      "chartCaption": "Câu hỏi: Portfolio có giữ đà tăng so với benchmark không?"
     },
     "_5": {
       "sectionLabel": "Cảnh báo quyết định"

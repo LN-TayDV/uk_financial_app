@@ -57,7 +57,9 @@
       "tableHint": "Columns = periods | Rows = metrics",
       "chartTitle": "Cash trend (12M)",
       "chartPortfolio": "━━ Portfolio",
-      "chartBenchmark": "- - Benchmark"
+      "chartBenchmark": "- - Benchmark",
+      "chartBreach": "25/08 Breach",
+      "chartCaption": "Question: Is cash portfolio trending up vs benchmark?"
     },
     "_5": {
       "sectionLabel": "Decision alerts"
