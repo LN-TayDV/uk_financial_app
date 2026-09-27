@@ -101,7 +101,7 @@
             padding: 24px;
             display: flex;
             flex-direction: column;
-            gap: var(--uk-app-gap);  /* 15px */
+            gap: var(--uk-app-gap);
         }
 
         /* ============================================================
@@ -112,7 +112,7 @@
             justify-content: space-between;
             align-items: flex-start;
             flex-wrap: wrap;
-            gap: var(--uk-app-gap);  /* 15px */
+            gap: var(--uk-app-gap);
             padding-bottom: 16px;
             border-bottom: 1px solid var(--uk-app-border);
         }
@@ -139,7 +139,7 @@
          * ============================================================ */
         .criteria-strip {
             display: flex;
-            gap: var(--uk-app-gap-sm);  /* 12px */
+            gap: var(--uk-app-gap-sm);
             align-items: center;
             flex-wrap: wrap;
         }
@@ -180,15 +180,15 @@
          * ============================================================ */
         .fn-area {
             display: flex;
-            gap: var(--uk-app-gap-xs);  /* 8px */
+            gap: var(--uk-app-gap-xs);
             align-items: center;
             flex-wrap: wrap;
         }
 
         .fn-area__links {
-            margin-left: auto;  /* push links to right — APA-002 pattern */
+            margin-left: auto;
             display: flex;
-            gap: var(--uk-app-gap-sm);  /* 12px */
+            gap: var(--uk-app-gap-sm);
         }
 
         .btn {
@@ -245,7 +245,7 @@
         .kpi-strip {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: var(--uk-app-gap-sm);  /* 12px = horizontal gap BETWEEN cards */
+            gap: var(--uk-app-gap-sm);
         }
 
         .kpi-card {
@@ -253,7 +253,7 @@
             border: 1px solid var(--uk-app-border);
             border-left: 4px solid transparent;
             border-radius: var(--uk-app-radius-lg);
-            padding: var(--uk-app-card-pad);  /* 16px */
+            padding: var(--uk-app-card-pad);
             box-shadow: var(--uk-app-shadow-sm);
             cursor: help;
         }
@@ -293,12 +293,12 @@
          * ============================================================ */
         .chip-filter {
             display: flex;
-            gap: var(--uk-app-gap-xs);  /* 8px between chips */
+            gap: var(--uk-app-gap-xs);
             flex-wrap: wrap;
         }
 
         .chip {
-            height: var(--uk-app-action-height);  /* 30px */
+            height: var(--uk-app-action-height);
             padding: 0 14px;
             border-radius: 20px;
             font-size: 13px;
@@ -331,7 +331,7 @@
         }
 
         .card__header {
-            padding: 12px var(--uk-app-card-pad);  /* 12px v, 16px h */
+            padding: 12px var(--uk-app-card-pad);
             border-bottom: 1px solid var(--uk-app-border);
             background: var(--uk-app-surface-sunken);
             display: flex;
@@ -350,7 +350,7 @@
             color: var(--uk-app-text-muted);
         }
 
-        .card__body { padding: var(--uk-app-card-pad); }  /* 16px */
+        .card__body { padding: var(--uk-app-card-pad); }
 
         /* ============================================================
          * DATA TABLE — D2 compact density (APA-002 pattern: 10px 14px)
@@ -395,7 +395,7 @@
         .grid-2 {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: var(--uk-app-gap);  /* 15px */
+            gap: var(--uk-app-gap);
         }
 
         /* ============================================================
@@ -427,6 +427,11 @@
         .badge--pd61_90 { background: #fee2e2; color: var(--uk-app-danger); }
         .badge--pd90p   { background: #7f1d1d; color: #fca5a5; }
         .badge--cert    { background: var(--uk-app-success-bg); color: var(--uk-app-success); }
+        .badge--fresh   { background: var(--uk-app-success-bg); color: var(--uk-app-success); }
+        .badge--warning { background: var(--uk-app-warning-bg); color: var(--uk-app-warning); }
+        .badge--stale   { background: #fed7aa; color: #9a3412; }
+        .badge--failed  { background: var(--uk-app-danger-bg); color: var(--uk-app-danger); }
+        .badge--nodata  { background: #f1f5f9; color: #475569; }
 
         /* ============================================================
          * EMPTY / ERROR / LOADING
@@ -547,22 +552,27 @@
     };
 
     /* ============================================================
-     * LAYER 2: DOMAIN DATA
+     * LAYER 2: DOMAIN DATA (Research-aligned)
+     * research: APA-001-AR-Aging-DSO-Research-and-Domain-Decisions.md
      * ============================================================ */
     var DomainDataSource = {
         company: { companyId: 'ABC', name: 'Công ty ABC', fullName: 'Công ty TNHH Đầu tư và Thương mại ABC' },
+        // AROpenItem grain — credit_limit_status from research §3.1
         agingRows: [
-            { id:'INV-001', customerName:'Khách hàng A', invoiceId:'HD-001', issueDate:'2026-04-10', dueDate:'2026-06-10', outstanding:1200, daysPastDue:null,  bucket:'CURRENT',  pctOfLimit:60, isOverLimit:false },
-            { id:'INV-002', customerName:'Khách hàng B', invoiceId:'HD-002', issueDate:'2026-03-05', dueDate:'2026-06-01', outstanding:800,  daysPastDue:29,   bucket:'PD1_30',   pctOfLimit:80, isOverLimit:true  },
-            { id:'INV-003', customerName:'Khách hàng C', invoiceId:'HD-003', issueDate:'2026-02-01', dueDate:'2026-05-01', outstanding:500,  daysPastDue:60,   bucket:'PD31_60',  pctOfLimit:50, isOverLimit:false },
-            { id:'INV-004', customerName:'Khách hàng D', invoiceId:'HD-004', issueDate:'2025-11-15', dueDate:'2026-03-15', outstanding:300,  daysPastDue:107,  bucket:'PD90P',    pctOfLimit:100,isOverLimit:true  },
-            { id:'INV-005', customerName:'Khách hàng E', invoiceId:'HD-005', issueDate:'2026-05-20', dueDate:'2026-06-20', outstanding:200,  daysPastDue:null,  bucket:'CURRENT',  pctOfLimit:20, isOverLimit:false }
+            { id:'INV-001', customerName:'Khách hàng A', invoiceId:'HD-001', issueDate:'2026-04-10', dueDate:'2026-06-10', outstanding:1200, daysPastDue:null,  bucket:'CURRENT',  pctOfLimit:60,  isOverLimit:false, creditLimitStatus:'WITHIN_LIMIT', dataFreshness:'FRESH' },
+            { id:'INV-002', customerName:'Khách hàng B', invoiceId:'HD-002', issueDate:'2026-03-05', dueDate:'2026-06-01', outstanding:800,  daysPastDue:29,   bucket:'PD1_30',   pctOfLimit:80,  isOverLimit:false, creditLimitStatus:'WITHIN_LIMIT', dataFreshness:'FRESH' },
+            { id:'INV-003', customerName:'Khách hàng C', invoiceId:'HD-003', issueDate:'2026-02-01', dueDate:'2026-05-01', outstanding:500,  daysPastDue:60,   bucket:'PD31_60',  pctOfLimit:50,  isOverLimit:false, creditLimitStatus:'WITHIN_LIMIT', dataFreshness:'WARNING' },
+            { id:'INV-004', customerName:'Khách hàng D', invoiceId:'HD-004', issueDate:'2025-11-15', dueDate:'2026-03-15', outstanding:300,  daysPastDue:107,  bucket:'PD90P',    pctOfLimit:100,isOverLimit:true,  creditLimitStatus:'OVER_LIMIT',  dataFreshness:'STALE' },
+            { id:'INV-005', customerName:'Khách hàng E', invoiceId:'HD-005', issueDate:'2026-05-20', dueDate:'2026-06-20', outstanding:200,  daysPastDue:null,  bucket:'CURRENT',  pctOfLimit:20,  isOverLimit:false, creditLimitStatus:'WITHIN_LIMIT', dataFreshness:'FRESH' }
         ],
+        // certStatus = TBD per research §6 (not a standard AR metric)
         dsoSeries: [
-            { period:'2026-06', dso:32, delta:2,  yoy:4,  isCertified:true },
-            { period:'2026-05', dso:30, delta:-1, yoy:3,  isCertified:true },
-            { period:'2026-04', dso:31, delta:1,  yoy:2,  isCertified:true }
+            { period:'2026-06', dso:32, delta:2,  yoy:4,  certStatus:'TBD' },
+            { period:'2026-05', dso:30, delta:-1, yoy:3,  certStatus:'TBD' },
+            { period:'2026-04', dso:31, delta:1,  yoy:2,  certStatus:'TBD' }
         ],
+        // Stale indicator per research §11
+        dataFreshness: 'FRESH',
         chart24M: {
             months:['2024-07','2024-08','2024-09','2024-10','2024-11','2024-12',
                     '2025-01','2025-02','2025-03','2025-04','2025-05','2025-06',
@@ -605,6 +615,7 @@
         return {
             snapshotDate: asOf || '2026-06-30',
             range: range || '24m',
+            dataFreshness: DomainDataSource.dataFreshness,
             kpis: [
                 { id:'kpi-total-ar',   labelKey:'APA001_5', value:totalAR.toFixed(1),       unit:'tỷ',    detail:null,                                       status:'ok'    },
                 { id:'kpi-overdue',     labelKey:'APA001_6', value:overdueRate.toFixed(1)+'%', unit:'',     detail:null,                                       status: overdueRate>30?'warn':'ok' },
@@ -772,6 +783,36 @@
             return card;
         },
 
+        createStaleIndicator: function(dataFreshness) {
+            // research §11: FRESH = no badge; WARNING/STALE/FAILED/NO_DATA = badge
+            var wrap = document.createElement('div');
+            wrap.setAttribute('role', 'status');
+            wrap.style.cssText = 'padding:4px 0;display:flex;align-items:center;gap:8px;';
+
+            if (!dataFreshness || dataFreshness === 'FRESH') {
+                return wrap; // empty div, no badge
+            }
+
+            var map = {
+                'WARNING': { cls: 'badge--warning', label: '⚠ Cảnh báo', title: 'Snapshot đã cũ hơn 1 business day' },
+                'STALE':  { cls: 'badge--stale',  label: '⚠ Rất cũ',  title: 'Snapshot đã cũ hơn 2 business days' },
+                'FAILED': { cls: 'badge--failed', label: '❌ Lỗi',    title: 'Snapshot generation thất bại' },
+                'NO_DATA':{ cls: 'badge--nodata', label: '—',         title: 'Chưa có snapshot' }
+            };
+            var m = map[dataFreshness];
+            if (!m) return wrap;
+
+            var badge = document.createElement('span');
+            badge.className = 'badge ' + m.cls;
+            badge.textContent = m.label;
+            badge.title = m.title;
+            var note = document.createElement('span');
+            note.style.cssText = 'font-size:12px;color:var(--uk-app-text-muted);';
+            note.textContent = 'Snapshot có thể không còn chính xác';
+            wrap.appendChild(badge); wrap.appendChild(note);
+            return wrap;
+        },
+
         createChipFilter: function(activeBucket, onFilter) {
             var filter = document.createElement('div');
             filter.className = 'chip-filter';
@@ -845,10 +886,11 @@
 
             var thead = document.createElement('thead');
             var hrow = document.createElement('tr');
-            ['APA001_18','APA001_19','APA001_20','APA001_21','APA001_22','APA001_23','APA001_24','APA001_25'].forEach(function(k) {
+            // research §11: thêm cột dataFreshness (Trạng thái)
+            ['APA001_18','APA001_19','APA001_20','APA001_21','APA001_22','APA001_23','APA001_24','APA001_25','freshness'].forEach(function(k) {
                 var th = document.createElement('th');
                 th.setAttribute('scope', 'col');
-                th.textContent = i18n.getText(k);
+                th.textContent = k === 'freshness' ? 'Trạng thái' : i18n.getText(k);
                 hrow.appendChild(th);
             });
             thead.appendChild(hrow); table.appendChild(thead);
@@ -856,7 +898,8 @@
             var tbody = document.createElement('tbody');
             filtered.forEach(function(row) {
                 var tr = document.createElement('tr');
-                if (row.isOverLimit) tr.classList.add('over-limit');
+                // research §4: row đỏ chỉ khi OVER_LIMIT, không phải khi overdue
+                if (row.creditLimitStatus === 'OVER_LIMIT') tr.classList.add('over-limit');
 
                 var tdCust = document.createElement('td');
                 tdCust.textContent = row.customerName;
@@ -876,6 +919,7 @@
 
                 var tdDpd = document.createElement('td');
                 tdDpd.className = 'number';
+                // research §2: daysPastDue âm → hiển thị "—"
                 tdDpd.textContent = row.daysPastDue !== null ? row.daysPastDue : '—';
 
                 var tdBucket = document.createElement('td');
@@ -888,11 +932,32 @@
                 var tdLimit = document.createElement('td');
                 tdLimit.className = 'number';
                 tdLimit.textContent = row.pctOfLimit + '%';
-                if (row.isOverLimit) tdLimit.style.color = 'var(--uk-app-danger)';
+                if (row.creditLimitStatus === 'OVER_LIMIT') tdLimit.style.color = 'var(--uk-app-danger)';
+
+                // research §11: dataFreshness badge
+                var tdFresh = document.createElement('td');
+                var freshBadge = document.createElement('span');
+                var freshnessClass = {
+                    'FRESH': 'badge--fresh',
+                    'WARNING': 'badge--warning',
+                    'STALE': 'badge--stale',
+                    'FAILED': 'badge--failed',
+                    'NO_DATA': 'badge--nodata'
+                }[row.dataFreshness] || 'badge--nodata';
+                var freshnessLabel = {
+                    'FRESH': 'Tươi',
+                    'WARNING': 'Cũ',
+                    'STALE': 'Rất cũ',
+                    'FAILED': 'Lỗi',
+                    'NO_DATA': '—'
+                }[row.dataFreshness] || '—';
+                freshBadge.className = 'badge ' + freshnessClass;
+                freshBadge.textContent = freshnessLabel;
+                tdFresh.appendChild(freshBadge);
 
                 tr.appendChild(tdCust); tr.appendChild(tdInv); tr.appendChild(tdIssue);
                 tr.appendChild(tdDue); tr.appendChild(tdOut); tr.appendChild(tdDpd);
-                tr.appendChild(tdBucket); tr.appendChild(tdLimit);
+                tr.appendChild(tdBucket); tr.appendChild(tdLimit); tr.appendChild(tdFresh);
                 tbody.appendChild(tr);
             });
 
@@ -910,9 +975,11 @@
             t.id = 'apa001-dso-title';
             t.className = 'card__title';
             t.textContent = i18n.getText('APA001_27') + ' 24 tháng';
+            // CERT = TBD per research §6 (not a standard AR metric)
             var cert = document.createElement('span');
-            cert.className = 'badge badge--cert';
-            cert.textContent = '✓ ' + i18n.getText('APA001_30');
+            cert.className = 'badge badge--nodata';
+            cert.textContent = 'CERT: TBD';
+            cert.title = 'CERT không phải metric chuẩn AR — đang chờ formal definition';
             hdr.appendChild(t); hdr.appendChild(cert); card.appendChild(hdr);
 
             var body = document.createElement('div');
@@ -960,14 +1027,13 @@
                 y.className = row.yoy > 0 ? 'negative' : 'positive';
                 tdYoy.appendChild(y);
 
+                // CERT = TBD per research §6
                 var tdCert = document.createElement('td');
-                if (row.isCertified) {
-                    var b = document.createElement('span');
-                    b.className = 'badge badge--cert';
-                    b.textContent = '✓';
-                    b.setAttribute('aria-label', i18n.getText('APA001_30'));
-                    tdCert.appendChild(b);
-                }
+                var b = document.createElement('span');
+                b.className = 'badge badge--nodata';
+                b.textContent = row.certStatus || 'TBD';
+                b.title = 'CERT = TBD — không có formal definition';
+                tdCert.appendChild(b);
 
                 tr.appendChild(tdP); tr.appendChild(tdD); tr.appendChild(tdDelta);
                 tr.appendChild(tdYoy); tr.appendChild(tdCert);
@@ -999,7 +1065,6 @@
             chartArea.setAttribute('aria-label', i18n.getText('APA001_43'));
             body.appendChild(chartArea); card.appendChild(body);
 
-            // Render chart
             CF._renderChart(chartData, chartArea);
             return card;
         },
@@ -1154,22 +1219,19 @@
             this.app.innerHTML = '';
             this.app.setAttribute('aria-busy', 'false');
 
-            // L0: Page header
             this.app.appendChild(CF.createPageHeader());
-
-            // Function area — FA-001: UNDER page header
             this.app.appendChild(CF.createFnArea());
 
-            // Criteria strip
             this.app.appendChild(CF.createCriteriaStrip(vm,
                 function(a){ self.loadData(a, vm.range); },
                 function(r){ self.loadData(vm.snapshotDate, r); }
             ));
 
-            // L1: KPI strip
+            // research §11: stale indicator
+            this.app.appendChild(CF.createStaleIndicator(vm.dataFreshness));
+
             this.app.appendChild(CF.createKPIStrip(vm.kpis));
 
-            // L2: Chip filter
             this.app.appendChild(CF.createChipFilter(this.activeBucket, function(b) {
                 self.activeBucket = b;
                 self.app.querySelector('.card').replaceWith(
@@ -1177,10 +1239,8 @@
                 );
             }));
 
-            // L3: Primary — AR Aging Table (full-width card)
             this.app.appendChild(CF.createAgingTable(vm.agingRows, this.activeBucket));
 
-            // L4: DSO Table + Chart (2-col grid)
             var grid2 = document.createElement('div');
             grid2.className = 'grid-2';
             grid2.appendChild(CF.createDSOTable(vm.dsoSeries));

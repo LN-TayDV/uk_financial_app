@@ -1,36 +1,81 @@
 {
     "screenId": "APA-101",
     "screenName": "Hạn mức tín dụng",
-    "fields": {
-        "DoiTac": "Đối tác",
-        "LoaiDoiTac": "Loại",
-        "HanMucTinDung": "Hạn mức tín dụng",
-        "SoNgayNo": "Số ngày nợ",
-        "ChietKhauSom": "% CK sớm",
-        "CanhBao": "% Cảnh báo"
+    "page": {
+        "title": "Hạn mức tín dụng & Kỳ hạn"
     },
-    "messages": {
+    "tabs": {
+        "partnerLimits": "Hạn mức đối tác",
+        "agingStandard": "Chuẩn Aging"
+    },
+    "actions": {
         "addPartner": "Thêm đối tác",
         "importMaster": "Import master",
         "save": "Lưu",
         "cancel": "Hủy",
-        "edit": "Sửa"
+        "edit": "Sửa",
+        "retry": "Thử lại",
+        "search": "Tìm kiếm"
     },
-    "sections": {
-        "partnerLimits": "Hạn mức đối tác",
-        "agingStandard": "Chuẩn aging"
+    "fields": {
+        "partnerName": "Tên đối tác",
+        "partnerType": "Loại",
+        "creditLimit": "Hạn mức",
+        "paymentDays": "Kỳ hạn",
+        "earlyDiscountRate": "% CK sớm",
+        "warningPct": "% Cảnh báo"
     },
-    "ENUM": {
-        "PARTNER_TYPE": {
-            "CUSTOMER": "Khách hàng",
-            "SUPPLIER": "Nhà cung cấp"
-        },
-        "BUCKET": {
-            "CURRENT": "Trong hạn",
-            "PD1_30": "Quá hạn 1–30",
-            "PD31_60": "Quá hạn 31–60",
-            "PD61_90": "Quá hạn 61–90",
-            "PD90P": "Quá hạn >90"
-        }
+    "table": {
+        "header": "Danh sách đối tác",
+        "colPartner": "Đối tác",
+        "colType": "Loại",
+        "colCreditLimit": "Hạn mức",
+        "colPaymentDays": "Kỳ hạn",
+        "colDiscount": "% CK sớm",
+        "colWarning": "% Cảnh báo",
+        "colAction": "Thao tác",
+        "unitDays": "ngày"
+    },
+    "form": {
+        "titleAdd": "Thêm đối tác",
+        "titleEdit": "Sửa đối tác",
+        "placeholderName": "Nhập tên đối tác",
+        "required": "Bắt buộc"
+    },
+    "aging": {
+        "title": "Chuẩn Aging",
+        "subtitle": "Không thể chỉnh sửa",
+        "colBucketId": "Mã bucket",
+        "colLabel": "Nhãn",
+        "colDays": "Số ngày"
+    },
+    "partnerType": {
+        "CUSTOMER": "Khách hàng",
+        "SUPPLIER": "Nhà cung cấp"
+    },
+    "bucket": {
+        "CURRENT": "Trong hạn",
+        "PD1_30": "Quá hạn 1–30 ngày",
+        "PD31_60": "Quá hạn 31–60 ngày",
+        "PD61_90": "Quá hạn 61–90 ngày",
+        "PD90P": "Quá hạn trên 90 ngày"
+    },
+    "state": {
+        "loading": "Đang tải...",
+        "empty": "Chưa có đối tác nào. Nhấn \"Thêm đối tác\" để bắt đầu.",
+        "error": "Không tải được danh sách đối tác. Thử lại.",
+        "noResults": "Không tìm thấy đối tác phù hợp."
+    },
+    "validation": {
+        "nameRequired": "Tên đối tác không được để trống",
+        "creditLimitPositive": "Hạn mức phải lớn hơn 0",
+        "paymentDaysRange": "Kỳ hạn phải từ 1 đến 365 ngày",
+        "discountRange": "Tỷ lệ phải từ 0% đến 100%",
+        "warningRange": "Ngưỡng cảnh báo phải từ 50% đến 100%",
+        "duplicate": "Tên đối tác đã tồn tại với loại này"
+    },
+    "success": {
+        "created": "Đã thêm đối tác thành công",
+        "updated": "Đã cập nhật đối tác thành công"
     }
 }

@@ -3,381 +3,1473 @@
 <head>
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>APA-101 — Hạn mức tín dụng</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title data-i18n="APA101_1">APA-101 — Hạn mức tín dụng</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        /*
+         * APA-101 — Hạn mức tín dụng & Kỳ hạn
+         * Screen Type: S3 — Operational
+         * Pattern: R-fin-L-03 (Master-List)
+         * Density: D2 (Analytical)
+         * PRIMARY anchor: Danh sách đối tác (table)
+         * SECONDARY anchor: Modal Update (overlay)
+         *
+         * PATTERN-005: SET Master-Detail CRUD Flow
+         *   Màn A (Master/List) → "Thêm mới" → Màn B (Form page — separate navigation)
+         *   Màn A → Checkbox → "Cập nhật" → Modal (shared form schema)
+         *
+         * Form schema, validation, API, business rules = SHARED giữa Create và Update.
+         * Khác biệt duy nhất: navigation context (page nav vs modal overlay).
+         *
+         * Domain trace (domain/design.md §6):
+         *   PARTNER (Entity)          → Table rows
+         *   PartnerType (Enum)        → Badge: CUSTOMER/SUPPLIER
+         *   CreditLimit (VO)         → Col: Hạn mức
+         *   PaymentTerms.days (VO)   → Col: Kỳ hạn
+         *   EarlyDiscountRate (VO)   → Col: % CK sớm
+         *   WarningPct (VO)          → Col: % Cảnh báo
+         *   AgingBucketStandard (VO)  → Tab B (readonly)
+         *
+         * ALL TEXT rendered via i18n.getText('APA101_N') — sequential keys per SCR-006.
+         *
+         * §A2.1 CANONICAL RATIO:
+         *   Container:   max-w 1400px, padding 24px, flex col, gap 15px
+         *   Header:     justify-between, align flex-start, flex-wrap, gap 15px, border-bottom
+         *   Fn Area:    flex, gap 8px, NGAY dưới page header (FA-001)
+         *   Criteria:   flex, gap 12px, align center — NO chrome box
+         *   Card:       surface + border + radius 10px + shadow-sm
+         *   Table cell: 8px 14px (D2 compact)
+         *   Form grid:  repeat(2,1fr), gap 20px
+         *   Button:     height 36px (--uk-app-action-height)
+         *   Input:      height 36px, padding 0 12px
+         *
+         * §A3 SCR-003: Context prefix APA · §A4 IMP-01/IMP-03
+         * §FA-001: Fn buttons NGAY dưới page header
+         * §IX-004: Modal = confirm/sửa ngắn, không phân tích lớn
+         */
+
+        /* ============================================================
+         * TOKENS — §A2.1.1 canonical
+         * ============================================================ */
         :root {
-            --primary: #2563eb;
-            --success: #16a34a;
-            --success-bg: #dcfce7;
-            --danger: #dc2626;
-            --danger-bg: #fee2e2;
-            --bg: #f8fafc;
-            --card-bg: #ffffff;
-            --border: #e2e8f0;
-            --text: #1e293b;
-            --text-light: #64748b;
+            --uk-app-primary:        #2563eb;
+            --uk-app-primary-hover:  #1d4ed8;
+            --uk-app-success:       #16a34a;
+            --uk-app-success-bg:    #dcfce7;
+            --uk-app-danger:        #dc2626;
+            --uk-app-danger-bg:     #fee2e2;
+            --uk-app-warning:       #d97706;
+            --uk-app-warning-bg:    #fef3c7;
+            --uk-app-info:          #3b82f6;
+            --uk-app-info-bg:       #dbeafe;
+            --uk-app-canvas:        #f8fafc;
+            --uk-app-surface:       #ffffff;
+            --uk-app-surface-sunken:#f8fafc;
+            --uk-app-border:        #e2e8f0;
+            --uk-app-text:         #1e293b;
+            --uk-app-text-muted:   #64748b;
+            --uk-app-radius-lg:     10px;
+            --uk-app-radius-sm:     6px;
+            --uk-app-shadow-sm:     0 1px 3px rgba(0,0,0,0.1);
+            --uk-app-shadow-md:     0 4px 12px rgba(0,0,0,0.12);
+            --uk-app-gap:     15px;
+            --uk-app-gap-sm:  12px;
+            --uk-app-gap-xs:   8px;
+            --uk-app-action-height: 36px;
+            --uk-app-card-pad:      16px;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        /* ============================================================
+         * RESET & BASE
+         * ============================================================ */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: 'Inter', sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            min-height: 100vh;
+            font-family: 'Noto Sans', ui-sans-serif, system-ui, sans-serif;
+            font-size: 13px;
+            line-height: 1.5;
+            background: var(--uk-app-canvas);
+            color: var(--uk-app-text);
+            -webkit-font-smoothing: antialiased;
         }
 
+        /* ============================================================
+         * CONTAINER — §A2.1 Step 1
+         * ============================================================ */
         .container {
             max-width: 1400px;
             margin: 0 auto;
             padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: var(--uk-app-gap);
         }
 
-        .header {
+        /* ============================================================
+         * PAGE HEADER — §A2.1 Step 2
+         * ============================================================ */
+        .page-header {
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            margin-bottom: 24px;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: var(--uk-app-gap);
+            padding-bottom: var(--uk-app-gap);
+            border-bottom: 1px solid var(--uk-app-border);
         }
 
-        .header__title {
-            font-size: 24px;
+        .page-header__title {
+            font-size: 20px;
             font-weight: 700;
+            color: var(--uk-app-text);
         }
 
-        .header__actions {
+        .page-header__meta {
+            font-size: 12px;
+            color: var(--uk-app-text-muted);
+            margin-top: 4px;
+        }
+
+        /* ============================================================
+         * FN AREA — FA-001: NGAY dưới page header
+         * ============================================================ */
+        .fn-area {
             display: flex;
-            gap: 12px;
+            gap: var(--uk-app-gap-xs);
+            align-items: center;
         }
 
-        .input {
-            padding: 8px 12px;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            font-size: 14px;
-            width: 100%;
+        .fn-area__right {
+            margin-left: auto;
         }
 
+        /* ============================================================
+         * BUTTONS — BTN-HEIGHT-001, LINT-R-08
+         * ============================================================ */
         .btn {
-            padding: 8px 16px;
-            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            height: var(--uk-app-action-height);
+            padding: 0 16px;
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 13px;
             font-weight: 500;
             cursor: pointer;
-            border: none;
-            font-size: 14px;
+            border: 1px solid transparent;
+            transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+            font-family: inherit;
+            white-space: nowrap;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
         }
 
         .btn--primary {
-            background: var(--primary);
-            color: white;
+            background: var(--uk-app-primary);
+            color: #fff;
         }
+        .btn--primary:hover:not(:disabled) { background: var(--uk-app-primary-hover); }
 
         .btn--outline {
-            background: transparent;
-            border: 1px solid var(--border);
-            color: var(--text);
+            background: var(--uk-app-surface);
+            border-color: var(--uk-app-border);
+            color: var(--uk-app-text);
+        }
+        .btn--outline:hover:not(:disabled) { background: var(--uk-app-surface-sunken); }
+
+        .btn--danger {
+            background: var(--uk-app-danger);
+            color: #fff;
+            border-color: var(--uk-app-danger);
+        }
+        .btn--danger:hover:not(:disabled) {
+            background: #b91c1c;
+            border-color: #b91c1c;
         }
 
-        .tabs {
+        .btn--sm {
+            height: 30px;
+            padding: 0 12px;
+            font-size: 12px;
+        }
+
+        /* ============================================================
+         * TABS
+         * ============================================================ */
+        .tab-strip {
             display: flex;
             gap: 4px;
-            margin-bottom: 24px;
-            background: var(--card-bg);
+            background: var(--uk-app-surface);
             padding: 4px;
-            border-radius: 8px;
+            border-radius: var(--uk-app-radius-lg);
             width: fit-content;
+            box-shadow: var(--uk-app-shadow-sm);
         }
 
         .tab {
             padding: 8px 16px;
             border-radius: 6px;
-            font-size: 14px;
+            font-size: 13px;
+            font-weight: 500;
             cursor: pointer;
             border: none;
             background: transparent;
-            color: var(--text-light);
+            color: var(--uk-app-text-muted);
+            transition: background 0.15s, color 0.15s;
+            font-family: inherit;
         }
+        .tab:hover { background: var(--uk-app-surface-sunken); color: var(--uk-app-text); }
+        .tab.active { background: var(--uk-app-primary); color: #fff; }
 
-        .tab.active {
-            background: var(--primary);
-            color: white;
-        }
-
-        .card {
-            background: var(--card-bg);
-            border-radius: 10px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-            overflow: hidden;
-            margin-bottom: 20px;
-        }
-
-        .card__header {
-            padding: 12px 16px;
-            border-bottom: 1px solid var(--border);
+        /* ============================================================
+         * CRITERIA STRIP — NO chrome box, inline
+         * ============================================================ */
+        .criteria-strip {
             display: flex;
-            justify-content: space-between;
+            gap: var(--uk-app-gap-sm);
             align-items: center;
         }
 
+        .search-input {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--uk-app-surface);
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-sm);
+            padding: 0 12px;
+            height: 36px;
+            width: 280px;
+        }
+
+        .search-input input {
+            border: none;
+            outline: none;
+            font-size: 13px;
+            background: transparent;
+            color: var(--uk-app-text);
+            width: 100%;
+            font-family: inherit;
+        }
+        .search-input input::placeholder { color: var(--uk-app-text-muted); }
+
+        /* ============================================================
+         * CARD — §A2.1 Step 4
+         * ============================================================ */
+        .card {
+            background: var(--uk-app-surface);
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg);
+            box-shadow: var(--uk-app-shadow-sm);
+            overflow: hidden;
+        }
+
+        .card__header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--uk-app-border);
+        }
+
         .card__title {
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 600;
+            color: var(--uk-app-text);
         }
 
-        .card__body {
-            padding: 0;
-        }
+        .card__body { padding: 0; }
 
+        /* ============================================================
+         * TABLE — §A2.1 Step 5 (internal padding)
+         * ============================================================ */
         .data-table {
             width: 100%;
             border-collapse: collapse;
         }
 
-        .data-table th, .data-table td {
-            text-align: left;
-            padding: 12px 16px;
-            border-bottom: 1px solid var(--border);
+        .data-table thead tr {
+            background: var(--uk-app-surface-sunken);
         }
 
         .data-table th {
-            font-size: 12px;
-            color: var(--text-light);
-            font-weight: 500;
-            background: #f8fafc;
+            text-align: left;
+            padding: 8px 14px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--uk-app-text-muted);
             text-transform: uppercase;
+            letter-spacing: 0.03em;
+            border-bottom: 1px solid var(--uk-app-border);
+            white-space: nowrap;
         }
+
+        .data-table th.col-check { width: 40px; text-align: center; }
+        .data-table th.right,
+        .data-table td.right { text-align: right; }
 
         .data-table td {
-            font-size: 14px;
+            padding: 8px 14px;
+            font-size: 13px;
+            border-bottom: 1px solid var(--uk-app-border);
+            vertical-align: middle;
         }
 
-        .data-table tr:last-child td {
-            border-bottom: none;
+        .data-table tr:last-child td { border-bottom: none; }
+        .data-table tbody tr:hover { background: var(--uk-app-surface-sunken); }
+        .data-table tbody tr.selected { background: var(--uk-app-info-bg); }
+
+        /* Checkbox */
+        .col-check { text-align: center; }
+        .row-check {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+            accent-color: var(--uk-app-primary);
         }
 
+        /* Badge */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            height: 22px;
+            padding: 0 8px;
+            border-radius: 11px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .badge--customer { background: var(--uk-app-info-bg); color: var(--uk-app-info); }
+        .badge--supplier { background: var(--uk-app-warning-bg); color: var(--uk-app-warning); }
+
+        .money { text-align: right; font-variant-numeric: tabular-nums; }
+
+        /* ============================================================
+         * SKELETON — §36B skeleton loaders
+         * ============================================================ */
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.4s infinite;
+            border-radius: 4px;
+        }
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        .skeleton-row td { padding: 10px 14px; }
+        .skeleton-cell { height: 14px; width: 80%; }
+        .skeleton-cell--sm { height: 12px; width: 60%; }
+        .skeleton-cell--badge { height: 22px; width: 70px; border-radius: 11px; }
+        .skeleton-cell--money { height: 14px; width: 90px; margin-left: auto; }
+
+        /* ============================================================
+         * EMPTY STATE
+         * ============================================================ */
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 48px 24px;
+            gap: 12px;
+            color: var(--uk-app-text-muted);
+        }
+        .empty-state__icon { font-size: 40px; opacity: 0.4; }
+        .empty-state__message { font-size: 14px; text-align: center; max-width: 360px; }
+
+        /* ============================================================
+         * ERROR STATE
+         * ============================================================ */
+        .error-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 48px 24px;
+            gap: 12px;
+            color: var(--uk-app-danger);
+        }
+        .error-state__icon { font-size: 40px; }
+        .error-state__message { font-size: 14px; text-align: center; }
+
+        /* ============================================================
+         * INFO BOX — aging tab
+         * ============================================================ */
+        .info-box {
+            background: var(--uk-app-info-bg);
+            border-radius: var(--uk-app-radius-sm);
+            padding: 16px;
+            margin: 16px;
+        }
+        .info-box__header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .info-box__icon { font-size: 16px; }
+        .info-box__title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--uk-app-info);
+        }
+        .info-box__subtitle {
+            font-size: 11px;
+            color: var(--uk-app-info);
+            opacity: 0.7;
+            margin-left: 24px;
+            margin-top: -8px;
+            margin-bottom: 12px;
+        }
+
+        /* ============================================================
+         * MODAL OVERLAY — PATTERN-005, §IX-004, §A4 IMP-01
+         * Modal = overlay surface, tuân thủ /uk-design hoàn toàn
+         * ============================================================ */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.15s;
+        }
+
+        .modal-overlay.open { display: flex; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-dialog {
+            background: var(--uk-app-surface);
+            border-radius: var(--uk-app-radius-lg);
+            box-shadow: var(--uk-app-shadow-md);
+            width: 560px;
+            max-width: calc(100vw - 48px);
+            max-height: calc(100vh - 48px);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            animation: slideUp 0.2s;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Modal Header */
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--uk-app-border);
+            flex-shrink: 0;
+        }
+
+        .modal-header__title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--uk-app-text);
+        }
+
+        .modal-header__close {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            background: transparent;
+            color: var(--uk-app-text-muted);
+            cursor: pointer;
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 18px;
+            transition: background 0.15s;
+        }
+        .modal-header__close:hover { background: var(--uk-app-surface-sunken); }
+
+        /* Modal Body */
+        .modal-body {
+            padding: 20px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        /* Modal Fn Area — FA-001: NGAY DƯỚI tiêu đề modal
+           FA-003: action chính bên phải, secondary bên trái
+           Lưu (primary) bên trái — theo yêu cầu modal pattern */
+        .modal-fn-area {
+            display: flex;
+            gap: var(--uk-app-gap-sm);
+            padding: 12px 20px;
+            border-bottom: 1px solid var(--uk-app-border);
+            background: var(--uk-app-surface-sunken);
+            flex-shrink: 0;
+        }
+
+        /* ============================================================
+         * FORM — §A2.1 Step 5, shared for Create + Update
+         * ============================================================ */
         .form-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 20px;
-            padding: 20px;
         }
 
         .form-group {
-            margin-bottom: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
         }
 
         .form-label {
-            display: block;
-            font-size: 14px;
-            font-weight: 500;
-            margin-bottom: 6px;
-        }
-
-        .form-label .required {
-            color: var(--danger);
-        }
-
-        .form-select {
-            padding: 8px 12px;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            font-size: 14px;
-            width: 100%;
-        }
-
-        .action-bar {
-            padding: 16px;
-            border-top: 1px solid var(--border);
-            display: flex;
-            justify-content: flex-end;
-            gap: 12px;
-        }
-
-        .info-box {
-            background: #f0f9ff;
-            border-radius: 8px;
-            padding: 16px;
-            margin: 16px;
-        }
-
-        .info-box__title {
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 600;
-            margin-bottom: 12px;
-            color: var(--primary);
+            color: var(--uk-app-text);
         }
 
-        @media (max-width: 768px) {
-            .form-grid {
-                grid-template-columns: 1fr;
-            }
+        .form-label .required { color: var(--uk-app-danger); margin-left: 2px; }
+
+        .form-input,
+        .form-select {
+            height: 36px;
+            padding: 0 12px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 13px;
+            font-family: inherit;
+            background: var(--uk-app-surface);
+            color: var(--uk-app-text);
+            outline: none;
+            transition: border-color 0.15s;
+        }
+        .form-input:focus,
+        .form-select:focus {
+            border-color: var(--uk-app-primary);
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+        }
+        .form-input.error,
+        .form-select.error { border-color: var(--uk-app-danger); }
+
+        .form-error {
+            font-size: 11px;
+            color: var(--uk-app-danger);
+            display: none;
+        }
+        .form-error.visible { display: block; }
+
+        /* ============================================================
+         * RESPONSIVE
+         * ============================================================ */
+        @media (max-width: 1024px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .criteria-strip { flex-wrap: wrap; }
+        }
+        @media (max-width: 640px) {
+            .page-header { flex-direction: column; }
+            .fn-area { width: 100%; justify-content: flex-start; }
+            .data-table { font-size: 12px; }
+            .modal-dialog { width: calc(100vw - 32px); }
         }
     </style>
 </head>
 <body>
 <div class="container">
-    <header class="header">
-        <h1 class="header__title">Hạn mức tín dụng & Kỳ hạn</h1>
-        <div class="header__actions">
-            <button class="btn btn--outline">Import master</button>
-            <button class="btn btn--primary">+ Thêm đối tác</button>
+
+    <!-- ================================================
+         PAGE HEADER — title only, NO fn-area inline
+         ================================================ -->
+    <header class="page-header">
+        <div>
+            <h1 class="page-header__title" id="apa101-title"></h1>
+            <div class="page-header__meta">Công nợ → Cài đặt → Hạn mức & kỳ hạn</div>
         </div>
     </header>
 
-    <div class="tabs">
-        <button class="tab active">Hạn mức đối tác</button>
-        <button class="tab">Chuẩn aging (readonly)</button>
+    <!-- FN AREA — FA-001: NGAY DƯỚI page header, ROW RIÊNG -->
+    <div class="fn-area" id="apa101-fn-area"></div>
+
+    <!-- ================================================
+         TAB STRIP
+         ================================================ -->
+    <div class="tab-strip" id="apa101-tab-strip"></div>
+
+    <!-- ================================================
+         TAB: PARTNER LIMITS (Màn A — Master/List)
+         ================================================ -->
+    <div id="apa101-tab-partners">
+
+        <!-- PRIMARY: Partner List Card -->
+        <div class="card" id="apa101-card-partners"></div>
     </div>
 
-    <div class="card">
-        <div class="card__header">
-            <h2 class="card__title">Danh sách đối tác</h2>
-            <input class="input" placeholder="Tìm kiếm..." style="width: 200px;" type="text">
-        </div>
-        <div class="card__body" style="padding: 0;">
-            <table class="data-table">
-                <thead>
-                <tr>
-                    <th>Đối tác</th>
-                    <th>Loại</th>
-                    <th style="text-align: right;">Hạn mức</th>
-                    <th style="text-align: right;">Số ngày nợ</th>
-                    <th style="text-align: right;">% CK sớm</th>
-                    <th style="text-align: right;">% Cảnh báo</th>
-                    <th></th>
-                </tr>
-                </thead>
-                <tbody>
-                <tr>
-                    <td>Công ty ABC</td>
-                    <td>Khách hàng</td>
-                    <td style="text-align: right;">500 triệu</td>
-                    <td style="text-align: right;">30</td>
-                    <td style="text-align: right;">2%</td>
-                    <td style="text-align: right;">80%</td>
-                    <td>
-                        <button class="btn btn--outline btn--sm">Sửa</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>Công ty XYZ</td>
-                    <td>Khách hàng</td>
-                    <td style="text-align: right;">1 tỷ</td>
-                    <td style="text-align: right;">45</td>
-                    <td style="text-align: right;">1.5%</td>
-                    <td style="text-align: right;">75%</td>
-                    <td>
-                        <button class="btn btn--outline btn--sm">Sửa</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>Công ty Cung ứng A</td>
-                    <td>Nhà cung cấp</td>
-                    <td style="text-align: right;">800 triệu</td>
-                    <td style="text-align: right;">30</td>
-                    <td style="text-align: right;">3%</td>
-                    <td style="text-align: right;">85%</td>
-                    <td>
-                        <button class="btn btn--outline btn--sm">Sửa</button>
-                    </td>
-                </tr>
-                </tbody>
-            </table>
+    <!-- ================================================
+         TAB: AGING STANDARD (readonly)
+         ================================================ -->
+    <div id="apa101-tab-aging" style="display:none;">
+        <div class="card" id="apa101-card-aging">
+            <div class="card__header">
+                <span class="card__title" id="apa101-aging-title"></span>
+            </div>
+            <div class="card__body">
+                <div class="info-box">
+                    <div class="info-box__header">
+                        <span class="info-box__icon" aria-hidden="true">📋</span>
+                        <span class="info-box__title" id="apa101-aging-info-title"></span>
+                    </div>
+                    <div class="info-box__subtitle" id="apa101-aging-info-subtitle"></div>
+                    <div id="apa101-aging-table"></div>
+                </div>
+            </div>
         </div>
     </div>
 
-    <!-- Form for Add/Edit (hidden by default) -->
-    <div class="card" id="editForm" style="display: none;">
-        <div class="card__header">
-            <h2 class="card__title">Thêm/Sửa đối tác</h2>
-        </div>
-        <div class="form-grid">
-            <div class="form-group">
-                <label class="form-label">Đối tác <span class="required">*</span></label>
-                <input class="input" placeholder="Nhập tên đối tác" type="text">
-            </div>
-            <div class="form-group">
-                <label class="form-label">Loại <span class="required">*</span></label>
-                <select class="form-select">
-                    <option>Khách hàng</option>
-                    <option>Nhà cung cấp</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label class="form-label">Hạn mức tín dụng <span class="required">*</span></label>
-                <input class="input" placeholder="500.000.000" type="text">
-            </div>
-            <div class="form-group">
-                <label class="form-label">Số ngày nợ</label>
-                <input class="input" type="number" value="30">
-            </div>
-            <div class="form-group">
-                <label class="form-label">% Chiết khấu thanh toán sớm</label>
-                <input class="input" step="0.1" type="number" value="2">
-            </div>
-            <div class="form-group">
-                <label class="form-label">% Cảnh báo</label>
-                <input class="input" type="number" value="80">
-            </div>
-        </div>
-        <div class="action-bar">
-            <button class="btn btn--outline">Hủy</button>
-            <button class="btn btn--primary">Lưu</button>
-        </div>
-    </div>
+</div>
 
-    <!-- Aging Standard (readonly) -->
-    <div class="card">
-        <div class="card__header">
-            <h2 class="card__title">Chuẩn Aging (readonly)</h2>
+<!-- ============================================================
+     MODAL UPDATE — PATTERN-005
+     Modal = overlay surface, dùng chung form schema với Màn B
+     Cấu trúc: Modal Header → Modal Fn Area (actions) → Form Content
+     FA-001 áp dụng cho modal: nút Lưu/Hủy NGAY DƯỚI tiêu đề modal
+     ============================================================ -->
+<div class="modal-overlay" id="apa101-modal-update" role="dialog"
+     aria-labelledby="apa101-modal-title"
+     aria-modal="true">
+    <div class="modal-dialog">
+        <!-- Modal Header -->
+        <div class="modal-header">
+            <span class="modal-header__title" id="apa101-modal-title"></span>
         </div>
-        <div class="card__body">
-            <div class="info-box">
-                <div class="info-box__title">📋 Bucket Aging Chuẩn — Không thể chỉnh sửa</div>
-                <table class="data-table">
-                    <thead>
-                    <tr>
-                        <th>Bucket ID</th>
-                        <th>Nhãn</th>
-                        <th>Days Past Due</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    <tr>
-                        <td>CURRENT</td>
-                        <td>Trong hạn</td>
-                        <td>≤ 0 ngày</td>
-                    </tr>
-                    <tr>
-                        <td>PD1_30</td>
-                        <td>Quá hạn 1–30 ngày</td>
-                        <td>1–30 ngày</td>
-                    </tr>
-                    <tr>
-                        <td>PD31_60</td>
-                        <td>Quá hạn 31–60 ngày</td>
-                        <td>31–60 ngày</td>
-                    </tr>
-                    <tr>
-                        <td>PD61_90</td>
-                        <td>Quá hạn 61–90 ngày</td>
-                        <td>61–90 ngày</td>
-                    </tr>
-                    <tr>
-                        <td>PD90P</td>
-                        <td>Quá hạn >90 ngày</td>
-                        <td>> 90 ngày</td>
-                    </tr>
-                    </tbody>
-                </table>
-            </div>
+        <!-- Modal Fn Area — FA-001: NGAY DƯỚI tiêu đề -->
+        <div class="modal-fn-area">
+            <button class="btn btn--primary" id="apa101-modal-save" type="button">
+                <span id="apa101-btn-save-label"></span>
+            </button>
+            <button class="btn btn--outline" id="apa101-modal-cancel" type="button">
+                <span id="apa101-btn-cancel-label"></span>
+            </button>
+        </div>
+        <!-- Modal Body: Form Content -->
+        <div class="modal-body">
+            <form class="form-grid" id="apa101-modal-form" novalidate autocomplete="off">
+                <div class="form-group">
+                    <label class="form-label" for="apa101-f-name">
+                        <span id="apa101-lbl-name"></span>
+                        <span class="required">*</span>
+                    </label>
+                    <input class="form-input" id="apa101-f-name" type="text" maxlength="200" required>
+                    <span class="form-error" id="apa101-err-name"></span>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="apa101-f-type">
+                        <span id="apa101-lbl-type"></span>
+                        <span class="required">*</span>
+                    </label>
+                    <select class="form-select" id="apa101-f-type" required></select>
+                    <span class="form-error" id="apa101-err-type"></span>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="apa101-f-credit">
+                        <span id="apa101-lbl-credit"></span>
+                        <span class="required">*</span>
+                    </label>
+                    <input class="form-input" id="apa101-f-credit" type="number" min="1" step="1000000" required>
+                    <span class="form-error" id="apa101-err-credit"></span>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="apa101-f-days">
+                        <span id="apa101-lbl-days"></span>
+                    </label>
+                    <input class="form-input" id="apa101-f-days" type="number" min="1" max="365" value="30">
+                    <span class="form-error" id="apa101-err-days"></span>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="apa101-f-discount">
+                        <span id="apa101-lbl-discount"></span>
+                    </label>
+                    <input class="form-input" id="apa101-f-discount" type="number" min="0" max="100" step="0.1" value="0">
+                    <span class="form-error" id="apa101-err-discount"></span>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="apa101-f-warning">
+                        <span id="apa101-lbl-warning"></span>
+                    </label>
+                    <input class="form-input" id="apa101-f-warning" type="number" min="50" max="100" step="1" value="80">
+                    <span class="form-error" id="apa101-err-warning"></span>
+                </div>
+            </form>
         </div>
     </div>
 </div>
+
+<!-- ============================================================
+     MODAL CONFIRM DELETE — §PATTERN-005 §7
+     Cấu trúc: Title → Fn Area (Xóa/Có → confirm, Hủy/Không → cancel) → Message
+     ============================================================ -->
+<div class="modal-overlay" id="apa101-modal-confirm" role="dialog"
+     aria-labelledby="apa101-confirm-title"
+     aria-modal="true">
+    <div class="modal-dialog" style="width: 400px;">
+        <div class="modal-header">
+            <span class="modal-header__title" id="apa101-confirm-title"></span>
+        </div>
+        <div class="modal-fn-area">
+            <button class="btn btn--danger" id="apa101-confirm-ok" type="button">
+                <span id="apa101-confirm-ok-label"></span>
+            </button>
+            <button class="btn btn--outline" id="apa101-confirm-cancel" type="button">
+                <span id="apa101-confirm-cancel-label"></span>
+            </button>
+        </div>
+        <div class="modal-body">
+            <p id="apa101-confirm-message" style="margin:0; font-size:13px; color:var(--uk-app-text);"></p>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================
+     JAVASCRIPT — 5-layer architecture (apa-001 canonical)
+     ============================================================ -->
+<script>
+/* ============================================================
+ * LAYER 1: I18N SERVICE — sequential keys APA101_N
+ * §36D: Tất cả user-visible text qua i18n.getText()
+ * ============================================================ */
+var i18n = (function() {
+    var _messages = {
+        vi: {
+            'APA101_1': 'Hạn mức tín dụng & Kỳ hạn',
+            'APA101_2': 'Thêm đối tác',
+            'APA101_3': 'Nhập danh sách',
+            'APA101_4': 'Hạn mức đối tác',
+            'APA101_5': 'Chuẩn Aging',
+            'APA101_6': 'Tìm kiếm...',
+            'APA101_7': 'Danh sách đối tác',
+            'APA101_8': 'Đối tác',
+            'APA101_9': 'Loại',
+            'APA101_10': 'Hạn mức',
+            'APA101_11': 'Kỳ hạn',
+            'APA101_12': 'ngày',
+            'APA101_13': '% CK sớm',
+            'APA101_14': '% Cảnh báo',
+            'APA101_15': 'Thao tác',
+            'APA101_16': 'Sửa',
+            'APA101_17': 'Đăng ký',
+            'APA101_18': 'Thông tin đối tác',
+            'APA101_19': 'Tên đối tác',
+            'APA101_20': 'Loại đối tác',
+            'APA101_21': 'Hạn mức tín dụng',
+            'APA101_22': 'Kỳ hạn thanh toán',
+            'APA101_23': '% Chiết khấu sớm',
+            'APA101_24': '% Cảnh báo',
+            'APA101_25': 'Lưu',
+            'APA101_26': 'Hủy',
+            'APA101_27': 'Trong hạn',
+            'APA101_28': '1–30 ngày',
+            'APA101_29': '31–60 ngày',
+            'APA101_30': '61–90 ngày',
+            'APA101_31': 'Trên 90 ngày',
+            'APA101_32': 'Mã bucket',
+            'APA101_33': 'Nhãn',
+            'APA101_34': 'Số ngày',
+            'APA101_35': 'Không thể chỉnh sửa',
+            'APA101_36': 'Chưa có đối tác nào. Nhấn "Thêm đối tác" để bắt đầu.',
+            'APA101_37': 'Không tải được danh sách đối tác. Thử lại.',
+            'APA101_38': 'Thử lại',
+            'APA101_39': 'Tên đối tác không được để trống',
+            'APA101_40': 'Hạn mức phải lớn hơn 0',
+            'APA101_41': 'Kỳ hạn phải từ 1 đến 365 ngày',
+            'APA101_42': 'Tỷ lệ phải từ 0% đến 100%',
+            'APA101_43': 'Ngưỡng cảnh báo phải từ 50% đến 100%',
+            'APA101_44': 'Đã thêm đối tác thành công',
+            'APA101_45': 'Đã cập nhật đối tác thành công',
+            'APA101_46': 'Khách hàng',
+            'APA101_47': 'Nhà cung cấp',
+            'APA101_48': 'Có lỗi xảy ra. Vui lòng thử lại.',
+            'APA101_49': 'Xóa',
+            'APA101_50': 'Bạn có chắc chắn muốn xóa đối tác này?',
+            'APA101_51': 'Đã xóa đối tác'
+        }
+    };
+    var _lang = 'vi';
+    return {
+        getText: function(key) { return _messages[_lang]?.[key] || key; },
+        setLanguage: function(lang) { if (_messages[lang]) _lang = lang; }
+    };
+})();
+
+/* ============================================================
+ * LAYER 2: DOMAIN DATA SOURCE
+ * ============================================================ */
+var DomainData = {
+    buckets: [
+        { id: 'CURRENT',  labelKey: 'APA101_27', minDays: 0, maxDays: 0 },
+        { id: 'PD1_30',  labelKey: 'APA101_28', minDays: 1, maxDays: 30 },
+        { id: 'PD31_60', labelKey: 'APA101_29', minDays: 31, maxDays: 60 },
+        { id: 'PD61_90', labelKey: 'APA101_30', minDays: 61, maxDays: 90 },
+        { id: 'PD90P',   labelKey: 'APA101_31', minDays: 91, maxDays: null }
+    ],
+    partners: [
+        { id: 'p-001', name: 'Công ty ABC', partnerType: 'CUSTOMER', creditLimit: 500000000, paymentDays: 30, earlyDiscountRate: 2, warningPct: 80 },
+        { id: 'p-002', name: 'Công ty XYZ', partnerType: 'CUSTOMER', creditLimit: 1000000000, paymentDays: 45, earlyDiscountRate: 1.5, warningPct: 75 },
+        { id: 'p-003', name: 'Công ty Cung ứng A', partnerType: 'SUPPLIER', creditLimit: 800000000, paymentDays: 30, earlyDiscountRate: 3, warningPct: 85 }
+    ]
+};
+
+function fmtMoney(amount) {
+    if (amount >= 1000000000) return (amount / 1000000000).toFixed(1).replace('.0', '') + ' tỷ';
+    if (amount >= 1000000) return (amount / 1000000).toFixed(0) + ' triệu';
+    return amount.toLocaleString('vi-VN');
+}
+
+/* ============================================================
+ * LAYER 3: DIALOG SERVICE
+ * §36A: Success/Error feedback
+ * ============================================================ */
+var DialogService = {
+    showSuccess: function(msg) {
+        var t = document.createElement('div');
+        t.setAttribute('role', 'status');
+        t.setAttribute('aria-live', 'polite');
+        t.style.cssText = 'position:fixed;top:20px;right:20px;background:var(--uk-app-success);color:#fff;padding:12px 20px;border-radius:8px;font-size:13px;z-index:9999;box-shadow:0 4px 12px rgba(0,0,0,0.15);animation:dlgFadeIn 0.3s';
+        t.textContent = msg;
+        document.body.appendChild(t);
+        setTimeout(function() { t.style.animation = 'dlgFadeOut 0.3s'; setTimeout(function() { t.remove(); }, 300); }, 3000);
+    },
+    showError: function(msg) {
+        var t = document.createElement('div');
+        t.setAttribute('role', 'alert');
+        t.style.cssText = 'position:fixed;top:20px;right:20px;background:var(--uk-app-danger);color:#fff;padding:12px 20px;border-radius:8px;font-size:13px;z-index:9999;box-shadow:0 4px 12px rgba(0,0,0,0.15);animation:dlgFadeIn 0.3s';
+        t.textContent = msg;
+        document.body.appendChild(t);
+        setTimeout(function() { t.style.animation = 'dlgFadeOut 0.3s'; setTimeout(function() { t.remove(); }, 300); }, 4000);
+    }
+};
+
+var _s = document.createElement('style');
+_s.textContent = '@keyframes dlgFadeIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}@keyframes dlgFadeOut{from{opacity:1}to{opacity:0}}';
+document.head.appendChild(_s);
+
+/* ============================================================
+ * LAYER 4: MOCK SERVICE
+ * ============================================================ */
+var MockService = {
+    getPartners: function(query) {
+        return new Promise(function(resolve) {
+            setTimeout(function() {
+                var list = DomainData.partners;
+                if (query && query.trim()) {
+                    list = DomainData.partners.filter(function(p) {
+                        return p.name.toLowerCase().includes(query.toLowerCase());
+                    });
+                }
+                resolve({ items: list, total: list.length });
+            }, 600);
+        });
+    },
+    createPartner: function(data) {
+        return new Promise(function(resolve) {
+            setTimeout(function() {
+                var p = Object.assign({}, data, { id: 'p-' + Date.now() });
+                DomainData.partners.push(p);
+                resolve(p);
+            }, 400);
+        });
+    },
+    updatePartner: function(id, data) {
+        return new Promise(function(resolve) {
+            setTimeout(function() {
+                var idx = DomainData.partners.findIndex(function(p) { return p.id === id; });
+                if (idx !== -1) {
+                    DomainData.partners[idx] = Object.assign({}, DomainData.partners[idx], data);
+                    resolve(DomainData.partners[idx]);
+                }
+            }, 400);
+        });
+    }
+};
+
+/* ============================================================
+ * LAYER 5: COMPONENT FACTORY — §36B Component Factory
+ * ============================================================ */
+var CF = {
+    // Buttons — §BTN-HEIGHT-001, LINT-R-08
+    btn: function(cfg) {
+        var b = document.createElement('button');
+        b.className = 'btn btn--' + (cfg.variant || 'outline');
+        if (cfg.size) b.classList.add('btn--' + cfg.size);
+        b.id = cfg.id || '';
+        b.type = cfg.type || 'button';
+        b.disabled = !!cfg.disabled;
+        if (cfg.label) b.textContent = cfg.label;
+        if (cfg.onclick) b.addEventListener('click', cfg.onclick);
+        return b;
+    },
+
+    // Skeleton rows — §36B
+    skeletonRows: function(n) {
+        var h = '';
+        for (var i = 0; i < n; i++) {
+            h += '<tr class="skeleton-row">' +
+                '<td class="col-check"><div class="skeleton" style="width:16px;height:16px;border-radius:3px;margin:0 auto;"></div></td>' +
+                '<td><div class="skeleton skeleton-cell"></div></td>' +
+                '<td><div class="skeleton skeleton-cell--badge"></div></td>' +
+                '<td class="right"><div class="skeleton skeleton-cell--money"></div></td>' +
+                '<td class="right"><div class="skeleton skeleton-cell--sm"></div></td>' +
+                '<td class="right"><div class="skeleton skeleton-cell--sm"></div></td>' +
+                '<td class="right"><div class="skeleton skeleton-cell--sm"></div></td></tr>';
+        }
+        return h;
+    },
+
+    // Partner table — §36A, §A4 IMP-03 forbidden
+    partnerTable: function(partners, selectedId, onCheck) {
+        var card = document.createElement('div');
+        card.className = 'card';
+
+        var hdr = document.createElement('div');
+        hdr.className = 'card__header';
+        var title = document.createElement('h2');
+        title.className = 'card__title';
+        title.id = 'apa101-table-title';
+        title.textContent = i18n.getText('APA101_7');
+        hdr.appendChild(title);
+        card.appendChild(hdr);
+
+        var body = document.createElement('div');
+        body.className = 'card__body';
+
+        var tbl = document.createElement('table');
+        tbl.className = 'data-table';
+        tbl.setAttribute('aria-labelledby', 'apa101-table-title');
+
+        // THEAD
+        var thead = document.createElement('thead');
+        var hrow = document.createElement('tr');
+        [['col-check', ''], ['APA101_8'], ['APA101_9'], ['APA101_10', 'right'],
+         ['APA101_11', 'right'], ['APA101_13', 'right'], ['APA101_14', 'right']].forEach(function(c) {
+            var th = document.createElement('th');
+            if (c[1]) th.classList.add(c[1]);
+            th.textContent = c[0] === 'col-check' ? '' : i18n.getText(c[0]);
+            hrow.appendChild(th);
+        });
+        thead.appendChild(hrow);
+        tbl.appendChild(thead);
+
+        // TBODY
+        var tbody = document.createElement('tbody');
+        tbody.id = 'apa101-tbody';
+
+        partners.forEach(function(p) {
+            var tr = document.createElement('tr');
+            if (selectedId === p.id) {
+                tr.classList.add('selected');
+            }
+
+            // Checkbox cell
+            var tdChk = document.createElement('td');
+            tdChk.className = 'col-check';
+            var chk = document.createElement('input');
+            chk.type = 'checkbox';
+            chk.className = 'row-check';
+            chk.id = 'chk-' + p.id;
+            chk.checked = selectedId === p.id;
+            chk.setAttribute('aria-label', p.name);
+            chk.addEventListener('change', function() { onCheck(p.id, chk.checked); });
+            tdChk.appendChild(chk);
+
+            // Name
+            var tdName = document.createElement('td');
+            tdName.textContent = p.name;
+
+            // Type badge
+            var tdType = document.createElement('td');
+            var badge = document.createElement('span');
+            badge.className = 'badge ' + (p.partnerType === 'CUSTOMER' ? 'badge--customer' : 'badge--supplier');
+            badge.textContent = i18n.getText(p.partnerType === 'CUSTOMER' ? 'APA101_46' : 'APA101_47');
+            tdType.appendChild(badge);
+
+            // Credit
+            var tdCredit = document.createElement('td');
+            tdCredit.className = 'money';
+            tdCredit.textContent = fmtMoney(p.creditLimit);
+
+            // Days
+            var tdDays = document.createElement('td');
+            tdDays.className = 'right';
+            tdDays.textContent = p.paymentDays + ' ' + i18n.getText('APA101_12');
+
+            // Discount
+            var tdDisc = document.createElement('td');
+            tdDisc.className = 'right';
+            tdDisc.textContent = p.earlyDiscountRate + '%';
+
+            // Warning
+            var tdWarn = document.createElement('td');
+            tdWarn.className = 'right';
+            tdWarn.textContent = p.warningPct + '%';
+
+            tr.appendChild(tdChk); tr.appendChild(tdName); tr.appendChild(tdType);
+            tr.appendChild(tdCredit); tr.appendChild(tdDays);
+            tr.appendChild(tdDisc); tr.appendChild(tdWarn);
+            tbody.appendChild(tr);
+        });
+
+        tbl.appendChild(tbody);
+        body.appendChild(tbl);
+        card.appendChild(body);
+        return card;
+    },
+
+    // Empty state — §36A
+    emptyState: function() {
+        var s = document.createElement('div');
+        s.className = 'empty-state';
+        s.setAttribute('role', 'status');
+        var icon = document.createElement('div');
+        icon.className = 'empty-state__icon';
+        icon.textContent = '📋';
+        var msg = document.createElement('div');
+        msg.className = 'empty-state__message';
+        msg.textContent = i18n.getText('APA101_36');
+        s.appendChild(icon); s.appendChild(msg);
+        return s;
+    },
+
+    // Error state — §36A
+    errorState: function(onRetry) {
+        var s = document.createElement('div');
+        s.className = 'error-state';
+        s.setAttribute('role', 'alert');
+        var icon = document.createElement('div');
+        icon.className = 'error-state__icon';
+        icon.textContent = '⚠️';
+        var msg = document.createElement('div');
+        msg.className = 'error-state__message';
+        msg.textContent = i18n.getText('APA101_37');
+        var retryBtn = CF.btn({ id: 'apa101-retry', label: i18n.getText('APA101_38'), onclick: onRetry });
+        s.appendChild(icon); s.appendChild(msg); s.appendChild(retryBtn);
+        return s;
+    },
+
+    // Aging table — §36A
+    agingTable: function() {
+        var tbl = document.createElement('table');
+        tbl.className = 'data-table';
+        tbl.setAttribute('aria-label', i18n.getText('APA101_5'));
+
+        var thead = document.createElement('thead');
+        var hrow = document.createElement('tr');
+        ['APA101_32', 'APA101_33', 'APA101_34'].forEach(function(k) {
+            var th = document.createElement('th');
+            th.setAttribute('scope', 'col');
+            th.textContent = i18n.getText(k);
+            hrow.appendChild(th);
+        });
+        thead.appendChild(hrow);
+        tbl.appendChild(thead);
+
+        var tbody = document.createElement('tbody');
+        DomainData.buckets.forEach(function(b) {
+            var tr = document.createElement('tr');
+            var tdId = document.createElement('td');
+            var code = document.createElement('code');
+            code.textContent = b.id;
+            tdId.appendChild(code);
+            var tdLabel = document.createElement('td');
+            tdLabel.textContent = i18n.getText(b.labelKey);
+            var tdDays = document.createElement('td');
+            tdDays.className = 'right';
+            tdDays.textContent = b.maxDays === null
+                ? '> ' + b.minDays + ' ' + i18n.getText('APA101_12')
+                : (b.minDays === b.maxDays ? b.minDays + ' ' + i18n.getText('APA101_12') : b.minDays + '–' + b.maxDays + ' ' + i18n.getText('APA101_12'));
+            tr.appendChild(tdId); tr.appendChild(tdLabel); tr.appendChild(tdDays);
+            tbody.appendChild(tr);
+        });
+        tbl.appendChild(tbody);
+        return tbl;
+    }
+};
+
+/* ============================================================
+ * SCREEN CONTROLLER
+ * State machine: INITIAL → LOADING → LOADED → ERROR
+ * PATTERN-005: Màn A (list) + Modal Update
+ * ============================================================ */
+var ScreenApp = {
+    state: 'INITIAL',
+    currentTab: 'partners',
+    selectedId: null,
+    editingId: null,
+
+    init: function() {
+        this._renderInitial();
+        this._bindGlobalEvents();
+        this.loadPartners();
+    },
+
+    // ── Render Initial ──────────────────────────────────
+    _renderInitial: function() {
+        // Page title
+        document.getElementById('apa101-title').textContent = i18n.getText('APA101_1');
+
+        // Fn Area — FA-001: NGAY dưới page header
+        var fnArea = document.getElementById('apa101-fn-area');
+
+        // Đăng ký — 1 button duy nhất
+        // Có check → Update modal | Không check → Create modal
+        var regBtn = CF.btn({
+            id: 'apa101-btn-reg',
+            label: i18n.getText('APA101_17'),
+            variant: 'primary',
+            onclick: function() { ScreenApp.openRegisterModal(); }
+        });
+        this._regBtn = regBtn;
+        fnArea.appendChild(regBtn);
+
+        // Xóa — enabled khi có check
+        var deleteBtn = CF.btn({
+            id: 'apa101-btn-delete',
+            label: i18n.getText('APA101_49'),
+            variant: 'danger',
+            disabled: true,
+            onclick: function() { ScreenApp.confirmDelete(); }
+        });
+        this._deleteBtn = deleteBtn;
+        fnArea.appendChild(deleteBtn);
+
+        // Import master
+        fnArea.appendChild(CF.btn({
+            id: 'apa101-btn-import',
+            label: i18n.getText('APA101_3'),
+            onclick: function() { DialogService.showSuccess(i18n.getText('APA101_3') + ' — Coming soon'); }
+        }));
+
+        // Tab strip
+        var tabStrip = document.getElementById('apa101-tab-strip');
+
+        var tabPartners = document.createElement('button');
+        tabPartners.className = 'tab active';
+        tabPartners.setAttribute('aria-pressed', 'true');
+        tabPartners.textContent = i18n.getText('APA101_4');
+        tabPartners.addEventListener('click', function() { ScreenApp.switchTab('partners'); });
+
+        var tabAging = document.createElement('button');
+        tabAging.className = 'tab';
+        tabAging.setAttribute('aria-pressed', 'false');
+        tabAging.textContent = i18n.getText('APA101_5');
+        tabAging.addEventListener('click', function() { ScreenApp.switchTab('aging'); });
+
+        tabStrip.appendChild(tabPartners);
+        tabStrip.appendChild(tabAging);
+
+        // Aging tab content
+        document.getElementById('apa101-aging-title').textContent = i18n.getText('APA101_5');
+        document.getElementById('apa101-aging-info-title').textContent = i18n.getText('APA101_5');
+        document.getElementById('apa101-aging-info-subtitle').textContent = i18n.getText('APA101_35');
+        document.getElementById('apa101-aging-table').appendChild(CF.agingTable());
+
+        // Form labels
+        document.getElementById('apa101-lbl-name').textContent = i18n.getText('APA101_19');
+        document.getElementById('apa101-lbl-type').textContent = i18n.getText('APA101_20');
+        document.getElementById('apa101-lbl-credit').textContent = i18n.getText('APA101_21');
+        document.getElementById('apa101-lbl-days').textContent = i18n.getText('APA101_22');
+        document.getElementById('apa101-lbl-discount').textContent = i18n.getText('APA101_23');
+        document.getElementById('apa101-lbl-warning').textContent = i18n.getText('APA101_24');
+
+        // Modal labels
+        document.getElementById('apa101-btn-cancel-label').textContent = i18n.getText('APA101_26');
+        document.getElementById('apa101-btn-save-label').textContent = i18n.getText('APA101_25');
+    },
+
+    // ── Global event bindings ─────────────────────────────
+    _bindGlobalEvents: function() {
+        // Modal Cancel
+        document.getElementById('apa101-modal-cancel')
+            .addEventListener('click', function() { ScreenApp.closeModal(); });
+
+        // Modal Save — SHARED form logic
+        document.getElementById('apa101-modal-save')
+            .addEventListener('click', function() { ScreenApp.saveFromModal(); });
+
+        // Modal overlay click outside → close
+        document.getElementById('apa101-modal-update')
+            .addEventListener('click', function(e) {
+                if (e.target === this) ScreenApp.closeModal();
+            });
+
+        // Confirm modal events
+        document.getElementById('apa101-confirm-cancel')
+            .addEventListener('click', function() { ScreenApp.closeConfirmModal(); });
+        document.getElementById('apa101-confirm-ok')
+            .addEventListener('click', function() { ScreenApp.performDelete(); });
+        document.getElementById('apa101-modal-confirm')
+            .addEventListener('click', function(e) {
+                if (e.target === this) ScreenApp.closeConfirmModal();
+            });
+
+        // Escape key — §PATTERN-005 §9.3
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                var modal = document.getElementById('apa101-modal-update');
+                var confirm = document.getElementById('apa101-modal-confirm');
+                if (modal.classList.contains('open')) {
+                    ScreenApp.closeModal();
+                } else if (confirm.classList.contains('open')) {
+                    ScreenApp.closeConfirmModal();
+                }
+            }
+        });
+    },
+
+    // ── Tab navigation ───────────────────────────────────
+    switchTab: function(tab) {
+        this.currentTab = tab;
+        var tabs = document.querySelectorAll('.tab');
+        tabs.forEach(function(t, i) {
+            var isPartners = i === 0;
+            t.classList.toggle('active', (isPartners && tab === 'partners') || (!isPartners && tab === 'aging'));
+            t.setAttribute('aria-pressed', (isPartners && tab === 'partners') || (!isPartners && tab === 'aging'));
+        });
+        document.getElementById('apa101-tab-partners').style.display = tab === 'partners' ? '' : 'none';
+        document.getElementById('apa101-tab-aging').style.display = tab === 'aging' ? '' : 'none';
+    },
+
+    // ── Load Partners — State: LOADING → LOADED/ERROR ───
+    loadPartners: function() {
+        var self = this;
+        var card = document.getElementById('apa101-card-partners');
+        this.state = 'LOADING';
+
+        // Skeleton
+        card.innerHTML = '';
+        var hdr = document.createElement('div');
+        hdr.className = 'card__header';
+        var t = document.createElement('h2');
+        t.className = 'card__title';
+        t.textContent = i18n.getText('APA101_7');
+        hdr.appendChild(t);
+        card.appendChild(hdr);
+
+        var body = document.createElement('div');
+        body.className = 'card__body';
+        body.id = 'apa101-partner-body';
+        var tbl = document.createElement('table');
+        tbl.className = 'data-table';
+        tbl.innerHTML = '<thead><tr><th class="col-check"></th><th></th><th></th><th class="right"></th><th class="right"></th><th class="right"></th><th class="right"></th></tr></thead><tbody id="apa101-tbody-skeleton">' + CF.skeletonRows(4) + '</tbody>';
+        body.appendChild(tbl);
+        card.appendChild(body);
+
+        MockService.getPartners('').then(function(result) {
+            self.state = 'LOADED';
+            self._renderPartnerBody(result.items);
+        }).catch(function() {
+            self.state = 'ERROR';
+            self._renderPartnerBody([]);
+        });
+    },
+
+    _renderPartnerBody: function(partners) {
+        var body = document.getElementById('apa101-partner-body');
+        body.innerHTML = '';
+
+        if (partners.length === 0) {
+            body.appendChild(CF.emptyState());
+            return;
+        }
+
+        var table = CF.partnerTable(
+            partners,
+            this.selectedId,
+            function(id, checked) { ScreenApp.onCheckRow(id, checked); }
+        );
+        var tableBody = table.querySelector('.card__body');
+        body.appendChild(tableBody);
+    },
+
+    // ── Checkbox selection — update selectedId, re-render table ──
+    onCheckRow: function(id, checked) {
+        if (checked) {
+            this.selectedId = id;
+        } else if (this.selectedId === id) {
+            this.selectedId = null;
+        }
+        // Update Delete button state
+        if (this._deleteBtn) this._deleteBtn.disabled = !this.selectedId;
+        // Re-render table to update checkbox visual state + selected row
+        MockService.getPartners('').then(function(r) {
+            ScreenApp._renderPartnerBody(r.items);
+        });
+    },
+
+    // ── Đăng ký button: có check → Update, không check → Create ─
+    openRegisterModal: function() {
+        var self = this;
+        if (this.selectedId) {
+            // UPDATE: có check → mở modal với dữ liệu đã chọn
+            var partner = DomainData.partners.find(function(p) { return p.id === self.selectedId; });
+            if (!partner) return;
+            this.editingId = this.selectedId;
+            document.getElementById('apa101-modal-title').textContent =
+                i18n.getText('APA101_18') + ': ' + partner.name;
+            this._populateForm(partner);
+        } else {
+            // CREATE: không check → mở modal form trắng
+            this.editingId = null;
+            document.getElementById('apa101-modal-title').textContent = i18n.getText('APA101_2');
+            this._populateForm(null);
+        }
+        this._openModal();
+        document.getElementById('apa101-f-name').focus();
+    },
+
+    // ── Modal open/close ──────────────────────────────────
+    _openModal: function() {
+        var modal = document.getElementById('apa101-modal-update');
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    },
+
+    closeModal: function() {
+        var modal = document.getElementById('apa101-modal-update');
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+        this.editingId = null;
+        this.clearFormErrors();
+    },
+
+    // ── SHARED Form Logic — PATTERN-005 §5
+    // Dùng chung cho Create (Màn B) và Update (Modal)
+    // Chỉ khác: navigation context
+    // ──────────────────────────────────────────────────────
+    _populateForm: function(partner) {
+        this.clearFormErrors();
+
+        var nameInput = document.getElementById('apa101-f-name');
+        var typeSelect = document.getElementById('apa101-f-type');
+        var creditInput = document.getElementById('apa101-f-credit');
+        var daysInput = document.getElementById('apa101-f-days');
+        var discountInput = document.getElementById('apa101-f-discount');
+        var warningInput = document.getElementById('apa101-f-warning');
+
+        if (partner) {
+            nameInput.value = partner.name;
+            creditInput.value = partner.creditLimit;
+            daysInput.value = partner.paymentDays;
+            discountInput.value = partner.earlyDiscountRate;
+            warningInput.value = partner.warningPct;
+        } else {
+            nameInput.value = '';
+            creditInput.value = '';
+            daysInput.value = '30';
+            discountInput.value = '0';
+            warningInput.value = '80';
+        }
+
+        // Populate type select
+        if (typeSelect.options.length <= 1) {
+            typeSelect.innerHTML = '';
+            var optCust = document.createElement('option');
+            optCust.value = 'CUSTOMER';
+            optCust.textContent = i18n.getText('APA101_46');
+            var optSup = document.createElement('option');
+            optSup.value = 'SUPPLIER';
+            optSup.textContent = i18n.getText('APA101_47');
+            typeSelect.appendChild(optCust);
+            typeSelect.appendChild(optSup);
+        }
+        if (partner) {
+            typeSelect.value = partner.partnerType;
+        } else {
+            typeSelect.value = '';
+        }
+    },
+
+    // ── Validation — §PATTERN-005 §6, §domain design BR-101
+    validateForm: function() {
+        var errors = [];
+        var name = document.getElementById('apa101-f-name').value.trim();
+        var type = document.getElementById('apa101-f-type').value;
+        var credit = parseFloat(document.getElementById('apa101-f-credit').value);
+        var days = parseInt(document.getElementById('apa101-f-days').value) || 30;
+        var discount = parseFloat(document.getElementById('apa101-f-discount').value) || 0;
+        var warning = parseFloat(document.getElementById('apa101-f-warning').value) || 80;
+
+        if (!name) errors.push({ f: 'name', m: 'APA101_39' });
+        if (!type) errors.push({ f: 'type', m: 'APA101_39' });
+        if (!credit || credit <= 0) errors.push({ f: 'credit', m: 'APA101_40' });
+        if (days < 1 || days > 365) errors.push({ f: 'days', m: 'APA101_41' });
+        if (discount < 0 || discount > 100) errors.push({ f: 'discount', m: 'APA101_42' });
+        if (warning < 50 || warning > 100) errors.push({ f: 'warning', m: 'APA101_43' });
+
+        return errors;
+    },
+
+    showFormErrors: function(errors) {
+        this.clearFormErrors();
+        errors.forEach(function(e) {
+            var errEl = document.getElementById('apa101-err-' + e.f);
+            if (errEl) { errEl.textContent = i18n.getText(e.m); errEl.classList.add('visible'); }
+            var inputEl = document.getElementById('apa101-f-' + e.f);
+            if (inputEl) inputEl.classList.add('error');
+        });
+    },
+
+    clearFormErrors: function() {
+        document.querySelectorAll('.form-error').forEach(function(el) {
+            el.classList.remove('visible');
+            el.textContent = '';
+        });
+        document.querySelectorAll('.form-input.error, .form-select.error').forEach(function(el) {
+            el.classList.remove('error');
+        });
+    },
+
+    // ── Save — SHARED API logic ──────────────────────────
+    saveFromModal: function() {
+        var self = this;
+        var errors = this.validateForm();
+        if (errors.length > 0) { this.showFormErrors(errors); return; }
+
+        var data = {
+            name: document.getElementById('apa101-f-name').value.trim(),
+            partnerType: document.getElementById('apa101-f-type').value,
+            creditLimit: parseFloat(document.getElementById('apa101-f-credit').value),
+            paymentDays: parseInt(document.getElementById('apa101-f-days').value) || 30,
+            earlyDiscountRate: parseFloat(document.getElementById('apa101-f-discount').value) || 0,
+            warningPct: parseFloat(document.getElementById('apa101-f-warning').value) || 80
+        };
+
+        var promise = this.editingId
+            ? MockService.updatePartner(this.editingId, data)
+            : MockService.createPartner(data);
+
+        promise.then(function() {
+            DialogService.showSuccess(i18n.getText(self.editingId ? 'APA101_45' : 'APA101_44'));
+            self.closeModal();
+            self.selectedId = null;
+            self.loadPartners();
+        }).catch(function() {
+            DialogService.showError(i18n.getText('APA101_48'));
+        });
+    }
+};
+
+/* ============================================================
+ * INIT — §36B State machine
+ * ============================================================ */
+document.addEventListener('DOMContentLoaded', function() {
+    ScreenApp.init();
+});
+</script>
 </body>
 </html>

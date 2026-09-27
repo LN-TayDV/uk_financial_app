@@ -370,6 +370,11 @@
             background: var(--uk-app-success-bg);
             color: var(--uk-app-success);
         }
+        .badge--fresh   { background: var(--uk-app-success-bg); color: var(--uk-app-success); }
+        .badge--warning { background: var(--uk-app-warning-bg); color: var(--uk-app-warning); }
+        .badge--stale   { background: #fed7aa; color: #9a3412; }
+        .badge--failed  { background: var(--uk-app-danger-bg); color: var(--uk-app-danger); }
+        .badge--nodata  { background: #f1f5f9; color: #475569; }
 
         /* ===== EMPTY STATE ===== */
         .empty-state {
@@ -514,10 +519,13 @@
     };
 
     // ============================================================================
-    // LAYER 2: DOMAIN DATA SOURCE
+    // LAYER 2: DOMAIN DATA SOURCE (Research-aligned)
+    // research: APA-002-AP-Aging-DPO-Payment-Schedule-Research-and-Domain-Decisions.md
     // ============================================================================
     const DomainDataSource = {
         company: { name: 'ABC', fullName: 'Công ty TNHH Đầu tư và Thương mại ABC' },
+        // Stale indicator per research §7
+        dataFreshness: 'FRESH',
         periods: [
             { id: '2026-06', label: '06/2026', isCurrent: true },
             { id: '2026-05', label: '05/2026', isCurrent: false }
@@ -530,9 +538,12 @@
                 dueDate: '2026-06-25',
                 amount: 500,
                 earlyDiscountPct: 2,
+                earlyDiscountAvailable: true,
                 savingAmount: 10,
+                daysToEarlyDiscount: 20,
                 isPastDue: false,
-                bucket: 'CURRENT'
+                bucket: 'CURRENT',
+                dataFreshness: 'FRESH'
             },
             {
                 id: 'SCH-002',
@@ -541,9 +552,12 @@
                 dueDate: '2026-06-27',
                 amount: 300,
                 earlyDiscountPct: 1,
+                earlyDiscountAvailable: true,
                 savingAmount: 3,
+                daysToEarlyDiscount: 15,
                 isPastDue: false,
-                bucket: 'CURRENT'
+                bucket: 'CURRENT',
+                dataFreshness: 'FRESH'
             },
             {
                 id: 'SCH-003',
@@ -552,15 +566,19 @@
                 dueDate: '2026-06-28',
                 amount: 200,
                 earlyDiscountPct: 0,
+                earlyDiscountAvailable: false,
                 savingAmount: 0,
+                daysToEarlyDiscount: null,
                 isPastDue: false,
-                bucket: 'CURRENT'
+                bucket: 'CURRENT',
+                dataFreshness: 'FRESH'
             }
         ],
+        // certStatus = TBD per research §5 (not a standard AP metric)
         dpoSeries: [
-            { period: '2026-06', dpo: 25, delta: 2, yoy: 3, isCertified: true },
-            { period: '2026-05', dpo: 23, delta: -1, yoy: 2, isCertified: true },
-            { period: '2026-04', dpo: 24, delta: 2, yoy: 1, isCertified: true }
+            { period: '2026-06', dpo: 25, delta: 2, yoy: 3, certStatus: 'TBD' },
+            { period: '2026-05', dpo: 23, delta: -1, yoy: 2, certStatus: 'TBD' },
+            { period: '2026-04', dpo: 24, delta: 2, yoy: 1, certStatus: 'TBD' }
         ],
         chart24M: {
             months: ['2024-07','2024-08','2024-09','2024-10','2024-11','2024-12',
@@ -656,7 +674,8 @@
                 ],
                 paymentSchedule: DomainDataSource.paymentSchedule,
                 dpoSeries: DomainDataSource.dpoSeries,
-                chart24M: DomainDataSource.chart24M
+                chart24M: DomainDataSource.chart24M,
+                dataFreshness: DomainDataSource.dataFreshness
             };
         }
     };
@@ -781,6 +800,36 @@
             area.appendChild(btnFeed);
             area.appendChild(links);
             return area;
+        },
+
+        // --- Stale Indicator (research §7) ---
+        createStaleIndicator(dataFreshness) {
+            var wrap = document.createElement('div');
+            wrap.setAttribute('role', 'status');
+            wrap.style.cssText = 'padding:4px 0;display:flex;align-items:center;gap:8px;';
+
+            if (!dataFreshness || dataFreshness === 'FRESH') {
+                return wrap; // empty div, no badge
+            }
+
+            var map = {
+                'WARNING': { cls: 'badge--warning', label: '⚠ Cảnh báo', title: 'Snapshot đã cũ hơn 1 business day' },
+                'STALE':  { cls: 'badge--stale',  label: '⚠ Rất cũ',  title: 'Snapshot đã cũ hơn 2 business days' },
+                'FAILED': { cls: 'badge--failed', label: '❌ Lỗi',    title: 'Snapshot generation thất bại' },
+                'NO_DATA':{ cls: 'badge--nodata', label: '—',         title: 'Chưa có snapshot' }
+            };
+            var m = map[dataFreshness];
+            if (!m) return wrap;
+
+            var badge = document.createElement('span');
+            badge.className = 'badge ' + m.cls;
+            badge.textContent = m.label;
+            badge.title = m.title;
+            var note = document.createElement('span');
+            note.style.cssText = 'font-size:12px;color:var(--uk-app-text-muted);';
+            note.textContent = 'Snapshot có thể không còn chính xác';
+            wrap.appendChild(badge); wrap.appendChild(note);
+            return wrap;
         },
 
         // --- KPI Strip ---
@@ -957,7 +1006,13 @@
             title.className = 'card__title';
             title.textContent = i18n.getText('APA002_29');
 
+            // CERT = TBD per research §5
+            const certBadge = document.createElement('span');
+            certBadge.className = 'badge badge--nodata';
+            certBadge.textContent = 'CERT: TBD';
+            certBadge.title = 'CERT không phải metric chuẩn AP — đang chờ formal definition';
             header.appendChild(title);
+            header.appendChild(certBadge);
 
             const body = document.createElement('div');
             body.className = 'card__body';
@@ -1016,13 +1071,12 @@
 
                 const certTd = document.createElement('td');
                 certTd.className = 'number';
-                if (row.isCertified) {
-                    const badge = document.createElement('span');
-                    badge.className = 'badge badge--cert';
-                    badge.textContent = '✓';
-                    badge.setAttribute('aria-label', i18n.getText('APA002_28'));
-                    certTd.appendChild(badge);
-                }
+                // CERT = TBD per research §5 (not a standard AP metric)
+                const badge = document.createElement('span');
+                badge.className = 'badge badge--nodata';
+                badge.textContent = row.certStatus || 'TBD';
+                badge.title = 'CERT không phải metric chuẩn AP — đang chờ formal definition';
+                certTd.appendChild(badge);
                 tr.appendChild(certTd);
 
                 tbody.appendChild(tr);
@@ -1384,6 +1438,9 @@
 
             // Criteria strip
             app.appendChild(ComponentFactory.createCriteriaStrip());
+
+            // Stale indicator (research §7)
+            app.appendChild(ComponentFactory.createStaleIndicator(vm.dataFreshness));
 
             // L1: KPI strip
             app.appendChild(ComponentFactory.createKPIStrip(vm.kpis));

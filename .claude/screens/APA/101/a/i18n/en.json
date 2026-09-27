@@ -1,27 +1,81 @@
 {
     "screenId": "APA-101",
-    "screenName": "APA-101",
-    "fields": {
-        "LoaiDoiTac": "KH / NCC",
-        "HanMucTinDung": "Hạn mức",
-        "SoNgayChoNo": "Số ngày nợ"
+    "screenName": "Credit Limits",
+    "page": {
+        "title": "Credit Limits & Payment Terms"
     },
-    "messages": {
-        "loading": "Loading...",
-        "error": "An error occurred",
-        "noData": "No data",
+    "tabs": {
+        "partnerLimits": "Partner Limits",
+        "agingStandard": "Aging Standard"
+    },
+    "actions": {
+        "addPartner": "Add Partner",
+        "importMaster": "Import Master",
         "save": "Save",
         "cancel": "Cancel",
-        "delete": "Delete",
         "edit": "Edit",
-        "add": "Add",
-        "export": "Export Excel",
-        "refresh": "Refresh",
-        "search": "Search",
-        "filter": "Filter",
-        "confirm": "Confirm",
-        "success": "Success",
-        "required": "Required",
-        "invalid": "Invalid"
+        "retry": "Retry",
+        "search": "Search"
+    },
+    "fields": {
+        "partnerName": "Partner Name",
+        "partnerType": "Type",
+        "creditLimit": "Credit Limit",
+        "paymentDays": "Payment Terms",
+        "earlyDiscountRate": "Early Discount Rate",
+        "warningPct": "Warning Threshold"
+    },
+    "table": {
+        "header": "Partner List",
+        "colPartner": "Partner",
+        "colType": "Type",
+        "colCreditLimit": "Credit Limit",
+        "colPaymentDays": "Payment Terms",
+        "colDiscount": "Early Discount",
+        "colWarning": "Warning",
+        "colAction": "Action",
+        "unitDays": "days"
+    },
+    "form": {
+        "titleAdd": "Add Partner",
+        "titleEdit": "Edit Partner",
+        "placeholderName": "Enter partner name",
+        "required": "Required"
+    },
+    "aging": {
+        "title": "Aging Standard",
+        "subtitle": "Cannot be modified",
+        "colBucketId": "Bucket ID",
+        "colLabel": "Label",
+        "colDays": "Days"
+    },
+    "partnerType": {
+        "CUSTOMER": "Customer",
+        "SUPPLIER": "Supplier"
+    },
+    "bucket": {
+        "CURRENT": "Current",
+        "PD1_30": "1–30 days overdue",
+        "PD31_60": "31–60 days overdue",
+        "PD61_90": "61–90 days overdue",
+        "PD90P": "Over 90 days overdue"
+    },
+    "state": {
+        "loading": "Loading...",
+        "empty": "No partners configured. Click \"Add Partner\" to get started.",
+        "error": "Unable to load partner list. Please retry.",
+        "noResults": "No matching partners found."
+    },
+    "validation": {
+        "nameRequired": "Partner name is required",
+        "creditLimitPositive": "Credit limit must be greater than 0",
+        "paymentDaysRange": "Payment terms must be between 1 and 365 days",
+        "discountRange": "Rate must be between 0% and 100%",
+        "warningRange": "Warning threshold must be between 50% and 100%",
+        "duplicate": "A partner with this name and type already exists"
+    },
+    "success": {
+        "created": "Partner added successfully",
+        "updated": "Partner updated successfully"
     }
 }
