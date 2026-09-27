@@ -49,6 +49,30 @@ MOCK DELIVERABLE ORDER:
 - HTML mock = bằng chứng design đã được xác minh
 - Mọi tương tác với màn hình qua uk-design đều đi qua HTML mock trước
 
+### 2.1 CANONICAL SCREEN STANDARD — MẪU BẮT BUỘC
+
+**HOM-001** là **canonical standard** cho mọi màn hình trong `uk.fn`. Không có ngoại lệ.
+
+Tất cả các màn mới hoặc màn được reconstruct phải đạt **HOM-001 quality level** trước khi báo DONE:
+
+| Chiều | HOM-001 quality | Bắt buộc |
+|---|---|---|
+| **CSS Tokens** | `--uk-app-*` design tokens (LAW authority) | ✅ Bắt buộc |
+| **CSS Header comment** | Screen type · pattern · density · anchor · domain trace · rule compliance | ✅ Bắt buộc |
+| **I18N Service** | `i18n.getText('XXX001_N')` + full key bundle matching `i18n/vi.json` + `en.json` | ✅ Bắt buộc |
+| **Architecture** | 5 layers: I18N → DomainDataSource → DialogService → MockService → ComponentFactory → ScreenController | ✅ Bắt buộc |
+| **State Machine** | `INITIAL → LOADING → LOADED → ERROR` + skeleton loaders cho mọi vùng | ✅ Bắt buộc |
+| **ECharts** | Lazy-load + promise cache + SVG fallback | ✅ Bắt buộc nếu có chart |
+| **Component Factory** | `createHeader()` · `createKPICard()` · `createAlertItem()` · etc. — không viết HTML thuần trong script | ✅ Bắt buộc |
+| **A11Y** | ARIA roles · `sr-only` captions · keyboard handlers · status symbol + color (A11Y-001) | ✅ Bắt buộc |
+| **Domain tracing** | `domain/design.md` với §6.1 Screen Item Traceability ≥30 items: Type · Domain · DTO · Use Case · State · Interaction | ✅ Bắt buộc |
+| **Chart accessibility** | `role="img"` + `aria-label` + keyboard tabindex trên data points | ✅ Bắt buộc nếu có chart |
+| **Loading state** | Skeleton loaders cho KPI · table · chart · alerts — không dùng spinner đơn lẻ | ✅ Bắt buộc |
+| **Empty state** | Domain-meaningful message + hint navigation | ✅ Bắt buộc |
+| **Error state** | Error message + retry button | ✅ Bắt buộc |
+
+**Cách kiểm tra:** Mở `screens/HOM/001/a/hom-001.html` — nếu màn mới thiếu bất kỳ dòng nào trong bảng trên → **NOT READY**.
+
 ---
 
 ## 2. SCOPE
@@ -261,6 +285,7 @@ DOMAIN → USE CASE → DTO/VIEW MODEL → SCREEN → SCREEN ITEM → STATE → 
 | CHART-003 | Chọn theo mục đích: trend→line · compare→bar · rank→sorted bar · composition→cẩn thận. | R |
 | CHART-SCALE-001 | **Cấm** pie/donut/gauge cho composition N lớn. Dùng Top-N + "Khác" hoặc bảng xếp hạng. | M |
 | CHART-004 | **Cấm** chart trang trí. | M |
+| CHART-005 | Dùng `_loadEcharts()` promise pattern như HOM-001. **Bắt buộc** có SVG fallback. CDN có thể bị block. | M |
 | TABLE-FIRST-001 | Job = tìm/so sánh/kiểm chứng/audit/export → **bảng là L1**. | M |
 
 #### Accessibility (A11Y)
@@ -271,6 +296,8 @@ DOMAIN → USE CASE → DTO/VIEW MODEL → SCREEN → SCREEN ITEM → STATE → 
 | A11Y-002 | Metric có nhãn; caption chart nêu câu hỏi được trả lời. | R |
 | A11Y-003 | Keyboard/focus theo [`implementation/interaction.md`](./implementation/interaction.md). | R |
 | A11Y-004 | Bắt buộc có empty / loading / error cho vùng chính. | M |
+| A11Y-005 | Dùng `aria-labelledby` cho table thay vì duplicate `<caption>` khi card header đã có title. | M |
+| A11Y-006 | Khi gán nhiều class: dùng `classList.add('a')` + `classList.add('b')` riêng. **Cấm** `className: 'a b'` trong JS. | M |
 
 ### §A3 — Screen Architecture (SCR · IX · NAV · BTN)
 
@@ -349,6 +376,28 @@ DOMAIN → USE CASE → DTO/VIEW MODEL → SCREEN → SCREEN ITEM → STATE → 
 | QA-06 | Superficial compliance = FAIL: chỉ đổi màu · CSS không đổi hierarchy · resize không đổi quan hệ. | M |
 | QA-07 | Phải kèm evidence: UK Pattern ID → Rule → Screen → Component → Decision. Không pattern ID = không claim "đã áp UK". | M |
 | QA-08 | Claim "đã phân tích UK" chỉ hợp lệ khi `docs/ui-grammar/UK-VIEW-COVERAGE.md` có `NOT_ANALYZED = 0`. | M |
+
+### §A10 — I18N (User-Facing Language)
+
+| ID | Rule | Lvl |
+|---|---|---|
+| I18N-001 | i18n là **user-facing**, không phải developer-facing. Mọi giá trị i18n phải là ngôn ngữ người dùng cuối hiểu được. | M |
+| I18N-002 | **Cấm** dev shorthand trong i18n value: `DPO`, `DSO`, `CCC`, `asOf`, `#19`, `BQ`, `DATA-04`, `? DPO`, `CERT`, `TC-01…05`. Thay bằng label đầy đủ. | M |
+| I18N-003 | Key ≠ value: `DPO` (key) → `"Kỳ trả nợ bình quân"` (value ✅), `"DPO"` (value ❌). | M |
+| I18N-004 | Enum/bucket labels: viết label đầy đủ, không viết mã code. `CURRENT` → `"Trong hạn"`, không `"CURRENT"`. | M |
+| I18N-005 | SPEC.md wire chỉ dùng user-facing labels. Không `DPO #19`, không `? DPO`, không `DATA-04`. | M |
+| I18N-006 | HTML mock: **tất cả** user-visible text = `i18n.getText('KEY')`. Không hardcode. | M |
+| I18N-007 | `vi.json` và `en.json` phải có **cùng keys**. Không thiếu key ở một file. | M |
+| I18N-008 | Thứ tự keys: theo screen item layout, không rải rác. Mỗi key phải traceable đến 1 screen item. | R |
+
+### §A11 — Function Area Positioning
+
+| ID | Rule | Lvl |
+|---|---|---|
+| FA-001 | Buttons chức năng (Xuất, Đưa vào CF, Lưu, Hủy…) nằm **dưới page header, trên hoặc cùng hàng criteria strip**. Không ở cuối page. | M |
+| FA-002 | **Cấm** button function ở cuối page — người dùng phải scroll mới thấy. | M |
+| FA-003 | Nếu có nhiều button: **action chính bên phải**, secondary bên trái. | R |
+| FA-004 | Criteria/filter controls ở criteria strip (L0 hoặc L1), không lẫn vào function area. | M |
 
 ### §A7 — Conflict Register
 
@@ -539,7 +588,7 @@ toàn bộ investment-architecture · toàn bộ screens · toàn bộ skill · 
 
 ## 17. STOP CONDITION
 
-Sau khi:
+Sau khi tất cả đạt:
 ```
 Domain mapping correct
 AND Screen mapping correct
@@ -549,6 +598,9 @@ AND Interactions defined
 AND Data consistent
 AND UX verified
 AND Visual QA passed
+AND §36A Domain Traceability = 12/12 ✅
+AND §36B Canonical Standard (HOM-001 quality) = 13/13 ✅
+AND §36D I18N Compliance = 5/5 ✅
 ```
 → **STOP**
 
@@ -564,11 +616,18 @@ Không tự: audit thêm · refactor thêm · đọc thêm project · tạo thê
 MOCK DELIVERABLE ORDER:
 1. Read SPEC.md
 2. Read existing {ctx-nnn}.html ← if exists, audit with §36
-3. Design or fix HTML mock ← wireframe + §36 checklist
-4. Report findings ← §36 trace map + gap list
+3. Design or fix HTML mock ← wireframe + §36A + §36B + §36D
+   ↳ §36B GATE: canonical standard = HOM-001 quality (bắt buộc)
+   ↳ §36D GATE: i18n = user language, function area = top (bắt buộc)
+4. Report findings ← §36A trace map + §36B compliance + §36D language audit
 5. STOP ← wait for user approval  ← MANDATORY
 6. Vue / TypeScript / API ← ONLY after user approves mock
 ```
+
+**§36B GATE — không bỏ qua:**
+- §36B FAIL → viết lại HTML mock trước khi báo DONE
+- Canonical standard không phải "nice to have" — đây là baseline
+- Xem mẫu: `screens/HOM/001/a/hom-001.html`
 
 ### `/fn-audit`
 
@@ -612,7 +671,7 @@ Không thêm rule chỉ vì gặp một trường hợp. Trước khi thêm: 1. 
 
 ## 22. DEFINITION OF DONE
 
-Một screen chỉ DONE khi:
+Một screen chỉ DONE khi tất cả đạt:
 
 ```
 DOMAIN     → Bounded Context · Entity · VO · Enum · Rules identified
@@ -623,7 +682,230 @@ DATA       → Mock consistent · IDs consistent · Lineage traceable
 UX         → Navigation meaningful · Interaction meaningful · A11y considered
 UI         → Layout · Grid · Density · Visual hierarchy · Responsive · Visual QA
 FINAL      → No orphan UI · No fake action · No unexplained metric
+§36A       → §36A Domain Traceability = 12/12 ✅
+§36B       → §36B Canonical Standard (HOM-001 quality) = 13/13 ✅
+§36D       → §36D I18N Compliance = 5/5 ✅
+RATIO      → §A2.1 Canonical Ratio = 10/10 ✅
 ```
+
+**Không có màn nào DONE nếu §36B FAIL hoặc RATIO FAIL.**
+
+---
+
+## §A2.1 CANONICAL RATIO STANDARD
+
+> **Source:** World-standard design systems (Material Design, IBM Carbon, Atlassian) + production precedents (Bloomberg, SAP Fiori, Salesforce Finance Cloud). Canonical specimens: `screens/uk-html/` + `screens/HOM/001/a/hom-001.html`.
+
+### Quy tắc bắt buộc về container
+
+> **LAW §MUST:** Mọi màn hình phải có `max-width: 1400px`. Không ngoại lệ.
+
+```
+.container {
+    max-width: 1400px;  /* KHÔNG BAO GIỜ thay đổi */
+    margin: 0 auto;
+    padding: 24px;
+}
+```
+
+- Tất cả mọi nội dung (header, criteria, KPI, table, chart) phải nằm trong `.container`
+- Modal/popup nội bộ có thể có max-width riêng (ví dụ: 500px, 600px) — đây không phải container page
+- Viewport reference: 1440px → container 1400px → usable 1352px (padding 24px × 2)
+
+### Quy trình thiết kế (bắt buộc — làm TỪ ĐẦU, không fix sau)
+
+```
+THIẾT KẾ MỘT MÀN = 6 bước tuần tự
+
+Step 1: Viewport → Container (PIXEL CỐ ĐỊNH)
+Step 2: Section Stack (TOP → BOTTOM, có GAP ở MỌI cấp)
+Step 3: KPI Strip (LEFT → RIGHT, có GAP giữa cards)
+Step 4: Secondary Pair (LEFT → RIGHT, có GAP giữa panes)
+Step 5: Component Internal (padding ở trong element)
+Step 6: Verify pixel math (trước khi code xong)
+```
+
+### Step 1 — Viewport → Container (PIXEL CỐ ĐỊNH)
+
+```
+Viewport: 1440px (fixed reference — KHÔNG dùng % không có ref)
+Container: max-width 1400px
+Padding: 24px × 2 = 48px (trái + phải)
+Content usable: 1400 - 48 = 1352px  ←── base cho mọi tính toán
+```
+
+**Token viewport:**
+```
+--uk-viewport:  1440px  ← reference cố định (không cần token, chỉ là baseline)
+--uk-container: 1400px  ← max-width
+--uk-padding:   24px    ← container padding
+```
+
+### Step 2 — Section Stack (TOP → BOTTOM, GAP ở MỌI CẤP)
+
+```
+Container (1352px)
+│
+├── Section 1: Page Header         → gap: 12px (dính → dời xuống)
+├── Section 2: Function Area       → gap: 12px
+├── Section 3: Criteria Strip      → gap: 15px
+├── Section 4: KPI Strip           → gap: 15px
+├── Section 5: Chip Filter        → gap: 15px
+├── Section 6: Primary (Table)     → gap: 15px
+└── Section 7: Secondary Pair      → (end — không gap cuối)
+```
+
+**Gap scale (8px base):**
+```
+8px  → gap-xs  → icon gap, inline, chip inner, micro
+12px → gap-sm  → KPI strip horizontal gap, card-to-card, pair gap
+15px → gap     → section-to-section (DEFAULT)
+24px → gap-lg  → container padding, criteria group gap, large gap
+```
+
+### Step 3 — KPI Strip (LEFT → RIGHT, GAP GIỮA cards)
+
+```
+Container content: 1352px
+KPI content: 1352px (không có section padding riêng)
+
+4 KPI cards + 3 gaps × 12px
+
+3 × 12px gaps = 36px
+4 × card = (1352 - 36) ÷ 4 = 329px mỗi card ✅
+
+┌─ Card 1: 329px ─┬─ Card 2: 329px ─┬─ Card 3: 329px ─┬─ Card 4: 329px ─┐
+│ gap-right: 12px  │ gap-right: 12px  │ gap-right: 12px  │                 │
+└──────────────────┴──────────────────┴──────────────────┴─────────────────┘
+```
+
+**CSS:**
+```css
+/* Reference: uk-html/05-DASHBOARD-UK.html line 98-103 */
+.kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--uk-app-gap-sm);  /* 12px = horizontal gap BETWEEN cards */
+}
+```
+
+### Step 4 — Secondary Pair (LEFT → RIGHT, GAP GIỮA panes)
+
+```
+Container content: 1352px
+2 panes + 1 gap × 12px
+
+1 × 12px gap = 12px
+2 × pane = (1352 - 12) ÷ 2 = 670px mỗi pane ✅
+
+┌─ Left (table): 670px ─┬─ Right (chart): 670px ─┐
+│ gap-right: 12px       │                        │
+└────────────────────────┴────────────────────────┘
+```
+
+**CSS:**
+```css
+/* Reference: uk-html/06-PAIR-UK.html line 102-106 */
+.secondary-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;  /* 2 equal halves */
+    gap: var(--uk-app-gap-sm);  /* 12px = horizontal gap BETWEEN panes */
+}
+```
+
+### Step 5 — Component Internal Padding
+
+```
+Card:
+  padding: 16px all sides
+  → content = card-width - 32px
+
+Table cell:
+  padding: 8px vertical, 16px horizontal (KHÔNG phải 10px 14px)
+  → content = cell-width - 24px
+
+Button:
+  height: 36px (action-height)
+  padding: 0 16px horizontal
+
+Input:
+  height: 36px
+  padding: 0 12px (8+4 fine-tune)
+
+Chip:
+  height: 28px
+  padding: 0 12px
+  radius: 14px (height ÷ 2 = pill)
+```
+
+### Step 6 — Pixel Math Verification (trước khi kết thúc)
+
+| Component | Width calc | Result | Verify |
+|---|---|---|---|
+| Container | 1400px | ✅ | LAW §MUST |
+| KPI card (4-col) | (1352 - 3×12) ÷ 4 | 329px | ✅ |
+| Pair pane (2-col) | (1352 - 1×12) ÷ 2 | 670px | ✅ |
+| Table TH padding | 8px + 16px | 24px total | ✅ |
+| Table TD padding | 8px + 16px | 24px total | ✅ |
+| Chart height | 320px | ✅ | §A2.1.5 |
+| Card radius | 10px | ✅ | radius-lg |
+
+### §A2.1.1 Token Set (bắt buộc trong `:root`)
+
+```
+--uk-app-primary:        #2563eb   ← brand blue
+--uk-app-primary-hover:  #1d4ed8   ← darken 10%
+--uk-app-success:        #16a34a   ← green
+--uk-app-success-bg:    #dcfce7
+--uk-app-danger:         #dc2626   ← red
+--uk-app-danger-bg:      #fee2e2
+--uk-app-warning:        #d97706   ← amber
+--uk-app-warning-bg:    #fef3c7
+--uk-app-info:           #3b82f6   ← light blue
+--uk-app-info-bg:        #dbeafe
+--uk-app-canvas:         #f8fafc   ← page bg
+--uk-app-surface:        #ffffff    ← card bg
+--uk-app-surface-sunken: #f8fafc   ← table header, row hover
+--uk-app-border:         #e2e8f0   ← border
+--uk-app-text:          #1e293b   ← primary text
+--uk-app-text-muted:    #64748b   ← secondary text
+--uk-app-radius-lg:      10px      ← card border-radius
+--uk-app-radius-sm:      6px       ← button/input radius
+--uk-app-shadow-sm:      0 1px 3px rgba(0,0,0,0.1)
+--uk-app-gap-xs:   8px   ← chip padding, icon gap
+--uk-app-gap-sm:  12px   ← KPI strip gap, pair gap
+--uk-app-gap:     15px   ← section-to-section (DEFAULT)
+--uk-app-gap-lg:  24px   ← container padding
+--uk-app-action-height: 36px
+--uk-app-card-pad:      16px
+```
+
+### §A2.1.2 Typography Scale
+
+**Major Third (1.250) — body/labels. Perfect Fourth (1.333) — KPI display.**
+
+| Pixel | Weight | Dùng cho |
+|---|---|---|
+| 10px | 600 uppercase | Table TH |
+| 11px | 600 uppercase | Criteria label, badge |
+| 12px | 400 | Chip, secondary |
+| 13px | 400 | Table TD, criteria, form |
+| 14px | 600 | Card title, section header |
+| 16px | 400 | Subtitle, CTA reason |
+| 20px | 700 | Page title |
+| 24px | 700 | KPI value (standard) |
+| 28px | 700 | KPI large number (uk-html 05) |
+
+### §A2.1.3 Reference Specimens (PIXEL-VERIFIED)
+
+| File | Pattern | Verified math |
+|---|---|---|
+| `uk-html/05-DASHBOARD-UK.html:98-103` | KPI 4-col | `repeat(4, 1fr)` → 329px/card ✅ |
+| `uk-html/05-DASHBOARD-UK.html:220-235` | Table TH | `padding: 10px 16px` ✅ |
+| `uk-html/06-PAIR-UK.html:102-106` | table‖chart | `flex:1 flex:1, gap:12px` → 670px/pane ✅ |
+| `uk-html/06-PAIR-UK.html:154` | Table TD | `padding: 10px 12px` → 22px h-pad ✅ |
+| `HOM/001/a/hom-001.html` | Decision Dashboard | KPI `calc((100%-3×12px)/4)`, border-left 4px |
+| `APA/001/a/apa-001.html` | AR Aging | §A2.1 canonical — 4-col grid, 8px 16px cells |
 
 ---
 
@@ -660,11 +942,28 @@ FINAL      → No orphan UI · No fake action · No unexplained metric
 | IA-7 | Bỏ qua split trigger (SIMP-008) | P0 |
 | IA-11 | Complexity C4 | P0 |
 
+### Canonical Ratio (LINT-R*)
+
+| ID | Signal | Canonical | Sev |
+|---|---|---|---|
+| R-01 | Container padding không phải 24px | `padding: 24px` | P0 |
+| R-02 | Gap section không phải 15px | `gap: var(--uk-app-gap)` (=15px) | P0 |
+| R-03 | KPI strip dùng flex thay vì grid 4-col | `grid-template-columns: repeat(4,1fr)` HOẶC `calc((100%-3×12px)/4)` | P0 |
+| R-04 | KPI value font-size không phải 24px | `24px` cho display, `20px` cho compact | P0 |
+| R-05 | KPI card thiếu border-left status accent | `border-left: 4px solid` (status color) | P1 |
+| R-06 | Table TH/TD padding không phải 8px 12px hoặc 10px 14px | §A2.1.5 table spec | P0 |
+| R-07 | Chart height dùng min-height thay vì height | `height: 320px` (fixed) | P1 |
+| R-08 | Button height không phải 36px | `height: var(--uk-app-action-height)` (=36px) | P0 |
+| R-09 | Chip height không phải 28px/30px | `height: 28px` (compact) hoặc `30px` (standard) | P1 |
+| R-10 | Card border-radius không phải 10px | `border-radius: var(--uk-app-radius-lg)` (=10px) | P1 |
+
 ---
 
 ## 24. §36 NO-ORPHAN UI CHECK
 
-Trước khi hoàn thành screen, kiểm tra:
+Trước khi hoàn thành screen, kiểm tra **cả hai** phần:
+
+### §36A — Domain Traceability
 
 ```
 [ ] Every KPI has domain meaning
@@ -681,6 +980,37 @@ Trước khi hoàn thành screen, kiểm tra:
 [ ] Every loading state has source operation
 ```
 
+### §36B — Canonical Standard (HOM-001 Quality)
+
+```
+[ ] CSS: dùng --uk-app-* tokens (không hardcoded màu)
+[ ] CSS header comment: Screen type · pattern · density · anchor · domain trace
+[ ] I18N service: i18n.getText('XXX000_N') + đầy đủ keys
+[ ] 5-layer architecture: I18N → DomainDS → DialogService → MockService → ComponentFactory → ScreenController
+[ ] State machine: INITIAL → LOADING → LOADED → ERROR
+[ ] Skeleton loaders cho mọi vùng (KPI · table · chart · alerts)
+[ ] Empty state: domain-meaningful message
+[ ] Error state: error message + retry button
+[ ] ECharts: lazy-load + SVG fallback (nếu có chart)
+[ ] Component Factory: tất cả component qua factory, không inline HTML trong script
+[ ] A11Y: ARIA roles + sr-only captions + keyboard handlers + status symbol + color
+[ ] domain/design.md: §6.1 Screen Item Traceability ≥ 30 items
+```
+
+**FAIL §36A hoặc §36B hoặc §36D → NOT READY → không báo DONE.**
+
+### §36D — I18N Compliance
+
+```
+[ ] Tất cả user-visible text có i18n key
+[ ] i18n value ≠ dev shorthand / technical code (DPO, asOf, #19, DATA-04, ? DPO, BQ…)
+[ ] vi.json và en.json keys khớp nhau
+[ ] HTML chỉ dùng i18n.getText(), không hardcode text
+[ ] SPEC.md wire dùng user-facing labels, không dev term
+```
+
+**FAIL §36D → NOT READY → không báo DONE.**
+
 ---
 
 ## 25. 5-LAYER QA
@@ -695,6 +1025,33 @@ Trước khi hoàn thành screen, kiểm tra:
 
 ---
 
-## END
+## 26. LESSONS LEARNED — Bug Root Causes
+
+> Ghi lại từ bug thực tế để session sau không lặp lại.
+
+### Bug APA-002 (2026-09-02)
+
+| # | Bug | Nguyên nhân | Rule / Check |
+|---|---|---|---|
+| **L-01** | Text hiện dev term: `DPO #19`, `asOf:`, `? DPO`, `DATA-04` | i18n value dùng dev shorthand thay vì user-facing label. Tôi đã viết đúng technical term tài chính (`DPO = Kỳ trả nợ bình quân`) nhưng user không dùng từ đó trong nghiệp vụ. | **§I18N-002**: cấm dev shorthand. **§36D**: i18n value ≠ DPO/asOf/#19/DATA-04 |
+| **L-02** | Tất cả màn đều sai như APA-002 | Skill chưa có rule "user-facing language". Tôi viết i18n dựa trên kiến thức tài chính, không hỏi user họ gọi gì. | **§I18N-001**: i18n = user language, không phải glossary tài chính |
+| **L-03** | Function buttons ở cuối page | `FA-001` nói "dưới page header" nhưng không rõ **ngay dưới** hay **cuối page**. Tôi hiểu là cuối → sai. | **FA-001**: NGAY dưới page header, trước KPI strip |
+| **L-04** | Text duplicate: card title + table caption cùng nội dung | Tôi thêm `<caption class="sr-only">` vì nghĩ a11y cần — nhưng card header đã cung cấp label rồi. | Dùng `aria-labelledby` thay vì duplicate `<caption>` khi card header đã có title |
+| **L-05** | Chart không hiển thị | Tôi đặt ECharts CDN script ở cuối `<body>` → main script chạy trước khi CDN load xong. Browser chặn CDN (Tracking Prevention). | **CHART-005**: dùng `_loadEcharts()` promise pattern như HOM-001. Luôn có SVG fallback |
+| **L-06** | ClassName bug: `className: 'number positive'` | Đặt 2 class trong 1 chuỗi `className` → `DOMTokenList` không parse được | Luôn dùng `classList.add('class1')` + `classList.add('class2')` riêng, không gộp |
+| **L-07** | `var tryRender = function()` gây SyntaxError | Cú pháp JS đúng nhưng browser cũ + Tracking Prevention block làm CDN fail trước. Lỗi tổng hợp: script timing + CDN block | Luôn test file:// trước khi báo xong; có SVG fallback |
+| **L-08** | APA-002 domain toàn placeholder `_(Khai báo sau)_` | Build screen before domain → fake UI. | Luôn viết `domain/design.md` (§3 BR + §4 UC + §5 DTO + §6.1 trace ≥30 items) TRƯỚC khi viết HTML |
+| **L-09** | APA-001 toàn text hiển thị `APA001_N` key thay vì label | `_loadI18N` dùng `<script src=i18n/vi.json>` async + `fetch()` → cả 2 đều fail trên `file://`. `_showInitial()` gọi `i18n.getText()` khi `i18nData.vi` rỗng → fallback trả về key. | **I18N-LOCAL-001**: HTML mock PHẢI inline i18n bundle đồng bộ ngay đầu `<script>`. Không `fetch()`. Không `<script src=*.json>` để load text. `i18n/vi.json` chỉ để reference, runtime = inline. |
+| **L-10** | Function area đặt ở cuối page (sau chart) | Tôi quên FA-001 — đã biết rule từ L-03 nhưng APA-001 build quick without re-check. | Mỗi layout render: function area NGAY dưới page-header, trên criteria/KPI. Có thể copy từ `_renderLoaded` ở APA-002 (đúng) thay vì tự viết lại |
+
+### Principle to avoid repeat
+
+1. **Dùng từ user** — không phải glossary tài chính. Luôn hỏi "bạn gọi cái này là gì?" trước khi viết i18n.
+2. **Copy canonical pattern** — HOM-001 là standard. Không tự phát minh chart loading, component factory, state machine.
+3. **Test file:// trước** — nếu màn canonical (HOM-001) chạy được mà màn mới không → đang copy sai pattern.
+4. **SVG fallback bắt buộc** — CDN có thể bị block (Tracking Prevention, CORS, offline). Chart phải render bằng SVG.
+5. **Inline i18n bundle** — HTML mock = file:// open. `fetch()` và `<script src=*.json>` đều unreliable. Inline JS object ngay đầu script để `_showInitial()` resolve text synchronously.
+
+---
 
 **Domain correctness → Screen correctness → UX correctness → Visual polish.**

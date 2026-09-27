@@ -40,6 +40,21 @@
          *   - A11Y-002: metric labels + chart caption with question
          *   - A11Y-004: empty / loading / error states per viewport
          *   - R-ix-01: 1 Tab stop per composite; R-ix-07: all click-actions keyboardable
+         *
+         * §A2.1 CANONICAL RATIO — THIS IS THE REFERENCE SPECIMEN FOR ALL SCREENS:
+         *   Token set:       --uk-app-primary/success/danger/warning/info + canvas/surface/border/text
+         *   Spacing:         8px base (gap-xs=8, gap-sm=12, gap=15, gap-lg=24)
+         *   Container:       max-w 1400px, padding 24px, gap 15px, flex column
+         *   Page header:     border-bottom 1px, padding-bottom 16px
+         *   KPI strip:       flex:0 0 calc((100%-3×12px)/4), min-width 200px, border-left 4px status
+         *   KPI value:       20px / 700
+         *   Table cell:       TH 8px 12px, TD 8px 12px
+         *   Chart:           min-height 320px, padding 12px 0
+         *   Card:            radius 10px, padding 16px, border 1px, shadow-sm
+         *   Button:          height 36px, padding 0 24px, radius 8px
+         *   Alert item:      border 1px, radius 10px, padding 14px 16px
+         *
+         * Reference: uk-html/05-DASHBOARD-UK.html · uk-html/06-PAIR-UK.html
          */
 
         :root {
@@ -425,8 +440,6 @@
             padding: 12px 0;
             width: 100%;
             height: 100%;
-        }
-
         }
 
         /* ===== RIGHT COLUMN: Decision Alerts ===== */

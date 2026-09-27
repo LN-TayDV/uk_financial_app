@@ -33,27 +33,27 @@ và tối ưu dòng tiền**.
 ## 4. Bố cục (wire)
 
 ```
-┌─ asOf: [30/06/2026]  Mode: RANGE 24M ─────────────────────────────────────────────┐
-│ KPI: Tổng AP | DPO #19 | Tiết kiệm CK sớm | Đến hạn 7 ngày                       │
-│ Chip aging AP: [All] [Trong hạn] [1–30] [31–60] [61–90] [>90]                     │
-├─ Danh sách NCC / lịch tuần (snapshot) ───────────────────────────────────────────┤
-├─ BẢNG DPO 24M: Tháng | DPO | Δ | YoY | CERT ─────────────────────────────────────┤
-├─ CHART: Line ap.dpo + stacked AP aging 5 bucket ─────────────────────────────────┤
-└─ [Xuất lịch TT] [Đưa vào giả định CF-02] [? DPO] [Mở DATA] ─────────────────────┘
+┌─ Ngày snapshot: [30/06/2026]  Dải: [24 tháng ▼] ───────────────────────────────┐
+│ [Xuất lịch thanh toán] [Đưa vào giả định CF-02]         [Giải thích kỳ trả nợ] [Xem dữ liệu nguồn] │
+│ KPI: Tổng phải trả | Kỳ trả nợ bình quân | Tiết kiệm chiết khấu sớm | Đến hạn 7 ngày │
+│ Chip aging AP: [Tất cả] [Trong hạn] [1–30] [31–60] [61–90] [Hơn 90]             │
+├─ Lịch thanh toán tuần này ───────────────────────────────────────────────────────┤
+├─ Kỳ trả nợ 24 tháng: Kỳ | Kỳ trả nợ | Thay đổi | Cùng kỳ năm ngoái | Đã chứng thực ─┤
+├─ Kỳ trả nợ + Cơ cấu tuổi nợ (chart) ─────────────────────────────────────────────┤
 ```
 
 ## 5. Trường & control
 
-| Mã               | Nhãn VN           | Kiểu   | BB | Nguồn / Ghi chú               |
-|------------------|-------------------|--------|:--:|-------------------------------|
-| `TongPhaiTra`    | Tổng phải trả     | Tiền   |    |                               |
-| `DPO`            | Kỳ trả nợ BQ      | Ngày   |    | `#19`                         |
-| `TietKiemCKSom`  | Tiết kiệm CK sớm  | Tiền   |    | Mô phỏng SET-APAR             |
-| `LichTuan`       | Lịch tuần         | Grid   |    | Feed CF-02                    |
-| `TuKy` / `DenKy` | Dải DPO           | Period | ✓  | 24M                           |
-| `days_past_due`  | Quá hạn (ngày)    | Số     |    | Giống APAR-01                 |
-| `bucket_id`      | Bucket AP         | Enum   |    | Cùng SSOT § G3 / APAR-01 §5.1 |
-| NCC grid         | Đối tác, HĐ, hạn… | Grid   |    | DATA-04 AP                    |
+| Mã               | Nhãn VN user           | Kiểu   | BB | Nguồn / Ghi chú               |
+|------------------|------------------------|--------|:--:|-------------------------------|
+| `TongPhaiTra`    | Tổng phải trả           | Tiền   |    |                               |
+| `DPO`            | Kỳ trả nợ bình quân    | Ngày   |    | DPO VO — số ngày trả nợ BQ   |
+| `TietKiemCKSom`  | Tiết kiệm chiết khấu sớm | Tiền   |    | Mô phỏng SET-APAR             |
+| `LichTuan`       | Lịch tuần               | Grid   |    | Feed CF-02                    |
+| `TuKy` / `DenKy` | Dải thời gian          | Period | ✓  | 24 tháng                      |
+| `days_past_due`  | Quá hạn (ngày)         | Số     |    | Giống APAR-01                 |
+| `bucket_id`      | Tuổi nợ AP             | Enum   |    | Cùng SSOT § G3 / APAR-01 §5.1 |
+| NCC grid         | Nhà cung cấp, HĐ, hạn… | Grid   |    | DATA-04 AP                    |
 
 ### 5.1 Bucket (đồng bộ APAR-01)
 
@@ -73,13 +73,13 @@ parent [03 § Bucket](../../03-phan-he-cong-no.md).
 
 ## 7. Hành động
 
-| Nút                        | Kết quả               | Quyền |
-|----------------------------|-----------------------|-------|
-| **Xuất lịch thanh toán**   | Excel/PDF             | CFO   |
-| **Đưa vào giả định CF-02** | Deep-link / flag feed | CFO   |
-| **Chip bucket**            | Lọc aging AP          | CFO   |
-| **? DPO**                  | UI-EXPLAIN            | Xem   |
-| **Mở DATA**                | DATA-04 AP            | KTT   |
+| Nút                          | Kết quả                  | Quyền |
+|------------------------------|--------------------------|-------|
+| **Xuất lịch thanh toán**     | Excel/PDF                | CFO   |
+| **Đưa vào giả định CF-02**   | Deep-link / flag feed    | CFO   |
+| **Chip tuổi nợ**             | Lọc aging AP             | CFO   |
+| **Giải thích kỳ trả nợ**     | UI-EXPLAIN               | Xem   |
+| **Xem dữ liệu nguồn**        | DATA-04 AP               | KTT   |
 
 ## 8. Quy tắc & validation
 
@@ -90,12 +90,12 @@ parent [03 § Bucket](../../03-phan-he-cong-no.md).
 
 ## 9. API / dữ liệu
 
-| Method | Resource                                   |
-|--------|--------------------------------------------|
-| GET    | `/apar/ap/schedule?asOf=&week=`            |
-| GET    | `/apar/ap/aging?asOf=&bucket=`             |
+| Method | Resource |
+|--------|----------|
+| GET    | `/apar/ap/schedule?snapshotDate=&week=` |
+| GET    | `/apar/ap/aging?snapshotDate=&bucket=` |
 | GET    | `/analytics/series?series_id=apar.dpo&...` |
-| POST   | `/apar/ap/feed-cf-forecast`                |
+| POST   | `/apar/ap/feed-cf-forecast` |
 
 ## 10. Empty / Error / Stale
 
