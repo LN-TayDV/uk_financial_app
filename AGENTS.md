@@ -1,7 +1,7 @@
 # Agent notes — financial-app
 
-> **Entry canonical duy nhất.** `CLAUDE.md` root đã bỏ (2026-09-25) — nội dung còn đúng đã merge vào đây.
-> Lịch sử consolidation + audit nằm trong `.claude/archive/` (**không** đọc trừ khi skill chỉ định; xem `uk-design/RULES.md §7 C-12`).
+> Lịch sử consolidation + audit nằm trong `.claude/archive/history/` (**không** đọc trừ khi skill chỉ định).
+> Entry: `.claude/fn-router.md` (luôn nạp qua `@.claude/fn-router.md` trong CLAUDE.md pattern) + `.claude/LAW.md`.
 
 ## Routing — đọc file này rồi chọn đúng 1 skill
 - Entry: `.claude/fn-router.md` (import qua `@.claude/fn-router.md` **trong file này** — luôn nạp,
@@ -63,28 +63,30 @@
 - **Đã gộp:** `uk.com` · `uk.at` không còn tồn tại (đã gộp vào `uk.fn`) — `build/cli/run-view-vm-tests.cjs` chỉ còn `uk.fn`.
 - **Forbidden:** `backend/`, `uk.be/`, Gradle/JDK toolchain
 
-## Button run — bấm ▶ ở góc phải mỗi khối
-Mọi khối đều kill port trước khi start. Chạy từ repo root.
+## Dev server commands
+
+Kill ports before starting. Run from repo root.
 
 ### BE :8082
 
 ```shell
-_tools\dev-be.cmd
+cd uk.core && .venv\Scripts\python manage.py runserver 8082
 ```
 
 ### FE :8085
 
 ```shell
-_tools\dev-fe.cmd
+cd uk.vue/src/main/webapp && npm run dev
 ```
 
-### Kill hết port dev
+### Kill ports
 
 ```shell
-_tools\dev-kill-all.cmd
+# Inside uk.vue webapp:
+npm run kill:be   # kill :8082
+npm run kill:fe   # kill :8085
+npm run kill:all  # kill both
 ```
-
-Script: `_tools/dev-be.cmd` · `_tools/dev-fe.cmd` · `_tools/dev-kill-all.cmd`.
 
 ## Nút Play trên toolbar (run configuration)
 SoT: `.idea/runConfigurations/*.xml` (JetBrains) — dropdown cạnh ▶.
