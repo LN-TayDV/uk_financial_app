@@ -2,11 +2,13 @@
 
 name: uk-design
 description: >-
-Domain-Driven Screen Design SoT cho toàn bộ màn hình: Domain→Entity→Use Case→DTO/View Model→Screen→Screen Item→State→Interaction, kết hợp UI/UX, screen architecture, layout, grid/density, component, visual system, responsive, implementation và UI QA. Dùng cho sửa màn, thiết kế màn mới, reconstruct screen/group, /fn-fix, /fn-set, /fn-main, /fn-ui, /fn-audit, /screen. Không tự phát minh business meaning khi domain chưa được xác định; phải lấy domain từ investment-architecture hoặc nguồn SoT tương ứng.
+  Domain-Driven Screen Design SoT cho toàn bộ màn hình: Domain→Entity→Use Case→DTO/View Model→Screen→Screen Item→State→Interaction, kết hợp UI/UX, screen architecture, layout, grid/density, component, visual system, responsive, implementation và UI QA. Dùng cho sửa màn, thiết kế màn mới, reconstruct screen/group, /fn-fix, /fn-set, /fn-main, /fn-ui, /fn-audit, /screen. Không tự phát minh business meaning khi domain chưa được xác định; phải lấy domain từ investment-architecture hoặc nguồn SoT tương ứng.
 
-## version: 3.0
+version: 4.0
 
 # uk-design — Domain-Driven Screen Design SoT
+
+---
 
 ## 1. PURPOSE
 
@@ -14,1386 +16,666 @@ Domain-Driven Screen Design SoT cho toàn bộ màn hình: Domain→Entity→Use
 
 Mọi màn hình phải đi theo chuỗi:
 
-```text
-DOMAIN
-  ↓
-BOUNDED CONTEXT
-  ↓
-ENTITY / VALUE OBJECT / ENUM
-  ↓
-RELATIONSHIP
-  ↓
-INVARIANT / DOMAIN RULE
-  ↓
-DOMAIN SERVICE (nếu cần)
-  ↓
-USE CASE / APPLICATION SERVICE
-  ↓
-REQUEST DTO
-  ↓
-RESULT DTO / VIEW MODEL
-  ↓
-SCREEN
-  ↓
-SCREEN ITEM
-  ↓
-STATE
-  ↓
-INTERACTION
-  ↓
-UI / VISUAL
+```
+DOMAIN → BOUNDED CONTEXT → ENTITY/VO/ENUM → RELATIONSHIP → RULE → USE CASE
+  → REQUEST DTO → RESULT DTO → SCREEN → SCREEN ITEM → STATE → INTERACTION → UI/VISUAL
 ```
 
 ### Nguyên tắc cốt lõi
 
 > **Không có UI item mồ côi khỏi domain.**
 
-Một UI element chỉ được tồn tại khi xác định được:
+Một UI element chỉ được tồn tại khi xác định được: Domain Meaning + DTO Field + Use Case + State + Interaction.
 
-```text
-Screen Item
-→ Domain Meaning
-→ DTO / View Model field
-→ Use Case / Query / Command
-→ State
-→ Interaction
+---
+
+## 2.0 Design Deliverable — MOCK TRƯỚC
+
+Design chưa xong thì **không đụng đến production code** (Vue, TypeScript, API wiring).
+
+```
+MOCK DELIVERABLE ORDER:
+  1. SPEC.md        ← domain / DTO / screen item / state / interaction / visual spec
+  2. {ctx-nnn}.html ← wireframe mock (verified by eye + §36 checklist)
+  3. Vue / TS / API  ← CHỈ khi user XÁC NHẬN mock đạt design target
 ```
 
-Không được thiết kế UI trước rồi cố "gán domain" vào sau.
+| Ai | Quyền |
+|---|---|
+| **User** | Phê duyệt mock → approve để sang Vue |
+| **uk-design** | Tạo HTML mock → §36 checklist → báo cáo → **chờ phản hồi** |
+
+- `view/**/index.vue` chỉ sửa khi user yêu cầu hoặc design đã approve
+- HTML mock = bằng chứng design đã được xác minh
+- Mọi tương tác với màn hình qua uk-design đều đi qua HTML mock trước
 
 ---
 
-# 2. SCOPE
+## 2. SCOPE
 
-| Thuộc skill này                          | Nguồn / skill phối hợp                  |
-| ---------------------------------------- | --------------------------------------- |
-| Domain-driven screen design              | `investment-architecture`               |
-| Screen architecture                      | `uk-design`                             |
-| Entity → Screen mapping                  | `uk-design` + `investment-architecture` |
-| Use Case → Screen mapping                | `uk-design`                             |
-| Request DTO / Result DTO / View Model    | `uk-design` + backend DDD               |
-| Table domain mapping                     | `uk-design`                             |
-| Form / input mapping                     | `uk-design`                             |
-| Filter / selection / checkbox mapping    | `uk-design`                             |
-| Button → Use Case mapping                | `uk-design`                             |
-| Modal / drawer → domain/use case mapping | `uk-design`                             |
-| Chart / KPI → analytical result mapping  | `uk-design`                             |
-| State machine của màn hình               | `uk-design`                             |
-| Layout / grid / density                  | `uk-design`                             |
-| Component / interaction                  | `uk-design`                             |
-| Visual system                            | `uk-design`                             |
-| Responsive / viewport                    | `uk-design`                             |
-| UI implementation                        | `uk-design`                             |
-| UI QA / audit                            | `uk-design`                             |
-| Business meaning / domain authority      | `investment-architecture`               |
-| Financial formula authority              | `fn-formula` / domain source            |
-| Persistence / database authority         | backend architecture                    |
+| Thuộc skill này | Nguồn / phối hợp |
+|---|---|
+| Domain-driven screen design | `investment-architecture` |
+| Screen architecture · layout · grid · density | `uk-design` |
+| Entity/VO/Enum → Screen mapping | `uk-design` + `investment-architecture` |
+| Use Case → Screen mapping | `uk-design` |
+| Request/Result DTO / View Model | `uk-design` + backend DDD |
+| Table · Form · Filter · Button mapping | `uk-design` |
+| Chart · KPI → analytical result mapping | `uk-design` |
+| State machine · Interaction | `uk-design` |
+| Visual · Responsive · A11y | `uk-design` |
+| UI implementation | `uk-design` |
+| Business meaning / domain authority | `investment-architecture` |
+| Financial formula | `fn-formula` / domain source |
+| Persistence / database | backend architecture |
 
-`uk-design` không được tự phát minh domain khi domain chưa rõ.
-
-Nhưng một khi domain đã được xác định, `uk-design` **phải đưa domain đó xuống tận Screen Item**.
+`uk-design` không được tự phát minh domain khi domain chưa rõ. Một khi domain đã xác định, `uk-design` **phải đưa domain đó xuống tận Screen Item**.
 
 ---
 
-# 3. DESIGN PRINCIPLE
+## 3. PRECEDENCE
 
-## 3.1 Domain trước UI
-
-Không bắt đầu bằng:
-
-```text
-"Dashboard này nên có 5 card."
 ```
-
-Phải bắt đầu bằng:
-
-```text
-Portfolio
-→ Portfolio Summary
-→ PortfolioSummaryDTO
-→ marketValue
-→ Screen KPI
-```
-
----
-
-## 3.2 UI không phải decoration
-
-Mỗi thành phần UI phải có vai trò:
-
-```text
-DISPLAY
-INPUT
-FILTER
-SELECTION
-COMMAND
-NAVIGATION
-ANALYSIS
-STATUS
-FEEDBACK
-```
-
-và phải có domain meaning tương ứng.
-
----
-
-## 3.3 Không có "fake UI"
-
-Không tạo:
-
-* card chỉ để làm đẹp
-* KPI không có nguồn dữ liệu
-* table không có domain object
-* button không có use case
-* checkbox không có ý nghĩa nghiệp vụ
-* select chứa option giả
-* chart không có analytical source
-* modal chỉ để chứa nội dung
-* status badge không có state/domain meaning
-* tab chỉ để chia layout
-* pagination không gắn với query
-* filter không gắn với query/filter DTO
-
----
-
-# 4. PRECEDENCE
-
-```text
 USER MESSAGE
     ↓
-.claude/LAW.md
+.claude/LAW.md                    ← living UI SoT, thắng mọi thứ
     ↓
-investment-architecture
+investment-architecture            ← domain/entity/rule/calculation
     ↓
-uk-design/RULES.md
+uk-design/RULES.md (this file)   ← §A: canonical rule table
     ↓
-uk-design/<group>/<file>.md
-    ↓
-path-scoped FE rules
+uk-design/section/*.md            ← §B: detail reference
     ↓
 archive
 ```
 
 ### Authority
 
-`investment-architecture` quyết định:
+| `investment-architecture` quyết | `uk-design` quyết |
+|---|---|
+| Domain · Entity · VO · Enum | Screen · Screen Architecture |
+| Business Rule · Invariant | Screen Item · Layout · Presentation |
+| Calculation · Analytics | State · Interaction · UX |
+| Business relationship | Visual · Responsive · Implementation |
 
-```text
-Domain
-Entity
-Value Object
-Enum
-Business Rule
-Invariant
-Calculation
-Analytics
-Business relationship
+---
+
+## 4. DESIGN PRINCIPLE
+
+### 4.1 Domain trước UI
+
+Không bắt đầu bằng "Dashboard này nên có 5 card." Phải bắt đầu bằng:
+`Portfolio → PortfolioSummaryDTO.marketValue → Screen KPI`
+
+### 4.2 UI không phải decoration
+
+Mỗi thành phần UI phải có vai trò: **DISPLAY · INPUT · FILTER · SELECTION · COMMAND · NAVIGATION · ANALYSIS · STATUS · FEEDBACK** và phải có domain meaning.
+
+### 4.3 Không có "fake UI"
+
+Không tạo: card trang trí · KPI không nguồn · table không domain object · button không use case · chart không analytical source · tab chỉ để chia layout · filter không gắn query DTO.
+
+---
+
+## 5. DESIGN PRIORITY
+
 ```
-
-`uk-design` quyết định:
-
-```text
-Screen
-Screen Architecture
-Screen Item
-Layout
-Presentation
-Interaction
-State presentation
-View Model consumption
-UX
-Responsive
-Visual
-Implementation
-UI QA
-```
-
-### Handoff
-
-```text
-investment-architecture
-        │
-        │ Domain / Entity / Rule / Use Case / DTO
-        ▼
-    uk-design
-        │
-        │ Screen / Item / State / Interaction / UI
-        ▼
-   Vue / HTML / CSS
+1. Domain correctness      5. Domain Rule / Invariant     9. Result DTO / View Model
+2. Business correctness   6. Domain Service (nếu cần)     10. Screen mapping
+3. Entity / VO / Enum    7. Use Case                    11. Screen Item mapping
+4. Relationship          8. Request DTO                  12. State + Interaction
+                                           13. Data consistency  17. Visual design
+                                           14. UX                  18. Polish
+                                           15. Accessibility
+                                           16. Layout / Grid / Density
 ```
 
 ---
 
-# 5. READ POLICY
+## 6. CORE RULE
+
+> **A screen is not a collection of UI components.**
+
+```
+DOMAIN → USE CASE → DTO/VIEW MODEL → SCREEN → SCREEN ITEM → STATE → INTERACTION
+```
+
+| UI Element | ≠ |
+|---|---|
+| Table | just table |
+| Column | just column |
+| Chart | just chart |
+| KPI | just card |
+| Modal | just modal |
+
+**Tất cả phải có domain meaning + mapping + behavior.**
+
+---
+
+## 7. CANONICAL RULES (§A)
+
+> Nguồn gốc: `.claude/skills/uk-design/RULES.md` (bảng canonical). Section files (`design/`, `screen/`, `implementation/`, `responsive/`, `qa/`, `workflow/`) chứa diễn giải chi tiết.
+
+### §A1 — Authority & Governance
+
+| ID | Rule | Lvl |
+|---|---|---|
+| AUTH-01 | `LAW.md` là living UI SoT. Mọi rule ở đây phải **không trái** LAW. | M |
+| AUTH-02 | File này là canonical cho UI **ngoài** phạm vi LAW. | M |
+| AUTH-03 | `docs/ui-governance/*` · `fn-screen/vue-ui-components/*` = tra cứu chi tiết, **không phải** SoT. | M |
+| AUTH-04 | Rule mới chỉ thêm sau **Abstraction Test**: đã có rule phủ chưa? Áp dụng >1 màn? Không → **REJECT**. | M |
+| AUTH-05 | Một rule = một ID = một nơi. Không tạo parallel authority. | M |
+| AUTH-07 | Đổi phạm vi rule (Vue ↔ SPA) → ghi vào Conflict Register §A7. | M |
+
+### §A2 — Core Design
+
+#### Simplicity (SIMP)
+
+| ID | Rule | Lvl |
+|---|---|---|
+| SIMP-001 | Một màn = **một** việc chính, mô tả được 1 câu "Để …". Nhiều việc độc lập → **tách**. | M |
+| SIMP-002 | Bắt đầu từ: việc chính + input bắt buộc + output bắt buộc + hành động chính. Không "toàn diện". | M |
+| SIMP-003 | Thêm section/KPI/chart/table → trả lời **WHY trên màn này?** Không → chuyển/gộp/drill/bỏ. | M |
+| SIMP-004 | **Removal pass**: bỏ hết không-cốt-lõi, kiểm tra task còn hiểu được không. | M |
+| SIMP-005 | Viewport đầu trả lời: đang ở đâu · đang làm gì · cần thông tin gì · bước kế tiếp. | M |
+| SIMP-006 | Trên-fold = task chính + context + action. **KHÔNG** ép mọi thứ lên fold. L4/L5 được scroll/tab/drill. | M |
+| SIMP-007 | Drill-down thay vì dump. | R |
+| SIMP-008 | Tách khi: >1 task chính · mental model khác · nhóm thiểu số chiếm chỗ · primary bị đẩy xuống. | M |
+| SIMP-009 | Quan trọng-nhưng-không-đồng-thời → tách nav destination. | R |
+| SIMP-010 | Đơn giản ≠ trống. **KHÔNG** bỏ chức năng bắt buộc. | M |
+| FINAL-SIMP-TEST | Gate: 1 câu · 1 việc · primary rõ · next action rõ · cảm giác "công cụ tập trung". Câu cuối: "bớt 20–30% có tốt hơn không?" → YES = **NOT READY**. | M |
+
+#### Complexity (COMPLEXITY)
+
+| ID | Rule | Lvl |
+|---|---|---|
+| COMPLEXITY-001 | C1 đơn giản · C2 vừa · C3 phức tạp (biện minh bằng ghi) · **C4 → redesign IA**, không polish. | M |
+
+#### Relational (REL)
+
+| ID | Rule | Lvl |
+|---|---|---|
+| REL-001 | Phân tích cặp quan hệ trước khi layout: FILTER↔RESULT · TABLE↔DETAIL/CHART/KPI · ACTION↔RESULT. | M |
+| REL-002 | Trả lời trước khi layout: PRIMARY là gì · ai giải thích · ai lọc · ai tóm tắt · ai cho detail · ai cho action. | M |
+| REL-003 | Gán role cho mỗi khối: **PRIMARY / SUPPORTING / CONTEXTUAL / DETAIL / ACTION**. | M |
+| REL-004 | Đúng **một** visual anchor (TABLE xor CHART xor FORM xor DETAIL xor SUMMARY). | M |
+| REL-005 | Filter đặt **trước/trên** result mà nó điều khiển, chung vùng/mép. Filter không mồ côi. | M |
+| REL-006 | TABLE↔DETAIL: selection thấy rõ · detail cập nhật theo selection · detail rỗng = prompt nhẹ. | M |
+| REL-007 | TABLE↔CHART: một bên PRIMARY, bên kia SUPPORTING; cùng họ đối tượng. | R |
+| REL-008 | KPI/summary nằm trên hoặc cạnh bằng chứng giải thích nó. **Không** orphan KPI. | R |
+| REL-010 | Action tác động lên result/selection **đang nhìn thấy**, ở vùng dự đoán được. | M |
+| REL-011 | SUMMARY trả lời *what* · DETAIL trả lời *which/why*. Không lặp full summary + full detail cùng trọng số. | R |
+
+#### Spatial (SPACE)
+
+| ID | Rule | Lvl |
+|---|---|---|
+| SPACE-001 | Mỗi vùng lớn phải biện minh: trên/dưới · trái/phải · rộng · cao · tức thì hay lũy tiến. Không đặt "chỗ còn trống". | M |
+| SPACE-002 | Chuỗi: `TASK FLOW → RELATIONSHIP → INFO PRIORITY → VISUAL HIERARCHY → SPATIAL → POSITION → SIZE → STYLE`. Không chọn flex/grid trước. | M |
+| SPACE-003 | Scan order mặc định: CONTEXT → FILTER → PRIMARY RESULT → ANALYSIS → ACTION → DETAIL. | R |
+| SPACE-004 | Task chính giữ trọng số không gian mạnh nhất. Không dành vùng lớn cho phụ/trang trí/rỗng. | M |
+| SPACE-005 | Size = tín hiệu ưu tiên. Cấm panel/dashboard rỗng khổng lồ chỉ để lấp trang. | M |
+| SPACE-006 | Whitespace chỉ hợp lệ khi tách/nhóm/hierarchy/đọc/tập trung/hit-target. | R |
+| SPACE-007 | **Cấm leftover stretch.** Định nghĩa vùng trước khi build. | M |
+| SPACE-008 | **Cấm `width:100%` không lý do.** Cấm form 4 field ngắn full-viewport. Cấm bảng 3–5 cột giãn 1700px ô rỗng. | M |
+| SPACE-009 | Form: thứ tự field theo workflow/nghĩa, **không** theo DB/API/DTO/Java. | M |
+| SPACE-010 | **Cấm** dùng thứ tự field DB làm luật layout. | M |
+| SPACE-011 | Bảng: trả lời quyết định nào hỗ trợ · thứ tự scan · cột chính · dòng nào action. Chiều cao theo nội dung, không fix 500px cho 4 dòng. | M |
+| SPACE-012 | Dashboard: primary decision → primary signal → supporting → analysis → detail. Cấm KPI wall / card-to-fill / chart-to-fill. | M |
+| SPACE-013 | CONTEXT ZONE (kỳ · tiền tệ · đơn vị · entity) gom trước result. Cấm rải scope control. | M |
+| SPACE-014 | Filter trước result. Filter chính ≈3–5; advanced lũy tiến. Một action rõ. Cấm 10–15 nút ngang hàng. | M |
+| SPACE-015 | Nhịp dọc có chủ đích; các khối lớn dùng chung lưới/mép. Cấm gap 4/30/8/50/6px không hierarchy. | R |
+
+#### Hierarchy (HIER)
+
+| ID | Rule | Lvl |
+|---|---|---|
+| HIER-001 | Trọng số giảm dần: L1/T1 > L2/T2 > L3/T3 > L4/T4 > L5/T5. | M |
+| HIER-002 | **Cấm** T4/T5 cùng trọng số với T1/T2. | M |
+| HIER-003 | Test mắt nhe: chỉ thấy "card card card" → hỏng hierarchy. | R |
+| HIER-005 | Overview = *what* · Analysis = *why* · Detail = *which* | R |
+
+#### Grid / Density / Financial (GRID · DENS · FIN)
+
+| ID | Rule | Lvl |
+|---|---|---|
+| GRID-001 | Grid theo hierarchy → nhóm → quan hệ, không "12 cột rồi điền". | M |
+| GRID-002 | Tỉ lệ `12` · `8/4` · `7/5` · `6/6` · `4/4/4` chỉ khi mã hoá quan hệ thông tin. | R |
+| GRID-003 | **Cấm** cột bằng rộng cho nội dung khác mức quan trọng. | M |
+| GRID-004 | Ưu tiên `app-*-layout` / layout đã đăng ký. Cấm tự dựng CSS grid trong `view/`. | R |
+| GRID-005 | **Cấm** kéo giãn khối chỉ để ăn hết flex/grid còn lại. | M |
+| DENS-001 | Mỗi màn đúng **một** density class (D1–D4). | M |
+| DENS-002 | **Cấm** spacing D1 lên blotter D4, hoặc D4 lên Pulse. | M |
+| DENS-005 | **Cấm** coi D2 Analytical là giấy phép KPI×6 + chart×5. | M |
+| FIN-001 | Số dùng `fmtNum/fmtMoney/fmtPct/fmtRatio`. **Cấm** `toFixed` thô trong template. | M |
+| FIN-002 | Kỳ + tiền tệ/đơn vị hiển thị ở L0 khi có số. | M |
+| FIN-003 | Biến động: thực tế · tham chiếu · chênh lệch · hướng · kỳ. Không `+10M` trần trụi. | M |
+| FIN-005 | Màu chỉ mang nghĩa (pos/neg/warn/critical/selected), không 12 màu trang trí. | R |
+
+#### Chart (CHART)
+
+| ID | Rule | Lvl |
+|---|---|---|
+| CHART-001 | Trước mỗi chart: **QUESTION · INSIGHT · ACTION**. Không trả lời được → không tạo. | M |
+| CHART-002 | Một chart chính = một câu hỏi mỗi fold. | M |
+| CHART-003 | Chọn theo mục đích: trend→line · compare→bar · rank→sorted bar · composition→cẩn thận. | R |
+| CHART-SCALE-001 | **Cấm** pie/donut/gauge cho composition N lớn. Dùng Top-N + "Khác" hoặc bảng xếp hạng. | M |
+| CHART-004 | **Cấm** chart trang trí. | M |
+| TABLE-FIRST-001 | Job = tìm/so sánh/kiểm chứng/audit/export → **bảng là L1**. | M |
+
+#### Accessibility (A11Y)
+
+| ID | Rule | Lvl |
+|---|---|---|
+| A11Y-001 | **Cấm** chỉ dựa vào màu để nêu pos/neg/status. | M |
+| A11Y-002 | Metric có nhãn; caption chart nêu câu hỏi được trả lời. | R |
+| A11Y-003 | Keyboard/focus theo [`implementation/interaction.md`](./implementation/interaction.md). | R |
+| A11Y-004 | Bắt buộc có empty / loading / error cho vùng chính. | M |
+
+### §A3 — Screen Architecture (SCR · IX · NAV · BTN)
+
+| ID | Rule | Lvl |
+|---|---|---|
+| SCR-001 | Mỗi path có **một** primary screen type (S1–S12). | M |
+| SCR-002 | Vai trò bề mặt: `main` · `set-modal` · `tab-of` · `chrome`. SET = set-modal từ Main. | M |
+| SCR-003 | Context prefix chuẩn: HOM PFL SEC ORD TAX ACC ANL SET APA CAS CFN DAT FRM GOV SYS TSX UID. | M |
+| SCR-004 | Cấu trúc thư mục: `.claude/screens/{CTX}/{NNN}/{a,b,c}/`. `a` = màn chính. | M |
+| SCR-005 | Mỗi màn phải có: `SPEC.md` · `{ctx-nnn}.html` · `domain/design.md` · `entity/design.md` · `i18n/vi.json` + `en.json`. | M |
+| SCR-006 | I18N key **không** có hậu tố section: `APA-001` · `APA-001_1` · `APA-001_2_1`. | M |
+| SCR-007 | Loại màn mới → viết `SPEC.md` trước khi dựng wireframe. | M |
+| IX-001 | Action chính trong `#actions` / function bar / dialog footer. **Cấm** nút mồ côi giữa grid. | M |
+| IX-002 | Confirm / explain / error qua **dialog SoT**. **Cấm** `alert()` / `confirm()`. | M |
+| IX-003 | Drill: decision → summary → why → evidence → raw. | R |
+| IX-004 | Modal = confirm/sửa/chọn **ngắn**. Không nhét phân tích/bảng lớn/wizard nhiều bước. | M |
+| IX-005 | Loading qua `useAjax().loading`. Cấm overlay full-screen tự chế. | R |
+| IX-006 | **Cấm** 10–15 nút ngang trọng số một hàng. | M |
+| BTN-HEIGHT-001 | `nts-button` (primary/default/danger): `height: var(--uk-app-action-height, 30px)`. Hàng: `display:flex; align-items:center; gap: var(--uk-app-action-gap, 12px)`. **Cấm** per-view 32/36/40. | M |
+| NAV-001 | Nav theo mental model người dùng, **không** theo schema DB. | M |
+| NAV-002 | Tab chỉ khi: cùng đối tượng · chuyển thường xuyên · view loại trừ nhau. | R |
+| NAV-003 | ≥8 tab → review IA. | M |
+| NAV-SCALE-001 | **Cấm** 1 tab/chip cho mỗi entity khi N có tăng. Dùng list/search hoặc master-detail. | M |
+| NAV-004 | Phân biệt NAV · TAB · RADIO · SEGMENTED · FILTER · ACTION. Không phải tất cả đều là "pill xanh". | M |
+
+### §A4 — Implementation (IMP · R-comp · R-ix)
+
+| ID | Rule | Lvl |
+|---|---|---|
+| IMP-01 | Không tự chế chrome trang. Dùng `screen-layout` / `app-*-layout` / `ScreenModal` / `ntsModal()`. | M |
+| IMP-02 | **Cấm** tự dựng component đã có trong catalog. Thiếu tag → **hỏi user**. | M |
+| IMP-03 | Bảng nghiệp vụ = `nts-t-grid` + `createTGridOptions`. **Cấm** `<table>` + `v-for`. | M |
+| IMP-04 | Số = `fmtNum/fmtMoney/fmtPct/fmtRatio`. **Cấm** số thô. | M |
+| IMP-05 | **Cấm** orphan `v-else`, help/span chen giữa `v-if`/`v-else` (gây 500). | M |
+| IMP-06 | Sửa SoT SCSS/Vue control → `npm run vite:common` trong `uk.vue/.../webapp`. | M |
+| IMP-07 | Composite = 1 Tab stop · `:focus-visible` (không `:focus`) · Enter/Space cho button. **Cấm** `tabindex>0` trong view. | M |
+| IMP-08 | **Cấm** `@keydown` tự chế trong `view/`. Gap → component hoặc ADR. | M |
+| IMP-09 | Không đè `.nts-input` / `.proceed` / help / tab / combo trong CSS màn. | M |
+| IMP-10 | Sửa `uk.vue` CSS → rebuild `common.bundle` + hard refresh. | M |
+| IMP-11 | Chọn archetype layout trước khi chọn tag; ghi `/** R-fin-L-0x … */` đầu `index.vue`. | M |
+| IMP-12 | Không port chrome ngoài (Launchpad, FAB, toolbar-2, logo) khi chưa có ADR. | M |
+| IMP-13 | Cấm trộn 2 archetype trong 1 màn nếu không có BA. | M |
+| IMP-15 | Master list selection dùng `selectionMode:'row'` + `selectedRowId` + `@row-click`. **Cấm** `nts-grid-list` cho business grid. | M |
+| R-comp-01/02 | Bảng nghiệp vụ = `nts-grid` / `nts-t-grid`. **Cấm** `<table>`+`v-for`. | M |
+| R-comp-03 | `IMP-15` — `selectionMode:'row'` + `selectedRowId` + `@row-click`. **Cấm** `nts-grid-list`. | M |
+| R-comp-20/21 | Lưu/Xuất/proceed ∈ `#actions`. **Cấm** `nts-button-link` khổng lồ cho Lưu. | M |
+| R-ix-01 | Composite = **1** Tab stop; mũi tên đi bên trong; **cấm** `tabindex>0`. | M |
+| R-ix-02 | Dùng `:focus-visible`, **không** chỉ `:focus`. | M |
+| R-ix-03 | Button: Enter + Space · Link: Enter · click = handler chính. | M |
+| R-ix-04 | States: rest · hover · focus-visible · active · disabled · **loading** · inactive. `loading ≠ disabled`. | M |
+| R-ix-05 | Master list selection **replace**; tách selection khỏi action. | M |
+| R-ix-06 | Focus: dialog trap/restore · đổi tab không nhảy chrome. | M |
+| R-ix-07 | Mọi click-action phải keyboard được. | M |
+
+### §A5 — Responsive (RESP)
+
+| ID | Rule | Lvl |
+|---|---|---|
+| RESP-001 | Collapse phải giữ hierarchy và luồng quyết định — **không** xếp dọc mù. | M |
+| RESP-002 | Khi collapse, phải nêu: cái gì giữ primary · cái gì xuống dưới · cái gì scroll · cái gì ẩn. | R |
+| RESP-003 | `uk.fn` **desktop-first**. Chưa có mobile rule — không bịa touch target phá desk density. | M |
+| RESP-004 | Sửa/nâng cấp 1 màn theo UK viewport review: chỉ gap **P0 → P1**. Không lan màn khác. | M |
+| RESP-005 | Giữ BA/mock số liệu khi nâng viewport. **Cấm** port branding Kinjiro. | M |
+| RESP-006 | Cấm batch >3 màn trong một turn trừ khi user chỉ định wave. | M |
+| RESP-007 | Đổi tag mà bỏ anatomy UK = FAIL. | M |
+
+### §A6 — QA
+
+| ID | Rule | Lvl |
+|---|---|---|
+| QA-01 | `/fn-audit` mặc định **read-only**. Chỉ sửa khi user nói rõ "fix". | M |
+| QA-02 | Trước khi báo DONE phải: visual audit + **second pass tìm ≥3 lỗi layout** + lint sạch. | M |
+| QA-03 | Lint fail P0 → không DONE. | M |
+| QA-04 | Mọi fix ở **root cause** (token/SoT/grammar), không magic number tại điểm hiển thị. | M |
+| QA-05 | **Cấm** "visual patch component" — component sinh ra chỉ để vá 1 lỗi pixel. | M |
+| QA-06 | Superficial compliance = FAIL: chỉ đổi màu · CSS không đổi hierarchy · resize không đổi quan hệ. | M |
+| QA-07 | Phải kèm evidence: UK Pattern ID → Rule → Screen → Component → Decision. Không pattern ID = không claim "đã áp UK". | M |
+| QA-08 | Claim "đã phân tích UK" chỉ hợp lệ khi `docs/ui-grammar/UK-VIEW-COVERAGE.md` có `NOT_ANALYZED = 0`. | M |
+
+### §A7 — Conflict Register
+
+| ID | Conflict | Resolution |
+|---|---|---|
+| C-01 | Page width | **LAW thắng.** `max-width: 1400` analysis; `2400` chỉ grid-list rộng. |
+| C-02 | Criteria row gap | **LAW thắng → `--uk-app-gap: 15px`**. Baseline `flex-end` giữ. |
+| C-04 | Governance pack authority | **LAW thắng** (LAW = SSOT duy nhất). |
+| C-05 | Responsive posture | **Không conflict.** Cả hai cùng desktop-first. |
+| C-09 | CSS variable authority | **LAW thắng.** Token thật = KO sass. |
+| C-11 | Screen taxonomy vs code | **Code thắng.** `.claude/screens/**` = REFERENCE. |
+
+---
+
+## 8. SCREEN ARCHITECTURE
+
+### Screen Type S1–S12
+
+| Code | Tên | Dùng khi |
+|---|---|---|
+| S1 | Decision | Ra quyết định trên 1 domain |
+| S2 | Analytical | Khám phá quan hệ (trend, driver, benchmark) |
+| S3 | Operational | Chạy việc vận hành hằng ngày |
+| S4 | Exploration | Duyệt / tìm tập dữ liệu |
+| S5 | Entry | Nhập liệu hàng loạt |
+| S6 | Detail | Một object đào sâu |
+| S7 | Comparison | So sánh phương án / kỳ / kịch bản |
+| S8 | Scenario | What-if / giả định dự báo |
+| S9 | Workflow | Nhiều bước: duyệt / phê duyệt / import |
+| S10 | Report | Xuất báo cáo |
+| S11 | Config | Cấu hình (SET) |
+| S12 | Search/Selection | Chọn 1 trong nhiều |
+
+### Screen Role
+
+| Role | Nghĩa |
+|---|---|
+| `main` | Màn độc lập trong nav |
+| `set-modal` | Modal cấu hình mở từ Main |
+| `tab-of` | Tab của một Main |
+| `chrome` | Toolbar/shell dùng chung |
+
+### SPEC.md Template
+
+Mỗi màn phải có:
+
+```
+## 1. Mục đích (1–2 câu)
+## 2. User story
+## 3. Điều kiện vào / Deep-link
+## 4. Layout — wire / S-type / density / PRIMARY anchor
+## 5. Trường & control
+## 6. Table · Chart · Đa kỳ
+## 7. Hành động
+## 8. Quy tắc & validation
+## 9. API / dữ liệu
+## 10. Empty / Error / Stale
+## 11. I18N (keys)
+## 12. Visual / Responsive
+## 13. UAT tối thiểu
+## 14. Review gaps
+```
+
+---
+
+## 9. DOMAIN → SCREEN CONTRACT
+
+Mỗi screen phải có mapping: `Domain → Use Case → DTO → Screen`.
+
+---
+
+## 10. SCREEN → SCREEN ITEM CONTRACT
+
+Mỗi screen item phải có: **Type + Domain Meaning + DTO Field + Use Case + State + Interaction**.
+
+Nếu không trả lời được chuỗi này → `ITEM = ORPHAN` → sửa hoặc loại bỏ.
+
+---
+
+## 11. SCREEN PATTERNS
+
+| Pattern | Khi dùng | Anti |
+|---|---|---|
+| PATTERN-001 Decision Dashboard | S1 · một domain quyết định | KPI wall · mega-dashboard |
+| PATTERN-002 Analytical Dashboard | S2 · khám phá quan hệ | Chart wall |
+| PATTERN-003 Operational | S3 · việc hằng ngày | KPI không liên quan |
+| PATTERN-004 Financial Table | S4/S5/S10 · audit/export dòng | Excel-on-web nested scroll |
+| PATTERN-005 Financial Detail | S6 · một object đào sâu | Tab-per-entity · detail rỗng |
+| PATTERN-007 Scenario | S8 · what-if | Nhét toàn bộ vào modal |
+| PATTERN-008 Drill Down | Progressive disclosure | Nhiều Main cho mỗi tầng |
+| PATTERN-010 Search & Selection | S12 · chọn 1/N | Tab ngang mỗi bản ghi |
+
+---
+
+## 12. RELATIONAL PATTERN
+
+### Cặp bắt buộc phân tích trước layout
+
+```
+FILTER ↔ RESULT
+TABLE ↔ DETAIL        TABLE ↔ CHART        TABLE ↔ KPI
+LIST ↔ DETAIL         MASTER ↔ DETAIL
+KPI ↔ ANALYSIS        ACTION ↔ RESULT
+```
+
+### REL-TEST (gate bắt buộc)
+
+1. Đã gọi tên primary?
+2. Đã gọi tên quan hệ từng hàng xóm?
+3. Chỉ một anchor?
+4. Selection → detail rõ?
+5. Filter gắn result?
+6. Chart/table/KPI cùng đối tượng?
+7. Action gắn result đang thấy?
+
+Fail → **thiết kế lại quan hệ trước khi đụng CSS**.
+
+---
+
+## 13. I18N / DOMAIN VOCABULARY
+
+i18n phải phản ánh domain. Ưu tiên:
+`apar.totalOutstanding` · `apar.dso` · `apar.dpo` · `apar.aging` · `apar.bucket`
+
+Vocabulary nhất quán giữa: Domain · DTO · i18n · Screen · Table · Chart · Tooltip · Action.
+
+---
+
+## 14. STATE DESIGN
+
+Mỗi screen phải xác định tối thiểu: **Initial · Loading · Loaded · Empty · Partial · Invalid · Processing · Success · Error**
+
+Command flow: `Idle → Running → Completed → Result`
+
+---
+
+## 15. MOCK DATA CONSISTENCY
+
+Mock không có nghĩa là dữ liệu tùy ý. Tất cả mock screen phải dùng cùng domain universe. IDs nhất quán xuyên màn.
+
+---
+
+## 16. READ POLICY
 
 ## READ FIRST
 
-```text
+```
 .claude/LAW.md
 ```
 
-## READ DOMAIN SOURCE WHEN NEEDED
+## READ WHEN NEEDED (chọn đúng section)
 
-Chỉ đọc phần domain cần thiết từ:
-
-```text
-investment-architecture
+```
+RULES.md              ← canonical rules
+design/layout-grid-density.md   ← grid/density
+design/spatial-relational.md  ← REL + SPACE
+design/visual-system.md       ← visual
+design/principles.md          ← SIMP + HIER
+design/accessibility.md       ← A11Y
+screen/architecture.md        ← S-type + folder
+screen/table.md             ← table spec
+screen/dashboard.md          ← layout desk
+screen/form.md               ← SET master-detail
+screen/patterns.md           ← PATTERN-001…010
+screen/navigation.md         ← NAV + function area
+implementation/patterns.md   ← R-fin-L archetype
+implementation/ui-stack.md   ← shell + component
+implementation/interaction.md ← keyboard/focus
+implementation/commands.md   ← /fn router
+responsive/viewport.md       ← UK viewport
+responsive/responsive-rules.md ← RESP rules
+qa/audit.md                 ← lint + anti-pattern
+qa/review.md                ← visual checklist
+qa/testing.md               ← TM baseline/predict
+workflow/discovery.md       ← Phase 1 BA
+workflow/design.md           ← /fn-ui group reconstruct
+workflow/implementation.md   ← /fn-fix surgical
+workflow/review.md          ← Phase 3 review
 ```
 
-Không đọc toàn bộ.
+## DO NOT READ unless dependency
 
-## READ UI SOURCE WHEN NEEDED
-
-Chọn đúng section:
-
-```text
-RULES.md
-screen/architecture.md
-screen/form.md
-screen/table.md
-screen/dashboard.md
-design/layout-grid-density.md
-design/visual-system.md
-design/spatial-relational.md
-design/principles.md
-design/accessibility.md
-implementation/patterns.md
-implementation/ui-stack.md
-implementation/interaction.md
-responsive/viewport.md
-responsive/responsive-rules.md
-qa/audit.md
-qa/review.md
-qa/testing.md
-workflow/discovery.md
-workflow/design.md
-workflow/implementation.md
 ```
-
-## SCREEN SPEC
-
-Chỉ đọc:
-
-```text
-.claude/screens/{CTX}/{NNN}/{sec}/SPEC.md
-```
-
-của đúng màn hình đang làm.
-
-## DO NOT READ
-
-Không tự động đọc:
-
-```text
-toàn bộ investment-architecture
-toàn bộ .claude/screens
-toàn bộ skill
-archive
-backend
-database
-docs
-```
-
-trừ khi có dependency trực tiếp.
-
----
-
-# 6. CASCADE-READ GUARD
-
-Trước khi đọc file tiếp theo:
-
-```text
-File này có materially ảnh hưởng đến task hiện tại không?
-```
-
-Nếu:
-
-```text
-NO → STOP
-YES → READ
-```
-
-Không đọc project theo kiểu:
-
-```text
-đọc file có mà chết
-```
-
-Mục tiêu là:
-
-```text
-minimum necessary context
-→ maximum domain correctness
+toàn bộ investment-architecture · toàn bộ screens · toàn bộ skill · archive · backend · database · docs
 ```
 
 ---
 
-# 7. MANDATORY SCREEN WORKFLOW
+## 17. STOP CONDITION
 
-Mọi màn hình phải đi qua:
-
-```text
-1. CLASSIFY SCREEN
-       ↓
-2. IDENTIFY BOUNDED CONTEXT
-       ↓
-3. IDENTIFY DOMAIN OBJECTS
-       ↓
-4. IDENTIFY RELATIONSHIPS
-       ↓
-5. IDENTIFY RULES / INVARIANTS
-       ↓
-6. IDENTIFY USE CASES
-       ↓
-7. DEFINE REQUEST DTO
-       ↓
-8. DEFINE RESULT DTO / VIEW MODEL
-       ↓
-9. DESIGN SCREEN
-       ↓
-10. MAP EVERY SCREEN ITEM
-       ↓
-11. DEFINE STATES
-       ↓
-12. DEFINE INTERACTIONS
-       ↓
-13. DESIGN DATA CONSISTENCY
-       ↓
-14. DESIGN UX
-       ↓
-15. VISUAL POLISH
-       ↓
-16. IMPLEMENT
-       ↓
-17. VERIFY
-       ↓
-18. STOP
+Sau khi:
 ```
+Domain mapping correct
+AND Screen mapping correct
+AND Screen item mapping complete
+AND States defined
+AND Interactions defined
+AND Data consistent
+AND UX verified
+AND Visual QA passed
+```
+→ **STOP**
 
-Không đảo thứ tự để bắt đầu bằng visual.
+Không tự: audit thêm · refactor thêm · đọc thêm project · tạo thêm documentation.
 
 ---
 
-# 8. DOMAIN → SCREEN CONTRACT
+## 18. WORKFLOW COMMANDS
 
-Mỗi screen phải có mapping:
+### `/screen`
 
-```text
-Domain
-→ Use Case
-→ DTO
-→ Screen
+```
+MOCK DELIVERABLE ORDER:
+1. Read SPEC.md
+2. Read existing {ctx-nnn}.html ← if exists, audit with §36
+3. Design or fix HTML mock ← wireframe + §36 checklist
+4. Report findings ← §36 trace map + gap list
+5. STOP ← wait for user approval  ← MANDATORY
+6. Vue / TypeScript / API ← ONLY after user approves mock
 ```
 
-Ví dụ:
+### `/fn-audit`
 
-```text
-Portfolio
-  ↓
-Get Portfolio Summary
-  ↓
-PortfolioSummaryDTO
-  ↓
-Portfolio Dashboard
-```
+Mặc định: `AUDIT → REPORT → STOP`. Chỉ fix khi user yêu cầu.
+
+### `/fn-fix`
+
+Chỉ sửa lỗi được yêu cầu. Không refactor lan sang màn chưa có bug.
+
+### `/fn-ui`
+
+Thiết kế/reconstruct một group: `Group Domain → Screen Architecture → Individual Screens → Consistency → QA`
+
+### `/fn-set`
+
+SET master-detail: xem [`screen/form.md`](./screen/form.md)
+
+### `/fn-main`
+
+Main analysis: xem [`screen/dashboard.md`](./screen/dashboard.md)
 
 ---
 
-# 9. SCREEN → SCREEN ITEM CONTRACT
+## 19. AUDIT SCOPE
 
-Mỗi screen item phải có:
+Audit phải chốt target trước. `audit APA-002` → chỉ APA-002. Không tự kéo APA-001 · không kéo CF · không kéo backend.
 
-```text
-Screen Item
-├── Type
-├── Domain Meaning
-├── Source DTO / View Model
-├── Field / Property
-├── Use Case
-├── State
-├── Interaction
-└── Display Rule
+---
+
+## 20. NO EXTRA DOCUMENTATION
+
+Khi làm screen, **KHÔNG** tự tạo: audit report mới · architecture report mới · TODO mới · planning.md · design.md · specification.md · skill mới · rule mới. Chỉ sửa SoT khi phát hiện rule sai · mapping sai · contract thiếu.
+
+---
+
+## 21. RULE CREATION
+
+Không thêm rule chỉ vì gặp một trường hợp. Trước khi thêm: 1. Pattern lặp lại? 2. Áp dụng >1 màn? 3. Cần thành invariant? 4. Rule hiện tại đã bao phủ? Chưa → **DO NOT CREATE RULE**.
+
+---
+
+## 22. DEFINITION OF DONE
+
+Một screen chỉ DONE khi:
+
 ```
-
-Ví dụ:
-
-```text
-KPI: Market Value
-
-Type:
-  KPI
-
-Domain:
-  Portfolio Market Value
-
-DTO:
-  PortfolioSummaryDTO.marketValue
-
-Use Case:
-  GetPortfolioSummary
-
-State:
-  Loading / Loaded / Error
-
-Display:
-  Currency
-
-Interaction:
-  Click → Portfolio Holdings
+DOMAIN     → Bounded Context · Entity · VO · Enum · Rules identified
+APPLICATION → Use Cases · Request DTO · Result DTO identified
+SCREEN     → Purpose · Architecture · Every item mapped · Tables · Columns · Rows · Inputs · Filters · Buttons · Modals · Charts · KPIs
+STATE      → Initial · Loading · Loaded · Empty · Processing · Success · Error
+DATA       → Mock consistent · IDs consistent · Lineage traceable
+UX         → Navigation meaningful · Interaction meaningful · A11y considered
+UI         → Layout · Grid · Density · Visual hierarchy · Responsive · Visual QA
+FINAL      → No orphan UI · No fake action · No unexplained metric
 ```
 
 ---
 
-# 10. ENTITY / VALUE OBJECT / ENUM MAPPING
+## 23. LINT REFERENCE (P0 = phải fix)
 
-Không được coi tất cả domain data là string/number.
+### Layout (LINT-L*)
 
-Phải phân biệt:
+| ID | Signal | Sev |
+|---|---|---|
+| L1 | Không có câu mục đích "Để …" | P0 |
+| L2 | Primary region ≠ task đã tuyên bố | P0 |
+| L7 | FINAL-SIMP-TEST #14 YES (bớt 20–30%) | P0 |
+| L8 | Complexity C4 không split plan | P0 |
+| S1 | Không biện minh vị trí/kích thước khối lớn | P0 |
+| S2 | Leftover stretch / panel rỗng khổng lồ | P0 |
+| R1 | Không PRIMARY anchor | P0 |
+| R2 | Selection ≠ detail object | P0 |
+| R3 | Table+chart+KPI ngang visual weight | P0 |
 
-```text
-Entity
-Value Object
-Enum
-Collection
-Derived Metric
-Command
-Query
-Result
-```
+### Financial UX (LINT-F*)
 
-Ví dụ:
+| ID | Signal | Sev |
+|---|---|---|
+| F1 | Số không kỳ/đơn vị | P0 |
+| F2 | Biến động không baseline | P0 |
+| F3 | Raw number format trong template | P0 |
 
-```text
-Portfolio
-Holding
-Asset
-Transaction
-Benchmark
-Money
-Quantity
-Percentage
-DateRange
-AssetType
-TransactionType
-RiskMetric
-OptimizationConstraint
-```
+### Information Architecture (IA-*)
 
-UI phải tôn trọng semantic type.
-
-Ví dụ:
-
-```text
-Money
-≠
-Quantity
-≠
-Percentage
-≠
-Date
-≠
-Identifier
-```
+| ID | Signal | Sev |
+|---|---|---|
+| IA-1 | Nhiều primary purpose | P0 |
+| IA-2 | Mục đích mơ hồ | P0 |
+| IA-7 | Bỏ qua split trigger (SIMP-008) | P0 |
+| IA-11 | Complexity C4 | P0 |
 
 ---
 
-# 11. RELATIONSHIP → UI
-
-Domain relationship phải xuất hiện trong navigation hoặc workflow khi cần.
-
-Ví dụ:
-
-```text
-Portfolio
-   ↓
-Holdings
-   ↓
-Asset
-   ↓
-Transactions
-```
-
-hoặc:
-
-```text
-Portfolio
-   ↓
-Risk
-   ↓
-Risk Contribution
-   ↓
-Holding
-```
-
-UI không được phá vỡ domain relationship chỉ vì layout thuận tiện.
-
----
-
-# 12. TABLE DESIGN
-
-## Table không phải generic component.
-
-Table là:
-
-```text
-Domain Projection
-```
-
-Mỗi table phải xác định:
-
-```text
-Table
-├── Domain Object / Query Result
-├── Row Identity
-├── Column Meaning
-├── DTO field
-├── Formatting
-├── Sorting
-├── Filtering
-├── Selection
-├── Drill-down
-├── Actions
-└── State
-```
-
-### Row
-
-Mỗi row phải đại diện cho một:
-
-```text
-Entity
-Value Object
-Domain Result
-Analytical Result
-```
-
-Không dùng row chỉ để "fill table".
-
-### Column
-
-Mỗi column phải trả lời:
-
-```text
-Nó đại diện cho domain property nào?
-```
-
-Ví dụ:
-
-```text
-Holding Table
-
-Asset
-→ holding.assetId
-
-Quantity
-→ holding.quantity
-
-Average Cost
-→ holding.averageCost
-
-Market Value
-→ holding.marketValue
-
-Allocation
-→ holding.allocation
-
-P&L
-→ holding.unrealizedPnL
-```
-
----
-
-# 13. CHECKBOX DESIGN
-
-Checkbox phải map vào domain input hoặc use-case option.
-
-Ví dụ:
-
-```text
-☑ Include Cash
-
-→ OptimizationConstraint.includeCash
-→ RunPortfolioOptimization
-```
-
-hoặc:
-
-```text
-☑ BTC
-☑ VNM
-☑ FPT
-
-→ OptimizationInput.selectedAssets[]
-```
-
-Không tạo checkbox chỉ vì UI "trông đầy đủ".
-
----
-
-# 14. SELECT DESIGN
-
-Mỗi select phải có:
-
-```text
-Selected Value
-→ Semantic Type
-→ DTO Field
-→ Query / Command
-```
-
-Ví dụ:
-
-```text
-Benchmark Select
-
-Selected:
-  benchmarkId
-
-DTO:
-  PerformanceAnalysisRequest.benchmarkId
-
-Use Case:
-  AnalyzePerformance
-```
-
----
-
-# 15. FILTER DESIGN
-
-Filter phải là một phần của Query DTO.
-
-Ví dụ:
-
-```text
-Asset Type
-→ AssetType
-→ HoldingsFilterDTO.assetType
-→ GetHoldings
-```
-
-Không tạo filter không ảnh hưởng dữ liệu.
-
----
-
-# 16. INPUT DESIGN
-
-Mỗi input phải xác định:
-
-```text
-Input
-→ Value Object / Primitive
-→ Validation
-→ DTO
-→ Use Case
-```
-
-Ví dụ:
-
-```text
-Target Return
-→ Percentage
-→ 8%
-→ OptimizationRequest.targetReturn
-→ RunOptimization
-```
-
-Validation phải phản ánh domain rule nếu rule đã được xác định.
-
----
-
-# 17. BUTTON → USE CASE
-
-Không dùng button như decoration.
-
-Mỗi command button phải map vào use case.
-
-Ví dụ:
-
-```text
-Add Transaction
-→ CreateTransaction
-
-Edit Holding
-→ UpdateHolding / relevant command
-
-Run Optimization
-→ RunPortfolioOptimization
-
-Rebalance
-→ RebalancePortfolio
-
-Analyze Risk
-→ AnalyzePortfolioRisk
-
-Export
-→ ExportPortfolioReport
-```
-
-Nếu chưa xác định use case:
-
-```text
-không được giả lập business action
-```
-
----
-
-# 18. TAB DESIGN
-
-Tab phải đại diện cho:
-
-```text
-Domain View
-Use Case View
-Analysis View
-```
-
-Không dùng tab chỉ vì muốn chia content.
-
-Ví dụ:
-
-```text
-Portfolio
-
-Overview
-Holdings
-Transactions
-Performance
-Risk
-Optimization
-```
-
-có thể hợp lệ nếu mỗi tab là một bounded/use-case view có ý nghĩa.
-
----
-
-# 19. MODAL / DRAWER DESIGN
-
-Modal hoặc drawer phải có semantic purpose.
-
-Ví dụ:
-
-```text
-Transaction Detail
-→ Transaction entity
-
-Add Transaction
-→ CreateTransaction use case
-
-Holding Detail
-→ Holding + Asset
-
-Optimization Result
-→ OptimizationResultDTO
-```
-
-Không tạo modal chỉ để chứa thêm text.
-
----
-
-# 20. CHART DESIGN
-
-Chart phải có:
-
-```text
-Domain Source
-→ Calculation / Analytical Model
-→ DTO
-→ Series
-→ Metric
-→ Visualization
-```
-
-Ví dụ:
-
-```text
-Portfolio
-→ Performance Calculation
-→ PerformanceSeriesDTO
-→ cumulativeReturn
-→ Line Chart
-```
-
-Risk:
-
-```text
-Portfolio
-→ Risk Analysis
-→ RiskMetricsDTO
-→ volatility / drawdown / VaR
-→ Chart
-```
-
-Chart phải giải thích được:
-
-```text
-Chart đang biểu diễn cái gì?
-Nguồn dữ liệu ở đâu?
-Metric là gì?
-Time range là gì?
-Unit là gì?
-```
-
----
-
-# 21. KPI / CARD DESIGN
-
-KPI không phải "pretty card".
-
-Mỗi KPI phải có:
-
-```text
-Domain Meaning
-Source
-DTO Field
-Calculation Origin
-Unit
-Time Context
-State
-```
-
-Ví dụ:
-
-```text
-Portfolio Market Value
-
-PortfolioSummaryDTO.marketValue
-→ Money
-→ Current Portfolio Value
-```
-
----
-
-# 22. ANALYTICS SCREEN
-
-Các màn:
-
-```text
-Returns
-Performance
-Risk
-Correlation
-Covariance
-CAPM
-MPT
-Optimization
-Benchmark
-Allocation
-Valuation
-```
-
-phải theo:
-
-```text
-DOMAIN DATA
-    ↓
-ANALYTICAL MODEL
-    ↓
-CALCULATION
-    ↓
-RESULT DTO
-    ↓
-METRIC
-    ↓
-TABLE / CHART / KPI
-    ↓
-INTERPRETATION
-    ↓
-ACTION
-```
-
-Không được tạo analytics screen chỉ từ một danh sách KPI.
-
----
-
-# 23. FINANCIAL DATA LINEAGE
-
-Các màn tài chính phải giữ được lineage:
-
-```text
-SOURCE DATA
-    ↓
-DATA
-    ↓
-CALCULATION
-    ↓
-RESULT
-    ↓
-TABLE
-    ↓
-CHART
-```
-
-Ví dụ:
-
-```text
-Transaction
-→ Position
-→ Market Value
-→ Allocation
-→ Return
-→ Risk
-→ Portfolio Analytics
-```
-
-Nếu một màn hình dùng metric nhưng không truy được nguồn của metric:
-
-```text
-DESIGN INCOMPLETE
-```
-
----
-
-# 24. MOCK DATA CONSISTENCY
-
-Mock không có nghĩa là dữ liệu tùy ý.
-
-Tất cả mock screen phải dùng cùng domain universe.
-
-Ví dụ:
-
-```text
-Portfolio P001
-
-Holding H001
-→ Asset FPT
-
-Transaction T001
-→ Portfolio P001
-→ Asset FPT
-
-Market Value
-→ Quantity × Current Price
-
-Portfolio Value
-→ Σ Holding Market Value + Cash
-
-Allocation
-→ Holding Market Value / Portfolio Value
-```
-
-IDs phải nhất quán:
-
-```text
-Portfolio ID
-Holding ID
-Asset ID
-Transaction ID
-Benchmark ID
-```
-
-Không được:
-
-```text
-screen A: FPT = A001
-screen B: FPT = STOCK-09
-screen C: FPT = random
-```
-
----
-
-# 25. STATE DESIGN
-
-Mỗi screen/use case phải xác định state.
-
-Tối thiểu:
-
-```text
-Initial
-Loading
-Loaded
-Empty
-Partial
-Invalid
-Processing
-Success
-Error
-```
-
-Command flow:
-
-```text
-Idle
- ↓
-Running
- ↓
-Completed
- ↓
-Result
-```
-
-Ví dụ transaction:
-
-```text
-Draft
- ↓
-Submitting
- ↓
-Created
- ↓
-Portfolio Updated
-```
-
-State không chỉ là CSS class.
-
-State phải phản ánh application/domain workflow.
-
----
-
-# 26. I18N / DOMAIN VOCABULARY
-
-i18n phải phản ánh domain.
-
-Không tạo key generic chỉ để làm UI đẹp:
-
-```text
-overview
-data
-details
-analysis
-info
-```
-
-nếu không có semantic meaning.
-
-Ưu tiên:
-
-```text
-portfolio.marketValue
-portfolio.costBasis
-holding.quantity
-holding.averageCost
-holding.marketValue
-transaction.tradeDate
-transaction.quantity
-risk.volatility
-risk.maxDrawdown
-optimization.targetReturn
-optimization.constraints
-```
-
-Vocabulary phải nhất quán giữa:
-
-```text
-Domain
-DTO
-i18n
-Screen
-Table
-Chart
-Tooltip
-Action
-```
-
----
-
-# 27. UI ARCHITECTURE
-
-Sau khi domain mapping hoàn tất mới quyết định:
-
-```text
-Screen Type
-Layout
-Grid
-Density
-Hierarchy
-Component
-Spacing
-Visual
-Responsive
-```
-
-Có thể sử dụng:
-
-```text
-S1–S12
-Dashboard
-Table
-Form
-Detail
-Analysis
-Wizard
-Workspace
-```
-
-nhưng Screen Type phải phục vụ domain/use case.
-
----
-
-# 28. RESPONSIVE / VIEWPORT
-
-Responsive không được làm mất domain information.
-
-Khi viewport nhỏ:
-
-```text
-priority:
-domain-critical information
-→ primary action
-→ relationship/navigation
-→ secondary information
-→ decoration
-```
-
-Không được chỉ:
-
-```text
-hide random columns
-```
-
-mà phải xác định:
-
-```text
-information priority
-```
-
----
-
-# 29. ACCESSIBILITY
-
-A11y phải giữ được semantic meaning.
-
-Đặc biệt:
-
-```text
-label
-input
-select
-checkbox
-button
-table header
-table row
-status
-error
-loading
-dialog
-navigation
-```
-
-phải có relationship rõ ràng.
-
----
-
-# 30. IMPLEMENTATION
-
-Implementation phải phản ánh design contract:
-
-```text
-Domain
-→ DTO/View Model
-→ Screen State
-→ UI
-```
-
-Không biến mock thành hard-coded HTML không có data model.
-
-Mock frontend có thể dùng local/mock service nhưng phải giữ interface tương tự:
-
-```text
-Mock Service
-→ Request DTO
-→ Use Case
-→ Result DTO
-→ Screen State
-```
-
-Ví dụ:
-
-```text
-runOptimization(request)
-→ OptimizationResultDTO
-→ Optimization Result Screen
-```
-
-Backend chưa tồn tại không phải lý do để bỏ qua domain contract.
-
----
-
-# 31. DOMAIN SERVICE
-
-Không tạo Domain Service chỉ để làm code "trông DDD".
-
-Chỉ dùng khi logic:
-
-```text
-không thuộc tự nhiên về một Entity
-không thuộc Value Object
-và cần domain behavior thực sự
-```
-
-UI không tự tạo Domain Service.
-
----
-
-# 32. CRUD SCREENS
-
-CRUD không được hiểu đơn giản là:
-
-```text
-List
-Add
-Edit
-Delete
-```
-
-Phải xác định:
-
-```text
-Entity
-→ Lifecycle
-→ Commands
-→ Queries
-→ Validation
-→ State
-→ Related Entities
-→ Side Effects
-```
-
-Ví dụ:
-
-```text
-Transaction
-→ Create
-→ Portfolio Updated
-→ Holding Updated
-→ Performance potentially affected
-```
-
-UI phải phản ánh relationship đó khi cần.
-
----
-
-# 33. SCREEN RELATIONSHIP
-
-Mỗi screen phải xác định vị trí trong domain workflow.
-
-Ví dụ:
-
-```text
-Portfolio
-├── Overview
-├── Holdings
-│   └── Holding Detail
-├── Transactions
-│   └── Transaction Detail
-├── Performance
-├── Risk
-├── Allocation
-└── Optimization
-```
-
-Navigation không chỉ là URL structure.
-
-Nó phải phản ánh domain relationship.
-
----
-
-# 34. DESIGN PRIORITY
-
-Thứ tự ưu tiên bắt buộc:
-
-```text
-1. Domain correctness
-2. Business correctness
-3. Entity / Value Object / Enum
-4. Relationship
-5. Domain Rule / Invariant
-6. Domain Service nếu cần
-7. Use Case
-8. Request DTO
-9. Result DTO / View Model
-10. Screen mapping
-11. Screen Item mapping
-12. State
-13. Interaction
-14. Data consistency
-15. UX
-16. Accessibility
-17. Visual design
-18. Polish
-```
-
-Không được đảo thành:
-
-```text
-visual
-→ animation
-→ card
-→ màu
-→ sau đó mới tìm domain
-```
-
----
-
-# 35. SCREEN ITEM TRACEABILITY
-
-Mỗi screen item phải truy được:
-
-```text
-Screen
-→ Item
-→ Domain Concept
-→ DTO Field
-→ Use Case
-→ State
-→ Interaction
-```
-
-Ví dụ:
-
-```text
-Screen:
-Portfolio Overview
-
-Item:
-Market Value KPI
-
-Domain:
-Portfolio.marketValue
-
-DTO:
-PortfolioSummaryDTO.marketValue
-
-Use Case:
-GetPortfolioSummary
-
-State:
-Loaded
-
-Interaction:
-Click → Holdings
-```
-
-Nếu không trả lời được chuỗi trên:
-
-```text
-ITEM = ORPHAN
-```
-
-và phải sửa hoặc loại bỏ.
-
----
-
-# 36. NO-ORPHAN UI CHECK
+## 24. §36 NO-ORPHAN UI CHECK
 
 Trước khi hoàn thành screen, kiểm tra:
 
-```text
+```
 [ ] Every KPI has domain meaning
-[ ] Every card has domain meaning
 [ ] Every table has domain source
 [ ] Every column maps to DTO
 [ ] Every row has identity
-[ ] Every checkbox maps to domain input
-[ ] Every select maps to semantic value
 [ ] Every filter maps to query DTO
 [ ] Every input maps to request DTO
 [ ] Every button maps to use case
-[ ] Every modal maps to entity/use case
-[ ] Every drawer maps to entity/use case
-[ ] Every tab has semantic meaning
 [ ] Every chart has analytical source
 [ ] Every badge maps to state/enum
-[ ] Every pagination maps to query semantics
 [ ] Every empty state has domain meaning
 [ ] Every error state has operation meaning
 [ ] Every loading state has source operation
@@ -1401,410 +683,18 @@ Trước khi hoàn thành screen, kiểm tra:
 
 ---
 
-# 37. UI QA
+## 25. 5-LAYER QA
 
-QA phải kiểm tra theo 5 lớp:
-
-## Layer 1 — Domain
-
-```text
-Entity correct?
-Relationship correct?
-Invariant respected?
-```
-
-## Layer 2 — Application
-
-```text
-Use Case correct?
-Request DTO correct?
-Result DTO correct?
-```
-
-## Layer 3 — Screen
-
-```text
-Screen mapping correct?
-Screen items correct?
-State correct?
-```
-
-## Layer 4 — UX
-
-```text
-Interaction correct?
-Navigation correct?
-Feedback correct?
-```
-
-## Layer 5 — Visual
-
-```text
-Layout
-Grid
-Spacing
-Density
-Responsive
-A11y
-```
-
-Visual QA không được thay thế domain QA.
+| Layer | Kiểm tra |
+|---|---|
+| **1 — Domain** | Entity correct? Relationship correct? Invariant respected? |
+| **2 — Application** | Use Case correct? Request DTO correct? Result DTO correct? |
+| **3 — Screen** | Screen mapping correct? Screen items correct? State correct? |
+| **4 — UX** | Interaction correct? Navigation correct? Feedback correct? |
+| **5 — Visual** | Layout · Grid · Spacing · Density · Responsive · A11y |
 
 ---
-
-# 38. AUDIT SCOPE
-
-Audit phải chốt target trước.
-
-```text
-audit PFL-002
-→ chỉ PFL-002
-
-audit PFL-002
-→ không tự kéo PFL-001
-→ không kéo SEC
-→ không kéo ORD
-→ không kéo TAX
-→ không kéo archive
-→ không kéo backend
-→ không kéo DB
-```
-
-Chỉ mở rộng khi có dependency trực tiếp.
-
----
-
-# 39. WORKFLOW COMMANDS
-
-## `/screen`
-
-```text
-Identify Domain
-→ Identify Use Case
-→ Define DTO
-→ Design Screen
-→ Map Items
-→ Define States
-→ Implement
-→ Verify
-```
-
-## `/fn-ui`
-
-Thiết kế/reconstruct một group:
-
-```text
-Group Domain
-→ Screen Architecture
-→ Screen Mapping
-→ Shared Components
-→ Individual Screens
-→ Consistency
-→ QA
-```
-
-## `/fn-fix`
-
-Chỉ sửa lỗi được yêu cầu.
-
-Không refactor lan sang màn chưa có bug.
-
-## `/fn-audit`
-
-Mặc định:
-
-```text
-AUDIT
-→ REPORT
-→ STOP
-```
-
-Chỉ fix khi user yêu cầu.
-
----
-
-# 40. STOP CONDITION
-
-Sau khi:
-
-```text
-Domain mapping correct
-AND
-Screen mapping correct
-AND
-Screen item mapping complete
-AND
-States defined
-AND
-Interactions defined
-AND
-Data consistent
-AND
-UX verified
-AND
-Visual QA passed
-```
-
-thì:
-
-```text
-STOP
-```
-
-Không tự:
-
-```text
-audit thêm
-refactor thêm
-rewrite thêm
-đọc thêm project
-tạo thêm documentation
-tạo thêm skill
-```
-
-trừ khi user yêu cầu.
-
----
-
-# 41. NO EXTRA DOCUMENTATION
-
-Khi làm screen:
-
-```text
-KHÔNG tự tạo:
-- audit report mới
-- architecture report mới
-- TODO mới
-- planning.md
-- design.md
-- specification.md
-- skill mới
-- rule mới
-```
-
-trừ khi task yêu cầu rõ.
-
-Nếu đã có:
-
-```text
-SPEC
-RULE
-SKILL
-LAW
-ARCHITECTURE
-```
-
-thì dùng chúng.
-
-Chỉ sửa SoT khi phát hiện:
-
-```text
-rule sai
-mapping sai
-contract thiếu
-```
-
-và user/task cho phép sửa.
-
----
-
-# 42. RULE CREATION
-
-Không thêm rule chỉ vì gặp một trường hợp.
-
-Trước khi thêm rule:
-
-```text
-1. Có phải pattern lặp lại không?
-2. Có áp dụng cho nhiều screen không?
-3. Có cần trở thành invariant của design system không?
-4. Rule hiện tại đã bao phủ chưa?
-```
-
-Nếu chưa vượt qua abstraction test:
-
-```text
-DO NOT CREATE RULE
-```
-
----
-
-# 43. WRITE / FILE SAFETY
-
-Khi sửa file:
-
-```text
-1. Kiểm tra tool schema hiện tại.
-2. Xác định đúng file path.
-3. Xác định đúng content/payload.
-4. Không đoán schema của tool.
-5. Nếu tool trả validation error → dừng và kiểm tra schema.
-6. Không lặp lại cùng một invalid call.
-```
-
-Không vì write failure mà tự ý thay đổi kiến trúc.
-
----
-
-# 44. DEFINITION OF DONE
-
-Một screen chỉ được coi là hoàn thành khi:
-
-```text
-DOMAIN
-[ ] Bounded Context identified
-[ ] Entity identified
-[ ] Value Object identified
-[ ] Enum identified
-[ ] Relationships identified
-[ ] Rules / invariants identified
-
-APPLICATION
-[ ] Use Cases identified
-[ ] Request DTO defined
-[ ] Result DTO / View Model defined
-
-SCREEN
-[ ] Screen purpose defined
-[ ] Screen architecture defined
-[ ] Every screen item mapped
-[ ] Tables mapped
-[ ] Columns mapped
-[ ] Rows mapped
-[ ] Inputs mapped
-[ ] Filters mapped
-[ ] Selections mapped
-[ ] Buttons mapped
-[ ] Modals mapped
-[ ] Charts mapped
-[ ] KPIs mapped
-
-STATE
-[ ] Initial
-[ ] Loading
-[ ] Loaded
-[ ] Empty
-[ ] Processing
-[ ] Success
-[ ] Error
-[ ] Invalid where applicable
-
-DATA
-[ ] Mock data consistent
-[ ] IDs consistent
-[ ] Calculations consistent
-[ ] Relationships consistent
-[ ] Data lineage traceable
-
-UX
-[ ] Navigation meaningful
-[ ] Interaction meaningful
-[ ] Feedback meaningful
-[ ] Accessibility considered
-[ ] Responsive behavior defined
-
-UI
-[ ] Layout
-[ ] Grid
-[ ] Density
-[ ] Visual hierarchy
-[ ] Component consistency
-[ ] Responsive
-[ ] Visual QA
-
-FINAL
-[ ] No orphan UI
-[ ] No fake business action
-[ ] No unexplained metric
-[ ] No unexplained table
-[ ] No arbitrary control
-[ ] No unnecessary documentation
-```
-
----
-
-# 45. CORE RULE
-
-> **A screen is not a collection of UI components.**
-
-A screen is a projection of the application domain and its use cases:
-
-```text
-DOMAIN
-   ↓
-USE CASE
-   ↓
-DTO / VIEW MODEL
-   ↓
-SCREEN
-   ↓
-SCREEN ITEM
-   ↓
-STATE
-   ↓
-INTERACTION
-```
-
-Therefore:
-
-```text
-Table
-≠ just table
-
-Column
-≠ just column
-
-Checkbox
-≠ just checkbox
-
-Select
-≠ just select
-
-Button
-≠ just button
-
-Chart
-≠ just chart
-
-KPI
-≠ just card
-
-Modal
-≠ just modal
-
-Tab
-≠ just layout
-```
-
-Tất cả đều phải có **domain meaning + mapping + behavior**.
-
----
-
-# 46. FINAL DESIGN PHILOSOPHY
-
-```text
-Do not start with:
-"What should the screen look like?"
-
-Start with:
-"What domain/use case is this screen exposing?"
-
-Then:
-
-What is the entity?
-What is the relationship?
-What is the rule?
-What is the use case?
-What is the request?
-What is the result?
-What does the screen project?
-What does each item mean?
-What state is it in?
-What happens when the user interacts?
-Only then:
-How should it look?
-```
-
-## **Domain correctness → Screen correctness → UX correctness → Visual polish.**
 
 ## END
+
+**Domain correctness → Screen correctness → UX correctness → Visual polish.**

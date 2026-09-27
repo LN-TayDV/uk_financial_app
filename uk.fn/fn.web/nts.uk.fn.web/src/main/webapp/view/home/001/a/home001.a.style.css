@@ -274,6 +274,52 @@
     }
 }
 
+.home001-a-cta {
+    display: flex;
+    align-items: center;
+    gap: var(--uk-app-gap-sm, 12px);
+    padding: 14px 16px;
+    border-radius: var(--uk-app-radius-lg, 10px);
+    background: var(--uk-app-surface, #fff);
+    border: 2px solid var(--uk-app-danger-bg, #fee2e2);
+}
+
+.home001-a-cta__icon {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--uk-app-danger-bg, #fee2e2);
+    color: var(--uk-app-danger, #dc2626);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.home001-a-cta__content {
+    flex: 1;
+}
+
+.home001-a-cta__label {
+    margin: 0 0 2px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--uk-app-text-muted, #64748b);
+}
+
+.home001-a-cta__reason {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--uk-app-text, #1e293b);
+}
+
+.home001-a-cta__btn {
+    flex-shrink: 0;
+}
+
 .home001-a-provenance-help {
     display: inline-flex;
     margin: 0 0 4px;

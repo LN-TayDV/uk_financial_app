@@ -114,7 +114,172 @@ ro tín dụng KH**.
 | Stale snapshot | Badge *Stale*                                               |
 | Σ lệch         | *"Tổng bucket không khớp tổng phải thu — kiểm tra import."* |
 
-## 11. UAT tối thiểu
+## 11. i18n / Domain Vocabulary
+
+### File: `i18n/vi.json`
+
+```json
+{
+  "apar001.title": "Phải thu & Tuổi nợ",
+  "apar001.asOf.label": "Ngày snapshot",
+  "apar001.mode.label": "Chế độ",
+  "apar001.mode.RANGE": "Dải",
+  "apar001.mode.SNAPSHOT": "Một thời điểm",
+  "apar001.kpi.totalAR": "Tổng phải thu",
+  "apar001.kpi.overdueRate": "Tỷ lệ quá hạn",
+  "apar001.kpi.dso": "Kỳ thu tiền BQ",
+  "apar001.kpi.ccc": "Chu kỳ tiền mặt",
+  "apar001.kpi.dso.unit": "ngày",
+  "apar001.kpi.ccc.unit": "ngày",
+  "apar001.chip.all": "Tất cả",
+  "apar001.chip.current": "Trong hạn",
+  "apar001.chip.pd1_30": "1–30 ngày",
+  "apar001.chip.pd31_60": "31–60 ngày",
+  "apar001.chip.pd61_90": "61–90 ngày",
+  "apar001.chip.pd90p": ">90 ngày",
+  "apar001.grid.col.customer": "Khách hàng",
+  "apar001.grid.col.invoice": "Hóa đơn",
+  "apar001.grid.col.issueDate": "Ngày phát hành",
+  "apar001.grid.col.dueDate": "Hạn thanh toán",
+  "apar001.grid.col.outstanding": "Còn nợ",
+  "apar001.grid.col.dpd": "Quá hạn",
+  "apar001.grid.col.bucket": "Bucket",
+  "apar001.grid.col.pctLimit": "% HM",
+  "apar001.grid.col.dpd.settled": "—",
+  "apar001.table.dso.header.period": "Kỳ",
+  "apar001.table.dso.header.dso": "DSO",
+  "apar001.table.dso.header.delta": "Δ",
+  "apar001.table.dso.header.yoy": "YoY",
+  "apar001.table.dso.header.cert": "CERT",
+  "apar001.chart.title.aging": "Cơ cấu tuổi nợ 5 bucket",
+  "apar001.chart.title.dsoTrend": "Xu hướng DSO 24 tháng",
+  "apar001.chart.series.current": "Trong hạn",
+  "apar001.chart.series.pd1_30": "1–30 ngày",
+  "apar001.chart.series.pd31_60": "31–60 ngày",
+  "apar001.chart.series.pd61_90": "61–90 ngày",
+  "apar001.chart.series.pd90p": ">90 ngày",
+  "apar001.chart.series.dso": "DSO thực tế",
+  "apar001.btn.filterOverdue": "Lọc quá hạn",
+  "apar001.btn.exportExcel": "Xuất Excel",
+  "apar001.btn.helpDso": "? DSO",
+  "apar001.btn.openData": "Mở DATA-04",
+  "apar001.btn.toCf02": "→ CF-02 thu",
+  "apar001.state.empty": "Chưa nạp phải thu mở. [Nguồn dữ liệu]",
+  "apar001.state.stale": "Dữ liệu cũ",
+  "apar001.state.bucketMismatch": "Tổng bucket không khớp tổng phải thu — kiểm tra import.",
+  "apar001.alert.overLimit": "Vượt hạn mức",
+  "apar001.deepLink.fromHome": "Từ HOME PT quá hạn",
+  "apar001.deepLink.fromTsHub": "Từ TS Hub DSO"
+}
+```
+
+### File: `i18n/en.json`
+
+```json
+{
+  "apar001.title": "AR Aging Analysis",
+  "apar001.asOf.label": "Snapshot Date",
+  "apar001.mode.label": "Mode",
+  "apar001.mode.RANGE": "Range",
+  "apar001.mode.SNAPSHOT": "Single point",
+  "apar001.kpi.totalAR": "Total AR",
+  "apar001.kpi.overdueRate": "Overdue Rate",
+  "apar001.kpi.dso": "Days Sales Outstanding",
+  "apar001.kpi.ccc": "Cash Conversion Cycle",
+  "apar001.kpi.dso.unit": "days",
+  "apar001.kpi.ccc.unit": "days",
+  "apar001.chip.all": "All",
+  "apar001.chip.current": "Current",
+  "apar001.chip.pd1_30": "1–30 days",
+  "apar001.chip.pd31_60": "31–60 days",
+  "apar001.chip.pd61_90": "61–90 days",
+  "apar001.chip.pd90p": ">90 days",
+  "apar001.grid.col.customer": "Customer",
+  "apar001.grid.col.invoice": "Invoice",
+  "apar001.grid.col.issueDate": "Issue Date",
+  "apar001.grid.col.dueDate": "Due Date",
+  "apar001.grid.col.outstanding": "Outstanding",
+  "apar001.grid.col.dpd": "Days PD",
+  "apar001.grid.col.bucket": "Bucket",
+  "apar001.grid.col.pctLimit": "% Limit",
+  "apar001.grid.col.dpd.settled": "—",
+  "apar001.table.dso.header.period": "Period",
+  "apar001.table.dso.header.dso": "DSO",
+  "apar001.table.dso.header.delta": "Δ",
+  "apar001.table.dso.header.yoy": "YoY",
+  "apar001.table.dso.header.cert": "CERT",
+  "apar001.chart.title.aging": "5-Bucket Aging Breakdown",
+  "apar001.chart.title.dsoTrend": "DSO 24-Month Trend",
+  "apar001.chart.series.current": "Current",
+  "apar001.chart.series.pd1_30": "1–30 days",
+  "apar001.chart.series.pd31_60": "31–60 days",
+  "apar001.chart.series.pd61_90": "61–90 days",
+  "apar001.chart.series.pd90p": ">90 days",
+  "apar001.chart.series.dso": "Actual DSO",
+  "apar001.btn.filterOverdue": "Filter Overdue",
+  "apar001.btn.exportExcel": "Export Excel",
+  "apar001.btn.helpDso": "? DSO",
+  "apar001.btn.openData": "Open DATA-04",
+  "apar001.btn.toCf02": "→ CF-02 Collection",
+  "apar001.state.empty": "No open AR loaded. [Data source]",
+  "apar001.state.stale": "Stale data",
+  "apar001.state.bucketMismatch": "Bucket total does not match AR total — check import.",
+  "apar001.alert.overLimit": "Over credit limit",
+  "apar001.deepLink.fromHome": "From HOME overdue AR",
+  "apar001.deepLink.fromTsHub": "From TS Hub DSO"
+}
+```
+
+## 12. Visual / Responsive
+
+### Screen Type
+
+- **Type:** `S2` — Analysis (Explore / Compare / Drill)
+- **Density:** `D2` — Analytical: trend + driver + filter. Chrome budget ≤3 KPI packs trên fold.
+
+### Layout
+
+```
+┌─ Page Header ────────────────────────────────────────────────┐
+│  Câu hỏi: "Phải thu & Tuổi nợ"                             │
+├─ Criteria Strip ─────────────────────────────────────────────┤
+│  [asOf] [Mode] [Dải DSO]  │  KPI 4-pack                   │
+├─ Chip Filter ────────────────────────────────────────────────┤
+│  [All] [Trong hạn] [1–30] [31–60] [61–90] [>90]           │
+├─ Primary: Grid ──────────────────────────────────────────────┤
+│  AR Aging Grid — scroll owner                                │
+├─ Secondary: Table + Chart ──────────────────────────────────┤
+│  DSO 24M Table  │  Stacked 5-bucket + DSO line             │
+├─ Function Area ──────────────────────────────────────────────┤
+│  [Xuất Excel] [Lọc quá hạn]  link · link · link            │
+└───────────────────────────────────────────────────────────────┘
+```
+
+- **Primary region:** Grid (task chính = kiểm chứng / drill từng KH)
+- **Secondary region:** DSO table + Chart (context / trend)
+- **Grid ratio:** `12` — không split cột cho 2 vùng đồng cấp
+- **Grid implementation:** `nts-t-grid` trong `.uk-app-grid-host`
+
+### Viewport
+
+| Breakpoint | Behavior |
+|------------|----------|
+| `≥1400` | Full layout như wire §4 |
+| `960–1399` | KPI 4-pack → 2×2; Grid giữ nguyên; Chart thu nhỏ |
+| `<960` | Criteria → accordion; KPI strip → 2-col; Grid horizontal scroll; Table + Chart stack dọc |
+
+### Visual
+
+- **Page max-width:** `1400` (Analysis desk — `layout-grid-density.md` §4)
+- **KPI tone:** `TyLeNoXau > threshold` → warn/alert accent; `PhanTramHanMuc ≥ limit` → ô đỏ trong grid
+- **Chart color:** 5 bucket → 5 tone theo severity; DSO line → primary brand
+- **Font:** `text-base` body, `text-sm` label, `text-xs` secondary; số căn phải
+- **No border panel** trên KPI strip — KPI strip là L1 chunk đã đủ tín hiệu
+- **No card decoration** — grid + chart là data chunk, không bọc card
+- **Function Area:** `.fn-actions` → primary (Xuất Excel) → secondary (Lọc quá hạn) → support links (? DSO, DATA-04, CF-02)
+- **No brand bar** trên page header — dùng ink đậm (`--text-xl`)
+
+## 13. UAT tối thiểu
 
 | ID            | Given                 | When     | Then                            |
 |---------------|-----------------------|----------|---------------------------------|
@@ -125,7 +290,7 @@ ro tín dụng KH**.
 | UAT-APAR01-05 | HĐ dpd=45             | Map      | Badge `31–60`                   |
 | UAT-APAR01-06 | Chip `>90`            | Lọc      | Chỉ dòng PD90P                  |
 
-## 12. Cần bổ sung? (review)
+## 14. Cần bổ sung? (review)
 
 | # | Thiếu                         | Mức | Đề xuất                    |
 |---|-------------------------------|:---:|----------------------------|
@@ -134,7 +299,7 @@ ro tín dụng KH**.
 
 **Đã đóng:** G3 bucket aging chuẩn (5 bucket days past due).
 
-## 13. Liên kết
+## 15. Liên kết
 
 - Parent: [03-phan-he-cong-no.md](../../03-phan-he-cong-no.md)
 - DATA-04: [MAIN-DATA-04](../MAIN-DATA-04/)

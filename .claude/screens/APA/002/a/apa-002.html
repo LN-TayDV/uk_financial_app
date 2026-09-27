@@ -21,11 +21,7 @@
             --text-light: #64748b;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'Inter', sans-serif;
@@ -40,263 +36,255 @@
             padding: 24px;
         }
 
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+        /* ── Page Header ── */
+        .page-header {
             margin-bottom: 24px;
         }
-
-        .header__title {
+        .page-header__title {
             font-size: 24px;
             font-weight: 700;
-        }
-
-        .header__filters {
-            display: flex;
-            gap: 12px;
-            align-items: center;
-        }
-
-        .header__actions {
-            display: flex;
-            gap: 12px;
-        }
-
-        .input {
-            padding: 8px 12px;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            font-size: 14px;
-        }
-
-        .select {
-            padding: 8px 12px;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            font-size: 14px;
-        }
-
-        .btn {
-            padding: 8px 16px;
-            border-radius: 6px;
-            font-weight: 500;
-            cursor: pointer;
-            border: none;
-            font-size: 14px;
-        }
-
-        .btn--primary {
-            background: var(--primary);
-            color: white;
-        }
-
-        .btn--outline {
-            background: transparent;
-            border: 1px solid var(--border);
             color: var(--text);
         }
 
-        .btn--success {
-            background: var(--success);
-            color: white;
+        /* ── Criteria Strip ── */
+        .criteria-strip {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+        .criteria-strip__label {
+            font-size: 13px;
+            color: var(--text-light);
+        }
+        .input {
+            padding: 6px 10px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 13px;
+        }
+        .select {
+            padding: 6px 10px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 13px;
         }
 
+        /* ── KPI Strip ── */
         .kpi-strip {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 16px;
-            margin-bottom: 24px;
+            margin-bottom: 16px;
         }
-
         .kpi-card {
             background: var(--card-bg);
             border-radius: 10px;
-            padding: 16px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            padding: 14px 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
         }
-
         .kpi-card__label {
-            font-size: 13px;
+            font-size: 12px;
             color: var(--text-light);
-            margin-bottom: 6px;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
         }
-
         .kpi-card__value {
-            font-size: 24px;
+            font-size: 22px;
             font-weight: 700;
+            color: var(--text);
         }
+        .kpi-card__value--success { color: var(--success); }
+        .kpi-card__value--warning { color: var(--warning); }
 
-        .kpi-card__value--warning {
-            color: var(--warning);
-        }
-
-        .chips {
+        /* ── Chip Filter ── */
+        .chip-filter {
             display: flex;
             gap: 8px;
             margin-bottom: 16px;
             flex-wrap: wrap;
         }
-
         .chip {
-            padding: 6px 12px;
+            padding: 5px 12px;
             border-radius: 20px;
             font-size: 13px;
             cursor: pointer;
             border: 1px solid var(--border);
             background: white;
+            color: var(--text);
+            user-select: none;
         }
+        .chip.active { background: var(--primary); color: white; border-color: var(--primary); }
+        .chip--danger { border-color: var(--danger); color: var(--danger); }
+        .chip--danger.active { background: var(--danger); color: white; }
 
-        .chip.active {
-            background: var(--primary);
-            color: white;
-            border-color: var(--primary);
-        }
-
-        .card {
-            background: var(--card-bg);
-            border-radius: 10px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-            overflow: hidden;
-            margin-bottom: 20px;
-        }
-
-        .card__header {
-            padding: 12px 16px;
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .card__title {
-            font-size: 15px;
-            font-weight: 600;
-        }
-
-        .card__body {
-            padding: 0;
-        }
-
+        /* ── Grid / Table ── */
         .data-table {
             width: 100%;
             border-collapse: collapse;
         }
-
         .data-table th, .data-table td {
             text-align: left;
-            padding: 12px 16px;
+            padding: 10px 14px;
             border-bottom: 1px solid var(--border);
+            font-size: 13px;
         }
-
         .data-table th {
-            font-size: 12px;
+            font-size: 11px;
             color: var(--text-light);
             font-weight: 500;
             background: #f8fafc;
             text-transform: uppercase;
+            letter-spacing: 0.05em;
         }
+        .data-table td.number { text-align: right; }
+        .data-table tr:last-child td { border-bottom: none; }
+        .data-table tr.row--warning { background: var(--warning-bg); }
+        .data-table tr.row--warning td { color: var(--warning); }
 
-        .data-table td {
-            font-size: 14px;
-        }
-
-        .data-table tr:last-child td {
-            border-bottom: none;
-        }
-
-        .data-table tr.warning {
-            background: var(--warning-bg);
-        }
-
+        /* ── Badge ── */
         .badge {
-            padding: 2px 8px;
+            padding: 2px 7px;
             border-radius: 4px;
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 500;
         }
+        .badge--current { background: var(--success-bg); color: var(--success); }
+        .badge--warning  { background: var(--warning-bg); color: var(--warning); }
+        .badge--danger   { background: var(--danger-bg);  color: var(--danger);  }
 
-        .badge--current {
-            background: var(--success-bg);
-            color: var(--success);
+        /* ── Section Card ── */
+        .section-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+        .section-card__header {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f8fafc;
+        }
+        .section-card__title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+        }
+        .section-card__badge {
+            font-size: 11px;
+            color: var(--text-light);
         }
 
-        .badge--warning {
-            background: var(--warning-bg);
-            color: var(--warning);
+        /* ── Chart ── */
+        .chart-area {
+            padding: 12px;
+            height: 260px;
         }
 
+        /* ── 2-col grid ── */
         .grid-2 {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
+            gap: 16px;
+            margin-bottom: 16px;
         }
 
-        .chart-placeholder {
-            height: 250px;
-            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+        /* ── Function Area ── */
+        .fn-area {
             display: flex;
+            gap: 12px;
             align-items: center;
-            justify-content: center;
+            padding: 12px 0;
+            border-top: 1px solid var(--border);
+        }
+        .btn {
+            padding: 7px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            white-space: nowrap;
+        }
+        .btn--primary { background: var(--primary); color: white; }
+        .btn--success { background: var(--success); color: white; }
+        .btn--outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+        .fn-area__links {
+            margin-left: auto;
+            display: flex;
+            gap: 12px;
+        }
+        .fn-link {
+            font-size: 13px;
+            color: var(--primary);
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .fn-link:hover { text-decoration: underline; }
+
+        /* ── Empty State ── */
+        .empty-state {
+            padding: 48px 24px;
+            text-align: center;
             color: var(--text-light);
             font-size: 14px;
-            border-radius: 8px;
-            margin: 16px;
         }
+        .empty-state__icon { font-size: 32px; margin-bottom: 8px; opacity: 0.4; }
 
+        /* ── Responsive ── */
         @media (max-width: 1024px) {
-            .kpi-strip {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .grid-2 {
-                grid-template-columns: 1fr;
-            }
+            .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+            .grid-2 { grid-template-columns: 1fr; }
         }
-
         @media (max-width: 640px) {
-            .kpi-strip {
-                grid-template-columns: 1fr;
-            }
-
-            .header {
-                flex-direction: column;
-                gap: 16px;
-                align-items: flex-start;
-            }
+            .kpi-strip { grid-template-columns: 1fr 1fr; }
+            .criteria-strip { flex-direction: column; align-items: flex-start; }
         }
     </style>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
 </head>
 <body>
 <div class="container">
-    <header class="header">
-        <h1 class="header__title">Phải trả & Lịch đến hạn</h1>
-        <div class="header__filters">
-            <span style="font-size: 13px; color: var(--text-light);">asOf:</span>
-            <input class="input" type="date" value="2026-06-30">
-            <select class="select">
-                <option>24 tháng</option>
-                <option>12 tháng</option>
-            </select>
-        </div>
-        <div class="header__actions">
-            <button class="btn btn--outline">Xuất lịch TT</button>
-            <button class="btn btn--success">Đưa vào CF-02</button>
-        </div>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <h1 class="page-header__title">Phải trả & Lịch đến hạn</h1>
     </header>
 
+    <!-- Criteria Strip -->
+    <div class="criteria-strip">
+        <span class="criteria-strip__label">asOf:</span>
+        <input class="input" type="date" value="2026-06-30">
+        <span class="criteria-strip__label">Dải:</span>
+        <select class="select">
+            <option selected>24 tháng</option>
+            <option>12 tháng</option>
+        </select>
+    </div>
+
+    <!-- KPI Strip -->
     <section class="kpi-strip">
         <div class="kpi-card">
             <div class="kpi-card__label">Tổng phải trả</div>
             <div class="kpi-card__value">8.2 tỷ</div>
         </div>
         <div class="kpi-card">
-            <div class="kpi-card__label">DPO</div>
-            <div class="kpi-card__value">25 ngày</div>
+            <div class="kpi-card__label">DPO #19</div>
+            <div class="kpi-card__value">25 <span style="font-size:13px;font-weight:400;color:var(--text-light)">ngày</span></div>
         </div>
         <div class="kpi-card">
             <div class="kpi-card__label">Tiết kiệm CK sớm</div>
-            <div class="kpi-card__value" style="color: var(--success);">15 triệu</div>
+            <div class="kpi-card__value kpi-card__value--success">+15 triệu</div>
         </div>
         <div class="kpi-card">
             <div class="kpi-card__label">Đến hạn 7 ngày</div>
@@ -304,110 +292,221 @@
         </div>
     </section>
 
-    <div class="chips">
-        <span class="chip active">All</span>
+    <!-- Chip Filter -->
+    <div class="chip-filter">
+        <span class="chip active">Tất cả</span>
         <span class="chip">Trong hạn</span>
-        <span class="chip">1–30</span>
-        <span class="chip">31–60</span>
-        <span class="chip">61–90</span>
-        <span class="chip">>90</span>
+        <span class="chip chip--danger">1–30</span>
+        <span class="chip chip--danger">31–60</span>
+        <span class="chip chip--danger">61–90</span>
+        <span class="chip chip--danger">&gt;90</span>
     </div>
 
-    <div class="card">
-        <div class="card__header">
-            <h2 class="card__title">Lịch thanh toán tuần này</h2>
+    <!-- Lịch tuần -->
+    <div class="section-card">
+        <div class="section-card__header">
+            <h2 class="section-card__title">Lịch thanh toán tuần này</h2>
         </div>
-        <div class="card__body" style="padding: 0;">
+        <table class="data-table">
+            <thead>
+            <tr>
+                <th>Nhà cung cấp</th>
+                <th>Hợp đồng</th>
+                <th>Hạn thanh toán</th>
+                <th class="number">Số tiền</th>
+                <th class="number">% CK sớm</th>
+                <th class="number">Tiết kiệm</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>Công ty Cung ứng A</td>
+                <td>PO-001</td>
+                <td>25/06/2026</td>
+                <td class="number">500 triệu</td>
+                <td class="number">2%</td>
+                <td class="number" style="color:var(--success)">+10 triệu</td>
+            </tr>
+            <tr class="row--warning">
+                <td>Công ty Logistics B</td>
+                <td>PO-002</td>
+                <td>27/06/2026</td>
+                <td class="number">300 triệu</td>
+                <td class="number">1%</td>
+                <td class="number">+3 triệu</td>
+            </tr>
+            <tr>
+                <td>Công ty Bảo hiểm C</td>
+                <td>PO-003</td>
+                <td>28/06/2026</td>
+                <td class="number">200 triệu</td>
+                <td class="number">—</td>
+                <td class="number">—</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- DPO 24M + Chart -->
+    <div class="grid-2">
+        <!-- DPO Table -->
+        <div class="section-card">
+            <div class="section-card__header">
+                <h2 class="section-card__title">DPO 24 tháng</h2>
+                <span class="section-card__badge">#19 Kỳ trả nợ BQ</span>
+            </div>
             <table class="data-table">
                 <thead>
                 <tr>
-                    <th>Nhà cung cấp</th>
-                    <th>Hợp đồng</th>
-                    <th>Hạn thanh toán</th>
-                    <th>Số tiền</th>
-                    <th>% CK sớm</th>
-                    <th>Tiết kiệm</th>
+                    <th>Kỳ</th>
+                    <th class="number">DPO</th>
+                    <th class="number">Δ</th>
+                    <th class="number">YoY</th>
+                    <th class="number">CERT</th>
                 </tr>
                 </thead>
                 <tbody>
                 <tr>
-                    <td>Công ty Cung ứng A</td>
-                    <td>PO-001</td>
-                    <td>25/06/2026</td>
-                    <td>500 triệu</td>
-                    <td>2%</td>
-                    <td style="color: var(--success);">10 triệu</td>
-                </tr>
-                <tr class="warning">
-                    <td>Công ty Logistics B</td>
-                    <td>PO-002</td>
-                    <td>27/06/2026</td>
-                    <td>300 triệu</td>
-                    <td>1%</td>
-                    <td style="color: var(--success);">3 triệu</td>
+                    <td>2026-06</td>
+                    <td class="number">25</td>
+                    <td class="number" style="color:var(--danger)">+2</td>
+                    <td class="number" style="color:var(--danger)">+3</td>
+                    <td class="number">✓</td>
                 </tr>
                 <tr>
-                    <td>Công ty Bảo hiểm C</td>
-                    <td>PO-003</td>
-                    <td>28/06/2026</td>
-                    <td>200 triệu</td>
-                    <td>—</td>
-                    <td>—</td>
+                    <td>2026-05</td>
+                    <td class="number">23</td>
+                    <td class="number" style="color:var(--success)">-1</td>
+                    <td class="number" style="color:var(--danger)">+2</td>
+                    <td class="number">✓</td>
+                </tr>
+                <tr>
+                    <td>2026-04</td>
+                    <td class="number">24</td>
+                    <td class="number" style="color:var(--danger)">+2</td>
+                    <td class="number" style="color:var(--danger)">+1</td>
+                    <td class="number">✓</td>
                 </tr>
                 </tbody>
             </table>
         </div>
-    </div>
 
-    <div class="grid-2">
-        <div class="card">
-            <div class="card__header">
-                <h2 class="card__title">DPO 24 tháng</h2>
-                <span style="font-size: 12px; color: var(--text-light);">#19 Kỳ trả nợ bình quân</span>
+        <!-- Chart -->
+        <div class="section-card">
+            <div class="section-card__header">
+                <h2 class="section-card__title">DPO + AP Aging 5 bucket</h2>
             </div>
-            <div class="card__body">
-                <table class="data-table">
-                    <thead>
-                    <tr>
-                        <th>Tháng</th>
-                        <th style="text-align: right;">DPO</th>
-                        <th style="text-align: right;">Δ</th>
-                        <th style="text-align: right;">YoY</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    <tr>
-                        <td>2026-06</td>
-                        <td style="text-align: right;">25</td>
-                        <td style="text-align: right;">+2</td>
-                        <td style="text-align: right;">+3</td>
-                    </tr>
-                    <tr>
-                        <td>2026-05</td>
-                        <td style="text-align: right;">23</td>
-                        <td style="text-align: right;">-1</td>
-                        <td style="text-align: right;">+2</td>
-                    </tr>
-                    <tr>
-                        <td>2026-04</td>
-                        <td style="text-align: right;">24</td>
-                        <td style="text-align: right;">+2</td>
-                        <td style="text-align: right;">+1</td>
-                    </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-        <div class="card">
-            <div class="card__header">
-                <h2 class="card__title">DPO + AP Aging</h2>
-            </div>
-            <div class="chart-placeholder">
-                [Chart: Line DPO + Stacked 5-bucket AP aging]
-            </div>
+            <div class="chart-area" id="chart-ap-aging"></div>
         </div>
     </div>
-</div>
+
+    <!-- Function Area -->
+    <div class="fn-area">
+        <button class="btn btn--outline">Xuất lịch TT</button>
+        <button class="btn btn--success">Đưa vào CF-02</button>
+        <div class="fn-area__links">
+            <span class="fn-link">? DPO</span>
+            <span class="fn-link">Mở DATA-04</span>
+        </div>
+    </div>
+
+</div><!-- .container -->
+
+<script>
+(function() {
+    var chartDom = document.getElementById('chart-ap-aging');
+    if (!chartDom) return;
+
+    // Mock: 24 tháng DPO + 5 bucket amounts
+    var months = ['2024-07','2024-08','2024-09','2024-10','2024-11','2024-12',
+                   '2025-01','2025-02','2025-03','2025-04','2025-05','2025-06',
+                   '2025-07','2025-08','2025-09','2025-10','2025-11','2025-12',
+                   '2026-01','2026-02','2026-03','2026-04','2026-05','2026-06'];
+
+    // Mock DPO line (days)
+    var dpoData = [22,21,23,24,22,25,24,23,22,24,25,24,23,24,25,26,24,23,24,25,24,24,23,25];
+
+    // Mock 5-bucket amounts (tỷ VND), stacked
+    var currentData = [6.2,5.8,6.0,6.4,5.9,6.5,6.1,5.7,5.9,6.2,6.4,6.0,5.8,6.1,6.3,6.5,6.0,5.7,5.8,6.1,5.9,6.0,5.8,5.9];
+    var pd1_30Data = [0.8,0.6,0.9,1.0,0.7,1.1,0.9,0.5,0.8,1.0,1.2,0.8,0.6,0.9,1.1,1.2,0.9,0.6,0.7,1.0,0.8,0.9,0.7,0.8];
+    var pd31_60Data= [0.5,0.4,0.5,0.6,0.4,0.7,0.5,0.3,0.5,0.6,0.8,0.5,0.4,0.5,0.7,0.8,0.6,0.4,0.4,0.6,0.5,0.5,0.4,0.5];
+    var pd61_90Data= [0.3,0.2,0.3,0.3,0.2,0.4,0.3,0.2,0.3,0.3,0.4,0.3,0.2,0.3,0.4,0.4,0.3,0.2,0.2,0.3,0.3,0.3,0.2,0.3];
+    var pd90pData  = [0.2,0.1,0.2,0.2,0.1,0.3,0.2,0.1,0.2,0.2,0.3,0.2,0.1,0.2,0.3,0.3,0.2,0.1,0.1,0.2,0.2,0.2,0.1,0.2];
+
+    var chart = echarts.init(chartDom);
+    var option = {
+        tooltip: {
+            trigger: 'axis',
+            axisPointer: { type: 'cross' }
+        },
+        legend: {
+            bottom: 0,
+            textStyle: { fontSize: 11 }
+        },
+        grid: { top: 8, right: 16, bottom: 40, left: 48, containLabel: false },
+        xAxis: {
+            type: 'category',
+            data: months,
+            axisLabel: { fontSize: 10, interval: 5 }
+        },
+        yAxis: [
+            {
+                type: 'value',
+                name: 'DSO (ngày)',
+                min: 0, max: 35,
+                axisLabel: { fontSize: 10 }
+            },
+            {
+                type: 'value',
+                name: 'Số tiền (tỷ)',
+                splitLine: { show: false },
+                axisLabel: { fontSize: 10 }
+            }
+        ],
+        series: [
+            {
+                name: 'Trong hạn', type: 'bar', stack: 'AP',
+                data: currentData,
+                itemStyle: { color: '#16a34a' },
+                yAxisIndex: 1
+            },
+            {
+                name: '1–30 ngày', type: 'bar', stack: 'AP',
+                data: pd1_30Data,
+                itemStyle: { color: '#fbbf24' },
+                yAxisIndex: 1
+            },
+            {
+                name: '31–60 ngày', type: 'bar', stack: 'AP',
+                data: pd31_60Data,
+                itemStyle: { color: '#f97316' },
+                yAxisIndex: 1
+            },
+            {
+                name: '61–90 ngày', type: 'bar', stack: 'AP',
+                data: pd61_90Data,
+                itemStyle: { color: '#ef4444' },
+                yAxisIndex: 1
+            },
+            {
+                name: '>90 ngày', type: 'bar', stack: 'AP',
+                data: pd90pData,
+                itemStyle: { color: '#7f1d1d' },
+                yAxisIndex: 1
+            },
+            {
+                name: 'DPO thực tế', type: 'line',
+                data: dpoData,
+                lineStyle: { color: '#2563eb', width: 2 },
+                itemStyle: { color: '#2563eb' },
+                symbol: 'none',
+                yAxisIndex: 0
+            }
+        ]
+    };
+    chart.setOption(option);
+    window.addEventListener('resize', function() { chart.resize(); });
+})();
+</script>
 </body>
 </html>

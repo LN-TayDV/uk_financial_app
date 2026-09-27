@@ -3,26 +3,23 @@
 > Lịch sử consolidation + audit nằm trong `.claude/archive/history/` (**không** đọc trừ khi skill chỉ định).
 > Entry: `.claude/fn-router.md` (luôn nạp qua `@.claude/fn-router.md` trong CLAUDE.md pattern) + `.claude/LAW.md`.
 
-## Routing — đọc file này rồi chọn đúng 1 skill
-- Entry: `.claude/fn-router.md` (import qua `@.claude/fn-router.md` **trong file này** — luôn nạp,
-  thay cho `alwaysApply` của Cursor) + `.claude/LAW.md` (living UI SoT).
+## Routing
 
-**Hai skill, hai miền không chồng nhau:**
+- Entry: `.claude/fn-router.md` + `.claude/LAW.md`
 
-| Skill | Sở hữu | Entry |
-|---|---|---|
-| `uk-design` | UI/UX · screen architecture · layout · component · responsive/viewport · UI impl · UI QA | `.claude/skills/uk-design/SKILL.md` |
-| `investment-architecture` | Domain · Entity · Business rule · Data · Calculation · Analytics · API · domain→screen mapping | `.claude/skills/investment-architecture/SKILL.md` |
+**Dùng `/uk-design`** cho mọi task liên quan đến screen:
+- `sửa màn`, «fix bug», «refactor màn» → surgical fix
+- `tạo màn mới`, «thêm màn», «thiết kế màn» → screen workflow
+- `audit màn`, «xem màn» → audit + STOP
+- `reconstruct group`, «thiết kế lại nhóm» → design workflow
 
-- **UI task** («sửa màn», /fn-fix, /fn-set, /fn-main, /fn-ui, /fn-audit, /screen) → `uk-design`.
-  Lane C mặc định: đọc `LAW.md` rồi `uk-design/workflow/implementation.md`. Reconstruct group → `uk-design/workflow/design.md`.
-- **Business/architecture task** (nghiệp vụ, entity, quan hệ, lifecycle, data model, XIRR/CAGR/VaR, analytics, API contract, domain→màn nào) → `investment-architecture`.
-  Đọc `SKILL.md` trước; chỉ mở `ARCHITECTURE.md` theo đúng § mà `SKILL.md` §4 chỉ định.
-- **Ranh giới bất di bất dịch:** `Entity` không được sinh từ `Screen`, không được sinh từ
-  `Database`, `Calculation` không được tự tạo `Entity`. Flow bắt buộc:
-  `DOMAIN → BUSINESS CONCEPT → ENTITY RESEARCH → ENTITY MODEL → DATA → CALCULATION → ANALYTICS → API → SCREEN MAPPING → uk-design`.
-- **Handoff hai chiều:** `investment-architecture` xuống `uk-design` khi đã có API/Screen Mapping;
-  `uk-design` lên `investment-architecture` khi UI cần business meaning chưa rõ. Không đảo thứ tự.
+**Dùng `/investment-architecture`** cho nghiệp vụ: entity, quan hệ, lifecycle, data model, XIRR/CAGR/VaR, analytics, API contract, domain→màn nào.
+
+**Ranh giới bất di bất dịch:** `Entity` không được sinh từ `Screen`, không được sinh từ `Database`, `Calculation` không được tự tạo `Entity`. Flow bắt buộc:
+`DOMAIN → BUSINESS CONCEPT → ENTITY RESEARCH → ENTITY MODEL → DATA → CALCULATION → ANALYTICS → API → SCREEN MAPPING → uk-design`.
+
+**Handoff hai chiều:** `investment-architecture` xuống `uk-design` khi đã có API/Screen Mapping;
+`uk-design` lên `investment-architecture` khi UI cần business meaning chưa rõ.
 
 ## Read policy (chung)
 - **Đừng đọc `archive/`** (history, constitution pack cũ, migration log) trừ khi skill chỉ định **một** file rõ tên.
@@ -36,7 +33,6 @@
   (`uk.core/**`, `uk.fn/fn.ctx/**`) · `.claude/fn-formula.md` (formula BE).
 - Formula: Python `FormulaCatalog`; VM không nhân bản toán. UK chrome: KO sass SoT; shim = glue.
 - Cursor `.mdc` gốc (lịch sử, đã archive) — chỉ tra khi cần hiểu quyết định cũ. Xung đột → LAW thắng.
-- `/fn-fix` · `/fn-set` · `/fn-main` · `/fn-audit` · `/fn-ui` · `/screen` — xem router. (`/firde` đã **ngừng** — Lane B không active.)
 - **Catalogue component/layout có sẵn (tra trước khi tạo mới):**
   `uk-design/implementation/{ui-stack.md,patterns.md,interaction.md}` — `patterns.md` §3 là
   layout-archetype matrix. Chỉ tạo component mới khi catalog không đáp ứng — dừng, hỏi user.
@@ -103,14 +99,12 @@ Cursor/VSCode: `.vscode/launch.json` + `.vscode/tasks.json` (cùng semantics).
 Không bao giờ `--skip-kill-ports`; không chạy hai `npm run dev` song song (stack sau giết stack trước → `exit code 1` + browser treo).
 
 ## Dev (chạy tay)
-| | |
-|--|--|
-| BE | `.\.venv\Scripts\python manage.py runserver 8082` (repo root; `manage.py` shim → `uk.core`) |
-| FE | `cd uk.vue/src/main/webapp` → `npm run dev` (~:8085) |
-| Kill port | `npm run kill:be` / `npm run kill:fe` / `npm run kill:all` (trong uk.vue webapp) |
-| Tests BE | `.\.venv\Scripts\python -m pytest uk.core` |
-| Tests FE | `npm run build` / `npm test` under uk.vue webapp |
 
 Django chỉ có trong `.venv` — `python` hệ thống sẽ lỗi `No module named 'django'`.
+
+| | |
+|--|--|
+| Tests BE | `.\.venv\Scripts\python -m pytest uk.core` |
+| Tests FE | `npm run build` / `npm test` under uk.vue webapp |
 
 No JVM wrapper. Proxy webapi → Python `:8082` only.

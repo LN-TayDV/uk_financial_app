@@ -68,6 +68,22 @@ watch(
             Kỳ {{ vm.kyHienTai }} · Trạng thái chốt số: {{ vm.certStatus }}
         </p>
 
+        <div v-if="vm.ctaBanner" class="home001-a-cta" role="alert" aria-labelledby="cta-title" aria-describedby="cta-reason">
+            <span class="home001-a-cta__icon" aria-hidden="true">⚠</span>
+            <div class="home001-a-cta__content">
+                <p id="cta-title" class="home001-a-cta__label">Hành động cần thiết</p>
+                <p id="cta-reason" class="home001-a-cta__reason">
+                    {{ vm.ctaBanner.breachDate }} — thiếu <strong>{{ vm.ctaBanner.shortfallAmount }} tỷ</strong>
+                    vì dòng tiền đã bị khóa ({{ vm.ctaBanner.scenario === 'LOCKED_V2' ? 'Đã khóa v2' : 'Đã khóa v1' }})
+                </p>
+            </div>
+            <nts-button
+                class="home001-a-cta__btn"
+                text="Xử lý thiếu hụt → CF002"
+                @click="() => vm.goTo('CF002_A')"
+            />
+        </div>
+
         <app-dashboard-layout :columns="12" :gap="16" class="home001-a-dashboard">
             <widget :style="{gridColumn: 'span 12'}" class="home001-a-hero-tile">
                 <h1 class="home001-a-toolbar__question">

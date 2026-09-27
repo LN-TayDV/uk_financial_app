@@ -61,6 +61,14 @@ export interface HomeInputHubPack {
     targetScreenId?: string;
 }
 
+export interface HomeCTABanner {
+    shortfallAmount: number;   // tỷ
+    safetyThreshold: number;   // tỷ
+    breachDate: string;
+    scenario: 'LOCKED_V1' | 'LOCKED_V2' | 'OPTIMIZED';
+    cfLocked: boolean;
+}
+
 const HOME001_A_REG = defineScreenRegistration({
     path: 'home/001/a',
     layout: {screenTitle: 'Trung tâm điều hành & Radar rủi ro'},
@@ -244,6 +252,27 @@ export class Home001A extends ScreenModel {
         if (this.certStatus === 'Đã chốt') return 'up';
         if (this.certStatus === 'Mở lại') return 'warn';
         return 'neutral';
+    });
+
+    /**
+     * Beat 0: CTA Banner — Primary Decision Trigger.
+     * Trigger khi dự báo dòng tiền (CF-02) chạm ngưỡng an toàn.
+     * Điều kiện: dư địa thanh khoản < 0 (safetyThreshold − actual < 0).
+     * P0-001: Khi ffr CashFlow có persistence thật, thay bằng API call.
+     */
+    readonly ctaBanner = computed<HomeCTABanner | null>(() => {
+        // Chỉ trigger khi đáy dự báo < ngưỡng an toàn
+        if (CF02_DAY_THAP_NHAT >= CF02_NGUONG_AN_TOAN) return null;
+        if (CF02_LOCK_STATUS === 'LOCKED') {
+            return {
+                shortfallAmount: parseFloat((CF02_NGUONG_AN_TOAN - CF02_DAY_THAP_NHAT).toFixed(1)),
+                safetyThreshold: CF02_NGUONG_AN_TOAN,
+                breachDate: CF02_TUAN_CHAM_NGUONG,
+                scenario: 'LOCKED_V2',
+                cfLocked: true,
+            };
+        }
+        return null;
     });
 
     init(): void {

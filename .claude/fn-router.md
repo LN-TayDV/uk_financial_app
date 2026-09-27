@@ -22,17 +22,18 @@ Canonical rules:
 
 | Lệnh | Đi tới |
 |------|--------|
-| `/uk-design` | `uk-design` → SKILL.md (mandatory full workflow: DOMAIN → BOUNDED CONTEXT → ENTITY/VALUE OBJECT/ENUM → RELATIONSHIP → RULE/INVARIANT → USE CASE → REQUEST DTO → RESULT DTO/VIEW MODEL → SCREEN → SCREEN ITEM → STATE → INTERACTION → UI) |
-| `/fn` · `/fn-fix` | `uk-design` → `implementation/commands.md` → `workflow/implementation.md` |
-| `/fn-set` | `uk-design` → `screen/form.md` |
-| `/fn-main` | `uk-design` → `screen/dashboard.md` |
-| `/fn-audit` | `uk-design` → `qa/audit.md` |
-| `/fn-ui` | `uk-design` → `workflow/design.md` (reconstruct group) |
-| `/screen` | `uk-design` → `workflow/discovery.md` → design → implementation → `qa/review.md` |
+| **`/uk-design`** | `uk-design` → SKILL.md §39 — chọn workflow phù hợp: `/screen` · `/fn-ui` · `/fn-fix` · `/fn-audit` |
 | UK viewport · «giống UK» | `uk-design` → `responsive/viewport.md` |
-| UK CSS / nts-* / shims | KO sass SoT · shim Vue = glue (không có skill riêng) |
+| UK CSS / nts-* / shims | KO sass SoT · shim Vue = glue |
 | Formula catalog / WACC / #1–510 | `.claude/fn-formula.md` (**không** thuộc UI skill) |
 | `/firde` | **ĐÃ NGỪNG** — Lane B không active, corpus đã archive |
+
+> Các lệnh `/fn` `/fn-fix` `/fn-set` `/fn-main` `/fn-audit` `/fn-ui` `/screen` đã ngừng.
+> Dùng **`/uk-design`** — SKILL.md §39 định nghĩa rõ workflow cho từng trường hợp:
+> - `sửa màn`, «fix bug», «refactor» → `/fn-fix` workflow (surgical, audit + STOP)
+> - `thiết kế màn mới`, «thêm màn», «tạo màn» → `/screen` workflow (discovery → BA → implement → review)
+> - `reconstruct group`, «thiết kế lại nhóm» → `/fn-ui` workflow (reconstruct hoàn chỉnh)
+> - `audit màn`, «xem màn» → `/fn-audit` workflow (audit + STOP)
 
 ## 3. Câu hỏi tự nhiên → skill
 
@@ -96,9 +97,6 @@ Trước khi mở file thứ 2: *"file này có materially ảnh hưởng task k
 
 ---
 
-> **2026-09-25 — Round 6 (cleanup):** `.claude/skills/` còn `uk-design` + `investment-architecture`.
-> Corpus `cũ:.claude/rules/` (50 file, FIRDE/SPA Lane B·E) đã archive vào `.claude/archive/`; Lane B không active.
-> **2026-09-26:** tách `investment-architecture` ra khỏi `uk-design/SKILL.md` (trước đó file đó chứa
-> frontmatter `name: investment-architecture` → 2 skill bị gộp làm 1, `uk-design` mất entry point,
-> và business task không có route nào). Sửa mojibake `uk-design/RULES.md`.
-> Nhật ký consolidation + bản ghi audit nằm trong `archive/history/` — **không** tự mở.
+> **2026-09-25** — Round 6: `.claude/skills/` còn `uk-design` + `investment-architecture`. Corpus `cũ:.claude/rules/` (50 file) đã archive.
+> **2026-09-26** — Round 7: tách `investment-architecture` khỏi `uk-design/SKILL.md`. Nhật ký trong `archive/history/`.
+> **2026-09-27** — Round 8: audit toàn bộ project, dọn AGENTS.md, xóa T21.md, tạo PROJECT_CURRENT_STATE + CLAUDE_RULE_SKILL_REGISTRY + MASTER_TODO + NEXT_ACTIONS. `/fn-*` commands thu gom vào `/uk-design`.
