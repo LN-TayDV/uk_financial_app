@@ -343,6 +343,13 @@
         }
         .badge--customer { background: var(--uk-app-info-bg); color: var(--uk-app-info); }
         .badge--supplier { background: var(--uk-app-warning-bg); color: var(--uk-app-warning); }
+        .badge--aging {
+            background: var(--uk-app-surface-sunken);
+            color: var(--uk-app-text);
+            border: 1px solid var(--uk-app-border);
+            font-family: 'Noto Sans Mono', 'Courier New', monospace;
+            font-size: 11px;
+        }
 
         .money { text-align: right; font-variant-numeric: tabular-nums; }
 
@@ -616,20 +623,11 @@
          TAB: AGING STANDARD (readonly)
          ================================================ -->
     <div id="apa101-tab-aging" style="display:none;">
-        <div class="card" id="apa101-card-aging">
+        <div class="card">
             <div class="card__header">
                 <span class="card__title" id="apa101-aging-title"></span>
             </div>
-            <div class="card__body">
-                <div class="info-box">
-                    <div class="info-box__header">
-                        <span class="info-box__icon" aria-hidden="true">📋</span>
-                        <span class="info-box__title" id="apa101-aging-info-title"></span>
-                    </div>
-                    <div class="info-box__subtitle" id="apa101-aging-info-subtitle"></div>
-                    <div id="apa101-aging-table"></div>
-                </div>
-            </div>
+            <div class="card__body" id="apa101-aging-body"></div>
         </div>
     </div>
 
@@ -764,7 +762,7 @@ var i18n = (function() {
             'APA101_15': 'Thao tác',
             'APA101_16': 'Sửa',
             'APA101_17': 'Đăng ký',
-            'APA101_18': 'Thông tin đối tác',
+            'APA101_18': 'Cập nhật đối tác',
             'APA101_19': 'Tên đối tác',
             'APA101_20': 'Loại đối tác',
             'APA101_21': 'Hạn mức tín dụng',
@@ -790,6 +788,7 @@ var i18n = (function() {
             'APA101_41': 'Kỳ hạn phải từ 1 đến 365 ngày',
             'APA101_42': 'Tỷ lệ phải từ 0% đến 100%',
             'APA101_43': 'Ngưỡng cảnh báo phải từ 50% đến 100%',
+            'APA101_52': 'Tên đối tác đã tồn tại cho loại này',
             'APA101_44': 'Đã thêm đối tác thành công',
             'APA101_45': 'Đã cập nhật đối tác thành công',
             'APA101_46': 'Khách hàng',
@@ -798,6 +797,60 @@ var i18n = (function() {
             'APA101_49': 'Xóa',
             'APA101_50': 'Bạn có chắc chắn muốn xóa đối tác này?',
             'APA101_51': 'Đã xóa đối tác'
+        },
+        en: {
+            'APA101_1': 'Credit Limits & Payment Terms',
+            'APA101_2': 'Add Partner',
+            'APA101_3': 'Import Master',
+            'APA101_4': 'Partner Limits',
+            'APA101_5': 'Aging Standard',
+            'APA101_6': 'Search...',
+            'APA101_7': 'Partner List',
+            'APA101_8': 'Partner',
+            'APA101_9': 'Type',
+            'APA101_10': 'Credit Limit',
+            'APA101_11': 'Payment Terms',
+            'APA101_12': 'days',
+            'APA101_13': 'Early Discount %',
+            'APA101_14': 'Warning %',
+            'APA101_15': 'Action',
+            'APA101_16': 'Edit',
+            'APA101_17': 'Update',
+            'APA101_18': 'Update Partner',
+            'APA101_19': 'Partner Name',
+            'APA101_20': 'Partner Type',
+            'APA101_21': 'Credit Limit',
+            'APA101_22': 'Payment Terms',
+            'APA101_23': 'Early Discount Rate',
+            'APA101_24': 'Warning Threshold',
+            'APA101_25': 'Save',
+            'APA101_26': 'Cancel',
+            'APA101_27': 'Current',
+            'APA101_28': '1–30 days',
+            'APA101_29': '31–60 days',
+            'APA101_30': '61–90 days',
+            'APA101_31': 'Over 90 days',
+            'APA101_32': 'Bucket ID',
+            'APA101_33': 'Label',
+            'APA101_34': 'Days',
+            'APA101_35': 'Cannot be modified',
+            'APA101_36': 'No partners configured. Click "Add Partner" to get started.',
+            'APA101_37': 'Unable to load partner list. Please retry.',
+            'APA101_38': 'Retry',
+            'APA101_39': 'Partner name is required',
+            'APA101_40': 'Credit limit must be greater than 0',
+            'APA101_41': 'Payment terms must be between 1 and 365 days',
+            'APA101_42': 'Rate must be between 0% and 100%',
+            'APA101_43': 'Warning threshold must be between 50% and 100%',
+            'APA101_44': 'Partner added successfully',
+            'APA101_45': 'Partner updated successfully',
+            'APA101_46': 'Customer',
+            'APA101_47': 'Supplier',
+            'APA101_48': 'An error occurred. Please try again.',
+            'APA101_49': 'Delete',
+            'APA101_50': 'Are you sure you want to delete this partner?',
+            'APA101_51': 'Partner deleted',
+            'APA101_52': 'A partner with this name already exists for this type'
         }
     };
     var _lang = 'vi';
@@ -893,6 +946,17 @@ var MockService = {
                     DomainData.partners[idx] = Object.assign({}, DomainData.partners[idx], data);
                     resolve(DomainData.partners[idx]);
                 }
+            }, 400);
+        });
+    },
+    deletePartner: function(id) {
+        return new Promise(function(resolve) {
+            setTimeout(function() {
+                var idx = DomainData.partners.findIndex(function(p) { return p.id === id; });
+                if (idx !== -1) {
+                    DomainData.partners.splice(idx, 1);
+                }
+                resolve({ ok: true });
             }, 400);
         });
     }
@@ -1067,6 +1131,7 @@ var CF = {
         tbl.className = 'data-table';
         tbl.setAttribute('aria-label', i18n.getText('APA101_5'));
 
+        // THEAD
         var thead = document.createElement('thead');
         var hrow = document.createElement('tr');
         ['APA101_32', 'APA101_33', 'APA101_34'].forEach(function(k) {
@@ -1078,20 +1143,30 @@ var CF = {
         thead.appendChild(hrow);
         tbl.appendChild(thead);
 
+        // TBODY
         var tbody = document.createElement('tbody');
         DomainData.buckets.forEach(function(b) {
             var tr = document.createElement('tr');
+
+            // Mã bucket — badge style
             var tdId = document.createElement('td');
-            var code = document.createElement('code');
-            code.textContent = b.id;
-            tdId.appendChild(code);
+            var badge = document.createElement('span');
+            badge.className = 'badge badge--aging';
+            badge.textContent = b.id;
+            tdId.appendChild(badge);
+
+            // Nhãn bucket
             var tdLabel = document.createElement('td');
             tdLabel.textContent = i18n.getText(b.labelKey);
+
+            // Số ngày
             var tdDays = document.createElement('td');
             tdDays.className = 'right';
-            tdDays.textContent = b.maxDays === null
+            var daysText = b.maxDays === null
                 ? '> ' + b.minDays + ' ' + i18n.getText('APA101_12')
                 : (b.minDays === b.maxDays ? b.minDays + ' ' + i18n.getText('APA101_12') : b.minDays + '–' + b.maxDays + ' ' + i18n.getText('APA101_12'));
+            tdDays.textContent = daysText;
+
             tr.appendChild(tdId); tr.appendChild(tdLabel); tr.appendChild(tdDays);
             tbody.appendChild(tr);
         });
@@ -1147,12 +1222,15 @@ var ScreenApp = {
         this._deleteBtn = deleteBtn;
         fnArea.appendChild(deleteBtn);
 
-        // Import master
-        fnArea.appendChild(CF.btn({
+        // Import — disabled khi Aging tab (readonly)
+        var importBtn = CF.btn({
             id: 'apa101-btn-import',
             label: i18n.getText('APA101_3'),
+            disabled: false,
             onclick: function() { DialogService.showSuccess(i18n.getText('APA101_3') + ' — Coming soon'); }
-        }));
+        });
+        this._importBtn = importBtn;
+        fnArea.appendChild(importBtn);
 
         // Tab strip
         var tabStrip = document.getElementById('apa101-tab-strip');
@@ -1174,9 +1252,7 @@ var ScreenApp = {
 
         // Aging tab content
         document.getElementById('apa101-aging-title').textContent = i18n.getText('APA101_5');
-        document.getElementById('apa101-aging-info-title').textContent = i18n.getText('APA101_5');
-        document.getElementById('apa101-aging-info-subtitle').textContent = i18n.getText('APA101_35');
-        document.getElementById('apa101-aging-table').appendChild(CF.agingTable());
+        document.getElementById('apa101-aging-body').appendChild(CF.agingTable());
 
         // Form labels
         document.getElementById('apa101-lbl-name').textContent = i18n.getText('APA101_19');
@@ -1242,6 +1318,12 @@ var ScreenApp = {
         });
         document.getElementById('apa101-tab-partners').style.display = tab === 'partners' ? '' : 'none';
         document.getElementById('apa101-tab-aging').style.display = tab === 'aging' ? '' : 'none';
+
+        // §PATTERN-005: Aging tab readonly → disable CRUD actions
+        var readOnly = (tab === 'aging');
+        if (this._regBtn) this._regBtn.disabled = readOnly;
+        if (this._deleteBtn) this._deleteBtn.disabled = readOnly || !this.selectedId;
+        if (this._importBtn) this._importBtn.disabled = readOnly;
     },
 
     // ── Load Partners — State: LOADING → LOADED/ERROR ───
@@ -1395,6 +1477,11 @@ var ScreenApp = {
     },
 
     // ── Validation — §PATTERN-005 §6, §domain design BR-101
+    // BR-101-01 creditLimit > 0
+    // BR-101-02 paymentDays ∈ [1, 365]
+    // BR-101-03 earlyDiscountRate ∈ [0, 100]
+    // BR-101-04 warningPct ∈ [50, 100]
+    // BR-101-05 name unique per companyId + partnerType
     validateForm: function() {
         var errors = [];
         var name = document.getElementById('apa101-f-name').value.trim();
@@ -1410,6 +1497,16 @@ var ScreenApp = {
         if (days < 1 || days > 365) errors.push({ f: 'days', m: 'APA101_41' });
         if (discount < 0 || discount > 100) errors.push({ f: 'discount', m: 'APA101_42' });
         if (warning < 50 || warning > 100) errors.push({ f: 'warning', m: 'APA101_43' });
+
+        // BR-101-05: name duplicate check (case-insensitive)
+        var self = this;
+        if (name && type) {
+            var isDuplicate = DomainData.partners.some(function(p) {
+                if (self.editingId && p.id === self.editingId) return false;
+                return p.name.toLowerCase() === name.toLowerCase() && p.partnerType === type;
+            });
+            if (isDuplicate) errors.push({ f: 'name', m: 'APA101_52' });
+        }
 
         return errors;
     },
@@ -1457,6 +1554,46 @@ var ScreenApp = {
             DialogService.showSuccess(i18n.getText(self.editingId ? 'APA101_45' : 'APA101_44'));
             self.closeModal();
             self.selectedId = null;
+            self.loadPartners();
+        }).catch(function() {
+            DialogService.showError(i18n.getText('APA101_48'));
+        });
+    },
+
+    // ── Confirm Delete — §PATTERN-005 §7 ─────────────────
+    confirmDelete: function() {
+        if (!this.selectedId) return;
+        var partner = DomainData.partners.find(function(p) { return p.id === this.selectedId; }.bind(this));
+        if (!partner) return;
+
+        document.getElementById('apa101-confirm-title').textContent = i18n.getText('APA101_49');
+        document.getElementById('apa101-confirm-message').textContent =
+            i18n.getText('APA101_50') + ' "' + partner.name + '"';
+        document.getElementById('apa101-confirm-ok-label').textContent = i18n.getText('APA101_49');
+        document.getElementById('apa101-confirm-cancel-label').textContent = i18n.getText('APA101_26');
+
+        var confirm = document.getElementById('apa101-modal-confirm');
+        confirm.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    },
+
+    closeConfirmModal: function() {
+        var confirm = document.getElementById('apa101-modal-confirm');
+        confirm.classList.remove('open');
+        document.body.style.overflow = '';
+    },
+
+    performDelete: function() {
+        var self = this;
+        if (!this.selectedId) return;
+        var id = this.selectedId;
+        var partner = DomainData.partners.find(function(p) { return p.id === id; });
+
+        MockService.deletePartner(id).then(function() {
+            DialogService.showSuccess(i18n.getText('APA101_51'));
+            self.closeConfirmModal();
+            self.selectedId = null;
+            if (self._deleteBtn) self._deleteBtn.disabled = true;
             self.loadPartners();
         }).catch(function() {
             DialogService.showError(i18n.getText('APA101_48'));
