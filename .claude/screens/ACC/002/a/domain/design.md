@@ -132,22 +132,26 @@ class AccountService {
   // Account CRUD
   getAccount(accountId: string): Account;
   getAccounts(userId: string): Account[];
-  
+
   // Deposits
   deposit(request: DepositRequest): Transaction;
   validateDeposit(request: DepositRequest): ValidationResult;
-  
+
   // Withdrawals
   withdraw(request: WithdrawRequest): Transaction;
   validateWithdrawal(request: WithdrawRequest): ValidationResult;
-  
+
   // Transactions
   getTransactions(accountId: string, filters?: TransactionFilters): Transaction[];
   getTransaction(transactionId: string): Transaction;
-  
+
   // Calculations
   calculateFee(type: TransactionType, amount: number): number;
   calculateDailyLimit(accountId: string, type: 'DEPOSIT' | 'WITHDRAW'): number;
+}
+
+class CashReconciliationService {
+  reconcileCashPosition(): ReconciliationResultVM;
 }
 
 interface TransactionFilters {
@@ -157,6 +161,26 @@ interface TransactionFilters {
   toDate?: Date;
 }
 ```
+
+### Service Algorithm Index
+
+Mỗi domain service method được implement theo algorithm document trong `domain/service/`:
+
+| ALGO | Method | File |
+|---|---|---|
+| ALGO-001 | `calculateTotalBalance` | `service/ALGO-001_calculate-total-balance.md` |
+| ALGO-002 | `calculateAvailableBalance` | `service/ALGO-002_calculate-available-balance.md` |
+| ALGO-003 | `calculateWithdrawalFee` | `service/ALGO-003_calculate-withdrawal-fee.md` |
+| ALGO-004 | `canDeposit` / `validateDeposit` | `service/ALGO-004_validate-deposit.md` |
+| ALGO-005 | `executeDeposit` | `service/ALGO-005_execute-deposit.md` |
+| ALGO-006 | `canWithdraw` / `validateWithdrawal` | `service/ALGO-006_validate-withdrawal.md` |
+| ALGO-007 | `executeWithdrawal` | `service/ALGO-007_execute-withdrawal.md` |
+| ALGO-008 | `completeWithdrawal` | `service/ALGO-008_complete-withdrawal.md` |
+| ALGO-009 | `failWithdrawal` | `service/ALGO-009_fail-withdrawal.md` |
+| ALGO-010 | `dailyLimitReset` | `service/ALGO-010_daily-limit-reset.md` |
+| ALGO-011 | `getAccountSummary` / `getPortfolioSummary` | `service/ALGO-011_get-account-summary.md` |
+| ALGO-012 | `getTransactions` | `service/ALGO-012_get-transactions.md` |
+| ALGO-013 | `reconcileCashPosition` | `service/ALGO-013_reconcile-cash-position.md` |
 
 ---
 

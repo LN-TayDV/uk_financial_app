@@ -1,0 +1,40 @@
+{
+    "screenId": "ACC002B",
+    "screenName": "Nạp tiền",
+    "keys": {
+        "ACC002B_1": "Nạp tiền",
+        "ACC002B_2": "Tài khoản",
+        "ACC002B_3": "Số tài khoản",
+        "ACC002B_4": "Số tiền nạp",
+        "ACC002B_5": "Phương thức thanh toán",
+        "ACC002B_6": "Nội dung chuyển khoản",
+        "ACC002B_7": "Thông tin chuyển khoản",
+        "ACC002B_8": "Ngân hàng",
+        "ACC002B_9": "Số tài khoản",
+        "ACC002B_10": "Nội dung",
+        "ACC002B_11": "Xác nhận nạp",
+        "ACC002B_12": "Hủy",
+        "ACC002B_13": "Số tiền phải lớn hơn 0",
+        "ACC002B_14": "Số tiền vượt quá hạn mức",
+        "ACC002B_15": "Vui lòng chọn phương thức",
+        "ACC002B_16": "Nạp tiền thành công",
+        "ACC002B_17": "Đã xảy ra lỗi khi nạp tiền",
+        "ACC002B_18": "Đang xử lý...",
+        "ACC002B_19": "Đóng",
+        "ACC002B_20": "Số dư khả dụng",
+        "ACC002B_21": "Nạp tối thiểu",
+        "ACC002B_22": "Nạp tối đa",
+        "ACC002B_23": "Đang xác thực..."
+    },
+    "enum": {
+        "PAYMENT_METHOD": {
+            "BANK_TRANSFER": "Chuyển khoản ngân hàng",
+            "CARD": "Thẻ"
+        },
+        "TRANSACTION_STATUS": {
+            "PENDING": "Đang xử lý",
+            "COMPLETED": "Hoàn thành",
+            "FAILED": "Thất bại"
+        }
+    }
+}

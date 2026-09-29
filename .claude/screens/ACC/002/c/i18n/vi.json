@@ -1,0 +1,43 @@
+{
+    "screenId": "ACC002C",
+    "screenName": "Rút tiền",
+    "keys": {
+        "ACC002C_1": "Rút tiền",
+        "ACC002C_2": "Tài khoản",
+        "ACC002C_3": "Số tài khoản",
+        "ACC002C_4": "Số tiền rút",
+        "ACC002C_5": "Khả dụng",
+        "ACC002C_6": "Ngân hàng nhận",
+        "ACC002C_7": "Số tài khoản",
+        "ACC002C_8": "Tên chủ tài khoản",
+        "ACC002C_9": "Phí rút tiền",
+        "ACC002C_10": "Thực nhận",
+        "ACC002C_11": "Thời gian xử lý",
+        "ACC002C_12": "Xác nhận rút",
+        "ACC002C_13": "Hủy",
+        "ACC002C_14": "Số tiền phải lớn hơn 0",
+        "ACC002C_15": "Số tiền vượt quá số dư khả dụng",
+        "ACC002C_16": "Số tiền vượt quá hạn mức rút",
+        "ACC002C_17": "Vui lòng nhập số tài khoản",
+        "ACC002C_18": "Vui lòng nhập tên chủ tài khoản",
+        "ACC002C_19": "Rút tiền thành công",
+        "ACC002C_20": "Đã xảy ra lỗi khi rút tiền",
+        "ACC002C_21": "Đang xử lý...",
+        "ACC002C_22": "Đóng",
+        "ACC002C_23": "Số dư khả dụng",
+        "ACC002C_24": "Ngày làm việc",
+        "ACC002C_25": "Đang xác thực...",
+        "ACC002C_26": "Rút tối thiểu",
+        "ACC002C_27": "Rút tối đa",
+        "ACC002C_28": "Hạn mức rút hôm nay",
+        "ACC002C_29": "Đã rút hôm nay"
+    },
+    "enum": {
+        "TRANSACTION_STATUS": {
+            "PENDING": "Đang xử lý",
+            "COMPLETED": "Hoàn thành",
+            "FAILED": "Thất bại",
+            "CANCELLED": "Đã hủy"
+        }
+    }
+}

@@ -154,6 +154,173 @@ Không tạo: card trang trí · KPI không nguồn · table không domain objec
                                            16. Layout / Grid / Density
 ```
 
+### 5.1 FULL PIPELINE - TU RESEARCH DEN UI
+
+**KHONG DUOC NHAY BUOC. MOI BUOC PHAI XONG TRUOC KHI SANG BUOC SAU.**
+
+```
+PIPELINE:
+  Step 1: RESEARCH - NGHIA CHI TIET PHAI LAM (chi khi nao domain OK moi di tiep)
+
+    === VONG 1: THU THAP + GOC NHIN BAN DAU ===
+    1a) Web research: Google, tai lieu nganh, best practice domain tuong tu tren thi truong
+        - Tim 3-5 nguon reference khac nhau (khong chi 1 nguon)
+        - Trao doi: "lam sao enterprise khac lam?" - "chon nhanh hay cham?"
+        - Khi co doubt: hoi user ngu nghia thuc te
+    1b) Doc SPEC.md - doc investment-architecture - doc existing domain/design.md
+    1c) Tong hop ban dau: BC - Entity - VO - Enum - Event - Aggregate - Service - CRUD
+
+    === VONG 2: TU DANH GIA - PHAN BIEN NOI BO (BAT BUOC) ===
+    2a) Cross-check voi web research:
+        - Entity/Service nay co khop voi industry standard khong?
+        - Validation rule nay co phu hop voi thuc te thi truong VN khong?
+        - Co gap case ma web reference khac nhau khong? Tai sao?
+    2b) Stress-test domain:
+        - Case nao se break invariant?
+        - Event nao co the missing consumer?
+        - Service nao can them/bo/chia?
+        - Co race condition khong?
+        - Fee/amount co the am khong? Overflow khong?
+    2c) Gap analysis:
+        - Entity/VO nao thieu? Entity/VO nao thua?
+        - Event nao con hon? Event nao dan dan?
+        - Service method nao con? Method nao thieu?
+    2d) Neu co issue: quay lai VONG 1, research them, cap nhat ban dau
+
+    === VONG 3: CUOI CUNG - CHOT DOMAIN ===
+    3a) Viet domain draft day du:
+        a) Bounded Context: ten, mo ta, nhiem vu, scope, consumers
+        b) Entity: ten, thuoc tinh (tung field), id, lifecycle, invariant
+        c) Value Object: ten, thuoc tinh, khi nao dung
+        d) Enum: ten, cac gia tri, ngu nghia tung gia tri
+        e) Domain Event: ten, khi nao emit, du lieu di kem, ai consume
+        f) Aggregate: ten, entity root, cac entity con, boundary
+        g) Domain Service: ten method, input, output, side effects
+        h) CRUD operations: tao/cap nhat/xoa anh huong gi
+        i) Validation rules: tung rule, dieu kien, error message, ly do
+        j) Invariants: rang buoc bat bien cua aggregate
+        k) External dependencies: goi service nao, event nao tu ben ngoai
+    3b) Tu danh gia cuoi cung:
+        - Tat ca entity co id khong? Id co unique khong?
+        - Tat ca event co producer va consumer chua?
+        - Tat ca service method co input/output/side effects chua?
+        - Tat ca validation co error message chua?
+        - Tat ca invariant co the break duoc khong? Neu co thi sao?
+    3c) Neu con issue: quay lai VONG 2
+
+    === GATE: VONG 3 XONG + TU DANH GIA DAT = Step 1 DONE ===
+    Neu domain khong ro: KHONG DOAN. Hoi user hoac research them.
+    Step 1 DONE = domain document day du nhu tren. KHONG DI TIEP khi chua OK.
+
+  Step 2: DOMAIN AUDIT
+    - Audit entity hien co vs can thiet
+    - Audit domain event hien co vs can thiet
+    - Audit service hien co vs can thiet
+    - Xac dinh MISSING: Entity nao chua co - Event nao chua co - Service nao chua co
+
+  Step 3: ALGORITHM DESIGN (TRUOC HTML - BAT BUOC)
+    - Moi service method = 1 ALGO-XXX file trong domain/service/
+    - ALGO phai co: Input - Output - Algorithm body (pseudocode) - Edge cases - Invariants
+    - KHONG DUOC viet HTML khi chua viet ALGO
+
+  Step 4: DOMAIN DESIGN UPDATE
+    - Cap nhat domain/design.md: them Service Algorithm Index table
+    - Link tung ALGO file vao design.md
+
+  Step 5: SPEC.md UPDATE
+    - Cap nhat §9 API/DTO trong SPEC.md de reflect ALGO outputs
+
+  Step 6: UI DESIGN + SELF-CHECK LAYOUT (BAT BUOC sau HTML)
+
+    === 6a: UI DESIGN ===
+    - Chi sau khi Step 1-5 DONE
+    - Wireframe - §36 - §36A - §36B - §36D - HTML mock
+    - Tat ca user-visible text = i18n.getText() (khong hardcode)
+
+    === 6b: SELF-CHECK LAYOUT - SAU KHI VIET XONG HTML ===
+    SAU KHI HTML XONG, PHAI TU CHAY CHECKLIST NAU. KHONG HOI NGUOI DUNG "co dung khong" neu chua tu check.
+
+    --- §SELF-1: PIXEL MATH (doc §A2.1 canonical ratio) ---
+    [ ] Container max-width = 1400px (khong >, khong <)
+    [ ] Container padding = 24px (trai + phai)
+    [ ] Section gap = 15px (var --uk-app-gap)
+    [ ] KPI strip gap = 12px (var --uk-app-gap-sm) giua cac card
+    [ ] KPI card width = (1352 - 3*12) / 4 = 329px (neu 4 KPI)
+    [ ] Pair pane = (1352 - 12) / 2 = 670px (neu 2 pane)
+    [ ] Button height = 36px (var --uk-app-action-height)
+    [ ] Card radius = 10px (var --uk-app-radius-lg)
+    [ ] Card padding = 16px
+    [ ] Table TH/TD padding = 8px 16px hoac 10px 14px
+    [ ] Chart height = 320px (fixed, khong min-height)
+
+    --- §SELF-2: §36 DOMAIN TRACEABILITY ---
+    [ ] Moi KPI co domain meaning (tra ve cau "KPI nay cho biet gi?")
+    [ ] Moi table column map to DTO field
+    [ ] Moi row co identity (id hoac composite key)
+    [ ] Moi filter map to query DTO field
+    [ ] Moi button map to use case
+    [ ] Moi badge map to state/enum
+    [ ] Empty state co domain meaning
+    [ ] Error state co operation meaning
+    [ ] Loading state co source operation
+    [ ] Khong co orphan UI (item nao khong tra loi duoc cau tren -> XOA)
+
+    --- §SELF-3: §36B CANONICAL STANDARD ---
+    [ ] CSS dung --uk-app-* tokens (khong hardcode mau)
+    [ ] CSS header comment: screen type - pattern - density - anchor - domain trace
+    [ ] I18N service: i18n.getText('XXX000_N') + day du keys
+    [ ] 5-layer architecture: I18N - DomainDS - DialogService - MockService - ComponentFactory - ScreenController
+    [ ] State machine: INITIAL - LOADING - LOADED - ERROR + skeleton loaders
+    [ ] Empty state: domain-meaningful message
+    [ ] Error state: error message + retry button
+    [ ] A11Y: ARIA roles + sr-only captions + keyboard + status symbol + color
+    [ ] domain/design.md §6.1 Screen Item Traceability = 30+ items
+
+    --- §SELF-4: §36D I18N COMPLIANCE ---
+    [ ] Tat ca user-visible text co i18n key
+    [ ] i18n value = user-facing language, khong phai dev shorthand
+    [ ] Khong co DPO / asOf / #19 / DATA-04 / ? DPO trong i18n value
+    [ ] vi.json va en.json co cung keys
+    [ ] HTML chi dung i18n.getText(), khong hardcode text
+
+    --- §SELF-5: LAYOUT & VISUAL ---
+    [ ] Function area nam NGAY duoi page header, truoc criteria/KPI (FA-001)
+    [ ] Filter dat truoc result ma no dieu khien
+    [ ] Primary region = task chinh da tuyen bo
+    [ ] Khong co leftover stretch / panel rong khong lo
+    [ ] Khong co card/card/card nhu vay -> hierarchy hon
+    [ ] A11Y: khong chi dua vao mau de bieu hien pos/neg/status
+
+    --- §SELF-6: CANONICAL RATIO LINT (P0 = phai fix) ---
+    [ ] R-01: Container padding = 24px -> FAIL neu khac
+    [ ] R-02: Section gap = 15px -> FAIL neu khac
+    [ ] R-03: KPI strip dung grid 4-col hoac calc, khong flex -> FAIL neu dung flex
+    [ ] R-04: KPI value font-size = 24px hoac 20px -> FAIL neu khac
+    [ ] R-06: Table TH/TD padding = 8px 16px hoac 10px 14px -> FAIL neu khac
+    [ ] R-08: Button height = 36px -> FAIL neu khac
+    [ ] L1: Khong co cau muc dich "De..." -> P0 FAIL
+    [ ] L2: Primary region khong phai task da tuyen bo -> P0 FAIL
+    [ ] F1: So khong co ky/don vi -> P0 FAIL
+    [ ] F3: Raw number format trong template -> P0 FAIL
+
+    === GATE: §SELF-1 den §SELF-6 = 0 FAIL = STEP 6 DONE ===
+    Co P0 FAIL -> sua HTML truoc khi bao xong. Khong hoi nguoi dung khi con P0.
+    Co P1/P2 FAIL -> ghi ro va bao cao, nhung van tien hanh duoc.
+```
+
+| Step | DONE khi nao | Neu skip - hau qua |
+|---|---|---|
+| **Step 1 Research** | Domain document day du 11 muc a-k + 3 vong phan bien + web research | Domain sai - screen sai |
+| **Step 2 Domain Audit** | Audit xong + MISSING list | Entity/Event/Service thieu - HTML voi fake domain |
+| **Step 3 Algorithm** | Tat ca ALGO-XXX files trong domain/service/ | Khong implement duoc - business logic sai/missing |
+| **Step 4 Design Update** | design.md co Service Algorithm Index | Khong trace duoc code - algorithm |
+| **Step 5 Spec Update** | SPEC.md §9 reflect ALGO outputs | API contract khong khop implementation |
+| **Step 6 UI** | HTML mock viet xong | UI khong co domain meaning |
+| **Step 7 Self-Check** | §SELF-1 den §SELF-6 = 0 P0 FAIL | Layout sai - rule thieu - orphan UI |
+
+STEP GATE: Step 1-6 DONE + Step 7 = 0 P0 FAIL = WORKFLOW DONE.
+
+
 ---
 
 ## 6. CORE RULE
@@ -1055,3 +1222,255 @@ Trước khi hoàn thành screen, kiểm tra **cả hai** phần:
 ---
 
 **Domain correctness → Screen correctness → UX correctness → Visual polish.**
+
+
+---
+
+## 27. SELF-CHECK MASTER LIST - TU CHAY KHI NAO CAN
+
+Doc: Tat ca cac checklist tu Step 1 den Step 7 + cac check boc tach rieng ben duoi.
+
+### §M-1: SELF-CHECK CHO TUNG STEP
+
+#### STEP 1 - RESEARCH (tu chay 3 vong)
+
+**VONG 1 - THU THAP:**
+[ ] Da doc SPEC.md
+[ ] Da doc investment-architecture
+[ ] Da doc existing domain/design.md (neu co)
+[ ] Da web research: tim 3-5 nguon reference khac nhau
+[ ] Da trao doi "enterprise khac lam sao?" "chon nhanh hay cham?"
+[ ] Da hoi user khi co doubt ve ngu nghia
+[ ] Da tong hop ban dau: BC - Entity - VO - Enum - Event - Aggregate - Service - CRUD
+
+**VONG 2 - TU DANH GIA:**
+[ ] Da cross-check voi web research: entity/service co khop industry standard?
+[ ] Da cross-check: validation rule co phu hop thuc te VN?
+[ ] Da stress-test: case nao break invariant?
+[ ] Da stress-test: co race condition?
+[ ] Da stress-test: fee/amount co the am/overflow?
+[ ] Da gap analysis: entity/vo nao thieu? Thua?
+[ ] Da gap analysis: event nao con hon? Dan dan?
+[ ] Da gap analysis: service method nao thieu?
+[ ] Neu co issue: quay lai VONG 1, research them
+
+**VONG 3 - CHOT DOMAIN:**
+[ ] Da viet domain draft day du 11 muc (a-k)
+[ ] Da tu kiem tra: tat ca entity co id?
+[ ] Da tu kiem tra: tat ca event co producer va consumer?
+[ ] Da tu kiem tra: tat ca service method co input/output/side effects?
+[ ] Da tu kiem tra: tat ca validation co error message?
+[ ] Da tu kiem tra: tat ca invariant co the break duoc? Neu co thi sao?
+[ ] Neu con issue: quay lai VONG 2
+
+**GATE Step 1:** [ ] 0 issue con lai -> Step 1 = DONE. Neu con: KHONG DI TIEP.
+
+---
+
+#### STEP 2 - DOMAIN AUDIT
+
+[ ] Da audit entity: hien co vs can thiet = MISSING list
+[ ] Da audit domain event: hien co vs can thiet = MISSING list
+[ ] Da audit service: hien co vs can thiet = MISSING list
+[ ] Da gap analysis: Entity nao chua co? Event nao chua co? Service nao chua co?
+[ ] Da ghi ro MISSING list
+
+**GATE Step 2:** [ ] Audit xong + MISSING list ro -> Step 2 = DONE.
+
+---
+
+#### STEP 3 - ALGORITHM DESIGN
+
+[ ] Da viet moi service method = 1 ALGO-XXX file trong domain/service/
+[ ] ALGO-XXX co: Input
+[ ] ALGO-XXX co: Output
+[ ] ALGO-XXX co: Algorithm body (pseudocode)
+[ ] ALGO-XXX co: Edge cases
+[ ] ALGO-XXX co: Invariants
+[ ] ALGO-XXX co: Data lineage (nguon du lieu di vao dau, ra dau)
+[ ] KHONG co service method chua co ALGO
+
+**GATE Step 3:** [ ] 0 service method chua co ALGO -> Step 3 = DONE.
+
+---
+
+#### STEP 4 - DOMAIN DESIGN UPDATE
+
+[ ] Da cap nhat domain/design.md: them/b sung Service Algorithm Index table
+[ ] Index table co: ALGO-ID | Method | File path
+[ ] Index table co tat ca ALGO-XXX da viet
+
+**GATE Step 4:** [ ] design.md co Service Algorithm Index -> Step 4 = DONE.
+
+---
+
+#### STEP 5 - SPEC.md UPDATE
+
+[ ] Da cap nhat SPEC.md §9 API/DTO
+[ ] §9 API reflect: input/output tat ca ALGO
+[ ] §9 DTO reflect: tat ca request/response types
+[ ] API endpoint map to service method
+
+**GATE Step 5:** [ ] SPEC.md §9 reflect ALGO outputs -> Step 5 = DONE.
+
+---
+
+#### STEP 6 - UI DESIGN
+
+[ ] Chi viet HTML sau khi Step 1-5 DONE
+[ ] Da viet wireframe truoc HTML
+[ ] Da chay §36 §36A §36B §36D
+[ ] Tat ca user-visible text = i18n.getText() (khong hardcode)
+[ ] HTML mo duoc tren file:// (khong loi CDN/fetch)
+
+**GATE Step 6:** [ ] HTML viet xong -> Step 6 = DONE.
+
+---
+
+#### STEP 7 - SELF-CHECK LAYOUT (BAT BUOC, SAU STEP 6)
+
+**§SELF-1: PIXEL MATH**
+[ ] R-01: Container max-width = 1400px
+[ ] R-01b: Container padding = 24px (trai + phai)
+[ ] R-02: Section gap = 15px (var --uk-app-gap)
+[ ] R-03: KPI strip gap = 12px (var --uk-app-gap-sm) giua cac card
+[ ] R-03b: KPI card width = (1352 - 3*12) / 4 = 329px (neu 4 KPI)
+[ ] R-03c: Pair pane = (1352 - 12) / 2 = 670px (neu 2 pane)
+[ ] R-08: Button height = 36px (var --uk-app-action-height)
+[ ] R-10: Card radius = 10px (var --uk-app-radius-lg)
+[ ] R-11: Card padding = 16px
+[ ] R-06: Table TH/TD padding = 8px 16px hoac 10px 14px
+[ ] R-07: Chart height = 320px (fixed, khong min-height)
+
+**§SELF-2: §36 DOMAIN TRACEABILITY**
+[ ] Moi KPI co domain meaning (tra loi "KPI nay cho biet gi?")
+[ ] Moi table column map to DTO field
+[ ] Moi row co identity (id hoac composite key)
+[ ] Moi filter map to query DTO
+[ ] Moi button map to use case
+[ ] Moi badge map to state/enum
+[ ] Empty state co domain meaning
+[ ] Error state co operation meaning
+[ ] Loading state co source operation
+[ ] KHONG co orphan UI (item nao khong tra loi duoc cau tren -> XOA)
+
+**§SELF-3: §36B CANONICAL STANDARD**
+[ ] CSS dung --uk-app-* tokens (khong hardcode mau)
+[ ] CSS header comment: screen type - pattern - density - anchor - domain trace
+[ ] I18N service: i18n.getText('KEY') + day du keys trong bundle
+[ ] 5-layer architecture: I18N - DomainDS - DialogService - MockService - ComponentFactory - ScreenController
+[ ] State machine: INITIAL - LOADING - LOADED - ERROR + skeleton loaders
+[ ] Empty state: domain-meaningful message
+[ ] Error state: error message + retry button
+[ ] A11Y: ARIA roles + sr-only captions + keyboard + status symbol + color
+[ ] domain/design.md §6.1 Screen Item Traceability = 30+ items
+
+**§SELF-4: §36D I18N COMPLIANCE**
+[ ] Tat ca user-visible text co i18n key
+[ ] i18n value = user-facing language, khong phai dev shorthand
+[ ] KHONG co: DPO / asOf / #19 / DATA-04 / ? DPO / BQ / CERT trong i18n value
+[ ] vi.json va en.json co cung keys
+[ ] HTML chi dung i18n.getText(), khong hardcode text
+
+**§SELF-5: LAYOUT & VISUAL (LAW + §A)**
+[ ] FA-001: Function area nam NGAY duoi page header, truoc criteria/KPI
+[ ] FA-002: Khong co button function o cuoi page
+[ ] Filter dat truoc result ma no dieu khien
+[ ] PRIMARY = task chinh da tuyen bo
+[ ] Khong co leftover stretch / panel rong khong lo
+[ ] Khong co "card card card" -> hieu duoc hierarchy
+[ ] A11Y-001: Khong chi dua vao mau de bieu hien pos/neg/status
+[ ] CHART-005: ECharts co SVG fallback (CDN co the bi block)
+[ ] I18N-LOCAL-001: i18n bundle inline trong script, khong fetch()
+
+**§SELF-6: P0 LINT (phai fix ngay)**
+
+| Lint | Check | Fail neu |
+|---|---|---|
+| L1 | Co cau muc dich "De..." | Khong co |
+| L2 | Primary region = task da tuyen bo | Primary != task |
+| L7 | FINAL-SIMP-TEST: "bot 20-30% co tot hon?" | Tra loi YES |
+| F1 | So co ky/don vi | Khong co |
+| F2 | Bien dong co baseline | Khong co |
+| F3 | So dung fmtNum/fmtMoney | Raw toFixed trong template |
+| R-01 | Container padding = 24px | Khac 24px |
+| R-02 | Section gap = 15px | Khac 15px |
+| R-03 | KPI strip dung grid/calc | Dung flex |
+| R-04 | KPI value = 24px hoac 20px | Khac |
+| R-06 | Table TH/TD = 8px 16px hoac 10px 14px | Khac |
+| R-08 | Button height = 36px | Khac |
+
+**GATE Step 7:**
+[ ] 0 P0 FAIL -> Step 7 = DONE.
+[ ] Co P0 FAIL -> sua HTML truoc. Khong bao xong.
+[ ] Co P1 FAIL -> ghi ro trong bao cao, nhung van tien hanh.
+[ ] Sau khi sua P0 -> chay lai tu dau §SELF-1.
+
+---
+
+### §M-2: SELF-CHECK THEO THELOAI (rut gon, khi can nhanh)
+
+Khi can kiem tra nhanh, chi chay nhung muc quan trong nhat:
+
+#### DOMAIN CHECK (truoc khi viet bat cu gi)
+[ ] Domain document day du 11 muc (BC - Entity - VO - Enum - Event - Aggregate - Service - CRUD - Validation - Invariant - External)
+[ ] 0 orphan entity/event/service
+[ ] Tat ca validation co error message
+[ ] Tat ca invariant co kha nang break duoc xem xet
+
+#### ALGO CHECK (truoc khi viet HTML)
+[ ] Moi service method = 1 ALGO-XXX file
+[ ] ALGO co: Input - Output - Algorithm - Edge cases - Invariants
+[ ] design.md co Service Algorithm Index
+
+#### HTML CHECK (sau khi viet HTML)
+[ ] §36A: 0 orphan UI
+[ ] §36B: Canonical standard (13/13)
+[ ] §36D: I18N compliance (5/5)
+[ ] §SELF-6: 0 P0 FAIL
+
+#### LINT CHECK (truoc khi bao xong)
+[ ] L1: Co cau muc dich
+[ ] L2: Primary = task
+[ ] F1: So co ky/don vi
+[ ] F3: fmtNum/fmtMoney
+[ ] R-01: Container padding 24px
+[ ] R-02: Section gap 15px
+[ ] R-08: Button 36px
+
+---
+
+### §M-3: WORKFLOW COMPLETE GATE
+
+**TRUOC KHI BAO DONE, PHAI DAT TAT CA:**
+
+```
+[ ] Step 1 DONE: Domain document day du + 3 vong phan bien + web research
+[ ] Step 2 DONE: Domain audit xong + MISSING list
+[ ] Step 3 DONE: Tat ca ALGO-XXX files trong domain/service/
+[ ] Step 4 DONE: design.md co Service Algorithm Index
+[ ] Step 5 DONE: SPEC.md §9 reflect ALGO outputs
+[ ] Step 6 DONE: HTML viet xong
+[ ] Step 7 DONE: §SELF-1 den §SELF-6 = 0 P0 FAIL
+
+TONG: 7/7 = WORKFLOW DONE -> BAO XONG
+```
+
+---
+
+### §M-4: KHI NAO CAN CHAY SELF-CHECK
+
+| Tinh huong | Checklist can chay |
+|---|---|
+| Bat dau man moi | §M-1 Step 1 den §M-1 Step 7 day du |
+| Sua man hien co | §M-2 HTML CHECK + §SELF-6 P0 LINT |
+| Review nhanh | §M-2 DOMAIN CHECK + §M-2 LINT CHECK |
+| Kiem tra layout | §SELF-1 PIXEL MATH + §SELF-5 LAYOUT |
+| Kiem tra domain | §M-1 Step 1 (3 vong) |
+| Kiem tra ALGO | §M-1 Step 3 ALGO CHECK |
+| Truoc khi bao xong | §M-3 WORKFLOW COMPLETE GATE |
+| Gap loi P0 | §SELF-6 P0 LINT truoc, sua, chay lai |
+
+---
+
+**TU CHAY CHECKLIST = PHAN TRACH RESPONSIBILITY. KHONG HOI NGUOI DUNG "co dung chua" khi chua tu chay xong.**
