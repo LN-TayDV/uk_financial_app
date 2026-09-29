@@ -16,6 +16,18 @@
     {
       "name": "APA-003 HTML",
       "url": "file:///.claude/screens/APA/003/a/apa-003.html"
+    },
+    {
+      "name": "ACC-001 HTML",
+      "url": "http://localhost:8765/ACC/001/a/acc-001.html"
+    },
+    {
+      "name": "ACC-002b HTML",
+      "url": "http://localhost:8765/ACC/002/b/acc-002b.html"
+    },
+    {
+      "name": "ACC-002c HTML",
+      "url": "http://localhost:8765/ACC/002/c/acc-002c.html"
     }
   ]
 }
