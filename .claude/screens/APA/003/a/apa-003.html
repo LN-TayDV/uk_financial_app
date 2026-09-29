@@ -1,0 +1,2008 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title data-i18n="APA003_1">APA-003 — Ghi nhận & Đối soát Thu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /*
+         * APA-003 — Ghi nhận & Đối soát Thu (AR Receipt Recording)
+         * Screen Type: S3 — Operational (Write-side)
+         * Pattern: R-fin-L-08 (Cash Application / Receipt Recording)
+         * Density: D2 (Analytical)
+         * PRIMARY anchor: KPI strip + Split panel (Tab Đối soát)
+         *
+         * Domain trace:
+         *   PaymentReceipt (AR)     → Table: Phiếu thu
+         *   ReceiptLine            → Applied invoice lines
+         *   AROpenItem             → Tab Đối soát: Hóa đơn mở
+         *   ARCustomer             → Tab KH nợ
+         *   CashPositionSummary    → KPI cards
+         *
+         * PATTERN-005: Màn A (Master/List) → "Tạo phiếu thu" → Modal (shared form schema)
+         * PATTERN-008: Split panel — customer list | receipt detail + open invoices
+         *
+         * ALL TEXT rendered via i18n.getText('APA003_N').
+         *
+         * §A2.1 CANONICAL RATIO COMPLIANCE:
+         *   Container:   max-w 1400px, padding 24px, gap 15px
+         *   KPI strip:   grid repeat(4,1fr), gap 12px, border-left 4px
+         *   KPI value:   22px / 700
+         *   Card:        radius 10px, border 1px, shadow-sm, padding 16px
+         *   Button:      height 36px, padding 0 16px, radius 6px
+         *   Tab strip:   3 tabs, padding 8px 16px
+         *   Split panel: grid 1fr 1.5fr, gap 16px
+         *   Modal:       580px wide, fn area below title
+         */
+
+        :root {
+            --uk-app-primary:        #2563eb;
+            --uk-app-primary-hover:  #1d4ed8;
+            --uk-app-success:       #16a34a;
+            --uk-app-success-bg:   #dcfce7;
+            --uk-app-danger:        #dc2626;
+            --uk-app-danger-bg:     #fee2e2;
+            --uk-app-warning:       #d97706;
+            --uk-app-warning-bg:    #fef3c7;
+            --uk-app-info:          #3b82f6;
+            --uk-app-info-bg:       #dbeafe;
+            --uk-app-canvas:        #f8fafc;
+            --uk-app-surface:       #ffffff;
+            --uk-app-surface-sunken: #f8fafc;
+            --uk-app-border:        #e2e8f0;
+            --uk-app-text:          #1e293b;
+            --uk-app-text-muted:    #64748b;
+            --uk-app-radius-lg:     10px;
+            --uk-app-radius-sm:     6px;
+            --uk-app-shadow-sm:     0 1px 3px rgba(0,0,0,0.1);
+            --uk-app-shadow-md:     0 4px 12px rgba(0,0,0,0.12);
+            --uk-app-gap:           15px;
+            --uk-app-gap-sm:        12px;
+            --uk-app-gap-xs:         8px;
+            --uk-app-action-height:  36px;
+            --uk-app-card-pad:       16px;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Sans', ui-sans-serif, system-ui, sans-serif;
+            font-size: 13px;
+            line-height: 1.5;
+            background: var(--uk-app-canvas);
+            color: var(--uk-app-text);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ============================================================
+         * CONTAINER
+         * ============================================================ */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: var(--uk-app-gap);
+        }
+
+        /* ============================================================
+         * PAGE HEADER — §A2.1 Step 2
+         * ============================================================ */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: var(--uk-app-gap);
+            padding-bottom: var(--uk-app-gap);
+            border-bottom: 1px solid var(--uk-app-border);
+        }
+
+        .page-header__title {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .page-header__meta {
+            font-size: 12px;
+            color: var(--uk-app-text-muted);
+            margin-top: 4px;
+        }
+
+        /* ============================================================
+         * FN AREA
+         * ============================================================ */
+        .fn-area {
+            display: flex;
+            gap: var(--uk-app-gap-xs);
+            align-items: center;
+        }
+
+        .fn-area__right { margin-left: auto; }
+
+        /* ============================================================
+         * BUTTONS
+         * ============================================================ */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            height: var(--uk-app-action-height);
+            padding: 0 16px;
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+            font-family: inherit;
+            white-space: nowrap;
+        }
+
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .btn--primary { background: var(--uk-app-primary); color: #fff; }
+        .btn--primary:hover:not(:disabled) { background: var(--uk-app-primary-hover); }
+        .btn--outline { background: var(--uk-app-surface); border-color: var(--uk-app-border); color: var(--uk-app-text); }
+        .btn--outline:hover:not(:disabled) { background: var(--uk-app-surface-sunken); }
+        .btn--danger { background: var(--uk-app-danger); color: #fff; border-color: var(--uk-app-danger); }
+        .btn--danger:hover:not(:disabled) { background: #b91c1c; border-color: #b91c1c; }
+        .btn--success { background: var(--uk-app-success); color: #fff; }
+        .btn--success:hover:not(:disabled) { background: #15803d; }
+        .btn--sm { height: 30px; padding: 0 12px; font-size: 12px; }
+
+        /* ============================================================
+         * KPI STRIP — §A2.1 KPI bar
+         * ============================================================ */
+        .kpi-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--uk-app-gap-sm);
+        }
+
+        .kpi-card {
+            background: var(--uk-app-surface);
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg);
+            box-shadow: var(--uk-app-shadow-sm);
+            padding: 16px;
+            border-left: 4px solid var(--uk-app-primary);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .kpi-card--success { border-left-color: var(--uk-app-success); }
+        .kpi-card--warning { border-left-color: var(--uk-app-warning); }
+        .kpi-card--info { border-left-color: var(--uk-app-info); }
+
+        .kpi-card__label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--uk-app-text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .kpi-card__value {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--uk-app-text);
+            font-variant-numeric: tabular-nums;
+            line-height: 1.2;
+        }
+
+        .kpi-card__sub {
+            font-size: 11px;
+            color: var(--uk-app-text-muted);
+        }
+
+        .kpi-card__sub strong { color: var(--uk-app-success); }
+
+        /* ============================================================
+         * TABS
+         * ============================================================ */
+        .tab-strip {
+            display: flex;
+            gap: 4px;
+            background: var(--uk-app-surface);
+            padding: 4px;
+            border-radius: var(--uk-app-radius-lg);
+            width: fit-content;
+            box-shadow: var(--uk-app-shadow-sm);
+        }
+
+        .tab {
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            color: var(--uk-app-text-muted);
+            transition: background 0.15s, color 0.15s;
+            font-family: inherit;
+        }
+        .tab:hover { background: var(--uk-app-surface-sunken); color: var(--uk-app-text); }
+        .tab.active { background: var(--uk-app-primary); color: #fff; }
+
+        /* ============================================================
+         * CARD
+         * ============================================================ */
+        .card {
+            background: var(--uk-app-surface);
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg);
+            box-shadow: var(--uk-app-shadow-sm);
+            overflow: hidden;
+        }
+
+        .card__header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--uk-app-border);
+        }
+
+        .card__title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--uk-app-text);
+        }
+
+        .card__toolbar {
+            display: flex;
+            gap: var(--uk-app-gap-xs);
+            align-items: center;
+        }
+
+        .card__body { padding: 0; }
+
+        /* ============================================================
+         * SEARCH + FILTER
+         * ============================================================ */
+        .search-input {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--uk-app-surface);
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-sm);
+            padding: 0 12px;
+            height: 36px;
+            width: 280px;
+        }
+
+        .search-input input {
+            border: none;
+            outline: none;
+            font-size: 13px;
+            background: transparent;
+            color: var(--uk-app-text);
+            width: 100%;
+            font-family: inherit;
+        }
+        .search-input input::placeholder { color: var(--uk-app-text-muted); }
+
+        .form-select {
+            height: 36px;
+            padding: 0 12px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 13px;
+            font-family: inherit;
+            background: var(--uk-app-surface);
+            color: var(--uk-app-text);
+            outline: none;
+            cursor: pointer;
+        }
+
+        /* ============================================================
+         * TABLE
+         * ============================================================ */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table thead tr { background: var(--uk-app-surface-sunken); }
+
+        .data-table th {
+            text-align: left;
+            padding: 8px 14px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--uk-app-text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            border-bottom: 1px solid var(--uk-app-border);
+            white-space: nowrap;
+        }
+
+        .data-table th.col-check { width: 40px; text-align: center; }
+        .data-table th.right,
+        .data-table td.right { text-align: right; }
+
+        .data-table td {
+            padding: 8px 14px;
+            font-size: 13px;
+            border-bottom: 1px solid var(--uk-app-border);
+            vertical-align: middle;
+        }
+
+        .data-table tr:last-child td { border-bottom: none; }
+        .data-table tbody tr:hover { background: var(--uk-app-surface-sunken); }
+
+        .money { text-align: right; font-variant-numeric: tabular-nums; }
+
+        /* Badge */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            height: 22px;
+            padding: 0 8px;
+            border-radius: 11px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .badge--success { background: var(--uk-app-success-bg); color: var(--uk-app-success); }
+        .badge--warning { background: var(--uk-app-warning-bg); color: var(--uk-app-warning); }
+        .badge--danger { background: var(--uk-app-danger-bg); color: var(--uk-app-danger); }
+        .badge--info { background: var(--uk-app-info-bg); color: var(--uk-app-info); }
+        .badge--neutral { background: var(--uk-app-surface-sunken); color: var(--uk-app-text); border: 1px solid var(--uk-app-border); }
+
+        /* Checkbox */
+        .col-check { text-align: center; }
+        .row-check {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+            accent-color: var(--uk-app-primary);
+        }
+
+        /* ============================================================
+         * SPLIT PANEL — PATTERN-008
+         * ============================================================ */
+        .split-panel {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: var(--uk-app-gap);
+        }
+
+        .split-panel__left {
+            background: var(--uk-app-surface);
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg);
+            box-shadow: var(--uk-app-shadow-sm);
+            overflow: hidden;
+        }
+
+        .split-panel__right {
+            background: var(--uk-app-surface);
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg);
+            box-shadow: var(--uk-app-shadow-sm);
+            overflow: hidden;
+        }
+
+        .panel-section {
+            padding: 16px;
+        }
+
+        .panel-section + .panel-section {
+            border-top: 1px solid var(--uk-app-border);
+        }
+
+        .panel-section__title {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--uk-app-text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin-bottom: 12px;
+        }
+
+        /* Customer list item */
+        .customer-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: var(--uk-app-radius-sm);
+            cursor: pointer;
+            transition: background 0.15s;
+            border: 1px solid transparent;
+        }
+        .customer-item:hover { background: var(--uk-app-surface-sunken); }
+        .customer-item.selected {
+            background: var(--uk-app-info-bg);
+            border-color: var(--uk-app-primary);
+        }
+
+        .customer-item__info { flex: 1; min-width: 0; }
+        .customer-item__name {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--uk-app-text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .customer-item__meta {
+            font-size: 11px;
+            color: var(--uk-app-text-muted);
+        }
+        .customer-item__amount {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--uk-app-text);
+            font-variant-numeric: tabular-nums;
+            text-align: right;
+        }
+
+        /* Invoice item */
+        .invoice-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: var(--uk-app-radius-sm);
+            cursor: pointer;
+            transition: background 0.15s;
+            border: 1px solid transparent;
+        }
+        .invoice-item:hover { background: var(--uk-app-surface-sunken); }
+        .invoice-item.selected { background: var(--uk-app-info-bg); border-color: var(--uk-app-primary); }
+        .invoice-item.overdue { border-left: 3px solid var(--uk-app-danger); }
+        .invoice-item.discountable { border-left: 3px solid var(--uk-app-success); }
+
+        .invoice-item__info { flex: 1; min-width: 0; }
+        .invoice-item__number {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--uk-app-text);
+        }
+        .invoice-item__due {
+            font-size: 11px;
+            color: var(--uk-app-text-muted);
+        }
+        .invoice-item__due.overdue-text { color: var(--uk-app-danger); font-weight: 600; }
+        .invoice-item__amount {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--uk-app-text);
+            font-variant-numeric: tabular-nums;
+            text-align: right;
+        }
+        .invoice-item__discount {
+            font-size: 10px;
+            color: var(--uk-app-success);
+            font-weight: 600;
+        }
+
+        /* Unapplied summary */
+        .unapplied-summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            background: var(--uk-app-warning-bg);
+            border-radius: var(--uk-app-radius-sm);
+            margin-top: 12px;
+        }
+
+        .unapplied-summary__label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--uk-app-warning);
+        }
+
+        .unapplied-summary__value {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--uk-app-warning);
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Auto-match result */
+        .match-result {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: var(--uk-app-radius-sm);
+            background: var(--uk-app-success-bg);
+            border: 1px solid var(--uk-app-success);
+        }
+
+        .match-result__type {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--uk-app-success);
+            text-transform: uppercase;
+        }
+
+        /* ============================================================
+         * SKELETON
+         * ============================================================ */
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.4s infinite;
+            border-radius: 4px;
+        }
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        .skeleton-row td { padding: 10px 14px; }
+        .skeleton-cell { height: 14px; width: 80%; }
+        .skeleton-cell--sm { height: 12px; width: 60%; }
+        .skeleton-cell--money { height: 14px; width: 90px; margin-left: auto; }
+
+        /* ============================================================
+         * EMPTY + ERROR STATE
+         * ============================================================ */
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 48px 24px;
+            gap: 12px;
+            color: var(--uk-app-text-muted);
+        }
+        .empty-state__icon { font-size: 40px; opacity: 0.4; }
+        .empty-state__message { font-size: 14px; text-align: center; max-width: 360px; }
+
+        .error-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 48px 24px;
+            gap: 12px;
+            color: var(--uk-app-danger);
+        }
+        .error-state__icon { font-size: 40px; }
+        .error-state__message { font-size: 14px; text-align: center; }
+
+        /* ============================================================
+         * MODAL — PATTERN-005, §IX-004
+         * ============================================================ */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.15s;
+        }
+        .modal-overlay.open { display: flex; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-dialog {
+            background: var(--uk-app-surface);
+            border-radius: var(--uk-app-radius-lg);
+            box-shadow: var(--uk-app-shadow-md);
+            width: 580px;
+            max-width: calc(100vw - 48px);
+            max-height: calc(100vh - 48px);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            animation: slideUp 0.2s;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--uk-app-border);
+            flex-shrink: 0;
+        }
+
+        .modal-header__title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--uk-app-text);
+        }
+
+        .modal-header__close {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            background: transparent;
+            color: var(--uk-app-text-muted);
+            cursor: pointer;
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 18px;
+            transition: background 0.15s;
+        }
+        .modal-header__close:hover { background: var(--uk-app-surface-sunken); }
+
+        .modal-fn-area {
+            display: flex;
+            gap: var(--uk-app-gap-sm);
+            padding: 12px 20px;
+            border-bottom: 1px solid var(--uk-app-border);
+            background: var(--uk-app-surface-sunken);
+            flex-shrink: 0;
+        }
+
+        .modal-body {
+            padding: 20px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        /* ============================================================
+         * FORM
+         * ============================================================ */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .form-grid--full { grid-template-columns: 1fr; }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--uk-app-text);
+        }
+
+        .form-label .required { color: var(--uk-app-danger); margin-left: 2px; }
+
+        .form-input,
+        .form-select {
+            height: 36px;
+            padding: 0 12px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 13px;
+            font-family: inherit;
+            background: var(--uk-app-surface);
+            color: var(--uk-app-text);
+            outline: none;
+            transition: border-color 0.15s;
+        }
+
+        .form-input:focus,
+        .form-select:focus {
+            border-color: var(--uk-app-primary);
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+        }
+        .form-input.error,
+        .form-select.error { border-color: var(--uk-app-danger); }
+
+        .form-textarea {
+            padding: 10px 12px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 13px;
+            font-family: inherit;
+            background: var(--uk-app-surface);
+            color: var(--uk-app-text);
+            outline: none;
+            resize: vertical;
+            min-height: 80px;
+            width: 100%;
+        }
+        .form-textarea:focus { border-color: var(--uk-app-primary); box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1); }
+
+        .form-error {
+            font-size: 11px;
+            color: var(--uk-app-danger);
+            display: none;
+        }
+        .form-error.visible { display: block; }
+
+        .form-hint {
+            font-size: 11px;
+            color: var(--uk-app-text-muted);
+        }
+
+        /* Auto-match section in modal */
+        .auto-match-section {
+            background: var(--uk-app-info-bg);
+            border: 1px solid var(--uk-app-info);
+            border-radius: var(--uk-app-radius-sm);
+            padding: 16px;
+            margin-top: 16px;
+        }
+
+        .auto-match-section__header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .auto-match-section__title {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--uk-app-info);
+        }
+
+        /* ============================================================
+         * RESPONSIVE
+         * ============================================================ */
+        @media (max-width: 1024px) {
+            .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+            .form-grid { grid-template-columns: 1fr; }
+            .split-panel { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 640px) {
+            .kpi-strip { grid-template-columns: 1fr; }
+            .page-header { flex-direction: column; }
+            .fn-area { width: 100%; justify-content: flex-start; }
+            .modal-dialog { width: calc(100vw - 32px); }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- PAGE HEADER -->
+    <header class="page-header">
+        <div>
+            <h1 class="page-header__title" id="apa003-title"></h1>
+            <div class="page-header__meta">Công nợ → Ghi nhận thu</div>
+        </div>
+    </header>
+
+    <!-- FN AREA -->
+    <div class="fn-area" id="apa003-fn-area"></div>
+
+    <!-- KPI STRIP -->
+    <div class="kpi-strip" id="apa003-kpi-strip"></div>
+
+    <!-- TAB STRIP -->
+    <div class="tab-strip" id="apa003-tab-strip"></div>
+
+    <!-- TAB 1: Phiếu thu -->
+    <div id="apa003-tab-receipts">
+        <div class="card" id="apa003-card-receipts"></div>
+    </div>
+
+    <!-- TAB 2: Đối soát (Split Panel) -->
+    <div id="apa003-tab-reconcile" style="display:none;">
+        <div class="split-panel">
+            <!-- LEFT: Customer List -->
+            <div class="split-panel__left">
+                <div class="panel-section">
+                    <div class="panel-section__title" id="apa003-lbl-select-customer"></div>
+                    <div id="apa003-customer-search"></div>
+                    <div id="apa003-customer-list" style="margin-top:12px;"></div>
+                </div>
+                <div class="panel-section" id="apa003-customer-detail" style="display:none;"></div>
+            </div>
+
+            <!-- RIGHT: Receipt + Invoices -->
+            <div class="split-panel__right">
+                <div class="panel-section" id="apa003-receipt-detail-empty">
+                    <div class="empty-state" style="padding:32px;">
+                        <div class="empty-state__icon">📋</div>
+                        <div class="empty-state__message" id="apa003-msg-select-receipt"></div>
+                    </div>
+                </div>
+                <div id="apa003-receipt-detail" style="display:none;">
+                    <div class="panel-section">
+                        <div class="panel-section__title" id="apa003-lbl-receipt-info"></div>
+                        <div id="apa003-receipt-info"></div>
+                    </div>
+                    <div class="panel-section">
+                        <div class="panel-section__title" id="apa003-lbl-open-invoices"></div>
+                        <div id="apa003-invoice-list"></div>
+                        <div id="apa003-apply-actions" style="margin-top:12px;display:flex;gap:8px;"></div>
+                    </div>
+                    <div id="apa003-unapplied-summary"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 3: KH nợ -->
+    <div id="apa003-tab-customers" style="display:none;">
+        <div class="card" id="apa003-card-customers"></div>
+    </div>
+
+</div>
+
+<!-- MODAL: Tạo / Sửa Phiếu thu -->
+<div class="modal-overlay" id="apa003-modal-receipt" role="dialog"
+     aria-labelledby="apa003-modal-title"
+     aria-modal="true">
+    <div class="modal-dialog">
+        <div class="modal-header">
+            <span class="modal-header__title" id="apa003-modal-title"></span>
+        </div>
+        <div class="modal-fn-area">
+            <button class="btn btn--primary" id="apa003-modal-save" type="button">
+                <span id="apa003-btn-save-label"></span>
+            </button>
+            <button class="btn btn--outline" id="apa003-modal-cancel" type="button">
+                <span id="apa003-btn-cancel-label"></span>
+            </button>
+        </div>
+        <div class="modal-body">
+            <form class="form-grid" id="apa003-modal-form" novalidate autocomplete="off">
+                <div class="form-group">
+                    <label class="form-label" for="apa003-f-customer">
+                        <span id="apa003-lbl-customer"></span>
+                        <span class="required">*</span>
+                    </label>
+                    <select class="form-select" id="apa003-f-customer" required></select>
+                    <span class="form-error" id="apa003-err-customer"></span>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="apa003-f-date">
+                        <span id="apa003-lbl-date"></span>
+                        <span class="required">*</span>
+                    </label>
+                    <input class="form-input" id="apa003-f-date" type="date" required>
+                    <span class="form-error" id="apa003-err-date"></span>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="apa003-f-amount">
+                        <span id="apa003-lbl-amount"></span>
+                        <span class="required">*</span>
+                    </label>
+                    <input class="form-input" id="apa003-f-amount" type="number" min="1" step="100000" required placeholder="0">
+                    <span class="form-error" id="apa003-err-amount"></span>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="apa003-f-method">
+                        <span id="apa003-lbl-method"></span>
+                        <span class="required">*</span>
+                    </label>
+                    <select class="form-select" id="apa003-f-method" required></select>
+                    <span class="form-error" id="apa003-err-method"></span>
+                </div>
+                <div class="form-group" style="grid-column: 1 / -1;">
+                    <label class="form-label" for="apa003-f-reference" id="apa003-lbl-reference-label"></label>
+                    <input class="form-input" id="apa003-f-reference" type="text" maxlength="100" placeholder="">
+                </div>
+                <div class="form-group" style="grid-column: 1 / -1;">
+                    <label class="form-label" for="apa003-f-notes" id="apa003-lbl-notes-label"></label>
+                    <textarea class="form-textarea" id="apa003-f-notes" rows="2"></textarea>
+                </div>
+            </form>
+
+            <!-- Auto-match results in modal -->
+            <div class="auto-match-section" id="apa003-modal-auto-match" style="display:none;">
+                <div class="auto-match-section__header">
+                    <span class="auto-match-section__title" id="apa003-lbl-auto-match-title"></span>
+                    <button class="btn btn--sm btn--outline" id="apa003-btn-run-auto-match" type="button">
+                        <span id="apa003-btn-auto-match-label"></span>
+                    </button>
+                </div>
+                <div id="apa003-auto-match-results"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL CONFIRM DELETE -->
+<div class="modal-overlay" id="apa003-modal-confirm" role="dialog"
+     aria-labelledby="apa003-confirm-title"
+     aria-modal="true">
+    <div class="modal-dialog" style="width: 400px;">
+        <div class="modal-header">
+            <span class="modal-header__title" id="apa003-confirm-title"></span>
+        </div>
+        <div class="modal-fn-area">
+            <button class="btn btn--danger" id="apa003-confirm-ok" type="button">
+                <span id="apa003-confirm-ok-label"></span>
+            </button>
+            <button class="btn btn--outline" id="apa003-confirm-cancel" type="button">
+                <span id="apa003-confirm-cancel-label"></span>
+            </button>
+        </div>
+        <div class="modal-body">
+            <p id="apa003-confirm-message" style="margin:0; font-size:13px; color:var(--uk-app-text);"></p>
+        </div>
+    </div>
+</div>
+
+<script>
+/* ============================================================
+ * LAYER 1: I18N SERVICE
+ * ============================================================ */
+var i18n = (function() {
+    var _messages = {
+        vi: {
+            'APA003_1': 'Ghi nhận & Đối soát Thu',
+            'APA003_2': 'Ghi nhận Thu',
+            'APA003_3': 'Tạo phiếu thu',
+            'APA003_4': 'Phiếu thu',
+            'APA003_5': 'Đối soát',
+            'APA003_6': 'Danh sách KH nợ',
+            'APA003_7': 'Tổng thu tháng',
+            'APA003_8': 'Đã đối soát',
+            'APA003_9': 'Chưa đối soát',
+            'APA003_10': 'KH có nợ',
+            'APA003_11': 'Số phiếu',
+            'APA003_12': 'Khách hàng',
+            'APA003_13': 'Ngày',
+            'APA003_14': 'Số tiền',
+            'APA003_15': 'CK sớm',
+            'APA003_16': 'Trạng thái',
+            'APA003_17': 'Hành động',
+            'APA003_18': 'Chi tiết',
+            'APA003_19': 'Hành động',
+            'APA003_20': 'Tìm kiếm...',
+            'APA003_21': 'Ngày phiếu',
+            'APA003_22': 'Phương thức TT',
+            'APA003_23': 'Tham chiếu',
+            'APA003_24': 'Ghi chú',
+            'APA003_25': 'Tổng tiền',
+            'APA003_26': 'Đã soát',
+            'APA003_27': 'Còn lại',
+            'APA003_28': 'Hóa đơn mở',
+            'APA003_29': 'Auto Match',
+            'APA003_30': 'Áp dụng đã chọn',
+            'APA003_31': 'Chọn KH này',
+            'APA003_32': 'Khách hàng nợ',
+            'APA003_33': 'Tổng nợ',
+            'APA003_34': 'Hạn mức',
+            'APA003_35': '% SD',
+            'APA003_36': 'Trạng thái',
+            'APA003_37': 'Ghi nhận thu',
+            'APA003_38': 'Sửa phiếu',
+            'APA003_39': 'Xóa phiếu',
+            'APA003_40': 'Lưu',
+            'APA003_41': 'Hủy',
+            'APA003_42': 'Phiếu thu: Tạo mới',
+            'APA003_43': 'Phiếu thu: Chi tiết',
+            'APA003_44': 'Phiếu thu: Sửa',
+            'APA003_45': 'Hóa đơn đã chọn',
+            'APA003_46': 'Auto Match — Tự động khớp với hóa đơn mở',
+            'APA003_47': 'Số tiền khớp',
+            'APA003_48': 'Số tiền phải lớn hơn 0',
+            'APA003_49': 'Khách hàng không được để trống',
+            'APA003_50': 'Ngày phiếu không được trong tương lai',
+            'APA003_51': 'Đã thêm phiếu thu thành công',
+            'APA003_52': 'Đã cập nhật phiếu thu thành công',
+            'APA003_53': 'Đã hủy phiếu thu thành công',
+            'APA003_54': 'Đã đối soát thành công',
+            'APA003_55': 'Bạn có chắc muốn hủy phiếu thu này?',
+            'APA003_56': 'Hủy phiếu',
+            'APA003_57': 'Đã đối soát',
+            'APA003_58': 'Chưa đối soát',
+            'APA003_59': 'Đã đóng',
+            'APA003_60': 'Tất cả',
+            'APA003_61': 'Tất cả KH',
+            'APA003_62': 'Không có phiếu thu nào',
+            'APA003_63': 'Không có KH nào có công nợ',
+            'APA003_64': 'Không có hóa đơn mở cho KH này',
+            'CREDIT_LIMIT_STATUS_WITHIN': 'An toàn',
+            'CREDIT_LIMIT_STATUS_NEAR': 'Cảnh báo',
+            'CREDIT_LIMIT_STATUS_OVER': 'Quá hạn mức',
+            'STATUS_NEAR': 'Cảnh báo',
+            'STATUS_OVER': 'Quá hạn mức',
+            'APA003_65': 'Không tải được dữ liệu',
+            'APA003_66': 'Thử lại',
+            'APA003_67': 'Đang tải...',
+            'APA003_68': 'Ngày đáo hạn',
+            'APA003_69': 'Số hóa đơn',
+            'APA003_70': 'Số tiền còn mở',
+            'APA003_71': 'Ngày hóa đơn',
+            'APA003_72': 'Số ngày quá hạn',
+            'APA003_73': 'CK sớm khả dụng',
+            'APA003_74': 'An toàn',
+            'APA003_75': 'Cảnh báo',
+            'APA003_76': 'Quá hạn mức',
+            'APA003_77': 'Đã chọn',
+            'APA003_78': 'Ghi nhận',
+            'APA003_79': 'Tiền mặt',
+            'APA003_80': 'Chuyển khoản',
+            'APA003_81': 'Sec',
+            'APA003_82': 'Thẻ',
+            'APA003_83': 'Đang xử lý...',
+            'APA003_84': 'Khớp chính xác',
+            'APA003_85': 'Khớp một phần',
+            'APA003_86': 'Đã đối soát',
+            'PAYMENT_METHOD_CASH': 'Tiền mặt',
+            'PAYMENT_METHOD_BANK': 'Chuyển khoản',
+            'PAYMENT_METHOD_CHEQUE': 'Sec',
+            'PAYMENT_METHOD_CARD': 'Thẻ',
+            'STATUS_OPEN': 'Chưa đối soát',
+            'STATUS_APPLIED': 'Đã đối soát',
+            'STATUS_CLOSED': 'Đã đóng',
+            'STATUS_WITHIN': 'An toàn',
+            'STATUS_NEAR': 'Cảnh báo',
+            'STATUS_OVER': 'Quá hạn mức',
+        },
+        en: {
+            'APA003_1': 'AR Receipt & Cash Application',
+            'APA003_3': 'New Receipt',
+            'APA003_7': 'Monthly Receipts',
+            'APA003_8': 'Applied',
+            'PAYMENT_METHOD_CASH': 'Cash',
+            'PAYMENT_METHOD_BANK': 'Bank Transfer',
+            'STATUS_OPEN': 'Unapplied',
+            'STATUS_APPLIED': 'Applied',
+        }
+    };
+    var _lang = 'vi';
+    return {
+        getText: function(key) { return _messages[_lang]?.[key] || key; },
+        setLanguage: function(lang) { if (_messages[lang]) _lang = lang; }
+    };
+})();
+
+/* ============================================================
+ * LAYER 2: DOMAIN DATA SOURCE
+ * ============================================================ */
+var DomainData = {
+    summary: {
+        totalReceivedMonth: 23500000000,
+        totalApplied: 18100000000,
+        totalUnapplied: 5400000000,
+        customerCount: 47
+    },
+    customers: [
+        { id: 'c-001', name: 'Công ty ABC', totalOpenAmount: 47000000, oldestDueDate: '2026-09-08', creditLimit: 500000000, utilizationPct: 9, warningStatus: 'WITHIN' },
+        { id: 'c-002', name: 'Công ty XYZ', totalOpenAmount: 23000000, oldestDueDate: '2026-09-12', creditLimit: 300000000, utilizationPct: 8, warningStatus: 'WITHIN' },
+        { id: 'c-003', name: 'Công ty MNO', totalOpenAmount: 12000000, oldestDueDate: '2026-09-15', creditLimit: 200000000, utilizationPct: 6, warningStatus: 'WITHIN' }
+    ],
+    receipts: [
+        { id: 'r-001', receiptNumber: 'PT-20260901-001', customerId: 'c-001', customerName: 'Công ty ABC', receiptDate: '2026-09-01', totalAmount: 50000000, paymentMethod: 'BANK_TRANSFER', reference: 'REF-123456', unappliedAmount: 0, status: 'FULLY_APPLIED', lines: [{ id: 'l-001', invoiceId: 'inv-001', invoiceNumber: 'INV-001', invoiceDate: '2026-08-01', dueDate: '2026-09-08', appliedAmount: 47000000, discountTaken: 940000, writeOffAmount: 0 }, { id: 'l-002', invoiceId: 'inv-003', invoiceNumber: 'INV-003', invoiceDate: '2026-08-15', dueDate: '2026-09-15', appliedAmount: 3000000, discountTaken: 45000, writeOffAmount: 0 }] },
+        { id: 'r-002', receiptNumber: 'PT-20260902-001', customerId: 'c-002', customerName: 'Công ty XYZ', receiptDate: '2026-09-02', totalAmount: 12000000, paymentMethod: 'BANK_TRANSFER', reference: 'REF-789012', unappliedAmount: 12000000, status: 'OPEN', lines: [] }
+    ],
+    openItems: {
+        'c-001': [
+            { id: 'inv-001', customerId: 'c-001', invoiceNumber: 'INV-001', invoiceDate: '2026-08-01', dueDate: '2026-09-08', openAmount: 0, bucket: 'CURRENT', daysPastDue: 0, earlyDiscountAvailable: true, discountPct: 2, status: 'CLOSED' },
+            { id: 'inv-004', customerId: 'c-001', invoiceNumber: 'INV-004', invoiceDate: '2026-08-10', dueDate: '2026-09-20', openAmount: 45000000, bucket: 'CURRENT', daysPastDue: null, earlyDiscountAvailable: true, discountPct: 2, status: 'OPEN' },
+            { id: 'inv-005', customerId: 'c-001', invoiceNumber: 'INV-005', invoiceDate: '2026-07-15', dueDate: '2026-08-25', openAmount: 12000000, bucket: 'PD1_30', daysPastDue: 5, earlyDiscountAvailable: false, discountPct: 0, status: 'OPEN' }
+        ],
+        'c-002': [
+            { id: 'inv-002', customerId: 'c-002', invoiceNumber: 'INV-002', invoiceDate: '2026-08-05', dueDate: '2026-09-12', openAmount: 23000000, bucket: 'CURRENT', daysPastDue: null, earlyDiscountAvailable: true, discountPct: 1.5, status: 'OPEN' }
+        ],
+        'c-003': [
+            { id: 'inv-006', customerId: 'c-003', invoiceNumber: 'INV-006', invoiceDate: '2026-08-20', dueDate: '2026-09-15', openAmount: 12000000, bucket: 'CURRENT', daysPastDue: null, earlyDiscountAvailable: true, discountPct: 3, status: 'OPEN' }
+        ]
+    }
+};
+
+function fmtMoney(amount) {
+    if (amount >= 1000000000) return (amount / 1000000000).toFixed(1).replace('.0', '') + ' tỷ';
+    if (amount >= 1000000) return Math.round(amount / 1000000) + ' M';
+    if (amount >= 1000) return amount.toLocaleString('vi-VN');
+    return amount.toLocaleString('vi-VN') + ' đ';
+}
+
+function fmtDate(dateStr) {
+    if (!dateStr) return '';
+    var d = new Date(dateStr);
+    return ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + d.getFullYear();
+}
+
+function fmtDateInput(dateStr) {
+    if (!dateStr) return '';
+    return dateStr;
+}
+
+/* ============================================================
+ * LAYER 3: DIALOG SERVICE
+ * ============================================================ */
+var DialogService = {
+    showSuccess: function(msg) {
+        var t = document.createElement('div');
+        t.setAttribute('role', 'status');
+        t.setAttribute('aria-live', 'polite');
+        t.style.cssText = 'position:fixed;top:20px;right:20px;background:var(--uk-app-success);color:#fff;padding:12px 20px;border-radius:8px;font-size:13px;z-index:9999;box-shadow:0 4px 12px rgba(0,0,0,0.15);animation:dlgFadeIn 0.3s';
+        t.textContent = msg;
+        document.body.appendChild(t);
+        setTimeout(function() { t.style.animation = 'dlgFadeOut 0.3s'; setTimeout(function() { t.remove(); }, 300); }, 3000);
+    },
+    showError: function(msg) {
+        var t = document.createElement('div');
+        t.setAttribute('role', 'alert');
+        t.style.cssText = 'position:fixed;top:20px;right:20px;background:var(--uk-app-danger);color:#fff;padding:12px 20px;border-radius:8px;font-size:13px;z-index:9999;box-shadow:0 4px 12px rgba(0,0,0,0.15);animation:dlgFadeIn 0.3s';
+        t.textContent = msg;
+        document.body.appendChild(t);
+        setTimeout(function() { t.style.animation = 'dlgFadeOut 0.3s'; setTimeout(function() { t.remove(); }, 300); }, 4000);
+    }
+};
+
+var _s = document.createElement('style');
+_s.textContent = '@keyframes dlgFadeIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}@keyframes dlgFadeOut{from{opacity:1}to{opacity:0}}';
+document.head.appendChild(_s);
+
+/* ============================================================
+ * LAYER 4: MOCK SERVICE
+ * ============================================================ */
+var MockService = {
+    getSummary: function() {
+        return new Promise(function(resolve) {
+            setTimeout(function() { resolve(DomainData.summary); }, 300);
+        });
+    },
+    getCustomers: function() {
+        return new Promise(function(resolve) {
+            setTimeout(function() { resolve(DomainData.customers); }, 400);
+        });
+    },
+    getReceipts: function() {
+        return new Promise(function(resolve) {
+            setTimeout(function() { resolve(DomainData.receipts); }, 500);
+        });
+    },
+    getOpenItems: function(customerId) {
+        return new Promise(function(resolve) {
+            setTimeout(function() {
+                resolve(DomainData.openItems[customerId] || []);
+            }, 300);
+        });
+    },
+    createReceipt: function(data) {
+        return new Promise(function(resolve) {
+            setTimeout(function() {
+                var r = Object.assign({}, data, {
+                    id: 'r-' + Date.now(),
+                    receiptNumber: 'PT-' + data.receiptDate.replace(/-/g, '') + '-00' + (DomainData.receipts.length + 1),
+                    lines: [],
+                    unappliedAmount: data.totalAmount,
+                    status: 'OPEN'
+                });
+                DomainData.receipts.push(r);
+                resolve(r);
+            }, 400);
+        });
+    },
+    updateReceipt: function(id, data) {
+        return new Promise(function(resolve) {
+            setTimeout(function() {
+                var idx = DomainData.receipts.findIndex(function(r) { return r.id === id; });
+                if (idx !== -1) {
+                    DomainData.receipts[idx] = Object.assign({}, DomainData.receipts[idx], data);
+                    resolve(DomainData.receipts[idx]);
+                }
+            }, 400);
+        });
+    },
+    applyToInvoice: function(receiptId, invoiceId, appliedAmount, discountTaken) {
+        return new Promise(function(resolve) {
+            setTimeout(function() {
+                var receipt = DomainData.receipts.find(function(r) { return r.id === receiptId; });
+                var item = null;
+                Object.keys(DomainData.openItems).forEach(function(cid) {
+                    var found = DomainData.openItems[cid].find(function(i) { return i.id === invoiceId; });
+                    if (found) item = found;
+                });
+                if (receipt && item) {
+                    var line = {
+                        id: 'l-' + Date.now(),
+                        invoiceId: invoiceId,
+                        invoiceNumber: item.invoiceNumber,
+                        invoiceDate: item.invoiceDate,
+                        dueDate: item.dueDate,
+                        appliedAmount: appliedAmount,
+                        discountTaken: discountTaken || 0,
+                        writeOffAmount: 0
+                    };
+                    receipt.lines.push(line);
+                    receipt.unappliedAmount = Math.max(0, receipt.unappliedAmount - appliedAmount);
+                    if (receipt.unappliedAmount === 0) receipt.status = 'FULLY_APPLIED';
+                    item.openAmount = Math.max(0, item.openAmount - appliedAmount);
+                    if (item.openAmount === 0) item.status = 'CLOSED';
+                    else item.status = 'PARTIAL';
+                    resolve(line);
+                }
+            }, 300);
+        });
+    },
+    deleteReceipt: function(id) {
+        return new Promise(function(resolve) {
+            setTimeout(function() {
+                var idx = DomainData.receipts.findIndex(function(r) { return r.id === id; });
+                if (idx !== -1) DomainData.receipts.splice(idx, 1);
+                resolve({ ok: true });
+            }, 300);
+        });
+    },
+    autoMatch: function(receiptId, customerId) {
+        return new Promise(function(resolve) {
+            setTimeout(function() {
+                var receipt = DomainData.receipts.find(function(r) { return r.id === receiptId; });
+                var items = (DomainData.openItems[customerId] || []).filter(function(i) { return i.status === 'OPEN'; });
+                var remaining = receipt ? receipt.unappliedAmount : 0;
+                var results = [];
+                items.forEach(function(item) {
+                    var canApply = Math.min(item.openAmount, remaining);
+                    if (canApply > 0) {
+                        results.push({
+                            invoiceId: item.id,
+                            invoiceNumber: item.invoiceNumber,
+                            dueDate: item.dueDate,
+                            confidence: canApply === item.openAmount ? 100 : Math.round(canApply / item.openAmount * 100),
+                            matchType: canApply === item.openAmount ? 'EXACT' : 'PARTIAL',
+                            suggestedAmount: canApply,
+                            openAmount: item.openAmount
+                        });
+                        remaining -= canApply;
+                    }
+                });
+                resolve(results);
+            }, 500);
+        });
+    }
+};
+
+/* ============================================================
+ * LAYER 5: COMPONENT FACTORY
+ * ============================================================ */
+var CF = {
+    btn: function(cfg) {
+        var b = document.createElement('button');
+        b.className = 'btn btn--' + (cfg.variant || 'outline');
+        if (cfg.size) b.classList.add('btn--' + cfg.size);
+        b.id = cfg.id || '';
+        b.type = cfg.type || 'button';
+        b.disabled = !!cfg.disabled;
+        if (cfg.label) b.textContent = cfg.label;
+        if (cfg.onclick) b.addEventListener('click', cfg.onclick);
+        return b;
+    },
+    skeletonRows: function(n, cols) {
+        var h = '';
+        for (var i = 0; i < n; i++) {
+            h += '<tr class="skeleton-row">';
+            for (var j = 0; j < cols; j++) {
+                h += '<td><div class="skeleton skeleton-cell"></div></td>';
+            }
+            h += '</tr>';
+        }
+        return h;
+    },
+    receiptTable: function(receipts) {
+        var card = document.createElement('div');
+        card.className = 'card';
+        var hdr = document.createElement('div');
+        hdr.className = 'card__header';
+        var title = document.createElement('span');
+        title.className = 'card__title';
+        title.id = 'apa003-table-title';
+        title.textContent = i18n.getText('APA003_4');
+        hdr.appendChild(title);
+        var toolbar = document.createElement('div');
+        toolbar.className = 'card__toolbar';
+        var searchDiv = document.createElement('div');
+        searchDiv.className = 'search-input';
+        searchDiv.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input type="text" id="apa003-search" placeholder="' + i18n.getText('APA003_20') + '">';
+        toolbar.appendChild(searchDiv);
+        var sel = document.createElement('select');
+        sel.className = 'form-select';
+        sel.id = 'apa003-filter-status';
+        sel.innerHTML = '<option value="">' + i18n.getText('APA003_60') + '</option><option value="OPEN">' + i18n.getText('APA003_58') + '</option><option value="FULLY_APPLIED">' + i18n.getText('APA003_57') + '</option>';
+        toolbar.appendChild(sel);
+        hdr.appendChild(toolbar);
+        card.appendChild(hdr);
+
+        var body = document.createElement('div');
+        body.className = 'card__body';
+        body.id = 'apa003-receipt-body';
+
+        var tbl = document.createElement('table');
+        tbl.className = 'data-table';
+        tbl.setAttribute('aria-labelledby', 'apa003-table-title');
+        var thead = document.createElement('thead');
+        var hrow = document.createElement('tr');
+        [['apa003-col-number', ''], ['APA003_11'], ['APA003_12'], ['APA003_13'], ['APA003_14'], ['APA003_15'], ['APA003_16'], ['APA003_17']].forEach(function(c) {
+            var th = document.createElement('th');
+            th.textContent = c[0].startsWith('apa003') ? '' : i18n.getText(c[0]);
+            if (c[0] === 'apa003-col-number') th.className = 'col-check';
+            hrow.appendChild(th);
+        });
+        thead.appendChild(hrow);
+        tbl.appendChild(thead);
+
+        var tbody = document.createElement('tbody');
+        tbody.id = 'apa003-receipt-tbody';
+
+        receipts.forEach(function(r) {
+            var tr = document.createElement('tr');
+            var discountTotal = r.lines.reduce(function(s, l) { return s + (l.discountTaken || 0); }, 0);
+            var statusClass = r.status === 'FULLY_APPLIED' ? 'badge--success' : 'badge--warning';
+            var statusText = r.status === 'FULLY_APPLIED' ? i18n.getText('STATUS_APPLIED') : i18n.getText('STATUS_OPEN');
+            var actionBtn = CF.btn({ label: i18n.getText('APA003_18'), size: 'sm', onclick: (function(rid) { return function() { ScreenApp.viewReceipt(rid); }; })(r.id) });
+
+            tr.innerHTML =
+                '<td class="col-check"><input class="row-check" type="checkbox" id="chk-' + r.id + '"></td>' +
+                '<td style="font-weight:500;">' + r.receiptNumber + '</td>' +
+                '<td>' + r.customerName + '</td>' +
+                '<td>' + fmtDate(r.receiptDate) + '</td>' +
+                '<td class="money">' + fmtMoney(r.totalAmount) + '</td>' +
+                '<td class="money" style="color:var(--uk-app-success);">' + (discountTotal > 0 ? fmtMoney(discountTotal) : '—') + '</td>' +
+                '<td><span class="badge ' + statusClass + '">' + statusText + '</span></td>' +
+                '<td></td>';
+            tr.querySelector('td:last-child').appendChild(actionBtn);
+            tbody.appendChild(tr);
+        });
+
+        tbl.appendChild(tbody);
+        body.appendChild(tbl);
+        card.appendChild(body);
+        return card;
+    },
+    emptyState: function(msg) {
+        var s = document.createElement('div');
+        s.className = 'empty-state';
+        s.setAttribute('role', 'status');
+        s.innerHTML = '<div class="empty-state__icon">📋</div><div class="empty-state__message">' + msg + '</div>';
+        return s;
+    },
+    errorState: function(onRetry) {
+        var s = document.createElement('div');
+        s.className = 'error-state';
+        s.setAttribute('role', 'alert');
+        s.innerHTML = '<div class="error-state__icon">⚠️</div><div class="error-state__message">' + i18n.getText('APA003_65') + '</div>';
+        if (onRetry) {
+            var btn = CF.btn({ id: 'apa003-retry', label: i18n.getText('APA003_66'), onclick: onRetry });
+            s.appendChild(btn);
+        }
+        return s;
+    },
+    customerList: function(customers, selectedId, onSelect) {
+        var div = document.createElement('div');
+        div.style.cssText = 'display:flex;flex-direction:column;gap:4px;';
+        customers.forEach(function(c) {
+            var item = document.createElement('div');
+            item.className = 'customer-item' + (selectedId === c.id ? ' selected' : '');
+            item.innerHTML =
+                '<input class="row-check" type="radio" name="customer-select" id="cust-' + c.id + '" ' + (selectedId === c.id ? 'checked' : '') + '>' +
+                '<div class="customer-item__info">' +
+                    '<div class="customer-item__name">' + c.name + '</div>' +
+                    '<div class="customer-item__meta">' + i18n.getText('APA003_68') + ': ' + fmtDate(c.oldestDueDate) + ' · ' + i18n.getText('CREDIT_LIMIT_STATUS_' + c.warningStatus) + '</div>' +
+                '</div>' +
+                '<div class="customer-item__amount">' + fmtMoney(c.totalOpenAmount) + '</div>';
+            item.addEventListener('click', function() { onSelect(c.id); });
+            div.appendChild(item);
+        });
+        return div;
+    },
+    invoiceList: function(items, selectedIds, onSelect) {
+        var div = document.createElement('div');
+        div.style.cssText = 'display:flex;flex-direction:column;gap:4px;';
+        var today = new Date();
+        items.filter(function(i) { return i.status !== 'CLOSED'; }).forEach(function(item) {
+            var dueDate = new Date(item.dueDate);
+            var isOverdue = dueDate < today;
+            var isDiscountable = item.earlyDiscountAvailable && dueDate >= today;
+            var itemClass = 'invoice-item' + (selectedIds.indexOf(item.id) !== -1 ? ' selected' : '') + (isOverdue ? ' overdue' : '') + (isDiscountable ? ' discountable' : '');
+            var itemEl = document.createElement('div');
+            itemEl.className = itemClass;
+            itemEl.innerHTML =
+                '<input class="row-check" type="checkbox" id="inv-' + item.id + '" ' + (selectedIds.indexOf(item.id) !== -1 ? 'checked' : '') + '>' +
+                '<div class="invoice-item__info">' +
+                    '<div class="invoice-item__number">' + item.invoiceNumber + ' <span style="font-size:10px;color:var(--uk-app-text-muted);">' + i18n.getText('APA003_68') + ' ' + fmtDate(item.dueDate) + '</span></div>' +
+                    (isOverdue ? '<div class="invoice-item__due overdue-text">' + i18n.getText('APA003_72') + ': ' + item.daysPastDue + 'd</div>' : '') +
+                    (isDiscountable ? '<div class="invoice-item__discount">' + item.discountPct + '% ' + i18n.getText('APA003_73') + '</div>' : '') +
+                '</div>' +
+                '<div class="invoice-item__amount">' + fmtMoney(item.openAmount) + '</div>';
+            itemEl.addEventListener('click', function(e) {
+                if (e.target.tagName !== 'INPUT') {
+                    var cb = itemEl.querySelector('input[type=checkbox]');
+                    cb.checked = !cb.checked;
+                }
+                onSelect(item.id, itemEl.querySelector('input[type=checkbox]').checked);
+            });
+            div.appendChild(itemEl);
+        });
+        return div;
+    },
+    customerTable: function(customers) {
+        var card = document.createElement('div');
+        card.className = 'card';
+        var hdr = document.createElement('div');
+        hdr.className = 'card__header';
+        var title = document.createElement('span');
+        title.className = 'card__title';
+        title.textContent = i18n.getText('APA003_6');
+        hdr.appendChild(title);
+        card.appendChild(hdr);
+
+        var body = document.createElement('div');
+        body.className = 'card__body';
+        var tbl = document.createElement('table');
+        tbl.className = 'data-table';
+        var thead = document.createElement('thead');
+        var hrow = document.createElement('tr');
+        [['APA003_12'], ['APA003_33'], ['APA003_34'], ['APA003_35'], ['APA003_36'], ['APA003_17']].forEach(function(c) {
+            var th = document.createElement('th');
+            th.textContent = i18n.getText(c[0]);
+            hrow.appendChild(th);
+        });
+        thead.appendChild(hrow);
+        tbl.appendChild(thead);
+
+        var tbody = document.createElement('tbody');
+        customers.forEach(function(c) {
+            var statusMap = { WITHIN: ['badge--success', i18n.getText('STATUS_WITHIN')], NEAR: ['badge--warning', i18n.getText('STATUS_NEAR')], OVER: ['badge--danger', i18n.getText('STATUS_OVER')] };
+            var st = statusMap[c.warningStatus] || statusMap.WITHIN;
+            var actionBtn = CF.btn({ label: i18n.getText('APA003_37'), size: 'sm', variant: 'primary', onclick: (function(cid) { return function() { ScreenApp.openReceiptModal(cid); }; })(c.id) });
+            var tr = document.createElement('tr');
+            tr.innerHTML =
+                '<td style="font-weight:500;">' + c.name + '</td>' +
+                '<td class="money">' + fmtMoney(c.totalOpenAmount) + '</td>' +
+                '<td class="money">' + fmtMoney(c.creditLimit) + '</td>' +
+                '<td class="money">' + c.utilizationPct + '%</td>' +
+                '<td><span class="badge ' + st[0] + '">' + st[1] + '</span></td>' +
+                '<td></td>';
+            tr.querySelector('td:last-child').appendChild(actionBtn);
+            tbody.appendChild(tr);
+        });
+        tbl.appendChild(tbody);
+        body.appendChild(tbl);
+        card.appendChild(body);
+        return card;
+    }
+};
+
+/* ============================================================
+ * SCREEN CONTROLLER
+ * ============================================================ */
+var ScreenApp = {
+    state: 'INITIAL',
+    currentTab: 'receipts',
+    selectedReceiptId: null,
+    selectedCustomerId: null,
+    selectedInvoiceIds: [],
+    editingReceiptId: null,
+
+    init: function() {
+        this._renderInitial();
+        this._bindGlobalEvents();
+        this.loadData();
+    },
+
+    _renderInitial: function() {
+        document.getElementById('apa003-title').textContent = i18n.getText('APA003_1');
+
+        // Fn Area
+        var fnArea = document.getElementById('apa003-fn-area');
+        fnArea.appendChild(CF.btn({
+            id: 'apa003-btn-new',
+            label: i18n.getText('APA003_3'),
+            variant: 'primary',
+            onclick: function() { ScreenApp.openReceiptModal(); }
+        }));
+
+        // Tabs
+        var tabStrip = document.getElementById('apa003-tab-strip');
+        ['APA003_4', 'APA003_5', 'APA003_6'].forEach(function(label, i) {
+            var tab = document.createElement('button');
+            tab.className = 'tab' + (i === 0 ? ' active' : '');
+            tab.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+            tab.textContent = i18n.getText(label);
+            tab.addEventListener('click', (function(idx) { return function() { ScreenApp.switchTab(idx === 0 ? 'receipts' : idx === 1 ? 'reconcile' : 'customers'); }; })(i));
+            tabStrip.appendChild(tab);
+        });
+        this._tabs = tabStrip.querySelectorAll('.tab');
+
+        // Labels
+        document.getElementById('apa003-lbl-select-customer').textContent = i18n.getText('APA003_12');
+        document.getElementById('apa003-msg-select-receipt').textContent = i18n.getText('APA003_64');
+        document.getElementById('apa003-lbl-receipt-info').textContent = i18n.getText('APA003_4');
+        document.getElementById('apa003-lbl-open-invoices').textContent = i18n.getText('APA003_28');
+        document.getElementById('apa003-btn-save-label').textContent = i18n.getText('APA003_40');
+        document.getElementById('apa003-btn-cancel-label').textContent = i18n.getText('APA003_41');
+        document.getElementById('apa003-lbl-customer').textContent = i18n.getText('APA003_12');
+        document.getElementById('apa003-lbl-date').textContent = i18n.getText('APA003_21');
+        document.getElementById('apa003-lbl-amount').textContent = i18n.getText('APA003_14');
+        document.getElementById('apa003-lbl-method').textContent = i18n.getText('APA003_22');
+        document.getElementById('apa003-lbl-auto-match-title').textContent = i18n.getText('APA003_46');
+        document.getElementById('apa003-btn-auto-match-label').textContent = i18n.getText('APA003_29');
+
+        // Customer search
+        var searchDiv = document.getElementById('apa003-customer-search');
+        searchDiv.innerHTML = '<div class="search-input"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input type="text" id="apa003-customer-search-input" placeholder="' + i18n.getText('APA003_20') + '"></div>';
+
+        // Populate method select in modal
+        var methodSel = document.getElementById('apa003-f-method');
+        methodSel.innerHTML = '';
+        [['CASH', 'PAYMENT_METHOD_CASH'], ['BANK_TRANSFER', 'PAYMENT_METHOD_BANK'], ['CHEQUE', 'PAYMENT_METHOD_CHEQUE'], ['CARD', 'PAYMENT_METHOD_CARD']].forEach(function(m) {
+            var opt = document.createElement('option');
+            opt.value = m[0];
+            opt.textContent = i18n.getText(m[1]);
+            methodSel.appendChild(opt);
+        });
+
+        // Populate customer select in modal
+        this._populateCustomerSelect();
+
+        // Modal labels
+        document.getElementById('apa003-confirm-ok-label').textContent = i18n.getText('APA003_39');
+        document.getElementById('apa003-confirm-cancel-label').textContent = i18n.getText('APA003_41');
+    },
+
+    _bindGlobalEvents: function() {
+        document.getElementById('apa003-modal-cancel').addEventListener('click', function() { ScreenApp.closeReceiptModal(); });
+        document.getElementById('apa003-modal-save').addEventListener('click', function() { ScreenApp.saveReceipt(); });
+        document.getElementById('apa003-modal-receipt').addEventListener('click', function(e) { if (e.target === this) ScreenApp.closeReceiptModal(); });
+
+        document.getElementById('apa003-confirm-cancel').addEventListener('click', function() { ScreenApp.closeConfirmModal(); });
+        document.getElementById('apa003-confirm-ok').addEventListener('click', function() { ScreenApp.performDelete(); });
+        document.getElementById('apa003-modal-confirm').addEventListener('click', function(e) { if (e.target === this) ScreenApp.closeConfirmModal(); });
+
+        document.getElementById('apa003-btn-run-auto-match').addEventListener('click', function() { ScreenApp.runAutoMatch(); });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                if (document.getElementById('apa003-modal-receipt').classList.contains('open')) ScreenApp.closeReceiptModal();
+                if (document.getElementById('apa003-modal-confirm').classList.contains('open')) ScreenApp.closeConfirmModal();
+            }
+        });
+    },
+
+    _populateCustomerSelect: function() {
+        var sel = document.getElementById('apa003-f-customer');
+        sel.innerHTML = '<option value="">' + i18n.getText('APA003_12') + '...</option>';
+        DomainData.customers.forEach(function(c) {
+            var opt = document.createElement('option');
+            opt.value = c.id;
+            opt.textContent = c.name;
+            sel.appendChild(opt);
+        });
+    },
+
+    loadData: function() {
+        var self = this;
+        this.state = 'LOADING';
+        this._renderKPIStrip();
+        this._renderReceiptsTab();
+        this._renderCustomersTab();
+
+        Promise.all([
+            MockService.getSummary(),
+            MockService.getReceipts(),
+            MockService.getCustomers()
+        ]).then(function(results) {
+            self.state = 'LOADED';
+            self._renderKPIStripData(results[0]);
+            self._renderReceiptsList(results[1]);
+            self._renderCustomersList(results[2]);
+        }).catch(function() {
+            self.state = 'ERROR';
+        });
+    },
+
+    _renderKPIStrip: function() {
+        var strip = document.getElementById('apa003-kpi-strip');
+        strip.innerHTML =
+            '<div class="kpi-card" id="kpi-total"><div class="kpi-card__label">' + i18n.getText('APA003_7') + '</div><div class="kpi-card__value" id="kpi-total-val"><div class="skeleton" style="height:26px;width:120px;border-radius:4px;"></div></div></div>' +
+            '<div class="kpi-card kpi-card--success" id="kpi-applied"><div class="kpi-card__label">' + i18n.getText('APA003_8') + '</div><div class="kpi-card__value" id="kpi-applied-val"><div class="skeleton" style="height:26px;width:100px;border-radius:4px;"></div></div></div>' +
+            '<div class="kpi-card kpi-card--warning" id="kpi-unapplied"><div class="kpi-card__label">' + i18n.getText('APA003_9') + '</div><div class="kpi-card__value" id="kpi-unapplied-val"><div class="skeleton" style="height:26px;width:100px;border-radius:4px;"></div></div></div>' +
+            '<div class="kpi-card kpi-card--info" id="kpi-customers"><div class="kpi-card__label">' + i18n.getText('APA003_10') + '</div><div class="kpi-card__value" id="kpi-customers-val"><div class="skeleton" style="height:26px;width:40px;border-radius:4px;"></div></div></div>';
+    },
+
+    _renderKPIStripData: function(data) {
+        document.getElementById('kpi-total-val').textContent = fmtMoney(data.totalReceivedMonth);
+        var appliedPct = Math.round(data.totalApplied / data.totalReceivedMonth * 100);
+        document.getElementById('kpi-applied-val').innerHTML = fmtMoney(data.totalApplied) + ' <span class="kpi-card__sub">(' + appliedPct + '%)</span>';
+        document.getElementById('kpi-unapplied-val').textContent = fmtMoney(data.totalUnapplied);
+        document.getElementById('kpi-customers-val').textContent = data.customerCount;
+    },
+
+    _renderReceiptsTab: function() {
+        var card = document.getElementById('apa003-card-receipts');
+        card.innerHTML = '';
+        var hdr = document.createElement('div');
+        hdr.className = 'card__header';
+        var t = document.createElement('span');
+        t.className = 'card__title';
+        t.textContent = i18n.getText('APA003_4');
+        hdr.appendChild(t);
+        card.appendChild(hdr);
+        var body = document.createElement('div');
+        body.className = 'card__body';
+        body.id = 'apa003-receipt-body';
+        var tbl = document.createElement('table');
+        tbl.className = 'data-table';
+        tbl.innerHTML = '<thead><tr><th class="col-check"></th><th>' + i18n.getText('APA003_11') + '</th><th>' + i18n.getText('APA003_12') + '</th><th>' + i18n.getText('APA003_13') + '</th><th class="right">' + i18n.getText('APA003_14') + '</th><th class="right">' + i18n.getText('APA003_15') + '</th><th>' + i18n.getText('APA003_16') + '</th><th>' + i18n.getText('APA003_17') + '</th></tr></thead>';
+        body.appendChild(tbl);
+        card.appendChild(body);
+    },
+
+    _renderReceiptsList: function(receipts) {
+        var card = document.getElementById('apa003-card-receipts');
+        var body = document.getElementById('apa003-receipt-body');
+        body.innerHTML = '';
+        if (receipts.length === 0) {
+            body.appendChild(CF.emptyState(i18n.getText('APA003_62')));
+            return;
+        }
+        body.appendChild(CF.receiptTable(receipts).querySelector('.card__body'));
+    },
+
+    _renderCustomersTab: function() {
+        var card = document.getElementById('apa003-card-customers');
+        card.innerHTML = '';
+        card.appendChild(CF.emptyState(i18n.getText('APA003_67')));
+    },
+
+    _renderCustomersList: function(customers) {
+        var card = document.getElementById('apa003-card-customers');
+        card.innerHTML = '';
+        if (customers.length === 0) {
+            card.appendChild(CF.emptyState(i18n.getText('APA003_63')));
+            return;
+        }
+        card.appendChild(CF.customerTable(customers));
+    },
+
+    switchTab: function(tab) {
+        this.currentTab = tab;
+        var tabs = ['receipts', 'reconcile', 'customers'];
+        var tabEls = this._tabs;
+        tabEls.forEach(function(t, i) {
+            var isActive = tabs[i] === tab;
+            t.classList.toggle('active', isActive);
+            t.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        });
+        document.getElementById('apa003-tab-receipts').style.display = tab === 'receipts' ? '' : 'none';
+        document.getElementById('apa003-tab-reconcile').style.display = tab === 'reconcile' ? '' : 'none';
+        document.getElementById('apa003-tab-customers').style.display = tab === 'customers' ? '' : 'none';
+
+        if (tab === 'reconcile') {
+            this._renderReconcileTab();
+        }
+    },
+
+    _renderReconcileTab: function() {
+        var self = this;
+        MockService.getCustomers().then(function(customers) {
+            var list = document.getElementById('apa003-customer-list');
+            list.innerHTML = '';
+            var selFn = function(cid) { self.selectCustomerForReconcile(cid); };
+            list.appendChild(CF.customerList(customers, self.selectedCustomerId, selFn));
+        });
+    },
+
+    selectCustomerForReconcile: function(customerId) {
+        var self = this;
+        this.selectedCustomerId = customerId;
+        this.selectedInvoiceIds = [];
+
+        // Update customer list selection
+        this._renderReconcileTab();
+
+        // Show receipt detail (or prompt to create)
+        var customer = DomainData.customers.find(function(c) { return c.id === customerId; });
+        var receipt = DomainData.receipts.find(function(r) { return r.customerId === customerId && r.status === 'OPEN'; });
+
+        document.getElementById('apa003-receipt-detail-empty').style.display = 'none';
+        document.getElementById('apa003-receipt-detail').style.display = '';
+
+        var info = document.getElementById('apa003-receipt-info');
+        if (receipt) {
+            this.selectedReceiptId = receipt.id;
+            info.innerHTML =
+                '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;">' +
+                    '<div><div style="font-size:11px;color:var(--uk-app-text-muted);text-transform:uppercase;">' + i18n.getText('APA003_11') + '</div><div style="font-size:14px;font-weight:600;">' + receipt.receiptNumber + '</div></div>' +
+                    '<div><div style="font-size:11px;color:var(--uk-app-text-muted);text-transform:uppercase;">' + i18n.getText('APA003_13') + '</div><div style="font-size:14px;">' + fmtDate(receipt.receiptDate) + '</div></div>' +
+                    '<div><div style="font-size:11px;color:var(--uk-app-text-muted);text-transform:uppercase;">' + i18n.getText('APA003_25') + '</div><div style="font-size:16px;font-weight:700;">' + fmtMoney(receipt.totalAmount) + '</div></div>' +
+                    '<div><div style="font-size:11px;color:var(--uk-app-text-muted);text-transform:uppercase;">' + i18n.getText('APA003_26') + '</div><div style="font-size:14px;color:var(--uk-app-success);font-weight:600;">' + fmtMoney(receipt.totalAmount - receipt.unappliedAmount) + '</div></div>' +
+                '</div>' +
+                '<div style="display:flex;gap:8px;">' +
+                    '<button class="btn btn--primary btn--sm" id="apa003-btn-reconcile-apply" disabled>' + i18n.getText('APA003_30') + '</button>' +
+                    '<button class="btn btn--success btn--sm" id="apa003-btn-reconcile-auto">' + i18n.getText('APA003_29') + '</button>' +
+                '</div>';
+            document.getElementById('apa003-btn-reconcile-auto').addEventListener('click', function() {
+                MockService.autoMatch(receipt.id, customerId).then(function(results) {
+                    self._showAutoMatchResults(results);
+                });
+            });
+        } else {
+            info.innerHTML =
+                '<div style="margin-bottom:16px;"><div style="font-size:13px;font-weight:600;">' + customer.name + '</div><div style="font-size:12px;color:var(--uk-app-text-muted);">' + i18n.getText('APA003_33') + ': ' + fmtMoney(customer.totalOpenAmount) + '</div></div>' +
+                '<p style="font-size:13px;color:var(--uk-app-text-muted);margin-bottom:16px;">' + i18n.getText('APA003_64') + '</p>' +
+                '<button class="btn btn--primary" id="apa003-btn-create-for-customer">' + i18n.getText('APA003_37') + '</button>';
+            document.getElementById('apa003-btn-create-for-customer').addEventListener('click', function() {
+                self.openReceiptModal(customerId);
+            });
+        }
+
+        // Render open invoices
+        MockService.getOpenItems(customerId).then(function(items) {
+            var invoiceList = document.getElementById('apa003-invoice-list');
+            invoiceList.innerHTML = '';
+            var openItems = items.filter(function(i) { return i.status !== 'CLOSED'; });
+            if (openItems.length === 0) {
+                invoiceList.appendChild(CF.emptyState(i18n.getText('APA003_64')));
+            } else {
+                invoiceList.appendChild(CF.invoiceList(items, self.selectedInvoiceIds, function(invId, checked) {
+                    if (checked) {
+                        if (self.selectedInvoiceIds.indexOf(invId) === -1) self.selectedInvoiceIds.push(invId);
+                    } else {
+                        var idx = self.selectedInvoiceIds.indexOf(invId);
+                        if (idx !== -1) self.selectedInvoiceIds.splice(idx, 1);
+                    }
+                    var btn = document.getElementById('apa003-btn-reconcile-apply');
+                    if (btn) btn.disabled = self.selectedInvoiceIds.length === 0;
+                }));
+            }
+        });
+
+        // Unapplied summary
+        var summary = document.getElementById('apa003-unapplied-summary');
+        summary.innerHTML = '';
+    },
+
+    _showAutoMatchResults: function(results) {
+        var resultsDiv = document.getElementById('apa003-invoice-list');
+        resultsDiv.innerHTML = '';
+        if (results.length === 0) {
+            var noResult = document.createElement('div');
+            noResult.style.cssText = 'padding:16px;text-align:center;color:var(--uk-app-text-muted);font-size:13px;';
+            noResult.textContent = i18n.getText('APA003_64');
+            resultsDiv.appendChild(noResult);
+            return;
+        }
+        var totalMatched = results.reduce(function(s, r) { return s + r.suggestedAmount; }, 0);
+        results.forEach(function(r) {
+            var matchEl = document.createElement('div');
+            matchEl.className = 'match-result';
+            matchEl.innerHTML =
+                '<div><input type="checkbox" class="row-check" id="match-' + r.invoiceId + '" checked></div>' +
+                '<div style="flex:1;">' +
+                    '<div style="font-size:12px;font-weight:500;">' + r.invoiceNumber + ' · ' + i18n.getText('APA003_68') + ' ' + fmtDate(r.dueDate) + '</div>' +
+                    '<div style="font-size:11px;color:var(--uk-app-text-muted);">' + i18n.getText('APA003_' + (r.matchType === 'EXACT' ? '84' : '85')) + ' · ' + r.confidence + '%</div>' +
+                '</div>' +
+                '<div style="font-size:14px;font-weight:600;color:var(--uk-app-success);">' + fmtMoney(r.suggestedAmount) + '</div>';
+            resultsDiv.appendChild(matchEl);
+        });
+
+        // Add apply button
+        var applyDiv = document.getElementById('apa003-apply-actions');
+        applyDiv.innerHTML = '';
+        var applyBtn = CF.btn({ id: 'apa003-btn-apply-matches', label: i18n.getText('APA003_30') + ' (' + fmtMoney(totalMatched) + ')', variant: 'primary', onclick: function() { ScreenApp.applyMatchedInvoices(results); } });
+        applyDiv.appendChild(applyBtn);
+    },
+
+    applyMatchedInvoices: function(results) {
+        var self = this;
+        if (!this.selectedReceiptId) return;
+        var promises = results.map(function(r) {
+            return MockService.applyToInvoice(self.selectedReceiptId, r.invoiceId, r.suggestedAmount, 0);
+        });
+        Promise.all(promises).then(function() {
+            DialogService.showSuccess(i18n.getText('APA003_54'));
+            self.selectedInvoiceIds = [];
+            self._renderReconcileTab();
+            self.selectCustomerForReconcile(self.selectedCustomerId);
+        });
+    },
+
+    openReceiptModal: function(customerId) {
+        this.editingReceiptId = null;
+        this._currentAutoMatchResults = null;
+        document.getElementById('apa003-modal-title').textContent = i18n.getText('APA003_42');
+        this._populateForm(null, customerId);
+        document.getElementById('apa003-modal-auto-match').style.display = 'none';
+        this._openReceiptModal();
+        document.getElementById('apa003-f-customer').focus();
+    },
+
+    viewReceipt: function(receiptId) {
+        this.editingReceiptId = receiptId;
+        var receipt = DomainData.receipts.find(function(r) { return r.id === receiptId; });
+        if (!receipt) return;
+        document.getElementById('apa003-modal-title').textContent = i18n.getText('APA003_43') + ': ' + receipt.receiptNumber;
+        this._populateForm(receipt, receipt.customerId);
+        document.getElementById('apa003-modal-auto-match').style.display = 'none';
+        this._openReceiptModal();
+    },
+
+    _populateForm: function(receipt, preselectedCustomerId) {
+        this.clearFormErrors();
+        var today = new Date();
+        var todayStr = today.toISOString().split('T')[0];
+
+        document.getElementById('apa003-f-customer').value = receipt ? receipt.customerId : (preselectedCustomerId || '');
+        document.getElementById('apa003-f-date').value = receipt ? receipt.receiptDate : todayStr;
+        document.getElementById('apa003-f-date').max = todayStr;
+        document.getElementById('apa003-f-amount').value = receipt ? receipt.totalAmount : '';
+        document.getElementById('apa003-f-method').value = receipt ? receipt.paymentMethod : 'BANK_TRANSFER';
+        document.getElementById('apa003-f-reference').value = receipt ? (receipt.reference || '') : '';
+        document.getElementById('apa003-f-notes').value = receipt ? (receipt.notes || '') : '';
+    },
+
+    _openReceiptModal: function() {
+        var modal = document.getElementById('apa003-modal-receipt');
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    },
+
+    closeReceiptModal: function() {
+        var modal = document.getElementById('apa003-modal-receipt');
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+        this.editingReceiptId = null;
+        this.clearFormErrors();
+    },
+
+    closeConfirmModal: function() {
+        document.getElementById('apa003-modal-confirm').classList.remove('open');
+        document.body.style.overflow = '';
+    },
+
+    validateForm: function() {
+        var errors = [];
+        var customer = document.getElementById('apa003-f-customer').value;
+        var date = document.getElementById('apa003-f-date').value;
+        var amount = parseFloat(document.getElementById('apa003-f-amount').value);
+        var method = document.getElementById('apa003-f-method').value;
+        var today = new Date().toISOString().split('T')[0];
+
+        if (!customer) errors.push({ f: 'customer', m: 'APA003_49' });
+        if (!date) errors.push({ f: 'date', m: 'APA003_50' });
+        if (date && date > today) errors.push({ f: 'date', m: 'APA003_50' });
+        if (!amount || amount <= 0) errors.push({ f: 'amount', m: 'APA003_48' });
+        if (!method) errors.push({ f: 'method', m: 'APA003_49' });
+        return errors;
+    },
+
+    showFormErrors: function(errors) {
+        this.clearFormErrors();
+        var self = this;
+        errors.forEach(function(e) {
+            var errEl = document.getElementById('apa003-err-' + e.f);
+            if (errEl) { errEl.textContent = i18n.getText(e.m); errEl.classList.add('visible'); }
+            var inputEl = document.getElementById('apa003-f-' + e.f);
+            if (inputEl) inputEl.classList.add('error');
+        });
+    },
+
+    clearFormErrors: function() {
+        document.querySelectorAll('.form-error').forEach(function(el) { el.classList.remove('visible'); el.textContent = ''; });
+        document.querySelectorAll('.form-input.error, .form-select.error').forEach(function(el) { el.classList.remove('error'); });
+    },
+
+    saveReceipt: function() {
+        var errors = this.validateForm();
+        if (errors.length > 0) { this.showFormErrors(errors); return; }
+
+        var self = this;
+        var data = {
+            customerId: document.getElementById('apa003-f-customer').value,
+            customerName: document.getElementById('apa003-f-customer').selectedOptions[0].textContent,
+            receiptDate: document.getElementById('apa003-f-date').value,
+            totalAmount: parseFloat(document.getElementById('apa003-f-amount').value),
+            paymentMethod: document.getElementById('apa003-f-method').value,
+            reference: document.getElementById('apa003-f-reference').value,
+            notes: document.getElementById('apa003-f-notes').value
+        };
+
+        if (this.editingReceiptId) {
+            MockService.updateReceipt(this.editingReceiptId, data).then(function() {
+                DialogService.showSuccess(i18n.getText('APA003_52'));
+                self.closeReceiptModal();
+                self.loadData();
+            });
+        } else {
+            MockService.createReceipt(data).then(function(receipt) {
+                DialogService.showSuccess(i18n.getText('APA003_51'));
+                self.closeReceiptModal();
+                self.loadData();
+            });
+        }
+    },
+
+    runAutoMatch: function() {
+        var customer = document.getElementById('apa003-f-customer').value;
+        if (!customer) { this.showFormErrors([{ f: 'customer', m: 'APA003_49' }]); return; }
+        var amount = parseFloat(document.getElementById('apa003-f-amount').value) || 0;
+        var self = this;
+
+        // Simulate: create temp receipt for auto-match calculation
+        var tempReceipt = { unappliedAmount: amount };
+        var items = DomainData.openItems[customer] || [];
+        var remaining = amount;
+        var results = [];
+        items.filter(function(i) { return i.status === 'OPEN'; }).forEach(function(item) {
+            var canApply = Math.min(item.openAmount, remaining);
+            if (canApply > 0) {
+                results.push({
+                    invoiceId: item.id,
+                    invoiceNumber: item.invoiceNumber,
+                    dueDate: item.dueDate,
+                    confidence: canApply === item.openAmount ? 100 : Math.round(canApply / item.openAmount * 100),
+                    matchType: canApply === item.openAmount ? 'EXACT' : 'PARTIAL',
+                    suggestedAmount: canApply,
+                    openAmount: item.openAmount
+                });
+                remaining -= canApply;
+            }
+        });
+
+        this._currentAutoMatchResults = results;
+        var matchSection = document.getElementById('apa003-modal-auto-match');
+        var resultsDiv = document.getElementById('apa003-auto-match-results');
+        matchSection.style.display = '';
+        resultsDiv.innerHTML = '';
+
+        if (results.length === 0) {
+            resultsDiv.innerHTML = '<p style="font-size:13px;color:var(--uk-app-text-muted);">' + i18n.getText('APA003_64') + '</p>';
+            return;
+        }
+
+        var totalMatched = results.reduce(function(s, r) { return s + r.suggestedAmount; }, 0);
+        results.forEach(function(r) {
+            var matchEl = document.createElement('div');
+            matchEl.className = 'match-result';
+            matchEl.style.marginBottom = '8px';
+            matchEl.innerHTML =
+                '<input type="checkbox" class="row-check" data-invoice="' + r.invoiceId + '" checked>' +
+                '<div style="flex:1;">' +
+                    '<div style="font-size:12px;font-weight:500;">' + r.invoiceNumber + ' · ' + i18n.getText('APA003_68') + ' ' + fmtDate(r.dueDate) + '</div>' +
+                    '<div style="font-size:11px;color:var(--uk-app-text-muted);">' + i18n.getText('APA003_' + (r.matchType === 'EXACT' ? '84' : '85')) + ' · ' + r.confidence + '%</div>' +
+                '</div>' +
+                '<div style="font-size:14px;font-weight:600;color:var(--uk-app-success);">' + fmtMoney(r.suggestedAmount) + '</div>';
+            resultsDiv.appendChild(matchEl);
+        });
+
+        var summaryEl = document.createElement('div');
+        summaryEl.style.cssText = 'margin-top:12px;padding:12px;background:var(--uk-app-surface-sunken);border-radius:6px;display:flex;justify-content:space-between;align-items:center;';
+        summaryEl.innerHTML = '<span style="font-size:12px;font-weight:600;color:var(--uk-app-text);">' + i18n.getText('APA003_47') + '</span><span style="font-size:16px;font-weight:700;color:var(--uk-app-success);">' + fmtMoney(totalMatched) + '</span>';
+        resultsDiv.appendChild(summaryEl);
+    },
+
+    confirmDelete: function(receiptId) {
+        this._deleteTargetId = receiptId;
+        var receipt = DomainData.receipts.find(function(r) { return r.id === receiptId; });
+        document.getElementById('apa003-confirm-title').textContent = i18n.getText('APA003_39');
+        document.getElementById('apa003-confirm-message').textContent = i18n.getText('APA003_55') + ' "' + (receipt ? receipt.receiptNumber : '') + '"?';
+        document.getElementById('apa003-modal-confirm').classList.add('open');
+        document.body.style.overflow = 'hidden';
+    },
+
+    performDelete: function() {
+        var self = this;
+        if (!this._deleteTargetId) return;
+        MockService.deleteReceipt(this._deleteTargetId).then(function() {
+            DialogService.showSuccess(i18n.getText('APA003_53'));
+            self.closeConfirmModal();
+            self._deleteTargetId = null;
+            self.loadData();
+        });
+    }
+};
+
+/* ============================================================
+ * INIT
+ * ============================================================ */
+document.addEventListener('DOMContentLoaded', function() {
+    ScreenApp.init();
+});
+</script>
+</body>
+</html>

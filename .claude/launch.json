@@ -12,6 +12,10 @@
       "runtimeExecutable": "_tools\\dev-fe.cmd",
       "runtimeArgs": [],
       "port": 8085
+    },
+    {
+      "name": "APA-003 HTML",
+      "url": "file:///.claude/screens/APA/003/a/apa-003.html"
     }
   ]
 }
