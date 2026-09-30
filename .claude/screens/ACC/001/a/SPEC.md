@@ -53,11 +53,11 @@ hụt thanh khoản** và **đề xuất giải pháp**.
 │ Cumulative cash position over selected period                  │
 ├─────────────────────────────────────────────────────────────────┤
 │ Table: Cash Flow Movements                                     │
-│ └─ Filters: [Category] [Status] [Time range]                  │
-│ ┌─────────────────────────────────────────────────────────────┐│
-│ │ Ngày    │ Loại      │ Danh mục  │ Số tiền  │ Trạng thái   ││
-│ │ 2026-...│ Tiền vào  │ Hoạt động │ 45.0 tỷ  │ Hoàn thành   ││
-│ └─────────────────────────────────────────────────────────────┘│
+│ └─ Filters: [Category] [Status] [Type]                         │
+│ ┌──────────────────────────────────────────────────────────────────────────┐│
+│ │ Ngày│Mã CT│Loại│DM│Số tiền│Ròng│Tích lũy│Trạng thái│Mô tả│              ││
+│ │2026.│NAP-1│Vào │HD│+45.0  │+45 │145.2   │Hoàn thành│Thu   │             ││
+│ └──────────────────────────────────────────────────────────────────────────┘│
 └─────────────────────────────────────────────────────────────────┘
 ```
 
@@ -136,9 +136,12 @@ interface CashFlowResponse {
 | movementsTable  | Bảng giao dịch     | Table         | Table               |                    | CashFlowResponse.statements            | —                       |
 | tableRow        | —                  | Table row     | Table row           |                    | CashFlowStatement                      | UC-ACC-002 (click)      |
 | colDate         | Ngày               | Table column  | Table column        |                    | CashFlowStatement.date                 | —                       |
+| colReference    | Mã chứng từ        | Table column  | Mono code           |                    | CashFlowStatement.reference            | —                       |
 | colType         | Loại               | Table column  | Table column        |                    | CashFlowStatement.type                 | —                       |
 | colCategory     | Danh mục           | Table column  | Table column        |                    | CashFlowStatement.category             | —                       |
 | colAmount       | Số tiền            | Table column  | Table column        |                    | CashFlowStatement.amount               | —                       |
+| colNetAmount    | Số tiền ròng       | Table column  | Table column        |                    | CashFlowStatement.netAmount            | —                       |
+| colCumulative   | Cân đối tích lũy   | Table column  | Table column        |                    | CashFlowStatement.cumulative           | —                       |
 | colStatus       | Trạng thái         | Table column  | Badge/Status        |                    | CashFlowStatement.status               | —                       |
 | colAction       | Hành động          | Table column  | Button              |         ✓          | —                                      | UC-ACC-004 (click)      |
 | pagination      | Phân trang         | Pagination    | Pagination          |         ✓          | CashFlowResponse.pagination            | UC-ACC-001              |
@@ -177,15 +180,17 @@ All text rendered via `i18n.getText('ACC001_N')`. Keys defined in:
 - `i18n/vi.json`
 - `i18n/en.json`
 
-## 12. API Contract
+## 12. API Contract (reflects ALGO-001 to ALGO-005)
 
-| Method | Resource                                | Purpose             | Response            |
-|--------|-----------------------------------------|---------------------|---------------------|
-| GET    | `/api/cashflow/statement`               | Main query ACC-001a | CashFlowResponse    |
-| GET    | `/api/cashflow/category-breakdown`      | ACC-001b tab        | CategoryBreakdown[] |
-| GET    | `/api/cashflow/trend`                   | ACC-001c tab        | CashTrendPoint[]    |
-| POST   | `/api/cashflow/export`                  | ACC-003             | ExportPayload       |
-| PATCH  | `/api/cashflow/movements/{id}/category` | ACC-004             | void                |
+| Method | Resource                      | ALGO        | Purpose                      | Response              |
+|--------|-------------------------------|-------------|------------------------------|-----------------------|
+| GET    | `/api/cashflow/statement`     | ALGO-001   | Main query — list + KPIs      | CashFlowResponse      |
+| GET    | `/api/cashflow/category`      | ALGO-002   | Category breakdown (stacked bar) | CategoryBreakdownVM |
+| GET    | `/api/cashflow/trend`         | ALGO-003   | Trend line chart data        | CashTrendVM           |
+| POST   | `/api/cashflow/export`        | ALGO-004   | Export CSV/XLSX              | ExportPayload         |
+| GET    | `/api/cashflow/drilldown`     | ALGO-005   | Scroll to breach row          | DrillDownResult       |
+
+**Luu y:** ACC-004 (edit category) da loai bo — LOCKED_V2 la read-only scenario.
 
 ## 13. Domain consistency with HOM-001
 
@@ -196,3 +201,86 @@ All text rendered via `i18n.getText('ACC001_N')`. Keys defined in:
 | `CashShortfall.safetyThreshold`     | `CashFlowResponse.safetyThreshold` | 120 tỷ                                 |
 | `CashTrendVO` (portfolio/benchmark) | `trendChart` (cumulative line)     | Q3 2026                                |
 | `CashPositionVO.isSafe` (true)      | —                                  | Actual cash safe, breach is projection |
+
+
+## 14. ALGO Outputs — DTO Definitions
+
+### CashFlowResponse (ALGO-001)
+
+```typescript
+interface CashFlowResponse {
+    accountId: string;
+    period: ReportingPeriod;
+    totalInflow: MonetaryAmount;
+    totalOutflow: MonetaryAmount;
+    netFlow: MonetaryAmount;
+    safetyThreshold: MonetaryAmount;
+    breachDate: string | null;
+    statements: CashFlowStatement[];
+    pagination: { current, pageSize, total, totalPages };
+}
+
+interface CashFlowStatement {
+    id: string; date: string; type: MovementType;
+    category: FlowCategory; amount: MonetaryAmount;
+    netAmount: MonetaryAmount; status: MovementStatus;
+    cumulative: MonetaryAmount; isBreachDate: boolean;
+    reference: string; description: string;
+}
+```
+
+### CategoryBreakdownVM (ALGO-002)
+
+```typescript
+interface CategoryBreakdownVM {
+    categories: CategoryItem[];
+    totalInflow: MonetaryAmount; totalOutflow: MonetaryAmount;
+}
+
+interface CategoryItem {
+    category: FlowCategory; label: string;
+    totalAmount: MonetaryAmount; inflowAmount: MonetaryAmount;
+    outflowAmount: MonetaryAmount; percentageOfTotal: number;
+    transactionCount: number;
+}
+```
+
+### CashTrendVM (ALGO-003)
+
+```typescript
+interface CashTrendVM {
+    period: ReportingPeriod; safetyThreshold: MonetaryAmount;
+    breachDate: string | null; points: TrendPoint[]; summary: {...};
+}
+
+interface TrendPoint {
+    date: string; inflow: MonetaryAmount; outflow: MonetaryAmount;
+    cumulative: MonetaryAmount; threshold: MonetaryAmount;
+    isBreachDate: boolean; breachDepth: MonetaryAmount | null;
+}
+```
+
+### DrillDownResult (ALGO-005)
+
+```typescript
+interface DrillDownResult {
+    targetPage: number; targetRowIndex: number;
+    breachDate: string; preBreachCount: number; scrollOffset: number;
+}
+```
+
+## 15. ALGO → Screen Item Mapping
+
+| ALGO | Screen Item | DTO Output |
+|---|---|---|
+| ALGO-001 | totalInflow KPI | CashFlowResponse.totalInflow |
+| ALGO-001 | totalOutflow KPI | CashFlowResponse.totalOutflow |
+| ALGO-001 | netFlow KPI | CashFlowResponse.netFlow |
+| ALGO-001 | safetyThreshold KPI | CashFlowResponse.safetyThreshold |
+| ALGO-001 | netFlowIndicator | CashFlowResponse.breachDate |
+| ALGO-001 | movementsTable | CashFlowResponse.statements[] |
+| ALGO-001 | breachHighlight | CashFlowStatement[].isBreachDate |
+| ALGO-002 | categoryTab chart | CategoryBreakdownVM.categories[] |
+| ALGO-003 | trendTab chart | CashTrendVM.points[] |
+| ALGO-004 | exportBtn | ExportPayload (download) |
+| ALGO-005 | drill-down entry | DrillDownResult (auto-scroll to breach) |

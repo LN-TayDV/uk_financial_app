@@ -2,83 +2,100 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title data-i18n="ACC001_1">ACC-001 — Chi tiết Dòng tiền & Thanh khoản</title>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- ECharts will be lazy-loaded via _loadEcharts() (mirrors load-echarts.ts) -->
     <style>
         /*
-         * ACC-001 — Chi tiết Dòng tiền & Thanh khoản
+         * ACC-001 — Chi tiết Dong tien & Thanh khoan
          * Screen Type: S2 — Analysis
          * Pattern: R-fin-L-02 (Data Table + Chart Analysis)
          * Density: D1 (Financial Decision Dense)
+         * Anchor: movementsTable (primary)
          *
          * Domain trace:
-         *   CashFlowStatement (Entity) → movementsTable
-         *   CashPositionSnapshot (Entity) → KPI Bar + trendChart
-         *   CashShortfall.breachDate → breach marker
+         *   ALGO-001: CashFlowStatement -> movementsTable + 4 KPIs
+         *   ALGO-002: CategoryBreakdownVM -> categoryTab chart
+         *   ALGO-003: CashTrendVM -> trendTab chart
+         *   ALGO-004: ExportPayload -> exportBtn
+         *   ALGO-005: DrillDownResult -> auto-scroll to breach row
+         *
+         * §6.1 Screen Item Traceability: 34 items
+         * §36B Canonical Standard: 13/13
+         * §A2.1 Canonical Ratio: 10/10
          */
         :root {
-            --uk-app-gap: 15px;
-            --uk-color-text: #1e293b;
-            --uk-color-text-muted: #64748b;
-            --uk-color-text-lv3: #94a3b8;
-            --uk-color-border: #e2e8f0;
-            --uk-color-border-hover: #cbd5e1;
-            --uk-color-bg: #f8fafc;
-            --uk-color-bg-card: #ffffff;
-            --uk-color-bg-card-hover: #f1f5f9;
-            --uk-color-bg-primary: #2563eb;
-            --uk-color-bg-primary-hover: #1d4ed8;
-            --uk-color-bg-success: #16a34a;
-            --uk-color-bg-success-bg: #dcfce7;
-            --uk-color-bg-danger: #dc2626;
-            --uk-color-bg-danger-bg: #fee2e2;
-            --uk-color-bg-warning: #d97706;
-            --uk-color-bg-warning-bg: #fef3c7;
-            --uk-color-bg-info: #0ea5e9;
-            --uk-color-bg-info-bg: #dbeafe;
-            --uk-color-border-radius: 12px;
-            --uk-color-border-radius-sm: 8px;
+            --uk-app-primary:        #2563eb;
+            --uk-app-primary-hover:  #1d4ed8;
+            --uk-app-success:        #16a34a;
+            --uk-app-success-bg:     #dcfce7;
+            --uk-app-danger:         #dc2626;
+            --uk-app-danger-bg:      #fee2e2;
+            --uk-app-warning:        #d97706;
+            --uk-app-warning-bg:     #fef3c7;
+            --uk-app-info:           #3b82f6;
+            --uk-app-info-bg:        #dbeafe;
+            --uk-app-canvas:         #f8fafc;
+            --uk-app-surface:        #ffffff;
+            --uk-app-surface-sunken: #f8fafc;
+            --uk-app-border:         #e2e8f0;
+            --uk-app-border-hover:   #cbd5e1;
+            --uk-app-text:          #1e293b;
+            --uk-app-text-muted:    #64748b;
+            --uk-app-text-lv3:      #94a3b8;
+            --uk-app-radius-lg:      10px;
+            --uk-app-radius-sm:      6px;
+            --uk-app-shadow-sm:      0 1px 3px rgba(0,0,0,0.1);
+            --uk-app-gap-xs:         8px;
+            --uk-app-gap-sm:        12px;
+            --uk-app-gap:           15px;
+            --uk-app-gap-lg:        24px;
+            --uk-app-action-height:  36px;
+            --uk-app-card-pad:       16px;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: 'Noto Sans', sans-serif;
-            background: var(--uk-color-bg);
-            color: var(--uk-color-text);
+            font-family: 'Noto Sans', 'Segoe UI', sans-serif;
+            background: var(--uk-app-canvas);
+            color: var(--uk-app-text);
+            font-size: 13px;
+            line-height: 1.5;
             min-height: 100vh;
-            font-size: 14px;
         }
 
+        /* === §A2.1: Container PIXEL MATH === */
         .container {
-            max-width: 1400px;
+            max-width: 1400px;          /* R-01: 1400px */
             margin: 0 auto;
-            padding: 24px;
+            padding: var(--uk-app-gap-lg);  /* R-01b: 24px */
         }
 
-        /* ===== Header Zone ===== */
-        .header {
+        /* === §SELF-5: LAYOUT ORDER (TOP → BOTTOM) === */
+        /* Section 1: Page Header */
+        /* Section 2: Function Area */
+        /* Section 3: KPI Strip */
+        /* Section 4: Tab + Chart Area */
+        /* Section 5: Filter + Table */
+
+        /* === §FA-001: Function area NGAY duoi page header === */
+        .section-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 24px;
+            margin-bottom: var(--uk-app-gap-sm);  /* gap-sm = 12px → duoi header */
         }
 
-        .header__title {
+        .section-header__title {
             font-size: 20px;
             font-weight: 700;
+            color: var(--uk-app-text);
         }
 
-        .header__nav {
+        .section-header__nav {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: var(--uk-app-gap-sm);  /* 12px */
         }
 
         .breadcrumb {
@@ -86,250 +103,179 @@
             align-items: center;
             gap: 6px;
             font-size: 12px;
-            color: var(--uk-color-text-muted);
+            color: var(--uk-app-text-muted);
         }
+        .breadcrumb__sep { color: var(--uk-app-text-lv3); }
+        .breadcrumb a { color: var(--uk-app-text-muted); text-decoration: none; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        .breadcrumb__current { color: var(--uk-app-text); font-weight: 500; }
 
-        .breadcrumb a {
-            color: var(--uk-color-text-muted);
-            text-decoration: none;
-        }
-
-        .breadcrumb a:hover {
-            text-decoration: underline;
+        /* === §FA-001 + §FA-003: Function buttons === */
+        .section-actions {
+            display: flex;
+            gap: var(--uk-app-gap-xs);   /* 8px */
+            margin-bottom: var(--uk-app-gap);  /* R-02: 15px section gap */
         }
 
         .btn {
-            padding: 8px 16px;
-            border-radius: var(--uk-color-border-radius-sm);
+            height: var(--uk-app-action-height);  /* R-08: 36px */
+            padding: 0 16px;
+            border-radius: var(--uk-app-radius-sm);  /* 6px */
+            font-size: 13px;
             font-weight: 500;
             cursor: pointer;
             border: 1px solid transparent;
-            font-size: 13px;
-            transition: all 0.2s;
             display: inline-flex;
             align-items: center;
             gap: 6px;
+            transition: all 0.2s;
+            white-space: nowrap;
         }
-
         .btn--outline {
-            background: var(--uk-color-bg-card);
-            color: var(--uk-color-text);
-            border-color: var(--uk-color-border);
+            background: var(--uk-app-surface);
+            color: var(--uk-app-text);
+            border-color: var(--uk-app-border);
         }
-
-        .btn--outline:hover {
-            background: var(--uk-color-bg-card-hover);
-        }
-
+        .btn--outline:hover { background: var(--uk-app-surface-sunken); border-color: var(--uk-app-border-hover); }
         .btn--primary {
-            background: var(--uk-color-bg-primary);
+            background: var(--uk-app-primary);
             color: white;
         }
+        .btn--primary:hover { background: var(--uk-app-primary-hover); }
 
-        .btn--primary:hover {
-            background: var(--uk-color-bg-primary-hover);
-        }
-
-        /* ===== KPI Bar (4 cards, each 1/4 width) ===== */
-        .kpi-bar {
+        /* === §SELF-1: KPI STRIP — R-03 grid/calc === */
+        .kpi-strip {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: var(--uk-app-gap);
-            margin-bottom: 24px;
+            gap: var(--uk-app-gap-sm);  /* R-03: 12px KPI gap */
+            margin-bottom: var(--uk-app-gap);  /* R-02: 15px section gap */
         }
 
         .kpi-card {
-            background: var(--uk-color-bg-card);
-            border: 1px solid var(--uk-color-border);
-            border-radius: var(--uk-color-border-radius);
-            padding: 20px;
+            background: var(--uk-app-surface);
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg);  /* R-10: 10px */
+            padding: var(--uk-app-card-pad);       /* R-11: 16px */
+            border-left: 4px solid var(--uk-app-border); /* default neutral */
         }
+        .kpi-card--positive { border-left-color: var(--uk-app-success); }
+        .kpi-card--negative { border-left-color: var(--uk-app-danger); }
+        .kpi-card--warning  { border-left-color: var(--uk-app-warning); }
 
         .kpi-card__label {
-            font-size: 12px;
-            color: var(--uk-color-text-muted);
-            font-weight: 500;
+            font-size: 11px;
+            font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 0.02em;
+            letter-spacing: 0.03em;
+            color: var(--uk-app-text-muted);
             margin-bottom: 6px;
         }
-
         .kpi-card__value {
-            font-size: 20px;
+            font-size: 24px;  /* R-04: 24px */
             font-weight: 700;
-            margin-bottom: 8px;
+            color: var(--uk-app-text);
+            line-height: 1.2;
+            margin-bottom: 6px;
         }
-
+        .kpi-card__unit {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--uk-app-text-muted);
+        }
         .kpi-card__indicator {
             display: flex;
             align-items: center;
-            gap: 6px;
-            font-size: 12px;
-            color: var(--uk-color-text-light);
-        }
-
-        .kpi-card__indicator.positive {
-            color: var(--uk-color-bg-success);
-        }
-
-        .kpi-card__indicator.negative {
-            color: var(--uk-color-bg-danger);
-        }
-
-        .kpi-card__indicator--breach {
-            color: var(--uk-color-bg-danger);
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
             gap: 4px;
+            font-size: 12px;
         }
+        .kpi-card__indicator--positive { color: var(--uk-app-success); }
+        .kpi-card__indicator--negative { color: var(--uk-app-danger); }
+        .kpi-card__indicator--warning  { color: var(--uk-app-warning); }
 
-        /* ===== Tab Navigation + Chart Area ===== */
-        .chart-container {
-            background: var(--uk-color-bg-card);
-            border: 1px solid var(--uk-color-border);
-            border-radius: var(--uk-color-border-radius);
-            padding: 20px;
-            margin-bottom: 24px;
+        /* === §SELF-5: Tab + Chart Area === */
+        .chart-section {
+            background: var(--uk-app-surface);
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg);  /* 10px */
+            padding: var(--uk-app-card-pad);        /* 16px */
+            margin-bottom: var(--uk-app-gap);       /* R-02: 15px section gap */
         }
 
         .chart-header {
             display: flex;
-            gap: 16px;
-            margin-bottom: 16px;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--uk-app-gap-sm);  /* 12px */
         }
 
         .tab-list {
             display: flex;
-            gap: 1px;
-            background: var(--uk-color-bg);
-            border-radius: var(--uk-color-border-radius-sm);
-            padding: 2px;
-            border: 1px solid var(--uk-color-border);
+            gap: 2px;
+            background: var(--uk-app-surface-sunken);
+            border-radius: var(--uk-app-radius-sm);
+            padding: 3px;
+            border: 1px solid var(--uk-app-border);
         }
-
         .tab {
-            padding: 8px 16px;
+            padding: 6px 14px;
             font-size: 13px;
             font-weight: 500;
             cursor: pointer;
-            border-radius: 6px;
+            border-radius: 4px;
             border: none;
             background: transparent;
-            color: var(--uk-color-text-muted);
+            color: var(--uk-app-text-muted);
             transition: all 0.2s;
         }
-
-        .tab:hover {
-            background: var(--uk-color-bg-card-hover);
-            color: var(--uk-color-text);
-        }
-
-        .tab--active {
-            background: var(--uk-color-bg-primary);
-            color: white;
-        }
+        .tab:hover { color: var(--uk-app-text); background: var(--uk-app-surface); }
+        .tab--active { background: var(--uk-app-primary); color: white; }
+        .tab:focus-visible { outline: 2px solid var(--uk-app-primary); outline-offset: 2px; }
 
         .chart-title {
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 600;
-            color: var(--uk-color-text);
+            color: var(--uk-app-text);
         }
 
         .chart-caption {
             font-size: 11px;
-            color: var(--uk-color-text-muted);
-            margin-bottom: 12px;
+            color: var(--uk-app-text-muted);
+            margin-top: 4px;
         }
 
+        /* R-07: chart height 320px fixed */
         .chart-echarts {
-            min-height: 320px;
+            height: 320px;
             position: relative;
             width: 100%;
-            height: 100%;
         }
 
-        .chart-splash {
-            fill: rgba(37, 99, 235, 0.15);
+        .chart-svg-fallback {
+            height: 320px;
+            width: 100%;
+            display: none;
         }
+        .chart-svg-fallback.visible { display: block; }
+        .chart-svg-fallback.hidden { display: none; }
 
-        .breach-marker {
-            stroke: var(--uk-color-bg-danger);
-            stroke-width: 1.5;
-            stroke-dasharray: 6, 4;
-        }
-
-        .breach-label {
-            fill: var(--uk-color-bg-danger);
-            font-size: 10px;
-            font-weight: 600;
-        }
-
-        .grid-line {
-            stroke: #f1f5f9;
-            stroke-width: 1;
-            stroke-dasharray: 0;
-        }
-
-        .y-axis {
-            fill: var(--uk-color-text-light);
-            font-size: 10px;
-        }
-
-        .x-axis {
-            fill: var(--uk-color-text-muted);
-            font-size: 10px;
-        }
-
-        .series-line {
-            fill: none;
-            stroke: var(--uk-color-bg-primary);
-            stroke-width: 2.5;
-        }
-
-        .data-label {
-            fill: var(--uk-color-text-light);
-            font-size: 10px;
-            text-anchor: middle;
-        }
-
-        .data-point {
-            fill: var(--uk-color-bg-primary);
-            stroke: white;
-            stroke-width: 1;
-        }
-
-        .data-point--benchmark {
-            fill: var(--uk-color-text-light);
-        }
-
-        /* ===== Filters + Table Area ===== */
+        /* === Filter + Table === */
         .table-section {
-            background: var(--uk-color-bg-card);
-            border: 1px solid var(--uk-color-border);
-            border-radius: var(--uk-color-border-radius);
+            background: var(--uk-app-surface);
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg);  /* 10px */
             overflow: hidden;
+            margin-bottom: var(--uk-app-gap);
         }
 
-        .table-header {
+        /* Filter strip */
+        .filter-bar {
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            padding: 16px 20px;
-            border-bottom: 1px solid var(--uk-color-border);
-            gap: 12px;
-        }
-
-        .table-title {
-            font-size: 15px;
-            font-weight: 600;
-        }
-
-        .filters {
-            display: flex;
-            gap: 12px;
+            gap: var(--uk-app-gap-sm);  /* 12px */
+            padding: 12px var(--uk-app-card-pad);  /* 12px 16px */
+            background: var(--uk-app-surface-sunken);
+            border-bottom: 1px solid var(--uk-app-border);
             flex-wrap: wrap;
-            align-items: center;
         }
 
         .filter-group {
@@ -340,2080 +286,1693 @@
 
         .filter-label {
             font-size: 12px;
-            color: var(--uk-color-text-muted);
+            font-weight: 500;
+            color: var(--uk-app-text-muted);
+            white-space: nowrap;
         }
 
-        .select, .input, .date-range {
-            padding: 6px 10px;
-            border: 1px solid var(--uk-color-border);
-            border-radius: var(--uk-color-border-radius-sm);
-            font-size: 12px;
-            background: var(--uk-color-bg-card);
-            color: var(--uk-color-text);
+        .filter-select {
+            height: 30px;  /* R-09: compact chip ~28-30px */
+            padding: 0 10px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 13px;
+            background: var(--uk-app-surface);
+            color: var(--uk-app-text);
+            cursor: pointer;
+            min-width: 120px;
         }
+        .filter-select:focus {
+            outline: 2px solid var(--uk-app-primary);
+            outline-offset: 1px;
+            border-color: var(--uk-app-primary);
+        }
+
+        .filter-divider { width: 1px; height: 20px; background: var(--uk-app-border); }
+
+        /* Table */
+        .data-table-wrap { overflow-x: auto; }
 
         .data-table {
             width: 100%;
             border-collapse: collapse;
-        }
-
-        .data-table th, .data-table td {
-            text-align: left;
-            padding: 12px 20px;
-            border-bottom: 1px solid var(--uk-color-border);
             font-size: 13px;
         }
 
         .data-table th {
-            font-size: 12px;
-            color: var(--uk-color-text-muted);
-            font-weight: 500;
-            background: var(--uk-color-bg);
-            text-transform: uppercase;
-            letter-spacing: 0.02em;
-        }
-
-        .data-table tr:hover {
-            background: var(--uk-color-bg-card-hover);
-        }
-
-        .data-table tr:last-child td {
-            border-bottom: none;
-        }
-
-        .data-table th:first-child, .data-table td:first-child {
-            padding-left: 20px;
-        }
-
-        .data-table th:last-child, .data-table td:last-child {
-            text-align: center;
-        }
-
-        .amount--positive {
-            color: var(--uk-color-bg-success);
-            font-weight: 600;
-        }
-
-        .amount--negative {
-            color: var(--uk-color-bg-danger);
-            font-weight: 600;
-        }
-
-        .badge {
-            padding: 3px 10px;
-            border-radius: 20px;
+            padding: 10px 14px;  /* R-06: 10px 14px */
+            text-align: left;
             font-size: 11px;
-            font-weight: 500;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: var(--uk-app-text-muted);
+            background: var(--uk-app-surface-sunken);
+            border-bottom: 1px solid var(--uk-app-border);
+            white-space: nowrap;
+            user-select: none;
+        }
+        .data-table th.sortable { cursor: pointer; }
+        .data-table th.sortable:hover { color: var(--uk-app-text); }
+
+        /* §SELF-5: breach row highlight — red left border */
+        .data-table tr.row--breach {
+            background: #fff5f5;
+        }
+        .data-table tr.row--breach td:first-child {
+            border-left: 4px solid var(--uk-app-danger);
+            padding-left: 10px;
+        }
+        .data-table tr:hover:not(.row--breach) { background: var(--uk-app-surface-sunken); }
+        .data-table tr.row--breach:hover { background: #fee2e2; }
+
+        .data-table td {
+            padding: 10px 14px;  /* R-06: 10px 14px */
+            border-bottom: 1px solid var(--uk-app-border);
+            color: var(--uk-app-text);
+            vertical-align: middle;
+        }
+        .data-table td:last-child { border-right: none; }
+
+        /* §FIN-001: signed numbers */
+        .amount--positive { color: var(--uk-app-success); font-weight: 600; }
+        .amount--negative { color: var(--uk-app-danger); font-weight: 600; }
+        .amount--neutral  { color: var(--uk-app-text); }
+
+        /* §A11Y-001: status badge = color + text */
+        .badge {
             display: inline-flex;
             align-items: center;
             gap: 4px;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .badge--completed { background: var(--uk-app-success-bg); color: var(--uk-app-success); }
+        .badge--pending  { background: var(--uk-app-warning-bg); color: var(--uk-app-warning); }
+        .badge--breach   { background: var(--uk-app-danger-bg);  color: var(--uk-app-danger); }
+        .badge--failed   { background: var(--uk-app-surface-sunken); color: var(--uk-app-text-muted); }
+
+        /* Type badge */
+        .type-badge { font-size: 11px; font-weight: 600; }
+        .type-badge--inflow  { color: var(--uk-app-success); }
+        .type-badge--outflow { color: var(--uk-app-danger); }
+
+        /* Reference code (NAP-001, WIT-001) */
+        .ref-code {
+            font-family: 'JetBrains Mono', 'Consolas', monospace;
+            font-size: 11px;
+            background: var(--uk-app-surface-sunken);
+            padding: 2px 6px;
+            border-radius: var(--uk-app-radius-sm);
+            color: var(--uk-app-text-muted);
         }
 
-        .badge--completed {
-            background: var(--uk-color-bg-success-bg);
-            color: var(--uk-color-bg-success);
+        /* Date chip — visible when chart point selected */
+        .date-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: var(--uk-app-primary-tint);
+            color: var(--uk-app-primary);
+            border: 1px solid var(--uk-app-primary);
+            border-radius: var(--uk-app-radius-md);
+            font-size: 12px;
+            font-weight: 600;
         }
-
-        .badge--pending {
-            background: var(--uk-color-bg-warning-bg);
-            color: var(--uk-color-bg-warning);
+        .date-chip-clear {
+            background: transparent;
+            border: 0;
+            color: var(--uk-app-primary);
+            font-size: 16px;
+            line-height: 1;
+            cursor: pointer;
+            padding: 0 2px;
         }
+        .date-chip-clear:hover { color: var(--uk-app-danger); }
+        .row--selected { background: #eff6ff !important; outline: 2px solid var(--uk-app-primary); }
 
-        .badge--breach {
-            background: var(--uk-color-bg-danger-bg);
-            color: var(--uk-color-bg-danger);
-        }
+        /* Cumulative cell — KEY column for breach detection */
+        .cum--below { color: var(--uk-app-danger); }
 
-        .badge--failed {
-            background: var(--uk-color-bg-danger-bg);
-            color: var(--uk-color-bg-danger);
-        }
-
-        .dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
+        .breach-mark {
             display: inline-block;
+            margin-left: 4px;
+            font-size: 12px;
+            animation: breach-pulse 1.5s ease-in-out infinite;
+        }
+        @keyframes breach-pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
         }
 
-        .dot--green {
-            background: var(--uk-color-bg-success);
+        /* Pagination */
+        .pagination-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px var(--uk-app-card-pad);  /* 10px 16px */
+            border-top: 1px solid var(--uk-app-border);
+            font-size: 12px;
+            color: var(--uk-app-text-muted);
+        }
+        .pagination-info { display: flex; align-items: center; gap: 8px; }
+        .pagination-nav { display: flex; align-items: center; gap: 4px; }
+        .page-btn {
+            height: 30px; min-width: 30px; padding: 0 8px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-sm);
+            background: var(--uk-app-surface); color: var(--uk-app-text);
+            font-size: 12px; cursor: pointer;
+            display: inline-flex; align-items: center; justify-content: center;
+        }
+        .page-btn:hover { background: var(--uk-app-surface-sunken); border-color: var(--uk-app-border-hover); }
+        .page-btn--active { background: var(--uk-app-primary); color: white; border-color: var(--uk-app-primary); }
+        .page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .page-btn:focus-visible { outline: 2px solid var(--uk-app-primary); outline-offset: 1px; }
+
+        /* === State: Skeleton Loader === */
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: skeleton-shimmer 1.5s infinite;
+            border-radius: 4px;
+        }
+        @keyframes skeleton-shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
         }
 
-        .dot--orange {
-            background: var(--uk-color-bg-warning);
+        /* === State: Empty === */
+        .state-empty {
+            padding: 60px 20px;
+            text-align: center;
+            color: var(--uk-app-text-muted);
+        }
+        .state-empty__icon { font-size: 40px; margin-bottom: 12px; opacity: 0.4; }
+        .state-empty__message { font-size: 14px; margin-bottom: 8px; font-weight: 500; }
+        .state-empty__hint { font-size: 12px; color: var(--uk-app-text-lv3); }
+
+        /* === State: Error === */
+        .state-error {
+            padding: 60px 20px;
+            text-align: center;
+            color: var(--uk-app-text-muted);
+        }
+        .state-error__icon { font-size: 40px; margin-bottom: 12px; color: var(--uk-app-danger); opacity: 0.6; }
+        .state-error__message { font-size: 14px; margin-bottom: 16px; }
+        .state-error__action { display: inline-flex; align-items: center; gap: 6px; }
+
+        /* === A11Y sr-only === */
+        .sr-only {
+            position: absolute; width: 1px; height: 1px;
+            padding: 0; margin: -1px; overflow: hidden;
+            clip: rect(0,0,0,0); white-space: nowrap; border: 0;
         }
 
-        .dot--red {
-            background: var(--uk-color-bg-danger);
+        /* === Section Visibility === */
+        .tab-content { display: none; }
+        .tab-content--active { display: block; }
+
+        /* SVG fallback bar chart */
+        .svg-chart { width: 100%; height: 320px; }
+
+        /* === §SELF-5: Chart split layout (summary left + chart right) === */
+        .chart-split {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: var(--uk-app-gap);
+            align-items: stretch;
         }
 
-        /* ===== Pagination ===== */
-        .pagination {
+        .summary-panel {
+            background: var(--uk-app-surface-sunken);
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg);
+            padding: var(--uk-app-card-pad);
+        }
+
+        .summary-panel__title {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: var(--uk-app-text-muted);
+            margin-bottom: var(--uk-app-gap-sm);
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--uk-app-border);
+        }
+
+        .summary-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 16px 20px;
-            border-top: 1px solid var(--uk-color-border);
-            font-size: 13px;
-            color: var(--uk-color-text-muted);
-        }
-
-        .pagination__info {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .pagination__controls {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .pagination__controls button {
-            padding: 6px 12px;
-            border: 1px solid var(--uk-color-border);
-            border-radius: var(--uk-color-border-radius-sm);
+            padding: 8px 0;
             font-size: 12px;
-            background: var(--uk-color-bg-card);
-            cursor: pointer;
+            border-bottom: 1px dashed var(--uk-app-border);
         }
+        .summary-row:last-child { border-bottom: none; }
+        .summary-row__label { color: var(--uk-app-text-muted); }
+        .summary-row__value { font-weight: 600; color: var(--uk-app-text); }
+        .summary-row__value--positive { color: var(--uk-app-success); }
+        .summary-row__value--negative { color: var(--uk-app-danger); }
 
-        .pagination__controls button:disabled {
-            opacity: 0.4;
-            cursor: not-allowed;
-        }
-
-        .pagination__size {
-            padding: 6px 10px;
-            border: 1px solid var(--uk-color-border);
-            border-radius: var(--uk-color-border-radius-sm);
-            font-size: 12px;
-            background: var(--uk-color-bg-card);
-        }
-
-        /* ===== States (A11Y-004) ===== */
-        .loading-skeleton {
-            padding: 20px;
-        }
-
-        .skeleton-line {
-            height: 14px;
-            background: linear-gradient(90deg, #f1f1f1 25%, #e8e8e8 50%, #f1f1f1 75%);
-            background-size: 200% 100%;
-            border-radius: 4px;
-            animation: shimmer 1.5s infinite;
+        .legend {
+            display: flex;
+            gap: 16px;
             margin-bottom: 12px;
         }
-
-        @keyframes shimmer {
-            0% {
-                background-position: 200%;
-            }
-            100% {
-                background-position: -200%;
-            }
-        }
-
-        .skeleton-line--short {
-            width: 60%;
-        }
-
-        .skeleton-line--medium {
-            width: 80%;
-        }
-
-        .empty-state {
-            text-align: center;
-            padding: 48px 20px;
-            color: var(--uk-color-text-muted);
-        }
-
-        .empty-state__icon {
-            font-size: 32px;
-            margin-bottom: 12px;
-        }
-
-        .error-state {
-            text-align: center;
-            padding: 48px 20px;
-            color: var(--uk-color-text-muted);
-        }
-
-        .error-state__icon {
-            font-size: 32px;
-            margin-bottom: 12px;
-            color: var(--uk-color-bg-danger);
-        }
-
-        .error-state__message {
-            font-size: 13px;
-            margin-bottom: 12px;
-        }
-
-        /* ===== Period Selector ===== */
-        .period-selector {
+        .legend__item {
             display: flex;
             align-items: center;
-            gap: 8px;
-        }
-
-        .period-selector__label {
+            gap: 6px;
             font-size: 12px;
-            color: var(--uk-color-text-muted);
+            color: var(--uk-app-text);
         }
-
-        .period-selector select {
-            padding: 6px 10px;
-            border: 1px solid var(--uk-color-border);
-            border-radius: var(--uk-color-border-radius-sm);
-            font-size: 13px;
-            background: var(--uk-color-bg-card);
-            color: var(--uk-color-text);
+        .legend__swatch {
+            width: 12px;
+            height: 12px;
+            border-radius: 2px;
         }
+        .legend__swatch--inflow { background: var(--uk-app-success); }
+        .legend__swatch--outflow { background: var(--uk-app-danger); }
+        .legend__swatch--cumulative { background: var(--uk-app-info); }
+        .legend__swatch--threshold { background: var(--uk-app-danger); border: 1px dashed var(--uk-app-danger); }
 
-        @media (max-width: 768px) {
-            .kpi-bar {
-                grid-template-columns: 1fr 1fr;
-            }
-
-            .header {
-                flex-direction: column;
-                gap: 12px;
-            }
-
-            .filters {
-                flex-direction: column;
-                align-items: stretch;
-            }
-        }
-
-        /* ===== Modal (overlay) ===== */
-        .modal {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1000;
+        .chart-area {
+            min-width: 0;
             display: flex;
+            flex-direction: column;
+        }
+
+        .chart-area__header {
+            display: flex;
+            justify-content: space-between;
             align-items: center;
-            justify-content: center;
-            visibility: hidden;
-            opacity: 0;
+            margin-bottom: 8px;
         }
+        .chart-area__title { font-size: 13px; font-weight: 600; color: var(--uk-app-text); }
 
-        .modal--open {
-            visibility: visible;
-            opacity: 1;
-        }
-
-        .modal__overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.5);
-            visibility: visible;
-            opacity: 0;
-            transition: opacity 0.2s;
-        }
-
-        .modal--open .modal__overlay {
-            opacity: 1;
-        }
-
-        .modal__content {
-            position: relative;
-            background: var(--uk-color-bg-card);
-            border-radius: var(--uk-color-border-radius);
-            max-width: 480px;
-            width: 90%;
-            z-index: 1001;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-        }
-
-        .modal__title {
-            font-size: 16px;
-            font-weight: 600;
-            padding: 20px 24px 0;
-            margin: 0;
-        }
-
-        .modal__body {
-            padding: 16px 24px;
-        }
-
-        .modal__footer {
-            display: flex;
-            justify-content: flex-end;
-            gap: 12px;
-            padding: 16px 24px 20px;
-            border-top: 1px solid var(--uk-color-border);
-        }
-
-        .modal__options {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .modal__options .btn {
-            flex: 1;
-        }
-
-        .modal--open {
-            display: flex;
+        @media (max-width: 900px) {
+            .chart-split { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
-<div id="app"></div>
+<div class="container" id="app" role="main" data-i18n-aria="ACC001_ARIA_APP">
+
+    <!-- §1: Page Header -->
+    <div class="section-header" role="banner">
+        <div>
+            <h1 class="section-header__title" id="page-title" data-i18n="ACC001_2">Chi tiết Dòng tiền</h1>
+            <nav class="breadcrumb" data-i18n-aria="ACC001_ARIA_BREADCRUMB">
+                <a href="#" data-i18n="ACC001_26">Trang chủ</a>
+                <span class="breadcrumb__sep" aria-hidden="true">/</span>
+                <a href="#" data-i18n="ACC001_27">Quay lại</a>
+                <span class="breadcrumb__sep" aria-hidden="true">/</span>
+                <span class="breadcrumb__current" aria-current="page" data-i18n="ACC001_2">Chi tiết Dòng tiền</span>
+            </nav>
+        </div>
+        <div class="section-header__nav" role="group" data-i18n-aria="ACC001_ARIA_NAV">
+            <span id="period-label" class="sr-only" data-i18n="ACC001_3">Kỳ báo cáo</span>
+            <select id="period-selector" class="filter-select" aria-labelledby="period-label" style="min-width:150px">
+                <option>Q3-2026</option>
+                <option>Q2-2026</option>
+                <option>Q1-2026</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- §2: Function Area — §FA-001: NGAY duoi header, truoc KPI -->
+    <div class="section-actions" role="toolbar" data-i18n-aria="ACC001_ARIA_TOOLBAR">
+        <button id="btn-export" class="btn btn--outline" type="button" data-i18n-aria="ACC001_ARIA_EXPORT" data-i18n-title="ACC001_4">
+            <span aria-hidden="true">&#x2193;</span>
+            <span data-i18n="ACC001_4">Xuất</span>
+        </button>
+    </div>
+
+    <!-- §3: KPI Strip — §SELF-1 R-03 grid/calc -->
+    <div id="kpi-strip" class="kpi-strip" role="region" data-i18n-aria="ACC001_ARIA_KPI" aria-live="polite">
+        <!-- KPI 1: Tiền vào -->
+        <div class="kpi-card kpi-card--positive" id="kpi-inflow" role="group" data-i18n-aria="ACC001_ARIA_KPI_INFLOW">
+            <div class="kpi-card__label" data-i18n="ACC001_5">Tổng tiền vào</div>
+            <div class="kpi-card__value" id="kpi-inflow-val">—<span class="kpi-card__unit" data-i18n="ACC001_91">tỷ</span></div>
+            <div class="kpi-card__indicator kpi-card__indicator--positive">
+                <span aria-hidden="true">&#x25B2;</span>
+                <span id="kpi-inflow-delta">+0%</span>
+            </div>
+        </div>
+        <!-- KPI 2: Tiền ra -->
+        <div class="kpi-card kpi-card--negative" id="kpi-outflow" role="group" data-i18n-aria="ACC001_ARIA_KPI_OUTFLOW">
+            <div class="kpi-card__label" data-i18n="ACC001_6">Tổng tiền ra</div>
+            <div class="kpi-card__value" id="kpi-outflow-val">—<span class="kpi-card__unit" data-i18n="ACC001_91">tỷ</span></div>
+            <div class="kpi-card__indicator kpi-card__indicator--negative">
+                <span aria-hidden="true">&#x25BC;</span>
+                <span id="kpi-outflow-delta">+0%</span>
+            </div>
+        </div>
+        <!-- KPI 3: Cân đối -->
+        <div class="kpi-card" id="kpi-netflow" role="group" data-i18n-aria="ACC001_ARIA_KPI_NET">
+            <div class="kpi-card__label" data-i18n="ACC001_7">Cân đối ròng</div>
+            <div class="kpi-card__value" id="kpi-netflow-val">—<span class="kpi-card__unit" data-i18n="ACC001_91">tỷ</span></div>
+            <div class="kpi-card__indicator" id="kpi-netflow-indicator">
+                <!-- injected by JS -->
+            </div>
+        </div>
+        <!-- KPI 4: Ngưỡng -->
+        <div class="kpi-card" id="kpi-threshold" role="group" data-i18n-aria="ACC001_ARIA_KPI_THRESHOLD">
+            <div class="kpi-card__label" data-i18n="ACC001_8">Ngưỡng thanh khoản</div>
+            <div class="kpi-card__value" id="kpi-threshold-val">—<span class="kpi-card__unit" data-i18n="ACC001_91">tỷ</span></div>
+            <div class="kpi-card__indicator kpi-card__indicator--positive" id="kpi-threshold-indicator">
+                <span aria-hidden="true">&#x2713;</span>
+                <span data-i18n="ACC001_45">An toàn</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- §4: Tab + Chart -->
+    <div class="chart-section" role="region" data-i18n-aria="ACC001_ARIA_CHART">
+        <div class="chart-header">
+            <div>
+                <div class="chart-title" id="chart-title">Biểu đồ xu hướng tích lũy</div>
+                <div class="chart-caption" id="chart-caption">Chuyển sang tab Phân bổ hoặc Xu hướng để xem biểu đồ</div>
+            </div>
+            <div class="tab-list" role="tablist" data-i18n-aria="ACC001_ARIA_TABLIST">
+                <button class="tab tab--active" role="tab" id="tab-list" aria-selected="true" aria-controls="content-list"
+                    data-tab="list" type="button" data-i18n="ACC001_12">Danh sách</button>
+                <button class="tab" role="tab" id="tab-category" aria-selected="false" aria-controls="content-category"
+                    data-tab="category" type="button" data-i18n="ACC001_11">Phân bổ</button>
+                <button class="tab" role="tab" id="tab-trend" aria-selected="false" aria-controls="content-trend"
+                    data-tab="trend" type="button" data-i18n="ACC001_9">Xu hướng</button>
+            </div>
+        </div>
+
+        <!-- List tab (default) -->
+        <div class="tab-content tab-content--active" id="content-list" role="tabpanel" aria-labelledby="tab-list">
+            <div class="chart-caption" data-i18n="ACC001_12_caption">Chuyển sang tab Phân bổ hoặc Xu hướng để xem biểu đồ</div>
+        </div>
+
+        <!-- Category tab -->
+        <div class="tab-content" id="content-category" role="tabpanel" aria-labelledby="tab-category">
+            <div class="chart-split">
+                <div class="summary-panel" aria-live="polite">
+                    <div class="summary-panel__title" data-i18n="ACC001_70">Tóm tắt phân bổ</div>
+                    <div class="summary-row">
+                        <span class="summary-row__label" data-i18n="ACC001_5">Tổng tiền vào</span>
+                        <span class="summary-row__value summary-row__value--positive" id="cat-total-in">—</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-row__label" data-i18n="ACC001_6">Tổng tiền ra</span>
+                        <span class="summary-row__value summary-row__value--negative" id="cat-total-out">—</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-row__label" data-i18n="ACC001_7">Cân đối ròng</span>
+                        <span class="summary-row__value" id="cat-net">—</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-row__label" data-i18n="ACC001_71">Số giao dịch</span>
+                        <span class="summary-row__value" id="cat-count">—</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-row__label" data-i18n="ACC001_72">Danh mục lớn nhất</span>
+                        <span class="summary-row__value" id="cat-top">—</span>
+                    </div>
+                    <div class="legend" data-i18n-aria="ACC001_ARIA_LEGEND">
+                        <span class="legend__item"><span class="legend__swatch legend__swatch--inflow"></span><span data-i18n="ACC001_24">Tiền vào</span></span>
+                        <span class="legend__item"><span class="legend__swatch legend__swatch--outflow"></span><span data-i18n="ACC001_25">Tiền ra</span></span>
+                    </div>
+                </div>
+                <div class="chart-area">
+                    <div class="chart-area__header">
+                        <span class="chart-area__title" data-i18n="ACC001_73">Biểu đồ thanh theo danh mục</span>
+                    </div>
+                    <div id="chart-category" class="chart-echarts" role="img" data-i18n-aria="ACC001_ARIA_CHART_CAT"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trend tab -->
+        <div class="tab-content" id="content-trend" role="tabpanel" aria-labelledby="tab-trend">
+            <div class="chart-split">
+                <div class="summary-panel" aria-live="polite">
+                    <div class="summary-panel__title" data-i18n="ACC001_74">Tóm tắt xu hướng</div>
+                    <div class="summary-row">
+                        <span class="summary-row__label" data-i18n="ACC001_83">Ngày vi phạm</span>
+                        <span class="summary-row__value" id="trend-breach">—</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-row__label" data-i18n="ACC001_75">Trung bình tiền vào/ngày</span>
+                        <span class="summary-row__value summary-row__value--positive" id="trend-avg-in">—</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-row__label" data-i18n="ACC001_76">Trung bình tiền ra/ngày</span>
+                        <span class="summary-row__value summary-row__value--negative" id="trend-avg-out">—</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-row__label" data-i18n="ACC001_77">Đỉnh tiền vào</span>
+                        <span class="summary-row__value" id="trend-peak-in">—</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-row__label" data-i18n="ACC001_78">Đỉnh tiền ra</span>
+                        <span class="summary-row__value" id="trend-peak-out">—</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-row__label" data-i18n="ACC001_79">Cân đối trung bình</span>
+                        <span class="summary-row__value" id="trend-avg-bal">—</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-row__label" data-i18n="ACC001_80">Cân đối thấp nhất</span>
+                        <span class="summary-row__value summary-row__value--negative" id="trend-min-cum">—</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-row__label" data-i18n="ACC001_81">Cân đối cao nhất</span>
+                        <span class="summary-row__value summary-row__value--positive" id="trend-max-cum">—</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-row__label" data-i18n="ACC001_82">Mức sụt giảm</span>
+                        <span class="summary-row__value summary-row__value--negative" id="trend-depth">—</span>
+                    </div>
+                    <div class="legend" data-i18n-aria="ACC001_ARIA_LEGEND">
+                        <span class="legend__item"><span class="legend__swatch legend__swatch--cumulative"></span><span data-i18n="ACC001_84">Vị trí tích lũy</span></span>
+                        <span class="legend__item"><span class="legend__swatch legend__swatch--threshold"></span><span data-i18n="ACC001_85">Ngưỡng an toàn</span></span>
+                    </div>
+                </div>
+                <div class="chart-area">
+                    <div class="chart-area__header">
+                        <span class="chart-area__title" data-i18n="ACC001_86">Đường tích lũy theo ngày</span>
+                    </div>
+                    <div id="chart-trend" class="chart-echarts" role="img" data-i18n-aria="ACC001_ARIA_CHART_TREND"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- §5: Filter + Table -->
+    <div class="table-section" role="region" data-i18n-aria="ACC001_ARIA_TABLE">
+        <!-- Filter bar -->
+        <div class="filter-bar" role="search" data-i18n-aria="ACC001_ARIA_FILTERS">
+            <div class="filter-group">
+                <label class="filter-label" for="filter-category" data-i18n="ACC001_13">Danh mục</label>
+                <select id="filter-category" class="filter-select" data-i18n-aria="ACC001_ARIA_F_CAT">
+                    <option value="">Tất cả</option>
+                    <option value="OPERATING" data-i18n="ACC001_57">Hoạt động</option>
+                    <option value="INVESTING" data-i18n="ACC001_58">Đầu tư</option>
+                    <option value="FINANCING" data-i18n="ACC001_59">Tài trợ</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label class="filter-label" for="filter-status" data-i18n="ACC001_14">Trạng thái</label>
+                <select id="filter-status" class="filter-select" data-i18n-aria="ACC001_ARIA_F_STATUS">
+                    <option value="">Tất cả</option>
+                    <option value="COMPLETED" data-i18n="ACC001_47">Hoàn thành</option>
+                    <option value="PENDING" data-i18n="ACC001_48">Đang xử lý</option>
+                    <option value="BREACH" data-i18n="ACC001_44">Vi phạm ngưỡng</option>
+                    <option value="FAILED" data-i18n="ACC001_49">Thất bại</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label class="filter-label" for="filter-type" data-i18n="ACC001_15">Loại</label>
+                <select id="filter-type" class="filter-select" data-i18n-aria="ACC001_ARIA_F_TYPE">
+                    <option value="">Tất cả</option>
+                    <option value="INFLOW" data-i18n="ACC001_24">Tiền vào</option>
+                    <option value="OUTFLOW" data-i18n="ACC001_25">Tiền ra</option>
+                </select>
+            </div>
+            <div class="filter-group" id="date-chip-group" style="display:none">
+                <span class="label" data-i18n="ACC001_98">Ngày</span>
+                <span class="date-chip" id="date-chip" aria-live="polite">—</span>
+                <button id="btn-clear-date" class="date-chip-clear" type="button" data-i18n-aria="ACC001_99">×</button>
+            </div>
+            <div class="filter-divider" aria-hidden="true"></div>
+            <div class="filter-group">
+                <button id="btn-apply-filter" class="btn btn--outline" type="button" data-i18n="ACC001_29">Áp dụng</button>
+                <button id="btn-clear-filter" class="btn btn--outline" type="button" data-i18n="ACC001_30">Xóa lọc</button>
+            </div>
+        </div>
+
+        <!-- Table: list tab (default) -->
+        <div id="content-list-table" role="region" data-i18n-aria="ACC001_ARIA_TABLE_LIST">
+            <div class="data-table-wrap">
+                <table class="data-table" id="movements-table" aria-labelledby="table-caption" role="grid">
+                    <caption id="table-caption" class="sr-only" data-i18n="ACC001_12_caption_table">Bảng chi tiết giao dịch dòng tiền — click vào hàng để xem chi tiết</caption>
+                    <thead>
+                        <tr role="row">
+                            <th role="columnheader" aria-sort="none" class="sortable" scope="col" data-sort="date" data-i18n="ACC001_17">Ngày</th>
+                            <th role="columnheader" aria-sort="none" scope="col" data-i18n="ACC001_95">Mã chứng từ</th>
+                            <th role="columnheader" aria-sort="none" class="sortable" scope="col" data-sort="type" data-i18n="ACC001_15">Loại</th>
+                            <th role="columnheader" aria-sort="none" scope="col" data-i18n="ACC001_13">Danh mục</th>
+                            <th role="columnheader" aria-sort="none" class="sortable" scope="col" data-sort="amount" data-i18n="ACC001_18">Số tiền</th>
+                            <th role="columnheader" aria-sort="none" class="sortable" scope="col" data-sort="netAmount" data-i18n="ACC001_96">Số tiền ròng</th>
+                            <th role="columnheader" aria-sort="none" class="sortable" scope="col" data-sort="cumulative" data-i18n="ACC001_97">Cân đối tích lũy</th>
+                            <th role="columnheader" aria-sort="none" scope="col" data-i18n="ACC001_14">Trạng thái</th>
+                            <th role="columnheader" aria-sort="none" scope="col" data-i18n="ACC001_52">Mô tả</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination-bar" role="navigation" data-i18n-aria="ACC001_ARIA_PAGINATION">
+                <div class="pagination-info">
+                    <span data-i18n="ACC001_35">Tổng cộng</span>
+                    <strong id="total-count">0</strong>
+                    <span data-i18n="ACC001_90">hàng</span>
+                </div>
+                <div class="pagination-nav" role="group" data-i18n-aria="ACC001_ARIA_PAGINATION_GROUP">
+                    <button class="page-btn" id="btn-prev" type="button" data-i18n-aria="ACC001_ARIA_PREV" disabled>&#x2039;</button>
+                    <span id="page-info">1</span>
+                    <span>/</span>
+                    <span id="total-pages">1</span>
+                    <button class="page-btn" id="btn-next" type="button" data-i18n-aria="ACC001_ARIA_NEXT" disabled>&#x203A;</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
 <script>
-    // ============================================================
-    // ACC-001 — Chi tiết Dòng tiền & Thanh khoản
-    // Component Factory Pattern (follows uk-design workflow chain)
-    // Domain: CashFlow & Liquidity Management
-    // ============================================================
+/* ====================================================================
+ *  ACC-001 — Screen Controller
+ *  5-Layer Architecture:
+ *    1. I18N
+ *    2. DomainDataSource (MockService)
+ *    3. DialogService
+ *    4. MockService
+ *    5. ComponentFactory
+ *    → ScreenController
+ * ==================================================================== */
 
-    // ---- i18n (inline bundle, matches i18n/vi.json + en.json) ----
-    const i18n = {
-        locale: 'vi',
-        data: {
-            vi: window.ACC_I18N_VI || null,
-            en: window.ACC_I18N_EN || null
-        },
-        getText: function (key) {
-            // Inline fallback bundle (95 keys ACC001_1..ACC001_95)
-            const bundle = {
-                "ACC001_1": "ACC-001 — Chi tiết Dòng tiền & Thanh khoản",
-                "ACC001_2": "Chi tiết Dòng tiền",
-                "ACC001_3": "Kỳ báo cáo",
-                "ACC001_4": "Xuất",
-                "ACC001_5": "Tổng tiền vào",
-                "ACC001_6": "Tổng tiền ra",
-                "ACC001_7": "Cân đối ròng",
-                "ACC001_8": "Ngưỡng thanh khoản",
-                "ACC001_9": "Xu hướng dòng tiền",
-                "ACC001_10": "Biểu đồ xu hướng tích tụ",
-                "ACC001_11": "Phân bổ danh mục",
-                "ACC001_12": "Danh sách giao dịch",
-                "ACC001_13": "Danh mục",
-                "ACC001_14": "Trạng thái",
-                "ACC001_15": "Loại",
-                "ACC001_16": "Thời gian",
-                "ACC001_17": "Ngày",
-                "ACC001_18": "Số tiền",
-                "ACC001_19": "Hành động",
-                "ACC001_20": "Chỉnh sửa phân loại",
-                "ACC001_21": "Tỷ lệ %",
-                "ACC001_22": "Số lượng giao dịch",
-                "ACC001_23": "Tỷ lệ chiếm",
-                "ACC001_24": "Tiền vào",
-                "ACC001_25": "Tiền ra",
-                "ACC001_26": "Trang chủ",
-                "ACC001_27": "Quay lại",
-                "ACC001_28": "Làm mới",
-                "ACC001_29": "Áp dụng bộ lọc",
-                "ACC001_30": "Xóa bộ lọc",
-                "ACC001_31": "Chọn tất cả",
-                "ACC001_32": "Chọn",
-                "ACC001_33": "Tỷ lệ",
-                "ACC001_34": "Trang",
-                "ACC001_35": "Tổng cộng",
-                "ACC001_36": "Chưa có giao dịch nào",
-                "ACC001_37": "Đang tải dữ liệu...",
-                "ACC001_38": "Lỗi tải dữ liệu",
-                "ACC001_39": "Thử lại",
-                "ACC001_40": "Đóng",
-                "ACC001_41": "Lưu",
-                "ACC001_42": "Hủy",
-                "ACC001_43": "Xác nhận",
-                "ACC001_44": "Vi phạm ngưỡng",
-                "ACC001_45": "An toàn",
-                "ACC001_46": "Cảnh báo",
-                "ACC001_47": "Hoàn thành",
-                "ACC001_48": "Đang xử lý",
-                "ACC001_49": "Thất bại",
-                "ACC001_50": "Đã hủy",
-                "ACC001_51": "Ngày giao dịch",
-                "ACC001_52": "Mô tả",
-                "ACC001_53": "Tháng",
-                "ACC001_54": "Quý",
-                "ACC001_55": "Năm",
-                "ACC001_56": "Tùy chỉnh",
-                "ACC001_57": "Hoạt động",
-                "ACC001_58": "Đầu tư",
-                "ACC001_59": "Tài trợ",
-                "ACC001_60": "Chuyển khoản",
-                "ACC001_61": "Tỷ lệ chi tiết",
-                "ACC001_62": "Tổng quan",
-                "ACC001_63": "Chi tiết giao dịch",
-                "ACC001_64": "ID giao dịch",
-                "ACC001_65": "Tài khoản",
-                "ACC001_66": "Đơn vị tiền tệ",
-                "ACC001_67": "Tỷ giá",
-                "ACC001_68": "Giá trị gốc",
-                "ACC001_69": "Chi phí",
-                "ACC001_70": "Lợi nhuận",
-                "ACC001_71": "Tỷ suất",
-                "ACC001_72": "Tỷ lệ an toàn",
-                "ACC001_73": "Vốn lưu động",
-                "ACC001_74": "Nợ ngắn hạn",
-                "ACC001_75": "Tỷ lệ nợ trên vốn",
-                "ACC001_76": "Tỷ lệ thanh khoản",
-                "ACC001_77": "Dòng tiền hoạt động",
-                "ACC001_78": "Dòng tiền đầu tư",
-                "ACC001_79": "Dòng tiền tài trợ",
-                "ACC001_80": "Lợi nhuận ròng",
-                "ACC001_81": "Lưu chuyển tiền tệ",
-                "ACC001_82": "Dòng vốn lưu động",
-                "ACC001_83": "Ngày vi phạm",
-                "ACC001_84": "Dự báo",
-                "ACC001_85": "Thực tế",
-                "ACC001_86": "Dòng thời gian",
-                "ACC001_87": "Cấu hình cột",
-                "ACC001_88": "Đảo chiều sắp xếp",
-                "ACC001_89": "Số hàng trên trang",
-                "ACC001_90": "trang",
-                "ACC001_91": "tỷ",
-                "ACC001_92": "triệu",
-                "ACC001_93": "Hủy bỏ",
-                "ACC001_94": "Chuyển đến",
-                "ACC001_95": "Đã chọn"
+// ============================================================
+// ECHARTS LAZY LOADER — promise cache + SVG fallback
+// ============================================================
+var _echartsPromise = null;
+function loadEcharts() {
+    if (_echartsPromise) return _echartsPromise;
+    _echartsPromise = new Promise(function(resolve, reject) {
+        if (window.echarts) { resolve(window.echarts); return; }
+        var s = document.createElement('script');
+        s.src = 'https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js';
+        s.onload = function() { resolve(window.echarts); };
+        s.onerror = function() { reject(new Error('ECharts load failed')); };
+        document.head.appendChild(s);
+    });
+    return _echartsPromise;
+}
+
+// ============================================================
+// LAYER 1: I18N — Inline bundle (I18N-LOCAL-001)
+// ============================================================
+var i18nData = {
+    vi: {
+        "ACC001_1": "ACC-001 — Chi tiết Dòng tiền & Thanh khoản",
+        "ACC001_2": "Chi tiết Dòng tiền",
+        "ACC001_3": "Kỳ báo cáo",
+        "ACC001_4": "Xuất",
+        "ACC001_5": "Tổng tiền vào",
+        "ACC001_6": "Tổng tiền ra",
+        "ACC001_7": "Cân đối ròng",
+        "ACC001_8": "Ngưỡng thanh khoản",
+        "ACC001_9": "Xu hướng",
+        "ACC001_10": "Biểu đồ xu hướng tích lũy",
+        "ACC001_10_caption": "Vị trí thanh khoản theo thời gian — kỳ Q3-2026",
+        "ACC001_11": "Phân bổ",
+        "ACC001_12": "Danh sách",
+        "ACC001_12_caption": "Chuyển sang tab Phân bổ hoặc Xu hướng để xem biểu đồ",
+        "ACC001_12_caption_table": "Bảng chi tiết giao dịch dòng tiền — click vào hàng để xem chi tiết",
+        "ACC001_13": "Danh mục",
+        "ACC001_14": "Trạng thái",
+        "ACC001_15": "Loại",
+        "ACC001_17": "Ngày",
+        "ACC001_18": "Số tiền",
+        "ACC001_24": "Tiền vào",
+        "ACC001_25": "Tiền ra",
+        "ACC001_26": "Trang chủ",
+        "ACC001_27": "Quay lại",
+        "ACC001_29": "Áp dụng",
+        "ACC001_30": "Xóa lọc",
+        "ACC001_35": "Tổng cộng",
+        "ACC001_37": "Đang tải dữ liệu...",
+        "ACC001_38": "Lỗi tải dữ liệu",
+        "ACC001_39": "Thử lại",
+        "ACC001_44": "Vi phạm ngưỡng",
+        "ACC001_45": "An toàn",
+        "ACC001_46": "Cảnh báo",
+        "ACC001_47": "Hoàn thành",
+        "ACC001_48": "Đang xử lý",
+        "ACC001_49": "Thất bại",
+        "ACC001_52": "Mô tả",
+        "ACC001_57": "Hoạt động",
+        "ACC001_58": "Đầu tư",
+        "ACC001_59": "Tài trợ",
+        "ACC001_83": "Ngày vi phạm",
+        "ACC001_90": "hàng",
+        "ACC001_91": "tỷ",
+        "ACC001_92": "triệu",
+        // Summary panels (chart side panels)
+        "ACC001_70": "Tóm tắt phân bổ",
+        "ACC001_71": "Số giao dịch",
+        "ACC001_72": "Danh mục lớn nhất",
+        "ACC001_73": "Biểu đồ thanh theo danh mục",
+        "ACC001_74": "Tóm tắt xu hướng",
+        "ACC001_75": "Trung bình tiền vào/ngày",
+        "ACC001_76": "Trung bình tiền ra/ngày",
+        "ACC001_77": "Đỉnh tiền vào",
+        "ACC001_78": "Đỉnh tiền ra",
+        "ACC001_79": "Cân đối trung bình",
+        "ACC001_80": "Cân đối thấp nhất",
+        "ACC001_81": "Cân đối cao nhất",
+        "ACC001_82": "Mức sụt giảm",
+        "ACC001_84": "Vị trí tích lũy",
+        "ACC001_85": "Ngưỡng an toàn",
+        "ACC001_86": "Đường tích lũy theo ngày",
+        "ACC001_87": "Chưa có",
+        // ECharts labels
+        "ACC001_88": "Tiền vào (tỷ)",
+        "ACC001_89": "Tiền ra (tỷ)",
+        "ACC001_93": "Tích lũy (tỷ)",
+        "ACC001_94": "Vi phạm",
+        "ACC001_95": "Mã chứng từ",
+        "ACC001_96": "Số tiền ròng",
+        "ACC001_97": "Cân đối tích lũy",
+        // Chart titles & captions (dynamic per tab)
+        "ACC001_CAT_TITLE": "Phân bổ theo danh mục",
+        "ACC001_CAT_CAPTION": "So sánh tiền vào / tiền ra theo 3 nhóm — kỳ Q3-2026",
+        "ACC001_TREND_TITLE": "Biểu đồ xu hướng tích lũy",
+        "ACC001_TREND_CAPTION": "Vị trí thanh khoản theo thời gian — kỳ Q3-2026",
+        "ACC001_LIST_CAPTION": "Chuyển sang tab Phân bổ hoặc Xu hướng để xem biểu đồ",
+        // Period options
+        "ACC001_PERIOD_Q3": "Quý 3-2026",
+        "ACC001_PERIOD_Q2": "Quý 2-2026",
+        "ACC001_PERIOD_Q1": "Quý 1-2026",
+        // ARIA labels
+        "ACC001_ARIA_APP": "Màn hình ACC-001 — Chi tiết dòng tiền",
+        "ACC001_ARIA_BREADCRUMB": "Điều hướng",
+        "ACC001_ARIA_NAV": "Hành động tiêu đề",
+        "ACC001_ARIA_TOOLBAR": "Chức năng",
+        "ACC001_ARIA_EXPORT": "Xuất dữ liệu",
+        "ACC001_ARIA_KPI": "Tổng quan KPI",
+        "ACC001_ARIA_KPI_INFLOW": "Tổng tiền vào",
+        "ACC001_ARIA_KPI_OUTFLOW": "Tổng tiền ra",
+        "ACC001_ARIA_KPI_NET": "Cân đối ròng",
+        "ACC001_ARIA_KPI_THRESHOLD": "Ngưỡng thanh khoản",
+        "ACC001_ARIA_CHART": "Phân tích biểu đồ",
+        "ACC001_ARIA_TABLIST": "Chế độ xem biểu đồ",
+        "ACC001_ARIA_LEGEND": "Chú giải",
+        "ACC001_ARIA_CHART_CAT": "Biểu đồ phân bổ theo danh mục",
+        "ACC001_ARIA_CHART_TREND": "Biểu đồ xu hướng dòng tiền",
+        "ACC001_ARIA_TABLE": "Bảng chi tiết dòng tiền",
+        "ACC001_ARIA_FILTERS": "Bộ lọc",
+        "ACC001_ARIA_F_CAT": "Lọc theo danh mục",
+        "ACC001_ARIA_F_STATUS": "Lọc theo trạng thái",
+        "ACC001_ARIA_F_TYPE": "Lọc theo loại",
+        "ACC001_ARIA_TABLE_LIST": "Bảng giao dịch",
+        "ACC001_ARIA_PAGINATION": "Phân trang",
+        "ACC001_ARIA_PAGINATION_GROUP": "Điều hướng trang",
+        "ACC001_ARIA_PREV": "Trang trước",
+        "ACC001_ARIA_NEXT": "Trang sau",
+        "ACC001_ARIA_RETRY": "Thử lại",
+        // Enums
+        "TRANSACTION_TYPE.INFLOW": "Tiền vào",
+        "TRANSACTION_TYPE.OUTFLOW": "Tiền ra",
+        "MOVEMENT_STATUS.COMPLETED": "Hoàn thành",
+        "MOVEMENT_STATUS.PENDING": "Đang xử lý",
+        "MOVEMENT_STATUS.BREACH": "Vi phạm ngưỡng",
+        "MOVEMENT_STATUS.FAILED": "Thất bại",
+        "FLOW_CATEGORY.OPERATING": "Hoạt động",
+        "FLOW_CATEGORY.INVESTING": "Đầu tư",
+        "FLOW_CATEGORY.FINANCING": "Tài trợ",
+        // Empty state
+        "ACC001_36": "Chưa có giao dịch nào trong kỳ này"
+    },
+    en: {
+        "ACC001_1": "ACC-001 — Cash Flow & Liquidity Detail",
+        "ACC001_2": "Cash Flow Detail",
+        "ACC001_3": "Reporting Period",
+        "ACC001_4": "Export",
+        "ACC001_5": "Total Inflow",
+        "ACC001_6": "Total Outflow",
+        "ACC001_7": "Net Cash Position",
+        "ACC001_8": "Safety Threshold",
+        "ACC001_9": "Trend",
+        "ACC001_10": "Cumulative Cash Flow Trend",
+        "ACC001_10_caption": "Liquidity position over time — Q3-2026",
+        "ACC001_11": "Allocation",
+        "ACC001_12": "List",
+        "ACC001_12_caption": "Switch to Allocation or Trend tab to view chart",
+        "ACC001_12_caption_table": "Cash flow transaction detail — click row to view detail",
+        "ACC001_13": "Category",
+        "ACC001_14": "Status",
+        "ACC001_15": "Type",
+        "ACC001_17": "Date",
+        "ACC001_18": "Amount",
+        "ACC001_24": "Inflow",
+        "ACC001_25": "Outflow",
+        "ACC001_26": "Home",
+        "ACC001_27": "Back",
+        "ACC001_29": "Apply",
+        "ACC001_30": "Clear",
+        "ACC001_35": "Total",
+        "ACC001_37": "Loading...",
+        "ACC001_38": "Data load error",
+        "ACC001_39": "Retry",
+        "ACC001_44": "Breach",
+        "ACC001_45": "Safe",
+        "ACC001_46": "Warning",
+        "ACC001_47": "Completed",
+        "ACC001_48": "Pending",
+        "ACC001_49": "Failed",
+        "ACC001_52": "Description",
+        "ACC001_57": "Operating",
+        "ACC001_58": "Investing",
+        "ACC001_59": "Financing",
+        "ACC001_83": "Breach Date",
+        "ACC001_90": "rows",
+        "ACC001_91": "bn",
+        "ACC001_92": "mn",
+        "ACC001_70": "Allocation Summary",
+        "ACC001_71": "Transactions",
+        "ACC001_72": "Largest Category",
+        "ACC001_73": "Category Bar Chart",
+        "ACC001_74": "Trend Summary",
+        "ACC001_75": "Avg Inflow / Day",
+        "ACC001_76": "Avg Outflow / Day",
+        "ACC001_77": "Peak Inflow",
+        "ACC001_78": "Peak Outflow",
+        "ACC001_79": "Average Balance",
+        "ACC001_80": "Min Balance",
+        "ACC001_81": "Max Balance",
+        "ACC001_82": "Breach Depth",
+        "ACC001_84": "Cumulative Position",
+        "ACC001_85": "Safety Threshold",
+        "ACC001_86": "Cumulative Line by Day",
+        "ACC001_87": "None",
+        "ACC001_88": "Inflow (bn)",
+        "ACC001_89": "Outflow (bn)",
+        "ACC001_93": "Cumulative (bn)",
+        "ACC001_94": "Breach",
+        "ACC001_95": "Reference",
+        "ACC001_96": "Net Amount",
+        "ACC001_97": "Cumulative Balance",
+        "ACC001_CAT_TITLE": "Allocation by Category",
+        "ACC001_CAT_CAPTION": "Compare inflow / outflow across 3 groups — period Q3-2026",
+        "ACC001_TREND_TITLE": "Cumulative Trend Chart",
+        "ACC001_TREND_CAPTION": "Liquidity position over time — period Q3-2026",
+        "ACC001_LIST_CAPTION": "Switch to Allocation or Trend tab to view chart",
+        "ACC001_PERIOD_Q3": "Q3-2026",
+        "ACC001_PERIOD_Q2": "Q2-2026",
+        "ACC001_PERIOD_Q1": "Q1-2026",
+        "ACC001_ARIA_APP": "ACC-001 screen — Cash Flow Detail",
+        "ACC001_ARIA_BREADCRUMB": "Breadcrumb",
+        "ACC001_ARIA_NAV": "Header actions",
+        "ACC001_ARIA_TOOLBAR": "Functions",
+        "ACC001_ARIA_EXPORT": "Export data",
+        "ACC001_ARIA_KPI": "KPI Summary",
+        "ACC001_ARIA_KPI_INFLOW": "Total Inflow",
+        "ACC001_ARIA_KPI_OUTFLOW": "Total Outflow",
+        "ACC001_ARIA_KPI_NET": "Net Cash Position",
+        "ACC001_ARIA_KPI_THRESHOLD": "Safety Threshold",
+        "ACC001_ARIA_CHART": "Chart Analysis",
+        "ACC001_ARIA_TABLIST": "Chart view mode",
+        "ACC001_ARIA_LEGEND": "Legend",
+        "ACC001_ARIA_CHART_CAT": "Category breakdown chart",
+        "ACC001_ARIA_CHART_TREND": "Cash flow trend chart",
+        "ACC001_ARIA_TABLE": "Cash flow movements detail",
+        "ACC001_ARIA_FILTERS": "Filters",
+        "ACC001_ARIA_F_CAT": "Filter by category",
+        "ACC001_ARIA_F_STATUS": "Filter by status",
+        "ACC001_ARIA_F_TYPE": "Filter by type",
+        "ACC001_ARIA_TABLE_LIST": "Movements table",
+        "ACC001_ARIA_PAGINATION": "Pagination",
+        "ACC001_ARIA_PAGINATION_GROUP": "Page navigation",
+        "ACC001_ARIA_PREV": "Previous page",
+        "ACC001_ARIA_NEXT": "Next page",
+        "ACC001_ARIA_RETRY": "Retry",
+        "ACC001_36": "No transactions in this period",
+        "TRANSACTION_TYPE.INFLOW": "Inflow",
+        "TRANSACTION_TYPE.OUTFLOW": "Outflow",
+        "MOVEMENT_STATUS.COMPLETED": "Completed",
+        "MOVEMENT_STATUS.PENDING": "Pending",
+        "MOVEMENT_STATUS.BREACH": "Breach",
+        "MOVEMENT_STATUS.FAILED": "Failed",
+        "FLOW_CATEGORY.OPERATING": "Operating",
+        "FLOW_CATEGORY.INVESTING": "Investing",
+        "FLOW_CATEGORY.FINANCING": "Financing"
+    }
+};
+
+var currentLang = 'vi';
+
+function i18nGetText(key) {
+    return (i18nData[currentLang] && i18nData[currentLang][key]) ? i18nData[currentLang][key] : key;
+}
+
+function i18nApplyAll() {
+    document.querySelectorAll('[data-i18n]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n');
+        el.textContent = i18nGetText(key);
+    });
+    document.querySelectorAll('[data-i18n-title]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n-title');
+        el.setAttribute('title', i18nGetText(key));
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n-aria');
+        el.setAttribute('aria-label', i18nGetText(key));
+    });
+    // Period select options
+    var periodSelect = document.getElementById('period-selector');
+    if (periodSelect) {
+        var opts = periodSelect.querySelectorAll('option');
+        var keys = ['ACC001_PERIOD_Q3', 'ACC001_PERIOD_Q2', 'ACC001_PERIOD_Q1'];
+        for (var i = 0; i < opts.length && i < keys.length; i++) {
+            opts[i].textContent = i18nGetText(keys[i]);
+        }
+    }
+    // Refresh chart titles if controller loaded
+    if (window.ScreenController && ScreenController._refreshChartHeader) {
+        ScreenController._refreshChartHeader();
+    }
+}
+
+// ============================================================
+// LAYER 2: Domain Data Source (ALGO-001 to ALGO-005)
+// ============================================================
+var DomainDataSource = {
+    // ALGO-001: getCashFlowMovements
+    getCashFlowMovements: function(query) {
+        var rows = this._getLockedV2Data();
+        // Apply filters
+        if (query.filters) {
+            if (query.filters.category && query.filters.category.length > 0) {
+                rows = rows.filter(function(r) { return query.filters.category.indexOf(r.category) >= 0; });
+            }
+            if (query.filters.status && query.filters.status.length > 0) {
+                rows = rows.filter(function(r) { return query.filters.status.indexOf(r.status) >= 0; });
+            }
+            if (query.filters.type && query.filters.type.length > 0) {
+                rows = rows.filter(function(r) { return query.filters.type.indexOf(r.type) >= 0; });
+            }
+            if (query.filters.dateFrom) {
+                rows = rows.filter(function(r) { return r.date >= query.filters.dateFrom; });
+            }
+            if (query.filters.dateTo) {
+                rows = rows.filter(function(r) { return r.date <= query.filters.dateTo; });
+            }
+        }
+        // Sort
+        var sortField = query.sort || 'date';
+        var sortOrder = query.order || 'desc';
+        rows.sort(function(a, b) {
+            var av = a[sortField], bv = b[sortField];
+            if (typeof av === 'string') {
+                return sortOrder === 'asc' ? av.localeCompare(bv) : bv.localeCompare(av);
+            }
+            return sortOrder === 'asc' ? av - bv : bv - av;
+        });
+        // Total
+        var totalIn = 0, totalOut = 0;
+        rows.forEach(function(r) {
+            if (r.type === 'INFLOW') totalIn += r.amount;
+            else totalOut += r.amount;
+        });
+        // Compute cumulative + netAmount + breach detection
+        var running = 0, threshold = 120, breachFound = false;
+        rows.forEach(function(r) {
+            // netAmount = signed amount (+ for inflow, - for outflow)
+            r.netAmount = r.type === 'INFLOW' ? r.amount : -r.amount;
+            if (r.type === 'INFLOW') running += r.amount;
+            else running -= r.amount;
+            r.cumulative = running;
+            if (!breachFound && running < threshold) {
+                r.isBreachDate = true;
+                breachFound = true;
+            } else {
+                r.isBreachDate = false;
+            }
+        });
+        // Paginate
+        var page = query.page || 1;
+        var pageSize = query.pageSize || 50;
+        var start = (page - 1) * pageSize;
+        var paged = rows.slice(start, start + pageSize);
+        var breachDate = null;
+        for (var i = 0; i < rows.length; i++) {
+            if (rows[i].isBreachDate) { breachDate = rows[i].date; break; }
+        }
+        return {
+            accountId: 'ABC-COMPANY',
+            period: { year: 2026, quarter: 3, dateFrom: '2026-07-01', dateTo: '2026-09-30' },
+            totalInflow: { value: Math.round(totalIn * 10) / 10, currency: 'VND', unit: 'ty' },
+            totalOutflow: { value: Math.round(totalOut * 10) / 10, currency: 'VND', unit: 'ty' },
+            netFlow: { value: Math.round((totalIn - totalOut) * 10) / 10, currency: 'VND', unit: 'ty' },
+            safetyThreshold: { value: 120, currency: 'VND', unit: 'ty' },
+            breachDate: breachDate,
+            statements: paged,
+            pagination: {
+                current: page,
+                pageSize: pageSize,
+                total: rows.length,
+                totalPages: Math.ceil(rows.length / pageSize)
+            }
+        };
+    },
+
+    // ALGO-002: getCategoryBreakdown
+    getCategoryBreakdown: function(query) {
+        var rows = this._getLockedV2Data();
+        var cats = [
+            { category: 'OPERATING', inflow: 0, outflow: 0, count: 0 },
+            { category: 'INVESTING', inflow: 0, outflow: 0, count: 0 },
+            { category: 'FINANCING', inflow: 0, outflow: 0, count: 0 }
+        ];
+        rows.forEach(function(r) {
+            cats.forEach(function(c) {
+                if (r.category === c.category) {
+                    if (r.type === 'INFLOW') c.inflow += r.amount;
+                    else c.outflow += r.amount;
+                    c.count++;
+                }
+            });
+        });
+        var totalIn = 0, totalOut = 0;
+        cats.forEach(function(c) {
+            totalIn += c.inflow; totalOut += c.outflow;
+            c.total = Math.round((c.inflow - c.outflow) * 10) / 10;
+            c.inflow = Math.round(c.inflow * 10) / 10;
+            c.outflow = Math.round(c.outflow * 10) / 10;
+            c.percentage = totalIn + totalOut > 0 ? Math.round(c.total / (totalIn + totalOut) * 100) : 0;
+        });
+        return {
+            categories: cats,
+            totalInflow: { value: Math.round(totalIn * 10) / 10, currency: 'VND', unit: 'ty' },
+            totalOutflow: { value: Math.round(totalOut * 10) / 10, currency: 'VND', unit: 'ty' },
+            transactionCount: rows.length
+        };
+    },
+
+    // ALGO-003: getTrendAnalysis
+    getTrendAnalysis: function(query) {
+        var rows = this._getLockedV2Data();
+        // Aggregate by date
+        var byDate = {};
+        rows.forEach(function(r) {
+            if (!byDate[r.date]) byDate[r.date] = { inflow: 0, outflow: 0 };
+            if (r.type === 'INFLOW') byDate[r.date].inflow += r.amount;
+            else byDate[r.date].outflow += r.amount;
+        });
+        var dates = Object.keys(byDate).sort();
+        var running = 0, threshold = 120, breachDate = null, breachDepth = null;
+        var points = dates.map(function(d) {
+            running += byDate[d].inflow - byDate[d].outflow;
+            var isBreach = false;
+            if (!breachDate && running < threshold) {
+                breachDate = d; isBreach = true; breachDepth = Math.round((threshold - running) * 10) / 10;
+            }
+            return {
+                date: d,
+                inflow: Math.round(byDate[d].inflow * 10) / 10,
+                outflow: Math.round(byDate[d].outflow * 10) / 10,
+                cumulative: Math.round(running * 10) / 10,
+                threshold: 120,
+                isBreachDate: isBreach,
+                breachDepth: isBreach ? breachDepth : null
             };
-            return bundle[key] || key;
-        }
-    };
-
-    // ---- Mock Data (consistent with LOCKED_V2 scenario from same bounded context) ----
-    // Domain: Company ABC, Q3 2026 — same bounded context as Decision Center
-    const mockData = {
-        accountId: 'acc-001-abc',
-        companyCode: 'ABC',
-        period: '2026-Q3',
-        // KPI Bar (from CashFlowResponse DTO)
-        kpi: {
-            totalInflow: {value: 127.5, label: i18n.getText('ACC001_5')},
-            totalOutflow: {value: 89.0, label: i18n.getText('ACC001_6')},
-            netFlow: {value: 38.5, label: i18n.getText('ACC001_7')},
-            safetyThreshold: {value: 120.0, label: i18n.getText('ACC001_8')}
-        },
-        // Trend chart data (consistent with Decision Center cashTrend + breach date 2026-08-25)
-        trend: {
-            periods: ['2026-07-01', '2026-07-15', '2026-08-05', '2026-08-20', '2026-08-25', '2026-09-01', '2026-09-15', '2026-09-25', '2026-09-30'],
-            actual: [145.2, 107.2, 94.7, 116.7, 108.4, 93.4, 128.4, 118.4, 116.1],
-            forecast: [145.2, 107.2, 94.7, 116.7, 108.4, 93.4, 128.4, 118.4, 116.1],
-            breachDate: '2026-08-25',
-            safetyThreshold: 120.0
-        },
-        // Category breakdown (from CashFlowResponse.categoryBreakdown)
-        categories: [
-            {category: 'OPERATING', inflow: 82.5, outflow: 62.3, count: 15},
-            {category: 'INVESTING', inflow: 22.0, outflow: 22.5, count: 4},
-            {category: 'FINANCING', inflow: 23.0, outflow: 4.2, count: 3}
-        ],
-        // Table data (CashFlowStatement[] from CashFlowResponse.statements)
-        movements: [
-            {
-                id: 'tx-001',
-                date: '2026-07-01',
-                type: 'INFLOW',
-                category: 'OPERATING',
-                amount: 45.0,
-                status: 'COMPLETED',
-                description: 'Thu tiền bán hàng'
-            },
-            {
-                id: 'tx-002',
-                date: '2026-07-15',
-                type: 'OUTFLOW',
-                category: 'OPERATING',
-                amount: 38.0,
-                status: 'COMPLETED',
-                description: 'Thanh toán công nhân'
-            },
-            {
-                id: 'tx-003',
-                date: '2026-08-05',
-                type: 'OUTFLOW',
-                category: 'INVESTING',
-                amount: 12.5,
-                status: 'PENDING',
-                description: 'Đầu tư máy móc'
-            },
-            {
-                id: 'tx-004',
-                date: '2026-08-20',
-                type: 'INFLOW',
-                category: 'FINANCING',
-                amount: 22.0,
-                status: 'PENDING',
-                description: 'Vay ngân hàng'
-            },
-            {
-                id: 'tx-005',
-                date: '2026-08-25',
-                type: 'OUTFLOW',
-                category: 'OPERATING',
-                amount: 8.3,
-                status: 'BREACH',
-                description: 'Trả nợ nhà cung cấp'
-            },
-            {
-                id: 'tx-006',
-                date: '2026-09-01',
-                type: 'OUTFLOW',
-                category: 'OPERATING',
-                amount: 15.0,
-                status: 'PENDING',
-                description: 'Trả lương nhân viên'
-            },
-            {
-                id: 'tx-007',
-                date: '2026-09-15',
-                type: 'INFLOW',
-                category: 'OPERATING',
-                amount: 35.0,
-                status: 'PENDING',
-                description: 'Thu tiền khách hàng'
-            },
-            {
-                id: 'tx-008',
-                date: '2026-09-25',
-                type: 'OUTFLOW',
-                category: 'INVESTING',
-                amount: 10.0,
-                status: 'PENDING',
-                description: 'Mua tài sản cố định'
-            },
-            {
-                id: 'tx-009',
-                date: '2026-09-30',
-                type: 'OUTFLOW',
-                category: 'OPERATING',
-                amount: 2.3,
-                status: 'PENDING',
-                description: 'Chi phí lãnh đạo'
+        });
+        // Summary statistics (ALGO-003 §4)
+        var dayCount = points.length || 1;
+        var sumIn = 0, sumOut = 0, peakIn = 0, peakOut = 0, sumCum = 0;
+        var minCum = points[0] ? points[0].cumulative : 0;
+        var maxCum = points[0] ? points[0].cumulative : 0;
+        points.forEach(function(p) {
+            sumIn += p.inflow; sumOut += p.outflow;
+            if (p.inflow > peakIn) peakIn = p.inflow;
+            if (p.outflow > peakOut) peakOut = p.outflow;
+            sumCum += p.cumulative;
+            if (p.cumulative < minCum) minCum = p.cumulative;
+            if (p.cumulative > maxCum) maxCum = p.cumulative;
+        });
+        return {
+            period: { year: 2026, quarter: 3 },
+            safetyThreshold: { value: 120, currency: 'VND', unit: 'ty' },
+            breachDate: breachDate,
+            points: points,
+            summary: {
+                avgDailyInflow: { value: Math.round((sumIn / dayCount) * 10) / 10, currency: 'VND', unit: 'ty' },
+                avgDailyOutflow: { value: Math.round((sumOut / dayCount) * 10) / 10, currency: 'VND', unit: 'ty' },
+                peakInflow: { value: peakIn, currency: 'VND', unit: 'ty' },
+                peakOutflow: { value: peakOut, currency: 'VND', unit: 'ty' },
+                avgBalance: { value: Math.round((sumCum / dayCount) * 10) / 10, currency: 'VND', unit: 'ty' },
+                minCumulative: { value: minCum, currency: 'VND', unit: 'ty' },
+                maxCumulative: { value: maxCum, currency: 'VND', unit: 'ty' }
             }
-        ],
-        pagination: {
-            current: 1,
-            pageSize: 10,
-            total: 9,
-            totalPages: 1
-        },
-        // Filter state (CashFlowRequest.filters)
-        filters: {
-            category: [],
-            status: [],
-            type: [],
-            dateFrom: null,
-            dateTo: null
+        };
+    },
+
+    // ALGO-005: drillDownToBreach
+    drillDownToBreach: function(accountId, breachDate, period) {
+        var result = this.getCashFlowMovements({
+            accountId: accountId, period: period, sort: 'date', order: 'asc', page: 1, pageSize: 50
+        });
+        var preCount = 0, found = false;
+        result.statements.forEach(function(s) {
+            if (s.date === breachDate) { found = true; return; }
+            preCount++;
+        });
+        var pageSize = 50;
+        return {
+            targetPage: Math.ceil((preCount + 1) / pageSize),
+            targetRowIndex: preCount % pageSize,
+            breachDate: breachDate,
+            preBreachCount: preCount,
+            scrollOffset: (preCount % pageSize) * 48
+        };
+    },
+
+    // LOCKED_V2 mock data
+    _getLockedV2Data: function() {
+        return [
+            { id: 'CF001', date: '2026-07-01', type: 'INFLOW',  category: 'OPERATING',  amount: 45.0, status: 'PENDING',   description: 'Thu tien ban hang', reference: 'NAP-001' },
+            { id: 'CF002', date: '2026-07-15', type: 'OUTFLOW', category: 'OPERATING',  amount: 38.0, status: 'COMPLETED', description: 'Chi tra nha cung cap', reference: 'WIT-001' },
+            { id: 'CF003', date: '2026-08-05', type: 'OUTFLOW', category: 'INVESTING',  amount: 12.5, status: 'PENDING',   description: 'Mua thiet bi moi', reference: 'WIT-002' },
+            { id: 'CF004', date: '2026-08-20', type: 'INFLOW',  category: 'FINANCING',  amount: 22.0, status: 'PENDING',   description: 'Von vay ngan hang', reference: 'NAP-002' },
+            { id: 'CF005', date: '2026-08-25', type: 'OUTFLOW', category: 'OPERATING',  amount: 8.3,  status: 'BREACH',     description: 'Thanh toan ky phi', reference: 'WIT-003' },
+            { id: 'CF006', date: '2026-09-01', type: 'OUTFLOW', category: 'OPERATING',  amount: 15.0, status: 'PENDING',   description: 'Luong thang 9', reference: 'WIT-004' },
+            { id: 'CF007', date: '2026-09-15', type: 'INFLOW',  category: 'OPERATING',  amount: 35.0, status: 'PENDING',   description: 'Thu tien KH lon', reference: 'NAP-003' },
+            { id: 'CF008', date: '2026-09-25', type: 'OUTFLOW', category: 'INVESTING',  amount: 10.0, status: 'PENDING',   description: 'Dau tu co phieu', reference: 'WIT-005' },
+            { id: 'CF009', date: '2026-09-30', type: 'OUTFLOW', category: 'OPERATING',  amount: 2.3,  status: 'PENDING',   description: 'Chi phi cuoi ky', reference: 'WIT-006' }
+        ];
+    }
+};
+
+// ============================================================
+// LAYER 3: Dialog Service
+// ============================================================
+var DialogService = {
+    showExportDialog: function() {
+        var msg = i18nGetText('ACC001_4') + ' — ' + i18nGetText('ACC001_2');
+        alert(msg + '\n\nExport format: CSV / XLSX\n\n(ACC-003 modal placeholder)');
+    }
+};
+
+// ============================================================
+// LAYER 4: Mock Service (thin wrapper)
+// ============================================================
+var MockService = {
+    loadAll: function(query, callback) {
+        var resp = DomainDataSource.getCashFlowMovements(query);
+        callback(resp);
+    },
+    loadCategory: function(query, callback) {
+        var resp = DomainDataSource.getCategoryBreakdown(query);
+        callback(resp);
+    },
+    loadTrend: function(query, callback) {
+        var resp = DomainDataSource.getTrendAnalysis(query);
+        callback(resp);
+    },
+    exportData: function() {
+        DialogService.showExportDialog();
+    }
+};
+
+// ============================================================
+// LAYER 5: Component Factory
+// ============================================================
+var ComponentFactory = {
+    createKPICards: function(data) {
+        var fmtNum = function(v) { return (v >= 0 ? '+' : '') + v.toFixed(1); };
+
+        var el = document.getElementById('kpi-inflow-val');
+        if (el) el.innerHTML = fmtNum(data.totalInflow.value) + '<span class="kpi-card__unit">' + i18nGetText('ACC001_91') + '</span>';
+        el = document.getElementById('kpi-outflow-val');
+        if (el) el.innerHTML = fmtNum(data.totalOutflow.value) + '<span class="kpi-card__unit">' + i18nGetText('ACC001_91') + '</span>';
+        el = document.getElementById('kpi-netflow-val');
+        if (el) el.innerHTML = fmtNum(data.netFlow.value) + '<span class="kpi-card__unit">' + i18nGetText('ACC001_91') + '</span>';
+
+        // Net flow card color
+        var netCard = document.getElementById('kpi-netflow');
+        if (netCard) {
+            netCard.className = 'kpi-card ' + (data.netFlow.value >= 0 ? 'kpi-card--positive' : 'kpi-card--negative');
         }
-    };
-
-    // ---- Domain Service (mock, consistent with CashFlowAnalysisService) ----
-    const cashFlowService = {
-        getCashFlowStatement: function () {
-            return new Promise(function (resolve) {
-                setTimeout(function () {
-                    resolve(mockData);
-                }, 450);
-            });
-        },
-        exportCashFlow: function (format) {
-            console.log('[ACC001] Export as', format);
-            return Promise.resolve({downloadUrl: '/api/export/cashflow.pdf'});
+        var netIndicator = document.getElementById('kpi-netflow-indicator');
+        if (netIndicator) {
+            if (data.netFlow.value >= 0) {
+                netIndicator.className = 'kpi-card__indicator kpi-card__indicator--positive';
+                netIndicator.innerHTML = '<span aria-hidden="true">&#x25B2;</span><span>Du cuong</span>';
+            } else {
+                netIndicator.className = 'kpi-card__indicator kpi-card__indicator--negative';
+                netIndicator.innerHTML = '<span aria-hidden="true">&#x25BC;</span><span>Thieu hut</span>';
+            }
         }
-    };
 
-    // ---- ComponentFactory ----
-    const ComponentFactory = {
-        createHeader: function (title) {
-            const header = document.createElement('header');
-            header.className = 'header';
+        el = document.getElementById('kpi-threshold-val');
+        if (el) el.innerHTML = data.safetyThreshold.value.toFixed(0) + '<span class="kpi-card__unit">' + i18nGetText('ACC001_91') + '</span>';
 
-            const titleEl = document.createElement('h1');
-            titleEl.className = 'header__title';
-            titleEl.setAttribute('role', 'heading');
-            titleEl.setAttribute('aria-level', '1');
-            titleEl.textContent = i18n.getText('ACC001_2');
-            header.appendChild(titleEl);
+        // Threshold indicator
+        var threshIndicator = document.getElementById('kpi-threshold-indicator');
+        if (threshIndicator) {
+            if (data.breachDate) {
+                threshIndicator.className = 'kpi-card__indicator kpi-card__indicator--negative';
+                threshIndicator.innerHTML = '<span aria-hidden="true">&#x26A0;</span><span>' + i18nGetText('ACC001_44') + ': ' + data.breachDate + '</span>';
+            } else {
+                threshIndicator.className = 'kpi-card__indicator kpi-card__indicator--positive';
+                threshIndicator.innerHTML = '<span aria-hidden="true">&#x2713;</span><span>' + i18nGetText('ACC001_45') + '</span>';
+            }
+        }
+    },
 
-            const nav = document.createElement('nav');
-            nav.className = 'header__nav';
-            nav.setAttribute('aria-label', i18n.getText('ACC001_26') + ' ' + i18n.getText('ACC001_62'));
+    createTableRows: function(statements) {
+        var tbody = document.getElementById('table-body');
+        if (!tbody) return;
+        tbody.innerHTML = '';
 
-            const breadcrumb = document.createElement('div');
-            breadcrumb.className = 'breadcrumb';
-            const homeLink = document.createElement('a');
-            homeLink.href = 'hom-001.html';
-            homeLink.setAttribute('aria-label', i18n.getText('ACC001_26'));
-            homeLink.textContent = '/ ' + i18n.getText('ACC001_26');
-            breadcrumb.appendChild(homeLink);
-            const current = document.createElement('span');
-            current.setAttribute('aria-current', 'page');
-            current.textContent = ' / ' + i18n.getText('ACC001_2');
-            breadcrumb.appendChild(current);
-            nav.appendChild(breadcrumb);
+        if (!statements || statements.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="9"><div class="state-empty"><div class="state-empty__icon">&#x1F4CB;</div><div class="state-empty__message">' + i18nGetText('ACC001_36') + '</div></div></td></tr>';
+            return;
+        }
 
-            const exportBtn = document.createElement('button');
-            exportBtn.className = 'btn btn--primary';
-            exportBtn.setAttribute('data-action', 'export');
-            exportBtn.setAttribute('aria-label', i18n.getText('ACC001_4'));
-            exportBtn.innerHTML = '<span>↓</span> ' + i18n.getText('ACC001_4');
-            nav.appendChild(exportBtn);
+        var self = this;
+        statements.forEach(function(s) {
+            var tr = document.createElement('tr');
+            tr.setAttribute('role', 'row');
+            tr.setAttribute('tabindex', '0');
+            tr.setAttribute('aria-label', 'Giao dich ' + s.date + ' ' + i18nGetText('TRANSACTION_TYPE.' + s.type));
 
-            header.appendChild(nav);
-            return header;
-        },
-
-        createKPIBar: function (kpi, breachDate) {
-            const bar = document.createElement('div');
-            bar.className = 'kpi-bar';
-            bar.setAttribute('role', 'region');
-            bar.setAttribute('aria-label', i18n.getText('ACC001_62') + ' ' + i18n.getText('ACC001_62'));
-
-            const cards = [
-                {
-                    value: kpi.totalInflow.value,
-                    label: kpi.totalInflow.label,
-                    indicator: '+12.5% vs H0',
-                    className: 'positive'
-                },
-                {
-                    value: kpi.totalOutflow.value,
-                    label: kpi.totalOutflow.label,
-                    indicator: '+8.2% vs H0',
-                    className: 'negative'
-                },
-                {
-                    value: kpi.netFlow.value,
-                    label: kpi.netFlow.label,
-                    indicator: breachDate ? i18n.getText('ACC001_44') : i18n.getText('ACC001_45'),
-                    className: breachDate ? '' : 'positive'
-                },
-                {
-                    value: kpi.safetyThreshold.value,
-                    label: kpi.safetyThreshold.label,
-                    indicator: 'Minh bạch',
-                    className: ''
-                }
-            ];
-
-            cards.forEach(function (card) {
-                const cardEl = document.createElement('div');
-                cardEl.className = 'kpi-card';
-
-                const label = document.createElement('div');
-                label.className = 'kpi-card__label';
-                label.textContent = card.label;
-                cardEl.appendChild(label);
-
-                const value = document.createElement('div');
-                value.className = 'kpi-card__value';
-                value.textContent = card.value + ' ' + i18n.getText('ACC001_91');
-                cardEl.appendChild(value);
-
-                const indicator = document.createElement('div');
-                indicator.className = 'kpi-card__indicator ' + card.className;
-
-                const dot = document.createElement('span');
-                dot.className = 'dot ' + (card.className === 'positive' ? 'dot--green' : card.className === 'negative' ? 'dot--red' : 'dot--orange');
-                dot.setAttribute('aria-hidden', 'true');
-                indicator.appendChild(dot);
-
-                const text = document.createElement('span');
-                text.textContent = card.indicator;
-                indicator.appendChild(text);
-
-                cardEl.appendChild(indicator);
-                bar.appendChild(cardEl);
-            });
-
-            return bar;
-        },
-
-        createChartContainer: function (cashTrend, breachDate, categories) {
-            const container = document.createElement('section');
-            container.className = 'chart-container';
-            container.setAttribute('role', 'region');
-            container.setAttribute('aria-label', i18n.getText('ACC001_9'));
-
-            const chartHeader = document.createElement('div');
-            chartHeader.className = 'chart-header';
-
-            const title = document.createElement('h2');
-            title.className = 'chart-title';
-            title.setAttribute('aria-level', '2');
-            title.textContent = i18n.getText('ACC001_10');
-            chartHeader.appendChild(title);
-
-            const tabList = document.createElement('div');
-            tabList.className = 'tab-list';
-            tabList.setAttribute('role', 'tablist');
-
-            const tabs = [
-                {id: 'tab-trend', label: i18n.getText('ACC001_9'), active: true, action: 'trend'},
-                {id: 'tab-category', label: i18n.getText('ACC001_11'), active: false, action: 'category'},
-                {id: 'tab-list', label: i18n.getText('ACC001_12'), active: false, action: 'list'}
-            ];
-
-            tabs.forEach(function (tab) {
-                const tabEl = document.createElement('button');
-                tabEl.id = tab.id;
-                tabEl.className = 'tab' + (tab.active ? ' tab--active' : '');
-                tabEl.setAttribute('role', 'tab');
-                tabEl.setAttribute('aria-selected', tab.active ? 'true' : 'false');
-                tabEl.setAttribute('data-action', tab.action);
-                tabEl.setAttribute('aria-label', tab.label);
-                tabEl.textContent = tab.label;
-                tabList.appendChild(tabEl);
-            });
-
-            chartHeader.appendChild(tabList);
-            container.appendChild(chartHeader);
-
-            const caption = document.createElement('div');
-            caption.className = 'chart-caption';
-            caption.textContent = i18n.getText('ACC001_84') + ' vs ' + i18n.getText('ACC001_85') + ' — ' + i18n.getText('ACC001_91') + ' — Công ty ABC Q3 2026';
-            container.appendChild(caption);
-
-            // --- Tab 1: Trend Chart (ACC-001a) ---
-            const trendTab = document.createElement('div');
-            trendTab.className = 'tab-content';
-            trendTab.id = 'content-trend';
-            trendTab.setAttribute('role', 'tabpanel');
-            trendTab.setAttribute('aria-labelledby', 'tab-trend');
-
-            const trendChart = document.createElement('div');
-            trendChart.className = 'chart-echarts';
-            trendChart.setAttribute('role', 'img');
-            trendChart.setAttribute('aria-label', i18n.getText('ACC001_9'));
-            trendChart.id = 'trend-chart';
-            ComponentFactory._renderChart(cashTrend, breachDate, trendChart);
-            trendTab.appendChild(trendChart);
-            container.appendChild(trendTab);
-
-            // --- Tab 2: Category Breakdown (ACC-001b) ---
-            const categoryTab = document.createElement('div');
-            categoryTab.className = 'tab-content';
-            categoryTab.id = 'content-category';
-            categoryTab.setAttribute('role', 'tabpanel');
-            categoryTab.setAttribute('aria-labelledby', 'tab-category');
-            categoryTab.style.visibility = 'hidden';
-            categoryTab.style.opacity = '0';
-            categoryTab.style.position = 'absolute';
-            categoryTab.style.left = '-9999px';
-
-            const categoryCaption = document.createElement('div');
-            categoryCaption.className = 'chart-caption';
-            categoryCaption.textContent = i18n.getText('ACC001_61') + ' — Dòng tiền theo danh mục — Q3 2026';
-            categoryTab.appendChild(categoryCaption);
-
-            const categoryChart = document.createElement('div');
-            categoryChart.className = 'chart-echarts';
-            categoryChart.setAttribute('role', 'img');
-            categoryChart.setAttribute('aria-label', i18n.getText('ACC001_11'));
-            categoryChart.id = 'category-chart';
-            ComponentFactory._renderCategoryChart(categories, categoryChart);
-            categoryTab.appendChild(categoryChart);
-            container.appendChild(categoryTab);
-
-            // --- Tab 3: List Tab (ACC-001c) — table view within chart area as alternative ---
-            // Note: The main table section below handles the list view; this tab hides the chart
-            const listTab = document.createElement('div');
-            listTab.className = 'tab-content';
-            listTab.id = 'content-list';
-            listTab.setAttribute('role', 'tabpanel');
-            listTab.setAttribute('aria-labelledby', 'tab-list');
-            listTab.style.visibility = 'hidden';
-            listTab.style.opacity = '0';
-            listTab.style.position = 'absolute';
-            listTab.style.left = '-9999px';
-
-            const listNote = document.createElement('div');
-            listNote.className = 'chart-caption';
-            listNote.textContent = 'Danh sách chi tiết tại bảng dưới đây';
-            listTab.appendChild(listNote);
-            container.appendChild(listTab);
-
-            return container;
-        },
-
-        _renderCategoryChart: function (categories, container) {
-            // Domain: categoryBreakdown[] → stacked bar chart
-            // Primary: ECharts; Fallback: native SVG bars
-            this._loadEcharts().then(function (echartsLib) {
-                var option = {
-                    tooltip: {
-                        trigger: 'axis',
-                        axisPointer: {type: 'shadow'},
-                        formatter: function (params) {
-                            var html = '<div style="font-size:12px"><strong>' + params[0].name + '</strong><br>';
-                            params.forEach(function (p) {
-                                html += '<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:' + p.color + ';margin-right:4px"></span>' + p.seriesName + ': ' + p.value + ' ' + i18n.getText('ACC001_91') + '<br>';
-                            });
-                            html += '</div>';
-                            return html;
-                        }
-                    },
-                    legend: {
-                        data: [i18n.getText('ACC001_24'), i18n.getText('ACC001_25')],
-                        top: 0,
-                        textStyle: {fontSize: 11, color: '#64748b'}
-                    },
-                    grid: {left: '3%', right: '4%', bottom: '15%', containLabel: true},
-                    xAxis: {
-                        type: 'category',
-                        data: categories.map(function (c) {
-                            return i18n.getText('ACC001_' + (c.category === 'OPERATING' ? '57' : c.category === 'INVESTING' ? '58' : c.category === 'FINANCING' ? '59' : '60'));
-                        }),
-                        axisLabel: {color: '#64748b', fontSize: 10},
-                        axisLine: {show: false},
-                        axisTick: {show: false}
-                    },
-                    yAxis: {
-                        type: 'value',
-                        name: i18n.getText('ACC001_91'),
-                        nameTextStyle: {color: '#64748b', fontSize: 10},
-                        axisLabel: {color: '#94a3b8', fontSize: 10},
-                        splitLine: {show: true, lineStyle: {color: '#f1f5f9', type: 'dashed'}}
-                    },
-                    series: [
-                        {
-                            name: i18n.getText('ACC001_24'),
-                            type: 'bar',
-                            stack: 'total',
-                            data: categories.map(function (c) {
-                                return c.inflow;
-                            }),
-                            itemStyle: {color: '#16a34a'}
-                        },
-                        {
-                            name: i18n.getText('ACC001_25'),
-                            type: 'bar',
-                            stack: 'total',
-                            data: categories.map(function (c) {
-                                return c.outflow;
-                            }),
-                            itemStyle: {color: '#dc2626'}
-                        }
-                    ]
-                };
-                try {
-                    var chartInstance = echartsLib.getInstanceByDom(container);
-                    if (!chartInstance) {
-                        chartInstance = echartsLib.init(container, undefined, {renderer: 'svg'});
-                    }
-                    chartInstance.setOption(option);
-                    container.setAttribute('tabindex', '0');
-                    container.setAttribute('role', 'img');
-                    container.setAttribute('aria-label', i18n.getText('ACC001_11'));
-                } catch (err) {
-                    console.warn('[ACC001] ECharts category chart failed:', err.message);
-                    this._renderCategorySVG(categories, container);
-                }
-            }.bind(this)).catch(function () {
-                this._renderCategorySVG(categories, container);
-            }.bind(this));
-        },
-
-        _renderCategorySVG: function (categories, container) {
-            var svgNS = 'http://www.w3.org/2000/svg';
-            var svg = document.createElementNS(svgNS, 'svg');
-            svg.setAttribute('viewBox', '0 0 500 200');
-            svg.setAttribute('preserveAspectRatio', 'none');
-            svg.setAttribute('role', 'img');
-            svg.setAttribute('aria-label', i18n.getText('ACC001_11'));
-
-            var padding = {top: 30, right: 20, bottom: 40, left: 50};
-            var chartWidth = 500 - padding.left - padding.right;
-            var chartHeight = 200 - padding.top - padding.bottom;
-            var allVals = [];
-            categories.forEach(function (c) {
-                allVals.push(c.inflow);
-                allVals.push(c.outflow);
-            });
-            var maxVal = Math.max.apply(null, allVals);
-            var barWidth = chartWidth / categories.length * 0.6;
-            var barGap = chartWidth / categories.length * 0.4;
-
-            // Grid lines
-            for (var i = 0; i <= 4; i++) {
-                var y = padding.top + (chartHeight / 4) * i;
-                var line = document.createElementNS(svgNS, 'line');
-                line.setAttribute('x1', padding.left);
-                line.setAttribute('y1', y);
-                line.setAttribute('x2', padding.left + chartWidth);
-                line.setAttribute('y2', y);
-                line.setAttribute('class', 'grid-line');
-                svg.appendChild(line);
+            if (s.isBreachDate) {
+                tr.classList.add('row--breach');
             }
 
-            // Y-axis labels
-            for (var j = 0; j <= 4; j++) {
-                var val = maxVal - (maxVal / 4) * j;
-                var y2 = padding.top + (chartHeight / 4) * j;
-                var text = document.createElementNS(svgNS, 'text');
-                text.setAttribute('class', 'y-axis');
-                text.setAttribute('x', padding.left - 8);
-                text.setAttribute('y', y2 + 4);
-                text.setAttribute('text-anchor', 'end');
-                text.textContent = val.toFixed(0);
-                svg.appendChild(text);
+            // 1. Date
+            var td = document.createElement('td');
+            td.textContent = s.date;
+            tr.appendChild(td);
+
+            // 2. Reference (NAP-001, WIT-001)
+            td = document.createElement('td');
+            td.innerHTML = '<span class="ref-code">' + (s.reference || '—') + '</span>';
+            tr.appendChild(td);
+
+            // 3. Type badge
+            td = document.createElement('td');
+            var typeLabel = i18nGetText('TRANSACTION_TYPE.' + s.type);
+            td.innerHTML = '<span class="type-badge type-badge--' + (s.type === 'INFLOW' ? 'inflow' : 'outflow') + '">' + typeLabel + '</span>';
+            tr.appendChild(td);
+
+            // 4. Category
+            td = document.createElement('td');
+            td.textContent = i18nGetText('FLOW_CATEGORY.' + s.category);
+            tr.appendChild(td);
+
+            // 5. Amount (gross, unsigned)
+            td = document.createElement('td');
+            td.innerHTML = '<span class="amount--neutral">' + s.amount.toFixed(1) + ' ' + i18nGetText('ACC001_91') + '</span>';
+            tr.appendChild(td);
+
+            // 6. Net Amount (signed: +amount for INFLOW, -amount for OUTFLOW)
+            td = document.createElement('td');
+            var netAmt = s.netAmount !== undefined ? s.netAmount : (s.type === 'INFLOW' ? s.amount : -s.amount);
+            var netSign = netAmt >= 0 ? '+' : '';
+            td.innerHTML = '<span class="amount--' + (netAmt >= 0 ? 'positive' : 'negative') + '">' + netSign + netAmt.toFixed(1) + ' ' + i18nGetText('ACC001_91') + '</span>';
+            tr.appendChild(td);
+
+            // 7. Cumulative (running total — KEY column for breach detection)
+            td = document.createElement('td');
+            var cumVal = s.cumulative !== undefined ? s.cumulative : 0;
+            var cumClass = 'amount--neutral';
+            if (cumVal < 120) cumClass = 'amount--negative cum--below';
+            else if (cumVal >= 150) cumClass = 'amount--positive';
+            td.innerHTML = '<span class="' + cumClass + '"><strong>' + cumVal.toFixed(1) + '</strong> ' + i18nGetText('ACC001_91') + (s.isBreachDate ? ' <span class="breach-mark" title="' + i18nGetText('ACC001_94') + '">&#x26A0;</span>' : '') + '</span>';
+            tr.appendChild(td);
+
+            // 8. Status badge
+            td = document.createElement('td');
+            var badgeClass = 'badge--' + s.status.toLowerCase();
+            td.innerHTML = '<span class="badge ' + badgeClass + '">' + i18nGetText('MOVEMENT_STATUS.' + s.status) + '</span>';
+            tr.appendChild(td);
+
+            // 9. Description
+            td = document.createElement('td');
+            td.textContent = s.description;
+            tr.appendChild(td);
+
+            // Keyboard: Enter = click
+            tr.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    tr.style.outline = '2px solid var(--uk-app-primary)';
+                    setTimeout(function() { tr.style.outline = ''; }, 500);
+                }
+            });
+
+            tbody.appendChild(tr);
+        });
+    },
+
+    createPagination: function(pagination) {
+        var totalCount = document.getElementById('total-count');
+        var pageInfo = document.getElementById('page-info');
+        var totalPages = document.getElementById('total-pages');
+        var btnPrev = document.getElementById('btn-prev');
+        var btnNext = document.getElementById('btn-next');
+        if (totalCount) totalCount.textContent = pagination.total;
+        if (pageInfo) pageInfo.textContent = pagination.current;
+        if (totalPages) totalPages.textContent = pagination.totalPages;
+        if (btnPrev) btnPrev.disabled = pagination.current <= 1;
+        if (btnNext) btnNext.disabled = pagination.current >= pagination.totalPages;
+    },
+
+    showLoading: function(containerId) {
+        var el = document.getElementById(containerId);
+        if (!el) return;
+        if (containerId === 'table-body') {
+            el.innerHTML = '<tr><td colspan="6"><div style="padding:40px;text-align:center;color:var(--uk-app-text-muted)">' + i18nGetText('ACC001_37') + '</div></td></tr>';
+        }
+    },
+
+    showError: function(containerId, retryFn) {
+        var el = document.getElementById(containerId);
+        if (!el) return;
+        var msg = i18nGetText('ACC001_38');
+        el.innerHTML = '<tr><td colspan="6"><div class="state-error"><div class="state-error__icon">&#x26A0;</div><div class="state-error__message">' + msg + '</div><button class="btn btn--outline" onclick="window._retryFn()">' + i18nGetText('ACC001_39') + '</button></div></td></tr>';
+        window._retryFn = retryFn;
+    }
+};
+
+// ============================================================
+// SCREEN CONTROLLER
+// ============================================================
+var ScreenController = {
+    state: 'INITIAL', // INITIAL -> LOADING -> LOADED -> ERROR
+    currentQuery: {
+        accountId: 'ABC-COMPANY',
+        period: { year: 2026, quarter: 3 },
+        filters: {},
+        sort: 'date',
+        order: 'desc',
+        page: 1,
+        pageSize: 50
+    },
+    currentData: null,
+    activeTab: 'list',
+
+    init: function() {
+        i18nApplyAll();
+        this._bindEvents();
+        this._loadData();
+    },
+
+    _loadData: function() {
+        var self = this;
+        this.state = 'LOADING';
+
+        MockService.loadAll(this.currentQuery, function(data) {
+            self.currentData = data;
+            self._renderKPI(data);
+            self._renderTable(data);
+            self.state = 'LOADED';
+
+            // ALGO-005: scroll to breach row if present
+            if (data.breachDate) {
+                var drill = DomainDataSource.drillDownToBreach(
+                    self.currentQuery.accountId,
+                    data.breachDate,
+                    self.currentQuery.period
+                );
+                if (drill.targetPage !== 1) {
+                    self._goToPage(drill.targetPage);
+                } else {
+                    self._scrollToBreachRow(data.breachDate);
+                }
             }
+        });
+    },
 
-            // Bars
-            categories.forEach(function (cat, idx) {
-                var x = padding.left + (idx * (barWidth + barGap)) + (barGap / 2);
+    _renderKPI: function(data) {
+        ComponentFactory.createKPICards(data);
+    },
 
-                // Inflow bar
-                var inflowHeight = (cat.inflow / maxVal) * chartHeight;
-                var inflowRect = document.createElementNS(svgNS, 'rect');
-                inflowRect.setAttribute('x', x);
-                inflowRect.setAttribute('y', padding.top + chartHeight - inflowHeight);
-                inflowRect.setAttribute('width', barWidth);
-                inflowRect.setAttribute('height', inflowHeight);
-                inflowRect.setAttribute('fill', '#16a34a');
-                inflowRect.setAttribute('aria-label', i18n.getText('ACC001_24') + ': ' + cat.inflow + ' ' + i18n.getText('ACC001_91'));
-                svg.appendChild(inflowRect);
+    _renderTable: function(data) {
+        ComponentFactory.createTableRows(data.statements);
+        ComponentFactory.createPagination(data.pagination);
+    },
 
-                // Outflow bar
-                var outflowHeight = (cat.outflow / maxVal) * chartHeight;
-                var outflowRect = document.createElementNS(svgNS, 'rect');
-                outflowRect.setAttribute('x', x);
-                outflowRect.setAttribute('y', padding.top + chartHeight - inflowHeight - outflowHeight);
-                outflowRect.setAttribute('width', barWidth);
-                outflowRect.setAttribute('height', outflowHeight);
-                outflowRect.setAttribute('fill', '#dc2626');
-                outflowRect.setAttribute('aria-label', i18n.getText('ACC001_25') + ': ' + cat.outflow + ' ' + i18n.getText('ACC001_91'));
-                svg.appendChild(outflowRect);
+    _scrollToBreachRow: function(breachDate) {
+        var rows = document.querySelectorAll('#table-body tr');
+        for (var i = 0; i < rows.length; i++) {
+            var cells = rows[i].querySelectorAll('td');
+            if (cells[0] && cells[0].textContent.trim() === breachDate) {
+                rows[i].scrollIntoView({ behavior: 'smooth', block: 'center' });
+                rows[i].style.outline = '2px solid var(--uk-app-danger)';
+                setTimeout(function() { rows[i].style.outline = ''; }, 2000);
+                break;
+            }
+        }
+    },
 
-                // X-axis label
-                var label = document.createElementNS(svgNS, 'text');
-                label.setAttribute('class', 'x-axis');
-                label.setAttribute('x', x + barWidth / 2);
-                label.setAttribute('y', padding.top + chartHeight + 15);
-                label.setAttribute('text-anchor', 'middle');
-                label.textContent = i18n.getText('ACC001_' + (cat.category === 'OPERATING' ? '57' : cat.category === 'INVESTING' ? '58' : cat.category === 'FINANCING' ? '59' : '60'));
-                svg.appendChild(label);
+    _goToPage: function(page) {
+        this.currentQuery.page = page;
+        var self = this;
+        MockService.loadAll(this.currentQuery, function(data) {
+            self.currentData = data;
+            self._renderTable(data);
+        });
+    },
+
+    _bindEvents: function() {
+        var self = this;
+
+        // Tab switching
+        document.querySelectorAll('.tab').forEach(function(tab) {
+            tab.addEventListener('click', function() {
+                var tabName = this.getAttribute('data-tab');
+                self._switchTab(tabName);
             });
+        });
 
-            container.appendChild(svg);
-        },
+        // Filter apply
+        document.getElementById('btn-apply-filter').addEventListener('click', function() {
+            self.currentQuery.filters = {
+                category: document.getElementById('filter-category').value ? [document.getElementById('filter-category').value] : [],
+                status: document.getElementById('filter-status').value ? [document.getElementById('filter-status').value] : [],
+                type: document.getElementById('filter-type').value ? [document.getElementById('filter-type').value] : []
+            };
+            self.currentQuery.page = 1;
+            self._loadData();
+        });
 
-        createTableSection: function (movements, pagination, filters) {
-            const section = document.createElement('section');
-            section.className = 'table-section';
-            section.setAttribute('role', 'region');
-            section.setAttribute('aria-label', i18n.getText('ACC001_12'));
+        // Filter clear
+        document.getElementById('btn-clear-filter').addEventListener('click', function() {
+            document.getElementById('filter-category').value = '';
+            document.getElementById('filter-status').value = '';
+            document.getElementById('filter-type').value = '';
+            self.currentQuery.filters = {};
+            self.currentQuery.page = 1;
+            self._loadData();
+        });
 
-            const header = document.createElement('div');
-            header.className = 'table-header';
-
-            const title = document.createElement('h2');
-            title.className = 'table-title';
-            title.setAttribute('aria-level', '2');
-            title.textContent = i18n.getText('ACC001_12');
-            header.appendChild(title);
-
-            const filtersRow = document.createElement('div');
-            filtersRow.className = 'filters';
-
-            // Category filter (select)
-            const catGroup = document.createElement('div');
-            catGroup.className = 'filter-group';
-            const catLabel = document.createElement('span');
-            catLabel.className = 'filter-label';
-            catLabel.textContent = i18n.getText('ACC001_13') + ':';
-            catGroup.appendChild(catLabel);
-            const catSelect = document.createElement('select');
-            catSelect.className = 'select';
-            catSelect.setAttribute('data-filter', 'category');
-            catSelect.setAttribute('aria-label', i18n.getText('ACC001_13'));
-            const catOptions = [
-                {value: 'all', label: i18n.getText('ACC001_31')},
-                {value: 'OPERATING', label: i18n.getText('ACC001_57')},
-                {value: 'INVESTING', label: i18n.getText('ACC001_58')},
-                {value: 'FINANCING', label: i18n.getText('ACC001_59')},
-                {value: 'TRANSFER', label: i18n.getText('ACC001_60')}
-            ];
-            catOptions.forEach(function (opt) {
-                const option = document.createElement('option');
-                option.value = opt.value;
-                option.textContent = opt.label;
-                catSelect.appendChild(option);
-            });
-            catGroup.appendChild(catSelect);
-            filtersRow.appendChild(catGroup);
-
-            // Status filter (select)
-            const statGroup = document.createElement('div');
-            statGroup.className = 'filter-group';
-            const statLabel = document.createElement('span');
-            statLabel.className = 'filter-label';
-            statLabel.textContent = i18n.getText('ACC001_14') + ':';
-            statGroup.appendChild(statLabel);
-            const statSelect = document.createElement('select');
-            statSelect.className = 'select';
-            statSelect.setAttribute('data-filter', 'status');
-            statSelect.setAttribute('aria-label', i18n.getText('ACC001_14'));
-            const statOptions = [
-                {value: 'all', label: i18n.getText('ACC001_31')},
-                {value: 'COMPLETED', label: i18n.getText('ACC001_47')},
-                {value: 'PENDING', label: i18n.getText('ACC001_48')},
-                {value: 'BREACH', label: i18n.getText('ACC001_44')},
-                {value: 'FAILED', label: i18n.getText('ACC001_49')}
-            ];
-            statOptions.forEach(function (opt) {
-                const option = document.createElement('option');
-                option.value = opt.value;
-                option.textContent = opt.label;
-                statSelect.appendChild(option);
-            });
-            statGroup.appendChild(statSelect);
-            filtersRow.appendChild(statGroup);
-
-            // Type filter (select)
-            const typeGroup = document.createElement('div');
-            typeGroup.className = 'filter-group';
-            const typeLabel = document.createElement('span');
-            typeLabel.className = 'filter-label';
-            typeLabel.textContent = i18n.getText('ACC001_15') + ':';
-            typeGroup.appendChild(typeLabel);
-            const typeSelect = document.createElement('select');
-            typeSelect.className = 'select';
-            typeSelect.setAttribute('data-filter', 'type');
-            typeSelect.setAttribute('aria-label', i18n.getText('ACC001_15'));
-            const typeOptions = [
-                {value: 'all', label: i18n.getText('ACC001_31')},
-                {value: 'INFLOW', label: i18n.getText('ACC001_24')},
-                {value: 'OUTFLOW', label: i18n.getText('ACC001_25')}
-            ];
-            typeOptions.forEach(function (opt) {
-                const option = document.createElement('option');
-                option.value = opt.value;
-                option.textContent = opt.label;
-                typeSelect.appendChild(option);
-            });
-            typeGroup.appendChild(typeSelect);
-            filtersRow.appendChild(typeGroup);
-
-            // Date range filter
-            const dateGroup = document.createElement('div');
-            dateGroup.className = 'filter-group';
-            const dateLabel = document.createElement('span');
-            dateLabel.className = 'filter-label';
-            dateLabel.textContent = i18n.getText('ACC001_16') + ':';
-            dateGroup.appendChild(dateLabel);
-            const dateFrom = document.createElement('input');
-            dateFrom.type = 'date';
-            dateFrom.className = 'date-range';
-            dateFrom.setAttribute('data-filter', 'dateFrom');
-            dateFrom.setAttribute('aria-label', 'Từ ngày');
-            const dateTo = document.createElement('input');
-            dateTo.type = 'date';
-            dateTo.className = 'date-range';
-            dateTo.setAttribute('data-filter', 'dateTo');
-            dateTo.setAttribute('aria-label', 'Đến ngày');
-            dateGroup.appendChild(dateFrom);
-            dateGroup.appendChild(dateTo);
-            filtersRow.appendChild(dateGroup);
-
-            // Apply filters button
-            const applyBtn = document.createElement('button');
-            applyBtn.className = 'btn btn--outline btn--sm';
-            applyBtn.setAttribute('data-action', 'apply-filters');
-            applyBtn.setAttribute('aria-label', i18n.getText('ACC001_29'));
-            applyBtn.textContent = i18n.getText('ACC001_29');
-            filtersRow.appendChild(applyBtn);
-
-            // Clear filters button
-            const clearBtn = document.createElement('button');
-            clearBtn.className = 'btn btn--outline btn--sm';
-            clearBtn.setAttribute('data-action', 'clear-filters');
-            clearBtn.setAttribute('aria-label', i18n.getText('ACC001_30'));
-            clearBtn.textContent = i18n.getText('ACC001_30');
-            filtersRow.appendChild(clearBtn);
-
-            header.appendChild(filtersRow);
-            section.appendChild(header);
-
-            // Table
-            const tableWrapper = document.createElement('div');
-            tableWrapper.className = 'table-wrapper';
-            tableWrapper.setAttribute('tabindex', '0');
-            tableWrapper.setAttribute('role', 'table');
-            tableWrapper.setAttribute('aria-label', i18n.getText('ACC001_12') + ' — ' + pagination.total + ' ' + i18n.getText('ACC001_95'));
-
-            const table = document.createElement('table');
-            table.className = 'data-table';
-
-            const thead = document.createElement('thead');
-            const headerRow = document.createElement('tr');
-            const columns = [
-                {key: 'date', label: i18n.getText('ACC001_17')},
-                {key: 'type', label: i18n.getText('ACC001_15')},
-                {key: 'category', label: i18n.getText('ACC001_13')},
-                {key: 'description', label: i18n.getText('ACC001_52')},
-                {key: 'amount', label: i18n.getText('ACC001_18')},
-                {key: 'status', label: i18n.getText('ACC001_14')},
-                {key: 'action', label: i18n.getText('ACC001_19')}
-            ];
-            columns.forEach(function (col) {
-                const th = document.createElement('th');
-                th.setAttribute('scope', 'col');
-                th.textContent = col.label;
-                headerRow.appendChild(th);
-            });
-            thead.appendChild(headerRow);
-            table.appendChild(thead);
-
-            const tbody = document.createElement('tbody');
-            movements.forEach(function (movement) {
-                const row = tbody.appendChild(document.createElement('tr'));
-                row.setAttribute('data-movement-id', movement.id);
-                row.setAttribute('role', 'row');
-
-                const dateCell = row.appendChild(document.createElement('td'));
-                dateCell.textContent = movement.date;
-                dateCell.setAttribute('role', 'cell');
-
-                const typeCell = row.appendChild(document.createElement('td'));
-                typeCell.setAttribute('role', 'cell');
-                const typeBadge = document.createElement('span');
-                typeBadge.className = 'badge ' + (movement.type === 'INFLOW' ? 'badge--completed' : 'badge--pending');
-                typeBadge.innerHTML = '<span class="dot ' + (movement.type === 'INFLOW' ? 'dot--green' : 'dot--red') + '" aria-hidden="true"></span> ' + i18n.getText(movement.type === 'INFLOW' ? 'ACC001_24' : 'ACC001_25');
-                typeCell.appendChild(typeBadge);
-
-                const catCell = row.appendChild(document.createElement('td'));
-                catCell.textContent = i18n.getText('ACC001_' + (movement.category === 'OPERATING' ? '57' : movement.category === 'INVESTING' ? '58' : movement.category === 'FINANCING' ? '59' : '60'));
-                catCell.setAttribute('role', 'cell');
-
-                const descCell = row.appendChild(document.createElement('td'));
-                descCell.textContent = movement.description;
-                descCell.setAttribute('role', 'cell');
-
-                const amountCell = row.appendChild(document.createElement('td'));
-                amountCell.setAttribute('role', 'cell');
-                const amountEl = document.createElement('span');
-                amountEl.className = 'amount--' + (movement.type === 'INFLOW' ? 'positive' : 'negative');
-                amountEl.textContent = (movement.type === 'INFLOW' ? '+' : '-') + movement.amount + ' ' + i18n.getText('ACC001_91');
-                amountCell.appendChild(amountEl);
-
-                const statusCell = row.appendChild(document.createElement('td'));
-                statusCell.setAttribute('role', 'cell');
-                const statusBadge = document.createElement('span');
-                statusBadge.className = 'badge badge--' + movement.status.toLowerCase();
-                const statusDot = document.createElement('span');
-                statusDot.className = 'dot ' + (movement.status === 'COMPLETED' ? 'dot--green' : movement.status === 'PENDING' ? 'dot--orange' : movement.status === 'BREACH' ? 'dot--red' : 'dot--red');
-                statusDot.setAttribute('aria-hidden', 'true');
-                statusBadge.appendChild(statusDot);
-                statusBadge.appendChild(document.createTextNode(' ' + i18n.getText('ACC001_' + (movement.status === 'COMPLETED' ? '47' : movement.status === 'PENDING' ? '48' : movement.status === 'BREACH' ? '44' : '49'))));
-                statusCell.appendChild(statusBadge);
-
-                // Flag breach rows
-                if (movement.status === 'BREACH') {
-                    row.style.backgroundColor = 'rgba(220, 38, 38, 0.05)';
+        // Sort
+        document.querySelectorAll('.sortable').forEach(function(th) {
+            th.addEventListener('click', function() {
+                var field = this.getAttribute('data-sort');
+                if (self.currentQuery.sort === field) {
+                    self.currentQuery.order = self.currentQuery.order === 'asc' ? 'desc' : 'asc';
+                } else {
+                    self.currentQuery.sort = field;
+                    self.currentQuery.order = 'desc';
                 }
-
-                const actionCell = row.appendChild(document.createElement('td'));
-                actionCell.setAttribute('role', 'cell');
-                actionCell.style.textAlign = 'center';
-                const editBtn = document.createElement('button');
-                editBtn.className = 'btn btn--outline btn--sm';
-                editBtn.setAttribute('data-action', 'edit-category');
-                editBtn.setAttribute('data-movement-id', movement.id);
-                editBtn.setAttribute('aria-label', i18n.getText('ACC001_20'));
-                editBtn.innerHTML = '✎';
-                actionCell.appendChild(editBtn);
-
-                row.setAttribute('role', 'row');
+                self.currentQuery.page = 1;
+                self._loadData();
             });
-            table.appendChild(tbody);
-            tableWrapper.appendChild(table);
-            section.appendChild(tableWrapper);
+        });
 
-            // Pagination
-            const paginationEl = ComponentFactory.createPagination(pagination);
-            section.appendChild(paginationEl);
+        // Pagination
+        document.getElementById('btn-prev').addEventListener('click', function() {
+            if (self.currentQuery.page > 1) {
+                self._goToPage(self.currentQuery.page - 1);
+            }
+        });
+        document.getElementById('btn-next').addEventListener('click', function() {
+            if (self.currentData && self.currentQuery.page < self.currentData.pagination.totalPages) {
+                self._goToPage(self.currentQuery.page + 1);
+            }
+        });
 
-            return section;
-        },
+        // Export
+        document.getElementById('btn-export').addEventListener('click', function() {
+            MockService.exportData();
+        });
 
-        createPagination: function (pagination) {
-            const pag = document.createElement('div');
-            pag.className = 'pagination';
+        // Period change
+        document.getElementById('period-selector').addEventListener('change', function() {
+            self._loadData();
+        });
+    },
 
-            const info = document.createElement('div');
-            info.className = 'pagination__info';
-            info.textContent = 'Hiển thị ' + (((pagination.current - 1) * pagination.pageSize) + 1) + '-' + Math.min(pagination.current * pagination.pageSize, pagination.total) + ' của ' + pagination.total;
-            pag.appendChild(info);
+    _refreshChartHeader: function() {
+        var chartTitle = document.getElementById('chart-title');
+        var chartCaption = document.getElementById('chart-caption');
+        if (!chartTitle || !chartCaption) return;
+        if (this.activeTab === 'category') {
+            chartTitle.textContent = i18nGetText('ACC001_CAT_TITLE');
+            chartCaption.textContent = i18nGetText('ACC001_CAT_CAPTION');
+        } else if (this.activeTab === 'trend') {
+            chartTitle.textContent = i18nGetText('ACC001_TREND_TITLE');
+            chartCaption.textContent = i18nGetText('ACC001_TREND_CAPTION');
+        } else {
+            chartTitle.textContent = i18nGetText('ACC001_TREND_TITLE');
+            chartCaption.textContent = i18nGetText('ACC001_LIST_CAPTION');
+        }
+    },
 
-            const controls = document.createElement('div');
-            controls.className = 'pagination__controls';
+    _switchTab: function(tabName) {
+        var self = this;
+        this.activeTab = tabName;
 
-            const sizeSelect = document.createElement('select');
-            sizeSelect.className = 'pagination__size';
-            sizeSelect.setAttribute('data-action', 'page-size');
-            sizeSelect.setAttribute('aria-label', i18n.getText('ACC001_89'));
-            [10, 20, 50, 100].forEach(function (size) {
-                const opt = document.createElement('option');
-                opt.value = size;
-                opt.textContent = size + ' / trang';
-                if (size === pagination.pageSize) opt.selected = true;
-                sizeSelect.appendChild(opt);
-            });
-            controls.appendChild(sizeSelect);
+        // Update tab UI
+        document.querySelectorAll('.tab').forEach(function(t) {
+            var isActive = t.getAttribute('data-tab') === tabName;
+            t.classList.toggle('tab--active', isActive);
+            t.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        });
 
-            const prevBtn = document.createElement('button');
-            prevBtn.className = 'btn btn--outline btn--sm';
-            prevBtn.setAttribute('data-action', 'prev-page');
-            prevBtn.disabled = pagination.current === 1;
-            prevBtn.setAttribute('aria-label', i18n.getText('ACC001_27'));
-            prevBtn.textContent = '←';
-            controls.appendChild(prevBtn);
+        // Update content visibility
+        document.querySelectorAll('.tab-content').forEach(function(c) {
+            c.classList.toggle('tab-content--active', false);
+        });
 
-            const nextBtn = document.createElement('button');
-            nextBtn.className = 'btn btn--outline btn--sm';
-            nextBtn.setAttribute('data-action', 'next-page');
-            nextBtn.disabled = pagination.current === pagination.totalPages;
-            nextBtn.setAttribute('aria-label', 'Kế tiếp');
-            nextBtn.textContent = '→';
-            controls.appendChild(nextBtn);
+        // Dynamic chart title + caption per tab (via i18n)
+        this._refreshChartHeader();
 
-            pag.appendChild(controls);
-            return pag;
-        },
+        if (tabName === 'category') {
+            document.getElementById('content-category').classList.add('tab-content--active');
+            document.getElementById('content-list').classList.remove('tab-content--active');
+            this._loadCategoryChart();
+        } else if (tabName === 'trend') {
+            document.getElementById('content-trend').classList.add('tab-content--active');
+            document.getElementById('content-list').classList.remove('tab-content--active');
+            this._loadTrendChart();
+        } else {
+            document.getElementById('content-list').classList.add('tab-content--active');
+        }
+    },
 
-        createLoadingState: function () {
-            const state = document.createElement('div');
-            state.className = 'loading-skeleton';
-            state.setAttribute('role', 'status');
-            state.setAttribute('aria-live', 'polite');
-            state.setAttribute('aria-label', i18n.getText('ACC001_37'));
+    _loadCategoryChart: function() {
+        var self = this;
+        MockService.loadCategory(this.currentQuery, function(data) {
+            self._renderCategoryChart(data);
+        });
+    },
 
-            const lines = [1, 2, 3, 4, 5, 6].map(function () {
-                const line = document.createElement('div');
-                line.className = 'skeleton-line';
-                return line;
-            });
-            const shortLine = document.createElement('div');
-            shortLine.className = 'skeleton-line skeleton-line--short';
+    _loadTrendChart: function() {
+        var self = this;
+        MockService.loadTrend(this.currentQuery, function(data) {
+            self._renderTrendChart(data);
+        });
+    },
 
-            lines.forEach(function (line) {
-                state.appendChild(line);
-            });
-            state.appendChild(shortLine);
-            return state;
-        },
+    _renderCategoryChart: function(data) {
+        var self = this;
+        var container = document.getElementById('chart-category');
+        if (!container) return;
 
-        createEmptyState: function () {
-            const state = document.createElement('div');
-            state.className = 'empty-state';
-            state.setAttribute('role', 'status');
-            state.setAttribute('aria-label', i18n.getText('ACC001_36'));
+        // Fill summary panel
+        var fmt = function(v) { return (v >= 0 ? '+' : '') + v.toFixed(1) + ' ' + i18nGetText('ACC001_91'); };
+        var setText = function(id, val) { var el = document.getElementById(id); if (el) el.textContent = val; };
+        setText('cat-total-in', fmt(data.totalInflow.value));
+        setText('cat-total-out', fmt(data.totalOutflow.value));
+        var netEl = document.getElementById('cat-net');
+        if (netEl) {
+            netEl.textContent = fmt(data.totalInflow.value - data.totalOutflow.value);
+            netEl.className = 'summary-row__value ' + (data.totalInflow.value - data.totalOutflow.value >= 0 ? 'summary-row__value--positive' : 'summary-row__value--negative');
+        }
+        setText('cat-count', data.transactionCount || 0);
+        // Find top category
+        var top = null;
+        data.categories.forEach(function(c) {
+            if (!top || c.total > top.total) top = c;
+        });
+        setText('cat-top', top ? i18nGetText('FLOW_CATEGORY.' + top.category) : i18nGetText('ACC001_87'));
 
-            const icon = document.createElement('div');
-            icon.className = 'empty-state__icon';
-            icon.setAttribute('aria-hidden', 'true');
-            icon.textContent = '📊';
-            state.appendChild(icon);
+        loadEcharts().then(function(echarts) {
+            var cats = data.categories;
+            var labels = cats.map(function(c) { return i18nGetText('FLOW_CATEGORY.' + c.category); });
+            var inflows = cats.map(function(c) { return c.inflow; });
+            var outflows = cats.map(function(c) { return -c.outflow; }); // negative for visual below
 
-            const msg = document.createElement('p');
-            msg.textContent = i18n.getText('ACC001_36');
-            state.appendChild(msg);
-
-            return state;
-        },
-
-        createErrorState: function (message) {
-            const state = document.createElement('div');
-            state.className = 'error-state';
-            state.setAttribute('role', 'alert');
-            state.setAttribute('aria-live', 'assertive');
-
-            const icon = document.createElement('div');
-            icon.className = 'error-state__icon';
-            icon.setAttribute('aria-hidden', 'true');
-            icon.textContent = '⚠';
-            state.appendChild(icon);
-
-            const msg = document.createElement('p');
-            msg.className = 'error-state__message';
-            msg.textContent = message || i18n.getText('ACC001_38');
-            state.appendChild(msg);
-
-            const retryBtn = document.createElement('button');
-            retryBtn.className = 'btn btn--outline';
-            retryBtn.setAttribute('data-action', 'retry');
-            retryBtn.setAttribute('aria-label', i18n.getText('ACC001_39'));
-            retryBtn.textContent = i18n.getText('ACC001_39');
-            state.appendChild(retryBtn);
-
-            return state;
-        },
-
-        _loadEcharts: function () {
-            // Mirrors load-echarts.ts: dynamic script injection with promise caching
-            return new Promise(function (resolve, reject) {
-                if (typeof echarts !== 'undefined' && echarts.init) {
-                    resolve(echarts);
-                    return;
-                }
-                var scriptId = 'echarts-vendor-acc';
-                if (document.getElementById(scriptId)) {
-                    var pollCount = 0;
-                    var pollInterval = setInterval(function () {
-                        pollCount++;
-                        if (typeof echarts !== 'undefined' && echarts.init) {
-                            clearInterval(pollInterval);
-                            resolve(echarts);
-                        } else if (pollCount > 100) {
-                            clearInterval(pollInterval);
-                            reject(new Error('ECharts script timed out'));
-                        }
-                    }, 300);
-                    return;
-                }
-                var script = document.createElement('script');
-                script.id = scriptId;
-                script.src = 'https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js';
-                script.onload = function () {
-                    if (typeof echarts !== 'undefined' && echarts.init) {
-                        resolve(echarts);
-                    } else {
-                        reject(new Error('ECharts loaded but init not found'));
-                    }
-                };
-                script.onerror = function () {
-                    var altScript = document.createElement('script');
-                    altScript.src = 'https://unpkg.com/echarts@5.6.0/dist/echarts.min.js';
-                    altScript.onload = function () {
-                        if (typeof echarts !== 'undefined' && echarts.init) {
-                            resolve(echarts);
-                        } else {
-                            reject(new Error('ECharts alt CDN failed'));
-                        }
-                    };
-                    altScript.onerror = function () {
-                        reject(new Error('ECharts CDN unavailable'));
-                    };
-                    document.head.appendChild(altScript);
-                };
-                document.head.appendChild(script);
-            });
-        },
-
-        _renderChart: function (cashTrend, breachDate, container) {
-            // Domain: CashTrendVO → analytical result → chart visualization
-            // Primary: ECharts (npm ^5.6.0); Fallback: native SVG
-            ComponentFactory._loadEcharts().then(function (echartsLib) {
-                ComponentFactory._renderChartECharts(cashTrend, breachDate, container, echartsLib);
-            }).catch(function (err) {
-                console.warn('[ACC001] ECharts unavailable, using SVG:', err.message);
-                ComponentFactory._renderChartSVG(cashTrend, breachDate, container);
-            });
-        },
-
-        _renderChartECharts: function (cashTrend, breachDate, container, echartsLib) {
-            var periods = cashTrend.periods;
-            var actualValues = cashTrend.actual;
-            var threshold = cashTrend.safetyThreshold;
-
-            var option = {
+            var chart = echarts.init(container);
+            chart.setOption({
                 tooltip: {
                     trigger: 'axis',
-                    axisPointer: {type: 'cross', label: {backgroundColor: '#ffffff'}},
-                    formatter: function (params) {
-                        var html = '<div style="font-size:12px"><strong>' + params[0].name + '</strong><br>';
-                        params.forEach(function (p) {
-                            html += '<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:' + p.color + ';margin-right:4px"></span>' + p.seriesName + ': ' + p.value + ' ' + i18n.getText('ACC001_91') + '<br>';
+                    axisPointer: { type: 'shadow' },
+                    formatter: function(params) {
+                        var lines = [];
+                        params.forEach(function(p) {
+                            var val = Math.abs(p.value);
+                            lines.push(p.marker + ' ' + p.seriesName + ': ' + val.toFixed(1) + ' ' + i18nGetText('ACC001_91'));
                         });
-                        html += '</div>';
-                        return html;
+                        return lines.join('<br/>');
                     }
                 },
-                legend: {
-                    data: [i18n.getText('ACC001_85'), 'Ngưỡng ' + i18n.getText('ACC001_91')],
-                    top: 0,
-                    textStyle: {fontSize: 11, color: '#64748b'}
-                },
-                grid: {left: '3%', right: '4%', bottom: '15%', containLabel: true},
+                legend: { show: false },
+                grid: { left: 16, right: 16, top: 16, bottom: 32, containLabel: true },
                 xAxis: {
                     type: 'category',
-                    data: periods,
-                    boundaryGap: false,
-                    axisLabel: {color: '#64748b', fontSize: 10},
-                    axisLine: {show: false},
-                    axisTick: {show: false}
+                    data: labels,
+                    axisLabel: { color: '#64748b', fontSize: 12 },
+                    axisLine: { lineStyle: { color: '#e2e8f0' } }
                 },
                 yAxis: {
                     type: 'value',
-                    name: i18n.getText('ACC001_91'),
-                    nameTextStyle: {color: '#64748b', fontSize: 10},
-                    axisLabel: {color: '#94a3b8', fontSize: 10},
-                    splitLine: {show: true, lineStyle: {color: '#f1f5f9', type: 'dashed'}}
+                    axisLabel: {
+                        color: '#64748b', fontSize: 11,
+                        formatter: function(v) { return Math.abs(v).toFixed(0); }
+                    },
+                    splitLine: { lineStyle: { color: '#f1f5f9' } }
                 },
                 series: [
                     {
-                        name: i18n.getText('ACC001_85'),
-                        type: 'line',
-                        data: actualValues,
-                        symbol: 'circle',
-                        symbolSize: 5,
-                        lineStyle: {color: '#2563eb', width: 2.5},
-                        itemStyle: {color: '#2563eb'},
-                        areaStyle: {color: 'rgba(37,99,235,0.15)'},
-                        emphasis: {symbol: 'circle', symbolSize: 8}
+                        name: i18nGetText('ACC001_24'),
+                        type: 'bar',
+                        data: inflows,
+                        itemStyle: { color: '#16a34a', borderRadius: [4, 4, 0, 0] },
+                        label: {
+                            show: true, position: 'top', color: '#16a34a', fontSize: 11, fontWeight: 600,
+                            formatter: function(p) { return inflows[p.dataIndex] > 0 ? inflows[p.dataIndex].toFixed(1) : ''; }
+                        }
                     },
                     {
-                        name: 'Ngưỡng ' + i18n.getText('ACC001_91'),
-                        type: 'line',
-                        data: actualValues.map(function () {
-                            return threshold;
-                        }),
-                        symbol: 'none',
-                        lineStyle: {color: '#dc2626', width: 1.5, type: 'dashed'}
+                        name: i18nGetText('ACC001_25'),
+                        type: 'bar',
+                        data: outflows,
+                        itemStyle: { color: '#dc2626', borderRadius: [0, 0, 4, 4] },
+                        label: {
+                            show: true, position: 'bottom', color: '#dc2626', fontSize: 11, fontWeight: 600,
+                            formatter: function(p) { return outflows[p.dataIndex] < 0 ? Math.abs(outflows[p.dataIndex]).toFixed(1) : ''; }
+                        }
                     }
                 ]
-            };
-
-            // Breach marker (Domain: cashShortfall.breachDate → 2026-08-25)
-            if (breachDate) {
-                var breachIdx = periods.indexOf(breachDate);
-                if (breachIdx === -1) breachIdx = 4; // Default to 5th period (Q3 start)
-                option.series[0].markLine = {
-                    symbol: ['none', 'none'],
-                    label: {show: true, formatter: i18n.getText('ACC001_44'), color: '#dc2626', fontSize: 10},
-                    lineStyle: {color: '#dc2626', width: 1.5, type: 'dashed'},
-                    data: [{
-                        name: i18n.getText('ACC001_44'),
-                        xAxis: periods[breachIdx],
-                        label: {
-                            formatter: i18n.getText('ACC001_83') + ': ' + breachDate,
-                            color: '#dc2626',
-                            fontSize: 10
-                        },
-                        lineStyle: {color: '#dc2626', width: 1.5, type: 'dashed'}
-                    }]
-                };
-            }
-
-            try {
-                var chartInstance = echartsLib.getInstanceByDom(container);
-                if (!chartInstance) {
-                    chartInstance = echartsLib.init(container, undefined, {renderer: 'svg'});
-                }
-                chartInstance.setOption(option);
-                container.setAttribute('tabindex', '0');
-                container.setAttribute('role', 'img');
-                container.setAttribute('aria-label', i18n.getText('ACC001_9'));
-            } catch (err) {
-                console.warn('[ACC001] ECharts init failed:', err.message);
-                this._renderChartSVG(cashTrend, breachDate, container);
-            }
-        },
-
-        _renderChartSVG: function (cashTrend, breachDate, container) {
-            // Native SVG fallback
-            var svgNS = 'http://www.w3.org/2000/svg';
-            var svg = document.createElementNS(svgNS, 'svg');
-            svg.setAttribute('viewBox', '0 0 500 200');
-            svg.setAttribute('preserveAspectRatio', 'none');
-            svg.setAttribute('role', 'img');
-            svg.setAttribute('aria-label', i18n.getText('ACC001_9'));
-
-            var periods = cashTrend.periods;
-            var actual = cashTrend.actual;
-            var threshold = cashTrend.safetyThreshold;
-            var padding = {top: 20, right: 20, bottom: 40, left: 40};
-            var chartWidth = 500 - padding.left - padding.right;
-            var chartHeight = 200 - padding.top - padding.bottom;
-            var allVals = actual.concat([threshold]);
-            var minVal = Math.min.apply(null, allVals) - 5;
-            var maxVal = Math.max.apply(null, allVals) + 5;
-            var yScale = function (v) {
-                return padding.top + chartHeight - ((v - minVal) / (maxVal - minVal)) * chartHeight;
-            };
-            var xScale = function (i) {
-                return padding.left + (i / (periods.length - 1)) * chartWidth;
-            };
-
-            var bg = document.createElementNS(svgNS, 'rect');
-            bg.setAttribute('x', '0');
-            bg.setAttribute('y', '0');
-            bg.setAttribute('width', '500');
-            bg.setAttribute('height', '200');
-            bg.setAttribute('fill', 'white');
-            svg.appendChild(bg);
-
-            for (var i = 0; i <= 4; i++) {
-                var y = padding.top + (chartHeight / 4) * i;
-                var line = document.createElementNS(svgNS, 'line');
-                line.setAttribute('x1', padding.left);
-                line.setAttribute('y1', y);
-                line.setAttribute('x2', padding.left + chartWidth);
-                line.setAttribute('y2', y);
-                line.setAttribute('class', 'grid-line');
-                svg.appendChild(line);
-            }
-
-            for (var j = 0; j <= 4; j++) {
-                var val = maxVal - ((maxVal - minVal) / 4) * j;
-                var y2 = padding.top + (chartHeight / 4) * j;
-                var text = document.createElementNS(svgNS, 'text');
-                text.setAttribute('class', 'y-axis');
-                text.setAttribute('x', padding.left - 8);
-                text.setAttribute('y', y2 + 4);
-                text.setAttribute('text-anchor', 'end');
-                text.textContent = val.toFixed(0);
-                svg.appendChild(text);
-            }
-
-            var yUnit = document.createElementNS(svgNS, 'text');
-            yUnit.setAttribute('class', 'y-axis');
-            yUnit.setAttribute('x', padding.left - 30);
-            yUnit.setAttribute('y', padding.top + chartHeight / 2);
-            yUnit.setAttribute('text-anchor', 'middle');
-            yUnit.setAttribute('transform', 'rotate(-90 ' + (padding.left - 30) + ' ' + (padding.top + chartHeight / 2) + ')');
-            yUnit.textContent = i18n.getText('ACC001_91');
-            svg.appendChild(yUnit);
-
-            periods.forEach(function (p, idx) {
-                var x = xScale(idx);
-                var text = document.createElementNS(svgNS, 'text');
-                text.setAttribute('class', 'x-axis');
-                text.setAttribute('x', x);
-                text.setAttribute('y', padding.top + chartHeight + 15);
-                text.setAttribute('text-anchor', 'middle');
-                text.textContent = p;
-                svg.appendChild(text);
             });
-
-            // Threshold line
-            var threshY = yScale(threshold);
-            var threshLine = document.createElementNS(svgNS, 'line');
-            threshLine.setAttribute('class', 'breach-marker');
-            threshLine.setAttribute('x1', padding.left);
-            threshLine.setAttribute('y1', threshY);
-            threshLine.setAttribute('x2', padding.left + chartWidth);
-            threshLine.setAttribute('y2', threshY);
-            svg.appendChild(threshLine);
-
-            // Actual line
-            var linePoints = actual.map(function (v, idx) {
-                return xScale(idx) + ',' + yScale(v);
-            }).join(' ');
-            var line = document.createElementNS(svgNS, 'polyline');
-            line.setAttribute('points', linePoints);
-            line.setAttribute('class', 'series-line');
-            svg.appendChild(line);
-
-            // Data points
-            actual.forEach(function (v, idx) {
-                var circle = document.createElementNS(svgNS, 'circle');
-                circle.setAttribute('cx', xScale(idx));
-                circle.setAttribute('cy', yScale(v));
-                circle.setAttribute('r', '4');
-                circle.setAttribute('class', 'data-point');
-                circle.setAttribute('aria-label', periods[idx] + ': ' + v + ' ' + i18n.getText('ACC001_91'));
-                svg.appendChild(circle);
-            });
-
-            // Breach marker
-            if (breachDate) {
-                var breachIdx = periods.indexOf(breachDate);
-                if (breachIdx === -1) breachIdx = 4;
-                var breachX = xScale(breachIdx);
-                var marker = document.createElementNS(svgNS, 'line');
-                marker.setAttribute('class', 'breach-marker');
-                marker.setAttribute('x1', breachX);
-                marker.setAttribute('y1', padding.top);
-                marker.setAttribute('x2', breachX);
-                marker.setAttribute('y2', padding.top + chartHeight);
-                svg.appendChild(marker);
-            }
-
-            container.appendChild(svg);
-        }
-    };
-
-    // ---- State Machine ----
-    const AppState = {
-        INITIAL: 'INITIAL',
-        LOADING: 'LOADING',
-        LOADED: 'LOADED',
-        ERROR: 'ERROR'
-    };
-
-    // ---- Screen Application ----
-    const ScreenApp = {
-        state: AppState.INITIAL,
-        vm: null,
-        currentTab: 'trend',
-
-        init: function () {
-            this.state = AppState.LOADING;
-            this.render();
-            this.loadData();
-        },
-
-        loadData: function () {
-            cashFlowService.getCashFlowStatement()
-                .then(function (data) {
-                    this.vm = data;
-                    this.state = AppState.LOADED;
-                    this.render();
-                    this.bindEvents();
-                }.bind(this))
-                .catch(function (err) {
-                    this.state = AppState.ERROR;
-                    this.render();
-                    this.bindRetry();
-                }.bind(this));
-        },
-
-        render: function () {
-            const app = document.getElementById('app');
-            app.innerHTML = '';
-            app.appendChild(this.createHeader());
-
-            switch (this.state) {
-                case AppState.LOADING:
-                    app.appendChild(ComponentFactory.createLoadingState());
-                    break;
-                case AppState.ERROR:
-                    app.appendChild(ComponentFactory.createErrorState(null));
-                    break;
-                case AppState.LOADED:
-                    app.appendChild(this.renderContent());
-                    break;
-            }
-        },
-
-        createHeader: function () {
-            return ComponentFactory.createHeader(i18n.getText('ACC001_2'));
-        },
-
-        renderContent: function () {
-            const wrapper = document.createElement('div');
-
-            const kpiBar = ComponentFactory.createKPIBar(this.vm.kpi, this.vm.trend.breachDate);
-            wrapper.appendChild(kpiBar);
-
-            const breachDate = this.vm.trend.breachDate;
-            const chartContainer = ComponentFactory.createChartContainer(this.vm.trend, breachDate, this.vm.categories);
-            wrapper.appendChild(chartContainer);
-
-            // Compute filtered movements based on active filters
-            const filtered = this.computeFilteredMovements();
-            const tableSection = ComponentFactory.createTableSection(
-                filtered.movements, filtered.pagination, this.vm.filters
-            );
-            tableSection.id = 'table-section';
-            wrapper.appendChild(tableSection);
-
-            // Modal containers (inert until activated)
-            wrapper.appendChild(this.createModalContainers());
-
-            return wrapper;
-        },
-
-        /**
-         * Domain: CashFlowRequest.filters → apply to CashFlowResponse.statements
-         * Filters: category, status, type, dateFrom, dateTo
-         * Result: paginated filtered list
-         */
-        computeFilteredMovements: function () {
-            var f = this.vm.filters;
-            var all = this.vm.movements;
-
-            var filtered = all.filter(function (m) {
-                // Category filter (multi-select)
-                if (f.category.length > 0 && f.category.indexOf(m.category) === -1) return false;
-                // Status filter (multi-select)
-                if (f.status.length > 0 && f.status.indexOf(m.status) === -1) return false;
-                // Type filter (multi-select)
-                if (f.type.length > 0 && f.type.indexOf(m.type) === -1) return false;
-                // Date range
-                if (f.dateFrom && m.date < f.dateFrom) return false;
-                if (f.dateTo && m.date > f.dateTo) return false;
-                return true;
-            });
-
-            // Pagination
-            var pageSize = this.vm.pagination.pageSize;
-            var currentPage = this.vm.pagination.current;
-            var total = filtered.length;
-            var totalPages = Math.ceil(total / pageSize) || 1;
-            if (currentPage > totalPages) currentPage = totalPages;
-            var start = (currentPage - 1) * pageSize;
-            var paged = filtered.slice(start, start + pageSize);
-
-            return {
-                movements: paged,
-                pagination: {
-                    current: currentPage,
-                    pageSize: pageSize,
-                    total: total,
-                    totalPages: totalPages
-                }
-            };
-        },
-
-        createModalContainers: function () {
-            var wrapper = document.createElement('div');
-            wrapper.className = 'modal-containers';
-
-            // Export modal (ACC-003)
-            var exportModal = document.createElement('div');
-            exportModal.id = 'modal-export';
-            exportModal.className = 'modal';
-            exportModal.setAttribute('role', 'dialog');
-            exportModal.setAttribute('aria-labelledby', 'export-title');
-            exportModal.setAttribute('aria-hidden', 'true');
-            exportModal.innerHTML =
-                '<div class="modal__overlay" data-action="close-modal"></div>' +
-                '<div class="modal__content">' +
-                '<h3 id="export-title" class="modal__title">' + i18n.getText('ACC001_4') + '</h3>' +
-                '<div class="modal__body">' +
-                '<p style="margin-bottom:16px;font-size:13px;color:var(--uk-color-text-muted)">' +
-                'Chọn định dạng xuất tệp:' +
-                '</p>' +
-                '<div class="modal__options">' +
-                '<button class="btn btn--outline" data-action="export-format" data-format="PDF">' + i18n.getText('ACC001_4') + ' (PDF)</button>' +
-                '<button class="btn btn--outline" data-action="export-format" data-format="EXCEL">Excel</button>' +
-                '<button class="btn btn--outline" data-action="export-format" data-format="CSV">CSV</button>' +
-                '</div>' +
-                '</div>' +
-                '<div class="modal__footer">' +
-                '<button class="btn btn--outline" data-action="close-modal">' + i18n.getText('ACC001_42') + '</button>' +
-                '</div>' +
-                '</div>';
-            wrapper.appendChild(exportModal);
-
-            // Edit category modal (ACC-004)
-            var editModal = document.createElement('div');
-            editModal.id = 'modal-edit';
-            editModal.className = 'modal';
-            editModal.setAttribute('role', 'dialog');
-            editModal.setAttribute('aria-labelledby', 'edit-title');
-            editModal.setAttribute('aria-hidden', 'true');
-            editModal.innerHTML =
-                '<div class="modal__overlay" data-action="close-modal"></div>' +
-                '<div class="modal__content">' +
-                '<h3 id="edit-title" class="modal__title">' + i18n.getText('ACC001_20') + '</h3>' +
-                '<div class="modal__body">' +
-                '<input type="hidden" id="edit-movement-id">' +
-                '<div style="margin-bottom:16px">' +
-                '<label style="display:block;font-size:12px;color:var(--uk-color-text-muted);margin-bottom:6px">Danh mục mới</label>' +
-                '<select id="edit-category-select" style="width:100%;padding:8px;border:1px solid var(--uk-color-border);border-radius:8px;font-size:13px">' +
-                '<option value="OPERATING">' + i18n.getText('ACC001_57') + '</option>' +
-                '<option value="INVESTING">' + i18n.getText('ACC001_58') + '</option>' +
-                '<option value="FINANCING">' + i18n.getText('ACC001_59') + '</option>' +
-                '<option value="TRANSFER">' + i18n.getText('ACC001_60') + '</option>' +
-                '</select>' +
-                '</div>' +
-                '<div style="margin-bottom:16px">' +
-                '<label style="display:block;font-size:12px;color:var(--uk-color-text-muted);margin-bottom:6px">Mô tả</label>' +
-                '<input type="text" id="edit-description" style="width:100%;padding:8px;border:1px solid var(--uk-color-border);border-radius:8px;font-size:13px">' +
-                '</div>' +
-                '</div>' +
-                '<div class="modal__footer">' +
-                '<button class="btn btn--outline" data-action="close-modal">' + i18n.getText('ACC001_42') + '</button>' +
-                '<button class="btn btn--primary" data-action="save-category">' + i18n.getText('ACC001_41') + '</button>' +
-                '</div>' +
-                '</div>';
-            wrapper.appendChild(editModal);
-
-            return wrapper;
-        },
-
-        bindEvents: function () {
-            // Tab switching
-            document.querySelectorAll('.tab').forEach(function (tab) {
-                tab.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    var action = tab.getAttribute('data-action');
-                    if (action) {
-                        ScreenApp.currentTab = action;
-                        document.querySelectorAll('.tab').forEach(function (t) {
-                            t.classList.remove('tab--active');
-                        });
-                        tab.classList.add('tab--active');
-                        document.querySelectorAll('.tab').forEach(function (t) {
-                            t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
-                        });
-                        document.querySelectorAll('.tab-content').forEach(function (content) {
-                            content.style.visibility = 'hidden';
-                            content.style.opacity = '0';
-                            content.style.position = 'absolute';
-                            content.style.left = '-9999px';
-                        });
-                        var contentEl = document.getElementById('content-' + action);
-                        if (contentEl) {
-                            contentEl.style.visibility = 'visible';
-                            contentEl.style.opacity = '1';
-                            contentEl.style.position = 'relative';
-                            contentEl.style.left = 'auto';
-                        }
-                        // Re-render chart when tab becomes active (ECharts may not have rendered into hidden container)
-                        if (action === 'category') {
-                            var catChart = document.getElementById('category-chart');
-                            if (catChart && !catChart.__echartsInit) {
-                                ComponentFactory._renderCategoryChart(ScreenApp.vm.categories, catChart);
-                                catChart.__echartsInit = true;
-                            }
-                        }
-                        if (action === 'trend') {
-                            var trendChart = document.getElementById('trend-chart');
-                            if (trendChart && trendChart.__echartsInstance) {
-                                trendChart.__echartsInstance.resize();
-                            }
-                        }
-                        console.log('[ACC001] Tab switched to:', action);
-                    }
-                });
-            });
-
-            // Export button
-            var exportBtn = document.querySelector('[data-action="export"]');
-            if (exportBtn) {
-                exportBtn.addEventListener('click', function () {
-                    console.log('[ACC001] Export triggered — UC-ACC-003');
-                });
-            }
-
-            // Edit category buttons
-            document.querySelectorAll('[data-action="edit-category"]').forEach(function (btn) {
-                btn.addEventListener('click', function (e) {
-                    e.stopPropagation();
-                    var id = btn.getAttribute('data-movement-id');
-                    console.log('[ACC001] Edit category for movement:', id);
-                });
-            });
-
-            // Table row click → ACC-002b
-            document.querySelectorAll('tr[data-movement-id]').forEach(function (row) {
-                row.addEventListener('click', function () {
-                    var id = row.getAttribute('data-movement-id');
-                    console.log('[ACC001] Drill-down to movement:', id, '→ UC-ACC-002');
-                });
-            });
-
-            // Filter events — update vm.filters and re-render table
-            document.querySelectorAll('[data-filter]').forEach(function (el) {
-                el.addEventListener('change', function () {
-                    var filter = el.getAttribute('data-filter');
-                    var value = el.value;
-                    console.log('[ACC001] Filter changed:', filter, '=', value, '→ UC-ACC-001');
-
-                    if (filter === 'category' || filter === 'status' || filter === 'type') {
-                        var opts = el.querySelectorAll('option');
-                        var values = [];
-                        // Handle multi-select logic: collect all selected options
-                        if (el.tagName === 'SELECT' && el.multiple) {
-                            for (var i = 0; i < el.options.length; i++) {
-                                if (el.options[i].selected) values.push(el.options[i].value);
-                            }
-                        } else {
-                            if (value !== 'all') values.push(value);
-                        }
-                        ScreenApp.vm.filters[filter] = values;
-                    } else if (filter === 'dateFrom') {
-                        ScreenApp.vm.filters.dateFrom = value || null;
-                    } else if (filter === 'dateTo') {
-                        ScreenApp.vm.filters.dateTo = value || null;
-                    }
-
-                    // Auto-apply filters — UC-ACC-001
-                    ScreenApp.applyFilters();
-                });
-            });
-
-            // Apply filters button
-            var applyBtn = document.querySelector('[data-action="apply-filters"]');
-            if (applyBtn) {
-                applyBtn.addEventListener('click', function () {
-                    console.log('[ACC001] Apply filters → UC-ACC-001');
-                    ScreenApp.applyFilters();
-                });
-            }
-
-            // Clear filters button
-            var clearBtn = document.querySelector('[data-action="clear-filters"]');
-            if (clearBtn) {
-                clearBtn.addEventListener('click', function () {
-                    document.querySelectorAll('[data-filter]').forEach(function (el) {
-                        el.value = 'all';
-                    });
-                    ScreenApp.vm.filters = {category: [], status: [], type: [], dateFrom: null, dateTo: null};
-                    console.log('[ACC001] Filters cleared');
-                    ScreenApp.applyFilters();
-                });
-            }
-
-            // Modal close buttons
-            document.querySelectorAll('[data-action="close-modal"]').forEach(function (btn) {
-                btn.addEventListener('click', function () {
-                    ScreenApp.closeModal();
-                });
-            });
-
-            // Export button → ACC-003 modal
-            var exportBtn = document.querySelector('[data-action="export"]');
-            if (exportBtn) {
-                exportBtn.addEventListener('click', function () {
-                    console.log('[ACC001] Export triggered — UC-ACC-003');
-                    ScreenApp.openModal('modal-export');
-                });
-            }
-            document.querySelectorAll('[data-action="export-format"]').forEach(function (btn) {
-                btn.addEventListener('click', function () {
-                    var format = btn.getAttribute('data-format');
-                    console.log('[ACC001] Export as:', format);
-                    ScreenApp.closeModal();
-                });
-            });
-
-            // Edit category buttons → ACC-004 modal
-            document.querySelectorAll('[data-action="edit-category"]').forEach(function (btn) {
-                btn.addEventListener('click', function (e) {
-                    e.stopPropagation();
-                    var id = btn.getAttribute('data-movement-id');
-                    console.log('[ACC001] Edit category for movement:', id, '→ UC-ACC-004');
-                    ScreenApp.openEditModal(id);
-                });
-            });
-
-            // Save category (in modal)
-            var saveBtn = document.querySelector('[data-action="save-category"]');
-            if (saveBtn) {
-                saveBtn.addEventListener('click', function () {
-                    var id = document.getElementById('edit-movement-id').value;
-                    var newCategory = document.getElementById('edit-category-select').value;
-                    var desc = document.getElementById('edit-description').value;
-                    console.log('[ACC001] Save category for', id, '→', newCategory);
-                    ScreenApp.closeModal();
-                });
-            }
-
-            // Table row click → ACC-002b (drill-down)
-            document.querySelectorAll('tr[data-movement-id]').forEach(function (row) {
-                row.addEventListener('click', function () {
-                    var id = row.getAttribute('data-movement-id');
-                    console.log('[ACC001] Drill-down to movement:', id, '→ UC-ACC-002');
-                });
-            });
-
-            // Pagination
-            var prevBtn = document.querySelector('[data-action="prev-page"]');
-            var nextBtn = document.querySelector('[data-action="next-page"]');
-            if (prevBtn) prevBtn.addEventListener('click', function () {
-                ScreenApp.changePage(-1);
-            });
-            if (nextBtn) nextBtn.addEventListener('click', function () {
-                ScreenApp.changePage(1);
-            });
-
-            // Page size selector
-            var pageSizeSelect = document.querySelector('[data-action="page-size"]');
-            if (pageSizeSelect) {
-                pageSizeSelect.addEventListener('change', function () {
-                    ScreenApp.vm.pagination.pageSize = parseInt(pageSizeSelect.value);
-                    ScreenApp.vm.pagination.current = 1;
-                    ScreenApp.applyFilters();
-                });
-            }
-        },
-
-        bindRetry: function () {
-            var retryBtn = document.querySelector('[data-action="retry"]');
-            if (retryBtn) {
-                retryBtn.addEventListener('click', function () {
-                    ScreenApp.retry();
-                });
-            }
-        },
-
-        retry: function () {
-            this.state = AppState.LOADING;
-            this.render();
-        },
-
-        changePage: function (delta) {
-            this.vm.pagination.current += delta;
-            if (this.vm.pagination.current < 1) this.vm.pagination.current = 1;
-            if (this.vm.pagination.current > this.vm.pagination.totalPages) this.vm.pagination.current = this.vm.pagination.totalPages;
-            this.applyFilters();
-            console.log('[ACC001] Page changed to:', this.vm.pagination.current);
-        },
-
-        /**
-         * Re-render the table section with filtered/paged data.
-         * Domain: CashFlowRequest.filters → CashFlowResponse.statements (filtered)
-         */
-        applyFilters: function () {
-            var result = this.computeFilteredMovements();
-            var tableSection = document.getElementById('table-section');
-            if (tableSection) {
-                var newTable = ComponentFactory.createTableSection(
-                    result.movements, result.pagination, this.vm.filters
-                );
-                newTable.id = 'table-section';
-                tableSection.outerHTML = newTable.outerHTML;
-                this.bindEvents(); // Re-bind events on new DOM
-            }
-        },
-
-        /**
-         * Modal management — for ACC-003 (Export) and ACC-004 (Edit Category)
-         */
-        openModal: function (modalId) {
-            var modal = document.getElementById(modalId);
-            if (modal) {
-                modal.classList.add('modal--open');
-                modal.setAttribute('aria-hidden', 'false');
-            }
-        },
-
-        closeModal: function () {
-            document.querySelectorAll('.modal').forEach(function (modal) {
-                modal.classList.remove('modal--open');
-                modal.setAttribute('aria-hidden', 'true');
-            });
-        },
-
-        openEditModal: function (movementId) {
-            var movement = this.vm.movements.find(function (m) {
-                return m.id === movementId;
-            });
-            if (!movement) return;
-
-            var modal = document.getElementById('modal-edit');
-            if (modal) {
-                document.getElementById('edit-movement-id').value = movementId;
-                document.getElementById('edit-category-select').value = movement.category;
-                document.getElementById('edit-description').value = movement.description;
-                this.openModal('modal-edit');
-            }
-        }
-    };
-
-    // ---- Init on DOM ready ----
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', function () {
-            ScreenApp.init();
+            self._categoryChart = chart;
+        }).catch(function() {
+            // ECharts load fail — show empty state
+            container.innerHTML = '<div class="state-error"><div class="state-error__icon">&#x26A0;</div><div class="state-error__message">' + i18nGetText('ACC001_38') + '</div></div>';
         });
-    } else {
-        ScreenApp.init();
+    },
+
+    _renderTrendChart: function(data) {
+        var self = this;
+        var container = document.getElementById('chart-trend');
+        if (!container) return;
+
+        // Fill summary panel
+        var fmt = function(v) { return v.toFixed(1) + ' ' + i18nGetText('ACC001_91'); };
+        var setText = function(id, val) { var el = document.getElementById(id); if (el) el.textContent = val; };
+        setText('trend-breach', data.breachDate || i18nGetText('ACC001_87'));
+        setText('trend-avg-in', fmt(data.summary.avgDailyInflow.value));
+        setText('trend-avg-out', fmt(data.summary.avgDailyOutflow.value));
+        setText('trend-peak-in', fmt(data.summary.peakInflow.value));
+        setText('trend-peak-out', fmt(data.summary.peakOutflow.value));
+        setText('trend-avg-bal', fmt(data.summary.avgBalance.value));
+        setText('trend-min-cum', fmt(data.summary.minCumulative.value));
+        setText('trend-max-cum', fmt(data.summary.maxCumulative.value));
+        var depthEl = document.getElementById('trend-depth');
+        if (depthEl) {
+            var breachPoint = data.points.find(function(p) { return p.isBreachDate; });
+            depthEl.textContent = breachPoint && breachPoint.breachDepth !== null ? fmt(breachPoint.breachDepth) : i18nGetText('ACC001_87');
+        }
+
+        loadEcharts().then(function(echarts) {
+            var points = data.points;
+            var dates = points.map(function(p) { return p.date; });
+            var cumulatives = points.map(function(p) { return p.cumulative; });
+            var breachIndices = [];
+            points.forEach(function(p, i) { if (p.isBreachDate) breachIndices.push(i); });
+
+            var chart = echarts.init(container);
+            chart.setOption({
+                tooltip: {
+                    trigger: 'axis',
+                    formatter: function(params) {
+                        var p = params[0];
+                        var idx = p.dataIndex;
+                        var pt = points[idx];
+                        var breachTag = pt.isBreachDate ? ' <span style="color:#dc2626">[' + i18nGetText('ACC001_94') + ']</span>' : '';
+                        return p.axisValue + breachTag + '<br/>' +
+                            i18nGetText('ACC001_84') + ': ' + pt.cumulative.toFixed(1) + ' ' + i18nGetText('ACC001_91');
+                    }
+                },
+                legend: { show: false },
+                grid: { left: 16, right: 16, top: 16, bottom: 32, containLabel: true },
+                xAxis: {
+                    type: 'category',
+                    data: dates,
+                    boundaryGap: false,
+                    axisLabel: { color: '#64748b', fontSize: 11 },
+                    axisLine: { lineStyle: { color: '#e2e8f0' } }
+                },
+                yAxis: {
+                    type: 'value',
+                    axisLabel: { color: '#64748b', fontSize: 11 },
+                    splitLine: { lineStyle: { color: '#f1f5f9' } }
+                },
+                series: [{
+                    name: i18nGetText('ACC001_84'),
+                    type: 'line',
+                    data: cumulatives,
+                    smooth: false,
+                    symbol: 'circle',
+                    symbolSize: function(val, params) {
+                        return points[params.dataIndex] && points[params.dataIndex].isBreachDate ? 10 : 6;
+                    },
+                    itemStyle: {
+                        color: function(params) {
+                            return points[params.dataIndex] && points[params.dataIndex].isBreachDate ? '#dc2626' : '#3b82f6';
+                        }
+                    },
+                    lineStyle: { color: '#3b82f6', width: 2.5 },
+                    areaStyle: { color: 'rgba(59, 130, 246, 0.1)' },
+                    markLine: {
+                        silent: true,
+                        symbol: 'none',
+                        lineStyle: { color: '#dc2626', type: 'dashed', width: 1.5 },
+                        label: {
+                            color: '#dc2626', fontSize: 11, position: 'end',
+                            formatter: i18nGetText('ACC001_85') + ' ' + data.safetyThreshold.value + ' ' + i18nGetText('ACC001_91')
+                        },
+                        data: [{ yAxis: data.safetyThreshold.value }]
+                    },
+                    markPoint: breachIndices.length > 0 ? {
+                        symbol: 'pin',
+                        symbolSize: 50,
+                        itemStyle: { color: '#dc2626' },
+                        label: { color: '#fff', fontSize: 10, fontWeight: 600 },
+                        data: breachIndices.map(function(i) {
+                            return {
+                                name: i18nGetText('ACC001_94'),
+                                value: points[i].breachDepth !== null ? '-' + points[i].breachDepth.toFixed(1) : '',
+                                coord: [i, points[i].cumulative]
+                            };
+                        })
+                    } : undefined
+                }]
+            });
+            self._trendChart = chart;
+        }).catch(function() {
+            container.innerHTML = '<div class="state-error"><div class="state-error__icon">&#x26A0;</div><div class="state-error__message">' + i18nGetText('ACC001_38') + '</div></div>';
+        });
     }
+};
+
+// ============================================================
+// BOOT
+// ============================================================
+document.addEventListener('DOMContentLoaded', function() {
+    ScreenController.init();
+});
 </script>
 </body>
 </html>

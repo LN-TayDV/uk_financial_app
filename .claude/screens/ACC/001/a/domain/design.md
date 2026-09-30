@@ -95,3 +95,124 @@ LOCKED_V2: CashFlow[] (locked, read-only) → no edit category
 |----------------------------|-------------------------------------------|-------------------------------------|
 | `cashTrend.portfolio[i]`   | `cashMovements[i].cumulativeAmount`       | Same CashPosition aggregate Q3 2026 |
 | `cashShortfall.breachDate` | `breachDate` (markLine → table highlight) | Same safety threshold (120t)        |
+
+
+---
+
+## §6.1 Screen Item Traceability
+
+> **Screen**: ACC-001 — Chi tiet Dong tien & Thanh khoan
+> **Screen Type**: S2 Analysis | **Density**: D1 | **Anchor**: movementsTable
+> **Screen Role**: main | **Pattern**: R-fin-L-02
+
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction |
+|---|---|---|---|---|---|---|---|
+| 1 | headerTitle | DISPLAY | Page title - Cash Flow detail | HomeDecisionCenterResponse.screenTitle | — | Static | — |
+| 2 | periodSelector | SELECT | Ky bao cao - thoi gian xem | CashFlowRequest.period | UC-ACC-001 | Idle/Selected | Change -> reload + scroll to breach |
+| 3 | exportBtn | COMMAND | Xuat bao cao | — | UC-ACC-003 | Idle/Active | Click -> ACC-003 modal |
+| 4 | totalInflow | DISPLAY | Tong tien vao ky | CashFlowResponse.totalInflow | — | Loading/Loaded | — |
+| 5 | totalOutflow | DISPLAY | Tong tien ra ky | CashFlowResponse.totalOutflow | — | Loading/Loaded | — |
+| 6 | netFlow | DISPLAY | Can doi rong = inflow - outflow | CashFlowResponse.netFlow | — | Loading/Loaded/Breach | — |
+| 7 | safetyThreshold | DISPLAY | Nguong thanh khoan 120 ty | CashFlowResponse.safetyThreshold | — | Loading/Loaded | — |
+| 8 | netFlowIndicator | STATUS | Breach/Safe - compare netFlow vs threshold | CashFlowResponse.breachDate | — | Loaded | Visual: red/green |
+| 9 | trendChart | ANALYSIS | Xu huong tich luy theo thoi gian | CashFlowResponse.statements | — | Loading/Loaded/Error | — |
+| 10 | chartCaption | DISPLAY | Cau hoi analytic: Vi tri thanh khoan theo ngay | — | — | Loaded | — |
+| 11 | listTab | NAVIGATION | Chuyen sang view bang danh sach | — | UC-ACC-001 | Idle/Active (default) | Click -> table view |
+| 12 | categoryTab | NAVIGATION | Chuyen sang view phan bo danh muc (stacked bar) | — | UC-ACC-001 | Idle | Click -> stacked bar view |
+| 13 | trendTab | NAVIGATION | Chuyen sang view xu huong (line chart) | — | UC-ACC-001 | Idle | Click -> trend line view |
+| 14 | categoryFilter | FILTER | Loc theo danh muc (Operating/Investing/Financing) | CashFlowRequest.filters.category | UC-ACC-001 | Idle/Selected | Change -> filter rows |
+| 15 | statusFilter | FILTER | Loc theo trang thai (Completed/Pending/Breach/Failed) | CashFlowRequest.filters.status | UC-ACC-001 | Idle/Selected | Change -> filter rows |
+| 16 | typeFilter | FILTER | Loc theo loai (INFLOW/OUTFLOW) | CashFlowRequest.filters.type | UC-ACC-001 | Idle/Selected | Change -> filter rows |
+| 17 | dateRange | FILTER | Loc theo khoang ngay | CashFlowRequest.filters.dateFrom, dateTo | UC-ACC-001 | Idle/Selected | Change -> filter rows |
+| 18 | filterApplyBtn | COMMAND | Ap dung bo loc | — | UC-ACC-001 | Idle/Active | Click -> reload table |
+| 19 | filterClearBtn | COMMAND | Xoa bo loc | — | UC-ACC-001 | Active | Click -> clear all filters |
+| 20 | movementsTable | DISPLAY | Bang chi tiet dong tien | CashFlowResponse.statements | — | Loading/Loaded/Empty/Error | — |
+| 21 | colDate | DISPLAY | Cot Ngay - ngay giao dich | CashFlowStatement.date | — | Loaded | Sortable |
+| 22 | colReference | DISPLAY | Cot Ma chung tu - NAP-001/WIT-001 | CashFlowStatement.reference | — | Loaded | Mono code chip |
+| 23 | colType | DISPLAY | Cot Loai - Tien vao / Tien ra | CashFlowStatement.type | — | Loaded | Color coding |
+| 24 | colCategory | DISPLAY | Cot Danh muc - HD/DT/TT | CashFlowStatement.category | — | Loaded | — |
+| 25 | colAmount | DISPLAY | Cot So tien goc - gia tri VND | CashFlowStatement.amount | — | Loaded | Unsigned |
+| 26 | colNetAmount | DISPLAY | Cot So tien rong - signed | CashFlowStatement.netAmount | — | Loaded | Signed: +/- with color |
+| 27 | colCumulative | DISPLAY | Cot Can doi tich luy - running total | CashFlowStatement.cumulative | — | Loaded | KEY COLUMN — red if < 120ty |
+| 28 | colStatus | STATUS | Cot Trang thai - badge | CashFlowStatement.status | — | Loaded | Badge color |
+| 29 | colAction | COMMAND | Cot Hanh dong - nut chinh sua | — | UC-ACC-004 | Idle | Click -> ACC-004 modal |
+| 30 | tableRow | SELECTION | Dong bang - click de xem chi tiet | CashFlowStatement.id | UC-ACC-002 | Idle/Selected | Click -> ACC-002b modal |
+| 31 | breachHighlight | STATUS | Dong breach - highlight dong breach date | CashFlowStatement.isBreachDate | — | Loaded | Red left border + pulsing warning icon in cumulative cell |
+| 29 | pagination | NAVIGATION | Phan trang | CashFlowResponse.pagination | UC-ACC-001 | Idle/Active | Click -> load page |
+| 30 | emptyState | FEEDBACK | Khong co giao dich - message | — | — | Empty | Domain message |
+| 31 | loadingState | FEEDBACK | Dang tai - skeleton | — | — | Loading | Skeleton loader |
+| 32 | errorState | FEEDBACK | Loi tai - retry | — | — | Error | Error message + retry button |
+| 33 | breadcrumbHome | NAVIGATION | Duong dan - Trang chu | — | — | Idle | Click -> HOM-001 |
+| 34 | chartSvgFallback | ANALYSIS | Fallback SVG khi CDN bi block | — | — | Error | Inline SVG bar chart |
+
+**Total: 34 items. Target: >= 30. Status: PASS.**
+
+### §6.2 Domain Traceability Summary
+
+| Domain Layer | ACC-001 Mapping |
+|---|---|
+| **Bounded Context** | Cash Flow & Liquidity Management |
+| **Entity** | CashFlowStatement (table rows), CashPositionSnapshot (KPI) |
+| **Value Object** | FlowCategory (Operating/Investing/Financing), MovementStatus (Completed/Pending/Breach/Failed), MovementType (INFLOW/OUTFLOW) |
+| **Aggregate Root** | CashPosition — breachDate invariant |
+| **Service** | CashFlowAnalysisService.getCashFlowMovements() |
+| **Domain Event** | CashPositionUpdated, BreachDetected, FlowCategoryChanged |
+| **Invariant** | netFlow < safetyThreshold -> breach = true |
+| **External Dependency** | HOM-001 (drill-down source), LOCKED_V2 scenario |
+
+### §6.3 I18N Key Coverage
+
+| i18n Key Prefix | Screen Item | Count |
+|---|---|---|
+| ACC001_1..50 | Header, KPI, Table, Tabs, Filters | 50 keys |
+| ACC001_51..80 | Column headers, badges, categories | 30 keys |
+| ACC001_81..95 | Additional labels, units, pagination | 15 keys |
+| ACC001_ENUM | Enum labels (status, type, category) | 16 keys |
+| **Total** | | **95+ keys** |
+
+
+---
+
+## 9. Service Algorithm Index
+
+| ALGO-ID | Service Method | Input | Output | File |
+|---|---|---|---|---|
+| ALGO-001 | getCashFlowMovements | CashFlowRequest | CashFlowResponse | domain/service/ALGO-001_get-cash-flow-movements.md |
+| ALGO-002 | getCategoryBreakdown | CashFlowRequest | CategoryBreakdownVM | domain/service/ALGO-002_get-category-breakdown.md |
+| ALGO-003 | getTrendAnalysis | CashFlowRequest | CashTrendVM | domain/service/ALGO-003_get-trend-analysis.md |
+| ALGO-004 | exportCashFlow | CashFlowRequest + format | ExportPayload | domain/service/ALGO-004_export-cash-flow.md |
+| ALGO-005 | drillDownToBreach | accountId, breachDate, period | DrillDownResult | domain/service/ALGO-005_drill-down-to-breach.md |
+
+## 10. Revised Screen Item List (post-ALGO)
+
+| Screen Item | Type | DTO | ALGO |
+|---|---|---|---|
+| headerTitle | DISPLAY | screenTitle | — |
+| periodSelector | SELECT | period | ALGO-001 |
+| exportBtn | COMMAND | — | ALGO-004 |
+| totalInflow | KPI | totalInflow | ALGO-001 |
+| totalOutflow | KPI | totalOutflow | ALGO-001 |
+| netFlow | KPI | netFlow | ALGO-001 |
+| safetyThreshold | KPI | safetyThreshold | ALGO-001 |
+| netFlowIndicator | STATUS | breachDate | ALGO-001 |
+| trendChart | ANALYSIS | points[] | ALGO-003 |
+| listTab | NAV | — | — |
+| categoryTab | NAV | — | — |
+| trendTab | NAV | — | — |
+| categoryFilter | FILTER | category | ALGO-001 |
+| statusFilter | FILTER | status | ALGO-001 |
+| typeFilter | FILTER | type | ALGO-001 |
+| dateRange | FILTER | dateFrom, dateTo | ALGO-001 |
+| movementsTable | DISPLAY | statements[] | ALGO-001 |
+| colDate | DISPLAY | date | ALGO-001 |
+| colType | DISPLAY | type | ALGO-001 |
+| colCategory | DISPLAY | category | ALGO-001 |
+| colAmount | DISPLAY | amount | ALGO-001 |
+| colStatus | STATUS | status | ALGO-001 |
+| breachHighlight | STATUS | isBreachDate | ALGO-001 |
+| pagination | NAV | pagination | ALGO-001 |
+| emptyState | FEEDBACK | — | — |
+| loadingState | FEEDBACK | — | — |
+| errorState | FEEDBACK | — | — |
+| breadcrumbHome | NAV | — | — |
+| chartSvgFallback | ANALYSIS | points[] | ALGO-003 |

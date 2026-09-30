@@ -1,176 +1,96 @@
-# ACC-001 — Entity / Value Object / Enum Design
+# ACC-001 — Entity Design
 
-> **Domain consistency**: Entity and VO design follows same bounded context as HOM-001 (Cash Flow & Liquidity
-> Management). Data is consistent with LOCKED_V2 scenario.
+**Screen:** ACC-001 — Chi tiet Dong tien & Thanh khoan
 
----
+## Entity: CashFlowStatement (Aggregate Root)
 
-## Entities
+| Field | Type | Validation | Description |
+|---|---|---|---|
+| id | UUID | PK, auto-generated | Movement identity |
+| accountId | string | required | Owner company |
+| period | ReportingPeriod | required | Ky bao cao |
+| totalInflow | MonetaryAmount | computed | SUM(inflow movements) |
+| totalOutflow | MonetaryAmount | computed | SUM(outflow movements) |
+| netFlow | MonetaryAmount | computed | totalInflow - totalOutflow |
+| safetyThreshold | MonetaryAmount | constant 120 ty | Nguong an toan |
+| breachDate | string | nullable | Ngay vi pham dau tien |
+| statements | CashMovement[] | 1:n aggregation | Chi tiet dong tien |
 
-### CashFlowStatement (Aggregate Root)
+**Invariant:** breachDate = FIRST date WHERE cumulative < safetyThreshold
 
-| Field      | Type            | Constraints  | Domain source                          |
-|------------|-----------------|--------------|----------------------------------------|
-| id         | UUID            | PK           | —                                      |
-| accountId  | UUID            | FK → Account | Account.id                             |
-| period     | ReportingPeriod | NOT NULL     | Q3-2026                                |
-| category   | FlowCategory    | NOT NULL     | CF-001 (Operating/Investing/Financing) |
-| date       | LocalDate       | NOT NULL     | CashMovement.date                      |
-| amount     | MonetaryAmount  | NOT NULL     | CashMovement.amount                    |
-| type       | MovementType    | NOT NULL     | INFLOW / OUTFLOW                       |
-| status     | MovementStatus  | NOT NULL     | PENDING / COMPLETED / BREACH           |
-| reference  | String          | nullable     | Transaction.ref                        |
-| cumulative | MonetaryAmount  | —            | Running total from start of period     |
-| createdAt  | Timestamp       | auto         | —                                      |
+## Entity: CashMovement
 
-### CashPositionSnapshot (Entity)
+| Field | Type | Validation | Description |
+|---|---|---|---|
+| id | UUID | PK | Movement identity |
+| date | string | ISO date | Ngay giao dich |
+| type | MovementType | required | Tien vao / Tien ra |
+| category | FlowCategory | required | Hoat dong / Dau tu / Tai tro |
+| amount | MonetaryAmount | > 0 | So tien goc |
+| netAmount | MonetaryAmount | computed | +amount (inflow) / -amount (outflow) |
+| status | MovementStatus | required | Trang thai |
+| cumulative | MonetaryAmount | computed | Tong tich luy sau dong nay |
+| isBreachDate | boolean | computed | Dong nay la ngay vi pham dau tien |
+| reference | string | optional | NAP_xxx, WIT_xxx |
+| description | string | optional | Mo ta giao dich |
 
-| Field           | Type           | Constraints | Domain source                         |
-|-----------------|----------------|-------------|---------------------------------------|
-| id              | UUID           | PK          | —                                     |
-| reportingDate   | LocalDate      | NOT NULL    | Q3-2026 checkpoint                    |
-| totalCash       | MonetaryAmount | NOT NULL    | CashPosition.liquidity                |
-| availableCash   | MonetaryAmount | NOT NULL    | CashPosition.liquidityAmount          |
-| pendingCash     | MonetaryAmount | —           | CashPosition.pendingAmount            |
-| safetyThreshold | MonetaryAmount | NOT NULL    | CashShortfall.safetyThreshold (120t)  |
-| breachDetected  | boolean        | —           | CashShortfall.isBreaching             |
-| breachDate      | LocalDate      | nullable    | CashShortfall.breachDate (2026-08-25) |
-
-### CashMovement (Entity)
-
-| Field               | Type           | Constraints               |
-|---------------------|----------------|---------------------------|
-| id                  | UUID           | PK                        |
-| cashFlowStatementId | UUID           | FK → CashFlowStatement.id |
-| amount              | MonetaryAmount | NOT NULL                  |
-| category            | FlowCategory   | NOT NULL                  |
-| description         | String         | NOT NULL                  |
-| status              | MovementStatus | default PENDING           |
-
----
+**Invariant:** isBreachDate = true chi khi day la dong dau tien lam cumulative < safetyThreshold
 
 ## Value Objects
 
 ### MonetaryAmount
 
-```typescript
-class MonetaryAmount {
-  amount: Decimal(18,2);   // in billion VND (consistent with HOM-001 scale)
-  currency: Currency;      // VND
-}
-```
+| Field | Type | Description |
+|---|---|---|
+| value | number | Gia tri tien |
+| currency | string | 'VND' |
+| unit | string | 'ty' (ty dong) |
 
-### ReportingPeriod (VO)
+### ReportingPeriod
 
-```typescript
-class ReportingPeriod {
-  startDate: LocalDate;   // 2026-07-01
-  endDate: LocalDate;     // 2026-09-30
-  quarters: number;       // 3 (Q3-2026)
-}
-```
-
----
+| Field | Type | Description |
+|---|---|---|
+| year | number | 2026 |
+| quarter | number | 3 |
+| dateFrom | string | 2026-07-01 |
+| dateTo | string | 2026-09-30 |
 
 ## Enums
 
-### FlowCategory
-
-| Value     | Vietnamese label | Source |
-|-----------|------------------|--------|
-| OPERATING | Hoạt động        | CF-001 |
-| INVESTING | Đầu tư           | CF-001 |
-| FINANCING | Tài trợ          | CF-001 |
-| TRANSFER  | Chuyển khoản     | CF-001 |
-
 ### MovementType
 
-| Value   | Vietnamese label |
-|---------|------------------|
-| INFLOW  | Tiền vào         |
-| OUTFLOW | Tiền ra          |
+| Value | i18n | Description |
+|---|---|---|
+| INFLOW | Tien vao | Tien di vao |
+| OUTFLOW | Tien ra | Tien di ra |
 
 ### MovementStatus
 
-| Value     | Vietnamese label | Priority |
-|-----------|------------------|----------|
-| COMPLETED | Hoàn thành       | 1        |
-| PENDING   | Đang xử lý       | 2        |
-| BREACH    | Vi phạm ngưỡng   | 3        |
-| FAILED    | Thất bại         | 4        |
+| Value | i18n | Description |
+|---|---|---|
+| COMPLETED | Hoan thanh | Da xu ly xong |
+| PENDING | Dang xu ly | Dang cho xu ly |
+| BREACH | Vi pham | Vi pham nguong |
+| FAILED | That bai | Xu ly that bai |
 
-### TimeFilter
+### FlowCategory
 
-| Value        | Vietnamese label |
-|--------------|------------------|
-| TODAY        | Hôm nay          |
-| LAST_7_DAYS  | 7 ngày qua       |
-| LAST_30_DAYS | 30 ngày qua      |
-| THIS_QUAR    | Quý này          |
-| CUSTOM       | Tùy chỉnh        |
-
-### ExportFormat
-
-| Value | Vietnamese label |
-|-------|------------------|
-| PDF   | PDF              |
-| EXCEL | Excel            |
-| CSV   | CSV              |
-
----
+| Value | i18n | Description |
+|---|---|---|
+| OPERATING | Hoat dong | Dong tien hoat dong kinh doanh chinh |
+| INVESTING | Dau tu | Dong tien dau tu |
+| FINANCING | Tai tro | Dong tien tai tro/vay |
 
 ## Relationships
 
 ```
-Account (1) ─── (1) ──> CashPositionSnapshot
-Account (1) ─── (n) ──> CashFlowStatement
-CashFlowStatement (1) ─── (n) ──> CashMovement
+CashFlowStatement (aggregate root)
+  1──n CashMovement
+         ├── MovementType (enum)
+         ├── FlowCategory (enum)
+         └── MovementStatus (enum)
 ```
 
-**Domain consistency note**: CashFlowStatement.accountId aligns with Account aggregate in the same bounded context.
-Cumulative running total is consistent with `CashTrendVO` in HOM-001 (same Q3 2026 LOCKED_V2 scenario data).
+## Data Source
 
----
-
-## §8 Domain Service
-
-```typescript
-interface CashFlowAnalysisService {
-    /**
-     * ACC-001: Retrieve cash flow movements for a period.
-     * Query: UC-ACC-001
-     * Request: CashFlowRequest { accountId, period, filters }
-     * Result: CashFlowResponse { statements[], totalInflow, totalOutflow, balance }
-     */
-    getCashFlowStatement(query: CashFlowRequest): CashFlowResponse;
-
-    /**
-     * ACC-001 → ACC-002b: Update flow category for a movement.
-     * Command: UC-ACC-002
-     * Request: UpdateFlowCategoryRequest { movementId, category }
-     */
-    updateMovementCategory(request: UpdateFlowCategoryRequest): void;
-
-    /**
-     * ACC-001 → ACC-003: Export cash flow data.
-     * Query: UC-ACC-003
-     * Request: CashFlowRequest + { format: ExportFormat }
-     * Result: ExportPayload { downloadUrl }
-     */
-    exportCashFlow(query: CashFlowRequest & { format: ExportFormat }): ExportPayload;
-}
-```
-
-### Application Service (thin orchestration layer)
-
-```typescript
-class HomeDecisionCenterApplicationService {
-    constructor(private service: CashFlowAnalysisService) {}
-    
-    async handle(acc001Query: CashFlowRequest): Promise<CashFlowResponse> {
-        const response = this.service.getCashFlowStatement(acc001Query);
-        this.trackBreachPeriod(response.breachDate);
-        return response;
-    }
-}
-```
+**LOCKED_V2** (read-only scenario) — khong co write operations tren ACC-001.
