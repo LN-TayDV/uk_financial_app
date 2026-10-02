@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="ACC005_1">ACC-005 — Quản lý Danh mục Mô tả</title>
+
+    <style>
+        /* ============================================================
+         *  UK FINANCIAL APP — DESIGN TOKENS (consumed from uk-app.css)
+         * ============================================================ */
+        :root {
+            --uk-app-primary: #1e40af;
+            --uk-app-primary-tint: #dbeafe;
+            --uk-app-success: #16a34a;
+            --uk-app-success-tint: #dcfce7;
+            --uk-app-danger: #dc2626;
+            --uk-app-danger-tint: #fee2e2;
+            --uk-app-warning: #f59e0b;
+            --uk-app-warning-tint: #fef3c7;
+            --uk-app-text: #0f172a;
+            --uk-app-text-muted: #64748b;
+            --uk-app-surface: #ffffff;
+            --uk-app-surface-sunken: #f8fafc;
+            --uk-app-border: #e2e8f0;
+            --uk-app-radius-sm: 4px;
+            --uk-app-radius-md: 6px;
+            --uk-app-radius-lg: 10px;
+            --uk-app-gap-sm: 8px;
+            --uk-app-gap: 16px;
+            --uk-app-card-pad: 20px;
+        }
+
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--uk-app-text); background: var(--uk-app-surface-sunken); }
+        .container { max-width: 1400px; margin: 0 auto; padding: 24px; }
+
+        .section-header { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 12px; border-bottom: 1px solid var(--uk-app-border); margin-bottom: 20px; }
+        .section-header__title { font-size: 22px; font-weight: 600; margin: 0 0 6px; }
+        .breadcrumb { font-size: 12px; color: var(--uk-app-text-muted); }
+        .breadcrumb a { color: var(--uk-app-primary); text-decoration: none; }
+        .breadcrumb__sep { margin: 0 6px; color: var(--uk-app-text-muted); }
+        .breadcrumb__current { color: var(--uk-app-text); font-weight: 500; }
+
+        .toolbar { display: flex; gap: var(--uk-app-gap-sm); align-items: center; background: var(--uk-app-surface); padding: 12px 16px; border-radius: var(--uk-app-radius-lg); border: 1px solid var(--uk-app-border); margin-bottom: 16px; flex-wrap: wrap; }
+        .toolbar__search { flex: 1; min-width: 200px; padding: 8px 12px; border: 1px solid var(--uk-app-border); border-radius: var(--uk-app-radius-md); font-size: 13px; }
+        .toolbar__label { font-size: 12px; color: var(--uk-app-text-muted); font-weight: 500; }
+        .toolbar__select { padding: 8px 12px; border: 1px solid var(--uk-app-border); border-radius: var(--uk-app-radius-md); font-size: 13px; background: var(--uk-app-surface); }
+        .toolbar__divider { width: 1px; height: 24px; background: var(--uk-app-border); }
+        .toolbar__spacer { flex: 1; }
+
+        .btn { padding: 8px 16px; border-radius: var(--uk-app-radius-md); font-size: 13px; font-weight: 500; cursor: pointer; border: 1px solid transparent; transition: all .15s; }
+        .btn--primary { background: var(--uk-app-primary); color: #fff; }
+        .btn--primary:hover { background: #1e3a8a; }
+        .btn--outline { background: transparent; color: var(--uk-app-text); border-color: var(--uk-app-border); }
+        .btn--outline:hover { background: var(--uk-app-surface-sunken); }
+        .btn--danger { background: var(--uk-app-danger); color: #fff; }
+        .btn--danger:hover { background: #b91c1c; }
+        .btn--success { background: var(--uk-app-success); color: #fff; }
+        .btn--success:hover { background: #15803d; }
+        .btn--sm { padding: 4px 10px; font-size: 12px; }
+        .btn:disabled { opacity: .5; cursor: not-allowed; }
+
+        .master-detail { display: grid; grid-template-columns: 1.5fr 1fr; gap: var(--uk-app-gap); }
+
+        .panel { background: var(--uk-app-surface); border: 1px solid var(--uk-app-border); border-radius: var(--uk-app-radius-lg); overflow: hidden; }
+        .panel__header { padding: 12px 16px; border-bottom: 1px solid var(--uk-app-border); font-size: 13px; font-weight: 600; background: var(--uk-app-surface-sunken); display: flex; justify-content: space-between; align-items: center; }
+        .panel__body { padding: 0; }
+        .panel__body--padded { padding: var(--uk-app-card-pad); }
+
+        .data-table { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--uk-app-surface); border: 1px solid var(--uk-app-border); border-radius: var(--uk-app-radius-md); overflow: hidden; table-layout: fixed; }
+        .data-table th, .data-table td { padding: 0 12px; text-align: left; border-bottom: 1px solid var(--uk-app-border); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .data-table thead th { background: var(--uk-app-surface-sunken); font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--uk-app-text-muted); letter-spacing: .03em; height: 40px; line-height: 40px; }
+        .data-table tbody td { height: 30px; line-height: 30px; }
+        .data-table tbody tr { cursor: pointer; transition: background .1s; }
+        .data-table tbody tr:hover { background: var(--uk-app-surface-sunken); }
+        .data-table tbody tr.is-selected { background: var(--uk-app-primary-tint); }
+        .data-table tbody tr.is-inactive { opacity: .65; }
+        .data-table tbody { display: block; max-height: 300px; overflow-y: auto; }
+        .data-table thead, .data-table tbody tr { display: table; width: 100%; table-layout: fixed; }
+        .data-table thead { width: calc(100% - 0px); }
+
+        .col-code { width: 25%; }
+        .col-label { width: 50%; }
+        .col-status { width: 25%; }
+
+        .register-form { background: var(--uk-app-surface); border: 1px solid var(--uk-app-border); border-radius: var(--uk-app-radius-md); overflow: hidden; }
+        .register-form__header { padding: 12px 16px; font-size: 14px; font-weight: 600; border-bottom: 1px solid var(--uk-app-border); }
+        .register-form__title { color: var(--uk-app-text); }
+        .register-form__actions { display: flex; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--uk-app-border); background: var(--uk-app-surface-sunken); }
+        .register-form__body { padding: 16px; }
+        .register-form__body .form-row { margin-bottom: 14px; }
+        .register-form__body .form-row:last-child { margin-bottom: 0; }
+        .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+        .form-grid-2 .form-row { margin-bottom: 0; }
+        .form-textarea { resize: vertical; min-height: 70px; font-family: inherit; }
+        .required-mark { color: var(--uk-app-danger); margin-left: 2px; }
+        .form-input[readonly] { background: var(--uk-app-surface-sunken); color: var(--uk-app-text-muted); cursor: default; }
+        .form-input.is-error { border-color: var(--uk-app-danger); }
+        .form-error { color: var(--uk-app-danger); font-size: 12px; margin-top: 4px; }
+        .form-help { font-size: 11px; color: var(--uk-app-text-muted); margin-top: 4px; }
+        .meta-info { font-size: 11px; color: var(--uk-app-text-muted); padding: 10px 0 0; margin-top: 10px; border-top: 1px solid var(--uk-app-border); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+        .code-cell { font-family: 'JetBrains Mono', 'Consolas', monospace; font-weight: 600; }
+        .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+        .badge--active { background: var(--uk-app-success-tint); color: var(--uk-app-success); }
+        .badge--inactive { background: var(--uk-app-surface-sunken); color: var(--uk-app-text-muted); border: 1px solid var(--uk-app-border); }
+        .badge--in-use { background: var(--uk-app-warning-tint); color: var(--uk-app-warning); }
+        .badge--unused { background: var(--uk-app-success-tint); color: var(--uk-app-success); }
+
+        .form-row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+        .form-label { font-size: 12px; font-weight: 600; color: var(--uk-app-text-muted); text-transform: uppercase; letter-spacing: .04em; }
+        .form-field { display: flex; flex-direction: column; gap: 4px; }
+        .form-input { width: 100%; padding: 10px 14px; border: 1px solid var(--uk-app-border); border-radius: var(--uk-app-radius-md); font-size: 14px; background: var(--uk-app-surface); transition: border-color .15s; }
+        .form-input:focus { outline: none; border-color: var(--uk-app-primary); box-shadow: 0 0 0 3px rgba(30,64,175,.1); }
+        .form-input:disabled { background: var(--uk-app-surface-sunken); color: var(--uk-app-text-muted); }
+        .form-input.is-error { border-color: var(--uk-app-danger); }
+        .form-help { font-size: 11px; color: var(--uk-app-text-muted); }
+        .form-error { color: var(--uk-app-danger); font-size: 12px; }
+
+        .code-display { font-family: 'JetBrains Mono', 'Consolas', monospace; font-size: 16px; font-weight: 700; color: var(--uk-app-text); padding: 6px 0; }
+
+        .detail-state { padding: 32px; text-align: center; color: var(--uk-app-text-muted); font-size: 13px; }
+        .detail-state__icon { font-size: 32px; margin-bottom: 8px; opacity: .4; }
+
+        .detail-actions { display: flex; gap: 8px; padding: 16px; border-top: 1px solid var(--uk-app-border); background: var(--uk-app-surface-sunken); }
+        .detail-actions .btn { flex: 1; }
+
+        .meta-info { font-size: 11px; color: var(--uk-app-text-muted); padding: 8px 16px; background: var(--uk-app-surface-sunken); border-top: 1px solid var(--uk-app-border); display: flex; justify-content: space-between; }
+
+        .state-empty { padding: 40px; text-align: center; color: var(--uk-app-text-muted); font-size: 13px; }
+
+        /* Modal */
+        .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, .5); display: none; align-items: center; justify-content: center; z-index: 100; }
+        .modal-backdrop.is-open { display: flex; }
+        .modal { background: var(--uk-app-surface); border-radius: var(--uk-app-radius-lg); max-width: 480px; width: 90%; padding: 24px; }
+        .modal__title { font-size: 16px; font-weight: 600; margin: 0 0 12px; }
+        .modal__body { font-size: 13px; color: var(--uk-app-text); margin-bottom: 20px; }
+        .modal__actions { display: flex; gap: 8px; justify-content: flex-end; }
+
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+        @media (max-width: 900px) {
+            .master-detail { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="container" role="main" aria-label="ACC005_screen">
+
+    <!-- §1: Header -->
+    <div class="section-header" role="banner">
+        <div>
+            <h1 class="section-header__title" data-i18n="ACC005_2">Quản lý Danh mục Mô tả</h1>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="#" data-i18n="ACC005_3">Trang chủ</a>
+                <span class="breadcrumb__sep" aria-hidden="true">/</span>
+                <a href="#" data-i18n="ACC005_4">Quay lại</a>
+                <span class="breadcrumb__sep" aria-hidden="true">/</span>
+                <span class="breadcrumb__current" aria-current="page" data-i18n="ACC005_2">Quản lý Danh mục Mô tả</span>
+            </nav>
+        </div>
+    </div>
+
+    <!-- §2: Toolbar -->
+    <div class="toolbar" role="toolbar" aria-label="Toolbar">
+        <button id="btn-create" class="btn btn--outline" type="button" data-i18n="ACC005_12">Tạo mới</button>
+        <button id="btn-save" class="btn btn--primary" type="button" data-i18n="ACC005_60">Đăng ký</button>
+        <button id="btn-delete" class="btn btn--danger" type="button" data-i18n="ACC005_31">Xóa</button>
+        <div class="toolbar__spacer"></div>
+        <input id="search-input" type="search" class="toolbar__search" data-i18n-placeholder="ACC005_6" placeholder="Tìm kiếm" aria-label="Search">
+    </div>
+
+    <!-- §3: Master-Detail -->
+    <div class="master-detail">
+        <!-- LEFT: Table (3 cols: Mã | Tên | Trạng thái) -->
+        <div>
+            <table class="data-table" id="code-table" role="grid">
+                <colgroup>
+                    <col class="col-code">
+                    <col class="col-label">
+                    <col class="col-status">
+                </colgroup>
+                <thead>
+                    <tr role="row">
+                        <th role="columnheader" scope="col" data-i18n="ACC005_13">Mã</th>
+                        <th role="columnheader" scope="col" data-i18n="ACC005_14">Tên</th>
+                        <th role="columnheader" scope="col" data-i18n="ACC005_17">Trạng thái</th>
+                    </tr>
+                </thead>
+                <tbody id="code-table-body">
+                    <!-- populated by JS -->
+                </tbody>
+            </table>
+            <div id="code-empty" class="state-empty" style="display:none">
+                <div data-i18n="ACC005_39">Không có mã nào</div>
+            </div>
+        </div>
+
+        <!-- RIGHT: Form đăng ký (pattern: Phiếu thu — always visible) -->
+        <form id="detail-form" class="register-form" novalidate>
+            <div class="register-form__header">
+                <span id="form-title" class="register-form__title">Phiếu đăng ký: <span data-i18n="ACC005_12">Tạo mới</span></span>
+            </div>
+            <div class="register-form__actions">
+                <button id="btn-form-save" type="button" class="btn btn--primary" data-i18n="ACC005_29">Lưu</button>
+                <button id="btn-form-cancel" type="button" class="btn btn--outline" data-i18n="ACC005_30">Hủy</button>
+            </div>
+
+            <div class="register-form__body">
+                <!-- Row 1: Mã (readonly) | Tên mô tả (required) -->
+                <div class="form-grid-2">
+                    <div class="form-row">
+                        <label class="form-label" for="code-display" data-i18n="ACC005_13">Mã</label>
+                        <input id="code-display" type="text" class="form-input" readonly tabindex="-1" aria-readonly="true">
+                    </div>
+                    <div class="form-row">
+                        <label class="form-label" for="label-input" data-i18n="ACC005_14">Tên mô tả <span class="required-mark">*</span></label>
+                        <input id="label-input" name="label" type="text" class="form-input" maxlength="120" required placeholder="Nhập tên mô tả..." aria-required="true">
+                        <div class="form-error" id="label-error" style="display:none"></div>
+                    </div>
+                </div>
+
+                <!-- Row 2: Danh mục (required) | Trạng thái -->
+                <div class="form-grid-2">
+                    <div class="form-row">
+                        <label class="form-label" for="category-input" data-i18n="ACC005_7">Danh mục <span class="required-mark">*</span></label>
+                        <select id="category-input" name="category" class="form-input" required aria-required="true">
+                            <option value="" data-i18n="ACC005_62">— Chọn danh mục —</option>
+                            <option value="OPERATING" data-i18n="ACC005_34">Hoạt động</option>
+                            <option value="INVESTING" data-i18n="ACC005_35">Đầu tư</option>
+                            <option value="FINANCING" data-i18n="ACC005_36">Tài trợ</option>
+                        </select>
+                        <div class="form-error" id="category-error" style="display:none"></div>
+                    </div>
+                    <div class="form-row">
+                        <label class="form-label" data-i18n="ACC005_17">Trạng thái</label>
+                        <input id="status-display" type="text" class="form-input" readonly tabindex="-1" aria-readonly="true" value="Đang dùng">
+                    </div>
+                </div>
+
+                <!-- Row 3: Mô tả chi tiết (full-width textarea) -->
+                <div class="form-row">
+                    <label class="form-label" for="description-input" data-i18n="ACC005_61">Mô tả</label>
+                    <textarea id="description-input" name="description" class="form-input form-textarea" maxlength="500" rows="3" placeholder="Mô tả chi tiết về mã này..."></textarea>
+                    <div class="form-help">Tối đa 500 ký tự</div>
+                </div>
+
+                <!-- Row 4: Ghi chú (full-width textarea) -->
+                <div class="form-row">
+                    <label class="form-label" for="notes-input" data-i18n="ACC005_63">Ghi chú</label>
+                    <textarea id="notes-input" name="notes" class="form-input form-textarea" maxlength="500" rows="3" placeholder="Ghi chú thêm..."></textarea>
+                    <div class="form-help">Tối đa 500 ký tự</div>
+                </div>
+
+                <!-- Meta footer -->
+                <div class="meta-info">
+                    <span><span data-i18n="ACC005_16">Đang được dùng</span>: <span id="usage-badge" class="badge badge--unused">0</span> <span data-i18n="ACC005_26">giao dịch</span></span>
+                    <span id="meta-created-wrap" style="display:none"><span data-i18n="ACC005_27">Tạo lúc</span>: <span id="meta-created">—</span></span>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Confirm modal -->
+<div id="confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+        <h3 class="modal__title" id="modal-title" data-i18n="ACC005_50">Xác nhận</h3>
+        <div class="modal__body" id="modal-body">—</div>
+        <div class="modal__actions">
+            <button id="btn-modal-cancel" class="btn btn--outline" type="button" data-i18n="ACC005_30">Hủy</button>
+            <button id="btn-modal-confirm" class="btn btn--danger" type="button" data-i18n="ACC005_31">Xóa</button>
+        </div>
+    </div>
+</div>
+
+<script>
+/* ====================================================================
+ *  ACC-005 — Description Code Master Data
+ *  5-Layer Architecture:
+ *    1. I18N
+ *    2. DomainDataSource (MockService)
+ *    3. DialogService
+ *    4. MockService
+ *    5. ComponentFactory
+ *    → ScreenController
+ * ==================================================================== */
+
+// ============================================================
+// LAYER 1: I18N
+// ============================================================
+var i18nData = {
+    vi: {
+        "ACC005_1": "ACC-005 — Quản lý Danh mục Mô tả",
+        "ACC005_2": "Quản lý Danh mục Mô tả",
+        "ACC005_3": "Trang chủ",
+        "ACC005_4": "Quay lại",
+        "ACC005_5": "Danh sách mã mô tả",
+        "ACC005_6": "Tìm kiếm",
+        "ACC005_7": "Danh mục",
+        "ACC005_8": "Trạng thái",
+        "ACC005_9": "Tất cả",
+        "ACC005_10": "Đang dùng",
+        "ACC005_11": "Ngưng dùng",
+        "ACC005_12": "Thêm mới",
+        "ACC005_13": "Mã",
+        "ACC005_14": "Tên mô tả",
+        "ACC005_15": "Danh mục",
+        "ACC005_16": "Đang được dùng",
+        "ACC005_17": "Trạng thái",
+        "ACC005_18": "Hành động",
+        "ACC005_19": "Chi tiết",
+        "ACC005_20": "Mã code",
+        "ACC005_21": "Tên mô tả",
+        "ACC005_22": "Danh mục",
+        "ACC005_23": "Trạng thái hoạt động",
+        "ACC005_24": "Tự động: ngưng khi đang được dùng",
+        "ACC005_25": "Đang được dùng bởi",
+        "ACC005_26": "giao dịch",
+        "ACC005_27": "Tạo lúc",
+        "ACC005_28": "Cập nhật",
+        "ACC005_29": "Lưu",
+        "ACC005_30": "Hủy",
+        "ACC005_31": "Xóa",
+        "ACC005_32": "Kích hoạt lại",
+        "ACC005_33": "Sửa",
+        "ACC005_34": "Hoạt động",
+        "ACC005_35": "Đầu tư",
+        "ACC005_36": "Tài trợ",
+        "ACC005_37": "Tổng cộng",
+        "ACC005_38": "mã",
+        "ACC005_39": "Không có mã nào",
+        "ACC005_40": "Đang tải...",
+        "ACC005_41": "Mã phải là 4 chữ số",
+        "ACC005_42": "Mã đã tồn tại",
+        "ACC005_43": "Tên mô tả không được để trống",
+        "ACC005_44": "Tên mô tả không quá 120 ký tự",
+        "ACC005_45": "Không thể xóa — đang được dùng bởi {n} giao dịch",
+        "ACC005_46": "Không thể kích hoạt lại — vẫn đang được sử dụng",
+        "ACC005_47": "Không thể đổi danh mục khi mã đang được sử dụng",
+        "ACC005_48": "Phải giữ ít nhất 1 mã Hoạt động đang hoạt động",
+        "ACC005_49": "Xác nhận xóa mã {code}?",
+        "ACC005_50": "Xác nhận",
+        "ACC005_ENUM_ACTIVE": "Đang dùng",
+        "ACC005_ENUM_INACTIVE": "Ngưng dùng",
+        "ACC005_60": "Đăng ký",
+        "ACC005_61": "Mô tả",
+        "ACC005_62": "— Chọn danh mục —",
+        "ACC005_63": "Ghi chú"
+    },
+    en: {
+        "ACC005_1": "ACC-005 — Description Code Master Data",
+        "ACC005_2": "Description Code Management",
+        "ACC005_3": "Home",
+        "ACC005_4": "Back",
+        "ACC005_5": "Description code list",
+        "ACC005_6": "Search",
+        "ACC005_7": "Category",
+        "ACC005_8": "Status",
+        "ACC005_9": "All",
+        "ACC005_10": "Active",
+        "ACC005_11": "Inactive",
+        "ACC005_12": "Add new",
+        "ACC005_13": "Code",
+        "ACC005_14": "Description",
+        "ACC005_15": "Category",
+        "ACC005_16": "In use",
+        "ACC005_17": "Status",
+        "ACC005_18": "Actions",
+        "ACC005_19": "Detail",
+        "ACC005_20": "Code",
+        "ACC005_21": "Description",
+        "ACC005_22": "Category",
+        "ACC005_23": "Active status",
+        "ACC005_24": "Auto: deactivated when in use",
+        "ACC005_25": "Referenced by",
+        "ACC005_26": "transactions",
+        "ACC005_27": "Created at",
+        "ACC005_28": "Updated",
+        "ACC005_29": "Save",
+        "ACC005_30": "Cancel",
+        "ACC005_31": "Delete",
+        "ACC005_32": "Reactivate",
+        "ACC005_33": "Edit",
+        "ACC005_34": "Operating",
+        "ACC005_35": "Investing",
+        "ACC005_36": "Financing",
+        "ACC005_37": "Total",
+        "ACC005_38": "codes",
+        "ACC005_39": "No codes yet",
+        "ACC005_40": "Loading...",
+        "ACC005_41": "Code must be 4 digits",
+        "ACC005_42": "Code already exists",
+        "ACC005_43": "Description is required",
+        "ACC005_44": "Description max 120 chars",
+        "ACC005_45": "Cannot delete — in use by {n} transactions",
+        "ACC005_46": "Cannot reactivate — still in use",
+        "ACC005_47": "Cannot change category while in use",
+        "ACC005_48": "Must keep at least one active Operating code",
+        "ACC005_49": "Confirm delete code {code}?",
+        "ACC005_50": "Confirm",
+        "ACC005_ENUM_ACTIVE": "Active",
+        "ACC005_ENUM_INACTIVE": "Inactive",
+        "ACC005_60": "Register",
+        "ACC005_61": "Description",
+        "ACC005_62": "— Select category —",
+        "ACC005_63": "Notes"
+    }
+};
+
+var currentLang = localStorage.getItem('acc005_lang') || 'vi';
+function i18nGetText(key) {
+    return (i18nData[currentLang] && i18nData[currentLang][key]) || (i18nData.vi[key]) || key;
+}
+function i18nApplyAll() {
+    document.querySelectorAll('[data-i18n]').forEach(function(el) {
+        el.textContent = i18nGetText(el.getAttribute('data-i18n'));
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function(el) {
+        el.setAttribute('placeholder', i18nGetText(el.getAttribute('data-i18n-placeholder')));
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(el) {
+        el.setAttribute('aria-label', i18nGetText(el.getAttribute('data-i18n-aria')));
+    });
+}
+
+// ============================================================
+// LAYER 2: DomainDataSource (MockService for DescriptionCode)
+// ============================================================
+var DescriptionCodeService = (function() {
+    var _seed = [
+        { code: '0001', label: 'Chi phí cuối kỳ',       category: 'OPERATING', isActive: true,  usageCount: 1, createdAt: '2026-08-01T09:00:00Z', updatedAt: '2026-09-15T10:30:00Z' },
+        { code: '0002', label: 'Đầu tư cổ phiếu',       category: 'INVESTING', isActive: true,  usageCount: 1, createdAt: '2026-08-01T09:00:00Z', updatedAt: '2026-08-01T09:00:00Z' },
+        { code: '0003', label: 'Vay ngân hàng',         category: 'FINANCING', isActive: true,  usageCount: 1, createdAt: '2026-08-01T09:00:00Z', updatedAt: '2026-08-01T09:00:00Z' },
+        { code: '0004', label: 'Trả lương',             category: 'OPERATING', isActive: true,  usageCount: 1, createdAt: '2026-08-01T09:00:00Z', updatedAt: '2026-08-01T09:00:00Z' },
+        { code: '0005', label: 'Mua thiết bị',          category: 'INVESTING', isActive: true,  usageCount: 1, createdAt: '2026-08-01T09:00:00Z', updatedAt: '2026-08-01T09:00:00Z' },
+        { code: '0006', label: 'Thu tiền bán hàng',     category: 'OPERATING', isActive: true,  usageCount: 1, createdAt: '2026-08-01T09:00:00Z', updatedAt: '2026-08-01T09:00:00Z' },
+        { code: '0007', label: 'Chi trả nhà cung cấp',  category: 'OPERATING', isActive: true,  usageCount: 1, createdAt: '2026-08-01T09:00:00Z', updatedAt: '2026-08-01T09:00:00Z' },
+        { code: '0008', label: 'Hoàn tất danh mục cũ',  category: 'OPERATING', isActive: false, usageCount: 0, createdAt: '2026-07-15T09:00:00Z', updatedAt: '2026-07-20T09:00:00Z' },
+        { code: '0009', label: 'Dự phòng tài chính',    category: 'FINANCING', isActive: false, usageCount: 0, createdAt: '2026-07-15T09:00:00Z', updatedAt: '2026-07-20T09:00:00Z' },
+        { code: '0010', label: 'Đầu tư trái phiếu',     category: 'INVESTING', isActive: true,  usageCount: 0, createdAt: '2026-09-01T09:00:00Z', updatedAt: '2026-09-01T09:00:00Z' }
+    ];
+    var _listeners = [];
+
+    function _emit(event) { _listeners.forEach(function(l) { l(event); }); }
+
+    function _enforceActiveFromUsage(item) {
+        // INV-DESC-006
+        if (item.usageCount > 0) item.isActive = false;
+    }
+
+    function _findByCode(code) {
+        for (var i = 0; i < _seed.length; i++) {
+            if (_seed[i].code === code) return _seed[i];
+        }
+        return null;
+    }
+
+    return {
+        // ALGO-101
+        list: function(query) {
+            query = query || {};
+            var items = _seed.map(function(x) {
+                var c = Object.assign({}, x);
+                _enforceActiveFromUsage(c);
+                return c;
+            });
+            if (query.search) {
+                var s = query.search.toLowerCase();
+                items = items.filter(function(it) {
+                    return it.code.toLowerCase().indexOf(s) >= 0 || it.label.toLowerCase().indexOf(s) >= 0;
+                });
+            }
+            if (query.category) items = items.filter(function(it) { return it.category === query.category; });
+            if (query.isActive !== undefined && query.isActive !== null && query.isActive !== '') {
+                var wantActive = query.isActive === true || query.isActive === 'true';
+                items = items.filter(function(it) { return it.isActive === wantActive; });
+            }
+            items.sort(function(a, b) { return a.code < b.code ? -1 : 1; });
+            var total = items.length;
+            var activeCount = items.filter(function(it) { return it.isActive; }).length;
+            return { items: items, total: total, activeCount: activeCount, inactiveCount: total - activeCount };
+        },
+
+        get: function(code) {
+            var c = _findByCode(code);
+            if (!c) return null;
+            var copy = Object.assign({}, c);
+            _enforceActiveFromUsage(copy);
+            return copy;
+        },
+
+        // ALGO-105
+        getUsageCount: function(code) {
+            var c = _findByCode(code);
+            return c ? c.usageCount : 0;
+        },
+
+        // ALGO-102
+        create: function(input) {
+            if (!/^[0-9]{4}$/.test(input.code)) throw new Error(i18nGetText('ACC005_41'));
+            if (_findByCode(input.code)) throw new Error(i18nGetText('ACC005_42'));
+            if (!input.label || !input.label.trim()) throw new Error(i18nGetText('ACC005_43'));
+            if (input.label.length > 120) throw new Error(i18nGetText('ACC005_44'));
+            if (['OPERATING','INVESTING','FINANCING'].indexOf(input.category) < 0) throw new Error('Invalid category');
+            var now = new Date().toISOString();
+            var item = { code: input.code, label: input.label.trim(), category: input.category, isActive: true, usageCount: 0, createdAt: now, updatedAt: now };
+            _seed.push(item);
+            _emit({ type: 'DescriptionCodeCreated', code: item.code });
+            return Object.assign({}, item);
+        },
+
+        // ALGO-103
+        update: function(code, patch) {
+            var c = _findByCode(code);
+            if (!c) throw new Error('Not found');
+            if (patch.category !== undefined && c.usageCount > 0 && patch.category !== c.category) {
+                throw new Error(i18nGetText('ACC005_47'));
+            }
+            if (patch.label !== undefined) {
+                if (!patch.label || !patch.label.trim()) throw new Error(i18nGetText('ACC005_43'));
+                if (patch.label.length > 120) throw new Error(i18nGetText('ACC005_44'));
+                c.label = patch.label.trim();
+            }
+            if (patch.category !== undefined) c.category = patch.category;
+            c.updatedAt = new Date().toISOString();
+            _emit({ type: 'DescriptionCodeUpdated', code: c.code });
+            return Object.assign({}, c);
+        },
+
+        // ALGO-104
+        delete: function(code) {
+            var c = _findByCode(code);
+            if (!c) throw new Error('Not found');
+            if (c.usageCount > 0) throw new Error(i18nGetText('ACC005_45').replace('{n}', c.usageCount));
+            if (c.category === 'OPERATING') {
+                var activeOpCount = _seed.filter(function(x) { return x.category === 'OPERATING' && x.usageCount === 0 && x.isActive; }).length;
+                if (activeOpCount <= 1) throw new Error(i18nGetText('ACC005_48'));
+            }
+            c.isActive = false;
+            c.updatedAt = new Date().toISOString();
+            _emit({ type: 'DescriptionCodeDeactivated', code: c.code, reason: 'manual' });
+            return Object.assign({}, c);
+        },
+
+        // ALGO-106
+        reactivate: function(code) {
+            var c = _findByCode(code);
+            if (!c) throw new Error('Not found');
+            if (c.usageCount > 0) throw new Error(i18nGetText('ACC005_46'));
+            if (c.isActive) return Object.assign({}, c); // idempotent
+            c.isActive = true;
+            c.updatedAt = new Date().toISOString();
+            _emit({ type: 'DescriptionCodeReactivated', code: c.code });
+            return Object.assign({}, c);
+        },
+
+        subscribe: function(fn) { _listeners.push(fn); }
+    };
+})();
+
+// ============================================================
+// LAYER 3: DialogService (simple confirm modal)
+// ============================================================
+var DialogService = {
+    confirm: function(opts) {
+        return new Promise(function(resolve) {
+            var modal = document.getElementById('confirm-modal');
+            var body = document.getElementById('modal-body');
+            var title = document.getElementById('modal-title');
+            var confirmBtn = document.getElementById('btn-modal-confirm');
+            var cancelBtn = document.getElementById('btn-modal-cancel');
+            body.textContent = opts.message;
+            title.textContent = opts.title || i18nGetText('ACC005_50');
+            confirmBtn.textContent = opts.confirmLabel || i18nGetText('ACC005_50');
+            confirmBtn.className = 'btn ' + (opts.danger ? 'btn--danger' : 'btn--primary');
+            modal.classList.add('is-open');
+
+            function close(result) {
+                modal.classList.remove('is-open');
+                confirmBtn.onclick = null;
+                cancelBtn.onclick = null;
+                resolve(result);
+            }
+            confirmBtn.onclick = function() { close(true); };
+            cancelBtn.onclick = function() { close(false); };
+        });
+    },
+    alert: function(message) {
+        return this.confirm({ message: message, title: i18nGetText('ACC005_50'), confirmLabel: 'OK', danger: false });
+    }
+};
+
+// ============================================================
+// LAYER 4: ComponentFactory
+// ============================================================
+var ComponentFactory = {
+    renderTableRows: function(items, selectedCode) {
+        var tbody = document.getElementById('code-table-body');
+        if (!tbody) return;
+        if (!items || items.length === 0) {
+            tbody.innerHTML = '';
+            document.getElementById('code-empty').style.display = 'block';
+            return;
+        }
+        document.getElementById('code-empty').style.display = 'none';
+        tbody.innerHTML = items.map(function(it) {
+            var statusLabel = it.isActive ? i18nGetText('ACC005_ENUM_ACTIVE') : i18nGetText('ACC005_ENUM_INACTIVE');
+            var statusCls = it.isActive ? 'badge--active' : 'badge--inactive';
+            var rowCls = (it.code === selectedCode ? 'is-selected' : '') + (it.isActive ? '' : ' is-inactive');
+            return '<tr class="' + rowCls + '" data-code="' + it.code + '" role="row" tabindex="0" aria-selected="' + (it.code === selectedCode) + '">' +
+                '<td class="code-cell">' + it.code + '</td>' +
+                '<td>' + escapeHtml(it.label) + '</td>' +
+                '<td><span class="badge ' + statusCls + '">' + statusLabel + '</span></td>' +
+                '</tr>';
+        }).join('');
+    },
+
+renderDetail: function(item, mode) {
+        // Form is ALWAYS visible (no toggle). item/mode only populate fields.
+        var isCreate = mode === 'create';
+        var titleEl = document.getElementById('form-title');
+        if (titleEl) {
+            if (isCreate) titleEl.textContent = 'Phiếu đăng ký: ' + i18nGetText('ACC005_12');
+            else if (item) titleEl.textContent = 'Phiếu đăng ký: ' + i18nGetText('ACC005_33') + ' mã ' + item.code;
+        }
+
+        // Code (readonly input)
+        var codeInput = document.getElementById('code-display');
+        codeInput.value = item ? item.code : (isCreate ? '____' : '');
+
+        // Label
+        var labelInput = document.getElementById('label-input');
+        var labelError = document.getElementById('label-error');
+        labelInput.value = item ? item.label : '';
+        labelError.style.display = 'none';
+        labelInput.classList.remove('is-error');
+
+        // Category (select)
+        var categoryInput = document.getElementById('category-input');
+        var categoryError = document.getElementById('category-error');
+        categoryInput.value = item ? item.category : '';
+        categoryError.style.display = 'none';
+        categoryInput.classList.remove('is-error');
+
+        // Status (readonly)
+        var statusInput = document.getElementById('status-display');
+        if (item) {
+            statusInput.value = item.isActive ? i18nGetText('ACC005_ENUM_ACTIVE') : i18nGetText('ACC005_ENUM_INACTIVE');
+        } else {
+            statusInput.value = i18nGetText('ACC005_ENUM_ACTIVE');
+        }
+
+        // Usage badge
+        var usageEl = document.getElementById('usage-badge');
+        if (item) {
+            usageEl.textContent = item.usageCount;
+            usageEl.className = 'badge ' + (item.usageCount > 0 ? 'badge--in-use' : 'badge--unused');
+        } else {
+            usageEl.textContent = '0';
+            usageEl.className = 'badge badge--unused';
+        }
+
+        // Description / Notes (textareas)
+        document.getElementById('description-input').value = (item && item.description) || '';
+        document.getElementById('notes-input').value = (item && item.notes) || '';
+
+        // Meta createdAt
+        var metaWrap = document.getElementById('meta-created-wrap');
+        if (item && item.createdAt) {
+            metaWrap.style.display = 'inline';
+            document.getElementById('meta-created').textContent = formatDate(item.createdAt);
+        } else {
+            metaWrap.style.display = 'none';
+        }
+
+        // Toolbar buttons enabled state
+        var btnDelete = document.getElementById('btn-delete');
+        var btnSaveTop = document.getElementById('btn-save');
+        if (isCreate) {
+            btnSaveTop.disabled = false;
+            btnDelete.disabled = true;
+        } else if (item) {
+            btnSaveTop.disabled = false;
+            btnDelete.disabled = !(item.usageCount === 0 && item.isActive);
+        } else {
+            btnSaveTop.disabled = true;
+            btnDelete.disabled = true;
+        }
+    }
+};
+
+function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function(c) { return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]; });
+}
+function formatDate(iso) {
+    if (!iso) return '—';
+    var d = new Date(iso);
+    return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0') + ' ' + String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+}
+
+// ============================================================
+// LAYER 5: ScreenController
+// ============================================================
+var ScreenController = {
+    _items: [],
+    _selectedCode: null,
+    _mode: 'idle', // 'idle' | 'view' | 'create' | 'edit'
+
+    init: function() {
+        var self = this;
+        i18nApplyAll();
+        this._bindEvents();
+        this._refresh();
+        // Form always visible — initialize in "create" mode with auto code
+        var existing = DescriptionCodeService.list({}).items.map(function(i) { return i.code; });
+        var nextCode = this._nextCode(existing);
+        var tmpItem = { code: nextCode, label: '', category: '', isActive: true, usageCount: 0 };
+        ComponentFactory.renderDetail(tmpItem, 'create');
+    },
+
+    _bindEvents: function() {
+        var self = this;
+        document.getElementById('search-input').addEventListener('input', function() { self._refresh(); });
+
+        document.getElementById('btn-create').addEventListener('click', function() {
+            self._selectedCode = null;
+            self._mode = 'create';
+            // Auto-generate next code
+            var existing = DescriptionCodeService.list({}).items.map(function(i) { return i.code; });
+            var nextCode = self._nextCode(existing);
+            var tmpItem = { code: nextCode, label: '', category: '', isActive: true, usageCount: 0 };
+            ComponentFactory.renderTableRows(self._items, null);
+            ComponentFactory.renderDetail(tmpItem, 'create');
+            // Focus label input
+            setTimeout(function() { document.getElementById('label-input').focus(); }, 0);
+        });
+
+        document.getElementById('btn-save').addEventListener('click', function() {
+            self._handleSave();
+        });
+
+        document.getElementById('btn-form-save').addEventListener('click', function() {
+            self._handleSave();
+        });
+
+        document.getElementById('btn-form-cancel').addEventListener('click', function() {
+            self._selectedCode = null;
+            self._mode = 'create';
+            // Reset form to default (Tạo mới with auto-generated code)
+            var existing = DescriptionCodeService.list({}).items.map(function(i) { return i.code; });
+            var nextCode = self._nextCode(existing);
+            var tmpItem = { code: nextCode, label: '', category: '', isActive: true, usageCount: 0 };
+            ComponentFactory.renderDetail(tmpItem, 'create');
+            ComponentFactory.renderTableRows(self._items, null);
+        });
+
+        document.getElementById('btn-delete').addEventListener('click', async function() {
+            if (!self._selectedCode) {
+                DialogService.alert('Vui lòng chọn một mã trong bảng để xóa.');
+                return;
+            }
+            var ok = await DialogService.confirm({
+                title: i18nGetText('ACC005_50'),
+                message: i18nGetText('ACC005_49').replace('{code}', self._selectedCode),
+                confirmLabel: i18nGetText('ACC005_31'),
+                danger: true
+            });
+            if (!ok) return;
+            try {
+                DescriptionCodeService.delete(self._selectedCode);
+                self._selectedCode = null;
+                self._mode = 'create';
+                self._refresh();
+                // Reset form to default create mode
+                var existing = DescriptionCodeService.list({}).items.map(function(i) { return i.code; });
+                var nextCode = self._nextCode(existing);
+                var tmpItem = { code: nextCode, label: '', category: '', isActive: true, usageCount: 0 };
+                ComponentFactory.renderDetail(tmpItem, 'create');
+            } catch (e) {
+                DialogService.alert(e.message);
+            }
+        });
+
+        document.getElementById('code-table-body').addEventListener('click', function(e) {
+            var tr = e.target.closest('tr[data-code]');
+            if (!tr) return;
+            self._selectedCode = tr.getAttribute('data-code');
+            self._mode = 'view';
+            var item = DescriptionCodeService.get(self._selectedCode);
+            ComponentFactory.renderTableRows(self._items, self._selectedCode);
+            ComponentFactory.renderDetail(item, 'view');
+        });
+    },
+
+    _nextCode: function(existing) {
+        var max = 0;
+        existing.forEach(function(c) {
+            var n = parseInt(c, 10);
+            if (!isNaN(n) && n > max) max = n;
+        });
+        return String(max + 1).padStart(4, '0');
+    },
+
+    _refresh: function() {
+        var query = {
+            search: document.getElementById('search-input').value.trim(),
+            category: document.getElementById('filter-category').value,
+            isActive: document.getElementById('filter-status').value
+        };
+        var vm = DescriptionCodeService.list(query);
+        this._items = vm.items;
+        ComponentFactory.renderTableRows(vm.items, this._selectedCode);
+        var totalEl = document.getElementById('total-count');
+        totalEl.textContent = i18nGetText('ACC005_37') + ': ' + vm.total + ' / ' + i18nGetText('ACC005_10') + ': ' + vm.activeCount;
+    },
+
+    _handleSave: function() {
+        var labelInput = document.getElementById('label-input');
+        var labelError = document.getElementById('label-error');
+        var categoryInput = document.getElementById('category-input');
+        var categoryError = document.getElementById('category-error');
+        var label = labelInput.value.trim();
+        var category = categoryInput.value;
+        var valid = true;
+
+        if (!label) {
+            labelError.textContent = i18nGetText('ACC005_43');
+            labelError.style.display = 'block';
+            labelInput.classList.add('is-error');
+            valid = false;
+        } else if (label.length > 120) {
+            labelError.textContent = i18nGetText('ACC005_44');
+            labelError.style.display = 'block';
+            labelInput.classList.add('is-error');
+            valid = false;
+        } else {
+            labelError.style.display = 'none';
+            labelInput.classList.remove('is-error');
+        }
+
+        if (!category) {
+            categoryError.textContent = 'Vui lòng chọn danh mục';
+            categoryError.style.display = 'block';
+            categoryInput.classList.add('is-error');
+            valid = false;
+        } else {
+            categoryError.style.display = 'none';
+            categoryInput.classList.remove('is-error');
+        }
+
+        if (!valid) return;
+
+        try {
+            if (this._mode === 'create') {
+                var code = document.getElementById('code-display').value;
+                var newItem = DescriptionCodeService.create({ code: code, label: label, category: category });
+                this._selectedCode = newItem.code;
+                this._mode = 'view';
+                this._refresh();
+                // After save: re-render detail in view mode (showing the saved item)
+                var savedItem = DescriptionCodeService.get(newItem.code);
+                ComponentFactory.renderDetail(savedItem, 'view');
+            } else if (this._mode === 'view' && this._selectedCode) {
+                DescriptionCodeService.update(this._selectedCode, { label: label, category: category });
+                this._refresh();
+                var updatedItem = DescriptionCodeService.get(this._selectedCode);
+                ComponentFactory.renderDetail(updatedItem, 'view');
+            }
+        } catch (e) {
+            DialogService.alert(e.message);
+        }
+    }
+};
+
+document.addEventListener('DOMContentLoaded', function() {
+    ScreenController.init();
+});
+</script>
+</body>
+</html>

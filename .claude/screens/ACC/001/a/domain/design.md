@@ -12,7 +12,8 @@
 | **Bounded Context** | Cash Flow & Liquidity Management (within Financial Decision Support)            |
 | **Sub-domain**      | Cash Flow Analysis & Movement Tracking                                          |
 | **Parent screen**   | HOM-001 (Decision Center — Hub)                                                 |
-| **Child screen**    | ACC-001 (Analysis Detail) → ACC-002 (Flow Detail modal), ACC-003 (Export modal) |
+| **Child screens**   | ACC-001 → ACC-002 (Flow Detail modal) · ACC-003 (Export modal) · ACC-004 (Edit Category modal) · ACC-005 (Description Code Master Data) |
+| **Numbering note**  | Folder `.claude/screens/ACC/002` exists for an unrelated Account Management flow (Deposit/Withdrawal); per the SPEC §1 child mapping we reserve the 002–005 IDs for ACC-001 sub-screens. |
 
 ---
 
