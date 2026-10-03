@@ -21,11 +21,44 @@ DOMAIN → BOUNDED CONTEXT → ENTITY/VO/ENUM → RELATIONSHIP → RULE → USE 
   → REQUEST DTO → RESULT DTO → SCREEN → SCREEN ITEM → STATE → INTERACTION → UI/VISUAL
 ```
 
+### Domain-first flow (MANDATORY — never invert)
+
+```
+BUSINESS
+  ↓
+DOMAIN                         ← SOURCE OF TRUTH
+  ↓
+DOMAIN MODEL (Entity / VO / Aggregate / Domain Service)
+  ↓
+BUSINESS BEHAVIOR (commands, invariants, domain events)
+  ↓
+USE CASE (application service orchestrates)
+  ↓
+APPLICATION
+  ↓
+DTO / VIEW MODEL / PROJECTION   ← read model, NOT domain
+  ↓
+SCREEN → SCREEN ITEM → STATE → INTERACTION
+```
+
+**KHÔNG bao giờ:**
+```
+SCREEN → TABLE → CRUD → ENTITY
+```
+Một màn hình CRUD không chứng minh Entity = CRUD resource. Phải xác định business operation trước.
+
 ### Nguyên tắc cốt lõi
 
 > **Không có UI item mồ côi khỏi domain.**
 
 Một UI element chỉ được tồn tại khi xác định được: Domain Meaning + DTO Field + Use Case + State + Interaction.
+
+### DOMAIN là SOURCE OF TRUTH — SCREEN là CONSUMER
+
+- DOMAIN MODEL là nguồn dữ liệu mạnh nhất (strongly consistent).
+- SCREEN, read model, projection làderived view — **không bao giờ là nguồn`.
+- KPI, chart, table: tất cả đều là projection/read model, không phải domain entity.
+- Không được tự tạo Entity chỉ vì UI cần một field. Business Meaning → Model → Use Case → Query/Projection → View Model → Screen.
 
 ---
 
@@ -110,8 +143,28 @@ uk-design/RULES.md (this file)   ← §A: canonical rule table
     ↓
 uk-design/section/*.md            ← §B: detail reference
     ↓
-archive
+archive/docs/ddd/                 ← DDD reference knowledge (NOT runtime)
 ```
+
+### DDD reference boundary
+
+`archive/docs/ddd/` holds the **extracted DDD knowledge** (reference only).
+`uk-design` absorbs **only the subset that Screen Design actually needs**:
+
+| DDD concept | Kept in uk-design? | Why |
+|---|---|---|
+| Subdomain type (Core/Supporting/Generic) | YES | Determines screen complexity and data source |
+| Bounded Context | YES (as logical boundary) | Screen must know which model applies |
+| Aggregate boundary | YES | Screen shows one aggregate; references others by ID |
+| Value Object | YES | Immutable display-only fields |
+| Domain Event | YES (past-tense naming) | Audit trail, timeline screens |
+| Domain Service vs Application Service | YES | Screen maps to Application Service, not Domain Service |
+| Command / Query / Projection | YES | Screen = read model; button = command |
+| Outbox / Saga / Process Manager | NO | Infrastructure concern, not screen |
+| Context Map (Conformist/ACL/OHS) | NO | Cross-team concern, not screen |
+| EventStorming method | NO | Discovery tool, not screen design |
+| Microservices | NO | Physical deployment, not screen |
+| Data Mesh | NO | Analytics architecture, not screen |
 
 ### Authority
 
@@ -138,6 +191,86 @@ Mỗi thành phần UI phải có vai trò: **DISPLAY · INPUT · FILTER · SELE
 ### 4.3 Không có "fake UI"
 
 Không tạo: card trang trí · KPI không nguồn · table không domain object · button không use case · chart không analytical source · tab chỉ để chia layout · filter không gắn query DTO.
+
+### 4.4 DDD rules absorbed into uk-design (from `archive/docs/ddd/`)
+
+These rules prevent designing screens backwards from the UI. Full source: `archive/docs/ddd/reference/*.md`.
+
+**4.4.1 Screen never creates domain**
+
+```
+BUSINESS → DOMAIN MODEL → USE CASE → DTO/VIEW MODEL → SCREEN
+```
+Screen is the CONSUMER. Never the SOURCE. Domain is SOURCE OF TRUTH.
+
+**4.4.2 CRUD ≠ Domain**
+
+A CRUD screen does not prove the entity is a domain entity. Always ask: *What business operation does this UI element represent?*
+
+| Screen pattern | Domain equivalent |
+|---|---|
+| Create / Update / Delete button | Command (past tense) |
+| Table / list | Read model / projection |
+| Filter / search | Query |
+| KPI card | Aggregated read model |
+| Chart | Analytical projection |
+| Status badge | Domain event / state |
+| Modal / dialog | Use case execution |
+
+**4.4.3 Screen shows ONE aggregate**
+
+- A screen displays one aggregate (or a projection of it).
+- External aggregates are referenced ONLY by ID — never embedded.
+- "I need to modify multiple aggregates in one transaction" = WRONG boundary. Re-model.
+
+**4.4.4 Value Object → display-only field**
+
+Value Objects are IMMUTABLE. A screen field backed by a VO cannot be edited independently — it is derived or computed.
+
+**4.4.5 Domain Service ≠ Application Service — screen maps to Application Service**
+
+- Domain Service: pure logic, no I/O, no state.
+- Application Service: orchestrates, calls domain, handles I/O.
+- Screen button → Application Service (use case). NEVER → Domain Service directly.
+
+**4.4.6 Screen = read model, NOT domain**
+
+- KPI, chart, table, filter, list: all are projections/read models.
+- They are wipeable and regeneratable.
+- Never treat a screen field as domain state.
+
+**4.4.7 Domain events → audit trail / timeline**
+
+- Domain events are PAST TENSE: `OrderPlaced`, `PaymentCaptured`, `PositionClosed`.
+- Audit trail screens map to domain event stream.
+- Status badge = latest domain event state.
+
+**4.4.8 Subdomain type determines screen complexity**
+
+| Subdomain | Screen complexity | Data source |
+|---|---|---|
+| Core | High — algorithms, rules, invariants | Domain model |
+| Supporting | Low — CRUD/ETL | Master data |
+| Generic | Medium — external provider | Buy/adopt |
+
+**4.4.9 Every UI element must answer: "What domain meaning does this represent?"**
+
+- Display → domain field / VO
+- Input → command parameter
+- Filter → query parameter
+- Button → use case / command
+- KPI → projection field
+- Chart → analytical projection
+- Status → domain event / state
+
+**4.4.10 Forbidden screen patterns**
+
+- Screen → Table → CRUD → Entity (inverted flow)
+- Creating Entity just because UI needs a field
+- Editing a Value Object field independently
+- Mapping Domain Service directly to a button
+- Treating screen state as domain state
+- Building a screen before domain is defined
 
 ---
 

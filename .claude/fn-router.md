@@ -4,19 +4,26 @@
 > `AGENTS.md` via `@.claude/fn-router.md` so it loads on every task — same effect as Cursor's
 > alwaysApply, using Claude Code's native file-import mechanism instead of `.mdc` frontmatter.
 
-Entry: `.claude/LAW.md` (living UI SoT). Hệ thống có **đúng 2 skill**, mỗi skill một miền.
+Entry: `.claude/LAW.md` (living UI SoT). Hệ thống có các skill sau, mỗi skill một miền.
 
 ## 1. OWNERSHIP — ai sở hữu quyết định nào
 
-| Skill | Sở hữu | Entry | KHÔNG sở hữu |
+| Concern | Authority | Entry | KHÔNG sở hữu |
 |---|---|---|---|
-| `uk-design` | UI/UX · screen architecture (S1–S12) · layout/grid/density · component · interaction · visual/spatial · responsive/viewport · UI implementation · UI QA/audit | `skills/uk-design/SKILL.md` | Entity · data model · formula · analytics |
-| `investment-architecture` | Domain · business concept · entity research/model · business rules · source of truth · data model · calculation · analytics · API contract · domain→screen mapping | `skills/investment-architecture/SKILL.md` | UI layout · CSS · component · viewport |
+| DDD knowledge/reference | `archive/docs/ddd/reference/` | — | Decision rules |
+| **DDD decisions (HOW-TO-DECIDE)** | **`.claude/architecture/ddd/DDD-DECISION-FRAMEWORK.md`** | — | Domain-specific application |
+| Investment domain architecture | `investment-architecture` | `skills/investment-architecture/SKILL.md` | UI layout · CSS · component · viewport |
+| Domain design artifacts | `uk-business` | `skills/uk-business/SKILL.md` | Implementation · UI |
+| Implementation (code scaffolding) | `uk-code-domain` | `skills/uk-code-domain/SKILL.md` | Design decisions · UI |
+| Screen/UI design & implementation | `uk-design` | `skills/uk-design/SKILL.md` | Entity · data model · formula · analytics |
+| Financial formulas | `fn-formula.md` | `.claude/fn-formula.md` | Domain design · UI |
 
 Canonical rules:
 - `LAW.md` — living UI SoT, thắng `uk-design`.
 - `uk-design/RULES.md` — canonical rule UI ngoài phạm vi LAW.
 - `investment-architecture/ARCHITECTURE.md` — canonical business architecture (đọc theo §, không đọc hết).
+- **`DDD-DECISION-FRAMEWORK.md` — central DDD decision authority. All skills reference it for tactical decisions.**
+- No skill may redefine DDD tactical rules already defined in DDD-DECISION-FRAMEWORK.md.
 
 ## 2. Slash → skill
 
