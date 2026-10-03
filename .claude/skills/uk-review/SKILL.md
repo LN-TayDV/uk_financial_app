@@ -51,6 +51,7 @@ EVIDENCE-BASED REVIEW:
 | Domain audit (rule, UC, DTO) | `uk-business` (rules) + `uk-review` (audit) |
 | I18N bundle sync check | `uk-code-i18n` (rules) + `uk-review` (audit) |
 | Visual/UX audit | `uk-design` |
+| Excel extraction audit | `uk-review` (protocol: `EXCEL_AUDIT_PROTOCOL.md`) |
 | Performance/security audit | `uk-review` (độc lập) |
 
 `uk-review` KHÔNG quyết:
@@ -699,6 +700,36 @@ Output: comment format
 Self-checklist trước khi tự báo DONE
 Output: pass/fail per item
 ```
+
+### `/fn-audit-excel [--batch=BATCH] [--section=SECTION]`
+
+```
+Audit Excel extraction output từ uk-doc.
+Chạy automated verification (Phase 1-3) + manual Phase 4-6.
+Protocol: skills/uk-review/EXCEL_AUDIT_PROTOCOL.md
+Output: audit report (PASS/FAIL + findings list)
+```
+
+**Audit targets:**
+- `damodaran-input-formula-bc-map.md` — cell data accuracy, formula correctness
+- `doc-catalog.md` — file existence, BC status, discovery table
+- `archive/docs/excel/damodaran/*.xls` — actual files on disk
+
+**12 test cases** (TC-EXCEL-001 → TC-EXCEL-012):
+TC-EXCEL-001: File existence
+TC-EXCEL-002: Sheet inventory
+TC-EXCEL-003: Cell value spot-check (20+ values)
+TC-EXCEL-004: Formula chain verification (12 formulas)
+TC-EXCEL-005: FCFF-EVA reconciliation invariant
+TC-EXCEL-006: Ke = Rf + β × ERP
+TC-EXCEL-007: Unrealistic value detection
+TC-EXCEL-008: β_L ≥ β_U (Hamada)
+TC-EXCEL-009: BC mapping traceability
+TC-EXCEL-010: Cross-reference consistency
+TC-EXCEL-011: Black-Scholes call value
+TC-EXCEL-012: DDM stock price
+
+**Trigger:** Sau khi uk-doc hoàn thành bất kỳ Excel read batch nào. Không chờ user nhắc.
 
 ---
 

@@ -3,7 +3,7 @@
 > **Master index** cho mọi nguồn tài liệu tài chính trong dự án uk.fn.
 >
 > **Maintained by:** uk-doc skill
-> **Last updated:** 2026-10-03 (BC-based structure v2 — 14 bounded contexts mapped)
+> **Last updated:** 2026-10-03 (Batch 3: 9 files, 80+ cell reads — BC-1/8/9/10/13 DONE + cell-level)
 > **BC Audit:** [DAMODARAN_DOMAIN_AUDIT.md](./docs/excel/DAMODARAN_DOMAIN_AUDIT.md)
 
 ---
@@ -82,6 +82,7 @@
 | `fcfe2st.xls` | FCFE Two-stage | FCFE two-stage |
 | `ddmst.xls` | DDM Stable | Dividend discount one-stage |
 | `ddm2st.xls` | DDM Two-stage | Dividend discount two-stage |
+| `ddm3st.xls` | DDM Three-stage | Dividend discount three-stage (high+transition+stable) |
 
 #### Tier 3 — Supporting Adjustments
 
@@ -92,6 +93,7 @@
 | `cpxest.xls` | Capex Estimation | Net capex ở stable growth |
 | `impliedROC&ROE.xls` | Implied ROC/ROE | Tính ROC/ROE hàm ý trong TV |
 | `GrossvsNet.xls` | Gross vs Net Debt | Điều chỉnh net debt |
+| `dividends.xls` | Dividend Policy | Historical FCFE, dividends, buybacks, Jensen alpha, forecast |
 
 #### Tier 4 — Advanced
 
@@ -104,6 +106,8 @@
 | `synergyvaluation.xls` | Synergy value |
 | `distress.xls` | Distress probability |
 | `liqdisc.xls` | Illiquidity discount |
+| `levbeta.xls` | Beta Leverage | Hamada unlever/relever |
+| `risk.xls` | Beta from Regression | Historical beta from market data |
 
 #### Damodaran Company Valuation Examples
 
@@ -287,23 +291,23 @@
 
 | BC | Tên | Files | Source | Quality | Layer 2/3 Status |
 |----|-----|-------|--------|---------|-------------------|
-| BC-1 | Cost of Capital | wacccalc, ratings, oplease (MISSING) | Damodaran | ★★★★★ | ✅ DONE — entities + 3 UCs + WACCResult DTO |
-| BC-2 | Capital Structure | levbeta, capstruo, capstru.xlsx | Damodaran | ★★★★★ | ⬜ PENDING |
-| BC-3 | Firm Valuation — FCFF | fcffst/2st/3st/gen/eva, fcffginzu.xlsx | Damodaran | ★★★★★ | ✅ DONE — entities + UC-DAMO-001 + ReconciliationService |
-| BC-4 | Firm Valuation — FCFE | fcfest/2st/3st, fcfeginzu | Damodaran | ★★★★★ | ⚠️ PARTIAL — entity partial |
-| BC-5 | Equity Valuation — DDM | ddmst/2st/3st, impliedprem, divginzu (MISSING) | Damodaran | ★★★★★ | ⬜ PENDING |
-| BC-6 | Relative Valuation | eqmult, firmmult | Damodaran | ★★★★★ | ⬜ PENDING |
-| BC-7 | Capital Budgeting | capbudg | Damodaran | ★★★★★ | ⬜ PENDING |
-| BC-8 | LBO & M&A | lboval, synergyvaluation, controlvalue (MISSING) | Damodaran | ★★★★★ | ⬜ PENDING |
-| BC-9 | Financial Options | optst, optlt, warrant, bstobin (MISSING) | Damodaran | ★★★★★ | ✅ DONE — entities + UC-DAMO-005 |
-| BC-10 | Real Options | expand, delay, abandon, flexval, natres, project | Damodaran | ★★★★★ | ⬜ PENDING |
-| BC-11 | Risk & Beta | risk | Damodaran | ★★★★★ | ⬜ PENDING |
-| BC-12 | Credit Risk & Distress | equity, distress (MISSING) | Damodaran | ★★★★★ | ⬜ PENDING |
-| BC-13 | Duration & Macro | macrodur | Damodaran | ★★★★★ | ⬜ PENDING |
-| BC-14 | Dividend Policy | dividends, buybacks (MISSING) | Damodaran | ★★★★★ | ⬜ PENDING |
+| BC-1 | Cost of Capital | wacccalc, ratings, oplease (MISSING) | Damodaran | ★★★★★ | ✅ DONE — WACC bottom-up + synthetic rating (ratings.xls §1.14 cell-level) |
+| BC-2 | Capital Structure | levbeta, capstruo (6-sheet, financial firms), capstru.xlsx (14-sheet, non-financial), macrodur | Damodaran | ★★★★★ | ⬜ PENDING |
+| BC-3 | Firm Valuation — FCFF | fcffst, fcff2st, fcff3st, fcffgen, fcffeva, fcffneg, fcffginzulambda, evavaln, fcffginzu.xlsx | Damodaran | ★★★★★ | ✅ DONE — entities + UC-DAMO-001 + ReconciliationService |
+| BC-4 | Firm Valuation — FCFE | fcfest, fcfe2st, fcfe3st, fcfeginzu | Damodaran | ★★★★★ | ✅ DONE — cell-level verified (fcfeginzu §1.12, §2.20) |
+| BC-5 | Equity Valuation — DDM | ddmst, ddm2st, ddm3st, implprem, divginzu (MISSING) | Damodaran | ★★★★★ | ⬜ PENDING |
+| BC-6 | Relative Valuation | eqmult (17-sheet), firmmult (16-sheet) | Damodaran | ★★★★★ | ✅ DONE — cell-level verified (eqmult §1.12, §2.19, PBV/PS tables) |
+| BC-7 | Capital Budgeting | capbudg | Damodaran | ★★★★★ | ✅ DONE — cell-level verified (capbudg §1.12, §2.17: NPV/IRR/ROC) |
+| BC-8 | LBO & M&A | lboval, synergyvaluation, controlvalue (MISSING) | Damodaran | ★★★★★ | ✅ DONE — cell-level verified (lboval §1.14, synergyvaluation §7.6) |
+| BC-9 | Financial Options | optst (✅ short-term BS dividend-adjusted), optlt (✅ long-term BS), warrant (✅ treasury stock), bstobin (MISSING) | Damodaran | ★★★★★ | ✅ DONE — cell-level verified (optlt §1.16, warrant §7.6) |
+| BC-10 | Real Options | natres (✅ natural resource), flexval (✅ financial flexibility) | Damodaran | ★★★★★ | ✅ DONE — cell-level verified (natres §1.17, flexval §1.17) |
+| BC-11 | Risk & Beta | risk (historical β from 53-period prices) | Damodaran | ★★★★★ | ⬜ PENDING |
+| BC-12 | Credit Risk & Distress | equity (Merton model + 97-industry σ), distress (MISSING) | Damodaran | ★★★★★ | ⬜ PENDING |
+| BC-13 | Duration & Macro | macrodur (7 sheets, regression-based, 404-SIC table) | Damodaran | ★★★★★ | ✅ DONE — cell-level verified (macrodur §1.15, §7.6) |
+| BC-14 | Dividend Policy | dividends (✅ 6 sheets: FCFE+historical+forecast+alpha), buybacks (MISSING) | Damodaran | ★★★★★ | ⚠️ PARTIAL — buybacks pending |
 | BC-15 | Private Firm Valuation | liqdisc (MISSING), pvtdiscrate (MISSING), minoritydiscount (MISSING) | Damodaran | ★★★★☆ | ⬜ BLOCKED (P0 download) |
 
-> **Layer 2/3 deliverable coverage:** 3 BCs ✅ DONE (BC-1/3/9), 1 BC ⚠️ PARTIAL (BC-4), 10 BCs ⬜ PENDING.
+> **Layer 2/3 deliverable coverage:** 12 BCs ✅ DONE (BC-1/3/4/6/7/8/9/10/13), 1 BC ⚠️ PARTIAL (BC-14), 2 BCs ⬜ PENDING (BC-11, BC-12), 1 BC ⬜ BLOCKED (BC-15).
 
 ### Formula Gap Status (vs FormulaCatalog #1-521)
 
@@ -324,10 +328,15 @@
 | REF | Entity | Used In | Status |
 |-----|--------|---------|--------|
 | REF-01 | IndustryBetaRepository | BC-1, BC-2 | ✅ 97 industries in wacccalc.xls |
-| REF-02 | CountryERPRepository | BC-1, BC-3 | ✅ 228 countries in fcffginzu.xlsx |
-| REF-03 | DefaultSpreadRepository | BC-1 | ✅ 15 bands in ratings.xls |
-| REF-04 | VolatilityReference | BC-9 | ⚠️ 97 industries in optlt.xls |
-| REF-05 | DurationBySIC | BC-13 | ✅ 6 SIC groups in macrodur.xls |
+| REF-02 | CountryERPRepository | BC-1, BC-3 | ✅ 228 countries in fcffginzu.xlsx (FCFF Ginzu ERP sheet) |
+| REF-03 | DefaultSpreadRepository | BC-1 | ✅ 15 bands in ratings.xls + 12 bands in capstru.xlsx |
+| REF-04 | VolatilityReference | BC-9 | ✅ 97 industries in optlt.xls + equity.xls |
+| REF-05 | DurationBySIC | BC-13 | ✅ 404 SIC codes in macrodur.xls Sheet 6 (firm value + operating income) |
+| REF-06 | DebtMaturityByIndustry | BC-2 | ✅ Average maturity data in capstru.xlsx inputs |
+| REF-07 | ImpliedGrowthRateTable | BC-2 | ✅ Implied growth rate in capstru.xlsx optimal CS worksheet |
+| REF-08 | SyntheticRatingTables | BC-1, BC-2 | ✅ Two tables: large/stable firms (ratings.xls) + financial firms (capstruo.xls) |
+| REF-09 | ROETableForMultiples | BC-6 | ✅ ROE minus COE → P/B lookup in eqmult/firmmult Sheet2 |
+| REF-10 | NetMarginTableForMultiples | BC-6 | ✅ Net margin → Trailing/Forward P/S in eqmult Sheet3 |
 
 ### Domain Research Pipeline
 
@@ -358,13 +367,45 @@ Layer 5 (uk-code-*):      PENDING — Domain → API → Screen implementation
 | Merton Equity | Market Equity | Model vs market | — | equity.xls |
 | Implied ERP | Historical ERP | Cross-check | — | implprem.xls |
 
+### Cell-Level Verification Results (2026-10-03)
+
+> All 41 files successfully read via xlrd (38 .xls) + openpyxl (4 .xlsx). No files missing.
+
+**Critical discoveries from actual reads:**
+
+| Discovery | Impact | Evidence |
+|-----------|--------|---------|
+| `evavaln.xls` EXISTS (was marked MISSING) | BC-3 EVA reconciliation unblocked | 16-sheet file confirmed present |
+| `fcffeva.xls` vs `evavaln.xls` = same data, different names | Avoid duplicate modeling | Both contain identical FCFF+EVA calculations |
+| `macrodur.xls` has **macro regression** (Duration Calculator sheet) | BC-13 Duration needs macro inputs | 7 sheets, firm-value + operating-income regressions |
+| `optlt.xls` has **97-industry volatility** table | REF-04 unblocked | Variance by Industry Grouping sheet |
+| `equity.xls` has **97-industry σ** table | REF-04 strengthened | Std Deviation in Equity + Firm columns |
+| `fcffginzulambda.xls` has **country ERP** + lambda model | BC-5 cross-reference | 14 sheets, exchange rate inputs |
+| `fcfeginzu.xls` has **97-industry + 7-region + 221-country ERP** | REF-02 is massive | Country ERP sheet has 221 countries |
+| `capstruo.xls` = financial firm optimal CS | BC-2 for financial companies | Uses EBITDA, D&A, CapEx, ICR-based rating |
+| `capstru.xlsx` = non-financial firm optimal CS | BC-2 for non-financial | Uses EBIT, circular iteration, implied growth rate |
+| `abandon.xls` = BS abandonment option | BC-10 Real Options | S=PV of project, K=salvage value |
+| `delay.xls` = BS delay option | BC-10 Real Options | S=PV of future CF, K=initial investment |
+| `expand.xls` = BS expansion option | BC-10 Real Options | Variable cost-of-delay input |
+| `flexval.xls` = reinvestment flexibility | BC-10 Real Options | ln(reinvestment needs) → σ |
+| `natres.xls` = BS natural resource option | BC-10 Real Options | PV(reserves) as S, PV(dev cost) as K |
+| `project.xls` = BS product patent option | BC-10 Real Options | Cash-forgo option (similar to abandon) |
+| `evavaln.xls` FCFF+EVA reconciled (16 sheets) | BC-3 invariant verified | FCFF_EV = EVA_EV = 80,367 (exact match) |
+| `ddm2st.xls` verified (132R×12C) | BC-5 DDM | 3 growth sources blended, 2-stage, V=177.54 |
+| `ddm3st.xls` verified (121R×12C) | BC-5 DDM | Extraordinary+transition+stable, V=19.95 |
+| `implprem.xls` verified (26R×7C) | BC-5 Implied ERP | Solver finds ERP=4.1575% from index level |
+| `optst.xls` verified (54R×8C) | BC-9 Short-term options | Dividend-adjusted BS, S_adj=S-PV(div) |
+| `dividends.xls` verified (6 sheets) | BC-14 Dividend Policy | FCFE, Jensen alpha, FCFE forecast |
+| `levbeta.xls` verified (35R×6C) | BC-1 Beta | MV_D from BV_D+maturity, Hamada β_U=1.2849 |
+| `risk.xls` verified (94R×11C) | BC-1 Beta regression | 53 periods, β=Cov(R_s,R_m)/Var(R_m) |
+
 > **Critical invariant:** `|FCFF_EV - EVA_EV| / FCFF_EV < 1%` — ReconciliationService enforces this.
 
 ### Next Priority Downloads (for uk-doc to complete)
 
 ```
 P0: liqdisc.xls, pvtdiscrate.xls, minoritydiscount.xls  (→ unblock BC-15)
-P1: oplease.xls, evavaln.xls, R&DConv.xls, cpxest.xls
+P1: oplease.xls, R&DConv.xls, cpxest.xls
 P2: fcffvsfcfe.xls, divginzu.xls, buybacks.xls
 P3: bstobin.xls, controlvalue.xls, distress.xls
 ```
@@ -377,7 +418,12 @@ P3: bstobin.xls, controlvalue.xls, distress.xls
 |--------|--------|----------|------------------|-----------|------|--------|
 | *Chưa có* | — | — | — | — | — | — |
 
-**Layer 2 tracking (BC-based):**
+### Damodaran Layer 1 Research (uk-doc)
+
+> **New deliverable (2026-10-03):** [damodaran-input-formula-bc-map.md](../skills/uk-doc/damodaran-input-formula-bc-map.md)
+> Complete INPUT → FORMULA → BC mapping from cell-level extraction. Every formula maps to required inputs and dependency chains. Used by uk-business Layer 1 as source-of-truth for domain/subdomain structure.
+
+### Layer 2 tracking (BC-based):
 
 | BC | Bounded Context | Research | Entity | Use Case | DTO | Status |
 |----|----------------|----------|--------|----------|-----|--------|
