@@ -10,6 +10,24 @@ description: >-
 version: 1.0
 ---
 
+> ⚠️ **IMPLEMENTATION ONLY**
+>
+> This skill does NOT decide:
+> - Entity / Value Object / Aggregate / Bounded Context
+> - Domain Service / Domain Event / Domain boundaries
+>
+> Those decisions MUST already exist in domain design artifacts produced by `uk-business` / `investment-architecture`.
+>
+> This skill consumes:
+> - `entity/design.md`
+> - `domain/design.md`
+> - `usecase/UC-*.md`
+> - `SPEC.md §9`
+>
+> Do NOT use this skill for domain design.
+
+---
+
 # uk-code-domain — Domain Layer Implementer
 
 ## 1. PURPOSE
