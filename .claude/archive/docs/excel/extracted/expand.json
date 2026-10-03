@@ -1,0 +1,531 @@
+{
+  "file": "expand.xls",
+  "type": "xls",
+  "sheets": [
+    {
+      "name": "ProjectDelay",
+      "max_row": 26,
+      "max_col": 8,
+      "cells": [
+        {
+          "addr": "A1",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "VALUING AN EXPANSION OPTION"
+        },
+        {
+          "addr": "B1",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C1",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D1",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E1",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F1",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G1",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A3",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "This program calculates the value of an expansion option"
+        },
+        {
+          "addr": "B3",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C3",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D3",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E3",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F3",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G3",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A4",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "in an investment analysis."
+        },
+        {
+          "addr": "B4",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C4",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D4",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E4",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F4",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G4",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B5",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Inputs relating the underlying asset"
+        },
+        {
+          "addr": "B6",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Enter the present value of expansion potential (as assessed today) ="
+        },
+        {
+          "addr": "E6",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F6",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G6",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 100.0
+        },
+        {
+          "addr": "H6",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(in currency)"
+        },
+        {
+          "addr": "B7",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Entet the annualized standard deviation in ln(present value of CF) "
+        },
+        {
+          "addr": "E7",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F7",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G7",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.31622776601683794
+        },
+        {
+          "addr": "H7",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(in %)"
+        },
+        {
+          "addr": "B8",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Enter the initial investment needed for expansion option (in PV $) ="
+        },
+        {
+          "addr": "G8",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 150.0
+        },
+        {
+          "addr": "H8",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(in currency)"
+        },
+        {
+          "addr": "B9",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Enter the number of years you have rights to project"
+        },
+        {
+          "addr": "G9",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 10.0
+        },
+        {
+          "addr": "H9",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(in years)"
+        },
+        {
+          "addr": "B10",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Enter the cost associated with waiting an extra year to expand ="
+        },
+        {
+          "addr": "E10",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F10",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G10",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.0
+        },
+        {
+          "addr": "B11",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "General Inputs"
+        },
+        {
+          "addr": "E11",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F11",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B12",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Enter the riskless rate that corresponds to the option lifetime ="
+        },
+        {
+          "addr": "E12",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F12",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.065
+        },
+        {
+          "addr": "G12",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(in %)"
+        },
+        {
+          "addr": "A14",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "VALUING A LONG TERM OPTION/WARRANT"
+        },
+        {
+          "addr": "A15",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Stock Price="
+        },
+        {
+          "addr": "C15",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 100.0
+        },
+        {
+          "addr": "E15",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "T.Bond rate="
+        },
+        {
+          "addr": "G15",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.065
+        },
+        {
+          "addr": "A16",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Strike Price="
+        },
+        {
+          "addr": "C16",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 150.0
+        },
+        {
+          "addr": "E16",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Variance="
+        },
+        {
+          "addr": "G16",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.1
+        },
+        {
+          "addr": "A17",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Expiration (in years) ="
+        },
+        {
+          "addr": "C17",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 10.0
+        },
+        {
+          "addr": "E17",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Cost of delay ="
+        },
+        {
+          "addr": "G17",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.0
+        },
+        {
+          "addr": "C18",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G18",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G19",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B20",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "d1 ="
+        },
+        {
+          "addr": "C20",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.7445348918918357
+        },
+        {
+          "addr": "D20",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E20",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B21",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "N(d1) ="
+        },
+        {
+          "addr": "C21",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.7717236029053196
+        },
+        {
+          "addr": "C22",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D22",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E22",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B23",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "d2 ="
+        },
+        {
+          "addr": "C23",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": -0.25546510810816425
+        },
+        {
+          "addr": "D23",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E23",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B24",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "N(d2) ="
+        },
+        {
+          "addr": "C24",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.3991819988550407
+        },
+        {
+          "addr": "A26",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Value of Option to Expand ="
+        },
+        {
+          "addr": "B26",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C26",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D26",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 45.91366879133774
+        },
+        {
+          "addr": "F26",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "H26",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "note": "xlrd does not preserve formulas in .xls files. Only values extracted. For formulas, convert .xls to .xlsx.",
+  "formula_note": "To get formulas, open .xls in Excel and Save As .xlsx, or use xlcalc/xlwindll."
+}

@@ -1,0 +1,1504 @@
+{
+  "file": "flexval.xls",
+  "type": "xls",
+  "sheets": [
+    {
+      "name": "Reinvestment Needs",
+      "max_row": 14,
+      "max_col": 5,
+      "cells": [
+        {
+          "addr": "A1",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Year"
+        },
+        {
+          "addr": "B1",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Reinvestment Needs"
+        },
+        {
+          "addr": "C1",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Firm Value"
+        },
+        {
+          "addr": "D1",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Reinvestment Needs as percent of Firm Value"
+        },
+        {
+          "addr": "E1",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "ln(Reinvestment Needs)"
+        },
+        {
+          "addr": "A2",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 1.0
+        },
+        {
+          "addr": "B2",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 71.0
+        },
+        {
+          "addr": "C2",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 1000.0
+        },
+        {
+          "addr": "D2",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.071
+        },
+        {
+          "addr": "E2",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": -2.645075401940822
+        },
+        {
+          "addr": "A3",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 2.0
+        },
+        {
+          "addr": "B3",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 33.0
+        },
+        {
+          "addr": "C3",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 1071.0
+        },
+        {
+          "addr": "D3",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.03081232492997199
+        },
+        {
+          "addr": "E3",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": -3.4798405089812685
+        },
+        {
+          "addr": "A4",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 3.0
+        },
+        {
+          "addr": "B4",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 181.0
+        },
+        {
+          "addr": "C4",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 1156.0
+        },
+        {
+          "addr": "D4",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.15657439446366783
+        },
+        {
+          "addr": "E4",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": -1.854224017966497
+        },
+        {
+          "addr": "A5",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 4.0
+        },
+        {
+          "addr": "B5",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 55.0
+        },
+        {
+          "addr": "C5",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 1211.0
+        },
+        {
+          "addr": "D5",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.04541701073492981
+        },
+        {
+          "addr": "E5",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": -3.091868558320621
+        },
+        {
+          "addr": "A6",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 5.0
+        },
+        {
+          "addr": "B6",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 83.0
+        },
+        {
+          "addr": "C6",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 1413.0
+        },
+        {
+          "addr": "D6",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.05874026893135174
+        },
+        {
+          "addr": "E6",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": -2.8346297748879294
+        },
+        {
+          "addr": "A7",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 6.0
+        },
+        {
+          "addr": "B7",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 233.0
+        },
+        {
+          "addr": "C7",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 1666.0
+        },
+        {
+          "addr": "D7",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.1398559423769508
+        },
+        {
+          "addr": "E7",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": -1.9671423691610874
+        },
+        {
+          "addr": "A8",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 7.0
+        },
+        {
+          "addr": "B8",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 90.0
+        },
+        {
+          "addr": "C8",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 1870.0
+        },
+        {
+          "addr": "D8",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.0481283422459893
+        },
+        {
+          "addr": "E8",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": -3.0338840395183673
+        },
+        {
+          "addr": "A9",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 8.0
+        },
+        {
+          "addr": "B9",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 211.0
+        },
+        {
+          "addr": "C9",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 2001.0
+        },
+        {
+          "addr": "D9",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.1054472763618191
+        },
+        {
+          "addr": "E9",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": -2.2495442011076667
+        },
+        {
+          "addr": "A10",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 9.0
+        },
+        {
+          "addr": "B10",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 122.0
+        },
+        {
+          "addr": "C10",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 2133.0
+        },
+        {
+          "addr": "D10",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.05719643694327239
+        },
+        {
+          "addr": "E10",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": -2.861263673738094
+        },
+        {
+          "addr": "A11",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 10.0
+        },
+        {
+          "addr": "B11",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 445.0
+        },
+        {
+          "addr": "C11",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 2225.0
+        },
+        {
+          "addr": "D11",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.2
+        },
+        {
+          "addr": "E11",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": -1.6094379124341003
+        },
+        {
+          "addr": "A13",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Average Reinvestment Need as % of Value ="
+        },
+        {
+          "addr": "D13",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.09131719969879529
+        },
+        {
+          "addr": "A14",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Standard Deviation in reinvestment needs ="
+        },
+        {
+          "addr": "E14",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.6125043783929958
+        }
+      ]
+    },
+    {
+      "name": "Value of Flexibility",
+      "max_row": 47,
+      "max_col": 9,
+      "cells": [
+        {
+          "addr": "A1",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "VALUING FINANCIAL FLEXIBILITY"
+        },
+        {
+          "addr": "B1",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C1",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D1",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E1",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F1",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G1",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A3",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "This program calculates the value of financial flexibility"
+        },
+        {
+          "addr": "B3",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C3",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D3",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E3",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F3",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G3",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A4",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "on an annualized basis. It can be used to "
+        },
+        {
+          "addr": "B4",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C4",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D4",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E4",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F4",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G4",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A5",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "determine if firms should maintain excess debt capacity."
+        },
+        {
+          "addr": "B5",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C5",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D5",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E5",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F5",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G5",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B7",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Assumptions"
+        },
+        {
+          "addr": "E7",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F7",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B8",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "1. All the assumptions underlying the Black-Scholes model apply"
+        },
+        {
+          "addr": "E8",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F8",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B9",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "2. The dividend yield over the lifetime of the option is known and a constant."
+        },
+        {
+          "addr": "E9",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F9",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B10",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E10",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F10",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B11",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "The user has to input the following variables"
+        },
+        {
+          "addr": "E11",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F11",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B12",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "1. Expected annual reinvestment needs as percent of firm value"
+        },
+        {
+          "addr": "E12",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F12",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B13",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "2. Variance in annual expected reinvestment needs "
+        },
+        {
+          "addr": "E13",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F13",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B14",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "3. Annual Reinvestment Needs that can be financed without financial flexibility (from internal funds or accessible external funds)"
+        },
+        {
+          "addr": "E14",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F14",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B15",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "4. Riskless interest rate that corresponds to the life of the option"
+        },
+        {
+          "addr": "E15",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F15",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B16",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "5. Current Cost of Capital"
+        },
+        {
+          "addr": "E16",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F16",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B17",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "6. Excess Returns earned on Projects (ROC - Cost of Capital)"
+        },
+        {
+          "addr": "E17",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F17",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B18",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Inputs relating the underlying asset"
+        },
+        {
+          "addr": "E18",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F18",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B19",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Enter annual reinvestment needs as percent of firm value ="
+        },
+        {
+          "addr": "E19",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F19",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.0913
+        },
+        {
+          "addr": "G19",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(in currency)"
+        },
+        {
+          "addr": "B20",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E20",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F20",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B21",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Entet the annualized standard deviation in reinvestment needs ="
+        },
+        {
+          "addr": "E21",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F21",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.6125
+        },
+        {
+          "addr": "G21",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(in %)"
+        },
+        {
+          "addr": "B22",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E22",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F22",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B23",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Inputs relating to the option"
+        },
+        {
+          "addr": "E23",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F23",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B24",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Enter reinvestment needs that can be financed without flexibility ="
+        },
+        {
+          "addr": "F24",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.05
+        },
+        {
+          "addr": "G24",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(in currency)"
+        },
+        {
+          "addr": "H24",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B25",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Enter maximum reinvestment that can be financed with flexibility ="
+        },
+        {
+          "addr": "C25",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D25",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E25",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F25",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.17
+        },
+        {
+          "addr": "G25",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B26",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "General Inputs"
+        },
+        {
+          "addr": "C26",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D26",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E26",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F26",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G26",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B27",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Enter the riskless rate that corresponds to the option lifetime ="
+        },
+        {
+          "addr": "C27",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D27",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E27",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F27",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.06
+        },
+        {
+          "addr": "G27",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "(in %)"
+        },
+        {
+          "addr": "B28",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C28",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D28",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E28",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F28",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G28",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B29",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Capital Inputs"
+        },
+        {
+          "addr": "C29",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D29",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E29",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F29",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G29",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B30",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Enter the current cost of capital for the firm ="
+        },
+        {
+          "addr": "C30",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D30",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E30",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F30",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.1222
+        },
+        {
+          "addr": "G30",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B31",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Enter the firm's current return on capital ="
+        },
+        {
+          "addr": "C31",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D31",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E31",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F31",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.1869
+        },
+        {
+          "addr": "G31",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B32",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C32",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D32",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E32",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "F32",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G32",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "A33",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Output"
+        },
+        {
+          "addr": "A34",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Stock Price="
+        },
+        {
+          "addr": "C34",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.0913
+        },
+        {
+          "addr": "E34",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "T.Bond rate="
+        },
+        {
+          "addr": "G34",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.06
+        },
+        {
+          "addr": "A35",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Strike Price="
+        },
+        {
+          "addr": "C35",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.05
+        },
+        {
+          "addr": "E35",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Variance="
+        },
+        {
+          "addr": "G35",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.3751562500000001
+        },
+        {
+          "addr": "A36",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Expiration (in years) ="
+        },
+        {
+          "addr": "C36",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 1.0
+        },
+        {
+          "addr": "E36",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Annualized dividend yield="
+        },
+        {
+          "addr": "G36",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.0
+        },
+        {
+          "addr": "A37",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Annual Excess Return="
+        },
+        {
+          "addr": "C37",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.06470000000000001
+        },
+        {
+          "addr": "E37",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Cost of Capital ="
+        },
+        {
+          "addr": "G37",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.1222
+        },
+        {
+          "addr": "A38",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Maximum Flexibility ="
+        },
+        {
+          "addr": "C38",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.17
+        },
+        {
+          "addr": "G38",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C39",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "G39",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B40",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Value of Call (lower bound)"
+        },
+        {
+          "addr": "C40",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E40",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Value of Call (Maximum Flexibility)"
+        },
+        {
+          "addr": "G40",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B41",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "d1 ="
+        },
+        {
+          "addr": "C41",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 1.3872749504861661
+        },
+        {
+          "addr": "D41",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E41",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "d1 ="
+        },
+        {
+          "addr": "F41",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": -0.6107257542030022
+        },
+        {
+          "addr": "B42",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "N(d1) ="
+        },
+        {
+          "addr": "C42",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.9173209763695399
+        },
+        {
+          "addr": "E42",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "N(d1) ="
+        },
+        {
+          "addr": "F42",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.270690520059676
+        },
+        {
+          "addr": "B43",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "C43",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D43",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E43",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "B44",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "d2 ="
+        },
+        {
+          "addr": "C44",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.7747749504861661
+        },
+        {
+          "addr": "D44",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E44",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "d2 ="
+        },
+        {
+          "addr": "F44",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": -1.2232257542030023
+        },
+        {
+          "addr": "B45",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "N(d2) ="
+        },
+        {
+          "addr": "C45",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.7807637426942364
+        },
+        {
+          "addr": "E45",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "N(d2) ="
+        },
+        {
+          "addr": "F45",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.11062228426417764
+        },
+        {
+          "addr": "A47",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": "Value of the call = "
+        },
+        {
+          "addr": "B47",
+          "type_code": 1,
+          "type_name": "TEXT",
+          "value": " of financial flexibility (in annual terms)"
+        },
+        {
+          "addr": "C47",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "D47",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "E47",
+          "type_code": 2,
+          "type_name": "NUMBER",
+          "value": 0.02116950381026895
+        },
+        {
+          "addr": "G47",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        },
+        {
+          "addr": "I47",
+          "type_code": 6,
+          "type_name": "DATE",
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "note": "xlrd does not preserve formulas in .xls files. Only values extracted. For formulas, convert .xls to .xlsx.",
+  "formula_note": "To get formulas, open .xls in Excel and Save As .xlsx, or use xlcalc/xlwindll."
+}

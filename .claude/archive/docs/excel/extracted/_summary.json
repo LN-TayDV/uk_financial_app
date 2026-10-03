@@ -1,0 +1,370 @@
+{
+  "files": [
+    {
+      "file": "abandon.xls",
+      "type": "xls",
+      "sheets": 1,
+      "cells": 200,
+      "formulas": 0,
+      "tables": 0,
+      "output": "C:\\Users\\PC\\Documents\\AI_project\\uk_financial_app\\.claude\\archive\\docs\\excel\\extracted\\abandon.json"
+    },
+    {
+      "file": "capbudg.xls",
+      "type": "xls",
+      "sheets": 1,
+      "cells": 1363,
+      "formulas": 0,
+      "tables": 0,
+      "output": "C:\\Users\\PC\\Documents\\AI_project\\uk_financial_app\\.claude\\archive\\docs\\excel\\extracted\\capbudg.json"
+    },
+    {
+      "file": "capstru.xlsx",
+      "error": "'Chartsheet' object has no attribute 'max_row'"
+    },
+    {
+      "file": "capstruo.xls",
+      "type": "xls",
+      "sheets": 6,
+      "cells": 1363,
+      "formulas": 0,
+      "tables": 0,
+      "output": "C:\\Users\\PC\\Documents\\AI_project\\uk_financial_app\\.claude\\archive\\docs\\excel\\extracted\\capstruo.json"
+    },
+    {
+      "file": "ddm2st.xls",
+      "type": "xls",
+      "sheets": 1,
+      "cells": 697,
+      "formulas": 0,
+      "tables": 0,
+      "output": "C:\\Users\\PC\\Documents\\AI_project\\uk_financial_app\\.claude\\archive\\docs\\excel\\extracted\\ddm2st.json"
+    },
+    {
+      "file": "ddm3st.xls",
+      "type": "xls",
+      "sheets": 1,
+      "cells": 458,
+      "formulas": 0,
+      "tables": 0,
+      "output": "C:\\Users\\PC\\Documents\\AI_project\\uk_financial_app\\.claude\\archive\\docs\\excel\\extracted\\ddm3st.json"
+    },
+    {
+      "file": "ddmst.xls",
+      "type": "xls",
+      "sheets": 1,
+      "cells": 132,
+      "formulas": 0,
+      "tables": 0,
+      "output": "C:\\Users\\PC\\Documents\\AI_project\\uk_financial_app\\.claude\\archive\\docs\\excel\\extracted\\ddmst.json"
+    },
+    {
+      "file": "delay.xls",
+      "type": "xls",
+      "sheets": 1,
+      "cells": 106,
+      "formulas": 0,
+      "tables": 0,
+      "output": "C:\\Users\\PC\\Documents\\AI_project\\uk_financial_app\\.claude\\archive\\docs\\excel\\extracted\\delay.json"
+    },
+    {
+      "file": "dividends.xls",
+      "type": "xls",
+      "sheets": 6,
+      "cells": 1469,
+      "formulas": 0,
+      "tables": 0,
+      "output": "C:\\Users\\PC\\Documents\\AI_project\\uk_financial_app\\.claude\\archive\\docs\\excel\\extracted\\dividends.json"
+    },
+    {
+      "file": "eqmult.xls",
+      "type": "xls",
+      "sheets": 16,
+      "cells": 375,
+      "formulas": 0,
+      "tables": 0,
+      "output": "C:\\Users\\PC\\Documents\\AI_project\\uk_financial_app\\.claude\\archive\\docs\\excel\\extracted\\eqmult.json"
+    },
+    {
+      "file": "equity.xls",
+      "type": "xls",
+      "sheets": 3,
+      "cells": 1013,
+      "formulas": 0,
+      "tables": 0,
+      "output": "C:\\Users\\PC\\Documents\\AI_project\\uk_financial_app\\.claude\\archive\\docs\\excel\\extracted\\equity.json"
+    },
+    {
+      "file": "evavaln.xls",
+      "type": "xls",
+      "sheets": 16,
+      "cells": 829,
+      "formulas": 0,
+      "tables": 0,
+      "output": "C:\\Users\\PC\\Documents\\AI_project\\uk_financial_app\\.claude\\archive\\docs\\excel\\extracted\\evavaln.json"
+    },
+    {
+      "file": "expand.xls",
+      "type": "xls",
+      "sheets": 1,
+      "cells": 86,
+      "formulas": 0,
+      "tables": 0,
+      "output": "C:\\Users\\PC\\Documents\\AI_project\\uk_financial_app\\.claude\\archive\\docs\\excel\\extracted\\expand.json"
+    },
+    {
+      "file": "fcfe2st.xls",
+      "type": "xls",
+      "sheets": 1,
+      "cells": 490,
+      "formulas": 0,
+      "tables": 0,
+      "output": "C:\\Users\\PC\\Documents\\AI_project\\uk_financial_app\\.claude\\archive\\docs\\excel\\extracted\\fcfe2st.json"
+    },
+    {
+      "file": "fcfe3st.xls",
+      "type": "xls",
+      "sheets": 1,
+      "cells": 702,
+      "formulas": 0,
+      "tables": 0,
+      "output": "C:\\Users\\PC\\Documents\\AI_project\\uk_financial_app\\.claude\\archive\\docs\\excel\\extracted\\fcfe3st.json"
+    },
+    {
+      "file": "fcfeginzu.xls",
+      "type": "xls",
+      "sheets": 12,
+      "cells": 7949,
+      "formulas": 0,
+      "tables": 0,
+      "output": "C:\\Users\\PC\\Documents\\AI_project\\uk_financial_app\\.claude\\archive\\docs\\excel\\extracted\\fcfeginzu.json"
+    },
+    {
+      "file": "fcfest.xls",
+      "type": "xls",
+      "sheets": 1,
+      "cells": 1187,
+      "formulas": 0,
+      "tables": 0,
+      "output": "C:\\Users\\PC\\Documents\\AI_project\\uk_financial_app\\.claude\\archive\\docs\\excel\\extracted\\fcfest.json"
+    },
+    {
+      "file": "fcff2st.xls",
+      "type": "xls",
+      "sheets": 1,
+      "cells": 567,
+      "formulas": 0,
+      "tables": 0,
+      "output": "C:\\Users\\PC\\Documents\\AI_project\\uk_financial_app\\.claude\\archive\\docs\\excel\\extracted\\fcff2st.json"
+    },
+    {
+      "file": "fcff3st.xls",
+      "type": "xls",
+      "sheets": 16,
+      "cells": 868,
+      "formulas": 0,
+      "tables": 0,
+      "output": "C:\\Users\\PC\\Documents\\AI_project\\uk_financial_app\\.claude\\archive\\docs\\excel\\extracted\\fcff3st.json"
+    },
+    {
+      "file": "fcffeva.xls",
+      "type": "xls",
+      "sheets": 16,
+      "cells": 829,
+      "formulas": 0,
+      "tables": 0,
+      "output": "C:\\Users\\PC\\Documents\\AI_project\\uk_financial_app\\.claude\\archive\\docs\\excel\\extracted\\fcffeva.json"
+    },
+    {
+      "file": "fcffgen.xls",
+      "type": "xls",
+      "sheets": 4,
+      "cells": 817,
+      "formulas": 0,
+      "tables": 0,
+      "output": "C:\\Users\\PC\\Documents\\AI_project\\uk_financial_app\\.claude\\archive\\docs\\excel\\extracted\\fcffgen.json"
+    },
+    {
+      "file": "fcffginzu.xlsx",
+      "type": "xlsx",
+      "sheets": 16,
+      "cells": 8925,
+      "formulas": 894,
+      "tables": 0,
+      "output": "C:\\Users\\PC\\Documents\\AI_project\\uk_financial_app\\.claude\\archive\\docs\\excel\\extracted\\fcffginzu.json"
+    },
+    {
+      "file": "fcffginzulambda.xls",
+      "type": "xls",
+      "sheets": 14,
+      "cells": 3897,
+      "formulas": 0,
+      "tables": 0,
+      "output": "C:\\Users\\PC\\Documents\\AI_project\\uk_financial_app\\.claude\\archive\\docs\\excel\\extracted\\fcffginzulambda.json"
+    },
+    {
+      "file": "fcffneg.xls",
+      "type": "xls",
+      "sheets": 3,
+      "cells": 929,
+      "formulas": 0,
+      "tables": 0,
+      "output": "C:\\Users\\PC\\Documents\\AI_project\\uk_financial_app\\.claude\\archive\\docs\\excel\\extracted\\fcffneg.json"
+    },
+    {
+      "file": "fcffsimpleginzu.xlsx",
+      "type": "xlsx",
+      "sheets": 17,
+      "cells": 13484,
+      "formulas": 1231,
+      "tables": 1,
+      "output": "C:\\Users\\PC\\Documents\\AI_project\\uk_financial_app\\.claude\\archive\\docs\\excel\\extracted\\fcffsimpleginzu.json"
+    },
+    {
+      "file": "fcffst.xls",
+      "type": "xls",
+      "sheets": 2,
+      "cells": 285,
+      "formulas": 0,
+      "tables": 0,
+      "output": "C:\\Users\\PC\\Documents\\AI_project\\uk_financial_app\\.claude\\archive\\docs\\excel\\extracted\\fcffst.json"
+    },
+    {
+      "file": "firmmult.xls",
+      "type": "xls",
+      "sheets": 16,
+      "cells": 166,
+      "formulas": 0,
+      "tables": 0,
+      "output": "C:\\Users\\PC\\Documents\\AI_project\\uk_financial_app\\.claude\\archive\\docs\\excel\\extracted\\firmmult.json"
+    },
+    {
+      "file": "flexval.xls",
+      "type": "xls",
+      "sheets": 2,
+      "cells": 247,
+      "formulas": 0,
+      "tables": 0,
+      "output": "C:\\Users\\PC\\Documents\\AI_project\\uk_financial_app\\.claude\\archive\\docs\\excel\\extracted\\flexval.json"
+    },
+    {
+      "file": "implprem.xls",
+      "type": "xls",
+      "sheets": 16,
+      "cells": 98,
+      "formulas": 0,
+      "tables": 0,
+      "output": "C:\\Users\\PC\\Documents\\AI_project\\uk_financial_app\\.claude\\archive\\docs\\excel\\extracted\\implprem.json"
+    },
+    {
+      "file": "lboval.xls",
+      "type": "xls",
+      "sheets": 1,
+      "cells": 1612,
+      "formulas": 0,
+      "tables": 0,
+      "output": "C:\\Users\\PC\\Documents\\AI_project\\uk_financial_app\\.claude\\archive\\docs\\excel\\extracted\\lboval.json"
+    },
+    {
+      "file": "levbeta.xls",
+      "type": "xls",
+      "sheets": 16,
+      "cells": 122,
+      "formulas": 0,
+      "tables": 0,
+      "output": "C:\\Users\\PC\\Documents\\AI_project\\uk_financial_app\\.claude\\archive\\docs\\excel\\extracted\\levbeta.json"
+    },
+    {
+      "file": "macrodur.xls",
+      "type": "xls",
+      "sheets": 7,
+      "cells": 9255,
+      "formulas": 0,
+      "tables": 0,
+      "output": "C:\\Users\\PC\\Documents\\AI_project\\uk_financial_app\\.claude\\archive\\docs\\excel\\extracted\\macrodur.json"
+    },
+    {
+      "file": "natres.xls",
+      "type": "xls",
+      "sheets": 1,
+      "cells": 514,
+      "formulas": 0,
+      "tables": 0,
+      "output": "C:\\Users\\PC\\Documents\\AI_project\\uk_financial_app\\.claude\\archive\\docs\\excel\\extracted\\natres.json"
+    },
+    {
+      "file": "optlt.xls",
+      "type": "xls",
+      "sheets": 2,
+      "cells": 626,
+      "formulas": 0,
+      "tables": 0,
+      "output": "C:\\Users\\PC\\Documents\\AI_project\\uk_financial_app\\.claude\\archive\\docs\\excel\\extracted\\optlt.json"
+    },
+    {
+      "file": "optst.xls",
+      "type": "xls",
+      "sheets": 1,
+      "cells": 207,
+      "formulas": 0,
+      "tables": 0,
+      "output": "C:\\Users\\PC\\Documents\\AI_project\\uk_financial_app\\.claude\\archive\\docs\\excel\\extracted\\optst.json"
+    },
+    {
+      "file": "project.xls",
+      "type": "xls",
+      "sheets": 1,
+      "cells": 319,
+      "formulas": 0,
+      "tables": 0,
+      "output": "C:\\Users\\PC\\Documents\\AI_project\\uk_financial_app\\.claude\\archive\\docs\\excel\\extracted\\project.json"
+    },
+    {
+      "file": "ratings.xls",
+      "type": "xls",
+      "sheets": 15,
+      "cells": 476,
+      "formulas": 0,
+      "tables": 0,
+      "output": "C:\\Users\\PC\\Documents\\AI_project\\uk_financial_app\\.claude\\archive\\docs\\excel\\extracted\\ratings.json"
+    },
+    {
+      "file": "risk.xls",
+      "type": "xls",
+      "sheets": 1,
+      "cells": 1150,
+      "formulas": 0,
+      "tables": 0,
+      "output": "C:\\Users\\PC\\Documents\\AI_project\\uk_financial_app\\.claude\\archive\\docs\\excel\\extracted\\risk.json"
+    },
+    {
+      "file": "synergyvaluation.xls",
+      "type": "xls",
+      "sheets": 3,
+      "cells": 127,
+      "formulas": 0,
+      "tables": 0,
+      "output": "C:\\Users\\PC\\Documents\\AI_project\\uk_financial_app\\.claude\\archive\\docs\\excel\\extracted\\synergyvaluation.json"
+    },
+    {
+      "file": "wacccalc.xls",
+      "type": "xls",
+      "sheets": 8,
+      "cells": 8199,
+      "formulas": 0,
+      "tables": 0,
+      "output": "C:\\Users\\PC\\Documents\\AI_project\\uk_financial_app\\.claude\\archive\\docs\\excel\\extracted\\wacccalc.json"
+    },
+    {
+      "file": "warrant.xls",
+      "type": "xls",
+      "sheets": 1,
+      "cells": 132,
+      "formulas": 0,
+      "tables": 0,
+      "output": "C:\\Users\\PC\\Documents\\AI_project\\uk_financial_app\\.claude\\archive\\docs\\excel\\extracted\\warrant.json"
+    }
+  ],
+  "total_formulas": 2125,
+  "total_tables": 1
+}
