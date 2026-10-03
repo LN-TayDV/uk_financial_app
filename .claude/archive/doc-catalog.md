@@ -3,18 +3,19 @@
 > **Master index** cho mọi nguồn tài liệu tài chính trong dự án uk.fn.
 >
 > **Maintained by:** uk-doc skill
-> **Last updated:** 2026-10-03
+> **Last updated:** 2026-10-03 (BC-based structure v2 — 14 bounded contexts mapped)
+> **BC Audit:** [DAMODARAN_DOMAIN_AUDIT.md](./docs/excel/DAMODARAN_DOMAIN_AUDIT.md)
 
 ---
 
 ## Table of Contents
 
 1. [Quick Reference](#1-quick-reference)
-2. [Excel Templates](#2-excel-templates)
+2. [Excel Templates — Damodaran](#2-excel-templates--damodaran)
 3. [Academic Papers](#3-academic-papers)
 4. [Vietnamese Standards](#4-vietnamese-standards)
 5. [Industry Data & Tools](#5-industry-data--tools)
-6. [Research Tracer](#6-research-tracer)
+6. [Research Tracer — BC Map & Gaps](#6-research-tracer)
 7. [User Interviews](#7-user-interviews)
 8. [How to Use This Catalog](#8-how-to-use-this-catalog)
 
@@ -276,11 +277,115 @@
 
 ## 6. Research Tracer
 
+> **Bounded Context Map** — từ Damodaran extraction, Layer 1 audit (2026-10-03)
+> **Full audit:** [DAMODARAN_DOMAIN_AUDIT.md](./docs/excel/DAMODARAN_DOMAIN_AUDIT.md)
+> **Domain extraction:** [DAMODARAN_DOMAIN_EXTRACTION.md](./docs/excel/DAMODARAN_DOMAIN_EXTRACTION.md)
+> **Workflow vision:** [DAMODARAN_BUSINESS_WORKFLOWS_VISION.md](./docs/excel/DAMODARAN_BUSINESS_WORKFLOWS_VISION.md)
+> **Gap analysis:** [DAMODARAN_CATALOG_GAP_ANALYSIS.md](./docs/excel/DAMODARAN_CATALOG_GAP_ANALYSIS.md)
+
+### Bounded Context Map (14 BCs from Damodaran Excel)
+
+| BC | Tên | Files | Source | Quality | Layer 2/3 Status |
+|----|-----|-------|--------|---------|-------------------|
+| BC-1 | Cost of Capital | wacccalc, ratings, oplease (MISSING) | Damodaran | ★★★★★ | ✅ DONE — entities + 3 UCs + WACCResult DTO |
+| BC-2 | Capital Structure | levbeta, capstruo, capstru.xlsx | Damodaran | ★★★★★ | ⬜ PENDING |
+| BC-3 | Firm Valuation — FCFF | fcffst/2st/3st/gen/eva, fcffginzu.xlsx | Damodaran | ★★★★★ | ✅ DONE — entities + UC-DAMO-001 + ReconciliationService |
+| BC-4 | Firm Valuation — FCFE | fcfest/2st/3st, fcfeginzu | Damodaran | ★★★★★ | ⚠️ PARTIAL — entity partial |
+| BC-5 | Equity Valuation — DDM | ddmst/2st/3st, impliedprem, divginzu (MISSING) | Damodaran | ★★★★★ | ⬜ PENDING |
+| BC-6 | Relative Valuation | eqmult, firmmult | Damodaran | ★★★★★ | ⬜ PENDING |
+| BC-7 | Capital Budgeting | capbudg | Damodaran | ★★★★★ | ⬜ PENDING |
+| BC-8 | LBO & M&A | lboval, synergyvaluation, controlvalue (MISSING) | Damodaran | ★★★★★ | ⬜ PENDING |
+| BC-9 | Financial Options | optst, optlt, warrant, bstobin (MISSING) | Damodaran | ★★★★★ | ✅ DONE — entities + UC-DAMO-005 |
+| BC-10 | Real Options | expand, delay, abandon, flexval, natres, project | Damodaran | ★★★★★ | ⬜ PENDING |
+| BC-11 | Risk & Beta | risk | Damodaran | ★★★★★ | ⬜ PENDING |
+| BC-12 | Credit Risk & Distress | equity, distress (MISSING) | Damodaran | ★★★★★ | ⬜ PENDING |
+| BC-13 | Duration & Macro | macrodur | Damodaran | ★★★★★ | ⬜ PENDING |
+| BC-14 | Dividend Policy | dividends, buybacks (MISSING) | Damodaran | ★★★★★ | ⬜ PENDING |
+| BC-15 | Private Firm Valuation | liqdisc (MISSING), pvtdiscrate (MISSING), minoritydiscount (MISSING) | Damodaran | ★★★★☆ | ⬜ BLOCKED (P0 download) |
+
+> **Layer 2/3 deliverable coverage:** 3 BCs ✅ DONE (BC-1/3/9), 1 BC ⚠️ PARTIAL (BC-4), 10 BCs ⬜ PENDING.
+
+### Formula Gap Status (vs FormulaCatalog #1-521)
+
+| Gap Category | Count | Priority Gaps |
+|-------------|-------|--------------|
+| G-01–G-05 | 5 | MV_Debt, SyntheticRating, DDB Dep, DepTaxShield, EquityGrowth |
+| G-06–G-12 | 7 | Risk-free rate, BetaUnlever, CountryRisk, WACC schedule, etc. |
+| G-13–G-20 | 8 | EVA_PV, CumWACC, CapInv, NormalizeEBIT, FCFFneg, FCFFginzu, ImpliedERP, RevenueGrowth |
+| G-21–G-36 | 16 | EquityValuation, RevenueGrowth, CapExStable, DebtSchedule, FCFFAdj, FCFEAdj, OptimalCap, WACCcurve, etc. |
+| G-37–G-49 | 13 | Options + Real Options |
+| G-50–G-62 | 13 | Merton, CreditRisk, Volatility, CountryLambda, VaR, Duration |
+| G-63–G-75 | 13 | Dividend + Capital Structure |
+
+**Total gaps: 75** → Range proposed: #522-640 in FormulaCatalog
+
+### Missing Reference Entities
+
+| REF | Entity | Used In | Status |
+|-----|--------|---------|--------|
+| REF-01 | IndustryBetaRepository | BC-1, BC-2 | ✅ 97 industries in wacccalc.xls |
+| REF-02 | CountryERPRepository | BC-1, BC-3 | ✅ 228 countries in fcffginzu.xlsx |
+| REF-03 | DefaultSpreadRepository | BC-1 | ✅ 15 bands in ratings.xls |
+| REF-04 | VolatilityReference | BC-9 | ⚠️ 97 industries in optlt.xls |
+| REF-05 | DurationBySIC | BC-13 | ✅ 6 SIC groups in macrodur.xls |
+
+### Domain Research Pipeline
+
+```
+Layer 1 (uk-doc):         ✅ DONE — BC map + source quality + gaps documented
+Layer 2 (uk-business):    ✅ DONE — BC entity/VO/service extracted (BC-1/3/4/9)
+Layer 3 (uk-business):    ✅ DONE — Audit + Use Cases + DTOs + Rules + Handoff
+Layer 4 (uk-design):      PENDING — BC → Screen → Workflow
+Layer 5 (uk-code-*):      PENDING — Domain → API → Screen implementation
+```
+
+**Layer 2 artifacts:**
+- `skills/uk-business/domain/damodaran-bc-domain.md` — entity/VO/enum/service (BC-1/3/4/9)
+- `skills/uk-business/domain/damodaran-research-plan.md` — metrics matrix + source inventory
+- `skills/uk-business/domain/damodaran-research-evidence.md` — 14 evidence citations (C1-C14)
+
+**Layer 3 artifacts:**
+- `skills/uk-business/domain/damodaran-domain-audit.md` — Steps 2–7
+
+### Key Reconciliation Relationships (BC-3 ↔ BC-1 ↔ BC-4)
+
+| Method A | Method B | Cross-check | Invariant | File |
+|----------|----------|-------------|----------|------|
+| FCFF EV | EVA EV | FCFF↔EVA must equal | INV-REC-001 | fcffeva.xls |
+| EVA EV | FCFE Equity EV | EVA↔FCFE via debt | INV-REC-002 | fcffeva.xls |
+| FCFF EV | ΣPV(FCFE) | FCFF↔FCFE (via net debt) | INV-REC-003 | fcffvsfcfe.xls (MISSING) |
+| DDM Price | Market Price | Intrinsic vs market | — | ddmst.xls |
+| Merton Equity | Market Equity | Model vs market | — | equity.xls |
+| Implied ERP | Historical ERP | Cross-check | — | implprem.xls |
+
+> **Critical invariant:** `|FCFF_EV - EVA_EV| / FCFF_EV < 1%` — ReconciliationService enforces this.
+
+### Next Priority Downloads (for uk-doc to complete)
+
+```
+P0: liqdisc.xls, pvtdiscrate.xls, minoritydiscount.xls  (→ unblock BC-15)
+P1: oplease.xls, evavaln.xls, R&DConv.xls, cpxest.xls
+P2: fcffvsfcfe.xls, divginzu.xls, buybacks.xls
+P3: bstobin.xls, controlvalue.xls, distress.xls
+```
+
+**BC-15 unblocked after P0 downloads.**
+
 > Theo dõi tài liệu đã dùng cho mỗi màn hình / nghiệp vụ.
 
 | Screen | Metric | Academic | Excel (Damodaran) | Vietnamese | User | Status |
 |--------|--------|----------|------------------|-----------|------|--------|
 | *Chưa có* | — | — | — | — | — | — |
+
+**Layer 2 tracking (BC-based):**
+
+| BC | Bounded Context | Research | Entity | Use Case | DTO | Status |
+|----|----------------|----------|--------|----------|-----|--------|
+| BC-1 | Cost of Capital | ✅ C5-C7 | ✅ | ✅ UC-DAMO-002/003/004 | ✅ WACCResult | ✅ DONE |
+| BC-3 | Firm Valuation — FCFF | ✅ C1-C4 | ✅ | ✅ UC-DAMO-001 | ✅ FCFFValuationResult | ✅ DONE |
+| BC-4 | Firm Valuation — FCFE | ✅ C1 | ⚠️ partial | ✅ UC-DAMO-001 | — | ⚠️ PARTIAL |
+| BC-9 | Financial Options | ✅ C9-C10 | ✅ | ✅ UC-DAMO-005 | — | ✅ DONE |
+| Reconciliation | FCFF↔EVA | ✅ E11 | ✅ | ✅ UC-DAMO-005 | ✅ ReconciliationResult | ✅ DONE |
 
 **Cách update:** Sau khi hoàn thành research cho một màn, cập nhật bảng này:
 - Screen: mã màn (ví dụ: ACC-005)
