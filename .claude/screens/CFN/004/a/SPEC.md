@@ -65,7 +65,101 @@ Mô phỏng what-if WC + **cơ cấu vốn / APV (Phase 5 #456–495)** → ROE,
 | series_id             | `cfo.fcfe.sim`             |
 | TC-01…05              | N/A (simulation)           |
 
-## 7. Hành động
+## 7. API / DTO
+
+| Method | Resource                 | DTO                                      |
+|--------|--------------------------|------------------------------------------|
+| POST   | `/cfo/command/simulate`  | `SimulateCommand` → `SimulateResult`     |
+| POST   | `/cfo/command/save-plan` | `SavePlanCommand` → `StrategicPlanDTO`   |
+| GET    | `/cfo/command/plans`     | `PlanQuery` → `StrategicPlanDTO[]`       |
+| DELETE | `/cfo/command/plans/:id` | `DeletePlanCommand`                       |
+
+### 7.1 Request DTO
+
+```typescript
+interface PlanQuery {
+    organizationId?: string;
+}
+
+interface SimulateCommand {
+    giaDinhDSO: number;       // days delta from baseline [-30,+30]
+    giaDinhDPO: number;        // days delta from baseline [-30,+30]
+    giaDinhTyLeVay: number;    // [0, 0.80]
+    ebitStress?: number;       // [-0.5, 0] stress factor
+    scenarioId?: string;
+}
+
+interface SavePlanCommand {
+    planName: string;
+    simulationId: string;
+    assumptions: SimulationAssumptionsDTO;
+    results: SimulationResultsDTO;
+    deXuatChienLuoc: string[];
+}
+
+interface DeletePlanCommand {
+    planId: string;
+}
+```
+
+### 7.2 Result DTO
+
+```typescript
+interface SimulationAssumptionsDTO {
+    giaDinhDSO: number;
+    giaDinhDPO: number;
+    giaDinhTyLeVay: number;
+    ebitStress: number;
+    scenarioId: string | null;
+}
+
+interface SimulationResultsDTO {
+    roeMoPhong: number;
+    waccMoPhong: number;
+    fcfeMoPhong: number[];
+    economicSpread: number;
+    maxApv: number | null;
+    deltaNwc: number;
+    heatmapData: number[][];
+    deXuatChienLuoc: string[];
+}
+
+interface SimulateResult {
+    roeMoPhong: number;
+    waccMoPhong: number;
+    fcfeMoPhong: number[];
+    economicSpread: number;
+    heatmap: number[][];
+    deXuatChienLuoc: string[];
+    maxApv?: number;
+}
+
+interface StrategicPlanDTO {
+    planId: string;
+    planName: string;
+    assumptions: SimulationAssumptionsDTO;
+    results: SimulationResultsDTO;
+    deXuatChienLuoc: string[];
+    status: 'SAVED' | 'APPROVED';
+    createdAt: string;
+    updatedAt: string;
+}
+
+interface ComparisonResult {
+    baselineRow: (string | number)[];
+    simulationRow: (string | number)[];
+    deltaRow: (string | number)[];
+}
+```
+
+### 7.3 Enums
+
+| Enum             | Values                                  |
+|------------------|-----------------------------------------|
+| `SimulationType` | `WC_WHATIF` (WC what-if), `CAPITAL_STRUCTURE` (Cơ cấu vốn/APV) |
+| `PlanStatus`     | `SAVED` (Đã lưu), `APPROVED` (Đã duyệt) |
+
+## 8. Hành động
 
 | Nút                    | Kết quả                       | Quyền |
 |------------------------|-------------------------------|-------|

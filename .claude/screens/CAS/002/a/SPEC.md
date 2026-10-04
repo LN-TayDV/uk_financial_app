@@ -84,6 +84,127 @@ khóa**.
 | **? Explain**           | UI-EXPLAIN closing                | CFO      |
 | Link **Xem trên HOME**  | Preview alert E2                  | CFO      |
 
+## 7b. API / DTO
+
+### 7b.1 Query DTO
+
+```typescript
+// POST /cf/forecast/run
+interface ForecastRunQuery {
+    scenarioId: string;
+    horizonDays?: number;  // default 91
+    periodId?: string;    // e.g. '2026-Q3'
+}
+
+// GET /cf/forecast/home-alert?periodId=
+interface HomeAlertQuery {
+    periodId: string;
+}
+
+// GET /cf/forecast/compare?a=&b=
+interface CompareQuery {
+    a: string;   // versionId A
+    b: string;   // versionId B
+}
+```
+
+### 7b.2 Result DTO
+
+```typescript
+// ForecastWeekRow — weekly forecast line
+interface ForecastWeekRow {
+    week: string;                    // YYYY-Www
+    weekStart: string;               // ISO date
+    openingBalance: Money;
+    inflow: Money;
+    outflow: Money;
+    closingBalance: Money;
+    isBreachWeek: boolean;
+    shortfall: Money | null;         // amount below safety threshold
+}
+
+// ForecastRunResult — result of a forecast run
+interface ForecastRunResult {
+    scenarioId: string;
+    versionId: string;
+    openingBalance: Money;
+    hasBreach: boolean;
+    firstBreachDate: string | null;
+    maxShortfall: Money;
+    weekRows: ForecastWeekRow[];
+}
+
+// ScenarioVersionDTO — saved version metadata
+interface ScenarioVersionDTO {
+    versionId: string;
+    scenarioId: string;
+    scenarioName: string;
+    lockStatus: 'DRAFT' | 'LOCKED';
+    runAt: string;              // ISO datetime
+    runs: number;
+    hasBreach: boolean;
+    firstBreachDate: string | null;
+    maxShortfall: Money;
+}
+
+// HomeAlertPayload — contract E2 for HOME alert (see §8.2 for JSON example)
+interface HomeAlertPayload {
+    periodId: string;
+    scenarioVersionId: string;
+    scenarioName: string;
+    version: number;
+    lockStatus: 'DRAFT' | 'LOCKED';
+    firstBreachDate: string | null;
+    maxShortfall: Money;
+    safetyThreshold: Money;
+    feedFromApAr: boolean;
+    href: string;   // '/screens/CAS-002?scenarioVersionId=...'
+}
+
+// CompareResult — diff between two versions
+interface CompareResult {
+    versionA: ScenarioVersionDTO;
+    versionB: ScenarioVersionDTO;
+    weekRowsA: ForecastWeekRow[];
+    weekRowsB: ForecastWeekRow[];
+    divergence: {
+        week: string;
+        deltaInflow: Money;
+        deltaOutflow: Money;
+        deltaClosing: Money;
+    }[];
+}
+```
+
+### 7b.3 Command DTO
+
+```typescript
+// POST /cf/forecast/run
+interface ForecastRunCommand {
+    scenarioId: string;
+    horizonDays?: number;
+    openingBalance: Money;
+    feedFromApAr?: boolean;
+    periodId?: string;
+}
+
+// POST /cf/forecast/versions — save new version
+interface SaveVersionCommand {
+    scenarioId: string;
+    forecastResult: ForecastRunResult;
+}
+
+// POST /cf/forecast/versions/{id}/lock
+interface LockCommand {
+    versionId: string;
+}
+
+// POST /cf/forecast/versions/{id}/unlock
+interface UnlockCommand {
+    versionId: string;
+}
+```
+
 ## 8. Quy tắc & validation
 
 1. Thu từ AR schedule; Chi từ AP + DATA-05 → `FeedFromApAr=true`.

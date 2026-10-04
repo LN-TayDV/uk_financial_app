@@ -66,7 +66,100 @@ giữa dải**.
 | series_id             | N/A                             |
 | TC-01…05              | Có — gap flag H-04              |
 
-## 7. Hành động
+## 7. API / DTO
+
+| Method | Resource                     | DTO                                        |
+|--------|------------------------------|--------------------------------------------|
+| POST   | `/data/bulk/preview`         | `BulkPreviewCommand` → `BulkImportResult`   |
+| POST   | `/data/bulk/publish`         | `BulkImportCommand` → `BulkImportResult`    |
+| GET    | `/data/bulk/template?grain=`| → File download                             |
+| GET    | `/data/bulk/history`        | `BulkHistoryQuery` → `BulkHistoryDTO[]`    |
+| GET    | `/data/bulk/batch/{batchId}` | `BulkBatchDetailQuery` → `BulkBatchDetailDTO` |
+| DELETE | `/data/bulk/batch/{batchId}` | `DeleteBatchCommand`                        |
+
+### 7.1 Request DTO
+
+```typescript
+interface BulkHistoryQuery {
+    sourceType?: 'BCTC' | 'NH' | 'AR' | 'AP' | 'VAY';
+    from?: string;
+    to?: string;
+}
+
+interface BulkBatchDetailQuery {
+    batchId: string;
+}
+
+interface BulkImportCommand {
+    sourceType: 'BCTC' | 'NH' | 'AR' | 'AP' | 'VAY';
+    fileContent: string;
+    dryRun?: boolean;
+}
+
+interface BulkPreviewCommand {
+    sourceType: 'BCTC' | 'NH' | 'AR' | 'AP' | 'VAY';
+    fileContent: string;
+}
+
+interface DeleteBatchCommand {
+    batchId: string;
+}
+```
+
+### 7.2 Result DTO
+
+```typescript
+interface BulkImportResult {
+    batchId: string;
+    success: boolean;
+    totalRows: number;
+    okRows: number;
+    errorRows: number;
+    skipRows: number;
+    importedPeriods: string[];
+    errors: BulkErrorDTO[];
+}
+
+interface BulkHistoryDTO {
+    batchId: string;
+    sourceType: 'BCTC' | 'NH' | 'AR' | 'AP' | 'VAY';
+    importedAt: string;
+    totalRows: number;
+    okRows: number;
+    errorRows: number;
+    status: 'SUCCESS' | 'PARTIAL' | 'FAILED';
+    periodsImported: string[];
+}
+
+interface BulkBatchDetailDTO {
+    batchId: string;
+    rows: {
+        row: number;
+        ky: string;
+        status: 'OK' | 'ERROR' | 'SKIP' | 'GAP';
+        error?: string;
+    }[];
+}
+
+interface BulkErrorDTO {
+    row: number;
+    ky: string;
+    column: string;
+    errorCode: string;
+    message: string;
+}
+```
+
+### 7.3 Enums
+
+| Enum         | Values                                                    |
+|--------------|-----------------------------------------------------------|
+| `SourceType` | `BCTC`, `NH`, `AR`, `AP`, `VAY`                         |
+| `GrainType`  | `Q` (Quý), `M` (Tháng), `Y` (Năm)                      |
+| `BatchStatus`| `SUCCESS` (Thành công), `PARTIAL` (Một phần), `FAILED` (Thất bại) |
+| `RowStatus`  | `OK` (OK), `ERROR` (Lỗi), `SKIP` (Bỏ qua), `GAP` (Trống) |
+
+## 8. Hành động
 
 | Nút                          | Kết quả             | Quyền    |
 |------------------------------|---------------------|----------|
@@ -76,7 +169,7 @@ giữa dải**.
 | **Publish tất cả OK**        | Bulk draft          | KTT      |
 | **Tạo lỗ kỳ trống**          | Flag gap trên spine | KTT      |
 
-## 8. Quy tắc & validation
+## 9. Quy tắc & validation
 
 1. H-01: mỗi `periods[]` = batch con hoặc child period.
 2. H-02: CERT theo từng kỳ — bulk ≠ bulk certify.

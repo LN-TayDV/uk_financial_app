@@ -66,7 +66,94 @@ Workspace chọn metric + dải kỳ — bảng cột=kỳ đồng bộ chart li
 | series_id             | Dynamic per metric                     |
 | TC-01…05              | Có                                     |
 
-## 7. Hành động
+## 7. API / DTO
+
+### Request DTOs
+
+```typescript
+// GET /analytics/matrix
+interface MatrixQuery {
+  metrics: string[];          // KPI codes e.g. ['ROE', 'DSO']
+  grain: 'M' | 'Q' | 'Y';    // Độ phân giải
+  fromPeriodId: string;       // e.g. "2025-Q1"
+  toPeriodId: string;         // e.g. "2026-Q2"
+  certifiedOnly: boolean;      // Chỉ kỳ đã CERT
+  scenario: 'Actual' | 'Budget' | 'Forecast';
+}
+
+// GET /analytics/series
+interface SeriesQuery {
+  series_id: string[];         // Dynamic per metric
+  fromPeriodId: string;
+  toPeriodId: string;
+}
+
+// POST /formulas/evaluate-range
+interface FormulaRangeRequest {
+  formulaId: string;
+  fromPeriodId: string;
+  toPeriodId: string;
+}
+
+// PUT /settings/ts/views
+interface SaveViewRequest {
+  workspace: AnalysisWorkspaceConfig;
+}
+
+interface AnalysisWorkspaceConfig {
+  grain: 'M' | 'Q' | 'Y';
+  fromPeriodId: string;
+  toPeriodId: string;
+  analysisMode: 'RANGE' | 'YTD' | 'QTD' | 'CAGR';
+  metricIds: string[];
+  onlyCertified: boolean;
+  scenario: 'Actual' | 'Budget' | 'Forecast';
+}
+```
+
+### Result DTOs
+
+```typescript
+interface MatrixResponse {
+  periods: PeriodInfo[];
+  rows: MetricRowDTO[];
+  certified: Record<string, boolean>;  // periodId -> certified flag
+}
+
+interface PeriodInfo {
+  periodId: string;          // "2026-Q2"
+  label: string;             // "Q2/2026"
+  year: number;
+  grain: 'M' | 'Q' | 'Y';
+}
+
+interface MetricRowDTO {
+  metricId: string;           // e.g. "ROE"
+  metricName: string;        // e.g. "Tỷ suất lợi nhuận"
+  values: (number | null)[]; // Giá trị từng kỳ
+  deltaQoQ: (number | null)[];  // Δ quarter-over-quarter
+  deltaYoY: (number | null)[];  // Δ year-over-year
+}
+
+interface SeriesResponse {
+  seriesId: string;
+  points: SeriesPoint[];
+}
+
+interface SeriesPoint {
+  periodId: string;
+  value: number | null;
+}
+
+interface FormulaRangeResponse {
+  formulaId: string;
+  values: (number | null)[];
+}
+```
+
+---
+
+## 8. Hành động
 
 | Nút                 | Kết quả            | Quyền |
 |---------------------|--------------------|-------|
@@ -75,13 +162,13 @@ Workspace chọn metric + dải kỳ — bảng cột=kỳ đồng bộ chart li
 | **Lưu view**        | SET-TS-01 favorite | CFO   |
 | **Gửi sang CFO-01** | Deep-link cùng dải | CFO   |
 
-## 8. Quy tắc & validation
+## 9. Quy tắc & validation
 
 1. Max 8 series/chart.
 2. Kỳ thiếu: `—`; chart gap.
 3. Brush chart → lọc cột bảng.
 
-## 9. API / dữ liệu
+## 10. API / dữ liệu
 
 | Method | Resource                                                     |
 |--------|--------------------------------------------------------------|
@@ -89,14 +176,14 @@ Workspace chọn metric + dải kỳ — bảng cột=kỳ đồng bộ chart li
 | GET    | `/analytics/series?series_id=&from=&to=`                     |
 | POST   | `/formulas/evaluate-range`                                   |
 
-## 10. Empty / Error / Stale
+## 11. Empty / Error / Stale
 
 | State        | Copy VN                                       |
 |--------------|-----------------------------------------------|
 | Không metric | *"Chọn ít nhất một chỉ tiêu."*                |
 | Dải trống    | *"Không có dữ liệu trên dải — [Nạp lịch sử]"* |
 
-## 11. UAT tối thiểu
+## 12. UAT tối thiểu
 
 | ID        | Given       | When   | Then                     |
 |-----------|-------------|--------|--------------------------|
@@ -105,13 +192,13 @@ Workspace chọn metric + dải kỳ — bảng cột=kỳ đồng bộ chart li
 | UAT-TS-06 | Only CERT   | Toggle | Ẩn quý nháp              |
 | UAT-TS-07 | Export      | Excel  | Khớp bảng                |
 
-## 12. Cần bổ sung? (review)
+## 13. Cần bổ sung? (review)
 
 | # | Thiếu                | Mức | Đề xuất |
 |---|----------------------|:---:|---------|
 | 1 | UI-PERIOD-BAR shared | P0  | G1      |
 
-## 13. Liên kết
+## 14. Liên kết
 
 - Parent: [09-phan-he-phan-tich-da-ky.md](../../09-phan-he-phan-tich-da-ky.md)
 - Rule: [00-quy-tac-bang-time-series-da-ky.md](../../00-quy-tac-bang-time-series-da-ky.md)

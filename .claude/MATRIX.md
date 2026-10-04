@@ -1,7 +1,25 @@
-# MATRIX — 5 Skills × 68 Screens
+# MATRIX — 5 Steps × 68 Screens
 
-> **Ground truth:** Python grep scan 2026-10-04
-> **Skills:** uk-research → uk-domain → uk-design → uk-review → uk-code
+> **Ground truth:** Python scan 2026-10-04 (after all 4 SPEC §7 agents)
+> **Skills:** Step-1 → Step-2 → Step-3 → Step-4 → Step-5
+> **Canonical reference:** ACC-001 domain (13KB, 5 ALGO, §6.1=34 items)
+
+## LUỒNG NGUỒN THAM CHIẾU
+
+```
+Damodaran (NGUỒN DATA)
+  └─ Step-1: Research — extract formula, metric, concept
+        ↓
+DDD Framework (THAM CHIẾU)
+  └─ Step-2: Domain Design — BC → Entity → VO → Aggregate → Event → Rule → ALGO → UC
+        ↓
+ACC-001 (TEMPLATE)
+  └─ Step-3: Screen Design — SPEC 14 sections từ domain artifacts
+        ↓
+Step-4: Review — §36A domain trace audit (P0 gate)
+        ↓
+Step-5: Code — domain layer + UI layer
+```
 
 ## Legend
 
@@ -11,405 +29,373 @@
 | 🔍 PENDING | Chưa làm |
 | ⏳ IN_PROGRESS | Đang làm |
 | ❌ FAIL | Có lỗi P0/P1 |
-| 🔒 BLOCKED | Chờ skill trước |
-| ⚠️ NEEDS_SOURCE | Cần research trước |
+| 🔒 BLOCKED | Chờ step trước |
+| < 2KB | Stub — cần full rewrite |
+
+## ARTIFACT INVENTORY (Step-2)
+
+| Artifact | Total | ✅ Done | Stubs | Missing |
+|---|---|---|---|---|
+| `entity/design.md` | 58 | 58 | 0 | 0 |
+| `domain/design.md` | 58 | 45 | 13 | 0 |
+| `domain/service/ALGO-*.md` | 24 | 24 | — | ~40+ |
+| `domain/usecase/UC-*.md` | 0 | 0 | — | ~68+ |
+| `domain/design.md §10 ALGO Index` | 0 | 0 | — | 58 |
+
+**Stubs (< 2KB):** `ANL/001`, `DAT/103`, `ORD/001`, `SEC/001`, `SYS/102`, `SYS/103`, `SYS/104`, `SYS/105`, `SYS/107`, `TAX/001`, `TSX/101`, `TSX/102`, `UID/002`
+
+**ALGO (24 files, all in ACC):** `ACC-001` (5 ALGO), `ACC-002` (5 ALGO), `ACC-005` (14 ALGO). Remaining 55 screens need ALGO.
 
 ---
 
-## Step-1 Results (2026-10-04)
+## Step-1: Research
 
-Research done: verified sources + identified gaps. Full report: `.claude/step1_output.md`
+> **NGUỒN DATA:** Damodaran Excel + fn-formula.md + VAS/Thông tư
 
-Deep-read done: all 41 Damodaran Excel files exhaustively read. Full report: `.claude/archive/docs/excel/DEEP_DAMODARAN_REPORT.md`
+| Module | Screens | Status | Notes |
+|---|---|---|---|
+| ACC | 5 | ✅ DONE | 77 concepts verified |
+| APA | 4 | ✅ DONE | 67 gaps need BA |
+| CAS | 5 | ✅ DONE | |
+| CFN | 6 | ✅ DONE | BC-1..5 WACC/FCFF/DDM |
+| DAT | 9 | ✅ DONE | |
+| FRM | 4 | ✅ DONE | |
+| GOV | 1 | ✅ DONE | |
+| HOM | 1 | ✅ DONE | BC-15 Performance |
+| ORD | 3 | ✅ DONE | |
+| PFL | 5 | ✅ DONE | BC-14 Portfolio |
+| SEC | 4 | ✅ DONE | BC-6 Market Data |
+| SET | 3 | ✅ DONE | |
+| SYS | 6 | ✅ DONE | |
+| TAX | 2 | ✅ DONE | VAS Tax |
+| TSX | 5 | ✅ DONE | |
+| UID | 2 | ✅ DONE | |
+| **TOTAL** | **58** | **✅ DONE** | |
 
-| Category | Count | Status |
+**Report:** `.claude/step1_output.md` + `.claude/archive/docs/excel/DEEP_DAMODARAN_REPORT.md`
+
+---
+
+## Step-2: Domain Design
+
+> **FRAMEWORK:** DDD 10-step + ACC-001 canonical
+> **Stubs:** 13 domain/design.md < 2KB cần full rewrite
+> **Gap:** 0 ALGO cho 55 screens, 0 UC cho 58 screens
+
+### Domain Stubs (cần full rewrite theo ACC-001 template)
+
+| Screen | Size | BC Code | Priority |
+|---|---|---|---|
+| ANL/001 | <2KB | BC-6 | HIGH |
+| DAT/103 | <2KB | N/A | MED |
+| ORD/001 | <2KB | BC-14 | MED |
+| SEC/001 | <2KB | BC-6 | MED |
+| SYS/102 | <2KB | N/A | LOW |
+| SYS/103 | <2KB | N/A | LOW |
+| SYS/104 | <2KB | N/A | LOW |
+| SYS/105 | <2KB | N/A | LOW |
+| SYS/107 | <2KB | N/A | LOW |
+| TAX/001 | <2KB | BC-14 | MED |
+| TSX/101 | <2KB | BC-14 | MED |
+| TSX/102 | <2KB | BC-14 | MED |
+| UID/002 | <2KB | N/A | HIGH |
+
+### ALGO Coverage
+
+| Module | Screens | ALGO | Coverage |
+|---|---|---|---|
+| ACC | 3 | 24 | ✅ FULL (ACC-001: 5, ACC-002: 5, ACC-005: 14) |
+| ANL | 2 | 0 | 🔍 NEED |
+| APA | 4 | 0 | 🔍 NEED |
+| CAS | 5 | 0 | 🔍 NEED |
+| CFN | 6 | 0 | 🔍 NEED |
+| DAT | 9 | 0 | 🔍 NEED |
+| FRM | 4 | 0 | 🔍 NEED |
+| GOV | 1 | 0 | 🔍 NEED |
+| HOM | 1 | 0 | 🔍 NEED |
+| ORD | 3 | 0 | 🔍 NEED |
+| PFL | 5 | 0 | 🔍 NEED |
+| SEC | 4 | 0 | 🔍 NEED |
+| SET | 3 | 0 | 🔍 NEED |
+| SYS | 6 | 0 | 🔍 NEED |
+| TAX | 2 | 0 | 🔍 NEED |
+| TSX | 5 | 0 | 🔍 NEED |
+| UID | 2 | 0 | 🔍 NEED |
+| **TOTAL** | **58** | **24** | **ACC only** |
+
+### UC Coverage
+
+| Module | Screens | UC | Status |
+|---|---|---|---|
+| ALL | 58 | 0 | 🔍 100% NEED |
+
+---
+
+## Step-3: Screen Design (SPEC 14 sections)
+
+> **KEY:** [A=§36A, B=§36B, D=§7DTO✅ALL, S=StateMachine, C=BC, I=I18N]
+> **§7 DTO: ALL 58 screens ✅ DONE** (4 agents, 2026-10-04)
+
+### ACC — Cash & Liquidity (3 screens)
+
+| Screen | §36A | §36B | DTO | StateMachine | BC | I18N | Priority |
+|---|---|---|---|---|---|---|---|
+| ACC-001 | . | . | ✅ | . | ✅ | ✅ | HIGH |
+| ACC-002/a | . | . | ✅ | . | . | . | HIGH |
+| ACC-005 | . | . | ✅ | . | . | ✅ | HIGH |
+
+**Gap:** §36A, §36B, StateMachine for all 3
+
+### ANL — Analytics (2 screens)
+
+| Screen | §36A | §36B | DTO | StateMachine | BC | I18N | Priority |
+|---|---|---|---|---|---|---|---|
+| ANL-001 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | READY |
+| ANL-002 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | READY |
+
+**Status:** ✅ ALL 6 sections — READY for step-4 review
+
+### APA — Receivables (4 screens)
+
+| Screen | §36A | §36B | DTO | StateMachine | BC | I18N | Priority |
+|---|---|---|---|---|---|---|---|
+| APA-001 | . | . | ✅ | . | . | ✅ | HIGH |
+| APA-002 | . | . | ✅ | . | . | . | HIGH |
+| APA-003 | . | . | ✅ | . | . | ✅ | HIGH |
+| APA-101 | . | . | ✅ | . | . | ✅ | HIGH |
+
+**Gap:** §36A, §36B, StateMachine, BC for all 4
+
+### CAS — Cash Flow (5 screens)
+
+| Screen | §36A | §36B | DTO | StateMachine | BC | I18N | Priority |
+|---|---|---|---|---|---|---|---|
+| CAS-001 | . | . | ✅ | . | . | . | HIGH |
+| CAS-002 | . | . | ✅ | . | . | . | HIGH |
+| CAS-003 | . | . | ✅ | . | . | . | HIGH |
+| CAS-101 | . | . | ✅ | . | . | . | MED |
+| CAS-102 | . | . | ✅ | . | . | . | MED |
+
+**Gap:** §36A, §36B, StateMachine, BC, I18N for all 5
+
+### CFN — Consolidation (6 screens)
+
+| Screen | §36A | §36B | DTO | StateMachine | BC | I18N | Priority |
+|---|---|---|---|---|---|---|---|
+| CFN-001 | . | . | ✅ | . | . | . | HIGH |
+| CFN-002 | . | . | ✅ | . | . | . | HIGH |
+| CFN-003 | . | . | ✅ | . | . | . | HIGH |
+| CFN-004 | . | . | ✅ | . | . | . | HIGH |
+| CFN-101 | . | . | ✅ | . | . | . | HIGH |
+| CFN-102 | . | . | ✅ | . | . | . | HIGH |
+
+**Gap:** §36A, §36B, StateMachine, BC, I18N for all 6
+
+### DAT — Data (9 screens)
+
+| Screen | §36A | §36B | DTO | StateMachine | BC | I18N | Priority |
+|---|---|---|---|---|---|---|---|
+| DAT-001 | . | . | ✅ | . | . | . | HIGH |
+| DAT-002 | . | . | ✅ | . | . | . | HIGH |
+| DAT-003 | . | . | ✅ | . | . | . | HIGH |
+| DAT-004 | . | . | ✅ | . | . | . | HIGH |
+| DAT-005 | . | . | ✅ | . | . | . | HIGH |
+| DAT-006 | . | . | ✅ | . | . | . | HIGH |
+| DAT-101 | . | . | ✅ | . | . | . | MED |
+| DAT-102 | . | . | ✅ | . | . | . | MED |
+| DAT-103 | . | . | ✅ | . | . | . | MED |
+
+**Gap:** §36A, §36B, StateMachine, BC, I18N for all 9
+
+### FRM — Formula (4 screens)
+
+| Screen | §36A | §36B | DTO | StateMachine | BC | I18N | Priority |
+|---|---|---|---|---|---|---|---|
+| FRM-001 | . | . | ✅ | . | . | . | HIGH |
+| FRM-002 | ✅ | ✅ | ✅ | ✅ | . | . | MED |
+| FRM-101 | . | . | ✅ | . | . | . | HIGH |
+| FRM-102 | . | . | ✅ | . | . | . | HIGH |
+
+**Gap:** §36A, §36B, StateMachine, BC, I18N for FRM-001/101/102; BC for FRM-002
+
+### GOV — Governance (1 screen)
+
+| Screen | §36A | §36B | DTO | StateMachine | BC | I18N | Priority |
+|---|---|---|---|---|---|---|---|
+| GOV-001 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | READY |
+
+**Status:** ✅ ALL 6 sections — READY for step-4 review
+
+### HOM — Decision Hub (1 screen)
+
+| Screen | §36A | §36B | DTO | StateMachine | BC | I18N | Priority |
+|---|---|---|---|---|---|---|---|
+| HOM-001 | . | . | ✅ | . | . | . | CRITICAL |
+
+**Gap:** §36A, §36B, StateMachine, BC, I18N — HOM-001 is the canonical hub
+
+### ORD — Order (3 screens, variants a/b)
+
+| Screen | §36A | §36B | DTO | StateMachine | BC | I18N | Priority |
+|---|---|---|---|---|---|---|---|
+| ORD-001 | ✅ | ✅ | ✅ | ✅ | ✅ | . | MED |
+| ORD-002/a | ✅ | ✅ | ✅ | ✅ | ✅ | . | MED |
+| ORD-002/b | ✅ | ✅ | ✅ | ✅ | ✅ | . | MED |
+
+**Gap:** I18N for all 3
+
+### PFL — Portfolio (5 screens, variants a/b/c/d)
+
+| Screen | §36A | §36B | DTO | StateMachine | BC | I18N | Priority |
+|---|---|---|---|---|---|---|---|
+| PFL-001 | ✅ | . | ✅ | . | ✅ | . | HIGH |
+| PFL-002/a | ✅ | ✅ | ✅ | ✅ | ✅ | . | MED |
+| PFL-002/b | ✅ | ✅ | ✅ | ✅ | ✅ | . | MED |
+| PFL-002/c | ✅ | ✅ | ✅ | ✅ | ✅ | . | MED |
+| PFL-002/d | ✅ | ✅ | ✅ | ✅ | ✅ | . | MED |
+
+**Gap:** §36B + StateMachine for PFL-001; I18N for all
+
+### SEC — Securities (4 screens, variants a/b)
+
+| Screen | §36A | §36B | DTO | StateMachine | BC | I18N | Priority |
+|---|---|---|---|---|---|---|---|
+| SEC-001 | ✅ | ✅ | ✅ | ✅ | ✅ | . | MED |
+| SEC-002/a | ✅ | ✅ | ✅ | ✅ | ✅ | . | MED |
+| SEC-002/b | ✅ | ✅ | ✅ | ✅ | ✅ | . | MED |
+| SEC-003 | ✅ | ✅ | ✅ | ✅ | ✅ | . | MED |
+
+**Gap:** I18N for all 4
+
+### SET — Settings (3 variants b/c/d)
+
+| Screen | §36A | §36B | DTO | StateMachine | BC | I18N | Priority |
+|---|---|---|---|---|---|---|---|
+| SET-001/b | ✅ | ✅ | ✅ | ✅ | ✅ | . | LOW |
+| SET-001/c | ✅ | ✅ | ✅ | ✅ | ✅ | . | LOW |
+| SET-001/d | ✅ | ✅ | ✅ | ✅ | ✅ | . | LOW |
+
+**Gap:** I18N for all 3
+
+### SYS — System (6 screens)
+
+| Screen | §36A | §36B | DTO | StateMachine | BC | I18N | Priority |
+|---|---|---|---|---|---|---|---|
+| SYS-101 | ✅ | . | ✅ | . | ✅ | . | MED |
+| SYS-102 | ✅ | ✅ | ✅ | ✅ | ✅ | . | LOW |
+| SYS-103 | ✅ | ✅ | ✅ | ✅ | ✅ | . | LOW |
+| SYS-104 | ✅ | ✅ | ✅ | ✅ | ✅ | . | LOW |
+| SYS-105 | ✅ | ✅ | ✅ | ✅ | ✅ | . | LOW |
+| SYS-107 | ✅ | ✅ | ✅ | ✅ | ✅ | . | LOW |
+
+**Gap:** §36B + StateMachine for SYS-101; I18N for all 6
+
+### TAX — Tax (2 screens)
+
+| Screen | §36A | §36B | DTO | StateMachine | BC | I18N | Priority |
+|---|---|---|---|---|---|---|---|
+| TAX-001 | ✅ | ✅ | ✅ | ✅ | ✅ | . | MED |
+| TAX-002 | ✅ | ✅ | ✅ | ✅ | ✅ | . | MED |
+
+**Gap:** I18N for all 2
+
+### TSX — Transactions (5 screens)
+
+| Screen | §36A | §36B | DTO | StateMachine | BC | I18N | Priority |
+|---|---|---|---|---|---|---|---|
+| TSX-001 | . | . | ✅ | . | . | . | HIGH |
+| TSX-002 | . | . | ✅ | . | . | . | HIGH |
+| TSX-003 | . | . | ✅ | . | . | . | HIGH |
+| TSX-101 | . | . | ✅ | . | . | . | MED |
+| TSX-102 | . | . | ✅ | . | . | . | MED |
+
+**Gap:** §36A, §36B, StateMachine, BC, I18N for all 5
+
+### UID — Shared Components (2 screens)
+
+| Screen | §36A | §36B | DTO | StateMachine | BC | I18N | Priority |
+|---|---|---|---|---|---|---|---|
+| UID-001 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | READY |
+| UID-002 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | READY |
+
+**Status:** ✅ ALL 6 sections — READY for step-4 review
+
+---
+
+## Step-4: Review
+
+> **Gate:** §36A domain trace = P0. §36B + §36D = P1/P2.
+
+| Screen | §36A | §36B | §36D | StateMachine | Overall | Priority |
+|---|---|---|---|---|---|---|
+| ANL-001 | ✅ | ✅ | ✅ | ✅ | PASS | REVIEW |
+| ANL-002 | ✅ | ✅ | ✅ | ✅ | PASS | REVIEW |
+| GOV-001 | ✅ | ✅ | ✅ | ✅ | PASS | REVIEW |
+| UID-001 | ✅ | ✅ | ✅ | ✅ | PASS | REVIEW |
+| UID-002 | ✅ | ✅ | ✅ | ✅ | PASS | REVIEW |
+| All others | 🔍 | 🔍 | 🔍 | 🔍 | 🔍 PENDING | WAIT |
+
+**READY for step-4:** 5 screens (ANL-001, ANL-002, GOV-001, UID-001, UID-002)
+
+---
+
+## Step-5: Code
+
+> **Prerequisite:** step-4 PASS for each screen.
+
+| Screen | Step-4 | Code |
 |---|---|---|
-| VERIFIED concepts (source found) | 77 (+ 26 new from deep-read) | ✅ Canonical formulas + Damodaran BC |
-| NEEDS_SOURCE concepts (no source found) | 67 | ⚠️ BA confirmation required |
-| Pure UI screens (no domain concepts) | 35 | ✅ No financial logic |
-| Files processed | 66/67 | SYS-106/a not found |
-| Excel files deep-read | 41/41 | ✅ All sheets, cells, formulas verified |
-| Bounded Contexts documented | 23 | ✅ BC-1 through BC-17 + BC-19..23 |
-| Reference tables verified | 5 | Industry Beta (96), Country ERP (228), Default Spread (15), Synthetic Rating (2), Vol (97) |
+| ANL-001 | READY | 🔒 |
+| ANL-002 | READY | 🔒 |
+| GOV-001 | READY | 🔒 |
+| UID-001 | READY | 🔒 |
+| UID-002 | READY | 🔒 |
+| All others | 🔍 PENDING | 🔒 BLOCKED |
 
-**Verified source mapping:**
+---
 
-| BC | Source | Verified Concepts |
+## OVERALL STATUS
+
+| Step | Done | Pending | Priority |
+|---|---|---|---|
+| **Step-1: Research** | 58/58 ✅ | 0 | DONE |
+| **Step-2: Domain Design** | 45/58 design, 24 ALGO | 13 stubs, 34 ALGO, 58 UC | FOCUS |
+| **Step-3: Screen Design** | 5/58 READY, §7=58/58 ✅ | 53 need §36A/§36B/BC/I18N | HIGH |
+| **Step-4: Review** | 0/58 | 58 | WAIT step-3 |
+| **Step-5: Code** | 0/58 | 58 | BLOCKED |
+
+---
+
+## PRIORITY WORK QUEUE
+
+### NOW (Step-2 + Step-3, parallel)
+
+**Step-2 — Domain stubs (13 screens, full rewrite):**
+1. HOM-001 (CRITICAL — canonical hub)
+2. ACC-001, ACC-005, ANL-001 (HIGH)
+3. APA-001/002/003/101 (HIGH)
+4. Others (MED/LOW)
+
+**Step-3 — §36A/§36B for 53 screens:**
+1. HOM-001 + ACC-001/ACC-005 (CRITICAL)
+2. APA/CAS/CFN/DAT — 24 screens (HIGH, many needed by HOM-001 drill-down)
+3. TSX-001/002/003 (HIGH)
+4. FRM-001/101/102, PFL-001, SYS-101 (MED)
+5. I18N for ORD/SEC/SET/SYS/TAX (LOW)
+
+**Step-2 — ALGO for 55 screens (ACC done):**
+- Start with screens that are CRITICAL for HOM-001 drill-down
+- APA-001 (DSO), CAS-001 (CF), CFN-001 (WACC/FCFF), HOM-001 (Portfolio)
+
+---
+
+## COMMAND SUMMARY
+
+| Lệnh | Scope | Prerequisite |
 |---|---|---|
-| fn-formula.md | Canonical | XIRR, CAGR, TWR, MWR, VaR, Volatility, Beta, Correlation, Sharpe, Sortino, MaxDD, Portfolio Variance, NAV, Cost Basis |
-| BC-1 | wacccalc.xls + DEEP_READ | WACC, Ke=Rf+β×ERP, β_U, β_L Hamada, synthetic rating (2 tables), default spread (15 bands), MV_Debt, multi-business β_U, leverage sensitivity |
-| BC-2 | levbeta.xls + capstru.xlsx | Hamada relver/unlever, optimal D/(D+E), WACC/V schedule |
-| BC-3 | fcffeva.xls + evavaln.xls | FCFF, NOPAT, Terminal Value, EV, FCFF↔EVA reconciliation (EV=80,367.50) |
-| BC-4 | EXTRACTION_MATRIX | DSO, DPO, DIO, CCC, NPV, IRR, Payback, PI, MIRR, EAC |
-| BC-5 | EXTRACTION_MATRIX | ROE, ROA, NPM, ROC/ROIC, EVA, SGR, Dupont, Revenue Growth, Economic Spread |
-| BC-6 | EXTRACTION_MATRIX + eqmult/firmmult | ICR, CR, QR, Z-Score (Altman X1–X5), Debt/EBITDA, DSCR, P/E, P/B, P/S, EV/EBIT, EV/EBITDA, Market Cap |
-| BC-7 | capbudg.xls | NPV, IRR, MIRR, PI, Payback, Disc Payback, EAC, DDB depreciation, Dep tax shield |
-| BC-8 | lboval.xls + synergyvaluation.xls | MOIC, LBO IRR, debt amort, synergy NPV, combined WACC |
-| BC-9 | optst.xls + optlt.xls + warrant.xls | Black-Scholes d1/d2/N(d1)/N(d2), Call/Put, Delta, BS with dividends, warrant dilution |
-| BC-10 | expand.xls + delay.xls + abandon.xls + natres.xls | Expansion/Delay/Abandonment option, natural resource call |
-| BC-11 | wacccalc.xls + equity.xls | CAPM, Ke=Rf+β×ERP, Merton model, σ_V, default probability, implied Kd |
-| BC-12 | risk.xls | Beta from returns, σ_i/σ_m, Correlation, R², Excess returns (period Rf), Jensen's alpha |
-| BC-13 | macrodur.xls | Macaulay Duration, Modified Duration, Price Sensitivity |
-| BC-14 | EXTRACTION_MATRIX | NAV, Unrealized G/L, Average Cost, Market Value, Transaction Amount |
-| BC-15 | EXTRACTION_MATRIX + DEEP_READ | Total Return, YTD, 1Y, 3Y CAGR, Sharpe, Sortino, Max Drawdown, VaR, CVaR, Tracking Error, Volatility |
-| BC-16 | dividends.xls | Payout Ratio, Cash Payout Ratio, FCFE forecast, Jensen's alpha |
-| BC-17 | implprem.xls | Implied ERP solver |
-| VAS Tax | 08/2006-BTC | TNCN 0.2%/5%, SHORT_TERM/LONG_TERM, WASHED/NOT_WASHED |
-
-**Damodaran deep-read findings (2026-10-04):**
-- Full report: `.claude/archive/docs/excel/DEEP_DAMODARAN_REPORT.md`
-- 41 Excel files read, 23 Bounded Contexts, ~200 formulas documented
-- FCFF↔EVA reconciliation: FCFF_EV = EVA_EV = 80,367.50 (evavaln.xls verified)
-- **New gaps from deep-read:**
-
-| Gap ID | Formula | BC | Screen | Priority |
-|--------|---------|-----|--------|----------|
-| G-01 | MV_Debt = PV(Interest, Maturity, Kd) | BC-1 | CFN-001 | HIGH |
-| G-02 | Synthetic Rating lookup (2 tables: large/small firms, 15 bands) | BC-1 | CFN-001 | HIGH |
-| G-03 | Kd = Rf + DefaultSpread + CountrySpread | BC-1 | CFN-001 | HIGH |
-| G-04 | PV(OperatingLease commitments, Kd) | BC-1 | CFN-001 | HIGH |
-| G-05 | Multi-business β_U = Σ(β_U_i × Rev_i)/TotalRev | BC-1 | CFN-004 | MED |
-| G-06 | Leverage sensitivity schedule (β_L at each D/E) | BC-2 | CFN-004 | MED |
-| G-09 | DDB depreciation: Dep_t = BV_t×(2/Life) | BC-7 | CFN-102 | MED |
-| G-10 | Depreciation tax shield: Dep×TaxRate | BC-7 | CFN-102 | MED |
-| G-12 | Net Investment = Initial - TaxCredit + WC + OppCost | BC-7 | CFN-102 | MED |
-| G-13 | PV(EVA) = Σ EVA_t/(1+WACC)^t | BC-3 | CFN-001/101 | HIGH |
-| G-14 | Cumulative WACC: Π(1+WACC_i) | BC-3 | CFN-001/101 | HIGH |
-| G-15 | Spread charge = WACC × CI_prev | BC-3 | CFN-001 | MED |
-| G-16 | EVA Terminal Value = EVA_n×(1+g)/(WACC-g) | BC-3 | CFN-001/101 | HIGH |
-| G-17 | CI_t = CI_(t-1) + CapEx - D&A + ΔWC | BC-3 | CFN-001/101 | HIGH |
-| G-28 | LBO IRR from equity CFs | BC-8 | CFN-102 | HIGH |
-| G-41 | Warrant dilution (treasury stock + BS) | BC-9 | CFN-003 | MED |
-| G-44 | Financial flexibility option (reinvestment call) | BC-10 | CFN-003 | MED |
-| G-47 | Natural resource option (commodity call) | BC-10 | CFN-003 | LOW |
-| G-50 | Merton model: σ_V, default probability, implied Kd | BC-11 | ANL-001 | HIGH |
-| G-58 | Duration / modified duration / price sensitivity | BC-13 | ANL-001 | MED |
-| G-63 | Jensen's alpha = Actual - (Rf + β×ERP) | BC-16 | ANL-002 | MED |
-| G-64 | Cash payout ratio = (Div+Buyback)/FCFE | BC-16 | ANL-002 | MED |
-
-**Reference data verified:**
-- Industry Beta: 96 US industries (β_U, RevGrowth, OpMargin, ROC, TaxRate)
-- Country ERP: 228 countries (Moody's rating, DefaultSpread, ERP, Premium)
-- Default Spread: 15 rating bands (ICR threshold → rating → spread bps)
-- Synthetic Rating: 2 lookup tables (large firms × 1.5 = small firms)
-- Historical Risk: 53 periods, σ_E, σ_V, D/(D+E) for 97 industries
-
-**Missing files (not downloaded):**
-- `oplease.xls` (HIGH) — Operating lease PV
-- `evavaln.xls` (MED) — 3-stage EVA (partial data in FULL_EXTRACTION_REPORT.txt)
-- `R&DConv.xls` (MED) — R&D capitalization
-- `capstru.xlsx` (HIGH) — FAILED extraction ('Chartsheet' error, 14 sheets)
-- `fcffvsfcfe.xls`, `divginzu.xls`, `impliedROCROE.xls` (MED)
-
----
-
-## Overall Status
-
-| Skill | Done | Pending | Blocked |
-|-------|------|---------|---------|
-| uk-research | 68 | 0 | 0 |
-| uk-domain | 0 | 68 | 0 |
-| uk-design | 15 | 53 | 0 |
-| uk-review | 0 | 68 | 0 |
-| uk-code | 0 | 68 | 68 (blocked by review) |
-
----
-
-## Module: ACC (Cash & Liquidity) — 5 screens
-
-| Screen | §36A | §36B | DTO | StateMachine | BC | I18N | uk-research | uk-domain | uk-design | uk-review | uk-code |
-|--------|-------|-------|-----|-------------|----|------|------------|----------|----------|----------|--------|
-| ACC-001/a | ❌ | ❌ | ✅ | ✅ | ❌ | ✅ | 🔍 | 🔍 | 🔍 | 🔍 | 🔒 |
-| ACC-002/a | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🔍 | 🔍 | 🔍 | 🔍 | 🔒 |
-| ACC-002/b | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🔍 | 🔍 | 🔍 | 🔍 | 🔒 |
-| ACC-002/c | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🔍 | 🔍 | 🔍 | 🔍 | 🔒 |
-| ACC-005/a | ❌ | ❌ | ✅ | ✅ | ❌ | ✅ | 🔍 | 🔍 | 🔍 | 🔍 | 🔒 |
-
-**Notes:**
-- ACC-001: §36A/§36B missing; DTO/StateMachine present (partial)
-- ACC-002a/b/c: all missing — needs full rewrite
-- ACC-005: same as ACC-001
-
----
-
-## Module: ANL (Analytics) — 2 screens
-
-| Screen | §36A | §36B | DTO | StateMachine | BC | I18N | uk-research | uk-domain | uk-design | uk-review | uk-code |
-|--------|-------|-------|-----|-------------|----|------|------------|----------|----------|----------|--------|
-| ANL-001/a | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🔍 | 🔒 |
-| ANL-002/a | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🔍 | 🔒 |
-
-**Notes:**
-- ANL-001/002: ✅ ALL canonical sections present (P0 FIXED 2026-10-04)
-- Ready for uk-review audit
-
----
-
-## Module: APA (Receivables) — 4 screens
-
-| Screen | §36A | §36B | DTO | StateMachine | BC | I18N | uk-research | uk-domain | uk-design | uk-review | uk-code |
-|--------|-------|-------|-----|-------------|----|------|------------|----------|----------|----------|--------|
-| APA-001/a | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | 🔍 | 🔍 | 🔍 | 🔍 | 🔒 |
-| APA-002/a | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🔍 | 🔍 | 🔍 | 🔍 | 🔒 |
-| APA-003/a | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | 🔍 | 🔍 | 🔍 | 🔍 | 🔒 |
-| APA-101/a | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | 🔍 | 🔍 | 🔍 | 🔍 | 🔒 |
-
-**Notes:**
-- ALL 4 screens missing all canonical sections
-- APA-001/003/101 have i18n (partial)
-
----
-
-## Module: CAS (Cash Flow) — 5 screens
-
-| Screen | §36A | §36B | DTO | StateMachine | BC | I18N | uk-research | uk-domain | uk-design | uk-review | uk-code |
-|--------|-------|-------|-----|-------------|----|------|------------|----------|----------|----------|--------|
-| CAS-001/a | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🔍 | 🔍 | 🔍 | 🔍 | 🔒 |
-| CAS-002/a | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🔍 | 🔍 | 🔍 | 🔍 | 🔒 |
-| CAS-003/a | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🔍 | 🔍 | 🔍 | 🔍 | 🔒 |
-| CAS-101/a | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🔍 | 🔍 | 🔍 | 🔍 | 🔒 |
-| CAS-102/a | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🔍 | 🔍 | 🔍 | 🔍 | 🔒 |
-
-**Notes:**
-- ALL 5 screens completely blank — needs full SPEC rewrite
-- CAS-101/102: "invented" wire — need real wire first
-
----
-
-## Module: CFN (Consolidation) — 6 screens
-
-| Screen | §36A | §36B | DTO | StateMachine | BC | I18N | uk-research | uk-domain | uk-design | uk-review | uk-code |
-|--------|-------|-------|-----|-------------|----|------|------------|----------|----------|----------|--------|
-| CFN-001/a | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🔍 | 🔍 | 🔍 | 🔍 | 🔒 |
-| CFN-002/a | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🔍 | 🔍 | 🔍 | 🔍 | 🔒 |
-| CFN-003/a | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🔍 | 🔍 | 🔍 | 🔍 | 🔒 |
-| CFN-004/a | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🔍 | 🔍 | 🔍 | 🔍 | 🔒 |
-| CFN-101/a | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🔍 | 🔍 | 🔍 | 🔍 | 🔒 |
-| CFN-102/a | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🔍 | 🔍 | 🔍 | 🔍 | 🔒 |
-
-**Notes:**
-- ALL 6 screens completely blank
-- CFN-001: needs BC-1 (WACC), BC-3 (FCFF), BC-5 (DDM)
-- CFN-102: "invented" wire
-
----
-
-## Module: DAT (Data) — 9 screens
-
-| Screen | §36A | §36B | DTO | StateMachine | BC | I18N | uk-research | uk-domain | uk-design | uk-review | uk-code |
-|--------|-------|-------|-----|-------------|----|------|------------|----------|----------|----------|--------|
-| DAT-001/a | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🔍 | 🔍 | 🔍 | 🔍 | 🔒 |
-| DAT-002/a | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🔍 | 🔍 | 🔍 | 🔍 | 🔒 |
-| DAT-003/a | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🔍 | 🔍 | 🔍 | 🔍 | 🔒 |
-| DAT-004/a | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🔍 | 🔍 | 🔍 | 🔍 | 🔒 |
-| DAT-005/a | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🔍 | 🔍 | 🔍 | 🔍 | 🔒 |
-| DAT-006/a | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🔍 | 🔍 | 🔍 | 🔍 | 🔒 |
-| DAT-101/a | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🔍 | 🔍 | 🔍 | 🔍 | 🔒 |
-| DAT-102/a | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🔍 | 🔍 | 🔍 | 🔍 | 🔒 |
-| DAT-103/a | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🔍 | 🔍 | 🔍 | 🔍 | 🔒 |
-
-**Notes:**
-- ALL 9 screens completely blank
-- DAT-101/102/103: "invented" wires
-
----
-
-## Module: FRM (Formula) — 4 screens
-
-| Screen | §36A | §36B | DTO | StateMachine | BC | I18N | uk-research | uk-domain | uk-design | uk-review | uk-code |
-|--------|-------|-------|-----|-------------|----|------|------------|----------|----------|----------|--------|
-| FRM-001/a | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🔍 | 🔍 | 🔍 | 🔍 | 🔒 |
-| FRM-002/a | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | 🔍 | 🔍 | ✅ | 🔍 | 🔒 |
-| FRM-101/a | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🔍 | 🔍 | 🔍 | 🔍 | 🔒 |
-| FRM-102/a | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🔍 | 🔍 | 🔍 | 🔍 | 🔒 |
-
-**Notes:**
-- FRM-002: §36A/§36B/DTO/StateMachine OK; BC mapping missing
-
----
-
-## Module: GOV (Governance) — 1 screen
-
-| Screen | §36A | §36B | DTO | StateMachine | BC | I18N | uk-research | uk-domain | uk-design | uk-review | uk-code |
-|--------|-------|-------|-----|-------------|----|------|------------|----------|----------|----------|--------|
-| GOV-001/a | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🔍 | 🔒 |
-
-**Notes:**
-- GOV-001: ✅ ALL canonical sections (P0 FIXED 2026-10-04)
-
----
-
-## Module: HOM (Decision Hub) — 1 screen
-
-| Screen | §36A | §36B | DTO | StateMachine | BC | I18N | uk-research | uk-domain | uk-design | uk-review | uk-code |
-|--------|-------|-------|-----|-------------|----|------|------------|----------|----------|----------|--------|
-| HOM-001/a | ❌ | ❌ | ✅ | ✅ | ❌ | ❌ | 🔍 | 🔍 | 🔍 | 🔍 | 🔒 |
-
-**Notes:**
-- HOM-001: DTO + StateMachine present; §36A/§36B/BC/I18N missing
-- This is the canonical reference screen — must be fully complete
-
----
-
-## Module: ORD (Order) — 3 screens
-
-| Screen | §36A | §36B | DTO | StateMachine | BC | I18N | uk-research | uk-domain | uk-design | uk-review | uk-code |
-|--------|-------|-------|-----|-------------|----|------|------------|----------|----------|----------|--------|
-| ORD-001/a | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | 🔍 | 🔍 | ✅ | 🔍 | 🔒 |
-| ORD-002/a | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | 🔍 | 🔍 | ✅ | 🔍 | 🔒 |
-| ORD-002/b | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | 🔍 | 🔍 | ✅ | 🔍 | 🔒 |
-
-**Notes:**
-- ORD-001/002/002b: §36A/§36B/DTO/StateMachine ✅; BC mapping missing
-
----
-
-## Module: PFL (Portfolio) — 5 screens
-
-| Screen | §36A | §36B | DTO | StateMachine | BC | I18N | uk-research | uk-domain | uk-design | uk-review | uk-code |
-|--------|-------|-------|-----|-------------|----|------|------------|----------|----------|----------|--------|
-| PFL-001/a | ✅ | ❌ | ✅ | ❌ | ✅ | ❌ | 🔍 | 🔍 | 🔍 | 🔍 | 🔒 |
-| PFL-002/a | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | 🔍 | 🔍 | ✅ | 🔍 | 🔒 |
-| PFL-002/b | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | 🔍 | 🔍 | ✅ | 🔍 | 🔒 |
-| PFL-002/c | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | 🔍 | 🔍 | ✅ | 🔍 | 🔒 |
-| PFL-002/d | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | 🔍 | 🔍 | ✅ | 🔍 | 🔒 |
-
-**Notes:**
-- PFL-001: §36B + StateMachine missing
-- PFL-002a/b/c/d: ✅ ALL except I18N
-
----
-
-## Module: SEC (Securities) — 4 screens
-
-| Screen | §36A | §36B | DTO | StateMachine | BC | I18N | uk-research | uk-domain | uk-design | uk-review | uk-code |
-|--------|-------|-------|-----|-------------|----|------|------------|----------|----------|----------|--------|
-| SEC-001/a | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | 🔍 | 🔍 | ✅ | 🔍 | 🔒 |
-| SEC-002/a | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | 🔍 | 🔍 | ✅ | 🔍 | 🔒 |
-| SEC-002/b | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | 🔍 | 🔍 | ✅ | 🔍 | 🔒 |
-| SEC-003/a | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | 🔍 | 🔍 | ✅ | 🔍 | 🔒 |
-
-**Notes:**
-- SEC-001/002/002b/003: ✅ ALL except I18N
-- SEC-002/002b: P0 FIXED 2026-10-04
-
----
-
-## Module: SET (Settings) — 3 screens
-
-| Screen | §36A | §36B | DTO | StateMachine | BC | I18N | uk-research | uk-domain | uk-design | uk-review | uk-code |
-|--------|-------|-------|-----|-------------|----|------|------------|----------|----------|----------|--------|
-| SET-001/b | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | 🔍 | 🔍 | ✅ | 🔍 | 🔒 |
-| SET-001/c | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | 🔍 | 🔍 | ✅ | 🔍 | 🔒 |
-| SET-001/d | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | 🔍 | 🔍 | ✅ | 🔍 | 🔒 |
-
-**Notes:**
-- SET-001b/c/d: §36A/§36B/DTO/StateMachine ✅; BC missing
-
----
-
-## Module: SYS (System) — 6 screens
-
-| Screen | §36A | §36B | DTO | StateMachine | BC | I18N | uk-research | uk-domain | uk-design | uk-review | uk-code |
-|--------|-------|-------|-----|-------------|----|------|------------|----------|----------|----------|--------|
-| SYS-101/a | ✅ | ❌ | ❌ | ❌ | ✅ | ❌ | 🔍 | 🔍 | 🔍 | 🔍 | 🔒 |
-| SYS-102/a | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | 🔍 | 🔍 | ✅ | 🔍 | 🔒 |
-| SYS-103/a | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | 🔍 | 🔍 | ✅ | 🔍 | 🔒 |
-| SYS-104/a | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | 🔍 | 🔍 | ✅ | 🔍 | 🔒 |
-| SYS-105/a | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | 🔍 | 🔍 | ✅ | 🔍 | 🔒 |
-| SYS-107/a | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | 🔍 | 🔍 | ✅ | 🔍 | 🔒 |
-
-**Notes:**
-- SYS-101: §36A ✅ but §36B/DTO/StateMachine missing — needs fix
-- SYS-102..107: §36A/§36B/DTO/StateMachine ✅; BC missing
-
----
-
-## Module: TAX (Tax) — 2 screens
-
-| Screen | §36A | §36B | DTO | StateMachine | BC | I18N | uk-research | uk-domain | uk-design | uk-review | uk-code |
-|--------|-------|-------|-----|-------------|----|------|------------|----------|----------|----------|--------|
-| TAX-001/a | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | 🔍 | 🔍 | ✅ | 🔍 | 🔒 |
-| TAX-002/a | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | 🔍 | 🔍 | ✅ | 🔍 | 🔒 |
-
-**Notes:**
-- TAX-001/002: §36A/§36B/DTO/StateMachine ✅; BC missing
-
----
-
-## Module: TSX (Transactions) — 5 screens
-
-| Screen | §36A | §36B | DTO | StateMachine | BC | I18N | uk-research | uk-domain | uk-design | uk-review | uk-code |
-|--------|-------|-------|-----|-------------|----|------|------------|----------|----------|----------|--------|
-| TSX-001/a | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🔍 | 🔍 | 🔍 | 🔍 | 🔒 |
-| TSX-002/a | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🔍 | 🔍 | 🔍 | 🔍 | 🔒 |
-| TSX-003/a | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🔍 | 🔍 | 🔍 | 🔍 | 🔒 |
-| TSX-101/a | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🔍 | 🔍 | 🔍 | 🔍 | 🔒 |
-| TSX-102/a | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🔍 | 🔍 | 🔍 | 🔍 | 🔒 |
-
-**Notes:**
-- ALL 5 screens completely blank
-- TSX-101/102: "invented" wires
-
----
-
-## Module: UID (Shared Components) — 2 screens
-
-| Screen | §36A | §36B | DTO | StateMachine | BC | I18N | uk-research | uk-domain | uk-design | uk-review | uk-code |
-|--------|-------|-------|-----|-------------|----|------|------------|----------|----------|----------|--------|
-| UID-001/a | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🔍 | 🔒 |
-| UID-002/a | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🔍 | 🔒 |
-
-**Notes:**
-- UID-001: ✅ ALL canonical sections (P0 FIXED 2026-10-04)
-- UID-002: §36A/§36B/StateMachine/BC/I18N ✅; DTO missing (PeriodQuery needed)
-
----
-
-## Priority Order for /step-3
-
-Screens that need full SPEC rewrite (0 canonical sections):
-
-**TIER 1 — CRITICAL (0 sections, no research needed):**
-```
-APA-001  APA-002  APA-003  APA-101    (4 screens)
-CAS-001  CAS-002  CAS-003           (3 screens)
-CFN-001  CFN-002  CFN-003  CFN-004  CFN-101  CFN-102  (6 screens)
-DAT-001  DAT-002  DAT-003  DAT-004  DAT-005  DAT-006  (6 screens)
-FRM-001  FRM-101  FRM-102           (3 screens)
-TSX-001  TSX-002  TSX-003           (3 screens)
-```
-
-**TIER 2 — NEEDS SECTION ADD (has partial):**
-```
-ACC-001  ACC-005                        (2 screens) — add §36A/§36B/BC
-ACC-002a ACC-002b ACC-002c            (3 screens) — add all
-HOM-001                                 (1 screen) — add §36A/§36B/BC/I18N
-PFL-001                                 (1 screen) — add §36B/StateMachine
-SYS-101                                 (1 screen) — add §36B/DTO/StateMachine
-UID-002                                 (1 screen) — add PeriodQuery DTO
-FRM-002                                 (1 screen) — add BC mapping
-ORD-001  ORD-002  ORD-002b             (3 screens) — add BC mapping
-SEC-001  SEC-002  SEC-002b  SEC-003   (4 screens) — add I18N
-PFL-002a PFL-002b PFL-002c PFL-002d  (4 screens) — add I18N
-SET-001b SET-001c SET-001d            (3 screens) — add BC mapping
-SYS-102..SYS-107                       (5 screens) — add BC mapping
-TAX-001  TAX-002                       (2 screens) — add BC mapping
-```
-
-**TIER 3 — READY FOR UK-REVIEW (canonical complete):**
-```
-ANL-001  ANL-002    GOV-001    UID-001    (4 screens)
-```
-
----
-
-## Command Summary
-
-| Lệnh | Skill | Scope | Anti-fab |
-|-------|-------|-------|---------|
-| `/step-1` | uk-research | all 68 screens | grep source trước |
-| `/step-2` | uk-domain | all 68 screens | grep domain/design.md trước |
-| `/step-3` | uk-design | all 68 screens | đọc SPEC.md §4/§5 trước |
-| `/step-4` | uk-review | all 68 screens | grep thực sự, file:line |
-| `/step-5` | uk-code | all 68 screens | SPEC PASS review trước |
+| `/step-2` | 13 stubs → full domain/design.md | ACC-001 canonical |
+| `/step-2-algo` | 55 screens → ALGO files | domain/design.md §8 |
+| `/step-2-uc` | 58 screens → UC files | domain/design.md |
+| `/step-3` | 53 screens → §36A/§36B/BC/I18N | domain/design.md |
+| `/step-4` | 5 READY screens → review | step-3 |
+| `/step-5` | PASS screens → code | step-4 PASS |

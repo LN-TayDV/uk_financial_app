@@ -68,7 +68,85 @@ sổ.
 | series_id             | N/A                                |
 | TC-01…05              | N/A                                |
 
-## 7. Hành động
+## 7. API / DTO
+
+| Method | Resource                                      | DTO                                      |
+|--------|-----------------------------------------------|------------------------------------------|
+| GET    | `/data/bctc/{periodId}`                       | → `BCTCDTO`                              |
+| POST   | `/data/bctc/import`                           | `ImportBCTCCommand` → `BCTCImportResult`  |
+| POST   | `/data/bctc/{periodId}/publish-draft`         | → `BCTCDTO`                              |
+| GET    | `/data/bctc/{periodId}/versions`              | → `BCTCVersionDTO[]`                     |
+| GET    | `/data/bctc/{periodId}/compare?prevPeriodId=` | → `CompareDTO`                           |
+
+### 7.1 Request DTO
+
+```typescript
+interface BCTCQuery {
+    periodId: string;
+}
+
+interface CompareQuery {
+    periodId: string;
+    prevPeriodId: string;
+}
+
+interface ImportBCTCCommand {
+    fileContent: string;  // base64 or raw
+    fileType: 'JSON' | 'EXCEL';
+}
+```
+
+### 7.2 Result DTO
+
+```typescript
+interface BCTCDTO {
+    periodId: string;
+    accountingStandard: 'TT99' | 'TT200' | 'TT133';
+    items: BCTCItemDTO[];
+    version: string;
+    status: 'DRAFT' | 'CERTIFIED';
+    hash: string;
+}
+
+interface BCTCItemDTO {
+    maChiTieu: string;
+    nhanVN: string;
+    giaTri: number | null;
+    donVi: string;
+    packBatBuoc: string[];
+    nguonCotFile: string;
+    loiValidate?: string;
+    deltaKyTruoc?: number;
+}
+
+interface BCTCVersionDTO {
+    version: string;
+    hash: string;
+    createdAt: string;
+    createdBy: string;
+}
+
+interface BCTCImportResult {
+    success: boolean;
+    rowCount: number;
+    errors: { row: number; field: string; message: string }[];
+}
+
+interface CompareDTO {
+    periodId: string;
+    prevPeriodId: string;
+    items: BCTCItemDTO[];
+}
+```
+
+### 7.3 Enums
+
+| Enum                 | Values                               |
+|----------------------|--------------------------------------|
+| `AccountingStandard` | `TT99`, `TT200`, `TT133`            |
+| `CertificationStatus`| `DRAFT` (Nháp), `CERTIFIED` (Đã chốt) |
+
+## 8. Hành động
 
 | Nút                     | Kết quả               | Quyền    |
 |-------------------------|-----------------------|----------|
@@ -78,7 +156,7 @@ sổ.
 | **Publish nháp BCTC**   | Cập nhật DATA-01      | KTT      |
 | **Tab Lịch sử version** | Xem version/hash      | KTT, CFO |
 
-## 8. Quy tắc & validation
+## 9. Quy tắc & validation
 
 1. V-BCTC-01/02 từ IMPORT-SCHEMAS.
 2. Mapping mã ↔ dòng TT theo SET-DATA-02.

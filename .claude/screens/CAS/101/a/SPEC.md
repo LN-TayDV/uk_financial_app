@@ -56,7 +56,85 @@ Liên kết tài khoản ngân hàng (API/ánh xạ TK KT) — bắt buộc trư
 
 N/A.
 
-## 7. Hành động
+## 7. API / DTO
+
+### 7.1 Query DTO
+
+```typescript
+// GET /settings/cf/accounts
+interface BankAccountQuery {
+    organizationId?: string;
+}
+```
+
+### 7.2 Result DTO
+
+```typescript
+// BankAccountDTO — one linked bank account
+interface BankAccountDTO {
+    id: string;
+    tenNganHang: string;       // Tên ngân hàng
+    soTaiKhoan: string;        // Số tài khoản
+    tenChuTK: string;          // Tên chủ TK
+    taiKhoanKeToan: string;    // Ánh xạ TK kế toán (e.g. '1121')
+    trangThaiKetNoi: ConnectionStatus; // 'HOAT_DONG' | 'LOI' | 'CHUA_KET_NOI'
+    lanDongBoCuoi: string | null;  // ISO datetime, last sync
+    createdAt: string;          // ISO datetime
+    updatedAt: string;          // ISO datetime
+}
+
+type ConnectionStatus = 'HOAT_DONG' | 'LOI' | 'CHUA_KET_NOI';
+
+// BankAccountListDTO
+interface BankAccountListDTO {
+    accounts: BankAccountDTO[];
+}
+
+// TestConnectionResult
+interface TestConnectionResult {
+    success: boolean;
+    status: ConnectionStatus;
+    errorMessage?: string;
+    lastSync?: string;   // ISO datetime
+}
+```
+
+### 7.3 Command DTO
+
+```typescript
+// POST /settings/cf/accounts
+interface CreateBankAccountCommand {
+    tenNganHang: string;
+    soTaiKhoan: string;        // unique per DN
+    tenChuTK: string;
+    maAPI?: string;           // Open Banking API key
+    taiKhoanKeToan: string;    // e.g. '1111', '1121'
+}
+
+// PUT /settings/cf/accounts/{id}
+interface UpdateBankAccountCommand {
+    id: string;
+    tenNganHang?: string;
+    soTaiKhoan?: string;
+    tenChuTK?: string;
+    maAPI?: string;
+    taiKhoanKeToan?: string;
+}
+
+// POST /settings/cf/accounts/test-connection
+interface TestConnectionCommand {
+    provider: string;   // e.g. 'VCB', 'TCB', 'BIDV'
+    apiKey: string;
+    accountNumber: string;
+}
+
+// DELETE /settings/cf/accounts/{id}
+interface DeleteBankAccountCommand {
+    id: string;
+}
+```
+
+### 7.4 Actions
 
 | Nút                  | Kết quả        | Quyền    |
 |----------------------|----------------|----------|

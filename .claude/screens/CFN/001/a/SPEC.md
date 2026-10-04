@@ -69,7 +69,79 @@ Phân tích ROE và 3 nhân tố Dupont trên dải nhiều kỳ — bảng cộ
 | series_id             | `cfo.roe`, `cfo.margin`, `cfo.turnover`, `cfo.leverage`, `cfo.roic`, `cfo.spread` |
 | TC-01…05              | Có                                                                                |
 
-## 7. Hành động
+## 7. API / DTO
+
+| Method | Resource                                              | DTO                        |
+|--------|-------------------------------------------------------|----------------------------|
+| GET    | `/analytics/matrix?metrics=ROE,...&grain=Q&from=&to=` | `MatrixQuery` → `MatrixDTO` |
+| GET    | `/analytics/series?series_id=cfo.roe&...`             | `SeriesQuery` → `SeriesDTO` |
+
+### 7.1 Request DTO
+
+```typescript
+interface MatrixQuery {
+    metrics: string[];
+    grain: 'Q' | 'M' | 'Y';
+    from: string;
+    to: string;
+    onlyCertified?: boolean;
+}
+
+interface SeriesQuery {
+    series_id: string[];
+    from: string;
+    to: string;
+    grain: 'Q' | 'M' | 'Y';
+}
+```
+
+### 7.2 Result DTO
+
+```typescript
+interface MatrixDTO {
+    periods: string[];
+    rows: MatrixRowDTO[];
+    deltaQoQ: (number | null)[][];
+    deltaYoY: (number | null)[][];
+    cagr: (number | null)[];
+}
+
+interface MatrixRowDTO {
+    metric: string;
+    label: string;
+    values: (number | null)[];
+    unit: '%' | 'lan' | 'ty';
+    certBadge: boolean[];
+}
+
+interface SeriesDTO {
+    series_id: string;
+    periods: string[];
+    values: (number | null)[];
+    unit: string;
+}
+```
+
+### 7.3 Command DTO
+
+```typescript
+interface RunAnalysisCommand {
+    from: string;
+    to: string;
+    grain: 'Q' | 'M' | 'Y';
+    onlyCertified: boolean;
+    metrics: string[];
+}
+```
+
+### 7.4 Enums
+
+| Enum            | Values                                  |
+|-----------------|-----------------------------------------|
+| `AnalysisMode`  | `RANGE` (Đa kỳ), `SINGLE` (Đơn kỳ), `COMPARE_2` (So sánh 2 kỳ) |
+| `Grain`         | `Q` (Quý), `M` (Tháng), `Y` (Năm)    |
+
+## 8. Hành động
 
 | Nút                    | Kết quả          | Quyền      |
 |------------------------|------------------|------------|

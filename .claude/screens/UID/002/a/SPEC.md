@@ -203,7 +203,46 @@ UID-002 PERIOD SELECTOR BAR
 
 ---
 
-## 7. Empty / loading / error
+## 7. API / DTO
+
+> DTOs defined in §4.1–§4.3. Summary of TypeScript interfaces:
+
+```typescript
+// === PeriodQuery (emitted to parent — NOT an API call) ===
+interface PeriodQuery {
+  grain: 'M' | 'Q' | 'Y';           // Độ phân giải
+  fromPeriodId: string;               // e.g. "2025-Q1"
+  toPeriodId: string;                 // e.g. "2026-Q2"
+  analysisMode: 'YTD' | 'QTD' | 'MTD' | 'CUSTOM' | 'CAGR';
+  anchorPeriodId?: string;            // Kỳ neo (cho YTD/QTD/MTD)
+  comparePeriodId?: string;           // Kỳ so sánh (nếu compare enabled)
+  horizonPreset?: string;             // e.g. "1Y", "3Y", "5Y"
+  scenario?: string;                  // "Actual" | "Budget" | "Forecast"
+  allowedGrains: ('M' | 'Q' | 'Y')[];
+  allowedModes: string[];
+}
+
+// === Props (input to component) ===
+interface PeriodSelectorProps {
+  modelValue: PeriodQuery;           // v-model — current query
+  allowedGrains?: ('M' | 'Q' | 'Y')[];
+  allowedModes?: string[];
+  showScenario?: boolean;
+  showCertBadge?: boolean;
+  scenario?: 'Actual' | 'Budget' | 'Forecast';
+  compact?: boolean;
+  compareEnabled?: boolean;
+}
+
+// === Emitted events ===
+// emit('update:modelValue', PeriodQuery)  — auto-apply on change
+// emit('apply', PeriodQuery)              — explicit apply
+// emit('periodChange', { from: string; to: string })
+```
+
+---
+
+## 8. Empty / loading / error
 
 | State                  | UX                                                                                                      |
 |------------------------|---------------------------------------------------------------------------------------------------------|
@@ -215,7 +254,7 @@ UID-002 PERIOD SELECTOR BAR
 
 ---
 
-## 8. Acceptance criteria (Given / When / Then)
+## 9. Acceptance criteria (Given / When / Then)
 
 ### AC-1: Grain buttons
 
@@ -305,7 +344,7 @@ And:    Compare row renders inline next to presets
 
 ---
 
-## 9. API endpoints
+## 10. API endpoints
 
 | Method   | Resource                                     | Params                         | Response          |
 |----------|----------------------------------------------|--------------------------------|-------------------|
@@ -317,7 +356,7 @@ No API call is made directly by UID-002. The component only emits `PeriodQuery` 
 
 ---
 
-## 10. Damodaran BC mapping
+## 11. Damodaran BC mapping
 
 | Screen Item              | Damodaran BC   | Subdomain           | Input Source        | Formula / Logic                    |
 |--------------------------|----------------|---------------------|---------------------|-------------------------------------|
@@ -346,7 +385,7 @@ No API call is made directly by UID-002. The component only emits `PeriodQuery` 
 
 ---
 
-## 11. Navigation
+## 12. Navigation
 
 | Source      | Target    | Trigger                                         |
 |-------------|-----------|-------------------------------------------------|
@@ -360,7 +399,7 @@ UID-002 is a **leaf component** — it has no child screens and does not navigat
 
 ---
 
-## 12. State Machine
+## 13. State Machine
 
 ```
 ┌─────────────┐
@@ -399,7 +438,7 @@ UID-002 is a **leaf component** — it has no child screens and does not navigat
 
 ---
 
-## 13. Technical notes
+## 14. Technical notes
 
 ### 13.1 Component catalog
 
@@ -470,7 +509,7 @@ const emit = defineEmits<{
 
 ---
 
-## 14. Related screens
+## 15. Related screens
 
 | Screen   | Relationship                                  |
 |----------|-----------------------------------------------|

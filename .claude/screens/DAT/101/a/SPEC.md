@@ -52,7 +52,70 @@ nhớ tay**.
 
 N/A — màn Setting.
 
-## 7. Hành động
+## 7. API / DTO
+
+| Method  | Resource                                | DTO                                         |
+|---------|-----------------------------------------|---------------------------------------------|
+| GET     | `/settings/data/intake`                 | → `SourceConnectionDTO`                     |
+| PUT     | `/settings/data/intake`                 | `UpdateSourceConnectionDTO` → `SourceConnectionDTO` |
+| POST    | `/settings/data/intake/test-connection` | `TestConnectionDTO` → `{ ok: boolean; message?: string }` |
+| GET     | `/settings/data/intake/load-history`    | → `LoadRunDTO[]`                             |
+
+### 7.1 Request DTO
+
+```typescript
+interface UpdateSourceConnectionDTO {
+    sourceSystem: string;
+    displayName: string;
+    frequency: 'MANUAL' | 'DAILY' | 'WEEKLY' | 'MONTHLY' | 'CUSTOM';
+    cronExpression?: string;
+    enabled: boolean;
+    ownerKTT?: string;
+    allowedSourceSystems: string[];
+}
+
+interface TestConnectionDTO {
+    sourceSystem: string;
+}
+```
+
+### 7.2 Result DTO
+
+```typescript
+interface SourceConnectionDTO {
+    id: string;
+    sourceSystem: string;
+    displayName: string;
+    status: 'ACTIVE' | 'DISABLED' | 'ERROR';
+    frequency: 'MANUAL' | 'DAILY' | 'WEEKLY' | 'MONTHLY' | 'CUSTOM';
+    cronExpression?: string;
+    lastSuccessAt?: string;
+    lastErrorAt?: string;
+    ownerKTT?: string;
+    allowedSourceSystems: string[];
+    updatedAt: string;
+}
+
+interface LoadRunDTO {
+    id: string;
+    sourceSystem: string;
+    status: 'ACTIVE' | 'DISABLED' | 'ERROR';
+    startedAt: string;
+    completedAt?: string;
+    rowsProcessed: number;
+    errors: string[];
+}
+```
+
+### 7.3 Enums
+
+| Enum             | Values                                                                |
+|------------------|-----------------------------------------------------------------------|
+| `SourceSystem`   | `BCTCInternal`, `BankFeed`, `ARAPInternal`, `ExcelImport`, `ApiPartner` |
+| `ChannelStatus`  | `ACTIVE` (Hoạt động), `DISABLED` (Tắt), `ERROR` (Lỗi)              |
+| `LoadFrequency`  | `MANUAL` (Thủ công), `DAILY` (Hàng ngày), `WEEKLY` (Hàng tuần), `MONTHLY` (Hàng tháng), `CUSTOM` (Tùy chỉnh) |
+
+## 8. Hành động
 
 | Nút                      | Kết quả        | Quyền    |
 |--------------------------|----------------|----------|
@@ -60,7 +123,7 @@ N/A — màn Setting.
 | **Hủy**                  | Discard        | QTV      |
 | **Kiểm tra kết nối API** | Test stub      | QTV      |
 
-## 8. Quy tắc & validation
+## 9. Quy tắc & validation
 
 1. OwnerKTT bắt buộc khi bật LichNhac.
 2. Ít nhất 1 AllowedSourceSystems.

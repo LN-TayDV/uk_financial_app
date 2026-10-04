@@ -65,33 +65,70 @@ Chế độ so 2 kỳ, YoY, TTM, CAGR — bảng Δ/Δ% và chart slope/line YoY
 | series_id             | Per metric YoY       |
 | TC-01…05              | Có — UAT-TS-04       |
 
-## 7. Hành động
+## 7. API / DTO
+
+### Request DTOs
+
+```typescript
+// GET /analytics/compare
+interface CompareQuery {
+  mode: CompareMode;           // 'COMPARE_2' | 'YOY' | 'TTM' | 'CAGR'
+  metrics: string[];           // KPI codes e.g. ['ROE', 'DSO']
+  grain: 'M' | 'Q' | 'Y';    // Độ phân giải (TTM requires M)
+  // COMPARE_2 mode:
+  kyA?: string;               // PeriodId kỳ A
+  kyB?: string;               // PeriodId kỳ B
+  // YOY / CAGR mode:
+  from?: string;              // PeriodId bắt đầu dải
+  to?: string;                // PeriodId kết thúc dải
+}
+
+type CompareMode = 'COMPARE_2' | 'YOY' | 'TTM' | 'CAGR';
+```
+
+### Result DTOs
+
+```typescript
+interface CompareResultDTO {
+  metricId: string;            // e.g. "ROE"
+  valueA: number | null;       // Giá trị kỳ A (COMPARE_2)
+  valueB: number | null;      // Giá trị kỳ B (COMPARE_2)
+  delta: number | null;        // B - A
+  deltaPct: number | null;     // (B-A)/|A| × 100
+  cagr: number | null;          // CAGR dải (YOY/CAGR mode, n ≥ 3 kỳ)
+  ttm: number | null;          // Trailing 12M (TTM mode, grain=M only)
+}
+```
+
+---
+
+## 8. Hành động
 
 | Nút            | Kết quả         | Quyền |
 |----------------|-----------------|-------|
 | **Xuất Excel** | Bảng so sánh    | CFO   |
 | **→ TS-01**    | Workspace chart | CFO   |
 
-## 8. Quy tắc & validation
+## 9. Quy tắc & validation
 
 1. CAGR cần dải ≥ 3 kỳ.
 2. TTM chỉ grain M.
 3. Δ% = (B−A)/|A|; A=0 → hiển thị N/A.
 
-## 9. API / dữ liệu
+## 10. API / dữ liệu
 
 | Method | Resource                                |
 |--------|-----------------------------------------|
 | GET    | `/analytics/compare?mode=&metrics=&...` |
 
-## 10. Empty / Error / Stale
+## 11. Empty / Error / Stale
 
 | State        | Copy VN                             |
 |--------------|-------------------------------------|
 | Thiếu kỳ YoY | *"Không có kỳ cùng mùa năm trước."* |
 | Dải < 3      | CAGR disable                        |
 
-## 11. UAT tối thiểu
+## 12. UAT tối thiểu
 
 | ID          | Given            | When     | Then                   |
 |-------------|------------------|----------|------------------------|
@@ -99,7 +136,7 @@ Chế độ so 2 kỳ, YoY, TTM, CAGR — bảng Δ/Δ% và chart slope/line YoY
 | UAT-TS-03   | Đổi Q→M          | Grain    | Horizon 24M query      |
 | UAT-TS03-01 | YoY 4Q           | Mode YoY | 4 dòng Δ% vs năm trước |
 
-## 12. Cần bổ sung? (review)
+## 13. Cần bổ sung? (review)
 
 | # | Thiếu                | Mức | Đề xuất                                                  |
 |---|----------------------|:---:|----------------------------------------------------------|
@@ -108,7 +145,7 @@ Chế độ so 2 kỳ, YoY, TTM, CAGR — bảng Δ/Δ% và chart slope/line YoY
 
 *Folder giữ mock tham chiếu; không mở rộng layout TS-03.*
 
-## 13. Liên kết
+## 14. Liên kết
 
 - Parent: [09-phan-he-phan-tich-da-ky.md](../../09-phan-he-phan-tich-da-ky.md)
 - UAT

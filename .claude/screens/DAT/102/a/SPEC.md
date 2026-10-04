@@ -54,7 +54,80 @@
 
 N/A.
 
-## 7. Hành động
+## 7. API / DTO
+
+| Method  | Resource                         | DTO                                          |
+|---------|----------------------------------|----------------------------------------------|
+| GET     | `/settings/data/mapping?regime=` | `MappingQuery` → `MappingRowDTO[]`           |
+| PUT     | `/settings/data/mapping?regime=` | `UpdateMappingRequest` → `MappingRowDTO[]`   |
+| GET     | `/settings/data/pack-rules`      | `PackRulesQuery` → `PackFieldRulesDTO`       |
+| POST    | `/data/bctc/validate`           | `ValidationRequest` → `ValidationResultDTO`   |
+
+### 7.1 Request DTO
+
+```typescript
+interface MappingQuery {
+    regime: 'TT99' | 'TT200' | 'TT133';
+}
+
+interface PackRulesQuery {
+    // no params
+}
+
+interface UpdateMappingRequest {
+    rows: MappingRowDTO[];
+}
+
+interface ValidationRequest {
+    fileContent: string;
+    thongTu: 'TT99' | 'TT200' | 'TT133';
+}
+```
+
+### 7.2 Result DTO
+
+```typescript
+interface MappingRowDTO {
+    maNoiBo: string;
+    cotFile: string;
+    maDongTT: string;
+    nhanVN: string;
+    packBatBuoc: string[];
+    choPhepTinhWCTuCA_CL: boolean;
+    status: 'DRAFT' | 'ACTIVE' | 'DEPRECATED';
+}
+
+interface PackFieldRulesDTO {
+    thongTu: 'TT99' | 'TT200' | 'TT133';
+    rules: {
+        packId: string;
+        requiredFields: string[];
+        optionalFields: string[];
+    }[];
+}
+
+interface ValidationResultDTO {
+    valid: boolean;
+    rowCount: number;
+    errors: {
+        row: number;
+        field: string;
+        errorCode: string;
+        message: string;
+    }[];
+    rules: string[];
+}
+```
+
+### 7.3 Enums
+
+| Enum           | Values                                               |
+|----------------|------------------------------------------------------|
+| `ThongTu`      | `TT99`, `TT200`, `TT133`                            |
+| `MappingStatus`| `DRAFT` (Nháp), `ACTIVE` (Hoạt động), `DEPRECATED` (Hủy) |
+| `ValidationRule`| `REQUIRED`, `TYPE_NUMBER`, `NON_NEGATIVE`, `SUM_MATCH`, `DATE_ISO`, `ENUM_VALUE`, `POSITIVE_ONLY` |
+
+## 8. Hành động
 
 | Nút            | Kết quả             | Quyền    |
 |----------------|---------------------|----------|
@@ -62,7 +135,7 @@ N/A.
 | **Hủy**        | Discard             | QTV      |
 | **Import map** | Upload map template | QTV      |
 
-## 8. Quy tắc & validation
+## 9. Quy tắc & validation
 
 1. Mã nội bộ unique per TT.
 2. Pack rules sync với ma trận DATA-01 §2.

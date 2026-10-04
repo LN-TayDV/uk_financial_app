@@ -63,13 +63,51 @@ Bảng financial model: hàng = metric pack, cột = kỳ (12–60) — optional
 | series_id             | Batch query matrix     |
 | TC-01…05              | Có                     |
 
-## 7. Hành động
+## 7. API / DTO
 
-| Nút                | Kết quả        | Quyền |
-|--------------------|----------------|-------|
-| **Xuất Excel**     | Full matrix    | CFO   |
-| **Mở TS-01 chart** | 1 metric chart | CFO   |
-| **Lưu preset**     | → SET-TS-01    | CFO   |
+### Request DTOs
+
+```typescript
+// GET /analytics/matrix
+interface MatrixQuery {
+  presetPackId: string;        // e.g. "sinh-loi", "thanh-khoan"
+  fromPeriodId: string;        // e.g. "2021-Q1"
+  toPeriodId: string;          // e.g. "2026-Q2"
+  showHeatmap: boolean;        // true = include delta cells
+}
+```
+
+### Result DTOs
+
+```typescript
+interface MatrixResponse {
+  periods: PeriodInfo[];
+  rows: MatrixRowDTO[];
+  heatmapDelta: boolean;       // Whether delta overlay was requested
+}
+
+interface PeriodInfo {
+  periodId: string;            // "2026-Q2"
+  label: string;               // "Q2/2026"
+  year: number;
+  quarter: number;
+}
+
+interface MatrixRowDTO {
+  metricId: string;             // e.g. "ROE"
+  metricName: string;          // e.g. "Tỷ suất lợi nhuận"
+  cells: (number | null)[];   // Giá trị từng kỳ
+  deltaCells: (number | null)[]; // Δ% so với kỳ trước
+  // Heatmap color derived from deltaCells:
+  //   < 0    → RED (giảm)
+  //   0–5%  → YELLOW (ổn định)
+  //   > 5%  → GREEN (tăng mạnh)
+}
+
+type HeatmapColor = 'RED' | 'YELLOW' | 'GREEN';
+```
+
+---
 
 ## 8. Quy tắc & validation
 
@@ -77,19 +115,13 @@ Bảng financial model: hàng = metric pack, cột = kỳ (12–60) — optional
 2. Pack từ SET-TS-01 JSON.
 3. CCC/DIO N/A nếu thiếu inventory.
 
-## 9. API / dữ liệu
-
-| Method | Resource                                     |
-|--------|----------------------------------------------|
-| GET    | `/analytics/matrix?metrics=pack:SinhLoi&...` |
-
-## 10. Empty / Error / Stale
+## 9. Empty / Error / Stale
 
 | State      | Copy VN                                    |
 |------------|--------------------------------------------|
 | Pack trống | *"Chọn gói chỉ tiêu hoặc tùy chỉnh hàng."* |
 
-## 11. UAT tối thiểu
+## 10. UAT tối thiểu
 
 | ID          | Given            | When   | Then                    |
 |-------------|------------------|--------|-------------------------|
@@ -97,14 +129,14 @@ Bảng financial model: hàng = metric pack, cột = kỳ (12–60) — optional
 | UAT-TS02-02 | Bật heatmap      | Toggle | Màu Δ% không đổi số gốc |
 | UAT-TS-02   | Thiếu 1 quý      | Matrix | Ô `—`                   |
 
-## 12. Cần bổ sung? (review)
+## 11. Cần bổ sung? (review)
 
 | # | Thiếu                                    | Mức | Đề xuất                                            |
 |---|------------------------------------------|:---:|----------------------------------------------------|
 | 1 | **Portfolio: THIN / optional tab TS-01** | P1  | Không cạnh tranh CFO matrix; heat map = power user |
 | 2 | Export                                   | P1  | Theo TS-01                                         |
 
-## 13. Liên kết
+## 12. Liên kết
 
 - Parent: [09-phan-he-phan-tich-da-ky.md](../../09-phan-he-phan-tich-da-ky.md)
 - SET-TS-01: [SET-TS-01.md](../SET-TS-01/)

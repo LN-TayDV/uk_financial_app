@@ -55,7 +55,95 @@
 
 N/A.
 
-## 7. Hành động
+## 7. API / DTO
+
+| Method  | Resource                   | DTO                                         |
+|---------|----------------------------|---------------------------------------------|
+| GET     | `/settings/form/variables` | → `VariableCatalogDTO`                      |
+| PUT     | `/settings/form/variables` | `UpdateVariableCommand` → `VariableDTO`      |
+| POST    | `/settings/form/variables` | `CreateVariableCommand` → `VariableDTO`      |
+| DELETE  | `/settings/form/variables/:maBienSo` | `DeleteVariableCommand`             |
+| POST    | `/settings/form/variables/refresh` | `RefreshQuery` → `RefreshResult`    |
+
+### 7.1 Request DTO
+
+```typescript
+interface VariableQuery {
+    loaiBienSo?: 'SYSTEM' | 'CALCULATED' | 'USER';
+    nguonDuLieu?: 'BCTC' | 'NH' | 'AR' | 'AP' | 'VAY' | 'WACC_PARAMS' | 'COVENANT' | 'MANUAL';
+    q?: string;
+}
+
+interface RefreshQuery {
+    ky: string;
+}
+
+interface CreateVariableCommand {
+    maBienSo: string;
+    tenBienSo: string;
+    loaiBienSo: 'SYSTEM' | 'CALCULATED' | 'USER';
+    nguonDuLieu: 'BCTC' | 'NH' | 'AR' | 'AP' | 'VAY' | 'WACC_PARAMS' | 'COVENANT' | 'MANUAL';
+    donVi: 'VND' | 'LAN' | 'PCT' | 'DAY';
+    moTa?: string;
+}
+
+interface UpdateVariableCommand {
+    maBienSo: string;
+    tenBienSo?: string;
+    donVi?: 'VND' | 'LAN' | 'PCT' | 'DAY';
+    moTa?: string;
+    congThucNguon?: string;
+}
+
+interface DeleteVariableCommand {
+    maBienSo: string;
+}
+```
+
+### 7.2 Result DTO
+
+```typescript
+interface VariableDTO {
+    maBienSo: string;
+    tenBienSo: string;
+    loaiBienSo: 'SYSTEM' | 'CALCULATED' | 'USER';
+    nguonDuLieu: 'BCTC' | 'NH' | 'AR' | 'AP' | 'VAY' | 'WACC_PARAMS' | 'COVENANT' | 'MANUAL';
+    donVi: 'VND' | 'LAN' | 'PCT' | 'DAY';
+    congThucNguon?: string;
+    giaTriHienTai?: GiaTriHienTai;
+    kyHienTai?: string;
+    moTa?: string;
+    readOnlyFields: string[];
+}
+
+interface GiaTriHienTai {
+    value: number;
+    ky: string;
+    asOf: string;
+}
+
+interface VariableCatalogDTO {
+    variables: VariableDTO[];
+    loaiOptions: ('SYSTEM' | 'CALCULATED' | 'USER')[];
+    nguonOptions: ('BCTC' | 'NH' | 'AR' | 'AP' | 'VAY' | 'WACC_PARAMS' | 'COVENANT' | 'MANUAL')[];
+    donViOptions: ('VND' | 'LAN' | 'PCT' | 'DAY')[];
+}
+
+interface RefreshResult {
+    variables: { maBienSo: string; giaTriHienTai: number; kyHienTai: string }[];
+    refreshedAt: string;
+}
+```
+
+### 7.3 Enums
+
+| Enum          | Values                                                                                      |
+|---------------|---------------------------------------------------------------------------------------------|
+| `LoaiBienSo`  | `SYSTEM` (Hệ thống), `CALCULATED` (Tính toán), `USER` (Người dùng)                       |
+| `NguonDuLieu` | `BCTC` (BCTC), `NH` (NH), `AR` (AR), `AP` (AP), `VAY` (VAY), `WACC_PARAMS` (WACC), `COVENANT` (Covenants), `MANUAL` (Nhập tay) |
+| `DonVi`       | `VND` (VND), `LAN` (lần), `PCT` (%), `DAY` (ngày)                                          |
+
+## 8. Hành động
 
 | Nút           | Kết quả  | Quyền    |
 |---------------|----------|----------|
@@ -63,17 +151,11 @@ N/A.
 | **Hủy**       | Discard  |          |
 | **Thêm biến** | Form mới | QTV      |
 
-## 8. Quy tắc & validation
+## 9. Quy tắc & validation
 
 1. MaBien format `{Name}` unique.
 2. Nguồn BCTC → bắt buộc DuongDanBCTC.
 3. Không xóa biến đang dùng công thức Hoạt động.
-
-## 9. API / dữ liệu
-
-| Method  | Resource                   |
-|---------|----------------------------|
-| GET/PUT | `/settings/form/variables` |
 
 ## 10. Empty / Error / Stale
 
@@ -81,21 +163,21 @@ N/A.
 |-----------------|------------------------------------------|
 | Xóa biến in-use | *"Biến đang được công thức #n sử dụng."* |
 
-## 11. UAT tối thiểu
+## 12. UAT tối thiểu
 
 | ID               | Given             | When         | Then          |
 |------------------|-------------------|--------------|---------------|
 | UAT-SETFORM01-01 | Map {DoanhThu}→DT | Evaluate #30 | Lấy đúng BCTC |
 | UAT-SETFORM01-02 | Trùng MaBien      | Lưu          | Lỗi unique    |
 
-## 12. Cần bổ sung? (review)
+## 13. Cần bổ sung? (review)
 
 | # | Thiếu                  | Mức | Đề xuất               |
 |---|------------------------|:---:|-----------------------|
 | 1 | **Grid CRUD layout**   | P0  | §4 invented           |
 | 2 | Catalog biến seed 510+ | P1  | Migration script (BE) |
 
-## 13. Liên kết
+## 14. Liên kết
 
 - Parent: [06-phan-he-cong-thuc.md](../../06-phan-he-cong-thuc.md)
 - DATA-02: [MAIN-DATA-02.md](../MAIN-DATA-02/)

@@ -185,7 +185,9 @@ MODAL — Tạo / Sửa Phiếu thu:
 
 ---
 
-## 7. API / Dữ liệu
+## 7. API / DTO
+
+### 7.1 Endpoints
 
 ```
 GET    /api/apar/ar/receipts                        → PaymentReceiptDto[]
@@ -201,6 +203,108 @@ GET    /api/apar/ar/customers                       → ARCustomerDto[]
 GET    /api/apar/ar/customers/{id}/open-items        → AROpenItemDto[]
 GET    /api/apar/ar/summary/cash-position           → CashPositionSummaryDto
 ```
+
+### 7.2 TypeScript DTO Definitions
+
+```typescript
+// payment_receipt — Aggregate root
+interface PaymentReceiptDto {
+    id: string;                      // UUID
+    receiptNumber: string;          // PT-YYYYMMDD-NNNN
+    companyId: string;
+    customerId: string;
+    customerName: string;           // max 200 chars
+    receiptDate: string;            // ISO date
+    totalAmount: Money;             // VND
+    currency: string;               // 'VND'
+    paymentMethod: PaymentMethod;
+    reference: string | null;       // bank ref, cheque number
+    unappliedAmount: Money;         // total - applied
+    status: ReceiptStatus;          // OPEN | FULLY_APPLIED
+    notes: string | null;
+    createdBy: string;
+    createdAt: string;              // ISO datetime
+    updatedAt: string;              // ISO datetime
+    lines: ReceiptLineDto[];
+}
+
+type PaymentMethod = 'CASH' | 'BANK_TRANSFER' | 'CHEQUE' | 'CARD';
+
+type ReceiptStatus = 'OPEN' | 'FULLY_APPLIED';
+
+// receipt_line — links receipt to an invoice
+interface ReceiptLineDto {
+    id: string;
+    receiptId: string;
+    invoiceId: string;             // FK to ar_open_item (external)
+    invoiceNumber: string;
+    invoiceDate: string;           // ISO date
+    dueDate: string;              // ISO date
+    appliedAmount: Money;         // amount applied to this invoice
+    discountTaken: Money;         // discount taken
+    writeOffAmount: Money;        // written off
+    appliedAt: string;            // ISO datetime
+    notes: string | null;
+}
+
+// write_off — bad debt / dispute write-off
+interface WriteOff {
+    id: string;
+    receiptLineId: string;
+    amount: Money;
+    reason: WriteOffReason;
+    approvedBy: string;
+    createdAt: string;   // ISO datetime
+}
+
+type WriteOffReason = 'DISPUTE' | 'BAD_DEBT' | 'COURTESY';
+
+// ar_open_item — read-model consumed from APA-001
+interface AROpenItemDto {
+    id: string;               // UUID
+    customerId: string;
+    invoiceNumber: string;
+    invoiceDate: string;
+    dueDate: string;
+    openAmount: Money;
+    bucket: AgingBucket;
+    status: 'OPEN' | 'PARTIAL' | 'CLOSED';
+}
+
+type AgingBucket = 'CURRENT' | 'PD1_30' | 'PD31_60' | 'PD61_90' | 'PD90P';
+
+// ARCustomerDto — customer with summary
+interface ARCustomerDto {
+    customerId: string;
+    customerName: string;
+    totalOpenAmount: Money;
+    invoiceCount: number;
+    oldestDueDate: string | null;
+}
+
+// AutoMatchResultDto — result of auto-match algorithm
+interface AutoMatchResultDto {
+    invoiceId: string;
+    invoiceNumber: string;
+    customerId: string;
+    customerName: string;
+    openAmount: Money;
+    matchedAmount: Money;
+    confidence: number;   // 0–1
+    matchReason: string;
+}
+
+// CashPositionSummaryDto — summary for reconciliation
+interface CashPositionSummaryDto {
+    totalUnapplied: Money;
+    receiptCount: number;
+    lastUpdated: string;   // ISO datetime
+}
+```
+
+---
+
+## 8. Trạng thái Empty / Error
 
 ---
 

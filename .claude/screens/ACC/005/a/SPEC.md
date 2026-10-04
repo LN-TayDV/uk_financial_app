@@ -175,7 +175,102 @@ Không có. Lý do ở §5.4.
 
 Không có khái niệm kỳ báo cáo trên màn này — `CashFlowStatement` mang kỳ, không phải mã.
 
-## 7. Hành động
+## 7. API / DTO
+
+### 7.1 Endpoint
+
+| Use Case | Method | Endpoint | Input | Output |
+|---|---|---|---|---|
+| ALGO-101 | `GET` | `/api/acc/description-codes` | `DescriptionCodeListQuery` (query string) | `DescriptionCodeListVM` |
+| ALGO-105 | `GET` | `/api/acc/description-codes/{code}/usage` | path `code` | `number` |
+| ALGO-102 | `POST` | `/api/acc/description-codes` | `CreateDescriptionCodeInput` | `DescriptionCode` |
+| ALGO-103 | `PATCH` | `/api/acc/description-codes/{code}` | `UpdateDescriptionCodePatch` | `DescriptionCode` |
+| ALGO-104 | `DELETE` | `/api/acc/description-codes/{code}` | path `code` | `DescriptionCode` |
+| ALGO-106 | `POST` | `/api/acc/description-codes/{code}/reactivate` | path `code` | `DescriptionCode` |
+
+### 7.2 Request DTO
+
+```typescript
+interface DescriptionCodeListQuery {
+    search?: string;
+    category?: 'OPERATING' | 'INVESTING' | 'FINANCING';
+    status?: 'ACTIVE' | 'INACTIVE';
+    page: number;
+    pageSize: number;          // 20 | 50 | 100
+}
+
+interface CreateDescriptionCodeInput {
+    id: DescriptionCodeId;
+    label: string;
+    category: FlowCategory;
+}
+
+interface UpdateDescriptionCodePatch {
+    label?: string;
+    category?: FlowCategory;
+}
+```
+
+### 7.3 Result DTO
+
+```typescript
+type FlowCategory = 'OPERATING' | 'INVESTING' | 'FINANCING';
+
+type DescriptionCodeStatus = 'ACTIVE' | 'INACTIVE';
+
+// DescriptionCodeId — Value Object
+interface DescriptionCodeId {
+    value: string;  // /^[0-9]{4}$/ — 4-digit zero-padded code
+}
+
+// DescriptionCode — Entity
+interface DescriptionCode {
+    id: DescriptionCodeId;       // PK, 4-digit string
+    label: string;              // e.g. 'Chi phí cuối kỳ', max 120 chars
+    category: FlowCategory;     // OPERATING | INVESTING | FINANCING
+    status: DescriptionCodeStatus; // ACTIVE | INACTIVE
+    usageCount: number;         // read-model, how many times used
+    createdAt: string;         // ISO datetime
+    updatedAt: string;         // ISO datetime
+    // Derived (not stored):
+    isSelectable: boolean;      // = status === 'ACTIVE'
+    isCategoryLocked: boolean;   // = usageCount > 0
+}
+
+// List view-model
+interface DescriptionCodeListVM {
+    items: DescriptionCodeListItemVM[];
+    page: number;
+    pageSize: number;
+    totalItems: number;
+    totalPages: number;
+    totalActive: number;
+    totalInactive: number;
+}
+
+interface DescriptionCodeListItemVM {
+    id: DescriptionCodeId;
+    label: string;
+    category: FlowCategory;
+    status: DescriptionCodeStatus;
+    usageCount: number;
+    isCategoryLocked: boolean;
+    isSelectable: boolean;
+    createdAt: string;
+    updatedAt: string;
+}
+```
+
+### 7.4 Error Contract
+
+| HTTP | Body | When |
+|---|---|---|
+| `400` | `{ code: 'VALIDATION_ERROR', field: 'label' \| 'id' \| 'category', message: string }` | V-001…V-005 |
+| `409` | `{ code: 'BUSINESS_RULE_VIOLATION', message: string }` | V-006…V-009 |
+| `404` | `{ code: 'NOT_FOUND' }` | id does not exist |
+| `500` | `{ code: 'INTERNAL_ERROR' }` | state ERROR + Retry |
+
+## 8. Actions
 
 | Hành động | Trigger | Use Case | Confirm? | Kết quả |
 |---|---|---|---|---|
@@ -191,11 +286,108 @@ Không có khái niệm kỳ báo cáo trên màn này — `CashFlowStatement` m
 
 Không có `alert()` / `confirm()` — IX-002, mọi hộp thoại đi qua `DialogService` với `role="dialog"` + focus trap.
 
-## 8. Quy tắc & validation
+## 9. Quy tắc & validation
 
 9 luật V-001…V-009: [domain/design.md §12](./domain/design.md).
 
-## 9. API / dữ liệu
+## 9. API / DTO
+
+### 9.1 Endpoint
+
+| Use Case | Method | Endpoint | Input | Output |
+|---|---|---|---|---|
+| ALGO-101 | `GET` | `/api/acc/description-codes` | `DescriptionCodeListQuery` (query string) | `DescriptionCodeListVM` |
+| ALGO-105 | `GET` | `/api/acc/description-codes/{code}/usage` | path `code` | `number` |
+| ALGO-102 | `POST` | `/api/acc/description-codes` | `CreateDescriptionCodeInput` | `DescriptionCode` |
+| ALGO-103 | `PATCH` | `/api/acc/description-codes/{code}` | `UpdateDescriptionCodePatch` | `DescriptionCode` |
+| ALGO-104 | `DELETE` | `/api/acc/description-codes/{code}` | path `code` | `DescriptionCode` |
+| ALGO-106 | `POST` | `/api/acc/description-codes/{code}/reactivate` | path `code` | `DescriptionCode` |
+
+### 9.2 Request DTO
+
+```typescript
+interface DescriptionCodeListQuery {
+    search?: string;
+    category?: 'OPERATING' | 'INVESTING' | 'FINANCING';
+    status?: 'ACTIVE' | 'INACTIVE';
+    page: number;
+    pageSize: number;          // 20 | 50 | 100
+}
+
+interface CreateDescriptionCodeInput {
+    id: DescriptionCodeId;
+    label: string;
+    category: FlowCategory;
+}
+
+interface UpdateDescriptionCodePatch {
+    label?: string;
+    category?: FlowCategory;
+}
+```
+
+### 9.3 Result DTO
+
+```typescript
+type FlowCategory = 'OPERATING' | 'INVESTING' | 'FINANCING';
+
+type DescriptionCodeStatus = 'ACTIVE' | 'INACTIVE';
+
+// DescriptionCodeId — Value Object
+interface DescriptionCodeId {
+    value: string;  // /^[0-9]{4}$/ — 4-digit zero-padded code
+}
+
+// DescriptionCode — Entity
+interface DescriptionCode {
+    id: DescriptionCodeId;       // PK, 4-digit string
+    label: string;              // e.g. 'Chi phí cuối kỳ', max 120 chars
+    category: FlowCategory;     // OPERATING | INVESTING | FINANCING
+    status: DescriptionCodeStatus; // ACTIVE | INACTIVE
+    usageCount: number;         // read-model, how many times used
+    createdAt: string;         // ISO datetime
+    updatedAt: string;         // ISO datetime
+    // Derived (not stored):
+    isSelectable: boolean;      // = status === 'ACTIVE'
+    isCategoryLocked: boolean; // = usageCount > 0
+}
+
+// List view-model
+interface DescriptionCodeListVM {
+    items: DescriptionCodeListItemVM[];
+    page: number;
+    pageSize: number;
+    totalItems: number;
+    totalPages: number;
+    totalActive: number;
+    totalInactive: number;
+}
+
+interface DescriptionCodeListItemVM {
+    id: DescriptionCodeId;
+    label: string;
+    category: FlowCategory;
+    status: DescriptionCodeStatus;
+    usageCount: number;
+    isCategoryLocked: boolean;
+    isSelectable: boolean;
+    createdAt: string;
+    updatedAt: string;
+}
+```
+
+### 9.4 Error Contract
+
+| HTTP | Body | When |
+|---|---|---|
+| `400` | `{ code: 'VALIDATION_ERROR', field: 'label' \| 'id' \| 'category', message: string }` | V-001…V-005 |
+| `409` | `{ code: 'BUSINESS_RULE_VIOLATION', message: string }` | V-006…V-009 |
+| `404` | `{ code: 'NOT_FOUND' }` | id does not exist |
+| `500` | `{ code: 'INTERNAL_ERROR' }` | state ERROR + Retry |
+
+---
+
+## 10. API / dữ liệu (legacy)
 
 ### 9.1 Endpoint
 

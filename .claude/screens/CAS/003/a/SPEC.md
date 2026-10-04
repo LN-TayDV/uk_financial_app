@@ -82,6 +82,103 @@ bộ đúng mẫu**.
 | **Đổi ViewMode**      | Không mất `KyBaoCao`            | Xem      |
 | **Đối chiếu CF-01**   | Deep-link                       | CFO, KTT |
 
+## 7b. API / DTO
+
+### 7b.1 Query DTO
+
+```typescript
+// GET /cf/b03?periodId=&method=
+interface B03Query {
+    periodId: string;       // e.g. '2026-Q3'
+    method: B03Method;      // 'DIRECT' | 'INDIRECT'
+}
+
+// GET /cf/b03/range?toYear=&years=5&method=
+interface B03RangeQuery {
+    toYear: number;
+    years?: number;         // default 5
+    method: B03Method;
+}
+
+// GET /cf/b03/export/pdf?periodId=
+interface B03ExportQuery {
+    periodId: string;
+}
+
+type B03Method = 'DIRECT' | 'INDIRECT';
+```
+
+### 7b.2 Result DTO
+
+```typescript
+// B03RowDTO — one line item in the B03 filing
+interface B03RowDTO {
+    group: B03Group;        // 'OPERATING' | 'INVESTING' | 'FINANCING'
+    code: string;            // e.g. '01', '02'
+    label: string;           // Vietnamese label
+    currentYear: Money | null;
+    priorYear: Money | null;
+    isTotal: boolean;
+}
+
+type B03Group = 'OPERATING' | 'INVESTING' | 'FINANCING';
+
+// B03FilingDTO — single period filing (2-column)
+interface B03FilingDTO {
+    periodId: string;
+    method: B03Method;
+    accountingStandard: string; // 'VAS' | 'IFRS'
+    header: {
+        companyName: string;
+        taxId: string;
+        periodLabel: string;
+    };
+    rows: B03RowDTO[];
+    cashBeginning: Money;    // Tiền đầu kỳ
+    cashEnding: Money;      // Tiền cuối kỳ
+    priorYear: Money;        // Tiền cuối kỳ prior year
+}
+
+// B03RangeDTO — 5-year matrix view
+interface B03RangeDTO {
+    anchorYear: number;
+    years: number[];        // e.g. [2022, 2023, 2024, 2025, 2026]
+    rows: B03RowDTO[];
+}
+
+// B03GenerateResult — result of GT method computation
+interface B03GenerateResult {
+    rows: B03RowDTO[];
+    cashBeginning: Money;
+    cashEnding: Money;
+}
+
+// CrossCheckResult — reconciliation vs CF-01
+interface CrossCheckResult {
+    b03Ending: Money;
+    cf01Ending: Money;
+    delta: Money;
+    status: 'MATCH' | 'MISMATCH';
+}
+```
+
+### 7b.3 Command DTO
+
+```typescript
+// POST /cf/b03/generate
+interface B03GenerateCommand {
+    periodId: string;
+    method: B03Method;
+}
+
+// POST /cf/b03/import
+interface B03ImportCommand {
+    periodId: string;
+    rows: B03RowDTO[];
+    source: string;   // 'DATA-02' | 'MANUAL'
+}
+```
+
 ## 8. Quy tắc & validation
 
 1. Tiền cuối kỳ B03 (kỳ neo) = tổng CF-01 cùng kỳ; lệch → cảnh báo đỏ.

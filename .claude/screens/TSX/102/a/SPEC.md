@@ -51,45 +51,68 @@ Giới hạn lịch sử (60M/20Q/10Y), năm tài chính và quy tắc hiển th
 
 N/A.
 
-## 7. Hành động
+## 7. API / DTO
 
-| Nút     | Kết quả              | Quyền    |
-|---------|----------------------|----------|
-| **Lưu** | Persist spine config | QTV, KTT |
-| **Hủy** | Discard              | QTV      |
+### Request DTOs
+
+```typescript
+// PUT /settings/ts/spine
+interface UpdateSpineConfigDTO {
+  maxHistoryMonths?: number;   // 1..120, required >= 3
+  maxHistoryYears?: number;    // 1..20, required
+  fiscalYearStartMonth?: number; // 1..12, synced from SYS-01
+  displayRules?: SpineDisplayRulesVO;
+}
+
+interface SpineDisplayRulesVO {
+  allowFutureActual: boolean;  // default false
+  showUncertified: boolean;    // default true
+}
+```
+
+### Result DTOs
+
+```typescript
+// GET /settings/ts/spine
+interface SystemSpineConfigDTO {
+  configId: string;
+  maxHistoryMonths: number;     // 1..120
+  maxHistoryYears: number;     // 1..20
+  fiscalYearStartMonth: number; // 1..12, from SYS-01
+  displayRules: SpineDisplayRulesVO;
+  updatedAt: string;            // ISO 8601
+  updatedBy: string;
+}
+```
+
+---
 
 ## 8. Quy tắc & validation
 
 1. DATA-06 H-03: dải max = TSX-102.
 2. Max quý ≈ MaxHistoryMonths/3 (logic backend).
 
-## 9. API / dữ liệu
-
-| Method  | Resource             |
-|---------|----------------------|
-| GET/PUT | `/settings/ts/spine` |
-
-## 10. Empty / Error / Stale
+## 9. Empty / Error / Stale
 
 | State                      | Copy VN                             |
 |----------------------------|-------------------------------------|
 | Giảm max < dữ liệu hiện có | Warn *"Một số view có thể cắt dải"* |
 
-## 11. UAT tối thiểu
+## 10. UAT tối thiểu
 
 | ID             | Given                 | When               | Then             |
 |----------------|-----------------------|--------------------|------------------|
 | UAT-SETTS02-01 | Max 20Q               | DATA-06 upload 25Q | Từ chối vượt max |
 | UAT-SETTS02-02 | ShowUncertified=false | TS Only CERT       | Ẩn nháp          |
 
-## 12. Cần bổ sung? (review)
+## 11. Cần bổ sung? (review)
 
 | # | Thiếu                             | Mức | Đề xuất     |
 |---|-----------------------------------|:---:|-------------|
 | 1 | MaxHistoryQuarters explicit field | P1  | Sync H-03   |
 | 2 | **Form layout**                   | P0  | §4 invented |
 
-## 13. Liên kết
+## 12. Liên kết
 
 - Parent: [09-phan-he-phan-tich-da-ky.md](../../09-phan-he-phan-tich-da-ky.md)
 - DATA-06: [MAIN-DATA-06.md](../MAIN-DATA-06/)

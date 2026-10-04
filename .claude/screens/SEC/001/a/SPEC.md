@@ -82,7 +82,9 @@ Trang tìm kiếm và lọc chứng khoán — hiển thị danh sách với gi�
 | **★**         | Thêm vào watchlist               | Edit  | UC-SEC-001 |
 | **Lọc**       | Filter by exchange/sector/type    | View  | —          |
 
-## 7. API / dữ liệu
+## 7. API / DTO
+
+### API Endpoints
 
 | Method | Resource                                     | DTO                          |
 |--------|----------------------------------------------|------------------------------|
@@ -93,9 +95,10 @@ Trang tìm kiếm và lọc chứng khoán — hiển thị danh sách với gi�
 | POST   | `/api/watchlist`                             | `WatchlistItemDTO`           |
 | DELETE | `/api/watchlist/:securityId`                  | void                         |
 
-### 7.1 Result DTO — `SecurityDTO`
+### Result DTOs
 
 ```typescript
+// === SecurityDTO ===
 interface SecurityDTO {
     id: string;
     symbol: string;
@@ -104,13 +107,35 @@ interface SecurityDTO {
     sector: string;
     assetClass: AssetClass;
     currentPrice?: number;         // from SecurityMarketData
-    dayChange?: number;            // % change — BC-6
-    dayChangePercent?: number;     // BC-6
+    dayChange?: number;            // absolute change — BC-6
+    dayChangePercent?: number;      // % change — BC-6
     volume?: number;               // shares traded today
-    marketCap?: number;            // from MarketData
+    marketCap?: number;
     updatedAt: string;
 }
+
+type AssetClass = 'STOCK' | 'BOND' | 'ETF' | 'FUND' | 'DERIVATIVE';
+
+// === Reference DTOs ===
+interface ExchangeDTO {
+    id: string;
+    code: string;   // 'HOSE' | 'HNX' | 'UPCOM'
+    name: string;
+}
+
+interface SectorDTO {
+    id: string;
+    name: string;
+}
+
+interface AssetClassDTO {
+    id: string;
+    code: string;
+    name: string;
+}
 ```
+
+---
 
 ## 8. Empty / Error
 

@@ -286,7 +286,92 @@ STEP 3: Confirmation & Submit
 
 ---
 
-## 7. State Machine
+## 7. API / DTO
+
+> Core DTOs defined in §4.1. API endpoints and request/response shapes defined in §9.
+
+```typescript
+// === Certification Status ===
+type CertificationStatus = 'DRAFT' | 'CERTIFIED' | 'REOPENED';
+
+// === Core Certification DTO ===
+interface CertificationDTO {
+  id: string;                    // CERT-2026-Q2-v1
+  periodId: string;             // 2026-Q2
+  periodLabel: string;          // "Q2/2026"
+  status: CertificationStatus;
+  certifierId?: string;
+  certifierName?: string;
+  certifiedAt?: string;          // ISO 8601
+  reopenedAt?: string;
+  reopenedBy?: string;
+  reopenReason?: string;
+  paramHash: string;
+  kpiFreezeList: KpiFreezeItem[];
+  sourceVersions: SourceVersion[];
+}
+
+interface KpiFreezeItem {
+  metricId: string;   // "ROE", "Z", "DSO", "DPO"
+  metricLabel: string;
+  value: number;
+  unit: string;       // "%", "ngày", "tỷ"
+}
+
+interface SourceVersion {
+  sourceType: 'BCTC' | 'AR' | 'AP' | 'NH' | 'WACC';
+  version: string;
+  importedAt: string;
+  importedBy: string;
+}
+
+// === Checklist ===
+interface ChecklistItemDTO {
+  id: string;
+  category: 'import' | 'validation' | 'balance';
+  label: string;
+  status: 'pass' | 'fail' | 'warning' | 'pending';
+  detail?: string;
+  sourceRef?: string;
+}
+
+interface ReadinessChecklistDTO {
+  periodId: string;
+  items: ChecklistItemDTO[];
+  overallStatus: 'ready' | 'partial' | 'not_ready';
+  blockedReasons: string[];
+}
+
+// === Wizard ===
+interface PeriodMatrixRow {
+  periodId: string;
+  periodLabel: string;
+  checklistStatus: 'ready' | 'warning' | 'missing' | 'not_applicable';
+  bctc: boolean;
+  arAp: boolean;
+  nh: boolean;
+  wacc: boolean;
+  willCert: boolean;
+  skip: boolean;
+}
+
+interface WizardSummary {
+  readyCount: number;
+  warningCount: number;
+  missingCount: number;
+  totalSelected: number;
+}
+
+// === Commands ===
+interface CertifyRequest { periodId: string; }
+interface ReopenRequest { reason: string; }          // min 10 chars
+interface BulkCertifyRequest { periodIds: string[]; acceptStale: boolean; }
+interface BulkReopenRequest { periodIds: string[]; reason: string; }
+```
+
+---
+
+## 8. State Machine
 
 ### Single Mode
 
@@ -346,7 +431,7 @@ Step1 ──[Next]──→ Step2 ──[Next]──→ Step3 ──[Submit]─�
 
 ---
 
-## 8. Empty / loading / error
+## 9. Empty / loading / error
 
 | State              | UX                                                                                         |
 |--------------------|---------------------------------------------------------------------------------------------|
@@ -359,7 +444,7 @@ Step1 ──[Next]──→ Step2 ──[Next]──→ Step3 ──[Submit]─�
 
 ---
 
-## 9. API / dữ liệu
+## 10. API / dữ liệu
 
 ### 9.1 Endpoints
 
@@ -421,7 +506,7 @@ interface BulkCertifyResponse {
 
 ---
 
-## 10. Quy tắc & validation
+## 11. Quy tắc & validation
 
 | # | Quy tắc                                        | Mức |
 |---|------------------------------------------------|:---:|
@@ -437,7 +522,7 @@ interface BulkCertifyResponse {
 
 ---
 
-## 11. I18N (keys)
+## 12. I18N (keys)
 
 ```json
 {
@@ -476,7 +561,7 @@ interface BulkCertifyResponse {
 
 ---
 
-## 12. Visual / Responsive
+## 13. Visual / Responsive
 
 - **Container**: `max-width: 1400px`, `padding: 24px`
 - **Section gap**: `var(--uk-app-gap): 15px`
@@ -492,7 +577,7 @@ interface BulkCertifyResponse {
 
 ---
 
-## 13. UAT tối thiểu
+## 14. UAT tối thiểu
 
 | ID            | Given                                     | When              | Then                                           |
 |---------------|-------------------------------------------|-------------------|------------------------------------------------|
@@ -509,7 +594,7 @@ interface BulkCertifyResponse {
 
 ---
 
-## 14. Review gaps
+## 15. Review gaps
 
 | # | Gap                              | Mức | Ghi chú                                       |
 |---|----------------------------------|:---:|------------------------------------------------|

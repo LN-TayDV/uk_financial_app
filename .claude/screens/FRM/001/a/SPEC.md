@@ -65,7 +65,86 @@ Dupont**.
 | series_id             | N/A                        |
 | TC-01…05              | N/A                        |
 
-## 7. Hành động
+## 7. API / DTO
+
+| Method | Resource                              | DTO                                    |
+|--------|---------------------------------------|----------------------------------------|
+| GET    | `/formulas?group=&q=&status=`        | `FormulaQuery` → `FormulaCatalogDTO`    |
+| GET    | `/formulas/{id}`                      | → `FormulaDTO`                         |
+| POST   | `/formulas/{id}/evaluate`             | `{ variables: Record<string,number> }` → `{ result: number }` |
+| GET    | `/formulas/{id}/dependency-graph`     | → `DependencyGraphDTO`                 |
+
+### 7.1 Request DTO
+
+```typescript
+interface FormulaQuery {
+    group?: string;
+    q?: string;
+    status?: 'ACTIVE' | 'DRAFT' | 'DEPRECATED';
+    theLoai?: 'RATIO' | 'GROWTH' | 'LEVERAGE' | 'CASH_FLOW' | 'CUSTOM';
+}
+```
+
+### 7.2 Result DTO
+
+```typescript
+interface FormulaDTO {
+    maCongThuc: string;
+    tenCongThuc: string;
+    theLoai: 'RATIO' | 'GROWTH' | 'LEVERAGE' | 'CASH_FLOW' | 'CUSTOM';
+    bieuThuc: string;
+    bienSo: string[];
+    moTa: string;
+    phienBan: string;
+    trangThai: 'ACTIVE' | 'DRAFT' | 'DEPRECATED';
+    damodaranRef?: string;
+    createdAt: string;
+    updatedAt: string;
+}
+
+interface FormulaCatalogDTO {
+    formulas: FormulaDTO[];
+    theLoaiOptions: ('RATIO' | 'GROWTH' | 'LEVERAGE' | 'CASH_FLOW' | 'CUSTOM')[];
+}
+
+interface DependencyGraphDTO {
+    formulaId: string;
+    dependencies: string[];
+}
+```
+
+### 7.3 Command DTO
+
+```typescript
+interface CreateFormulaCommand {
+    tenCongThuc: string;
+    theLoai: 'RATIO' | 'GROWTH' | 'LEVERAGE' | 'CASH_FLOW' | 'CUSTOM';
+    bieuThuc: string;
+    bienSo: string[];
+    moTa: string;
+}
+
+interface UpdateFormulaCommand {
+    tenCongThuc?: string;
+    theLoai?: 'RATIO' | 'GROWTH' | 'LEVERAGE' | 'CASH_FLOW' | 'CUSTOM';
+    bieuThuc?: string;
+    bienSo?: string[];
+    moTa?: string;
+}
+
+interface DeprecateCommand {
+    maCongThuc: string;
+}
+```
+
+### 7.4 Enums
+
+| Enum          | Values                                          |
+|---------------|-------------------------------------------------|
+| `TheLoai`     | `RATIO` (Tỷ lệ), `GROWTH` (Tăng trưởng), `LEVERAGE` (Đòn bẩy), `CASH_FLOW` (Dòng tiền), `CUSTOM` (Tùy chỉnh) |
+| `FormulaStatus`| `ACTIVE` (Hoạt động), `DRAFT` (Nháp), `DEPRECATED` (Đóng băng) |
+
+## 8. Hành động
 
 | Nút              | Kết quả         | Quyền      |
 |------------------|-----------------|------------|
@@ -74,20 +153,11 @@ Dupont**.
 | **Nhân bản**     | → FORM-02       | QTV        |
 | **Đóng băng**    | Không sửa       | QTV        |
 
-## 8. Quy tắc & validation
+## 9. Quy tắc & validation
 
 1. Chỉ công thức Hoạt động hiện trên CFO bind.
 2. Tính thử dùng biến SET-FORM-01 hoặc nhập tay.
 3. Đóng băng → không xóa/sửa.
-
-## 9. API / dữ liệu
-
-| Method | Resource                          |
-|--------|-----------------------------------|
-| GET    | `/formulas?group=&q=&status=`     |
-| GET    | `/formulas/{id}`                  |
-| POST   | `/formulas/{id}/evaluate`         |
-| GET    | `/formulas/{id}/dependency-graph` |
 
 ## 10. Empty / Error / Stale
 
@@ -96,7 +166,7 @@ Dupont**.
 | Không kết quả tìm | *"Không tìm thấy công thức."*      |
 | Đóng băng         | Badge *Đóng băng* — không nhân bản |
 
-## 11. UAT tối thiểu
+## 12. UAT tối thiểu
 
 | ID            | Given              | When  | Then                |
 |---------------|--------------------|-------|---------------------|
@@ -104,13 +174,13 @@ Dupont**.
 | UAT-FORM01-02 | Tính thử LNST, DT… | Modal | Kết quả khớp CFO-01 |
 | UAT-FORM01-03 | Lộ trình #30       | Xem   | Graph phụ thuộc     |
 
-## 12. Cần bổ sung? (review)
+## 13. Cần bổ sung? (review)
 
 | # | Thiếu                        | Mức | Đề xuất    |
 |---|------------------------------|:---:|------------|
 | 1 | Catalog 510 load performance | P1  | Pagination |
 
-## 13. Liên kết
+## 14. Liên kết
 
 - Parent: [06-phan-he-cong-thuc.md](../../06-phan-he-cong-thuc.md)
 - SET-FORM-01: [SET-FORM-01.md](../SET-FORM-01/)

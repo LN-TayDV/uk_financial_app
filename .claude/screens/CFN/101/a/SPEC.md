@@ -63,7 +63,81 @@ Cấu hình Rf, β, cơ cấu vốn và chi phí vay để tính WACC — feed C
 
 N/A — tham số scalar; lịch sử đổi param → audit GOV (paramHash).
 
-## 7. Hành động
+## 7. API / DTO
+
+| Method  | Resource                                                           | DTO                                      |
+|---------|--------------------------------------------------------------------|------------------------------------------|
+| GET     | `/settings/cfo/wacc`                                               | → `WACCDTO`                              |
+| PUT     | `/settings/cfo/wacc`                                               | `UpdateWACCCommand` → `WACCDTO`          |
+| GET     | `/settings/cfo/wacc/preview`                                       | `PreviewWACCQuery` → `WACCPreviewDTO`     |
+
+### 7.1 Request DTO
+
+```typescript
+interface WACCQuery {
+    organizationId?: string;
+}
+
+interface PreviewWACCQuery {
+    laiSuatPhiRuiRo?: number;    // Rf [%]
+    phanBuRuiRo?: number;         // Rm-Rf [%]
+    beta?: number;                // Beta [0-5]
+    tyLeNoVCSH?: number;          // D/V [%]
+    chiPhiVayTruocThue?: number;  // Rd [%]
+}
+
+interface UpdateWACCCommand {
+    laiSuatPhiRuiRo: number;
+    phanBuRuiRo: number;
+    beta: number;
+    tyLeNoVCSH: number;
+    chiPhiVayTruocThue: number;
+}
+```
+
+### 7.2 Result DTO
+
+```typescript
+interface WACCDTO {
+    id: string;
+    laiSuatPhiRuiRo: number;
+    phanBuRuiRo: number;
+    beta: number;
+    tyLeNoVCSH: number;
+    chiPhiVayTruocThue: number;
+    thueSuatTNDN: number;
+    chiPhiVonCoPhan: number;
+    chiPhiVaySauThue: number;
+    wacc: number;
+    paramHash: string;
+    updatedAt: string;
+    updatedBy: string;
+}
+
+interface WACCPreviewDTO {
+    chiPhiVonCoPhan: number;   // Re = Rf + beta*(Rm-Rf)
+    chiPhiVaySauThue: number;  // Rd*(1-T)
+    wacc: number;
+}
+```
+
+### 7.3 WACC Validation Range
+
+| Field          | Min | Max |
+|----------------|-----|-----|
+| `laiSuatPhiRuiRo` (Rf) | 0%  | 30% |
+| `phanBuRuiRo` (Rm-Rf)   | 0%  | 20% |
+| `beta`               | 0    | 5   |
+| `tyLeNoVCSH` (D/V)  | 0%  | 80% |
+| `chiPhiVayTruocThue` (Rd) | 0% | 30% |
+
+### 7.4 Enums
+
+| Enum   | Values                          |
+|--------|---------------------------------|
+| `Grain`| `Q` (Quý), `M` (Tháng), `Y` (Năm) |
+
+## 8. Hành động
 
 | Nút                      | Kết quả                            | Quyền    |
 |--------------------------|------------------------------------|----------|

@@ -88,7 +88,79 @@ interface CreateFormulaDTO {
 }
 ```
 
-### 7.2 Enums
+### 7.2 Request DTO — `UpdateFormulaDTO`
+
+```typescript
+interface UpdateFormulaDTO {
+    name?: string;
+    expression?: string;
+    description?: string;
+    status?: FormulaStatus;
+}
+```
+
+### 7.3 Request DTO — `ValidateSyntaxDTO`
+
+```typescript
+interface ValidateSyntaxDTO {
+    bieuThuc: string;   // Công thức cần kiểm tra
+}
+```
+
+### 7.4 Result DTO — `ValidateResult`
+
+```typescript
+interface ValidateResult {
+    valid: boolean;
+    parseTree?: ParseTreeNode;          // AST parsed tree
+    errors: ErrorToken[];               // Danh sách lỗi cú pháp
+    undefinedVariables: string[];       // Biến chưa định nghĩa
+    circularRefDetected: boolean;      // Phát hiện tham chiếu vòng
+}
+
+interface ParseTreeNode {
+    type: 'BINARY_OP' | 'VARIABLE' | 'NUMBER' | 'FUNCTION';
+    operator?: string;                  // + - * / ^ ...
+    left?: ParseTreeNode;
+    right?: ParseTreeNode;
+    name?: string;                     // Tên biến (khi type=VARIABLE)
+    value?: number;                    // Giá trị literal (khi type=NUMBER)
+    args?: ParseTreeNode[];            // Arguments của function
+}
+
+interface ErrorToken {
+    line: number;
+    column: number;
+    code: string;
+    message: string;
+}
+```
+
+### 7.5 Request DTO — `ExecuteFormulaDTO`
+
+```typescript
+interface ExecuteFormulaDTO {
+    bieuThuc: string;                  // Biểu thức cần thực thi
+    variables: Record<string, number>; // Giá trị biến đầu vào
+}
+```
+
+### 7.6 Result DTO — `ExecuteResult`
+
+```typescript
+interface ExecuteResult {
+    success: boolean;
+    result?: {
+        value: number;
+        unit: string;                   // 'đ' | 'lần' | '%'
+        rangeValid: boolean;            // Có nằm trong range hợp lý?
+    };
+    error?: string;
+    parseTree?: ParseTreeNode;
+}
+```
+
+### 7.7 Enums
 
 **FormulaStatus:**
 
@@ -97,6 +169,16 @@ interface CreateFormulaDTO {
 | `DRAFT`  | Nháp      | Not active on FRM-001 |
 | `ACTIVE` | Hoạt động | Available on FRM-001 |
 | `LOCKED` | Đóng băng | Read-only after use |
+
+**TheLoai:**
+
+| Value       | Label VN    | Description                  |
+|-------------|-------------|-----------------------------|
+| `RATIO`    | Tỷ lệ      | Hệ số tài chính            |
+| `GROWTH`   | Tăng trưởng | Chỉ tiêu tăng trưởng       |
+| `LEVERAGE` | Đòn bẩy    | Tỷ lệ nợ/vốn               |
+| `CASH_FLOW`| Dòng tiền  | OCF, FCF...                 |
+| `CUSTOM`   | Tùy chỉnh  | Công thức tự định nghĩa     |
 
 ## 8. Validation Rules
 

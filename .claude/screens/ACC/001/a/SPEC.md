@@ -94,15 +94,84 @@ interface CashFlowRequest {
 
 ## 7. Result DTO — `CashFlowResponse`
 
+### Shared Types
+
 ```typescript
+type MovementType = 'INFLOW' | 'OUTFLOW';
+
+type MovementStatus = 'COMPLETED' | 'PENDING' | 'BREACH' | 'FAILED';
+
+type FlowCategory = 'OPERATING' | 'INVESTING' | 'FINANCING';
+
+interface MonetaryAmount {
+    value: number;     // Giá trị tiền
+    currency: string;  // 'VND'
+    unit: string;      // 'ty' (tỷ đồng)
+}
+
+interface ReportingPeriod {
+    year: number;      // e.g. 2026
+    quarter: number;   // e.g. 3
+    dateFrom: string;  // ISO date, e.g. '2026-07-01'
+    dateTo: string;    // ISO date, e.g. '2026-09-30'
+}
+
+interface CategoryBreakdown {
+    category: FlowCategory;
+    totalInflow: MonetaryAmount;
+    totalOutflow: MonetaryAmount;
+    netFlow: MonetaryAmount;
+}
+```
+
+### Core DTOs
+
+```typescript
+// CashMovement — individual transaction line
+interface CashMovement {
+    id: string;                    // UUID
+    date: string;                  // ISO date
+    type: MovementType;            // INFLOW | OUTFLOW
+    category: FlowCategory;       // OPERATING | INVESTING | FINANCING
+    amount: MonetaryAmount;       // > 0
+    netAmount: MonetaryAmount;    // computed
+    status: MovementStatus;       // COMPLETED | PENDING | BREACH | FAILED
+    cumulative: MonetaryAmount;    // running total
+    isBreachDate: boolean;        // computed
+    reference: string;            // optional
+    description: string;         // optional
+}
+
+// CashFlowStatement — aggregate root for one period
+interface CashFlowStatement {
+    id: string;                   // UUID, auto-generated
+    accountId: string;           // required
+    period: ReportingPeriod;
+    totalInflow: MonetaryAmount; // computed
+    totalOutflow: MonetaryAmount; // computed
+    netFlow: MonetaryAmount;     // computed
+    safetyThreshold: MonetaryAmount; // constant 120 tỷ
+    breachDate: string | null;   // nullable
+    statements: CashMovement[];   // 1:n aggregation
+}
+
+// CategoryBreakdownVM — per §14 (ALGO Outputs)
+interface CategoryBreakdownVM {
+    category: FlowCategory;
+    totalInflow: MonetaryAmount;
+    totalOutflow: MonetaryAmount;
+    netFlow: MonetaryAmount;
+}
+
+// Main response
 interface CashFlowResponse {
     accountId: string;
     period: ReportingPeriod;
-    totalInflow: MonetaryAmount;      // sum of INFLOW
-    totalOutflow: MonetaryAmount;     // sum of OUTFLOW
-    netFlow: MonetaryAmount;          // inflow - outflow
-    safetyThreshold: MonetaryAmount;  // 120 tỷ
-    breachDate: string | null;        // 2026-08-25 from LOCKED_V2
+    totalInflow: MonetaryAmount;       // sum of INFLOW
+    totalOutflow: MonetaryAmount;      // sum of OUTFLOW
+    netFlow: MonetaryAmount;           // inflow - outflow
+    safetyThreshold: MonetaryAmount;   // 120 tỷ
+    breachDate: string | null;         // 2026-08-25 from LOCKED_V2
     statements: CashFlowStatement[];
     categoryBreakdown: CategoryBreakdown[];
     pagination: {

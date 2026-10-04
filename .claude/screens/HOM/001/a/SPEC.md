@@ -238,7 +238,111 @@ DTO → Use Case → State → Interaction.
 | Vòng quay tiền      | CFO-001 — Vòng quay tiền          |
 | Dòng bảo đảm vay    | CFO-002 — Covenant                |
 
-## 7. Empty / loading / error
+## 7. API / DTO
+
+> DTOs defined in §4. Summary of TypeScript interfaces for FE integration:
+
+```typescript
+// === Screen Root VM ===
+interface HomeDecisionCenterVM {
+  company: CompanyVM;
+  currentPeriod: ReportingPeriodVM;
+  certification: CertificationVM;
+  cashPosition: CashPositionVM;
+  cashShortfall: CashShortfallVM | null;
+  kpis: FinancialKPIStripVM[];
+  quarterlyMetrics: QuarterlyMetricVM[];
+  cashTrend: CashTrendVM;
+  alerts: DecisionAlertVM[];
+  shortcuts: NavigationShortcutVM[];
+}
+
+// === Sub-DTOs ===
+interface CompanyVM {
+  name: string;
+  displayName: string;
+  industry: string;
+}
+
+interface ReportingPeriodVM {
+  label: string;
+  fiscalQuarter: number;
+  fiscalYear: number;
+  startDate: Date;
+  endDate: Date;
+  isForecast: boolean;
+}
+
+interface CertificationVM {
+  status: 'certified' | 'stamped' | 'not_certified';
+  certDate?: Date;
+  label: string;
+}
+
+interface CashPositionVM {
+  liquidityAmount: number;   // Billion VND
+  safetyThreshold: number;   // Billion VND
+  isSafe: boolean;
+}
+
+interface CashShortfallVM {
+  shortfallAmount: number;   // Billion VND
+  breachDate: Date;
+  scenario: string;         // "Đã khóa v2"
+  cfLocked: boolean;
+}
+
+interface FinancialKPIStripVM {
+  id: string;
+  label: string;
+  value: string;
+  detail: string;
+  trend: number[];          // sparkline data
+  status: 'ok' | 'warn' | 'danger' | 'neutral';
+  tooltip: string;
+  domainField: string;
+}
+
+interface QuarterlyMetricVM {
+  period: string;           // "2025-Q4"
+  roePercentage: number;
+  dsoDays: number;
+  cccDays: number;
+  cashAmount: number;
+  isCurrent: boolean;
+}
+
+interface CashTrendVM {
+  portfolio: CashTrendPoint[];
+  benchmark: CashTrendPoint[];
+}
+
+interface CashTrendPoint {
+  period: string;           // "Q4'25"
+  value: number;            // Billion
+}
+
+interface DecisionAlertVM {
+  id: string;
+  severity: 'critical' | 'warn' | 'info';
+  title: string;
+  detail: string;
+  targetScreen: string;
+  feedSource?: string;
+  actionLabel: string;
+}
+
+interface NavigationShortcutVM {
+  id: string;
+  label: string;
+  icon: string;
+  targetScreen: string;
+}
+```
+
+---
+
+## 8. Empty / loading / error
 
 | State       | UX                                                                                                   |
 |-------------|------------------------------------------------------------------------------------------------------|
@@ -247,7 +351,7 @@ DTO → Use Case → State → Interaction.
 | **Error**   | StatusMessage `#alert` với error dialog nếu data fetch thất bại. Không banner full-width cắt toolbar |
 | **Invalid** | Nếu period chưa certified: overlay thông báo "Dữ liệu chưa chứng thực" + liên kết tới GOV-001        |
 
-## 8. Acceptance criteria (Given / When / Then)
+## 9. Acceptance criteria (Given / When / Then)
 
 ### AC-1: Primary CTA
 

@@ -52,7 +52,65 @@
 
 N/A.
 
-## 7. Hành động
+## 7. API / DTO
+
+### 7.1 Query DTO
+
+```typescript
+// GET /settings/cf/scenarios
+interface ScenarioQuery {
+    organizationId?: string;
+}
+```
+
+### 7.2 Result DTO
+
+```typescript
+// ForecastScenarioDTO — one forecast scenario configuration
+interface ForecastScenarioDTO {
+    scenarioId: string;               // UUID
+    tenKichBan: string;              // Tên kịch bản
+    heSoGiamDoanhThu: number;        // 0–100 %, revenue decline factor
+    soNgayTreThu: number;            // extra days of AR collection delay
+    bienDongLaiSuat: number;         // interest rate change %
+    nguongTienMatAnToan: Money;     // safety threshold for alert
+    macDinh: boolean;               // only one per DN can be true
+    createdAt: string;              // ISO datetime
+    updatedAt: string;              // ISO datetime
+}
+
+// ScenarioListDTO
+interface ScenarioListDTO {
+    scenarios: ForecastScenarioDTO[];
+    defaultScenarioId: string | null;
+}
+```
+
+### 7.3 Command DTO
+
+```typescript
+// PUT /settings/cf/scenarios — full list replace
+interface UpdateScenariosCommand {
+    scenarios: ForecastScenarioDTO[];
+}
+
+// POST /settings/cf/scenarios
+interface CreateScenarioCommand {
+    tenKichBan: string;
+    heSoGiamDoanhThu?: number;    // default 0
+    soNgayTreThu?: number;        // default 0
+    bienDongLaiSuat?: number;     // default 0
+    nguongTienMatAnToan: Money;
+    macDinh?: boolean;            // default false
+}
+
+// DELETE /settings/cf/scenarios/{id}
+interface DeleteScenarioCommand {
+    scenarioId: string;
+}
+```
+
+### 7.4 Actions
 
 | Nút               | Kết quả      | Quyền    |
 |-------------------|--------------|----------|

@@ -240,7 +240,52 @@ Mỗi InputComponent trỏ tới một data feed (CFN-001 / CFN-002):
 
 ---
 
-## 7. Empty / loading / error
+## 7. API / DTO
+
+> DTOs defined in §4.1. Summary of TypeScript interfaces for FE integration:
+
+```typescript
+// === Request DTO ===
+interface ExplainKPIRequest {
+  kpiCode: string          // e.g., "ROE"
+  periodId: string         // e.g., "Q2/2026"
+  scenario: 'Actual' | 'Budget' | 'Forecast'
+}
+
+// === Response DTO ===
+interface ExplainDTO {
+  kpiCode: string         // e.g., "ROE"
+  formulaRef: string       // e.g., "ROE" — reference to Formula Catalog
+  value: number            // e.g., 18.5
+  unit: string            // e.g., "%"
+  certificationId: string  // e.g., "#CERT-2026-Q2-001"
+  inputs: InputComponent[]
+  lineageSteps: LineageStep[]
+  asOf: string             // ISO 8601 date
+  paramHash: string        // ETag for caching
+}
+
+interface InputComponent {
+  componentName: string   // e.g., "LNST"
+  value: number           // e.g., 15200000000 (raw, not formatted)
+  source: string           // e.g., "CFN-002"
+  period: string           // e.g., "Q2/2026"
+  formula: string          // e.g., "LNST = Doanh thu × Biên lợi nhuận"
+}
+
+interface LineageStep {
+  step: number            // 1, 2, 3
+  description: string    // e.g., "LNST = Doanh thu × Biên lợi nhuận"
+  formula: string         // e.g., "LNST = Revenue × NPM"
+  result: number          // e.g., 15200000000
+}
+```
+
+Full KPI formula reference: see §4.2. Full data source mapping: see §4.3.
+
+---
+
+## 8. Empty / loading / error
 
 | State       | UX                                                                               |
 |-------------|----------------------------------------------------------------------------------|
@@ -250,7 +295,7 @@ Mỗi InputComponent trỏ tới một data feed (CFN-001 / CFN-002):
 
 ---
 
-## 8. Acceptance criteria (Given / When / Then)
+## 9. Acceptance criteria (Given / When / Then)
 
 ### AC-1: Panel opens from KPI click
 

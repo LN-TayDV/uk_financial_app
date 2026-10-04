@@ -68,7 +68,92 @@ mở**.
 | series_id       | `cf.forecast.committed_out` (sau publish) |
 | TC-01…05        | N/A trên DATA; CF-02 sau feed             |
 
-## 7. Hành động
+## 7. API / DTO
+
+| Method | Resource                          | DTO                                      |
+|--------|-----------------------------------|------------------------------------------|
+| GET    | `/data/drivers/loans`             | → `LoanDriverDTO[]`                      |
+| GET    | `/data/drivers/recurring`         | → `RecurringDriverDTO[]`                 |
+| POST   | `/data/drivers/import`            | `ImportDriverCommand`                    |
+| PUT    | `/data/drivers/loans`             | `UpdateLoanCommand`                      |
+| PUT    | `/data/drivers/recurring`         | `UpdateRecurringCommand`                 |
+| POST   | `/data/drivers/publish-draft`     | `PublishDraftCommand`                    |
+| GET    | `/data/drivers/preview-13w?asOf=` | → `Preview13WDTO`                        |
+
+### 7.1 Request DTO
+
+```typescript
+interface DriverQuery {
+    type: 'LOAN' | 'RECURRING';
+}
+
+interface Preview13WQuery {
+    asOf: string;
+}
+
+interface ImportDriverCommand {
+    fileContent: string;
+    fileType: 'JSON' | 'EXCEL';
+}
+
+interface UpdateLoanCommand {
+    loanId: string;
+    status: 'Due' | 'Paid';
+}
+
+interface UpdateRecurringCommand {
+    name: string;
+    active: boolean;
+}
+
+interface PublishDraftCommand {
+    driverId?: string;
+}
+```
+
+### 7.2 Result DTO
+
+```typescript
+interface LoanDriverDTO {
+    loanId: string;
+    bankName: string;
+    dueDate: string;
+    principal: number;
+    interest: number;
+    status: 'Due' | 'Paid';
+}
+
+interface RecurringDriverDTO {
+    name: string;
+    amount: number;
+    dayOfMonth: number;
+    active: boolean;
+}
+
+interface Preview13WDTO {
+    weeks: { week: string; totalChiChan: number; tuVay: number; tuDinhKy: number }[];
+    totalChiChan: number;
+    tuVay: number;
+    tuDinhKy: number;
+}
+
+interface DriverSummaryDTO {
+    driverId: string;
+    type: 'LOAN' | 'RECURRING';
+    itemCount: number;
+    preview13w: Preview13WDTO;
+}
+```
+
+### 7.3 Enums
+
+| Enum          | Values                          |
+|---------------|---------------------------------|
+| `DriverType`  | `LOAN` (Lịch vay), `RECURRING` (Chi định kỳ) |
+| `LoanStatus`  | `Due`, `Paid`                   |
+| `CertificationStatus` | `DRAFT` (Nháp), `CERTIFIED` (Đã chốt) |
+
+## 8. Hành động
 
 | Nút                      | Kết quả            | Quyền    |
 |--------------------------|--------------------|----------|
@@ -78,7 +163,7 @@ mở**.
 | **Publish nháp drivers** | DATA-01 pack CF-02 | KTT      |
 | **Xem trên CF-02**       | Deep-link forecast | CFO      |
 
-## 8. Quy tắc & validation
+## 9. Quy tắc & validation
 
 1. `dueDate` quá khứ + `status=Due` → **warn** (không block publish).
 2. `dayOfMonth` ∈ [1, 28].

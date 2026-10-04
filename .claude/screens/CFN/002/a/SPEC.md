@@ -64,7 +64,95 @@ chính sớm**.
 | series_id             | `cfo.zscore`                     |
 | TC-01…05              | Có                               |
 
-## 7. Hành động
+## 7. API / DTO
+
+| Method | Resource                                    | DTO                              |
+|--------|---------------------------------------------|----------------------------------|
+| GET    | `/analytics/matrix?metrics=ZScore,X1,...`   | `ZScoreQuery` → `ZScoreMatrixDTO` |
+| GET    | `/explain?kpiCode=ZScore&periodId=`         | `ExplainQuery` → `ExplainDTO`     |
+| GET    | `/analytics/covenant/headroom?periodId=`    | `HeadroomQuery` → `CovenantHeadroomDTO` |
+
+### 7.1 Request DTO
+
+```typescript
+interface ZScoreQuery {
+    metrics: string[];
+    grain: 'Q' | 'M' | 'Y';
+    from: string;
+    to: string;
+    weightingScheme: 'ALTMAN_ORIGINAL' | 'ALTMAN_VN_PRIVATE';
+}
+
+interface ExplainQuery {
+    kpiCode: string;
+    periodId: string;
+}
+
+interface HeadroomQuery {
+    periodId: string;
+    organizationId?: string;
+}
+```
+
+### 7.2 Result DTO
+
+```typescript
+interface ZScoreMatrixDTO {
+    periods: string[];
+    rows: ZScoreRowDTO[];
+    zones: VungRuiRo[][];
+}
+
+interface ZScoreRowDTO {
+    metric: string;
+    label: string;
+    values: (number | null)[];
+    unit: 'Diem' | 'Lan';
+    certBadge: boolean[];
+}
+
+interface CovenantHeadroomDTO {
+    covenantId: string;
+    tenNganHangVay: string;
+    metricName: string;
+    actual: number | null;
+    threshold: number;
+    headroomPct: number | null;
+    status: 'OK' | 'WARNING' | 'BREACH';
+}
+
+interface ExplainDTO {
+    kpiCode: string;
+    formula: string;
+    lineage: string[];
+    tooltipText: string;
+}
+```
+
+### 7.3 Command DTO
+
+```typescript
+interface RunZScoreAnalysisCommand {
+    from: string;
+    to: string;
+    grain: 'Q' | 'M' | 'Y';
+    weightingScheme: 'ALTMAN_ORIGINAL' | 'ALTMAN_VN_PRIVATE';
+}
+
+interface SelectGaugePeriodCommand {
+    periodId: string;
+}
+```
+
+### 7.4 Enums
+
+| Enum             | Values                                                                 |
+|------------------|------------------------------------------------------------------------|
+| `VungRuiRo`     | `SAFE` (An toàn, Z>2.99), `GREY` (Cảnh báo, 1.81≤Z≤2.99), `DISTRESS` (Nguy hiểm, Z<1.81) |
+| `BoTrongSo`      | `ALTMAN_ORIGINAL` [1.2,1.4,3.3,0.6,1.0], `ALTMAN_VN_PRIVATE` [0.717,0.847,3.107,0.420,0.998] |
+| `CovenantStatus` | `OK` (Tốt), `WARNING` (Cảnh báo), `BREACH` (Vi phạm)                |
+
+## 8. Hành động
 
 | Nút            | Kết quả           | Quyền   |
 |----------------|-------------------|---------|

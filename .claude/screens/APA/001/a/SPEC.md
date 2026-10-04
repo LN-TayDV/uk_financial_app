@@ -78,7 +78,130 @@ ro tín dụng KH**.
 | series_id             | `apar.dso` · snapshot `ar.aging_snapshot` |
 | TC-01…05              | Có trên DSO bảng                          |
 
-## 7. Hành động
+## 7. API / DTO
+
+### 7.1 Query Parameters
+
+```
+GET /apar/ar/aging?asOf=YYYY-MM-DD&bucket=CURRENT|PD1_30|PD31_60|PD61_90|PD90P
+GET /analytics/series?series_id=apar.dso&from=YYYY-MM&to=YYYY-MM
+GET /analytics/matrix?metrics=DSO&grain=M&from=YYYY-MM&to=YYYY-MM&companyId=
+```
+
+### 7.2 Request DTO
+
+```typescript
+interface ARAgingQuery {
+    asOf: string;       // YYYY-MM-DD snapshot date
+    bucket?: AgingBucket; // optional filter
+    companyId?: string;
+}
+
+type AgingBucket = 'CURRENT' | 'PD1_30' | 'PD31_60' | 'PD61_90' | 'PD90P';
+
+type CreditLimitStatus = 'WITHIN_LIMIT' | 'NEAR_LIMIT' | 'OVER_LIMIT' | 'UNKNOWN';
+// WITHIN_LIMIT: utilization < 80%
+// NEAR_LIMIT:    80% <= utilization < 100%
+// OVER_LIMIT:    utilization >= 100%
+// UNKNOWN:       creditLimit = null or no source
+
+type DataFreshness = 'FRESH' | 'WARNING' | 'STALE' | 'FAILED' | 'NO_DATA';
+// FRESH:  snapshot <= 1 business day
+// WARNING: snapshot > 1 business day
+// STALE:  snapshot > 2 business days
+// FAILED:  generation error
+// NO_DATA: no snapshot exists
+```
+
+### 7.3 Result DTO
+
+```typescript
+// AROpenItem — GRAIN entity; one row per open invoice
+interface AROpenItem {
+    customerId: string;                    // UUID
+    customerName: string;                  // max 200 chars
+    invoiceId: string;
+    invoiceNumber: string;
+    issueDate: string;                    // ISO date
+    dueDate: string;                      // ISO date
+    asOfDate: string;                     // ISO date
+    originalAmount: Money;                // >= 0, VND
+    openAmount: Money;                    // >= 0, VND
+    daysPastDue: number;                  // can be negative
+    agingBucket: AgingBucket;
+    creditLimit: Money | null;            // nullable
+    creditLimitUtilizationPct: number | null; // 0–infinity
+    creditLimitStatus: CreditLimitStatus;
+    snapshotAt: string;                   // ISO datetime
+    dataFreshness: DataFreshness;
+}
+
+// ARBuckets — 5-bucket summary
+interface ARBuckets {
+    current: Money;   // >= 0
+    pd1_30: Money;    // >= 0
+    pd31_60: Money;   // >= 0
+    pd61_90: Money;   // >= 0
+    pd90p: Money;     // >= 0
+}
+
+// AccountsReceivable — aggregate summary
+interface AccountsReceivable {
+    companyId: string;
+    asOfDate: string;               // ISO date
+    generatedAt: string;           // ISO datetime
+    dataFreshness: DataFreshness;
+    totalReceivables: Money;        // >= 0, VND
+    overdueReceivables: Money;      // >= 0, VND
+    overdueRate: number;            // 0–100 %
+    dsoDays: number;                // >= 0
+    dsoYoY: number | null;
+    cccDays: number;                // >= 0
+    buckets: ARBuckets;
+}
+
+// DSO — Value Object
+interface DSO {
+    dsoDays: number;
+    beginningAR: Money;
+    endingAR: Money;
+    averageAR: Money;
+    netCreditSales: Money;
+    daysInPeriod: number;  // 28–31
+}
+
+// DSOSeries — time-series DSO
+interface DSOSeries {
+    period: string;          // YYYY-MM
+    periodStart: string;
+    periodEnd: string;
+    daysInPeriod: number;
+    beginningAR: Money;
+    endingAR: Money;
+    averageAR: Money;
+    netCreditSales: Money;
+    dsoDays: number;
+    deltaVsPreviousMonth: number | null;
+    deltaVsSameMonthLastYear: number | null;
+    certStatus: 'UNVERIFIED' | 'VERIFIED' | 'PARTIALLY_VERIFIED' | 'REJECTED' | 'TBD';
+}
+
+// ARAgingResponse
+interface ARAgingResponse {
+    rows: AROpenItem[];
+    buckets: ARBuckets;
+    summary: {
+        totalReceivables: Money;
+        overdueReceivables: Money;
+        overdueRate: number;
+        dsoDays: number;
+        cccDays: number;
+        dataFreshness: DataFreshness;
+    };
+}
+```
+
+## 8. Actions
 
 | Nút                  | Kết quả              | Quyền    |
 |----------------------|----------------------|----------|
@@ -89,7 +212,7 @@ ro tín dụng KH**.
 | **? DSO**            | UI-EXPLAIN `#17`     | Xem      |
 | **→ CF-02**          | Feed thu (deep-link) | CFO      |
 
-## 8. Quy tắc & validation
+## 9. Quy tắc & validation
 
 1. `dpd = asOf − HanThanhToan` (ngày dương lịch); map bucket theo §5.1.
 2. Σ 5 bucket = `TongPhaiThu` (±1₫).
@@ -98,7 +221,132 @@ ro tín dụng KH**.
 5. **Đã bỏ:** gửi nhắc nợ, ghi nhận thu KT.
 6. Cutoffs bucket **cố định MVP** (không cấu hình UI).
 
-## 9. API / dữ liệu
+## 9. API / DTO
+
+### 9.1 Query Parameters
+
+```
+GET /apar/ar/aging?asOf=YYYY-MM-DD&bucket=CURRENT|PD1_30|PD31_60|PD61_90|PD90P
+GET /analytics/series?series_id=apar.dso&from=YYYY-MM&to=YYYY-MM
+GET /analytics/matrix?metrics=DSO&grain=M&from=YYYY-MM&to=YYYY-MM&companyId=
+```
+
+### 9.2 Request DTO
+
+```typescript
+interface ARAgingQuery {
+    asOf: string;       // YYYY-MM-DD snapshot date
+    bucket?: AgingBucket; // optional filter
+    companyId?: string;
+}
+
+type AgingBucket = 'CURRENT' | 'PD1_30' | 'PD31_60' | 'PD61_90' | 'PD90P';
+
+type CreditLimitStatus = 'WITHIN_LIMIT' | 'NEAR_LIMIT' | 'OVER_LIMIT' | 'UNKNOWN';
+// WITHIN_LIMIT: utilization < 80%
+// NEAR_LIMIT:    80% <= utilization < 100%
+// OVER_LIMIT:    utilization >= 100%
+// UNKNOWN:       creditLimit = null or no source
+
+type DataFreshness = 'FRESH' | 'WARNING' | 'STALE' | 'FAILED' | 'NO_DATA';
+// FRESH:  snapshot <= 1 business day
+// WARNING: snapshot > 1 business day
+// STALE:  snapshot > 2 business days
+// FAILED:  generation error
+// NO_DATA: no snapshot exists
+```
+
+### 9.3 Result DTO
+
+```typescript
+// AROpenItem — GRAIN entity; one row per open invoice
+interface AROpenItem {
+    customerId: string;                    // UUID
+    customerName: string;                  // max 200 chars
+    invoiceId: string;
+    invoiceNumber: string;
+    issueDate: string;                    // ISO date
+    dueDate: string;                      // ISO date
+    asOfDate: string;                     // ISO date
+    originalAmount: Money;                // >= 0, VND
+    openAmount: Money;                    // >= 0, VND
+    daysPastDue: number;                  // can be negative
+    agingBucket: AgingBucket;
+    creditLimit: Money | null;            // nullable
+    creditLimitUtilizationPct: number | null; // 0–infinity
+    creditLimitStatus: CreditLimitStatus;
+    snapshotAt: string;                   // ISO datetime
+    dataFreshness: DataFreshness;
+}
+
+// ARBuckets — 5-bucket summary
+interface ARBuckets {
+    current: Money;   // >= 0
+    pd1_30: Money;    // >= 0
+    pd31_60: Money;   // >= 0
+    pd61_90: Money;   // >= 0
+    pd90p: Money;     // >= 0
+}
+
+// AccountsReceivable — aggregate summary
+interface AccountsReceivable {
+    companyId: string;
+    asOfDate: string;               // ISO date
+    generatedAt: string;           // ISO datetime
+    dataFreshness: DataFreshness;
+    totalReceivables: Money;        // >= 0, VND
+    overdueReceivables: Money;      // >= 0, VND
+    overdueRate: number;            // 0–100 %
+    dsoDays: number;                // >= 0
+    dsoYoY: number | null;
+    cccDays: number;                // >= 0
+    buckets: ARBuckets;
+}
+
+// DSO — Value Object
+interface DSO {
+    dsoDays: number;
+    beginningAR: Money;
+    endingAR: Money;
+    averageAR: Money;
+    netCreditSales: Money;
+    daysInPeriod: number;   // 28–31
+}
+
+// DSOSeries — time-series DSO
+interface DSOSeries {
+    period: string;          // YYYY-MM
+    periodStart: string;
+    periodEnd: string;
+    daysInPeriod: number;
+    beginningAR: Money;
+    endingAR: Money;
+    averageAR: Money;
+    netCreditSales: Money;
+    dsoDays: number;
+    deltaVsPreviousMonth: number | null;
+    deltaVsSameMonthLastYear: number | null;
+    certStatus: 'UNVERIFIED' | 'VERIFIED' | 'PARTIALLY_VERIFIED' | 'REJECTED' | 'TBD';
+}
+
+// ARAgingResponse
+interface ARAgingResponse {
+    rows: AROpenItem[];
+    buckets: ARBuckets;
+    summary: {
+        totalReceivables: Money;
+        overdueReceivables: Money;
+        overdueRate: number;
+        dsoDays: number;
+        cccDays: number;
+        dataFreshness: DataFreshness;
+    };
+}
+```
+
+---
+
+## 10. API / dữ liệu (endpoint summary)
 
 | Method | Resource                                                                               |
 |--------|----------------------------------------------------------------------------------------|

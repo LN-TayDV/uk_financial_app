@@ -71,7 +71,92 @@ Xem số dư thực tế và biến động thu/chi theo thời gian — thanh k
 | series_id             | `cf.balance`, `cf.inout.weekly`  |
 | TC-01…05              | N/A snapshot liquidity           |
 
-## 7. Hành động
+## 7. API / DTO
+
+### 7.1 Query DTO
+
+```typescript
+// GET /cf/position?accountId=&from=&to=
+interface CashPositionQuery {
+    accountId?: string;   // optional filter
+    from: string;         // ISO date, e.g. '2026-07-01'
+    to: string;           // ISO date, e.g. '2026-09-30'
+    currency?: string;     // default 'VND'
+}
+
+// GET /cf/position/summary
+interface CashSummaryQuery {
+    accountId?: string;
+    currency?: string;
+}
+```
+
+### 7.2 Result DTO
+
+```typescript
+// CashPositionResponse — one row per bank account
+interface CashPositionResponse {
+    id: string;
+    accountId: string;
+    accountName: string;
+    availableBalance: Money;
+    pendingBalance: Money;
+    asOf: string;            // ISO datetime
+    source: string;          // 'MANUAL' | 'FEED' | 'IMPORT'
+}
+
+// CashSummaryDTO — liquidity ratios summary
+interface CashSummaryDTO {
+    totalAvailable: Money;
+    netCashFlow: Money;
+    quickRatio: number;
+    cashRatio: number;
+    asOf: string;           // ISO datetime
+}
+
+// BankTransactionDTO — individual transaction line
+interface BankTransactionDTO {
+    id: string;
+    transactionDate: string; // ISO date
+    description: string;
+    inflow: Money | null;    // positive for INFLOW
+    outflow: Money | null;   // positive for OUTFLOW
+    balanceAfter: Money;
+    source: string;         // 'MANUAL' | 'FEED' | 'IMPORT'
+    reconciliationStatus: 'RECONCILED' | 'PENDING' | 'UNRECONCILED';
+}
+
+// CashPositionListResponse
+interface CashPositionListResponse {
+    positions: CashPositionResponse[];
+    summary: CashSummaryDTO;
+    transactions: BankTransactionDTO[];
+    pagination?: {
+        current: number;
+        pageSize: number;
+        total: number;
+        totalPages: number;
+    };
+}
+```
+
+### 7.3 Command DTO
+
+```typescript
+// POST /cf/position/refresh
+interface RefreshCommand {
+    accountId: string;
+}
+
+// RefreshResult
+interface RefreshResult {
+    success: boolean;
+    updatedCount: number;
+    error?: string;
+}
+```
+
+### 7.4 Actions
 
 | Nút               | Kết quả             | Quyền    |
 |-------------------|---------------------|----------|

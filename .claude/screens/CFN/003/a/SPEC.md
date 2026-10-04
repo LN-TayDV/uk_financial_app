@@ -64,7 +64,100 @@ Tính NPV, IRR, thời gian hoàn vốn cho dự án đầu tư — lãi suất 
 | series_id             | N/A                     |
 | TC-01…05              | N/A                     |
 
-## 7. Hành động
+## 7. API / DTO
+
+| Method   | Resource                 | DTO                                       |
+|----------|--------------------------|-------------------------------------------|
+| POST     | `/cfo/projects/evaluate` | `EvaluateCommand` → `EvaluateResult`      |
+| GET/POST | `/cfo/projects`          | `ProjectQuery` → `ProjectDTO` / `ProjectCommand` |
+| GET      | `/settings/cfo/wacc`     | → `WACCDTO`                               |
+
+### 7.1 Request DTO
+
+```typescript
+interface ProjectQuery {
+    organizationId?: string;
+}
+
+interface EvaluateCommand {
+    initialInvestment: number;
+    discountRate: number;
+    cashFlows: number[];
+    projectName?: string;
+}
+
+interface CreateProjectCommand {
+    tenDuAn: string;
+    moTaDuAn?: string;
+    initialInvestment: number;
+    discountRate: number;
+    cashFlows: number[];
+}
+
+interface UpdateProjectCommand {
+    projectId: string;
+    tenDuAn?: string;
+    moTaDuAn?: string;
+    initialInvestment?: number;
+    discountRate?: number;
+    cashFlows?: number[];
+}
+
+interface DeleteProjectCommand {
+    projectId: string;
+}
+```
+
+### 7.2 Result DTO
+
+```typescript
+interface ProjectDTO {
+    projectId: string;
+    tenDuAn: string;
+    moTaDuAn: string | null;
+    initialInvestment: number;
+    discountRate: number;
+    cashFlows: CashFlowScheduleDTO[];
+    npv: number | null;
+    irr: number | null;
+    paybackPeriod: number | null;
+    conclusion: 'NEN_DAU_TU' | 'CAN_NHAC' | 'KHONG_NEN';
+    createdAt: string;
+    updatedAt: string;
+}
+
+interface CashFlowScheduleDTO {
+    year: number;
+    cashFlow: number;
+    discountFactor: number;
+    presentValue: number;
+    cumulative: number;
+}
+
+interface EvaluateResult {
+    npv: number;
+    irr: number | null;
+    paybackPeriod: number;
+    conclusion: 'NEN_DAU_TU' | 'CAN_NHAC' | 'KHONG_NEN';
+    cashFlowSchedule: CashFlowScheduleDTO[];
+}
+
+interface CompareResult {
+    projects: ProjectDTO[];
+    npvRank: number[];
+    irrRank: number[];
+    paybackRank: number[];
+}
+```
+
+### 7.3 Enums
+
+| Enum           | Values                                                                                   |
+|----------------|----------------------------------------------------------------------------------------|
+| `KetLuan`      | `NEN_DAU_TU` (Nên đầu tư), `CAN_NHAC` (Cân nhắc), `KHONG_NEN` (Không nên)            |
+| `ProjectStatus`| `DRAFT` (Nháp), `EVALUATED` (Đã đánh giá), `APPROVED` (Đã duyệt)                   |
+
+## 8. Hành động
 
 | Nút               | Kết quả              | Quyền |
 |-------------------|----------------------|-------|

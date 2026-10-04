@@ -52,7 +52,93 @@ Nhập ngưỡng covenant hợp đồng vay (ICR, Nợ/EBITDA, Current ratio) �
 
 N/A.
 
-## 7. Hành động
+## 7. API / DTO
+
+| Method  | Resource                                 | DTO                                        |
+|---------|------------------------------------------|-------------------------------------------|
+| GET     | `/settings/cfo/covenants`                | `CovenantQuery` → `CovenantListDTO`        |
+| PUT     | `/settings/cfo/covenants`                | `UpdateCovenantCommand` → `CovenantDTO`     |
+| POST    | `/settings/cfo/covenants`                | `CreateCovenantCommand` → `CovenantDTO`     |
+| DELETE  | `/settings/cfo/covenants/:id`            | `DeleteCovenantCommand`                     |
+| GET     | `/analytics/covenant/headroom?periodId=`  | `HeadroomQuery` → `HeadroomResultDTO`      |
+
+### 7.1 Request DTO
+
+```typescript
+interface CovenantQuery {
+    organizationId?: string;
+}
+
+interface HeadroomQuery {
+    periodId: string;
+    organizationId?: string;
+}
+
+interface CreateCovenantCommand {
+    tenNganHangVay: string;
+    icrToiThieu: number;
+    noTrenEbitdaToiDa: number;
+    heSoThanhToanToiThieu: number;
+    nguongCanhBao?: number;  // [%] default 90%
+}
+
+interface UpdateCovenantCommand {
+    covenantId: string;
+    tenNganHangVay?: string;
+    icrToiThieu?: number;
+    noTrenEbitdaToiDa?: number;
+    heSoThanhToanToiThieu?: number;
+    nguongCanhBao?: number;
+    active?: boolean;
+}
+
+interface DeleteCovenantCommand {
+    covenantId: string;
+}
+```
+
+### 7.2 Result DTO
+
+```typescript
+interface CovenantDTO {
+    covenantId: string;
+    tenNganHangVay: string;
+    icrToiThieu: number;
+    noTrenEbitdaToiDa: number;
+    heSoThanhToanToiThieu: number;
+    nguongCanhBao: number;
+    active: boolean;
+    createdAt: string;
+    updatedAt: string;
+}
+
+interface CovenantListDTO {
+    covenants: CovenantDTO[];
+}
+
+interface CovenantHeadroomDTO {
+    covenantId: string;
+    tenNganHangVay: string;
+    metricName: string;
+    actual: number | null;
+    threshold: number;
+    headroomPct: number | null;
+    status: 'OK' | 'WARNING' | 'BREACH';
+}
+
+interface HeadroomResultDTO {
+    periodId: string;
+    covenants: CovenantHeadroomDTO[];
+}
+```
+
+### 7.3 Enums
+
+| Enum             | Values                                   |
+|------------------|------------------------------------------|
+| `CovenantStatus` | `OK` (Tốt), `WARNING` (Cảnh báo), `BREACH` (Vi phạm) |
+
+## 8. Hành động
 
 | Nút               | Kết quả        | Quyền         |
 |-------------------|----------------|---------------|

@@ -115,7 +115,81 @@
 
 ---
 
-## 7. Hành động
+## 7. API / DTO
+
+### 7.1 Request DTO
+
+```typescript
+interface PartnerListQuery {
+    query?: string;            // search by name
+    partnerType?: PartnerType; // CUSTOMER | SUPPLIER
+    page?: number;
+    size?: number;             // default 20
+}
+
+type PartnerType = 'CUSTOMER' | 'SUPPLIER';
+
+interface CreatePartnerInput {
+    name: string;               // max 200, unique per companyId + partnerType
+    partnerType: PartnerType;
+    creditLimit: Money;        // > 0, VND
+    paymentDays?: number;      // default 30, range 1–365
+    earlyDiscountRate?: number; // default 0, range 0–100
+    warningPct?: number;       // default 80, range 50–100
+}
+
+interface UpdatePartnerInput {
+    name?: string;
+    creditLimit?: Money;
+    paymentDays?: number;
+    earlyDiscountRate?: number;
+    warningPct?: number;
+}
+```
+
+### 7.2 Result DTO
+
+```typescript
+// Partner — Entity
+interface PartnerDto {
+    id: string;                  // UUID, auto-generated
+    companyId: string;
+    name: string;               // max 200, unique per companyId+partnerType
+    partnerType: PartnerType;
+    creditLimit: Money;         // > 0, VND
+    paymentDays: number;        // default 30, range 1–365
+    earlyDiscountRate: number; // default 0, range 0–100
+    warningPct: number;        // default 80, range 50–100
+    createdAt: string;         // ISO datetime, auto
+    updatedAt: string;          // ISO datetime, auto
+}
+
+// PaginatedList<PartnerDto>
+interface PaginatedPartnerList {
+    items: PartnerDto[];
+    page: number;
+    size: number;
+    totalItems: number;
+    totalPages: number;
+}
+
+// AgingBucketDto — shared catalog (readonly)
+interface AgingBucketDto {
+    bucketId: string;   // CURRENT | PD1_30 | PD31_60 | PD61_90 | PD90P
+    label: string;     // User-facing label
+    minDays: number;    // inclusive
+    maxDays: number;    // -1 = no limit
+}
+
+// Canonical aging bucket set (shared with APA-001, APA-002):
+// CURRENT  — Trong hạn           (0, 0)
+// PD1_30   — Qua hạn 1-30 ngày   (1, 30)
+// PD31_60  — Qua hạn 31-60 ngày  (31, 60)
+// PD61_90  — Qua hạn 61-90 ngày  (61, 90)
+// PD90P    — Qua hạn trên 90 ngày (91, -1)
+```
+
+## 8. Actions
 
 | Nút | Location | Use Case | Behavior |
 |---|---|---|---|
@@ -129,7 +203,7 @@
 
 ---
 
-## 8. Quy tắc & Validation (per domain/design.md)
+## 9. Quy tắc & Validation (per domain/design.md)
 
 | BR | Rule | UI behavior |
 |---|---|---|
@@ -141,7 +215,83 @@
 
 ---
 
-## 9. API / dữ liệu
+## 9. API / DTO
+
+### 9.1 Request DTO
+
+```typescript
+interface PartnerListQuery {
+    query?: string;            // search by name
+    partnerType?: PartnerType; // CUSTOMER | SUPPLIER
+    page?: number;
+    size?: number;             // default 20
+}
+
+type PartnerType = 'CUSTOMER' | 'SUPPLIER';
+
+interface CreatePartnerInput {
+    name: string;               // max 200, unique per companyId + partnerType
+    partnerType: PartnerType;
+    creditLimit: Money;        // > 0, VND
+    paymentDays?: number;      // default 30, range 1–365
+    earlyDiscountRate?: number; // default 0, range 0–100
+    warningPct?: number;       // default 80, range 50–100
+}
+
+interface UpdatePartnerInput {
+    name?: string;
+    creditLimit?: Money;
+    paymentDays?: number;
+    earlyDiscountRate?: number;
+    warningPct?: number;
+}
+```
+
+### 9.2 Result DTO
+
+```typescript
+// Partner — Entity
+interface PartnerDto {
+    id: string;                  // UUID, auto-generated
+    companyId: string;
+    name: string;               // max 200, unique per companyId+partnerType
+    partnerType: PartnerType;
+    creditLimit: Money;         // > 0, VND
+    paymentDays: number;        // default 30, range 1–365
+    earlyDiscountRate: number;  // default 0, range 0–100
+    warningPct: number;        // default 80, range 50–100
+    createdAt: string;         // ISO datetime, auto
+    updatedAt: string;          // ISO datetime, auto
+}
+
+// PaginatedList<PartnerDto>
+interface PaginatedPartnerList {
+    items: PartnerDto[];
+    page: number;
+    size: number;
+    totalItems: number;
+    totalPages: number;
+}
+
+// AgingBucketDto — shared catalog (readonly)
+interface AgingBucketDto {
+    bucketId: string;   // CURRENT | PD1_30 | PD31_60 | PD61_90 | PD90P
+    label: string;     // User-facing label
+    minDays: number;    // inclusive
+    maxDays: number;    // -1 = no limit
+}
+
+// Canonical aging bucket set (shared with APA-001, APA-002):
+// CURRENT  — Trong hạn           (0, 0)
+// PD1_30   — Qua hạn 1-30 ngày   (1, 30)
+// PD31_60  — Qua hạn 31-60 ngày  (31, 60)
+// PD61_90  — Qua hạn 61-90 ngày  (61, 90)
+// PD90P    — Qua hạn trên 90 ngày (91, -1)
+```
+
+---
+
+## 10. API / dữ liệu (endpoint summary)
 
 ```
 GET    /api/v1/partners?query=&partnerType=&page=&size=   → PaginatedList<PartnerDto>

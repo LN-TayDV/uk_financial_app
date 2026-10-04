@@ -1,18 +1,30 @@
 ---
 name: step-4
 description: >-
-  Review/Audit skill — audit §36A, §36B, §36D trên SPEC.md cho toàn bộ 68 màn hình.
-  Mặc định READ-ONLY. Chỉ sửa khi user yêu cầu.
-version: 1.0
+  Review/Audit skill — audit §36A, §36B, §36D, §7, §9 trên SPEC.md cho toàn bộ 68 màn hình.
+  DOMAIN TRACEABILITY là trọng tâm. Mặc định READ-ONLY.
+version: 2.0
 ---
 
 # /step-4 — Review All 68 Screens
+
+> **Domain trace là P0. Không trace được = không pass.**
+
+## MỤC TIÊU
+
+Audit toàn bộ 68 SPEC.md:
+- §36A: Mỗi screen item trace được về domain artifact (ALGO/DTO/UC)
+- §36B: Canonical standard compliance
+- §36D: I18N compliance
+- §7: DTO definitions từ domain
+- §9: State machine
 
 ## ANTI-FABRICATION RULES (STRICT)
 
 ```
 ✅ PHẢI: grep thực sự trong file — không "tưởng có"
-✅ PHẢI: đọc file trước khi claim missing
+✅ PHẢI: đọc domain/design.md §10 trước khi audit §36A
+✅ PHẢI: mỗi KPI trace được về ALGO output
 ✅ PHẢI: mỗi finding có file:line + rule reference
 ✅ PHẢI: mỗi finding có P0/P1/P2 classification
 ❌ KHÔNG: "có lỗi" mà không chỉ file/dòng
@@ -23,27 +35,33 @@ version: 1.0
 ## PREREQUISITE
 
 ```
-✅ step-3 DONE (uk-design = DONE)
-✅ Tất cả 68 SPEC.md có 14 sections
+✅ step-2 DONE (domain/design.md + ALGO files + DTOs)
+✅ step-3 DONE (SPEC.md 14 sections)
+✅ Tất cả 68 SPEC.md có §36A table
 ```
 
 ## AUDIT CHECKLIST
 
-### §36A — Domain Traceability
+### §36A — Domain Traceability (PRIMARY — P0 if fail)
 
 ```
 [ ] §36A section present
-[ ] Table has ≥10 rows
-[ ] Columns: Screen Item | Type | Domain Source | DTO Field | Use Case | State(s)
-[ ] Every row has Domain Source filled
-[ ] Every row has DTO Field filled
+[ ] Table has >= 30 rows
+[ ] Columns: Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s)
+[ ] Mỗi KPI có Domain Meaning (trả lời được "cho biết gì?")
+[ ] Mỗi KPI trace được về ALGO output
+[ ] Mỗi chart trace được về ALGO output
+[ ] Mỗi table trace được về ALGO output
+[ ] Mỗi filter trace được về ALGO input (query params)
+[ ] Mỗi row có Domain Meaning đầy đủ
+[ ] Không có orphan UI (item nào không trace được -> P0)
 ```
 
 ### §36B — Canonical Standard
 
 ```
 [ ] §36B section present
-[ ] ≥13 checklist rows
+[ ] >= 13 checklist rows
 [ ] All rows have PASS/FAIL status
 [ ] Evidence for each FAIL
 ```
@@ -54,43 +72,47 @@ version: 1.0
 [ ] §13 I18N keys section present
 [ ] All keys use screen prefix (CTX-NNN_KEY)
 [ ] No hardcoded text in wireframe
+[ ] vi.json and en.json aligned
 ```
 
-### §7 — DTO Definitions
+### §7 — DTO Definitions (từ domain)
 
 ```
 [ ] TypeScript interface for every API endpoint
 [ ] Every field has type annotation
 [ ] Request DTO and Response DTO separated
+[ ] DTOs trace về domain/design.md §7
 ```
 
 ### §9 — State Machine
 
 ```
 [ ] State machine section present
-[ ] ≥3 states defined
+[ ] >= 3 states defined
 [ ] Transitions documented
+[ ] State: INITIAL / LOADING / LOADED / ERROR present
 ```
 
 ## FINDING CLASSIFICATION
 
 | Level | Meaning | Action |
 |---|---|---|
-| **P0** | Block — không thể code | STOP, báo user |
+| **P0** | Block — không thể code. Không trace được về domain. | STOP, báo user |
 | **P1** | Significant gap — cần fix trước code | Ghi nhận |
 | **P2** | Polish — có thể fix sau | Ghi nhận |
 
-## PIPELINE
+## AUDIT FLOW
 
 ```
 1. Đọc MATRIX.md — màn chưa done uk-review
 2. Với mỗi màn:
    a. Đọc SPEC.md
-   b. Chạy §36A checklist → FAIL → ghi P0/P1
-   c. Chạy §36B checklist → FAIL → ghi P0/P1
-   d. Chạy §36D checklist → FAIL → ghi P1/P2
-   e. Chạy §7 DTO checklist
-   f. Chạy §9 State Machine checklist
+   b. Đọc domain/design.md §10 ALGO Index
+   c. §36A: trace mỗi KPI/chart/table về ALGO -> FAIL = P0
+   d. §36B checklist -> FAIL = P1/P2
+   e. §36D checklist -> FAIL = P1/P2
+   f. §7 DTO checklist -> FAIL = P1
+   g. §9 State Machine checklist -> FAIL = P1
 3. Tạo .claude/step4_audit_report.md
 4. Nếu 0 P0: Update MATRIX uk-review = PASS
    Nếu có P0: Update MATRIX uk-review = FAIL
@@ -108,3 +130,12 @@ version: 1.0
 ✅ step4_audit_report.md tạo xong
 ✅ MATRIX.md uk-review = PASS hoặc FAIL (với P0 list)
 ```
+
+## SECOND PASS (bắt buộc)
+
+Sau checklist, chạy second pass — tìm >= 3 vấn đề ẩn:
+
+1. **Trace backward**: KPI → ALGO output → Domain Service method
+2. **Trace forward**: DTO field → UI element → State
+3. **Edge cases**: Empty state có domain meaning? Error state có operation meaning?
+4. **I18N**: Hardcoded text còn lại? Key mismatch vi/en?

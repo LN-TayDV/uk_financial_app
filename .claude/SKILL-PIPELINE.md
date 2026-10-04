@@ -1,7 +1,8 @@
-# SKILL PIPELINE — 9 Skills, 1 Order
+# SKILL PIPELINE — 5 Steps, Domain-First
 
 > **Date:** 2026-10-04
-> **Purpose:** Thứ tự chạy skill khi làm một màn hình mới hoặc sửa màn.
+> **Updated:** Domain là trọng tâm. Step-2 phải xong trước Step-3.
+> **Canonical Reference:** ACC-001 domain design (13KB, full DDD sections)
 
 ---
 
@@ -30,10 +31,10 @@
 └─────────────────────────────────────────────────────────────────────────────┘
 
 Step 1: uk-research     (research concept từ tài liệu gốc, 1 lần/project)
-Step 2: uk-domain      (bounded context, entity, DTO, 1 lần/BC mới)
-Step 3: uk-design      (SPEC.md 14 sections + wireframe, 1 lần/screen)
-Step 4: uk-review      (audit gate, check §36A/§36B/§36D, READ-ONLY)
-Step 5: uk-code        (domain layer + UI layer, sau review PASS)
+Step 2: uk-domain      (DDD 10-step: BC → Entity → VO → Aggregate → Event → Rule → ALGO → UC, 1 lần/screen)
+Step 3: uk-design      (SPEC.md 14 sections + wireframe từ domain artifacts, 1 lần/screen)
+Step 4: uk-review      (audit gate: §36A domain trace + §36B/§36D, READ-ONLY)
+Step 5: uk-code        (domain layer + UI layer từ domain artifacts, sau review PASS)
 ```
 
 **Command thần kỳ:**
@@ -50,48 +51,70 @@ Step 5: uk-code        (domain layer + UI layer, sau review PASS)
 
 **Skill:** `uk-doc` + `uk-damodaran`
 
+**NGUỒN DATA CHÍNH:** Damodaran Excel + VAS/Thông tư + industry standard
+
 **Khi nào:** Trước khi bắt đầu bất kỳ màn nào. Đã làm rồi → skip.
 
 **Làm gì:**
 - Thu thập tài liệu tài chính (Excel Damodaran, VAS/Thông tư, industry guide)
 - Extract domain knowledge từ Excel → catalog
+- Ghi rõ NEEDS_SOURCE cho concept chưa verify
 
 **Output:**
 - `archive/docs/excel/EXTRACTION_MATRIX.md`
 - `archive/docs/excel/CONCEPT_CATALOG.md`
 - `archive/docs/excel/DDD_DOMAIN_MAP.md`
-
-**Ai làm:** Analyst / AI hỗ trợ
+- `.claude/step1_output.md` (concept → source mapping)
 
 **Đã làm?** Kiểm tra `archive/docs/excel/` có đầy đủ chưa.
 
 ---
 
-## STEP 2 — DOMAIN DESIGN (1 lần / mỗi bounded context mới)
+## STEP 2 — DOMAIN DESIGN (1 lần / mỗi screen)
 
-**Skill:** `uk-business` + `investment-architecture`
+> **DDD là nền tảng. Mọi artifact đều trace được về domain model.**
 
-**Khi nào:** Khi gặp bounded context mới (chưa có domain/design.md).
+**Skill:** `uk-domain` (step-2 skill)
 
-**Làm gì:**
-- Xác định bounded context (ví dụ: "Portfolio Management")
-- Định nghĩa Entity, Value Object, Enum, Aggregate
-- Viết business rules (BR-*)
-- Định nghĩa Use Cases (UC-*)
-- Thiết kế Request/Result DTO
+**Khi nào:** Trước khi Step-3. Domain design phải xong trước screen design.
 
-**Input:** Tài liệu từ Step 1
+**Làm gì (DDD 10-Step Pipeline):**
+1. Classify Subdomain Type → Core / Generic / Supporting
+2. Choose Business Logic Pattern → Domain Model / Event-Sourced / Active Record / Transaction Script
+3. Choose Architecture → Ports & Adapters / CQRS / Layered
+4. Design Aggregates (Entity + VO + Enum) — keep SMALL, strongly-consistent only
+5. Define Domain Events — past tense, part of aggregate's public interface
+6. Define Business Rules + Invariants
+7. Define Domain Service + ALGO files — 1 ALGO per service method
+8. Define Use Cases — Actor + Verb + Object
+9. Define DTOs (Request + Result)
+10. Write domain/design.md hoàn chỉnh
+
+**Input (NGUỒN DATA từ Step-1):**
+- Damodaran Excel + fn-formula.md (formulas, metrics)
+- VAS/Thông tư (regulatory rules)
+- SPEC.md §5/§7 (screen data requirements)
+- ACC-001 canonical domain design (TEMPLATE)
 
 **Output:**
+- `domain/{CTX}/design.md` ← **CORE ARTIFACT** (full DDD 10 sections)
 - `domain/{CTX}/entity/design.md`
 - `domain/{CTX}/usecase/UC-*.md`
-- `domain/{CTX}/rule/BR-*.md`
+- `domain/{CTX}/service/ALGO-*.md` ← 1 per service method
 
-**Ai làm:** BA + AI
+**Canonical template:** `.claude/screens/ACC/001/a/domain/design.md`
 
-**Đã làm?** Kiểm tra `domain/{CTX}/entity/design.md` có tồn tại chưa.
+**NGUỒN:**
+- **NGUỒN DATA:** Step-1 (Damodaran Excel + fn-formula.md) → formulas, metric definitions
+- **FRAMEWORK THAM CHIẾU:** DDD reference (`archive/docs/ddd/`) → cách thiết kế domain
+- **TEMPLATE:** ACC-001 canonical → cấu trúc domain/design.md hoàn chỉnh
 
-**⚠️ QUAN TRỌNG:** Không skip bước này. Nếu domain chưa có → hỏi user hoặc tra cứu `investment-architecture` trước.
+**⚠️ QUAN TRỌNG:**
+- Đọc `DDD-DESIGN-FRAMEWORK.md` trước khi classify subdomain
+- Đọc ACC-001 trước khi viết bất kỳ domain/design.md nào
+- ALGO file bắt buộc: Input table + TypeScript Output interface + pseudocode + edge cases
+- domain/design.md phải có Service Algorithm Index table
+- Mỗi financial metric/formula phải trace được về Damodaran (Step-1)
 
 ---
 
@@ -300,10 +323,10 @@ Tôi đang làm gì?
 | Skill | Làm gì | Input | Output | Lệnh |
 |-------|---------|-------|--------|-------|
 | `uk-research` | Research concept từ tài liệu gốc | Excel, VAS, paper | CONCEPT_CATALOG, DOMAIN_MAP | `/step-1` |
-| `uk-domain` | Bounded context, entity, DTO | Research output, SPEC | entity/design.md, usecase/, DTO | `/step-2` |
-| `uk-design` | SPEC.md 14 sections + wireframe | Domain artifacts | SPEC.md, HTML mock | `/step-3` |
-| `uk-review` | Audit gate: §36A/§36B/§36D | SPEC.md, Code | PASS/FAIL report | `/step-4` |
-| `uk-code` | Domain layer + UI layer | SPEC PASS review | TypeScript entity, Vue component | `/step-5` |
+| `uk-domain` | DDD 10-step: BC→Entity→VO→Aggregate→Event→Rule→ALGO→UC→DTO | Research, SPEC, ACC-001 | design.md + ALGO + UC | `/step-2` |
+| `uk-design` | SPEC.md 14 sections + wireframe từ domain artifacts | Domain design, ALGO index | SPEC.md, §36A table | `/step-3` |
+| `uk-review` | Audit gate: §36A trace + §36B/§36D | SPEC, domain | PASS/FAIL report | `/step-4` |
+| `uk-code` | Domain layer + UI layer từ domain artifacts | SPEC PASS, ALGO | TypeScript entity, Vue component | `/step-5` |
 
 ---
 
@@ -330,13 +353,27 @@ uk-code                  ← Implementation
 > **ĐÂY LÀ BƯỚC DỄ BỊA NHẤT. MỌI AGENT TUYỆT ĐỐI KHÔNG TỰ PHÁT MINH.**
 
 ```
-1. MỌI công thức phải trích dẫn nguồn: file, sheet, cell
-2. MỌI entity/field phải trace được về SPEC.md §5
-3. MỌI DTO field phải trace được về SPEC.md §7
-4. KHÔNG BAO GIỜ: tự tạo công thức khi chưa đọc nguồn
-5. KHÔNG BAO GIỜ: thêm field không có trong spec
-6. KHÔNG BAO GIỜ: "theo kinh nghiệm", "thông thường"
-7. KHI không có source → viết "⚠️ NEEDS_SOURCE: [concept]"
+1. MỌI công thức phải trích dẫn nguồn: Damodaran file, sheet, cell
+2. MỌI financial metric phải trace được về Step-1 (Damodaran)
+3. MỌI entity/field phải trace được về SPEC.md §5
+4. MỌI DTO field phải trace được về SPEC.md §7
+5. MỌI domain design decision phải tham chiếu DDD framework (Step-2)
+6. KHÔNG BAO GIỜ: tự tạo công thức khi chưa đọc Damodaran
+7. KHÔNG BAO GIỜ: thêm field không có trong spec
+8. KHÔNG BAO GIỜ: "theo kinh nghiệm", "thông thường"
+9. KHI không có source → viết "⚠️ NEEDS_SOURCE: [concept]"
+```
+
+## LUỒNG NGUỒN THAM CHIẾU
+
+```
+Damodaran (NGUỒN DATA)
+  ↓
+Step-1: Research — extract formula, metric, concept
+  ↓
+Step-2: Domain Design — thiết kế domain theo DDD framework
+  ↓
+ACC-001 canonical (TEMPLATE)
 ```
 
 ---
@@ -357,11 +394,25 @@ uk-code                  ← Implementation
 
 | Skill | Done | Pending |
 |-------|------|---------|
-| uk-research | 0 | 68 |
-| uk-domain | 0 | 68 |
+| uk-research | ~68 | 0 |
+| uk-domain | entity/68 | domain/design/16 stubs + ALGO/65 missing |
 | uk-design | 15 | 53 |
 | uk-review | 0 | 68 |
 | uk-code | 0 | 68 (blocked) |
+
+## DOMAIN GAP (Step-2 remaining work)
+
+| Gap | Count | Status |
+|-----|-------|--------|
+| domain/design.md stubs (< 2KB) | 16 | Need full rewrite |
+| domain/service/ALGO-*.md | 0 exist | Need 65 screens × 1-5 ALGOs |
+| domain/usecase/UC-*.md | ~0 exist | Need 68 screens × 1-5 UCs |
+| domain/design.md §10 ALGO Index | 0 | Need 68 tables |
+
+**Step-2 deliverables từ ACC-001 canonical:**
+- `domain/design.md` — 10 DDD sections (BC, events, concepts, VOs, entities, rules, state, service, lineage, ALGO index + §6.1 traceability)
+- `domain/service/ALGO-*.md` — 1 per service method (Input + Output + Algorithm + Edge cases)
+- `domain/usecase/UC-*.md` — 1 per use case (Actor + Verb + Object)
 
 ---
 

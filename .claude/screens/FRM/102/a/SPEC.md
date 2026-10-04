@@ -52,24 +52,121 @@ Chạy thử công thức với giá trị biến — so sánh kỳ vọng PASS/
 
 N/A.
 
-## 7. Hành động
+## 7. API / DTO
+
+| Method   | Resource                  | DTO                                           |
+|----------|---------------------------|-----------------------------------------------|
+| POST     | `/formulas/{id}/test-run` | `ExecuteTestCommand` → `TestResultDTO`        |
+| GET      | `/formulas/test-cases`    | `TestSuiteQuery` → `TestSuiteDTO`             |
+| POST     | `/formulas/test-cases`    | `SaveTestCaseCommand` → `TestCaseDTO`         |
+| DELETE   | `/formulas/test-cases/:id`| `DeleteTestCaseCommand`                        |
+| POST     | `/formulas/test-cases/batch` | `BatchTestCommand` → `BatchTestResultDTO` |
+| GET      | `/formulas/test-history`  | `HistoryQuery` → `TestHistoryDTO[]`           |
+
+### 7.1 Request DTO
+
+```typescript
+interface TestSuiteQuery {
+    maCongThuc: string;
+}
+
+interface HistoryQuery {
+    maCongThuc?: string;
+}
+
+interface ExecuteTestCommand {
+    maCongThuc: string;
+    giaTriInput: Record<string, number>;
+    giaTriExpected?: number;
+    tolerance?: number;
+}
+
+interface SaveTestCaseCommand {
+    maCongThuc: string;
+    tenCase: string;
+    giaTriInput: Record<string, number>;
+    giaTriExpected: number;
+    tolerance: number;
+    tolerancePct?: number;
+}
+
+interface BatchTestCommand {
+    testSuiteId: string;
+}
+
+interface DeleteTestCaseCommand {
+    testCaseId: string;
+}
+```
+
+### 7.2 Result DTO
+
+```typescript
+interface TestCaseDTO {
+    testCaseId: string;
+    tenCase: string;
+    giaTriInput: Record<string, number>;
+    giaTriExpected: number;
+    tolerance: number;
+    tolerancePct?: number;
+    createdAt: string;
+}
+
+interface TestSuiteDTO {
+    testSuiteId: string;
+    maCongThuc: string;
+    testCases: TestCaseDTO[];
+}
+
+interface TestResultDTO {
+    testCaseId: string;
+    maCongThuc: string;
+    giaTriInput: Record<string, number>;
+    giaTriExpected: number;
+    actual: number;
+    tolerance: number;
+    result: 'PASS' | 'FAIL' | 'WARN' | 'INCONCLUSIVE';
+    diff: number;
+    diffPct: number;
+    error?: string;
+    executedAt: string;
+}
+
+interface BatchTestResultDTO {
+    testSuiteId: string;
+    totalCases: number;
+    passCount: number;
+    failCount: number;
+    warnCount: number;
+    results: TestResultDTO[];
+    executedAt: string;
+}
+
+interface TestHistoryDTO {
+    testCaseId: string;
+    maCongThuc: string;
+    result: 'PASS' | 'FAIL' | 'WARN' | 'INCONCLUSIVE';
+    executedAt: string;
+}
+```
+
+### 7.3 Enums
+
+| Enum        | Values                                                            |
+|-------------|-------------------------------------------------------------------|
+| `TestResult`| `PASS` (Đạt), `FAIL` (Không đạt), `WARN` (Cảnh báo), `INCONCLUSIVE` (Không xác định) |
+
+## 8. Hành động
 
 | Nút               | Kết quả            | Quyền         |
 |-------------------|--------------------|---------------|
 | **Chạy thử**      | Evaluate + log     | KTT, CFO, QTV |
 | **Lưu test case** | Persist regression | QTV           |
 
-## 8. Quy tắc & validation
+## 9. Quy tắc & validation
 
 1. PASS khi |thực tế − kỳ vọng| < epsilon.
 2. Log hiển thị từng bước NWC, OCF…
-
-## 9. API / dữ liệu
-
-| Method   | Resource                  |
-|----------|---------------------------|
-| POST     | `/formulas/{id}/test-run` |
-| GET/POST | `/formulas/test-cases`    |
 
 ## 10. Empty / Error / Stale
 
@@ -78,21 +175,21 @@ N/A.
 | Thiếu biến | *"Nhập đủ biến đầu vào."* |
 | FAIL       | Badge đỏ + diff số        |
 
-## 11. UAT tối thiểu
+## 12. UAT tối thiểu
 
 | ID               | Given         | When     | Then            |
 |------------------|---------------|----------|-----------------|
 | UAT-SETFORM02-01 | #4 OCF sample | Chạy thử | PASS + log bước |
 | UAT-SETFORM02-02 | Kỳ vọng sai   | Chạy     | FAIL hiển thị   |
 
-## 12. Cần bổ sung? (review)
+## 13. Cần bổ sung? (review)
 
 | # | Thiếu                                         | Mức | Đề xuất                                  |
 |---|-----------------------------------------------|:---:|------------------------------------------|
 | 1 | **Portfolio: MERGE → FORM-01** panel Tính thử | P1  | Suite CI có thể giữ backend; UI demo gộp |
 | 2 | Suite test CI                                 | P1  | BE pipeline                              |
 
-## 13. Liên kết
+## 14. Liên kết
 
 - Parent: [06-phan-he-cong-thuc.md](../../06-phan-he-cong-thuc.md)
 - FORM-02: [MAIN-FORM-02.md](../MAIN-FORM-02/)

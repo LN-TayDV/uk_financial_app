@@ -68,7 +68,92 @@ hoặc chốt số**.
 | series_id             | N/A                                              |
 | TC-01…05              | Có trên tab Lịch sử — lỗ kỳ                      |
 
-## 7. Hành động
+## 7. API / DTO
+
+| Method | Resource                                   | DTO                              |
+|--------|---------------------------------------------|----------------------------------|
+| GET    | `/data/readiness/matrix?periodId=`         | → `ReadinessMatrixDTO`           |
+| GET    | `/data/readiness/history?from=&to=&grain=` | → `ReadinessHistoryDTO[]`        |
+| POST   | `/data/readiness/refresh`                   | `RefreshCommand`                 |
+| POST   | `/data/publish-draft?periodId=`            | `PublishDraftCommand` → `PublishResult` |
+
+### 7.1 Request DTO
+
+```typescript
+interface ReadinessMatrixQuery {
+    periodId: string;
+}
+
+interface ReadinessHistoryQuery {
+    from?: string;
+    to?: string;
+    grain?: 'Q' | 'M' | 'Y';
+}
+
+interface RefreshCommand {
+    periodId: string;
+}
+
+interface PublishDraftCommand {
+    periodId: string;
+}
+```
+
+### 7.2 Result DTO
+
+```typescript
+interface ReadinessMatrixDTO {
+    periodId: string;
+    packs: PackReadinessDTO[];
+    overallReadyPct: number;
+    certificationStatus: 'DRAFT' | 'CERTIFIED';
+    todoList: TodoItemDTO[];
+}
+
+interface PackReadinessDTO {
+    packId: string;
+    label: string;
+    sources: SourceReadinessDTO[];
+    overallStatus: 'READY' | 'WARNING' | 'MISSING' | 'ERROR';
+}
+
+interface SourceReadinessDTO {
+    sourceId: string;
+    status: 'OK' | 'STALE' | 'MISSING' | 'ERROR';
+    asOf?: string;
+    errorCount?: number;
+    deepLink?: string;
+}
+
+interface ReadinessHistoryDTO {
+    periodId: string;
+    bctc: boolean;
+    arAp: boolean;
+    nh: boolean;
+    pctReady: number;
+}
+
+interface TodoItemDTO {
+    action: string;
+    deepLink?: string;
+    priority: 'HIGH' | 'MEDIUM' | 'LOW';
+}
+
+interface PublishResult {
+    success: boolean;
+    certificationId?: string;
+}
+```
+
+### 7.3 Enums
+
+| Enum                 | Values                                        |
+|----------------------|-----------------------------------------------|
+| `CertificationStatus` | `DRAFT` (Nháp), `CERTIFIED` (Đã chốt)       |
+| `PackStatus`         | `READY` (Đủ), `WARNING` (Cảnh báo), `MISSING` (Thiếu), `ERROR` (Lỗi) |
+| `SourceStatus`       | `OK` (Tốt), `STALE` (Stale), `MISSING` (Thiếu), `ERROR` (Lỗi) |
+
+## 8. Hành động
 
 | Nút                   | Kết quả            | Quyền        |
 |-----------------------|--------------------|--------------|
@@ -79,7 +164,7 @@ hoặc chốt số**.
 | **Chốt số kỳ**        | → MAIN-GOV-01      | KTT (khi Đủ) |
 | **Tải bộ mẫu**        | Link mock/samples  | Tất cả       |
 
-## 8. Quy tắc & validation
+## 9. Quy tắc & validation
 
 1. Pack có ô bắt buộc Thiếu/Lỗi → Chốt disable + tooltip.
 2. Stale vẫn chốt được nhưng modal xác nhận.

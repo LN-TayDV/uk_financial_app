@@ -72,7 +72,83 @@ kế toán.
 | series_id             | N/A                                |
 | TC-01…05              | N/A                                |
 
-## 7. Hành động
+## 7. API / DTO
+
+| Method | Resource                            | DTO                                      |
+|--------|-------------------------------------|------------------------------------------|
+| GET    | `/data/bank/balances?asOf=`         | → `BankBalanceDTO[]`                     |
+| GET    | `/data/bank/transactions?from=&to=` | → `BankTransactionDTO[]`                 |
+| POST   | `/data/bank/import`                 | `ImportBankCommand` → `BankBalanceSummaryDTO` |
+| POST   | `/data/bank/sync`                   | `SyncCommand` → `BankBalanceDTO[]`        |
+| POST   | `/data/bank/publish-draft`          | `PublishDraftCommand`                     |
+
+### 7.1 Request DTO
+
+```typescript
+interface BankBalanceQuery {
+    asOf: string;
+    currency?: 'VND' | 'USD';
+}
+
+interface TransactionQuery {
+    accountId?: string;
+    from: string;
+    to: string;
+}
+
+interface ImportBankCommand {
+    fileContent: string;
+    fileType: 'CSV' | 'JSON';
+}
+
+interface SyncCommand {
+    accountIds: string[];
+}
+
+interface PublishDraftCommand {
+    accountIds: string[];
+}
+```
+
+### 7.2 Result DTO
+
+```typescript
+interface BankBalanceDTO {
+    accountId: string;
+    tenNganHang: string;
+    soTaiKhoan: string;
+    soDu: number;
+    asOf: string;
+    totalAvailable: number;
+    nguonSo: 'IMPORT' | 'FEED';
+}
+
+interface BankTransactionDTO {
+    accountId: string;
+    txnDate: string;
+    noiDung: string;
+    soTienThu: number;
+    soTienChi: number;
+    soDuSauGD: number;
+}
+
+interface BankBalanceSummaryDTO {
+    totalAvailable: number;
+    lechBctcNh: number;
+    accountCount: number;
+    asOf: string;
+}
+```
+
+### 7.3 Enums
+
+| Enum          | Values                               |
+|---------------|--------------------------------------|
+| `CurrencyCode`| `VND`, `USD`                         |
+| `ChannelStatus`| `ACTIVE`, `DISABLED`, `ERROR`       |
+| `SourceType`  | `IMPORT`, `FEED`                     |
+
+## 8. Hành động
 
 | Nút                 | Kết quả            | Quyền    |
 |---------------------|--------------------|----------|
@@ -82,7 +158,7 @@ kế toán.
 | **Mở SET-CF-01**    | Cấu hình TK        | KTT, QTV |
 | **Mở CF-01**        | Xem insight        | CFO, KTT |
 
-## 8. Quy tắc & validation
+## 9. Quy tắc & validation
 
 1. V-BANK-01: Σ TK = totalAvailable.
 2. Lệch `|TIEN_BCTC − Tổng NH|` > ngưỡng SET-DATA-03 → warn DATA-01 & CF.

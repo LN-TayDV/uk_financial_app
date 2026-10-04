@@ -53,46 +53,75 @@ Lưu grain/horizon mặc định, metric yêu thích và preset pack cho TS-01/T
 
 N/A.
 
-## 7. Hành động
+## 7. API / DTO
 
-| Nút                    | Kết quả       | Quyền    |
-|------------------------|---------------|----------|
-| **Lưu**                | Persist       | CFO, QTV |
-| **Hủy**                | Discard       |          |
-| **Khôi phục mặc định** | Reset factory | QTV      |
+### Request DTOs
+
+```typescript
+// PUT /settings/ts/views
+interface UpdateWorkspaceSettingsDTO {
+  defaultGrain?: 'M' | 'Q' | 'Y';
+  defaultHorizonBack?: {
+    value: number;             // e.g. 12
+    unit: 'Q' | 'M' | 'Y';   // e.g. 'Q' → 12Q
+  };
+  openMode?: 'RANGE' | 'YTD' | 'QTD' | 'MTD' | 'CAGR';
+  favoriteMetricIds?: string[]; // KPI codes e.g. ['ROE', 'DSO']
+  presetPacks?: PresetPackVO[];
+}
+```
+
+### Result DTOs
+
+```typescript
+// GET /settings/ts/views
+interface UserWorkspaceSettingsDTO {
+  defaultGrain: 'M' | 'Q' | 'Y';       // Grain mặc định
+  defaultHorizonBack: {
+    value: number;
+    unit: 'Q' | 'M' | 'Y';
+  };
+  openMode: 'RANGE' | 'YTD' | 'QTD' | 'MTD' | 'CAGR';
+  favoriteMetricIds: string[];
+  presetPacks: PresetPackVO[];
+}
+
+interface PresetPackVO {
+  packId: string;              // Unique ID
+  packName: string;            // e.g. "Sinh lời", "Thanh khoản"
+  metricIds: string[];         // 1..8 KPI codes
+  isDefault: boolean;
+}
+```
+
+---
 
 ## 8. Quy tắc & validation
 
 1. Horizon không vượt SET-TS-02 max.
 2. Preset pack tên unique.
 
-## 9. API / dữ liệu
-
-| Method  | Resource             |
-|---------|----------------------|
-| GET/PUT | `/settings/ts/views` |
-
-## 10. Empty / Error / Stale
+## 9. Empty / Error / Stale
 
 | State    | Copy VN                      |
 |----------|------------------------------|
 | Chưa lưu | Dùng system default 8Q RANGE |
 
-## 11. UAT tối thiểu
+## 10. UAT tối thiểu
 
 | ID             | Given           | When     | Then         |
 |----------------|-----------------|----------|--------------|
 | UAT-SETTS01-01 | Lưu 12Q + ROE   | Mở TS-01 | Prefill đúng |
 | UAT-SETTS01-02 | Preset Sinh lời | TS-02    | Load đủ hàng |
 
-## 12. Cần bổ sung? (review)
+## 11. Cần bổ sung? (review)
 
 | # | Thiếu                             | Mức | Đề xuất     |
 |---|-----------------------------------|:---:|-------------|
 | 1 | UI editor preset (không JSON thô) | P1  | UX          |
 | 2 | **Form layout**                   | P0  | §4 invented |
 
-## 13. Liên kết
+## 12. Liên kết
 
 - Parent: [09-phan-he-phan-tich-da-ky.md](../../09-phan-he-phan-tich-da-ky.md)
 - TS-02: [MAIN-TS-02.md](../MAIN-TS-02/)

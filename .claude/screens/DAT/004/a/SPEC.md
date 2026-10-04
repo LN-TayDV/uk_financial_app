@@ -66,7 +66,90 @@ thu/chi thực**.
 | series_id             | N/A                       |
 | TC-01…05              | N/A                       |
 
-## 7. Hành động
+## 7. API / DTO
+
+| Method | Resource                       | DTO                                          |
+|--------|--------------------------------|----------------------------------------------|
+| GET    | `/data/arap?type=AR&asOf=`     | `ARAPQuery` → `OpenItemDTO[]`               |
+| GET    | `/data/arap?type=AP&asOf=`     | `ARAPQuery` → `OpenItemDTO[]`               |
+| GET    | `/data/arap/summary-by-bucket` | `SummaryQuery` → `ARAPSummaryDTO`            |
+| POST   | `/data/arap/import`            | `ImportARAPCommand` → `ARAPValidationErrorDTO[]` |
+| POST   | `/data/arap/publish-draft`      | `PublishDraftCommand`                        |
+| GET    | `/data/arap/validation-errors`  | → `ARAPValidationErrorDTO[]`                |
+
+### 7.1 Request DTO
+
+```typescript
+interface ARAPQuery {
+    type: 'AR' | 'AP';
+    asOf: string;
+}
+
+interface SummaryQuery {
+    type: 'AR' | 'AP';
+}
+
+interface ImportARAPCommand {
+    type: 'AR' | 'AP';
+    fileContent: string;
+    fileType: 'JSON' | 'EXCEL';
+}
+
+interface PublishDraftCommand {
+    type: 'AR' | 'AP';
+    asOf: string;
+}
+```
+
+### 7.2 Result DTO
+
+```typescript
+interface OpenItemDTO {
+    openItemId: string;
+    loaiCongNo: 'AR' | 'AP';
+    maKhachHang: string;
+    tenDoiTuong: string;
+    soTienConNo: number;
+    hanTra: string;
+    soNgayQuaHan: number;
+    bucket: 'CURRENT' | 'BUCKET_1_30' | 'BUCKET_31_60' | 'BUCKET_61_90' | 'BUCKET_90P';
+    earTag: 'ON_TIME' | 'WARNING' | 'OVERDUE';
+    nguonLoai: 'Invoice' | 'Manual' | 'Import';
+}
+
+interface ARAPSummaryDTO {
+    loaiCongNo: 'AR' | 'AP';
+    itemCount: number;
+    totalOutstanding: number;
+    bucketBreakdown: BucketSummaryDTO[];
+}
+
+interface BucketSummaryDTO {
+    loaiCongNo: 'AR' | 'AP';
+    bucket: string;
+    totalOutstanding: number;
+    itemCount: number;
+}
+
+interface ARAPValidationErrorDTO {
+    row: number;
+    field: string;
+    errorCode: string;
+    message: string;
+}
+```
+
+### 7.3 Enums
+
+| Enum        | Values                                                                          |
+|-------------|---------------------------------------------------------------------------------|
+| `LoaiCongNo`| `AR` (Phải thu), `AP` (Phải trả)                                               |
+| `AgingBucket`| `CURRENT` (Đúng hạn), `BUCKET_1_30`, `BUCKET_31_60`, `BUCKET_61_90`, `BUCKET_90P` |
+| `EARTag`    | `ON_TIME` (Đúng hạn), `WARNING` (Cảnh báo), `OVERDUE` (Quá hạn)              |
+| `NguonLoai` | `Invoice`, `Manual`, `Import`                                                   |
+| `CertificationStatus` | `DRAFT` (Nháp), `CERTIFIED` (Đã chốt)                               |
+
+## 8. Hành động
 
 | Nút                    | Kết quả          | Quyền    |
 |------------------------|------------------|----------|
@@ -76,7 +159,7 @@ thu/chi thực**.
 | **Xuất lỗi dòng**      | Excel lỗi        | KTT      |
 | **Mở APAR insight**    | → APAR-01/02     | CFO, KTT |
 
-## 8. Quy tắc & validation
+## 9. Quy tắc & validation
 
 1. V-AR-01/02 từ schemas.
 2. Không UX ghi nhận thu/chi — chỉ refresh file/API.

@@ -52,7 +52,54 @@ lặng**.
 
 N/A.
 
-## 7. Hành động
+## 7. API / DTO
+
+| Method  | Resource                          | DTO                                           |
+|---------|-----------------------------------|-----------------------------------------------|
+| GET     | `/settings/data/stale-thresholds` | → `StaleThresholdDTO`                          |
+| PUT     | `/settings/data/stale-thresholds` | `UpdateStaleThresholdDTO` → `StaleThresholdDTO` |
+| POST    | `/settings/data/stale-thresholds/test` | `TestNotificationDTO` → `{ ok: boolean }` |
+
+### 7.1 Request DTO
+
+```typescript
+interface UpdateStaleThresholdDTO {
+    soNgayStaleBCTC?: number;
+    soNgayStaleBANK?: number;
+    soNgayStaleARAP?: number;
+    nguongLechTienBctcNh?: number;
+    emailCanhBao?: string[];
+    kenhCanhBao?: ('EMAIL' | 'IN_APP' | 'SMS')[];
+}
+
+interface TestNotificationDTO {
+    email?: string;
+    kenh: 'EMAIL' | 'IN_APP' | 'SMS';
+}
+```
+
+### 7.2 Result DTO
+
+```typescript
+interface StaleThresholdDTO {
+    soNgayStaleBCTC: number;
+    soNgayStaleBANK: number;
+    soNgayStaleARAP: number;
+    nguongLechTienBctcNh: number;
+    emailCanhBao: string[];
+    kenhCanhBao: ('EMAIL' | 'IN_APP' | 'SMS')[];
+    updatedAt: string;
+    updatedBy: string;
+}
+```
+
+### 7.3 Enums
+
+| Enum         | Values                                   |
+|--------------|------------------------------------------|
+| `KenhCanhBao`| `EMAIL` (Email), `IN_APP` (In-app), `SMS` (SMS) |
+
+## 8. Hành động
 
 | Nút               | Kết quả           | Quyền    |
 |-------------------|-------------------|----------|
@@ -60,7 +107,7 @@ N/A.
 | **Hủy**           | Discard           | QTV      |
 | **Gửi email thử** | Test notification | QTV      |
 
-## 8. Quy tắc & validation
+## 9. Quy tắc & validation
 
 1. Số ngày stale ≥ 1.
 2. Email hợp lệ format.
