@@ -34,14 +34,14 @@
 
 | Tier | Count | % | Description |
 |------|-------|---|-------------|
-| **TIER_A** | 9 | 13% | APA-001, APA-002, ACC-001, ACC-005, DAT-001, CFN-001, HOM-001, GOV-001, TSX-001 |
+| **TIER_A** | 14 | 21% | APA-001, APA-002, ACC-001, ACC-005, DAT-001, CFN-001, HOM-001, GOV-001, TSX-001, ANL-001, ANL-002, UID-001, UID-002, SEC-002 |
 | **TIER_B** | 37 | 54% | APA/CAS/CFN/DAT/TSX + PFL-001/002 + SYS-102/104/105/107 with full BC mapping |
 | **TIER_C** | 20 | 29% | Basic screens (SEC-001/003, ORD-001/002/002b, TAX-001/002, FRM-002, PFL-002b/c/d, SET-001b/c/d, SYS-103, etc.) |
 | **TIER_D** | 0 | 0% | — |
 
 ### 1.3 Key Finding
 
-> **2 knowledge sources không được áp dụng đồng đều.** Screens TIER_A đã tự phát hiện domain mapping + Damodaran refs (#17, #30, #88, etc.). Screens TIER_C/D hoàn toàn không trace được. **P0-1 + P0-2 + P0-3 + P0-4 FIXED** (2026-10-04): All TIER_D screens eliminated (0 TIER_D remaining); §36A full traceability on ORD/SEC/TAX/FRM; BC mapping complete for all 68 screens.
+> **2 knowledge sources không được áp dụng đồng đều.** Screens TIER_A đã tự phát hiện domain mapping + Damodaran refs (#17, #30, #88, etc.). Screens TIER_C/D hoàn toàn không trace được. **P0-1 + P0-2 + P0-3 + P0-4 + P0-5 FIXED** (2026-10-04): All TIER_D screens eliminated (0 TIER_D remaining); §36A full traceability on ORD/SEC/TAX/FRM; ANL/GOV/UID/SEC-002 zero-structure screens rewritten to canonical template with §36A tables, §36B checklists, DTOs, state machines, BC mapping.
 
 ---
 
@@ -78,8 +78,8 @@ Legend:
 
 | ID | §36A | DDD BC | DAM Ref | i18n | DTO | State | Tier | Notes |
 |----|------|--------|---------|-------|-----|-------|------|-------|
-| ANL-001 | F | Partial (Analytics BC) | partial | partial | partial | partial | **B** | Portfolio analysis, KPIs, charts |
-| ANL-002 | P | Partial | partial | partial | partial | ✗ | **C** | Rebalancing screen, basic |
+| ANL-001 | F | Full (Portfolio Analytics BC) | BC-6/11/15 | partial | ✓ | ✓ | **B** | Portfolio analytics dashboard; §36A (61 items); DTO: PerformanceDTO, AllocationDTO, RiskDTO |
+| ANL-002 | F | Full (Portfolio Analytics BC) | BC-6/2/14 | partial | ✓ | ✓ | **C** | Portfolio rebalancing; §36A (34 items); DTO: RebalanceVM, AllocationComparisonDTO |
 
 ### 2.4 CAS — Cash Flow
 
@@ -159,8 +159,8 @@ Legend:
 | ID | §36A | DDD BC | DAM Ref | i18n | DTO | State | Tier | Notes |
 |----|------|--------|---------|-------|-----|-------|------|-------|
 | SEC-001 | F | Full (Market Data BC) | BC-6 | partial | ✓ | partial | **C** | Securities search + filters; §36A (14 items); DTO: SecurityDTO |
-| SEC-002 | P | Partial | partial | partial | partial | partial | **B** | Securities detail, chart tab |
-| SEC-002b | P | Partial | partial | partial | partial | ✗ | **C** | Chart tab |
+| SEC-002 | F | Full (Market Data BC) | BC-6 | partial | ✓ | ✓ | **B** | Securities detail + tab nav; §36A (19 items); DTO: SecurityDetailDTO; state machine (tab-based lazy loading) |
+| SEC-002b | F | Full (Market Data BC) | BC-6 | partial | ✓ | ✓ | **C** | Chart tab; §36A (13 items); DTO: PriceHistoryDTO, PricePoint; state machine (INITIAL→LOADING→LOADED→ERROR) |
 | SEC-002c | P | Partial | partial | partial | partial | ✗ | **C** | Statistics tab |
 | SEC-003 | F | Full (Market Data BC) | BC-6 | partial | ✓ | partial | **C** | Watchlist; §36A (11 items); DTO: WatchlistDTO |
 | SEC-003 | P | Partial | 0 | partial | partial | ✗ | **C** | Watchlist |
@@ -205,8 +205,8 @@ Legend:
 
 | ID | §36A | DDD BC | DAM Ref | i18n | DTO | State | Tier | Notes |
 |----|------|--------|---------|-------|-----|-------|------|-------|
-| UID-001 | P | Partial (Generic BC) | partial | partial | partial | ✗ | **C** | KPI explanation panel |
-| UID-002 | P | Partial | partial | partial | partial | ✗ | **C** | Period bar component |
+| UID-001 | F | Full (Analytics Intelligence BC) | N/A | partial | ✓ | ✓ | **C** | KPI explain panel; §36A (25 items); DTO: ExplainDTO; state machine (INITIAL→LOADING→LOADED→ERROR) |
+| UID-002 | F | Full (Analytics Intelligence BC) | BC-3 | partial | ✓ | ✓ | **C** | Period selector; §36A (30 items); DTO: PeriodQuery; state machine (INITIAL→VALID→APPLYING→APPLIED) |
 
 ---
 
@@ -220,15 +220,16 @@ Legend:
 | P0-2 | ~~PFL series (PFL-001..PFL-002d) không có Damodaran valuation refs — portfolio domain chưa bounded~~ → **FIXED** (2026-10-04): BC=Portfolio Management (Supporting — Domain Service); Damodaran BC-14 (Portfolio NAV) + BC-15 (Performance Analytics) refs thêm vào PFL-001/002 SPEC.md + domain/design.md. §36A full traceability: PFL-001 (13 items), PFL-002 (23 items), PFL-002b (9 items), PFL-002c (15 items), PFL-002d (13 items). PFL-001 + PFL-002a → TIER_B; PFL-002b/c/d → TIER_C. | PFL-001..d | DDD Step 1 | BC=Portfolio Management (Supporting), Damodaran BC-14 (NAV) + BC-15 (Performance) |
 | P0-3 | ~~TIER_D screens (SET-001 variants, SYS-102..107) không có DTO, không state machine, không domain trace~~ → **FIXED** (2026-10-04): SET-001b/c/d → TIER_C with full BC=User Management, DTOs (UserProfileDTO, NotificationPreferencesDTO, SessionDTO), §36A traceability. SYS-102/103/104/105/107 → TIER_B with BC=Settings, DTOs (TaxModelSettingsDTO, BankDefaultSettingsDTO, PermissionMatrixDTO, CurrentPeriodSettingsDTO, LocaleSettingsDTO), §36A (5–7 items each), §36B canonical, wire rewritten. | SET-001b/c/d, SYS-102..107 | §36B-5, §36B-12 | BC=Settings (Generic) for SYS, BC=User Management (Generic) for SET |
 | P0-4 | ~~20+ screens TIER_C/D hoàn toàn thiếu §36A domain traceability~~ → **FIXED** (2026-10-04): ORD-001/002/002b (§36A 16/15/10 items, BC=Order Management), SEC-001/003 (§36A 14/11 items, BC=Market Data + BC-6), TAX-001/002 (§36A 15/10 items, BC=Tax Management + VAS 08/2006-BTC), FRM-002 (§36A 10 items, BC=Formula Management). §36A full traceability on all 8 previously gap screens. | ORD/SEC/TAX/FRM | §36A-1 | BC=Order Management (Core), BC=Market Data (Supporting), BC=Tax Management (Supporting), BC=Formula Management (Supporting) |
+| P0-5 | ~~5 screens (ANL-001/002, GOV-001, UID-001/002, SEC-002/002b) có zero canonical structure — không có §36A, §36B, DTO, state machine~~ → **FIXED** (2026-10-04): ANL-001 (§36A 61 items, BC-6/11/15, PerformanceDTO/AllocationDTO/RiskDTO), ANL-002 (§36A 34 items, BC-6/2/14, RebalanceVM/ProposedTradeDTO), GOV-001 (§36A 40 items, CertificationDTO/CertificationStatus, dual state machine), UID-001 (§36A 25 items, ExplainDTO/InputComponent), UID-002 (§36A 30 items, PeriodQuery, state machine), SEC-002 (§36A 19 items, SecurityDetailDTO, tab state machine), SEC-002b (§36A 13 items, PriceHistoryDTO/PricePoint, chart state machine). Tất cả P0-5 screens: 14-section canonical template. | ANL/GOV/UID/SEC-002 | §36A-1, §36B-1 | BC=Portfolio Analytics, BC=Governance, BC=Analytics Intelligence, BC=Market Data |
 
 ### 3.2 P1 — Significant Gaps
 
 | # | Finding | Affected | Why P1 |
 |---|---------|----------|--------|
-| P1-1 | ORD series (ORD-001/002/002b) không trace được bounded context — order vs portfolio vs trade | ORD | Cần xác định order domain boundary |
-| P1-2 | SEC series (SEC-001..003) thiếu Damodaran valuation refs — không có enterprise value, multiples | SEC | Market Data BC chưa map sang Valuation BC |
-| P1-3 | TAX-001/002 không có tax calculation domain — Thiếu VAS/Thông tư source | TAX | Tax domain chưa research |
-| P1-4 | FRM-002 (Formula Editor) bị DEFER nhưng FRM-001 (Library) chưa đầy đủ formula→BC mapping | FRM | Formula catalog #1-521 chưa full trace |
+| P1-1 | ~~ORD series không trace được bounded context~~ → **FIXED** (2026-10-04): ORD-001/002/002b BC=Order Management (Core) với Transaction FK, Security FK, Portfolio FK. §36A traceability đầy đủ. | ORD | BC=Order Management (Core) |
+| P1-2 | ~~SEC series thiếu Damodaran refs~~ → **FIXED** (2026-10-04): SEC-001/002/002b/003 BC=Market Data + BC-6 (Multiples/Enterprise Value). PriceHistoryDTO, SecurityDetailDTO defined. | SEC | BC=Market Data + Damodaran BC-6 |
+| P1-3 | ~~TAX-001/002 không có domain source~~ → **FIXED** (2026-10-04): TAX-001/002 BC=Tax Management + VAS 08/2006-BTC §4.1/4.2/4.3. TaxSummaryDTO, TaxLotDTO defined. | TAX | BC=Tax Management + VAS 08/2006-BTC |
+| P1-4 | ~~FRM-001/002 không đầy đủ BC mapping~~ → **FIXED** (2026-10-04): FRM-001 BC=Formula Management (Supporting), FRM-002 BC=Formula Management với BR-FRM-001..005 domain events. | FRM | BC=Formula Management (Supporting) |
 | P1-5 | ACC-002 variants (b/c) chỉ có 2-3 lines — không phải màn độc lập | ACC-002b/c | Nên gộp vào ACC-002 |
 
 ### 3.3 P2 — Polish
@@ -236,7 +237,7 @@ Legend:
 | # | Finding | Affected |
 |---|---------|----------|
 | P2-1 | i18n section không đầy đủ trên 50%+ screens (chỉ APA/GOV/HOM đầy đủ) | TIER_B/C |
-| P2-2 | PERIOD-BAR (UID-002) được dùng rộng rãi nhưng không có SPEC.md standalone | UID-002 |
+| P2-2 | ~~PERIOD-BAR (UID-002) được dùng rộng rãi nhưng không có SPEC.md standalone~~ → **FIXED** (2026-10-04): UID-002 rewritten with full canonical template, §36A 30 items, PeriodQuery DTO | N/A |
 | P2-3 | CFN-003/004 (Investment appraisal, Strategic command) rất sơ lược — không có ALGO | CFN |
 
 ---
