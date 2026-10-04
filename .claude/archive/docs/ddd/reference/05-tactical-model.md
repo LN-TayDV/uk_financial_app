@@ -7,7 +7,7 @@ Ch6 p76-95
 - For COMPLEX business logic. Building blocks: Value Objects, Aggregates, Domain Services.
 - Unlike transaction script / active record, the model incorporates both behavior AND data.
 - Objects are POCOs/POJOs/POPOs — no infrastructural dependencies.
-- SOURCE: Ch6 p77, p102-103
+- SOURCE: Ch6 printed p77
 
 ## Value Object — DECISION RULE
 - CONCEPT: An object identified by the COMPOSITION of its values. No explicit ID.

@@ -21,7 +21,7 @@ Ch3 p33-47
 - WHEN TO USE: When domain experts hold conflicting models of the same concept.
 - WHEN NOT TO USE: For small systems where a single model works.
 - VALIDATION: Within one bounded context, every term has exactly one meaning.
-- SOURCE: Ch3 p35-40, p64
+- SOURCE: Ch3 printed p34-37
 
 ## Bounded Context SIZE — DECISION RULE
 - CONCEPT: How big should a bounded context be?
@@ -29,7 +29,7 @@ Ch3 p33-47
 - Wider boundary = safer to be wrong about boundaries; refactoring logical boundaries is cheaper than physical.
 - HEURISTIC: Start with WIDER boundaries for Core subdomains. Decompose later as domain knowledge grows.
 - Splitting reasons: new team, non-functional requirement (independent scaling), separate development lifecycle.
-- SOURCE: Ch3 p37, p64; Ch10 p160
+- SOURCE: Ch3 printed p37; Ch10 printed p160-161
 
 ## Bounded Context vs Subdomain — RELATIONSHIP
 - SOURCE: Ch3 p38-40, p46

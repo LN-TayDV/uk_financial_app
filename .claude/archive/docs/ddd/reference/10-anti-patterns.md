@@ -1,7 +1,7 @@
 # Anti-Patterns
 
 SOURCE: Learning Domain-Driven Design (Vlad Khononov, O'Reilly 2022)
-Ch3 p34 · Ch5 p67-68, p71 · Ch6 p78, p83 · Ch10 p159-160 · Ch11 p180 · Ch13 p203
+Ch3 printed p34-35 · Ch5 printed p67-68, p71 · Ch6 printed p78, p83 · Ch10 printed p159-160 · Ch11 printed p180 · Ch13 printed p203
 
 ## AP-01: Big Ball of Mud
 - A haphazardly structured, sprawling, spaghetti-code jungle.
@@ -34,26 +34,34 @@ Ch3 p34 · Ch5 p67-68, p71 · Ch6 p78, p83 · Ch10 p159-160 · Ch11 p180 · Ch13
 - Treating a CRUD screen as proof that Entity = CRUD resource.
 - Create/Update/Delete do NOT automatically mean Create/Update/Delete Entity.
 - Must identify the BUSINESS OPERATION first.
-- SOURCE: Prompt §22
+- SOURCE: PROJECT
+- EVIDENCE: the SCREEN-level claim is project-authored — Khononov 2022 uses the word "screen"
+  exactly once in 340 pages (printed p76, a passing reference), and has no Screen concept.
+  Only the underlying claim is book-sourced: Ch5 printed p71 ("this pattern can only support
+  relatively simple business logic, such as CRUD operations") and Ch6 printed p77 (domain model
+  "incorporates both behavior and data").
 
 ## AP-07: Screen creates Domain
 - Screen needs a field → create Entity field. Table needs column → create DB column.
 - Button needs action → create CRUD endpoint. Chart needs data → create Entity for the chart.
 - KPI needs number → create convenient field.
 - FIX: Business Meaning → Domain Model → Use Case → Query/Projection → View Model → Screen.
-- SOURCE: Prompt §21
+- SOURCE: PROJECT
+- EVIDENCE: entirely project-authored. The book has no Screen/UI-design concept (see AP-06
+  evidence: 1 occurrence of "screen" in 340 pages). The direction-of-dependency principle it
+  restates IS book-sourced: Ch6 printed p77 (domain model free of infrastructural concerns).
 
 ## AP-08: Enterprise-wide model (jack of all trades, master of none)
 - One model for all use cases. Enormous ERD spanning office walls.
 - Effective for nothing. Complexity of filtering, finding, keeping consistent.
 - FIX: Bounded contexts. Each model solves ONE problem.
-- SOURCE: Ch3 p34
+- SOURCE: Ch3 printed p34-35
 
 ## AP-09: Prefix-based context disambiguation
 - "marketing lead" and "sales lead" prefixes.
 - Disadvantages: cognitive load (when to use each?), implementation not aligned with ubiquitous language (no one uses prefixes in conversation).
 - FIX: Bounded contexts. Same term, different meanings in different contexts is OK.
-- SOURCE: Ch3 p34
+- SOURCE: Ch3 printed p35
 
 ## AP-10: Publishing domain events directly from the aggregate
 - Aggregate publishes to message bus BEFORE database transaction commits.
@@ -70,7 +78,7 @@ Ch3 p34 · Ch5 p67-68, p71 · Ch6 p78, p83 · Ch10 p159-160 · Ch11 p180 · Ch13
 ## AP-12: Using transaction script or active record for Core subdomains
 - Core subdomains are complex and volatile. Simple patterns cannot cope.
 - Result: duplicated logic, inconsistent behavior, unmaintainable big ball of mud.
-- SOURCE: Ch5 p95; Ch10 p161
+- SOURCE: Ch5 printed p68, p71; Ch10 printed p161-162
 
 ## AP-13: Over-engineering Supporting/Generic subdomains
 - Applying domain model, event sourcing, CQRS to simple CRUD/ETL logic.

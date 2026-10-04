@@ -7,6 +7,21 @@ This file answers: HOW TO DESIGN A DOMAIN (not "what is DDD").
 Full extracted knowledge: `reference/*.md`
 Source book: `Learning Domain-Driven Design` (Vlad Khononov, O'Reilly 2022)
 
+## Source status of this document
+
+This file is a **condensation of `reference/*.md`, not a primary source**. Read the
+`reference/*.md` file for any rule you intend to rely on. Provenance by section:
+
+| Section | Source status |
+|---|---|
+| Steps 1–9 | BOOK-SUPPORTED — each step maps to a `reference/` file and a verified book passage |
+| Step 10 | PROJECT-DERIVED — hand-off to `uk-design`; the book has no Screen concept |
+| Investment domain quick-reference | **UNSOURCED DOMAIN INFERENCE** — see warning below |
+| Key invariants | MIXED — each restates a `reference/` rule; trace before citing |
+
+Page-number convention: `Ch6 printed p84` = printed page. `PDF page = printed page + 26`.
+See `README.md` §Source traceability.
+
 ## How to use this document
 
 When you need to design a domain for a new screen or feature:
@@ -80,15 +95,24 @@ When you need to design a domain for a new screen or feature:
 - Read-only. Wipeable/regeneratable.
 - Event notification vs ECST vs Domain Event — choose by consistency needs.
 
-### Step 10 — Design Screen (uk-design)
+### Step 10 — Design Screen (uk-design) — SOURCE: PROJECT
 
 - DOMAIN → USE CASE → DTO/VIEW MODEL → SCREEN → SCREEN ITEM → STATE → INTERACTION
 - NEVER: Screen → Table → CRUD → Entity
 - Every UI element must answer: "What domain meaning does this represent?"
+- EVIDENCE: the book has no Screen concept (the word "screen" occurs once in 340 pages).
+  Authority for the screen chain is `investment-architecture` → `uk-design/RULES.md`.
 
 ## Investment domain quick-reference
 
-| Concept | Likely classification |
+> **SOURCE STATUS: UNSOURCED DOMAIN INFERENCE**
+> Every row below is a hypothesis, not a sourced classification. It has **no** VAS / Thông tư
+> source and **no** user-interview confirmation — neither exists in this project
+> (see `../doc-catalog.md` §3 and §6). Do not cite these rows as regulatory fact or as
+> book-derived. Use them to start the conversation with a domain expert, then replace them
+> with a real classification decision recorded per bounded context.
+
+| Concept | Likely classification (INFERENCE — unconfirmed) |
 |---|---|
 | Portfolio optimization, risk models, XIRR/CAGR | Core (algorithms, competitive) |
 | Performance attribution, benchmarking | Core or Supporting |

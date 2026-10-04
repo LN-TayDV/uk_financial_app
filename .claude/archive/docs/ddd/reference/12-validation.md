@@ -58,12 +58,17 @@ Ch2 p28-30 · Ch6 p85-88 · Ch10 p162-165 · Ch13 p203-204
 ### V-09: No orphan UI elements
 - Every UI element traces to a domain meaning, DTO field, use case, state, and interaction.
 - TEST: "What domain meaning does this represent?" must be answerable for every element.
-- SOURCE: Prompt §19-20
+- SOURCE: PROJECT
+- EVIDENCE: project-authored UI rule. Khononov 2022 has no Screen concept (1 occurrence of
+  "screen" in 340 pages). Book-sourced precursor: Ch6 printed p77 — model objects carry
+  business logic and expose no infrastructural concerns.
 
 ### V-10: CRUD ≠ Domain
 - Create/Update/Delete operations must map to BUSINESS operations, not just Entity lifecycle.
 - TEST: "What business operation does this button trigger?" must be answerable.
-- SOURCE: Prompt §22
+- SOURCE: PROJECT
+- EVIDENCE: the BUTTON-level test is project-authored. Book-sourced core claim, already cited
+  under AP-03: Ch5 printed p71, Ch6 printed p77.
 
 ### V-11: Acceptance tests (Gherkin)
 - Domain experts can read and verify the tests.

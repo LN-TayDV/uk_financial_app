@@ -10,10 +10,15 @@ Full text: book_full_text.md
 - DDD = strategic design (what/why) + tactical design (how).
 
 ## P-02 Effective communication is the central theme
-- SOURCE: Introduction pxxiii-xxiv; Ch2 p22-23
-- ~70% of software projects fail; root cause is communication.
-- Traditional flow (expert → analyst → engineer) loses domain knowledge at each hop (the "Telephone" game).
+- SOURCE: Ch2 printed p22-23
+- ~70% of software projects are not delivered on time, on budget, or according to the client's
+  requirements; the author glosses this as "the vast majority of software projects fail".
+  Failure to grasp the business domain is the stated root cause.
+- TRADITION flow (expert → analyst → engineer) loses domain knowledge at each hop (the "Telephone" game).
 - DDD replaces translation with a shared language.
+- SOURCE LOCATION: NEEDS EXTERNAL VERIFICATION — for the 70% figure itself.
+  EVIDENCE: Introduction printed pxxiii says only "According to studies" and cites NO study.
+  The statistic is uncited at source, so it must not be used as a load-bearing rule.
 
 ## P-03 Domain is SOURCE OF TRUTH; Screen is CONSUMER
 - SOURCE: Ch6 p84-86; Ch7 p107; Ch8 p126-127; Ch10 p159
@@ -21,8 +26,13 @@ Full text: book_full_text.md
 - Screens, read models, projections are derived views — never the source.
 
 ## P-04 A model is a purposeful abstraction, not a copy of reality
-- SOURCE: Ch2 p27-28 (Wirfs-Brock, Box, Dijkstra)
-- "All models are wrong, but some are useful."
+- SOURCE: Ch2 printed p27-28
+- "All models are wrong, but some are useful." — GEORGE BOX (statistician), quoted at printed p28.
+- The same passage epigraphs Rebecca Wirfs-Brock (printed p27): "A model is a simplified
+  representation of a thing or phenomenon that intentionally emphasizes certain aspects while
+  ignoring others. Abstraction with a specific use in mind."
+- And cites Edsger W. Dijkstra, "The Humble Programmer" (printed p28): the purpose of abstracting
+  is not to be vague but to create a new semantic level in which one can be absolutely precise.
 - A model intentionally emphasizes some aspects and ignores others.
 - Effective model = just enough detail for its purpose.
 

@@ -21,7 +21,7 @@ Ch1 p3-19 · Ch11 p169-172
 | **Generic** | No | High | Low | Buy/adopt | Solved |
 | **Supporting** | No | Low | Low | In-house/outsource | Obvious |
 
-SOURCE: Ch1 Table 1-1 p37
+SOURCE: Ch1 printed p11, Table 1-1
 
 ### Core Subdomain — DECISION RULE
 - CONCEPT: What the company does DIFFERENTLY from competitors.
@@ -67,7 +67,7 @@ SOURCE: Ch1 Table 1-1 p37
 - SIGNAL: "Pain" when evolving the model = subdomain type may be changing.
 
 ## Subdomain boundary identification — METHOD
-- SOURCE: Ch1 p11-13, p37-38
+- SOURCE: Ch1 printed p11-13
 - Start from company departments/org units (coarse-grained).
 - Drill down: a "customer service department" may contain help desk (generic), shift management (supporting), routing algorithm (core).
 - STOP rule: subdomains = sets of coherent use cases (same actor, same entities, same data).

@@ -155,7 +155,7 @@ archive/docs/ddd/                 ← DDD reference knowledge (NOT runtime)
 |---|---|---|
 | Subdomain type (Core/Supporting/Generic) | YES | Determines screen complexity and data source |
 | Bounded Context | YES (as logical boundary) | Screen must know which model applies |
-| Aggregate boundary | YES | Screen shows one aggregate; references others by ID |
+| Aggregate boundary | YES | Screen must know which boundary applies; screen composition ≠ aggregate boundary |
 | Value Object | YES | Immutable display-only fields |
 | Domain Event | YES (past-tense naming) | Audit trail, timeline screens |
 | Domain Service vs Application Service | YES | Screen maps to Application Service, not Domain Service |
@@ -209,19 +209,63 @@ A CRUD screen does not prove the entity is a domain entity. Always ask: *What bu
 
 | Screen pattern | Domain equivalent |
 |---|---|
-| Create / Update / Delete button | Command (past tense) |
+| Create / Update / Delete button | Command (imperative) |
 | Table / list | Read model / projection |
 | Filter / search | Query |
 | KPI card | Aggregated read model |
 | Chart | Analytical projection |
-| Status badge | Domain event / state |
+| Status badge | Current state (derived from the latest domain event) |
 | Modal / dialog | Use case execution |
 
-**4.4.3 Screen shows ONE aggregate**
+**Command ≠ Event — tense is the discriminator.**
 
-- A screen displays one aggregate (or a projection of it).
-- External aggregates are referenced ONLY by ID — never embedded.
+| | Command | Event |
+|---|---|---|
+| Tense | **Imperative** — an action to perform | **Past tense** — something that already happened |
+| Examples | `Create order` · `Update holding` · `Delete account` · `Submit order` · `Publish campaign` | `OrderCreated` · `HoldingUpdated` · `AccountDeleted` · `OrderSubmitted` · `CampaignPublished` |
+| May be rejected? | Yes — invalid, or contradicts a business rule | No — it already happened |
+| Screen mapping | The button/control that issues it | The record it produces; read back via a read model |
+
+A control that *issues* `Create order` is a Command. `OrderCreated` is the Event that results.
+Naming a command in the past tense is an error, not a style choice.
+
+Source: `archive/docs/ddd/reference/06-events-commands-queries.md` (Ch15 printed p190 — commands
+"are formulated in the imperative"; Ch6 printed p91 — events are past tense).
+
+**4.4.3 Screen does not define aggregate boundaries**
+
+**A screen is not an aggregate, and screen composition ≠ aggregate boundary.**
+
+A screen may legitimately consume any of:
+
+- one aggregate
+- multiple aggregates
+- an application-level DTO
+- a projection / read model
+- a calculation result
+- an analytics result
+- a composition of the above
+
+…depending on the use case. **Cross-aggregate read ≠ DDD violation.**
+
+The valid read chain:
+
+```
+Aggregate(s) → Application Query → Projection / Read Model → View Model → Screen
+```
+
+- A projection that spans aggregates is doing its job — CQRS exists precisely so reads are not
+  limited to one aggregate ID (Ch8 printed p130: "the system can define as many models as needed").
+- The inverse is forbidden: **never turn a projection into an aggregate**, and never let screen
+  layout dictate where an aggregate boundary sits. Boundaries are set by invariants (Ch6 printed
+  p84-90), not by what a screen displays.
+- Within the domain model, external aggregates are still referenced ONLY by ID (Ch6 printed p89).
+  That is a WRITE-side modelling rule — a read model may still join and denormalise them.
+
+Write-side rule that DOES still bind:
+
 - "I need to modify multiple aggregates in one transaction" = WRONG boundary. Re-model.
+  (Ch6 printed p87-88 — unchanged, and independent of how many aggregates a screen reads.)
 
 **4.4.4 Value Object → display-only field**
 

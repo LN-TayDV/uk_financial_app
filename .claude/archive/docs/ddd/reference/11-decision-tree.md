@@ -120,7 +120,10 @@ Aggregate boundaries:
 - DOMAIN → USE CASE → DTO/VIEW MODEL → SCREEN → SCREEN ITEM → STATE → INTERACTION
 - NEVER: Screen → Table → CRUD → Entity
 - Every UI element must answer: "What domain meaning does this represent?"
-- SOURCE: Prompt §19-22
+- SOURCE: PROJECT
+- EVIDENCE: Step 10 is the hand-off to uk-design, not book content. Khononov 2022 has no Screen
+  concept. Authoritative location for the screen chain is `.claude/skills/uk-design/RULES.md` /
+  `investment-architecture` — this archive is reference only and must not become its authority.
 
 ## REQUIRED vs OPTIONAL vs CONTEXT-DEPENDENT
 
