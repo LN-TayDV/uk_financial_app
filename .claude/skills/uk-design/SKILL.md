@@ -833,6 +833,17 @@ PIPELINE:
     [ ] Co state CONFLICT neu aggregate co version field
     [ ] Moi Command co Result hien thi hoac state REFRESHING
 
+    --- §SELF-2c: ANTI-INVENTION GATE (§36A.3) ---
+    [ ] Moi concept quan trong co evidence status: VERIFIED | DERIVED | FINANCIAL_REFERENCE | MOCK | UNVERIFIED | DOMAIN_GAP
+    [ ] Khong entity nao sinh chi vi UI can mot field (INV-1)
+    [ ] Khong state/enum nao lay tu mockup hoac tu <option> cua HTML (INV-2)
+    [ ] Financial concept tren man KHONG tu dong thanh Entity (INV-3) - trace ve R-101..R-112 hoac gap
+    [ ] Khong cong thuc nao tu bia; moi so tren man la DTO field (INV-4)
+    [ ] Mockup hien co = presentation artifact, KHONG phai domain evidence (INV-2)
+    [ ] Moi gap da bao: DOMAIN_GAP | FINANCIAL_GAP | PROPOSAL - khong lap bang phong doan
+    [ ] Confidence man da ghi HIGH | MEDIUM | LOW; LOW thi KHONG goi la canonical
+    [ ] Man co financial semantics: da cross-check uk-damodaran (SECONDARY)
+
     --- §SELF-3: §36B CANONICAL STANDARD ---
     [ ] CSS dung --uk-app-* tokens (khong hardcode mau)
     [ ] CSS header comment: screen type - pattern - density - anchor - domain trace
@@ -931,7 +942,9 @@ DOMAIN → USE CASE → DTO/VIEW MODEL → SCREEN → SCREEN ITEM → STATE → 
 | AUTH-03 | `docs/ui-governance/*` · `fn-screen/vue-ui-components/*` = tra cứu chi tiết, **không phải** SoT. | M |
 | AUTH-04 | Rule mới chỉ thêm sau **Abstraction Test**: đã có rule phủ chưa? Áp dụng >1 màn? Không → **REJECT**. | M |
 | AUTH-05 | Một rule = một ID = một nơi. Không tạo parallel authority. | M |
+| AUTH-06 | **Cấm duplicate documentation.** Một sự thật (rule · mapping · danh sách · count) chỉ có **một** nơi canonical. Không viết bản thứ hai ở file khác "cho dễ đọc" — **mở rộng nơi canonical** thay vì nhân bản. Cần trích dẫn → dùng **pointer + ID**, không copy nội dung. | M |
 | AUTH-07 | Đổi phạm vi rule (Vue ↔ SPA) → ghi vào Conflict Register §A7. | M |
+| AUTH-08 | `uk-design` là **design/presentation authority** (§3.1 tầng 3) — **KHÔNG phải domain authority**. Không định nghĩa lại Entity · VO · Enum · Business Rule · Calculation · Bounded Context; không tự quyết BC/domain. Phán quyết thuộc `investment-architecture` hoặc user. | M |
 
 ### §A2 — Core Design
 
@@ -1402,6 +1415,7 @@ AND UX verified
 AND Visual QA passed
 AND §36A Domain Traceability = 12/12 ✅
 AND §36A.2 DDD-Node Trace (R-101…R-112) = 11/11 ✅
+AND §36A.3 Anti-Invention Gate (INV-1…INV-6) = 9/9 ✅
 AND §36B Canonical Standard (HOM-001 quality) = 13/13 ✅
 AND §36D I18N Compliance = 5/5 ✅
 AND LINT-D* = 0 P0 ✅
@@ -1511,13 +1525,14 @@ FINAL      → No orphan UI · No fake action · No unexplained metric
              + No fabricated timeline / state label — §4.4.14 · §4.4.16
 §36A       → §36A Domain Traceability = 12/12 ✅
            → §36A.2 DDD-Node Trace = 11/11 ✅
+           → §36A.3 Anti-Invention Gate = 9/9 ✅
 §36B       → §36B Canonical Standard (HOM-001 quality) = 13/13 ✅
 §36D       → §36D I18N Compliance = 5/5 ✅
 RATIO      → §A2.1 Canonical Ratio = 10/10 ✅
 LINT-D     → LINT-D* = 0 P0 ✅
 ```
 
-**Không có màn nào DONE nếu §36B FAIL, RATIO FAIL, §36A.2 FAIL, hoặc LINT-D* có P0.**
+**Không có màn nào DONE nếu §36B FAIL, RATIO FAIL, §36A.2 FAIL, §36A.3 FAIL, hoặc LINT-D* có P0.**
 
 ---
 
@@ -1871,6 +1886,7 @@ Trước khi hoàn thành screen, kiểm tra **cả hai** phần:
 [ ] Component Factory: tất cả component qua factory, không inline HTML trong script
 [ ] A11Y: ARIA roles + sr-only captions + keyboard handlers + status symbol + color
 [ ] domain/design.md: §6.1 Screen Item Traceability ≥ 30 items
+[ ] Không fake UI: mọi element trace được ≥1 trong DTO / UC / Rule / State — không card trang trí, không KPI không nguồn, không button không use case (§36A)
 ```
 
 **FAIL §36A hoặc §36B hoặc §36D → NOT READY → không báo DONE.**
@@ -2081,6 +2097,17 @@ Doc: Tat ca cac checklist tu Step 1 den Step 7 + cac check boc tach rieng ben du
 [ ] Co state CONFLICT neu aggregate co version field
 [ ] Moi Command co Result hien thi hoac REFRESHING
 
+**§SELF-2c: ANTI-INVENTION GATE (§36A.3)**
+[ ] Moi concept quan trong co evidence status: VERIFIED | DERIVED | FINANCIAL_REFERENCE | MOCK | UNVERIFIED | DOMAIN_GAP
+[ ] Khong entity nao sinh chi vi UI can mot field (INV-1)
+[ ] Khong state/enum nao lay tu mockup hoac tu <option> cua HTML (INV-2)
+[ ] Financial concept tren man KHONG tu dong thanh Entity (INV-3) - trace ve R-101..R-112 hoac gap
+[ ] Khong cong thuc nao tu bia; moi so tren man la DTO field (INV-4)
+[ ] Mockup hien co = presentation artifact, KHONG phai domain evidence (INV-2)
+[ ] Moi gap da bao: DOMAIN_GAP | FINANCIAL_GAP | PROPOSAL - khong lap bang phong doan
+[ ] Confidence man da ghi HIGH | MEDIUM | LOW; LOW thi KHONG goi la canonical
+[ ] Man co financial semantics: da cross-check uk-damodaran (SECONDARY)
+
 **§SELF-3: §36B CANONICAL STANDARD**
 [ ] CSS dung --uk-app-* tokens (khong hardcode mau)
 [ ] CSS header comment: screen type - pattern - density - anchor - domain trace
@@ -2169,6 +2196,7 @@ Khi can kiem tra nhanh, chi chay nhung muc quan trong nhat:
 #### HTML CHECK (sau khi viet HTML)
 [ ] §36A: 0 orphan UI
 [ ] §36A.2: 11/11 DDD-node trace
+[ ] §36A.3: 9/9 anti-invention gate (evidence status + no fake concept)
 [ ] §36B: Canonical standard (13/13)
 [ ] §36D: I18N compliance (5/5)
 [ ] §SELF-6: 0 P0 FAIL (gồm F4 · F5 · D1 · D2 · D3 · D6)
@@ -2203,6 +2231,7 @@ Khi can kiem tra nhanh, chi chay nhung muc quan trong nhat:
 [ ] Step 6 DONE: HTML viet xong
 [ ] Step 7 DONE: §SELF-1 den §SELF-6 = 0 P0 FAIL
               + §SELF-2b DDD-NODE TRACE = 11/11
+              + §SELF-2c ANTI-INVENTION GATE = 9/9
               + LINT-D* = 0 P0
 
 TONG: 7/7 = WORKFLOW DONE -> BAO XONG

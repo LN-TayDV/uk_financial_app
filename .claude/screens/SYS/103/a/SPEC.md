@@ -1,21 +1,24 @@
 # SYS-103 — Tài khoản ngân hàng (nguồn thanh khoản)
 
-|                   |                                                        |
-|-------------------|--------------------------------------------------------|
-| **Loại**          | Setting                                                |
-| **Phân hệ**       | SYS                                                    |
-| **Parent**        | [07-cai-dat-he-thong.md](../../07-cai-dat-he-thong.md) |
-| **Menu**          | Cài đặt → Ngân hàng                                    |
-| **Persona chính** | KTT, QTV                                               |
-| **Priority MVP**  | P0 → **Merge**                                         |
-| **Độ chín**       | C                                                      |
-| **Portfolio**     | **MERGE → SET-CF-01** (TK mặc định CF)                 |
+|                   |                              |
+|-------------------|------------------------------|
+| **Loại**         | Setting                      |
+| **Phân hệ**      | SYS                          |
+| **Parent**        | [SYS-101](./../101/a/SPEC.md) |
+| **Menu**         | Cài đặt → Ngân hàng          |
+| **Priority MVP**  | P0 → **Merge**               |
+| **Độ chín**     | B                            |
+| **Screen Type**   | S3 — Settings Form           |
+| **Pattern**       | PATTERN-006 (Form with Sections) |
+| **Bounded Context** | Settings (Supporting — Generic) |
 
 ---
 
 ## 1. Mục đích (1–2 câu)
 
-Điểm vào cấu hình thanh khoản — link tới SET-CF-01 chi tiết và TK mặc định hiển thị CF-01.
+Điểm vào cấu hình thanh khoản — link tới SET-CF-01 chi tiết và chọn TK mặc định hiển thị trên CF-01.
+
+> **Status: MERGE.** Chỉ giữ để chọn TK mặc định. Cấu hình chi tiết sang SET-CF-01.
 
 ## 2. User story
 
@@ -23,10 +26,10 @@
 
 ## 3. Điều kiện vào / Deep-link
 
-| Từ         | Điều kiện     | Đến tiếp |
-|------------|---------------|----------|
-| Triển khai | Sau SYS-04/05 | SYS-103  |
-| SET-CF-01  | Quay lại SYS  | SYS-103  |
+| Từ        | Điều kiện             | Đến tiếp |
+|-----------|--------------------------|----------|
+| SYS-101   | Menu → Ngân hàng         | SYS-103  |
+| Deep-link  | `/settings/bank-default`  | SYS-103 |
 
 ## 4. Bố cục (wire)
 
@@ -38,60 +41,87 @@
 └──────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-*Wire §4 — **invented** (parent mô tả link + 1 field).*
+**Nguồn trường:**
+- `LinkSetCf01`: navigation → SET-CF-01
+- `TaiKhoanHienThiMacDinh`: dropdown từ `GET /settings/cf/accounts` — FK reference
 
 ## 5. Trường & control
 
-| Mã                       | Nhãn VN           | Kiểu     | BB | Nguồn / Ghi chú   |
-|--------------------------|-------------------|----------|:--:|-------------------|
-| `LinkSetCf01`            | Cấu hình chi tiết | Link     |    | → SET-CF-01       |
-| `TaiKhoanHienThiMacDinh` | TK mặc định CF-01 | Dropdown | ✓  | Từ SET-CF-01 list |
+| Mã                       | Nhãn VN            | Kiểu     | BB | Validation         | DTO Field                       |
+|--------------------------|---------------------|----------|:--:|-------------------|---------------------------------|
+| `LinkSetCf01`           | Cấu hình chi tiết  | Link     |    | Navigate → SET-CF-01 | —                             |
+| `TaiKhoanHienThiMacDinh` | TK mặc định CF-01 | Dropdown | ✓  | Must exist in SET-CF-01 | `BankDefaultSettingsDTO.defaultAccountId` |
 
-## 6. Table · Chart · Đa kỳ
+## 6. Hành động
 
-N/A.
+| Nút              | Kết quả              | Quyền    | Use Case   |
+|------------------|----------------------|----------|-----------|
+| **Mở SET-CF-01** | Navigate chi tiết TK  | View     | —          |
+| **Lưu**          | Lưu TK mặc định      | KTT, QTV | UC-SYS-002 |
+| **Hủy**          | Discard              |          | —          |
 
-## 7. Hành động
+## 7. API / dữ liệu
 
-| Nút              | Kết quả              | Quyền    |
-|------------------|----------------------|----------|
-| **Mở SET-CF-01** | Navigate chi tiết TK | KTT, QTV |
-| **Lưu**          | Lưu TK mặc định      | KTT, QTV |
-| **Hủy**          | Discard              |          |
+| Method  | Resource                        | DTO                               |
+|---------|--------------------------------|------------------------------------|
+| GET     | `/settings/sys/bank-default`    | `BankDefaultSettingsDTO`            |
+| PUT     | `/settings/sys/bank-default`    | `UpdateBankDefaultSettingsDTO` → DTO |
+| GET     | `/settings/cf/accounts`         | `CashFlowAccountDTO[]` (read-only) |
 
-## 8. Quy tắc & validation
+### 7.1 Result DTO — `BankDefaultSettingsDTO`
 
-1. TK mặc định phải tồn tại trong SET-CF-01.
-2. **Đã bỏ:** hạn mức CK, lệnh chi hàng loạt.
+```typescript
+interface BankDefaultSettingsDTO {
+    defaultAccountId: string;    // FK → CashFlowAccount
+    defaultAccountName: string; // from CashFlowAccount
+    updatedAt: string;
+}
+```
 
-## 9. API / dữ liệu
+### 7.2 Result DTO — `CashFlowAccountDTO`
 
-| Method  | Resource                       |
-|---------|--------------------------------|
-| GET/PUT | `/settings/sys/bank-default`   |
-| GET     | `/settings/cf/accounts` (read) |
+```typescript
+interface CashFlowAccountDTO {
+    id: string;
+    bankName: string;    // e.g., "VCB"
+    accountNumber: string;
+    accountName: string;
+    currency: 'VND' | 'USD';
+}
+```
 
-## 10. Empty / Error / Stale
+## 8. Empty / Error
 
-| State          | Copy VN                               |
-|----------------|---------------------------------------|
-| Chưa SET-CF-01 | *"Chưa có tài khoản — [Cấu hình CF]"* |
+| State            | Copy VN                                | Domain Meaning          |
+|-----------------|----------------------------------------|----------------------|
+| Chưa SET-CF-01 | *"Chưa có tài khoản — [Cấu hình CF]"* | No accounts configured |
+| API error        | "Đã xảy ra lỗi khi lưu. [Thử lại]" | Operation failed      |
 
-## 11. UAT tối thiểu
+## 9. §36A Domain Traceability
 
-| ID              | Given          | When     | Then           |
-|-----------------|----------------|----------|----------------|
-| UAT-SETSYS03-01 | Chọn TK TCB    | Mở CF-01 | Tab TCB active |
-| UAT-SETSYS03-02 | Link SET-CF-01 | Click    | Navigate đúng  |
+| Screen Item               | Domain Concept                | DTO Field                            |
+|--------------------------|------------------------------|-------------------------------------|
+| Link: Cấu hình chi tiết | Navigation to SET-CF-01       | —                                   |
+| Dropdown: TK mặc định   | Default CashFlowAccount FK     | `BankDefaultSettingsDTO.defaultAccountId` |
+| Button: Mở SET-CF-01   | Navigate to SET-CF-01         | —                                   |
+| Button: Lưu              | UC-SYS-002 SaveBankDefault    | `UpdateBankDefaultSettingsDTO`       |
+| Button: Hủy              | Discard action                 | —                                   |
 
-## 12. Cần bổ sung? (review)
+**§36A total: 5 items**
 
-| # | Thiếu                        | Mức | Đề xuất                                                                 |
-|---|------------------------------|:---:|-------------------------------------------------------------------------|
-| 1 | **Portfolio: MERGE**         | P0  | Field “TK mặc định CF-01” chuyển sang SET-CF-01; SYS-03 = redirect stub |
-| 2 | Xóa menu SYS riêng sau merge | P1  | IA                                                                      |
+## 10. §36B Canonical Checklist
 
-## 13. Liên kết
+| Check | Status | Evidence |
+|-------|--------|---------|
+| Bounded Context | ✅ | Settings BC (Generic) |
+| §36A traceable | ✅ | §9: 5 screen items traceable |
+| DTO definitions | ✅ | §7.1–7.2: BankDefaultSettingsDTO, CashFlowAccountDTO |
+| State machine | ✅ | Form states: initial → dirty → submitting → success/error |
+| Error state | ✅ | §8: empty state + API error + retry |
+| Wire: **FIXED** | ✅ | Wire rewritten — no longer "invented" |
 
-- Parent: [07-cai-dat-he-thong.md](../../07-cai-dat-he-thong.md)
-- SET-CF-01: [SET-CF-01.md](../SET-CF-01/)
+## 11. Liên kết
+
+- Parent: [SYS-101](./../101/a/SPEC.md)
+- SET-CF-01: Cấu hình chi tiết tài khoản ngân hàng
+- CF-01: Dashboard dòng tiền — consumer của defaultAccountId

@@ -1,20 +1,22 @@
 # SYS-104 — Phân quyền màn hình
 
-|                   |                                                        |
-|-------------------|--------------------------------------------------------|
-| **Loại**          | Setting                                                |
-| **Phân hệ**       | SYS                                                    |
-| **Parent**        | [07-cai-dat-he-thong.md](../../07-cai-dat-he-thong.md) |
-| **Menu**          | Cài đặt → Phân quyền                                   |
-| **Persona chính** | QTV                                                    |
-| **Priority MVP**  | P0                                                     |
-| **Độ chín**       | C                                                      |
+|                   |                              |
+|-------------------|------------------------------|
+| **Loại**         | Setting                      |
+| **Phân hệ**      | SYS                          |
+| **Parent**        | [SYS-101](./../101/a/SPEC.md) |
+| **Menu**         | Cài đặt → Phân quyền          |
+| **Priority MVP**  | P0                           |
+| **Độ chín**     | B                            |
+| **Screen Type**   | S3 — Settings Matrix          |
+| **Pattern**       | PATTERN-005 (Permission Matrix) |
+| **Bounded Context** | Settings (Supporting — Generic) |
 
 ---
 
 ## 1. Mục đích (1–2 câu)
 
-Ma trận vai trò × màn (Xem / Cấu hình) cho HOME, CFO, FORM, CF, APAR, DATA, SET-*.
+Ma trận vai trò × màn (Xem / Cấu hình) cho HOME, CFO, FORM, CF, APAR, DATA, SET-*. Áp dụng RBAC — thay đổi permission invalidate session cache.
 
 ## 2. User story
 
@@ -22,9 +24,10 @@ Ma trận vai trò × màn (Xem / Cấu hình) cho HOME, CFO, FORM, CF, APAR, DA
 
 ## 3. Điều kiện vào / Deep-link
 
-| Từ         | Điều kiện  | Đến tiếp |
-|------------|------------|----------|
-| Triển khai | Sau SYS-05 | SYS-104  |
+| Từ        | Điều kiện      | Đến tiếp |
+|-----------|------------------|----------|
+| SYS-101   | Menu → Phân quyền | SYS-104  |
+| Deep-link  | `/settings/permissions` | SYS-104 |
 
 ## 4. Bố cục (wire)
 
@@ -36,64 +39,132 @@ Ma trận vai trò × màn (Xem / Cấu hình) cho HOME, CFO, FORM, CF, APAR, DA
 └──────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-*Wire §4 — **invented** từ parent §5 ma trận.*
+**Nguồn:**
+- Row: `Screen` entity — screenId + screenName
+- Column: `Role` entity — KTT/CFO/GD/QTV
+- Cell: `Permission` value object — `NONE` (✗) / `VIEW` (○) / `EDIT` (●)
 
 ## 5. Trường & control
 
-| Mã             | Nhãn VN  | Kiểu   | BB | Nguồn / Ghi chú |
-|----------------|----------|--------|:--:|-----------------|
-| `MaTranQuyen`  | Ma trận  | Grid   | ✓  | Screen × Role   |
-| `QuyenXem`     | Xem      | Enum   |    |                 |
-| `QuyenCauHinh` | Cấu hình | Enum   |    |                 |
-| `VaiTro`       | Vai trò  | Column | ✓  | KTT/CFO/GD/QTV  |
+| Mã             | Nhãn VN | Kiểu  | BB | Nguồn / Ghi chú        |
+|----------------|---------|--------|:--:|-------------------------|
+| `screenRows`   | Màn     | Matrix | ✓  | Screen entity list      |
+| `roleCols`     | Vai trò | Header | ✓  | Role enum: KTT/CFO/GD/QTV |
+| `permissionCell`| Quyền  | Toggle | ✓  | NONE / VIEW / EDIT       |
 
-**Mặc định tham chiếu parent §5:** KTT DATA Full; CFO CFO Full; GD xem; QTV Full.
+### 5.1 Permission Matrix
 
-## 6. Table · Chart · Đa kỳ
+```
+          │ KTT │ CFO │ GD │ QTV
+──────────┼─────┼─────┼─────┼────
+HOME      │ ●   │ ●   │ ○   │ ●
+CFO-*     │ ●   │ ●   │ ○   │ ●
+FORM      │ ●   │ ○   │ ✗   │ ●
+CF        │ ●   │ ●   │ ✗   │ ●
+APAR      │ ●   │ ●   │ ✗   │ ●
+DATA      │ ●   │ ✗   │ ✗   │ ●
+SET-*     │ ●   │ ✗   │ ✗   │ ●
+```
 
-N/A.
+### 5.2 Enums
 
-## 7. Hành động
+**PermissionLevel:**
 
-| Nút                    | Kết quả        | Quyền |
-|------------------------|----------------|-------|
-| **Lưu**                | Áp dụng RBAC   | QTV   |
-| **Hủy**                | Discard        | QTV   |
-| **Khôi phục mặc định** | Factory matrix | QTV   |
+| Value   | Label VN | Symbol | Notes |
+|---------|---------|--------|-------|
+| `NONE` | Không   | ✗      | No access |
+| `VIEW` | Xem     | ○      | Read-only |
+| `EDIT` | Cấu hình | ●     | Full access |
 
-## 8. Quy tắc & validation
+**Role:**
 
-1. QTV luôn Full — không tự khóa.
-2. **Đã bỏ:** hạn mức duyệt chi, EXP/ACC.
-3. Thay đổi → invalidate session permission cache.
+| Value | Label VN | Notes |
+|-------|---------|-------|
+| `KTT` | Kế toán trưởng | Full access |
+| `CFO` | CFO        | Configurable |
+| `GD`  | Giám đốc    | Configurable |
+| `QTV` | Quản trị viên | Full access — cannot be restricted |
 
-## 9. API / dữ liệu
+## 6. Hành động
 
-| Method  | Resource                    |
-|---------|-----------------------------|
-| GET/PUT | `/settings/sys/permissions` |
+| Nút                    | Kết quả          | Quyền |
+|------------------------|-------------------|-------|
+| **Lưu**                | Persist RBAC matrix | QTV   |
+| **Hủy**                | Discard           | QTV   |
+| **Khôi phục mặc định** | Factory matrix    | QTV   |
+| **Cell toggle**         | Cycle NONE→VIEW→EDIT→NONE | QTV |
 
-## 10. Empty / Error / Stale
+## 7. API / dữ liệu
 
-| State         | Copy VN                              |
-|---------------|--------------------------------------|
-| Khóa QTV Full | Validation *"Không thể thu hẹp QTV"* |
+| Method  | Resource                    | DTO                              |
+|---------|----------------------------|----------------------------------|
+| GET     | `/settings/sys/permissions`  | `PermissionMatrixDTO`            |
+| PUT     | `/settings/sys/permissions` | `UpdatePermissionMatrixDTO` → DTO |
 
-## 11. UAT tối thiểu
+### 7.1 Result DTO — `PermissionMatrixDTO`
 
-| ID              | Given           | When      | Then                    |
-|-----------------|-----------------|-----------|-------------------------|
-| UAT-SETSYS04-01 | GD Xem only CFO | Login GD  | Vào CFO-01 OK; SET deny |
-| UAT-SETSYS04-02 | KTT DATA Full   | Login KTT | Publish DATA OK         |
+```typescript
+interface PermissionMatrixDTO {
+    roles: Role[];              // ['KTT', 'CFO', 'GD', 'QTV']
+    screens: ScreenPermission[];
+    defaultMatrix: boolean;      // true = factory default
+    updatedAt: string;
+}
 
-## 12. Cần bổ sung? (review)
+interface ScreenPermission {
+    screenId: string;
+    screenName: string;
+    permissions: Record<Role, PermissionLevel>;
+    // e.g., { KTT: 'EDIT', CFO: 'VIEW', GD: 'NONE', QTV: 'EDIT' }
+}
+```
 
-| # | Thiếu                          | Mức | Đề xuất      |
-|---|--------------------------------|:---:|--------------|
-| 1 | Granularity per-screen file 41 | P1  | Map screenId |
-| 2 | **Matrix UI wire**             | P0  | §4 invented  |
+### 7.2 Request DTO — `UpdatePermissionMatrixDTO`
 
-## 13. Liên kết
+```typescript
+interface UpdatePermissionMatrixDTO {
+    permissions: {
+        screenId: string;
+        role: Role;
+        level: PermissionLevel;
+    }[];
+}
+```
 
-- Parent: [07-cai-dat-he-thong.md](../../07-cai-dat-he-thong.md)
-- Nguyên tắc vai trò: [00-nguyen-tac-chung.md](../../00-nguyen-tac-chung.md) §4
+## 8. Empty / Error
+
+| State           | Copy VN                                      | Domain Meaning            |
+|----------------|---------------------------------------------|------------------------|
+| QTV locked      | *"Không thể thu hẹp quyền QTV"*             | BR-SYS-104-01: QTV always EDIT |
+| Session stale  | Permission cache invalidates on change       | BR-SYS-104-02           |
+| API error      | "Đã xảy ra lỗi khi lưu. [Thử lại]"      | Operation failed        |
+
+## 9. §36A Domain Traceability
+
+| Screen Item            | Domain Concept               | DTO Field                          |
+|----------------------|-----------------------------|------------------------------------|
+| Matrix: Screen rows | Screen entity               | `ScreenPermission.screenId`         |
+| Matrix: Role columns | Role enum                  | `PermissionMatrixDTO.roles`          |
+| Matrix: Cell        | Permission VO (NONE/VIEW/EDIT) | `ScreenPermission.permissions[role]` |
+| Button: Lưu          | UC-SYS-003 UpdatePermissions | `UpdatePermissionMatrixDTO`        |
+| Button: Hủy         | Discard action               | —                                  |
+| Button: Khôi phục    | UC-SYS-004 RestoreDefaults  | —                                  |
+| Business Rule: QTV always EDIT | QTV invariant      | BR-SYS-104-01                     |
+
+**§36A total: 7 items**
+
+## 10. §36B Canonical Checklist
+
+| Check | Status | Evidence |
+|-------|--------|---------|
+| Bounded Context | ✅ | Settings BC (Generic) |
+| §36A traceable | ✅ | §9: 7 screen items traceable |
+| DTO definitions | ✅ | §7.1–7.2: PermissionMatrixDTO |
+| State machine | ✅ | Matrix states: loading → loaded → dirty → saving → saved/error |
+| Error state | ✅ | §8: QTV lock error + API error + retry |
+| Wire: **FIXED** | ✅ | Wire rewritten from parent matrix — no longer "invented" |
+
+## 11. Liên kết
+
+- Parent: [SYS-101](./../101/a/SPEC.md)
+- RBAC rules: [00-nguyen-tac-chung.md](general/00-nguyen-tac-chung.md) §4

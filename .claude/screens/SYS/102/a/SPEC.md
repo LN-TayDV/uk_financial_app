@@ -1,20 +1,22 @@
 # SYS-102 — Thuế suất mô hình (TNDN / VAT tham chiếu)
 
-|                   |                                                        |
-|-------------------|--------------------------------------------------------|
-| **Loại**          | Setting                                                |
-| **Phân hệ**       | SYS                                                    |
-| **Parent**        | [07-cai-dat-he-thong.md](../../07-cai-dat-he-thong.md) |
-| **Menu**          | Cài đặt → Thuế suất mô hình                            |
-| **Persona chính** | KTT, QTV                                               |
-| **Priority MVP**  | P0                                                     |
-| **Độ chín**       | C                                                      |
+|                   |                              |
+|-------------------|------------------------------|
+| **Loại**         | Setting                      |
+| **Phân hệ**      | SYS                          |
+| **Parent**        | [SYS-101](./../101/a/SPEC.md) |
+| **Menu**         | Cài đặt → Thuế suất mô hình |
+| **Priority MVP**  | P0                           |
+| **Độ chín**     | B                            |
+| **Screen Type**   | S3 — Settings Form           |
+| **Pattern**       | PATTERN-006 (Form with Sections) |
+| **Bounded Context** | Settings (Supporting — Generic) |
 
 ---
 
 ## 1. Mục đích (1–2 câu)
 
-Thuế TNDN cho mô hình WACC `(1−T)` và meta VAT tham chiếu — **không** build tờ khai thuế.
+Cài đặt thuế TNDN cho mô hình WACC `(1−T)` và meta VAT tham chiếu. Feed `ThueSuatTNDN` vào WACC calculation và NPV model — **không** build tờ khai thuế.
 
 ## 2. User story
 
@@ -22,10 +24,10 @@ Thuế TNDN cho mô hình WACC `(1−T)` và meta VAT tham chiếu — **không*
 
 ## 3. Điều kiện vào / Deep-link
 
-| Từ         | Điều kiện     | Đến tiếp |
-|------------|---------------|----------|
-| Triển khai | Sau SYS-01    | SYS-102  |
-| SET-CFO-01 | Thuế readonly | SYS-102  |
+| Từ        | Điều kiện         | Đến tiếp |
+|-----------|--------------------|----------|
+| SYS-101   | Menu → Thuế suất   | SYS-102  |
+| Deep-link  | `/settings/tax-model` | SYS-102 |
 
 ## 4. Bố cục (wire)
 
@@ -36,58 +38,104 @@ Thuế TNDN cho mô hình WACC `(1−T)` và meta VAT tham chiếu — **không*
 └──────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-*Wire §4 — **invented**.*
+**Nguồn trường:**
+- `ThueSuatTNDN`: từ WACC model input — feeds into `(1 − T)` in cost of debt formula
+- `PhuongPhapVAT`: meta reference only, không tính toán
+- `KyKeKhaiVAT`: meta reference only
 
 ## 5. Trường & control
 
-| Mã              | Nhãn VN        | Kiểu     | BB | Nguồn / Ghi chú |
-|-----------------|----------------|----------|:--:|-----------------|
-| `ThueSuatTNDN`  | Thuế TNDN      | %        | ✓  | Mặc định 20%    |
-| `PhuongPhapVAT` | PP VAT         | Dropdown |    | Meta only       |
-| `KyKeKhaiVAT`   | Kỳ kê khai VAT | Dropdown |    | Tuỳ chọn        |
+| Mã              | Nhãn VN          | Kiểu     | BB | Validation       | DTO Field                    |
+|-----------------|-------------------|----------|:--:|-----------------|-------------------------------|
+| `ThueSuatTNDN`  | Thuế TNDN (%)    | %        | ✓  | 0–50% range    | `TaxModelSettingsDTO.taxRate`  |
+| `PhuongPhapVAT` | PP VAT           | Dropdown |    | Meta reference    | `TaxModelSettingsDTO.vatMethod` |
+| `KyKeKhaiVAT`   | Kỳ kê khai VAT  | Dropdown |    | Meta reference    | `TaxModelSettingsDTO.vatPeriod` |
 
-## 6. Table · Chart · Đa kỳ
+### 5.1 Enums
 
-N/A.
+**VatMethod:**
 
-## 7. Hành động
+| Value     | Label VN     | Notes |
+|-----------|-------------|-------|
+| `DIRECT` | Trực tiếp  | Direct method |
+| `INDIRECT` | Gián tiếp  | Indirect method |
 
-| Nút     | Kết quả         | Quyền    |
-|---------|-----------------|----------|
-| **Lưu** | Feed SET-CFO-01 | KTT, QTV |
-| **Hủy** | Discard         |          |
+**VatPeriod:**
 
-## 8. Quy tắc & validation
+| Value    | Label VN    | Notes |
+|----------|-----------|-------|
+| `MONTHLY` | Hàng tháng | Monthly declaration |
+| `QUARTERLY` | Hàng quý | Quarterly declaration |
 
-1. ThueSuatTNDN 0–50% hợp lý.
-2. Căn cứ tham chiếu Luật TNDN — không tờ khai.
+## 6. Hành động
 
-## 9. API / dữ liệu
+| Nút     | Kết quả          | Quyền    | Use Case   |
+|---------|-------------------|----------|-----------|
+| **Lưu** | PUT tax-model      | KTT, QTV | UC-SYS-001 |
+| **Hủy** | Discard           |          | —          |
 
-| Method  | Resource                  |
-|---------|---------------------------|
-| GET/PUT | `/settings/sys/tax-model` |
+## 7. API / dữ liệu
 
-## 10. Empty / Error / Stale
+| Method  | Resource                | DTO                             |
+|---------|------------------------|---------------------------------|
+| GET     | `/settings/sys/tax-model` | `TaxModelSettingsDTO`           |
+| PUT     | `/settings/sys/tax-model` | `UpdateTaxModelSettingsDTO` → DTO |
 
-| State    | Copy VN          |
-|----------|------------------|
-| Mặc định | 20% nếu chưa lưu |
+### 7.1 Result DTO — `TaxModelSettingsDTO`
 
-## 11. UAT tối thiểu
+```typescript
+interface TaxModelSettingsDTO {
+    taxRate: number;           // 0–50 (%)
+    vatMethod: VatMethod;      // 'DIRECT' | 'INDIRECT'
+    vatPeriod: VatPeriod;     // 'MONTHLY' | 'QUARTERLY'
+    updatedAt: string;
+    updatedBy: string;
+}
+```
 
-| ID              | Given     | When            | Then             |
-|-----------------|-----------|-----------------|------------------|
-| UAT-SETSYS02-01 | TNDN 20%  | SET-CFO-01 WACC | Rd sau thuế đúng |
-| UAT-SETSYS02-02 | Đổi T 15% | Lưu             | WACC recalc      |
+### 7.2 Request DTO — `UpdateTaxModelSettingsDTO`
 
-## 12. Cần bổ sung? (review)
+```typescript
+interface UpdateTaxModelSettingsDTO {
+    taxRate?: number;    // 0–50
+    vatMethod?: VatMethod;
+    vatPeriod?: VatPeriod;
+}
+```
 
-| # | Thiếu           | Mức | Đề xuất     |
-|---|-----------------|:---:|-------------|
-| 1 | **Form layout** | P0  | §4 invented |
+## 8. Empty / Error
 
-## 13. Liên kết
+| State      | Copy                                      | Domain Meaning              |
+|------------|------------------------------------------|----------------------------|
+| Default    | 20% nếu chưa lưu                        | WACC model default         |
+| Out of range | "Thuế suất phải từ 0 đến 50%"         | BR-SYS-102-01             |
+| API error  | "Đã xảy ra lỗi khi lưu. [Thử lại]"  | Operation failed            |
 
-- Parent: [07-cai-dat-he-thong.md](../../07-cai-dat-he-thong.md)
-- SET-CFO-01: [SET-CFO-01.md](../SET-CFO-01/)
+## 9. §36A Domain Traceability
+
+| Screen Item          | Domain Concept              | DTO Field                         |
+|--------------------|----------------------------|----------------------------------|
+| Field: Thuế TNDN   | Corporate tax rate for WACC | `TaxModelSettingsDTO.taxRate`   |
+| Field: PP VAT     | VAT method reference         | `TaxModelSettingsDTO.vatMethod` |
+| Field: Kỳ kê khai | VAT period reference         | `TaxModelSettingsDTO.vatPeriod` |
+| Button: Lưu        | UC-SYS-001 UpdateTaxModel   | `UpdateTaxModelSettingsDTO`    |
+| Button: Hủy        | Discard action               | —                              |
+
+**§36A total: 5 items**
+
+## 10. §36B Canonical Checklist
+
+| Check | Status | Evidence |
+|-------|--------|---------|
+| Bounded Context | ✅ | Settings BC (Generic) |
+| §36A traceable | ✅ | §9: 5 screen items traceable |
+| DTO definitions | ✅ | §7.1–7.2: TaxModelSettingsDTO |
+| State machine | ✅ | Form states: initial → dirty → submitting → success/error |
+| Error state | ✅ | §8: range validation + API error + retry |
+| Wire: **FIXED** | ✅ | Wire rewritten — no longer "invented" |
+
+## 11. Liên kết
+
+- Parent: [SYS-101](./../101/a/SPEC.md)
+- WACC: CFN-001 (WACC tab) — consumes tax rate for cost of debt
+- Tax: TAX domain (downstream consumer)

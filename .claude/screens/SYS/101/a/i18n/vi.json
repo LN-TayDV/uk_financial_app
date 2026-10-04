@@ -1,13 +1,112 @@
 {
     "screenId": "SYS-101",
     "screenName": "SYS-101 — Doanh nghiệp & chế độ BCTC",
-    "fields": {
-        "TenDoanhNghiep": "Tên DN",
-        "MaSoThue": "MST",
-        "DiaChiTruSo": "Địa chỉ",
-        "NganhNghe": "Ngành / mã",
-        "LoaiHinhDN": "Loại hình",
-        "CheDoKeToan": "Thông tư"
+    "page": {
+        "title": "Doanh nghiệp & chế độ BCTC",
+        "subtitle": "Thông tin pháp lý và thông tư BCTC — theo TT 99/2025"
+    },
+    "alert": {
+        "ttChange": "Đổi thông tư → nhắc remap SET-DATA-02. Số liệu cũ không bị xóa."
+    },
+    "section": {
+        "legal": "Thông tin pháp lý",
+        "accounting": "Thông tư BCTC",
+        "contact": "Thông tin liên hệ"
+    },
+    "field": {
+        "tenDoanhNghiep": "Tên doanh nghiệp",
+        "maSoThue": "Mã số thuế",
+        "diaChiTruSo": "Địa chỉ trụ sở",
+        "quanThanhPho": "Quận / Thành phố",
+        "maNganhKtqd": "Mã ngành KTQD (VSICP 2018)",
+        "loaiHinhDN": "Loại hình doanh nghiệp",
+        "soDkkd": "Số ĐKKD / Giấy phép",
+        "cheDoKeToan": "Thông tư áp dụng",
+        "thangBatDau": "Tháng bắt đầu năm tài chính",
+        "ngayNiemYet": "Ngày niêm yết",
+        "emailKtt": "Email KTT",
+        "dienThoai": "Điện thoại",
+        "daiDienPhapLuat": "Đại diện pháp luật"
+    },
+    "placeholder": {
+        "tenDoanhNghiep": "Theo ĐKKD — ví dụ: Công ty TNHH ABC",
+        "maSoThue": "10 hoặc 13 chữ số",
+        "diaChiTruSo": "Địa chỉ đầy đủ theo ĐKKD",
+        "soDkkd": "Số đăng ký kinh doanh",
+        "maNganhKtqd": "5 chữ số VSICP 2018 — ví dụ: 46100",
+        "ngayNiemYet": "__/__/_____",
+        "emailKtt": "ktt@company.vn",
+        "dienThoai": "Số điện thoại liên hệ",
+        "daiDienPhapLuat": "Họ và tên theo ĐKKD"
+    },
+    "hint": {
+        "tenDoanhNghiep": "Theo ĐKKD — TT 99/2025 Điều 4",
+        "maSoThue": "10 hoặc 13 chữ số",
+        "diaChiTruSo": "Địa chỉ trụ sở chính theo ĐKKD",
+        "quanThanhPho": "Quận / Thành phố nơi đặt trụ sở",
+        "maNganhKtqd": "5 chữ số — P1: peer lookup từ Damodaran",
+        "soDkkd": "Số đăng ký kinh doanh",
+        "loaiHinhDN": "Phân loại pháp lý theo Nghị định 01/2021/NĐ-CP",
+        "cheDoKeToan": "Ảnh hưởng mapping dòng BCTC trên DAT-002",
+        "thangBatDau": "→ Gắn period spine trên SYS-105",
+        "ngayNiemYet": "Công ty chứng khoán bắt buộc nhập",
+        "emailKtt": "Email Kế toán trưởng",
+        "dienThoai": "Điện thoại liên hệ",
+        "daiDienPhapLuat": "Theo ĐKKD — TT 99/2025 Điều 4"
+    },
+    "badge": {
+        "p1": "P1",
+        "optional": "tùy chọn",
+        "required": "BB"
+    },
+    "enum": {
+        "loaiHinhDN": {
+            "TNHH_1TV": "Công ty TNHH 1 thành viên",
+            "TNHH_2TV_PLUS": "Công ty TNHH 2 thành viên trở lên",
+            "CTCP": "Công ty cổ phần",
+            "DNNN": "Doanh nghiệp nhà nước",
+            "DNNN_1TV": "DN nhà nước 1 thành viên",
+            "HOP_TAC": "Doanh nghiệp hợp tác xã",
+            "TAM": "Doanh nghiệp tư nhân",
+            "KHAC": "Khác"
+        },
+        "cheDoKeToan": {
+            "TT_99_2025": "TT 99/2025/TT-BTC (DN đại chúng từ 2025)",
+            "TT_200_2014": "TT 200/2014/TT-BTC (DN đại chúng trước 2025)",
+            "TT_133_2016": "TT 133/2016/TT-BTC (DN nhỏ, siêu nhỏ)"
+        },
+        "thangBatDau": {
+            "1": "Tháng 1",
+            "4": "Tháng 4",
+            "7": "Tháng 7",
+            "10": "Tháng 10"
+        }
+    },
+    "btn": {
+        "save": "Lưu thay đổi",
+        "cancel": "Hủy bỏ"
+    },
+    "validation": {
+        "mstRequired": "Mã số thuế bắt buộc.",
+        "mstFormat": "MST phải là 10 hoặc 13 chữ số.",
+        "tenDnbRequired": "Tên doanh nghiệp bắt buộc.",
+        "diaChiRequired": "Địa chỉ bắt buộc.",
+        "loaiHinhRequired": "Loại hình doanh nghiệp bắt buộc.",
+        "cheDoRequired": "Thông tư bắt buộc.",
+        "thangRequired": "Tháng bắt đầu năm tài chính bắt buộc.",
+        "emailInvalid": "Email không đúng định dạng."
+    },
+    "confirm": {
+        "ttChange": "Đổi thông tư sẽ ảnh hưởng mapping dòng BCTC trên DAT-002. Tiếp tục?",
+        "unsavedChanges": "Bạn có thay đổi chưa lưu. Hủy bỏ?"
+    },
+    "error": {
+        "loadFailed": "Không tải được thông tin doanh nghiệp.",
+        "saveFailed": "Không lưu được. Vui lòng thử lại."
+    },
+    "state": {
+        "loading": "Đang tải thông tin doanh nghiệp...",
+        "saved": "Đã lưu thông tin doanh nghiệp."
     },
     "messages": {
         "loading": "Đang tải...",

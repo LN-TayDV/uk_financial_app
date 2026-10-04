@@ -3,7 +3,7 @@
 > **Master index** cho mọi nguồn tài liệu tài chính trong dự án uk.fn.
 >
 > **Maintained by:** uk-doc skill
-> **Last updated:** 2026-10-03 (Batch 3: 9 files, 80+ cell reads — BC-1/8/9/10/13 DONE + cell-level)
+> **Last updated:** 2026-10-04 (Batch 4: 17 files, cell-level — BC-2/3/4/5/6 DONE)
 > **BC Audit:** [DAMODARAN_DOMAIN_AUDIT.md](./docs/excel/DAMODARAN_DOMAIN_AUDIT.md)
 
 ---
@@ -292,10 +292,10 @@
 | BC | Tên | Files | Source | Quality | Layer 2/3 Status |
 |----|-----|-------|--------|---------|-------------------|
 | BC-1 | Cost of Capital | wacccalc, ratings, oplease (MISSING) | Damodaran | ★★★★★ | ✅ DONE — WACC bottom-up + synthetic rating (ratings.xls §1.14 cell-level) |
-| BC-2 | Capital Structure | levbeta, capstruo (6-sheet, financial firms), capstru.xlsx (14-sheet, non-financial), macrodur | Damodaran | ★★★★★ | ⬜ PENDING |
+| BC-2 | Capital Structure | levbeta, capstruo (6-sheet, financial firms), capstru.xlsx (14-sheet, non-financial), macrodur | Damodaran | ★★★★★ | ✅ DONE — optimal D/V search + synthetic rating (capstruo §1.22) |
 | BC-3 | Firm Valuation — FCFF | fcffst, fcff2st, fcff3st, fcffgen, fcffeva, fcffneg, fcffginzulambda, evavaln, fcffginzu.xlsx | Damodaran | ★★★★★ | ✅ DONE — entities + UC-DAMO-001 + ReconciliationService |
 | BC-4 | Firm Valuation — FCFE | fcfest, fcfe2st, fcfe3st, fcfeginzu | Damodaran | ★★★★★ | ✅ DONE — cell-level verified (fcfeginzu §1.12, §2.20) |
-| BC-5 | Equity Valuation — DDM | ddmst, ddm2st, ddm3st, implprem, divginzu (MISSING) | Damodaran | ★★★★★ | ⬜ PENDING |
+| BC-5 | Equity Valuation — DDM | ddmst, ddm2st, ddm3st, implprem, divginzu (MISSING) | Damodaran | ★★★★★ | ✅ DONE — Gordon Growth + 2-stage + 3-stage + implied ERP (ddmst §1.21, ddm2st §1.12, ddm3st §1.12) |
 | BC-6 | Relative Valuation | eqmult (17-sheet), firmmult (16-sheet) | Damodaran | ★★★★★ | ✅ DONE — cell-level verified (eqmult §1.12, §2.19, PBV/PS tables) |
 | BC-7 | Capital Budgeting | capbudg | Damodaran | ★★★★★ | ✅ DONE — cell-level verified (capbudg §1.12, §2.17: NPV/IRR/ROC) |
 | BC-8 | LBO & M&A | lboval, synergyvaluation, controlvalue (MISSING) | Damodaran | ★★★★★ | ✅ DONE — cell-level verified (lboval §1.14, synergyvaluation §7.6) |
@@ -307,7 +307,7 @@
 | BC-14 | Dividend Policy | dividends (✅ 6 sheets: FCFE+historical+forecast+alpha), buybacks (MISSING) | Damodaran | ★★★★★ | ⚠️ PARTIAL — buybacks pending |
 | BC-15 | Private Firm Valuation | liqdisc (MISSING), pvtdiscrate (MISSING), minoritydiscount (MISSING) | Damodaran | ★★★★☆ | ⬜ BLOCKED (P0 download) |
 
-> **Layer 2/3 deliverable coverage:** 12 BCs ✅ DONE (BC-1/3/4/6/7/8/9/10/13), 1 BC ⚠️ PARTIAL (BC-14), 2 BCs ⬜ PENDING (BC-11, BC-12), 1 BC ⬜ BLOCKED (BC-15).
+> **Layer 2/3 deliverable coverage:** 14 BCs ✅ DONE (BC-1/2/3/4/5/6/7/8/9/10/13), 1 BC ⚠️ PARTIAL (BC-14), 2 BCs ⬜ PENDING (BC-11, BC-12), 1 BC ⬜ BLOCKED (BC-15).
 
 ### Formula Gap Status (vs FormulaCatalog #1-521)
 

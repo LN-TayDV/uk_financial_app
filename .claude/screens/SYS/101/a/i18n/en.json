@@ -1,13 +1,112 @@
 {
     "screenId": "SYS-101",
-    "screenName": "SYS-101",
-    "fields": {
-        "TenDoanhNghiep": "Tên DN",
-        "MaSoThue": "MST",
-        "DiaChiTruSo": "Địa chỉ",
-        "NganhNghe": "Ngành / mã",
-        "LoaiHinhDN": "Loại hình",
-        "CheDoKeToan": "Thông tư"
+    "screenName": "SYS-101 — Company & Accounting Standards",
+    "page": {
+        "title": "Company & Accounting Standards",
+        "subtitle": "Legal information and BCTC accounting standards — per TT 99/2025"
+    },
+    "alert": {
+        "ttChange": "Changing accounting standard → prompts DAT-002 remap. Old data is not deleted."
+    },
+    "section": {
+        "legal": "Legal Information",
+        "accounting": "Accounting Standards",
+        "contact": "Contact Information"
+    },
+    "field": {
+        "tenDoanhNghiep": "Company Name",
+        "maSoThue": "Tax ID",
+        "diaChiTruSo": "Registered Address",
+        "quanThanhPho": "District / City",
+        "maNganhKtqd": "Industry Code (VSICP 2018)",
+        "loaiHinhDN": "Business Entity Type",
+        "soDkkd": "Business Registration No.",
+        "cheDoKeToan": "Accounting Standard",
+        "thangBatDau": "Fiscal Year Start Month",
+        "ngayNiemYet": "Listing Date",
+        "emailKtt": "CFO Email",
+        "dienThoai": "Phone",
+        "daiDienPhapLuat": "Legal Representative"
+    },
+    "placeholder": {
+        "tenDoanhNghiep": "As per business registration — e.g., ABC Co., Ltd",
+        "maSoThue": "10 or 13 digits",
+        "diaChiTruSo": "Full address as per business registration",
+        "soDkkd": "Business registration number",
+        "maNganhKtqd": "5-digit VSICP 2018 code — e.g., 46100",
+        "ngayNiemYet": "__/__/_____",
+        "emailKtt": "cfo@company.vn",
+        "dienThoai": "Contact phone number",
+        "daiDienPhapLuat": "Name as per business registration"
+    },
+    "hint": {
+        "tenDoanhNghiep": "Per business registration — TT 99/2025 Article 4",
+        "maSoThue": "10 or 13 digits",
+        "diaChiTruSo": "Head office address per business registration",
+        "quanThanhPho": "District / City of registered head office",
+        "maNganhKtqd": "5 digits — P1: peer lookup from Damodaran",
+        "soDkkd": "Business registration number",
+        "loaiHinhDN": "Legal classification per Decree 01/2021/NĐ-CP",
+        "cheDoKeToan": "Affects BCTC line mapping on DAT-002",
+        "thangBatDau": "→ Attaches period spine on SYS-105",
+        "ngayNiemYet": "Mandatory for listed companies",
+        "emailKtt": "Chief Financial Officer's email",
+        "dienThoai": "Contact phone",
+        "daiDienPhapLuat": "Per business registration — TT 99/2025 Article 4"
+    },
+    "badge": {
+        "p1": "P1",
+        "optional": "optional",
+        "required": "Req"
+    },
+    "enum": {
+        "loaiHinhDN": {
+            "TNHH_1TV": "Single-member LLC",
+            "TNHH_2TV_PLUS": "Multi-member LLC",
+            "CTCP": "Joint-stock company",
+            "DNNN": "State-owned enterprise",
+            "DNNN_1TV": "Single-member SOE",
+            "HOP_TAC": "Cooperative",
+            "TAM": "Sole proprietorship",
+            "KHAC": "Other"
+        },
+        "cheDoKeToan": {
+            "TT_99_2025": "TT 99/2025/TT-BTC (Public companies from 2025)",
+            "TT_200_2014": "TT 200/2014/TT-BTC (Public companies before 2025)",
+            "TT_133_2016": "TT 133/2016/TT-BTC (Small/micro enterprises)"
+        },
+        "thangBatDau": {
+            "1": "January",
+            "4": "April",
+            "7": "July",
+            "10": "October"
+        }
+    },
+    "btn": {
+        "save": "Save Changes",
+        "cancel": "Cancel"
+    },
+    "validation": {
+        "mstRequired": "Tax ID is required.",
+        "mstFormat": "Tax ID must be 10 or 13 digits.",
+        "tenDnbRequired": "Company name is required.",
+        "diaChiRequired": "Address is required.",
+        "loaiHinhRequired": "Business entity type is required.",
+        "cheDoRequired": "Accounting standard is required.",
+        "thangRequired": "Fiscal year start month is required.",
+        "emailInvalid": "Invalid email format."
+    },
+    "confirm": {
+        "ttChange": "Changing accounting standard will affect BCTC line mapping on DAT-002. Continue?",
+        "unsavedChanges": "You have unsaved changes. Cancel?"
+    },
+    "error": {
+        "loadFailed": "Failed to load company information.",
+        "saveFailed": "Failed to save. Please try again."
+    },
+    "state": {
+        "loading": "Loading company information...",
+        "saved": "Company information saved."
     },
     "messages": {
         "loading": "Loading...",
