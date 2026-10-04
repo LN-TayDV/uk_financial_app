@@ -1,65 +1,333 @@
 # TAX-001 — Domain Design
 
-## Bounded Context: Tax Management
+> **Bounded Context**: Tax Management (Supporting — Domain Service)
+> **Sub-domain**: Investment Tax Tracking & Optimization
+> **Parent screen**: PFL-001 (Portfolio Overview)
+> **Screen mapping**: PFL-001 → TAX-001 (tax dashboard). Tabs: Tax Lots | Wash Sales | Harvesting | Reports
 
-## Aggregates
+---
+
+## 1. Bounded Context & Sub-domain
+
+| Field               | Value                                                                           |
+|---------------------|---------------------------------------------------------------------------------|
+| **Bounded Context** | Tax Management (Supporting — Domain Service)                                    |
+| **Sub-domain**      | Investment Tax Tracking & Optimization                                          |
+| **Subdomain Type**  | Supporting                                                                     |
+| **Business Logic Pattern** | Domain Model (Tax Lot tracking + Wash Sale rules)                    |
+| **Architecture**    | Layered (FE Vue-TS + BE Django DDD)                                            |
+| **Screen mapping**  | PFL-001 → TAX-001 (tax dashboard). TAX-001 → TAX-002 (report generation)      |
+| **Regulatory ref**  | VAS 08/2006-BTC §4.1 (holding term), §4.2.a (wash sale), §4.3 (TNCN 0.2%)     |
+
+---
+
+## 2. Domain Events
+
+| Event                       | Description                                                     |
+|-----------------------------|-----------------------------------------------------------------|
+| `TaxSummaryLoaded`          | TaxSummaryDTO resolved for the current portfolio                 |
+| `TaxLotCreated`             | New tax lot created when BUY order fills (PFL → TAX domain)     |
+| `TaxLotClosed`              | Tax lot closed when SELL order fills (partial or full)         |
+| `WashSaleDetected`          | Wash sale identified (buy within 365 days of loss sale)        |
+| `HarvestingOpportunityFound` | Tax-loss harvesting opportunity identified                    |
+| `TaxReportGenerated`        | User generated tax report → TAX-002                           |
+| `HarvestExecuted`           | Tax-loss harvesting sale executed                               |
+
+---
+
+## 3. Core Domain Concepts
+
+| Concept                       | Description                                                   | Regulatory ref   |
+|------------------------------|--------------------------------------------------------------|----------------|
+| **TaxLot**                   | Per-share purchase record for cost basis tracking             | VAS §4.1       |
+| **CostBasis**               | qty × average purchase price per lot                         | VAS §4.1       |
+| **MarketValue**             | qty × current market price                                   | —              |
+| **GainLoss**                | marketValue - costBasis (realized or unrealized)             | VAS §4.1       |
+| **HoldingTerm**             | SHORT_TERM (<12 months) / LONG_TERM (>=12 months)             | VAS §4.1       |
+| **WashSale**               | Replacement purchase within 365 days of a loss sale          | VAS §4.2.a     |
+| **DisallowedLoss**         | Loss disallowed due to wash sale                             | VAS §4.2.a     |
+| **HarvestingOpportunity**  | Security with unrealized loss suitable for tax-loss harvest   | —              |
+| **TaxLiability**           | Σ(realized_gain × 0.002) — 0.2% TNCN on Vietnam securities | VAS §4.3       |
+| **RealizedGain**           | Gain from closed tax lots (SELL)                             | VAS §4.1       |
+| **UnrealizedGain**         | Gain from open tax lots (position not yet sold)               | VAS §4.1       |
+
+---
+
+## 4. Value Objects
+
+### TaxLiabilityVO
+```typescript
+interface TaxLiabilityVO {
+  taxLiabilities: number;      // Σ(realized_gain × 0.002) — VAS §4.3
+  realizedGains: number;        // Σ(realized gains)
+  unrealizedGains: number;      // Σ(unrealized gains) from PFL Positions
+  paidTax: number;             // From TaxPayment entity
+  outstandingTax: number;      // taxLiabilities - paidTax
+  year: number;
+}
+```
+
+### TaxLotVO
+```typescript
+interface TaxLotVO {
+  id: string;
+  securityId: string;
+  symbol: string;
+  quantity: number;
+  costBasis: number;            // qty × avgCost
+  marketValue: number;          // qty × currentPrice
+  gainLoss: number;             // marketValue - costBasis
+  holdingTerm: 'SHORT_TERM' | 'LONG_TERM';  // < 12 months / ≥ 12 months (VAS §4.1)
+  washStatus: 'WASHED' | 'NOT_WASHED';      // VAS §4.2.a
+  acquisitionDate: string;
+}
+```
+
+### HarvestingOpportunityVO
+```typescript
+interface HarvestingOpportunityVO {
+  securityId: string;
+  symbol: string;
+  unrealizedLoss: number;       // Absolute loss amount
+  holdingTerm: 'SHORT_TERM' | 'LONG_TERM';
+  currentPrice: number;
+  quantity: number;
+  taxBenefit: number;          // Estimated tax savings from harvesting
+  replacementCandidates: string[];  // Similar securities to avoid wash sale
+}
+```
+
+### WashSaleVO
+```typescript
+interface WashSaleVO {
+  id: string;
+  originalLotId: string;
+  replacementSecurityId: string;
+  replacementLotId: string;
+  disallowedAmount: number;    // Loss amount disallowed
+  disallowedPeriodStart: string;
+  disallowedPeriodEnd: string;
+}
+```
+
+---
+
+## 5. Entity & Aggregate Root
 
 ### TaxLot (Aggregate Root)
 
+> TaxLot is the aggregate root. Each buy order fill creates a new TaxLot. Sell order fills close TaxLots (FIFO or specific identification).
+
 ```typescript
-interface TaxLot {
+class TaxLot {
   id: string;
-  portfolioId: string;
-  securityId: string;
-  purchaseDate: Date;
+  portfolioId: string;         // FK → PFL PortfolioAggregate
+  securityId: string;          // FK → SEC SecurityAggregate
+
+  // Lot details
+  acquisitionDate: string;
   quantity: number;
-  costBasis: number;
-  adjustedCostBasis: number;
-  term: 'SHORT_TERM' | 'LONG_TERM';
-  washStatus: 'WASHED' | 'NOT_WASHED';
-  
+  costBasis: number;           // Total cost (qty × avgCost)
+  adjustedCostBasis: number;   // Adjusted for wash sale disallowed losses
+
+  // Computed
+  holdingTerm: 'SHORT_TERM' | 'LONG_TERM';  // VAS §4.1
+  washStatus: 'WASHED' | 'NOT_WASHED';      // VAS §4.2.a
+
   // Methods
   calculateGainLoss(currentPrice: number): number;
+  calculateTerm(asOfDate: string): 'SHORT_TERM' | 'LONG_TERM';
   isLongTerm(thresholdDays: number): boolean;
-  markAsWashed(replacementLotId: string): void;
+  close(quantity: number, price: number): { realizedGain: number; closedLot: boolean };
+  markAsWashed(replacementLotId: string, disallowedAmount: number): void;
 }
 ```
 
 ### WashSale Entity
 
 ```typescript
-interface WashSale {
+class WashSale {
   id: string;
-  originalLotId: string;
+  originalLotId: string;       // FK → TaxLot (the lot that was sold at loss)
   replacementSecurityId: string;
-  replacementLotId: string;
-  disallowedAmount: number;
-  disallowedPeriodStart: Date;
-  disallowedPeriodEnd: Date;
+  replacementLotId: string;   // FK → TaxLot (the replacement purchase)
+  disallowedAmount: number;    // Loss disallowed by wash sale rule
+  saleDate: string;
+  purchaseDate: string;        // Date of replacement purchase
+  washSalePeriodEnd: string;   // saleDate + 365 days
 }
 ```
 
-## Value Objects
+### TaxSummary Entity
 
 ```typescript
-interface TaxSummary {
-  totalTaxLiability: number;
+class TaxSummary {
+  portfolioId: string;
+  year: number;
+
+  // KPI aggregates
+  taxLiabilities: number;      // VAS §4.3: Σ(realized_gain × 0.002)
+  realizedGains: number;
+  unrealizedGains: number;
+  paidTax: number;
+  outstandingTax: number;
+
+  // Computed
   shortTermGains: number;
   longTermGains: number;
-  shortTermLosses: number;
-  longTermLosses: number;
   washSaleDisallowances: number;
 }
 ```
 
-## Domain Services
+---
+
+## 6. Business Rules & Invariants
+
+| ID           | Rule                                                                        | Severity    |
+|--------------|-----------------------------------------------------------------------------|-------------|
+| BR-TAX-001   | HoldingTerm = SHORT if acquisitionDate + 365 days > today (VAS §4.1)       | CRITICAL    |
+| BR-TAX-001b  | HoldingTerm = LONG if acquisitionDate + 365 days <= today (VAS §4.1)      | CRITICAL    |
+| BR-TAX-002   | Wash sale: BUY substantially identical security within 61 days before/after SELL at loss (VAS §4.2.a) | CRITICAL |
+| BR-TAX-003   | Disallowed loss = loss × (replaced quantity / original sale quantity)      | CRITICAL    |
+| BR-TAX-004   | Tax liability = Σ(realized_gains) × 0.002 (0.2% TNCN on securities)       | CRITICAL    |
+| BR-TAX-005   | TaxLot closed via FIFO (first-in-first-out) unless specific ID specified     | WARNING     |
+| BR-TAX-006   | Short-term losses offset short-term gains first; long-term offsets long-term | WARNING     |
+| BR-TAX-007   | Unrealized gain = TaxLot.marketValue - TaxLot.costBasis (open positions)   | WARNING     |
+| BR-TAX-008   | Wash sale period = 365 days (61 days × 6) per VAS §4.2.a interpretation   | CRITICAL    |
+| BR-TAX-009   | Replacement security must be "substantially identical" (VAS §4.2.a)        | WARNING     |
+| BR-TAX-010   | Harvesting opportunity requires unrealized loss > threshold                  | WARNING     |
+
+---
+
+## 7. Domain State
+
+**Screen State Machine:**
+
+| State      | Description                                      |
+|------------|--------------------------------------------------|
+| `INITIAL`  | Page loaded, no tax data fetched                |
+| `LOADING`  | All API calls in-flight (summary + lots + wash + harvest) |
+| `LOADED`   | Tax dashboard displayed                          |
+| `ERROR`    | API error occurred                               |
+
+---
+
+## 8. Domain Service
 
 ```typescript
 class TaxService {
+  /**
+   * UC-TAX-001: Get tax summary KPIs for portfolio
+   * VAS 08/2006-BTC §4.3
+   * Sources: realized gains from PFL Transactions, unrealized from PFL Positions
+   */
+  getTaxSummary(portfolioId: string, year: number): TaxSummary;
+
+  /**
+   * UC-TAX-002: Get all tax lots for portfolio
+   * VAS §4.1 — cost basis tracking per acquisition
+   */
   getTaxLots(portfolioId: string): TaxLot[];
-  calculateTaxSummary(portfolioId: string): TaxSummary;
+
+  /**
+   * UC-TAX-003: Calculate tax summary for reporting
+   * Combines realized/unrealized gains, wash sale adjustments
+   */
+  calculateTaxSummary(portfolioId: string, year: number): TaxSummary;
+
+  /**
+   * UC-TAX-004: Get wash sales for portfolio
+   * VAS §4.2.a
+   */
   getWashSales(portfolioId: string): WashSale[];
+
+  /**
+   * UC-TAX-005: Get tax-loss harvesting opportunities
+   * Identifies positions with unrealized losses suitable for harvesting
+   */
   getHarvestingOpportunities(portfolioId: string): HarvestingOpportunity[];
-  processHarvesting(lotId: string, replacementSecurityId: string): void;
+
+  /**
+   * UC-TAX-006: Execute tax-loss harvest
+   * Creates SELL order at loss, recommends replacement
+   */
+  executeHarvest(lotId: string, replacementSecurityId: string): void;
 }
 ```
+
+---
+
+## 9. Data Lineage
+
+```
+PFL domain (Portfolio Management):
+  ├─ PortfolioAggregate
+  │   └─ holdings[] → currentPrice, quantity → TaxLot.marketValue
+  │
+  └─ TransactionAggregate
+      └─ BUY fills → TaxLotAggregate created (cost basis set)
+      └─ SELL fills → TaxLotAggregate closed (realized gain computed)
+          └─ Wash sale check: was replacement bought within 61 days?
+              └─ If YES → WashSale entity created, loss disallowed
+
+SEC domain (Market Data):
+  └─ SecurityAggregate.currentPrice → TaxLot.marketValue = qty × price
+  └─ SecurityAggregate.symbol → TaxLotVO.symbol
+
+TAX-001 display:
+  └─ TaxSummaryVO: realizedGains (from closed lots), unrealizedGains (from open lots)
+  └─ TaxLiability = Σ(realized_gains) × 0.002 (VAS §4.3)
+```
+
+---
+
+## §6.1 Screen Item Traceability
+
+> **Screen**: TAX-001 — Quản lý thuế
+> **Screen Type**: S1 Analysis | **Density**: D1 | **Anchor**: kpiSummary
+> **Screen Role**: main | **Pattern**: PATTERN-004 (Dashboard + Tabs)
+
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction | BC |
+|---|---|---|---|---|---|---|---|---|
+| 1 | headerTitle | DISPLAY | Page title - Quản lý thuế | — | — | Static | — | — |
+| 2 | createReportBtn | COMMAND | GenerateTaxReport command — tạo báo cáo | — | UC-TAX-001 | LOADED | Click → TAX-002 | — |
+| 3 | kpiTaxLiabilities | KPI | TaxLiabilityVO — thuế phải nộp | TaxSummaryDTO.taxLiabilities | UC-TAX-001 | LOADING/LOADED | — | VAS §4.3 |
+| 4 | kpiRealizedGains | KPI | RealizedGainVO — đã thực hiện | TaxSummaryDTO.realizedGains | UC-TAX-001 | LOADING/LOADED | — | — |
+| 5 | kpiUnrealizedGains | KPI | UnrealizedGainVO — chưa thực hiện | TaxSummaryDTO.unrealizedGains | UC-TAX-001 | LOADING/LOADED | — | — |
+| 6 | kpiPaidTax | KPI | TaxPaymentVO — thuế đã nộp | TaxSummaryDTO.paidTax | UC-TAX-001 | LOADING/LOADED | — | — |
+| 7 | tabTaxLots | NAVIGATION | TabNavItemVO — Tax Lots | — | UC-TAX-002 | LOADED | Click → Tax Lots tab | VAS §4.1 |
+| 8 | tabWashSales | NAVIGATION | TabNavItemVO — Wash Sales | — | UC-TAX-004 | LOADED | Click → Wash Sales tab | VAS §4.2 |
+| 9 | tabHarvesting | NAVIGATION | TabNavItemVO — Harvesting | — | UC-TAX-005 | LOADED | Click → Harvesting tab | — |
+| 10 | tabReports | NAVIGATION | TabNavItemVO — Reports | — | UC-TAX-001 | LOADED | Click → Reports tab | — |
+| 11 | lotsTable | TABLE | TaxLotAggregate list | TaxLotDTO[] | UC-TAX-002 | LOADING/LOADED | — | VAS §4.1 |
+| 12 | lotSymbol | TABLE-COL | Security.symbol — mã CK | TaxLotDTO.symbol | UC-TAX-002 | LOADED | — | — |
+| 13 | lotQuantity | TABLE-COL | TaxLot.quantity — số lượng | TaxLotDTO.quantity | UC-TAX-002 | LOADED | — | — |
+| 14 | lotCostBasis | TABLE-COL | TaxLot.costBasis — giá vốn | TaxLotDTO.costBasis | UC-TAX-002 | LOADED | — | VAS §4.1 |
+| 15 | lotMarketValue | TABLE-COL | TaxLot.marketValue — giá trị thị trường | TaxLotDTO.marketValue | UC-TAX-002 | LOADED | — | VAS §4.1 |
+| 16 | lotGainLoss | TABLE-COL | GainLossVO — lãi/lỗ | TaxLotDTO.gainLoss | UC-TAX-002 | LOADED | Color-coded +/- | VAS §4.1 |
+| 17 | lotHoldingTerm | TABLE-COL | HoldingTermVO — kỳ hạn | TaxLotDTO.holdingTerm | UC-TAX-002 | LOADED | Badge: SHORT/LONG | VAS §4.1 |
+| 18 | lotWashStatus | TABLE-COL | WashStatusVO — wash? | TaxLotDTO.washStatus | UC-TAX-002 | LOADED | Badge: WASHED/NOT_WASHED | VAS §4.2 |
+| 19 | washSalesTable | TABLE | WashSale entity list | WashSaleDTO[] | UC-TAX-004 | LOADED | — | VAS §4.2 |
+| 20 | harvestingTable | TABLE | HarvestingOpportunityVO list | HarvestingOpportunityDTO[] | UC-TAX-005 | LOADED | — | — |
+| 21 | harvestBtn | COMMAND | ExecuteHarvest command — thực hiện harvest | — | UC-TAX-006 | LOADED | Click → execute harvest | — |
+| 22 | exportBtn | COMMAND | ExportTaxData command — xuất CSV | — | UC-TAX-003 | LOADED | Click → export | — |
+| 23 | loadingSkeleton | FEEDBACK | Skeleton cho KPI + tables | — | UC-TAX-001 | LOADING | — | — |
+| 24 | errorState | FEEDBACK | ErrorMessageVO — lỗi API | — | UC-TAX-001 | ERROR | — + retry | — |
+| 25 | emptyLots | FEEDBACK | EmptyDataVO — không có tax lots | — | UC-TAX-002 | LOADED | — | — |
+| 26 | emptyWashSales | FEEDBACK | EmptyDataVO — không có wash sales | — | UC-TAX-004 | LOADED | — | VAS §4.2 |
+| 27 | emptyHarvesting | FEEDBACK | EmptyDataVO — không có cơ hội harvest | — | UC-TAX-005 | LOADED | — | — |
+
+**Total: 27 screen items. Target: >= 15. Status: PASS.**
+
+---
+
+## 10. Service Algorithm Index
+
+| ALGO-ID | Service Method | Input | Output | File |
+|---|---|---|---|---|
+| ALGO-TAX-001 | getTaxSummary | portfolioId, year | TaxSummary | domain/service/ALGO-TAX-001_get-tax-summary.md |
+| ALGO-TAX-002 | getTaxLots | portfolioId | TaxLot[] | domain/service/ALGO-TAX-002_get-tax-lots.md |
+| ALGO-TAX-003 | calculateTaxSummary | portfolioId, year | TaxSummary | domain/service/ALGO-TAX-003_calculate-tax-summary.md |
+| ALGO-TAX-004 | getWashSales | portfolioId | WashSale[] | domain/service/ALGO-TAX-004_get-wash-sales.md |
+| ALGO-TAX-005 | getHarvestingOpportunities | portfolioId | HarvestingOpportunity[] | domain/service/ALGO-TAX-005_get-harvesting.md |
+| ALGO-TAX-006 | executeHarvest | lotId, replacementSecurityId | void | domain/service/ALGO-TAX-006_execute-harvest.md |

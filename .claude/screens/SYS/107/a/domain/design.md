@@ -1,63 +1,246 @@
 # SYS-107 — Domain Design
 
-**Screen:** SYS-107 — Ngôn ngữ & định dạng
-**Bounded Context:** Settings (Supporting — Generic)
-**Damodaran Refs:** BC-1 (System Setup)
+> **Bounded Context**: Settings (Supporting — Generic)
+> **Sub-domain**: Locale & Formatting Configuration
+> **Parent screen**: SYS-101 (Settings Hub)
+> **Screen mapping**: SYS-101 → SYS-107 (locale & format settings)
 
 ---
 
-## Ubiquitous Language
+## 1. Bounded Context & Sub-domain
 
-| Term | Definition |
-|------|-----------|
-| `NgonNgu` | Locale language: vi-VN (MVP lock) |
-| `DinhDangNgay` | Date format: dd/MM/yyyy (MVP lock) |
-| `DinhDangTien` | Currency format: #.### ₫ (MVP lock) |
-| `DonViTienMacDinh` | VND / USD |
+| Field               | Value                                                                           |
+|---------------------|---------------------------------------------------------------------------------|
+| **Bounded Context** | Settings (Supporting — Generic)                                                   |
+| **Sub-domain**      | Locale & Formatting Configuration                                                  |
+| **Subdomain Type**  | Supporting                                                                     |
+| **Business Logic Pattern** | Transaction Script (form save with global effect)                           |
+| **Architecture**    | Layered (FE Vue-TS + BE Django DDD)                                            |
+| **Screen mapping**  | SYS-101 (settings hub) → SYS-107 (locale & format settings)                     |
+| **Global effect**   | Locale change affects ALL display + PDF export + SYS-101 DN name                 |
+| **Damodaran BC**    | BC-1 (System Setup)                                                             |
 
-> MVP lock: chỉ cho đổi `DonViTienMacDinh`. Ngôn ngữ và format là read-only.
+---
 
-### UC-SYS-006: View/Edit Locale Settings
-**Actor:** QTV
-**Flow:** Load settings → render form → save (chỉ `defaultCurrency` editable)
+## 2. Domain Events
 
-## Side Effect
-Thay đổi locale → update global state → tất cả display + PDF export dùng format mới.
+| Event              | Description                                                     |
+|--------------------|-----------------------------------------------------------------|
+| `LocaleLoaded`     | Locale settings loaded from backend                             |
+| `LocaleSaved`      | Locale settings persisted                                        |
+| `GlobalLocaleChanged` | Locale change broadcast to all screens                        |
 
-## API Contract
+---
 
+## 3. Core Domain Concepts
+
+| Concept               | Description                                                   | Damodaran BC |
+|----------------------|---------------------------------------------------------------|-------------|
+| **Language**         | Display language: vi-VN (MVP lock)                            | —           |
+| **DateFormat**       | Date display format: dd/MM/yyyy (MVP lock)                    | —           |
+| **CurrencyFormat**   | Currency display format: #.### ₫ (MVP lock)                  | —           |
+| **DefaultCurrency**  | Default display currency: VND / USD                           | —           |
+
+---
+
+## 4. Value Objects
+
+### LanguageVO
 ```typescript
-enum NgonNgu {
-  ViVN = 1,    // Tiếng Việt (MVP only)
-}
+type LanguageVO = 'vi-VN';
+// vi-VN: Tiếng Việt (MVP lock — only supported language)
+// EN and other locales: locked in MVP
+```
 
-enum DinhDangNgay {
-  ddMMyyyy = 1,    // MVP only
-}
+### DateFormatVO
+```typescript
+type DateFormatVO = 'dd/MM/yyyy';
+// MVP lock — no other formats supported in MVP
+```
 
-enum DinhDangTien {
-  VND_DotHash = 1,  // #.### ₫ (MVP only)
-}
+### CurrencyFormatVO
+```typescript
+type CurrencyFormatVO = '#.### ₫';
+// MVP lock — Vietnamese currency format
+// Pattern: thousand separators, Vietnamese Dong symbol
+```
 
-enum Currency {
-  VND = 1,
-  USD = 2,
-}
+### CurrencyVO
+```typescript
+type CurrencyVO = 'VND' | 'USD';
+// VND: Việt Nam Đồng (₫)
+// USD: US Dollar ($)
+```
 
-interface LocaleSettingsDTO {
-  language: NgonNgu;
-  dateFormat: DinhDangNgay;
-  currencyFormat: DinhDangTien;
-  defaultCurrency: Currency;
+### LocaleSettingsVO
+```typescript
+interface LocaleSettingsVO {
+  language: LanguageVO;
+  dateFormat: DateFormatVO;
+  currencyFormat: CurrencyFormatVO;
+  defaultCurrency: CurrencyVO;
   updatedAt: string;
-}
-
-interface UpdateLocaleSettingsDTO {
-  defaultCurrency?: Currency;  // chỉ field này editable MVP
 }
 ```
 
-| Method | Resource | DTO |
-|--------|----------|-----|
-| GET | `/settings/sys/locale` | `LocaleSettingsDTO` |
-| PUT | `/settings/sys/locale` | `UpdateLocaleSettingsDTO` → `LocaleSettingsDTO` |
+---
+
+## 5. Entity & Aggregate Root
+
+### LocaleSettings (Aggregate Root)
+
+> Global locale and formatting configuration. MVP locks language, date, and currency format to Vietnamese standards.
+
+```typescript
+class LocaleSettings {
+  configId: string;
+
+  // MVP locked fields (read-only)
+  language: 'vi-VN';       // MVP: only Vietnamese
+  dateFormat: 'dd/MM/yyyy'; // MVP: only Vietnamese date format
+  currencyFormat: '#.### ₫'; // MVP: only Vietnamese currency format
+
+  // Editable field
+  defaultCurrency: 'VND' | 'USD';
+
+  // Audit
+  updatedAt: string;
+  updatedBy: string;
+
+  // Methods
+  setDefaultCurrency(currency: 'VND' | 'USD'): void;
+  getDateFormat(): string;
+  getCurrencyFormat(): string;
+  formatCurrency(amount: number): string;
+  formatDate(date: Date): string;
+}
+```
+
+---
+
+## 6. Business Rules & Invariants
+
+| ID            | Rule                                                                 | Severity    |
+|---------------|----------------------------------------------------------------------|-------------|
+| BR-SYS107-01  | Language is MVP locked to vi-VN — no edit allowed in MVP              | WARNING     |
+| BR-SYS107-02  | DateFormat is MVP locked to dd/MM/yyyy — no edit allowed in MVP       | WARNING     |
+| BR-SYS107-03  | CurrencyFormat is MVP locked to #.### ₫ — no edit allowed in MVP      | WARNING     |
+| BR-SYS107-04  | Only defaultCurrency is editable in MVP                                | WARNING     |
+| BR-SYS107-05  | Locale change → broadcast to all screens (display re-render)           | WARNING     |
+| BR-SYS107-06  | Locale change → affects PDF export formatting                          | WARNING     |
+| BR-SYS107-07  | Locale change → SYS-101 DN name display format updated                 | WARNING     |
+
+---
+
+## 7. Domain State
+
+**Screen State Machine:**
+
+| State       | Description                                      |
+|-------------|--------------------------------------------------|
+| `INITIAL`   | Page loaded, settings not yet fetched             |
+| `LOADING`   | GET settings in-flight                           |
+| `LOADED`    | Form displayed (MVP: mostly read-only)           |
+| `DIRTY`     | User changed currency, save available             |
+| `SAVING`   | PUT settings in-flight                          |
+| `SAVED`     | Save confirmed + broadcast sent                  |
+| `ERROR`     | Save or load error                              |
+
+---
+
+## 8. Domain Service
+
+```typescript
+class LocaleSettingsService {
+  /**
+   * UC-SYS107-001: Load locale settings
+   */
+  getLocaleSettings(): LocaleSettings;
+
+  /**
+   * UC-SYS107-002: Save locale settings
+   * Only defaultCurrency is editable in MVP
+   * Broadcasts locale change to all active screens
+   */
+  saveLocaleSettings(settings: LocaleSettings): LocaleSettings;
+
+  /**
+   * UC-SYS107-003: Format amount with current locale
+   */
+  formatCurrency(amount: number, currency: CurrencyVO): string;
+
+  /**
+   * UC-SYS107-004: Format date with current locale
+   */
+  formatDate(date: Date): string;
+
+  /**
+   * UC-SYS107-005: Broadcast locale change to all active sessions
+   */
+  broadcastLocaleChange(): void;
+}
+```
+
+---
+
+## 9. Data Lineage
+
+```
+SYS-107: LocaleSettings (persisted)
+  ├─ language + dateFormat + currencyFormat (MVP locked)
+  └─ defaultCurrency (VND/USD)
+      ├─ SYS-101: DN name display format
+      ├─ ALL screens: currency display
+      ├─ PDF export: number/date formatting
+      └─ Backend: unit conversion if USD selected
+
+Global i18n:
+  └─ All UI labels from i18n bundle (vi-VN)
+  └─ Number formatting: Intl.NumberFormat('vi-VN')
+  └─ Date formatting: Intl.DateTimeFormat('vi-VN')
+  └─ Currency: Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' })
+```
+
+---
+
+## §6.1 Screen Item Traceability
+
+> **Screen**: SYS-107 — Ngôn ngữ & định dạng
+> **Screen Type**: S3 Settings | **Density**: D2 | **Anchor**: localeForm
+> **Screen Role**: settings | **Pattern**: PATTERN-006 (Form with Sections)
+
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction | BC |
+|---|---|---|---|---|---|---|---|---|
+| 1 | headerTitle | DISPLAY | Page title - Ngôn ngữ & Định dạng | — | — | Static | — | — |
+| 2 | languageLabel | DISPLAY | LanguageVO — ngôn ngữ | LocaleSettingsDTO.language | — | LOADED | — (MVP locked) | — |
+| 3 | languageValue | DISPLAY | LanguageVO — "Tiếng Việt" | LocaleSettingsDTO.language='vi-VN' | — | LOADED | — (MVP readonly) | — |
+| 4 | languageLock | STATUS | MVP lock indicator — readonly | — | — | LOADED | — (lock icon) | — |
+| 5 | dateFormatLabel | DISPLAY | DateFormatVO — định dạng ngày | LocaleSettingsDTO.dateFormat | — | LOADED | — (MVP locked) | — |
+| 6 | dateFormatValue | DISPLAY | DateFormatVO — "dd/MM/yyyy" | LocaleSettingsDTO.dateFormat='dd/MM/yyyy' | — | LOADED | — (MVP readonly) | — |
+| 7 | dateFormatLock | STATUS | MVP lock indicator — readonly | — | — | LOADED | — (lock icon) | — |
+| 8 | currencyFormatLabel | DISPLAY | CurrencyFormatVO — định dạng tiền | LocaleSettingsDTO.currencyFormat | — | LOADED | — (MVP locked) | — |
+| 9 | currencyFormatValue | DISPLAY | CurrencyFormatVO — "#.### ₫" | LocaleSettingsDTO.currencyFormat='#.### ₫' | — | LOADED | — (MVP readonly) | — |
+| 10 | currencyFormatLock | STATUS | MVP lock indicator — readonly | — | — | LOADED | — (lock icon) | — |
+| 11 | defaultCurrencyDropdown | SELECT | CurrencyVO — đơn vị tiền mặc định | LocaleSettingsDTO.defaultCurrency | UC-SYS107-002 | LOADED | Change → dirty | — |
+| 12 | currencyVNDIcon | DISPLAY | CurrencyVO — ₫ indicator | defaultCurrency='VND' | UC-SYS107-002 | LOADED | — | — |
+| 13 | currencyUSDLabel | DISPLAY | CurrencyVO — $ indicator | defaultCurrency='USD' | UC-SYS107-002 | LOADED | — | — |
+| 14 | saveBtn | COMMAND | SaveLocaleSettings command — lưu | — | UC-SYS107-002 | DIRTY | Click → save + broadcast | — |
+| 15 | cancelBtn | COMMAND | DiscardChanges command — hủy | — | UC-SYS107-002 | DIRTY | Click → discard | — |
+| 16 | loadingState | FEEDBACK | Loading skeleton | — | UC-SYS107-001 | LOADING | — | — |
+| 17 | savedIndicator | FEEDBACK | Saved confirmation | — | UC-SYS107-002 | SAVED | — | — |
+| 18 | broadcastIndicator | FEEDBACK | BroadcastConfirmationVO — đã gửi đến tất cả màn | — | UC-SYS107-002 | SAVED | — | — |
+| 19 | errorState | FEEDBACK | ErrorMessageVO — lỗi | — | UC-SYS107-002 | ERROR | — + retry | — |
+
+**Total: 19 screen items. Target: >= 10. Status: PASS.**
+
+---
+
+## 10. Service Algorithm Index
+
+| ALGO-ID | Service Method | Input | Output | File |
+|---|---|---|---|---|
+| ALGO-SYS107-001 | getLocaleSettings | — | LocaleSettings | domain/service/ALGO-SYS107-001_get-locale-settings.md |
+| ALGO-SYS107-002 | saveLocaleSettings | LocaleSettings | LocaleSettings | domain/service/ALGO-SYS107-002_save-locale-settings.md |
+| ALGO-SYS107-003 | formatCurrency | amount, currency | string | domain/service/ALGO-SYS107-003_format-currency.md |
+| ALGO-SYS107-004 | formatDate | date | string | domain/service/ALGO-SYS107-004_format-date.md |
+| ALGO-SYS107-005 | broadcastLocaleChange | — | void | domain/service/ALGO-SYS107-005_broadcast-locale-change.md |

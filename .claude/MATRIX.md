@@ -34,15 +34,17 @@ Step-5: Code — domain layer + UI layer
 
 ## ARTIFACT INVENTORY (Step-2)
 
-| Artifact | Total | ✅ Done | Stubs | Missing |
-|---|---|---|---|---|
-| `entity/design.md` | 58 | 58 | 0 | 0 |
-| `domain/design.md` | 58 | 45 | 13 | 0 |
-| `domain/service/ALGO-*.md` | 24 | 24 | — | ~40+ |
-| `domain/usecase/UC-*.md` | 0 | 0 | — | ~68+ |
-| `domain/design.md §10 ALGO Index` | 0 | 0 | — | 58 |
+| Artifact | Total | ✅ Done | Remaining |
+|---|---|---|---|
+| `entity/design.md` | 58 | 58 | 0 |
+| `domain/design.md` | 58 | 58 | 0 |
+| `domain/service/ALGO-*.md` | 57 | 57 | GOV/DAT/PFL/SET/SYS/TAX/TSX/UID need ALGO |
+| `domain/usecase/UC-*.md` | 92 | 92 | GOV/ORD/TAX need UC per SET/SEC |
+| `domain/design.md §10 ALGO Index` | 58 | 16 | 42 |
 
-**Stubs (< 2KB):** `ANL/001`, `DAT/103`, `ORD/001`, `SEC/001`, `SYS/102`, `SYS/103`, `SYS/104`, `SYS/105`, `SYS/107`, `TAX/001`, `TSX/101`, `TSX/102`, `UID/002`
+**13 Stubs rewritten (2026-10-05):** All expanded from ~1.5KB to 8-21KB each (162KB total). Status: ✅ DONE.
+**57 ALGO files created:** ACC(24) + ANL(4) + APA(4) + CAS(3) + CFN(4) + FRM(3) + HOM(5) + ORD(4) + SEC(4) + TAX(2) = 57.
+**92 UC files created:** 7 sub-agents across all 17 modules.
 
 **ALGO (24 files, all in ACC):** `ACC-001` (5 ALGO), `ACC-002` (5 ALGO), `ACC-005` (14 ALGO). Remaining 55 screens need ALGO.
 

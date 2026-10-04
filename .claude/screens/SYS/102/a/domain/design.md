@@ -1,59 +1,204 @@
 # SYS-102 — Domain Design
 
-**Screen:** SYS-102 — Thuế suất mô hình (TNDN / VAT tham chiếu)
-**Bounded Context:** Settings (Supporting — Generic)
-**Damodaran Refs:** BC-12 (Tax / Cost of Capital)
+> **Bounded Context**: Settings (Supporting — Generic)
+> **Sub-domain**: Tax Model Configuration
+> **Parent screen**: SYS-101 (Settings Hub)
+> **Screen mapping**: SYS-101 → SYS-102 (tax rate configuration)
 
 ---
 
-## Ubiquitous Language
+## 1. Bounded Context & Sub-domain
 
-| Term | Definition |
-|------|-----------|
-| `ThueSuatTNDN` | Thuế TNDN (%) cho WACC `(1−T)` và NPV |
-| `PhuongPhapVAT` | Phương pháp VAT tham chiếu: DIRECT / INDIRECT |
-| `KyKeKhaiVAT` | Kỳ kê khai VAT: MONTHLY / QUARTERLY |
+| Field               | Value                                                                           |
+|---------------------|---------------------------------------------------------------------------------|
+| **Bounded Context** | Settings (Supporting — Generic)                                                   |
+| **Sub-domain**      | Tax Model Configuration                                                          |
+| **Subdomain Type**  | Supporting                                                                     |
+| **Business Logic Pattern** | Transaction Script (form save)                                       |
+| **Architecture**    | Layered (FE Vue-TS + BE Django DDD)                                            |
+| **Screen mapping**  | SYS-101 (settings hub) → SYS-102 (tax model settings)                          |
+| **Downstream consumers** | CFN-001 (WACC tab — tax rate in cost of debt formula), TAX domain          |
+| **Damodaran BC**    | BC-12 (Tax / Cost of Capital)                                                   |
 
-### UC-SYS-001: View/Edit Tax Model Settings
-**Actor:** KTT, QTV
-**Flow:** Load settings → render form → validate range → save
+---
 
-## Business Rules
+## 2. Domain Events
 
-| Rule | Constraint | BC |
-|------|-----------|-----|
-| BR-SYS-102-01 | Thuế TNDN 0–50% | BC-12 |
-| BR-SYS-102-02 | Default 20% nếu chưa lưu | BC-12 |
+| Event                 | Description                                                     |
+|-----------------------|-----------------------------------------------------------------|
+| `TaxModelLoaded`       | Tax model settings loaded from backend                           |
+| `TaxModelSaved`        | Tax model settings persisted successfully                         |
+| `TaxRateChanged`       | Tax rate value changed → affects WACC calculations              |
 
-## API Contract
+---
 
+## 3. Core Domain Concepts
+
+| Concept              | Description                                                   | Damodaran BC |
+|---------------------|---------------------------------------------------------------|-------------|
+| **ThueSuatTNDN**     | Corporate income tax rate (%) for WACC `(1−T)` formula          | BC-12       |
+| **PhuongPhapVAT**    | VAT method reference: DIRECT (trực tiếp) / INDIRECT (khấu trừ)  | —           |
+| **KyKeKhaiVAT**       | VAT declaration period: MONTHLY / QUARTERLY                    | —           |
+| **CostOfDebtAfterTax**| (1 - T) factor in WACC formula                                | BC-12       |
+
+---
+
+## 4. Value Objects
+
+### TaxRateVO
 ```typescript
-enum PhuongPhapVAT {
-  Direct = 1,    // Trực tiếp
-  Indirect = 2,  // Gián tiếp (khấu trừ)
-}
-
-enum KyKeKhaiVAT {
-  Monthly = 1,
-  Quarterly = 2,
-}
-
-interface TaxModelSettingsDTO {
-  taxRate: number;          // 0–50 (%)
-  vatMethod: PhuongPhapVAT;
-  vatPeriod: KyKeKhaiVAT;
-  updatedAt: string;
-  updatedBy: string;
-}
-
-interface UpdateTaxModelSettingsDTO {
-  taxRate?: number;
-  vatMethod?: PhuongPhapVAT;
-  vatPeriod?: KyKeKhaiVAT;
+interface TaxRateVO {
+  rate: number;              // 0–50 (%)
+  label: string;             // e.g. "20%"
 }
 ```
 
-| Method | Resource | DTO |
-|--------|----------|-----|
-| GET | `/settings/sys/tax-model` | `TaxModelSettingsDTO` |
-| PUT | `/settings/sys/tax-model` | `UpdateTaxModelSettingsDTO` → `TaxModelSettingsDTO` |
+### VatMethodVO
+```typescript
+type VatMethodVO = 'DIRECT' | 'INDIRECT';
+// DIRECT: phương pháp trực tiếp
+// INDIRECT: phương pháp khấu trừ
+```
+
+### VatPeriodVO
+```typescript
+type VatPeriodVO = 'MONTHLY' | 'QUARTERLY';
+// MONTHLY: hàng tháng
+// QUARTERLY: hàng quý
+```
+
+---
+
+## 5. Entity & Aggregate Root
+
+### TaxModelSettings (Aggregate Root)
+
+> Tax model configuration used by financial models (WACC, NPV). Not a tax declaration system.
+
+```typescript
+class TaxModelSettings {
+  configId: string;
+
+  // Tax rate for WACC calculation
+  taxRate: number;           // 0–50 (%)
+  // Used in: WACC = (E/V)×Re + (D/V)×Rd×(1−T)
+  // Damodaran BC-12: (1 - T) factor
+
+  // VAT reference metadata (informational only)
+  vatMethod: 'DIRECT' | 'INDIRECT';
+  vatPeriod: 'MONTHLY' | 'QUARTERLY';
+
+  // Audit
+  updatedAt: string;
+  updatedBy: string;
+
+  // Methods
+  getAfterTaxCostFactor(): number;  // returns (1 - taxRate/100)
+}
+```
+
+---
+
+## 6. Business Rules & Invariants
+
+| ID            | Rule                                                                  | Severity    |
+|---------------|-----------------------------------------------------------------------|-------------|
+| BR-SYS102-01  | taxRate must be in range 0–50 (%)                                      | CRITICAL    |
+| BR-SYS102-02  | Default taxRate = 20% if no value saved                               | WARNING     |
+| BR-SYS102-03  | TaxRate change → WACC recalculated on CFN-001 (WACC tab)             | WARNING     |
+| BR-SYS102-04  | VAT method and period are reference metadata only (no calculation impact) | WARNING     |
+
+---
+
+## 7. Domain State
+
+**Screen State Machine:**
+
+| State       | Description                                      |
+|-------------|--------------------------------------------------|
+| `INITIAL`   | Page loaded, config not yet fetched             |
+| `LOADING`   | GET config in-flight                             |
+| `LOADED`    | Form displayed with current config                |
+| `DIRTY`     | User changed a field, save available             |
+| `SAVING`   | PUT config in-flight                             |
+| `SAVED`     | Save confirmed                                   |
+| `ERROR`     | Save or load error                              |
+
+---
+
+## 8. Domain Service
+
+```typescript
+class TaxModelSettingsService {
+  /**
+   * UC-SYS102-001: Load tax model settings
+   */
+  getTaxModelSettings(): TaxModelSettings;
+
+  /**
+   * UC-SYS102-002: Save tax model settings
+   * Validates taxRate in 0–50 range
+   * Triggers WACC recalculation downstream
+   */
+  saveTaxModelSettings(settings: TaxModelSettings): TaxModelSettings;
+
+  /**
+   * Get after-tax cost factor for WACC calculation
+   */
+  getAfterTaxCostFactor(): number;
+}
+```
+
+---
+
+## 9. Data Lineage
+
+```
+SYS-102: TaxModelSettings (persisted)
+  ├─ taxRate → CFN-001: WACC tab
+  │   └─ Cost of debt after tax = Rd × (1 - T)
+  │       └─ WACC = (E/V)×Re + (D/V)×Rd×(1−T) [Damodaran BC-12]
+  │
+  └─ VAT metadata → TAX domain (reference only, no calculation impact)
+
+WACC Calculation (CFN-001):
+  └─ Rd: pre-tax cost of debt
+  └─ T: taxRate from SYS-102
+  └─ Rd × (1 - T): after-tax cost of debt
+```
+
+---
+
+## §6.1 Screen Item Traceability
+
+> **Screen**: SYS-102 — Thuế suất mô hình (TNDN / VAT tham chiếu)
+> **Screen Type**: S3 Settings | **Density**: D2 | **Anchor**: taxForm
+> **Screen Role**: settings | **Pattern**: PATTERN-006 (Form with Sections)
+
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction | BC |
+|---|---|---|---|---|---|---|---|---|
+| 1 | headerTitle | DISPLAY | Page title - Thuế suất mô hình | — | — | Static | — | — |
+| 2 | thueSuatTNDNInput | INPUT | TaxRateVO — thuế TNDN (%) | TaxModelSettingsDTO.taxRate | UC-SYS102-002 | LOADED | Change → dirty | BC-12 |
+| 3 | thueSuatTNDNLabel | DISPLAY | TaxRateVO — label % hiện tại | TaxModelSettingsDTO.taxRate | UC-SYS102-002 | LOADED | — | BC-12 |
+| 4 | phuongPhapVATDropdown | SELECT | VatMethodVO — phương pháp VAT | TaxModelSettingsDTO.vatMethod | UC-SYS102-002 | LOADED | Change → dirty | — |
+| 5 | kyKeKhaiVATDropdown | SELECT | VatPeriodVO — kỳ kê khai VAT | TaxModelSettingsDTO.vatPeriod | UC-SYS102-002 | LOADED | Change → dirty | — |
+| 6 | vatMethodInfo | DISPLAY | VatMethodInfoVO — tooltip PP VAT | — | UC-SYS102-002 | LOADED | — | — |
+| 7 | vatPeriodInfo | DISPLAY | VatPeriodInfoVO — tooltip kỳ VAT | — | UC-SYS102-002 | LOADED | — | — |
+| 8 | rangeValidationError | STATUS | ValidationErrorVO — thuế 0-50% | — | UC-SYS102-002 | DIRTY | — (shown if out of range) | BC-12 |
+| 9 | saveBtn | COMMAND | SaveTaxModelSettings command — lưu | — | UC-SYS102-002 | DIRTY | Click → save | — |
+| 10 | cancelBtn | COMMAND | DiscardChanges command — hủy | — | UC-SYS102-002 | DIRTY | Click → discard | — |
+| 11 | loadingState | FEEDBACK | Loading skeleton | — | UC-SYS102-001 | LOADING | — | — |
+| 12 | savedIndicator | FEEDBACK | Saved confirmation | — | UC-SYS102-002 | SAVED | — | — |
+| 13 | errorState | FEEDBACK | ErrorMessageVO — lỗi | — | UC-SYS102-002 | ERROR | — + retry | — |
+
+**Total: 13 screen items. Target: >= 10. Status: PASS.**
+
+---
+
+## 10. Service Algorithm Index
+
+| ALGO-ID | Service Method | Input | Output | File |
+|---|---|---|---|---|
+| ALGO-SYS102-001 | getTaxModelSettings | — | TaxModelSettings | domain/service/ALGO-SYS102-001_get-tax-model-settings.md |
+| ALGO-SYS102-002 | saveTaxModelSettings | TaxModelSettings | TaxModelSettings | domain/service/ALGO-SYS102-002_save-tax-model-settings.md |
+| ALGO-SYS102-003 | getAfterTaxCostFactor | — | number | domain/service/ALGO-SYS102-003_after-tax-cost-factor.md |

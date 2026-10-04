@@ -390,24 +390,28 @@ ACC-001 canonical (TEMPLATE)
 
 ---
 
-## CURRENT STATUS (từ MATRIX.md)
+## CURRENT STATUS (2026-10-05, after step-2 batch run)
 
 | Skill | Done | Pending |
 |-------|------|---------|
-| uk-research | ~68 | 0 |
-| uk-domain | entity/68 | domain/design/16 stubs + ALGO/65 missing |
-| uk-design | 15 | 53 |
-| uk-review | 0 | 68 |
-| uk-code | 0 | 68 (blocked) |
+| uk-research | 58/58 ✅ | 0 |
+| uk-domain | 58/58 design ✅, 57 ALGO, 92 UC | §10 Index 16/58, remaining ALGO + UC gaps |
+| uk-design | §7=58/58 ✅, 5 READY | 53 need §36A/§36B/BC/I18N |
+| uk-review | 0/58 | 5 READY → review, 53 PENDING |
+| uk-code | 0/58 | BLOCKED (waiting step-4 PASS) |
 
 ## DOMAIN GAP (Step-2 remaining work)
 
 | Gap | Count | Status |
 |-----|-------|--------|
-| domain/design.md stubs (< 2KB) | 16 | Need full rewrite |
-| domain/service/ALGO-*.md | 0 exist | Need 65 screens × 1-5 ALGOs |
-| domain/usecase/UC-*.md | ~0 exist | Need 68 screens × 1-5 UCs |
-| domain/design.md §10 ALGO Index | 0 | Need 68 tables |
+| domain/design.md | 58/58 | ✅ DONE (13 stubs rewritten 2026-10-05) |
+| domain/service/ALGO-*.md | 57 exist | Remaining: GOV/DAT/PFL/SET/SYS/TAX/TSX/UID |
+| domain/usecase/UC-*.md | 92 exist | Remaining: GOV/SEC/TAX/TSX/UID partial |
+| domain/design.md §10 ALGO Index | 16/58 | Remaining: 42 screens need §10 Index added |
+
+**13 Stubs rewritten:** ANL/001 (21KB), UID/002 (17KB), TAX/001 (16KB), ORD/001 (14KB), DAT/103 (13KB), SEC/001 (12KB), TSX/101 (12KB), TSX/102 (11KB), SYS/104 (11KB), SYS/105 (11KB), SYS/107 (11KB), SYS/102 (8KB), SYS/103 (8KB). Total +162KB.
+
+**5 READY for step-4:** ANL-001, ANL-002, GOV-001, UID-001, UID-002
 
 **Step-2 deliverables từ ACC-001 canonical:**
 - `domain/design.md` — 10 DDD sections (BC, events, concepts, VOs, entities, rules, state, service, lineage, ALGO index + §6.1 traceability)
