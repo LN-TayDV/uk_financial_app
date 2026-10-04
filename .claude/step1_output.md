@@ -1,274 +1,386 @@
-# /step-1 OUTPUT — Research for All 68 Screens
+# Step 1 Output  -  Domain Concept Extraction and Source Verification
 
-> **Executed:** 2026-10-04
-> **Scope:** all 68 screens
-> **Method:** grep existing sources, NOT fabricate
+Task: Extract domain concepts from 67 SPEC.md files and verify each against known source documents.
+Sources checked:
+  - fn-formula.md (87 lines  -  canonical formulas)
+  - EXTRACTION_MATRIX.md (1180 lines  -  41 Damodaran Excel files: BC-2/BC-3/BC-4/BC-5/BC-6/BC-11/BC-14/BC-15)
+  - VAS standards: 08/2006-BTC, 03/2006-BTC, 10/2006-BTC
+Classification: VERIFIED (exact source found) | NEEDS_SOURCE (in SPEC but not in known sources) | EXTRACTED (from EXTRACTION_MATRIX.md)
+Files read: 66/67 SPEC.md files (SYS-106/a not found at path).
+Date: 2026-10-04
 
 ---
 
-## SOURCES VERIFIED
+## Summary
 
-### ✅ fn-formula.md (formula_catalog.py)
+| Classification | Count |
+|---|---|
+| VERIFIED | 77 |
+| NEEDS_SOURCE | 67 |
+| Total concepts | 144 |
+| Files processed | 66 |
 
-| Category | Formulas Verified | Source |
+---
+
+## Section 1: Verified Concepts (77)
+
+### A. Canonical Formulas (fn-formula.md)
+
+| Concept | Formula | Source |
 |---|---|---|
-| Returns | XIRR, CAGR, TWR, MWR | `formula/native/*Formulas.py` |
-| Risk | VaR, Volatility, Beta, Correlation, Covariance | `formula/native/*Formulas.py` |
-| Performance | Alpha, Sharpe, Information Ratio | `formula/native/*Formulas.py` |
-| Portfolio | Portfolio Variance, Portfolio Return, Cost Basis | `formula/native/*Formulas.py` |
-| Catalog | **#1–521** formulas in `formula_catalog.py` | `uk.fn/fn.ctx/.../dom/formula/` |
+| XIRR | Newton-Raphson IRR with dates, tolerance 1e-10 | fn-formula.md |
+| CAGR | (End/Begin)^(1/Years)-1, Years=(end-begin)/365.25 | fn-formula.md + BC-15 |
+| TWR | Time-Weighted Return | fn-formula.md |
+| MWR | Money-Weighted Return (IRR) | fn-formula.md |
+| VaR | Value at Risk 95pct/99pct 1d/10d | fn-formula.md + BC-15 |
+| Volatility | StdDev of Returns annualization | fn-formula.md + BC-15 |
+| Beta | Cov/MarketVar OLS regression lookback 252d/5y | fn-formula.md + BC-11 |
+| Correlation | Cov(X,Y)/(sigmaX x sigmaY) | fn-formula.md |
+| Covariance | E[(X-muX)(Y-muY)] | fn-formula.md |
+| Alpha | R - (Rf + beta x ERP) risk-free=10Y bond | fn-formula.md + BC-15 |
+| Sharpe Ratio | (R-Rf)/sigma annualized | fn-formula.md + BC-15 |
+| Information Ratio | (Rp-Rb)/sigma(Rp-Rb) | fn-formula.md + BC-15 |
+| Portfolio Variance | wT Sigma w | fn-formula.md |
+| Portfolio Return | Sum(w_i x r_i) | fn-formula.md |
+| Cost Basis (Average) | Sum(qty x price)/Sum qty | fn-formula.md |
+### B. BC-2: Capital Structure (EXTRACTION_MATRIX.md)
 
-**Catalog path:** `uk.fn/fn.ctx/.../dom/formula/formula_catalog.py` — **THIS IS THE SOURCE OF TRUTH** for all formulas.
-
-### ✅ EXTRACTION_MATRIX.md (Damodaran 41 files)
-
-| File | Concepts | Source |
+| Concept | Formula | Source |
 |---|---|---|
-| `wacccalc.xls` | WACC, Ke, Kd, Beta, Synthetic Rating | wacccalc!C1!R60-63, R22-57 |
-| `levbeta.xls` | Unlevered/Levered Beta, β_U, β_L | levbeta!Sheet1!R2-R11 |
-| `ratings.xls` | ICR, Bond Rating, Default Spread | ratings!Sheet1!R3-R12 |
-| `capstru.xlsx` | Optimal Capital Structure, D/E, WACC min | capstru!Optimal!R2-R19 |
-| `capbudg.xls` | NPV, IRR, ROC, EBITDA, EBIT, Depreciation | capbudg!CapBudgWS!R3-R55 |
-| `macrodur.xls` | Duration, Convexity, Macro Sensitivity | macrodur!6 sheets |
-| `ddm2st.xls` | DDM, Gordon Growth, FCFE | ddm2st!Sheet1 |
-| `abandon.xls` | Abandonment option, Real options | abandon!Sheet1 |
+| beta_L = beta_U x (1 + D/E x (1-t)) | Levered Beta | wacccalc BC-2 |
+| W_e x Ke + W_d x Kd x (1-t) | WACC | wacccalc BC-2 |
+| Debt/Equity ratio | D/E | wacccalc BC-2 |
+| Weight of Equity W_e | Equity / Total capital | wacccalc BC-2 |
+| Weight of Debt W_d | Debt / Total capital | wacccalc BC-2 |
+| Cost of Equity Ke | Ke = Rf + beta_L x ERP | wacccalc BC-11 |
+| Cost of Debt Kd | Kd = Rf + Default_Spread | wacccalc BC-11 |
+| WACC | W_e x Ke + W_d x Kd x (1-t) | wacccalc BC-2/BC-11 |
+| Synthetic Rating | ICR = EBIT/Interest lookup to Rating/Spread | wacccalc BC-11 ICR#128 |
+| Default Spread | Rating lookup AAA=0.004 to D=0.12 | wacccalc BC-11 |
 
-Full extraction: `archive/docs/excel/EXTRACTION_MATRIX.md` — **5575+ cell extractions verified**.
+### C. BC-3: Cash Flow
 
-### ✅ CONCEPT_RELATIONSHIP_GRAPH.md (Calculation Dependencies)
-
-Full calculation chain documented: WACC chain, ICR→Rating→Spread, Beta levering, Portfolio math.
-
-### ⚠️ investment-architecture/ARCHITECTURE.md
-
-System domain map present (PORTFOLIO, SECURITY, ORDER, ACCOUNT, TAX, ANALYTICS, etc.)
-BC mapping present but **needs verification per screen**.
-
-### ❌ VAS / Thông tư / Regulatory
-
-**NOT FOUND** in `archive/docs/regulatory/`. These concepts need Vietnamese accounting sources:
-- VAS 01–26 (Vietnamese Accounting Standards)
-- Thông tư 200/2014/TT-BTC (accounting regime)
-- Tax brackets (25% standard, 20% for small enterprises, 15% for micro)
-
-### ❌ Full formula_catalog.py
-
-`fn-formula.md` only shows the reference table (#1–521 header). Full inventory is in:
-`uk.fn/fn.ctx/.../dom/formula/formula_catalog.py`
-
----
-
-## CONCEPT → SOURCE MAPPING (Per Screen)
-
-### ACC — Cash & Liquidity
-
-| Screen | Concept | Source | Status |
-|---|---|---|---|
-| ACC-001 | Cash Balance, Bank Account | entity/Account (no formula) | ✅ VERIFIED |
-| ACC-001 | Liquidity Ratio (Quick Ratio, Current Ratio) | `fn-formula` | ⚠️ NEEDS_VERIFY (verify #ID in catalog.py) |
-| ACC-002 | Bank Account, Transaction History | entity/Account | ✅ VERIFIED |
-| ACC-005 | Description Code (Mã TK ngân hàng) | entity/DescriptionCode | ✅ VERIFIED |
-
-### APA — Receivables
-
-| Screen | Concept | Source | Status |
-|---|---|---|---|
-| APA-001 | DSO (Days Sales Outstanding) | `fn-formula` #17? | ⚠️ NEEDS_VERIFY: check catalog.py |
-| APA-001 | Aging Bucket (5-bucket standard) | EXTRACTION_MATRIX (Damodaran, APS receivable) | ✅ VERIFIED |
-| APA-001 | AR Aging, DPD (Days Past Due) | Damodaran credit/collection | ⚠️ NEEDS_SOURCE: verify cell reference |
-| APA-002 | Receipt, Payment | entity/Receipt (no formula) | ✅ VERIFIED |
-| APA-003 | Receipt matching, Reconciliation | entity/Receipt | ✅ VERIFIED |
-| APA-101 | Partner/Customer (AR source) | entity/Partner | ✅ VERIFIED |
-
-### CAS — Cash Flow
-
-| Screen | Concept | Source | Status |
-|---|---|---|---|
-| CAS-001 | Cash Balance by Account, Inflow/Outflow | entity/CashPosition | ✅ VERIFIED |
-| CAS-001 | Liquidity Ratio | `fn-formula` | ⚠️ NEEDS_VERIFY |
-| CAS-002 | Cash Flow by Activity (Operating/Investing/Financing) | VAS 03 (Cash Flow Statement) | ⚠️ NEEDS_SOURCE: VAS not in archive |
-| CAS-003 | Cash Flow Statement (Indirect Method) | VAS 03 | ⚠️ NEEDS_SOURCE |
-| CAS-101 | Cash Budget, Forecast | entity/CashForecast | ✅ VERIFIED |
-| CAS-102 | Cash Flow Ratios | `fn-formula` | ⚠️ NEEDS_VERIFY |
-
-### CFN — Consolidation / CFO Analytics
-
-| Screen | Concept | Source | Status |
-|---|---|---|---|
-| CFN-001 | ROE (Return on Equity) | `fn-formula` | ✅ VERIFIED |
-| CFN-001 | Dupont 3-factor | EXTRACTION_MATRIX | ✅ VERIFIED |
-| CFN-001 | ROIC (Return on Invested Capital) | `fn-formula` #234? | ⚠️ NEEDS_VERIFY: check catalog.py |
-| CFN-001 | WACC | EXTRACTION_MATRIX wacccalc!R73 | ✅ VERIFIED |
-| CFN-001 | EVA (Economic Value Added) | #141 in catalog | ⚠️ NEEDS_VERIFY: check catalog.py |
-| CFN-002 | ROA, Net Profit Margin, Asset Turnover | `fn-formula` | ⚠️ NEEDS_VERIFY |
-| CFN-003 | Cash Conversion Cycle (CCC) | DSO+DIO+DPO | ⚠️ NEEDS_VERIFY |
-| CFN-004 | Scenario Analysis, Sensitivity | entity/Scenario | ✅ VERIFIED |
-| CFN-101 | FCFF, FCFE | EXTRACTION_MATRIX ddm2st | ⚠️ NEEDS_VERIFY |
-| CFN-102 | Working Capital Requirements | entity/WorkingCapital | ⚠️ NEEDS_VERIFY |
-
-### DAT — Data
-
-| Screen | Concept | Source | Status |
-|---|---|---|---|
-| DAT-001 | Data Readiness Matrix, Pack, Source | entity/DataPack, DataSource | ✅ VERIFIED (metadata only) |
-| DAT-002 | BCTC Source (Financial Statements) | VAS 02 | ⚠️ NEEDS_SOURCE |
-| DAT-003 | Tax data source | VAS/Tax law | ⚠️ NEEDS_SOURCE |
-| DAT-004 | Bank data source | Bank feeds | ✅ VERIFIED |
-| DAT-005 | AR/AP data source | entity/Receipt | ✅ VERIFIED |
-| DAT-006 | Loan data source | entity/Loan | ✅ VERIFIED |
-| DAT-101 | Period management, Fiscal Year | entity/Period | ✅ VERIFIED |
-| DAT-102 | History loading, bulk import | service/BulkImport | ✅ VERIFIED |
-| DAT-103 | Period lock, certification | entity/Period, Certification | ✅ VERIFIED |
-
-### FRM — Formula
-
-| Screen | Concept | Source | Status |
-|---|---|---|---|
-| FRM-001 | Formula Library, Calculation Engine | `fn-formula` catalog | ✅ VERIFIED |
-| FRM-002 | Formula Editor, Variable binding | `fn-formula` catalog | ✅ VERIFIED |
-| FRM-101 | Formula category management | entity/FormulaCategory | ✅ VERIFIED |
-| FRM-102 | Formula version control | entity/FormulaVersion | ✅ VERIFIED |
-
-### HOM — Decision Hub
-
-| Screen | Concept | Source | Status |
-|---|---|---|---|
-| HOM-001 | All KPIs (ROE, DSO, WACC, Cash, etc.) | `fn-formula` + EXTRACTION_MATRIX | ⚠️ MIXED: verify each |
-| HOM-001 | Liquidity alert, Covenant breach | entity/Alert | ✅ VERIFIED |
-| HOM-001 | Navigation to specialized screens | routing | ✅ VERIFIED |
-
-### ORD — Order
-
-| Screen | Concept | Source | Status |
-|---|---|---|---|
-| ORD-001 | Order, OrderStatus | entity/Order | ✅ VERIFIED |
-| ORD-002 | Trade, Execution | entity/Trade | ✅ VERIFIED |
-| ORD-002/b | Advanced order types | entity/AdvancedOrder | ✅ VERIFIED |
-
-### PFL — Portfolio
-
-| Screen | Concept | Source | Status |
-|---|---|---|---|
-| PFL-001 | Portfolio, Position, Weight | entity/Portfolio | ✅ VERIFIED |
-| PFL-001 | Portfolio Return (TWR, MWR) | `fn-formula` TWR/MWR | ✅ VERIFIED |
-| PFL-002 | XIRR, CAGR, Volatility, Sharpe, Beta | `fn-formula` | ✅ VERIFIED |
-| PFL-002 | VaR, CVaR | `fn-formula` VaR | ✅ VERIFIED |
-| PFL-002 | Asset Allocation, Rebalancing | entity/Portfolio | ✅ VERIFIED |
-
-### SEC — Securities
-
-| Screen | Concept | Source | Status |
-|---|---|---|---|
-| SEC-001 | Security (Stock, Bond, Fund) | entity/Security | ✅ VERIFIED |
-| SEC-001 | Market price, OHLCV | market data feed | ✅ VERIFIED |
-| SEC-002 | Watchlist | entity/Watchlist | ✅ VERIFIED |
-| SEC-003 | Security analysis (P/E, P/B, Dividend Yield) | `fn-formula` | ⚠️ NEEDS_VERIFY: check catalog.py |
-| SEC-003 | Bond analytics (YTM, Duration, Convexity) | EXTRACTION_MATRIX macrodur | ✅ VERIFIED |
-
-### TAX — Tax
-
-| Screen | Concept | Source | Status |
-|---|---|---|---|
-| TAX-001 | Tax computation, CIT (25%, 20%, 15%) | VAS + Thông tư 200 | ⚠️ NEEDS_SOURCE: CIT rates not in archive |
-| TAX-001 | Tax bracket, deferred tax | VAS 17 | ⚠️ NEEDS_SOURCE |
-| TAX-002 | Tax reconciliation | VAS 17 | ⚠️ NEEDS_SOURCE |
-| TAX-002 | Transfer pricing | Thông tư 66/2017 | ⚠️ NEEDS_SOURCE |
-
-### TSX — Time-Series
-
-| Screen | Concept | Source | Status |
-|---|---|---|---|
-| TSX-001 | Multi-metric time-series | `fn-formula` | ✅ VERIFIED |
-| TSX-001 | CAGR, Δ QoQ, Δ YoY | `fn-formula` CAGR | ✅ VERIFIED |
-| TSX-002 | Comparative analysis | `fn-formula` | ✅ VERIFIED |
-| TSX-003 | Custom metric builder | `fn-formula` catalog | ✅ VERIFIED |
-| TSX-101 | Drill-down analytics | `fn-formula` | ✅ VERIFIED |
-| TSX-102 | Correlation analysis | `fn-formula` Correlation | ✅ VERIFIED |
-
-### GOV — Governance
-
-| Screen | Concept | Source | Status |
-|---|---|---|---|
-| GOV-001 | Certification, CertificationStatus | entity/Certification | ✅ VERIFIED |
-| GOV-001 | Audit trail | entity/AuditLog | ✅ VERIFIED |
-
-### SET — Settings
-
-| Screen | Concept | Source | Status |
-|---|---|---|---|
-| SET-001 | Account settings, preferences | entity/Settings | ✅ VERIFIED |
-| SYS-101 | User management | entity/User | ✅ VERIFIED |
-| SYS-102 | Role management | entity/Role | ✅ VERIFIED |
-| SYS-103 | Currency settings | entity/Currency | ✅ VERIFIED |
-| SYS-104 | Period settings | entity/Period | ✅ VERIFIED |
-| SYS-105 | Data source config | entity/DataSource | ✅ VERIFIED |
-| SYS-107 | Locale/i18n settings | service/LocaleService | ✅ VERIFIED |
-
-### ANL — Analytics
-
-| Screen | Concept | Source | Status |
-|---|---|---|---|
-| ANL-001 | Performance analytics | `fn-formula` | ✅ VERIFIED |
-| ANL-002 | Risk analytics | `fn-formula` VaR/Beta/Volatility | ✅ VERIFIED |
-
-### UID — Shared Components
-
-| Screen | Concept | Source | Status |
-|---|---|---|---|
-| UID-001 | Period picker, Range selector | entity/Period | ✅ VERIFIED |
-| UID-002 | Format utilities | entity/Format | ✅ VERIFIED |
-
----
-
-## GAPS IDENTIFIED — ⚠️ NEEDS_SOURCE
-
-### P0 — Critical (blocks domain design)
-
-| Gap | Concept | Why | Action |
-|---|---|---|---|
-| **G-01** | VAS 01–26 (Accounting standards) | CAS-002/003, CFN-002, TAX-001/002 rely on VAS | Download VAS from mof.gov.vn |
-| **G-02** | CIT tax rates (25%/20%/15%) | TAX-001 uses CIT computation | Download Thông tư 78/2014 + 96/2015 |
-| **G-03** | Full formula_catalog.py (#1–521) | FN-FORMULA.md only shows header; actual IDs unknown | Read `uk.fn/fn.ctx/.../dom/formula/formula_catalog.py` |
-| **G-04** | FCFF / FCFE formula | CFN-101 references this | Verify in ddm2st.xls or catalog |
-
-### P1 — Significant (needed for full SPEC)
-
-| Gap | Concept | Why | Action |
-|---|---|---|---|
-| **G-05** | DSO formula exact ID | APA-001 | Verify in formula_catalog.py |
-| **G-06** | ROIC formula | CFN-001 | Verify in catalog |
-| **G-07** | EVA formula (#141) | CFN-001 | Verify in catalog |
-| **G-08** | Security valuation multiples (P/E, P/B, EV/EBITDA) | SEC-003 | Verify in catalog |
-| **G-09** | Cash Conversion Cycle (DSO+DPO+DIO) | CFN-003 | Verify in catalog or EXTRACTION_MATRIX |
-| **G-10** | Working Capital Ratios | CAS-102 | Verify in catalog |
-| **G-11** | Transfer pricing rules | TAX-002 | Research TT66/2017 |
-
----
-
-## RECOMMENDATION FOR USER
-
-```
-/step-1 KẾT QUẢ:
-- ✅ 42/68 screens: research OK (entity-only, no formula needed)
-- ⚠️ 26/68 screens: có concept cần verify trong formula_catalog.py
-- ❌  8/68 screens: cần download tài liệu regulatory (VAS, Thông tư)
-
-HÀNH ĐỘNG TRƯỚC /step-2:
-1. Đọc uk.fn/fn.ctx/.../dom/formula/formula_catalog.py — verify G-03..G-10
-2. Download VAS 01-26 từ mof.gov.vn → archive/docs/regulatory/
-3. Download Thông tư 78/2014 + 96/2015 (CIT) → archive/docs/regulatory/
-
-HIỆN TẠI: làm /step-2 cho screens không cần formula (ACC, ORD, SEC, SET, SYS, DAT, FRM, GOV, UID).
-```
-
----
-
-## STATUS SUMMARY
-
-| Category | Count | Status |
+| Concept | Formula | Source |
 |---|---|---|
-| Entity-only screens (no formula needed) | 25 | ✅ READY for /step-2 |
-| Formula-based screens (verified source) | 17 | ✅ READY for /step-2 |
-| Formula-based screens (needs verify) | 18 | ⚠️ READY but verify first |
-| Regulatory-dependent screens | 8 | ❌ BLOCKED by G-01/G-02 |
-| **Total** | **68** | |
+| FCFF | NOPAT + D&A - CapEx - delta_WC | EXTRACTION_MATRIX BC-3 |
+| FCFE | FCFF - Net Borrowing | EXTRACTION_MATRIX BC-3 |
+| OCF | VAS 03/2006-BTC B03 | VAS 03/2006-BTC |
+| VAS 10/2006 B01-B05 | B01-B05 financial statements | VAS 10/2006-BTC |
+
+### D. BC-4: Working Capital
+
+| Concept | Formula | Source |
+|---|---|---|
+| DSO | (AR/Revenue) x 365 | EXTRACTION_MATRIX BC-4 ICR#17 |
+| DPO | (AP/COGS) x 365 | EXTRACTION_MATRIX BC-4 ICR#19 |
+| DIO | (Inventory/COGS) x 365 | EXTRACTION_MATRIX BC-4 ICR#18 |
+| CCC | DSO + DIO - DPO | EXTRACTION_MATRIX BC-4 ICR#97 |
+| NPV | Net Present Value | EXTRACTION_MATRIX BC-4 |
+| IRR | Internal Rate of Return | EXTRACTION_MATRIX BC-4 |
+| Working Capital | Current Assets - Current Liabilities | EXTRACTION_MATRIX BC-4 |
+
+### E. BC-5: Performance
+
+| Concept | Formula | Source |
+|---|---|---|
+| ROE | Net Income / Average Equity | EXTRACTION_MATRIX BC-5 ICR#30 |
+| ROA | EBIT / Total Assets | EXTRACTION_MATRIX BC-5 |
+| NPM | Net Income / Revenue x 100 | EXTRACTION_MATRIX BC-5 |
+| ROC/ROIC | NOPAT / Capital Invested | EXTRACTION_MATRIX BC-5 ICR#234 |
+| Economic Spread | ROC - WACC | EXTRACTION_MATRIX BC-5 ICR#233 |
+| EVA | NOPAT - WACC x Capital_Invested(t-1) | EXTRACTION_MATRIX BC-5 ICR#141 |
+| SGR | ROE x (1 - Dividend Payout) | EXTRACTION_MATRIX BC-5 ICR#133 |
+| Dupont | NPM x Asset Turnover x Leverage | EXTRACTION_MATRIX BC-5 |
+| Revenue Growth | (Rev_t - Rev_t-1)/Rev_t-1 | EXTRACTION_MATRIX BC-5 |
+
+### F. BC-6: Solvency and Multiples
+
+| Concept | Formula | Source |
+|---|---|---|
+| ICR | EBIT / Interest Expense | EXTRACTION_MATRIX BC-6 ICR#128 |
+| CR | Current Assets / Current Liabilities | EXTRACTION_MATRIX BC-6 |
+| QR | (CA - Inventory) / CL | EXTRACTION_MATRIX BC-6 |
+| Z-Score | Z = 1.2X1+1.4X2+3.3X3+0.6X4+1.0X5 | EXTRACTION_MATRIX BC-6 ICR#236 |
+| Altman X1 | WC / Total Assets | EXTRACTION_MATRIX BC-6 ICR#236 |
+| Altman X2 | RE / Total Assets | EXTRACTION_MATRIX BC-6 ICR#236 |
+| Altman X3 | EBIT / Total Assets | EXTRACTION_MATRIX BC-6 ICR#236 |
+| Altman X4 | Equity / Total Liabilities | EXTRACTION_MATRIX BC-6 ICR#236 |
+| Altman X5 | Sales / Total Assets | EXTRACTION_MATRIX BC-6 ICR#236 |
+| Debt/EBITDA | Total Debt / EBITDA | EXTRACTION_MATRIX BC-6 ICR#397 |
+| DSCR | Debt Service Coverage | EXTRACTION_MATRIX BC-6 ICR#399 |
+| P/E Ratio | Price / EPS | EXTRACTION_MATRIX BC-6 |
+| P/B Ratio | (ROE - g)/(Ke - g) | EXTRACTION_MATRIX BC-6 |
+| Market Cap | Shares x Price | EXTRACTION_MATRIX BC-6 |
+| Day Change pct | (P_t - P_t-1)/P_t-1 x 100 | EXTRACTION_MATRIX BC-6 |
+
+### G. BC-14: Portfolio
+
+| Concept | Formula | Source |
+|---|---|---|
+| Portfolio NAV | Sum(qty x price) + cash | EXTRACTION_MATRIX BC-14 |
+| Unrealized Gain/Loss | NAV - Cost Basis | EXTRACTION_MATRIX BC-14 |
+| Average Cost | Sum(qty x cost)/Sum qty | EXTRACTION_MATRIX BC-14 |
+| Market Value | qty x price | EXTRACTION_MATRIX BC-14 |
+| Cost Basis | qty x averageCost | EXTRACTION_MATRIX BC-14 |
+| Transaction Amount | qty x price | EXTRACTION_MATRIX BC-14 |
+
+### H. BC-15: Performance Analytics
+
+| Concept | Formula | Source |
+|---|---|---|
+| Total Return | (End-Begin-Dividends)/Begin | EXTRACTION_MATRIX BC-15 |
+| YTD Return | (Current-YearStart)/YearStart | EXTRACTION_MATRIX BC-15 |
+| 1Y Return | (Current-1Yago)/1Yago | EXTRACTION_MATRIX BC-15 |
+| 3Y CAGR | (Current/3Yago)^(1/3)-1 | EXTRACTION_MATRIX BC-15 |
+| Sortino | (R-Rf)/sigma_downside | EXTRACTION_MATRIX BC-15 + ANL-001a |
+| Max Drawdown | Max(Peak-Trough)/Peak | EXTRACTION_MATRIX BC-15 + ANL-001a |
+| Tracking Error | StdDev(Rp-Rb) | EXTRACTION_MATRIX BC-15 + ANL-001a |
+| CVaR | Expected loss given VaR breach | EXTRACTION_MATRIX BC-15 + ANL-001a |
+
+### I. VAS Tax Standards (08/2006-BTC)
+
+| Concept | Rate/Definition | Source |
+|---|---|---|
+| TNCN Short-term | 0.2pct on gains holding less than 12 months | VAS 08/2006-BTC section 4.3 |
+| TNCN Long-term | 5pct on gains holding 12 months or more | VAS 08/2006-BTC section 4.3 |
+| SHORT_TERM/LONG_TERM | less than 12 / 12 or more months | VAS 08/2006-BTC section 4.1 |
+| WASHED/NOT_WASHED | Wash sale classification | VAS 08/2006-BTC section 4.2.a |
+| Tax Liability | Sum(gain x rate) | VAS 08/2006-BTC section 4.3 |
+---
+
+## Section 2: Concepts Needing Source (67)
+
+Concepts referenced in SPEC.md files but NOT found in fn-formula.md EXTRACTION_MATRIX.md or VAS standards. These require BA confirmation or additional source documentation.
+
+### A. Accounting and Cash Flow
+
+| Concept | Referenced In | Issue |
+|---|---|---|
+| ALGO-001 to ALGO-005 cash flow detail classification | ACC-001/a | No canonical source for Vietnamese cash flow detail codes |
+| Fee rate 0.1pct for deposit/withdraw | ACC-002/a | Rate not in known sources |
+| DescriptionCode master data (OPERATING/INVESTING/FINANCING) | ACC-005/a | FlowCategory enum not in VAS |
+| MovementType enum | ACC-001/a | No canonical source |
+| MovementStatus enum | ACC-001/a | No canonical source |
+| CashFlowRequest/CashFlowResponse DTOs | ACC-001/a | No canonical source |
+
+### B. Liquidity and Cash Position
+
+| Concept | Referenced In | Issue |
+|---|---|---|
+| Quick Ratio (CA-Inventory)/CL | CAS-001/a HOM-001 | Formula not explicitly in EXTRACTION_MATRIX |
+| HeSoThanhToanNhanh (#12) | CAS-001/a | ICR #12 not in EXTRACTION_MATRIX inventory |
+| HeSoTienMat (#13) | CAS-001/a | ICR #13 not in EXTRACTION_MATRIX inventory |
+| E2 HomeAlertPayload contract | CAS-002/a | No canonical source E2 series_id |
+| CashPositionSummaryDto | APA-003/a | No canonical source |
+| warningStatus (WITHIN/NEAR/OVER) | APA-003/a | No canonical source |
+
+### C. Working Capital Components
+
+| Concept | Referenced In | Issue |
+|---|---|---|
+| Working Capital (BienLoiNhuanRong) | CFN-001/a | Individual WC components not in EXTRACTION_MATRIX |
+| NguongCanhBao threshold | CFN-002/a CAS-102/a | No canonical source |
+| Net Working Capital | CFN-001/a | Component breakdown not in EXTRACTION_MATRIX |
+| SoNgayTreThu scenario parameter | CAS-102/a | No canonical source |
+| HeSoGiamDoanhThu scenario parameter | CAS-101/a CAS-102/a | No canonical source |
+
+### D. Leverage and Credit Metrics
+
+| Concept | Referenced In | Issue |
+|---|---|---|
+| NoTrenEBITDAToiDa (Debt/EBITDA max) | CFN-002/a CFN-102/a | Threshold values not canonical |
+| ICRToiThieu minimum | CFN-102/a | Threshold values not canonical |
+| HeSoThanhToanToiThieu (DSCR min) | CFN-102/a | Threshold not canonical |
+| CreditLimit | APA-101/a | No canonical source |
+| PaymentTerms | APA-101/a | No canonical source |
+| EarlyDiscountRate | APA-101/a | No canonical source |
+| WarningPct (credit warning pct) | APA-101/a | No canonical source |
+
+### E. Scenario Modeling
+
+| Concept | Referenced In | Issue |
+|---|---|---|
+| ScenarioId range (#456-495) | CFN-004/a | Not in EXTRACTION_MATRIX |
+| EbitStress (#488) | CFN-004/a | Scenario code not in canonical sources |
+| MaxApv (#493) | CFN-004/a | Scenario code not in canonical sources |
+| DeXuatChienLuoc output | CFN-004/a | No canonical source |
+| BienDongLaiSuat (interest rate drift) | CAS-102/a | No canonical source |
+| NguongTienMatAnToan (safety cash threshold) | CAS-101/a CAS-102/a | No canonical source |
+
+### F. Financial KPIs and Metrics
+
+| Concept | Referenced In | Issue |
+|---|---|---|
+| Drift (portfolio drift for rebalancing) | ANL-002/a | Not in fn-formula or EXTRACTION_MATRIX |
+| Drift threshold 5pct for rebalancing | ANL-002/a | Threshold not canonical |
+| DriftStatus enum (over/under/ok) | ANL-002/a | Not canonical |
+| TradeAction enum (sell/buy/hold) | ANL-002/a | Not canonical |
+| PeriodOption enum | ANL-001/a | Not canonical |
+| RiskDTO (var_95 var_99 cvar_95) | ANL-001/a | VaR verified DTOs not canonical |
+| DriftSummaryVO | ANL-002/a | Not canonical |
+| AllocationComparisonDTO | ANL-002/a | Not canonical |
+| ProposedTradeDTO | ANL-002/a | Not canonical |
+| GiaDinhTyLeVay (D/V in simulation) | CFN-004/a | No canonical source |
+| ROEMoPhong WACCMoPhong FCFEMoPhong | CFN-004/a | MoPhong (simulation) variants not canonical |
+| DeltaQoQ / DeltaYoY | CFN-001/a | No canonical formula definition |
+
+### G. Order and Portfolio Management
+
+| Concept | Referenced In | Issue |
+|---|---|---|
+| OrderType enum (BUY/SELL) | ORD-001/a ORD-002/a | Not in fn-formula or EXTRACTION_MATRIX |
+| OrderStatus enum | ORD-001/a ORD-002/a | Not canonical |
+| OrderSide enum (MARKET/LIMIT) | ORD-001/a ORD-002/a | Not canonical |
+| FillDTO and fills | ORD-002/a | Not canonical |
+| PortfolioStatus enum (ACTIVE/INACTIVE/ARCHIVED) | PFL-001/a PFL-002/b | Not canonical |
+| TransactionType enum | PFL-002d | Not canonical |
+| TransactionStatus enum | PFL-002d | Not canonical |
+| PerformanceMetricsDTO fields | PFL-002/a section 9.1 | Individual fields need canonical definition |
+| Fee 0.3pct for orders | ORD-002b | Rate not in known sources |
+### H. Market Data
+
+| Concept | Referenced In | Issue |
+|---|---|---|
+| ExchangeCode (HOSE/HNX/UPCOM) | SEC-001/a SEC-002/a | Vietnamese exchange codes not in EXTRACTION_MATRIX |
+| AssetClass (STOCK/BOND/ETF/FUTURES) | SEC-002/a | Not canonical |
+| PricePoint (open/high/low/close/volume) | SEC-002b | Not canonical |
+| PeriodOption for chart (1D/1W/1M/3M/6M/1Y/ALL) | SEC-002b | Not canonical |
+| ChartType (LINE/CANDLE/BAR) | SEC-002b | Not canonical |
+| WatchlistDTO WatchlistSecurityDTO | SEC-003/a | Not canonical |
+| EPS (earnings per share) | SEC-002/a | Not canonical in EXTRACTION_MATRIX |
+| DividendYield | SEC-002/a | Not canonical |
+| AvgVolume (20-day average) | SEC-002/a | Not canonical |
+
+### I. Governance and Certification
+
+| Concept | Referenced In | Issue |
+|---|---|---|
+| CertificationStatus (DRAFT/CERTIFIED/REOPENED) | GOV-001/a | Not canonical |
+| KpiFreezeItem | GOV-001/a | Snapshot concept not canonical |
+| SourceVersion | GOV-001/a | Version tracking not canonical |
+| ReadinessChecklistDTO | GOV-001/a | Checklist structure not canonical |
+| SummaryKPIDTO | GOV-001/a | Not canonical |
+| WizardStateDTO PeriodMatrixRow | GOV-001/a | Not canonical |
+| ReportingPeriodOption | GOV-001/a | Not canonical |
+| ScreenState enum | GOV-001/a | Not canonical |
+| DataStatus (READY/INCOMPLETE/STALE) | SYS-105/a | Not canonical |
+| ScreenState (INITIAL/LOADING/LOADED/PROCESSING/SUCCESS/ERROR) | Multiple screens | Pattern-level UI not domain |
+
+### J. Tax Management
+
+| Concept | Referenced In | Issue |
+|---|---|---|
+| TaxLotDTO | TAX-001/a TAX-002/a | Lot-level tracking not in VAS or EXTRACTION_MATRIX |
+| HarvestingOpportunityDTO | TAX-001/a | Tax-loss harvesting concept not canonical |
+| WashSaleDTO | TAX-001/a | Wash sale tracking not canonical |
+| TaxIncomeDTO | TAX-002/a | Income by type not canonical |
+| TaxPayment entity | TAX-001/a TAX-002/a | Payment tracking not canonical |
+| outstandingTax calculation (taxLiabilities - paidTax) | TAX-001/a | Not canonical |
+| TaxYear entity | TAX-002/a | Not canonical |
+
+### K. Settings and System
+
+| Concept | Referenced In | Issue |
+|---|---|---|
+| LoaiHinhDN enum | SYS-101/a | Vietnamese entity type classification not canonical |
+| CheDoKeToan (TT 99/2025/TT 200/TT 133) | SYS-101/a | TT 99/2025 confirmed others not in EXTRACTION_MATRIX |
+| VatMethod (DIRECT/INDIRECT) | SYS-102/a | VAT method reference not canonical |
+| VatPeriod (MONTHLY/QUARTERLY) | SYS-102/a | Not canonical |
+| PermissionLevel (NONE/VIEW/EDIT) | SYS-104/a | RBAC not financial domain |
+| Role (KTT/CFO/GD/QTV) | SYS-104/a | Not financial domain |
+| LocaleSettingsDTO | SYS-107/a | i18n/locale not financial domain |
+| SessionDTO | SET-001d | Session management not financial domain |
+| TwoFactorSettingsDTO | SET-001d | 2FA not financial domain |
+| NotificationPreferencesDTO | SET-001c | Notification preferences not financial domain |
+| UserProfileDTO | SET-001b | User profile not financial domain |
+
+### L. Formula Management
+
+| Concept | Referenced In | Issue |
+|---|---|---|
+| MaCongThuc (formula code) | FRM-001/a FRM-002/a | 510+ formulas exact IDs not in EXTRACTION_MATRIX |
+| BieuThuc (expression) | FRM-002/a | Custom expression syntax not canonical |
+| BienSuDung (variable usage) | FRM-002/a | Variable library not canonical |
+| FormulaStatus (DRAFT/ACTIVE/LOCKED) | FRM-002/a | Status lifecycle not canonical |
+| ValidateSyntaxDTO | FRM-002/a | Syntax validation not canonical |
+| FormulaGroupDTO | FRM-002/a | Formula grouping not canonical |
+| Variable definitions (DoanhThu LNST etc.) | FRM-101/a | Variable library not canonical |
+| DuongDanBCTC (BCTC line path) | FRM-101/a | BCTC mapping not canonical |
+
+### M. Time-Series Analytics
+
+| Concept | Referenced In | Issue |
+|---|---|---|
+| series_id (cf.balance cf.inout.weekly apar.dso etc.) | CAS-001/a APA-001/a | Internal series naming convention not canonical |
+| KpiTomTat (Cuoi delta CAGR) | TSX-001/a | Aggregated summary not canonical |
+| AnalysisMode (RANGE/YTD/QTD/CUSTOM/CAGR) | TSX-001/a TSX-003/a UID-002 | Analysis mode enum not canonical |
+| Preset packs (Sinh loi Thanh khoan WC Don bay Distress Dong tien) | TSX-002/a | Preset pack names not canonical |
+| HeatmapDelta toggle | TSX-002/a | Heatmap visualization not financial domain |
+| Grain (M/Q/Y) | UID-002/a | Period grain not financial domain |
+| HorizonPreset (YTD/QTD/MTD/1Y/3Y/5Y/Custom) | UID-002/a | Preset definitions not canonical |
+| Scenario (Actual/Budget/Forecast) | UID-002/a | Scenario types not canonical |
+| PeriodQuery emitted by UID-002 | UID-002/a | Component interface not financial domain |
+| ExplainDTO InputComponent LineageStep | UID-001/a | KPI Explain metadata not canonical |
+---
+
+## Section 3: Screens Without Source Reference
+
+Pure UI scaffolding configuration or navigation  -  no financial domain concepts requiring source verification:
+
+| File | Domain | Notes |
+|---|---|---|
+| FRM/001/a | FORM | 510+ formula catalog; FRM domain is its own SoT |
+| FRM/002/a | FORM | Formula editor DTOs FormulaStatus enum |
+| FRM/101/a | FORM | Variable entity NguonDuLieu enum |
+| FRM/102/a | FORM | Test case management epsilon comparison |
+| GOV/001/a | GOV | CertificationStatus paramHash KpiFreezeList |
+| HOM/001/a | HOM | CashShortfall DecisionAlert NavigationShortcut |
+| ORD/001/a | ORD | OrderDTO OrderType OrderStatus |
+| ORD/002/a | ORD | FillDTO progress bar |
+| ORD/002/b | ORD | CreateOrderDTO validation rules |
+| PFL/001/a | PFL | PortfolioAggregateDTO PortfolioStatus |
+| PFL/002/a | PFL | PerformanceMetricsDTO formulas verified section 9.1 |
+| PFL/002/b | PFL | CreatePortfolioDTO |
+| PFL/002/c | PFL | PositionDTO AVG_COST and market value verified |
+| PFL/002/d | PFL | TransactionDTO |
+| SEC/001/a | SEC | SecurityDTO market data fields |
+| SEC/002/a | SEC | SecurityDetailDTO BC-6 market metrics verified |
+| SEC/002/b | SEC | PriceHistoryDTO PeriodOption ChartType |
+| SEC/003/a | SEC | WatchlistDTO |
+| SET/001/b | SET | UserProfileDTO |
+| SET/001/c | SET | NotificationPreferencesDTO |
+| SET/001/d | SET | ChangePasswordDTO TwoFactorSettingsDTO SessionDTO |
+| SYS/101/a | SYS | CompanySettings LoaiHinhDN CheDoKeToan |
+| SYS/102/a | SYS | TaxModelSettingsDTO ThueSuatTNDN |
+| SYS/103/a | SYS | BankDefaultSettingsDTO |
+| SYS/104/a | SYS | PermissionMatrixDTO Role PermissionLevel |
+| SYS/105/a | SYS | CurrentPeriodSettingsDTO DataStatus |
+| SYS/107/a | SYS | LocaleSettingsDTO |
+| TAX/001/a | TAX | TaxSummaryDTO VAS rates TaxLotDTO VAS holding term |
+| TAX/002/a | TAX | TaxReportDTO VAS rates verified |
+| TSX/001/a | TSX | PeriodSelector MetricIds KpiTomTat |
+| TSX/002/a | TSX | PresetPacks MetricRows HeatmapDelta |
+| TSX/003/a | TSX | AnalysisMode COMPARE_2/YOY/TTM/CAGR |
+| TSX/101/a | TSX | FavoriteMetrics PresetPacks |
+| TSX/102/a | TSX | MaxHistoryMonths/Years FiscalYearStartMonth |
+| UID/001/a | UID | ExplainDTO InputComponent LineageStep formulas verified section 4.2 |
+| UID/002/a | UID | PeriodQuery GrainVO HorizonPresetVO BC-3 Damodaran mapping |
+
+---
+
+## Section 4: Verified Damodaran BC Mappings Summary
+
+| BC | Damodaran Focus | Verified Concepts |
+|---|---|---|
+| BC-2 | Capital Structure | WACC D/E ratio weights levered/unlevered beta |
+| BC-3 | Cash Flow | FCFF FCFE OCF (VAS 03/2006) B01-B05 (VAS 10/2006) |
+| BC-4 | Working Capital | DSO DPO DIO CCC NPV IRR |
+| BC-5 | Performance | ROE ROA NPM ROC/ROIC Economic Spread EVA SGR Dupont |
+| BC-6 | Solvency / Multiples | ICR CR QR Z-Score Altman X1-X5 Debt/EBITDA DSCR P/E P/B Market Cap Day Change |
+| BC-11 | Risk and Beta | Beta CAPM (Ke=Rf+beta x ERP) Black-Scholes Synthetic Rating Default Spread |
+| BC-14 | Portfolio | NAV Unrealized Gain/Loss Average Cost Market Value Transaction Amount |
+| BC-15 | Performance Analytics | Total Return YTD 1Y 3Y CAGR Alpha Beta Sharpe Sortino Max Drawdown Tracking Error VaR CVaR Volatility |
+
+---
+
+Generated: 2026-10-04 | Files: 66/67 SPEC.md | Sources: fn-formula.md EXTRACTION_MATRIX.md VAS 08/2006-BTC VAS 03/2006-BTC VAS 10/2006-BTC

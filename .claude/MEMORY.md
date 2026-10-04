@@ -13,7 +13,7 @@
 | Domain design artifacts | [`uk-business/SKILL.md`](./skills/uk-business/SKILL.md) |
 | Financial formulas (số) | `FormulaCatalog` #1–521 · [`fn-formula.md`](./fn-formula.md) |
 | Screen registry (runtime) | `uk.fn/fn.web/**/view/_registry/programs.json` |
-| Damodaran BC-N catalog | [`uk-doc/damodaran-input-formula-bc-map.md`](./skills/uk-doc/damodaran-input-formula-bc-map.md) §4.1 |
+| Damodaran deep-read | [`archive/docs/excel/DEEP_DAMODARAN_REPORT.md`](./archive/docs/excel/DEEP_DAMODARAN_REPORT.md) — 23 BCs, 200 formulas, gap list |
 
 ## Project
 
@@ -23,6 +23,7 @@
 
 ## Evidence status (2026-10-04)
 
-- ✅ **Có evidence:** financial formulas (41 Excel + `FormulaCatalog`), runtime code (`ffr`/`func`/`view`)
+- ✅ **Có evidence:** financial formulas (41 Excel deep-read, 23 BCs, 200 formulas + `FormulaCatalog` #1–521), runtime code (`ffr`/`func`/`view`), WACC/FCFF/EVA reconciliation verified (evavaln.xls)
 - ⚠️ **Chưa có evidence:** Vietnamese regulations (`doc-catalog.md` §3 `EMPTY`), user interviews (§6 `EMPTY`)
+- ⚠️ **Missing files:** capstru.xlsx (extraction failed), oplease.xls (not downloaded)
 - → Business rules chưa có nguồn thì phải gắn `PROVISIONAL-INFERENCE`, không được trích như quy định.

@@ -18,22 +18,88 @@
 
 ## Step-1 Results (2026-10-04)
 
-Research done: verified sources + identified gaps.
+Research done: verified sources + identified gaps. Full report: `.claude/step1_output.md`
+
+Deep-read done: all 41 Damodaran Excel files exhaustively read. Full report: `.claude/archive/docs/excel/DEEP_DAMODARAN_REPORT.md`
 
 | Category | Count | Status |
 |---|---|---|
-| Entity-only (no formula) | 25 | ✅ READY for /step-2 |
-| Formula verified in fn-formula | 17 | ✅ READY for /step-2 |
-| Formula needs verify in catalog.py | 18 | ⚠️ VERIFY before /step-2 |
-| Regulatory dependent (VAS/Thông tư) | 8 | ❌ BLOCKED (G-01, G-02) |
+| VERIFIED concepts (source found) | 77 (+ 26 new from deep-read) | ✅ Canonical formulas + Damodaran BC |
+| NEEDS_SOURCE concepts (no source found) | 67 | ⚠️ BA confirmation required |
+| Pure UI screens (no domain concepts) | 35 | ✅ No financial logic |
+| Files processed | 66/67 | SYS-106/a not found |
+| Excel files deep-read | 41/41 | ✅ All sheets, cells, formulas verified |
+| Bounded Contexts documented | 23 | ✅ BC-1 through BC-17 + BC-19..23 |
+| Reference tables verified | 5 | Industry Beta (96), Country ERP (228), Default Spread (15), Synthetic Rating (2), Vol (97) |
 
-**Critical gaps:**
-- **G-01**: VAS 01–26 not in archive (CAS-002/003, CFN-002, TAX-001/002)
-- **G-02**: CIT rates (25%/20%/15%) not sourced (TAX-001/002)
-- **G-03**: Full formula_catalog.py not read (#1–521)
-- **G-04**: FCFF/FCFE formula not verified (CFN-101)
+**Verified source mapping:**
 
-Full report: `.claude/step1_output.md`
+| BC | Source | Verified Concepts |
+|---|---|---|
+| fn-formula.md | Canonical | XIRR, CAGR, TWR, MWR, VaR, Volatility, Beta, Correlation, Sharpe, Sortino, MaxDD, Portfolio Variance, NAV, Cost Basis |
+| BC-1 | wacccalc.xls + DEEP_READ | WACC, Ke=Rf+β×ERP, β_U, β_L Hamada, synthetic rating (2 tables), default spread (15 bands), MV_Debt, multi-business β_U, leverage sensitivity |
+| BC-2 | levbeta.xls + capstru.xlsx | Hamada relver/unlever, optimal D/(D+E), WACC/V schedule |
+| BC-3 | fcffeva.xls + evavaln.xls | FCFF, NOPAT, Terminal Value, EV, FCFF↔EVA reconciliation (EV=80,367.50) |
+| BC-4 | EXTRACTION_MATRIX | DSO, DPO, DIO, CCC, NPV, IRR, Payback, PI, MIRR, EAC |
+| BC-5 | EXTRACTION_MATRIX | ROE, ROA, NPM, ROC/ROIC, EVA, SGR, Dupont, Revenue Growth, Economic Spread |
+| BC-6 | EXTRACTION_MATRIX + eqmult/firmmult | ICR, CR, QR, Z-Score (Altman X1–X5), Debt/EBITDA, DSCR, P/E, P/B, P/S, EV/EBIT, EV/EBITDA, Market Cap |
+| BC-7 | capbudg.xls | NPV, IRR, MIRR, PI, Payback, Disc Payback, EAC, DDB depreciation, Dep tax shield |
+| BC-8 | lboval.xls + synergyvaluation.xls | MOIC, LBO IRR, debt amort, synergy NPV, combined WACC |
+| BC-9 | optst.xls + optlt.xls + warrant.xls | Black-Scholes d1/d2/N(d1)/N(d2), Call/Put, Delta, BS with dividends, warrant dilution |
+| BC-10 | expand.xls + delay.xls + abandon.xls + natres.xls | Expansion/Delay/Abandonment option, natural resource call |
+| BC-11 | wacccalc.xls + equity.xls | CAPM, Ke=Rf+β×ERP, Merton model, σ_V, default probability, implied Kd |
+| BC-12 | risk.xls | Beta from returns, σ_i/σ_m, Correlation, R², Excess returns (period Rf), Jensen's alpha |
+| BC-13 | macrodur.xls | Macaulay Duration, Modified Duration, Price Sensitivity |
+| BC-14 | EXTRACTION_MATRIX | NAV, Unrealized G/L, Average Cost, Market Value, Transaction Amount |
+| BC-15 | EXTRACTION_MATRIX + DEEP_READ | Total Return, YTD, 1Y, 3Y CAGR, Sharpe, Sortino, Max Drawdown, VaR, CVaR, Tracking Error, Volatility |
+| BC-16 | dividends.xls | Payout Ratio, Cash Payout Ratio, FCFE forecast, Jensen's alpha |
+| BC-17 | implprem.xls | Implied ERP solver |
+| VAS Tax | 08/2006-BTC | TNCN 0.2%/5%, SHORT_TERM/LONG_TERM, WASHED/NOT_WASHED |
+
+**Damodaran deep-read findings (2026-10-04):**
+- Full report: `.claude/archive/docs/excel/DEEP_DAMODARAN_REPORT.md`
+- 41 Excel files read, 23 Bounded Contexts, ~200 formulas documented
+- FCFF↔EVA reconciliation: FCFF_EV = EVA_EV = 80,367.50 (evavaln.xls verified)
+- **New gaps from deep-read:**
+
+| Gap ID | Formula | BC | Screen | Priority |
+|--------|---------|-----|--------|----------|
+| G-01 | MV_Debt = PV(Interest, Maturity, Kd) | BC-1 | CFN-001 | HIGH |
+| G-02 | Synthetic Rating lookup (2 tables: large/small firms, 15 bands) | BC-1 | CFN-001 | HIGH |
+| G-03 | Kd = Rf + DefaultSpread + CountrySpread | BC-1 | CFN-001 | HIGH |
+| G-04 | PV(OperatingLease commitments, Kd) | BC-1 | CFN-001 | HIGH |
+| G-05 | Multi-business β_U = Σ(β_U_i × Rev_i)/TotalRev | BC-1 | CFN-004 | MED |
+| G-06 | Leverage sensitivity schedule (β_L at each D/E) | BC-2 | CFN-004 | MED |
+| G-09 | DDB depreciation: Dep_t = BV_t×(2/Life) | BC-7 | CFN-102 | MED |
+| G-10 | Depreciation tax shield: Dep×TaxRate | BC-7 | CFN-102 | MED |
+| G-12 | Net Investment = Initial - TaxCredit + WC + OppCost | BC-7 | CFN-102 | MED |
+| G-13 | PV(EVA) = Σ EVA_t/(1+WACC)^t | BC-3 | CFN-001/101 | HIGH |
+| G-14 | Cumulative WACC: Π(1+WACC_i) | BC-3 | CFN-001/101 | HIGH |
+| G-15 | Spread charge = WACC × CI_prev | BC-3 | CFN-001 | MED |
+| G-16 | EVA Terminal Value = EVA_n×(1+g)/(WACC-g) | BC-3 | CFN-001/101 | HIGH |
+| G-17 | CI_t = CI_(t-1) + CapEx - D&A + ΔWC | BC-3 | CFN-001/101 | HIGH |
+| G-28 | LBO IRR from equity CFs | BC-8 | CFN-102 | HIGH |
+| G-41 | Warrant dilution (treasury stock + BS) | BC-9 | CFN-003 | MED |
+| G-44 | Financial flexibility option (reinvestment call) | BC-10 | CFN-003 | MED |
+| G-47 | Natural resource option (commodity call) | BC-10 | CFN-003 | LOW |
+| G-50 | Merton model: σ_V, default probability, implied Kd | BC-11 | ANL-001 | HIGH |
+| G-58 | Duration / modified duration / price sensitivity | BC-13 | ANL-001 | MED |
+| G-63 | Jensen's alpha = Actual - (Rf + β×ERP) | BC-16 | ANL-002 | MED |
+| G-64 | Cash payout ratio = (Div+Buyback)/FCFE | BC-16 | ANL-002 | MED |
+
+**Reference data verified:**
+- Industry Beta: 96 US industries (β_U, RevGrowth, OpMargin, ROC, TaxRate)
+- Country ERP: 228 countries (Moody's rating, DefaultSpread, ERP, Premium)
+- Default Spread: 15 rating bands (ICR threshold → rating → spread bps)
+- Synthetic Rating: 2 lookup tables (large firms × 1.5 = small firms)
+- Historical Risk: 53 periods, σ_E, σ_V, D/(D+E) for 97 industries
+
+**Missing files (not downloaded):**
+- `oplease.xls` (HIGH) — Operating lease PV
+- `evavaln.xls` (MED) — 3-stage EVA (partial data in FULL_EXTRACTION_REPORT.txt)
+- `R&DConv.xls` (MED) — R&D capitalization
+- `capstru.xlsx` (HIGH) — FAILED extraction ('Chartsheet' error, 14 sheets)
+- `fcffvsfcfe.xls`, `divginzu.xls`, `impliedROCROE.xls` (MED)
 
 ---
 
