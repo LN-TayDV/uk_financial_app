@@ -989,48 +989,101 @@ FAIL khi:
 | AUTH-B-02 | File này canonical cho business rules, ngoài phạm vi domain authoritative | M |
 | AUTH-B-03 | Mỗi rule = 1 ID = 1 nơi. Không parallel authority | M |
 | AUTH-B-04 | Rule mới chỉ thêm sau **Abstraction Test** (áp dụng >1 use case, không có rule phủ) | M |
+| AUTH-B-05 | **Không định nghĩa lại** DDD tactical rule. Node quyết định = `.claude/architecture/ddd/DDD-DECISION-FRAMEWORK.md` R-101…R-112. Rule trong §B2–§B7 chỉ là **profile/lint** của project, node thắng khi mâu thuẫn. Bản trùng ở `archive/docs/architecture/` đã xoá (byte-identical) | M |
 
 ### §B2 — Bounded Context
 
-| ID | Rule | Lvl |
+> **AUTH-B-05 (2026-10-04):** Bốn nhóm rule dưới đây (`BC-*`, `ENT-*`, `AGG-*`, `VO-*`, `EVT-*`)
+> là **profile áp dụng cho project**, KHÔNG phải định nghĩa DDD.
+> `fn-router.md` §1: *"No skill may redefine DDD tactical rules already defined in
+> DDD-DECISION-FRAMEWORK.md."* → **node quyết định luôn là `DDD-DECISION-FRAMEWORK.md`.**
+> Khi có mâu thuẫn, node thắng. Checklist dưới chỉ để lint, không để quyết.
+
+| ID | Rule | Node quyết định | Lvl |
+|---|---|---|---|
+| BC-001 | Mỗi BC = một domain nghiệp vụ độc lập | R-102 | M |
+| BC-002 | BC được xác định bởi ubiquitous language | R-102 | M |
+| BC-003 | Không reference trực tiếp entity BC khác — phải qua published interface | R-102 | M |
+| BC-004 | Tên BC = user-facing language | R-102 | M |
+| BC-005 | Mỗi BC có danh sách consumers rõ ràng | R-102 | M |
+
+**Áp dụng cho project này — 2 BC đã có code:**
+
+| BC | Subdomain (R-101) | Trạng thái |
 |---|---|---|
-| BC-001 | Mỗi BC = một domain nghiệp vụ độc lập | M |
-| BC-002 | BC được xác định bởi ubiquitous language | M |
-| BC-003 | Không reference trực tiếp entity BC khác — phải qua published interface | M |
-| BC-004 | Tên BC = user-facing language | M |
-| BC-005 | Mỗi BC có danh sách consumers rõ ràng | M |
+| `ffr` — Financial Reporting & Forecasting | Core | ✅ 6 AggregateRoot/Entity · 4 repository |
+| `cval` — Corporate Finance Valuation | Core | ⬜ design-only · BC-1…15 là **capability** của BC này |
+
+⛔ `uk.fn/fn.ctx/func` **KHÔNG phải bounded context** — 0 entity, 0 repository, 0 invariant,
+0 state. Theo R-105.2 + R-101 → **Shared Calculation Kernel** (Generic).
+`uk-damodaran` SKILL §5.4 · `investment-architecture/ARCHITECTURE.md` §53.
 
 ### §B3 — Entity
 
-| ID | Rule | Lvl |
-|---|---|---|
-| ENT-001 | Entity phải có identity (id) | M |
-| ENT-002 | Entity name = user-facing term, không phải DB column | M |
-| ENT-003 | Entity có lifecycle rõ (created, updated, possibly deactivated) | M |
-| ENT-004 | Entity có ít nhất 1 invariant | M |
-| ENT-005 | Entity không chứa business rule bắt buộc của aggregate khác | M |
-| ENT-006 | Entity thuộc một aggregate duy nhất | M |
+| ID | Rule | Node quyết định | Lvl |
+|---|---|---|---|
+| ENT-001 | Entity phải có identity (id) | R-103 | M |
+| ENT-002 | Entity name = user-facing term, không phải DB column | R-103 | M |
+| ENT-003 | Entity có lifecycle rõ (created, updated, possibly deactivated) | R-103 | M |
+| ENT-004 | Entity có ít nhất 1 invariant | R-103 / R-104 | M |
+| ENT-005 | Entity không chứa business rule bắt buộc của aggregate khác | R-104 | M |
+| ENT-006 | Entity thuộc một aggregate duy nhất | R-104 | M |
+
+**Phải trả lời đủ 5 tiêu chí R-103** (identity · lifecycle · responsibility · rules ·
+relationships) → `≥3 = Entity`, `≤2 = Value Object`. Ghi kết quả vào `entity/design.md`
+theo template `TRACEABILITY` của framework.
+
+⛔ **Common mistake** (R-103): *"Adding redundant ID to VO (MoneyId) — opens bugs"* ·
+*"Treating immutable calculated values as Entity (XIRR, VaR = Calculation Result)"*.
 
 ### §B4 — Aggregate
 
-| ID | Rule | Lvl |
-|---|---|---|
-| AGG-001 | Aggregate có một root entity | M |
-| AGG-002 | Boundary dựa trên transactional consistency | M |
-| AGG-003 | External reference chỉ tới root (FK tới root) | M |
-| AGG-004 | Aggregate có invariant tổng thể (không phải từng entity) | M |
-| AGG-005 | Domain event emit từ aggregate root | M |
+| ID | Rule | Node quyết định | Lvl |
+|---|---|---|---|
+| AGG-001 | Aggregate có một root entity | R-104 | M |
+| AGG-002 | Boundary dựa trên transactional consistency | R-104 | M |
+| AGG-003 | External reference chỉ tới root (FK tới root) | R-104 | M |
+| AGG-004 | Aggregate có invariant tổng thể (không phải từng entity) | R-104 | M |
+| AGG-005 | Domain event emit từ aggregate root | R-104 + R-106 | M |
+
+**Quy trình R-104 bắt buộc:** list invariants → group data → chọn root → **minimize**
+→ external ref by ID → validate. *"Need to modify multiple aggregates in one transaction?"*
+→ sai boundary.
+
+⛔ **Common mistake** (R-104): aggregate quá lớn · bidirectional giữa 2 aggregate ·
+đặt eventually-consistent data (performance, read model) vào trong aggregate ·
+*"Assuming one screen = one aggregate"*.
+
+**Reference thật trong code** (`ffr/dom/`):
+
+```
+CashFlowActual(AggregateRoot[str])   id = period · update() · per-period consistency
+FinancialOrder(AggregateRoot)        id = OrderId · guard: only DRAFT may submit
+```
 
 ### §B5 — Value Object
 
-| ID | Rule | Lvl |
+| ID | Rule | Node quyết định | Lvl |
+|---|---|---|---|
+| VO-001 | VO không có identity | R-103 | M |
+| VO-002 | VO bất biến (immutable) | R-103 | M |
+| VO-003 | VO equality dựa trên value, không phải reference | R-103 | M |
+| VO-004 | VO dùng khi: có validation riêng, có format riêng, là nhóm field logical | R-103 | M |
+
+**VO đã verify trong code:** `CashFlowAmount` · `CashFlowPeriod` · `CashFlowPeriodKey` ·
+`OpportunityCostRate`.
+
+⛔ **Không phải VO** — tránh 3 lỗi phổ biến nhất của project:
+
+| Tên | Đúng là | Vì sao |
 |---|---|---|
-| VO-001 | VO không có identity | M |
-| VO-002 | VO bất biến (immutable) | M |
-| VO-003 | VO equality dựa trên value, không phải reference | M |
-| VO-004 | VO dùng khi: có validation riêng, có format riêng, là nhóm field logical | M |
+| `WACC` | **Calculation Result** (R-110) | pure function `Σ(W×K×(1−t))`, stateless, deterministic |
+| `Beta` | **Calculation Result** (R-110) | `Cov(Ri,Rm)/Var(Rm)` — có formula |
+| `CashFlowProjection` | **Entity** | code đã có: `ffr.dom.cashflow.CashFlowForecast` |
 
 ### §B6 — Enum
+
+> ⚠️ **Không có R-node cho Enum** → đây là rule riêng của project, không trùng framework.
 
 | ID | Rule | Lvl |
 |---|---|---|
@@ -1039,15 +1092,32 @@ FAIL khi:
 | ENUM-003 | Enum thay đổi = breaking change → version DTO | R |
 | ENUM-004 | Enum có JSDoc/comment giải thích từng giá trị | M |
 
+**Enum đã verify trong code** (`ffr/dom/cashflow/`): `CashFlowCategory` ·
+`CashFlowDirection` · `CashFlowSeriesGranularity` · `ForecastMode` · `OrderStatus`.
+
 ### §B7 — Domain Event
 
-| ID | Rule | Lvl |
-|---|---|---|
-| EVT-001 | Event name = past tense (DescriptionCodeRegistered) | M |
-| EVT-002 | Event có producer + consumer rõ ràng | M |
-| EVT-003 | Event payload = immutable snapshot | M |
-| EVT-004 | Event có metadata (occurredAt, actor, correlationId) | M |
+| ID | Rule | Node quyết định | Lvl |
+|---|---|---|---|
+| EVT-001 | Event name = past tense | R-106 | M |
+| EVT-002 | Event có producer + consumer rõ ràng | R-106 | M |
+| EVT-003 | Event payload = immutable snapshot | R-106 | M |
+| EVT-004 | Event có metadata (occurredAt, actor, correlationId) | R-106 | M |
 
+**Bắt buộc chọn 1 event type** (R-106): `Private` · `Public` · `Event Notification` ·
+`ECST`. Ghi rõ trong `entity/design.md`.
+
+⛔ **Common mistake** (R-106): *"Creating events for every setter (`PropertyChanged`)"* ·
+*"Not every CRUD update — not `PortfolioUpdated` for every field change"* ·
+publish trước DB commit (dùng Outbox) · expose private event ra ngoài BC.
+
+**Event đã bị loại khỏi project** (2026-10-04) vì vi phạm mục trên:
+`CompanyUpdated` · `IndustryChanged` · `PriceUpdated` · `StatementUploaded` ·
+`StatementPeriodChanged` — tất cả là CRUD-style, **không** có business significance.
+
+**Event hợp lệ:** `ValuationCompleted` · `CapitalStructureRecalculated` ·
+`CostOfCapitalRefreshed` · `ReconciliationFailed` · `CashFlowActualRecorded` ·
+`DividendReceived` · `PortfolioCreated` · `OrderExecuted` · `TaxLotAcquired`.
 ### §B8 — Business Rule
 
 | ID | Rule | Lvl |

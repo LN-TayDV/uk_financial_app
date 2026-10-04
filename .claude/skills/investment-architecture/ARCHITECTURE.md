@@ -7,10 +7,10 @@
 
 ---
 
-
 # investment-architecture — Business & Analytics Architecture SoT
 
-> Đây là nguồn kiến trúc nghiệp vụ của Investment Portfolio System.
+> Đây là nguồn kiến trúc nghiệp vụ. **Runtime intent đã chốt 2026-10-04 = Vietnamese SME
+> Corporate Finance + ERP** (§53.4 Q1); Portfolio Management là **design intent** của hệ thống.
 >
 > `uk-design` chịu trách nhiệm **UI/UX và Screen Design**.
 >
@@ -169,7 +169,25 @@ Screen
 
 # 4. DOMAIN MAP HIỆN TẠI
 
-Investment Portfolio System hiện tại được tổ chức quanh các domain chính:
+> **Clarified 2026-10-04.** Đây là **system domain map** (trục *business capability* của hệ
+> thống) — **KHÔNG** phải bounded context map và **KHÔNG** phải methodology module map.
+> Hai trục khác nhau từng bị trộn làm một, gây 10+ bản đồ cạnh tranh.
+
+| Trục | Ai sở hữu | Ví dụ |
+|---|---|---|
+| **System domain** (trục này) | `ARCHITECTURE.md` §4 | `PORTFOLIO` · `SECURITY` · `ORDER` · `ACCOUNT` · `TAX` · `ANALYTICS` · `MARKET DATA` · `CASH FLOW` · `FINANCIAL MODEL` · `GOVERNANCE` · `SYSTEM` |
+| **Bounded context** (R-102) | thiết kế, xem §53 | `ffr` ✅ code · `cval` ⬜ design-only |
+| **Subdomain type** (R-101) | khám phá, xem §8A | `Cost of Capital` · `Firm Valuation` · `Risk & Beta` — **capability**, không phải BC |
+| **Calculation module** | `FormulaModule` | 27 module của `func` — **không** phải domain |
+
+**Damodaran BC-1…15 = subdomain của `cval` (FINANCIAL MODEL), KHÔNG phải 15 BC.**
+Chi tiết bằng chứng: `uk-damodaran/SKILL.md` §5.1.
+
+Trục **system domain** dưới đây giữ các mục `PORTFOLIO` … vì đây là trục **business capability**,
+**không** phải runtime. **Runtime intent đã chốt = Vietnamese SME Corporate Finance + ERP**
+(§53.4 Q1) — Portfolio Management là **design intent / future capability**, không phải
+runtime domain model đã verify. Các mục không có code ở bảng dưới **giữ nguyên trong map** như
+**design intent**, không được trích như business fact.
 
 ```text
 PORTFOLIO
@@ -185,15 +203,29 @@ GOVERNANCE
 SYSTEM
 ```
 
+**Trạng thái implement (verified 2026-10-04 từ `uk.fn/fn.ctx/`):**
+
+| Domain | Code | Entity? |
+|---|---|---|
+| `CASH FLOW` | ✅ `ffr.dom.cashflow` | ✅ 6 AggregateRoot/Entity + 4 repository |
+| `ORDER` | 🟡 `ffr.dom.order` — là **"đơn vị"**, không phải lệnh giao dịch | ✅ 1 AggregateRoot |
+| `FINANCIAL MODEL` | 🟡 `func.dom.formula` | ❌ **0 entity** → là calculation kernel, không phải BC |
+| `MARKET DATA` | ❌ `view/data` chỉ có UI | ❌ |
+| `PORTFOLIO` · `SECURITY` · `ACCOUNT` · `TAX` · `ANALYTICS` · `GOVERNANCE` · `SYSTEM` | ❌ 0 `dom/` | ❌ |
+
+⚠️ Domain **không có code + không có Excel + không có interview** = **design intent**.
+Không được trích như business fact. Xem `doc-catalog.md` §3/§6 (`EMPTY — GAP`).
+
 Không bắt buộc mọi domain phải có cùng cấu trúc.
 
 Một domain có thể chứa:
 
-```text
+```text:
 Entity
 Value Object
 Transaction
 Event
+Policy
 Projection
 Reference Data
 Domain Service
@@ -340,179 +372,76 @@ ENTITY MODEL
 
 > **Source of truth for DDD tactical decisions**: `.claude/architecture/ddd/DDD-DECISION-FRAMEWORK.md`
 >
-> This section applies the framework to Investment domain concepts.
-> Do not treat these as eight equivalent DDD types.
-> They belong to different conceptual layers.
+> Section này **áp** framework cho Investment domain. Do **không** phải 8 loại DDD tương đương —
+> chúng thuộc **3 tầng khác nhau**. Bảng áp dụng thực tế: **§8A**.
+> *(Consolidated 2026-10-04: ví dụ dài đã gom lại; thêm cột Node để không phải tự map tay.)*
 
 ## Layer 1 — TACTICAL MODEL (DDD Core)
 
-### Entity
-Có: identity, lifecycle, responsibility, relationships, business rules.
-
-Ví dụ:
-```text
-Portfolio
-Security
-Account
-Order
-TaxLot
-Holding
-```
-
-### Value Object
-Không có identity nghiệp vụ độc lập. Xác định bởi values. Immutable.
-
-Ví dụ:
-```text
-Money
-Quantity
-Percentage
-DateRange
-Price
-Address
-CostBasis  (derived from TaxLots)
-```
-
-### Aggregate
-Consistency boundary. Single root entity. Protects invariants.
-
-Ví dụ:
-```text
-Portfolio (root: Portfolio, children: Holding[], CashBalance)
-Order (root: Order, children: OrderLine[])
-Tax (root: TaxLot, children: TaxAdjustment[])
-```
-
-### Domain Service
-Stateless. Multi-aggregate domain logic. No persistence.
-
-Ví dụ:
-```text
-RebalancingService (reads Holdings, Prices, TargetAllocation → trades)
-TaxOptimizationService (reads TaxLots, Transactions, TaxRules → optimal lots)
-XIRRCalculator (pure function: CashFlow[] → rate)  ← also Calculation Result
-```
-
----
+| Khái niệm | Có gì | Node | Ví dụ trong project |
+|---|---|---|---|
+| **Entity** | identity · lifecycle · responsibility · rules · relationships | R-103 | `Portfolio` · `Security` · `Holding` · `TaxLot` · `CashFlowActual` ✅ code |
+| **Value Object** | identified by values · immutable · no lifecycle | R-103 | `Money` · `Quantity` · `Price` · `CashFlowAmount` ✅ code · `CashFlowPeriod` ✅ code |
+| **Aggregate** | consistency boundary · single root · protects invariants | R-104 | `Portfolio`(root, children `Holding[]`+`CashBalance`) · `CashFlowActual` ✅ code · `FinancialOrder` ✅ code |
 
 ## Layer 2 — DOMAIN FLOW
 
-### Domain Event
-Past tense. Part of aggregate public interface. Private vs Public.
+| Khái niệm | Có gì | Node | Ví dụ trong project |
+|---|---|---|---|
+| **Domain Event** | past tense · business significance · chọn Private/Public/Notification/ECST | R-106 | `PortfolioCreated` · `OrderExecuted` · `TaxLotAcquired` · `DividendReceived` · `ValuationCompleted` |
+| **Transaction** | business action · state machine · compensation | R-107 | `BuyOrder: Draft→Submitted→Accepted→Executed\|Cancelled` · `Deposit: Initiated→Processing→Completed\|Failed\|Reversed` · `TaxLotDisposal` |
+| **Policy** | event → command · stateless · "When X, do Y" | R-108 | `g<WACC` → block `TerminalValue` · `\|EVA_EV−FCFF_EV\|/FCFF_EV>1%` → `ReconciliationFailed` · `DividendReceived` → `TaxLotAdjustment` |
 
-Ví dụ:
-```text
-PortfolioCreated
-OrderExecuted
-TaxLotAcquired
-DividendReceived
-DepositCompleted
-```
+## Layer 3 — READ / ANALYTICS
 
-### Transaction
-Business action with lifecycle & state machine. May require compensation.
-
-Ví dụ:
-```text
-BuyOrder: Draft → Submitted → Accepted → Executed | Cancelled
-Deposit: Initiated → Processing → Completed | Failed | Reversed
-TaxLotDisposal: Identified → Matched → Disposed | Adjusted
-```
-
-### Policy
-Event → Command automation. Stateless. "When X, do Y."
-
-Ví dụ:
-```text
-When PortfolioRebalanced → Trigger RiskRecalculation
-When DividendReceived → Trigger TaxLotAdjustment
-When CashBelowThreshold → Trigger SweepOrder
-```
-
----
-
-## Layer 3 — READ / ANALYTICS (Application/Read Side)
-
-### Projection
-Read model. Wipeable/regeneratable. Derived from events. Optimized for query.
-
-Ví dụ:
-```text
-PortfolioSummary
-PositionSummary
-DashboardKPI
-MarketDataSnapshot
-```
-
-### Calculation Result
-Single metric. Formula-driven. Stateless. Reusable. Defined in fn-formula.md.
-
-Ví dụ:
-```text
-XIRR
-CAGR
-TWR
-MWR
-VaR
-Volatility
-Beta
-Alpha
-Sharpe
-Correlation
-Covariance
-```
-
-### Analytics Result
-Multi-metric insight. Comparison. Time-series. Interpretation.
-
-Ví dụ:
-```text
-PortfolioPerformanceAnalysis
-RiskAnalysis
-AllocationAnalysis
-CAPMAnalysis
-MPTAnalysis
-```
-
----
+| Khái niệm | Có gì | Node | Ví dụ trong project |
+|---|---|---|---|
+| **Projection** | read model · wipeable · regeneratable · event-driven | R-109 | `PortfolioSummary` · `PositionSummary` · `MarketDataSnapshot` |
+| **Calculation Result** | formula-driven · **single** metric · stateless · deterministic | R-110 | `XIRR` `CAGR` `TWR` `MWR` `VaR` `Volatility` **`Beta`** **`Alpha`** `Sharpe` `Correlation` `Covariance` **`WACC`** **`Ke`** **`Kd`** |
+| **Analytics Result** | multi-metric · comparison dimension · time-series · interpretation | R-111 | `PortfolioPerformanceAnalysis` · `RiskAnalysis` · `AllocationAnalysis` · `CAPMAnalysis` · `MPTAnalysis` |
 
 ## Reference Data
-Shared across domains. Infrequently changing. Externally governed.
 
-Ví dụ:
-```text
-Benchmark
-Market
-Currency
-SecurityType
-TaxCategory
-Country
-```
+Shared across domains · infrequently changing · externally governed · no behavior.
+
+| Node | Ví dụ | Nguồn |
+|---|---|---|
+| R-112 | `Currency` (ISO 4217) · `Country` (ISO 3166) · `Benchmark` (index provider) · `SecurityType` · `TaxCategory` | external standard / regulator |
+| R-112 | `IndustryBeta` (97 industries) · `CountryERP` (228) · `DefaultSpread` (15 bands) · `DurationBySIC` (6) · `VolatilityReference` (97) | **Damodaran Excel — verified** |
+
+> ⛔ **Rẫng dễ sai nhất:** đừng gọi `Beta` / `WACC` / `CostOfEquity` là **Value Object**.
+> Chúng có **formula** → R-110 Calculation Result. VO là phần *input* của chúng:
+> `BetaProfile` (β_U + β_L + industry) · `RiskFreeRate` · `EquityRiskPremium`.
 
 ---
 
 > **Classification Rule**: Every Investment concept MUST be classified using the decision nodes in `DDD-DECISION-FRAMEWORK.md` (R-103 through R-112). Record: Concept | Decision Node | Rule Applied | Result | Rationale in `entity/design.md`.
 
 ---
-
 # 8A. INVESTMENT DOMAIN CLASSIFICATION TABLE
 
 Applied using `DDD-DECISION-FRAMEWORK.md` decision nodes.
+
+> **Đọc bảng này (2026-10-04):** chỉ dòng có ✅ **CODE-VERIFIED** mới là runtime fact.
+> Dòng **không** có ✅ = **design / research intent** — xem §53.4 Q1. Portfolio Management
+> hiện là **design intent + formula capability**, **không phải** runtime domain model đã verify.
 
 | Concept | Decision Node | Classification | Layer | Rationale Summary |
 |---|---|---|---|---|
 | **Portfolio** | R-103 | Entity | Tactical | Identity (portfolioId), lifecycle (open→rebalance→close), responsibility (allocation invariants), relationships (Holdings, Orders, Accounts) |
 | **Portfolio** | R-104 | Aggregate Root | Tactical | Root of Portfolio Aggregate. Invariants: total value = Σholdings + cash, allocation limits, risk limits |
-| **Holding** | R-103 | Entity | Tactical | Identity (holdingId), lifecycle, responsibility (quantity, avg cost), references Security |
-| **Position** | R-103 | Entity | Tactical | Identity, lifecycle, references Security, belongs to Portfolio |
+| **Holding** | R-103 | ⛔ **NOT VERIFIED Entity** | — | ⚠️ **EVIDENCE-BACKED UNRESOLVED** (2026-10-04). 0 runtime class · 0 Excel · 0 interview. Chỉ tồn tại như **UI/business vocabulary**, đang dùng **như synonym** của `Position`. Chưa có evidence chứng minh 2 concept khác nhau → **DO NOT PROMOTE**, không dùng làm aggregate root. Xem §53.4 Q2 |
+| **Position** | R-103 | ⛔ **NOT VERIFIED Entity** | — | ⚠️ **EVIDENCE-BACKED UNRESOLVED** (2026-10-04). Cùng bằng chứng như `Holding`. `R-104` chỉ liệt kê `Holding[]` là child của Portfolio — **không có `Position`**. UI dùng hai từ trong **cùng một mặt phẳng**: `.claude/screens/uk-html/11-PORTFOLIO-DASHBOARD-UK.html:609` → *"All Holdings (45 positions)"*. **DO NOT INVENT DISTINCTION** — không có evidence ownership/rollup 2 tầng |
 | **Security** | R-103 | Entity | Tactical | Identity (securityId), lifecycle (listed→delisted), master data, referenced by Holdings, Orders, Prices |
-| **Order** | R-103 | Entity | Tactical | Identity (orderId), lifecycle (Draft→Submitted→Accepted→Executed/Cancelled), state machine |
-| **Order** | R-107 | Transaction | Domain Flow | Business action with lifecycle & compensation |
+| **TradeOrder** | R-103 | Entity | Tactical | ⚠️ **Đổi tên từ `Order` (2026-10-04)** — tránh đụng `ffr.dom.order.FinancialOrder`. Identity (orderId), lifecycle (Draft→Submitted→Accepted→Executed/Cancelled), state machine. **Chưa có code** |
+| **TradeOrder** | R-107 | Transaction | Domain Flow | Business action with lifecycle & compensation |
+| **FinancialOrder** | R-103 | Entity + Aggregate Root | Tactical | ✅ **CODE-VERIFIED** `ffr/dom/order/financial_order.py`. `AggregateRoot`, id=`OrderId`, invariant *"only draft can submit"*. ⚠️ Nghĩa là **"đơn vị tổ chức"**, KHÔNG phải lệnh giao dịch |
+| **FinancialOrder** | R-107 | Transaction | Domain Flow | ✅ CODE: `OrderStatus` DRAFT→SUBMITTED. Chưa implement Accepted/Executed |
 | **Transaction** | R-103 | Entity | Tactical | Identity (txnId), lifecycle, references Security, Portfolio, Account |
 | **Transaction** | R-107 | Transaction | Domain Flow | Executed business action (Buy, Sell, Deposit, Withdrawal) |
 | **TaxLot** | R-103 | Entity | Tactical | Identity (lotId), FIFO/LIFO lifecycle, tax rules (holding period, cost basis), responsibility |
-| **CostBasis** | R-103 | Value Object | Tactical | Derived from TaxLots. No identity. Immutable calculation. |
-| **CostBasis** | R-110 | Calculation Result | Read/Analytics | Formula: Σ(lot.quantity × lot.price) / Σlot.quantity |
+| **CostBasis** | R-103 | Value Object | Tactical | Tổng hợp bất biến từ `TaxLot[]`. No identity. ⚠️ **Tách khỏi `AverageCost` (2026-10-04)** — trước đây 1 concept bị xếp cả VO lẫn Calculation Result, gây conflict |
+| **AverageCost** | R-110 | Calculation Result | Read/Analytics | ✅ Đã tách. Formula: Σ(lot.qty × lot.price) / Σlot.qty. Defined in `fn-formula.md`. `FormulaCatalog` #1–521 |
 | **Money** | R-103 | Value Object | Tactical | Identified by amount+currency. No lifecycle. |
 | **Quantity** | R-103 | Value Object | Tactical | Identified by amount+unit. No lifecycle. |
 | **Price** | R-103 | Value Object | Tactical | Market price at point in time. Immutable. |
@@ -532,15 +461,98 @@ Applied using `DDD-DECISION-FRAMEWORK.md` decision nodes.
 | **Allocation** | R-111 | Analytics Result | Read/Analytics | When: drift analysis, rebalance trades, benchmark comparison. |
 | **Performance** | R-111 | Analytics Result | Read/Analytics | Multi-metric: returns, attribution, ranking vs benchmark/peers. Time-series. |
 | **Risk** | R-111 | Analytics Result | Read/Analytics | Multi-metric: VaR, volatility, drawdown, beta, correlation. Limit utilization. |
-| **Valuation** | R-110 | Calculation Result | Read/Analytics | Portfolio NAV = Σ(holding.quantity × price) + cash. Single metric. |
+| **Portfolio NAV** | R-110 | Calculation Result | Read/Analytics | ✅ **Đổi tên từ `Valuation` (2026-10-04)** — tránh đụng `EnterpriseValue`. = Σ(holding.quantity × price) + cash. Single metric |
 | **PortfolioCreated** | R-106 | Domain Event (Private) | Domain Flow | Internal: triggers projections, snapshots |
 | **OrderExecuted** | R-106 | Domain Event (Public) | Domain Flow | Integration: Risk, Performance, Tax, Accounting consume |
 | **TaxLotAcquired** | R-106 | Domain Event (Private) | Domain Flow | Internal Tax BC |
 | **DividendReceived** | R-106 | Domain Event (Public) | Domain Flow | Integration: Tax, Cash Flow, Performance |
+| **ValuationCompleted** | R-106 | Domain Event (Public) | Domain Flow | ✅ Damodaran BC-3/4. Business significance: có EV/Equity/V-share để consume |
+| **CapitalStructureRecalculated** | R-106 | Domain Event (Public) | Domain Flow | ✅ Damodaran BC-2. Optimal D/E hoặc WACC schedule thay đổi |
+| **CostOfCapitalRefreshed** | R-106 | Domain Event (Public) | Domain Flow | ✅ Damodaran BC-1. Ke/Kd/WACC thay đổi theo market data |
+| **ReconciliationFailed** | R-106 | Domain Event (Public) | Domain Flow | ✅ `\|EVA_EV − FCFF_EV\| / FCFF_EV > 1%` — vi phạm invariant, chặn publish |
+| **CashFlowActualRecorded** | R-106 | Domain Event (Public) | Domain Flow | ✅ `ffr`. Kỳ đã đóng sổ → forecast + variance + cfo/cfi/cff consumers |
+| ⛔ **ĐÃ LOẠI** | R-106 | ~~CRUD-style event~~ | — | `CompanyUpdated` · `IndustryChanged` · `PriceUpdated` · `StatementUploaded` · `StatementPeriodChanged` — vi phạm R-106 *"Not every CRUD update"* |
 | **RebalancingService** | R-105 | Domain Service | Tactical | Multi-aggregate: reads Holdings, Prices, TargetAllocation → computes trades |
 | **TaxOptimizationService** | R-105 | Domain Service | Tactical | Multi-aggregate: reads TaxLots, Transactions, TaxRules → optimal disposal lots |
-| **PortfolioSummary** | R-109 | Projection | Read/Analytics | From PortfolioCreated, HoldingChanged, CashChanged events |
-| **PositionSummary** | R-109 | Projection | Read/Analytics | From TransactionExecuted, PriceUpdated events |
+| **PortfolioSummary** | R-109 | Projection | Read/Analytics | ⚠️ **Fixed 2026-10-04** — nguồn cũ `HoldingChanged`/`CashChanged` là CRUD-style, vi phạm R-106. Nguồn đúng: `PortfolioCreated` · `TradeOrderExecuted` · `CashFlowActualRecorded` · `ValuationCompleted` |
+| **PositionSummary** | R-109 | Projection | Read/Analytics | ⚠️ **Fixed 2026-10-04** — nguồn cũ `PriceUpdated` vi phạm R-106. Nguồn đúng: `TradeOrderExecuted` · `DividendReceived` · `ValuationCompleted` |
+| **CashFlowForecastSeries** | R-109 | **Projection** *(đã chốt 2026-10-04)* | Read/Analytics | ✅ **RESOLVED — code evidence**. `findSeries(granularity, reference_end, bucket_count)` là **query**, **không** có `save`/`update`. Không có production adapter — chỉ `FakeCashFlowForecastSeriesRepository` sinh entry bằng `JavaRandom`. Service dùng `_FAKE_OPENING_BALANCE` hardcode. Object **immutable** (`tuple`, không setter), `rollUp` trả instance mới, **0 domain event**. Dùng `AggregateRoot[str]` là **porting artifact** (`"""Java path parity"""`), **không** phải tín hiệu DDD ⇒ xem §8A.1 |
+
+### 8A.1 — CODE-VERIFIED (`ffr/dom/` — verified 2026-10-04)
+
+> Đây là **duy nhất** bounded context có domain model thật trong repo.
+> Nguồn: `uk.fn/fn.ctx/ffr/dom/**` — đọc file, không suy diễn.
+> ⚠️ **Cảnh báo đọc bảng:** `AggregateRoot[str]` **không** tự động = Entity.
+> `ffr` còn class `"""Java path parity"""` — kế thừa có thể là **porting artifact**.
+> Phải kiểm tra `id` + `update()` + **production persistence adapter** + **domain event** trước khi xếp R-103.
+
+| Concept | Node | Classification | Bằng chứng trong code |
+|---|---|---|---|
+| **CashFlowActual** | R-103 + R-104 | Entity + **Aggregate Root** | `cash_flow_actual.py` · `AggregateRoot[str]` · `self.id = period.value()` · fields `cfo/cfi/cff/capex/changeNwc` · method `update()` |
+| **FinancialOrder** | R-103 + R-104 | Entity + **Aggregate Root** | `financial_order.py` · `AggregateRoot` · id=`OrderId` · invariant `only draft can submit` |
+| **CashFlowForecast** | R-103 | Entity | `cash_flow_forecast.py` + `cash_flow_forecast_repository.py` · id=`{period}|{mode}` · có `update()` |
+| **CashFlowSetting** | R-103 | Entity | `cash_flow_setting.py` + `cash_flow_setting_repository.py` · `SINGLETON_ID="default"` · có `update()` · invariant `isConfigured()` |
+| **CashFlowForecastSeries** | R-109 | **Projection** *(đã chốt 2026-10-04)* | `series/cash_flow_forecast_series.py` · `AggregateRoot[str]` **nhưng**: immutable (`tuple`, không setter) · repo **chỉ có** `findSeries(...)` = query, **không** `save`/`update` · **không có production adapter** (chỉ `FakeCashFlowForecastSeriesRepository` sinh entry bằng `JavaRandom`) · service dùng `_FAKE_OPENING_BALANCE` hardcode · `rollUp()` trả instance mới · **0 domain event**. ⇒ **derived, reconstructable, query-oriented** ⇒ Projection. `AggregateRoot` ở đây = **porting artifact**, không phải tín hiệu DDD |
+| **CashFlowSeriesEntry** | R-103 | **Value Object** *(sửa 2026-10-04)* | `series/cash_flow_series_entry.py` · `@dataclass(frozen=True, slots=True)` · **không có** identity field · invariant `__post_init__` chặn null · thành viên của `CashFlowForecastSeries` ⇒ **VO**, **không** phải Entity |
+| **CashFlowAmount** | R-103 | Value Object | `cash_flow_amount.py` — value semantics, không id, `__eq__`/`__hash__`, invariant range |
+| **CashFlowPeriod** | R-103 | Value Object | `cash_flow_period.py` — invariant regex `^\d{4}/(0[1-9]|1[0-2])$` |
+| **CashFlowPeriodKey** | R-103 | Value Object | `series/cash_flow_period_key.py` — `__eq__`/`__hash__` theo `(granularity, range)` |
+| **OpportunityCostRate** | R-103 | Value Object | `opportunity_cost_rate.py` — invariant `0 ≤ v ≤ 1` |
+| **CashFlowCategory** | — | Enum | `series/cash_flow_category.py` |
+| **CashFlowDirection** | — | Enum | `series/cash_flow_direction.py` |
+| **CashFlowSeriesGranularity** | — | Enum | `series/cash_flow_series_granularity.py` — DAY/MONTH/QUARTER/YEAR |
+| **Quarter** | R-103 | Value Object *(bổ sung 2026-10-04)* | `series/quarter.py` — class thường (**không phải** `Enum`) · `of()` giới hạn 1-4 · `next/previousQuarter` · `__eq__`/`__hash__` theo int · không identity, không lifecycle ⇒ VO |
+| **ForecastMode** | — | Enum | `forecast_mode.py` |
+| **OrderStatus** | — | Enum | `order_status.py` — DRAFT → SUBMITTED |
+| **CashFlowVarianceValue** | R-110 | Calculation Result | `cash_flow_variance_value.py` — actual vs forecast |
+
+### 8A.2 — DAMODARAN BC-1…15 (verified Excel ↔ code)
+
+> BC-1…15 là **capability / subdomain của một** bounded context `cval`, không phải 15 BC.
+> Bằng chứng R-102: cùng language · cùng team · **1 deployment unit** (`fn.ctx/func`) ·
+> FCFF/FCFE/EVA dùng chung `CapitalInvested`. Chi tiết: `uk-damodaran/SKILL.md` §5.1.
+
+| Concept | Node | Classification | Bằng chứng |
+|---|---|---|---|
+| **WACC** | R-110 | Calculation Result | ⚠️ **Fixed 2026-10-04** — `uk-damodaran` xếp VO, sai. `wacccalc.xls` → `FormulaCatalog` #89 `native/capital.py`. Pure function `Σ(W×K×(1−t))` |
+| **CostOfEquity (Ke)** | R-110 | Calculation Result | `wacccalc.xls` + `levbeta.xls` → #85-88 `native/leverage.py` |
+| **CostOfDebt (Kd)** | R-110 | Calculation Result | `wacccalc.xls` → #83 `native/capital.py` |
+| **BetaProfile** | R-103 | Value Object | β_U + β_L + industry + levered flag. Hamada: β_L = β_U×(1+D/E×(1−t)) |
+| **SyntheticRating** | R-112 | Reference Data | `ratings.xls` — 15 rating bands, externally governed |
+| **FCFFProjection** | R-103 | Value Object | `fcff*.xls` → `native/valuation.py` #226-245 |
+| **FCFEProjection** | R-103 | Value Object | `fcfe*.xls`. ⚠️ **Đổi tên** — "Projection" ở đây = **forecast**, KHÔNG phải R-109 read model |
+| **TerminalValue** | R-103 | Value Object | Gordon Growth. **Invariant: g < WACC** |
+| **CapitalInvested** | R-103 | Value Object | Dùng chung FCFF ↔ FCFE ↔ EVA → **consistency boundary duy nhất** |
+| **EnterpriseValue** | R-110 | Calculation Result | `EV = ΣPV(FCFF) + PV(TV)`. ⚠️ **KHÁC `Portfolio NAV`** |
+| **EquityValue** | R-110 | Calculation Result | `Equity = EV − MV_D + Cash` |
+| **MarketValueOfDebt** | R-110 | Calculation Result | ⚠️ **CIRCULAR**: `MV_D = f(Kd)` mà `Kd = f(MV_D)`. Cần iterative solve. UNRESOLVED |
+| **IndustryBeta** | R-112 | Reference Data | 97 industries — Damodaran Excel, verified |
+| **CountryERP** | R-112 | Reference Data | 228 countries — Damodaran Excel, verified |
+| **DefaultSpread** | R-112 | Reference Data | 15 rating bands — Damodaran Excel, verified |
+| **ValuationRun** | R-107 | Transaction | ⬜ design. `Draft → Running → Reconciled → Approved → Published` |
+| **ValuationModel** | R-103 | Entity | ⬜ design-only. **Chưa có code** |
+| **g < WACC** | R-108 | **Policy** | ✅ verified. `fcffeva.xls` cell R22 + Gordon formula. Blocks `TerminalValue` |
+| **EVA vs FCFF ≤ 1%** | R-108 | **Policy** | ✅ verified. Raises `ReconciliationFailed` |
+
+### 8A.3 — `fn.ctx/func` KHÔNG phải bounded context
+
+> **Verified 2026-10-04:** `func/dom/` có **0 entity · 0 repository · 0 invariant · 0 state**.
+
+| Concept | Node | Classification | Bằng chứng |
+|---|---|---|---|
+| **FormulaCatalog #1–521** | R-105.2 | **Calculation Component** (stateless) | `formula_catalog.py` — SoT của toàn bộ số học |
+| **FormulaModule** (27 enum) | R-105.2 | Calculation Module | `formula_module.py` — khớp 27 sub-package `formula/*` |
+| **native/** (47 kernel) | R-105.2 | Calculation Component | `native/*.py` — toán thuần, không state |
+| **eval/** Phase 1–7 | R-105.2 | Calculation Dispatcher | `formula/eval/*` — map `#ID` → hàm. Không nhân bản toán |
+| **econometrics/** | R-105.2 | Calculation Component | `ols_engine` · `nls_engine` · `adf_engine` + `model_run_store` |
+| **`fn.ctx/func` (container)** | R-101 | **Generic — Shared Calculation Kernel** | ⛔ Không phải BC. Không được dùng làm nguồn nghiệp vụ |
+
+> **`func` = runtime/container naming convention, KHÔNG phải domain concept — và được giữ nguyên có chủ ý.**
+> Verified 2026-10-04: `uk.core/pathsetup.py` Wave 3 đặt **một** sys.path root `uk.fn/fn.ctx`
+> → `import ffr.*` + `import func.*` (symmetry cố ý). `uk.fn/shr` là convention khác
+> (`nts/` package root — integration/bridge, repo artifacts), **không phải** nơi để dump kernel.
+> Cost đổi: **152 file · 640 import statement · 25 test file** (151 module) — **zero architectural benefit**.
+> → **KEEP `func`.** Không rename · không migrate · không alias · không compat layer. Xem §53.4 Q3.
 
 ---
 
@@ -1724,6 +1736,11 @@ Required changes:
 
 Sau đó mới quyết định.
 
+> **Namespace ID (2026-10-04):** ID `C-xx` **đã bị chiếm** bởi `uk-design/SKILL.md` cho UI conflict
+> (`C-01` `C-02` `C-04` `C-05` `C-09` `C-11`). `uk-business` dùng `C-Bxx`.
+> Vì vậy: **UI conflict = `C-xx`** · **domain/architecture conflict = `C-Dxx`** · **business conflict = `C-Bxx`**.
+> Không tạo conflict registry mới — chỉ tách namespace.
+
 ---
 
 # 34. ENTITY DEFINITION OF DONE
@@ -2280,7 +2297,7 @@ Chỉ trở thành persistent Entity nếu business domain thực sự yêu cầ
 
 # 49. CURRENT TARGET ARCHITECTURE
 
-Kiến trúc cuối cùng của Investment Portfolio System:
+Kiến trúc cuối cùng (target — intent trung lập, áp dụng cho mọi bounded context):
 
 ```text
                          DOMAIN
@@ -2426,3 +2443,276 @@ thiết kế presentation
 ```
 
 Không được đảo thứ tự.
+
+---
+
+# 53. CANONICAL SOURCE AUTHORITY — SoT THEO LOẠI THÔNG TIN
+
+> **Consolidated 2026-10-04.** Trước đây có **10 bản đồ domain markdown + 3 bản runtime**
+> cạnh tranh. Nguyên nhân gốc: dùng **một** khái niệm "SoT" cho **mọi** loại thông tin.
+> Sửa bằng cách tách theo **loại thông tin**, mỗi loại đúng **một** canonical authority.
+
+## 53.1 Authority Matrix
+
+| Concern | Canonical authority | Cấp | Evidence / derived | Verified |
+|---|---|---|---|---|
+| **DDD tactical decision**<br/>Entity? VO? Aggregate? Event? Projection? Calc? | `.claude/architecture/ddd/DDD-DECISION-FRAMEWORK.md` R-101→R-112 | **A** | `ARCHITECTURE.md` §8 · §8A | 538 dòng · 12 node. Bản trùng ở `archive/docs/architecture/` **đã xoá** (byte-identical) |
+| **Business architecture**<br/>domain · boundary · BC · API · screen mapping | `ARCHITECTURE.md` (file này) | **B** | `uk-business/domain/*` · `screens/**/domain/design.md` | §8A = bảng classification duy nhất dùng đúng R-node |
+| **Domain design artifact**<br/>entity/VO/enum/UC/DTO/rule | `uk-business/SKILL.md` §5–§7 | **B** | `uk-business/domain/damodaran-{bc-domain,domain-audit}.md` | §B2–§B7 giờ là **profile**, không định nghĩa lại (AUTH-B-05) |
+| **Số học thực thi** | `FormulaCatalog` #1–521<br/>`uk.fn/fn.ctx/func/dom/formula/formula_catalog.py` | **A** | `fn-formula.md` (reference) · `native/*.py` (kernel) · `uk.core/tests/test_formula_*.py` | ✅ tồn tại · `FormulaModule` 27 enum khớp 27 sub-package |
+| **Ý nghĩa + nguồn công thức** | Damodaran Excel 41 file<br/>`archive/docs/excel/damodaran/` | **A** | `EXTRACTION_MATRIX` · `FINANCIAL_CONCEPT_CATALOG` · `uk-doc` bc-map | ✅ 41 file thật · ⚠️ **24 file MISSING** |
+| **BC-N catalog (BC-1…15)** | `uk-doc/damodaran-input-formula-bc-map.md` §4.1 | **B** | `DAMODARAN_DOMAIN_AUDIT.md` (file + quality + MISSING flag) · `uk-business/domain/damodaran-bc-domain.md` (entity/VO/UC/DTO BC-1/3/4/9) | 3 file kể **cùng 1 map** — số BC + nghĩa khớp 100% |
+| **Runtime behavior / BC structure** | `uk.fn/fn.ctx/{ffr,func}` + `uk.fn/fn.web/**/view/**` | **A** | `BOUNDED_CONTEXT_INTEGRATION_PLAN.md` §1 | `ffr` 6 AR/Entity + 4 repo · `func` **0 entity** |
+| **Screen registry** | `uk.fn/fn.web/**/view/_registry/programs.json` | **A** | `.claude/screens/REGISTRY.md` · `uk-design` SCR-003 | ✅ re-verified 2026-10-04: **62 program** (mỗi `path` kết thúc `/a`) / **12 prefix** (`apar cbm cf cfo data demo form func gov home sbiz sys`). ⚠️ **Đơn vị khác:** runtime có **81 `getModel()` screen id** = 62 program + **19 sub-section** (`APAR004_B` `DATA002/003/004/006_B` `DEMO001_B…O`). **62 và 81 đều đúng** cho đơn vị khác nhau — xem `.claude/screens/REGISTRY.md` |
+| **UI behavior** | `.claude/LAW.md` → `uk-design/SKILL.md` | **A** | `screens/**/a/uk-design.md` · `.vue` | `LAW.md` 37 dòng |
+| **Vietnamese business rules** | ⚠️ **KHÔNG CÓ TÀI LIỆU** | — | `archive/docs/doc-catalog.md` §3 `EMPTY — GAP` | **Zero** Thông tư/VAS/circular. ⚠️ **Nghịch lý với runtime**: 23 fixture có `sourceClass` khẳng định provenance nhưng **taxonomy chưa được định nghĩa** → xem §53.5 |
+| **User practice / định nghĩa metric** | ⚠️ **KHÔNG TỒN TẠI** | — | `doc-catalog.md` §6 `EMPTY — GAP` | **Zero** interview (`uk-business` Step-1 Vòng-1 chưa chạy) |
+| **DDD principles (sách)** | `archive/docs/ddd/book_full_text.md` | **C** | `reference/01–12` | Evans (2003) vắng · 10/146 citation verified, **136 unverified** |
+
+## 53.2 Thứ tự áp dụng
+
+```text
+Verified external source (Excel · sách)  →  chứng minh business meaning + công thức
+Runtime code                              →  chứng minh behavior hiện có
+DDD-DECISION-FRAMEWORK                    →  chốt CÁCH phân loại
+ARCHITECTURE.md (file này)                →  chốt QUYẾT ĐỊNH kiến trúc
+LAW.md / uk-design                        →  chốt UI
+FormulaCatalog                            →  chốt SỐ
+```
+
+## 53.3 Artifact đã loại khỏi đường load (2026-10-04)
+
+| Artifact | Lý do |
+|---|---|
+| `archive/docs/architecture/DDD-DECISION-FRAMEWORK.md` | **DELETED** — byte-identical với live (`8B6450B5…130012`) |
+| `.claude/MEMORY.md` (bản cũ) | Lặp `fn-router.md` §1 + claim sai *"DDD Domain Map — 15 BC"* (thật = 9) |
+| `uk-damodaran/SKILL.md` §5 (600 dòng "15 Domains") | Định nghĩa BC sai theo R-102 → thay bằng pointer + bảng 15 capability |
+| `uk-damodaran/SKILL.md` §7 | Trỏ `.domain/` — thư mục **không tồn tại** |
+| `archive/docs/ddd/DOMAIN-DESIGN-FRAMEWORK.md` §quick-ref | Tự đánh dấu `UNSOURCED DOMAIN INFERENCE` |
+| `archive/docs/excel/{DDD_DOMAIN_MAP, DAMODARAN_CATALOG_GAP_ANALYSIS, DAMODARAN_BUSINESS_WORKFLOWS_VISION}.md` | Bản đồ domain thứ N (theo file / DCF-centric / workflow-centric) — trùng `uk-doc` catalog |
+
+## 53.4 DECISIONS — đã chốt 2026-10-04 (trước đây: OPEN QUESTIONS)
+
+> Trước 2026-10-04 §53.4 là 4 câu hỏi mở chặn `REGISTRY.md` · `SCR-003` · `func` · nhãn PROVISIONAL.
+> Cả 4 đã **đóng bằng evidence runtime**, không cần business decision cho phần còn lại.
+
+| # | Loại | Quyết định | Trạng thái | Bằng chứng |
+|---|---|---|---|---|
+| **1** | **RUNTIME INTENT** | **Runtime intent = Vietnamese SME Corporate Finance + ERP**, với `ffr` cash-flow làm bridge. Portfolio Management = **design intent + formula capability**, **KHÔNG phải** runtime domain model đã verify | ✅ **CLOSED** | 0 runtime class cho `Holding` `Position` `TaxLot` `TradeOrder` `Benchmark`. `native/portfolio.py` = **numpy kernel thuần**, không phải entity. `finance_scenario_dto.py:94` → `portfolioValue: Decimal` ⇒ portfolio là **scalar input**, không phải aggregate/object graph. Surface thực thi: `func` formula (27 facade · 47 kernel · 521 formula) · `ffr` cash-flow/order · `func/app/{customer,invoice,sbiz}` · `func/dom/econometrics` |
+| **2** | **BUSINESS VOCABULARY** | `Holding` và `Position` là **synonymous UI/business vocabulary**. **Không promote** thuật ngữ nào thành Entity; **không** tạo phân biệt mới | ✅ **CLOSED** *(business semantic distinction vẫn UNRESOLVED)* | 0 runtime class cho cả hai. `11-PORTFOLIO-DASHBOARD-UK.html:609` → *"All Holdings (45 positions)"* — hai từ dùng chung một mặt phẳng. `holding_period_days` chỉ là **duration attribute** (`.claude/screens/.../domain/design.md:20`), không phải entity. Không có evidence ownership/rollup 2 tầng. Xem §8A |
+| **3** | **CONVENTION** | **KEEP `func`** — không rename · không migrate · không alias · không compat layer | ✅ **CLOSED** | 152 file · 640 import statement · 151 module · 25 test file. `uk.core/pathsetup.py` Wave 3: **một** sys.path root `uk.fn/fn.ctx` → `ffr.*` + `func.*` (symmetry cố ý). `uk.fn/shr` giữ `nts/` package root — responsibility khác. Zero architectural benefit. Xem §8A.3 |
+| **4** | **PROVENANCE / GOVERNANCE** | Vietnamese standards **KHÔNG chặn architecture**. Provenance từng business number vẫn là **governance concern**, chưa phải blocker kiến trúc | ✅ **CLOSED AS ARCHITECTURE BLOCKER** | `sys-tax-params.json` → `citLadder` 2024–2028 `citPct: 20` + `source: "Luật TNDN · NĐ ưu đãi · GTGT reference"`; chạy qua `GET /api/v1/sys/tax`. Formula nhận `taxRate: Decimal` · `incrementalBorrowingRate: Decimal` (IFRS16) ⇒ tham số chạy qua **DTO**, **không** hardcode phụ thuộc kiến trúc |
+
+> **Không gắn PROVISIONAL lên toàn bộ §4 + §8A.** Phân biệt bắt buộc:
+> ```text
+> Architecture validity            ≠  Regulatory provenance completeness
+> ```
+> Vietnamese provenance = **OPEN** (xem §53.5) — nhưng nó là **governance backlog**, không làm
+> §8A.1 code-verified rows mất hiệu lực.
+
+> **Về conflict count:** repo **không** có registry `C-01…C-16` cho domain/architecture conflict —
+> các ID đó chỉ tồn tại trong research session. `C-xx` đã thuộc về UI conflict (`uk-design`),
+> `C-Bxx` thuộc `uk-business`; namespace domain/architecture được dành là `C-Dxx` (§33).
+> Vì vậy §53.4 **không** ghi claim dạng "16/16 CLOSED" — trạng thái thật của 4 quyết định trên là bảng ngay trên.
+
+## 53.5 PROVENANCE FINDING — `sourceClass`
+
+> Phát hiện 2026-10-04 khi đóng §53.4 Q4. **Không** phải tài liệu mới — là **mô tả trung thực**
+> một cơ chế provenance đã tồn tại trong runtime nhưng **chưa có spec**.
+
+**✅ VERIFIED**
+
+| | |
+|---|---|
+| Cơ chế | `sourceClass` là **provenance classification có sẵn** trong runtime fixture |
+| Giá trị quan sát được | `A` · `B` · `C` · `D` · `E` — **cả 5** đều xuất hiện |
+| Phạm vi | **23 fixture** · **58 site** (`"sourceClass": "X"`) trong `uk.core/fixtures/api_registry/*.json` |
+| Phân bố | `D` 17 · `B` 13 · `A` 10 · `C` 9 · `E` 9 |
+| Cơ chế chạy được | `sys-tax-params.json` có `citLadder` 2024–2028 + `ERR_CIT_LADDER_GAP` validation |
+
+**❌ NOT VERIFIED**
+
+```text
+Không có canonical document nào định nghĩa taxonomy A/B/C/D/E.
+Trước 2026-10-04: git grep sourceClass -- .claude  →  0 match (chưa ai viết ra).
+Sau §53.5: match duy nhất trong .claude là CHÍNH §53.5 này — và §53.5 chỉ ghi
+observed usage, KHÔNG phải spec. Vì vậy vòng lặp doc↔fixture vẫn chưa đóng.
+
+⚠️ ZERO consumer (search theo thứ tự runtime code → schema → validation → docs → git):
+  sourceClass / SOURCE_CLASS / source_class / SourceClass
+    trong .py · .ts · .js · .java            →  0 match
+    validator / config / .yaml               →  0 match
+    .md / .yaml (ngoài §53.5 này)           →  0 match
+  ⇒ KHÔNG có code nào ĐỌC field này. Nó là **payload metadata mô tả**, không phải
+    enforcement. Fixtures được nạp qua `uk.core/application/web/fixtures.py::loadFixture`
+    (`FIXTURES_DIR` = `uk.core/config/settings/base.py`) ⇒ chúng là **API response thật**.
+```
+
+**⚠️ OBSERVED USAGE (2026-10-04, đọc `note` của 23 fixture — KHÔNG phải spec)**
+
+| Class | Gợi ý lặp lại trong `note` | Fixture ví dụ |
+|---|---|---|
+| `A` | law / legal / statutory / external ref (NHNN, TT99, VB-11) | `sys-tax-params` *"class A law"* · `cfo-vb15-params` *"legal A"* · `cf-fx-policy` *"NHNN ref"* |
+| `B` | ⚠️ **KHÔNG fixture nào giải thích `B`** | — (`B` xuất hiện ở 7 fixture, không hint nào) |
+| `C` | schema / statutory structure / calendar / accounting model | `data-field-maps` *"class C schema map"* · `sys-enterprise-profile` *"class C statutory"* · `form-variables` *"class C"* |
+| `D` | desk / internal policy / display policy / formula registry | `sys-tax-params` *"D desk"* · `form-metric-catalog` *"class D formula registry"* · `sys-rbac` *"class D policy ops"* |
+| `E` | override | `cf-fx-policy` *"override E"* · `cfo-facility-book` *"override E"* |
+
+**Vì sao KHÔNG nâng thành legend** — 2 lỗi đã chứng minh được:
+
+```text
+cfo-wacc-params.json  note ghi "market A ref"   nhưng file CHỈ chứa [D][E] — không có A
+cfo-facility-book.json note ghi "override E"     nhưng file CHỈ chứa [A]      — không có E
+```
+
+⇒ `note` là **chú thích tự do**, **không** nhất quán với `sourceClass` thật trong file.
+Không thể dùng làm legend.
+
+**⚠️ CONTRADICTION 1 — doc ↔ runtime**
+
+```text
+doc-catalog.md §3  :  "Any Vietnamese-context business rule currently has no source of record"
+runtime fixtures   :  23 file khẳng định provenance bằng sourceClass + source string
+```
+
+Đây là **documentation ↔ runtime governance mismatch**, không phải lý do phá fixture.
+
+**⚠️ CONTRADICTION 2 — terminology collision (3 khái niệm KHÁC NHAU, trùng từ)**
+
+Ba tên dưới đây là **3 vocabulary độc lập**. Khi viết tài liệu, phải ghi rõ đang nói cái nào.
+
+| # | Tên gọi chuẩn khi viết | Giá trị | Nơi định nghĩa | Phạm vi |
+|---|---|---|---|---|
+| **A** | **Runtime provenance code** (`sourceClass`) | `A` `B` `C` `D` `E` (chữ) | fixture `uk.core/fixtures/api_registry/*.json` | provenance của **business number** trong API payload |
+| **B** | **Documentation citation provenance class** | 4 class **có tên**: Book-supported · Project-authored · Needs external source · Needs verification | `archive/docs/ddd/README.md` §"Rule provenance classes" | provenance của **trích dẫn sách DDD**; định danh bằng **marker** `SOURCE: …` |
+| **C** | **UI/data-origin source class** | `Projection` · `Calculation` · `Analytics` · `Reference Data` | `uk-design/SKILL.md` §4.4 · D6 | **R-109/110/111/112** — **KHÔNG** phải provenance |
+
+⚠️ Cả 3 đều **không** phải legend cho nhau:
+· **(B)** dùng **tên + marker**, không dùng chữ ⇒ không map được sang `A–E`.
+· **(C)** là **phân loại R-node cho KPI/chart**, không phải provenance ⇒ không map được sang `A–E`.
+· **(A)** không có consumer nào diễn giải ⇒ không được suy ngược từ (B) hay (C).
+
+> **Tên field runtime `sourceClass` KHÔNG đổi** — không có runtime migration requirement.
+> Ở tài liệu khác, dùng "Runtime provenance code (`sourceClass`)" thay vì đơn thuần "source class".
+
+**CANONICAL STATEMENT**
+
+```text
+sourceClass A–E là một RUNTIME PROVENANCE VOCABULARY có thật, đang được sử dụng,
+nhưng SEMANTIC LEGEND CHƯA được định nghĩa bởi bất kỳ canonical governance source nào.
+
+Do đó:
+  - values được GIỮ NGUYÊN (A/B/C/D/E) — không xoá, không rename
+  - consumers giữ nguyên — KHÔNG có consumer nào (0 match), nên không có gì để sửa
+  - KHÔNG invent semantic label nào cho A/B/C/D/E
+  - KHÔNG promote fixture `note` lên thành canonical legend (2 lỗi đã chứng minh ở trên)
+  - KHÔNG dùng (B) hoặc (C) để gán nghĩa cho A–E
+  - KHÔNG migrate runtime, KHÔNG đổi tên field
+  - LEGEND = OPEN
+
+Đây là GOVERNANCE ISSUE, KHÔNG phải DDD CLASSIFICATION ISSUE.
+⇒ Không reclassify bất kỳ domain concept nào vì sourceClass.
+⇒ Không có code change nào cần làm cho item này.
+```
+
+→ **`LEGEND = OPEN`** + **`GOVERNANCE CONFLICT`** (terminology collision §trên).
+Đã search đủ 9 nguồn theo thứ tự §53.5: runtime code · fixture schema · validation ·
+API/schema doc · config metadata · git history (`fd0d4063`, `76faf9d2` — chỉ là commit
+`.cursor → .claude` rebuild, **không** có commit nào định nghĩa taxonomy) · architecture docs ·
+archive. Không suy đoán trước khi có governance decision (§53.4 Q4).
+
+### 53.5.1 — Vietnamese provenance: `GOVERNANCE GAP`
+
+> Câu hỏi: đây là **missing documentation** hay **missing governance mechanism**?
+> Trả lời 2026-10-04 bằng code: **cả hai, nhưng thiếu *mechanism*, không thiếu *mô tả*.**
+
+**Đã có (descriptive metadata — chạy thật, trả về cho API consumer)**
+
+| Field | Số site |
+|---|---|
+| `source` (text tự do) | 37 |
+| `periodId` | 35 |
+| `asOf` | 30 |
+| `sourceClass` | 58 |
+| `override` | 16 |
+| `version` | 4 |
+
+**Thiếu (governance mechanism)**
+
+```text
+✗ canonical legend cho A–E          (xem trên)
+✗ KHÔNG consumer nào diễn giải sourceClass  → không enforce được
+✗ version chỉ có ở 4/23 fixture      → không có quy tắc version
+✗ không có cơ chế effective-date / supersede dù `citLadder` có năm
+```
+
+⇒ **`GOVERNANCE GAP`.** Đây là **backlog governance**, **không** phải architecture blocker
+(§53.4 Q4 đã đóng). **Không** invent registry/LAW/VN-STANDARDS chỉ để lấp chỗ trống —
+thiếu **quyết định governance**, không thiếu chỗ ghi.
+
+> Vietnamese provenance metadata **exists descriptively**, nhưng **governance mechanism
+> chưa hoàn chỉnh**. Điều này **không chặn** DDD classification hiện tại và **không chặn**
+> runtime implementation. Business number nào chưa có nguồn VN thì đánh dấu
+> `PROVENANCE = OPEN` tại chỗ dùng — **không** gắn `PROVISIONAL` lên cả §4/§8A.
+
+## 53.6 FINAL CANONICAL ARCHITECTURE
+
+```text
+╔═══════════════════════════════════════════════════════════════╗
+║  EVIDENCE   Damodaran Excel 41 · Code uk.fn/uk.core · DDD book ║
+╚═══════════════════════════════════════════════════════════════╝
+                              ↓
+╔═══════════════════════════════════════════════════════════════╗
+║  DECISION   DDD-DECISION-FRAMEWORK R-101…R-112 · §53 matrix   ║
+╚═══════════════════════════════════════════════════════════════╝
+                              ↓
+╔═══════════════════════════════════════════════════════════════╗
+║  SUBDOMAIN (R-101)                                            ║
+║    Valuation Modeling [Core] · Reporting & Forecasting [Core]  ║
+║    Calculation Kernel [Generic] · Data & Platform [Supporting] ║
+╚═══════════════════════════════════════════════════════════════╝
+                              ↓
+╔═══════════════════════════════════════════════════════════════╗
+║  BOUNDED CONTEXT (R-102) — thiết kế, KHÔNG phải khám phá       ║
+║    ffr ✅code · cval ⬜design-only · func ⛔KHÔNG phải BC       ║
+╚═══════════════════════════════════════════════════════════════╝
+                              ↓
+╔═══════════════════════════════════════════════════════════════╗
+║  DOMAIN MODEL (R-103→R-112) — xem §8A / §8A.1 / §8A.2        ║
+║    Entity · VO · Transaction · Policy · Projection ·          ║
+║    Calculation Result · Analytics Result · Reference Data      ║
+╚═══════════════════════════════════════════════════════════════╝
+                              ↓
+╔═══════════════════════════════════════════════════════════════╗
+║  APPLICATION   UC + DTO (uk-business §5)                      ║
+╚═══════════════════════════════════════════════════════════════╝
+                              ↓
+╔═══════════════════════════════════════════════════════════════╗
+║  SCREEN   programs.json = 62 program / 12 prefix (runtime SoT)  ║
+║           runtime getModel() = 81 screen id (= 62 + 19 sub-sec) ║
+╚═══════════════════════════════════════════════════════════════╝
+```
+
+**8 thay đổi cấu trúc duy nhất:**
+
+1. `uk-damodaran` §5 **không còn là BC map** → pointer tới `uk-doc` catalog.
+2. **BC-1…15 = subdomain/capability** của `cval`, không phải 15 bounded context.
+3. **`fn.ctx/func` = Shared Calculation Kernel**, không phải bounded context — và **được giữ nguyên tên**.
+4. **§53 là SoT duy nhất** cho "loại thông tin này thuộc nguồn nào".
+5. **Runtime intent = Vietnamese SME Corporate Finance + ERP** (§53.4 Q1).
+6. **`Holding` / `Position` = NOT VERIFIED Entity** — đang là synonymous UI vocabulary.
+7. **`CashFlowForecastSeries` = Projection (R-109)**, `CashFlowSeriesEntry` = **Value Object**.
+   `AggregateRoot[str]` là **porting artifact**, không phải tín hiệu DDD (§8A.1).
+8. **`sourceClass` có sẵn nhưng `LEGEND = OPEN`** + **GOVERNANCE CONFLICT** (3 taxonomy trùng từ) (§53.5).
+
+**Tầng của Portfolio Management (chốt 2026-10-04) — theo bằng chứng, không nâng lên:**
+
+| Tầng | Trạng thái | Bằng chứng |
+|---|---|---|
+| **A. Research capability** | ✅ CÓ | Bảng classification §8A + `uk-damodaran`/`uk-doc` catalog |
+| **B. Design capability** | ✅ CÓ | 12 context docs-only `PFL SEC ORD ACC TAX ANL SET TSX CFN CAS FRM UID` có SPEC + domain + entity |
+| **D. Formula capability** | ✅ CÓ | `formula_catalog.py:61-62` `PORTFOLIO_START=206 / PORTFOLIO_END=225`; `native/portfolio.py` = **20** hàm numpy thuần (`Sequence[float]`/float), **0 state** |
+| **C. Future runtime domain** | ❌ **KHÔNG** | 0 runtime class `Holding`/`Position`/`Security`/`TaxLot`/`TradeOrder`/`Benchmark` · `native/portfolio.py` là **kernel**, không phải entity · `finance_scenario_dto.py:94` `portfolioValue: Decimal` = **scalar input** |
+
+⇒ **DO NOT PROMOTE.** Portfolio Management giữ đúng **3 tầng A + B + D**.
+Không có bằng chứng cho tầng **C**; không dựng `Portfolio`/`Holding`/`Position` aggregate chỉ để "hoàn chỉnh DDD".

@@ -144,8 +144,17 @@ Có thể đã được gộp vào files khác hoặc đã bị loại bỏ.
 |----------|------|---------|
 | 1 | `../EXTRACTION_MATRIX.md` | Structural extraction: 41 files, sheet architecture, formula chains |
 | 2 | `../FINANCIAL_CONCEPT_CATALOG.md` | Semantic extraction: 40+ concepts with definitions, formulas, sources |
-| 3 | `../DDD_DOMAIN_MAP.md` | DDD classification: 15 bounded contexts, entities, VOs, services, events |
+| 3 | `../DDD_DOMAIN_MAP.md` | DDD classification: **9 context** (DCF-centric), entities, VOs, services, events. ⚠️ **Không phải BC map** — xem note bên dưới |
 | 4 | `../CONCEPT_RELATIONSHIP_GRAPH.md` | Relationship mapping: DCF pipeline, WACC, EVA, LBO, Real Options chains |
+
+> ⚠️ **Corrected 2026-10-04.** `DDD_DOMAIN_MAP.md` có **9 context**, không phải 15.
+> Và **BC-1…15 không phải 15 bounded context** — theo
+> `.claude/architecture/ddd/DDD-DECISION-FRAMEWORK.md` R-102 (cùng language · cùng team ·
+> **1 deployment unit** `fn.ctx/func` · FCFF/FCFE/EVA dùng chung `CapitalInvested`)
+> → cả 15 là **capability / subdomain của một BC** `cval`.
+>
+> **Canonical BC-N catalog:** `skills/uk-doc/damodaran-input-formula-bc-map.md` §4.1
+> **Authority matrix:** `skills/investment-architecture/ARCHITECTURE.md` §53
 
 ### Pipeline
 

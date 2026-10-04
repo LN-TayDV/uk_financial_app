@@ -1,5 +1,14 @@
 # DOMAIN DESIGN FRAMEWORK
 
+> **⚠️ 2026-10-04 — KHÔNG DÙNG LÀM NGUỒN PHÂN LOẠI.**
+> File này là **condensation** của `reference/*.md`, **không** phải decision authority.
+> Khi cần quyết định DDD (Entity? VO? Aggregate? Event? Projection? Calculation?):
+> → **`.claude/architecture/ddd/DDD-DECISION-FRAMEWORK.md` R-101…R-112** (node quyết định duy nhất).
+>
+> §"Investment domain quick-reference" bên dưới tự đánh dấu `UNSOURCED DOMAIN INFERENCE`:
+> **không** có nguồn VAS/Thông tư, **không** có user-interview. Cấm trích như quy định.
+> Bảng phân loại Investment thực sự của project: `investment-architecture/ARCHITECTURE.md` §8A.
+
 This file answers: HOW TO DESIGN A DOMAIN (not "what is DDD").
 
 ## DDD source

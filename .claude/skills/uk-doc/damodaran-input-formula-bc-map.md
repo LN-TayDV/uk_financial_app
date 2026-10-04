@@ -1,8 +1,38 @@
 # Damodaran — INPUT → FORMULA → BC Mapping
+
+> **CANONICAL BC-N CATALOG** (đã xác nhận 2026-10-04). Đây là nguồn duy nhất cho BC-1…15.
+> Cùng map này còn được kể ở `archive/docs/excel/DAMODARAN_DOMAIN_AUDIT.md` (thêm cột
+> file + quality + `MISSING` flag) và `uk-business/domain/damodaran-bc-domain.md`
+> (entity/VO/UC/DTO cho BC-1/3/4/9). Ba file đó là **derived**, không phải map riêng.
+
 > **Purpose:** Mỗi công thức tài chính cần input gì? Từ Damodaran Excel cell-level extraction.
 > **Output:** Domain/subdomain structure đúng — phục vụ uk-business Layer 1.
 > **Source:** DAMODARAN_DOMAIN_EXTRACTION.md (cell-level) + DAMODARAN_CATALOG_GAP_ANALYSIS.md
 > **Date:** 2026-10-03 | **Batch 4 complete:** 17 files, 35 formula chains, cell-level verified
+
+---
+
+## ⚠️ BC-N LÀ SUBDOMAIN, KHÔNG PHẢI BOUNDED CONTEXT
+
+> **Sửa 2026-10-04.** File này dùng tên "BC" cho 15 mục. Theo
+> `.claude/architecture/ddd/DDD-DECISION-FRAMEWORK.md` R-102, chúng **không** tách được
+> bounded context:
+
+| Tiêu chí R-102 | Thực tế |
+|---|---|
+| Language conflict | ❌ Không — cùng ubiquitous language (FCFF · WACC · EV · CapitalInvested) |
+| Team autonomy | ❌ Không — 1 team, 1 skill (`uk-doc` → `uk-business`) |
+| Independent deployment | ❌ Không — **1 deployment unit duy nhất**: `fn.ctx/func` |
+| Consistency boundary | ❌ Không — FCFF / FCFE / EVA **dùng chung** `CapitalInvested` |
+
+→ **BC-1…15 = 15 capability / subdomain của MỘT bounded context `cval`**
+(Corporate Finance Valuation, trong system domain `FINANCIAL MODEL`).
+`BC-N` là **số thứ tự trong catalog nghiên cứu**, không phải identity của context.
+
+Bằng chứng đầy đủ + bảng tra cứu nhanh: `uk-damodaran/SKILL.md` §5.1.
+
+> ⛔ `uk.fn/fn.ctx/func` cũng **KHÔNG phải bounded context** (0 entity, 0 repository, 0 state)
+> → nó là Shared Calculation Kernel. Xem `investment-architecture/ARCHITECTURE.md` §53.
 
 ---
 
@@ -530,7 +560,32 @@ MV_D = f(Kd) AND Kd = f(MV_D)  ← CIRCULAR (Market Value of Debt)
 
 ## PHẦN 4: SUBDOMAIN → BOUNDED CONTEXT FINAL MAP
 
-### §4.1: Complete BC Map (Verified from Cell-Level Reads)
+### §4.1: Complete Capability Map (Verified from Cell-Level Reads)
+
+> Cột `BC` = **số thứ tự catalog**, ⛔ **không phải** bounded context.
+> Tất cả 15 dòng dưới đây thuộc **MỘT** BC: `cval` (Corporate Finance Valuation).
+> Xem banner ở đầu file + `uk-damodaran/SKILL.md` §5.1.
+>
+> | BC | Capability (subdomain) | R-101 | Code (`fn.ctx/func/dom/formula/`) |
+> |----|------------------------|-------|-----------------------------------|
+> | BC-1 | Cost of Capital | Core | `capital/` ✅ |
+> | BC-2 | Capital Structure | Core | `capitalstructure/` ✅ |
+> | BC-3 | Firm Valuation — FCFF | Core | `models/` 🟡 partial |
+> | BC-4 | Firm Valuation — FCFE | Core | `models/` 🟡 partial |
+> | BC-5 | Equity Valuation — DDM | Core | ❌ |
+> | BC-6 | Relative Valuation | ⚠️ chưa chốt | `models/` ✅ |
+> | BC-7 | Capital Budgeting | ⚠️ chưa chốt | `budgeting/` ✅ |
+> | BC-8 | LBO & M&A | ⚠️ chưa chốt | `cbm/` 🟡 partial |
+> | BC-9 | Financial Options | Core | `options/` ✅ |
+> | BC-10 | Real Options | Core | `trinomial/` 🟡 partial |
+> | BC-11 | Risk & Beta | ⚠️ chưa chốt | `risk/` ✅ |
+> | BC-12 | Credit Risk | ⚠️ chưa chốt | `credit/` ✅ |
+> | BC-13 | Duration | ⚠️ chưa chốt | ❌ |
+> | BC-14 | Dividend Policy | ⚠️ chưa chốt | ❌ |
+> | BC-15 | Private Firm | ⚠️ chưa chốt | ❌ — **4 Excel file MISSING → 0 evidence** |
+
+<details>
+<summary>Chi tiết input / formula / output / priority (bảng gốc)</summary>
 
 | BC | Subdomain | Core Inputs | Core Formulas | Outputs | Priority |
 |----|-----------|-------------|--------------|---------|---------|
@@ -549,6 +604,8 @@ MV_D = f(Kd) AND Kd = f(MV_D)  ← CIRCULAR (Market Value of Debt)
 | BC-13 | Duration | Macro regression data (OI, MarketCap, Debt per period), LT Bond Rate, GDP, Inflation, Dollar | MacDur = -β_LT/V; ModDur = MacDur/(1+r) | Duration, sensitivity coefficients | P3 |
 | BC-14 | Dividend Policy | NI, FCFE, Payout, g, ROE, Book Value | Payout ratio, FCFE = NI - EquityReinv | Dividend forecast, FCFE forecast | P3 |
 | BC-15 | Private Firm | BC-3/4 adjusted + illiq, ctrl | Discount for illiq + control | Private value | P4 |
+
+</details>
 
 ### §4.2: Input Ownership (Which Subdomain OWNS each input)
 

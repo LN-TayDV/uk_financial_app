@@ -32,14 +32,33 @@ CONCEPT_RELATIONSHIP_GRAPH.md — calculation flow, dependencies
 Hệ thống Investment Analysis
 ```
 
-### Đã hoàn thành (2026-10-03)
+### Đã hoàn thành (2026-10-03 · index cập nhật 2026-10-04)
 
-| Artifact | File | Status |
-|----------|------|--------|
-| Extraction Matrix | `archive/docs/excel/EXTRACTION_MATRIX.md` | ✅ Complete |
-| Concept Catalog | `archive/docs/excel/FINANCIAL_CONCEPT_CATALOG.md` | ✅ Complete |
-| DDD Domain Map | `archive/docs/excel/DDD_DOMAIN_MAP.md` | ✅ Complete |
-| Relationship Graph | `archive/docs/excel/CONCEPT_RELATIONSHIP_GRAPH.md` | ✅ Complete |
+**4 artifact gốc** — output chính thức của skill này:
+
+| # | Artifact | File | Dòng | Status |
+|---|----------|------|------|--------|
+| 1 | Extraction Matrix | `archive/docs/excel/EXTRACTION_MATRIX.md` | 985 | ✅ Complete |
+| 2 | Concept Catalog | `archive/docs/excel/FINANCIAL_CONCEPT_CATALOG.md` | 848 | ✅ Complete |
+| 3 | DDD Domain Map | `archive/docs/excel/DDD_DOMAIN_MAP.md` | 1371 | ✅ Complete |
+| 4 | Relationship Graph | `archive/docs/excel/CONCEPT_RELATIONSHIP_GRAPH.md` | 1103 | ✅ Complete |
+
+**6 artifact bổ sung** — sinh ở layer sau, **không** nằm trong 4 artifact gốc.
+Phải biết để không tạo trùng lặp:
+
+| Artifact | File | Dòng | Giá trị duy nhất — không có ở artifact gốc |
+|----------|------|------|--------------------------------------------|
+| Domain Extraction | `archive/docs/excel/DAMODARAN_DOMAIN_EXTRACTION.md` | 2048 | Cell-level evidence — nguồn cho mọi audit |
+| Domain Audit | `archive/docs/excel/DAMODARAN_DOMAIN_AUDIT.md` | 352 | **BC-1…15 map + 24 cờ `MISSING` + quality ★** |
+| Catalog Gap Analysis | `archive/docs/excel/DAMODARAN_CATALOG_GAP_ANALYSIS.md` | 802 | Coverage theo **từng Excel file** (không theo domain) |
+| BC Integration Plan | `archive/docs/excel/BOUNDED_CONTEXT_INTEGRATION_PLAN.md` | 1418 | **Code-grounded nhất** — FormulaCatalog band + dependency matrix + effort |
+| Business Workflows Vision | `archive/docs/excel/DAMODARAN_BUSINESS_WORKFLOWS_VISION.md` | 526 | 8 workflow end-to-end (vision, không phải authority) |
+| BC input/formula catalog | `skills/uk-doc/damodaran-input-formula-bc-map.md` | 3070 | **CANONICAL BC-N catalog** — xem §5.1 |
+
+> Tất cả đều ở `archive/` = **derived evidence**, không phải SoT.
+> Xem `investment-architecture/ARCHITECTURE.md` §53 CANONICAL SOURCE AUTHORITY.
+> ⚠️ **24 Excel file được reference nhưng chưa tải** (liệt kê trong `DAMODARAN_DOMAIN_AUDIT.md`)
+> → BC-15 Private Firm = **0 evidence**.
 
 ### Mối quan hệ với các skill khác
 
@@ -460,603 +479,113 @@ Revenue ──► EBIT ──► NOPAT ──► FCFF ──► PV(FCFF)
 
 ---
 
-## 5. BOUNDED CONTEXTS (15 Domains)
+## 5. BOUNDED CONTEXTS — AUTHORITY LÀ `uk-doc`, KHÔNG PHẢI FILE NÀY
 
-### 5.1 Context Map
+> **Consolidated 2026-10-04.** Section này **không còn là BC map**. 600 dòng nội dung cũ
+> (15 "Domains") đã bị thay bằng pointer. Lý do: file này và
+> `uk-doc/damodaran-input-formula-bc-map.md` định nghĩa **hai hệ thống khác nhau** dưới
+> cùng cái tên "bounded context" → conflict không thể resolve bằng cách chọn bừa.
+
+### 5.1 BC-1…BC-15 là SUBDOMAIN, không phải BOUNDED CONTEXT
+
+Canonical: [`uk-doc/damodaran-input-formula-bc-map.md`](../uk-doc/damodaran-input-formula-bc-map.md)
+§4.1 — bảng 15 dòng: `BC · Subdomain · Inputs · Formulas · Outputs · Priority`.
+
+| BC | Subdomain | Priority | Code đã có |
+|----|-----------|----------|-----------|
+| BC-1 | Cost of Capital | P1 | `formula/capital` ✅ |
+| BC-2 | Capital Structure | P1 | `formula/capitalstructure` ✅ |
+| BC-3 | Firm Valuation — FCFF | P1 | `formula/models` (partial) |
+| BC-4 | Firm Valuation — FCFE | P1 | `formula/models` (partial) |
+| BC-5 | Equity Valuation — DDM | P2 | ❌ |
+| BC-6 | Relative Valuation | P2 | `formula/models` ✅ |
+| BC-7 | Capital Budgeting | P1 | `formula/budgeting` ✅ |
+| BC-8 | LBO & M&A | P2 | `formula/cbm` (partial) |
+| BC-9 | Financial Options | P1 | `formula/options` ✅ |
+| BC-10 | Real Options | P2 | `formula/trinomial` (partial) |
+| BC-11 | Risk & Beta | P2 | `formula/risk` ✅ |
+| BC-12 | Credit Risk | P2 | `formula/credit` ✅ |
+| BC-13 | Duration | P3 | ❌ |
+| BC-14 | Dividend Policy | P3 | ❌ |
+| BC-15 | Private Firm | P4 | ❌ — **4 Excel file MISSING** |
+
+**Tại sao là subdomain, không phải bounded context** — theo
+`.claude/architecture/ddd/DDD-DECISION-FRAMEWORK.md` R-102, cần **1 trong 4** tiêu chí:
+
+| Tiêu chí R-102 | Thực tế ở project này |
+|---|---|
+| Language conflict | ❌ Không — dùng chung ubiquitous language (FCFF · WACC · EV · CapitalInvested) |
+| Team autonomy | ❌ Không — 1 team, 1 skill (`uk-doc` → `uk-business`) |
+| Independent deployment | ❌ Không — **1 deployment unit duy nhất**: `fn.ctx/func` |
+| Consistency boundary | ❌ Không — FCFF / FCFE / EVA **dùng chung** `CapitalInvested` để reconcile |
+
+→ Cả 15 là **capability của MỘT bounded context** (`Corporate Finance Valuation`).
+Theo R-101: *subdomain được **khám phá**, bounded context được **thiết kế***.
+`BC-N` là **số thứ tự trong catalog nghiên cứu**, không phải identity của context.
+
+Số BC-N giống nhau ở 3 file — đây là **cùng một map** kể 3 lần, không phải 3 map:
+`archive/docs/excel/DAMODARAN_DOMAIN_AUDIT.md` §"BOUNDED CONTEXT MAP" (thêm cột
+file + quality + MISSING flag) · `uk-doc` map (đầy đủ 15 + input/formula/output) ·
+`uk-business/domain/damodaran-bc-domain.md` (chi tiết entity/VO/UC/DTO cho BC-1/3/4/9).
+
+### 5.2 Phân loại theo R-101 (subdomain type)
+
+| BC-N | Type | Căn cứ |
+|------|------|--------|
+| BC-1, BC-2, BC-3, BC-4, BC-5, BC-9, BC-10 | **Core** | Công thức quyết định giá trị. Dùng sai → ra giá trị sai → lỗi quyết định đầu tư. |
+| BC-6, BC-7, BC-8, BC-11, BC-12, BC-13, BC-14 | **CHƯA CHỐT** | Core hoặc Generic — cần business decision. Xem §11 OPEN QUESTION. |
+
+### 5.3 7 concept trong section cũ KHÔNG có Excel nào
+
+Section 5 cũ liệt kê 15 "Domain". 8 cái trùng BC-1…15; **7 cái còn lại không có một
+dòng Excel nào và phần lớn không có code**:
+
+| Concept cũ | Có Excel? | Có code? | Trạng thái ĐÚNG |
+|------------|-----------|----------|-----------------|
+| CostOfCapital · CapitalStructure · Valuation | ✅ BC-1/2/3 | ✅ | → BC-1 / BC-2 / BC-3 |
+| RelativeValuation | ✅ BC-6 | ✅ `formula/models` | → BC-6 |
+| M&A | ✅ BC-8 | ✅ `formula/cbm` | → BC-8 |
+| RealOptions | ✅ BC-9/10 | ✅ `formula/options` | → BC-9 / BC-10 |
+| Risk | ✅ BC-11/12 | ✅ `formula/risk`, `credit` | → BC-11 / BC-12 |
+| **Company** | ❌ | ❌ | **CANDIDATE DOMAIN** — chưa có evidence |
+| **Security** | ❌ | ❌ | **CANDIDATE DOMAIN** — chưa có code |
+| **FinancialStatement** | ❌ | ✅ `formula/statements` | **CANDIDATE DOMAIN** |
+| **MarketData** | ❌ | ❌ | **CANDIDATE DOMAIN** |
+| **Portfolio** | ❌ | ✅ `formula/portfolio` | **CANDIDATE DOMAIN** |
+| **Forecast** | ❌ | ✅ `ffr.dom.cashflow.CashFlowForecast` | → thuộc BC **`ffr`** (đã có code) |
+| **CashFlow** | ❌ | ✅ `ffr.dom.cashflow` | → thuộc BC **`ffr`** (đã có code) |
+| **Scenario** | ❌ | ✅ `formula/scenario` | **CALCULATION MODULE** — không phải domain |
+
+`Company` / `Security` / `FinancialStatement` / `MarketData` / `Portfolio` chỉ được
+nâng lên **domain** khi có evidence (Excel **hoặc** runtime code). Xem
+`investment-architecture/ARCHITECTURE.md` §4.
+
+### 5.4 `fn.ctx/func` KHÔNG phải bounded context
+
+`uk.fn/fn.ctx/func` có **0 entity · 0 repository · 0 invariant · 0 state** (verified
+2026-10-04). Theo **R-105.2** (pure calculation trên domain concept) và **R-101**
+(Generic — solution có sẵn, `FormulaCatalog` #1–521), nó là **Shared Calculation
+Kernel**, không phải BC. `fn.ctx/func` là **tên container**, không phải identity.
+
+Bằng chứng đối chiếu: `ffr/dom/` có 6 AggregateRoot/Entity + 4 repository thật →
+đó mới là bounded context duy nhất đã implement.
+
+### 5.5 Domain event — đã sửa
+
+Section cũ liệt kê `CompanyUpdated`, `IndustryChanged`, `PriceUpdated`,
+`StatementUploaded`, `StatementPeriodChanged`. **Tất cả vi phạm R-106**:
+*"Not every CRUD update. Not `PortfolioUpdated` for every field change."*
+
+Event hợp lệ phải nêu **business significance**:
 
 ```
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                        INVESTMENT SYSTEM DOMAINS                            │
-├─────────────┬─────────────┬─────────────┬─────────────┬─────────────────┤
-│  Company    │  Security   │  Financial  │  Market     │  Risk            │
-│             │             │  Statement  │  Data       │                  │
-├─────────────┼─────────────┼─────────────┼─────────────┼─────────────────┤
-│  Capital    │  Cost of    │  Forecast   │  Cash Flow  │  Valuation       │
-│  Structure  │  Capital    │             │             │                  │
-├─────────────┼─────────────┼─────────────┼─────────────┼─────────────────┤
-│  Relative   │  Portfolio  │  M&A        │  Real       │  Scenario        │
-│  Valuation  │             │             │  Options    │                  │
-└─────────────┴─────────────┴─────────────┴─────────────┴─────────────────┘
+ValuationCompleted            CapitalStructureRecalculated
+CostOfCapitalRefreshed        ReconciliationFailed  (|EVA_EV−FCFF_EV|/FCFF_EV > 1%)
+CashFlowActualRecorded        DividendReceived
 ```
 
-### 5.2 Context Details
-
-#### Context 01: Company
-
-```yaml
-BOUNDED_CONTEXT: Company
-
-ENTITIES:
-  - Company
-    attributes:
-      - company_id: UUID
-      - name: string
-      - industry: string
-      - country: string
-      - currency: Currency
-      - fiscal_year_end: Month
-
-AGGREGATES:
-  - Company (Aggregate Root)
-      └── FinancialStatements[]
-      └── MarketData
-      └── CapitalStructure
-      └── Valuations[]
-
-DOMAIN_EVENTS:
-  - CompanyCreated
-  - CompanyUpdated
-  - IndustryChanged
-```
-
-#### Context 02: Security
-
-```yaml
-BOUNDED_CONTEXT: Security
-
-ENTITIES:
-  - Security
-    attributes:
-      - security_id: UUID
-      - ticker: string
-      - security_type: SecurityType (Stock, Bond, Option)
-      - exchange: string
-      - currency: Currency
-
-AGGREGATES:
-  - Security (Aggregate Root)
-      └── PriceHistory[]
-      └── Positions[]
-
-DOMAIN_EVENTS:
-  - SecurityListed
-  - PriceUpdated
-```
-
-#### Context 03: FinancialStatement
-
-```yaml
-BOUNDED_CONTEXT: FinancialStatement
-
-ENTITIES:
-  - FinancialStatement
-    attributes:
-      - statement_id: UUID
-      - company_id: UUID
-      - period: Period
-      - statement_type: StatementType (Income, Balance, CashFlow)
-
-VALUE_OBJECTS:
-  - IncomeStatement
-      └── revenue: Money
-      └── cogs: Money
-      └── ebit: Money
-      └── ebitda: Money
-      └── net_income: Money
-      └── taxes: Money
-
-  - BalanceSheet
-      └── cash: Money
-      └── debt: Money
-      └── equity: Money
-      └── current_assets: Money
-      └── current_liabilities: Money
-
-  - CashFlowStatement
-      └── operating_cf: Money
-      └── capex: Money
-      └── depreciation: Money
-      └── fcf: Money
-
-DOMAIN_EVENTS:
-  - StatementUploaded
-  - StatementPeriodChanged
-```
-
-#### Context 04: MarketData
-
-```yaml
-BOUNDED_CONTEXT: MarketData
-
-VALUE_OBJECTS:
-  - Price
-      └── amount: decimal
-      └── currency: Currency
-      └── date: date
-
-  - MarketCapitalization
-      └── price: Price
-      └── shares_outstanding: decimal
-
-  - Beta
-      └── value: decimal
-      └── levered: boolean
-      └── source: string
-
-  - RiskFreeRate
-      └── rate: percentage
-      └── tenor: string (10Y, 5Y)
-
-  - EquityRiskPremium
-      └── value: percentage
-      └── country: string
-
-DOMAIN_EVENTS:
-  - PriceUpdated
-  - MarketDataRefreshed
-```
-
-#### Context 05: Risk
-
-```yaml
-BOUNDED_CONTEXT: Risk
-
-VALUE_OBJECTS:
-  - Beta
-      └── unlevered_beta: decimal
-      └── levered_beta: decimal
-      └── beta_source: BetaSource (Regression, CAPM, ADR)
-
-  - MarketRiskPremium
-      └── erp: percentage
-      └── country_risk_premium: percentage
-
-  - CountryRisk
-      └── country_code: string
-      └── risk_premium: percentage
-      └── rating: CreditRating
-
-CALCULATION_RESULTS:
-  - CostOfEquity (CAPM)
-      inputs: [risk_free_rate, beta, erp]
-      formula: "rf + beta * erp"
-
-DOMAIN_SERVICES:
-  - BetaCalculationService
-      methods:
-        - calculate_unlevered_beta(levered_beta, de_ratio, tax_rate)
-        - calculate_levered_beta(unlevered_beta, de_ratio, tax_rate)
-        - calculate_beta_from_regression(returns, market_returns)
-```
-
-#### Context 06: CapitalStructure
-
-```yaml
-BOUNDED_CONTEXT: CapitalStructure
-
-VALUE_OBJECTS:
-  - DebtToEquity
-      └── ratio: decimal
-
-  - DebtToCapital
-      └── ratio: decimal
-
-  - CapitalWeights
-      └── equity_weight: percentage
-      └── debt_weight: percentage
-      └── preferred_weight: percentage
-
-  - CreditRating
-      └── rating: string (AAA, AA, A, BBB, ...)
-      └── outlook: string (Positive, Negative, Stable)
-
-AGGREGATES:
-  - CapitalStructure (Aggregate Root)
-      └── company_id: UUID
-      └── debt: Money
-      └── equity: Money
-      └── preferred: Money
-      └── weights: CapitalWeights
-      └── rating: CreditRating
-
-DOMAIN_SERVICES:
-  - CapitalStructureService
-      methods:
-        - calculate_weights(market_values)
-        - estimate_optimal_structure(financials)
-
-DOMAIN_EVENTS:
-  - CapitalStructureChanged
-  - CreditRatingChanged
-```
-
-#### Context 07: CostOfCapital
-
-```yaml
-BOUNDED_CONTEXT: CostOfCapital
-
-VALUE_OBJECTS:
-  - CostOfEquity
-      └── rate: percentage
-      └── method: CalculationMethod
-
-  - CostOfDebt
-      └── pre_tax_rate: percentage
-      └── after_tax_rate: percentage
-      └── method: CalculationMethod
-
-  - WACC
-      └── rate: percentage
-      └── components: [CostOfEquity, CostOfDebt, Weights]
-
-CALCULATION_RESULTS:
-  - WACC
-      inputs: [cost_of_equity, cost_of_debt, weights, tax_rate]
-      formula: "we * ke + wd * kd * (1-t)"
-
-DOMAIN_SERVICES:
-  - WACCService
-      methods:
-        - calculate_wacc(cost_of_equity, cost_of_debt, weights, tax_rate)
-        - calculate_cost_of_equity(risk_free, beta, erp)
-        - calculate_cost_of_debt(rating, risk_free)
-
-VALIDATIONS:
-  - "WACC must be between 0% and 50%"
-  - "Cost of equity must be positive"
-  - "Weights must sum to 100%"
-```
-
-#### Context 08: Forecast
-
-```yaml
-BOUNDED_CONTEXT: Forecast
-
-ENTITIES:
-  - ForecastScenario
-    attributes:
-      - scenario_id: UUID
-      - scenario_type: ScenarioType (Bear, Base, Bull)
-      - company_id: UUID
-
-VALUE_OBJECTS:
-  - RevenueForecast
-      └── base_revenue: Money
-      └── growth_rate: percentage
-      └── projected_revenues: Map[Year, Money]
-
-  - MarginForecast
-      └── ebitda_margin: percentage
-      └── net_margin: percentage
-      └── tax_rate: percentage
-
-  - TerminalGrowthRate
-      └── rate: percentage
-      └── rationale: string
-
-AGGREGATES:
-  - Forecast (Aggregate Root)
-      └── scenario: ForecastScenario
-      └── revenues: RevenueForecast[]
-      └── margins: MarginForecast[]
-      └── terminal_growth: TerminalGrowthRate
-      └── forecast_period: Period
-
-DOMAIN_EVENTS:
-  - ForecastCreated
-  - ForecastUpdated
-```
-
-#### Context 09: CashFlow
-
-```yaml
-BOUNDED_CONTEXT: CashFlow
-
-VALUE_OBJECTS:
-  - FCFF (Free Cash Flow to Firm)
-      └── ebit: Money
-      └── tax_rate: percentage
-      └── depreciation: Money
-      └── capex: Money
-      └── change_in_working_capital: Money
-      formula: "EBIT * (1-tax) + D&A - CapEx - ΔWC"
-
-  - FCFE (Free Cash Flow to Equity)
-      └── fcff: Money
-      └── net_borrowing: Money
-      formula: "FCFF - Net Borrowing"
-
-  - WorkingCapitalChange
-      └── accounts_receivable_change: Money
-      └── inventory_change: Money
-      └── accounts_payable_change: Money
-
-CALCULATION_RESULTS:
-  - OperatingCashFlow
-  - InvestmentCashFlow
-  - FinancingCashFlow
-
-DOMAIN_SERVICES:
-  - CashFlowService
-      methods:
-        - calculate_fcff(ebit, tax, depreciation, capex, wc_change)
-        - calculate_fcfe(fcff, net_borrowing)
-        - project_cash_flows(forecast, assumptions)
-```
-
-#### Context 10: Valuation (DCF)
-
-```yaml
-BOUNDED_CONTEXT: Valuation
-
-ENTITIES:
-  - ValuationCase
-    attributes:
-      - valuation_id: UUID
-      - company_id: UUID
-      - valuation_date: date
-      - methodology: ValuationMethod (DCF, DD, Comparables)
-
-VALUE_OBJECTS:
-  - DiscountedCashFlow
-      └── forecast_cash_flows: FCFF[]
-      └── discount_rate: WACC
-      └── terminal_growth: TerminalGrowthRate
-      └── terminal_value: Money
-      └── pv_of_cash_flows: Money
-
-  - EnterpriseValue
-      └── pv_of_forecast: Money
-      └── pv_of_terminal: Money
-
-  - EquityValue
-      └── enterprise_value: Money
-      └── debt: Money
-      └── cash: Money
-      └── minority_interest: Money
-      formula: "EV - Debt + Cash - Minority"
-
-  - ValuePerShare
-      └── equity_value: Money
-      └── shares_outstanding: decimal
-
-AGGREGATES:
-  - DCFValuation (Aggregate Root)
-      └── valuation_id: UUID
-      └── forecast: Forecast
-      └── wacc: WACC
-      └── cash_flows: FCFF[]
-      └── terminal_value: TerminalValue
-      └── enterprise_value: EnterpriseValue
-      └── equity_value: EquityValue
-      └── value_per_share: ValuePerShare
-
-DOMAIN_SERVICES:
-  - DCFValuationService
-      methods:
-        - calculate_terminal_value(fcf, growth_rate, wacc)
-        - discount_cash_flows(cash_flows, wacc)
-        - calculate_enterprise_value(pv_forecast, pv_terminal)
-        - calculate_equity_value(ev, debt, cash)
-
-DOMAIN_EVENTS:
-  - ValuationCompleted
-  - ValuationScenarioCreated
-```
-
-#### Context 11: RelativeValuation (Multiples)
-
-```yaml
-BOUNDED_CONTEXT: RelativeValuation
-
-VALUE_OBJECTS:
-  - EquityMultiple
-      └── type: MultipleType (PE, PBV, PS, PEG)
-      └── value: decimal
-      └── numerator: Money
-      └── denominator: Money
-
-  - EnterpriseMultiple
-      └── type: MultipleType (EV/EBITDA, EV/EBIT, EV/Sales, EV/FCF)
-      └── value: decimal
-      └── numerator: Money (EV)
-      └── denominator: Money (EBITDA, etc.)
-
-  - ComparableSet
-      └── comparables: Company[]
-      └── median_multiple: decimal
-      └── mean_multiple: decimal
-
-CALCULATION_RESULTS:
-  - ImpliedValueFromMultiples
-      └── multiple_type: string
-      └── comparable_multiple: decimal
-      └── target_metric: Money
-      └── implied_value: Money
-
-DOMAIN_SERVICES:
-  - MultiplesService
-      methods:
-        - calculate_pe(price, earnings)
-        - calculate_ev_ebitda(ev, ebitda)
-        - find_comparable_companies(company, criteria)
-        - derive_implied_value(multiple, target_metric)
-```
-
-#### Context 12: Portfolio
-
-```yaml
-BOUNDED_CONTEXT: Portfolio
-
-ENTITIES:
-  - Portfolio
-    attributes:
-      - portfolio_id: UUID
-      - name: string
-      - currency: Currency
-
-  - Position
-    attributes:
-      - position_id: UUID
-      - security_id: UUID
-      - quantity: decimal
-      - average_cost: Money
-      └── current_value: Money
-
-  - Order
-    attributes:
-      - order_id: UUID
-      - security_id: UUID
-      - order_type: OrderType (Buy, Sell)
-      - quantity: decimal
-      └── price: Money
-
-AGGREGATES:
-  - Portfolio (Aggregate Root)
-      └── positions: Position[]
-      └── cash_balance: Money
-      └── total_value: Money
-      └── returns: PortfolioReturns
-
-DOMAIN_SERVICES:
-  - PortfolioService
-      methods:
-        - calculate_position_value(security, quantity)
-        - calculate_portfolio_value(positions)
-        - calculate_returns(positions, current_prices)
-
-DOMAIN_EVENTS:
-  - PositionOpened
-  - PositionClosed
-  - OrderExecuted
-```
-
-#### Context 13: M&A
-
-```yaml
-BOUNDED_CONTEXT: MAndA
-
-ENTITIES:
-  - Acquisition
-    attributes:
-      - acquisition_id: UUID
-      - target_company_id: UUID
-      - acquirer_company_id: UUID
-      - announcement_date: date
-      └── deal_value: Money
-
-VALUE_OBJECTS:
-  - Synergy
-      └── revenue_synergy: Money
-      └── cost_synergy: Money
-      └── total_synergy: Money
-
-  - AcquisitionPremium
-      └── deal_price: Money
-      └── unaffected_price: Money
-      └── premium_percentage: percentage
-
-AGGREGATES:
-  - Acquisition (Aggregate Root)
-      └── target_company: Company
-      └── acquirer: Company
-      └── deal_value: Money
-      └── synergies: Synergy[]
-      └── financing: FinancingStructure
-      └── acquisition_premium: AcquisitionPremium
-
-DOMAIN_SERVICES:
-  - MAndAService
-      methods:
-        - calculate_acquisition_premium(deal_price, unaffected_price)
-        - calculate_synergy_value(revenue_synergy, cost_synergy)
-        - analyze_lbo(company, debt_ratio, exit_multiple)
-```
-
-#### Context 14: RealOptions
-
-```yaml
-BOUNDED_CONTEXT: RealOptions
-
-VALUE_OBJECTS:
-  - OptionType
-      └── type: Expand | Delay | Abandon | Flexibility | Project
-
-  - OptionParameters
-      └── underlying_value: Money
-      └── exercise_price: Money
-      └── time_to_expiration: Year
-      └── volatility: percentage
-      └── risk_free_rate: percentage
-
-  - OptionValue
-      └── value: Money
-      └── method: BlackScholes | Binomial | MonteCarlo
-
-AGGREGATES:
-  - RealOption (Aggregate Root)
-      └── option_id: UUID
-      └── option_type: OptionType
-      └── underlying_asset: string
-      └── parameters: OptionParameters
-      └── calculated_value: OptionValue
-
-DOMAIN_SERVICES:
-  - RealOptionService
-      methods:
-        - calculate_expansion_option(underlying, exercise_price, volatility, time)
-        - calculate_abandonment_option(underlying, salvage_value, time)
-        - calculate_delay_option(underlying, exercise_price, time, volatility)
-```
-
-#### Context 15: Scenario
-
-```yaml
-BOUNDED_CONTEXT: Scenario
-
-ENTITIES:
-  - AnalysisSession
-    attributes:
-      - session_id: UUID
-      - analyst_id: UUID
-      - created_at: datetime
-      └── status: AnalysisStatus
-
-VALUE_OBJECTS:
-  - ScenarioSet
-      └── bear_scenario: ForecastScenario
-      └── base_scenario: ForecastScenario
-      └── bull_scenario: ForecastScenario
-
-  - SensitivityAnalysis
-      └── variable: string
-      └── base_value: decimal
-      └── low_value: decimal
-      └── high_value: decimal
-      └── impact_on_value: Map[value, result]
-
-AGGREGATES:
-  - Analysis (Aggregate Root)
-      └── company: Company
-      └── current_valuation: ValuationCase
-      └── scenario_set: ScenarioSet
-      └── sensitivity_analysis: SensitivityAnalysis[]
-
-DOMAIN_EVENTS:
-  - AnalysisStarted
-  - ScenarioAdded
-  - SensitivityAnalysisCompleted
-```
+Danh sách event + payload + event type (Private/Public/Notification/ECST) cho
+BC-1/3/4/9: `uk-business/domain/damodaran-bc-domain.md` §e.
 
 ---
 
@@ -1156,63 +685,77 @@ Bước 4.3: Tạo Domain Map Artifact
 
 ---
 
-## 7. OUTPUT ARTIFACTS
+## 7. OUTPUT ARTIFACTS — ĐƯỜNG DẪN THẬT
 
-### Artifact 1: Excel Evidence Catalog
+> **Fixed 2026-10-04.** Section cũ trỏ `.domain/` — thư mục **không tồn tại**. Toàn bộ output
+> thật nằm ở `archive/docs/excel/`. Đường dẫn YAML dưới đây là **thiết kế dự kiến**, chưa
+> được tạo — đừng đi tìm.
 
-```
-.claude/archive/docs/excel/damodaran/
-├── evidence-catalog.md
-└── workbook-evidence/
-    ├── wacccalc.yaml
-    ├── capstru.yaml
-    ├── fcffginzu.yaml
-    └── ...
-```
-
-### Artifact 2: Financial Concept Catalog
+### Artifact 1: Excel Evidence Catalog — ✅ ĐÃ TẠO
 
 ```
-.claude/archive/docs/excel/damodaran/
-├── concept-catalog.md
-└── concepts/
-    ├── revenue.yaml
-    ├── ebit.yaml
-    ├── wacc.yaml
-    └── ...
+.claude/archive/docs/excel/
+├── damodaran/                 ← 41 file Excel gốc (2.8 MB) + README
+├── DAMODARAN_DOMAIN_EXTRACTION.md   ← cell-level evidence cho từng file
+├── EXTRACTION_MATRIX.md             ← workbook/sheet/cell/formula/input/output
+└── DAMODARAN_DOMAIN_AUDIT.md        ← verification vs extraction + 24 cờ MISSING
 ```
 
-### Artifact 3: DDD Domain Map
+### Artifact 2: Financial Concept Catalog — ✅ ĐÃ TẠO
 
 ```
-.domain/
-├── 01-company/
-│   ├── company.yaml
-│   └── company.events.yaml
-├── 02-security/
-├── 03-financial-statement/
-├── 04-market-data/
-├── 05-risk/
-├── 06-capital-structure/
-├── 07-cost-of-capital/
-├── 08-forecast/
-├── 09-cash-flow/
-├── 10-valuation/
-├── 11-relative-valuation/
-├── 12-portfolio/
-├── 13-mna/
-├── 14-real-options/
-└── 15-scenario/
+.claude/archive/docs/excel/
+├── FINANCIAL_CONCEPT_CATALOG.md     ← concept/definition/source/inputs/outputs
+└── DAMODARAN_CATALOG_GAP_ANALYSIS.md ← coverage theo từng Excel file
 ```
 
-### Artifact 4: Relationship Graph
+### Artifact 3: Domain Map — ✅ ĐÃ TẠO, nhưng **KHÔNG phải BC map**
 
 ```
-.domain/
-├── context-map.yaml
-├── relationship-graph.yaml
-└── calculation-flow.yaml
+.claude/archive/docs/excel/
+├── DDD_DOMAIN_MAP.md                 ← 9 context, DCF-centric. ARCHIVE, không phải SoT.
+└── (canonical BC-N catalog)
+    .claude/skills/uk-doc/damodaran-input-formula-bc-map.md §4.1  ← 15 dòng
 ```
+
+> ⚠️ `DDD_DOMAIN_MAP.md` có **9** context, **không phải 15**. Nhiều tài liệu cũ (vd
+> `.claude/MEMORY.md`) ghi sai là 15 → đã sửa ở batch này.
+> Số BC ở 3 file là **cùng một map** kể 3 lần, xem §5.1.
+
+### Artifact 4: Relationship Graph — ✅ ĐÃ TẠO
+
+```
+.claude/archive/docs/excel/CONCEPT_RELATIONSHIP_GRAPH.md
+└── DCF chain · WACC · EVA · LBO · Real Options · input→output tracing
+```
+
+### Artifact 5: Code Integration Plan — ✅ ĐÃ TẠO
+
+```
+.claude/archive/docs/excel/BOUNDED_CONTEXT_INTEGRATION_PLAN.md
+├── §1  FormulaCatalog band #1–521 (đã verify khớp code)
+├── §2  Damodaran gap analysis + formula collision
+├── §9  Cross-file dependency matrix
+└── §11 Priority + effort estimate
+```
+
+### Artifact 6: Workflow Vision — ✅ ĐÃ TẠO
+
+```
+.claude/archive/docs/excel/DAMODARAN_BUSINESS_WORKFLOWS_VISION.md
+└── 8 workflow end-to-end. Vision layer — KHÔNG dùng làm authority.
+```
+
+### Quy tắc path
+
+| Loại | Path | Authority |
+|------|------|-----------|
+| Raw Excel (evidence gốc) | `.claude/archive/docs/excel/damodaran/*.xls` | **A — verified external** |
+| Derived markdown | `.claude/archive/docs/excel/*.md` | Derived — **không** phải SoT |
+| BC-N catalog | `.claude/skills/uk-doc/damodaran-input-formula-bc-map.md` | **Canonical** cho BC-N |
+| Entity/VO/UC/DTO chi tiết | `.claude/skills/uk-business/domain/damodaran-bc-domain.md` | Canonical cho BC-1/3/4/9 |
+| Entity/rule quyết định | `.claude/skills/investment-architecture/ARCHITECTURE.md` §8A | **Design SoT** |
+| Số học thực thi | `uk.fn/fn.ctx/func/dom/formula/formula_catalog.py` | **Runtime SoT** |
 
 ---
 
@@ -1310,8 +853,10 @@ DONE khi:
   [ ] Tất cả 41 Excel files đã được extract
   [ ] Evidence Catalog hoàn chỉnh
   [ ] Concept Catalog hoàn chỉnh
-  [ ] DDD Domain Map hoàn chỉnh (15 bounded contexts)
+  [ ] DDD Domain Map hoàn chỉnh (9 context — xem §5.1, KHÔNG phải 15 BC)
   [ ] Relationship Graph hoàn chỉnh
+  [ ] BC-N catalog (uk-doc §4.1) khớp với Domain Map — 15 dòng, 1 nguồn
+  [ ] 24 Excel file MISSING đã được ghi nhận (chưa bắt buộc tải, phải ghi rõ)
   [ ] Mỗi concept có: definition, sources, inputs, outputs, relationships
 
 NOT DONE khi:

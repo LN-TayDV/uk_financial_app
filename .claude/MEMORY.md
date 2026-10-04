@@ -1,38 +1,28 @@
 # Memory Index
 
-- [uk-damodaran skill](skills/uk-damodaran/SKILL.md) — Phân tích Excel → DDD Domain Model
-- [Damodaran Extraction Matrix](archive/docs/excel/EXTRACTION_MATRIX.md) — 41 files, 4 artifacts
-- [Financial Concept Catalog](archive/docs/excel/FINANCIAL_CONCEPT_CATALOG.md) — 40+ concepts
-- [DDD Domain Map](archive/docs/excel/DDD_DOMAIN_MAP.md) — 15 bounded contexts
-- [Concept Relationship Graph](archive/docs/excel/CONCEPT_RELATIONSHIP_GRAPH.md) — DCF chain, WACC, EVA, LBO, Real Options
-- [Investment Architecture](skills/investment-architecture/ARCHITECTURE.md) — Full system architecture
-- [Investment Skills](skills/investment-architecture/) — fn-damodaran, uk-business, uk-design
-- [FN Formula Reference](fn-formula.md) — Tổng hợp công thức tài chính
+> **Replaced 2026-10-04.** File cũ (32 dòng) lặp lại ownership table của
+> `fn-router.md` §1 **và** chứa 1 claim sai (*"DDD Domain Map — 15 bounded contexts"*;
+> file đó có **9** context). Đã xoá để bỏ 1 nguồn cạnh tranh.
 
----
+| Concern | Authority |
+|---|---|
+| Routing · ownership · precedence | [`fn-router.md`](./fn-router.md) §1–§7 |
+| UI SoT | [`LAW.md`](./LAW.md) · [`uk-design/SKILL.md`](./skills/uk-design/SKILL.md) |
+| Business architecture | [`investment-architecture/`](./skills/investment-architecture/SKILL.md) · `ARCHITECTURE.md` §53 = Source Authority |
+| DDD decision (HOW-TO-DECIDE) | [`DDD-DECISION-FRAMEWORK.md`](./architecture/ddd/DDD-DECISION-FRAMEWORK.md) R-101→R-112 |
+| Domain design artifacts | [`uk-business/SKILL.md`](./skills/uk-business/SKILL.md) |
+| Financial formulas (số) | `FormulaCatalog` #1–521 · [`fn-formula.md`](./fn-formula.md) |
+| Screen registry (runtime) | `uk.fn/fn.web/**/view/_registry/programs.json` |
+| Damodaran BC-N catalog | [`uk-doc/damodaran-input-formula-bc-map.md`](./skills/uk-doc/damodaran-input-formula-bc-map.md) §4.1 |
 
-## Project Context
+## Project
 
-- **Owner:** PC
-- **Project:** uk_financial_app — Investment Analysis System (Vietnamese)
-- **Framework:** DDD (Domain-Driven Design)
-- **UI:** HTML-based screens (UK design system)
-- **Excel Source:** Damodaran NYU Stern (41 files)
-- **Language:** Vietnamese (primary), English (labels)
+- **Owner:** PC · **Stack:** Django (`uk.core`) + DDD feature (`uk.fn/fn.ctx`) + Vue-TS (`uk.vue`, `uk.fn/fn.web`)
+- **Excel evidence:** Damodaran NYU Stern — 41 file + **24 file MISSING**
+- **Language:** Vietnamese (primary) · framework: DDD
 
-## Damodaran Excel → Domain Pipeline
+## Evidence status (2026-10-04)
 
-```
-Damodaran Excel (41 files)
-    ↓ [uk-damodaran]
-EXTRACTION_MATRIX.md          — File inventory, sheet architecture, formula chains
-FINANCIAL_CONCEPT_CATALOG.md  — 40+ concepts with definitions, formulas, sources
-DDD_DOMAIN_MAP.md             — 15 bounded contexts, entities, VOs, services, events
-CONCEPT_RELATIONSHIP_GRAPH.md — DCF pipeline, WACC, EVA, LBO, Real Options chains
-    ↓ [uk-business]
-Domain detail design
-    ↓ [uk-design]
-HTML screens
-    ↓ [uk-code-*]
-Implementation
-```
+- ✅ **Có evidence:** financial formulas (41 Excel + `FormulaCatalog`), runtime code (`ffr`/`func`/`view`)
+- ⚠️ **Chưa có evidence:** Vietnamese regulations (`doc-catalog.md` §3 `EMPTY`), user interviews (§6 `EMPTY`)
+- → Business rules chưa có nguồn thì phải gắn `PROVISIONAL-INFERENCE`, không được trích như quy định.

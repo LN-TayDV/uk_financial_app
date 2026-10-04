@@ -16,7 +16,7 @@
 - **Nhân bản công thức** trong `*.a.vm.ts` (WACC/NPV/ROE/DSO…) khi đã có `#ID` catalog.
 
 ## Formula
-- SSOT số: `FormulaCatalog` (#1–510). Native = toán; `*Formulas` = dCall; eval = map ID.
+- SSOT số: `FormulaCatalog` (#1–521). Native = toán; `*Formulas` = dCall; eval = map ID.
 - Tests: `uk.core/tests/test_formula_*.py`. Tài liệu: `.claude/fn-formula.md`.
 - CẤM numpy/pandas/scipy trong `uk.core` common source.
 

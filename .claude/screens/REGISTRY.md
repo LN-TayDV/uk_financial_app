@@ -1,7 +1,57 @@
 # 📋 MASTER SCREEN REGISTRY
 
-**Cập nhật:** 2026-09-20
-**Trạng thái:** ✅ Tất cả screens có HTML wireframes + SPEC + Domain + Entity + i18n
+> ## 🔴 STALE — re-verified against runtime 2026-10-04
+>
+> **Runtime screen SoT = `uk.fn/fn.web/nts.uk.fn.web/src/main/webapp/view/_registry/programs.json`**
+> (file tự khai `$comment`: *"FE program registry SSOT"*).
+> File này mô tả **17 context** và **không khớp runtime**.
+>
+> **Hai đơn vị đo khác nhau — đừng so sánh chéo:**
+>
+> | Đơn vị | Số | Cách đếm |
+> |---|---|---|
+> | **Program** (`programs.json`) | **62** | 12 prefix × NNN, mỗi `path` kết thúc **`/a`** (màn chính) |
+> | **Runtime screen id** (`getModel()`) | **81** | 62 program **+ 19 sub-section** (`APAR004_B` · `DATA002/003/004/006_B` · `DEMO001_B…O`) |
+>
+> ⇒ **62 và 81 đều đúng** cho đơn vị của nó. Số lịch sử *"81 program"* là **đếm screen id**,
+> không phải số row của registry.
+>
+> **12 prefix runtime** (`path` field, canonical) — kèm số program:
+> `apar`5 · `cbm`8 · `cf`7 · `cfo`15 · `data`9 · `demo`1 · `form`1 · `func`2 · `gov`1 ·
+> `home`1 · `sbiz`6 · `sys`6 → **tổng 62**
+>
+> | | Số | Chi tiết |
+> |---|---|---|
+> | Context có **docs, không có prefix runtime nào** | **12** | `ACC` `ANL` `CAS` `CFN` `FRM` `ORD` `PFL` `SEC` `SET` `TAX` `TSX` `UID` |
+> | Trùng tên **chính xác** | **2** | `GOV` ↔ `gov` · `SYS` ↔ `sys` |
+> | ⚠️ **Cùng gốc tên, KHÔNG có mapping khai báo** | **2** | `DAT`↔`data` · `HOM`↔`home` — **giả định theo tên, chưa verify** |
+> | ✅ **Có mapping khai báo** | **1** | `APA` ↔ `apar` — xem bên dưới |
+> | Prefix runtime **không có docs** | **7** | `cbm` `cf` `cfo` `demo` `form` `func` `sbiz` |
+> | **Không phải screen nghiệp vụ** | 1 | `view/demo/001/**` = **151 `.vue`** + 18 `.mjs`, **1 program** nhưng **15 screen id** (`DEMO001_A…O`) |
+>
+> ✅ **`APA` ↔ `apar` = MAPPING ĐÃ XÁC NHẬN (declared, không phải trùng tên).** Bằng chứng —
+> doc `.claude/screens/APA/001/a/` dùng **đúng** namespace id của runtime:
+> · `i18n/{en,vi}.json` → key `APAR001_51`
+> · `SPEC.md` → key `apar001.title`, `apar001.kpi.dso`, …
+> · runtime `view/apar/001/a/index.vue` → `getModel('APAR001_A')`
+>
+> ⚠️ `DAT`/`data` và `HOM`/`home` **chưa** có bằng chứng tương tự:
+> `DAT/001/a/i18n` dùng `"screenId": "DAT-001"` (gạch ngang) + field key nội bộ; `HOM/001/a`
+> dùng namespace `HOM001_*` trong khi runtime là `HOME001_A` — **lệch 1 ký tự, không trùng**.
+> Vì vậy 2 cặp này giữ trạng thái **UNVERIFIED** (chỉ khớp số thứ tự + chủ đề).
+>
+> ⇒ Dòng *"✅ Tất cả screens có HTML wireframes + SPEC + Domain + Entity + i18n"* bên dưới
+> **không đúng** với runtime.
+>
+> **Đã chốt 2026-10-04** (`investment-architecture/ARCHITECTURE.md` §53.4 Q1): runtime intent =
+> **Vietnamese SME Corporate Finance + ERP**. 12 context docs-only kia là **design intent**, giữ
+> lại như thiết kế — **không** được coi là runtime fact. Danh sách prefix chuẩn để làm màn mới
+> là **12 prefix runtime ở trên**.
+>
+> **Đừng dùng file này làm nguồn cho navigation hay task assignment.** Đọc `programs.json`.
+
+**Cập nhật:** 2026-10-04 (banner re-verify theo `programs.json`; phần thiết kế bên dưới vẫn stale)
+**Trạng thái:** ✅ *thiết kế* đầy đủ · ❌ *implement* chỉ có 12/17 context
 
 ---
 

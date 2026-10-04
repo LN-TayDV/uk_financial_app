@@ -4,7 +4,7 @@ name: uk-design
 description: >-
   Domain-Driven Screen Design SoT cho toàn bộ màn hình: Domain→Entity→Use Case→DTO/View Model→Screen→Screen Item→State→Interaction, kết hợp UI/UX, screen architecture, layout, grid/density, component, visual system, responsive, implementation và UI QA. Dùng cho sửa màn, thiết kế màn mới, reconstruct screen/group, /fn-fix, /fn-set, /fn-main, /fn-ui, /fn-audit, /screen. Không tự phát minh business meaning khi domain chưa được xác định; phải lấy domain từ investment-architecture hoặc nguồn SoT tương ứng.
 
-version: 4.0
+version: 4.2
 
 # uk-design — Domain-Driven Screen Design SoT
 
@@ -30,6 +30,8 @@ DOMAIN                         ← SOURCE OF TRUTH
   ↓
 DOMAIN MODEL (Entity / VO / Aggregate / Domain Service)
   ↓
+DDD DECISION TRACE             ← R-101…R-112 · .claude/architecture/ddd/DDD-DECISION-FRAMEWORK.md
+  ↓
 BUSINESS BEHAVIOR (commands, invariants, domain events)
   ↓
 USE CASE (application service orchestrates)
@@ -40,6 +42,9 @@ DTO / VIEW MODEL / PROJECTION   ← read model, NOT domain
   ↓
 SCREEN → SCREEN ITEM → STATE → INTERACTION
 ```
+
+**Mỗi khái niệm domain chạm tới màn hình phải trả lời được: nó là node nào trong R-101…R-112?**
+Không có node → **STOP**, handoff `investment-architecture` (§39.4). Xem **§3 AUTH-DDD** và **§4.4**.
 
 **KHÔNG bao giờ:**
 ```
@@ -123,6 +128,7 @@ Tất cả các màn mới hoặc màn được reconstruct phải đạt **HOM-
 | Visual · Responsive · A11y | `uk-design` |
 | UI implementation | `uk-design` |
 | Business meaning / domain authority | `investment-architecture` |
+| **Financial concept meaning** (SECONDARY) | **`uk-damodaran`** (§3.1) — không tạo application entity |
 | Financial formula | `fn-formula` / domain source |
 | Persistence / database | backend architecture |
 
@@ -139,12 +145,33 @@ USER MESSAGE
     ↓
 investment-architecture            ← domain/entity/rule/calculation
     ↓
-uk-design/RULES.md (this file)   ← §A: canonical rule table
+.claude/architecture/ddd/DDD-DECISION-FRAMEWORK.md   ← R-101..R-112, DDD HOW-TO-DECIDE
     ↓
-uk-design/section/*.md            ← §B: detail reference
+uk-design/SKILL.md §7 (§A)        ← canonical UI rule table ("RULES.md" ≡ file này)
+    ↓
+uk-design/screen/*.md             ← §B: detail reference
     ↓
 archive/docs/ddd/                 ← DDD reference knowledge (NOT runtime)
 ```
+
+### AUTH-DDD — không redefine DDD decision
+
+`DDD-DECISION-FRAMEWORK.md` (R-101…R-112) là **central DDD tactical decision authority**.
+`uk-design` **consume** nó, **không** được định nghĩa lại:
+
+| Khi cần quyết định | Đi tới node |
+|---|---|
+| Field này là Entity hay Value Object? | R-103 |
+| Cái gì nằm trong aggregate, cái gì chỉ join khi đọc? | R-104 |
+| Logic thuộc Aggregate / Domain Service / Calculation / Application Service? | R-105 |
+| State change này có phải domain event không? Loại event nào? | R-106 |
+| Đây là Transaction (có lifecycle + compensation) hay chỉ là state change? | R-107 |
+| Event→Command automation là Policy hay Process Manager? | R-108 |
+| Read model này là Projection, Calculation Result hay Analytics Result? | R-109 / R-110 / R-111 |
+| Currency / Market / SecurityType có phải Reference Data? | R-112 |
+
+**Cấm:** tự đặt tiêu chí phân loại riêng trong uk-design. Nếu `uk-design` cần một quyết định
+DDD mà R-101…R-112 chưa trả lời → **hỏi `investment-architecture`**, không tự bịa (AUTH-05).
 
 ### DDD reference boundary
 
@@ -153,18 +180,29 @@ archive/docs/ddd/                 ← DDD reference knowledge (NOT runtime)
 
 | DDD concept | Kept in uk-design? | Why |
 |---|---|---|
-| Subdomain type (Core/Supporting/Generic) | YES | Determines screen complexity and data source |
-| Bounded Context | YES (as logical boundary) | Screen must know which model applies |
+| Subdomain type (Core/Supporting/Generic) | YES | Sets the **evidence bar**, not the layout (§4.4.8) |
+| Bounded Context | YES (as logical boundary) | Screen must know which model applies; UL scope stops at BC |
 | Aggregate boundary | YES | Screen must know which boundary applies; screen composition ≠ aggregate boundary |
-| Value Object | YES | Immutable display-only fields |
-| Domain Event | YES (past-tense naming) | Audit trail, timeline screens |
-| Domain Service vs Application Service | YES | Screen maps to Application Service, not Domain Service |
-| Command / Query / Projection | YES | Screen = read model; button = command |
-| Outbox / Saga / Process Manager | NO | Infrastructure concern, not screen |
+| Entity vs Value Object (R-103) | YES | VO = display-only/derived; row identity = composite values (§4.4.4, §4.4.19) |
+| Domain Event (R-106) | YES (past tense + event TYPE) | Timeline = public event stream; notification vs ECST drives the **Stale** state (§4.4.7, §4.4.13, §4.4.14) |
+| Transaction + lifecycle + compensation (R-107) | YES | Status badge / stepper must render the declared state machine (§4.4.16) |
+| Policy (R-108) | YES (negative rule only) | Auto-refresh belongs to the domain, not the screen (§4.4.15) |
+| Domain Service vs Application Service (R-105) | YES | Screen maps to Application Service, not Domain Service |
+| Command / Query / Projection (R-109) | YES | Screen = read model; button = command; command MAY return data (§4.4.2, §4.4.11, §4.4.12) |
+| Calculation Result / Analytics Result (R-110/111) | YES | Decides what a KPI/chart may contain; forbids computing in the screen (§4.4.17, §4.4.18) |
+| Reference Data (R-112) | YES | Currency/Market/SecurityType = filter source, not entity; needs as-of (§4.4.17) |
+| Optimistic concurrency / version (V-06) | YES | Source of the **Conflict** state (§14) |
+| Ubiquitous Language (V-01) + Semantic Domains | YES | One term = one meaning *inside* a BC; same word across BCs is NOT a bug (§4.4.21) |
+| Essential vs accidental complexity (P-08) | YES | The actual test behind COMPLEXITY-001 C4 (§4.4.23) |
+| Purpose-scoped abstraction (P-04, Ch3 semantic domains) | YES | A screen is a model for one purpose, not a replica (§4.4.24) |
+| Outbox | NO | Infrastructure concern — nhưng **hệ quả** của nó (publish sau commit) là lý do màn có thể thấy trạng thái pre-commit ngay sau command → §4.4.11. Nguồn: `Ch9 printed p144-146` |
+| Saga | NO | Orchestration concern, not screen |
+| Process Manager | NO | Stateful automation, not screen (§4.4.15 states why) |
 | Context Map (Conformist/ACL/OHS) | NO | Cross-team concern, not screen |
-| EventStorming method | NO | Discovery tool, not screen design |
+| EventStorming method | NO | Discovery tool (`uk-business`), not screen design |
 | Microservices | NO | Physical deployment, not screen |
 | Data Mesh | NO | Analytics architecture, not screen |
+| Testing pyramid / diamond | NO | Backend concern, not screen |
 
 ### Authority
 
@@ -174,6 +212,76 @@ archive/docs/ddd/                 ← DDD reference knowledge (NOT runtime)
 | Business Rule · Invariant | Screen Item · Layout · Presentation |
 | Calculation · Analytics | State · Interaction · UX |
 | Business relationship | Visual · Responsive · Implementation |
+
+### 3.1 AUTHORITY MODEL — 3 tầng, không đảo
+
+```text
+DOMAIN / ARCHITECTURE ......... PRIMARY   structural authority
+  investment-architecture · DDD-DECISION-FRAMEWORK · uk-business
+        ↓ domain meaning
+FINANCIAL SEMANTICS ........... SECONDARY  semantic reference
+  uk-damodaran · financial literature
+        ↓ cross-check
+UK-DESIGN ..................... DESIGN     presentation authority
+        ↓
+UI / INTERACTION
+```
+
+`uk-damodaran` giải thích **một financial concept nghĩa là gì** (WACC, beta, FCFF, terminal value…).
+Nó **KHÔNG** có quyền tạo Entity · Aggregate · Bounded Context · Use Case của application.
+Financial theory ≠ application architecture.
+
+**Khi nào load `uk-damodaran`:** màn có valuation · DCF · WACC · CAPM · beta · risk premium ·
+FCFF/FCFE · terminal value · EV/equity value · cost of capital · financial ratio · investment
+return/risk · portfolio analytics. **Chỉ load phần liên quan.**
+**Khi nào KHÔNG load:** settings · CRUD config · navigation · system prefs · generic user mgmt ·
+operational forms · technical screens — trừ khi có financial semantic dependency.
+*(Hợp đồng targeted loading: §16 READ POLICY.)*
+
+### 3.2 ANTI-INVENTION — 6 cấm, 1 hệ quả
+
+Các rule này **bổ sung** cho §1 · §4.1–4.3 · §4.4.17–18 (không thay thế chúng).
+
+| # | Cấm | Ví dụ sai |
+|---|---|---|
+| **INV-1** | `UI cần X` → **tạo** Entity X | Cột "Risk Score" ⇒ `RiskScoreEntity` |
+| **INV-2** | `Mockup có X` → coi X là domain truth | `<select>Active/Closed</select>` ⇒ domain đã có 2 state đó |
+| **INV-3** | `Financial concept tồn tại` → **tạo** application entity | "Damodaran nói WACC" ⇒ `WaccEntity` |
+| **INV-4** | `Thiếu số liệu` → **tự bịa công thức** | Tự chế ratio để KPI trông hợp lý |
+| **INV-5** | `UI hiện tại` → sửa **domain** cho khớp | Domain đúng, UI sai ⇒ **sửa UI** |
+| **INV-6** | `Từ ngữ nghe đẹp hơn` → đổi ubiquitous language | `Market Value` → `Portfolio Worth` mất nghĩa canonical |
+
+> **Hệ quả — UNKNOWN là trạng thái HỢP LỆ.** Thiếu evidence ⇒ `DO NOT INVENT`.
+> Được phép **không hoàn thành một phần design** và ghi khoảng trống.
+> Đây là cơ chế chống bịa hiệu quả nhất — **đừng lấp chỗ trống bằng phỏng đoán.**
+
+**Evidence status bắt buộc cho mỗi concept quan trọng** (`domain/design.md` §6.1):
+
+| Status | Nghĩa là |
+|---|---|
+| `VERIFIED` | có canonical source |
+| `DERIVED` | suy ra trực tiếp từ verified relationship, không tạo concept mới |
+| `FINANCIAL_REFERENCE` | `uk-damodaran` giải thích, **chưa** có application concept |
+| `MOCK` | chỉ để prototype |
+| `UNVERIFIED` | chưa đủ evidence |
+| `DOMAIN_GAP` | màn cần concept, architecture chưa định nghĩa |
+
+⛔ Không được silently nâng `UNVERIFIED` → `VERIFIED`. Không dùng `maybe / probably / looks like`
+thay cho `is / must / canonical` — thiếu source thì ghi `UNVERIFIED` (§44).
+
+**Báo cáo khi có gap** — không tự điền:
+
+```text
+DOMAIN_GAP:      Concept · Why screen needs it · Evidence found · Missing
+                 → owner: investment-architecture / uk-business · uk-design: DO NOT INVENT
+FINANCIAL_GAP:   Concept · uk-damodaran meaning · Application meaning: UNKNOWN
+                 → do not assume equivalence
+PROPOSAL:        uk-design có thể đề xuất, NHƯNG phải label PROPOSAL + DOMAIN DECISION REQUIRED.
+                 Đề xuất KHÔNG phải CANONICAL, KHÔNG tạo entity (§62).
+```
+
+**Confidence của màn** (`HIGH` / `MEDIUM` / `LOW`) — `LOW` khi còn `DOMAIN_GAP` hoặc metric
+`UNVERIFIED`. Màn `LOW` **không** được gọi là *canonical*.
 
 ---
 
@@ -194,28 +302,59 @@ Không tạo: card trang trí · KPI không nguồn · table không domain objec
 
 ### 4.4 DDD rules absorbed into uk-design (from `archive/docs/ddd/`)
 
-These rules prevent designing screens backwards from the UI. Full source: `archive/docs/ddd/reference/*.md`.
+These rules prevent designing screens backwards from the UI.
 
-**4.4.1 Screen never creates domain**
+**Nguồn (2 tầng — không trộn):**
+
+| Tầng | File | Vai trò |
+|---|---|---|
+| **Quyết định (SoT)** | `.claude/architecture/ddd/DDD-DECISION-FRAMEWORK.md` (R-101…R-112) | Node quyết định — uk-design trỏ tới, không định nghĩa lại (AUTH-DDD) |
+| **Tri thức tham chiếu** | `archive/docs/ddd/reference/*.md` | Nội dung rule + provenance gốc |
+
+#### Bắt buộc: mọi rule 4.4.x phải mang `SOURCE:` (không được bỏ)
+
+| Lớp | Marker | Nghĩa |
+|---|---|---|
+| Book-supported | `SOURCE: Ch6 printed p84-90` | đã đối chiếu với text sách |
+| Project-authored | `SOURCE: PROJECT` | do project viết — **sách không có khái niệm này** |
+| Cần nguồn ngoài | `SOURCE LOCATION: NEEDS EXTERNAL VERIFICATION` | có method thật nhưng không có trong sách — **không assert citation** |
+| Cần xác minh | `SOURCE LOCATION: NEEDS VERIFICATION` | chưa tìm thấy passage với confidence |
+
+**Quy ước số trang (bắt buộc):** luôn ghi `Ch<N> printed p<...>`. Bare `p.84` là **ambiguous, cấm**.
+Sách có 2 hệ thống đánh số: `printed` (mặc định) và `PDF` (`PDF page = printed page + 26`).
+
+**Giới hạn phải biết trước khi trích sách (theo `archive/docs/ddd/README.md`):**
+
+1. **Sách KHÔNG có khái niệm Screen/UI.** Chữ "screen" xuất hiện **1 lần / 340 trang** (printed p76, thoáng qua).
+   ⇒ **Phần `Screen ...` của mọi rule 4.4.x là `SOURCE: PROJECT`, không phải book-derived** — kể cả
+   `4.4.1`, `4.4.2`, `4.4.3`, `4.4.7`, `4.4.9`, `4.4.10`, `4.4.16`, `4.4.17`, `4.4.18`, `4.4.24`.
+   Claim ngược lại = **VETO** (vi phạm provenance).
+   → Cách viết đúng: tách 2 lớp — `screen-side claim SOURCE: PROJECT` + `underlying claim
+   SOURCE: Ch<N> printed p<...>`. Không gộp chung 1 citation.
+2. **Sách là nguồn thứ cấp** ★★★★. Canonical gốc là Evans (2003) — **không có** trong archive này.
+   Không được dùng sách làm căn cứ cho một rule load-bearing mà chỉ sách nói.
+
+**4.4.1 Screen never creates domain** — `SOURCE: PROJECT`
+*Precursor book-sourced: Ch6 printed p77 (domain model free of infrastructural concerns).*
 
 ```
 BUSINESS → DOMAIN MODEL → USE CASE → DTO/VIEW MODEL → SCREEN
 ```
 Screen is the CONSUMER. Never the SOURCE. Domain is SOURCE OF TRUTH.
 
-**4.4.2 CRUD ≠ Domain**
+**4.4.2 CRUD ≠ Domain** — screen-side claim `SOURCE: PROJECT`; underlying claim book-sourced
 
 A CRUD screen does not prove the entity is a domain entity. Always ask: *What business operation does this UI element represent?*
 
-| Screen pattern | Domain equivalent |
-|---|---|
-| Create / Update / Delete button | Command (imperative) |
-| Table / list | Read model / projection |
-| Filter / search | Query |
-| KPI card | Aggregated read model |
-| Chart | Analytical projection |
-| Status badge | Current state (derived from the latest domain event) |
-| Modal / dialog | Use case execution |
+| Screen pattern | Domain equivalent | R-node |
+|---|---|---|
+| Create / Update / Delete button | Command (imperative) | R-105 |
+| Table / list | Read model / projection | R-109 |
+| Filter / search | Query | R-109 |
+| KPI card | Calculation Result **hoặc** Projection — phải phân loại, không đoán | R-110 / R-109 |
+| Chart | Analytics Result (cần comparison dimension) | R-111 |
+| Status badge | Transaction state / latest event state | R-107 |
+| Modal / dialog | Use case execution | R-105 |
 
 **Command ≠ Event — tense is the discriminator.**
 
@@ -229,10 +368,12 @@ A CRUD screen does not prove the entity is a domain entity. Always ask: *What bu
 A control that *issues* `Create order` is a Command. `OrderCreated` is the Event that results.
 Naming a command in the past tense is an error, not a style choice.
 
-Source: `archive/docs/ddd/reference/06-events-commands-queries.md` (Ch15 printed p190 — commands
-"are formulated in the imperative"; Ch6 printed p91 — events are past tense).
+> `SOURCE: Ch12 printed p190 · Ch15 printed p234` — commands "are formulated in the imperative" and can be rejected.
+> `SOURCE: Ch6 printed p91` — events are named in past tense.
+> Ref: `archive/docs/ddd/reference/06-events-commands-queries.md`.
+> ⚠️ Sửa 2026-10-04: citation cũ ghi `Ch15 printed p190` — sai. Imperative command nằm ở **Ch12 p190**, Ch15 là p234.
 
-**4.4.3 Screen does not define aggregate boundaries**
+**4.4.3 Screen does not define aggregate boundaries** — `SOURCE: PROJECT` (screen framing) + book-supported (boundary rule)
 
 **A screen is not an aggregate, and screen composition ≠ aggregate boundary.**
 
@@ -255,66 +396,308 @@ Aggregate(s) → Application Query → Projection / Read Model → View Model �
 ```
 
 - A projection that spans aggregates is doing its job — CQRS exists precisely so reads are not
-  limited to one aggregate ID (Ch8 printed p130: "the system can define as many models as needed").
+  limited to one aggregate ID. *(passage "The system can define as many models as needed to present
+  data to users" verified in `archive/docs/ddd/book_full_text.md` §Read models; printed page falls
+  inside the verified range `SOURCE: Ch8 printed p128-133`.)*
 - The inverse is forbidden: **never turn a projection into an aggregate**, and never let screen
-  layout dictate where an aggregate boundary sits. Boundaries are set by invariants (Ch6 printed
-  p84-90), not by what a screen displays.
-- Within the domain model, external aggregates are still referenced ONLY by ID (Ch6 printed p89).
-  That is a WRITE-side modelling rule — a read model may still join and denormalise them.
+  layout dictate where an aggregate boundary sits. Boundaries are set by invariants
+  (`SOURCE: Ch6 printed p84-90`), not by what a screen displays.
+- Within the domain model, external aggregates are still referenced ONLY by ID
+  (`SOURCE: Ch6 printed p84-90`). That is a WRITE-side modelling rule — a read model may still
+  join and denormalise them.
 
 Write-side rule that DOES still bind:
 
 - "I need to modify multiple aggregates in one transaction" = WRONG boundary. Re-model.
   (Ch6 printed p87-88 — unchanged, and independent of how many aggregates a screen reads.)
 
-**4.4.4 Value Object → display-only field**
+**4.4.4 Value Object → display-only field** — `SOURCE: Ch6 printed p78-82`
 
 Value Objects are IMMUTABLE. A screen field backed by a VO cannot be edited independently — it is derived or computed.
+Money/quantity is the prime VO case (`SOURCE: Ch6 printed p78-82`): a raw `number` in the view re-introduces
+primitive obsession at the presentation edge → xem **4.4.20**.
 
-**4.4.5 Domain Service ≠ Application Service — screen maps to Application Service**
+**4.4.5 Domain Service ≠ Application Service — screen maps to Application Service** — `SOURCE: Ch6 printed p92-93 · Ch8 printed p121-123` (R-105)
 
 - Domain Service: pure logic, no I/O, no state.
 - Application Service: orchestrates, calls domain, handles I/O.
 - Screen button → Application Service (use case). NEVER → Domain Service directly.
+- R-105 also has a third bucket: **Calculation Component** (pure function, e.g. XIRR). A KPI backed by it is a
+  **Calculation Result (R-110)** — a DTO field, never a use case, never a button. Xem **4.4.17**.
 
-**4.4.6 Screen = read model, NOT domain**
+**4.4.6 Screen = read model, NOT domain** — `SOURCE: Ch7 printed p103-106 · Ch8 printed p129-133` (R-109)
 
-- KPI, chart, table, filter, list: all are projections/read models.
+- KPI, chart, table, filter, list: all are **read-side**.
 - They are wipeable and regeneratable.
 - Never treat a screen field as domain state.
+- **Quan trọng:** "read-side" ≠ "cùng một loại". Phải phân biệt **Projection (R-109)** vs
+  **Calculation Result (R-110)** vs **Analytics Result (R-111)** — xem **4.4.17**.
 
-**4.4.7 Domain events → audit trail / timeline**
+**4.4.7 Domain events → audit trail / timeline** — `SOURCE: PROJECT` (screen mapping) + `Ch6 printed p91` (past tense)
 
 - Domain events are PAST TENSE: `OrderPlaced`, `PaymentCaptured`, `PositionClosed`.
-- Audit trail screens map to domain event stream.
-- Status badge = latest domain event state.
+- Audit trail screens map to the **public domain event stream** (R-106) — không phải DB change log → **4.4.14**.
+- Status badge = latest domain event state — nhưng nếu là **Transaction** thì state phải theo lifecycle khai báo → **4.4.16**.
+- Event **type** quyết định cách màn refresh → **4.4.13**.
 
-**4.4.8 Subdomain type determines screen complexity**
+**4.4.8 Subdomain type sets the EVIDENCE BAR, not the layout** — `SOURCE: Ch1 Table 1-1 (printed p3-19) · Ch10 printed p159-166` (R-101)
 
-| Subdomain | Screen complexity | Data source |
+Classifier (5 câu hỏi — trả lời đủ 5, không suy đoán):
+
+| Ask | Core | Generic | Supporting |
+|---|---|---|---|
+| Competitive advantage? | YES | No | No |
+| Complexity? | High | **High** | Low (CRUD/ETL) |
+| Volatility? | High | Low | Low |
+| Solution exists? | No | YES | No |
+| Implementation | In-house | Buy/adopt | In-house/outsource |
+
+Hệ quả lên màn hình:
+
+| Subdomain | Evidence bar màn hình | Được phép | **Cấm** |
+|---|---|---|---|
+| **Core** | Cao — invariant/algorithm phải lộ | Giải thích con số, đường biên, cảnh báo vi phạm | Bảng + nút CRUD trần, không nói rõ giới hạn |
+| **Supporting** | Thấp — CRUD/ETL là **đúng** | Table + form gọn, filter, export | Bắt buộc thêm timeline/audit/event-stream UX; vẽ domain diagram vào SPEC |
+| **Generic** | Cao **ở tích hợp**, thấp ở domain | Hiện provider + as-of + giới hạn rate/limit | Trình bày dữ liệu provider như domain truth của ta |
+
+⚠️ **Sửa 2026-10-04:** bảng cũ ghi `Generic = Medium — external provider`. Sai theo nguồn —
+Generic có **Complexity = High**; độ phức tạp Generic biểu hiện trên màn là **provider / limit / staleness**,
+không phải độ phức tạp UI. Sửa lại: `High (integration)`.
+
+**4.4.9 Every UI element must answer: "What domain meaning does this represent?"** — `SOURCE: PROJECT` (V-09)
+
+- Display → domain field / VO (R-103)
+- Input → command parameter (R-105)
+- Filter → query parameter (R-109)
+- Button → use case / command (R-105)
+- KPI → Projection (R-109) **hoặc** Calculation Result (R-110) — phải chọn, xem **4.4.17**
+- Chart → Analytics Result (R-111), cần comparison dimension
+- Status → Transaction state (R-107) **hoặc** domain event state (R-106)
+- Dropdown reference data → Reference Data (R-112)
+
+**4.4.10 Forbidden screen patterns** — `SOURCE: PROJECT`
+
+- Screen → Table → CRUD → Entity (inverted flow) — AP-06
+- Creating Entity just because UI needs a field — AP-07
+- Editing a Value Object field independently — R-103
+- Mapping Domain Service directly to a button — R-105
+- Treating screen state as domain state — P-03
+- Building a screen before domain is defined — `uk-design` §5.1 Step 1 GATE
+- **Computing a value in the screen that no DTO field carries** — R-111 → **4.4.18**
+- **Rendering a state label the domain never declared** — R-107 → **4.4.16**
+- **Labelling a DB change log as a business timeline** — R-106 → **4.4.14**
+
+---
+
+### 4.4.11 Command CAN return data — a command with no visible result is a UX bug
+
+> `SOURCE: Ch8 printed p128-133` (CQRS). Ref: `archive/docs/ddd/reference/06-events-commands-queries.md`
+> và `09-architecture.md` — *"COMMON MISTAKE: Believing commands cannot return data. They CAN — from the
+> strongly consistent model."* Phần ánh xạ sang state/interaction của màn: `SOURCE: PROJECT`.
+
+Command execution model là **strongly consistent**. Vì vậy:
+
+| API trả về | Màn hình phải làm |
+|---|---|
+| Command payload có dữ liệu kết quả | Render kết quả **ngay** từ response (không cần round-trip) |
+| Command trả chỉ ack, không có payload | **Phải** re-issue Query → vào state `Refreshing`, rồi `Loaded` |
+| Command trả 409 / version conflict | Vào state `Conflict` (V-06), **không** tự overwrite |
+
+**Cấm:**
+- Nút bấm xong không có phản hồi nhìn thấy được (chỉ đóng modal) → user không biết việc đã xảy ra.
+- Im lặng để màn hiện dữ liệu cũ sau khi mutate → đây là **stale display**, không phải UX.
+- Đọc kết quả từ một **eventually-consistent projection** rồi coi như kết quả chắc chắn.
+
+**Liên quan Outbox (AP-10):** vì event publish sau commit, màn có thể thấy trạng thái pre-commit trong
+khoảnh khắc ngay sau command. Nếu domain không cam kết read-after-write thì màn **phải** hiển thị
+`Refreshing` + as-of, không được ngầm coi là đã đồng bộ.
+
+### 4.4.12 Query ≠ Command — filter / search / sort / page không bao giờ mutate
+
+> `SOURCE: Ch8 printed p128-129` (Query = request for data, does NOT modify state).
+> Áp dụng "filter là Query, không mang write path" cho screen: `SOURCE: PROJECT`.
+
+- Filter · search · sort · pagination · expand/collapse selection = **Query**. Chỉ map tới query DTO.
+- Query **không** mang write path. Không có endpoint `POST /filter`.
+- Màn hình tự tính lại filter → coi như đọc nhầm projection khác → **orphan data** (FAIL §36A).
+- Mọi filter phải trace tới **1 field của query DTO** + **1 use case** (đã có ở §36A — giữ nguyên).
+
+### 4.4.13 Event type quyết định cách màn xử lý dữ liệu mới
+
+> `SOURCE: Ch15 printed p236-240` (V-08). Ref: `06-events-commands-queries.md`.
+> Bảng "loại event ⇒ màn được phép làm gì": `SOURCE: PROJECT`.
+
+| Event type | Payload | Màn hình được phép làm |
 |---|---|---|
-| Core | High — algorithms, rules, invariants | Domain model |
-| Supporting | Low — CRUD/ETL | Master data |
-| Generic | Medium — external provider | Buy/adopt |
+| **Event Notification** | chỉ link/topic, consumer phải query | **Phải** re-query mới lấy được dữ liệu. **Cấm** đọc giá trị từ payload |
+| **ECST** | toàn bộ state thay đổi | Được prefill, nhưng là **eventually consistent** → phải hiện as-of / `Stale` |
+| **Domain Event** | đủ dữ liệu nghiệp vụ | Audit/timeline được render trực tiếp từ payload |
 
-**4.4.9 Every UI element must answer: "What domain meaning does this represent?"**
+Nếu màn không biết event type đó là gì → hỏi domain owner. **Không đoán.**
+Nếu không có cơ chế refresh nào → màn phải có **as-of timestamp hiển thị được** (FIN-002).
 
-- Display → domain field / VO
-- Input → command parameter
-- Filter → query parameter
-- Button → use case / command
-- KPI → projection field
-- Chart → analytical projection
-- Status → domain event / state
+### 4.4.14 Không phải state change nào cũng là domain event — cấm timeline giả
 
-**4.4.10 Forbidden screen patterns**
+> `SOURCE: Ch6 printed p91` + `DDD-DECISION-FRAMEWORK.md` R-106 COMMON MISTAKE
+> (*"Not 'PortfolioUpdated' for every field change"*). Cấm gắn nhãn nghiệp vụ lên DB change log: `SOURCE: PROJECT`.
 
-- Screen → Table → CRUD → Entity (inverted flow)
-- Creating Entity just because UI needs a field
-- Editing a Value Object field independently
-- Mapping Domain Service directly to a button
-- Treating screen state as domain state
-- Building a screen before domain is defined
+- Mỗi thay đổi field **không** phải domain event. Chỉ **significant business events** mới là event.
+- Vùng "Lịch sử" / "Audit trail" / "Timeline" chỉ được dựng từ **public domain event stream**.
+- DB audit / field-change log **không phải** event stream. Dán nhãn nghiệp vụ lên nó = **fake UI** (§4.3).
+- Không có event stream → **không dựng vùng timeline**. Đừng bịa row để "cho có lịch sử".
+
+### 4.4.15 Auto-refresh là Policy ở domain — không phải logic màn hình
+
+> `SOURCE: Ch12 printed p191` (Policy) + `DDD-DECISION-FRAMEWORK.md` R-108.
+> Phần "không tự theo dõi state trong màn": `SOURCE: PROJECT`.
+
+- Nếu màn tự refresh vì *"khi X xảy ra thì luôn đọc lại Y"* → đó là **Policy** khai báo ở domain.
+  Màn chỉ **render trạng thái được đưa xuống** + hiện as-of. Không tự suy luận chuỗi event.
+- Màn **tự theo dõi state để quyết định refresh** → nghi vấn **Process Manager** → **không phải việc màn** →
+  handoff ngược lại `investment-architecture` (AUTH-DDD).
+- R-108 COMMON MISTAKE *"Putting policy logic in Application Service"* — lưu ý: **không** đặt policy
+  trong screen **hoặc** trong Application Service. Policy thuộc domain.
+
+### 4.4.16 Transaction lifecycle → badge/stepper phải render state machine đã khai báo
+
+> `SOURCE: PROJECT` (screen mapping) + `DDD-DECISION-FRAMEWORK.md` R-107
+
+Khi use case thao tác trên một **Transaction** (business action có lifecycle + compensation — R-107):
+
+- Màn **phải** render: state hiện tại · các transition hợp lệ · terminal state · compensation làm gì.
+- Badge/stepper label **phải** lấy từ enum đã khai báo. **Cấm** tự chế nhãn trạng thái.
+- R-107 COMMON MISTAKE *"Creating `status VARCHAR` without defining valid states/transitions"* —
+  nếu domain chưa khai báo transitions → **STOP**, hỏi domain owner. Không tự suy ra từ UI flow.
+- **Terminal state** → không còn action hợp lệ: **disable** action (kèm lý do), **không** ẩn đi
+  (REL-010: action phải ở vùng dự đoán được).
+- Hệ quả với SPEC: `domain/design.md` phải có state machine trước khi viết badge.
+
+### 4.4.17 Screen Item → nguồn dữ liệu: phân loại trước, thiết kế sau
+
+> Phân loại: `SOURCE: DDD-DECISION-FRAMEWORK.md` R-103/104/106/107/109/110/111/112 (project-authored
+> decision framework, **không** phải book citation).
+> Ánh xạ sang screen item: `SOURCE: PROJECT` — sách không có khái niệm Screen (xem giới hạn ở đầu §4.4).
+
+**Đây là bảng tra cứu bắt buộc cho từng screen item trước khi layout** (§10 contract):
+
+| Screen item | Phân loại domain | Màn ĐƯỢC | Màn KHÔNG ĐƯỢC |
+|---|---|---|---|
+| Table / list | **Projection** (R-109) | render row, sort/filter/page qua Query | coi là authoritative; edit tại chỗ; tự tính cột dẫn xuất |
+| KPI một số đơn | **Calculation Result** (R-110) | format + hiện as-of | hiện lifecycle/status; vẽ trend khi không có time series |
+| Chart / insight | **Analytics Result** (R-111) | render **kèm comparison dimension** | tự bịa benchmark; tính bên trong template |
+| Status badge / stepper | **Transaction state** (R-107) | render state đã khai báo + terminal | bịa nhãn trạng thái; hiện transition không tồn tại |
+| Timeline / lịch sử | **Public domain event stream** (R-106) | render event past-tense | render DB change log (**4.4.14**) |
+| Dropdown Currency/Market/SecurityType | **Reference Data** (R-112) | list + filter + as-of | gắn business state; cho sửa; coi là entity |
+| Nút hành động | **Command** qua Application Service (R-105) | mở use case | gọi Domain Service trực tiếp |
+
+**Gate:** mỗi KPI/chart **phải** ghi trong `domain/design.md` §6.1 cột *Source class* ∈
+`{Projection | Calculation | Analytics | Reference Data}`. Không ghi → **FAIL §36A**.
+
+> *Source class* ở đây = **UI/data-origin class** (R-109/110/111/112).
+> ⚠️ **KHÔNG phải** runtime `sourceClass` ∈ `A`–`E` của fixture — cái đó là
+> *runtime provenance code*, legend chưa định nghĩa. Phân biệt 3 từ trùng nhau:
+> `investment-architecture/ARCHITECTURE.md` §53.5.
+
+**Analytics Result bắt buộc có comparison dimension** (R-111): benchmark · peer group · kỳ trước · target.
+Không có dimension so sánh → đó là **một con số**, không phải insight → label là số, đừng vẽ như phân tích.
+
+### 4.4.18 Cấm tính trong screen / template
+
+> `SOURCE: PROJECT` (screen rule) + R-111 COMMON MISTAKE *"Putting analytical logic in screen/UI (belongs in analytics engine)"*
+
+- **Cấm:** inline arithmetic trong template (`a * b - c`), cột dẫn xuất tự tính, KPI tự tính từ
+  các ô khác trên cùng màn, sort/filter client-side trên data đã phân trang server-side.
+- **Cho phép:** format (`fmtNum/fmtMoney/fmtPct/fmtRatio`), sort/filter **trên query DTO đã trả về**,
+  hiển thị, và **presentation-only transform** đã ghi rõ trong SPEC.
+- Mọi giá trị đưa lên màn là **DTO field**. Không có DTO field → **thiếu API contract**, quay về
+  Step 5, không tự bịa ở FE.
+- Lint: `F3` (raw number) mở rộng → thêm `F4: cột/KPI tự tính trong template` = **P0**.
+
+### 4.4.19 Row identity — VO row key theo giá trị, không theo ID giả
+
+> `SOURCE: Ch6 printed p78` (AP-05: *"Adding an ID field to something that should be identified by its
+> values"* — opens bugs) + `DDD-DECISION-FRAMEWORK.md` R-103. Quy tắc áp cho row key: `SOURCE: PROJECT`.
+
+§36A đòi *"every row has identity"*. Refine:
+
+| Row là gì | Key hợp lệ |
+|---|---|
+| Entity | business id (immutable suốt lifecycle, R-103) |
+| Value Object | **composite value key** — ví dụ `(currency, asOfDate)` |
+| Transaction row | transaction id + sequence/lifecycle state |
+
+- **Cấm** synthetic `rowIndex` / auto-increment id làm key cho row VO → selection, diff, export đều sai.
+- Composite key được phép và là **preferred** cho VO row.
+
+### 4.4.20 Money & precision — quyết định ở domain, không phải ở view
+
+> `SOURCE: Ch6 printed p78-82` (Money = prime VO) + AP-04 Primitive Obsession +
+> `DDD-DECISION-FRAMEWORK.md` R-110 COMMON MISTAKE *"Not defining conventions"*.
+> Lint F5 (mức P0) là `SOURCE: PROJECT`.
+
+- Mọi amount field trong DTO mang **currency + scale/precision**. Màn format qua `fmtMoney` (FIN-001 / IMP-04).
+- **Cấm** `toFixed` / `Math.round` trong template quyết định làm tròn nghiệp vụ.
+- Rounding, day-count, compounding, xử lý thiếu dữ liệu là **domain convention** (R-110) → phải có trong
+  `domain/design.md` / `fn-formula.md` **trước**. Màn chỉ nhận con số đã quyết định.
+- Một amount **thiếu currency** = **P0** (F1), không phải chi tiết trình bày.
+
+### 4.4.21 Ubiquitous Language — một thuật ngữ = một nghĩa trong một BC
+
+> `SOURCE: Ch2 printed p25-26` (V-01) + `Ch3 printed p35` (cùng từ, khác nghĩa ở BC khác).
+> Quy tắc "đừng đồng nhất hoá nhãn giữa 2 BC": `SOURCE: PROJECT`.
+
+| Phạm vi | Rule |
+|---|---|
+| **Trong 1 màn / 1 BC** | Một từ = **một** nghĩa. Không synonym. Domain expert dùng từ đó trong hội thoại thì màn phải dùng từ đó. |
+| **Giữa các BC** | Cùng từ **được phép** khác nghĩa — ví dụ `Position` ở Trading ≠ ở Risk. Đây **không phải** bug i18n. |
+
+- **Cấm "fix" sai:** đồng nhất hoá nhãn giữa 2 BC chỉ để nhất quán hình thức → phá ubiquitous language.
+- Mỗi mới được đặt nhãn mới → hỏi **"bạn gọi cái này là gì?"** (lesson L-01/L-02, §26) trước khi viết i18n.
+- Nguồn: `investment-architecture` là SoT cho danh sách thuật ngữ; uk-design chỉ render.
+
+### 4.4.22 Subdomain type quyết định mức kỳ đĩa — không phải layout
+
+> `SOURCE: Ch5 printed p71-72 · Ch10 printed p159, p166` (P-09 pragmatism, AP-13 over-engineering).
+> Suy ra evidence bar cho từng loại subdomain trên màn: `SOURCE: PROJECT`.
+
+- **Supporting (CRUD/ETL):** table + form gọn là **đáp án đúng**. Bắt buộc thêm timeline/audit/
+  domain-diagram chỉ vì "màn khác có" → **over-engineering (AP-13)**, không phải chất lượng.
+- **Generic:** dữ liệu từ provider ngoài → màn phải hiện provider + as-of + giới hạn. Cấm trình bày
+  như domain truth của ta.
+- **Core:** không được nới rule (§SELF-6 P0 vẫn áp dụng đầy đủ).
+- Nói cách khác: SIMP-001 giữ nguyên cho mọi subdomain; subdomain chỉ đổi **evidence bar**.
+
+### 4.4.23 COMPLEXITY C4 — test essential vs accidental
+
+> `SOURCE: Ch11 printed p180 · Ch13 printed p203` (P-08) — cho `COMPLEXITY-001` một **procedure**,
+> không chỉ nhãn. Bảng phân nhánh essential/accidental: `SOURCE: PROJECT`.
+
+```
+Màn phức tạp (C4) → hỏi: độ phức tạp này do ĐÂM sinh ra không?
+  ├─ Do lịch sử tích luỹ (màn thêm dần bảng/KPI/tab qua nhiều năm) → ACCIDENTAL
+  │    → XOÁ. Dừng. Không polish. (P-08: "growth-driven complexity is accidental
+  │      until proven otherwise")
+  └─ Do nghiệp vụ thật (nhiều state thật, nhiều invariant thật, nhiều vai trò thật) → ESSENTIAL
+       → Giữ, nhưng PHẢI cấu trúc hoá: tab / stepper / master-detail / drill
+         (không nén tất cả vào 1 fold)
+```
+
+- **Cấm** dùng "nhiều vì nghiệp vụ phức tạp" làm lý do giữ một màn rối — phải chỉ ra **state/invariant/role
+  cụ thể** nào đòi nó. Không chỉ ra được → accidental.
+- Câu hỏi chẩn đoán cho L8 / IA-11: *"bớt 20–30% có tốt hơn không?"* → YES nghĩa là **accidental**.
+
+### 4.4.24 Màn hình là model cho MỘT mục đích — không phải bản sao của domain
+
+> `SOURCE: Ch2 printed p27-28` (P-04, Box: *"All models are wrong, but some are useful"*) +
+> `Ch3 printed p43-45` (semantic domains — *"a cardboard refrigerator model solves 'will it fit through the
+> door?'"*). Suy ra "đánh giá theo mục đích đã tuyên bố": `SOURCE: PROJECT`.
+
+- Màn hình cố tình **bỏ sót** field/flow không phục vụ mục đích là **đúng**, không phải thiếu.
+- Vì vậy `QA-06` (superficial compliance) và `§4.3` (no fake UI) phải đánh giá theo **mục đích đã tuyên bố**
+  (SIMP-001: 1 câu "Để …"), không theo độ đầy đủ của domain.
+- **Nhưng:** bỏ sót ≠ được bịa. Bỏ sót cái gì **không liên quan tới mục đích** → OK.
+  Bịa cái gì **không có DTO field** → FAIL (4.4.18).
+- Test: màn trả lời trọn vẹn câu đã tuyên bố ở SPEC §1 → DONE, kể cả chỉ hiện 8/20 field.
 
 ---
 
@@ -349,18 +732,47 @@ PIPELINE:
     - Rediscover domain (no 3-round research)
     - Define Entity/VO/Aggregate/Service boundaries
     - Invent business rules
+    - Re-decide DDD classification yourself (see AUTH-DDD §3)
 
     If inputs missing:
     → STOP. Report: "DOMAIN DESIGN INPUT MISSING"
     → Request uk-business / investment-architecture to produce artifacts.
 
-    GATE: All 4 artifacts present + traceable to DDD-DECISION-FRAMEWORK.md = Step 1 DONE.
+    GATE Step 1 (all 4 phải đạt):
+    [ ] 4 artifact trên tồn tại
+    [ ] Mỗi khái niệm domain có **decision node** trong
+        `.claude/architecture/ddd/DDD-DECISION-FRAMEWORK.md`:
+          - field/record      → R-103 (Entity vs VO)
+          - ranh giới ghi     → R-104 (Aggregate)
+          - hành vi           → R-105 (Aggregate / Domain Service / Calculation / App Service)
+          - event             → R-106 (+ event type: private/public/notification/ECST)
+          - lifecycle/action  → R-107 (Transaction? states? compensation?)
+          - automation        → R-108 (Policy?)
+          - read model        → R-109 / R-110 / R-111
+          - dropdown data     → R-112 (Reference Data?)
+    [ ] Traceability table (Concept | Node | Rule Applied | Result | Rationale) có trong
+        entity/design.md — theo template ở DDD-DECISION-FRAMEWORK.md §TRACEABILITY
+    [ ] Không còn khái niệm nào trên màn hồ đu không có node → **FAIL Step 1**
+    → 0 vi phạm = Step 1 DONE. Không đi tiếp khi còn node chưa quyết.
 
   Step 2: DOMAIN AUDIT
     - Audit entity hien co vs can thiet
     - Audit domain event hien co vs can thiet
     - Audit service hien co vs can thiet
     - Xac dinh MISSING: Entity nao chua co - Event nao chua co - Service nao chua co
+
+    2b: SCREEN-SIDE GAP CHECK (bat buoc - keo thong tu R-node)
+    - R-106: moi domain event da khai bao **event type** chua?
+             (private / public / notification / ECST) -> quyet dinh cach man refresh (§4.4.13)
+    - R-107: co use case nao lam viec tren **Transaction** chua?
+             → domain da khai bao states + transitions + compensation chua? (§4.4.16)
+             Chua co states → STOP, khong tu ve badge/stepper.
+    - R-109/110/111: moi KPI/chart da gan **source class** chua?
+             (Projection | Calculation | Analytics | Reference Data) (§4.4.17)
+             Analytics chua co comparison dimension → gap.
+    - R-110: moi formula da chot **convention** (lam tron, day-count, thieu du lieu) chua? (§4.4.20)
+    - R-112: moi dropdown da xac dinh la **reference data** hay entity chua? (§4.4.17)
+    - V-06: aggregate co **version** de sinh ra state `Conflict` khong? (§14)
 
   Step 3: ALGORITHM DESIGN (TRUOC HTML - BAT BUOC)
     - Moi service method = 1 ALGO-XXX file trong domain/service/
@@ -409,6 +821,18 @@ PIPELINE:
     [ ] Loading state co source operation
     [ ] Khong co orphan UI (item nao khong tra loi duoc cau tren -> XOA)
 
+    --- §SELF-2b: DDD-NODE TRACE (bat buoc - §36A.2) ---
+    [ ] Moi KPI/chart co Source class: Projection | Calculation | Analytics | Reference Data
+    [ ] Analytics item co comparison dimension (benchmark / peer / prior period / target)
+    [ ] Moi gia tri la DTO field - KHONG co phep tinh trong template
+    [ ] Row key = business id (Entity) hoac composite value key (VO), khong phai synthetic id
+    [ ] Moi amount field co currency + scale; khong toFixed quyet dinh lam tron
+    [ ] Vung "lich su"/timeline trace toi public domain event stream (khong phai DB change log)
+    [ ] Moi status/stepper trace toi Transaction lifecycle da khai bao (states + transitions)
+    [ ] Co state STALE + as-of neu nguon la event notification / ECST
+    [ ] Co state CONFLICT neu aggregate co version field
+    [ ] Moi Command co Result hien thi hoac state REFRESHING
+
     --- §SELF-3: §36B CANONICAL STANDARD ---
     [ ] CSS dung --uk-app-* tokens (khong hardcode mau)
     [ ] CSS header comment: screen type - pattern - density - anchor - domain trace
@@ -446,6 +870,13 @@ PIPELINE:
     [ ] L2: Primary region khong phai task da tuyen bo -> P0 FAIL
     [ ] F1: So khong co ky/don vi -> P0 FAIL
     [ ] F3: Raw number format trong template -> P0 FAIL
+    [ ] F4: Cot/KPI tu tinh trong template (khong phai DTO field) -> P0 FAIL [§4.4.18]
+    [ ] F5: Amount thieu currency, hoac toFixed quyet dinh lam tron -> P0 FAIL [§4.4.20]
+    [ ] D1: Command khong co Result va khong co REFRESHING -> P0 FAIL [§4.4.11]
+    [ ] D2: Vung "lich su"/timeline khong trace toi public domain event stream -> P0 FAIL [§4.4.14]
+    [ ] D3: Status/stepper label khong co trong Transaction lifecycle da khai bao -> P0 FAIL [§4.4.16]
+    [ ] D4: Analytics/chart khong co comparison dimension -> P1 FAIL [§4.4.17]
+    [ ] D5: Man doc du lieu ma khong co as-of timestamp khi nguon la notification/ECST -> P1 FAIL [§4.4.13]
 
     === GATE: §SELF-1 den §SELF-6 = 0 FAIL = STEP 6 DONE ===
     Co P0 FAIL -> sua HTML truoc khi bao xong. Khong hoi nguoi dung khi con P0.
@@ -616,7 +1047,7 @@ DOMAIN → USE CASE → DTO/VIEW MODEL → SCREEN → SCREEN ITEM → STATE → 
 |---|---|---|
 | SCR-001 | Mỗi path có **một** primary screen type (S1–S12). | M |
 | SCR-002 | Vai trò bề mặt: `main` · `set-modal` · `tab-of` · `chrome`. SET = set-modal từ Main. | M |
-| SCR-003 | Context prefix chuẩn: HOM PFL SEC ORD TAX ACC ANL SET APA CAS CFN DAT FRM GOV SYS TSX UID. | M |
+| SCR-003 | ⚠️ **2026-10-04 (đã chốt):** danh sách prefix cũ `HOM PFL SEC ORD TAX ACC ANL SET APA CAS CFN DAT FRM GOV SYS TSX UID` là **design intent**, không khớp runtime. **Prefix chuẩn = 12 prefix runtime** lấy từ `view/_registry/programs.json`: `apar cbm cf cfo data demo form func gov home sbiz sys` (**62 program**, mỗi `path` kết thúc `/a`). **12 context không có prefix runtime nào**: `ACC ANL CAS CFN FRM ORD PFL SEC SET TAX TSX UID`. ⚠️ **Hai đơn vị đo**: registry có **62 program**, nhưng runtime có **81 `getModel()` screen id** (= 62 + 19 sub-section `APAR004_B` `DATA002/003/004/006_B` `DEMO001_B…O`) — đừng so chéo. ✅ `APA`↔`apar` mapping **đã xác nhận** (doc i18n key `APAR001_*` + runtime `getModel('APAR001_A')`); `DAT`↔`data` và `HOM`↔`home` **UNVERIFIED**. **Màn mới: chọn prefix theo `programs.json`.** | M |
 | SCR-004 | Cấu trúc thư mục: `.claude/screens/{CTX}/{NNN}/{a,b,c}/`. `a` = màn chính. | M |
 | SCR-005 | Mỗi màn phải có: `SPEC.md` · `{ctx-nnn}.html` · `domain/design.md` · `entity/design.md` · `i18n/vi.json` + `en.json`. | M |
 | SCR-006 | I18N key **không** có hậu tố section: `APA-001` · `APA-001_1` · `APA-001_2_1`. | M |
@@ -841,7 +1272,33 @@ Vocabulary nhất quán giữa: Domain · DTO · i18n · Screen · Table · Char
 
 Mỗi screen phải xác định tối thiểu: **Initial · Loading · Loaded · Empty · Partial · Invalid · Processing · Success · Error**
 
-Command flow: `Idle → Running → Completed → Result`
+**Read states** (mỗi vùng dữ liệu):
+
+| State | Khi nào | Bắt buộc hiển thị |
+|---|---|---|
+| `INITIAL` | trước lần query đầu | skeleton (không spinner trần — §2.1) |
+| `LOADING` | đang query | skeleton theo vùng |
+| `LOADED` | có data | nội dung + as-of nếu là read-side |
+| `EMPTY` | query trả 0 dòng | message có domain meaning + gợi ý điều hướng |
+| `PARTIAL` | 1 vùng lỗi, vùng khác OK | đánh dấu đúng vùng lỗi, **không** làm cả màn trắng |
+| `STALE` | dữ liệu cũ hơn yêu cầu freshness | **as-of timestamp** + nhãn cũ. Nguồn: R-106 event type = notification/ECST → §4.4.13 |
+| `REFRESHING` | sau Command, đang re-query | giữ nội dung cũ + affordance đang tải. Nguồn: §4.4.11 |
+| `CONFLICT` | version lệch (409 / stale write) | message + 2 lựa chọn: tải lại hoặc ghi đè có cảnh báo. Nguồn: V-06 / R-107 |
+| `ERROR` | query/command fail | message + **retry button** |
+
+- `STALE` **không** phải `ERROR`: data vẫn đúng, chỉ cũ. Giữ data + gắn as-of.
+- `REFRESHING` **không** phải `LOADING`: đã có data để hiện.
+- `CONFLICT` là bắt buộc khi aggregate có version field (V-06). Không có state này trên màn write
+  ⇒ màn sẽ **ghi đè mất** thay đổi của người khác.
+
+**Command flow:** `Idle → Running → Completed → Result`
+- `Result` **bắt buộc** hiển thị (payload của command, hoặc dữ liệu sau `REFRESHING`) — §4.4.11.
+- Command bị reject (vi phạm business rule) → `Running → Rejected` + message, **không** im lặng.
+- `Running` ≠ `disabled` (R-ix-04).
+
+**Suy ra state từ R-node:** mỗi state phải trace tới 1 trong: UI-state-machine hiện có ·
+Command response · Query empty/error · **Transaction state machine (R-107)** · event-type consistency
+(R-106). State nào không truy được nguồn → **bịa → xoá**.
 
 ---
 
@@ -859,40 +1316,74 @@ Mock không có nghĩa là dữ liệu tùy ý. Tất cả mock screen phải d�
 .claude/LAW.md
 ```
 
+## DDD — đọc CÓ ĐỊNH CHỈ, không đọc cả thư mục
+
+| Khi nào | Đọc đúng file này | Không đọc |
+|---|---|---|
+| Cần quyết định Entity/VO/BC/Service/Event/Transaction/Policy/Projection | `.claude/architecture/ddd/DDD-DECISION-FRAMEWORK.md` — **node R-101…R-112** (đọc tới node cần dùng, dừng) | `reference/*.md` |
+| Cần **ý do** sau một rule DDD (vì sao aggregate nhỏ, vì sao VO, vì sao event) | `archive/docs/ddd/reference/{05-tactical-model,06-events-commands-queries,07-logic-placement,09-architecture}.md` — **1 file cho 1 câu hỏi** | cả 12 file |
+| Cần decision flow end-to-end của domain (không phải screen) | `archive/docs/ddd/DOMAIN-DESIGN-FRAMEWORK.md` §Step 1–9 | `book_full_text.md` · `*.pdf` |
+| Cần kiểm tra 1 model đúng chưa | `archive/docs/ddd/reference/12-validation.md` (V-01…V-12) | — |
+
+**Cấm:** đọc `archive/docs/ddd/book_full_text.md` hoặc `*.pdf` khi thiết kế màn.
+Đó là bản sao có bản quyền, 340 trang, và **không có khái niệm Screen** (README §giới hạn).
+Mọi rule `Screen ...` đã ở §4.4 với provenance rồi — **không cần mở sách để design màn**.
+
+## Nguồn domain đã có sẵn — đọc khi màn nằm trong BC đã map
+
+| File | Có gì | Dùng khi nào |
+|---|---|---|
+| `skills/uk-doc/damodaran-input-formula-bc-map.md` | BC-1…BC-15 (Cost of Capital, Capital Structure, Firm/Equity Valuation, Options, Real Options, Risk & Beta, Credit Risk, Duration, Dividend Policy, Private Firm) + input taxonomy + formula chains + VAS-vs-IFRS divergence | Màn thuộc valuation domain và cần biết **input nào thuộc BC nào** để đặt filter/context đúng chỗ |
+
+> ⚠️ Đây là **output nghiên cứu của `uk-doc`**, KHÔNG phải SoT. Nó cho bạn **ngữ cảnh phân bố** để
+> đặt câu hỏi đúng; **không** dùng nó để quyết định R-101…R-112. Quyết định đó thuộc
+> `DDD-DECISION-FRAMEWORK.md` + `investment-architecture`.
+
 ## READ WHEN NEEDED (chọn đúng section)
 
-```
-RULES.md              ← canonical rules
-design/layout-grid-density.md   ← grid/density
-design/spatial-relational.md  ← REL + SPACE
-design/visual-system.md       ← visual
-design/principles.md          ← SIMP + HIER
-design/accessibility.md       ← A11Y
-screen/architecture.md        ← S-type + folder
-screen/table.md             ← table spec
-screen/dashboard.md          ← layout desk
-screen/form.md               ← SET master-detail
-screen/patterns.md           ← PATTERN-001…010
-screen/navigation.md         ← NAV + function area
-implementation/patterns.md   ← R-fin-L archetype
-implementation/ui-stack.md   ← shell + component
-implementation/interaction.md ← keyboard/focus
-implementation/commands.md   ← /fn router
-responsive/viewport.md       ← UK viewport
-responsive/responsive-rules.md ← RESP rules
-qa/audit.md                 ← lint + anti-pattern
-qa/review.md                ← visual checklist
-qa/testing.md               ← TM baseline/predict
-workflow/discovery.md       ← Phase 1 BA
-workflow/design.md           ← /fn-ui group reconstruct
-workflow/implementation.md   ← /fn-fix surgical
-workflow/review.md          ← Phase 3 review
-```
+> ⚠️ **2026-10-04:** phần split file chưa hoàn tất. `RULES.md` ≡ **`SKILL.md` §7** (đã hợp nhất).
+> Nhiều dòng dưới đây là **tên section chuẩn hoá**, chưa tồn tại dưới dạng file riêng —
+> nội dung của chúng **đã nằm trong `SKILL.md`**. Cột "Thực tế" là nơi đọc thật.
+> Đừng săn file không tồn tại; đừng tạo file mới chỉ để lấp chỗ trống (§20).
+
+| Section chuẩn hoá | File? | Đọc thật ở đâu |
+|---|---|---|
+| `RULES.md` | ⚠️ chưa có | `SKILL.md` **§7** |
+| `design/layout-grid-density.md` | ⚠️ chưa có | §7 §A2 `GRID` · `DENS` · §A2.1 · §23 `LINT-R*` |
+| `design/spatial-relational.md` | ⚠️ chưa có | §7 §A2 `REL` · `SPACE` · §12 |
+| `design/visual-system.md` | ⚠️ chưa có | §7 §A2 `HIER` · `FIN` · `CHART` · §A2.1.2 |
+| `design/principles.md` | ⚠️ chưa có | §7 §A2 `SIMP` · `COMPLEXITY` · §4.1–4.3 |
+| `design/accessibility.md` | ⚠️ chưa có | §7 §A2 `A11Y` · §24 §36A/§36B |
+| `screen/architecture.md` | ⚠️ chưa có | §8 (S1–S12 · role · SPEC template) |
+| `screen/table.md` | ⚠️ chưa có | §7 §A4 `IMP-03`/`IMP-15`/`R-comp-*` · §A2.1 Step 5 |
+| `screen/dashboard.md` | ⚠️ chưa có | §8 S1/S2 · §11 PATTERN-001/002 · §7 §A2 `SPACE-012`, `CHART-*` |
+| `screen/form.md` | ✅ **có** | `screen/form.md` |
+| `screen/patterns.md` | ⚠️ chưa có | §11 PATTERN-001…010 |
+| `screen/navigation.md` | ⚠️ chưa có | §7 §A3 `NAV-*` · §18 · §A11 `FA-*` |
+| `implementation/patterns.md` | ⚠️ chưa có | §7 §A4 `IMP-11…13` (`R-fin-L-0x`) |
+| `implementation/ui-stack.md` | ⚠️ chưa có | §7 §A4 `IMP-01…10` · §2.1 5-layer |
+| `implementation/interaction.md` | ⚠️ chưa có | §7 §A2 `A11Y` · §A4 `R-ix-*` · §A5 `RESP-*` |
+| `implementation/commands.md` | ⚠️ chưa có | §39 (bên dưới) |
+| `responsive/viewport.md` | ⚠️ chưa có | §A2.1 Step 1 · §A5 `RESP-*` |
+| `responsive/responsive-rules.md` | ⚠️ chưa có | §7 §A5 `RESP-001…007` |
+| `qa/audit.md` | ⚠️ chưa có | §23 LINT · §24 · §25 5-layer |
+| `qa/review.md` | ⚠️ chưa có | §7 §A6 `QA-01…08` · §24 |
+| `qa/testing.md` | ⚠️ chưa có | §7 §A6 `QA-03` · §17 STOP CONDITION |
+| `workflow/discovery.md` | ⚠️ chưa có | §5.1 Step 1–2 · §3 AUTH-DDD |
+| `workflow/design.md` | ⚠️ chưa có | §18 `/fn-ui` · §5.1 Step 6 |
+| `workflow/implementation.md` | ⚠️ chưa có | §18 `/fn-fix` · §2.0 (mock trước) |
+| `workflow/review.md` | ⚠️ chưa có | §18 `/fn-audit` · §7 §A6 |
+
+> `AGENTS.md` và `fn-router.md` còn trỏ tới `implementation/{ui-stack,patterns,interaction}.md`,
+> `screen/dashboard.md`, `screen/navigation.md`, `RULES.md`. **Tất cả đều chưa tồn tại dưới dạng file.**
+> Nội dung đã ở `SKILL.md` theo bảng trên. Đây là hạn chế đã biết, không phải SoT — không được
+> suy ra rằng skill đã được split.
 
 ## DO NOT READ unless dependency
 
 ```
 toàn bộ investment-architecture · toàn bộ screens · toàn bộ skill · archive · backend · database · docs
+archive/docs/ddd/book_full_text.md · archive/docs/ddd/*.pdf
 ```
 
 ---
@@ -910,8 +1401,10 @@ AND Data consistent
 AND UX verified
 AND Visual QA passed
 AND §36A Domain Traceability = 12/12 ✅
+AND §36A.2 DDD-Node Trace (R-101…R-112) = 11/11 ✅
 AND §36B Canonical Standard (HOM-001 quality) = 13/13 ✅
 AND §36D I18N Compliance = 5/5 ✅
+AND LINT-D* = 0 P0 ✅
 ```
 → **STOP**
 
@@ -965,13 +1458,15 @@ Mặc định: `AUDIT → REPORT → STOP`. Chỉ fix khi user yêu cầu.
 
 Thiết kế/reconstruct một group: `Group Domain → Screen Architecture → Individual Screens → Consistency → QA`
 
+### `/fn-main`
+
+Main analysis (S1 Decision / S2 Analytical). Đọc: §8 (S-type) · §11 `PATTERN-001`/`PATTERN-002` ·
+§7 §A2 `SPACE-012` (dashboard order) · `CHART-001…005` · `TABLE-FIRST-001` · §12 RELATIONAL PATTERN.
+> `screen/dashboard.md` **chưa tồn tại** — nội dung nằm ở các section trên (xem §16).
+
 ### `/fn-set`
 
 SET master-detail: xem [`screen/form.md`](./screen/form.md)
-
-### `/fn-main`
-
-Main analysis: xem [`screen/dashboard.md`](./screen/dashboard.md)
 
 ---
 
@@ -999,20 +1494,30 @@ Một screen chỉ DONE khi tất cả đạt:
 
 ```
 DOMAIN     → Bounded Context · Entity · VO · Enum · Rules identified
+             + R-node trace R-101…R-112 recorded (§5.1 Step 1 GATE · AUTH-DDD)
 APPLICATION → Use Cases · Request DTO · Result DTO identified
+             + Command trả về payload gì (nếu không → REFRESHING) — §4.4.11
 SCREEN     → Purpose · Architecture · Every item mapped · Tables · Columns · Rows · Inputs · Filters · Buttons · Modals · Charts · KPIs
+             + mỗi KPI/chart có Source class + comparison dimension nếu Analytics — §4.4.17
 STATE      → Initial · Loading · Loaded · Empty · Processing · Success · Error
+             + Stale · Refreshing · Conflict (§14)
 DATA       → Mock consistent · IDs consistent · Lineage traceable
+             + VO row dùng composite key, không synthetic id — §4.4.19
+             + amount có currency + scale — §4.4.20
 UX         → Navigation meaningful · Interaction meaningful · A11y considered
 UI         → Layout · Grid · Density · Visual hierarchy · Responsive · Visual QA
 FINAL      → No orphan UI · No fake action · No unexplained metric
+             + No value computed in screen — §4.4.18
+             + No fabricated timeline / state label — §4.4.14 · §4.4.16
 §36A       → §36A Domain Traceability = 12/12 ✅
+           → §36A.2 DDD-Node Trace = 11/11 ✅
 §36B       → §36B Canonical Standard (HOM-001 quality) = 13/13 ✅
 §36D       → §36D I18N Compliance = 5/5 ✅
 RATIO      → §A2.1 Canonical Ratio = 10/10 ✅
+LINT-D     → LINT-D* = 0 P0 ✅
 ```
 
-**Không có màn nào DONE nếu §36B FAIL hoặc RATIO FAIL.**
+**Không có màn nào DONE nếu §36B FAIL, RATIO FAIL, §36A.2 FAIL, hoặc LINT-D* có P0.**
 
 ---
 
@@ -1256,6 +1761,21 @@ Chip:
 | F1 | Số không kỳ/đơn vị | P0 |
 | F2 | Biến động không baseline | P0 |
 | F3 | Raw number format trong template | P0 |
+| F4 | Cột/KPI tự tính trong template — không phải DTO field | P0 |
+| F5 | Amount thiếu currency, hoặc `toFixed` quyết định làm tròn nghiệp vụ | P0 |
+
+### DDD Traceability (LINT-D*) — theo `DDD-DECISION-FRAMEWORK.md` R-node
+
+| ID | Signal | Sev |
+|---|---|---|
+| D1 | Command không có `Result` hiển thị và không có state `REFRESHING` | P0 |
+| D2 | Vùng "lịch sử"/timeline không trace tới **public domain event stream** (lấy từ DB change log) | P0 |
+| D3 | Status/stepper chứa nhãn nằm ngoài **Transaction lifecycle đã khai báo** (R-107) | P0 |
+| D4 | KPI/chart phân loại `Analytics Result` nhưng không có **comparison dimension** (R-111) | P1 |
+| D5 | Màn đọc dữ liệu mà không có **as-of** khi nguồn là event notification / ECST (R-106, V-08) | P1 |
+| D6 | KPI/chart thiếu **Source class** trong `domain/design.md` §6.1 (R-109/110/111/112) | P0 |
+| D7 | Màn write không có state `CONFLICT` trong khi aggregate có version field (V-06) | P1 |
+| D8 | Filter/search/sort gắn write path thay vì query DTO | P0 |
 
 ### Information Architecture (IA-*)
 
@@ -1302,6 +1822,38 @@ Trước khi hoàn thành screen, kiểm tra **cả hai** phần:
 [ ] Every empty state has domain meaning
 [ ] Every error state has operation meaning
 [ ] Every loading state has source operation
+```
+
+**§36A.2 — DDD-node trace (bổ sung 2026-10-04, theo §4.4):**
+
+```
+[ ] Mỗi KPI/chart ghi **Source class** ∈ {Projection | Calculation | Analytics | Reference Data} (R-109/110/111/112)
+[ ] Mỗi Analytics item có **comparison dimension** (benchmark / peer / prior period / target) — R-111
+[ ] Không có giá trị nào được tính trong template; mọi số là DTO field — §4.4.18
+[ ] Row key là business id (Entity) hoặc composite value key (VO), không phải synthetic id — §4.4.19
+[ ] Mọi amount field mang currency + scale; không `toFixed` quyết định làm tròn — §4.4.20
+[ ] Mọi "lịch sử / timeline" trace tới **public domain event stream**, không phải DB change log — §4.4.14
+[ ] Mọi status/stepper trace tới **Transaction lifecycle đã khai báo** (states + transitions) — R-107 / §4.4.16
+[ ] Có state `STALE` + as-of nếu nguồn là event notification/ECST — §4.4.13
+[ ] Có state `CONFLICT` nếu aggregate có version field — V-06
+[ ] Mọi Command có **Result** hiển thị hoặc `REFRESHING` — §4.4.11
+[ ] Mỗi thuật ngữ trong màn = 1 nghĩa; 2 màn khác BC được phép dùng cùng từ khác nghĩa — §4.4.21
+```
+
+**§36A.3 — Anti-invention gate (bổ sung 2026-10-04, theo §3.2):**
+
+```
+[ ] Mỗi concept quan trọng có evidence status ∈ {VERIFIED, DERIVED, FINANCIAL_REFERENCE,
+    MOCK, UNVERIFIED, DOMAIN_GAP} — không có concept nào để trống — §3.2
+[ ] Không entity nào được tạo chỉ vì UI cần một field — INV-1
+[ ] Không state/enum nào lấy từ mockup hoặc từ option của HTML — INV-2
+[ ] Financial concept trên màn (WACC/beta/DSO/CAGR/…) KHÔNG tự động thành Entity — INV-3
+    → phải trace về R-101…R-112 đã có, hoặc đánh FINANCIAL_REFERENCE / DOMAIN_GAP
+[ ] Không công thức nào tự bịa; số trên màn đều là DTO field — INV-4 + §4.4.18
+[ ] Mockup hiện có được coi là presentation artifact, KHÔNG phải domain evidence — INV-2
+[ ] Mọi gap đã được báo (DOMAIN_GAP / FINANCIAL_GAP / PROPOSAL), không lấp bằng phỏng đoán — §3.2
+[ ] Confidence màn đã ghi HIGH/MEDIUM/LOW; LOW thì không gọi là canonical — §3.2
+[ ] Nếu màn có financial semantics: đã cross-check với uk-damodaran (SECONDARY) — §3.1
 ```
 
 ### §36B — Canonical Standard (HOM-001 Quality)
@@ -1422,6 +1974,11 @@ Doc: Tat ca cac checklist tu Step 1 den Step 7 + cac check boc tach rieng ben du
 
 **GATE Step 1:** [ ] 0 issue con lai -> Step 1 = DONE. Neu con: KHONG DI TIEP.
 
+**DDD-NODE CHECK (them vao VONG 3):**
+[ ] Moi khai niem domain da co decision node R-101…R-112 (xem §5.1 Step 1 GATE)
+[ ] Khong co khai niem tren man hinh ma chua qua node nao
+[ ] Traceability table (Concept | Node | Rule Applied | Result | Rationale) co trong entity/design.md
+
 ---
 
 #### STEP 2 - DOMAIN AUDIT
@@ -1433,6 +1990,7 @@ Doc: Tat ca cac checklist tu Step 1 den Step 7 + cac check boc tach rieng ben du
 [ ] Da ghi ro MISSING list
 
 **GATE Step 2:** [ ] Audit xong + MISSING list ro -> Step 2 = DONE.
+[ ] 2b SCREEN-SIDE GAP CHECK xong: R-106 event type · R-107 lifecycle · R-109/110/111 source class · R-110 convention · R-112 reference data · V-06 version
 
 ---
 
@@ -1511,6 +2069,18 @@ Doc: Tat ca cac checklist tu Step 1 den Step 7 + cac check boc tach rieng ben du
 [ ] Loading state co source operation
 [ ] KHONG co orphan UI (item nao khong tra loi duoc cau tren -> XOA)
 
+**§SELF-2b: DDD-NODE TRACE (§36A.2)**
+[ ] Moi KPI/chart co Source class: Projection | Calculation | Analytics | Reference Data
+[ ] Analytics item co comparison dimension (benchmark / peer / prior period / target)
+[ ] Moi gia tri la DTO field - KHONG tinh trong template
+[ ] Row key = business id (Entity) hoac composite value key (VO), khong synthetic id
+[ ] Moi amount co currency + scale; khong toFixed quyet dinh lam tron
+[ ] Vung "lich su"/timeline trace toi public domain event stream
+[ ] Moi status/stepper trace toi Transaction lifecycle da khai bao
+[ ] Co state STALE + as-of neu nguon la notification/ECST
+[ ] Co state CONFLICT neu aggregate co version field
+[ ] Moi Command co Result hien thi hoac REFRESHING
+
 **§SELF-3: §36B CANONICAL STANDARD**
 [ ] CSS dung --uk-app-* tokens (khong hardcode mau)
 [ ] CSS header comment: screen type - pattern - density - anchor - domain trace
@@ -1550,6 +2120,13 @@ Doc: Tat ca cac checklist tu Step 1 den Step 7 + cac check boc tach rieng ben du
 | F1 | So co ky/don vi | Khong co |
 | F2 | Bien dong co baseline | Khong co |
 | F3 | So dung fmtNum/fmtMoney | Raw toFixed trong template |
+| F4 | Cot/KPI la DTO field | Tu tinh trong template |
+| F5 | Amount co currency + scale | thieu currency / toFixed lam tron |
+| D1 | Command co Result hoac REFRESHING ||im|
+| D2 | Timeline trace public event stream | Lay tu DB change log |
+| D3 | Status/stepper theo Transaction lifecycle | Label tu che |
+| D4 | Analytics co comparison dimension | Khong co |
+| D6 | KPI/chart co Source class | §6.1 khong ghi |
 | R-01 | Container padding = 24px | Khac 24px |
 | R-02 | Section gap = 15px | Khac 15px |
 | R-03 | KPI strip dung grid/calc | Dung flex |
@@ -1575,6 +2152,15 @@ Khi can kiem tra nhanh, chi chay nhung muc quan trong nhat:
 [ ] Tat ca validation co error message
 [ ] Tat ca invariant co kha nang break duoc xem xet
 
+#### DDD-NODE CHECK (audit DDD trace)
+[ ] Moi khai niem co decision node R-101…R-112; khong co khai niem "mua" tren man
+[ ] R-106: moi event da khai bao event type (private/public/notification/ECST)?
+[ ] R-107: moi Transaction da khai bao states + transitions + compensation? (neu co man ghi su)
+[ ] R-109/110/111: moi KPI/chart da gan Source class? Analytics da co comparison dimension?
+[ ] R-112: moi dropdown da khai bao la Reference Data hay entity?
+[ ] V-06: aggregate co version → man write phai co state `Conflict`?
+[ ] Khong co gia tri tinh trong template; khong co state label tu che
+
 #### ALGO CHECK (truoc khi viet HTML)
 [ ] Moi service method = 1 ALGO-XXX file
 [ ] ALGO co: Input - Output - Algorithm - Edge cases - Invariants
@@ -1582,15 +2168,20 @@ Khi can kiem tra nhanh, chi chay nhung muc quan trong nhat:
 
 #### HTML CHECK (sau khi viet HTML)
 [ ] §36A: 0 orphan UI
+[ ] §36A.2: 11/11 DDD-node trace
 [ ] §36B: Canonical standard (13/13)
 [ ] §36D: I18N compliance (5/5)
-[ ] §SELF-6: 0 P0 FAIL
+[ ] §SELF-6: 0 P0 FAIL (gồm F4 · F5 · D1 · D2 · D3 · D6)
 
 #### LINT CHECK (truoc khi bao xong)
 [ ] L1: Co cau muc dich
 [ ] L2: Primary = task
 [ ] F1: So co ky/don vi
 [ ] F3: fmtNum/fmtMoney
+[ ] F4: Moi gia tri la DTO field, khong tinh trong template
+[ ] D1: Command co Result hoac REFRESHING
+[ ] D2: Timeline tu public event stream, khong DB change log
+[ ] D3: Status/stepper theo Transaction lifecycle da khai bao
 [ ] R-01: Container padding 24px
 [ ] R-02: Section gap 15px
 [ ] R-08: Button 36px
@@ -1603,12 +2194,16 @@ Khi can kiem tra nhanh, chi chay nhung muc quan trong nhat:
 
 ```
 [ ] Step 1 DONE: Domain document day du + 3 vong phan bien + web research
+                + DDD-NODE CHECK: moi khai niem co R-101…R-112, traceability table co
 [ ] Step 2 DONE: Domain audit xong + MISSING list
+                + 2b SCREEN-SIDE GAP CHECK (R-106/R-107/R-109-111/R-112/V-06)
 [ ] Step 3 DONE: Tat ca ALGO-XXX files trong domain/service/
 [ ] Step 4 DONE: design.md co Service Algorithm Index
-[ ] Step 5 DONE: SPEC.md §9 reflect ALGO outputs
+[ ] Step 5 DONE: SPEC.md §9 reflect ALGO outputs + command payload declared (§4.4.11)
 [ ] Step 6 DONE: HTML viet xong
 [ ] Step 7 DONE: §SELF-1 den §SELF-6 = 0 P0 FAIL
+              + §SELF-2b DDD-NODE TRACE = 11/11
+              + LINT-D* = 0 P0
 
 TONG: 7/7 = WORKFLOW DONE -> BAO XONG
 ```
@@ -1631,3 +2226,73 @@ TONG: 7/7 = WORKFLOW DONE -> BAO XONG
 ---
 
 **TU CHAY CHECKLIST = PHAN TRACH RESPONSIBILITY. KHONG HOI NGUOI DUNG "co dung chua" khi chua tu chay xong.**
+
+---
+
+## 39. WORKFLOW ROUTER
+
+> `fn-router.md` §2 trỏ `/uk-design` tới **§39**. Đây là section đó.
+> (§28–38 không tồn tại — skill đã hợp nhất hết vào §1–§27. Số 39 được giữ nguyên để không
+> phá vỡ `fn-router.md`.)
+
+### 39.1 Chọn workflow theo ý định
+
+| User nói | Workflow | Phạm vi | Dừng ở đâu |
+|---|---|---|---|
+| «thiết kế màn mới», «thêm màn», «tạo màn» | **`/screen`** | 1 màn: SPEC → HTML mock | **STOP** chờ user duyệt mock (§2.0) |
+| «reconstruct group», «thiết kế lại nhóm», «chuẩn hoá cả nhóm» | **`/fn-ui`** | cả group: domain → screen arch → từng màn → consistency → QA | STOP + báo cáo |
+| «sửa màn», «fix bug», «refactor màn», «nút sai chỗ», «CSS lệch» | **`/fn-fix`** | surgical, scope-locked 1 màn | STOP sau verify |
+| «audit màn», «xem màn», «check màn» | **`/fn-audit`** | **read-only** mặc định (QA-01) | **STOP** — chỉ fix khi user nói "fix" |
+| «cấu hình», «master-detail», «màn SET» | **`/fn-set`** | `screen/form.md` | STOP |
+| «màn phân tích», «dashboard», «main analysis» | **`/fn-main`** | §8 S1/S2 + PATTERN-001/002 + CHART-* | STOP |
+| «audit toàn hệ thống» | ⚠️ chỉ khi user **nói rõ** | full sweep | STOP |
+
+### 39.2 Bắt buộc đọc trước khi chọn workflow
+
+| Bước | Đọc | Nếu thiếu |
+|---|---|---|
+| 0 | `.claude/LAW.md` | không có → dừng |
+| 1 | Màn đích: `SPEC.md` · `{ctx-nnn}.html` · `domain/design.md` · `entity/design.md` | `/fn-fix` + `/fn-audit` chạy được với code hiện có; `/screen` mới thì **dừng** |
+| 2 | `.claude/architecture/ddd/DDD-DECISION-FRAMEWORK.md` — node R-101…R-112 | chỉ khi `/fn-audit` hoặc `/fn-fix` chạm DDD trace |
+| 3 | §16 READ POLICY — chọn **đúng 1 section** | — |
+
+### 39.3 Ranh giới workflow (đừng trộn)
+
+| Workflow | KHÔNG được chạy |
+|---|---|
+| `/fn-fix` | domain discovery · 3-round research · audit màn khác · đụng màn không liên quan |
+| `/fn-audit` | tự sửa (trừ khi user nói "fix") · đọc full project |
+| `/fn-ui` | tự định nghĩa domain (hỏi `investment-architecture`) |
+| `/screen` | viết Vue/TS/API **trước khi** user duyệt mock (§2.0) |
+
+### 39.4 Khi UI cần business meaning mà chưa rõ
+
+`uk-design` **dừng** và handoff ngược lên — không tự bịa (AUTH-05, §4.4.1):
+
+```
+UI cần nghĩa nghiệp vụ chưa rõ
+   → investment-architecture  (domain · entity · rule · calculation)
+   → uk-business              (nếu cần research + artifact uk-business)
+   → quay lại uk-design
+```
+
+| Triệu chứng trên màn | Handoff vì |
+|---|---|
+| Không biết field này là Entity hay VO | R-103 chưa quyết |
+| KPI này là Projection / Calculation / Analytics? | R-109/110/111 chưa quyết |
+| Chart không rõ so sánh với cái gì | R-111 thiếu comparison dimension |
+| Muốn vẽ stepper nhưng không biết state hợp lệ | R-107 chưa khai báo lifecycle |
+| Muốn có vùng "lịch sử" nhưng không rõ event nào đã phát | R-106 chưa khai báo event stream |
+| Muốn refresh tự động khi có thay đổi | R-108 — đây là Policy, không phải screen |
+| Màn phức tạp, chưa biết giữ hay bỏ phần nào | §4.4.23 essential vs accidental |
+| Metric tài chính trên màn chưa rõ nghĩa | `uk-damodaran` (SECONDARY) → rồi về `investment-architecture` |
+
+**Trả kết quả về đúng trạng thái, không trả "design cho xong":**
+
+| Tình huống | Status phải ghi | Hành động |
+|---|---|---|
+| Domain có, financial nghĩa rõ | `VERIFIED` / `DERIVED` | design bình thường |
+| Financial có trong theory, application chưa có model | `FINANCIAL_GAP` | `uk-damodaran` giải thích; **do not assume equivalence** |
+| Màn cần concept, architecture chưa định nghĩa | `DOMAIN_GAP` | báo gap + owner; **DO NOT INVENT** |
+| Chỉ là prototype placeholder | `MOCK` | được phép, nhưng **không** trình bày như domain truth |
+| `uk-design` muốn đề xuất domain concept | `PROPOSAL` | label **PROPOSAL**, kèm *DOMAIN DECISION REQUIRED* — không tự tạo entity |

@@ -2,7 +2,7 @@
 name: fn-formula
 description: >-
   Python FormulaCatalog SSOT, native eval, tests test_formula_*.
-  Use when formula, WACC, catalog #1-510, VM duplicate math.
+  Use when formula, WACC, catalog #1-521, VM duplicate math.
 disable-model-invocation: false
 ---
 
@@ -12,10 +12,14 @@ disable-model-invocation: false
 `uk-design/**` trừ khi task có phần UI. `.claude/archive/` = reference only, không override.
 
 ## SoT
-- Số: `FormulaCatalog` (`uk.fn/fn.ctx/.../dom/formula/formula_catalog.py`) #1–510.
+- Số: `FormulaCatalog` (`uk.fn/fn.ctx/.../dom/formula/formula_catalog.py`) **#1–521**.
 - Native: `formula/native/*.py` (input → output). `*Formulas.py` = facade `dCall`.
+- Module: `formula_module.py` — **27 enum** khớp 27 sub-package `formula/*` (verified 2026-10-04).
 - Eval: `formula/eval/*` map ID → hàm. Inventory: `formula/inventory.md`.
 - Tests: `uk.core/tests/test_formula_*.py`.
+- ⛔ **`fn.ctx/func` không phải bounded context** — 0 entity, 0 repository, 0 state.
+  Đây là **Shared Calculation Kernel** (R-101 Generic · R-105.2).
+  Xem `investment-architecture/ARCHITECTURE.md` §53.3.
 
 ## Waves (test xanh rồi wave sau)
 0. Inventory `#ID | file | hàm | VM copy | test` — không refactor.
