@@ -20,24 +20,28 @@
 
 ---
 
-## SƠ ĐỒ PIPELINE
+## SƠ ĐỒ PIPELINE — 5 SKILLS
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                           NEW SCREEN (màn mới)                               │
 │                                                                             │
-│  Step 1 → Step 2 → Step 3 → Step 4 → Step 5 → Step 6 → Step 7             │
+│  Step 1 → Step 2 → Step 3 → Step 4 → Step 5                                │
 └─────────────────────────────────────────────────────────────────────────────┘
 
-Step 1: RESEARCH          (chỉ làm 1 lần cho toàn bộ project)
-Step 2: DOMAIN DESIGN     (làm 1 lần cho mỗi bounded context)
-Step 3: SPEC.md          (làm cho mỗi screen)
-Step 4: HTML MOCK         (làm cho mỗi screen)
-Step 5: REVIEW (gate)     (chạy trước mỗi bước code)
-Step 6: CODE DOMAIN       (chạy song song với Step 7)
-Step 7: CODE UI           (chạy song song với Step 6)
-Step 8: I18N BUNDLE       (sau Step 6 + Step 7)
-Step 9: INTEGRATION + QA  (cuối cùng)
+Step 1: uk-research     (research concept từ tài liệu gốc, 1 lần/project)
+Step 2: uk-domain      (bounded context, entity, DTO, 1 lần/BC mới)
+Step 3: uk-design      (SPEC.md 14 sections + wireframe, 1 lần/screen)
+Step 4: uk-review      (audit gate, check §36A/§36B/§36D, READ-ONLY)
+Step 5: uk-code        (domain layer + UI layer, sau review PASS)
+```
+
+**Command thần kỳ:**
+- `/step-1` → research all 68 screens
+- `/step-2` → domain design all 68 screens
+- `/step-3` → design all 68 screens
+- `/step-4` → review all 68 screens
+- `/step-5` → code all 68 screens
 ```
 
 ---
@@ -291,19 +295,15 @@ Tôi đang làm gì?
 
 ---
 
-## SKILL CHEAT SHEET
+## SKILL CHEAT SHEET — 5 SKILLS
 
-| Skill | Làm gì | Input | Output | Chạy khi |
-|-------|---------|-------|--------|-----------|
-| `uk-doc` | Thu thập tài liệu | Nguồn bên ngoài | Doc catalog, Excel extraction | Step 1 (1 lần) |
-| `uk-damodaran` | Extract domain từ Excel | Damodaran Excel | Domain Map, Concept Catalog | Step 1 (1 lần) |
-| `investment-architecture` | Tra cứu nghiệp vụ | Domain docs | Entity, formula, API | Bất kỳ lúc nào |
-| `uk-business` | Thiết kế domain artifacts | Tài liệu | Entity/VO/UC/DTO | Step 2 (mỗi BC mới) |
-| `uk-design` | Thiết kế SPEC + HTML mock | Domain artifacts | SPEC.md, HTML mock | Step 3 + Step 4 |
-| `uk-review` | Audit deliverables | SPEC/HTML/Code | Audit report (PASS/FAIL) | Step 5 (trước code) |
-| `uk-code-domain` | Code domain layer | SPEC.md §7, entity/design.md | TypeScript entity/service | Step 6 (song song Step 7) |
-| `uk-code-html` | Code UI layer | HTML mock, domain code | Vue/TS components | Step 7 (song song Step 6) |
-| `uk-code-i18n` | Duy trì i18n bundle | Vue code, SPEC | vi.json, en.json | Step 8 (sau code) |
+| Skill | Làm gì | Input | Output | Lệnh |
+|-------|---------|-------|--------|-------|
+| `uk-research` | Research concept từ tài liệu gốc | Excel, VAS, paper | CONCEPT_CATALOG, DOMAIN_MAP | `/step-1` |
+| `uk-domain` | Bounded context, entity, DTO | Research output, SPEC | entity/design.md, usecase/, DTO | `/step-2` |
+| `uk-design` | SPEC.md 14 sections + wireframe | Domain artifacts | SPEC.md, HTML mock | `/step-3` |
+| `uk-review` | Audit gate: §36A/§36B/§36D | SPEC.md, Code | PASS/FAIL report | `/step-4` |
+| `uk-code` | Domain layer + UI layer | SPEC PASS review | TypeScript entity, Vue component | `/step-5` |
 
 ---
 
@@ -312,50 +312,57 @@ Tôi đang làm gì?
 ```
 USER MESSAGE
   ↓
-LAW.md                      ← UI rule cuối cùng (Lane C)
+LAW.md                    ← UI rule cuối cùng (Lane C)
   ↓
-investment-architecture      ← Business/architecture thắng nghiệp vụ
+investment-architecture   ← Business/architecture thắng nghiệp vụ
   ↓
-uk-business / uk-design     ← Skill owner cho domain/screen
+uk-domain / uk-design     ← Skill owner cho domain/screen
   ↓
-uk-code-*                   ← Implementation
+uk-review                 ← Gate cuối cùng (audit only)
   ↓
-uk-review                   ← Gate cuối cùng (audit only)
+uk-code                  ← Implementation
 ```
-
-**Conflict giải quyết:**
-- UI vs Business → hỏi user
-- LAW.md vs uk-design → **LAW.md thắng**
-- investment-architecture vs uk-design → **investment-architecture thắng** về business
 
 ---
 
-## COMMON MISTAKES
+## ANTI-FABRICATION RULES (áp dụng MỌI skill)
 
-| Sai | Đúng |
-|-----|-------|
-| Bỏ qua Step 1/2, nhảy thẳng Step 4 | Luôn research domain trước |
-| Hardcode text trong HTML | Luôn dùng i18n.getText('KEY') |
-| Code trước khi SPEC đầy đủ | SPEC → Review PASS → Code |
-| Skip Step 5 (review) | Review TRƯỚC khi code |
-| i18n sau khi code xong | i18n song song với code |
-| Không chạy uk-review cuối | Luôn chạy final audit |
+> **ĐÂY LÀ BƯỚC DỄ BỊA NHẤT. MỌI AGENT TUYỆT ĐỐI KHÔNG TỰ PHÁT MINH.**
+
+```
+1. MỌI công thức phải trích dẫn nguồn: file, sheet, cell
+2. MỌI entity/field phải trace được về SPEC.md §5
+3. MỌI DTO field phải trace được về SPEC.md §7
+4. KHÔNG BAO GIỜ: tự tạo công thức khi chưa đọc nguồn
+5. KHÔNG BAO GIỜ: thêm field không có trong spec
+6. KHÔNG BAO GIỜ: "theo kinh nghiệm", "thông thường"
+7. KHI không có source → viết "⚠️ NEEDS_SOURCE: [concept]"
+```
 
 ---
 
 ## COMMAND → SKILL MAPPING
 
-| Bạn gõ | Skill chạy | Bước |
-|---------|-------------|-------|
-| `/uk-doc` | `uk-doc` | Step 1 |
-| `/uk-damodaran` | `uk-damodaran` | Step 1 |
-| `/uk-business` | `uk-business` | Step 2 |
-| `/uk-design` | `uk-design` | Step 3 + Step 4 |
-| `/uk-review` | `uk-review` | Step 5 |
-| `/uk-code-domain` | `uk-code-domain` | Step 6 |
-| `/uk-code-html` | `uk-code-html` | Step 7 |
-| `/uk-code-i18n` | `uk-code-i18n` | Step 8 |
+| Lệnh | Skill | Scope |
+|-------|-------|-------|
+| `/step-1` | `uk-research` | all 68 screens |
+| `/step-2` | `uk-domain` | all 68 screens |
+| `/step-3` | `uk-design` | all 68 screens |
+| `/step-4` | `uk-review` | all 68 screens |
+| `/step-5` | `uk-code` | all 68 screens |
 
 ---
 
-**Tóm lại: RESEARCH → DOMAIN → SPEC → HTML → REVIEW → CODE DOMAIN + CODE UI → I18N → QA**
+## CURRENT STATUS (từ MATRIX.md)
+
+| Skill | Done | Pending |
+|-------|------|---------|
+| uk-research | 0 | 68 |
+| uk-domain | 0 | 68 |
+| uk-design | 15 | 53 |
+| uk-review | 0 | 68 |
+| uk-code | 0 | 68 (blocked) |
+
+---
+
+**Tóm lại: RESEARCH → DOMAIN → DESIGN → REVIEW → CODE**
