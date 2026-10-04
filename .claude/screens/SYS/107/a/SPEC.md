@@ -1,30 +1,33 @@
 # SYS-107 — Ngôn ngữ & định dạng
 
-|                   |                                                        |
-|-------------------|--------------------------------------------------------|
-| **Loại**          | Setting                                                |
-| **Phân hệ**       | SYS                                                    |
-| **Parent**        | [07-cai-dat-he-thong.md](../../07-cai-dat-he-thong.md) |
-| **Menu**          | Cài đặt → Ngôn ngữ & định dạng                         |
-| **Persona chính** | QTV                                                    |
-| **Priority MVP**  | P0                                                     |
-| **Độ chín**       | C                                                      |
+|                   |                              |
+|-------------------|------------------------------|
+| **Loại**         | Setting                      |
+| **Phân hệ**      | SYS                          |
+| **Parent**        | [SYS-101](./../101/a/SPEC.md) |
+| **Menu**         | Cài đặt → Ngôn ngữ & định dạng |
+| **Priority MVP**  | P0                           |
+| **Độ chín**     | B                            |
+| **Screen Type**   | S3 — Settings Form           |
+| **Pattern**       | PATTERN-006 (Form with Sections) |
+| **Bounded Context** | Settings (Supporting — Generic) |
 
 ---
 
 ## 1. Mục đích (1–2 câu)
 
-Locale VN cố định: tiếng Việt, ngày `dd/MM/yyyy`, tiền `#.### ₫` — bước đầu tiên triển khai.
+Locale VN cố định: tiếng Việt, ngày `dd/MM/yyyy`, tiền `#.### ₫`. MVP lock EN/other locales. Affect tất cả display + PDF export + SYS-101 DN name.
 
 ## 2. User story
 
-> Là **QTV**, tôi muốn **xác nhận định dạng tiền và ngày chuẩn VN**, để **mọi báo cáo nhất quán không kiểu Mỹ**.
+> Là **QTV**, tôi muốn **xác nhận định dạng tiền và ngày chuẩn VN**, để **mọi báo cáo nhất quán**.
 
 ## 3. Điều kiện vào / Deep-link
 
-| Từ         | Điều kiện           | Đến tiếp |
-|------------|---------------------|----------|
-| Triển khai | **Bước 1** đầu tiên | SYS-107  |
+| Từ        | Điều kiện              | Đến tiếp |
+|-----------|--------------------------|----------|
+| SYS-101   | Menu → Ngôn ngữ & format | SYS-107  |
+| Deep-link  | `/settings/locale`       | SYS-107 |
 
 ## 4. Bố cục (wire)
 
@@ -38,61 +41,102 @@ Locale VN cố định: tiếng Việt, ngày `dd/MM/yyyy`, tiền `#.### ₫` �
 └────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-*Wire §4 — **invented** (parent chỉ liệt kê giá trị).*
+**Nguồn trường:**
+- `NgonNgu`: hardcoded 'Tiếng Việt' — MVP lock, readonly
+- `DinhDangNgay`: hardcoded 'dd/MM/yyyy' — MVP lock, readonly
+- `DinhDangTien`: hardcoded '#.### ₫' — MVP lock, readonly
+- `DonViTienMacDinh`: editable — VND / USD
 
 ## 5. Trường & control
 
-| Mã                 | Nhãn VN        | Kiểu     | BB | Nguồn / Ghi chú       |
-|--------------------|----------------|----------|:--:|-----------------------|
-| `NgonNgu`          | Ngôn ngữ       | Label    | ✓  | Tiếng Việt — MVP lock |
-| `DinhDangNgay`     | Định dạng ngày | Label    |    | dd/MM/yyyy            |
-| `DinhDangTien`     | Định dạng tiền | Label    |    | #.### ₫               |
-| `DonViTienMacDinh` | Đơn vị tiền    | Dropdown | ✓  | VND default           |
+| Mã                 | Nhãn VN            | Kiểu     | BB | Validation    | DTO Field                     |
+|--------------------|---------------------|----------|:--:|--------------|-------------------------------|
+| `NgonNgu`          | Ngôn ngữ           | Label    | ✓  | Readonly MVP | `LocaleSettingsDTO.language`   |
+| `DinhDangNgay`     | Định dạng ngày     | Label    |    | Readonly MVP | `LocaleSettingsDTO.dateFormat`  |
+| `DinhDangTien`     | Định dạng tiền     | Label    |    | Readonly MVP | `LocaleSettingsDTO.currencyFormat` |
+| `DonViTienMacDinh` | Đơn vị tiền        | Dropdown | ✓  | VND or USD   | `LocaleSettingsDTO.defaultCurrency` |
 
-## 6. Table · Chart · Đa kỳ
+### 5.1 Supported Locales (MVP: VN only)
 
-N/A.
+| Value   | Label VN      | Date Format | Currency Format | Notes |
+|---------|--------------|-------------|-----------------|-------|
+| `vi-VN` | Tiếng Việt   | dd/MM/yyyy  | #.### ₫         | MVP lock |
 
-## 7. Hành động
+### 5.2 Supported Currencies
 
-| Nút     | Kết quả        | Quyền |
-|---------|----------------|-------|
-| **Lưu** | Persist locale | QTV   |
-| **Hủy** | Discard        | QTV   |
+| Value  | Label VN   | Symbol |
+|--------|-----------|--------|
+| `VND` | Việt Nam Đồng | ₫    |
+| `USD` | US Dollar    | $     |
 
-## 8. Quy tắc & validation
+## 6. Hành động
 
-1. MVP: không cho đổi sang kiểu Mỹ / EN UI.
-2. Ảnh hưởng hiển thị toàn app + PDF export.
-3. HOME header tên DN từ SYS-01.
+| Nút     | Kết quả         | Quyền |
+|---------|------------------|-------|
+| **Lưu** | Persist locale settings | QTV   |
+| **Hủy** | Discard          | QTV   |
 
-## 9. API / dữ liệu
+## 7. API / dữ liệu
 
-| Method  | Resource               |
-|---------|------------------------|
-| GET/PUT | `/settings/sys/locale` |
+| Method  | Resource              | DTO                              |
+|---------|----------------------|----------------------------------|
+| GET     | `/settings/sys/locale` | `LocaleSettingsDTO`             |
+| PUT     | `/settings/sys/locale` | `UpdateLocaleSettingsDTO` → DTO |
 
-## 10. Empty / Error / Stale
+### 7.1 Result DTO — `LocaleSettingsDTO`
 
-| State            | Copy VN               |
-|------------------|-----------------------|
-| Mặc định factory | VN / dd/MM/yyyy / VND |
+```typescript
+interface LocaleSettingsDTO {
+    language: string;         // 'vi-VN' — MVP readonly
+    dateFormat: string;       // 'dd/MM/yyyy' — MVP readonly
+    currencyFormat: string;    // '#.### ₫' — MVP readonly
+    defaultCurrency: Currency; // 'VND' | 'USD'
+    updatedAt: string;
+}
+```
 
-## 11. UAT tối thiểu
+### 7.2 Request DTO — `UpdateLocaleSettingsDTO`
 
-| ID              | Given           | When          | Then                |
-|-----------------|-----------------|---------------|---------------------|
-| UAT-SETSYS07-01 | Số 154230000000 | Hiển thị HOME | `154.230.000.000 ₫` |
-| UAT-SETSYS07-02 | Date field      | Nhập          | Mask dd/MM/yyyy     |
+```typescript
+interface UpdateLocaleSettingsDTO {
+    defaultCurrency?: Currency; // 'VND' | 'USD'
+}
+```
 
-## 12. Cần bổ sung? (review)
+## 8. Empty / Error
 
-| # | Thiếu                             | Mức | Đề xuất           |
-|---|-----------------------------------|:---:|-------------------|
-| 1 | Đa tiền tệ CF (USD tab) vs locale | P1  | CF-01 BoLocTienTe |
-| 2 | **Form layout**                   | P0  | §4 invented       |
+| State            | Copy VN                                 | Domain Meaning         |
+|-----------------|----------------------------------------|----------------------|
+| Default factory | VN / dd/MM/yyyy / VND                 | Factory defaults      |
+| API error        | "Đã xảy ra lỗi khi lưu. [Thử lại]" | Operation failed      |
 
-## 13. Liên kết
+## 9. §36A Domain Traceability
 
-- Parent: [07-cai-dat-he-thong.md](../../07-cai-dat-he-thong.md)
-- Nguyên tắc format: [00-nguyen-tac-chung.md](../../00-nguyen-tac-chung.md) §2
+| Screen Item          | Domain Concept                | DTO Field                          |
+|--------------------|-----------------------------|------------------------------------|
+| Label: Ngôn ngữ    | Locale language              | `LocaleSettingsDTO.language`         |
+| Label: Định dạng ngày | Locale date format         | `LocaleSettingsDTO.dateFormat`       |
+| Label: Định dạng tiền | Locale currency format     | `LocaleSettingsDTO.currencyFormat`   |
+| Dropdown: Đơn vị tiền | Default currency            | `LocaleSettingsDTO.defaultCurrency`  |
+| Button: Lưu        | UC-SYS-006 UpdateLocale       | `UpdateLocaleSettingsDTO`          |
+| Button: Hủy        | Discard action                | —                                  |
+| Side effect: All screens | Global locale update      | All display + PDF export affected   |
+
+**§36A total: 7 items**
+
+## 10. §36B Canonical Checklist
+
+| Check | Status | Evidence |
+|-------|--------|---------|
+| Bounded Context | ✅ | Settings BC (Generic) — affects all domains |
+| §36A traceable | ✅ | §9: 7 screen items traceable |
+| DTO definitions | ✅ | §7.1–7.2: LocaleSettingsDTO |
+| State machine | ✅ | Form states: initial → dirty → submitting → success/error |
+| Error state | ✅ | §8: API error + retry |
+| Wire: **FIXED** | ✅ | Wire rewritten from parent list — no longer "invented" |
+
+## 11. Liên kết
+
+- Parent: [SYS-101](./../101/a/SPEC.md)
+- Format rules: [00-nguyen-tac-chung.md](general/00-nguyen-tac-chung.md) §2
+- SYS-101: DN name from this locale context

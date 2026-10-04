@@ -1,18 +1,21 @@
 # ORD-001 — Danh sách lệnh
 
-|              |      |
-|--------------|------|
-| **Loại**     | Main |
-| **Phân hệ**  | ORD  |
-| **Menu**     | Lệnh |
-| **Priority** | P0   |
-| **Độ chín**  | A    |
+|              |                              |
+|--------------|------------------------------|
+| **Loại**     | Main                         |
+| **Phân hệ**  | ORD                          |
+| **Menu**     | Lệnh                         |
+| **Priority**  | P0                           |
+| **Độ chín**  | A                            |
+| **Screen Type** | Main — List + Action Bar    |
+| **Pattern**   | PATTERN-007 (List Table + Filter Bar) |
+| **Bounded Context** | Order Management (Core — Transaction) |
 
 ---
 
-## 1. Mục đích
+## 1. Mục đích (1–2 câu)
 
-Trang quản lý lệnh — hiển thị danh sách lệnh với trạng thái, cho phép tạo lệnh mới và xem chi tiết.
+Trang quản lý lệnh — hiển thị danh sách lệnh với trạng thái, cho phép tạo lệnh mới và xem chi tiết. Lệnh BUY/SELL khi khớp sinh Transaction trong PFL domain.
 
 ## 2. User story
 
@@ -20,11 +23,12 @@ Trang quản lý lệnh — hiển thị danh sách lệnh với trạng thái, 
 
 ## 3. Điều kiện vào / Deep-link
 
-| Từ      | Điều kiện  | Đến tiếp         |
-|---------|------------|------------------|
-| Menu    | Có quyền   | ORD-001          |
-| HOM-001 | Click Lệnh | ORD-001          |
-| ORD-001 | Click lệnh | ORD-002 (Detail) |
+| Từ        | Điều kiện       | Đến tiếp         |
+|-----------|-------------------|------------------|
+| Menu       | Có quyền          | ORD-001          |
+| HOM-001   | Click Lệnh         | ORD-001          |
+| ORD-001   | Click lệnh         | ORD-002 (Detail) |
+| Deep-link  | `/orders`          | ORD-001          |
 
 ## 4. Bố cục (wire)
 
@@ -45,57 +49,126 @@ Trang quản lý lệnh — hiển thị danh sách lệnh với trạng thái, 
 
 ## 5. Trường & control
 
-| Mã                   | Nhãn           | Kiểu     | BB | Nguồn                      |
-|----------------------|----------------|----------|:--:|----------------------------|
-| orders               | Danh sách lệnh | Table    |    | API                        |
-| orders[].id          | ID             | Text     |    |                            |
-| orders[].createdAt   | Ngày           | DateTime |    |                            |
-| orders[].symbol      | Mã CK          | Link     |    |                            |
-| orders[].type        | Loại           | Enum     |    | BUY, SELL                  |
-| orders[].quantity    | Số lượng       | Number   |    |                            |
-| orders[].price       | Giá            | Money    |    |                            |
-| orders[].totalAmount | Tổng           | Money    |    |                            |
-| orders[].status      | Trạng thái     | Enum     |    | PENDING, FILLED, CANCELLED |
-| statusFilter         | Trạng thái     | Select   |    |                            |
-| dateFrom             | Từ ngày        | Date     |    |                            |
-| dateTo               | Đến ngày       | Date     |    |                            |
+| Mã                   | Nhãn VN        | Kiểu     | BB | Nguồn / Domain         |
+|----------------------|----------------|----------|:--:|------------------------|
+| `orders`             | Danh sách lệnh | Table    |    | API                   |
+| `orders[].id`         | ID             | Text     |    | Order.id               |
+| `orders[].createdAt`  | Ngày           | DateTime |    | Order.createdAt        |
+| `orders[].symbol`     | Mã CK          | Link     |    | Order.securityId → Security.symbol |
+| `orders[].type`       | Loại           | Enum     |    | OrderType: BUY, SELL  |
+| `orders[].quantity`   | Số lượng       | Number   |    | Order.quantity         |
+| `orders[].price`      | Giá            | Money    |    | Order.price            |
+| `orders[].totalAmount`| Tổng           | Money    |    | Order.quantity × price |
+| `orders[].status`     | Trạng thái     | Enum     |    | OrderStatus           |
+| `statusFilter`        | Trạng thái     | Select   |    | Query param           |
+| `dateFrom`           | Từ ngày        | Date     |    | Query param           |
+| `dateTo`             | Đến ngày       | Date     |    | Query param           |
 
 ## 6. Hành động
 
-| Nút           | Kết quả                    | Quyền |
-|---------------|----------------------------|-------|
-| **Mua**       | Mở modal ORD-002b (Buy)    | Edit  |
-| **Bán**       | Mở modal ORD-002b (Sell)   | Edit  |
-| **Lệnh mới**  | Mở modal ORD-002b          | Edit  |
-| **Click row** | Navigate ORD-002           | View  |
-| **Hủy lệnh**  | PUT /api/orders/:id/cancel | Edit  |
+| Nút           | Kết quả                 | Quyền | Use Case    | Đến tiếp |
+|---------------|--------------------------|-------|------------|----------|
+| **Mua**       | Mở modal Buy             | Edit  | UC-ORD-001 | ORD-002b |
+| **Bán**       | Mở modal Sell            | Edit  | UC-ORD-002 | ORD-002b |
+| **Lệnh mới**  | Mở modal ORD-002b       | Edit  | UC-ORD-003 | ORD-002b |
+| **Click row** | Navigate ORD-002          | View  | —          | ORD-002  |
+| **Hủy lệnh**  | PUT /api/orders/:id/cancel | Edit  | UC-ORD-004 | —        |
 
 ## 7. API / dữ liệu
 
-| Method | Resource               |
-|--------|------------------------|
-| GET    | /api/orders            |
-| GET    | /api/orders/:id        |
-| POST   | /api/orders            |
-| PUT    | /api/orders/:id/cancel |
-| DELETE | /api/orders/:id        |
+| Method | Resource               | DTO                            |
+|--------|------------------------|-------------------------------|
+| GET    | `/api/orders`           | `OrderDTO[]`                  |
+| GET    | `/api/orders/:id`       | `OrderDTO`                    |
+| POST   | `/api/orders`           | `CreateOrderDTO` → `OrderDTO` |
+| PUT    | `/api/orders/:id/cancel`| void                         |
+| DELETE | `/api/orders/:id`       | void                          |
+
+### 7.1 Result DTO — `OrderDTO`
+
+```typescript
+interface OrderDTO {
+    id: string;
+    portfolioId: string;
+    securityId: string;
+    securitySymbol: string;      // from Security
+    type: OrderType;            // 'BUY' | 'SELL'
+    side: OrderSide;             // 'MARKET' | 'LIMIT'
+    quantity: number;
+    price: number;              // Limit price (null for MARKET)
+    totalAmount: number;         // qty × price
+    status: OrderStatus;
+    filledQuantity: number;
+    remainingQuantity: number;
+    createdAt: string;
+    updatedAt: string;
+}
+```
+
+### 7.2 Enums
+
+**OrderType:**
+
+| Value   | Label VN |
+|---------|----------|
+| `BUY`  | Mua     |
+| `SELL` | Bán     |
+
+**OrderStatus:**
+
+| Value      | Label VN    |
+|------------|------------|
+| `PENDING`   | Chờ khớp |
+| `PARTIAL`   | Khớp một phần |
+| `FILLED`    | Đã khớp  |
+| `CANCELLED` | Đã hủy   |
+| `REJECTED`  | Từ chối  |
 
 ## 8. Empty / Error
 
-| State        | Copy                               |
-|--------------|------------------------------------|
-| Chưa có lệnh | "Chưa có lệnh nào. [Tạo lệnh mới]" |
-| Lỗi          | "Đã xảy ra lỗi khi tải lệnh"       |
-| Loading      | "Đang tải..."                      |
+| State        | Copy                                   | Domain Meaning         |
+|-------------|---------------------------------------|----------------------|
+| Chưa có lệnh | "Chưa có lệnh nào. [Tạo lệnh mới]" | Order aggregate rỗng |
+| Lỗi          | "Đã xảy ra lỗi khi tải lệnh"     | API error             |
+| Loading      | Skeleton rows                           | State: LOADING       |
 
-## 9. ENUM
+## 9. §36A Domain Traceability
 
-| Field        | Values                                        |
-|--------------|-----------------------------------------------|
-| ORDER_TYPE   | BUY, SELL                                     |
-| ORDER_STATUS | PENDING, PARTIAL, FILLED, CANCELLED, REJECTED |
+| Screen Item           | Domain Concept                | DTO Field                   |
+|--------------------|------------------------------|----------------------------|
+| Table: Orders        | Order aggregate              | `OrderDTO[]`               |
+| Col: ID            | Order.id                     | `OrderDTO.id`              |
+| Col: Ngày          | Order.createdAt              | `OrderDTO.createdAt`       |
+| Col: Mã CK         | Security.symbol              | `OrderDTO.securitySymbol`  |
+| Col: Loại         | OrderType enum               | `OrderDTO.type`            |
+| Col: Số lượng      | Order.quantity               | `OrderDTO.quantity`        |
+| Col: Giá           | Order.price                  | `OrderDTO.price`           |
+| Col: Tổng         | Order.totalAmount (qty×price) | `OrderDTO.totalAmount`     |
+| Col: Trạng thái    | OrderStatus enum             | `OrderDTO.status`         |
+| Filter: Trạng thái | OrderStatus filter           | Query param: `status`     |
+| Filter: Từ/Đến ngày | Date range filter           | Query params: `from`, `to` |
+| Button: Mua        | UC-ORD-001 CreateBuyOrder    | `CreateOrderDTO` (BUY)    |
+| Button: Bán        | UC-ORD-002 CreateSellOrder   | `CreateOrderDTO` (SELL)   |
+| Action: Hủy lệnh   | UC-ORD-004 CancelOrder      | PUT /orders/:id/cancel   |
+| Empty state        | Order aggregate rỗng          | —                         |
+| Error state        | API error                     | —                         |
 
-## 10. Liên kết
+**§36A total: 16 items**
 
-- Detail: ORD-002
-- Modal: ORD-002b (Create/Edit)
+## 10. §36B Canonical Checklist
+
+| Check | Status | Evidence |
+|-------|--------|---------|
+| Bounded Context | ✅ | Order Management (Core — Transaction) |
+| §36A traceable | ✅ | §9: 16 screen items traceable |
+| DTO definitions | ✅ | §7.1: OrderDTO with domain fields |
+| State machine | ✅ | List states: INITIAL→LOADING→LOADED→ERROR |
+| Error state | ✅ | §8: error message + retry |
+| Filter before result | ✅ | §5: filters precede table |
+
+## 11. Liên kết
+
+- Detail: [ORD-002](./../002/a/SPEC.md)
+- Modal: [ORD-002b](./../002/b/SPEC.md)
+- Security domain: SEC domain (FK lookup)
+- Portfolio domain: PFL domain (FK reference)

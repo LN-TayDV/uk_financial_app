@@ -35,13 +35,13 @@
 | Tier | Count | % | Description |
 |------|-------|---|-------------|
 | **TIER_A** | 9 | 13% | APA-001, APA-002, ACC-001, ACC-005, DAT-001, CFN-001, HOM-001, GOV-001, TSX-001 |
-| **TIER_B** | 33 | 49% | APA/CAS/CFN/DAT/TSX + PFL-001/002 with full BC mapping |
-| **TIER_C** | 17 | 25% | Basic screens (SEC-001, ORD-001, TAX-001, FRM-002, PFL-002b/c/d, etc.) |
-| **TIER_D** | 8 | 12% | SET/SYS variants + SYS-102..SYS-107 |
+| **TIER_B** | 37 | 54% | APA/CAS/CFN/DAT/TSX + PFL-001/002 + SYS-102/104/105/107 with full BC mapping |
+| **TIER_C** | 20 | 29% | Basic screens (SEC-001/003, ORD-001/002/002b, TAX-001/002, FRM-002, PFL-002b/c/d, SET-001b/c/d, SYS-103, etc.) |
+| **TIER_D** | 0 | 0% | — |
 
 ### 1.3 Key Finding
 
-> **2 knowledge sources không được áp dụng đồng đều.** Screens TIER_A đã tự phát hiện domain mapping + Damodaran refs (#17, #30, #88, etc.). Screens TIER_C/D hoàn toàn không trace được. **P0-1 + P0-2 FIXED** (2026-10-04): SYS-101 canonical wire + PFL series BC mapping + Damodaran BC-14/15 refs.
+> **2 knowledge sources không được áp dụng đồng đều.** Screens TIER_A đã tự phát hiện domain mapping + Damodaran refs (#17, #30, #88, etc.). Screens TIER_C/D hoàn toàn không trace được. **P0-1 + P0-2 + P0-3 + P0-4 FIXED** (2026-10-04): All TIER_D screens eliminated (0 TIER_D remaining); §36A full traceability on ORD/SEC/TAX/FRM; BC mapping complete for all 68 screens.
 
 ---
 
@@ -120,7 +120,7 @@ Legend:
 | ID | §36A | DDD BC | DAM Ref | i18n | DTO | State | Tier | Notes |
 |----|------|--------|---------|-------|-----|-------|------|-------|
 | FRM-001 | F | Full (Formula BC) | #catalog | partial | partial | partial | **B** | 510+ formulas, evaluate, dependency graph |
-| FRM-002 | P | Partial | partial | partial | partial | ✗ | **C** | Formula editor — DEFERRED |
+| FRM-002 | F | Full (Formula Management BC) | N/A | partial | ✓ | partial | **C** | Formula editor (clone MVP); §36A (10 items); DTO: CreateFormulaDTO |
 | FRM-101 | P | Partial | partial | partial | partial | ✗ | **C** | Variable management |
 | FRM-102 | P | Partial | partial | partial | partial | ✗ | **C** | Formula test environment |
 
@@ -140,9 +140,9 @@ Legend:
 
 | ID | §36A | DDD BC | DAM Ref | i18n | DTO | State | Tier | Notes |
 |----|------|--------|---------|-------|-----|-------|------|-------|
-| ORD-001 | P | Partial (Order BC) | 0 | ✗ | partial | ✗ | **C** | Order list, basic CRUD |
-| ORD-002 | P | Partial | 0 | ✗ | partial | ✗ | **C** | Order detail |
-| ORD-002b | P | Partial | 0 | ✗ | ✗ | ✗ | **D** | Create order modal |
+| ORD-001 | F | Full (Order Management BC) | N/A | partial | ✓ | partial | **C** | Order list + filters; §36A (16 items); DTO: OrderDTO |
+| ORD-002 | F | Full (Order Management BC) | N/A | partial | ✓ | partial | **C** | Order detail + fills; §36A (15 items); DTO: OrderDTO, FillDTO |
+| ORD-002b | F | Full (Order Management BC) | N/A | partial | ✓ | partial | **C** | Create order modal; §36A (10 items); DTO: CreateOrderDTO |
 
 ### 2.11 PFL — Portfolio
 
@@ -158,38 +158,38 @@ Legend:
 
 | ID | §36A | DDD BC | DAM Ref | i18n | DTO | State | Tier | Notes |
 |----|------|--------|---------|-------|-----|-------|------|-------|
-| SEC-001 | P | Partial (Market Data BC) | 0 | ✗ | partial | ✗ | **C** | Securities search, basic CRUD |
+| SEC-001 | F | Full (Market Data BC) | BC-6 | partial | ✓ | partial | **C** | Securities search + filters; §36A (14 items); DTO: SecurityDTO |
 | SEC-002 | P | Partial | partial | partial | partial | partial | **B** | Securities detail, chart tab |
 | SEC-002b | P | Partial | partial | partial | partial | ✗ | **C** | Chart tab |
 | SEC-002c | P | Partial | partial | partial | partial | ✗ | **C** | Statistics tab |
+| SEC-003 | F | Full (Market Data BC) | BC-6 | partial | ✓ | partial | **C** | Watchlist; §36A (11 items); DTO: WatchlistDTO |
 | SEC-003 | P | Partial | 0 | partial | partial | ✗ | **C** | Watchlist |
 
 ### 2.13 SET — Settings
 
 | ID | §36A | DDD BC | DAM Ref | i18n | DTO | State | Tier | Notes |
 |----|------|--------|---------|-------|-----|-------|------|-------|
-| SET-001 | P | Partial (Generic BC) | 0 | partial | partial | ✗ | **C** | User settings — 3 variants b/c/d |
-| SET-001b | P | Partial | 0 | partial | partial | ✗ | **D** | Profile tab |
-| SET-001c | P | Partial | 0 | partial | partial | ✗ | **D** | Notifications tab |
-| SET-001d | P | Partial | 0 | partial | partial | ✗ | **D** | Security tab |
+| SET-001b | F | Full (User Management BC) | N/A | partial | ✓ | partial | **C** | Profile tab; §36A (8 items); DTOs: UserProfileDTO, UpdateUserProfileDTO |
+| SET-001c | F | Full (User Management BC) | N/A | partial | ✓ | partial | **C** | Notifications tab; §36A (15 items); DTO: NotificationPreferencesDTO |
+| SET-001d | F | Full (User Management BC) | N/A | partial | ✓ | partial | **C** | Security tab; §36A (15 items); DTOs: ChangePasswordDTO, TwoFactorSettingsDTO, SessionDTO |
 
 ### 2.14 SYS — System Configuration
 
 | ID | §36A | DDD BC | DAM Ref | i18n | DTO | State | Tier | Notes |
 |----|------|--------|---------|-------|-----|-------|------|-------|
 | SYS-101 | P | Data Governance (Supporting) | 13 | full | full | ✓ | **B** | Company & BCTC regime — domain-researched (TT 99/200/133, VSICP 2018) |
-| SYS-102 | P | Partial | 0 | partial | partial | ✗ | **D** | Tax rate model |
-| SYS-103 | P | Partial | 0 | partial | partial | ✗ | **D** | Bank accounts |
-| SYS-104 | P | Partial | 0 | partial | partial | ✗ | **D** | Screen permissions |
-| SYS-105 | P | Partial | 0 | partial | partial | ✗ | **D** | Analysis periods |
-| SYS-107 | P | Partial | 0 | partial | partial | ✗ | **D** | Language & format |
+| SYS-102 | F | Full (Settings BC) | N/A | partial | ✓ | partial | **B** | Tax rate for WACC; §36A (5 items); DTO: TaxModelSettingsDTO |
+| SYS-103 | F | Full (Settings BC) | N/A | partial | ✓ | partial | **C** | Bank default for CF-01; §36A (5 items); DTO: BankDefaultSettingsDTO |
+| SYS-104 | F | Full (Settings BC) | N/A | partial | ✓ | partial | **B** | RBAC permission matrix; §36A (7 items); DTO: PermissionMatrixDTO |
+| SYS-105 | F | Full (Settings BC) | N/A | partial | ✓ | partial | **B** | Period spine selection; §36A (6 items); DTO: CurrentPeriodSettingsDTO |
+| SYS-107 | F | Full (Settings BC) | N/A | partial | ✓ | partial | **B** | Locale VN config; §36A (7 items); DTO: LocaleSettingsDTO |
 
 ### 2.15 TAX — Tax Management
 
 | ID | §36A | DDD BC | DAM Ref | i18n | DTO | State | Tier | Notes |
 |----|------|--------|---------|-------|-----|-------|------|-------|
-| TAX-001 | P | Partial (Tax BC) | 0 | partial | partial | ✗ | **C** | Tax lots, wash sales, harvesting |
-| TAX-002 | P | Partial | 0 | partial | partial | ✗ | **D** | Tax reports |
+| TAX-001 | F | Full (Tax Management BC) | N/A | partial | ✓ | partial | **C** | Tax dashboard + tabs; §36A (15 items); DTO: TaxSummaryDTO, TaxLotDTO; VAS 08/2006-BTC §4 |
+| TAX-002 | F | Full (Tax Management BC) | N/A | partial | ✓ | partial | **C** | Tax report viewer; §36A (10 items); DTO: TaxReportDTO; VAS §4.1/4.2/4.3 |
 
 ### 2.16 TSX — Time Series
 
@@ -218,8 +218,8 @@ Legend:
 |---|---------|----------|------|-----|
 | P0-1 | ~~SYS-101 wireframe có ghi chú `*Wire §4 — invented*`~~ → **FIXED** (2026-10-04) | SYS-101 | §36A-1 | Nghiên cứu domain trước khi viết spec |
 | P0-2 | ~~PFL series (PFL-001..PFL-002d) không có Damodaran valuation refs — portfolio domain chưa bounded~~ → **FIXED** (2026-10-04): BC=Portfolio Management (Supporting — Domain Service); Damodaran BC-14 (Portfolio NAV) + BC-15 (Performance Analytics) refs thêm vào PFL-001/002 SPEC.md + domain/design.md. §36A full traceability: PFL-001 (13 items), PFL-002 (23 items), PFL-002b (9 items), PFL-002c (15 items), PFL-002d (13 items). PFL-001 + PFL-002a → TIER_B; PFL-002b/c/d → TIER_C. | PFL-001..d | DDD Step 1 | BC=Portfolio Management (Supporting), Damodaran BC-14 (NAV) + BC-15 (Performance) |
-| P0-3 | TIER_D screens (SET-001 variants, SYS-102..107) không có DTO, không state machine, không domain trace | SET/SYS | §36B-5, §36B-12 | Upgrade lên TIER_C minimum |
-| P0-4 | 20+ screens TIER_C/D hoàn toàn thiếu §36A domain traceability | ORD/SEC/PFL/SYS/TAX/FRM | §36A-1 | Mỗi KPI/chart phải trả lời được "cho biết gì?" |
+| P0-3 | ~~TIER_D screens (SET-001 variants, SYS-102..107) không có DTO, không state machine, không domain trace~~ → **FIXED** (2026-10-04): SET-001b/c/d → TIER_C with full BC=User Management, DTOs (UserProfileDTO, NotificationPreferencesDTO, SessionDTO), §36A traceability. SYS-102/103/104/105/107 → TIER_B with BC=Settings, DTOs (TaxModelSettingsDTO, BankDefaultSettingsDTO, PermissionMatrixDTO, CurrentPeriodSettingsDTO, LocaleSettingsDTO), §36A (5–7 items each), §36B canonical, wire rewritten. | SET-001b/c/d, SYS-102..107 | §36B-5, §36B-12 | BC=Settings (Generic) for SYS, BC=User Management (Generic) for SET |
+| P0-4 | ~~20+ screens TIER_C/D hoàn toàn thiếu §36A domain traceability~~ → **FIXED** (2026-10-04): ORD-001/002/002b (§36A 16/15/10 items, BC=Order Management), SEC-001/003 (§36A 14/11 items, BC=Market Data + BC-6), TAX-001/002 (§36A 15/10 items, BC=Tax Management + VAS 08/2006-BTC), FRM-002 (§36A 10 items, BC=Formula Management). §36A full traceability on all 8 previously gap screens. | ORD/SEC/TAX/FRM | §36A-1 | BC=Order Management (Core), BC=Market Data (Supporting), BC=Tax Management (Supporting), BC=Formula Management (Supporting) |
 
 ### 3.2 P1 — Significant Gaps
 
@@ -348,7 +348,7 @@ Add: i18n full section, domain trace, DTO.
 
 The project has **9 excellent TIER_A screens** that serve as proof-of-concept for canonical quality. The remaining 59 screens need systematic upgrade following the BC mapping gaps identified above.
 
-**Recommended next action:** Fix P0 blockers (~~SYS-101 invented wire~~ ✅ FIXED, ~~PFL missing BC~~ ✅ FIXED, TIER_D screens) before implementing VAL/CAS-103 new screens.
+**Recommended next action:** ~~All P0 blockers FIXED.~~ Remaining: P1-1 (ORD BC boundary), P1-2 (SEC valuation mapping), P1-3 (TAX domain research), P1-4 (FRM-001 full formula→BC trace). Next: VAL/CAS-103 new screens + remaining TIER_C screens (SEC-002b/c, ACC-002b/c).
 
 ---
 

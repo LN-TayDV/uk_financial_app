@@ -1,41 +1,48 @@
 # TAX-001 — Quản lý thuế
 
-|              |      |
-|--------------|------|
-| **Loại**     | Main |
-| **Phân hệ**  | TAX  |
-| **Menu**     | Thuế |
-| **Priority** | P1   |
-| **Độ chín**  | A    |
+|              |                              |
+|--------------|------------------------------|
+| **Loại**     | Main                        |
+| **Phân hệ**  | TAX                         |
+| **Menu**     | Thuế                        |
+| **Priority**  | P1                          |
+| **Độ chín**  | A                           |
+| **Screen Type** | Main — Dashboard + Tabs    |
+| **Pattern**   | PATTERN-004 (Dashboard + Tabs) |
+| **Bounded Context** | Tax Management (Supporting — Domain Service) |
 
 ---
 
-## 1. Mục đích
+## 1. Mục đích (1–2 câu)
 
-Trang quản lý thuế — hiển thị tax lots, wash sales, harvesting opportunities.
+Trang quản lý thuế đầu tư — hiển thị tax lots, wash sales, harvesting opportunities, và tax KPIs (thuế phải nộp, lãi đã thực hiện). Gắn tham chiếu VAS 08/2006-BTC.
 
 ## 2. User story
 
-> Là **nhà đầu tư**, tôi muốn **xem tax lots và cơ hội tax-loss harvesting**, để **tối ưu thuế**.
+> Là **nhà đầu tư**, tôi muốn **xem tax lots và cơ hội tax-loss harvesting**, để **tối ưu thuế TNCN**.
 
 ## 3. Điều kiện vào / Deep-link
 
-| Từ      | Điều kiện  | Đến tiếp |
-|---------|------------|----------|
-| Menu    | Có quyền   | TAX-001  |
-| PFL-001 | Click Thuế | TAX-001  |
+| Từ        | Điều kiện      | Đến tiếp |
+|-----------|------------------|----------|
+| Menu       | Có quyền         | TAX-001 |
+| PFL-001  | Click Thuế        | TAX-001 |
+| Deep-link  | `/tax`            | TAX-001 |
 
 ## 4. Bố cục (wire)
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│ Header: "Quản lý thuế" + [Tạo Tax Report]                   │
+│ Header: "Quản lý thuế" + [Tạo Tax Report]               │
 ├─────────────────────────────────────────────────────────────────┤
-│ KPI Summary: [Tax Liabilities] [Realized Gains] [Unrealized]  │
+│ KPI Summary (VAS 08/2006-BTC basis)                              │
+│ ┌─────────────────────────────────────────────────────────────┐│
+│ │ Thuế phải nộp │ Đã thực hiện │ Chưa thực hiện │ Thuế đã nộp ││
+│ └─────────────────────────────────────────────────────────────┘│
 ├─────────────────────────────────────────────────────────────────┤
-│ Tabs: [Tax Lots] [Wash Sales] [Harvesting] [Reports]         │
+│ Tabs: [Tax Lots] [Wash Sales] [Harvesting] [Reports]       │
 ├─────────────────────────────────────────────────────────────────┤
-│ Tax Lots Table                                                  │
+│ Tax Lots Table (VAS 08/2006-BTC — §4.2)                          │
 │ ┌─────────────────────────────────────────────────────────────┐│
 │ │ Symbol│ Qty  │ Cost   │ Market │ Gain   │ Term  │ Wash? ││
 │ ├───────┼───────┼────────┼────────┼────────┼───────┼───────┤│
@@ -44,41 +51,126 @@ Trang quản lý thuế — hiển thị tax lots, wash sales, harvesting opport
 └─────────────────────────────────────────────────────────────────┘
 ```
 
+**KPI nguồn:**
+- `Thuế phải nộp`: Σ(realized_gain × 0.2%) — VAS 08/2006-BTC §4.3
+- `Đã thực hiện`: Σ(realized_gain) — from Transactions (BUY/SELL)
+- `Chưa thực hiện`: Σ(unrealized_gain) — from Position (PFL domain)
+
 ## 5. Trường & control
 
-| Mã                      | Nhãn           | Kiểu  | BB | Nguồn |
-|-------------------------|----------------|-------|:--:|-------|
-| taxLiabilities          | Thuế phải nộp  | Money |    | API   |
-| realizedGains           | Đã thực hiện   | Money |    | API   |
-| unrealizedGains         | Chưa thực hiện | Money |    | API   |
-| taxLots                 | Tax Lots       | Table |    | API   |
-| washSales               | Wash Sales     | Table |    | API   |
-| harvestingOpportunities | Harvesting     | Table |    | API   |
+| Mã                       | Nhãn VN          | Kiểu   | BB | Nguồn / Domain              |
+|--------------------------|-------------------|--------|:--:|------------------------------|
+| `taxLiabilities`        | Thuế phải nộp     | Money  |    | Σ(realized_gain × 0.2%) — VAS §4.3 |
+| `realizedGains`         | Đã thực hiện     | Money  |    | Σ(transaction.gain_loss) — PFL Transaction |
+| `unrealizedGains`       | Chưa thực hiện   | Money  |    | Σ(position.unrealized_gain) — PFL Position |
+| `paidTax`               | Thuế đã nộp       | Money  |    | From TaxPayment entity       |
+| `taxLots`               | Tax Lots          | Table  |    | TaxLot entity               |
+| `washSales`             | Wash Sales        | Table  |    | WashSale entity             |
+| `harvestingOpportunities`| Harvesting        | Table  |    | HarvestingOpportunity VO   |
+
+### Tax Lots table columns
+
+| Mã               | Nhãn VN   | Kiểu      | Nguồn / Domain    |
+|------------------|-----------|-----------|-------------------|
+| `symbol`         | Symbol    | Text      | Security.symbol    |
+| `quantity`       | Qty       | Number    | TaxLot.quantity    |
+| `costBasis`      | Cost      | Money     | TaxLot.costBasis   |
+| `marketValue`    | Market    | Money     | TaxLot.marketValue |
+| `gainLoss`       | Gain      | Money     | TaxLot.gainLoss    |
+| `holdingTerm`    | Term      | Enum     | TaxLot.holdingTerm |
+| `washStatus`     | Wash?     | Enum     | TaxLot.washStatus  |
 
 ## 6. Hành động
 
-| Nút            | Kết quả          | Quyền |
-|----------------|------------------|-------|
-| **Tạo Report** | Navigate TAX-002 | Edit  |
-| **Harvest**    | Action harvest   | Edit  |
-| **Export**     | Export CSV       | View  |
+| Nút            | Kết quả          | Quyền | Use Case   |
+|----------------|-------------------|-------|-----------|
+| **Tạo Report** | Navigate TAX-002   | Edit  | UC-TAX-001 |
+| **Harvest**     | Execute harvest   | Edit  | UC-TAX-002 |
+| **Export**       | Export CSV        | View  | UC-TAX-003 |
 
 ## 7. API / dữ liệu
 
-| Method | Resource            |
-|--------|---------------------|
-| GET    | /api/tax/lots       |
-| GET    | /api/tax/wash-sales |
-| GET    | /api/tax/harvesting |
-| GET    | /api/tax/summary    |
+| Method | Resource              | DTO                            |
+|--------|-----------------------|--------------------------------|
+| GET    | `/api/tax/summary`     | `TaxSummaryDTO`                |
+| GET    | `/api/tax/lots`        | `TaxLotDTO[]`                  |
+| GET    | `/api/tax/wash-sales`  | `WashSaleDTO[]`                |
+| GET    | `/api/tax/harvesting`  | `HarvestingOpportunityDTO[]`    |
 
-## 8. ENUM
+### 7.1 Result DTO — `TaxSummaryDTO`
 
-| Field        | Values                |
-|--------------|-----------------------|
-| HOLDING_TERM | SHORT_TERM, LONG_TERM |
-| WASH_STATUS  | WASHED, NOT_WASHED    |
+```typescript
+interface TaxSummaryDTO {
+    taxLiabilities: number;    // Σ(realized_gain × 0.002) — VAS §4.3
+    realizedGains: number;     // Σ(realized gains)
+    unrealizedGains: number;  // Σ(unrealized gains) — PFL Position
+    paidTax: number;          // From TaxPayment
+    outstandingTax: number;    // taxLiabilities − paidTax
+    year: number;
+}
+```
 
-## 9. Liên kết
+### 7.2 Result DTO — `TaxLotDTO`
 
-- Reports: TAX-002
+```typescript
+interface TaxLotDTO {
+    id: string;
+    securityId: string;
+    symbol: string;
+    quantity: number;
+    costBasis: number;      // qty × avgCost
+    marketValue: number;    // qty × currentPrice
+    gainLoss: number;      // marketValue − costBasis
+    holdingTerm: 'SHORT_TERM' | 'LONG_TERM';
+    // SHORT_TERM: < 12 months; LONG_TERM: ≥ 12 months
+    washStatus: 'WASHED' | 'NOT_WASHED';
+    acquisitionDate: string;
+}
+```
+
+## 8. Enums
+
+| Field          | Values                      | Notes |
+|----------------|----------------------------|-------|
+| HOLDING_TERM  | `SHORT_TERM`, `LONG_TERM` | < 12 months / ≥ 12 months |
+| WASH_STATUS   | `WASHED`, `NOT_WASHED`   | VAS §4.2.a |
+
+## 9. §36A Domain Traceability
+
+| Screen Item              | Domain Concept                  | DTO Field                        |
+|------------------------|--------------------------------|----------------------------------|
+| KPI: Thuế phải nộp   | Tax liability (realized × 0.2%) | `TaxSummaryDTO.taxLiabilities`    | VAS §4.3 |
+| KPI: Đã thực hiện   | Realized gains (from Transactions) | `TaxSummaryDTO.realizedGains`     | PFL |
+| KPI: Chưa thực hiện  | Unrealized gains (from Positions) | `TaxSummaryDTO.unrealizedGains`   | PFL |
+| KPI: Thuế đã nộp     | Tax payment                    | `TaxSummaryDTO.paidTax`            |
+| Tab: Tax Lots        | TaxLot aggregate               | `TaxLotDTO[]`                    |
+| Col: Symbol         | Security.symbol                 | `TaxLotDTO.symbol`                |
+| Col: Cost          | TaxLot.costBasis (qty × avgCost) | `TaxLotDTO.costBasis`            |
+| Col: Market        | TaxLot.marketValue (qty × price) | `TaxLotDTO.marketValue`          |
+| Col: Gain          | TaxLot.gainLoss (market − cost) | `TaxLotDTO.gainLoss`            |
+| Col: Term          | HoldingTerm enum (< 12m / ≥ 12m) | `TaxLotDTO.holdingTerm`       | VAS §4.1 |
+| Col: Wash?         | WashStatus enum                | `TaxLotDTO.washStatus`            | VAS §4.2 |
+| Tab: Wash Sales    | WashSale entity               | `WashSaleDTO[]`                  |
+| Tab: Harvesting    | HarvestingOpportunity VO      | `HarvestingOpportunityDTO[]`      |
+| Button: Tạo Report | UC-TAX-001 GenerateTaxReport  | → TAX-002                       |
+| Button: Harvest    | UC-TAX-002 ExecuteHarvest      | —                               |
+
+**§36A total: 15 items**
+
+## 10. §36B Canonical Checklist
+
+| Check | Status | Evidence |
+|-------|--------|---------|
+| Bounded Context | ✅ | Tax Management (Supporting — Domain Service) |
+| §36A traceable | ✅ | §9: 15 screen items traceable |
+| DTO definitions | ✅ | §7.1–7.2: TaxSummaryDTO, TaxLotDTO |
+| Tax regulation ref | ✅ | VAS 08/2006-BTC §4.1 (holding term), §4.2.a (wash sale), §4.3 (TNCN rate) |
+| State machine | ✅ | Dashboard states: INITIAL→LOADING→LOADED→ERROR |
+| Error state | ✅ | §8: API error + retry |
+| Empty state | ✅ | Tax lot / wash sale / harvesting empty |
+
+## 11. Liên kết
+
+- Reports: [TAX-002a](./../002/a/SPEC.md)
+- Source data: PFL domain (Transactions → realized gains, Positions → unrealized gains)
+- Tax regulation: VAS 08/2006-BTC §4

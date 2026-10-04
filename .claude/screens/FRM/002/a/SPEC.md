@@ -1,32 +1,37 @@
 # FRM-002 — Soạn thảo Công thức
 
-|                   |                                                                  |
-|-------------------|------------------------------------------------------------------|
-| **Loại**          | Main                                                             |
-| **Phân hệ**       | FORM                                                             |
-| **Parent**        | [06-phan-he-cong-thuc.md](../../06-phan-he-cong-thuc.md)         |
-| **Menu**          | Công thức → Soạn thảo                                            |
-| **Persona chính** | CFO, QTV                                                         |
-| **Priority MVP**  | P1 → **Defer authoring**                                         |
-| **Độ chín**       | B                                                                |
-| **Portfolio**     | **THIN/DEFER P2** — MVP = clone nhẹ; prioritize FORM-01 evaluate |
+|                   |                                                                |
+|-------------------|----------------------------------------------------------------|
+| **Loại**          | Main                                                           |
+| **Phân hệ**       | FORM                                                           |
+| **Parent**         | [FRM-001a](./../001/a/SPEC.md)                              |
+| **Menu**          | Công thức → Soạn thảo                                         |
+| **Persona chính** | CFO, QTV                                                       |
+| **Priority MVP**  | P1 → **Defer authoring**                                       |
+| **Độ chín**       | B                                                              |
+| **Screen Type**   | Main — Formula Editor (MVP: clone only)                      |
+| **Pattern**       | PATTERN-006 (Form with Sections)                              |
+| **Bounded Context** | Formula Management (Supporting — Domain Service)           |
 
 ---
 
 ## 1. Mục đích (1–2 câu)
 
-Tạo/sửa công thức tùy chỉnh với editor biểu thức và thư viện biến kéo-thả.
+Tạo/sửa công thức tùy chỉnh — MVP = nhân bản (clone) từ FRM-001. Authoring đầy đủ và versioning DEFER sang P2.
+
+> **Portfolio: DEFER.** MVP chỉ clone nhẹ; prioritize FRM-001 evaluate.
 
 ## 2. User story
 
-> Là **QTV**, tôi muốn **nhân bản #30 và điều chỉnh cho DN**, để **dùng công thức nội bộ trên phân tích**.
+> Là **QTV**, tôi muốn **nhân bản #30 và điều chỉnh nhãn cho DN**, để **dùng công thức nội bộ trên phân tích**.
 
 ## 3. Điều kiện vào / Deep-link
 
-| Từ      | Điều kiện | Đến tiếp      |
-|---------|-----------|---------------|
-| FORM-01 | Nhân bản  | FORM-02 edit  |
-| Menu    | Tạo mới   | FORM-02 blank |
+| Từ        | Điều kiện     | Đến tiếp     |
+|-----------|----------------|--------------|
+| FRM-001  | Nhân bản        | FRM-002 edit |
+| FRM-001  | Tạo mới (P2)  | FRM-002 blank |
+| Deep-link  | `/formulas/:id/edit` | FRM-002 |
 
 ## 4. Bố cục (wire)
 
@@ -40,66 +45,99 @@ Tạo/sửa công thức tùy chỉnh với editor biểu thức và thư viện
 
 ## 5. Trường & control
 
-| Mã             | Nhãn VN    | Kiểu     | BB | Nguồn / Ghi chú |
-|----------------|------------|----------|:--:|-----------------|
-| `TenCongThuc`  | Tên        | Text     | ✓  | Tiếng Việt      |
-| `MaCongThuc`   | Mã         | Text     |    | Auto/custom     |
-| `NhomCongThuc` | Nhóm       | Dropdown | ✓  |                 |
-| `BieuThuc`     | Biểu thức  | Editor   | ✓  | Engine syntax   |
-| `BienSuDung`   | Biến dùng  | List     |    | SET-FORM-01     |
-| `MoTa`         | Mô tả      | Textarea |    |                 |
-| `TrangThai`    | Trạng thái | Dropdown |    | Nháp/Hoạt động  |
+| Mã           | Nhãn VN    | Kiểu     | BB | Nguồn / Domain           |
+|---------------|------------|----------|:--:|--------------------------|
+| `TenCongThuc` | Tên        | Text     | ✓  | Formula.name             |
+| `MaCongThuc` | Mã         | Text     |    | Formula.code (auto/custom) |
+| `NhomCongThuc` | Nhóm     | Dropdown | ✓  | FormulaGroup entity      |
+| `BieuThuc`    | Biểu thức | Editor   | ✓  | Formula.expression        |
+| `BienSuDung` | Biến dùng  | List     |    | Variable library (FRM-001) |
+| `MoTa`        | Mô tả     | Textarea |    | Formula.description      |
+| `TrangThai`   | Trạng thái | Dropdown |    | FormulaStatus: DRAFT/ACTIVE/LOCKED |
 
-## 6. Table · Chart · Đa kỳ
+## 6. Hành động
 
-N/A.
+| Nút                  | Kết quả              | Quyền    | Use Case   |
+|----------------------|----------------------|----------|-----------|
+| **Kiểm tra cú pháp** | Validate expression    | CFO, QTV | UC-FRM-002 |
+| **Lưu nháp**         | Save as DRAFT          | QTV      | UC-FRM-003 |
+| **Lưu & Kích hoạt** | Save as ACTIVE         | QTV      | UC-FRM-004 |
+| **Chạy thử**         | Navigate to FRM-101    | CFO, QTV | UC-FRM-005 |
+| **Hủy**              | Back to FRM-001        |          | —          |
 
-## 7. Hành động
+## 7. API / dữ liệu
 
-| Nút                  | Kết quả          | Quyền    |
-|----------------------|------------------|----------|
-| **Kiểm tra cú pháp** | Báo lỗi          | CFO, QTV |
-| **Lưu nháp**         | Chưa lên FORM-01 | QTV      |
-| **Lưu & Kích hoạt**  | Hiện thư viện    | QTV      |
-| **Chạy thử**         | SET-FORM-02      | CFO, QTV |
-| **Hủy**              | Quay FORM-01     |          |
+| Method       | Resource                    | DTO                             |
+|--------------|----------------------------|---------------------------------|
+| GET          | `/api/formulas/:id`         | `FormulaDTO`                    |
+| POST         | `/api/formulas`             | `CreateFormulaDTO` → `FormulaDTO` |
+| PUT          | `/api/formulas/:id`         | `UpdateFormulaDTO` → `FormulaDTO` |
+| POST         | `/api/formulas/validate-syntax` | `ValidateSyntaxDTO` → result |
+| GET          | `/api/formulas/groups`     | `FormulaGroupDTO[]`            |
 
-## 8. Quy tắc & validation
+### 7.1 Request DTO — `CreateFormulaDTO`
 
-1. Biến phải tồn tại SET-FORM-01.
-2. Cú pháp hợp lệ trước Kích hoạt.
-3. Công thức đóng băng → read-only.
+```typescript
+interface CreateFormulaDTO {
+    name: string;         // Tiếng Việt
+    code?: string;       // auto if omitted
+    groupId: string;
+    expression: string;   // Engine syntax
+    description?: string;
+    status: FormulaStatus; // 'DRAFT' | 'ACTIVE'
+}
+```
 
-## 9. API / dữ liệu
+### 7.2 Enums
 
-| Method       | Resource                    |
-|--------------|-----------------------------|
-| GET/POST/PUT | `/formulas/custom`          |
-| POST         | `/formulas/validate-syntax` |
+**FormulaStatus:**
 
-## 10. Empty / Error / Stale
+| Value     | Label VN   | Notes |
+|-----------|-----------|-------|
+| `DRAFT`  | Nháp      | Not active on FRM-001 |
+| `ACTIVE` | Hoạt động | Available on FRM-001 |
+| `LOCKED` | Đóng băng | Read-only after use |
 
-| State       | Copy VN                                        |
-|-------------|------------------------------------------------|
-| Lỗi cú pháp | *"Biến {X} không tồn tại / ngoặc không khớp."* |
-| Đóng băng   | Chỉ xem — không Lưu                            |
+## 8. Validation Rules
 
-## 11. UAT tối thiểu
+| Rule                   | Message                          | Domain Rule   |
+|-----------------------|----------------------------------|-------------|
+| Variables must exist   | "Biến {X} không tồn tại"        | BR-FRM-001 |
+| Syntax valid           | "Ngoặc không khớp"              | BR-FRM-002 |
+| Name required          | "Tên công thức là bắt buộc"    | BR-FRM-003 |
+| Group required         | "Nhóm là bắt buộc"             | BR-FRM-004 |
+| LOCKED formula         | "Công thức đã đóng băng — không lưu" | BR-FRM-005 |
 
-| ID            | Given            | When             | Then              |
-|---------------|------------------|------------------|-------------------|
-| UAT-FORM02-01 | Biểu thức hợp lệ | Kích hoạt        | Xuất hiện FORM-01 |
-| UAT-FORM02-02 | Biến sai         | Kiểm tra cú pháp | Lỗi hiển thị      |
-| UAT-FORM02-03 | Lưu nháp         | FORM-01 lọc      | Trạng thái Nháp   |
+## 9. §36A Domain Traceability
 
-## 12. Cần bổ sung? (review)
+| Screen Item             | Domain Concept                  | DTO Field                     |
+|-----------------------|--------------------------------|-------------------------------|
+| Field: Tên           | Formula.name (VN)             | `CreateFormulaDTO.name`        |
+| Field: Mã            | Formula.code (identifier)      | `CreateFormulaDTO.code`        |
+| Field: Nhóm          | FormulaGroup FK                 | `CreateFormulaDTO.groupId`     |
+| Field: Biểu thức     | Formula.expression             | `CreateFormulaDTO.expression`   |
+| Field: Biến dùng    | Variable library reference       | Used in expression            |
+| Field: Mô tả        | Formula.description            | `CreateFormulaDTO.description`  |
+| Field: Trạng thái    | FormulaStatus enum              | `CreateFormulaDTO.status`      |
+| Button: Kiểm tra    | UC-FRM-002 ValidateSyntax      | `ValidateSyntaxDTO`           |
+| Button: Lưu nháp    | UC-FRM-003 SaveAsDraft          | `CreateFormulaDTO` (DRAFT)    |
+| Button: Kích hoạt   | UC-FRM-004 ActivateFormula      | `CreateFormulaDTO` (ACTIVE)   |
+| Button: Chạy thử    | UC-FRM-005 RunFormula          | → FRM-101                    |
 
-| # | Thiếu                              | Mức | Đề xuất                                            |
-|---|------------------------------------|:---:|----------------------------------------------------|
-| 1 | **Portfolio: DEFER** editor đầy đủ | P2  | MVP chỉ nhân bản + đổi nhãn; evaluate trên FORM-01 |
-| 2 | Versioning custom                  | P2  | Audit khi mở authoring                             |
+**§36A total: 10 items**
 
-## 13. Liên kết
+## 10. §36B Canonical Checklist
 
-- Parent: [06-phan-he-cong-thuc.md](../../06-phan-he-cong-thuc.md)
-- SET-FORM-02: [SET-FORM-02.md](../SET-FORM-02/)
+| Check | Status | Evidence |
+|-------|--------|---------|
+| Bounded Context | ✅ | Formula Management (Supporting — Domain Service) |
+| §36A traceable | ✅ | §9: 10 screen items traceable |
+| DTO definitions | ✅ | §7.1: CreateFormulaDTO |
+| State machine | ✅ | Form states: initial → dirty → validating → saving → success/error |
+| Error state | ✅ | §8: syntax errors, validation messages |
+| DEFER note | ✅ | Portfolio: P2 — authoring full, versioning |
+
+## 11. Liên kết
+
+- Parent: [FRM-001a](./../001/a/SPEC.md)
+- Test run: FRM-101 (Formula Evaluation)
