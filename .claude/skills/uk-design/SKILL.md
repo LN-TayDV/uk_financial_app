@@ -293,57 +293,24 @@ Value Objects are IMMUTABLE. A screen field backed by a VO cannot be edited inde
 
 ```
 PIPELINE:
-  Step 1: RESEARCH - NGHIA CHI TIET PHAI LAM (chi khi nao domain OK moi di tiep)
+  Step 1: CONSUME DOMAIN DESIGN (từ uk-business / investment-architecture)
 
-    === VONG 1: THU THAP + GOC NHIN BAN DAU ===
-    1a) Web research: Google, tai lieu nganh, best practice domain tuong tu tren thi truong
-        - Tim 3-5 nguon reference khac nhau (khong chi 1 nguon)
-        - Trao doi: "lam sao enterprise khac lam?" - "chon nhanh hay cham?"
-        - Khi co doubt: hoi user ngu nghia thuc te
-    1b) Doc SPEC.md - doc investment-architecture - doc existing domain/design.md
-    1c) Tong hop ban dau: BC - Entity - VO - Enum - Event - Aggregate - Service - CRUD
+    Input required (MUST exist before starting):
+    - entity/design.md          (Entity, VO, Enum, relationships)
+    - domain/design.md          (Business rules, Aggregates, Services, Events)
+    - usecase/UC-*.md           (Use case flows, business rules)
+    - SPEC.md §9                (API/DTO contracts)
 
-    === VONG 2: TU DANH GIA - PHAN BIEN NOI BO (BAT BUOC) ===
-    2a) Cross-check voi web research:
-        - Entity/Service nay co khop voi industry standard khong?
-        - Validation rule nay co phu hop voi thuc te thi truong VN khong?
-        - Co gap case ma web reference khac nhau khong? Tai sao?
-    2b) Stress-test domain:
-        - Case nao se break invariant?
-        - Event nao co the missing consumer?
-        - Service nao can them/bo/chia?
-        - Co race condition khong?
-        - Fee/amount co the am khong? Overflow khong?
-    2c) Gap analysis:
-        - Entity/VO nao thieu? Entity/VO nao thua?
-        - Event nao con hon? Event nao dan dan?
-        - Service method nao con? Method nao thieu?
-    2d) Neu co issue: quay lai VONG 1, research them, cap nhat ban dau
+    DO NOT:
+    - Rediscover domain (no 3-round research)
+    - Define Entity/VO/Aggregate/Service boundaries
+    - Invent business rules
 
-    === VONG 3: CUOI CUNG - CHOT DOMAIN ===
-    3a) Viet domain draft day du:
-        a) Bounded Context: ten, mo ta, nhiem vu, scope, consumers
-        b) Entity: ten, thuoc tinh (tung field), id, lifecycle, invariant
-        c) Value Object: ten, thuoc tinh, khi nao dung
-        d) Enum: ten, cac gia tri, ngu nghia tung gia tri
-        e) Domain Event: ten, khi nao emit, du lieu di kem, ai consume
-        f) Aggregate: ten, entity root, cac entity con, boundary
-        g) Domain Service: ten method, input, output, side effects
-        h) CRUD operations: tao/cap nhat/xoa anh huong gi
-        i) Validation rules: tung rule, dieu kien, error message, ly do
-        j) Invariants: rang buoc bat bien cua aggregate
-        k) External dependencies: goi service nao, event nao tu ben ngoai
-    3b) Tu danh gia cuoi cung:
-        - Tat ca entity co id khong? Id co unique khong?
-        - Tat ca event co producer va consumer chua?
-        - Tat ca service method co input/output/side effects chua?
-        - Tat ca validation co error message chua?
-        - Tat ca invariant co the break duoc khong? Neu co thi sao?
-    3c) Neu con issue: quay lai VONG 2
+    If inputs missing:
+    → STOP. Report: "DOMAIN DESIGN INPUT MISSING"
+    → Request uk-business / investment-architecture to produce artifacts.
 
-    === GATE: VONG 3 XONG + TU DANH GIA DAT = Step 1 DONE ===
-    Neu domain khong ro: KHONG DOAN. Hoi user hoac research them.
-    Step 1 DONE = domain document day du nhu tren. KHONG DI TIEP khi chua OK.
+    GATE: All 4 artifacts present + traceable to DDD-DECISION-FRAMEWORK.md = Step 1 DONE.
 
   Step 2: DOMAIN AUDIT
     - Audit entity hien co vs can thiet
@@ -910,7 +877,7 @@ Không tự: audit thêm · refactor thêm · đọc thêm project · tạo thê
 
 ## 18. WORKFLOW COMMANDS
 
-### `/screen`
+### `/screen` — New Screen / Major Redesign
 
 ```
 MOCK DELIVERABLE ORDER:
@@ -929,13 +896,26 @@ MOCK DELIVERABLE ORDER:
 - Canonical standard không phải "nice to have" — đây là baseline
 - Xem mẫu: `screens/HOM/001/a/hom-001.html`
 
+### `/fn-fix` — Surgical Fix
+
+For: button movement, spacing, typography, local component correction, CSS, label, minor interaction, visual regression.
+
+```
+FLOW:
+1. AUDIT TARGET (scope-locked)
+2. SURGICAL FIX (local only)
+3. VERIFY (visual + §36A traceability regression)
+4. TRACEABILITY CHECK (screen item → VM → DTO → Use Case)
+```
+
+Do NOT run:
+- Domain discovery (Step 1 3-round research)
+- Full project audit
+- Unrelated screen changes
+
 ### `/fn-audit`
 
 Mặc định: `AUDIT → REPORT → STOP`. Chỉ fix khi user yêu cầu.
-
-### `/fn-fix`
-
-Chỉ sửa lỗi được yêu cầu. Không refactor lan sang màn chưa có bug.
 
 ### `/fn-ui`
 

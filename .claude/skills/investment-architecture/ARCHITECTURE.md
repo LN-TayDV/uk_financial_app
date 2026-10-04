@@ -336,145 +336,211 @@ ENTITY MODEL
 
 ---
 
-# 8. ENTITY CLASSIFICATION
+# 8. DOMAIN CONCEPT CLASSIFICATION (Layered Taxonomy)
 
-Mỗi candidate phải được phân loại.
+> **Source of truth for DDD tactical decisions**: `.claude/architecture/ddd/DDD-DECISION-FRAMEWORK.md`
+>
+> This section applies the framework to Investment domain concepts.
+> Do not treat these as eight equivalent DDD types.
+> They belong to different conceptual layers.
 
-## Entity
+## Layer 1 — TACTICAL MODEL (DDD Core)
 
-Có:
-
-```text
-identity
-lifecycle
-responsibility
-relationships
-business rules
-```
+### Entity
+Có: identity, lifecycle, responsibility, relationships, business rules.
 
 Ví dụ:
-
 ```text
 Portfolio
 Security
 Account
 Order
+TaxLot
+Holding
 ```
 
----
+### Value Object
+Không có identity nghiệp vụ độc lập. Xác định bởi values. Immutable.
 
-## Value Object
-
-Không có identity nghiệp vụ độc lập.
-
-Ví dụ có thể gồm:
-
+Ví dụ:
 ```text
 Money
 Quantity
 Percentage
-Date Range
+DateRange
 Price
 Address
+CostBasis  (derived from TaxLots)
 ```
 
-Tùy domain model thực tế.
-
----
-
-## Transaction
-
-Đại diện cho một hành động nghiệp vụ đã xảy ra.
+### Aggregate
+Consistency boundary. Single root entity. Protects invariants.
 
 Ví dụ:
-
 ```text
-Buy Transaction
-Sell Transaction
-Deposit
-Withdrawal
+Portfolio (root: Portfolio, children: Holding[], CashBalance)
+Order (root: Order, children: OrderLine[])
+Tax (root: TaxLot, children: TaxAdjustment[])
 ```
 
-Transaction vẫn có thể được model như một Entity trong persistence model, nhưng về business semantics phải được nhận diện là Transaction.
-
----
-
-## Event
-
-Biểu diễn một sự kiện đã xảy ra.
+### Domain Service
+Stateless. Multi-aggregate domain logic. No persistence.
 
 Ví dụ:
-
 ```text
-Order Submitted
-Order Executed
-Dividend Received
-Deposit Completed
+RebalancingService (reads Holdings, Prices, TargetAllocation → trades)
+TaxOptimizationService (reads TaxLots, Transactions, TaxRules → optimal lots)
+XIRRCalculator (pure function: CashFlow[] → rate)  ← also Calculation Result
 ```
 
 ---
 
-## Projection
+## Layer 2 — DOMAIN FLOW
 
-Dữ liệu phục vụ đọc/query/display.
+### Domain Event
+Past tense. Part of aggregate public interface. Private vs Public.
 
 Ví dụ:
-
 ```text
-Portfolio Summary
-Position Summary
-Dashboard KPI
+PortfolioCreated
+OrderExecuted
+TaxLotAcquired
+DividendReceived
+DepositCompleted
 ```
 
-Projection không nhất thiết là nguồn dữ liệu gốc.
+### Transaction
+Business action with lifecycle & state machine. May require compensation.
+
+Ví dụ:
+```text
+BuyOrder: Draft → Submitted → Accepted → Executed | Cancelled
+Deposit: Initiated → Processing → Completed | Failed | Reversed
+TaxLotDisposal: Identified → Matched → Disposed | Adjusted
+```
+
+### Policy
+Event → Command automation. Stateless. "When X, do Y."
+
+Ví dụ:
+```text
+When PortfolioRebalanced → Trigger RiskRecalculation
+When DividendReceived → Trigger TaxLotAdjustment
+When CashBelowThreshold → Trigger SweepOrder
+```
 
 ---
 
-## Calculation Result
+## Layer 3 — READ / ANALYTICS (Application/Read Side)
 
-Kết quả của calculation.
+### Projection
+Read model. Wipeable/regeneratable. Derived from events. Optimized for query.
 
 Ví dụ:
-
 ```text
-CAGR
+PortfolioSummary
+PositionSummary
+DashboardKPI
+MarketDataSnapshot
+```
+
+### Calculation Result
+Single metric. Formula-driven. Stateless. Reusable. Defined in fn-formula.md.
+
+Ví dụ:
+```text
 XIRR
+CAGR
+TWR
+MWR
+VaR
 Volatility
 Beta
 Alpha
-VaR
+Sharpe
+Correlation
+Covariance
 ```
 
----
-
-## Analytics Result
-
-Kết quả phân tích.
+### Analytics Result
+Multi-metric insight. Comparison. Time-series. Interpretation.
 
 Ví dụ:
-
 ```text
-Portfolio Performance Analysis
-Risk Analysis
-CAPM Analysis
-MPT Analysis
+PortfolioPerformanceAnalysis
+RiskAnalysis
+AllocationAnalysis
+CAPMAnalysis
+MPTAnalysis
 ```
 
 ---
 
 ## Reference Data
-
-Dữ liệu tham chiếu.
+Shared across domains. Infrequently changing. Externally governed.
 
 Ví dụ:
-
 ```text
 Benchmark
 Market
 Currency
-Security Type
-Tax Category
+SecurityType
+TaxCategory
+Country
 ```
+
+---
+
+> **Classification Rule**: Every Investment concept MUST be classified using the decision nodes in `DDD-DECISION-FRAMEWORK.md` (R-103 through R-112). Record: Concept | Decision Node | Rule Applied | Result | Rationale in `entity/design.md`.
+
+---
+
+# 8A. INVESTMENT DOMAIN CLASSIFICATION TABLE
+
+Applied using `DDD-DECISION-FRAMEWORK.md` decision nodes.
+
+| Concept | Decision Node | Classification | Layer | Rationale Summary |
+|---|---|---|---|---|
+| **Portfolio** | R-103 | Entity | Tactical | Identity (portfolioId), lifecycle (open→rebalance→close), responsibility (allocation invariants), relationships (Holdings, Orders, Accounts) |
+| **Portfolio** | R-104 | Aggregate Root | Tactical | Root of Portfolio Aggregate. Invariants: total value = Σholdings + cash, allocation limits, risk limits |
+| **Holding** | R-103 | Entity | Tactical | Identity (holdingId), lifecycle, responsibility (quantity, avg cost), references Security |
+| **Position** | R-103 | Entity | Tactical | Identity, lifecycle, references Security, belongs to Portfolio |
+| **Security** | R-103 | Entity | Tactical | Identity (securityId), lifecycle (listed→delisted), master data, referenced by Holdings, Orders, Prices |
+| **Order** | R-103 | Entity | Tactical | Identity (orderId), lifecycle (Draft→Submitted→Accepted→Executed/Cancelled), state machine |
+| **Order** | R-107 | Transaction | Domain Flow | Business action with lifecycle & compensation |
+| **Transaction** | R-103 | Entity | Tactical | Identity (txnId), lifecycle, references Security, Portfolio, Account |
+| **Transaction** | R-107 | Transaction | Domain Flow | Executed business action (Buy, Sell, Deposit, Withdrawal) |
+| **TaxLot** | R-103 | Entity | Tactical | Identity (lotId), FIFO/LIFO lifecycle, tax rules (holding period, cost basis), responsibility |
+| **CostBasis** | R-103 | Value Object | Tactical | Derived from TaxLots. No identity. Immutable calculation. |
+| **CostBasis** | R-110 | Calculation Result | Read/Analytics | Formula: Σ(lot.quantity × lot.price) / Σlot.quantity |
+| **Money** | R-103 | Value Object | Tactical | Identified by amount+currency. No lifecycle. |
+| **Quantity** | R-103 | Value Object | Tactical | Identified by amount+unit. No lifecycle. |
+| **Price** | R-103 | Value Object | Tactical | Market price at point in time. Immutable. |
+| **Benchmark** | R-112 | Reference Data | Reference | External governance (index provider). Shared across domains. |
+| **XIRR** | R-110 | Calculation Result | Read/Analytics | Pure function: CashFlow[] → rate. Defined in fn-formula.md. |
+| **CAGR** | R-110 | Calculation Result | Read/Analytics | Formula: (end/begin)^(1/years) - 1. Defined in fn-formula.md. |
+| **TWR** | R-110 | Calculation Result | Read/Analytics | Time-weighted return. Geometric linking. Defined in fn-formula.md. |
+| **MWR** | R-110 | Calculation Result | Read/Analytics | Money-weighted return (IRR). Defined in fn-formula.md. |
+| **VaR** | R-110 | Calculation Result | Read/Analytics | Parametric/Historical/Monte Carlo. Defined in fn-formula.md. |
+| **Volatility** | R-110 | Calculation Result | Read/Analytics | StdDev of returns × √periods. Defined in fn-formula.md. |
+| **Beta** | R-110 | Calculation Result | Read/Analytics | Cov(asset, market) / Var(market). Defined in fn-formula.md. |
+| **Alpha** | R-110 | Calculation Result | Read/Analytics | Excess return vs CAPM. Defined in fn-formula.md. |
+| **Sharpe** | R-110 | Calculation Result | Read/Analytics | (Return - RiskFree) / Volatility. Defined in fn-formula.md. |
+| **Correlation** | R-110 | Calculation Result | Read/Analytics | Pearson correlation. Defined in fn-formula.md. |
+| **Covariance** | R-110 | Calculation Result | Read/Analytics | Covariance matrix element. Defined in fn-formula.md. |
+| **Allocation** | R-109 | Projection | Read/Analytics | Read model: current weights vs target. Derived from Holdings + Prices. |
+| **Allocation** | R-111 | Analytics Result | Read/Analytics | When: drift analysis, rebalance trades, benchmark comparison. |
+| **Performance** | R-111 | Analytics Result | Read/Analytics | Multi-metric: returns, attribution, ranking vs benchmark/peers. Time-series. |
+| **Risk** | R-111 | Analytics Result | Read/Analytics | Multi-metric: VaR, volatility, drawdown, beta, correlation. Limit utilization. |
+| **Valuation** | R-110 | Calculation Result | Read/Analytics | Portfolio NAV = Σ(holding.quantity × price) + cash. Single metric. |
+| **PortfolioCreated** | R-106 | Domain Event (Private) | Domain Flow | Internal: triggers projections, snapshots |
+| **OrderExecuted** | R-106 | Domain Event (Public) | Domain Flow | Integration: Risk, Performance, Tax, Accounting consume |
+| **TaxLotAcquired** | R-106 | Domain Event (Private) | Domain Flow | Internal Tax BC |
+| **DividendReceived** | R-106 | Domain Event (Public) | Domain Flow | Integration: Tax, Cash Flow, Performance |
+| **RebalancingService** | R-105 | Domain Service | Tactical | Multi-aggregate: reads Holdings, Prices, TargetAllocation → computes trades |
+| **TaxOptimizationService** | R-105 | Domain Service | Tactical | Multi-aggregate: reads TaxLots, Transactions, TaxRules → optimal disposal lots |
+| **PortfolioSummary** | R-109 | Projection | Read/Analytics | From PortfolioCreated, HoldingChanged, CashChanged events |
+| **PositionSummary** | R-109 | Projection | Read/Analytics | From TransactionExecuted, PriceUpdated events |
 
 ---
 
@@ -1306,6 +1372,57 @@ UI layout chi tiết sau đó chuyển cho:
 ```text
 uk-design
 ```
+
+---
+
+# 26A. DOMAIN → SCREEN TRACEABILITY
+
+> **Reference**: `DDD-DECISION-FRAMEWORK.md` R-103..R-112
+
+Canonical chain (every screen item must trace):
+
+```
+Screen Item
+  ↓
+View Model Field
+  ↓
+DTO Field
+  ↓
+Query / Command
+  ↓
+Use Case
+  ↓
+Application Service
+  ↓
+Domain Model
+  ↓
+Entity / VO / Aggregate
+  ↓
+Projection / Calculation / Analytics
+```
+
+### Screen → Use Case Mapping Rule
+
+Every screen button/action maps to:
+
+1. **Command** (imperative): "SubmitOrder", "RebalancePortfolio", "AdjustTaxLot"
+2. **Use Case**: Defined in `uk-business` usecase/UC-*.md
+3. **Application Service**: Orchestrates (load → execute → persist → emit)
+4. **Domain Service** (if multi-aggregate): Pure domain logic
+
+Do NOT wire screen directly to Domain Service or Repository.
+
+### DTO vs View Model
+
+| Aspect | DTO | View Model |
+|---|---|---|
+| **Purpose** | API boundary contract | Screen-specific presentation |
+| **Owner** | `uk-business` (domain design) | `uk-design` (screen design) |
+| **Scope** | Use case input/output | Single screen optimized |
+| **Composition** | Flat, matches command/query | May combine multiple DTOs + derived values |
+| **Stability** | Versioned API contract | Changes with UI requirements |
+
+**Rule**: A View Model may combine multiple DTO/domain values. A DTO never contains screen-specific formatting.
 
 ---
 
