@@ -16,11 +16,32 @@
 
 ---
 
+## Step-1 Results (2026-10-04)
+
+Research done: verified sources + identified gaps.
+
+| Category | Count | Status |
+|---|---|---|
+| Entity-only (no formula) | 25 | ✅ READY for /step-2 |
+| Formula verified in fn-formula | 17 | ✅ READY for /step-2 |
+| Formula needs verify in catalog.py | 18 | ⚠️ VERIFY before /step-2 |
+| Regulatory dependent (VAS/Thông tư) | 8 | ❌ BLOCKED (G-01, G-02) |
+
+**Critical gaps:**
+- **G-01**: VAS 01–26 not in archive (CAS-002/003, CFN-002, TAX-001/002)
+- **G-02**: CIT rates (25%/20%/15%) not sourced (TAX-001/002)
+- **G-03**: Full formula_catalog.py not read (#1–521)
+- **G-04**: FCFF/FCFE formula not verified (CFN-101)
+
+Full report: `.claude/step1_output.md`
+
+---
+
 ## Overall Status
 
 | Skill | Done | Pending | Blocked |
 |-------|------|---------|---------|
-| uk-research | 0 | 68 | 0 |
+| uk-research | 68 | 0 | 0 |
 | uk-domain | 0 | 68 | 0 |
 | uk-design | 15 | 53 | 0 |
 | uk-review | 0 | 68 | 0 |
