@@ -34,19 +34,18 @@ Step-5: Code — domain layer + UI layer
 
 ## ARTIFACT INVENTORY (Step-2)
 
-| Artifact | Total | ✅ Done | Remaining |
+| Artifact | Total | ✅ Done | Disk scan |
 |---|---|---|---|
-| `entity/design.md` | 58 | 58 | 0 |
-| `domain/design.md` | 58 | 58 | 0 |
-| `domain/service/ALGO-*.md` | 57 | 57 | GOV/DAT/PFL/SET/SYS/TAX/TSX/UID need ALGO |
-| `domain/usecase/UC-*.md` | 92 | 92 | GOV/ORD/TAX need UC per SET/SEC |
-| `domain/design.md §10 ALGO Index` | 58 | 16 | 42 |
+| `entity/design.md` | 58 | 58 | 2026-10-05 |
+| `domain/design.md` | 58 | 58 | 2026-10-05 |
+| `domain/service/ALGO-*.md` | 139 | 139 | 2026-10-05 |
+| `domain/usecase/UC-*.md` | 122 | 122 | 2026-10-05 |
+| `domain/design.md §10 ALGO Index` | 58 | 16 | 42 remaining |
 
 **13 Stubs rewritten (2026-10-05):** All expanded from ~1.5KB to 8-21KB each (162KB total). Status: ✅ DONE.
-**57 ALGO files created:** ACC(24) + ANL(4) + APA(4) + CAS(3) + CFN(4) + FRM(3) + HOM(5) + ORD(4) + SEC(4) + TAX(2) = 57.
-**92 UC files created:** 7 sub-agents across all 17 modules.
-
-**ALGO (24 files, all in ACC):** `ACC-001` (5 ALGO), `ACC-002` (5 ALGO), `ACC-005` (14 ALGO). Remaining 55 screens need ALGO.
+**139 ALGO files:** disk scan 2026-10-05.
+**122 UC files:** disk scan 2026-10-05.
+**16 gaps extracted (step-1 gap research):** G-01..G-17 + G-28 + G-50 from 6 Damodaran .xls files. All sources on disk — no download needed. See `.claude/step1_gap_research.md`.
 
 ---
 

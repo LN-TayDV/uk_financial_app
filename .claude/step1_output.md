@@ -1,7 +1,8 @@
 # Step 1 Output — Domain Concept Extraction & Source Verification (FULL)
-> **Date:** 2026-10-04 (complete re-read)
+> **Date:** 2026-10-04 (initial) · 2026-10-05 (gap research complete)
 > **Sources:** fn-formula.md · formula_catalog.py (#1-521, 508 implemented) · DAMODARAN_DOMAIN_EXTRACTION.md (23 BCs) · DEEP_DAMODARAN_REPORT.md
 > **Files processed:** 67/68 SPEC.md (SYS-106/a not found)
+> **Gap research:** `.claude/step1_gap_research.md` — **16 gaps extracted** with cell-level evidence (G-01..G-17 + G-28 + G-50), all from 6 Damodaran .xls files already on disk (no download needed)
 
 ---
 
@@ -508,30 +509,34 @@ Concepts in SPEC files but NOT in formula_catalog.py (#1-521) AND NOT in Damodar
 
 ## Section 4 — Complete Gap List (vs formula_catalog.py #1-521)
 
+> **2026-10-05 UPDATE:** All blocking gaps extracted at cell-level from Damodaran .xls files.
+> See `.claude/step1_gap_research.md` for full cell-level evidence + Python stubs.
+
 ### BLOCKING CFN screens (must fix before WACC/FCFF screens work correctly):
 
-| Gap | Formula | BC | Damodaran Source | Catalog# | Screen Impact |
+| Gap | Formula | BC | Damodaran Source | Cell Evidence | Screen Impact |
 |---|---|---|---|---|---|
-| **G-01** | MV_Debt = PV(Interest, Maturity, Kd) | BC-1 | wacccalc.xls | MISSING | CFN-001, CAS-001, CAS-101 |
-| **G-02** | Synthetic Rating: ICR→Rating→Spread (2 tables, 15 bands) | BC-1 | wacccalc.xls | MISSING | CFN-001, CAS-001, CAS-101 |
-| **G-03** | Kd = Rf + DefaultSpread + CountrySpread | BC-1 | wacccalc.xls | MISSING | CFN-001, CAS-001, CAS-101 |
-| **G-04** | PV(OperatingLease commitments, Kd) | BC-1 | wacccalc.xls | MISSING | CFN-001, CAS-101 |
-| **G-05** | Multi-business β_U = Σ(β_U_i × Rev_i)/TotalRev | BC-1 | wacccalc.xls | MISSING | CFN-004 |
-| **G-06** | Leverage sensitivity schedule | BC-2 | levbeta.xls | MISSING | CFN-004 |
-| **G-13** | PV(EVA) = Σ EVA_t/(1+WACC)^t | BC-3 | fcffeva.xls | MISSING | CFN-001, CFN-101 |
-| **G-14** | Cumulative WACC: Π(1+WACC_i) | BC-3 | evavaln.xls | MISSING | CFN-001, CFN-101 |
-| **G-16** | EVA Terminal Value = EVA_n×(1+g)/(WACC-g) | BC-3 | fcffeva.xls | MISSING | CFN-001, CFN-101 |
-| **G-17** | CI_t = CI_(t-1) + CapEx - D&A + ΔWC | BC-3 | evavaln.xls | MISSING | CFN-001, CFN-101 |
-| **G-28** | LBO IRR from equity CFs | BC-8 | lboval.xls | MISSING | CFN-004, CFN-102 |
-| **G-50** | Merton σ_V formula (σ_V from σ_E) | BC-11 | equity.xls | #260 partial | ANL-001 |
+| **G-01** | MV_Debt = PV(Interest, Maturity, Kd) | BC-1 | wacccalc.xls Row 54 | IntExp=56, Mat=3yr, Kd=3.5% → MV=1058.83 | CFN-001, CAS-001, CAS-101 |
+| **G-02** | Synthetic Rating: ICR→Rating→Spread (2 tables, 15 bands) | BC-1 | wacccalc.xls "Synthetic rating" sheet | ICR=16.28 → Aaa/AAA → Spread=0.004 | CFN-001, CAS-001, CAS-101 |
+| **G-03** | Kd = Rf + DefaultSpread + CountrySpread | BC-1 | wacccalc.xls Row 12 | Rf=2.5%, Spread=0.4%, Country=0% → Kd=2.9% | CFN-001, CAS-001, CAS-101 |
+| **G-04** | PV(OperatingLease commitments, Kd) | BC-1 | wacccalc.xls "Op. lease" Row 27 | PV(156..600)@3.5% → Debt=1127.92 | CFN-001, CAS-101 |
+| **G-05** | Multi-business β_U = Σ w_i×β_U_i | BC-1 | wacccalc.xls Rows 38-40, 51 | FB example: Adv=84%@0.826, Ent=16%@0.986 | CFN-004 |
+| **G-06** | Leverage sensitivity β_L(D/E) | BC-2 | levbeta.xls Rows 19-29 | β_U=1.285, t=36%, table of 9 D/C levels | CFN-004 |
+| **G-13** | PV(EVA) = Σ EVA_t/(1+WACC)^t | BC-3 | evavaln.xls EVA sheet Row 6 | Σ PV(EVA)=60463.43 | CFN-001, CFN-101 |
+| **G-14** | Cumulative WACC = Π(1+WACC_i) | BC-3 | evavaln.xls EVA sheet Row 21 | Y1..Y10: 1.134 → 3.397 | CFN-001, CFN-101 |
+| **G-15** | Spread Charge = WACC×CI_prev | BC-3 | evavaln.xls EVA sheet Row 2 | WACC=13.375%, CI_prev=20000 → 2675 | CFN-001 |
+| **G-16** | EVA TV = EVA_n×(1+g)/(WACC-g) | BC-3 | evavaln.xls EVA sheet Row 4 | TV=138837.68, PV=43229.10 | CFN-001, CFN-101 |
+| **G-17** | CI_t = CI_{t-1}+CapEx-D&A+ΔWC | BC-3 | evavaln.xls EVA sheet Rows 16-19 | CI: 20000→29301 over 10yr | CFN-001, CFN-101 |
+| **G-28** | LBO IRR from equity CFs | BC-8 | lboval.xls | Rows 70,75,101: CF→17828.45, IRR~38.2% | CFN-004, CFN-102 |
+| **G-50** | Merton σ_V from σ_E (Black-Scholes) | BC-11 | equity.xls | Rows 20-24: σ_E=0.25, σ_V=0.100374 | ANL-001 |
 
 ### MEDIUM priority:
 
-| Gap | Formula | BC | Damodaran Source | Screen Impact |
-|---|---|---|---|---|
-| **G-09** | DDB depreciation: Dep_t = BV_t×(2/Life) | BC-7 | capbudg.xls | CFN-003 |
-| **G-10** | Depreciation tax shield: Dep×TaxRate | BC-7 | capbudg.xls | CFN-003 |
-| **G-12** | Net Investment = Initial - TaxCredit + WC + OppCost | BC-7 | capbudg.xls | CFN-003 |
+| Gap | Formula | BC | Damodaran Source | Cell Evidence | Screen Impact |
+|---|---|---|---|---|---|
+| **G-09** | DDB depreciation: Dep_t = BV_t×(2/Life) | BC-7 | capbudg.xls Rows 42-44 | BV=50000, Life=10yr → DDB: 10000,8000,6400… | CFN-003 |
+| **G-10** | Depreciation tax shield: Dep×TaxRate | BC-7 | capbudg.xls Rows 44,46 | Dep=10000, t=40% → Shield=4000 | CFN-003 |
+| **G-12** | Net Investment = Init - TaxCredit + WC + Opp | BC-7 | capbudg.xls Row 30 | 50000-5000+10000+7484=62484 | CFN-003 |
 | **G-15** | Spread charge = WACC × CI_prev | BC-3 | evavaln.xls | CFN-001 |
 | **G-41** | Warrant dilution (treasury stock + BS) | BC-9 | warrant.xls | SEC |
 | **G-44** | Financial flexibility option | BC-10 | flexval.xls | CFN-003 |

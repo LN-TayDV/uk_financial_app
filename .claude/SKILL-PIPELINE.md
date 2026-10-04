@@ -390,23 +390,25 @@ ACC-001 canonical (TEMPLATE)
 
 ---
 
-## CURRENT STATUS (2026-10-05, after step-2 batch run)
+## CURRENT STATUS (2026-10-05, gap research complete)
 
 | Skill | Done | Pending |
 |-------|------|---------|
 | uk-research | 58/58 ✅ | 0 |
-| uk-domain | 58/58 design ✅, 57 ALGO, 92 UC | §10 Index 16/58, remaining ALGO + UC gaps |
+| uk-domain | 58/58 design ✅, 139 ALGO, 122 UC | §10 Index 16/58 |
 | uk-design | §7=58/58 ✅, 5 READY | 53 need §36A/§36B/BC/I18N |
 | uk-review | 0/58 | 5 READY → review, 53 PENDING |
 | uk-code | 0/58 | BLOCKED (waiting step-4 PASS) |
+
+**Gap research (step-1):** 16 gaps extracted from Damodaran .xls files (G-01..G-17 + G-28 + G-50). All sources already on disk — no download needed. See `.claude/step1_gap_research.md`.
 
 ## DOMAIN GAP (Step-2 remaining work)
 
 | Gap | Count | Status |
 |-----|-------|--------|
 | domain/design.md | 58/58 | ✅ DONE (13 stubs rewritten 2026-10-05) |
-| domain/service/ALGO-*.md | 57 exist | Remaining: GOV/DAT/PFL/SET/SYS/TAX/TSX/UID |
-| domain/usecase/UC-*.md | 92 exist | Remaining: GOV/SEC/TAX/TSX/UID partial |
+| domain/service/ALGO-*.md | 139 exist | Disk scan 2026-10-05 |
+| domain/usecase/UC-*.md | 122 exist | Disk scan 2026-10-05 |
 | domain/design.md §10 ALGO Index | 16/58 | Remaining: 42 screens need §10 Index added |
 
 **13 Stubs rewritten:** ANL/001 (21KB), UID/002 (17KB), TAX/001 (16KB), ORD/001 (14KB), DAT/103 (13KB), SEC/001 (12KB), TSX/101 (12KB), TSX/102 (11KB), SYS/104 (11KB), SYS/105 (11KB), SYS/107 (11KB), SYS/102 (8KB), SYS/103 (8KB). Total +162KB.
