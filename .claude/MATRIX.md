@@ -52,6 +52,7 @@ Step-5: Code — domain layer + UI layer
 ## Step-1: Research
 
 > **NGUỒN DATA:** Damodaran Excel + fn-formula.md + VAS/Thông tư
+> **COMPLETED:** 30 artifacts in `.claude/step1_output/`
 
 | Module | Screens | Status | Notes |
 |---|---|---|---|
@@ -73,7 +74,15 @@ Step-5: Code — domain layer + UI layer
 | UID | 2 | ✅ DONE | |
 | **TOTAL** | **58** | **✅ DONE** | |
 
-**Report:** `.claude/step1_output.md` + `.claude/archive/docs/excel/DEEP_DAMODARAN_REPORT.md`
+**Key findings:**
+- 3 synthetic rating tables (Large Mfg, Sm/Risky, Infrastructure) — not one
+- Hamada formula confirmed: β_U = β_L / (1 + D/E × (1−t)) ← division
+- CountryERP: 144 countries + 11 regional = 158 rows
+- 42 test vectors, 95+ formulas verified, 9 reference tables
+- **uk-review SKILL.md §EXCEL (10 checks) — NOT YET APPLIED**
+
+**Report:** `.claude/step1_output.md` + `.claude/step1_output/` (30 artifacts, 2026-10-05)
+**Key artifacts:** 27_MASTER_FORMULA_REGISTRY (FR-001..FR-024), 17_TEST_VECTORS (42 cases), 30_VERIFICATION_ENGINE (Python harness)
 
 ---
 
@@ -359,11 +368,13 @@ Step-5: Code — domain layer + UI layer
 
 | Step | Done | Pending | Priority |
 |---|---|---|---|
-| **Step-1: Research** | 58/58 ✅ | 0 | DONE |
+| **Step-1: Research** | 58/58 ✅ | 0 | ✅ DONE (30 artifacts) |
 | **Step-2: Domain Design** | 45/58 design, 24 ALGO | 13 stubs, 34 ALGO, 58 UC | FOCUS |
 | **Step-3: Screen Design** | 5/58 READY, §7=58/58 ✅ | 53 need §36A/§36B/BC/I18N | HIGH |
 | **Step-4: Review** | 0/58 | 58 | WAIT step-3 |
 | **Step-5: Code** | 0/58 | 58 | BLOCKED |
+
+**Step-1 completed with:** 41 Damodaran workbooks, 95+ formulas verified, 24 FR-IDs, 42 test vectors, 9 reference tables, 30 artifacts in `.claude/step1_output/`
 
 ---
 

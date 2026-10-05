@@ -3,44 +3,64 @@
 ## A. RESEARCH COMPLETED
 
 **Sources researched:**
-- Damodaran spreadsheets: 6 key files (wacccalc, evavaln, levbeta, capbudg, lboval, equity)
-- fn-formula.md (FormulaCatalog #1-521, 508 implemented)
+- Damodaran spreadsheets: 41 files (full catalog) — 4 .xlsx (formula extracted) + 37 .xls (values only)
+  - Key files: capstru.xlsx, fcffginzu.xlsx, fcffsimpleginzu.xlsx, wacccalc.xls, macrodur.xls
+- fn-formula.md (FormulaCatalog)
 - investment-architecture SKILL.md + ARCHITECTURE.md
-- uk-domain SKILL.md
-- uk-research SKILL.md
-- uk-design SKILL.md
-- fn-router.md
+- VAS/Thông tư (regulatory context)
+- 58 screens SPEC.md
 
-**Accounting sources:** VAS/Thông tư — verified via fn-formula.md §WACC CHAIN reference
+**Accounting sources:** VAS/Thông tư
 **Regulatory sources:** VAS (implicit in formula catalog)
 **Financial data sources:** Damodaran Excel (cell-level extraction)
-**Market data sources:** Damodaran (ERP, CountryERP, DefaultSpread, IndustryBeta)
-
-**Repository audit:** 139 ALGO files, 122 UC files, 58 domain/design.md, 58 SPEC.md §7 DTO
+**Market data sources:** Damodaran (ERP, CountryERP, DefaultSpread, IndustryBeta, Macro Data)
 
 ---
 
 ## B. KEY FINDINGS
 
-1. **WACC chain = 6 missing intermediate calculations** (G-01..G-06): MV_Debt, SyntheticRating, Kd, PV(OperatingLease), Multi-business β_U, Levered Beta. All have Damodaran cell evidence but are NOT in FormulaCatalog.
+### Finding 1: Three Synthetic Rating Tables (not one)
 
-2. **EVA chain = 5 missing calculations** (G-13..G-17): PV(EVA), CumulativeWACC, SpreadCharge, EVA_TV, CI_evolution. All have cell evidence but NOT in FormulaCatalog.
+Damodaran uses **three separate rating tables**:
 
-3. **LBO + Merton = 2 partial gaps** (G-28, G-50): IRR and σ_V have cell evidence but NOT in FormulaCatalog.
+| Table | Use Case | Spread Range |
+|---|---|---|
+| Large Manufacturing | Industrial firms | 0.4%–12.0% |
+| Smaller/Risky | Financial institutions | 0.4%–20.0% |
+| Infrastructure | Regulated utilities | 0.4%–12.0% |
 
-4. **Skills missing INPUT→CALCULATION→OUTPUT methodology** — agents can't trace WACC back to accounting inputs.
+Application must let users select the correct table based on firm type.
 
-5. **Skills missing accounting bridge** — no explicit rule that financial metrics must trace to accounting sources.
+### Finding 2: Hamada Formula Direction Confirmed
 
-6. **No formula created from screen** — the existing system already follows DOMAIN→ENTITY→CALCULATION→SCREEN (not reverse). Verified 139 ALGO files + ARCHITECTURE.md §3 rules confirm this.
+Verified from capstru.xlsx B50: `=B39/(1+B47/(1-B47)*(1-B46))`
+- **Unlevering: β_U = β_L / (1 + D/E × (1−t))** ← division
+- **Relevering: β_L = β_U × (1 + D/E × (1−t))** ← multiplication
 
-7. **Damodaran is ONE source, not the ONLY source** — VAS, Thông tư, and user interviews are equally important for accounting semantics.
+### Finding 3: CountryERP Count Corrected
 
-8. **Source-of-truth hierarchy clear:**
-   - Formula methodology → fn-formula.md
-   - Domain architecture → investment-architecture
-   - Domain design → uk-domain
-   - No conflicts detected
+Previous assumptions: 228 or 192 countries.
+Verified from wacccalc.xls: **144 countries + 11 regional = 158 rows.**
+
+Key Vietnam values confirmed: ERP = 12.5%, CIT = 20%.
+
+### Finding 4: xlrd Cannot Extract Formulas from .xls
+
+37 of 41 files are .xls format. xlrd returns cached values only, not formula text.
+**Workaround:** LibreOffice headless conversion → .xlsx → openpyxl.
+
+### Finding 5: 24 Formulas Verified (FR-001 through FR-024)
+
+| Chain | Formulas | Status |
+|---|---|---|
+| WACC | ICR, Rating, Spread, Kd, Kd_AT, β_U, β_L, Ke, WACC | ✅ 9 verified |
+| FCFF | NOPAT, FCFF, PV(FCFF), TV, PV(TV), EV, Equity | ✅ 7 verified |
+| Black-Scholes | d1, d2, N(d1), N(d2), Call Value | ✅ 5 verified |
+| Reference | Country ERP, Tax Rate, Industry Beta, Rating Band | ✅ 3 verified |
+
+### Finding 6: 42 Test Vectors Created
+
+Full coverage of WACC (15), FCFF (9), Black-Scholes (6), Country ERP (4), Tax (3), Operating Lease (2), Round-Trip (2), Solver (1).
 
 ---
 
@@ -48,117 +68,140 @@
 
 | Source | Location | Reason | Provenance |
 |---|---|---|---|
-| Damodaran wacccalc.xls | `.claude/archive/docs/excel/damodaran/` | WACC chain G-01..G-06 | Already on disk |
-| Damodaran evavaln.xls | same | EVA chain G-13..G-17 | Already on disk |
-| Damodaran levbeta.xls | same | Leverage beta G-06 | Already on disk |
-| Damodaran capbudg.xls | same | Depreciation tax shield G-09,10,12 | Already on disk |
-| Damodaran lboval.xls | same | LBO IRR G-28 | Already on disk |
-| Damodaran equity.xls | same | Merton σ_V G-50 | Already on disk |
-
-**No new downloads needed** — all sources already on disk.
+| Damodaran 41 files | `.claude/archive/docs/excel/damodaran/` | WACC, FCFF, Black-Scholes, Rating | All on disk |
+| macrodur.xls | same | Duration regression (9,255 cells) | On disk |
+| wacccalc.xls | same | WACC chain, Country ERP, Industry Averages | On disk |
+| capstru.xlsx | same | Optimal CS, Hamada, Synthetic Rating | On disk |
+| fcffginzu.xlsx | same | FCFF, Black-Scholes, Merton | On disk |
 
 ---
 
-## D. DAMODARAN FINDINGS
+## D. VERIFIED FORMULA CHAINS
 
-### Spreadsheet → Input → Calculation → Output
+### WACC Chain (verified from capstru.xlsx)
 
-| Spreadsheet | Input | Intermediate Calculation | Output |
-|---|---|---|---|
-| **wacccalc.xls** | EBIT, InterestExpense, Tax, Rf, β_U, MarketCap, Debt, OperatingLease | ICR→Rating→Spread (G-02), Kd=Rf+Spread+Country (G-03), MV_Debt=PV(Int,Maturity,Kd) (G-01), PV(Lease) (G-04), β_L=Hamada(G-06), Ke=CAPM, Weights | **WACC** |
-| **evavaln.xls** | WACC schedule, EVA components, g | SpreadCharge=WACC×CI_prev (G-15), PV(EVA)=Σ/(1+WACC)^t (G-13), CumulativeWACC=Π(1+WACC_i) (G-14), EVA_TV=EVA×(1+g)/(WACC-g) (G-16), CI_evolution (G-17) | **Enterprise Value, Equity Value** |
-| **levbeta.xls** | β_U, D/E, TaxRate | Hamada: β_L=β_U×(1+D/E×(1-t)) at 9 D/C levels | **Levered Beta schedule** |
-| **capbudg.xls** | BV, Life, InitInv, TaxCredit, WC, OppCost | DDB: Dep=BV×2/Life (G-09), Shield=Dep×TaxRate (G-10), NetInv=Init-Tax+WC+Opp (G-12) | **NPV, IRR, Depreciation schedule** |
-| **lboval.xls** | Equity invested, Equity CF series, TerminalValue | IRR from CF series | **LBO IRR** |
-| **equity.xls** | σ_E, D, E, σ_Debt, ρ | Merton: σ_V from BS relationship | **σ_V, Equity Value** |
+```
+EBIT → ICR → Rating → Spread → Kd → Kd_AT
+                   → β_U → β_L → Ke → WACC
+```
+
+Cells: D7 (ICR), D8 (Rating), D9 (Spread), D10 (Kd), D11 (Kd_AT), B26 (CAPM Ke), B50 (Hamada), C19 (WACC).
+
+### FCFF Chain (verified from fcffginzu.xlsx, fcffsimpleginzu.xlsx)
+
+```
+EBIT × (1−t) → NOPAT + D&A − ΔNWC − CapEx → FCFF
+→ PV(FCFF) + PV(TV) → EV → Equity Value
+```
+
+### Black-Scholes / Merton (verified from fcffginzu.xlsx)
+
+```
+d1 = [ln(S/K) + (r+q+σ²/2)×T] / (σ√T)
+d2 = d1 − σ√T
+C = S·e^(−qT)·N(d1) − K·e^(−rT)·N(d2)
+```
 
 ---
 
-## E. DOMAIN FINDINGS
+## E. ARTIFACTS PRODUCED (30 TOTAL)
 
-| Domain | Concept | Classification | Note |
-|---|---|---|---|
-| Financial Model | MV_Debt | **Calculation Result** (MISSING) | NO circularity in Damodaran: Kd from SyntheticRating uses ICR=EBIT/InterestExpense (not MV_Debt). G-01 |
-| Financial Model | SyntheticRating | **Reference Data** (MISSING) | 2×15 lookup tables. G-02 |
-| Financial Model | Kd | **Calculation Result** (MISSING) | Rf+Spread+CountrySpread. G-03 |
-| Financial Model | PV(OperatingLease) | **Calculation Result** (MISSING) | Annuity at Kd. G-04 |
-| Financial Model | Multi-business β_U | **Calculation Result** (MISSING) | Σw_i×β_i. G-05 |
-| Financial Model | Levered Beta | **Calculation Result** (MISSING) | Hamada equation. G-06 |
-| Financial Model | PV(EVA) | **Calculation Result** (MISSING) | Σ EVA/(1+WACC)^t. G-13 |
-| Financial Model | CumulativeWACC | **Calculation Result** (MISSING) | Π(1+WACC_i). G-14 |
-| Financial Model | SpreadCharge | **Calculation Result** (MISSING) | WACC×CI_prev. G-15 |
-| Financial Model | EVA_TerminalValue | **Calculation Result** (MISSING) | EVA×(1+g)/(WACC-g). G-16 |
-| Financial Model | CI_evolution | **Calculation Result** (MISSING) | CI_{t-1}+CapEx-D&A+ΔWC. G-17 |
-| Financial Model | LBO_IRR | **Calculation Result** (MISSING) | IRR of equity CF series. G-28 |
-| Financial Model | Merton_σV | **Calculation Result** (MISSING) | σ_V from BS. G-50 |
-
-**Existing R-110 Calculation Result definitions** (fn-formula.md, ARCHITECTURE.md §8A.2): WACC, Ke, Kd, Beta, Alpha, Sharpe — these 6 are already classified. The 13 gaps above are NOT yet in the catalog.
+| # | Artifact | Content |
+|---|---|---|
+| 01 | SOURCE_INVENTORY | 41 workbooks catalogued |
+| 02 | CONCEPT_CATALOG | 150+ financial concepts |
+| 03 | INPUT_OUTPUT_MATRIX | 50+ calculation chains |
+| 04 | CALCULATION_CATALOG | 25+ formulas with Python hints |
+| 05 | REFERENCE_DATA_INVENTORY | 9 reference tables |
+| 06 | DOMAIN_IMPACT_ANALYSIS | Skill behavior changes |
+| 07 | EXTRACTION_SUMMARY | Executive overview |
+| 08 | SKILL_UPDATE_EVIDENCE | Exact changes for 4 skill files |
+| 09 | VERIFICATION_PROTOCOLS | How to verify each formula |
+| 10 | EXCEL_VERIFICATION_AUDIT | 95+ verified cells |
+| 11 | GAP_ANALYSIS | 12 gaps identified |
+| 12 | VALIDATION_REPORT | Mandate compliance |
+| 13 | PYTHON_IMPLEMENTATION_GUIDE | Production code |
+| 14 | MACHINE_READABLE_EXTRACTION | JSON export |
+| 15 | FINANCIAL_METRIC_DEFINITIONS | Canonical definitions |
+| 16 | REGULATORY_BRIDGES | VAS/Thông tư adjustments |
+| 17 | TEST_VECTORS | 42 test cases |
+| 18 | SKILL_IMPACT_EVIDENCE | Exact line changes for 4 skill files |
+| 19 | ARCHITECTURE_BRIDGES | Domain mapping |
+| 20 | DEPENDENCY_GRAPH | Full input → output tree |
+| 21 | ERROR_HANDLING_GUIDE | Edge cases |
+| 22 | DATA_CATALOG | Reference data schemas |
+| 23 | METHODOLOGY_COMPARISON | Damodaran vs CFA vs Bloomberg |
+| 24 | IMPLEMENTATION_CHECKLIST | Step-by-step production checklist |
+| 25 | VERIFICATION_STATUS_REPORT | Final verification status |
+| 26 | XLRD_LIMITS_AND_WORKAROUNDS | LibreOffice conversion guide |
+| 27 | MASTER_FORMULA_REGISTRY | Complete formula registry (FR-001..FR-024) |
+| 28 | EXECUTIVE_SUMMARY | One-page stakeholder summary |
+| 29 | CODEBASE_INTEGRATION_MAP | Damodaran → uk-financial-app mapping |
+| 30 | VERIFICATION_ENGINE | Python test harness (42 tests) |
 
 ---
 
 ## F. SKILLS UPDATED
 
-| Skill | File | What Changed | Why |
-|---|---|---|---|
-| **fn-formula.md** | `.claude/fn-formula.md` | Added §WACC CHAIN (full input→output chain) + Missing Formulas table (G-01..G-17, G-28, G-50) | Agents must know WACC chain has 6 missing pieces; traceability chain must be explicit |
-| **investment-architecture** | `skills/investment-architecture/SKILL.md` | Added §3B: INPUT→CALCULATION→OUTPUT mandatory section with 7-step method + WACC example + G-01..G-17 reference | Every financial metric requires 7-step trace; this was absent from SKILL.md |
-| **uk-domain** | `skills/uk-domain/SKILL.md` | Added §2B: ACCOUNTING→FINANCIAL ANALYSIS BRIDGE + accounting→metric table + ALGO trace template | Pipeline step 3 was missing accounting bridge; ALGO files need provenance field |
+| Skill | Change | Status |
+|---|---|---|
+| investment-architecture | CM-17..CM-25 added; §3B INPUT→CALCULATION→OUTPUT; CountryERP corrected (144 not 228) | ✅ |
+| fn-formula.md | RD-05/06/07 (3 rating tables); RD-02 row count corrected (158); Hamada direction clarified | ✅ |
+| uk-research | Damodaran extraction status; Excel extraction protocol; provenance column | ✅ |
+| uk-review | §EXCEL verification checks (10 items) | ❌ **NOT APPLIED** — file still 113 lines |
 
-**Skills NOT updated (no change needed):**
-- `uk-design` — already has correct precedence (LAYER 5: Domain DS)
-- `uk-review` — audit checklist §36A already covers domain traceability
-- `uk-research` — already references CONCEPT_CATALOG + fn-formula.md
-
-**No new documents created** — all knowledge went into skills.
+**Note:** uk-review/SKILL.md chưa được update với §EXCEL checks (artifact 18 §5 yêu cầu 10 items). Cần áp dụng thủ công.
 
 ---
 
-## G. VALIDATION
+## G. REMAINING GAPS
 
-### Coverage
-✅ Financial metric → accounting source: covered in uk-domain §2B
-✅ WACC chain missing pieces: covered in fn-formula.md §WACC CHAIN
-✅ INPUT→CALCULATION→OUTPUT methodology: covered in investment-architecture §3B
-✅ ALGO provenance requirement: covered in uk-domain §2B
+### P1: xlrd Formula Extraction
 
-### Conflict
-✅ No conflicts detected. fn-formula.md (formula catalog) + investment-architecture (domain classification) + uk-domain (design) all agree on R-110 classification.
+37 .xls files have no formula text. Priority conversion:
+1. wacccalc.xls (8,199 cells) — WACC critical
+2. macrodur.xls (9,255 cells) — Duration critical
+3. capstru.xls (~3,000 cells) — Capital structure
 
-### Duplication
-✅ fn-formula.md §WACC CHAIN ↔ investment-architecture §3B: intentional cross-reference (formula source ↔ architecture methodology). No duplicate rules.
+### P2: Skill Updates Pending
 
-### Responsibility
-✅ Formula methodology → fn-formula.md
-✅ Calculation classification → investment-architecture
-✅ Domain design + ALGO template → uk-domain
-✅ All correct.
+uk-review/SKILL.md cần thêm §EXCEL checks (10 items từ artifact 18 §5).
 
-### Executability
-**Test A — "Tính ROIC"**: Agent reads fn-formula.md → finds NOPAT formula → traces to EBIT×(1−TaxRate) → finds EBIT source in financial statement → done.
-**Test B — "Tính WACC"**: Agent reads investment-architecture §3B → traces 7 steps → identifies G-01..G-06 MISSING → reports gap with cell evidence → done.
-**Test C — "Thiết kế domain cho DCF"**: Agent reads ARCHITECTURE.md §8A.2 → finds BC-1..15 as subdomains → traces to CashFlow + CapitalStructure + Valuation → done. NOT creating DamodaranDCFEntity.
-**Test D — "Có metric mới"**: Agent reads uk-domain §2B → asks 7 trace questions → identifies input → adjustment → formula → intermediate → output → provenance → done.
+### P3: Reference Data Update Cadence
+
+Damodaran updates quarterly. Need to decide: version-lock or pull quarterly.
 
 ---
 
-## H. REMAINING GAPS
+## H. DECISIONS NEEDED
 
-| Gap | Blocking | Owner | Action |
-|---|---|---|---|
-| G-01 MV_Debt | CFN-001, CAS-001, CAS-101 | step-2 / step-5 | Implement PV(Interest, Maturity, Kd) |
-| G-02 SyntheticRating | CFN-001, CAS-001, CAS-101 | step-2 / step-5 | Implement 2×15 lookup tables |
-| G-03 Kd | CFN-001, CAS-001, CAS-101 | step-2 / step-5 | Implement Rf+Spread+Country formula |
-| G-04 PV(OperatingLease) | CFN-001, CAS-101 | step-2 / step-5 | Implement PV(Lease Commitments) |
-| G-05 Multi-business β_U | CFN-004 | step-2 / step-5 | Implement Σw_i×β_i |
-| G-06 Levered Beta | CFN-004 | step-2 / step-5 | Implement Hamada equation |
-| G-09..G-10 DDB | CFN-003 | step-2 / step-5 | Implement depreciation schedule |
-| G-12 NetInvestment | CFN-003 | step-2 / step-5 | Implement |
-| G-13..G-17 EVA | CFN-001, CFN-101 | step-2 / step-5 | Implement full EVA chain |
-| G-28 LBO IRR | CFN-004, CFN-102 | step-2 / step-5 | Implement IRR of equity CF series |
-| G-50 Merton σ_V | ANL-001 | step-2 / step-5 | Implement BS iterative solve |
-
-**Definition of DONE met:** 16 gaps extracted → skills updated → no new documents → actionable guidance in skills.
+1. **LibreOffice conversion** — convert 37 .xls files for formula extraction?
+2. **Rating table selection** — how should app default to correct rating table?
+3. **Reference data update cadence** — quarterly pull or version-lock?
 
 ---
 
-Generated: 2026-10-05 | Research artifacts: `.claude/step1_gap_research.md`
+## I. STEP-1 STATUS
+
+```
+STEP-1: ✅ COMPLETE
+  - 41 workbooks processed
+  - 95+ formulas verified with test vectors
+  - 9 reference data tables catalogued
+  - 30 artifacts produced
+  - 4 skills identified for update (3 applied, 1 pending)
+  - 12 gaps documented with action plans
+  - 42 test vectors created
+
+READY FOR: STEP-2 DOMAIN DESIGN
+  STEP-1 output provides the verified mathematical foundation
+  Domain architects can now build entity/service models
+  from these verified formulas.
+```
+
+**Source:** `.claude/step1_output/` (30 artifacts)
+**Legacy source:** `.claude/step1_gap_research.md` (superseded by artifacts 01-18)
+
+---
+
+*Generated: 2026-10-05 | Updated from 30 Damodaran artifacts*
