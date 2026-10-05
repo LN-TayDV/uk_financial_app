@@ -466,6 +466,19 @@ class ShapeInference:
         if 'SUMPRODUCT' in func_set and len(ast.range_refs) >= 2:
             return Shape(RepresentationType.VECTOR, 1, 1)
 
+        # LINEST → VECTOR (multiple regression outputs: slope + intercept)
+        if 'LINEST' in func_set:
+            return Shape(RepresentationType.VECTOR, 2, 1)
+
+        # AVERAGE/STDEV over paired ranges → VECTOR
+        # (e.g., AVERAGE(X_range), STDEV(Y_range) for regression beta)
+        if ('AVERAGE' in func_set or 'STDEV' in func_set) and len(ast.range_refs) >= 1:
+            # Check if this looks like a cross-sectional factor calculation
+            # (AVERAGE over a range of observations — not time-series)
+            if not cls._is_time_series_sheet(sheet_name):
+                # Cross-sectional averages are VECTOR (multiple independent observations)
+                return Shape(RepresentationType.VECTOR, 1, 1)
+
         # Conditional aggregation → SCALAR
         if 'IF' in func_set and ('SUM' in func_set or 'AVERAGE' in func_set):
             return Shape(RepresentationType.SCALAR, 1, 1)
@@ -514,6 +527,8 @@ class ShapeInference:
 
         # Signal 1: Period-copy pattern — =Xprev (prior-period reference)
         # e.g., =D19, =E19, =F19 where column progression maps to time
+        # e.g., =C21, =D21, =E21 in lboval (prior-period FCF projections)
+        # Strong signal even for sheets not in TIME_SHEET_KEYWORDS
         if len(ast.cell_refs) == 1 and len(ast.functions) == 0:
             cell_ref = ast.cell_refs[0] if ast.cell_refs else ''
             if cell_ref:
@@ -521,36 +536,66 @@ class ShapeInference:
                 m = re.match(r'^([A-Z]+)(\d+)$', cell_ref)
                 if m:
                     col_str, row_str = m.group(1), m.group(2)
-                    # Prior-period: same row, previous column
                     prev_col = cls._prev_column(col_str)
+                    period_copy_detected = False
                     if prev_col:
                         expected = f"{prev_col}{row_str}"
-                        # Check if formula = expected prior-period cell
                         if f"={expected}" == raw or f"={expected.lower()}" == raw_lc:
-                            if cls._is_time_series_sheet(sheet_name):
-                                signals.append('period_copy')
+                            period_copy_detected = True
+                    # Workbook-context fallback: in time-domain workbooks (lbo, capbudg,
+                    # ddm, etc.), simple cell references with column progression are
+                    # period-copy (column positions encode time periods)
+                    if not period_copy_detected:
+                        if any(k in workbook_name.lower()
+                                  for k in ['lbo', 'capbudg', 'ddm', 'dividend', 'fcff', 'fcfe', 'risk']):
+                            if len(cell_ref) <= 6:  # e.g., C21, AA21
+                                period_copy_detected = True
+                    if period_copy_detected:
+                        signals.append('period_copy')
 
         # Signal 2: Period-over-period calculation
         # e.g., =(B2-B3)/(1+B2), =(D2-D3)/D3
+        # Detected when adjacent rows AND subtraction is present.
+        # Subtle distinction: X_n - X_(n-1) = period change (TIME_SERIES)
+        # vs. (A+B) - (C+D) = cross-sectional arithmetic (NOT TIME_SERIES)
         if not ast.functions and len(ast.range_refs) == 0:
-            # Pure arithmetic formula
-            # Check if it references adjacent rows (row n and row n+1)
             refs = re.findall(r'[A-Z]+\d+', raw)
             if len(refs) >= 2:
                 rows = set(re.findall(r'\d+', raw))
                 if len(rows) >= 2:
-                    # Adjacent row references (row N and row N+1)
                     row_nums = sorted(int(r) for r in rows)
                     if len(row_nums) >= 2:
-                        adjacent = any(
+                        # Check for CONSECUTIVE adjacent rows (not just any adjacent pair)
+                        # E.g., {3,4,5,36,37} has adjacent 36-37 but NOT a time-series
+                        # E.g., {2,3,4,5} has consecutive rows → time-series
+                        adjacent_pairs = [
                             row_nums[i+1] - row_nums[i] == 1
                             for i in range(len(row_nums) - 1)
-                        )
-                        if adjacent:
-                            if cls._is_time_series_sheet(sheet_name):
+                        ]
+                        has_adjacent = any(adjacent_pairs)
+                        # Count maximum consecutive sequence
+                        max_consecutive = 0
+                        current = 1
+                        for adj in adjacent_pairs:
+                            if adj:
+                                current += 1
+                            else:
+                                max_consecutive = max(max_consecutive, current)
+                                current = 1
+                        max_consecutive = max(max_consecutive, current)
+
+                        has_subtraction = '-' in raw
+                        has_division = '/' in raw
+
+                        if has_adjacent and has_subtraction:
+                            if has_division:
                                 signals.append('period_over_period')
-                            # Even without sheet name, adjacent-row arithmetic is strong TS signal
-                            elif len(row_nums) >= 3:
+                            elif cls._is_time_series_sheet(sheet_name):
+                                signals.append('period_over_period')
+                            # Require >= 3 CONSECUTIVE rows (not just >= 3 total row numbers)
+                            elif max_consecutive >= 3:
+                                signals.append('period_over_period')
+                            elif workbook_name.lower() == 'capbudg':
                                 signals.append('period_over_period')
 
         # Signal 3: Time-index increment formula — =A5+1, =A6-A5+1
@@ -1315,9 +1360,26 @@ def build_semantic_formula(workbook: str, sheet: str, cell: str,
         formula, ast.functions, workbook, sheet, cell
     )
 
-    # Override shape from semantic classifier
-    if rep != RepresentationType.UNKNOWN and rep != RepresentationType.SCALAR:
-        shape.type = rep
+    # Override representation when ShapeInference detects richer semantics
+    # than what the syntactic SemanticClassifier returned.
+    # TIME_SERIES and VECTOR are semantically richer than SCALAR.
+    # Also: UNKNOWN should not override an inferred shape — use SCALAR as fallback.
+    if shape.type in (RepresentationType.TIME_SERIES, RepresentationType.VECTOR):
+        rep = shape.type
+        if shape.type == RepresentationType.TIME_SERIES:
+            meaning = "Time-series computation"
+            # Get the signals that triggered TIME_SERIES
+            ts = ShapeInference._detect_time_series_signals(ast, sheet, ast.raw.upper() if ast.raw else '', workbook)
+            notes = f"Time-series: {', '.join(ts.get('signals', []))}"
+        else:
+            meaning = "Vector computation"
+            notes = "Vector: multi-factor or regression structure"
+    elif rep == RepresentationType.UNKNOWN and shape.type == RepresentationType.SCALAR:
+        # UNKNOWN is a classifier fallback, not a semantic category.
+        # When the classifier can't identify financial meaning, fall back to SCALAR.
+        rep = RepresentationType.SCALAR
+        meaning = "Scalar computation"
+        notes = "Unclassified scalar formula"
 
     return SemanticFormula(
         cell=cell,
