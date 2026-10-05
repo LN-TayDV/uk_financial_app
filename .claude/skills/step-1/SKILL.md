@@ -19,8 +19,8 @@ Thu thập domain knowledge từ tài liệu gốc:
 - Business rules
 - Regulatory context (VAS/Thông tư)
 
-Output: `step1_rebuild/` canonical artifacts + gap list cho step-2.
-> ⚠️ **HISTORICAL**: step-1 research phase complete (2026-10-05). Canonical artifacts: `step1_rebuild/S01_ALL_FORMULAS.md`, `step1_rebuild/S02_DOMAIN_DISCOVERY.md`, `step1_rebuild/S03_ARCHITECTURAL_GATE.md`.
+Output: `step1/` canonical artifacts + gap list cho step-2.
+> ⚠️ **HISTORICAL**: step-1 research phase complete (2026-10-05). Canonical artifacts: `step1/08_S01_ALL_FORMULAS.md`, `step1/10_S02_DOMAIN_DISCOVERY.md`, `step1/11_S03_ARCHITECTURAL_GATE.md`.
 
 ## ANTI-FABRICATION RULES (STRICT)
 
@@ -57,7 +57,7 @@ Output: `step1_rebuild/` canonical artifacts + gap list cho step-2.
 
 ## OUTPUT
 
-- Canonical artifacts: `step1_rebuild/` (S01/S02/S03)
+- Canonical artifacts: `step1/` (S01/S02/S03)
 - `MATRIX.md` — Step-1 column updated
 
 ## RESEARCH MATRIX (cho mỗi screen)
@@ -88,4 +88,4 @@ step-1 output phải cung cấp cho step-2:
 - Gap list (NEEDS_SOURCE)
 - BC mapping từ investment-architecture
 - Financial metric definitions từ Damodaran Excel
-- Formula chain from `step1_rebuild/S01_ALL_FORMULAS.md`
+- Formula chain from `step1/08_S01_ALL_FORMULAS.md`

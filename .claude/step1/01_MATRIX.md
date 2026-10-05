@@ -87,7 +87,7 @@ Step-5: Code — domain layer + UI layer
 - Q-1 DONE: Stale metadata removed
 - **uk-review SKILL.md §EXCEL (12 checks) — ✅ APPLIED**
 
-**Reports:** `.claude/step1_output.md` + `step1_rebuild/S01_ALL_FORMULAS.md` + `step1_rebuild/S01_CBM_FORMULAS.md` + `step1_rebuild/S02_DOMAIN_DISCOVERY.md` + `step1_rebuild/S03_COMPUTATIONAL_MODEL_REGISTRY.md`
+**Reports:** `.claude/step1/04_STEP1_OUTPUT.md` + `step1/08_S01_ALL_FORMULAS.md` + `step1/09_S01_CBM_FORMULAS.md` + `step1/10_S02_DOMAIN_DISCOVERY.md` + `step1/12_S03_COMPUTATIONAL_MODEL_REGISTRY.md`
 **Key artifacts:** 27_MASTER_FORMULA_REGISTRY (FR-001..FR-024), 17_TEST_VECTORS (42 cases), 30_VERIFICATION_ENGINE (Python harness), S01 formula catalog (11,412 formulas), S02 domain map (25 domains, 29 methods, 13 reference datasets), S03 Computational Model Registry (25 models, 14 operations, 4 representations)
 
 ---
