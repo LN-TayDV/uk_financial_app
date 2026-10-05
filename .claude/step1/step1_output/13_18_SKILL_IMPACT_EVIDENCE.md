@@ -198,7 +198,7 @@ Use Sm/Risky for financial institutions. Use Infrastructure for regulated utilit
 
 **Current:**
 ```markdown
-| CM-13 | Hamada Beta | β_U (unlevered beta at 0% D/C) from capstru.xlsx B50: =B39/(1+B47/(1-B47)*(1-B46))
+| CM-13 | Hamada Beta | β_U (unlevered beta at 0% D/C) from capstru.xlsx Optimal CS Worksheet B50: =B42/(1+(1-B44)*B43/F42)*(1+(1-B44)*B48)
 ```
 
 ---

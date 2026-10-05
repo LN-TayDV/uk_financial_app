@@ -187,7 +187,7 @@ Tests:  TC-WACC-09
 
 ```
 Status: ✅ VERIFIED
-Formula: β_U = β_U (unlevered beta at 0% D/C) from capstru.xlsx B50: =B39/(1+B47/(1-B47)*(1-B46))
+Formula: β_U = β_U (unlevered beta at 0% D/C) from capstru.xlsx B50: =B42/(1+(1-B44)*B43/F42)*(1+(1-B44)*B48)
 
 Implementation:
   [ ] fun hamadaUnlever(betaL: Beta, deRatio: Ratio, taxRate: Rate): Beta
@@ -229,7 +229,7 @@ Tests:  TC-WACC-11, TC-RT-01
 ```
 Status: ✅ VERIFIED
 Formula: Ke = Rf + β_L × ERP
-Source:  capstru.xlsx B26: =F5+F7*F6
+Source:  capstru.xlsx Optimal CS Worksheet B51: =$F$7+B50*$C$8
 
 Implementation:
   [ ] fun costOfEquity(rf: Rate, betaL: Beta, erp: Rate): Rate
@@ -248,7 +248,7 @@ Tests:  TC-WACC-12, TC-WACC-13
 ```
 Status: ✅ VERIFIED
 Formula: WACC = E/V × Ke + D/V × Kd_AT
-Source:  capstru.xlsx C19: =C15*C18+C16*C17
+Source:  capstru.xlsx C19: =B63*B64+C63*C64+D63*D64
 
 Implementation:
   [ ] fun wacc(equityWeight: Ratio, equityCost: Rate, debtWeight: Ratio, kdAt: Rate): Rate

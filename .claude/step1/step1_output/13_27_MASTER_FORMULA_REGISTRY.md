@@ -208,7 +208,7 @@ Test: TC-WACC-11, TC-RT-01
 ```
 Name:     Cost of Equity (CAPM)
 Formula:  Ke = Rf + β_L × ERP
-Excel:    capstru.xlsx B26: =F5+F7*F6
+Excel:    capstru.xlsx B51: =$F$7+B50*$C$8
 Domain:   BC-14 (Capital Structure)
 Category: WACC
 Status:   ✅ VERIFIED
@@ -233,7 +233,7 @@ Test: TC-WACC-12, TC-WACC-13
 ```
 Name:     Weighted Average Cost of Capital
 Formula:  WACC = (E/V) × Ke + (D/V) × Kd_AT + (P/V) × Kp
-Excel:    capstru.xlsx C19: =C15*C18+C16*C17
+Excel:    capstru.xlsx C19: =B63*B64+C63*C64+D63*D64
 Domain:   BC-6 (Analytics/Valuation)
 Category: WACC
 Status:   ✅ VERIFIED

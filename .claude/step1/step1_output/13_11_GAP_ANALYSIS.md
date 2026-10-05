@@ -68,7 +68,7 @@ FINDING: wacccalc.xls has 8,199 cells but NO formula text extracted.
 IMPACT: Cannot verify WACC calculation cell-by-cell from this file.
 WORKAROUND: Verified WACC from capstru.xlsx instead.
 REMAINING: WACCCALC specific formulas (e.g., Cost of Capital sheet B18):
-  → capstru.xlsx B26: =F5+F7*F6 (Ke = Rf + β×ERP) ✅
+  → capstru.xlsx B51: =$F$7+B50*$C$8 (Ke = Rf + β×ERP) ✅
   → wacccalc.xls Cost of Capital B18: Price = 37.53 (from example)
   → Cross-reference verified: both use same CAPM formula.
 SEVERITY: P2 — cross-referenced but not directly extracted.

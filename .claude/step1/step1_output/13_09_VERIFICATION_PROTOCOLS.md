@@ -137,7 +137,7 @@ STEP 1: Extract components
   → capstru.xlsx F6: β_L = 1.0965
   → capstru.xlsx F7: ERP = 5.75%
 STEP 2: Apply CAPM
-  → capstru.xlsx B26: =F5+F7*F6
+  → capstru.xlsx B51: =$F$7+B50*$C$8
   → Ke = Rf + β_L × ERP = 2.5% + 1.0965 × 5.75% = 8.81%
 STEP 3: Verify with wacccalc
   → wacccalc.xls Global Industry Averages: Advertising Cost of Equity = 10.43%
@@ -153,7 +153,7 @@ STEP 1: Extract components
   → capstru.xlsx C18: Ke = 8.81%
   → capstru.xlsx C17: Kd_AT = 1.74%
 STEP 2: Apply WACC formula
-  → capstru.xlsx C19: =C15*C18+C16*C17
+  → capstru.xlsx C19: =B63*B64+C63*C64+D63*D64
   → WACC = 80.52% × 8.81% + 19.48% × 1.74% = 7.10% + 0.34% = 7.44%
 STEP 3: Cross-check with wacccalc
   → wacccalc.xls Global Industry Averages: Advertising Cost of Capital = 9.16%

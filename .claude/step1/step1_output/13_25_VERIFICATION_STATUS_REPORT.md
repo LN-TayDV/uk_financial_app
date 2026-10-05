@@ -42,9 +42,9 @@
 | D9 | `=VLOOKUP(D7,A15:D29,4)` | ✅ | Spread |
 | D10 | `=F5+D9` | ✅ | Pre-tax Kd |
 | D11 | `=D10*(1-F6)` | ✅ | After-tax Kd |
-| B26 | `=F5+F7*F6` | ✅ | CAPM Ke |
-| C19 | `=C15*C18+C16*C17` | ✅ | WACC |
-| B50 | `=B39/(1+B47/(1-B47)*(1-B46))` | ✅ | Hamada unlever |
+| B51 | `=$F$7+B50*$C$8` | ✅ | CAPM Ke |
+| E19 | `=E15*(1-E12)+E17*E12` | ✅ | WACC (with leases) |
+| B50 | `=B42/(1+(1-B44)*B43/F42)*(1+(1-B44)*B48)` | ✅ | Hamada unlever |
 | C33 | `=SUM(C27:C32)` | ✅ | PV(Leases) |
 
 ### 2.2 FCFF Chain (fcffginzu.xlsx)

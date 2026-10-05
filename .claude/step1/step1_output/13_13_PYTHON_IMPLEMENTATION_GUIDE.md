@@ -216,27 +216,29 @@ assert interest_coverage_ratio(100, 0) == 10_000_000 # No debt
 ### WC-02/WC-03: Hamada Beta Unlevering & Relevering
 
 ```python
-def hamada_unlever(beta_l: float, de_ratio: float, tax_rate: float) -> float:
+def hamada_unlever(beta_l: float, ebitda: float, mv_equity: float, tax_rate: float) -> float:
     """
-    β_U = β_L / (1 + D/E × (1 − t))
+    β_U = β_L_current / (1 + (1 − t) × EBITDA / MV_Equity)
 
-    Excel: capstru.xlsx Optimal CS B50: =B39/(1+B47/(1-B47)*(1-B46))
+    Excel: capstru.xlsx Optimal CS Worksheet B50: =B42/(1+(1-B44)*B43/F42)*(1+(1-B44)*B48)
     Verification: openpyxl ✅
+    Result: B50 = 0.861791468261517 [Label: β_U Unlevered Beta at 0% D/C]
 
     Args:
-        beta_l: Levered beta (includes financial risk)
-        de_ratio: Debt-to-Equity ratio (decimal, e.g., 0.25 = 25% D/E)
-        tax_rate: Marginal tax rate (decimal, e.g., 0.25 = 25%)
+        beta_l_current: Levered beta at current capital structure (B42)
+        ebitda: Earnings before interest, taxes, depreciation (B43)
+        mv_equity: Market value of equity (F42)
+        tax_rate: Marginal tax rate (B44)
 
     Returns:
-        Unlevered beta (business risk only)
+        Unlevered beta (business risk only, beta at 0% D/C)
 
     Raises:
         ValueError: If tax_rate < 0 or tax_rate >= 1 (unusual)
     """
     if not (0 <= tax_rate < 1):
         raise ValueError(f"Tax rate must be in [0,1), got {tax_rate}")
-    return beta_l / (1 + de_ratio * (1 - tax_rate))
+    return beta_l / (1 + (1 - tax_rate) * ebitda / mv_equity)
 
 
 def hamada_relever(beta_u: float, de_ratio: float, tax_rate: float) -> float:
@@ -448,7 +450,7 @@ def cost_of_equity_capm(
     """
     Ke = Rf + β_L × ERP
 
-    Excel: capstru.xlsx Cost of Capital B26: =F5+F7*F6
+    Excel: capstru.xlsx Optimal CS Worksheet B51: =$F$7+B50*$C$8
     Verification: openpyxl ✅
 
     Args:
@@ -488,7 +490,7 @@ def wacc(
     WACC = (E/V) × Ke + (D/V) × Kd_AT + (P/V) × Kp
 
     Excel: wacccalc.xls Global Industry Averages M column (xlrd)
-           capstru.xlsx Cost of Capital C19: =C15*C18+C16*C17 (openpyxl)
+           capstru.xlsx Cost of Capital C19: =B63*B64+C63*C64+D63*D64 (openpyxl)
     Verification: cross-ref ✅
 
     Args:

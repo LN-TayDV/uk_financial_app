@@ -207,7 +207,7 @@ FORMULA:  WACC = w_e × Ke + w_d × Kd_AT
           where w_e = MV_Equity / (MV_Equity + MV_Debt)
                 w_d = MV_Debt / (MV_Equity + MV_Debt)
 EXCEL:    capstru.xlsx Optimal CS Worksheet C19:
-          =C15*C18+C16*C17
+          =B63*B64+C63*C64+D63*D64
           C15 [Label: MV Equity weight] = C4/(C4+C5+C7) = 0.8052 (80.52%)
           C18 [Label: Ke at 10% D/C] = $F$7+C50*$C$8 = 0.09696 (from WC-08)
           C16 [Label: MV Debt weight] = (C5+C7)/(C4+C5+C7) = 0.1948 (19.48%)
@@ -897,7 +897,8 @@ EXCEL:    fcffginzulambda.xlsx Option Value:
 
 | WC-08 | CAPM Ke | capstru.xlsx | Optimal CS | B51 | ✅ VERIFIED: =$F$7+B50*$C$8, Rf+β×ERP |
 
-| WC-09 | WACC | capstru.xlsx | Optimal CS | C19 | ✅ VERIFIED: =C15*C18+C16*C17, w×Ke+w×Kd_AT |
+| WC-09 | WACC | wacccalc.xlsx | Cost of Capital | E64 | ✅ VERIFIED: =B63*B64+C63*C64+D63*D64, w_e×Ke+w_d×Kd_AT+w_p×Kp |
+| WC-09b | WACC (with leases) | capstru.xlsx | Optimal CS | E19 | ✅ VERIFIED: =E15*(1-E12)+E17*E12, Ke×(1-D/E)+Kd_AT×D/E |
 
 | WC-10 | Beta Blend | wacccalc.xls | Cost of Capital | H38:L68 | 🔢 xlrd |
 | WC-11 | Country ERP | wacccalc.xls | Country ERP | entire | 🔢 xlrd |

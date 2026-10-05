@@ -152,8 +152,8 @@ Edge Cases:
 ### WM-06: Unlevered Beta (β_U)
 
 ```
-Formula:    β_U = β_L / (1 + D/E × (1 − t))
-Excel:      capstru.xlsx Optimal CS B50: =B39/(1+B47/(1-B47)*(1-B46))
+Formula:    β_U = β_L / (1 + (1 − t) × EBITDA / MV_Equity)
+Excel:      capstru.xlsx Optimal CS Worksheet B50: =B42/(1+(1-B44)*B43/F42)*(1+(1-B44)*B48)
 Unit:       decimal (dimensionless)
 
 Accounting Meaning:
@@ -205,7 +205,7 @@ Interpretation:
 
 ```
 Formula:    Ke = Rf + β_L × ERP
-Excel:      capstru.xlsx Cost of Capital B26: =F5+F7*F6
+Excel:      capstru.xlsx Optimal CS Worksheet B51: =$F$7+B50*$C$8
 Unit:       decimal (e.g., 0.0881 = 8.81%)
 
 Accounting Meaning:
@@ -229,7 +229,7 @@ Interpretation:
 ```
 Formula:    WACC = (E/V) × Ke + (D/V) × Kd_AT + (P/V) × Kp
 Excel:      wacccalc.xls Global Industry Averages M column
-             capstru.xlsx Cost of Capital C19: =C15*C18+C16*C17
+             capstru.xlsx Cost of Capital C19: =B63*B64+C63*C64+D63*D64
 Unit:       decimal (e.g., 0.0916 = 9.16%)
 
 Accounting Meaning:

@@ -134,7 +134,7 @@ Arrows: dependency direction (A → B means A is needed to compute B)
   │
   └→ [CALC: WACC]
         Formula: WACC = E/V × Ke + D/V × Kd_AT
-        Source: wacccalc.xls M column, capstru.xlsx C19
+        Source: wacccalc.xlsx E64 (WACC = w×Ke + w×Kd_AT), capstru.xlsx E19 (WACC with leases = Ke×(1-D/E)+Kd_AT×D/E)
         Output: WACC (decimal)
         │
         ├→ [INPUT: Equity Weight (E/V)]
@@ -417,7 +417,7 @@ Level 7 — ENTERPRISE OUTPUTS
 | capstru.xlsx D11 | Kd_AT | 3 | Kd, Tax |
 | capstru.xlsx B50 = β_U (unlevered beta at 0% D/C), D/E, Tax |
 | capstru.xlsx B26 | Ke | 3 | Rf, β_L, ERP |
-| capstru.xlsx C19 | WACC | 4 | Ke, Kd_AT, E/V, D/V |
+| capstru.xlsx E19 | WACC (with leases) | 4 | Ke, D/E, Kd_AT |
 | fcffginzu.xlsx B20 | d1 | 1 | S, K, r, q, σ, T |
 | fcffginzu.xlsx B23 | d2 | 1 | d1, σ, T |
 | fcffginzu.xlsx B21 | N(d1) | 2 | d1 |

@@ -258,7 +258,7 @@ Evidence: B18 = Rf + Beta × ERP
 ```
 
 **Now verifiable at cell level** with evidence from:
-- capstru.xlsx B26: `=F5+F7*F6` (Rf + β_L × ERP)
+- capstru.xlsx B51: `=$F$7+B50*$C$8` (Rf + β_L × ERP)
 - fcffginzu.xlsx Cost of capital K5: `=IF(J5=0,0,I5*J5)` (country-weighted ERP)
 
 ---

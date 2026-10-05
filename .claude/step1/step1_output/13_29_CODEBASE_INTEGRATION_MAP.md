@@ -591,9 +591,10 @@ After implementation, verify each formula against Damodaran:
 
 - [ ] FR-001: ICR capstru.xlsx D7 = `=IF(F4>0,F3/F4,10000000)` → test TC-WACC-02
 - [ ] FR-002: Rating capstru.xlsx D8 = `=VLOOKUP(D7,A15:D29,3)` → test TC-WACC-04
-- [ ] FR-006: Hamada capstru.xlsx B50 = `=B39/(1+B47/(1-B47)*(1-B46))` → test TC-WACC-10
-- [ ] FR-008: CAPM capstru.xlsx B26 = `=F5+F7*F6` → test TC-WACC-12
-- [ ] FR-009: WACC capstru.xlsx C19 = `=C15*C18+C16*C17` → test TC-WACC-14
+- [ ] FR-006: Hamada capstru.xlsx B50 = `=B42/(1+(1-B44)*B43/F42)*(1+(1-B44)*B48)` → test TC-WACC-10
+- [ ] FR-008: CAPM capstru.xlsx B51 = `=$F$7+B50*$C$8` → test TC-WACC-12
+- [ ] FR-009: WACC wacccalc.xlsx E64 = `=B63*B64+C63*C64+D63*D64` → test TC-WACC-14
+  - Note: capstru.xlsx E19 = `=E15*(1-E12)+E17*E12` (WACC with operating leases)
 - [ ] FR-017: d1 fcffginzu.xlsx B20 → test TC-BS-01
 - [ ] FR-020: Call fcffginzu.xlsx C26 → test TC-BS-04
 - [ ] FR-021: Country ERP wacccalc.xls → TC-CRP-01 (Vietnam = 12.5%)

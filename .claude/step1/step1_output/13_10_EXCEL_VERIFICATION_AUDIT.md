@@ -31,14 +31,26 @@
 | D10 | `=F5+D9` | Pre-tax Kd = Rf + Spread | ✅ |
 | D11 | `=D10*(1-F6)` | After-tax Kd = Kd × (1−Tax) | ✅ |
 
-### Sheet: Optimal CS
+### Sheet: Optimal CS Worksheet
 
-| Cell | Formula | Meaning | Verified |
+| Cell | Formula (openpyxl verified) | Value | Meaning |
 |---|---|---|---|
-| B50 | `=B39/(1+B47/(1-B47)*(1-B46))` | β_U = β_L / (1 + D/E × (1−t)) — UNLEVER | ✅ |
-| B39 | `=B50*(1+B47/(1-B47)*(1-B46))` | β_L = β_U × (1 + D/E × (1−t)) — RELEVER | ✅ |
-| B46 | Tax rate input | — | ✅ |
-| B47 | D/C ratio input | — | ✅ |
+| B42 | `=F4` | 1.02 | Levered β (current) |
+| B43 | `=C5+C7` | 44,850 | EBITDA (NOT D/E ratio) |
+| B44 | `=I6` | 0.25 | Tax rate |
+| F42 | `=C4` | 183,230 | MV Equity |
+| B47 | `0` | 0 | D/C ratio at 0% (no debt) |
+| B48 | `=B47/(1-B47)` | 0 | D/E at 0% D/C |
+| **B50** | `=B42/(1+(1-B44)*B43/F42)*(1+(1-B44)*B48)` | **0.8618** | **β_U (Unlevered Beta at 0% D/C)** — NOT β_L |
+| C50 | `=$B50*(1+(1-C69)*C48)` | 0.9336 | β_L at 10% D/C — RELEVER |
+| D50 | `=$B50*(1+(1-D69)*D48)` | 1.0234 | β_L at 20% D/C |
+| F50 | `=$B50*(1+(1-F69)*F48)` | 1.3529 | β_L at 40% D/C |
+| **B51** | `=$F$7+B50*$C$8` | **0.0960** | **Ke at 0% D/C = Rf + β_U × ERP** |
+| F51 | `=$F$7+F50*$C$8` | 0.1284 | Ke at 40% D/C |
+
+**Hamada Formula:** β_U = β_L_current / (1 + (1−t) × EBITDA / MV_Equity)
+Damodaran uses **EBITDA/MV_Equity** as leverage metric, NOT D/E ratio.
+B50 at 0% D/C = unlevered beta (business risk only). C50/F50 = relevered at target D/C.
 
 ### Sheet: Operating Leases
 

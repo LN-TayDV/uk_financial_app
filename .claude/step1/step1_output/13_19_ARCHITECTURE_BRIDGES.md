@@ -116,9 +116,9 @@ Reference Data:
 
 ```
 Damodaran:
-  Cell: capstru.xlsx B26
-  Formula: =F5+F7*F6
-  Meaning: Ke = Rf + β_L × ERP
+  Cell: capstru.xlsx Optimal CS Worksheet B51
+  Formula: =$F$7+B50*$C$8
+  Meaning: Ke = Rf + β_U × ERP
 
 Domain Mapping:
   Entity: CostOfEquity (VO)
@@ -140,7 +140,7 @@ Reference Data:
 ```
 Damodaran:
   Cell: capstru.xlsx C19
-  Formula: =C15*C18+C16*C17
+  Formula: =B63*B64+C63*C64+D63*D64
   Meaning: E/V × Ke + D/V × Kd_AT
 
 Domain Mapping:

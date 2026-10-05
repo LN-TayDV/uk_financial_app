@@ -108,7 +108,7 @@ STEP 5: Kd_AT = Kd × (1 − Tax)                                              �
   → capstru.xlsx D11: =D10*(1-F6) ✅                                         │
                                                                              │
 STEP 6: β_U (unlevered beta at 0% D/C) from capstru.xlsx B50 = β_U (unlevered beta at 0% D/C) × ERP  [CAPM]                                         │
-  → capstru.xlsx B26: =F5+F7*F6 ✅                                          │
+  → capstru.xlsx B51: =$F$7+B50*$C$8 ✅                                          │
                                                                              │
 STEP 8: WACC = E/V × Ke + D/V × Kd_AT                                       │
   → wacccalc.xls M column 🔢                                               │
