@@ -512,7 +512,7 @@ Applied using `DDD-DECISION-FRAMEWORK.md` decision nodes.
 > Bằng chứng R-102: cùng language · cùng team · **1 deployment unit** (`fn.ctx/func`) ·
 > FCFF/FCFE/EVA dùng chung `CapitalInvested`. Chi tiết: `uk-damodaran/SKILL.md` §5.1.
 >
-> **Cập nhật 2026-10-05:** §8A.2 được bổ sung evidence từ `.claude/step1/DAMODARAN_REGISTRY.md`
+> **Cập nhật 2026-10-05:** §8A.2 được bổ sung evidence từ `.claude/step1/06_DAMODARAN_REGISTRY.md`
 > (3 workbook × 2,500 formulas đã extract bằng openpyxl). Trạng thái:
 > - ✅ = verified (cell reference từ openpyxl extraction)
 > - ⚠️ = partial (logic verified, formula missing)

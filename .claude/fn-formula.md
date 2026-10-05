@@ -90,7 +90,7 @@ disable-model-invocation: false
 
 ## WACC CHAIN — Input → Calculation → Output
 
-> **Source**: Damodaran `wacccalc.xls`, `levbeta.xls` + `verification/step1/S03_ARCHITECTURAL_GATE.md` §3 gap list
+> **Source**: Damodaran `wacccalc.xls`, `levbeta.xls` + `verification/step1/11_S03_ARCHITECTURAL_GATE.md` §3 gap list
 > Every intermediate calculation MUST be traceable. No black-box aggregation.
 > ⚠️ **FORMULA LINEAGE MANDATE (§38–§57)**: Each formula must be traced recursively to leaf nodes.
 > Each cell must be classified: TRUE INPUT / CALCULATED VALUE / DERIVED VALUE / REFERENCE DATA / EXTERNAL DATA / ASSUMPTION / CONSTANT / LINKED CELL / UNKNOWN.
@@ -183,7 +183,7 @@ Option D: Support all three (configurable per entity)
 
 ### Missing Formulas (G-01..G-06, G-13..G-17)
 
-> ⚠️ **§38–§57 MANDATE**: All cells listed as "inputs" below are CELL VALUES from .claude/step1/step1_gap_research.md (moved to archive)
+> ⚠️ **§38–§57 MANDATE**: All cells listed as "inputs" below are CELL VALUES from .claude/step1/03_STEP1_GAP_RESEARCH.md (moved to archive)
 > **Cell FORMULAS were NOT read** (xlrd unavailable). Each must be traced to leaf node before implementation.
 
 | Gap | Formula | Cell Evidence | Leaf Verified | Status |
@@ -202,7 +202,7 @@ Option D: Support all three (configurable per entity)
 | G-28 | LBO IRR | lboval.xls R70,75,101 | ❌ xlrd limitation | ⚠️ NEEDS_IMPL |
 | G-50 | Merton σ_V from σ_E | equity.xls R20-24 | ❌ xlrd limitation | ⚠️ NEEDS_IMPL |
 
-Full cell evidence: .claude/step1/step1_gap_research.md
+Full cell evidence: .claude/step1/03_STEP1_GAP_RESEARCH.md
 Extracted formulas: `.claude/capstru_analysis.json`
 
 ### Reference Data — WACC Parameters (from Damodaran workbooks)
@@ -467,4 +467,4 @@ VLOOKUP is the same function — but the lookup dataset, key, and returned attri
 ### §85.8 Damodaran Registry Cross-Reference
 
 All 6-layer formula analysis for Damodaran workbooks is recorded in:
-`.claude/step1/DAMODARAN_REGISTRY.md` — §2 (FM registry) + §4–§6 (CM mechanism chain with formula-level analysis).
+`.claude/step1/06_DAMODARAN_REGISTRY.md` — §2 (FM registry) + §4–§6 (CM mechanism chain with formula-level analysis).

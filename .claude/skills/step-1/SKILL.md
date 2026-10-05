@@ -51,7 +51,7 @@ Output: `step1_rebuild/` canonical artifacts + gap list cho step-2.
 1. List all 68 SPEC.md files in .claude/screens/
 2. Với mỗi SPEC: extract §1 purpose, §4 wireframe context
 3. Với mỗi concept: grep nguồn → VERIFIED hoặc NEEDS_SOURCE
-4. Verify gaps: .claude/step1/S03_ARCHITECTURAL_GATE.md §3
+4. Verify gaps: .claude/step1/11_S03_ARCHITECTURAL_GATE.md §3
 5. Update MATRIX.md Step-1 status = DONE
 ```
 

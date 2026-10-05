@@ -100,7 +100,7 @@ SOURCE TRACEABILITY
 - Agent khác phải biết SyntheticRating có 2 lookup tables (15 bands mỗi)
 
 **WACC chain (G-01..G-06, G-13..G-17):** xem `fn-formula.md` §WACC CHAIN.
-**Damodaran verified mechanism chain (CM-01..CM-16):** xem `.claude/step1/DAMODARAN_REGISTRY.md` §8A.
+**Damodaran verified mechanism chain (CM-01..CM-16):** xem `.claude/step1/06_DAMODARAN_REGISTRY.md` §8A.
 
 **Operating Lease (CM-11 — verified):** PV(OperatingLease) = `=B_n/(1+r)^n` per year (years 1–5) + annuity for residual.
 `capstru.xlsx` Operating leases C33: `=SUM(C27:C32)`. EBIT adjustment: `=D20+E7-C33/(5+D23)`.
