@@ -37,7 +37,7 @@ mỗi action trace được về use case, mỗi DTO field có nguồn.**
 ```
 1. Đọc SPEC.md (toàn bộ)
 2. Đọc CONCEPT_CATALOG (tra cứu metric đã research)
-3. Tra cứu fn-formula.md (công thức)
+3. Tra cứu fn-formula.md + ACCOUNTING BRIDGE (công thức + INPUT chain)
 4. Thiết kế bounded context + entity
 5. Viết entity/design.md
 6. Viết usecase/UC-*.md
@@ -45,6 +45,63 @@ mỗi action trace được về use case, mỗi DTO field có nguồn.**
 8. Viết DTO definition (trong SPEC.md §7)
 9. Update MATRIX.md
 ```
+
+## 2B. ACCOUNTING → FINANCIAL ANALYSIS BRIDGE
+
+> **Bắt buộc cho mọi financial metric.** Không trace được → metric = NOT READY.
+
+```
+Financial Statement (Accounting)
+    ↓
+Adjustment Items
+    ↓
+Adjusted Input
+    ↓
+Formula Chain (fn-formula.md)
+    ↓
+Output Metric
+```
+
+**Accounting → metric trace:**
+
+| Accounting Item | Financial Metric | Adjustment |
+|---|---|---|
+| EBIT | NOPAT | ×(1−TaxRate) |
+| D&A | FCFF component | +D&A (non-cash add-back) |
+| CapEx | FCFF / FCFE | −CapEx |
+| ΔNWC | FCFF | −ΔNWC |
+| Interest Expense | MV_Debt | → PV(Interest, Maturity, Kd) |
+| Operating Lease | MV_Debt adj. | → PV(Lease Commitments, Kd) |
+| Total Debt | WACC weights | → Market Value conversion |
+| Revenue | DSO, Growth | Period-based |
+| COGS | DIO | Period-based |
+| Accounts Payable | DPO | Period-based |
+| Book Debt | Kd | → Synthetic Rating → Spread |
+
+**Every ALGO file MUST contain:**
+- Input source (accounting origin)
+- Adjustment steps (if any)
+- Intermediate calculations
+- Output
+- Provenance (Damodaran cell / VAS article / user interview)
+
+**Example ALGO trace:**
+```
+ALGO: calculate_WACC
+  INPUT: InterestExpense (Income Statement) → SyntheticRating → DefaultSpread → Kd
+  INPUT: β_U (Industry Beta table) → Hamada → β_L
+  INPUT: Rf + ERP (Market Data)
+  WEIGHT: MV_Debt (PV calc) + MV_Equity (Market)
+  OUTPUT: WACC
+  PROVENANCE: wacccalc.xls "Synthetic rating" · wacccalc.xls R54 · wacccalc.xls R12
+  STATUS: ⚠️ G-01..G-06 MISSING — MV_Debt, SyntheticRating, Kd not in FormulaCatalog
+```
+
+**APA domain ALGO must specify AR basis:**
+- DSO uses `averageAR = (beginningAR + endingAR) / 2`
+- ⚠️ **CRITICAL**: Is `averageAR` gross AR or net of provision? SPEC.md does not define.
+- Damodaran convention: uses ending balance (not average), typically net of provision
+- Until SPEC.md clarifies: DSO formula is INCOMPLETE (needs AR basis decision)
 
 ---
 

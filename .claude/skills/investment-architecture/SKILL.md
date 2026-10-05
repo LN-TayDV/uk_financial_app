@@ -64,6 +64,50 @@ BẮT  DOMAIN → ENTITY RESEARCH → ENTITY MODEL là bước bắt buộc
 
 Một metric chỉ có **một** canonical definition và **một** source of truth.
 
+## 3B. INPUT → CALCULATION → OUTPUT (mandatory for every financial metric)
+
+> **Đây là bước Bắt BUộC cho mọi financial calculation.** Không bỏ qua. Không tóm tắt.
+
+```
+RAW DATA (Accounting / Financial Statement)
+    ↓ NORMALIZATION
+NORMALIZED INPUT
+    ↓ ADJUSTMENT
+ADJUSTED INPUT
+    ↓ FORMULA
+INTERMEDIATE CALCULATION
+    ↓ FORMULA
+OUTPUT (Analytics / Screen KPI)
+    ↓ PROVENANCE
+SOURCE TRACEABILITY
+```
+
+**Every material financial calculation MUST identify all 7 steps:**
+
+| Step | Question | Example |
+|---|---|---|
+| 1. RAW DATA | Data nằm ở đâu trong financial statement? | EBIT from Income Statement |
+| 2. NORMALIZATION | Cần biến đổi gì trước khi dùng? | EBIT = Revenue − Operating Expenses |
+| 3. ADJUSTMENT | Có adjustment nào (one-off, extraordinary, non-cash)? | Add back D&A, subtract CapEx |
+| 4. FORMULA | Công thức chuẩn ở đâu? | Damodaran wacccalc.xls Row X |
+| 5. INTERMEDIATE CALC | Kết quả trung gian nào là đầu vào tiếp? | NOPAT = EBIT × (1 − Tax) |
+| 6. OUTPUT | Kết quả cuối là gì? | WACC, ROIC, EVA |
+| 7. PROVENANCE | Nguồn gốc của từng bước? | Cell reference, sheet name, file |
+
+**Tại sao bước này bắt buộc:**
+- Agent khác phải trace được WACC về EBIT/Interest Expense/Risk-Free Rate
+- Agent khác phải biết MV_Debt cần PV(Interest, Maturity, Kd) và đang MISSING
+- Agent khác phải biết SyntheticRating có 2 lookup tables (15 bands mỗi)
+
+**WACC chain đang MISSING (G-01..G-06, G-13..G-17):** xem `fn-formula.md` §WACC CHAIN.
+
+**Operating Lease OPEN ISSUE:** WACC calculation depends on Operating Lease treatment.
+Three options — BA decision required before WACC can be finalized:
+- VAS (assumed): rent = expense, no debt adjustment
+- IFRS 16 (assumed): ROU + liability on balance sheet
+- Damodaran: analytical debt adjustment only (PV added to debt for WACC weights)
+See `fn-formula.md` §Operating Lease Three-Layer Reconciliation.
+
 ## 4. ROUTING — câu hỏi → nơi trả lời
 
 | Task | Vào | Đọc |

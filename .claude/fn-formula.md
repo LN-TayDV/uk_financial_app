@@ -85,3 +85,111 @@ disable-model-invocation: false
 - **Convergence failure**: XIRR/IRR max iterations, fallback.
 
 > **Validation**: Each formula MUST have test cases in `uk.core/tests/test_formula_*.py` with known inputs/expected outputs (golden master).
+
+---
+
+## WACC CHAIN — Input → Calculation → Output
+
+> **Source**: Damodaran `wacccalc.xls`, `levbeta.xls`, cell-level extraction (step1_gap_research.md)
+> Every intermediate calculation MUST be traceable. No black-box aggregation.
+
+```
+INPUT LAYER (from Accounting / Financial Statement)
+├── Revenue · EBIT · Tax Rate · D&A · CapEx · ΔNWC
+├── Total Debt (book value) · Interest Expense
+├── Risk-Free Rate (Rf) · Equity Risk Premium (ERP)
+├── Unlevered Beta (β_U) · Industry classification
+├── Operating Lease commitments (annual)
+└── Country Risk Premium
+
+ACCOUNTING → NORMALIZATION BRIDGE
+├── EBIT = Revenue − Operating Expenses (no interest, no tax)
+├── NOPAT = EBIT × (1 − Tax Rate)
+│   → ⚠️ Adjustment list BLOCKED: no VAS source for EBIT adjustment items
+│   → Known from Damodaran: projected EBIT × (1-t), adjustment implicit in model structure
+│   → For Vietnamese companies: non-recurring, extraordinary, pension, lease adjustments unknown
+├── Operating Income = EBIT (if no non-operating items)
+└── Reported → Adjusted adjustments (⚠️ pending VAS source for complete list)
+
+INTERMEDIATE CALCULATIONS (each = separate formula with provenance)
+├── [G-02] SyntheticRating: ICR = EBIT / Interest Expense
+│   → lookup table 1: ICR → Rating (15 bands, Aaa→C)
+│   → lookup table 2: Rating → Default Spread (15 bands)
+│   → Source: wacccalc.xls "Synthetic rating" sheet
+├── [G-03] Kd (Pre-tax cost of debt) = Rf + DefaultSpread + CountrySpread
+│   → Source: wacccalc.xls Row 12 (Rf=2.5%, Spread=0.4%, Country=0% → Kd=2.9%)
+├── [G-01] MV_Debt = PV(Interest Expense, Maturity, Kd)
+│   → ⚠️ NO CIRCULARITY in Damodaran approach:
+│   → Kd comes from SyntheticRating (ICR = EBIT/Interest Expense → Rating → Spread)
+│   → ICR uses Interest Expense from income statement, NOT MV_Debt
+│   → Source: wacccalc.xls Row 54 (IntExp=56, Mat=3yr, Kd=3.5% → MV=1058.83)
+├── [G-04] PV(Operating Lease) = Σ Commitment_t / (1+Kd)^t
+│   → 5-year commitments + beyond-year-5 residual value
+│   → Source: wacccalc.xls "Operating lease" Row 27 (PV=1127.92)
+├── [G-06] Levered Beta = β_U × (1 + D/E × (1 − Tax Rate))
+│   → ⚠️ Hamada equation — CONVENTION: use MARKET VALUE D/E, not book value
+│   → D/E = MV_Debt / MarketCap (equity = price × shares outstanding)
+│   → Source: levbeta.xls Rows 19-29 (β_U=1.285, t=36%)
+├── Ke (Cost of Equity) = CAPM = Rf + β_L × ERP
+│   → Source: wacccalc.xls #85-88
+
+WEIGHTED AVERAGE COST OF CAPITAL
+├── MV_Debt + MV_Equity = Capital Base
+├── Weight_D = MV_Debt / Capital Base
+├── Weight_E = MV_Equity / Capital Base
+└── WACC = Weight_E × Ke + Weight_D × Kd × (1 − Tax Rate)
+    → FormulaCatalog #89
+
+OUTPUT (downstream consumers)
+├── FCFF = NOPAT + D&A − CapEx − ΔNWC
+├── FCFE = FCFF − Net Borrowing + ΔDebt
+├── Enterprise Value = Σ PV(FCFF) + PV(Terminal Value)
+└── Equity Value = EV − MV_Debt + Excess Cash
+```
+
+### Operating Lease — Three-Layer Reconciliation
+
+> ⚠️ **OPEN ISSUE**: This is a BA policy decision required before implementation.
+
+| Layer | Treatment | Authority | Impact on EBIT | Impact on Balance Sheet | Status |
+|---|---|---|---|---|---|
+| **Accounting (VAS)** | Rent = P&L expense; no asset/liability | ASSUMED — NOT VERIFIED | Reduces EBIT via rent expense | No debt adjustment | BLOCKED |
+| **IFRS 16** | ROU asset + Lease liability; D&A + interest expense | ASSUMED — NOT VERIFIED | D&A replaces rent; adds interest | Adds ROU + liability | BLOCKED |
+| **Damodaran** | PV of commitments = analytical debt; EBIT adjusted | wacccalc.xls "Op. lease" | Rent removed; depreciation added | PV added to debt (WACC weights only) | ✅ Extracted |
+
+**Damodaran's analytical treatment (extracted):**
+- `PV_Lease = Σ(Commitment_t / (1+Kd)^t)` + perpetuity for beyond-year-5
+- `Debt Value of leases` → added to total debt for WACC weight calculation
+- `Depreciation on Lease Asset` → reduces EBIT (replaces rent expense)
+- `Adjustment to Operating Earnings` → increases EBIT (rent expense removed)
+- `Adjustment to Depreciation` → adds back D&A
+
+**Damodaran does NOT change accounting treatment** — this is an analytical adjustment only.
+
+**System decision needed** (BA required):
+```
+Option A: Follow VAS (rent = expense, no debt) — requires VAS primary source
+Option B: Follow IFRS 16 (ROU + liability) — requires IFRS 16 Vietnamese adoption research
+Option C: Follow Damodaran (analytical adjustment only) — implementable now
+Option D: Support all three (configurable per entity)
+```
+
+### Missing Formulas (G-01..G-06, G-13..G-17)
+
+| Gap | Formula | Cell Evidence | Convention | Status |
+|-----|---------|-------------|------------|--------|
+| G-01 | MV_Debt = PV(Interest, Maturity, Kd) | wacccalc.xls R54 | NO circularity (ICR from Interest Expense, not MV_Debt) | ⚠️ NEEDS_IMPL |
+| G-02 | SyntheticRating(ICR) → Rating → Spread | wacccalc.xls "Synthetic rating" | Discrete band assignment (no interpolation) | ⚠️ NEEDS_IMPL |
+| G-03 | Kd = Rf + DefaultSpread + CountrySpread | wacccalc.xls R12 | — | ⚠️ NEEDS_IMPL |
+| G-04 | PV(Operating Lease) | wacccalc.xls "Op. lease" R27 | Analytical adjustment only (not accounting change) | ⚠️ NEEDS_IMPL |
+| G-05 | Multi-business β_U = Σ w_i×β_U_i | wacccalc.xls R38-40 | Revenue-weighted average | ⚠️ NEEDS_IMPL |
+| G-06 | Levered Beta (Hamada) | levbeta.xls R19-29 | ⚠️ Use MARKET VALUE D/E (not book value) | ⚠️ NEEDS_IMPL |
+| G-13 | PV(EVA) = Σ EVA_t/(1+WACC)^t | evavaln.xls EVA R6 | ⚠️ NEEDS_IMPL |
+| G-14 | Cumulative WACC = Π(1+WACC_i) | evavaln.xls EVA R21 | ⚠️ NEEDS_IMPL |
+| G-15 | Spread Charge = WACC × CI_prev | evavaln.xls EVA R2 | ⚠️ NEEDS_IMPL |
+| G-16 | EVA TV = EVA_n×(1+g)/(WACC-g) | evavaln.xls EVA R4 | ⚠️ NEEDS_IMPL |
+| G-17 | CI_t = CI_{t-1}+CapEx-D&A+ΔWC | evavaln.xls EVA R16-19 | ⚠️ NEEDS_IMPL |
+| G-28 | LBO IRR | lboval.xls R70,75,101 | ⚠️ NEEDS_IMPL |
+| G-50 | Merton σ_V from σ_E | equity.xls R20-24 | ⚠️ NEEDS_IMPL |
+
+Full cell evidence: `.claude/step1_gap_research.md`
