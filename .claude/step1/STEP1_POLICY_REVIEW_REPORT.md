@@ -23,15 +23,15 @@ INCOMPLETE — 1 P0 ROOT CAUSE, 3 P1 FINDINGS, EXPLICIT GAPS NOTED
 |---|---|---|
 | Source Integrity | **1/10** | No original documents downloaded |
 | Original Document Coverage | **0/10** | 0 of 12 documents downloaded |
-| Legal Extraction | **2/10** | Rules extracted from inference only, no article numbers |
-| Temporal Correctness | **4/10** | Document chain identified (supersession) but dates unverified |
+| Legal Extraction | **1/10** | Rules from inference, wrong doc reference, no article numbers |
+| Temporal Correctness | **4/10** | Document chain identified but dates unverified |
 | Applicability | **5/10** | Defined but unverified |
-| Mathematical Semantics | **6/10** | Defined correctly for rules extracted, but window size uncertain |
-| Financial Semantics | **5/10** | Defined for TNCN tax, wash sale, VAS compliance, but unverified |
-| Calculation Correctness | **4/10** | Math verified for rate; wash sale window unverified |
+| Mathematical Semantics | **2/10** | Tax calculation wrong base (gains vs proceeds) + wrong rate (0.2% vs likely 0.1%) |
+| Financial Semantics | **3/10** | Tax calculation semantics lost; other rules partially defined |
+| Calculation Correctness | **1/10** | P0-002: Tax base wrong, rate wrong, example shows 10x difference |
 | Provenance | **0/10** | All blank — no trace to document article |
-| Domain Readiness | **5/10** | 10 candidates mapped, but all pending source verification |
-| **TOTAL** | **32/110** | |
+| Domain Readiness | **3/10** | 10 candidates mapped but calculation correctness compromised |
+| **TOTAL** | **20/110** | |
 
 ---
 
@@ -207,12 +207,13 @@ INCOMPLETE — 1 P0 ROOT CAUSE, 3 P1 FINDINGS, EXPLICIT GAPS NOTED
 | Gap ID | Gap | Why | Impact | Severity | Required Research | Status |
 |---|---|---|---|---|---|---|
 | GAP-001 | DOC-POL-TNCN-003 not downloaded | Cloudflare blocked | Cannot verify TNCN rate, holding term, wash sale, FIFO | **P0** | Manual download | OPEN |
-| GAP-002 | TAX-001 SPEC.md wrong doc reference | VAS ≠ TNCN securities | 8 wrong references | **P0** | Correct to TT 91/2014 | OPEN |
-| GAP-003 | Wash sale window unverified | Not in TT 91/2014 | Domain calculation wrong | **P1** | Download TT 91/2014 | OPEN |
-| GAP-004 | NĐ 78/2024 not investigated | 2024 amendment | Rules may have changed | **P1** | Search NĐ 78/2024 | OPEN |
-| GAP-005 | VAS framework not downloaded | Blocked | Cannot verify CAS-003, GOV-001 | **P2** | Download QĐ 149/2001 | OPEN |
-| GAP-006 | ACC-002/c fee source unknown | Not cited | Cannot classify as regulatory | **P2** | Business verification | OPEN |
-| GAP-007 | TNDN rate not verified | Not downloaded | Cannot confirm 20% | **P2** | Download Luật 14/2008 | OPEN |
+| GAP-002 | TAX-001 SPEC.md + ALGO-002 wrong doc reference | VAS ≠ TNCN securities | 9 wrong references | **P0** | Correct to TT 91/2014 | OPEN |
+| **GAP-003** | **Tax calculation wrong base + wrong rate** | Assumed gains × 0.2%; law may require proceeds × rate | Tax liability wrong by ~5x (example: 10k vs 55k) | **P0** | Verify from TT 91/2014 | OPEN |
+| GAP-004 | Wash sale window unverified | Not in TT 91/2014 | Domain calculation wrong | **P1** | Download TT 91/2014 | OPEN |
+| GAP-005 | NĐ 78/2024 not investigated | 2024 amendment | Rules may have changed | **P1** | Search NĐ 78/2024 | OPEN |
+| GAP-006 | VAS framework not downloaded | Blocked | Cannot verify CAS-003, GOV-001 | **P2** | Download QĐ 149/2001 | OPEN |
+| GAP-007 | ACC-002/c fee source unknown | Not cited | Cannot classify as regulatory | **P2** | Business verification | OPEN |
+| GAP-008 | TNDN rate not verified | Not downloaded | Cannot confirm 20% | **P2** | Download Luật 14/2008 | OPEN |
 
 ---
 
@@ -323,14 +324,16 @@ RESULT: ❌ TRACEABILITY GAP
 
 | # | Action | Priority | Status |
 |---|---|---|---|
-| 1 | Fix TAX-001 SPEC.md: replace "VAS 08/2006-BTC" with "TT 91/2014/TT-BTC" | P0 | OPEN |
-| 2 | Verify actual TNCN tax rate (0.1% or 0.2%) from document | P0 | OPEN |
-| 3 | Download TT 91/2014/TT-BTC | P0 | OPEN |
-| 4 | Investigate NĐ 78/2024/NĐ-CP | P1 | OPEN |
-| 5 | Verify wash sale window from document | P1 | OPEN |
-| 6 | Download VAS framework (QĐ 149/2001 + QĐ 234/2003) | P2 | OPEN |
-| 7 | Verify ACC-002/c fee source with business | P2 | OPEN |
-| 8 | Archive 01_POLICY_REGISTRY.md (duplicate) | P3 | OPEN |
+| 1 | Fix ALGO-002 tax calculation base: proceeds × rate, NOT gains × rate | P0 | OPEN |
+| 2 | Verify actual TNCN tax rate (0.1% or 0.2%) from TT 91/2014 | P0 | OPEN |
+| 3 | Fix TAX-001 SPEC.md: replace "VAS 08/2006-BTC" with "TT 91/2014/TT-BTC" | P0 | OPEN |
+| 4 | Fix ALGO-002: replace "VAS 08/2006-BTC" with correct document reference | P0 | OPEN |
+| 5 | Download TT 91/2014/TT-BTC | P0 | OPEN |
+| 6 | Investigate NĐ 78/2024/NĐ-CP | P1 | OPEN |
+| 7 | Verify wash sale window from document | P1 | OPEN |
+| 8 | Download VAS framework (QĐ 149/2001 + QĐ 234/2003) | P2 | OPEN |
+| 9 | Verify ACC-002/c fee source with business | P2 | OPEN |
+| 10 | Archive 01_POLICY_REGISTRY.md (duplicate) | P3 | OPEN |
 
 ---
 
@@ -371,24 +374,23 @@ RESULT: ❌ TRACEABILITY GAP
 ```
 
 **Reasons:**
-1. **0 of 12 documents downloaded** — no original source
-2. **Wrong legal document referenced** — VAS 08/2006-BTC ≠ TNCN securities
-3. **TNCN tax rate ambiguous** — 0.1% or 0.2% cannot be confirmed
-4. **Wash sale window unverified** — could be any value
-5. **No article numbers** — cannot trace to specific clauses
-6. **No provenance** — cannot reverse-trace any calculation
-7. **Temporal model incomplete** — NĐ 78/2024 may have changed rules
+1. **P0-002: Tax calculation WRONG** — base = gains (net), should be proceeds (gross); rate = 0.2%, likely should be 0.1%; example shows ~5x difference
+2. **P0-001: Wrong legal document** — VAS 08/2006-BTC ≠ TNCN securities; both wrong doc AND wrong calculation
+3. **0 of 12 documents downloaded** — no original source
+4. **No article numbers** — cannot trace to specific clauses
+5. **No provenance** — cannot reverse-trace any calculation
+6. **Temporal model incomplete** — NĐ 78/2024 may have changed rules
 
 **What IS reliable:**
-- Mathematical semantics are correctly defined for rules extracted
 - Domain candidate mapping is structurally sound
 - Supersession identification is correct (08/2006 → 91/2014)
-- Code is internally consistent (0.002 = 0.2%)
+- sys-tax-params.json confirms CIT = 20% (TNDN, corporate)
 
 **Required before Step 2:**
-- Manual download of TT 91/2014/TT-BTC
-- Fix TAX-001 SPEC.md wrong references
-- Verify TNCN rate from actual document
+1. Download TT 91/2014/TT-BTC
+2. Fix ALGO-002: tax calculation base (proceeds × rate) AND rate (verify 0.1%)
+3. Fix wrong document references (VAS → TT 91/2014)
+4. Investigate NĐ 78/2024 for 2024 changes
 
 ---
 
@@ -397,15 +399,16 @@ RESULT: ❌ TRACEABILITY GAP
 | Category | Count | Status |
 |---|---|---|
 | Documents identified | 12 | ✅ |
-| Documents downloaded | 0 | ❌ FAIL |
-| Documents verified | 0 | ❌ FAIL |
-| P0 findings | 1 | ❌ MUST FIX |
+| Documents downloaded | 0 | ❌ |
+| Documents verified | 0 | ❌ |
+| **P0 findings** | **2** | **❌ MUST FIX** |
 | P1 findings | 4 | ⚠️ |
 | P2 findings | 2 | ⚠️ |
 | Wrong document references | 1 | ❌ |
+| Wrong calculation | 1 | ❌ |
 | Rules extracted | 6 | ⚠️ |
 | Rules verified | 0 | ❌ |
 | Domain candidates mapped | 10 | ✅ |
 | Domain candidates verified | 0 | ❌ |
 
-**VERDICT: INCOMPLETE**
+**VERDICT: FUNDAMENTALLY UNSOUND**
