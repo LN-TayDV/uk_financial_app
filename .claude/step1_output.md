@@ -5,6 +5,12 @@
 **Sources researched:**
 - Damodaran spreadsheets: 41 files (full catalog) — 4 .xlsx (formula extracted) + 37 .xls (values only)
   - Key files: capstru.xlsx, fcffginzu.xlsx, fcffsimpleginzu.xlsx, wacccalc.xls, macrodur.xls
+  - **P-1 DONE (2026-10-05):** LibreOffice 26.8 headless → 4 priority .xlsx converted
+    - wacccalc.xlsx: 198 formulas (Cost of Capital) + 32 (Operating Lease) + 9 (Synthetic Rating) + 3+26 (Industry Avgs)
+    - macrodur.xlsx: 1,925 formulas across 4 sheets
+    - capstruo.xlsx: 531 formulas (Optimal CS + Summary + Default Spreads)
+    - fcfeginzu.xlsx: 563 formulas (FCFE + R&D + ERP + Beta + Country ERP)
+  - Rating lookup confirmed: VLOOKUP(D9, A19:D33, 3) → Large Mfg ICR bands
 - fn-formula.md (FormulaCatalog)
 - investment-architecture SKILL.md + ARCHITECTURE.md
 - VAS/Thông tư (regulatory context)
@@ -184,11 +190,13 @@ Damodaran updates quarterly. Need to decide: version-lock or pull quarterly.
 ```
 STEP-1: ✅ COMPLETE
   - 41 workbooks processed
-  - 51 formulas verified with test vectors
+  - 51 formulas verified with test vectors (FR-001..FR-051)
   - 9 reference data tables catalogued
   - 30 artifacts produced
   - 4 skills identified for update (3 applied, 1 pending)
-  - 8 gaps documented (P-4/5/6 resolved 4 items from gap research)
+  - P-1 DONE: LibreOffice converts .xls → .xlsx, 4 priority files extracted (3,317 formulas)
+  - P-4/5/6 DONE: Option models, capstru sheets, named ranges verified
+  - Q-1 DONE: Stale metadata removed
   - 42 test vectors created
 
 READY FOR: STEP-2 DOMAIN DESIGN

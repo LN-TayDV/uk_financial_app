@@ -78,7 +78,10 @@ Step-5: Code — domain layer + UI layer
 - 3 synthetic rating tables (Large Mfg, Sm/Risky, Infrastructure) — not one
 - Hamada formula confirmed: β_U = β_L / (1 + D/E × (1−t)) ← division
 - CountryERP: 144 countries + 11 regional = 158 rows
-- 51 formulas, 42 test vectors, 95+ formulas verified, 9 reference tables
+- 51 formulas (FR-001..FR-051), 42 test vectors, 3,317+ formula cells extracted from .xlsx
+- P-1 DONE: LibreOffice conversion of 4 priority .xls → .xlsx (wacccalc, macrodur, capstruo, fcfeginzu)
+- P-4/5/6 DONE: Option models, capstru sheets, named ranges
+- Q-1 DONE: Stale metadata removed
 - **uk-review SKILL.md §EXCEL (12 checks) — ✅ APPLIED**
 
 **Report:** `.claude/step1_output.md` + `.claude/step1_output/` (30 artifacts, 2026-10-05)
