@@ -92,6 +92,13 @@ disable-model-invocation: false
 
 > **Source**: Damodaran `wacccalc.xls`, `levbeta.xls`, cell-level extraction (step1_gap_research.md)
 > Every intermediate calculation MUST be traceable. No black-box aggregation.
+> ⚠️ **FORMULA LINEAGE MANDATE (§38–§57)**: Each formula must be traced recursively to leaf nodes.
+> Each cell must be classified: TRUE INPUT / CALCULATED VALUE / DERIVED VALUE / REFERENCE DATA / EXTERNAL DATA / ASSUMPTION / CONSTANT / LINKED CELL / UNKNOWN.
+> Numeric value ≠ input. If a cell has a formula, it is CALCULATED, not an input.
+> ⚠️ **REFERENCE DATA MANDATE (§58–§84)**: Damodaran workbooks contain static/reference data layers
+> (Rf, ERP, CRP, Default Spreads, Rating Tables, Industry Betas). These are first-class domain knowledge.
+> Must extract: full provenance, date, unit, classification, and formula dependency trace.
+> Must build: REFERENCE → FORMULA → DOMAIN two-way trace for every parameter.
 
 ```
 INPUT LAYER (from Accounting / Financial Statement)
@@ -176,20 +183,53 @@ Option D: Support all three (configurable per entity)
 
 ### Missing Formulas (G-01..G-06, G-13..G-17)
 
-| Gap | Formula | Cell Evidence | Convention | Status |
-|-----|---------|-------------|------------|--------|
-| G-01 | MV_Debt = PV(Interest, Maturity, Kd) | wacccalc.xls R54 | NO circularity (ICR from Interest Expense, not MV_Debt) | ⚠️ NEEDS_IMPL |
-| G-02 | SyntheticRating(ICR) → Rating → Spread | wacccalc.xls "Synthetic rating" | Discrete band assignment (no interpolation) | ⚠️ NEEDS_IMPL |
-| G-03 | Kd = Rf + DefaultSpread + CountrySpread | wacccalc.xls R12 | — | ⚠️ NEEDS_IMPL |
-| G-04 | PV(Operating Lease) | wacccalc.xls "Op. lease" R27 | Analytical adjustment only (not accounting change) | ⚠️ NEEDS_IMPL |
-| G-05 | Multi-business β_U = Σ w_i×β_U_i | wacccalc.xls R38-40 | Revenue-weighted average | ⚠️ NEEDS_IMPL |
-| G-06 | Levered Beta (Hamada) | levbeta.xls R19-29 | ⚠️ Use MARKET VALUE D/E (not book value) | ⚠️ NEEDS_IMPL |
-| G-13 | PV(EVA) = Σ EVA_t/(1+WACC)^t | evavaln.xls EVA R6 | ⚠️ NEEDS_IMPL |
-| G-14 | Cumulative WACC = Π(1+WACC_i) | evavaln.xls EVA R21 | ⚠️ NEEDS_IMPL |
-| G-15 | Spread Charge = WACC × CI_prev | evavaln.xls EVA R2 | ⚠️ NEEDS_IMPL |
-| G-16 | EVA TV = EVA_n×(1+g)/(WACC-g) | evavaln.xls EVA R4 | ⚠️ NEEDS_IMPL |
-| G-17 | CI_t = CI_{t-1}+CapEx-D&A+ΔWC | evavaln.xls EVA R16-19 | ⚠️ NEEDS_IMPL |
-| G-28 | LBO IRR | lboval.xls R70,75,101 | ⚠️ NEEDS_IMPL |
-| G-50 | Merton σ_V from σ_E | equity.xls R20-24 | ⚠️ NEEDS_IMPL |
+> ⚠️ **§38–§57 MANDATE**: All cells listed as "inputs" below are CELL VALUES from step1_gap_research.md.
+> **Cell FORMULAS were NOT read** (xlrd unavailable). Each must be traced to leaf node before implementation.
+
+| Gap | Formula | Cell Evidence | Leaf Verified | Status |
+|-----|---------|-------------|-------------|--------|
+| G-01 | MV_Debt = PV(Interest, Maturity, Kd) | wacccalc.xls R54 | ❌ R28/29/30/32: formula unknown | ⚠️ NEEDS_IMPL |
+| G-02 | SyntheticRating(ICR) → Rating → Spread | wacccalc.xls "Synthetic rating" | ❌ table derivation unknown | ⚠️ NEEDS_IMPL |
+| G-03 | Kd = Rf + DefaultSpread + CountrySpread | wacccalc.xls R12 | ❌ Rf/Spread formula unknown | ⚠️ NEEDS_IMPL |
+| G-04 | PV(Operating Lease) | wacccalc.xls "Op. lease" R27 | ❌ commitment inputs unknown | ⚠️ NEEDS_IMPL |
+| G-05 | Multi-business β_U = Σ w_i×β_U_i | wacccalc.xls R38-40 | ❌ β_i source unknown | ⚠️ NEEDS_IMPL |
+| G-06 | Levered Beta (Hamada) | levbeta.xls R19-29 | ❌ β_U source unknown | ⚠️ NEEDS_IMPL |
+| G-13 | PV(EVA) = Σ EVA_t/(1+WACC)^t | evavaln.xls EVA R6 | ❌ EVA components unknown | ⚠️ NEEDS_IMPL |
+| G-14 | Cumulative WACC = Π(1+WACC_i) | evavaln.xls EVA R21 | ❌ WACC schedule unknown | ⚠️ NEEDS_IMPL |
+| G-15 | Spread Charge = WACC × CI_prev | evavaln.xls EVA R2 | ❌ CI_prev unknown | ⚠️ NEEDS_IMPL |
+| G-16 | EVA TV = EVA_n×(1+g)/(WACC-g) | evavaln.xls EVA R4 | ❌ EVA_n/g unknown | ⚠️ NEEDS_IMPL |
+| G-17 | CI_t = CI_{t-1}+CapEx-D&A+ΔWC | evavaln.xls EVA R16-19 | ❌ each component unknown | ⚠️ NEEDS_IMPL |
+| G-28 | LBO IRR | lboval.xls R70,75,101 | ❌ equity CF series unknown | ⚠️ NEEDS_IMPL |
+| G-50 | Merton σ_V from σ_E | equity.xls R20-24 | ❌ σ_E/D/E/K/T source unknown | ⚠️ NEEDS_IMPL |
 
 Full cell evidence: `.claude/step1_gap_research.md`
+
+### Reference Data — WACC Parameters (from Damodaran workbooks)
+
+> ⚠️ **§58–§84 MANDATE**: These reference datasets were NOT extracted from Damodaran workbooks.
+> Each must be inventoried with: Dataset · Sheet · Range · Type · Key · Fields · Used By · Source · Status.
+
+| Parameter | Domain Role | Formula Dependency | Source (estimated) | Status |
+|---|---|---|---|---|
+| Risk-Free Rate (Rf) | Market Data | → CAPM → Ke → WACC | Damodaran ERP website | ❌ NOT EXTRACTED |
+| Equity Risk Premium (ERP) | Market Data | → CAPM → Ke → WACC | Damodaran ERP website | ❌ NOT EXTRACTED |
+| Country Risk Premium (CRP) | Market Data | → Kd → WACC | Damodaran ERP website | ❌ NOT EXTRACTED |
+| Default Spreads (by Rating) | Reference Data | → Kd → WACC | wacccalc.xls "Synthetic rating" | ❌ NOT EXTRACTED |
+| Synthetic Rating Table (ICR→Rating) | Lookup | → Kd → WACC | wacccalc.xls "Synthetic rating" | ❌ NOT EXTRACTED |
+| Industry Beta Table (β_U by sector) | Reference Data | → β_L → CAPM → WACC | Damodaran ERP website | ❌ NOT EXTRACTED |
+| Corporate Tax Rate | Accounting Parameter | → NOPAT → FCFF | wacccalc.xls (per country) | ❌ NOT EXTRACTED |
+| Market Cap / Equity Value | Market Data | → D/E → β_L → WACC | wacccalc.xls | ❌ NOT EXTRACTED |
+
+**What §58–§84 requires for each parameter:**
+```
+WHAT: [semantic meaning]
+VALUE: [numeric value]
+UNIT: [percentage / currency / index]
+AS_OF_DATE: [when is this valid?]
+GEOGRAPHY: [which country/countries?]
+SOURCE: [Damodaran file + sheet + cell or ERP website]
+SOURCE_DATE: [publication date]
+CLASSIFICATION: [MARKET_DATA / ECONOMIC_DATA / ACCOUNTING_PARAMETER / ASSUMPTION / LOOKUP_DATA]
+CALCULATION_ROLE: [which formulas consume this]
+DOMAIN_ROLE: [Reference Data / Master Data / Market Data]
+```

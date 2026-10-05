@@ -48,11 +48,194 @@ of the inputs, not the formula mechanics.
 
 ## §1. ORIGINAL SELF-REVIEW FINDINGS
 
+### Layer 0 — FORMULA LINEAGE (§38–§57 mandate)
+
+> **CRITICAL NEW FINDING from §38–§57 mandate:** step1_gap_research.md captured **cell VALUES**, not **cell FORMULAS**.
+> Recursive formula lineage to leaf node = NOT VERIFIED.
+
+| Requirement | Status | Evidence |
+|---|---|---|
+| Cell formulas read | ❌ FAIL | step1_gap_research.md: Row 28=1000, Row 29=56, Row 30=3 — NO formula text |
+| Recursive trace to leaf | ❌ BLOCKED | Cannot verify if Row 28/29/30/32/54 are input or calculated |
+| Cross-sheet dependency resolved | ❌ UNKNOWN | Cannot verify from value-only trace |
+| Named ranges resolved | ❌ UNKNOWN | Cannot verify from value-only trace |
+| Independent recalculation | ❌ NOT DONE | Leaf inputs not confirmed |
+| Input classification (true input vs calc) | ❌ UNKNOWN | Cell with numeric value ≠ proven input |
+
+**Example of the gap:**
+```
+step1_gap_research.md says:
+  Row 28: Book Value of Straight Debt = 1000.0
+  Row 29: Interest Expense on Debt = 56.0
+  Row 30: Average Maturity = 3.0
+
+BUT we do NOT know:
+  Row 28: Is this = 1000 hardcoded? =cell ref? =formula?
+  Row 29: Is this = Interest Income Statement? =calculated from debt schedule?
+  Row 30: Is this = manual input? =average of maturities?
+
+Therefore:
+  Interest_Expense (used in MV_Debt formula) = TRUE INPUT or CALCULATED VALUE?
+  → UNKNOWN → BLOCKED
+```
+
+**New blocker identified: §56 CALCULATION LINEAGE GATE = FAIL**
+
+---
+
+## §58–§84 REFERENCE DATA MANDATE — SECOND CRITICAL REQUIREMENT
+
+> **CRITICAL NEW FINDING from §58–§84 mandate:** step1_gap_research.md extracted ONLY formula cells.
+> Static/reference data (Risk-Free Rate, ERP, Default Spreads, Rating Tables, Industry Betas) = NOT EXTRACTED.
+> These are first-class domain knowledge that must become domain artifacts.
+
+### What §58–§84 demands beyond formula extraction
+
+The mandate requires extracting ALL knowledge layers from Damodaran workbooks:
+
+```
+WORKBOOK
+├── Calculation Graph          ← partially extracted (cell values, not formulas)
+├── Reference Data Model      ← NOT EXTRACTED
+├── Input / Assumption Model  ← NOT EXTRACTED
+└── Source / Provenance Model ← NOT EXTRACTED
+```
+
+### Reference data NOT extracted from Damodaran workbooks
+
+| Dataset | Business Meaning | Domain Role | Status |
+|---|---|---|---|
+| Risk-Free Rate (Rf) | Baseline for CAPM/WACC | Input → Ke → WACC → EV | ❌ NOT EXTRACTED |
+| Equity Risk Premium (ERP) | Market excess return | Input → CAPM → Ke → WACC | ❌ NOT EXTRACTED |
+| Country Risk Premium | Country-specific risk | Input → Kd → WACC | ❌ NOT EXTRACTED |
+| Default Spreads (Rating) | Credit spread by rating | Input → Kd → WACC | ❌ NOT EXTRACTED |
+| Synthetic Rating Table (ICR→Rating) | ICR bands → letter rating | Input → Kd → WACC | ❌ NOT EXTRACTED |
+| Industry Beta Table | β_U by industry | Input → β_L → CAPM → WACC | ❌ NOT EXTRACTED |
+| Tax Rates | Corporate tax by country | Input → NOPAT → FCFF → EV | ❌ NOT EXTRACTED |
+| Market Cap / Equity Values | Market capitalization | Input → D/E → β_L → WACC | ❌ NOT EXTRACTED |
+| Interest Rate Series | Historical/computed rates | Input → various | ❌ NOT EXTRACTED |
+
+### What each reference dataset needs (§60–§69)
+
+For each static dataset, the mandate requires:
+
+```
+Rf = 4.2%
+↓
+WHAT: Risk-Free Rate
+VALUE: 4.2%
+UNIT: percentage (annual)
+DATE: [as of date]
+GEOGRAPHY: [which country's Rf?]
+SOURCE: [which Damodaran sheet/cell?]
+SOURCE_DATE: [when did Damodaran publish this?]
+APPLICABILITY: [WACC, CAPM, which calculations?]
+VERSION: [v2024a? v2024b?]
+CALCULATION_ROLE: [input to CAPM]
+DOMAIN_ROLE: [Market Data / Reference Data]
+CLASSIFICATION: [MARKET_DATA / ECONOMIC_DATA / ASSUMPTION]
+```
+
+### Reference data → formula → domain trace (two-way, §72)
+
+```
+CountryRiskPremium
+        ↓
+CostOfDebt (Kd = Rf + Spread + CRP)
+        ↓
+WACC
+        ↓
+FCFF
+        ↓
+Enterprise Value
+
+WACC
+        ↓
+Cost of Equity
+        ↓
+CAPM = Rf + β_L × ERP
+        ↓
+Risk Free Rate (Rf)
+        ↓
+Rf table (sheet: "Country Risk" or "Market Parameters")
+        ↓
+Source: Damodaran ERP website
+```
+
+### §76 REFERENCE DATA QUALITY GATE = FAIL
+
+Per §76: STEP-1 cannot PASS if critical calculations use reference data but:
+
+```
+Reference value unidentified     → ❌ Rf, ERP, CRP, Default Spreads all unidentified
+Source unknown                  → ❌ No source documented for any parameter
+Date unknown when relevant      → ❌ No as-of dates for time-varying parameters
+Unit unknown                   → ❌ No units documented
+Semantic meaning unknown       → ❌ Tax Rate = 20% but is it statutory/effective/normalized?
+Conflicting values unresolved  → ❌ Not checked across sheets
+```
+
+### What §77 REFERENCE DATA INVENTORY requires
+
+| Dataset | Sheet | Range | Type | Key | Fields | Used By | Source | Status |
+|---|---|---|---|---|---|---|---|---|
+| Country Risk | ? | ? | Reference | Country | Rf,ERP,CRP,Tax | WACC | Damodaran ERP site | ❌ NOT INVENTORIED |
+| Synthetic Rating | ? | ? | Lookup | ICR | Rating,Spread | Kd | wacccalc.xls | ❌ NOT INVENTORIED |
+| Industry Beta | ? | ? | Reference | Industry | β_U,β_L | WACC | Damodaran ERP site | ❌ NOT INVENTORIED |
+| Default Spreads | ? | ? | Lookup | Rating | Spread | Kd | wacccalc.xls | ❌ NOT INVENTORIED |
+
+### §58–§84 verdict
+
+```
+FORMULA LINEAGE                    ❌ FAIL — cell formulas unreadable
+REFERENCE DATA EXTRACTION          ❌ FAIL — NO reference data extracted
+REFERENCE DATA CLASSIFICATION      ❌ FAIL — no classification done
+REFERENCE DATA PROVENANCE          ❌ FAIL — no source/date/unit documented
+REFERENCE → FORMULA TRACE        ❌ FAIL — no forward trace documented
+FORMULA → REFERENCE TRACE        ❌ FAIL — no reverse trace documented
+REFERENCE → DOMAIN CANDIDATE MAP  ❌ FAIL — no mapping done
+REFERENCE DATA QUALITY GATE       ❌ FAIL — all reference data unverifiable
+```
+
+**§76 REFERENCE DATA QUALITY GATE = FAIL**
+
+### What would satisfy §58–§84
+
+For each Damodaran workbook:
+
+1. **Sheet inventory** — what sheets exist, which are calculations vs reference
+2. **Reference data inventory** (per §77) — every static/lookup table extracted with full provenance
+3. **Reference → formula trace** — which reference data feeds which calculations
+4. **Formula → reference trace** — which calculations depend on which reference data
+5. **Reference classification** — MARKET_DATA / ECONOMIC_DATA / ACCOUNTING_PARAMETER / ASSUMPTION
+6. **Reference → domain candidate map** — what domain artifacts these reference tables suggest
+7. **Two-way dependency graph** — complete picture of data flow
+
+### §83 PASS CONDITION update
+
+STEP-1 cannot PASS without ALL of:
+
+```
+Formula lineage                  ✓  [BLOCKED: xlrd unavailable]
+Recursive dependency tracing    ✓  [BLOCKED: xlrd unavailable]
+True input identification       ✓  [BLOCKED: xlrd unavailable]
+Static/reference extraction     ✓  [BLOCKED: xlrd unavailable — NO reference data extracted]
+Reference data classification   ✓  [BLOCKED: xlrd unavailable]
+Source/provenance              ✓  [BLOCKED: xlrd unavailable]
+Temporal context               ✓  [BLOCKED: xlrd unavailable]
+Unit/currency                  ✓  [BLOCKED: xlrd unavailable]
+Reference-data relationships    ✓  [BLOCKED: xlrd unavailable]
+Calculation ↔ reference links  ✓  [BLOCKED: xlrd unavailable]
+Domain candidate mapping       ✓  [BLOCKED: xlrd unavailable]
+Critical calculations reproduced ✓  [BLOCKED: xlrd unavailable]
+```
+
 ### Layer 1 — SOURCE COVERAGE
 
 | Source | Status | Evidence |
 |---|---|---|
-| Damodaran Excel | ✅ STRONG | 6 files, 41 total, cell-level extraction |
+| Damodaran Excel cell VALUES | ✅ CAPTURED | 6 files, values extracted to step1_gap_research.md |
+| Damodaran Excel cell FORMULAS | ❌ NOT READ | xlrd/openpyxl not available; cannot read formula text |
 | fn-formula.md | ✅ STRONG | #1-521 with implementations |
 | VAS/Thông tư | ❌ EMPTY | doc-catalog.md confirms: "STATUS: EMPTY — GAP" |
 | IFRS 16 | ❌ NOT DOWNLOADED | No source for lease accounting |
@@ -63,7 +246,8 @@ of the inputs, not the formula mechanics.
 
 | Source | Quality | Issue |
 |---|---|---|
-| Damodaran cells | ★★★★★ | PRIMARY for formula mechanics |
+| Damodaran cell VALUES | ★★★★ | Captured but formula text unknown |
+| Damodaran cell FORMULAS | ❌ | NOT READ — xlrd/openpyxl unavailable |
 | VAS/Thông tư | N/A | Not catalogued |
 | IFRS 16 | N/A | Not downloaded |
 | Research syntheses | ★★★ | Second-hand, not primary |
@@ -860,10 +1044,117 @@ No screen explicitly computes Minority Interest, Intercompany elimination, or pr
 9. ✅ Add uk-domain SKILL.md with AR gross/net clarification for APA ALGO — DONE
 10. ✅ Fix step1_output.md G-01 circularity claim — DONE
 
+---
+
+## §13. §38–§57 FORMULA LINEAGE MANDATE — NEW CRITICAL REQUIREMENT
+
+> **This section added in response to §38–§57 mandate from user.**
+> These requirements were NOT part of the original STEP-1 self-review.
+
+### What §38–§57 demands
+
+The mandate requires **recursive formula lineage tracing** to leaf nodes:
+
+```
+EXCEL CELL
+  ↓ FORMULA
+DEPENDENCY
+  ↓ FORMULA
+SUB-DEPENDENCY
+  ↓ ...
+TRUE INPUT / LEAF NODE
+```
+
+Every cell must be classified as: TRUE INPUT / CALCULATED VALUE / DERIVED VALUE /
+REFERENCE DATA / EXTERNAL DATA / ASSUMPTION / CONSTANT / LINKED CELL / UNKNOWN.
+
+### Current state vs §38–§57 requirement
+
+| Requirement | Current state | Gap |
+|---|---|---|
+| Cell formulas readable | ❌ NO | xlrd/openpyxl unavailable |
+| Recursive trace to leaf | ❌ BLOCKED | Cannot trace beyond captured values |
+| Cross-sheet dependency resolved | ❌ UNKNOWN | No formula text available |
+| Named ranges resolved | ❌ UNKNOWN | No formula text available |
+| Independent recalculation | ❌ NOT DONE | Leaf inputs not confirmed |
+| Input classification with evidence | ❌ UNKNOWN | Numeric value ≠ proven input |
+| §56 Calculation Lineage Gate | ❌ FAIL | All above blocked |
+
+### What would satisfy §38–§57
+
+For each gap (G-01 through G-50), the mandate requires:
+
+```
+CALCULATION ID: G-01
+ROOT CELL: wacccalc.xls Row 54
+ROOT FORMULA: [actual formula text from cell]
+DIRECT DEPENDENCIES:
+  → Row 28: Book Value = 1000.0  [FORMULA? =cell? =hardcode?]
+  → Row 29: Interest = 56.0      [FORMULA? =cell? =hardcode?]
+  → Row 30: Maturity = 3.0         [FORMULA? =cell? =hardcode?]
+  → Row 32: Kd = 0.035             [FORMULA? =cell? =hardcode?]
+    → [continue until leaf nodes]
+
+LEAF INPUTS:
+  → TRUE INPUT: [list]?
+  → CALCULATED: [list]?
+  → EXTERNAL: [list]?
+
+STATUS: PARTIAL / UNKNOWN / VERIFIED
+```
+
+### Specific blocked traces
+
+**G-01 (MV_Debt):**
+```
+MV_Debt (Row 54)
+  → Interest Expense (Row 29) = 56.0 → Is this from Income Statement? Formula? Hardcode?
+  → Kd (Row 32) = 0.035 → Is this = Rf + Spread? Formula? Hardcode?
+  → Maturity (Row 30) = 3.0 → Is this manual input? Formula?
+  → Book Value (Row 28) = 1000.0 → Is this from Balance Sheet? Formula?
+
+→ LEAF INPUTS: UNKNOWN
+→ STATUS: NOT VERIFIED per §38–§57
+```
+
+**G-06 (Levered Beta):**
+```
+β_L = β_U × (1 + D/E × (1-t))
+  → β_U = ??? (from industry table? hardcode? formula?)
+  → D/E = ??? (market value or book value?)
+  → Tax rate = ??? (statutory? effective? hardcode?)
+
+→ LEAF INPUTS: UNKNOWN
+→ STATUS: NOT VERIFIED per §38–§57
+```
+
+### §38–§57 verdict
+
+Per §56 CALCULATION LINEAGE GATE:
+```
+CALCULATION LINEAGE        ❌ FAIL — cell formulas not read
+IMPORTANT FORMULAS          ❌ PARTIAL — mechanics captured, lineage unknown
+INTERMEDIATE VALUES        ❌ UNKNOWN — cannot classify without formula text
+LEAF INPUTS                ❌ UNKNOWN — cannot verify
+CROSS-SHEET DEPENDENCIES  ❌ UNKNOWN — cannot resolve
+EXTERNAL REFERENCES        ❌ UNKNOWN — cannot identify
+ASSUMPTIONS               ❌ UNKNOWN — cannot extract
+CIRCULAR REFERENCES       ⚠️ PARTIAL — resolved for G-01 only
+INDEPENDENT RECALCULATION ❌ NOT DONE
+```
+
+**§56 CALCULATION LINEAGE GATE = FAIL**
+
+---
+
 ### CANNOT DO (EXTERNAL DEPENDENCY)
 
 11. VAS/Thông tư primary sources: Requires web access to download
 12. IFRS 16 Vietnamese adoption context: Requires web access
+13. Read .xls cell FORMULAS: xlrd/openpyxl not available to read actual formula text
+14. Recursive formula lineage trace: BLOCKED by (13)
+15. Extract reference data from Damodaran workbooks: xlrd unavailable — cannot read sheets with static data
+16. Build reference → formula → domain trace: BLOCKED by (15)
 
 ---
 
@@ -872,7 +1163,16 @@ No screen explicitly computes Minority Interest, Intercompany elimination, or pr
 ```
 STEP: STEP-1 RECOVERY
 RUN: #1
-STATUS: FAIL — RESEARCH REQUIRED (3 blockers remain)
+STATUS: FAIL — RESEARCH REQUIRED (2 fundamental blockers)
+
+§38–§57 CRITICAL: step1_gap_research.md captured cell VALUES, not cell FORMULAS.
+  → xlrd/openpyxl unavailable to read actual formula text
+  → Recursive trace to leaf node = BLOCKED
+
+§58–§84 CRITICAL: NO reference data extracted from Damodaran workbooks.
+  → Rf, ERP, CRP, Default Spreads, Synthetic Rating Tables, Industry Betas = NOT EXTRACTED
+  → No provenance, no date, no unit, no classification for any parameter
+  → Reference → formula → domain trace = NOT BUILT
 
 RESOLVED IN RECOVERY:
 - R-004 Synthetic Rating: discrete bands, no interpolation ✓
@@ -896,6 +1196,16 @@ NEW FINDINGS:
 - SPEC → FormulaCatalog gap is the real systemic issue
 - Damodaran uses market value D/E, not book value
 - Operating Lease = Damodaran analytical adjustment only (not IFRS 16, not VAS)
+- §38–§57 FORMULA LINEAGE MANDATE: step1_gap_research.md captured cell VALUES, not cell FORMULAS
+  → xlrd unavailable — cannot read formula text from .xls files
+  → Recursive trace to leaf node = BLOCKED
+  → Cannot verify if Row 28/29/30 are true inputs or calculated values
+  → §56 CALCULATION LINEAGE GATE = FAIL
+- §58–§84 REFERENCE DATA MANDATE: NO reference data extracted from Damodaran workbooks
+  → Rf, ERP, CRP, Default Spreads, Synthetic Rating Tables, Industry Betas = NOT EXTRACTED
+  → No provenance, date, unit, or classification for any parameter
+  → Reference → formula → domain trace = NOT BUILT
+  → §76 REFERENCE DATA QUALITY GATE = FAIL
 
 STILL BLOCKED:
 - R-001 Operating Lease: BA policy decision + no VAS source
@@ -916,14 +1226,26 @@ REMAINING MUST (BA + SPEC):
 - VAS source: NOPAT adjustment list for Vietnamese companies
 
 FINAL STATUS: FAIL — RESEARCH REQUIRED
-3 HIGH blockers remain that cannot be resolved without:
-  1. BA policy decision (Operating Lease treatment)
-  2. VAS primary source (NOPAT adjustment chain)
-  3. SPEC clarification (AR gross/net for DSO)
+4 BLOCKERS remain — 2 fundamental, 2 resolvable:
+
+FUNDAMENTAL (xlrd unavailable — environment limitation):
+  1. §38–§57 Formula Lineage: Cannot read .xls cell FORMULAS → recursive trace BLOCKED
+  2. §58–§84 Reference Data: Cannot extract Rf/ERP/CRP/Default Spreads/Rating Tables/Industry Betas → BLOCKED
+
+RESOLVABLE (BA + SPEC actions required):
+  3. BA policy decision: Operating Lease treatment (VAS / IFRS 16 / Damodaran)
+  4. SPEC clarification: AR gross/net for DSO in APA-001
+
+ADDITIONAL (BA + external source required):
+  5. VAS primary source: NOPAT adjustment chain for Vietnamese companies
+  6. VAS source: Revenue Recognition treatment (low impact)
+
+STEP-1 quality gates: §56 LINEAGE=FAIL §76 REFERENCE=FAIL §83 PASS CONDITION=FAIL
 ```
 
 ---
 
 **Generated: 2026-10-05**
-**Recovery by: STEP-1 SELF-REVIEW → STEP-1 RECOVERY**
-**Next: Await BA decisions + source access to achieve PASS**
+**Recovery by: STEP-1 SELF-REVIEW → STEP-1 RECOVERY (v3)**
+**Knowledge graph status: FORMULA MECHANICS=known · CELL FORMULAS=unreadable · REFERENCE DATA=unextracted · FORMULA→REFERENCE TRACE=unbuilt**
+**Next: (A) xlrd available → read .xls formulas + extract reference data; (B) BA decisions on Operating Lease + AR basis; (C) VAS sources**
