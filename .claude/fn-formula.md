@@ -183,7 +183,7 @@ Option D: Support all three (configurable per entity)
 
 ### Missing Formulas (G-01..G-06, G-13..G-17)
 
-> ⚠️ **§38–§57 MANDATE**: All cells listed as "inputs" below are CELL VALUES from step1_gap_research.md.
+> ⚠️ **§38–§57 MANDATE**: All cells listed as "inputs" below are CELL VALUES from .claude/step1_gap_research.md (moved to archive)
 > **Cell FORMULAS were NOT read** (xlrd unavailable). Each must be traced to leaf node before implementation.
 
 | Gap | Formula | Cell Evidence | Leaf Verified | Status |
@@ -202,7 +202,7 @@ Option D: Support all three (configurable per entity)
 | G-28 | LBO IRR | lboval.xls R70,75,101 | ❌ xlrd limitation | ⚠️ NEEDS_IMPL |
 | G-50 | Merton σ_V from σ_E | equity.xls R20-24 | ❌ xlrd limitation | ⚠️ NEEDS_IMPL |
 
-Full cell evidence: `.claude/step1_gap_research.md`
+Full cell evidence: archived at .claude/archive/research/step1/step1_gap_research.md
 Extracted formulas: `.claude/capstru_analysis.json`
 
 ### Reference Data — WACC Parameters (from Damodaran workbooks)
