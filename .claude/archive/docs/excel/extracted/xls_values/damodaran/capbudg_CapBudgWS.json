@@ -1,0 +1,218 @@
+{
+  "sheet": "CapBudgWS",
+  "nrows": 62,
+  "ncols": 12,
+  "cells_count": 282,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "Equity Analysis of a Project",
+        "t": "text"
+      }
+    ],
+    [
+      "E2",
+      {
+        "v": "INPUT SHEET: USER ENTERS ALL BOLD NUMBERS",
+        "t": "text"
+      }
+    ],
+    [
+      "A3",
+      {
+        "v": "INITIAL INVESTMENT",
+        "t": "text"
+      }
+    ],
+    [
+      "E3",
+      {
+        "v": "CASHFLOW DETAILS",
+        "t": "text"
+      }
+    ],
+    [
+      "I3",
+      {
+        "v": "DISCOUNT RATE",
+        "t": "text"
+      }
+    ],
+    [
+      "A4",
+      {
+        "v": "Initial Investment=",
+        "t": "text"
+      }
+    ],
+    [
+      "C4",
+      {
+        "v": "50000.0",
+        "t": "number"
+      }
+    ],
+    [
+      "E4",
+      {
+        "v": "Revenues in  year 1=",
+        "t": "text"
+      }
+    ],
+    [
+      "G4",
+      {
+        "v": "40000.0",
+        "t": "number"
+      }
+    ],
+    [
+      "I4",
+      {
+        "v": "Approach(1:Direct;2:CAPM)=",
+        "t": "text"
+      }
+    ],
+    [
+      "K4",
+      {
+        "v": "2.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A5",
+      {
+        "v": "Opportunity cost (if any)=",
+        "t": "text"
+      }
+    ],
+    [
+      "C5",
+      {
+        "v": "7484.0",
+        "t": "number"
+      }
+    ],
+    [
+      "E5",
+      {
+        "v": "Var. Expenses as % of Rev=",
+        "t": "text"
+      }
+    ],
+    [
+      "G5",
+      {
+        "v": "0.5",
+        "t": "number"
+      }
+    ],
+    [
+      "I5",
+      {
+        "v": "1. Discount rate =",
+        "t": "text"
+      }
+    ],
+    [
+      "K5",
+      {
+        "v": "0.1",
+        "t": "number"
+      }
+    ],
+    [
+      "A6",
+      {
+        "v": "Lifetime of the investment",
+        "t": "text"
+      }
+    ],
+    [
+      "C6",
+      {
+        "v": "10.0",
+        "t": "number"
+      }
+    ],
+    [
+      "E6",
+      {
+        "v": "Fixed expenses in year 1=",
+        "t": "text"
+      }
+    ],
+    [
+      "I6",
+      {
+        "v": "2a. Beta",
+        "t": "text"
+      }
+    ],
+    [
+      "K6",
+      {
+        "v": "0.9",
+        "t": "number"
+      }
+    ],
+    [
+      "A7",
+      {
+        "v": "Salvage Value at end of project=",
+        "t": "text"
+      }
+    ],
+    [
+      "C7",
+      {
+        "v": "10000.0",
+        "t": "number"
+      }
+    ],
+    [
+      "E7",
+      {
+        "v": "Tax rate on net income=",
+        "t": "text"
+      }
+    ],
+    [
+      "G7",
+      {
+        "v": "0.4",
+        "t": "number"
+      }
+    ],
+    [
+      "I7",
+      {
+        "v": " b. Riskless rate=",
+        "t": "text"
+      }
+    ],
+    [
+      "K7",
+      {
+        "v": "0.08",
+        "t": "number"
+      }
+    ],
+    [
+      "A8",
+      {
+        "v": "Deprec. method(1:St.line;2:DDB)=",
+        "t": "text"
+      }
+    ],
+    [
+      "C8",
+      {
+        "v": "2.0",
+        "t": "number"
+      }
+    ]
+  ]
+}

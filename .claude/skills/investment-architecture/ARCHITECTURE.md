@@ -511,28 +511,82 @@ Applied using `DDD-DECISION-FRAMEWORK.md` decision nodes.
 > BC-1…15 là **capability / subdomain của một** bounded context `cval`, không phải 15 BC.
 > Bằng chứng R-102: cùng language · cùng team · **1 deployment unit** (`fn.ctx/func`) ·
 > FCFF/FCFE/EVA dùng chung `CapitalInvested`. Chi tiết: `uk-damodaran/SKILL.md` §5.1.
+>
+> **Cập nhật 2026-10-05:** §8A.2 được bổ sung evidence từ `.claude/DAMODARAN_REGISTRY.md`
+> (3 workbook × 2,500 formulas đã extract bằng openpyxl). Trạng thái:
+> - ✅ = verified (cell reference từ openpyxl extraction)
+> - ⚠️ = partial (logic verified, formula missing)
+> - ❌ = blocked (xlrd cannot read formula on Windows)
 
 | Concept | Node | Classification | Bằng chứng |
 |---|---|---|---|
-| **WACC** | R-110 | Calculation Result | ⚠️ **Fixed 2026-10-04** — `uk-damodaran` xếp VO, sai. `wacccalc.xls` → `FormulaCatalog` #89 `native/capital.py`. Pure function `Σ(W×K×(1−t))` |
-| **CostOfEquity (Ke)** | R-110 | Calculation Result | `wacccalc.xls` + `levbeta.xls` → #85-88 `native/leverage.py` |
-| **CostOfDebt (Kd)** | R-110 | Calculation Result | `wacccalc.xls` → #83 `native/capital.py` |
-| **BetaProfile** | R-103 | Value Object | β_U + β_L + industry + levered flag. Hamada: β_L = β_U×(1+D/E×(1−t)) |
-| **SyntheticRating** | R-112 | Reference Data | `ratings.xls` — 15 rating bands, externally governed |
-| **FCFFProjection** | R-103 | Value Object | `fcff*.xls` → `native/valuation.py` #226-245 |
+| **WACC** | R-110 | Calculation Result | ✅ `capstru.xlsx` Optimal CS Worksheet row 76: `=B74*(1-B71)+B75*B71` = Ke×We + Kd×Wd×(1−t). `FormulaCatalog` #89 `native/capital.py`. Pure function `Σ(W×K×(1−t))` |
+| **CostOfEquity (Ke)** | R-110 | Calculation Result | ✅ `capstru.xlsx` Optimal CS row 51: `=$F$7+B50*$C$8` = Rf + β_L×ERP. `FormulaCatalog` #85-88 `native/leverage.py` |
+| **CostOfDebt (Kd)** | R-110 | Calculation Result | ✅ `capstru.xlsx` row 75: `=B66*(1-B69)` = Pre-tax Kd × (1−t). Row 66: `=VLOOKUP(C63,D83:G97,4)` = rating spread lookup |
+| **BetaProfile** | R-103 | Value Object | ✅ `capstru.xlsx` Optimal CS row 50: `=$B$42/(1+(1-$B$44)*B43/F42)*(1+(1-$B$44)*B48)` = β_U×(1+D/E×(1−t)) — **Hamada equation verified at cell level** |
+| **HamadaEquation** | R-105.2 | Calculation Component | ✅ Verified: β_L = β_U×(1+D/E×(1−t)). Cell evidence: `capstru.xlsx Optimal CS!B50`. Input: β_U (unlevered), D/E, t (tax). Output: β_L at target D/C |
+| **SyntheticRating** | R-112 | Reference Data | ✅ **3 distinct lookup tables verified** (capstru.xlsx Default Spreads sheet + fcffginzu.xlsx Ratings estimator): (1) Large/Non-Financial A15:D29 (15 bands), (2) Small-Risky A34:D48 (15 bands), (3) Infrastructure A52:D66 (15 bands). Firm type selector: `inputs!B42 = 1/2/3`. Formula: `ICR = EBIT/Interest` → `Rating = VLOOKUP(ICR, table, 3)` → `Spread = VLOOKUP(ICR, table, 4)` |
+| **ICR (Interest Coverage Ratio)** | R-110 | Calculation Result | ✅ `capstru.xlsx` Default Spreads D7: `=IF(F4>0,F3/F4,10000000)` |
+| **DefaultSpread** | R-112 | Reference Data | ✅ **45 lookup entries** across 3 firm-type tables. VLOOKUP match type: approximate (sorted ICR). `capstru.xlsx` row 8: `=IF(C2=1,VLOOKUP(D7,A15:D29,4),...)` |
+| **CountryERP** | R-112 | Reference Data | ✅ **192 countries verified.** Formula: `=$B$1+E{row}` (Mature ERP + CRP). `country_erp!B1 = 0.0423` (Jan 2026). `country_erp!D5 = $B$1+E5`. `fcffginzu.xlsx` Cost of capital: `VLOOKUP(country, A5:F196, 4)` |
+| **MatureMarketERP** | R-112 | Reference Data | ✅ `country_erp!B1 = 0.0423` (4.23%). Updated 2026-01-01. Source: Damodaran website |
+| **WeightedERP (multinational)** | R-110 | Calculation Result | ✅ `fcffginzu.xlsx` Cost of capital K5: `=IF(J5=0,0,I5*J5)` where I5=VLOOKUP(country, ERP table, 4), J5=revenue weight. Revenue-weighted average for multinationals |
+| **OperatingLeaseConversion** | R-112 | Reference Data | ✅ `capstru.xlsx` Operating leases C33: `=SUM(C27:C32)`. PV conversion: `=B_n/(1+r)^n` for years 1-5, annuity for residual. EBIT adjustment: `=D20+E7-C33/(5+D23)`. `fcffginzu.xlsx` Operating lease converter C30: `=SUM(C24:C29)` |
+| **InterestDeductionConstraint** | R-103 | Value Object | ✅ `capstru.xlsx` Inputs B30-B32 + Optimal CS rows 67-68: 163j US Tax Reform constraint (30% of EBITDA). `inputs!B30 = "No"` bypasses constraint |
+| **BlackScholesOption (Merton Model)** | R-110 | Calculation Result | ✅ `fcffginzu.xlsx` Option Value sheet (24 formulas verified). d1=`=(LN(C15/C16)+(F18+(F16/2))*C17)/(((F16)^(0.5))*(C17^0.5))`. N(d1)=`NORMSDIST(B20)`. d2=`B20-((F16^0.5)*(C17^0.5))`. N(d2)=`NORMSDIST(B23)`. Call=`C26=((EXP((-r)*T)*S*N(d1) - K*EXP((-q)*T)*N(d2))`. Equity option value: `D27=C26*D8` |
+| **BinomialDefaultLattice** | R-110 | Calculation Result | ✅ `fcffsimpleginzu.xlsx` Failure Rate worksheet (110 formulas verified). 10-year × 10-step cascade. `C19=1-O28` (survival = 1 − terminal default). `C20=O19-O$28`. Row 28 terminal node. Models firm survival/default probability over time |
+| **EPV (Earnings Power Value)** | R-110 | Calculation Result | ⚠️ `fcffsimpleginzu.xlsx` Valuation output — EPV combines normalized earnings with DCF terminal value. Hybrid approach: EPV (earnings-based) + DCF (FCF-based). Partial extraction |
+| **FCFFProjection** | R-103 | Value Object | ✅ `fcffginzu.xlsx` Valuation Model (275 formulas). `D2=IF(normalizer="Yes", EarningsNormalizer!D14, inputs!B12)`. Multi-stage (up to 15 years high growth). Cross-sheet references to R&D converter, Operating lease converter |
 | **FCFEProjection** | R-103 | Value Object | `fcfe*.xls`. ⚠️ **Đổi tên** — "Projection" ở đây = **forecast**, KHÔNG phải R-109 read model |
-| **TerminalValue** | R-103 | Value Object | Gordon Growth. **Invariant: g < WACC** |
+| **TerminalValue** | R-103 | Value Object | ✅ Gordon Growth. **Invariant: g < WACC**. `capstru.xlsx` Optimal CS row 78: `=IF(Inputs!$B$34="No",...,...)` — conditional terminal value formula |
 | **CapitalInvested** | R-103 | Value Object | Dùng chung FCFF ↔ FCFE ↔ EVA → **consistency boundary duy nhất** |
-| **EnterpriseValue** | R-110 | Calculation Result | `EV = ΣPV(FCFF) + PV(TV)`. ⚠️ **KHÁC `Portfolio NAV`** |
-| **EquityValue** | R-110 | Calculation Result | `Equity = EV − MV_D + Cash` |
-| **MarketValueOfDebt** | R-110 | Calculation Result | ⚠️ **CIRCULAR**: `MV_D = f(Kd)` mà `Kd = f(MV_D)`. Cần iterative solve. UNRESOLVED |
-| **IndustryBeta** | R-112 | Reference Data | 97 industries — Damodaran Excel, verified |
-| **CountryERP** | R-112 | Reference Data | 228 countries — Damodaran Excel, verified |
-| **DefaultSpread** | R-112 | Reference Data | 15 rating bands — Damodaran Excel, verified |
+| **EnterpriseValue** | R-110 | Calculation Result | ✅ `capstru.xlsx` Optimal CS row 78: `=I4*(1+(I19-B76)/(B76-E20))`. `fcffginzu.xlsx`: `EV = ΣPV(FCFF) + PV(TV)`. ⚠️ **KHÁC `Portfolio NAV`** |
+| **EquityValue** | R-110 | Calculation Result | ✅ `Equity = EV − MV_D + Cash`. `capstru.xlsx` references MV_D from Optimal CS |
+| **MarketValueOfDebt** | R-110 | Calculation Result | ⚠️ **PARTIAL** — formula logic verified but PV formula not in FormulaCatalog. `capstru.xlsx` Optimal CS C5: `=IF(market_val="Yes", MV_input, IF(cannot_estimate="No", PV(interest, maturity, Kd), BV))`. Circular: MV_D = f(Kd) mà Kd = f(Rating) = f(ICR) = f(EBIT/Interest) — circular via WACC→EV→MV_D. Excel Iteration enabled. **CM-02 in DAMODARAN_REGISTRY** |
+| **DataTableOptimalCS** | R-105.2 | Calculation Component | ✅ `capstru.xlsx` Optimal CS Worksheet: **2 parallel Data Tables** across 10 D/C scenarios (0%–90%). Rating table (rows 46-80, cols B-K) + WACC table (rows 62-78, cols B-K). Maximizes Enterprise Value. **CM-01 in DAMODARAN_REGISTRY** |
+| **IterationMechanism** | R-105.2 | Calculation Component | ✅ `capstru.xlsx` Inputs B5 note: *"This spreadsheet includes circular references, by design. Please go into calculation options and check the iteration box."* `fcffginzu.xlsx` same note. Excel iteration (100 iterations, 0.001 tolerance). **CM-02 in DAMODARAN_REGISTRY** |
+| **IndustryBeta** | R-112 | Reference Data | ✅ **97 industries** — Damodaran Excel. `fcffsimpleginzu.xlsx` Industry Averages(US) sheet (2,619 cells) + Industry Averages (Global) sheet |
+| **CountryDefaultSpread** | R-112 | Reference Data | ✅ `country_erp!E5` (CRP). `capstru.xlsx` inputs B39: 1.81%. `inputs!B39` used in Kd: `=Rf+Spread+Country` |
+| **RDConverter** | R-103 | Value Object | ✅ `fcffginzu.xlsx` R&D converter sheet. Capitalizes R&D as intangible asset. Cross-referenced in Valuation Model D3. Partial extraction |
 | **ValuationRun** | R-107 | Transaction | ⬜ design. `Draft → Running → Reconciled → Approved → Published` |
 | **ValuationModel** | R-103 | Entity | ⬜ design-only. **Chưa có code** |
 | **g < WACC** | R-108 | **Policy** | ✅ verified. `fcffeva.xls` cell R22 + Gordon formula. Blocks `TerminalValue` |
 | **EVA vs FCFF ≤ 1%** | R-108 | **Policy** | ✅ verified. Raises `ReconciliationFailed` |
+
+#### 8A.2.1 — Missing Formulas (BA Decision Required)
+
+> `fn-formula.md` §WACC CHAIN + DAMODARAN_REGISTRY §11
+
+| Gap ID | Formula | Blocking | Status | Source |
+|---|---|---|---|---|
+| G-01 | MV_Debt = PV(Interest, Maturity, Kd) | CFN-001, CAS-001 | ⚠️ PARTIAL | capstru.xlsx Optimal CS C5 (logic verified, PV formula not in catalog) |
+| G-02 | SyntheticRating(ICR) → Rating → Spread | CFN-001, CAS-001 | ✅ VERIFIED | capstru.xlsx Default Spreads D7-D9 |
+| G-03 | Kd = Rf + Spread + Country | CFN-001, CAS-001 | ✅ VERIFIED | capstru.xlsx Default Spreads D10 |
+| G-04 | PV(OperatingLease) | CFN-001 | ⚠️ PARTIAL | capstru.xlsx Operating leases C33 + fcffginzu.xlsx C30 |
+| G-05 | Multi-business β_U | CFN-004 | ❌ BLOCKED | xlrd limitation on Windows |
+| G-06 | Levered Beta (Hamada) | CFN-004 | ✅ VERIFIED | capstru.xlsx Optimal CS B50 |
+| G-07 | WACC = f(D/E) | CFN-001, CAS-001 | ⚠️ PARTIAL | Data Table mechanism identified (CM-01) |
+| G-08 | Data Table (10 D/C scenarios) | CAS-104 | ✅ VERIFIED | capstru.xlsx Optimal CS (2 data tables) |
+| G-09..G-10 | DDB + Depreciation Tax Shield | CFN-003 | ❌ BLOCKED | xlrd limitation |
+| G-12 | NetInvestment | CFN-003 | ❌ BLOCKED | xlrd limitation |
+| G-13..G-17 | EVA chain (PV(EVA), CumulativeWACC, SpreadCharge, EVA_TV, CI_evolution) | CFN-001, CFN-101 | ⚠️ PARTIAL | evavaln.xls blocked (xlrd) |
+| G-25 | LBO IRR | CFN-004, CFN-102 | ❌ BLOCKED | xlrd limitation |
+| G-26 | Merton σ_V | ANL-001 | ⚠️ PARTIAL | Black-Scholes verified, σ_V iterative solve blocked |
+
+#### 8A.2.2 — Reference Data Inventory (Damodaran Excel)
+
+| RD-ID | Name | Source | Cells | Updated |
+|---|---|---|---|---|
+| RD-01 | Mature Market ERP | `country_erp!B1` | 1 cell | Jan 2026 |
+| RD-02 | Country ERP Table (192 countries) | `country_erp!A5:F196` | ~1,150 cells | Jan 2026 |
+| RD-03 | Rating Lookup Tables (3 firm types) | `default_spreads!A15:D29`, `A34:D48`, `A52:D66` | 45 entries | Static |
+| RD-04 | Marginal Tax Rate by Country | `country_erp!F5:F196` | ~192 cells | Static |
+| RD-05 | Operating Lease Commitments | `Operating leases!B10:B15` | 6 cells/year | Per firm |
+| RD-06 | Risk-Free Rate (Rf) | `inputs!B37` | 1 cell | Per firm |
+| RD-07 | Equity Risk Premium (ERP) | `inputs!B38` | 1 cell | Per firm |
+| RD-08 | Country Default Spread | `inputs!B39` | 1 cell | Per firm |
+| RD-09 | Industry Beta Table (97 industries) | `Industry Averages(US)!A2:G95` | ~650 cells | Static |
+| RD-10 | Unlevered Beta | `inputs!B21` (β_L) → Hamada unlevering | 1 cell | Per firm |
 
 ### 8A.3 — `fn.ctx/func` KHÔNG phải bounded context
 

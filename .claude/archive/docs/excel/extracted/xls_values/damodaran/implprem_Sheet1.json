@@ -1,0 +1,218 @@
+{
+  "sheet": "Sheet1",
+  "nrows": 26,
+  "ncols": 7,
+  "cells_count": 63,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "Implied Risk Premium Calculator",
+        "t": "text"
+      }
+    ],
+    [
+      "A2",
+      {
+        "v": "Enter level of the index =",
+        "t": "text"
+      }
+    ],
+    [
+      "C2",
+      {
+        "v": "1418.3",
+        "t": "number"
+      }
+    ],
+    [
+      "A3",
+      {
+        "v": "Enter current dividend yield =",
+        "t": "text"
+      }
+    ],
+    [
+      "C3",
+      {
+        "v": "0.0375",
+        "t": "number"
+      }
+    ],
+    [
+      "A4",
+      {
+        "v": "Enter expected growth rate in earnings for next 5 years for market =",
+        "t": "text"
+      }
+    ],
+    [
+      "C4",
+      {
+        "v": "0.06",
+        "t": "number"
+      }
+    ],
+    [
+      "A5",
+      {
+        "v": "Enter current long term bond rate =",
+        "t": "text"
+      }
+    ],
+    [
+      "C5",
+      {
+        "v": "0.047",
+        "t": "number"
+      }
+    ],
+    [
+      "A6",
+      {
+        "v": "Enter risk premium =",
+        "t": "text"
+      }
+    ],
+    [
+      "C6",
+      {
+        "v": "0.0491",
+        "t": "number"
+      }
+    ],
+    [
+      "A7",
+      {
+        "v": "Enter expected growth rate in the long term =",
+        "t": "text"
+      }
+    ],
+    [
+      "C7",
+      {
+        "v": "0.047",
+        "t": "number"
+      }
+    ],
+    [
+      "A9",
+      {
+        "v": "Intrinsic Value Estimate",
+        "t": "text"
+      }
+    ],
+    [
+      "B10",
+      {
+        "v": "1.0",
+        "t": "number"
+      }
+    ],
+    [
+      "C10",
+      {
+        "v": "2.0",
+        "t": "number"
+      }
+    ],
+    [
+      "D10",
+      {
+        "v": "3.0",
+        "t": "number"
+      }
+    ],
+    [
+      "E10",
+      {
+        "v": "4.0",
+        "t": "number"
+      }
+    ],
+    [
+      "F10",
+      {
+        "v": "5.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A11",
+      {
+        "v": "Expected Dividends =",
+        "t": "text"
+      }
+    ],
+    [
+      "B11",
+      {
+        "v": "56.377424999999995",
+        "t": "number"
+      }
+    ],
+    [
+      "C11",
+      {
+        "v": "59.760070500000005",
+        "t": "number"
+      }
+    ],
+    [
+      "D11",
+      {
+        "v": "63.345674730000006",
+        "t": "number"
+      }
+    ],
+    [
+      "E11",
+      {
+        "v": "67.14641521380001",
+        "t": "number"
+      }
+    ],
+    [
+      "F11",
+      {
+        "v": "71.17520012662801",
+        "t": "number"
+      }
+    ],
+    [
+      "A12",
+      {
+        "v": "Expected Terminal Value =",
+        "t": "text"
+      }
+    ],
+    [
+      "F12",
+      {
+        "v": "1517.7277908875672",
+        "t": "number"
+      }
+    ],
+    [
+      "A13",
+      {
+        "v": "Present Value =",
+        "t": "text"
+      }
+    ],
+    [
+      "B13",
+      {
+        "v": "51.434563452239765",
+        "t": "number"
+      }
+    ],
+    [
+      "C13",
+      {
+        "v": "49.74056861543122",
+        "t": "number"
+      }
+    ]
+  ]
+}

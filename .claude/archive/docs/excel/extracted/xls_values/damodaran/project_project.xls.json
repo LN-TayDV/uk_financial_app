@@ -1,0 +1,218 @@
+{
+  "sheet": "project.xls",
+  "nrows": 47,
+  "ncols": 7,
+  "cells_count": 56,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "VALUING A PRODUCT PATENT/PROJECT AS AN OPTION",
+        "t": "text"
+      }
+    ],
+    [
+      "A3",
+      {
+        "v": "This program calculates the value of a product patent or",
+        "t": "text"
+      }
+    ],
+    [
+      "A4",
+      {
+        "v": "a project as an option.",
+        "t": "text"
+      }
+    ],
+    [
+      "B7",
+      {
+        "v": "Assumptions",
+        "t": "text"
+      }
+    ],
+    [
+      "B8",
+      {
+        "v": "1. All the assumptions underlying the Black-Scholes model apply",
+        "t": "text"
+      }
+    ],
+    [
+      "B9",
+      {
+        "v": "2. The current value of the project and the variance in this value are known.",
+        "t": "text"
+      }
+    ],
+    [
+      "B11",
+      {
+        "v": "The user has to input the following variables",
+        "t": "text"
+      }
+    ],
+    [
+      "B12",
+      {
+        "v": "1. Present value of net cashflows from taking project now.",
+        "t": "text"
+      }
+    ],
+    [
+      "B13",
+      {
+        "v": "2. Variance in the present value, as a function of environmental and technical changes.",
+        "t": "text"
+      }
+    ],
+    [
+      "B14",
+      {
+        "v": "3. Present value of the cost of developing the product/project for commerical use.",
+        "t": "text"
+      }
+    ],
+    [
+      "B15",
+      {
+        "v": "4. Riskless interest rate that corresponds to length of the product patent.",
+        "t": "text"
+      }
+    ],
+    [
+      "B16",
+      {
+        "v": "5. Length of the product patent / rights to the project.",
+        "t": "text"
+      }
+    ],
+    [
+      "B17",
+      {
+        "v": "6. Expected annual after-tax cashflow from project after it is developed.",
+        "t": "text"
+      }
+    ],
+    [
+      "B18",
+      {
+        "v": "Inputs relating the underlying asset",
+        "t": "text"
+      }
+    ],
+    [
+      "B19",
+      {
+        "v": "Enter the present value of net cashflows from taking project now =",
+        "t": "text"
+      }
+    ],
+    [
+      "F19",
+      {
+        "v": "800000.0",
+        "t": "number"
+      }
+    ],
+    [
+      "B21",
+      {
+        "v": "Enter the standard deviation in the present value of project cashflows =",
+        "t": "text"
+      }
+    ],
+    [
+      "F21",
+      {
+        "v": "0.3",
+        "t": "number"
+      }
+    ],
+    [
+      "B23",
+      {
+        "v": "Inputs relating to the option",
+        "t": "text"
+      }
+    ],
+    [
+      "B24",
+      {
+        "v": "Enter the present value of the cost of developing product/project =",
+        "t": "text"
+      }
+    ],
+    [
+      "F24",
+      {
+        "v": "1000000.0",
+        "t": "number"
+      }
+    ],
+    [
+      "G24",
+      {
+        "v": "(in currency)",
+        "t": "text"
+      }
+    ],
+    [
+      "B26",
+      {
+        "v": "Enter the life of the product patent / project rights =",
+        "t": "text"
+      }
+    ],
+    [
+      "E26",
+      {
+        "v": "10.0",
+        "t": "number"
+      }
+    ],
+    [
+      "F26",
+      {
+        "v": "(in years)",
+        "t": "text"
+      }
+    ],
+    [
+      "B28",
+      {
+        "v": "As a default, we will assume that you if you do not invest in the project once it becomes viable, you will lose one year of protection and that",
+        "t": "text"
+      }
+    ],
+    [
+      "B29",
+      {
+        "v": "your cash flows will decline proportionately (1/remaining life of the patent)",
+        "t": "text"
+      }
+    ],
+    [
+      "B30",
+      {
+        "v": "Do you want to change this default?",
+        "t": "text"
+      }
+    ],
+    [
+      "F30",
+      {
+        "v": "No",
+        "t": "text"
+      }
+    ],
+    [
+      "B31",
+      {
+        "v": "If so, enter the expected annual cost of delaying investment (as % of value)",
+        "t": "text"
+      }
+    ]
+  ]
+}

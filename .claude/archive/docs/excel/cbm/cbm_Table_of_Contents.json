@@ -1,0 +1,415 @@
+{
+  "sheet": "Table of Contents",
+  "state": "visible",
+  "sheet_type": "Worksheet",
+  "max_row": 65,
+  "max_column": 3,
+  "cells_count": 127,
+  "formulas_count": 0,
+  "constants_count": 127,
+  "merged_count": 0,
+  "tables": [],
+  "sample_formulas": [],
+  "sample_constants": [
+    [
+      "B1",
+      "Note: Chart sheets (in black text) have no hyperlinks"
+    ],
+    [
+      "A2",
+      "Contents -- In Alphabetical Order"
+    ],
+    [
+      "C2",
+      "Contents -- In Sheet Order"
+    ],
+    [
+      "A4",
+      "• CAPEX _CWS "
+    ],
+    [
+      "C4",
+      "• Chapter 11 Example"
+    ],
+    [
+      "A5",
+      "• CAPEX_CHART"
+    ],
+    [
+      "C5",
+      "• NAMING"
+    ],
+    [
+      "A6",
+      "• CAPEX-DEP_CWS "
+    ],
+    [
+      "C6",
+      "• Chapter 10-12 Top Model"
+    ],
+    [
+      "A7",
+      "• CAPEX-FA_CWS "
+    ],
+    [
+      "C7",
+      "• FIN-STMT-ANALYSIS_DB"
+    ],
+    [
+      "A8",
+      "• CAPEX-FA_DB "
+    ],
+    [
+      "C8",
+      "• FIN-M-SCHEDULE_DB"
+    ],
+    [
+      "A9",
+      "• Chapter 10-12 Top Model"
+    ],
+    [
+      "C9",
+      "• FIN-P&L_CWS"
+    ],
+    [
+      "A10",
+      "• Chapter 11 Example"
+    ],
+    [
+      "C10",
+      "• FIN-CASHFLOW_CWS"
+    ],
+    [
+      "A11",
+      "• Chapter 9 Chart"
+    ],
+    [
+      "C11",
+      "• FIN-BALANCE_CWS"
+    ],
+    [
+      "A12",
+      "• Chart Example Chapter 9"
+    ],
+    [
+      "C12",
+      "• FIN-VALUE_DB"
+    ],
+    [
+      "A13",
+      "• COGS_CHART_MARGIN"
+    ],
+    [
+      "C13",
+      "• FIN-VALUE_CWS"
+    ],
+    [
+      "A14",
+      "• COGS_CHART-INVENTORY"
+    ],
+    [
+      "C14",
+      "• FIN_CHART-Cash Curve Monthly"
+    ],
+    [
+      "A15",
+      "• COGS_DB"
+    ],
+    [
+      "C15",
+      "• FIN_CHART-NO-INVEST"
+    ],
+    [
+      "A16",
+      "• COGS-INVENTORY_CWS"
+    ],
+    [
+      "C16",
+      "• FIN_CHART-YES-INVEST"
+    ],
+    [
+      "A17",
+      "• COGS-PRICE-MARGIN_CWS"
+    ],
+    [
+      "C17",
+      "• FIN_CHARTDAT"
+    ],
+    [
+      "A18",
+      "• COSM_CHARTDAT"
+    ],
+    [
+      "C18",
+      "• REV_CHART-REV-HC"
+    ],
+    [
+      "A19",
+      "• COSM_CHART-HC-UNITSSOLD"
+    ],
+    [
+      "C19",
+      "• DEV_CHART-Operating Expense"
+    ],
+    [
+      "A20",
+      "• COSM_CHART-REVPERHEAD"
+    ],
+    [
+      "C20",
+      "• DEV_CHARTDAT"
+    ],
+    [
+      "A21",
+      "• COSM_CHART-SAL-WAGES"
+    ],
+    [
+      "C21",
+      "• DEV_DB"
+    ],
+    [
+      "A22",
+      "• COSM_CWS"
+    ],
+    [
+      "C22",
+      "• DEV_CHART-TECHOPS-COST"
+    ],
+    [
+      "A23",
+      "• COSM_DB"
+    ],
+    [
+      "C23",
+      "• DEV_CHART-HC-DEPTCOST"
+    ],
+    [
+      "A24",
+      "• COSM-BONUS_CWS"
+    ],
+    [
+      "C24",
+      "• DEV_CWS"
+    ],
+    [
+      "A25",
+      "• COSM-TRIPCALC_CWS"
+    ],
+    [
+      "C25",
+      "• COSM_CHART-HC-UNITSSOLD"
+    ],
+    [
+      "A26",
+      "• COSM-TRIPPLAN_CWS"
+    ],
+    [
+      "C26",
+      "• COSM_CHART-SAL-WAGES"
+    ],
+    [
+      "A27",
+      "• DEV_CHARTDAT"
+    ],
+    [
+      "C27",
+      "• COSM_CHART-REVPERHEAD"
+    ],
+    [
+      "A28",
+      "• DEV_CHART-HC-DEPTCOST"
+    ],
+    [
+      "C28",
+      "• COSM_CHARTDAT"
+    ],
+    [
+      "A29",
+      "• DEV_CHART-Operating Expense"
+    ],
+    [
+      "C29",
+      "• COSM-BONUS_CWS"
+    ],
+    [
+      "A30",
+      "• DEV_CHART-TECHOPS-COST"
+    ],
+    [
+      "C30",
+      "• COSM_DB"
+    ],
+    [
+      "A31",
+      "• DEV_CWS"
+    ],
+    [
+      "C31",
+      "• COSM_CWS"
+    ],
+    [
+      "A32",
+      "• DEV_DB"
+    ],
+    [
+      "C32",
+      "• REV-SALES-FCAST_CWS"
+    ],
+    [
+      "A33",
+      "• FIN_CHART-Cash Curve Monthly"
+    ],
+    [
+      "C33",
+      "• REV_DB"
+    ],
+    [
+      "A34",
+      "• FIN_CHARTDAT"
+    ],
+    [
+      "C34",
+      "• COSM-TRIPCALC_CWS"
+    ],
+    [
+      "A35",
+      "• FIN_CHART-NO-INVEST"
+    ],
+    [
+      "C35",
+      "• COSM-TRIPPLAN_CWS"
+    ],
+    [
+      "A36",
+      "• FIN_CHART-YES-INVEST"
+    ],
+    [
+      "C36",
+      "• COGS_CHART-INVENTORY"
+    ],
+    [
+      "A37",
+      "• FIN-BALANCE_CWS"
+    ],
+    [
+      "C37",
+      "• COGS-INVENTORY_CWS"
+    ],
+    [
+      "A38",
+      "• FIN-CASHFLOW_CWS"
+    ],
+    [
+      "C38",
+      "• COGS-PRICE-MARGIN_CWS"
+    ],
+    [
+      "A39",
+      "• FIN-M-SCHEDULE_DB"
+    ],
+    [
+      "C39",
+      "• COGS_DB"
+    ],
+    [
+      "A40",
+      "• FIN-P&L_CWS"
+    ],
+    [
+      "C40",
+      "• COGS_CHART_MARGIN"
+    ],
+    [
+      "A41",
+      "• FIN-STMT-ANALYSIS_DB"
+    ],
+    [
+      "C41",
+      "• REV_CHART-MONTH-SPREAD"
+    ],
+    [
+      "A42",
+      "• FIN-VALUE_CWS"
+    ],
+    [
+      "C42",
+      "• REV-COGS_CHARTDAT"
+    ],
+    [
+      "A43",
+      "• FIN-VALUE_DB"
+    ],
+    [
+      "C43",
+      "• REV-REVCALC_CWS"
+    ],
+    [
+      "A44",
+      "• NAMING"
+    ],
+    [
+      "C44",
+      "• REV_CHART-SEASONAL"
+    ],
+    [
+      "A45",
+      "• OPEX _CHART"
+    ],
+    [
+      "C45",
+      "• REV-REC-MAINT_CWS"
+    ],
+    [
+      "A46",
+      "• OPEX _CWS "
+    ],
+    [
+      "C46",
+      "• REV-AR_CWS"
+    ],
+    [
+      "A47",
+      "• OPEX-CAPEX_CHARTDAT "
+    ],
+    [
+      "C47",
+      "• REV_CHART-REVCHART"
+    ],
+    [
+      "A48",
+      "• OPEX-M_CWS"
+    ],
+    [
+      "C48",
+      "• CAPEX _CWS "
+    ],
+    [
+      "A49",
+      "• OPEX-Y_DB "
+    ],
+    [
+      "C49",
+      "• CAPEX-FA_CWS "
+    ],
+    [
+      "A50",
+      "• REV_CHART-MONTH-SPREAD"
+    ],
+    [
+      "C50",
+      "• CAPEX-FA_DB "
+    ],
+    [
+      "A51",
+      "• REV_CHART-REVCHART"
+    ],
+    [
+      "C51",
+      "• CAPEX-DEP_CWS "
+    ],
+    [
+      "A52",
+      "• REV_CHART-REV-HC"
+    ]
+  ]
+}

@@ -1,0 +1,488 @@
+{
+  "sheet": "FIN-VALUE_DB",
+  "state": "visible",
+  "sheet_type": "Worksheet",
+  "max_row": 41,
+  "max_column": 15,
+  "cells_count": 148,
+  "formulas_count": 18,
+  "constants_count": 130,
+  "merged_count": 0,
+  "tables": [],
+  "sample_formulas": [
+    [
+      "B4",
+      "='FIN-VALUE_CWS'!B34"
+    ],
+    [
+      "C4",
+      "='FIN-VALUE_CWS'!C34"
+    ],
+    [
+      "D4",
+      "='FIN-VALUE_CWS'!D34"
+    ],
+    [
+      "E4",
+      "='FIN-VALUE_CWS'!E34"
+    ],
+    [
+      "G4",
+      "='FIN-VALUE_CWS'!F34"
+    ],
+    [
+      "B5",
+      "='FIN-VALUE_CWS'!B35"
+    ],
+    [
+      "C5",
+      "='FIN-VALUE_CWS'!C35"
+    ],
+    [
+      "D5",
+      "='FIN-VALUE_CWS'!D35"
+    ],
+    [
+      "E5",
+      "='FIN-VALUE_CWS'!E35"
+    ],
+    [
+      "G5",
+      "='FIN-VALUE_CWS'!F35"
+    ],
+    [
+      "B6",
+      "='FIN-VALUE_CWS'!B36"
+    ],
+    [
+      "C6",
+      "='FIN-VALUE_CWS'!C36"
+    ],
+    [
+      "D6",
+      "='FIN-VALUE_CWS'!D36"
+    ],
+    [
+      "E6",
+      "='FIN-VALUE_CWS'!E36"
+    ],
+    [
+      "G6",
+      "='FIN-VALUE_CWS'!F36"
+    ],
+    [
+      "C41",
+      "=SUM(C12:C40)"
+    ],
+    [
+      "D41",
+      "=SUM(D12:D40)"
+    ],
+    [
+      "E41",
+      "=SUM(E12:E40)"
+    ]
+  ],
+  "sample_constants": [
+    [
+      "C2",
+      "CAP RATE"
+    ],
+    [
+      "D2",
+      "Value"
+    ],
+    [
+      "E2",
+      "Cash needed"
+    ],
+    [
+      "G2",
+      "% Ownership"
+    ],
+    [
+      "B10",
+      "Build Up Method"
+    ],
+    [
+      "C10",
+      "First Round"
+    ],
+    [
+      "D10",
+      "Second Round"
+    ],
+    [
+      "E10",
+      " Exit Valuation"
+    ],
+    [
+      "G10",
+      "Risk Definition"
+    ],
+    [
+      "B12",
+      "Rate of Return for a risk free security"
+    ],
+    [
+      "C12",
+      "0.06"
+    ],
+    [
+      "D12",
+      "0.06"
+    ],
+    [
+      "E12",
+      "0.06"
+    ],
+    [
+      "G12",
+      "Rate of return for a risk free security (historically this has been returns on U.S Treasury Bonds)"
+    ],
+    [
+      "B13",
+      "Risk premium for small size"
+    ],
+    [
+      "C13",
+      "0.1"
+    ],
+    [
+      "D13",
+      "0.08"
+    ],
+    [
+      "E13",
+      "0.02"
+    ],
+    [
+      "G13",
+      "Small companies are known to be riskier than larger companies for many reasons"
+    ],
+    [
+      "B15",
+      "Unsystemic risk (specific company risk)"
+    ],
+    [
+      "B16",
+      "Founder Risk"
+    ],
+    [
+      "C16",
+      "0.02"
+    ],
+    [
+      "D16",
+      "0.02"
+    ],
+    [
+      "E16",
+      ""
+    ],
+    [
+      "G16",
+      "Founders may leave or not be able to participate "
+    ],
+    [
+      "B17",
+      "Capital Risk"
+    ],
+    [
+      "C17",
+      "0.05"
+    ],
+    [
+      "D17",
+      "0.025"
+    ],
+    [
+      "E17",
+      ""
+    ],
+    [
+      "G17",
+      "Capital in subsequent rounds cannot be obtained"
+    ],
+    [
+      "B18",
+      "Technology Risk"
+    ],
+    [
+      "B19",
+      "Team"
+    ],
+    [
+      "C19",
+      "0.05"
+    ],
+    [
+      "D19",
+      "0.01"
+    ],
+    [
+      "E19",
+      ""
+    ],
+    [
+      "G19",
+      "Technical team cannot be acquired in required time frame"
+    ],
+    [
+      "B20",
+      "Hardware Design"
+    ],
+    [
+      "C20",
+      "0.05"
+    ],
+    [
+      "D20",
+      ""
+    ],
+    [
+      "E20",
+      ""
+    ],
+    [
+      "G20",
+      "Hardware design is new and untested"
+    ],
+    [
+      "B21",
+      "Embedded Software Design"
+    ],
+    [
+      "C21",
+      "0.03"
+    ],
+    [
+      "D21",
+      ""
+    ],
+    [
+      "E21",
+      ""
+    ],
+    [
+      "G21",
+      "Embedded software design is new and untested"
+    ],
+    [
+      "B22",
+      "Compliance "
+    ],
+    [
+      "C22",
+      "0.05"
+    ],
+    [
+      "D22",
+      ""
+    ],
+    [
+      "E22",
+      ""
+    ],
+    [
+      "G22",
+      "Production prototypes will fail compliance and standards testing"
+    ],
+    [
+      "B23",
+      "Application software risk"
+    ],
+    [
+      "C23",
+      "0.02"
+    ],
+    [
+      "D23",
+      "0.01"
+    ],
+    [
+      "E23",
+      ""
+    ],
+    [
+      "G23",
+      "Application software is new and untested"
+    ],
+    [
+      "B24",
+      "Value Proposition"
+    ],
+    [
+      "C24",
+      "0.05"
+    ],
+    [
+      "D24",
+      "0.05"
+    ],
+    [
+      "E24",
+      "0.02"
+    ],
+    [
+      "G24",
+      "Value proposition (ROI) not proved in field tests or lower than anticipated"
+    ],
+    [
+      "B25",
+      "Manufacturing "
+    ],
+    [
+      "B26",
+      "Manufacturing design"
+    ],
+    [
+      "C26",
+      "0.05"
+    ],
+    [
+      "D26",
+      "0.025"
+    ],
+    [
+      "E26",
+      ""
+    ],
+    [
+      "G26",
+      "Manufacturing design is new and untested and dependent on successful production prototype"
+    ],
+    [
+      "B27",
+      "Manufacturing"
+    ],
+    [
+      "C27",
+      "0.025"
+    ],
+    [
+      "D27",
+      "0.025"
+    ],
+    [
+      "E27",
+      "0.025"
+    ],
+    [
+      "G27",
+      "Manufacturing is outsourced - risk of outsourcing"
+    ],
+    [
+      "B28",
+      "Supplier Risk - Price"
+    ],
+    [
+      "C28",
+      "0.025"
+    ],
+    [
+      "D28",
+      "0.025"
+    ],
+    [
+      "E28",
+      "0.025"
+    ],
+    [
+      "G28",
+      "Risk that powerful suppliers will adversely affect price"
+    ],
+    [
+      "B29",
+      "Supplier Risk - Availability"
+    ],
+    [
+      "C29",
+      "0.01"
+    ],
+    [
+      "D29",
+      "0.01"
+    ],
+    [
+      "E29",
+      "0.01"
+    ],
+    [
+      "G29",
+      "Risk that powerful suppliers will adversely affect component availability"
+    ],
+    [
+      "B30",
+      "Market Risk"
+    ],
+    [
+      "B31",
+      "Threat of New Entrants"
+    ],
+    [
+      "C31",
+      "0.01"
+    ],
+    [
+      "D31",
+      "0.01"
+    ],
+    [
+      "E31",
+      "0.045"
+    ],
+    [
+      "G31",
+      "Threat of entry of new competitors into marketplace"
+    ],
+    [
+      "B32",
+      "Established Rivals"
+    ],
+    [
+      "C32",
+      "0.01"
+    ],
+    [
+      "D32",
+      "0.01"
+    ],
+    [
+      "E32",
+      "0.025"
+    ],
+    [
+      "G32",
+      "Threat of established rivals that can immediately compete"
+    ],
+    [
+      "B33",
+      "Suppliers"
+    ],
+    [
+      "C33",
+      "0.02"
+    ],
+    [
+      "D33",
+      "0.02"
+    ],
+    [
+      "E33",
+      "0.01"
+    ],
+    [
+      "G33",
+      "Threat of powerful suppliers of components, or labor required to support implementation"
+    ],
+    [
+      "B34",
+      "Customers"
+    ],
+    [
+      "C34",
+      "0.05"
+    ]
+  ]
+}

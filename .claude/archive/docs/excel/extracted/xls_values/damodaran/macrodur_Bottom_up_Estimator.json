@@ -1,0 +1,218 @@
+{
+  "sheet": "Bottom up Estimator",
+  "nrows": 77,
+  "ncols": 15,
+  "cells_count": 466,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "Steps",
+        "t": "text"
+      }
+    ],
+    [
+      "A2",
+      {
+        "v": "1. To compute a bottom up measure of macro sensitivity, the first step is to find the SIC that goes with the business or businesses that your firm is in. (Use sector average worksheet)",
+        "t": "text"
+      }
+    ],
+    [
+      "A3",
+      {
+        "v": "    If you have a tough time finding the SIC code, use the alternate route of business classifications below.",
+        "t": "text"
+      }
+    ],
+    [
+      "A4",
+      {
+        "v": "2. The next step is to attach a value to each business. If you cannot estimate the value, you can use revenues.",
+        "t": "text"
+      }
+    ],
+    [
+      "A5",
+      {
+        "v": "Option 1: Use 4-digit SIC codes",
+        "t": "text"
+      }
+    ],
+    [
+      "J5",
+      {
+        "v": "SIC codes are four digit numbers. To help you narrow down the list, here is the",
+        "t": "text"
+      }
+    ],
+    [
+      "A6",
+      {
+        "v": "SIC Code",
+        "t": "text"
+      }
+    ],
+    [
+      "B6",
+      {
+        "v": "Value",
+        "t": "text"
+      }
+    ],
+    [
+      "C6",
+      {
+        "v": "Weight",
+        "t": "text"
+      }
+    ],
+    [
+      "D6",
+      {
+        "v": "Duration",
+        "t": "text"
+      }
+    ],
+    [
+      "E6",
+      {
+        "v": "Cyclicality",
+        "t": "text"
+      }
+    ],
+    [
+      "F6",
+      {
+        "v": "Inflation",
+        "t": "text"
+      }
+    ],
+    [
+      "G6",
+      {
+        "v": "Currency",
+        "t": "text"
+      }
+    ],
+    [
+      "J6",
+      {
+        "v": "first two digits of the SIC code to see broad industry classifications. You can",
+        "t": "text"
+      }
+    ],
+    [
+      "A7",
+      {
+        "v": "5311.0",
+        "t": "number"
+      }
+    ],
+    [
+      "B7",
+      {
+        "v": "100.0",
+        "t": "number"
+      }
+    ],
+    [
+      "C7",
+      {
+        "v": "1.0",
+        "t": "number"
+      }
+    ],
+    [
+      "D7",
+      {
+        "v": "3.01008985448991",
+        "t": "number"
+      }
+    ],
+    [
+      "E7",
+      {
+        "v": "-0.297745244265188",
+        "t": "number"
+      }
+    ],
+    [
+      "F7",
+      {
+        "v": "1.90677838445468",
+        "t": "number"
+      }
+    ],
+    [
+      "G7",
+      {
+        "v": "0.693889182421278",
+        "t": "number"
+      }
+    ],
+    [
+      "J7",
+      {
+        "v": "use the averages across the sector or sectors you are in.",
+        "t": "text"
+      }
+    ],
+    [
+      "J8",
+      {
+        "v": "http://www.melissadata.com/lookups/sic.asp",
+        "t": "text"
+      }
+    ],
+    [
+      "J9",
+      {
+        "v": "SIC 2-digit",
+        "t": "text"
+      }
+    ],
+    [
+      "K9",
+      {
+        "v": "Broad Industry Group",
+        "t": "text"
+      }
+    ],
+    [
+      "L9",
+      {
+        "v": "Duration",
+        "t": "text"
+      }
+    ],
+    [
+      "M9",
+      {
+        "v": "Cyclicality",
+        "t": "text"
+      }
+    ],
+    [
+      "N9",
+      {
+        "v": "Inflation",
+        "t": "text"
+      }
+    ],
+    [
+      "O9",
+      {
+        "v": "Currency",
+        "t": "text"
+      }
+    ],
+    [
+      "J10",
+      {
+        "v": "1.0",
+        "t": "number"
+      }
+    ]
+  ]
+}

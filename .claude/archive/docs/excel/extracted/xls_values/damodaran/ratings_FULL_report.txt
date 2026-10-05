@@ -1,0 +1,315 @@
+=== SHEET: Start here Ratings sheet ===
+Dimensions: 52 rows x 16 cols, cells: 233
+
+  A1: [text] Inputs for synthetic rating estimation
+  A10: [text] Interest  coverage ratio =
+  A11: [text] Estimated Bond Rating =
+  A12: [text] Estimated Default Spread =
+  A13: [text] Estimated Cost of Debt =
+  A15: [text]  If you want to update the spreads listed below, please visit http://www.bondsonline.com
+  A16: [text] For large non-financial service firms
+  A17: [text] If interest coverage ratio is
+  A18: [text] >
+  A19: [number] -100000.0
+  A2: [text] Please read the special cases worksheet (see below) before you use this spreadsheet.
+  A20: [number] 0.2
+  A21: [number] 0.65
+  A22: [number] 0.8
+  A23: [number] 1.25
+  A24: [number] 1.5
+  A25: [number] 1.75
+  A26: [number] 2.0
+  A27: [number] 2.25
+  A28: [number] 2.5
+  A29: [number] 3.0
+  A3: [text] Before you use this spreadsheet, make sure that the iteration box (under calculation options in excel) is checked.
+  A30: [number] 4.25
+  A31: [number] 5.5
+  A32: [number] 6.5
+  A33: [number] 8.5
+  A35: [text] For smaller and riskier firms
+  A36: [text] If interest coverage ratio is
+  A37: [text] greater than
+  A38: [number] -100000.0
+  A39: [number] 0.5
+  A4: [text] Enter the type of firm =
+  A40: [number] 0.8
+  A41: [number] 1.25
+  A42: [number] 1.5
+  A43: [number] 2.0
+  A44: [number] 2.5
+  A45: [number] 3.0
+  A46: [number] 3.5
+  A47: [number] 4.0
+  A48: [number] 4.5
+  A49: [number] 6.0
+  A5: [text] Do you have any operating lease or rental commitments?
+  A50: [number] 7.5
+  A51: [number] 9.5
+  A52: [number] 12.5
+  A6: [text] Enter current Earnings before interest and taxes (EBIT) =
+  A7: [text] Enter current interest expenses =
+  A8: [text] Enter current long term government bond rate =
+  A9: [text] Output
+  B18: [text] ≤ to
+  B19: [number] 0.199999
+  B20: [number] 0.649999
+  B21: [number] 0.799999
+  B22: [number] 1.249999
+  B23: [number] 1.499999
+  B24: [number] 1.749999
+  B25: [number] 1.999999
+  B26: [number] 2.2499999
+  B27: [number] 2.49999
+  B28: [number] 2.999999
+  B29: [number] 4.249999
+  B30: [number] 5.499999
+  B31: [number] 6.499999
+  B32: [number] 8.499999
+  B33: [number] 100000.0
+  B37: [text] ≤ to
+  B38: [number] 0.499999
+  B39: [number] 0.799999
+  B40: [number] 1.249999
+  B41: [number] 1.499999
+  B42: [number] 1.999999
+  B43: [number] 2.499999
+  B44: [number] 2.999999
+  B45: [number] 3.499999
+  B46: [number] 3.9999999
+  B47: [number] 4.499999
+  B48: [number] 5.999999
+  B49: [number] 7.499999
+  B50: [number] 9.499999
+  B51: [number] 12.499999
+  B52: [number] 100000.0
+  C18: [text] Rating is
+  C19: [text] D2/D
+  C20: [text] C2/C
+  C21: [text] Ca2/CC
+  C22: [text] Caa/CCC
+  C23: [text] B3/B-
+  C24: [text] B2/B
+  C25: [text] B1/B+
+  C26: [text] Ba2/BB
+  C27: [text] Ba1/BB+
+  C28: [text] Baa2/BBB
+  C29: [text] A3/A-
+  C30: [text] A2/A
+  C31: [text] A1/A+
+  C32: [text] Aa2/AA
+  C33: [text] Aaa/AAA
+  C37: [text] Rating is
+  C38: [text] D2/D
+  C39: [text] C2/C
+  C4: [number] 2.0
+  C40: [text] Ca2/CC
+  C41: [text] Caa/CCC
+  C42: [text] B3/B-
+  C43: [text] B2/B
+  C44: [text] B1/B+
+  C45: [text] Ba2/BB
+  C46: [text] Ba1/BB+
+  C47: [text] Baa2/BBB
+  C48: [text] A3/A-
+  C49: [text] A2/A
+  C50: [text] A1/A+
+  C51: [text] Aa2/AA
+  C52: [text] Aaa/AAA
+  D10: [number] 6.25
+  D11: [text] A2/A
+  D12: [number] 0.0078
+  D13: [number] 0.0378
+  D18: [text] Spread is
+  D19: [number] 0.19
+  D20: [number] 0.16
+  D21: [number] 0.1261
+  D22: [number] 0.0885
+  D23: [number] 0.0509
+  D24: [number] 0.0321
+  D25: [number] 0.0275
+  D26: [number] 0.0184
+  D27: [number] 0.0138
+  D28: [number] 0.0111
+  D29: [number] 0.0089
+  D30: [number] 0.0078
+  D31: [number] 0.007
+  D32: [number] 0.0055
+  D33: [number] 0.004
+  D37: [text] Spread is
+  D38: [number] 0.19
+  D39: [number] 0.16
+  D4: [text] (Enter 1 if large manufacturing firm, 2 if smaller or riskier firm, 3 if financial service firm)
+  D40: [number] 0.1261
+  D41: [number] 0.0885
+  D42: [number] 0.0509
+  D43: [number] 0.0321
+  D44: [number] 0.0275
+  D45: [number] 0.0184
+  D46: [number] 0.0138
+  D47: [number] 0.0111
+  D48: [number] 0.0089
+  D49: [number] 0.0078
+  D50: [number] 0.007
+  D51: [number] 0.0055
+  D52: [number] 0.004
+  F11: [text] Note: If you get REF! All over the place, set the operating lease commitment question in cell F5
+  F12: [text] to No, and then reset it to Yes. It should work.
+  F16: [text] For financial service firms (default spreads are slighty different)
+  F17: [text] If long term interest coverage ratio is
+  F18: [text] greater than
+  F19: [number] -100000.0
+  F20: [number] 0.05
+  F21: [number] 0.1
+  F22: [number] 0.2
+  F23: [number] 0.3
+  F24: [number] 0.4
+  F25: [number] 0.5
+  F26: [number] 0.6
+  F27: [number] 0.75
+  F28: [number] 0.9
+  F29: [number] 1.2
+  F30: [number] 1.5
+  F31: [number] 2.0
+  F32: [number] 2.5
+  F33: [number] 3.0
+  F5: [text] No
+  F6: [number] 50.0
+  F7: [number] 8.0
+  F8: [number] 0.03
+  G18: [text] ≤ to
+  G19: [number] 0.049999
+  G20: [number] 0.099999
+  G21: [number] 0.199999
+  G22: [number] 0.299999
+  G23: [number] 0.399999
+  G24: [number] 0.499999
+  G25: [number] 0.599999
+  G26: [number] 0.749999
+  G27: [number] 0.899999
+  G28: [number] 1.199999
+  G29: [number] 1.49999
+  G30: [number] 1.99999
+  G31: [number] 2.49999
+  G32: [number] 2.99999
+  G33: [number] 100000.0
+  G5: [text] Yes or No
+  G6: [text] (Add back only long term interest expense for financial firms)
+  G7: [text] (Use only long term interest expense for financial firms)
+  H18: [text] Rating is
+  H19: [text] D2/D
+  H20: [text] C2/C
+  H21: [text] Ca2/CC
+  H22: [text] Caa/CCC
+  H23: [text] B3/B-
+  H24: [text] B2/B
+  H25: [text] B1/B+
+  H26: [text] Ba2/BB
+  H27: [text] Ba1/BB+
+  H28: [text] Baa2/BBB
+  H29: [text] A3/A-
+  H30: [text] A2/A
+  H31: [text] A1/A+
+  H32: [text] Aa2/AA
+  H33: [text] Aaa/AAA
+  I18: [text] Spread is
+  I19: [number] 0.19
+  I20: [number] 0.16
+  I21: [number] 0.1261
+  I22: [number] 0.0885
+  I23: [number] 0.0509
+  I24: [number] 0.0321
+  I25: [number] 0.0275
+  I26: [number] 0.0184
+  I27: [number] 0.0138
+  I28: [number] 0.0111
+  I29: [number] 0.0089
+  I30: [number] 0.0078
+  I31: [number] 0.007
+  I32: [number] 0.0055
+  I33: [number] 0.004
+  I4: [text] Small: <$5 billion
+  O1: [text] Yes
+  O2: [text] No
+  P1: [number] 1.0
+  P2: [number] 2.0
+  P3: [number] 3.0
+
+=== SHEET: Operating Leases ===
+Dimensions: 40 rows x 6 cols, cells: 75
+
+  A1: [text] Operating lease inputs
+  A10: [text] 6 and beyond
+  A12: [text] Pre-tax Cost of Debt =
+  A14: [text] From the current financial statements, enter the following
+  A15: [text] Reported Operating Income (EBIT) =
+  A16: [text] Reported Debt =
+  A17: [text] Reported Interest Expenses =
+  A18: [text] Output
+  A19: [text] Number of years embedded in yr 6 estimate =
+  A2: [text] Operating lease expense in current year =
+  A21: [text] Converting Operating Leases into debt
+  A22: [text] Year
+  A23: [number] 1.0
+  A24: [number] 2.0
+  A25: [number] 3.0
+  A26: [number] 4.0
+  A27: [number] 5.0
+  A28: [text] 6 and beyond
+  A29: [text] Debt Value of leases =
+  A3: [text] Operating Lease Commitments (From footnote to financials)
+  A31: [text] Restated Financials
+  A32: [text] Operating Income with Operating leases reclassified as debt =
+  A33: [text] Debt with Operating leases reclassified as debt =
+  A36: [text] Full Operating lease adjustment
+  A37: [text] Reported Operating income =
+  A38: [text]  + Current year's operating lease expense =
+  A39: [text]  - Depreciation on leased asset =
+  A4: [text] Year
+  A40: [text] Adjusted Operating Income
+  A5: [number] 1.0
+  A6: [number] 2.0
+  A7: [number] 3.0
+  A8: [number] 4.0
+  A9: [number] 5.0
+  B10: [number] 111.0
+  B22: [text] Commitment
+  B23: [number] 24.0
+  B24: [number] 22.0
+  B25: [number] 22.0
+  B26: [number] 21.0
+  B27: [number] 20.0
+  B28: [number] 22.2
+  B4: [text] Commitment
+  B5: [number] 24.0
+  B6: [number] 22.0
+  B7: [number] 22.0
+  B8: [number] 21.0
+  B9: [number] 20.0
+  C12: [number] 0.0378
+  C22: [text] Present Value
+  C23: [number] 23.125843129697436
+  C24: [number] 20.42656536476776
+  C25: [number] 19.682564429338754
+  C26: [number] 18.103586827734972
+  C27: [number] 16.613520200914913
+  C28: [number] 82.60595120743427
+  C29: [number] 180.55803115988812
+  C4: [text] ! Year 1 is next year, ….
+  D12: [text] ! If you do not have a cost of debt, use the attached ratings estimator
+  D15: [number] 50.0
+  D16: [number] 92.97
+  D17: [number] 8.0
+  D19: [number] 5.0
+  D28: [text] ! Commitment beyond year 6 converted into an annuity for ten years
+  D37: [number] 50.0
+  D38: [number] 25.0
+  D39: [number] 18.055803115988812
+  D40: [number] 56.94419688401119
+  E15: [text] ! This is the EBIT reported in the current income statement
+  E16: [text] ! This is the interest-bearing debt reported on the balance sheet
+  E19: [text] ! I use the average lease expense over the first five years
+  E2: [number] 25.0
+  E20: [text] to estimate the number of years of expenses in yr 6
+  F32: [number] 56.94419688401119
+  F33: [number] 273.5280311598881

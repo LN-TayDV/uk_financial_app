@@ -1,0 +1,218 @@
+{
+  "sheet": "Sheet1",
+  "nrows": 35,
+  "ncols": 6,
+  "cells_count": 74,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "Betas and Leverage",
+        "t": "text"
+      }
+    ],
+    [
+      "A2",
+      {
+        "v": "These inputs are absolutely essential to the calculation.",
+        "t": "text"
+      }
+    ],
+    [
+      "A3",
+      {
+        "v": "Enter the current beta of the company =",
+        "t": "text"
+      }
+    ],
+    [
+      "E3",
+      {
+        "v": "1.4",
+        "t": "number"
+      }
+    ],
+    [
+      "A4",
+      {
+        "v": "Enter the marginal tax rate for the company =",
+        "t": "text"
+      }
+    ],
+    [
+      "E4",
+      {
+        "v": "0.36",
+        "t": "number"
+      }
+    ],
+    [
+      "A5",
+      {
+        "v": "Enter the average debt/equity ratio over the period of the regression =",
+        "t": "text"
+      }
+    ],
+    [
+      "E5",
+      {
+        "v": "0.14",
+        "t": "number"
+      }
+    ],
+    [
+      "A6",
+      {
+        "v": "The following inputs are useful for the re-estimation of the beta, if the current D/E ratio is different from the average.",
+        "t": "text"
+      }
+    ],
+    [
+      "A7",
+      {
+        "v": "Enter the current market value of equity in the company =",
+        "t": "text"
+      }
+    ],
+    [
+      "E7",
+      {
+        "v": "50889.038",
+        "t": "number"
+      }
+    ],
+    [
+      "A8",
+      {
+        "v": "Enter the current book value of debt in the company =",
+        "t": "text"
+      }
+    ],
+    [
+      "E8",
+      {
+        "v": "12342.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A9",
+      {
+        "v": "Enter the average maturity of the debt in the company =",
+        "t": "text"
+      }
+    ],
+    [
+      "E9",
+      {
+        "v": "5.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A10",
+      {
+        "v": "Enter the interest expenses from the most recent 12 months =",
+        "t": "text"
+      }
+    ],
+    [
+      "E10",
+      {
+        "v": "876.2819999999999",
+        "t": "number"
+      }
+    ],
+    [
+      "A11",
+      {
+        "v": "Enter the current market interest rate on this company's debt =",
+        "t": "text"
+      }
+    ],
+    [
+      "E11",
+      {
+        "v": "0.075",
+        "t": "number"
+      }
+    ],
+    [
+      "A12",
+      {
+        "v": "Market Value of Debt =",
+        "t": "text"
+      }
+    ],
+    [
+      "E12",
+      {
+        "v": "12142.262754158139",
+        "t": "number"
+      }
+    ],
+    [
+      "A13",
+      {
+        "v": "Enter the estimated debt value of the firm's operating leases",
+        "t": "text"
+      }
+    ],
+    [
+      "A16",
+      {
+        "v": "Output from the Analysis",
+        "t": "text"
+      }
+    ],
+    [
+      "A17",
+      {
+        "v": "Unlevered Beta for the firm (based upon average debt/equity ratio) =",
+        "t": "text"
+      }
+    ],
+    [
+      "E17",
+      {
+        "v": "1.2848751835535976",
+        "t": "number"
+      }
+    ],
+    [
+      "A18",
+      {
+        "v": "Current Beta for the firm (based upon current debt/equity ratio) =",
+        "t": "text"
+      }
+    ],
+    [
+      "E18",
+      {
+        "v": "1.4810829981796703",
+        "t": "number"
+      }
+    ],
+    [
+      "F18",
+      {
+        "v": "(only if you enter the current value inputs)",
+        "t": "text"
+      }
+    ],
+    [
+      "A20",
+      {
+        "v": "Debt to Capital",
+        "t": "text"
+      }
+    ],
+    [
+      "B20",
+      {
+        "v": "Debt/Equity Ratio",
+        "t": "text"
+      }
+    ]
+  ]
+}

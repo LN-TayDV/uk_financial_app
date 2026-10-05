@@ -1,0 +1,379 @@
+{
+  "sheet": "ERP calculator",
+  "nrows": 29,
+  "ncols": 8,
+  "cells_count": 53,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "If you are a multinational company and have a breakdown by country, you can use this table (for up to 10 countries)",
+        "t": "text"
+      }
+    ],
+    [
+      "A2",
+      {
+        "v": "Country",
+        "t": "text"
+      }
+    ],
+    [
+      "B2",
+      {
+        "v": "Revenues",
+        "t": "text"
+      }
+    ],
+    [
+      "C2",
+      {
+        "v": "ERP",
+        "t": "text"
+      }
+    ],
+    [
+      "D2",
+      {
+        "v": "Weight",
+        "t": "text"
+      }
+    ],
+    [
+      "E2",
+      {
+        "v": "Weighted ERP",
+        "t": "text"
+      }
+    ],
+    [
+      "A3",
+      {
+        "v": "United States",
+        "t": "text"
+      }
+    ],
+    [
+      "B3",
+      {
+        "v": "800.0",
+        "t": "number"
+      }
+    ],
+    [
+      "C3",
+      {
+        "v": "0.0446",
+        "t": "number"
+      }
+    ],
+    [
+      "D3",
+      {
+        "v": "1.0",
+        "t": "number"
+      }
+    ],
+    [
+      "E3",
+      {
+        "v": "0.0446",
+        "t": "number"
+      }
+    ],
+    [
+      "H3",
+      {
+        "v": "The last two rows in each of country/regiion risk premium tables is set aside for your input to provide you with flexibility to enter some numbers directly. For instance, assume that you have a compan",
+        "t": "text"
+      }
+    ],
+    [
+      "A15",
+      {
+        "v": "Total",
+        "t": "text"
+      }
+    ],
+    [
+      "B15",
+      {
+        "v": "800.0",
+        "t": "number"
+      }
+    ],
+    [
+      "D15",
+      {
+        "v": "1.0",
+        "t": "number"
+      }
+    ],
+    [
+      "E15",
+      {
+        "v": "0.0446",
+        "t": "number"
+      }
+    ],
+    [
+      "A16",
+      {
+        "v": "If you are a multinational company and have a breakdown only by region, you can use this table instead",
+        "t": "text"
+      }
+    ],
+    [
+      "A17",
+      {
+        "v": "Region",
+        "t": "text"
+      }
+    ],
+    [
+      "B17",
+      {
+        "v": "Revenues",
+        "t": "text"
+      }
+    ],
+    [
+      "C17",
+      {
+        "v": "ERP",
+        "t": "text"
+      }
+    ],
+    [
+      "D17",
+      {
+        "v": "Weight",
+        "t": "text"
+      }
+    ],
+    [
+      "E17",
+      {
+        "v": "Weighted ERP",
+        "t": "text"
+      }
+    ],
+    [
+      "A18",
+      {
+        "v": "Africa",
+        "t": "text"
+      }
+    ],
+    [
+      "C18",
+      {
+        "v": "0.11949308050536839",
+        "t": "number"
+      }
+    ],
+    [
+      "A19",
+      {
+        "v": "Asia",
+        "t": "text"
+      }
+    ],
+    [
+      "B19",
+      {
+        "v": "1060.0",
+        "t": "number"
+      }
+    ],
+    [
+      "C19",
+      {
+        "v": "0.057223235648452254",
+        "t": "number"
+      }
+    ],
+    [
+      "D19",
+      {
+        "v": "0.1850881788021652",
+        "t": "number"
+      }
+    ],
+    [
+      "E19",
+      {
+        "v": "0.010591344471339165",
+        "t": "number"
+      }
+    ],
+    [
+      "A20",
+      {
+        "v": "Australia & New Zealand",
+        "t": "text"
+      }
+    ],
+    [
+      "C20",
+      {
+        "v": "0.04234082173200421",
+        "t": "number"
+      }
+    ],
+    [
+      "A21",
+      {
+        "v": "Caribbean",
+        "t": "text"
+      }
+    ],
+    [
+      "C21",
+      {
+        "v": "0.117176823349771",
+        "t": "number"
+      }
+    ],
+    [
+      "A22",
+      {
+        "v": "Central and South America",
+        "t": "text"
+      }
+    ],
+    [
+      "C22",
+      {
+        "v": "0.08462849620618983",
+        "t": "number"
+      }
+    ],
+    [
+      "A23",
+      {
+        "v": "Eastern Europe",
+        "t": "text"
+      }
+    ],
+    [
+      "C23",
+      {
+        "v": "0.07577709101845075",
+        "t": "number"
+      }
+    ],
+    [
+      "A24",
+      {
+        "v": "Middle East",
+        "t": "text"
+      }
+    ],
+    [
+      "C24",
+      {
+        "v": "0.0623668644036819",
+        "t": "number"
+      }
+    ],
+    [
+      "A25",
+      {
+        "v": "North America",
+        "t": "text"
+      }
+    ],
+    [
+      "B25",
+      {
+        "v": "3087.0",
+        "t": "number"
+      }
+    ],
+    [
+      "C25",
+      {
+        "v": "0.04446474878479404",
+        "t": "number"
+      }
+    ],
+    [
+      "D25",
+      {
+        "v": "0.5390256678889471",
+        "t": "number"
+      }
+    ],
+    [
+      "E25",
+      {
+        "v": "0.023967640911237858",
+        "t": "number"
+      }
+    ],
+    [
+      "A26",
+      {
+        "v": "Western Europe",
+        "t": "text"
+      }
+    ],
+    [
+      "B26",
+      {
+        "v": "1580.0",
+        "t": "number"
+      }
+    ],
+    [
+      "C26",
+      {
+        "v": "0.052665467678857734",
+        "t": "number"
+      }
+    ],
+    [
+      "D26",
+      {
+        "v": "0.2758861533088877",
+        "t": "number"
+      }
+    ],
+    [
+      "E26",
+      {
+        "v": "0.014529673290133617",
+        "t": "number"
+      }
+    ],
+    [
+      "A29",
+      {
+        "v": "Total",
+        "t": "text"
+      }
+    ],
+    [
+      "B29",
+      {
+        "v": "5727.0",
+        "t": "number"
+      }
+    ],
+    [
+      "D29",
+      {
+        "v": "1.0",
+        "t": "number"
+      }
+    ],
+    [
+      "E29",
+      {
+        "v": "0.049088658672710644",
+        "t": "number"
+      }
+    ]
+  ]
+}

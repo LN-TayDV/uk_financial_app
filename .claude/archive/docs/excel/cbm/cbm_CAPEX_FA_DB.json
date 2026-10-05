@@ -1,0 +1,380 @@
+{
+  "sheet": "CAPEX-FA_DB ",
+  "state": "visible",
+  "sheet_type": "Worksheet",
+  "max_row": 50,
+  "max_column": 67,
+  "cells_count": 211,
+  "formulas_count": 170,
+  "constants_count": 41,
+  "merged_count": 0,
+  "tables": [],
+  "sample_formulas": [
+    [
+      "C5",
+      "='CAPEX _CWS '!E7"
+    ],
+    [
+      "D5",
+      "=SUM('CAPEX _CWS '!F7:Q7)"
+    ],
+    [
+      "E5",
+      "=SUM('CAPEX _CWS '!R7:AC7)"
+    ],
+    [
+      "F5",
+      "=SUM('CAPEX _CWS '!AD7:AO7)"
+    ],
+    [
+      "G5",
+      "=SUM('CAPEX _CWS '!AP7:BA7)"
+    ],
+    [
+      "H5",
+      "=SUM('CAPEX _CWS '!BB7:BM7)"
+    ],
+    [
+      "C6",
+      "='CAPEX _CWS '!E8"
+    ],
+    [
+      "D6",
+      "=SUM('CAPEX _CWS '!F8:Q8)"
+    ],
+    [
+      "E6",
+      "=SUM('CAPEX _CWS '!R8:AC8)"
+    ],
+    [
+      "F6",
+      "=SUM('CAPEX _CWS '!AD8:AO8)"
+    ],
+    [
+      "G6",
+      "=SUM('CAPEX _CWS '!AP8:BA8)"
+    ],
+    [
+      "H6",
+      "=SUM('CAPEX _CWS '!BB8:BM8)"
+    ],
+    [
+      "C7",
+      "='CAPEX _CWS '!E9"
+    ],
+    [
+      "D7",
+      "=SUM('CAPEX _CWS '!F9:Q9)"
+    ],
+    [
+      "E7",
+      "=SUM('CAPEX _CWS '!R9:AC9)"
+    ],
+    [
+      "F7",
+      "=SUM('CAPEX _CWS '!AD9:AO9)"
+    ],
+    [
+      "G7",
+      "=SUM('CAPEX _CWS '!AP9:BA9)"
+    ],
+    [
+      "H7",
+      "=SUM('CAPEX _CWS '!BB9:BM9)"
+    ],
+    [
+      "I7",
+      "=SUM(C7:H7)"
+    ],
+    [
+      "C10",
+      "='CAPEX _CWS '!E12"
+    ],
+    [
+      "D10",
+      "=SUM('CAPEX _CWS '!F12:Q12)"
+    ],
+    [
+      "E10",
+      "=SUM('CAPEX _CWS '!R12:AC12)"
+    ],
+    [
+      "F10",
+      "=SUM('CAPEX _CWS '!AD12:AO12)"
+    ],
+    [
+      "G10",
+      "=SUM('CAPEX _CWS '!AP12:BA12)"
+    ],
+    [
+      "H10",
+      "=SUM('CAPEX _CWS '!BB12:BM12)"
+    ],
+    [
+      "C11",
+      "='CAPEX _CWS '!E13"
+    ],
+    [
+      "D11",
+      "=SUM('CAPEX _CWS '!F13:Q13)"
+    ],
+    [
+      "E11",
+      "=SUM('CAPEX _CWS '!R13:AC13)"
+    ],
+    [
+      "F11",
+      "=SUM('CAPEX _CWS '!AD13:AO13)"
+    ],
+    [
+      "G11",
+      "=SUM('CAPEX _CWS '!AP13:BA13)"
+    ],
+    [
+      "H11",
+      "=SUM('CAPEX _CWS '!BB13:BM13)"
+    ],
+    [
+      "C12",
+      "='CAPEX _CWS '!E14"
+    ],
+    [
+      "D12",
+      "=SUM('CAPEX _CWS '!F14:Q14)"
+    ],
+    [
+      "E12",
+      "=SUM('CAPEX _CWS '!R14:AC14)"
+    ],
+    [
+      "F12",
+      "=SUM('CAPEX _CWS '!AD14:AO14)"
+    ],
+    [
+      "G12",
+      "=SUM('CAPEX _CWS '!AP14:BA14)"
+    ],
+    [
+      "H12",
+      "=SUM('CAPEX _CWS '!BB14:BM14)"
+    ],
+    [
+      "C17",
+      "='CAPEX _CWS '!E19"
+    ],
+    [
+      "D17",
+      "=SUM('CAPEX _CWS '!F19:Q19)"
+    ],
+    [
+      "E17",
+      "=SUM('CAPEX _CWS '!R19:AC19)"
+    ],
+    [
+      "F17",
+      "=SUM('CAPEX _CWS '!AD19:AO19)"
+    ],
+    [
+      "G17",
+      "=SUM('CAPEX _CWS '!AP19:BA19)"
+    ],
+    [
+      "H17",
+      "=SUM('CAPEX _CWS '!BB19:BM19)"
+    ],
+    [
+      "C18",
+      "='CAPEX _CWS '!E20"
+    ],
+    [
+      "D18",
+      "=SUM('CAPEX _CWS '!F20:Q20)"
+    ],
+    [
+      "E18",
+      "=SUM('CAPEX _CWS '!R20:AC20)"
+    ],
+    [
+      "F18",
+      "=SUM('CAPEX _CWS '!AD20:AO20)"
+    ],
+    [
+      "G18",
+      "=SUM('CAPEX _CWS '!AP20:BA20)"
+    ],
+    [
+      "H18",
+      "=SUM('CAPEX _CWS '!BB20:BM20)"
+    ],
+    [
+      "C19",
+      "='CAPEX _CWS '!E21"
+    ]
+  ],
+  "sample_constants": [
+    [
+      "B2",
+      "Capital  Plan"
+    ],
+    [
+      "C2",
+      "YR 0"
+    ],
+    [
+      "D2",
+      "YR 1"
+    ],
+    [
+      "E2",
+      "YR 2"
+    ],
+    [
+      "F2",
+      "YR 3"
+    ],
+    [
+      "G2",
+      "YR 4"
+    ],
+    [
+      "H2",
+      "YR 5"
+    ],
+    [
+      "B4",
+      "Facilites"
+    ],
+    [
+      "B5",
+      "Furniture and Fixtures"
+    ],
+    [
+      "B6",
+      "Office Computers"
+    ],
+    [
+      "B7",
+      "Total Facilities"
+    ],
+    [
+      "B9",
+      "Marketing and Sales"
+    ],
+    [
+      "B10",
+      "VOIP Phone System"
+    ],
+    [
+      "B11",
+      "Marketing Web Server"
+    ],
+    [
+      "B12",
+      "Total Marketing and Sales"
+    ],
+    [
+      "B14",
+      "Technical Operations"
+    ],
+    [
+      "B16",
+      "Information Technology"
+    ],
+    [
+      "B17",
+      "LAN Server"
+    ],
+    [
+      "B18",
+      "Internet - Connectivity Equipment"
+    ],
+    [
+      "B19",
+      "Biz Ops Application Server"
+    ],
+    [
+      "B21",
+      "Systems Integration"
+    ],
+    [
+      "B22",
+      "Database Server"
+    ],
+    [
+      "B23",
+      "Application Server"
+    ],
+    [
+      "B24",
+      "Web Server"
+    ],
+    [
+      "B26",
+      "Software Development"
+    ],
+    [
+      "B27",
+      "Development Server"
+    ],
+    [
+      "B28",
+      "Development DB Server"
+    ],
+    [
+      "B30",
+      "Hardware Development"
+    ],
+    [
+      "B31",
+      "Test Hardware Products"
+    ],
+    [
+      "B32",
+      "Test Equipment"
+    ],
+    [
+      "B34",
+      "Test Engineering"
+    ],
+    [
+      "B36",
+      "Total Technical Operations"
+    ],
+    [
+      "B38",
+      "Total Capital Plan"
+    ],
+    [
+      "B41",
+      "Fixed Assets Summary"
+    ],
+    [
+      "C41",
+      "YR 0"
+    ],
+    [
+      "D41",
+      "YR 1"
+    ],
+    [
+      "E41",
+      "YR 2"
+    ],
+    [
+      "F41",
+      "YR 3"
+    ],
+    [
+      "G41",
+      "YR 4"
+    ],
+    [
+      "H41",
+      "YR 5"
+    ],
+    [
+      "B50",
+      "Net Fixed Assets"
+    ]
+  ]
+}

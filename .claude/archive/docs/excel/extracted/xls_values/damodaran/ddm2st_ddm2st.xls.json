@@ -1,0 +1,218 @@
+{
+  "sheet": "ddm2st.xls",
+  "nrows": 132,
+  "ncols": 12,
+  "cells_count": 250,
+  "sample": [
+    [
+      "B1",
+      {
+        "v": "Two-Stage Dividend Discount Model",
+        "t": "text"
+      }
+    ],
+    [
+      "B3",
+      {
+        "v": "This model is designed to value the equity in a firm, with two stages of growth, an initial",
+        "t": "text"
+      }
+    ],
+    [
+      "B4",
+      {
+        "v": "period of higher growth and a subsequent period of stable growth.",
+        "t": "text"
+      }
+    ],
+    [
+      "B6",
+      {
+        "v": "Assumptions",
+        "t": "text"
+      }
+    ],
+    [
+      "B7",
+      {
+        "v": "1. The firm is expected to grow at a higher growth rate in the first period.",
+        "t": "text"
+      }
+    ],
+    [
+      "B8",
+      {
+        "v": "2. The growth rate will drop at the end of the first period to the stable growth rate.",
+        "t": "text"
+      }
+    ],
+    [
+      "B9",
+      {
+        "v": "3. The dividend payout ratio is consistent with the expected growth rate.",
+        "t": "text"
+      }
+    ],
+    [
+      "B11",
+      {
+        "v": "The user has to define the following inputs:",
+        "t": "text"
+      }
+    ],
+    [
+      "B12",
+      {
+        "v": "1. Length of high growth period",
+        "t": "text"
+      }
+    ],
+    [
+      "B13",
+      {
+        "v": "2. Expected growth rate in earnings during the high growth period.",
+        "t": "text"
+      }
+    ],
+    [
+      "B14",
+      {
+        "v": "3. Dividend payout ratio during the high growth period.",
+        "t": "text"
+      }
+    ],
+    [
+      "B15",
+      {
+        "v": "4. Expected growth rate in earnings during the stable growth period.",
+        "t": "text"
+      }
+    ],
+    [
+      "B16",
+      {
+        "v": "5. Expected payout ratio during the stable growth period.",
+        "t": "text"
+      }
+    ],
+    [
+      "B17",
+      {
+        "v": "6. Current Earnings per share",
+        "t": "text"
+      }
+    ],
+    [
+      "B18",
+      {
+        "v": "7. Inputs for the Cost of Equity",
+        "t": "text"
+      }
+    ],
+    [
+      "B20",
+      {
+        "v": "Inputs to the model",
+        "t": "text"
+      }
+    ],
+    [
+      "B21",
+      {
+        "v": "Current Earnings per share =",
+        "t": "text"
+      }
+    ],
+    [
+      "D21",
+      {
+        "v": "5.49",
+        "t": "number"
+      }
+    ],
+    [
+      "E21",
+      {
+        "v": "(in currency)",
+        "t": "text"
+      }
+    ],
+    [
+      "B22",
+      {
+        "v": "Current Dividends per share =",
+        "t": "text"
+      }
+    ],
+    [
+      "D22",
+      {
+        "v": "2.3058",
+        "t": "number"
+      }
+    ],
+    [
+      "E22",
+      {
+        "v": "(in currency)",
+        "t": "text"
+      }
+    ],
+    [
+      "B24",
+      {
+        "v": "Enter length of extraordinary growth period =",
+        "t": "text"
+      }
+    ],
+    [
+      "E24",
+      {
+        "v": "5.0",
+        "t": "number"
+      }
+    ],
+    [
+      "F24",
+      {
+        "v": "(in years)",
+        "t": "text"
+      }
+    ],
+    [
+      "B26",
+      {
+        "v": "Do you want to enter cost of equity directly?",
+        "t": "text"
+      }
+    ],
+    [
+      "E26",
+      {
+        "v": "No",
+        "t": "text"
+      }
+    ],
+    [
+      "F26",
+      {
+        "v": "(Yes or No)",
+        "t": "text"
+      }
+    ],
+    [
+      "B27",
+      {
+        "v": "If yes, enter the cost of equity =",
+        "t": "text"
+      }
+    ],
+    [
+      "F27",
+      {
+        "v": "(in percent)",
+        "t": "text"
+      }
+    ]
+  ]
+}

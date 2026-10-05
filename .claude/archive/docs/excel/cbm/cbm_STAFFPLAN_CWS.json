@@ -1,0 +1,616 @@
+{
+  "sheet": "STAFFPLAN_CWS",
+  "state": "visible",
+  "sheet_type": "Worksheet",
+  "max_row": 183,
+  "max_column": 7,
+  "cells_count": 848,
+  "formulas_count": 538,
+  "constants_count": 310,
+  "merged_count": 0,
+  "tables": [],
+  "sample_formulas": [
+    [
+      "B6",
+      "=B48"
+    ],
+    [
+      "C6",
+      "=C48"
+    ],
+    [
+      "D6",
+      "=D48"
+    ],
+    [
+      "E6",
+      "=E48"
+    ],
+    [
+      "F6",
+      "=F48"
+    ],
+    [
+      "G6",
+      "=G48"
+    ],
+    [
+      "B7",
+      "=B49"
+    ],
+    [
+      "C7",
+      "=C49"
+    ],
+    [
+      "D7",
+      "=D49"
+    ],
+    [
+      "E7",
+      "=E49"
+    ],
+    [
+      "F7",
+      "=F49"
+    ],
+    [
+      "G7",
+      "=G49"
+    ],
+    [
+      "B8",
+      "=B50"
+    ],
+    [
+      "C8",
+      "=C50"
+    ],
+    [
+      "D8",
+      "=D50"
+    ],
+    [
+      "E8",
+      "=E50"
+    ],
+    [
+      "F8",
+      "=F50"
+    ],
+    [
+      "G8",
+      "=G50"
+    ],
+    [
+      "B10",
+      "=B70"
+    ],
+    [
+      "C10",
+      "=C70"
+    ],
+    [
+      "D10",
+      "=D70"
+    ],
+    [
+      "E10",
+      "=E70"
+    ],
+    [
+      "F10",
+      "=F70"
+    ],
+    [
+      "G10",
+      "=G70"
+    ],
+    [
+      "B11",
+      "=B71"
+    ],
+    [
+      "C11",
+      "=C71"
+    ],
+    [
+      "D11",
+      "=D71"
+    ],
+    [
+      "E11",
+      "=E71"
+    ],
+    [
+      "F11",
+      "=F71"
+    ],
+    [
+      "G11",
+      "=G71"
+    ],
+    [
+      "B12",
+      "=B72"
+    ],
+    [
+      "C12",
+      "=C72"
+    ],
+    [
+      "D12",
+      "=D72"
+    ],
+    [
+      "E12",
+      "=E72"
+    ],
+    [
+      "F12",
+      "=F72"
+    ],
+    [
+      "G12",
+      "=G72"
+    ],
+    [
+      "B14",
+      "=B100"
+    ],
+    [
+      "C14",
+      "=C100"
+    ],
+    [
+      "D14",
+      "=D100"
+    ],
+    [
+      "E14",
+      "=E100"
+    ],
+    [
+      "F14",
+      "=F100"
+    ],
+    [
+      "G14",
+      "=G100"
+    ],
+    [
+      "B15",
+      "=B101"
+    ],
+    [
+      "C15",
+      "=C101"
+    ],
+    [
+      "D15",
+      "=D101"
+    ],
+    [
+      "E15",
+      "=E101"
+    ],
+    [
+      "F15",
+      "=F101"
+    ],
+    [
+      "G15",
+      "=G101"
+    ],
+    [
+      "B16",
+      "=B102"
+    ],
+    [
+      "C16",
+      "=C102"
+    ]
+  ],
+  "sample_constants": [
+    [
+      "B1",
+      "YR 0"
+    ],
+    [
+      "C1",
+      "YR 1"
+    ],
+    [
+      "D1",
+      "YR 2"
+    ],
+    [
+      "E1",
+      "YR 3"
+    ],
+    [
+      "F1",
+      "YR 4"
+    ],
+    [
+      "G1",
+      "YR 5"
+    ],
+    [
+      "A3",
+      "STAFFING PLAN"
+    ],
+    [
+      "A4",
+      "Summary Headcount by Function"
+    ],
+    [
+      "A6",
+      "Executive  FTE"
+    ],
+    [
+      "A7",
+      "Executive  - Consultant"
+    ],
+    [
+      "A8",
+      "Executive - Total"
+    ],
+    [
+      "A10",
+      "Business Operations - FTE"
+    ],
+    [
+      "A11",
+      "Business Operations - Consultant"
+    ],
+    [
+      "A12",
+      "Business Operations Total"
+    ],
+    [
+      "A14",
+      "Sales & Marketing - FTE"
+    ],
+    [
+      "A15",
+      "Sales & Marketing - Consultant"
+    ],
+    [
+      "A16",
+      "Sales & Marketing - Total"
+    ],
+    [
+      "A18",
+      "Technical Operations - FTE"
+    ],
+    [
+      "A19",
+      "Technical Operations - Consultant"
+    ],
+    [
+      "A20",
+      "Technical Operations - Total"
+    ],
+    [
+      "A22",
+      "Company - FTE"
+    ],
+    [
+      "A23",
+      "Company - Consultant"
+    ],
+    [
+      "A24",
+      "Company - Total"
+    ],
+    [
+      "A26",
+      "Functional - Executive"
+    ],
+    [
+      "A28",
+      "CEO/President"
+    ],
+    [
+      "A29",
+      "Consultant"
+    ],
+    [
+      "A30",
+      "Salary Adjustment Factor"
+    ],
+    [
+      "B30",
+      "0.6"
+    ],
+    [
+      "C30",
+      "0.6"
+    ],
+    [
+      "D30",
+      "0.7"
+    ],
+    [
+      "E30",
+      "0.8"
+    ],
+    [
+      "F30",
+      "0.9"
+    ],
+    [
+      "G30",
+      "1"
+    ],
+    [
+      "A32",
+      "VP of Business Operations"
+    ],
+    [
+      "A33",
+      "Consultant"
+    ],
+    [
+      "A34",
+      "Salary Adjustment Factor"
+    ],
+    [
+      "F34",
+      "0.9"
+    ],
+    [
+      "G34",
+      "1"
+    ],
+    [
+      "A36",
+      "VP of Sales & Marketing"
+    ],
+    [
+      "A37",
+      "Consultant"
+    ],
+    [
+      "A38",
+      "Salary Adjustment Factor"
+    ],
+    [
+      "E38",
+      "0.9"
+    ],
+    [
+      "F38",
+      "0.9"
+    ],
+    [
+      "G38",
+      "1"
+    ],
+    [
+      "A40",
+      "CIO - Chief Technical Officer"
+    ],
+    [
+      "A41",
+      "Consultant"
+    ],
+    [
+      "A42",
+      "Salary Adjustment Factor"
+    ],
+    [
+      "B42",
+      "0.6"
+    ],
+    [
+      "C42",
+      "0.6"
+    ],
+    [
+      "D42",
+      "0.7"
+    ],
+    [
+      "E42",
+      "0.8"
+    ],
+    [
+      "F42",
+      "0.9"
+    ],
+    [
+      "G42",
+      "1"
+    ],
+    [
+      "A44",
+      "Exec/Admin Assistant"
+    ],
+    [
+      "A45",
+      "Consultant"
+    ],
+    [
+      "A46",
+      "Salary Adjustment Factor"
+    ],
+    [
+      "E46",
+      "1"
+    ],
+    [
+      "F46",
+      "1"
+    ],
+    [
+      "G46",
+      "1"
+    ],
+    [
+      "A48",
+      "Total Exec"
+    ],
+    [
+      "A49",
+      "Total Consultant"
+    ],
+    [
+      "A50",
+      "Total Exec"
+    ],
+    [
+      "A52",
+      "Functional - Business Operations"
+    ],
+    [
+      "A54",
+      "Controller"
+    ],
+    [
+      "A55",
+      "Consultant"
+    ],
+    [
+      "A56",
+      "Salary Adjustment Factor"
+    ],
+    [
+      "E56",
+      "0.8"
+    ],
+    [
+      "F56",
+      "0.9"
+    ],
+    [
+      "G56",
+      "1"
+    ],
+    [
+      "A58",
+      "Accounting Manager"
+    ],
+    [
+      "A59",
+      "Consultant"
+    ],
+    [
+      "A60",
+      "Salary Adjustment Factor"
+    ],
+    [
+      "D60",
+      "0.8"
+    ],
+    [
+      "E60",
+      "0.8"
+    ],
+    [
+      "F60",
+      "0.9"
+    ],
+    [
+      "G60",
+      "1"
+    ],
+    [
+      "A62",
+      "Accounting Staff"
+    ],
+    [
+      "A63",
+      "Consultant"
+    ],
+    [
+      "A64",
+      "Salary Adjustment Factor"
+    ],
+    [
+      "D64",
+      "1"
+    ],
+    [
+      "E64",
+      "1"
+    ],
+    [
+      "F64",
+      "1"
+    ],
+    [
+      "G64",
+      "1"
+    ],
+    [
+      "A66",
+      "Director Human Resources"
+    ],
+    [
+      "A67",
+      "Consultant"
+    ],
+    [
+      "A68",
+      "Salary Adjustment Factor"
+    ],
+    [
+      "F68",
+      "0.6"
+    ],
+    [
+      "G68",
+      "0.8"
+    ],
+    [
+      "A70",
+      "Total Business Operations"
+    ],
+    [
+      "A71",
+      "Total Consultant"
+    ],
+    [
+      "A72",
+      "Total Business Operations"
+    ],
+    [
+      "A74",
+      "Functional - Sales & Marketing"
+    ],
+    [
+      "A76",
+      "Director of  Mkt"
+    ],
+    [
+      "A77",
+      "Consultant"
+    ],
+    [
+      "A78",
+      "Salary Adjustment Factor"
+    ],
+    [
+      "D78",
+      "0.7"
+    ],
+    [
+      "E78",
+      "0.8"
+    ],
+    [
+      "F78",
+      "0.9"
+    ],
+    [
+      "G78",
+      "1"
+    ],
+    [
+      "A80",
+      "Mkt Support"
+    ]
+  ]
+}

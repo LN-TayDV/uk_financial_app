@@ -1,0 +1,218 @@
+{
+  "sheet": "Inputs",
+  "nrows": 28,
+  "ncols": 3,
+  "cells_count": 50,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "Inputs",
+        "t": "text"
+      }
+    ],
+    [
+      "A2",
+      {
+        "v": "Please enter the name of the company you are analyzing:",
+        "t": "text"
+      }
+    ],
+    [
+      "B2",
+      {
+        "v": "Summit",
+        "t": "text"
+      }
+    ],
+    [
+      "A3",
+      {
+        "v": "Financial Information",
+        "t": "text"
+      }
+    ],
+    [
+      "A4",
+      {
+        "v": "Earnings before long term interest expenses, depreciation & amortization",
+        "t": "text"
+      }
+    ],
+    [
+      "B4",
+      {
+        "v": "1203.8441520035487",
+        "t": "number"
+      }
+    ],
+    [
+      "A5",
+      {
+        "v": "Depreciation and Amortization:",
+        "t": "text"
+      }
+    ],
+    [
+      "A6",
+      {
+        "v": "Capital Spending:",
+        "t": "text"
+      }
+    ],
+    [
+      "A7",
+      {
+        "v": "Interest expense on long term debt:",
+        "t": "text"
+      }
+    ],
+    [
+      "B7",
+      {
+        "v": "528.8441520035487",
+        "t": "number"
+      }
+    ],
+    [
+      "A8",
+      {
+        "v": "Tax rate on ordinary income:",
+        "t": "text"
+      }
+    ],
+    [
+      "B8",
+      {
+        "v": "0.35",
+        "t": "number"
+      }
+    ],
+    [
+      "A9",
+      {
+        "v": "Current Rating on long term debt (if available):",
+        "t": "text"
+      }
+    ],
+    [
+      "B9",
+      {
+        "v": "A+",
+        "t": "text"
+      }
+    ],
+    [
+      "A10",
+      {
+        "v": "Interest rate based upon rating:",
+        "t": "text"
+      }
+    ],
+    [
+      "B10",
+      {
+        "v": "0.068",
+        "t": "number"
+      }
+    ],
+    [
+      "A11",
+      {
+        "v": "Market Information",
+        "t": "text"
+      }
+    ],
+    [
+      "A12",
+      {
+        "v": "Number of shares outstanding:",
+        "t": "text"
+      }
+    ],
+    [
+      "B12",
+      {
+        "v": "173.768",
+        "t": "number"
+      }
+    ],
+    [
+      "A13",
+      {
+        "v": "Market price per share:",
+        "t": "text"
+      }
+    ],
+    [
+      "B13",
+      {
+        "v": "26.4325",
+        "t": "number"
+      }
+    ],
+    [
+      "A14",
+      {
+        "v": "Beta of the stock:",
+        "t": "text"
+      }
+    ],
+    [
+      "B14",
+      {
+        "v": "1.1",
+        "t": "number"
+      }
+    ],
+    [
+      "A15",
+      {
+        "v": "Book value of long term debt:",
+        "t": "text"
+      }
+    ],
+    [
+      "B15",
+      {
+        "v": "3573.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A16",
+      {
+        "v": "Can you estimate the market value of the long term debt?",
+        "t": "text"
+      }
+    ],
+    [
+      "B16",
+      {
+        "v": "No",
+        "t": "text"
+      }
+    ],
+    [
+      "A17",
+      {
+        "v": "If so, enter the market value of debt:",
+        "t": "text"
+      }
+    ],
+    [
+      "A18",
+      {
+        "v": "Do you want me to try and estimate market value of debt?",
+        "t": "text"
+      }
+    ],
+    [
+      "B18",
+      {
+        "v": "Yes",
+        "t": "text"
+      }
+    ]
+  ]
+}

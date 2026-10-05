@@ -1,0 +1,218 @@
+{
+  "sheet": "ProjectDelay",
+  "nrows": 26,
+  "ncols": 8,
+  "cells_count": 43,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "VALUING AN EXPANSION OPTION",
+        "t": "text"
+      }
+    ],
+    [
+      "A3",
+      {
+        "v": "This program calculates the value of an expansion option",
+        "t": "text"
+      }
+    ],
+    [
+      "A4",
+      {
+        "v": "in an investment analysis.",
+        "t": "text"
+      }
+    ],
+    [
+      "B5",
+      {
+        "v": "Inputs relating the underlying asset",
+        "t": "text"
+      }
+    ],
+    [
+      "B6",
+      {
+        "v": "Enter the present value of expansion potential (as assessed today) =",
+        "t": "text"
+      }
+    ],
+    [
+      "G6",
+      {
+        "v": "100.0",
+        "t": "number"
+      }
+    ],
+    [
+      "H6",
+      {
+        "v": "(in currency)",
+        "t": "text"
+      }
+    ],
+    [
+      "B7",
+      {
+        "v": "Entet the annualized standard deviation in ln(present value of CF) ",
+        "t": "text"
+      }
+    ],
+    [
+      "G7",
+      {
+        "v": "0.31622776601683794",
+        "t": "number"
+      }
+    ],
+    [
+      "H7",
+      {
+        "v": "(in %)",
+        "t": "text"
+      }
+    ],
+    [
+      "B8",
+      {
+        "v": "Enter the initial investment needed for expansion option (in PV $) =",
+        "t": "text"
+      }
+    ],
+    [
+      "G8",
+      {
+        "v": "150.0",
+        "t": "number"
+      }
+    ],
+    [
+      "H8",
+      {
+        "v": "(in currency)",
+        "t": "text"
+      }
+    ],
+    [
+      "B9",
+      {
+        "v": "Enter the number of years you have rights to project",
+        "t": "text"
+      }
+    ],
+    [
+      "G9",
+      {
+        "v": "10.0",
+        "t": "number"
+      }
+    ],
+    [
+      "H9",
+      {
+        "v": "(in years)",
+        "t": "text"
+      }
+    ],
+    [
+      "B10",
+      {
+        "v": "Enter the cost associated with waiting an extra year to expand =",
+        "t": "text"
+      }
+    ],
+    [
+      "B11",
+      {
+        "v": "General Inputs",
+        "t": "text"
+      }
+    ],
+    [
+      "B12",
+      {
+        "v": "Enter the riskless rate that corresponds to the option lifetime =",
+        "t": "text"
+      }
+    ],
+    [
+      "F12",
+      {
+        "v": "0.065",
+        "t": "number"
+      }
+    ],
+    [
+      "G12",
+      {
+        "v": "(in %)",
+        "t": "text"
+      }
+    ],
+    [
+      "A14",
+      {
+        "v": "VALUING A LONG TERM OPTION/WARRANT",
+        "t": "text"
+      }
+    ],
+    [
+      "A15",
+      {
+        "v": "Stock Price=",
+        "t": "text"
+      }
+    ],
+    [
+      "C15",
+      {
+        "v": "100.0",
+        "t": "number"
+      }
+    ],
+    [
+      "E15",
+      {
+        "v": "T.Bond rate=",
+        "t": "text"
+      }
+    ],
+    [
+      "G15",
+      {
+        "v": "0.065",
+        "t": "number"
+      }
+    ],
+    [
+      "A16",
+      {
+        "v": "Strike Price=",
+        "t": "text"
+      }
+    ],
+    [
+      "C16",
+      {
+        "v": "150.0",
+        "t": "number"
+      }
+    ],
+    [
+      "E16",
+      {
+        "v": "Variance=",
+        "t": "text"
+      }
+    ],
+    [
+      "G16",
+      {
+        "v": "0.1",
+        "t": "number"
+      }
+    ]
+  ]
+}

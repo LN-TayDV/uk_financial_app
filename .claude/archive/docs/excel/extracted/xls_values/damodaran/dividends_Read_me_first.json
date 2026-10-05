@@ -1,0 +1,218 @@
+{
+  "sheet": "Read me first",
+  "nrows": 30,
+  "ncols": 2,
+  "cells_count": 33,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "Analysis of Dividend Policy",
+        "t": "text"
+      }
+    ],
+    [
+      "A2",
+      {
+        "v": "Objective",
+        "t": "text"
+      }
+    ],
+    [
+      "B2",
+      {
+        "v": "1. To compare how much a firm has returned to its stockholder historically (up to 10 years) with how much it could have returned.",
+        "t": "text"
+      }
+    ],
+    [
+      "B3",
+      {
+        "v": "2. To provide an assessment of project quality (ROE compared to cost of equity) and stock price performance over the period.",
+        "t": "text"
+      }
+    ],
+    [
+      "B4",
+      {
+        "v": "3. To provide forecasts of how much cash the firm will have available for stock buybacks in the future",
+        "t": "text"
+      }
+    ],
+    [
+      "A5",
+      {
+        "v": "Inputs needed",
+        "t": "text"
+      }
+    ],
+    [
+      "B5",
+      {
+        "v": "For historical analysis: ",
+        "t": "text"
+      }
+    ],
+    [
+      "B6",
+      {
+        "v": "a. Net Income ",
+        "t": "text"
+      }
+    ],
+    [
+      "B7",
+      {
+        "v": "b. Depreciation, amortization and other non-cash charges",
+        "t": "text"
+      }
+    ],
+    [
+      "B8",
+      {
+        "v": "c. Capital expenditures: Please include acquisitions as part of capital expenditures",
+        "t": "text"
+      }
+    ],
+    [
+      "B9",
+      {
+        "v": "d. Non-cash working capital changes",
+        "t": "text"
+      }
+    ],
+    [
+      "B10",
+      {
+        "v": "In entering these numbers, please make sure that you get the signs right (check the comment box on each of these inputs)",
+        "t": "text"
+      }
+    ],
+    [
+      "B11",
+      {
+        "v": "e. Dividends: Only cash dividends should be shown here (ignore stock dividends)",
+        "t": "text"
+      }
+    ],
+    [
+      "B12",
+      {
+        "v": "f. Stock Buybacks: Include the cash flow associated with stock buybacks.",
+        "t": "text"
+      }
+    ],
+    [
+      "B13",
+      {
+        "v": "For project assessment and stock price performance analysis",
+        "t": "text"
+      }
+    ],
+    [
+      "B14",
+      {
+        "v": "a. Beta: You should really use an average beta over the historical period, but go ahead and use your current beta if you do not have this.",
+        "t": "text"
+      }
+    ],
+    [
+      "B15",
+      {
+        "v": "b. Book Value of Equity: To compute return on equity. ",
+        "t": "text"
+      }
+    ],
+    [
+      "B16",
+      {
+        "v": "c. Return on the stock: This is the total return you would have made as an investor: It includes price appreciation + dividend yield each year",
+        "t": "text"
+      }
+    ],
+    [
+      "B17",
+      {
+        "v": "d. Short term Riskfree rate: The short term government security rate at the start of each year (use the T.Bill rate from the worksheet)",
+        "t": "text"
+      }
+    ],
+    [
+      "B18",
+      {
+        "v": "e. Return on Stock Market: This is the total return on the stock market each year. You can get the numbers from the historical stocks and T.Bills worksheet.",
+        "t": "text"
+      }
+    ],
+    [
+      "B19",
+      {
+        "v": "For forecasts",
+        "t": "text"
+      }
+    ],
+    [
+      "B20",
+      {
+        "v": "a. Expected growth rates in net income, dividends, depreciation, capital expenditures and revenues",
+        "t": "text"
+      }
+    ],
+    [
+      "B21",
+      {
+        "v": "b. Working capital as a percent of revenues",
+        "t": "text"
+      }
+    ],
+    [
+      "B22",
+      {
+        "v": "c. Debt as a percent of reinvestment, looking forward. As a default, you can use your historical average.",
+        "t": "text"
+      }
+    ],
+    [
+      "A23",
+      {
+        "v": "Output",
+        "t": "text"
+      }
+    ],
+    [
+      "B23",
+      {
+        "v": "Historical Analysis",
+        "t": "text"
+      }
+    ],
+    [
+      "B24",
+      {
+        "v": "1. FCFE and Cash Returned each year for the historical period",
+        "t": "text"
+      }
+    ],
+    [
+      "B25",
+      {
+        "v": "2. Returns on equity, the stock and your required return each year for the historical period",
+        "t": "text"
+      }
+    ],
+    [
+      "B26",
+      {
+        "v": "3. Averages of both over the entire period",
+        "t": "text"
+      }
+    ],
+    [
+      "B27",
+      {
+        "v": "Forecasts",
+        "t": "text"
+      }
+    ]
+  ]
+}

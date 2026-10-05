@@ -1,0 +1,379 @@
+{
+  "sheet": "Option Valuation",
+  "nrows": 28,
+  "ncols": 6,
+  "cells_count": 53,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "Valuing Options or Warrants when there is dilution",
+        "t": "text"
+      }
+    ],
+    [
+      "A2",
+      {
+        "v": "Enter the current stock price =",
+        "t": "text"
+      }
+    ],
+    [
+      "D2",
+      {
+        "v": "12.57",
+        "t": "number"
+      }
+    ],
+    [
+      "A3",
+      {
+        "v": "Enter the strike price on the option =",
+        "t": "text"
+      }
+    ],
+    [
+      "D3",
+      {
+        "v": "13.375",
+        "t": "number"
+      }
+    ],
+    [
+      "A4",
+      {
+        "v": "Enter the expiration of the option =",
+        "t": "text"
+      }
+    ],
+    [
+      "D4",
+      {
+        "v": "8.4",
+        "t": "number"
+      }
+    ],
+    [
+      "A5",
+      {
+        "v": "Enter the standard deviation in stock prices =",
+        "t": "text"
+      }
+    ],
+    [
+      "D5",
+      {
+        "v": "0.5",
+        "t": "number"
+      }
+    ],
+    [
+      "E5",
+      {
+        "v": "(volatility)",
+        "t": "text"
+      }
+    ],
+    [
+      "A6",
+      {
+        "v": "Enter the annualized dividend yield on stock =",
+        "t": "text"
+      }
+    ],
+    [
+      "A7",
+      {
+        "v": "Enter the treasury bond rate =",
+        "t": "text"
+      }
+    ],
+    [
+      "D7",
+      {
+        "v": "0.065",
+        "t": "number"
+      }
+    ],
+    [
+      "A8",
+      {
+        "v": "Enter the number of warrants (options) outstanding =",
+        "t": "text"
+      }
+    ],
+    [
+      "D8",
+      {
+        "v": "38.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A9",
+      {
+        "v": "Enter the number of shares outstanding =",
+        "t": "text"
+      }
+    ],
+    [
+      "D9",
+      {
+        "v": "886.467",
+        "t": "number"
+      }
+    ],
+    [
+      "A12",
+      {
+        "v": "VALUING WARRANTS WHEN THERE IS DILUTION",
+        "t": "text"
+      }
+    ],
+    [
+      "A13",
+      {
+        "v": "Stock Price=",
+        "t": "text"
+      }
+    ],
+    [
+      "C13",
+      {
+        "v": "12.57",
+        "t": "number"
+      }
+    ],
+    [
+      "D13",
+      {
+        "v": "# Warrants issued=",
+        "t": "text"
+      }
+    ],
+    [
+      "F13",
+      {
+        "v": "38.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A14",
+      {
+        "v": "Strike Price=",
+        "t": "text"
+      }
+    ],
+    [
+      "C14",
+      {
+        "v": "13.375",
+        "t": "number"
+      }
+    ],
+    [
+      "D14",
+      {
+        "v": "# Shares outstanding=",
+        "t": "text"
+      }
+    ],
+    [
+      "F14",
+      {
+        "v": "886.467",
+        "t": "number"
+      }
+    ],
+    [
+      "A15",
+      {
+        "v": "Adjusted S (DO NOT ENTER)=",
+        "t": "text"
+      }
+    ],
+    [
+      "C15",
+      {
+        "v": "12.377533660622165",
+        "t": "number"
+      }
+    ],
+    [
+      "D15",
+      {
+        "v": "T.Bond rate=",
+        "t": "text"
+      }
+    ],
+    [
+      "F15",
+      {
+        "v": "0.065",
+        "t": "number"
+      }
+    ],
+    [
+      "A16",
+      {
+        "v": "Adjusted K (DO NOT ENTER)=",
+        "t": "text"
+      }
+    ],
+    [
+      "C16",
+      {
+        "v": "13.375",
+        "t": "number"
+      }
+    ],
+    [
+      "D16",
+      {
+        "v": "Variance=",
+        "t": "text"
+      }
+    ],
+    [
+      "F16",
+      {
+        "v": "0.25",
+        "t": "number"
+      }
+    ],
+    [
+      "A17",
+      {
+        "v": "Expiration (in years) =",
+        "t": "text"
+      }
+    ],
+    [
+      "C17",
+      {
+        "v": "8.4",
+        "t": "number"
+      }
+    ],
+    [
+      "D17",
+      {
+        "v": "Annualized dividend yield=",
+        "t": "text"
+      }
+    ],
+    [
+      "D18",
+      {
+        "v": "Div. Adj. interest rate=",
+        "t": "text"
+      }
+    ],
+    [
+      "F18",
+      {
+        "v": "0.065",
+        "t": "number"
+      }
+    ],
+    [
+      "A20",
+      {
+        "v": "d1 = ",
+        "t": "text"
+      }
+    ],
+    [
+      "B20",
+      {
+        "v": "1.047861608710055",
+        "t": "number"
+      }
+    ],
+    [
+      "A21",
+      {
+        "v": "N (d1) =",
+        "t": "text"
+      }
+    ],
+    [
+      "B21",
+      {
+        "v": "0.8526488137460766",
+        "t": "number"
+      }
+    ],
+    [
+      "A23",
+      {
+        "v": "d2 = ",
+        "t": "text"
+      }
+    ],
+    [
+      "B23",
+      {
+        "v": "-0.401276065908889",
+        "t": "number"
+      }
+    ],
+    [
+      "A24",
+      {
+        "v": "N (d2) =",
+        "t": "text"
+      }
+    ],
+    [
+      "B24",
+      {
+        "v": "0.3441084414595671",
+        "t": "number"
+      }
+    ],
+    [
+      "A26",
+      {
+        "v": "Value of the call = ",
+        "t": "text"
+      }
+    ],
+    [
+      "C26",
+      {
+        "v": "7.887663701688993",
+        "t": "number"
+      }
+    ],
+    [
+      "A27",
+      {
+        "v": "Number of Options =",
+        "t": "text"
+      }
+    ],
+    [
+      "C27",
+      {
+        "v": "38.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A28",
+      {
+        "v": "Value of Options =",
+        "t": "text"
+      }
+    ],
+    [
+      "C28",
+      {
+        "v": "299.7312206641817",
+        "t": "number"
+      }
+    ]
+  ]
+}

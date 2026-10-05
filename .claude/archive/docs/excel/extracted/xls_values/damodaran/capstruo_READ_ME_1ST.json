@@ -1,0 +1,218 @@
+{
+  "sheet": "READ ME 1ST",
+  "nrows": 43,
+  "ncols": 2,
+  "cells_count": 53,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "PRELIMINARY STUFF AND INPUTS",
+        "t": "text"
+      }
+    ],
+    [
+      "A2",
+      {
+        "v": "Objective",
+        "t": "text"
+      }
+    ],
+    [
+      "B2",
+      {
+        "v": "This spreadsheet allows you to compute the optimal capital structure for a financial",
+        "t": "text"
+      }
+    ],
+    [
+      "B3",
+      {
+        "v": "service firm.",
+        "t": "text"
+      }
+    ],
+    [
+      "A4",
+      {
+        "v": "Before you start",
+        "t": "text"
+      }
+    ],
+    [
+      "B4",
+      {
+        "v": "Open preferences in excel, go into calculation options and put a check in the iteration box.",
+        "t": "text"
+      }
+    ],
+    [
+      "B5",
+      {
+        "v": "If it is already checked, leave it as is.",
+        "t": "text"
+      }
+    ],
+    [
+      "A6",
+      {
+        "v": "Inputs",
+        "t": "text"
+      }
+    ],
+    [
+      "B6",
+      {
+        "v": "The inputs are primarily in the input sheet. If your company has operating leases, ",
+        "t": "text"
+      }
+    ],
+    [
+      "B7",
+      {
+        "v": "use the operating lease worksheet to enter your lease or rental commitments.",
+        "t": "text"
+      }
+    ],
+    [
+      "A8",
+      {
+        "v": "Units",
+        "t": "text"
+      }
+    ],
+    [
+      "B8",
+      {
+        "v": "Enter all numbers in the same units (000s, millions or even billions)",
+        "t": "text"
+      }
+    ],
+    [
+      "A9",
+      {
+        "v": "Income inputs",
+        "t": "text"
+      }
+    ],
+    [
+      "B9",
+      {
+        "v": "The key income input is the earnings before long term interest expenses and depreciation.",
+        "t": "text"
+      }
+    ],
+    [
+      "B10",
+      {
+        "v": "Enter the most updated numbers you have for each (even if they are 12-month trailing",
+        "t": "text"
+      }
+    ],
+    [
+      "B11",
+      {
+        "v": "numbers). If the most recent period for which you have data has an operating income that",
+        "t": "text"
+      }
+    ],
+    [
+      "B12",
+      {
+        "v": "is abnormal, either because of extraordinary losses/gains or some other occurrence, use",
+        "t": "text"
+      }
+    ],
+    [
+      "B13",
+      {
+        "v": "an average operating income over the last few years.",
+        "t": "text"
+      }
+    ],
+    [
+      "B14",
+      {
+        "v": "Earnings before long term interest exp & depr = Net Income + taxes paid + long term",
+        "t": "text"
+      }
+    ],
+    [
+      "B15",
+      {
+        "v": "interest expenses",
+        "t": "text"
+      }
+    ],
+    [
+      "B16",
+      {
+        "v": "If long term interest expenses are not broken out, apportion the total interest expenses",
+        "t": "text"
+      }
+    ],
+    [
+      "B17",
+      {
+        "v": "based upon how much long term debt the firm has, relative to total interest bearing debt.",
+        "t": "text"
+      }
+    ],
+    [
+      "B18",
+      {
+        "v": "From the statement of cash flows, also enter the capital spending from the recent period.",
+        "t": "text"
+      }
+    ],
+    [
+      "B19",
+      {
+        "v": "P.S: For financial service firms, both depreciation and capital spending are likely to be",
+        "t": "text"
+      }
+    ],
+    [
+      "B20",
+      {
+        "v": "small numbers.",
+        "t": "text"
+      }
+    ],
+    [
+      "A21",
+      {
+        "v": "Balance Sheet",
+        "t": "text"
+      }
+    ],
+    [
+      "B21",
+      {
+        "v": "Enter the book value of long term debt. If you have a market value enter that ",
+        "t": "text"
+      }
+    ],
+    [
+      "B22",
+      {
+        "v": "number. Alternatively, input the average maturity of the debt and I will estimate the",
+        "t": "text"
+      }
+    ],
+    [
+      "B23",
+      {
+        "v": "market value of debt. ",
+        "t": "text"
+      }
+    ],
+    [
+      "A24",
+      {
+        "v": "Market Data",
+        "t": "text"
+      }
+    ]
+  ]
+}

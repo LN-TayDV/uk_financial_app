@@ -1,0 +1,715 @@
+{
+  "sheet": "NewFCFFStableGrowth",
+  "nrows": 71,
+  "ncols": 7,
+  "cells_count": 101,
+  "sample": [
+    [
+      "B1",
+      {
+        "v": "FCFF STABLE GROWTH MODEL",
+        "t": "text"
+      }
+    ],
+    [
+      "B3",
+      {
+        "v": "This model is designed to value  a stable firm on the basis of",
+        "t": "text"
+      }
+    ],
+    [
+      "B4",
+      {
+        "v": "free cashflows to firm.",
+        "t": "text"
+      }
+    ],
+    [
+      "B7",
+      {
+        "v": "Assumptions in the model:",
+        "t": "text"
+      }
+    ],
+    [
+      "B8",
+      {
+        "v": "1. The firm is in steady state and will grow at a stable rate forever.",
+        "t": "text"
+      }
+    ],
+    [
+      "B9",
+      {
+        "v": "2. The firm's leverage is known and constant.",
+        "t": "text"
+      }
+    ],
+    [
+      "B11",
+      {
+        "v": "User defined inputs",
+        "t": "text"
+      }
+    ],
+    [
+      "B12",
+      {
+        "v": "The user has to define the following inputs to the model:",
+        "t": "text"
+      }
+    ],
+    [
+      "B13",
+      {
+        "v": "1. Current EBIT and tax rate",
+        "t": "text"
+      }
+    ],
+    [
+      "B14",
+      {
+        "v": "2. Capital Spending and Depreciation",
+        "t": "text"
+      }
+    ],
+    [
+      "B15",
+      {
+        "v": "3. Change in working capital",
+        "t": "text"
+      }
+    ],
+    [
+      "B16",
+      {
+        "v": "4. Debt ratio",
+        "t": "text"
+      }
+    ],
+    [
+      "B17",
+      {
+        "v": "5. Cost of Equity or Inputs to the CAPM (Beta, Riskfree rate, Risk Premium) and Cost of Debt",
+        "t": "text"
+      }
+    ],
+    [
+      "B18",
+      {
+        "v": "6. Expected Growth Rate in free cashflows to firm forever.",
+        "t": "text"
+      }
+    ],
+    [
+      "B20",
+      {
+        "v": "Please enter inputs to the model:",
+        "t": "text"
+      }
+    ],
+    [
+      "B21",
+      {
+        "v": "Current EBIT",
+        "t": "text"
+      }
+    ],
+    [
+      "D21",
+      {
+        "v": "1535.0",
+        "t": "number"
+      }
+    ],
+    [
+      "E21",
+      {
+        "v": "(in currency)",
+        "t": "text"
+      }
+    ],
+    [
+      "B22",
+      {
+        "v": "Current tax rate =",
+        "t": "text"
+      }
+    ],
+    [
+      "D22",
+      {
+        "v": "0.36",
+        "t": "number"
+      }
+    ],
+    [
+      "B24",
+      {
+        "v": "Capital Expenditures",
+        "t": "text"
+      }
+    ],
+    [
+      "D24",
+      {
+        "v": "550.0",
+        "t": "number"
+      }
+    ],
+    [
+      "E24",
+      {
+        "v": "(in currency)",
+        "t": "text"
+      }
+    ],
+    [
+      "B25",
+      {
+        "v": "Depreciation =",
+        "t": "text"
+      }
+    ],
+    [
+      "D25",
+      {
+        "v": "400.0",
+        "t": "number"
+      }
+    ],
+    [
+      "E25",
+      {
+        "v": "(in currency)",
+        "t": "text"
+      }
+    ],
+    [
+      "B26",
+      {
+        "v": "Change in Working Capital =",
+        "t": "text"
+      }
+    ],
+    [
+      "D26",
+      {
+        "v": "160.0",
+        "t": "number"
+      }
+    ],
+    [
+      "E26",
+      {
+        "v": "(in currency)",
+        "t": "text"
+      }
+    ],
+    [
+      "F26",
+      {
+        "v": "If negative, enter zero.",
+        "t": "text"
+      }
+    ],
+    [
+      "B27",
+      {
+        "v": "Do you want to change the capital expenditure/depreciation ratio?",
+        "t": "text"
+      }
+    ],
+    [
+      "F27",
+      {
+        "v": "Yes",
+        "t": "text"
+      }
+    ],
+    [
+      "G27",
+      {
+        "v": "(Yes or No)",
+        "t": "text"
+      }
+    ],
+    [
+      "B28",
+      {
+        "v": "If so, enter capital expenditures as a percent of depreciation",
+        "t": "text"
+      }
+    ],
+    [
+      "F28",
+      {
+        "v": "1.25",
+        "t": "number"
+      }
+    ],
+    [
+      "B29",
+      {
+        "v": "Debt ratio =",
+        "t": "text"
+      }
+    ],
+    [
+      "D29",
+      {
+        "v": "0.2997",
+        "t": "number"
+      }
+    ],
+    [
+      "E29",
+      {
+        "v": "( in percent)",
+        "t": "text"
+      }
+    ],
+    [
+      "B31",
+      {
+        "v": "Are you directly entering the cost of equity? (Yes or No)",
+        "t": "text"
+      }
+    ],
+    [
+      "F31",
+      {
+        "v": "No",
+        "t": "text"
+      }
+    ],
+    [
+      "B32",
+      {
+        "v": "If yes, enter cost of equity =",
+        "t": "text"
+      }
+    ],
+    [
+      "E32",
+      {
+        "v": "(in percent)",
+        "t": "text"
+      }
+    ],
+    [
+      "B33",
+      {
+        "v": "If no, enter the inputs for the CAPM",
+        "t": "text"
+      }
+    ],
+    [
+      "B34",
+      {
+        "v": "Beta of the stock =",
+        "t": "text"
+      }
+    ],
+    [
+      "D34",
+      {
+        "v": "1.1",
+        "t": "number"
+      }
+    ],
+    [
+      "B35",
+      {
+        "v": "Riskfree rate =",
+        "t": "text"
+      }
+    ],
+    [
+      "D35",
+      {
+        "v": "0.07",
+        "t": "number"
+      }
+    ],
+    [
+      "E35",
+      {
+        "v": "(in percent)",
+        "t": "text"
+      }
+    ],
+    [
+      "B36",
+      {
+        "v": "Risk Premium=",
+        "t": "text"
+      }
+    ],
+    [
+      "D36",
+      {
+        "v": "0.055",
+        "t": "number"
+      }
+    ],
+    [
+      "E36",
+      {
+        "v": "(in percent)",
+        "t": "text"
+      }
+    ],
+    [
+      "B38",
+      {
+        "v": "Enter the cost of debt =",
+        "t": "text"
+      }
+    ],
+    [
+      "D38",
+      {
+        "v": "0.085",
+        "t": "number"
+      }
+    ],
+    [
+      "F38",
+      {
+        "v": "This is a pre-tax cost of borrowing.",
+        "t": "text"
+      }
+    ],
+    [
+      "B40",
+      {
+        "v": "Expected Growth Rate =",
+        "t": "text"
+      }
+    ],
+    [
+      "D40",
+      {
+        "v": "0.05",
+        "t": "number"
+      }
+    ],
+    [
+      "E40",
+      {
+        "v": " (in percent)",
+        "t": "text"
+      }
+    ],
+    [
+      "F40",
+      {
+        "v": "The expected growth rate for a stable firm",
+        "t": "text"
+      }
+    ],
+    [
+      "F41",
+      {
+        "v": "cannot be significantly higher than the nominal",
+        "t": "text"
+      }
+    ],
+    [
+      "F42",
+      {
+        "v": "growth rate in the economy in which the firm",
+        "t": "text"
+      }
+    ],
+    [
+      "F43",
+      {
+        "v": "operates. It can be lower.",
+        "t": "text"
+      }
+    ],
+    [
+      "B45",
+      {
+        "v": "Warnings:",
+        "t": "text"
+      }
+    ],
+    [
+      "C46",
+      {
+        "v": " ",
+        "t": "text"
+      }
+    ],
+    [
+      "C47",
+      {
+        "v": " ",
+        "t": "text"
+      }
+    ],
+    [
+      "B49",
+      {
+        "v": "This is the output from the  Model",
+        "t": "text"
+      }
+    ],
+    [
+      "B50",
+      {
+        "v": "Firm Details: from inputs on prior page",
+        "t": "text"
+      }
+    ],
+    [
+      "B51",
+      {
+        "v": "EBIT (1- tax rate) =",
+        "t": "text"
+      }
+    ],
+    [
+      "F51",
+      {
+        "v": "982.4",
+        "t": "number"
+      }
+    ],
+    [
+      "B52",
+      {
+        "v": " - (Capital Spending - Depreciation)",
+        "t": "text"
+      }
+    ],
+    [
+      "F52",
+      {
+        "v": "100.0",
+        "t": "number"
+      }
+    ],
+    [
+      "B53",
+      {
+        "v": " - Change in Working Capital",
+        "t": "text"
+      }
+    ],
+    [
+      "F53",
+      {
+        "v": "160.0",
+        "t": "number"
+      }
+    ],
+    [
+      "B54",
+      {
+        "v": "Free Cashflow to Firm =",
+        "t": "text"
+      }
+    ],
+    [
+      "F54",
+      {
+        "v": "722.4",
+        "t": "number"
+      }
+    ],
+    [
+      "B56",
+      {
+        "v": "Cost of Equity =",
+        "t": "text"
+      }
+    ],
+    [
+      "D56",
+      {
+        "v": "0.1305",
+        "t": "number"
+      }
+    ],
+    [
+      "B57",
+      {
+        "v": "Cost of Debt =",
+        "t": "text"
+      }
+    ],
+    [
+      "D57",
+      {
+        "v": "0.054400000000000004",
+        "t": "number"
+      }
+    ],
+    [
+      "B58",
+      {
+        "v": "Cost of Capital =",
+        "t": "text"
+      }
+    ],
+    [
+      "D58",
+      {
+        "v": "0.10769282999999999",
+        "t": "number"
+      }
+    ],
+    [
+      "B59",
+      {
+        "v": "Expected Growth rate =",
+        "t": "text"
+      }
+    ],
+    [
+      "D59",
+      {
+        "v": "0.05",
+        "t": "number"
+      }
+    ],
+    [
+      "E59",
+      {
+        "v": " ",
+        "t": "text"
+      }
+    ],
+    [
+      "C61",
+      {
+        "v": "Value of Firm",
+        "t": "text"
+      }
+    ],
+    [
+      "F61",
+      {
+        "v": "13147.560970748014",
+        "t": "number"
+      }
+    ],
+    [
+      "B64",
+      {
+        "v": "Growth rate",
+        "t": "text"
+      }
+    ],
+    [
+      "C64",
+      {
+        "v": "Value",
+        "t": "text"
+      }
+    ],
+    [
+      "B65",
+      {
+        "v": "0.07",
+        "t": "number"
+      }
+    ],
+    [
+      "C65",
+      {
+        "v": "20507.03011686839",
+        "t": "number"
+      }
+    ],
+    [
+      "B66",
+      {
+        "v": "0.060000000000000005",
+        "t": "number"
+      }
+    ],
+    [
+      "C66",
+      {
+        "v": "16055.74674432195",
+        "t": "number"
+      }
+    ],
+    [
+      "B67",
+      {
+        "v": "0.05",
+        "t": "number"
+      }
+    ],
+    [
+      "C67",
+      {
+        "v": "13147.560970748014",
+        "t": "number"
+      }
+    ],
+    [
+      "B68",
+      {
+        "v": "0.04",
+        "t": "number"
+      }
+    ],
+    [
+      "C68",
+      {
+        "v": "11098.605273261588",
+        "t": "number"
+      }
+    ],
+    [
+      "B69",
+      {
+        "v": "0.030000000000000002",
+        "t": "number"
+      }
+    ],
+    [
+      "C69",
+      {
+        "v": "9577.099971773458",
+        "t": "number"
+      }
+    ],
+    [
+      "B70",
+      {
+        "v": "0.020000000000000004",
+        "t": "number"
+      }
+    ],
+    [
+      "C70",
+      {
+        "v": "8402.602584498642",
+        "t": "number"
+      }
+    ],
+    [
+      "B71",
+      {
+        "v": "0.010000000000000002",
+        "t": "number"
+      }
+    ],
+    [
+      "C71",
+      {
+        "v": "7468.552195693381",
+        "t": "number"
+      }
+    ]
+  ]
+}

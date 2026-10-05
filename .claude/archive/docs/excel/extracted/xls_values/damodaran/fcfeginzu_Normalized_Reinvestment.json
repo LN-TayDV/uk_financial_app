@@ -1,0 +1,344 @@
+{
+  "sheet": "Normalized Reinvestment",
+  "nrows": 27,
+  "ncols": 7,
+  "cells_count": 48,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "Normalizing Net Cap Ex",
+        "t": "text"
+      }
+    ],
+    [
+      "A2",
+      {
+        "v": "Choose the approach to normalized earnings",
+        "t": "text"
+      }
+    ],
+    [
+      "B2",
+      {
+        "v": "1.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A3",
+      {
+        "v": "Approach 1: Average Net Cap Ex over last 5 years",
+        "t": "text"
+      }
+    ],
+    [
+      "B4",
+      {
+        "v": "-5.0",
+        "t": "number"
+      }
+    ],
+    [
+      "C4",
+      {
+        "v": "-4.0",
+        "t": "number"
+      }
+    ],
+    [
+      "D4",
+      {
+        "v": "-3.0",
+        "t": "number"
+      }
+    ],
+    [
+      "E4",
+      {
+        "v": "-2.0",
+        "t": "number"
+      }
+    ],
+    [
+      "F4",
+      {
+        "v": "Current",
+        "t": "text"
+      }
+    ],
+    [
+      "G4",
+      {
+        "v": "Average",
+        "t": "text"
+      }
+    ],
+    [
+      "A5",
+      {
+        "v": "Net Cap Ex",
+        "t": "text"
+      }
+    ],
+    [
+      "C5",
+      {
+        "v": "2141.0",
+        "t": "number"
+      }
+    ],
+    [
+      "D5",
+      {
+        "v": "3127.0",
+        "t": "number"
+      }
+    ],
+    [
+      "E5",
+      {
+        "v": "3812.0",
+        "t": "number"
+      }
+    ],
+    [
+      "F5",
+      {
+        "v": "2219.0",
+        "t": "number"
+      }
+    ],
+    [
+      "G5",
+      {
+        "v": "2824.75",
+        "t": "number"
+      }
+    ],
+    [
+      "A6",
+      {
+        "v": "EBIT",
+        "t": "text"
+      }
+    ],
+    [
+      "C6",
+      {
+        "v": "21510.0",
+        "t": "number"
+      }
+    ],
+    [
+      "D6",
+      {
+        "v": "14970.0",
+        "t": "number"
+      }
+    ],
+    [
+      "E6",
+      {
+        "v": "23183.0",
+        "t": "number"
+      }
+    ],
+    [
+      "F6",
+      {
+        "v": "35872.0",
+        "t": "number"
+      }
+    ],
+    [
+      "G6",
+      {
+        "v": "23883.75",
+        "t": "number"
+      }
+    ],
+    [
+      "G7",
+      {
+        "v": "0.11827079080965092",
+        "t": "number"
+      }
+    ],
+    [
+      "A8",
+      {
+        "v": "Approach 2: Industry average",
+        "t": "text"
+      }
+    ],
+    [
+      "A9",
+      {
+        "v": "Industry average net cap ex/ EBIT",
+        "t": "text"
+      }
+    ],
+    [
+      "B9",
+      {
+        "v": "0.22",
+        "t": "number"
+      }
+    ],
+    [
+      "A11",
+      {
+        "v": "Normalizing Non-cash Working Capital",
+        "t": "text"
+      }
+    ],
+    [
+      "A12",
+      {
+        "v": "Choose the approach to normalized earnings",
+        "t": "text"
+      }
+    ],
+    [
+      "B12",
+      {
+        "v": "1.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A13",
+      {
+        "v": "Approach 1: Average Net Income over last 5 years",
+        "t": "text"
+      }
+    ],
+    [
+      "A14",
+      {
+        "v": "Total non-cash working capital current year=",
+        "t": "text"
+      }
+    ],
+    [
+      "B14",
+      {
+        "v": "1748.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A15",
+      {
+        "v": "Revenues in current year =",
+        "t": "text"
+      }
+    ],
+    [
+      "B15",
+      {
+        "v": "263989.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A16",
+      {
+        "v": "Revenues last year =",
+        "t": "text"
+      }
+    ],
+    [
+      "B16",
+      {
+        "v": "213199.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A18",
+      {
+        "v": "Approach 2: Industry average",
+        "t": "text"
+      }
+    ],
+    [
+      "A19",
+      {
+        "v": "Industry average non-cash WC/ Revenues",
+        "t": "text"
+      }
+    ],
+    [
+      "B19",
+      {
+        "v": "0.22",
+        "t": "number"
+      }
+    ],
+    [
+      "A21",
+      {
+        "v": "Normalizing Net Debt Issued",
+        "t": "text"
+      }
+    ],
+    [
+      "A22",
+      {
+        "v": "Choose the approach to normalized earnings",
+        "t": "text"
+      }
+    ],
+    [
+      "B22",
+      {
+        "v": "1.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A23",
+      {
+        "v": "Approaches 1 or 2: Current Book or Market Debt Ratio",
+        "t": "text"
+      }
+    ],
+    [
+      "A24",
+      {
+        "v": "Book value of debt in current year =",
+        "t": "text"
+      }
+    ],
+    [
+      "B24",
+      {
+        "v": "8293.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A26",
+      {
+        "v": "Approach 2: Industry average",
+        "t": "text"
+      }
+    ],
+    [
+      "A27",
+      {
+        "v": "Industry average debt to capital ratio =",
+        "t": "text"
+      }
+    ],
+    [
+      "B27",
+      {
+        "v": "0.15",
+        "t": "number"
+      }
+    ]
+  ]
+}

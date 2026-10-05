@@ -1,0 +1,218 @@
+{
+  "sheet": "Optimal Capital Structure",
+  "nrows": 92,
+  "ncols": 11,
+  "cells_count": 530,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "Summit",
+        "t": "text"
+      }
+    ],
+    [
+      "A2",
+      {
+        "v": "Capital Structure",
+        "t": "text"
+      }
+    ],
+    [
+      "D2",
+      {
+        "v": "Financial Market",
+        "t": "text"
+      }
+    ],
+    [
+      "G2",
+      {
+        "v": "Income Statement",
+        "t": "text"
+      }
+    ],
+    [
+      "A3",
+      {
+        "v": "Current MV of Equity =",
+        "t": "text"
+      }
+    ],
+    [
+      "C3",
+      {
+        "v": "4593.12266",
+        "t": "number"
+      }
+    ],
+    [
+      "D3",
+      {
+        "v": "Current Beta for Stock =",
+        "t": "text"
+      }
+    ],
+    [
+      "F3",
+      {
+        "v": "1.1",
+        "t": "number"
+      }
+    ],
+    [
+      "G3",
+      {
+        "v": "Current EBITDA =",
+        "t": "text"
+      }
+    ],
+    [
+      "I3",
+      {
+        "v": "1203.8441520035487",
+        "t": "number"
+      }
+    ],
+    [
+      "A4",
+      {
+        "v": "Market Value of interest-bearing debt =",
+        "t": "text"
+      }
+    ],
+    [
+      "C4",
+      {
+        "v": "4325.989766382683",
+        "t": "number"
+      }
+    ],
+    [
+      "D4",
+      {
+        "v": "Current Bond Rating =",
+        "t": "text"
+      }
+    ],
+    [
+      "F4",
+      {
+        "v": "A+",
+        "t": "text"
+      }
+    ],
+    [
+      "G4",
+      {
+        "v": "Current Depreciation =",
+        "t": "text"
+      }
+    ],
+    [
+      "A5",
+      {
+        "v": "# of Shares Outstanding =",
+        "t": "text"
+      }
+    ],
+    [
+      "C5",
+      {
+        "v": "173.768",
+        "t": "number"
+      }
+    ],
+    [
+      "D5",
+      {
+        "v": "Summary of Inputs",
+        "t": "text"
+      }
+    ],
+    [
+      "G5",
+      {
+        "v": "Current Tax Rate =",
+        "t": "text"
+      }
+    ],
+    [
+      "I5",
+      {
+        "v": "0.35",
+        "t": "number"
+      }
+    ],
+    [
+      "A6",
+      {
+        "v": "Debt Value of Operating leases (if any)",
+        "t": "text"
+      }
+    ],
+    [
+      "D6",
+      {
+        "v": "Long Term Government Bond Rate =",
+        "t": "text"
+      }
+    ],
+    [
+      "F6",
+      {
+        "v": "0.06",
+        "t": "number"
+      }
+    ],
+    [
+      "G6",
+      {
+        "v": "Current Capital Spending=",
+        "t": "text"
+      }
+    ],
+    [
+      "A7",
+      {
+        "v": "Risk Premium =",
+        "t": "text"
+      }
+    ],
+    [
+      "C7",
+      {
+        "v": "0.0631",
+        "t": "number"
+      }
+    ],
+    [
+      "D7",
+      {
+        "v": "Pre-tax cost of debt =",
+        "t": "text"
+      }
+    ],
+    [
+      "F7",
+      {
+        "v": "0.068",
+        "t": "number"
+      }
+    ],
+    [
+      "G7",
+      {
+        "v": "Current Interest Expense =",
+        "t": "text"
+      }
+    ],
+    [
+      "I7",
+      {
+        "v": "528.8441520035487",
+        "t": "number"
+      }
+    ]
+  ]
+}

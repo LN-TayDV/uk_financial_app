@@ -1,0 +1,415 @@
+{
+  "sheet": "FIN-M-SCHEDULE_DB",
+  "state": "visible",
+  "sheet_type": "Worksheet",
+  "max_row": 155,
+  "max_column": 37,
+  "cells_count": 150,
+  "formulas_count": 0,
+  "constants_count": 150,
+  "merged_count": 2,
+  "tables": [],
+  "sample_formulas": [],
+  "sample_constants": [
+    [
+      "C1",
+      "YR 0"
+    ],
+    [
+      "D1",
+      "YR 1"
+    ],
+    [
+      "P1",
+      "YR 2"
+    ],
+    [
+      "D2",
+      "Jan"
+    ],
+    [
+      "E2",
+      "Feb"
+    ],
+    [
+      "F2",
+      "Mar"
+    ],
+    [
+      "G2",
+      "Apr"
+    ],
+    [
+      "H2",
+      "May"
+    ],
+    [
+      "I2",
+      "Jun"
+    ],
+    [
+      "J2",
+      "Jul"
+    ],
+    [
+      "K2",
+      "Aug"
+    ],
+    [
+      "L2",
+      "Sep"
+    ],
+    [
+      "M2",
+      "Oct"
+    ],
+    [
+      "N2",
+      "Nov"
+    ],
+    [
+      "O2",
+      "Dec"
+    ],
+    [
+      "P2",
+      "Jan"
+    ],
+    [
+      "Q2",
+      "Feb"
+    ],
+    [
+      "R2",
+      "Mar"
+    ],
+    [
+      "S2",
+      "Apr"
+    ],
+    [
+      "T2",
+      "May"
+    ],
+    [
+      "U2",
+      "Jun"
+    ],
+    [
+      "V2",
+      "Jul"
+    ],
+    [
+      "W2",
+      "Aug"
+    ],
+    [
+      "X2",
+      "Sep"
+    ],
+    [
+      "Y2",
+      "Oct"
+    ],
+    [
+      "Z2",
+      "Nov"
+    ],
+    [
+      "AA2",
+      "Dec"
+    ],
+    [
+      "B4",
+      "Investment Dates"
+    ],
+    [
+      "C4",
+      "$"
+    ],
+    [
+      "H4",
+      "$"
+    ],
+    [
+      "N4",
+      "$"
+    ],
+    [
+      "S4",
+      "X-$"
+    ],
+    [
+      "B6",
+      "Value Events"
+    ],
+    [
+      "B7",
+      "Startup "
+    ],
+    [
+      "B8",
+      "Initial Operating Capability "
+    ],
+    [
+      "B9",
+      "Full Operating Capability"
+    ],
+    [
+      "B11",
+      "Proof of Product "
+    ],
+    [
+      "B12",
+      "Proof of Market"
+    ],
+    [
+      "B13",
+      "Proof of Scale"
+    ],
+    [
+      "B15",
+      "Master Schedule"
+    ],
+    [
+      "B17",
+      "System Requirements Complete"
+    ],
+    [
+      "B18",
+      "Technical Staffing Complete"
+    ],
+    [
+      "B19",
+      "Product Development"
+    ],
+    [
+      "B20",
+      "Prototype Complete"
+    ],
+    [
+      "B21",
+      "ProdPrototype (1) Test Complete"
+    ],
+    [
+      "B22",
+      "ProdPrototype (2) Test Complete"
+    ],
+    [
+      "B23",
+      "Manufacturing Start"
+    ],
+    [
+      "B24",
+      "LS Software Release"
+    ],
+    [
+      "B25",
+      "ES Software Release"
+    ],
+    [
+      "B26",
+      "Sales Staffing"
+    ],
+    [
+      "B27",
+      "First Field Engineer - WEST"
+    ],
+    [
+      "B28",
+      "Second Field Engineer - SOUTH"
+    ],
+    [
+      "B29",
+      "Third Field Engineer - MIDWEST"
+    ],
+    [
+      "B30",
+      "Second Field Engineer - NE"
+    ],
+    [
+      "B31",
+      "Sales "
+    ],
+    [
+      "B32",
+      "Early Adopter Sales"
+    ],
+    [
+      "B33",
+      "First Regional Sales WEST"
+    ],
+    [
+      "B34",
+      "First Regional  Sales SOUTH"
+    ],
+    [
+      "B35",
+      "First Regional  Sales NE"
+    ],
+    [
+      "B36",
+      "First Regional  Sales Midwest"
+    ],
+    [
+      "B37",
+      "CRM Tech Support "
+    ],
+    [
+      "B39",
+      "FRD Complete"
+    ],
+    [
+      "B40",
+      "Hardware"
+    ],
+    [
+      "B41",
+      "Software"
+    ],
+    [
+      "B42",
+      "System Environment"
+    ],
+    [
+      "B44",
+      "Provisional Patent Application"
+    ],
+    [
+      "B47",
+      "Hardware Design Build & MFG"
+    ],
+    [
+      "B49",
+      "Prototype Build "
+    ],
+    [
+      "B50",
+      "High Speed Internet Connectivity"
+    ],
+    [
+      "B51",
+      "Prototype Start"
+    ],
+    [
+      "B53",
+      "Hardware Purchases"
+    ],
+    [
+      "B54",
+      "Test Equipment"
+    ],
+    [
+      "B55",
+      "Monitoring"
+    ],
+    [
+      "B56",
+      "Switching"
+    ],
+    [
+      "B57",
+      "Control "
+    ],
+    [
+      "B58",
+      "Communications"
+    ],
+    [
+      "B60",
+      "Production Prototype - 1 (10 Units)"
+    ],
+    [
+      "B61",
+      "Hardware Purchases"
+    ],
+    [
+      "B62",
+      "Field Testing (5 Sites)"
+    ],
+    [
+      "B63",
+      "Compliance-Safety Testing"
+    ],
+    [
+      "B65",
+      "Production Prototype  2 (10 Units)"
+    ],
+    [
+      "B66",
+      "Hardware Purchases"
+    ],
+    [
+      "B67",
+      "Field Testing (5 Sites)"
+    ],
+    [
+      "B68",
+      "Compliance-Safety Testing"
+    ],
+    [
+      "B70",
+      "Mfg Design Production Design"
+    ],
+    [
+      "B72",
+      "Manufacturing"
+    ],
+    [
+      "B73",
+      "Test Assembly and Fulfillment"
+    ],
+    [
+      "B76",
+      "1.0 LS and ES Release"
+    ],
+    [
+      "B77",
+      "2.0 LS and ES Release"
+    ],
+    [
+      "B78",
+      "Software Development"
+    ],
+    [
+      "B80",
+      "FRD Complete"
+    ],
+    [
+      "B82",
+      "LS - Local Services System & Software"
+    ],
+    [
+      "B83",
+      "Design"
+    ],
+    [
+      "B84",
+      "Alpha"
+    ],
+    [
+      "B85",
+      "Beta"
+    ],
+    [
+      "B86",
+      "Field Testing"
+    ],
+    [
+      "B87",
+      "1.0 Release"
+    ],
+    [
+      "B88",
+      "2.0 Release"
+    ],
+    [
+      "B89",
+      "Development Server"
+    ],
+    [
+      "B90",
+      "Development DB Server"
+    ]
+  ]
+}

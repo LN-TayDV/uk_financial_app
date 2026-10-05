@@ -1,0 +1,736 @@
+{
+  "sheet": "Inputs",
+  "nrows": 57,
+  "ncols": 4,
+  "cells_count": 104,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "Company details",
+        "t": "text"
+      }
+    ],
+    [
+      "A2",
+      {
+        "v": "Company name",
+        "t": "text"
+      }
+    ],
+    [
+      "B2",
+      {
+        "v": "Levi Strauss",
+        "t": "text"
+      }
+    ],
+    [
+      "A3",
+      {
+        "v": "Date of valuation",
+        "t": "text"
+      }
+    ],
+    [
+      "B3",
+      {
+        "v": "43973.0",
+        "t": "date"
+      }
+    ],
+    [
+      "A5",
+      {
+        "v": "Inputs from current financials",
+        "t": "text"
+      }
+    ],
+    [
+      "A6",
+      {
+        "v": "Net Income  =",
+        "t": "text"
+      }
+    ],
+    [
+      "B6",
+      {
+        "v": "249.6",
+        "t": "number"
+      }
+    ],
+    [
+      "D6",
+      {
+        "v": "(in currency)",
+        "t": "text"
+      }
+    ],
+    [
+      "A7",
+      {
+        "v": "Interest income from cash and marketable securities (after-tax) =",
+        "t": "text"
+      }
+    ],
+    [
+      "B7",
+      {
+        "v": "20.008000000000003",
+        "t": "number"
+      }
+    ],
+    [
+      "A8",
+      {
+        "v": "Do you want to capitalize R&D expenses?",
+        "t": "text"
+      }
+    ],
+    [
+      "B8",
+      {
+        "v": "No",
+        "t": "text"
+      }
+    ],
+    [
+      "A9",
+      {
+        "v": "Book Value of Equity =",
+        "t": "text"
+      }
+    ],
+    [
+      "B9",
+      {
+        "v": "2046.4",
+        "t": "number"
+      }
+    ],
+    [
+      "C9",
+      {
+        "v": "1903.7",
+        "t": "number"
+      }
+    ],
+    [
+      "D9",
+      {
+        "v": "(in currency)",
+        "t": "text"
+      }
+    ],
+    [
+      "A10",
+      {
+        "v": "Cash and Marketable Securities",
+        "t": "text"
+      }
+    ],
+    [
+      "B10",
+      {
+        "v": "398.8",
+        "t": "number"
+      }
+    ],
+    [
+      "C10",
+      {
+        "v": "500.20000000000005",
+        "t": "number"
+      }
+    ],
+    [
+      "A11",
+      {
+        "v": "Market Value of Equity =",
+        "t": "text"
+      }
+    ],
+    [
+      "B11",
+      {
+        "v": "8670.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A12",
+      {
+        "v": "Number of shares outstanding =",
+        "t": "text"
+      }
+    ],
+    [
+      "B12",
+      {
+        "v": "398.03",
+        "t": "number"
+      }
+    ],
+    [
+      "A13",
+      {
+        "v": "Current Capital Expenditures =",
+        "t": "text"
+      }
+    ],
+    [
+      "B13",
+      {
+        "v": "315.5",
+        "t": "number"
+      }
+    ],
+    [
+      "A14",
+      {
+        "v": "Current Depreciation =",
+        "t": "text"
+      }
+    ],
+    [
+      "B14",
+      {
+        "v": "255.5",
+        "t": "number"
+      }
+    ],
+    [
+      "A15",
+      {
+        "v": "Change in non-cash Working capital in most recent year =",
+        "t": "text"
+      }
+    ],
+    [
+      "B15",
+      {
+        "v": "105.99999999999932",
+        "t": "number"
+      }
+    ],
+    [
+      "A16",
+      {
+        "v": "Net Debt Issued (Paid) during the year =",
+        "t": "text"
+      }
+    ],
+    [
+      "B16",
+      {
+        "v": "34.700000000000045",
+        "t": "number"
+      }
+    ],
+    [
+      "A17",
+      {
+        "v": "Do you want to normalize the net income/earnings per share?",
+        "t": "text"
+      }
+    ],
+    [
+      "B17",
+      {
+        "v": "Yes",
+        "t": "text"
+      }
+    ],
+    [
+      "A18",
+      {
+        "v": "Do you want to normalize your reinvestment needs?",
+        "t": "text"
+      }
+    ],
+    [
+      "B18",
+      {
+        "v": "No",
+        "t": "text"
+      }
+    ],
+    [
+      "A19",
+      {
+        "v": "If yes, these will be your normalized values",
+        "t": "text"
+      }
+    ],
+    [
+      "A20",
+      {
+        "v": "Normalized Net Income =",
+        "t": "text"
+      }
+    ],
+    [
+      "B20",
+      {
+        "v": "457.41333333333324",
+        "t": "number"
+      }
+    ],
+    [
+      "A21",
+      {
+        "v": "Normalized Net Capital Expenditures =",
+        "t": "text"
+      }
+    ],
+    [
+      "B21",
+      {
+        "v": "4242.609807923797",
+        "t": "number"
+      }
+    ],
+    [
+      "A22",
+      {
+        "v": "Normalized Working Capital Change =",
+        "t": "text"
+      }
+    ],
+    [
+      "B22",
+      {
+        "v": "336.30537636037866",
+        "t": "number"
+      }
+    ],
+    [
+      "A23",
+      {
+        "v": "Normalized Net Debt issued =",
+        "t": "text"
+      }
+    ],
+    [
+      "B23",
+      {
+        "v": "3672.6447978865963",
+        "t": "number"
+      }
+    ],
+    [
+      "A25",
+      {
+        "v": "Inputs for Discount Rate",
+        "t": "text"
+      }
+    ],
+    [
+      "A26",
+      {
+        "v": "Beta of the stock =",
+        "t": "text"
+      }
+    ],
+    [
+      "B26",
+      {
+        "v": "1.03",
+        "t": "number"
+      }
+    ],
+    [
+      "A27",
+      {
+        "v": "Riskfree rate=",
+        "t": "text"
+      }
+    ],
+    [
+      "B27",
+      {
+        "v": "0.045",
+        "t": "number"
+      }
+    ],
+    [
+      "C27",
+      {
+        "v": "(in percent)",
+        "t": "text"
+      }
+    ],
+    [
+      "A28",
+      {
+        "v": "Equity Risk Premium",
+        "t": "text"
+      }
+    ],
+    [
+      "B28",
+      {
+        "v": "0.049088658672710644",
+        "t": "number"
+      }
+    ],
+    [
+      "C28",
+      {
+        "v": "(in percent)",
+        "t": "text"
+      }
+    ],
+    [
+      "A30",
+      {
+        "v": "Inputs for High Growth Period",
+        "t": "text"
+      }
+    ],
+    [
+      "A31",
+      {
+        "v": "Length of high growth period",
+        "t": "text"
+      }
+    ],
+    [
+      "B31",
+      {
+        "v": "10.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A33",
+      {
+        "v": "Do you want to calculate the growth rate from fundamentals?",
+        "t": "text"
+      }
+    ],
+    [
+      "B33",
+      {
+        "v": "Yes",
+        "t": "text"
+      }
+    ],
+    [
+      "C33",
+      {
+        "v": "(Yes or No)",
+        "t": "text"
+      }
+    ],
+    [
+      "A34",
+      {
+        "v": "If no, enter the expected growth rate in earnings in high growth period=",
+        "t": "text"
+      }
+    ],
+    [
+      "A35",
+      {
+        "v": "If yes, the following will be the inputs to the fundamental growth formulation:",
+        "t": "text"
+      }
+    ],
+    [
+      "A36",
+      {
+        "v": "Adjusted Net Income =",
+        "t": "text"
+      }
+    ],
+    [
+      "B36",
+      {
+        "v": "457.41333333333324",
+        "t": "number"
+      }
+    ],
+    [
+      "A37",
+      {
+        "v": "Non-cash ROE =",
+        "t": "text"
+      }
+    ],
+    [
+      "B37",
+      {
+        "v": "0.32590903693148077",
+        "t": "number"
+      }
+    ],
+    [
+      "C37",
+      {
+        "v": "(in percent)",
+        "t": "text"
+      }
+    ],
+    [
+      "A38",
+      {
+        "v": "Equity Reinvestment Rate =",
+        "t": "text"
+      }
+    ],
+    [
+      "B38",
+      {
+        "v": "0.30017923878385716",
+        "t": "number"
+      }
+    ],
+    [
+      "C38",
+      {
+        "v": "(in percent)",
+        "t": "text"
+      }
+    ],
+    [
+      "A39",
+      {
+        "v": "Do you want to change any of these inputs for the high growth period?",
+        "t": "text"
+      }
+    ],
+    [
+      "B39",
+      {
+        "v": "No",
+        "t": "text"
+      }
+    ],
+    [
+      "A40",
+      {
+        "v": "If yes, specify the values for these inputs (Please enter all variables)",
+        "t": "text"
+      }
+    ],
+    [
+      "A41",
+      {
+        "v": "Non-cash ROE =",
+        "t": "text"
+      }
+    ],
+    [
+      "B41",
+      {
+        "v": "0.15",
+        "t": "number"
+      }
+    ],
+    [
+      "C41",
+      {
+        "v": "(in percent)",
+        "t": "text"
+      }
+    ],
+    [
+      "A42",
+      {
+        "v": "Equity Reinvestment Rate =",
+        "t": "text"
+      }
+    ],
+    [
+      "B42",
+      {
+        "v": "0.30017923878385716",
+        "t": "number"
+      }
+    ],
+    [
+      "C42",
+      {
+        "v": "(in percent)",
+        "t": "text"
+      }
+    ],
+    [
+      "A43",
+      {
+        "v": "Do you want to change any of these inputs for the stable growth period?",
+        "t": "text"
+      }
+    ],
+    [
+      "B43",
+      {
+        "v": "Yes",
+        "t": "text"
+      }
+    ],
+    [
+      "A44",
+      {
+        "v": "If yes, specify the values for these inputs ",
+        "t": "text"
+      }
+    ],
+    [
+      "A45",
+      {
+        "v": "ROE =",
+        "t": "text"
+      }
+    ],
+    [
+      "B45",
+      {
+        "v": "0.1",
+        "t": "number"
+      }
+    ],
+    [
+      "C45",
+      {
+        "v": "(in percent)",
+        "t": "text"
+      }
+    ],
+    [
+      "A47",
+      {
+        "v": "Do you want me to gradually adjust your inputs during the second half?",
+        "t": "text"
+      }
+    ],
+    [
+      "B47",
+      {
+        "v": "Yes",
+        "t": "text"
+      }
+    ],
+    [
+      "A49",
+      {
+        "v": "Inputs for Stable Growth Period",
+        "t": "text"
+      }
+    ],
+    [
+      "A50",
+      {
+        "v": "Enter growth rate in stable growth period?",
+        "t": "text"
+      }
+    ],
+    [
+      "B50",
+      {
+        "v": "0.04",
+        "t": "number"
+      }
+    ],
+    [
+      "C50",
+      {
+        "v": "(in percent)",
+        "t": "text"
+      }
+    ],
+    [
+      "A52",
+      {
+        "v": "Stable equity reinvestment ratio from fundamentals is =",
+        "t": "text"
+      }
+    ],
+    [
+      "B52",
+      {
+        "v": "0.39999999999999997",
+        "t": "number"
+      }
+    ],
+    [
+      "C52",
+      {
+        "v": "(in percent)",
+        "t": "text"
+      }
+    ],
+    [
+      "A53",
+      {
+        "v": "Do you want to change this equity reinvestment rate?",
+        "t": "text"
+      }
+    ],
+    [
+      "B53",
+      {
+        "v": "No",
+        "t": "text"
+      }
+    ],
+    [
+      "C53",
+      {
+        "v": "(Yes or No)",
+        "t": "text"
+      }
+    ],
+    [
+      "A54",
+      {
+        "v": "If yes, enter the stable period equity reinvestment rate =",
+        "t": "text"
+      }
+    ],
+    [
+      "C54",
+      {
+        "v": "(in percent)",
+        "t": "text"
+      }
+    ],
+    [
+      "A56",
+      {
+        "v": "Will the beta to change in the stable period?",
+        "t": "text"
+      }
+    ],
+    [
+      "B56",
+      {
+        "v": "No",
+        "t": "text"
+      }
+    ],
+    [
+      "C56",
+      {
+        "v": "(Yes or No)",
+        "t": "text"
+      }
+    ],
+    [
+      "A57",
+      {
+        "v": "If yes, enter the beta for stable period =",
+        "t": "text"
+      }
+    ],
+    [
+      "B57",
+      {
+        "v": "0.8",
+        "t": "number"
+      }
+    ]
+  ]
+}

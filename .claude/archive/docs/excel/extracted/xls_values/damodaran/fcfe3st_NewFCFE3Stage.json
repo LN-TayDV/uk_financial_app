@@ -1,0 +1,3151 @@
+{
+  "sheet": "NewFCFE3Stage",
+  "nrows": 163,
+  "ncols": 14,
+  "cells_count": 449,
+  "sample": [
+    [
+      "B1",
+      {
+        "v": "THREE-STAGE FCFE DISCOUNT MODEL",
+        "t": "text"
+      }
+    ],
+    [
+      "B3",
+      {
+        "v": "This model is designed to value the equity in a firm with three stages of growth - an initial",
+        "t": "text"
+      }
+    ],
+    [
+      "B4",
+      {
+        "v": "period of high growth, a transition period of declining growth and a final period of stable",
+        "t": "text"
+      }
+    ],
+    [
+      "B5",
+      {
+        "v": "growth.",
+        "t": "text"
+      }
+    ],
+    [
+      "B8",
+      {
+        "v": "Assumptions",
+        "t": "text"
+      }
+    ],
+    [
+      "B9",
+      {
+        "v": "1. The firm is assumed to be in an extraordinary growth phase currently.",
+        "t": "text"
+      }
+    ],
+    [
+      "B10",
+      {
+        "v": "2. This extraordinary growth is expected to last for an initial period that has to be specified.",
+        "t": "text"
+      }
+    ],
+    [
+      "B11",
+      {
+        "v": "3. The growth rate declines linearly over the transition period to a stable growth rate.",
+        "t": "text"
+      }
+    ],
+    [
+      "B12",
+      {
+        "v": "4. The relationship between capital spending and depreciation changes consistently with the growth rate.",
+        "t": "text"
+      }
+    ],
+    [
+      "B14",
+      {
+        "v": "The user should enter the following inputs:",
+        "t": "text"
+      }
+    ],
+    [
+      "B15",
+      {
+        "v": "1. Length of each growth phase",
+        "t": "text"
+      }
+    ],
+    [
+      "B16",
+      {
+        "v": "2. Growth rate in each growth phase",
+        "t": "text"
+      }
+    ],
+    [
+      "B17",
+      {
+        "v": "3. Capital Spending, Depreciation and Working Capital in each growth phase.",
+        "t": "text"
+      }
+    ],
+    [
+      "B18",
+      {
+        "v": "4. Costs of Equity in each growth phase",
+        "t": "text"
+      }
+    ],
+    [
+      "B21",
+      {
+        "v": "Inputs to the model",
+        "t": "text"
+      }
+    ],
+    [
+      "B22",
+      {
+        "v": "General Inputs",
+        "t": "text"
+      }
+    ],
+    [
+      "B23",
+      {
+        "v": "Current Earnings per share =",
+        "t": "text"
+      }
+    ],
+    [
+      "D23",
+      {
+        "v": "0.85",
+        "t": "number"
+      }
+    ],
+    [
+      "E23",
+      {
+        "v": "(in currency)",
+        "t": "text"
+      }
+    ],
+    [
+      "B24",
+      {
+        "v": "Current Dividends per share =",
+        "t": "text"
+      }
+    ],
+    [
+      "E24",
+      {
+        "v": "(in currency)",
+        "t": "text"
+      }
+    ],
+    [
+      "B25",
+      {
+        "v": "Current Capital Spending/sh =",
+        "t": "text"
+      }
+    ],
+    [
+      "D25",
+      {
+        "v": "1.0",
+        "t": "number"
+      }
+    ],
+    [
+      "E25",
+      {
+        "v": "(in currency)",
+        "t": "text"
+      }
+    ],
+    [
+      "B26",
+      {
+        "v": "Current Depreciation / share =",
+        "t": "text"
+      }
+    ],
+    [
+      "D26",
+      {
+        "v": "0.8",
+        "t": "number"
+      }
+    ],
+    [
+      "E26",
+      {
+        "v": "(in currency)",
+        "t": "text"
+      }
+    ],
+    [
+      "B27",
+      {
+        "v": "Current Revenues/ share =",
+        "t": "text"
+      }
+    ],
+    [
+      "D27",
+      {
+        "v": "12.5",
+        "t": "number"
+      }
+    ],
+    [
+      "B28",
+      {
+        "v": "Working Capital/ share =",
+        "t": "text"
+      }
+    ],
+    [
+      "D28",
+      {
+        "v": "5.0",
+        "t": "number"
+      }
+    ],
+    [
+      "E28",
+      {
+        "v": "(in currency)",
+        "t": "text"
+      }
+    ],
+    [
+      "B29",
+      {
+        "v": "Chg. Working Capital/share =",
+        "t": "text"
+      }
+    ],
+    [
+      "D29",
+      {
+        "v": "0.5",
+        "t": "number"
+      }
+    ],
+    [
+      "B31",
+      {
+        "v": "Do you want to enter cost of equity directly?",
+        "t": "text"
+      }
+    ],
+    [
+      "E31",
+      {
+        "v": "No",
+        "t": "text"
+      }
+    ],
+    [
+      "F31",
+      {
+        "v": "(Yes or No)",
+        "t": "text"
+      }
+    ],
+    [
+      "B32",
+      {
+        "v": "If yes, enter the cost of equity =",
+        "t": "text"
+      }
+    ],
+    [
+      "F32",
+      {
+        "v": "(in percent)",
+        "t": "text"
+      }
+    ],
+    [
+      "B33",
+      {
+        "v": "If no, enter the inputs to the cost of equity for the initial high growth stage",
+        "t": "text"
+      }
+    ],
+    [
+      "B34",
+      {
+        "v": "Beta of the stock =",
+        "t": "text"
+      }
+    ],
+    [
+      "D34",
+      {
+        "v": "1.1",
+        "t": "number"
+      }
+    ],
+    [
+      "B35",
+      {
+        "v": "Riskfree rate=",
+        "t": "text"
+      }
+    ],
+    [
+      "D35",
+      {
+        "v": "0.07",
+        "t": "number"
+      }
+    ],
+    [
+      "E35",
+      {
+        "v": "(in percent)",
+        "t": "text"
+      }
+    ],
+    [
+      "B36",
+      {
+        "v": "Risk Premium=",
+        "t": "text"
+      }
+    ],
+    [
+      "D36",
+      {
+        "v": "0.055",
+        "t": "number"
+      }
+    ],
+    [
+      "E36",
+      {
+        "v": "(in percent)",
+        "t": "text"
+      }
+    ],
+    [
+      "B38",
+      {
+        "v": "Earnings Inputs",
+        "t": "text"
+      }
+    ],
+    [
+      "B39",
+      {
+        "v": "Growth Rate during the initial high growth phase",
+        "t": "text"
+      }
+    ],
+    [
+      "B40",
+      {
+        "v": "Enter length of extraordinary growth period =",
+        "t": "text"
+      }
+    ],
+    [
+      "E40",
+      {
+        "v": "5.0",
+        "t": "number"
+      }
+    ],
+    [
+      "F40",
+      {
+        "v": "(in years)",
+        "t": "text"
+      }
+    ],
+    [
+      "B42",
+      {
+        "v": "Do you want to use the historical growth rate?",
+        "t": "text"
+      }
+    ],
+    [
+      "E42",
+      {
+        "v": "No",
+        "t": "text"
+      }
+    ],
+    [
+      "F42",
+      {
+        "v": "(Yes or No)",
+        "t": "text"
+      }
+    ],
+    [
+      "B43",
+      {
+        "v": "If yes, enter EPS from five years ago =",
+        "t": "text"
+      }
+    ],
+    [
+      "E43",
+      {
+        "v": "0.9",
+        "t": "number"
+      }
+    ],
+    [
+      "F43",
+      {
+        "v": "(in currency)",
+        "t": "text"
+      }
+    ],
+    [
+      "B45",
+      {
+        "v": "Do you have an outside estimate of growth ?",
+        "t": "text"
+      }
+    ],
+    [
+      "E45",
+      {
+        "v": "Yes",
+        "t": "text"
+      }
+    ],
+    [
+      "F45",
+      {
+        "v": "(Yes or No)",
+        "t": "text"
+      }
+    ],
+    [
+      "B46",
+      {
+        "v": "If yes, enter the estimated growth:",
+        "t": "text"
+      }
+    ],
+    [
+      "E46",
+      {
+        "v": "0.2",
+        "t": "number"
+      }
+    ],
+    [
+      "F46",
+      {
+        "v": "(in percent)",
+        "t": "text"
+      }
+    ],
+    [
+      "B48",
+      {
+        "v": "Do you want to calculate the growth rate from fundamentals?",
+        "t": "text"
+      }
+    ],
+    [
+      "F48",
+      {
+        "v": "No",
+        "t": "text"
+      }
+    ],
+    [
+      "G48",
+      {
+        "v": "(Yes or No)",
+        "t": "text"
+      }
+    ],
+    [
+      "B49",
+      {
+        "v": "If yes, enter the following inputs:",
+        "t": "text"
+      }
+    ],
+    [
+      "B50",
+      {
+        "v": "Net Income Currently =",
+        "t": "text"
+      }
+    ],
+    [
+      "D50",
+      {
+        "v": "10.0",
+        "t": "number"
+      }
+    ],
+    [
+      "F50",
+      {
+        "v": "(in currency)",
+        "t": "text"
+      }
+    ],
+    [
+      "B51",
+      {
+        "v": "Interest Expense Currently =",
+        "t": "text"
+      }
+    ],
+    [
+      "D51",
+      {
+        "v": "2.5",
+        "t": "number"
+      }
+    ],
+    [
+      "E51",
+      {
+        "v": "Last year",
+        "t": "text"
+      }
+    ],
+    [
+      "F51",
+      {
+        "v": "(in currency)",
+        "t": "text"
+      }
+    ],
+    [
+      "B52",
+      {
+        "v": "Book Value of Debt =",
+        "t": "text"
+      }
+    ],
+    [
+      "D52",
+      {
+        "v": "16.1",
+        "t": "number"
+      }
+    ],
+    [
+      "E52",
+      {
+        "v": "15.2",
+        "t": "number"
+      }
+    ],
+    [
+      "F52",
+      {
+        "v": "(in currency)",
+        "t": "text"
+      }
+    ],
+    [
+      "B53",
+      {
+        "v": "Book Value of Equity =",
+        "t": "text"
+      }
+    ],
+    [
+      "D53",
+      {
+        "v": "29.5",
+        "t": "number"
+      }
+    ],
+    [
+      "E53",
+      {
+        "v": "28.1",
+        "t": "number"
+      }
+    ],
+    [
+      "F53",
+      {
+        "v": "(in currency)",
+        "t": "text"
+      }
+    ],
+    [
+      "B54",
+      {
+        "v": "Tax Rate on Income=",
+        "t": "text"
+      }
+    ],
+    [
+      "D54",
+      {
+        "v": "0.45",
+        "t": "number"
+      }
+    ],
+    [
+      "F54",
+      {
+        "v": "(in percent)",
+        "t": "text"
+      }
+    ],
+    [
+      "B55",
+      {
+        "v": "The following will be the inputs to the fundamental growth formulation:",
+        "t": "text"
+      }
+    ],
+    [
+      "B56",
+      {
+        "v": "ROC =",
+        "t": "text"
+      }
+    ],
+    [
+      "C56",
+      {
+        "v": "0.26270207852194",
+        "t": "number"
+      }
+    ],
+    [
+      "D56",
+      {
+        "v": "D/E =",
+        "t": "text"
+      }
+    ],
+    [
+      "E56",
+      {
+        "v": "0.5457627118644068",
+        "t": "number"
+      }
+    ],
+    [
+      "F56",
+      {
+        "v": "(in percent)",
+        "t": "text"
+      }
+    ],
+    [
+      "B57",
+      {
+        "v": "Retention =",
+        "t": "text"
+      }
+    ],
+    [
+      "C57",
+      {
+        "v": "1.0",
+        "t": "number"
+      }
+    ],
+    [
+      "D57",
+      {
+        "v": "Interest Rate=",
+        "t": "text"
+      }
+    ],
+    [
+      "E57",
+      {
+        "v": "0.15527950310559005",
+        "t": "number"
+      }
+    ],
+    [
+      "F57",
+      {
+        "v": "(in percent)",
+        "t": "text"
+      }
+    ],
+    [
+      "B58",
+      {
+        "v": "Do you want to change any of these inputs for the high growth period?",
+        "t": "text"
+      }
+    ],
+    [
+      "F58",
+      {
+        "v": "No",
+        "t": "text"
+      }
+    ],
+    [
+      "G58",
+      {
+        "v": "(Yes or No)",
+        "t": "text"
+      }
+    ],
+    [
+      "B59",
+      {
+        "v": "If yes, specify the values for these inputs (Please enter all variables)",
+        "t": "text"
+      }
+    ],
+    [
+      "B60",
+      {
+        "v": "ROC =",
+        "t": "text"
+      }
+    ],
+    [
+      "C60",
+      {
+        "v": "0.25",
+        "t": "number"
+      }
+    ],
+    [
+      "D60",
+      {
+        "v": "D/E =",
+        "t": "text"
+      }
+    ],
+    [
+      "E60",
+      {
+        "v": "0.5457627118644068",
+        "t": "number"
+      }
+    ],
+    [
+      "F60",
+      {
+        "v": "(in percent)",
+        "t": "text"
+      }
+    ],
+    [
+      "B61",
+      {
+        "v": "Retention =",
+        "t": "text"
+      }
+    ],
+    [
+      "C61",
+      {
+        "v": "1.0",
+        "t": "number"
+      }
+    ],
+    [
+      "D61",
+      {
+        "v": "Interest Rate=",
+        "t": "text"
+      }
+    ],
+    [
+      "E61",
+      {
+        "v": "0.15527950310559005",
+        "t": "number"
+      }
+    ],
+    [
+      "F61",
+      {
+        "v": "(in percent)",
+        "t": "text"
+      }
+    ],
+    [
+      "B62",
+      {
+        "v": "Do you want to change any of these inputs for the stable growth period?",
+        "t": "text"
+      }
+    ],
+    [
+      "F62",
+      {
+        "v": "Yes",
+        "t": "text"
+      }
+    ],
+    [
+      "G62",
+      {
+        "v": "(Yes or No)",
+        "t": "text"
+      }
+    ],
+    [
+      "B63",
+      {
+        "v": "If yes, specify the values for these inputs ",
+        "t": "text"
+      }
+    ],
+    [
+      "B64",
+      {
+        "v": "ROC =",
+        "t": "text"
+      }
+    ],
+    [
+      "C64",
+      {
+        "v": "0.2",
+        "t": "number"
+      }
+    ],
+    [
+      "D64",
+      {
+        "v": "D/E =",
+        "t": "text"
+      }
+    ],
+    [
+      "E64",
+      {
+        "v": "0.5457627118644068",
+        "t": "number"
+      }
+    ],
+    [
+      "F64",
+      {
+        "v": "(in percent)",
+        "t": "text"
+      }
+    ],
+    [
+      "D65",
+      {
+        "v": "Interest Rate=",
+        "t": "text"
+      }
+    ],
+    [
+      "E65",
+      {
+        "v": "0.14",
+        "t": "number"
+      }
+    ],
+    [
+      "F65",
+      {
+        "v": "(in percent)",
+        "t": "text"
+      }
+    ],
+    [
+      "B67",
+      {
+        "v": "Specify weights to be assigned to each of these growth rates:",
+        "t": "text"
+      }
+    ],
+    [
+      "B68",
+      {
+        "v": "Historical Growth Rate  =",
+        "t": "text"
+      }
+    ],
+    [
+      "F68",
+      {
+        "v": "(in percent)",
+        "t": "text"
+      }
+    ],
+    [
+      "B69",
+      {
+        "v": "Outside Prediction of Growth =",
+        "t": "text"
+      }
+    ],
+    [
+      "E69",
+      {
+        "v": "1.0",
+        "t": "number"
+      }
+    ],
+    [
+      "F69",
+      {
+        "v": "(in percent)",
+        "t": "text"
+      }
+    ],
+    [
+      "B70",
+      {
+        "v": "Fundamental Estimate of Growth =",
+        "t": "text"
+      }
+    ],
+    [
+      "F70",
+      {
+        "v": "(in percent)",
+        "t": "text"
+      }
+    ],
+    [
+      "B72",
+      {
+        "v": "Growth Rate during the transition period",
+        "t": "text"
+      }
+    ],
+    [
+      "B73",
+      {
+        "v": "Enter length of the transition period =",
+        "t": "text"
+      }
+    ],
+    [
+      "E73",
+      {
+        "v": "10.0",
+        "t": "number"
+      }
+    ],
+    [
+      "F73",
+      {
+        "v": "(in years)",
+        "t": "text"
+      }
+    ],
+    [
+      "B75",
+      {
+        "v": "Do you want the beta to adjust gradually to stable beta?",
+        "t": "text"
+      }
+    ],
+    [
+      "F75",
+      {
+        "v": "Yes",
+        "t": "text"
+      }
+    ],
+    [
+      "G75",
+      {
+        "v": "(Yes or No)",
+        "t": "text"
+      }
+    ],
+    [
+      "B76",
+      {
+        "v": "If no, enter the beta for the transition period =",
+        "t": "text"
+      }
+    ],
+    [
+      "B78",
+      {
+        "v": "Growth Rate during the stable phase",
+        "t": "text"
+      }
+    ],
+    [
+      "B79",
+      {
+        "v": "Enter growth rate in stable growth period?",
+        "t": "text"
+      }
+    ],
+    [
+      "E79",
+      {
+        "v": "0.05",
+        "t": "number"
+      }
+    ],
+    [
+      "F79",
+      {
+        "v": "(in percent)",
+        "t": "text"
+      }
+    ],
+    [
+      "B81",
+      {
+        "v": "Will the beta change in the stable period?",
+        "t": "text"
+      }
+    ],
+    [
+      "E81",
+      {
+        "v": "Yes",
+        "t": "text"
+      }
+    ],
+    [
+      "F81",
+      {
+        "v": "(Yes or No)",
+        "t": "text"
+      }
+    ],
+    [
+      "B82",
+      {
+        "v": "If yes, enter the beta for stable period =",
+        "t": "text"
+      }
+    ],
+    [
+      "E82",
+      {
+        "v": "0.9",
+        "t": "number"
+      }
+    ],
+    [
+      "B84",
+      {
+        "v": "Capital Spending, Depreciation & Working Capital",
+        "t": "text"
+      }
+    ],
+    [
+      "B85",
+      {
+        "v": "Do you want all these items to grow at the same rate as earnings ?",
+        "t": "text"
+      }
+    ],
+    [
+      "F85",
+      {
+        "v": "Yes",
+        "t": "text"
+      }
+    ],
+    [
+      "G85",
+      {
+        "v": "(Yes or No)",
+        "t": "text"
+      }
+    ],
+    [
+      "B86",
+      {
+        "v": "If not, enter the growth rates for each of the following items:",
+        "t": "text"
+      }
+    ],
+    [
+      "C87",
+      {
+        "v": "Capital Spending",
+        "t": "text"
+      }
+    ],
+    [
+      "D87",
+      {
+        "v": "Depreciation",
+        "t": "text"
+      }
+    ],
+    [
+      "E87",
+      {
+        "v": "Revenues",
+        "t": "text"
+      }
+    ],
+    [
+      "B88",
+      {
+        "v": "High Growth",
+        "t": "text"
+      }
+    ],
+    [
+      "C88",
+      {
+        "v": "0.2",
+        "t": "number"
+      }
+    ],
+    [
+      "D88",
+      {
+        "v": "0.2",
+        "t": "number"
+      }
+    ],
+    [
+      "E88",
+      {
+        "v": "0.18",
+        "t": "number"
+      }
+    ],
+    [
+      "F88",
+      {
+        "v": "(in percent)",
+        "t": "text"
+      }
+    ],
+    [
+      "B89",
+      {
+        "v": "Transition period",
+        "t": "text"
+      }
+    ],
+    [
+      "C89",
+      {
+        "v": "0.12",
+        "t": "number"
+      }
+    ],
+    [
+      "D89",
+      {
+        "v": "0.12",
+        "t": "number"
+      }
+    ],
+    [
+      "E89",
+      {
+        "v": "0.12",
+        "t": "number"
+      }
+    ],
+    [
+      "F89",
+      {
+        "v": "(in percent)",
+        "t": "text"
+      }
+    ],
+    [
+      "B90",
+      {
+        "v": "Stable Growth",
+        "t": "text"
+      }
+    ],
+    [
+      "C90",
+      {
+        "v": "Do not enter",
+        "t": "text"
+      }
+    ],
+    [
+      "D90",
+      {
+        "v": "Do not enter",
+        "t": "text"
+      }
+    ],
+    [
+      "E90",
+      {
+        "v": "0.06",
+        "t": "number"
+      }
+    ],
+    [
+      "F90",
+      {
+        "v": "(in percent)",
+        "t": "text"
+      }
+    ],
+    [
+      "B92",
+      {
+        "v": "Do you want to keep the current fraction of working capital to revenues?",
+        "t": "text"
+      }
+    ],
+    [
+      "F92",
+      {
+        "v": "Yes",
+        "t": "text"
+      }
+    ],
+    [
+      "G92",
+      {
+        "v": "(Yes or No)",
+        "t": "text"
+      }
+    ],
+    [
+      "B93",
+      {
+        "v": "If no, specify working capital as a percent of revenues:",
+        "t": "text"
+      }
+    ],
+    [
+      "F93",
+      {
+        "v": "(in percent)",
+        "t": "text"
+      }
+    ],
+    [
+      "B95",
+      {
+        "v": "Do you want to use the current debt ratio as your desired mix?",
+        "t": "text"
+      }
+    ],
+    [
+      "F95",
+      {
+        "v": "No",
+        "t": "text"
+      }
+    ],
+    [
+      "G95",
+      {
+        "v": "(Yes or No)",
+        "t": "text"
+      }
+    ],
+    [
+      "B96",
+      {
+        "v": "If no, enter the following inputs for financing mix,",
+        "t": "text"
+      }
+    ],
+    [
+      "B97",
+      {
+        "v": "Desired debt financing proportion - Capital Spending",
+        "t": "text"
+      }
+    ],
+    [
+      "E97",
+      {
+        "v": "0.15",
+        "t": "number"
+      }
+    ],
+    [
+      "F97",
+      {
+        "v": "(in percent)",
+        "t": "text"
+      }
+    ],
+    [
+      "B98",
+      {
+        "v": "Desired debt financing proportion - Working Capital ",
+        "t": "text"
+      }
+    ],
+    [
+      "E98",
+      {
+        "v": "0.15",
+        "t": "number"
+      }
+    ],
+    [
+      "F98",
+      {
+        "v": "(in percent)",
+        "t": "text"
+      }
+    ],
+    [
+      "B100",
+      {
+        "v": "Stable Growth Inputs for Capital Expenditures and Depreciation",
+        "t": "text"
+      }
+    ],
+    [
+      "B101",
+      {
+        "v": "Is capital spending to be offset by depreciation in stable period?",
+        "t": "text"
+      }
+    ],
+    [
+      "F101",
+      {
+        "v": "No",
+        "t": "text"
+      }
+    ],
+    [
+      "G101",
+      {
+        "v": "(Yes or No)",
+        "t": "text"
+      }
+    ],
+    [
+      "B102",
+      {
+        "v": "Do you want to compute your reinvestment rate from fundamentals?",
+        "t": "text"
+      }
+    ],
+    [
+      "F102",
+      {
+        "v": "Yes",
+        "t": "text"
+      }
+    ],
+    [
+      "B103",
+      {
+        "v": "Return on equity in stable growth period",
+        "t": "text"
+      }
+    ],
+    [
+      "F103",
+      {
+        "v": "0.12",
+        "t": "number"
+      }
+    ],
+    [
+      "B104",
+      {
+        "v": "If no, enter capital expenditures as % of depreciation in steady state:",
+        "t": "text"
+      }
+    ],
+    [
+      "F104",
+      {
+        "v": "1.25",
+        "t": "number"
+      }
+    ],
+    [
+      "G104",
+      {
+        "v": " (in percent: > 100%)",
+        "t": "text"
+      }
+    ],
+    [
+      "B106",
+      {
+        "v": "Output from the program",
+        "t": "text"
+      }
+    ],
+    [
+      "B107",
+      {
+        "v": "Initial High Growth Phase",
+        "t": "text"
+      }
+    ],
+    [
+      "B108",
+      {
+        "v": "Cost of Equity =",
+        "t": "text"
+      }
+    ],
+    [
+      "D108",
+      {
+        "v": "0.1305",
+        "t": "number"
+      }
+    ],
+    [
+      "B109",
+      {
+        "v": "Current Earnings per share=",
+        "t": "text"
+      }
+    ],
+    [
+      "D109",
+      {
+        "v": "0.85",
+        "t": "number"
+      }
+    ],
+    [
+      "B111",
+      {
+        "v": "Proportion of Debt: Capital Spending (DR)=",
+        "t": "text"
+      }
+    ],
+    [
+      "E111",
+      {
+        "v": "0.15",
+        "t": "number"
+      }
+    ],
+    [
+      "B112",
+      {
+        "v": "Proportion of Debt: Working Capital (DR)=",
+        "t": "text"
+      }
+    ],
+    [
+      "E112",
+      {
+        "v": "0.15",
+        "t": "number"
+      }
+    ],
+    [
+      "B114",
+      {
+        "v": "Current Earnings per share=",
+        "t": "text"
+      }
+    ],
+    [
+      "E114",
+      {
+        "v": "0.85",
+        "t": "number"
+      }
+    ],
+    [
+      "B115",
+      {
+        "v": "(Capital Spending - Depreciation)*(1-DR)",
+        "t": "text"
+      }
+    ],
+    [
+      "E115",
+      {
+        "v": "0.16999999999999996",
+        "t": "number"
+      }
+    ],
+    [
+      "B116",
+      {
+        "v": "Change in Working Capital * (1-DR)",
+        "t": "text"
+      }
+    ],
+    [
+      "E116",
+      {
+        "v": "0.425",
+        "t": "number"
+      }
+    ],
+    [
+      "B117",
+      {
+        "v": "Current FCFE",
+        "t": "text"
+      }
+    ],
+    [
+      "E117",
+      {
+        "v": "0.25500000000000006",
+        "t": "number"
+      }
+    ],
+    [
+      "B119",
+      {
+        "v": "Growth Rate in Earnings per share - Initial High Growth phase",
+        "t": "text"
+      }
+    ],
+    [
+      "D120",
+      {
+        "v": "Growth Rate",
+        "t": "text"
+      }
+    ],
+    [
+      "E120",
+      {
+        "v": "Weight",
+        "t": "text"
+      }
+    ],
+    [
+      "B121",
+      {
+        "v": "Historical Growth =",
+        "t": "text"
+      }
+    ],
+    [
+      "B122",
+      {
+        "v": "Outside Estimates =",
+        "t": "text"
+      }
+    ],
+    [
+      "D122",
+      {
+        "v": "0.2",
+        "t": "number"
+      }
+    ],
+    [
+      "E122",
+      {
+        "v": "1.0",
+        "t": "number"
+      }
+    ],
+    [
+      "B123",
+      {
+        "v": "Fundamental Growth =",
+        "t": "text"
+      }
+    ],
+    [
+      "B124",
+      {
+        "v": "Weighted Average",
+        "t": "text"
+      }
+    ],
+    [
+      "D124",
+      {
+        "v": "0.2",
+        "t": "number"
+      }
+    ],
+    [
+      "B126",
+      {
+        "v": "Growth Rate in capital spending, depreciation and working capital",
+        "t": "text"
+      }
+    ],
+    [
+      "D127",
+      {
+        "v": "High Growth",
+        "t": "text"
+      }
+    ],
+    [
+      "E127",
+      {
+        "v": "Transition period",
+        "t": "text"
+      }
+    ],
+    [
+      "F127",
+      {
+        "v": "Stable Growth",
+        "t": "text"
+      }
+    ],
+    [
+      "B128",
+      {
+        "v": "Growth rate in capital spending =",
+        "t": "text"
+      }
+    ],
+    [
+      "D128",
+      {
+        "v": "0.2",
+        "t": "number"
+      }
+    ],
+    [
+      "E128",
+      {
+        "v": "Earnings g",
+        "t": "text"
+      }
+    ],
+    [
+      "F128",
+      {
+        "v": "0.05",
+        "t": "number"
+      }
+    ],
+    [
+      "B129",
+      {
+        "v": "Growth rate in depreciation =",
+        "t": "text"
+      }
+    ],
+    [
+      "D129",
+      {
+        "v": "0.2",
+        "t": "number"
+      }
+    ],
+    [
+      "E129",
+      {
+        "v": "Earnings g",
+        "t": "text"
+      }
+    ],
+    [
+      "F129",
+      {
+        "v": "0.05",
+        "t": "number"
+      }
+    ],
+    [
+      "B130",
+      {
+        "v": "Growth rate in revenues =",
+        "t": "text"
+      }
+    ],
+    [
+      "D130",
+      {
+        "v": "0.2",
+        "t": "number"
+      }
+    ],
+    [
+      "E130",
+      {
+        "v": "Earnings g",
+        "t": "text"
+      }
+    ],
+    [
+      "F130",
+      {
+        "v": "0.05",
+        "t": "number"
+      }
+    ],
+    [
+      "B132",
+      {
+        "v": "Working Capital as percent of revenues =",
+        "t": "text"
+      }
+    ],
+    [
+      "E132",
+      {
+        "v": "0.4",
+        "t": "number"
+      }
+    ],
+    [
+      "F132",
+      {
+        "v": " (in percent)",
+        "t": "text"
+      }
+    ],
+    [
+      "B134",
+      {
+        "v": "The dividends for the high growth phase are shown below (upto 10 years)",
+        "t": "text"
+      }
+    ],
+    [
+      "B135",
+      {
+        "v": "Year",
+        "t": "text"
+      }
+    ],
+    [
+      "D135",
+      {
+        "v": "1.0",
+        "t": "number"
+      }
+    ],
+    [
+      "E135",
+      {
+        "v": "2.0",
+        "t": "number"
+      }
+    ],
+    [
+      "F135",
+      {
+        "v": "3.0",
+        "t": "number"
+      }
+    ],
+    [
+      "G135",
+      {
+        "v": "4.0",
+        "t": "number"
+      }
+    ],
+    [
+      "H135",
+      {
+        "v": "5.0",
+        "t": "number"
+      }
+    ],
+    [
+      "I135",
+      {
+        "v": " ",
+        "t": "text"
+      }
+    ],
+    [
+      "J135",
+      {
+        "v": " ",
+        "t": "text"
+      }
+    ],
+    [
+      "K135",
+      {
+        "v": " ",
+        "t": "text"
+      }
+    ],
+    [
+      "L135",
+      {
+        "v": " ",
+        "t": "text"
+      }
+    ],
+    [
+      "M135",
+      {
+        "v": " ",
+        "t": "text"
+      }
+    ],
+    [
+      "B136",
+      {
+        "v": "Earnings",
+        "t": "text"
+      }
+    ],
+    [
+      "D136",
+      {
+        "v": "1.02",
+        "t": "number"
+      }
+    ],
+    [
+      "E136",
+      {
+        "v": "1.224",
+        "t": "number"
+      }
+    ],
+    [
+      "F136",
+      {
+        "v": "1.4687999999999999",
+        "t": "number"
+      }
+    ],
+    [
+      "G136",
+      {
+        "v": "1.76256",
+        "t": "number"
+      }
+    ],
+    [
+      "H136",
+      {
+        "v": "2.1150719999999996",
+        "t": "number"
+      }
+    ],
+    [
+      "I136",
+      {
+        "v": " ",
+        "t": "text"
+      }
+    ],
+    [
+      "J136",
+      {
+        "v": " ",
+        "t": "text"
+      }
+    ],
+    [
+      "K136",
+      {
+        "v": " ",
+        "t": "text"
+      }
+    ],
+    [
+      "L136",
+      {
+        "v": " ",
+        "t": "text"
+      }
+    ],
+    [
+      "M136",
+      {
+        "v": " ",
+        "t": "text"
+      }
+    ],
+    [
+      "B137",
+      {
+        "v": "(CapEx-Depreciation)*(1-DR)",
+        "t": "text"
+      }
+    ],
+    [
+      "D137",
+      {
+        "v": "0.204",
+        "t": "number"
+      }
+    ],
+    [
+      "E137",
+      {
+        "v": "0.24480000000000002",
+        "t": "number"
+      }
+    ],
+    [
+      "F137",
+      {
+        "v": "0.2937599999999999",
+        "t": "number"
+      }
+    ],
+    [
+      "G137",
+      {
+        "v": "0.352512",
+        "t": "number"
+      }
+    ],
+    [
+      "H137",
+      {
+        "v": "0.4230143999999999",
+        "t": "number"
+      }
+    ],
+    [
+      "I137",
+      {
+        "v": " ",
+        "t": "text"
+      }
+    ],
+    [
+      "J137",
+      {
+        "v": " ",
+        "t": "text"
+      }
+    ],
+    [
+      "K137",
+      {
+        "v": " ",
+        "t": "text"
+      }
+    ],
+    [
+      "L137",
+      {
+        "v": " ",
+        "t": "text"
+      }
+    ],
+    [
+      "M137",
+      {
+        "v": " ",
+        "t": "text"
+      }
+    ],
+    [
+      "B138",
+      {
+        "v": "Chg. Working Capital *(1-DR)",
+        "t": "text"
+      }
+    ],
+    [
+      "D138",
+      {
+        "v": "0.85",
+        "t": "number"
+      }
+    ],
+    [
+      "E138",
+      {
+        "v": "1.02",
+        "t": "number"
+      }
+    ],
+    [
+      "F138",
+      {
+        "v": "1.2240000000000004",
+        "t": "number"
+      }
+    ],
+    [
+      "G138",
+      {
+        "v": "1.468799999999999",
+        "t": "number"
+      }
+    ],
+    [
+      "H138",
+      {
+        "v": "1.7625600000000001",
+        "t": "number"
+      }
+    ],
+    [
+      "I138",
+      {
+        "v": " ",
+        "t": "text"
+      }
+    ],
+    [
+      "J138",
+      {
+        "v": " ",
+        "t": "text"
+      }
+    ],
+    [
+      "K138",
+      {
+        "v": " ",
+        "t": "text"
+      }
+    ],
+    [
+      "L138",
+      {
+        "v": " ",
+        "t": "text"
+      }
+    ],
+    [
+      "M138",
+      {
+        "v": " ",
+        "t": "text"
+      }
+    ],
+    [
+      "B139",
+      {
+        "v": "FCFE",
+        "t": "text"
+      }
+    ],
+    [
+      "D139",
+      {
+        "v": "-0.03399999999999992",
+        "t": "number"
+      }
+    ],
+    [
+      "E139",
+      {
+        "v": "-0.04080000000000006",
+        "t": "number"
+      }
+    ],
+    [
+      "F139",
+      {
+        "v": "-0.04896000000000034",
+        "t": "number"
+      }
+    ],
+    [
+      "G139",
+      {
+        "v": "-0.05875199999999903",
+        "t": "number"
+      }
+    ],
+    [
+      "H139",
+      {
+        "v": "-0.07050240000000052",
+        "t": "number"
+      }
+    ],
+    [
+      "I139",
+      {
+        "v": " ",
+        "t": "text"
+      }
+    ],
+    [
+      "J139",
+      {
+        "v": " ",
+        "t": "text"
+      }
+    ],
+    [
+      "K139",
+      {
+        "v": " ",
+        "t": "text"
+      }
+    ],
+    [
+      "L139",
+      {
+        "v": " ",
+        "t": "text"
+      }
+    ],
+    [
+      "M139",
+      {
+        "v": " ",
+        "t": "text"
+      }
+    ],
+    [
+      "B140",
+      {
+        "v": "Present Value",
+        "t": "text"
+      }
+    ],
+    [
+      "D140",
+      {
+        "v": "-0.030075187969924738",
+        "t": "number"
+      }
+    ],
+    [
+      "E140",
+      {
+        "v": "-0.03192412699151687",
+        "t": "number"
+      }
+    ],
+    [
+      "F140",
+      {
+        "v": "-0.033886733648669135",
+        "t": "number"
+      }
+    ],
+    [
+      "G140",
+      {
+        "v": "-0.035969995911899165",
+        "t": "number"
+      }
+    ],
+    [
+      "H140",
+      {
+        "v": "-0.0381813313527466",
+        "t": "number"
+      }
+    ],
+    [
+      "I140",
+      {
+        "v": " ",
+        "t": "text"
+      }
+    ],
+    [
+      "J140",
+      {
+        "v": " ",
+        "t": "text"
+      }
+    ],
+    [
+      "K140",
+      {
+        "v": " ",
+        "t": "text"
+      }
+    ],
+    [
+      "L140",
+      {
+        "v": " ",
+        "t": "text"
+      }
+    ],
+    [
+      "M140",
+      {
+        "v": " ",
+        "t": "text"
+      }
+    ],
+    [
+      "B142",
+      {
+        "v": "Transition period (upto ten years)",
+        "t": "text"
+      }
+    ],
+    [
+      "B143",
+      {
+        "v": "Year",
+        "t": "text"
+      }
+    ],
+    [
+      "D143",
+      {
+        "v": "6.0",
+        "t": "number"
+      }
+    ],
+    [
+      "E143",
+      {
+        "v": "7.0",
+        "t": "number"
+      }
+    ],
+    [
+      "F143",
+      {
+        "v": "8.0",
+        "t": "number"
+      }
+    ],
+    [
+      "G143",
+      {
+        "v": "9.0",
+        "t": "number"
+      }
+    ],
+    [
+      "H143",
+      {
+        "v": "10.0",
+        "t": "number"
+      }
+    ],
+    [
+      "I143",
+      {
+        "v": "11.0",
+        "t": "number"
+      }
+    ],
+    [
+      "J143",
+      {
+        "v": "12.0",
+        "t": "number"
+      }
+    ],
+    [
+      "K143",
+      {
+        "v": "13.0",
+        "t": "number"
+      }
+    ],
+    [
+      "L143",
+      {
+        "v": "14.0",
+        "t": "number"
+      }
+    ],
+    [
+      "M143",
+      {
+        "v": "15.0",
+        "t": "number"
+      }
+    ],
+    [
+      "N143",
+      {
+        "v": "Terminal Year",
+        "t": "text"
+      }
+    ],
+    [
+      "B144",
+      {
+        "v": "Growth Rate",
+        "t": "text"
+      }
+    ],
+    [
+      "D144",
+      {
+        "v": "0.185",
+        "t": "number"
+      }
+    ],
+    [
+      "E144",
+      {
+        "v": "0.16999999999999998",
+        "t": "number"
+      }
+    ],
+    [
+      "F144",
+      {
+        "v": "0.15499999999999997",
+        "t": "number"
+      }
+    ],
+    [
+      "G144",
+      {
+        "v": "0.13999999999999996",
+        "t": "number"
+      }
+    ],
+    [
+      "H144",
+      {
+        "v": "0.12499999999999996",
+        "t": "number"
+      }
+    ],
+    [
+      "I144",
+      {
+        "v": "0.10999999999999996",
+        "t": "number"
+      }
+    ],
+    [
+      "J144",
+      {
+        "v": "0.09499999999999996",
+        "t": "number"
+      }
+    ],
+    [
+      "K144",
+      {
+        "v": "0.07999999999999996",
+        "t": "number"
+      }
+    ],
+    [
+      "L144",
+      {
+        "v": "0.06499999999999996",
+        "t": "number"
+      }
+    ],
+    [
+      "M144",
+      {
+        "v": "0.04999999999999996",
+        "t": "number"
+      }
+    ],
+    [
+      "B145",
+      {
+        "v": "Cumulated Growth",
+        "t": "text"
+      }
+    ],
+    [
+      "D145",
+      {
+        "v": "0.185",
+        "t": "number"
+      }
+    ],
+    [
+      "E145",
+      {
+        "v": "0.38644999999999996",
+        "t": "number"
+      }
+    ],
+    [
+      "F145",
+      {
+        "v": "0.60134975",
+        "t": "number"
+      }
+    ],
+    [
+      "G145",
+      {
+        "v": "0.8255387149999998",
+        "t": "number"
+      }
+    ],
+    [
+      "H145",
+      {
+        "v": "1.0537310543749996",
+        "t": "number"
+      }
+    ],
+    [
+      "I145",
+      {
+        "v": "1.2796414703562493",
+        "t": "number"
+      }
+    ],
+    [
+      "J145",
+      {
+        "v": "1.496207410040093",
+        "t": "number"
+      }
+    ],
+    [
+      "K145",
+      {
+        "v": "1.6959040028433008",
+        "t": "number"
+      }
+    ],
+    [
+      "L145",
+      {
+        "v": "1.8711377630281154",
+        "t": "number"
+      }
+    ],
+    [
+      "M145",
+      {
+        "v": "2.0146946511795214",
+        "t": "number"
+      }
+    ],
+    [
+      "B146",
+      {
+        "v": "Earnings",
+        "t": "text"
+      }
+    ],
+    [
+      "D146",
+      {
+        "v": "2.5063603199999998",
+        "t": "number"
+      }
+    ],
+    [
+      "E146",
+      {
+        "v": "2.9324415743999994",
+        "t": "number"
+      }
+    ],
+    [
+      "F146",
+      {
+        "v": "3.3869700184319993",
+        "t": "number"
+      }
+    ],
+    [
+      "G146",
+      {
+        "v": "3.861145821012479",
+        "t": "number"
+      }
+    ],
+    [
+      "H146",
+      {
+        "v": "4.343789048639039",
+        "t": "number"
+      }
+    ],
+    [
+      "I146",
+      {
+        "v": "4.821605843989333",
+        "t": "number"
+      }
+    ],
+    [
+      "J146",
+      {
+        "v": "5.279658399168319",
+        "t": "number"
+      }
+    ],
+    [
+      "K146",
+      {
+        "v": "5.702031071101785",
+        "t": "number"
+      }
+    ],
+    [
+      "L146",
+      {
+        "v": "6.072663090723401",
+        "t": "number"
+      }
+    ],
+    [
+      "M146",
+      {
+        "v": "6.376296245259571",
+        "t": "number"
+      }
+    ],
+    [
+      "N146",
+      {
+        "v": "6.69511105752255",
+        "t": "number"
+      }
+    ],
+    [
+      "B147",
+      {
+        "v": "(CapEx-Depreciation)*(1-DR)",
+        "t": "text"
+      }
+    ],
+    [
+      "D147",
+      {
+        "v": "0.5012720639999998",
+        "t": "number"
+      }
+    ],
+    [
+      "E147",
+      {
+        "v": "0.5864883148799999",
+        "t": "number"
+      }
+    ],
+    [
+      "F147",
+      {
+        "v": "0.6773940036863997",
+        "t": "number"
+      }
+    ],
+    [
+      "G147",
+      {
+        "v": "0.7722291642024959",
+        "t": "number"
+      }
+    ],
+    [
+      "H147",
+      {
+        "v": "0.8687578097278073",
+        "t": "number"
+      }
+    ],
+    [
+      "I147",
+      {
+        "v": "0.9643211687978667",
+        "t": "number"
+      }
+    ],
+    [
+      "J147",
+      {
+        "v": "1.0559316798336633",
+        "t": "number"
+      }
+    ],
+    [
+      "K147",
+      {
+        "v": "1.1404062142203573",
+        "t": "number"
+      }
+    ],
+    [
+      "L147",
+      {
+        "v": "1.2145326181446803",
+        "t": "number"
+      }
+    ],
+    [
+      "M147",
+      {
+        "v": "1.2752592490519143",
+        "t": "number"
+      }
+    ],
+    [
+      "N147",
+      {
+        "v": "1.195555545986167",
+        "t": "number"
+      }
+    ],
+    [
+      "B148",
+      {
+        "v": "Chg. Working Capital *(1-DR)",
+        "t": "text"
+      }
+    ],
+    [
+      "D148",
+      {
+        "v": "1.956441600000001",
+        "t": "number"
+      }
+    ],
+    [
+      "E148",
+      {
+        "v": "2.1304062719999988",
+        "t": "number"
+      }
+    ],
+    [
+      "F148",
+      {
+        "v": "2.2726422201599994",
+        "t": "number"
+      }
+    ],
+    [
+      "G148",
+      {
+        "v": "2.3708790129023978",
+        "t": "number"
+      }
+    ],
+    [
+      "H148",
+      {
+        "v": "2.4132161381327992",
+        "t": "number"
+      }
+    ],
+    [
+      "I148",
+      {
+        "v": "2.3890839767514707",
+        "t": "number"
+      }
+    ],
+    [
+      "J148",
+      {
+        "v": "2.29026277589493",
+        "t": "number"
+      }
+    ],
+    [
+      "K148",
+      {
+        "v": "2.1118633596673337",
+        "t": "number"
+      }
+    ],
+    [
+      "L148",
+      {
+        "v": "1.8531600981080805",
+        "t": "number"
+      }
+    ],
+    [
+      "M148",
+      {
+        "v": "1.5181657726808526",
+        "t": "number"
+      }
+    ],
+    [
+      "N148",
+      {
+        "v": "1.5940740613148954",
+        "t": "number"
+      }
+    ],
+    [
+      "B149",
+      {
+        "v": "FCFE",
+        "t": "text"
+      }
+    ],
+    [
+      "D149",
+      {
+        "v": "0.04864665599999918",
+        "t": "number"
+      }
+    ],
+    [
+      "E149",
+      {
+        "v": "0.21554698752000068",
+        "t": "number"
+      }
+    ],
+    [
+      "F149",
+      {
+        "v": "0.4369337945856002",
+        "t": "number"
+      }
+    ],
+    [
+      "G149",
+      {
+        "v": "0.7180376439075853",
+        "t": "number"
+      }
+    ],
+    [
+      "H149",
+      {
+        "v": "1.0618151007784324",
+        "t": "number"
+      }
+    ],
+    [
+      "I149",
+      {
+        "v": "1.4682006984399951",
+        "t": "number"
+      }
+    ],
+    [
+      "J149",
+      {
+        "v": "1.933463943439726",
+        "t": "number"
+      }
+    ],
+    [
+      "K149",
+      {
+        "v": "2.4497614972140935",
+        "t": "number"
+      }
+    ],
+    [
+      "L149",
+      {
+        "v": "3.0049703744706395",
+        "t": "number"
+      }
+    ],
+    [
+      "M149",
+      {
+        "v": "3.582871223526804",
+        "t": "number"
+      }
+    ],
+    [
+      "N149",
+      {
+        "v": "3.9054814502214876",
+        "t": "number"
+      }
+    ],
+    [
+      "B150",
+      {
+        "v": "Beta",
+        "t": "text"
+      }
+    ],
+    [
+      "D150",
+      {
+        "v": "1.08",
+        "t": "number"
+      }
+    ],
+    [
+      "E150",
+      {
+        "v": "1.06",
+        "t": "number"
+      }
+    ],
+    [
+      "F150",
+      {
+        "v": "1.04",
+        "t": "number"
+      }
+    ],
+    [
+      "G150",
+      {
+        "v": "1.02",
+        "t": "number"
+      }
+    ],
+    [
+      "H150",
+      {
+        "v": "1.0",
+        "t": "number"
+      }
+    ],
+    [
+      "I150",
+      {
+        "v": "0.98",
+        "t": "number"
+      }
+    ],
+    [
+      "J150",
+      {
+        "v": "0.96",
+        "t": "number"
+      }
+    ],
+    [
+      "K150",
+      {
+        "v": "0.94",
+        "t": "number"
+      }
+    ],
+    [
+      "L150",
+      {
+        "v": "0.9199999999999999",
+        "t": "number"
+      }
+    ],
+    [
+      "M150",
+      {
+        "v": "0.8999999999999999",
+        "t": "number"
+      }
+    ],
+    [
+      "N150",
+      {
+        "v": "0.8999999999999999",
+        "t": "number"
+      }
+    ],
+    [
+      "B151",
+      {
+        "v": "Cost of Equity ",
+        "t": "text"
+      }
+    ],
+    [
+      "D151",
+      {
+        "v": "0.12940000000000002",
+        "t": "number"
+      }
+    ],
+    [
+      "E151",
+      {
+        "v": "0.12830000000000003",
+        "t": "number"
+      }
+    ],
+    [
+      "F151",
+      {
+        "v": "0.1272",
+        "t": "number"
+      }
+    ],
+    [
+      "G151",
+      {
+        "v": "0.12610000000000002",
+        "t": "number"
+      }
+    ],
+    [
+      "H151",
+      {
+        "v": "0.125",
+        "t": "number"
+      }
+    ],
+    [
+      "I151",
+      {
+        "v": "0.12390000000000001",
+        "t": "number"
+      }
+    ],
+    [
+      "J151",
+      {
+        "v": "0.1228",
+        "t": "number"
+      }
+    ],
+    [
+      "K151",
+      {
+        "v": "0.1217",
+        "t": "number"
+      }
+    ],
+    [
+      "L151",
+      {
+        "v": "0.12060000000000001",
+        "t": "number"
+      }
+    ],
+    [
+      "M151",
+      {
+        "v": "0.1195",
+        "t": "number"
+      }
+    ],
+    [
+      "N151",
+      {
+        "v": "0.1195",
+        "t": "number"
+      }
+    ],
+    [
+      "B152",
+      {
+        "v": "Present Value",
+        "t": "text"
+      }
+    ],
+    [
+      "D152",
+      {
+        "v": "0.0233266501092567",
+        "t": "number"
+      }
+    ],
+    [
+      "E152",
+      {
+        "v": "0.0916044881924865",
+        "t": "number"
+      }
+    ],
+    [
+      "F152",
+      {
+        "v": "0.16473635460779673",
+        "t": "number"
+      }
+    ],
+    [
+      "G152",
+      {
+        "v": "0.24040531757026332",
+        "t": "number"
+      }
+    ],
+    [
+      "H152",
+      {
+        "v": "0.31600447403889914",
+        "t": "number"
+      }
+    ],
+    [
+      "I152",
+      {
+        "v": "0.3887783651191592",
+        "t": "number"
+      }
+    ],
+    [
+      "J152",
+      {
+        "v": "0.45598476889504175",
+        "t": "number"
+      }
+    ],
+    [
+      "K152",
+      {
+        "v": "0.5150641746800685",
+        "t": "number"
+      }
+    ],
+    [
+      "L152",
+      {
+        "v": "0.5638026535601858",
+        "t": "number"
+      }
+    ],
+    [
+      "M152",
+      {
+        "v": "0.6004737432161156",
+        "t": "number"
+      }
+    ],
+    [
+      "B153",
+      {
+        "v": "End-of-Life Index",
+        "t": "text"
+      }
+    ],
+    [
+      "M153",
+      {
+        "v": "1.0",
+        "t": "number"
+      }
+    ],
+    [
+      "B154",
+      {
+        "v": " Stable Growth Phase",
+        "t": "text"
+      }
+    ],
+    [
+      "B155",
+      {
+        "v": "Growth Rate in Stable Phase =",
+        "t": "text"
+      }
+    ],
+    [
+      "E155",
+      {
+        "v": "0.05",
+        "t": "number"
+      }
+    ],
+    [
+      "B156",
+      {
+        "v": "FCFE in terminal year =",
+        "t": "text"
+      }
+    ],
+    [
+      "E156",
+      {
+        "v": "3.9054814502214876",
+        "t": "number"
+      }
+    ],
+    [
+      "B157",
+      {
+        "v": "Cost of Equity in Stable Phase =",
+        "t": "text"
+      }
+    ],
+    [
+      "E157",
+      {
+        "v": "0.11950000000000001",
+        "t": "number"
+      }
+    ],
+    [
+      "B158",
+      {
+        "v": "Price at the end of growth phase =",
+        "t": "text"
+      }
+    ],
+    [
+      "E158",
+      {
+        "v": "56.193977701028594",
+        "t": "number"
+      }
+    ],
+    [
+      "B160",
+      {
+        "v": "Present Value of FCFE in high growth phase =",
+        "t": "text"
+      }
+    ],
+    [
+      "F160",
+      {
+        "v": "-0.1700373758747565",
+        "t": "number"
+      }
+    ],
+    [
+      "B161",
+      {
+        "v": "Present Value of FCFE in transition phase =",
+        "t": "text"
+      }
+    ],
+    [
+      "F161",
+      {
+        "v": "3.3601809899892734",
+        "t": "number"
+      }
+    ],
+    [
+      "B162",
+      {
+        "v": "Present Value of Terminal Price =",
+        "t": "text"
+      }
+    ],
+    [
+      "F162",
+      {
+        "v": "9.417867969902808",
+        "t": "number"
+      }
+    ],
+    [
+      "B163",
+      {
+        "v": "Value of the stock =",
+        "t": "text"
+      }
+    ],
+    [
+      "F163",
+      {
+        "v": "12.608011584017325",
+        "t": "number"
+      }
+    ]
+  ]
+}

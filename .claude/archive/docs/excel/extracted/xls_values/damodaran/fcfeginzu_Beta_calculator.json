@@ -1,0 +1,113 @@
+{
+  "sheet": "Beta calculator",
+  "nrows": 15,
+  "ncols": 5,
+  "cells_count": 15,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "If you are a multi-business company, you can input the following",
+        "t": "text"
+      }
+    ],
+    [
+      "A2",
+      {
+        "v": "Business",
+        "t": "text"
+      }
+    ],
+    [
+      "B2",
+      {
+        "v": "Revenues",
+        "t": "text"
+      }
+    ],
+    [
+      "C2",
+      {
+        "v": "EV/Sales",
+        "t": "text"
+      }
+    ],
+    [
+      "D2",
+      {
+        "v": "Estimated Value",
+        "t": "text"
+      }
+    ],
+    [
+      "E2",
+      {
+        "v": "Unlevered Beta",
+        "t": "text"
+      }
+    ],
+    [
+      "A3",
+      {
+        "v": "Apparel",
+        "t": "text"
+      }
+    ],
+    [
+      "B3",
+      {
+        "v": "6179.0",
+        "t": "number"
+      }
+    ],
+    [
+      "C3",
+      {
+        "v": "1.594209821413011",
+        "t": "number"
+      }
+    ],
+    [
+      "D3",
+      {
+        "v": "9850.622486510994",
+        "t": "number"
+      }
+    ],
+    [
+      "E3",
+      {
+        "v": "0.794563498700363",
+        "t": "number"
+      }
+    ],
+    [
+      "A15",
+      {
+        "v": "Company",
+        "t": "text"
+      }
+    ],
+    [
+      "B15",
+      {
+        "v": "6179.0",
+        "t": "number"
+      }
+    ],
+    [
+      "D15",
+      {
+        "v": "9850.622486510994",
+        "t": "number"
+      }
+    ],
+    [
+      "E15",
+      {
+        "v": "0.794563498700363",
+        "t": "number"
+      }
+    ]
+  ]
+}

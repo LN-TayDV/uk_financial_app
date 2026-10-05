@@ -1,0 +1,218 @@
+{
+  "sheet": "Start here Ratings sheet",
+  "nrows": 52,
+  "ncols": 16,
+  "cells_count": 233,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "Inputs for synthetic rating estimation",
+        "t": "text"
+      }
+    ],
+    [
+      "O1",
+      {
+        "v": "Yes",
+        "t": "text"
+      }
+    ],
+    [
+      "P1",
+      {
+        "v": "1.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A2",
+      {
+        "v": "Please read the special cases worksheet (see below) before you use this spreadsheet.",
+        "t": "text"
+      }
+    ],
+    [
+      "O2",
+      {
+        "v": "No",
+        "t": "text"
+      }
+    ],
+    [
+      "P2",
+      {
+        "v": "2.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A3",
+      {
+        "v": "Before you use this spreadsheet, make sure that the iteration box (under calculation options in excel) is checked.",
+        "t": "text"
+      }
+    ],
+    [
+      "P3",
+      {
+        "v": "3.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A4",
+      {
+        "v": "Enter the type of firm =",
+        "t": "text"
+      }
+    ],
+    [
+      "C4",
+      {
+        "v": "2.0",
+        "t": "number"
+      }
+    ],
+    [
+      "D4",
+      {
+        "v": "(Enter 1 if large manufacturing firm, 2 if smaller or riskier firm, 3 if financial service firm)",
+        "t": "text"
+      }
+    ],
+    [
+      "I4",
+      {
+        "v": "Small: <$5 billion",
+        "t": "text"
+      }
+    ],
+    [
+      "A5",
+      {
+        "v": "Do you have any operating lease or rental commitments?",
+        "t": "text"
+      }
+    ],
+    [
+      "F5",
+      {
+        "v": "No",
+        "t": "text"
+      }
+    ],
+    [
+      "G5",
+      {
+        "v": "Yes or No",
+        "t": "text"
+      }
+    ],
+    [
+      "A6",
+      {
+        "v": "Enter current Earnings before interest and taxes (EBIT) =",
+        "t": "text"
+      }
+    ],
+    [
+      "F6",
+      {
+        "v": "50.0",
+        "t": "number"
+      }
+    ],
+    [
+      "G6",
+      {
+        "v": "(Add back only long term interest expense for financial firms)",
+        "t": "text"
+      }
+    ],
+    [
+      "A7",
+      {
+        "v": "Enter current interest expenses =",
+        "t": "text"
+      }
+    ],
+    [
+      "F7",
+      {
+        "v": "8.0",
+        "t": "number"
+      }
+    ],
+    [
+      "G7",
+      {
+        "v": "(Use only long term interest expense for financial firms)",
+        "t": "text"
+      }
+    ],
+    [
+      "A8",
+      {
+        "v": "Enter current long term government bond rate =",
+        "t": "text"
+      }
+    ],
+    [
+      "F8",
+      {
+        "v": "0.03",
+        "t": "number"
+      }
+    ],
+    [
+      "A9",
+      {
+        "v": "Output",
+        "t": "text"
+      }
+    ],
+    [
+      "A10",
+      {
+        "v": "Interest  coverage ratio =",
+        "t": "text"
+      }
+    ],
+    [
+      "D10",
+      {
+        "v": "6.25",
+        "t": "number"
+      }
+    ],
+    [
+      "A11",
+      {
+        "v": "Estimated Bond Rating =",
+        "t": "text"
+      }
+    ],
+    [
+      "D11",
+      {
+        "v": "A2/A",
+        "t": "text"
+      }
+    ],
+    [
+      "F11",
+      {
+        "v": "Note: If you get REF! All over the place, set the operating lease commitment question in cell F5",
+        "t": "text"
+      }
+    ],
+    [
+      "A12",
+      {
+        "v": "Estimated Default Spread =",
+        "t": "text"
+      }
+    ]
+  ]
+}

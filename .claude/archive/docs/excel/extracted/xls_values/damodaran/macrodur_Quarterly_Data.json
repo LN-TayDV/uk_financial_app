@@ -1,0 +1,218 @@
+{
+  "sheet": "Quarterly Data",
+  "nrows": 166,
+  "ncols": 21,
+  "cells_count": 3124,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "Date",
+        "t": "text"
+      }
+    ],
+    [
+      "B1",
+      {
+        "v": "T.Bond Rate",
+        "t": "text"
+      }
+    ],
+    [
+      "C1",
+      {
+        "v": "Change in rate",
+        "t": "text"
+      }
+    ],
+    [
+      "D1",
+      {
+        "v": "Real GDP (Chained 2012 $)",
+        "t": "text"
+      }
+    ],
+    [
+      "E1",
+      {
+        "v": "% Chg in GDP",
+        "t": "text"
+      }
+    ],
+    [
+      "F1",
+      {
+        "v": "CPI",
+        "t": "text"
+      }
+    ],
+    [
+      "G1",
+      {
+        "v": "Change in CPI",
+        "t": "text"
+      }
+    ],
+    [
+      "H1",
+      {
+        "v": "Yen-Dollar",
+        "t": "text"
+      }
+    ],
+    [
+      "I1",
+      {
+        "v": "Chg vs Yen",
+        "t": "text"
+      }
+    ],
+    [
+      "J1",
+      {
+        "v": "DM-Dollar",
+        "t": "text"
+      }
+    ],
+    [
+      "K1",
+      {
+        "v": "Chg vs DM",
+        "t": "text"
+      }
+    ],
+    [
+      "L1",
+      {
+        "v": "Dollar-Euro",
+        "t": "text"
+      }
+    ],
+    [
+      "M1",
+      {
+        "v": "Change vs Euro",
+        "t": "text"
+      }
+    ],
+    [
+      "N1",
+      {
+        "v": "Dollar-BP",
+        "t": "text"
+      }
+    ],
+    [
+      "O1",
+      {
+        "v": "Change vs BP",
+        "t": "text"
+      }
+    ],
+    [
+      "P1",
+      {
+        "v": "Trade-Weighted Dollar (Broad)",
+        "t": "text"
+      }
+    ],
+    [
+      "Q1",
+      {
+        "v": "Change in Weighted Dollar",
+        "t": "text"
+      }
+    ],
+    [
+      "R1",
+      {
+        "v": "Oil prices (Brent Crude)",
+        "t": "text"
+      }
+    ],
+    [
+      "S1",
+      {
+        "v": "Change in oil prices",
+        "t": "text"
+      }
+    ],
+    [
+      "T1",
+      {
+        "v": "Gold prices",
+        "t": "text"
+      }
+    ],
+    [
+      "U1",
+      {
+        "v": "Gold Prices (London 10.30 am fixing)",
+        "t": "text"
+      }
+    ],
+    [
+      "A2",
+      {
+        "v": "2025.12",
+        "t": "number"
+      }
+    ],
+    [
+      "B2",
+      {
+        "v": "0.0418",
+        "t": "number"
+      }
+    ],
+    [
+      "C2",
+      {
+        "v": "0.00019197542714532423",
+        "t": "number"
+      }
+    ],
+    [
+      "D2",
+      {
+        "v": "24111.83",
+        "t": "number"
+      }
+    ],
+    [
+      "E2",
+      {
+        "v": "0.003537544730196364",
+        "t": "number"
+      }
+    ],
+    [
+      "F2",
+      {
+        "v": "0.026533",
+        "t": "number"
+      }
+    ],
+    [
+      "G2",
+      {
+        "v": "-0.003597254058077042",
+        "t": "number"
+      }
+    ],
+    [
+      "H2",
+      {
+        "v": "156.8",
+        "t": "number"
+      }
+    ],
+    [
+      "I2",
+      {
+        "v": "0.059674258295600545",
+        "t": "number"
+      }
+    ]
+  ]
+}

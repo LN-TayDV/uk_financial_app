@@ -1,0 +1,218 @@
+{
+  "sheet": "Cross Holdings Valuation",
+  "nrows": 11,
+  "ncols": 7,
+  "cells_count": 47,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "Cross holding",
+        "t": "text"
+      }
+    ],
+    [
+      "B1",
+      {
+        "v": "% of holding",
+        "t": "text"
+      }
+    ],
+    [
+      "C1",
+      {
+        "v": "Total Market Cap",
+        "t": "text"
+      }
+    ],
+    [
+      "D1",
+      {
+        "v": "Value of holding",
+        "t": "text"
+      }
+    ],
+    [
+      "E1",
+      {
+        "v": "Book Value",
+        "t": "text"
+      }
+    ],
+    [
+      "F1",
+      {
+        "v": "P/Book (Sector)",
+        "t": "text"
+      }
+    ],
+    [
+      "G1",
+      {
+        "v": "Estimated Market value",
+        "t": "text"
+      }
+    ],
+    [
+      "A2",
+      {
+        "v": "Hyundai Merchant Marine",
+        "t": "text"
+      }
+    ],
+    [
+      "B2",
+      {
+        "v": "0.176",
+        "t": "number"
+      }
+    ],
+    [
+      "C2",
+      {
+        "v": "4806.0",
+        "t": "number"
+      }
+    ],
+    [
+      "D2",
+      {
+        "v": "845.856",
+        "t": "number"
+      }
+    ],
+    [
+      "A3",
+      {
+        "v": "Hyundai Motors",
+        "t": "text"
+      }
+    ],
+    [
+      "B3",
+      {
+        "v": "0.0346",
+        "t": "number"
+      }
+    ],
+    [
+      "C3",
+      {
+        "v": "17540.0",
+        "t": "number"
+      }
+    ],
+    [
+      "D3",
+      {
+        "v": "606.884",
+        "t": "number"
+      }
+    ],
+    [
+      "A4",
+      {
+        "v": "Hyundai Elevator",
+        "t": "text"
+      }
+    ],
+    [
+      "B4",
+      {
+        "v": "0.0216",
+        "t": "number"
+      }
+    ],
+    [
+      "C4",
+      {
+        "v": "688.0",
+        "t": "number"
+      }
+    ],
+    [
+      "D4",
+      {
+        "v": "14.860800000000001",
+        "t": "number"
+      }
+    ],
+    [
+      "A5",
+      {
+        "v": "Hyundai Corp",
+        "t": "text"
+      }
+    ],
+    [
+      "B5",
+      {
+        "v": "0.0036",
+        "t": "number"
+      }
+    ],
+    [
+      "C5",
+      {
+        "v": "602.0",
+        "t": "number"
+      }
+    ],
+    [
+      "D5",
+      {
+        "v": "2.1672",
+        "t": "number"
+      }
+    ],
+    [
+      "A6",
+      {
+        "v": "Others",
+        "t": "text"
+      }
+    ],
+    [
+      "B6",
+      {
+        "v": "?",
+        "t": "text"
+      }
+    ],
+    [
+      "C6",
+      {
+        "v": "?",
+        "t": "text"
+      }
+    ],
+    [
+      "D6",
+      {
+        "v": "84.2",
+        "t": "number"
+      }
+    ],
+    [
+      "A8",
+      {
+        "v": "Hyundai Oil Bank",
+        "t": "text"
+      }
+    ],
+    [
+      "B8",
+      {
+        "v": "0.1987",
+        "t": "number"
+      }
+    ],
+    [
+      "C8",
+      {
+        "v": "1825.7674886763969",
+        "t": "number"
+      }
+    ]
+  ]
+}

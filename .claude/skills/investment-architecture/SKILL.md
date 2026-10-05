@@ -99,14 +99,50 @@ SOURCE TRACEABILITY
 - Agent khác phải biết MV_Debt cần PV(Interest, Maturity, Kd) và đang MISSING
 - Agent khác phải biết SyntheticRating có 2 lookup tables (15 bands mỗi)
 
-**WACC chain đang MISSING (G-01..G-06, G-13..G-17):** xem `fn-formula.md` §WACC CHAIN.
+**WACC chain (G-01..G-06, G-13..G-17):** xem `fn-formula.md` §WACC CHAIN.
+**Damodaran verified mechanism chain (CM-01..CM-16):** xem `.claude/DAMODARAN_REGISTRY.md` §8A.
 
-**Operating Lease OPEN ISSUE:** WACC calculation depends on Operating Lease treatment.
-Three options — BA decision required before WACC can be finalized:
+**Operating Lease (CM-11 — verified):** PV(OperatingLease) = `=B_n/(1+r)^n` per year (years 1–5) + annuity for residual.
+`capstru.xlsx` Operating leases C33: `=SUM(C27:C32)`. EBIT adjustment: `=D20+E7-C33/(5+D23)`.
+`fcffginzu.xlsx` Operating lease converter C30: `=SUM(C24:C29)`. Three treatment options — BA decision required before WACC finalized:
 - VAS (assumed): rent = expense, no debt adjustment
 - IFRS 16 (assumed): ROU + liability on balance sheet
 - Damodaran: analytical debt adjustment only (PV added to debt for WACC weights)
 See `fn-formula.md` §Operating Lease Three-Layer Reconciliation.
+
+**New verified mechanisms from Damodaran Excel (2026-10-05):**
+
+| CM-ID | Mechanism | Evidence | Status |
+|---|---|---|---|
+| CM-01 | Data Table Optimal CS (10 D/C scenarios) | `capstru.xlsx` Optimal CS — 2 parallel data tables | ✅ VERIFIED |
+| CM-02 | Iteration / Circular Reference | `capstru.xlsx` Inputs B5 note: *"check the iteration box"* | ✅ VERIFIED |
+| CM-03 | Synthetic Rating (3 firm-type variants) | `capstru.xlsx` Default Spreads A15:D29, A34:D48, A52:D66 | ✅ VERIFIED |
+| CM-04 | ICR = EBIT/Interest | `capstru.xlsx` Default Spreads D7: `=IF(F4>0,F3/F4,10000000)` | ✅ VERIFIED |
+| CM-05 | Operating Lease PV conversion | `capstru.xlsx` Operating leases C33 + `fcffginzu.xlsx` C30 | ✅ VERIFIED |
+| CM-06 | Hamada Beta Re-levering | `capstru.xlsx` Optimal CS B50: `=β_U×(1+D/E×(1−t))` | ✅ VERIFIED |
+| CM-07 | Two-stage WACC (high growth + stable) | `fcffginzu.xlsx` Cost of capital worksheet | ✅ VERIFIED |
+| CM-08 | Interest Deduction Constraint (163j) | `capstru.xlsx` Inputs B30-B32 + Optimal CS rows 67-68 | ✅ VERIFIED |
+| CM-09 | Weighted ERP (multinational) | `fcffginzu.xlsx` Cost of capital K5: `=IF(J5=0,0,I5*J5)` | ✅ VERIFIED |
+| CM-10 | Black-Scholes Merton (d1/d2/NORMSDIST) | `fcffginzu.xlsx` Option Value sheet (24 formulas) | ✅ VERIFIED |
+| CM-11 | Operating Lease PV → Debt | `capstru.xlsx` + `fcffsimpleginzu.xlsx` PV conversion | ✅ VERIFIED |
+| CM-12 | R&D Converter | `fcffginzu.xlsx` R&D converter sheet | ⚠️ PARTIAL |
+| CM-13 | Weighted ERP by country | `wacccalc.xls` Country ERP sheet (158 rows × 6 cols = 882 cells, 144 countries + 11 regional summaries) + `fcffginzu.xlsx` Cost of capital | ✅ VERIFIED |
+| CM-14 | Binomial Default Probability Lattice | `fcffsimpleginzu.xlsx` Failure Rate worksheet (110 formulas, 10-year cascade) | ✅ VERIFIED |
+| CM-15 | Two-stage WACC | `fcffginzu.xlsx` Cost of capital + `capstru.xlsx` Optimal CS | ✅ VERIFIED |
+| CM-16 | EPV + DCF Hybrid | `fcffsimpleginzu.xlsx` Valuation output | ⚠️ PARTIAL |
+| CM-17 | Multi-Business Beta Blend | `wacccalc.xls` Cost of Capital H38:L68: Revenue-weighted β_U across business segments | ✅ VERIFIED |
+| CM-18 | Operating Countries ERP | `wacccalc.xls` Cost of Capital H2:L22: Revenue-weighted ERP across operating countries | ✅ VERIFIED |
+| CM-19 | Operating Regions ERP | `wacccalc.xls` Cost of Capital H24:L35: 9 regions with revenue weights | ✅ VERIFIED |
+| CM-20 | Synthetic Rating — Large Mfg | `wacccalc.xls` Synthetic Rating A18:D33: 15 ICR bands, spreads 0.004–0.12 | ✅ VERIFIED |
+| CM-21 | Synthetic Rating — Small/Risky | `wacccalc.xls` Synthetic Rating A38:D52: 15 ICR bands, spreads 0.004–0.12 | ✅ VERIFIED |
+| CM-22 | Operating Lease PV (wacccalc) | `wacccalc.xls` Operating Lease Converter: PV = `CF/(1+r)^n` per year + annuity for residual | ✅ VERIFIED |
+| CM-23 | Global Industry Averages | `wacccalc.xls` Global Industry Averages: 96 industries × 26 metrics (UnlevBeta, CostEquity, EV multiples, etc.) | ✅ VERIFIED |
+| CM-24 | Country Risk & Taxes | `wacccalc.xls` Country Risk & Taxes: 161 countries + 10 regional summaries | ✅ VERIFIED |
+| CM-25 | Macro Duration Regression | `macrodur.xls`: Annual (1984-2025) + Quarterly (166q×21v) + SIC Averages (393 codes × 8 metrics) | ✅ VERIFIED |
+
+**Reference Data Inventory (RD-01..RD-25):** xem `fn-formula.md` §REFERENCE DATA INVENTORY.
+
+**CountryERP count correction:** 144 countries (verified from `wacccalc.xls` Country ERP sheet, 158 rows including 11 regional summaries), NOT 228 or 192.
 
 ## 4. ROUTING — câu hỏi → nơi trả lời
 

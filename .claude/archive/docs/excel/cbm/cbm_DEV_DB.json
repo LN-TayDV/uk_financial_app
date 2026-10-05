@@ -1,0 +1,616 @@
+{
+  "sheet": "DEV_DB",
+  "state": "visible",
+  "sheet_type": "Worksheet",
+  "max_row": 395,
+  "max_column": 75,
+  "cells_count": 13409,
+  "formulas_count": 12966,
+  "constants_count": 443,
+  "merged_count": 10,
+  "tables": [],
+  "sample_formulas": [
+    [
+      "D3",
+      "=REV_DB!E20"
+    ],
+    [
+      "E3",
+      "=REV_DB!F20"
+    ],
+    [
+      "F3",
+      "=REV_DB!G20"
+    ],
+    [
+      "G3",
+      "=REV_DB!H20"
+    ],
+    [
+      "H3",
+      "=REV_DB!I20"
+    ],
+    [
+      "D4",
+      "=REV_DB!E24"
+    ],
+    [
+      "E4",
+      "=REV_DB!F24"
+    ],
+    [
+      "F4",
+      "=REV_DB!G24"
+    ],
+    [
+      "G4",
+      "=REV_DB!H24"
+    ],
+    [
+      "H4",
+      "=REV_DB!I24"
+    ],
+    [
+      "I4",
+      "=SUM(D4:H4)"
+    ],
+    [
+      "D5",
+      "=REV_DB!E17"
+    ],
+    [
+      "E5",
+      "=REV_DB!F17"
+    ],
+    [
+      "F5",
+      "=REV_DB!G17"
+    ],
+    [
+      "G5",
+      "=REV_DB!H17"
+    ],
+    [
+      "H5",
+      "=REV_DB!I17"
+    ],
+    [
+      "I5",
+      "=SUM(D5:H5)"
+    ],
+    [
+      "C7",
+      "=C149"
+    ],
+    [
+      "D7",
+      "=O149"
+    ],
+    [
+      "E7",
+      "=AA149"
+    ],
+    [
+      "F7",
+      "=AM149"
+    ],
+    [
+      "G7",
+      "=AY149"
+    ],
+    [
+      "H7",
+      "=BK149"
+    ],
+    [
+      "C8",
+      "=C152"
+    ],
+    [
+      "D8",
+      "=O152"
+    ],
+    [
+      "E8",
+      "=AA152"
+    ],
+    [
+      "F8",
+      "=AM152"
+    ],
+    [
+      "G8",
+      "=AY152"
+    ],
+    [
+      "H8",
+      "=BK152"
+    ],
+    [
+      "C9",
+      "=C155"
+    ],
+    [
+      "D9",
+      "=O155"
+    ],
+    [
+      "E9",
+      "=AA155"
+    ],
+    [
+      "F9",
+      "=AM155"
+    ],
+    [
+      "G9",
+      "=AY155"
+    ],
+    [
+      "H9",
+      "=BK155"
+    ],
+    [
+      "C10",
+      "=C158"
+    ],
+    [
+      "D10",
+      "=O158"
+    ],
+    [
+      "E10",
+      "=AA158"
+    ],
+    [
+      "F10",
+      "=AM158"
+    ],
+    [
+      "G10",
+      "=AY158"
+    ],
+    [
+      "H10",
+      "=BK158"
+    ],
+    [
+      "C11",
+      "=C161"
+    ],
+    [
+      "D11",
+      "=O161"
+    ],
+    [
+      "E11",
+      "=AA161"
+    ],
+    [
+      "F11",
+      "=AM161"
+    ],
+    [
+      "G11",
+      "=AY161"
+    ],
+    [
+      "H11",
+      "=BK161"
+    ],
+    [
+      "C12",
+      "=C164"
+    ],
+    [
+      "D12",
+      "=O164"
+    ],
+    [
+      "E12",
+      "=AA164"
+    ]
+  ],
+  "sample_constants": [
+    [
+      "C1",
+      "YR 0 "
+    ],
+    [
+      "D1",
+      "YR 1"
+    ],
+    [
+      "E1",
+      "YR 2"
+    ],
+    [
+      "F1",
+      "YR 3"
+    ],
+    [
+      "G1",
+      "YR 4"
+    ],
+    [
+      "H1",
+      "YR 5"
+    ],
+    [
+      "I1",
+      "CHKSUM"
+    ],
+    [
+      "B2",
+      "Sales and Revenue"
+    ],
+    [
+      "B3",
+      "Sale Units"
+    ],
+    [
+      "B4",
+      "Total Revenue"
+    ],
+    [
+      "B5",
+      "Net Revenue"
+    ],
+    [
+      "B6",
+      "Headcount "
+    ],
+    [
+      "B7",
+      "IT Director"
+    ],
+    [
+      "B8",
+      "Systems Administrator"
+    ],
+    [
+      "B9",
+      "Director of Systems Int"
+    ],
+    [
+      "B10",
+      "Web Developer"
+    ],
+    [
+      "B11",
+      "Database  Administrator"
+    ],
+    [
+      "B12",
+      "Database Analyst"
+    ],
+    [
+      "B13",
+      "Director Software Eng"
+    ],
+    [
+      "B14",
+      "SW Developer I"
+    ],
+    [
+      "B15",
+      "SW Developer II"
+    ],
+    [
+      "B16",
+      "Director Hardware Eng"
+    ],
+    [
+      "B17",
+      "Developer I"
+    ],
+    [
+      "B18",
+      "Developer II"
+    ],
+    [
+      "B19",
+      "Director of Test Eng"
+    ],
+    [
+      "B20",
+      "Test Engineer I"
+    ],
+    [
+      "B21",
+      "Test Engineer II"
+    ],
+    [
+      "B22",
+      "Technical Support Specialist"
+    ],
+    [
+      "B23",
+      "Total Headcount"
+    ],
+    [
+      "B24",
+      "Total Consulting Headcount"
+    ],
+    [
+      "B25",
+      "Compensation"
+    ],
+    [
+      "B26",
+      "Salaries & Wages"
+    ],
+    [
+      "B27",
+      "Commissions and Bonuses"
+    ],
+    [
+      "B28",
+      "Taxes"
+    ],
+    [
+      "B29",
+      "Medical Insurance"
+    ],
+    [
+      "B30",
+      "401 K"
+    ],
+    [
+      "B31",
+      "Consulting Costs"
+    ],
+    [
+      "B32",
+      "Total Employee Costs"
+    ],
+    [
+      "B33",
+      "Operating  Expense and Capital"
+    ],
+    [
+      "B34",
+      "Information Technology"
+    ],
+    [
+      "B35",
+      "Systems Integration"
+    ],
+    [
+      "B36",
+      "Software Development"
+    ],
+    [
+      "B37",
+      "Hardware and Manufacturing"
+    ],
+    [
+      "B38",
+      "Test Engineering"
+    ],
+    [
+      "B39",
+      "Trip Costs"
+    ],
+    [
+      "B40",
+      "Total Operating Budget"
+    ],
+    [
+      "B41",
+      "Product Development Total"
+    ],
+    [
+      "P41",
+      "YR 2"
+    ],
+    [
+      "AB41",
+      "YR 3"
+    ],
+    [
+      "AN41",
+      "YR 4"
+    ],
+    [
+      "AZ41",
+      "YR 5"
+    ],
+    [
+      "B42",
+      "Total Capital Expenditures"
+    ],
+    [
+      "E44",
+      "YR 1"
+    ],
+    [
+      "Q44",
+      "YR 2"
+    ],
+    [
+      "AC44",
+      "YR 3"
+    ],
+    [
+      "AO44",
+      "YR 4"
+    ],
+    [
+      "BA44",
+      "YR 5"
+    ],
+    [
+      "B45",
+      "Product Development OPS"
+    ],
+    [
+      "C45",
+      "YR 0"
+    ],
+    [
+      "D45",
+      "Jan"
+    ],
+    [
+      "E45",
+      "Feb"
+    ],
+    [
+      "F45",
+      "Mar"
+    ],
+    [
+      "G45",
+      "Apr"
+    ],
+    [
+      "H45",
+      "May"
+    ],
+    [
+      "I45",
+      "Jun"
+    ],
+    [
+      "J45",
+      "Jul"
+    ],
+    [
+      "K45",
+      "Aug"
+    ],
+    [
+      "L45",
+      "Sep"
+    ],
+    [
+      "M45",
+      "Oct"
+    ],
+    [
+      "N45",
+      "Nov"
+    ],
+    [
+      "O45",
+      "Dec"
+    ],
+    [
+      "P45",
+      "Jan"
+    ],
+    [
+      "Q45",
+      "Feb"
+    ],
+    [
+      "R45",
+      "Mar"
+    ],
+    [
+      "S45",
+      "Apr"
+    ],
+    [
+      "T45",
+      "May"
+    ],
+    [
+      "U45",
+      "Jun"
+    ],
+    [
+      "V45",
+      "Jul"
+    ],
+    [
+      "W45",
+      "Aug"
+    ],
+    [
+      "X45",
+      "Sep"
+    ],
+    [
+      "Y45",
+      "Oct"
+    ],
+    [
+      "Z45",
+      "Nov"
+    ],
+    [
+      "AA45",
+      "Dec"
+    ],
+    [
+      "AB45",
+      "Jan"
+    ],
+    [
+      "AC45",
+      "Feb"
+    ],
+    [
+      "AD45",
+      "Mar"
+    ],
+    [
+      "AE45",
+      "Apr"
+    ],
+    [
+      "AF45",
+      "May"
+    ],
+    [
+      "AG45",
+      "Jun"
+    ],
+    [
+      "AH45",
+      "Jul"
+    ],
+    [
+      "AI45",
+      "Aug"
+    ],
+    [
+      "AJ45",
+      "Sep"
+    ],
+    [
+      "AK45",
+      "Oct"
+    ],
+    [
+      "AL45",
+      "Nov"
+    ],
+    [
+      "AM45",
+      "Dec"
+    ],
+    [
+      "AN45",
+      "Jan"
+    ],
+    [
+      "AO45",
+      "Feb"
+    ],
+    [
+      "AP45",
+      "Mar"
+    ],
+    [
+      "AQ45",
+      "Apr"
+    ],
+    [
+      "AR45",
+      "May"
+    ]
+  ]
+}

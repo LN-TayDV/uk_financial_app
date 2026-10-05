@@ -1,0 +1,218 @@
+{
+  "sheet": "Operating Leases",
+  "nrows": 40,
+  "ncols": 6,
+  "cells_count": 75,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "Operating lease inputs",
+        "t": "text"
+      }
+    ],
+    [
+      "A2",
+      {
+        "v": "Operating lease expense in current year =",
+        "t": "text"
+      }
+    ],
+    [
+      "E2",
+      {
+        "v": "25.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A3",
+      {
+        "v": "Operating Lease Commitments (From footnote to financials)",
+        "t": "text"
+      }
+    ],
+    [
+      "A4",
+      {
+        "v": "Year",
+        "t": "text"
+      }
+    ],
+    [
+      "B4",
+      {
+        "v": "Commitment",
+        "t": "text"
+      }
+    ],
+    [
+      "C4",
+      {
+        "v": "! Year 1 is next year, ….",
+        "t": "text"
+      }
+    ],
+    [
+      "A5",
+      {
+        "v": "1.0",
+        "t": "number"
+      }
+    ],
+    [
+      "B5",
+      {
+        "v": "24.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A6",
+      {
+        "v": "2.0",
+        "t": "number"
+      }
+    ],
+    [
+      "B6",
+      {
+        "v": "22.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A7",
+      {
+        "v": "3.0",
+        "t": "number"
+      }
+    ],
+    [
+      "B7",
+      {
+        "v": "22.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A8",
+      {
+        "v": "4.0",
+        "t": "number"
+      }
+    ],
+    [
+      "B8",
+      {
+        "v": "21.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A9",
+      {
+        "v": "5.0",
+        "t": "number"
+      }
+    ],
+    [
+      "B9",
+      {
+        "v": "20.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A10",
+      {
+        "v": "6 and beyond",
+        "t": "text"
+      }
+    ],
+    [
+      "B10",
+      {
+        "v": "111.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A12",
+      {
+        "v": "Pre-tax Cost of Debt =",
+        "t": "text"
+      }
+    ],
+    [
+      "C12",
+      {
+        "v": "0.0378",
+        "t": "number"
+      }
+    ],
+    [
+      "D12",
+      {
+        "v": "! If you do not have a cost of debt, use the attached ratings estimator",
+        "t": "text"
+      }
+    ],
+    [
+      "A14",
+      {
+        "v": "From the current financial statements, enter the following",
+        "t": "text"
+      }
+    ],
+    [
+      "A15",
+      {
+        "v": "Reported Operating Income (EBIT) =",
+        "t": "text"
+      }
+    ],
+    [
+      "D15",
+      {
+        "v": "50.0",
+        "t": "number"
+      }
+    ],
+    [
+      "E15",
+      {
+        "v": "! This is the EBIT reported in the current income statement",
+        "t": "text"
+      }
+    ],
+    [
+      "A16",
+      {
+        "v": "Reported Debt =",
+        "t": "text"
+      }
+    ],
+    [
+      "D16",
+      {
+        "v": "92.97",
+        "t": "number"
+      }
+    ],
+    [
+      "E16",
+      {
+        "v": "! This is the interest-bearing debt reported on the balance sheet",
+        "t": "text"
+      }
+    ],
+    [
+      "A17",
+      {
+        "v": "Reported Interest Expenses =",
+        "t": "text"
+      }
+    ]
+  ]
+}

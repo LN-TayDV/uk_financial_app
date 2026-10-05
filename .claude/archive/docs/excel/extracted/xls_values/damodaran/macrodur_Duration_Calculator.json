@@ -1,0 +1,218 @@
+{
+  "sheet": "Duration Calculator",
+  "nrows": 58,
+  "ncols": 7,
+  "cells_count": 210,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "Important: I have assumed that your most recent calendar year is the last year for which I have data and that you are using annual data.",
+        "t": "text"
+      }
+    ],
+    [
+      "A2",
+      {
+        "v": "If you are using older data or are using quarterly data, please pull the percentage changes from the worksheets in this spreadsheet.",
+        "t": "text"
+      }
+    ],
+    [
+      "A3",
+      {
+        "v": "Output",
+        "t": "text"
+      }
+    ],
+    [
+      "C3",
+      {
+        "v": "Based on Firm Value",
+        "t": "text"
+      }
+    ],
+    [
+      "D3",
+      {
+        "v": "Based on Operating Income",
+        "t": "text"
+      }
+    ],
+    [
+      "A4",
+      {
+        "v": "Slope of regression vs Interest rate change",
+        "t": "text"
+      }
+    ],
+    [
+      "C4",
+      {
+        "v": "0.38594429020900123",
+        "t": "number"
+      }
+    ],
+    [
+      "D4",
+      {
+        "v": "-1.7818396366496092",
+        "t": "number"
+      }
+    ],
+    [
+      "A5",
+      {
+        "v": "Duration of the firm's assets =",
+        "t": "text"
+      }
+    ],
+    [
+      "D5",
+      {
+        "v": "1.7818396366496092",
+        "t": "number"
+      }
+    ],
+    [
+      "E5",
+      {
+        "v": "! To get more detailed regression results, open data analysis",
+        "t": "text"
+      }
+    ],
+    [
+      "A6",
+      {
+        "v": "Cyclicality of firm's assets =",
+        "t": "text"
+      }
+    ],
+    [
+      "C6",
+      {
+        "v": "-1.8111415661301957",
+        "t": "number"
+      }
+    ],
+    [
+      "D6",
+      {
+        "v": "0.20120564120566384",
+        "t": "number"
+      }
+    ],
+    [
+      "E6",
+      {
+        "v": "and run a regression of change in OI (firm value) against changes",
+        "t": "text"
+      }
+    ],
+    [
+      "A7",
+      {
+        "v": "Sensitivity to Inflation =",
+        "t": "text"
+      }
+    ],
+    [
+      "C7",
+      {
+        "v": "-0.559587986267713",
+        "t": "number"
+      }
+    ],
+    [
+      "D7",
+      {
+        "v": "0.3001147606242599",
+        "t": "number"
+      }
+    ],
+    [
+      "E7",
+      {
+        "v": "in macro economic variables.",
+        "t": "text"
+      }
+    ],
+    [
+      "A8",
+      {
+        "v": "Sensitivity to Dollar movements =",
+        "t": "text"
+      }
+    ],
+    [
+      "C8",
+      {
+        "v": "0.5361806001595312",
+        "t": "number"
+      }
+    ],
+    [
+      "D8",
+      {
+        "v": "-0.06140165268718035",
+        "t": "number"
+      }
+    ],
+    [
+      "A10",
+      {
+        "v": "Input the appropriate data for changes in firm value, GDP, inflation and the dollar below: (See worksheets)",
+        "t": "text"
+      }
+    ],
+    [
+      "A11",
+      {
+        "v": "Period",
+        "t": "text"
+      }
+    ],
+    [
+      "B11",
+      {
+        "v": "Change in OI",
+        "t": "text"
+      }
+    ],
+    [
+      "C11",
+      {
+        "v": "Change in Firm Value",
+        "t": "text"
+      }
+    ],
+    [
+      "D11",
+      {
+        "v": "Change in LT Bond Rate",
+        "t": "text"
+      }
+    ],
+    [
+      "E11",
+      {
+        "v": "Change in GDP",
+        "t": "text"
+      }
+    ],
+    [
+      "F11",
+      {
+        "v": "Change in Inflation",
+        "t": "text"
+      }
+    ],
+    [
+      "G11",
+      {
+        "v": "Change in Currency",
+        "t": "text"
+      }
+    ]
+  ]
+}

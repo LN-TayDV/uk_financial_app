@@ -1,0 +1,218 @@
+{
+  "sheet": "Operating lease converter",
+  "nrows": 34,
+  "ncols": 7,
+  "cells_count": 66,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "Operating Lease Converter",
+        "t": "text"
+      }
+    ],
+    [
+      "A2",
+      {
+        "v": "The yellow cells are input cells. Please enter them.",
+        "t": "text"
+      }
+    ],
+    [
+      "A3",
+      {
+        "v": "Inputs",
+        "t": "text"
+      }
+    ],
+    [
+      "A4",
+      {
+        "v": "Operating lease expense in current year =",
+        "t": "text"
+      }
+    ],
+    [
+      "E4",
+      {
+        "v": "180.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A5",
+      {
+        "v": "Operating Lease Commitments (From footnote to financials)",
+        "t": "text"
+      }
+    ],
+    [
+      "A6",
+      {
+        "v": "Year",
+        "t": "text"
+      }
+    ],
+    [
+      "B6",
+      {
+        "v": "Commitment",
+        "t": "text"
+      }
+    ],
+    [
+      "C6",
+      {
+        "v": "! Year 1 is next year, ….",
+        "t": "text"
+      }
+    ],
+    [
+      "A7",
+      {
+        "v": "1.0",
+        "t": "number"
+      }
+    ],
+    [
+      "B7",
+      {
+        "v": "156.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A8",
+      {
+        "v": "2.0",
+        "t": "number"
+      }
+    ],
+    [
+      "B8",
+      {
+        "v": "150.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A9",
+      {
+        "v": "3.0",
+        "t": "number"
+      }
+    ],
+    [
+      "B9",
+      {
+        "v": "145.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A10",
+      {
+        "v": "4.0",
+        "t": "number"
+      }
+    ],
+    [
+      "B10",
+      {
+        "v": "143.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A11",
+      {
+        "v": "5.0",
+        "t": "number"
+      }
+    ],
+    [
+      "B11",
+      {
+        "v": "140.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A12",
+      {
+        "v": "6 and beyond",
+        "t": "text"
+      }
+    ],
+    [
+      "B12",
+      {
+        "v": "600.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A14",
+      {
+        "v": "Output",
+        "t": "text"
+      }
+    ],
+    [
+      "A15",
+      {
+        "v": "Pre-tax Cost of Debt =",
+        "t": "text"
+      }
+    ],
+    [
+      "C15",
+      {
+        "v": "0.035",
+        "t": "number"
+      }
+    ],
+    [
+      "D15",
+      {
+        "v": "! If you do not have a cost of debt, use the synthetic rating estimator",
+        "t": "text"
+      }
+    ],
+    [
+      "A18",
+      {
+        "v": "Number of years embedded in yr 6 estimate =",
+        "t": "text"
+      }
+    ],
+    [
+      "D18",
+      {
+        "v": "4.0",
+        "t": "number"
+      }
+    ],
+    [
+      "E18",
+      {
+        "v": "! I use the average lease expense over the first five years",
+        "t": "text"
+      }
+    ],
+    [
+      "E19",
+      {
+        "v": "to estimate the number of years of expenses in yr 6",
+        "t": "text"
+      }
+    ],
+    [
+      "A20",
+      {
+        "v": "Converting Operating Leases into debt",
+        "t": "text"
+      }
+    ]
+  ]
+}

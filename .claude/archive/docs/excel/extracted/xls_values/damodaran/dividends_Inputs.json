@@ -1,0 +1,218 @@
+{
+  "sheet": "Inputs",
+  "nrows": 66,
+  "ncols": 6,
+  "cells_count": 187,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "Section 1: Inputs for estimating Dividends and FCFE",
+        "t": "text"
+      }
+    ],
+    [
+      "A2",
+      {
+        "v": "How many years of historical data do you have available?",
+        "t": "text"
+      }
+    ],
+    [
+      "E2",
+      {
+        "v": "5.0",
+        "t": "number"
+      }
+    ],
+    [
+      "F2",
+      {
+        "v": "(number of years)",
+        "t": "text"
+      }
+    ],
+    [
+      "A3",
+      {
+        "v": "Current debt to capital ratio =",
+        "t": "text"
+      }
+    ],
+    [
+      "E3",
+      {
+        "v": "0.11579296585803885",
+        "t": "number"
+      }
+    ],
+    [
+      "A4",
+      {
+        "v": "Do you want to want to change this ratio to a target debt ratio?",
+        "t": "text"
+      }
+    ],
+    [
+      "E4",
+      {
+        "v": "No",
+        "t": "text"
+      }
+    ],
+    [
+      "A5",
+      {
+        "v": "If yes, enter the target debt ratio to use =",
+        "t": "text"
+      }
+    ],
+    [
+      "E5",
+      {
+        "v": "0.4",
+        "t": "number"
+      }
+    ],
+    [
+      "E6",
+      {
+        "v": "Use less years, if you do not have the data.",
+        "t": "text"
+      }
+    ],
+    [
+      "A7",
+      {
+        "v": "Enter the following data for the years for which you have data (starting with the most recent year of data and working backwards).",
+        "t": "text"
+      }
+    ],
+    [
+      "A8",
+      {
+        "v": "Year",
+        "t": "text"
+      }
+    ],
+    [
+      "B8",
+      {
+        "v": "Net Income",
+        "t": "text"
+      }
+    ],
+    [
+      "C8",
+      {
+        "v": "Depreciation & Amortization",
+        "t": "text"
+      }
+    ],
+    [
+      "D8",
+      {
+        "v": "Capital Spending & Cash Acquisitions",
+        "t": "text"
+      }
+    ],
+    [
+      "E8",
+      {
+        "v": "Chg in Non-Cash WC",
+        "t": "text"
+      }
+    ],
+    [
+      "F8",
+      {
+        "v": "Net Debt Issued",
+        "t": "text"
+      }
+    ],
+    [
+      "A9",
+      {
+        "v": "1.0",
+        "t": "number"
+      }
+    ],
+    [
+      "B9",
+      {
+        "v": "6136.0",
+        "t": "number"
+      }
+    ],
+    [
+      "C9",
+      {
+        "v": "2192.0",
+        "t": "number"
+      }
+    ],
+    [
+      "D9",
+      {
+        "v": "2796.0",
+        "t": "number"
+      }
+    ],
+    [
+      "E9",
+      {
+        "v": "-133.0",
+        "t": "number"
+      }
+    ],
+    [
+      "F9",
+      {
+        "v": "1881.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A10",
+      {
+        "v": "2.0",
+        "t": "number"
+      }
+    ],
+    [
+      "B10",
+      {
+        "v": "5682.0",
+        "t": "number"
+      }
+    ],
+    [
+      "C10",
+      {
+        "v": "1987.0",
+        "t": "number"
+      }
+    ],
+    [
+      "D10",
+      {
+        "v": "3784.0",
+        "t": "number"
+      }
+    ],
+    [
+      "E10",
+      {
+        "v": "940.0",
+        "t": "number"
+      }
+    ],
+    [
+      "F10",
+      {
+        "v": "4246.0",
+        "t": "number"
+      }
+    ]
+  ]
+}

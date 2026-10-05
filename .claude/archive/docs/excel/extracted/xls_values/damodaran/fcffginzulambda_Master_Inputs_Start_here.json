@@ -1,0 +1,218 @@
+{
+  "sheet": "Master Inputs Start here",
+  "nrows": 88,
+  "ncols": 9,
+  "cells_count": 165,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "An apology: I apologize for the number of inputs that are required on this sheet. Many of the inputs are required only if you choose the appropriate option, though.",
+        "t": "text"
+      }
+    ],
+    [
+      "A2",
+      {
+        "v": "If you have negative operating income, you will either have to normalize it to make it positive, or use the highgrowth.xls spreadsheet.",
+        "t": "text"
+      }
+    ],
+    [
+      "A3",
+      {
+        "v": "Master Input Sheet",
+        "t": "text"
+      }
+    ],
+    [
+      "A4",
+      {
+        "v": "Do you want to capitalize R&D expenses?",
+        "t": "text"
+      }
+    ],
+    [
+      "B4",
+      {
+        "v": "No",
+        "t": "text"
+      }
+    ],
+    [
+      "C4",
+      {
+        "v": "! Yes or No",
+        "t": "text"
+      }
+    ],
+    [
+      "D4",
+      {
+        "v": "Go to R&D Converter",
+        "t": "text"
+      }
+    ],
+    [
+      "A5",
+      {
+        "v": "Do you want to convert operating leases to debt?",
+        "t": "text"
+      }
+    ],
+    [
+      "B5",
+      {
+        "v": "No",
+        "t": "text"
+      }
+    ],
+    [
+      "C5",
+      {
+        "v": "! Yes or No",
+        "t": "text"
+      }
+    ],
+    [
+      "D5",
+      {
+        "v": "Go to Operating lease converter",
+        "t": "text"
+      }
+    ],
+    [
+      "A6",
+      {
+        "v": "Do you want to normalize operating income?",
+        "t": "text"
+      }
+    ],
+    [
+      "B6",
+      {
+        "v": "No",
+        "t": "text"
+      }
+    ],
+    [
+      "D6",
+      {
+        "v": "Go to Earnings Normalizer",
+        "t": "text"
+      }
+    ],
+    [
+      "A8",
+      {
+        "v": "Inputs",
+        "t": "text"
+      }
+    ],
+    [
+      "A9",
+      {
+        "v": "From Current Financials",
+        "t": "text"
+      }
+    ],
+    [
+      "A10",
+      {
+        "v": "Current EBIT =",
+        "t": "text"
+      }
+    ],
+    [
+      "B10",
+      {
+        "v": "1751.0",
+        "t": "number"
+      }
+    ],
+    [
+      "C10",
+      {
+        "v": "! If negative, go back and choose to normalize earnings.",
+        "t": "text"
+      }
+    ],
+    [
+      "A11",
+      {
+        "v": "Current Interest Expense =",
+        "t": "text"
+      }
+    ],
+    [
+      "B11",
+      {
+        "v": "11.4",
+        "t": "number"
+      }
+    ],
+    [
+      "A12",
+      {
+        "v": "Current Capital Spending",
+        "t": "text"
+      }
+    ],
+    [
+      "B12",
+      {
+        "v": "911.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A13",
+      {
+        "v": "Current Depreciation & Amort'n =",
+        "t": "text"
+      }
+    ],
+    [
+      "B13",
+      {
+        "v": "392.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A14",
+      {
+        "v": "Tax rate (for computing after-tax operating income) =",
+        "t": "text"
+      }
+    ],
+    [
+      "B14",
+      {
+        "v": "0.275",
+        "t": "number"
+      }
+    ],
+    [
+      "A15",
+      {
+        "v": "Marginal tax rate =",
+        "t": "text"
+      }
+    ],
+    [
+      "B15",
+      {
+        "v": "0.275",
+        "t": "number"
+      }
+    ],
+    [
+      "C15",
+      {
+        "v": "Previous year-end",
+        "t": "text"
+      }
+    ]
+  ]
+}

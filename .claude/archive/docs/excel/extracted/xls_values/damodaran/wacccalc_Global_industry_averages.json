@@ -1,0 +1,218 @@
+{
+  "sheet": "Global industry averages",
+  "nrows": 97,
+  "ncols": 26,
+  "cells_count": 2522,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "Industry Name",
+        "t": "text"
+      }
+    ],
+    [
+      "B1",
+      {
+        "v": "Number of firms",
+        "t": "text"
+      }
+    ],
+    [
+      "C1",
+      {
+        "v": "Annual Average Revenue growth - Last 5 years",
+        "t": "text"
+      }
+    ],
+    [
+      "D1",
+      {
+        "v": "Pre-tax Operating Margin",
+        "t": "text"
+      }
+    ],
+    [
+      "E1",
+      {
+        "v": "After-tax ROC",
+        "t": "text"
+      }
+    ],
+    [
+      "F1",
+      {
+        "v": "Average effective tax rate",
+        "t": "text"
+      }
+    ],
+    [
+      "G1",
+      {
+        "v": "Unlevered Beta",
+        "t": "text"
+      }
+    ],
+    [
+      "H1",
+      {
+        "v": "Equity (Levered) Beta",
+        "t": "text"
+      }
+    ],
+    [
+      "I1",
+      {
+        "v": "Cost of equity",
+        "t": "text"
+      }
+    ],
+    [
+      "J1",
+      {
+        "v": "Std deviation in stock prices",
+        "t": "text"
+      }
+    ],
+    [
+      "K1",
+      {
+        "v": "Pre-tax cost of debt",
+        "t": "text"
+      }
+    ],
+    [
+      "L1",
+      {
+        "v": "Market Debt/Capital",
+        "t": "text"
+      }
+    ],
+    [
+      "M1",
+      {
+        "v": "Cost of capital",
+        "t": "text"
+      }
+    ],
+    [
+      "N1",
+      {
+        "v": "Sales/Capital",
+        "t": "text"
+      }
+    ],
+    [
+      "O1",
+      {
+        "v": "EV/Sales",
+        "t": "text"
+      }
+    ],
+    [
+      "P1",
+      {
+        "v": "EV/EBITDA",
+        "t": "text"
+      }
+    ],
+    [
+      "Q1",
+      {
+        "v": "EV/EBIT",
+        "t": "text"
+      }
+    ],
+    [
+      "R1",
+      {
+        "v": "Price/Book",
+        "t": "text"
+      }
+    ],
+    [
+      "S1",
+      {
+        "v": "Trailing PE",
+        "t": "text"
+      }
+    ],
+    [
+      "T1",
+      {
+        "v": "Non-cash WC as % of Revenues",
+        "t": "text"
+      }
+    ],
+    [
+      "U1",
+      {
+        "v": "Cap Ex as % of Revenues",
+        "t": "text"
+      }
+    ],
+    [
+      "V1",
+      {
+        "v": "Net Cap Ex as % of Revenues",
+        "t": "text"
+      }
+    ],
+    [
+      "W1",
+      {
+        "v": "Reinvestment Rate",
+        "t": "text"
+      }
+    ],
+    [
+      "X1",
+      {
+        "v": "ROE",
+        "t": "text"
+      }
+    ],
+    [
+      "Y1",
+      {
+        "v": "Dividend Payout Ratio",
+        "t": "text"
+      }
+    ],
+    [
+      "Z1",
+      {
+        "v": "Equity Reinvestment Rate",
+        "t": "text"
+      }
+    ],
+    [
+      "A2",
+      {
+        "v": "Advertising",
+        "t": "text"
+      }
+    ],
+    [
+      "B2",
+      {
+        "v": "253.0",
+        "t": "number"
+      }
+    ],
+    [
+      "C2",
+      {
+        "v": "0.09715000000000001",
+        "t": "number"
+      }
+    ],
+    [
+      "D2",
+      {
+        "v": "0.08861782018654753",
+        "t": "number"
+      }
+    ]
+  ]
+}

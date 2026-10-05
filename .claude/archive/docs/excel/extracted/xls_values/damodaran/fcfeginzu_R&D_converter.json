@@ -1,0 +1,484 @@
+{
+  "sheet": "R&D converter",
+  "nrows": 40,
+  "ncols": 7,
+  "cells_count": 68,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "R & D Converter",
+        "t": "text"
+      }
+    ],
+    [
+      "A2",
+      {
+        "v": "This spreadsheet converts R&D expenses from operating to capital expenses. It makes the appropriate adjustments to operating income, net",
+        "t": "text"
+      }
+    ],
+    [
+      "A3",
+      {
+        "v": "income, the book value of assets and the book value of equity.",
+        "t": "text"
+      }
+    ],
+    [
+      "A5",
+      {
+        "v": "Inputs",
+        "t": "text"
+      }
+    ],
+    [
+      "A6",
+      {
+        "v": "Over how many years do you want to amortize R&D expenses",
+        "t": "text"
+      }
+    ],
+    [
+      "F6",
+      {
+        "v": "5.0",
+        "t": "number"
+      }
+    ],
+    [
+      "G6",
+      {
+        "v": "! If in doubt, use the lookup table below",
+        "t": "text"
+      }
+    ],
+    [
+      "A7",
+      {
+        "v": "Enter the current year's R&D expense =",
+        "t": "text"
+      }
+    ],
+    [
+      "F7",
+      {
+        "v": "9000.0",
+        "t": "number"
+      }
+    ],
+    [
+      "G7",
+      {
+        "v": "The maximum allowed is ten years",
+        "t": "text"
+      }
+    ],
+    [
+      "A8",
+      {
+        "v": "Enter R& D expenses for past years: the number of years that you will need to enter will be determined by the amortization period",
+        "t": "text"
+      }
+    ],
+    [
+      "A9",
+      {
+        "v": "Do not input numbers in the first column (Year). It will get automatically updated  based on the input above.",
+        "t": "text"
+      }
+    ],
+    [
+      "A10",
+      {
+        "v": "Year",
+        "t": "text"
+      }
+    ],
+    [
+      "B10",
+      {
+        "v": "R& D Expenses",
+        "t": "text"
+      }
+    ],
+    [
+      "A11",
+      {
+        "v": "-1.0",
+        "t": "number"
+      }
+    ],
+    [
+      "B11",
+      {
+        "v": "8000.0",
+        "t": "number"
+      }
+    ],
+    [
+      "C11",
+      {
+        "v": "! Year -1 is the year prior to the current year",
+        "t": "text"
+      }
+    ],
+    [
+      "A12",
+      {
+        "v": "-2.0",
+        "t": "number"
+      }
+    ],
+    [
+      "B12",
+      {
+        "v": "7500.0",
+        "t": "number"
+      }
+    ],
+    [
+      "C12",
+      {
+        "v": "! Year -2 is the two years prior to the current year",
+        "t": "text"
+      }
+    ],
+    [
+      "A13",
+      {
+        "v": "-3.0",
+        "t": "number"
+      }
+    ],
+    [
+      "B13",
+      {
+        "v": "7000.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A14",
+      {
+        "v": "-4.0",
+        "t": "number"
+      }
+    ],
+    [
+      "B14",
+      {
+        "v": "6500.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A15",
+      {
+        "v": "-5.0",
+        "t": "number"
+      }
+    ],
+    [
+      "B15",
+      {
+        "v": "6000.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A22",
+      {
+        "v": "Output",
+        "t": "text"
+      }
+    ],
+    [
+      "A23",
+      {
+        "v": "Year",
+        "t": "text"
+      }
+    ],
+    [
+      "B23",
+      {
+        "v": "R&D Expense",
+        "t": "text"
+      }
+    ],
+    [
+      "C23",
+      {
+        "v": "Unamortized portion",
+        "t": "text"
+      }
+    ],
+    [
+      "E23",
+      {
+        "v": "Amortization this year",
+        "t": "text"
+      }
+    ],
+    [
+      "A24",
+      {
+        "v": "Current",
+        "t": "text"
+      }
+    ],
+    [
+      "B24",
+      {
+        "v": "9000.0",
+        "t": "number"
+      }
+    ],
+    [
+      "C24",
+      {
+        "v": "1.0",
+        "t": "number"
+      }
+    ],
+    [
+      "D24",
+      {
+        "v": "9000.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A25",
+      {
+        "v": "-1.0",
+        "t": "number"
+      }
+    ],
+    [
+      "B25",
+      {
+        "v": "8000.0",
+        "t": "number"
+      }
+    ],
+    [
+      "C25",
+      {
+        "v": "0.8",
+        "t": "number"
+      }
+    ],
+    [
+      "D25",
+      {
+        "v": "6400.0",
+        "t": "number"
+      }
+    ],
+    [
+      "E25",
+      {
+        "v": "1600.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A26",
+      {
+        "v": "-2.0",
+        "t": "number"
+      }
+    ],
+    [
+      "B26",
+      {
+        "v": "7500.0",
+        "t": "number"
+      }
+    ],
+    [
+      "C26",
+      {
+        "v": "0.6",
+        "t": "number"
+      }
+    ],
+    [
+      "D26",
+      {
+        "v": "4500.0",
+        "t": "number"
+      }
+    ],
+    [
+      "E26",
+      {
+        "v": "1500.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A27",
+      {
+        "v": "-3.0",
+        "t": "number"
+      }
+    ],
+    [
+      "B27",
+      {
+        "v": "7000.0",
+        "t": "number"
+      }
+    ],
+    [
+      "C27",
+      {
+        "v": "0.4",
+        "t": "number"
+      }
+    ],
+    [
+      "D27",
+      {
+        "v": "2800.0",
+        "t": "number"
+      }
+    ],
+    [
+      "E27",
+      {
+        "v": "1400.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A28",
+      {
+        "v": "-4.0",
+        "t": "number"
+      }
+    ],
+    [
+      "B28",
+      {
+        "v": "6500.0",
+        "t": "number"
+      }
+    ],
+    [
+      "C28",
+      {
+        "v": "0.2",
+        "t": "number"
+      }
+    ],
+    [
+      "D28",
+      {
+        "v": "1300.0",
+        "t": "number"
+      }
+    ],
+    [
+      "E28",
+      {
+        "v": "1300.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A29",
+      {
+        "v": "-5.0",
+        "t": "number"
+      }
+    ],
+    [
+      "B29",
+      {
+        "v": "6000.0",
+        "t": "number"
+      }
+    ],
+    [
+      "E29",
+      {
+        "v": "1200.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A35",
+      {
+        "v": "Value of Research Asset =",
+        "t": "text"
+      }
+    ],
+    [
+      "D35",
+      {
+        "v": "24000.0",
+        "t": "number"
+      }
+    ],
+    [
+      "E35",
+      {
+        "v": "7000.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A37",
+      {
+        "v": "Amortization of asset for current year =",
+        "t": "text"
+      }
+    ],
+    [
+      "D37",
+      {
+        "v": "7000.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A39",
+      {
+        "v": "Adjustment to Operating Income =",
+        "t": "text"
+      }
+    ],
+    [
+      "D39",
+      {
+        "v": "2000.0",
+        "t": "number"
+      }
+    ],
+    [
+      "E39",
+      {
+        "v": "! A positive number indicates an increase in operating income (add to reported EBIT)",
+        "t": "text"
+      }
+    ],
+    [
+      "A40",
+      {
+        "v": "Tax Effect of R&D Expensing",
+        "t": "text"
+      }
+    ],
+    [
+      "D40",
+      {
+        "v": "500.0",
+        "t": "number"
+      }
+    ]
+  ]
+}

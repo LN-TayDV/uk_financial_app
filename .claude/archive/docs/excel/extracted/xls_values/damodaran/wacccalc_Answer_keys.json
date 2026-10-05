@@ -1,0 +1,176 @@
+{
+  "sheet": "Answer keys",
+  "nrows": 6,
+  "ncols": 6,
+  "cells_count": 24,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "Yes/No",
+        "t": "text"
+      }
+    ],
+    [
+      "B1",
+      {
+        "v": "Book or Market Value",
+        "t": "text"
+      }
+    ],
+    [
+      "C1",
+      {
+        "v": "ERP choices",
+        "t": "text"
+      }
+    ],
+    [
+      "D1",
+      {
+        "v": "Cost of debt",
+        "t": "text"
+      }
+    ],
+    [
+      "E1",
+      {
+        "v": "Synthetic rating",
+        "t": "text"
+      }
+    ],
+    [
+      "F1",
+      {
+        "v": "Beta",
+        "t": "text"
+      }
+    ],
+    [
+      "A2",
+      {
+        "v": "Yes",
+        "t": "text"
+      }
+    ],
+    [
+      "B2",
+      {
+        "v": "B",
+        "t": "text"
+      }
+    ],
+    [
+      "C2",
+      {
+        "v": "Will input",
+        "t": "text"
+      }
+    ],
+    [
+      "D2",
+      {
+        "v": "Direct input",
+        "t": "text"
+      }
+    ],
+    [
+      "E2",
+      {
+        "v": "1.0",
+        "t": "number"
+      }
+    ],
+    [
+      "F2",
+      {
+        "v": "Direct input",
+        "t": "text"
+      }
+    ],
+    [
+      "A3",
+      {
+        "v": "No",
+        "t": "text"
+      }
+    ],
+    [
+      "B3",
+      {
+        "v": "V",
+        "t": "text"
+      }
+    ],
+    [
+      "C3",
+      {
+        "v": "Country of incorporation",
+        "t": "text"
+      }
+    ],
+    [
+      "D3",
+      {
+        "v": "Synthetic rating",
+        "t": "text"
+      }
+    ],
+    [
+      "E3",
+      {
+        "v": "2.0",
+        "t": "number"
+      }
+    ],
+    [
+      "F3",
+      {
+        "v": "Single Business(US)",
+        "t": "text"
+      }
+    ],
+    [
+      "C4",
+      {
+        "v": "Operating countries",
+        "t": "text"
+      }
+    ],
+    [
+      "D4",
+      {
+        "v": "Actual rating",
+        "t": "text"
+      }
+    ],
+    [
+      "F4",
+      {
+        "v": "Single Business(Global)",
+        "t": "text"
+      }
+    ],
+    [
+      "C5",
+      {
+        "v": "Operating regions",
+        "t": "text"
+      }
+    ],
+    [
+      "F5",
+      {
+        "v": "Multibusiness(US)",
+        "t": "text"
+      }
+    ],
+    [
+      "F6",
+      {
+        "v": "Multibusiness(Global)",
+        "t": "text"
+      }
+    ]
+  ]
+}

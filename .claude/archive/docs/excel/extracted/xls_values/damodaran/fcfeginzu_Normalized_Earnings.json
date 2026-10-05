@@ -1,0 +1,134 @@
+{
+  "sheet": "Normalized Earnings",
+  "nrows": 8,
+  "ncols": 7,
+  "cells_count": 18,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "Normalized Earnings Calculation",
+        "t": "text"
+      }
+    ],
+    [
+      "A2",
+      {
+        "v": "Choose the approach to normalized earnings",
+        "t": "text"
+      }
+    ],
+    [
+      "B2",
+      {
+        "v": "1.0",
+        "t": "number"
+      }
+    ],
+    [
+      "A3",
+      {
+        "v": "Approach 1: Average Net Income over last 5 years",
+        "t": "text"
+      }
+    ],
+    [
+      "B4",
+      {
+        "v": "-5.0",
+        "t": "number"
+      }
+    ],
+    [
+      "C4",
+      {
+        "v": "-4.0",
+        "t": "number"
+      }
+    ],
+    [
+      "D4",
+      {
+        "v": "-3.0",
+        "t": "number"
+      }
+    ],
+    [
+      "E4",
+      {
+        "v": "-2.0",
+        "t": "number"
+      }
+    ],
+    [
+      "F4",
+      {
+        "v": "Current",
+        "t": "text"
+      }
+    ],
+    [
+      "G4",
+      {
+        "v": "Average",
+        "t": "text"
+      }
+    ],
+    [
+      "A5",
+      {
+        "v": "Net Income",
+        "t": "text"
+      }
+    ],
+    [
+      "D5",
+      {
+        "v": "553.54",
+        "t": "number"
+      }
+    ],
+    [
+      "E5",
+      {
+        "v": "569.1",
+        "t": "number"
+      }
+    ],
+    [
+      "F5",
+      {
+        "v": "249.6",
+        "t": "number"
+      }
+    ],
+    [
+      "G5",
+      {
+        "v": "457.41333333333324",
+        "t": "number"
+      }
+    ],
+    [
+      "A7",
+      {
+        "v": "Approach 2: Normalized return on equity",
+        "t": "text"
+      }
+    ],
+    [
+      "A8",
+      {
+        "v": "Normalized ROE =",
+        "t": "text"
+      }
+    ],
+    [
+      "B8",
+      {
+        "v": "0.22",
+        "t": "number"
+      }
+    ]
+  ]
+}

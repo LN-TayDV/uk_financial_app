@@ -1,0 +1,204 @@
+{
+  "sheet": "Read me first",
+  "nrows": 22,
+  "ncols": 2,
+  "cells_count": 28,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "FCFF VALUATION MODEL",
+        "t": "text"
+      }
+    ],
+    [
+      "A2",
+      {
+        "v": "Before you start",
+        "t": "text"
+      }
+    ],
+    [
+      "B2",
+      {
+        "v": "The spreadsheet has circular reasoning. This is not a problem. Go into calculation options (in excel) and check",
+        "t": "text"
+      }
+    ],
+    [
+      "B3",
+      {
+        "v": "the iteration box.",
+        "t": "text"
+      }
+    ],
+    [
+      "A4",
+      {
+        "v": "What the model does",
+        "t": "text"
+      }
+    ],
+    [
+      "B4",
+      {
+        "v": "This model is designed to value firms with operating income that is either positive or can be normalized to be",
+        "t": "text"
+      }
+    ],
+    [
+      "B5",
+      {
+        "v": "positive. It allows for up to 15 years of high growth, and can be used either as a 2-stage or a 3-stage model.",
+        "t": "text"
+      }
+    ],
+    [
+      "A6",
+      {
+        "v": "Inputs",
+        "t": "text"
+      }
+    ],
+    [
+      "B6",
+      {
+        "v": "The inputs are in the following pages:",
+        "t": "text"
+      }
+    ],
+    [
+      "B7",
+      {
+        "v": "1. The bulk of the inputs are in the master inputs page. Here, you can input the numbers from the current",
+        "t": "text"
+      }
+    ],
+    [
+      "B8",
+      {
+        "v": "financial statements, and review and change the inputs for the valuation.",
+        "t": "text"
+      }
+    ],
+    [
+      "B9",
+      {
+        "v": "2. If you want to normalized operating income, use the earnings normalizer worksheet.",
+        "t": "text"
+      }
+    ],
+    [
+      "B10",
+      {
+        "v": "3. If you have R&D or operating leases, you will need to input the required numbers in those worksheets.",
+        "t": "text"
+      }
+    ],
+    [
+      "B11",
+      {
+        "v": "Important: Be consistent about the units you use. If you use millions, use millions for all of your inputs.",
+        "t": "text"
+      }
+    ],
+    [
+      "A12",
+      {
+        "v": "Options",
+        "t": "text"
+      }
+    ],
+    [
+      "B12",
+      {
+        "v": "The spreadsheet can be used to value a company, with fixed inputs for a high growth phase and different inputs",
+        "t": "text"
+      }
+    ],
+    [
+      "B13",
+      {
+        "v": "for a stable growth phase (2-stage model) or it can be adjusted to allow for a transition phase (3-stage model). ",
+        "t": "text"
+      }
+    ],
+    [
+      "B14",
+      {
+        "v": "To switch from one to the other, enter yes in the master input page to the question of whether you want the ",
+        "t": "text"
+      }
+    ],
+    [
+      "B15",
+      {
+        "v": "inputs adjusted during the second half of the high growth phase.",
+        "t": "text"
+      }
+    ],
+    [
+      "B16",
+      {
+        "v": "You can even make it a stable growth model, by setting the length of the high growth period to zero.",
+        "t": "text"
+      }
+    ],
+    [
+      "A17",
+      {
+        "v": "Other worksheets",
+        "t": "text"
+      }
+    ],
+    [
+      "B17",
+      {
+        "v": "There are two other worksheets that you might find useful at the end of this spreadsheet",
+        "t": "text"
+      }
+    ],
+    [
+      "B18",
+      {
+        "v": "1. Bottom-up beta estimator: will estimate your levered beta, given an unlevered beta (which you will have to ",
+        "t": "text"
+      }
+    ],
+    [
+      "B19",
+      {
+        "v": "input.",
+        "t": "text"
+      }
+    ],
+    [
+      "B20",
+      {
+        "v": "2. Industry averages: Here, you can look up industry averages for variables such as beta, return on capital, ",
+        "t": "text"
+      }
+    ],
+    [
+      "B21",
+      {
+        "v": "reinvestment rates and working capital.",
+        "t": "text"
+      }
+    ],
+    [
+      "A22",
+      {
+        "v": "Output",
+        "t": "text"
+      }
+    ],
+    [
+      "B22",
+      {
+        "v": "The output is contained in the valuation model worksheet.",
+        "t": "text"
+      }
+    ]
+  ]
+}

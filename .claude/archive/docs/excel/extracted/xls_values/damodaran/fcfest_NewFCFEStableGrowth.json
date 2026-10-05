@@ -1,0 +1,778 @@
+{
+  "sheet": "NewFCFEStableGrowth",
+  "nrows": 73,
+  "ncols": 8,
+  "cells_count": 110,
+  "sample": [
+    [
+      "B1",
+      {
+        "v": "FCFE STABLE GROWTH MODEL",
+        "t": "text"
+      }
+    ],
+    [
+      "B3",
+      {
+        "v": "This model is designed to value the equity in a stable firm on the basis of",
+        "t": "text"
+      }
+    ],
+    [
+      "B4",
+      {
+        "v": "free cashflows to equity, especially when they are",
+        "t": "text"
+      }
+    ],
+    [
+      "B5",
+      {
+        "v": "different from dividends paid.",
+        "t": "text"
+      }
+    ],
+    [
+      "B7",
+      {
+        "v": "Assumptions in the model:",
+        "t": "text"
+      }
+    ],
+    [
+      "B8",
+      {
+        "v": "1. The firm is in steady state and will grow at a stable rate forever.",
+        "t": "text"
+      }
+    ],
+    [
+      "B9",
+      {
+        "v": "2. The firm does not pay out what it can afford to in dividends, i.e., Dividends ≠ FCFE.",
+        "t": "text"
+      }
+    ],
+    [
+      "B11",
+      {
+        "v": "User defined inputs",
+        "t": "text"
+      }
+    ],
+    [
+      "B12",
+      {
+        "v": "The user has to define the following inputs to the model:",
+        "t": "text"
+      }
+    ],
+    [
+      "B13",
+      {
+        "v": "1. Current Earnings per share ",
+        "t": "text"
+      }
+    ],
+    [
+      "B14",
+      {
+        "v": "2. Capital Spending and Depreciation per share",
+        "t": "text"
+      }
+    ],
+    [
+      "B15",
+      {
+        "v": "3. Change in working capital per share",
+        "t": "text"
+      }
+    ],
+    [
+      "B16",
+      {
+        "v": "4. Desired debt level for financing working capital and capital spending needs.",
+        "t": "text"
+      }
+    ],
+    [
+      "B17",
+      {
+        "v": "5. Cost of Equity or Inputs to the CAPM (Beta, Riskfree rate, Risk Premium)",
+        "t": "text"
+      }
+    ],
+    [
+      "B18",
+      {
+        "v": "6. Expected Growth Rate in free cashflows to equity forever.",
+        "t": "text"
+      }
+    ],
+    [
+      "B20",
+      {
+        "v": "Please enter inputs to the model:",
+        "t": "text"
+      }
+    ],
+    [
+      "B21",
+      {
+        "v": "Current Earnings per share =",
+        "t": "text"
+      }
+    ],
+    [
+      "D21",
+      {
+        "v": "5.45",
+        "t": "number"
+      }
+    ],
+    [
+      "E21",
+      {
+        "v": "(in currency)",
+        "t": "text"
+      }
+    ],
+    [
+      "F21",
+      {
+        "v": "{You can input all the numbers for the aggregate company, if you so desire}",
+        "t": "text"
+      }
+    ],
+    [
+      "B23",
+      {
+        "v": "Capital Spending/share =",
+        "t": "text"
+      }
+    ],
+    [
+      "D23",
+      {
+        "v": "2.0",
+        "t": "number"
+      }
+    ],
+    [
+      "E23",
+      {
+        "v": "(in currency)",
+        "t": "text"
+      }
+    ],
+    [
+      "B24",
+      {
+        "v": "Depreciation / share =",
+        "t": "text"
+      }
+    ],
+    [
+      "D24",
+      {
+        "v": "1.7469204927211646",
+        "t": "number"
+      }
+    ],
+    [
+      "E24",
+      {
+        "v": "(in currency)",
+        "t": "text"
+      }
+    ],
+    [
+      "B25",
+      {
+        "v": "Chg. Working Capital/share =",
+        "t": "text"
+      }
+    ],
+    [
+      "D25",
+      {
+        "v": "0.6",
+        "t": "number"
+      }
+    ],
+    [
+      "E25",
+      {
+        "v": "(in currency)",
+        "t": "text"
+      }
+    ],
+    [
+      "B26",
+      {
+        "v": "Desired debt financing ratio =",
+        "t": "text"
+      }
+    ],
+    [
+      "D26",
+      {
+        "v": "0.2997",
+        "t": "number"
+      }
+    ],
+    [
+      "E26",
+      {
+        "v": "( in percent)",
+        "t": "text"
+      }
+    ],
+    [
+      "B27",
+      {
+        "v": "Do you want to offset capital expenditures by depreciation in the future?",
+        "t": "text"
+      }
+    ],
+    [
+      "G27",
+      {
+        "v": "No",
+        "t": "text"
+      }
+    ],
+    [
+      "H27",
+      {
+        "v": "(Yes or No)",
+        "t": "text"
+      }
+    ],
+    [
+      "B28",
+      {
+        "v": "The reinvestment rate based upon your inputs is computed to be",
+        "t": "text"
+      }
+    ],
+    [
+      "G28",
+      {
+        "v": "0.10961680347658136",
+        "t": "number"
+      }
+    ],
+    [
+      "B29",
+      {
+        "v": "Do you want to recompute this reinvestment rate based upon fundamentals?",
+        "t": "text"
+      }
+    ],
+    [
+      "G29",
+      {
+        "v": "Yes",
+        "t": "text"
+      }
+    ],
+    [
+      "B30",
+      {
+        "v": "If yes, enter the return on equity that you expect this firm to have in perpetuity",
+        "t": "text"
+      }
+    ],
+    [
+      "G30",
+      {
+        "v": "0.12",
+        "t": "number"
+      }
+    ],
+    [
+      "B31",
+      {
+        "v": "Desired debt financing ratio =",
+        "t": "text"
+      }
+    ],
+    [
+      "D31",
+      {
+        "v": "0.2997",
+        "t": "number"
+      }
+    ],
+    [
+      "E31",
+      {
+        "v": "( in percent)",
+        "t": "text"
+      }
+    ],
+    [
+      "B33",
+      {
+        "v": "Are you directly entering the cost of equity? (Yes or No)",
+        "t": "text"
+      }
+    ],
+    [
+      "F33",
+      {
+        "v": "No",
+        "t": "text"
+      }
+    ],
+    [
+      "B34",
+      {
+        "v": "If yes, enter cost of equity =",
+        "t": "text"
+      }
+    ],
+    [
+      "E34",
+      {
+        "v": "(in percent)",
+        "t": "text"
+      }
+    ],
+    [
+      "B35",
+      {
+        "v": "If no, enter the inputs for the CAPM",
+        "t": "text"
+      }
+    ],
+    [
+      "B36",
+      {
+        "v": "Beta of the stock =",
+        "t": "text"
+      }
+    ],
+    [
+      "D36",
+      {
+        "v": "1.1",
+        "t": "number"
+      }
+    ],
+    [
+      "B37",
+      {
+        "v": "Riskfree rate =",
+        "t": "text"
+      }
+    ],
+    [
+      "D37",
+      {
+        "v": "0.07",
+        "t": "number"
+      }
+    ],
+    [
+      "E37",
+      {
+        "v": "(in percent)",
+        "t": "text"
+      }
+    ],
+    [
+      "B38",
+      {
+        "v": "Risk Premium=",
+        "t": "text"
+      }
+    ],
+    [
+      "D38",
+      {
+        "v": "0.055",
+        "t": "number"
+      }
+    ],
+    [
+      "E38",
+      {
+        "v": "(in percent)",
+        "t": "text"
+      }
+    ],
+    [
+      "B40",
+      {
+        "v": "Expected Growth Rate =",
+        "t": "text"
+      }
+    ],
+    [
+      "D40",
+      {
+        "v": "0.06",
+        "t": "number"
+      }
+    ],
+    [
+      "E40",
+      {
+        "v": " (in percent)",
+        "t": "text"
+      }
+    ],
+    [
+      "F40",
+      {
+        "v": "The expected growth rate for a stable firm",
+        "t": "text"
+      }
+    ],
+    [
+      "F41",
+      {
+        "v": "cannot be significantly higher than the nominal",
+        "t": "text"
+      }
+    ],
+    [
+      "F42",
+      {
+        "v": "growth rate in the economy in which the firm",
+        "t": "text"
+      }
+    ],
+    [
+      "F43",
+      {
+        "v": "operates. It can be lower.",
+        "t": "text"
+      }
+    ],
+    [
+      "B45",
+      {
+        "v": "Warnings:",
+        "t": "text"
+      }
+    ],
+    [
+      "C46",
+      {
+        "v": " ",
+        "t": "text"
+      }
+    ],
+    [
+      "C47",
+      {
+        "v": " ",
+        "t": "text"
+      }
+    ],
+    [
+      "B49",
+      {
+        "v": "This is the output from the Gordon Growth Model",
+        "t": "text"
+      }
+    ],
+    [
+      "B50",
+      {
+        "v": "Firm Details: from inputs on prior page",
+        "t": "text"
+      }
+    ],
+    [
+      "B51",
+      {
+        "v": "Current Earnings per share =",
+        "t": "text"
+      }
+    ],
+    [
+      "F51",
+      {
+        "v": "5.45",
+        "t": "number"
+      }
+    ],
+    [
+      "B52",
+      {
+        "v": "  -(1- Desired debt fraction) *",
+        "t": "text"
+      }
+    ],
+    [
+      "E52",
+      {
+        "v": "0.7002999999999999",
+        "t": "number"
+      }
+    ],
+    [
+      "B53",
+      {
+        "v": " (Capital Spending - Depreciation)",
+        "t": "text"
+      }
+    ],
+    [
+      "E53",
+      {
+        "v": "3.2911894902184784",
+        "t": "number"
+      }
+    ],
+    [
+      "F53",
+      {
+        "v": "2.3048200000000003",
+        "t": "number"
+      }
+    ],
+    [
+      "B54",
+      {
+        "v": " -(1- Desired debt fraction) *",
+        "t": "text"
+      }
+    ],
+    [
+      "E54",
+      {
+        "v": "0.7002999999999999",
+        "t": "number"
+      }
+    ],
+    [
+      "B55",
+      {
+        "v": "∂ Working Capital",
+        "t": "text"
+      }
+    ],
+    [
+      "E55",
+      {
+        "v": "0.6",
+        "t": "number"
+      }
+    ],
+    [
+      "F55",
+      {
+        "v": "0.42017999999999994",
+        "t": "number"
+      }
+    ],
+    [
+      "B56",
+      {
+        "v": "Free Cashflow to Equity =",
+        "t": "text"
+      }
+    ],
+    [
+      "F56",
+      {
+        "v": "2.725",
+        "t": "number"
+      }
+    ],
+    [
+      "B58",
+      {
+        "v": "Cost of Equity =",
+        "t": "text"
+      }
+    ],
+    [
+      "D58",
+      {
+        "v": "0.1305",
+        "t": "number"
+      }
+    ],
+    [
+      "B59",
+      {
+        "v": "Expected Growth rate =",
+        "t": "text"
+      }
+    ],
+    [
+      "D59",
+      {
+        "v": "0.06",
+        "t": "number"
+      }
+    ],
+    [
+      "E59",
+      {
+        "v": " ",
+        "t": "text"
+      }
+    ],
+    [
+      "C61",
+      {
+        "v": "Gordon Growth Model Value =",
+        "t": "text"
+      }
+    ],
+    [
+      "F61",
+      {
+        "v": "40.97163120567375",
+        "t": "number"
+      }
+    ],
+    [
+      "B64",
+      {
+        "v": "Growth rate",
+        "t": "text"
+      }
+    ],
+    [
+      "C64",
+      {
+        "v": "Value",
+        "t": "text"
+      }
+    ],
+    [
+      "B65",
+      {
+        "v": "0.1",
+        "t": "number"
+      }
+    ],
+    [
+      "C65",
+      {
+        "v": "98.27868852459018",
+        "t": "number"
+      }
+    ],
+    [
+      "B66",
+      {
+        "v": "0.09",
+        "t": "number"
+      }
+    ],
+    [
+      "C66",
+      {
+        "v": "73.3395061728395",
+        "t": "number"
+      }
+    ],
+    [
+      "B67",
+      {
+        "v": "0.08",
+        "t": "number"
+      }
+    ],
+    [
+      "C67",
+      {
+        "v": "58.27722772277228",
+        "t": "number"
+      }
+    ],
+    [
+      "B68",
+      {
+        "v": "0.06999999999999999",
+        "t": "number"
+      }
+    ],
+    [
+      "C68",
+      {
+        "v": "48.19421487603305",
+        "t": "number"
+      }
+    ],
+    [
+      "B69",
+      {
+        "v": "0.06",
+        "t": "number"
+      }
+    ],
+    [
+      "C69",
+      {
+        "v": "40.97163120567375",
+        "t": "number"
+      }
+    ],
+    [
+      "B70",
+      {
+        "v": "0.049999999999999996",
+        "t": "number"
+      }
+    ],
+    [
+      "C70",
+      {
+        "v": "35.543478260869556",
+        "t": "number"
+      }
+    ],
+    [
+      "B71",
+      {
+        "v": "0.039999999999999994",
+        "t": "number"
+      }
+    ],
+    [
+      "C71",
+      {
+        "v": "31.31491712707182",
+        "t": "number"
+      }
+    ],
+    [
+      "B72",
+      {
+        "v": "0.03",
+        "t": "number"
+      }
+    ],
+    [
+      "C72",
+      {
+        "v": "27.927860696517413",
+        "t": "number"
+      }
+    ],
+    [
+      "B73",
+      {
+        "v": "0.019999999999999997",
+        "t": "number"
+      }
+    ],
+    [
+      "C73",
+      {
+        "v": "25.15384615384615",
+        "t": "number"
+      }
+    ]
+  ]
+}

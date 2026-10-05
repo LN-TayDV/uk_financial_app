@@ -1,0 +1,218 @@
+{
+  "sheet": "Value of Flexibility",
+  "nrows": 47,
+  "ncols": 7,
+  "cells_count": 75,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "VALUING FINANCIAL FLEXIBILITY",
+        "t": "text"
+      }
+    ],
+    [
+      "A3",
+      {
+        "v": "This program calculates the value of financial flexibility",
+        "t": "text"
+      }
+    ],
+    [
+      "A4",
+      {
+        "v": "on an annualized basis. It can be used to ",
+        "t": "text"
+      }
+    ],
+    [
+      "A5",
+      {
+        "v": "determine if firms should maintain excess debt capacity.",
+        "t": "text"
+      }
+    ],
+    [
+      "B7",
+      {
+        "v": "Assumptions",
+        "t": "text"
+      }
+    ],
+    [
+      "B8",
+      {
+        "v": "1. All the assumptions underlying the Black-Scholes model apply",
+        "t": "text"
+      }
+    ],
+    [
+      "B9",
+      {
+        "v": "2. The dividend yield over the lifetime of the option is known and a constant.",
+        "t": "text"
+      }
+    ],
+    [
+      "B11",
+      {
+        "v": "The user has to input the following variables",
+        "t": "text"
+      }
+    ],
+    [
+      "B12",
+      {
+        "v": "1. Expected annual reinvestment needs as percent of firm value",
+        "t": "text"
+      }
+    ],
+    [
+      "B13",
+      {
+        "v": "2. Variance in annual expected reinvestment needs ",
+        "t": "text"
+      }
+    ],
+    [
+      "B14",
+      {
+        "v": "3. Annual Reinvestment Needs that can be financed without financial flexibility (from internal funds or accessible external funds)",
+        "t": "text"
+      }
+    ],
+    [
+      "B15",
+      {
+        "v": "4. Riskless interest rate that corresponds to the life of the option",
+        "t": "text"
+      }
+    ],
+    [
+      "B16",
+      {
+        "v": "5. Current Cost of Capital",
+        "t": "text"
+      }
+    ],
+    [
+      "B17",
+      {
+        "v": "6. Excess Returns earned on Projects (ROC - Cost of Capital)",
+        "t": "text"
+      }
+    ],
+    [
+      "B18",
+      {
+        "v": "Inputs relating the underlying asset",
+        "t": "text"
+      }
+    ],
+    [
+      "B19",
+      {
+        "v": "Enter annual reinvestment needs as percent of firm value =",
+        "t": "text"
+      }
+    ],
+    [
+      "F19",
+      {
+        "v": "0.0913",
+        "t": "number"
+      }
+    ],
+    [
+      "G19",
+      {
+        "v": "(in currency)",
+        "t": "text"
+      }
+    ],
+    [
+      "B21",
+      {
+        "v": "Entet the annualized standard deviation in reinvestment needs =",
+        "t": "text"
+      }
+    ],
+    [
+      "F21",
+      {
+        "v": "0.6125",
+        "t": "number"
+      }
+    ],
+    [
+      "G21",
+      {
+        "v": "(in %)",
+        "t": "text"
+      }
+    ],
+    [
+      "B23",
+      {
+        "v": "Inputs relating to the option",
+        "t": "text"
+      }
+    ],
+    [
+      "B24",
+      {
+        "v": "Enter reinvestment needs that can be financed without flexibility =",
+        "t": "text"
+      }
+    ],
+    [
+      "F24",
+      {
+        "v": "0.05",
+        "t": "number"
+      }
+    ],
+    [
+      "G24",
+      {
+        "v": "(in currency)",
+        "t": "text"
+      }
+    ],
+    [
+      "B25",
+      {
+        "v": "Enter maximum reinvestment that can be financed with flexibility =",
+        "t": "text"
+      }
+    ],
+    [
+      "F25",
+      {
+        "v": "0.17",
+        "t": "number"
+      }
+    ],
+    [
+      "B26",
+      {
+        "v": "General Inputs",
+        "t": "text"
+      }
+    ],
+    [
+      "B27",
+      {
+        "v": "Enter the riskless rate that corresponds to the option lifetime =",
+        "t": "text"
+      }
+    ],
+    [
+      "F27",
+      {
+        "v": "0.06",
+        "t": "number"
+      }
+    ]
+  ]
+}

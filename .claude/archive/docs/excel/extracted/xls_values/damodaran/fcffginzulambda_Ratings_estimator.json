@@ -1,0 +1,218 @@
+{
+  "sheet": "Ratings estimator",
+  "nrows": 48,
+  "ncols": 10,
+  "cells_count": 235,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "Inputs for synthetic rating estimation",
+        "t": "text"
+      }
+    ],
+    [
+      "A2",
+      {
+        "v": "Enter the type of firm =",
+        "t": "text"
+      }
+    ],
+    [
+      "C2",
+      {
+        "v": "2.0",
+        "t": "number"
+      }
+    ],
+    [
+      "D2",
+      {
+        "v": "(Enter 1 if large manufacturing firm, 2 if smaller or riskier firm, 3 if financial service firm)",
+        "t": "text"
+      }
+    ],
+    [
+      "A3",
+      {
+        "v": "Enter current Earnings before interest and taxes (EBIT) =",
+        "t": "text"
+      }
+    ],
+    [
+      "F3",
+      {
+        "v": "1751.0",
+        "t": "number"
+      }
+    ],
+    [
+      "G3",
+      {
+        "v": "(Add back only long term interest expense for financial firms)",
+        "t": "text"
+      }
+    ],
+    [
+      "A4",
+      {
+        "v": "Enter current interest expenses =",
+        "t": "text"
+      }
+    ],
+    [
+      "F4",
+      {
+        "v": "11.4",
+        "t": "number"
+      }
+    ],
+    [
+      "G4",
+      {
+        "v": "(Use only long term interest expense for financial firms)",
+        "t": "text"
+      }
+    ],
+    [
+      "A5",
+      {
+        "v": "Enter current long term government bond rate =",
+        "t": "text"
+      }
+    ],
+    [
+      "F5",
+      {
+        "v": "0.05",
+        "t": "number"
+      }
+    ],
+    [
+      "A6",
+      {
+        "v": "Output",
+        "t": "text"
+      }
+    ],
+    [
+      "A7",
+      {
+        "v": "Interest  coverage ratio =",
+        "t": "text"
+      }
+    ],
+    [
+      "D7",
+      {
+        "v": "153.59649122807016",
+        "t": "number"
+      }
+    ],
+    [
+      "A8",
+      {
+        "v": "Estimated Bond Rating =",
+        "t": "text"
+      }
+    ],
+    [
+      "D8",
+      {
+        "v": "AAA",
+        "t": "text"
+      }
+    ],
+    [
+      "A9",
+      {
+        "v": "Estimated Default Spread =",
+        "t": "text"
+      }
+    ],
+    [
+      "D9",
+      {
+        "v": "0.004",
+        "t": "number"
+      }
+    ],
+    [
+      "A10",
+      {
+        "v": "Estimated Cost of Debt =",
+        "t": "text"
+      }
+    ],
+    [
+      "D10",
+      {
+        "v": "0.054000000000000006",
+        "t": "number"
+      }
+    ],
+    [
+      "A12",
+      {
+        "v": "For large manufacturing firms",
+        "t": "text"
+      }
+    ],
+    [
+      "F12",
+      {
+        "v": "For financial service firms",
+        "t": "text"
+      }
+    ],
+    [
+      "A13",
+      {
+        "v": "If interest coverage ratio is",
+        "t": "text"
+      }
+    ],
+    [
+      "F13",
+      {
+        "v": "If long term interest coverage ratio is",
+        "t": "text"
+      }
+    ],
+    [
+      "A14",
+      {
+        "v": ">",
+        "t": "text"
+      }
+    ],
+    [
+      "B14",
+      {
+        "v": "≤ to",
+        "t": "text"
+      }
+    ],
+    [
+      "C14",
+      {
+        "v": "Rating is",
+        "t": "text"
+      }
+    ],
+    [
+      "D14",
+      {
+        "v": "Spread is",
+        "t": "text"
+      }
+    ],
+    [
+      "F14",
+      {
+        "v": "greater than",
+        "t": "text"
+      }
+    ]
+  ]
+}

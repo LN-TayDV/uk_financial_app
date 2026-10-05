@@ -1,0 +1,218 @@
+{
+  "sheet": "ddm3st.xls",
+  "nrows": 121,
+  "ncols": 12,
+  "cells_count": 294,
+  "sample": [
+    [
+      "B1",
+      {
+        "v": "THREE-STAGE DIVIDEND DISCOUNT MODEL",
+        "t": "text"
+      }
+    ],
+    [
+      "B3",
+      {
+        "v": "This model is designed to value the equity in a firm with three stages of",
+        "t": "text"
+      }
+    ],
+    [
+      "B4",
+      {
+        "v": "growth - an initial period of high growth, a transition period of declining",
+        "t": "text"
+      }
+    ],
+    [
+      "B5",
+      {
+        "v": "growth and a final period of stable growth.",
+        "t": "text"
+      }
+    ],
+    [
+      "B8",
+      {
+        "v": "Assumptions",
+        "t": "text"
+      }
+    ],
+    [
+      "B9",
+      {
+        "v": "1. The firm is assumed to be in an extraordinary growth phase currently.",
+        "t": "text"
+      }
+    ],
+    [
+      "B10",
+      {
+        "v": "2. This extraordinary growth is expected to last for an initial period that has to be specified.",
+        "t": "text"
+      }
+    ],
+    [
+      "B11",
+      {
+        "v": "3. The growth rate declines linearly over the transition period to a stable growth rate.",
+        "t": "text"
+      }
+    ],
+    [
+      "B12",
+      {
+        "v": "4. The firm's dividend payout ratio changes consistently with the growth rate.",
+        "t": "text"
+      }
+    ],
+    [
+      "B14",
+      {
+        "v": "The user should enter the following inputs:",
+        "t": "text"
+      }
+    ],
+    [
+      "B15",
+      {
+        "v": "1. Length of each growth phase",
+        "t": "text"
+      }
+    ],
+    [
+      "B16",
+      {
+        "v": "2. Growth rate in each growth phase",
+        "t": "text"
+      }
+    ],
+    [
+      "B17",
+      {
+        "v": "3. Dividend payout ratios in each growth phase.",
+        "t": "text"
+      }
+    ],
+    [
+      "B18",
+      {
+        "v": "4. Costs of Equity in each growth phase",
+        "t": "text"
+      }
+    ],
+    [
+      "B21",
+      {
+        "v": "Inputs to the model",
+        "t": "text"
+      }
+    ],
+    [
+      "B22",
+      {
+        "v": "Current Earnings per share =",
+        "t": "text"
+      }
+    ],
+    [
+      "D22",
+      {
+        "v": "1.43",
+        "t": "number"
+      }
+    ],
+    [
+      "E22",
+      {
+        "v": "(in currency)",
+        "t": "text"
+      }
+    ],
+    [
+      "B23",
+      {
+        "v": "Current Dividends per share =",
+        "t": "text"
+      }
+    ],
+    [
+      "D23",
+      {
+        "v": "0.56",
+        "t": "number"
+      }
+    ],
+    [
+      "E23",
+      {
+        "v": "(in currency)",
+        "t": "text"
+      }
+    ],
+    [
+      "B25",
+      {
+        "v": "Do you want to enter cost of equity directly?",
+        "t": "text"
+      }
+    ],
+    [
+      "E25",
+      {
+        "v": "No",
+        "t": "text"
+      }
+    ],
+    [
+      "F25",
+      {
+        "v": "(Yes or No)",
+        "t": "text"
+      }
+    ],
+    [
+      "B26",
+      {
+        "v": "If yes, enter the cost of equity =",
+        "t": "text"
+      }
+    ],
+    [
+      "F26",
+      {
+        "v": "(in percent)",
+        "t": "text"
+      }
+    ],
+    [
+      "B27",
+      {
+        "v": "If no, enter the inputs to the cost of equity",
+        "t": "text"
+      }
+    ],
+    [
+      "B28",
+      {
+        "v": "Beta of the stock =",
+        "t": "text"
+      }
+    ],
+    [
+      "D28",
+      {
+        "v": "1.1",
+        "t": "number"
+      }
+    ],
+    [
+      "B29",
+      {
+        "v": "Riskfree rate=",
+        "t": "text"
+      }
+    ]
+  ]
+}

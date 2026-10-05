@@ -1,0 +1,218 @@
+{
+  "sheet": "Sheet1",
+  "nrows": 47,
+  "ncols": 6,
+  "cells_count": 87,
+  "sample": [
+    [
+      "B1",
+      {
+        "v": "Enterprise value multiples from a high-growth FCFF model",
+        "t": "text"
+      }
+    ],
+    [
+      "B2",
+      {
+        "v": "Enter the following inputs for the two-stage free cash flow to the firm",
+        "t": "text"
+      }
+    ],
+    [
+      "C3",
+      {
+        "v": "High Growth",
+        "t": "text"
+      }
+    ],
+    [
+      "D3",
+      {
+        "v": "Stable Growth",
+        "t": "text"
+      }
+    ],
+    [
+      "B4",
+      {
+        "v": "Number of years",
+        "t": "text"
+      }
+    ],
+    [
+      "C4",
+      {
+        "v": "10.0",
+        "t": "number"
+      }
+    ],
+    [
+      "B5",
+      {
+        "v": "Expected growth rate",
+        "t": "text"
+      }
+    ],
+    [
+      "C5",
+      {
+        "v": "0.096",
+        "t": "number"
+      }
+    ],
+    [
+      "D5",
+      {
+        "v": "0.035",
+        "t": "number"
+      }
+    ],
+    [
+      "B6",
+      {
+        "v": "Reinvestment rate",
+        "t": "text"
+      }
+    ],
+    [
+      "C6",
+      {
+        "v": "0.6",
+        "t": "number"
+      }
+    ],
+    [
+      "D6",
+      {
+        "v": "0.2917",
+        "t": "number"
+      }
+    ],
+    [
+      "B7",
+      {
+        "v": "Cost of capital",
+        "t": "text"
+      }
+    ],
+    [
+      "C7",
+      {
+        "v": "0.0803",
+        "t": "number"
+      }
+    ],
+    [
+      "D7",
+      {
+        "v": "0.0774",
+        "t": "number"
+      }
+    ],
+    [
+      "B8",
+      {
+        "v": "After-tax operating margin",
+        "t": "text"
+      }
+    ],
+    [
+      "C8",
+      {
+        "v": "0.1443",
+        "t": "number"
+      }
+    ],
+    [
+      "D8",
+      {
+        "v": "0.05",
+        "t": "number"
+      }
+    ],
+    [
+      "B9",
+      {
+        "v": "Tax rate ",
+        "t": "text"
+      }
+    ],
+    [
+      "C9",
+      {
+        "v": "0.4",
+        "t": "number"
+      }
+    ],
+    [
+      "D9",
+      {
+        "v": "0.4",
+        "t": "number"
+      }
+    ],
+    [
+      "B11",
+      {
+        "v": "Scaling inputs (used to compue multiples): Do not enter",
+        "t": "text"
+      }
+    ],
+    [
+      "B12",
+      {
+        "v": "Expected operating income after taxes next year",
+        "t": "text"
+      }
+    ],
+    [
+      "C12",
+      {
+        "v": "1.0",
+        "t": "number"
+      }
+    ],
+    [
+      "D12",
+      {
+        "v": "(in $ per share)",
+        "t": "text"
+      }
+    ],
+    [
+      "B13",
+      {
+        "v": "Book value of invested capital",
+        "t": "text"
+      }
+    ],
+    [
+      "C13",
+      {
+        "v": "6.25",
+        "t": "number"
+      }
+    ],
+    [
+      "B14",
+      {
+        "v": "Expected revnues next year",
+        "t": "text"
+      }
+    ],
+    [
+      "C14",
+      {
+        "v": "6.93000693000693",
+        "t": "number"
+      }
+    ],
+    [
+      "D15",
+      {
+        "v": "Equity Multiples from a DDM ",
+        "t": "text"
+      }
+    ]
+  ]
+}

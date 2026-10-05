@@ -1,0 +1,260 @@
+{
+  "sheet": "Read me first",
+  "nrows": 32,
+  "ncols": 2,
+  "cells_count": 36,
+  "sample": [
+    [
+      "A1",
+      {
+        "v": "FCFE Discount Model",
+        "t": "text"
+      }
+    ],
+    [
+      "A2",
+      {
+        "v": "Assumptions",
+        "t": "text"
+      }
+    ],
+    [
+      "B2",
+      {
+        "v": "1. The firm is expected to grow at a higher growth rate in the first period.",
+        "t": "text"
+      }
+    ],
+    [
+      "B3",
+      {
+        "v": "2. The growth rate will drop at the end of the first period to the stable growth rate.",
+        "t": "text"
+      }
+    ],
+    [
+      "B4",
+      {
+        "v": "3. The dividend payout ratio is consistent with the expected growth rate.",
+        "t": "text"
+      }
+    ],
+    [
+      "A5",
+      {
+        "v": "Inputs needed",
+        "t": "text"
+      }
+    ],
+    [
+      "B5",
+      {
+        "v": "1. Length of high growth period",
+        "t": "text"
+      }
+    ],
+    [
+      "B6",
+      {
+        "v": "2. Expected growth rate in earnings during the high growth period.",
+        "t": "text"
+      }
+    ],
+    [
+      "B7",
+      {
+        "v": "3. Dividend payout ratio during the high growth period.",
+        "t": "text"
+      }
+    ],
+    [
+      "B8",
+      {
+        "v": "4. Expected growth rate in earnings during the stable growth period.",
+        "t": "text"
+      }
+    ],
+    [
+      "B9",
+      {
+        "v": "5. Expected payout ratio during the stable growth period.",
+        "t": "text"
+      }
+    ],
+    [
+      "B10",
+      {
+        "v": "6. Current Earnings per share",
+        "t": "text"
+      }
+    ],
+    [
+      "B11",
+      {
+        "v": "7. Inputs for the Cost of Equity",
+        "t": "text"
+      }
+    ],
+    [
+      "A12",
+      {
+        "v": "How the model works",
+        "t": "text"
+      }
+    ],
+    [
+      "B12",
+      {
+        "v": "The expected dividends are estimated for the high growth period, using the payout",
+        "t": "text"
+      }
+    ],
+    [
+      "B13",
+      {
+        "v": "ratio for the high growth period and the expected growth rate in earnings per share.",
+        "t": "text"
+      }
+    ],
+    [
+      "B14",
+      {
+        "v": "The expected growth rate is estimated either using fundamentals:",
+        "t": "text"
+      }
+    ],
+    [
+      "B15",
+      {
+        "v": "Expected growth = Retention Ratio * Return on Equity",
+        "t": "text"
+      }
+    ],
+    [
+      "B16",
+      {
+        "v": "Alternatively, you can input the expected growth rate.",
+        "t": "text"
+      }
+    ],
+    [
+      "B17",
+      {
+        "v": "At the end of the high growth phase, the expected terminal price is estimated using",
+        "t": "text"
+      }
+    ],
+    [
+      "B18",
+      {
+        "v": "dividends per share one year after the high growth period, using the growth rate",
+        "t": "text"
+      }
+    ],
+    [
+      "B19",
+      {
+        "v": "in stable growth, the payout ratio in stable growth and the cost of equity in stable",
+        "t": "text"
+      }
+    ],
+    [
+      "B20",
+      {
+        "v": "growth. ",
+        "t": "text"
+      }
+    ],
+    [
+      "B21",
+      {
+        "v": "The dividends per share and the terminal price are discounted back to the present at",
+        "t": "text"
+      }
+    ],
+    [
+      "B22",
+      {
+        "v": "the cost of equity changes.",
+        "t": "text"
+      }
+    ],
+    [
+      "B23",
+      {
+        "v": "If your cost of equity in stable growth is different from your cost of equity in high",
+        "t": "text"
+      }
+    ],
+    [
+      "B24",
+      {
+        "v": "growth, the cost of equity in the second half of the stable growth period will be",
+        "t": "text"
+      }
+    ],
+    [
+      "B25",
+      {
+        "v": "adjusted gradually from the high growth cost of equity to a stable growth cost of ",
+        "t": "text"
+      }
+    ],
+    [
+      "B26",
+      {
+        "v": "equity.",
+        "t": "text"
+      }
+    ],
+    [
+      "A27",
+      {
+        "v": "Options Available",
+        "t": "text"
+      }
+    ],
+    [
+      "B27",
+      {
+        "v": "You can make this model into a three stage model by answering yes to the question",
+        "t": "text"
+      }
+    ],
+    [
+      "B28",
+      {
+        "v": "of whether you want me to adjust the inputs in the second half of the high growth",
+        "t": "text"
+      }
+    ],
+    [
+      "B29",
+      {
+        "v": "period. If you do, I will adjust the growth rate, the payout ratio and the cost of ",
+        "t": "text"
+      }
+    ],
+    [
+      "B30",
+      {
+        "v": "equity from high-growth levels to stable growth levels gradually.",
+        "t": "text"
+      }
+    ],
+    [
+      "B31",
+      {
+        "v": "You can also make this a stable growth model by setting the high",
+        "t": "text"
+      }
+    ],
+    [
+      "B32",
+      {
+        "v": "growth period to zero.",
+        "t": "text"
+      }
+    ]
+  ]
+}

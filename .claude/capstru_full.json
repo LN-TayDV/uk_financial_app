@@ -1,0 +1,12230 @@
+{
+ "Inputs": {
+  "A1": [
+   "VALUE",
+   "In December 2017, Congress passed a major tax reform that not only lowered the tax rate for US companies but alao imposed limits on interst tax deductions for tax purposes. Starting in 2018, interest will be deductible, for tax purposes, only if it is less than 30% of taxable income. However, Congre"
+  ],
+  "J1": [
+   "VALUE",
+   "Input Cell"
+  ],
+  "J2": [
+   "VALUE",
+   "Calculated/Output Cell"
+  ],
+  "A5": [
+   "VALUE",
+   "Important: This spreadsheet includes circular references, by design. Please go into calculation options and check the iteration box."
+  ],
+  "A6": [
+   "VALUE",
+   "Inputs"
+  ],
+  "A7": [
+   "VALUE",
+   "Please enter the name of the company you are analyzing:"
+  ],
+  "B7": [
+   "VALUE",
+   "Disney"
+  ],
+  "A8": [
+   "VALUE",
+   "Country of incorporatiion"
+  ],
+  "B8": [
+   "VALUE",
+   "United States"
+  ],
+  "A9": [
+   "VALUE",
+   "Please enter the date that you are doing this analysis"
+  ],
+  "B9": [
+   "VALUE",
+   "2023-02-26 00:00:00"
+  ],
+  "A10": [
+   "VALUE",
+   "Financial Information"
+  ],
+  "F10": [
+   "VALUE",
+   "Output Summary"
+  ],
+  "A11": [
+   "VALUE",
+   "Earnings before interest expenses, depreciation & amortization (EBITDA)"
+  ],
+  "B11": [
+   "FORMULA",
+   "=6567+5200"
+  ],
+  "G11": [
+   "VALUE",
+   "Current"
+  ],
+  "H11": [
+   "VALUE",
+   "Optimal"
+  ],
+  "A12": [
+   "VALUE",
+   "Depreciation and Amortization:"
+  ],
+  "B12": [
+   "VALUE",
+   "5200"
+  ],
+  "F12": [
+   "VALUE",
+   "Debt to Capital"
+  ],
+  "G12": [
+   "FORMULA",
+   "='Optimal CS Worksheet'!E12"
+  ],
+  "H12": [
+   "FORMULA",
+   "='Optimal CS Worksheet'!F12"
+  ],
+  "A13": [
+   "VALUE",
+   "Capital Spending:"
+  ],
+  "B13": [
+   "VALUE",
+   "5313"
+  ],
+  "F13": [
+   "VALUE",
+   "Debt to EBITDA"
+  ],
+  "G13": [
+   "FORMULA",
+   "=('Optimal CS Worksheet'!C5+'Optimal CS Worksheet'!C7)/'Optimal CS Worksheet'!I4"
+  ],
+  "H13": [
+   "FORMULA",
+   "='Optimal CS Worksheet'!F13/Inputs!B11"
+  ],
+  "A14": [
+   "VALUE",
+   "Interest expense on debt:"
+  ],
+  "B14": [
+   "VALUE",
+   "1653"
+  ],
+  "F14": [
+   "VALUE",
+   "Interest Coverage"
+  ],
+  "G14": [
+   "FORMULA",
+   "=('Optimal CS Worksheet'!I4-'Optimal CS Worksheet'!I5)/'Optimal CS Worksheet'!I8"
+  ],
+  "H14": [
+   "FORMULA",
+   "=HLOOKUP('Optimal CS Worksheet'!F12,'Optimal CS Worksheet'!B62:K63,2,FALSE)"
+  ],
+  "A15": [
+   "VALUE",
+   "Marginal tax rate to use for pre-tax cost of debt"
+  ],
+  "B15": [
+   "FORMULA",
+   "=VLOOKUP(B8,'Country ERP '!A5:F196,6,FALSE)"
+  ],
+  "C15": [
+   "VALUE",
+   "(See marginal tax rate worksheet)"
+  ],
+  "F15": [
+   "VALUE",
+   "Cost of capital"
+  ],
+  "G15": [
+   "FORMULA",
+   "='Optimal CS Worksheet'!E19"
+  ],
+  "H15": [
+   "FORMULA",
+   "='Optimal CS Worksheet'!F19"
+  ],
+  "A16": [
+   "VALUE",
+   "Current Bond Rating on debt (if available):"
+  ],
+  "B16": [
+   "VALUE",
+   "A3/A-"
+  ],
+  "F16": [
+   "VALUE",
+   "Enterprise value"
+  ],
+  "G16": [
+   "FORMULA",
+   "='Optimal CS Worksheet'!J14"
+  ],
+  "H16": [
+   "FORMULA",
+   "='Optimal CS Worksheet'!F21"
+  ],
+  "A17": [
+   "VALUE",
+   "Enter the current pre-tax cost of debt for your company"
+  ],
+  "B17": [
+   "VALUE",
+   "0.069"
+  ],
+  "F17": [
+   "VALUE",
+   "Value per share"
+  ],
+  "G17": [
+   "FORMULA",
+   "='Optimal CS Worksheet'!E22"
+  ],
+  "H17": [
+   "FORMULA",
+   "='Optimal CS Worksheet'!F22"
+  ],
+  "A18": [
+   "VALUE",
+   "Market Information & information on debt"
+  ],
+  "F18": [
+   "VALUE",
+   "For details, check \"Optimal Capital Structure\" worksheet"
+  ],
+  "A19": [
+   "VALUE",
+   "Number of shares outstanding:"
+  ],
+  "B19": [
+   "FORMULA",
+   "=183230/B20"
+  ],
+  "A20": [
+   "VALUE",
+   "Market price per share:"
+  ],
+  "B20": [
+   "VALUE",
+   "100.3"
+  ],
+  "A21": [
+   "VALUE",
+   "Beta of the stock:"
+  ],
+  "B21": [
+   "VALUE",
+   "1.02"
+  ],
+  "F21": [
+   "VALUE",
+   "Circular Reasoning/ IterationI: When you open this spreadsheet, you may be warned that there is circular reasoning. That is a feature, not a bug, since I need to use circular reasoning to get to the interest rate at each level of debt. To get the spreadsheet working properly, go to Calculation optio"
+  ],
+  "A22": [
+   "VALUE",
+   "Cash and marketable securities ="
+  ],
+  "B22": [
+   "VALUE",
+   "11615"
+  ],
+  "A23": [
+   "VALUE",
+   "Book value of debt:"
+  ],
+  "B23": [
+   "VALUE",
+   "51608"
+  ],
+  "A24": [
+   "VALUE",
+   "Can you estimate the market value of the interest bearing debt?"
+  ],
+  "B24": [
+   "VALUE",
+   "No"
+  ],
+  "A25": [
+   "VALUE",
+   "If so, enter the market value of \"interest bearing\" debt:"
+  ],
+  "A26": [
+   "VALUE",
+   "Do you want me to try and estimate market value of debt?"
+  ],
+  "B26": [
+   "VALUE",
+   "Yes"
+  ],
+  "A27": [
+   "VALUE",
+   "If yes, enter the weighted average maturity of outstanding debt?"
+  ],
+  "B27": [
+   "VALUE",
+   "4.2"
+  ],
+  "A28": [
+   "VALUE",
+   "Do you have any operating leases?"
+  ],
+  "B28": [
+   "VALUE",
+   "No"
+  ],
+  "A29": [
+   "VALUE",
+   "Interest deduction constraints"
+  ],
+  "A30": [
+   "VALUE",
+   "Are there any restrictions on interest deductions for tax purposes?"
+  ],
+  "B30": [
+   "VALUE",
+   "No"
+  ],
+  "A31": [
+   "VALUE",
+   "If yes, what earnings or operating measure is the restriction tied to?"
+  ],
+  "B31": [
+   "VALUE",
+   "EBITDA"
+  ],
+  "A32": [
+   "VALUE",
+   "Enter the maximum percentage of that measure that is deductible"
+  ],
+  "B32": [
+   "VALUE",
+   "0.3"
+  ],
+  "A33": [
+   "VALUE",
+   "Indirect bankruptcy costs & ratings constraints (if any)"
+  ],
+  "A34": [
+   "VALUE",
+   "Do you want to incorporate indirect bankruptcy costs into your optimal?"
+  ],
+  "B34": [
+   "VALUE",
+   "No"
+  ],
+  "A35": [
+   "VALUE",
+   "If yes, specify the magnitude of your indirect bankruptcy costs"
+  ],
+  "B35": [
+   "VALUE",
+   "Medium"
+  ],
+  "A36": [
+   "VALUE",
+   "General Market Data"
+  ],
+  "A37": [
+   "VALUE",
+   "Current riskfree rate in the currency of analysis ="
+  ],
+  "B37": [
+   "VALUE",
+   "0.039"
+  ],
+  "A38": [
+   "VALUE",
+   "Risk premium (for use in the CAPM)"
+  ],
+  "B38": [
+   "VALUE",
+   "0.0661"
+  ],
+  "A39": [
+   "VALUE",
+   "Country Default spread (for cost of debt)"
+  ],
+  "B39": [
+   "VALUE",
+   "0.0181"
+  ],
+  "C39": [
+   "VALUE",
+   "(I use the country of incorporation. If you want to override it, you can)"
+  ],
+  "A41": [
+   "VALUE",
+   "General Data"
+  ],
+  "A42": [
+   "VALUE",
+   "Which spread/ratio table would you like to use for your anlaysis?"
+  ],
+  "B42": [
+   "VALUE",
+   "1"
+  ],
+  "A43": [
+   "VALUE",
+   "Do you want to assume that existing debt is refinanced at the 'new' rate?"
+  ],
+  "B43": [
+   "VALUE",
+   "No"
+  ],
+  "C43": [
+   "VALUE",
+   "(Yes or No)"
+  ],
+  "A44": [
+   "VALUE",
+   "Do you want the firm's current rating & cost of debt to be adjusted to the synthetic rating?"
+  ],
+  "B44": [
+   "VALUE",
+   "No"
+  ],
+  "C44": [
+   "VALUE",
+   "(Yes or No)"
+  ]
+ },
+ "Optimal CS Worksheet": {
+  "A1": [
+   "FORMULA",
+   "=Inputs!B7"
+  ],
+  "A2": [
+   "FORMULA",
+   "=Inputs!B9"
+  ],
+  "K2": [
+   "VALUE",
+   "Drivers of the optimal debt ratio"
+  ],
+  "A3": [
+   "VALUE",
+   "Capital Structure"
+  ],
+  "D3": [
+   "VALUE",
+   "Financial Market"
+  ],
+  "G3": [
+   "VALUE",
+   "Income Statement"
+  ],
+  "K3": [
+   "VALUE",
+   "Marginal tax rate ="
+  ],
+  "M3": [
+   "FORMULA",
+   "=I6"
+  ],
+  "A4": [
+   "VALUE",
+   "Current MV of Equity ="
+  ],
+  "C4": [
+   "FORMULA",
+   "=Inputs!B19*Inputs!B20"
+  ],
+  "D4": [
+   "VALUE",
+   "Current Beta for Stock ="
+  ],
+  "F4": [
+   "FORMULA",
+   "=Inputs!B21"
+  ],
+  "G4": [
+   "VALUE",
+   "Current EBITDA ="
+  ],
+  "I4": [
+   "FORMULA",
+   "=IF(Inputs!B28=\"Yes\",'Operating leases'!F36+'Operating leases'!F38,Inputs!B11)"
+  ],
+  "K4": [
+   "VALUE",
+   "EBITDA/ Enterprise value ="
+  ],
+  "M4": [
+   "FORMULA",
+   "=I4/J14"
+  ],
+  "A5": [
+   "VALUE",
+   "Market Value of interest-bearing debt ="
+  ],
+  "C5": [
+   "FORMULA",
+   "=IF(Inputs!B24=\"Yes\",Inputs!B25,IF(Inputs!B26=\"Yes\",Inputs!B14*(1-(1+Inputs!B17)^(0-Inputs!B27))/Inputs!B17+Inputs!B23/(1+Inputs!B17)^Inputs!B27,Inputs!B23))"
+  ],
+  "D5": [
+   "VALUE",
+   "Current Bond Rating ="
+  ],
+  "F5": [
+   "FORMULA",
+   "=Inputs!B16"
+  ],
+  "G5": [
+   "VALUE",
+   "Current Depreciation ="
+  ],
+  "I5": [
+   "FORMULA",
+   "=IF(Inputs!B28=\"Yes\",'Operating leases'!F38,Inputs!B12)"
+  ],
+  "K5": [
+   "VALUE",
+   "EBIT/ Enterprise value ="
+  ],
+  "M5": [
+   "FORMULA",
+   "=(I4-I5)/J14"
+  ],
+  "A6": [
+   "VALUE",
+   "# of Shares Outstanding ="
+  ],
+  "C6": [
+   "FORMULA",
+   "=Inputs!B19"
+  ],
+  "D6": [
+   "VALUE",
+   "Summary of Inputs"
+  ],
+  "G6": [
+   "VALUE",
+   "Current Tax Rate ="
+  ],
+  "I6": [
+   "FORMULA",
+   "=Inputs!B15"
+  ],
+  "K6": [
+   "VALUE",
+   "Unlevered beta ="
+  ],
+  "M6": [
+   "FORMULA",
+   "=B50"
+  ],
+  "A7": [
+   "VALUE",
+   "Debt Value of Operating leases ="
+  ],
+  "C7": [
+   "FORMULA",
+   "=IF(Inputs!B28=\"Yes\",'Operating leases'!C33,0)"
+  ],
+  "D7": [
+   "VALUE",
+   "Riskfree Rate ="
+  ],
+  "F7": [
+   "FORMULA",
+   "=Inputs!B37"
+  ],
+  "G7": [
+   "VALUE",
+   "Current Capital Spending="
+  ],
+  "I7": [
+   "FORMULA",
+   "=Inputs!B13"
+  ],
+  "A8": [
+   "VALUE",
+   "Equity Risk Premium ="
+  ],
+  "C8": [
+   "FORMULA",
+   "=Inputs!B38"
+  ],
+  "D8": [
+   "VALUE",
+   "Pre-tax cost of debt ="
+  ],
+  "F8": [
+   "FORMULA",
+   "=Inputs!B17"
+  ],
+  "G8": [
+   "VALUE",
+   "Current Interest Expense ="
+  ],
+  "I8": [
+   "FORMULA",
+   "=IF(Inputs!B28=\"Yes\",'Operating leases'!F37,Inputs!B14)"
+  ],
+  "C10": [
+   "VALUE",
+   "RESULTS FROM ANALYSIS"
+  ],
+  "E11": [
+   "VALUE",
+   "Current"
+  ],
+  "F11": [
+   "VALUE",
+   "Optimal"
+  ],
+  "G11": [
+   "VALUE",
+   "Change"
+  ],
+  "C12": [
+   "VALUE",
+   "D/(D+E) Ratio ="
+  ],
+  "E12": [
+   "FORMULA",
+   "=(C5+C7)/(C5+C7+C4)"
+  ],
+  "F12": [
+   "FORMULA",
+   "=B77*B71+C77*C71+D77*D71+E77*E71+F77*F71+G77*G71+H77*H71+I77*I71+J77*J71+K77*K71"
+  ],
+  "G12": [
+   "FORMULA",
+   "=F12-E12"
+  ],
+  "C13": [
+   "VALUE",
+   "Total Debt ="
+  ],
+  "E13": [
+   "FORMULA",
+   "=C5+C7"
+  ],
+  "F13": [
+   "FORMULA",
+   "=HLOOKUP(F12,A47:K56,3,FALSE)"
+  ],
+  "G13": [
+   "FORMULA",
+   "=F13-E13"
+  ],
+  "I13": [
+   "VALUE",
+   "Implied Growth Rate Calculation"
+  ],
+  "C14": [
+   "VALUE",
+   "Beta for the  Stock ="
+  ],
+  "E14": [
+   "FORMULA",
+   "=F4"
+  ],
+  "F14": [
+   "FORMULA",
+   "=HLOOKUP(F12,A47:K56,4,FALSE)"
+  ],
+  "G14": [
+   "FORMULA",
+   "=F14-E14"
+  ],
+  "I14": [
+   "VALUE",
+   "Enterprise value ="
+  ],
+  "J14": [
+   "FORMULA",
+   "=C4+C5+C7-Inputs!B22"
+  ],
+  "C15": [
+   "VALUE",
+   "Cost of Equity    ="
+  ],
+  "E15": [
+   "FORMULA",
+   "=F7+F4*C8"
+  ],
+  "F15": [
+   "FORMULA",
+   "=HLOOKUP(F12,A47:K56,5,FALSE)"
+  ],
+  "G15": [
+   "FORMULA",
+   "=F15-E15"
+  ],
+  "I15": [
+   "VALUE",
+   "Current WACC ="
+  ],
+  "J15": [
+   "FORMULA",
+   "=E19"
+  ],
+  "C16": [
+   "VALUE",
+   "Rating on Debt"
+  ],
+  "E16": [
+   "FORMULA",
+   "=F5"
+  ],
+  "I16": [
+   "VALUE",
+   "Current FCFF ="
+  ],
+  "J16": [
+   "FORMULA",
+   "=(I4-I5)*(1-I6)+I5-I7"
+  ],
+  "K16": [
+   "VALUE",
+   "! I am ignoring working capital"
+  ],
+  "C17": [
+   "VALUE",
+   "After-tax cost of Debt ="
+  ],
+  "E17": [
+   "FORMULA",
+   "=IF(Inputs!B44=\"Yes\",K27*(1-I6),F8*(1-I6))"
+  ],
+  "F17": [
+   "FORMULA",
+   "=HLOOKUP(F12,B71:K78,5,FALSE)"
+  ],
+  "G17": [
+   "FORMULA",
+   "=F17-E17"
+  ],
+  "I17": [
+   "VALUE",
+   "Implied Growth Rate ="
+  ],
+  "J17": [
+   "FORMULA",
+   "=IF(J16>0,(J14*J15-J16)/(J14+J16),\"NA\")"
+  ],
+  "I18": [
+   "VALUE",
+   "If this number is >your riskfree rate, I use the riskfree rate as a perpetual growth rate."
+  ],
+  "C19": [
+   "VALUE",
+   "WACC"
+  ],
+  "E19": [
+   "FORMULA",
+   "=E15*(1-E12)+E17*E12"
+  ],
+  "F19": [
+   "FORMULA",
+   "=HLOOKUP(F12,B71:K78,6,FALSE)"
+  ],
+  "G19": [
+   "FORMULA",
+   "=F19-E19"
+  ],
+  "C20": [
+   "VALUE",
+   "Implied Growth Rate ="
+  ],
+  "E20": [
+   "FORMULA",
+   "=IF(J17=\"NA\",F7,IF(J17>F7,F7,J17))"
+  ],
+  "C21": [
+   "VALUE",
+   "Enterprise value "
+  ],
+  "E21": [
+   "FORMULA",
+   "=J14"
+  ],
+  "F21": [
+   "FORMULA",
+   "=HLOOKUP(F12,B71:K78,8,FALSE)"
+  ],
+  "G21": [
+   "FORMULA",
+   "=F21-E21"
+  ],
+  "C22": [
+   "VALUE",
+   "Value/share (Perpetual Growth) ="
+  ],
+  "E22": [
+   "FORMULA",
+   "=(E21+Inputs!B22-C5-C7)/C6"
+  ],
+  "F22": [
+   "FORMULA",
+   "=(F21-E21)/C6+E22"
+  ],
+  "G22": [
+   "FORMULA",
+   "=F22-E22"
+  ],
+  "A24": [
+   "VALUE",
+   "We use the following default spreads in our analysis. Change them in the input sheet if necessary:"
+  ],
+  "H24": [
+   "VALUE",
+   "Ratings comparison at current debt ratio"
+  ],
+  "C25": [
+   "VALUE",
+   "Rating"
+  ],
+  "D25": [
+   "VALUE",
+   "Coverage gt"
+  ],
+  "E25": [
+   "VALUE",
+   "and lt"
+  ],
+  "F25": [
+   "VALUE",
+   "Spread"
+  ],
+  "G25": [
+   "VALUE",
+   "Drop in EBITDA"
+  ],
+  "H25": [
+   "VALUE",
+   "Current Interest coverage ratio ="
+  ],
+  "K25": [
+   "FORMULA",
+   "=IF(I8>0,(F43-J42)/I8,10000000)"
+  ],
+  "C26": [
+   "VALUE",
+   "AAA"
+  ],
+  "D26": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!A29,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!A48,'Default Spreads and Ratios'!A66))"
+  ],
+  "E26": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!B29,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!B48,'Default Spreads and Ratios'!B66))"
+  ],
+  "F26": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!D29,'Default Spreads and Ratios'!D48)"
+  ],
+  "G26": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!E29,'Default Spreads and Ratios'!E48)"
+  ],
+  "H26": [
+   "VALUE",
+   "Rating based upon coverage ="
+  ],
+  "K26": [
+   "FORMULA",
+   "=VLOOKUP(K25,D83:G97,3)"
+  ],
+  "C27": [
+   "VALUE",
+   "AA"
+  ],
+  "D27": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!A28,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!A47,'Default Spreads and Ratios'!A65))"
+  ],
+  "E27": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!B28,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!B47,'Default Spreads and Ratios'!B65))"
+  ],
+  "F27": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!D28,'Default Spreads and Ratios'!D47)"
+  ],
+  "G27": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!E28,'Default Spreads and Ratios'!E47)"
+  ],
+  "H27": [
+   "VALUE",
+   "Interest rate based upon coverage ="
+  ],
+  "K27": [
+   "FORMULA",
+   "=VLOOKUP(K25,D83:G97,4)"
+  ],
+  "C28": [
+   "VALUE",
+   "A+"
+  ],
+  "D28": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!A27,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!A46,'Default Spreads and Ratios'!A64))"
+  ],
+  "E28": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!B27,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!B46,'Default Spreads and Ratios'!B64))"
+  ],
+  "F28": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!D27,'Default Spreads and Ratios'!D46)"
+  ],
+  "G28": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!E27,'Default Spreads and Ratios'!E46)"
+  ],
+  "H28": [
+   "VALUE",
+   "Current rating for company ="
+  ],
+  "K28": [
+   "FORMULA",
+   "=F5"
+  ],
+  "C29": [
+   "VALUE",
+   "A"
+  ],
+  "D29": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!A26,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!A45,'Default Spreads and Ratios'!A63))"
+  ],
+  "E29": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!B26,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!B45,'Default Spreads and Ratios'!B63))"
+  ],
+  "F29": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!D26,'Default Spreads and Ratios'!D45)"
+  ],
+  "G29": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!E26,'Default Spreads and Ratios'!E45)"
+  ],
+  "H29": [
+   "VALUE",
+   "Current interest rate on debt ="
+  ],
+  "K29": [
+   "FORMULA",
+   "=F8"
+  ],
+  "C30": [
+   "VALUE",
+   "A-"
+  ],
+  "D30": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!A25,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!A44,'Default Spreads and Ratios'!A62))"
+  ],
+  "E30": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!B25,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!B44,'Default Spreads and Ratios'!B62))"
+  ],
+  "F30": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!D25,'Default Spreads and Ratios'!D44)"
+  ],
+  "G30": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!E25,'Default Spreads and Ratios'!E44)"
+  ],
+  "H30": [
+   "VALUE",
+   "Drop in operating income based on current rating"
+  ],
+  "K30": [
+   "FORMULA",
+   "=VLOOKUP(K25,D83:H97,5)"
+  ],
+  "C31": [
+   "VALUE",
+   "BBB"
+  ],
+  "D31": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!A24,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!A43,'Default Spreads and Ratios'!A61))"
+  ],
+  "E31": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!B24,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!B43,'Default Spreads and Ratios'!B61))"
+  ],
+  "F31": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!D24,'Default Spreads and Ratios'!D43)"
+  ],
+  "G31": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!E24,'Default Spreads and Ratios'!E43)"
+  ],
+  "C32": [
+   "VALUE",
+   "BB+"
+  ],
+  "D32": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!A23,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!A42,'Default Spreads and Ratios'!A60))"
+  ],
+  "E32": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!B23,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!B42,'Default Spreads and Ratios'!B60))"
+  ],
+  "F32": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!D23,'Default Spreads and Ratios'!D42)"
+  ],
+  "G32": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!E23,'Default Spreads and Ratios'!E42)"
+  ],
+  "C33": [
+   "VALUE",
+   "BB"
+  ],
+  "D33": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!A22,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!A41,'Default Spreads and Ratios'!A59))"
+  ],
+  "E33": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!B22,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!B41,'Default Spreads and Ratios'!B59))"
+  ],
+  "F33": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!D22,'Default Spreads and Ratios'!D41)"
+  ],
+  "G33": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!E22,'Default Spreads and Ratios'!E41)"
+  ],
+  "C34": [
+   "VALUE",
+   "B+"
+  ],
+  "D34": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!A21,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!A40,'Default Spreads and Ratios'!A58))"
+  ],
+  "E34": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!B21,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!B40,'Default Spreads and Ratios'!B58))"
+  ],
+  "F34": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!D21,'Default Spreads and Ratios'!D40)"
+  ],
+  "G34": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!E21,'Default Spreads and Ratios'!E40)"
+  ],
+  "C35": [
+   "VALUE",
+   "B"
+  ],
+  "D35": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!A20,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!A39,'Default Spreads and Ratios'!A57))"
+  ],
+  "E35": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!B20,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!B39,'Default Spreads and Ratios'!B57))"
+  ],
+  "F35": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!D20,'Default Spreads and Ratios'!D39)"
+  ],
+  "G35": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!E20,'Default Spreads and Ratios'!E39)"
+  ],
+  "C36": [
+   "VALUE",
+   "B-"
+  ],
+  "D36": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!A19,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!A38,'Default Spreads and Ratios'!A56))"
+  ],
+  "E36": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!B19,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!B38,'Default Spreads and Ratios'!B56))"
+  ],
+  "F36": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!D19,'Default Spreads and Ratios'!D38)"
+  ],
+  "G36": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!E19,'Default Spreads and Ratios'!E38)"
+  ],
+  "C37": [
+   "VALUE",
+   "CCC"
+  ],
+  "D37": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!A18,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!A37,'Default Spreads and Ratios'!A55))"
+  ],
+  "E37": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!B18,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!B37,'Default Spreads and Ratios'!B55))"
+  ],
+  "F37": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!D18,'Default Spreads and Ratios'!D37)"
+  ],
+  "G37": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!E18,'Default Spreads and Ratios'!E37)"
+  ],
+  "C38": [
+   "VALUE",
+   "CC"
+  ],
+  "D38": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!A17,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!A36,'Default Spreads and Ratios'!A54))"
+  ],
+  "E38": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!B17,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!B36,'Default Spreads and Ratios'!B54))"
+  ],
+  "F38": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!D17,'Default Spreads and Ratios'!D36)"
+  ],
+  "G38": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!E17,'Default Spreads and Ratios'!E36)"
+  ],
+  "C39": [
+   "VALUE",
+   "C"
+  ],
+  "D39": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!A16,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!A35,'Default Spreads and Ratios'!A53))"
+  ],
+  "E39": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!B16,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!B35,'Default Spreads and Ratios'!B53))"
+  ],
+  "F39": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!D16,'Default Spreads and Ratios'!D35)"
+  ],
+  "G39": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!E16,'Default Spreads and Ratios'!E35)"
+  ],
+  "C40": [
+   "VALUE",
+   "D"
+  ],
+  "D40": [
+   "FORMULA",
+   "=D83"
+  ],
+  "E40": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!B15,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!B34,'Default Spreads and Ratios'!B52))"
+  ],
+  "F40": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!D15,'Default Spreads and Ratios'!D34)"
+  ],
+  "G40": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!E15,'Default Spreads and Ratios'!E34)"
+  ],
+  "A42": [
+   "VALUE",
+   "Current beta="
+  ],
+  "B42": [
+   "FORMULA",
+   "=F4"
+  ],
+  "D42": [
+   "VALUE",
+   "Current Equity="
+  ],
+  "F42": [
+   "FORMULA",
+   "=C4"
+  ],
+  "H42": [
+   "VALUE",
+   "Current Depreciation="
+  ],
+  "J42": [
+   "FORMULA",
+   "=I5"
+  ],
+  "A43": [
+   "VALUE",
+   "Current  Debt="
+  ],
+  "B43": [
+   "FORMULA",
+   "=C5+C7"
+  ],
+  "D43": [
+   "VALUE",
+   "Current EBITDA="
+  ],
+  "F43": [
+   "FORMULA",
+   "=I4"
+  ],
+  "H43": [
+   "VALUE",
+   "Current Interest rate (Company)="
+  ],
+  "J43": [
+   "FORMULA",
+   "=IF(Inputs!B44=\"Yes\",K27,F8)"
+  ],
+  "A44": [
+   "VALUE",
+   "Tax rate="
+  ],
+  "B44": [
+   "FORMULA",
+   "=I6"
+  ],
+  "D44": [
+   "VALUE",
+   "Current Rating="
+  ],
+  "F44": [
+   "FORMULA",
+   "=F5"
+  ],
+  "H44": [
+   "VALUE",
+   "Current T.Bond rate="
+  ],
+  "J44": [
+   "FORMULA",
+   "=F7"
+  ],
+  "A45": [
+   "VALUE",
+   "Enterprise value ="
+  ],
+  "B45": [
+   "FORMULA",
+   "=C4+C5+C7-Inputs!B22"
+  ],
+  "D45": [
+   "VALUE",
+   "Adjusted EBITDA ="
+  ],
+  "F45": [
+   "FORMULA",
+   "=IF(B43=0,F43,F43/(1+K30))"
+  ],
+  "F46": [
+   "VALUE",
+   "WORKSHEET FOR ESTIMATING RATINGS/INTEREST RATES"
+  ],
+  "A47": [
+   "VALUE",
+   "D/(D+E)"
+  ],
+  "B47": [
+   "VALUE",
+   "0"
+  ],
+  "C47": [
+   "VALUE",
+   "0.1"
+  ],
+  "D47": [
+   "VALUE",
+   "0.2"
+  ],
+  "E47": [
+   "VALUE",
+   "0.3"
+  ],
+  "F47": [
+   "VALUE",
+   "0.4"
+  ],
+  "G47": [
+   "VALUE",
+   "0.5"
+  ],
+  "H47": [
+   "VALUE",
+   "0.6"
+  ],
+  "I47": [
+   "VALUE",
+   "0.7"
+  ],
+  "J47": [
+   "VALUE",
+   "0.8"
+  ],
+  "K47": [
+   "VALUE",
+   "0.9"
+  ],
+  "A48": [
+   "VALUE",
+   "D/E"
+  ],
+  "B48": [
+   "FORMULA",
+   "=B47/(1-B47)"
+  ],
+  "C48": [
+   "FORMULA",
+   "=C47/(1-C47)"
+  ],
+  "D48": [
+   "FORMULA",
+   "=D47/(1-D47)"
+  ],
+  "E48": [
+   "FORMULA",
+   "=E47/(1-E47)"
+  ],
+  "F48": [
+   "FORMULA",
+   "=F47/(1-F47)"
+  ],
+  "G48": [
+   "FORMULA",
+   "=G47/(1-G47)"
+  ],
+  "H48": [
+   "FORMULA",
+   "=H47/(1-H47)"
+  ],
+  "I48": [
+   "FORMULA",
+   "=I47/(1-I47)"
+  ],
+  "J48": [
+   "FORMULA",
+   "=J47/(1-J47)"
+  ],
+  "K48": [
+   "FORMULA",
+   "=K47/(1-K47)"
+  ],
+  "A49": [
+   "VALUE",
+   "$ Debt"
+  ],
+  "B49": [
+   "VALUE",
+   "0"
+  ],
+  "C49": [
+   "FORMULA",
+   "=C47*(B43+F42)"
+  ],
+  "D49": [
+   "FORMULA",
+   "=D47*(B43+F42)"
+  ],
+  "E49": [
+   "FORMULA",
+   "=E47*(B43+F42)"
+  ],
+  "F49": [
+   "FORMULA",
+   "=F47*(B43+F42)"
+  ],
+  "G49": [
+   "FORMULA",
+   "=G47*(B43+F42)"
+  ],
+  "H49": [
+   "FORMULA",
+   "=H47*(B43+F42)"
+  ],
+  "I49": [
+   "FORMULA",
+   "=I47*(B43+F42)"
+  ],
+  "J49": [
+   "FORMULA",
+   "=J47*(B43+F42)"
+  ],
+  "K49": [
+   "FORMULA",
+   "=K47*(B43+F42)"
+  ],
+  "A50": [
+   "VALUE",
+   "Beta"
+  ],
+  "B50": [
+   "FORMULA",
+   "=B42/(1+(1-B44)*B43/F42)*(1+(1-B44)*B48)"
+  ],
+  "C50": [
+   "FORMULA",
+   "=$B50*(1+(1-C69)*C48)"
+  ],
+  "D50": [
+   "FORMULA",
+   "=$B50*(1+(1-D69)*D48)"
+  ],
+  "E50": [
+   "FORMULA",
+   "=$B50*(1+(1-E69)*E48)"
+  ],
+  "F50": [
+   "FORMULA",
+   "=$B50*(1+(1-F69)*F48)"
+  ],
+  "G50": [
+   "FORMULA",
+   "=$B50*(1+(1-G69)*G48)"
+  ],
+  "H50": [
+   "FORMULA",
+   "=$B50*(1+(1-H69)*H48)"
+  ],
+  "I50": [
+   "FORMULA",
+   "=$B50*(1+(1-I69)*I48)"
+  ],
+  "J50": [
+   "FORMULA",
+   "=$B50*(1+(1-J69)*J48)"
+  ],
+  "K50": [
+   "FORMULA",
+   "=$B50*(1+(1-K69)*K48)"
+  ],
+  "A51": [
+   "VALUE",
+   "Cost of Equity"
+  ],
+  "B51": [
+   "FORMULA",
+   "=$F$7+B50*$C$8"
+  ],
+  "C51": [
+   "FORMULA",
+   "=$F$7+C50*$C$8"
+  ],
+  "D51": [
+   "FORMULA",
+   "=$F$7+D50*$C$8"
+  ],
+  "E51": [
+   "FORMULA",
+   "=$F$7+E50*$C$8"
+  ],
+  "F51": [
+   "FORMULA",
+   "=$F$7+F50*$C$8"
+  ],
+  "G51": [
+   "FORMULA",
+   "=$F$7+G50*$C$8"
+  ],
+  "H51": [
+   "FORMULA",
+   "=$F$7+H50*$C$8"
+  ],
+  "I51": [
+   "FORMULA",
+   "=$F$7+I50*$C$8"
+  ],
+  "J51": [
+   "FORMULA",
+   "=$F$7+J50*$C$8"
+  ],
+  "K51": [
+   "FORMULA",
+   "=$F$7+K50*$C$8"
+  ],
+  "A52": [
+   "VALUE",
+   "% Drop in EBITDA"
+  ],
+  "B52": [
+   "VALUE",
+   "0"
+  ],
+  "C52": [
+   "FORMULA",
+   "=VLOOKUP(C63,$D$83:$H$97,5)"
+  ],
+  "D52": [
+   "FORMULA",
+   "=VLOOKUP(D63,$D$83:$H$97,5)"
+  ],
+  "E52": [
+   "FORMULA",
+   "=VLOOKUP(E63,$D$83:$H$97,5)"
+  ],
+  "F52": [
+   "FORMULA",
+   "=VLOOKUP(F63,$D$83:$H$97,5)"
+  ],
+  "G52": [
+   "FORMULA",
+   "=VLOOKUP(G63,$D$83:$H$97,5)"
+  ],
+  "H52": [
+   "FORMULA",
+   "=VLOOKUP(H63,$D$83:$H$97,5)"
+  ],
+  "I52": [
+   "FORMULA",
+   "=VLOOKUP(I63,$D$83:$H$97,5)"
+  ],
+  "J52": [
+   "FORMULA",
+   "=VLOOKUP(J63,$D$83:$H$97,5)"
+  ],
+  "K52": [
+   "FORMULA",
+   "=VLOOKUP(K63,$D$83:$H$97,5)"
+  ],
+  "A53": [
+   "VALUE",
+   "EBITDA"
+  ],
+  "B53": [
+   "FORMULA",
+   "=IF(Inputs!B34=\"No\",$F$45,$F$45*(1+B52))"
+  ],
+  "C53": [
+   "FORMULA",
+   "=IF(Inputs!$B$34=\"No\",$F$45,$F$45*(1+C52))"
+  ],
+  "D53": [
+   "FORMULA",
+   "=IF(Inputs!$B$34=\"No\",$F$45,$F$45*(1+D52))"
+  ],
+  "E53": [
+   "FORMULA",
+   "=IF(Inputs!$B$34=\"No\",$F$45,$F$45*(1+E52))"
+  ],
+  "F53": [
+   "FORMULA",
+   "=IF(Inputs!$B$34=\"No\",$F$45,$F$45*(1+F52))"
+  ],
+  "G53": [
+   "FORMULA",
+   "=IF(Inputs!$B$34=\"No\",$F$45,$F$45*(1+G52))"
+  ],
+  "H53": [
+   "FORMULA",
+   "=IF(Inputs!$B$34=\"No\",$F$45,$F$45*(1+H52))"
+  ],
+  "I53": [
+   "FORMULA",
+   "=IF(Inputs!$B$34=\"No\",$F$45,$F$45*(1+I52))"
+  ],
+  "J53": [
+   "FORMULA",
+   "=IF(Inputs!$B$34=\"No\",$F$45,$F$45*(1+J52))"
+  ],
+  "K53": [
+   "FORMULA",
+   "=IF(Inputs!$B$34=\"No\",$F$45,$F$45*(1+K52))"
+  ],
+  "A54": [
+   "VALUE",
+   "Depreciation"
+  ],
+  "B54": [
+   "FORMULA",
+   "=J42"
+  ],
+  "C54": [
+   "FORMULA",
+   "=B54"
+  ],
+  "D54": [
+   "FORMULA",
+   "=C54"
+  ],
+  "E54": [
+   "FORMULA",
+   "=D54"
+  ],
+  "F54": [
+   "FORMULA",
+   "=E54"
+  ],
+  "G54": [
+   "FORMULA",
+   "=F54"
+  ],
+  "H54": [
+   "FORMULA",
+   "=G54"
+  ],
+  "I54": [
+   "FORMULA",
+   "=H54"
+  ],
+  "J54": [
+   "FORMULA",
+   "=I54"
+  ],
+  "K54": [
+   "FORMULA",
+   "=J54"
+  ],
+  "A55": [
+   "VALUE",
+   "EBIT"
+  ],
+  "B55": [
+   "FORMULA",
+   "=B53-B54"
+  ],
+  "C55": [
+   "FORMULA",
+   "=C53-C54"
+  ],
+  "D55": [
+   "FORMULA",
+   "=D53-D54"
+  ],
+  "E55": [
+   "FORMULA",
+   "=E53-E54"
+  ],
+  "F55": [
+   "FORMULA",
+   "=F53-F54"
+  ],
+  "G55": [
+   "FORMULA",
+   "=G53-G54"
+  ],
+  "H55": [
+   "FORMULA",
+   "=H53-H54"
+  ],
+  "I55": [
+   "FORMULA",
+   "=I53-I54"
+  ],
+  "J55": [
+   "FORMULA",
+   "=J53-J54"
+  ],
+  "K55": [
+   "FORMULA",
+   "=K53-K54"
+  ],
+  "A56": [
+   "VALUE",
+   "Interest"
+  ],
+  "B56": [
+   "FORMULA",
+   "=IF(Inputs!$B$43=\"Yes\",B66*B49,(IF(B47<$E$12,(Inputs!$B$14/Inputs!$B$23)*B49,Inputs!$B$14+B66*(B49-$C$5))))"
+  ],
+  "C56": [
+   "FORMULA",
+   "=IF(Inputs!$B$43=\"Yes\",C66*C49,(IF(C47<$E$12,(Inputs!$B$14/Inputs!$B$23)*C49,Inputs!$B$14+C66*(C49-$C$5))))"
+  ],
+  "D56": [
+   "FORMULA",
+   "=IF(Inputs!$B$43=\"Yes\",D66*D49,(IF(D47<$E$12,(Inputs!$B$14/Inputs!$B$23)*D49,Inputs!$B$14+D66*(D49-$C$5))))"
+  ],
+  "E56": [
+   "FORMULA",
+   "=IF(Inputs!$B$43=\"Yes\",E66*E49,(IF(E47<$E$12,(Inputs!$B$14/Inputs!$B$23)*E49,Inputs!$B$14+E66*(E49-$C$5))))"
+  ],
+  "F56": [
+   "FORMULA",
+   "=IF(Inputs!$B$43=\"Yes\",F66*F49,(IF(F47<$E$12,(Inputs!$B$14/Inputs!$B$23)*F49,Inputs!$B$14+F66*(F49-$C$5))))"
+  ],
+  "G56": [
+   "FORMULA",
+   "=IF(Inputs!$B$43=\"Yes\",G66*G49,(IF(G47<$E$12,(Inputs!$B$14/Inputs!$B$23)*G49,Inputs!$B$14+G66*(G49-$C$5))))"
+  ],
+  "H56": [
+   "FORMULA",
+   "=IF(Inputs!$B$43=\"Yes\",H66*H49,(IF(H47<$E$12,(Inputs!$B$14/Inputs!$B$23)*H49,Inputs!$B$14+H66*(H49-$C$5))))"
+  ],
+  "I56": [
+   "FORMULA",
+   "=IF(Inputs!$B$43=\"Yes\",I66*I49,(IF(I47<$E$12,(Inputs!$B$14/Inputs!$B$23)*I49,Inputs!$B$14+I66*(I49-$C$5))))"
+  ],
+  "J56": [
+   "FORMULA",
+   "=IF(Inputs!$B$43=\"Yes\",J66*J49,(IF(J47<$E$12,(Inputs!$B$14/Inputs!$B$23)*J49,Inputs!$B$14+J66*(J49-$C$5))))"
+  ],
+  "K56": [
+   "FORMULA",
+   "=IF(Inputs!$B$43=\"Yes\",K66*K49,(IF(K47<$E$12,(Inputs!$B$14/Inputs!$B$23)*K49,Inputs!$B$14+K66*(K49-$C$5))))"
+  ],
+  "A57": [
+   "VALUE",
+   "Taxable Income"
+  ],
+  "B57": [
+   "FORMULA",
+   "=B55-B56"
+  ],
+  "C57": [
+   "FORMULA",
+   "=C55-C56"
+  ],
+  "D57": [
+   "FORMULA",
+   "=D55-D56"
+  ],
+  "E57": [
+   "FORMULA",
+   "=E55-E56"
+  ],
+  "F57": [
+   "FORMULA",
+   "=F55-F56"
+  ],
+  "G57": [
+   "FORMULA",
+   "=G55-G56"
+  ],
+  "H57": [
+   "FORMULA",
+   "=H55-H56"
+  ],
+  "I57": [
+   "FORMULA",
+   "=I55-I56"
+  ],
+  "J57": [
+   "FORMULA",
+   "=J55-J56"
+  ],
+  "K57": [
+   "FORMULA",
+   "=K55-K56"
+  ],
+  "A58": [
+   "VALUE",
+   "Tax"
+  ],
+  "B58": [
+   "FORMULA",
+   "=IF(Inputs!$B$30=\"No\",$B$44*B57,IF(Inputs!$B$31=\"EBITDA\",IF('Optimal CS Worksheet'!B56<Inputs!$B$32*'Optimal CS Worksheet'!B53,$B$44*B57,('Optimal CS Worksheet'!B55-Inputs!$B$32*'Optimal CS Worksheet'!B53)*$B$44), IF('Optimal CS Worksheet'!B56<Inputs!$B$32*'Optimal CS Worksheet'!B55,$B$44*B57,('Opti"
+  ],
+  "C58": [
+   "FORMULA",
+   "=IF(Inputs!$B$30=\"No\",$B$44*C57,IF(Inputs!$B$31=\"EBITDA\",IF('Optimal CS Worksheet'!C56<Inputs!$B$32*'Optimal CS Worksheet'!C53,$B$44*C57,('Optimal CS Worksheet'!C55-Inputs!$B$32*'Optimal CS Worksheet'!C53)*$B$44), IF('Optimal CS Worksheet'!C56<Inputs!$B$32*'Optimal CS Worksheet'!C55,$B$44*C57,('Opti"
+  ],
+  "D58": [
+   "FORMULA",
+   "=IF(Inputs!$B$30=\"No\",$B$44*D57,IF(Inputs!$B$31=\"EBITDA\",IF('Optimal CS Worksheet'!D56<Inputs!$B$32*'Optimal CS Worksheet'!D53,$B$44*D57,('Optimal CS Worksheet'!D55-Inputs!$B$32*'Optimal CS Worksheet'!D53)*$B$44), IF('Optimal CS Worksheet'!D56<Inputs!$B$32*'Optimal CS Worksheet'!D55,$B$44*D57,('Opti"
+  ],
+  "E58": [
+   "FORMULA",
+   "=IF(Inputs!$B$30=\"No\",$B$44*E57,IF(Inputs!$B$31=\"EBITDA\",IF('Optimal CS Worksheet'!E56<Inputs!$B$32*'Optimal CS Worksheet'!E53,$B$44*E57,('Optimal CS Worksheet'!E55-Inputs!$B$32*'Optimal CS Worksheet'!E53)*$B$44), IF('Optimal CS Worksheet'!E56<Inputs!$B$32*'Optimal CS Worksheet'!E55,$B$44*E57,('Opti"
+  ],
+  "F58": [
+   "FORMULA",
+   "=IF(Inputs!$B$30=\"No\",$B$44*F57,IF(Inputs!$B$31=\"EBITDA\",IF('Optimal CS Worksheet'!F56<Inputs!$B$32*'Optimal CS Worksheet'!F53,$B$44*F57,('Optimal CS Worksheet'!F55-Inputs!$B$32*'Optimal CS Worksheet'!F53)*$B$44), IF('Optimal CS Worksheet'!F56<Inputs!$B$32*'Optimal CS Worksheet'!F55,$B$44*F57,('Opti"
+  ],
+  "G58": [
+   "FORMULA",
+   "=IF(Inputs!$B$30=\"No\",$B$44*G57,IF(Inputs!$B$31=\"EBITDA\",IF('Optimal CS Worksheet'!G56<Inputs!$B$32*'Optimal CS Worksheet'!G53,$B$44*G57,('Optimal CS Worksheet'!G55-Inputs!$B$32*'Optimal CS Worksheet'!G53)*$B$44), IF('Optimal CS Worksheet'!G56<Inputs!$B$32*'Optimal CS Worksheet'!G55,$B$44*G57,('Opti"
+  ],
+  "H58": [
+   "FORMULA",
+   "=IF(Inputs!$B$30=\"No\",$B$44*H57,IF(Inputs!$B$31=\"EBITDA\",IF('Optimal CS Worksheet'!H56<Inputs!$B$32*'Optimal CS Worksheet'!H53,$B$44*H57,('Optimal CS Worksheet'!H55-Inputs!$B$32*'Optimal CS Worksheet'!H53)*$B$44), IF('Optimal CS Worksheet'!H56<Inputs!$B$32*'Optimal CS Worksheet'!H55,$B$44*H57,('Opti"
+  ],
+  "I58": [
+   "FORMULA",
+   "=IF(Inputs!$B$30=\"No\",$B$44*I57,IF(Inputs!$B$31=\"EBITDA\",IF('Optimal CS Worksheet'!I56<Inputs!$B$32*'Optimal CS Worksheet'!I53,$B$44*I57,('Optimal CS Worksheet'!I55-Inputs!$B$32*'Optimal CS Worksheet'!I53)*$B$44), IF('Optimal CS Worksheet'!I56<Inputs!$B$32*'Optimal CS Worksheet'!I55,$B$44*I57,('Opti"
+  ],
+  "J58": [
+   "FORMULA",
+   "=IF(Inputs!$B$30=\"No\",$B$44*J57,IF(Inputs!$B$31=\"EBITDA\",IF('Optimal CS Worksheet'!J56<Inputs!$B$32*'Optimal CS Worksheet'!J53,$B$44*J57,('Optimal CS Worksheet'!J55-Inputs!$B$32*'Optimal CS Worksheet'!J53)*$B$44), IF('Optimal CS Worksheet'!J56<Inputs!$B$32*'Optimal CS Worksheet'!J55,$B$44*J57,('Opti"
+  ],
+  "K58": [
+   "FORMULA",
+   "=IF(Inputs!$B$30=\"No\",$B$44*K57,IF(Inputs!$B$31=\"EBITDA\",IF('Optimal CS Worksheet'!K56<Inputs!$B$32*'Optimal CS Worksheet'!K53,$B$44*K57,('Optimal CS Worksheet'!K55-Inputs!$B$32*'Optimal CS Worksheet'!K53)*$B$44), IF('Optimal CS Worksheet'!K56<Inputs!$B$32*'Optimal CS Worksheet'!K55,$B$44*K57,('Opti"
+  ],
+  "A59": [
+   "VALUE",
+   "Net Income"
+  ],
+  "B59": [
+   "FORMULA",
+   "=B57-B58"
+  ],
+  "C59": [
+   "FORMULA",
+   "=C57-C58"
+  ],
+  "D59": [
+   "FORMULA",
+   "=D57-D58"
+  ],
+  "E59": [
+   "FORMULA",
+   "=E57-E58"
+  ],
+  "F59": [
+   "FORMULA",
+   "=F57-F58"
+  ],
+  "G59": [
+   "FORMULA",
+   "=G57-G58"
+  ],
+  "H59": [
+   "FORMULA",
+   "=H57-H58"
+  ],
+  "I59": [
+   "FORMULA",
+   "=I57-I58"
+  ],
+  "J59": [
+   "FORMULA",
+   "=J57-J58"
+  ],
+  "K59": [
+   "FORMULA",
+   "=K57-K58"
+  ],
+  "A60": [
+   "VALUE",
+   "(+)Deprec'n"
+  ],
+  "B60": [
+   "FORMULA",
+   "=B54"
+  ],
+  "C60": [
+   "FORMULA",
+   "=C54"
+  ],
+  "D60": [
+   "FORMULA",
+   "=D54"
+  ],
+  "E60": [
+   "FORMULA",
+   "=E54"
+  ],
+  "F60": [
+   "FORMULA",
+   "=F54"
+  ],
+  "G60": [
+   "FORMULA",
+   "=G54"
+  ],
+  "H60": [
+   "FORMULA",
+   "=H54"
+  ],
+  "I60": [
+   "FORMULA",
+   "=I54"
+  ],
+  "J60": [
+   "FORMULA",
+   "=J54"
+  ],
+  "K60": [
+   "FORMULA",
+   "=K54"
+  ],
+  "A61": [
+   "VALUE",
+   "Funds from Op."
+  ],
+  "B61": [
+   "FORMULA",
+   "=B59+B60"
+  ],
+  "C61": [
+   "FORMULA",
+   "=C59+C60"
+  ],
+  "D61": [
+   "FORMULA",
+   "=D59+D60"
+  ],
+  "E61": [
+   "FORMULA",
+   "=E59+E60"
+  ],
+  "F61": [
+   "FORMULA",
+   "=F59+F60"
+  ],
+  "G61": [
+   "FORMULA",
+   "=G59+G60"
+  ],
+  "H61": [
+   "FORMULA",
+   "=H59+H60"
+  ],
+  "I61": [
+   "FORMULA",
+   "=I59+I60"
+  ],
+  "J61": [
+   "FORMULA",
+   "=J59+J60"
+  ],
+  "K61": [
+   "FORMULA",
+   "=K59+K60"
+  ],
+  "A62": [
+   "VALUE",
+   "D/(D+E)"
+  ],
+  "B62": [
+   "VALUE",
+   "0"
+  ],
+  "C62": [
+   "VALUE",
+   "0.1"
+  ],
+  "D62": [
+   "VALUE",
+   "0.2"
+  ],
+  "E62": [
+   "VALUE",
+   "0.3"
+  ],
+  "F62": [
+   "VALUE",
+   "0.4"
+  ],
+  "G62": [
+   "VALUE",
+   "0.5"
+  ],
+  "H62": [
+   "VALUE",
+   "0.6"
+  ],
+  "I62": [
+   "VALUE",
+   "0.7"
+  ],
+  "J62": [
+   "VALUE",
+   "0.8"
+  ],
+  "K62": [
+   "VALUE",
+   "0.9"
+  ],
+  "A63": [
+   "VALUE",
+   "Pre-tax Int. cov"
+  ],
+  "B63": [
+   "VALUE",
+   "∞"
+  ],
+  "C63": [
+   "FORMULA",
+   "=C57/C56+1"
+  ],
+  "D63": [
+   "FORMULA",
+   "=D57/D56+1"
+  ],
+  "E63": [
+   "FORMULA",
+   "=E57/E56+1"
+  ],
+  "F63": [
+   "FORMULA",
+   "=F57/F56+1"
+  ],
+  "G63": [
+   "FORMULA",
+   "=G57/G56+1"
+  ],
+  "H63": [
+   "FORMULA",
+   "=H57/H56+1"
+  ],
+  "I63": [
+   "FORMULA",
+   "=I57/I56+1"
+  ],
+  "J63": [
+   "FORMULA",
+   "=J57/J56+1"
+  ],
+  "K63": [
+   "FORMULA",
+   "=K57/K56+1"
+  ],
+  "A64": [
+   "VALUE",
+   "Funds/Debt"
+  ],
+  "B64": [
+   "VALUE",
+   "∞"
+  ],
+  "C64": [
+   "FORMULA",
+   "=C61/C49"
+  ],
+  "D64": [
+   "FORMULA",
+   "=D61/D49"
+  ],
+  "E64": [
+   "FORMULA",
+   "=E61/E49"
+  ],
+  "F64": [
+   "FORMULA",
+   "=F61/F49"
+  ],
+  "G64": [
+   "FORMULA",
+   "=G61/G49"
+  ],
+  "H64": [
+   "FORMULA",
+   "=H61/H49"
+  ],
+  "I64": [
+   "FORMULA",
+   "=I61/I49"
+  ],
+  "J64": [
+   "FORMULA",
+   "=J61/J49"
+  ],
+  "K64": [
+   "FORMULA",
+   "=K61/K49"
+  ],
+  "A65": [
+   "VALUE",
+   "Likely Rating"
+  ],
+  "B65": [
+   "FORMULA",
+   "=F97"
+  ],
+  "C65": [
+   "FORMULA",
+   "=VLOOKUP(C63,D83:G97,3)"
+  ],
+  "D65": [
+   "FORMULA",
+   "=VLOOKUP(D63,D83:G97,3)"
+  ],
+  "E65": [
+   "FORMULA",
+   "=VLOOKUP(E63,D83:G97,3)"
+  ],
+  "F65": [
+   "FORMULA",
+   "=VLOOKUP(F63,D83:G97,3)"
+  ],
+  "G65": [
+   "FORMULA",
+   "=VLOOKUP(G63,D83:G97,3)"
+  ],
+  "H65": [
+   "FORMULA",
+   "=VLOOKUP(H63,D83:G97,3)"
+  ],
+  "I65": [
+   "FORMULA",
+   "=VLOOKUP(I63,D83:G97,3)"
+  ],
+  "J65": [
+   "FORMULA",
+   "=VLOOKUP(J63,D83:G97,3)"
+  ],
+  "K65": [
+   "FORMULA",
+   "=VLOOKUP(K63,D83:G97,3)"
+  ],
+  "A66": [
+   "VALUE",
+   "Pre-tax cost of debt"
+  ],
+  "B66": [
+   "FORMULA",
+   "=G97"
+  ],
+  "C66": [
+   "FORMULA",
+   "=VLOOKUP(C63,D83:G97,4)"
+  ],
+  "D66": [
+   "FORMULA",
+   "=VLOOKUP(D63,D83:G97,4)"
+  ],
+  "E66": [
+   "FORMULA",
+   "=VLOOKUP(E63,D83:G97,4)"
+  ],
+  "F66": [
+   "FORMULA",
+   "=VLOOKUP(F63,D83:G97,4)"
+  ],
+  "G66": [
+   "FORMULA",
+   "=VLOOKUP(G63,D83:G97,4)"
+  ],
+  "H66": [
+   "FORMULA",
+   "=VLOOKUP(H63,D83:G97,4)"
+  ],
+  "I66": [
+   "FORMULA",
+   "=VLOOKUP(I63,D83:G97,4)"
+  ],
+  "J66": [
+   "FORMULA",
+   "=VLOOKUP(J63,D83:G97,4)"
+  ],
+  "K66": [
+   "FORMULA",
+   "=VLOOKUP(K63,D83:G97,4)"
+  ],
+  "A67": [
+   "VALUE",
+   "Tax rate for debt (deduction constraint)"
+  ],
+  "B67": [
+   "FORMULA",
+   "=IF(Inputs!$B$30=\"No\",'Optimal CS Worksheet'!$B$44,IF(Inputs!$B$31=\"EBIT\",IF('Optimal CS Worksheet'!B56<Inputs!$B$32*'Optimal CS Worksheet'!B55,'Optimal CS Worksheet'!$B$44,'Optimal CS Worksheet'!$B$44*(Inputs!$B$32*'Optimal CS Worksheet'!B55)/'Optimal CS Worksheet'!B56),IF('Optimal CS Worksheet'!B5"
+  ],
+  "C67": [
+   "FORMULA",
+   "=IF(Inputs!$B$30=\"No\",'Optimal CS Worksheet'!$B$44,IF(Inputs!$B$31=\"EBIT\",IF('Optimal CS Worksheet'!C56<Inputs!$B$32*'Optimal CS Worksheet'!C55,'Optimal CS Worksheet'!$B$44,'Optimal CS Worksheet'!$B$44*(Inputs!$B$32*'Optimal CS Worksheet'!C55)/'Optimal CS Worksheet'!C56),IF('Optimal CS Worksheet'!C5"
+  ],
+  "D67": [
+   "FORMULA",
+   "=IF(Inputs!$B$30=\"No\",'Optimal CS Worksheet'!$B$44,IF(Inputs!$B$31=\"EBIT\",IF('Optimal CS Worksheet'!D56<Inputs!$B$32*'Optimal CS Worksheet'!D55,'Optimal CS Worksheet'!$B$44,'Optimal CS Worksheet'!$B$44*(Inputs!$B$32*'Optimal CS Worksheet'!D55)/'Optimal CS Worksheet'!D56),IF('Optimal CS Worksheet'!D5"
+  ],
+  "E67": [
+   "FORMULA",
+   "=IF(Inputs!$B$30=\"No\",'Optimal CS Worksheet'!$B$44,IF(Inputs!$B$31=\"EBIT\",IF('Optimal CS Worksheet'!E56<Inputs!$B$32*'Optimal CS Worksheet'!E55,'Optimal CS Worksheet'!$B$44,'Optimal CS Worksheet'!$B$44*(Inputs!$B$32*'Optimal CS Worksheet'!E55)/'Optimal CS Worksheet'!E56),IF('Optimal CS Worksheet'!E5"
+  ],
+  "F67": [
+   "FORMULA",
+   "=IF(Inputs!$B$30=\"No\",'Optimal CS Worksheet'!$B$44,IF(Inputs!$B$31=\"EBIT\",IF('Optimal CS Worksheet'!F56<Inputs!$B$32*'Optimal CS Worksheet'!F55,'Optimal CS Worksheet'!$B$44,'Optimal CS Worksheet'!$B$44*(Inputs!$B$32*'Optimal CS Worksheet'!F55)/'Optimal CS Worksheet'!F56),IF('Optimal CS Worksheet'!F5"
+  ],
+  "G67": [
+   "FORMULA",
+   "=IF(Inputs!$B$30=\"No\",'Optimal CS Worksheet'!$B$44,IF(Inputs!$B$31=\"EBIT\",IF('Optimal CS Worksheet'!G56<Inputs!$B$32*'Optimal CS Worksheet'!G55,'Optimal CS Worksheet'!$B$44,'Optimal CS Worksheet'!$B$44*(Inputs!$B$32*'Optimal CS Worksheet'!G55)/'Optimal CS Worksheet'!G56),IF('Optimal CS Worksheet'!G5"
+  ],
+  "H67": [
+   "FORMULA",
+   "=IF(Inputs!$B$30=\"No\",'Optimal CS Worksheet'!$B$44,IF(Inputs!$B$31=\"EBIT\",IF('Optimal CS Worksheet'!H56<Inputs!$B$32*'Optimal CS Worksheet'!H55,'Optimal CS Worksheet'!$B$44,'Optimal CS Worksheet'!$B$44*(Inputs!$B$32*'Optimal CS Worksheet'!H55)/'Optimal CS Worksheet'!H56),IF('Optimal CS Worksheet'!H5"
+  ],
+  "I67": [
+   "FORMULA",
+   "=IF(Inputs!$B$30=\"No\",'Optimal CS Worksheet'!$B$44,IF(Inputs!$B$31=\"EBIT\",IF('Optimal CS Worksheet'!I56<Inputs!$B$32*'Optimal CS Worksheet'!I55,'Optimal CS Worksheet'!$B$44,'Optimal CS Worksheet'!$B$44*(Inputs!$B$32*'Optimal CS Worksheet'!I55)/'Optimal CS Worksheet'!I56),IF('Optimal CS Worksheet'!I5"
+  ],
+  "J67": [
+   "FORMULA",
+   "=IF(Inputs!$B$30=\"No\",'Optimal CS Worksheet'!$B$44,IF(Inputs!$B$31=\"EBIT\",IF('Optimal CS Worksheet'!J56<Inputs!$B$32*'Optimal CS Worksheet'!J55,'Optimal CS Worksheet'!$B$44,'Optimal CS Worksheet'!$B$44*(Inputs!$B$32*'Optimal CS Worksheet'!J55)/'Optimal CS Worksheet'!J56),IF('Optimal CS Worksheet'!J5"
+  ],
+  "K67": [
+   "FORMULA",
+   "=IF(Inputs!$B$30=\"No\",'Optimal CS Worksheet'!$B$44,IF(Inputs!$B$31=\"EBIT\",IF('Optimal CS Worksheet'!K56<Inputs!$B$32*'Optimal CS Worksheet'!K55,'Optimal CS Worksheet'!$B$44,'Optimal CS Worksheet'!$B$44*(Inputs!$B$32*'Optimal CS Worksheet'!K55)/'Optimal CS Worksheet'!K56),IF('Optimal CS Worksheet'!K5"
+  ],
+  "A68": [
+   "VALUE",
+   "Tax rate for debt tax benefits (Interest limits)"
+  ],
+  "B68": [
+   "FORMULA",
+   "=IF(B56<B55,$B$44,$B$44*(B55/B56))"
+  ],
+  "C68": [
+   "FORMULA",
+   "=IF(C56<C55,$B$44,$B$44*(C55/C56))"
+  ],
+  "D68": [
+   "FORMULA",
+   "=IF(D56<D55,$B$44,$B$44*(D55/D56))"
+  ],
+  "E68": [
+   "FORMULA",
+   "=IF(E56<E55,$B$44,$B$44*(E55/E56))"
+  ],
+  "F68": [
+   "FORMULA",
+   "=IF(F56<F55,$B$44,$B$44*(F55/F56))"
+  ],
+  "G68": [
+   "FORMULA",
+   "=IF(G56<G55,$B$44,$B$44*(G55/G56))"
+  ],
+  "H68": [
+   "FORMULA",
+   "=IF(H56<H55,$B$44,$B$44*(H55/H56))"
+  ],
+  "I68": [
+   "FORMULA",
+   "=IF(I56<I55,$B$44,$B$44*(I55/I56))"
+  ],
+  "J68": [
+   "FORMULA",
+   "=IF(J56<J55,$B$44,$B$44*(J55/J56))"
+  ],
+  "K68": [
+   "FORMULA",
+   "=IF(K56<K55,$B$44,$B$44*(K55/K56))"
+  ],
+  "A69": [
+   "VALUE",
+   "Tax rate to use in after-tax cost of debt"
+  ],
+  "B69": [
+   "FORMULA",
+   "=MIN(B67:B68)"
+  ],
+  "C69": [
+   "FORMULA",
+   "=MIN(C67:C68)"
+  ],
+  "D69": [
+   "FORMULA",
+   "=MIN(D67:D68)"
+  ],
+  "E69": [
+   "FORMULA",
+   "=MIN(E67:E68)"
+  ],
+  "F69": [
+   "FORMULA",
+   "=MIN(F67:F68)"
+  ],
+  "G69": [
+   "FORMULA",
+   "=MIN(G67:G68)"
+  ],
+  "H69": [
+   "FORMULA",
+   "=MIN(H67:H68)"
+  ],
+  "I69": [
+   "FORMULA",
+   "=MIN(I67:I68)"
+  ],
+  "J69": [
+   "FORMULA",
+   "=MIN(J67:J68)"
+  ],
+  "K69": [
+   "FORMULA",
+   "=MIN(K67:K68)"
+  ],
+  "F70": [
+   "VALUE",
+   "COST OF CAPITAL CALCULATIONS"
+  ],
+  "A71": [
+   "VALUE",
+   "D/(D+E)"
+  ],
+  "B71": [
+   "VALUE",
+   "0"
+  ],
+  "C71": [
+   "VALUE",
+   "0.1"
+  ],
+  "D71": [
+   "VALUE",
+   "0.2"
+  ],
+  "E71": [
+   "VALUE",
+   "0.3"
+  ],
+  "F71": [
+   "VALUE",
+   "0.4"
+  ],
+  "G71": [
+   "VALUE",
+   "0.5"
+  ],
+  "H71": [
+   "VALUE",
+   "0.6"
+  ],
+  "I71": [
+   "VALUE",
+   "0.7"
+  ],
+  "J71": [
+   "VALUE",
+   "0.8"
+  ],
+  "K71": [
+   "VALUE",
+   "0.9"
+  ],
+  "A72": [
+   "VALUE",
+   "D/E"
+  ],
+  "B72": [
+   "FORMULA",
+   "=B71/(1-B71)"
+  ],
+  "C72": [
+   "FORMULA",
+   "=C71/(1-C71)"
+  ],
+  "D72": [
+   "FORMULA",
+   "=D71/(1-D71)"
+  ],
+  "E72": [
+   "FORMULA",
+   "=E71/(1-E71)"
+  ],
+  "F72": [
+   "FORMULA",
+   "=F71/(1-F71)"
+  ],
+  "G72": [
+   "FORMULA",
+   "=G71/(1-G71)"
+  ],
+  "H72": [
+   "FORMULA",
+   "=H71/(1-H71)"
+  ],
+  "I72": [
+   "FORMULA",
+   "=I71/(1-I71)"
+  ],
+  "J72": [
+   "FORMULA",
+   "=J71/(1-J71)"
+  ],
+  "K72": [
+   "FORMULA",
+   "=K71/(1-K71)"
+  ],
+  "A73": [
+   "VALUE",
+   "$ Debt"
+  ],
+  "B73": [
+   "FORMULA",
+   "=B49"
+  ],
+  "C73": [
+   "FORMULA",
+   "=C49"
+  ],
+  "D73": [
+   "FORMULA",
+   "=D49"
+  ],
+  "E73": [
+   "FORMULA",
+   "=E49"
+  ],
+  "F73": [
+   "FORMULA",
+   "=F49"
+  ],
+  "G73": [
+   "FORMULA",
+   "=G49"
+  ],
+  "H73": [
+   "FORMULA",
+   "=H49"
+  ],
+  "I73": [
+   "FORMULA",
+   "=I49"
+  ],
+  "J73": [
+   "FORMULA",
+   "=J49"
+  ],
+  "K73": [
+   "FORMULA",
+   "=K49"
+  ],
+  "A74": [
+   "VALUE",
+   "Cost of equity"
+  ],
+  "B74": [
+   "FORMULA",
+   "=B51"
+  ],
+  "C74": [
+   "FORMULA",
+   "=C51"
+  ],
+  "D74": [
+   "FORMULA",
+   "=D51"
+  ],
+  "E74": [
+   "FORMULA",
+   "=E51"
+  ],
+  "F74": [
+   "FORMULA",
+   "=F51"
+  ],
+  "G74": [
+   "FORMULA",
+   "=G51"
+  ],
+  "H74": [
+   "FORMULA",
+   "=H51"
+  ],
+  "I74": [
+   "FORMULA",
+   "=I51"
+  ],
+  "J74": [
+   "FORMULA",
+   "=J51"
+  ],
+  "K74": [
+   "FORMULA",
+   "=K51"
+  ],
+  "A75": [
+   "VALUE",
+   "Cost of debt"
+  ],
+  "B75": [
+   "FORMULA",
+   "=B66*(1-B69)"
+  ],
+  "C75": [
+   "FORMULA",
+   "=C66*(1-C69)"
+  ],
+  "D75": [
+   "FORMULA",
+   "=D66*(1-D69)"
+  ],
+  "E75": [
+   "FORMULA",
+   "=E66*(1-E69)"
+  ],
+  "F75": [
+   "FORMULA",
+   "=F66*(1-F69)"
+  ],
+  "G75": [
+   "FORMULA",
+   "=G66*(1-G69)"
+  ],
+  "H75": [
+   "FORMULA",
+   "=H66*(1-H69)"
+  ],
+  "I75": [
+   "FORMULA",
+   "=I66*(1-I69)"
+  ],
+  "J75": [
+   "FORMULA",
+   "=J66*(1-J69)"
+  ],
+  "K75": [
+   "FORMULA",
+   "=K66*(1-K69)"
+  ],
+  "A76": [
+   "VALUE",
+   "Cost of Capital"
+  ],
+  "B76": [
+   "FORMULA",
+   "=B74*(1-B71)+B75*B71"
+  ],
+  "C76": [
+   "FORMULA",
+   "=C74*(1-C71)+C75*C71"
+  ],
+  "D76": [
+   "FORMULA",
+   "=D74*(1-D71)+D75*D71"
+  ],
+  "E76": [
+   "FORMULA",
+   "=E74*(1-E71)+E75*E71"
+  ],
+  "F76": [
+   "FORMULA",
+   "=F74*(1-F71)+F75*F71"
+  ],
+  "G76": [
+   "FORMULA",
+   "=G74*(1-G71)+G75*G71"
+  ],
+  "H76": [
+   "FORMULA",
+   "=H74*(1-H71)+H75*H71"
+  ],
+  "I76": [
+   "FORMULA",
+   "=I74*(1-I71)+I75*I71"
+  ],
+  "J76": [
+   "FORMULA",
+   "=J74*(1-J71)+J75*J71"
+  ],
+  "K76": [
+   "FORMULA",
+   "=K74*(1-K71)+K75*K71"
+  ],
+  "B77": [
+   "FORMULA",
+   "=IF(B78=MAX($B78:$K78),1,0)"
+  ],
+  "C77": [
+   "FORMULA",
+   "=IF(C78=MAX($B78:$K78),1,0)"
+  ],
+  "D77": [
+   "FORMULA",
+   "=IF(D78=MAX($B78:$K78),1,0)"
+  ],
+  "E77": [
+   "FORMULA",
+   "=IF(E78=MAX($B78:$K78),1,0)"
+  ],
+  "F77": [
+   "FORMULA",
+   "=IF(F78=MAX($B78:$K78),1,0)"
+  ],
+  "G77": [
+   "FORMULA",
+   "=IF(G78=MAX($B78:$K78),1,0)"
+  ],
+  "H77": [
+   "FORMULA",
+   "=IF(H78=MAX($B78:$K78),1,0)"
+  ],
+  "I77": [
+   "FORMULA",
+   "=IF(I78=MAX($B78:$K78),1,0)"
+  ],
+  "J77": [
+   "FORMULA",
+   "=IF(J78=MAX($B78:$K78),1,0)"
+  ],
+  "K77": [
+   "FORMULA",
+   "=IF(K78=MAX($B78:$K78),1,0)"
+  ],
+  "A78": [
+   "VALUE",
+   "Value (perpetual growth)"
+  ],
+  "B78": [
+   "FORMULA",
+   "=IF(Inputs!$B$34=\"No\",'Optimal CS Worksheet'!$E$21*(1+('Optimal CS Worksheet'!$E$19-'Optimal CS Worksheet'!B76)/('Optimal CS Worksheet'!B76-'Optimal CS Worksheet'!$E$20)),IF($J$17=\"NA\",'Optimal CS Worksheet'!$E$21*(1+('Optimal CS Worksheet'!$E$19-'Optimal CS Worksheet'!B76)/('Optimal CS Worksheet'!B"
+  ],
+  "C78": [
+   "FORMULA",
+   "=IF(Inputs!$B$34=\"No\",'Optimal CS Worksheet'!$E$21*(1+('Optimal CS Worksheet'!$E$19-'Optimal CS Worksheet'!C76)/('Optimal CS Worksheet'!C76-'Optimal CS Worksheet'!$E$20)),IF($J$17=\"NA\",'Optimal CS Worksheet'!$E$21*(1+('Optimal CS Worksheet'!$E$19-'Optimal CS Worksheet'!C76)/('Optimal CS Worksheet'!C"
+  ],
+  "D78": [
+   "FORMULA",
+   "=IF(Inputs!$B$34=\"No\",'Optimal CS Worksheet'!$E$21*(1+('Optimal CS Worksheet'!$E$19-'Optimal CS Worksheet'!D76)/('Optimal CS Worksheet'!D76-'Optimal CS Worksheet'!$E$20)),IF($J$17=\"NA\",'Optimal CS Worksheet'!$E$21*(1+('Optimal CS Worksheet'!$E$19-'Optimal CS Worksheet'!D76)/('Optimal CS Worksheet'!D"
+  ],
+  "E78": [
+   "FORMULA",
+   "=IF(Inputs!$B$34=\"No\",'Optimal CS Worksheet'!$E$21*(1+('Optimal CS Worksheet'!$E$19-'Optimal CS Worksheet'!E76)/('Optimal CS Worksheet'!E76-'Optimal CS Worksheet'!$E$20)),IF($J$17=\"NA\",'Optimal CS Worksheet'!$E$21*(1+('Optimal CS Worksheet'!$E$19-'Optimal CS Worksheet'!E76)/('Optimal CS Worksheet'!E"
+  ],
+  "F78": [
+   "FORMULA",
+   "=IF(Inputs!$B$34=\"No\",'Optimal CS Worksheet'!$E$21*(1+('Optimal CS Worksheet'!$E$19-'Optimal CS Worksheet'!F76)/('Optimal CS Worksheet'!F76-'Optimal CS Worksheet'!$E$20)),IF($J$17=\"NA\",'Optimal CS Worksheet'!$E$21*(1+('Optimal CS Worksheet'!$E$19-'Optimal CS Worksheet'!F76)/('Optimal CS Worksheet'!F"
+  ],
+  "G78": [
+   "FORMULA",
+   "=IF(Inputs!$B$34=\"No\",'Optimal CS Worksheet'!$E$21*(1+('Optimal CS Worksheet'!$E$19-'Optimal CS Worksheet'!G76)/('Optimal CS Worksheet'!G76-'Optimal CS Worksheet'!$E$20)),IF($J$17=\"NA\",'Optimal CS Worksheet'!$E$21*(1+('Optimal CS Worksheet'!$E$19-'Optimal CS Worksheet'!G76)/('Optimal CS Worksheet'!G"
+  ],
+  "H78": [
+   "FORMULA",
+   "=IF(Inputs!$B$34=\"No\",'Optimal CS Worksheet'!$E$21*(1+('Optimal CS Worksheet'!$E$19-'Optimal CS Worksheet'!H76)/('Optimal CS Worksheet'!H76-'Optimal CS Worksheet'!$E$20)),IF($J$17=\"NA\",'Optimal CS Worksheet'!$E$21*(1+('Optimal CS Worksheet'!$E$19-'Optimal CS Worksheet'!H76)/('Optimal CS Worksheet'!H"
+  ],
+  "I78": [
+   "FORMULA",
+   "=IF(Inputs!$B$34=\"No\",'Optimal CS Worksheet'!$E$21*(1+('Optimal CS Worksheet'!$E$19-'Optimal CS Worksheet'!I76)/('Optimal CS Worksheet'!I76-'Optimal CS Worksheet'!$E$20)),IF($J$17=\"NA\",'Optimal CS Worksheet'!$E$21*(1+('Optimal CS Worksheet'!$E$19-'Optimal CS Worksheet'!I76)/('Optimal CS Worksheet'!I"
+  ],
+  "J78": [
+   "FORMULA",
+   "=IF(Inputs!$B$34=\"No\",'Optimal CS Worksheet'!$E$21*(1+('Optimal CS Worksheet'!$E$19-'Optimal CS Worksheet'!J76)/('Optimal CS Worksheet'!J76-'Optimal CS Worksheet'!$E$20)),IF($J$17=\"NA\",'Optimal CS Worksheet'!$E$21*(1+('Optimal CS Worksheet'!$E$19-'Optimal CS Worksheet'!J76)/('Optimal CS Worksheet'!J"
+  ],
+  "K78": [
+   "FORMULA",
+   "=IF(Inputs!$B$34=\"No\",'Optimal CS Worksheet'!$E$21*(1+('Optimal CS Worksheet'!$E$19-'Optimal CS Worksheet'!K76)/('Optimal CS Worksheet'!K76-'Optimal CS Worksheet'!$E$20)),IF($J$17=\"NA\",'Optimal CS Worksheet'!$E$21*(1+('Optimal CS Worksheet'!$E$19-'Optimal CS Worksheet'!K76)/('Optimal CS Worksheet'!K"
+  ],
+  "D81": [
+   "VALUE",
+   "Interest cov"
+  ],
+  "E81": [
+   "VALUE",
+   "Interest cov"
+  ],
+  "F81": [
+   "VALUE",
+   "RATING"
+  ],
+  "G81": [
+   "VALUE",
+   "Interest rate"
+  ],
+  "H81": [
+   "VALUE",
+   "Drop in"
+  ],
+  "D82": [
+   "VALUE",
+   "Low"
+  ],
+  "E82": [
+   "VALUE",
+   "High"
+  ],
+  "H82": [
+   "VALUE",
+   "EBITDA"
+  ],
+  "D83": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!A15,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!A34,'Default Spreads and Ratios'!A52))"
+  ],
+  "E83": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!B15,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!B34,'Default Spreads and Ratios'!B52))"
+  ],
+  "F83": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!C15,'Default Spreads and Ratios'!C34)"
+  ],
+  "G83": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!D15+$F$7+Inputs!$B$39,'Default Spreads and Ratios'!D34+$F$7+Inputs!$B$39)"
+  ],
+  "H83": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!E15,'Default Spreads and Ratios'!E34)"
+  ],
+  "D84": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!A16,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!A35,'Default Spreads and Ratios'!A53))"
+  ],
+  "E84": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!B16,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!B35,'Default Spreads and Ratios'!B53))"
+  ],
+  "F84": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!C16,'Default Spreads and Ratios'!C35)"
+  ],
+  "G84": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!D16+$F$7+Inputs!$B$39,'Default Spreads and Ratios'!D35+$F$7+Inputs!$B$39)"
+  ],
+  "H84": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!E16,'Default Spreads and Ratios'!E35)"
+  ],
+  "D85": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!A17,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!A36,'Default Spreads and Ratios'!A54))"
+  ],
+  "E85": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!B17,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!B36,'Default Spreads and Ratios'!B54))"
+  ],
+  "F85": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!C17,'Default Spreads and Ratios'!C36)"
+  ],
+  "G85": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!D17+$F$7+Inputs!$B$39,'Default Spreads and Ratios'!D36+$F$7+Inputs!$B$39)"
+  ],
+  "H85": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!E17,'Default Spreads and Ratios'!E36)"
+  ],
+  "D86": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!A18,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!A37,'Default Spreads and Ratios'!A55))"
+  ],
+  "E86": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!B18,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!B37,'Default Spreads and Ratios'!B55))"
+  ],
+  "F86": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!C18,'Default Spreads and Ratios'!C37)"
+  ],
+  "G86": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!D18+$F$7+Inputs!$B$39,'Default Spreads and Ratios'!D37+$F$7+Inputs!$B$39)"
+  ],
+  "H86": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!E18,'Default Spreads and Ratios'!E37)"
+  ],
+  "D87": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!A19,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!A38,'Default Spreads and Ratios'!A56))"
+  ],
+  "E87": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!B19,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!B38,'Default Spreads and Ratios'!B56))"
+  ],
+  "F87": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!C19,'Default Spreads and Ratios'!C38)"
+  ],
+  "G87": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!D19+$F$7+Inputs!$B$39,'Default Spreads and Ratios'!D38+$F$7+Inputs!$B$39)"
+  ],
+  "H87": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!E19,'Default Spreads and Ratios'!E38)"
+  ],
+  "D88": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!A20,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!A39,'Default Spreads and Ratios'!A57))"
+  ],
+  "E88": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!B20,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!B39,'Default Spreads and Ratios'!B57))"
+  ],
+  "F88": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!C20,'Default Spreads and Ratios'!C39)"
+  ],
+  "G88": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!D20+$F$7+Inputs!$B$39,'Default Spreads and Ratios'!D39+$F$7+Inputs!$B$39)"
+  ],
+  "H88": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!E20,'Default Spreads and Ratios'!E39)"
+  ],
+  "D89": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!A21,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!A40,'Default Spreads and Ratios'!A58))"
+  ],
+  "E89": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!B21,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!B40,'Default Spreads and Ratios'!B58))"
+  ],
+  "F89": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!C21,'Default Spreads and Ratios'!C40)"
+  ],
+  "G89": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!D21+$F$7+Inputs!$B$39,'Default Spreads and Ratios'!D40+$F$7+Inputs!$B$39)"
+  ],
+  "H89": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!E21,'Default Spreads and Ratios'!E40)"
+  ],
+  "D90": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!A22,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!A41,'Default Spreads and Ratios'!A59))"
+  ],
+  "E90": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!B22,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!B41,'Default Spreads and Ratios'!B59))"
+  ],
+  "F90": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!C22,'Default Spreads and Ratios'!C41)"
+  ],
+  "G90": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!D22+$F$7+Inputs!$B$39,'Default Spreads and Ratios'!D41+$F$7+Inputs!$B$39)"
+  ],
+  "H90": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!E22,'Default Spreads and Ratios'!E41)"
+  ],
+  "D91": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!A23,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!A42,'Default Spreads and Ratios'!A60))"
+  ],
+  "E91": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!B23,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!B42,'Default Spreads and Ratios'!B60))"
+  ],
+  "F91": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!C23,'Default Spreads and Ratios'!C42)"
+  ],
+  "G91": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!D23+$F$7+Inputs!$B$39,'Default Spreads and Ratios'!D42+$F$7+Inputs!$B$39)"
+  ],
+  "H91": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!E23,'Default Spreads and Ratios'!E42)"
+  ],
+  "D92": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!A24,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!A43,'Default Spreads and Ratios'!A61))"
+  ],
+  "E92": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!B24,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!B43,'Default Spreads and Ratios'!B61))"
+  ],
+  "F92": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!C24,'Default Spreads and Ratios'!C43)"
+  ],
+  "G92": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!D24+$F$7+Inputs!$B$39,'Default Spreads and Ratios'!D43+$F$7+Inputs!$B$39)"
+  ],
+  "H92": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!E24,'Default Spreads and Ratios'!E43)"
+  ],
+  "D93": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!A25,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!A44,'Default Spreads and Ratios'!A62))"
+  ],
+  "E93": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!B25,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!B44,'Default Spreads and Ratios'!B62))"
+  ],
+  "F93": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!C25,'Default Spreads and Ratios'!C44)"
+  ],
+  "G93": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!D25+$F$7+Inputs!$B$39,'Default Spreads and Ratios'!D44+$F$7+Inputs!$B$39)"
+  ],
+  "H93": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!E25,'Default Spreads and Ratios'!E44)"
+  ],
+  "D94": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!A26,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!A45,'Default Spreads and Ratios'!A63))"
+  ],
+  "E94": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!B26,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!B45,'Default Spreads and Ratios'!B63))"
+  ],
+  "F94": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!C26,'Default Spreads and Ratios'!C45)"
+  ],
+  "G94": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!D26+$F$7+Inputs!$B$39,'Default Spreads and Ratios'!D45+$F$7+Inputs!$B$39)"
+  ],
+  "H94": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!E26,'Default Spreads and Ratios'!E45)"
+  ],
+  "D95": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!A27,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!A46,'Default Spreads and Ratios'!A64))"
+  ],
+  "E95": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!B27,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!B46,'Default Spreads and Ratios'!B64))"
+  ],
+  "F95": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!C27,'Default Spreads and Ratios'!C46)"
+  ],
+  "G95": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!D27+$F$7+Inputs!$B$39,'Default Spreads and Ratios'!D46+$F$7+Inputs!$B$39)"
+  ],
+  "H95": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!E27,'Default Spreads and Ratios'!E46)"
+  ],
+  "D96": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!A28,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!A47,'Default Spreads and Ratios'!A65))"
+  ],
+  "E96": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!B28,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!B47,'Default Spreads and Ratios'!B65))"
+  ],
+  "F96": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!C28,'Default Spreads and Ratios'!C47)"
+  ],
+  "G96": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!D28+$F$7+Inputs!$B$39,'Default Spreads and Ratios'!D47+$F$7+Inputs!$B$39)"
+  ],
+  "H96": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!E28,'Default Spreads and Ratios'!E47)"
+  ],
+  "D97": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!A29,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!A48,'Default Spreads and Ratios'!A66))"
+  ],
+  "E97": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!B29,IF(Inputs!$B$42=2,'Default Spreads and Ratios'!B48,'Default Spreads and Ratios'!B66))"
+  ],
+  "F97": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!C29,'Default Spreads and Ratios'!C48)"
+  ],
+  "G97": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!D29+$F$7+Inputs!$B$39,'Default Spreads and Ratios'!D48+$F$7+Inputs!$B$39)"
+  ],
+  "H97": [
+   "FORMULA",
+   "=IF(Inputs!$B$42=1,'Default Spreads and Ratios'!E29,'Default Spreads and Ratios'!E48)"
+  ]
+ },
+ "Operating leases": {
+  "A1": [
+   "VALUE",
+   "Operating Lease Converter"
+  ],
+  "A2": [
+   "VALUE",
+   "Operating lease expenses are really financial expenses, and should be treated as such. Accounting standards allow them to"
+  ],
+  "A3": [
+   "VALUE",
+   "be treated as operating expenses. This program will convert commitments to make operating leases into debt and"
+  ],
+  "A4": [
+   "VALUE",
+   "adjust the operating income accordingly, by adding back the imputed interest expense on this debt."
+  ],
+  "A6": [
+   "VALUE",
+   "Inputs"
+  ],
+  "A7": [
+   "VALUE",
+   "Operating lease expense in current year ="
+  ],
+  "E7": [
+   "VALUE",
+   "269"
+  ],
+  "A8": [
+   "VALUE",
+   "Operating Lease Commitments (From footnote to financials)"
+  ],
+  "A9": [
+   "VALUE",
+   "Year"
+  ],
+  "B9": [
+   "VALUE",
+   "Commitment"
+  ],
+  "C9": [
+   "VALUE",
+   "! Year 1 is next year, …."
+  ],
+  "A10": [
+   "VALUE",
+   "1"
+  ],
+  "B10": [
+   "VALUE",
+   "277"
+  ],
+  "A11": [
+   "VALUE",
+   "2"
+  ],
+  "B11": [
+   "VALUE",
+   "284"
+  ],
+  "A12": [
+   "VALUE",
+   "3"
+  ],
+  "B12": [
+   "VALUE",
+   "272"
+  ],
+  "A13": [
+   "VALUE",
+   "4"
+  ],
+  "B13": [
+   "VALUE",
+   "256"
+  ],
+  "A14": [
+   "VALUE",
+   "5"
+  ],
+  "B14": [
+   "VALUE",
+   "220"
+  ],
+  "A15": [
+   "VALUE",
+   "6 and beyond"
+  ],
+  "B15": [
+   "VALUE",
+   "1131"
+  ],
+  "A17": [
+   "VALUE",
+   "Pre-tax Cost of Debt ="
+  ],
+  "C17": [
+   "FORMULA",
+   "=IF(Inputs!B44=\"Yes\",'Default Spreads and Ratios'!D10,Inputs!B17)"
+  ],
+  "D17": [
+   "VALUE",
+   "! If you do not have a cost of debt, use the attached ratings estimator"
+  ],
+  "A19": [
+   "VALUE",
+   "From the current financial statements, enter the following"
+  ],
+  "A20": [
+   "VALUE",
+   "Reported Operating Income (EBIT) ="
+  ],
+  "D20": [
+   "FORMULA",
+   "=Inputs!B11-Inputs!B12"
+  ],
+  "E20": [
+   "VALUE",
+   "! This is the EBIT reported in the current income statement"
+  ],
+  "A21": [
+   "VALUE",
+   "Reported Interest Expenses ="
+  ],
+  "D21": [
+   "FORMULA",
+   "=Inputs!B14"
+  ],
+  "A22": [
+   "VALUE",
+   "Output"
+  ],
+  "A23": [
+   "VALUE",
+   "Number of years embedded in yr 6 estimate ="
+  ],
+  "D23": [
+   "FORMULA",
+   "=ROUND(B15/AVERAGE(B10:B14),0)"
+  ],
+  "E23": [
+   "VALUE",
+   "! I use the average lease expense over the first five years"
+  ],
+  "E24": [
+   "VALUE",
+   "to estimate the number of years of expenses in yr 6"
+  ],
+  "A25": [
+   "VALUE",
+   "Converting Operating Leases into debt"
+  ],
+  "A26": [
+   "VALUE",
+   "Year"
+  ],
+  "B26": [
+   "VALUE",
+   "Commitment"
+  ],
+  "C26": [
+   "VALUE",
+   "Present Value"
+  ],
+  "A27": [
+   "FORMULA",
+   "=A10"
+  ],
+  "B27": [
+   "FORMULA",
+   "=B10"
+  ],
+  "C27": [
+   "FORMULA",
+   "=B27/(1+$C$17)^A27"
+  ],
+  "A28": [
+   "FORMULA",
+   "=A11"
+  ],
+  "B28": [
+   "FORMULA",
+   "=B11"
+  ],
+  "C28": [
+   "FORMULA",
+   "=B28/(1+$C$17)^A28"
+  ],
+  "A29": [
+   "FORMULA",
+   "=A12"
+  ],
+  "B29": [
+   "FORMULA",
+   "=B12"
+  ],
+  "C29": [
+   "FORMULA",
+   "=B29/(1+$C$17)^A29"
+  ],
+  "A30": [
+   "FORMULA",
+   "=A13"
+  ],
+  "B30": [
+   "FORMULA",
+   "=B13"
+  ],
+  "C30": [
+   "FORMULA",
+   "=B30/(1+$C$17)^A30"
+  ],
+  "A31": [
+   "FORMULA",
+   "=A14"
+  ],
+  "B31": [
+   "FORMULA",
+   "=B14"
+  ],
+  "C31": [
+   "FORMULA",
+   "=B31/(1+$C$17)^A31"
+  ],
+  "A32": [
+   "FORMULA",
+   "=A15"
+  ],
+  "B32": [
+   "FORMULA",
+   "=IF(B15>0,IF(D23>0,B15/D23,B15),0)"
+  ],
+  "C32": [
+   "FORMULA",
+   "=IF(D23>0,(B32*(1-(1+C17)^(-D23))/C17)/(1+$C$17)^5,B15/(1+C17)^6)"
+  ],
+  "D32": [
+   "VALUE",
+   "! Commitment beyond year 6 converted into an annuity for ten years"
+  ],
+  "A33": [
+   "VALUE",
+   "Debt Value of leases ="
+  ],
+  "C33": [
+   "FORMULA",
+   "=SUM(C27:C32)"
+  ],
+  "A35": [
+   "VALUE",
+   "Restated Financials"
+  ],
+  "A36": [
+   "VALUE",
+   "Operating Income with Operating leases reclassified as debt ="
+  ],
+  "F36": [
+   "FORMULA",
+   "=D20+E7-C33/(5+D23)"
+  ],
+  "A37": [
+   "VALUE",
+   "Interest expenses with Operating leases classified as debt ="
+  ],
+  "F37": [
+   "FORMULA",
+   "=D21+C33*C17"
+  ],
+  "A38": [
+   "VALUE",
+   "Depreciation with operating leases classified as debt ="
+  ],
+  "F38": [
+   "FORMULA",
+   "=Inputs!B12+'Operating leases'!C33/(5+'Operating leases'!D23)"
+  ]
+ },
+ "Default Spreads and Ratios": {
+  "A1": [
+   "VALUE",
+   "Inputs for synthetic rating estimation"
+  ],
+  "A2": [
+   "VALUE",
+   "Enter the type of firm ="
+  ],
+  "C2": [
+   "FORMULA",
+   "=Inputs!B42"
+  ],
+  "D2": [
+   "VALUE",
+   "(Enter 1 if  safe & large market cap firm, 2 if risky or small market cap firm, 3 I inflrastructure company or utility)"
+  ],
+  "A3": [
+   "VALUE",
+   "Earnings before interest and taxes (EBIT) ="
+  ],
+  "F3": [
+   "FORMULA",
+   "=IF(Inputs!B28=\"Yes\",'Operating leases'!F36,Inputs!B11-Inputs!B12)"
+  ],
+  "G3": [
+   "VALUE",
+   "(Add back only long term interest expense for financial firms)"
+  ],
+  "A4": [
+   "VALUE",
+   "Current interest expenses ="
+  ],
+  "F4": [
+   "FORMULA",
+   "=IF(Inputs!B28=\"Yes\",Inputs!B14+'Operating leases'!$C$33*'Operating leases'!$C$17,Inputs!B14)"
+  ],
+  "G4": [
+   "VALUE",
+   "(Use only long term interest expense for financial firms)"
+  ],
+  "A5": [
+   "VALUE",
+   "Current riskfree rate ="
+  ],
+  "F5": [
+   "FORMULA",
+   "=Inputs!B37"
+  ],
+  "A6": [
+   "VALUE",
+   "Output"
+  ],
+  "A7": [
+   "VALUE",
+   "Interest  coverage ratio ="
+  ],
+  "D7": [
+   "FORMULA",
+   "=IF(F4>0,F3/F4,10000000)"
+  ],
+  "A8": [
+   "VALUE",
+   "Estimated Bond Rating ="
+  ],
+  "D8": [
+   "FORMULA",
+   "=IF(C2=1,VLOOKUP(D7,A15:D29,3),(IF(C2=2,VLOOKUP(D7,A34:D48,3),VLOOKUP(D7,A52:D66,3))))"
+  ],
+  "A9": [
+   "VALUE",
+   "Estimated Default Spread ="
+  ],
+  "D9": [
+   "FORMULA",
+   "=IF(C2=1,VLOOKUP(D7,A15:D29,4),(IF(C2=2,VLOOKUP(D7,A34:D48,4),VLOOKUP(D7,A52:D66,4))))+Inputs!B39"
+  ],
+  "A10": [
+   "VALUE",
+   "Estimated Cost of Debt ="
+  ],
+  "D10": [
+   "FORMULA",
+   "=F5+D9"
+  ],
+  "A12": [
+   "VALUE",
+   "For large non-financial service firms"
+  ],
+  "A13": [
+   "VALUE",
+   "If interest coverage ratio is"
+  ],
+  "A14": [
+   "VALUE",
+   ">"
+  ],
+  "B14": [
+   "VALUE",
+   "≤ to"
+  ],
+  "C14": [
+   "VALUE",
+   "Rating is"
+  ],
+  "D14": [
+   "VALUE",
+   "Spread is"
+  ],
+  "E14": [
+   "VALUE",
+   "Drop in EBITDA"
+  ],
+  "G14": [
+   "VALUE",
+   "Rating is"
+  ],
+  "H14": [
+   "VALUE",
+   "Spread is"
+  ],
+  "A15": [
+   "VALUE",
+   "-100000"
+  ],
+  "B15": [
+   "VALUE",
+   "0.199999"
+  ],
+  "C15": [
+   "VALUE",
+   "D2/D"
+  ],
+  "D15": [
+   "VALUE",
+   "0.19"
+  ],
+  "E15": [
+   "VALUE",
+   "-0.5"
+  ],
+  "G15": [
+   "VALUE",
+   "A1/A+"
+  ],
+  "H15": [
+   "VALUE",
+   "0.0070030000000000005"
+  ],
+  "A16": [
+   "VALUE",
+   "0.2"
+  ],
+  "B16": [
+   "VALUE",
+   "0.649999"
+  ],
+  "C16": [
+   "VALUE",
+   "C2/C"
+  ],
+  "D16": [
+   "VALUE",
+   "0.16"
+  ],
+  "E16": [
+   "VALUE",
+   "-0.4"
+  ],
+  "G16": [
+   "VALUE",
+   "A2/A"
+  ],
+  "H16": [
+   "VALUE",
+   "0.007751000000000001"
+  ],
+  "A17": [
+   "VALUE",
+   "0.65"
+  ],
+  "B17": [
+   "VALUE",
+   "0.799999"
+  ],
+  "C17": [
+   "VALUE",
+   "Ca2/CC"
+  ],
+  "D17": [
+   "VALUE",
+   "0.126101"
+  ],
+  "E17": [
+   "VALUE",
+   "-0.4"
+  ],
+  "G17": [
+   "VALUE",
+   "A3/A-"
+  ],
+  "H17": [
+   "VALUE",
+   "0.008872"
+  ],
+  "A18": [
+   "VALUE",
+   "0.8"
+  ],
+  "B18": [
+   "VALUE",
+   "1.249999"
+  ],
+  "C18": [
+   "VALUE",
+   "Caa/CCC"
+  ],
+  "D18": [
+   "VALUE",
+   "0.0885"
+  ],
+  "E18": [
+   "VALUE",
+   "-0.4"
+  ],
+  "G18": [
+   "VALUE",
+   "Aa2/AA"
+  ],
+  "H18": [
+   "VALUE",
+   "0.0055060000000000005"
+  ],
+  "A19": [
+   "VALUE",
+   "1.25"
+  ],
+  "B19": [
+   "VALUE",
+   "1.499999"
+  ],
+  "C19": [
+   "VALUE",
+   "B3/B-"
+  ],
+  "D19": [
+   "VALUE",
+   "0.050899"
+  ],
+  "E19": [
+   "VALUE",
+   "-0.25"
+  ],
+  "G19": [
+   "VALUE",
+   "Aaa/AAA"
+  ],
+  "H19": [
+   "VALUE",
+   "0.004"
+  ],
+  "A20": [
+   "VALUE",
+   "1.5"
+  ],
+  "B20": [
+   "VALUE",
+   "1.749999"
+  ],
+  "C20": [
+   "VALUE",
+   "B2/B"
+  ],
+  "D20": [
+   "VALUE",
+   "0.032098"
+  ],
+  "E20": [
+   "VALUE",
+   "-0.2"
+  ],
+  "G20": [
+   "VALUE",
+   "B1/B+"
+  ],
+  "H20": [
+   "VALUE",
+   "0.027531"
+  ],
+  "A21": [
+   "VALUE",
+   "1.75"
+  ],
+  "B21": [
+   "VALUE",
+   "1.999999"
+  ],
+  "C21": [
+   "VALUE",
+   "B1/B+"
+  ],
+  "D21": [
+   "VALUE",
+   "0.027531"
+  ],
+  "E21": [
+   "VALUE",
+   "-0.2"
+  ],
+  "G21": [
+   "VALUE",
+   "B2/B"
+  ],
+  "H21": [
+   "VALUE",
+   "0.032098"
+  ],
+  "A22": [
+   "VALUE",
+   "2"
+  ],
+  "B22": [
+   "VALUE",
+   "2.2499999"
+  ],
+  "C22": [
+   "VALUE",
+   "Ba2/BB"
+  ],
+  "D22": [
+   "VALUE",
+   "0.018394999999999998"
+  ],
+  "E22": [
+   "VALUE",
+   "-0.2"
+  ],
+  "G22": [
+   "VALUE",
+   "B3/B-"
+  ],
+  "H22": [
+   "VALUE",
+   "0.050899"
+  ],
+  "A23": [
+   "VALUE",
+   "2.25"
+  ],
+  "B23": [
+   "VALUE",
+   "2.49999"
+  ],
+  "C23": [
+   "VALUE",
+   "Ba1/BB+"
+  ],
+  "D23": [
+   "VALUE",
+   "0.013828"
+  ],
+  "E23": [
+   "VALUE",
+   "-0.2"
+  ],
+  "G23": [
+   "VALUE",
+   "Ba1/BB+"
+  ],
+  "H23": [
+   "VALUE",
+   "0.013828"
+  ],
+  "A24": [
+   "VALUE",
+   "2.5"
+  ],
+  "B24": [
+   "VALUE",
+   "2.999999"
+  ],
+  "C24": [
+   "VALUE",
+   "Baa2/BBB"
+  ],
+  "D24": [
+   "VALUE",
+   "0.011113"
+  ],
+  "E24": [
+   "VALUE",
+   "-0.1"
+  ],
+  "G24": [
+   "VALUE",
+   "Ba2/BB"
+  ],
+  "H24": [
+   "VALUE",
+   "0.018394999999999998"
+  ],
+  "A25": [
+   "VALUE",
+   "3"
+  ],
+  "B25": [
+   "VALUE",
+   "4.249999"
+  ],
+  "C25": [
+   "VALUE",
+   "A3/A-"
+  ],
+  "D25": [
+   "VALUE",
+   "0.008872"
+  ],
+  "E25": [
+   "VALUE",
+   "-0.02"
+  ],
+  "G25": [
+   "VALUE",
+   "Baa2/BBB"
+  ],
+  "H25": [
+   "VALUE",
+   "0.011113"
+  ],
+  "A26": [
+   "VALUE",
+   "4.25"
+  ],
+  "B26": [
+   "VALUE",
+   "5.499999"
+  ],
+  "C26": [
+   "VALUE",
+   "A2/A"
+  ],
+  "D26": [
+   "VALUE",
+   "0.007751000000000001"
+  ],
+  "E26": [
+   "VALUE",
+   "0"
+  ],
+  "G26": [
+   "VALUE",
+   "C2/C"
+  ],
+  "H26": [
+   "VALUE",
+   "0.16"
+  ],
+  "A27": [
+   "VALUE",
+   "5.5"
+  ],
+  "B27": [
+   "VALUE",
+   "6.499999"
+  ],
+  "C27": [
+   "VALUE",
+   "A1/A+"
+  ],
+  "D27": [
+   "VALUE",
+   "0.0070030000000000005"
+  ],
+  "E27": [
+   "VALUE",
+   "0"
+  ],
+  "G27": [
+   "VALUE",
+   "Ca2/CC"
+  ],
+  "H27": [
+   "VALUE",
+   "0.126101"
+  ],
+  "A28": [
+   "VALUE",
+   "6.5"
+  ],
+  "B28": [
+   "VALUE",
+   "8.499999"
+  ],
+  "C28": [
+   "VALUE",
+   "Aa2/AA"
+  ],
+  "D28": [
+   "VALUE",
+   "0.0055060000000000005"
+  ],
+  "E28": [
+   "VALUE",
+   "0"
+  ],
+  "G28": [
+   "VALUE",
+   "Caa/CCC"
+  ],
+  "H28": [
+   "VALUE",
+   "0.0885"
+  ],
+  "A29": [
+   "VALUE",
+   "8.5"
+  ],
+  "B29": [
+   "VALUE",
+   "100000"
+  ],
+  "C29": [
+   "VALUE",
+   "Aaa/AAA"
+  ],
+  "D29": [
+   "VALUE",
+   "0.004"
+  ],
+  "E29": [
+   "VALUE",
+   "0"
+  ],
+  "G29": [
+   "VALUE",
+   "D2/D"
+  ],
+  "H29": [
+   "VALUE",
+   "0.19"
+  ],
+  "A31": [
+   "VALUE",
+   "For smaller and riskier non-financial service firms"
+  ],
+  "A32": [
+   "VALUE",
+   "If interest coverage ratio is"
+  ],
+  "A33": [
+   "VALUE",
+   "greater than"
+  ],
+  "B33": [
+   "VALUE",
+   "≤ to"
+  ],
+  "C33": [
+   "VALUE",
+   "Rating is"
+  ],
+  "D33": [
+   "VALUE",
+   "Spread is"
+  ],
+  "E33": [
+   "VALUE",
+   "Drop in EBITDA"
+  ],
+  "A34": [
+   "VALUE",
+   "-100000"
+  ],
+  "B34": [
+   "VALUE",
+   "0.499999"
+  ],
+  "C34": [
+   "VALUE",
+   "D2/D"
+  ],
+  "D34": [
+   "VALUE",
+   "0.19"
+  ],
+  "E34": [
+   "FORMULA",
+   "=E15"
+  ],
+  "A35": [
+   "VALUE",
+   "0.5"
+  ],
+  "B35": [
+   "VALUE",
+   "0.799999"
+  ],
+  "C35": [
+   "VALUE",
+   "C2/C"
+  ],
+  "D35": [
+   "VALUE",
+   "0.16"
+  ],
+  "E35": [
+   "FORMULA",
+   "=E16"
+  ],
+  "A36": [
+   "VALUE",
+   "0.8"
+  ],
+  "B36": [
+   "VALUE",
+   "1.249999"
+  ],
+  "C36": [
+   "VALUE",
+   "Ca2/CC"
+  ],
+  "D36": [
+   "VALUE",
+   "0.126101"
+  ],
+  "E36": [
+   "FORMULA",
+   "=E17"
+  ],
+  "A37": [
+   "VALUE",
+   "1.25"
+  ],
+  "B37": [
+   "VALUE",
+   "1.499999"
+  ],
+  "C37": [
+   "VALUE",
+   "Caa/CCC"
+  ],
+  "D37": [
+   "VALUE",
+   "0.0885"
+  ],
+  "E37": [
+   "FORMULA",
+   "=E18"
+  ],
+  "A38": [
+   "VALUE",
+   "1.5"
+  ],
+  "B38": [
+   "VALUE",
+   "1.999999"
+  ],
+  "C38": [
+   "VALUE",
+   "B3/B-"
+  ],
+  "D38": [
+   "VALUE",
+   "0.050899"
+  ],
+  "E38": [
+   "FORMULA",
+   "=E19"
+  ],
+  "A39": [
+   "VALUE",
+   "2"
+  ],
+  "B39": [
+   "VALUE",
+   "2.499999"
+  ],
+  "C39": [
+   "VALUE",
+   "B2/B"
+  ],
+  "D39": [
+   "VALUE",
+   "0.032098"
+  ],
+  "E39": [
+   "FORMULA",
+   "=E20"
+  ],
+  "A40": [
+   "VALUE",
+   "2.5"
+  ],
+  "B40": [
+   "VALUE",
+   "2.999999"
+  ],
+  "C40": [
+   "VALUE",
+   "B1/B+"
+  ],
+  "D40": [
+   "VALUE",
+   "0.027531"
+  ],
+  "E40": [
+   "FORMULA",
+   "=E21"
+  ],
+  "A41": [
+   "VALUE",
+   "3"
+  ],
+  "B41": [
+   "VALUE",
+   "3.499999"
+  ],
+  "C41": [
+   "VALUE",
+   "Ba2/BB"
+  ],
+  "D41": [
+   "VALUE",
+   "0.018394999999999998"
+  ],
+  "E41": [
+   "FORMULA",
+   "=E22"
+  ],
+  "A42": [
+   "VALUE",
+   "3.5"
+  ],
+  "B42": [
+   "VALUE",
+   "3.9999999"
+  ],
+  "C42": [
+   "VALUE",
+   "Ba1/BB+"
+  ],
+  "D42": [
+   "VALUE",
+   "0.013828"
+  ],
+  "E42": [
+   "FORMULA",
+   "=E23"
+  ],
+  "A43": [
+   "VALUE",
+   "4"
+  ],
+  "B43": [
+   "VALUE",
+   "4.499999"
+  ],
+  "C43": [
+   "VALUE",
+   "Baa2/BBB"
+  ],
+  "D43": [
+   "VALUE",
+   "0.011113"
+  ],
+  "E43": [
+   "FORMULA",
+   "=E24"
+  ],
+  "A44": [
+   "VALUE",
+   "4.5"
+  ],
+  "B44": [
+   "VALUE",
+   "5.999999"
+  ],
+  "C44": [
+   "VALUE",
+   "A3/A-"
+  ],
+  "D44": [
+   "VALUE",
+   "0.008872"
+  ],
+  "E44": [
+   "FORMULA",
+   "=E25"
+  ],
+  "A45": [
+   "VALUE",
+   "6"
+  ],
+  "B45": [
+   "VALUE",
+   "7.499999"
+  ],
+  "C45": [
+   "VALUE",
+   "A2/A"
+  ],
+  "D45": [
+   "VALUE",
+   "0.007751000000000001"
+  ],
+  "E45": [
+   "FORMULA",
+   "=E26"
+  ],
+  "A46": [
+   "VALUE",
+   "7.5"
+  ],
+  "B46": [
+   "VALUE",
+   "9.499999"
+  ],
+  "C46": [
+   "VALUE",
+   "A1/A+"
+  ],
+  "D46": [
+   "VALUE",
+   "0.0070030000000000005"
+  ],
+  "E46": [
+   "FORMULA",
+   "=E27"
+  ],
+  "A47": [
+   "VALUE",
+   "9.5"
+  ],
+  "B47": [
+   "VALUE",
+   "12.499999"
+  ],
+  "C47": [
+   "VALUE",
+   "Aa2/AA"
+  ],
+  "D47": [
+   "VALUE",
+   "0.0055060000000000005"
+  ],
+  "E47": [
+   "FORMULA",
+   "=E28"
+  ],
+  "A48": [
+   "VALUE",
+   "12.5"
+  ],
+  "B48": [
+   "VALUE",
+   "100000"
+  ],
+  "C48": [
+   "VALUE",
+   "Aaa/AAA"
+  ],
+  "D48": [
+   "VALUE",
+   "0.004"
+  ],
+  "E48": [
+   "FORMULA",
+   "=E29"
+  ],
+  "A50": [
+   "VALUE",
+   "For infrastructure companies/Utilities"
+  ],
+  "A51": [
+   "VALUE",
+   "greater than"
+  ],
+  "B51": [
+   "VALUE",
+   "≤ to"
+  ],
+  "C51": [
+   "VALUE",
+   "Rating is"
+  ],
+  "D51": [
+   "VALUE",
+   "Spread is"
+  ],
+  "E51": [
+   "VALUE",
+   "Drop in EBITDA"
+  ],
+  "A52": [
+   "VALUE",
+   "-100000"
+  ],
+  "B52": [
+   "VALUE",
+   "0.199999"
+  ],
+  "C52": [
+   "VALUE",
+   "D2/D"
+  ],
+  "D52": [
+   "VALUE",
+   "0.19"
+  ],
+  "E52": [
+   "VALUE",
+   "-0.5"
+  ],
+  "A53": [
+   "VALUE",
+   "0.2"
+  ],
+  "B53": [
+   "VALUE",
+   "0.499999"
+  ],
+  "C53": [
+   "VALUE",
+   "C2/C"
+  ],
+  "D53": [
+   "VALUE",
+   "0.155"
+  ],
+  "E53": [
+   "VALUE",
+   "-0.4"
+  ],
+  "A54": [
+   "VALUE",
+   "0.5"
+  ],
+  "B54": [
+   "VALUE",
+   "0.749999"
+  ],
+  "C54": [
+   "VALUE",
+   "Ca2/CC"
+  ],
+  "D54": [
+   "VALUE",
+   "0.101"
+  ],
+  "E54": [
+   "VALUE",
+   "-0.4"
+  ],
+  "A55": [
+   "VALUE",
+   "0.75"
+  ],
+  "B55": [
+   "VALUE",
+   "0.999999"
+  ],
+  "C55": [
+   "VALUE",
+   "Caa/CCC"
+  ],
+  "D55": [
+   "VALUE",
+   "0.0728"
+  ],
+  "E55": [
+   "VALUE",
+   "-0.4"
+  ],
+  "A56": [
+   "VALUE",
+   "1"
+  ],
+  "B56": [
+   "VALUE",
+   "1.199999"
+  ],
+  "C56": [
+   "VALUE",
+   "B3/B-"
+  ],
+  "D56": [
+   "VALUE",
+   "0.0442"
+  ],
+  "E56": [
+   "VALUE",
+   "-0.25"
+  ],
+  "A57": [
+   "VALUE",
+   "1.2"
+  ],
+  "B57": [
+   "VALUE",
+   "1.399999"
+  ],
+  "C57": [
+   "VALUE",
+   "B2/B"
+  ],
+  "D57": [
+   "VALUE",
+   "0.03"
+  ],
+  "E57": [
+   "VALUE",
+   "-0.2"
+  ],
+  "A58": [
+   "VALUE",
+   "1.4"
+  ],
+  "B58": [
+   "VALUE",
+   "1.599999"
+  ],
+  "C58": [
+   "VALUE",
+   "B1/B+"
+  ],
+  "D58": [
+   "VALUE",
+   "0.0261"
+  ],
+  "E58": [
+   "VALUE",
+   "-0.2"
+  ],
+  "A59": [
+   "VALUE",
+   "1.6"
+  ],
+  "B59": [
+   "VALUE",
+   "1.799999"
+  ],
+  "C59": [
+   "VALUE",
+   "Ba2/BB"
+  ],
+  "D59": [
+   "VALUE",
+   "0.0183"
+  ],
+  "E59": [
+   "VALUE",
+   "-0.2"
+  ],
+  "A60": [
+   "VALUE",
+   "1.8"
+  ],
+  "B60": [
+   "VALUE",
+   "1.999999"
+  ],
+  "C60": [
+   "VALUE",
+   "Ba1/BB+"
+  ],
+  "D60": [
+   "VALUE",
+   "0.0155"
+  ],
+  "E60": [
+   "VALUE",
+   "-0.2"
+  ],
+  "A61": [
+   "VALUE",
+   "2"
+  ],
+  "B61": [
+   "VALUE",
+   "2.249999"
+  ],
+  "C61": [
+   "VALUE",
+   "Baa2/BBB"
+  ],
+  "D61": [
+   "VALUE",
+   "0.012"
+  ],
+  "E61": [
+   "VALUE",
+   "-0.1"
+  ],
+  "A62": [
+   "VALUE",
+   "2.25"
+  ],
+  "B62": [
+   "VALUE",
+   "2.999999"
+  ],
+  "C62": [
+   "VALUE",
+   "A3/A-"
+  ],
+  "D62": [
+   "VALUE",
+   "0.0095"
+  ],
+  "E62": [
+   "VALUE",
+   "-0.02"
+  ],
+  "A63": [
+   "VALUE",
+   "3"
+  ],
+  "B63": [
+   "VALUE",
+   "3.499999"
+  ],
+  "C63": [
+   "VALUE",
+   "A2/A"
+  ],
+  "D63": [
+   "VALUE",
+   "0.0085"
+  ],
+  "E63": [
+   "VALUE",
+   "0"
+  ],
+  "A64": [
+   "VALUE",
+   "3.5"
+  ],
+  "B64": [
+   "VALUE",
+   "3.999999"
+  ],
+  "C64": [
+   "VALUE",
+   "A1/A+"
+  ],
+  "D64": [
+   "VALUE",
+   "0.0077"
+  ],
+  "E64": [
+   "VALUE",
+   "0"
+  ],
+  "A65": [
+   "VALUE",
+   "4"
+  ],
+  "B65": [
+   "VALUE",
+   "4.49999"
+  ],
+  "C65": [
+   "VALUE",
+   "Aa2/AA"
+  ],
+  "D65": [
+   "VALUE",
+   "0.006"
+  ],
+  "E65": [
+   "VALUE",
+   "0"
+  ],
+  "A66": [
+   "VALUE",
+   "4.5"
+  ],
+  "B66": [
+   "VALUE",
+   "100000"
+  ],
+  "C66": [
+   "VALUE",
+   "Aaa/AAA"
+  ],
+  "D66": [
+   "VALUE",
+   "0.0045"
+  ],
+  "E66": [
+   "VALUE",
+   "0"
+  ]
+ },
+ "Country ERP ": {
+  "A1": [
+   "VALUE",
+   "Mature Market ERP +"
+  ],
+  "B1": [
+   "VALUE",
+   "0.0423"
+  ],
+  "C1": [
+   "VALUE",
+   "Updated January 1, 2026"
+  ],
+  "A2": [
+   "VALUE",
+   "Changing this number will update all your country equity risk premiums."
+  ],
+  "A4": [
+   "VALUE",
+   "Country"
+  ],
+  "B4": [
+   "VALUE",
+   "Moody's rating"
+  ],
+  "C4": [
+   "VALUE",
+   "Adj. Default Spread"
+  ],
+  "D4": [
+   "VALUE",
+   "Equity Risk Premium"
+  ],
+  "E4": [
+   "VALUE",
+   "Country Risk Premium"
+  ],
+  "F4": [
+   "VALUE",
+   "Corporate Tax Rate"
+  ],
+  "A5": [
+   "VALUE",
+   "Abu Dhabi"
+  ],
+  "B5": [
+   "VALUE",
+   "Aa2"
+  ],
+  "C5": [
+   "VALUE",
+   "0.0042"
+  ],
+  "D5": [
+   "FORMULA",
+   "=$B$1+E5"
+  ],
+  "E5": [
+   "VALUE",
+   "0.0064"
+  ],
+  "F5": [
+   "VALUE",
+   "0.09"
+  ],
+  "A6": [
+   "VALUE",
+   "Albania"
+  ],
+  "B6": [
+   "VALUE",
+   "Ba3"
+  ],
+  "C6": [
+   "VALUE",
+   "0.0306"
+  ],
+  "D6": [
+   "FORMULA",
+   "=$B$1+E6"
+  ],
+  "E6": [
+   "VALUE",
+   "0.0466"
+  ],
+  "F6": [
+   "VALUE",
+   "0.15"
+  ],
+  "A7": [
+   "VALUE",
+   "Algeria"
+  ],
+  "B7": [
+   "VALUE",
+   "NR"
+  ],
+  "C7": [
+   "VALUE",
+   "0.0383"
+  ],
+  "D7": [
+   "FORMULA",
+   "=$B$1+E7"
+  ],
+  "E7": [
+   "VALUE",
+   "0.0583"
+  ],
+  "F7": [
+   "VALUE",
+   "0.1007"
+  ],
+  "A8": [
+   "VALUE",
+   "Andorra (Principality of)"
+  ],
+  "B8": [
+   "VALUE",
+   "Baa1"
+  ],
+  "C8": [
+   "VALUE",
+   "0.0136"
+  ],
+  "D8": [
+   "FORMULA",
+   "=$B$1+E8"
+  ],
+  "E8": [
+   "VALUE",
+   "0.0207"
+  ],
+  "F8": [
+   "VALUE",
+   "0.1"
+  ],
+  "A9": [
+   "VALUE",
+   "Angola"
+  ],
+  "B9": [
+   "VALUE",
+   "B3"
+  ],
+  "C9": [
+   "VALUE",
+   "0.0552"
+  ],
+  "D9": [
+   "FORMULA",
+   "=$B$1+E9"
+  ],
+  "E9": [
+   "VALUE",
+   "0.0841"
+  ],
+  "F9": [
+   "VALUE",
+   "0.25"
+  ],
+  "A10": [
+   "VALUE",
+   "Anguilla"
+  ],
+  "B10": [
+   "VALUE",
+   "NR"
+  ],
+  "C10": [
+   "VALUE",
+   "0.04915183026184869"
+  ],
+  "D10": [
+   "FORMULA",
+   "=$B$1+E10"
+  ],
+  "E10": [
+   "VALUE",
+   "0.074876823349771"
+  ],
+  "F10": [
+   "VALUE",
+   "0.2652654754337485"
+  ],
+  "A11": [
+   "VALUE",
+   "Antigua & Barbuda"
+  ],
+  "B11": [
+   "VALUE",
+   "NR"
+  ],
+  "C11": [
+   "VALUE",
+   "0.027785941866780777"
+  ],
+  "D11": [
+   "FORMULA",
+   "=$B$1+E11"
+  ],
+  "E11": [
+   "VALUE",
+   "0.04232849620618983"
+  ],
+  "F11": [
+   "VALUE",
+   "0.31546691365656965"
+  ],
+  "A12": [
+   "VALUE",
+   "Argentina"
+  ],
+  "B12": [
+   "VALUE",
+   "Caa1"
+  ],
+  "C12": [
+   "VALUE",
+   "0.0637"
+  ],
+  "D12": [
+   "FORMULA",
+   "=$B$1+E12"
+  ],
+  "E12": [
+   "VALUE",
+   "0.0971"
+  ],
+  "F12": [
+   "VALUE",
+   "0.35"
+  ],
+  "A13": [
+   "VALUE",
+   "Armenia"
+  ],
+  "B13": [
+   "VALUE",
+   "Ba3"
+  ],
+  "C13": [
+   "VALUE",
+   "0.0306"
+  ],
+  "D13": [
+   "FORMULA",
+   "=$B$1+E13"
+  ],
+  "E13": [
+   "VALUE",
+   "0.0466"
+  ],
+  "F13": [
+   "VALUE",
+   "0.18"
+  ],
+  "A14": [
+   "VALUE",
+   "Aruba"
+  ],
+  "B14": [
+   "VALUE",
+   "Baa3"
+  ],
+  "C14": [
+   "VALUE",
+   "0.0187"
+  ],
+  "D14": [
+   "FORMULA",
+   "=$B$1+E14"
+  ],
+  "E14": [
+   "VALUE",
+   "0.0285"
+  ],
+  "F14": [
+   "VALUE",
+   "0.22"
+  ],
+  "A15": [
+   "VALUE",
+   "Australia"
+  ],
+  "B15": [
+   "VALUE",
+   "Aaa"
+  ],
+  "C15": [
+   "VALUE",
+   "0"
+  ],
+  "D15": [
+   "FORMULA",
+   "=$B$1+E15"
+  ],
+  "E15": [
+   "VALUE",
+   "0"
+  ],
+  "F15": [
+   "VALUE",
+   "0.3"
+  ],
+  "A16": [
+   "VALUE",
+   "Austria"
+  ],
+  "B16": [
+   "VALUE",
+   "Aa1"
+  ],
+  "C16": [
+   "VALUE",
+   "0.0023"
+  ],
+  "D16": [
+   "FORMULA",
+   "=$B$1+E16"
+  ],
+  "E16": [
+   "VALUE",
+   "0.0036"
+  ],
+  "F16": [
+   "VALUE",
+   "0.23"
+  ],
+  "A17": [
+   "VALUE",
+   "Azerbaijan"
+  ],
+  "B17": [
+   "VALUE",
+   "Baa3"
+  ],
+  "C17": [
+   "VALUE",
+   "0.0187"
+  ],
+  "D17": [
+   "FORMULA",
+   "=$B$1+E17"
+  ],
+  "E17": [
+   "VALUE",
+   "0.0285"
+  ],
+  "F17": [
+   "VALUE",
+   "0.2"
+  ],
+  "A18": [
+   "VALUE",
+   "Bahamas"
+  ],
+  "B18": [
+   "VALUE",
+   "B1"
+  ],
+  "C18": [
+   "VALUE",
+   "0.0383"
+  ],
+  "D18": [
+   "FORMULA",
+   "=$B$1+E18"
+  ],
+  "E18": [
+   "VALUE",
+   "0.0583"
+  ],
+  "F18": [
+   "VALUE",
+   "0"
+  ],
+  "A19": [
+   "VALUE",
+   "Bahrain"
+  ],
+  "B19": [
+   "VALUE",
+   "B2"
+  ],
+  "C19": [
+   "VALUE",
+   "0.0467"
+  ],
+  "D19": [
+   "FORMULA",
+   "=$B$1+E19"
+  ],
+  "E19": [
+   "VALUE",
+   "0.0712"
+  ],
+  "F19": [
+   "VALUE",
+   "0"
+  ],
+  "A20": [
+   "VALUE",
+   "Bangladesh"
+  ],
+  "B20": [
+   "VALUE",
+   "B2"
+  ],
+  "C20": [
+   "VALUE",
+   "0.0467"
+  ],
+  "D20": [
+   "FORMULA",
+   "=$B$1+E20"
+  ],
+  "E20": [
+   "VALUE",
+   "0.0712"
+  ],
+  "F20": [
+   "VALUE",
+   "0.275"
+  ],
+  "A21": [
+   "VALUE",
+   "Barbados"
+  ],
+  "B21": [
+   "VALUE",
+   "B2"
+  ],
+  "C21": [
+   "VALUE",
+   "0.0467"
+  ],
+  "D21": [
+   "FORMULA",
+   "=$B$1+E21"
+  ],
+  "E21": [
+   "VALUE",
+   "0.0712"
+  ],
+  "F21": [
+   "VALUE",
+   "0.09"
+  ],
+  "A22": [
+   "VALUE",
+   "Belarus"
+  ],
+  "B22": [
+   "VALUE",
+   "C"
+  ],
+  "C22": [
+   "VALUE",
+   "0.175"
+  ],
+  "D22": [
+   "FORMULA",
+   "=$B$1+E22"
+  ],
+  "E22": [
+   "VALUE",
+   "0.2666"
+  ],
+  "F22": [
+   "VALUE",
+   "0.25"
+  ],
+  "A23": [
+   "VALUE",
+   "Belgium"
+  ],
+  "B23": [
+   "VALUE",
+   "Aa3"
+  ],
+  "C23": [
+   "VALUE",
+   "0.0051"
+  ],
+  "D23": [
+   "FORMULA",
+   "=$B$1+E23"
+  ],
+  "E23": [
+   "VALUE",
+   "0.0078"
+  ],
+  "F23": [
+   "VALUE",
+   "0.25"
+  ],
+  "A24": [
+   "VALUE",
+   "Belize"
+  ],
+  "B24": [
+   "VALUE",
+   "Caa1"
+  ],
+  "C24": [
+   "VALUE",
+   "0.0637"
+  ],
+  "D24": [
+   "FORMULA",
+   "=$B$1+E24"
+  ],
+  "E24": [
+   "VALUE",
+   "0.0971"
+  ],
+  "F24": [
+   "VALUE",
+   "0"
+  ],
+  "A25": [
+   "VALUE",
+   "Benin"
+  ],
+  "B25": [
+   "VALUE",
+   "B1"
+  ],
+  "C25": [
+   "VALUE",
+   "0.0383"
+  ],
+  "D25": [
+   "FORMULA",
+   "=$B$1+E25"
+  ],
+  "E25": [
+   "VALUE",
+   "0.0583"
+  ],
+  "F25": [
+   "VALUE",
+   "0.3"
+  ],
+  "A26": [
+   "VALUE",
+   "Bermuda"
+  ],
+  "B26": [
+   "VALUE",
+   "A2"
+  ],
+  "C26": [
+   "VALUE",
+   "0.0072"
+  ],
+  "D26": [
+   "FORMULA",
+   "=$B$1+E26"
+  ],
+  "E26": [
+   "VALUE",
+   "0.011"
+  ],
+  "F26": [
+   "VALUE",
+   "0"
+  ],
+  "A27": [
+   "VALUE",
+   "Bolivia"
+  ],
+  "B27": [
+   "VALUE",
+   "Ca"
+  ],
+  "C27": [
+   "VALUE",
+   "0.102"
+  ],
+  "D27": [
+   "FORMULA",
+   "=$B$1+E27"
+  ],
+  "E27": [
+   "VALUE",
+   "0.1554"
+  ],
+  "F27": [
+   "VALUE",
+   "0.25"
+  ],
+  "A28": [
+   "VALUE",
+   "Bosnia and Herzegovina"
+  ],
+  "B28": [
+   "VALUE",
+   "B3"
+  ],
+  "C28": [
+   "VALUE",
+   "0.0552"
+  ],
+  "D28": [
+   "FORMULA",
+   "=$B$1+E28"
+  ],
+  "E28": [
+   "VALUE",
+   "0.0841"
+  ],
+  "F28": [
+   "VALUE",
+   "0.1"
+  ],
+  "A29": [
+   "VALUE",
+   "Botswana"
+  ],
+  "B29": [
+   "VALUE",
+   "Baa1"
+  ],
+  "C29": [
+   "VALUE",
+   "0.0136"
+  ],
+  "D29": [
+   "FORMULA",
+   "=$B$1+E29"
+  ],
+  "E29": [
+   "VALUE",
+   "0.0207"
+  ],
+  "F29": [
+   "VALUE",
+   "0.22"
+  ],
+  "A30": [
+   "VALUE",
+   "Brazil"
+  ],
+  "B30": [
+   "VALUE",
+   "Ba1"
+  ],
+  "C30": [
+   "VALUE",
+   "0.0213"
+  ],
+  "D30": [
+   "FORMULA",
+   "=$B$1+E30"
+  ],
+  "E30": [
+   "VALUE",
+   "0.0324"
+  ],
+  "F30": [
+   "VALUE",
+   "0.34"
+  ],
+  "A31": [
+   "VALUE",
+   "British Virgin Islands"
+  ],
+  "B31": [
+   "VALUE",
+   "NR"
+  ],
+  "C31": [
+   "VALUE",
+   "0.04915183026184869"
+  ],
+  "D31": [
+   "FORMULA",
+   "=$B$1+E31"
+  ],
+  "E31": [
+   "VALUE",
+   "0.074876823349771"
+  ],
+  "F31": [
+   "VALUE",
+   "0.2652654754337485"
+  ],
+  "A32": [
+   "VALUE",
+   "Brunei"
+  ],
+  "B32": [
+   "VALUE",
+   "NR"
+  ],
+  "C32": [
+   "VALUE",
+   "0.0051"
+  ],
+  "D32": [
+   "FORMULA",
+   "=$B$1+E32"
+  ],
+  "E32": [
+   "VALUE",
+   "0.0078"
+  ],
+  "F32": [
+   "VALUE",
+   "0.0502"
+  ],
+  "A33": [
+   "VALUE",
+   "Bulgaria"
+  ],
+  "B33": [
+   "VALUE",
+   "Baa1"
+  ],
+  "C33": [
+   "VALUE",
+   "0.0136"
+  ],
+  "D33": [
+   "FORMULA",
+   "=$B$1+E33"
+  ],
+  "E33": [
+   "VALUE",
+   "0.0207"
+  ],
+  "F33": [
+   "VALUE",
+   "0.1"
+  ],
+  "A34": [
+   "VALUE",
+   "Burkina Faso"
+  ],
+  "B34": [
+   "VALUE",
+   "Caa1"
+  ],
+  "C34": [
+   "VALUE",
+   "0.0637"
+  ],
+  "D34": [
+   "FORMULA",
+   "=$B$1+E34"
+  ],
+  "E34": [
+   "VALUE",
+   "0.0971"
+  ],
+  "F34": [
+   "VALUE",
+   "0.275"
+  ],
+  "A35": [
+   "VALUE",
+   "Cambodia"
+  ],
+  "B35": [
+   "VALUE",
+   "B2"
+  ],
+  "C35": [
+   "VALUE",
+   "0.0467"
+  ],
+  "D35": [
+   "FORMULA",
+   "=$B$1+E35"
+  ],
+  "E35": [
+   "VALUE",
+   "0.0712"
+  ],
+  "F35": [
+   "VALUE",
+   "0.2"
+  ],
+  "A36": [
+   "VALUE",
+   "Cameroon"
+  ],
+  "B36": [
+   "VALUE",
+   "Caa1"
+  ],
+  "C36": [
+   "VALUE",
+   "0.0637"
+  ],
+  "D36": [
+   "FORMULA",
+   "=$B$1+E36"
+  ],
+  "E36": [
+   "VALUE",
+   "0.0971"
+  ],
+  "F36": [
+   "VALUE",
+   "0.33"
+  ],
+  "A37": [
+   "VALUE",
+   "Canada"
+  ],
+  "B37": [
+   "VALUE",
+   "Aaa"
+  ],
+  "C37": [
+   "VALUE",
+   "0"
+  ],
+  "D37": [
+   "FORMULA",
+   "=$B$1+E37"
+  ],
+  "E37": [
+   "VALUE",
+   "0"
+  ],
+  "F37": [
+   "VALUE",
+   "0.2614"
+  ],
+  "A38": [
+   "VALUE",
+   "Cape Verde"
+  ],
+  "B38": [
+   "VALUE",
+   "B2"
+  ],
+  "C38": [
+   "VALUE",
+   "0.0467"
+  ],
+  "D38": [
+   "FORMULA",
+   "=$B$1+E38"
+  ],
+  "E38": [
+   "VALUE",
+   "0.0712"
+  ],
+  "F38": [
+   "VALUE",
+   "0.2686"
+  ],
+  "A39": [
+   "VALUE",
+   "Cayman Islands"
+  ],
+  "B39": [
+   "VALUE",
+   "NR"
+  ],
+  "C39": [
+   "VALUE",
+   "0.0051"
+  ],
+  "D39": [
+   "FORMULA",
+   "=$B$1+E39"
+  ],
+  "E39": [
+   "VALUE",
+   "0.0078"
+  ],
+  "F39": [
+   "VALUE",
+   "0"
+  ],
+  "A40": [
+   "VALUE",
+   "Channel Islands"
+  ],
+  "B40": [
+   "VALUE",
+   "NR"
+  ],
+  "C40": [
+   "VALUE",
+   "0.006804264459189996"
+  ],
+  "D40": [
+   "FORMULA",
+   "=$B$1+E40"
+  ],
+  "E40": [
+   "VALUE",
+   "0.010365467678857737"
+  ],
+  "F40": [
+   "VALUE",
+   "0.25557231156583926"
+  ],
+  "A41": [
+   "VALUE",
+   "Chile"
+  ],
+  "B41": [
+   "VALUE",
+   "A2"
+  ],
+  "C41": [
+   "VALUE",
+   "0.0072"
+  ],
+  "D41": [
+   "FORMULA",
+   "=$B$1+E41"
+  ],
+  "E41": [
+   "VALUE",
+   "0.011"
+  ],
+  "F41": [
+   "VALUE",
+   "0.27"
+  ],
+  "A42": [
+   "VALUE",
+   "China"
+  ],
+  "B42": [
+   "VALUE",
+   "A1"
+  ],
+  "C42": [
+   "VALUE",
+   "0.006"
+  ],
+  "D42": [
+   "FORMULA",
+   "=$B$1+E42"
+  ],
+  "E42": [
+   "VALUE",
+   "0.0091"
+  ],
+  "F42": [
+   "VALUE",
+   "0.25"
+  ],
+  "A43": [
+   "VALUE",
+   "Colombia"
+  ],
+  "B43": [
+   "VALUE",
+   "Baa3"
+  ],
+  "C43": [
+   "VALUE",
+   "0.0187"
+  ],
+  "D43": [
+   "FORMULA",
+   "=$B$1+E43"
+  ],
+  "E43": [
+   "VALUE",
+   "0.0285"
+  ],
+  "F43": [
+   "VALUE",
+   "0.35"
+  ],
+  "A44": [
+   "VALUE",
+   "Congo (Democratic Republic of)"
+  ],
+  "B44": [
+   "VALUE",
+   "B3"
+  ],
+  "C44": [
+   "VALUE",
+   "0.0552"
+  ],
+  "D44": [
+   "FORMULA",
+   "=$B$1+E44"
+  ],
+  "E44": [
+   "VALUE",
+   "0.0841"
+  ],
+  "F44": [
+   "VALUE",
+   "0.3"
+  ],
+  "A45": [
+   "VALUE",
+   "Congo (Republic of)"
+  ],
+  "B45": [
+   "VALUE",
+   "Caa2"
+  ],
+  "C45": [
+   "VALUE",
+   "0.0765"
+  ],
+  "D45": [
+   "FORMULA",
+   "=$B$1+E45"
+  ],
+  "E45": [
+   "VALUE",
+   "0.1166"
+  ],
+  "F45": [
+   "VALUE",
+   "0.2686"
+  ],
+  "A46": [
+   "VALUE",
+   "Cook Islands"
+  ],
+  "B46": [
+   "VALUE",
+   "B1"
+  ],
+  "C46": [
+   "VALUE",
+   "0.0383"
+  ],
+  "D46": [
+   "FORMULA",
+   "=$B$1+E46"
+  ],
+  "E46": [
+   "VALUE",
+   "0.0583"
+  ],
+  "F46": [
+   "VALUE",
+   "0.2"
+  ],
+  "A47": [
+   "VALUE",
+   "Costa Rica"
+  ],
+  "B47": [
+   "VALUE",
+   "Ba2"
+  ],
+  "C47": [
+   "VALUE",
+   "0.0256"
+  ],
+  "D47": [
+   "FORMULA",
+   "=$B$1+E47"
+  ],
+  "E47": [
+   "VALUE",
+   "0.039"
+  ],
+  "F47": [
+   "VALUE",
+   "0.3"
+  ],
+  "A48": [
+   "VALUE",
+   "Croatia"
+  ],
+  "B48": [
+   "VALUE",
+   "A3"
+  ],
+  "C48": [
+   "VALUE",
+   "0.0102"
+  ],
+  "D48": [
+   "FORMULA",
+   "=$B$1+E48"
+  ],
+  "E48": [
+   "VALUE",
+   "0.0155"
+  ],
+  "F48": [
+   "VALUE",
+   "0.18"
+  ],
+  "A49": [
+   "VALUE",
+   "Cuba"
+  ],
+  "B49": [
+   "VALUE",
+   "Ca"
+  ],
+  "C49": [
+   "VALUE",
+   "0.102"
+  ],
+  "D49": [
+   "FORMULA",
+   "=$B$1+E49"
+  ],
+  "E49": [
+   "VALUE",
+   "0.1554"
+  ],
+  "F49": [
+   "VALUE",
+   "0.35"
+  ],
+  "A50": [
+   "VALUE",
+   "Curaçao"
+  ],
+  "B50": [
+   "VALUE",
+   "NR"
+  ],
+  "C50": [
+   "VALUE",
+   "0.027785941866780777"
+  ],
+  "D50": [
+   "FORMULA",
+   "=$B$1+E50"
+  ],
+  "E50": [
+   "VALUE",
+   "0.04232849620618983"
+  ],
+  "F50": [
+   "VALUE",
+   "0.31546691365656965"
+  ],
+  "A51": [
+   "VALUE",
+   "Cyprus"
+  ],
+  "B51": [
+   "VALUE",
+   "A3"
+  ],
+  "C51": [
+   "VALUE",
+   "0.0102"
+  ],
+  "D51": [
+   "FORMULA",
+   "=$B$1+E51"
+  ],
+  "E51": [
+   "VALUE",
+   "0.0155"
+  ],
+  "F51": [
+   "VALUE",
+   "0.125"
+  ],
+  "A52": [
+   "VALUE",
+   "Czech Republic"
+  ],
+  "B52": [
+   "VALUE",
+   "Aa3"
+  ],
+  "C52": [
+   "VALUE",
+   "0.0051"
+  ],
+  "D52": [
+   "FORMULA",
+   "=$B$1+E52"
+  ],
+  "E52": [
+   "VALUE",
+   "0.0078"
+  ],
+  "F52": [
+   "VALUE",
+   "0.21"
+  ],
+  "A53": [
+   "VALUE",
+   "Denmark"
+  ],
+  "B53": [
+   "VALUE",
+   "Aaa"
+  ],
+  "C53": [
+   "VALUE",
+   "0"
+  ],
+  "D53": [
+   "FORMULA",
+   "=$B$1+E53"
+  ],
+  "E53": [
+   "VALUE",
+   "0"
+  ],
+  "F53": [
+   "VALUE",
+   "0.22"
+  ],
+  "A54": [
+   "VALUE",
+   "Dominican Republic"
+  ],
+  "B54": [
+   "VALUE",
+   "Ba2"
+  ],
+  "C54": [
+   "VALUE",
+   "0.0256"
+  ],
+  "D54": [
+   "FORMULA",
+   "=$B$1+E54"
+  ],
+  "E54": [
+   "VALUE",
+   "0.039"
+  ],
+  "F54": [
+   "VALUE",
+   "0.27"
+  ],
+  "A55": [
+   "VALUE",
+   "Ecuador"
+  ],
+  "B55": [
+   "VALUE",
+   "Caa3"
+  ],
+  "C55": [
+   "VALUE",
+   "0.085"
+  ],
+  "D55": [
+   "FORMULA",
+   "=$B$1+E55"
+  ],
+  "E55": [
+   "VALUE",
+   "0.1295"
+  ],
+  "F55": [
+   "VALUE",
+   "0.25"
+  ],
+  "A56": [
+   "VALUE",
+   "Egypt"
+  ],
+  "B56": [
+   "VALUE",
+   "Caa1"
+  ],
+  "C56": [
+   "VALUE",
+   "0.0637"
+  ],
+  "D56": [
+   "FORMULA",
+   "=$B$1+E56"
+  ],
+  "E56": [
+   "VALUE",
+   "0.0971"
+  ],
+  "F56": [
+   "VALUE",
+   "0.225"
+  ],
+  "A57": [
+   "VALUE",
+   "El Salvador"
+  ],
+  "B57": [
+   "VALUE",
+   "B3"
+  ],
+  "C57": [
+   "VALUE",
+   "0.0552"
+  ],
+  "D57": [
+   "FORMULA",
+   "=$B$1+E57"
+  ],
+  "E57": [
+   "VALUE",
+   "0.0841"
+  ],
+  "F57": [
+   "VALUE",
+   "0.3"
+  ],
+  "A58": [
+   "VALUE",
+   "Estonia"
+  ],
+  "B58": [
+   "VALUE",
+   "A1"
+  ],
+  "C58": [
+   "VALUE",
+   "0.006"
+  ],
+  "D58": [
+   "FORMULA",
+   "=$B$1+E58"
+  ],
+  "E58": [
+   "VALUE",
+   "0.0091"
+  ],
+  "F58": [
+   "VALUE",
+   "0.2"
+  ],
+  "A59": [
+   "VALUE",
+   "Ethiopia"
+  ],
+  "B59": [
+   "VALUE",
+   "Caa2"
+  ],
+  "C59": [
+   "VALUE",
+   "0.0765"
+  ],
+  "D59": [
+   "FORMULA",
+   "=$B$1+E59"
+  ],
+  "E59": [
+   "VALUE",
+   "0.1166"
+  ],
+  "F59": [
+   "VALUE",
+   "0.3"
+  ],
+  "A60": [
+   "VALUE",
+   "Falkland Islands"
+  ],
+  "B60": [
+   "VALUE",
+   "NR"
+  ],
+  "C60": [
+   "VALUE",
+   "0.027785941866780777"
+  ],
+  "D60": [
+   "FORMULA",
+   "=$B$1+E60"
+  ],
+  "E60": [
+   "VALUE",
+   "0.04232849620618983"
+  ],
+  "F60": [
+   "VALUE",
+   "0.31546691365656965"
+  ],
+  "A61": [
+   "VALUE",
+   "Fiji"
+  ],
+  "B61": [
+   "VALUE",
+   "B1"
+  ],
+  "C61": [
+   "VALUE",
+   "0.0383"
+  ],
+  "D61": [
+   "FORMULA",
+   "=$B$1+E61"
+  ],
+  "E61": [
+   "VALUE",
+   "0.0583"
+  ],
+  "F61": [
+   "VALUE",
+   "0.25"
+  ],
+  "A62": [
+   "VALUE",
+   "Finland"
+  ],
+  "B62": [
+   "VALUE",
+   "Aa1"
+  ],
+  "C62": [
+   "VALUE",
+   "0.0023"
+  ],
+  "D62": [
+   "FORMULA",
+   "=$B$1+E62"
+  ],
+  "E62": [
+   "VALUE",
+   "0.0036"
+  ],
+  "F62": [
+   "VALUE",
+   "0.2"
+  ],
+  "A63": [
+   "VALUE",
+   "France"
+  ],
+  "B63": [
+   "VALUE",
+   "Aa3"
+  ],
+  "C63": [
+   "VALUE",
+   "0.0051"
+  ],
+  "D63": [
+   "FORMULA",
+   "=$B$1+E63"
+  ],
+  "E63": [
+   "VALUE",
+   "0.0078"
+  ],
+  "F63": [
+   "VALUE",
+   "0.2583"
+  ],
+  "A64": [
+   "VALUE",
+   "French Guiana"
+  ],
+  "B64": [
+   "VALUE",
+   "NR"
+  ],
+  "C64": [
+   "VALUE",
+   "0.027785941866780777"
+  ],
+  "D64": [
+   "FORMULA",
+   "=$B$1+E64"
+  ],
+  "E64": [
+   "VALUE",
+   "0.04232849620618983"
+  ],
+  "F64": [
+   "VALUE",
+   "0.31546691365656965"
+  ],
+  "A65": [
+   "VALUE",
+   "Gabon"
+  ],
+  "B65": [
+   "VALUE",
+   "Caa2"
+  ],
+  "C65": [
+   "VALUE",
+   "0.0765"
+  ],
+  "D65": [
+   "FORMULA",
+   "=$B$1+E65"
+  ],
+  "E65": [
+   "VALUE",
+   "0.1166"
+  ],
+  "F65": [
+   "VALUE",
+   "0.3"
+  ],
+  "A66": [
+   "VALUE",
+   "Gambia"
+  ],
+  "B66": [
+   "VALUE",
+   "NR"
+  ],
+  "C66": [
+   "VALUE",
+   "0.0467"
+  ],
+  "D66": [
+   "FORMULA",
+   "=$B$1+E66"
+  ],
+  "E66": [
+   "VALUE",
+   "0.0712"
+  ],
+  "F66": [
+   "VALUE",
+   "0.1136"
+  ],
+  "A67": [
+   "VALUE",
+   "Georgia"
+  ],
+  "B67": [
+   "VALUE",
+   "Ba2"
+  ],
+  "C67": [
+   "VALUE",
+   "0.0256"
+  ],
+  "D67": [
+   "FORMULA",
+   "=$B$1+E67"
+  ],
+  "E67": [
+   "VALUE",
+   "0.039"
+  ],
+  "F67": [
+   "VALUE",
+   "0.15"
+  ],
+  "A68": [
+   "VALUE",
+   "Germany"
+  ],
+  "B68": [
+   "VALUE",
+   "Aaa"
+  ],
+  "C68": [
+   "VALUE",
+   "0"
+  ],
+  "D68": [
+   "FORMULA",
+   "=$B$1+E68"
+  ],
+  "E68": [
+   "VALUE",
+   "0"
+  ],
+  "F68": [
+   "VALUE",
+   "0.2993"
+  ],
+  "A69": [
+   "VALUE",
+   "Ghana"
+  ],
+  "B69": [
+   "VALUE",
+   "Caa1"
+  ],
+  "C69": [
+   "VALUE",
+   "0.0637"
+  ],
+  "D69": [
+   "FORMULA",
+   "=$B$1+E69"
+  ],
+  "E69": [
+   "VALUE",
+   "0.0971"
+  ],
+  "F69": [
+   "VALUE",
+   "0.25"
+  ],
+  "A70": [
+   "VALUE",
+   "Gibraltar"
+  ],
+  "B70": [
+   "VALUE",
+   "NR"
+  ],
+  "C70": [
+   "VALUE",
+   "0.006804264459189996"
+  ],
+  "D70": [
+   "FORMULA",
+   "=$B$1+E70"
+  ],
+  "E70": [
+   "VALUE",
+   "0.010365467678857737"
+  ],
+  "F70": [
+   "VALUE",
+   "0.25557231156583926"
+  ],
+  "A71": [
+   "VALUE",
+   "Greece"
+  ],
+  "B71": [
+   "VALUE",
+   "Baa3"
+  ],
+  "C71": [
+   "VALUE",
+   "0.0187"
+  ],
+  "D71": [
+   "FORMULA",
+   "=$B$1+E71"
+  ],
+  "E71": [
+   "VALUE",
+   "0.0285"
+  ],
+  "F71": [
+   "VALUE",
+   "0.22"
+  ],
+  "A72": [
+   "VALUE",
+   "Greenland"
+  ],
+  "B72": [
+   "VALUE",
+   "Aaa"
+  ],
+  "C72": [
+   "VALUE",
+   "0"
+  ],
+  "D72": [
+   "FORMULA",
+   "=$B$1+E72"
+  ],
+  "E72": [
+   "VALUE",
+   "0"
+  ],
+  "F72": [
+   "VALUE",
+   "0.22"
+  ],
+  "A73": [
+   "VALUE",
+   "Guatemala"
+  ],
+  "B73": [
+   "VALUE",
+   "Ba1"
+  ],
+  "C73": [
+   "VALUE",
+   "0.0213"
+  ],
+  "D73": [
+   "FORMULA",
+   "=$B$1+E73"
+  ],
+  "E73": [
+   "VALUE",
+   "0.0324"
+  ],
+  "F73": [
+   "VALUE",
+   "0.25"
+  ],
+  "A74": [
+   "VALUE",
+   "Guernsey (States of)"
+  ],
+  "B74": [
+   "VALUE",
+   "A1"
+  ],
+  "C74": [
+   "VALUE",
+   "0.006"
+  ],
+  "D74": [
+   "FORMULA",
+   "=$B$1+E74"
+  ],
+  "E74": [
+   "VALUE",
+   "0.0091"
+  ],
+  "F74": [
+   "VALUE",
+   "0"
+  ],
+  "A75": [
+   "VALUE",
+   "Guinea"
+  ],
+  "B75": [
+   "VALUE",
+   "NR"
+  ],
+  "C75": [
+   "VALUE",
+   "0.0765"
+  ],
+  "D75": [
+   "FORMULA",
+   "=$B$1+E75"
+  ],
+  "E75": [
+   "VALUE",
+   "0.1166"
+  ],
+  "F75": [
+   "VALUE",
+   "0.159"
+  ],
+  "A76": [
+   "VALUE",
+   "Guinea-Bissau"
+  ],
+  "B76": [
+   "VALUE",
+   "NR"
+  ],
+  "C76": [
+   "VALUE",
+   "0.0637"
+  ],
+  "D76": [
+   "FORMULA",
+   "=$B$1+E76"
+  ],
+  "E76": [
+   "VALUE",
+   "0.0971"
+  ],
+  "F76": [
+   "VALUE",
+   "0.1395"
+  ],
+  "A77": [
+   "VALUE",
+   "Guyana"
+  ],
+  "B77": [
+   "VALUE",
+   "NR"
+  ],
+  "C77": [
+   "VALUE",
+   "0.0136"
+  ],
+  "D77": [
+   "FORMULA",
+   "=$B$1+E77"
+  ],
+  "E77": [
+   "VALUE",
+   "0.0207"
+  ],
+  "F77": [
+   "VALUE",
+   "0.0631"
+  ],
+  "A78": [
+   "VALUE",
+   "Haiti"
+  ],
+  "B78": [
+   "VALUE",
+   "NR"
+  ],
+  "C78": [
+   "VALUE",
+   "0.085"
+  ],
+  "D78": [
+   "FORMULA",
+   "=$B$1+E78"
+  ],
+  "E78": [
+   "VALUE",
+   "0.1295"
+  ],
+  "F78": [
+   "VALUE",
+   "0.1719"
+  ],
+  "A79": [
+   "VALUE",
+   "Honduras"
+  ],
+  "B79": [
+   "VALUE",
+   "B1"
+  ],
+  "C79": [
+   "VALUE",
+   "0.0383"
+  ],
+  "D79": [
+   "FORMULA",
+   "=$B$1+E79"
+  ],
+  "E79": [
+   "VALUE",
+   "0.0583"
+  ],
+  "F79": [
+   "VALUE",
+   "0.3"
+  ],
+  "A80": [
+   "VALUE",
+   "Hong Kong"
+  ],
+  "B80": [
+   "VALUE",
+   "Aa3"
+  ],
+  "C80": [
+   "VALUE",
+   "0.0051"
+  ],
+  "D80": [
+   "FORMULA",
+   "=$B$1+E80"
+  ],
+  "E80": [
+   "VALUE",
+   "0.0078"
+  ],
+  "F80": [
+   "VALUE",
+   "0.165"
+  ],
+  "A81": [
+   "VALUE",
+   "Hungary"
+  ],
+  "B81": [
+   "VALUE",
+   "Baa2"
+  ],
+  "C81": [
+   "VALUE",
+   "0.0162"
+  ],
+  "D81": [
+   "FORMULA",
+   "=$B$1+E81"
+  ],
+  "E81": [
+   "VALUE",
+   "0.0246"
+  ],
+  "F81": [
+   "VALUE",
+   "0.09"
+  ],
+  "A82": [
+   "VALUE",
+   "Iceland"
+  ],
+  "B82": [
+   "VALUE",
+   "A1"
+  ],
+  "C82": [
+   "VALUE",
+   "0.006"
+  ],
+  "D82": [
+   "FORMULA",
+   "=$B$1+E82"
+  ],
+  "E82": [
+   "VALUE",
+   "0.0091"
+  ],
+  "F82": [
+   "VALUE",
+   "0.21"
+  ],
+  "A83": [
+   "VALUE",
+   "India"
+  ],
+  "B83": [
+   "VALUE",
+   "Baa3"
+  ],
+  "C83": [
+   "VALUE",
+   "0.0187"
+  ],
+  "D83": [
+   "FORMULA",
+   "=$B$1+E83"
+  ],
+  "E83": [
+   "VALUE",
+   "0.0285"
+  ],
+  "F83": [
+   "VALUE",
+   "0.3"
+  ],
+  "A84": [
+   "VALUE",
+   "Indonesia"
+  ],
+  "B84": [
+   "VALUE",
+   "Baa2"
+  ],
+  "C84": [
+   "VALUE",
+   "0.0162"
+  ],
+  "D84": [
+   "FORMULA",
+   "=$B$1+E84"
+  ],
+  "E84": [
+   "VALUE",
+   "0.0246"
+  ],
+  "F84": [
+   "VALUE",
+   "0.22"
+  ],
+  "A85": [
+   "VALUE",
+   "Iran"
+  ],
+  "B85": [
+   "VALUE",
+   "NR"
+  ],
+  "C85": [
+   "VALUE",
+   "0.0637"
+  ],
+  "D85": [
+   "FORMULA",
+   "=$B$1+E85"
+  ],
+  "E85": [
+   "VALUE",
+   "0.0971"
+  ],
+  "F85": [
+   "VALUE",
+   "0.1395"
+  ],
+  "A86": [
+   "VALUE",
+   "Iraq"
+  ],
+  "B86": [
+   "VALUE",
+   "Caa1"
+  ],
+  "C86": [
+   "VALUE",
+   "0.0637"
+  ],
+  "D86": [
+   "FORMULA",
+   "=$B$1+E86"
+  ],
+  "E86": [
+   "VALUE",
+   "0.0971"
+  ],
+  "F86": [
+   "VALUE",
+   "0.15"
+  ],
+  "A87": [
+   "VALUE",
+   "Ireland"
+  ],
+  "B87": [
+   "VALUE",
+   "Aa3"
+  ],
+  "C87": [
+   "VALUE",
+   "0.0051"
+  ],
+  "D87": [
+   "FORMULA",
+   "=$B$1+E87"
+  ],
+  "E87": [
+   "VALUE",
+   "0.0078"
+  ],
+  "F87": [
+   "VALUE",
+   "0.125"
+  ],
+  "A88": [
+   "VALUE",
+   "Isle of Man"
+  ],
+  "B88": [
+   "VALUE",
+   "Aa3"
+  ],
+  "C88": [
+   "VALUE",
+   "0.0051"
+  ],
+  "D88": [
+   "FORMULA",
+   "=$B$1+E88"
+  ],
+  "E88": [
+   "VALUE",
+   "0.0078"
+  ],
+  "F88": [
+   "VALUE",
+   "0"
+  ],
+  "A89": [
+   "VALUE",
+   "Israel"
+  ],
+  "B89": [
+   "VALUE",
+   "Baa1"
+  ],
+  "C89": [
+   "VALUE",
+   "0.0136"
+  ],
+  "D89": [
+   "FORMULA",
+   "=$B$1+E89"
+  ],
+  "E89": [
+   "VALUE",
+   "0.0207"
+  ],
+  "F89": [
+   "VALUE",
+   "0.23"
+  ],
+  "A90": [
+   "VALUE",
+   "Italy"
+  ],
+  "B90": [
+   "VALUE",
+   "Baa2"
+  ],
+  "C90": [
+   "VALUE",
+   "0.0162"
+  ],
+  "D90": [
+   "FORMULA",
+   "=$B$1+E90"
+  ],
+  "E90": [
+   "VALUE",
+   "0.0246"
+  ],
+  "F90": [
+   "VALUE",
+   "0.2781"
+  ],
+  "A91": [
+   "VALUE",
+   "Ivory Coast"
+  ],
+  "B91": [
+   "VALUE",
+   "Ba2"
+  ],
+  "C91": [
+   "VALUE",
+   "0.0256"
+  ],
+  "D91": [
+   "FORMULA",
+   "=$B$1+E91"
+  ],
+  "E91": [
+   "VALUE",
+   "0.039"
+  ],
+  "F91": [
+   "VALUE",
+   "0.25"
+  ],
+  "A92": [
+   "VALUE",
+   "Jamaica"
+  ],
+  "B92": [
+   "VALUE",
+   "Ba3"
+  ],
+  "C92": [
+   "VALUE",
+   "0.0306"
+  ],
+  "D92": [
+   "FORMULA",
+   "=$B$1+E92"
+  ],
+  "E92": [
+   "VALUE",
+   "0.0466"
+  ],
+  "F92": [
+   "VALUE",
+   "0.25"
+  ],
+  "A93": [
+   "VALUE",
+   "Japan"
+  ],
+  "B93": [
+   "VALUE",
+   "A1"
+  ],
+  "C93": [
+   "VALUE",
+   "0.006"
+  ],
+  "D93": [
+   "FORMULA",
+   "=$B$1+E93"
+  ],
+  "E93": [
+   "VALUE",
+   "0.0091"
+  ],
+  "F93": [
+   "VALUE",
+   "0.2974"
+  ],
+  "A94": [
+   "VALUE",
+   "Jersey (States of)"
+  ],
+  "B94": [
+   "VALUE",
+   "Aa3"
+  ],
+  "C94": [
+   "VALUE",
+   "0.0051"
+  ],
+  "D94": [
+   "FORMULA",
+   "=$B$1+E94"
+  ],
+  "E94": [
+   "VALUE",
+   "0.0078"
+  ],
+  "F94": [
+   "VALUE",
+   "0"
+  ],
+  "A95": [
+   "VALUE",
+   "Jordan"
+  ],
+  "B95": [
+   "VALUE",
+   "Ba3"
+  ],
+  "C95": [
+   "VALUE",
+   "0.0306"
+  ],
+  "D95": [
+   "FORMULA",
+   "=$B$1+E95"
+  ],
+  "E95": [
+   "VALUE",
+   "0.0466"
+  ],
+  "F95": [
+   "VALUE",
+   "0.2"
+  ],
+  "A96": [
+   "VALUE",
+   "Kazakhstan"
+  ],
+  "B96": [
+   "VALUE",
+   "Baa1"
+  ],
+  "C96": [
+   "VALUE",
+   "0.0136"
+  ],
+  "D96": [
+   "FORMULA",
+   "=$B$1+E96"
+  ],
+  "E96": [
+   "VALUE",
+   "0.0207"
+  ],
+  "F96": [
+   "VALUE",
+   "0.2"
+  ],
+  "A97": [
+   "VALUE",
+   "Kenya"
+  ],
+  "B97": [
+   "VALUE",
+   "Caa1"
+  ],
+  "C97": [
+   "VALUE",
+   "0.0637"
+  ],
+  "D97": [
+   "FORMULA",
+   "=$B$1+E97"
+  ],
+  "E97": [
+   "VALUE",
+   "0.0971"
+  ],
+  "F97": [
+   "VALUE",
+   "0.3"
+  ],
+  "A98": [
+   "VALUE",
+   "Korea, D.P.R."
+  ],
+  "B98": [
+   "VALUE",
+   "NR"
+  ],
+  "C98": [
+   "VALUE",
+   "0.102"
+  ],
+  "D98": [
+   "FORMULA",
+   "=$B$1+E98"
+  ],
+  "E98": [
+   "VALUE",
+   "0.1554"
+  ],
+  "F98": [
+   "VALUE",
+   "0.1978"
+  ],
+  "A99": [
+   "VALUE",
+   "Kuwait"
+  ],
+  "B99": [
+   "VALUE",
+   "A1"
+  ],
+  "C99": [
+   "VALUE",
+   "0.006"
+  ],
+  "D99": [
+   "FORMULA",
+   "=$B$1+E99"
+  ],
+  "E99": [
+   "VALUE",
+   "0.0091"
+  ],
+  "F99": [
+   "VALUE",
+   "0.15"
+  ],
+  "A100": [
+   "VALUE",
+   "Kyrgyzstan"
+  ],
+  "B100": [
+   "VALUE",
+   "B3"
+  ],
+  "C100": [
+   "VALUE",
+   "0.0552"
+  ],
+  "D100": [
+   "FORMULA",
+   "=$B$1+E100"
+  ],
+  "E100": [
+   "VALUE",
+   "0.0841"
+  ],
+  "F100": [
+   "VALUE",
+   "0.1"
+  ],
+  "A101": [
+   "VALUE",
+   "Laos"
+  ],
+  "B101": [
+   "VALUE",
+   "Caa2"
+  ],
+  "C101": [
+   "VALUE",
+   "0.0765"
+  ],
+  "D101": [
+   "FORMULA",
+   "=$B$1+E101"
+  ],
+  "E101": [
+   "VALUE",
+   "0.1166"
+  ],
+  "F101": [
+   "VALUE",
+   "0.2"
+  ],
+  "A102": [
+   "VALUE",
+   "Latvia"
+  ],
+  "B102": [
+   "VALUE",
+   "A3"
+  ],
+  "C102": [
+   "VALUE",
+   "0.0102"
+  ],
+  "D102": [
+   "FORMULA",
+   "=$B$1+E102"
+  ],
+  "E102": [
+   "VALUE",
+   "0.0155"
+  ],
+  "F102": [
+   "VALUE",
+   "0.2"
+  ],
+  "A103": [
+   "VALUE",
+   "Lebanon"
+  ],
+  "B103": [
+   "VALUE",
+   "C"
+  ],
+  "C103": [
+   "VALUE",
+   "0.175"
+  ],
+  "D103": [
+   "FORMULA",
+   "=$B$1+E103"
+  ],
+  "E103": [
+   "VALUE",
+   "0.2666"
+  ],
+  "F103": [
+   "VALUE",
+   "0.17"
+  ],
+  "A104": [
+   "VALUE",
+   "Liberia"
+  ],
+  "B104": [
+   "VALUE",
+   "NR"
+  ],
+  "C104": [
+   "VALUE",
+   "0.0765"
+  ],
+  "D104": [
+   "FORMULA",
+   "=$B$1+E104"
+  ],
+  "E104": [
+   "VALUE",
+   "0.1166"
+  ],
+  "F104": [
+   "VALUE",
+   "0.159"
+  ],
+  "A105": [
+   "VALUE",
+   "Libya"
+  ],
+  "B105": [
+   "VALUE",
+   "NR"
+  ],
+  "C105": [
+   "VALUE",
+   "0.0256"
+  ],
+  "D105": [
+   "FORMULA",
+   "=$B$1+E105"
+  ],
+  "E105": [
+   "VALUE",
+   "0.039"
+  ],
+  "F105": [
+   "VALUE",
+   "0.0814"
+  ],
+  "A106": [
+   "VALUE",
+   "Liechtenstein"
+  ],
+  "B106": [
+   "VALUE",
+   "Aaa"
+  ],
+  "C106": [
+   "VALUE",
+   "0"
+  ],
+  "D106": [
+   "FORMULA",
+   "=$B$1+E106"
+  ],
+  "E106": [
+   "VALUE",
+   "0"
+  ],
+  "F106": [
+   "VALUE",
+   "0.125"
+  ],
+  "A107": [
+   "VALUE",
+   "Lithuania"
+  ],
+  "B107": [
+   "VALUE",
+   "A2"
+  ],
+  "C107": [
+   "VALUE",
+   "0.0072"
+  ],
+  "D107": [
+   "FORMULA",
+   "=$B$1+E107"
+  ],
+  "E107": [
+   "VALUE",
+   "0.011"
+  ],
+  "F107": [
+   "VALUE",
+   "0.15"
+  ],
+  "A108": [
+   "VALUE",
+   "Luxembourg"
+  ],
+  "B108": [
+   "VALUE",
+   "Aaa"
+  ],
+  "C108": [
+   "VALUE",
+   "0"
+  ],
+  "D108": [
+   "FORMULA",
+   "=$B$1+E108"
+  ],
+  "E108": [
+   "VALUE",
+   "0"
+  ],
+  "F108": [
+   "VALUE",
+   "0.2494"
+  ],
+  "A109": [
+   "VALUE",
+   "Macau"
+  ],
+  "B109": [
+   "VALUE",
+   "Aa3"
+  ],
+  "C109": [
+   "VALUE",
+   "0.0051"
+  ],
+  "D109": [
+   "FORMULA",
+   "=$B$1+E109"
+  ],
+  "E109": [
+   "VALUE",
+   "0.0078"
+  ],
+  "F109": [
+   "VALUE",
+   "0.25"
+  ],
+  "A110": [
+   "VALUE",
+   "Macedonia"
+  ],
+  "B110": [
+   "VALUE",
+   "Ba3"
+  ],
+  "C110": [
+   "VALUE",
+   "0.0306"
+  ],
+  "D110": [
+   "FORMULA",
+   "=$B$1+E110"
+  ],
+  "E110": [
+   "VALUE",
+   "0.0466"
+  ],
+  "F110": [
+   "VALUE",
+   "0.1"
+  ],
+  "A111": [
+   "VALUE",
+   "Madagascar"
+  ],
+  "B111": [
+   "VALUE",
+   "NR"
+  ],
+  "C111": [
+   "VALUE",
+   "0.0552"
+  ],
+  "D111": [
+   "FORMULA",
+   "=$B$1+E111"
+  ],
+  "E111": [
+   "VALUE",
+   "0.0841"
+  ],
+  "F111": [
+   "VALUE",
+   "0.1265"
+  ],
+  "A112": [
+   "VALUE",
+   "Malawi"
+  ],
+  "B112": [
+   "VALUE",
+   "NR"
+  ],
+  "C112": [
+   "VALUE",
+   "0.085"
+  ],
+  "D112": [
+   "FORMULA",
+   "=$B$1+E112"
+  ],
+  "E112": [
+   "VALUE",
+   "0.1295"
+  ],
+  "F112": [
+   "VALUE",
+   "0.1719"
+  ],
+  "A113": [
+   "VALUE",
+   "Malaysia"
+  ],
+  "B113": [
+   "VALUE",
+   "A3"
+  ],
+  "C113": [
+   "VALUE",
+   "0.0102"
+  ],
+  "D113": [
+   "FORMULA",
+   "=$B$1+E113"
+  ],
+  "E113": [
+   "VALUE",
+   "0.0155"
+  ],
+  "F113": [
+   "VALUE",
+   "0.24"
+  ],
+  "A114": [
+   "VALUE",
+   "Maldives"
+  ],
+  "B114": [
+   "VALUE",
+   "Caa2"
+  ],
+  "C114": [
+   "VALUE",
+   "0.0765"
+  ],
+  "D114": [
+   "FORMULA",
+   "=$B$1+E114"
+  ],
+  "E114": [
+   "VALUE",
+   "0.1166"
+  ],
+  "F114": [
+   "VALUE",
+   "0.15"
+  ],
+  "A115": [
+   "VALUE",
+   "Mali"
+  ],
+  "B115": [
+   "VALUE",
+   "Caa2"
+  ],
+  "C115": [
+   "VALUE",
+   "0.0765"
+  ],
+  "D115": [
+   "FORMULA",
+   "=$B$1+E115"
+  ],
+  "E115": [
+   "VALUE",
+   "0.1166"
+  ],
+  "F115": [
+   "VALUE",
+   "0.3"
+  ],
+  "A116": [
+   "VALUE",
+   "Malta"
+  ],
+  "B116": [
+   "VALUE",
+   "A2"
+  ],
+  "C116": [
+   "VALUE",
+   "0.0072"
+  ],
+  "D116": [
+   "FORMULA",
+   "=$B$1+E116"
+  ],
+  "E116": [
+   "VALUE",
+   "0.011"
+  ],
+  "F116": [
+   "VALUE",
+   "0.35"
+  ],
+  "A117": [
+   "VALUE",
+   "Martinique"
+  ],
+  "B117": [
+   "VALUE",
+   "NR"
+  ],
+  "C117": [
+   "VALUE",
+   "0.04915183026184869"
+  ],
+  "D117": [
+   "FORMULA",
+   "=$B$1+E117"
+  ],
+  "E117": [
+   "VALUE",
+   "0.074876823349771"
+  ],
+  "F117": [
+   "VALUE",
+   "0.2652654754337485"
+  ],
+  "A118": [
+   "VALUE",
+   "Mauritius"
+  ],
+  "B118": [
+   "VALUE",
+   "Baa3"
+  ],
+  "C118": [
+   "VALUE",
+   "0.0187"
+  ],
+  "D118": [
+   "FORMULA",
+   "=$B$1+E118"
+  ],
+  "E118": [
+   "VALUE",
+   "0.0285"
+  ],
+  "F118": [
+   "VALUE",
+   "0.15"
+  ],
+  "A119": [
+   "VALUE",
+   "Mexico"
+  ],
+  "B119": [
+   "VALUE",
+   "Baa2"
+  ],
+  "C119": [
+   "VALUE",
+   "0.0162"
+  ],
+  "D119": [
+   "FORMULA",
+   "=$B$1+E119"
+  ],
+  "E119": [
+   "VALUE",
+   "0.0246"
+  ],
+  "F119": [
+   "VALUE",
+   "0.3"
+  ],
+  "A120": [
+   "VALUE",
+   "Moldova"
+  ],
+  "B120": [
+   "VALUE",
+   "B3"
+  ],
+  "C120": [
+   "VALUE",
+   "0.0552"
+  ],
+  "D120": [
+   "FORMULA",
+   "=$B$1+E120"
+  ],
+  "E120": [
+   "VALUE",
+   "0.0841"
+  ],
+  "F120": [
+   "VALUE",
+   "0.12"
+  ],
+  "A121": [
+   "VALUE",
+   "Monaco"
+  ],
+  "B121": [
+   "VALUE",
+   "NR"
+  ],
+  "C121": [
+   "VALUE",
+   "0"
+  ],
+  "D121": [
+   "FORMULA",
+   "=$B$1+E121"
+  ],
+  "E121": [
+   "VALUE",
+   "0"
+  ],
+  "F121": [
+   "VALUE",
+   "0.2"
+  ],
+  "A122": [
+   "VALUE",
+   "Mongolia"
+  ],
+  "B122": [
+   "VALUE",
+   "B1"
+  ],
+  "C122": [
+   "VALUE",
+   "0.0383"
+  ],
+  "D122": [
+   "FORMULA",
+   "=$B$1+E122"
+  ],
+  "E122": [
+   "VALUE",
+   "0.0583"
+  ],
+  "F122": [
+   "VALUE",
+   "0.25"
+  ],
+  "A123": [
+   "VALUE",
+   "Montenegro"
+  ],
+  "B123": [
+   "VALUE",
+   "B1"
+  ],
+  "C123": [
+   "VALUE",
+   "0.0383"
+  ],
+  "D123": [
+   "FORMULA",
+   "=$B$1+E123"
+  ],
+  "E123": [
+   "VALUE",
+   "0.0583"
+  ],
+  "F123": [
+   "VALUE",
+   "0.15"
+  ],
+  "A124": [
+   "VALUE",
+   "Montserrat"
+  ],
+  "B124": [
+   "VALUE",
+   "Baa3"
+  ],
+  "C124": [
+   "VALUE",
+   "0.0187"
+  ],
+  "D124": [
+   "FORMULA",
+   "=$B$1+E124"
+  ],
+  "E124": [
+   "VALUE",
+   "0.0285"
+  ],
+  "F124": [
+   "VALUE",
+   "0.3"
+  ],
+  "A125": [
+   "VALUE",
+   "Morocco"
+  ],
+  "B125": [
+   "VALUE",
+   "Ba1"
+  ],
+  "C125": [
+   "VALUE",
+   "0.0213"
+  ],
+  "D125": [
+   "FORMULA",
+   "=$B$1+E125"
+  ],
+  "E125": [
+   "VALUE",
+   "0.0324"
+  ],
+  "F125": [
+   "VALUE",
+   "0.33"
+  ],
+  "A126": [
+   "VALUE",
+   "Mozambique"
+  ],
+  "B126": [
+   "VALUE",
+   "Caa3"
+  ],
+  "C126": [
+   "VALUE",
+   "0.085"
+  ],
+  "D126": [
+   "FORMULA",
+   "=$B$1+E126"
+  ],
+  "E126": [
+   "VALUE",
+   "0.1295"
+  ],
+  "F126": [
+   "VALUE",
+   "0.32"
+  ],
+  "A127": [
+   "VALUE",
+   "Myanmar"
+  ],
+  "B127": [
+   "VALUE",
+   "NR"
+  ],
+  "C127": [
+   "VALUE",
+   "0.102"
+  ],
+  "D127": [
+   "FORMULA",
+   "=$B$1+E127"
+  ],
+  "E127": [
+   "VALUE",
+   "0.1554"
+  ],
+  "F127": [
+   "VALUE",
+   "0.1978"
+  ],
+  "A128": [
+   "VALUE",
+   "Namibia"
+  ],
+  "B128": [
+   "VALUE",
+   "B1"
+  ],
+  "C128": [
+   "VALUE",
+   "0.0383"
+  ],
+  "D128": [
+   "FORMULA",
+   "=$B$1+E128"
+  ],
+  "E128": [
+   "VALUE",
+   "0.0583"
+  ],
+  "F128": [
+   "VALUE",
+   "0.32"
+  ],
+  "A129": [
+   "VALUE",
+   "Nepal"
+  ],
+  "B129": [
+   "VALUE",
+   "Ba3"
+  ],
+  "C129": [
+   "VALUE",
+   "0.0306"
+  ],
+  "D129": [
+   "FORMULA",
+   "=$B$1+E129"
+  ],
+  "E129": [
+   "VALUE",
+   "0.0466"
+  ],
+  "F129": [
+   "VALUE",
+   "0.25"
+  ],
+  "A130": [
+   "VALUE",
+   "Netherlands"
+  ],
+  "B130": [
+   "VALUE",
+   "Aaa"
+  ],
+  "C130": [
+   "VALUE",
+   "0"
+  ],
+  "D130": [
+   "FORMULA",
+   "=$B$1+E130"
+  ],
+  "E130": [
+   "VALUE",
+   "0"
+  ],
+  "F130": [
+   "VALUE",
+   "0.258"
+  ],
+  "A131": [
+   "VALUE",
+   "Netherlands Antilles"
+  ],
+  "B131": [
+   "VALUE",
+   "NR"
+  ],
+  "C131": [
+   "VALUE",
+   "0.04915183026184869"
+  ],
+  "D131": [
+   "FORMULA",
+   "=$B$1+E131"
+  ],
+  "E131": [
+   "VALUE",
+   "0.074876823349771"
+  ],
+  "F131": [
+   "VALUE",
+   "0.2652654754337485"
+  ],
+  "A132": [
+   "VALUE",
+   "New Zealand"
+  ],
+  "B132": [
+   "VALUE",
+   "Aaa"
+  ],
+  "C132": [
+   "VALUE",
+   "0"
+  ],
+  "D132": [
+   "FORMULA",
+   "=$B$1+E132"
+  ],
+  "E132": [
+   "VALUE",
+   "0"
+  ],
+  "F132": [
+   "VALUE",
+   "0.28"
+  ],
+  "A133": [
+   "VALUE",
+   "Nicaragua"
+  ],
+  "B133": [
+   "VALUE",
+   "B2"
+  ],
+  "C133": [
+   "VALUE",
+   "0.0467"
+  ],
+  "D133": [
+   "FORMULA",
+   "=$B$1+E133"
+  ],
+  "E133": [
+   "VALUE",
+   "0.0712"
+  ],
+  "F133": [
+   "VALUE",
+   "0.3"
+  ],
+  "A134": [
+   "VALUE",
+   "Niger"
+  ],
+  "B134": [
+   "VALUE",
+   "Caa3"
+  ],
+  "C134": [
+   "VALUE",
+   "0.085"
+  ],
+  "D134": [
+   "FORMULA",
+   "=$B$1+E134"
+  ],
+  "E134": [
+   "VALUE",
+   "0.1295"
+  ],
+  "F134": [
+   "VALUE",
+   "0.3"
+  ],
+  "A135": [
+   "VALUE",
+   "Nigeria"
+  ],
+  "B135": [
+   "VALUE",
+   "B3"
+  ],
+  "C135": [
+   "VALUE",
+   "0.0552"
+  ],
+  "D135": [
+   "FORMULA",
+   "=$B$1+E135"
+  ],
+  "E135": [
+   "VALUE",
+   "0.0841"
+  ],
+  "F135": [
+   "VALUE",
+   "0.3"
+  ],
+  "A136": [
+   "VALUE",
+   "Norway"
+  ],
+  "B136": [
+   "VALUE",
+   "Aaa"
+  ],
+  "C136": [
+   "VALUE",
+   "0"
+  ],
+  "D136": [
+   "FORMULA",
+   "=$B$1+E136"
+  ],
+  "E136": [
+   "VALUE",
+   "0"
+  ],
+  "F136": [
+   "VALUE",
+   "0.22"
+  ],
+  "A137": [
+   "VALUE",
+   "Oman"
+  ],
+  "B137": [
+   "VALUE",
+   "Baa3"
+  ],
+  "C137": [
+   "VALUE",
+   "0.0187"
+  ],
+  "D137": [
+   "FORMULA",
+   "=$B$1+E137"
+  ],
+  "E137": [
+   "VALUE",
+   "0.0285"
+  ],
+  "F137": [
+   "VALUE",
+   "0.15"
+  ],
+  "A138": [
+   "VALUE",
+   "Pakistan"
+  ],
+  "B138": [
+   "VALUE",
+   "Caa1"
+  ],
+  "C138": [
+   "VALUE",
+   "0.0637"
+  ],
+  "D138": [
+   "FORMULA",
+   "=$B$1+E138"
+  ],
+  "E138": [
+   "VALUE",
+   "0.0971"
+  ],
+  "F138": [
+   "VALUE",
+   "0.29"
+  ],
+  "A139": [
+   "VALUE",
+   "Palestinian Authority"
+  ],
+  "B139": [
+   "VALUE",
+   "NR"
+  ],
+  "C139": [
+   "VALUE",
+   "0.013172608945359637"
+  ],
+  "D139": [
+   "FORMULA",
+   "=$B$1+E139"
+  ],
+  "E139": [
+   "VALUE",
+   "0.020066864403681904"
+  ],
+  "F139": [
+   "VALUE",
+   "0.1612022550597852"
+  ],
+  "A140": [
+   "VALUE",
+   "Panama"
+  ],
+  "B140": [
+   "VALUE",
+   "Baa3"
+  ],
+  "C140": [
+   "VALUE",
+   "0.0187"
+  ],
+  "D140": [
+   "FORMULA",
+   "=$B$1+E140"
+  ],
+  "E140": [
+   "VALUE",
+   "0.0285"
+  ],
+  "F140": [
+   "VALUE",
+   "0.25"
+  ],
+  "A141": [
+   "VALUE",
+   "Papua New Guinea"
+  ],
+  "B141": [
+   "VALUE",
+   "B2"
+  ],
+  "C141": [
+   "VALUE",
+   "0.0467"
+  ],
+  "D141": [
+   "FORMULA",
+   "=$B$1+E141"
+  ],
+  "E141": [
+   "VALUE",
+   "0.0712"
+  ],
+  "F141": [
+   "VALUE",
+   "0.3"
+  ],
+  "A142": [
+   "VALUE",
+   "Paraguay"
+  ],
+  "B142": [
+   "VALUE",
+   "Baa3"
+  ],
+  "C142": [
+   "VALUE",
+   "0.0187"
+  ],
+  "D142": [
+   "FORMULA",
+   "=$B$1+E142"
+  ],
+  "E142": [
+   "VALUE",
+   "0.0285"
+  ],
+  "F142": [
+   "VALUE",
+   "0.1"
+  ],
+  "A143": [
+   "VALUE",
+   "Peru"
+  ],
+  "B143": [
+   "VALUE",
+   "Baa1"
+  ],
+  "C143": [
+   "VALUE",
+   "0.0136"
+  ],
+  "D143": [
+   "FORMULA",
+   "=$B$1+E143"
+  ],
+  "E143": [
+   "VALUE",
+   "0.0207"
+  ],
+  "F143": [
+   "VALUE",
+   "0.295"
+  ],
+  "A144": [
+   "VALUE",
+   "Philippines"
+  ],
+  "B144": [
+   "VALUE",
+   "Baa2"
+  ],
+  "C144": [
+   "VALUE",
+   "0.0162"
+  ],
+  "D144": [
+   "FORMULA",
+   "=$B$1+E144"
+  ],
+  "E144": [
+   "VALUE",
+   "0.0246"
+  ],
+  "F144": [
+   "VALUE",
+   "0.25"
+  ],
+  "A145": [
+   "VALUE",
+   "Poland"
+  ],
+  "B145": [
+   "VALUE",
+   "A2"
+  ],
+  "C145": [
+   "VALUE",
+   "0.0072"
+  ],
+  "D145": [
+   "FORMULA",
+   "=$B$1+E145"
+  ],
+  "E145": [
+   "VALUE",
+   "0.011"
+  ],
+  "F145": [
+   "VALUE",
+   "0.19"
+  ],
+  "A146": [
+   "VALUE",
+   "Portugal"
+  ],
+  "B146": [
+   "VALUE",
+   "A3"
+  ],
+  "C146": [
+   "VALUE",
+   "0.0102"
+  ],
+  "D146": [
+   "FORMULA",
+   "=$B$1+E146"
+  ],
+  "E146": [
+   "VALUE",
+   "0.0155"
+  ],
+  "F146": [
+   "VALUE",
+   "0.315"
+  ],
+  "A147": [
+   "VALUE",
+   "Qatar"
+  ],
+  "B147": [
+   "VALUE",
+   "Aa2"
+  ],
+  "C147": [
+   "VALUE",
+   "0.0042"
+  ],
+  "D147": [
+   "FORMULA",
+   "=$B$1+E147"
+  ],
+  "E147": [
+   "VALUE",
+   "0.0064"
+  ],
+  "F147": [
+   "VALUE",
+   "0.1"
+  ],
+  "A148": [
+   "VALUE",
+   "Ras Al Khaimah (Emirate of)"
+  ],
+  "B148": [
+   "VALUE",
+   "A3"
+  ],
+  "C148": [
+   "VALUE",
+   "0.0102"
+  ],
+  "D148": [
+   "FORMULA",
+   "=$B$1+E148"
+  ],
+  "E148": [
+   "VALUE",
+   "0.0155"
+  ],
+  "F148": [
+   "VALUE",
+   "0.1894"
+  ],
+  "A149": [
+   "VALUE",
+   "Reunion"
+  ],
+  "B149": [
+   "VALUE",
+   "NR"
+  ],
+  "C149": [
+   "VALUE",
+   "0.05067230446817149"
+  ],
+  "D149": [
+   "FORMULA",
+   "=$B$1+E149"
+  ],
+  "E149": [
+   "VALUE",
+   "0.07719308050536838"
+  ],
+  "F149": [
+   "VALUE",
+   "0.27390173905276305"
+  ],
+  "A150": [
+   "VALUE",
+   "Romania"
+  ],
+  "B150": [
+   "VALUE",
+   "Baa3"
+  ],
+  "C150": [
+   "VALUE",
+   "0.0187"
+  ],
+  "D150": [
+   "FORMULA",
+   "=$B$1+E150"
+  ],
+  "E150": [
+   "VALUE",
+   "0.0285"
+  ],
+  "F150": [
+   "VALUE",
+   "0.16"
+  ],
+  "A151": [
+   "VALUE",
+   "Russia"
+  ],
+  "B151": [
+   "VALUE",
+   "NR"
+  ],
+  "C151": [
+   "VALUE",
+   "0.0256"
+  ],
+  "D151": [
+   "FORMULA",
+   "=$B$1+E151"
+  ],
+  "E151": [
+   "VALUE",
+   "0.039"
+  ],
+  "F151": [
+   "VALUE",
+   "0.0814"
+  ],
+  "A152": [
+   "VALUE",
+   "Rwanda"
+  ],
+  "B152": [
+   "VALUE",
+   "B2"
+  ],
+  "C152": [
+   "VALUE",
+   "0.0467"
+  ],
+  "D152": [
+   "FORMULA",
+   "=$B$1+E152"
+  ],
+  "E152": [
+   "VALUE",
+   "0.0712"
+  ],
+  "F152": [
+   "VALUE",
+   "0.28"
+  ],
+  "A153": [
+   "VALUE",
+   "Saint Lucia"
+  ],
+  "B153": [
+   "VALUE",
+   "NR"
+  ],
+  "C153": [
+   "VALUE",
+   "0.04915183026184869"
+  ],
+  "D153": [
+   "FORMULA",
+   "=$B$1+E153"
+  ],
+  "E153": [
+   "VALUE",
+   "0.074876823349771"
+  ],
+  "F153": [
+   "VALUE",
+   "0.2652654754337485"
+  ],
+  "A154": [
+   "VALUE",
+   "Saudi Arabia"
+  ],
+  "B154": [
+   "VALUE",
+   "Aa3"
+  ],
+  "C154": [
+   "VALUE",
+   "0.0051"
+  ],
+  "D154": [
+   "FORMULA",
+   "=$B$1+E154"
+  ],
+  "E154": [
+   "VALUE",
+   "0.0078"
+  ],
+  "F154": [
+   "VALUE",
+   "0.2"
+  ],
+  "A155": [
+   "VALUE",
+   "Senegal"
+  ],
+  "B155": [
+   "VALUE",
+   "Caa1"
+  ],
+  "C155": [
+   "VALUE",
+   "0.0637"
+  ],
+  "D155": [
+   "FORMULA",
+   "=$B$1+E155"
+  ],
+  "E155": [
+   "VALUE",
+   "0.0971"
+  ],
+  "F155": [
+   "VALUE",
+   "0.3"
+  ],
+  "A156": [
+   "VALUE",
+   "Serbia"
+  ],
+  "B156": [
+   "VALUE",
+   "Ba2"
+  ],
+  "C156": [
+   "VALUE",
+   "0.0256"
+  ],
+  "D156": [
+   "FORMULA",
+   "=$B$1+E156"
+  ],
+  "E156": [
+   "VALUE",
+   "0.039"
+  ],
+  "F156": [
+   "VALUE",
+   "0.15"
+  ],
+  "A157": [
+   "VALUE",
+   "Sharjah"
+  ],
+  "B157": [
+   "VALUE",
+   "Ba1"
+  ],
+  "C157": [
+   "VALUE",
+   "0.0213"
+  ],
+  "D157": [
+   "FORMULA",
+   "=$B$1+E157"
+  ],
+  "E157": [
+   "VALUE",
+   "0.0324"
+  ],
+  "F157": [
+   "VALUE",
+   "0.1894"
+  ],
+  "A158": [
+   "VALUE",
+   "Sierra Leone"
+  ],
+  "B158": [
+   "VALUE",
+   "NR"
+  ],
+  "C158": [
+   "VALUE",
+   "0.0552"
+  ],
+  "D158": [
+   "FORMULA",
+   "=$B$1+E158"
+  ],
+  "E158": [
+   "VALUE",
+   "0.0841"
+  ],
+  "F158": [
+   "VALUE",
+   "0.1265"
+  ],
+  "A159": [
+   "VALUE",
+   "Singapore"
+  ],
+  "B159": [
+   "VALUE",
+   "Aaa"
+  ],
+  "C159": [
+   "VALUE",
+   "0"
+  ],
+  "D159": [
+   "FORMULA",
+   "=$B$1+E159"
+  ],
+  "E159": [
+   "VALUE",
+   "0"
+  ],
+  "F159": [
+   "VALUE",
+   "0.17"
+  ],
+  "A160": [
+   "VALUE",
+   "Slovakia"
+  ],
+  "B160": [
+   "VALUE",
+   "A3"
+  ],
+  "C160": [
+   "VALUE",
+   "0.0102"
+  ],
+  "D160": [
+   "FORMULA",
+   "=$B$1+E160"
+  ],
+  "E160": [
+   "VALUE",
+   "0.0155"
+  ],
+  "F160": [
+   "VALUE",
+   "0.21"
+  ],
+  "A161": [
+   "VALUE",
+   "Slovenia"
+  ],
+  "B161": [
+   "VALUE",
+   "A3"
+  ],
+  "C161": [
+   "VALUE",
+   "0.0102"
+  ],
+  "D161": [
+   "FORMULA",
+   "=$B$1+E161"
+  ],
+  "E161": [
+   "VALUE",
+   "0.0155"
+  ],
+  "F161": [
+   "VALUE",
+   "0.22"
+  ],
+  "A162": [
+   "VALUE",
+   "Solomon Islands"
+  ],
+  "B162": [
+   "VALUE",
+   "Caa1"
+  ],
+  "C162": [
+   "VALUE",
+   "0.0637"
+  ],
+  "D162": [
+   "FORMULA",
+   "=$B$1+E162"
+  ],
+  "E162": [
+   "VALUE",
+   "0.0971"
+  ],
+  "F162": [
+   "VALUE",
+   "0.3"
+  ],
+  "A163": [
+   "VALUE",
+   "Somalia"
+  ],
+  "B163": [
+   "VALUE",
+   "NR"
+  ],
+  "C163": [
+   "VALUE",
+   "0.085"
+  ],
+  "D163": [
+   "FORMULA",
+   "=$B$1+E163"
+  ],
+  "E163": [
+   "VALUE",
+   "0.1295"
+  ],
+  "F163": [
+   "VALUE",
+   "0.1719"
+  ],
+  "A164": [
+   "VALUE",
+   "South Africa"
+  ],
+  "B164": [
+   "VALUE",
+   "Ba2"
+  ],
+  "C164": [
+   "VALUE",
+   "0.0256"
+  ],
+  "D164": [
+   "FORMULA",
+   "=$B$1+E164"
+  ],
+  "E164": [
+   "VALUE",
+   "0.039"
+  ],
+  "F164": [
+   "VALUE",
+   "0.27"
+  ],
+  "A165": [
+   "VALUE",
+   "South Korea"
+  ],
+  "B165": [
+   "VALUE",
+   "Aa2"
+  ],
+  "C165": [
+   "VALUE",
+   "0.0042"
+  ],
+  "D165": [
+   "FORMULA",
+   "=$B$1+E165"
+  ],
+  "E165": [
+   "VALUE",
+   "0.0064"
+  ],
+  "F165": [
+   "VALUE",
+   "0.264"
+  ],
+  "A166": [
+   "VALUE",
+   "Spain"
+  ],
+  "B166": [
+   "VALUE",
+   "A3"
+  ],
+  "C166": [
+   "VALUE",
+   "0.0102"
+  ],
+  "D166": [
+   "FORMULA",
+   "=$B$1+E166"
+  ],
+  "E166": [
+   "VALUE",
+   "0.0155"
+  ],
+  "F166": [
+   "VALUE",
+   "0.25"
+  ],
+  "A167": [
+   "VALUE",
+   "Sri Lanka"
+  ],
+  "B167": [
+   "VALUE",
+   "Ca"
+  ],
+  "C167": [
+   "VALUE",
+   "0.102"
+  ],
+  "D167": [
+   "FORMULA",
+   "=$B$1+E167"
+  ],
+  "E167": [
+   "VALUE",
+   "0.1554"
+  ],
+  "F167": [
+   "VALUE",
+   "0.3"
+  ],
+  "A168": [
+   "VALUE",
+   "St. Maarten"
+  ],
+  "B168": [
+   "VALUE",
+   "Ba2"
+  ],
+  "C168": [
+   "VALUE",
+   "0.0256"
+  ],
+  "D168": [
+   "FORMULA",
+   "=$B$1+E168"
+  ],
+  "E168": [
+   "VALUE",
+   "0.039"
+  ],
+  "F168": [
+   "VALUE",
+   "0.2"
+  ],
+  "A169": [
+   "VALUE",
+   "St. Vincent & the Grenadines"
+  ],
+  "B169": [
+   "VALUE",
+   "B3"
+  ],
+  "C169": [
+   "VALUE",
+   "0.0552"
+  ],
+  "D169": [
+   "FORMULA",
+   "=$B$1+E169"
+  ],
+  "E169": [
+   "VALUE",
+   "0.0841"
+  ],
+  "F169": [
+   "VALUE",
+   "0.28"
+  ],
+  "A170": [
+   "VALUE",
+   "Sudan"
+  ],
+  "B170": [
+   "VALUE",
+   "NR"
+  ],
+  "C170": [
+   "VALUE",
+   "0.175"
+  ],
+  "D170": [
+   "FORMULA",
+   "=$B$1+E170"
+  ],
+  "E170": [
+   "VALUE",
+   "0.2666"
+  ],
+  "F170": [
+   "VALUE",
+   "0.309"
+  ],
+  "A171": [
+   "VALUE",
+   "Suriname"
+  ],
+  "B171": [
+   "VALUE",
+   "Caa1"
+  ],
+  "C171": [
+   "VALUE",
+   "0.0637"
+  ],
+  "D171": [
+   "FORMULA",
+   "=$B$1+E171"
+  ],
+  "E171": [
+   "VALUE",
+   "0.0971"
+  ],
+  "F171": [
+   "VALUE",
+   "0.36"
+  ],
+  "A172": [
+   "VALUE",
+   "Swaziland"
+  ],
+  "B172": [
+   "VALUE",
+   "B2"
+  ],
+  "C172": [
+   "VALUE",
+   "0.0467"
+  ],
+  "D172": [
+   "FORMULA",
+   "=$B$1+E172"
+  ],
+  "E172": [
+   "VALUE",
+   "0.0712"
+  ],
+  "F172": [
+   "VALUE",
+   "0.25"
+  ],
+  "A173": [
+   "VALUE",
+   "Sweden"
+  ],
+  "B173": [
+   "VALUE",
+   "Aaa"
+  ],
+  "C173": [
+   "VALUE",
+   "0"
+  ],
+  "D173": [
+   "FORMULA",
+   "=$B$1+E173"
+  ],
+  "E173": [
+   "VALUE",
+   "0"
+  ],
+  "F173": [
+   "VALUE",
+   "0.206"
+  ],
+  "A174": [
+   "VALUE",
+   "Switzerland"
+  ],
+  "B174": [
+   "VALUE",
+   "Aaa"
+  ],
+  "C174": [
+   "VALUE",
+   "0"
+  ],
+  "D174": [
+   "FORMULA",
+   "=$B$1+E174"
+  ],
+  "E174": [
+   "VALUE",
+   "0"
+  ],
+  "F174": [
+   "VALUE",
+   "0.1961"
+  ],
+  "A175": [
+   "VALUE",
+   "Syria"
+  ],
+  "B175": [
+   "VALUE",
+   "NR"
+  ],
+  "C175": [
+   "VALUE",
+   "0.102"
+  ],
+  "D175": [
+   "FORMULA",
+   "=$B$1+E175"
+  ],
+  "E175": [
+   "VALUE",
+   "0.1554"
+  ],
+  "F175": [
+   "VALUE",
+   "0.1978"
+  ],
+  "A176": [
+   "VALUE",
+   "Taiwan"
+  ],
+  "B176": [
+   "VALUE",
+   "Aa3"
+  ],
+  "C176": [
+   "VALUE",
+   "0.0051"
+  ],
+  "D176": [
+   "FORMULA",
+   "=$B$1+E176"
+  ],
+  "E176": [
+   "VALUE",
+   "0.0078"
+  ],
+  "F176": [
+   "VALUE",
+   "0.2"
+  ],
+  "A177": [
+   "VALUE",
+   "Tajikistan"
+  ],
+  "B177": [
+   "VALUE",
+   "B3"
+  ],
+  "C177": [
+   "VALUE",
+   "0.0552"
+  ],
+  "D177": [
+   "FORMULA",
+   "=$B$1+E177"
+  ],
+  "E177": [
+   "VALUE",
+   "0.0841"
+  ],
+  "F177": [
+   "VALUE",
+   "0.18"
+  ],
+  "A178": [
+   "VALUE",
+   "Tanzania"
+  ],
+  "B178": [
+   "VALUE",
+   "B1"
+  ],
+  "C178": [
+   "VALUE",
+   "0.0383"
+  ],
+  "D178": [
+   "FORMULA",
+   "=$B$1+E178"
+  ],
+  "E178": [
+   "VALUE",
+   "0.0583"
+  ],
+  "F178": [
+   "VALUE",
+   "0.3"
+  ],
+  "A179": [
+   "VALUE",
+   "Thailand"
+  ],
+  "B179": [
+   "VALUE",
+   "Baa1"
+  ],
+  "C179": [
+   "VALUE",
+   "0.0136"
+  ],
+  "D179": [
+   "FORMULA",
+   "=$B$1+E179"
+  ],
+  "E179": [
+   "VALUE",
+   "0.0207"
+  ],
+  "F179": [
+   "VALUE",
+   "0.2"
+  ],
+  "A180": [
+   "VALUE",
+   "Togo"
+  ],
+  "B180": [
+   "VALUE",
+   "B3"
+  ],
+  "C180": [
+   "VALUE",
+   "0.0552"
+  ],
+  "D180": [
+   "FORMULA",
+   "=$B$1+E180"
+  ],
+  "E180": [
+   "VALUE",
+   "0.0841"
+  ],
+  "F180": [
+   "VALUE",
+   "0.27"
+  ],
+  "A181": [
+   "VALUE",
+   "Trinidad &' Tobago"
+  ],
+  "B181": [
+   "VALUE",
+   "Ba2"
+  ],
+  "C181": [
+   "VALUE",
+   "0.0256"
+  ],
+  "D181": [
+   "FORMULA",
+   "=$B$1+E181"
+  ],
+  "E181": [
+   "VALUE",
+   "0.039"
+  ],
+  "F181": [
+   "VALUE",
+   "0.3"
+  ],
+  "A182": [
+   "VALUE",
+   "Tunisia"
+  ],
+  "B182": [
+   "VALUE",
+   "Caa1"
+  ],
+  "C182": [
+   "VALUE",
+   "0.0637"
+  ],
+  "D182": [
+   "FORMULA",
+   "=$B$1+E182"
+  ],
+  "E182": [
+   "VALUE",
+   "0.0971"
+  ],
+  "F182": [
+   "VALUE",
+   "0.15"
+  ],
+  "A183": [
+   "VALUE",
+   "Turkey"
+  ],
+  "B183": [
+   "VALUE",
+   "B1"
+  ],
+  "C183": [
+   "VALUE",
+   "0.0383"
+  ],
+  "D183": [
+   "FORMULA",
+   "=$B$1+E183"
+  ],
+  "E183": [
+   "VALUE",
+   "0.0583"
+  ],
+  "F183": [
+   "VALUE",
+   "0.25"
+  ],
+  "A184": [
+   "VALUE",
+   "Turks & Caicos Islands"
+  ],
+  "B184": [
+   "VALUE",
+   "NR"
+  ],
+  "C184": [
+   "VALUE",
+   "0.04915183026184869"
+  ],
+  "D184": [
+   "FORMULA",
+   "=$B$1+E184"
+  ],
+  "E184": [
+   "VALUE",
+   "0.074876823349771"
+  ],
+  "F184": [
+   "VALUE",
+   "0.2652654754337485"
+  ],
+  "A185": [
+   "VALUE",
+   "Uganda"
+  ],
+  "B185": [
+   "VALUE",
+   "B3"
+  ],
+  "C185": [
+   "VALUE",
+   "0.0552"
+  ],
+  "D185": [
+   "FORMULA",
+   "=$B$1+E185"
+  ],
+  "E185": [
+   "VALUE",
+   "0.0841"
+  ],
+  "F185": [
+   "VALUE",
+   "0.3"
+  ],
+  "A186": [
+   "VALUE",
+   "Ukraine"
+  ],
+  "B186": [
+   "VALUE",
+   "Ca"
+  ],
+  "C186": [
+   "VALUE",
+   "0.102"
+  ],
+  "D186": [
+   "FORMULA",
+   "=$B$1+E186"
+  ],
+  "E186": [
+   "VALUE",
+   "0.1554"
+  ],
+  "F186": [
+   "VALUE",
+   "0.18"
+  ],
+  "A187": [
+   "VALUE",
+   "United Arab Emirates"
+  ],
+  "B187": [
+   "VALUE",
+   "Aa2"
+  ],
+  "C187": [
+   "VALUE",
+   "0.0042"
+  ],
+  "D187": [
+   "FORMULA",
+   "=$B$1+E187"
+  ],
+  "E187": [
+   "VALUE",
+   "0.0064"
+  ],
+  "F187": [
+   "VALUE",
+   "0.09"
+  ],
+  "A188": [
+   "VALUE",
+   "United Kingdom"
+  ],
+  "B188": [
+   "VALUE",
+   "Aa3"
+  ],
+  "C188": [
+   "VALUE",
+   "0.0051"
+  ],
+  "D188": [
+   "FORMULA",
+   "=$B$1+E188"
+  ],
+  "E188": [
+   "VALUE",
+   "0.0078"
+  ],
+  "F188": [
+   "VALUE",
+   "0.25"
+  ],
+  "A189": [
+   "VALUE",
+   "United States"
+  ],
+  "B189": [
+   "VALUE",
+   "Aa1"
+  ],
+  "C189": [
+   "VALUE",
+   "0.0023"
+  ],
+  "D189": [
+   "FORMULA",
+   "=$B$1+E189"
+  ],
+  "E189": [
+   "VALUE",
+   "0.0023"
+  ],
+  "F189": [
+   "VALUE",
+   "0.25"
+  ],
+  "A190": [
+   "VALUE",
+   "Uruguay"
+  ],
+  "B190": [
+   "VALUE",
+   "Baa1"
+  ],
+  "C190": [
+   "VALUE",
+   "0.0136"
+  ],
+  "D190": [
+   "FORMULA",
+   "=$B$1+E190"
+  ],
+  "E190": [
+   "VALUE",
+   "0.0207"
+  ],
+  "F190": [
+   "VALUE",
+   "0.25"
+  ],
+  "A191": [
+   "VALUE",
+   "Uzbekistan"
+  ],
+  "B191": [
+   "VALUE",
+   "Ba3"
+  ],
+  "C191": [
+   "VALUE",
+   "0.0306"
+  ],
+  "D191": [
+   "FORMULA",
+   "=$B$1+E191"
+  ],
+  "E191": [
+   "VALUE",
+   "0.0466"
+  ],
+  "F191": [
+   "VALUE",
+   "0.15"
+  ],
+  "A192": [
+   "VALUE",
+   "Venezuela"
+  ],
+  "B192": [
+   "VALUE",
+   "C"
+  ],
+  "C192": [
+   "VALUE",
+   "0.175"
+  ],
+  "D192": [
+   "FORMULA",
+   "=$B$1+E192"
+  ],
+  "E192": [
+   "VALUE",
+   "0.2666"
+  ],
+  "F192": [
+   "VALUE",
+   "0.34"
+  ],
+  "A193": [
+   "VALUE",
+   "Vietnam"
+  ],
+  "B193": [
+   "VALUE",
+   "Ba2"
+  ],
+  "C193": [
+   "VALUE",
+   "0.0256"
+  ],
+  "D193": [
+   "FORMULA",
+   "=$B$1+E193"
+  ],
+  "E193": [
+   "VALUE",
+   "0.039"
+  ],
+  "F193": [
+   "VALUE",
+   "0.2"
+  ],
+  "A194": [
+   "VALUE",
+   "Yemen"
+  ],
+  "B194": [
+   "VALUE",
+   "NR"
+  ],
+  "C194": [
+   "VALUE",
+   "0.102"
+  ],
+  "D194": [
+   "FORMULA",
+   "=$B$1+E194"
+  ],
+  "E194": [
+   "VALUE",
+   "0.1554"
+  ],
+  "F194": [
+   "VALUE",
+   "0.1978"
+  ],
+  "A195": [
+   "VALUE",
+   "Zambia"
+  ],
+  "B195": [
+   "VALUE",
+   "Caa2"
+  ],
+  "C195": [
+   "VALUE",
+   "0.0765"
+  ],
+  "D195": [
+   "FORMULA",
+   "=$B$1+E195"
+  ],
+  "E195": [
+   "VALUE",
+   "0.1166"
+  ],
+  "F195": [
+   "VALUE",
+   "0.3"
+  ],
+  "A196": [
+   "VALUE",
+   "Zimbabwe"
+  ],
+  "B196": [
+   "VALUE",
+   "NR"
+  ],
+  "C196": [
+   "VALUE",
+   "0.0765"
+  ],
+  "D196": [
+   "FORMULA",
+   "=$B$1+E196"
+  ],
+  "E196": [
+   "VALUE",
+   "0.1166"
+  ],
+  "F196": [
+   "VALUE",
+   "0.159"
+  ],
+  "A200": [
+   "VALUE",
+   "Region"
+  ],
+  "B200": [
+   "VALUE",
+   "ERP"
+  ],
+  "C200": [
+   "VALUE",
+   "Weighted Average: Default Spread"
+  ],
+  "D200": [
+   "VALUE",
+   "Tax Rate"
+  ],
+  "E200": [
+   "VALUE",
+   "Weighted Average: CRP"
+  ],
+  "F200": [
+   "VALUE",
+   "Total GDP (in $ millions)"
+  ],
+  "A201": [
+   "VALUE",
+   "Africa"
+  ],
+  "B201": [
+   "FORMULA",
+   "=$B$1+E201"
+  ],
+  "C201": [
+   "VALUE",
+   "0.05067230446817149"
+  ],
+  "D201": [
+   "VALUE",
+   "0.27390173905276305"
+  ],
+  "E201": [
+   "VALUE",
+   "0.07719308050536838"
+  ],
+  "F201": [
+   "VALUE",
+   "2340875.22920722"
+  ],
+  "A202": [
+   "VALUE",
+   "Asia"
+  ],
+  "B202": [
+   "FORMULA",
+   "=$B$1+E202"
+  ],
+  "C202": [
+   "VALUE",
+   "0.009796146694470292"
+  ],
+  "D202": [
+   "VALUE",
+   "0.25654534735852497"
+  ],
+  "E202": [
+   "VALUE",
+   "0.014923235648452259"
+  ],
+  "F202": [
+   "VALUE",
+   "34731689.374811396"
+  ],
+  "A203": [
+   "VALUE",
+   "Australia & New Zealand"
+  ],
+  "B203": [
+   "FORMULA",
+   "=$B$1+E203"
+  ],
+  "C203": [
+   "VALUE",
+   "2.6796847845597547e-05"
+  ],
+  "D203": [
+   "VALUE",
+   "0.29735221227379716"
+  ],
+  "E203": [
+   "VALUE",
+   "4.0821732004207806e-05"
+  ],
+  "F203": [
+   "VALUE",
+   "2018608.836750448"
+  ],
+  "A204": [
+   "VALUE",
+   "Caribbean"
+  ],
+  "B204": [
+   "FORMULA",
+   "=$B$1+E204"
+  ],
+  "C204": [
+   "VALUE",
+   "0.04915183026184869"
+  ],
+  "D204": [
+   "VALUE",
+   "0.2652654754337485"
+  ],
+  "E204": [
+   "VALUE",
+   "0.074876823349771"
+  ],
+  "F204": [
+   "VALUE",
+   "347814.1324698501"
+  ],
+  "A205": [
+   "VALUE",
+   "Central and South America"
+  ],
+  "B205": [
+   "FORMULA",
+   "=$B$1+E205"
+  ],
+  "C205": [
+   "VALUE",
+   "0.027785941866780777"
+  ],
+  "D205": [
+   "VALUE",
+   "0.31546691365656965"
+  ],
+  "E205": [
+   "VALUE",
+   "0.04232849620618983"
+  ],
+  "F205": [
+   "VALUE",
+   "6538486.855845697"
+  ],
+  "A206": [
+   "VALUE",
+   "Eastern Europe"
+  ],
+  "B206": [
+   "FORMULA",
+   "=$B$1+E206"
+  ],
+  "C206": [
+   "VALUE",
+   "0.021975562287317348"
+  ],
+  "D206": [
+   "VALUE",
+   "0.17637480027426933"
+  ],
+  "E206": [
+   "VALUE",
+   "0.03347709101845075"
+  ],
+  "F206": [
+   "VALUE",
+   "3491477.193139935"
+  ],
+  "A207": [
+   "VALUE",
+   "Middle East"
+  ],
+  "B207": [
+   "FORMULA",
+   "=$B$1+E207"
+  ],
+  "C207": [
+   "VALUE",
+   "0.013172608945359637"
+  ],
+  "D207": [
+   "VALUE",
+   "0.1612022550597852"
+  ],
+  "E207": [
+   "VALUE",
+   "0.020066864403681904"
+  ],
+  "F207": [
+   "VALUE",
+   "3565018.312473313"
+  ],
+  "A208": [
+   "VALUE",
+   "North America"
+  ],
+  "B208": [
+   "FORMULA",
+   "=$B$1+E208"
+  ],
+  "C208": [
+   "VALUE",
+   "0.0021647487847940407"
+  ],
+  "D208": [
+   "VALUE",
+   "0.25082522328519713"
+  ],
+  "E208": [
+   "VALUE",
+   "0.0021647487847940407"
+  ],
+  "F208": [
+   "VALUE",
+   "30994592.95736496"
+  ],
+  "A209": [
+   "VALUE",
+   "Western Europe"
+  ],
+  "B209": [
+   "FORMULA",
+   "=$B$1+E209"
+  ],
+  "C209": [
+   "VALUE",
+   "0.006804264459189996"
+  ],
+  "D209": [
+   "VALUE",
+   "0.25557231156583926"
+  ],
+  "E209": [
+   "VALUE",
+   "0.010365467678857737"
+  ],
+  "F209": [
+   "VALUE",
+   "23561725.635146514"
+  ],
+  "A210": [
+   "VALUE",
+   "Global"
+  ],
+  "B210": [
+   "FORMULA",
+   "=$B$1+E210"
+  ],
+  "C210": [
+   "VALUE",
+   "0.009376176752184568"
+  ],
+  "D210": [
+   "VALUE",
+   "0.25367576019974325"
+  ],
+  "E210": [
+   "VALUE",
+   "0.013957073300462912"
+  ],
+  "F210": [
+   "VALUE",
+   "107590288.52720933"
+  ],
+  "B213": [
+   "VALUE",
+   "ERP"
+  ],
+  "C213": [
+   "VALUE",
+   "Default Spread"
+  ],
+  "D213": [
+   "VALUE",
+   "Tax rate"
+  ],
+  "E213": [
+   "VALUE",
+   "CRP"
+  ],
+  "A214": [
+   "VALUE",
+   "Africa & Mid East"
+  ],
+  "B214": [
+   "FORMULA",
+   "=$B$1+E214"
+  ],
+  "C214": [
+   "VALUE",
+   "0.028036085188648738"
+  ],
+  "D214": [
+   "VALUE",
+   "0.20587211383081347"
+  ],
+  "E214": [
+   "FORMULA",
+   "=C214*1.52"
+  ],
+  "A215": [
+   "VALUE",
+   "Australia, NZ & Canada"
+  ],
+  "B215": [
+   "FORMULA",
+   "=$B$1+E215"
+  ],
+  "C215": [
+   "VALUE",
+   "1.2691045549737567e-05"
+  ],
+  "D215": [
+   "VALUE",
+   "0.27842704609921326"
+  ],
+  "E215": [
+   "FORMULA",
+   "=C215*1.52"
+  ],
+  "A216": [
+   "VALUE",
+   "Latin America & Caribbean"
+  ],
+  "B216": [
+   "FORMULA",
+   "=$B$1+E216"
+  ],
+  "C216": [
+   "VALUE",
+   "0.02886509277075483"
+  ],
+  "D216": [
+   "VALUE",
+   "0.3129313332754861"
+  ],
+  "E216": [
+   "FORMULA",
+   "=C216*1.52"
+  ],
+  "A217": [
+   "VALUE",
+   "Japan"
+  ],
+  "B217": [
+   "FORMULA",
+   "=$B$1+E217"
+  ],
+  "C217": [
+   "VALUE",
+   "0.005992926445154621"
+  ],
+  "D217": [
+   "VALUE",
+   "0.2974"
+  ],
+  "E217": [
+   "FORMULA",
+   "=C217*1.52"
+  ],
+  "A218": [
+   "VALUE",
+   "US"
+  ],
+  "B218": [
+   "FORMULA",
+   "=$B$1+E218"
+  ],
+  "C218": [
+   "VALUE",
+   "0.002333679169992019"
+  ],
+  "D218": [
+   "VALUE",
+   "0.25"
+  ],
+  "E218": [
+   "FORMULA",
+   "=C218*1.52"
+  ],
+  "A219": [
+   "VALUE",
+   "Europe"
+  ],
+  "B219": [
+   "FORMULA",
+   "=$B$1+E219"
+  ],
+  "C219": [
+   "VALUE",
+   "0.006804264459189996"
+  ],
+  "D219": [
+   "VALUE",
+   "0.25557231156583926"
+  ],
+  "E219": [
+   "FORMULA",
+   "=C219*1.52"
+  ],
+  "A220": [
+   "VALUE",
+   "Emerging Markets"
+  ],
+  "B220": [
+   "FORMULA",
+   "=$B$1+E220"
+  ],
+  "C220": [
+   "VALUE",
+   "0.01573969947353278"
+  ],
+  "D220": [
+   "VALUE",
+   "0.2511014733202446"
+  ],
+  "E220": [
+   "FORMULA",
+   "=C220*1.52"
+  ],
+  "A221": [
+   "VALUE",
+   "Small Asia (No India, China & Japan)"
+  ],
+  "B221": [
+   "FORMULA",
+   "=$B$1+E221"
+  ],
+  "C221": [
+   "VALUE",
+   "0.01624026960550423"
+  ],
+  "D221": [
+   "VALUE",
+   "0.2572634936183723"
+  ],
+  "E221": [
+   "FORMULA",
+   "=C221*1.52"
+  ],
+  "A222": [
+   "VALUE",
+   "India"
+  ],
+  "B222": [
+   "FORMULA",
+   "=$B$1+E222"
+  ],
+  "C222": [
+   "VALUE",
+   "0.018677954087398564"
+  ],
+  "D222": [
+   "VALUE",
+   "0.3"
+  ],
+  "E222": [
+   "FORMULA",
+   "=C222*1.52"
+  ],
+  "A223": [
+   "VALUE",
+   "China"
+  ],
+  "B223": [
+   "FORMULA",
+   "=$B$1+E223"
+  ],
+  "C223": [
+   "VALUE",
+   "0.005992926445154621"
+  ],
+  "D223": [
+   "VALUE",
+   "0.25"
+  ],
+  "E223": [
+   "FORMULA",
+   "=C223*1.52"
+  ],
+  "A224": [
+   "VALUE",
+   "Global"
+  ],
+  "B224": [
+   "FORMULA",
+   "=$B$1+E224"
+  ],
+  "C224": [
+   "VALUE",
+   "0.009376176752184568"
+  ],
+  "D224": [
+   "VALUE",
+   "0.25367576019974325"
+  ],
+  "E224": [
+   "FORMULA",
+   "=C224*1.52"
+  ],
+  "A226": [
+   "VALUE",
+   "For other regional groupings"
+  ],
+  "B227": [
+   "VALUE",
+   "ERP"
+  ],
+  "C227": [
+   "VALUE",
+   "Default Spread"
+  ],
+  "D227": [
+   "VALUE",
+   "Tax rate"
+  ],
+  "E227": [
+   "VALUE",
+   "CRP"
+  ],
+  "A228": [
+   "VALUE",
+   "EMEA"
+  ],
+  "B228": [
+   "FORMULA",
+   "=B1+E228"
+  ],
+  "C228": [
+   "VALUE",
+   "0.01106"
+  ],
+  "D228": [
+   "VALUE",
+   "0.2486"
+  ],
+  "E228": [
+   "FORMULA",
+   "=C228*1.52"
+  ]
+ },
+ "Marginal tax rate by country": {
+  "A1": [
+   "VALUE",
+   "Country"
+  ],
+  "B1": [
+   "VALUE",
+   "Corporate Tax Rate"
+  ],
+  "A2": [
+   "VALUE",
+   "Aruba"
+  ],
+  "B2": [
+   "VALUE",
+   "0.22"
+  ],
+  "A3": [
+   "VALUE",
+   "Afghanistan"
+  ],
+  "B3": [
+   "VALUE",
+   "0.2"
+  ],
+  "A4": [
+   "VALUE",
+   "Angola"
+  ],
+  "B4": [
+   "VALUE",
+   "0.25"
+  ],
+  "A5": [
+   "VALUE",
+   "Anguilla"
+  ],
+  "B5": [
+   "VALUE",
+   "0"
+  ],
+  "A6": [
+   "VALUE",
+   "Aland Islands"
+  ],
+  "B6": [
+   "VALUE",
+   "0.2"
+  ],
+  "A7": [
+   "VALUE",
+   "Albania"
+  ],
+  "B7": [
+   "VALUE",
+   "0.15"
+  ],
+  "A8": [
+   "VALUE",
+   "Andorra"
+  ],
+  "B8": [
+   "VALUE",
+   "0.1"
+  ],
+  "A9": [
+   "VALUE",
+   "United Arab Emirates"
+  ],
+  "B9": [
+   "VALUE",
+   "0.09"
+  ],
+  "A10": [
+   "VALUE",
+   "Argentina"
+  ],
+  "B10": [
+   "VALUE",
+   "0.35"
+  ],
+  "A11": [
+   "VALUE",
+   "Armenia"
+  ],
+  "B11": [
+   "VALUE",
+   "0.18"
+  ],
+  "A12": [
+   "VALUE",
+   "American Samoa"
+  ],
+  "B12": [
+   "VALUE",
+   "0.34"
+  ],
+  "A13": [
+   "VALUE",
+   "Antigua and Barbuda"
+  ],
+  "B13": [
+   "VALUE",
+   "0.25"
+  ],
+  "A14": [
+   "VALUE",
+   "Australia"
+  ],
+  "B14": [
+   "VALUE",
+   "0.3"
+  ],
+  "A15": [
+   "VALUE",
+   "Austria"
+  ],
+  "B15": [
+   "VALUE",
+   "0.23"
+  ],
+  "A16": [
+   "VALUE",
+   "Azerbaijan"
+  ],
+  "B16": [
+   "VALUE",
+   "0.2"
+  ],
+  "A17": [
+   "VALUE",
+   "Burundi"
+  ],
+  "B17": [
+   "VALUE",
+   "0.3"
+  ],
+  "A18": [
+   "VALUE",
+   "Belgium"
+  ],
+  "B18": [
+   "VALUE",
+   "0.25"
+  ],
+  "A19": [
+   "VALUE",
+   "Benin"
+  ],
+  "B19": [
+   "VALUE",
+   "0.3"
+  ],
+  "A20": [
+   "VALUE",
+   "Bonaire, Sint Eustatius and Saba"
+  ],
+  "B20": [
+   "VALUE",
+   "0.258"
+  ],
+  "A21": [
+   "VALUE",
+   "Burkina Faso"
+  ],
+  "B21": [
+   "VALUE",
+   "0.275"
+  ],
+  "A22": [
+   "VALUE",
+   "Bangladesh"
+  ],
+  "B22": [
+   "VALUE",
+   "0.275"
+  ],
+  "A23": [
+   "VALUE",
+   "Bulgaria"
+  ],
+  "B23": [
+   "VALUE",
+   "0.1"
+  ],
+  "A24": [
+   "VALUE",
+   "Bahrain"
+  ],
+  "B24": [
+   "VALUE",
+   "0"
+  ],
+  "A25": [
+   "VALUE",
+   "Bahamas"
+  ],
+  "B25": [
+   "VALUE",
+   "0"
+  ],
+  "A26": [
+   "VALUE",
+   "Bosnia and Herzegovina"
+  ],
+  "B26": [
+   "VALUE",
+   "0.1"
+  ],
+  "A27": [
+   "VALUE",
+   "Saint Barthelemy"
+  ],
+  "B27": [
+   "VALUE",
+   "0"
+  ],
+  "A28": [
+   "VALUE",
+   "Belarus"
+  ],
+  "B28": [
+   "VALUE",
+   "0.25"
+  ],
+  "A29": [
+   "VALUE",
+   "Belize"
+  ],
+  "B29": [
+   "VALUE",
+   "0"
+  ],
+  "A30": [
+   "VALUE",
+   "Bermuda"
+  ],
+  "B30": [
+   "VALUE",
+   "0"
+  ],
+  "A31": [
+   "VALUE",
+   "Plurinational State of Bolivia"
+  ],
+  "B31": [
+   "VALUE",
+   "0.25"
+  ],
+  "A32": [
+   "VALUE",
+   "Brazil"
+  ],
+  "B32": [
+   "VALUE",
+   "0.34"
+  ],
+  "A33": [
+   "VALUE",
+   "Barbados"
+  ],
+  "B33": [
+   "VALUE",
+   "0.09"
+  ],
+  "A34": [
+   "VALUE",
+   "Brunei Darussalam"
+  ],
+  "B34": [
+   "VALUE",
+   "0.185"
+  ],
+  "A35": [
+   "VALUE",
+   "Bhutan"
+  ],
+  "B35": [
+   "VALUE",
+   "0.25"
+  ],
+  "A36": [
+   "VALUE",
+   "Botswana"
+  ],
+  "B36": [
+   "VALUE",
+   "0.22"
+  ],
+  "A37": [
+   "VALUE",
+   "Central African Republic"
+  ],
+  "B37": [
+   "VALUE",
+   "0.3"
+  ],
+  "A38": [
+   "VALUE",
+   "Canada"
+  ],
+  "B38": [
+   "VALUE",
+   "0.2614"
+  ],
+  "A39": [
+   "VALUE",
+   "Switzerland"
+  ],
+  "B39": [
+   "VALUE",
+   "0.1961"
+  ],
+  "A40": [
+   "VALUE",
+   "Chile"
+  ],
+  "B40": [
+   "VALUE",
+   "0.27"
+  ],
+  "A41": [
+   "VALUE",
+   "China"
+  ],
+  "B41": [
+   "VALUE",
+   "0.25"
+  ],
+  "A42": [
+   "VALUE",
+   "Cote d'Ivoire"
+  ],
+  "B42": [
+   "VALUE",
+   "0.25"
+  ],
+  "A43": [
+   "VALUE",
+   "Cameroon"
+  ],
+  "B43": [
+   "VALUE",
+   "0.33"
+  ],
+  "A44": [
+   "VALUE",
+   "Democratic Republic of the Congo"
+  ],
+  "B44": [
+   "VALUE",
+   "0.3"
+  ],
+  "A45": [
+   "VALUE",
+   "Congo"
+  ],
+  "B45": [
+   "VALUE",
+   "0.28"
+  ],
+  "A46": [
+   "VALUE",
+   "Cook Islands"
+  ],
+  "B46": [
+   "VALUE",
+   "0.2"
+  ],
+  "A47": [
+   "VALUE",
+   "Colombia"
+  ],
+  "B47": [
+   "VALUE",
+   "0.35"
+  ],
+  "A48": [
+   "VALUE",
+   "Comoros"
+  ],
+  "B48": [
+   "VALUE",
+   "0.5"
+  ],
+  "A49": [
+   "VALUE",
+   "Cabo Verde"
+  ],
+  "B49": [
+   "VALUE",
+   "0.21420000000000003"
+  ],
+  "A50": [
+   "VALUE",
+   "Costa Rica"
+  ],
+  "B50": [
+   "VALUE",
+   "0.3"
+  ],
+  "A51": [
+   "VALUE",
+   "Cuba"
+  ],
+  "B51": [
+   "VALUE",
+   "0.35"
+  ],
+  "A52": [
+   "VALUE",
+   "Curacao"
+  ],
+  "B52": [
+   "VALUE",
+   "0.22"
+  ],
+  "A53": [
+   "VALUE",
+   "Cayman Islands"
+  ],
+  "B53": [
+   "VALUE",
+   "0"
+  ],
+  "A54": [
+   "VALUE",
+   "Cyprus"
+  ],
+  "B54": [
+   "VALUE",
+   "0.125"
+  ],
+  "A55": [
+   "VALUE",
+   "Czechia"
+  ],
+  "B55": [
+   "VALUE",
+   "0.21"
+  ],
+  "A56": [
+   "VALUE",
+   "Germany"
+  ],
+  "B56": [
+   "VALUE",
+   "0.2993"
+  ],
+  "A57": [
+   "VALUE",
+   "Djibouti"
+  ],
+  "B57": [
+   "VALUE",
+   "0.25"
+  ],
+  "A58": [
+   "VALUE",
+   "Dominica"
+  ],
+  "B58": [
+   "VALUE",
+   "0.25"
+  ],
+  "A59": [
+   "VALUE",
+   "Denmark"
+  ],
+  "B59": [
+   "VALUE",
+   "0.22"
+  ],
+  "A60": [
+   "VALUE",
+   "Dominican Republic"
+  ],
+  "B60": [
+   "VALUE",
+   "0.27"
+  ],
+  "A61": [
+   "VALUE",
+   "Algeria"
+  ],
+  "B61": [
+   "VALUE",
+   "0.26"
+  ],
+  "A62": [
+   "VALUE",
+   "Ecuador"
+  ],
+  "B62": [
+   "VALUE",
+   "0.25"
+  ],
+  "A63": [
+   "VALUE",
+   "Egypt"
+  ],
+  "B63": [
+   "VALUE",
+   "0.225"
+  ],
+  "A64": [
+   "VALUE",
+   "Eritrea"
+  ],
+  "B64": [
+   "VALUE",
+   "0.3"
+  ],
+  "A65": [
+   "VALUE",
+   "Spain"
+  ],
+  "B65": [
+   "VALUE",
+   "0.25"
+  ],
+  "A66": [
+   "VALUE",
+   "Estonia"
+  ],
+  "B66": [
+   "VALUE",
+   "0.2"
+  ],
+  "A67": [
+   "VALUE",
+   "Ethiopia"
+  ],
+  "B67": [
+   "VALUE",
+   "0.3"
+  ],
+  "A68": [
+   "VALUE",
+   "Finland"
+  ],
+  "B68": [
+   "VALUE",
+   "0.2"
+  ],
+  "A69": [
+   "VALUE",
+   "Fiji"
+  ],
+  "B69": [
+   "VALUE",
+   "0.25"
+  ],
+  "A70": [
+   "VALUE",
+   "Falkland Islands (Malvinas)"
+  ],
+  "B70": [
+   "VALUE",
+   "0.26"
+  ],
+  "A71": [
+   "VALUE",
+   "France"
+  ],
+  "B71": [
+   "VALUE",
+   "0.2583"
+  ],
+  "A72": [
+   "VALUE",
+   "Faroe Islands"
+  ],
+  "B72": [
+   "VALUE",
+   "0.18"
+  ],
+  "A73": [
+   "VALUE",
+   "Federated States of Micronesia"
+  ],
+  "B73": [
+   "VALUE",
+   "0.3"
+  ],
+  "A74": [
+   "VALUE",
+   "Gabon"
+  ],
+  "B74": [
+   "VALUE",
+   "0.3"
+  ],
+  "A75": [
+   "VALUE",
+   "United Kingdom of Great Britain and Northern Ireland"
+  ],
+  "B75": [
+   "VALUE",
+   "0.25"
+  ],
+  "A76": [
+   "VALUE",
+   "Georgia"
+  ],
+  "B76": [
+   "VALUE",
+   "0.15"
+  ],
+  "A77": [
+   "VALUE",
+   "Guernsey"
+  ],
+  "B77": [
+   "VALUE",
+   "0"
+  ],
+  "A78": [
+   "VALUE",
+   "Ghana"
+  ],
+  "B78": [
+   "VALUE",
+   "0.25"
+  ],
+  "A79": [
+   "VALUE",
+   "Gibraltar"
+  ],
+  "B79": [
+   "VALUE",
+   "0.15"
+  ],
+  "A80": [
+   "VALUE",
+   "Guinea"
+  ],
+  "B80": [
+   "VALUE",
+   "0.25"
+  ],
+  "A81": [
+   "VALUE",
+   "Gambia"
+  ],
+  "B81": [
+   "VALUE",
+   "0.27"
+  ],
+  "A82": [
+   "VALUE",
+   "Guinea-Bissau"
+  ],
+  "B82": [
+   "VALUE",
+   "0.25"
+  ],
+  "A83": [
+   "VALUE",
+   "Equatorial Guinea"
+  ],
+  "B83": [
+   "VALUE",
+   "0.35"
+  ],
+  "A84": [
+   "VALUE",
+   "Greece"
+  ],
+  "B84": [
+   "VALUE",
+   "0.22"
+  ],
+  "A85": [
+   "VALUE",
+   "Grenada"
+  ],
+  "B85": [
+   "VALUE",
+   "0.28"
+  ],
+  "A86": [
+   "VALUE",
+   "Greenland"
+  ],
+  "B86": [
+   "VALUE",
+   "0.265"
+  ],
+  "A87": [
+   "VALUE",
+   "Guatemala"
+  ],
+  "B87": [
+   "VALUE",
+   "0.25"
+  ],
+  "A88": [
+   "VALUE",
+   "Guam"
+  ],
+  "B88": [
+   "VALUE",
+   "0.21"
+  ],
+  "A89": [
+   "VALUE",
+   "Guyana"
+  ],
+  "B89": [
+   "VALUE",
+   "0.25"
+  ],
+  "A90": [
+   "VALUE",
+   "China, Hong Kong Special Administrative Region"
+  ],
+  "B90": [
+   "VALUE",
+   "0.165"
+  ],
+  "A91": [
+   "VALUE",
+   "Honduras"
+  ],
+  "B91": [
+   "VALUE",
+   "0.3"
+  ],
+  "A92": [
+   "VALUE",
+   "Croatia"
+  ],
+  "B92": [
+   "VALUE",
+   "0.18"
+  ],
+  "A93": [
+   "VALUE",
+   "Haiti"
+  ],
+  "B93": [
+   "VALUE",
+   "0.3"
+  ],
+  "A94": [
+   "VALUE",
+   "Hungary"
+  ],
+  "B94": [
+   "VALUE",
+   "0.09"
+  ],
+  "A95": [
+   "VALUE",
+   "Indonesia"
+  ],
+  "B95": [
+   "VALUE",
+   "0.22"
+  ],
+  "A96": [
+   "VALUE",
+   "Isle of Man"
+  ],
+  "B96": [
+   "VALUE",
+   "0"
+  ],
+  "A97": [
+   "VALUE",
+   "India"
+  ],
+  "B97": [
+   "VALUE",
+   "0.3"
+  ],
+  "A98": [
+   "VALUE",
+   "Ireland"
+  ],
+  "B98": [
+   "VALUE",
+   "0.125"
+  ],
+  "A99": [
+   "VALUE",
+   "Islamic Republic of Iran"
+  ],
+  "B99": [
+   "VALUE",
+   "0.25"
+  ],
+  "A100": [
+   "VALUE",
+   "Iraq"
+  ],
+  "B100": [
+   "VALUE",
+   "0.15"
+  ],
+  "A101": [
+   "VALUE",
+   "Iceland"
+  ],
+  "B101": [
+   "VALUE",
+   "0.21"
+  ],
+  "A102": [
+   "VALUE",
+   "Israel"
+  ],
+  "B102": [
+   "VALUE",
+   "0.23"
+  ],
+  "A103": [
+   "VALUE",
+   "Italy"
+  ],
+  "B103": [
+   "VALUE",
+   "0.2781"
+  ],
+  "A104": [
+   "VALUE",
+   "Jamaica"
+  ],
+  "B104": [
+   "VALUE",
+   "0.25"
+  ],
+  "A105": [
+   "VALUE",
+   "Jersey"
+  ],
+  "B105": [
+   "VALUE",
+   "0"
+  ],
+  "A106": [
+   "VALUE",
+   "Jordan"
+  ],
+  "B106": [
+   "VALUE",
+   "0.2"
+  ],
+  "A107": [
+   "VALUE",
+   "Japan"
+  ],
+  "B107": [
+   "VALUE",
+   "0.2974"
+  ],
+  "A108": [
+   "VALUE",
+   "Kazakhstan"
+  ],
+  "B108": [
+   "VALUE",
+   "0.2"
+  ],
+  "A109": [
+   "VALUE",
+   "Kenya"
+  ],
+  "B109": [
+   "VALUE",
+   "0.3"
+  ],
+  "A110": [
+   "VALUE",
+   "Kyrgyzstan"
+  ],
+  "B110": [
+   "VALUE",
+   "0.1"
+  ],
+  "A111": [
+   "VALUE",
+   "Cambodia"
+  ],
+  "B111": [
+   "VALUE",
+   "0.2"
+  ],
+  "A112": [
+   "VALUE",
+   "Kiribati"
+  ],
+  "B112": [
+   "VALUE",
+   "0.3"
+  ],
+  "A113": [
+   "VALUE",
+   "Saint Kitts and Nevis"
+  ],
+  "B113": [
+   "VALUE",
+   "0.33"
+  ],
+  "A114": [
+   "VALUE",
+   "Republic of Korea"
+  ],
+  "B114": [
+   "VALUE",
+   "0.264"
+  ],
+  "A115": [
+   "VALUE",
+   "Kuwait"
+  ],
+  "B115": [
+   "VALUE",
+   "0.15"
+  ],
+  "A116": [
+   "VALUE",
+   "Lao People's Democratic Republic"
+  ],
+  "B116": [
+   "VALUE",
+   "0.2"
+  ],
+  "A117": [
+   "VALUE",
+   "Lebanon"
+  ],
+  "B117": [
+   "VALUE",
+   "0.17"
+  ],
+  "A118": [
+   "VALUE",
+   "Liberia"
+  ],
+  "B118": [
+   "VALUE",
+   "0.25"
+  ],
+  "A119": [
+   "VALUE",
+   "Libya"
+  ],
+  "B119": [
+   "VALUE",
+   "0.2"
+  ],
+  "A120": [
+   "VALUE",
+   "Saint Lucia"
+  ],
+  "B120": [
+   "VALUE",
+   "0.3"
+  ],
+  "A121": [
+   "VALUE",
+   "Liechtenstein"
+  ],
+  "B121": [
+   "VALUE",
+   "0.125"
+  ],
+  "A122": [
+   "VALUE",
+   "Sri Lanka"
+  ],
+  "B122": [
+   "VALUE",
+   "0.3"
+  ],
+  "A123": [
+   "VALUE",
+   "Lesotho"
+  ],
+  "B123": [
+   "VALUE",
+   "0.25"
+  ],
+  "A124": [
+   "VALUE",
+   "Lithuania"
+  ],
+  "B124": [
+   "VALUE",
+   "0.15"
+  ],
+  "A125": [
+   "VALUE",
+   "Luxembourg"
+  ],
+  "B125": [
+   "VALUE",
+   "0.2494"
+  ],
+  "A126": [
+   "VALUE",
+   "Latvia"
+  ],
+  "B126": [
+   "VALUE",
+   "0.2"
+  ],
+  "A127": [
+   "VALUE",
+   "China, Macao Special Administrative Region"
+  ],
+  "B127": [
+   "VALUE",
+   "0.12"
+  ],
+  "A128": [
+   "VALUE",
+   "Saint Martin (French Part)"
+  ],
+  "B128": [
+   "VALUE",
+   "0.2"
+  ],
+  "A129": [
+   "VALUE",
+   "Morocco"
+  ],
+  "B129": [
+   "VALUE",
+   "0.33"
+  ],
+  "A130": [
+   "VALUE",
+   "Monaco"
+  ],
+  "B130": [
+   "VALUE",
+   "0.25"
+  ],
+  "A131": [
+   "VALUE",
+   "Republic of Moldova"
+  ],
+  "B131": [
+   "VALUE",
+   "0.12"
+  ],
+  "A132": [
+   "VALUE",
+   "Madagascar"
+  ],
+  "B132": [
+   "VALUE",
+   "0.2"
+  ],
+  "A133": [
+   "VALUE",
+   "Maldives"
+  ],
+  "B133": [
+   "VALUE",
+   "0.15"
+  ],
+  "A134": [
+   "VALUE",
+   "Mexico"
+  ],
+  "B134": [
+   "VALUE",
+   "0.3"
+  ],
+  "A135": [
+   "VALUE",
+   "The former Yugoslav Republic of Macedonia"
+  ],
+  "B135": [
+   "VALUE",
+   "0.1"
+  ],
+  "A136": [
+   "VALUE",
+   "Mali"
+  ],
+  "B136": [
+   "VALUE",
+   "0.3"
+  ],
+  "A137": [
+   "VALUE",
+   "Malta"
+  ],
+  "B137": [
+   "VALUE",
+   "0.35"
+  ],
+  "A138": [
+   "VALUE",
+   "Myanmar"
+  ],
+  "B138": [
+   "VALUE",
+   "0.22"
+  ],
+  "A139": [
+   "VALUE",
+   "Montenegro"
+  ],
+  "B139": [
+   "VALUE",
+   "0.15"
+  ],
+  "A140": [
+   "VALUE",
+   "Mongolia"
+  ],
+  "B140": [
+   "VALUE",
+   "0.25"
+  ],
+  "A141": [
+   "VALUE",
+   "Northern Mariana Islands"
+  ],
+  "B141": [
+   "VALUE",
+   "0.21"
+  ],
+  "A142": [
+   "VALUE",
+   "Mozambique"
+  ],
+  "B142": [
+   "VALUE",
+   "0.32"
+  ],
+  "A143": [
+   "VALUE",
+   "Mauritania"
+  ],
+  "B143": [
+   "VALUE",
+   "0.25"
+  ],
+  "A144": [
+   "VALUE",
+   "Montserrat"
+  ],
+  "B144": [
+   "VALUE",
+   "0.3"
+  ],
+  "A145": [
+   "VALUE",
+   "Mauritius"
+  ],
+  "B145": [
+   "VALUE",
+   "0.15"
+  ],
+  "A146": [
+   "VALUE",
+   "Malawi"
+  ],
+  "B146": [
+   "VALUE",
+   "0.3"
+  ],
+  "A147": [
+   "VALUE",
+   "Malaysia"
+  ],
+  "B147": [
+   "VALUE",
+   "0.24"
+  ],
+  "A148": [
+   "VALUE",
+   "Namibia"
+  ],
+  "B148": [
+   "VALUE",
+   "0.32"
+  ],
+  "A149": [
+   "VALUE",
+   "New Caledonia"
+  ],
+  "B149": [
+   "VALUE",
+   "0.3"
+  ],
+  "A150": [
+   "VALUE",
+   "Niger"
+  ],
+  "B150": [
+   "VALUE",
+   "0.3"
+  ],
+  "A151": [
+   "VALUE",
+   "Nigeria"
+  ],
+  "B151": [
+   "VALUE",
+   "0.3"
+  ],
+  "A152": [
+   "VALUE",
+   "Nicaragua"
+  ],
+  "B152": [
+   "VALUE",
+   "0.3"
+  ],
+  "A153": [
+   "VALUE",
+   "Niue"
+  ],
+  "B153": [
+   "VALUE",
+   "0.3"
+  ],
+  "A154": [
+   "VALUE",
+   "Netherlands"
+  ],
+  "B154": [
+   "VALUE",
+   "0.258"
+  ],
+  "A155": [
+   "VALUE",
+   "Norway"
+  ],
+  "B155": [
+   "VALUE",
+   "0.22"
+  ],
+  "A156": [
+   "VALUE",
+   "Nepal"
+  ],
+  "B156": [
+   "VALUE",
+   "0.25"
+  ],
+  "A157": [
+   "VALUE",
+   "Nauru"
+  ],
+  "B157": [
+   "VALUE",
+   "0.25"
+  ],
+  "A158": [
+   "VALUE",
+   "New Zealand"
+  ],
+  "B158": [
+   "VALUE",
+   "0.28"
+  ],
+  "A159": [
+   "VALUE",
+   "Oman"
+  ],
+  "B159": [
+   "VALUE",
+   "0.15"
+  ],
+  "A160": [
+   "VALUE",
+   "Pakistan"
+  ],
+  "B160": [
+   "VALUE",
+   "0.29"
+  ],
+  "A161": [
+   "VALUE",
+   "Panama"
+  ],
+  "B161": [
+   "VALUE",
+   "0.25"
+  ],
+  "A162": [
+   "VALUE",
+   "Peru"
+  ],
+  "B162": [
+   "VALUE",
+   "0.295"
+  ],
+  "A163": [
+   "VALUE",
+   "Philippines"
+  ],
+  "B163": [
+   "VALUE",
+   "0.25"
+  ],
+  "A164": [
+   "VALUE",
+   "Papua New Guinea"
+  ],
+  "B164": [
+   "VALUE",
+   "0.3"
+  ],
+  "A165": [
+   "VALUE",
+   "Poland"
+  ],
+  "B165": [
+   "VALUE",
+   "0.19"
+  ],
+  "A166": [
+   "VALUE",
+   "Puerto Rico"
+  ],
+  "B166": [
+   "VALUE",
+   "0.375"
+  ],
+  "A167": [
+   "VALUE",
+   "Portugal"
+  ],
+  "B167": [
+   "VALUE",
+   "0.315"
+  ],
+  "A168": [
+   "VALUE",
+   "Paraguay"
+  ],
+  "B168": [
+   "VALUE",
+   "0.1"
+  ],
+  "A169": [
+   "VALUE",
+   "State of Palestine"
+  ],
+  "B169": [
+   "VALUE",
+   "0.15"
+  ],
+  "A170": [
+   "VALUE",
+   "French Polynesia"
+  ],
+  "B170": [
+   "VALUE",
+   "0.25"
+  ],
+  "A171": [
+   "VALUE",
+   "Qatar"
+  ],
+  "B171": [
+   "VALUE",
+   "0.1"
+  ],
+  "A172": [
+   "VALUE",
+   "Romania"
+  ],
+  "B172": [
+   "VALUE",
+   "0.16"
+  ],
+  "A173": [
+   "VALUE",
+   "Russian Federation"
+  ],
+  "B173": [
+   "VALUE",
+   "0.2"
+  ],
+  "A174": [
+   "VALUE",
+   "Rwanda"
+  ],
+  "B174": [
+   "VALUE",
+   "0.28"
+  ],
+  "A175": [
+   "VALUE",
+   "Saudi Arabia"
+  ],
+  "B175": [
+   "VALUE",
+   "0.2"
+  ],
+  "A176": [
+   "VALUE",
+   "Sudan"
+  ],
+  "B176": [
+   "VALUE",
+   "0.35"
+  ],
+  "A177": [
+   "VALUE",
+   "Senegal"
+  ],
+  "B177": [
+   "VALUE",
+   "0.3"
+  ],
+  "A178": [
+   "VALUE",
+   "Singapore"
+  ],
+  "B178": [
+   "VALUE",
+   "0.17"
+  ],
+  "A179": [
+   "VALUE",
+   "Saint Helena"
+  ],
+  "B179": [
+   "VALUE",
+   "0.25"
+  ],
+  "A180": [
+   "VALUE",
+   "Solomon Islands"
+  ],
+  "B180": [
+   "VALUE",
+   "0.3"
+  ],
+  "A181": [
+   "VALUE",
+   "Sierra Leone"
+  ],
+  "B181": [
+   "VALUE",
+   "0.25"
+  ],
+  "A182": [
+   "VALUE",
+   "El Salvador"
+  ],
+  "B182": [
+   "VALUE",
+   "0.3"
+  ],
+  "A183": [
+   "VALUE",
+   "San Marino"
+  ],
+  "B183": [
+   "VALUE",
+   "0.17"
+  ],
+  "A184": [
+   "VALUE",
+   "Serbia"
+  ],
+  "B184": [
+   "VALUE",
+   "0.15"
+  ],
+  "A185": [
+   "VALUE",
+   "South Sudan"
+  ],
+  "B185": [
+   "VALUE",
+   "0.3"
+  ],
+  "A186": [
+   "VALUE",
+   "Sao Tome and Principe"
+  ],
+  "B186": [
+   "VALUE",
+   "0.25"
+  ],
+  "A187": [
+   "VALUE",
+   "Suriname"
+  ],
+  "B187": [
+   "VALUE",
+   "0.36"
+  ],
+  "A188": [
+   "VALUE",
+   "Slovakia"
+  ],
+  "B188": [
+   "VALUE",
+   "0.21"
+  ],
+  "A189": [
+   "VALUE",
+   "Slovenia"
+  ],
+  "B189": [
+   "VALUE",
+   "0.22"
+  ],
+  "A190": [
+   "VALUE",
+   "Sweden"
+  ],
+  "B190": [
+   "VALUE",
+   "0.20600000000000002"
+  ],
+  "A191": [
+   "VALUE",
+   "Swaziland"
+  ],
+  "B191": [
+   "VALUE",
+   "0.25"
+  ],
+  "A192": [
+   "VALUE",
+   "Sint Maarten (Dutch part)"
+  ],
+  "B192": [
+   "VALUE",
+   "0.345"
+  ],
+  "A193": [
+   "VALUE",
+   "Seychelles"
+  ],
+  "B193": [
+   "VALUE",
+   "0.25"
+  ],
+  "A194": [
+   "VALUE",
+   "Syrian Arab Republic"
+  ],
+  "B194": [
+   "VALUE",
+   "0.25"
+  ],
+  "A195": [
+   "VALUE",
+   "Turks and Caicos Islands"
+  ],
+  "B195": [
+   "VALUE",
+   "0"
+  ],
+  "A196": [
+   "VALUE",
+   "Chad"
+  ],
+  "B196": [
+   "VALUE",
+   "0.35"
+  ],
+  "A197": [
+   "VALUE",
+   "Togo"
+  ],
+  "B197": [
+   "VALUE",
+   "0.27"
+  ],
+  "A198": [
+   "VALUE",
+   "Thailand"
+  ],
+  "B198": [
+   "VALUE",
+   "0.2"
+  ],
+  "A199": [
+   "VALUE",
+   "Tajikistan"
+  ],
+  "B199": [
+   "VALUE",
+   "0.18"
+  ],
+  "A200": [
+   "VALUE",
+   "Tokelau"
+  ],
+  "B200": [
+   "VALUE",
+   "0"
+  ],
+  "A201": [
+   "VALUE",
+   "Turkmenistan"
+  ],
+  "B201": [
+   "VALUE",
+   "0.08"
+  ],
+  "A202": [
+   "VALUE",
+   "Timor-Leste"
+  ],
+  "B202": [
+   "VALUE",
+   "0.1"
+  ],
+  "A203": [
+   "VALUE",
+   "Tonga"
+  ],
+  "B203": [
+   "VALUE",
+   "0.25"
+  ],
+  "A204": [
+   "VALUE",
+   "Trinidad and Tobago"
+  ],
+  "B204": [
+   "VALUE",
+   "0.3"
+  ],
+  "A205": [
+   "VALUE",
+   "Tunisia"
+  ],
+  "B205": [
+   "VALUE",
+   "0.15"
+  ],
+  "A206": [
+   "VALUE",
+   "Turkey"
+  ],
+  "B206": [
+   "VALUE",
+   "0.25"
+  ],
+  "A207": [
+   "VALUE",
+   "Taiwan"
+  ],
+  "B207": [
+   "VALUE",
+   "0.2"
+  ],
+  "A208": [
+   "VALUE",
+   "United Republic of Tanzania"
+  ],
+  "B208": [
+   "VALUE",
+   "0.3"
+  ],
+  "A209": [
+   "VALUE",
+   "Uganda"
+  ],
+  "B209": [
+   "VALUE",
+   "0.3"
+  ],
+  "A210": [
+   "VALUE",
+   "Ukraine"
+  ],
+  "B210": [
+   "VALUE",
+   "0.18"
+  ],
+  "A211": [
+   "VALUE",
+   "Uruguay"
+  ],
+  "B211": [
+   "VALUE",
+   "0.25"
+  ],
+  "A212": [
+   "VALUE",
+   "United States of America"
+  ],
+  "B212": [
+   "VALUE",
+   "0.2563"
+  ],
+  "A213": [
+   "VALUE",
+   "Uzbekistan"
+  ],
+  "B213": [
+   "VALUE",
+   "0.15"
+  ],
+  "A214": [
+   "VALUE",
+   "Saint Vincent and the Grenadines"
+  ],
+  "B214": [
+   "VALUE",
+   "0.28"
+  ],
+  "A215": [
+   "VALUE",
+   "Bolivarian Republic of Venezuela"
+  ],
+  "B215": [
+   "VALUE",
+   "0.34"
+  ],
+  "A216": [
+   "VALUE",
+   "British Virgin Islands"
+  ],
+  "B216": [
+   "VALUE",
+   "0"
+  ],
+  "A217": [
+   "VALUE",
+   "United States Virgin Islands"
+  ],
+  "B217": [
+   "VALUE",
+   "0.231"
+  ],
+  "A218": [
+   "VALUE",
+   "Viet Nam"
+  ],
+  "B218": [
+   "VALUE",
+   "0.2"
+  ],
+  "A219": [
+   "VALUE",
+   "Vanuatu"
+  ],
+  "B219": [
+   "VALUE",
+   "0"
+  ],
+  "A220": [
+   "VALUE",
+   "Wallis and Futuna Islands"
+  ],
+  "B220": [
+   "VALUE",
+   "0"
+  ],
+  "A221": [
+   "VALUE",
+   "Samoa"
+  ],
+  "B221": [
+   "VALUE",
+   "0.27"
+  ],
+  "A222": [
+   "VALUE",
+   "Kosovo"
+  ],
+  "B222": [
+   "VALUE",
+   "0.1"
+  ],
+  "A223": [
+   "VALUE",
+   "Yemen"
+  ],
+  "B223": [
+   "VALUE",
+   "0.2"
+  ],
+  "A224": [
+   "VALUE",
+   "South Africa"
+  ],
+  "B224": [
+   "VALUE",
+   "0.27"
+  ],
+  "A225": [
+   "VALUE",
+   "Zambia"
+  ],
+  "B225": [
+   "VALUE",
+   "0.3"
+  ],
+  "A226": [
+   "VALUE",
+   "Zimbabwe"
+  ],
+  "B226": [
+   "VALUE",
+   "0.24719999999999998"
+  ],
+  "A227": [
+   "VALUE",
+   "Tokelau"
+  ],
+  "B227": [
+   "VALUE",
+   "0"
+  ],
+  "A228": [
+   "VALUE",
+   "Tonga"
+  ],
+  "B228": [
+   "VALUE",
+   "0.25"
+  ],
+  "A229": [
+   "VALUE",
+   "Trinidad and Tobago"
+  ],
+  "B229": [
+   "VALUE",
+   "0.3"
+  ],
+  "A230": [
+   "VALUE",
+   "Tunisia"
+  ],
+  "B230": [
+   "VALUE",
+   "0.25"
+  ],
+  "A231": [
+   "VALUE",
+   "Turkey"
+  ],
+  "B231": [
+   "VALUE",
+   "0.22"
+  ],
+  "A232": [
+   "VALUE",
+   "Turkmenistan"
+  ],
+  "B232": [
+   "VALUE",
+   "0.08"
+  ],
+  "A233": [
+   "VALUE",
+   "Turks and Caicos Islands"
+  ],
+  "B233": [
+   "VALUE",
+   "0"
+  ],
+  "A234": [
+   "VALUE",
+   "Tuvalu"
+  ],
+  "B234": [
+   "VALUE",
+   "NA"
+  ],
+  "A235": [
+   "VALUE",
+   "Uganda"
+  ],
+  "B235": [
+   "VALUE",
+   "0.3"
+  ],
+  "A236": [
+   "VALUE",
+   "Ukraine"
+  ],
+  "B236": [
+   "VALUE",
+   "0.18"
+  ],
+  "A237": [
+   "VALUE",
+   "United Arab Emirates"
+  ],
+  "B237": [
+   "VALUE",
+   "0"
+  ],
+  "A238": [
+   "VALUE",
+   "United Kingdom of Great Britain and Northern Ireland"
+  ],
+  "B238": [
+   "VALUE",
+   "0.19"
+  ],
+  "A239": [
+   "VALUE",
+   "United Republic of Tanzania"
+  ],
+  "B239": [
+   "VALUE",
+   "0.3"
+  ],
+  "A240": [
+   "VALUE",
+   "United States Minor Outlying Islands"
+  ],
+  "B240": [
+   "VALUE",
+   "NA"
+  ],
+  "A241": [
+   "VALUE",
+   "United States of America"
+  ],
+  "B241": [
+   "VALUE",
+   "0.25886140999999996"
+  ],
+  "A242": [
+   "VALUE",
+   "United States Virgin Islands"
+  ],
+  "B242": [
+   "VALUE",
+   "0.231"
+  ],
+  "A243": [
+   "VALUE",
+   "Uruguay"
+  ],
+  "B243": [
+   "VALUE",
+   "0.25"
+  ],
+  "A244": [
+   "VALUE",
+   "Uzbekistan"
+  ],
+  "B244": [
+   "VALUE",
+   "0.12"
+  ],
+  "A245": [
+   "VALUE",
+   "Vanuatu"
+  ],
+  "B245": [
+   "VALUE",
+   "0"
+  ],
+  "A246": [
+   "VALUE",
+   "Venezuela (Bolivarian Republic of)"
+  ],
+  "B246": [
+   "VALUE",
+   "0.34"
+  ],
+  "A247": [
+   "VALUE",
+   "Viet Nam"
+  ],
+  "B247": [
+   "VALUE",
+   "0.2"
+  ],
+  "A248": [
+   "VALUE",
+   "Wallis and Futuna Islands"
+  ],
+  "B248": [
+   "VALUE",
+   "0"
+  ],
+  "A249": [
+   "VALUE",
+   "Western Sahara"
+  ],
+  "B249": [
+   "VALUE",
+   "NA"
+  ],
+  "A250": [
+   "VALUE",
+   "Yemen"
+  ],
+  "B250": [
+   "VALUE",
+   "0.2"
+  ],
+  "A251": [
+   "VALUE",
+   "Zambia"
+  ],
+  "B251": [
+   "VALUE",
+   "0.35"
+  ],
+  "A252": [
+   "VALUE",
+   "Zimbabwe"
+  ],
+  "B252": [
+   "VALUE",
+   "0.2575"
+  ]
+ },
+ "ERP Calculator": {
+  "A1": [
+   "VALUE",
+   "If you are a multinational company and have a breakdown by country, you can use this table (for up to 10 countries)"
+  ],
+  "A2": [
+   "VALUE",
+   "Country"
+  ],
+  "B2": [
+   "VALUE",
+   "Revenues"
+  ],
+  "C2": [
+   "VALUE",
+   "ERP"
+  ],
+  "D2": [
+   "VALUE",
+   "Weight"
+  ],
+  "E2": [
+   "VALUE",
+   "Weighted ERP"
+  ],
+  "A3": [
+   "VALUE",
+   "China"
+  ],
+  "B3": [
+   "VALUE",
+   "800"
+  ],
+  "C3": [
+   "FORMULA",
+   "=IF(B3=0,0,VLOOKUP(A3,'Country ERP '!$A$5:$D$181,4))"
+  ],
+  "D3": [
+   "FORMULA",
+   "=IF(B3>0,B3/$B$15,)"
+  ],
+  "E3": [
+   "FORMULA",
+   "=C3*D3"
+  ],
+  "H3": [
+   "VALUE",
+   "The last two rows in each of country/regiion risk premium tables is set aside for your input to provide you with flexibility to enter some numbers directly. For instance, assume that you have a company that breaks its revenues down into three countries and then puts the rest into \"Rest of the World\""
+  ],
+  "A4": [
+   "VALUE",
+   "India"
+  ],
+  "B4": [
+   "VALUE",
+   "500"
+  ],
+  "C4": [
+   "FORMULA",
+   "=IF(B4=0,0,VLOOKUP(A4,'Country ERP '!$A$5:$D$181,4))"
+  ],
+  "D4": [
+   "FORMULA",
+   "=IF(B4>0,B4/$B$15,)"
+  ],
+  "E4": [
+   "FORMULA",
+   "=C4*D4"
+  ],
+  "C5": [
+   "FORMULA",
+   "=IF(B5=0,0,VLOOKUP(A5,'Country ERP '!$A$5:$D$181,4))"
+  ],
+  "D5": [
+   "FORMULA",
+   "=IF(B5>0,B5/$B$15,)"
+  ],
+  "E5": [
+   "FORMULA",
+   "=C5*D5"
+  ],
+  "C6": [
+   "FORMULA",
+   "=IF(B6=0,0,VLOOKUP(A6,'Country ERP '!$A$5:$D$181,4))"
+  ],
+  "D6": [
+   "FORMULA",
+   "=IF(B6>0,B6/$B$15,)"
+  ],
+  "E6": [
+   "FORMULA",
+   "=C6*D6"
+  ],
+  "C7": [
+   "FORMULA",
+   "=IF(B7=0,0,VLOOKUP(A7,'Country ERP '!$A$5:$D$181,4))"
+  ],
+  "D7": [
+   "FORMULA",
+   "=IF(B7>0,B7/$B$15,)"
+  ],
+  "E7": [
+   "FORMULA",
+   "=C7*D7"
+  ],
+  "C8": [
+   "FORMULA",
+   "=IF(B8=0,0,VLOOKUP(A8,'Country ERP '!$A$5:$D$181,4))"
+  ],
+  "D8": [
+   "FORMULA",
+   "=IF(B8>0,B8/$B$15,)"
+  ],
+  "E8": [
+   "FORMULA",
+   "=C8*D8"
+  ],
+  "C9": [
+   "FORMULA",
+   "=IF(B9=0,0,VLOOKUP(A9,'Country ERP '!$A$5:$D$181,4))"
+  ],
+  "D9": [
+   "FORMULA",
+   "=IF(B9>0,B9/$B$15,)"
+  ],
+  "E9": [
+   "FORMULA",
+   "=C9*D9"
+  ],
+  "C10": [
+   "FORMULA",
+   "=IF(B10=0,0,VLOOKUP(A10,'Country ERP '!$A$5:$D$181,4))"
+  ],
+  "D10": [
+   "FORMULA",
+   "=IF(B10>0,B10/$B$15,)"
+  ],
+  "E10": [
+   "FORMULA",
+   "=C10*D10"
+  ],
+  "C11": [
+   "FORMULA",
+   "=IF(B11=0,0,VLOOKUP(A11,'Country ERP '!$A$5:$D$181,4))"
+  ],
+  "D11": [
+   "FORMULA",
+   "=IF(B11>0,B11/$B$15,)"
+  ],
+  "E11": [
+   "FORMULA",
+   "=C11*D11"
+  ],
+  "C12": [
+   "FORMULA",
+   "=IF(B12=0,0,VLOOKUP(A12,'Country ERP '!$A$5:$D$181,4))"
+  ],
+  "D12": [
+   "FORMULA",
+   "=IF(B12>0,B12/$B$15,)"
+  ],
+  "E12": [
+   "FORMULA",
+   "=C12*D12"
+  ],
+  "D13": [
+   "FORMULA",
+   "=IF(B13>0,B13/$B$15,)"
+  ],
+  "E13": [
+   "FORMULA",
+   "=C13*D13"
+  ],
+  "D14": [
+   "FORMULA",
+   "=IF(B14>0,B14/$B$15,)"
+  ],
+  "E14": [
+   "FORMULA",
+   "=C14*D14"
+  ],
+  "A15": [
+   "VALUE",
+   "Total"
+  ],
+  "B15": [
+   "FORMULA",
+   "=SUM(B3:B14)"
+  ],
+  "D15": [
+   "FORMULA",
+   "=SUM(D3:D14)"
+  ],
+  "E15": [
+   "FORMULA",
+   "=SUM(E3:E14)"
+  ],
+  "A16": [
+   "VALUE",
+   "If you are a multinational company and have a breakdown only by region, you can use this table instead"
+  ],
+  "A17": [
+   "VALUE",
+   "Region"
+  ],
+  "B17": [
+   "VALUE",
+   "Revenues"
+  ],
+  "C17": [
+   "VALUE",
+   "ERP"
+  ],
+  "D17": [
+   "VALUE",
+   "Weight"
+  ],
+  "E17": [
+   "VALUE",
+   "Weighted ERP"
+  ],
+  "A18": [
+   "FORMULA",
+   "='Country ERP '!A201"
+  ],
+  "C18": [
+   "FORMULA",
+   "='Country ERP '!B201"
+  ],
+  "D18": [
+   "FORMULA",
+   "=B18/$B$29"
+  ],
+  "E18": [
+   "FORMULA",
+   "=C18*D18"
+  ],
+  "A19": [
+   "FORMULA",
+   "='Country ERP '!A202"
+  ],
+  "B19": [
+   "VALUE",
+   "11"
+  ],
+  "C19": [
+   "FORMULA",
+   "='Country ERP '!B202"
+  ],
+  "D19": [
+   "FORMULA",
+   "=B19/$B$29"
+  ],
+  "E19": [
+   "FORMULA",
+   "=C19*D19"
+  ],
+  "A20": [
+   "FORMULA",
+   "='Country ERP '!A203"
+  ],
+  "C20": [
+   "FORMULA",
+   "='Country ERP '!B203"
+  ],
+  "D20": [
+   "FORMULA",
+   "=B20/$B$29"
+  ],
+  "E20": [
+   "FORMULA",
+   "=C20*D20"
+  ],
+  "A21": [
+   "FORMULA",
+   "='Country ERP '!A204"
+  ],
+  "C21": [
+   "FORMULA",
+   "='Country ERP '!B204"
+  ],
+  "D21": [
+   "FORMULA",
+   "=B21/$B$29"
+  ],
+  "E21": [
+   "FORMULA",
+   "=C21*D21"
+  ],
+  "A22": [
+   "FORMULA",
+   "='Country ERP '!A205"
+  ],
+  "B22": [
+   "VALUE",
+   "5"
+  ],
+  "C22": [
+   "FORMULA",
+   "='Country ERP '!B205"
+  ],
+  "D22": [
+   "FORMULA",
+   "=B22/$B$29"
+  ],
+  "E22": [
+   "FORMULA",
+   "=C22*D22"
+  ],
+  "A23": [
+   "FORMULA",
+   "='Country ERP '!A206"
+  ],
+  "C23": [
+   "FORMULA",
+   "='Country ERP '!B206"
+  ],
+  "D23": [
+   "FORMULA",
+   "=B23/$B$29"
+  ],
+  "E23": [
+   "FORMULA",
+   "=C23*D23"
+  ],
+  "A24": [
+   "FORMULA",
+   "='Country ERP '!A207"
+  ],
+  "C24": [
+   "FORMULA",
+   "='Country ERP '!B207"
+  ],
+  "D24": [
+   "FORMULA",
+   "=B24/$B$29"
+  ],
+  "E24": [
+   "FORMULA",
+   "=C24*D24"
+  ],
+  "A25": [
+   "FORMULA",
+   "='Country ERP '!A208"
+  ],
+  "B25": [
+   "VALUE",
+   "72"
+  ],
+  "C25": [
+   "FORMULA",
+   "='Country ERP '!B208"
+  ],
+  "D25": [
+   "FORMULA",
+   "=B25/$B$29"
+  ],
+  "E25": [
+   "FORMULA",
+   "=C25*D25"
+  ],
+  "A26": [
+   "FORMULA",
+   "='Country ERP '!A209"
+  ],
+  "B26": [
+   "VALUE",
+   "12"
+  ],
+  "C26": [
+   "FORMULA",
+   "='Country ERP '!B209"
+  ],
+  "D26": [
+   "FORMULA",
+   "=B26/$B$29"
+  ],
+  "E26": [
+   "FORMULA",
+   "=C26*D26"
+  ],
+  "B27": [
+   "VALUE",
+   "0"
+  ],
+  "C27": [
+   "VALUE",
+   "0.0776"
+  ],
+  "D27": [
+   "FORMULA",
+   "=B27/$B$29"
+  ],
+  "E27": [
+   "FORMULA",
+   "=C27*D27"
+  ],
+  "D28": [
+   "FORMULA",
+   "=B28/$B$29"
+  ],
+  "E28": [
+   "FORMULA",
+   "=C28*D28"
+  ],
+  "A29": [
+   "VALUE",
+   "Total"
+  ],
+  "B29": [
+   "FORMULA",
+   "=SUM(B18:B28)"
+  ],
+  "D29": [
+   "FORMULA",
+   "=B29/$B$29"
+  ],
+  "E29": [
+   "FORMULA",
+   "=SUM(E18:E28)"
+  ]
+ },
+ "READ ME 1ST": {
+  "A1": [
+   "VALUE",
+   "PRELIMINARY STUFF AND INPUTS"
+  ],
+  "A2": [
+   "VALUE",
+   "Objective"
+  ],
+  "B2": [
+   "VALUE",
+   "This spreadsheet allows you to compute the optimal capital structure for a non-financial"
+  ],
+  "B3": [
+   "VALUE",
+   "service firm"
+  ],
+  "A4": [
+   "VALUE",
+   "Before you start"
+  ],
+  "B4": [
+   "VALUE",
+   "Open preferences in excel, go into calculation options and put a check in the iteration box."
+  ],
+  "B5": [
+   "VALUE",
+   "If it is already checked, leave it as is."
+  ],
+  "A6": [
+   "VALUE",
+   "Inputs"
+  ],
+  "B6": [
+   "VALUE",
+   "The inputs are primarily in the input sheet. If your company has operating leases, "
+  ],
+  "B7": [
+   "VALUE",
+   "use the operating lease worksheet to enter your lease or rental commitments."
+  ],
+  "A8": [
+   "VALUE",
+   "Units"
+  ],
+  "B8": [
+   "VALUE",
+   "Enter all numbers in the same units (000s, millions or even billions)"
+  ],
+  "A9": [
+   "VALUE",
+   "Income inputs"
+  ],
+  "B9": [
+   "VALUE",
+   "The key income input is the earnings before long term interest expenses and depreciation."
+  ],
+  "B10": [
+   "VALUE",
+   "Enter the most updated numbers you have for each (even if they are 12-month trailing"
+  ],
+  "B11": [
+   "VALUE",
+   "numbers). If the most recent period for which you have data has an operating income that"
+  ],
+  "B12": [
+   "VALUE",
+   "is abnormal, either because of extraordinary losses/gains or some other occurrence, use"
+  ],
+  "B13": [
+   "VALUE",
+   "an average operating income over the last few years."
+  ],
+  "A14": [
+   "VALUE",
+   "Balance Sheet"
+  ],
+  "B14": [
+   "VALUE",
+   "Enter the book value of total debt. If you have a market value enter that "
+  ],
+  "B15": [
+   "VALUE",
+   "number. Alternatively, input the average maturity of the debt and I will estimate the"
+  ],
+  "B16": [
+   "VALUE",
+   "market value of debt. "
+  ],
+  "A17": [
+   "VALUE",
+   "Market Data"
+  ],
+  "B17": [
+   "VALUE",
+   "Enter the current stock price, the current risk free rate, the equity  risk"
+  ],
+  "B18": [
+   "VALUE",
+   "premium you would like to use to estimate your cost of equity and the current rating for"
+  ],
+  "B19": [
+   "VALUE",
+   "your firm. If you do not have a rating, there is an option for you at the very bottom of"
+  ],
+  "B20": [
+   "VALUE",
+   "the spreadsheet to compute a synthetic rating."
+  ],
+  "A21": [
+   "VALUE",
+   "Tax Rate"
+  ],
+  "B21": [
+   "VALUE",
+   "Enter a marginal tax rate, if you can find it. Otherwise, use the marginal tax rate of country"
+  ],
+  "A22": [
+   "VALUE",
+   "Default Spreads"
+  ],
+  "B22": [
+   "VALUE",
+   "This spreadsheet has interest coverage ratios, ratings and default spreads built into it in"
+  ],
+  "B23": [
+   "VALUE",
+   "the worksheet. You can choose between two tables, one for large and stable "
+  ],
+  "B24": [
+   "VALUE",
+   "firms, and the other for small or risky firms. If you want you can change the interest"
+  ],
+  "B25": [
+   "VALUE",
+   "coverage ratios and ratings in these tables."
+  ],
+  "A26": [
+   "VALUE",
+   "READING THE OUTPUT"
+  ],
+  "A27": [
+   "VALUE",
+   "Summary"
+  ],
+  "B27": [
+   "VALUE",
+   "The summary provides a picture of your firm's current cost of capital and debt ratio, and "
+  ],
+  "B28": [
+   "VALUE",
+   "compares it to your firm's optimal debt ratio and the cost of capital at that level. The"
+  ],
+  "B29": [
+   "VALUE",
+   "firm value is computed at each debt ratio, based upon how the expected operating income"
+  ],
+  "B30": [
+   "VALUE",
+   "and the cost of capital. The optimal debt ratio is that ratio at which firm value is"
+  ],
+  "B31": [
+   "VALUE",
+   "maximized. It might not be the same point at which cost of capital is minimized."
+  ],
+  "A32": [
+   "VALUE",
+   "Details"
+  ],
+  "B32": [
+   "VALUE",
+   "The details of the calculation at each debt ratio are below the summary."
+  ],
+  "A34": [
+   "VALUE",
+   "References"
+  ],
+  "A35": [
+   "VALUE",
+   "Corporate Finance: Theory and Practice, Chapter 18"
+  ],
+  "A36": [
+   "VALUE",
+   "Applied Corporate Finance: Chapter 8"
+  ]
+ }
+}
