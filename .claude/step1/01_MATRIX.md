@@ -52,43 +52,48 @@ Step-5: Code — domain layer + UI layer
 ## Step-1: Research
 
 > **NGUỒN DATA:** Damodaran Excel + fn-formula.md + VAS/Thông tư
-> **COMPLETED:** 30 artifacts in `.claude/step1_output/`
+> **COMPLETED:** 34 artifacts in `.claude/step1_output/` + policy rebuild
 
 | Module | Screens | Status | Notes |
 |---|---|---|---|
 | ACC | 5 | ✅ DONE | 77 concepts verified |
 | APA | 4 | ✅ DONE | 67 gaps need BA |
-| CAS | 5 | ✅ DONE | |
-| CFN | 6 | ✅ DONE | BC-1..5 WACC/FCFF/DDM |
+| CAS | 5 | ⚠️ PARTIAL | VAS cash flow unverifiable (doc blocked) |
+| CFN | 6 | ⚠️ PARTIAL | IFRS unverifiable (doc blocked) |
 | DAT | 9 | ✅ DONE | |
-| FRM | 4 | ✅ DONE | |
-| GOV | 1 | ✅ DONE | |
-| HOM | 1 | ✅ DONE | BC-15 Performance |
+| FRM | 4 | ✅ DONE | WACC/CAPM fully verified |
+| GOV | 1 | ⚠️ PARTIAL | VAS compliance unverifiable (doc blocked) |
+| HOM | 1 | ✅ DONE | |
 | ORD | 3 | ✅ DONE | |
-| PFL | 5 | ✅ DONE | BC-14 Portfolio |
-| SEC | 4 | ✅ DONE | BC-6 Market Data |
+| PFL | 5 | ✅ DONE | WACC/DCF fully verified |
+| SEC | 4 | ⚠️ PARTIAL | KTQD unverifiable (doc blocked) |
 | SET | 3 | ✅ DONE | |
-| SYS | 6 | ✅ DONE | |
-| TAX | 2 | ✅ DONE | VAS Tax |
+| SYS | 6 | ⚠️ PARTIAL | CIT=20% verified in code; law unverified |
+| TAX | 2 | ❌ P0 UNFIXED | P0: wrong doc ref + wrong calc in code |
 | TSX | 5 | ✅ DONE | |
 | UID | 2 | ✅ DONE | |
-| **TOTAL** | **58** | **✅ DONE** | |
+| **TOTAL** | **67** | **54 ✅ / 7 ⚠️ / 2 ❌** | |
 
-**Key findings:**
-- 3 synthetic rating tables (Large Mfg, Sm/Risky, Infrastructure) — not one
-- Hamada formula confirmed: β_U = β_L / (1 + D/E × (1−t)) ← division
-- CountryERP: 144 countries + 11 regional = 158 rows
-- **P-1 ✅ DONE (COMPLETE)**: LibreOffice .xls→.xlsx conversion for ALL 41 Damodaran files
-- **S01 ✅ DONE**: 11,412 formulas extracted from 40 workbooks (15 unique Excel functions)
-- **S01-CBM ✅ DONE**: 65,390 formulas from CBM workbook (42 data sheets, 4 functions)
-- **S02 ✅ DONE**: 25 domains discovered from source, 29 financial methods catalogued, 13 reference datasets mapped
-- **S03 ✅ DONE**: 25 computational models detected, 14 operations catalogued, 4 representations (SCALAR/VECTOR/MATRIX/TIME_SERIES)
-- P-4/5/6 DONE: Option models, capstru sheets, named ranges
-- Q-1 DONE: Stale metadata removed
-- **uk-review SKILL.md §EXCEL (12 checks) — ✅ APPLIED**
+### Policy Rebuild Findings (2026-10-06)
 
-**Reports:** `.claude/step1/04_STEP1_OUTPUT.md` + `step1/08_S01_ALL_FORMULAS.md` + `step1/09_S01_CBM_FORMULAS.md` + `step1/10_S02_DOMAIN_DISCOVERY.md` + `step1/12_S03_COMPUTATIONAL_MODEL_REGISTRY.md`
-**Key artifacts:** 27_MASTER_FORMULA_REGISTRY (FR-001..FR-024), 17_TEST_VECTORS (42 cases), 30_VERIFICATION_ENGINE (Python harness), S01 formula catalog (11,412 formulas), S02 domain map (25 domains, 29 methods, 13 reference datasets), S03 Computational Model Registry (25 models, 14 operations, 4 representations)
+**WACC Domain — ✅ FULLY VERIFIED:**
+- Rf=3.9%, ERP=6.61%, CRP=1.81% from Damodaran capstru.xlsx cells
+- WACC formula, Ke (CAPM), Kd verified at cell level
+- 268 WACC formulas, 3,270+ FCFF/FCFE/DCF formulas verified
+
+**TNCN Domain — ❌ P0 PENDING FIX:**
+- ALGO-002 uses `gains × 0.2%` — should be `proceeds × 0.1%`
+- SPEC.md references wrong doc (VAS ≠ TNCN)
+- Review verdict: **DO NOT USE until ALGO-002 fixed**
+
+**VAS Domain — ❌ INCOMPLETE:**
+- VAS 03 cash flow format unverifiable (doc blocked)
+- GOV-001 VAS compliance unverifiable
+- Review verdict: **Treat as NEEDS_SOURCE**
+
+**Government documents:** 0 of 12 downloaded (Cloudflare blocked)
+
+**Reports:** `.claude/step1/04_STEP1_OUTPUT.md` + `step1/08_S01_ALL_FORMULAS.md` + `14_STEP1_POLICY_RESEARCH_MATRIX.md` + `STEP1_POLICY_RESEARCH_COMPLETE.md` + `STEP1_POLICY_REVIEW_REPORT_v2.md`
 
 ---
 
