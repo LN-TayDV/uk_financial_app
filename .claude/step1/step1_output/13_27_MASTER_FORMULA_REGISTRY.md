@@ -159,24 +159,30 @@ Test: TC-WACC-09
 
 ```
 Name:     Hamada Unlever Beta
-Formula:  β_U = β_L / (1 + D/E × (1 − t))
-Excel:    capstru.xlsx B50: =B39/(1+B47/(1-B47)*(1-B46))
-Domain:   BC-14 (Capital Structure)
-Category: WACC
-Status:   ✅ VERIFIED
+Formula:  β_U = β_L_current / (1 + (1 − t) × EBITDA / MV_Equity)
+Source:   capstru.xlsx Optimal CS Worksheet B50:
+          =B42/(1+(1-B44)*B43/F42)*(1+(1-B44)*B48)
+          B42 = 1.02  [Label: Levered β (current)] ✅
+          B43 = 44,850 [Label: EBITDA = C5+C7] ✅
+          B44 = 0.25  [Label: Tax rate = I6] ✅
+          F42 = 183,230 [Label: MV Equity = C4] ✅
+          RESULT: B50 = 0.861791468261517 [Label: β_U (Unlevered Beta)] ✅
+          NOTE: Uses EBITDA/MV_Equity (not D/E). D50,C50,F50 = relevered at target D/C.
 
 Inputs:
   β_L:   Beta (levered beta, market beta)
-  D/E:   Ratio (debt-to-equity ratio, market values)
-  t:      Rate (marginal tax rate)
+  EBITDA: Currency (earnings before interest and taxes)
+  MV_E:  Currency (market value of equity)
+  t:     Rate (marginal tax rate)
 
 Output:
   β_U:   Beta (unlevered beta, business risk only)
 
 Edge Cases:
-  - D/E = 0 → β_U = β_L
-  - Tax = 0 → β_U = β_L / (1 + D/E)
-  - β_L < 0 → possible (gold/mining firms)
+  - EBITDA = 0 → β_U = β_L
+  - MV_Equity = 0 → division error
+  - Tax = 0 → β_U = β_L / (1 + EBITDA/EV)
+  - β_L < 0 → propagate (gold/mining firms)
 
 Test: TC-WACC-10, TC-RT-01
 ```
@@ -185,19 +191,11 @@ Test: TC-WACC-10, TC-RT-01
 
 ```
 Name:     Hamada Relever Beta
-Formula:  β_L = β_U × (1 + D/E × (1 − t))
-Excel:    Inverse of capstru.xlsx B50
-Domain:   BC-14 (Capital Structure)
-Category: WACC
-Status:   ✅ VERIFIED
-
-Inputs:
-  β_U:   Beta (unlevered beta)
-  D/E:   Ratio (target debt-to-equity ratio)
-  t:      Rate (marginal tax rate)
-
-Output:
-  β_L:   Beta (levered beta)
+Formula:  β_L(D/C_target) = β_U × (1 + (1 − t) × D/E_target)
+Source:   capstru.xlsx Optimal CS Worksheet:
+          C50 = $B50*(1+(1-C69)*C48) [10% D/C: β_U=0.8618 → β_L=0.9336] ✅
+          D50 = $B50*(1+(1-D69)*D48) [20% D/C: β_U=0.8618 → β_L=1.0234] ✅
+          F50 = $B50*(1+(1-F69)*F48) [40% D/C: β_U=0.8618 → β_L=1.3529] ✅
 
 Invariant:
   - β_L ≥ β_U (for positive D/E and positive tax)
@@ -449,7 +447,12 @@ Test: TC-FCFF-09
 ```
 Name:     Black-Scholes d1
 Formula:  d1 = [ln(S/K) + (r + q + σ²/2) × T] / (σ × √T)
-Excel:    fcffginzu.xlsx B20: =LN(C17/B17)+(B15+B14+0.5*B13^2)*C17/(B13*SQRT(C17))
+Excel:    fcffginzu.xlsx Option Value B20:
+          =(LN(C15/C16)+(F18+(F16/2))*C17)/(((F16)^(0.5))*(C17^0.5))
+          C15=1,100 [Label: Stock Price S]; C16=1,000 [Label: Exercise Price K]
+          C17=0.50 [Label: Time to Maturity T]; F18=0.04 [Label: r=Risk-free rate]
+          F16=0.09 [Label: σ²=Variance]; F17=0 [Label: q=Dividend yield]
+          RESULT: B20 = 9.28922347951199  ✅ VERIFIED
 Domain:   BC-6 (Analytics/Valuation)
 Category: BS
 Status:   ✅ VERIFIED
@@ -479,7 +482,9 @@ Test: TC-BS-01
 ```
 Name:     Black-Scholes d2
 Formula:  d2 = d1 − σ × √T
-Excel:    fcffginzu.xlsx B23: =B20-B13*SQRT(C17)
+Excel:    fcffginzu.xlsx Option Value B23:
+          =B20-((F16^0.5)*(C17^(0.5)))
+          RESULT: B23 = 8.92180001809451  ✅ VERIFIED
 Domain:   BC-6 (Analytics/Valuation)
 Category: BS
 Status:   ✅ VERIFIED
@@ -503,7 +508,12 @@ Test: TC-BS-02
 ```
 Name:     Standard Normal Cumulative Distribution
 Formula:  N(x) = (1/√(2π)) × ∫[−∞ to x] e^(−t²/2) dt
-Excel:    fcffginzu.xlsx B21, B24: =NORMSDIST(B20)
+Excel:    fcffginzu.xlsx Option Value B21: =NORMSDIST(B20)
+          fcffginzulambda.xlsx Option Value B21: =NORMSDIST(B20)
+          fcffginzu.xlsx Option Value B24: =NORMSDIST(B23)
+          abandon.xlsx ProjectDelay C20: =NORMSDIST(C19) = 0.910809854735556  ✅
+          abandon.xlsx ProjectDelay C23: =NORMSDIST(C22) = 0.654344137252042  ✅
+          NOTE: B21,B24 on fcffginzu = 1.0 (d1,d2 > 8, deep ITM boundary)
 Domain:   BC-6 (Analytics/Valuation)
 Category: BS
 Status:   ✅ VERIFIED
@@ -526,7 +536,12 @@ Test: TC-BS-03
 ```
 Name:     Merton Call Option Value
 Formula:  C = S × e^(−qT) × N(d1) − K × e^(−rT) × N(d2)
-Excel:    fcffginzu.xlsx C26: =C17*EXP((0-B14)*C17)*B21-C16*EXP((0-B15)*C17)*B24
+Excel:    fcffginzu.xlsx Option Value C26:
+          =((EXP((0-F17)*C17))*C15*B21-C16*(EXP((0-F15)*C17))*B24)
+          C15=1,100 [Label: Stock Price S]; C16=1,000 [Label: Exercise Price K]
+          C17=0.50 [Label: Time T]; F15=0.04 [Label: r=Risk-free rate]
+          F17=0 [Label: q=Dividend yield]; B21=N(d1)=1; B24=N(d2)=1
+          RESULT: C26 = 351.773728747942  ✅ VERIFIED
 Domain:   BC-6 (Analytics/Valuation)
 Category: BS
 Status:   ✅ VERIFIED

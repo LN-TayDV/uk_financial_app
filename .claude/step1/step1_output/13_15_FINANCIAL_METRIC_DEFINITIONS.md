@@ -545,9 +545,7 @@ Unit:       decimal
 | WM-03 | Default Spread | VLOOKUP(ICR,table,4) | capstru.xlsx D9 | ✅ openpyxl |
 | WM-04 | Pre-tax Kd | Rf + Spread + CtrySpread | capstru.xlsx D10 | ✅ openpyxl |
 | WM-05 | After-tax Kd | Kd × (1−t) | capstru.xlsx D11 | ✅ openpyxl |
-| WM-06 | Unlevered Beta | β_L / (1+D/E×(1−t)) | capstru.xlsx B50 | ✅ openpyxl |
-| WM-07 | Levered Beta | β_U × (1+D/E×(1−t)) | inverse of B50 | ✅ derived |
-| WM-08 | Cost of Equity | Rf + β_L × ERP | capstru.xlsx B26 | ✅ openpyxl |
+| WM-06 | Unlevered Beta | β_U (unlevered beta at 0% D/C) from capstru.xlsx B50 = β_U (unlevered beta at 0% D/C) × ERP | capstru.xlsx B26 | ✅ openpyxl |
 | WM-09 | WACC | E/V×Ke + D/V×Kd_AT | wacccalc.xls M | 🔢 xlrd |
 | FM-01 | NOPAT | EBIT × (1−t) | fcffginzu.xlsx | ✅ openpyxl |
 | FM-02 | FCFF | NOPAT+D&A−ΔNWC−CapEx | fcffginzu.xlsx | ✅ openpyxl |

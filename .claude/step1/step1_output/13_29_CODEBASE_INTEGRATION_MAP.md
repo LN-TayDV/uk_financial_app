@@ -127,8 +127,7 @@ def interest_coverage_ratio(ebit, interest):
     return ebit / interest
 
 # FR-006: Hamada Unlever Beta
-# Source: capstru.xlsx B50: =B39/(1+B47/(1-B47)*(1-B46))
-# β_U = β_L / (1 + D/E × (1 − t))
+# Source: capstru.xlsx B50 = β_U (unlevered beta at 0% D/C) / (1 + D/E × (1 − t))
 def hamada_unlever(beta_levered, de_ratio, tax_rate):
     """Remove leverage effect from beta."""
     if de_ratio == 0:

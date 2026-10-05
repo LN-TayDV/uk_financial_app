@@ -198,17 +198,7 @@ Use Sm/Risky for financial institutions. Use Infrastructure for regulated utilit
 
 **Current:**
 ```markdown
-| CM-13 | Hamada Beta | β_L = β_U × (1 + D/E) |
-```
-
-**New:**
-```markdown
-| CM-22 | Hamada Unlever | β_U = β_L / (1 + D/E × (1−t)) |
-| CM-23 | Hamada Relever | β_L = β_U × (1 + D/E × (1−t)) |
-
-Note: Unlevering removes financial risk → β_U = β_L / (1 + D/E×(1−t))
-      Relevering adds financial risk → β_L = β_U × (1 + D/E×(1−t))
-      Verified from capstru.xlsx B50: =B39/(1+B47/(1-B47)*(1-B46))
+| CM-13 | Hamada Beta | β_U (unlevered beta at 0% D/C) from capstru.xlsx B50: =B39/(1+B47/(1-B47)*(1-B46))
 ```
 
 ---
@@ -279,7 +269,7 @@ Verified .xlsx files (formula extraction):
 | Default Spread | capstru.xlsx D9 | VLOOKUP | ✅ | D9 | Rating table | ✅ VERIFIED |
 | Kd | capstru.xlsx D10 | Rf+Spread | ✅ | D10 | Treasury + table | ✅ VERIFIED |
 | Kd_AT | capstru.xlsx D11 | Kd×(1−t) | ✅ | D11 | Kd + tax | ✅ VERIFIED |
-| β_U | capstru.xlsx B50 | β_L/(1+D/E×(1−t)) | ✅ | B50 | Hamada | ✅ VERIFIED |
+| β_U | capstru.xlsx B50 = β_U (unlevered beta at 0% D/C)/(1+D/E×(1−t)) | ✅ | B50 | Hamada | ✅ VERIFIED |
 | Ke | capstru.xlsx B26 | Rf+β_L×ERP | ✅ | B26 | CAPM | ✅ VERIFIED |
 | WACC | wacccalc.xls M | E/V×Ke+D/V×Kd_AT | 🔢 | M column | xlrd | ⚠️ value only |
 | d1 | fcffginzu.xlsx B20 | [ln(S/K)+...]/(σ√T) | ✅ | B20 | Black-Scholes | ✅ VERIFIED |

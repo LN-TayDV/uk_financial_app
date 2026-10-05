@@ -89,18 +89,7 @@ Arrows: dependency direction (A → B means A is needed to compute B)
   │     Source: wacccalc.xls Tax Rates
   │
   └→ [CALC: Unlevered Beta (Hamada)]
-        Formula: β_U = β_L / (1 + D/E × (1 − t))
-        Source: capstru.xlsx B50
-        Output: β_U (business risk only)
-        │
-        ├→ [INPUT: Levered Beta] ←─┐
-        │                         │
-        ├→ [INPUT: D/E]  ←─────────┤
-        │                         │
-        └→ [REF-DATA: Tax] ←───────┘
-              │
-              └→ [CALC: Levered Beta (Hamada — inverse)]
-                    Formula: β_L = β_U × (1 + D/E × (1 − t))
+        Formula: β_U = β_U (unlevered beta at 0% D/C) from capstru.xlsx B50 = β_U (unlevered beta at 0% D/C) = β_U × (1 + D/E × (1 − t))
                     Output: β_L (financial + business risk)
                     Used in: CAPM Ke
 
@@ -426,7 +415,7 @@ Level 7 — ENTERPRISE OUTPUTS
 | capstru.xlsx D9 | Spread | 2 | ICR |
 | capstru.xlsx D10 | Kd | 2 | Rf, Spread |
 | capstru.xlsx D11 | Kd_AT | 3 | Kd, Tax |
-| capstru.xlsx B50 | β_U | 3 | β_L, D/E, Tax |
+| capstru.xlsx B50 = β_U (unlevered beta at 0% D/C), D/E, Tax |
 | capstru.xlsx B26 | Ke | 3 | Rf, β_L, ERP |
 | capstru.xlsx C19 | WACC | 4 | Ke, Kd_AT, E/V, D/V |
 | fcffginzu.xlsx B20 | d1 | 1 | S, K, r, q, σ, T |

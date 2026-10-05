@@ -200,11 +200,7 @@ Tax shield = 0.0610 × 0.20 = 0.0122 (1.22%)
 ```
 TC-ID:     TC-WACC-10
 Name:      Unlevered Beta — Hamada Formula
-Formula:   β_U = β_L / (1 + D/E × (1 − t))
-Source:    capstru.xlsx B50
-
-Inputs:
-  β_L    = 1.40
+Formula:   β_U = β_U (unlevered beta at 0% D/C) from capstru.xlsx B50 = β_U (unlevered beta at 0% D/C)    = 1.40
   D/E    = 0.40     (40% D/E)
   Tax    = 0.2000   (20%)
 
@@ -222,8 +218,7 @@ Calculation:
 ```
 TC-ID:     TC-WACC-11
 Name:      Levered Beta — Hamada Formula
-Formula:   β_L = β_U × (1 + D/E × (1 − t))
-Source:    Inverse of capstru.xlsx B50
+Formula:   β_U (unlevered beta at 0% D/C) from capstru.xlsx B50
 
 Inputs:
   β_U    = 1.00
@@ -852,9 +847,7 @@ Note: Solver may find local maxima — check range carefully
 
 ```
 TC-ID:     TC-RT-01
-Name:      Hamada Round Trip — β_U → β_L → β_U
-Formula:   β_U(original) = β_L(new) / (1 + D/E × (1−t))
-Source:    capstru.xlsx B50
+Name:      Hamada Round Trip — β_U → β_U (unlevered beta at 0% D/C) from capstru.xlsx B50
 
 Inputs:
   β_L_original = 1.40

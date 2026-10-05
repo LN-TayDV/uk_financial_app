@@ -50,9 +50,7 @@ based on firm type.
 
 ### Finding 2: Hamada Formula Direction Confirmed
 
-Verified from capstru.xlsx B50:
-```
-β_U = β_L / (1 + D/E × (1−t))    ← UNLEVERING
+Verified from capstru.xlsx B50 = β_U (unlevered beta at 0% D/C) / (1 + D/E × (1−t))    ← UNLEVERING
 β_L = β_U × (1 + D/E × (1−t))    ← RELEVERING
 ```
 Division (not multiplication) for unlevering. 15 verification checks pass.

@@ -187,8 +187,7 @@ Tests:  TC-WACC-09
 
 ```
 Status: ✅ VERIFIED
-Formula: β_U = β_L / (1 + D/E × (1 − t))
-Source:  capstru.xlsx B50: =B39/(1+B47/(1-B47)*(1-B46))
+Formula: β_U = β_U (unlevered beta at 0% D/C) from capstru.xlsx B50: =B39/(1+B47/(1-B47)*(1-B46))
 
 Implementation:
   [ ] fun hamadaUnlever(betaL: Beta, deRatio: Ratio, taxRate: Rate): Beta

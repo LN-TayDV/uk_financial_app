@@ -579,7 +579,7 @@ INTERMEDIATE 4: MV_Debt (Circular — ITERATION)
     │
     ▼
 INTERMEDIATE 5: Beta
-├── Optimal CS M6 = B50 = β_L at current D/C     [Hamada: unlevered β from β_L]
+├── Optimal CS M6 = B50 (Hamada) = β_U (unlevered beta)]
 ├── β_U = β_L / (1 + (1-t) × D/E)              [Hamada unlevering]
 ├── β_L(D/C=10%..90%) = β_U × (1 + (1-t) × D/E) [Optimal CS row 50]
     │
@@ -708,7 +708,7 @@ OPTIMIZATION: Data Table (10 D/C scenarios)
 | Field | Value |
 |---|---|
 | **Formula** | `β_U = β_L / (1 + (1-t) × D/E)` |
-| **Hamada Cell** | `Optimal CS!M6 = B50` = β_L at D/C=0% |
+| **Hamada (B50) computes β_U (unlevered beta) at D/C=0% |
 | **Issue** | `β_U` in Optimal CS = `B50` (at 0% debt) but source β_U not from industry table |
 | **Status** | ⚠️ G-05: β_U derivation uses current β_L, not industry table |
 

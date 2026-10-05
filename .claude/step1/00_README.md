@@ -84,7 +84,7 @@
 - Infrastructure (0.4%–12.0%)
 
 ### Finding 2: Hamada Formula
-- β_U = β_L / (1 + D/E × (1−t))  ← division (verified từ capstru.xlsx B50)
+- β_U = β_U (unlevered beta at 0% D/C) from capstru.xlsx B50)
 
 ### Finding 3: CountryERP
 - 144 countries + 11 regional = 158 rows

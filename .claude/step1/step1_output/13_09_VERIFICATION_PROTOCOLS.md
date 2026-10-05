@@ -118,8 +118,7 @@ STEP 2: Calculate D/E from D/C
   → D/E = D/C / (1 − D/C) = 0.1948 / 0.8052 = 0.2419
   → capstru.xlsx B47/(1-B47) ✅
 STEP 3: Apply Hamada formula
-  → capstru.xlsx B50: =B39/(1+B47/(1-B47)*(1-B46))
-  → β_L = 0.8264 / (1 + 0.2419 × 0.75) = 0.8264 / 1.1814 = 0.6995
+  → capstru.xlsx B50 = β_U (unlevered beta at 0% D/C) = 0.8264 / (1 + 0.2419 × 0.75) = 0.8264 / 1.1814 = 0.6995
   → OR: β_L = 0.8264 × (1 + 0.2419 × 0.75) = 0.8264 × 1.1814 = 0.9762
   → NOTE: This depends on which direction (unlever vs relever)
 STEP 4: Verify direction

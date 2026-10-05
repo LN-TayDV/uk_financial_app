@@ -16,7 +16,7 @@
 | **Optimal D/C Ratio** | Capital structure that maximizes Enterprise Value | `EV = f(D/C)` maximized | capstru.xlsx Optimal CS | ✅ |
 | **Market Value of Equity** | Stock price × Shares outstanding | `MVE = Price × Shares` | capstru.xlsx | ✅ |
 | **Market Value of Debt** | PV of debt cash flows at WACC | `MVD = Σ Interest_t / (1+WACC)^t` | capstru.xlsx B54 | ✅ |
-| **Hamada Beta** | Levered beta from unlevered beta | `β_L = β_U × (1 + D/E × (1−t))` | capstru.xlsx B50 | ✅ |
+| **Hamada Beta** | Levered beta from unlevered beta | `β_U (unlevered beta at 0% D/C) from capstru.xlsx B50 | ✅ |
 | **WACC (Optimal)** | Min cost of capital at optimal structure | `WACC = w_e × K_e + w_d × K_d × (1−t)` | capstru.xlsx | ✅ |
 | **Debt/Equity Ratio** | Book or market D/E | `D/E = MV_Debt / MV_Equity` | capstru.xlsx | ✅ |
 | **Enterprise Value** | MVE + MVD + Preferred − Cash | `EV = MVE + MVD − Cash` | capstru.xlsx | ✅ |

@@ -107,10 +107,7 @@ STEP 4: Kd = Rf + Default Spread + Country Spread                             �
 STEP 5: Kd_AT = Kd × (1 − Tax)                                              │
   → capstru.xlsx D11: =D10*(1-F6) ✅                                         │
                                                                              │
-STEP 6: β_L = β_U × (1 + D/E × (1 − Tax))  [Hamada]                        │
-  → capstru.xlsx B50: =B39/(1+B47/(1-B47)*(1-B46)) ✅                      │
-                                                                             │
-STEP 7: Ke = Rf + β_L × ERP  [CAPM]                                         │
+STEP 6: β_U (unlevered beta at 0% D/C) from capstru.xlsx B50 = β_U (unlevered beta at 0% D/C) × ERP  [CAPM]                                         │
   → capstru.xlsx B26: =F5+F7*F6 ✅                                          │
                                                                              │
 STEP 8: WACC = E/V × Ke + D/V × Kd_AT                                       │

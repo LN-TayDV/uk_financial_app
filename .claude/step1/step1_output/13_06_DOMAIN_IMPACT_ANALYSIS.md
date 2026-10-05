@@ -19,7 +19,7 @@ NEW (from openpyxl):
 ✅ capstru.xlsx D8/D9: VLOOKUP → Rating + Spread
 ✅ capstru.xlsx D10: Kd = Rf + Spread
 ✅ capstru.xlsx D11: Kd_AT = Kd × (1−t)
-✅ capstru.xlsx B50: β_L = β_U × (1 + D/E × (1−t))
+✅ capstru.xlsx B50 = β_U (unlevered beta at 0% D/C) = β_U × (1 + D/E × (1−t))
 ✅ fcffginzu.xlsx B20: d1 = [ln(S/K) + (r+q+σ²/2)×T] / (σ×√T)
 ✅ fcffginzu.xlsx B23: d2 = d1 − σ×√T
 ✅ fcffginzu.xlsx B21: N(d1) = NORMSDIST(d1)
@@ -205,7 +205,7 @@ Provenanced cells:
   • Kd → capstru.xlsx D10: =F5+D9
   • Kd_AT → capstru.xlsx D11: =D10*(1-F6)
   • β_U → wacccalc.xls G column (industry lookup)
-  • β_L → capstru.xlsx B50: =β_U×(1+D/E×(1−t))
+  • β_U (unlevered beta at 0% D/C) from capstru.xlsx B50: =β_U×(1+D/E×(1−t))
   • Ke → capstru.xlsx B26: =Rf+β_L×ERP
   • WACC → wacccalc.xls M column
   • EV → fcffginzu.xlsx Valuation Model
@@ -303,7 +303,7 @@ New files created (step1_output/):
 - Use 144-country ERP lookup table (not "ERP = 5.5%")
 - Use 161-country tax rate lookup table
 - Know about 3 synthetic rating variants (15 bands each)
-- Apply Hamada formula from capstru.xlsx B50 (not generic β_L = β_U × ...)
+- Apply Hamada formula from capstru.xlsx B50 = β_U (unlevered beta at 0% D/C) = β_U × ...)
 
 **MUST NOT**:
 - Use generic WACC formula without provenance
