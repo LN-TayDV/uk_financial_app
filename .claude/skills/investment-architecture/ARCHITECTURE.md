@@ -2519,7 +2519,7 @@ Không được đảo thứ tự.
 | **Runtime behavior / BC structure** | `uk.fn/fn.ctx/{ffr,func}` + `uk.fn/fn.web/**/view/**` | **A** | `BOUNDED_CONTEXT_INTEGRATION_PLAN.md` §1 | `ffr` 6 AR/Entity + 4 repo · `func` **0 entity** |
 | **Screen registry** | `uk.fn/fn.web/**/view/_registry/programs.json` | **A** | `.claude/screens/REGISTRY.md` · `uk-design` SCR-003 | ✅ re-verified 2026-10-04: **62 program** (mỗi `path` kết thúc `/a`) / **12 prefix** (`apar cbm cf cfo data demo form func gov home sbiz sys`). ⚠️ **Đơn vị khác:** runtime có **81 `getModel()` screen id** = 62 program + **19 sub-section** (`APAR004_B` `DATA002/003/004/006_B` `DEMO001_B…O`). **62 và 81 đều đúng** cho đơn vị khác nhau — xem `.claude/screens/REGISTRY.md` |
 | **UI behavior** | `.claude/LAW.md` → `uk-design/SKILL.md` | **A** | `screens/**/a/uk-design.md` · `.vue` | `LAW.md` 37 dòng |
-| **Vietnamese business rules** | ⚠️ **KHÔNG CÓ TÀI LIỆU** | — | `archive/docs/doc-catalog.md` §3 `EMPTY — GAP` | **Zero** Thông tư/VAS/circular. ⚠️ **Nghịch lý với runtime**: 23 fixture có `sourceClass` khẳng định provenance nhưng **taxonomy chưa được định nghĩa** → xem §53.5 |
+| **Vietnamese business rules** | ⚠️ **KHÔNG CÓ TÀI LIỆU** | — | skills/uk-doc/SKILL.md §3 `EMPTY — GAP` | **Zero** Thông tư/VAS/circular. ⚠️ **Nghịch lý với runtime**: 23 fixture có `sourceClass` khẳng định provenance nhưng **taxonomy chưa được định nghĩa** → xem §53.5 |
 | **User practice / định nghĩa metric** | ⚠️ **KHÔNG TỒN TẠI** | — | skills/uk-doc/SKILL.md §6 (EMPTY — GAP) | **Zero** interview (`uk-business` Step-1 Vòng-1 chưa chạy) |
 | **DDD principles (sách)** | `archive/docs/ddd/book_full_text.md` | **C** | `reference/01–12` | Evans (2003) vắng · 10/146 citation verified, **136 unverified** |
 

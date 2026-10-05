@@ -227,9 +227,7 @@ site:ssrn.com "working capital management" finance
 │   │   └── README.md
 │   └── ui-excel/                  ← UI-related Excel patterns
 │       └── damodaran_financial_excel_catalog.md
-├── doc-catalog.md                  ← Master catalog (this file updated)
-└── user-interviews/
-    └── README.md
+└── doc-catalog.md                  ← Master catalog (embedded in this SKILL)
 ```
 
 ### 5.2 Doc Catalog (doc-catalog.md)
@@ -372,7 +370,7 @@ Dùng bảng này để trace tài liệu đã dùng cho mỗi domain/research:
 1. Search tại scholar.google.com
 2. Click "PDF" hoặc "Cite" để tìm source
 3. Download PDF nếu available
-4. Lưu vào: .claude/archive/docs/academic/{year}_{author}_{topic}.pdf
+4. Lưu vào: .claude/archive/docs/{year}_{author}_{topic}.pdf
 
 **Note:** Không download paper có copyright bị cấm. Chỉ download:
 - Open access papers
@@ -382,7 +380,7 @@ Dùng bảng này để trace tài liệu đã dùng cho mỗi domain/research:
 **SSRN:**
 1. Search tại ssrn.com
 2. Nhiều paper free download
-3. Lưu: .claude/archive/docs/academic/ssrn_{id}.pdf
+3. Lưu: .claude/archive/docs/ssrn_{id}.pdf
 
 ### 6.5 User Interviews
 
@@ -393,7 +391,7 @@ Dùng bảng này để trace tài liệu đã dùng cho mỗi domain/research:
 2. Xin phép ghi âm (nếu cần)
 3. Sau interview:
    - Viết notes theo template
-   - Lưu vào: .claude/archive/user-interviews/{date}_{participant}_{topic}.md
+   - Lưu vào: .claude/archive/docs/{date}_{participant}_{topic}.md
    - Update doc-catalog.md
 ```
 
