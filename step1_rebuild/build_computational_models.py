@@ -67,6 +67,12 @@ class DimensionType(str):
 
 
 class ComputationOp(str):
+    """Mathematical operations at the formula level.
+
+    Strictly mathematical — no financial methods, no domain concepts.
+    Separated from FinancialMethod (WACC, CAPM, DCF, etc.) and
+    DomainConcept (SYNTHETIC_RATING, COUNTRY_ERP, etc.).
+    """
     ADD           = "ADD"
     SUBTRACT      = "SUBTRACT"
     MULTIPLY      = "MULTIPLY"
@@ -86,30 +92,27 @@ class ComputationOp(str):
     COVARIANCE    = "COVARIANCE"
     CORRELATION   = "CORRELATION"
     REGRESSION    = "REGRESSION"
-    DISCOUNT      = "DISCOUNT"
+    DISCOUNT      = "DISCOUNT"  # Present value factor application
     COMPOUND      = "COMPOUND"
     AGGREGATION   = "AGGREGATION"
-    LOOKUP        = "LOOKUP"
+    LOOKUP        = "LOOKUP"  # VLOOKUP/HLOOKUP
     CONDITIONAL   = "CONDITIONAL"
     ROLLING       = "ROLLING"
     OPTIMIZE      = "OPTIMIZE"
     ITERATE       = "ITERATE"
     SCENARIO_GEN  = "SCENARIO_GEN"
     SENSITIVITY   = "SENSITIVITY"
-    BLACK_SCHOLES = "BLACK_SCHOLES"
-    NPV_IRR       = "NPV_IRR"
-    CAPM          = "CAPM"
-    HAMADA        = "HAMADA"
-    DCF           = "DCF"
-    DDM           = "DDM"
-    WACC          = "WACC"
-    EVA           = "EVA"
-    SYNTHETIC_RATING = "SYNTHETIC_RATING"
-    COUNTRY_ERP   = "COUNTRY_ERP"
-    DURATION      = "DURATION"
-    LBO           = "LBO"
-    DDM_DIVIDEND  = "DDM_DIVIDEND"
-    BINOMIAL_TREE = "BINOMIAL_TREE"
+    # ── Discounted cash flow operations ────────────────────────
+    NPV           = "NPV"      # Net Present Value (not in compound NPV_IRR)
+    IRR           = "IRR"      # Internal Rate of Return
+    XIRR          = "XIRR"     # Cash-flow specific IRR
+    # ── Separated from ComputationOp ─────────────────────────────
+    # BLACK_SCHOLES → FinancialMethod.BLACK_SCHOLES
+    # NPV_IRR → NPV, IRR (separate operations)
+    # CAPM/WACC/DCF/DDM/EVA/HAMADA/LBO → FinancialMethod
+    # SYNTHETIC_RATING/COUNTRY_ERP/DURATION → DomainConcept
+    # DDM_DIVIDEND → DomainConcept (or FinancialMethod)
+    # BINOMIAL_TREE → FinancialMethod
 
 
 class FinancialMethod(str):
@@ -326,9 +329,15 @@ class FormulaParser:
                 ops.append(ComputationOp.CORRELATION)
             elif f in ('SLOPE', 'INTERCEPT', 'LINEST'):
                 ops.append(ComputationOp.REGRESSION)
-            elif f in ('IRR', 'XIRR', 'MIRR'):
-                ops.append(ComputationOp.NPV_IRR)
-            elif f in ('NPV', 'PV', 'FV'):
+            elif f == 'IRR':
+                ops.append(ComputationOp.IRR)
+            elif f == 'XIRR':
+                ops.append(ComputationOp.XIRR)
+            elif f == 'MIRR':
+                ops.append(ComputationOp.IRR)  # MIRR is a variant of IRR
+            elif f in ('NPV',):
+                ops.append(ComputationOp.NPV)
+            elif f in ('PV', 'FV'):
                 ops.append(ComputationOp.DISCOUNT)
             elif f == 'IF' or 'IF' in f:
                 ops.append(ComputationOp.CONDITIONAL)
@@ -338,8 +347,8 @@ class FormulaParser:
                 ops.append(ComputationOp.MAT_MULT)
             elif f in ('EXP', 'LN', 'LOG', 'POWER'):
                 ops.append(ComputationOp.POWER)
-            elif f == 'NORMSDIST':
-                ops.append(ComputationOp.BLACK_SCHOLES)
+            # Note: BLACK_SCHOLES is a FinancialMethod, not a ComputationOp.
+            # Black-Scholes is detected via ShapeInference.infer_shape(), not here.
 
         # Detect arithmetic ops
         if '+' in text and ComputationOp.ADD not in ops:
@@ -543,13 +552,24 @@ class ShapeInference:
                         if f"={expected}" == raw or f"={expected.lower()}" == raw_lc:
                             period_copy_detected = True
                     # Workbook-context fallback: in time-domain workbooks (lbo, capbudg,
-                    # ddm, etc.), simple cell references with column progression are
-                    # period-copy (column positions encode time periods)
+                    # ddm multi-stage), simple cell references with column progression are
+                    # period-copy (column positions encode time periods).
+                    # RESTRICTED: only apply to specific multi-stage time-projection workbooks.
+                    # Do NOT apply to stable-growth models (fcffst) or general-risk workbooks.
                     if not period_copy_detected:
-                        if any(k in workbook_name.lower()
-                                  for k in ['lbo', 'capbudg', 'ddm', 'dividend', 'fcff', 'fcfe', 'risk']):
-                            if len(cell_ref) <= 6:  # e.g., C21, AA21
-                                period_copy_detected = True
+                        wb_lower = workbook_name.lower()
+                        # Precise list of multi-stage time-projection workbooks
+                        # These have explicit time-period column structures (D21=E21=F21=...)
+                        TIME_PROJECTION_WBS = {
+                            'lbo', 'lboval',
+                            'capbudg',
+                            'ddmst', 'ddm2st', 'ddm3st',
+                            'fcfe2st', 'fcfe3st',
+                            'fcff2st', 'fcff3st',
+                            'fcffneg',
+                        }
+                        if wb_lower in TIME_PROJECTION_WBS and len(cell_ref) <= 6:
+                            period_copy_detected = True
                     if period_copy_detected:
                         signals.append('period_copy')
 
@@ -802,7 +822,12 @@ class FinancialPatternDetector:
             output_vars=["WACC"],
             intermediate_vars=["Cost of Equity", "After-tax Cost of Debt", "Capital Structure Weights"],
             formula_ids=ids[:10],
-            operations=[ComputationOp.WACC, ComputationOp.CAPM, ComputationOp.AGGREGATION],
+            # operations: mathematical only. Financial method is in financial_method field.
+            operations=[
+                ComputationOp.AGGREGATION,   # Weighted sum
+                ComputationOp.MULTIPLY,       # Ke × We, Kd × Wd
+                ComputationOp.CONDITIONAL,    # IF for tax shield
+            ],
             shape=Shape(RepresentationType.SCALAR, 1, 1),
             semantic_axes=[],
             financial_method=FinancialMethod.WACC_CALC,
@@ -823,7 +848,12 @@ class FinancialPatternDetector:
             output_vars=["Enterprise Value", "PV of Cash Flows", "Terminal Value"],
             intermediate_vars=["Discount Factors", "PV of FCF", "PV of Terminal Value"],
             formula_ids=ids[:10],
-            operations=[ComputationOp.DCF, ComputationOp.NPV_IRR, ComputationOp.DISCOUNT],
+            operations=[
+                ComputationOp.DISCOUNT,  # Present value discounting
+                ComputationOp.NPV,         # Net present value
+                ComputationOp.SUM,          # Sum of discounted cash flows
+                ComputationOp.POWER,       # (1+r)^t
+            ],
             shape=Shape(RepresentationType.TIME_SERIES, 0, 1),
             semantic_axes=[SemanticAxis(DimensionType.TIME, [], period="FY")],
             financial_method=FinancialMethod.DCF_VALUATION,
@@ -844,7 +874,13 @@ class FinancialPatternDetector:
             output_vars=["FCFF", "Enterprise Value"],
             intermediate_vars=["NOPAT", "Free Cash Flow", "Terminal Value"],
             formula_ids=ids[:10],
-            operations=[ComputationOp.DCF, ComputationOp.AGGREGATION, ComputationOp.LOOKUP],
+            operations=[
+                ComputationOp.SUM,         # Summing FCF components
+                ComputationOp.DISCOUNT,    # Discounting
+                ComputationOp.LOOKUP,      # VLOOKUP for terminal growth
+                ComputationOp.ADD,         # EBIT*(1-t) + D&A - CapEx
+                ComputationOp.SUBTRACT,    # Delta working capital
+            ],
             shape=Shape(RepresentationType.TIME_SERIES, 0, 1),
             semantic_axes=[SemanticAxis(DimensionType.TIME, [], period="FY")],
             financial_method=FinancialMethod.FCFF_VALUATION,
@@ -865,7 +901,11 @@ class FinancialPatternDetector:
             output_vars=["Call Value", "Put Value"],
             intermediate_vars=["d1", "d2", "N(d1)", "N(d2)", "ln(S/K)", "σ√T"],
             formula_ids=ids[:10],
-            operations=[ComputationOp.BLACK_SCHOLES, ComputationOp.DISCOUNT],
+            operations=[
+                ComputationOp.POWER,     # σ²T, e^(-rT)
+                ComputationOp.MULTIPLY,   # S·N(d1), K·e^(-rT)·N(d2)
+                ComputationOp.DIVIDE,    # ln(S/K) / (σ√T)
+            ],
             shape=Shape(RepresentationType.SCALAR, 1, 1),
             semantic_axes=[],
             financial_method=FinancialMethod.BLACK_SCHOLES,
@@ -886,7 +926,12 @@ class FinancialPatternDetector:
             output_vars=["Stock Value", "PV of Dividends"],
             intermediate_vars=["Discount Factors", "Dividend Projections", "Terminal Value"],
             formula_ids=ids[:10],
-            operations=[ComputationOp.DDM, ComputationOp.DISCOUNT, ComputationOp.AGGREGATION],
+            operations=[
+                ComputationOp.DISCOUNT,  # Gordon Growth: Div / (Ke - g)
+                ComputationOp.SUM,          # Sum of PV of dividends
+                ComputationOp.POWER,       # (1+Ke)^t
+                ComputationOp.MULTIPLY,    # Growth factor (1+g)^t
+            ],
             shape=Shape(RepresentationType.TIME_SERIES, 0, 1),
             semantic_axes=[SemanticAxis(DimensionType.TIME, [], period="FY")],
             financial_method=FinancialMethod.DDM_VALUATION,
@@ -928,7 +973,11 @@ class FinancialPatternDetector:
             output_vars=["βL (Levered Beta)"],
             intermediate_vars=["Hamada Factor: (1 + (1-t)×D/E)"],
             formula_ids=ids[:10],
-            operations=[ComputationOp.HAMADA, ComputationOp.MULTIPLY],
+            operations=[
+                ComputationOp.MULTIPLY,    # (1-t) × D/E
+                ComputationOp.ADD,          # 1 + (1-t)×D/E
+                ComputationOp.MULTIPLY,    # βU × (1 + (1-t)×D/E)
+            ],
             shape=Shape(RepresentationType.SCALAR, 1, 1),
             semantic_axes=[],
             financial_method=FinancialMethod.HAMADA_EQUATION,
@@ -949,7 +998,13 @@ class FinancialPatternDetector:
             output_vars=["IRR", "MOIC", "Exit Value"],
             intermediate_vars=["Debt Paydown", "Interest Expense", "Equity Value"],
             formula_ids=ids[:10],
-            operations=[ComputationOp.NPV_IRR, ComputationOp.ITERATE, ComputationOp.OPTIMIZE],
+            operations=[
+                ComputationOp.ITERATE,  # Goal Seek for IRR solver
+                ComputationOp.DISCOUNT, # Discounting cash flows
+                ComputationOp.IRR,        # IRR computation
+                ComputationOp.ADD,        # FCF + debt paydown
+                ComputationOp.MULTIPLY,   # Exit multiple × EBITDA
+            ],
             shape=Shape(RepresentationType.TIME_SERIES, 0, 1),
             semantic_axes=[SemanticAxis(DimensionType.TIME, [], period="FY")],
             financial_method=FinancialMethod.LBO_ANALYSIS,
@@ -970,7 +1025,11 @@ class FinancialPatternDetector:
             output_vars=["EVA", "EPV (Earnings Power Value)"],
             intermediate_vars=["Spread = NOPAT/IC - WACC", "Spread × IC"],
             formula_ids=ids[:10],
-            operations=[ComputationOp.EVA, ComputationOp.AGGREGATION],
+            operations=[
+                ComputationOp.DIVIDE,     # ROIC = NOPAT / IC
+                ComputationOp.SUBTRACT,    # Spread = ROIC - WACC
+                ComputationOp.MULTIPLY,   # EVA = Spread × IC
+            ],
             shape=Shape(RepresentationType.SCALAR, 1, 1),
             semantic_axes=[],
             financial_method=FinancialMethod.EVA_VALUATION,
@@ -1012,7 +1071,11 @@ class FinancialPatternDetector:
             output_vars=["Implied ERP", "Implied Premium"],
             intermediate_vars=["Intrinsic Value", "Goal Seek Target"],
             formula_ids=ids[:10],
-            operations=[ComputationOp.NPV_IRR, ComputationOp.ITERATE],
+            operations=[
+                ComputationOp.NPV,     # Implied premium via NPV goal seek
+                ComputationOp.ITERATE,  # Goal Seek for solver
+                ComputationOp.DISCOUNT, # PV of expected cash flows
+            ],
             shape=Shape(RepresentationType.SCALAR, 1, 1),
             semantic_axes=[],
             financial_method=FinancialMethod.IMPLIED_PREMIUM,
@@ -1033,7 +1096,11 @@ class FinancialPatternDetector:
             output_vars=["Synergy Value", "Acquisition Premium"],
             intermediate_vars=["ΔFCF (incremental)", "PV of Synergies"],
             formula_ids=ids[:10],
-            operations=[ComputationOp.DCF, ComputationOp.SUBTRACT],
+            operations=[
+                ComputationOp.SUBTRACT,  # ΔFCF = Combined - Standalone
+                ComputationOp.DISCOUNT, # PV of synergy cash flows
+                ComputationOp.NPV,        # NPV of synergies
+            ],
             shape=Shape(RepresentationType.SCALAR, 1, 1),
             semantic_axes=[],
             financial_method=FinancialMethod.SYNERGY_VALUATION,
