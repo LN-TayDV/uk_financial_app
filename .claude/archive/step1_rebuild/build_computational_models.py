@@ -149,6 +149,9 @@ class FinancialMethod(str):
     COST_OF_CAPITAL          = "Cost of Capital"
     COST_OF_EQUITY           = "Cost of Equity"
     COST_OF_DEBT            = "Cost of Debt"
+    CAPITAL_BUDGETING       = "Capital Budgeting"
+    RISK_ANALYTICS          = "Risk Analytics"
+    MULTIPLES_VALUATION     = "Multiples Valuation"
 
 
 @dataclass
@@ -763,7 +766,8 @@ class FinancialPatternDetector:
 
         # ── Capital Structure / Hamada ────────────────────────────
         if any(k in wb for k in ['capstru', 'leveraged', 'levbeta']):
-            if 'IF' in func_set and 'SUM' in func_set:
+            # Hamada equation: IF-conditional or pure arithmetic levered/unlevered beta
+            if 'IF' in func_set or wb in ('capstru', 'capstruo', 'levbeta'):
                 return cls._build_hamada_model(workbook, sheet, formula_ids, func_set, all_ops)
 
         # ── LBO ───────────────────────────────────────────────────
@@ -804,6 +808,37 @@ class FinancialPatternDetector:
         # ── Synergy ───────────────────────────────────────────────
         if 'synerg' in wb:
             return cls._build_synergy_model(workbook, sheet, formula_ids, func_set, all_ops)
+
+        # ── Capital Budgeting (NPV/IRR) ───────────────────────────
+        if 'capbudg' in wb:
+            return cls._build_capital_budgeting_model(workbook, sheet, formula_ids, func_set, all_ops)
+
+        # ── FCFE Valuation ────────────────────────────────────────
+        if 'fcfe' in wb:
+            return cls._build_fcfe_model(workbook, sheet, formula_ids, func_set, all_ops)
+
+        # ── Risk / Scenario Simulation ────────────────────────────
+        if 'risk' in wb and 'risk&ret' not in wb:
+            return cls._build_risk_model(workbook, sheet, formula_ids, func_set, all_ops)
+
+        # ── Stable single-stage DDM (ddmst) ──────────────────────────
+        # Gordon Growth DDM -- dividend discount, not FCF
+        if 'ddmst' in wb:
+            return cls._build_stable_ddm_model(workbook, sheet, formula_ids, func_set, all_ops)
+
+        # ── Stable FCFF single-stage models ───────────────────────────
+        # fcffst, fcff2st, fcff3st, fcffgen, fcffneg: single-stage FCFF
+        if ('fcffst' in wb or 'fcff2st' in wb or
+                'fcff3st' in wb or 'fcffgen' in wb or 'fcffneg' in wb):
+            return cls._build_stable_fcf_model(workbook, sheet, formula_ids, func_set, all_ops)
+
+        # ── Equity / Firm Multiples ────────────────────────────────
+        if 'eqmult' in wb or 'firmmult' in wb:
+            return cls._build_equity_multiple_model(workbook, sheet, formula_ids, func_set, all_ops)
+
+        # ── Optimal Capital Structure (capstruo) ──────────────────
+        if 'capstruo' in wb:
+            return cls._build_hamada_model(workbook, sheet, formula_ids, func_set, all_ops)
 
         # ── Generic DCF from name pattern ─────────────────────────
         if 'ginzu' in wb or 'valuation' in wb:
@@ -955,7 +990,7 @@ class FinancialPatternDetector:
             operations=[ComputationOp.REGRESSION, ComputationOp.DISPERSION, ComputationOp.COVARIANCE],
             shape=Shape(RepresentationType.VECTOR, 3, 1),
             semantic_axes=[SemanticAxis(DimensionType.SECURITY, [])],
-            financial_method=FinancialMethod.CAPM,
+            financial_method=FinancialMethod.REGRESSION_BETA,
             domain="Risk Analytics",
             model_type="financial",
             validation_status="INCONCLUSIVE",
@@ -1111,6 +1146,167 @@ class FinancialPatternDetector:
         )
 
     @classmethod
+    def _build_fcfe_model(cls, wb, sheet, ids, funcs, ops):
+        """FCFE (Free Cash Flow to Equity) valuation model."""
+        return ComputationalModel(
+            model_id=f"CM-FCFE-{wb.upper()}",
+            name="FCFE Valuation (Equity)",
+            representation_type=RepresentationType.TIME_SERIES,
+            workbook=wb, sheets=[sheet], cell_range="",
+            input_vars=["Net Income", "CapEx", "ΔDebt", "WACC / Ke"],
+            output_vars=["Equity Value", "Stock Value"],
+            intermediate_vars=["FCFE", "Terminal Value", "PV of FCFE"],
+            formula_ids=ids[:10],
+            operations=[
+                ComputationOp.SUM,       # FCFE = NI + Dep - CapEx + ΔDebt
+                ComputationOp.CONDITIONAL, # IF for stage transitions
+                ComputationOp.DISCOUNT,   # PV of FCFE
+                ComputationOp.MULTIPLY,  # Growth compounding
+            ],
+            shape=Shape(RepresentationType.TIME_SERIES, 0, 1),
+            semantic_axes=[SemanticAxis(DimensionType.TIME, [], period="FY")],
+            financial_method=FinancialMethod.FCFE_VALUATION,
+            domain="Valuation",
+            model_type="financial",
+            validation_status="INCONCLUSIVE",
+            provenance=f"{wb}/{sheet}"
+        )
+
+    @classmethod
+    def _build_stable_fcf_model(cls, wb, sheet, ids, funcs, ops):
+        """Single-stage (stable growth) FCF valuation model."""
+        return ComputationalModel(
+            model_id=f"CM-STABLE-{wb.upper()}",
+            name="Stable Growth FCFF Valuation",
+            representation_type=RepresentationType.SCALAR,
+            workbook=wb, sheets=[sheet], cell_range="",
+            input_vars=["Free Cash Flow (FCF)", "WACC", "Growth Rate"],
+            output_vars=["Enterprise Value", "Terminal Value"],
+            intermediate_vars=["Gordon Growth Factor", "PV Factor"],
+            formula_ids=ids[:10],
+            operations=[
+                ComputationOp.DIVIDE,   # Value = FCF / (WACC - g)
+                ComputationOp.MULTIPLY, # Growth compounding
+                ComputationOp.CONDITIONAL, # IF for growth warnings
+            ],
+            shape=Shape(RepresentationType.SCALAR, 1, 1),
+            semantic_axes=[],
+            financial_method=FinancialMethod.FCFF_VALUATION,
+            domain="Valuation",
+            model_type="financial",
+            validation_status="INCONCLUSIVE",
+            provenance=f"{wb}/{sheet}"
+        )
+
+    @classmethod
+    def _build_stable_ddm_model(cls, wb, sheet, ids, funcs, ops):
+        """Single-stage Gordon Growth DDM (Dividend Discount Model)."""
+        return ComputationalModel(
+            model_id=f"CM-STABLE-DDMST",
+            name="Stable Growth DDM (Gordon Growth)",
+            representation_type=RepresentationType.SCALAR,
+            workbook=wb, sheets=[sheet], cell_range="",
+            input_vars=["Dividend Per Share (DPS)", "Cost of Equity (Ke)", "Growth Rate (g)"],
+            output_vars=["Stock Value"],
+            intermediate_vars=["Gordon Growth Factor: (1+g)/(Ke-g)"],
+            formula_ids=ids[:10],
+            operations=[
+                ComputationOp.DIVIDE,   # Value = DPS*(1+g)/(Ke-g)
+                ComputationOp.MULTIPLY, # Growth compounding
+                ComputationOp.CONDITIONAL, # IF for growth rate warnings
+            ],
+            shape=Shape(RepresentationType.SCALAR, 1, 1),
+            semantic_axes=[],
+            financial_method=FinancialMethod.DDM_VALUATION,
+            domain="Valuation",
+            model_type="financial",
+            validation_status="INCONCLUSIVE",
+            provenance=f"{wb}/{sheet}"
+        )
+
+    @classmethod
+    def _build_equity_multiple_model(cls, wb, sheet, ids, funcs, ops):
+        """Equity/Enterprise multiple valuation."""
+        return ComputationalModel(
+            model_id=f"CM-MULTIPLE-{wb.upper()}",
+            name="Valuation by Multiples",
+            representation_type=RepresentationType.SCALAR,
+            workbook=wb, sheets=[sheet], cell_range="",
+            input_vars=["Comparable Multiple", "Subject Metric (EPS, EBITDA, Revenue)"],
+            output_vars=["Implied Value", "Peer Average"],
+            intermediate_vars=["Multiple Spread", "Size Adjustment"],
+            formula_ids=ids[:10],
+            operations=[
+                ComputationOp.MULTIPLY,  # Value = Multiple × Metric
+                ComputationOp.DIVIDE,   # Implied metric from value
+                ComputationOp.CONDITIONAL, # IF for peer comparison
+            ],
+            shape=Shape(RepresentationType.SCALAR, 1, 1),
+            semantic_axes=[],
+            financial_method=FinancialMethod.MULTIPLES_VALUATION,
+            domain="Valuation",
+            model_type="financial",
+            validation_status="INCONCLUSIVE",
+            provenance=f"{wb}/{sheet}"
+        )
+
+    @classmethod
+    def _build_risk_model(cls, wb, sheet, ids, funcs, ops):
+        """Risk/scenario simulation model (Monte Carlo, probability distributions)."""
+        return ComputationalModel(
+            model_id=f"CM-RISK-{wb.upper()}",
+            name="Risk & Return Simulation",
+            representation_type=RepresentationType.VECTOR,
+            workbook=wb, sheets=[sheet], cell_range="",
+            input_vars=["Return Scenarios", "Probability Weights", "Risk-free Rate"],
+            output_vars=["Expected Return", "Std Dev", "Sharpe Ratio"],
+            intermediate_vars=["Excess Returns", "Variance", "Covariance Matrix"],
+            formula_ids=ids[:10],
+            operations=[
+                ComputationOp.MEAN,      # AVERAGE for expected return
+                ComputationOp.DISPERSION, # STDEV for risk
+                ComputationOp.COVARIANCE, # Covariance of scenarios
+                ComputationOp.SUBTRACT,   # Excess return = R - Rf
+            ],
+            shape=Shape(RepresentationType.VECTOR, 0, 1),
+            semantic_axes=[SemanticAxis(DimensionType.SCENARIO, [])],
+            financial_method=FinancialMethod.RISK_ANALYTICS,
+            domain="Risk Analytics",
+            model_type="financial",
+            validation_status="INCONCLUSIVE",
+            provenance=f"{wb}/{sheet}"
+        )
+
+    @classmethod
+    def _build_capital_budgeting_model(cls, wb, sheet, ids, funcs, ops):
+        """Capital budgeting: NPV/IRR project evaluation."""
+        return ComputationalModel(
+            model_id=f"CM-CAPBUDG-{wb.upper()}",
+            name="Capital Budgeting (NPV/IRR)",
+            representation_type=RepresentationType.TIME_SERIES,
+            workbook=wb, sheets=[sheet], cell_range="",
+            input_vars=["Initial Investment", "Cash Flows", "Discount Rate"],
+            output_vars=["NPV", "IRR", "Payback Period"],
+            intermediate_vars=["Discount Factors", "Cumulative CF", "PV of CFs"],
+            formula_ids=ids[:10],
+            operations=[
+                ComputationOp.IRR,         # IRR from cash flows
+                ComputationOp.NPV,           # NPV from cash flows
+                ComputationOp.DISCOUNT,     # PV of each cash flow
+                ComputationOp.SUM,          # Sum of discounted CFs
+                ComputationOp.CONDITIONAL,  # IF for payback decision
+                ComputationOp.MULTIPLY,     # PV factor (1+r)^t
+            ],
+            shape=Shape(RepresentationType.TIME_SERIES, 0, 1),
+            semantic_axes=[SemanticAxis(DimensionType.TIME, [], period="FY")],
+            financial_method=FinancialMethod.CAPITAL_BUDGETING,
+            domain="Capital Budgeting",
+            model_type="financial",
+            validation_status="INCONCLUSIVE",
+            provenance=f"{wb}/{sheet}"
+        )
+
+    @classmethod
     def _build_generic_dcf_model(cls, wb, sheet, ids, funcs, ops):
         return ComputationalModel(
             model_id=f"CM-GENERIC-DCF-{wb.upper()}",
@@ -1121,7 +1317,13 @@ class FinancialPatternDetector:
             output_vars=["Enterprise Value", "Equity Value"],
             intermediate_vars=["PV of FCF", "Terminal Value", "Net Debt"],
             formula_ids=ids[:10],
-            operations=[ComputationOp.DCF, ComputationOp.DISCOUNT, ComputationOp.AGGREGATION, ComputationOp.LOOKUP],
+            operations=[
+                ComputationOp.SUM,         # Summing FCF components
+                ComputationOp.DISCOUNT,    # Discounting
+                ComputationOp.LOOKUP,      # VLOOKUP for terminal growth
+                ComputationOp.ADD,         # EBIT*(1-t) + D&A - CapEx
+                ComputationOp.SUBTRACT,   # Delta working capital
+            ],
             shape=Shape(RepresentationType.TIME_SERIES, 0, 1),
             semantic_axes=[SemanticAxis(DimensionType.TIME, [], period="FY")],
             financial_method=FinancialMethod.FCFF_VALUATION,
@@ -1365,9 +1567,9 @@ class SemanticClassifier:
 # §7. MAIN EXTRACTION ENGINE
 # =============================================================================
 
-CONV_DIR = 'C:/Users/PC/Documents/AI_project/uk_financial_app/.claude/archive/docs/excel/damodaran/converted'
-DAMO_DIR = 'C:/Users/PC/Documents/AI_project/uk_financial_app/.claude/archive/docs/excel/damodaran'
-OUT_DIR  = 'C:/Users/PC/Documents/AI_project/uk_financial_app/step1_rebuild'
+CONV_DIR = '/.claude/archive/docs/excel/damodaran/converted'
+DAMO_DIR = '/.claude/archive/docs/excel/damodaran'
+OUT_DIR  = '/.claude/archive/step1_rebuild'
 
 WB_SHEETS = {
     'wacccalc': ['Cost of Capital worksheet', 'Synthetic rating', 'Industry Averages(US)',
@@ -1447,6 +1649,13 @@ def build_semantic_formula(workbook: str, sheet: str, cell: str,
         rep = RepresentationType.SCALAR
         meaning = "Scalar computation"
         notes = "Unclassified scalar formula"
+    elif shape.type == RepresentationType.TABLE:
+        # Preserve TABLE when ShapeInference detects a VLOOKUP/HLOOKUP-based
+        # lookup table. Do NOT override with SCALAR even if SemanticClassifier
+        # returns SCALAR (e.g., Country ERP lookup formulas with IF wrapper).
+        rep = RepresentationType.TABLE
+        meaning = "Table lookup computation"
+        notes = notes or "Table: lookup into reference table"
 
     return SemanticFormula(
         cell=cell,
@@ -1500,6 +1709,9 @@ def extract_all(workbooks_override: Optional[List[str]] = None) -> Tuple[
 
         for sh_name in wb_obj.sheetnames:
             sh = wb_obj[sh_name]
+            # Skip Chartsheets (chart-only sheets with no data grid)
+            if not hasattr(sh, 'iter_rows'):
+                continue
             try:
                 for row in sh.iter_rows():
                     for cell in row:

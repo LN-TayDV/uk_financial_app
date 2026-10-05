@@ -19,7 +19,8 @@ Thu thập domain knowledge từ tài liệu gốc:
 - Business rules
 - Regulatory context (VAS/Thông tư)
 
-Output: `.claude/step1_output.md` — concept→source mapping + gaps cho step-2.
+Output: `step1_rebuild/` canonical artifacts + gap list cho step-2.
+> ⚠️ **HISTORICAL**: step-1 research phase complete (2026-10-05). Canonical artifacts: `step1_rebuild/S01_ALL_FORMULAS.md`, `step1_rebuild/S02_DOMAIN_DISCOVERY.md`, `step1_rebuild/S03_ARCHITECTURAL_GATE.md`.
 
 ## ANTI-FABRICATION RULES (STRICT)
 
@@ -51,13 +52,13 @@ Output: `.claude/step1_output.md` — concept→source mapping + gaps cho step-2
 2. Với mỗi SPEC: extract §1 purpose, §4 wireframe context
 3. Với mỗi concept: grep nguồn → VERIFIED hoặc NEEDS_SOURCE
 4. Tạo .claude/step1_output.md — concept→source mapping + gaps
-5. Update MATRIX.md uk-research = DONE
+5. Update MATRIX.md Step-1 status = DONE
 ```
 
 ## OUTPUT
 
-- `.claude/step1_output.md` — concept→source mapping + gaps
-- `MATRIX.md` — uk-research column updated
+- Canonical artifacts: `step1_rebuild/` (S01/S02/S03)
+- `MATRIX.md` — Step-1 column updated
 
 ## RESEARCH MATRIX (cho mỗi screen)
 
@@ -71,7 +72,7 @@ Output: `.claude/step1_output.md` — concept→source mapping + gaps cho step-2
 
 ```
 ✅ Tất cả 68 screens đã mapped
-✅ step1_output.md tạo xong
+✅ Canonical artifacts verified
 ✅ MATRIX.md updated
 ```
 
@@ -87,4 +88,4 @@ step-1 output phải cung cấp cho step-2:
 - Gap list (NEEDS_SOURCE)
 - BC mapping từ investment-architecture
 - Financial metric definitions từ Damodaran Excel
-- Formula chain từ EXTRACTION_MATRIX.md
+- Formula chain from `step1_rebuild/S01_ALL_FORMULAS.md`

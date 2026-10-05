@@ -137,7 +137,7 @@ Screen / Analytics
 
 ## §5. COMPUTATIONAL MODEL REGISTRY
 
-**25 models detected**
+**40 models detected** (updated after S03 recovery fixes)
 
 | Model ID | Name | Representation | Method | Domain | Inputs | Outputs | Validation |
 |---|---|---|---|---|---|---|---|

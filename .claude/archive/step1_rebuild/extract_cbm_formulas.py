@@ -9,8 +9,8 @@ import re
 import os
 from collections import defaultdict
 
-CBM_PATH = 'C:/Users/PC/Documents/AI_project/uk_financial_app/.claude/archive/docs/ui-excel/Pro Excel Financial Modeling - Company Business Model - (CBM).xlsx'
-OUTPUT_PATH = 'C:/Users/PC/Documents/AI_project/uk_financial_app/step1_rebuild/S01_CBM_FORMULAS.md'
+CBM_PATH = '/.claude/archive/docs/ui-excel/Pro Excel Financial Modeling - Company Business Model - (CBM).xlsx'
+OUTPUT_PATH = '/.claude/archive/step1_rebuild/S01_CBM_FORMULAS.md'
 
 # Financial function keywords
 FINANCIAL_FUNCTIONS = {

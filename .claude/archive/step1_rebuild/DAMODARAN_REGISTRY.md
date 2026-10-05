@@ -155,7 +155,7 @@
 
 | Field | Value |
 |---|---|
-| **Workbook** | equity.xls (values from step1_gap_research.md) |
+| **Workbook** | equity.xls (values from `step1_rebuild/` canonical artifacts) |
 | **Formula Source** | `fcffginzu.xlsx` → Option Value sheet (24 formulas, Black-Scholes verified) |
 | **Black-Scholes Call** | `C26 = ((EXP((-r)×T)×S×N(d1) − K×EXP((-q)×T)×N(d2))` where `d1 = (ln(S/K)+(r+q+σ²/2)×T)/(σ×√T)` |
 | **Cell B20** | `=(LN(C15/C16)+(F18+(F16/2))*C17)/(((F16)^(0.5))*(C17^0.5))` = d1 |
