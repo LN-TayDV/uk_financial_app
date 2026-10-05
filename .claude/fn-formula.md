@@ -90,7 +90,7 @@ disable-model-invocation: false
 
 ## WACC CHAIN — Input → Calculation → Output
 
-> **Source**: Damodaran `wacccalc.xls`, `levbeta.xls` + `verification/step1/11_S03_ARCHITECTURAL_GATE.md` §3 gap list
+> **Source**: Damodaran `wacccalc.xls`, `levbeta.xls` + `step1/11_S03_ARCHITECTURAL_GATE.md` §3 gap list
 > Every intermediate calculation MUST be traceable. No black-box aggregation.
 > ⚠️ **FORMULA LINEAGE MANDATE (§38–§57)**: Each formula must be traced recursively to leaf nodes.
 > Each cell must be classified: TRUE INPUT / CALCULATED VALUE / DERIVED VALUE / REFERENCE DATA / EXTERNAL DATA / ASSUMPTION / CONSTANT / LINKED CELL / UNKNOWN.
