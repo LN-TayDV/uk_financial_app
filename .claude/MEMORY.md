@@ -10,7 +10,7 @@
 | UI SoT | [`LAW.md`](./LAW.md) · [`uk-design/SKILL.md`](./skills/uk-design/SKILL.md) |
 | Step 1 (Damodaran) audit: FUNDAMENTALLY UNSOUND, 3 CRITICAL root causes | [`step1_rebuild/S03_ARCHITECTURAL_GATE.md`](./step1_rebuild/S03_ARCHITECTURAL_GATE.md) |
 | Business architecture | [`investment-architecture/`](./skills/investment-architecture/SKILL.md) · `ARCHITECTURE.md` §53 = Source Authority |
-| DDD decision (HOW-TO-DECIDE) | [`DDD-DECISION-FRAMEWORK.md`](./architecture/ddd/DDD-DECISION-FRAMEWORK.md) R-101→R-112 |
+| DDD decision (HOW-TO-DECIDE) | [`DDD-DECISION-FRAMEWORK.md`](archive/docs/ddd/DDD-DECISION-FRAMEWORK.md) R-101→R-112 |
 | Domain design artifacts | [`uk-domain/SKILL.md`](./skills/uk-domain/SKILL.md) (merged from uk-business, 2026-10-04) |
 | Financial formulas (số) | `FormulaCatalog` #1–521 · [`fn-formula.md`](./fn-formula.md) |
 | Screen registry (runtime) | `uk.fn/fn.web/**/view/_registry/programs.json` |

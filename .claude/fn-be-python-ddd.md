@@ -3,7 +3,7 @@
 > Ported from Cursor's `.cursor/rules/fn-be-python-ddd.mdc` (`globs: **/uk.core/**/*,
 > **/uk.fn/fn.ctx/**/*, **/docs/architecture/*python*, **/docs/architecture/uk-be*,
 > **/docs/architecture/be-java*`, `alwaysApply: false`). Read explicitly when touching those
-> paths — root `AGENTS.md` already states the top-line "Forbidden" constraints; this file has
+> paths — root `.claude/AGENTS.md` already states the top-line "Forbidden" constraints; this file has
 > the full detail (naming, formula SSOT, tests).
 
 ## SoT

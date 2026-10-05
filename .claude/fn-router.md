@@ -1,7 +1,7 @@
 # FN Router
 
 > Ported from Cursor's `.cursor/rules/fn-router.mdc` (`alwaysApply: true`). Imported by root
-> `AGENTS.md` via `@.claude/fn-router.md` so it loads on every task — same effect as Cursor's
+> `.claude/AGENTS.md` via `@.claude/fn-router.md` so it loads on every task — same effect as Cursor's
 > alwaysApply, using Claude Code's native file-import mechanism instead of `.mdc` frontmatter.
 
 Entry: `.claude/LAW.md` (living UI SoT). Hệ thống có các skill sau, mỗi skill một miền.
@@ -52,7 +52,7 @@ Canonical rules:
 | «API portfolio performance trả về gì?» | `investment-architecture` |
 | «Data model / business rule của domain Y?» | `investment-architecture` |
 | «Domain Z map sang những màn nào?» | `investment-architecture` |
-| «Chạy test / build / dev server» | không skill — đọc `AGENTS.md` §Dev |
+| «Chạy test / build / dev server» | không skill — đọc `.claude/AGENTS.md` §Dev |
 
 ## 4. Lane
 
@@ -106,4 +106,4 @@ Trước khi mở file thứ 2: *"file này có materially ảnh hưởng task k
 
 > **2026-09-25** — Round 6: `.claude/skills/` còn `uk-design` + `investment-architecture`. Corpus `cũ:.claude/rules/` (50 file) đã archive.
 > **2026-09-26** — Round 7: tách `investment-architecture` khỏi `uk-design/SKILL.md`. Nhật ký trong `archive/history/`.
-> **2026-09-27** — Round 8: audit toàn bộ project, dọn AGENTS.md, xóa T21.md, tạo PROJECT_CURRENT_STATE + CLAUDE_RULE_SKILL_REGISTRY + MASTER_TODO + NEXT_ACTIONS. `/fn-*` commands thu gom vào `/uk-design`.
+> **2026-09-27** — Round 8: audit toàn bộ project, dọn .claude/AGENTS.md, xóa T21.md, tạo PROJECT_CURRENT_STATE + CLAUDE_RULE_SKILL_REGISTRY + MASTER_TODO + NEXT_ACTIONS. `/fn-*` commands thu gom vào `/uk-design`.

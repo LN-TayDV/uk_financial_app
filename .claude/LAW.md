@@ -14,7 +14,7 @@
    1 pattern cụ thể — **không MUST**, **không** được override LAW.md khi 2 bên khác nhau.
 
 > Nguyên tắc chung của cả hệ thống (đọc policy, cascade-read guard, audit scope) do
-> `AGENTS.md` sở hữu. File này chỉ sở hữu **luật UI**.
+> `.claude/AGENTS.md` sở hữu. File này chỉ sở hữu **luật UI**.
 
 ## BOUNDARY
 - `LAW.md` / `uk-design` quyết định **UI**: layout, spacing, gap, unit, chrome, card, table/chart pair, tab, component, viewport.
