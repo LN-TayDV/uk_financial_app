@@ -1,15 +1,15 @@
-# STEP-1 FINAL REPORT — 2026-10-05
+# STEP-1 FINAL REPORT — 2026-10-05 (COMPLETE)
 
 ## A. RESEARCH COMPLETED
 
 **Sources researched:**
-- Damodaran spreadsheets: 41 files (full catalog) — 4 .xlsx (formula extracted) + 37 .xls (values only)
-  - Key files: capstru.xlsx, fcffginzu.xlsx, fcffsimpleginzu.xlsx, wacccalc.xls, macrodur.xls
-  - **P-1 DONE (2026-10-05):** LibreOffice 26.8 headless → 4 priority .xlsx converted
-    - wacccalc.xlsx: 198 formulas (Cost of Capital) + 32 (Operating Lease) + 9 (Synthetic Rating) + 3+26 (Industry Avgs)
-    - macrodur.xlsx: 1,925 formulas across 4 sheets
-    - capstruo.xlsx: 531 formulas (Optimal CS + Summary + Default Spreads)
-    - fcfeginzu.xlsx: 563 formulas (FCFE + R&D + ERP + Beta + Country ERP)
+- Damodaran spreadsheets: 41 files (full catalog)
+  - **P-1 ✅ DONE (COMPLETE)**: LibreOffice .xls→.xlsx conversion for ALL 41 files
+  - **S01 ✅ DONE**: 11,412 formulas extracted from 40 workbooks (15 unique functions: IF, SUM, VLOOKUP, NORMSDIST, EXP, LN, AVERAGE, IRR, SLOPE, STDEV, ROUND, HLOOKUP, INT, MAX, MIN)
+  - **S01-CBM ✅ DONE**: 65,390 formulas from CBM companion workbook (42 data sheets, 4 unique functions)
+  - **S02 ✅ DONE**: 25 domains discovered, 29 financial methods catalogued, 13 reference datasets mapped
+  - **S03 ✅ DONE**: 25 computational models detected (WACC/FCFF/DDM/BS/Regression/Hamada/LBO/EVA/etc.), 14 operations catalogued, 4 representations (SCALAR 78%, UNKNOWN 18%, TABLE 4%, TIME_SERIES <1%)
+  - Grand total: **76,802 formulas** across **41 workbooks**
   - Rating lookup confirmed: VLOOKUP(D9, A19:D33, 3) → Large Mfg ICR bands
 - fn-formula.md (FormulaCatalog)
 - investment-architecture SKILL.md + ARCHITECTURE.md
