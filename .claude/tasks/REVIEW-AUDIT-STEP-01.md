@@ -487,18 +487,20 @@ Step 1 claimed "GROWTH function" — this is **INCORRECT**.
 | 2 | B43 label | D/E ratio | **EBITDA** | ✅ Fixed (Round 1) |
 | 3 | Ke cell | capstru B26 | **capstru B51** | ✅ Fixed (Round 1) |
 | 4 | WC-04 table | A18:D33 | **A15:D29** | ✅ Fixed (Round 1) |
-| 5 | ddm2st B73-B77 | "GROWTH function" | **IF warning checks** | ❌ NOT YET FIXED |
-| 6 | NORMSDIST count | 32 | **28** | ❌ NOT YET FIXED |
-| 7 | QUARTILE function | claimed | **VLOOKUP-based quartile** | ❌ NOT YET FIXED |
-| 8 | delay.xlsx | missing | **4 NORMSDIST cells** | ❌ NOT YET FIXED |
-| 9 | expand.xlsx | missing | **4 NORMSDIST cells** | ❌ NOT YET FIXED |
-| 10 | equity.xlsx | missing | **4 NORMSDIST cells** | ❌ NOT YET FIXED |
-| 11 | natres.xlsx | missing | **4 NORMSDIST cells** | ❌ NOT YET FIXED |
-| 12 | optlt.xlsx | missing | **4 NORMSDIST cells** | ❌ NOT YET FIXED |
-| 13 | optst.xlsx | missing | **4 NORMSDIST cells** | ❌ NOT YET FIXED |
-| 14 | project.xlsx | missing | **4 NORMSDIST cells** | ❌ NOT YET FIXED |
-| 15 | warrant.xlsx | missing | **4 NORMSDIST cells** | ❌ NOT YET FIXED |
-| 16 | fcffgen.xlsx B21/B24 | missing | **#VALUE! (broken)** | ❌ NOT YET FIXED |
+| 5 | ddm2st B73-B77 | "GROWTH function" | **12 IF warning checks** (not GROWTH()) | ✅ DOC'd (Round 3) |
+| 6 | NORMSDIST count | 32 | **28** | ✅ DOC'd (Round 3) |
+| 7 | QUARTILE function | claimed | **VLOOKUP-based quartile** | ✅ DOC'd (Round 3) |
+| 8 | delay.xlsx | missing | **4 NORMSDIST cells** | ✅ DOC'd (Round 3) |
+| 9 | expand.xlsx | missing | **4 NORMSDIST cells** | ✅ DOC'd (Round 3) |
+| 10 | equity.xlsx | missing | **4 NORMSDIST cells** | ✅ DOC'd (Round 3) |
+| 11 | natres.xlsx | missing | **4 NORMSDIST cells** | ✅ DOC'd (Round 3) |
+| 12 | optlt.xlsx | missing | **4 NORMSDIST cells** | ✅ DOC'd (Round 3) |
+| 13 | optst.xlsx | missing | **4 NORMSDIST cells** | ✅ DOC'd (Round 3) |
+| 14 | project.xlsx | missing | **4 NORMSDIST cells** | ✅ DOC'd (Round 3) |
+| 15 | warrant.xlsx | missing | **4 NORMSDIST cells** | ✅ DOC'd (Round 3) |
+| 16 | fcffgen.xlsx B21/B24 | missing | **#VALUE! (broken)** | ✅ DOC'd (Round 3) |
+
+**DOC'd = documented in REVIEW-AUDIT. Not fixed in step1 artifacts.**
 
 ---
 
