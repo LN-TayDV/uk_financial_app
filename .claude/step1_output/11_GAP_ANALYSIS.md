@@ -9,24 +9,22 @@
 
 ## §1. METHODOLOGY GAPS
 
-### Gap M-01: xlrd Cannot Extract Formula Text
+### Gap M-01: xlrd Cannot Extract Formula Text — ✅ RESOLVED (2026-10-05)
 
 ```
 FINDING: xlrd returns 0 formulas from all 37 .xls files.
 ROOT CAUSE: xlrd reads BIFF format and returns only cached VALUES, not formulas.
 IMPACT: All 37 .xls files (wacccalc.xls, macrodur.xls, etc.) have no formula text.
 SCOPE: 37 files × ~1,000+ cells each = ~37,000+ cells without formula text.
-SEVERITY: P1 — workarounds exist.
+SEVERITY: P1 → ✅ RESOLVED
 
-WORKAROUNDS:
-  1. LibreOffice headless conversion: libreoffice --headless --convert-to xlsx file.xls
-  2. xlwings (requires Excel + Windows COM)
-  3. Custom BIFF parser (complex, time-consuming)
-  4. Manual extraction (not scalable for 37 files)
-
-RECOMMENDED: Option 1 (LibreOffice) for priority files:
-  - wacccalc.xls (WACC engine, 5 sheets, 8,199 cells)
-  - macrodur.xls (Duration, 7 sheets, 9,255 cells)
+RESOLUTION: LibreOffice 26.8 headless conversion + openpyxl formula extraction.
+  - wacccalc.xlsx: 198+32+9+3+26 = 268 formulas
+  - macrodur.xlsx: 191+112+164+1458 = 1,925 formulas
+  - capstruo.xlsx: 443+80+8+2 = 533 formulas
+  - fcfeginzu.xlsx: 152+66+80+39+226+15+9+1 = 588 formulas
+  - Total: 3,314 formulas extracted from 4 priority files
+  - Rating VLOOKUP confirmed: D9 → A19:D33 (Large Mfg bands)
 ```
 
 ### Gap M-02: Sheet Count Discrepancy
@@ -196,13 +194,13 @@ SEVERITY: P3 — unknown file, low priority.
 
 | Gap ID | Description | Priority | Action | Owner |
 |---|---|---|---|---|
-| M-01 | xlrd formula limitation | P1 | Convert wacccalc.xls + macrodur.xls to .xlsx via LibreOffice | uk-doc |
+| M-01 | xlrd formula limitation | ✅ DONE | LibreOffice convert + openpyxl extract — 4 files, 3,314 formulas | uk-doc |
 | R-01 | CountryERP complete list | P1 | Full xlrd extraction of all 144 countries | uk-doc |
 | R-02 | Tax rates complete list | P1 | Full xlrd extraction of all 161 countries | uk-doc |
 | S-01 | Damodaran current data | P1 | Re-download quarterly from stern.nyu.edu | uk-doc |
 | M-02 | Sheet count discrepancy | P2 | Reconcile capstru.xlsx sheet counts | uk-doc |
 | M-03 | Cell count discrepancy | P2 | Verify wacccalc.xlsx full cell breakdown | uk-doc |
-| F-01 | wacccalc formula chain | P2 | LibreOffice convert + openpyxl extract | uk-doc |
+| F-01 | wacccalc formula chain | ✅ DONE | LibreOffice + openpyxl — 268 formulas extracted | uk-doc |
 | F-02 | R&D converter | P2 | Full R&D sheet extraction | uk-doc |
 | F-03 | EPV + DCF hybrid | P3 | EPV sheet extraction | uk-doc |
 | F-04 | 163j constraint | P3 | B30-B32 formula extraction | uk-doc |
