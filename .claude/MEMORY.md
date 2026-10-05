@@ -25,6 +25,6 @@
 ## Evidence status (2026-09-05)
 
 - ✅ **Có evidence:** financial formulas (40 workbooks, 11,412 formulas), `FormulaCatalog` #1–521, runtime code (`ffr`/`func`/`view`)
-- ⚠️ **Chưa có evidence:** Vietnamese regulations (`doc-catalog.md` §3 `EMPTY`), user interviews (§6 `EMPTY`)
+- ⚠️ **Chưa có evidence:** Vietnamese regulations (`skills/uk-doc/SKILL.md + archive/docs/excel/` §3 `EMPTY`), user interviews (§6 `EMPTY`)
 - ⚠️ **Step 1 architecture unsound:** 3 CRITICAL root causes — refactor required before Step 1→Step 2 integration
 - → Business rules chưa có nguồn thì phải gắn `PROVISIONAL-INFERENCE`, không được trích như quy định.

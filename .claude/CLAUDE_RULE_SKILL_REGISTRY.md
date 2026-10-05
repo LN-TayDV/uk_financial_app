@@ -26,7 +26,7 @@ Each entry evaluated on: purpose, scope, correctness vs. actual codebase, refere
 
 | File | Type | Purpose | Status | Action | Reason |
 |---|---|---|---|---|---|
-| `skills/uk-design/SKILL.md` | Skill | Domain-Driven Screen Design SoT. 46 sections. Full scope (Domain→Entity→Screen→UI). Entry for /fn /fn-fix /fn-set /fn-main /fn-ui /fn-audit /screen | **KEEP** | Minor UPDATE | SKILL.md correctly references `fn-screen/vue-ui-components/` archive path. This path exists and is correct. No change needed |
+| `skills/uk-design/SKILL.md` | Skill | Domain-Driven Screen Design SoT. 46 sections. Full scope (Domain→Entity→Screen→UI). Entry for /fn /fn-fix /fn-set /fn-main /fn-ui /fn-audit /screen | **KEEP** | Minor UPDATE | vue-ui-components/ moved to skills/uk-design/ (2026-10-05 consolidation) |
 | `skills/uk-design/RULES.md` | Rule | Canonical UI rule source. 25KB, 7 sections, 100+ rules. Precedence: LAW > RULES > fn-uk-constitution > archive | **KEEP** | — | Comprehensive, correct, referenced by fn-router.md |
 | `skills/uk-design/design/` | Doc | 5 files: layout-grid-density, principles, visual-system, spatial-relational, accessibility | **KEEP** | — | Correct, scoped, referenced by SKILL.md |
 | `skills/uk-design/screen/` | Doc | 6 files: architecture, form, table, dashboard, navigation, patterns | **KEEP** | — | Correct, scoped, referenced by SKILL.md |

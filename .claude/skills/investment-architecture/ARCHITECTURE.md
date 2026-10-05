@@ -214,7 +214,7 @@ SYSTEM
 | `PORTFOLIO` · `SECURITY` · `ACCOUNT` · `TAX` · `ANALYTICS` · `GOVERNANCE` · `SYSTEM` | ❌ 0 `dom/` | ❌ |
 
 ⚠️ Domain **không có code + không có Excel + không có interview** = **design intent**.
-Không được trích như business fact. Xem `doc-catalog.md` §3/§6 (`EMPTY — GAP`).
+Không được trích như business fact. Xem skills/uk-doc/SKILL.md §3/§6 (`EMPTY — GAP`).
 
 Không bắt buộc mọi domain phải có cùng cấu trúc.
 
@@ -2520,7 +2520,7 @@ Không được đảo thứ tự.
 | **Screen registry** | `uk.fn/fn.web/**/view/_registry/programs.json` | **A** | `.claude/screens/REGISTRY.md` · `uk-design` SCR-003 | ✅ re-verified 2026-10-04: **62 program** (mỗi `path` kết thúc `/a`) / **12 prefix** (`apar cbm cf cfo data demo form func gov home sbiz sys`). ⚠️ **Đơn vị khác:** runtime có **81 `getModel()` screen id** = 62 program + **19 sub-section** (`APAR004_B` `DATA002/003/004/006_B` `DEMO001_B…O`). **62 và 81 đều đúng** cho đơn vị khác nhau — xem `.claude/screens/REGISTRY.md` |
 | **UI behavior** | `.claude/LAW.md` → `uk-design/SKILL.md` | **A** | `screens/**/a/uk-design.md` · `.vue` | `LAW.md` 37 dòng |
 | **Vietnamese business rules** | ⚠️ **KHÔNG CÓ TÀI LIỆU** | — | `archive/docs/doc-catalog.md` §3 `EMPTY — GAP` | **Zero** Thông tư/VAS/circular. ⚠️ **Nghịch lý với runtime**: 23 fixture có `sourceClass` khẳng định provenance nhưng **taxonomy chưa được định nghĩa** → xem §53.5 |
-| **User practice / định nghĩa metric** | ⚠️ **KHÔNG TỒN TẠI** | — | `doc-catalog.md` §6 `EMPTY — GAP` | **Zero** interview (`uk-business` Step-1 Vòng-1 chưa chạy) |
+| **User practice / định nghĩa metric** | ⚠️ **KHÔNG TỒN TẠI** | — | skills/uk-doc/SKILL.md §6 (EMPTY — GAP) | **Zero** interview (`uk-business` Step-1 Vòng-1 chưa chạy) |
 | **DDD principles (sách)** | `archive/docs/ddd/book_full_text.md` | **C** | `reference/01–12` | Evans (2003) vắng · 10/146 citation verified, **136 unverified** |
 
 ## 53.2 Thứ tự áp dụng
@@ -2625,7 +2625,7 @@ Không thể dùng làm legend.
 **⚠️ CONTRADICTION 1 — doc ↔ runtime**
 
 ```text
-doc-catalog.md §3  :  "Any Vietnamese-context business rule currently has no source of record"
+skills/uk-doc/SKILL.md §3: "Any Vietnamese-context business rule currently has no source of record"
 runtime fixtures   :  23 file khẳng định provenance bằng sourceClass + source string
 ```
 
