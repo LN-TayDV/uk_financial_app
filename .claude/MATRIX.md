@@ -78,8 +78,8 @@ Step-5: Code — domain layer + UI layer
 - 3 synthetic rating tables (Large Mfg, Sm/Risky, Infrastructure) — not one
 - Hamada formula confirmed: β_U = β_L / (1 + D/E × (1−t)) ← division
 - CountryERP: 144 countries + 11 regional = 158 rows
-- 42 test vectors, 95+ formulas verified, 9 reference tables
-- **uk-review SKILL.md §EXCEL (10 checks) — NOT YET APPLIED**
+- 51 formulas, 42 test vectors, 95+ formulas verified, 9 reference tables
+- **uk-review SKILL.md §EXCEL (12 checks) — ✅ APPLIED**
 
 **Report:** `.claude/step1_output.md` + `.claude/step1_output/` (30 artifacts, 2026-10-05)
 **Key artifacts:** 27_MASTER_FORMULA_REGISTRY (FR-001..FR-024), 17_TEST_VECTORS (42 cases), 30_VERIFICATION_ENGINE (Python harness)

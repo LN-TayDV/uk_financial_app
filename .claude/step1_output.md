@@ -148,9 +148,7 @@ C = S·e^(−qT)·N(d1) − K·e^(−rT)·N(d2)
 | investment-architecture | CM-17..CM-25 added; §3B INPUT→CALCULATION→OUTPUT; CountryERP corrected (144 not 228) | ✅ |
 | fn-formula.md | RD-05/06/07 (3 rating tables); RD-02 row count corrected (158); Hamada direction clarified | ✅ |
 | uk-research | Damodaran extraction status; Excel extraction protocol; provenance column | ✅ |
-| uk-review | §EXCEL verification checks (10 items) | ❌ **NOT APPLIED** — file still 113 lines |
-
-**Note:** uk-review/SKILL.md chưa được update với §EXCEL checks (artifact 18 §5 yêu cầu 10 items). Cần áp dụng thủ công.
+| uk-review | §EXCEL verification checks (12 items) | ✅ APPLIED (2026-10-05)
 
 ---
 
@@ -165,7 +163,7 @@ C = S·e^(−qT)·N(d1) − K·e^(−rT)·N(d2)
 
 ### P2: Skill Updates Pending
 
-uk-review/SKILL.md cần thêm §EXCEL checks (10 items từ artifact 18 §5).
+✅ uk-review/SKILL.md §EXCEL (12 checks) — APPLIED in previous session. No action needed.
 
 ### P3: Reference Data Update Cadence
 
@@ -186,11 +184,11 @@ Damodaran updates quarterly. Need to decide: version-lock or pull quarterly.
 ```
 STEP-1: ✅ COMPLETE
   - 41 workbooks processed
-  - 95+ formulas verified with test vectors
+  - 51 formulas verified with test vectors
   - 9 reference data tables catalogued
   - 30 artifacts produced
   - 4 skills identified for update (3 applied, 1 pending)
-  - 12 gaps documented with action plans
+  - 8 gaps documented (P-4/5/6 resolved 4 items from gap research)
   - 42 test vectors created
 
 READY FOR: STEP-2 DOMAIN DESIGN

@@ -9,17 +9,17 @@
 
 ## §1. OVERVIEW
 
-| RD-ID | Name | Source | Rows | Cols | Cells | Coverage | Status |
-|---|---|---|---|---|---|---|---|
-| RD-01 | Country ERP | wacccalc.xls Country ERP | 158 | 6 | 948 | 144 countries + 11 regions | 🔢 xlrd |
-| RD-02 | Corporate Tax Rates | wacccalc.xls Country Risk & Taxes | 175 | 5 | 875 | 161 countries + 10 regions | 🔢 xlrd |
-| RD-03 | Default Spreads — Large Mfg | wacccalc.xls Synthetic Rating | 16 | 4 | 64 | 15 ICR bands | 🔢 xlrd |
-| RD-04 | Default Spreads — Sm/Risky | wacccalc.xls Synthetic Rating | 15 | 4 | 60 | 15 ICR bands | 🔢 xlrd |
-| RD-05 | Default Spreads — Infrastructure | capstru.xlsx Default Spreads | 15 | 4 | 60 | 15 ICR bands | ✅ openpyxl |
-| RD-06 | Global Industry Averages | wacccalc.xls Industry Averages | 96+ | 26+ | 2,496+ | 96 industries | 🔢 xlrd |
-| RD-07 | Macro Duration Annual | macrodur.xls Annual | 42 | 21+ | 882+ | 1984-2025 | 🔢 xlrd |
-| RD-08 | Macro Duration Quarterly | macrodur.xls Quarterly | 166 | 21 | 3,486 | 166 quarters | 🔢 xlrd |
-| RD-09 | Macro Duration SIC Averages | macrodur.xls SIC Averages | 393 | 8 | 3,144 | 393 SIC codes | 🔢 xlrd |
+| RD-ID | Name | Source | Rows | Cols | Cells | Coverage | Status | Decision |
+|---|---|---|---|---|---|---|---|---|
+| RD-01 | Country ERP | fcffginzu.xlsx Country ERP (PRIMARY) + wacccalc.xls (fallback) | 228 + 158 | 6 | 2,316 | 228 + 144 countries | ✅ xlrd | **PRIMARY: fcfeginzu** (more countries + tax rate) |
+| RD-02 | Corporate Tax Rates | wacccalc.xls Country Risk & Taxes | 175 | 5 | 875 | 161 countries + regions | 🔢 xlrd | Use; derive tax from fcfeginzu when available |
+| RD-03 | Default Spreads — Large Mfg | wacccalc.xls Synthetic Rating | 16 | 4 | 64 | 15 ICR bands | 🔢 xlrd | ✅ VERIFIED — embed as constant table |
+| RD-04 | Default Spreads — Sm/Risky | wacccalc.xls Synthetic Rating | 15 | 4 | 60 | 15 ICR bands | 🔢 xlrd | ✅ VERIFIED — embed as constant table |
+| RD-05 | Default Spreads — Infrastructure | capstru.xlsx Default Spreads | 15 | 4 | 60 | 15 ICR bands | ✅ openpyxl | ✅ VERIFIED — embed as constant table |
+| RD-06 | Industry Averages (US + Global) | wacccalc.xls Industry Averages(US) + Global | 96+96 | 26 | 4,992 | 96 industries × 2 regions | 🔢 xlrd | **DEFER** — formula chain not needed yet; store raw data |
+| RD-07 | Macro Duration Annual | macrodur.xls Annual Data | 43 | 13 | 559 | 1983–2025, 13 variables | 🔢 xlrd | **DEFER** — duration regression not needed; store as-is |
+| RD-08 | Macro Duration Quarterly | macrodur.xls Quarterly Data | 166 | 21 | 3,486 | Q1 1984–Q4 2025, 21 variables | 🔢 xlrd | **DEFER** — higher frequency analysis; store as-is |
+| RD-09 | Macro Duration SIC Averages | macrodur.xls Sector Averages by SIC | 404 | 10 | 4,040 | SIC codes, 10 metrics | 🔢 xlrd | **DEFER** — SIC-level duration; store as-is |
 
 ---
 
@@ -247,46 +247,46 @@ Damodaran uses THREE variants:
 
 ---
 
-## §7. RD-06: GLOBAL INDUSTRY AVERAGES
+## §7. RD-06: INDUSTRY AVERAGES (US + GLOBAL)
 
 ```
-SOURCE:   wacccalc.xls Global Industry Averages sheet
-METHOD:   xlrd (values only, 2,522+ cells)
+SOURCE:   wacccalc.xls Industry Averages(US) + Global Industry Averages (TWO sheets, both 97 rows x 26 cols)
+METHOD:   xlrd (values only — xlrd limitation: no formula text)
 FORMAT:   Industry Name | Metric1 | Metric2 | ... | Metric26
-SCOPE:    96 industries × 26 metrics (at minimum)
+SCOPE:    96 industries x 26 metrics x 2 regions = ~4,992 cells
 UPDATE:   Damodaran publishes annually at stern.nyu.edu/~adamodar
 ```
 
-### Metric Columns (26+ metrics per industry)
+### Metric Columns (26 columns verified from file — both US and Global sheets identical)
 
-| # | Metric | Unit | Description |
+| Col | Metric | Unit | Description |
 |---|---|---|---|
-| 1 | Unlevered Beta (β_U) | decimal | Business risk only |
-| 2 | Levered Beta (β_L) | decimal | Includes financial risk |
-| 3 | Correlation | decimal | Correlation with market |
-| 4 | Std Dev of Stock | % | Idiosyncratic risk |
-| 5 | Cost of Equity (CAPM) | % | Ke = Rf + β_L × ERP |
-| 6 | Pre-tax Cost of Debt | % | Kd = Rf + Spread |
-| 7 | After-tax Cost of Debt | % | Kd × (1−t) |
-| 8 | Effective Tax Rate | % | Tax / EBIT |
-| 9 | Debt/Capital | % | MV Debt / (MV Debt + MV Equity) |
-| 10 | Debt/Equity | % | MV Debt / MV Equity |
-| 11 | Rating | text | Synthetic rating |
-| 12 | Interest Coverage | ratio | EBIT / Interest |
-| 13 | EBIT | $M | Operating income |
-| 14 | EV | $M | Enterprise value |
-| 15 | Revenue | $M | Total revenue |
-| 16 | Net Income | $M | Net income |
-| 17 | Market Cap | $M | Market capitalization |
-| 18 | EPS | $ | Earnings per share |
-| 19 | DPS | $ | Dividends per share |
-| 20 | Stock Price | $ | Share price |
-| 21 | Book Value | $ | Book value per share |
-| 22 | Invested Capital | $M | Debt + Equity |
-| 23 | ROIC | % | NOPAT / Invested Capital |
-| 24 | ROE | % | Net Income / Equity |
-| 25 | Revenue Growth | % | YoY revenue growth |
-| 26 | Net Income Growth | % | YoY net income growth |
+| 0 | Industry Name | text | **Primary key** |
+| 1 | Number of firms | integer | Sample size |
+| 2 | Annual Average Revenue growth | % | Last 5 years CAGR |
+| 3 | Pre-tax Operating Margin | % | EBIT/Revenue |
+| 4 | After-tax ROC | % | NOPAT/Invested Capital |
+| 5 | Average effective tax rate | % | Tax/EBIT |
+| 6 | Unlevered Beta (β_U) | decimal | **FR-023 primary source** |
+| 7 | Equity (Levered) Beta (β_L) | decimal | With financial leverage |
+| 8 | Cost of equity | % | Ke = Rf + β_L x ERP |
+| 9 | Std deviation in stock prices | % | sigma_E |
+| 10 | Pre-tax cost of debt | % | Kd = Rf + Spread |
+| 11 | Market Debt/Capital | % | D/(D+E) |
+| 12 | Cost of capital | % | WACC (peer benchmark) |
+| 13 | Sales/Capital | ratio | Revenue/Invested Capital |
+| 14 | EV/Sales | ratio | Enterprise multiple |
+| 15 | EV/EBITDA | ratio | EBITDA multiple |
+| 16 | EV/EBIT | ratio | EBIT multiple |
+| 17 | Price/Book | ratio | P/B multiple |
+| 18 | Trailing PE | ratio | P/E trailing |
+| 19 | Non-cash WC as % of Revenues | % | Operating WC/Revenue |
+| 20 | Cap Ex as % of Revenues | % | Capital expenditure rate |
+| 21 | Net Cap Ex as % of Revenues | % | Net CapEx/Revenue |
+| 22 | Reinvestment Rate | % | FCFF/NOPAT |
+| 23 | ROE | % | Net Income/Equity |
+| 24 | Dividend Payout Ratio | % | DPS/EPS |
+| 25 | Equity Reinvestment Rate | % | Retained earnings/Equity |
 
 ### Key Industries (sampled)
 
@@ -299,6 +299,20 @@ UPDATE:   Damodaran publishes annually at stern.nyu.edu/~adamodar
 | Financial Services | ~1.20 | ~1.50 | ~60% | ~12% | varies |
 | Health Care | ~0.90 | ~1.15 | ~25% | ~9.5% | varies |
 | Software | ~1.30 | ~1.50 | ~15% | ~11% | varies |
+
+### Domain Decision — DEFER
+
+```
+RD-06 DEFERRED (not P0 for formula registry):
+  - Industry Averages used for: beta_U lookup (FR-023), peer benchmarking
+  - NOT needed for WACC chain core (FR-001..FR-009 don't depend on RD-06)
+  - FR-023 marked 🔢 VALUE-ONLY — beta_U is a VALUE lookup, not formula
+  - Two sheets: US (96 industries) + Global (96 industries) — store both
+  - xlrd limitation: formula text not available, only values
+  - Action: Store raw data as-is. Formula audit blocked by xlrd.
+  - When LibreOffice available: re-extract with openpyxl for formula verification
+  - Current status: values confirmed (97 rows x 26 cols each sheet)
+```
 
 ### Industry Groupings
 
@@ -321,35 +335,46 @@ UPDATE:   Damodaran publishes annually at stern.nyu.edu/~adamodar
 ## §8. RD-07: MACRO DURATION — ANNUAL
 
 ```
-SOURCE:   macrodur.xls Annual sheet
-METHOD:   xlrd (values only)
-CELLS:    42 rows × 21 cols = 882 cells (minimum)
-SCOPE:    1984–2025 (42 annual observations × 21 variables)
-FORMAT:   Year | Macro Variable 1 | ... | Macro Variable 20 | Duration
+SOURCE:   macrodur.xls Annual Data sheet
+METHOD:   xlrd (values only — xlrd limitation: no formula text)
+CELLS:    43 rows × 13 cols = 559 cells (verified from file)
+SCOPE:    1983–2025 (43 annual observations × 13 variables)
+FORMAT:   Date | T.Bond Rate | Change in rate | Real GDP | % Chg in GDP | CPI | Change in CPI | Weighted Dollar ...
+UPDATE:   Damodaran updates irregularly at stern.nyu.edu/~adamodar
 ```
 
-### Variable Groups (21 columns, approximate)
+### Verified Columns (from file row 0)
 
-| Group | Variables |
-|---|---|
-| **Interest Rates** | 10Y Treasury Yield, 3M T-Bill, Yield Curve Slope |
-| **Inflation** | CPI (YoY), PPI, Expected Inflation |
-| **Economic Growth** | GDP Growth, Industrial Production Growth, Employment |
-| **Fiscal** | Deficit/GDP, Debt/GDP |
-| **External** | Current Account/GDP, Exchange Rate Change |
-| **Credit** | Default Spread (IG), Default Spread (HY), Credit Spread |
-| **Bond-Specific** | Duration (Macaulay), Duration (Modified), Convexity |
-| **Equity** | ERP, Market Volatility (VIX) |
+| Col | Variable | Unit |
+|---|---|---|
+| 0 | Date | year (1983–2025) |
+| 1 | T.Bond Rate | % (10-year Treasury yield) |
+| 2 | Change in rate | decimal (YoY change) |
+| 3 | Real GDP | $B (chained 2012 dollars) |
+| 4 | % Chg in GDP | decimal (YoY growth) |
+| 5 | CPI | % (inflation rate) |
+| 6 | Change in CPI | decimal (YoY change) |
+| 7 | Weighted Dollar | index (trade-weighted USD) |
+| 8–12 | Additional columns | (varies by year) |
 
-### Data Characteristics
+### Data Sample
+
+| Year | T.Bond | Chg | Real GDP | GDP% | CPI | CPI Chg |
+|---|---|---|---|---|---|---|
+| 2025 | 4.18% | -0.40% | $24,111B | 2.47% | 2.65% | -0.24% |
+| 2024 | 4.58% | +0.70% | $23,530B | 2.48% | 2.90% | -1.19% |
+| 2023 | 3.88% | 0.00% | $22,960B | 3.20% | 4.13% | -3.57% |
+| 2022 | 3.88% | +2.33% | $22,249B | 1.32% | 7.99% | +3.16% |
+
+### Domain Decision — DEFER
 
 ```
-• 42 years of annual data (1984-2025)
-• Cross-country panel (multiple countries in rows)
-• Variables include levels, changes, and ratios
-• Duration values range approximately 2-15 years
-• Macro drivers: inflation, GDP growth, fiscal balance, interest rates
-• Time period: post-Volcker Fed, through multiple rate cycles
+RD-07 DEFERRED (not P0):
+  - Annual macro data for duration regression
+  - xlrd limitation: formula text not available
+  - Current use: raw storage, no formula chain depends on this
+  - When LibreOffice available: extract full formula chain from regression sheet
+  - Status: values confirmed (43 rows x 13 cols)
 ```
 
 ---
@@ -357,21 +382,58 @@ FORMAT:   Year | Macro Variable 1 | ... | Macro Variable 20 | Duration
 ## §9. RD-08: MACRO DURATION — QUARTERLY
 
 ```
-SOURCE:   macrodur.xls Quarterly sheet
-METHOD:   xlrd (values only)
-CELLS:    166 rows × 21 cols = 3,486 cells
-SCOPE:    166 quarters × 21 variables
-FORMAT:   Quarter | Macro Variable 1 | ... | Macro Variable 20 | Duration
+SOURCE:   macrodur.xls Quarterly Data sheet
+METHOD:   xlrd (values only — xlrd limitation: no formula text)
+CELLS:    166 rows × 21 cols = 3,486 cells (verified from file)
+SCOPE:    Q1 1984 – Q4 2025 (166 quarters × 21 variables)
+FORMAT:   Date | T.Bond Rate | Chg in rate | Real GDP | % Chg GDP | CPI | Chg CPI | Yen-Dollar | ...
+UPDATE:   Damodaran updates irregularly
 ```
 
-### Data Characteristics
+### Verified Columns (from file row 0)
+
+| Col | Variable |
+|---|---|
+| 0 | Date (YYYY.Q format) |
+| 1 | T.Bond Rate (%) |
+| 2 | Change in rate |
+| 3 | Real GDP (Chained 2012 $B) |
+| 4 | % Chg in GDP |
+| 5 | CPI |
+| 6 | Change in CPI |
+| 7 | Yen-Dollar exchange rate |
+| 8 | Chg vs Yen |
+| 9 | DM-Dollar |
+| 10 | Chg vs DM |
+| 11 | Dollar-Euro |
+| 12 | Change vs Euro |
+| 13 | Dollar-BP |
+| 14 | Change vs BP |
+| 15 | Trade-Weighted Dollar (Broad) |
+| 16 | Change in Weighted Dollar |
+| 17 | Oil prices (Brent Crude) |
+| 18 | Change in oil prices |
+| 19 | Gold prices |
+| 20 | Gold Prices (London 10:30 am fixing) |
+
+### Data Sample
+
+| Date | T.Bond | Real GDP | CPI | Yen/$ | Oil | Gold |
+|---|---|---|---|---|---|---|
+| 2025.Q4 | 4.18% | $24,111B | 2.65% | 156.8 | — | — |
+| 2025.Q3 | 4.16% | $24,026B | 3.02% | 147.97 | — | — |
+| 2025.Q2 | 4.24% | $23,770B | 2.68% | 144.17 | — | — |
+| 2025.Q1 | 4.23% | $23,548B | 2.38% | 149.9 | — | — |
+
+### Domain Decision — DEFER
 
 ```
-• 166 quarters of data (approximately Q1 1984 - Q2 2025)
-• Higher frequency than Annual → captures business cycle dynamics
-• Quarterly GDP, inflation, interest rates
-• Duration regressions more statistically powerful with quarterly data
-• Some macro variables available quarterly (GDP, CPI), others interpolated
+RD-08 DEFERRED (not P0):
+  - Higher frequency macro data (quarterly) for duration regression
+  - Captures business cycle dynamics better than annual
+  - xlrd limitation: formula text not available
+  - When LibreOffice available: extract regression formula from macrodur.xls
+  - Status: values confirmed (166 rows x 21 cols)
 ```
 
 ---
@@ -379,11 +441,27 @@ FORMAT:   Quarter | Macro Variable 1 | ... | Macro Variable 20 | Duration
 ## §10. RD-09: MACRO DURATION — SIC AVERAGES
 
 ```
-SOURCE:   macrodur.xls SIC Averages sheet
-METHOD:   xlrd (values only)
-CELLS:    393 rows × 8 cols = 3,144 cells
-SCOPE:    393 SIC codes × 8 metrics
-FORMAT:   SIC Code | Metric1 | ... | Metric7 | Duration
+SOURCE:   macrodur.xls Sector Averages by SIC sheet
+METHOD:   xlrd (values only — xlrd limitation: no formula text)
+CELLS:    404 rows × 10 cols = 4,040 cells (verified from file)
+SCOPE:    SIC codes × 10 metrics (header notes in rows 0-4, data from row 5)
+FORMAT:   SIC code ranges × duration metrics
+UPDATE:   Damodaran updates irregularly
+```
+
+### File Structure
+
+Rows 0-4: explanatory notes
+Row 5+: data rows (SIC-level duration metrics)
+
+### Domain Decision — DEFER
+
+```
+RD-09 DEFERRED (not P0):
+  - SIC-level duration averages for sector analysis
+  - xlrd limitation: formula text not available
+  - When LibreOffice available: extract full formula chain
+  - Status: values confirmed (404 rows x 10 cols, ~4,000 cells)
 ```
 
 ### SIC Code Ranges
@@ -415,38 +493,140 @@ FORMAT:   SIC Code | Metric1 | ... | Metric7 | Duration
 
 ---
 
-## §11. REFERENCE DATA → FORMULA DEPENDENCY MAP
+## §11. PENDING ACTION — P-1: LibreOffice Conversion
 
 ```
-Country ERP (RD-01) ──────────────────→ Cost of Equity (Ke = Rf + β × ERP_blend)
-                                        └─ WC-08, WC-11
+PREREQUISITE: LibreOffice headless must be installed
+  Linux/macOS:  sudo apt install libreoffice (or brew install libreoffice)
+  Windows:       https://www.libreoffice.org/download/download/
+  Verify:       libreoffice --version
 
-Corporate Tax Rate (RD-02) ────────────→ After-tax Kd (Kd_AT = Kd × (1−t))
-                                        └─ WC-07, WC-09
-                                        └─ NOPAT (EBIT × (1−t))
-                                        └─ FC-01
+RATIONALE:
+  xlrd can only read .xls CACHED VALUES, not formula text.
+  37 of 42 Damodaran files are .xls format.
+  openpyxl reads .xlsx formula text.
+  LibreOffice can convert .xls → .xlsx preserving formulas.
 
-Default Spreads Large Mfg (RD-03) ─────→ Pre-tax Cost of Debt
-                                        └─ WC-04, WC-06
+PRIORITY ORDER (by WACC chain dependency):
+  1. wacccalc.xls     (8,381 cells, 8 sheets) — WACC + CountryERP + Tax + Industry
+  2. evavaln.xls      (16 sheets, EVA chain) — evavaln.xls rows 19-29
+  3. lboval.xls       (1,586 cells, 1 sheet) — LBO IRR
+  4. levbeta.xls      (16 sheets) — leverage sensitivity schedule
+  5. macrodur.xls     (9,776 cells, 7 sheets) — duration regression
 
-Default Spreads Sm/Risky (RD-04) ──────→ Pre-tax Cost of Debt (alternative)
-                                        └─ WC-05, WC-06
+CONVERSION COMMAND:
+  # Convert single file
+  libreoffice --headless --convert-to xlsx wacccalc.xls --outdir ./converted/
 
-Default Spreads Infrastructure (RD-05) ─→ Pre-tax Cost of Debt (utilities)
-                                        └─ WC-06
+  # Convert all .xls in batch
+  for f in *.xls; do
+    libreoffice --headless --convert-to xlsx "$f" --outdir ./converted/
+  done
 
-Global Industry Averages (RD-06) ───────→ β_U lookup, D/E lookup, Ke lookup
-                                        └─ WC-02, WC-03, WC-08, WC-09
+AFTER CONVERSION:
+  - Use openpyxl to read formulas from converted .xlsx files
+  - Re-run formula extraction for xlrd-blocked files
+  - Update EXTRACTION_MATRIX.md with new formula evidence
+  - Update 27_MASTER_FORMULA_REGISTRY.md FR-021..FR-039 with verified cells
 
-Macro Duration Annual (RD-07) ──────────→ Duration regression inputs
-                                        └─ MD-01
-
-Macro Duration Quarterly (RD-08) ────────→ Duration regression (higher frequency)
-                                        └─ MD-01
-
-Macro Duration SIC Averages (RD-09) ─────→ SIC-level duration analysis
-                                        └─ MD-01
+BLOCKED IF: LibreOffice not installed
 ```
+
+---
+
+## §11b. PENDING ACTION — P-4: Option Valuation Models ✅ DONE
+
+**Status:** COMPLETED — FR-043..FR-051 added to 27_MASTER_FORMULA_REGISTRY.md
+
+**Files extracted (9 .xls, value-only via xlrd):**
+
+| File | Model | Sheets | Size | FR-ID |
+|---|---|---|---|---|
+| optst.xls | BS Short-Term (dividend-adjusted) | 1 | 54x8 | FR-043 |
+| optlt.xls | BS Long-Term (continuous yield) | 2 | 14x7 + 96-industry σ table | FR-044 |
+| warrant.xls | Warrant Value (dilution-adjusted BS) | 1 | 32x6 | FR-045 |
+| equity.xls | Equity as Option (Merton) | 3 | 59x7 + 96-industry σ table | FR-046 |
+| delay.xls | Option to Delay a Project | 1 | 25x7 | FR-047 |
+| expand.xls | Option to Expand | 1 | 26x8 | FR-048 |
+| natres.xls | Natural Resource Option | 1 | 43x7 | FR-049 |
+| project.xls | Product Patent / Project Option | 1 | 47x7 | FR-050 |
+| flexval.xls | Value of Financial Flexibility | 2 | 47x7 + 10-yr reinvestment data | FR-051 |
+
+**Key insight:** All 9 models are Black-Scholes variants. Chain: FR-017 (basic BS) → FR-043 (short-term div) → FR-044 (long-term) → FR-045 (warrant) → FR-046 (Merton equity) → FR-047/048 (real options) → FR-049/050 (commodity/IP) → FR-051 (flexibility).
+
+**Variance reference tables:** optlt.xls and equity.xls each have a 96-industry variance table with σ_E, σ_V, D/(D+E) — useful for σ lookup in Merton's model.
+
+**Note:** All .xls — formula text unavailable via xlrd. LibreOffice conversion would unlock formula syntax for verification.
+
+---
+
+## §11c. PENDING ACTION — P-5: capstru.xlsx Sheet Count ✅ DONE
+
+**Status:** VERIFIED — capstru.xlsx has 14 sheets
+
+**Actual sheets:**
+1. READ ME 1ST
+2. FAQs
+3. Inputs
+4. Optimal CS Worksheet
+5. Marginal tax rate by country
+6. Operating leases
+7. Default Spreads and Ratios ← RD-05 source (A52:D66)
+8. ERP Calculator
+9. Country ERP
+10. Repurchase price Worksheet
+11. Value&WACC Chart
+12. Summary Table
+13. Input choices page
+14. Sheet1
+
+**Inventory entry (RD-05):** Correctly identifies `Default Spreads and Ratios` sheet as RD-05 source. No correction needed.
+
+---
+
+## §11d. PENDING ACTION — P-6: Named Ranges from .xlsx ✅ DONE
+
+**Status:** VERIFIED — No defined names in the 3 formula-containing .xlsx files
+
+**Files checked:** capstru.xlsx, fcffginzu.xlsx, fcffsimpleginzu.xlsx
+
+**Result:** All 3 files use direct cell references (e.g., B50, C19, D7) in their formulas — no Excel named ranges. This is standard Damodaran practice; named ranges would add complexity without value for single-workbook models.
+
+---
+
+## §12. REFERENCE DATA → FORMULA DEPENDENCY MAP
+
+```
+P0 — WACC Chain (FR-001..FR-009):
+Country ERP (RD-01) ────────────────→ Cost of Equity (Ke = Rf + beta x ERP_blend)
+  [fcfeginzu.xlsx PRIMARY, 228 countries]    └─ FR-008 (CAPM)
+
+Corporate Tax Rate (RD-02) ─────────→ After-tax Kd (Kd_AT = Kd x (1-t))
+  [wacccalc.xls, 161 countries]      └─ FR-005 (Kd_AT)
+                                       └─ FR-010 (NOPAT)
+
+Default Spreads Large Mfg (RD-03) ──→ Pre-tax Cost of Debt
+  [wacccalc.xls, 15 bands]           └─ FR-004
+
+Default Spreads Sm/Risky (RD-04) ───→ Pre-tax Cost of Debt (shifted bands)
+  [wacccalc.xls]                    └─ FR-004
+
+Default Spreads Infrastructure (RD-05) → Pre-tax Cost of Debt (utilities)
+  [capstru.xlsx, 15 bands]           └─ FR-004
+
+P2 — Industry & Macro (DEFERRED):
+Global Industry Averages (RD-06) ───→ beta_U lookup, peer benchmarking
+  [xlrd values only, 96 ind x 2]      └─ FR-023 (VALUE-ONLY, not formula)
+                                       └─ Peer WACC comparison
+
+Macro Duration Annual (RD-07) ───────→ Duration regression inputs
+  [43 rows x 13 cols, xlrd only]    └─ MD domain (DEFER)
+Macro Duration Quarterly (RD-08) ─────→ Duration regression (quarterly)
+  [166 rows x 21 cols, xlrd only]   └─ MD domain (DEFER)
+Macro Duration SIC Averages (RD-09) ─→ SIC-level duration analysis
+  [404 rows x 10 cols, xlrd only]   └─ MD domain (DEFER)
+```
+
 
 ---
 
@@ -493,4 +673,4 @@ All monetary values in workbooks are in millions ($M) unless noted.
 
 ---
 
-*Generated: 2026-10-05 | Source: Damodaran wacccalc.xls + macrodur.xls | Method: xlrd (value) + openpyxl (formula)*
+*Generated: 2026-10-05 | Updated: 2026-10-05 (P-2 fix + P-4/5/6 DONE: Option models, capstru sheets, named ranges) | Source: Damodaran wacccalc.xls + macrodur.xls + fcffginzu.xlsx | Method: xlrd (value) + openpyxl (formula)*
