@@ -183,7 +183,7 @@ Option D: Support all three (configurable per entity)
 
 ### Missing Formulas (G-01..G-06, G-13..G-17)
 
-> ⚠️ **§38–§57 MANDATE**: All cells listed as "inputs" below are CELL VALUES from .claude/step1_gap_research.md (moved to archive)
+> ⚠️ **§38–§57 MANDATE**: All cells listed as "inputs" below are CELL VALUES from .claude/step1/step1_gap_research.md (moved to archive)
 > **Cell FORMULAS were NOT read** (xlrd unavailable). Each must be traced to leaf node before implementation.
 
 | Gap | Formula | Cell Evidence | Leaf Verified | Status |
@@ -202,7 +202,7 @@ Option D: Support all three (configurable per entity)
 | G-28 | LBO IRR | lboval.xls R70,75,101 | ❌ xlrd limitation | ⚠️ NEEDS_IMPL |
 | G-50 | Merton σ_V from σ_E | equity.xls R20-24 | ❌ xlrd limitation | ⚠️ NEEDS_IMPL |
 
-Full cell evidence: .claude/step1_gap_research.md
+Full cell evidence: .claude/step1/step1_gap_research.md
 Extracted formulas: `.claude/capstru_analysis.json`
 
 ### Reference Data — WACC Parameters (from Damodaran workbooks)
@@ -467,4 +467,4 @@ VLOOKUP is the same function — but the lookup dataset, key, and returned attri
 ### §85.8 Damodaran Registry Cross-Reference
 
 All 6-layer formula analysis for Damodaran workbooks is recorded in:
-`.claude/DAMODARAN_REGISTRY.md` — §2 (FM registry) + §4–§6 (CM mechanism chain with formula-level analysis).
+`.claude/step1/DAMODARAN_REGISTRY.md` — §2 (FM registry) + §4–§6 (CM mechanism chain with formula-level analysis).

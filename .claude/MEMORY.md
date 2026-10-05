@@ -8,7 +8,7 @@
 |---|---|
 | Routing · ownership · precedence | [`fn-router.md`](./fn-router.md) §1–§7 |
 | UI SoT | [`LAW.md`](./LAW.md) · [`uk-design/SKILL.md`](./skills/uk-design/SKILL.md) |
-| Step 1 (Damodaran) audit: FUNDAMENTALLY UNSOUND, 3 CRITICAL root causes | [`verification/step1/S03_ARCHITECTURAL_GATE.md`](./verification/step1/S03_ARCHITECTURAL_GATE.md) |
+| Step 1 (Damodaran) audit: FUNDAMENTALLY UNSOUND, 3 CRITICAL root causes | [`step1/S03_ARCHITECTURAL_GATE.md`](./step1/S03_ARCHITECTURAL_GATE.md) |
 | Business architecture | [`investment-architecture/`](./skills/investment-architecture/SKILL.md) · `ARCHITECTURE.md` §53 = Source Authority |
 | DDD decision (HOW-TO-DECIDE) | [`DDD-DECISION-FRAMEWORK.md`](archive/docs/ddd/DDD-DECISION-FRAMEWORK.md) R-101→R-112 |
 | Domain design artifacts | [`uk-domain/SKILL.md`](./skills/uk-domain/SKILL.md) (merged from uk-business, 2026-10-04) |

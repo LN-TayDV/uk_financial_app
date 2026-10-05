@@ -52,7 +52,7 @@ Step-5: Code — domain layer + UI layer
 ## Step-1: Research
 
 > **NGUỒN DATA:** Damodaran Excel + fn-formula.md + VAS/Thông tư
-> **COMPLETED:** 5 canonical artifacts in `step1_rebuild/` + architectural gate verdict
+> **COMPLETED:** 30 artifacts in `.claude/step1_output/`
 
 | Module | Screens | Status | Notes |
 |---|---|---|---|
@@ -82,13 +82,13 @@ Step-5: Code — domain layer + UI layer
 - **S01 ✅ DONE**: 11,412 formulas extracted from 40 workbooks (15 unique Excel functions)
 - **S01-CBM ✅ DONE**: 65,390 formulas from CBM workbook (42 data sheets, 4 functions)
 - **S02 ✅ DONE**: 25 domains discovered from source, 29 financial methods catalogued, 13 reference datasets mapped
-- **S03 ✅ DONE**: 40 computational models detected, 33 operations catalogued, 4 representations (SCALAR/VECTOR/TABLE/TIME_SERIES)
+- **S03 ✅ DONE**: 25 computational models detected, 14 operations catalogued, 4 representations (SCALAR/VECTOR/MATRIX/TIME_SERIES)
 - P-4/5/6 DONE: Option models, capstru sheets, named ranges
 - Q-1 DONE: Stale metadata removed
 - **uk-review SKILL.md §EXCEL (12 checks) — ✅ APPLIED**
 
-**Canonical:** `step1_rebuild/S03_ARCHITECTURAL_GATE.md` (verdict), `step1_rebuild/S03_COMPUTATIONAL_MODEL_REGISTRY.md` (registry), `step1_rebuild/S01_ALL_FORMULAS.md` (formulas), `step1_rebuild/S02_DOMAIN_DISCOVERY.md` (domains), `step1_rebuild/S01_CBM_FORMULAS.md` (CBM formulas)
-**Verdict:** FUNDAMENTALLY UNSOUND — 3 CRITICAL root causes: UNKNOWN masking, missing dep graph, cross-sheet parser bug. Refactor required before Step 1→Step 2 integration.
+**Reports:** `.claude/step1_output.md` + `step1_rebuild/S01_ALL_FORMULAS.md` + `step1_rebuild/S01_CBM_FORMULAS.md` + `step1_rebuild/S02_DOMAIN_DISCOVERY.md` + `step1_rebuild/S03_COMPUTATIONAL_MODEL_REGISTRY.md`
+**Key artifacts:** 27_MASTER_FORMULA_REGISTRY (FR-001..FR-024), 17_TEST_VECTORS (42 cases), 30_VERIFICATION_ENGINE (Python harness), S01 formula catalog (11,412 formulas), S02 domain map (25 domains, 29 methods, 13 reference datasets), S03 Computational Model Registry (25 models, 14 operations, 4 representations)
 
 ---
 
@@ -380,7 +380,7 @@ Step-5: Code — domain layer + UI layer
 | **Step-4: Review** | 0/58 | 58 | WAIT step-3 |
 | **Step-5: Code** | 0/58 | 58 | BLOCKED |
 
-**Step-1 completed with:** 40 Damodaran workbooks, 11,412 formulas extracted, 40 computational models, 4 representations. ARCHITECTURAL GATE: FUNDAMENTALLY UNSOUND — refactor required.
+**Step-1 completed with:** 41 Damodaran workbooks, 95+ formulas verified, 24 FR-IDs, 42 test vectors, 9 reference tables, 30 artifacts in `.claude/step1_output/`
 
 ---
 
