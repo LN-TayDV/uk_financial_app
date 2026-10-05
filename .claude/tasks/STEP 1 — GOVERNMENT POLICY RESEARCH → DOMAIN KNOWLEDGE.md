@@ -1,223 +1,344 @@
-# STEP 1 — VIETNAM LEGAL & POLICY → FINANCIAL COMPUTATIONAL DOMAIN DISCOVERY
+# STEP 1 — VIETNAM LEGAL → FINANCIAL REGULATORY COMPUTATIONAL DOMAIN MODEL
 
 ## 0. MỤC TIÊU TỐI CAO
 
-Xây dựng nền tảng **Legal → Policy → Computational → Financial → Investment → Domain Knowledge** để STEP 2 có thể thiết kế một **Financial / Investment Domain Model sâu, đúng bản chất và có khả năng mô hình hóa tác động của thay đổi pháp luật/chính sách lên doanh nghiệp, tài chính, định giá, rủi ro và portfolio**.
+Xây dựng nền tảng nghiên cứu để STEP 2 có thể thiết kế một **Financial / Investment Domain Model sâu, đúng bản chất, có khả năng mô hình hóa tác động của thay đổi pháp luật và chính sách Việt Nam lên doanh nghiệp, thị trường, dòng tiền, vốn, rủi ro, định giá và danh mục đầu tư.**
 
 Đây KHÔNG phải nhiệm vụ:
 
 * đọc và tóm tắt luật;
-* xây Legal Database;
-* xây Policy Database;
-* liệt kê các điều luật;
+* xây một Legal Database đơn thuần;
+* xây một Policy Database đơn thuần;
+* liệt kê Điều/Khoản;
 * tạo Entity theo tên luật;
-* mapping `Law → Entity`;
 * chỉ nghiên cứu Tax;
-* chỉ nghiên cứu các policy có công thức rõ ràng.
+* chỉ tìm các policy có công thức;
+* tạo thật nhiều Markdown;
+* tạo DDD architecture hoàn chỉnh ở STEP 1.
 
-Mục tiêu là xây dựng:
+Mục tiêu là xây dựng một **Financial Regulatory Computational Model** có khả năng biểu diễn:
 
 ```text
-VIETNAM LEGAL SYSTEM
-        ↓
+LEGAL SYSTEM
+    ↓
 LEGAL STRUCTURE
-        ↓
+    ↓
 LEGAL DEPENDENCY GRAPH
-        ↓
-POLICY / REGULATORY GRAPH
-        ↓
-RULE / CONDITION / CONSTRAINT
-        ↓
+    ↓
+REGULATORY / POLICY GRAPH
+    ↓
+RULE / CONDITION / EXCEPTION / CONSTRAINT
+    ↓
 TEMPORAL MODEL
-        ↓
-COMPUTATIONAL SEMANTICS
-        ↓
-MATHEMATICAL SEMANTICS
-        ↓
+    ↓
+APPLICABILITY MODEL
+    ↓
+COMPUTATIONAL MODEL
+    ↓
+MATHEMATICAL MODEL
+    ↓
 FINANCIAL SEMANTICS
-        ↓
+    ↓
 CAUSAL / TRANSMISSION MODEL
-        ↓
-COMPANY / INDUSTRY EXPOSURE
-        ↓
+    ↓
+COMPANY / INDUSTRY / MARKET EXPOSURE
+    ↓
 POLICY CHANGE / SHOCK
-        ↓
+    ↓
+SCENARIO / SENSITIVITY
+    ↓
 CASH FLOW / CAPITAL / RISK / VALUATION
-        ↓
+    ↓
 PORTFOLIO IMPACT
-        ↓
+    ↓
 DOMAIN CONCEPT DISCOVERY
-        ↓
+    ↓
 STEP 2 — DDD DOMAIN DESIGN
 ```
 
----
+### Câu hỏi tối cao
 
-# 1. CORE RESEARCH QUESTION
+Hệ thống phải trả lời được:
 
-STEP 1 phải trả lời được:
+> Nếu một quy định pháp luật hoặc chính sách của Việt Nam thay đổi, **thay đổi đó truyền qua những rule, constraint, business driver, financial variable, calculation, exposure và causal relationship nào để cuối cùng ảnh hưởng đến doanh nghiệp, ngành, định giá, rủi ro và portfolio?**
 
-> **Hệ thống pháp luật và chính sách của Việt Nam có những cấu trúc, quy tắc, điều kiện, giới hạn, quyền, nghĩa vụ, cơ chế cấp phép, cơ chế thị trường, nghĩa vụ tài chính và các constraint nào có thể ảnh hưởng trực tiếp hoặc gián tiếp đến Financial Analysis, Investment Analysis, Financial Modeling, Valuation, Risk, Capital Allocation và Portfolio?**
-
-Sau đó phải trả lời tiếp:
-
-> **Những tác động đó được truyền qua những biến tài chính, phép tính, quan hệ nhân quả, exposure và mathematical structures nào?**
-
-Cuối cùng:
-
-> **Những khái niệm Domain sâu nào cần tồn tại để mô hình hóa toàn bộ hệ thống đó?**
-
----
-
-# 2. FINANCIAL DOMAIN = PHẠM VI RỘNG
-
-Không được giới hạn research vào Tax.
-
-Financial / Investment Domain phải xem xét tối thiểu:
+Và phải có khả năng reverse:
 
 ```text
-Corporate Finance
-Investment
-Securities
-Capital Markets
-Banking
-Credit
-Insurance
-Accounting
-Tax
-Monetary Policy
-Foreign Exchange
-Interest Rate
-Capital Flow
-Corporate Governance
-Ownership
-M&A
-Fund Management
-Portfolio
+Portfolio Impact
+→ Company Impact
+→ Financial Variable
+→ Causal Chain
+→ Policy Rule
+→ Legal Article
+→ Legal Document
+→ Original Source
+```
+
+---
+
+# 1. KIẾN TRÚC MỤC TIÊU
+
+Không xây các hệ thống rời rạc.
+
+Phải nghiên cứu chúng như **một connected model**:
+
+```text
+                         VIETNAM
+                      LEGAL SYSTEM
+                           │
+                           ▼
+                    ┌─────────────┐
+                    │ LEGAL GRAPH │
+                    └──────┬──────┘
+                           │
+                           ▼
+                   ┌──────────────┐
+                   │ POLICY GRAPH │
+                   └──────┬───────┘
+                          │
+             ┌────────────┼────────────┐
+             ▼            ▼            ▼
+        TEMPORAL     APPLICABILITY  CONSTRAINT
+          MODEL          MODEL         MODEL
+             └────────────┼────────────┘
+                          ▼
+                 COMPUTATIONAL MODEL
+                          │
+                  ┌───────┴───────┐
+                  ▼               ▼
+             MATHEMATICAL     FINANCIAL
+                MODEL          SEMANTICS
+                  └───────┬───────┘
+                          ▼
+                    CAUSAL MODEL
+                          │
+             ┌────────────┼────────────┐
+             ▼            ▼            ▼
+          COMPANY       INDUSTRY      MARKET
+             │            │            │
+             └────────────┼────────────┘
+                          ▼
+                    EXPOSURE MODEL
+                          │
+                          ▼
+                     POLICY SHOCK
+                          │
+             ┌────────────┼────────────┐
+             ▼            ▼            ▼
+         CASH FLOW       RISK       VALUATION
+             │            │            │
+             └────────────┼────────────┘
+                          ▼
+                       PORTFOLIO
+                          │
+                          ▼
+                  DOMAIN DISCOVERY
+                          │
+                          ▼
+                    STEP 2 — DDD
+```
+
+Đây là **một mô hình liên thông**, không phải 10 database độc lập.
+
+---
+
+# 2. NGUYÊN TẮC NGHIÊN CỨU
+
+## 2.1 UNKNOWN > WRONG
+
+Nếu chưa đủ evidence:
+
+```text
+UNKNOWN
+```
+
+tốt hơn:
+
+```text
+WRONG
+```
+
+Không được biến:
+
+```text
+UNKNOWN
+→ SCALAR
+→ GLOBAL CONSTANT
+→ CURRENT POLICY
+```
+
+---
+
+## 2.2 SOURCE OF TRUTH
+
+Ưu tiên:
+
+```text
+P0 — Luật / văn bản pháp luật chính thức
+P1 — Nghị định
+P1 — Thông tư
+P1 — Văn bản sửa đổi / bổ sung / thay thế
+P2 — Cơ quan nhà nước / cơ quan ban hành
+P3 — Tài liệu giải thích chính thức
+P4 — Nguồn thứ cấp
+```
+
+Nguồn thứ cấp chỉ được dùng để:
+
+```text
+DISCOVER
+CROSS-CHECK
+IDENTIFY POSSIBLE DOCUMENTS
+```
+
+Critical knowledge phải được verify bằng nguồn chính thức.
+
+Không coi:
+
+* search snippet;
+* blog;
+* báo chí;
+* website tư vấn;
+* AI summary;
+* forum
+
+là source of truth nếu chưa truy ngược được về văn bản gốc.
+
+---
+
+# 3. BẮT BUỘC GIỮ ORIGINAL SOURCE
+
+Phải thực hiện:
+
+```text
+SEARCH
+→ IDENTIFY OFFICIAL DOCUMENT
+→ DOWNLOAD ORIGINAL
+→ STORE CANONICAL FILE
+→ HASH
+→ PARSE
+→ EXTRACT
+→ MODEL
+```
+
+Không được:
+
+```text
+Search
+→ đọc snippet
+→ summary
+→ tạo Policy
+```
+
+Mỗi văn bản:
+
+```text
+ONE DOCUMENT ID
+ONE CANONICAL FILE
+ONE PRIMARY LOCATION
+ONE PROVENANCE
+```
+
+Không duplicate source.
+
+Không xóa original.
+
+Mọi critical result phải reverse trace được:
+
+```text
+Financial / Portfolio Result
+→ Calculation
+→ Policy Rule
+→ Article / Clause
+→ Legal Document
+→ Original File
+```
+
+---
+
+# 4. LEGAL COVERAGE — PHẢI NGHIÊN CỨU TOÀN DIỆN
+
+Không xác định phạm vi bằng tên luật.
+
+Nguyên tắc:
+
+```text
+LAW NAME ≠ FINANCIAL IMPACT
+```
+
+Một luật không có chữ Finance vẫn có thể ảnh hưởng mạnh đến:
+
+```text
+Revenue
+Cost
+CAPEX
+OPEX
+Cash Flow
+Debt
+Capital
 Risk
 Valuation
-Financial Reporting
-Cash Flow
-Financing
-Capital Structure
-Real Estate Finance
-Infrastructure Finance
-Project Finance
-Public Investment
-PPP
-Commodity / Price Regulation
-Trade / Import / Export
-Labor Cost
-Environmental Liability
-Government Incentive
-Subsidy
-Regulatory Constraint
+Portfolio
 ```
 
-Một luật không có “từ finance” trong tên vẫn có thể có Financial Impact.
+## 4.1 Corporate / Business
 
-Ví dụ:
+Khảo sát:
 
-```text
-Land Law
-→ Land Cost
-→ CAPEX
-→ Project Feasibility
-→ Cash Flow
-→ Valuation
-```
+* Luật Doanh nghiệp;
+* Luật Đầu tư;
+* pháp luật về sở hữu;
+* quản trị doanh nghiệp;
+* M&A;
+* cổ phần;
+* vốn góp;
+* cổ tức;
+* phá sản;
+* kiểm soát doanh nghiệp.
 
-```text
-Environmental Regulation
-→ Compliance CAPEX
-→ Operating Cost
-→ Liability
-→ Cash Flow
-→ Risk
-→ Valuation
-```
-
-```text
-Labor Law
-→ Labor Cost
-→ OPEX
-→ EBITDA
-→ Cash Flow
-→ Valuation
-```
-
-Do đó:
-
-```text
-LAW NAME ≠ DOMAIN SCOPE
-```
-
-Phải nghiên cứu theo **economic / financial transmission**, không theo tên luật.
-
----
-
-# 3. MANDATORY LEGAL / REGULATORY SCOPE
-
-Phải xây một **Legal Coverage Matrix** trước khi nghiên cứu chi tiết.
-
-Tối thiểu phải khảo sát các nhóm sau.
-
-## A. CORPORATE / BUSINESS
-
-```text
-Luật Doanh nghiệp
-Luật Đầu tư
-Luật Hợp tác xã
-Pháp luật về M&A
-Pháp luật về sở hữu
-Pháp luật về quản trị doanh nghiệp
-Pháp luật về phá sản
-```
-
-Cần tìm:
+Tìm:
 
 ```text
 Ownership
 Capital
 Equity
 Share
-Capital Contribution
-M&A
+CapitalContribution
 Control
 Governance
 Dividend
-Corporate Rights
-Corporate Restrictions
+M&A
 Insolvency
 ```
 
 ---
 
-# 4. SECURITIES / CAPITAL MARKET
+# 5. SECURITIES / CAPITAL MARKETS
 
-Đây là nhóm BẮT BUỘC vì hệ thống là Investment / Financial Domain.
+Đây là nhóm CORE của Investment Domain.
 
-Phải nghiên cứu tối thiểu:
+Phải nghiên cứu:
 
-```text
-Luật Chứng khoán
-Văn bản hướng dẫn Luật Chứng khoán
-Quy định về phát hành
-Quy định về niêm yết
-Quy định về giao dịch
-Quy định về công bố thông tin
-Quy định về công ty đại chúng
-Quy định về nhà đầu tư
-Quy định về quỹ đầu tư
-Quy định về công ty chứng khoán
-Quy định về quản lý danh mục
-Quy định về thị trường trái phiếu
-Quy định về trái phiếu doanh nghiệp
-Quy định về phái sinh
-Quy định về lưu ký / thanh toán
-```
+* Luật Chứng khoán;
+* văn bản hướng dẫn;
+* phát hành;
+* niêm yết;
+* giao dịch;
+* công bố thông tin;
+* công ty đại chúng;
+* nhà đầu tư;
+* quỹ đầu tư;
+* công ty chứng khoán;
+* quản lý danh mục;
+* trái phiếu;
+* trái phiếu doanh nghiệp;
+* phái sinh;
+* lưu ký;
+* thanh toán;
+* thị trường chứng khoán.
 
-Phải tìm các Domain Concepts như:
+Tìm các concept:
 
 ```text
 Security
@@ -237,35 +358,45 @@ Fund
 Portfolio
 InvestmentMandate
 Disclosure
-MarketConstraint
 OwnershipLimit
 TradingRestriction
+MarketConstraint
 ```
 
-Nhưng CHƯA được quyết định chúng là Entity / VO / Aggregate.
+Đặc biệt phải nghiên cứu các quy định có thể tác động:
+
+```text
+Investor Eligibility
+Foreign Ownership
+Ownership Limit
+Trading Restriction
+Disclosure Requirement
+Listing Requirement
+Issuance Requirement
+Margin / Collateral
+Settlement
+Fund Constraint
+Portfolio Constraint
+```
 
 ---
 
-# 5. INVESTMENT
+# 6. INVESTMENT
 
-Phải nghiên cứu:
+Nghiên cứu:
 
-```text
-Luật Đầu tư
-Văn bản hướng dẫn
-Đầu tư trong nước
-Đầu tư nước ngoài
-Điều kiện đầu tư
-Ngành nghề kinh doanh có điều kiện
-Hạn chế tiếp cận thị trường
-Ưu đãi đầu tư
-Địa bàn ưu đãi
-Ngành nghề ưu đãi
-Thủ tục dự án
-Giấy phép
-Điều kiện vốn
-Điều kiện sở hữu
-```
+* Luật Đầu tư;
+* đầu tư trong nước;
+* đầu tư nước ngoài;
+* ngành nghề kinh doanh có điều kiện;
+* hạn chế tiếp cận thị trường;
+* ưu đãi đầu tư;
+* điều kiện dự án;
+* giấy phép;
+* điều kiện vốn;
+* điều kiện sở hữu;
+* địa bàn ưu đãi;
+* ngành nghề ưu đãi.
 
 Tìm:
 
@@ -282,24 +413,22 @@ CapitalRequirement
 
 ---
 
-# 6. BANKING / CREDIT / MONETARY
+# 7. BANKING / CREDIT / MONETARY
 
-Bắt buộc nghiên cứu:
+Nghiên cứu:
 
-```text
-Luật Các tổ chức tín dụng
-Luật Ngân hàng Nhà nước
-Quy định về tín dụng
-Quy định về an toàn vốn
-Quy định về tỷ lệ cấp tín dụng
-Quy định về phân loại nợ
-Quy định về dự phòng
-Quy định về lãi suất
-Quy định về bảo đảm
-Quy định về hạn mức
-Quy định về ngoại hối
-Quy định về thanh toán
-```
+* Luật Các tổ chức tín dụng;
+* Luật Ngân hàng Nhà nước;
+* tín dụng;
+* lãi suất;
+* an toàn vốn;
+* hạn mức;
+* phân loại nợ;
+* dự phòng;
+* tài sản bảo đảm;
+* thanh khoản;
+* ngoại hối;
+* thanh toán.
 
 Tìm:
 
@@ -318,48 +447,43 @@ CreditExposure
 MonetaryExposure
 ```
 
-Không được chỉ nghiên cứu:
+Phải mô hình hóa transmission:
 
 ```text
-InterestRate
-```
-
-mà phải tìm transmission:
-
-```text
-InterestRate
+Interest Rate
 → Debt Cost
 → Interest Expense
 → Cash Flow
 → Profit
+→ Debt Capacity
 → WACC
 → Valuation
 ```
 
 ---
 
-# 7. TAX
+# 8. TAX
 
 Nghiên cứu tối thiểu:
 
-```text
-Thuế thu nhập doanh nghiệp
-Thuế thu nhập cá nhân
-Thuế giá trị gia tăng
-Thuế tiêu thụ đặc biệt
-Thuế xuất nhập khẩu
-Quản lý thuế
-Thuế tài nguyên
-Các khoản thu / phí / lệ phí có tác động tài chính
-```
+* Thuế thu nhập doanh nghiệp;
+* Thuế thu nhập cá nhân;
+* VAT;
+* thuế tiêu thụ đặc biệt;
+* thuế xuất nhập khẩu;
+* quản lý thuế;
+* thuế tài nguyên;
+* phí / lệ phí và nghĩa vụ tài chính liên quan.
 
-Không lưu đơn giản:
+Không lưu:
 
 ```text
 TaxRate = 20%
 ```
 
-Phải tìm:
+một cách đơn giản.
+
+Phải xác định:
 
 ```text
 TaxBase
@@ -376,10 +500,11 @@ TaxTiming
 TaxTreatment
 ```
 
-và:
+Transmission:
 
 ```text
-Tax
+Tax Rule
+→ Tax Base
 → Tax Expense
 → NOPAT
 → Cash Flow
@@ -389,21 +514,20 @@ Tax
 
 ---
 
-# 8. ACCOUNTING / FINANCIAL REPORTING
+# 9. ACCOUNTING / FINANCIAL REPORTING
 
-Bắt buộc nghiên cứu:
+Khảo sát:
 
-```text
-Luật Kế toán
-Chuẩn mực kế toán liên quan
-Chế độ kế toán
-Quy định công bố thông tin
-Quy định báo cáo tài chính
-```
+* Luật Kế toán;
+* chuẩn mực kế toán liên quan;
+* chế độ kế toán;
+* báo cáo tài chính;
+* công bố thông tin;
+* measurement;
+* recognition;
+* classification.
 
-Mục tiêu không phải xây Accounting System.
-
-Mục tiêu là tìm:
+Tìm:
 
 ```text
 Recognition
@@ -420,33 +544,33 @@ Profit
 CashFlow
 ```
 
-và ảnh hưởng đến:
+Mục tiêu là hiểu tác động đến:
 
 ```text
-FinancialStatement
-FinancialRatio
-CashFlow
-Valuation
-Risk
+Financial Statement
+→ Financial Ratio
+→ Cash Flow
+→ Valuation
+→ Risk
 ```
+
+Không biến STEP 1 thành Accounting System.
 
 ---
 
-# 9. FOREIGN EXCHANGE / INTERNATIONAL CAPITAL
+# 10. FOREIGN EXCHANGE / INTERNATIONAL CAPITAL
 
 Nghiên cứu:
 
-```text
-Pháp luật ngoại hối
-Đầu tư ra nước ngoài
-Đầu tư nước ngoài vào Việt Nam
-Chuyển vốn
-Chuyển lợi nhuận
-Thanh toán quốc tế
-Tài khoản vốn
-Tỷ giá
-Quản lý ngoại tệ
-```
+* pháp luật ngoại hối;
+* đầu tư nước ngoài;
+* đầu tư ra nước ngoài;
+* chuyển vốn;
+* chuyển lợi nhuận;
+* thanh toán quốc tế;
+* tài khoản vốn;
+* tỷ giá;
+* quản lý ngoại tệ.
 
 Tìm:
 
@@ -473,18 +597,18 @@ FX Rule
 
 ---
 
-# 10. LAND / REAL ESTATE / INFRASTRUCTURE
+# 11. LAND / REAL ESTATE / INFRASTRUCTURE
 
-Bắt buộc khảo sát:
+Khảo sát:
 
-```text
-Luật Đất đai
-Luật Kinh doanh bất động sản
-Luật Nhà ở
-Luật Xây dựng
-Luật PPP
-Quy định về dự án
-```
+* Luật Đất đai;
+* Luật Kinh doanh bất động sản;
+* Luật Nhà ở;
+* Luật Xây dựng;
+* PPP;
+* quy định dự án;
+* quy hoạch;
+* phê duyệt dự án.
 
 Tìm:
 
@@ -502,7 +626,7 @@ InfrastructureInvestment
 Transmission:
 
 ```text
-Land Policy
+Land Rule
 → Land Cost
 → CAPEX
 → Project Cash Flow
@@ -513,18 +637,16 @@ Land Policy
 
 ---
 
-# 11. TRADE / IMPORT / EXPORT / PRICE
+# 12. TRADE / IMPORT / EXPORT / PRICE
 
-Nghiên cứu:
+Khảo sát:
 
-```text
-Luật Thương mại
-Xuất nhập khẩu
-Thuế / phí / tariff
-Giá
-Quản lý giá
-Điều kiện kinh doanh
-```
+* thương mại;
+* xuất nhập khẩu;
+* tariff;
+* giá;
+* quản lý giá;
+* điều kiện kinh doanh.
 
 Tìm:
 
@@ -551,18 +673,16 @@ Tariff
 
 ---
 
-# 12. LABOR
+# 13. LABOR
 
-Nghiên cứu:
+Khảo sát:
 
-```text
-Bộ luật Lao động
-Bảo hiểm bắt buộc
-Tiền lương
-Thời giờ
-Trợ cấp
-Nghĩa vụ của doanh nghiệp
-```
+* Bộ luật Lao động;
+* tiền lương;
+* bảo hiểm;
+* trợ cấp;
+* nghĩa vụ doanh nghiệp;
+* điều kiện lao động.
 
 Tìm:
 
@@ -587,20 +707,16 @@ Labor Rule
 
 ---
 
-# 13. ENVIRONMENT / ENERGY / INDUSTRY REGULATION
+# 14. ENVIRONMENT / ENERGY / INDUSTRY
 
-Không được bỏ qua.
+Khảo sát:
 
-Nghiên cứu:
-
-```text
-Luật Bảo vệ môi trường
-Pháp luật năng lượng
-Pháp luật điện
-Pháp luật dầu khí
-Pháp luật khoáng sản
-Quy định ngành đặc thù
-```
+* môi trường;
+* năng lượng;
+* điện;
+* dầu khí;
+* khoáng sản;
+* quy định ngành đặc thù.
 
 Tìm:
 
@@ -629,16 +745,15 @@ Regulation
 
 ---
 
-# 14. PUBLIC INVESTMENT / PPP / GOVERNMENT SPENDING
+# 15. PUBLIC INVESTMENT / PPP / PROCUREMENT
 
-Nghiên cứu:
+Khảo sát:
 
-```text
-Luật Đầu tư công
-Luật PPP
-Luật Ngân sách nhà nước
-Luật Đấu thầu
-```
+* đầu tư công;
+* PPP;
+* ngân sách;
+* đấu thầu;
+* hợp đồng Chính phủ.
 
 Tìm:
 
@@ -665,17 +780,15 @@ Government Spending
 
 ---
 
-# 15. COMPETITION / MARKET STRUCTURE
+# 16. COMPETITION / MARKET STRUCTURE
 
-Nghiên cứu:
+Khảo sát:
 
-```text
-Luật Cạnh tranh
-Quy định độc quyền
-Tập trung kinh tế
-M&A restrictions
-Market dominance
-```
+* cạnh tranh;
+* tập trung kinh tế;
+* độc quyền;
+* M&A;
+* market dominance.
 
 Tìm:
 
@@ -690,7 +803,7 @@ PricingPower
 Transmission:
 
 ```text
-Competition Regulation
+Competition Rule
 → Market Structure
 → Pricing Power
 → Margin
@@ -700,169 +813,131 @@ Competition Regulation
 
 ---
 
-# 16. PHẢI TÌM CẢ LUẬT "GIÁN TIẾP"
+# 17. INDIRECT FINANCIAL IMPACT
 
-Không được chỉ nghiên cứu luật có chữ:
+Không được bỏ qua các luật không có vẻ là luật tài chính.
 
-```text
-Finance
-Tax
-Investment
-Securities
-Bank
-```
-
-Phải phát hiện:
+Phải chủ động tìm:
 
 ```text
-Indirect Financial Impact
+INDIRECT FINANCIAL IMPACT
 ```
 
 Ví dụ:
 
 ```text
-Environmental Law
-→ Compliance CAPEX
-→ Cash Flow
+Land Law
+→ Land Cost
+→ CAPEX
+→ Project IRR
+→ Valuation
 ```
 
 ```text
 Labor Law
-→ Wage Cost
+→ Wage
+→ OPEX
 → EBITDA
+→ Cash Flow
 ```
 
 ```text
-Land Law
-→ Project Cost
-→ IRR
+Environmental Law
+→ Compliance CAPEX
+→ Liability
+→ Risk
+→ Valuation
 ```
 
 ```text
 Competition Law
 → Pricing Power
 → Margin
+→ Cash Flow
 ```
 
 ```text
 Investment Law
 → Ownership Restriction
-→ Capital Structure
+→ Capital Allocation
+→ Portfolio Constraint
 ```
-
-Đây là nguyên tắc:
-
-```text
-FINANCIAL IMPACT ≠ LAW NAME
-```
-
----
-
-# 17. LEGAL COVERAGE MATRIX
-
-Trước khi nghiên cứu sâu phải tạo:
-
-| Legal Domain | Relevant | Direct Impact | Indirect Impact | Financial Area       | Research Status |
-| ------------ | -------: | ------------: | --------------: | -------------------- | --------------- |
-| Securities   |        ✓ |             ✓ |               ✓ | Market / Portfolio   |                 |
-| Investment   |        ✓ |             ✓ |               ✓ | CAPEX / Valuation    |                 |
-| Enterprise   |        ✓ |             ✓ |               ✓ | Capital / Governance |                 |
-| Tax          |        ✓ |             ✓ |               ✓ | Cash Flow            |                 |
-| Banking      |        ✓ |             ✓ |               ✓ | Debt / Risk          |                 |
-| Accounting   |        ✓ |             ✓ |               ✓ | Statements           |                 |
-| FX           |        ✓ |             ✓ |               ✓ | Currency / Cash Flow |                 |
-| Land         |        ✓ |             ✓ |               ✓ | CAPEX / Valuation    |                 |
-| Labor        |        ✓ |               |               ✓ | OPEX                 |                 |
-| Environment  |        ✓ |               |               ✓ | CAPEX / Risk         |                 |
-| Competition  |        ✓ |               |               ✓ | Margin / Valuation   |                 |
-| PPP          |        ✓ |             ✓ |               ✓ | Investment           |                 |
-| Trade        |        ✓ |             ✓ |               ✓ | Revenue / Cost       |                 |
-
-Không được bỏ một nhóm lớn chỉ vì chưa thấy tác động ngay.
 
 ---
 
 # 18. LEGAL GRAPH
 
-Mỗi document phải được biểu diễn trong Legal Graph:
+Không lưu pháp luật chỉ dưới dạng text.
+
+Phải tạo graph:
+
+```text
+DOCUMENT
+→ ARTICLE
+→ CLAUSE
+→ LEGAL RULE
+```
+
+và:
 
 ```text
 LAW
- ↓
-ARTICLE
- ↓
-CLAUSE
- ↓
-RULE
-```
-
-và:
-
-```text
-LAW
- ↓
-DELEGATES
- ↓
-DECREE
- ↓
-IMPLEMENTATION
- ↓
-CIRCULAR
+→ DELEGATES_TO
+→ DECREE
+→ IMPLEMENTED_BY
+→ CIRCULAR
 ```
 
 và:
 
 ```text
 DOCUMENT
- ↓
-AMENDED BY
- ↓
-AMENDMENT
+→ AMENDED_BY
+→ AMENDMENT
 ```
-
-và:
 
 ```text
 DOCUMENT
- ↓
-REPLACED BY
- ↓
-NEW VERSION
+→ REPLACED_BY
+→ NEW_VERSION
 ```
-
-và:
 
 ```text
 DOCUMENT
- ↓
-REPEALED BY
- ↓
-REPEAL
+→ REPEALED_BY
+→ REPEAL
 ```
+
+Mọi node phải có stable ID.
+
+Ví dụ:
+
+```text
+DOC-001
+ART-001
+CLAUSE-001
+```
+
+Không dùng tên text làm identity.
 
 ---
 
-# 19. POLICY / REGULATORY GRAPH
+# 19. REGULATORY / POLICY GRAPH
+
+Từ Legal Graph xây:
 
 ```text
-Legal Source
- ↓
-Policy
- ↓
-Rule
- ↓
-Parameter
- ↓
-Condition
- ↓
-Exception
- ↓
-Constraint
- ↓
-Applicability
+LEGAL SOURCE
+→ POLICY
+→ RULE
+→ PARAMETER
+→ CONDITION
+→ EXCEPTION
+→ CONSTRAINT
+→ APPLICABILITY
 ```
 
-Mỗi Rule phải trả lời:
+Mỗi rule phải trả lời:
 
 ```text
 WHO
@@ -878,7 +953,7 @@ LIMIT
 
 # 20. TEMPORAL MODEL
 
-Phải phân biệt:
+Phải mô hình hóa:
 
 ```text
 Issued
@@ -890,7 +965,7 @@ Repealed
 Replaced
 ```
 
-Policy phải được resolve theo:
+Policy resolution phải dựa trên:
 
 ```text
 CalculationDate
@@ -900,6 +975,8 @@ EffectivePeriod
 AmendmentHistory
 +
 LegalPrecedence
++
+Applicability
 ```
 
 Không dùng:
@@ -912,11 +989,56 @@ NEWEST
 
 một cách mù quáng.
 
+Một policy có thể có:
+
+```text
+Version A
+Version B
+Version C
+```
+
+và mỗi version có tác động tài chính khác nhau.
+
 ---
 
-# 21. COMPUTATIONAL MODEL
+# 21. APPLICABILITY MODEL
 
-Mọi rule có thể tính toán phải được biểu diễn:
+Không biến policy có điều kiện thành Global Constant.
+
+Phải mô hình hóa:
+
+```text
+Entity
+Industry
+Location
+Revenue
+Ownership
+Transaction
+Asset
+Period
+Eligibility
+TaxStatus
+InvestmentType
+CompanyType
+InvestorType
+```
+
+Ví dụ:
+
+```text
+Policy Rule
+→ Applicable To
+→ Condition
+→ Threshold
+→ Exclusion
+→ Exception
+```
+
+---
+
+# 22. COMPUTATIONAL MODEL
+
+Mọi rule có khả năng tính toán hoặc ảnh hưởng đến calculation phải được biểu diễn:
 
 ```text
 INPUT
@@ -942,11 +1064,25 @@ StateTransition
 TimeSeries
 ```
 
+Không tự tạo formula chỉ vì “có vẻ hợp lý”.
+
+Nếu formula là modeling assumption:
+
+```text
+EXPLICIT_ASSUMPTION
+```
+
+Nếu chưa biết:
+
+```text
+UNKNOWN
+```
+
 ---
 
-# 22. MATHEMATICAL MODEL
+# 23. MATHEMATICAL MODEL
 
-Phải phát hiện:
+Phải phát hiện data shape:
 
 ```text
 SCALAR
@@ -960,7 +1096,7 @@ COVARIANCE_MATRIX
 CORRELATION_MATRIX
 ```
 
-Operations:
+Và operations:
 
 ```text
 Add
@@ -984,23 +1120,24 @@ Normalize
 Optimize
 ```
 
-Không được flatten:
+Đặc biệt phải bảo toàn:
 
 ```text
 Piecewise Function
 Threshold Function
 Lookup
 Constraint
-Optimization
+Optimization Problem
+State Transition
 ```
 
-thành một Scalar nếu bản chất không phải Scalar.
+Không được flatten thành Scalar nếu bản chất không phải Scalar.
 
 ---
 
-# 23. UNIT / DIMENSION MODEL
+# 24. UNIT / DIMENSION MODEL
 
-Phải bảo toàn:
+Bảo toàn:
 
 ```text
 Currency
@@ -1018,7 +1155,7 @@ Threshold
 Limit
 ```
 
-Kiểm tra:
+Phải kiểm tra:
 
 ```text
 Input Dimension
@@ -1026,7 +1163,7 @@ Input Dimension
 → Output Dimension
 ```
 
-Sai dimension:
+Nếu sai:
 
 ```text
 DIMENSION_ERROR
@@ -1034,9 +1171,9 @@ DIMENSION_ERROR
 
 ---
 
-# 24. FINANCIAL MODEL
+# 25. FINANCIAL SEMANTICS
 
-Map sang:
+Map regulatory impact vào:
 
 ```text
 Revenue
@@ -1068,32 +1205,48 @@ Portfolio Risk
 Valuation
 ```
 
-Không được tạo mapping nếu không có evidence hoặc explicit modeling assumption.
+Không được tạo mapping nếu:
+
+```text
+NO EVIDENCE
+```
+
+hoặc chưa đánh dấu rõ:
+
+```text
+MODELING ASSUMPTION
+```
 
 ---
 
-# 25. FINANCIAL CAUSAL GRAPH
+# 26. FINANCIAL CAUSAL / TRANSMISSION GRAPH
+
+Đây là phần CORE nhất.
 
 Phải xây:
 
 ```text
 POLICY
- ↓
+↓
 RULE
- ↓
-PARAMETER
- ↓
+↓
+PARAMETER / CONSTRAINT
+↓
 BUSINESS DRIVER
- ↓
+↓
 FINANCIAL VARIABLE
- ↓
+↓
 FINANCIAL STATEMENT
- ↓
-CASH FLOW
- ↓
+↓
+CASH FLOW / CAPITAL
+↓
+RISK
+↓
 VALUATION
- ↓
+↓
 INVESTMENT DECISION
+↓
+PORTFOLIO
 ```
 
 Ví dụ:
@@ -1106,18 +1259,37 @@ Tax Policy
 → FCFF
 → DCF
 → Enterprise Value
+→ Equity Value
+→ Portfolio Weight / Return
+```
+
+Ví dụ khác:
+
+```text
+Interest Regulation
+→ Interest Rate
+→ Debt Cost
+→ Interest Expense
+→ Cash Flow
+→ Default Risk
+→ Cost of Debt
+→ WACC
+→ Valuation
 ```
 
 ---
 
-# 26. FIRST / SECOND ORDER IMPACT
+# 27. FIRST / SECOND / HIGHER-ORDER IMPACT
 
-Phân loại:
+Không dừng ở direct impact.
+
+Phải phân loại:
 
 ```text
 DIRECT
 INDIRECT
 SECOND_ORDER
+THIRD_ORDER
 FEEDBACK
 OPTIONALITY
 CONSTRAINT
@@ -1133,22 +1305,23 @@ Tax ↑
 → Financing Cost ↑
 → WACC ↑
 → Valuation ↓
+→ Portfolio Value ↓
 ```
 
-Không chỉ lưu bước đầu tiên.
+Đây chính là nơi tạo ra giá trị của graph.
 
 ---
 
-# 27. POLICY SHOCK
+# 28. POLICY SHOCK MODEL
 
-Phải mô hình hóa Policy Change:
+Phải mô hình hóa thay đổi chính sách:
 
 ```text
-Policy State
+POLICY STATE
 +
-Policy Change
+POLICY CHANGE
 =
-Policy Shock
+POLICY SHOCK
 ```
 
 Ví dụ:
@@ -1158,10 +1331,10 @@ Tax Rate
 20% → 22%
 ```
 
-thành:
+tạo:
 
 ```text
-ΔTaxRate = +2%
+ΔTaxRate = +2 percentage points
 ```
 
 Shock có thể là:
@@ -1174,19 +1347,24 @@ Shock có thể là:
 ΔConstraint
 ΔRequirement
 ΔEffectiveDate
+ΔOwnershipLimit
+ΔCapitalRequirement
+ΔTaxTreatment
 ```
+
+Không giả định mọi shock có quan hệ tuyến tính.
 
 ---
 
-# 28. COMPANY EXPOSURE
+# 29. COMPANY EXPOSURE MODEL
 
-Phải phát hiện:
+Phải xây:
 
 ```text
 Company
 → Financial Profile
 → Industry
-→ Policy Exposure
+→ Regulatory Exposure
 ```
 
 Ví dụ:
@@ -1196,6 +1374,7 @@ Bank
 → Interest Exposure
 → Credit Regulation Exposure
 → Capital Requirement Exposure
+→ Liquidity Exposure
 ```
 
 ```text
@@ -1208,13 +1387,14 @@ Exporter
 ```text
 Real Estate Company
 → Land Exposure
-→ Credit Exposure
 → Interest Exposure
+→ Credit Exposure
+→ Project Approval Exposure
 ```
 
 ---
 
-# 29. EXPOSURE VECTOR
+# 30. EXPOSURE VECTOR / MATRIX
 
 Có thể biểu diễn:
 
@@ -1233,7 +1413,7 @@ EnvironmentalExposure
 ]
 ```
 
-Policy Shock:
+Policy shock:
 
 ```text
 ΔP =
@@ -1248,11 +1428,13 @@ Policy Shock:
 ]
 ```
 
-Linear approximation chỉ được dùng khi phù hợp:
+Linear approximation:
 
 ```text
 Impact ≈ E × ΔP
 ```
+
+CHỈ sử dụng khi evidence/model cho phép.
 
 Mô hình tổng quát:
 
@@ -1269,44 +1451,80 @@ Constraints
 )
 ```
 
-Không giả định mọi quan hệ là linear.
+Không mặc định mọi quan hệ là linear.
 
 ---
 
-# 30. PORTFOLIO IMPACT
+# 31. PORTFOLIO IMPACT GRAPH
 
-Phải nghiên cứu:
+Đây là một deliverable bắt buộc.
+
+Phải mô hình hóa:
 
 ```text
-Portfolio
- ↓
-Weight Vector
- ↓
-Company Exposure Matrix
- ↓
-Policy Shock Vector
- ↓
-Company Impact
- ↓
-Portfolio Impact
+PORTFOLIO
+↓
+WEIGHT VECTOR
+↓
+COMPANY EXPOSURE MATRIX
+↓
+POLICY SHOCK VECTOR
+↓
+COMPANY IMPACT
+↓
+PORTFOLIO IMPACT
 ```
 
-Có thể phát hiện:
+Phải có khả năng phát hiện:
 
 ```text
 Policy Concentration
-Policy Exposure
+Regulatory Exposure
 Sector Exposure
-Regulatory Risk
+Policy Sensitivity
 Scenario Impact
-Portfolio Sensitivity
+Regulatory Risk
+Portfolio Vulnerability
+Portfolio Diversification
+```
+
+Ví dụ:
+
+```text
+Portfolio
+├── Bank A
+├── Real Estate B
+├── Exporter C
+└── Energy D
+```
+
+Một policy shock:
+
+```text
+Interest Rate ↑
+```
+
+có thể tạo:
+
+```text
+Bank A       → positive / negative
+Real Estate B → negative
+Exporter C   → mixed
+Energy D     → mixed
+```
+
+Sau đó:
+
+```text
+Company Impact
+→ Weighted Portfolio Impact
 ```
 
 ---
 
-# 31. VALUATION TRANSMISSION
+# 32. VALUATION TRANSMISSION
 
-Phải tìm transmission channels:
+Phải phát hiện các transmission channel:
 
 ```text
 Policy
@@ -1332,11 +1550,21 @@ Policy
 → Valuation
 ```
 
+và:
+
+```text
+Policy
+→ Constraint
+→ Investment Opportunity Set
+→ Capital Allocation
+→ Portfolio
+```
+
 ---
 
-# 32. SCENARIO / SENSITIVITY
+# 33. SCENARIO / SENSITIVITY MODEL
 
-Phải phát hiện domain concepts cần cho:
+Phải hỗ trợ:
 
 ```text
 BASELINE
@@ -1360,21 +1588,68 @@ Transmission:
 Policy Scenario
 → Financial Model
 → Cash Flow
+→ Risk
 → Valuation
 → Portfolio Impact
 ```
 
+Scenario phải là một phần của model, không chỉ là bảng Excel.
+
 ---
 
-# 33. DOMAIN DISCOVERY
+# 34. MARKET / INDUSTRY TRANSMISSION
+
+Không chỉ:
+
+```text
+Policy → Company
+```
+
+Phải nghiên cứu:
+
+```text
+Policy
+→ Industry Structure
+→ Supply / Demand
+→ Price
+→ Margin
+→ Capital Requirement
+→ Investment
+→ Company
+```
+
+Ví dụ:
+
+```text
+Environmental Regulation
+→ Industry Compliance Requirement
+→ Industry CAPEX
+→ Cost Curve
+→ Margin
+→ Company Valuation
+```
+
+Do đó graph phải hỗ trợ:
+
+```text
+Government
+→ Market
+→ Industry
+→ Company
+→ Portfolio
+```
+
+---
+
+# 35. DOMAIN DISCOVERY
 
 Đây là bước quan trọng nhất.
 
-Không:
+KHÔNG:
 
 ```text
 Law Name
-→ Entity Name
+→ Entity
 ```
 
 Mà:
@@ -1394,11 +1669,15 @@ Causal Relationship
 +
 Temporal Behavior
 +
+Applicability
++
 Exposure
 +
 Constraint
 +
 Shock
++
+Scenario
 ```
 
 → Domain Candidate.
@@ -1422,9 +1701,11 @@ MATHEMATICAL_PRIMITIVE
 
 ---
 
-# 34. DEEP DOMAIN CONCEPT DISCOVERY
+# 36. SHARED DOMAIN CONCEPT DISCOVERY
 
-Đặc biệt phải tìm các concept có khả năng dùng xuyên nhiều domain:
+Phải chủ động tìm concept dùng xuyên nhiều domain.
+
+Ví dụ:
 
 ```text
 Rate
@@ -1459,13 +1740,44 @@ DiscountFactor
 GrowthRate
 ```
 
-Không được tạo nhiều Entity riêng nếu thực chất chúng dùng cùng một abstraction.
+Mục tiêu:
+
+```text
+FEW
+DEEP
+CONNECTED
+REUSABLE
+TRACEABLE
+```
+
+Không:
+
+```text
+TaxRate
+InterestRate
+FXRate
+DiscountRate
+```
+
+đều trở thành những abstraction hoàn toàn riêng nếu chúng có underlying mathematical/domain semantics có thể dùng chung.
+
+Nhưng cũng không được ép chúng thành cùng một concept nếu domain meaning khác nhau.
+
+Phải xác định:
+
+```text
+SHARED
+SPECIALIZED
+COMPOSED
+```
+
+dựa trên evidence.
 
 ---
 
-# 35. FINANCIAL / INVESTMENT DOMAIN INTEGRATION
+# 37. FINANCIAL / INVESTMENT DOMAIN INTEGRATION
 
-Phải kiểm tra khả năng kết nối với:
+Phải kiểm tra graph có thể kết nối với:
 
 ```text
 Portfolio
@@ -1482,7 +1794,7 @@ Analytics
 Governance
 ```
 
-và các mô hình:
+và:
 
 ```text
 DCF
@@ -1497,16 +1809,14 @@ XIRR
 CAGR
 Regression
 Risk
-Portfolio Optimization
 MPT
 Factor Models
 Correlation
 Covariance
+Optimization
 ```
 
-Mục tiêu là tìm **shared underlying concepts**.
-
-Không tạo silo:
+Mục tiêu không phải tạo:
 
 ```text
 Tax Domain
@@ -1516,13 +1826,15 @@ WACC Domain
 Securities Domain
 ```
 
-nếu chúng có shared domain concepts.
+thành những silo độc lập.
+
+Phải tìm **shared underlying concepts + relationships**.
 
 ---
 
-# 36. EXCEL RECONCILIATION
+# 38. EXCEL RECONCILIATION
 
-Nếu có Excel models:
+Nếu Excel models tồn tại:
 
 ```text
 Excel Formula
@@ -1546,11 +1858,20 @@ UNKNOWN
 
 Không sửa Excel trong STEP 1.
 
+Mục tiêu là xác định:
+
+```text
+Excel đang giả định gì?
+Policy chính thức nói gì?
+Computational model nói gì?
+Chúng khớp hay không?
+```
+
 ---
 
-# 37. PROVENANCE
+# 39. PROVENANCE
 
-Mọi Critical Knowledge phải có:
+Mọi critical node/edge phải có:
 
 ```text
 KnowledgeID
@@ -1563,23 +1884,42 @@ ExtractionMethod
 Confidence
 ```
 
-Không có source:
+Quan trọng hơn:
+
+**EDGE cũng phải có provenance nếu edge là một claim.**
+
+Ví dụ:
 
 ```text
-UNKNOWN
+Policy → TaxExpense
 ```
 
-Không được biến UNKNOWN thành:
+không chỉ cần source cho Policy.
+
+Phải biết:
 
 ```text
-SCALAR
-GLOBAL_CONSTANT
-CURRENT_POLICY
+WHY DOES THIS EDGE EXIST?
+WHAT EVIDENCE SUPPORTS IT?
+IS IT LEGAL?
+IS IT COMPUTATIONAL?
+IS IT FINANCIAL?
+IS IT AN ASSUMPTION?
+```
+
+Phân biệt:
+
+```text
+LEGAL_FACT
+DERIVED_RELATION
+MODEL_ASSUMPTION
+EMPIRICAL_RELATION
+UNKNOWN
 ```
 
 ---
 
-# 38. CONFLICT RESOLUTION
+# 40. CONFLICT MODEL
 
 Khi có:
 
@@ -1598,10 +1938,10 @@ phải kiểm tra:
 Authority
 EffectiveDate
 Scope
+Applicability
 Amendment
 Replacement
 Repeal
-Applicability
 ```
 
 Không resolve được:
@@ -1610,13 +1950,163 @@ Không resolve được:
 CONFLICT_UNRESOLVED
 ```
 
+Không chọn đại một version.
+
 ---
 
-# 39. REQUIRED REGISTRIES
+# 41. REQUIRED GRAPH TYPES
 
-Bắt buộc tạo:
+Phải xây một graph architecture thống nhất gồm tối thiểu:
 
-### 1. Legal Registry
+```text
+1. LEGAL GRAPH
+2. POLICY GRAPH
+3. TEMPORAL GRAPH
+4. APPLICABILITY GRAPH
+5. COMPUTATIONAL GRAPH
+6. MATHEMATICAL GRAPH
+7. FINANCIAL GRAPH
+8. CAUSAL GRAPH
+9. EXPOSURE GRAPH
+10. SHOCK GRAPH
+11. SCENARIO GRAPH
+12. PORTFOLIO GRAPH
+13. DOMAIN GRAPH
+```
+
+Không nhất thiết tạo 13 database.
+
+Tốt hơn là một **Unified Knowledge Graph** với các node/edge type khác nhau.
+
+---
+
+# 42. UNIFIED KNOWLEDGE GRAPH
+
+Thiết kế conceptual model:
+
+```text
+NODE TYPES
+──────────
+
+LegalDocument
+LegalArticle
+LegalClause
+LegalVersion
+
+Policy
+Rule
+Parameter
+Condition
+Exception
+Constraint
+
+Company
+Industry
+Market
+Security
+Portfolio
+
+FinancialVariable
+FinancialStatement
+CashFlowVariable
+RiskVariable
+ValuationVariable
+
+MathematicalObject
+MathematicalOperation
+
+Exposure
+Shock
+Scenario
+Calculation
+Projection
+DomainConcept
+```
+
+EDGE TYPES:
+
+```text
+AMENDS
+REPLACES
+REPEALS
+DELEGATES
+IMPLEMENTS
+
+CONTAINS
+DEFINES
+APPLIES_TO
+CONSTRAINS
+REQUIRES
+EXEMPTS
+
+DEPENDS_ON
+CALCULATES
+TRANSFORMS_TO
+AFFECTS
+DRIVES
+INCREASES
+DECREASES
+
+EXPOSES
+SENSITIVE_TO
+SHOCKS
+PROPAGATES_TO
+
+VALUES
+WEIGHS
+CONSTRAINS_PORTFOLIO
+
+CANDIDATE_FOR
+DERIVED_FROM
+SUPPORTED_BY
+```
+
+Không được coi danh sách này là final schema.
+
+Phải nghiên cứu để xác định graph primitives thực sự cần thiết.
+
+---
+
+# 43. NODE / EDGE IDENTITY
+
+Mọi node phải có stable ID.
+
+Ví dụ:
+
+```text
+DOC-001
+ART-001
+RULE-001
+POL-001
+PARAM-001
+COMP-001
+MATH-001
+FIN-001
+CAUSE-001
+EXP-001
+SHOCK-001
+SCEN-001
+DOM-001
+```
+
+Không dùng display name làm identity.
+
+Một concept có nhiều tên pháp lý / tài chính vẫn phải xác định:
+
+```text
+SAME_CONCEPT
+SPECIALIZATION
+ALIAS
+RELATED_CONCEPT
+```
+
+---
+
+# 44. REQUIRED REGISTRIES
+
+Tối thiểu:
+
+### Legal Registry
 
 ```text
 Document
@@ -1628,7 +2118,7 @@ Replacement
 Repeal
 ```
 
-### 2. Policy Registry
+### Policy Registry
 
 ```text
 Policy
@@ -1640,7 +2130,7 @@ Constraint
 Applicability
 ```
 
-### 3. Computational Registry
+### Computational Registry
 
 ```text
 Input
@@ -1654,7 +2144,7 @@ Dimension
 Dependency
 ```
 
-### 4. Financial Registry
+### Financial Registry
 
 ```text
 FinancialVariable
@@ -1665,17 +2155,16 @@ RiskVariable
 PortfolioVariable
 ```
 
-### 5. Causal Registry
+### Causal Registry
 
 ```text
-Policy
-→ Driver
-→ Variable
-→ Calculation
-→ Result
+Driver
+Cause
+Effect
+Transmission
 ```
 
-### 6. Exposure Registry
+### Exposure Registry
 
 ```text
 Company
@@ -1684,7 +2173,7 @@ Exposure
 Sensitivity
 ```
 
-### 7. Shock Registry
+### Shock Registry
 
 ```text
 PolicyState
@@ -1695,7 +2184,17 @@ ValuationShock
 PortfolioShock
 ```
 
-### 8. Domain Candidate Registry
+### Scenario Registry
+
+```text
+Baseline
+Scenario
+Assumption
+Shock
+Outcome
+```
+
+### Domain Candidate Registry
 
 ```text
 Concept
@@ -1705,16 +2204,16 @@ Evidence
 Dependencies
 ```
 
-### 9. Provenance Registry
+### Provenance Registry
 
 ```text
 Knowledge
 Source
-Article
 Evidence
+Confidence
 ```
 
-### 10. Conflict Registry
+### Conflict Registry
 
 ```text
 Conflict
@@ -1724,22 +2223,23 @@ TemporalScope
 Resolution
 ```
 
-### 11. Gap Registry
+### Gap Registry
 
 ```text
 Gap
 Why
 Impact
-AffectedModel
+AffectedNodes
+AffectedCalculations
 NextResearch
 Status
 ```
 
 ---
 
-# 40. REQUIRED MATRICES
+# 45. REQUIRED MATRICES
 
-Phải xây tối thiểu:
+Tối thiểu:
 
 ```text
 Legal Dependency Matrix
@@ -1752,98 +2252,35 @@ Company × Policy Exposure Matrix
 Industry × Policy Exposure Matrix
 Portfolio × Policy Exposure Matrix
 Policy Shock × Financial Impact Matrix
+Policy Shock × Valuation Impact Matrix
+Policy Shock × Portfolio Impact Matrix
 Concept × Domain Role Matrix
 Concept × Source Matrix
 ```
 
-Policy Impact Matrix phải có:
+Policy Impact phải có:
 
 ```text
 Direction
+Mechanism
 Magnitude
-Function
 Evidence
 Confidence
+Order
 ```
 
 ---
 
-# 41. REQUIRED GRAPHS
+# 46. RESEARCH PROCESS
 
-Không chỉ tạo Markdown table.
-
-Phải thiết kế graph model:
-
-```text
-LEGAL GRAPH
-POLICY GRAPH
-COMPUTATIONAL GRAPH
-MATHEMATICAL GRAPH
-FINANCIAL GRAPH
-CAUSAL GRAPH
-EXPOSURE GRAPH
-SHOCK GRAPH
-DOMAIN GRAPH
-```
-
-Tất cả phải liên kết bằng stable IDs.
-
-Ví dụ:
-
-```text
-DOC-001
-ART-001
-RULE-001
-POL-001
-PARAM-001
-COMP-001
-FIN-001
-EXP-001
-SHOCK-001
-DOM-001
-```
-
-Không dùng tên text làm identity.
-
----
-
-# 42. SOURCE DOCUMENT RULE
-
-Mỗi văn bản:
-
-```text
-ONE CANONICAL DOCUMENT
-ONE DOCUMENT ID
-ONE PRIMARY LOCATION
-```
-
-Không duplicate.
-
-Không xóa Original Source.
-
-Phải có khả năng:
-
-```text
-Financial Result
-→ Calculation
-→ Policy Rule
-→ Article
-→ Document
-→ Original File
-```
-
----
-
-# 43. RESEARCH QUALITY LOOP
-
-Sau mỗi Legal / Policy Group:
+Mỗi Legal / Policy Group phải chạy:
 
 ```text
 DISCOVER
 ↓
 IDENTIFY OFFICIAL SOURCE
 ↓
-DOWNLOAD
+DOWNLOAD ORIGINAL
 ↓
 VERIFY
 ↓
@@ -1852,6 +2289,10 @@ PARSE
 LEGAL GRAPH
 ↓
 POLICY GRAPH
+↓
+TEMPORAL MODEL
+↓
+APPLICABILITY MODEL
 ↓
 COMPUTATIONAL MODEL
 ↓
@@ -1864,6 +2305,10 @@ CAUSAL MODEL
 EXPOSURE MODEL
 ↓
 SHOCK MODEL
+↓
+SCENARIO MODEL
+↓
+PORTFOLIO TRANSMISSION
 ↓
 DOMAIN DISCOVERY
 ↓
@@ -1881,43 +2326,28 @@ ROOT CAUSE
 ↓
 RESEARCH AGAIN
 ↓
-CORRECT
+CORRECT SOURCE / MODEL
 ↓
 REBUILD AFFECTED NODES
 ↓
 REBUILD AFFECTED EDGES
 ↓
-RE-CHECK
+RE-CHECK DOWNSTREAM IMPACT
 ↓
 CONTINUE
 ```
 
-Không được chỉ ghi:
-
-```text
-Need more research.
-```
-
-Phải ghi:
-
-```text
-GAP
-WHY
-IMPACT
-AFFECTED NODES
-AFFECTED CALCULATIONS
-NEXT REQUIRED RESEARCH
-```
+Không được patch output mà không sửa root cause.
 
 ---
 
-# 44. ROOT-CAUSE RULE
+# 47. ROOT-CAUSE DEBUGGING
 
 Nếu Domain Candidate sai:
 
-Không sửa tên Entity trước.
+Không sửa tên Entity ngay.
 
-Phải trace:
+Trace ngược:
 
 ```text
 Domain Candidate
@@ -1928,9 +2358,7 @@ Domain Candidate
 ← Legal Source
 ```
 
-Xác định layer gây lỗi.
-
-Có thể lỗi ở:
+Tìm layer gây lỗi:
 
 ```text
 Legal Extraction
@@ -1941,16 +2369,21 @@ Mathematical Interpretation
 Financial Interpretation
 Causal Modeling
 Exposure Modeling
+Shock Modeling
 Domain Modeling
 ```
 
-Sửa root cause thay vì patch output.
+Sửa root cause.
+
+Sau đó phải rebuild toàn bộ affected graph downstream.
 
 ---
 
-# 45. ANTI-OVERMODELING
+# 48. ANTI-OVERMODELING
 
-Không tạo Entity cho:
+Không tạo Entity chỉ vì xuất hiện một noun.
+
+Không tự tạo Entity cho:
 
 ```text
 Article
@@ -1963,17 +2396,16 @@ Policy Sentence
 
 trừ khi có domain justification.
 
-Có thể trở thành:
+Có thể là:
 
 ```text
 Value Object
-Attribute
 Reference Data
 Specification
 Constraint
 Calculation Input
-Policy Parameter
 Projection
+Policy Parameter
 ```
 
 Mục tiêu:
@@ -1986,38 +2418,30 @@ REUSABLE
 TRACEABLE
 ```
 
-Không:
-
-```text
-MANY
-SHALLOW
-DUPLICATED
-```
-
 ---
 
-# 46. DOMAIN QUALITY TEST
+# 49. DOMAIN QUALITY TEST
 
-Mỗi Domain Candidate phải được kiểm tra:
+Mỗi Domain Candidate phải kiểm tra:
 
 ```text
-1. Reusability
-2. Identity
-3. Invariant
-4. Behavior
-5. Temporal Behavior
-6. Mathematical Meaning
-7. Financial Meaning
-8. Causal Role
-9. Exposure Role
-10. Provenance
-11. Reverse Trace
-12. Duplication
-13. Boundary
-14. Dependency
+Identity
+Boundary
+Reusability
+Invariant
+Behavior
+Temporal Behavior
+Mathematical Meaning
+Financial Meaning
+Causal Role
+Exposure Role
+Dependencies
+Provenance
+Reverse Trace
+Duplication
 ```
 
-Không đủ evidence:
+Nếu chưa đủ:
 
 ```text
 DOMAIN_CANDIDATE_UNCERTAIN
@@ -2025,7 +2449,7 @@ DOMAIN_CANDIDATE_UNCERTAIN
 
 ---
 
-# 47. STEP 1 / STEP 2 BOUNDARY
+# 50. STEP 1 / STEP 2 BOUNDARY
 
 STEP 1 tạo:
 
@@ -2038,6 +2462,7 @@ FINANCIAL KNOWLEDGE
 CAUSAL KNOWLEDGE
 EXPOSURE KNOWLEDGE
 SHOCK KNOWLEDGE
+SCENARIO KNOWLEDGE
 DOMAIN CANDIDATES
 ```
 
@@ -2059,13 +2484,13 @@ Application Service
 Bounded Context
 ```
 
-STEP 1 KHÔNG được tự ý hoàn thiện DDD architecture.
+STEP 1 KHÔNG tự hoàn thiện DDD architecture.
 
-Nhưng STEP 1 phải cung cấp đủ evidence để STEP 2 **không phải đoán**.
+Nhưng STEP 1 phải cung cấp đủ evidence để STEP 2 không phải đoán.
 
 ---
 
-# 48. CRITICAL RULES
+# 51. CRITICAL RULES
 
 ```text
 RULE 1
@@ -2078,151 +2503,189 @@ RULE 3
 Original Document > Search Snippet
 
 RULE 4
-Financial Domain ≠ Tax Domain
+Law Name ≠ Financial Impact
 
 RULE 5
-Law Name ≠ Financial Impact
+Financial Domain ≠ Tax Domain
 
 RULE 6
 Direct Impact ≠ Total Impact
 
 RULE 7
-Policy must be time-aware
+Indirect and second-order impacts must be preserved
 
 RULE 8
-Applicability must be explicit
+Policy is time-aware
 
 RULE 9
-Do not flatten mathematical semantics
+Applicability must be explicit
 
 RULE 10
-Do not hard-code policy constants
+Do not flatten mathematical semantics
 
 RULE 11
-Do not invent financial formulas
+Do not hard-code policy constants
 
 RULE 12
-Do not create Entity from noun frequency
+Do not invent financial formulas
 
 RULE 13
-Do not create Entity from Law name
+Do not create Entity from noun frequency
 
 RULE 14
-Do not use LATEST as temporal semantics
+Do not create Entity from Law name
 
 RULE 15
-Every critical concept must have provenance
+Do not use LATEST as temporal semantics
 
 RULE 16
-Every important result must support reverse trace
+Every critical node must have provenance
 
 RULE 17
-Conflict must remain explicit until resolved
+Every critical causal edge must have evidence or explicit model status
 
 RULE 18
-Indirect / second-order impact must be preserved
+Every important financial result must support reverse trace
 
 RULE 19
-Policy change must be modeled as a potential shock
+Conflicts remain explicit until resolved
 
 RULE 20
-Shared concepts must be identified across domains
+Policy changes must be representable as shocks
 
 RULE 21
-Do not duplicate the same concept under different names
+Indirect / second-order effects must be representable
 
 RULE 22
-Root cause > patch
+Company exposure must be representable
 
 RULE 23
-Step 1 creates evidence and candidates
+Portfolio exposure must be representable
 
 RULE 24
+Shared concepts must be identified across domains
+
+RULE 25
+Do not duplicate the same underlying concept under different names
+
+RULE 26
+Root cause > patch
+
+RULE 27
+Step 1 creates evidence and candidates
+
+RULE 28
 Step 2 creates final DDD architecture
+
+RULE 29
+Do not build a collection of disconnected registries
+
+RULE 30
+The final model must be graph-connected
 ```
 
 ---
 
-# 49. FINAL QUALITY MATRIX
+# 52. FINAL QUALITY GATE
 
-STEP 1 chỉ được đánh giá hoàn chỉnh khi kiểm tra được:
+STEP 1 chỉ được xem là SOUND khi có thể trace:
 
-| Dimension               | Required |
-| ----------------------- | -------: |
-| Legal Coverage          |        ✓ |
-| Official Source         |        ✓ |
-| Original Document       |        ✓ |
-| Legal Version           |        ✓ |
-| Article / Clause        |        ✓ |
-| Policy                  |        ✓ |
-| Rule                    |        ✓ |
-| Parameter               |        ✓ |
-| Applicability           |        ✓ |
-| Temporal Semantics      |        ✓ |
-| Computational Semantics |        ✓ |
-| Mathematical Semantics  |        ✓ |
-| Unit / Dimension        |        ✓ |
-| Financial Semantics     |        ✓ |
-| Causal Relationship     |        ✓ |
-| First-order Impact      |        ✓ |
-| Second-order Impact     |        ✓ |
-| Exposure                |        ✓ |
-| Policy Shock            |        ✓ |
-| Scenario                |        ✓ |
-| Valuation Transmission  |        ✓ |
-| Portfolio Transmission  |        ✓ |
-| Domain Candidate        |        ✓ |
-| Provenance              |        ✓ |
-| Reverse Trace           |        ✓ |
-| Conflict Handling       |        ✓ |
-| Gap Registry            |        ✓ |
+```text
+LEGAL SOURCE
+→ POLICY
+→ RULE
+→ PARAMETER / CONSTRAINT
+→ APPLICABILITY
+→ TEMPORAL STATE
+→ COMPUTATIONAL OPERATION
+→ MATHEMATICAL OBJECT
+→ FINANCIAL VARIABLE
+→ CAUSAL TRANSMISSION
+→ EXPOSURE
+→ POLICY SHOCK
+→ FINANCIAL IMPACT
+→ VALUATION / RISK
+→ PORTFOLIO IMPACT
+→ DOMAIN CANDIDATE
+```
+
+Và reverse:
+
+```text
+PORTFOLIO IMPACT
+→ COMPANY
+→ EXPOSURE
+→ CAUSAL CHAIN
+→ FINANCIAL VARIABLE
+→ CALCULATION
+→ POLICY
+→ RULE
+→ ARTICLE
+→ DOCUMENT
+→ ORIGINAL SOURCE
+```
 
 ---
 
-# 50. FINAL VERDICT
+# 53. FINAL VERDICT
 
 ## SOUND
 
 Khi:
 
 ```text
-Legal Source
-→ Legal Graph
-→ Policy Graph
-→ Computational Graph
-→ Mathematical Model
-→ Financial Model
-→ Causal Model
-→ Exposure Model
-→ Shock Model
-→ Domain Candidates
+Legal Graph
++
+Policy Graph
++
+Temporal Model
++
+Applicability Model
++
+Computational Model
++
+Mathematical Model
++
+Financial Model
++
+Causal Model
++
+Exposure Model
++
+Shock Model
++
+Scenario Model
++
+Portfolio Transmission
++
+Domain Candidates
 ```
 
-được xây dựng đầy đủ, có provenance và reverse trace.
+được xây dựng và liên kết bằng stable IDs, provenance và reverse trace.
 
 ## SOUND WITH EXPLICIT GAPS
 
-Khi còn thiếu dữ liệu nhưng mỗi gap có:
+Cho phép thiếu dữ liệu nếu mọi gap đều có:
 
 ```text
 GAP
 WHY
 IMPACT
-AFFECTED MODEL
-NEXT RESEARCH
+AFFECTED NODES
+AFFECTED CALCULATIONS
+AFFECTED DOMAIN
+NEXT REQUIRED RESEARCH
 ```
 
-và không có silent assumption.
+Không được có silent assumption.
 
 ## FUNDAMENTALLY UNSOUND
 
 Nếu:
 
 ```text
-Legal Source
+Legal Source bị mất
 ```
-
-bị mất;
 
 hoặc:
 
@@ -2246,128 +2709,146 @@ Law → Entity
 
 mà không có domain justification;
 
-hoặc không thể:
+hoặc:
 
 ```text
-Financial Result
-→ Calculation
-→ Policy
-→ Article
-→ Legal Source
+Policy Change
 ```
+
+không thể truyền qua graph;
+
+hoặc:
+
+```text
+Portfolio Impact
+```
+
+không reverse trace được về legal source.
 
 ---
 
-# 51. FINAL DELIVERABLE
+# 54. FINAL DELIVERABLE
 
-Sau toàn bộ STEP 1 phải tạo được một **Financial Regulatory Computational Knowledge Model** có khả năng biểu diễn:
+Không gọi deliverable cuối cùng là:
 
 ```text
-WHAT IS THE LAW?
-        ↓
-WHAT RULE DOES IT CREATE?
-        ↓
-WHO DOES IT APPLY TO?
-        ↓
-WHEN IS IT VALID?
-        ↓
-WHAT PARAMETER / CONSTRAINT DOES IT CREATE?
-        ↓
-WHAT MATHEMATICAL STRUCTURE DOES IT HAVE?
-        ↓
-WHAT FINANCIAL VARIABLE DOES IT AFFECT?
-        ↓
-THROUGH WHICH TRANSMISSION CHANNEL?
-        ↓
-WHAT COMPANY / INDUSTRY IS EXPOSED?
-        ↓
-WHAT HAPPENS IF THE POLICY CHANGES?
-        ↓
+Policy Knowledge Base
+```
+
+Mà phải tạo:
+
+# FINANCIAL REGULATORY COMPUTATIONAL KNOWLEDGE GRAPH
+
+Nó phải có khả năng trả lời:
+
+```text
+WHAT LAW?
+     ↓
+WHAT RULE?
+     ↓
+WHO IS AFFECTED?
+     ↓
+WHEN?
+     ↓
+WHAT CONSTRAINT / PARAMETER?
+     ↓
+WHAT MATHEMATICAL STRUCTURE?
+     ↓
+WHAT BUSINESS DRIVER?
+     ↓
+WHAT FINANCIAL VARIABLE?
+     ↓
+WHAT TRANSMISSION CHANNEL?
+     ↓
+WHICH COMPANY / INDUSTRY?
+     ↓
+WHAT EXPOSURE?
+     ↓
+WHAT IF THE POLICY CHANGES?
+     ↓
+WHAT POLICY SHOCK?
+     ↓
 WHAT HAPPENS TO CASH FLOW?
-        ↓
+     ↓
+WHAT HAPPENS TO CAPITAL?
+     ↓
 WHAT HAPPENS TO RISK?
-        ↓
+     ↓
 WHAT HAPPENS TO VALUATION?
-        ↓
+     ↓
 WHAT HAPPENS TO PORTFOLIO?
-        ↓
+     ↓
 WHAT DOMAIN CONCEPTS ARE REQUIRED?
-        ↓
-WHAT SHOULD STEP 2 MODEL?
 ```
 
 ---
 
-# 52. FINAL PRINCIPLE
+# 55. ĐỊNH NGHĨA THÀNH CÔNG
 
-Mục tiêu cuối cùng KHÔNG phải:
+STEP 1 thành công KHÔNG phải khi Agent nói:
 
-> Agent đọc được rất nhiều luật.
+> “Tôi đã nghiên cứu 500 văn bản pháp luật.”
 
-Cũng không phải:
+STEP 1 thành công khi Agent có thể chứng minh:
 
-> Agent tạo được rất nhiều Policy Entity.
+> **Một thay đổi cụ thể trong hệ thống pháp luật Việt Nam có thể được biểu diễn thành một thay đổi có cấu trúc trong Regulatory Graph; thay đổi đó được truyền qua các rule, constraint, mathematical/computational relationships và financial causal relationships để xác định exposure của doanh nghiệp/ngành; từ đó mô hình hóa policy shock, cash-flow impact, risk impact, valuation impact và portfolio impact; đồng thời toàn bộ chuỗi có thể reverse trace về văn bản pháp luật gốc.**
 
-Mà phải đạt được:
-
-> **Agent có thể xây dựng một mô hình có khả năng giải thích và tính toán đường truyền từ một thay đổi trong hệ thống pháp luật Việt Nam đến thay đổi trong hành vi kinh tế, financial state, cash flow, risk, valuation và portfolio; đồng thời chứng minh từng bước của mô hình bằng nguồn pháp lý và computational evidence.**
-
-Kiến trúc mục tiêu:
+Ví dụ tối thiểu phải có thể biểu diễn:
 
 ```text
-                         VIETNAM
-                       LEGAL SYSTEM
-                            │
-                            ▼
-                     ┌─────────────┐
-                     │ LEGAL GRAPH │
-                     └──────┬──────┘
-                            │
-                            ▼
-                    ┌──────────────┐
-                    │ POLICY GRAPH │
-                    └──────┬───────┘
-                           │
-              ┌────────────┼────────────┐
-              ▼            ▼            ▼
-        TEMPORAL       APPLICABILITY   CONSTRAINT
-           MODEL           MODEL         MODEL
-              └────────────┼────────────┘
-                           ▼
-                 COMPUTATIONAL MODEL
-                           │
-                  ┌────────┴────────┐
-                  ▼                 ▼
-             MATHEMATICS       FINANCIAL
-               MODEL            SEMANTICS
-                  └────────┬────────┘
-                           ▼
-                    CAUSAL MODEL
-                           │
-             ┌─────────────┼─────────────┐
-             ▼             ▼             ▼
-          COMPANY       INDUSTRY      MARKET
-             │             │             │
-             └─────────────┼─────────────┘
-                           ▼
-                    EXPOSURE MODEL
-                           │
-                           ▼
-                     POLICY SHOCK
-                           │
-             ┌─────────────┼─────────────┐
-             ▼             ▼             ▼
-         CASH FLOW       RISK        VALUATION
-             │             │             │
-             └─────────────┼─────────────┘
-                           ▼
-                       PORTFOLIO
-                           │
-                           ▼
-                  DOMAIN DISCOVERY
-                           │
-                           ▼
-                    STEP 2 — DDD
+LAW / REGULATION
+      ↓
+RULE
+      ↓
+POLICY PARAMETER
+      ↓
+Δ POLICY
+      ↓
+POLICY SHOCK
+      ↓
+INDUSTRY EXPOSURE
+      ↓
+COMPANY EXPOSURE
+      ↓
+FINANCIAL TRANSMISSION
+      ↓
+CASH FLOW
+      ↓
+RISK
+      ↓
+VALUATION
+      ↓
+PORTFOLIO
 ```
 
-**Đây mới là mục tiêu của STEP 1: không biến pháp luật thành một đống Entity, mà biến hệ thống pháp luật thành một nguồn computational knowledge có thể truyền dẫn vào Financial & Investment Domain.**
+Đây là **mô hình nền tảng cho STEP 2**, không phải một bộ sưu tập các Policy Entity.
+
+---
+
+# 56. FINAL PRINCIPLE
+
+> **Không biến pháp luật thành một đống Entity.**
+>
+> **Biến hệ thống pháp luật thành một nguồn Regulatory Computational Knowledge có khả năng truyền dẫn qua Business → Financial → Risk → Valuation → Portfolio và có thể giải thích, mô phỏng và truy ngược toàn bộ chuỗi tác động.**
+
+Mục tiêu cuối cùng:
+
+```text
+VIETNAM LEGAL SYSTEM
+        ↓
+REGULATORY KNOWLEDGE
+        ↓
+COMPUTATIONAL KNOWLEDGE
+        ↓
+FINANCIAL CAUSAL MODEL
+        ↓
+EXPOSURE MODEL
+        ↓
+POLICY SHOCK MODEL
+        ↓
+INVESTMENT / PORTFOLIO IMPACT
+        ↓
+DEEP DOMAIN DISCOVERY
+        ↓
+STEP 2 — DDD
+```
