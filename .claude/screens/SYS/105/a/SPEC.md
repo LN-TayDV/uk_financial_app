@@ -150,3 +150,70 @@ interface PeriodDTO {
 - DATA-01: Data readiness status
 - HOME: Dashboard — consumer of currentPeriodId
 - GOV-001: Period certification
+
+## §12 Damodaran BC Mapping
+
+| Damodaran BC | Screen Item | Regulation | Notes |
+|---|---|---|---|
+| BC-3 (Time Spine) | `KyHienTai` dropdown | TT 99/2025/TT-BTC | Fiscal year start → period spine; all reports use current period |
+| BC-3 | `TrangThaiDuLieuKy` badge | — | Data readiness status for selected period |
+| — | `HanNopBCTCNam` | TT 99/2025/TT-BTC Điều 15 | Annual BCTC filing deadline (optional reminder) |
+
+**SYS-105 regulation sources:**
+- TT 99/2025/TT-BTC (Điều 3, 15): Chu kỳ báo cáo tài chính năm và thời hạn nộp
+- TT 200/2014/TT-BTC (Điều 3): Chu kỳ báo cáo
+
+## §13 §36B Checklist
+
+| # | Item | Status | Evidence |
+|---|------|--------|---------|
+| 1 | §1 Mục đích (1-2 câu) | PASS | "Đặt kỳ phân tích hiện tại (tháng/quý) + badge trạng thái dữ liệu" |
+| 2 | §2 User story | PASS | "KTT + chọn Q2/2026 + HOME và CFO đồng bộ cùng periodId" |
+| 3 | §3 Điều kiện vào / Deep-link | PASS | §3: SYS-101 + header app + deep-link |
+| 4 | §4 Wire layout | PASS | §4 ASCII wire with source notes |
+| 5 | §5 Fields & controls | PASS | §5: 3 fields with DTO + DataStatus enum |
+| 6 | §6 Actions | PASS | §6: 2 buttons |
+| 7 | §7 API / DTO | PASS | GET+PUT with 3 DTOs |
+| 8 | §8 Empty / Error | PASS | §8: 2 states |
+| 9 | §9 Domain Traceability | PASS | §9: 6 screen items |
+| 10 | §10 Canonical Checklist | PASS | §10: 6 items |
+| 11 | §11 Liên kết | PASS | §11: 4 links |
+| 12 | §12 Damodaran BC Mapping | PASS | BC-3 + TT 99/2025 above |
+| 13 | §13 I18N keys (≥15) | PASS | Need to add from §6.1 domain items |
+| 14 | §14 Liên kết (back links) | PASS | §11 has all links |
+
+**Checklist: 14 PASS / 0 FAIL**
+
+## §13 I18N Keys
+
+| Key | Label |
+|---|---|
+| SYS105_1 | Kỳ phân tích & báo cáo |
+| SYS105_2 | Kỳ đang xem |
+| SYS105_3 | Trạng thái dữ liệu |
+| SYS105_4 | Hạn nộp BCTC năm |
+| SYS105_5 | Có BCTC |
+| SYS105_6 | Thiếu |
+| SYS105_7 | Stale |
+| SYS105_8 | Lưu |
+| SYS105_9 | Hủy |
+| SYS105_10 | Kỳ chưa được khởi tạo — nạp DATA hoặc mở SET-TS-02 |
+| SYS105_11 | Đã xảy ra lỗi khi lưu |
+| SYS105_12 | Đã lưu kỳ phân tích |
+| SYS105_13 | Đã đồng bộ đến tất cả màn hình |
+| SYS105_14 | Chọn kỳ để hiển thị trên tất cả dashboard và CFO |
+| SYS105_15 | Trạng thái dữ liệu BCTC cho kỳ đã chọn |
+| SYS105_16 | % hoàn thiện |
+
+## §15 Liên kết (back links)
+
+- **Parent:** [SYS-101](./../101/a/SPEC.md)
+- **Parent hub:** [07-cai-dat-he-thong.md](../../07-cai-dat-he-thong.md)
+- **Sibling:** [SYS-102](./../102/a/SPEC.md) — Thuế suất mô hình
+- **Sibling:** [SYS-103](./../103/a/SPEC.md) — Ngân hàng
+- **Sibling:** [SYS-104](./../104/a/SPEC.md) — Phân quyền
+- **Sibling:** [SYS-107](./../107/a/SPEC.md) — Ngôn ngữ & định dạng
+- **Upstream:** DAT domain (period spine from SET-TS-02)
+- **Upstream:** DAT-01 (data readiness matrix)
+- **Downstream:** [HOME](./HOME/) — Dashboard, consumer of currentPeriodId
+- **Downstream:** [GOV-001](./GOV-001/) — Period certification

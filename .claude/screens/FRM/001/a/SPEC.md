@@ -174,13 +174,41 @@ interface DeprecateCommand {
 | UAT-FORM01-02 | Tính thử LNST, DT… | Modal | Kết quả khớp CFO-01 |
 | UAT-FORM01-03 | Lộ trình #30       | Xem   | Graph phụ thuộc     |
 
-## 13. Cần bổ sung? (review)
+## 13. I18N Keys
+
+| Key | Label |
+|---|---|
+| FRM001_1 | Thư viện Công thức |
+| FRM001_2 | Danh mục |
+| FRM001_3 | BCTC & Ross |
+| FRM001_4 | Rủi ro & vốn |
+| FRM001_5 | Lộ trình |
+| FRM001_6 | Tìm kiếm |
+| FRM001_7 | Lọc trạng thái |
+| FRM001_8 | Mã |
+| FRM001_9 | Tên |
+| FRM001_10 | Nhóm |
+| FRM001_11 | Trạng thái |
+| FRM001_12 | Phiên bản |
+| FRM001_13 | Xem |
+| FRM001_14 | Tính |
+| FRM001_15 | Biểu thức |
+| FRM001_16 | Mô tả |
+| FRM001_17 | Biến đầu vào |
+| FRM001_18 | Ví dụ số |
+| FRM001_19 | Nhân bản |
+| FRM001_20 | Đóng băng |
+| FRM001_21 | Không kết quả tìm |
+| FRM001_22 | Hoạt động |
+| FRM001_23 | Đóng băng |
+
+## 14. Cần bổ sung? (review)
 
 | # | Thiếu                        | Mức | Đề xuất    |
 |---|------------------------------|:---:|------------|
 | 1 | Catalog 510 load performance | P1  | Pagination |
 
-## 14. Liên kết
+## 15. Liên kết
 
 - Parent: [06-phan-he-cong-thuc.md](../../06-phan-he-cong-thuc.md)
 - SET-FORM-01: [SET-FORM-01.md](../SET-FORM-01/)

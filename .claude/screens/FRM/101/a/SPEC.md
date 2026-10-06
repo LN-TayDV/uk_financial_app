@@ -170,14 +170,38 @@ interface RefreshResult {
 | UAT-SETFORM01-01 | Map {DoanhThu}→DT | Evaluate #30 | Lấy đúng BCTC |
 | UAT-SETFORM01-02 | Trùng MaBien      | Lưu          | Lỗi unique    |
 
-## 13. Cần bổ sung? (review)
+## 13. I18N Keys
+
+| Key | Label |
+|---|---|
+| FRM101_1 | Quản lý Biến số Hệ thống |
+| FRM101_2 | Mã biến |
+| FRM101_3 | Tên hiển thị |
+| FRM101_4 | Kiểu |
+| FRM101_5 | Nguồn |
+| FRM101_6 | Chỉ tiêu BCTC |
+| FRM101_7 | Mô tả |
+| FRM101_8 | Sửa |
+| FRM101_9 | Thêm biến |
+| FRM101_10 | Lưu |
+| FRM101_11 | Hủy |
+| FRM101_12 | Số |
+| FRM101_13 | Tiền |
+| FRM101_14 | % |
+| FRM101_15 | Ngày |
+| FRM101_16 | BCTC |
+| FRM101_17 | Nhập tay |
+| FRM101_18 | API |
+| FRM101_19 | Xóa biến in-use |
+
+## 14. Cần bổ sung? (review)
 
 | # | Thiếu                  | Mức | Đề xuất               |
 |---|------------------------|:---:|-----------------------|
 | 1 | **Grid CRUD layout**   | P0  | §4 invented           |
 | 2 | Catalog biến seed 510+ | P1  | Migration script (BE) |
 
-## 14. Liên kết
+## 15. Liên kết
 
 - Parent: [06-phan-he-cong-thuc.md](../../06-phan-he-cong-thuc.md)
 - DATA-02: [MAIN-DATA-02.md](../MAIN-DATA-02/)

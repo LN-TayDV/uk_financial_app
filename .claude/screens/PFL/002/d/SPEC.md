@@ -191,6 +191,26 @@ interface TransactionDTO {
 | Error state | ✅ | §8: error message + retry |
 | Filter before result | ✅ | §5.2: filters precede table |
 
+## §13 I18N Keys
+
+| Key | Label |
+|---|---|
+| PFL002D_1 | Transactions |
+| PFL002D_2 | Export |
+| PFL002D_3 | Loại |
+| PFL002D_4 | Ngày |
+| PFL002D_5 | Mã |
+| PFL002D_6 | SL |
+| PFL002D_7 | Giá |
+| PFL002D_8 | Tổng |
+| PFL002D_9 | Trạng thái |
+| PFL002D_10 | Từ ngày |
+| PFL002D_11 | Đến ngày |
+| PFL002D_12 | Tìm kiếm |
+| PFL002D_13 | Chưa có giao dịch nào |
+| PFL002D_14 | Đã xảy ra lỗi khi tải |
+| PFL002D_15 | Thử lại |
+
 ## 12. Liên kết
 
 - Parent: [PFL-002a](../a/SPEC.md)

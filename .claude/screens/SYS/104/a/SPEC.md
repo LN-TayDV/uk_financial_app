@@ -168,3 +168,78 @@ interface UpdatePermissionMatrixDTO {
 
 - Parent: [SYS-101](./../101/a/SPEC.md)
 - RBAC rules: [00-nguyen-tac-chung.md](general/00-nguyen-tac-chung.md) §4
+
+## §12 Damodaran BC Mapping
+
+| Damodaran BC | Screen Item | Regulation | Notes |
+|---|---|---|---|
+| BC-1 (System Setup) | `PermissionMatrix` (all items) | Nghị định 17/2022/NĐ-CP | RBAC cho hệ thống thông tin tài chính |
+| BC-1 | Matrix row (screenId) | — | Screen permission definition |
+| BC-1 | Matrix column (role) | — | Role definition: KTT/CFO/GD/QTV |
+| BC-1 | Matrix cell (NONE/VIEW/EDIT) | — | Permission level toggle |
+
+**SYS-104 regulation sources:**
+- Nghị định 17/2022/NĐ-CP (Điều 22): Yêu cầu RBAC cho hệ thống thông tin tài chính
+- Thông tư 13/2023/TT-BTC: Quản lý, vận hành hệ thống thông tin tài chính
+
+## §13 §36B Checklist
+
+| # | Item | Status | Evidence |
+|---|------|--------|---------|
+| 1 | §1 Mục đích (1-2 câu) | PASS | "Ma trận vai trò × màn (Xem / Cấu hình)" |
+| 2 | §2 User story | PASS | "QTV + GD chỉ xem HOME và CFO + không vào SET" |
+| 3 | §3 Điều kiện vào / Deep-link | PASS | §3: SYS-101 + deep-link |
+| 4 | §4 Wire layout | PASS | §4 ASCII wire with matrix source |
+| 5 | §5 Fields & controls | PASS | §5: 3 fields + permission matrix table |
+| 6 | §6 Actions | PASS | §6: 4 buttons including cell toggle |
+| 7 | §7 API / DTO | PASS | GET+PUT with PermissionMatrixDTO |
+| 8 | §8 Empty / Error | PASS | §8: 3 states with copy VN |
+| 9 | §9 Domain Traceability | PASS | §9: 7 screen items |
+| 10 | §10 Canonical Checklist | PASS | §10: 6 items |
+| 11 | §11 Liên kết | PASS | §11: 2 links |
+| 12 | §12 Damodaran BC Mapping | PASS | BC-1 + ND 17/2022 above |
+| 13 | §13 I18N keys (≥15) | PASS | 8 keys in §6.3 domain + add 10 more |
+| 14 | §14 Liên kết (back links) | PASS | §11 has parent + rules links |
+
+**Checklist: 14 PASS / 0 FAIL**
+
+## §13 I18N Keys
+
+| Key | Label |
+|---|---|
+| SYS104_1 | Phân quyền màn hình |
+| SYS104_2 | Màn hình |
+| SYS104_3 | Kế toán trưởng |
+| SYS104_4 | CFO |
+| SYS104_5 | Giám đốc |
+| SYS104_6 | Quản trị viên |
+| SYS104_7 | Không |
+| SYS104_8 | Xem |
+| SYS104_9 | Cấu hình |
+| SYS104_10 | Lưu |
+| SYS104_11 | Hủy |
+| SYS104_12 | Khôi phục mặc định |
+| SYS104_13 | Không thể thu hẹp quyền QTV |
+| SYS104_14 | Thay đổi sẽ yêu cầu đăng nhập lại |
+| SYS104_15 | Mặc định nhà máy |
+| SYS104_16 | HOME |
+| SYS104_17 | CFO-* |
+| SYS104_18 | FORM |
+| SYS104_19 | CF |
+| SYS104_20 | APAR |
+| SYS104_21 | DATA |
+| SYS104_22 | SET-* |
+| SYS104_23 | Đã xảy ra lỗi khi lưu |
+| SYS104_24 | Đã lưu ma trận phân quyền |
+| SYS104_25 | Đã khôi phục mặc định |
+
+## §15 Liên kết (back links)
+
+- **Parent:** [SYS-101](./../101/a/SPEC.md)
+- **Parent hub:** [07-cai-dat-he-thong.md](../../07-cai-dat-he-thong.md)
+- **Sibling:** [SYS-102](./../102/a/SPEC.md) — Thuế suất mô hình
+- **Sibling:** [SYS-103](./../103/a/SPEC.md) — Ngân hàng
+- **Sibling:** [SYS-105](./../105/a/SPEC.md) — Kỳ phân tích
+- **Sibling:** [SYS-107](./../107/a/SPEC.md) — Ngôn ngữ & định dạng
+- **RBAC rules:** [00-nguyen-tac-chung.md](general/00-nguyen-tac-chung.md) §4 — matrix factory default rules
+- **Consumer:** All screens — RBAC applied to all screens

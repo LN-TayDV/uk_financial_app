@@ -317,7 +317,7 @@ GET    /api/v1/aging-buckets                            → AgingBucketDto[] (re
 
 ## 11. I18N Keys
 
-Xem `i18n/vi.json` + `i18n/en.json`. Tất cả keys theo pattern `APA101_{section}_{item}`.
+Xem `i18n/vi.json` + `i18n/en.json`.
 
 ---
 
@@ -366,3 +366,49 @@ Xem `i18n/vi.json` + `i18n/en.json`. Tất cả keys theo pattern `APA101_{secti
 - Domain research: [credit-limit-management-research.md](../docs/credit-limit-management-research.md)
 - APAR-001: [APA/001/a/apa-001.html](../APA/001/a/apa-001.html) (shared AgingBucketStandard)
 - APAR-002: [APA/002/a/apa-002.html](../APA/002/a/apa-002.html) (shared AgingBucketStandard)
+
+---
+
+## §13 I18N Keys
+
+| Key | Label |
+|---|---|
+| APA101_1 | Hạn mức đối tác |
+| APA101_2 | Chuẩn Aging |
+| APA101_3 | Thêm đối tác |
+| APA101_4 | Import master |
+| APA101_5 | Lưu |
+| APA101_6 | Hủy |
+| APA101_7 | Sửa |
+| APA101_8 | Xóa |
+| APA101_9 | Đối tác |
+| APA101_10 | Loại |
+| APA101_11 | Hạn mức |
+| APA101_12 | Kỳ hạn |
+| APA101_13 | % CK sớm |
+| APA101_14 | % Cảnh báo |
+| APA101_15 | Tên đối tác |
+| APA101_16 | Kỳ hạn (ngày) |
+| APA101_17 | Nhãn |
+| APA101_18 | Số ngày tối thiểu |
+| APA101_19 | Số ngày tối đa |
+| APA101_20 | Khách hàng |
+| APA101_21 | Nhà cung cấp |
+| APA101_22 | Hạn mức phải lớn hơn 0 |
+| APA101_23 | Kỳ hạn phải từ 1 đến 365 ngày |
+| APA101_24 | Tên đối tác đã tồn tại với loại này |
+| APA101_25 | Chưa có đối tác nào. |
+| APA101_26 | Không tìm thấy kết quả. |
+| APA101_27 | Không thể tải dữ liệu. |
+
+---
+
+## §16. Liên kết
+
+- Parent: [03-phan-he-cong-no.md](../../03-phan-he-cong-no.md)
+- Domain: [domain/design.md](./domain/design.md)
+- Entity: [entity/design.md](./entity/design.md)
+- Algorithm: [domain/service/](./domain/service/)
+- APA-001 (AR Aging): [APA/001/a/SPEC.md](../001/a/SPEC.md) — consumes credit limits and payment terms
+- APA-002 (AP Aging): [APA/002/a/SPEC.md](../002/a/SPEC.md) — consumes supplier credit limits
+- APA-003 (Receipt Recording): [APA/003/a/SPEC.md](../003/a/SPEC.md) — consumes customer payment terms

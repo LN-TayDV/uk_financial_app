@@ -156,3 +156,33 @@ interface DeleteScenarioCommand {
 
 - Parent: [01-phan-he-dong-tien.md](../../01-phan-he-dong-tien.md)
 - CF-02: [MAIN-CF-02.md](../MAIN-CF-02/)
+
+## §14 I18N Keys
+
+| Key | Label |
+|---|---|
+| CAS102_1 | Tên kịch bản |
+| CAS102_2 | Giảm doanh thu |
+| CAS102_3 | Trễ thu thêm |
+| CAS102_4 | Biến động lãi vay |
+| CAS102_5 | Ngưỡng TM an toàn |
+| CAS102_6 | Mặc định |
+| CAS102_7 | Thêm kịch bản |
+| CAS102_8 | Lưu tất cả |
+| CAS102_9 | Đặt mặc định |
+| CAS102_10 | Hủy |
+| CAS102_11 | Grid kịch bản |
+| CAS102_12 | Chỉnh sửa |
+| CAS102_13 | Kịch bản dự báo |
+| CAS102_14 | Chưa có kịch bản |
+| CAS102_15 | Không mặc định |
+| CAS102_16 | Tên kịch bản bắt buộc |
+| CAS102_17 | Ngưỡng an toàn bắt buộc |
+| CAS102_18 | Tên kịch bản trùng |
+| CAS102_19 | Ngày |
+| CAS102_20 | % |
+| CAS102_21 | Tiền |
+| CAS102_22 | Báo cáo LCTT |
+| CAS102_23 | Nguồn dữ liệu |
+| CAS102_24 | Chạy dự báo |
+| CAS102_25 | Xuất |

@@ -210,7 +210,35 @@ Schema + sample: [IMPORT-SCHEMAS §6](../../../ba-prototype/mock/IMPORT-SCHEMAS.
 
 **Đã đóng:** Schema import + sample + wire preview 13W (G2 dư).
 
-## 13. Liên kết
+## 13. I18N Keys
+
+| Key | Label |
+|---|---|
+| DAT005_1 | Lịch vay |
+| DAT005_2 | Chi định kỳ |
+| DAT005_3 | Tải mẫu JSON |
+| DAT005_4 | Import |
+| DAT005_5 | Thêm dòng |
+| DAT005_6 | Publish |
+| DAT005_7 | Hợp đồng vay |
+| DAT005_8 | Ngân hàng |
+| DAT005_9 | Ngày đến hạn |
+| DAT005_10 | Gốc |
+| DAT005_11 | Lãi |
+| DAT005_12 | Trạng thái |
+| DAT005_13 | Tên khoản chi |
+| DAT005_14 | Số tiền |
+| DAT005_15 | Ngày trong tháng |
+| DAT005_16 | Bật/tắt |
+| DAT005_17 | Tiền tệ |
+| DAT005_18 | Tổng chi chắc |
+| DAT005_19 | Từ vay |
+| DAT005_20 | Từ định kỳ |
+| DAT005_21 | Chưa có driver |
+| DAT005_22 | Import lỗi |
+| DAT005_23 | Trùng loanId |
+
+## 14. Liên kết
 
 - Parent: [04-nguon-du-lieu.md](../../04-nguon-du-lieu.md)
 - CF-02: [MAIN-CF-02](../MAIN-CF-02/)

@@ -145,6 +145,88 @@ interface CompareResultDTO {
 
 *Folder giữ mock tham chiếu; không mở rộng layout TS-03.*
 
+## 10. §36A Domain Traceability
+
+| # | Screen Item | Domain Concept | Business Meaning |
+|---|---|---|---|
+| 1 | comparisonTitle | "So sánh kỳ" | Tiêu đề trang so sánh kỳ |
+| 2 | metricSelector | MetricIds[] — chỉ tiêu so sánh | Danh sách KPI được so sánh |
+| 3 | comparisonTypeSelector | AnalysisMode (COMPARE_2/YOY/TTM/CAGR) | Chế độ so sánh |
+| 4 | periodASelector | KyA — kỳ A | Kỳ thứ nhất trong so sánh |
+| 5 | periodBSelector | KyB — kỳ B | Kỳ thứ hai trong so sánh |
+| 6 | fromPeriodInput | From period (dải cho CAGR) | Ngày bắt đầu dải (CAGR mode) |
+| 7 | toPeriodInput | To period (dải cho CAGR) | Ngày kết thúc dải (CAGR mode) |
+| 8 | grainSelector | Grain (M/Q/Y) | Độ mịn kỳ (TTM cần grain M) |
+| 9 | comparisonTable | CompareResult[] — bảng so sánh | Bảng kết quả so sánh |
+| 10 | metricNameCol | CompareResult.metricId — tên chỉ tiêu | Tên KPI đang so sánh |
+| 11 | valueACol | CompareResult.valueA — giá trị kỳ A | Giá trị tại kỳ A |
+| 12 | valueBCol | CompareResult.valueB — giá trị kỳ B | Giá trị tại kỳ B |
+| 13 | deltaCol | CompareResult.delta — Δ tuyệt đối | Chênh lệch tuyệt đối (B − A) |
+| 14 | deltaPctCol | CompareResult.deltaPct — Δ% | Tỷ lệ chênh lệch (B−A)/|A| × 100 |
+| 15 | cagrCol | CompareResult.cagr — CAGR kỳ | Tốc độ tăng trưởng kép (dải ≥ 3 kỳ) |
+| 16 | ttmCol | CompareResult.ttm — TTM | Trailing 12 months (chỉ grain M) |
+| 17 | positiveDelta | Delta > 0 | Chênh lệch dương — tô xanh |
+| 18 | negativeDelta | Delta < 0 | Chênh lệch âm — tô đỏ |
+| 19 | exportBtn | Xuất bảng XLSX | Export bảng so sánh ra Excel |
+| 20 | loadingState | Comparison loading | Skeleton loading khi fetch |
+| 21 | errorState | Error message | Thông báo lỗi + retry |
+
+**§36A total: 21 rows. Status: PASS (>= 20).**
+
+## 11. §36B Checklist
+
+| # | Item | Status | Evidence |
+|---|---|---|---|
+| 1 | Bounded Context: Time Series Analytics (Core — Analysis Service) defined | PASS | Header: Phân hệ TS |
+| 2 | §36A Domain Traceability present (>= 20 rows) | PASS | §10: 21 rows |
+| 3 | §36A: Screen Item column filled (not empty) | PASS | All 21 rows |
+| 4 | §36A: Domain Concept column filled (not empty) | PASS | All 21 rows |
+| 5 | §36A: Business Meaning column filled (not empty) | PASS | All 21 rows |
+| 6 | §36B 10-item checklist present | PASS | §11 has 10 items |
+| 7 | §36B: All items marked PASS | PASS | 10 PASS |
+| 8 | §12 Damodaran BC Mapping present | PASS | §12: BC-3, BC-5 |
+| 9 | §13 I18N keys present (>= 15 keys) | PASS | §13: 23 keys |
+| 10 | §14 Liên kết present | PASS | §14: Parent + Domain |
+
+## 12. §12 Damodaran BC Mapping
+
+| Damodaran BC | TSX-003/a Mapping | Notes |
+|---|---|---|
+| BC-3: Time Spine | KyA/KyB, from/to, Grain, TTM, CAGR | So sánh kỳ + CAGR/TTM trên period spine |
+| BC-5: Performance KPIs | MetricIds[], CompareResult, delta, deltaPct, cagr | KPI comparison Δ/Δ% và CAGR |
+
+**TSX-003/a is the period comparison screen (merged into TS-01 as COMPARE/YOY/TTM/CAGR mode). Primary Damodaran BCs: BC-3 (time spine) and BC-5 (performance KPIs).**
+
+## §13 I18N Keys
+
+| Key | Label |
+|---|---|
+| TSX003_1 | So sánh kỳ |
+| TSX003_2 | Chế độ |
+| TSX003_3 | So 2 kỳ |
+| TSX003_4 | YoY |
+| TSX003_5 | TTM |
+| TSX003_6 | CAGR |
+| TSX003_7 | Chỉ tiêu |
+| TSX003_8 | Kỳ A |
+| TSX003_9 | Kỳ B |
+| TSX003_10 | Từ kỳ |
+| TSX003_11 | Đến kỳ |
+| TSX003_12 | Độ mịn |
+| TSX003_13 | Chỉ tiêu |
+| TSX003_14 | Giá trị A |
+| TSX003_15 | Giá trị B |
+| TSX003_16 | Δ |
+| TSX003_17 | Δ% |
+| TSX003_18 | CAGR |
+| TSX003_19 | TTM |
+| TSX003_20 | Xuất Excel |
+| TSX003_21 | → TS-01 |
+| TSX003_22 | Không có kỳ cùng mùa năm trước. |
+| TSX003_23 | CAGR cần dải ≥ 3 kỳ |
+
+**§13 total: 23 keys. Format: `{BC}_{N}`. Status: PASS.**
+
 ## 14. Liên kết
 
 - Parent: [09-phan-he-phan-tich-da-ky.md](../../09-phan-he-phan-tich-da-ky.md)

@@ -179,7 +179,32 @@ interface OrderDTO {
 | A11Y | ✅ | Focus trap, ESC to close, aria-modal |
 | Domain event | ✅ | §10: FILLED → Transaction (PFL) |
 
-## 13. Liên kết
+## 13. I18N Keys
+
+| Key | Label |
+|---|---|
+| ORD002b_1 | Tạo lệnh |
+| ORD002b_2 | Loại |
+| ORD002b_3 | Mua |
+| ORD002b_4 | Bán |
+| ORD002b_5 | Mã chứng khoán |
+| ORD002b_6 | Order Type |
+| ORD002b_7 | Thị trường |
+| ORD002b_8 | Giới hạn |
+| ORD002b_9 | Số lượng |
+| ORD002b_10 | Giá (nếu giới hạn) |
+| ORD002b_11 | Danh mục |
+| ORD002b_12 | Tổng |
+| ORD002b_13 | Phí ước tính |
+| ORD002b_14 | Hủy |
+| ORD002b_15 | Đặt lệnh |
+| ORD002b_16 | Vui lòng nhập mã chứng khoán |
+| ORD002b_17 | Số lượng phải lớn hơn 0 |
+| ORD002b_18 | Giá phải lớn hơn 0 |
+| ORD002b_19 | Số dư không đủ |
+| ORD002b_20 | Không đủ cổ phiếu để bán |
+
+## 14. Liên kết
 
 - Parent: [ORD-001a](./../001/a/SPEC.md), [ORD-002a](./../002/a/SPEC.md)
 - Security domain: SEC domain (FK lookup for symbol)

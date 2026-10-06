@@ -223,3 +223,31 @@ interface ExecuteResult {
 
 - Parent: [FRM-001a](./../001/a/SPEC.md)
 - Test run: FRM-101 (Formula Evaluation)
+
+## 13. I18N Keys
+
+| Key | Label |
+|---|---|
+| FRM002_1 | Soạn thảo Công thức |
+| FRM002_2 | Tên |
+| FRM002_3 | Mã |
+| FRM002_4 | Nhóm |
+| FRM002_5 | Trạng thái |
+| FRM002_6 | Biểu thức |
+| FRM002_7 | Kiểm tra cú pháp |
+| FRM002_8 | Biến dùng |
+| FRM002_9 | Mô tả |
+| FRM002_10 | Lưu nháp |
+| FRM002_11 | Lưu & Kích hoạt |
+| FRM002_12 | Chạy thử |
+| FRM002_13 | Hủy |
+| FRM002_14 | Biến không tồn tại |
+| FRM002_15 | Ngoặc không khớp |
+| FRM002_16 | Tên bắt buộc |
+| FRM002_17 | Nhóm bắt buộc |
+| FRM002_18 | Đã đóng băng |
+
+## 14. Cần bổ sung? (review)
+
+- Parent: [FRM-001a](./../001/a/SPEC.md)
+- Test run: FRM-101 (Formula Evaluation)

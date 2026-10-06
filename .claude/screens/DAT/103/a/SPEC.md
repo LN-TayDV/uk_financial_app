@@ -139,7 +139,21 @@ interface StaleThresholdDTO {
 | 1 | Khác biệt stale M vs Q BCTC | P1  | Logic backend |
 | 2 | **Form layout**             | P0  | §4 invented   |
 
-## 13. Liên kết
+## 13. I18N Keys
+
+| Key | Label |
+|---|---|
+| DAT103_1 | Stale BCTC (ngày) |
+| DAT103_2 | Stale NH (ngày) |
+| DAT103_3 | Stale AR/AP (ngày) |
+| DAT103_4 | Lệch BCTC–NH |
+| DAT103_5 | Email cảnh báo |
+| DAT103_6 | Lưu |
+| DAT103_7 | Hủy |
+| DAT103_8 | Gửi email thử |
+| DAT103_9 | Mặc định hệ thống |
+
+## 14. Liên kết
 
 - Parent: [04-nguon-du-lieu.md](../../04-nguon-du-lieu.md)
 - HOME stale: [HOME-00.md](../HOME-00/)

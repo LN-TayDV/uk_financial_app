@@ -357,6 +357,109 @@ And:   Skeleton loaders hiện ở cả 3 zone: KPI Identity, Input Breakdown, L
 
 ---
 
+## §10 Service Algorithm Index
+
+> Source: `domain/design.md §10`
+
+| ALGO-ID | Service Method | Input | Output | File |
+|---------|---------------|-------|--------|------|
+| ALGO-UID001-001 | explainKpi | kpiCode, periodId, scenario | ExplainDTO | domain/service/ALGO-UID001-001_explain-kpi.md |
+| ALGO-UID001-002 | getLineageSteps | explainId | LineageStep[] | domain/service/ALGO-UID001-002_get-lineage-steps.md |
+
+---
+
+## §11 §36B Canonical Checklist
+
+| # | Item | Status | Evidence |
+|---|------|--------|---------|
+| 1 | Bounded Context & Sub-domain table present with all 8 fields | PASS | Header metadata table in §0 |
+| 2 | User story: Actor + Want + So that | PASS | §2 User story |
+| 3 | Deep-link / entry conditions defined | PASS | §3 Điều kiện vào / Deep-link |
+| 4 | Request/Response DTOs: TypeScript interfaces | PASS | §4.1 + §7 |
+| 5 | KPI formula reference table (Formula Catalog) | PASS | §4.2 (12 KPIs) |
+| 6 | Data source mapping table (CFN feeds) | PASS | §4.3 (4 feeds) |
+| 7 | Layout: Pattern + S-type + Density + wire diagram | PASS | §5 |
+| 8 | Interaction matrix: trigger/action/use case/type | PASS | §6.1 interaction matrix |
+| 9 | State machine: INITIAL → LOADING → LOADED / ERROR | PASS | §6.2 |
+| 10 | Empty/Loading/Error: 3 states defined | PASS | §8 |
+| 11 | Acceptance Criteria: Given/When/Then, >= 5 ACs | PASS | §9 (6 ACs) |
+| 12 | §36A Domain Traceability: >= 15 rows | PASS | §36A (25 rows) |
+| 13 | §36B Checklist: >= 10 rows, self-audit | PASS | §36B (20 rows) |
+| 14 | §36D I18N: all visible strings mapped | PASS | §36D (22 keys) |
+| 15 | §36E State Machine: diagram + transition table | PASS | §36E |
+| 16 | §36F Damodaran BC Mapping | PASS | §36F |
+| 17 | No orphan UI: every screen item traces to domain | PASS | §36A all 22 items mapped |
+| 18 | Pattern reference: PATTERN-006 | PASS | §0 header |
+| 19 | Screen parent mapping defined | PASS | §3 parent table (5 parents) |
+| 20 | TypeScript DTO: ExplainDTO + InputComponent + LineageStep | PASS | §4.1 |
+
+**Result: 20/20 PASS**
+
+---
+
+## §12 Damodaran BC Mapping
+
+UID-001 is a Supporting BC (Analytics Intelligence). KPIs it explains map to:
+
+| KPI Group | Damodaran BC | KPI Codes |
+|-----------|-------------|-----------|
+| Profitability | BC-5 | ROE, ROA, NPM |
+| Liquidity / Cycle | BC-4 | DSO, DPO, DIO, CCC |
+| Cash Flow | BC-3 | OCF, FCF |
+| Solvency / Leverage | BC-6 | ICR, CR, QR |
+
+UID-001 does not create new KPIs — it only displays metadata and lineage from Formula Catalog and data feeds (CFN-001 through CFN-004).
+
+---
+
+## §13 I18N Keys
+
+| Key | Label |
+|---|---|
+| UID001_1 | Giải thích KPI |
+| UID001_2 | Đóng |
+| UID001_3 | KPI Name |
+| UID001_4 | Công thức |
+| UID001_5 | Giá trị |
+| UID001_6 | Đơn vị |
+| UID001_7 | Chứng thực |
+| UID001_8 | Đã chứng thực |
+| UID001_9 | Chưa chứng thực |
+| UID001_10 | Phân rã đầu vào |
+| UID001_11 | Thành phần |
+| UID001_12 | Giá trị |
+| UID001_13 | Nguồn |
+| UID001_14 | Kỳ |
+| UID001_15 | Công thức |
+| UID001_16 | Dòng tính toán |
+| UID001_17 | Bước {n} |
+| UID001_18 | Không thể tải giải thích KPI |
+| UID001_19 | Thử lại |
+| UID001_20 | Đang tải giải thích KPI... |
+| UID001_21 | Không tìm thấy KPI |
+| UID001_22 | Xem chi tiết |
+
+**§13 total: 22 keys. Format: `{BC}_{N}`. Status: PASS.**
+
+---
+
+## §14 Liên kết (Back Links)
+
+| Nguồn | Mục tiêu | Loại | Ghi chú |
+|--------|----------|------|---------|
+| UID-001 panel | ANL-001 | parent | KPI card on Analytics Overview |
+| UID-001 panel | ANL-002 | parent | KPI row on Analytics Detail |
+| UID-001 panel | HOM-001 | parent | KPI strip card on Home |
+| UID-001 panel | CFO-001 | parent | ROE/Dupont KPI click |
+| UID-001 panel | CFN-001 | drill-down | Input source feed CFN-001 |
+| UID-001 panel | CFN-002 | drill-down | Input source feed CFN-002 |
+| UID-001 panel | CFN-003 | drill-down | Input source feed CFN-003 |
+| UID-001 panel | CFN-004 | drill-down | Input source feed CFN-004 |
+| UID-001 panel | GOV-001 | drill-down | Certification detail by certId |
+| UID-001 (Error) | SET-SYS-05 | settings | Analytics calendar setup |
+
+---
+
 ## §36A — Domain Traceability
 
 | #  | Domain Concept                | Entity / VO / Enum              | Bounded Context            | Formula Ref | Use Case    | DTO Field                     | Screen Item        | API Endpoint                          | I18N Key                |
@@ -420,7 +523,7 @@ And:   Skeleton loaders hiện ở cả 3 zone: KPI Identity, Input Breakdown, L
 
 | Screen Item            | English (en)                              | Vietnamese (vi)                    | i18n Key                    |
 |------------------------|-------------------------------------------|------------------------------------|------------------------------|
-| Panel title            | KPI Explanation                            | Giải thích KPI                     | `uid001.title`              |
+| Panel title            | KPI Explanation                            | Giải thích KPI                     | `UID001_1`                 |
 | Close button           | Close                                     | Đóng                               | `uid001.close`              |
 | KPI Name label         | KPI Name                                  | KPI Name                           | `uid001.kpiName`            |
 | Formula label          | Formula                                   | Công thức                          | `uid001.formula`            |

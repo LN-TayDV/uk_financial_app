@@ -364,119 +364,7 @@ interface ARAgingResponse {
 
 ## 11. i18n / Domain Vocabulary
 
-### File: `i18n/vi.json`
-
-```json
-{
-  "apar001.title": "Phải thu & Tuổi nợ",
-  "apar001.asOf.label": "Ngày snapshot",
-  "apar001.mode.label": "Chế độ",
-  "apar001.mode.RANGE": "Dải",
-  "apar001.mode.SNAPSHOT": "Một thời điểm",
-  "apar001.kpi.totalAR": "Tổng phải thu",
-  "apar001.kpi.overdueRate": "Tỷ lệ quá hạn",
-  "apar001.kpi.dso": "Kỳ thu tiền BQ",
-  "apar001.kpi.ccc": "Chu kỳ tiền mặt",
-  "apar001.kpi.dso.unit": "ngày",
-  "apar001.kpi.ccc.unit": "ngày",
-  "apar001.chip.all": "Tất cả",
-  "apar001.chip.current": "Trong hạn",
-  "apar001.chip.pd1_30": "1–30 ngày",
-  "apar001.chip.pd31_60": "31–60 ngày",
-  "apar001.chip.pd61_90": "61–90 ngày",
-  "apar001.chip.pd90p": ">90 ngày",
-  "apar001.grid.col.customer": "Khách hàng",
-  "apar001.grid.col.invoice": "Hóa đơn",
-  "apar001.grid.col.issueDate": "Ngày phát hành",
-  "apar001.grid.col.dueDate": "Hạn thanh toán",
-  "apar001.grid.col.outstanding": "Còn nợ",
-  "apar001.grid.col.dpd": "Quá hạn",
-  "apar001.grid.col.bucket": "Bucket",
-  "apar001.grid.col.pctLimit": "% HM",
-  "apar001.grid.col.dpd.settled": "—",
-  "apar001.table.dso.header.period": "Kỳ",
-  "apar001.table.dso.header.dso": "DSO",
-  "apar001.table.dso.header.delta": "Δ",
-  "apar001.table.dso.header.yoy": "YoY",
-  "apar001.table.dso.header.cert": "CERT",
-  "apar001.chart.title.aging": "Cơ cấu tuổi nợ 5 bucket",
-  "apar001.chart.title.dsoTrend": "Xu hướng DSO 24 tháng",
-  "apar001.chart.series.current": "Trong hạn",
-  "apar001.chart.series.pd1_30": "1–30 ngày",
-  "apar001.chart.series.pd31_60": "31–60 ngày",
-  "apar001.chart.series.pd61_90": "61–90 ngày",
-  "apar001.chart.series.pd90p": ">90 ngày",
-  "apar001.chart.series.dso": "DSO thực tế",
-  "apar001.btn.filterOverdue": "Lọc quá hạn",
-  "apar001.btn.exportExcel": "Xuất Excel",
-  "apar001.btn.helpDso": "? DSO",
-  "apar001.btn.openData": "Mở DATA-04",
-  "apar001.btn.toCf02": "→ CF-02 thu",
-  "apar001.state.empty": "Chưa nạp phải thu mở. [Nguồn dữ liệu]",
-  "apar001.state.stale": "Dữ liệu cũ",
-  "apar001.state.bucketMismatch": "Tổng bucket không khớp tổng phải thu — kiểm tra import.",
-  "apar001.alert.overLimit": "Vượt hạn mức",
-  "apar001.deepLink.fromHome": "Từ HOME PT quá hạn",
-  "apar001.deepLink.fromTsHub": "Từ TS Hub DSO"
-}
-```
-
-### File: `i18n/en.json`
-
-```json
-{
-  "apar001.title": "AR Aging Analysis",
-  "apar001.asOf.label": "Snapshot Date",
-  "apar001.mode.label": "Mode",
-  "apar001.mode.RANGE": "Range",
-  "apar001.mode.SNAPSHOT": "Single point",
-  "apar001.kpi.totalAR": "Total AR",
-  "apar001.kpi.overdueRate": "Overdue Rate",
-  "apar001.kpi.dso": "Days Sales Outstanding",
-  "apar001.kpi.ccc": "Cash Conversion Cycle",
-  "apar001.kpi.dso.unit": "days",
-  "apar001.kpi.ccc.unit": "days",
-  "apar001.chip.all": "All",
-  "apar001.chip.current": "Current",
-  "apar001.chip.pd1_30": "1–30 days",
-  "apar001.chip.pd31_60": "31–60 days",
-  "apar001.chip.pd61_90": "61–90 days",
-  "apar001.chip.pd90p": ">90 days",
-  "apar001.grid.col.customer": "Customer",
-  "apar001.grid.col.invoice": "Invoice",
-  "apar001.grid.col.issueDate": "Issue Date",
-  "apar001.grid.col.dueDate": "Due Date",
-  "apar001.grid.col.outstanding": "Outstanding",
-  "apar001.grid.col.dpd": "Days PD",
-  "apar001.grid.col.bucket": "Bucket",
-  "apar001.grid.col.pctLimit": "% Limit",
-  "apar001.grid.col.dpd.settled": "—",
-  "apar001.table.dso.header.period": "Period",
-  "apar001.table.dso.header.dso": "DSO",
-  "apar001.table.dso.header.delta": "Δ",
-  "apar001.table.dso.header.yoy": "YoY",
-  "apar001.table.dso.header.cert": "CERT",
-  "apar001.chart.title.aging": "5-Bucket Aging Breakdown",
-  "apar001.chart.title.dsoTrend": "DSO 24-Month Trend",
-  "apar001.chart.series.current": "Current",
-  "apar001.chart.series.pd1_30": "1–30 days",
-  "apar001.chart.series.pd31_60": "31–60 days",
-  "apar001.chart.series.pd61_90": "61–90 days",
-  "apar001.chart.series.pd90p": ">90 days",
-  "apar001.chart.series.dso": "Actual DSO",
-  "apar001.btn.filterOverdue": "Filter Overdue",
-  "apar001.btn.exportExcel": "Export Excel",
-  "apar001.btn.helpDso": "? DSO",
-  "apar001.btn.openData": "Open DATA-04",
-  "apar001.btn.toCf02": "→ CF-02 Collection",
-  "apar001.state.empty": "No open AR loaded. [Data source]",
-  "apar001.state.stale": "Stale data",
-  "apar001.state.bucketMismatch": "Bucket total does not match AR total — check import.",
-  "apar001.alert.overLimit": "Over credit limit",
-  "apar001.deepLink.fromHome": "From HOME overdue AR",
-  "apar001.deepLink.fromTsHub": "From TS Hub DSO"
-}
-```
+I18N key reference: see §13 above.
 
 ## 12. Visual / Responsive
 
@@ -527,6 +415,54 @@ interface ARAgingResponse {
 - **Function Area:** `.fn-actions` → primary (Xuất Excel) → secondary (Lọc quá hạn) → support links (? DSO, DATA-04, CF-02)
 - **No brand bar** trên page header — dùng ink đậm (`--text-xl`)
 
+## §13 I18N Keys
+
+| Key | Label |
+|---|---|
+| APA001_1 | Phải thu & Tuổi nợ |
+| APA001_2 | Tổng phải thu |
+| APA001_3 | Tỷ lệ quá hạn |
+| APA001_4 | Kỳ thu tiền BQ |
+| APA001_5 | Chu kỳ tiền mặt |
+| APA001_6 | Trong hạn |
+| APA001_7 | 1–30 ngày |
+| APA001_8 | 31–60 ngày |
+| APA001_9 | 61–90 ngày |
+| APA001_10 | >90 ngày |
+| APA001_11 | Tất cả |
+| APA001_12 | Khách hàng |
+| APA001_13 | Hóa đơn |
+| APA001_14 | Ngày phát hành |
+| APA001_15 | Hạn thanh toán |
+| APA001_16 | Còn nợ |
+| APA001_17 | Quá hạn |
+| APA001_18 | Bucket |
+| APA001_19 | % HM |
+| APA001_20 | Kỳ |
+| APA001_21 | DSO |
+| APA001_22 | Δ |
+| APA001_23 | YoY |
+| APA001_24 | CERT |
+| APA001_25 | Xuất Excel |
+| APA001_26 | Lọc quá hạn |
+| APA001_27 | ? DSO |
+| APA001_28 | Mở DATA-04 |
+| APA001_29 | → CF-02 thu |
+| APA001_30 | Trong hạn mức |
+| APA001_31 | Gần đạt hạn mức |
+| APA001_32 | Vượt hạn mức |
+| APA001_33 | Chưa có dữ liệu phải thu |
+| APA001_34 | Không thể tải dữ liệu |
+| APA001_35 | Thử lại |
+| APA001_36 | Ngày snapshot |
+| APA001_37 | Dải |
+| APA001_38 | Số tiền gốc |
+| APA001_39 | Hạn mức |
+| APA001_40 | % SD |
+| APA001_41 | Chứng thực |
+| APA001_42 | Thay đổi |
+| APA001_43 | Cùng kỳ năm ngoái |
+
 ## 13. UAT tối thiểu
 
 | ID            | Given                 | When     | Then                            |
@@ -547,8 +483,24 @@ interface ARAgingResponse {
 
 **Đã đóng:** G3 bucket aging chuẩn (5 bucket days past due).
 
-## 15. Liên kết
+## §15. Liên kết
 
 - Parent: [03-phan-he-cong-no.md](../../03-phan-he-cong-no.md)
 - DATA-04: [MAIN-DATA-04](../MAIN-DATA-04/)
 - SET-APAR-01: [SET-APAR-01](../SET-APAR-01/)
+- Domain: [domain/design.md](./domain/design.md)
+- Entity: [entity/design.md](./entity/design.md)
+- Algorithm: [domain/service/](./domain/service/)
+
+---
+
+## §16. Cross-screen Liên kết
+
+- APA-003 (Receipt Recording): [APA/003/a/SPEC.md](../APA/003/a/SPEC.md) — publishes PaymentReceived events consumed here
+- APA-101 (Partner config): [APA/101/a/SPEC.md](../APA/101/a/SPEC.md) — provides credit limits for over-limit highlighting
+
+---
+
+## 16. I18N Keys
+
+All i18n keys are defined in §13.

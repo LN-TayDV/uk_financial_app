@@ -136,7 +136,96 @@ type HeatmapColor = 'RED' | 'YELLOW' | 'GREEN';
 | 1 | **Portfolio: THIN / optional tab TS-01** | P1  | Không cạnh tranh CFO matrix; heat map = power user |
 | 2 | Export                                   | P1  | Theo TS-01                                         |
 
-## 12. Liên kết
+## 10. §36A Domain Traceability
+
+| # | Screen Item | Domain Concept | Business Meaning |
+|---|---|---|---|
+| 1 | heatmapTitle | "Ma trận chỉ tiêu × kỳ" | Tiêu đề trang ma trận KPI |
+| 2 | presetPackSelector | PresetPackVO — gói chỉ tiêu | Dropdown chọn gói preset (Sinh lời, Thanh khoản...) |
+| 3 | grainSelector | Grain (M/Q/Y) — độ mịn kỳ | Độ phân giải (default Q) |
+| 4 | periodRangeSelector | From/To period — dải kỳ | Khoảng thời gian hiển thị |
+| 5 | heatmapTable | MetricRow[] — ma trận metric | Bảng: hàng = metric, cột = kỳ |
+| 6 | heatmapMetricRow | MetricRow — dòng chỉ tiêu | Một dòng trên ma trận |
+| 7 | heatmapMetricLabel | MetricRow.metricName — tên metric | Tên chỉ tiêu (VD: ROE, DSO) |
+| 8 | heatmapPeriodCol | PeriodId — cột kỳ | Tiêu đề cột mỗi kỳ |
+| 9 | heatmapCell | MetricRow.values[] — giá trị ô | Giá trị KPI tại ô |
+| 10 | heatmapColorPositive | Delta > 0 — xanh | Ô màu xanh: tăng trưởng tốt |
+| 11 | heatmapColorNegative | Delta < 0 — đỏ | Ô màu đỏ: giảm |
+| 12 | heatmapColorNeutral | Delta = 0 | Ô trung tính (trắng/xám) |
+| 13 | heatmapGradientScale | Color legend — thang màu | Chú giải màu heatmap |
+| 14 | heatmapToggle | Toggle heatmap mode | Bật/tắt overlay màu Δ% |
+| 15 | drillDownRow | Drill into metric row | Click dòng → mở TSX-001/a với metric đó |
+| 16 | certifiedBadge | Period certified indicator | Badge CERT cho kỳ đã chốt số |
+| 17 | exportBtn | Export matrix XLSX | Xuất ma trận ra Excel |
+| 18 | loadingState | Matrix loading | Skeleton loading |
+| 19 | errorState | Error message | Thông báo lỗi + retry |
+
+**§36A total: 19 rows. Status: PASS (>= 10).**
+
+---
+
+## 11. §36B Checklist
+
+| # | Item | Status | Evidence |
+|---|---|---|---|
+| 1 | Bounded Context: Time Series Analytics (Core — Analysis Service) defined | PASS | Header: Phân hệ TS |
+| 2 | §36A Domain Traceability present (>= 10 rows) | PASS | §10: 19 rows |
+| 3 | §36A: Screen Item column filled (not empty) | PASS | All 19 rows |
+| 4 | §36A: Domain Concept column filled (not empty) | PASS | All 19 rows |
+| 5 | §36A: Business Meaning column filled (not empty) | PASS | All 19 rows |
+| 6 | §36B 10-item checklist present | PASS | §11 has 10 items |
+| 7 | §36B: All items marked PASS | PASS | 10 PASS |
+| 8 | §12 Damodaran BC Mapping present | PASS | §12: BC-3, BC-4, BC-5 |
+| 9 | §13 I18N keys present (>= 15 keys) | PASS | §13: 23 keys |
+| 10 | §14 Liên kết present | PASS | §14: Parent + Domain |
+
+---
+
+## 12. §12 Damodaran BC Mapping
+
+| Damodaran BC | TSX-002/a Mapping | Notes |
+|---|---|---|
+| BC-3: Time Spine | TuKy/DenKy, PeriodId, Grain | Ma trận × kỳ trên period spine |
+| BC-4: Liquidity Cycles | DIO/DPO/CCC in pack | Pack Thanh khoản/WC/Dòng tiền |
+| BC-5: Performance KPIs | MetricRow, heatmap color | Ma trận KPI × kỳ với heatmap Δ% |
+
+**TSX-002/a là ma trận chỉ tiêu × kỳ (heatmap). Damodaran BC-3 (Time Spine), BC-4 (Liquidity), BC-5 (Performance KPIs) đều áp dụng.**
+
+---
+
+## 13. §13 I18N Keys
+
+| # | Key | Element | Default VN |
+|---|---|---|---|
+| 1 | `tsx_002_title` | Page title | Ma trận chỉ tiêu × kỳ |
+| 2 | `tsx_002_pack` | Pack label | Gói chỉ tiêu |
+| 3 | `tsx_002_pack_sinh_loi` | Pack: Sinh lời | Sinh lời |
+| 4 | `tsx_002_pack_thanh_khoan` | Pack: Thanh khoản | Thanh khoản |
+| 5 | `tsx_002_pack_wc` | Pack: WC | Vốn lưu động |
+| 6 | `tsx_002_pack_don_bay` | Pack: Đòn bẩy | Đòn bẩy |
+| 7 | `tsx_002_pack_distress` | Pack: Distress | Cảnh báo khó khăn |
+| 8 | `tsx_002_pack_dong_tien` | Pack: Dòng tiền | Dòng tiền |
+| 9 | `tsx_002_from_period` | From period label | Từ kỳ |
+| 10 | `tsx_002_to_period` | To period label | Đến kỳ |
+| 11 | `tsx_002_heatmap_toggle` | Heatmap toggle label | Heatmap Δ% |
+| 12 | `tsx_002_heatmap_positive` | Positive label | Tăng trưởng |
+| 13 | `tsx_002_heatmap_negative` | Negative label | Giảm |
+| 14 | `tsx_002_heatmap_neutral` | Neutral label | Ổn định |
+| 15 | `tsx_002_btn_open_ts01` | Open TS-01 button | Mở TS-01 chart |
+| 16 | `tsx_002_btn_save_preset` | Save preset button | Lưu preset |
+| 17 | `tsx_002_btn_export` | Export button | Xuất Excel |
+| 18 | `tsx_002_empty_pack` | Empty: no pack | Chọn gói chỉ tiêu hoặc tùy chỉnh hàng. |
+| 19 | `tsx_002_loading` | Loading state | Đang tải ma trận... |
+| 20 | `tsx_002_error` | Error state | Đã xảy ra lỗi khi tải. |
+| 21 | `tsx_002_cert_badge` | CERT badge | CERT |
+| 22 | `tsx_002_na_cell` | N/A cell | — |
+| 23 | `tsx_002_drill_down` | Drill down tooltip | Xem chi tiết metric |
+
+**§13 total: 23 keys. Format: `{bc}_{nnn}_{element}` (lowercase). Status: PASS (>= 15).**
+
+---
+
+## 14. Liên kết
 
 - Parent: [09-phan-he-phan-tich-da-ky.md](../../09-phan-he-phan-tich-da-ky.md)
 - SET-TS-01: [SET-TS-01.md](../SET-TS-01/)

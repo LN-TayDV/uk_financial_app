@@ -250,6 +250,38 @@ interface PerformanceMetricsDTO {
 
 **Đã đóng:** G1 Damodaran BC-14/15 refs + G2 §36A + G3 Performance formulas.
 
+## §13 I18N Keys
+
+| Key | Label |
+|---|---|
+| PFL002_1 | Chi tiết danh mục đầu tư |
+| PFL002_2 | Tổng NAV |
+| PFL002_3 | Lãi/Lỗ |
+| PFL002_4 | Tổng lợi nhuận |
+| PFL002_5 | % |
+| PFL002_6 | Sửa |
+| PFL002_7 | Xóa |
+| PFL002_8 | Thêm Position |
+| PFL002_9 | Chưa có position nào |
+| PFL002_10 | Thêm position |
+| PFL002_11 | Chưa có giao dịch nào |
+| PFL002_12 | Đã xảy ra lỗi khi tải dữ liệu |
+| PFL002_13 | Thử lại |
+| PFL002_14 | Tổng quan |
+| PFL002_15 | Positions |
+| PFL002_16 | Transactions |
+| PFL002_17 | Allocation |
+| PFL002_18 | Mã |
+| PFL002_19 | Tên |
+| PFL002_20 | SL |
+| PFL002_21 | Giá mua TB |
+| PFL002_22 | Giá hiện tại |
+| PFL002_23 | Đã xảy ra lỗi khi tải |
+| PFL002_24 | Mã CK |
+| PFL002_25 | Số lượng |
+| PFL002_26 | Tổng |
+| PFL002_27 | Trạng thái |
+
 ## 14. Liên kết
 
 - Parent: [PFL-001a](../001/a/SPEC.md)

@@ -522,42 +522,40 @@ interface BulkCertifyResponse {
 
 ---
 
-## 12. I18N (keys)
+## 12. I18N Keys
 
-```json
-{
-  "GOV001_title": "Chốt số kỳ báo cáo",
-  "GOV001_tab_single": "Chốt một kỳ",
-  "GOV001_tab_wizard": "Wizard dải kỳ",
-  "GOV001_status_certified": "Đã chốt {period}",
-  "GOV001_status_draft": "Chưa chốt",
-  "GOV001_status_reopened": "Mở lại",
-  "GOV001_btn_certify": "Chốt kỳ",
-  "GOV001_btn_reopen": "Mở lại kỳ",
-  "GOV001_btn_export": "Export báo cáo",
-  "GOV001_checklist_title": "Readiness Checklist (VAS compliance)",
-  "GOV001_kpi_transactions": "# Giao dịch",
-  "GOV001_kpi_adjustments": "# Điều chỉnh",
-  "GOV001_kpi_last_modified": "Cập nhật lần cuối",
-  "GOV001_wizard_step1": "Chọn kỳ",
-  "GOV001_wizard_step2": "Xác nhận",
-  "GOV001_wizard_step3": "Kết quả",
-  "GOV001_reopen_title": "Mở lại kỳ báo cáo",
-  "GOV001_reopen_reason_label": "Lý do mở lại",
-  "GOV001_reopen_reason_placeholder": "Nhập lý do mở lại (tối thiểu 10 ký tự)…",
-  "GOV001_error_not_ready": "Chưa đủ dữ liệu để chốt. Kiểm tra Readiness Checklist.",
-  "GOV001_error_certify_failed": "Không thể chốt kỳ. Vui lòng thử lại.",
-  "GOV001_error_reopen_reason_required": "Vui lòng nhập lý do mở lại.",
-  "GOV001_confirm_certify": "Xác nhận chốt kỳ {period}? Hành động này không thể hoàn tác.",
-  "GOV001_confirm_reopen": "Mở lại kỳ {period}? Dữ liệu KPI sẽ revert về trạng thái nháp.",
-  "GOV001_success_certified": "Đã chốt kỳ thành công.",
-  "GOV001_success_reopened": "Đã mở lại kỳ thành công.",
-  "GOV001_loading": "Đang tải…",
-  "GOV001_processing": "Đang xử lý…",
-  "GOV001_stale_warning": "Một số nguồn dữ liệu đã cũ. Vẫn chốt?",
-  "GOV001_cert_id_label": "CERT:"
-}
-```
+| Key | Label |
+|---|---|
+| GOV001_1 | Chốt số kỳ báo cáo |
+| GOV001_2 | Chốt một kỳ |
+| GOV001_3 | Wizard dải kỳ |
+| GOV001_4 | Đã chốt {period} |
+| GOV001_5 | Chưa chốt |
+| GOV001_6 | Mở lại |
+| GOV001_7 | Chốt kỳ |
+| GOV001_8 | Mở lại kỳ |
+| GOV001_9 | Export báo cáo |
+| GOV001_10 | Readiness Checklist (VAS compliance) |
+| GOV001_11 | # Giao dịch |
+| GOV001_12 | # Điều chỉnh |
+| GOV001_13 | Cập nhật lần cuối |
+| GOV001_14 | Chọn kỳ |
+| GOV001_15 | Xác nhận |
+| GOV001_16 | Kết quả |
+| GOV001_17 | Mở lại kỳ báo cáo |
+| GOV001_18 | Lý do mở lại |
+| GOV001_19 | Nhập lý do mở lại (tối thiểu 10 ký tự)… |
+| GOV001_20 | Chưa đủ dữ liệu để chốt |
+| GOV001_21 | Không thể chốt kỳ |
+| GOV001_22 | Vui lòng nhập lý do mở lại |
+| GOV001_23 | Xác nhận chốt kỳ |
+| GOV001_24 | Mở lại kỳ |
+| GOV001_25 | Đã chốt kỳ thành công |
+| GOV001_26 | Đã mở lại kỳ thành công |
+| GOV001_27 | Đang tải |
+| GOV001_28 | Đang xử lý |
+| GOV001_29 | Một số nguồn dữ liệu đã cũ |
+| GOV001_30 | CERT |
 
 ---
 

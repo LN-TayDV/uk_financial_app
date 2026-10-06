@@ -162,6 +162,27 @@ interface PositionDTO {
 | Empty state | ✅ | §8: domain-meaningful message |
 | Error state | ✅ | §8: error message + retry |
 
+## §13 I18N Keys
+
+| Key | Label |
+|---|---|
+| PFL002C_1 | Positions |
+| PFL002C_2 | Thêm Position |
+| PFL002C_3 | Mã |
+| PFL002C_4 | Tên |
+| PFL002C_5 | SL |
+| PFL002C_6 | Giá mua TB |
+| PFL002C_7 | Giá hiện tại |
+| PFL002C_8 | Lãi/Lỗ |
+| PFL002C_9 | % |
+| PFL002C_10 | Sửa |
+| PFL002C_11 | Xóa |
+| PFL002C_12 | Chưa có position nào |
+| PFL002C_13 | Thêm position |
+| PFL002C_14 | Đã xảy ra lỗi khi tải |
+| PFL002C_15 | Thử lại |
+| PFL002C_16 | Sắp xếp |
+
 ## 12. Liên kết
 
 - Parent: [PFL-002a](../a/SPEC.md)

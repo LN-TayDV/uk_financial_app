@@ -208,7 +208,7 @@ TAB CONTENT (L3 — PRIMARY)
 | **Empty**   | "Khong tim thay chung khoan" — if security not found.                          |
 | **Error**   | StatusMessage alert + retry button. Does not cover full-width toolbar.           |
 
-## 10. State Machine
+## 10. State Machine (Per-Tab Lazy Loading)
 
 ```
 INITIAL
@@ -227,34 +227,106 @@ INITIAL
 
 Per-tab lazy loading: each tab fetches independently from its own API.
 
-## 11. §36A Domain Traceability
+## 11. §36B Damodaran BC Mapping
 
-| Screen Item           | Domain Concept                       | DTO Field                        | BC Ref  |
-|----------------------|--------------------------------------|----------------------------------|---------|
-| Back button          | Navigation back                      | —                                | —       |
-| Header: Symbol       | Security.symbol (lookup key)        | `SecurityDetailDTO.symbol`        | —       |
-| Header: Name         | Security.name                        | `SecurityDetailDTO.name`          | —       |
-| Exchange badge       | Security.exchange                    | `SecurityDetailDTO.exchange`      | —       |
-| Sector badge         | Security.sector                      | `SecurityDetailDTO.sector`        | —       |
-| Watchlist toggle     | UC-SEC-002-02 AddToWatchlist        | POST/DELETE /api/watchlist       | —       |
-| KPI: Gia            | Market data — current price          | `SecurityDetailDTO.currentPrice`   | BC-6    |
-| KPI: Thay doi        | Market data — day change %          | `SecurityDetailDTO.dayChangePercent` | BC-6  |
-| KPI: KLGD           | Market data — volume                | `SecurityDetailDTO.volume`         | BC-6    |
-| KPI: Von hoa        | Market data — market cap            | `SecurityDetailDTO.marketCap`      | BC-6    |
-| Tab nav              | Tab navigation                       | Tab ID enum                      | —       |
-| Overview: Open       | Market data — open price            | `SecurityDetailDTO.open`           | BC-6    |
-| Overview: High       | Market data — high price            | `SecurityDetailDTO.high`           | BC-6    |
-| Overview: Low        | Market data — low price             | `SecurityDetailDTO.low`            | BC-6    |
-| Overview: Volume     | Market data — volume                | `SecurityDetailDTO.volume`         | BC-6    |
-| Overview: Market Cap | Market data — market cap            | `SecurityDetailDTO.marketCap`      | BC-6    |
-| Overview: P/E        | Valuation — P/E ratio               | `SecurityDetailDTO.pe`             | BC-6    |
-| Overview: About      | Security — company description       | `SecurityDetailDTO.name`          | —       |
-| Loading state        | State: LOADING                       | Skeleton loaders                  | —       |
-| Error state          | State: ERROR                         | Error message + retry             | —       |
+> SEC Domain: Market Data — BC-6 (Valuation / Multiples)
+> SEC-002/a (Security Detail) maps to Damodaran BC-6 as the primary valuation screen.
 
-**§36A total: 19 items**
+| BC-6 Concept | SEC-002/a Screen Item | Business Meaning |
+|---|---|---|
+| Current price | currentPrice KPI | Live market price — core BC-6 input |
+| Day change % | dayChangePercent | % change from previous close — BC-6 |
+| Market cap | marketCapKpi | MarketCap = shares × price — BC-6 core |
+| P/E ratio | peKpi | Price/Earnings — BC-6 multiple |
+| P/B ratio | pbKpi | Price/Book — BC-6 multiple |
+| EPS | epsKpi | Earnings per share — BC-6 denominator |
+| Open/High/Low | openPrice, highPrice, lowPrice | OHLC range — BC-6 intraday |
+| Volume | volumeKpi, avgVolumeKpi | Trading volume — BC-6 liquidity |
+| Beta | betaKpi | BC-15 (Risk) — displayed here |
+| 52-week range | week52Range | Historical price range — BC-6 |
 
-## 12. §36B Canonical Checklist
+---
+
+## 12. §36A Domain Traceability (Full — 20+ rows)
+
+> Trace each screen item to its Domain Concept and Business Meaning. Minimum 20 rows.
+
+| Screen Item | Domain Concept | Business Meaning | DTO Field | BC |
+|---|---|---|---|---|
+| backBtn | Navigation — quay lại SEC-001 | Điều hướng về trang tìm kiếm chứng khoán | — | — |
+| symbolBadge | Security.symbol — mã CK | Mã chứng khoán (ticker) làm lookup key | `SecurityDetailDTO.symbol` | BC-6 |
+| nameBadge | Security.name — tên CK | Tên đầy đủ doanh nghiệp phát hành | `SecurityDetailDTO.name` | BC-6 |
+| exchangeBadge | Security.exchange — sàn | Sàn giao dịch niêm yết (HOSE/HNX/UPCOM) | `SecurityDetailDTO.exchange` | BC-6 |
+| sectorBadge | Security.sector — ngành | Ngành nghề kinh doanh | `SecurityDetailDTO.sector` | BC-6 |
+| assetClassBadge | Security.assetClass — loại TS | Phân loại: STOCK/BOND/ETF/FUTURES | `SecurityDetailDTO.assetClass` | BC-6 |
+| watchlistToggle | AddToWatchlist/RemoveFromWatchlist — ★ | Thêm hoặc bỏ khỏi danh sách theo dõi | POST/DELETE /api/watchlist | — |
+| currentPrice | PriceQuoteVO — giá hiện tại | Giá giao dịch gần nhất — KPI chính | `SecurityDetailDTO.currentPrice` | BC-6 |
+| dayChange | PriceQuoteVO — thay đổi ngày | Biến động giá tuyệt đối (VND) | `SecurityDetailDTO.dayChange` | BC-6 |
+| dayChangePercent | PriceQuoteVO — % thay đổi | Biến động % trong ngày — tín hiệu | `SecurityDetailDTO.dayChangePercent` | BC-6 |
+| changePositive | Status — giá tăng | Màu xanh khi dayChange > 0 | `dayChange > 0` | BC-6 |
+| changeNegative | Status — giá giảm | Màu đỏ khi dayChange < 0 | `dayChange < 0` | BC-6 |
+| openPrice | PriceQuoteVO — giá mở cửa | Giá tại thời điểm mở phiên | `SecurityDetailDTO.open` | BC-6 |
+| highPrice | PriceQuoteVO — giá cao nhất | Giá cao nhất trong phiên | `SecurityDetailDTO.high` | BC-6 |
+| lowPrice | PriceQuoteVO — giá thấp nhất | Giá thấp nhất trong phiên | `SecurityDetailDTO.low` | BC-6 |
+| volumeKpi | Volume — khối lượng GD | Tổng khối lượng cổ phiếu giao dịch | `SecurityDetailDTO.volume` | BC-6 |
+| avgVolumeKpi | AvgVolume — KLGD trung bình | Khối lượng trung bình 20 ngày | `SecurityDetailDTO.avgVolume` | BC-6 |
+| marketCapKpi | MarketCap — vốn hoá | Vốn hoá thị trường = shares × price | `SecurityDetailDTO.marketCap` | BC-6 |
+| peKpi | ValuationMetrics.PE — P/E | Tỷ lệ giá/thu nhập trên cổ phiếu | `SecurityDetailDTO.pe` | BC-6 |
+| pbKpi | ValuationMetrics.PB — P/B | Tỷ lệ giá/giá trị sổ sách | `SecurityDetailDTO.pb` | BC-6 |
+| epsKpi | ValuationMetrics.EPS | Thu nhập trên mỗi cổ phiếu | `SecurityDetailDTO.eps` | BC-6 |
+| dividendYieldKpi | DividendYield — tỷ lệ cổ tức | Cổ tức/năm ÷ giá hiện tại × 100 | `SecurityDetailDTO.dividendYield` | — |
+| betaKpi | Beta — hệ số beta | Rủi ro hệ thống vs chỉ số thị trường | `SecurityDetailDTO.beta` | BC-15 |
+| week52Range | Week52High/Low — 52 tuần | Phạm vi giá 52 tuần gần nhất | `week52High`, `week52Low` | BC-6 |
+| bidAskDisplay | Quote.bid/ask — mua/bán | Giá đặt mua cao nhất / giá đặt bán thấp nhất | `bid`, `ask` | BC-6 |
+| tabsOverview | Tab — tổng quan | Tab mặc định hiển thị thống kê chính | — | — |
+| tabsChart | Tab — biểu đồ | Tab chuyển sang SEC-002/b bieu do | — | — |
+| tabsStats | Tab — thống kê | Tab hiển thị valuation metrics đầy đủ | — | — |
+| tabsCorporate | Tab — sự kiện | Tab hiển thị corporate actions (cổ tức, split) | — | — |
+| aboutSection | Security — mô tả công ty | Thông tin mô tả doanh nghiệp | `SecurityDetailDTO.description` | — |
+| loadingSkeleton | State: LOADING | KPI strip skeleton chờ dữ liệu | — | — |
+| errorState | State: ERROR | Thông báo lỗi kết nối API | — | — |
+| retryBtn | RetryCommand — thử lại | Cho phép thử lại sau khi lỗi | — | — |
+
+**§36A total: 32 items. Status: PASS (>= 20)**
+
+---
+
+## 13. §36B I18N Keys
+
+| Key | Label |
+|---|---|
+| SEC002_1 | Chi tiết chứng khoán |
+| SEC002_2 | Quay lại |
+| SEC002_3 | Thêm vào watchlist |
+| SEC002_4 | Xóa khỏi watchlist |
+| SEC002_5 | Giá |
+| SEC002_6 | Thay đổi |
+| SEC002_7 | KLGD |
+| SEC002_8 | Vốn hoá |
+| SEC002_9 | Mở cửa |
+| SEC002_10 | Cao nhất |
+| SEC002_11 | Thấp nhất |
+| SEC002_12 | P/E |
+| SEC002_13 | P/B |
+| SEC002_14 | EPS |
+| SEC002_15 | Cổ tức |
+| SEC002_16 | Beta |
+| SEC002_17 | 52 tuần |
+| SEC002_18 | Mua |
+| SEC002_19 | Bán |
+| SEC002_20 | Tổng quan |
+| SEC002_21 | Biểu đồ |
+| SEC002_22 | Thống kê |
+| SEC002_23 | Sự kiện |
+| SEC002_24 | Đã xảy ra lỗi khi tải dữ liệu |
+| SEC002_25 | Thử lại |
+| SEC002_26 | Không tìm thấy chứng khoán |
+| SEC002_27 | Ngành |
+| SEC002_28 | Loại tài sản |
+
+---
+
+## 14. §36B 10-Item Checklist
 
 | Check                              | Status | Evidence                                       |
 |------------------------------------|--------|------------------------------------------------|
@@ -269,7 +341,7 @@ Per-tab lazy loading: each tab fetches independently from its own API.
 | Empty state                       | ✅     | §9: "Khong tim thay chung khoan"              |
 | Wire uses user-facing labels      | ✅     | §4: KPI labels in Vietnamese                  |
 
-## 13. Acceptance Criteria (Given / When / Then)
+## 15. Acceptance Criteria (Given / When / Then)
 
 ### AC-1: KPI Strip
 
@@ -319,7 +391,7 @@ And:    Retry button is visible
 And:    Clicking Retry → LOADING → refetch
 ```
 
-## 14. Lien ket
+## 16. Lien ket
 
 - Parent: [SEC-001a](../001/a/SPEC.md) — Securities search
 - Chart Tab: [SEC-002b](./b/SPEC.md) — Price chart (lazy-loaded)

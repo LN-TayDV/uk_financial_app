@@ -196,7 +196,33 @@ interface CompareDTO {
 |---|--------------------|:---:|------------------|
 | 1 | Chart Δ% waterfall | P1  | Sau grid ổn định |
 
-## 13. Liên kết
+## 13. I18N Keys
+
+| Key | Label |
+|---|---|
+| DAT002_1 | Kỳ báo cáo |
+| DAT002_2 | Chế độ kế toán |
+| DAT002_3 | Mã chỉ tiêu |
+| DAT002_4 | Nhãn VN |
+| DAT002_5 | Giá trị |
+| DAT002_6 | Đơn vị |
+| DAT002_7 | Pack bắt buộc |
+| DAT002_8 | Cột file import |
+| DAT002_9 | Lỗi |
+| DAT002_10 | Δ% kỳ trước |
+| DAT002_11 | Bộ chỉ tiêu phẳng |
+| DAT002_12 | B01 CDKT |
+| DAT002_13 | B02 KQHĐ |
+| DAT002_14 | B03 LCTT |
+| DAT002_15 | Import JSON/Excel |
+| DAT002_16 | Xem trước |
+| DAT002_17 | So với kỳ trước |
+| DAT002_18 | Publish nháp BCTC |
+| DAT002_19 | Chưa import |
+| DAT002_20 | Lỗi validate |
+| DAT002_21 | CERT đã chốt |
+
+## 14. Liên kết
 
 - Parent: [04-nguon-du-lieu.md](../../04-nguon-du-lieu.md)
 - Schema §2: [../ba-prototype/mock/IMPORT-SCHEMAS.md](../../ba-prototype/mock/IMPORT-SCHEMAS.md)

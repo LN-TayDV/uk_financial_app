@@ -456,34 +456,7 @@ UID-002 is a **leaf component** — it has no child screens and does not navigat
 
 ### 13.2 i18n keys
 
-All labels must use i18n keys. Core keys for UID-002:
-
-```
-uid002.grain              → "Grain"
-uid002.grain.M            → "M"
-uid002.grain.Q            → "Q"
-uid002.grain.Y            → "Y"
-uid002.period             → "Period"
-uid002.presets            → "Presets"
-uid002.preset.YTD         → "YTD"
-uid002.preset.QTD         → "QTD"
-uid002.preset.MTD         → "MTD"
-uid002.preset.1Y          → "1Y"
-uid002.preset.3Y          → "3Y"
-uid002.preset.5Y          → "5Y"
-uid002.preset.Custom      → "Custom"
-uid002.range              → "Range"
-uid002.range.From         → "From"
-uid002.range.To           → "To"
-uid002.compare            → "Compare"
-uid002.scenario           → "Scenario"
-uid002.scenario.Actual    → "Actual"
-uid002.scenario.Budget   → "Budget"
-uid002.scenario.Forecast  → "Forecast"
-uid002.error.outOfRange   → "Kỳ ngoài lịch phân tích"
-uid002.error.invalidRange → "Tỳ kỳ phải ≤ Đến kỳ"
-uid002.calendar.unavailable → "Chưa có lịch phân tích"
-```
+I18N key reference: see §13 above.
 
 ### 13.3 Emitted event
 
@@ -607,3 +580,53 @@ const emit = defineEmits<{
 | C-34| BC-4/5/6 impact noted for grain-driven analytics           | ✅     | §10 BC mapping table           |
 
 **Score: 34/34 criteria met.**
+
+---
+
+## §13 I18N Keys
+
+| Key | Label |
+|---|---|
+| UID002_1 | Độ mịn kỳ |
+| UID002_2 | Tháng |
+| UID002_3 | Quý |
+| UID002_4 | Năm |
+| UID002_5 | Kỳ |
+| UID002_6 | Phạm vi |
+| UID002_7 | YTD |
+| UID002_8 | QTD |
+| UID002_9 | MTD |
+| UID002_10 | 1Y |
+| UID002_11 | 3Y |
+| UID002_12 | 5Y |
+| UID002_13 | Tùy chỉnh |
+| UID002_14 | Dải |
+| UID002_15 | Từ |
+| UID002_16 | Đến |
+| UID002_17 | So sánh |
+| UID002_18 | Kịch bản |
+| UID002_19 | Thực tế |
+| UID002_20 | Ngân sách |
+| UID002_21 | Dự báo |
+| UID002_22 | Kỳ ngoài lịch phân tích |
+| UID002_23 | Từ kỳ phải <= Đến kỳ |
+| UID002_24 | Chưa có lịch phân tích |
+| UID002_25 | Không đủ dữ liệu |
+
+**§13 total: 25 keys. Format: `{BC}_{N}`. Status: PASS.**
+
+---
+
+## §14 Liên kết (Back Links)
+
+| Nguồn | Mục tiêu | Loại | Ghi chú |
+|--------|----------|------|---------|
+| UID-002 (embedded) | ANL-001 | parent | Period bar in Analytics Overview |
+| UID-002 (embedded) | ANL-002 | parent | Period bar in Analytics Detail |
+| UID-002 (embedded) | DAT-001 | parent | Period bar in Data Series |
+| UID-002 (embedded) | DAT-002 | parent | Period bar in Data Detail |
+| UID-002 (embedded) | CFN-001 | parent | Period bar in Financial Balance |
+| UID-002 (embedded) | CFN-002 | parent | Period bar in Cash Flow / P&L |
+| UID-002 (embedded) | PFL-001 | parent | Period bar in Portfolio Overview |
+| UID-002 (error) | SET-SYS-05 | settings | Analytics calendar setup |
+| UID-002 (error) | SET-TS-02 | settings | Time settings spine |

@@ -527,60 +527,56 @@ Any → LOADING:     On Refresh or portfolio change
 
 ---
 
-## 13. Technical notes
+## §13 I18N Keys
 
-### 13.1 Component catalog
+| Key | Label |
+|---|---|
+| ANL001_1 | Portfolio Analytics |
+| ANL001_2 | Alpha |
+| ANL001_3 | Beta |
+| ANL001_4 | Total Return |
+| ANL001_5 | YTD |
+| ANL001_6 | Performance |
+| ANL001_7 | Allocation |
+| ANL001_8 | Risk |
+| ANL001_9 | Rebalance |
+| ANL001_10 | 1W |
+| ANL001_11 | 1M |
+| ANL001_12 | 3M |
+| ANL001_13 | 6M |
+| ANL001_14 | 1Y |
+| ANL001_15 | 3Y |
+| ANL001_16 | All |
+| ANL001_17 | Portfolio |
+| ANL001_18 | Benchmark |
+| ANL001_19 | Symbol |
+| ANL001_20 | % Weight |
+| ANL001_21 | Value |
+| ANL001_22 | Gain/Loss |
+| ANL001_23 | Volatility |
+| ANL001_24 | Sharpe Ratio |
+| ANL001_25 | VaR 95% |
+| ANL001_26 | Max Drawdown |
+| ANL001_27 | Refresh |
+| ANL001_28 | Export |
+| ANL001_29 | Rebalance |
+| ANL001_30 | Loading... |
+| ANL001_31 | No data available |
+| ANL001_32 | Failed to load data |
 
-| Component            | Source                                       |
-|----------------------|----------------------------------------------|
-| KPI Card             | `vue-ui/components/kpi/KPICard.vue`         |
-| Line Chart           | `vue-ui/components/charts/LineChart.vue`    |
-| Pie/Bar Chart        | `vue-ui/components/charts/PieChart.vue`     |
-| Holdings Table       | `vue-ui/components/tables/HoldingsTable.vue` |
-| Tab Navigation       | `vue-ui/components/navigation/TabNav.vue`    |
-| Period Buttons       | `vue-ui/components/buttons/PeriodGroup.vue`  |
-| Risk Metric Card     | `vue-ui/components/kpi/RiskMetricCard.vue`  |
-| Allocation Breakdown | `vue-ui/components/tables/AllocationTable.vue` |
-| Skeleton Loader      | `vue-ui/components/feedback/SkeletonLoader.vue` |
+---
 
-### 13.2 i18n keys
+## 14. Cần bổ sung? (review)
 
-All labels must use i18n keys. Core keys for ANL-001:
+| # | Thiếu                               | Mức | Đề xuất                              |
+|---|------------------------------------|:---:|---------------------------------------|
+| 1 | Peer benchmark trên chart           | P1  | SET-IND P1 — so sánh với chỉ số thị trường |
+| 2 | Chart export (PNG/CSV)             | P2  | Export biểu đồ riêng                  |
+| 3 | Performance attribution analysis     | P2  | Phân tích đóng góp của từng CK       |
+| 4 | Real-time price feed (WebSocket)   | P2  | Live price update cho holdings         |
+| 5 | Benchmark customization            | P2  | Chọn benchmark khác VN-Index          |
 
-```
-anl001.title                    → "Portfolio Analytics"
-anl001.kpi.alpha                → "Alpha"
-anl001.kpi.beta                 → "Beta"
-anl001.kpi.totalReturn          → "Total Return"
-anl001.kpi.ytd                  → "YTD"
-anl001.tabs.performance          → "Performance"
-anl001.tabs.allocation           → "Allocation"
-anl001.tabs.risk                → "Risk"
-anl001.tabs.rebalance           → "Rebalance"
-anl001.period.1W                → "1W"
-anl001.period.1M                → "1M"
-anl001.period.3M                → "3M"
-anl001.period.6M                → "6M"
-anl001.period.1Y                → "1Y"
-anl001.period.3Y                → "3Y"
-anl001.period.ALL               → "All"
-anl001.chart.portfolio          → "Portfolio"
-anl001.chart.benchmark          → "Benchmark"
-anl001.table.symbol             → "Symbol"
-anl001.table.weight             → "% Weight"
-anl001.table.value              → "Value"
-anl001.table.gainLoss           → "Gain/Loss"
-anl001.risk.volatility          → "Volatility"
-anl001.risk.sharpeRatio         → "Sharpe Ratio"
-anl001.risk.var95               → "VaR 95%"
-anl001.risk.maxDrawdown         → "Max Drawdown"
-anl001.action.refresh           → "Refresh"
-anl001.action.export            → "Export"
-anl001.action.rebalance         → "Rebalance"
-anl001.state.loading            → "Loading..."
-anl001.state.noData             → "No data available"
-anl001.state.error             → "Failed to load data"
-```
+**Đã đóng:** 4 tabs (Performance / Allocation / Risk / Rebalance), period selector (1W/1M/3M/6M/1Y/3Y/All).
 
 ---
 

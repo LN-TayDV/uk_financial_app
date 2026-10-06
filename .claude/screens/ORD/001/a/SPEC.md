@@ -166,7 +166,29 @@ interface OrderDTO {
 | Error state | ✅ | §8: error message + retry |
 | Filter before result | ✅ | §5: filters precede table |
 
-## 11. Liên kết
+## 11. I18N Keys
+
+| Key | Label |
+|---|---|
+| ORD001_1 | Lệnh |
+| ORD001_2 | Mua |
+| ORD001_3 | Bán |
+| ORD001_4 | Lệnh mới |
+| ORD001_5 | Trạng thái |
+| ORD001_6 | Từ ngày |
+| ORD001_7 | Đến ngày |
+| ORD001_8 | Tìm kiếm |
+| ORD001_9 | Ngày |
+| ORD001_10 | Mã CK |
+| ORD001_11 | Loại |
+| ORD001_12 | Số lượng |
+| ORD001_13 | Giá |
+| ORD001_14 | Tổng |
+| ORD001_15 | Chưa có lệnh |
+| ORD001_16 | Tạo lệnh mới |
+| ORD001_17 | Đã xảy ra lỗi |
+
+## 12. Liên kết
 
 - Detail: [ORD-002](./../002/a/SPEC.md)
 - Modal: [ORD-002b](./../002/b/SPEC.md)

@@ -202,7 +202,34 @@ Schema: IMPORT-SCHEMAS §5 · `bank_cash.json`.
 
 **Đã đóng:** Wire layout tab + Import/Publish (G2 một phần).
 
-## 13. Liên kết
+## 13. I18N Keys
+
+| Key | Label |
+|---|---|
+| DAT003_1 | Cập nhật đến |
+| DAT003_2 | Import CSV/JSON |
+| DAT003_3 | Feed NH |
+| DAT003_4 | Tổng khả dụng |
+| DAT003_5 | Lệch BCTC |
+| DAT003_6 | Danh sách TK |
+| DAT003_7 | Giao dịch |
+| DAT003_8 | Lịch sử import |
+| DAT003_9 | Mã tài khoản |
+| DAT003_10 | Ngân hàng |
+| DAT003_11 | Số tài khoản |
+| DAT003_12 | Số dư |
+| DAT003_13 | Nguồn |
+| DAT003_14 | Ngày giao dịch |
+| DAT003_15 | Nội dung |
+| DAT003_16 | Thu |
+| DAT003_17 | Chi |
+| DAT003_18 | Số dư sau GD |
+| DAT003_19 | Xuất lỗi |
+| DAT003_20 | Chưa liên kết TK |
+| DAT003_21 | Stale |
+| DAT003_22 | Import lỗi |
+
+## 14. Liên kết
 
 - Parent: [04-nguon-du-lieu.md](../../04-nguon-du-lieu.md)
 - CF: [01-phan-he-dong-tien.md](../../01-phan-he-dong-tien.md)

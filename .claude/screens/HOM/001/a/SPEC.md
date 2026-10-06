@@ -410,3 +410,24 @@ Then:  KPIs, table, chart, alerts đều cập nhật theo forecast data
 Given: Mọi screen item
 Then:  Mỗi item đều có domain mapping → DTO field → use case → state → interaction
 ```
+
+## 10. I18N Keys
+
+| Key | Label |
+|---|---|
+| HOM001_1 | Trung tâm Ra quyết định Tài chính |
+| HOM001_2 | Tiền mặt |
+| HOM001_3 | Khách chưa trả tiền |
+| HOM001_4 | Công nợ 7 ngày tới |
+| HOM001_5 | Khả năng trả nợ |
+| HOM001_6 | Vòng quay tiền |
+| HOM001_7 | Dòng bảo đảm vay |
+| HOM001_8 | Chạm ngưỡng |
+| HOM001_9 | Xử lý thiếu hụt tiền |
+| HOM001_10 | Không có cảnh báo nào cần hành động |
+| HOM001_11 | Kiểm tra kỳ khác |
+| HOM001_12 | Dữ liệu chưa chứng thực |
+| HOM001_13 | Đã chốt |
+| HOM001_14 | Chưa chốt |
+| HOM001_15 | Đang tải |
+| HOM001_16 | Đã xảy ra lỗi |

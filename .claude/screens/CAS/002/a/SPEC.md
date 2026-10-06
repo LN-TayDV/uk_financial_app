@@ -272,3 +272,43 @@ interface UnlockCommand {
 
 - Parent: [01-phan-he-dong-tien.md](../../01-phan-he-dong-tien.md)
 - GOV scenario: [08-quan-tri-so-lieu-va-giai-thich.md](../../08-quan-tri-so-lieu-va-giai-thich.md) §4
+
+## §14 I18N Keys
+
+| Key | Label |
+|---|---|
+| CAS002_1 | Kỳ dự báo |
+| CAS002_2 | Kịch bản |
+| CAS002_3 | Chạy |
+| CAS002_4 | Lưu |
+| CAS002_5 | Khóa |
+| CAS002_6 | Xuất |
+| CAS002_7 | Cảnh báo |
+| CAS002_8 | Feed APAR |
+| CAS002_9 | HOME |
+| CAS002_10 | Chart closing + ngưỡng |
+| CAS002_11 | Tóm tắt |
+| CAS002_12 | Bảng 13W |
+| CAS002_13 | Actual 12M |
+| CAS002_14 | Số dư đầu kỳ |
+| CAS002_15 | Tổng thu dự kiến |
+| CAS002_16 | Tổng chi dự kiến |
+| CAS002_17 | Số dư cuối dự kiến |
+| CAS002_18 | Ngày chạm ngưỡng |
+| CAS002_19 | Thiếu hụt lớn nhất |
+| CAS002_20 | Ngưỡng an toàn |
+| CAS002_21 | Phiên bản |
+| CAS002_22 | Đẩy alert HOME |
+| CAS002_23 | Đang phát |
+| CAS002_24 | Nháp |
+| CAS002_25 | Chạy dự báo |
+| CAS002_26 | Lưu phiên bản |
+| CAS002_27 | Mở khóa |
+| CAS002_28 | So sánh 2 phiên bản |
+| CAS002_29 | Xuất báo cáo |
+| CAS002_30 | Cài đặt kịch bản |
+| CAS002_31 | Explain |
+| CAS002_32 | Xem trên HOME |
+| CAS002_33 | Chưa có kịch bản |
+| CAS002_34 | Thiếu AR/AP |
+| CAS002_35 | Dưới ngưỡng |

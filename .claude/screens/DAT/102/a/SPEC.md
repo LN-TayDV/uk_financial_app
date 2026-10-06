@@ -169,7 +169,26 @@ interface ValidationResultDTO {
 | 1 | Template map theo TT200/133/99 | P0  | mock samples |
 | 2 | **Wire grid edit inline**      | P0  | §4 invented  |
 
-## 13. Liên kết
+## 13. I18N Keys
+
+| Key | Label |
+|---|---|
+| DAT102_1 | Chế độ kế toán |
+| DAT102_2 | Bảng map BCTC |
+| DAT102_3 | Pack field rules |
+| DAT102_4 | Mã nội bộ |
+| DAT102_5 | Nhãn |
+| DAT102_6 | Cột file |
+| DAT102_7 | Mã dòng TT |
+| DAT102_8 | Bắt buộc pack |
+| DAT102_9 | Import map |
+| DAT102_10 | Lưu |
+| DAT102_11 | Hủy |
+| DAT102_12 | Tính WC từ CA−CL |
+| DAT102_13 | Chưa map |
+| DAT102_14 | Xung đột cột |
+
+## 14. Liên kết
 
 - Parent: [04-nguon-du-lieu.md](../../04-nguon-du-lieu.md)
 - SYS-01: [SET-SYS-01.md](../SET-SYS-01/)

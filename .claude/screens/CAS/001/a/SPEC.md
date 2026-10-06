@@ -204,7 +204,44 @@ interface RefreshResult {
 
 *DATA-03 = import/sao kê; CF-01 = tóm tắt thanh khoản quyết định.*
 
-## 13. Liên kết
+## 13. I18N Keys
+
+| Key | Label |
+|---|---|
+| CAS001_1 | Bảng điều khiển Dòng tiền |
+| CAS001_2 | Tài khoản NH |
+| CAS001_3 | Quỹ tiền mặt |
+| CAS001_4 | Thêm |
+| CAS001_5 | Tổng số dư khả dụng |
+| CAS001_6 | DT thuần LK |
+| CAS001_7 | HS thanh toán nhanh |
+| CAS001_8 | HS tiền mặt |
+| CAS001_9 | Phân bổ theo NH |
+| CAS001_10 | Thu / Chi theo tuần |
+| CAS001_11 | Làm mới |
+| CAS001_12 | Xuất Excel |
+| CAS001_13 | Nguồn dữ liệu |
+| CAS001_14 | Xem dự báo |
+| CAS001_15 | Loại tiền |
+| CAS001_16 | Từ ngày |
+| CAS001_17 | Đến ngày |
+| CAS001_18 | Ngày GD |
+| CAS001_19 | Nội dung |
+| CAS001_20 | Thu |
+| CAS001_21 | Chi |
+| CAS001_22 | Số dư |
+| CAS001_23 | Đối chiếu |
+| CAS001_24 | Thao tác |
+| CAS001_25 | Chưa liên kết tài khoản ngân hàng |
+| CAS001_26 | Cấu hình ngay |
+| CAS001_27 | Không có giao dịch trong khoảng thời gian đã chọn |
+| CAS001_28 | Feed lỗi |
+| CAS001_29 | Làm mới số dư |
+| CAS001_30 | Đang tải |
+
+---
+
+## 14. Liên kết
 
 - Parent: [01-phan-he-dong-tien.md](../../01-phan-he-dong-tien.md)
 - DATA-03: [MAIN-DATA-03.md](../MAIN-DATA-03/)

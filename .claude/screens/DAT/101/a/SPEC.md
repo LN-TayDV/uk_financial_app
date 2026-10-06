@@ -156,7 +156,27 @@ interface LoadRunDTO {
 | 1 | **Layout CRUD đầy đủ**   | P0  | §4 invented |
 | 2 | Email inbox channel spec | P1  | product/14  |
 
-## 13. Liên kết
+## 13. I18N Keys
+
+| Key | Label |
+|---|---|
+| DAT101_1 | Kênh nạp |
+| DAT101_2 | Lịch nhắc nạp |
+| DAT101_3 | Người nhận cảnh báo |
+| DAT101_4 | Hệ thống nguồn |
+| DAT101_5 | Lưu |
+| DAT101_6 | Hủy |
+| DAT101_7 | Kiểm tra kết nối |
+| DAT101_8 | File |
+| DAT101_9 | API |
+| DAT101_10 | Email inbox |
+| DAT101_11 | Hoạt động |
+| DAT101_12 | Tắt |
+| DAT101_13 | Lỗi |
+| DAT101_14 | Chưa cấu hình |
+| DAT101_15 | API lỗi |
+
+## 14. Liên kết
 
 - Parent: [04-nguon-du-lieu.md](../../04-nguon-du-lieu.md)
 - Integrations: [../ba-prototype/product/14-integrations.md](../../ba-prototype/product/14-integrations.md)

@@ -183,3 +183,28 @@ interface DeleteBankAccountCommand {
 - Parent: [01-phan-he-dong-tien.md](../../01-phan-he-dong-tien.md)
 - SYS-03: [SET-SYS-03.md](../SET-SYS-03/)
 - DATA-03: [MAIN-DATA-03.md](../MAIN-DATA-03/)
+
+## §14 I18N Keys
+
+| Key | Label |
+|---|---|
+| CAS101_1 | Ngân hàng |
+| CAS101_2 | Số tài khoản |
+| CAS101_3 | Tên chủ TK |
+| CAS101_4 | Mã kết nối API |
+| CAS101_5 | TK KT ánh xạ |
+| CAS101_6 | Trạng thái |
+| CAS101_7 | Đồng bộ cuối |
+| CAS101_8 | Hoạt động |
+| CAS101_9 | Lỗi |
+| CAS101_10 | Chưa kết nối |
+| CAS101_11 | Kiểm tra kết nối |
+| CAS101_12 | Lưu |
+| CAS101_13 | Xóa liên kết |
+| CAS101_14 | Hủy |
+| CAS101_15 | Sửa |
+| CAS101_16 | Thêm tài khoản |
+| CAS101_17 | Danh sách tài khoản liên kết |
+| CAS101_18 | Kết nối thất bại |
+| CAS101_19 | Chưa liên kết tài khoản ngân hàng |
+| CAS101_20 | Bắt buộc |

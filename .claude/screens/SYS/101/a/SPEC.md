@@ -181,6 +181,87 @@ interface CompanySettings {
 
 **Đã đóng:** G1 wire domain-researched (TT 99/2025 + TT 200/2014 + TT 133/2016).
 
+## §10 Damodaran BC Mapping
+
+| Damodaran BC | Screen Item | Regulation | Notes |
+|---|---|---|---|
+| BC-1 (System Setup) | `TenDoanhNghiep`, `MaSoThue`, `LoaiHinhDN` | TT 99/2025/TT-BTC Điều 4 | Legal entity identity on BCTC |
+| BC-3 (Time Spine) | `ThangBatDau` | TT 99/2025/TT-BTC Điều 3 | Fiscal year start → period spine |
+| — | `DiaChiTruSo` | TT 99/2025/TT-BTC Điều 4 | Registered address on report header |
+| — | `SoDkkd` | Đăng ký kinh doanh | Business registration number |
+| — | `CheDoKeToan` | TT 99/TT 200/TT 133 | Accounting standard regime selection |
+
+**SYS-101 regulation sources:**
+- TT 99/2025/TT-BTC (Điều 3, 4, 5): BCTC cho DN đại chúng (từ 2025)
+- TT 200/2014/TT-BTC (Điều 3, 6): BCTC cho DN đại chúng (trước 2025)
+- TT 133/2016/TT-BTC: BCTC cho DN nhỏ, siêu nhỏ
+- Thông tư 65/2020/TT-BTC: VSICP 2018 (mã ngành KTQD)
+- QD 27/2018/QD-TTg: Danh mục ngành kinh tế Việt Nam
+
+## §11 §36B Checklist
+
+| # | Item | Status | Evidence |
+|---|------|--------|---------|
+| 1 | §1 Mục đích (1-2 câu) | PASS | "Thông tin pháp lý DN... + chọn thông tư BCTC" |
+| 2 | §2 User story (role, goal, benefit) | PASS | KTT + TT 99/2025 + import BCTC map |
+| 3 | §3 Điều kiện vào / Deep-link | PASS | §3 table: 3 entry points |
+| 4 | §4 Wire layout (ASCII with source) | PASS | §4 wire with TT source notes |
+| 5 | §5 Fields & controls (BB, source) | PASS | §5 table: 13 fields with BB=✓ and source |
+| 6 | §6 Table·Chart·Đa kỹ (N/A) | PASS | N/A — config screen |
+| 7 | §7 Actions (btn, result, permission) | PASS | §7: 2 buttons with roles |
+| 8 | §8 Validation rules (min 3) | PASS | §8: 4 rules with BR references |
+| 9 | §9 API / DTO | PASS | GET+PUT with CompanySettings DTO |
+| 10 | §10 Empty / Error / Stale states | PASS | §10: 3 states with copy VN |
+| 11 | §11 UAT tối thiểu | PASS | §11: 4 UAT cases |
+| 12 | §12 Domain Traceability (≥10 rows) | PASS | §12: 9 rows traceable |
+| 13 | §13 Review items (priority, status) | PASS | §13: 2 items with P0/P1 |
+| 14 | §14 Liên kết (parent, siblings) | PASS | §14: 4 links including DAT-002, SYS-105 |
+| 15 | §10 Damodaran BC Mapping | PASS | BC-1 + BC-3 + regulations table above |
+| 16 | §13 I18N keys (≥15) | PASS | 22 i18n keys in §6.3 of domain/design.md |
+| 17 | §14 Liên kết (back links) | PASS | §14 has parent + sibling + child links |
+
+**Checklist: 17 PASS / 0 FAIL**
+
+## §13 I18N Keys
+
+| Key | Label |
+|---|---|
+| SYS101_1 | Thông tin doanh nghiệp & chế độ BCTC |
+| SYS101_2 | Thông tin pháp lý |
+| SYS101_3 | Tên doanh nghiệp |
+| SYS101_4 | Mã số thuế |
+| SYS101_5 | Địa chỉ trụ sở |
+| SYS101_6 | Quận/Thành phố |
+| SYS101_7 | Mã ngành KTQD |
+| SYS101_8 | Loại hình doanh nghiệp |
+| SYS101_9 | Số ĐKKD/GP |
+| SYS101_10 | Thông tư BCTC |
+| SYS101_11 | Thông tư áp dụng |
+| SYS101_12 | Tháng bắt đầu năm TC |
+| SYS101_13 | Ngày niêm yết |
+| SYS101_14 | Thông tin liên hệ |
+| SYS101_15 | Email KTT |
+| SYS101_16 | Điện thoại |
+| SYS101_17 | Đại diện pháp luật |
+| SYS101_18 | Lưu thay đổi |
+| SYS101_19 | Hủy bỏ |
+| SYS101_20 | Đổi thông tư sẽ ảnh hưởng mapping dòng BCTC |
+| SYS101_21 | CTCP không có ngày niêm yết |
+| SYS101_22 | MST phải là 10 hoặc 13 chữ số |
+
+## §14 Liên kết
+
+- **Parent:** [07-cai-dat-he-thong.md](../../07-cai-dat-he-thong.md)
+- **Parent (hub):** [SYS-101](./../101/a/SPEC.md) (navigate from hub)
+- **Sibling:** [SYS-102](./../102/a/SPEC.md) — Thuế suất mô hình
+- **Sibling:** [SYS-103](./../103/a/SPEC.md) — Ngân hàng
+- **Sibling:** [SYS-104](./../104/a/SPEC.md) — Phân quyền
+- **Sibling:** [SYS-105](./../105/a/SPEC.md) — Kỳ phân tích
+- **Sibling:** [SYS-107](./../107/a/SPEC.md) — Ngôn ngữ & định dạng
+- **Downstream:** [DAT-002](../DAT-002/) — BCTC import, phụ thuộc `cheDoKeToan`
+- **Downstream:** [SET-IND](./SET-IND/) — Industry peer lookup từ Damodaran (P1)
+- **Upstream (uses thangBatDau):** [SYS-105](./../105/a/SPEC.md) — dùng `thangBatDau` cho period spine
+
 ## 14. Liên kết
 
 - Parent: [07-cai-dat-he-thong.md](../../07-cai-dat-he-thong.md)

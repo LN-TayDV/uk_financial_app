@@ -374,42 +374,45 @@ Drift % = max(|drift|) across all sectors
 
 ---
 
-## 11. I18N (keys)
+## §13 I18N Keys
 
-| Key                           | Vietnamese value                  | English value                    |
-|-------------------------------|----------------------------------|----------------------------------|
-| `ANL002_HDR`                  | Rebalance Portfolio              | Rebalance Portfolio              |
-| `ANL002_PORTFOLIO`            | Danh mục                         | Portfolio                        |
-| `ANL002_DRIFT_CURR`           | Current D/E                      | Current D/E                      |
-| `ANL002_DRIFT_TARGET`         | Target D/E                       | Target D/E                       |
-| `ANL002_DRIFT_PCT`            | Drift %                          | Drift %                          |
-| `ANL002_SECTOR`               | Ngành                           | Sector                           |
-| `ANL002_CURRENT_PCT`          | Hiện tại                        | Current                          |
-| `ANL002_TARGET_PCT`           | Mục tiêu                        | Target                           |
-| `ANL002_DIFF`                 | Chênh lệch                      | Diff                             |
-| `ANL002_STATUS`               | Trạng thái                      | Status                           |
-| `ANL002_STATUS_OVER`           | Vượt target                     | Overweight                       |
-| `ANL002_STATUS_UNDER`         | Dưới target                     | Underweight                      |
-| `ANL002_STATUS_OK`             | Cân bằng                        | Balanced                         |
-| `ANL002_ACTION`               | Hành động                       | Action                           |
-| `ANL002_ACTION_SELL`          | Bán                              | Sell                             |
-| `ANL002_ACTION_BUY`           | Mua                              | Buy                              |
-| `ANL002_ACTION_HOLD`          | Giữ                              | Hold                             |
-| `ANL002_SYMBOL`               | Mã                               | Symbol                           |
-| `ANL002_QTY`                  | Số lượng                         | Qty                              |
-| `ANL002_PRICE`                | Giá                              | Price                            |
-| `ANL002_AMOUNT`               | Giá trị                          | Amount                           |
-| `ANL002_EST_FEE`              | Phí ước tính                     | Est. Fee                         |
-| `ANL002_BTN_CANCEL`           | Huỷ                              | Cancel                           |
-| `ANL002_BTN_UPDATE_TARGET`    | Cập nhật Target                  | Update Target                    |
-| `ANL002_BTN_EXECUTE`          | Thực hiện                        | Execute                          |
-| `ANL002_EMPTY_TITLE`          | Danh mục đã cân bằng             | Portfolio is balanced            |
-| `ANL002_EMPTY_DESC`           | Không có giao dịch nào cần thực hiện. | No trades needed.        |
-| `ANL002_SUCCESS_TITLE`         | Thực hiện thành công              | Rebalance executed successfully  |
-| `ANL002_SUCCESS_DESC`         | Đã thực hiện {n} giao dịch.      | Executed {n} trades.            |
-| `ANL002_ERROR_RETRY`          | Thử lại                          | Retry                            |
-| `ANL002_TRADES_NEEDED`        | Trades cần thực hiện             | Trades needed                    |
-| `ANL002_TOTAL_FEE`            | Tổng phí                         | Total Fee                        |
+| Key | Label |
+|---|---|
+| ANL002_1 | Rebalance Portfolio |
+| ANL002_2 | Danh mục |
+| ANL002_3 | Current D/E |
+| ANL002_4 | Target D/E |
+| ANL002_5 | Drift % |
+| ANL002_6 | Ngành |
+| ANL002_7 | Hiện tại |
+| ANL002_8 | Mục tiêu |
+| ANL002_9 | Chênh lệch |
+| ANL002_10 | Trạng thái |
+| ANL002_11 | Vượt target |
+| ANL002_12 | Dưới target |
+| ANL002_13 | Cân bằng |
+| ANL002_14 | Hành động |
+| ANL002_15 | Bán |
+| ANL002_16 | Mua |
+| ANL002_17 | Giữ |
+| ANL002_18 | Mã |
+| ANL002_19 | Số lượng |
+| ANL002_20 | Giá |
+| ANL002_21 | Giá trị |
+| ANL002_22 | Phí ước tính |
+| ANL002_23 | Huỷ |
+| ANL002_24 | Cập nhật Target |
+| ANL002_25 | Thực hiện |
+| ANL002_26 | Danh mục đã cân bằng |
+| ANL002_27 | Không có giao dịch nào cần thực hiện. |
+| ANL002_28 | Thực hiện thành công |
+| ANL002_29 | Đã thực hiện {n} giao dịch. |
+| ANL002_30 | Thử lại |
+| ANL002_31 | Trades cần thực hiện |
+| ANL002_32 | Tổng phí |
+| ANL002_33 | Symbol |
+| ANL002_34 | Qty |
+| ANL002_35 | Est. Fee |
 
 ---
 
@@ -426,7 +429,7 @@ Drift % = max(|drift|) across all sectors
 
 ---
 
-## 13. Acceptance criteria (Given / When / Then)
+## §13. Acceptance criteria (Given / When / Then)
 
 ### AC-1: Portfolio selection triggers reload
 
@@ -523,7 +526,7 @@ And:    No item exists without this chain
 
 ---
 
-## 14. Review gaps
+## §14. Review gaps
 
 | Gap ID | Description | Owner |
 |--------|-------------|-------|
@@ -533,7 +536,7 @@ And:    No item exists without this chain
 
 ---
 
-## §36A — Domain Traceability
+## §15.1 — Domain Traceability
 
 | # | Screen Item                     | Type          | Domain Meaning                         | DTO Field / Source            | Use Case          | State     | Interaction |
 |---|---------------------------------|---------------|----------------------------------------|-------------------------------|-------------------|-----------|------------|
@@ -576,7 +579,7 @@ And:    No item exists without this chain
 
 ---
 
-## §36A.2 — DDD-Node Trace
+## §15.2 — DDD-Node Trace
 
 | Screen Item         | R-node | Classification            | Notes |
 |---------------------|--------|---------------------------|-------|
@@ -594,7 +597,7 @@ And:    No item exists without this chain
 
 ---
 
-## §36A.3 — Anti-Invention Gate
+## §15.3 — Anti-Invention Gate
 
 | Check                           | Status  | Evidence |
 |---------------------------------|---------|----------|
@@ -609,7 +612,7 @@ And:    No item exists without this chain
 
 ---
 
-## §36B — Canonical Checklist
+## §16 — Canonical Checklist
 
 | Check                                           | Status |
 |-------------------------------------------------|--------|
@@ -630,7 +633,7 @@ And:    No item exists without this chain
 
 ---
 
-## §36D — Damodaran BC Mapping
+## §17 — Damodaran BC Mapping
 
 | ANL-002 Concept        | Damodaran BC | BC Name                | Relevance |
 |------------------------|-------------|------------------------|-----------|
@@ -644,7 +647,7 @@ And:    No item exists without this chain
 
 ---
 
-## §36E — Damodaran Financial Reference
+## §18 — Damodaran Financial Reference
 
 > `SECONDARY AUTHORITY: uk-damodaran` — BC-6 (Relative Value) + BC-2 (Capital Structure) + BC-14 (Dividend Policy).
 
@@ -662,17 +665,19 @@ Each proposed trade follows from: overweight sector → sell to reduce exposure;
 
 ---
 
-## 15. Liên kết
+## §19. Liên kết
 
 - Parent: [ANL-001a](../001/a/SPEC.md)
 - Modal: [SET-ANL](../SET/ANL/a/SPEC.md) (chưa có — gap ANL002-GAP-01)
-- Domain: Bounded Context = Portfolio Analytics (Supporting)
+- Domain: [domain/design.md](./domain/design.md)
+- Entity: [entity/design.md](./entity/design.md)
+- Algorithm: [domain/service/](./domain/service/)
 - Damodaran: BC-2 (Capital Structure) · BC-6 (Relative Value) · BC-14 (Dividend Policy)
 - Formulas: `fn-formula.md` — Drift %, Est. Fee, Trade Action
 
 ---
 
-## 16. Domain Evidence Status
+## §20. Domain Evidence Status
 
 | Concept              | Status             | Evidence |
 |----------------------|--------------------|----------|

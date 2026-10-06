@@ -203,7 +203,34 @@ interface PublishResult {
 |---|---------------------------------------|:---:|-----------------|
 | 1 | Spark chart % sẵn sàng theo thời gian | P1  | Optional widget |
 
-## 13. Liên kết
+## 13. I18N Keys
+
+*(Keys already migrated — see §14)*
+
+## 14. I18N Keys (canonical)
+
+| Key | Label |
+|---|---|
+| DAT001_1 | Kỳ phân tích |
+| DAT001_2 | Dải (tab Lịch sử) |
+| DAT001_3 | Ma trận pack×source |
+| DAT001_4 | % pack Đủ |
+| DAT001_5 | Việc cần làm |
+| DAT001_6 | Nháp / Đã chốt |
+| DAT001_7 | Đủ / Thiếu / Stale / Lỗi / Thiếu kỳ |
+| DAT001_8 | Lịch sử đa kỳ |
+| DAT001_9 | Làm mới ma trận |
+| DAT001_10 | Nạp / mở nguồn |
+| DAT001_11 | Nạp lịch sử |
+| DAT001_12 | Publish nháp tổng |
+| DAT001_13 | Chốt số kỳ |
+| DAT001_14 | Tải bộ mẫu |
+| DAT001_15 | Chưa cấu hình SYS |
+| DAT001_16 | Chưa có dữ liệu kỳ này |
+| DAT001_17 | Stale ô |
+| DAT001_18 | Kỳ hiện tại |
+
+## 15. Liên kết
 
 - Parent: [04-nguon-du-lieu.md](../../04-nguon-du-lieu.md)
 - GOV: [08-quan-tri-so-lieu-va-giai-thich.md](../../08-quan-tri-so-lieu-va-giai-thich.md)

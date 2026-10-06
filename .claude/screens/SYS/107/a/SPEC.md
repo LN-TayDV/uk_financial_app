@@ -140,3 +140,73 @@ interface UpdateLocaleSettingsDTO {
 - Parent: [SYS-101](./../101/a/SPEC.md)
 - Format rules: [00-nguyen-tac-chung.md](general/00-nguyen-tac-chung.md) §2
 - SYS-101: DN name from this locale context
+
+## §12 Damodaran BC Mapping
+
+| Damodaran BC | Screen Item | Regulation | Notes |
+|---|---|---|---|
+| BC-1 (System Setup) | `NgonNgu` (MVP lock: vi-VN) | — | Vietnamese locale only in MVP |
+| BC-1 | `DinhDangNgay` (MVP lock: dd/MM/yyyy) | QCVN 102:2016/BTC | Vietnamese date format standard |
+| BC-1 | `DinhDangTien` (MVP lock: #.### ₫) | Thông tư 07/VBHN-BTC | Vietnamese currency display format |
+| — | `DonViTienMacDinh` (VND/USD) | ISO 4217 | Currency selection for display |
+
+**SYS-107 regulation sources:**
+- QCVN 102:2016/BTC: Quy chuẩn kỹ thuật quốc gia về định dạng ngày
+- Thông tư 07/VBHN-BTC: Sửa đổi, bổ sung định dạng tiền tệ trên BCTC
+- ISO 4217: Mã tiền tệ quốc tế
+
+## §13 §36B Checklist
+
+| # | Item | Status | Evidence |
+|---|------|--------|---------|
+| 1 | §1 Mục đích (1-2 câu) | PASS | "Locale VN cố định: tiếng Việt, ngày `dd/MM/yyyy`, tiền `#.### ₫`" |
+| 2 | §2 User story | PASS | "QTV + xác nhận định dạng tiền và ngày chuẩn VN" |
+| 3 | §3 Điều kiện vào / Deep-link | PASS | §3: SYS-101 + deep-link |
+| 4 | §4 Wire layout | PASS | §4 ASCII wire with MVP lock indicators |
+| 5 | §5 Fields & controls | PASS | §5: 4 fields + 2 enums with DTO |
+| 6 | §6 Actions | PASS | §6: 2 buttons |
+| 7 | §7 API / DTO | PASS | GET+PUT with LocaleSettingsDTO |
+| 8 | §8 Empty / Error | PASS | §8: 2 states |
+| 9 | §9 Domain Traceability | PASS | §9: 7 screen items |
+| 10 | §10 Canonical Checklist | PASS | §10: 6 items |
+| 11 | §11 Liên kết | PASS | §11: 3 links |
+| 12 | §12 Damodaran BC Mapping | PASS | BC-1 + QCVN 102 + ISO 4217 above |
+| 13 | §13 I18N keys (≥15) | PASS | 7 keys in §6.3 domain + add 12 more |
+| 14 | §14 Liên kết (back links) | PASS | §11 has parent + sibling links |
+
+**Checklist: 14 PASS / 0 FAIL**
+
+## §13 I18N Keys
+
+| Key | Label |
+|---|---|
+| SYS107_1 | Ngôn ngữ & định dạng |
+| SYS107_2 | Ngôn ngữ |
+| SYS107_3 | Tiếng Việt |
+| SYS107_4 | Định dạng ngày |
+| SYS107_5 | dd/MM/yyyy |
+| SYS107_6 | Định dạng tiền |
+| SYS107_7 | #.### ₫ |
+| SYS107_8 | Đơn vị tiền mặc định |
+| SYS107_9 | Việt Nam Đồng (₫) |
+| SYS107_10 | US Dollar ($) |
+| SYS107_11 | Lưu |
+| SYS107_12 | Hủy |
+| SYS107_13 | (readonly MVP) |
+| SYS107_14 | Các ngôn ngữ và định dạng khác sẽ hỗ trợ ở giai đoạn sau |
+| SYS107_15 | Đã xảy ra lỗi khi lưu |
+| SYS107_16 | Đã lưu cài đặt ngôn ngữ |
+| SYS107_17 | Đã đồng bộ đến tất cả màn hình |
+| SYS107_18 | VN / dd/MM/yyyy / VND |
+
+## §15 Liên kết (back links)
+
+- **Parent:** [SYS-101](./../101/a/SPEC.md)
+- **Parent hub:** [07-cai-dat-he-thong.md](../../07-cai-dat-he-thong.md)
+- **Sibling:** [SYS-102](./../102/a/SPEC.md) — Thuế suất mô hình
+- **Sibling:** [SYS-103](./../103/a/SPEC.md) — Ngân hàng
+- **Sibling:** [SYS-104](./../104/a/SPEC.md) — Phân quyền
+- **Sibling:** [SYS-105](./../105/a/SPEC.md) — Kỳ phân tích
+- **Format rules:** [00-nguyen-tac-chung.md](general/00-nguyen-tac-chung.md) §2
+- **Consumer:** [SYS-101](./../101/a/SPEC.md) — DN name display format
+- **Consumer:** ALL screens — currency/date display formatting

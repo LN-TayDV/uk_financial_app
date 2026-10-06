@@ -261,6 +261,31 @@ All text rendered via `i18n.getText('ACC001_N')`. Keys defined in:
 
 **Luu y:** ACC-004 (edit category) da loai bo — LOCKED_V2 la read-only scenario.
 
+## §13 I18N Keys
+
+| Key | Label |
+|---|---|
+| ACC001_1 | Phải thu & Tuổi nợ |
+| ACC001_2 | Tổng thu |
+| ACC001_3 | Tổng chi |
+| ACC001_4 | Dòng tiền ròng |
+| ACC001_5 | Ngày thiếu hụt |
+| ACC001_6 | Ngưỡng an toàn |
+| ACC001_7 | Ngày |
+| ACC001_8 | Diễn giải |
+| ACC001_9 | Số tiền |
+| ACC001_10 | Loại |
+| ACC001_11 | Trạng thái |
+| ACC001_12 | Xuất Excel |
+| ACC001_13 | Tải lại |
+| ACC001_14 | Lọc |
+| ACC001_15 | Xem chi tiết |
+| ACC001_16 | Tổng |
+| ACC001_17 | Tính tổng |
+| ACC001_18 | Đang tải dữ liệu... |
+| ACC001_19 | Không có dữ liệu |
+| ACC001_20 | Đã xảy ra lỗi |
+
 ## 13. Domain consistency with HOM-001
 
 | HOM-001 concept                     | ACC-001 mapping                    | LOCKED_V2 data                         |
@@ -353,3 +378,15 @@ interface DrillDownResult {
 | ALGO-003 | trendTab chart | CashTrendVM.points[] |
 | ALGO-004 | exportBtn | ExportPayload (download) |
 | ALGO-005 | drill-down entry | DrillDownResult (auto-scroll to breach) |
+
+---
+
+## 16. Liên kết
+
+- Parent: [HOM-001](../../HOM/001/a/SPEC.md)
+- Domain: [domain/design.md](./domain/design.md)
+- Entity: [entity/design.md](./entity/design.md)
+- Algorithm: [domain/service/](./domain/service/)
+- Modal (nạp tiền): [ACC-002b](../../ACC/002/b/SPEC.md)
+- Modal (rút tiền): [ACC-002c](../../ACC/002/c/SPEC.md)
+- Description codes (danh mục mô tả): [ACC-005](../../ACC/005/a/SPEC.md)

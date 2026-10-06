@@ -182,14 +182,33 @@ interface TestHistoryDTO {
 | UAT-SETFORM02-01 | #4 OCF sample | Chạy thử | PASS + log bước |
 | UAT-SETFORM02-02 | Kỳ vọng sai   | Chạy     | FAIL hiển thị   |
 
-## 13. Cần bổ sung? (review)
+## 13. I18N Keys
+
+| Key | Label |
+|---|---|
+| FRM102_1 | Môi trường Kiểm thử Công thức |
+| FRM102_2 | Công thức |
+| FRM102_3 | Giá trị biến |
+| FRM102_4 | Kết quả thực tế |
+| FRM102_5 | Kỳ vọng |
+| FRM102_6 | PASS/FAIL |
+| FRM102_7 | Nhật ký bước |
+| FRM102_8 | Chạy thử |
+| FRM102_9 | Lưu test case |
+| FRM102_10 | Thiếu biến |
+| FRM102_11 | Đạt |
+| FRM102_12 | Không đạt |
+| FRM102_13 | Cảnh báo |
+| FRM102_14 | Không xác định |
+
+## 14. Cần bổ sung? (review)
 
 | # | Thiếu                                         | Mức | Đề xuất                                  |
 |---|-----------------------------------------------|:---:|------------------------------------------|
 | 1 | **Portfolio: MERGE → FORM-01** panel Tính thử | P1  | Suite CI có thể giữ backend; UI demo gộp |
 | 2 | Suite test CI                                 | P1  | BE pipeline                              |
 
-## 14. Liên kết
+## 15. Liên kết
 
 - Parent: [06-phan-he-cong-thuc.md](../../06-phan-he-cong-thuc.md)
 - FORM-02: [MAIN-FORM-02.md](../MAIN-FORM-02/)

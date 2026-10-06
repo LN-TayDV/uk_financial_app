@@ -365,3 +365,52 @@ Sections: `kpi`, `tab`, `table`, `modal`, `form`, `state`, `action`, `status`, `
 - APA-001 (AR Aging): [APA/001/a/apa-001.html](../APA/001/a/apa-001.html) — consumes `PaymentReceived`
 - APA-002 (AP Aging): [APA/002/a/apa-002.html](../APA/002/a/apa-002.html) — AP counterpart
 - ACC-001 (Cash Flow): [ACC/001/a/acc-001.html](../ACC/001/a/acc-001.html) — receives cash inflow
+
+---
+
+## 14. Cần bổ sung? (review)
+
+| # | Thiếu                              | Mức | Đề xuất                              |
+|---|------------------------------------|:---:|---------------------------------------|
+| 1 | Import phiếu thu từ file          | P1  | Batch import receipts (CSV/API)       |
+| 2 | Ghi nhận thu cho AP (chi)          | P2  | Separate AP payment screen            |
+| 3 | Write-off approval workflow        | P2  | Multi-level approval for write-offs   |
+| 4 | Reconciliation bank statement match | P2  | Bank statement auto-match             |
+
+**Đã đóng:** Cash application (Phiếu thu / Đối soát) cho AR.
+
+---
+
+## §15 I18N Keys
+
+| Key | Label |
+|---|---|
+| APA003_1 | Tổng thu tháng |
+| APA003_2 | Đã đối soát |
+| APA003_3 | Chưa đối soát |
+| APA003_4 | KH có nợ |
+| APA003_5 | Phiếu thu |
+| APA003_6 | Đối soát |
+| APA003_7 | Danh sách KH nợ |
+| APA003_8 | Số phiếu |
+| APA003_9 | Khách hàng |
+| APA003_10 | Ngày |
+| APA003_11 | Số tiền |
+| APA003_12 | CK sớm |
+| APA003_13 | Trạng thái |
+| APA003_14 | Chưa đối soát |
+| APA003_15 | Đã đối soát |
+| APA003_16 | Một phần |
+| APA003_17 | Đã đóng |
+| APA003_18 | Tạo phiếu thu |
+| APA003_19 | Auto Match |
+| APA003_20 | Áp dụng |
+| APA003_21 | Hoàn tác |
+| APA003_22 | Xóa nợ |
+| APA003_23 | Hủy |
+| APA003_24 | Hạch toán GL |
+| APA003_25 | Tìm kiếm KH... |
+| APA003_26 | Số tiền mở |
+| APA003_27 | Số tiền áp dụng |
+| APA003_28 | Số tiền chưa áp dụng |
+| APA003_29 | Phương thức TT |

@@ -150,6 +150,21 @@ interface UpdatePortfolioDTO {
 | Error state | ✅ | §8: API error message + retry |
 | A11Y | ✅ | Modal: focus trap, ESC to close, aria-modal |
 
+## §13 I18N Keys
+
+| Key | Label |
+|---|---|
+| PFL002B_1 | Tạo danh mục mới |
+| PFL002B_2 | Tên danh mục |
+| PFL002B_3 | Mô tả |
+| PFL002B_4 | Tiền tệ |
+| PFL002B_5 | Hủy |
+| PFL002B_6 | Tạo |
+| PFL002B_7 | Sửa danh mục |
+| PFL002B_8 | Tên danh mục là bắt buộc |
+| PFL002B_9 | Đã xảy ra lỗi khi lưu |
+| PFL002B_10 | Thử lại |
+
 ## 12. Liên kết
 
 - Parent: [PFL-001a](../001/a/SPEC.md)

@@ -210,7 +210,28 @@ Schema bulk: IMPORT-SCHEMAS `periods[]`.
 |---|------------------------------------|:---:|---------------------------|
 | 1 | Wizard GOV chốt dải (bulk certify) | P0  | MAIN-GOV-01 tab G5 — Done |
 
-## 13. Liên kết
+## 13. I18N Keys
+
+| Key | Label |
+|---|---|
+| DAT006_1 | Nguồn |
+| DAT006_2 | Grain đích |
+| DAT006_3 | Dải spine |
+| DAT006_4 | Tải mẫu đa kỳ |
+| DAT006_5 | Upload |
+| DAT006_6 | Preview ma trận |
+| DAT006_7 | Publish nháp từng kỳ |
+| DAT006_8 | Publish tất cả OK |
+| DAT006_9 | Tạo lỗ kỳ trống |
+| DAT006_10 | Loại nguồn |
+| DAT006_11 | OK / Thiếu / Trống |
+| DAT006_12 | Trùng CERT |
+| DAT006_13 | Ghi đè nháp |
+| DAT006_14 | File sai schema |
+| DAT006_15 | Toàn bộ kỳ lỗi |
+| DAT006_16 | CERT chặn ghi đè |
+
+## 14. Liên kết
 
 - Parent: [04-nguon-du-lieu.md](../../04-nguon-du-lieu.md)
 - TS: [09-phan-he-phan-tich-da-ky.md](../../09-phan-he-phan-tich-da-ky.md)

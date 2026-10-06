@@ -200,7 +200,30 @@ Schema §3–§4: `ar_open_items.json`, `ap_open_items.json`.
 
 **Đã đóng:** Layout Import/Publish + preview bucket (G2/G3 liên kết).
 
-## 13. Liên kết
+## 13. I18N Keys
+
+| Key | Label |
+|---|---|
+| DAT004_1 | Phải thu |
+| DAT004_2 | Phải trả |
+| DAT004_3 | Ngày snapshot |
+| DAT004_4 | Import |
+| DAT004_5 | Xem trước |
+| DAT004_6 | Publish nháp |
+| DAT004_7 | Xuất lỗi dòng |
+| DAT004_8 | Mã hóa đơn |
+| DAT004_9 | Đối tác (KH/NCC) |
+| DAT004_10 | Ngày phát hành |
+| DAT004_11 | Hạn thanh toán |
+| DAT004_12 | Số tiền gốc |
+| DAT004_13 | Còn nợ |
+| DAT004_14 | Quá hạn (ngày) |
+| DAT004_15 | Tóm tắt |
+| DAT004_16 | Chưa import |
+| DAT004_17 | Dòng lỗi |
+| DAT004_18 | Stale asOf |
+
+## 14. Liên kết
 
 - Parent: [04-nguon-du-lieu.md](../../04-nguon-du-lieu.md)
 - APAR: [03-phan-he-cong-no.md](../../03-phan-he-cong-no.md)

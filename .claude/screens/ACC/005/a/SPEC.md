@@ -461,28 +461,88 @@ interface DescriptionCodeListItemVM {
 
 ## 11. I18N
 
-| Dải key | Số lượng | Vùng |
-|---|---|---|
-| `ACC005_1…5` | 5 | L0 header |
-| `ACC005_10…14` | 5 | L1 function area |
-| `ACC005_20…26` | 7 | View `create` |
-| `ACC005_30…38` | 9 | Table + summary |
-| `ACC005_40…44` | 5 | Criteria strip |
-| `ACC005_50…54` | 5 | Enum: 3 nhóm + 2 trạng thái |
-| `ACC005_60…67` | 8 | Trạng thái loading/empty/error/selection |
-| `ACC005_70…73` | 4 | Modal sửa |
-| `ACC005_80…85` | 6 | Confirm dialog |
-| `ACC005_90…95` | 6 | Phân trang |
-| `ACC005_A1…A9` | 9 | Validation & business error |
-| `ACC005_B1…B4` | 4 | Toast thành công |
-| `ACC005_C1` | 1 | Tooltip giải thích nút bị khoá |
+*(Range notation — expanded in §13)*
 
-**Tổng: 74 key** · 2 locale (`vi`, `en`) · key giống nhau 100%.
+## 13. I18N Keys
 
-- Prefix `ACC005_` khớp **canonical specimen** `HOM001_1` (§2.1) — giữ nguyên, không đổi sang `ACC-005_`.
-- Thứ tự key **theo thứ tự layout** (I18N-008): mỗi key ánh xạ đúng 1 screen item, không có key mồ côi.
-- Mọi giá trị là **ngôn ngữ người dùng**: "Hoạt động kinh doanh" không phải `OPERATING`; "Mã phải gồm đúng 4 chữ số" không phải `INV-DESC-001`.
-- Placeholder `{n}` (số lượt) và `{code}` (mã) được thay bằng `replace()` ở tầng render.
+| Key | Label |
+|---|---|
+| ACC005_1 | Báo cáo lưu tiền |
+| ACC005_2 | Danh mục mã mô tả |
+| ACC005_3 | Để gắn đúng một mã có kiểm soát cho mỗi dòng tiền |
+| ACC005_4 | Thêm mới |
+| ACC005_5 | Sửa |
+| ACC005_6 | Ngưng dùng |
+| ACC005_7 | Kích hoạt lại |
+| ACC005_8 | Xoá bộ lọc |
+| ACC005_9 | Tìm |
+| ACC005_10 | Nhóm tổng hợp |
+| ACC005_11 | Trạng thái |
+| ACC005_12 | Tất cả |
+| ACC005_13 | Đang dùng |
+| ACC005_14 | Ngưng dùng |
+| ACC005_15 | Danh mục mã mô tả dùng cho báo cáo lưu tiền |
+| ACC005_16 | Mã |
+| ACC005_17 | Tên mô tả |
+| ACC005_18 | Nhóm tổng hợp |
+| ACC005_19 | Trạng thái |
+| ACC005_20 | Số lượt đã dùng |
+| ACC005_21 | Trang |
+| ACC005_22 | Số dòng mỗi trang |
+| ACC005_23 | Hoạt động kinh doanh |
+| ACC005_24 | Hoạt động đầu tư |
+| ACC005_25 | Hoạt động tài chính |
+| ACC005_26 | Đang dùng |
+| ACC005_27 | Ngưng dùng |
+| ACC005_28 | Tạo mã mô tả mới |
+| ACC005_29 | Đăng ký |
+| ACC005_30 | Huỷ |
+| ACC005_31 | Mã |
+| ACC005_32 | Tên mô tả |
+| ACC005_33 | Nhóm tổng hợp |
+| ACC005_34 | Chọn nhóm |
+| ACC005_35 | Bắt buộc |
+| ACC005_36 | Sửa mã mô tả |
+| ACC005_37 | Lưu |
+| ACC005_38 | Mã này đã dùng trong lượt ghi nhận nên không thể đổi nhóm |
+| ACC005_39 | Bạn vẫn có thể sửa tên mô tả |
+| ACC005_40 | Xác nhận ngưng dùng |
+| ACC005_41 | Bạn có chắc muốn ngưng dùng mã này |
+| ACC005_42 | Xác nhận kích hoạt lại |
+| ACC005_43 | Bạn có chắc muốn kích hoạt lại mã này |
+| ACC005_44 | Hãy chọn một mã trong bảng trước khi dùng chức năng này |
+| ACC005_45 | Mã đã dùng không thể ngưng |
+| ACC005_46 | Đăng ký thành công |
+| ACC005_47 | Lưu thay đổi thành công |
+| ACC005_48 | Ngưng dùng thành công |
+| ACC005_49 | Kích hoạt lại thành công |
+| ACC005_50 | Mã phải gồm đúng 4 chữ số |
+| ACC005_51 | Mã đã tồn tại |
+| ACC005_52 | Tên mô tả là bắt buộc |
+| ACC005_53 | Nhóm tổng hợp là bắt buộc |
+| ACC005_54 | Tên mô tả không được trùng trong cùng nhóm |
+| ACC005_55 | Mã đang dùng không thể xoá |
+| ACC005_56 | Mã đang dùng không thể ngưng |
+| ACC005_57 | Mã đã ngưng không thể ngưng lại |
+| ACC005_58 | Mã không tồn tại |
+| ACC005_59 | Không tải được danh mục mã mô tả |
+| ACC005_60 | Đang tải |
+| ACC005_61 | Danh mục chưa có mã nào |
+| ACC005_62 | Bấm Thêm mới để đăng ký mã mô tả đầu tiên |
+| ACC005_63 | Không có mã nào khớp bộ lọc hiện tại |
+| ACC005_64 | Không tải được danh mục |
+| ACC005_65 | Thử lại |
+| ACC005_66 | Chưa chọn mã |
+| ACC005_67 | Mã đang dùng, không thể ngưng |
+| ACC005_68 | Đang tải danh mục |
+| ACC005_69 | Tooltip giải thích nút bị khoá |
+| ACC005_70 | Lỗi dịch vụ |
+| ACC005_71 | Thao tác không hợp lệ |
+| ACC005_72 | Thông tin không hợp lệ |
+| ACC005_73 | Lỗi nghiệp vụ |
+| ACC005_74 | Thành công |
+
+---
 
 ## 12. Visual / Responsive
 
@@ -508,7 +568,7 @@ interface DescriptionCodeListItemVM {
 
 > Không giấy cột domain, không chuyển bảng thành card, không thêm touch target — desktop-first.
 
-## 13. UAT tối thiểu
+## 14. UAT tối thiểu
 
 | # | Kịch bản | Kỳ vọng |
 |---|---|---|
@@ -533,7 +593,7 @@ interface DescriptionCodeListItemVM {
 | UAT-19 | Cắt mạng / lỗi tải danh mục | Skeleton → Error state 64 + nút Thử lại |
 | UAT-20 | Bấm Thử lại | Chạy lại ALGO-101, thoát error |
 
-## 14. Review gaps
+## 15. Review gaps
 
 | # | Khoảng trống | Trạng thái | Người quyết |
 |---|---|---|---|
@@ -547,7 +607,7 @@ interface DescriptionCodeListItemVM {
 
 ---
 
-## 15. Traceability
+## 16. Traceability
 
 | Hướng | Nơi |
 |---|---|
@@ -555,3 +615,13 @@ interface DescriptionCodeListItemVM {
 | Screen → Screen Item (44 item) | [domain/design.md §11](./domain/design.md) |
 | Entity / VO / Enum / Invariant | [entity/design.md](./entity/design.md) |
 | Algorithm (6 ALGO) | [domain/service/](./domain/service/) |
+
+---
+
+## 17. Liên kết
+
+- Parent: [ACC-001a](../001/a/SPEC.md) — nơi gọi ACC-005
+- Domain: [domain/design.md](./domain/design.md)
+- Entity: [entity/design.md](./entity/design.md)
+- Algorithm: [domain/service/](./domain/service/)
+- Upstream consumer: `CashFlowStatement.descriptionId` — FK reference từ ACC-001

@@ -180,6 +180,28 @@ interface PortfolioAggregateDTO {
 
 **Đã đóng:** G1 Damodaran refs (BC-14 Portfolio NAV) + G2 §36A traceability.
 
+## §13 I18N Keys
+
+| Key | Label |
+|---|---|
+| PFL001_1 | Danh sách danh mục đầu tư |
+| PFL001_2 | Tổng giá trị |
+| PFL001_3 | Tổng lãi/lỗ |
+| PFL001_4 | Số danh mục |
+| PFL001_5 | Lệnh chờ |
+| PFL001_6 | Tên |
+| PFL001_7 | Giá trị |
+| PFL001_8 | Lãi/Lỗ |
+| PFL001_9 | % |
+| PFL001_10 | Trạng thái |
+| PFL001_11 | Hành động |
+| PFL001_12 | Tạo mới |
+| PFL001_13 | Xem |
+| PFL001_14 | Sửa |
+| PFL001_15 | Làm mới |
+| PFL001_16 | Chưa có danh mục nào |
+| PFL001_17 | Không thể tải danh sách danh mục |
+
 ## 12. Liên kết
 
 - Parent: [HOM-001](../HOM/001/a/SPEC.md)

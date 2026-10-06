@@ -416,9 +416,11 @@ interface APScheduleResponse {
 
 ## 12. Cần bổ sung? (review)
 
-| # | Thiếu                      | Mức | Đề xuất  |
-|---|----------------------------|:---:|----------|
-| 1 | UX confirm *Đưa vào CF-02* | P1  | P1-6 gap |
+| # | Thiếu                          | Mức | Đề xuất                   |
+|---|--------------------------------|:---:|----------------------------|
+| 1 | UX confirm *Đưa vào CF-02*     | P1  | P1-6 gap — cần thêm confirm dialog |
+| 2 | Xuất lịch: format PDF vs Excel  | P2  | Confirm format trước khi export |
+| 3 | CERT status: BA confirm         | P2  | TBD per domain/design.md §4 |
 
 **Đã đóng:** G3 bucket aging AP (đồng bộ AR).
 
@@ -427,3 +429,42 @@ interface APScheduleResponse {
 - Parent: [03-phan-he-cong-no.md](../../03-phan-he-cong-no.md)
 - CF-02: [MAIN-CF-02](../MAIN-CF-02/)
 - APAR-01 buckets: [MAIN-APAR-01](../MAIN-APAR-01/)
+
+---
+
+## §13 I18N Keys
+
+| Key | Label |
+|---|---|
+| APA002_1 | Tổng phải trả |
+| APA002_2 | Kỳ trả nợ bình quân |
+| APA002_3 | Kỳ trả nợ cùng kỳ |
+| APA002_4 | Tiết kiệm CK sớm |
+| APA002_5 | Đến hạn 7 ngày |
+| APA002_6 | Nhà cung cấp |
+| APA002_7 | Hạn thanh toán |
+| APA002_8 | Số tiền |
+| APA002_9 | % Trả sớm |
+| APA002_10 | Tiết kiệm được |
+| APA002_11 | Trong hạn |
+| APA002_12 | 1–30 ngày |
+| APA002_13 | 31–60 ngày |
+| APA002_14 | 61–90 ngày |
+| APA002_15 | Trên 90 ngày |
+| APA002_16 | Xuất lịch thanh toán |
+| APA002_17 | Đưa vào giả định CF-02 |
+| APA002_18 | Giải thích kỳ trả nợ |
+| APA002_19 | Xem dữ liệu nguồn |
+| APA002_20 | Chưa nạp phải trả mở. |
+| APA002_21 | Không có khoản đến hạn tuần này. |
+| APA002_22 | Dữ liệu tươi |
+| APA002_23 | Dữ liệu cũ hơn 1 ngày |
+| APA002_24 | Dữ liệu lỗi thời |
+| APA002_25 | Lỗi tạo snapshot |
+| APA002_26 | Chưa có dữ liệu |
+| APA002_27 | Kỳ |
+| APA002_28 | Kỳ trả nợ |
+| APA002_29 | Thay đổi |
+| APA002_30 | Cùng kỳ năm ngoái |
+| APA002_31 | Chứng thực |
+| APA002_32 | Thử lại |
