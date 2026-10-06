@@ -3,6 +3,10 @@
 
 > **Khi user gọi task này → làm lại từ đầu: REVIEW + AUDIT + re-read Excel + re-verify legal sources.**
 > Không dùng kiến thức đã consolidate trong `step1/` nếu chưa verify lại.
+>
+> **Hai ràng buộc bắt buộc:**
+> 1. **Không sinh file mới trong `step1/`** — chỉ update file đã có, hoặc viết trực tiếp vào consolidated files (`STEP1_MASTER.md`, `STEP1_SOURCES.md`, `STEP1_COMPUTATION.json`).
+> 2. **Mục tiêu duy nhất: trace công thức đến mức chính xác hoàn hảo** — không tạo artifact mới, không viết report, không sinh ma trận. Chỉ verify → fix → verify. Output = các cell/formula được xác minh đúng, không phải file mới.
 
 ---
 
