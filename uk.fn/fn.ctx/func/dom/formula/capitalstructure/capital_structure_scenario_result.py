@@ -29,3 +29,11 @@ class CapitalStructureScenarioResult:
     pvTaxShield: Optional[Decimal]
     pvDistressCost: Optional[Decimal]
     netApvAfterIndirect: Optional[Decimal]
+    # --- G-07 RESOLUTION: IFRS16 Operating Lease → WACC bridge ---
+    leaseDebt: Optional[Decimal] = None
+    totalDebt: Optional[Decimal] = None  # debt + leaseDebt
+    totalCapital: Optional[Decimal] = None  # totalDebt + equity
+    leaseWeight: Optional[Decimal] = None  # leaseDebt / totalCapital
+    debtWeightInclLease: Optional[Decimal] = None  # totalDebt / totalCapital
+    waccInclLease: Optional[Decimal] = None  # WACC recomputed with lease-adjusted debt weight
+    # Note: Ke uses unlevered beta; if re-levering, use #89/#90 with D/E incl. lease debt
