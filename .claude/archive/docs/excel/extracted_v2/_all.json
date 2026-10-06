@@ -1,201 +1,192 @@
 {
-  "methodology": "label-aware formula extraction v2",
-  "description": "For each formula cell: resolve all cell references to their row/column labels. Semantic formula: =IF(B37>0, B37/B38, 0) → =IF([Revenue>0], [Revenue]/[COGS], 0)",
   "files": [
     {
       "file": "abandon",
       "sheets": 1,
       "formulas": 12,
-      "semantic": 6,
+      "semantic": 7,
       "error": null
     },
     {
       "file": "capbudg",
       "sheets": 1,
       "formulas": 214,
-      "semantic": 176,
+      "semantic": 46,
       "error": null
     },
     {
       "file": "capstruo",
       "sheets": 7,
       "formulas": 533,
-      "semantic": 477,
+      "semantic": 151,
       "error": null
     },
     {
       "file": "ddm2st",
       "sheets": 1,
       "formulas": 100,
-      "semantic": 73,
+      "semantic": 85,
       "error": null
     },
     {
       "file": "ddm3st",
       "sheets": 1,
       "formulas": 143,
-      "semantic": 135,
+      "semantic": 94,
       "error": null
     },
     {
       "file": "ddmst",
       "sheets": 1,
       "formulas": 26,
-      "semantic": 16,
+      "semantic": 38,
       "error": null
     },
     {
       "file": "delay",
       "sheets": 1,
       "formulas": 12,
-      "semantic": 6,
+      "semantic": 7,
       "error": null
     },
     {
       "file": "dividends",
       "sheets": 6,
       "formulas": 340,
-      "semantic": 310,
+      "semantic": 216,
       "error": null
     },
     {
       "file": "eqmult",
       "sheets": 18,
       "formulas": 38,
-      "semantic": 24,
+      "semantic": 18,
       "error": null
     },
     {
       "file": "equity",
       "sheets": 3,
       "formulas": 17,
-      "semantic": 13,
+      "semantic": 112,
       "error": null
     },
     {
       "file": "evavaln",
       "sheets": 16,
       "formulas": 383,
-      "semantic": 324,
+      "semantic": 75,
       "error": null
     },
     {
       "file": "expand",
       "sheets": 1,
       "formulas": 12,
-      "semantic": 5,
+      "semantic": 8,
       "error": null
     },
     {
       "file": "fcfe2st",
       "sheets": 1,
       "formulas": 106,
-      "semantic": 95,
+      "semantic": 107,
       "error": null
     },
     {
       "file": "fcfe3st",
       "sheets": 1,
       "formulas": 218,
-      "semantic": 207,
-      "error": null
-    },
-    {
-      "file": "fcfeginzu",
-      "sheets": 12,
-      "formulas": 600,
-      "semantic": 541,
+      "semantic": 130,
       "error": null
     },
     {
       "file": "fcff2st",
       "sheets": 1,
       "formulas": 107,
-      "semantic": 96,
+      "semantic": 120,
       "error": null
     },
     {
       "file": "fcff3st",
       "sheets": 16,
       "formulas": 240,
-      "semantic": 204,
+      "semantic": 64,
       "error": null
     },
     {
       "file": "fcffeva",
       "sheets": 16,
       "formulas": 383,
-      "semantic": 324,
+      "semantic": 75,
       "error": null
     },
     {
       "file": "fcffgen",
       "sheets": 6,
       "formulas": 344,
-      "semantic": 274,
+      "semantic": 138,
       "error": null
     },
     {
       "file": "fcffginzulambda",
       "sheets": 14,
       "formulas": 511,
-      "semantic": 431,
+      "semantic": 486,
       "error": null
     },
     {
       "file": "fcffneg",
       "sheets": 3,
       "formulas": 444,
-      "semantic": 384,
+      "semantic": 151,
       "error": null
     },
     {
       "file": "fcffst",
       "sheets": 2,
       "formulas": 27,
-      "semantic": 18,
+      "semantic": 50,
       "error": null
     },
     {
       "file": "firmmult",
       "sheets": 17,
       "formulas": 35,
-      "semantic": 24,
+      "semantic": 9,
       "error": null
     },
     {
       "file": "flexval",
       "sheets": 2,
       "formulas": 38,
-      "semantic": 32,
+      "semantic": 24,
       "error": null
     },
     {
       "file": "implprem",
       "sheets": 18,
       "formulas": 27,
-      "semantic": 25,
+      "semantic": 18,
       "error": null
     },
     {
       "file": "lboval",
       "sheets": 1,
       "formulas": 535,
-      "semantic": 456,
+      "semantic": 80,
       "error": null
     },
     {
       "file": "levbeta",
       "sheets": 16,
       "formulas": 36,
-      "semantic": 35,
+      "semantic": 30,
       "error": null
     },
     {
       "file": "macrodur",
       "sheets": 7,
       "formulas": 1925,
-      "semantic": 1924,
+      "semantic": 700,
       "error": null
     },
     {
@@ -209,65 +200,62 @@
       "file": "optlt",
       "sheets": 2,
       "formulas": 6,
-      "semantic": 6,
+      "semantic": 103,
       "error": null
     },
     {
       "file": "optst",
       "sheets": 1,
       "formulas": 16,
-      "semantic": 12,
+      "semantic": 10,
       "error": null
     },
     {
       "file": "project",
       "sheets": 1,
       "formulas": 11,
-      "semantic": 6,
+      "semantic": 8,
       "error": null
     },
     {
       "file": "ratings",
       "sheets": 15,
       "formulas": 33,
-      "semantic": 20,
+      "semantic": 84,
       "error": null
     },
     {
       "file": "risk",
       "sheets": 1,
       "formulas": 432,
-      "semantic": 370,
+      "semantic": 61,
       "error": null
     },
     {
       "file": "synergyvaluation",
       "sheets": 3,
       "formulas": 36,
-      "semantic": 31,
+      "semantic": 28,
       "error": null
     },
     {
       "file": "wacccalc",
       "sheets": 8,
       "formulas": 268,
-      "semantic": 252,
+      "semantic": 660,
       "error": null
     },
     {
       "file": "warrant",
       "sheets": 1,
       "formulas": 16,
-      "semantic": 7,
+      "semantic": 25,
       "error": null
     }
   ],
-  "summary": {
-    "total_files": 37,
-    "total_sheets": 223,
-    "total_formulas": 8235,
-    "total_semantic_formulas": 7346,
-    "files_with_semantic_labels": 75,
-    "output_dir": "C:\\Users\\PC\\Documents\\AI_project\\uk_financial_app\\.claude\\archive\\docs\\excel\\extracted_v2"
-  }
+  "sheets": 211,
+  "formulas": 7635,
+  "semantic": 4025,
+  "unique_labels": 2352,
+  "output_dir": "C:\\Users\\PC\\Documents\\AI_project\\uk_financial_app\\.claude\\archive\\docs\\excel\\extracted_v2"
 }

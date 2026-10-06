@@ -6,200 +6,208 @@
       "sheet": "Sheet1",
       "label_map": {
         "row_label_col": 1,
-        "header_row": 1,
         "row_labels": {},
-        "col_labels": {},
-        "row_label_count": 0,
-        "col_label_count": 0
+        "row_label_count": 0
       },
-      "formulas": [],
-      "semantic_formulas": [],
-      "formula_count": 0,
-      "semantic_count": 0
+      "formulas": []
     },
     {
       "sheet": "NewFCFFStableGrowth",
       "label_map": {
-        "row_label_col": 1,
-        "header_row": 1,
-        "row_labels": {},
-        "col_labels": {
-          "2": "FCFF STABLE GROWTH MODEL"
+        "row_label_col": 2,
+        "row_labels": {
+          "1": "FCFF STABLE GROWTH MODEL",
+          "3": "This model is designed to value  a stable firm on the basis of",
+          "4": "free cashflows to firm.",
+          "7": "Assumptions in the model:",
+          "8": "1. The firm is in steady state and will grow at a stable rate forever.",
+          "9": "2. The firm's leverage is known and constant.",
+          "11": "User defined inputs",
+          "12": "The user has to define the following inputs to the model:",
+          "13": "1. Current EBIT and tax rate",
+          "14": "2. Capital Spending and Depreciation",
+          "15": "3. Change in working capital",
+          "16": "4. Debt ratio",
+          "17": "5. Cost of Equity or Inputs to the CAPM (Beta, Riskfree rate, Risk Premium) and Cost of Debt",
+          "18": "6. Expected Growth Rate in free cashflows to firm forever.",
+          "20": "Please enter inputs to the model:",
+          "21": "Current EBIT",
+          "22": "Current tax rate =",
+          "24": "Capital Expenditures",
+          "25": "Depreciation =",
+          "26": "Change in Working Capital =",
+          "27": "Do you want to change the capital expenditure/depreciation ratio?",
+          "28": "If so, enter capital expenditures as a percent of depreciation",
+          "29": "Debt ratio =",
+          "31": "Are you directly entering the cost of equity? (Yes or No)",
+          "32": "If yes, enter cost of equity =",
+          "33": "If no, enter the inputs for the CAPM",
+          "34": "Beta of the stock =",
+          "35": "Riskfree rate =",
+          "36": "Risk Premium=",
+          "38": "Enter the cost of debt =",
+          "40": "Expected Growth Rate =",
+          "45": "Warnings:",
+          "49": "This is the output from the  Model",
+          "50": "Firm Details: from inputs on prior page",
+          "51": "EBIT (1- tax rate) =",
+          "52": "- (Capital Spending - Depreciation)",
+          "53": "- Change in Working Capital",
+          "54": "Free Cashflow to Firm =",
+          "56": "Cost of Equity =",
+          "57": "Cost of Debt =",
+          "58": "Cost of Capital =",
+          "59": "Expected Growth rate =",
+          "64": "Growth rate",
+          "65": "=D59+2%",
+          "66": "=D59+1%",
+          "67": "=D59",
+          "68": "=D59-1%",
+          "69": "=D59-2%",
+          "70": "=D59-3%",
+          "71": "=D59-4%"
         },
-        "row_label_count": 0,
-        "col_label_count": 1
+        "row_label_count": 50
       },
       "formulas": [
         {
           "cell": "C45",
           "formula": "=IF(D40>10%,\"This is high for a stable growth rate\",\"\")",
-          "semantic": "=IF(D40>10%,\"This is high for a stable growth rate\",\"\")"
+          "semantic": "=IF([Expected Growth Rate =]>10%,\"This is high for a stable growth rate\",\"\")"
         },
         {
           "cell": "C46",
           "formula": "=IF(D34>1.5,\"This Beta is high for a stable firm\",\" \")",
-          "semantic": "=IF(D34>1.5,\"This Beta is high for a stable firm\",\" \")"
+          "semantic": "=IF([Beta of the stock =]>1.5,\"This Beta is high for a stable firm\",\" \")"
         },
         {
           "cell": "C47",
           "formula": "=IF(D24>1.5*D25,\"Capital Spending seems high relative to depreciation\",\" \")",
-          "semantic": "=IF(D24>1.5*D25,\"Capital Spending seems high relative to depreciation\",\" \")"
+          "semantic": "=IF([Capital Expenditures]>1.5*[Depreciation =],\"Capital Spending seems high relative to depreciation\",\" \")"
         },
         {
           "cell": "F51",
           "formula": "=D21*(1-D22)",
-          "semantic": "=D21*(1-D22)"
+          "semantic": "=[Current EBIT]*(1-[Current tax rate =])"
         },
         {
           "cell": "F52",
           "formula": "=IF(F27=\"Yes\",(F28-1)*D25,D24-D25)",
-          "semantic": "=IF(F27=\"Yes\",(F28-1)*D25,D24-D25)"
+          "semantic": "=IF([Do you want to change the capital expenditure/depreciation ratio?]=\"Yes\",([If so, enter capital expenditures as a percent of depreciation]-1)*[Depreciation =],[Capital Expenditures]-[Depreciation =])"
         },
         {
           "cell": "F53",
           "formula": "=D26",
-          "semantic": "=D26"
+          "semantic": "=[Change in Working Capital =]"
         },
         {
           "cell": "F54",
           "formula": "=F51-F52-F53",
-          "semantic": "=F51-F52-F53"
+          "semantic": "=[EBIT (1- tax rate) =]-[- (Capital Spending - Depreciation)]-[- Change in Working Capital]"
         },
         {
           "cell": "D56",
           "formula": "=IF(F31=\"Yes\",D32,D35+D34*D36)",
-          "semantic": "=IF(F31=\"Yes\",D32,D35+D34*D36)"
+          "semantic": "=IF([Are you directly entering the cost of equity? (Yes or No)]=\"Yes\",[If yes, enter cost of equity =],[Riskfree rate =]+[Beta of the stock =]*[Risk Premium=])"
         },
         {
           "cell": "D57",
           "formula": "=D38*(1-D22)",
-          "semantic": "=D38*(1-D22)"
+          "semantic": "=[Enter the cost of debt =]*(1-[Current tax rate =])"
         },
         {
           "cell": "D58",
           "formula": "=D56*(1-D29)+D57*D29",
-          "semantic": "=D56*(1-D29)+D57*D29"
+          "semantic": "=[Cost of Equity =]*(1-[Debt ratio =])+[Cost of Debt =]*[Debt ratio =]"
         },
         {
           "cell": "D59",
           "formula": "=D40",
-          "semantic": "=D40"
+          "semantic": "=[Expected Growth Rate =]"
         },
         {
           "cell": "E59",
           "formula": "=IF(D59>0.1,\"This is high for an infinite growth rate. Check it\",\" \")",
-          "semantic": "=IF(D59>0.1,\"This is high for an infinite growth rate. Check it\",\" \")"
+          "semantic": "=IF([Expected Growth rate =]>0.1,\"This is high for an infinite growth rate. Check it\",\" \")"
         },
         {
           "cell": "F61",
           "formula": "=F54*(1+D59)/(D58-D59)",
-          "semantic": "=F54*(1+D59)/(D58-D59)"
+          "semantic": "=[Free Cashflow to Firm =]*(1+[Expected Growth rate =])/([Cost of Capital =]-[Expected Growth rate =])"
         },
         {
           "cell": "B65",
           "formula": "=D59+2%",
-          "semantic": "=D59+2%"
+          "semantic": "=[Expected Growth rate =]+2%"
         },
         {
           "cell": "C65",
           "formula": "=$F$54*(1+B65)/($D$58-B65)",
-          "semantic": "=[F54]*(1+[FCFF STABLE GROWTH MODEL])/([D58]-[FCFF STABLE GROWTH MODEL])"
+          "semantic": "=$F$54*(1+[=D59+2%])/($D$58-[=D59+2%])"
         },
         {
           "cell": "B66",
           "formula": "=D59+1%",
-          "semantic": "=D59+1%"
+          "semantic": "=[Expected Growth rate =]+1%"
         },
         {
           "cell": "C66",
           "formula": "=$F$54*(1+B66)/($D$58-B66)",
-          "semantic": "=[F54]*(1+[FCFF STABLE GROWTH MODEL])/([D58]-[FCFF STABLE GROWTH MODEL])"
+          "semantic": "=$F$54*(1+[=D59+1%])/($D$58-[=D59+1%])"
         },
         {
           "cell": "B67",
           "formula": "=D59",
-          "semantic": "=D59"
+          "semantic": "=[Expected Growth rate =]"
         },
         {
           "cell": "C67",
           "formula": "=$F$54*(1+B67)/($D$58-B67)",
-          "semantic": "=[F54]*(1+[FCFF STABLE GROWTH MODEL])/([D58]-[FCFF STABLE GROWTH MODEL])"
+          "semantic": "=$F$54*(1+[=D59])/($D$58-[=D59])"
         },
         {
           "cell": "B68",
           "formula": "=D59-1%",
-          "semantic": "=D59-1%"
+          "semantic": "=[Expected Growth rate =]-1%"
         },
         {
           "cell": "C68",
           "formula": "=$F$54*(1+B68)/($D$58-B68)",
-          "semantic": "=[F54]*(1+[FCFF STABLE GROWTH MODEL])/([D58]-[FCFF STABLE GROWTH MODEL])"
+          "semantic": "=$F$54*(1+[=D59-1%])/($D$58-[=D59-1%])"
         },
         {
           "cell": "B69",
           "formula": "=D59-2%",
-          "semantic": "=D59-2%"
+          "semantic": "=[Expected Growth rate =]-2%"
         },
         {
           "cell": "C69",
           "formula": "=$F$54*(1+B69)/($D$58-B69)",
-          "semantic": "=[F54]*(1+[FCFF STABLE GROWTH MODEL])/([D58]-[FCFF STABLE GROWTH MODEL])"
+          "semantic": "=$F$54*(1+[=D59-2%])/($D$58-[=D59-2%])"
         },
         {
           "cell": "B70",
           "formula": "=D59-3%",
-          "semantic": "=D59-3%"
+          "semantic": "=[Expected Growth rate =]-3%"
         },
         {
           "cell": "C70",
           "formula": "=$F$54*(1+B70)/($D$58-B70)",
-          "semantic": "=[F54]*(1+[FCFF STABLE GROWTH MODEL])/([D58]-[FCFF STABLE GROWTH MODEL])"
+          "semantic": "=$F$54*(1+[=D59-3%])/($D$58-[=D59-3%])"
         },
         {
           "cell": "B71",
           "formula": "=D59-4%",
-          "semantic": "=D59-4%"
+          "semantic": "=[Expected Growth rate =]-4%"
         },
         {
           "cell": "C71",
           "formula": "=$F$54*(1+B71)/($D$58-B71)",
-          "semantic": "=[F54]*(1+[FCFF STABLE GROWTH MODEL])/([D58]-[FCFF STABLE GROWTH MODEL])"
+          "semantic": "=$F$54*(1+[=D59-4%])/($D$58-[=D59-4%])"
         }
-      ],
-      "semantic_formulas": [
-        {
-          "cell": "C65",
-          "semantic": "=[F54]*(1+[FCFF STABLE GROWTH MODEL])/([D58]-[FCFF STABLE GROWTH MODEL])"
-        },
-        {
-          "cell": "C66",
-          "semantic": "=[F54]*(1+[FCFF STABLE GROWTH MODEL])/([D58]-[FCFF STABLE GROWTH MODEL])"
-        },
-        {
-          "cell": "C67",
-          "semantic": "=[F54]*(1+[FCFF STABLE GROWTH MODEL])/([D58]-[FCFF STABLE GROWTH MODEL])"
-        },
-        {
-          "cell": "C68",
-          "semantic": "=[F54]*(1+[FCFF STABLE GROWTH MODEL])/([D58]-[FCFF STABLE GROWTH MODEL])"
-        },
-        {
-          "cell": "C69",
-          "semantic": "=[F54]*(1+[FCFF STABLE GROWTH MODEL])/([D58]-[FCFF STABLE GROWTH MODEL])"
-        },
-        {
-          "cell": "C70",
-          "semantic": "=[F54]*(1+[FCFF STABLE GROWTH MODEL])/([D58]-[FCFF STABLE GROWTH MODEL])"
-        },
-        {
-          "cell": "C71",
-          "semantic": "=[F54]*(1+[FCFF STABLE GROWTH MODEL])/([D58]-[FCFF STABLE GROWTH MODEL])"
-        }
-      ],
-      "formula_count": 27,
-      "semantic_count": 7
+      ]
     }
   ],
   "total_formulas": 27,
-  "total_semantic": 7
+  "total_labels": 50
 }

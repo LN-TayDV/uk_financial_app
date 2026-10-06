@@ -6,7 +6,6 @@
       "sheet": "FCFF Valuation",
       "label_map": {
         "row_label_col": 1,
-        "header_row": 1,
         "row_labels": {
           "1": "INPUTS FOR VALUATION",
           "2": "Current Inputs",
@@ -66,11 +65,7 @@
           "65": "Value of Firm by year",
           "66": "$ Value of Debt"
         },
-        "col_labels": {
-          "1": "INPUTS FOR VALUATION"
-        },
-        "row_label_count": 57,
-        "col_label_count": 1
+        "row_label_count": 57
       },
       "formulas": [
         {
@@ -111,77 +106,77 @@
         {
           "cell": "H31",
           "formula": "=$E$23+(($E$12-$E$23)/5)*($L$30-H30)",
-          "semantic": "=[Enter the growth rate in revenues =]+(([Enter the growth rate in revenues for the next 5 years =]-[Enter the growth rate in revenues =])/5)*([L30]-H30)"
+          "semantic": "=$E$23+(($E$12-$E$23)/5)*($L$30-H30)"
         },
         {
           "cell": "I31",
           "formula": "=$E$23+(($E$12-$E$23)/5)*($L$30-I30)",
-          "semantic": "=[Enter the growth rate in revenues =]+(([Enter the growth rate in revenues for the next 5 years =]-[Enter the growth rate in revenues =])/5)*([L30]-I30)"
+          "semantic": "=$E$23+(($E$12-$E$23)/5)*($L$30-I30)"
         },
         {
           "cell": "J31",
           "formula": "=$E$23+(($E$12-$E$23)/5)*($L$30-J30)",
-          "semantic": "=[Enter the growth rate in revenues =]+(([Enter the growth rate in revenues for the next 5 years =]-[Enter the growth rate in revenues =])/5)*([L30]-J30)"
+          "semantic": "=$E$23+(($E$12-$E$23)/5)*($L$30-J30)"
         },
         {
           "cell": "K31",
           "formula": "=$E$23+(($E$12-$E$23)/5)*($L$30-K30)",
-          "semantic": "=[Enter the growth rate in revenues =]+(([Enter the growth rate in revenues for the next 5 years =]-[Enter the growth rate in revenues =])/5)*([L30]-K30)"
+          "semantic": "=$E$23+(($E$12-$E$23)/5)*($L$30-K30)"
         },
         {
           "cell": "L31",
           "formula": "=$E$23+(($E$12-$E$23)/5)*($L$30-L30)",
-          "semantic": "=[Enter the growth rate in revenues =]+(([Enter the growth rate in revenues for the next 5 years =]-[Enter the growth rate in revenues =])/5)*([L30]-L30)"
+          "semantic": "=$E$23+(($E$12-$E$23)/5)*($L$30-L30)"
         },
         {
           "cell": "C32",
           "formula": "=$E$15",
-          "semantic": "=[Enter the growth rate in capital expenditures & depreciation]"
+          "semantic": "=$E$15"
         },
         {
           "cell": "D32",
           "formula": "=$E$15",
-          "semantic": "=[Enter the growth rate in capital expenditures & depreciation]"
+          "semantic": "=$E$15"
         },
         {
           "cell": "E32",
           "formula": "=$E$15",
-          "semantic": "=[Enter the growth rate in capital expenditures & depreciation]"
+          "semantic": "=$E$15"
         },
         {
           "cell": "F32",
           "formula": "=$E$15",
-          "semantic": "=[Enter the growth rate in capital expenditures & depreciation]"
+          "semantic": "=$E$15"
         },
         {
           "cell": "G32",
           "formula": "=$E$15",
-          "semantic": "=[Enter the growth rate in capital expenditures & depreciation]"
+          "semantic": "=$E$15"
         },
         {
           "cell": "H32",
           "formula": "=$E$23+(($E$15-$E$23)/5)*($L$30-H30)",
-          "semantic": "=[Enter the growth rate in revenues =]+(([Enter the growth rate in capital expenditures & depreciation]-[Enter the growth rate in revenues =])/5)*([L30]-H30)"
+          "semantic": "=$E$23+(($E$15-$E$23)/5)*($L$30-H30)"
         },
         {
           "cell": "I32",
           "formula": "=$E$23+(($E$15-$E$23)/5)*($L$30-I30)",
-          "semantic": "=[Enter the growth rate in revenues =]+(([Enter the growth rate in capital expenditures & depreciation]-[Enter the growth rate in revenues =])/5)*([L30]-I30)"
+          "semantic": "=$E$23+(($E$15-$E$23)/5)*($L$30-I30)"
         },
         {
           "cell": "J32",
           "formula": "=$E$23+(($E$15-$E$23)/5)*($L$30-J30)",
-          "semantic": "=[Enter the growth rate in revenues =]+(([Enter the growth rate in capital expenditures & depreciation]-[Enter the growth rate in revenues =])/5)*([L30]-J30)"
+          "semantic": "=$E$23+(($E$15-$E$23)/5)*($L$30-J30)"
         },
         {
           "cell": "K32",
           "formula": "=$E$23+(($E$15-$E$23)/5)*($L$30-K30)",
-          "semantic": "=[Enter the growth rate in revenues =]+(([Enter the growth rate in capital expenditures & depreciation]-[Enter the growth rate in revenues =])/5)*([L30]-K30)"
+          "semantic": "=$E$23+(($E$15-$E$23)/5)*($L$30-K30)"
         },
         {
           "cell": "L32",
           "formula": "=$E$23+(($E$15-$E$23)/5)*($L$30-L30)",
-          "semantic": "=[Enter the growth rate in revenues =]+(([Enter the growth rate in capital expenditures & depreciation]-[Enter the growth rate in revenues =])/5)*([L30]-L30)"
+          "semantic": "=$E$23+(($E$15-$E$23)/5)*($L$30-L30)"
         },
         {
           "cell": "B33",
@@ -191,22 +186,22 @@
         {
           "cell": "C33",
           "formula": "=B33*(1+$E$12)",
-          "semantic": "=[Revenues]*(1+[Enter the growth rate in revenues for the next 5 years =])"
+          "semantic": "=[Revenues]*(1+$E$12)"
         },
         {
           "cell": "D33",
           "formula": "=C33*(1+$E$12)",
-          "semantic": "=[Revenues]*(1+[Enter the growth rate in revenues for the next 5 years =])"
+          "semantic": "=[Revenues]*(1+$E$12)"
         },
         {
           "cell": "E33",
           "formula": "=D33*(1+$E$12)",
-          "semantic": "=[Revenues]*(1+[Enter the growth rate in revenues for the next 5 years =])"
+          "semantic": "=[Revenues]*(1+$E$12)"
         },
         {
           "cell": "F33",
           "formula": "=E33*(1+$E$12)",
-          "semantic": "=[Revenues]*(1+[Enter the growth rate in revenues for the next 5 years =])"
+          "semantic": "=[Revenues]*(1+$E$12)"
         },
         {
           "cell": "G33",
@@ -246,22 +241,22 @@
         {
           "cell": "C35",
           "formula": "=$G$35+(($B$35-$G$35)/5)*($G$30-C30)",
-          "semantic": "=[% of Revenues]+(([% of Revenues]-[% of Revenues])/5)*([G30]-C30)"
+          "semantic": "=$G$35+(($B$35-$G$35)/5)*($G$30-C30)"
         },
         {
           "cell": "D35",
           "formula": "=$G$35+(($B$35-$G$35)/5)*($G$30-D30)",
-          "semantic": "=[% of Revenues]+(([% of Revenues]-[% of Revenues])/5)*([G30]-D30)"
+          "semantic": "=$G$35+(($B$35-$G$35)/5)*($G$30-D30)"
         },
         {
           "cell": "E35",
           "formula": "=$G$35+(($B$35-$G$35)/5)*($G$30-E30)",
-          "semantic": "=[% of Revenues]+(([% of Revenues]-[% of Revenues])/5)*([G30]-E30)"
+          "semantic": "=$G$35+(($B$35-$G$35)/5)*($G$30-E30)"
         },
         {
           "cell": "F35",
           "formula": "=$G$35+(($B$35-$G$35)/5)*($G$30-F30)",
-          "semantic": "=[% of Revenues]+(([% of Revenues]-[% of Revenues])/5)*([G30]-F30)"
+          "semantic": "=$G$35+(($B$35-$G$35)/5)*($G$30-F30)"
         },
         {
           "cell": "G35",
@@ -271,22 +266,22 @@
         {
           "cell": "H35",
           "formula": "=$L$35+($G$35-$L$35)/5*($L$30-H30)",
-          "semantic": "=[% of Revenues]+([% of Revenues]-[% of Revenues])/5*([L30]-H30)"
+          "semantic": "=$L$35+($G$35-$L$35)/5*($L$30-H30)"
         },
         {
           "cell": "I35",
           "formula": "=$L$35+($G$35-$L$35)/5*($L$30-I30)",
-          "semantic": "=[% of Revenues]+([% of Revenues]-[% of Revenues])/5*([L30]-I30)"
+          "semantic": "=$L$35+($G$35-$L$35)/5*($L$30-I30)"
         },
         {
           "cell": "J35",
           "formula": "=$L$35+($G$35-$L$35)/5*($L$30-J30)",
-          "semantic": "=[% of Revenues]+([% of Revenues]-[% of Revenues])/5*([L30]-J30)"
+          "semantic": "=$L$35+($G$35-$L$35)/5*($L$30-J30)"
         },
         {
           "cell": "K35",
           "formula": "=$L$35+($G$35-$L$35)/5*($L$30-K30)",
-          "semantic": "=[% of Revenues]+([% of Revenues]-[% of Revenues])/5*([L30]-K30)"
+          "semantic": "=$L$35+($G$35-$L$35)/5*($L$30-K30)"
         },
         {
           "cell": "L35",
@@ -576,47 +571,47 @@
         {
           "cell": "C42",
           "formula": "=B42*(1+$E$15)",
-          "semantic": "=[- Capital Expenditures]*(1+[Enter the growth rate in capital expenditures & depreciation])"
+          "semantic": "=[- Capital Expenditures]*(1+$E$15)"
         },
         {
           "cell": "D42",
           "formula": "=C42*(1+$E$15)",
-          "semantic": "=[- Capital Expenditures]*(1+[Enter the growth rate in capital expenditures & depreciation])"
+          "semantic": "=[- Capital Expenditures]*(1+$E$15)"
         },
         {
           "cell": "E42",
           "formula": "=D42*(1+$E$15)",
-          "semantic": "=[- Capital Expenditures]*(1+[Enter the growth rate in capital expenditures & depreciation])"
+          "semantic": "=[- Capital Expenditures]*(1+$E$15)"
         },
         {
           "cell": "F42",
           "formula": "=E42*(1+$E$15)",
-          "semantic": "=[- Capital Expenditures]*(1+[Enter the growth rate in capital expenditures & depreciation])"
+          "semantic": "=[- Capital Expenditures]*(1+$E$15)"
         },
         {
           "cell": "G42",
           "formula": "=F42*(1+$E$15)",
-          "semantic": "=[- Capital Expenditures]*(1+[Enter the growth rate in capital expenditures & depreciation])"
+          "semantic": "=[- Capital Expenditures]*(1+$E$15)"
         },
         {
           "cell": "H42",
           "formula": "=$L$42+(($G$42-$L$42)/5)*($L$30-H30)",
-          "semantic": "=[- Capital Expenditures]+(([- Capital Expenditures]-[- Capital Expenditures])/5)*([L30]-H30)"
+          "semantic": "=$L$42+(($G$42-$L$42)/5)*($L$30-H30)"
         },
         {
           "cell": "I42",
           "formula": "=$L$42+(($G$42-$L$42)/5)*($L$30-I30)",
-          "semantic": "=[- Capital Expenditures]+(([- Capital Expenditures]-[- Capital Expenditures])/5)*([L30]-I30)"
+          "semantic": "=$L$42+(($G$42-$L$42)/5)*($L$30-I30)"
         },
         {
           "cell": "J42",
           "formula": "=$L$42+(($G$42-$L$42)/5)*($L$30-J30)",
-          "semantic": "=[- Capital Expenditures]+(([- Capital Expenditures]-[- Capital Expenditures])/5)*([L30]-J30)"
+          "semantic": "=$L$42+(($G$42-$L$42)/5)*($L$30-J30)"
         },
         {
           "cell": "K42",
           "formula": "=$L$42+(($G$42-$L$42)/5)*($L$30-K30)",
-          "semantic": "=[- Capital Expenditures]+(([- Capital Expenditures]-[- Capital Expenditures])/5)*([L30]-K30)"
+          "semantic": "=$L$42+(($G$42-$L$42)/5)*($L$30-K30)"
         },
         {
           "cell": "L42",
@@ -631,52 +626,52 @@
         {
           "cell": "C43",
           "formula": "=$E$16*(C33-B33)",
-          "semantic": "=[Enter working capital as a percent of revenues]*([Revenues]-[Revenues])"
+          "semantic": "=$E$16*([Revenues]-[Revenues])"
         },
         {
           "cell": "D43",
           "formula": "=$E$16*(D33-C33)",
-          "semantic": "=[Enter working capital as a percent of revenues]*([Revenues]-[Revenues])"
+          "semantic": "=$E$16*([Revenues]-[Revenues])"
         },
         {
           "cell": "E43",
           "formula": "=$E$16*(E33-D33)",
-          "semantic": "=[Enter working capital as a percent of revenues]*([Revenues]-[Revenues])"
+          "semantic": "=$E$16*([Revenues]-[Revenues])"
         },
         {
           "cell": "F43",
           "formula": "=$E$16*(F33-E33)",
-          "semantic": "=[Enter working capital as a percent of revenues]*([Revenues]-[Revenues])"
+          "semantic": "=$E$16*([Revenues]-[Revenues])"
         },
         {
           "cell": "G43",
           "formula": "=$E$16*(G33-F33)",
-          "semantic": "=[Enter working capital as a percent of revenues]*([Revenues]-[Revenues])"
+          "semantic": "=$E$16*([Revenues]-[Revenues])"
         },
         {
           "cell": "H43",
           "formula": "=$E$16*(H33-G33)",
-          "semantic": "=[Enter working capital as a percent of revenues]*([Revenues]-[Revenues])"
+          "semantic": "=$E$16*([Revenues]-[Revenues])"
         },
         {
           "cell": "I43",
           "formula": "=$E$16*(I33-H33)",
-          "semantic": "=[Enter working capital as a percent of revenues]*([Revenues]-[Revenues])"
+          "semantic": "=$E$16*([Revenues]-[Revenues])"
         },
         {
           "cell": "J43",
           "formula": "=$E$16*(J33-I33)",
-          "semantic": "=[Enter working capital as a percent of revenues]*([Revenues]-[Revenues])"
+          "semantic": "=$E$16*([Revenues]-[Revenues])"
         },
         {
           "cell": "K43",
           "formula": "=$E$16*(K33-J33)",
-          "semantic": "=[Enter working capital as a percent of revenues]*([Revenues]-[Revenues])"
+          "semantic": "=$E$16*([Revenues]-[Revenues])"
         },
         {
           "cell": "L43",
           "formula": "=$E$16*(L33-K33)",
-          "semantic": "=[Enter working capital as a percent of revenues]*([Revenues]-[Revenues])"
+          "semantic": "=$E$16*([Revenues]-[Revenues])"
         },
         {
           "cell": "B44",
@@ -791,97 +786,97 @@
         {
           "cell": "C48",
           "formula": "=$E$18*$E$20+$E$19",
-          "semantic": "=[What beta do you want to use to calculate cost of equity =]*[Enter the market risk premium you want to use =]+[Enter the current long term bond rate =]"
+          "semantic": "=$E$18*$E$20+$E$19"
         },
         {
           "cell": "D48",
           "formula": "=$E$18*$E$20+$E$19",
-          "semantic": "=[What beta do you want to use to calculate cost of equity =]*[Enter the market risk premium you want to use =]+[Enter the current long term bond rate =]"
+          "semantic": "=$E$18*$E$20+$E$19"
         },
         {
           "cell": "E48",
           "formula": "=$E$18*$E$20+$E$19",
-          "semantic": "=[What beta do you want to use to calculate cost of equity =]*[Enter the market risk premium you want to use =]+[Enter the current long term bond rate =]"
+          "semantic": "=$E$18*$E$20+$E$19"
         },
         {
           "cell": "F48",
           "formula": "=$E$18*$E$20+$E$19",
-          "semantic": "=[What beta do you want to use to calculate cost of equity =]*[Enter the market risk premium you want to use =]+[Enter the current long term bond rate =]"
+          "semantic": "=$E$18*$E$20+$E$19"
         },
         {
           "cell": "G48",
           "formula": "=$E$18*$E$20+$E$19",
-          "semantic": "=[What beta do you want to use to calculate cost of equity =]*[Enter the market risk premium you want to use =]+[Enter the current long term bond rate =]"
+          "semantic": "=$E$18*$E$20+$E$19"
         },
         {
           "cell": "H48",
           "formula": "=$L$48+($G$48-$L$48)/5*($L$30-H30)",
-          "semantic": "=[Cost of Equity]+([Cost of Equity]-[Cost of Equity])/5*([L30]-H30)"
+          "semantic": "=$L$48+($G$48-$L$48)/5*($L$30-H30)"
         },
         {
           "cell": "I48",
           "formula": "=$L$48+($G$48-$L$48)/5*($L$30-I30)",
-          "semantic": "=[Cost of Equity]+([Cost of Equity]-[Cost of Equity])/5*([L30]-I30)"
+          "semantic": "=$L$48+($G$48-$L$48)/5*($L$30-I30)"
         },
         {
           "cell": "J48",
           "formula": "=$L$48+($G$48-$L$48)/5*($L$30-J30)",
-          "semantic": "=[Cost of Equity]+([Cost of Equity]-[Cost of Equity])/5*([L30]-J30)"
+          "semantic": "=$L$48+($G$48-$L$48)/5*($L$30-J30)"
         },
         {
           "cell": "K48",
           "formula": "=$L$48+($G$48-$L$48)/5*($L$30-K30)",
-          "semantic": "=[Cost of Equity]+([Cost of Equity]-[Cost of Equity])/5*([L30]-K30)"
+          "semantic": "=$L$48+($G$48-$L$48)/5*($L$30-K30)"
         },
         {
           "cell": "L48",
           "formula": "=$E$28*$E$20+$E$19",
-          "semantic": "=[What beta do you want to use in the stable period =]*[Enter the market risk premium you want to use =]+[Enter the current long term bond rate =]"
+          "semantic": "=$E$28*$E$20+$E$19"
         },
         {
           "cell": "C49",
           "formula": "=1-$E$14",
-          "semantic": "=1-[How much debt do you plan to use in financing investments?]"
+          "semantic": "=1-$E$14"
         },
         {
           "cell": "D49",
           "formula": "=1-$E$14",
-          "semantic": "=1-[How much debt do you plan to use in financing investments?]"
+          "semantic": "=1-$E$14"
         },
         {
           "cell": "E49",
           "formula": "=1-$E$14",
-          "semantic": "=1-[How much debt do you plan to use in financing investments?]"
+          "semantic": "=1-$E$14"
         },
         {
           "cell": "F49",
           "formula": "=1-$E$14",
-          "semantic": "=1-[How much debt do you plan to use in financing investments?]"
+          "semantic": "=1-$E$14"
         },
         {
           "cell": "G49",
           "formula": "=1-$E$14",
-          "semantic": "=1-[How much debt do you plan to use in financing investments?]"
+          "semantic": "=1-$E$14"
         },
         {
           "cell": "H49",
           "formula": "=$L$49+($G$49-$L$49)/5*($L$30-H30)",
-          "semantic": "=[Proportion of Equity]+([Proportion of Equity]-[Proportion of Equity])/5*([L30]-H30)"
+          "semantic": "=$L$49+($G$49-$L$49)/5*($L$30-H30)"
         },
         {
           "cell": "I49",
           "formula": "=$L$49+($G$49-$L$49)/5*($L$30-I30)",
-          "semantic": "=[Proportion of Equity]+([Proportion of Equity]-[Proportion of Equity])/5*([L30]-I30)"
+          "semantic": "=$L$49+($G$49-$L$49)/5*($L$30-I30)"
         },
         {
           "cell": "J49",
           "formula": "=$L$49+($G$49-$L$49)/5*($L$30-J30)",
-          "semantic": "=[Proportion of Equity]+([Proportion of Equity]-[Proportion of Equity])/5*([L30]-J30)"
+          "semantic": "=$L$49+($G$49-$L$49)/5*($L$30-J30)"
         },
         {
           "cell": "K49",
           "formula": "=$L$49+($G$49-$L$49)/5*($L$30-K30)",
-          "semantic": "=[Proportion of Equity]+([Proportion of Equity]-[Proportion of Equity])/5*([L30]-K30)"
+          "semantic": "=$L$49+($G$49-$L$49)/5*($L$30-K30)"
         },
         {
           "cell": "L49",
@@ -891,52 +886,52 @@
         {
           "cell": "C50",
           "formula": "=$E$21*(1-$B$38)",
-          "semantic": "=[Enter your cost of borrowing money =]*(1-[Tax Rate])"
+          "semantic": "=$E$21*(1-$B$38)"
         },
         {
           "cell": "D50",
           "formula": "=$E$21*(1-$B$38)",
-          "semantic": "=[Enter your cost of borrowing money =]*(1-[Tax Rate])"
+          "semantic": "=$E$21*(1-$B$38)"
         },
         {
           "cell": "E50",
           "formula": "=$E$21*(1-$B$38)",
-          "semantic": "=[Enter your cost of borrowing money =]*(1-[Tax Rate])"
+          "semantic": "=$E$21*(1-$B$38)"
         },
         {
           "cell": "F50",
           "formula": "=$E$21*(1-$B$38)",
-          "semantic": "=[Enter your cost of borrowing money =]*(1-[Tax Rate])"
+          "semantic": "=$E$21*(1-$B$38)"
         },
         {
           "cell": "G50",
           "formula": "=$E$21*(1-$B$38)",
-          "semantic": "=[Enter your cost of borrowing money =]*(1-[Tax Rate])"
+          "semantic": "=$E$21*(1-$B$38)"
         },
         {
           "cell": "H50",
           "formula": "=($E$27+(($E$21-$E$27)/5)*($L$47-H47))*(1-$B$38)",
-          "semantic": "=([Enter interest rate of debt in stable period =]+(([Enter your cost of borrowing money =]-[Enter interest rate of debt in stable period =])/5)*([L47]-H47))*(1-[Tax Rate])"
+          "semantic": "=($E$27+(($E$21-$E$27)/5)*($L$47-H47))*(1-$B$38)"
         },
         {
           "cell": "I50",
           "formula": "=($E$27+(($E$21-$E$27)/5)*($L$47-I47))*(1-$B$38)",
-          "semantic": "=([Enter interest rate of debt in stable period =]+(([Enter your cost of borrowing money =]-[Enter interest rate of debt in stable period =])/5)*([L47]-I47))*(1-[Tax Rate])"
+          "semantic": "=($E$27+(($E$21-$E$27)/5)*($L$47-I47))*(1-$B$38)"
         },
         {
           "cell": "J50",
           "formula": "=($E$27+(($E$21-$E$27)/5)*($L$47-J47))*(1-$B$38)",
-          "semantic": "=([Enter interest rate of debt in stable period =]+(([Enter your cost of borrowing money =]-[Enter interest rate of debt in stable period =])/5)*([L47]-J47))*(1-[Tax Rate])"
+          "semantic": "=($E$27+(($E$21-$E$27)/5)*($L$47-J47))*(1-$B$38)"
         },
         {
           "cell": "K50",
           "formula": "=($E$27+(($E$21-$E$27)/5)*($L$47-K47))*(1-$B$38)",
-          "semantic": "=([Enter interest rate of debt in stable period =]+(([Enter your cost of borrowing money =]-[Enter interest rate of debt in stable period =])/5)*([L47]-K47))*(1-[Tax Rate])"
+          "semantic": "=($E$27+(($E$21-$E$27)/5)*($L$47-K47))*(1-$B$38)"
         },
         {
           "cell": "L50",
           "formula": "=($E$27+(($E$21-$E$27)/5)*($L$47-L47))*(1-$B$38)",
-          "semantic": "=([Enter interest rate of debt in stable period =]+(([Enter your cost of borrowing money =]-[Enter interest rate of debt in stable period =])/5)*([L47]-L47))*(1-[Tax Rate])"
+          "semantic": "=($E$27+(($E$21-$E$27)/5)*($L$47-L47))*(1-$B$38)"
         },
         {
           "cell": "C51",
@@ -1181,32 +1176,32 @@
         {
           "cell": "G65",
           "formula": "=SUM(G55:$L$55)*F53",
-          "semantic": "=SUM([Present Value]:[Present Value])*[Cumulative WACC]"
+          "semantic": "=SUM([Present Value]:$L$55)*[Cumulative WACC]"
         },
         {
           "cell": "H65",
           "formula": "=SUM(H55:$L$55)*G53",
-          "semantic": "=SUM([Present Value]:[Present Value])*[Cumulative WACC]"
+          "semantic": "=SUM([Present Value]:$L$55)*[Cumulative WACC]"
         },
         {
           "cell": "I65",
           "formula": "=SUM(I55:$L$55)*H53",
-          "semantic": "=SUM([Present Value]:[Present Value])*[Cumulative WACC]"
+          "semantic": "=SUM([Present Value]:$L$55)*[Cumulative WACC]"
         },
         {
           "cell": "J65",
           "formula": "=SUM(J55:$L$55)*I53",
-          "semantic": "=SUM([Present Value]:[Present Value])*[Cumulative WACC]"
+          "semantic": "=SUM([Present Value]:$L$55)*[Cumulative WACC]"
         },
         {
           "cell": "K65",
           "formula": "=SUM(K55:$L$55)*J53",
-          "semantic": "=SUM([Present Value]:[Present Value])*[Cumulative WACC]"
+          "semantic": "=SUM([Present Value]:$L$55)*[Cumulative WACC]"
         },
         {
           "cell": "L65",
           "formula": "=SUM(L55:$L$55)*K53",
-          "semantic": "=SUM([Present Value]:[Present Value])*[Cumulative WACC]"
+          "semantic": "=SUM([Present Value]:$L$55)*[Cumulative WACC]"
         },
         {
           "cell": "C66",
@@ -1258,925 +1253,12 @@
           "formula": "=L51*L65",
           "semantic": "=[Proportion of Debt]*[Value of Firm by year]"
         }
-      ],
-      "semantic_formulas": [
-        {
-          "cell": "E15",
-          "semantic": "=[Enter the growth rate in revenues for the next 5 years =]"
-        },
-        {
-          "cell": "F23",
-          "semantic": "=IF([Enter the growth rate in revenues =]>7%,\"This is high for a long term growth rate.\",\" \")"
-        },
-        {
-          "cell": "C31",
-          "semantic": "=[Enter the growth rate in revenues for the next 5 years =]"
-        },
-        {
-          "cell": "D31",
-          "semantic": "=[Enter the growth rate in revenues for the next 5 years =]"
-        },
-        {
-          "cell": "E31",
-          "semantic": "=[Enter the growth rate in revenues for the next 5 years =]"
-        },
-        {
-          "cell": "F31",
-          "semantic": "=[Enter the growth rate in revenues for the next 5 years =]"
-        },
-        {
-          "cell": "G31",
-          "semantic": "=[Enter the growth rate in revenues for the next 5 years =]"
-        },
-        {
-          "cell": "H31",
-          "semantic": "=[Enter the growth rate in revenues =]+(([Enter the growth rate in revenues for the next 5 years =]-[Enter the growth rate in revenues =])/5)*([L30]-H30)"
-        },
-        {
-          "cell": "I31",
-          "semantic": "=[Enter the growth rate in revenues =]+(([Enter the growth rate in revenues for the next 5 years =]-[Enter the growth rate in revenues =])/5)*([L30]-I30)"
-        },
-        {
-          "cell": "J31",
-          "semantic": "=[Enter the growth rate in revenues =]+(([Enter the growth rate in revenues for the next 5 years =]-[Enter the growth rate in revenues =])/5)*([L30]-J30)"
-        },
-        {
-          "cell": "K31",
-          "semantic": "=[Enter the growth rate in revenues =]+(([Enter the growth rate in revenues for the next 5 years =]-[Enter the growth rate in revenues =])/5)*([L30]-K30)"
-        },
-        {
-          "cell": "L31",
-          "semantic": "=[Enter the growth rate in revenues =]+(([Enter the growth rate in revenues for the next 5 years =]-[Enter the growth rate in revenues =])/5)*([L30]-L30)"
-        },
-        {
-          "cell": "C32",
-          "semantic": "=[Enter the growth rate in capital expenditures & depreciation]"
-        },
-        {
-          "cell": "D32",
-          "semantic": "=[Enter the growth rate in capital expenditures & depreciation]"
-        },
-        {
-          "cell": "E32",
-          "semantic": "=[Enter the growth rate in capital expenditures & depreciation]"
-        },
-        {
-          "cell": "F32",
-          "semantic": "=[Enter the growth rate in capital expenditures & depreciation]"
-        },
-        {
-          "cell": "G32",
-          "semantic": "=[Enter the growth rate in capital expenditures & depreciation]"
-        },
-        {
-          "cell": "H32",
-          "semantic": "=[Enter the growth rate in revenues =]+(([Enter the growth rate in capital expenditures & depreciation]-[Enter the growth rate in revenues =])/5)*([L30]-H30)"
-        },
-        {
-          "cell": "I32",
-          "semantic": "=[Enter the growth rate in revenues =]+(([Enter the growth rate in capital expenditures & depreciation]-[Enter the growth rate in revenues =])/5)*([L30]-I30)"
-        },
-        {
-          "cell": "J32",
-          "semantic": "=[Enter the growth rate in revenues =]+(([Enter the growth rate in capital expenditures & depreciation]-[Enter the growth rate in revenues =])/5)*([L30]-J30)"
-        },
-        {
-          "cell": "K32",
-          "semantic": "=[Enter the growth rate in revenues =]+(([Enter the growth rate in capital expenditures & depreciation]-[Enter the growth rate in revenues =])/5)*([L30]-K30)"
-        },
-        {
-          "cell": "L32",
-          "semantic": "=[Enter the growth rate in revenues =]+(([Enter the growth rate in capital expenditures & depreciation]-[Enter the growth rate in revenues =])/5)*([L30]-L30)"
-        },
-        {
-          "cell": "B33",
-          "semantic": "=[Enter the current revenues of the firm =]"
-        },
-        {
-          "cell": "C33",
-          "semantic": "=[Revenues]*(1+[Enter the growth rate in revenues for the next 5 years =])"
-        },
-        {
-          "cell": "D33",
-          "semantic": "=[Revenues]*(1+[Enter the growth rate in revenues for the next 5 years =])"
-        },
-        {
-          "cell": "E33",
-          "semantic": "=[Revenues]*(1+[Enter the growth rate in revenues for the next 5 years =])"
-        },
-        {
-          "cell": "F33",
-          "semantic": "=[Revenues]*(1+[Enter the growth rate in revenues for the next 5 years =])"
-        },
-        {
-          "cell": "G33",
-          "semantic": "=[Revenues]*(1+[Growth in Revenue])"
-        },
-        {
-          "cell": "H33",
-          "semantic": "=[Revenues]*(1+[Growth in Revenue])"
-        },
-        {
-          "cell": "I33",
-          "semantic": "=[Revenues]*(1+[Growth in Revenue])"
-        },
-        {
-          "cell": "J33",
-          "semantic": "=[Revenues]*(1+[Growth in Revenue])"
-        },
-        {
-          "cell": "K33",
-          "semantic": "=[Revenues]*(1+[Growth in Revenue])"
-        },
-        {
-          "cell": "L33",
-          "semantic": "=[Revenues]*(1+[Growth in Revenue])"
-        },
-        {
-          "cell": "B35",
-          "semantic": "=[What will all operating expenses be as a % of revenues in the fifth year?]"
-        },
-        {
-          "cell": "C35",
-          "semantic": "=[% of Revenues]+(([% of Revenues]-[% of Revenues])/5)*([G30]-C30)"
-        },
-        {
-          "cell": "D35",
-          "semantic": "=[% of Revenues]+(([% of Revenues]-[% of Revenues])/5)*([G30]-D30)"
-        },
-        {
-          "cell": "E35",
-          "semantic": "=[% of Revenues]+(([% of Revenues]-[% of Revenues])/5)*([G30]-E30)"
-        },
-        {
-          "cell": "F35",
-          "semantic": "=[% of Revenues]+(([% of Revenues]-[% of Revenues])/5)*([G30]-F30)"
-        },
-        {
-          "cell": "G35",
-          "semantic": "=[What will all operating expenses be as a % of revenues in the fifth year?]"
-        },
-        {
-          "cell": "H35",
-          "semantic": "=[% of Revenues]+([% of Revenues]-[% of Revenues])/5*([L30]-H30)"
-        },
-        {
-          "cell": "I35",
-          "semantic": "=[% of Revenues]+([% of Revenues]-[% of Revenues])/5*([L30]-I30)"
-        },
-        {
-          "cell": "J35",
-          "semantic": "=[% of Revenues]+([% of Revenues]-[% of Revenues])/5*([L30]-J30)"
-        },
-        {
-          "cell": "K35",
-          "semantic": "=[% of Revenues]+([% of Revenues]-[% of Revenues])/5*([L30]-K30)"
-        },
-        {
-          "cell": "L35",
-          "semantic": "=[Enter operating expenses as a % of revenues in stable period =]"
-        },
-        {
-          "cell": "B36",
-          "semantic": "=[% of Revenues]*[Revenues]"
-        },
-        {
-          "cell": "C36",
-          "semantic": "=[% of Revenues]*[Revenues]"
-        },
-        {
-          "cell": "D36",
-          "semantic": "=[% of Revenues]*[Revenues]"
-        },
-        {
-          "cell": "E36",
-          "semantic": "=[% of Revenues]*[Revenues]"
-        },
-        {
-          "cell": "F36",
-          "semantic": "=[% of Revenues]*[Revenues]"
-        },
-        {
-          "cell": "G36",
-          "semantic": "=[% of Revenues]*[Revenues]"
-        },
-        {
-          "cell": "H36",
-          "semantic": "=[% of Revenues]*[Revenues]"
-        },
-        {
-          "cell": "I36",
-          "semantic": "=[% of Revenues]*[Revenues]"
-        },
-        {
-          "cell": "J36",
-          "semantic": "=[% of Revenues]*[Revenues]"
-        },
-        {
-          "cell": "K36",
-          "semantic": "=[% of Revenues]*[Revenues]"
-        },
-        {
-          "cell": "L36",
-          "semantic": "=[% of Revenues]*[Revenues]"
-        },
-        {
-          "cell": "B37",
-          "semantic": "=[Revenues]-[- $ Operating Expenses]"
-        },
-        {
-          "cell": "C37",
-          "semantic": "=[Revenues]-[- $ Operating Expenses]"
-        },
-        {
-          "cell": "D37",
-          "semantic": "=[Revenues]-[- $ Operating Expenses]"
-        },
-        {
-          "cell": "E37",
-          "semantic": "=[Revenues]-[- $ Operating Expenses]"
-        },
-        {
-          "cell": "F37",
-          "semantic": "=[Revenues]-[- $ Operating Expenses]"
-        },
-        {
-          "cell": "G37",
-          "semantic": "=[Revenues]-[- $ Operating Expenses]"
-        },
-        {
-          "cell": "H37",
-          "semantic": "=[Revenues]-[- $ Operating Expenses]"
-        },
-        {
-          "cell": "I37",
-          "semantic": "=[Revenues]-[- $ Operating Expenses]"
-        },
-        {
-          "cell": "J37",
-          "semantic": "=[Revenues]-[- $ Operating Expenses]"
-        },
-        {
-          "cell": "K37",
-          "semantic": "=[Revenues]-[- $ Operating Expenses]"
-        },
-        {
-          "cell": "L37",
-          "semantic": "=[Revenues]-[- $ Operating Expenses]"
-        },
-        {
-          "cell": "B38",
-          "semantic": "=[Enter the tax rate that you have on corporate income]"
-        },
-        {
-          "cell": "C38",
-          "semantic": "=[Tax Rate]"
-        },
-        {
-          "cell": "D38",
-          "semantic": "=[Tax Rate]"
-        },
-        {
-          "cell": "E38",
-          "semantic": "=[Tax Rate]"
-        },
-        {
-          "cell": "F38",
-          "semantic": "=[Tax Rate]"
-        },
-        {
-          "cell": "G38",
-          "semantic": "=[Tax Rate]"
-        },
-        {
-          "cell": "H38",
-          "semantic": "=[Tax Rate]"
-        },
-        {
-          "cell": "I38",
-          "semantic": "=[Tax Rate]"
-        },
-        {
-          "cell": "J38",
-          "semantic": "=[Tax Rate]"
-        },
-        {
-          "cell": "K38",
-          "semantic": "=[Tax Rate]"
-        },
-        {
-          "cell": "L38",
-          "semantic": "=[Tax Rate]"
-        },
-        {
-          "cell": "B40",
-          "semantic": "=[EBIT]*(1-[Tax Rate])"
-        },
-        {
-          "cell": "C40",
-          "semantic": "=[EBIT]*(1-[Tax Rate])"
-        },
-        {
-          "cell": "D40",
-          "semantic": "=[EBIT]*(1-[Tax Rate])"
-        },
-        {
-          "cell": "E40",
-          "semantic": "=[EBIT]*(1-[Tax Rate])"
-        },
-        {
-          "cell": "F40",
-          "semantic": "=[EBIT]*(1-[Tax Rate])"
-        },
-        {
-          "cell": "G40",
-          "semantic": "=[EBIT]*(1-[Tax Rate])"
-        },
-        {
-          "cell": "H40",
-          "semantic": "=[EBIT]*(1-[Tax Rate])"
-        },
-        {
-          "cell": "I40",
-          "semantic": "=[EBIT]*(1-[Tax Rate])"
-        },
-        {
-          "cell": "J40",
-          "semantic": "=[EBIT]*(1-[Tax Rate])"
-        },
-        {
-          "cell": "K40",
-          "semantic": "=[EBIT]*(1-[Tax Rate])"
-        },
-        {
-          "cell": "L40",
-          "semantic": "=[EBIT]*(1-[Tax Rate])"
-        },
-        {
-          "cell": "B41",
-          "semantic": "=[Enter the current depreciation =]"
-        },
-        {
-          "cell": "C41",
-          "semantic": "=[+ Depreciation]*(1+[Growth in Deprec'n])"
-        },
-        {
-          "cell": "D41",
-          "semantic": "=[+ Depreciation]*(1+[Growth in Deprec'n])"
-        },
-        {
-          "cell": "E41",
-          "semantic": "=[+ Depreciation]*(1+[Growth in Deprec'n])"
-        },
-        {
-          "cell": "F41",
-          "semantic": "=[+ Depreciation]*(1+[Growth in Deprec'n])"
-        },
-        {
-          "cell": "G41",
-          "semantic": "=[+ Depreciation]*(1+[Growth in Deprec'n])"
-        },
-        {
-          "cell": "H41",
-          "semantic": "=[+ Depreciation]*(1+[Growth in Deprec'n])"
-        },
-        {
-          "cell": "I41",
-          "semantic": "=[+ Depreciation]*(1+[Growth in Deprec'n])"
-        },
-        {
-          "cell": "J41",
-          "semantic": "=[+ Depreciation]*(1+[Growth in Deprec'n])"
-        },
-        {
-          "cell": "K41",
-          "semantic": "=[+ Depreciation]*(1+[Growth in Deprec'n])"
-        },
-        {
-          "cell": "L41",
-          "semantic": "=[+ Depreciation]*(1+[Growth in Deprec'n])"
-        },
-        {
-          "cell": "B42",
-          "semantic": "=[Enter the current capital expenditures for the firm =]"
-        },
-        {
-          "cell": "C42",
-          "semantic": "=[- Capital Expenditures]*(1+[Enter the growth rate in capital expenditures & depreciation])"
-        },
-        {
-          "cell": "D42",
-          "semantic": "=[- Capital Expenditures]*(1+[Enter the growth rate in capital expenditures & depreciation])"
-        },
-        {
-          "cell": "E42",
-          "semantic": "=[- Capital Expenditures]*(1+[Enter the growth rate in capital expenditures & depreciation])"
-        },
-        {
-          "cell": "F42",
-          "semantic": "=[- Capital Expenditures]*(1+[Enter the growth rate in capital expenditures & depreciation])"
-        },
-        {
-          "cell": "G42",
-          "semantic": "=[- Capital Expenditures]*(1+[Enter the growth rate in capital expenditures & depreciation])"
-        },
-        {
-          "cell": "H42",
-          "semantic": "=[- Capital Expenditures]+(([- Capital Expenditures]-[- Capital Expenditures])/5)*([L30]-H30)"
-        },
-        {
-          "cell": "I42",
-          "semantic": "=[- Capital Expenditures]+(([- Capital Expenditures]-[- Capital Expenditures])/5)*([L30]-I30)"
-        },
-        {
-          "cell": "J42",
-          "semantic": "=[- Capital Expenditures]+(([- Capital Expenditures]-[- Capital Expenditures])/5)*([L30]-J30)"
-        },
-        {
-          "cell": "K42",
-          "semantic": "=[- Capital Expenditures]+(([- Capital Expenditures]-[- Capital Expenditures])/5)*([L30]-K30)"
-        },
-        {
-          "cell": "L42",
-          "semantic": "=[+ Depreciation]*[Enter capital expenditures as a percent of depreciation in this period]"
-        },
-        {
-          "cell": "B43",
-          "semantic": "=[Enter the change in Working Capital in last year =]"
-        },
-        {
-          "cell": "C43",
-          "semantic": "=[Enter working capital as a percent of revenues]*([Revenues]-[Revenues])"
-        },
-        {
-          "cell": "D43",
-          "semantic": "=[Enter working capital as a percent of revenues]*([Revenues]-[Revenues])"
-        },
-        {
-          "cell": "E43",
-          "semantic": "=[Enter working capital as a percent of revenues]*([Revenues]-[Revenues])"
-        },
-        {
-          "cell": "F43",
-          "semantic": "=[Enter working capital as a percent of revenues]*([Revenues]-[Revenues])"
-        },
-        {
-          "cell": "G43",
-          "semantic": "=[Enter working capital as a percent of revenues]*([Revenues]-[Revenues])"
-        },
-        {
-          "cell": "H43",
-          "semantic": "=[Enter working capital as a percent of revenues]*([Revenues]-[Revenues])"
-        },
-        {
-          "cell": "I43",
-          "semantic": "=[Enter working capital as a percent of revenues]*([Revenues]-[Revenues])"
-        },
-        {
-          "cell": "J43",
-          "semantic": "=[Enter working capital as a percent of revenues]*([Revenues]-[Revenues])"
-        },
-        {
-          "cell": "K43",
-          "semantic": "=[Enter working capital as a percent of revenues]*([Revenues]-[Revenues])"
-        },
-        {
-          "cell": "L43",
-          "semantic": "=[Enter working capital as a percent of revenues]*([Revenues]-[Revenues])"
-        },
-        {
-          "cell": "B44",
-          "semantic": "=[EBIT (1-t)]+[+ Depreciation]-[- Capital Expenditures]-[- Change in  WC]"
-        },
-        {
-          "cell": "C44",
-          "semantic": "=[EBIT (1-t)]+[+ Depreciation]-[- Capital Expenditures]-[- Change in  WC]"
-        },
-        {
-          "cell": "D44",
-          "semantic": "=[EBIT (1-t)]+[+ Depreciation]-[- Capital Expenditures]-[- Change in  WC]"
-        },
-        {
-          "cell": "E44",
-          "semantic": "=[EBIT (1-t)]+[+ Depreciation]-[- Capital Expenditures]-[- Change in  WC]"
-        },
-        {
-          "cell": "F44",
-          "semantic": "=[EBIT (1-t)]+[+ Depreciation]-[- Capital Expenditures]-[- Change in  WC]"
-        },
-        {
-          "cell": "G44",
-          "semantic": "=[EBIT (1-t)]+[+ Depreciation]-[- Capital Expenditures]-[- Change in  WC]"
-        },
-        {
-          "cell": "H44",
-          "semantic": "=[EBIT (1-t)]+[+ Depreciation]-[- Capital Expenditures]-[- Change in  WC]"
-        },
-        {
-          "cell": "I44",
-          "semantic": "=[EBIT (1-t)]+[+ Depreciation]-[- Capital Expenditures]-[- Change in  WC]"
-        },
-        {
-          "cell": "J44",
-          "semantic": "=[EBIT (1-t)]+[+ Depreciation]-[- Capital Expenditures]-[- Change in  WC]"
-        },
-        {
-          "cell": "K44",
-          "semantic": "=[EBIT (1-t)]+[+ Depreciation]-[- Capital Expenditures]-[- Change in  WC]"
-        },
-        {
-          "cell": "L44",
-          "semantic": "=[EBIT (1-t)]+[+ Depreciation]-[- Capital Expenditures]-[- Change in  WC]"
-        },
-        {
-          "cell": "L45",
-          "semantic": "=[= FCFF]*(1+[Enter the growth rate in revenues =])/([Cost of Capital]-[Enter the growth rate in revenues =])"
-        },
-        {
-          "cell": "C48",
-          "semantic": "=[What beta do you want to use to calculate cost of equity =]*[Enter the market risk premium you want to use =]+[Enter the current long term bond rate =]"
-        },
-        {
-          "cell": "D48",
-          "semantic": "=[What beta do you want to use to calculate cost of equity =]*[Enter the market risk premium you want to use =]+[Enter the current long term bond rate =]"
-        },
-        {
-          "cell": "E48",
-          "semantic": "=[What beta do you want to use to calculate cost of equity =]*[Enter the market risk premium you want to use =]+[Enter the current long term bond rate =]"
-        },
-        {
-          "cell": "F48",
-          "semantic": "=[What beta do you want to use to calculate cost of equity =]*[Enter the market risk premium you want to use =]+[Enter the current long term bond rate =]"
-        },
-        {
-          "cell": "G48",
-          "semantic": "=[What beta do you want to use to calculate cost of equity =]*[Enter the market risk premium you want to use =]+[Enter the current long term bond rate =]"
-        },
-        {
-          "cell": "H48",
-          "semantic": "=[Cost of Equity]+([Cost of Equity]-[Cost of Equity])/5*([L30]-H30)"
-        },
-        {
-          "cell": "I48",
-          "semantic": "=[Cost of Equity]+([Cost of Equity]-[Cost of Equity])/5*([L30]-I30)"
-        },
-        {
-          "cell": "J48",
-          "semantic": "=[Cost of Equity]+([Cost of Equity]-[Cost of Equity])/5*([L30]-J30)"
-        },
-        {
-          "cell": "K48",
-          "semantic": "=[Cost of Equity]+([Cost of Equity]-[Cost of Equity])/5*([L30]-K30)"
-        },
-        {
-          "cell": "L48",
-          "semantic": "=[What beta do you want to use in the stable period =]*[Enter the market risk premium you want to use =]+[Enter the current long term bond rate =]"
-        },
-        {
-          "cell": "C49",
-          "semantic": "=1-[How much debt do you plan to use in financing investments?]"
-        },
-        {
-          "cell": "D49",
-          "semantic": "=1-[How much debt do you plan to use in financing investments?]"
-        },
-        {
-          "cell": "E49",
-          "semantic": "=1-[How much debt do you plan to use in financing investments?]"
-        },
-        {
-          "cell": "F49",
-          "semantic": "=1-[How much debt do you plan to use in financing investments?]"
-        },
-        {
-          "cell": "G49",
-          "semantic": "=1-[How much debt do you plan to use in financing investments?]"
-        },
-        {
-          "cell": "H49",
-          "semantic": "=[Proportion of Equity]+([Proportion of Equity]-[Proportion of Equity])/5*([L30]-H30)"
-        },
-        {
-          "cell": "I49",
-          "semantic": "=[Proportion of Equity]+([Proportion of Equity]-[Proportion of Equity])/5*([L30]-I30)"
-        },
-        {
-          "cell": "J49",
-          "semantic": "=[Proportion of Equity]+([Proportion of Equity]-[Proportion of Equity])/5*([L30]-J30)"
-        },
-        {
-          "cell": "K49",
-          "semantic": "=[Proportion of Equity]+([Proportion of Equity]-[Proportion of Equity])/5*([L30]-K30)"
-        },
-        {
-          "cell": "L49",
-          "semantic": "=1-[How much debt do you plan to use in financing investments?]"
-        },
-        {
-          "cell": "C50",
-          "semantic": "=[Enter your cost of borrowing money =]*(1-[Tax Rate])"
-        },
-        {
-          "cell": "D50",
-          "semantic": "=[Enter your cost of borrowing money =]*(1-[Tax Rate])"
-        },
-        {
-          "cell": "E50",
-          "semantic": "=[Enter your cost of borrowing money =]*(1-[Tax Rate])"
-        },
-        {
-          "cell": "F50",
-          "semantic": "=[Enter your cost of borrowing money =]*(1-[Tax Rate])"
-        },
-        {
-          "cell": "G50",
-          "semantic": "=[Enter your cost of borrowing money =]*(1-[Tax Rate])"
-        },
-        {
-          "cell": "H50",
-          "semantic": "=([Enter interest rate of debt in stable period =]+(([Enter your cost of borrowing money =]-[Enter interest rate of debt in stable period =])/5)*([L47]-H47))*(1-[Tax Rate])"
-        },
-        {
-          "cell": "I50",
-          "semantic": "=([Enter interest rate of debt in stable period =]+(([Enter your cost of borrowing money =]-[Enter interest rate of debt in stable period =])/5)*([L47]-I47))*(1-[Tax Rate])"
-        },
-        {
-          "cell": "J50",
-          "semantic": "=([Enter interest rate of debt in stable period =]+(([Enter your cost of borrowing money =]-[Enter interest rate of debt in stable period =])/5)*([L47]-J47))*(1-[Tax Rate])"
-        },
-        {
-          "cell": "K50",
-          "semantic": "=([Enter interest rate of debt in stable period =]+(([Enter your cost of borrowing money =]-[Enter interest rate of debt in stable period =])/5)*([L47]-K47))*(1-[Tax Rate])"
-        },
-        {
-          "cell": "L50",
-          "semantic": "=([Enter interest rate of debt in stable period =]+(([Enter your cost of borrowing money =]-[Enter interest rate of debt in stable period =])/5)*([L47]-L47))*(1-[Tax Rate])"
-        },
-        {
-          "cell": "C51",
-          "semantic": "=1-[Proportion of Equity]"
-        },
-        {
-          "cell": "D51",
-          "semantic": "=1-[Proportion of Equity]"
-        },
-        {
-          "cell": "E51",
-          "semantic": "=1-[Proportion of Equity]"
-        },
-        {
-          "cell": "F51",
-          "semantic": "=1-[Proportion of Equity]"
-        },
-        {
-          "cell": "G51",
-          "semantic": "=1-[Proportion of Equity]"
-        },
-        {
-          "cell": "H51",
-          "semantic": "=1-[Proportion of Equity]"
-        },
-        {
-          "cell": "I51",
-          "semantic": "=1-[Proportion of Equity]"
-        },
-        {
-          "cell": "J51",
-          "semantic": "=1-[Proportion of Equity]"
-        },
-        {
-          "cell": "K51",
-          "semantic": "=1-[Proportion of Equity]"
-        },
-        {
-          "cell": "L51",
-          "semantic": "=1-[Proportion of Equity]"
-        },
-        {
-          "cell": "C52",
-          "semantic": "=[Cost of Equity]*[Proportion of Equity]+[After-tax Cost of Debt]*[Proportion of Debt]"
-        },
-        {
-          "cell": "D52",
-          "semantic": "=[Cost of Equity]*[Proportion of Equity]+[After-tax Cost of Debt]*[Proportion of Debt]"
-        },
-        {
-          "cell": "E52",
-          "semantic": "=[Cost of Equity]*[Proportion of Equity]+[After-tax Cost of Debt]*[Proportion of Debt]"
-        },
-        {
-          "cell": "F52",
-          "semantic": "=[Cost of Equity]*[Proportion of Equity]+[After-tax Cost of Debt]*[Proportion of Debt]"
-        },
-        {
-          "cell": "G52",
-          "semantic": "=[Cost of Equity]*[Proportion of Equity]+[After-tax Cost of Debt]*[Proportion of Debt]"
-        },
-        {
-          "cell": "H52",
-          "semantic": "=[Cost of Equity]*[Proportion of Equity]+[After-tax Cost of Debt]*[Proportion of Debt]"
-        },
-        {
-          "cell": "I52",
-          "semantic": "=[Cost of Equity]*[Proportion of Equity]+[After-tax Cost of Debt]*[Proportion of Debt]"
-        },
-        {
-          "cell": "J52",
-          "semantic": "=[Cost of Equity]*[Proportion of Equity]+[After-tax Cost of Debt]*[Proportion of Debt]"
-        },
-        {
-          "cell": "K52",
-          "semantic": "=[Cost of Equity]*[Proportion of Equity]+[After-tax Cost of Debt]*[Proportion of Debt]"
-        },
-        {
-          "cell": "L52",
-          "semantic": "=[Cost of Equity]*[Proportion of Equity]+[After-tax Cost of Debt]*[Proportion of Debt]"
-        },
-        {
-          "cell": "C53",
-          "semantic": "=1+[Cost of Capital]"
-        },
-        {
-          "cell": "D53",
-          "semantic": "=[Cumulative WACC]*(1+[Cost of Capital])"
-        },
-        {
-          "cell": "E53",
-          "semantic": "=[Cumulative WACC]*(1+[Cost of Capital])"
-        },
-        {
-          "cell": "F53",
-          "semantic": "=[Cumulative WACC]*(1+[Cost of Capital])"
-        },
-        {
-          "cell": "G53",
-          "semantic": "=[Cumulative WACC]*(1+[Cost of Capital])"
-        },
-        {
-          "cell": "H53",
-          "semantic": "=[Cumulative WACC]*(1+[Cost of Capital])"
-        },
-        {
-          "cell": "I53",
-          "semantic": "=[Cumulative WACC]*(1+[Cost of Capital])"
-        },
-        {
-          "cell": "J53",
-          "semantic": "=[Cumulative WACC]*(1+[Cost of Capital])"
-        },
-        {
-          "cell": "K53",
-          "semantic": "=[Cumulative WACC]*(1+[Cost of Capital])"
-        },
-        {
-          "cell": "L53",
-          "semantic": "=[Cumulative WACC]*(1+[Cost of Capital])"
-        },
-        {
-          "cell": "C55",
-          "semantic": "=[= FCFF]/[Cumulative WACC]"
-        },
-        {
-          "cell": "D55",
-          "semantic": "=[= FCFF]/[Cumulative WACC]"
-        },
-        {
-          "cell": "E55",
-          "semantic": "=[= FCFF]/[Cumulative WACC]"
-        },
-        {
-          "cell": "F55",
-          "semantic": "=[= FCFF]/[Cumulative WACC]"
-        },
-        {
-          "cell": "G55",
-          "semantic": "=[= FCFF]/[Cumulative WACC]"
-        },
-        {
-          "cell": "H55",
-          "semantic": "=[= FCFF]/[Cumulative WACC]"
-        },
-        {
-          "cell": "I55",
-          "semantic": "=[= FCFF]/[Cumulative WACC]"
-        },
-        {
-          "cell": "J55",
-          "semantic": "=[= FCFF]/[Cumulative WACC]"
-        },
-        {
-          "cell": "K55",
-          "semantic": "=[= FCFF]/[Cumulative WACC]"
-        },
-        {
-          "cell": "L55",
-          "semantic": "=([= FCFF]+[Terminal Value (in '05)])/[Cumulative WACC]"
-        },
-        {
-          "cell": "C58",
-          "semantic": "=SUM([Present Value]:[Present Value])"
-        },
-        {
-          "cell": "C59",
-          "semantic": "=[Enter the value of current debt outstanding =]"
-        },
-        {
-          "cell": "C60",
-          "semantic": "=[Value of Firm]-[- Value of Debt]"
-        },
-        {
-          "cell": "C61",
-          "semantic": "=[Value of Equity]/[Enter the number of shares outstanding =]"
-        },
-        {
-          "cell": "C65",
-          "semantic": "=[Value of Firm]"
-        },
-        {
-          "cell": "D65",
-          "semantic": "=SUM([Present Value]:[Present Value])*[Cumulative WACC]"
-        },
-        {
-          "cell": "E65",
-          "semantic": "=SUM([Present Value]:[Present Value])*[Cumulative WACC]"
-        },
-        {
-          "cell": "F65",
-          "semantic": "=SUM([Present Value]:[Present Value])*[Cumulative WACC]"
-        },
-        {
-          "cell": "G65",
-          "semantic": "=SUM([Present Value]:[Present Value])*[Cumulative WACC]"
-        },
-        {
-          "cell": "H65",
-          "semantic": "=SUM([Present Value]:[Present Value])*[Cumulative WACC]"
-        },
-        {
-          "cell": "I65",
-          "semantic": "=SUM([Present Value]:[Present Value])*[Cumulative WACC]"
-        },
-        {
-          "cell": "J65",
-          "semantic": "=SUM([Present Value]:[Present Value])*[Cumulative WACC]"
-        },
-        {
-          "cell": "K65",
-          "semantic": "=SUM([Present Value]:[Present Value])*[Cumulative WACC]"
-        },
-        {
-          "cell": "L65",
-          "semantic": "=SUM([Present Value]:[Present Value])*[Cumulative WACC]"
-        },
-        {
-          "cell": "C66",
-          "semantic": "=[Proportion of Debt]*[Value of Firm by year]"
-        },
-        {
-          "cell": "D66",
-          "semantic": "=[Proportion of Debt]*[Value of Firm by year]"
-        },
-        {
-          "cell": "E66",
-          "semantic": "=[Proportion of Debt]*[Value of Firm by year]"
-        },
-        {
-          "cell": "F66",
-          "semantic": "=[Proportion of Debt]*[Value of Firm by year]"
-        },
-        {
-          "cell": "G66",
-          "semantic": "=[Proportion of Debt]*[Value of Firm by year]"
-        },
-        {
-          "cell": "H66",
-          "semantic": "=[Proportion of Debt]*[Value of Firm by year]"
-        },
-        {
-          "cell": "I66",
-          "semantic": "=[Proportion of Debt]*[Value of Firm by year]"
-        },
-        {
-          "cell": "J66",
-          "semantic": "=[Proportion of Debt]*[Value of Firm by year]"
-        },
-        {
-          "cell": "K66",
-          "semantic": "=[Proportion of Debt]*[Value of Firm by year]"
-        },
-        {
-          "cell": "L66",
-          "semantic": "=[Proportion of Debt]*[Value of Firm by year]"
-        }
-      ],
-      "formula_count": 237,
-      "semantic_count": 227
+      ]
     },
     {
       "sheet": "EVA Valuation",
       "label_map": {
         "row_label_col": 1,
-        "header_row": 1,
         "row_labels": {
           "2": "='FCFF Valuation'!A40",
           "3": "- WACC (CI)",
@@ -2197,22 +1279,7 @@
           "20": "Ending",
           "22": "Cumulated WACC"
         },
-        "col_labels": {
-          "2": "='FCFF Valuation'!B30",
-          "3": "='FCFF Valuation'!C30",
-          "4": "='FCFF Valuation'!D30",
-          "5": "='FCFF Valuation'!E30",
-          "6": "='FCFF Valuation'!F30",
-          "7": "='FCFF Valuation'!G30",
-          "8": "='FCFF Valuation'!H30",
-          "9": "='FCFF Valuation'!I30",
-          "10": "='FCFF Valuation'!J30",
-          "11": "='FCFF Valuation'!K30",
-          "12": "='FCFF Valuation'!L30",
-          "13": "Terminal Year"
-        },
-        "row_label_count": 18,
-        "col_label_count": 12
+        "row_label_count": 18
       },
       "formulas": [
         {
@@ -2273,1435 +1340,807 @@
         {
           "cell": "A2",
           "formula": "='FCFF Valuation'!A40",
-          "semantic": "=[INPUTS FOR VALUATION × EBIT (1-t) × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!A40"
         },
         {
           "cell": "B2",
           "formula": "='FCFF Valuation'!B40",
-          "semantic": "=[EBIT (1-t) × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!B40"
         },
         {
           "cell": "C2",
           "formula": "='FCFF Valuation'!C40",
-          "semantic": "=[EBIT (1-t) × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!C40"
         },
         {
           "cell": "D2",
           "formula": "='FCFF Valuation'!D40",
-          "semantic": "=[EBIT (1-t) × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!D40"
         },
         {
           "cell": "E2",
           "formula": "='FCFF Valuation'!E40",
-          "semantic": "=[EBIT (1-t) × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!E40"
         },
         {
           "cell": "F2",
           "formula": "='FCFF Valuation'!F40",
-          "semantic": "=[EBIT (1-t) × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!F40"
         },
         {
           "cell": "G2",
           "formula": "='FCFF Valuation'!G40",
-          "semantic": "=[EBIT (1-t) × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!G40"
         },
         {
           "cell": "H2",
           "formula": "='FCFF Valuation'!H40",
-          "semantic": "=[EBIT (1-t) × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!H40"
         },
         {
           "cell": "I2",
           "formula": "='FCFF Valuation'!I40",
-          "semantic": "=[EBIT (1-t) × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!I40"
         },
         {
           "cell": "J2",
           "formula": "='FCFF Valuation'!J40",
-          "semantic": "=[EBIT (1-t) × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!J40"
         },
         {
           "cell": "K2",
           "formula": "='FCFF Valuation'!K40",
-          "semantic": "=[EBIT (1-t) × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!K40"
         },
         {
           "cell": "L2",
           "formula": "='FCFF Valuation'!L40",
-          "semantic": "=[EBIT (1-t) × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!L40"
         },
         {
           "cell": "M2",
           "formula": "=L2*(1+'FCFF Valuation'!E23)",
-          "semantic": "=[='FCFF Valuation'!L30 × ='FCFF Valuation'!A40]*(1+[Enter the growth rate in revenues = × @FCFF Valuation])"
+          "semantic": "=[='FCFF Valuation'!A40]*(1+'FCFF Valuation'!E23)"
         },
         {
           "cell": "C3",
           "formula": "=C12*C17",
-          "semantic": "=[='FCFF Valuation'!C30 × WACC]*[='FCFF Valuation'!C30 × Initial]"
+          "semantic": "=[WACC]*[Initial]"
         },
         {
           "cell": "D3",
           "formula": "=D12*D17",
-          "semantic": "=[='FCFF Valuation'!D30 × WACC]*[='FCFF Valuation'!D30 × Initial]"
+          "semantic": "=[WACC]*[Initial]"
         },
         {
           "cell": "E3",
           "formula": "=E12*E17",
-          "semantic": "=[='FCFF Valuation'!E30 × WACC]*[='FCFF Valuation'!E30 × Initial]"
+          "semantic": "=[WACC]*[Initial]"
         },
         {
           "cell": "F3",
           "formula": "=F12*F17",
-          "semantic": "=[='FCFF Valuation'!F30 × WACC]*[='FCFF Valuation'!F30 × Initial]"
+          "semantic": "=[WACC]*[Initial]"
         },
         {
           "cell": "G3",
           "formula": "=G12*G17",
-          "semantic": "=[='FCFF Valuation'!G30 × WACC]*[='FCFF Valuation'!G30 × Initial]"
+          "semantic": "=[WACC]*[Initial]"
         },
         {
           "cell": "H3",
           "formula": "=H12*H17",
-          "semantic": "=[='FCFF Valuation'!H30 × WACC]*[='FCFF Valuation'!H30 × Initial]"
+          "semantic": "=[WACC]*[Initial]"
         },
         {
           "cell": "I3",
           "formula": "=I12*I17",
-          "semantic": "=[='FCFF Valuation'!I30 × WACC]*[='FCFF Valuation'!I30 × Initial]"
+          "semantic": "=[WACC]*[Initial]"
         },
         {
           "cell": "J3",
           "formula": "=J12*J17",
-          "semantic": "=[='FCFF Valuation'!J30 × WACC]*[='FCFF Valuation'!J30 × Initial]"
+          "semantic": "=[WACC]*[Initial]"
         },
         {
           "cell": "K3",
           "formula": "=K12*K17",
-          "semantic": "=[='FCFF Valuation'!K30 × WACC]*[='FCFF Valuation'!K30 × Initial]"
+          "semantic": "=[WACC]*[Initial]"
         },
         {
           "cell": "L3",
           "formula": "=L12*L17",
-          "semantic": "=[='FCFF Valuation'!L30 × WACC]*[='FCFF Valuation'!L30 × Initial]"
+          "semantic": "=[WACC]*[Initial]"
         },
         {
           "cell": "M3",
           "formula": "=M14*L12",
-          "semantic": "=[Terminal Year × Capital Invested]*[='FCFF Valuation'!L30 × WACC]"
+          "semantic": "=[Capital Invested]*[WACC]"
         },
         {
           "cell": "C4",
           "formula": "=C2-C3",
-          "semantic": "=[='FCFF Valuation'!C30 × ='FCFF Valuation'!A40]-[='FCFF Valuation'!C30 × - WACC (CI)]"
+          "semantic": "=[='FCFF Valuation'!A40]-[- WACC (CI)]"
         },
         {
           "cell": "D4",
           "formula": "=D2-D3",
-          "semantic": "=[='FCFF Valuation'!D30 × ='FCFF Valuation'!A40]-[='FCFF Valuation'!D30 × - WACC (CI)]"
+          "semantic": "=[='FCFF Valuation'!A40]-[- WACC (CI)]"
         },
         {
           "cell": "E4",
           "formula": "=E2-E3",
-          "semantic": "=[='FCFF Valuation'!E30 × ='FCFF Valuation'!A40]-[='FCFF Valuation'!E30 × - WACC (CI)]"
+          "semantic": "=[='FCFF Valuation'!A40]-[- WACC (CI)]"
         },
         {
           "cell": "F4",
           "formula": "=F2-F3",
-          "semantic": "=[='FCFF Valuation'!F30 × ='FCFF Valuation'!A40]-[='FCFF Valuation'!F30 × - WACC (CI)]"
+          "semantic": "=[='FCFF Valuation'!A40]-[- WACC (CI)]"
         },
         {
           "cell": "G4",
           "formula": "=G2-G3",
-          "semantic": "=[='FCFF Valuation'!G30 × ='FCFF Valuation'!A40]-[='FCFF Valuation'!G30 × - WACC (CI)]"
+          "semantic": "=[='FCFF Valuation'!A40]-[- WACC (CI)]"
         },
         {
           "cell": "H4",
           "formula": "=H2-H3",
-          "semantic": "=[='FCFF Valuation'!H30 × ='FCFF Valuation'!A40]-[='FCFF Valuation'!H30 × - WACC (CI)]"
+          "semantic": "=[='FCFF Valuation'!A40]-[- WACC (CI)]"
         },
         {
           "cell": "I4",
           "formula": "=I2-I3",
-          "semantic": "=[='FCFF Valuation'!I30 × ='FCFF Valuation'!A40]-[='FCFF Valuation'!I30 × - WACC (CI)]"
+          "semantic": "=[='FCFF Valuation'!A40]-[- WACC (CI)]"
         },
         {
           "cell": "J4",
           "formula": "=J2-J3",
-          "semantic": "=[='FCFF Valuation'!J30 × ='FCFF Valuation'!A40]-[='FCFF Valuation'!J30 × - WACC (CI)]"
+          "semantic": "=[='FCFF Valuation'!A40]-[- WACC (CI)]"
         },
         {
           "cell": "K4",
           "formula": "=K2-K3",
-          "semantic": "=[='FCFF Valuation'!K30 × ='FCFF Valuation'!A40]-[='FCFF Valuation'!K30 × - WACC (CI)]"
+          "semantic": "=[='FCFF Valuation'!A40]-[- WACC (CI)]"
         },
         {
           "cell": "L4",
           "formula": "=L2-L3",
-          "semantic": "=[='FCFF Valuation'!L30 × ='FCFF Valuation'!A40]-[='FCFF Valuation'!L30 × - WACC (CI)]"
+          "semantic": "=[='FCFF Valuation'!A40]-[- WACC (CI)]"
         },
         {
           "cell": "M4",
           "formula": "=M2-M3",
-          "semantic": "=[Terminal Year × ='FCFF Valuation'!A40]-[Terminal Year × - WACC (CI)]"
+          "semantic": "=[='FCFF Valuation'!A40]-[- WACC (CI)]"
         },
         {
           "cell": "L5",
           "formula": "=M4/('FCFF Valuation'!L52-'FCFF Valuation'!E23)",
-          "semantic": "=[Terminal Year × EVA]/([Cost of Capital × @FCFF Valuation]-[Enter the growth rate in revenues = × @FCFF Valuation])"
+          "semantic": "=[EVA]/('FCFF Valuation'!L52-'FCFF Valuation'!E23)"
         },
         {
           "cell": "C6",
           "formula": "=C4/C22",
-          "semantic": "=[='FCFF Valuation'!C30 × EVA]/[='FCFF Valuation'!C30 × Cumulated WACC]"
+          "semantic": "=[EVA]/[Cumulated WACC]"
         },
         {
           "cell": "D6",
           "formula": "=D4/D22",
-          "semantic": "=[='FCFF Valuation'!D30 × EVA]/[='FCFF Valuation'!D30 × Cumulated WACC]"
+          "semantic": "=[EVA]/[Cumulated WACC]"
         },
         {
           "cell": "E6",
           "formula": "=E4/E22",
-          "semantic": "=[='FCFF Valuation'!E30 × EVA]/[='FCFF Valuation'!E30 × Cumulated WACC]"
+          "semantic": "=[EVA]/[Cumulated WACC]"
         },
         {
           "cell": "F6",
           "formula": "=F4/F22",
-          "semantic": "=[='FCFF Valuation'!F30 × EVA]/[='FCFF Valuation'!F30 × Cumulated WACC]"
+          "semantic": "=[EVA]/[Cumulated WACC]"
         },
         {
           "cell": "G6",
           "formula": "=G4/G22",
-          "semantic": "=[='FCFF Valuation'!G30 × EVA]/[='FCFF Valuation'!G30 × Cumulated WACC]"
+          "semantic": "=[EVA]/[Cumulated WACC]"
         },
         {
           "cell": "H6",
           "formula": "=H4/H22",
-          "semantic": "=[='FCFF Valuation'!H30 × EVA]/[='FCFF Valuation'!H30 × Cumulated WACC]"
+          "semantic": "=[EVA]/[Cumulated WACC]"
         },
         {
           "cell": "I6",
           "formula": "=I4/I22",
-          "semantic": "=[='FCFF Valuation'!I30 × EVA]/[='FCFF Valuation'!I30 × Cumulated WACC]"
+          "semantic": "=[EVA]/[Cumulated WACC]"
         },
         {
           "cell": "J6",
           "formula": "=J4/J22",
-          "semantic": "=[='FCFF Valuation'!J30 × EVA]/[='FCFF Valuation'!J30 × Cumulated WACC]"
+          "semantic": "=[EVA]/[Cumulated WACC]"
         },
         {
           "cell": "K6",
           "formula": "=K4/K22",
-          "semantic": "=[='FCFF Valuation'!K30 × EVA]/[='FCFF Valuation'!K30 × Cumulated WACC]"
+          "semantic": "=[EVA]/[Cumulated WACC]"
         },
         {
           "cell": "L6",
           "formula": "=(L4+L5)/L22",
-          "semantic": "=([='FCFF Valuation'!L30 × EVA]+[='FCFF Valuation'!L30 × Terminal EVA])/[='FCFF Valuation'!L30 × Cumulated WACC]"
+          "semantic": "=([EVA]+[Terminal EVA])/[Cumulated WACC]"
         },
         {
           "cell": "B7",
           "formula": "=SUM(C6:L6)",
-          "semantic": "=SUM([='FCFF Valuation'!C30 × PV]:[='FCFF Valuation'!L30 × PV])"
+          "semantic": "=SUM([PV]:[PV])"
         },
         {
           "cell": "B8",
           "formula": "=B17",
-          "semantic": "=[='FCFF Valuation'!B30 × Initial]"
+          "semantic": "=[Initial]"
         },
         {
           "cell": "B9",
           "formula": "=(M14-L20)/L22",
-          "semantic": "=([Terminal Year × Capital Invested]-[='FCFF Valuation'!L30 × Ending])/[='FCFF Valuation'!L30 × Cumulated WACC]"
+          "semantic": "=([Capital Invested]-[Ending])/[Cumulated WACC]"
         },
         {
           "cell": "B10",
           "formula": "=SUM(B7:B9)",
-          "semantic": "=SUM([='FCFF Valuation'!B30 × PV of EVA]:[='FCFF Valuation'!B30 × + PV of Chg Capital in Yr 10])"
+          "semantic": "=SUM([PV of EVA]:[+ PV of Chg Capital in Yr 10])"
         },
         {
           "cell": "C12",
           "formula": "='FCFF Valuation'!C52",
-          "semantic": "=[Cost of Capital × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!C52"
         },
         {
           "cell": "D12",
           "formula": "='FCFF Valuation'!D52",
-          "semantic": "=[Cost of Capital × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!D52"
         },
         {
           "cell": "E12",
           "formula": "='FCFF Valuation'!E52",
-          "semantic": "=[Cost of Capital × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!E52"
         },
         {
           "cell": "F12",
           "formula": "='FCFF Valuation'!F52",
-          "semantic": "=[Cost of Capital × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!F52"
         },
         {
           "cell": "G12",
           "formula": "='FCFF Valuation'!G52",
-          "semantic": "=[Cost of Capital × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!G52"
         },
         {
           "cell": "H12",
           "formula": "='FCFF Valuation'!H52",
-          "semantic": "=[Cost of Capital × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!H52"
         },
         {
           "cell": "I12",
           "formula": "='FCFF Valuation'!I52",
-          "semantic": "=[Cost of Capital × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!I52"
         },
         {
           "cell": "J12",
           "formula": "='FCFF Valuation'!J52",
-          "semantic": "=[Cost of Capital × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!J52"
         },
         {
           "cell": "K12",
           "formula": "='FCFF Valuation'!K52",
-          "semantic": "=[Cost of Capital × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!K52"
         },
         {
           "cell": "L12",
           "formula": "='FCFF Valuation'!L52",
-          "semantic": "=[Cost of Capital × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!L52"
         },
         {
           "cell": "M12",
           "formula": "=L12",
-          "semantic": "=[='FCFF Valuation'!L30 × WACC]"
+          "semantic": "=[WACC]"
         },
         {
           "cell": "C13",
           "formula": "=C2/C17",
-          "semantic": "=[='FCFF Valuation'!C30 × ='FCFF Valuation'!A40]/[='FCFF Valuation'!C30 × Initial]"
+          "semantic": "=[='FCFF Valuation'!A40]/[Initial]"
         },
         {
           "cell": "D13",
           "formula": "=D2/D17",
-          "semantic": "=[='FCFF Valuation'!D30 × ='FCFF Valuation'!A40]/[='FCFF Valuation'!D30 × Initial]"
+          "semantic": "=[='FCFF Valuation'!A40]/[Initial]"
         },
         {
           "cell": "E13",
           "formula": "=E2/E17",
-          "semantic": "=[='FCFF Valuation'!E30 × ='FCFF Valuation'!A40]/[='FCFF Valuation'!E30 × Initial]"
+          "semantic": "=[='FCFF Valuation'!A40]/[Initial]"
         },
         {
           "cell": "F13",
           "formula": "=F2/F17",
-          "semantic": "=[='FCFF Valuation'!F30 × ='FCFF Valuation'!A40]/[='FCFF Valuation'!F30 × Initial]"
+          "semantic": "=[='FCFF Valuation'!A40]/[Initial]"
         },
         {
           "cell": "G13",
           "formula": "=G2/G17",
-          "semantic": "=[='FCFF Valuation'!G30 × ='FCFF Valuation'!A40]/[='FCFF Valuation'!G30 × Initial]"
+          "semantic": "=[='FCFF Valuation'!A40]/[Initial]"
         },
         {
           "cell": "H13",
           "formula": "=H2/H17",
-          "semantic": "=[='FCFF Valuation'!H30 × ='FCFF Valuation'!A40]/[='FCFF Valuation'!H30 × Initial]"
+          "semantic": "=[='FCFF Valuation'!A40]/[Initial]"
         },
         {
           "cell": "I13",
           "formula": "=I2/I17",
-          "semantic": "=[='FCFF Valuation'!I30 × ='FCFF Valuation'!A40]/[='FCFF Valuation'!I30 × Initial]"
+          "semantic": "=[='FCFF Valuation'!A40]/[Initial]"
         },
         {
           "cell": "J13",
           "formula": "=J2/J17",
-          "semantic": "=[='FCFF Valuation'!J30 × ='FCFF Valuation'!A40]/[='FCFF Valuation'!J30 × Initial]"
+          "semantic": "=[='FCFF Valuation'!A40]/[Initial]"
         },
         {
           "cell": "K13",
           "formula": "=K2/K17",
-          "semantic": "=[='FCFF Valuation'!K30 × ='FCFF Valuation'!A40]/[='FCFF Valuation'!K30 × Initial]"
+          "semantic": "=[='FCFF Valuation'!A40]/[Initial]"
         },
         {
           "cell": "L13",
           "formula": "=L2/L17",
-          "semantic": "=[='FCFF Valuation'!L30 × ='FCFF Valuation'!A40]/[='FCFF Valuation'!L30 × Initial]"
+          "semantic": "=[='FCFF Valuation'!A40]/[Initial]"
         },
         {
           "cell": "M13",
           "formula": "='FCFF Valuation'!E23/(('FCFF Valuation'!L42-'FCFF Valuation'!L41+'FCFF Valuation'!L43)/'FCFF Valuation'!L40)",
-          "semantic": "=[Enter the growth rate in revenues = × @FCFF Valuation]/(([- Capital Expenditures × @FCFF Valuation]-[+ Depreciation × @FCFF Valuation]+[- Change in  WC × @FCFF Valuation])/[EBIT (1-t) × @FCFF Valuation])"
+          "semantic": "='FCFF Valuation'!E23/(('FCFF Valuation'!L42-'FCFF Valuation'!L41+'FCFF Valuation'!L43)/'FCFF Valuation'!L40)"
         },
         {
           "cell": "C14",
           "formula": "=C17",
-          "semantic": "=[='FCFF Valuation'!C30 × Initial]"
+          "semantic": "=[Initial]"
         },
         {
           "cell": "D14",
           "formula": "=D17",
-          "semantic": "=[='FCFF Valuation'!D30 × Initial]"
+          "semantic": "=[Initial]"
         },
         {
           "cell": "E14",
           "formula": "=E17",
-          "semantic": "=[='FCFF Valuation'!E30 × Initial]"
+          "semantic": "=[Initial]"
         },
         {
           "cell": "F14",
           "formula": "=F17",
-          "semantic": "=[='FCFF Valuation'!F30 × Initial]"
+          "semantic": "=[Initial]"
         },
         {
           "cell": "G14",
           "formula": "=G17",
-          "semantic": "=[='FCFF Valuation'!G30 × Initial]"
+          "semantic": "=[Initial]"
         },
         {
           "cell": "H14",
           "formula": "=H17",
-          "semantic": "=[='FCFF Valuation'!H30 × Initial]"
+          "semantic": "=[Initial]"
         },
         {
           "cell": "I14",
           "formula": "=I17",
-          "semantic": "=[='FCFF Valuation'!I30 × Initial]"
+          "semantic": "=[Initial]"
         },
         {
           "cell": "J14",
           "formula": "=J17",
-          "semantic": "=[='FCFF Valuation'!J30 × Initial]"
+          "semantic": "=[Initial]"
         },
         {
           "cell": "K14",
           "formula": "=K17",
-          "semantic": "=[='FCFF Valuation'!K30 × Initial]"
+          "semantic": "=[Initial]"
         },
         {
           "cell": "L14",
           "formula": "=L17",
-          "semantic": "=[='FCFF Valuation'!L30 × Initial]"
+          "semantic": "=[Initial]"
         },
         {
           "cell": "M14",
           "formula": "=M2/M13",
-          "semantic": "=[Terminal Year × ='FCFF Valuation'!A40]/[Terminal Year × ROC]"
+          "semantic": "=[='FCFF Valuation'!A40]/[ROC]"
         },
         {
           "cell": "B17",
           "formula": "='FCFF Valuation'!D4",
-          "semantic": "=[Enter current capital invested in the firm = × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'![EVA]"
         },
         {
           "cell": "C17",
           "formula": "=B20",
-          "semantic": "=[='FCFF Valuation'!B30 × Ending]"
+          "semantic": "=[Ending]"
         },
         {
           "cell": "D17",
           "formula": "=C20",
-          "semantic": "=[='FCFF Valuation'!C30 × Ending]"
+          "semantic": "=[Ending]"
         },
         {
           "cell": "E17",
           "formula": "=D20",
-          "semantic": "=[='FCFF Valuation'!D30 × Ending]"
+          "semantic": "=[Ending]"
         },
         {
           "cell": "F17",
           "formula": "=E20",
-          "semantic": "=[='FCFF Valuation'!E30 × Ending]"
+          "semantic": "=[Ending]"
         },
         {
           "cell": "G17",
           "formula": "=F20",
-          "semantic": "=[='FCFF Valuation'!F30 × Ending]"
+          "semantic": "=[Ending]"
         },
         {
           "cell": "H17",
           "formula": "=G20",
-          "semantic": "=[='FCFF Valuation'!G30 × Ending]"
+          "semantic": "=[Ending]"
         },
         {
           "cell": "I17",
           "formula": "=H20",
-          "semantic": "=[='FCFF Valuation'!H30 × Ending]"
+          "semantic": "=[Ending]"
         },
         {
           "cell": "J17",
           "formula": "=I20",
-          "semantic": "=[='FCFF Valuation'!I30 × Ending]"
+          "semantic": "=[Ending]"
         },
         {
           "cell": "K17",
           "formula": "=J20",
-          "semantic": "=[='FCFF Valuation'!J30 × Ending]"
+          "semantic": "=[Ending]"
         },
         {
           "cell": "L17",
           "formula": "=K20",
-          "semantic": "=[='FCFF Valuation'!K30 × Ending]"
+          "semantic": "=[Ending]"
         },
         {
           "cell": "C18",
           "formula": "='FCFF Valuation'!C42-'FCFF Valuation'!C41",
-          "semantic": "=[- Capital Expenditures × @FCFF Valuation]-[+ Depreciation × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!C42-'FCFF Valuation'!C41"
         },
         {
           "cell": "D18",
           "formula": "='FCFF Valuation'!D42-'FCFF Valuation'!D41",
-          "semantic": "=[- Capital Expenditures × @FCFF Valuation]-[+ Depreciation × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!D42-'FCFF Valuation'!D41"
         },
         {
           "cell": "E18",
           "formula": "='FCFF Valuation'!E42-'FCFF Valuation'!E41",
-          "semantic": "=[- Capital Expenditures × @FCFF Valuation]-[+ Depreciation × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!E42-'FCFF Valuation'!E41"
         },
         {
           "cell": "F18",
           "formula": "='FCFF Valuation'!F42-'FCFF Valuation'!F41",
-          "semantic": "=[- Capital Expenditures × @FCFF Valuation]-[+ Depreciation × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!F42-'FCFF Valuation'!F41"
         },
         {
           "cell": "G18",
           "formula": "='FCFF Valuation'!G42-'FCFF Valuation'!G41",
-          "semantic": "=[- Capital Expenditures × @FCFF Valuation]-[+ Depreciation × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!G42-'FCFF Valuation'!G41"
         },
         {
           "cell": "H18",
           "formula": "='FCFF Valuation'!H42-'FCFF Valuation'!H41",
-          "semantic": "=[- Capital Expenditures × @FCFF Valuation]-[+ Depreciation × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!H42-'FCFF Valuation'!H41"
         },
         {
           "cell": "I18",
           "formula": "='FCFF Valuation'!I42-'FCFF Valuation'!I41",
-          "semantic": "=[- Capital Expenditures × @FCFF Valuation]-[+ Depreciation × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!I42-'FCFF Valuation'!I41"
         },
         {
           "cell": "J18",
           "formula": "='FCFF Valuation'!J42-'FCFF Valuation'!J41",
-          "semantic": "=[- Capital Expenditures × @FCFF Valuation]-[+ Depreciation × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!J42-'FCFF Valuation'!J41"
         },
         {
           "cell": "K18",
           "formula": "='FCFF Valuation'!K42-'FCFF Valuation'!K41",
-          "semantic": "=[- Capital Expenditures × @FCFF Valuation]-[+ Depreciation × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!K42-'FCFF Valuation'!K41"
         },
         {
           "cell": "L18",
           "formula": "='FCFF Valuation'!L42-'FCFF Valuation'!L41",
-          "semantic": "=[- Capital Expenditures × @FCFF Valuation]-[+ Depreciation × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!L42-'FCFF Valuation'!L41"
         },
         {
           "cell": "C19",
           "formula": "='FCFF Valuation'!C43",
-          "semantic": "=[- Change in  WC × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!C43"
         },
         {
           "cell": "D19",
           "formula": "='FCFF Valuation'!D43",
-          "semantic": "=[- Change in  WC × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!D43"
         },
         {
           "cell": "E19",
           "formula": "='FCFF Valuation'!E43",
-          "semantic": "=[- Change in  WC × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!E43"
         },
         {
           "cell": "F19",
           "formula": "='FCFF Valuation'!F43",
-          "semantic": "=[- Change in  WC × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!F43"
         },
         {
           "cell": "G19",
           "formula": "='FCFF Valuation'!G43",
-          "semantic": "=[- Change in  WC × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!G43"
         },
         {
           "cell": "H19",
           "formula": "='FCFF Valuation'!H43",
-          "semantic": "=[- Change in  WC × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!H43"
         },
         {
           "cell": "I19",
           "formula": "='FCFF Valuation'!I43",
-          "semantic": "=[- Change in  WC × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!I43"
         },
         {
           "cell": "J19",
           "formula": "='FCFF Valuation'!J43",
-          "semantic": "=[- Change in  WC × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!J43"
         },
         {
           "cell": "K19",
           "formula": "='FCFF Valuation'!K43",
-          "semantic": "=[- Change in  WC × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!K43"
         },
         {
           "cell": "L19",
           "formula": "='FCFF Valuation'!L43",
-          "semantic": "=[- Change in  WC × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!L43"
         },
         {
           "cell": "B20",
           "formula": "=B17",
-          "semantic": "=[='FCFF Valuation'!B30 × Initial]"
+          "semantic": "=[Initial]"
         },
         {
           "cell": "C20",
           "formula": "=C17+C18+C19",
-          "semantic": "=[='FCFF Valuation'!C30 × Initial]+[='FCFF Valuation'!C30 × + Net Cap Ex]+[='FCFF Valuation'!C30 × + Chg in WC]"
+          "semantic": "=[Initial]+[+ Net Cap Ex]+[+ Chg in WC]"
         },
         {
           "cell": "D20",
           "formula": "=D17+D18+D19",
-          "semantic": "=[='FCFF Valuation'!D30 × Initial]+[='FCFF Valuation'!D30 × + Net Cap Ex]+[='FCFF Valuation'!D30 × + Chg in WC]"
+          "semantic": "=[Initial]+[+ Net Cap Ex]+[+ Chg in WC]"
         },
         {
           "cell": "E20",
           "formula": "=E17+E18+E19",
-          "semantic": "=[='FCFF Valuation'!E30 × Initial]+[='FCFF Valuation'!E30 × + Net Cap Ex]+[='FCFF Valuation'!E30 × + Chg in WC]"
+          "semantic": "=[Initial]+[+ Net Cap Ex]+[+ Chg in WC]"
         },
         {
           "cell": "F20",
           "formula": "=F17+F18+F19",
-          "semantic": "=[='FCFF Valuation'!F30 × Initial]+[='FCFF Valuation'!F30 × + Net Cap Ex]+[='FCFF Valuation'!F30 × + Chg in WC]"
+          "semantic": "=[Initial]+[+ Net Cap Ex]+[+ Chg in WC]"
         },
         {
           "cell": "G20",
           "formula": "=G17+G18+G19",
-          "semantic": "=[='FCFF Valuation'!G30 × Initial]+[='FCFF Valuation'!G30 × + Net Cap Ex]+[='FCFF Valuation'!G30 × + Chg in WC]"
+          "semantic": "=[Initial]+[+ Net Cap Ex]+[+ Chg in WC]"
         },
         {
           "cell": "H20",
           "formula": "=H17+H18+H19",
-          "semantic": "=[='FCFF Valuation'!H30 × Initial]+[='FCFF Valuation'!H30 × + Net Cap Ex]+[='FCFF Valuation'!H30 × + Chg in WC]"
+          "semantic": "=[Initial]+[+ Net Cap Ex]+[+ Chg in WC]"
         },
         {
           "cell": "I20",
           "formula": "=I17+I18+I19",
-          "semantic": "=[='FCFF Valuation'!I30 × Initial]+[='FCFF Valuation'!I30 × + Net Cap Ex]+[='FCFF Valuation'!I30 × + Chg in WC]"
+          "semantic": "=[Initial]+[+ Net Cap Ex]+[+ Chg in WC]"
         },
         {
           "cell": "J20",
           "formula": "=J17+J18+J19",
-          "semantic": "=[='FCFF Valuation'!J30 × Initial]+[='FCFF Valuation'!J30 × + Net Cap Ex]+[='FCFF Valuation'!J30 × + Chg in WC]"
+          "semantic": "=[Initial]+[+ Net Cap Ex]+[+ Chg in WC]"
         },
         {
           "cell": "K20",
           "formula": "=K17+K18+K19",
-          "semantic": "=[='FCFF Valuation'!K30 × Initial]+[='FCFF Valuation'!K30 × + Net Cap Ex]+[='FCFF Valuation'!K30 × + Chg in WC]"
+          "semantic": "=[Initial]+[+ Net Cap Ex]+[+ Chg in WC]"
         },
         {
           "cell": "L20",
           "formula": "=L17+L18+L19",
-          "semantic": "=[='FCFF Valuation'!L30 × Initial]+[='FCFF Valuation'!L30 × + Net Cap Ex]+[='FCFF Valuation'!L30 × + Chg in WC]"
+          "semantic": "=[Initial]+[+ Net Cap Ex]+[+ Chg in WC]"
         },
         {
           "cell": "C22",
           "formula": "='FCFF Valuation'!C53",
-          "semantic": "=[Cumulative WACC × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!C53"
         },
         {
           "cell": "D22",
           "formula": "='FCFF Valuation'!D53",
-          "semantic": "=[Cumulative WACC × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!D53"
         },
         {
           "cell": "E22",
           "formula": "='FCFF Valuation'!E53",
-          "semantic": "=[Cumulative WACC × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!E53"
         },
         {
           "cell": "F22",
           "formula": "='FCFF Valuation'!F53",
-          "semantic": "=[Cumulative WACC × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!F53"
         },
         {
           "cell": "G22",
           "formula": "='FCFF Valuation'!G53",
-          "semantic": "=[Cumulative WACC × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!G53"
         },
         {
           "cell": "H22",
           "formula": "='FCFF Valuation'!H53",
-          "semantic": "=[Cumulative WACC × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!H53"
         },
         {
           "cell": "I22",
           "formula": "='FCFF Valuation'!I53",
-          "semantic": "=[Cumulative WACC × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!I53"
         },
         {
           "cell": "J22",
           "formula": "='FCFF Valuation'!J53",
-          "semantic": "=[Cumulative WACC × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!J53"
         },
         {
           "cell": "K22",
           "formula": "='FCFF Valuation'!K53",
-          "semantic": "=[Cumulative WACC × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!K53"
         },
         {
           "cell": "L22",
           "formula": "='FCFF Valuation'!L53",
-          "semantic": "=[Cumulative WACC × @FCFF Valuation]"
+          "semantic": "='FCFF Valuation'!L53"
         }
-      ],
-      "semantic_formulas": [
-        {
-          "cell": "A2",
-          "semantic": "=[INPUTS FOR VALUATION × EBIT (1-t) × @FCFF Valuation]"
-        },
-        {
-          "cell": "B2",
-          "semantic": "=[EBIT (1-t) × @FCFF Valuation]"
-        },
-        {
-          "cell": "C2",
-          "semantic": "=[EBIT (1-t) × @FCFF Valuation]"
-        },
-        {
-          "cell": "D2",
-          "semantic": "=[EBIT (1-t) × @FCFF Valuation]"
-        },
-        {
-          "cell": "E2",
-          "semantic": "=[EBIT (1-t) × @FCFF Valuation]"
-        },
-        {
-          "cell": "F2",
-          "semantic": "=[EBIT (1-t) × @FCFF Valuation]"
-        },
-        {
-          "cell": "G2",
-          "semantic": "=[EBIT (1-t) × @FCFF Valuation]"
-        },
-        {
-          "cell": "H2",
-          "semantic": "=[EBIT (1-t) × @FCFF Valuation]"
-        },
-        {
-          "cell": "I2",
-          "semantic": "=[EBIT (1-t) × @FCFF Valuation]"
-        },
-        {
-          "cell": "J2",
-          "semantic": "=[EBIT (1-t) × @FCFF Valuation]"
-        },
-        {
-          "cell": "K2",
-          "semantic": "=[EBIT (1-t) × @FCFF Valuation]"
-        },
-        {
-          "cell": "L2",
-          "semantic": "=[EBIT (1-t) × @FCFF Valuation]"
-        },
-        {
-          "cell": "M2",
-          "semantic": "=[='FCFF Valuation'!L30 × ='FCFF Valuation'!A40]*(1+[Enter the growth rate in revenues = × @FCFF Valuation])"
-        },
-        {
-          "cell": "C3",
-          "semantic": "=[='FCFF Valuation'!C30 × WACC]*[='FCFF Valuation'!C30 × Initial]"
-        },
-        {
-          "cell": "D3",
-          "semantic": "=[='FCFF Valuation'!D30 × WACC]*[='FCFF Valuation'!D30 × Initial]"
-        },
-        {
-          "cell": "E3",
-          "semantic": "=[='FCFF Valuation'!E30 × WACC]*[='FCFF Valuation'!E30 × Initial]"
-        },
-        {
-          "cell": "F3",
-          "semantic": "=[='FCFF Valuation'!F30 × WACC]*[='FCFF Valuation'!F30 × Initial]"
-        },
-        {
-          "cell": "G3",
-          "semantic": "=[='FCFF Valuation'!G30 × WACC]*[='FCFF Valuation'!G30 × Initial]"
-        },
-        {
-          "cell": "H3",
-          "semantic": "=[='FCFF Valuation'!H30 × WACC]*[='FCFF Valuation'!H30 × Initial]"
-        },
-        {
-          "cell": "I3",
-          "semantic": "=[='FCFF Valuation'!I30 × WACC]*[='FCFF Valuation'!I30 × Initial]"
-        },
-        {
-          "cell": "J3",
-          "semantic": "=[='FCFF Valuation'!J30 × WACC]*[='FCFF Valuation'!J30 × Initial]"
-        },
-        {
-          "cell": "K3",
-          "semantic": "=[='FCFF Valuation'!K30 × WACC]*[='FCFF Valuation'!K30 × Initial]"
-        },
-        {
-          "cell": "L3",
-          "semantic": "=[='FCFF Valuation'!L30 × WACC]*[='FCFF Valuation'!L30 × Initial]"
-        },
-        {
-          "cell": "M3",
-          "semantic": "=[Terminal Year × Capital Invested]*[='FCFF Valuation'!L30 × WACC]"
-        },
-        {
-          "cell": "C4",
-          "semantic": "=[='FCFF Valuation'!C30 × ='FCFF Valuation'!A40]-[='FCFF Valuation'!C30 × - WACC (CI)]"
-        },
-        {
-          "cell": "D4",
-          "semantic": "=[='FCFF Valuation'!D30 × ='FCFF Valuation'!A40]-[='FCFF Valuation'!D30 × - WACC (CI)]"
-        },
-        {
-          "cell": "E4",
-          "semantic": "=[='FCFF Valuation'!E30 × ='FCFF Valuation'!A40]-[='FCFF Valuation'!E30 × - WACC (CI)]"
-        },
-        {
-          "cell": "F4",
-          "semantic": "=[='FCFF Valuation'!F30 × ='FCFF Valuation'!A40]-[='FCFF Valuation'!F30 × - WACC (CI)]"
-        },
-        {
-          "cell": "G4",
-          "semantic": "=[='FCFF Valuation'!G30 × ='FCFF Valuation'!A40]-[='FCFF Valuation'!G30 × - WACC (CI)]"
-        },
-        {
-          "cell": "H4",
-          "semantic": "=[='FCFF Valuation'!H30 × ='FCFF Valuation'!A40]-[='FCFF Valuation'!H30 × - WACC (CI)]"
-        },
-        {
-          "cell": "I4",
-          "semantic": "=[='FCFF Valuation'!I30 × ='FCFF Valuation'!A40]-[='FCFF Valuation'!I30 × - WACC (CI)]"
-        },
-        {
-          "cell": "J4",
-          "semantic": "=[='FCFF Valuation'!J30 × ='FCFF Valuation'!A40]-[='FCFF Valuation'!J30 × - WACC (CI)]"
-        },
-        {
-          "cell": "K4",
-          "semantic": "=[='FCFF Valuation'!K30 × ='FCFF Valuation'!A40]-[='FCFF Valuation'!K30 × - WACC (CI)]"
-        },
-        {
-          "cell": "L4",
-          "semantic": "=[='FCFF Valuation'!L30 × ='FCFF Valuation'!A40]-[='FCFF Valuation'!L30 × - WACC (CI)]"
-        },
-        {
-          "cell": "M4",
-          "semantic": "=[Terminal Year × ='FCFF Valuation'!A40]-[Terminal Year × - WACC (CI)]"
-        },
-        {
-          "cell": "L5",
-          "semantic": "=[Terminal Year × EVA]/([Cost of Capital × @FCFF Valuation]-[Enter the growth rate in revenues = × @FCFF Valuation])"
-        },
-        {
-          "cell": "C6",
-          "semantic": "=[='FCFF Valuation'!C30 × EVA]/[='FCFF Valuation'!C30 × Cumulated WACC]"
-        },
-        {
-          "cell": "D6",
-          "semantic": "=[='FCFF Valuation'!D30 × EVA]/[='FCFF Valuation'!D30 × Cumulated WACC]"
-        },
-        {
-          "cell": "E6",
-          "semantic": "=[='FCFF Valuation'!E30 × EVA]/[='FCFF Valuation'!E30 × Cumulated WACC]"
-        },
-        {
-          "cell": "F6",
-          "semantic": "=[='FCFF Valuation'!F30 × EVA]/[='FCFF Valuation'!F30 × Cumulated WACC]"
-        },
-        {
-          "cell": "G6",
-          "semantic": "=[='FCFF Valuation'!G30 × EVA]/[='FCFF Valuation'!G30 × Cumulated WACC]"
-        },
-        {
-          "cell": "H6",
-          "semantic": "=[='FCFF Valuation'!H30 × EVA]/[='FCFF Valuation'!H30 × Cumulated WACC]"
-        },
-        {
-          "cell": "I6",
-          "semantic": "=[='FCFF Valuation'!I30 × EVA]/[='FCFF Valuation'!I30 × Cumulated WACC]"
-        },
-        {
-          "cell": "J6",
-          "semantic": "=[='FCFF Valuation'!J30 × EVA]/[='FCFF Valuation'!J30 × Cumulated WACC]"
-        },
-        {
-          "cell": "K6",
-          "semantic": "=[='FCFF Valuation'!K30 × EVA]/[='FCFF Valuation'!K30 × Cumulated WACC]"
-        },
-        {
-          "cell": "L6",
-          "semantic": "=([='FCFF Valuation'!L30 × EVA]+[='FCFF Valuation'!L30 × Terminal EVA])/[='FCFF Valuation'!L30 × Cumulated WACC]"
-        },
-        {
-          "cell": "B7",
-          "semantic": "=SUM([='FCFF Valuation'!C30 × PV]:[='FCFF Valuation'!L30 × PV])"
-        },
-        {
-          "cell": "B8",
-          "semantic": "=[='FCFF Valuation'!B30 × Initial]"
-        },
-        {
-          "cell": "B9",
-          "semantic": "=([Terminal Year × Capital Invested]-[='FCFF Valuation'!L30 × Ending])/[='FCFF Valuation'!L30 × Cumulated WACC]"
-        },
-        {
-          "cell": "B10",
-          "semantic": "=SUM([='FCFF Valuation'!B30 × PV of EVA]:[='FCFF Valuation'!B30 × + PV of Chg Capital in Yr 10])"
-        },
-        {
-          "cell": "C12",
-          "semantic": "=[Cost of Capital × @FCFF Valuation]"
-        },
-        {
-          "cell": "D12",
-          "semantic": "=[Cost of Capital × @FCFF Valuation]"
-        },
-        {
-          "cell": "E12",
-          "semantic": "=[Cost of Capital × @FCFF Valuation]"
-        },
-        {
-          "cell": "F12",
-          "semantic": "=[Cost of Capital × @FCFF Valuation]"
-        },
-        {
-          "cell": "G12",
-          "semantic": "=[Cost of Capital × @FCFF Valuation]"
-        },
-        {
-          "cell": "H12",
-          "semantic": "=[Cost of Capital × @FCFF Valuation]"
-        },
-        {
-          "cell": "I12",
-          "semantic": "=[Cost of Capital × @FCFF Valuation]"
-        },
-        {
-          "cell": "J12",
-          "semantic": "=[Cost of Capital × @FCFF Valuation]"
-        },
-        {
-          "cell": "K12",
-          "semantic": "=[Cost of Capital × @FCFF Valuation]"
-        },
-        {
-          "cell": "L12",
-          "semantic": "=[Cost of Capital × @FCFF Valuation]"
-        },
-        {
-          "cell": "M12",
-          "semantic": "=[='FCFF Valuation'!L30 × WACC]"
-        },
-        {
-          "cell": "C13",
-          "semantic": "=[='FCFF Valuation'!C30 × ='FCFF Valuation'!A40]/[='FCFF Valuation'!C30 × Initial]"
-        },
-        {
-          "cell": "D13",
-          "semantic": "=[='FCFF Valuation'!D30 × ='FCFF Valuation'!A40]/[='FCFF Valuation'!D30 × Initial]"
-        },
-        {
-          "cell": "E13",
-          "semantic": "=[='FCFF Valuation'!E30 × ='FCFF Valuation'!A40]/[='FCFF Valuation'!E30 × Initial]"
-        },
-        {
-          "cell": "F13",
-          "semantic": "=[='FCFF Valuation'!F30 × ='FCFF Valuation'!A40]/[='FCFF Valuation'!F30 × Initial]"
-        },
-        {
-          "cell": "G13",
-          "semantic": "=[='FCFF Valuation'!G30 × ='FCFF Valuation'!A40]/[='FCFF Valuation'!G30 × Initial]"
-        },
-        {
-          "cell": "H13",
-          "semantic": "=[='FCFF Valuation'!H30 × ='FCFF Valuation'!A40]/[='FCFF Valuation'!H30 × Initial]"
-        },
-        {
-          "cell": "I13",
-          "semantic": "=[='FCFF Valuation'!I30 × ='FCFF Valuation'!A40]/[='FCFF Valuation'!I30 × Initial]"
-        },
-        {
-          "cell": "J13",
-          "semantic": "=[='FCFF Valuation'!J30 × ='FCFF Valuation'!A40]/[='FCFF Valuation'!J30 × Initial]"
-        },
-        {
-          "cell": "K13",
-          "semantic": "=[='FCFF Valuation'!K30 × ='FCFF Valuation'!A40]/[='FCFF Valuation'!K30 × Initial]"
-        },
-        {
-          "cell": "L13",
-          "semantic": "=[='FCFF Valuation'!L30 × ='FCFF Valuation'!A40]/[='FCFF Valuation'!L30 × Initial]"
-        },
-        {
-          "cell": "M13",
-          "semantic": "=[Enter the growth rate in revenues = × @FCFF Valuation]/(([- Capital Expenditures × @FCFF Valuation]-[+ Depreciation × @FCFF Valuation]+[- Change in  WC × @FCFF Valuation])/[EBIT (1-t) × @FCFF Valuation])"
-        },
-        {
-          "cell": "C14",
-          "semantic": "=[='FCFF Valuation'!C30 × Initial]"
-        },
-        {
-          "cell": "D14",
-          "semantic": "=[='FCFF Valuation'!D30 × Initial]"
-        },
-        {
-          "cell": "E14",
-          "semantic": "=[='FCFF Valuation'!E30 × Initial]"
-        },
-        {
-          "cell": "F14",
-          "semantic": "=[='FCFF Valuation'!F30 × Initial]"
-        },
-        {
-          "cell": "G14",
-          "semantic": "=[='FCFF Valuation'!G30 × Initial]"
-        },
-        {
-          "cell": "H14",
-          "semantic": "=[='FCFF Valuation'!H30 × Initial]"
-        },
-        {
-          "cell": "I14",
-          "semantic": "=[='FCFF Valuation'!I30 × Initial]"
-        },
-        {
-          "cell": "J14",
-          "semantic": "=[='FCFF Valuation'!J30 × Initial]"
-        },
-        {
-          "cell": "K14",
-          "semantic": "=[='FCFF Valuation'!K30 × Initial]"
-        },
-        {
-          "cell": "L14",
-          "semantic": "=[='FCFF Valuation'!L30 × Initial]"
-        },
-        {
-          "cell": "M14",
-          "semantic": "=[Terminal Year × ='FCFF Valuation'!A40]/[Terminal Year × ROC]"
-        },
-        {
-          "cell": "B17",
-          "semantic": "=[Enter current capital invested in the firm = × @FCFF Valuation]"
-        },
-        {
-          "cell": "C17",
-          "semantic": "=[='FCFF Valuation'!B30 × Ending]"
-        },
-        {
-          "cell": "D17",
-          "semantic": "=[='FCFF Valuation'!C30 × Ending]"
-        },
-        {
-          "cell": "E17",
-          "semantic": "=[='FCFF Valuation'!D30 × Ending]"
-        },
-        {
-          "cell": "F17",
-          "semantic": "=[='FCFF Valuation'!E30 × Ending]"
-        },
-        {
-          "cell": "G17",
-          "semantic": "=[='FCFF Valuation'!F30 × Ending]"
-        },
-        {
-          "cell": "H17",
-          "semantic": "=[='FCFF Valuation'!G30 × Ending]"
-        },
-        {
-          "cell": "I17",
-          "semantic": "=[='FCFF Valuation'!H30 × Ending]"
-        },
-        {
-          "cell": "J17",
-          "semantic": "=[='FCFF Valuation'!I30 × Ending]"
-        },
-        {
-          "cell": "K17",
-          "semantic": "=[='FCFF Valuation'!J30 × Ending]"
-        },
-        {
-          "cell": "L17",
-          "semantic": "=[='FCFF Valuation'!K30 × Ending]"
-        },
-        {
-          "cell": "C18",
-          "semantic": "=[- Capital Expenditures × @FCFF Valuation]-[+ Depreciation × @FCFF Valuation]"
-        },
-        {
-          "cell": "D18",
-          "semantic": "=[- Capital Expenditures × @FCFF Valuation]-[+ Depreciation × @FCFF Valuation]"
-        },
-        {
-          "cell": "E18",
-          "semantic": "=[- Capital Expenditures × @FCFF Valuation]-[+ Depreciation × @FCFF Valuation]"
-        },
-        {
-          "cell": "F18",
-          "semantic": "=[- Capital Expenditures × @FCFF Valuation]-[+ Depreciation × @FCFF Valuation]"
-        },
-        {
-          "cell": "G18",
-          "semantic": "=[- Capital Expenditures × @FCFF Valuation]-[+ Depreciation × @FCFF Valuation]"
-        },
-        {
-          "cell": "H18",
-          "semantic": "=[- Capital Expenditures × @FCFF Valuation]-[+ Depreciation × @FCFF Valuation]"
-        },
-        {
-          "cell": "I18",
-          "semantic": "=[- Capital Expenditures × @FCFF Valuation]-[+ Depreciation × @FCFF Valuation]"
-        },
-        {
-          "cell": "J18",
-          "semantic": "=[- Capital Expenditures × @FCFF Valuation]-[+ Depreciation × @FCFF Valuation]"
-        },
-        {
-          "cell": "K18",
-          "semantic": "=[- Capital Expenditures × @FCFF Valuation]-[+ Depreciation × @FCFF Valuation]"
-        },
-        {
-          "cell": "L18",
-          "semantic": "=[- Capital Expenditures × @FCFF Valuation]-[+ Depreciation × @FCFF Valuation]"
-        },
-        {
-          "cell": "C19",
-          "semantic": "=[- Change in  WC × @FCFF Valuation]"
-        },
-        {
-          "cell": "D19",
-          "semantic": "=[- Change in  WC × @FCFF Valuation]"
-        },
-        {
-          "cell": "E19",
-          "semantic": "=[- Change in  WC × @FCFF Valuation]"
-        },
-        {
-          "cell": "F19",
-          "semantic": "=[- Change in  WC × @FCFF Valuation]"
-        },
-        {
-          "cell": "G19",
-          "semantic": "=[- Change in  WC × @FCFF Valuation]"
-        },
-        {
-          "cell": "H19",
-          "semantic": "=[- Change in  WC × @FCFF Valuation]"
-        },
-        {
-          "cell": "I19",
-          "semantic": "=[- Change in  WC × @FCFF Valuation]"
-        },
-        {
-          "cell": "J19",
-          "semantic": "=[- Change in  WC × @FCFF Valuation]"
-        },
-        {
-          "cell": "K19",
-          "semantic": "=[- Change in  WC × @FCFF Valuation]"
-        },
-        {
-          "cell": "L19",
-          "semantic": "=[- Change in  WC × @FCFF Valuation]"
-        },
-        {
-          "cell": "B20",
-          "semantic": "=[='FCFF Valuation'!B30 × Initial]"
-        },
-        {
-          "cell": "C20",
-          "semantic": "=[='FCFF Valuation'!C30 × Initial]+[='FCFF Valuation'!C30 × + Net Cap Ex]+[='FCFF Valuation'!C30 × + Chg in WC]"
-        },
-        {
-          "cell": "D20",
-          "semantic": "=[='FCFF Valuation'!D30 × Initial]+[='FCFF Valuation'!D30 × + Net Cap Ex]+[='FCFF Valuation'!D30 × + Chg in WC]"
-        },
-        {
-          "cell": "E20",
-          "semantic": "=[='FCFF Valuation'!E30 × Initial]+[='FCFF Valuation'!E30 × + Net Cap Ex]+[='FCFF Valuation'!E30 × + Chg in WC]"
-        },
-        {
-          "cell": "F20",
-          "semantic": "=[='FCFF Valuation'!F30 × Initial]+[='FCFF Valuation'!F30 × + Net Cap Ex]+[='FCFF Valuation'!F30 × + Chg in WC]"
-        },
-        {
-          "cell": "G20",
-          "semantic": "=[='FCFF Valuation'!G30 × Initial]+[='FCFF Valuation'!G30 × + Net Cap Ex]+[='FCFF Valuation'!G30 × + Chg in WC]"
-        },
-        {
-          "cell": "H20",
-          "semantic": "=[='FCFF Valuation'!H30 × Initial]+[='FCFF Valuation'!H30 × + Net Cap Ex]+[='FCFF Valuation'!H30 × + Chg in WC]"
-        },
-        {
-          "cell": "I20",
-          "semantic": "=[='FCFF Valuation'!I30 × Initial]+[='FCFF Valuation'!I30 × + Net Cap Ex]+[='FCFF Valuation'!I30 × + Chg in WC]"
-        },
-        {
-          "cell": "J20",
-          "semantic": "=[='FCFF Valuation'!J30 × Initial]+[='FCFF Valuation'!J30 × + Net Cap Ex]+[='FCFF Valuation'!J30 × + Chg in WC]"
-        },
-        {
-          "cell": "K20",
-          "semantic": "=[='FCFF Valuation'!K30 × Initial]+[='FCFF Valuation'!K30 × + Net Cap Ex]+[='FCFF Valuation'!K30 × + Chg in WC]"
-        },
-        {
-          "cell": "L20",
-          "semantic": "=[='FCFF Valuation'!L30 × Initial]+[='FCFF Valuation'!L30 × + Net Cap Ex]+[='FCFF Valuation'!L30 × + Chg in WC]"
-        },
-        {
-          "cell": "C22",
-          "semantic": "=[Cumulative WACC × @FCFF Valuation]"
-        },
-        {
-          "cell": "D22",
-          "semantic": "=[Cumulative WACC × @FCFF Valuation]"
-        },
-        {
-          "cell": "E22",
-          "semantic": "=[Cumulative WACC × @FCFF Valuation]"
-        },
-        {
-          "cell": "F22",
-          "semantic": "=[Cumulative WACC × @FCFF Valuation]"
-        },
-        {
-          "cell": "G22",
-          "semantic": "=[Cumulative WACC × @FCFF Valuation]"
-        },
-        {
-          "cell": "H22",
-          "semantic": "=[Cumulative WACC × @FCFF Valuation]"
-        },
-        {
-          "cell": "I22",
-          "semantic": "=[Cumulative WACC × @FCFF Valuation]"
-        },
-        {
-          "cell": "J22",
-          "semantic": "=[Cumulative WACC × @FCFF Valuation]"
-        },
-        {
-          "cell": "K22",
-          "semantic": "=[Cumulative WACC × @FCFF Valuation]"
-        },
-        {
-          "cell": "L22",
-          "semantic": "=[Cumulative WACC × @FCFF Valuation]"
-        }
-      ],
-      "formula_count": 146,
-      "semantic_count": 135
+      ]
     },
     {
       "sheet": "Sheet3",
       "label_map": {
         "row_label_col": 1,
-        "header_row": 1,
         "row_labels": {},
-        "col_labels": {},
-        "row_label_count": 0,
-        "col_label_count": 0
+        "row_label_count": 0
       },
-      "formulas": [],
-      "semantic_formulas": [],
-      "formula_count": 0,
-      "semantic_count": 0
+      "formulas": []
     },
     {
       "sheet": "Sheet4",
       "label_map": {
         "row_label_col": 1,
-        "header_row": 1,
         "row_labels": {},
-        "col_labels": {},
-        "row_label_count": 0,
-        "col_label_count": 0
+        "row_label_count": 0
       },
-      "formulas": [],
-      "semantic_formulas": [],
-      "formula_count": 0,
-      "semantic_count": 0
+      "formulas": []
     },
     {
       "sheet": "Sheet5",
       "label_map": {
         "row_label_col": 1,
-        "header_row": 1,
         "row_labels": {},
-        "col_labels": {},
-        "row_label_count": 0,
-        "col_label_count": 0
+        "row_label_count": 0
       },
-      "formulas": [],
-      "semantic_formulas": [],
-      "formula_count": 0,
-      "semantic_count": 0
+      "formulas": []
     },
     {
       "sheet": "Sheet6",
       "label_map": {
         "row_label_col": 1,
-        "header_row": 1,
         "row_labels": {},
-        "col_labels": {},
-        "row_label_count": 0,
-        "col_label_count": 0
+        "row_label_count": 0
       },
-      "formulas": [],
-      "semantic_formulas": [],
-      "formula_count": 0,
-      "semantic_count": 0
+      "formulas": []
     },
     {
       "sheet": "Sheet7",
       "label_map": {
         "row_label_col": 1,
-        "header_row": 1,
         "row_labels": {},
-        "col_labels": {},
-        "row_label_count": 0,
-        "col_label_count": 0
+        "row_label_count": 0
       },
-      "formulas": [],
-      "semantic_formulas": [],
-      "formula_count": 0,
-      "semantic_count": 0
+      "formulas": []
     },
     {
       "sheet": "Sheet8",
       "label_map": {
         "row_label_col": 1,
-        "header_row": 1,
         "row_labels": {},
-        "col_labels": {},
-        "row_label_count": 0,
-        "col_label_count": 0
+        "row_label_count": 0
       },
-      "formulas": [],
-      "semantic_formulas": [],
-      "formula_count": 0,
-      "semantic_count": 0
+      "formulas": []
     },
     {
       "sheet": "Sheet9",
       "label_map": {
         "row_label_col": 1,
-        "header_row": 1,
         "row_labels": {},
-        "col_labels": {},
-        "row_label_count": 0,
-        "col_label_count": 0
+        "row_label_count": 0
       },
-      "formulas": [],
-      "semantic_formulas": [],
-      "formula_count": 0,
-      "semantic_count": 0
+      "formulas": []
     },
     {
       "sheet": "Sheet10",
       "label_map": {
         "row_label_col": 1,
-        "header_row": 1,
         "row_labels": {},
-        "col_labels": {},
-        "row_label_count": 0,
-        "col_label_count": 0
+        "row_label_count": 0
       },
-      "formulas": [],
-      "semantic_formulas": [],
-      "formula_count": 0,
-      "semantic_count": 0
+      "formulas": []
     },
     {
       "sheet": "Sheet11",
       "label_map": {
         "row_label_col": 1,
-        "header_row": 1,
         "row_labels": {},
-        "col_labels": {},
-        "row_label_count": 0,
-        "col_label_count": 0
+        "row_label_count": 0
       },
-      "formulas": [],
-      "semantic_formulas": [],
-      "formula_count": 0,
-      "semantic_count": 0
+      "formulas": []
     },
     {
       "sheet": "Sheet12",
       "label_map": {
         "row_label_col": 1,
-        "header_row": 1,
         "row_labels": {},
-        "col_labels": {},
-        "row_label_count": 0,
-        "col_label_count": 0
+        "row_label_count": 0
       },
-      "formulas": [],
-      "semantic_formulas": [],
-      "formula_count": 0,
-      "semantic_count": 0
+      "formulas": []
     },
     {
       "sheet": "Sheet13",
       "label_map": {
         "row_label_col": 1,
-        "header_row": 1,
         "row_labels": {},
-        "col_labels": {},
-        "row_label_count": 0,
-        "col_label_count": 0
+        "row_label_count": 0
       },
-      "formulas": [],
-      "semantic_formulas": [],
-      "formula_count": 0,
-      "semantic_count": 0
+      "formulas": []
     },
     {
       "sheet": "Sheet14",
       "label_map": {
         "row_label_col": 1,
-        "header_row": 1,
         "row_labels": {},
-        "col_labels": {},
-        "row_label_count": 0,
-        "col_label_count": 0
+        "row_label_count": 0
       },
-      "formulas": [],
-      "semantic_formulas": [],
-      "formula_count": 0,
-      "semantic_count": 0
+      "formulas": []
     },
     {
       "sheet": "Sheet15",
       "label_map": {
         "row_label_col": 1,
-        "header_row": 1,
         "row_labels": {},
-        "col_labels": {},
-        "row_label_count": 0,
-        "col_label_count": 0
+        "row_label_count": 0
       },
-      "formulas": [],
-      "semantic_formulas": [],
-      "formula_count": 0,
-      "semantic_count": 0
+      "formulas": []
     },
     {
       "sheet": "Sheet16",
       "label_map": {
         "row_label_col": 1,
-        "header_row": 1,
         "row_labels": {},
-        "col_labels": {},
-        "row_label_count": 0,
-        "col_label_count": 0
+        "row_label_count": 0
       },
-      "formulas": [],
-      "semantic_formulas": [],
-      "formula_count": 0,
-      "semantic_count": 0
+      "formulas": []
     }
   ],
   "total_formulas": 383,
-  "total_semantic": 362
+  "total_labels": 75
 }

@@ -8,7 +8,8 @@
 |---|---|
 | Routing · ownership · precedence | [`fn-router.md`](./fn-router.md) §1–§7 |
 | UI SoT | [`LAW.md`](./LAW.md) · [`uk-design/SKILL.md`](./skills/uk-design/SKILL.md) |
-| Step 1 knowledge (2026-10-06 consolidated) | [`step1/STEP1_MASTER.md`](./step1/STEP1_MASTER.md) (4 master files · 65→8 files) |
+| Step 1 knowledge (2026-10-06 v3) | [`step1/STEP1_MASTER.md`](./step1/STEP1_MASTER.md) · [`semantic_formula_catalog_v3.md`](./step1/semantic_formula_catalog_v3.md) · [`re_extract.py`](./archive/docs/excel/extracted_v2/re_extract.py) (37 files · 7,399/8,235 labeled · 89.8% · 2,460 unique labels) |
+| Step 2 domain architecture (2026-10-06) | [`step2/STEP2_DOMAIN_ARCHITECTURE.md`](./step2/STEP2_DOMAIN_ARCHITECTURE.md) (10 sections · 5 domains SOUND · 7 OQs) |
 | Business architecture | [`investment-architecture/`](./skills/investment-architecture/SKILL.md) · `ARCHITECTURE.md` §53 = Source Authority |
 | DDD decision (HOW-TO-DECIDE) | [`DDD-DECISION-FRAMEWORK.md`](archive/docs/ddd/DDD-DECISION-FRAMEWORK.md) R-101→R-112 |
 | Domain design artifacts | [`uk-domain/SKILL.md`](./skills/uk-domain/SKILL.md) (merged from uk-business, 2026-10-04) |
@@ -19,7 +20,7 @@
 ## Project
 
 - **Owner:** PC · **Stack:** Django (`uk.core`) + DDD feature (`uk.fn/fn.ctx`) + Vue-TS (`uk.vue`, `uk.fn/fn.web`)
-- **Excel corpus:** Damodaran — 37 workbooks, 223 sheets, 7,185/8,235 semantic formulas (87.3% resolved; xlrd cached-value overcount corrected)
+- **Excel corpus:** Damodaran — 37 workbooks, 223 sheets, 7,399/8,235 label-traced formulas (89.8%, v3 extraction)
 - **Language:** Vietnamese (primary) · framework: DDD
 
 ## Evidence status (2026-09-05)

@@ -9,14 +9,44 @@
 
 ## VERDICT
 
+**12 subdomain từ Damodaran corpus (37 workbooks → 7,399/8,235 labeled formulas, 89.8%):**
+
 ```
-✅ SOUND — WACC / DCF DOMAIN (Damodaran + fn-formula.md) — I-9 verified via openpyxl
-✅ SOUND — TNDN / CIT DOMAIN (VBHN_2015.pdf)
-✅ SOUND — Nghị định 91/2014 (TNDN/VAT/TNCN phúc lợi)
-✅ SOUND — TNCN Securities (TT 111/2013 Điều 11.b.2)
-✅ SOUND — VAS ACCOUNTING (TT 133/2016 EXTRACTED: 57 Điều, BCTC mẫu, CFS trực tiếp/gián tiếp)
-⚠️ SOUND WITH GAPS — IFRS CONSOLIDATION (TT 99/2025 EXTRACTED: BCTC framework, consolidated FS principles, Điều 983-1015 valuation rules; full CFS line items from TT 133/2016; consolidation methodology deferred to separate legislation)
+D-07 Risk & Return           3 files  2,384 formulas  2,368 labeled  99.3%  ✅ SOUND
+D-02 FCFF Valuation         7 files  2,273 formulas  1,918 labeled  84.4%  ✅ SOUND
+D-02 EVA Valuation          2 files    766 formulas    615 labeled  80.3%  ✅ SOUND
+D-04 Real Options / LBO     9 files    658 formulas    576 labeled  87.5%  ✅ SOUND
+D-05 Capital Structure      2 files    569 formulas    553 labeled  97.2%  ✅ SOUND
+D-03 FCFE Valuation         3 files    341 formulas    286 labeled  83.9%  ✅ SOUND
+D-02 DDM Valuation         3 files    269 formulas    201 labeled  74.7%  ✅ SOUND
+D-01 WACC                  2 files    301 formulas    287 labeled  95.3%  ✅ SOUND
+D-08 Dividends             1 files    340 formulas    320 labeled  94.1%  ✅ SOUND
+D-06 Capital Budgeting     2 files    225 formulas    216 labeled  96.0%  ✅ SOUND
+D-09 Equity Multiples      2 files     73 formulas     23 labeled  31.5%  ⚠️ PARTIAL
+D-11 Synergy               1 files     36 formulas     36 labeled 100.0%  ✅ SOUND
 ```
+**Key insight:** 37 files → 1 BC `cval` (FINANCIAL MODEL). 7 FCFF files = variant implementations, not separate domains. Same for 3 DDM, 3 FCFE, 3 D-04 Real Options files.
+
+**8 domain từ pháp luật VN + FFR code:**
+
+```
+✅ SOUND — TNDN / CIT DOMAIN        (VBHN_2015.pdf)
+✅ SOUND — Nghị định 91/2014      (TNDN/VAT/TNCN phúc lợi)
+✅ SOUND — TNCN Securities           (TT 111/2013 Điều 11.b.2)
+✅ SOUND — VAS ACCOUNTING          (TT 133/2016, 57 Điều)
+⚠️ SOUND WITH GAPS — IFRS          (TT 99/2025, deferred consolidation rules)
+✅ SOUND — FFR / CASH FLOW         (ffr.dom.cashflow, code-verified)
+⚠️ OPEN — FX / FOREIGN EXCHANGE   (no policy document sourced yet)
+✅ SOUND — VAT                     (Luật 26/2013, NĐ 91/2014)
+```
+
+**TOTAL: 21 domain/subdomain (12 from Damodaran + 8 from VN law + 1 code)**
+
+**Cumulative extraction quality (v1→v2→v3):**
+- v1 (counting): 8,235 formulas
+- v2 (semantic, hardcoded col A): 7,185 labeled (87.3%)
+- v3 (semantic, dynamic detection): 7,399 labeled (89.8%), 2,460 unique labels
+- **Key fix:** Dynamic label-column detection — DDM/FCFE files use col B, not A
 
 ---
 

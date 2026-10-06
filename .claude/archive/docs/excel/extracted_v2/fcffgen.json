@@ -6,28 +6,10 @@
       "sheet": "Sheet1",
       "label_map": {
         "row_label_col": 1,
-        "header_row": 1,
         "row_labels": {
-          "1": "Year",
-          "2": "1",
-          "3": "2",
-          "4": "3",
-          "5": "4",
-          "6": "5",
-          "7": "6",
-          "8": "7",
-          "9": "8",
-          "10": "9",
-          "11": "10"
+          "1": "Year"
         },
-        "col_labels": {
-          "1": "Year",
-          "2": "FCFF",
-          "3": "Terminal Value",
-          "4": "Present Value"
-        },
-        "row_label_count": 11,
-        "col_label_count": 4
+        "row_label_count": 1
       },
       "formulas": [
         {
@@ -138,23 +120,14 @@
         {
           "cell": "D12",
           "formula": "=SUM(D2:D11)",
-          "semantic": "=SUM([Present Value × 1]:[Present Value × 10])"
+          "semantic": "=SUM(D2:D11)"
         }
-      ],
-      "semantic_formulas": [
-        {
-          "cell": "D12",
-          "semantic": "=SUM([Present Value × 1]:[Present Value × 10])"
-        }
-      ],
-      "formula_count": 22,
-      "semantic_count": 1
+      ]
     },
     {
       "sheet": "Option Valuation",
       "label_map": {
         "row_label_col": 1,
-        "header_row": 1,
         "row_labels": {
           "1": "Valuing Options or Warrants when there is dilution",
           "2": "Enter the current stock price =",
@@ -179,11 +152,7 @@
           "27": "Number of Options =",
           "28": "Value of Options ="
         },
-        "col_labels": {
-          "1": "Valuing Options or Warrants when there is dilution"
-        },
-        "row_label_count": 22,
-        "col_label_count": 1
+        "row_label_count": 22
       },
       "formulas": [
         {
@@ -286,154 +255,158 @@
           "formula": "=C27*C26",
           "semantic": "=[Number of Options =]*[Value of the call =]"
         }
-      ],
-      "semantic_formulas": [
-        {
-          "cell": "C13",
-          "semantic": "=[Enter the current stock price =]"
-        },
-        {
-          "cell": "F13",
-          "semantic": "=[Enter the number of warrants (options) outstanding =]"
-        },
-        {
-          "cell": "C14",
-          "semantic": "=[Enter the strike price on the option =]"
-        },
-        {
-          "cell": "F14",
-          "semantic": "=[Enter the number of shares outstanding =]"
-        },
-        {
-          "cell": "C15",
-          "semantic": "=([Stock Price=]*[Strike Price=]+[Value of the call =]*[Stock Price=])/([Strike Price=]+[Stock Price=])"
-        },
-        {
-          "cell": "F15",
-          "semantic": "=[Enter the treasury bond rate =]"
-        },
-        {
-          "cell": "C16",
-          "semantic": "=[Strike Price=]"
-        },
-        {
-          "cell": "F16",
-          "semantic": "=[Enter the standard deviation in stock prices =]^2"
-        },
-        {
-          "cell": "C17",
-          "semantic": "=[Enter the expiration of the option =]"
-        },
-        {
-          "cell": "F17",
-          "semantic": "=[Enter the annualized dividend yield on stock =]"
-        },
-        {
-          "cell": "F18",
-          "semantic": "=[Adjusted S (DO NOT ENTER)=]-[Expiration (in years) =]"
-        },
-        {
-          "cell": "B20",
-          "semantic": "=(LN([Adjusted S (DO NOT ENTER)=]/[Adjusted K (DO NOT ENTER)=])+(F18+([Adjusted K (DO NOT ENTER)=]/2))*[Expiration (in years) =])/((([Adjusted K (DO NOT ENTER)=])^(0.5))*([Expiration (in years) =]^0.5))"
-        },
-        {
-          "cell": "B21",
-          "semantic": "=NORMSDIST([d1 =])"
-        },
-        {
-          "cell": "B23",
-          "semantic": "=[d1 =]-(([Adjusted K (DO NOT ENTER)=]^0.5)*([Expiration (in years) =]^(0.5)))"
-        },
-        {
-          "cell": "B24",
-          "semantic": "=NORMSDIST([d2 =])"
-        },
-        {
-          "cell": "C26",
-          "semantic": "=((EXP((0-[Expiration (in years) =])*[Expiration (in years) =]))*[Adjusted S (DO NOT ENTER)=]*[N (d1) =]-[Adjusted K (DO NOT ENTER)=]*(EXP((0-[Adjusted S (DO NOT ENTER)=])*[Expiration (in years) =]))*[N (d2) =])"
-        },
-        {
-          "cell": "C27",
-          "semantic": "=[Enter the number of warrants (options) outstanding =]"
-        },
-        {
-          "cell": "C28",
-          "semantic": "=[Number of Options =]*[Value of the call =]"
-        }
-      ],
-      "formula_count": 20,
-      "semantic_count": 18
+      ]
     },
     {
       "sheet": "RevGrowthChart",
       "label_map": {
         "row_label_col": 1,
-        "header_row": 1,
         "row_labels": {},
-        "col_labels": {},
-        "row_label_count": 0,
-        "col_label_count": 0
+        "row_label_count": 0
       },
-      "formulas": [],
-      "semantic_formulas": [],
-      "formula_count": 0,
-      "semantic_count": 0
+      "formulas": []
     },
     {
       "sheet": "MarginChart",
       "label_map": {
         "row_label_col": 1,
-        "header_row": 1,
         "row_labels": {},
-        "col_labels": {},
-        "row_label_count": 0,
-        "col_label_count": 0
+        "row_label_count": 0
       },
-      "formulas": [],
-      "semantic_formulas": [],
-      "formula_count": 0,
-      "semantic_count": 0
+      "formulas": []
     },
     {
       "sheet": "What-If",
       "label_map": {
         "row_label_col": 1,
-        "header_row": 1,
         "row_labels": {
           "1": "Revenue Growth",
-          "2": "0.41",
-          "3": "0.45",
-          "4": "0.5",
-          "6": "EBITDA/Sales",
-          "7": "0.06",
-          "8": "0.08",
-          "9": "0.1",
-          "10": "0.12",
-          "11": "0.14"
+          "6": "EBITDA/Sales"
         },
-        "col_labels": {
-          "1": "Revenue Growth",
-          "2": "Value per Share"
-        },
-        "row_label_count": 10,
-        "col_label_count": 2
+        "row_label_count": 2
       },
-      "formulas": [],
-      "semantic_formulas": [],
-      "formula_count": 0,
-      "semantic_count": 0
+      "formulas": []
     },
     {
       "sheet": "The Valuation of Amazon",
       "label_map": {
-        "row_label_col": 1,
-        "header_row": 1,
-        "row_labels": {},
-        "col_labels": {
-          "2": "A General FCFF Valuation Model"
+        "row_label_col": 2,
+        "row_labels": {
+          "1": "A General FCFF Valuation Model",
+          "2": "An n-stage Model",
+          "3": "This model is designed to value a firm, with changing margins, revenue growth,",
+          "4": "and other parameters.",
+          "6": "Assumptions",
+          "7": "1. The firm is expected to grow at a higher growth rate in the first period.",
+          "8": "2. The growth rate will drop at the end of the first period to the stable growth rate.",
+          "9": "3. The free cashflow to equity is the correct measure of expected cashflows to stockholders.",
+          "11": "The user has to define the following inputs:",
+          "12": "1. Length of high growth period",
+          "13": "2. Expected growth rate in earnings during the high growth period.",
+          "14": "3. Capital Spending, Depreciation and Working Capital needs during the high growth period.",
+          "15": "4. Expected growth rate in earnings during the stable growth period.",
+          "16": "5. Inputs for the cost of capital. (Cost of equity, Cost of debt, Weights on debt and equity)",
+          "20": "Inputs to the model",
+          "21": "Current EBIT =",
+          "22": "Current Net Income =",
+          "23": "Current Dividends =",
+          "24": "Current Interest Expense =",
+          "25": "Current Capital Spending",
+          "26": "Current Depreciation =",
+          "27": "Tax Rate on Income =",
+          "28": "Current Revenues =",
+          "29": "Current Working Capital =",
+          "30": "Chg. Working Capital =",
+          "31": "Book Value of Debt =",
+          "32": "Book Value of Equity =",
+          "33": "NOL carried forward =",
+          "35": "Weights on Debt and Equity",
+          "36": "Is the firm publicly traded ?",
+          "38": "If yes, enter the market price per share =",
+          "39": "& Number of shares outstanding  =",
+          "40": "& Market Value of Debt =",
+          "42": "If not publicly traded, do you want to use the book value debt ratio ?",
+          "43": "If no, enter the debt to capital ratio to be used =",
+          "45": "Enter length of extraordinary growth period =",
+          "47": "Costs of Components",
+          "48": "Do you want to enter cost of equity directly?",
+          "49": "If yes, enter the cost of equity =",
+          "50": "If no, enter the inputs to the cost of equity",
+          "51": "Beta of the stock =",
+          "52": "Riskfree rate=",
+          "53": "Risk Premium=",
+          "55": "Enter the cost of debt for cost of capital calculation",
+          "57": "Earnings Inputs",
+          "58": "Please enter year-specific inputs for each of the following variables:",
+          "59": "Year",
+          "61": "=IF($E$45>0,1,0)",
+          "62": "=IF($E$45>1,2,0)",
+          "63": "=IF($E$45>2,3,0)",
+          "64": "=IF($E$45>3,4,0)",
+          "65": "=IF($E$45>4,5,0)",
+          "66": "=IF($E$45>5,6,0)",
+          "67": "=IF($E$45>6,7,0)",
+          "68": "=IF($E$45>7,8,0)",
+          "69": "=IF($E$45>8,9,0)",
+          "70": "=IF($E$45>9,10,0)",
+          "71": "Compounded Avg",
+          "72": "Enter growth rate in stable growth period",
+          "73": "Enter operating expenses as % of Revenue in stable phase",
+          "74": "Enter Working Capital as % of Revenue in stable phase",
+          "76": "Will the beta change in the stable period?",
+          "77": "If yes, enter the beta for stable period =",
+          "79": "Do you want to change the debt ratio in the stable growth period?",
+          "80": "If yes, enter the debt ratio for the stable growth period =",
+          "82": "Will the cost of debt change in the stable period?",
+          "83": "If yes, enter the new cost of debt  =",
+          "85": "Capital Spending and Depreciation in Stable growth period",
+          "86": "Is capital spending to be offset by depreciation in stable period?",
+          "87": "If no, enter capital expenditures as % of depreciation in steady state:",
+          "89": "Output from the program",
+          "90": "Cost of Equity =",
+          "91": "Equity/(Debt+Equity ) =",
+          "92": "After-tax Cost of debt =",
+          "93": "Debt/(Debt +Equity) =",
+          "94": "Cost of Capital =",
+          "97": "Revenues",
+          "98": "- COGS",
+          "99": "- Depreciation",
+          "100": "EBIT",
+          "101": "- EBIT*t",
+          "102": "EBIT (1-t)",
+          "103": "+ Depreciation",
+          "104": "- Capital Spending",
+          "105": "-  Chg. Working Capital",
+          "106": "Free CF to Firm",
+          "107": "Present Value",
+          "108": "NOL",
+          "109": "Index",
+          "111": "Cost of Capital Computation",
+          "112": "Tax Rate",
+          "113": "Beta",
+          "114": "Cost of Equity",
+          "115": "Cost of Debt",
+          "116": "Debt Ratio",
+          "117": "Cost of Capital",
+          "118": "Cum. WACC",
+          "120": "Growth Rate in Stable Phase =",
+          "121": "FCFF in Stable Phase =",
+          "122": "Cost of Equity in Stable Phase =",
+          "123": "Equity/ (Equity + Debt) =",
+          "124": "AT Cost of Debt in Stable Phase =",
+          "125": "Debt/ (Equity + Debt)  =",
+          "126": "Cost of Capital in Stable Phase =",
+          "127": "Value at the end of growth phase =",
+          "129": "Present Value of FCFF in high growth phase =",
+          "130": "Present Value of Terminal Value of Firm =",
+          "131": "Value of the firm =",
+          "132": "Market Value of Debt =",
+          "133": "Market Value of Equity =",
+          "134": "Value of Options Outstanding (See option worksheet) =",
+          "135": "Value of Equity in Common Stock =",
+          "136": "Value of Equity per Share ="
         },
-        "row_label_count": 0,
-        "col_label_count": 1
+        "row_label_count": 113
       },
       "formulas": [
         {
@@ -484,2095 +457,1471 @@
         {
           "cell": "B61",
           "formula": "=IF($E$45>0,1,0)",
-          "semantic": "=IF([E45]>0,1,0)"
+          "semantic": "=IF($E$45>0,1,0)"
         },
         {
           "cell": "E61",
           "formula": "=C63",
-          "semantic": "=C63"
+          "semantic": "=[=IF($E$45>2,3,0)]"
         },
         {
           "cell": "F61",
           "formula": "=C62",
-          "semantic": "=C62"
+          "semantic": "=[=IF($E$45>1,2,0)]"
         },
         {
           "cell": "B62",
           "formula": "=IF($E$45>1,2,0)",
-          "semantic": "=IF([E45]>1,2,0)"
+          "semantic": "=IF($E$45>1,2,0)"
         },
         {
           "cell": "E62",
           "formula": "=C64",
-          "semantic": "=C64"
+          "semantic": "=[=IF($E$45>3,4,0)]"
         },
         {
           "cell": "F62",
           "formula": "=C63",
-          "semantic": "=C63"
+          "semantic": "=[=IF($E$45>2,3,0)]"
         },
         {
           "cell": "G62",
           "formula": "=G61",
-          "semantic": "=G61"
+          "semantic": "=[=IF($E$45>0,1,0)]"
         },
         {
           "cell": "B63",
           "formula": "=IF($E$45>2,3,0)",
-          "semantic": "=IF([E45]>2,3,0)"
+          "semantic": "=IF($E$45>2,3,0)"
         },
         {
           "cell": "E63",
           "formula": "=C65",
-          "semantic": "=C65"
+          "semantic": "=[=IF($E$45>4,5,0)]"
         },
         {
           "cell": "F63",
           "formula": "=C64",
-          "semantic": "=C64"
+          "semantic": "=[=IF($E$45>3,4,0)]"
         },
         {
           "cell": "G63",
           "formula": "=G62",
-          "semantic": "=G62"
+          "semantic": "=[=IF($E$45>1,2,0)]"
         },
         {
           "cell": "B64",
           "formula": "=IF($E$45>3,4,0)",
-          "semantic": "=IF([E45]>3,4,0)"
+          "semantic": "=IF($E$45>3,4,0)"
         },
         {
           "cell": "E64",
           "formula": "=C66",
-          "semantic": "=C66"
+          "semantic": "=[=IF($E$45>5,6,0)]"
         },
         {
           "cell": "F64",
           "formula": "=C65",
-          "semantic": "=C65"
+          "semantic": "=[=IF($E$45>4,5,0)]"
         },
         {
           "cell": "G64",
           "formula": "=G63",
-          "semantic": "=G63"
+          "semantic": "=[=IF($E$45>2,3,0)]"
         },
         {
           "cell": "B65",
           "formula": "=IF($E$45>4,5,0)",
-          "semantic": "=IF([E45]>4,5,0)"
+          "semantic": "=IF($E$45>4,5,0)"
         },
         {
           "cell": "E65",
           "formula": "=C67",
-          "semantic": "=C67"
+          "semantic": "=[=IF($E$45>6,7,0)]"
         },
         {
           "cell": "F65",
           "formula": "=C66",
-          "semantic": "=C66"
+          "semantic": "=[=IF($E$45>5,6,0)]"
         },
         {
           "cell": "G65",
           "formula": "=G64",
-          "semantic": "=G64"
+          "semantic": "=[=IF($E$45>3,4,0)]"
         },
         {
           "cell": "B66",
           "formula": "=IF($E$45>5,6,0)",
-          "semantic": "=IF([E45]>5,6,0)"
+          "semantic": "=IF($E$45>5,6,0)"
         },
         {
           "cell": "D66",
           "formula": "=$D$65-((($D$65-$D$70)/5)*(B66-$B$65))",
-          "semantic": "=[D65]-((([D65]-[D70])/5)*([A General FCFF Valuation Model]-[A General FCFF Valuation Model]))"
+          "semantic": "=$D$65-((($D$65-$D$70)/5)*([=IF($E$45>5,6,0)]-$B$65))"
         },
         {
           "cell": "E66",
           "formula": "=C68",
-          "semantic": "=C68"
+          "semantic": "=[=IF($E$45>7,8,0)]"
         },
         {
           "cell": "F66",
           "formula": "=C67",
-          "semantic": "=C67"
+          "semantic": "=[=IF($E$45>6,7,0)]"
         },
         {
           "cell": "G66",
           "formula": "=G65",
-          "semantic": "=G65"
+          "semantic": "=[=IF($E$45>4,5,0)]"
         },
         {
           "cell": "B67",
           "formula": "=IF($E$45>6,7,0)",
-          "semantic": "=IF([E45]>6,7,0)"
+          "semantic": "=IF($E$45>6,7,0)"
         },
         {
           "cell": "D67",
           "formula": "=$D$65-((($D$65-$D$70)/5)*(B67-$B$65))",
-          "semantic": "=[D65]-((([D65]-[D70])/5)*([A General FCFF Valuation Model]-[A General FCFF Valuation Model]))"
+          "semantic": "=$D$65-((($D$65-$D$70)/5)*([=IF($E$45>6,7,0)]-$B$65))"
         },
         {
           "cell": "E67",
           "formula": "=C69",
-          "semantic": "=C69"
+          "semantic": "=[=IF($E$45>8,9,0)]"
         },
         {
           "cell": "F67",
           "formula": "=C68",
-          "semantic": "=C68"
+          "semantic": "=[=IF($E$45>7,8,0)]"
         },
         {
           "cell": "G67",
           "formula": "=G66",
-          "semantic": "=G66"
+          "semantic": "=[=IF($E$45>5,6,0)]"
         },
         {
           "cell": "B68",
           "formula": "=IF($E$45>7,8,0)",
-          "semantic": "=IF([E45]>7,8,0)"
+          "semantic": "=IF($E$45>7,8,0)"
         },
         {
           "cell": "D68",
           "formula": "=$D$65-((($D$65-$D$70)/5)*(B68-$B$65))",
-          "semantic": "=[D65]-((([D65]-[D70])/5)*([A General FCFF Valuation Model]-[A General FCFF Valuation Model]))"
+          "semantic": "=$D$65-((($D$65-$D$70)/5)*([=IF($E$45>7,8,0)]-$B$65))"
         },
         {
           "cell": "E68",
           "formula": "=C70",
-          "semantic": "=C70"
+          "semantic": "=[=IF($E$45>9,10,0)]"
         },
         {
           "cell": "F68",
           "formula": "=C69",
-          "semantic": "=C69"
+          "semantic": "=[=IF($E$45>8,9,0)]"
         },
         {
           "cell": "G68",
           "formula": "=G67",
-          "semantic": "=G67"
+          "semantic": "=[=IF($E$45>6,7,0)]"
         },
         {
           "cell": "B69",
           "formula": "=IF($E$45>8,9,0)",
-          "semantic": "=IF([E45]>8,9,0)"
+          "semantic": "=IF($E$45>8,9,0)"
         },
         {
           "cell": "D69",
           "formula": "=$D$65-((($D$65-$D$70)/5)*(B69-$B$65))",
-          "semantic": "=[D65]-((([D65]-[D70])/5)*([A General FCFF Valuation Model]-[A General FCFF Valuation Model]))"
+          "semantic": "=$D$65-((($D$65-$D$70)/5)*([=IF($E$45>8,9,0)]-$B$65))"
         },
         {
           "cell": "E69",
           "formula": "=C70",
-          "semantic": "=C70"
+          "semantic": "=[=IF($E$45>9,10,0)]"
         },
         {
           "cell": "F69",
           "formula": "=C70",
-          "semantic": "=C70"
+          "semantic": "=[=IF($E$45>9,10,0)]"
         },
         {
           "cell": "G69",
           "formula": "=G68",
-          "semantic": "=G68"
+          "semantic": "=[=IF($E$45>7,8,0)]"
         },
         {
           "cell": "B70",
           "formula": "=IF($E$45>9,10,0)",
-          "semantic": "=IF([E45]>9,10,0)"
+          "semantic": "=IF($E$45>9,10,0)"
         },
         {
           "cell": "E70",
           "formula": "=C70",
-          "semantic": "=C70"
+          "semantic": "=[=IF($E$45>9,10,0)]"
         },
         {
           "cell": "F70",
           "formula": "=C70",
-          "semantic": "=C70"
+          "semantic": "=[=IF($E$45>9,10,0)]"
         },
         {
           "cell": "G70",
           "formula": "=G69",
-          "semantic": "=G69"
+          "semantic": "=[=IF($E$45>8,9,0)]"
         },
         {
           "cell": "C71",
           "formula": "=(L97/D28)^(1/10)-1",
-          "semantic": "=(L97/D28)^(1/10)-1"
+          "semantic": "=([Revenues]/[Current Revenues =])^(1/10)-1"
         },
         {
           "cell": "E73",
           "formula": "=D70",
-          "semantic": "=D70"
+          "semantic": "=[=IF($E$45>9,10,0)]"
         },
         {
           "cell": "E74",
           "formula": "=G70",
-          "semantic": "=G70"
+          "semantic": "=[=IF($E$45>9,10,0)]"
         },
         {
           "cell": "D90",
           "formula": "=IF(E48=\"Yes\",E49,D52+D51*D53)",
-          "semantic": "=IF(E48=\"Yes\",E49,D52+D51*D53)"
+          "semantic": "=IF([Do you want to enter cost of equity directly?]=\"Yes\",[If yes, enter the cost of equity =],[Riskfree rate=]+[Beta of the stock =]*[Risk Premium=])"
         },
         {
           "cell": "D91",
           "formula": "=IF(F36=\"Yes\",F38*F39/(F40+F38*F39),IF(F42=\"Yes\",1-D31/(D31+D32),1-F43))",
-          "semantic": "=IF(F36=\"Yes\",F38*F39/(F40+F38*F39),IF(F42=\"Yes\",1-D31/(D31+D32),1-F43))"
+          "semantic": "=IF([Is the firm publicly traded ?]=\"Yes\",[If yes, enter the market price per share =]*[& Number of shares outstanding  =]/([& Market Value of Debt =]+[If yes, enter the market price per share =]*[& Number of shares outstanding  =]),IF([If not publicly traded, do you want to use the book value debt ratio ?]=\"Yes\",1-[Book Value of Debt =]/([Book Value of Debt =]+[Book Value of Equity =]),1-[If no, enter the debt to capital ratio to be used =]))"
         },
         {
           "cell": "D92",
           "formula": "=E55*(1-D27)",
-          "semantic": "=E55*(1-D27)"
+          "semantic": "=[Enter the cost of debt for cost of capital calculation]*(1-[Tax Rate on Income =])"
         },
         {
           "cell": "D93",
           "formula": "=1-D91",
-          "semantic": "=1-D91"
+          "semantic": "=1-[Equity/(Debt+Equity ) =]"
         },
         {
           "cell": "D94",
           "formula": "=D90*D91+D92*D93",
-          "semantic": "=D90*D91+D92*D93"
+          "semantic": "=[Cost of Equity =]*[Equity/(Debt+Equity ) =]+[After-tax Cost of debt =]*[Debt/(Debt +Equity) =]"
         },
         {
           "cell": "C96",
           "formula": "=IF($E$45>0,1,\" \")",
-          "semantic": "=IF([E45]>0,1,\" \")"
+          "semantic": "=IF($E$45>0,1,\" \")"
         },
         {
           "cell": "D96",
           "formula": "=IF($E$45>1,2,\" \")",
-          "semantic": "=IF([E45]>1,2,\" \")"
+          "semantic": "=IF($E$45>1,2,\" \")"
         },
         {
           "cell": "E96",
           "formula": "=IF($E$45>2,3,\" \")",
-          "semantic": "=IF([E45]>2,3,\" \")"
+          "semantic": "=IF($E$45>2,3,\" \")"
         },
         {
           "cell": "F96",
           "formula": "=IF($E$45>3,4,\" \")",
-          "semantic": "=IF([E45]>3,4,\" \")"
+          "semantic": "=IF($E$45>3,4,\" \")"
         },
         {
           "cell": "G96",
           "formula": "=IF($E$45>4,5,\" \")",
-          "semantic": "=IF([E45]>4,5,\" \")"
+          "semantic": "=IF($E$45>4,5,\" \")"
         },
         {
           "cell": "H96",
           "formula": "=IF($E$45>5,6,\" \")",
-          "semantic": "=IF([E45]>5,6,\" \")"
+          "semantic": "=IF($E$45>5,6,\" \")"
         },
         {
           "cell": "I96",
           "formula": "=IF($E$45>6,7,\" \")",
-          "semantic": "=IF([E45]>6,7,\" \")"
+          "semantic": "=IF($E$45>6,7,\" \")"
         },
         {
           "cell": "J96",
           "formula": "=IF($E$45>7,8,\" \")",
-          "semantic": "=IF([E45]>7,8,\" \")"
+          "semantic": "=IF($E$45>7,8,\" \")"
         },
         {
           "cell": "K96",
           "formula": "=IF($E$45>8,9,\" \")",
-          "semantic": "=IF([E45]>8,9,\" \")"
+          "semantic": "=IF($E$45>8,9,\" \")"
         },
         {
           "cell": "L96",
           "formula": "=IF($E$45>9,10,\" \")",
-          "semantic": "=IF([E45]>9,10,\" \")"
+          "semantic": "=IF($E$45>9,10,\" \")"
         },
         {
           "cell": "C97",
           "formula": "=IF($E$45<C96,0,D28*(1+$C61))",
-          "semantic": "=IF([E45]<C96,0,D28*(1+[C61]))"
+          "semantic": "=IF($E$45<C96,0,[Current Revenues =]*(1+$C61))"
         },
         {
           "cell": "D97",
           "formula": "=IF($E$45<D96,0,C97*(1+$C62))",
-          "semantic": "=IF([E45]<D96,0,C97*(1+[C62]))"
+          "semantic": "=IF($E$45<D96,0,[Revenues]*(1+$C62))"
         },
         {
           "cell": "E97",
           "formula": "=IF($E$45<E96,0,D97*(1+$C63))",
-          "semantic": "=IF([E45]<E96,0,D97*(1+[C63]))"
+          "semantic": "=IF($E$45<E96,0,[Revenues]*(1+$C63))"
         },
         {
           "cell": "F97",
           "formula": "=IF($E$45<F96,0,E97*(1+$C64))",
-          "semantic": "=IF([E45]<F96,0,E97*(1+[C64]))"
+          "semantic": "=IF($E$45<F96,0,[Revenues]*(1+$C64))"
         },
         {
           "cell": "G97",
           "formula": "=IF($E$45<G96,0,F97*(1+$C65))",
-          "semantic": "=IF([E45]<G96,0,F97*(1+[C65]))"
+          "semantic": "=IF($E$45<G96,0,[Revenues]*(1+$C65))"
         },
         {
           "cell": "H97",
           "formula": "=IF($E$45<H96,0,G97*(1+$C66))",
-          "semantic": "=IF([E45]<H96,0,G97*(1+[C66]))"
+          "semantic": "=IF($E$45<H96,0,[Revenues]*(1+$C66))"
         },
         {
           "cell": "I97",
           "formula": "=IF($E$45<I96,0,H97*(1+$C67))",
-          "semantic": "=IF([E45]<I96,0,H97*(1+[C67]))"
+          "semantic": "=IF($E$45<I96,0,[Revenues]*(1+$C67))"
         },
         {
           "cell": "J97",
           "formula": "=IF($E$45<J96,0,I97*(1+$C68))",
-          "semantic": "=IF([E45]<J96,0,I97*(1+[C68]))"
+          "semantic": "=IF($E$45<J96,0,[Revenues]*(1+$C68))"
         },
         {
           "cell": "K97",
           "formula": "=IF($E$45<K96,0,J97*(1+$C69))",
-          "semantic": "=IF([E45]<K96,0,J97*(1+[C69]))"
+          "semantic": "=IF($E$45<K96,0,[Revenues]*(1+$C69))"
         },
         {
           "cell": "L97",
           "formula": "=IF($E$45<L96,0,K97*(1+$C70))",
-          "semantic": "=IF([E45]<L96,0,K97*(1+[C70]))"
+          "semantic": "=IF($E$45<L96,0,[Revenues]*(1+$C70))"
         },
         {
           "cell": "M97",
           "formula": "=(C97*$C$109+D97*$D$109+E97*$E$109+F97*$F$109+G97*$G$109+H97*$H$109+I97*$I$109+J97*$J$109+K97*$K$109+L97*$L$109)*(1+E72)",
-          "semantic": "=(C97*[C109]+D97*[D109]+E97*[E109]+F97*[F109]+G97*[G109]+H97*[H109]+I97*[I109]+J97*[J109]+K97*[K109]+L97*[L109])*(1+E72)"
+          "semantic": "=([Revenues]*$C$109+[Revenues]*$D$109+[Revenues]*$E$109+[Revenues]*$F$109+[Revenues]*$G$109+[Revenues]*$H$109+[Revenues]*$I$109+[Revenues]*$J$109+[Revenues]*$K$109+[Revenues]*$L$109)*(1+[Enter growth rate in stable growth period])"
         },
         {
           "cell": "C98",
           "formula": "=IF($E$45<C96,0,C97*$D61)",
-          "semantic": "=IF([E45]<C96,0,C97*[D61])"
+          "semantic": "=IF($E$45<C96,0,[Revenues]*$D61)"
         },
         {
           "cell": "D98",
           "formula": "=IF($E$45<D96,0,D97*$D62)",
-          "semantic": "=IF([E45]<D96,0,D97*[D62])"
+          "semantic": "=IF($E$45<D96,0,[Revenues]*$D62)"
         },
         {
           "cell": "E98",
           "formula": "=IF($E$45<E96,0,E97*$D63)",
-          "semantic": "=IF([E45]<E96,0,E97*[D63])"
+          "semantic": "=IF($E$45<E96,0,[Revenues]*$D63)"
         },
         {
           "cell": "F98",
           "formula": "=IF($E$45<F96,0,F97*$D64)",
-          "semantic": "=IF([E45]<F96,0,F97*[D64])"
+          "semantic": "=IF($E$45<F96,0,[Revenues]*$D64)"
         },
         {
           "cell": "G98",
           "formula": "=IF($E$45<G96,0,G97*$D65)",
-          "semantic": "=IF([E45]<G96,0,G97*[D65])"
+          "semantic": "=IF($E$45<G96,0,[Revenues]*$D65)"
         },
         {
           "cell": "H98",
           "formula": "=IF($E$45<H96,0,H97*$D66)",
-          "semantic": "=IF([E45]<H96,0,H97*[D66])"
+          "semantic": "=IF($E$45<H96,0,[Revenues]*$D66)"
         },
         {
           "cell": "I98",
           "formula": "=IF($E$45<I96,0,I97*$D67)",
-          "semantic": "=IF([E45]<I96,0,I97*[D67])"
+          "semantic": "=IF($E$45<I96,0,[Revenues]*$D67)"
         },
         {
           "cell": "J98",
           "formula": "=IF($E$45<J96,0,J97*$D67)",
-          "semantic": "=IF([E45]<J96,0,J97*[D67])"
+          "semantic": "=IF($E$45<J96,0,[Revenues]*$D67)"
         },
         {
           "cell": "K98",
           "formula": "=IF($E$45<K96,0,K97*$D68)",
-          "semantic": "=IF([E45]<K96,0,K97*[D68])"
+          "semantic": "=IF($E$45<K96,0,[Revenues]*$D68)"
         },
         {
           "cell": "L98",
           "formula": "=IF($E$45<L96,0,L97*$D69)",
-          "semantic": "=IF([E45]<L96,0,L97*[D69])"
+          "semantic": "=IF($E$45<L96,0,[Revenues]*$D69)"
         },
         {
           "cell": "M98",
           "formula": "=M97*E73",
-          "semantic": "=M97*E73"
+          "semantic": "=[Revenues]*[Enter operating expenses as % of Revenue in stable phase]"
         },
         {
           "cell": "C99",
           "formula": "=IF($E$45<C96,0,D26*(1+$F61))",
-          "semantic": "=IF([E45]<C96,0,D26*(1+[F61]))"
+          "semantic": "=IF($E$45<C96,0,[Current Depreciation =]*(1+$F61))"
         },
         {
           "cell": "D99",
           "formula": "=IF($E$45<D96,0,C99*(1+$F62))",
-          "semantic": "=IF([E45]<D96,0,C99*(1+[F62]))"
+          "semantic": "=IF($E$45<D96,0,[- Depreciation]*(1+$F62))"
         },
         {
           "cell": "E99",
           "formula": "=IF($E$45<E96,0,D99*(1+$F63))",
-          "semantic": "=IF([E45]<E96,0,D99*(1+[F63]))"
+          "semantic": "=IF($E$45<E96,0,[- Depreciation]*(1+$F63))"
         },
         {
           "cell": "F99",
           "formula": "=IF($E$45<F96,0,E99*(1+$F64))",
-          "semantic": "=IF([E45]<F96,0,E99*(1+[F64]))"
+          "semantic": "=IF($E$45<F96,0,[- Depreciation]*(1+$F64))"
         },
         {
           "cell": "G99",
           "formula": "=IF($E$45<G96,0,F99*(1+$F65))",
-          "semantic": "=IF([E45]<G96,0,F99*(1+[F65]))"
+          "semantic": "=IF($E$45<G96,0,[- Depreciation]*(1+$F65))"
         },
         {
           "cell": "H99",
           "formula": "=IF($E$45<H96,0,G99*(1+$F66))",
-          "semantic": "=IF([E45]<H96,0,G99*(1+[F66]))"
+          "semantic": "=IF($E$45<H96,0,[- Depreciation]*(1+$F66))"
         },
         {
           "cell": "I99",
           "formula": "=IF($E$45<I96,0,H99*(1+$F67))",
-          "semantic": "=IF([E45]<I96,0,H99*(1+[F67]))"
+          "semantic": "=IF($E$45<I96,0,[- Depreciation]*(1+$F67))"
         },
         {
           "cell": "J99",
           "formula": "=IF($E$45<J96,0,I99*(1+$F68))",
-          "semantic": "=IF([E45]<J96,0,I99*(1+[F68]))"
+          "semantic": "=IF($E$45<J96,0,[- Depreciation]*(1+$F68))"
         },
         {
           "cell": "K99",
           "formula": "=IF($E$45<K96,0,J99*(1+$F69))",
-          "semantic": "=IF([E45]<K96,0,J99*(1+[F69]))"
+          "semantic": "=IF($E$45<K96,0,[- Depreciation]*(1+$F69))"
         },
         {
           "cell": "L99",
           "formula": "=IF($E$45<L96,0,K99*(1+$F70))",
-          "semantic": "=IF([E45]<L96,0,K99*(1+[F70]))"
+          "semantic": "=IF($E$45<L96,0,[- Depreciation]*(1+$F70))"
         },
         {
           "cell": "M99",
           "formula": "=(C99*$C$109+D99*$D$109+E99*$E$109+F99*$F$109+G99*$G$109+H99*$H$109+I99*$I$109+J99*$J$109+K99*$K$109+L99*$L$109)*(1+E72)",
-          "semantic": "=(C99*[C109]+D99*[D109]+E99*[E109]+F99*[F109]+G99*[G109]+H99*[H109]+I99*[I109]+J99*[J109]+K99*[K109]+L99*[L109])*(1+E72)"
+          "semantic": "=([- Depreciation]*$C$109+[- Depreciation]*$D$109+[- Depreciation]*$E$109+[- Depreciation]*$F$109+[- Depreciation]*$G$109+[- Depreciation]*$H$109+[- Depreciation]*$I$109+[- Depreciation]*$J$109+[- Depreciation]*$K$109+[- Depreciation]*$L$109)*(1+[Enter growth rate in stable growth period])"
         },
         {
           "cell": "C100",
           "formula": "=IF($E$45<C96,0,C97-C98-C99)",
-          "semantic": "=IF([E45]<C96,0,C97-C98-C99)"
+          "semantic": "=IF($E$45<C96,0,[Revenues]-[- COGS]-[- Depreciation])"
         },
         {
           "cell": "D100",
           "formula": "=IF($E$45<D96,0,D97-D98-D99)",
-          "semantic": "=IF([E45]<D96,0,D97-D98-D99)"
+          "semantic": "=IF($E$45<D96,0,[Revenues]-[- COGS]-[- Depreciation])"
         },
         {
           "cell": "E100",
           "formula": "=IF($E$45<E96,0,E97-E98-E99)",
-          "semantic": "=IF([E45]<E96,0,E97-E98-E99)"
+          "semantic": "=IF($E$45<E96,0,[Revenues]-[- COGS]-[- Depreciation])"
         },
         {
           "cell": "F100",
           "formula": "=IF($E$45<F96,0,F97-F98-F99)",
-          "semantic": "=IF([E45]<F96,0,F97-F98-F99)"
+          "semantic": "=IF($E$45<F96,0,[Revenues]-[- COGS]-[- Depreciation])"
         },
         {
           "cell": "G100",
           "formula": "=IF($E$45<G96,0,G97-G98-G99)",
-          "semantic": "=IF([E45]<G96,0,G97-G98-G99)"
+          "semantic": "=IF($E$45<G96,0,[Revenues]-[- COGS]-[- Depreciation])"
         },
         {
           "cell": "H100",
           "formula": "=IF($E$45<H96,0,H97-H98-H99)",
-          "semantic": "=IF([E45]<H96,0,H97-H98-H99)"
+          "semantic": "=IF($E$45<H96,0,[Revenues]-[- COGS]-[- Depreciation])"
         },
         {
           "cell": "I100",
           "formula": "=IF($E$45<I96,0,I97-I98-I99)",
-          "semantic": "=IF([E45]<I96,0,I97-I98-I99)"
+          "semantic": "=IF($E$45<I96,0,[Revenues]-[- COGS]-[- Depreciation])"
         },
         {
           "cell": "J100",
           "formula": "=IF($E$45<J96,0,J97-J98-J99)",
-          "semantic": "=IF([E45]<J96,0,J97-J98-J99)"
+          "semantic": "=IF($E$45<J96,0,[Revenues]-[- COGS]-[- Depreciation])"
         },
         {
           "cell": "K100",
           "formula": "=IF($E$45<K96,0,K97-K98-K99)",
-          "semantic": "=IF([E45]<K96,0,K97-K98-K99)"
+          "semantic": "=IF($E$45<K96,0,[Revenues]-[- COGS]-[- Depreciation])"
         },
         {
           "cell": "L100",
           "formula": "=IF($E$45<L96,0,L97-L98-L99)",
-          "semantic": "=IF([E45]<L96,0,L97-L98-L99)"
+          "semantic": "=IF($E$45<L96,0,[Revenues]-[- COGS]-[- Depreciation])"
         },
         {
           "cell": "M100",
           "formula": "=M97-M98-M99",
-          "semantic": "=M97-M98-M99"
+          "semantic": "=[Revenues]-[- COGS]-[- Depreciation]"
         },
         {
           "cell": "C101",
           "formula": "=IF(C100>0,IF(D33>C100,0,(C100-D33)*$D$27),0)",
-          "semantic": "=IF(C100>0,IF(D33>C100,0,(C100-D33)*[D27]),0)"
+          "semantic": "=IF([EBIT]>0,IF([NOL carried forward =]>[EBIT],0,([EBIT]-[NOL carried forward =])*$D$27),0)"
         },
         {
           "cell": "D101",
           "formula": "=IF(D100>0,IF(C108>D100,0,(D100-C108)*$D$27),0)",
-          "semantic": "=IF(D100>0,IF(C108>D100,0,(D100-C108)*[D27]),0)"
+          "semantic": "=IF([EBIT]>0,IF([NOL]>[EBIT],0,([EBIT]-[NOL])*$D$27),0)"
         },
         {
           "cell": "E101",
           "formula": "=IF(E100>0,IF(D108>E100,0,(E100-D108)*$D$27),0)",
-          "semantic": "=IF(E100>0,IF(D108>E100,0,(E100-D108)*[D27]),0)"
+          "semantic": "=IF([EBIT]>0,IF([NOL]>[EBIT],0,([EBIT]-[NOL])*$D$27),0)"
         },
         {
           "cell": "F101",
           "formula": "=IF(F100>0,IF(E108>F100,0,(F100-E108)*$D$27),0)",
-          "semantic": "=IF(F100>0,IF(E108>F100,0,(F100-E108)*[D27]),0)"
+          "semantic": "=IF([EBIT]>0,IF([NOL]>[EBIT],0,([EBIT]-[NOL])*$D$27),0)"
         },
         {
           "cell": "G101",
           "formula": "=IF(G100>0,IF(F108>G100,0,(G100-F108)*$D$27),0)",
-          "semantic": "=IF(G100>0,IF(F108>G100,0,(G100-F108)*[D27]),0)"
+          "semantic": "=IF([EBIT]>0,IF([NOL]>[EBIT],0,([EBIT]-[NOL])*$D$27),0)"
         },
         {
           "cell": "H101",
           "formula": "=IF(H100>0,IF(G108>H100,0,(H100-G108)*$D$27),0)",
-          "semantic": "=IF(H100>0,IF(G108>H100,0,(H100-G108)*[D27]),0)"
+          "semantic": "=IF([EBIT]>0,IF([NOL]>[EBIT],0,([EBIT]-[NOL])*$D$27),0)"
         },
         {
           "cell": "I101",
           "formula": "=IF(I100>0,IF(H108>I100,0,(I100-H108)*$D$27),0)",
-          "semantic": "=IF(I100>0,IF(H108>I100,0,(I100-H108)*[D27]),0)"
+          "semantic": "=IF([EBIT]>0,IF([NOL]>[EBIT],0,([EBIT]-[NOL])*$D$27),0)"
         },
         {
           "cell": "J101",
           "formula": "=IF(J100>0,IF(I108>J100,0,(J100-I108)*$D$27),0)",
-          "semantic": "=IF(J100>0,IF(I108>J100,0,(J100-I108)*[D27]),0)"
+          "semantic": "=IF([EBIT]>0,IF([NOL]>[EBIT],0,([EBIT]-[NOL])*$D$27),0)"
         },
         {
           "cell": "K101",
           "formula": "=IF(K100>0,IF(J108>K100,0,(K100-J108)*$D$27),0)",
-          "semantic": "=IF(K100>0,IF(J108>K100,0,(K100-J108)*[D27]),0)"
+          "semantic": "=IF([EBIT]>0,IF([NOL]>[EBIT],0,([EBIT]-[NOL])*$D$27),0)"
         },
         {
           "cell": "L101",
           "formula": "=IF(L100>0,IF(K108>L100,0,(L100-K108)*$D$27),0)",
-          "semantic": "=IF(L100>0,IF(K108>L100,0,(L100-K108)*[D27]),0)"
+          "semantic": "=IF([EBIT]>0,IF([NOL]>[EBIT],0,([EBIT]-[NOL])*$D$27),0)"
         },
         {
           "cell": "M101",
           "formula": "=IF(M100>0,IF(L108>M100,0,(M100-L108)*$D$27),0)",
-          "semantic": "=IF(M100>0,IF(L108>M100,0,(M100-L108)*[D27]),0)"
+          "semantic": "=IF([EBIT]>0,IF([NOL]>[EBIT],0,([EBIT]-[NOL])*$D$27),0)"
         },
         {
           "cell": "C102",
           "formula": "=C100-C101",
-          "semantic": "=C100-C101"
+          "semantic": "=[EBIT]-[- EBIT*t]"
         },
         {
           "cell": "D102",
           "formula": "=D100-D101",
-          "semantic": "=D100-D101"
+          "semantic": "=[EBIT]-[- EBIT*t]"
         },
         {
           "cell": "E102",
           "formula": "=E100-E101",
-          "semantic": "=E100-E101"
+          "semantic": "=[EBIT]-[- EBIT*t]"
         },
         {
           "cell": "F102",
           "formula": "=F100-F101",
-          "semantic": "=F100-F101"
+          "semantic": "=[EBIT]-[- EBIT*t]"
         },
         {
           "cell": "G102",
           "formula": "=G100-G101",
-          "semantic": "=G100-G101"
+          "semantic": "=[EBIT]-[- EBIT*t]"
         },
         {
           "cell": "H102",
           "formula": "=H100-H101",
-          "semantic": "=H100-H101"
+          "semantic": "=[EBIT]-[- EBIT*t]"
         },
         {
           "cell": "I102",
           "formula": "=I100-I101",
-          "semantic": "=I100-I101"
+          "semantic": "=[EBIT]-[- EBIT*t]"
         },
         {
           "cell": "J102",
           "formula": "=J100-J101",
-          "semantic": "=J100-J101"
+          "semantic": "=[EBIT]-[- EBIT*t]"
         },
         {
           "cell": "K102",
           "formula": "=K100-K101",
-          "semantic": "=K100-K101"
+          "semantic": "=[EBIT]-[- EBIT*t]"
         },
         {
           "cell": "L102",
           "formula": "=L100-L101",
-          "semantic": "=L100-L101"
+          "semantic": "=[EBIT]-[- EBIT*t]"
         },
         {
           "cell": "M102",
           "formula": "=M100-M101",
-          "semantic": "=M100-M101"
+          "semantic": "=[EBIT]-[- EBIT*t]"
         },
         {
           "cell": "C103",
           "formula": "=C99",
-          "semantic": "=C99"
+          "semantic": "=[- Depreciation]"
         },
         {
           "cell": "D103",
           "formula": "=D99",
-          "semantic": "=D99"
+          "semantic": "=[- Depreciation]"
         },
         {
           "cell": "E103",
           "formula": "=E99",
-          "semantic": "=E99"
+          "semantic": "=[- Depreciation]"
         },
         {
           "cell": "F103",
           "formula": "=F99",
-          "semantic": "=F99"
+          "semantic": "=[- Depreciation]"
         },
         {
           "cell": "G103",
           "formula": "=G99",
-          "semantic": "=G99"
+          "semantic": "=[- Depreciation]"
         },
         {
           "cell": "H103",
           "formula": "=H99",
-          "semantic": "=H99"
+          "semantic": "=[- Depreciation]"
         },
         {
           "cell": "I103",
           "formula": "=I99",
-          "semantic": "=I99"
+          "semantic": "=[- Depreciation]"
         },
         {
           "cell": "J103",
           "formula": "=J99",
-          "semantic": "=J99"
+          "semantic": "=[- Depreciation]"
         },
         {
           "cell": "K103",
           "formula": "=K99",
-          "semantic": "=K99"
+          "semantic": "=[- Depreciation]"
         },
         {
           "cell": "L103",
           "formula": "=L99",
-          "semantic": "=L99"
+          "semantic": "=[- Depreciation]"
         },
         {
           "cell": "M103",
           "formula": "=M99",
-          "semantic": "=M99"
+          "semantic": "=[- Depreciation]"
         },
         {
           "cell": "C104",
           "formula": "=IF($E$45<C96,0,D25*(1+E61))",
-          "semantic": "=IF([E45]<C96,0,D25*(1+E61))"
+          "semantic": "=IF($E$45<C96,0,[Current Capital Spending]*(1+[=IF($E$45>0,1,0)]))"
         },
         {
           "cell": "D104",
           "formula": "=IF($E$45<D96,0,C104*(1+$E62))",
-          "semantic": "=IF([E45]<D96,0,C104*(1+[E62]))"
+          "semantic": "=IF($E$45<D96,0,[- Capital Spending]*(1+$E62))"
         },
         {
           "cell": "E104",
           "formula": "=IF($E$45<E96,0,D104*(1+$E63))",
-          "semantic": "=IF([E45]<E96,0,D104*(1+[E63]))"
+          "semantic": "=IF($E$45<E96,0,[- Capital Spending]*(1+$E63))"
         },
         {
           "cell": "F104",
           "formula": "=IF($E$45<F96,0,E104*(1+$E64))",
-          "semantic": "=IF([E45]<F96,0,E104*(1+[E64]))"
+          "semantic": "=IF($E$45<F96,0,[- Capital Spending]*(1+$E64))"
         },
         {
           "cell": "G104",
           "formula": "=IF($E$45<G96,0,F104*(1+$E65))",
-          "semantic": "=IF([E45]<G96,0,F104*(1+[E65]))"
+          "semantic": "=IF($E$45<G96,0,[- Capital Spending]*(1+$E65))"
         },
         {
           "cell": "H104",
           "formula": "=IF($E$45<H96,0,G104*(1+$E66))",
-          "semantic": "=IF([E45]<H96,0,G104*(1+[E66]))"
+          "semantic": "=IF($E$45<H96,0,[- Capital Spending]*(1+$E66))"
         },
         {
           "cell": "I104",
           "formula": "=IF($E$45<I96,0,H104*(1+$E67))",
-          "semantic": "=IF([E45]<I96,0,H104*(1+[E67]))"
+          "semantic": "=IF($E$45<I96,0,[- Capital Spending]*(1+$E67))"
         },
         {
           "cell": "J104",
           "formula": "=IF($E$45<J96,0,I104*(1+$E68))",
-          "semantic": "=IF([E45]<J96,0,I104*(1+[E68]))"
+          "semantic": "=IF($E$45<J96,0,[- Capital Spending]*(1+$E68))"
         },
         {
           "cell": "K104",
           "formula": "=IF($E$45<K96,0,J104*(1+$E69))",
-          "semantic": "=IF([E45]<K96,0,J104*(1+[E69]))"
+          "semantic": "=IF($E$45<K96,0,[- Capital Spending]*(1+$E69))"
         },
         {
           "cell": "L104",
           "formula": "=IF($E$45<L96,0,K104*(1+$E70))",
-          "semantic": "=IF([E45]<L96,0,K104*(1+[E70]))"
+          "semantic": "=IF($E$45<L96,0,[- Capital Spending]*(1+$E70))"
         },
         {
           "cell": "M104",
           "formula": "=IF(F86=\"Yes\",M103,M103*F87)",
-          "semantic": "=IF(F86=\"Yes\",M103,M103*F87)"
+          "semantic": "=IF([Is capital spending to be offset by depreciation in stable period?]=\"Yes\",[+ Depreciation],[+ Depreciation]*[If no, enter capital expenditures as % of depreciation in steady state:])"
         },
         {
           "cell": "C105",
           "formula": "=IF($E$45<C96,0,($D$28*(1+$C61)-$D$28)*$G$61)",
-          "semantic": "=IF([E45]<C96,0,([D28]*(1+[C61])-[D28])*[G61])"
+          "semantic": "=IF($E$45<C96,0,($D$28*(1+$C61)-$D$28)*$G$61)"
         },
         {
           "cell": "D105",
           "formula": "=IF($E$45<D96,0,(D97-C97)*$G62)",
-          "semantic": "=IF([E45]<D96,0,(D97-C97)*[G62])"
+          "semantic": "=IF($E$45<D96,0,([Revenues]-[Revenues])*$G62)"
         },
         {
           "cell": "E105",
           "formula": "=IF($E$45<E96,0,(E97-D97)*$G63)",
-          "semantic": "=IF([E45]<E96,0,(E97-D97)*[G63])"
+          "semantic": "=IF($E$45<E96,0,([Revenues]-[Revenues])*$G63)"
         },
         {
           "cell": "F105",
           "formula": "=IF($E$45<F96,0,(F97-E97)*$G64)",
-          "semantic": "=IF([E45]<F96,0,(F97-E97)*[G64])"
+          "semantic": "=IF($E$45<F96,0,([Revenues]-[Revenues])*$G64)"
         },
         {
           "cell": "G105",
           "formula": "=IF($E$45<G96,0,(G97-F97)*$G65)",
-          "semantic": "=IF([E45]<G96,0,(G97-F97)*[G65])"
+          "semantic": "=IF($E$45<G96,0,([Revenues]-[Revenues])*$G65)"
         },
         {
           "cell": "H105",
           "formula": "=IF($E$45<H96,0,(H97-G97)*$G66)",
-          "semantic": "=IF([E45]<H96,0,(H97-G97)*[G66])"
+          "semantic": "=IF($E$45<H96,0,([Revenues]-[Revenues])*$G66)"
         },
         {
           "cell": "I105",
           "formula": "=IF($E$45<I96,0,(I97-H97)*$G67)",
-          "semantic": "=IF([E45]<I96,0,(I97-H97)*[G67])"
+          "semantic": "=IF($E$45<I96,0,([Revenues]-[Revenues])*$G67)"
         },
         {
           "cell": "J105",
           "formula": "=IF($E$45<J96,0,(J97-I97)*$G68)",
-          "semantic": "=IF([E45]<J96,0,(J97-I97)*[G68])"
+          "semantic": "=IF($E$45<J96,0,([Revenues]-[Revenues])*$G68)"
         },
         {
           "cell": "K105",
           "formula": "=IF($E$45<K96,0,(K97-J97)*$G69)",
-          "semantic": "=IF([E45]<K96,0,(K97-J97)*[G69])"
+          "semantic": "=IF($E$45<K96,0,([Revenues]-[Revenues])*$G69)"
         },
         {
           "cell": "L105",
           "formula": "=IF($E$45<L96,0,(L97-K97)*$G70)",
-          "semantic": "=IF([E45]<L96,0,(L97-K97)*[G70])"
+          "semantic": "=IF($E$45<L96,0,([Revenues]-[Revenues])*$G70)"
         },
         {
           "cell": "M105",
           "formula": "=(M97-(C97*$C$109+D97*$D$109+E97*$E$109+F97*$F$109+G97*$G$109+H97*$H$109+I97*$I$109+J97*$J$109+K97*$K$109+L97*$L$109))*E74",
-          "semantic": "=(M97-(C97*[C109]+D97*[D109]+E97*[E109]+F97*[F109]+G97*[G109]+H97*[H109]+I97*[I109]+J97*[J109]+K97*[K109]+L97*[L109]))*E74"
+          "semantic": "=([Revenues]-([Revenues]*$C$109+[Revenues]*$D$109+[Revenues]*$E$109+[Revenues]*$F$109+[Revenues]*$G$109+[Revenues]*$H$109+[Revenues]*$I$109+[Revenues]*$J$109+[Revenues]*$K$109+[Revenues]*$L$109))*[Enter Working Capital as % of Revenue in stable phase]"
         },
         {
           "cell": "C106",
           "formula": "=C102+C103-C104-C105",
-          "semantic": "=C102+C103-C104-C105"
+          "semantic": "=[EBIT (1-t)]+[+ Depreciation]-[- Capital Spending]-[-  Chg. Working Capital]"
         },
         {
           "cell": "D106",
           "formula": "=D102+D103-D104-D105",
-          "semantic": "=D102+D103-D104-D105"
+          "semantic": "=[EBIT (1-t)]+[+ Depreciation]-[- Capital Spending]-[-  Chg. Working Capital]"
         },
         {
           "cell": "E106",
           "formula": "=E102+E103-E104-E105",
-          "semantic": "=E102+E103-E104-E105"
+          "semantic": "=[EBIT (1-t)]+[+ Depreciation]-[- Capital Spending]-[-  Chg. Working Capital]"
         },
         {
           "cell": "F106",
           "formula": "=F102+F103-F104-F105",
-          "semantic": "=F102+F103-F104-F105"
+          "semantic": "=[EBIT (1-t)]+[+ Depreciation]-[- Capital Spending]-[-  Chg. Working Capital]"
         },
         {
           "cell": "G106",
           "formula": "=G102+G103-G104-G105",
-          "semantic": "=G102+G103-G104-G105"
+          "semantic": "=[EBIT (1-t)]+[+ Depreciation]-[- Capital Spending]-[-  Chg. Working Capital]"
         },
         {
           "cell": "H106",
           "formula": "=H102+H103-H104-H105",
-          "semantic": "=H102+H103-H104-H105"
+          "semantic": "=[EBIT (1-t)]+[+ Depreciation]-[- Capital Spending]-[-  Chg. Working Capital]"
         },
         {
           "cell": "I106",
           "formula": "=I102+I103-I104-I105",
-          "semantic": "=I102+I103-I104-I105"
+          "semantic": "=[EBIT (1-t)]+[+ Depreciation]-[- Capital Spending]-[-  Chg. Working Capital]"
         },
         {
           "cell": "J106",
           "formula": "=J102+J103-J104-J105",
-          "semantic": "=J102+J103-J104-J105"
+          "semantic": "=[EBIT (1-t)]+[+ Depreciation]-[- Capital Spending]-[-  Chg. Working Capital]"
         },
         {
           "cell": "K106",
           "formula": "=K102+K103-K104-K105",
-          "semantic": "=K102+K103-K104-K105"
+          "semantic": "=[EBIT (1-t)]+[+ Depreciation]-[- Capital Spending]-[-  Chg. Working Capital]"
         },
         {
           "cell": "L106",
           "formula": "=L102+L103-L104-L105",
-          "semantic": "=L102+L103-L104-L105"
+          "semantic": "=[EBIT (1-t)]+[+ Depreciation]-[- Capital Spending]-[-  Chg. Working Capital]"
         },
         {
           "cell": "M106",
           "formula": "=M102+M103-M104-M105",
-          "semantic": "=M102+M103-M104-M105"
+          "semantic": "=[EBIT (1-t)]+[+ Depreciation]-[- Capital Spending]-[-  Chg. Working Capital]"
         },
         {
           "cell": "C107",
           "formula": "=IF($E$45<C96,0,C106/C118)",
-          "semantic": "=IF([E45]<C96,0,C106/C118)"
+          "semantic": "=IF($E$45<C96,0,[Free CF to Firm]/[Cum. WACC])"
         },
         {
           "cell": "D107",
           "formula": "=IF($E$45<D96,0,D106/D118)",
-          "semantic": "=IF([E45]<D96,0,D106/D118)"
+          "semantic": "=IF($E$45<D96,0,[Free CF to Firm]/[Cum. WACC])"
         },
         {
           "cell": "E107",
           "formula": "=IF($E$45<E96,0,E106/E118)",
-          "semantic": "=IF([E45]<E96,0,E106/E118)"
+          "semantic": "=IF($E$45<E96,0,[Free CF to Firm]/[Cum. WACC])"
         },
         {
           "cell": "F107",
           "formula": "=IF($E$45<F96,0,F106/F118)",
-          "semantic": "=IF([E45]<F96,0,F106/F118)"
+          "semantic": "=IF($E$45<F96,0,[Free CF to Firm]/[Cum. WACC])"
         },
         {
           "cell": "G107",
           "formula": "=IF($E$45<G96,0,G106/G118)",
-          "semantic": "=IF([E45]<G96,0,G106/G118)"
+          "semantic": "=IF($E$45<G96,0,[Free CF to Firm]/[Cum. WACC])"
         },
         {
           "cell": "H107",
           "formula": "=IF($E$45<H96,0,H106/H118)",
-          "semantic": "=IF([E45]<H96,0,H106/H118)"
+          "semantic": "=IF($E$45<H96,0,[Free CF to Firm]/[Cum. WACC])"
         },
         {
           "cell": "I107",
           "formula": "=IF($E$45<I96,0,I106/I118)",
-          "semantic": "=IF([E45]<I96,0,I106/I118)"
+          "semantic": "=IF($E$45<I96,0,[Free CF to Firm]/[Cum. WACC])"
         },
         {
           "cell": "J107",
           "formula": "=IF($E$45<J96,0,J106/J118)",
-          "semantic": "=IF([E45]<J96,0,J106/J118)"
+          "semantic": "=IF($E$45<J96,0,[Free CF to Firm]/[Cum. WACC])"
         },
         {
           "cell": "K107",
           "formula": "=IF($E$45<K96,0,K106/K118)",
-          "semantic": "=IF([E45]<K96,0,K106/K118)"
+          "semantic": "=IF($E$45<K96,0,[Free CF to Firm]/[Cum. WACC])"
         },
         {
           "cell": "L107",
           "formula": "=IF($E$45<L96,0,L106/L118)",
-          "semantic": "=IF([E45]<L96,0,L106/L118)"
+          "semantic": "=IF($E$45<L96,0,[Free CF to Firm]/[Cum. WACC])"
         },
         {
           "cell": "C108",
           "formula": "=IF(D33>0,IF(D33<C100,0,D33-C100),0)",
-          "semantic": "=IF(D33>0,IF(D33<C100,0,D33-C100),0)"
+          "semantic": "=IF([NOL carried forward =]>0,IF([NOL carried forward =]<[EBIT],0,[NOL carried forward =]-[EBIT]),0)"
         },
         {
           "cell": "D108",
           "formula": "=IF(C108>D100,C108-D100,0)",
-          "semantic": "=IF(C108>D100,C108-D100,0)"
+          "semantic": "=IF([NOL]>[EBIT],[NOL]-[EBIT],0)"
         },
         {
           "cell": "E108",
           "formula": "=IF(D108>E100,D108-E100,0)",
-          "semantic": "=IF(D108>E100,D108-E100,0)"
+          "semantic": "=IF([NOL]>[EBIT],[NOL]-[EBIT],0)"
         },
         {
           "cell": "F108",
           "formula": "=IF(E108>F100,E108-F100,0)",
-          "semantic": "=IF(E108>F100,E108-F100,0)"
+          "semantic": "=IF([NOL]>[EBIT],[NOL]-[EBIT],0)"
         },
         {
           "cell": "G108",
           "formula": "=IF(F108>G100,F108-G100,0)",
-          "semantic": "=IF(F108>G100,F108-G100,0)"
+          "semantic": "=IF([NOL]>[EBIT],[NOL]-[EBIT],0)"
         },
         {
           "cell": "H108",
           "formula": "=IF(G108>H100,G108-H100,0)",
-          "semantic": "=IF(G108>H100,G108-H100,0)"
+          "semantic": "=IF([NOL]>[EBIT],[NOL]-[EBIT],0)"
         },
         {
           "cell": "I108",
           "formula": "=IF(H108>I100,H108-I100,0)",
-          "semantic": "=IF(H108>I100,H108-I100,0)"
+          "semantic": "=IF([NOL]>[EBIT],[NOL]-[EBIT],0)"
         },
         {
           "cell": "J108",
           "formula": "=IF(I108>J100,I108-J100,0)",
-          "semantic": "=IF(I108>J100,I108-J100,0)"
+          "semantic": "=IF([NOL]>[EBIT],[NOL]-[EBIT],0)"
         },
         {
           "cell": "K108",
           "formula": "=IF(J108>K100,J108-K100,0)",
-          "semantic": "=IF(J108>K100,J108-K100,0)"
+          "semantic": "=IF([NOL]>[EBIT],[NOL]-[EBIT],0)"
         },
         {
           "cell": "L108",
           "formula": "=IF(K108>L100,K108-L100,0)",
-          "semantic": "=IF(K108>L100,K108-L100,0)"
+          "semantic": "=IF([NOL]>[EBIT],[NOL]-[EBIT],0)"
         },
         {
           "cell": "C109",
           "formula": "=IF($E$45=C96,1,0)",
-          "semantic": "=IF([E45]=C96,1,0)"
+          "semantic": "=IF($E$45=C96,1,0)"
         },
         {
           "cell": "D109",
           "formula": "=IF($E$45=D96,1,0)",
-          "semantic": "=IF([E45]=D96,1,0)"
+          "semantic": "=IF($E$45=D96,1,0)"
         },
         {
           "cell": "E109",
           "formula": "=IF($E$45=E96,1,0)",
-          "semantic": "=IF([E45]=E96,1,0)"
+          "semantic": "=IF($E$45=E96,1,0)"
         },
         {
           "cell": "F109",
           "formula": "=IF($E$45=F96,1,0)",
-          "semantic": "=IF([E45]=F96,1,0)"
+          "semantic": "=IF($E$45=F96,1,0)"
         },
         {
           "cell": "G109",
           "formula": "=IF($E$45=G96,1,0)",
-          "semantic": "=IF([E45]=G96,1,0)"
+          "semantic": "=IF($E$45=G96,1,0)"
         },
         {
           "cell": "H109",
           "formula": "=IF($E$45=H96,1,0)",
-          "semantic": "=IF([E45]=H96,1,0)"
+          "semantic": "=IF($E$45=H96,1,0)"
         },
         {
           "cell": "I109",
           "formula": "=IF($E$45=I96,1,0)",
-          "semantic": "=IF([E45]=I96,1,0)"
+          "semantic": "=IF($E$45=I96,1,0)"
         },
         {
           "cell": "J109",
           "formula": "=IF($E$45=J96,1,0)",
-          "semantic": "=IF([E45]=J96,1,0)"
+          "semantic": "=IF($E$45=J96,1,0)"
         },
         {
           "cell": "K109",
           "formula": "=IF($E$45=K96,1,0)",
-          "semantic": "=IF([E45]=K96,1,0)"
+          "semantic": "=IF($E$45=K96,1,0)"
         },
         {
           "cell": "L109",
           "formula": "=IF($E$45=L96,1,0)",
-          "semantic": "=IF([E45]=L96,1,0)"
+          "semantic": "=IF($E$45=L96,1,0)"
         },
         {
           "cell": "C112",
           "formula": "=C101/C100",
-          "semantic": "=C101/C100"
+          "semantic": "=[- EBIT*t]/[EBIT]"
         },
         {
           "cell": "D112",
           "formula": "=D101/D100",
-          "semantic": "=D101/D100"
+          "semantic": "=[- EBIT*t]/[EBIT]"
         },
         {
           "cell": "E112",
           "formula": "=E101/E100",
-          "semantic": "=E101/E100"
+          "semantic": "=[- EBIT*t]/[EBIT]"
         },
         {
           "cell": "F112",
           "formula": "=F101/F100",
-          "semantic": "=F101/F100"
+          "semantic": "=[- EBIT*t]/[EBIT]"
         },
         {
           "cell": "G112",
           "formula": "=G101/G100",
-          "semantic": "=G101/G100"
+          "semantic": "=[- EBIT*t]/[EBIT]"
         },
         {
           "cell": "H112",
           "formula": "=H101/H100",
-          "semantic": "=H101/H100"
+          "semantic": "=[- EBIT*t]/[EBIT]"
         },
         {
           "cell": "I112",
           "formula": "=I101/I100",
-          "semantic": "=I101/I100"
+          "semantic": "=[- EBIT*t]/[EBIT]"
         },
         {
           "cell": "J112",
           "formula": "=J101/J100",
-          "semantic": "=J101/J100"
+          "semantic": "=[- EBIT*t]/[EBIT]"
         },
         {
           "cell": "K112",
           "formula": "=K101/K100",
-          "semantic": "=K101/K100"
+          "semantic": "=[- EBIT*t]/[EBIT]"
         },
         {
           "cell": "L112",
           "formula": "=L101/L100",
-          "semantic": "=L101/L100"
+          "semantic": "=[- EBIT*t]/[EBIT]"
         },
         {
           "cell": "M112",
           "formula": "=M101/M100",
-          "semantic": "=M101/M100"
+          "semantic": "=[- EBIT*t]/[EBIT]"
         },
         {
           "cell": "C113",
           "formula": "=IF(E48=\"No\",D51,0)",
-          "semantic": "=IF(E48=\"No\",D51,0)"
+          "semantic": "=IF([Do you want to enter cost of equity directly?]=\"No\",[Beta of the stock =],0)"
         },
         {
           "cell": "D113",
           "formula": "=C113",
-          "semantic": "=C113"
+          "semantic": "=[Beta]"
         },
         {
           "cell": "E113",
           "formula": "=D113",
-          "semantic": "=D113"
+          "semantic": "=[Beta]"
         },
         {
           "cell": "F113",
           "formula": "=E113",
-          "semantic": "=E113"
+          "semantic": "=[Beta]"
         },
         {
           "cell": "G113",
           "formula": "=F113",
-          "semantic": "=F113"
+          "semantic": "=[Beta]"
         },
         {
           "cell": "H113",
           "formula": "=IF($E$76=\"Yes\",$G$113-(($G$113-$E$77)/5)*(H96-5),$D$51)",
-          "semantic": "=IF([E76]=\"Yes\",[G113]-(([G113]-[E77])/5)*(H96-5),[D51])"
+          "semantic": "=IF($E$76=\"Yes\",$G$113-(($G$113-$E$77)/5)*(H96-5),$D$51)"
         },
         {
           "cell": "I113",
           "formula": "=IF($E$76=\"Yes\",$G$113-(($G$113-$E$77)/5)*(I96-5),$D$51)",
-          "semantic": "=IF([E76]=\"Yes\",[G113]-(([G113]-[E77])/5)*(I96-5),[D51])"
+          "semantic": "=IF($E$76=\"Yes\",$G$113-(($G$113-$E$77)/5)*(I96-5),$D$51)"
         },
         {
           "cell": "J113",
           "formula": "=IF($E$76=\"Yes\",$G$113-(($G$113-$E$77)/5)*(J96-5),$D$51)",
-          "semantic": "=IF([E76]=\"Yes\",[G113]-(([G113]-[E77])/5)*(J96-5),[D51])"
+          "semantic": "=IF($E$76=\"Yes\",$G$113-(($G$113-$E$77)/5)*(J96-5),$D$51)"
         },
         {
           "cell": "K113",
           "formula": "=IF($E$76=\"Yes\",$G$113-(($G$113-$E$77)/5)*(K96-5),$D$51)",
-          "semantic": "=IF([E76]=\"Yes\",[G113]-(([G113]-[E77])/5)*(K96-5),[D51])"
+          "semantic": "=IF($E$76=\"Yes\",$G$113-(($G$113-$E$77)/5)*(K96-5),$D$51)"
         },
         {
           "cell": "L113",
           "formula": "=IF($E$76=\"Yes\",$G$113-(($G$113-$E$77)/5)*(L96-5),$D$51)",
-          "semantic": "=IF([E76]=\"Yes\",[G113]-(([G113]-[E77])/5)*(L96-5),[D51])"
+          "semantic": "=IF($E$76=\"Yes\",$G$113-(($G$113-$E$77)/5)*(L96-5),$D$51)"
         },
         {
           "cell": "M113",
           "formula": "=L113",
-          "semantic": "=L113"
+          "semantic": "=[Beta]"
         },
         {
           "cell": "C114",
           "formula": "=IF($E$48=\"no\",$D$52+C113*$D$53,$E$49)",
-          "semantic": "=IF([E48]=\"no\",[D52]+C113*[D53],[E49])"
+          "semantic": "=IF($E$48=\"no\",$D$52+[Beta]*$D$53,$E$49)"
         },
         {
           "cell": "D114",
           "formula": "=IF($E$48=\"no\",$D$52+D113*$D$53,$E$49)",
-          "semantic": "=IF([E48]=\"no\",[D52]+D113*[D53],[E49])"
+          "semantic": "=IF($E$48=\"no\",$D$52+[Beta]*$D$53,$E$49)"
         },
         {
           "cell": "E114",
           "formula": "=IF($E$48=\"no\",$D$52+E113*$D$53,$E$49)",
-          "semantic": "=IF([E48]=\"no\",[D52]+E113*[D53],[E49])"
+          "semantic": "=IF($E$48=\"no\",$D$52+[Beta]*$D$53,$E$49)"
         },
         {
           "cell": "F114",
           "formula": "=IF($E$48=\"no\",$D$52+F113*$D$53,$E$49)",
-          "semantic": "=IF([E48]=\"no\",[D52]+F113*[D53],[E49])"
+          "semantic": "=IF($E$48=\"no\",$D$52+[Beta]*$D$53,$E$49)"
         },
         {
           "cell": "G114",
           "formula": "=IF($E$48=\"no\",$D$52+G113*$D$53,$E$49)",
-          "semantic": "=IF([E48]=\"no\",[D52]+G113*[D53],[E49])"
+          "semantic": "=IF($E$48=\"no\",$D$52+[Beta]*$D$53,$E$49)"
         },
         {
           "cell": "H114",
           "formula": "=IF($E$48=\"no\",$D$52+H113*$D$53,$E$49)",
-          "semantic": "=IF([E48]=\"no\",[D52]+H113*[D53],[E49])"
+          "semantic": "=IF($E$48=\"no\",$D$52+[Beta]*$D$53,$E$49)"
         },
         {
           "cell": "I114",
           "formula": "=IF($E$48=\"no\",$D$52+I113*$D$53,$E$49)",
-          "semantic": "=IF([E48]=\"no\",[D52]+I113*[D53],[E49])"
+          "semantic": "=IF($E$48=\"no\",$D$52+[Beta]*$D$53,$E$49)"
         },
         {
           "cell": "J114",
           "formula": "=IF($E$48=\"no\",$D$52+J113*$D$53,$E$49)",
-          "semantic": "=IF([E48]=\"no\",[D52]+J113*[D53],[E49])"
+          "semantic": "=IF($E$48=\"no\",$D$52+[Beta]*$D$53,$E$49)"
         },
         {
           "cell": "K114",
           "formula": "=IF($E$48=\"no\",$D$52+K113*$D$53,$E$49)",
-          "semantic": "=IF([E48]=\"no\",[D52]+K113*[D53],[E49])"
+          "semantic": "=IF($E$48=\"no\",$D$52+[Beta]*$D$53,$E$49)"
         },
         {
           "cell": "L114",
           "formula": "=IF($E$48=\"no\",$D$52+L113*$D$53,$E$49)",
-          "semantic": "=IF([E48]=\"no\",[D52]+L113*[D53],[E49])"
+          "semantic": "=IF($E$48=\"no\",$D$52+[Beta]*$D$53,$E$49)"
         },
         {
           "cell": "M114",
           "formula": "=IF($E$48=\"no\",$D$52+M113*$D$53,$E$49)",
-          "semantic": "=IF([E48]=\"no\",[D52]+M113*[D53],[E49])"
+          "semantic": "=IF($E$48=\"no\",$D$52+[Beta]*$D$53,$E$49)"
         },
         {
           "cell": "C115",
           "formula": "=$E$83*(1-$D$27)",
-          "semantic": "=[E83]*(1-[D27])"
+          "semantic": "=$E$83*(1-$D$27)"
         },
         {
           "cell": "D115",
           "formula": "=$E$83*(1-$D$27)",
-          "semantic": "=[E83]*(1-[D27])"
+          "semantic": "=$E$83*(1-$D$27)"
         },
         {
           "cell": "E115",
           "formula": "=$E$83*(1-$D$27)",
-          "semantic": "=[E83]*(1-[D27])"
+          "semantic": "=$E$83*(1-$D$27)"
         },
         {
           "cell": "F115",
           "formula": "=$E$83*(1-$D$27)",
-          "semantic": "=[E83]*(1-[D27])"
+          "semantic": "=$E$83*(1-$D$27)"
         },
         {
           "cell": "G115",
           "formula": "=$E$83*(1-$D$27)",
-          "semantic": "=[E83]*(1-[D27])"
+          "semantic": "=$E$83*(1-$D$27)"
         },
         {
           "cell": "H115",
           "formula": "=$E$83*(1-$D$27)",
-          "semantic": "=[E83]*(1-[D27])"
+          "semantic": "=$E$83*(1-$D$27)"
         },
         {
           "cell": "I115",
           "formula": "=$E$83*(1-$D$27)",
-          "semantic": "=[E83]*(1-[D27])"
+          "semantic": "=$E$83*(1-$D$27)"
         },
         {
           "cell": "J115",
           "formula": "=$E$83*(1-$D$27)",
-          "semantic": "=[E83]*(1-[D27])"
+          "semantic": "=$E$83*(1-$D$27)"
         },
         {
           "cell": "K115",
           "formula": "=$E$83*(1-$D$27)",
-          "semantic": "=[E83]*(1-[D27])"
+          "semantic": "=$E$83*(1-$D$27)"
         },
         {
           "cell": "L115",
           "formula": "=$E$83*(1-$D$27)",
-          "semantic": "=[E83]*(1-[D27])"
+          "semantic": "=$E$83*(1-$D$27)"
         },
         {
           "cell": "M115",
           "formula": "=L115",
-          "semantic": "=L115"
+          "semantic": "=[Cost of Debt]"
         },
         {
           "cell": "C116",
           "formula": "=$D$93",
-          "semantic": "=[D93]"
+          "semantic": "=$D$93"
         },
         {
           "cell": "D116",
           "formula": "=$D$93",
-          "semantic": "=[D93]"
+          "semantic": "=$D$93"
         },
         {
           "cell": "E116",
           "formula": "=$D$93",
-          "semantic": "=[D93]"
+          "semantic": "=$D$93"
         },
         {
           "cell": "F116",
           "formula": "=$D$93",
-          "semantic": "=[D93]"
+          "semantic": "=$D$93"
         },
         {
           "cell": "G116",
           "formula": "=$D$93",
-          "semantic": "=[D93]"
+          "semantic": "=$D$93"
         },
         {
           "cell": "H116",
           "formula": "=IF($F$79=\"Yes\",$G$116-(($G$116-$F$80)/5)*(H96-5),$D$93)",
-          "semantic": "=IF([F79]=\"Yes\",[G116]-(([G116]-[F80])/5)*(H96-5),[D93])"
+          "semantic": "=IF($F$79=\"Yes\",$G$116-(($G$116-$F$80)/5)*(H96-5),$D$93)"
         },
         {
           "cell": "I116",
           "formula": "=IF($F$79=\"Yes\",$G$116-(($G$116-$F$80)/5)*(I96-5),$D$93)",
-          "semantic": "=IF([F79]=\"Yes\",[G116]-(([G116]-[F80])/5)*(I96-5),[D93])"
+          "semantic": "=IF($F$79=\"Yes\",$G$116-(($G$116-$F$80)/5)*(I96-5),$D$93)"
         },
         {
           "cell": "J116",
           "formula": "=IF($F$79=\"Yes\",$G$116-(($G$116-$F$80)/5)*(J96-5),$D$93)",
-          "semantic": "=IF([F79]=\"Yes\",[G116]-(([G116]-[F80])/5)*(J96-5),[D93])"
+          "semantic": "=IF($F$79=\"Yes\",$G$116-(($G$116-$F$80)/5)*(J96-5),$D$93)"
         },
         {
           "cell": "K116",
           "formula": "=IF($F$79=\"Yes\",$G$116-(($G$116-$F$80)/5)*(K96-5),$D$93)",
-          "semantic": "=IF([F79]=\"Yes\",[G116]-(([G116]-[F80])/5)*(K96-5),[D93])"
+          "semantic": "=IF($F$79=\"Yes\",$G$116-(($G$116-$F$80)/5)*(K96-5),$D$93)"
         },
         {
           "cell": "L116",
           "formula": "=IF($F$79=\"Yes\",$G$116-(($G$116-$F$80)/5)*(L96-5),$D$93)",
-          "semantic": "=IF([F79]=\"Yes\",[G116]-(([G116]-[F80])/5)*(L96-5),[D93])"
+          "semantic": "=IF($F$79=\"Yes\",$G$116-(($G$116-$F$80)/5)*(L96-5),$D$93)"
         },
         {
           "cell": "M116",
           "formula": "=L116",
-          "semantic": "=L116"
+          "semantic": "=[Debt Ratio]"
         },
         {
           "cell": "C117",
           "formula": "=C114*(1-C116)+C115*C116",
-          "semantic": "=C114*(1-C116)+C115*C116"
+          "semantic": "=[Cost of Equity]*(1-[Debt Ratio])+[Cost of Debt]*[Debt Ratio]"
         },
         {
           "cell": "D117",
           "formula": "=D114*(1-D116)+D115*D116",
-          "semantic": "=D114*(1-D116)+D115*D116"
+          "semantic": "=[Cost of Equity]*(1-[Debt Ratio])+[Cost of Debt]*[Debt Ratio]"
         },
         {
           "cell": "E117",
           "formula": "=E114*(1-E116)+E115*E116",
-          "semantic": "=E114*(1-E116)+E115*E116"
+          "semantic": "=[Cost of Equity]*(1-[Debt Ratio])+[Cost of Debt]*[Debt Ratio]"
         },
         {
           "cell": "F117",
           "formula": "=F114*(1-F116)+F115*F116",
-          "semantic": "=F114*(1-F116)+F115*F116"
+          "semantic": "=[Cost of Equity]*(1-[Debt Ratio])+[Cost of Debt]*[Debt Ratio]"
         },
         {
           "cell": "G117",
           "formula": "=G114*(1-G116)+G115*G116",
-          "semantic": "=G114*(1-G116)+G115*G116"
+          "semantic": "=[Cost of Equity]*(1-[Debt Ratio])+[Cost of Debt]*[Debt Ratio]"
         },
         {
           "cell": "H117",
           "formula": "=H114*(1-H116)+H115*H116",
-          "semantic": "=H114*(1-H116)+H115*H116"
+          "semantic": "=[Cost of Equity]*(1-[Debt Ratio])+[Cost of Debt]*[Debt Ratio]"
         },
         {
           "cell": "I117",
           "formula": "=I114*(1-I116)+I115*I116",
-          "semantic": "=I114*(1-I116)+I115*I116"
+          "semantic": "=[Cost of Equity]*(1-[Debt Ratio])+[Cost of Debt]*[Debt Ratio]"
         },
         {
           "cell": "J117",
           "formula": "=J114*(1-J116)+J115*J116",
-          "semantic": "=J114*(1-J116)+J115*J116"
+          "semantic": "=[Cost of Equity]*(1-[Debt Ratio])+[Cost of Debt]*[Debt Ratio]"
         },
         {
           "cell": "K117",
           "formula": "=K114*(1-K116)+K115*K116",
-          "semantic": "=K114*(1-K116)+K115*K116"
+          "semantic": "=[Cost of Equity]*(1-[Debt Ratio])+[Cost of Debt]*[Debt Ratio]"
         },
         {
           "cell": "L117",
           "formula": "=L114*(1-L116)+L115*L116",
-          "semantic": "=L114*(1-L116)+L115*L116"
+          "semantic": "=[Cost of Equity]*(1-[Debt Ratio])+[Cost of Debt]*[Debt Ratio]"
         },
         {
           "cell": "M117",
           "formula": "=M114*(1-M116)+M115*M116",
-          "semantic": "=M114*(1-M116)+M115*M116"
+          "semantic": "=[Cost of Equity]*(1-[Debt Ratio])+[Cost of Debt]*[Debt Ratio]"
         },
         {
           "cell": "C118",
           "formula": "=1+C117",
-          "semantic": "=1+C117"
+          "semantic": "=1+[Cost of Capital]"
         },
         {
           "cell": "D118",
           "formula": "=C118*(1+D117)",
-          "semantic": "=C118*(1+D117)"
+          "semantic": "=[Cum. WACC]*(1+[Cost of Capital])"
         },
         {
           "cell": "E118",
           "formula": "=D118*(1+E117)",
-          "semantic": "=D118*(1+E117)"
+          "semantic": "=[Cum. WACC]*(1+[Cost of Capital])"
         },
         {
           "cell": "F118",
           "formula": "=E118*(1+F117)",
-          "semantic": "=E118*(1+F117)"
+          "semantic": "=[Cum. WACC]*(1+[Cost of Capital])"
         },
         {
           "cell": "G118",
           "formula": "=F118*(1+G117)",
-          "semantic": "=F118*(1+G117)"
+          "semantic": "=[Cum. WACC]*(1+[Cost of Capital])"
         },
         {
           "cell": "H118",
           "formula": "=G118*(1+H117)",
-          "semantic": "=G118*(1+H117)"
+          "semantic": "=[Cum. WACC]*(1+[Cost of Capital])"
         },
         {
           "cell": "I118",
           "formula": "=H118*(1+I117)",
-          "semantic": "=H118*(1+I117)"
+          "semantic": "=[Cum. WACC]*(1+[Cost of Capital])"
         },
         {
           "cell": "J118",
           "formula": "=I118*(1+J117)",
-          "semantic": "=I118*(1+J117)"
+          "semantic": "=[Cum. WACC]*(1+[Cost of Capital])"
         },
         {
           "cell": "K118",
           "formula": "=J118*(1+K117)",
-          "semantic": "=J118*(1+K117)"
+          "semantic": "=[Cum. WACC]*(1+[Cost of Capital])"
         },
         {
           "cell": "L118",
           "formula": "=K118*(1+L117)",
-          "semantic": "=K118*(1+L117)"
+          "semantic": "=[Cum. WACC]*(1+[Cost of Capital])"
         },
         {
           "cell": "E120",
           "formula": "=E72",
-          "semantic": "=E72"
+          "semantic": "=[Enter growth rate in stable growth period]"
         },
         {
           "cell": "E121",
           "formula": "=M106",
-          "semantic": "=M106"
+          "semantic": "=[Free CF to Firm]"
         },
         {
           "cell": "E122",
           "formula": "=IF(E76=\"No\",D52+D51*D53,D52+E77*D53)",
-          "semantic": "=IF(E76=\"No\",D52+D51*D53,D52+E77*D53)"
+          "semantic": "=IF([Will the beta change in the stable period?]=\"No\",[Riskfree rate=]+[Beta of the stock =]*[Risk Premium=],[Riskfree rate=]+[If yes, enter the beta for stable period =]*[Risk Premium=])"
         },
         {
           "cell": "E123",
           "formula": "=IF(F79=\"Yes\",1-F80,D91)",
-          "semantic": "=IF(F79=\"Yes\",1-F80,D91)"
+          "semantic": "=IF([Do you want to change the debt ratio in the stable growth period?]=\"Yes\",1-[If yes, enter the debt ratio for the stable growth period =],[Equity/(Debt+Equity ) =])"
         },
         {
           "cell": "E124",
           "formula": "=IF(E82=\"Yes\",E83*(1-D27),D92)",
-          "semantic": "=IF(E82=\"Yes\",E83*(1-D27),D92)"
+          "semantic": "=IF([Will the cost of debt change in the stable period?]=\"Yes\",[If yes, enter the new cost of debt  =]*(1-[Tax Rate on Income =]),[After-tax Cost of debt =])"
         },
         {
           "cell": "E125",
           "formula": "=1-E123",
-          "semantic": "=1-E123"
+          "semantic": "=1-[Equity/ (Equity + Debt) =]"
         },
         {
           "cell": "E126",
           "formula": "=E122*E123+E124*E125",
-          "semantic": "=E122*E123+E124*E125"
+          "semantic": "=[Cost of Equity in Stable Phase =]*[Equity/ (Equity + Debt) =]+[AT Cost of Debt in Stable Phase =]*[Debt/ (Equity + Debt)  =]"
         },
         {
           "cell": "E127",
           "formula": "=E121/(E126-E120)",
-          "semantic": "=E121/(E126-E120)"
+          "semantic": "=[FCFF in Stable Phase =]/([Cost of Capital in Stable Phase =]-[Growth Rate in Stable Phase =])"
         },
         {
           "cell": "F129",
           "formula": "=SUM(C107:L107)",
-          "semantic": "=SUM(C107:L107)"
+          "semantic": "=SUM([Present Value]:[Present Value])"
         },
         {
           "cell": "F130",
           "formula": "=E127/L118",
-          "semantic": "=E127/L118"
+          "semantic": "=[Value at the end of growth phase =]/[Cum. WACC]"
         },
         {
           "cell": "F131",
           "formula": "=F129+F130",
-          "semantic": "=F129+F130"
+          "semantic": "=[Present Value of FCFF in high growth phase =]+[Present Value of Terminal Value of Firm =]"
         },
         {
           "cell": "F132",
           "formula": "=IF(F36=\"Yes\",F40,D31)",
-          "semantic": "=IF(F36=\"Yes\",F40,D31)"
+          "semantic": "=IF([Is the firm publicly traded ?]=\"Yes\",[& Market Value of Debt =],[Book Value of Debt =])"
         },
         {
           "cell": "F133",
           "formula": "=F131-F132",
-          "semantic": "=F131-F132"
+          "semantic": "=[Value of the firm =]-[Market Value of Debt =]"
         },
         {
           "cell": "F134",
           "formula": "='Option Valuation'!C28",
-          "semantic": "=[Value of Options = × @Option Valuation]"
+          "semantic": "='Option Valuation'![Current Revenues =]"
         },
         {
           "cell": "F135",
           "formula": "=F133-F134",
-          "semantic": "=F133-F134"
+          "semantic": "=[Market Value of Equity =]-[Value of Options Outstanding (See option worksheet) =]"
         },
         {
           "cell": "F136",
           "formula": "=F135/F39",
-          "semantic": "=F135/F39"
+          "semantic": "=[Value of Equity in Common Stock =]/[& Number of shares outstanding  =]"
         }
-      ],
-      "semantic_formulas": [
-        {
-          "cell": "B61",
-          "semantic": "=IF([E45]>0,1,0)"
-        },
-        {
-          "cell": "B62",
-          "semantic": "=IF([E45]>1,2,0)"
-        },
-        {
-          "cell": "B63",
-          "semantic": "=IF([E45]>2,3,0)"
-        },
-        {
-          "cell": "B64",
-          "semantic": "=IF([E45]>3,4,0)"
-        },
-        {
-          "cell": "B65",
-          "semantic": "=IF([E45]>4,5,0)"
-        },
-        {
-          "cell": "B66",
-          "semantic": "=IF([E45]>5,6,0)"
-        },
-        {
-          "cell": "D66",
-          "semantic": "=[D65]-((([D65]-[D70])/5)*([A General FCFF Valuation Model]-[A General FCFF Valuation Model]))"
-        },
-        {
-          "cell": "B67",
-          "semantic": "=IF([E45]>6,7,0)"
-        },
-        {
-          "cell": "D67",
-          "semantic": "=[D65]-((([D65]-[D70])/5)*([A General FCFF Valuation Model]-[A General FCFF Valuation Model]))"
-        },
-        {
-          "cell": "B68",
-          "semantic": "=IF([E45]>7,8,0)"
-        },
-        {
-          "cell": "D68",
-          "semantic": "=[D65]-((([D65]-[D70])/5)*([A General FCFF Valuation Model]-[A General FCFF Valuation Model]))"
-        },
-        {
-          "cell": "B69",
-          "semantic": "=IF([E45]>8,9,0)"
-        },
-        {
-          "cell": "D69",
-          "semantic": "=[D65]-((([D65]-[D70])/5)*([A General FCFF Valuation Model]-[A General FCFF Valuation Model]))"
-        },
-        {
-          "cell": "B70",
-          "semantic": "=IF([E45]>9,10,0)"
-        },
-        {
-          "cell": "C96",
-          "semantic": "=IF([E45]>0,1,\" \")"
-        },
-        {
-          "cell": "D96",
-          "semantic": "=IF([E45]>1,2,\" \")"
-        },
-        {
-          "cell": "E96",
-          "semantic": "=IF([E45]>2,3,\" \")"
-        },
-        {
-          "cell": "F96",
-          "semantic": "=IF([E45]>3,4,\" \")"
-        },
-        {
-          "cell": "G96",
-          "semantic": "=IF([E45]>4,5,\" \")"
-        },
-        {
-          "cell": "H96",
-          "semantic": "=IF([E45]>5,6,\" \")"
-        },
-        {
-          "cell": "I96",
-          "semantic": "=IF([E45]>6,7,\" \")"
-        },
-        {
-          "cell": "J96",
-          "semantic": "=IF([E45]>7,8,\" \")"
-        },
-        {
-          "cell": "K96",
-          "semantic": "=IF([E45]>8,9,\" \")"
-        },
-        {
-          "cell": "L96",
-          "semantic": "=IF([E45]>9,10,\" \")"
-        },
-        {
-          "cell": "C97",
-          "semantic": "=IF([E45]<C96,0,D28*(1+[C61]))"
-        },
-        {
-          "cell": "D97",
-          "semantic": "=IF([E45]<D96,0,C97*(1+[C62]))"
-        },
-        {
-          "cell": "E97",
-          "semantic": "=IF([E45]<E96,0,D97*(1+[C63]))"
-        },
-        {
-          "cell": "F97",
-          "semantic": "=IF([E45]<F96,0,E97*(1+[C64]))"
-        },
-        {
-          "cell": "G97",
-          "semantic": "=IF([E45]<G96,0,F97*(1+[C65]))"
-        },
-        {
-          "cell": "H97",
-          "semantic": "=IF([E45]<H96,0,G97*(1+[C66]))"
-        },
-        {
-          "cell": "I97",
-          "semantic": "=IF([E45]<I96,0,H97*(1+[C67]))"
-        },
-        {
-          "cell": "J97",
-          "semantic": "=IF([E45]<J96,0,I97*(1+[C68]))"
-        },
-        {
-          "cell": "K97",
-          "semantic": "=IF([E45]<K96,0,J97*(1+[C69]))"
-        },
-        {
-          "cell": "L97",
-          "semantic": "=IF([E45]<L96,0,K97*(1+[C70]))"
-        },
-        {
-          "cell": "M97",
-          "semantic": "=(C97*[C109]+D97*[D109]+E97*[E109]+F97*[F109]+G97*[G109]+H97*[H109]+I97*[I109]+J97*[J109]+K97*[K109]+L97*[L109])*(1+E72)"
-        },
-        {
-          "cell": "C98",
-          "semantic": "=IF([E45]<C96,0,C97*[D61])"
-        },
-        {
-          "cell": "D98",
-          "semantic": "=IF([E45]<D96,0,D97*[D62])"
-        },
-        {
-          "cell": "E98",
-          "semantic": "=IF([E45]<E96,0,E97*[D63])"
-        },
-        {
-          "cell": "F98",
-          "semantic": "=IF([E45]<F96,0,F97*[D64])"
-        },
-        {
-          "cell": "G98",
-          "semantic": "=IF([E45]<G96,0,G97*[D65])"
-        },
-        {
-          "cell": "H98",
-          "semantic": "=IF([E45]<H96,0,H97*[D66])"
-        },
-        {
-          "cell": "I98",
-          "semantic": "=IF([E45]<I96,0,I97*[D67])"
-        },
-        {
-          "cell": "J98",
-          "semantic": "=IF([E45]<J96,0,J97*[D67])"
-        },
-        {
-          "cell": "K98",
-          "semantic": "=IF([E45]<K96,0,K97*[D68])"
-        },
-        {
-          "cell": "L98",
-          "semantic": "=IF([E45]<L96,0,L97*[D69])"
-        },
-        {
-          "cell": "C99",
-          "semantic": "=IF([E45]<C96,0,D26*(1+[F61]))"
-        },
-        {
-          "cell": "D99",
-          "semantic": "=IF([E45]<D96,0,C99*(1+[F62]))"
-        },
-        {
-          "cell": "E99",
-          "semantic": "=IF([E45]<E96,0,D99*(1+[F63]))"
-        },
-        {
-          "cell": "F99",
-          "semantic": "=IF([E45]<F96,0,E99*(1+[F64]))"
-        },
-        {
-          "cell": "G99",
-          "semantic": "=IF([E45]<G96,0,F99*(1+[F65]))"
-        },
-        {
-          "cell": "H99",
-          "semantic": "=IF([E45]<H96,0,G99*(1+[F66]))"
-        },
-        {
-          "cell": "I99",
-          "semantic": "=IF([E45]<I96,0,H99*(1+[F67]))"
-        },
-        {
-          "cell": "J99",
-          "semantic": "=IF([E45]<J96,0,I99*(1+[F68]))"
-        },
-        {
-          "cell": "K99",
-          "semantic": "=IF([E45]<K96,0,J99*(1+[F69]))"
-        },
-        {
-          "cell": "L99",
-          "semantic": "=IF([E45]<L96,0,K99*(1+[F70]))"
-        },
-        {
-          "cell": "M99",
-          "semantic": "=(C99*[C109]+D99*[D109]+E99*[E109]+F99*[F109]+G99*[G109]+H99*[H109]+I99*[I109]+J99*[J109]+K99*[K109]+L99*[L109])*(1+E72)"
-        },
-        {
-          "cell": "C100",
-          "semantic": "=IF([E45]<C96,0,C97-C98-C99)"
-        },
-        {
-          "cell": "D100",
-          "semantic": "=IF([E45]<D96,0,D97-D98-D99)"
-        },
-        {
-          "cell": "E100",
-          "semantic": "=IF([E45]<E96,0,E97-E98-E99)"
-        },
-        {
-          "cell": "F100",
-          "semantic": "=IF([E45]<F96,0,F97-F98-F99)"
-        },
-        {
-          "cell": "G100",
-          "semantic": "=IF([E45]<G96,0,G97-G98-G99)"
-        },
-        {
-          "cell": "H100",
-          "semantic": "=IF([E45]<H96,0,H97-H98-H99)"
-        },
-        {
-          "cell": "I100",
-          "semantic": "=IF([E45]<I96,0,I97-I98-I99)"
-        },
-        {
-          "cell": "J100",
-          "semantic": "=IF([E45]<J96,0,J97-J98-J99)"
-        },
-        {
-          "cell": "K100",
-          "semantic": "=IF([E45]<K96,0,K97-K98-K99)"
-        },
-        {
-          "cell": "L100",
-          "semantic": "=IF([E45]<L96,0,L97-L98-L99)"
-        },
-        {
-          "cell": "C101",
-          "semantic": "=IF(C100>0,IF(D33>C100,0,(C100-D33)*[D27]),0)"
-        },
-        {
-          "cell": "D101",
-          "semantic": "=IF(D100>0,IF(C108>D100,0,(D100-C108)*[D27]),0)"
-        },
-        {
-          "cell": "E101",
-          "semantic": "=IF(E100>0,IF(D108>E100,0,(E100-D108)*[D27]),0)"
-        },
-        {
-          "cell": "F101",
-          "semantic": "=IF(F100>0,IF(E108>F100,0,(F100-E108)*[D27]),0)"
-        },
-        {
-          "cell": "G101",
-          "semantic": "=IF(G100>0,IF(F108>G100,0,(G100-F108)*[D27]),0)"
-        },
-        {
-          "cell": "H101",
-          "semantic": "=IF(H100>0,IF(G108>H100,0,(H100-G108)*[D27]),0)"
-        },
-        {
-          "cell": "I101",
-          "semantic": "=IF(I100>0,IF(H108>I100,0,(I100-H108)*[D27]),0)"
-        },
-        {
-          "cell": "J101",
-          "semantic": "=IF(J100>0,IF(I108>J100,0,(J100-I108)*[D27]),0)"
-        },
-        {
-          "cell": "K101",
-          "semantic": "=IF(K100>0,IF(J108>K100,0,(K100-J108)*[D27]),0)"
-        },
-        {
-          "cell": "L101",
-          "semantic": "=IF(L100>0,IF(K108>L100,0,(L100-K108)*[D27]),0)"
-        },
-        {
-          "cell": "M101",
-          "semantic": "=IF(M100>0,IF(L108>M100,0,(M100-L108)*[D27]),0)"
-        },
-        {
-          "cell": "C104",
-          "semantic": "=IF([E45]<C96,0,D25*(1+E61))"
-        },
-        {
-          "cell": "D104",
-          "semantic": "=IF([E45]<D96,0,C104*(1+[E62]))"
-        },
-        {
-          "cell": "E104",
-          "semantic": "=IF([E45]<E96,0,D104*(1+[E63]))"
-        },
-        {
-          "cell": "F104",
-          "semantic": "=IF([E45]<F96,0,E104*(1+[E64]))"
-        },
-        {
-          "cell": "G104",
-          "semantic": "=IF([E45]<G96,0,F104*(1+[E65]))"
-        },
-        {
-          "cell": "H104",
-          "semantic": "=IF([E45]<H96,0,G104*(1+[E66]))"
-        },
-        {
-          "cell": "I104",
-          "semantic": "=IF([E45]<I96,0,H104*(1+[E67]))"
-        },
-        {
-          "cell": "J104",
-          "semantic": "=IF([E45]<J96,0,I104*(1+[E68]))"
-        },
-        {
-          "cell": "K104",
-          "semantic": "=IF([E45]<K96,0,J104*(1+[E69]))"
-        },
-        {
-          "cell": "L104",
-          "semantic": "=IF([E45]<L96,0,K104*(1+[E70]))"
-        },
-        {
-          "cell": "C105",
-          "semantic": "=IF([E45]<C96,0,([D28]*(1+[C61])-[D28])*[G61])"
-        },
-        {
-          "cell": "D105",
-          "semantic": "=IF([E45]<D96,0,(D97-C97)*[G62])"
-        },
-        {
-          "cell": "E105",
-          "semantic": "=IF([E45]<E96,0,(E97-D97)*[G63])"
-        },
-        {
-          "cell": "F105",
-          "semantic": "=IF([E45]<F96,0,(F97-E97)*[G64])"
-        },
-        {
-          "cell": "G105",
-          "semantic": "=IF([E45]<G96,0,(G97-F97)*[G65])"
-        },
-        {
-          "cell": "H105",
-          "semantic": "=IF([E45]<H96,0,(H97-G97)*[G66])"
-        },
-        {
-          "cell": "I105",
-          "semantic": "=IF([E45]<I96,0,(I97-H97)*[G67])"
-        },
-        {
-          "cell": "J105",
-          "semantic": "=IF([E45]<J96,0,(J97-I97)*[G68])"
-        },
-        {
-          "cell": "K105",
-          "semantic": "=IF([E45]<K96,0,(K97-J97)*[G69])"
-        },
-        {
-          "cell": "L105",
-          "semantic": "=IF([E45]<L96,0,(L97-K97)*[G70])"
-        },
-        {
-          "cell": "M105",
-          "semantic": "=(M97-(C97*[C109]+D97*[D109]+E97*[E109]+F97*[F109]+G97*[G109]+H97*[H109]+I97*[I109]+J97*[J109]+K97*[K109]+L97*[L109]))*E74"
-        },
-        {
-          "cell": "C107",
-          "semantic": "=IF([E45]<C96,0,C106/C118)"
-        },
-        {
-          "cell": "D107",
-          "semantic": "=IF([E45]<D96,0,D106/D118)"
-        },
-        {
-          "cell": "E107",
-          "semantic": "=IF([E45]<E96,0,E106/E118)"
-        },
-        {
-          "cell": "F107",
-          "semantic": "=IF([E45]<F96,0,F106/F118)"
-        },
-        {
-          "cell": "G107",
-          "semantic": "=IF([E45]<G96,0,G106/G118)"
-        },
-        {
-          "cell": "H107",
-          "semantic": "=IF([E45]<H96,0,H106/H118)"
-        },
-        {
-          "cell": "I107",
-          "semantic": "=IF([E45]<I96,0,I106/I118)"
-        },
-        {
-          "cell": "J107",
-          "semantic": "=IF([E45]<J96,0,J106/J118)"
-        },
-        {
-          "cell": "K107",
-          "semantic": "=IF([E45]<K96,0,K106/K118)"
-        },
-        {
-          "cell": "L107",
-          "semantic": "=IF([E45]<L96,0,L106/L118)"
-        },
-        {
-          "cell": "C109",
-          "semantic": "=IF([E45]=C96,1,0)"
-        },
-        {
-          "cell": "D109",
-          "semantic": "=IF([E45]=D96,1,0)"
-        },
-        {
-          "cell": "E109",
-          "semantic": "=IF([E45]=E96,1,0)"
-        },
-        {
-          "cell": "F109",
-          "semantic": "=IF([E45]=F96,1,0)"
-        },
-        {
-          "cell": "G109",
-          "semantic": "=IF([E45]=G96,1,0)"
-        },
-        {
-          "cell": "H109",
-          "semantic": "=IF([E45]=H96,1,0)"
-        },
-        {
-          "cell": "I109",
-          "semantic": "=IF([E45]=I96,1,0)"
-        },
-        {
-          "cell": "J109",
-          "semantic": "=IF([E45]=J96,1,0)"
-        },
-        {
-          "cell": "K109",
-          "semantic": "=IF([E45]=K96,1,0)"
-        },
-        {
-          "cell": "L109",
-          "semantic": "=IF([E45]=L96,1,0)"
-        },
-        {
-          "cell": "H113",
-          "semantic": "=IF([E76]=\"Yes\",[G113]-(([G113]-[E77])/5)*(H96-5),[D51])"
-        },
-        {
-          "cell": "I113",
-          "semantic": "=IF([E76]=\"Yes\",[G113]-(([G113]-[E77])/5)*(I96-5),[D51])"
-        },
-        {
-          "cell": "J113",
-          "semantic": "=IF([E76]=\"Yes\",[G113]-(([G113]-[E77])/5)*(J96-5),[D51])"
-        },
-        {
-          "cell": "K113",
-          "semantic": "=IF([E76]=\"Yes\",[G113]-(([G113]-[E77])/5)*(K96-5),[D51])"
-        },
-        {
-          "cell": "L113",
-          "semantic": "=IF([E76]=\"Yes\",[G113]-(([G113]-[E77])/5)*(L96-5),[D51])"
-        },
-        {
-          "cell": "C114",
-          "semantic": "=IF([E48]=\"no\",[D52]+C113*[D53],[E49])"
-        },
-        {
-          "cell": "D114",
-          "semantic": "=IF([E48]=\"no\",[D52]+D113*[D53],[E49])"
-        },
-        {
-          "cell": "E114",
-          "semantic": "=IF([E48]=\"no\",[D52]+E113*[D53],[E49])"
-        },
-        {
-          "cell": "F114",
-          "semantic": "=IF([E48]=\"no\",[D52]+F113*[D53],[E49])"
-        },
-        {
-          "cell": "G114",
-          "semantic": "=IF([E48]=\"no\",[D52]+G113*[D53],[E49])"
-        },
-        {
-          "cell": "H114",
-          "semantic": "=IF([E48]=\"no\",[D52]+H113*[D53],[E49])"
-        },
-        {
-          "cell": "I114",
-          "semantic": "=IF([E48]=\"no\",[D52]+I113*[D53],[E49])"
-        },
-        {
-          "cell": "J114",
-          "semantic": "=IF([E48]=\"no\",[D52]+J113*[D53],[E49])"
-        },
-        {
-          "cell": "K114",
-          "semantic": "=IF([E48]=\"no\",[D52]+K113*[D53],[E49])"
-        },
-        {
-          "cell": "L114",
-          "semantic": "=IF([E48]=\"no\",[D52]+L113*[D53],[E49])"
-        },
-        {
-          "cell": "M114",
-          "semantic": "=IF([E48]=\"no\",[D52]+M113*[D53],[E49])"
-        },
-        {
-          "cell": "C115",
-          "semantic": "=[E83]*(1-[D27])"
-        },
-        {
-          "cell": "D115",
-          "semantic": "=[E83]*(1-[D27])"
-        },
-        {
-          "cell": "E115",
-          "semantic": "=[E83]*(1-[D27])"
-        },
-        {
-          "cell": "F115",
-          "semantic": "=[E83]*(1-[D27])"
-        },
-        {
-          "cell": "G115",
-          "semantic": "=[E83]*(1-[D27])"
-        },
-        {
-          "cell": "H115",
-          "semantic": "=[E83]*(1-[D27])"
-        },
-        {
-          "cell": "I115",
-          "semantic": "=[E83]*(1-[D27])"
-        },
-        {
-          "cell": "J115",
-          "semantic": "=[E83]*(1-[D27])"
-        },
-        {
-          "cell": "K115",
-          "semantic": "=[E83]*(1-[D27])"
-        },
-        {
-          "cell": "L115",
-          "semantic": "=[E83]*(1-[D27])"
-        },
-        {
-          "cell": "C116",
-          "semantic": "=[D93]"
-        },
-        {
-          "cell": "D116",
-          "semantic": "=[D93]"
-        },
-        {
-          "cell": "E116",
-          "semantic": "=[D93]"
-        },
-        {
-          "cell": "F116",
-          "semantic": "=[D93]"
-        },
-        {
-          "cell": "G116",
-          "semantic": "=[D93]"
-        },
-        {
-          "cell": "H116",
-          "semantic": "=IF([F79]=\"Yes\",[G116]-(([G116]-[F80])/5)*(H96-5),[D93])"
-        },
-        {
-          "cell": "I116",
-          "semantic": "=IF([F79]=\"Yes\",[G116]-(([G116]-[F80])/5)*(I96-5),[D93])"
-        },
-        {
-          "cell": "J116",
-          "semantic": "=IF([F79]=\"Yes\",[G116]-(([G116]-[F80])/5)*(J96-5),[D93])"
-        },
-        {
-          "cell": "K116",
-          "semantic": "=IF([F79]=\"Yes\",[G116]-(([G116]-[F80])/5)*(K96-5),[D93])"
-        },
-        {
-          "cell": "L116",
-          "semantic": "=IF([F79]=\"Yes\",[G116]-(([G116]-[F80])/5)*(L96-5),[D93])"
-        },
-        {
-          "cell": "F134",
-          "semantic": "=[Value of Options = × @Option Valuation]"
-        }
-      ],
-      "formula_count": 302,
-      "semantic_count": 155
+      ]
     }
   ],
   "total_formulas": 344,
-  "total_semantic": 174
+  "total_labels": 138
 }

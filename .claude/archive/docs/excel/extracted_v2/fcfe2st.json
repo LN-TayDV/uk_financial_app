@@ -5,773 +5,652 @@
     {
       "sheet": "NewFCFE2Stage",
       "label_map": {
-        "row_label_col": 1,
-        "header_row": 1,
-        "row_labels": {},
-        "col_labels": {
-          "2": "Two-Stage FCFE Discount Model"
+        "row_label_col": 2,
+        "row_labels": {
+          "1": "Two-Stage FCFE Discount Model",
+          "3": "This model is designed to value the equity in a firm, with two stages of growth, an initial",
+          "4": "period of higher growth and a subsequent period of stable growth.",
+          "6": "Assumptions",
+          "7": "1. The firm is expected to grow at a higher growth rate in the first period.",
+          "8": "2. The growth rate will drop at the end of the first period to the stable growth rate.",
+          "9": "3. The free cashflow to equity is the correct measure of expected cashflows to stockholders.",
+          "11": "The user has to define the following inputs:",
+          "12": "1. Length of high growth period",
+          "13": "2. Expected growth rate in earnings during the high growth period.",
+          "14": "3. Capital Spending, Depreciation and Working Capital needs during the high growth period.",
+          "15": "4. Expected growth rate in earnings during the stable growth period.",
+          "16": "5. Inputs for the cost of equity.",
+          "20": "Inputs to the model",
+          "21": "Current Earnings per share =",
+          "22": "Current Dividends per share =",
+          "23": "Current Capital Spending/sh =",
+          "24": "Current Depreciation / share =",
+          "25": "Current Revenues/ share =",
+          "26": "Working Capital/ share =",
+          "27": "Chg. Working Capital/share =",
+          "29": "Enter length of extraordinary growth period =",
+          "31": "Do you want to enter cost of equity directly?",
+          "32": "If yes, enter the cost of equity =",
+          "33": "If no, enter the inputs to the cost of equity",
+          "34": "Beta of the stock =",
+          "35": "Riskfree rate=",
+          "36": "Risk Premium=",
+          "38": "Earnings Inputs",
+          "39": "Do you want to use the historical growth rate?",
+          "40": "If yes, enter EPS from five years ago =",
+          "42": "Do you have an outside estimate of growth ?",
+          "43": "If yes, enter the estimated growth:",
+          "45": "Do you want to calculate the growth rate from fundamentals?",
+          "46": "If yes, enter the following inputs:",
+          "47": "Net Income Currently =",
+          "48": "Interest Expense Currently =",
+          "49": "Book Value of Debt =",
+          "50": "Book Value of Equity =",
+          "51": "Tax Rate on Income=",
+          "52": "The following will be the inputs to the fundamental growth formulation:",
+          "53": "ROC =",
+          "54": "Retention =",
+          "55": "Do you want to change any of these inputs for the high growth period?",
+          "56": "If yes, specify the values for these inputs (Please enter all variables)",
+          "57": "ROC =",
+          "58": "Retention =",
+          "60": "Specify weights to be assigned to each of these growth rates:",
+          "61": "Historical Growth Rate  =",
+          "62": "Outside Prediction of Growth =",
+          "63": "Fundamental Estimate of Growth =",
+          "65": "Enter growth rate in stable growth period?",
+          "67": "Beta",
+          "68": "Will the beta to change in the stable period?",
+          "69": "If yes, enter the beta for stable period =",
+          "71": "Capital Spending, Depreciation & Working Capital",
+          "72": "Do you want all these items to grow at the same rate as earnings ?",
+          "73": "If not, enter the growth rates for each of the following items:",
+          "75": "High Growth",
+          "76": "Stable Growth",
+          "78": "Do you want to keep the current fraction of working capital to revenues?",
+          "79": "Specify working capital as a percent of revenues:",
+          "81": "Do you want to use the current debt ratio as your desired mix?",
+          "82": "If no, enter the following inputs for financing mix,",
+          "83": "Desired debt financing proportion - Capital Spending",
+          "84": "Desired debt financing proportion - Working Capital",
+          "86": "Capital spending and Depreciation during Stable Growth",
+          "87": "Is capital spending to be offset by depreciation in stable period?",
+          "88": "Do you want to compute your reinvestment rate from fundamentals?",
+          "89": "Return on equity in stable growth period",
+          "90": "If no, enter capital expenditures as % of depreciation in stable growth",
+          "92": "Output from the program",
+          "93": "Cost of Equity =",
+          "95": "Proportion of Debt: Capital Spending (DR)=",
+          "96": "Proportion of Debt: Working Capital (DR)=",
+          "98": "Current Earnings per share=",
+          "99": "(Capital Spending - Depreciation)*(1-DR)",
+          "100": "Change in Working Capital * (1-DR)",
+          "101": "Current FCFE",
+          "103": "Growth Rate in Earnings per share",
+          "105": "Historical Growth =",
+          "106": "Outside Estimates =",
+          "107": "Fundamental Growth =",
+          "108": "Weighted Average",
+          "110": "Growth Rate in capital spending, depreciation and working capital",
+          "112": "Growth rate in capital spending =",
+          "113": "Growth rate in depreciation =",
+          "114": "Growth rate in revenues =",
+          "116": "Working Capital as percent of revenues =",
+          "117": "The FCFE for the high growth phase are shown below (upto 6 years)",
+          "119": "Earnings",
+          "120": "- (CapEx-Depreciation)*(1-DR)",
+          "121": "-Chg. Working Capital*(1-DR)",
+          "122": "Free Cashflow to Equity",
+          "123": "Present Value",
+          "125": "Growth Rate in Stable Phase =",
+          "126": "FCFE in Stable Phase =",
+          "127": "Cost of Equity in Stable Phase =",
+          "128": "Price at the end of growth phase =",
+          "130": "Present Value of FCFE in high growth phase =",
+          "131": "Present Value of Terminal Price =",
+          "132": "Value of the stock =",
+          "135": "Estimating the value of growth",
+          "136": "Value of assets in place =",
+          "137": "Value of stable growth =",
+          "138": "Value of extraordinary growth =",
+          "139": "Value of the stock ="
         },
-        "row_label_count": 0,
-        "col_label_count": 1
+        "row_label_count": 107
       },
       "formulas": [
         {
           "cell": "D26",
           "formula": "=0.4*D25",
-          "semantic": "=0.4*D25"
+          "semantic": "=0.4*[Current Revenues/ share =]"
         },
         {
           "cell": "C53",
           "formula": "=(D47+D48*(1-D51))/(E49+E50)",
-          "semantic": "=(D47+D48*(1-D51))/(E49+E50)"
+          "semantic": "=([Net Income Currently =]+[Interest Expense Currently =]*(1-[Tax Rate on Income=]))/([Book Value of Debt =]+[Book Value of Equity =])"
         },
         {
           "cell": "E53",
           "formula": "=D49/D50",
-          "semantic": "=D49/D50"
+          "semantic": "=[Book Value of Debt =]/[Book Value of Equity =]"
         },
         {
           "cell": "C54",
           "formula": "=1-D22/D21",
-          "semantic": "=1-D22/D21"
+          "semantic": "=1-[Current Dividends per share =]/[Current Earnings per share =]"
         },
         {
           "cell": "E54",
           "formula": "=D48/D49",
-          "semantic": "=D48/D49"
+          "semantic": "=[Interest Expense Currently =]/[Book Value of Debt =]"
         },
         {
           "cell": "C57",
           "formula": "=C53",
-          "semantic": "=C53"
+          "semantic": "=[ROC =]"
         },
         {
           "cell": "E57",
           "formula": "=E53",
-          "semantic": "=E53"
+          "semantic": "=[ROC =]"
         },
         {
           "cell": "C58",
           "formula": "=C54",
-          "semantic": "=C54"
+          "semantic": "=[Retention =]"
         },
         {
           "cell": "E58",
           "formula": "=E54",
-          "semantic": "=E54"
+          "semantic": "=[Retention =]"
         },
         {
           "cell": "E63",
           "formula": "=1-E61-E62",
-          "semantic": "=1-E61-E62"
+          "semantic": "=1-[Historical Growth Rate  =]-[Outside Prediction of Growth =]"
         },
         {
           "cell": "D93",
           "formula": "=IF(E31=\"Yes\",E32,D35+D34*D36)",
-          "semantic": "=IF(E31=\"Yes\",E32,D35+D34*D36)"
+          "semantic": "=IF([Do you want to enter cost of equity directly?]=\"Yes\",[If yes, enter the cost of equity =],[Riskfree rate=]+[Beta of the stock =]*[Risk Premium=])"
         },
         {
           "cell": "E95",
           "formula": "=IF(F81=\"Yes\",E57/(1+E57),E83)",
-          "semantic": "=IF(F81=\"Yes\",E57/(1+E57),E83)"
+          "semantic": "=IF([Do you want to use the current debt ratio as your desired mix?]=\"Yes\",[ROC =]/(1+[ROC =]),[Desired debt financing proportion - Capital Spending])"
         },
         {
           "cell": "E96",
           "formula": "=IF(F81=\"Yes\",E57/(1+E57),E84)",
-          "semantic": "=IF(F81=\"Yes\",E57/(1+E57),E84)"
+          "semantic": "=IF([Do you want to use the current debt ratio as your desired mix?]=\"Yes\",[ROC =]/(1+[ROC =]),[Desired debt financing proportion - Working Capital])"
         },
         {
           "cell": "E98",
           "formula": "=D21",
-          "semantic": "=D21"
+          "semantic": "=[Current Earnings per share =]"
         },
         {
           "cell": "E99",
           "formula": "=(D23-D24)*(1-E95)",
-          "semantic": "=(D23-D24)*(1-E95)"
+          "semantic": "=([Current Capital Spending/sh =]-[Current Depreciation / share =])*(1-[Proportion of Debt: Capital Spending (DR)=])"
         },
         {
           "cell": "E100",
           "formula": "=D27*(1-E96)",
-          "semantic": "=D27*(1-E96)"
+          "semantic": "=[Chg. Working Capital/share =]*(1-[Proportion of Debt: Working Capital (DR)=])"
         },
         {
           "cell": "E101",
           "formula": "=E98-E99-E100",
-          "semantic": "=E98-E99-E100"
+          "semantic": "=[Current Earnings per share=]-[(Capital Spending - Depreciation)*(1-DR)]-[Change in Working Capital * (1-DR)]"
         },
         {
           "cell": "D105",
           "formula": "=(D21/E40)^(0.2)-1",
-          "semantic": "=(D21/E40)^(0.2)-1"
+          "semantic": "=([Current Earnings per share =]/[If yes, enter EPS from five years ago =])^(0.2)-1"
         },
         {
           "cell": "E105",
           "formula": "=E61",
-          "semantic": "=E61"
+          "semantic": "=[Historical Growth Rate  =]"
         },
         {
           "cell": "D106",
           "formula": "=E43",
-          "semantic": "=E43"
+          "semantic": "=[If yes, enter the estimated growth:]"
         },
         {
           "cell": "E106",
           "formula": "=E62",
-          "semantic": "=E62"
+          "semantic": "=[Outside Prediction of Growth =]"
         },
         {
           "cell": "D107",
           "formula": "=IF(F55=\"No\",C54*(C53+E53*(C53-E54*(1-D51))),C58*(C57+E57*(C57-E58*(1-D51))))",
-          "semantic": "=IF(F55=\"No\",C54*(C53+E53*(C53-E54*(1-D51))),C58*(C57+E57*(C57-E58*(1-D51))))"
+          "semantic": "=IF([Do you want to change any of these inputs for the high growth period?]=\"No\",[Retention =]*([ROC =]+[ROC =]*([ROC =]-[Retention =]*(1-[Tax Rate on Income=]))),[Retention =]*([ROC =]+[ROC =]*([ROC =]-[Retention =]*(1-[Tax Rate on Income=]))))"
         },
         {
           "cell": "E107",
           "formula": "=E63",
-          "semantic": "=E63"
+          "semantic": "=[Fundamental Estimate of Growth =]"
         },
         {
           "cell": "D108",
           "formula": "=D105*E105+D106*E106+D107*E107",
-          "semantic": "=D105*E105+D106*E106+D107*E107"
+          "semantic": "=[Historical Growth =]*[Historical Growth =]+[Outside Estimates =]*[Outside Estimates =]+[Fundamental Growth =]*[Fundamental Growth =]"
         },
         {
           "cell": "D112",
           "formula": "=IF(F72=\"Yes\",D108,C75)",
-          "semantic": "=IF(F72=\"Yes\",D108,C75)"
+          "semantic": "=IF([Do you want all these items to grow at the same rate as earnings ?]=\"Yes\",[Weighted Average],[High Growth])"
         },
         {
           "cell": "E112",
           "formula": "=IF(F72=\"Yes\",E125,C76)",
-          "semantic": "=IF(F72=\"Yes\",E125,C76)"
+          "semantic": "=IF([Do you want all these items to grow at the same rate as earnings ?]=\"Yes\",[Growth Rate in Stable Phase =],[Stable Growth])"
         },
         {
           "cell": "D113",
           "formula": "=IF(F72=\"Yes\",D108,D75)",
-          "semantic": "=IF(F72=\"Yes\",D108,D75)"
+          "semantic": "=IF([Do you want all these items to grow at the same rate as earnings ?]=\"Yes\",[Weighted Average],[High Growth])"
         },
         {
           "cell": "E113",
           "formula": "=IF(F72=\"Yes\",E125,D76)",
-          "semantic": "=IF(F72=\"Yes\",E125,D76)"
+          "semantic": "=IF([Do you want all these items to grow at the same rate as earnings ?]=\"Yes\",[Growth Rate in Stable Phase =],[Stable Growth])"
         },
         {
           "cell": "D114",
           "formula": "=IF(F72=\"Yes\",D108,E75)",
-          "semantic": "=IF(F72=\"Yes\",D108,E75)"
+          "semantic": "=IF([Do you want all these items to grow at the same rate as earnings ?]=\"Yes\",[Weighted Average],[High Growth])"
         },
         {
           "cell": "E114",
           "formula": "=IF(F72=\"Yes\",E125,E76)",
-          "semantic": "=IF(F72=\"Yes\",E125,E76)"
+          "semantic": "=IF([Do you want all these items to grow at the same rate as earnings ?]=\"Yes\",[Growth Rate in Stable Phase =],[Stable Growth])"
         },
         {
           "cell": "E116",
           "formula": "=IF(F78=\"Yes\",(IF(D26/D25<0,0,D26/D25)),E79)",
-          "semantic": "=IF(F78=\"Yes\",(IF(D26/D25<0,0,D26/D25)),E79)"
+          "semantic": "=IF([Do you want to keep the current fraction of working capital to revenues?]=\"Yes\",(IF([Working Capital/ share =]/[Current Revenues/ share =]<0,0,[Working Capital/ share =]/[Current Revenues/ share =])),[Specify working capital as a percent of revenues:])"
         },
         {
           "cell": "D118",
           "formula": "=IF(E29=0,\" \",1)",
-          "semantic": "=IF(E29=0,\" \",1)"
+          "semantic": "=IF([Enter length of extraordinary growth period =]=0,\" \",1)"
         },
         {
           "cell": "E118",
           "formula": "=IF(E29=1,\" \",2)",
-          "semantic": "=IF(E29=1,\" \",2)"
+          "semantic": "=IF([Enter length of extraordinary growth period =]=1,\" \",2)"
         },
         {
           "cell": "F118",
           "formula": "=IF(E29<3,\" \",3)",
-          "semantic": "=IF(E29<3,\" \",3)"
+          "semantic": "=IF([Enter length of extraordinary growth period =]<3,\" \",3)"
         },
         {
           "cell": "G118",
           "formula": "=IF(E29<4,\" \",4)",
-          "semantic": "=IF(E29<4,\" \",4)"
+          "semantic": "=IF([Enter length of extraordinary growth period =]<4,\" \",4)"
         },
         {
           "cell": "H118",
           "formula": "=IF(E29<5,\" \",5)",
-          "semantic": "=IF(E29<5,\" \",5)"
+          "semantic": "=IF([Enter length of extraordinary growth period =]<5,\" \",5)"
         },
         {
           "cell": "I118",
           "formula": "=IF($E$29<6,\" \",6)",
-          "semantic": "=IF([E29]<6,\" \",6)"
+          "semantic": "=IF($E$29<6,\" \",6)"
         },
         {
           "cell": "J118",
           "formula": "=IF($E$29<7,\" \",7)",
-          "semantic": "=IF([E29]<7,\" \",7)"
+          "semantic": "=IF($E$29<7,\" \",7)"
         },
         {
           "cell": "K118",
           "formula": "=IF($E$29<8,\" \",8)",
-          "semantic": "=IF([E29]<8,\" \",8)"
+          "semantic": "=IF($E$29<8,\" \",8)"
         },
         {
           "cell": "L118",
           "formula": "=IF($E$29<9,\" \",9)",
-          "semantic": "=IF([E29]<9,\" \",9)"
+          "semantic": "=IF($E$29<9,\" \",9)"
         },
         {
           "cell": "M118",
           "formula": "=IF($E$29<10,\" \",10)",
-          "semantic": "=IF([E29]<10,\" \",10)"
+          "semantic": "=IF($E$29<10,\" \",10)"
         },
         {
           "cell": "D119",
           "formula": "=IF($E$29<1,\" \",$E$98*(1+D108))",
-          "semantic": "=IF([E29]<1,\" \",[E98]*(1+D108))"
+          "semantic": "=IF($E$29<1,\" \",$E$98*(1+[Weighted Average]))"
         },
         {
           "cell": "E119",
           "formula": "=IF($E$29<E118,\" \",D119*(1+$D$108))",
-          "semantic": "=IF([E29]<E118,\" \",D119*(1+[D108]))"
+          "semantic": "=IF($E$29<E118,\" \",[Earnings]*(1+$D$108))"
         },
         {
           "cell": "F119",
           "formula": "=IF($E$29<F118,\" \",E119*(1+$D$108))",
-          "semantic": "=IF([E29]<F118,\" \",E119*(1+[D108]))"
+          "semantic": "=IF($E$29<F118,\" \",[Earnings]*(1+$D$108))"
         },
         {
           "cell": "G119",
           "formula": "=IF($E$29<G118,\" \",F119*(1+$D$108))",
-          "semantic": "=IF([E29]<G118,\" \",F119*(1+[D108]))"
+          "semantic": "=IF($E$29<G118,\" \",[Earnings]*(1+$D$108))"
         },
         {
           "cell": "H119",
           "formula": "=IF($E$29<H118,\" \",G119*(1+$D$108))",
-          "semantic": "=IF([E29]<H118,\" \",G119*(1+[D108]))"
+          "semantic": "=IF($E$29<H118,\" \",[Earnings]*(1+$D$108))"
         },
         {
           "cell": "I119",
           "formula": "=IF($E$29<I118,\" \",H119*(1+$D$108))",
-          "semantic": "=IF([E29]<I118,\" \",H119*(1+[D108]))"
+          "semantic": "=IF($E$29<I118,\" \",[Earnings]*(1+$D$108))"
         },
         {
           "cell": "J119",
           "formula": "=IF($E$29<J118,\" \",I119*(1+$D$108))",
-          "semantic": "=IF([E29]<J118,\" \",I119*(1+[D108]))"
+          "semantic": "=IF($E$29<J118,\" \",[Earnings]*(1+$D$108))"
         },
         {
           "cell": "K119",
           "formula": "=IF($E$29<K118,\" \",J119*(1+$D$108))",
-          "semantic": "=IF([E29]<K118,\" \",J119*(1+[D108]))"
+          "semantic": "=IF($E$29<K118,\" \",[Earnings]*(1+$D$108))"
         },
         {
           "cell": "L119",
           "formula": "=IF($E$29<L118,\" \",K119*(1+$D$108))",
-          "semantic": "=IF([E29]<L118,\" \",K119*(1+[D108]))"
+          "semantic": "=IF($E$29<L118,\" \",[Earnings]*(1+$D$108))"
         },
         {
           "cell": "M119",
           "formula": "=IF($E$29<M118,\" \",L119*(1+$D$108))",
-          "semantic": "=IF([E29]<M118,\" \",L119*(1+[D108]))"
+          "semantic": "=IF($E$29<M118,\" \",[Earnings]*(1+$D$108))"
         },
         {
           "cell": "N119",
           "formula": "=E98*(1+D108)^E29*(1+E125)",
-          "semantic": "=E98*(1+D108)^E29*(1+E125)"
+          "semantic": "=[Current Earnings per share=]*(1+[Weighted Average])^[Enter length of extraordinary growth period =]*(1+[Growth Rate in Stable Phase =])"
         },
         {
           "cell": "D120",
           "formula": "=IF($E$29<D118,\" \",($D$23*(1+$D$112)^D118-$D$24*(1+$D$113)^D118)*(1-$E$95))",
-          "semantic": "=IF([E29]<D118,\" \",([D23]*(1+[D112])^D118-[D24]*(1+[D113])^D118)*(1-[E95]))"
+          "semantic": "=IF($E$29<D118,\" \",($D$23*(1+$D$112)^D118-$D$24*(1+$D$113)^D118)*(1-$E$95))"
         },
         {
           "cell": "E120",
           "formula": "=IF($E$29<E118,\" \",($D$23*(1+$D$112)^E118-$D$24*(1+$D$113)^E118)*(1-$E$95))",
-          "semantic": "=IF([E29]<E118,\" \",([D23]*(1+[D112])^E118-[D24]*(1+[D113])^E118)*(1-[E95]))"
+          "semantic": "=IF($E$29<E118,\" \",($D$23*(1+$D$112)^E118-$D$24*(1+$D$113)^E118)*(1-$E$95))"
         },
         {
           "cell": "F120",
           "formula": "=IF($E$29<F118,\" \",($D$23*(1+$D$112)^F118-$D$24*(1+$D$113)^F118)*(1-$E$95))",
-          "semantic": "=IF([E29]<F118,\" \",([D23]*(1+[D112])^F118-[D24]*(1+[D113])^F118)*(1-[E95]))"
+          "semantic": "=IF($E$29<F118,\" \",($D$23*(1+$D$112)^F118-$D$24*(1+$D$113)^F118)*(1-$E$95))"
         },
         {
           "cell": "G120",
           "formula": "=IF($E$29<G118,\" \",($D$23*(1+$D$112)^G118-$D$24*(1+$D$113)^G118)*(1-$E$95))",
-          "semantic": "=IF([E29]<G118,\" \",([D23]*(1+[D112])^G118-[D24]*(1+[D113])^G118)*(1-[E95]))"
+          "semantic": "=IF($E$29<G118,\" \",($D$23*(1+$D$112)^G118-$D$24*(1+$D$113)^G118)*(1-$E$95))"
         },
         {
           "cell": "H120",
           "formula": "=IF($E$29<H118,\" \",($D$23*(1+$D$112)^H118-$D$24*(1+$D$113)^H118)*(1-$E$95))",
-          "semantic": "=IF([E29]<H118,\" \",([D23]*(1+[D112])^H118-[D24]*(1+[D113])^H118)*(1-[E95]))"
+          "semantic": "=IF($E$29<H118,\" \",($D$23*(1+$D$112)^H118-$D$24*(1+$D$113)^H118)*(1-$E$95))"
         },
         {
           "cell": "I120",
           "formula": "=IF($E$29<I118,\" \",($D$23*(1+$D$112)^I118-$D$24*(1+$D$113)^I118)*(1-$E$95))",
-          "semantic": "=IF([E29]<I118,\" \",([D23]*(1+[D112])^I118-[D24]*(1+[D113])^I118)*(1-[E95]))"
+          "semantic": "=IF($E$29<I118,\" \",($D$23*(1+$D$112)^I118-$D$24*(1+$D$113)^I118)*(1-$E$95))"
         },
         {
           "cell": "J120",
           "formula": "=IF($E$29<J118,\" \",($D$23*(1+$D$112)^J118-$D$24*(1+$D$113)^J118)*(1-$E$95))",
-          "semantic": "=IF([E29]<J118,\" \",([D23]*(1+[D112])^J118-[D24]*(1+[D113])^J118)*(1-[E95]))"
+          "semantic": "=IF($E$29<J118,\" \",($D$23*(1+$D$112)^J118-$D$24*(1+$D$113)^J118)*(1-$E$95))"
         },
         {
           "cell": "K120",
           "formula": "=IF($E$29<K118,\" \",($D$23*(1+$D$112)^K118-$D$24*(1+$D$113)^K118)*(1-$E$95))",
-          "semantic": "=IF([E29]<K118,\" \",([D23]*(1+[D112])^K118-[D24]*(1+[D113])^K118)*(1-[E95]))"
+          "semantic": "=IF($E$29<K118,\" \",($D$23*(1+$D$112)^K118-$D$24*(1+$D$113)^K118)*(1-$E$95))"
         },
         {
           "cell": "L120",
           "formula": "=IF($E$29<L118,\" \",($D$23*(1+$D$112)^L118-$D$24*(1+$D$113)^L118)*(1-$E$95))",
-          "semantic": "=IF([E29]<L118,\" \",([D23]*(1+[D112])^L118-[D24]*(1+[D113])^L118)*(1-[E95]))"
+          "semantic": "=IF($E$29<L118,\" \",($D$23*(1+$D$112)^L118-$D$24*(1+$D$113)^L118)*(1-$E$95))"
         },
         {
           "cell": "M120",
           "formula": "=IF($E$29<M118,\" \",($D$23*(1+$D$112)^M118-$D$24*(1+$D$113)^M118)*(1-$E$95))",
-          "semantic": "=IF([E29]<M118,\" \",([D23]*(1+[D112])^M118-[D24]*(1+[D113])^M118)*(1-[E95]))"
+          "semantic": "=IF($E$29<M118,\" \",($D$23*(1+$D$112)^M118-$D$24*(1+$D$113)^M118)*(1-$E$95))"
         },
         {
           "cell": "N120",
           "formula": "=IF(F87=\"Yes\",0,IF(F88=\"Yes\",(E125/F89)*N119-N121,(F90-1)*D24*(1+D113)^E29*(1+E125)*(1-E95)))",
-          "semantic": "=IF(F87=\"Yes\",0,IF(F88=\"Yes\",(E125/F89)*N119-N121,(F90-1)*D24*(1+D113)^E29*(1+E125)*(1-E95)))"
+          "semantic": "=IF([Is capital spending to be offset by depreciation in stable period?]=\"Yes\",0,IF([Do you want to compute your reinvestment rate from fundamentals?]=\"Yes\",([Growth Rate in Stable Phase =]/[Return on equity in stable growth period])*[Earnings]-[-Chg. Working Capital*(1-DR)],([If no, enter capital expenditures as % of depreciation in stable growth]-1)*[Current Depreciation / share =]*(1+[Growth rate in depreciation =])^[Enter length of extraordinary growth period =]*(1+[Growth Rate in Stable Phase =])*(1-[Proportion of Debt: Capital Spending (DR)=])))"
         },
         {
           "cell": "D121",
           "formula": "=IF($E$29<D118,\" \",($D$25*$E$116*((1+$D$114)^D118-(1+$D$114)^(D118-1)))*(1-$E$95))",
-          "semantic": "=IF([E29]<D118,\" \",([D25]*[E116]*((1+[D114])^D118-(1+[D114])^(D118-1)))*(1-[E95]))"
+          "semantic": "=IF($E$29<D118,\" \",($D$25*$E$116*((1+$D$114)^D118-(1+$D$114)^(D118-1)))*(1-$E$95))"
         },
         {
           "cell": "E121",
           "formula": "=IF($E$29<E118,\" \",($D$25*$E$116*((1+$D$114)^E118-(1+$D$114)^(E118-1)))*(1-$E$95))",
-          "semantic": "=IF([E29]<E118,\" \",([D25]*[E116]*((1+[D114])^E118-(1+[D114])^(E118-1)))*(1-[E95]))"
+          "semantic": "=IF($E$29<E118,\" \",($D$25*$E$116*((1+$D$114)^E118-(1+$D$114)^(E118-1)))*(1-$E$95))"
         },
         {
           "cell": "F121",
           "formula": "=IF($E$29<F118,\" \",($D$25*$E$116*((1+$D$114)^F118-(1+$D$114)^(F118-1)))*(1-$E$95))",
-          "semantic": "=IF([E29]<F118,\" \",([D25]*[E116]*((1+[D114])^F118-(1+[D114])^(F118-1)))*(1-[E95]))"
+          "semantic": "=IF($E$29<F118,\" \",($D$25*$E$116*((1+$D$114)^F118-(1+$D$114)^(F118-1)))*(1-$E$95))"
         },
         {
           "cell": "G121",
           "formula": "=IF($E$29<G118,\" \",($D$25*$E$116*((1+$D$114)^G118-(1+$D$114)^(G118-1)))*(1-$E$95))",
-          "semantic": "=IF([E29]<G118,\" \",([D25]*[E116]*((1+[D114])^G118-(1+[D114])^(G118-1)))*(1-[E95]))"
+          "semantic": "=IF($E$29<G118,\" \",($D$25*$E$116*((1+$D$114)^G118-(1+$D$114)^(G118-1)))*(1-$E$95))"
         },
         {
           "cell": "H121",
           "formula": "=IF($E$29<H118,\" \",($D$25*$E$116*((1+$D$114)^H118-(1+$D$114)^(H118-1)))*(1-$E$95))",
-          "semantic": "=IF([E29]<H118,\" \",([D25]*[E116]*((1+[D114])^H118-(1+[D114])^(H118-1)))*(1-[E95]))"
+          "semantic": "=IF($E$29<H118,\" \",($D$25*$E$116*((1+$D$114)^H118-(1+$D$114)^(H118-1)))*(1-$E$95))"
         },
         {
           "cell": "I121",
           "formula": "=IF($E$29<I118,\" \",($D$25*$E$116*((1+$D$114)^I118-(1+$D$114)^(I118-1)))*(1-$E$95))",
-          "semantic": "=IF([E29]<I118,\" \",([D25]*[E116]*((1+[D114])^I118-(1+[D114])^(I118-1)))*(1-[E95]))"
+          "semantic": "=IF($E$29<I118,\" \",($D$25*$E$116*((1+$D$114)^I118-(1+$D$114)^(I118-1)))*(1-$E$95))"
         },
         {
           "cell": "J121",
           "formula": "=IF($E$29<J118,\" \",($D$25*$E$116*((1+$D$114)^J118-(1+$D$114)^(J118-1)))*(1-$E$95))",
-          "semantic": "=IF([E29]<J118,\" \",([D25]*[E116]*((1+[D114])^J118-(1+[D114])^(J118-1)))*(1-[E95]))"
+          "semantic": "=IF($E$29<J118,\" \",($D$25*$E$116*((1+$D$114)^J118-(1+$D$114)^(J118-1)))*(1-$E$95))"
         },
         {
           "cell": "K121",
           "formula": "=IF($E$29<K118,\" \",($D$25*$E$116*((1+$D$114)^K118-(1+$D$114)^(K118-1)))*(1-$E$95))",
-          "semantic": "=IF([E29]<K118,\" \",([D25]*[E116]*((1+[D114])^K118-(1+[D114])^(K118-1)))*(1-[E95]))"
+          "semantic": "=IF($E$29<K118,\" \",($D$25*$E$116*((1+$D$114)^K118-(1+$D$114)^(K118-1)))*(1-$E$95))"
         },
         {
           "cell": "L121",
           "formula": "=IF($E$29<L118,\" \",($D$25*$E$116*((1+$D$114)^L118-(1+$D$114)^(L118-1)))*(1-$E$95))",
-          "semantic": "=IF([E29]<L118,\" \",([D25]*[E116]*((1+[D114])^L118-(1+[D114])^(L118-1)))*(1-[E95]))"
+          "semantic": "=IF($E$29<L118,\" \",($D$25*$E$116*((1+$D$114)^L118-(1+$D$114)^(L118-1)))*(1-$E$95))"
         },
         {
           "cell": "M121",
           "formula": "=IF($E$29<M118,\" \",($D$25*$E$116*((1+$D$114)^M118-(1+$D$114)^(M118-1)))*(1-$E$95))",
-          "semantic": "=IF([E29]<M118,\" \",([D25]*[E116]*((1+[D114])^M118-(1+[D114])^(M118-1)))*(1-[E95]))"
+          "semantic": "=IF($E$29<M118,\" \",($D$25*$E$116*((1+$D$114)^M118-(1+$D$114)^(M118-1)))*(1-$E$95))"
         },
         {
           "cell": "N121",
           "formula": "=(D25*(1+D114)^E29*(1+E114)-D25*(1+D114)^E29)*E116*(1-E96)",
-          "semantic": "=(D25*(1+D114)^E29*(1+E114)-D25*(1+D114)^E29)*E116*(1-E96)"
+          "semantic": "=([Current Revenues/ share =]*(1+[Growth rate in revenues =])^[Enter length of extraordinary growth period =]*(1+[Growth rate in revenues =])-[Current Revenues/ share =]*(1+[Growth rate in revenues =])^[Enter length of extraordinary growth period =])*[Working Capital as percent of revenues =]*(1-[Proportion of Debt: Working Capital (DR)=])"
         },
         {
           "cell": "D122",
           "formula": "=IF($E$29<D118,\" \",D119-D120-D121)",
-          "semantic": "=IF([E29]<D118,\" \",D119-D120-D121)"
+          "semantic": "=IF($E$29<D118,\" \",[Earnings]-[- (CapEx-Depreciation)*(1-DR)]-[-Chg. Working Capital*(1-DR)])"
         },
         {
           "cell": "E122",
           "formula": "=IF($E$29<E118,\" \",E119-E120-E121)",
-          "semantic": "=IF([E29]<E118,\" \",E119-E120-E121)"
+          "semantic": "=IF($E$29<E118,\" \",[Earnings]-[- (CapEx-Depreciation)*(1-DR)]-[-Chg. Working Capital*(1-DR)])"
         },
         {
           "cell": "F122",
           "formula": "=IF($E$29<F118,\" \",F119-F120-F121)",
-          "semantic": "=IF([E29]<F118,\" \",F119-F120-F121)"
+          "semantic": "=IF($E$29<F118,\" \",[Earnings]-[- (CapEx-Depreciation)*(1-DR)]-[-Chg. Working Capital*(1-DR)])"
         },
         {
           "cell": "G122",
           "formula": "=IF($E$29<G118,\" \",G119-G120-G121)",
-          "semantic": "=IF([E29]<G118,\" \",G119-G120-G121)"
+          "semantic": "=IF($E$29<G118,\" \",[Earnings]-[- (CapEx-Depreciation)*(1-DR)]-[-Chg. Working Capital*(1-DR)])"
         },
         {
           "cell": "H122",
           "formula": "=IF($E$29<H118,\" \",H119-H120-H121)",
-          "semantic": "=IF([E29]<H118,\" \",H119-H120-H121)"
+          "semantic": "=IF($E$29<H118,\" \",[Earnings]-[- (CapEx-Depreciation)*(1-DR)]-[-Chg. Working Capital*(1-DR)])"
         },
         {
           "cell": "I122",
           "formula": "=IF($E$29<I118,\" \",I119-I120-I121)",
-          "semantic": "=IF([E29]<I118,\" \",I119-I120-I121)"
+          "semantic": "=IF($E$29<I118,\" \",[Earnings]-[- (CapEx-Depreciation)*(1-DR)]-[-Chg. Working Capital*(1-DR)])"
         },
         {
           "cell": "J122",
           "formula": "=IF($E$29<J118,\" \",J119-J120-J121)",
-          "semantic": "=IF([E29]<J118,\" \",J119-J120-J121)"
+          "semantic": "=IF($E$29<J118,\" \",[Earnings]-[- (CapEx-Depreciation)*(1-DR)]-[-Chg. Working Capital*(1-DR)])"
         },
         {
           "cell": "K122",
           "formula": "=IF($E$29<K118,\" \",K119-K120-K121)",
-          "semantic": "=IF([E29]<K118,\" \",K119-K120-K121)"
+          "semantic": "=IF($E$29<K118,\" \",[Earnings]-[- (CapEx-Depreciation)*(1-DR)]-[-Chg. Working Capital*(1-DR)])"
         },
         {
           "cell": "L122",
           "formula": "=IF($E$29<L118,\" \",L119-L120-L121)",
-          "semantic": "=IF([E29]<L118,\" \",L119-L120-L121)"
+          "semantic": "=IF($E$29<L118,\" \",[Earnings]-[- (CapEx-Depreciation)*(1-DR)]-[-Chg. Working Capital*(1-DR)])"
         },
         {
           "cell": "M122",
           "formula": "=IF($E$29<M118,\" \",M119-M120-M121)",
-          "semantic": "=IF([E29]<M118,\" \",M119-M120-M121)"
+          "semantic": "=IF($E$29<M118,\" \",[Earnings]-[- (CapEx-Depreciation)*(1-DR)]-[-Chg. Working Capital*(1-DR)])"
         },
         {
           "cell": "N122",
           "formula": "=N119-N120-N121",
-          "semantic": "=N119-N120-N121"
+          "semantic": "=[Earnings]-[- (CapEx-Depreciation)*(1-DR)]-[-Chg. Working Capital*(1-DR)]"
         },
         {
           "cell": "D123",
           "formula": "=IF($E$29<D118,\" \",D122/(1+$D$93)^D118)",
-          "semantic": "=IF([E29]<D118,\" \",D122/(1+[D93])^D118)"
+          "semantic": "=IF($E$29<D118,\" \",[Free Cashflow to Equity]/(1+$D$93)^D118)"
         },
         {
           "cell": "E123",
           "formula": "=IF($E$29<E118,\" \",E122/(1+$D$93)^E118)",
-          "semantic": "=IF([E29]<E118,\" \",E122/(1+[D93])^E118)"
+          "semantic": "=IF($E$29<E118,\" \",[Free Cashflow to Equity]/(1+$D$93)^E118)"
         },
         {
           "cell": "F123",
           "formula": "=IF($E$29<F118,\" \",F122/(1+$D$93)^F118)",
-          "semantic": "=IF([E29]<F118,\" \",F122/(1+[D93])^F118)"
+          "semantic": "=IF($E$29<F118,\" \",[Free Cashflow to Equity]/(1+$D$93)^F118)"
         },
         {
           "cell": "G123",
           "formula": "=IF($E$29<G118,\" \",G122/(1+$D$93)^G118)",
-          "semantic": "=IF([E29]<G118,\" \",G122/(1+[D93])^G118)"
+          "semantic": "=IF($E$29<G118,\" \",[Free Cashflow to Equity]/(1+$D$93)^G118)"
         },
         {
           "cell": "H123",
           "formula": "=IF($E$29<H118,\" \",H122/(1+$D$93)^H118)",
-          "semantic": "=IF([E29]<H118,\" \",H122/(1+[D93])^H118)"
+          "semantic": "=IF($E$29<H118,\" \",[Free Cashflow to Equity]/(1+$D$93)^H118)"
         },
         {
           "cell": "I123",
           "formula": "=IF($E$29<I118,\" \",I122/(1+$D$93)^I118)",
-          "semantic": "=IF([E29]<I118,\" \",I122/(1+[D93])^I118)"
+          "semantic": "=IF($E$29<I118,\" \",[Free Cashflow to Equity]/(1+$D$93)^I118)"
         },
         {
           "cell": "J123",
           "formula": "=IF($E$29<J118,\" \",J122/(1+$D$93)^J118)",
-          "semantic": "=IF([E29]<J118,\" \",J122/(1+[D93])^J118)"
+          "semantic": "=IF($E$29<J118,\" \",[Free Cashflow to Equity]/(1+$D$93)^J118)"
         },
         {
           "cell": "K123",
           "formula": "=IF($E$29<K118,\" \",K122/(1+$D$93)^K118)",
-          "semantic": "=IF([E29]<K118,\" \",K122/(1+[D93])^K118)"
+          "semantic": "=IF($E$29<K118,\" \",[Free Cashflow to Equity]/(1+$D$93)^K118)"
         },
         {
           "cell": "L123",
           "formula": "=IF($E$29<L118,\" \",L122/(1+$D$93)^L118)",
-          "semantic": "=IF([E29]<L118,\" \",L122/(1+[D93])^L118)"
+          "semantic": "=IF($E$29<L118,\" \",[Free Cashflow to Equity]/(1+$D$93)^L118)"
         },
         {
           "cell": "M123",
           "formula": "=IF($E$29<M118,\" \",M122/(1+$D$93)^M118)",
-          "semantic": "=IF([E29]<M118,\" \",M122/(1+[D93])^M118)"
+          "semantic": "=IF($E$29<M118,\" \",[Free Cashflow to Equity]/(1+$D$93)^M118)"
         },
         {
           "cell": "E125",
           "formula": "=E65",
-          "semantic": "=E65"
+          "semantic": "=[Enter growth rate in stable growth period?]"
         },
         {
           "cell": "E126",
           "formula": "=N122",
-          "semantic": "=N122"
+          "semantic": "=[Free Cashflow to Equity]"
         },
         {
           "cell": "E127",
           "formula": "=IF(E68=\"No\",D35+D34*D36,D35+E69*D36)",
-          "semantic": "=IF(E68=\"No\",D35+D34*D36,D35+E69*D36)"
+          "semantic": "=IF([Will the beta to change in the stable period?]=\"No\",[Riskfree rate=]+[Beta of the stock =]*[Risk Premium=],[Riskfree rate=]+[If yes, enter the beta for stable period =]*[Risk Premium=])"
         },
         {
           "cell": "E128",
           "formula": "=E126/(E127-E125)",
-          "semantic": "=E126/(E127-E125)"
+          "semantic": "=[FCFE in Stable Phase =]/([Cost of Equity in Stable Phase =]-[Growth Rate in Stable Phase =])"
         },
         {
           "cell": "F130",
           "formula": "=SUM(D123:M123)",
-          "semantic": "=SUM(D123:M123)"
+          "semantic": "=SUM([Present Value]:[Present Value])"
         },
         {
           "cell": "F131",
           "formula": "=E128/(1+D93)^E29",
-          "semantic": "=E128/(1+D93)^E29"
+          "semantic": "=[Price at the end of growth phase =]/(1+[Cost of Equity =])^[Enter length of extraordinary growth period =]"
         },
         {
           "cell": "F132",
           "formula": "=F130+F131",
-          "semantic": "=F130+F131"
+          "semantic": "=[Present Value of FCFE in high growth phase =]+[Present Value of Terminal Price =]"
         },
         {
           "cell": "E136",
           "formula": "=E101/E127",
-          "semantic": "=E101/E127"
+          "semantic": "=[Current FCFE]/[Cost of Equity in Stable Phase =]"
         },
         {
           "cell": "E137",
           "formula": "=E101*(1+E125)/(E127-E125)-E136",
-          "semantic": "=E101*(1+E125)/(E127-E125)-E136"
+          "semantic": "=[Current FCFE]*(1+[Growth Rate in Stable Phase =])/([Cost of Equity in Stable Phase =]-[Growth Rate in Stable Phase =])-[Value of assets in place =]"
         },
         {
           "cell": "E138",
           "formula": "=F132-E137-E136",
-          "semantic": "=F132-E137-E136"
+          "semantic": "=[Value of the stock =]-[Value of stable growth =]-[Value of assets in place =]"
         },
         {
           "cell": "E139",
           "formula": "=SUM(E136:E138)",
-          "semantic": "=SUM(E136:E138)"
+          "semantic": "=SUM([Value of assets in place =]:[Value of extraordinary growth =])"
         }
-      ],
-      "semantic_formulas": [
-        {
-          "cell": "I118",
-          "semantic": "=IF([E29]<6,\" \",6)"
-        },
-        {
-          "cell": "J118",
-          "semantic": "=IF([E29]<7,\" \",7)"
-        },
-        {
-          "cell": "K118",
-          "semantic": "=IF([E29]<8,\" \",8)"
-        },
-        {
-          "cell": "L118",
-          "semantic": "=IF([E29]<9,\" \",9)"
-        },
-        {
-          "cell": "M118",
-          "semantic": "=IF([E29]<10,\" \",10)"
-        },
-        {
-          "cell": "D119",
-          "semantic": "=IF([E29]<1,\" \",[E98]*(1+D108))"
-        },
-        {
-          "cell": "E119",
-          "semantic": "=IF([E29]<E118,\" \",D119*(1+[D108]))"
-        },
-        {
-          "cell": "F119",
-          "semantic": "=IF([E29]<F118,\" \",E119*(1+[D108]))"
-        },
-        {
-          "cell": "G119",
-          "semantic": "=IF([E29]<G118,\" \",F119*(1+[D108]))"
-        },
-        {
-          "cell": "H119",
-          "semantic": "=IF([E29]<H118,\" \",G119*(1+[D108]))"
-        },
-        {
-          "cell": "I119",
-          "semantic": "=IF([E29]<I118,\" \",H119*(1+[D108]))"
-        },
-        {
-          "cell": "J119",
-          "semantic": "=IF([E29]<J118,\" \",I119*(1+[D108]))"
-        },
-        {
-          "cell": "K119",
-          "semantic": "=IF([E29]<K118,\" \",J119*(1+[D108]))"
-        },
-        {
-          "cell": "L119",
-          "semantic": "=IF([E29]<L118,\" \",K119*(1+[D108]))"
-        },
-        {
-          "cell": "M119",
-          "semantic": "=IF([E29]<M118,\" \",L119*(1+[D108]))"
-        },
-        {
-          "cell": "D120",
-          "semantic": "=IF([E29]<D118,\" \",([D23]*(1+[D112])^D118-[D24]*(1+[D113])^D118)*(1-[E95]))"
-        },
-        {
-          "cell": "E120",
-          "semantic": "=IF([E29]<E118,\" \",([D23]*(1+[D112])^E118-[D24]*(1+[D113])^E118)*(1-[E95]))"
-        },
-        {
-          "cell": "F120",
-          "semantic": "=IF([E29]<F118,\" \",([D23]*(1+[D112])^F118-[D24]*(1+[D113])^F118)*(1-[E95]))"
-        },
-        {
-          "cell": "G120",
-          "semantic": "=IF([E29]<G118,\" \",([D23]*(1+[D112])^G118-[D24]*(1+[D113])^G118)*(1-[E95]))"
-        },
-        {
-          "cell": "H120",
-          "semantic": "=IF([E29]<H118,\" \",([D23]*(1+[D112])^H118-[D24]*(1+[D113])^H118)*(1-[E95]))"
-        },
-        {
-          "cell": "I120",
-          "semantic": "=IF([E29]<I118,\" \",([D23]*(1+[D112])^I118-[D24]*(1+[D113])^I118)*(1-[E95]))"
-        },
-        {
-          "cell": "J120",
-          "semantic": "=IF([E29]<J118,\" \",([D23]*(1+[D112])^J118-[D24]*(1+[D113])^J118)*(1-[E95]))"
-        },
-        {
-          "cell": "K120",
-          "semantic": "=IF([E29]<K118,\" \",([D23]*(1+[D112])^K118-[D24]*(1+[D113])^K118)*(1-[E95]))"
-        },
-        {
-          "cell": "L120",
-          "semantic": "=IF([E29]<L118,\" \",([D23]*(1+[D112])^L118-[D24]*(1+[D113])^L118)*(1-[E95]))"
-        },
-        {
-          "cell": "M120",
-          "semantic": "=IF([E29]<M118,\" \",([D23]*(1+[D112])^M118-[D24]*(1+[D113])^M118)*(1-[E95]))"
-        },
-        {
-          "cell": "D121",
-          "semantic": "=IF([E29]<D118,\" \",([D25]*[E116]*((1+[D114])^D118-(1+[D114])^(D118-1)))*(1-[E95]))"
-        },
-        {
-          "cell": "E121",
-          "semantic": "=IF([E29]<E118,\" \",([D25]*[E116]*((1+[D114])^E118-(1+[D114])^(E118-1)))*(1-[E95]))"
-        },
-        {
-          "cell": "F121",
-          "semantic": "=IF([E29]<F118,\" \",([D25]*[E116]*((1+[D114])^F118-(1+[D114])^(F118-1)))*(1-[E95]))"
-        },
-        {
-          "cell": "G121",
-          "semantic": "=IF([E29]<G118,\" \",([D25]*[E116]*((1+[D114])^G118-(1+[D114])^(G118-1)))*(1-[E95]))"
-        },
-        {
-          "cell": "H121",
-          "semantic": "=IF([E29]<H118,\" \",([D25]*[E116]*((1+[D114])^H118-(1+[D114])^(H118-1)))*(1-[E95]))"
-        },
-        {
-          "cell": "I121",
-          "semantic": "=IF([E29]<I118,\" \",([D25]*[E116]*((1+[D114])^I118-(1+[D114])^(I118-1)))*(1-[E95]))"
-        },
-        {
-          "cell": "J121",
-          "semantic": "=IF([E29]<J118,\" \",([D25]*[E116]*((1+[D114])^J118-(1+[D114])^(J118-1)))*(1-[E95]))"
-        },
-        {
-          "cell": "K121",
-          "semantic": "=IF([E29]<K118,\" \",([D25]*[E116]*((1+[D114])^K118-(1+[D114])^(K118-1)))*(1-[E95]))"
-        },
-        {
-          "cell": "L121",
-          "semantic": "=IF([E29]<L118,\" \",([D25]*[E116]*((1+[D114])^L118-(1+[D114])^(L118-1)))*(1-[E95]))"
-        },
-        {
-          "cell": "M121",
-          "semantic": "=IF([E29]<M118,\" \",([D25]*[E116]*((1+[D114])^M118-(1+[D114])^(M118-1)))*(1-[E95]))"
-        },
-        {
-          "cell": "D122",
-          "semantic": "=IF([E29]<D118,\" \",D119-D120-D121)"
-        },
-        {
-          "cell": "E122",
-          "semantic": "=IF([E29]<E118,\" \",E119-E120-E121)"
-        },
-        {
-          "cell": "F122",
-          "semantic": "=IF([E29]<F118,\" \",F119-F120-F121)"
-        },
-        {
-          "cell": "G122",
-          "semantic": "=IF([E29]<G118,\" \",G119-G120-G121)"
-        },
-        {
-          "cell": "H122",
-          "semantic": "=IF([E29]<H118,\" \",H119-H120-H121)"
-        },
-        {
-          "cell": "I122",
-          "semantic": "=IF([E29]<I118,\" \",I119-I120-I121)"
-        },
-        {
-          "cell": "J122",
-          "semantic": "=IF([E29]<J118,\" \",J119-J120-J121)"
-        },
-        {
-          "cell": "K122",
-          "semantic": "=IF([E29]<K118,\" \",K119-K120-K121)"
-        },
-        {
-          "cell": "L122",
-          "semantic": "=IF([E29]<L118,\" \",L119-L120-L121)"
-        },
-        {
-          "cell": "M122",
-          "semantic": "=IF([E29]<M118,\" \",M119-M120-M121)"
-        },
-        {
-          "cell": "D123",
-          "semantic": "=IF([E29]<D118,\" \",D122/(1+[D93])^D118)"
-        },
-        {
-          "cell": "E123",
-          "semantic": "=IF([E29]<E118,\" \",E122/(1+[D93])^E118)"
-        },
-        {
-          "cell": "F123",
-          "semantic": "=IF([E29]<F118,\" \",F122/(1+[D93])^F118)"
-        },
-        {
-          "cell": "G123",
-          "semantic": "=IF([E29]<G118,\" \",G122/(1+[D93])^G118)"
-        },
-        {
-          "cell": "H123",
-          "semantic": "=IF([E29]<H118,\" \",H122/(1+[D93])^H118)"
-        },
-        {
-          "cell": "I123",
-          "semantic": "=IF([E29]<I118,\" \",I122/(1+[D93])^I118)"
-        },
-        {
-          "cell": "J123",
-          "semantic": "=IF([E29]<J118,\" \",J122/(1+[D93])^J118)"
-        },
-        {
-          "cell": "K123",
-          "semantic": "=IF([E29]<K118,\" \",K122/(1+[D93])^K118)"
-        },
-        {
-          "cell": "L123",
-          "semantic": "=IF([E29]<L118,\" \",L122/(1+[D93])^L118)"
-        },
-        {
-          "cell": "M123",
-          "semantic": "=IF([E29]<M118,\" \",M122/(1+[D93])^M118)"
-        }
-      ],
-      "formula_count": 106,
-      "semantic_count": 55
+      ]
     }
   ],
   "total_formulas": 106,
-  "total_semantic": 55
+  "total_labels": 107
 }
