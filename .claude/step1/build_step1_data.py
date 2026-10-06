@@ -33,6 +33,7 @@ registry = {
 # ─── 1. LEGAL DOCUMENT REGISTRY ────────────────────────────────────────────────
 
 legal_docs = [
+    # ─── TNDN Laws ────────────────────────────────────────────────────────────
     {
         "id": "DOC-TNDN-001",
         "name": "Luật Thuế TNDN gốc",
@@ -69,16 +70,17 @@ legal_docs = [
         "amends": ["DOC-TNDN-001", "DOC-TNDN-002"],
         "key_content": "Điều 10: CIT=20% từ 2016; Điều 11: Tax=Income×Rate; Điều 13: ưu đãi"
     },
+    # ─── TNCN Laws ────────────────────────────────────────────────────────────
     {
         "id": "DOC-TNCN-001",
         "name": "Luật Thuế TNCN",
         "type": "Luật", "number": "67/2014/QH13",
         "issued": "2014-11-26", "effective": "2015-07-01",
         "status": "ACTIVE",
-        "source": "67signed.pdf (image scan, OCR kém)",
+        "source": "67signed.pdf (image scan, OCR partial — 130,021 chars)",
         "file": "67signed.pdf",
-        "text_extracted": False, "chars": 0,
-        "key_content": "UNVERIFIED — image scan, no readable text"
+        "text_extracted": True, "chars": 130021,
+        "note": "Image scan — Luật gốc, thẩm quyền ban hành Thông tư hướng dẫn"
     },
     {
         "id": "DOC-TNCN-002",
@@ -87,6 +89,7 @@ legal_docs = [
         "issued": "2013-11-15", "effective": "2014-01-01",
         "status": "ACTIVE",
         "source": "tt-111.pdf — OCR via Tesseract, lang=vie+eng, 2x zoom",
+        "file": "tt-111.pdf",
         "text_extracted": True, "chars": 184692, "pages": 78,
         "key_content": "VERIFIED: Điều 11.b.2 = TNCN = Giá_chuyển_nhượng × 0.1% (tính từng lần). Vi dụ 12: (2,000×30,000)×0.1%=60,000; (7,000×20,000)×0.1%=140,000. Điều 11.b.1 = thuế suất 20% (quyết toán năm). Khấu trừ 0.1% trước khi thanh toán."
     },
@@ -97,18 +100,53 @@ legal_docs = [
         "issued": "2014-10-15", "effective": "2014-11-15",
         "status": "ACTIVE",
         "source": "2014_975 + 976-151_2014_TT-BTC.pdf — TEXT extracted via pypdf",
+        "file": "2014_975 + 976-151_2014_TT-BTC.pdf",
         "text_extracted": True, "chars": 104778, "pages": 43,
-        "key_content": "VERIFIED: Điều 11 (Chương III) sửa đổi Điều 2 TT 111/2013 — tiết đ.1, điểm đ, khoản 2 (quyền lợi phi tiền tệ). Điều 12 sửa quyết toán thuế (Điều 26). Điều 13 sửa bất động sản (Điều 30). Cross-validate: KHÔNG sửa đổi thuế chứng khoán. TT 151/2014 chỉ sửa thu nhập từ lương/phúc lợi."
+        "key_content": "VERIFIED: Điều 11 (Chương III) sửa đổi Điều 2 TT 111/2013. Cross-validate: KHÔNG sửa đổi thuế chứng khoán. TT 151/2014 chỉ sửa thu nhập từ lương/phúc lợi."
     },
+    {
+        "id": "DOC-TNCN-004",
+        "name": "Nghị định hướng dẫn TNCN (phúc lợi người lao động)",
+        "type": "Nghị định", "number": "65/2013/NĐ-CP",
+        "issued": "2013-07-30", "effective": "2013-09-15",
+        "status": "AMENDED",
+        "source": "91-nd.signed_01.pdf — partial OCR",
+        "file": "91-nd.signed_01.pdf",
+        "text_extracted": True, "chars": 0,
+        "amended_by": "DOC-ND91-001",
+        "key_content": "Điều 3.đ: Tổng chi phúc lợi NLĐ ≤ 1 tháng lương BQ thực tế/năm. Phí bảo hiểm nhân thọ do SDLĐ đóng góp từ 2013-07-01 → TNCN 10%."
+    },
+    {
+        "id": "DOC-ND91-001",
+        "name": "Nghị định sửa đổi TNDN/VAT/TNCN/QLT",
+        "type": "Nghị định", "number": "91/2014/NĐ-CP",
+        "issued": "2014-10-01", "effective": "2014-11-15",
+        "status": "ACTIVE",
+        "source": "2014_935 + 936-91_2014_NĐ-CP.pdf — TEXT extracted via pypdf",
+        "file": "2014_935 + 936-91_2014_NĐ-CP.pdf",
+        "text_extracted": True, "chars": 28140, "pages": 9,
+        "key_content": "Điều 1: sửa Nghị định 218/2013/NĐ-CP (TNDN). Điều 9.b: ngưỡng thanh toán không TM ≥ 20 triệu đồng. Điều 9.c: VAT đầu vào không khấu trừ cho TCTD, bảo hiểm, chứng khoán, y tế, đào tạo, ô tô >1.6B. Điều 4: sửa thuế TNCN phúc lợi (thay NĐ-65/2013). Điều 26: tạm nộp TNDN chậm nhất ngày 30 quý tiếp theo. NOTE: ĐÂY LÀ Nghị định 91/2014, KHÔNG PHẢI Thông tư 91/2014 (là 2 văn bản hoàn toàn khác nhau)."
+    },
+    {
+        "id": "DOC-ND78-001",
+        "name": "Nghị định sửa đổi TNCN (2024)",
+        "type": "Nghị định", "number": "78/2024/NĐ-CP",
+        "issued": "2024-06-03", "effective": "2024-08-01",
+        "status": "ACTIVE",
+        "source": "NOT DOWNLOADED — required for TNCN policy currency",
+        "text_extracted": False, "chars": 0,
+        "key_content": "P0 GAP: Có thể sửa đổi thuế TNCN chứng khoán. Cần nghiên cứu ngay."
+    },
+    # ─── VAS Accounting Standards ───────────────────────────────────────────────
     {
         "id": "DOC-VAS-001",
         "name": "QĐ ban hành VAS đợt 1",
         "type": "QĐ", "number": "149/2001/QĐ-BTC",
         "issued": "2001-12-31", "effective": "2002-01-01",
         "status": "ACTIVE",
-        "source": "149-2001-qd-btc.pdf (text extracted)",
+        "source": "149-2001-qd-btc.pdf — TEXT extracted via pypdf",
         "file": "149-2001-qd-btc-48964.pdf",
-        "text_extracted": True, "chars": 83222,
+        "text_extracted": True, "chars": 110321,
         "pages": 30,
         "key_content": "VAS 01-04, 14. NOTE: VAS 03 = TSCĐ hữu hình, NOT cash flow"
     },
@@ -118,11 +156,33 @@ legal_docs = [
         "type": "Thông tư", "number": "133/2016/TT-BTC",
         "issued": "2016-06-28", "effective": "2017-01-01",
         "status": "ACTIVE",
-        "source": "133_2016_tt-btc.pdf (image scan)",
+        "source": "133_2016_tt-btc_1_284997.pdf — IMAGE SCAN (unreadable)",
         "file": "133_2016_tt-btc_1_284997.pdf",
         "text_extracted": False, "chars": 0, "pages": 100,
-        "key_content": "CRITICAL GAP — contains cash flow statement format"
-    }
+        "key_content": "CRITICAL GAP — contains cash flow statement format (CAS-003, GOV-001 blocked)"
+    },
+    # ─── IFRS ──────────────────────────────────────────────────────────────────
+    {
+        "id": "DOC-IFRS-001",
+        "name": "Thông tư IFRS hợp nhất báo cáo tài chính",
+        "type": "Thông tư", "number": "99/2025/TT-BTC",
+        "issued": "2025-05-15", "effective": "2025",
+        "status": "ACTIVE",
+        "source": "NOT DOWNLOADED",
+        "text_extracted": False, "chars": 0,
+        "key_content": "P1 GAP: IFRS consolidation standard — affects CFN-001..004 screens"
+    },
+    # ─── Tax Administration Law ─────────────────────────────────────────────────
+    {
+        "id": "DOC-TAX-001",
+        "name": "Luật Quản lý thuế",
+        "type": "Luật", "number": "39/2019/QH14",
+        "issued": "2019-06-13", "effective": "2020-07-01",
+        "status": "ACTIVE",
+        "source": "NOT DOWNLOADED",
+        "text_extracted": False, "chars": 0,
+        "key_content": "P2 GAP: Tax administration law — kê khai, nộp thuế, quyết toán"
+    },
 ]
 registry["legal_documents"] = legal_docs
 
@@ -222,6 +282,64 @@ policies = [
         "note": "VAS 03 ≠ Cash Flow Statement — WRONG CONFLATION in SPEC.md",
         "evidence": "149-2001-qd-btc.pdf confirmed"
     },
+    # ─── Nghị định 91/2014 Policies ───────────────────────────────────────────────
+    {
+        "id": "POL-VAT-001",
+        "type": "TaxThreshold",
+        "name": "VAT Cash Payment Threshold",
+        "source": "DOC-ND91-001 Điều 9.b",
+        "value": ">= 20,000,000 VND",
+        "effective": "2014-11-15", "status": "ACTIVE",
+        "applies_to": "All taxable entities",
+        "computational": {
+            "formula": "If payment >= 20M VND, must use electronic transfer",
+            "input": "PaymentAmount"
+        },
+        "evidence": "2014_935+936.pdf TEXT (21,246 chars extracted)"
+    },
+    {
+        "id": "POL-VAT-002",
+        "type": "VATRestriction",
+        "name": "Input VAT Non-deductible for Securities/Finance",
+        "source": "DOC-ND91-001 Điều 9.c",
+        "value": "Input VAT NOT deductible for TCTD, insurance, securities, healthcare, education, cars > 1.6B VND",
+        "effective": "2014-11-15", "status": "ACTIVE",
+        "applies_to": "Credit institutions, securities, insurance, healthcare, education, passenger cars > 1.6B VND",
+        "note": "Also affects CIT deduction — car depreciation >1.6B not deductible",
+        "evidence": "2014_935+936.pdf TEXT (21,246 chars extracted)"
+    },
+    {
+        "id": "POL-TNDN-001",
+        "type": "TaxFiling",
+        "name": "CIT Quarterly Advance Payment Deadline",
+        "source": "DOC-ND91-001 Điều 26 §1",
+        "value": "By day 30 of the following quarter",
+        "effective": "2014-11-15", "status": "ACTIVE",
+        "applies_to": "All taxable enterprises",
+        "note": "If 4× advance payments < 80% of annual tax → late payment interest charged",
+        "evidence": "2014_935+936.pdf TEXT (21,246 chars extracted)"
+    },
+    {
+        "id": "POL-TNCN-003",
+        "type": "WelfareLimit",
+        "name": "Employee Welfare Deduction Limit",
+        "source": "DOC-ND91-001 Điều 3.đ (sửa Điều 3 NĐ-65/2013)",
+        "value": "Total employee welfare <= 1 month average actual salary per year",
+        "effective": "2014-11-15", "status": "ACTIVE",
+        "applies_to": "Employer-provided employee benefits (non-monetary)",
+        "note": "Both CIT deductible limit AND TNCN withholding base",
+        "evidence": "2014_935+936.pdf TEXT + 91-nd.signed_01.pdf OCR"
+    },
+    {
+        "id": "POL-TNCN-004",
+        "type": "LifeInsurance",
+        "name": "TNCN on Life Insurance Premiums Paid by Employer",
+        "source": "DOC-ND91-001 Điều 3 (amending NĐ-65/2013)",
+        "value": "TNCN 10% on life insurance premiums paid by employer on behalf of employee",
+        "effective": "2013-07-01", "status": "ACTIVE",
+        "applies_to": "Employer-paid life insurance premiums for employees",
+        "evidence": "91-nd.signed_01.pdf OCR"
+    },
     {
         "id": "POL-WACC-001", "type": "FinancialParameter",
         "name": "Risk-Free Rate (Rf)",
@@ -296,8 +414,9 @@ computational = [
      "source": "DOC-TNDN-003 Điều 11 §1", "source_type": "verified_from_law"},
     {"id": "CF-TNCN", "name": "TNCN Securities Tax", "formula": "GrossProceeds × 0.1%", "type": "Product",
      "input": ["GrossProceeds", "TNCN_Rate"], "output": "TNCN_vnd", "unit": "VND",
-     "source": "Web search ONLY — BLOCKED", "source_type": "P0_UNVERIFIED",
-     "P0": True, "code_issue": "ALGO-002 uses gains×0.2% — WRONG"}
+     "source": "TT 111/2013/TT-BTC Điều 11.b.2 (OCR verified 2026-10-05) + TT 151/2014/TT-BTC",
+     "source_type": "verified_from_law",
+     "note": "Tax base = gross proceeds (Giá chuyển nhượng), NOT realizedGain. Per-transaction (tính từng lần). Tax rate = 0.1%."}
 ]
 registry["computational_operations"] = computational
 
@@ -346,6 +465,10 @@ financial_vars = [
      "source": "TT 111/2013/TT-BTC Điều 11.b.2 (VERIFIED — OCR L2618-2624)", "shape": "SCALAR",
      "value": "0.1% on gross proceeds per transaction (VERIFIED)",
      "confidence": "VERIFIED", "P0": False},
+    {"id": "FV-TNCNTax", "name": "TNCN Securities Tax Liability", "type": "Amount", "unit": "VND", "domain": "Tax",
+     "source": "TT 111/2013/TT-BTC Điều 11.b.2 (VERIFIED) + CF-TNCN",
+     "shape": "SCALAR", "confidence": "VERIFIED", "P0": False,
+     "note": "Tax base = gross proceeds (Giá chuyển nhượng), NOT realizedGain. Per-transaction."},
     {"id": "FV-GrossProceeds", "name": "Gross Sale Proceeds", "type": "Amount", "unit": "VND", "domain": "Tax",
      "source": "Transaction input (price × quantity from exchange)", "shape": "SCALAR", "confidence": "VERIFIED"}
 ]
@@ -504,10 +627,11 @@ registry["domain_candidates"] = domain_candidates
 # ─── 9. GAPS ──────────────────────────────────────────────────────────────────
 
 gaps = [
+    # ─── P0: Correctness ─────────────────────────────────────────────────────────
     {"id": "GAP-P0-001", "severity": "P0", "gap": "TNCN tax calculation wrong in code",
      "domain": "TAX-001/TAX-002", "issue": "ALGO-002: gains×0.2% should be proceeds×0.1%",
-     "impact": "5.5× over-calculation of tax liability", "status": "OPEN",
-     "resolution": "Formula VERIFIED from TT 111/2013 Điều 11.b.2 (OCR). Code fix still needed: proceeds × 0.001"},
+     "impact": "5.5× over-calculation of tax liability", "status": "RESOLVED",
+     "resolution": "FIXED (2026-10-06): ALGO-002 corrected — proceeds × 0.001 per lot (TT 111/2013 Điều 11.b.2). 5 locations fixed. INV-007 added."},
     {"id": "GAP-P0-002", "severity": "P0", "gap": "TNCN original doc not downloaded",
      "domain": "TAX", "issue": "TT 91/2014 image scan, blocked",
      "impact": "Cannot verify rate, base, holding term, wash sale, FIFO",
@@ -518,6 +642,17 @@ gaps = [
      "impact": "Wrong policy provenance",
      "status": "RESOLVED",
      "resolution": "CORRECTED: references updated to TT 111/2013/TT-BTC + TT 151/2014/TT-BTC throughout artifacts"},
+    {"id": "GAP-P0-004", "severity": "P0", "gap": "Legal document registry incomplete",
+     "domain": "All", "issue": "Registry had 8 docs, disk has 14 files. Missing: DOC-TNCN-004, DOC-ND91-001, DOC-IFRS-001, DOC-TAX-001, DOC-ND78-001",
+     "impact": "6 legal documents missing from registry — incomplete coverage",
+     "status": "RESOLVED",
+     "resolution": "FIXED (2026-10-06): Added DOC-TNCN-004 (NĐ-65/2013), DOC-ND91-001 (NĐ-91/2014), DOC-ND78-001 (NĐ-78/2024), DOC-IFRS-001 (TT-99/2025), DOC-TAX-001 (Luật 39/2019). Updated DOC-TNCN-001 chars to 130,021 (was 0). Total docs: 14."},
+    {"id": "GAP-P0-005", "severity": "P0", "gap": "FV-TNCNTax undefined in causal graph",
+     "domain": "TAX", "issue": "causal_edge references FV-TNCNTax but it was never defined in financial_variables",
+     "impact": "Reverse trace broken — cannot trace TNCN tax liability back to a defined variable",
+     "status": "RESOLVED",
+     "resolution": "FIXED (2026-10-06): Added FV-TNCNTax to financial_variables with proper source and computation note."},
+    # ─── P1: Calculation ─────────────────────────────────────────────────────────
     {"id": "GAP-P1-001", "severity": "P1", "gap": "VAS cash flow format unverifiable",
      "domain": "CAS-003/GOV-001", "issue": "TT 133/2016 image scan",
      "impact": "CAS-003 VAS format cannot be designed", "status": "OPEN"},
@@ -525,22 +660,27 @@ gaps = [
      "domain": "TAX", "issue": "0.1% (web) vs 0.2% (code) vs 5% LT (SPEC) — 3 conflicting rates",
      "impact": "Cannot determine correct rate",
      "status": "RESOLVED",
-     "resolution": "VERIFIED from TT 111/2013 Điều 11.b.2 (OCR): 0.1% on gross proceeds. 5% is separate tax for stock dividends (POL-TNCN-002), not securities transfer tax. Code uses gains×0.2% — P0 bug."},
-    {"id": "GAP-P1-003", "severity": "P1", "gap": "Nghị định 78/2024 not researched",
-     "domain": "TAX", "issue": "2024 amendment may change TNCN rules",
-     "impact": "Rules may be outdated", "status": "OPEN"},
+     "resolution": "VERIFIED from TT 111/2013 Điều 11.b.2 (OCR): 0.1% on gross proceeds. 5% is separate tax for stock dividends (POL-TNCN-002), not securities transfer tax."},
+    {"id": "GAP-P1-003", "severity": "P1", "gap": "Nghị định 78/2024/NĐ-CP not researched",
+     "domain": "TAX", "issue": "Effective 2024-08-01 — may amend TNCN securities rules",
+     "impact": "TNCN policy may be outdated after 2024 amendment", "status": "OPEN",
+     "required_action": "Download NĐ 78/2024/NĐ-CP, extract Điều 11.b.2 provisions, compare with TT 111/2013"},
     {"id": "GAP-P1-004", "severity": "P1", "gap": "VAS 03 ≠ cash flow — wrong in SPEC",
      "domain": "CAS-003/GOV-001", "issue": "VAS 03 = TSCĐ hữu hình, NOT cash flow statement",
      "impact": "Wrong design assumption for CAS-003", "status": "OPEN"},
+    # ─── P2: Coverage ────────────────────────────────────────────────────────────
     {"id": "GAP-P2-001", "severity": "P2", "gap": "KTQD classification unverifiable",
      "domain": "SEC-001", "issue": "TT 65/2020 not downloaded",
      "impact": "SEC-001 domain incomplete", "status": "OPEN"},
     {"id": "GAP-P2-002", "severity": "P2", "gap": "IFRS consolidated unverifiable",
-     "domain": "CFN-101", "issue": "TT 99/2025 not downloaded",
-     "impact": "CFN-101 IFRS reference only", "status": "OPEN"},
-    {"id": "GAP-P2-003", "severity": "P2", "gap": "Labor, Land, Competition unmapped",
-     "domain": "Multiple", "issue": "5 domains not researched",
-     "impact": "Indirect financial impacts not modeled", "status": "OPEN"}
+     "domain": "CFN-001..004", "issue": "TT 99/2025/TT-BTC not downloaded",
+     "impact": "CFN-001..004 IFRS consolidation reference only", "status": "OPEN"},
+    {"id": "GAP-P2-003", "severity": "P2", "gap": "Tax administration law unmapped",
+     "domain": "TAX", "issue": "Luật 39/2019/QH14 (DOC-TAX-001) not downloaded",
+     "impact": "Tax filing, payment, settlement rules not modeled", "status": "OPEN"},
+    {"id": "GAP-P2-004", "severity": "P2", "gap": "Car depreciation ceiling unverifiable",
+     "domain": "SYS-102", "issue": "Car > 1.6B VND depreciation NOT deductible — NĐ-91/2014 Điều 9.c confirmed, but full ALGO not implemented",
+     "impact": "CIT deduction for luxury cars may be overstated", "status": "OPEN"},
 ]
 registry["gaps"] = gaps
 

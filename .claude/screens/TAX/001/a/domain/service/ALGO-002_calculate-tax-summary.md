@@ -3,7 +3,7 @@
 **Service:** TaxService
 **File:** domain/service/ALGO-002_calculate-tax-summary.md
 **Screen:** TAX-001
-**Source:** VAS 08/2006-BTC §4.1, §4.3
+**Source:** TT 111/2013/TT-BTC Điều 11.b.2 (OCR verified 2026-10-05) + TT 151/2014/TT-BTC
 
 ---
 
@@ -24,7 +24,7 @@ interface TaxSummaryResponse {
     netGainLoss: number;           // realizedGains - realizedLosses
     shortTermGains: number;
     longTermGains: number;
-    taxLiability: number;          // realizedGains × 0.002 (VAS §4.3)
+    taxLiability: number;          // proceeds × 0.001 per lot (TT 111/2013 Điều 11.b.2) — not gains
     paidTax: number;
     outstandingTax: number;        // taxLiability - paidTax
     taxLots: {
@@ -74,8 +74,9 @@ FUNCTION calculateTaxSummary(input: CalculateTaxSummaryInput): TaxSummaryRespons
    3d. shortTermGains = SUM(where holdingTerm = 'SHORT_TERM' AND realizedGain > 0) of realizedGain
    3e. longTermGains = SUM(where holdingTerm = 'LONG_TERM' AND realizedGain > 0) of realizedGain
 
-4. COMPUTE tax liability (VAS §4.3):
-   4a. taxLiability = realizedGains × 0.002  // 0.2% TNCN
+4. COMPUTE tax liability (TT 111/2013 Điều 11.b.2):
+   4a. FOR EACH tax lot: lotTaxDue = taxLot.proceeds × 0.001  // 0.1% of gross sale proceeds, per transaction
+   4b. taxLiability = SUM(lotTaxDue) across all realized lots  // NOT based on realizedGains
 
 5. LOAD paid tax for year:
    5a. FROM TaxPayment entity WHERE portfolioId = input.portfolioId AND year = input.year
@@ -92,7 +93,7 @@ FUNCTION calculateTaxSummary(input: CalculateTaxSummaryInput): TaxSummaryRespons
    8a. GROUP realized lots by month (YYYY-MM from saleDate)
    8b. FOR each month:
          realizedGain = SUM(realizedGain)
-         taxDue = realizedGain × 0.002
+         taxDue = SUM(taxLot.proceeds × 0.001)  // per-lot: proceeds × 0.001 (TT 111/2013 Điều 11.b.2)
          lotCount = COUNT(lots)
    8c. SORT months ASC
    8d. FILL missing months with zeros
@@ -123,7 +124,8 @@ FUNCTION calculateTaxSummary(input: CalculateTaxSummaryInput): TaxSummaryRespons
 ## Invariants
 
 ```
-INV-001: taxLiability = realizedGains × 0.002 (VAS §4.3)
+INV-001: taxLiability = SUM(taxLot.proceeds × 0.001) — 0.1% of gross proceeds per lot (TT 111/2013 Điều 11.b.2)
+INV-007: proceeds = gross sale value (Giá chuyển nhượng); tax base is proceeds, NOT realizedGain
 INV-002: outstandingTax = MAX(0, taxLiability - paidTax) (never negative)
 INV-003: netGainLoss = realizedGains - realizedLosses (always)
 INV-004: taxLots contains both CLOSED (REALIZED) and OPEN (PENDING) lots

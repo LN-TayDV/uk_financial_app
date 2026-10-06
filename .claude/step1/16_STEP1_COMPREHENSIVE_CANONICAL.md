@@ -30,8 +30,8 @@
 | DOC-TNDN-002 | TNDN sửa đổi lần 1 | Luật | 32/2013/QH13 | 2014-01-01 | SUPERSEDED | VBHN_2015.pdf | 20 | ✅ |
 | DOC-TNDN-003 | TNDN hiện hành (hợp nhất) | Luật | 71/2014/QH13 | 2015-01-01 | **ACTIVE** | VBHN_2015.pdf | 20 | ✅ |
 | DOC-TNCN-001 | Luật Thuế TNCN | Luật | 67/2014/QH13 | 2015-07-01 | **ACTIVE** | 67signed.pdf | 71 | ❌ OCR kém |
-| DOC-TNCN-002 | Thông tư hướng dẫn TNCN chứng khoán | Thông tư | **111/2013/TT-BTC** | 2014-01-01 | **ACTIVE** | — | — | ❌ Not downloaded |
-| DOC-TNCN-003 | Thông tư sửa đổi hướng dẫn TNCN | Thông tư | **151/2014/TT-BTC** | 2014-11-15 | **ACTIVE** | — | — | ❌ Not downloaded |
+| DOC-TNCN-002 | Thông tư hướng dẫn TNCN chứng khoán | Thông tư | **111/2013/TT-BTC** | 2014-01-01 | **ACTIVE** | tt-111.pdf | 78 | ✅ OCR (184,692 chars) |
+| DOC-TNCN-003 | Thông tư sửa đổi hướng dẫn TNCN | Thông tư | **151/2014/TT-BTC** | 2014-11-15 | **ACTIVE** | 2014_975+976-151_2014_TT-BTC.pdf | 43 | ✅ TEXT (104,778 chars) |
 | DOC-TNCN-004 | Nghị định hướng dẫn TNCN (phúc lợi NLĐ) | Nghị định | 65/2013/NĐ-CP | 2013-09-15 | AMENDED | 91-nd.pdf | 10 | ❌ OCR kém |
 | DOC-ND91-001 | Nghị định sửa đổi TNDN/VAT/TNCN/QLT | Nghị định | 91/2014/NĐ-CP | 2014-11-15 | AMENDED | 2014_935+936.pdf | 9 | ✅ TEXT |
 | DOC-VAS-001 | QĐ ban hành VAS đợt 1 | QĐ | 149/2001/QĐ-BTC | 2002-01-01 | **ACTIVE** | 149-2001.pdf | 30 | ✅ |
@@ -227,7 +227,7 @@ Cash flow format cần trong QĐ 200/2001/TT-BTC hoặc TT 133/2016 (image scan)
 
 ## 2.5 TNCN (Securities) — VERIFIED ✅
 
-> **Root cause resolved (2026-10-05):** ALGO-002 code still uses `gains × 0.2%` — should be `GrossProceeds × 0.1%`. Formula VERIFIED; code fix still needed.
+> **Root cause resolved (2026-10-06):** ALGO-002 FIXED — now uses `GrossProceeds × 0.1%` per lot (TT 111/2013 Điều 11.b.2). Tax base = gross sale proceeds, NOT realizedGain.
 
 | Source | Rate | Base | Evidence | Status |
 |---|---|---|---|---|
@@ -747,8 +747,8 @@ Tax Expense = T × EBT
 Tax Liability = Giá_chuyển_nhượng × 0.1%     [VERIFIED]
   ← Source: TT 111/2013/TT-BTC Điều 11.b.2 (OCR L2618-2624)
   ← Source: TT 151/2014/TT-BTC — cross-validates (no change to securities rate)
-  ← ALGO-002 uses: gains × 0.2% — ❌ WRONG BASE (5.5× over-calculation)
-  ← CORRECT: proceeds × 0.1%
+  ← ALGO-002 FIXED (2026-10-06): proceeds × 0.001 per lot (was: gains × 0.002)
+  ← INV-007 added: proceeds = gross sale value (Giá chuyển nhượng), NOT realizedGain
 
 Key OCR evidence (TT 111/2013):
   - Điều 11.b.1: thuế suất 20% khi quyết toán năm
@@ -759,7 +759,7 @@ Key OCR evidence (TT 111/2013):
   - Ví dụ 12 (L2702): (7,000 CP × 20,000) × 0.1% = 140,000 VND
   - Khấu trừ tại nguồn (pp64-65): 0.1% trước khi thanh toán cho người chuyển nhượng
 
-NOTE: ALGO-002 code fix STILL NEEDED (gains×0.2% → proceeds×0.1%)
+ALGO-002 FIXED (2026-10-06): proceeds × 0.001 per lot (was: gains × 0.002). 5 locations corrected.
 ```
 
 ---
@@ -855,15 +855,14 @@ Note: Rate = 20%, formula = Income × Rate
 ```
 Candidate: TNCN Securities Tax Domain
 Evidence: DOC-TNCN-002 Điều 11.b.2 (TT 111/2013 OCR) + DOC-TNCN-003 (TT 151/2014 TEXT)
-Computational: CF-TNCN (P0: ALGO-002 still uses gains×0.2% — code fix needed)
+Computational: CF-TNCN — verified_from_law (ALGO-002 FIXED 2026-10-06)
 Financial Variables: TNCNRate, GrossProceeds
 Causal: TNCN rate → Tax liability → transaction net proceeds
 Provenance: TT 111/2013/TT-BTC + TT 151/2014/TT-BTC
 Confidence: VERIFIED
-Ready for Step-2: YES (formula verified, code still needs fix)
+Ready for Step-2: YES ✅ (formula verified, code FIXED 2026-10-06)
 Key Finding: TNCN chứng khoán = Giá chuyển nhượng × 0.1% (tính từng lần)
 Remaining Issues:
-  - ALGO-002: gains×0.002 → proceeds×0.001 (5.5× over-calculation) — CODE FIX NEEDED
   - Nghị định 78/2024: not researched (may amend rules)
 ```
 
@@ -998,7 +997,7 @@ Domain Integration:
 
 | Gap ID | Domain | Issue | Required Action | Status |
 |---|---|---|---|---|
-| GAP-P0-001 | TAX-001, TAX-002 | ALGO-002: gains×0.2% should be proceeds×0.1% | Fix code — formula VERIFIED, code still wrong | OPEN |
+| GAP-P0-001 | TAX-001, TAX-002 | ALGO-002: gains×0.2% should be proceeds×0.1% | FIXED 2026-10-06: ALGO-002 corrected (5 locations) | RESOLVED |
 | GAP-P0-002 | TAX | TT 111/2013 + TT 151/2014 not downloaded | DOWNLOADED + OCR/TEXT extracted 2026-10-05 | RESOLVED |
 | GAP-P0-003 | TAX-001, TAX-002 | SPEC.md wrong doc reference (VAS 08/2006 ≠ TNCN) | CORRECTED to TT 111/2013 + TT 151/2014 | RESOLVED |
 | GAP-P0-004 | SYS-102 | Depreciation deduction for passenger cars >1.6B VND — no ALGO exists | Create ALGO for depreciation ceiling | NEW 2026-10-05 |
@@ -1075,10 +1074,10 @@ KNOWLEDGE GRAPH ROOT
 │   ├── FRM-001/002/101/102 → WACC domain (✅)
 │   ├── PFL-001/002 → WACC + CIT domain (✅)
 │   ├── SYS-101/102 → CIT domain (✅)
-│   ├── TAX-001/002 → TNCN domain (⚠️ formula VERIFIED, code fix needed)
+│   ├── TAX-001/002 → TNCN domain (✅ VERIFIED + CODE FIXED 2026-10-06)
 │   └── CAS-003/GOV-001 → VAS domain (⚠️ NEEDS DOC)
 └── Gap Layer
-    ├── P0: TNCN ALGO-002 code still uses gains×0.2% instead of proceeds×0.1%
+    ├── P0: TNCN ALGO-002 code FIXED 2026-10-06 (gains×0.2% → proceeds×0.001)
     ├── P1: VAS cash flow blocked + IFRS blocked + KTQD blocked
     └── P2: Indirect tax/labor/land/competition unmapped
 ```
@@ -1106,8 +1105,7 @@ KNOWLEDGE GRAPH ROOT
   - TT 133/2016/TT-BTC (VAS cash flow — image scan)
   - TT 99/2025/TT-BTC (IFRS consolidation — not downloaded)
   - Nghị định 78/2024/NĐ-CP (TNCN 2024 amendment — not researched)
-  - ALGO-002 fix (TNCN code: gains×0.2% → proceeds×0.1% — P0)
-  - NOTE: TT 111/2013 + TT 151/2014 ✅ DOWNLOADED + VERIFIED (2026-10-05)
+  - NOTE: TT 111/2013 + TT 151/2014 ✅ DOWNLOADED + VERIFIED (2026-10-05) | ALGO-002 ✅ FIXED (2026-10-06)
 ```
 
 ---
@@ -1135,8 +1133,8 @@ KNOWLEDGE GRAPH ROOT
 
 ## Required Before TNCN / VAS / IFRS Domains
 
-**TNCN — Formula VERIFIED, code still needs fix:**
-1. Fix ALGO-002: `proceeds × 0.001` (not `gains × 0.002`)
+**TNCN — VERIFIED ✅ + CODE FIXED ✅ (2026-10-06):**
+1. ALGO-002: FIXED — `proceeds × 0.001` (was `gains × 0.002`)
 2. Research Nghị định 78/2024/NĐ-CP (may amend TNCN rules)
 3. NOTE: TT 111/2013 + TT 151/2014 ✅ VERIFIED (2026-10-05)
 
