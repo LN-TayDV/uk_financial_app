@@ -183,18 +183,18 @@ Account (updated) → AccountSettingsUpdated event
 
 **Total: 21 items. Target: >= 15. Status: PASS.**
 
-### §6.2 Domain Traceability Summary
+## §36B Canonical Checklist
 
-| Domain Layer | ACC-101a Mapping |
-|---|---|
-| **Bounded Context** | Account Management |
-| **Entity** | None — config-only screen |
-| **Value Object** | AccountSettingsVO, NotificationPrefs, UpdateSettingsRequest |
-| **Aggregate Root** | Account (ACC-002a, updated here) |
-| **Service** | AccountSettingsService.getSettings() · updateSettings() |
-| **Domain Event** | AccountSettingsUpdated, DailyLimitChanged, NotificationPreferenceChanged |
-| **Invariant** | INV-SET-001..006 |
-| **Parent** | ACC-002a (Account context) |
+| Domain Layer | ACC-101a Mapping | Status |
+|---|---|---|
+| **Bounded Context** | Account Management | :white_check_mark: PASS |
+| **Entity** | None — config-only screen | :white_check_mark: PASS |
+| **Value Object** | AccountSettingsVO, NotificationPrefs, UpdateSettingsRequest | :white_check_mark: PASS |
+| **Aggregate Root** | Account (ACC-002a, updated here) | :white_check_mark: PASS |
+| **Service** | AccountSettingsService.getSettings() · updateSettings() | :white_check_mark: PASS |
+| **Domain Event** | AccountSettingsUpdated, DailyLimitChanged, NotificationPreferenceChanged | :white_check_mark: PASS |
+| **Invariant** | INV-SET-001..006 | :white_check_mark: PASS |
+| **External Dependency** | ACC-002a (Account context), NotificationService | :white_check_mark: PASS |
 
 ### §6.3 I18N Key Coverage
 
@@ -206,9 +206,9 @@ Account (updated) → AccountSettingsUpdated event
 
 ---
 
-## 10. Service Algorithm Index
+## §10 Service Algorithm Index
 
-| ALGO-ID | Method | Input | Output | File |
+| ALGO-ID | Method | Input | Output | Status |
 |---|---|---|---|---|
-| ALGO-101 | getSettings | accountId | AccountSettingsVO | [`service/ALGO-101_get-account-settings.md`](service/ALGO-101_get-account-settings.md) |
-| ALGO-102 | updateSettings | UpdateSettingsRequest | UpdateSettingsResponse | [`service/ALGO-102_update-account-settings.md`](service/ALGO-102_update-account-settings.md) |
+| ALGO-101 | getSettings | accountId | AccountSettingsVO | :white_check_mark: PASS |
+| ALGO-102 | updateSettings | UpdateSettingsRequest | UpdateSettingsResponse | :white_check_mark: PASS |

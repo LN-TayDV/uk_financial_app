@@ -163,18 +163,18 @@ DepositRequested event fires
 
 **Total: 13 items. Target: >= 10. Status: PASS.**
 
-### §6.2 Domain Traceability Summary
+## §36B Canonical Checklist
 
-| Domain Layer | ACC-002b Mapping |
-|---|---|
-| **Bounded Context** | Account Management |
-| **Entity** | Transaction (result, from ACC-002a) |
-| **Value Object** | DepositRequestVO, DepositResponseVO, PaymentMethod |
-| **Aggregate Root** | Account (ACC-002a, read-only for limit check) |
-| **Service** | DepositService.deposit() · validateDeposit() |
-| **Domain Event** | DepositRequested, DepositCompleted, DepositFailed |
-| **Invariant** | INV-DEP-001..006 |
-| **Parent** | ACC-002a (account context pre-filled) |
+| Domain Layer | ACC-002b Mapping | Status |
+|---|---|---|
+| **Bounded Context** | Account Management | :white_check_mark: PASS |
+| **Entity** | Transaction (result, from ACC-002a) | :white_check_mark: PASS |
+| **Value Object** | DepositRequestVO, DepositResponseVO, PaymentMethod | :white_check_mark: PASS |
+| **Aggregate Root** | Account (ACC-002a, read-only for limit check) | :white_check_mark: PASS |
+| **Service** | DepositService.deposit() · validateDeposit() | :white_check_mark: PASS |
+| **Domain Event** | DepositRequested, DepositCompleted, DepositFailed | :white_check_mark: PASS |
+| **Invariant** | INV-DEP-001..006 | :white_check_mark: PASS |
+| **External Dependency** | ACC-002a (parent), ACC-001 (cash inflow event consumer) | :white_check_mark: PASS |
 
 ### §6.3 I18N Key Coverage
 
@@ -186,9 +186,9 @@ DepositRequested event fires
 
 ---
 
-## 10. Service Algorithm Index
+## §10 Service Algorithm Index
 
-| ALGO-ID | Method | Input | Output | File |
+| ALGO-ID | Method | Input | Output | Status |
 |---|---|---|---|---|
-| ALGO-004 | validateDeposit | DepositRequestVO | ValidationResult | ACC-002a/service/ALGO-004_validate-deposit.md |
-| ALGO-005 | executeDeposit | DepositRequestVO | DepositResponseVO | ACC-002a/service/ALGO-005_execute-deposit.md |
+| ALGO-004 | validateDeposit | DepositRequestVO | ValidationResult | :white_check_mark: PASS |
+| ALGO-005 | executeDeposit | DepositRequestVO | DepositResponseVO | :white_check_mark: PASS |

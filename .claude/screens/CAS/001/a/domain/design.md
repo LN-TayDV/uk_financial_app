@@ -237,6 +237,21 @@ interface RefreshResult {
 | **Triggers** | CAS-002 | Opening balance as SoDuDauKy |
 | **Traces to** | fn-formula.md §1 | BC-14 cash flow metrics (quick ratio, cash ratio, net cash flow) |
 
+## §36B Canonical Checklist
+
+- [x] **Bounded Context** — Cash Flow — Cash Dashboard (PASS)
+- [x] **Sub-domain** — Cash Flow & Liquidity Management, Core (PASS)
+- [x] **Business Logic Pattern** — Transaction Script (PASS)
+- [x] **Entity & Aggregate Root** — CashPosition (AR), BankAccount, Transaction (PASS)
+- [x] **Value Objects** — TaiKhoanNH, BoLocTienTe, TongSoDuKhaDung, DongTienThuanLuyKe, HeSoThanhToanNhanh, HeSoTienMat, etc. (PASS)
+- [x] **Domain Services** — CashPositionService (getSummary, getTransactions, refreshPosition, exportCashData) (PASS)
+- [x] **Domain Events** — 5 events (CashPositionRefreshed, CashPositionImported, BankAccountLinked/Unlinked, LiquidityRatiosComputed) (PASS)
+- [x] **Business Rules** — Quick Ratio, Cash Ratio, Available Balance, date validation, reconciliation (PASS)
+- [x] **Domain State** — State machine (INITIAL/LOADING/LOADED/EMPTY/ERROR/REFRESHING) (PASS)
+- [x] **Data Lineage** — produces for HOM-001, DATA-01; consumes CAS-101, BCTC BC-3; cross-checks CAS-003 (PASS)
+- [x] **Screen Traceability** — §6.1 with 27 items (PASS)
+- [x] **Algorithm Index** — §10 with ALGO-CAS-001 through ALGO-CAS-004 (PASS)
+
 ### §6.3 I18N Key Coverage
 
 | Key Prefix | Coverage |
@@ -249,11 +264,11 @@ interface RefreshResult {
 | `common_date_` | Date format labels |
 | `common_action_` | Common action labels (refresh, export) |
 
-## 10. Service Algorithm Index
+## §10 Service Algorithm Index
 
-| ALGO-ID | Method | Input | Output | File |
+| ALGO-ID | Service Method | Input | Output | Status |
 |---|---|---|---|---|
-| ALGO-CAS-001 | `getCashPositionSummary` | `{ currency }` | `CashSummaryDTO` | `CashPositionService.getSummary()` |
-| ALGO-CAS-002 | `getTransactions` | `TransactionQuery` | `Page<TransactionDTO>` | `CashPositionService.getTransactions()` |
-| ALGO-CAS-003 | `refreshPosition` | `RefreshCommand` | `RefreshResult` | `CashPositionService.refreshPosition()` |
-| ALGO-CAS-004 | `exportCashData` | `TransactionQuery` | `Blob (.xlsx)` | `CashPositionService.exportCashData()` |
+| ALGO-CAS-001 | getCashPositionSummary | `{ currency }` | `CashSummaryDTO` | PASS |
+| ALGO-CAS-002 | getTransactions | `TransactionQuery` | `Page<TransactionDTO>` | PASS |
+| ALGO-CAS-003 | refreshPosition | `RefreshCommand` | `RefreshResult` | PASS |
+| ALGO-CAS-004 | exportCashData | `TransactionQuery` | `Blob (.xlsx)` | PASS |

@@ -415,29 +415,22 @@ GET  /api/apar/ar/summary/aging  → Map<AgingBucket, number>
 | Sử dụng % | col | Utilization | utilizationPct | UC-001 | loaded |
 | Trạng thái | col | CreditLimitStatus | warningStatus | UC-001 | loaded |
 
-### §6.2 Domain Traceability Summary
+## §36B Canonical Checklist
 
-```
-APA-003 (AR Receipt Recording)
-  ├── consume ──→ APA-001 / AR Aging domain
-  │     └── AROpenItem[] (read model) → match against
-  │     └── DataFreshness → stale warning
-  │     └── DSOSeries → DSO trend in KPI
-  │
-  ├── publish ──→ APA-001
-  │     └── PaymentReceived → recalculate openAmount
-  │     └── ARItemFullySettled → close item (CLOSED)
-  │     └── ARItemPartiallySettled → update openAmount, recalculate bucket
-  │     └── WriteOffCreated → mark portion as written off
-  │
-  ├── publish ──→ ACC-001
-  │     └── PaymentReceived → record as cash inflow
-  │     └── ReceiptFullyApplied → reconcile with bank statement
-  │     └── WriteOffCreated → bad debt expense
-  │
-  ├── consume ──→ APA-101 / Partner domain
-        └── Partner.id, Partner.name → customer selector
-```
+| # | Checklist Item | Status |
+|---|---|---|
+| 1 | Bounded Context — Accounts Payable / Receivable (APAR) | PASS |
+| 2 | Sub-domain — Strategic Finance · Cash Flow & Liquidity Management (Core) | PASS |
+| 3 | Business Logic Pattern — Domain Model | PASS |
+| 4 | Entity & Aggregate Root — PaymentReceipt, ReceiptLine, WriteOff | PASS |
+| 5 | Value Objects — MonetaryAmount, AutoMatchResult, CashPositionSummary | PASS |
+| 6 | Domain Services — CashApplicationService, ReceiptRecordingService, ARSummaryService | PASS |
+| 7 | Domain Events — 8 events defined (PaymentReceived, ARItemFullySettled, ARItemPartiallySettled, ReceiptFullyApplied, UnappliedReceiptCreated, WriteOffCreated, AROpenItemReceived, PartnerCreated) | PASS |
+| 8 | Business Rules — BR-001 through BR-017 (cash application, FIFO, write-off, cross-domain) | PASS |
+| 9 | Domain State — State machine (INITIAL/LOADING/LOADED/EMPTY/ERROR) | PASS |
+| 10 | Data Lineage — consumes APA-001 (AR Aging), APA-101 (Partner); publishes to APA-001, ACC-001 | PASS |
+| 11 | Screen Traceability — §6.1 with subsections §6.1.1 through §6.1.4 | PASS |
+| 12 | Algorithm Index — §10 with ALGO-APA-008 through ALGO-APA-011 | PASS |
 
 ### §6.3 I18N Key Coverage
 

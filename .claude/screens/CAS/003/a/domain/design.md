@@ -240,6 +240,21 @@ interface ReconciliationResult {
 | **Cross-checks with** | CAS-001 | TienCuoiKy(B03) vs SoDuHienTai(CAS-001) |
 | **Traces to** | fn-formula.md §1 | BC-14 cash flow statement (VAS 24) |
 
+## §36B Canonical Checklist
+
+- [x] **Bounded Context** — Cash Flow — Cash Flow Statement B03 (PASS)
+- [x] **Sub-domain** — Cash Flow & Liquidity Management, Core (PASS)
+- [x] **Business Logic Pattern** — Transaction Script (VAS 24 standard report) (PASS)
+- [x] **Entity & Aggregate Root** — B03Report (AR), B03Row (PASS)
+- [x] **Value Objects** — PhuongPhap, CheDoKeToan, ViewMode, KyBaoCao, DongTienThuan, B03Row (PASS)
+- [x] **Domain Services** — B03ReportService (getFiling, getRange, generateIndirect, validateReconciliation) (PASS)
+- [x] **Domain Events** — 3 events (B03Imported, B03CrossChecked, B03Exported) (PASS)
+- [x] **Business Rules** — VAS 24 GT method, Reconciliation identity, 5-Year Range selection (PASS)
+- [x] **Domain State** — State machine (INITIAL/LOADING/LOADED/EMPTY/EXPORTING/VALIDATING/ERROR) (PASS)
+- [x] **Data Lineage** — consumes B02, B01, DATA-02/06; produces HOM-001, GOV-001; cross-checks CAS-001 (PASS)
+- [x] **Screen Traceability** — §6.1 with 28 items (PASS)
+- [x] **Algorithm Index** — §10 with ALGO-CAS-009 through ALGO-CAS-012 (PASS)
+
 ### §6.3 I18N Key Coverage
 
 | Key Prefix | Coverage |
@@ -253,11 +268,11 @@ interface ReconciliationResult {
 | `b01_label_` | B01 line labels used in reconciliation |
 | `common_export_` | Export action labels |
 
-## 10. Service Algorithm Index
+## §10 Service Algorithm Index
 
-| ALGO-ID | Method | Input | Output | File |
+| ALGO-ID | Service Method | Input | Output | Status |
 |---|---|---|---|---|
-| ALGO-CAS-009 | `getB03Filing` | `B03Query` | `B03FilingDTO` | `B03ReportService.getFiling()` |
-| ALGO-CAS-010 | `getB03Range` | `B03RangeQuery` | `B03RangeDTO` | `B03ReportService.getRange()` |
-| ALGO-CAS-011 | `generateIndirectMethod` | `B03GenerateCommand` | `B03FilingDTO` | `B03ReportService.generateIndirect()` |
-| ALGO-CAS-012 | `validateReconciliation` | `ReconQuery` | `ReconciliationResult` | `ReconciliationService.crossCheck()` |
+| ALGO-CAS-009 | getB03Filing | `B03Query` | `B03FilingDTO` | PASS |
+| ALGO-CAS-010 | getB03Range | `B03RangeQuery` | `B03RangeDTO` | PASS |
+| ALGO-CAS-011 | generateIndirectMethod | `B03GenerateCommand` | `B03FilingDTO` | PASS |
+| ALGO-CAS-012 | validateReconciliation | `ReconQuery` | `ReconciliationResult` | PASS |

@@ -266,6 +266,21 @@ interface HomeAlertPayload {
 | **Consumes from** | DATA-05 | Loan payment schedule (principal + interest) |
 | **Traces to** | fn-formula.md §1 | BC-14 cash flow projection formulas |
 
+## §36B Canonical Checklist
+
+- [x] **Bounded Context** — Cash Flow — Cash Forecast (PASS)
+- [x] **Sub-domain** — Cash Flow & Liquidity Management, Core (PASS)
+- [x] **Business Logic Pattern** — Domain Model (rolling forecast) (PASS)
+- [x] **Entity & Aggregate Root** — ForecastScenario (AR), ForecastRun, ScenarioVersion (PASS)
+- [x] **Value Objects** — KyDuBao, KichBan, LockStatus, HomeAlertPayload, ForecastPeriodRow (PASS)
+- [x] **Domain Services** — CashForecastService (runForecast, saveVersion, lockVersion, compareVersions, unlockVersion) (PASS)
+- [x] **Domain Events** — 5 events (ForecastRun, ForecastVersionSaved/Locked, HomeAlertPublished/Revoked) (PASS)
+- [x] **Business Rules** — Closing Balance rolling formula, Breach detection, HOME E2 Alert Rules (PASS)
+- [x] **Domain State** — State machine (INITIAL/CONFIGURED/RUNNING/RESULTS_READY/VERSIONED/LOCKED/COMPARING/ERROR) (PASS)
+- [x] **Data Lineage** — consumes CAS-001 (opening balance), CAS-102 (scenario), AR/AP schedules, DATA-05 (PASS)
+- [x] **Screen Traceability** — §6.1 with 35 items (PASS)
+- [x] **Algorithm Index** — §10 with ALGO-CAS-005 through ALGO-CAS-008 (PASS)
+
 ### §6.3 I18N Key Coverage
 
 | Key Prefix | Coverage |
@@ -280,11 +295,11 @@ interface HomeAlertPayload {
 | `common_action_` | Common action labels (run, save, lock, unlock) |
 | `common_status_` | Lock status labels |
 
-## 10. Service Algorithm Index
+## §10 Service Algorithm Index
 
-| ALGO-ID | Method | Input | Output | File |
+| ALGO-ID | Service Method | Input | Output | Status |
 |---|---|---|---|---|
-| ALGO-CAS-005 | `runForecast` | `ForecastRunCommand` | `ForecastRunResult` | `CashForecastService.runForecast()` |
-| ALGO-CAS-006 | `saveVersion` | `SaveVersionCommand` | `ScenarioVersionDTO` | `CashForecastService.saveVersion()` |
-| ALGO-CAS-007 | `lockVersion` | `LockCommand` | `LockResult` | `CashForecastService.lockVersion()` |
-| ALGO-CAS-008 | `compareVersions` | `{ versionIdA, versionIdB }` | `CompareResult` | `CashForecastService.compareVersions()` |
+| ALGO-CAS-005 | runForecast | `ForecastRunCommand` | `ForecastRunResult` | PASS |
+| ALGO-CAS-006 | saveVersion | `SaveVersionCommand` | `ScenarioVersionDTO` | PASS |
+| ALGO-CAS-007 | lockVersion | `LockCommand` | `LockResult` | PASS |
+| ALGO-CAS-008 | compareVersions | `versionIdA, versionIdB` | `CompareResult` | PASS |

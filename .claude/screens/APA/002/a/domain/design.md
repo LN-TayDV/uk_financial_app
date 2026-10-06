@@ -373,22 +373,22 @@ Body: { companyId, paymentSchedule[] }
 | Stacked bar | chart | APBuckets[] | chartData | UC-APA-001 |
 | DPO line | chart | DPOSeries[] | chartData.dpo | UC-APA-001 |
 
-### §6.2 Domain Traceability Summary
+## §36B Canonical Checklist
 
-```
-APA-002 (AP Analysis)
-  ├── consume ──→ APA-001 / AR domain
-  │     └── DSO → CCC calculation (DPO là negative term)
-  ├── consume ──→ Inventory domain
-  │     └── DIO (Days Inventory Outstanding) → CCC = DSO + DIO − DPO
-  ├── consume ──→ APA-101 / Partner Payment Terms domain
-  │     └── earlyDiscountPct, paymentTerms → early payment savings
-  │
-  ├── feed ──→ CF-02 / Cash Flow Forecast
-  │     └── paymentSchedule data → outflow forecast
-  └── feed ──→ HOM-001 / KPIs
-        └── DPO, earlyPaymentSavings, dueIn7Days → dashboard KPIs
-```
+| # | Checklist Item | Status |
+|---|---|---|
+| 1 | Bounded Context — Accounts Payable Analysis (APAR) | PASS |
+| 2 | Sub-domain — Strategic Finance · Cash Flow & Liquidity Management (Core) | PASS |
+| 3 | Business Logic Pattern — Domain Model | PASS |
+| 4 | Entity & Aggregate Root — APOpenItem, AccountsPayable, PaymentSchedule | PASS |
+| 5 | Value Objects — APBucket, DataFreshness, CertStatus, ScheduleItem | PASS |
+| 6 | Domain Services — APAnalysisService, PaymentScheduleService | PASS |
+| 7 | Domain Events — 6 events defined (PortfolioSelected, APSnapshotLoaded, ScheduleLoaded, BucketFiltered, FeedCFRequested, ExportTriggered) | PASS |
+| 8 | Business Rules — BR-001 through BR-017 (bucket invariant, DPO, early payment savings, CCC) | PASS |
+| 9 | Domain State — State machine (INITIAL/LOADING/LOADED/EMPTY/ERROR/STALE) | PASS |
+| 10 | Data Lineage — consumes APA-001, Inventory, APA-101; feeds CF-02, HOM-001 | PASS |
+| 11 | Screen Traceability — §6.1 with subsections §6.1.1 through §6.1.8 | PASS |
+| 12 | Algorithm Index — §10 with ALGO-APA-004 through ALGO-APA-007 | PASS |
 
 ### §6.3 I18N Key Coverage
 

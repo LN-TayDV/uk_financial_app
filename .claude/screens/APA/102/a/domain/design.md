@@ -316,25 +316,22 @@ POST /api/apar/settings/reset
 | "Default credit limit" input | INPUT | DefaultParameters.defaultCreditLimit | defaultParameters.defaultCreditLimit | UC-01 | Empty/Filled/Error | Type |
 | "Default payment days" input | INPUT | DefaultParameters.defaultPaymentDays | defaultParameters.defaultPaymentDays | UC-01 | Empty/Filled/Error | Type |
 
-### §6.2 Domain Traceability Summary
+## §36B Canonical Checklist
 
-```
-APA-102 (APAR Settings — config owner)
-  ├── produces ──→ APA-001 / AR Aging
-  │     └── staleThresholds → FRESH/WARNING/STALE/FAILED calculation
-  │     └── agingBuckets → bucket assignment for AROpenItem
-  │
-  ├── produces ──→ APA-002 / AP Aging
-  │     └── staleThresholds → FRESH/WARNING/STALE/FAILED calculation
-  │     └── agingBuckets → bucket assignment for APOpenItem
-  │
-  ├── produces ──→ APA-101 / Partner Credit Limit
-  │     └── defaultParameters → defaultCreditLimit, defaultPaymentDays on partner create
-  │     └── agingBuckets → AgingBucketStandard read from APARSettings
-  │
-  └── produces ──→ APA-003 / AR Receipt Recording
-        └── defaultParameters → may influence default terms
-```
+| # | Checklist Item | Status |
+|---|---|---|
+| 1 | Bounded Context — APAR Settings (APAR module configuration) | PASS |
+| 2 | Sub-domain — Strategic Finance · Cash Flow & Liquidity Management (Supporting) | PASS |
+| 3 | Business Logic Pattern — Configuration | PASS |
+| 4 | Entity & Aggregate Root — APARSettings | PASS |
+| 5 | Value Objects — StaleThresholds, AgingBucketDefinition, NotificationSettings, DefaultParameters | PASS |
+| 6 | Domain Services — APARSettingsService | PASS |
+| 7 | Domain Events — APARSettingsUpdated (published to APA-001, APA-002, APA-003, APA-101) | PASS |
+| 8 | Business Rules — BR-102-01 through BR-102-15 | PASS |
+| 9 | Domain State — State machine (INITIAL/LOADING/LOADED/SAVING/SAVED/ERROR/REVERTING) | PASS |
+| 10 | Data Lineage — produces for APA-001, APA-002, APA-003, APA-101 (no upstream dependencies) | PASS |
+| 11 | Screen Traceability — §6.1 with subsections §6.1.1 through §6.1.5 | PASS |
+| 12 | Algorithm Index — §10 with ALGO-APA-015 through ALGO-APA-019 | PASS |
 
 ### §6.3 I18N Key Coverage
 

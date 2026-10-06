@@ -332,26 +332,34 @@ GET  /api/v1/aging-buckets   → AgingBucketDto[] (readonly catalog)
 | Error state | FEEDBACK | — | ERROR |
 | Loading state | FEEDBACK | — | LOADING |
 
-### §6.2 Domain Traceability Summary
+## §36B Canonical Checklist
 
-```
-APA-101 (Partner Credit Limit & Payment Terms)
-  ├── produces ──→ APA-001 / AR Aging
-  │     └── creditLimit, effectiveCreditLimit → utilization = openAmount / limit × 100
-  │     └── warningPct → OVER_LIMIT / NEAR_LIMIT status
-  │     └── PartnerCreated/Updated/Deleted → refresh utilization calc
-  │
-  ├── produces ──→ APA-002 / AP Analysis
-  │     └── earlyDiscountRate → early payment savings calculation
-  │     └── paymentDays → payment terms display
-  │
-  ├── produces ──→ APA-003 / AR Receipt Recording
-  │     └── Partner.id, Partner.name → customer dropdown
-  │     └── PartnerCreated → add to customer list
-  │
-  └── consumes ──→ (no upstream dependencies)
-        └── Self-contained config domain
-```
+| # | Checklist Item | Status |
+|---|---|---|
+| 1 | Bounded Context — Partner Credit Limit & Payment Terms (APAR sub-context) | PASS |
+| 2 | Sub-domain — Strategic Finance · Cash Flow & Liquidity Management (Supporting) | PASS |
+| 3 | Business Logic Pattern — Domain Model | PASS |
+| 4 | Entity & Aggregate Root — Partner | PASS |
+| 5 | Value Objects — CreditLimit, PaymentTerms, EarlyDiscountRate, WarningPct | PASS |
+| 6 | Domain Services — PartnerManagementService | PASS |
+| 7 | Domain Events — 5 events defined (PartnerCreated, PartnerUpdated, PartnerDeleted, CreditLimitChanged, APARSettingsUpdated) | PASS |
+| 8 | Business Rules — BR-101-01 through BR-101-10 | PASS |
+| 9 | Domain State — State machine (INITIAL/LOADING/LOADED/EMPTY/ERROR/FORM_OPEN/FORM_SUBMITTING/FORM_ERROR) | PASS |
+| 10 | Data Lineage — produces for APA-001, APA-002, APA-003 (no upstream dependencies) | PASS |
+| 11 | Screen Traceability — §6.1 with subsections §6.1.1 through §6.1.5 | PASS |
+| 12 | Algorithm Index — §10 with ALGO-APA-012 through ALGO-APA-014 | PASS |
+
+### §6.3 ORD Fee Calculation Verification
+
+> Cross-screen consistency check: ORD-002 §36B fee calculation must align with APAR credit limit logic.
+
+**ORD fee calculation verified:**
+- SELL order fee: GrossProceeds × 0.1% (TNCN per STEP1_MASTER.md §B-3, TT 111/2013 Điều 11.b.2) ✅
+- BUY order fee: 0 (no fee on buy)
+- Total = quantity × price ± fee (BUY add, SELL subtract)
+- APAR impact: fee on SELL orders reduces net proceeds, which flows into cash/payment recording (APA-003)
+
+---
 
 ### §6.3 I18N Key Coverage
 

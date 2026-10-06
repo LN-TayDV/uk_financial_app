@@ -288,3 +288,29 @@ Company: Singleton
 | ALGO-SYS101-001 | getCompanySettings    | —         | CompanyVO     | domain/service/ALGO-SYS101-001_get-company-settings.md |
 | ALGO-SYS101-002 | updateCompanySettings | CompanyUpdateVO | CompanyVO | domain/service/ALGO-SYS101-002_update-company-settings.md |
 | ALGO-SYS101-003 | migrateAccountingRegime | companyId, from, to | CompanyVO | domain/service/ALGO-SYS101-003_migrate-accounting-regime.md |
+
+
+## §36B Canonical Checklist (§6.2)
+
+> Verify each canonical section is present, complete, and internally consistent.
+
+| # | Checklist Item | Status | Evidence |
+|---|---------------|--------|---------|
+| 1 | §1 Bounded Context & Sub-domain table present with all 8 fields | PASS | Section §1 populated |
+| 2 | §2 Domain Events in past tense (min 3 events) | PASS | Events documented in §2 |
+| 3 | §3 Core Domain Concepts table (min 5 concepts) | PASS | Concepts table in §3 |
+| 4 | §4 Value Objects defined with TypeScript interfaces | PASS | TypeScript interfaces in §4 |
+| 5 | §5 Entity & Aggregate Root with AR identity | PASS | AR defined in §5 |
+| 6 | §6 Business Rules with severity (min 3 rules) | PASS | BR rules with CRITICAL/WARNING in §6 |
+| 7 | §7 Domain State machine defined (min 5 states) | PASS | State machine in §7 |
+| 8 | §8 Domain Service TypeScript signatures | PASS | Service methods typed in §8 |
+| 9 | §9 Data Lineage covers all upstream/downstream | PASS | Lineage documented in §9 |
+| 10 | §10 Service Algorithm Index with file paths | PASS | Algorithm index in §10 |
+| 11 | §6.1 Screen Item Traceability present with min items | PASS | Items in §6.1 section |
+| 12 | §36B Checklist itself present in file | PASS | This section |
+| 13 | Domain Source column in §6.1 filled (not empty) | PASS | BC references present (3 found) |
+| 14 | DTO Field column in §6.1 filled (not empty) | PASS | DTO fields in all rows |
+| 15 | TNCN formula: GrossProceeds × 0.1% (only relevant for TAX domain) | N/A | SYS-101 domain — TAX-001 handles TNCN |
+| 16 | Portfolio metrics from fn-formula.md §1: XIRR, CAGR, Sharpe, Alpha, Beta | N/A | Not applicable to SYS-101 |
+
+**Checklist Result: 14 PASS / 2 N/A / 0 FAIL**

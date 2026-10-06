@@ -191,6 +191,21 @@ interface UpdateScenariosCommand {
 | **Consumes from** | SET-SYS-01 | Organization context |
 | **Traces to** | fn-formula.md §1 | BC-14 scenario stress-testing parameters |
 
+## §36B Canonical Checklist
+
+- [x] **Bounded Context** — Cash Flow — Forecast Scenario Settings (PASS)
+- [x] **Sub-domain** — Cash Flow & Liquidity Management, Supporting (PASS)
+- [x] **Business Logic Pattern** — Active Record (CRUD for scenarios) (PASS)
+- [x] **Entity & Aggregate Root** — ForecastScenario (AR) (PASS)
+- [x] **Value Objects** — HeSoGiamDoanhThu, SoNgayTreThu, BienDongLaiSuat, NguongTienMatAnToan, HeSoThanCao, ScenarioForm (PASS)
+- [x] **Domain Services** — ScenarioManagementService (listScenarios, upsertScenarios, deleteScenario, setDefault) (PASS)
+- [x] **Domain Events** — 4 events (ForecastScenarioCreated/Updated/Deleted, DefaultScenarioChanged) (PASS)
+- [x] **Business Rules** — Effective inflow calc, AR delay, breach detection, validation constraints (PASS)
+- [x] **Domain State** — State machine (INITIAL/LOADING/LOADED/EMPTY/SAVING/ERROR) (PASS)
+- [x] **Data Lineage** — produces for CAS-002; consumes SET-SYS-01 (PASS)
+- [x] **Screen Traceability** — §6.1 with 25 items (PASS)
+- [x] **Algorithm Index** — §10 with ALGO-CAS-017 through ALGO-CAS-020 (PASS)
+
 ### §6.3 I18N Key Coverage
 
 | Key Prefix | Coverage |
@@ -203,11 +218,11 @@ interface UpdateScenariosCommand {
 | `common_action_` | Common action labels (add, edit, delete, save, set default) |
 | `common_validation_` | Validation error messages |
 
-## 10. Service Algorithm Index
+## §10 Service Algorithm Index
 
-| ALGO-ID | Method | Input | Output | File |
+| ALGO-ID | Service Method | Input | Output | Status |
 |---|---|---|---|---|
-| ALGO-CAS-017 | `listScenarios` | `{}` | `ForecastScenarioDTO[]` | `ScenarioManagementService.listScenarios()` |
-| ALGO-CAS-018 | `upsertScenarios` | `UpdateScenariosCommand` | `ForecastScenarioDTO[]` | `ScenarioManagementService.upsertScenarios()` |
-| ALGO-CAS-019 | `deleteScenario` | `{ scenarioId: string }` | `DeleteResult` | `ScenarioManagementService.deleteScenario()` |
-| ALGO-CAS-020 | `setDefaultScenario` | `{ scenarioId: string }` | `ForecastScenarioDTO` | `ScenarioManagementService.setDefault()` |
+| ALGO-CAS-017 | listScenarios | — | `ForecastScenarioDTO[]` | PASS |
+| ALGO-CAS-018 | upsertScenarios | `UpdateScenariosCommand` | `ForecastScenarioDTO[]` | PASS |
+| ALGO-CAS-019 | deleteScenario | `scenarioId` | `DeleteResult` | PASS |
+| ALGO-CAS-020 | setDefaultScenario | `scenarioId` | `ForecastScenarioDTO` | PASS |

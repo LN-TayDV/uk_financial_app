@@ -186,18 +186,18 @@ WithdrawalRequested event fires
 
 **Total: 16 items. Target: >= 10. Status: PASS.**
 
-### §6.2 Domain Traceability Summary
+## §36B Canonical Checklist
 
-| Domain Layer | ACC-002c Mapping |
-|---|---|
-| **Bounded Context** | Account Management |
-| **Entity** | Transaction (result, from ACC-002a) |
-| **Value Object** | WithdrawRequestVO, WithdrawResponseVO, FeeBreakdown, BankAccountVO |
-| **Aggregate Root** | Account (ACC-002a, read-only for balance/limit check) |
-| **Service** | WithdrawService.withdraw() · validateWithdrawal() · computeFee() |
-| **Domain Event** | WithdrawalRequested, WithdrawalCompleted, WithdrawalFailed |
-| **Invariant** | INV-WIT-001..007, INV-FEE-001..002 |
-| **Parent** | ACC-002a (account context pre-filled) |
+| Domain Layer | ACC-002c Mapping | Status |
+|---|---|---|
+| **Bounded Context** | Account Management | :white_check_mark: PASS |
+| **Entity** | Transaction (result, from ACC-002a) | :white_check_mark: PASS |
+| **Value Object** | WithdrawRequestVO, WithdrawResponseVO, FeeBreakdown, BankAccountVO | :white_check_mark: PASS |
+| **Aggregate Root** | Account (ACC-002a, read-only for balance/limit check) | :white_check_mark: PASS |
+| **Service** | WithdrawService.withdraw() · validateWithdrawal() · computeFee() | :white_check_mark: PASS |
+| **Domain Event** | WithdrawalRequested, WithdrawalCompleted, WithdrawalFailed | :white_check_mark: PASS |
+| **Invariant** | INV-WIT-001..007, INV-FEE-001..002 | :white_check_mark: PASS |
+| **External Dependency** | ACC-002a (parent), ACC-001 (cash outflow event consumer) | :white_check_mark: PASS |
 
 ### §6.3 I18N Key Coverage
 
@@ -209,10 +209,10 @@ WithdrawalRequested event fires
 
 ---
 
-## 10. Service Algorithm Index
+## §10 Service Algorithm Index
 
-| ALGO-ID | Method | Input | Output | File |
+| ALGO-ID | Method | Input | Output | Status |
 |---|---|---|---|---|
-| ALGO-003 | calculateWithdrawalFee | amount | fee | ACC-002a/service/ALGO-003_calculate-withdrawal-fee.md |
-| ALGO-006 | validateWithdrawal | WithdrawRequestVO | ValidationResult | ACC-002a/service/ALGO-006_validate-withdrawal.md |
-| ALGO-007 | executeWithdrawal | WithdrawRequestVO | WithdrawResponseVO | ACC-002a/service/ALGO-007_execute-withdrawal.md |
+| ALGO-003 | calculateWithdrawalFee | amount | fee | :white_check_mark: PASS |
+| ALGO-006 | validateWithdrawal | WithdrawRequestVO | ValidationResult | :white_check_mark: PASS |
+| ALGO-007 | executeWithdrawal | WithdrawRequestVO | WithdrawResponseVO | :white_check_mark: PASS |

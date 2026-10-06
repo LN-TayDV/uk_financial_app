@@ -252,18 +252,18 @@ ACC-002c: WithdrawRequest (accountId pre-filled) → Transaction (PENDING) → b
 
 **Total: 19 items. Target: >= 15. Status: PASS.**
 
-### §6.2 Domain Traceability Summary
+## §36B Canonical Checklist
 
-| Domain Layer | ACC-002a Mapping |
-|---|---|
-| **Bounded Context** | Account Management |
-| **Entity** | Account (Aggregate Root), Transaction (Entity) |
-| **Value Object** | AccountSummary, DepositRequest, WithdrawRequest, TransactionFilters |
-| **Aggregate Root** | Account — balance invariant, daily limit |
-| **Service** | AccountService.getAccountSummary() · getTransactions() |
-| **Domain Event** | DepositRequested/Completed/Failed, WithdrawalRequested/Completed/Failed |
-| **Invariant** | INV-BAL-001..003 · INV-WIT-001..004 · INV-DEP-001..003 |
-| **External Dependency** | HOM-001 (drill-down source), ACC-002b/ACC-002c (modal children) |
+| Domain Layer | ACC-002a Mapping | Status |
+|---|---|---|
+| **Bounded Context** | Account Management | :white_check_mark: PASS |
+| **Entity** | Account (Aggregate Root), Transaction (Entity) | :white_check_mark: PASS |
+| **Value Object** | AccountSummary, DepositRequest, WithdrawRequest, TransactionFilters | :white_check_mark: PASS |
+| **Aggregate Root** | Account — balance invariant, daily limit | :white_check_mark: PASS |
+| **Service** | AccountService.getAccountSummary() · getTransactions() | :white_check_mark: PASS |
+| **Domain Event** | DepositRequested/Completed/Failed, WithdrawalRequested/Completed/Failed | :white_check_mark: PASS |
+| **Invariant** | INV-BAL-001..003 · INV-WIT-001..004 · INV-DEP-001..003 | :white_check_mark: PASS |
+| **External Dependency** | HOM-001 (drill-down source), ACC-002b/ACC-002c (modal children) | :white_check_mark: PASS |
 
 ### §6.3 I18N Key Coverage
 
@@ -275,20 +275,20 @@ ACC-002c: WithdrawRequest (accountId pre-filled) → Transaction (PENDING) → b
 
 ---
 
-## 10. Service Algorithm Index
+## §10 Service Algorithm Index
 
-| ALGO-ID | Method | Input | Output | File |
+| ALGO-ID | Method | Input | Output | Status |
 |---|---|---|---|---|
-| ALGO-001 | calculateTotalBalance | accountId | totalBalance | [`service/ALGO-001_calculate-total-balance.md`](service/ALGO-001_calculate-total-balance.md) |
-| ALGO-002 | calculateAvailableBalance | accountId | availableBalance | [`service/ALGO-002_calculate-available-balance.md`](service/ALGO-002_calculate-available-balance.md) |
-| ALGO-003 | calculateWithdrawalFee | amount | fee | [`service/ALGO-003_calculate-withdrawal-fee.md`](service/ALGO-003_calculate-withdrawal-fee.md) |
-| ALGO-004 | validateDeposit | DepositRequest | ValidationResult | [`service/ALGO-004_validate-deposit.md`](service/ALGO-004_validate-deposit.md) |
-| ALGO-005 | executeDeposit | DepositRequest | Transaction | [`service/ALGO-005_execute-deposit.md`](service/ALGO-005_execute-deposit.md) |
-| ALGO-006 | validateWithdrawal | WithdrawRequest | ValidationResult | [`service/ALGO-006_validate-withdrawal.md`](service/ALGO-006_validate-withdrawal.md) |
-| ALGO-007 | executeWithdrawal | WithdrawRequest | Transaction | [`service/ALGO-007_execute-withdrawal.md`](service/ALGO-007_execute-withdrawal.md) |
-| ALGO-008 | completeWithdrawal | transactionId | Transaction | [`service/ALGO-008_complete-withdrawal.md`](service/ALGO-008_complete-withdrawal.md) |
-| ALGO-009 | failWithdrawal | transactionId | Transaction | [`service/ALGO-009_fail-withdrawal.md`](service/ALGO-009_fail-withdrawal.md) |
-| ALGO-010 | dailyLimitReset | accountId | void | [`service/ALGO-010_daily-limit-reset.md`](service/ALGO-010_daily-limit-reset.md) |
-| ALGO-011 | getAccountSummary | accountId | AccountSummary | [`service/ALGO-011_get-account-summary.md`](service/ALGO-011_get-account-summary.md) |
-| ALGO-012 | getTransactions | accountId, TransactionFilters | Transaction[] | [`service/ALGO-012_get-transactions.md`](service/ALGO-012_get-transactions.md) |
-| ALGO-013 | reconcileCashPosition | — | ReconciliationResultVM | [`service/ALGO-013_reconcile-cash-position.md`](service/ALGO-013_reconcile-cash-position.md) |
+| ALGO-001 | calculateTotalBalance | accountId | totalBalance | :white_check_mark: PASS |
+| ALGO-002 | calculateAvailableBalance | accountId | availableBalance | :white_check_mark: PASS |
+| ALGO-003 | calculateWithdrawalFee | amount | fee | :white_check_mark: PASS |
+| ALGO-004 | validateDeposit | DepositRequest | ValidationResult | :white_check_mark: PASS |
+| ALGO-005 | executeDeposit | DepositRequest | Transaction | :white_check_mark: PASS |
+| ALGO-006 | validateWithdrawal | WithdrawRequest | ValidationResult | :white_check_mark: PASS |
+| ALGO-007 | executeWithdrawal | WithdrawRequest | Transaction | :white_check_mark: PASS |
+| ALGO-008 | completeWithdrawal | transactionId | Transaction | :white_check_mark: PASS |
+| ALGO-009 | failWithdrawal | transactionId | Transaction | :white_check_mark: PASS |
+| ALGO-010 | dailyLimitReset | accountId | void | :white_check_mark: PASS |
+| ALGO-011 | getAccountSummary | accountId | AccountSummary | :white_check_mark: PASS |
+| ALGO-012 | getTransactions | accountId, TransactionFilters | Transaction[] | :white_check_mark: PASS |
+| ALGO-013 | reconcileCashPosition | — | ReconciliationResultVM | :white_check_mark: PASS |

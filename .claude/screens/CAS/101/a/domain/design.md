@@ -215,6 +215,21 @@ interface ConnectionTestResult {
 | **Consumes from** | SET-SYS-03 | Bank name list for dropdown |
 | **Traces to** | fn-formula.md §1 | BC-14 bank account as cash position source |
 
+## §36B Canonical Checklist
+
+- [x] **Bounded Context** — Cash Flow — Bank Account Source Config (PASS)
+- [x] **Sub-domain** — Cash Flow & Liquidity Management, Supporting (PASS)
+- [x] **Business Logic Pattern** — Active Record (CRUD for bank accounts) (PASS)
+- [x] **Entity & Aggregate Root** — BankAccount (AR) (PASS)
+- [x] **Value Objects** — BankConnectionStatus, TaiKhoanKeToan, AccountingMapping, BankAccountForm, ConnectionTestResult (PASS)
+- [x] **Domain Services** — BankAccountService (linkAccount, updateAccount, deleteAccount, testConnection) (PASS)
+- [x] **Domain Events** — 4 events (BankAccountLinked/Updated/Unlinked, BankConnectionTested) (PASS)
+- [x] **Business Rules** — Account number uniqueness, format validation, GL mapping, sync staleness (PASS)
+- [x] **Domain State** — State machine (INITIAL/LOADING/LOADED/EMPTY/TESTING/ERROR) (PASS)
+- [x] **Data Lineage** — produces for CAS-001, DATA-01, DATA-03; consumes SET-SYS-03 (PASS)
+- [x] **Screen Traceability** — §6.1 with 25 items (PASS)
+- [x] **Algorithm Index** — §10 with ALGO-CAS-013 through ALGO-CAS-016 (PASS)
+
 ### §6.3 I18N Key Coverage
 
 | Key Prefix | Coverage |
@@ -229,11 +244,11 @@ interface ConnectionTestResult {
 | `common_status_` | Connection status labels |
 | `common_validation_` | Validation error messages |
 
-## 10. Service Algorithm Index
+## §10 Service Algorithm Index
 
-| ALGO-ID | Method | Input | Output | File |
+| ALGO-ID | Service Method | Input | Output | Status |
 |---|---|---|---|---|
-| ALGO-CAS-013 | `linkBankAccount` | `LinkBankAccountCommand` | `BankAccountDTO` | `BankAccountService.linkAccount()` |
-| ALGO-CAS-014 | `updateBankAccount` | `UpdateBankAccountCommand` | `BankAccountDTO` | `BankAccountService.updateAccount()` |
-| ALGO-CAS-015 | `deleteBankAccount` | `{ id: string }` | `DeleteResult` | `BankAccountService.deleteAccount()` |
-| ALGO-CAS-016 | `testConnection` | `TestConnectionCommand` | `ConnectionTestResult` | `BankAccountService.testConnection()` |
+| ALGO-CAS-013 | linkBankAccount | `LinkBankAccountCommand` | `BankAccountDTO` | PASS |
+| ALGO-CAS-014 | updateAccount | `UpdateBankAccountCommand` | `BankAccountDTO` | PASS |
+| ALGO-CAS-015 | deleteAccount | `id` | `DeleteResult` | PASS |
+| ALGO-CAS-016 | testConnection | `TestConnectionCommand` | `ConnectionTestResult` | PASS |

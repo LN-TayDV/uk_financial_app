@@ -264,19 +264,19 @@ ACC-005:
 
 **Total: 44 items. Target: >= 30. Status: PASS.**
 
-### §6.2 Domain Traceability Summary
+## §36B Canonical Checklist
 
-| Domain Layer | ACC-005 Mapping |
-|---|---|
-| **Bounded Context** | Cash Flow & Liquidity Management |
-| **Sub-domain** | Master Data (DescriptionCodeBook) |
-| **Entity** | DescriptionCode (aggregate member) |
-| **Aggregate Root** | DescriptionCodeBook — INV-AGGR-01 invariant |
-| **Value Object** | DescriptionCodeId, FlowCategory, DescriptionCodeStatus, isSelectable, isCategoryLocked |
-| **Service** | DescriptionCodeService.list/create/update/deactivate/reactivate |
-| **Domain Event** | DescriptionCodeCreated/Updated/Deactivated/Reactivated |
-| **Invariant** | INV-DESC-001..009 (006 deprecated), INV-AGGR-01 |
-| **External Dependency** | CashFlowStatement (usageCount read-model) · CashFlowEntryPicker · DescriptionCodeCache |
+| Domain Layer | ACC-005 Mapping | Status |
+|---|---|---|
+| **Bounded Context** | Cash Flow & Liquidity Management | :white_check_mark: PASS |
+| **Sub-domain** | Master Data (DescriptionCodeBook) | :white_check_mark: PASS |
+| **Entity** | DescriptionCode (aggregate member) | :white_check_mark: PASS |
+| **Aggregate Root** | DescriptionCodeBook — INV-AGGR-01 invariant | :white_check_mark: PASS |
+| **Value Object** | DescriptionCodeId, FlowCategory, DescriptionCodeStatus, isSelectable, isCategoryLocked | :white_check_mark: PASS |
+| **Service** | DescriptionCodeService.list/create/update/deactivate/reactivate | :white_check_mark: PASS |
+| **Domain Event** | DescriptionCodeCreated/Updated/Deactivated/Reactivated | :white_check_mark: PASS |
+| **Invariant** | INV-DESC-001..009 (006 deprecated), INV-AGGR-01 | :white_check_mark: PASS |
+| **External Dependency** | CashFlowStatement (usageCount read-model) · CashFlowEntryPicker · DescriptionCodeCache | :white_check_mark: PASS |
 
 ### §6.3 I18N Key Coverage
 
@@ -289,13 +289,13 @@ ACC-005:
 
 ---
 
-## 10. Service Algorithm Index
+## §10 Service Algorithm Index
 
-| ALGO-ID | Method | Input | Output | File |
+| ALGO-ID | Method | Input | Output | Status |
 |---|---|---|---|---|
-| ALGO-101 | list | DescriptionCodeListQuery | DescriptionCodeListVM | [`service/ALGO-101_list-description-codes.md`](service/ALGO-101_list-description-codes.md) |
-| ALGO-102 | create | CreateDescriptionCodeInput | DescriptionCode | [`service/ALGO-102_create-description-code.md`](service/ALGO-102_create-description-code.md) |
-| ALGO-103 | update | DescriptionCodeId, UpdateDescriptionCodePatch | DescriptionCode | [`service/ALGO-103_update-description-code.md`](service/ALGO-103_update-description-code.md) |
-| ALGO-104 | deactivate | DescriptionCodeId | DescriptionCode | [`service/ALGO-104_delete-description-code.md`](service/ALGO-104_delete-description-code.md) |
-| ALGO-105 | getUsageCount | DescriptionCodeId | number | [`service/ALGO-105_get-usage-count.md`](service/ALGO-105_get-usage-count.md) |
-| ALGO-106 | reactivate | DescriptionCodeId | DescriptionCode | [`service/ALGO-106_reactivate-description-code.md`](service/ALGO-106_reactivate-description-code.md) |
+| ALGO-101 | list | DescriptionCodeListQuery | DescriptionCodeListVM | :white_check_mark: PASS |
+| ALGO-102 | create | CreateDescriptionCodeInput | DescriptionCode | :white_check_mark: PASS |
+| ALGO-103 | update | DescriptionCodeId, UpdateDescriptionCodePatch | DescriptionCode | :white_check_mark: PASS |
+| ALGO-104 | deactivate | DescriptionCodeId | DescriptionCode | :white_check_mark: PASS |
+| ALGO-105 | getUsageCount | DescriptionCodeId | number | :white_check_mark: PASS |
+| ALGO-106 | reactivate | DescriptionCodeId | DescriptionCode | :white_check_mark: PASS |

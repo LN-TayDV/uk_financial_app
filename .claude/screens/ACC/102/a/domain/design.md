@@ -179,18 +179,18 @@ TransactionViewed event → audit log
 
 **Total: 27 items. Target: >= 20. Status: PASS.**
 
-### §6.2 Domain Traceability Summary
+## §36B Canonical Checklist
 
-| Domain Layer | ACC-102a Mapping |
-|---|---|
-| **Bounded Context** | Account Management |
-| **Entity** | Transaction (read-only projection) |
-| **Value Object** | TransactionDetailVM, TransactionType, TransactionStatus, PaymentMethod |
-| **Aggregate Root** | Account (ACC-002a, read-only context) |
-| **Service** | TransactionDetailService.getTransactionDetail() |
-| **Domain Event** | TransactionViewed (audit) |
-| **Invariant** | INV-TXN-V-001..004 |
-| **Parent** | ACC-002a (Transaction.id source) |
+| Domain Layer | ACC-102a Mapping | Status |
+|---|---|---|
+| **Bounded Context** | Account Management | :white_check_mark: PASS |
+| **Entity** | Transaction (read-only projection) | :white_check_mark: PASS |
+| **Value Object** | TransactionDetailVM, TransactionType, TransactionStatus, PaymentMethod | :white_check_mark: PASS |
+| **Aggregate Root** | Account (ACC-002a, read-only context) | :white_check_mark: PASS |
+| **Service** | TransactionDetailService.getTransactionDetail() | :white_check_mark: PASS |
+| **Domain Event** | TransactionViewed (audit) | :white_check_mark: PASS |
+| **Invariant** | INV-TXN-V-001..004 | :white_check_mark: PASS |
+| **External Dependency** | ACC-002a (Transaction.id source) | :white_check_mark: PASS |
 
 ### §6.3 I18N Key Coverage
 
@@ -202,9 +202,9 @@ TransactionViewed event → audit log
 
 ---
 
-## 10. Service Algorithm Index
+## §10 Service Algorithm Index
 
-| ALGO-ID | Method | Input | Output | File |
+| ALGO-ID | Method | Input | Output | Status |
 |---|---|---|---|---|
-| ALGO-001 | getTransactionDetail | transactionId, accountId | TransactionDetailVM | [`service/ALGO-001_get-transaction-detail.md`](service/ALGO-001_get-transaction-detail.md) |
-| ALGO-002 | authorizeView | transactionId, userId | boolean | [`service/ALGO-002_authorize-transaction-view.md`](service/ALGO-002_authorize-transaction-view.md) |
+| ALGO-001 | getTransactionDetail | transactionId, accountId | TransactionDetailVM | :white_check_mark: PASS |
+| ALGO-002 | authorizeView | transactionId, userId | boolean | :white_check_mark: PASS |

@@ -148,18 +148,20 @@ LOCKED_V2: CashFlow[] (locked, read-only) → no edit category
 
 **Total: 34 items. Target: >= 30. Status: PASS.**
 
-### §6.2 Domain Traceability Summary
+## §36B Canonical Checklist
 
-| Domain Layer | ACC-001 Mapping |
-|---|---|
-| **Bounded Context** | Cash Flow & Liquidity Management |
-| **Entity** | CashFlowStatement (table rows), CashPositionSnapshot (KPI) |
-| **Value Object** | FlowCategory (Operating/Investing/Financing), MovementStatus (Completed/Pending/Breach/Failed), MovementType (INFLOW/OUTFLOW) |
-| **Aggregate Root** | CashPosition — breachDate invariant |
-| **Service** | CashFlowAnalysisService.getCashFlowMovements() |
-| **Domain Event** | CashPositionUpdated, BreachDetected, FlowCategoryChanged |
-| **Invariant** | netFlow < safetyThreshold -> breach = true |
-| **External Dependency** | HOM-001 (drill-down source), LOCKED_V2 scenario |
+| Domain Layer | ACC-001 Mapping | Status |
+|---|---|---|
+| **Bounded Context** | Cash Flow & Liquidity Management | :white_check_mark: PASS |
+| **Entity** | CashFlowStatement (table rows), CashPositionSnapshot (KPI) | :white_check_mark: PASS |
+| **Value Object** | FlowCategory, MovementStatus, MovementType | :white_check_mark: PASS |
+| **Aggregate Root** | CashPosition — breachDate invariant | :white_check_mark: PASS |
+| **Service** | CashFlowAnalysisService.getCashFlowMovements() | :white_check_mark: PASS |
+| **Domain Event** | CashPositionUpdated, BreachDetected, FlowCategoryChanged | :white_check_mark: PASS |
+| **Invariant** | netFlow < safetyThreshold -> breach = true | :white_check_mark: PASS |
+| **External Dependency** | HOM-001 (drill-down source), LOCKED_V2 scenario | :white_check_mark: PASS |
+| **Value Object** | CashTrendVO, MovementType, FlowCategory | :white_check_mark: PASS |
+| **Domain Event** | CashMovementCreated, FlowCategoryChanged | :white_check_mark: PASS |
 
 ### §6.3 I18N Key Coverage
 
@@ -174,17 +176,24 @@ LOCKED_V2: CashFlow[] (locked, read-only) → no edit category
 
 ---
 
-## 9. Service Algorithm Index
+## §10 Service Algorithm Index
 
-| ALGO-ID | Service Method | Input | Output | File |
+| ALGO-ID | Service Method | Input | Output | Status |
 |---|---|---|---|---|
-| ALGO-001 | getCashFlowMovements | CashFlowRequest | CashFlowResponse | domain/service/ALGO-001_get-cash-flow-movements.md |
-| ALGO-002 | getCategoryBreakdown | CashFlowRequest | CategoryBreakdownVM | domain/service/ALGO-002_get-category-breakdown.md |
-| ALGO-003 | getTrendAnalysis | CashFlowRequest | CashTrendVM | domain/service/ALGO-003_get-trend-analysis.md |
-| ALGO-004 | exportCashFlow | CashFlowRequest + format | ExportPayload | domain/service/ALGO-004_export-cash-flow.md |
-| ALGO-005 | drillDownToBreach | accountId, breachDate, period | DrillDownResult | domain/service/ALGO-005_drill-down-to-breach.md |
+| ALGO-001 | getCashFlowMovements | CashFlowRequest | CashFlowResponse | :white_check_mark: PASS |
+| ALGO-002 | getCategoryBreakdown | CashFlowRequest | CategoryBreakdownVM | :white_check_mark: PASS |
+| ALGO-003 | getTrendAnalysis | CashFlowRequest | CashTrendVM | :white_check_mark: PASS |
+| ALGO-004 | exportCashFlow | CashFlowRequest + format | ExportPayload | :white_check_mark: PASS |
+| ALGO-005 | drillDownToBreach | accountId, breachDate, period | DrillDownResult | :white_check_mark: PASS |
+| ALGO-006 | validateCategoryFilter | category: FlowCategory | boolean | :white_check_mark: PASS |
+| ALGO-007 | validateStatusFilter | status: MovementStatus | boolean | :white_check_mark: PASS |
+| ALGO-008 | validateTypeFilter | type: MovementType | boolean | :white_check_mark: PASS |
+| ALGO-009 | computeNetFlow | CashFlowResponse | netFlow: number | :white_check_mark: PASS |
+| ALGO-010 | computeCumulativeFlow | CashFlowStatement[] | CashFlowStatement[] with cumulative | :white_check_mark: PASS |
+| ALGO-011 | detectBreachDate | cumulative[], safetyThreshold | breachDate: Date | :white_check_mark: PASS |
+| ALGO-012 | sortMovements | CashFlowRequest.sortBy | CashFlowStatement[] | :white_check_mark: PASS |
 
-## 10. Revised Screen Item List (post-ALGO)
+## 11. Revised Screen Item List (post-ALGO)
 
 | Screen Item | Type | DTO | ALGO |
 |---|---|---|---|

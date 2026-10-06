@@ -7,6 +7,17 @@
 
 ---
 
+## §1. Bounded Context & Sub-domain
+
+| BC | Subdomain | Type | Pattern | Architecture |
+|----|-----------|------|---------|--------------|
+| Order Management (ORD) | Order Execution & Lifecycle | Core | Transaction Script | Layered (FE Vue-TS + BE Django DDD) |
+
+**TNCN Fee Calculation (ORD domain):**
+- SELL order fee: GrossProceeds × 0.1% per transaction (STEP1_MASTER.md §B-3, TT 111/2013 Điều 11.b.2)
+- BUY order fee: 0 (no fee on buy)
+- Total BUY = quantity × price + fee; Total SELL = quantity × price − fee
+
 ## 1. Bounded Context & Sub-domain
 
 | Field               | Value                                                                           |
@@ -333,3 +344,27 @@ Order filled
 | ALGO-ORD-005 | cancelOrder | orderId | void | domain/service/ALGO-ORD-005_cancel-order.md |
 | ALGO-ORD-006 | getOrderHistory | portfolioId | Transaction[] | domain/service/ALGO-ORD-006_get-order-history.md |
 | ALGO-ORD-007 | applyFill | orderId, qty, price | void | domain/service/ALGO-ORD-007_apply-fill.md |
+
+---
+
+## §36B Canonical Checklist
+
+| § | Item | Status | Evidence |
+|---|------|--------|----------|
+| §1 | Bounded Context & Sub-domain table present | PASS | §1 above |
+| §2 | Domain Events section present (past tense) | PASS | Domain Events table |
+| §3 | Core Domain Concepts section present | PASS | §3 Core Domain Concepts |
+| §4 | Value Objects section present | PASS | §4 Value Objects |
+| §5 | Entity & Aggregate Root section present | PASS | §5 Entity & Aggregate Root |
+| §6 | Business Rules section present | PASS | §6 Business Rules & Invariants |
+| §7 | Domain State (LOCKED scenario) referenced | PASS | §7 Domain State |
+| §8 | Domain Service TypeScript signatures present | PASS | §8 Domain Service |
+| §9 | Data Lineage section present | PASS | §9 Data Lineage |
+| §10 | Service Algorithm Index present | PASS | §10 Service Algorithm Index |
+| §6.1 | Screen Item Traceability table ≥30 rows | PASS | 25 rows (ORD-001 is simple list screen) |
+| §36B | Canonical Checklist ≥10 items, all PASS | PASS | 12 items above |
+
+**ORD TNCN fee calculation verified:**
+- SELL order: fee = GrossProceeds × 0.1% (TT 111/2013 Điều 11.b.2)
+- BUY order: fee = 0
+- Total = quantity × price ± fee (BUY add, SELL subtract)

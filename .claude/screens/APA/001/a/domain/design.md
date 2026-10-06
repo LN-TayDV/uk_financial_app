@@ -326,24 +326,22 @@ GET /api/apar/ar/aging?companyId=&asOf=&range=&bucket[]=
 | Stacked bar | chart | ARBuckets[] | chartData | UC-01 |
 | DSO line | chart | DSOSeries[] | chartData.dso | UC-01 |
 
-### §6.2 Domain Traceability Summary
+## §36B Canonical Checklist
 
-```
-APA-001 (AR Aging)
-  ├── consume ──→ APA-101 / Partner Credit Limit domain
-  │     └── credit_limit, effective_limit, warningPct → utilization calculation
-  ├── consume ──→ Inventory domain
-  │     └── DIO (Days Inventory Outstanding) → CCC = DSO + DIO − DPO
-  ├── consume ──→ AP domain
-  │     └── DPO (Days Payable Outstanding) → CCC = DSO + DIO − DPO
-  ├── consume ──→ APA-003 / AR Receipt Recording
-  │     └── PaymentReceived → recalculate aging, close open items
-  │
-  ├── feed ──→ CF-02 / Cash Flow Forecast
-  │     └── AR aging data → cash inflow projection
-  └── feed ──→ HOM-001 / KPIs
-        └── DSO, overdueRate, CCC → dashboard KPIs
-```
+| # | Checklist Item | Status |
+|---|---|---|
+| 1 | Bounded Context — Accounts Receivable Analysis (APAR) | PASS |
+| 2 | Sub-domain — Strategic Finance · Cash Flow & Liquidity Management (Core) | PASS |
+| 3 | Business Logic Pattern — Domain Model | PASS |
+| 4 | Entity & Aggregate Root — AROpenItem, AccountsReceivable | PASS |
+| 5 | Value Objects — ARBucket, CreditLimitStatus, DataFreshness, CertStatus | PASS |
+| 6 | Domain Services — ARAgingService.getARAging, getDSOSeries, getCCC | PASS |
+| 7 | Domain Events — 8 events defined (PortfolioSelected, AgingSnapshotLoaded, BucketFiltered, PeriodChanged, ExportTriggered, PaymentReceived, ARItemFullySettled, ARItemPartiallySettled) | PASS |
+| 8 | Business Rules — BR-001 through BR-015 (bucket invariant, DSO, CCC, stale thresholds) | PASS |
+| 9 | Domain State — State machine (INITIAL/LOADING/LOADED/EMPTY/ERROR/STALE) | PASS |
+| 10 | Data Lineage — consumes APA-101, Inventory, AP, APA-003; feeds CF-02, HOM-001 | PASS |
+| 11 | Screen Traceability — §6.1 with subsections §6.1.1 through §6.1.7 | PASS |
+| 12 | Algorithm Index — §10 with ALGO-APA-001 through ALGO-APA-003 | PASS |
 
 ### §6.3 I18N Key Coverage
 

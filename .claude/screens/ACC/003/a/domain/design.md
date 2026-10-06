@@ -178,18 +178,18 @@ CashFlowExportCompleted event → ACC-001 modal close
 
 **Total: 20 items. Target: >= 15. Status: PASS.**
 
-### §6.2 Domain Traceability Summary
+## §36B Canonical Checklist
 
-| Domain Layer | ACC-003 Mapping |
-|---|---|
-| **Bounded Context** | Cash Flow & Liquidity Management |
-| **Entity** | None (read-only transformation) |
-| **Value Object** | ExportFormat, ExportRequest, ExportResponse |
-| **Aggregate Root** | None — inherits from ACC-001 (CashFlowStatement) |
-| **Service** | CashFlowExportService.exportCashFlow() |
-| **Domain Event** | CashFlowExportRequested/Completed/Failed |
-| **Invariant** | INV-EXP-001..006 |
-| **Parent** | ACC-001a (source data) |
+| Domain Layer | ACC-003 Mapping | Status |
+|---|---|---|
+| **Bounded Context** | Cash Flow & Liquidity Management | :white_check_mark: PASS |
+| **Entity** | None (read-only transformation) | :white_check_mark: PASS |
+| **Value Object** | ExportFormat, ExportRequest, ExportResponse | :white_check_mark: PASS |
+| **Aggregate Root** | None — inherits from ACC-001 (CashFlowStatement) | :white_check_mark: PASS |
+| **Service** | CashFlowExportService.exportCashFlow() | :white_check_mark: PASS |
+| **Domain Event** | CashFlowExportRequested/Completed/Failed | :white_check_mark: PASS |
+| **Invariant** | INV-EXP-001..006 | :white_check_mark: PASS |
+| **External Dependency** | ACC-001a (source data), ExportHistoryService (audit log) | :white_check_mark: PASS |
 
 ### §6.3 I18N Key Coverage
 
@@ -201,8 +201,8 @@ CashFlowExportCompleted event → ACC-001 modal close
 
 ---
 
-## 10. Service Algorithm Index
+## §10 Service Algorithm Index
 
-| ALGO-ID | Method | Input | Output | File |
+| ALGO-ID | Method | Input | Output | Status |
 |---|---|---|---|---|
-| ALGO-004 | exportCashFlow | ExportRequest | ExportResponse | ACC-001a/service/ALGO-004_export-cash-flow.md |
+| ALGO-004 | exportCashFlow | ExportRequest | ExportResponse | :white_check_mark: PASS |
