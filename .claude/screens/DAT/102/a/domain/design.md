@@ -1,49 +1,47 @@
 # DAT-102 — Domain Design
 
-**Screen:** DAT-102 — Mapping chỉ tiêu & quy tắc validate
-**Bounded Context:** Data Governance (Supporting — Transformation Service)
-**Damodaran Refs:** BC-1 (Data Sources), BC-5 (Performance KPIs)
+## 1. Bounded Context & Sub-domain
+| Field | Value |
+|---|---|
+| Bounded Context | Data Governance (DAT) |
+| Sub-domain | BCTC Mapping & Validation Rules |
+| Sub-domain Type | Supporting |
+| Business Logic Pattern | Transaction Script |
+| Architecture | Layered (FE Vue-TS + BE Django DDD) |
+| Screen mapping | `SET-DAT-01` (settings hub) → DAT-102 |
 
----
+## 2. Domain Events
+| Event | Description |
+|---|---|
+| `MappingUpdated` | BCTC field mapping was saved |
+| `ValidationRuleUpdated` | Validation rule configuration was saved |
+| `ImportValidated` | An import file was validated against rules |
 
-## Ubiquitous Language
+## 3. Core Domain Concepts
+| Concept | Description | Consistent with parent |
+|---|---|---|
+| `BangMapBCTC` | Mapping table: internal code ↔ Excel file column ↔ ThongTu line code | — |
+| `MaNoiBo` | Internal metric code (e.g., `revenue`, `cogs`) | — |
+| `CotFile` | Column name in the import Excel file | — |
+| `MaDongTT` | ThongTu line code (e.g., `B01-31`) | — |
+| `PackFieldRules` | Validation rule set per field per analysis pack | — |
+| `ChoPhepTinhWCTuCA_CL` | Allow WC computation from CA − CL when source data is missing | — |
+| `MappingStatus` | Mapping row state: ACTIVE, DRAFT, DEPRECATED | — |
+| `ValidationRule` | Rule type: REQUIRED, TYPE_NUMBER, NON_NEGATIVE, SUM_MATCH, etc. | — |
 
-| Term | Definition |
-|------|-----------|
-| `BangMapBCTC` | Bảng map: mã nội bộ → cột file Excel |
-| `MaNoiBo` | Mã chỉ tiêu nội bộ (e.g. `revenue`, `cogs`) |
-| `CotFile` | Cột tương ứng trong file Excel |
-| `MaDongTT` | Mã dòng theo thông tư (e.g. `B01-31`) |
-| `PackFieldRules` | Quy tắc validate per field per pack |
-| `ChoPhepTinhWCTuCA_CL` | Cho phép tính WC từ CA − CL khi thiếu dữ liệu |
-| `MappingStatus` | ACTIVE / DRAFT / DEPRECATED |
-| `ValidationRule` | RULE_REQUIRED / RULE_TYPE_NUMBER / RULE_NON_NEGATIVE / RULE_SUM_MATCH |
+## 4. Value Objects
 
-### UC-DAT-201: Edit Mapping
-**Actor:** KTT
-**Flow:** Load current map → render table (MaNoiBo ↔ CotFile ↔ MaDongTT) → edit → save
-
-### UC-DAT-202: Validate Import File
-**Flow:** `POST /data/bctc/validate` với file → trả về `ValidationResult` (per-row errors)
-
-## Business Rules
-
-| Rule | Constraint | BC |
-|------|-----------|-----|
-| BR-DAT-201 | Sum-balance: tổng tài sản = tổng nguồn vốn (sai số < 0.5%) | BC-1 |
-| BR-DAT-202 | Required field: doanh thu, LNST, tổng tài sản phải có giá trị | BC-1 |
-| BR-DAT-203 | Type check: numeric fields phải parse được number | BC-1 |
-| BR-DAT-204 | WC fallback: nếu AR/AP chưa có → cho phép dùng CA−CL (opt-in) | BC-4 |
-
-## API Contract
-
+### MappingStatus
 ```typescript
 enum MappingStatus {
   Draft = 1,
   Active = 2,
   Deprecated = 3,
 }
+```
 
+### ValidationRule
+```typescript
 enum ValidationRule {
   Required = 1,
   TypeNumber = 2,
@@ -53,13 +51,19 @@ enum ValidationRule {
   EnumValue = 6,
   PositiveOnly = 7,
 }
+```
 
+### ThongTu
+```typescript
 enum ThongTu {
   TT_99_2025 = 1,
   TT_200_2014 = 2,
   TT_133_2016 = 3,
 }
+```
 
+### MappingRow
+```typescript
 interface MappingRowDTO {
   maNoiBo: string;
   cotFile: string;
@@ -83,8 +87,91 @@ interface ValidationErrorDTO {
 }
 ```
 
-| Method | Resource | DTO |
-|--------|----------|-----|
-| GET | `/data/bctc/mapping` | `MappingRowDTO[]` |
-| PUT | `/data/bctc/mapping` | `UpdateMappingRequest` |
-| POST | `/data/bctc/validate` | `ValidationRequest` → `ValidationResultDTO` |
+## 5. Entity & Aggregate Root
+
+### BCTCMapping (Aggregate Root)
+
+> System-wide BCTC field mapping configuration. Controls how imported BCTC columns map to internal metric codes and ThongTu line codes.
+
+```typescript
+class BCTCMapping {
+  mappingId: string;
+  rows: MappingRow[];
+  updatedAt: string;
+  updatedBy: string;
+
+  // Methods
+  getActiveRows(): MappingRow[];
+  validate(fileContent: string): ValidationResultDTO;
+}
+```
+
+## 6. Business Rules & Invariants
+
+| ID | Rule | Severity |
+|---|---|---|
+| BR-DAT102-001 | Sum-balance: Total assets = Total liabilities + equity (deviation < 0.5%) | CRITICAL |
+| BR-DAT102-002 | Required fields: Revenue, Net income, Total assets must have values | CRITICAL |
+| BR-DAT102-003 | Type check: numeric fields must parse as valid numbers | CRITICAL |
+| BR-DAT102-004 | WC fallback: if AR/AP data not available, allow CA − CL computation (opt-in) | WARNING |
+| BR-DAT102-005 | Mapping status ACTIVE required for production imports | CRITICAL |
+
+## 7. Domain State (LOCKED scenario)
+
+| State | Description |
+|---|---|
+| `INITIAL` | Page loaded |
+| `LOADING` | Fetching mapping rows |
+| `LOADED` | Mapping table displayed |
+| `DIRTY` | User edited a row |
+| `SAVING` | PUT mapping in-flight |
+| `VALIDATING` | POST `/data/bctc/validate` in-flight |
+| `ERROR` | Validation or save error |
+
+## 8. Domain Service
+```typescript
+// TypeScript signatures
+interface UpdateMappingRequest {
+  rows: MappingRowDTO[];
+}
+interface ValidationRequest {
+  fileContent: string;
+  dryRun: boolean;
+}
+interface IMappingService {
+  getMapping(): Promise<MappingRowDTO[]>;
+  updateMapping(req: UpdateMappingRequest): Promise<MappingRowDTO[]>;
+  validateImport(req: ValidationRequest): Promise<ValidationResultDTO>;
+}
+```
+
+## 9. Data Lineage
+
+```
+DAT-102: BCTCMapping
+  ├─ maNoiBo ↔ cotFile ↔ maDongTT → DAT-002 (BCTC import column resolution)
+  ├─ ThongTu → CheDoKeToan selection in DAT-002
+  ├─ PackFieldRules → DAT-002 validation engine
+  └─ ChoPhepTinhWCTuCA_CL → DAT-002 WC computation fallback
+
+Import flow:
+  User uploads BCTC file → DAT-102.BCTCMapping.resolve() → DAT-002.BCTCReport items
+```
+
+## §6.1 Screen Item Traceability
+> Deferred — DAT-102 SPEC.md not yet created.
+
+## §6.2 Domain Traceability Summary
+> DAT-102 is the transformation service layer for BCTC import. It bridges the gap between external file column names and internal metric codes.
+
+## §6.3 I18N Key Coverage
+> Deferred — DAT-102 SPEC.md not yet created.
+
+## 10. Service Algorithm Index
+| ALGO-ID | Method | Input | Output | File |
+|---|---|---|---|---|
+| ALGO-DAT102-001 | getMapping | — | MappingRowDTO[] | fn.ctx/dat/ |
+| ALGO-DAT102-002 | updateMapping | UpdateMappingRequest | MappingRowDTO[] | fn.ctx/dat/ |
+| ALGO-DAT102-003 | validateImport | ValidationRequest | ValidationResultDTO | fn.ctx/dat/ |
+| ALGO-DAT102-004 | resolveColumn | cotFile | MaNoiBo | fn.ctx/dat/ |
+| ALGO-DAT102-005 | sumBalanceCheck | BCTCItem[] | { ok: boolean; deviation: number } | fn.ctx/dat/ |

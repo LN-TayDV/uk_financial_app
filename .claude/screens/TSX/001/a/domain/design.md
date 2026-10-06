@@ -115,3 +115,87 @@ interface MetricRow {
   deltaYoY: (number | null)[];
 }
 ```
+
+---
+
+## §6.1 Screen Item Traceability
+
+> **Screen**: TSX-001/a — Multi-Period Workspace
+> **Screen Type**: S1 Analysis | **Density**: D1 | **Anchor**: workspaceMatrix
+> **Screen Role**: main | **Pattern**: PATTERN-004 (Dashboard + Chart + Table)
+
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction | BC |
+|---|---|---|---|---|---|---|---|---|
+| 1 | workspaceTitle | DISPLAY | Page title | — | — | Static | — | BC-3 |
+| 2 | grainSelector | COMMAND | Grain enum (M/Q/Y) | MatrixQuery.grain | UC-TSX-002 | LOADED | Click → re-fetch | BC-3 |
+| 3 | metricSelector | COMMAND | MetricIds[] — KPIs selected | MatrixQuery.metrics | UC-TSX-003 | LOADED | Add/remove | BC-5 |
+| 4 | fromPeriodSelector | COMMAND | FromPeriodId | MatrixQuery.fromPeriodId | UC-TSX-001 | LOADED | Change → re-fetch | BC-3 |
+| 5 | toPeriodSelector | COMMAND | ToPeriodId | MatrixQuery.toPeriodId | UC-TSX-001 | LOADED | Change → re-fetch | BC-3 |
+| 6 | certifiedOnlyToggle | COMMAND | OnlyCertified | MatrixQuery.certifiedOnly | UC-TSX-001 | LOADED | Toggle → re-fetch | BC-3 |
+| 7 | scenarioSelector | COMMAND | Scenario (Actual/Budget/Forecast) | MatrixQuery.scenario | UC-TSX-001 | LOADED | Change → re-fetch | — |
+| 8 | workspaceMatrix | TABLE | MetricRow[] — bieu do KPI x ky | MatrixResponse.rows | UC-TSX-001 | LOADED | — | BC-5 |
+| 9 | periodColHeader | DISPLAY | PeriodId — cot ky | MatrixResponse.periods | UC-TSX-001 | LOADED | — | BC-3 |
+| 10 | metricRowLabel | DISPLAY | MetricRow.metricName — dong metric | MetricRow.metricName | UC-TSX-001 | LOADED | — | BC-5 |
+| 11 | matrixCell | DISPLAY | MetricRow.values[] — gia tri | MetricRow.values | UC-TSX-001 | LOADED | Click → UID-001 | BC-5 |
+| 12 | deltaQoQCell | DISPLAY | MetricRow.deltaQoQ[] | MetricRow.deltaQoQ | UC-TSX-001 | LOADED | — | BC-5 |
+| 13 | deltaYoYCell | DISPLAY | MetricRow.deltaYoY[] | MetricRow.deltaYoY | UC-TSX-001 | LOADED | — | BC-5 |
+| 14 | positiveDelta | STATUS | Delta > 0 — xanh | MetricRow.values | UC-TSX-001 | LOADED | — | BC-5 |
+| 15 | negativeDelta | STATUS | Delta < 0 — do | MetricRow.values | UC-TSX-001 | LOADED | — | BC-5 |
+| 16 | nullCell | DISPLAY | null value — cham ngang | MetricRow.values = null | UC-TSX-001 | LOADED | — | BC-3 |
+| 17 | workspaceChart | CHART | Chart series — line/area chart | SeriesResponse | UC-TSX-001 | LOADED | — | BC-5 |
+| 18 | brushChart | COMMAND | Brush selection on chart | BrushRangeSelected | UC-TSX-004 | LOADED | Drag → filter table | BC-5 |
+| 19 | chartSeriesLine | CHART | Metric series lines | SeriesResponse.series | UC-TSX-001 | LOADED | Hover | BC-5 |
+| 20 | chartTooltip | FEEDBACK | Tooltip on hover | SeriesPoint | UC-TSX-001 | LOADED | Hover | BC-5 |
+| 21 | kpiTomTatStrip | DISPLAY | KpiTomTatVO — KPI tom tat ky cuoi | KpiTomTatVO | UC-TSX-001 | LOADED | — | BC-5 |
+| 22 | kpiCagr | DISPLAY | CAGR cho day ky | CAGR result | UC-TSX-001 | LOADED | — | BC-5 |
+| 23 | kpiTtm | DISPLAY | TTM (trailing 12 months) | TTM result | UC-TSX-001 | LOADED | — | BC-3 |
+| 24 | openKpiExplainBtn | COMMAND | Open KPI Explain — mo UID-001 | — | UC-TSX-005 | LOADED | Click → UID-001 | BC-5 |
+| 25 | sendToCfo01Btn | COMMAND | Send to CFO-01 — gui sang CFO-01 | — | UC-TSX-006 | LOADED | Click → navigate | BC-5 |
+| 26 | exportBtn | COMMAND | Export table to XLSX | — | UC-TSX-004 | LOADED | Click → export | — |
+| 27 | saveViewBtn | COMMAND | Save favorite view | — | UC-TSX-007 | LOADED | Click → save | — |
+| 28 | loadingState | FEEDBACK | Matrix + chart loading | — | UC-TSX-001 | LOADING | — | — |
+| 29 | errorState | FEEDBACK | Error message | — | UC-TSX-001 | ERROR | — + retry | — |
+
+**Total: 29 screen items. Target: >= 10. Status: PASS.**
+
+---
+
+## §6.2 Domain Traceability Summary
+
+| Domain Concept         | Source Entity        | DTO                    | Screen Item(s)    |
+|----------------------|--------------------|------------------------|-------------------|
+| Period spine          | DAT.Period          | MatrixQuery.from/to      | #4, #5           |
+| Grain (M/Q/Y)        | MatrixQuery         | MatrixQuery.grain        | #2               |
+| Metrics selected      | ANL domain          | MatrixQuery.metrics      | #3               |
+| Matrix table          | MatrixResponse      | MatrixResponse.rows      | #8-#16           |
+| Delta QoQ            | MatrixResponse      | MetricRow.deltaQoQ       | #12              |
+| Delta YoY            | MatrixResponse      | MetricRow.deltaYoY       | #13              |
+| Chart series         | SeriesResponse      | SeriesResponse           | #17-#20          |
+| KPI summary          | KpiTomTatVO        | KpiTomTatVO             | #21-#23          |
+
+---
+
+## §6.3 I18N Key Coverage
+
+| Key                           | Screen Item        | Status |
+|-------------------------------|------------------|--------|
+| `TSX.workspace.title`           | workspaceTitle     | OK     |
+| `TSX.workspace.grain`         | grainSelector     | OK     |
+| `TSX.workspace.metrics`       | metricSelector    | OK     |
+| `TSX.workspace.fromPeriod`    | fromPeriodSelector | OK     |
+| `TSX.workspace.toPeriod`       | toPeriodSelector  | OK     |
+| `TSX.workspace.certifiedOnly`  | certifiedOnlyToggle | OK     |
+| `TSX.workspace.scenario`      | scenarioSelector  | OK     |
+| `TSX.workspace.export`         | exportBtn        | OK     |
+| `TSX.workspace.kpiExplain`    | openKpiExplainBtn | OK     |
+| `TSX.workspace.cfo01`         | sendToCfo01Btn   | OK     |
+
+---
+
+## §10 Service Algorithm Index
+
+| ALGO-ID      | Service Method          | Input          | Output           | File |
+|-------------|----------------------|----------------|------------------|------|
+| ALGO-TSX001-001 | getMatrix           | MatrixQuery     | MatrixResponse    | domain/service/ALGO-TSX001-001_get-matrix.md |
+| ALGO-TSX001-002 | getSeries           | SeriesQuery     | SeriesResponse    | domain/service/ALGO-TSX001-002_get-series.md |
+| ALGO-TSX001-003 | evaluateFormulaRange | FormulaRangeRequest | FormulaRangeResponse | domain/service/ALGO-TSX001-003_evaluate-formula-range.md |

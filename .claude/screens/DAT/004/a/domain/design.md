@@ -1,84 +1,142 @@
 # DAT-004 — Domain Design
 
-**Screen:** Công nợ mở (AR/AP)
-**Bounded Context:** Data Governance (DAT) — Receivables/Payables sub-domain
-**Parent screen:** 04-nguon-du-lieu.md
-**Damodaran Refs:** BC-14 (AR aging buckets for cash forecasting)
+## 1. Bounded Context & Sub-domain
+| Field | Value |
+|---|---|
+| Bounded Context | Data Governance (DAT) |
+| Sub-domain | AR/AP Open Items Import |
+| Sub-domain Type | Supporting |
+| Business Logic Pattern | Transaction Script |
+| Architecture | Layered (FE Vue-TS + BE Django DDD) |
+| Screen mapping | `04-nguon-du-lieu.md` (parent) |
 
----
+## 2. Domain Events
+| Event | Description |
+|---|---|
+| `ARAPImported` | AR/AP open items were bulk imported from Excel/CSV |
+| `ARAPItemAdded` | A single open item was added manually |
+| `ARAPItemDeleted` | An open item was deleted |
+| `ARAPPublished` | AR/AP data was published as draft |
+| `ARAPCertified` | AR/AP data was certified by GOV-001 |
 
-## Ubiquitous Language
+## 3. Core Domain Concepts
+| Concept | Description | Consistent with parent |
+|---|---|---|
+| `LoaiCongNo` | Type: AR (phải thu khách hàng) or AP (phải trả nhà cung cấp) | — |
+| `MaKhachHang` | Customer/supplier identifier. Must exist in SET-SYS-04 | SET-SYS-04 |
+| `SoTienConNo` | Outstanding balance in VND | — |
+| `HanTra` | Due date on invoice/payment record | — |
+| `NoQuaHan` | Boolean: today > HanTra | — |
+| `SoNgayQuaHan` | = today - HanTra (positive if overdue) | — |
+| `EarTag` | Color badge: green (on time), yellow (<=30 days overdue), red (>30 days) | — |
+| `Bucket` | Aging bucket: CURRENT, 1-30, 31-60, 61-90, >90 days | — |
+| `NguonLoai` | Source type: Invoice, Manual, Import | — |
+| `openItemId` | UUID identifier for each AR/AP line on the grid | — |
 
-| Term | VN | Type | Definition |
-|------|-----|------|------------|
-| `LoaiCongNo` | Loại công nợ | ValueObject | `AR` (phải thu khách hàng) hoặc `AP` (phải trả nhà cung cấp) |
-| `MaKhachHang` | Mã khách hàng / NCC | ValueObject | Identifier đối tượng. Load từ SET-SYS-04 (Danh mục đối tượng) |
-| `SoTienConNo` | Số tiền còn nợ | ValueObject | Outstanding balance. Đơn vị: VND. Dùng cho CAS-001 AR/AP totals |
-| `HanTra` | Hạn trả | ValueObject | Due date trên hóa đơn / phiếu. Dùng cho aging bucket |
-| `NoQuaHan` | Nợ quá hạn | ValueObject | Boolean: True nếu (today > HanTra). Dùng cho APAR-001 breach count |
-| `SoNgayQuaHan` | Số ngày quá hạn | ValueObject | = today - HanTra. Dùng cho APAR-002 aging grid |
-| `EarTag` | Thẻ EAR | ValueObject | Badge màu: xanh (đúng hạn), vàng (≤30 ngày quá hạn), đỏ (>30 ngày) |
-| `Bucket` | Nhóm aging | ValueObject | `CURRENT` (≤0), `1-30`, `31-60`, `61-90`, `>90` ngày |
-| `NguonLoai` | Nguồn nhập | ValueObject | `Invoice` (hóa đơn), `Manual` (nhập tay), `Import` (file) |
-| `openItemId` | Mã công nợ mở | ValueObject | UUID. Identifier mỗi dòng AR/AP trên grid |
+## 4. Value Objects
 
----
+### OpenItem
+```typescript
+interface OpenItemDTO {
+  openItemId: string;
+  loaiCongNo: 'AR' | 'AP';
+  maKhachHang: string;
+  tenDoiTuong: string;
+  soTienConNo: number;
+  hanTra: string;          // ISO date
+  soNgayQuaHan: number;
+  bucket: 'CURRENT' | '1-30' | '31-60' | '61-90' | '>90';
+  earTag: 'ON_TIME' | 'WARNING' | 'OVERDUE';
+  nguonLoai: 'Invoice' | 'Manual' | 'Import';
+}
+```
 
-## Use Cases
+### BucketSummary
+```typescript
+interface BucketSummaryDTO {
+  loaiCongNo: 'AR' | 'AP';
+  bucket: string;
+  totalOutstanding: number;
+  itemCount: number;
+}
+```
 
-### UC-DAT-041: Nạp AR/AP mở
-- **Actor:** KTT, QTV
-- **Trigger:** Mở màn hoặc bấm "Làm mới"
-- **Preconditions:** Đã cấu hình nguồn (SET-SYS-04)
-- **Flow:**
-  1. Load open items từ `/data/arap/open-items`
-  2. Filter theo LoaiCongNo (AR / AP)
-  3. Tính SoNgayQuaHan = today - HanTra
-  4. Gán Bucket dựa trên SoNgayQuaHan
-  5. Gán EarTag: xanh (≤0), vàng (1-30), đỏ (>30)
-  6. Hiển thị grid: MaKhachHang, SoTienConNo, HanTra, SoNgayQuaHan, Bucket, EarTag
-  7. Tính tổng theo Bucket (DStrack: CAS-002 forecast inputs)
-- **Postconditions:** Grid hiển thị; totals feed vào CAS-001
+### AgingBucket (derived VO)
+```typescript
+type AgingBucket = 'CURRENT' | '1-30' | '31-60' | '61-90' | '>90';
+// CURRENT: SoNgayQuaHan <= 0
+// 1-30:    1-30 days overdue
+// 31-60:   31-60 days overdue
+// 61-90:   61-90 days overdue
+// >90:     more than 90 days overdue
+```
 
-### UC-DAT-042: Thêm công nợ mở thủ công
-- **Actor:** KTT
-- **Trigger:** Bấm "Thêm dòng"
-- **Preconditions:** User có quyền
-- **Flow:**
-  1. Validate: MaKhachHang ∈ SET-SYS-04; SoTienConNo ≥ 0; HanTra là ngày hợp lệ
-  2. NguonLoai = Manual
-  3. Lưu vào `/data/arap/open-items`
-  4. Trigger `ARAPUpdated`
-- **Postconditions:** Grid refresh với dòng mới; CAS-001/002 totals update
+### EarTag (derived VO)
+```typescript
+type EarTag = 'ON_TIME' | 'WARNING' | 'OVERDUE';
+// ON_TIME:  SoNgayQuaHan <= 0 (green)
+// WARNING:  1 <= SoNgayQuaHan <= 30 (yellow)
+// OVERDUE:  SoNgayQuaHan > 30 (red)
+```
 
-### UC-DAT-043: Import AR/AP (bulk)
-- **Actor:** KTT, QTV
-- **Trigger:** Upload JSON/Excel file
-- **Preconditions:** File đúng schema IMPORT-SCHEMAS §5 (AR/AP import)
-- **Flow:**
-  1. Parse file → validate V-ARAP-01 (schema), V-ARAP-02 (số dư), V-ARAP-03 (ngày)
-  2. Preview: grid với MaKhachHang, SoTienConNo, HanTra
-  3. Nếu lỗi → highlight per row; không cho Publish
-  4. Nếu OK → enable "Publish nháp"
-- **Postconditions:** Preview hiển thị; lỗi highlighted
+## 5. Entity & Aggregate Root
 
-### UC-DAT-044: Publish nháp
-- **Actor:** KTT
-- **Trigger:** Bấm "Publish nháp"
-- **Preconditions:** Import OK; chưa CERT
-- **Flow:**
-  1. Validate: tất cả MaKhachHang ∈ SET-SYS-04
-  2. Lưu vào `/data/arap/publish-draft`
-  3. Update DATA-01 AR cell và AP cell = Đủ
-  4. Trigger `ARAPPublished`
-- **Postconditions:** DATA-01 AR/AP cells update; CAS-001/002 feed
+### OpenItemRecord (Aggregate Root)
 
----
+> Represents a single open AR or AP line item. Belongs to an AR/AP aggregate owned by the ARAP aggregate.
 
-## Key Calculations / Business Rules
+```typescript
+class OpenItemRecord {
+  openItemId: string;
+  loaiCongNo: 'AR' | 'AP';
+  maKhachHang: string;
+  soTienConNo: number;
+  hanTra: string;          // ISO date
+  nguonLoai: 'Invoice' | 'Manual' | 'Import';
+  status: 'DRAFT' | 'CERTIFIED';
+  importedAt: string;
+  importedBy: string;
+
+  // Derived
+  getSoNgayQuaHan(today: string): number;
+  getBucket(): AgingBucket;
+  getEarTag(): EarTag;
+  isValid(): { ok: boolean; errors: ValidationErrorDTO[] };
+}
+```
+
+### ARAPAggregate (Aggregate Root — collection of OpenItemRecords)
+
+> Holds all open items of type AR or AP. Feeds aging analysis (APAR-001, APAR-002) and cash forecasting (CAS-001, CAS-002).
+
+```typescript
+class ARAPAggregate {
+  periodId: string;
+  loaiCongNo: 'AR' | 'AP';
+  items: OpenItemRecord[];
+  status: 'DRAFT' | 'CERTIFIED';
+
+  // Methods
+  getSummaryByBucket(): BucketSummaryDTO[];
+  getTotalOutstanding(): number;
+  getOverdueCount(): number;
+  getBreachCount(): number;   // items with earTag = OVERDUE
+}
+```
+
+## 6. Business Rules & Invariants
+
+| ID | Rule | Severity |
+|---|---|---|
+| BR-DAT004-001 | MaKhachHang must exist in SET-SYS-04 (V-ARAP-01) | CRITICAL |
+| BR-DAT004-002 | SoTienConNo >= 0 (V-ARAP-02) | CRITICAL |
+| BR-DAT004-003 | HanTra <= today + 365 days (V-ARAP-03) | CRITICAL |
+| BR-DAT004-004 | Total SoTienConNo per MaKhachHang >= 0 (V-ARAP-04) | WARNING |
+| BR-DAT004-005 | Aging bucket derived deterministically from SoNgayQuaHan | INVARIANT |
+| BR-DAT004-006 | EarTag derived deterministically from SoNgayQuaHan | INVARIANT |
+| BR-DAT004-007 | Total SoTienConNo by bucket feeds CAS-002 forecast inflow | — |
 
 ### Aging Bucket Assignment
-
 ```
 IF SoNgayQuaHan <= 0:      Bucket = "CURRENT"
 ELIF SoNgayQuaHan <= 30:   Bucket = "1-30"
@@ -88,74 +146,108 @@ ELSE:                       Bucket = ">90"
 ```
 
 ### EAR Tag Logic
-
 ```
-IF SoNgayQuaHan <= 0:  EarTag = "Đúng hạn" (xanh)
-ELIF SoNgayQuaHan <= 30: EarTag = "≤30 ngày" (vàng)
-ELSE:                    EarTag = ">30 ngày" (đỏ)
+IF SoNgayQuaHan <= 0:   EarTag = "ON_TIME" (green)
+ELIF SoNgayQuaHan <= 30: EarTag = "WARNING" (yellow)
+ELSE:                    EarTag = "OVERDUE" (red)
 ```
 
-### CAS-002 Forecast Inputs (DStrack)
+### CAS-002 Forecast Input (DStrack bucket transfer rates)
 
-| Bucket | % chuyển tiền tuần này | % chuyển tuần sau | % quá hạn |
-|--------|----------------------|-----------------|-----------|
+| Bucket | % this week | % next week | % overdue |
+|--------|------------|-------------|-----------|
 | CURRENT | 30% | 50% | 20% |
 | 1-30 | 0% | 20% | 80% |
 | 31-60 | 0% | 0% | 100% |
 | 61-90 | 0% | 0% | 100% |
 | >90 | 0% | 0% | 100% |
 
-### Validation Rules (V-ARAP-*)
+## 7. Domain State (LOCKED scenario)
 
-```
-V-ARAP-01: MaKhachHang phải tồn tại trong SET-SYS-04 (danh mục đối tượng)
-V-ARAP-02: SoTienConNo ≥ 0
-V-ARAP-03: HanTra ≤ today + 365 ngày (validate date range)
-V-ARAP-04: Tổng SoTienConNo theo MaKhachHang ≥ 0 (sanity check)
-```
+| State | Description |
+|---|---|
+| `INITIAL` | Page loaded, no data |
+| `LOADING` | Fetching open items |
+| `FILTERED` | Filtered by LoaiCongNo (AR or AP) |
+| `IMPORTING` | File being parsed |
+| `PREVIEW` | Import preview with errors highlighted |
+| `DIRTY` | Manual add/edit in progress |
+| `PUBLISHING` | POST `/data/arap/publish-draft` in-flight |
+| `ERROR` | Validation error |
+| `CERTIFIED` | Read-only — must reopen GOV |
 
----
-
-## Domain Events
-
-| Event | Trigger | Consumers |
-|-------|---------|-----------|
-| `ARAPImported` | POST `/data/arap/import` | DAT-001 (AR/AP cells), CAS-001, CAS-002 |
-| `ARAPItemAdded` | POST `/data/arap/open-items` | CAS-001, CAS-002 |
-| `ARAPPublished` | POST `/data/arap/publish-draft` | DAT-001, CAS-001 |
-| `ARAPCertified` | GOV-001 certify | All analytics screens |
-
----
-
-## API Contract
-
-| Method | Resource | DTO |
-|--------|----------|------|
-| GET | `/data/arap/open-items` | `ARAPQuery` → `OpenItemDTO[]` |
-| POST | `/data/arap/open-items` | `AddOpenItemCommand` → `OpenItemDTO` |
-| DELETE | `/data/arap/open-items/{id}` | `DeleteResult` |
-| POST | `/data/arap/import` | `ImportARAPCommand` → `ImportResult` |
-| POST | `/data/arap/publish-draft` | `PublishDraftCommand` → `PublishResult` |
-| GET | `/data/arap/summary-by-bucket` | `SummaryQuery` → `BucketSummaryDTO[]` |
-
+## 8. Domain Service
 ```typescript
-interface OpenItemDTO {
-  openItemId: string
-  loaiCongNo: 'AR' | 'AP'
-  maKhachHang: string
-  tenDoiTuong: string
-  soTienConNo: number
-  hanTra: string
-  soNgayQuaHan: number
-  bucket: 'CURRENT' | '1-30' | '31-60' | '61-90' | '>90'
-  earTag: 'ON_TIME' | 'WARNING' | 'OVERDUE'
-  nguonLoai: 'Invoice' | 'Manual' | 'Import'
+// TypeScript signatures
+interface ARAPQuery {
+  loaiCongNo?: 'AR' | 'AP';
+  periodId?: string;
 }
+interface OpenItemDTO { /* see §4 */ }
+interface BucketSummaryDTO { /* see §4 */ }
+interface AddOpenItemCommand {
+  loaiCongNo: 'AR' | 'AP';
+  maKhachHang: string;
+  soTienConNo: number;
+  hanTra: string;
+  nguonLoai: 'Manual';
+}
+interface ImportARAPCommand {
+  loaiCongNo: 'AR' | 'AP';
+  fileContent: string;
+  dryRun: boolean;
+}
+interface ImportResult {
+  success: boolean;
+  rowCount: number;
+  errors: ValidationErrorDTO[];
+  okRows: number;
+  errorRows: number;
+}
+interface PublishDraftCommand { loaiCongNo: 'AR' | 'AP'; periodId?: string; }
 
-interface BucketSummaryDTO {
-  loaiCongNo: 'AR' | 'AP'
-  bucket: string
-  totalOutstanding: number
-  itemCount: number
+interface IARAPService {
+  getOpenItems(query: ARAPQuery): Promise<OpenItemDTO[]>;
+  addOpenItem(cmd: AddOpenItemCommand): Promise<OpenItemDTO>;
+  deleteOpenItem(openItemId: string): Promise<DeleteResult>;
+  importARAP(cmd: ImportARAPCommand): Promise<ImportResult>;
+  publishDraft(cmd: PublishDraftCommand): Promise<PublishResult>;
+  getSummaryByBucket(loaiCongNo: 'AR' | 'AP'): Promise<BucketSummaryDTO[]>;
 }
 ```
+
+## 9. Data Lineage
+
+```
+DAT-004: ARAPAggregate
+  ├─ MaKhachHang → SET-SYS-04 (customer/supplier master)
+  ├─ LoaiCongNo = AR → AR aging grid (APAR-001)
+  ├─ LoaiCongNo = AP → AP aging grid (APAR-002)
+  └─ Published AR/AP → DAT-001 AR cell + AP cell (DU)
+      └─ CAS-001, CAS-002 (cash forecast inputs)
+          └─ Bucket transfer rates drive CF-01 inflow
+
+APAR pack (DAT-001):
+  DAT-004 (AR items) + DAT-004 (AP items) → APAR-001, APAR-002
+```
+
+## §6.1 Screen Item Traceability
+> Deferred — DAT-004 SPEC.md not yet created.
+
+## §6.2 Domain Traceability Summary
+> DAT-004 provides AR/AP aging data for APAR-001 and APAR-002, and bucket totals for cash forecasting in CAS-001/CAS-002.
+
+## §6.3 I18N Key Coverage
+> Deferred — DAT-004 SPEC.md not yet created.
+
+## 10. Service Algorithm Index
+| ALGO-ID | Method | Input | Output | File |
+|---|---|---|---|---|
+| ALGO-DAT004-001 | getOpenItems | ARAPQuery | OpenItemDTO[] | fn.ctx/dat/ |
+| ALGO-DAT004-002 | addOpenItem | AddOpenItemCommand | OpenItemDTO | fn.ctx/dat/ |
+| ALGO-DAT004-003 | deleteOpenItem | openItemId | DeleteResult | fn.ctx/dat/ |
+| ALGO-DAT004-004 | importARAP | ImportARAPCommand | ImportResult | fn.ctx/dat/ |
+| ALGO-DAT004-005 | publishDraft | PublishDraftCommand | PublishResult | fn.ctx/dat/ |
+| ALGO-DAT004-006 | getSummaryByBucket | loaiCongNo | BucketSummaryDTO[] | fn.ctx/dat/ |
+| ALGO-DAT004-007 | computeAgingBucket | soNgayQuaHan | AgingBucket | fn.ctx/dat/ |
+| ALGO-DAT004-008 | computeEarTag | soNgayQuaHan | EarTag | fn.ctx/dat/ |

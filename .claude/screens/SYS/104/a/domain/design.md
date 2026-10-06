@@ -232,7 +232,36 @@ RBAC rules (from general/00-nguyen-tac-chung.md §4):
 
 ---
 
-## 10. Service Algorithm Index
+---
+
+## §6.2 Domain Traceability Summary
+
+| Domain Concept        | Source Entity           | DTO                     | Screen Item(s)  |
+|---------------------|----------------------|-------------------------|----------------|
+| Permission matrix    | PermissionMatrix       | PermissionMatrixDTO      | #2-#4, #6-#9 |
+| Screen permissions   | ScreenPermissionVO     | PermissionMatrixDTO      | #4, #6-#9    |
+| Role headers         | RoleVO[]             | PermissionMatrixDTO      | #5            |
+| QTV invariant        | PermissionMatrix       | —                       | #10           |
+| Factory default       | PermissionMatrix       | PermissionMatrixDTO      | #11           |
+
+---
+
+## §6.3 I18N Key Coverage
+
+| Key                           | Screen Item         | Status |
+|-------------------------------|--------------------|--------|
+| `SYS.rbac.title`               | headerTitle        | OK     |
+| `SYS.rbac.matrix`             | matrixTable        | OK     |
+| `SYS.rbac.role.KTT`           | matrixRoleHeader   | OK     |
+| `SYS.rbac.role.CFO`           | matrixRoleHeader   | OK     |
+| `SYS.rbac.role.GD`            | matrixRoleHeader   | OK     |
+| `SYS.rbac.role.QTV`           | matrixRoleHeader   | OK     |
+| `SYS.rbac.save`               | saveBtn           | OK     |
+| `SYS.rbac.restore`             | restoreBtn        | OK     |
+
+---
+
+## §10 Service Algorithm Index
 
 | ALGO-ID | Service Method | Input | Output | File |
 |---|---|---|---|---|

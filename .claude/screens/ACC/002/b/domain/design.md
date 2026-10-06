@@ -41,110 +41,154 @@
 
 ---
 
-## 4. Use Case
-
-```
-UC-ACC-002b: Deposit Funds
-  Actor: Investor
-  Trigger: Click "Nạp tiền" on ACC-001 or ACC-002a
-  Precondition: Account in ACTIVE status
-
-  Flow:
-    1. System displays deposit form (account pre-filled)
-    2. User enters amount
-    3. User selects payment method
-    4. System auto-generates reference (NAP_{timestamp})
-    5. System displays bank transfer instructions
-    6. User confirms
-    7. System validates (amount > 0, amount ≤ dailyLimit)
-    8. System creates transaction (PENDING)
-    9. System fires DepositRequested event
-    10. ACC-001 receives CashPositionUpdated
-```
-
----
-
-## 5. Request / Result DTO
-
-### DepositRequest
+## 4. Value Objects
 
 ```typescript
-interface DepositRequest {
-    accountId: string;         // from parent (ACC-002a)
-    amount: number;            // > 0, ≤ dailyDepositLimit
-    paymentMethod: PaymentMethod; // BANK_TRANSFER | CARD
-    reference: string;         // auto-generated NAP_{timestamp}
+type PaymentMethod = 'BANK_TRANSFER' | 'CARD';
+type TransactionStatus = 'PENDING' | 'PROCESSING' | 'COMPLETED' | 'FAILED';
+type TransactionType = 'DEPOSIT';
+
+interface DepositRequestVO {
+    accountId: string;
+    amount: number;
+    paymentMethod: PaymentMethod;
+    reference: string;         // Auto: NAP_{YYYYMMDD}_{random4}
 }
-```
 
-### DepositResponse
-
-```typescript
-interface DepositResponse {
+interface DepositResponseVO {
     transactionId: string;
     accountId: string;
     amount: number;
-    fee: number;
+    fee: number;               // 0 for deposits
     netAmount: number;
     reference: string;
-    status: TransactionStatus; // PENDING
-    availableBalance: number;   // after deposit
+    status: TransactionStatus;
+    availableBalance: number;
     transactionDate: string;   // ISO date
 }
 ```
 
 ---
 
-## 6. Business Rules
+## 5. Entity & Aggregate Root
 
-| Rule                        | Validation                  |
-|-----------------------------|----------------------------|
-| amount > 0                  | Error: "Số tiền phải lớn hơn 0" |
-| amount ≤ dailyDepositLimit  | Error: "Số tiền vượt quá hạn mức" |
-| paymentMethod required      | Error: "Vui lòng chọn phương thức" |
-| reference auto-generated    | Format: NAP_{YYYYMMDD}_{random4} |
-| Fee = 0 for deposit         | No fee on incoming transfer |
+> **Reuses** `Account` (Aggregate Root) and `Transaction` (Entity) from ACC-002/a.
+> No new entity defined in ACC-002b — this is a command modal.
+
+| Concept | Source | Role |
+|---|---|---|
+| **Account** | ACC-002a (pre-filled via route param) | Aggregate Root — read-only, used for limit check |
+| **Transaction** | ACC-002a (created here) | Result Entity — created in PENDING state |
+| **DepositRequest** | This screen | Command VO — not persisted |
 
 ---
 
-## 7. Domain Service
+## 6. Business Rules & Invariants
+
+| ID | Rule | Constraint | Error |
+|---|---|---|---|
+| INV-DEP-001 | `amount > 0` | Deposit rejected | "Số tiền phải lớn hơn 0" |
+| INV-DEP-002 | `amount <= dailyDepositLimit - todayDepositAmount` | Deposit rejected | "Số tiền vượt quá hạn mức" |
+| INV-DEP-003 | `paymentMethod` required | Deposit rejected | "Vui lòng chọn phương thức" |
+| INV-DEP-004 | `reference` unique (NAP_xxx format) | Deposit rejected | "Mã tham chiếu đã tồn tại" |
+| INV-DEP-005 | Fee = 0 for deposit | — | No fee on incoming transfer |
+| INV-DEP-006 | Account status = ACTIVE | Modal blocked | "Tài khoản không hoạt động" |
+
+---
+
+## 7. Domain State (LOCKED scenario)
+
+> **Not applicable** — ACC-002b is a modal interaction screen, not a locked analytical scenario.
+> Domain state is derived from the parent Account aggregate (balance, limits).
+
+---
+
+## 8. Domain Service
 
 ```typescript
-interface DepositService {
+class DepositService {
     /**
      * ACC-002b: Create deposit request
      * UC-ACC-002b
-     * Validates amount, generates reference, creates Transaction entity
+     * Validates amount against daily limit, generates reference, creates Transaction entity
+     * Fires DepositRequested event
      */
-    deposit(request: DepositRequest): DepositResponse;
+    deposit(request: DepositRequestVO): DepositResponseVO;
 
     /**
      * Validate deposit without creating transaction
+     * Used for real-time validation (VALIDATING state)
      */
-    validateDeposit(request: DepositRequest): ValidationResult;
+    validateDeposit(request: DepositRequestVO): ValidationResult;
 }
 ```
 
 ---
 
-## 8. Data lineage
+## 9. Data Lineage
 
 ```
-ACC-002a: Account.id (pre-filled) → ACC-002b: DepositRequest.accountId
-                                                        ↓
-                                              Transaction (PENDING)
-                                                        ↓
-                              ACC-002a balance refresh (via DepositCompleted event)
+ACC-002a: Account.id (pre-filled via route param)
+    ↓
+ACC-002b: DepositRequest (accountId, amount, paymentMethod)
+    ↓
+ALGO-005: executeDeposit → Transaction (PENDING)
+    ↓
+DepositRequested event fires
+    → ACC-001 receives CashPositionUpdated (inflow)
+    → ACC-002a receives balance refresh (via DepositCompleted event)
 ```
+
+### §6.1 Screen Item Traceability
+
+> **Screen**: ACC-002b — Deposit Modal
+> **Screen Type**: S6 Modal (set-modal) | **Density**: D3 | **Anchor**: depositForm
+> **Screen Role**: modal | **Pattern**: R-fin-M-01
+
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction |
+|---|---|---|---|---|---|---|---|
+| 1 | modalTitle | DISPLAY | "Nạp tiền" — header | — | — | Loaded | — |
+| 2 | accountInfo | DISPLAY | Tài khoản nguồn (readonly) | Account.accountNumber | — | Loaded | — |
+| 3 | amountInput | INPUT | Số tiền nạp > 0 | DepositRequestVO.amount | INV-DEP-001, INV-DEP-002 | Idle/Invalid | Input (VND format) |
+| 4 | amountError | VALIDATION | Lỗi số tiền | — | INV-DEP-001, INV-DEP-002 | Invalid | Inline error |
+| 5 | paymentMethodSelect | INPUT | Phương thức thanh toán | DepositRequestVO.paymentMethod | INV-DEP-003 | Idle/Invalid | Change |
+| 6 | paymentMethodError | VALIDATION | Lỗi phương thức | — | INV-DEP-003 | Invalid | Inline error |
+| 7 | referenceDisplay | DISPLAY | Mã tham chiếu tự động | DepositRequestVO.reference | — | Loaded | Copyable chip |
+| 8 | bankInstruction | DISPLAY | Hướng dẫn chuyển khoản | — | — | Loaded | — |
+| 9 | confirmBtn | COMMAND | Xác nhận nạp tiền | DepositRequestVO | UC-ACC-002b | Idle/Processing | Click → deposit |
+| 10 | cancelBtn | COMMAND | Huỷ bỏ | — | — | Loaded | Click / Esc |
+| 11 | processingIndicator | FEEDBACK | Đang xử lý | — | UC-ACC-002b | Processing | Spinner on button |
+| 12 | successState | FEEDBACK | Nạp tiền thành công | DepositResponseVO | — | Success | Auto-close + toast |
+| 13 | errorState | FEEDBACK | Lỗi nạp tiền | DepositResponseVO | — | Error | Error message + retry |
+
+**Total: 13 items. Target: >= 10. Status: PASS.**
+
+### §6.2 Domain Traceability Summary
+
+| Domain Layer | ACC-002b Mapping |
+|---|---|
+| **Bounded Context** | Account Management |
+| **Entity** | Transaction (result, from ACC-002a) |
+| **Value Object** | DepositRequestVO, DepositResponseVO, PaymentMethod |
+| **Aggregate Root** | Account (ACC-002a, read-only for limit check) |
+| **Service** | DepositService.deposit() · validateDeposit() |
+| **Domain Event** | DepositRequested, DepositCompleted, DepositFailed |
+| **Invariant** | INV-DEP-001..006 |
+| **Parent** | ACC-002a (account context pre-filled) |
+
+### §6.3 I18N Key Coverage
+
+| i18n Key Prefix | Screen Item | Count |
+|---|---|---|
+| ACC002B_1..20 | Modal title, labels, buttons, instructions | 20 keys |
+| ACC002B_ENUM | PaymentMethod labels | 4 keys |
+| **Total** | | **24+ keys** |
 
 ---
 
-## 9. UI State
+## 10. Service Algorithm Index
 
-| State          | Trigger                        |
-|----------------|--------------------------------|
-| INITIAL        | Modal opened                   |
-| VALIDATING     | User changed amount/method    |
-| SUBMITTING     | Click "Xác nhận nạp"          |
-| SUCCESS        | API returns 200               |
-| ERROR          | API returns 4xx/5xx           |
+| ALGO-ID | Method | Input | Output | File |
+|---|---|---|---|---|
+| ALGO-004 | validateDeposit | DepositRequestVO | ValidationResult | ACC-002a/service/ALGO-004_validate-deposit.md |
+| ALGO-005 | executeDeposit | DepositRequestVO | DepositResponseVO | ACC-002a/service/ALGO-005_execute-deposit.md |

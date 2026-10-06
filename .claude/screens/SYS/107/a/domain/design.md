@@ -235,7 +235,35 @@ Global i18n:
 
 ---
 
-## 10. Service Algorithm Index
+---
+
+## §6.2 Domain Traceability Summary
+
+| Domain Concept      | Source Entity      | DTO                | Screen Item(s)  |
+|------------------|------------------|--------------------|----------------|
+| Language (MVP lock) | LocaleSettings | LocaleSettingsDTO    | #2, #3, #4   |
+| Date format (MVP) | LocaleSettings | LocaleSettingsDTO    | #5, #6, #7   |
+| Currency format (MVP) | LocaleSettings | LocaleSettingsDTO    | #8, #9, #10  |
+| Default currency | LocaleSettings | LocaleSettingsDTO    | #11, #12, #13 |
+| Locale broadcast | LocaleSettings | —                  | #18           |
+
+---
+
+## §6.3 I18N Key Coverage
+
+| Key                        | Screen Item           | Status |
+|----------------------------|----------------------|--------|
+| `SYS.locale.title`           | headerTitle         | OK     |
+| `SYS.locale.language`        | languageLabel        | OK     |
+| `SYS.locale.dateFormat`      | dateFormatLabel      | OK     |
+| `SYS.locale.currencyFormat`  | currencyFormatLabel  | OK     |
+| `SYS.locale.defaultCurrency` | defaultCurrencyDropdown | OK    |
+| `SYS.locale.save`            | saveBtn             | OK     |
+| `SYS.locale.cancel`          | cancelBtn           | OK     |
+
+---
+
+## §10 Service Algorithm Index
 
 | ALGO-ID | Service Method | Input | Output | File |
 |---|---|---|---|---|

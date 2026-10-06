@@ -1,138 +1,191 @@
 # DAT-005 — Domain Design
 
-**Screen:** Giả định vận hành dự báo
-**Bounded Context:** Data Governance (DAT) — Forecast Assumptions sub-domain
-**Parent screen:** 04-nguon-du-lieu.md
-**Damodaran Refs:** BC-3 (#397 Debt/EBITDA, growth rate assumptions)
+## 1. Bounded Context & Sub-domain
+| Field | Value |
+|---|---|
+| Bounded Context | Data Governance (DAT) |
+| Sub-domain | Forecast Assumption Drivers |
+| Sub-domain Type | Supporting |
+| Business Logic Pattern | Transaction Script |
+| Architecture | Layered (FE Vue-TS + BE Django DDD) |
+| Screen mapping | `04-nguon-du-lieu.md` (parent) |
 
----
+## 2. Domain Events
+| Event | Description |
+|---|---|
+| `ForecastDriversUpdated` | Forecast driver row was created or updated |
+| `ForecastDriversImported` | Forecast drivers were bulk imported |
+| `ForecastDriversPublished` | Forecast drivers were published as draft |
 
-## Ubiquitous Language
+## 3. Core Domain Concepts
+| Concept | Description | Consistent with parent |
+|---|---|---|
+| `KyNhap` | Assumption period: Q1-Q4 or monthly. Grid rows. Must be in SET-TS-02 | SET-TS-02 |
+| `MucTieuDoanhThu` | Target revenue for the period in VND. Used for CAS-002 forecast inflow | — |
+| `MucTieuLoiNhuan` | Target EBIT/LNST for the period in VND | — |
+| `TyLeTangTruong` | % growth rate vs prior period. Auto-computed from MucTieuDoanhThu | — |
+| `GiaTriCoDinh` | Fixed costs for the period in VND | — |
+| `GiaTriBienDoi` | Variable costs as % of revenue | — |
+| `HeSoThuHoi` | Collection rate: % of revenue collected in the period (AR inflow driver) | — |
+| `driverId` | UUID identifier for each assumption row | — |
+| `NguongCanhBao` | % deviation threshold vs baseline. Triggers warn banner if exceeded | — |
+| `DeltaBaseline` | % deviation from baseline assumption | — |
 
-| Term | VN | Type | Definition |
-|------|-----|------|------------|
-| `KyNhap` | Kỳ nhập | ValueObject | Kỳ giả định: Q1-Q4 hoặc tháng. Grid rows |
-| `MucTieuDoanhThu` | Mục tiêu doanh thu | ValueObject | Target revenue cho kỳ. Đơn vị: VND. Dùng cho CAS-002 forecast inflow |
-| `MucTieuLoiNhuan` | Mục tiêu lợi nhuận | ValueObject | Target EBIT/LNST cho kỳ. Đơn vị: VND |
-| `TyLeTangTruong` | Tốc độ tăng trưởng | ValueObject | % growth rate so với kỳ trước. Tự động tính từ MucTieuDoanhThu |
-| `GiaTriCoDinh` | Chi phí cố định | ValueObject | Fixed costs cho kỳ. Đơn vị: VND |
-| `GiaTriBienDoi` | Chi phí biến đổi | ValueObject | Variable costs % of revenue. Đơn vị: % hoặc VND |
-| `HeSoThuHoi` | Hệ số thu hồi | ValueObject | Collection rate cho AR: % doanh thu thu được trong kỳ. Dùng cho CAS-002 inflow |
-| `driverId` | Mã driver | ValueObject | UUID. Identifier của dòng giả định |
-| `NguongCanhBao` | Ngưỡng cảnh báo | ValueObject | % thay đổi so với baseline. Nếu > ngưỡng → warn banner |
+## 4. Value Objects
 
----
-
-## Use Cases
-
-### UC-DAT-051: Nhập giả định vận hành
-- **Actor:** KTT, CFO
-- **Trigger:** Bấm "Thêm dòng" hoặc edit existing row
-- **Preconditions:** Đã có spine từ SET-TS-02
-- **Flow:**
-  1. Validate: MucTieuDoanhThu ≥ 0; TyLeTangTruong ∈ [-50, 100]; HeSoThuHoi ∈ [0, 100]
-  2. Tự động tính MucTieuLoiNhuan từ MucTieuDoanhThu - GiaTriCoDinh - GiaTriBienDoi
-  3. Tự động tính TyLeTangTruong = (MucTieuDoanhThu_hien_tai / MucTieuDoanhThu_ky_truoc - 1) × 100%
-  4. So sánh với baseline (nếu có) → tính Δ%
-  5. Nếu |Δ%| > NguongCanhBao → warn banner "Thay đổi lớn so với baseline"
-  6. Lưu vào `/data/forecast/drivers`
-- **Postconditions:** Grid update; CAS-002 forecast auto-update
-
-### UC-DAT-052: Import giả định (bulk)
-- **Actor:** KTT, QTV
-- **Trigger:** Upload JSON/Excel file
-- **Preconditions:** File đúng schema V-FCAST-01
-- **Flow:**
-  1. Parse file → validate V-FCAST-01, V-FCAST-02 (số dương), V-FCAST-03 (ký hiệu hợp lệ)
-  2. Preview: grid với KyNhap, MucTieuDoanhThu, MucTieuLoiNhuan, TyLeTangTruong
-  3. Nếu lỗi → highlight per row
-  4. Nếu OK → enable "Publish nháp"
-- **Postconditions:** Preview hiển thị
-
-### UC-DAT-053: Publish nháp
-- **Actor:** KTT
-- **Trigger:** Bấm "Publish nháp"
-- **Preconditions:** Import OK; chưa CERT
-- **Flow:**
-  1. Validate: tất cả KyNhap ∈ spine SET-TS-02
-  2. Lưu vào `/data/forecast/drivers/publish-draft`
-  3. Update DATA-01 Vay cell = Đủ (nếu driver cho vay)
-  4. Trigger `ForecastDriversUpdated`
-- **Postconditions:** CAS-002 forecast inputs updated
-
----
-
-## Key Calculations / Business Rules
-
-### Auto-computed fields
-
+### ForecastDriver
+```typescript
+interface ForecastDriverDTO {
+  driverId: string;
+  kyNhap: string;
+  mucTieuDoanhThu: number;
+  mucTieuLoiNhuan: number;
+  tyLeTangTruong: number;
+  giaTriCoDinh: number;
+  giaTriBienDoi: number;
+  heSoThuHoi: number;
+  deltaBaseline: number;   // % deviation from baseline
+  status: 'DRAFT' | 'CERTIFIED';
+}
 ```
-TyLeTangTruong(N) = (MucTieuDoanhThu(N) / MucTieuDoanhThu(N-1) - 1) × 100%
 
-MucTieuLoiNhuan(N) = MucTieuDoanhThu(N) × (1 - GiaTriBienDoi_pct) - GiaTriCoDinh(N)
+### DriverImportResult
+```typescript
+interface DriverImportResult {
+  success: boolean;
+  rowCount: number;
+  errors: ValidationErrorDTO[];
+  okRows: number;
+  errorRows: number;
+}
+```
+
+## 5. Entity & Aggregate Root
+
+### ForecastDriverRecord (Aggregate Root)
+
+> Represents a single forecast assumption period. Feeds CAS-002 cash flow forecast.
+
+```typescript
+class ForecastDriverRecord {
+  driverId: string;
+  kyNhap: string;
+  mucTieuDoanhThu: number;
+  mucTieuLoiNhuan: number;
+  tyLeTangTruong: number;
+  giaTriCoDinh: number;
+  giaTriBienDoi: number;
+  heSoThuHoi: number;
+  status: 'DRAFT' | 'CERTIFIED';
+  updatedAt: string;
+  updatedBy: string;
+
+  // Auto-computed
+  computeTyLeTangTruong(prior: ForecastDriverRecord): number;
+  computeDeltaBaseline(baseline: ForecastDriverRecord): number;
+
+  // Validation
+  isValid(): { ok: boolean; errors: ValidationErrorDTO[] };
+}
+```
+
+## 6. Business Rules & Invariants
+
+| ID | Rule | Severity |
+|---|---|---|
+| BR-DAT005-001 | KyNhap must be in SpineKy from SET-TS-02 (V-FCAST-01) | CRITICAL |
+| BR-DAT005-002 | MucTieuDoanhThu >= 0. MucTieuLoiNhuan can be negative (loss) (V-FCAST-02) | CRITICAL |
+| BR-DAT005-003 | TyLeTangTruong ∈ [-50, 200] (V-FCAST-03) | WARNING |
+| BR-DAT005-004 | HeSoThuHoi ∈ [0, 100] (V-FCAST-04) | CRITICAL |
+| BR-DAT005-005 | |DeltaBaseline| > NguongCanhBao → warn banner "Thay đổi lớn: {Δ%}%" | WARNING |
+| BR-DAT005-006 | Vay cell on DAT-001 is updated when driver for debt is published | — |
+
+### Auto-computed Fields
+```
+TyLeTangTruong(N) = (MucTieuDoanhThu(N) / MucTieuDoanhThu(N-1) - 1) x 100%
+
+MucTieuLoiNhuan(N) = MucTieuDoanhThu(N) x (1 - GiaTriBienDoi_pct) - GiaTriCoDinh(N)
 
 HeSoThuHoi_chuan = 80%
-```
-
-### Warning Threshold
-
-```
-Δ% = |MucTieuDoanhThu(N) - MucTieuDoanhThu_baseline(N)| / MucTieuDoanhThu_baseline(N) × 100%
-
-IF Δ% > NguongCanhBao (SET-DATA-05):
-    → Banner "Thay đổi lớn: {Δ%}%" (vàng)
 ```
 
 ### CAS-002 Mapping
 
 | DAT-005 Field | CAS-002 Input | Formula |
 |---|---|---|
-| MucTieuDoanhThu × HeSoThuHoi | AR inflow | Revenue × Collection rate |
+| MucTieuDoanhThu x HeSoThuHoi | AR inflow | Revenue x Collection rate |
 | MucTieuLoiNhuan | EBIT projection | From driver |
 | GiaTriCoDinh | COGS fixed | From driver |
 | GiaTriBienDoi | COGS variable % | From driver |
 
-### Validation Rules (V-FCAST-*)
+## 7. Domain State (LOCKED scenario)
 
-```
-V-FCAST-01: KyNhap phải nằm trong spine SET-TS-02
-V-FCAST-02: MucTieuDoanhThu ≥ 0; MucTieuLoiNhuan có thể âm (lỗ)
-V-FCAST-03: TyLeTangTruong ∈ [-50, 200]
-V-FCAST-04: HeSoThuHoi ∈ [0, 100]
-```
+| State | Description |
+|---|---|
+| `INITIAL` | Page loaded, no assumptions |
+| `LOADING` | Fetching driver list |
+| `DIRTY` | User added/edited a row, save available |
+| `IMPORTING` | File being parsed |
+| `PREVIEW` | Import preview with errors highlighted |
+| `PUBLISHING` | POST `/data/forecast/drivers/publish-draft` in-flight |
+| `ERROR` | Validation error |
+| `CERTIFIED` | Read-only — must reopen GOV |
 
----
-
-## Domain Events
-
-| Event | Trigger | Consumers |
-|-------|---------|-----------|
-| `ForecastDriversUpdated` | PUT `/data/forecast/drivers` | CAS-002 (forecast auto-update) |
-| `ForecastDriversImported` | POST `/data/forecast/import` | CAS-002 |
-| `ForecastDriversPublished` | POST `/data/forecast/drivers/publish-draft` | DAT-001 |
-
----
-
-## API Contract
-
-| Method | Resource | DTO |
-|--------|----------|------|
-| GET | `/data/forecast/drivers` | `DriverQuery` → `ForecastDriverDTO[]` |
-| PUT | `/data/forecast/drivers` | `UpdateDriverCommand` → `ForecastDriverDTO` |
-| POST | `/data/forecast/import` | `ImportDriverCommand` → `ImportResult` |
-| POST | `/data/forecast/drivers/publish-draft` | `PublishDraftCommand` → `PublishResult` |
-
+## 8. Domain Service
 ```typescript
-interface ForecastDriverDTO {
-  driverId: string
-  kyNhap: string
-  mucTieuDoanhThu: number
-  mucTieuLoiNhuan: number
-  tyLeTangTruong: number
-  giaTriCoDinh: number
-  giaTriBienDoi: number
-  heSoThuHoi: number
-  deltaBaseline: number
-  status: 'DRAFT' | 'CERTIFIED'
+// TypeScript signatures
+interface DriverQuery { kyNhap?: string; }
+interface UpdateDriverCommand {
+  driverId?: string;
+  kyNhap: string;
+  mucTieuDoanhThu: number;
+  mucTieuLoiNhuan: number;
+  tyLeTangTruong: number;
+  giaTriCoDinh: number;
+  giaTriBienDoi: number;
+  heSoThuHoi: number;
+}
+interface ImportDriverCommand {
+  fileContent: string;
+  dryRun: boolean;
+}
+interface PublishDraftCommand { periodId?: string; }
+
+interface IForecastDriverService {
+  getDrivers(query: DriverQuery): Promise<ForecastDriverDTO[]>;
+  updateDriver(cmd: UpdateDriverCommand): Promise<ForecastDriverDTO>;
+  importDrivers(cmd: ImportDriverCommand): Promise<DriverImportResult>;
+  publishDraft(cmd: PublishDraftCommand): Promise<PublishResult>;
 }
 ```
+
+## 9. Data Lineage
+
+```
+DAT-005: ForecastDriverRecord[]
+  ├─ KyNhap → SET-TS-02 (period spine)
+  └─ Published drivers → DAT-001 Vay cell (DU)
+      └─ CAS-002 (cash forecast)
+          └─ MucTieuDoanhThu x HeSoThuHoi → AR inflow projection
+          └─ MucTieuLoiNhuan → EBIT projection
+          └─ GiaTriCoDinh, GiaTriBienDoi → COGS projection
+```
+
+## §6.1 Screen Item Traceability
+> Deferred — DAT-005 SPEC.md not yet created.
+
+## §6.2 Domain Traceability Summary
+> DAT-005 provides operating assumptions for cash flow forecasting in CAS-002. All drivers feed directly into the forecast model.
+
+## §6.3 I18N Key Coverage
+> Deferred — DAT-005 SPEC.md not yet created.
+
+## 10. Service Algorithm Index
+| ALGO-ID | Method | Input | Output | File |
+|---|---|---|---|---|
+| ALGO-DAT005-001 | getDrivers | DriverQuery | ForecastDriverDTO[] | fn.ctx/dat/ |
+| ALGO-DAT005-002 | updateDriver | UpdateDriverCommand | ForecastDriverDTO | fn.ctx/dat/ |
+| ALGO-DAT005-003 | importDrivers | ImportDriverCommand | DriverImportResult | fn.ctx/dat/ |
+| ALGO-DAT005-004 | publishDraft | PublishDraftCommand | PublishResult | fn.ctx/dat/ |
+| ALGO-DAT005-005 | computeTyLeTangTruong | current, prior | number | fn.ctx/dat/ |
+| ALGO-DAT005-006 | validateDriver | ForecastDriverRecord | ValidationErrorDTO[] | fn.ctx/dat/ |

@@ -90,3 +90,74 @@ interface ExplainDTO {
   paramHash: string;
 }
 ```
+
+---
+
+## §6.1 Screen Item Traceability
+
+> **Screen**: UID-001/a — KPI Explain Panel
+> **Screen Type**: S2 Detail Panel | **Density**: D2 | **Anchor**: kpiExplainPanel
+> **Screen Role**: detail-panel | **Pattern**: PATTERN-004 (Detail + Tabs)
+
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction | BC |
+|---|---|---|---|---|---|---|---|---|
+| 1 | kpiExplainPanel | DISPLAY | ExplainVO — panel giai thich KPI | ExplainDTO | UC-UID-001 | LOADED | — | BC-5 |
+| 2 | kpiNameHeader | DISPLAY | ExplainVO.kpiName — ten KPI | ExplainDTO.kpiName | UC-UID-001 | LOADED | — | BC-5 |
+| 3 | kpiValueDisplay | DISPLAY | ExplainVO.value — gia tri KPI | ExplainDTO.value | UC-UID-001 | LOADED | — | BC-5 |
+| 4 | kpiUnit | DISPLAY | ExplainVO.unit — don vi | ExplainDTO.unit | UC-UID-001 | LOADED | — | BC-5 |
+| 5 | kpiCategory | DISPLAY | ExplainVO.kpiCategory — loai KPI | ExplainDTO.kpiCategory | UC-UID-001 | LOADED | — | BC-5 |
+| 6 | kpiFormula | DISPLAY | ExplainVO.formula — cong thuc KPI | ExplainDTO.formula | UC-UID-001 | LOADED | — | BC-5 |
+| 7 | kpiSourceLabel | DISPLAY | ExplainVO.source — nguon du lieu | ExplainDTO.source | UC-UID-001 | LOADED | — | BC-1 |
+| 8 | kpiCertificationBadge | BADGE | certificationId — trang thai chung nhan | ExplainDTO.certificationId | UC-UID-001 | LOADED | — | BC-3 |
+| 9 | kpiCertified | STATUS | Certified = true | ExplainDTO.certificationId != null | UC-UID-001 | LOADED | — | BC-3 |
+| 10 | kpiUncertified | STATUS | Certified = false | ExplainDTO.certificationId == null | UC-UID-001 | LOADED | — | BC-3 |
+| 11 | inputComponentsList | DISPLAY | ExplainVO.inputs[] — thanh phan dau vao | ExplainDTO.inputs | UC-UID-001 | LOADED | — | BC-5 |
+| 12 | inputComponentRow | DISPLAY | InputComponent — mot thanh phan | ExplainDTO.inputs[] | UC-UID-001 | LOADED | — | BC-5 |
+| 13 | inputValue | DISPLAY | InputComponent.value — gia tri thanh phan | ExplainDTO.inputs[].value | UC-UID-001 | LOADED | — | BC-5 |
+| 14 | lineageStepsList | DISPLAY | ExplainVO.lineageSteps[] — buoc nguon goc | ExplainDTO.lineageSteps | UC-UID-001 | LOADED | — | BC-5 |
+| 15 | lineageStepRow | DISPLAY | LineageStep — buoc tinh toan | ExplainDTO.lineageSteps[] | UC-UID-001 | LOADED | — | BC-5 |
+| 16 | lineageFormula | DISPLAY | LineageStep.formula — cong thuc buoc | ExplainDTO.lineageSteps[].formula | UC-UID-001 | LOADED | — | BC-5 |
+| 17 | lineageResult | DISPLAY | LineageStep.result — ket qua buoc | ExplainDTO.lineageSteps[].result | UC-UID-001 | LOADED | — | BC-5 |
+| 18 | closePanelBtn | COMMAND | Close panel | — | — | LOADED | Click → close | — |
+| 19 | drillToDetailBtn | COMMAND | Drill into source data | ExplainDTO.inputs[].sourceId | UC-UID-002 | LOADED | Click → source screen | BC-5 |
+| 20 | copyFormulaBtn | COMMAND | Copy formula to clipboard | ExplainDTO.formula | UC-UID-001 | LOADED | Click → copy | — |
+| 21 | loadingState | FEEDBACK | KPI explain loading | — | UC-UID-001 | LOADING | — | — |
+| 22 | errorState | FEEDBACK | Error message | — | UC-UID-001 | ERROR | — + retry | — |
+
+**Total: 22 screen items. Target: >= 10. Status: PASS.**
+
+---
+
+## §6.2 Domain Traceability Summary
+
+| Domain Concept       | Source Entity     | DTO          | Screen Item(s)  |
+|------------------|-----------------|-------------|----------------|
+| KPI name           | ANL domain       | ExplainDTO     | #2             |
+| KPI value          | ANL domain       | ExplainDTO     | #3             |
+| KPI formula        | fn-formula       | ExplainDTO     | #6             |
+| Input components   | ANL domain       | ExplainDTO     | #11-#13       |
+| Lineage steps      | ANL domain       | ExplainDTO     | #14-#17       |
+| Certification      | GOV domain       | ExplainDTO     | #8-#10        |
+| Source             | DAT domain        | ExplainDTO     | #7             |
+
+---
+
+## §6.3 I18N Key Coverage
+
+| Key                         | Screen Item           | Status |
+|----------------------------|--------------------|--------|
+| `UID.kpiExplain.title`       | kpiExplainPanel    | OK     |
+| `UID.kpiExplain.value`        | kpiValueDisplay     | OK     |
+| `UID.kpiExplain.formula`     | kpiFormula          | OK     |
+| `UID.kpiExplain.inputs`      | inputComponentsList | OK     |
+| `UID.kpiExplain.lineage`    | lineageStepsList    | OK     |
+| `UID.kpiExplain.certified`   | kpiCertified        | OK     |
+
+---
+
+## §10 Service Algorithm Index
+
+| ALGO-ID       | Service Method       | Input                   | Output       | File |
+|-------------|--------------------|-------------------------|--------------|------|
+| ALGO-UID001-001 | explainKpi      | kpiCode, periodId, scenario | ExplainDTO | domain/service/ALGO-UID001-001_explain-kpi.md |
+| ALGO-UID001-002 | getLineageSteps  | explainId                 | LineageStep[] | domain/service/ALGO-UID001-002_get-lineage-steps.md |

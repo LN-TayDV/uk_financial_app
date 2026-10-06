@@ -40,56 +40,39 @@
 
 ---
 
-## 4. Use Case
-
-```
-UC-ACC-002c: Withdraw Funds
-  Actor: Investor
-  Trigger: Click "Rút tiền" on ACC-001 or ACC-002a
-  Precondition: Account in ACTIVE status, availableBalance > 0
-
-  Flow:
-    1. System displays withdrawal form (account pre-filled)
-    2. User enters amount
-    3. User selects destination bank and enters account number + name
-    4. System computes fee (0.1%, min 10.000, max 50.000 VND)
-    5. System computes net amount
-    6. System displays fee breakdown and processing time (1-3 days)
-    7. User confirms
-    8. System validates (amount > 0, amount ≤ availableBalance, amount ≤ dailyLimit)
-    9. System creates transaction (PENDING)
-    10. System fires WithdrawalRequested event
-    11. ACC-001 receives CashPositionUpdated (outflow)
-```
-
----
-
-## 5. Request / Result DTO
-
-### WithdrawRequest
+## 4. Value Objects
 
 ```typescript
-interface WithdrawRequest {
-    accountId: string;         // from parent (ACC-002a)
-    amount: number;          // > 0, ≤ availableBalance, ≤ dailyWithdrawLimit
-    bankCode: string;        // WIT_{timestamp}_{random4}
-    bankAccountNumber: string; // valid bank account
-    bankAccountName: string; // beneficiary name
+interface BankAccountVO {
+    bankCode: string;
+    bankAccountNumber: string;
+    bankAccountName: string;
 }
-```
 
-### WithdrawResponse
+interface FeeBreakdown {
+    amount: number;    // user-entered amount
+    fee: number;       // 0.1%, min 10.000, max 50.000 VND
+    netAmount: number; // amount - fee
+}
 
-```typescript
-interface WithdrawResponse {
+interface WithdrawRequestVO {
+    accountId: string;          // from parent (ACC-002a)
+    amount: number;             // > 0, ≤ availableBalance, ≤ dailyWithdrawLimit
+    bankCode: string;
+    bankAccountNumber: string;
+    bankAccountName: string;
+    reference: string;          // Auto: WIT_{YYYYMMDD}_{random4}
+}
+
+interface WithdrawResponseVO {
     transactionId: string;
     accountId: string;
     amount: number;
-    fee: number;           // 0.1%, min 10.000, max 50.000
-    netAmount: number;    // amount - fee
+    fee: number;               // 0.1%, min 10.000, max 50.000 VND
+    netAmount: number;         // amount - fee
     reference: string;
     status: TransactionStatus; // PENDING
-    availableBalance: number;  // after withdrawal
+    availableBalance: number;   // after withdrawal
     processingTime: string;    // "1-3 ngày làm việc"
     transactionDate: string;   // ISO date
 }
@@ -97,48 +80,61 @@ interface WithdrawResponse {
 
 ---
 
-## 6. Business Rules
+## 5. Entity & Aggregate Root
 
-| Rule                           | Validation                              |
-|--------------------------------|----------------------------------------|
-| amount > 0                     | Error: "Số tiền phải lớn hơn 0"       |
-| amount ≤ availableBalance      | Error: "Số tiền vượt quá số dư khả dụng" |
-| amount ≤ dailyWithdrawLimit    | Error: "Số tiền vượt quá hạn mức rút"  |
-| bankAccountNumber required     | Error: "Vui lòng nhập số tài khoản"   |
-| bankAccountName required       | Error: "Vui lòng nhập tên chủ tài khoản" |
-| reference auto-generated       | Format: WIT_{YYYYMMDD}_{random4}       |
-| fee = amount × 0.001           | min 10.000, max 50.000 VND             |
-| processingTime = "1-3 ngày"   | Info displayed to user                 |
+> **Reuses** `Account` (Aggregate Root) and `Transaction` (Entity) from ACC-002/a.
+> No new entity defined in ACC-002c — this is a command modal.
+
+| Concept | Source | Role |
+|---|---|---|
+| **Account** | ACC-002a (pre-filled via route param) | Aggregate Root — read-only, used for balance/limit check |
+| **Transaction** | ACC-002a (created here) | Result Entity — created in PENDING state |
+| **WithdrawRequest** | This screen | Command VO — not persisted |
+| **BankAccount** | This screen | Embedded VO — destination for withdrawal |
 
 ---
 
-## 7. Fee Calculation (Domain Formula)
+## 6. Business Rules & Invariants
 
-```typescript
-function calculateWithdrawalFee(amount: number): number {
-  const rate = 0.001; // 0.1%
-  const fee = amount * rate;
-  return Math.max(10000, Math.min(50000, fee));
-}
-```
+| ID | Rule | Constraint | Error |
+|---|---|---|---|
+| INV-WIT-001 | `amount > 0` | Withdrawal rejected | "Số tiền phải lớn hơn 0" |
+| INV-WIT-002 | `amount <= availableBalance` | Withdrawal rejected | "Số tiền vượt quá số dư khả dụng" |
+| INV-WIT-003 | `amount <= dailyWithdrawLimit - todayWithdrawAmount` | Withdrawal rejected | "Số tiền vượt quá hạn mức rút" |
+| INV-WIT-004 | `bankAccountNumber` required | Withdrawal rejected | "Vui lòng nhập số tài khoản" |
+| INV-WIT-005 | `bankAccountName` required | Withdrawal rejected | "Vui lòng nhập tên chủ tài khoản" |
+| INV-WIT-006 | `reference` unique (WIT_xxx format) | Withdrawal rejected | "Mã tham chiếu đã tồn tại" |
+| INV-FEE-001 | `fee = amount × 0.001`, min 10,000, max 50,000 VND | Computed | Displayed to user before confirm |
+| INV-FEE-002 | `netAmount = amount - fee` | Computed | Displayed to user |
+| INV-TXN-001 | Processing time = "1-3 ngày làm việc" | Displayed | Info text |
+| INV-WIT-007 | Account status = ACTIVE | Modal blocked | "Tài khoản không hoạt động" |
+
+---
+
+## 7. Domain State (LOCKED scenario)
+
+> **Not applicable** — ACC-002c is a modal interaction screen, not a locked analytical scenario.
+> Domain state is derived from the parent Account aggregate (balance, limits).
 
 ---
 
 ## 8. Domain Service
 
 ```typescript
-interface WithdrawService {
+class WithdrawService {
     /**
      * ACC-002c: Create withdrawal request
      * UC-ACC-002c
-     * Validates amount against balance + limit, computes fee, creates Transaction entity
+     * Validates amount against balance + limit, computes fee (INV-FEE-001), creates Transaction entity
+     * Fires WithdrawalRequested event
      */
-    withdraw(request: WithdrawRequest): WithdrawResponse;
+    withdraw(request: WithdrawRequestVO): WithdrawResponseVO;
 
     /**
      * Validate withdrawal without creating transaction
+     * Used for real-time validation
      */
-    validateWithdrawal(request: WithdrawRequest): ValidationResult;
+    validateWithdrawal(request: WithdrawRequestVO): ValidationResult;
 
     /**
      * Compute fee breakdown
@@ -149,12 +145,74 @@ interface WithdrawService {
 
 ---
 
-## 9. Data lineage
+## 9. Data Lineage
 
 ```
-ACC-002a: Account.id (pre-filled) → ACC-002c: WithdrawRequest.accountId
-                                                           ↓
-                                                 Transaction (PENDING)
-                                                           ↓
-                               ACC-002a balance refresh (via WithdrawalRequested event)
+ACC-002a: Account.id (pre-filled via route param)
+    ↓
+ACC-002c: WithdrawRequestVO (accountId, amount, bankAccount)
+    ↓
+ALGO-007: executeWithdrawal → Transaction (PENDING)
+    ↓
+WithdrawalRequested event fires
+    → ACC-001 receives CashPositionUpdated (outflow)
+    → ACC-002a receives balance refresh (via WithdrawalCompleted event)
 ```
+
+### §6.1 Screen Item Traceability
+
+> **Screen**: ACC-002c — Withdraw Modal
+> **Screen Type**: S6 Modal (set-modal) | **Density**: D3 | **Anchor**: withdrawForm
+> **Screen Role**: modal | **Pattern**: R-fin-M-02
+
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction |
+|---|---|---|---|---|---|---|---|
+| 1 | modalTitle | DISPLAY | "Rút tiền" — header | — | — | Loaded | — |
+| 2 | accountInfo | DISPLAY | Tài khoản nguồn (readonly) | Account.accountNumber | — | Loaded | — |
+| 3 | availableBalanceDisplay | DISPLAY | Số dư khả dụng | Account.availableBalance | — | Loaded | Formatted VND |
+| 4 | amountInput | INPUT | Số tiền rút > 0 | WithdrawRequestVO.amount | INV-WIT-001, INV-WIT-002, INV-WIT-003 | Idle/Invalid | Input (VND format) |
+| 5 | amountError | VALIDATION | Lỗi số tiền | — | INV-WIT-001, INV-WIT-002, INV-WIT-003 | Invalid | Inline error |
+| 6 | feeDisplay | DISPLAY | Phí rút = amount × 0.001, min 10k, max 50k | FeeBreakdown.fee | INV-FEE-001 | Loaded | Computed on amount change |
+| 7 | netAmountDisplay | DISPLAY | Số tiền thực nhận = amount - fee | FeeBreakdown.netAmount | INV-FEE-002 | Loaded | Computed |
+| 8 | processingTimeInfo | DISPLAY | Thời gian xử lý 1-3 ngày | — | INV-TXN-001 | Loaded | Info text |
+| 9 | bankAccountNumberInput | INPUT | Số tài khoản ngân hàng | WithdrawRequestVO.bankAccountNumber | INV-WIT-004 | Idle/Invalid | Input |
+| 10 | bankAccountNameInput | INPUT | Tên chủ tài khoản | WithdrawRequestVO.bankAccountName | INV-WIT-005 | Idle/Invalid | Input |
+| 11 | bankAccountError | VALIDATION | Lỗi thông tin ngân hàng | — | INV-WIT-004, INV-WIT-005 | Invalid | Inline error |
+| 12 | confirmBtn | COMMAND | Xác nhận rút tiền | WithdrawRequestVO | UC-ACC-002c | Idle/Processing | Click → withdraw |
+| 13 | cancelBtn | COMMAND | Huỷ bỏ | — | — | Loaded | Click / Esc |
+| 14 | processingIndicator | FEEDBACK | Đang xử lý | — | UC-ACC-002c | Processing | Spinner on button |
+| 15 | successState | FEEDBACK | Rút tiền thành công | WithdrawResponseVO | — | Success | Auto-close + toast |
+| 16 | errorState | FEEDBACK | Lỗi rút tiền | WithdrawResponseVO | — | Error | Error message + retry |
+
+**Total: 16 items. Target: >= 10. Status: PASS.**
+
+### §6.2 Domain Traceability Summary
+
+| Domain Layer | ACC-002c Mapping |
+|---|---|
+| **Bounded Context** | Account Management |
+| **Entity** | Transaction (result, from ACC-002a) |
+| **Value Object** | WithdrawRequestVO, WithdrawResponseVO, FeeBreakdown, BankAccountVO |
+| **Aggregate Root** | Account (ACC-002a, read-only for balance/limit check) |
+| **Service** | WithdrawService.withdraw() · validateWithdrawal() · computeFee() |
+| **Domain Event** | WithdrawalRequested, WithdrawalCompleted, WithdrawalFailed |
+| **Invariant** | INV-WIT-001..007, INV-FEE-001..002 |
+| **Parent** | ACC-002a (account context pre-filled) |
+
+### §6.3 I18N Key Coverage
+
+| i18n Key Prefix | Screen Item | Count |
+|---|---|---|
+| ACC002C_1..30 | Modal title, labels, buttons, fee info | 30 keys |
+| ACC002C_ENUM | Fee, processing time labels | 6 keys |
+| **Total** | | **36+ keys** |
+
+---
+
+## 10. Service Algorithm Index
+
+| ALGO-ID | Method | Input | Output | File |
+|---|---|---|---|---|
+| ALGO-003 | calculateWithdrawalFee | amount | fee | ACC-002a/service/ALGO-003_calculate-withdrawal-fee.md |
+| ALGO-006 | validateWithdrawal | WithdrawRequestVO | ValidationResult | ACC-002a/service/ALGO-006_validate-withdrawal.md |
+| ALGO-007 | executeWithdrawal | WithdrawRequestVO | WithdrawResponseVO | ACC-002a/service/ALGO-007_execute-withdrawal.md |

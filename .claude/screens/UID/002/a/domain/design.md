@@ -312,3 +312,33 @@ UID-002:
 | ALGO-UID2-003 | shiftPeriod | periodId, delta, grain | string | domain/service/ALGO-UID2-003_shift-period.md |
 | ALGO-UID2-004 | computeComparePeriod | toPeriodId, grain | string | domain/service/ALGO-UID2-004_compute-compare.md |
 | ALGO-UID2-005 | isPresetAvailable | preset, grain, maxHistoryMonths | boolean | domain/service/ALGO-UID2-005_preset-available.md |
+
+---
+
+## §6.2 Domain Traceability Summary
+
+| Domain Concept       | Source Entity     | DTO                | Screen Item(s)   |
+|------------------|-----------------|--------------------|-----------------|
+| Period spine        | DAT.Period       | PeriodQueryVO        | #2-#9         |
+| Grain (M/Q/Y)      | PeriodQueryVO    | PeriodQueryVO.grain    | #10-#12      |
+| Preset selection    | PeriodQueryVO    | PeriodQueryVO.preset  | #13-#18     |
+| Custom range        | PeriodQueryVO    | PeriodQueryVO.from/to  | #19-#20     |
+| Scenario (Actual/Budget/Forecast) | PeriodQueryVO | PeriodQueryVO.scenario | #25        |
+| Fiscal year start   | Company.fiscalYearStartMonth | PeriodQueryVO | #2-#9      |
+| Period validation   | DAT.Period[]    | ValidationErrorVO[]    | #22-#24     |
+
+---
+
+## §6.3 I18N Key Coverage
+
+| Key                           | Screen Item           | Status |
+|------------------------------|---------------------|--------|
+| `UID.period.title`              | periodSelector        | OK     |
+| `UID.period.grain.monthly`     | grainMonthlyBtn       | OK     |
+| `UID.period.grain.quarterly`  | grainQuarterlyBtn    | OK     |
+| `UID.period.grain.yearly`      | grainYearlyBtn        | OK     |
+| `UID.period.preset`            | presetSelector        | OK     |
+| `UID.period.from`              | fromPeriodInput       | OK     |
+| `UID.period.to`                | toPeriodInput         | OK     |
+| `UID.period.apply`              | applyBtn              | OK     |
+| `UID.period.scenario`          | scenarioDropdown      | OK     |

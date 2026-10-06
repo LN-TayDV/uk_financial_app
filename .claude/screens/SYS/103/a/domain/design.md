@@ -182,7 +182,30 @@ CF-01 dashboard:
 
 ---
 
-## 10. Service Algorithm Index
+---
+
+## §6.2 Domain Traceability Summary
+
+| Domain Concept         | Source Entity             | DTO                     | Screen Item(s)  |
+|---------------------|-------------------------|-------------------------|----------------|
+| Default bank account  | BankDefaultSettings      | BankDefaultSettingsDTO    | #3            |
+| Cash flow accounts    | SET-CF-01 (read-only)  | CashFlowAccountVO[]      | #4, #5        |
+
+---
+
+## §6.3 I18N Key Coverage
+
+| Key                        | Screen Item            | Status |
+|----------------------------|----------------------|--------|
+| `SYS.bank.title`            | headerTitle          | OK     |
+| `SYS.bank.defaultAccount`   | defaultAccountDropdown | OK     |
+| `SYS.bank.linkCf01`        | linkSetCf01          | OK     |
+| `SYS.bank.emptyAccounts`   | emptyAccountsWarning | OK     |
+| `SYS.bank.save`             | saveBtn              | OK     |
+
+---
+
+## §10 Service Algorithm Index
 
 | ALGO-ID | Service Method | Input | Output | File |
 |---|---|---|---|---|

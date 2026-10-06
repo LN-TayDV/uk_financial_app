@@ -1,76 +1,135 @@
 # ANL-002 — Domain Design
 
-## Bounded Context: Portfolio Rebalancing
-
-## Ubiquitous Language
-
-| Term              | Definition                                |
-|-------------------|-------------------------------------------|
-| Target Allocation | Tỷ trọng mục tiêu theo sector/asset class |
-| Actual Allocation | Tỷ trọng thực tế hiện tại                 |
-| Drift             | Chênh lệch giữa actual và target          |
-| Rebalance         | Tái cân bằng danh mục                     |
-| Threshold         | Ngưỡng chênh lệch cho phép                |
+> Bounded Context: Portfolio Rebalancing
+> Sub-domain: Portfolio Performance & Risk Analysis (Supporting)
+> Parent: ANL-001 (Analytics Drill-Down)
+> Child: None
+> Business Logic Pattern: Domain Model
+> Architecture: Layered
+> Screen Items Traceability: ~20-25 items (cf. §10)
+> Trace: fn-formula.md §1 (Alpha, Beta) · §6 (Drift, Threshold)
 
 ---
 
-## Aggregates
+## Section 1 — Bounded Context & Sub-domain
 
-### TargetAllocation (Aggregate Root)
+**Bounded Context:** Portfolio Rebalancing
+
+**Sub-domain:** Portfolio Performance & Risk Analysis (Supporting)
+
+**Role in System:** ANL-002 provides a self-contained rebalancing workflow that reads portfolio state from ANL-001 and produces actionable trade proposals. It does not own the portfolio entity itself; it operates on top of it.
+
+**Ubiquitous Language (key terms):**
+
+| Term | Definition |
+|---|---|
+| Target Allocation | Tỷ trọng mục tiêu theo sector / asset class / security |
+| Actual Allocation | Tỷ trọng thực tế hiện tại của danh mục |
+| Drift | `actual_percent − target_percent` |
+| Threshold | Ngưỡng drift tối đa cho phép (không sinh trade) |
+| Rebalance | Tái cân bằng danh mục về target allocation |
+
+**Metrics definitions (fn-formula.md §1, §6):**
+
+- Alpha = `R_p − (R_f + β × ERP)` — excess return vs CAPM benchmark
+- Beta = `Cov(R_p, R_m) / Var(R_m)` — portfolio sensitivity to market
+- Drift = `actual_pct − target_pct`; threshold default = 5%
+- Fee = `trade_value × fee_rate` (0.3% per fn-formula §6)
+
+---
+
+## Section 2 — Domain Events
+
+Three events govern the rebalance lifecycle:
 
 ```typescript
-interface TargetAllocation {
-  id: string;
+// Raised when drift analysis completes and trades are proposed
+interface RebalanceAnalysisCompleted {
+  eventType: 'RebalanceAnalysisCompleted';
+  analysisId: string;
   portfolioId: string;
-  allocations: AllocationItem[];
-  threshold: number; // Drift threshold %
-  updatedAt: Date;
+  maxDrift: number;
+  tradesProposed: number;
+  timestamp: Date;
 }
 
-interface AllocationItem {
-  id: string;
-  type: 'SECTOR' | 'ASSET_CLASS' | 'SECURITY';
-  targetId: string;
-  targetName: string;
-  targetPercent: number;
+// Raised when all proposed trades are executed
+interface RebalanceExecuted {
+  eventType: 'RebalanceExecuted';
+  portfolioId: string;
+  tradesExecuted: number;
+  totalValue: number;
+  totalFee: number;
+  timestamp: Date;
+}
+
+// Raised when portfolio target allocation is updated
+interface TargetAllocationUpdated {
+  eventType: 'TargetAllocationUpdated';
+  portfolioId: string;
+  allocations: AllocationItem[];
+  timestamp: Date;
 }
 ```
 
-### RebalanceAnalysis Entity
+**Event flow:** `TargetAllocationUpdated` → triggers re-analysis → `RebalanceAnalysisCompleted` → user confirms → `RebalanceExecuted`.
+
+---
+
+## Section 3 — Core Domain Concepts
+
+**Parent context (ANL-001):** ANL-001 exposes `PortfolioMetrics` (Alpha, Beta, Sharpe, IR) and `HoldingsDetail`. ANL-002 consumes the holdings snapshot to compute actual allocation.
+
+**Key domain concepts in this BC:**
+
+1. **Target Allocation** — the desired portfolio composition. Owned by the investor; immutable during an analysis but can be updated between sessions.
+2. **Actual Allocation** — computed from current holdings and market prices at analysis time. Reflects realized returns, dividends, and cash flows since last rebalance.
+3. **Drift** — the gap between actual and target. Positive drift = overweight (sell signal); negative = underweight (buy signal).
+4. **Rebalance Analysis** — a snapshot of the comparison plus generated trade proposals at a point in time.
+5. **Proposed Trade** — a single security-level instruction (buy or sell) derived from a drift item.
+
+---
+
+## Section 4 — Value Objects
 
 ```typescript
-interface RebalanceAnalysis {
-  id: string;
+// Request to trigger a rebalance analysis
+interface RebalanceRequest {
   portfolioId: string;
-  analysisDate: Date;
-  
-  // Allocations
-  targetAllocation: AllocationItem[];
-  actualAllocation: AllocationItem[];
-  drifts: DriftItem[];
-  
-  // Trades
-  proposedTrades: ProposedTrade[];
-  
-  // Summary
-  maxDrift: number;
-  tradesNeeded: number;
-  estimatedFee: number;
-  
-  status: AnalysisStatus;
+  threshold?: number; // Default from settings (5%)
 }
 
+// Summary of the rebalance analysis
+interface RebalanceSummary {
+  maxDrift: number;
+  maxDriftSector: string;
+  tradesNeeded: number;
+  totalBuyValue: number;
+  totalSellValue: number;
+  estimatedFee: number;
+  executionMode: 'ALL_AT_ONCE' | 'GRADUAL';
+}
+
+// Result of executing a rebalance
+interface RebalanceResult {
+  analysisId: string;
+  tradesCreated: string[]; // Order IDs
+  summary: RebalanceSummary;
+}
+
+// Individual drift record per target bucket
 interface DriftItem {
   targetId: string;
   targetName: string;
   targetPercent: number;
   actualPercent: number;
-  drift: number; // actual - target
+  drift: number;         // actual − target
   driftDirection: 'OVER' | 'UNDER' | 'ON_TARGET';
   tradeAction: 'BUY' | 'SELL' | 'HOLD';
-  tradeAmount: number;
+  tradeAmount: number;    // absolute VND value
 }
 
+// Single proposed trade instruction
 interface ProposedTrade {
   id: string;
   securityId: string;
@@ -86,54 +145,106 @@ interface ProposedTrade {
 
 ---
 
-## Value Objects
+## Section 5 — Entity & Aggregate Root
+
+### TargetAllocation (Aggregate Root)
+
+The `TargetAllocation` AR is the consistency boundary. All changes to allocation items and the threshold are co-ordinated through this root.
 
 ```typescript
-interface RebalanceRequest {
+interface TargetAllocation {
+  id: string;
   portfolioId: string;
-  threshold?: number; // Default from settings
+  allocations: AllocationItem[];
+  threshold: number; // Drift threshold %, range 1–20%
+  updatedAt: Date;
 }
 
-interface RebalanceSummary {
-  maxDrift: number;
-  maxDriftSector: string;
-  tradesNeeded: number;
-  totalBuyValue: number;
-  totalSellValue: number;
-  estimatedFee: number;
-  executionMode: 'ALL_AT_ONCE' | 'GRADUAL';
-}
-
-interface RebalanceResult {
-  analysisId: string;
-  tradesCreated: string[]; // Order IDs
-  summary: RebalanceSummary;
+interface AllocationItem {
+  id: string;
+  type: 'SECTOR' | 'ASSET_CLASS' | 'SECURITY';
+  targetId: string;
+  targetName: string;
+  targetPercent: number;
 }
 ```
 
----
+### RebalanceAnalysis (Entity)
 
-## Domain Services
+`RebalanceAnalysis` is a snapshot entity — it is immutable once created and represents the state of the analysis at a point in time.
 
 ```typescript
-class RebalanceService {
-  // Analysis
-  analyzeRebalance(request: RebalanceRequest): RebalanceAnalysis;
-  calculateDrift(portfolioId: string): DriftItem[];
-  getTargetAllocation(portfolioId: string): TargetAllocation;
-  
-  // Trades
-  generateRebalanceTrades(analysis: RebalanceAnalysis): ProposedTrade[];
-  calculateTradeAmount(drift: DriftItem, totalValue: number): number;
-  
-  // Execution
-  executeRebalance(analysisId: string): RebalanceResult;
-  
-  // Settings
-  updateTargetAllocation(portfolioId: string, allocations: AllocationItem[]): TargetAllocation;
-  setThreshold(portfolioId: string, threshold: number): void;
-}
+interface RebalanceAnalysis {
+  id: string;
+  portfolioId: string;
+  analysisDate: Date;
 
+  // Allocations
+  targetAllocation: AllocationItem[];
+  actualAllocation: AllocationItem[];
+  drifts: DriftItem[];
+
+  // Trades
+  proposedTrades: ProposedTrade[];
+
+  // Summary
+  maxDrift: number;
+  tradesNeeded: number;
+  estimatedFee: number;
+
+  status: AnalysisStatus;
+}
+```
+
+**AR invariants:**
+- Sum of `allocation.targetPercent` across all `AllocationItem` must equal 100%.
+- `threshold` must be in the range `[1, 20]`.
+
+---
+
+## Section 6 — Business Rules & Invariants
+
+| # | Rule | Formula | Source |
+|---|---|---|---|
+| BR-1 | Drift direction | `drift = actual_percent − target_percent` | fn-formula §6 |
+| BR-2 | Trade trigger | `|drift| > threshold → trade_needed` else `HOLD` | BR-1 |
+| BR-3 | Trade amount | `drift_value = total_portfolio_value × (drift / 100)`; `trade_amount = abs(drift_value)` | fn-formula §6 |
+| BR-4 | Fee estimation | `estimated_fee = trade_value × fee_rate` (fee_rate = 0.3%) | fn-formula §6 |
+| BR-5 | Min trade value | `trade_amount ≥ 100,000 VND` else `HOLD` | Domain config |
+| BR-6 | Threshold range | `1% ≤ threshold ≤ 20%` | Domain config |
+| BR-7 | Allocation sum | `Σ targetPercent = 100%` | Invariant |
+
+---
+
+## Section 7 — Domain State Machine
+
+The rebalance workflow progresses through the following states:
+
+```
+INITIAL ──(analyze)──► ANALYZING ──(proposals ready)──► TRADES_PROPOSED
+                                                                            │
+                                                                            ▼
+      ◄──(cancel)──► EXECUTING ──(all filled)──► COMPLETED
+                              │
+                              └──(error)──► ERROR
+```
+
+| State | Description |
+|---|---|
+| `INITIAL` | Portfolio loaded; target allocation set. Awaiting user action. |
+| `ANALYZING` | Drift calculation and trade generation in progress. |
+| `TRADES_PROPOSED` | Analysis complete; trades displayed for user review. |
+| `EXECUTING` | User confirmed; trades being submitted to order service. |
+| `COMPLETED` | All trades filled; portfolio at target allocation. |
+| `ERROR` | Analysis or execution failed; requires user intervention. |
+
+**Valid transitions:** `INITIAL → ANALYZING`, `ANALYZING → TRADES_PROPOSED | ERROR`, `TRADES_PROPOSED → EXECUTING | INITIAL (cancel)`, `EXECUTING → COMPLETED | ERROR`.
+
+---
+
+## Section 8 — Domain Service
+
+```typescript
 interface TradeCalculationParams {
   drift: number;
   threshold: number;
@@ -141,75 +252,98 @@ interface TradeCalculationParams {
   currentPrice: number;
   feeRate: number;
 }
-```
 
----
+class RebalanceService {
+  // Analysis
+  analyzeRebalance(request: RebalanceRequest): RebalanceAnalysis;
+  calculateDrift(portfolioId: string): DriftItem[];
+  getTargetAllocation(portfolioId: string): TargetAllocation;
 
-## Domain Events
+  // Trade generation
+  generateRebalanceTrades(analysis: RebalanceAnalysis): ProposedTrade[];
+  calculateTradeAmount(drift: DriftItem, totalValue: number): number;
 
-```typescript
-interface RebalanceAnalysisCompleted {
-  eventType: 'RebalanceAnalysisCompleted';
-  analysisId: string;
-  portfolioId: string;
-  maxDrift: number;
-  tradesProposed: number;
-  timestamp: Date;
-}
+  // Execution
+  executeRebalance(analysisId: string): RebalanceResult;
 
-interface RebalanceExecuted {
-  eventType: 'RebalanceExecuted';
-  portfolioId: string;
-  tradesExecuted: number;
-  totalValue: number;
-  totalFee: number;
-  timestamp: Date;
-}
-
-interface TargetAllocationUpdated {
-  eventType: 'TargetAllocationUpdated';
-  portfolioId: string;
-  allocations: AllocationItem[];
-  timestamp: Date;
+  // Allocation management
+  updateTargetAllocation(portfolioId: string, allocations: AllocationItem[]): TargetAllocation;
+  setThreshold(portfolioId: string, threshold: number): void;
 }
 ```
 
+**Service responsibilities:**
+- `analyzeRebalance`: fetches holdings from ANL-001, computes actual allocation, runs drift, generates trades.
+- `generateRebalanceTrades`: iterates `drift[]`, applies BR-2, BR-3, BR-5, and emits `ProposedTrade`.
+- `executeRebalance`: submits each `ProposedTrade` to the order service and returns `RebalanceResult`.
+
 ---
 
-## Business Rules
+## Section 9 — Data Lineage
 
-1. **Drift Calculation**
-   ```
-   drift = actual_percent - target_percent
-   ```
-    - Positive drift → overweight → SELL
-    - Negative drift → underweight → BUY
+```
+ANL-001 (Portfolio Metrics)
+  └── Portfolio holdings snapshot ──► ANL-002 (Rebalance)
+                                          │
+                                          ├── TargetAllocation (user-defined, persisted)
+                                          ├── Actual Allocation (computed from holdings × price)
+                                          ├── Drift (computed, BR-1)
+                                          ├── Proposed Trades (generated, BR-2..BR-5)
+                                          └── RebalanceResult (executed orders)
+```
 
-2. **Trade Decision**
-   ```
-   if |drift| > threshold → trade_needed
-   else → HOLD
-   ```
+**Upstream dependencies:**
+- ANL-001: holdings data, market prices, portfolio total value.
+- System config: `fee_rate` (0.3%), `min_trade_value` (100,000 VND), `threshold_default` (5%).
 
-3. **Trade Amount Calculation**
-   ```
-   drift_value = total_portfolio_value × (drift / 100)
-   trade_amount = abs(drift_value)
-   ```
+**No downstream BCs.** ANL-002 is a leaf in the analysis chain.
 
-4. **Fee Estimation**
-   ```
-   estimated_fee = trade_value × fee_rate (0.3%)
-   ```
+---
 
-5. **Execution Options**
-    - ALL_AT_ONCE: Execute all trades immediately
-    - GRADUAL: Spread trades over time to minimize impact
+## Section 10 — Service Algorithm Index & Screen Traceability
 
-6. **Constraints**
-    - Min trade value: 100.000 VND
-    - Max single trade: No limit
-    - Threshold range: 1-20%
+### Algorithm Index
+
+| ALGO ID | Name | Description | Business Rules |
+|---|---|---|---|
+| ALGO-ANL-006 | Drift Calculation | `drift = actual_pct − target_pct` per sector/asset | BR-1 |
+| ALGO-ANL-007 | Trade Signal Decision | `|drift| > threshold → BUY/SELL else HOLD` | BR-2 |
+| ALGO-ANL-008 | Trade Sizing | `trade_amount = abs(total_value × drift/100)` | BR-3, BR-5 |
+| ALGO-ANL-009 | Fee Estimation | `fee = trade_value × 0.003` | BR-4 |
+
+Trace: `fn-formula.md §6` (risk & drift metrics).
+
+### Screen Items Traceability
+
+ANL-002 is a simpler screen than ANL-001. Estimated 20–25 screen items:
+
+| # | Screen Item | Domain Concept |
+|---|---|---|
+| 1 | Page header: portfolio name | Domain context |
+| 2 | Target allocation table — sector column | `AllocationItem.targetName` |
+| 3 | Target allocation table — target % column | `AllocationItem.targetPercent` |
+| 4 | Target allocation table — actual % column | `actualAllocation` |
+| 5 | Target allocation table — drift % column | `DriftItem.drift` |
+| 6 | Drift threshold indicator (visual badge) | `TargetAllocation.threshold` |
+| 7 | Analyze button | triggers `RebalanceService.analyzeRebalance` |
+| 8 | Apply button (rebalance) | triggers `RebalanceService.executeRebalance` |
+| 9 | Cancel button | resets state to `INITIAL` |
+| 10 | Lock / unlock toggle (allocation editing) | guards `TargetAllocation` mutation |
+| 11 | Status indicator (INITIAL / ANALYZING / TRADES_PROPOSED / EXECUTING / COMPLETED / ERROR) | Domain State Machine §7 |
+| 12 | Summary card — max drift | `RebalanceAnalysis.maxDrift` |
+| 13 | Summary card — trades needed count | `RebalanceAnalysis.tradesNeeded` |
+| 14 | Summary card — estimated fee | `RebalanceAnalysis.estimatedFee` |
+| 15 | Proposed trades table — symbol | `ProposedTrade.symbol` |
+| 16 | Proposed trades table — action (BUY/SELL) | `ProposedTrade.action` |
+| 17 | Proposed trades table — quantity | `ProposedTrade.quantity` |
+| 18 | Proposed trades table — estimated value (VND) | `ProposedTrade.estimatedValue` |
+| 19 | Proposed trades table — estimated fee | `ProposedTrade.estimatedFee` |
+| 20 | Threshold input field (editable) | `TargetAllocation.threshold`, BR-6 |
+| 21 | Execution mode toggle (All-at-once / Gradual) | `RebalanceSummary.executionMode` |
+| 22 | Drift direction badge (OVER/UNDER/ON_TARGET) | `DriftItem.driftDirection` |
+| 23 | Proposed trades table — reason column | `ProposedTrade.reason` |
+| 24 | Total buy value summary | `RebalanceSummary.totalBuyValue` |
+| 25 | Total sell value summary | `RebalanceSummary.totalSellValue` |
 
 ---
 

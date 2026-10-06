@@ -1,147 +1,259 @@
 # CAS-001 — Domain Design
 
-**Screen:** Bảng điều khiển Dòng tiền
-**Bounded Context:** Cash Flow (CF) — Transactional sub-domain
-**Parent screen:** 01-phan-he-dong-tien.md
-**Damodaran Refs:** BC-14 (Portfolio NAV / liquidity position)
+## 1. Bounded Context & Sub-domain
 
----
+| Field | Value |
+|---|---|
+| Bounded Context | Cash Flow — Cash Dashboard |
+| Sub-domain | Cash Flow & Liquidity Management |
+| Sub-domain Type | Core |
+| Business Logic Pattern | Transaction Script |
+| Architecture | Layered |
+| Screen mapping | HOM-001 → CAS-001 (cash position detail); CAS-001 → CAS-002 (forecast), CAS-101 (source config) |
+| Damodaran Refs | BC-14 (Portfolio NAV / liquidity position) |
+| Parent screen | 01-phan-he-dong-tien.md |
 
-## Ubiquitous Language
+## 2. Domain Events
 
-| Term | VN | Type | Definition |
-|------|-----|------|------------|
-| `TaiKhoanNH` | Tài khoản NH | ValueObject | Ngân hàng + số TK được liên kết, ánh xạ tới TK kế toán 1111/1121 |
-| `BoLocTienTe` | Loại tiền | ValueObject | Filter tiền tệ: VND (default), USD, EUR; ảnh hưởng đơn vị hiển thị |
-| `TongSoDuKhaDung` | Tổng số dư KĐ | ValueObject | Tổng Σ số dư khả dụng của tất cả TK NH liên kết tại asOf cuối cùng |
-| `DongTienThuanLuyKe` | DT thuần LK | ValueObject | Tổng thu - tổng chi trong khoảng thời gian chọn |
-| `HeSoThanhToanNhanh` | HS thanh toán nhanh | ValueObject | (Tài sản lưu động - Hàng tồn kho) / Nợ ngắn hạn. Sourced from BCTC |
-| `HeSoTienMat` | HS tiền mặt | ValueObject | Tiền và tương đương tiền / Nợ ngắn hạn. Reflects immediate liquidity |
-| `NgayGiaoDich` | Ngày GD | ValueObject | Ngày giao dịch phát sinh trên sao kê NH |
-| `NoiDungGD` | Nội dung | ValueObject | Mô tả giao dịch (nội dung trên sao kê) |
-| `SoDuSauGD` | Số dư sau GD | ValueObject | Số dư sau mỗi giao dịch = số dư trước + thu - chi |
-| `NguonSo` | Nguồn số | ValueObject | Badge: Import (file CSV/JSON) hoặc Feed (Open Banking API). Xác định data lineage |
-| `accountId` | Mã tài khoản | ValueObject | Identifier của TK NH trong hệ thống |
-| `TyLePhanBo` | Tỷ lệ phân bổ | ValueObject | % số dư mỗi TK / Tổng số dư. Dùng cho donut chart |
+| Event | Description |
+|---|---|
+| `CashPositionRefreshed` | Balance was refreshed via feed or re-import |
+| `CashPositionImported` | Cash data was imported via CSV/JSON through DATA-03 |
+| `BankAccountLinked` | A bank account was linked; CF-01 tab and DATA-01 cell updated |
+| `BankAccountUnlinked` | A bank account was unlinked; CF-01 tab removed |
+| `LiquidityRatiosComputed` | Quick ratio and cash ratio computed from BCTC BC-3 |
 
----
+## 3. Core Domain Concepts
 
-## Use Cases
+| Concept | Description | Consistent with parent |
+|---|---|---|
+| `TaiKhoanNH` | Bank account (bank name + account number) mapped to GL account 1111/1121 | BC-14 |
+| `BoLocTienTe` | Currency filter: VND (default), USD, EUR; drives display unit | |
+| `TongSoDuKhaDung` | Sum of available balances across all linked bank accounts as of last asOf | BC-14 |
+| `DongTienThuanLuyKe` | Net cash flow = total inflows minus total outflows in the selected period | BC-14 |
+| `HeSoThanhToanNhanh` | Quick ratio = (Current Assets - Inventory) / Current Liabilities; sourced from BCTC BC-3 | BC-3, BC-14 |
+| `HeSoTienMat` | Cash ratio = (Cash + Short-term Deposits) / Current Liabilities; immediate liquidity | BC-3, BC-14 |
+| `NgayGiaoDich` | Transaction date from bank statement | |
+| `NguonSo` | Badge: IMPORT (CSV/JSON file) or FEED (Open Banking API); determines data lineage | |
+| `TyLePhanBo` | % of each account balance / total balance; used for donut chart | BC-14 |
 
-### UC-CF-001: Xem vị thế thanh khoản
-- **Actor:** CFO, KTT, GD
-- **Trigger:** Mở màn, click tab TK NH, thay đổi bộ lọc ngày
-- **Preconditions:** Đã SET-CF-01 (ít nhất 1 TK NH liên kết)
-- **Flow:**
-  1. Hệ thống load danh sách TK NH + số dư từ `/cf/position/summary`
-  2. Hệ thống load giao dịch theo khoảng thời gian (mặc định -30 ngày)
-  3. Tính tổng số dư khả dụng = Σ(SoDuKhaDung mỗi TK)
-  4. Tính DT thuần LK = Σ(SoTienThu - SoTienChi) trong dải
-  5. Tính Hệ số thanh toán nhanh từ BCTC cùng kỳ (BC-3)
-- **Postconditions:** Hiển thị donut phân bổ + cột Thu/Chi theo tuần + grid 20 dòng/trang
+## 4. Value Objects
 
-### UC-CF-002: Làm mới số dư
-- **Actor:** CFO, KTT
-- **Trigger:** Bấm "Làm mới số dư"
-- **Preconditions:** Có ít nhất 1 TK NH đã liên kết
-- **Flow:**
-  1. Gọi POST `/cf/position/refresh` — trigger feed hoặc import latest statement
-  2. Backend fetch từ Open Banking API hoặc parse import file mới nhất
-  3. Tính lại tổng số dư và update DATA-01 matrix cell NH
-  4. Nếu lệch BCTC > ngưỡng → banner vàng
-  5. Nếu lỗi feed → banner vàng với chi tiết lỗi
-- **Postconditions:** Số dư updated; domain event `CashPositionRefreshed` published; HOME KPI cập nhật
+| VO | Type | Fields / Definition |
+|---|---|---|
+| `TaiKhoanNH` | VO | `accountId: string`, `tenNganHang: string`, `soTaiKhoan: string`, `taiKhoanKeToan: '1111' \| '1121'` |
+| `BoLocTienTe` | enum | `VND \| USD \| EUR` |
+| `TongSoDuKhaDung` | VO | `value: number`, `asOf: string`, `currency: BoLocTienTe`, `accountCount: number` |
+| `DongTienThuanLuyKe` | VO | `value: number`, `fromDate: string`, `toDate: string`, `inflows: number`, `outflows: number` |
+| `HeSoThanhToanNhanh` | VO | `value: number`, `unit: 'times'`, `asOf: string`, `source: 'BCTC'` |
+| `HeSoTienMat` | VO | `value: number`, `unit: 'times'`, `asOf: string`, `source: 'BCTC'` |
+| `NgayGiaoDich` | VO | `date: string`, `label: string` |
+| `NoiDungGD` | VO | `text: string` |
+| `SoDuSauGD` | VO | `before: number`, `inflow: number`, `outflow: number`, `after: number` |
+| `NguonSo` | enum | `IMPORT \| FEED` |
+| `TyLePhanBo` | VO | `accountId: string`, `proportion: number`, `balance: number` |
 
-### UC-CF-003: Xuất dữ liệu thanh khoản
-- **Actor:** CFO, KTT
-- **Trigger:** Bấm "Xuất Excel"
-- **Preconditions:** Grid có dữ liệu
-- **Flow:**
-  1. FE gọi GET `/cf/position` với filter hiện tại
-  2. Backend trả về rows giao dịch + summary
-  3. FE generate .xlsx với columns: Ngày GD, Nội dung, Thu, Chi, Số dư, Nguồn
-- **Postconditions:** File .xlsx download về client
+## 5. Entity & Aggregate Root
 
----
+**Aggregate Root: `CashPosition`**
+- Primary read model for CAS-001
+- Composed from: list of `BankAccount` balances + aggregated `TongSoDuKhaDung` + `LiquidityRatios`
 
-## Key Calculations / Business Rules
+| Field | Type | Notes |
+|---|---|---|
+| `organizationId` | string | |
+| `totalAvailable` | number | Sum of all linked account available balances |
+| `netCashFlow` | number | DT thuan luy ke in selected date range |
+| `quickRatio` | number | From BCTC BC-3 |
+| `cashRatio` | number | From BCTC BC-3 |
+| `asOf` | string | ISO date of latest balance |
+| `currency` | BoLocTienTe | Default VND |
 
-### BC-14: Liquidity Ratios (Sourced from BCTC — BC-3)
+**Entity: `BankAccount`**
+- Linked bank account; sourced from CAS-101
 
-**Hệ số thanh toán nhanh (Quick Ratio):**
+| Field | Type | Notes |
+|---|---|---|
+| `accountId` | string | UUID, internal identifier |
+| `tenNganHang` | string | Bank name |
+| `soTaiKhoan` | string | 10-20 digits |
+| `tenChuTK` | string | Must match bank statement |
+| `taiKhoanKeToan` | string | 1111 or 1121 |
+| `availableBalance` | number | After pending deductions |
+| `trangThaiKetNoi` | ConnectionStatus | |
+| `lanDongBoCuoi` | string | ISO timestamp |
+| `nguonSo` | NguonSo | IMPORT or FEED |
+
+**Entity: `Transaction`**
+- Bank statement line item
+
+| Field | Type | Notes |
+|---|---|---|
+| `transactionId` | string | |
+| `accountId` | string | FK to BankAccount |
+| `transactionDate` | string | yyyy-MM-dd |
+| `description` | string | NoiDungGD |
+| `inflow` | number | SoTienThu |
+| `outflow` | number | SoTienChi |
+| `balanceAfter` | number | SoDuSauGD |
+| `source` | NguonSo | |
+
+## 6. Business Rules & Invariants
+
+**BC-14: Liquidity Ratios (Sourced from BCTC — BC-3)**
+
+**Quick Ratio (HeSoThanhToanNhanh):**
 ```
 HeSoThanhToanNhanh = (TaiSanLuongDong - HangTonKho) / NoNganHan
 ```
-- Inputs: TS lưu động (B01 dòng `112`), Hàng tồn kho (B01 dòng `152`), Nợ ngắn hạn (B01 dòng `311`)
-- Đơn vị: lần
+- Inputs: TS luong dong (B01 row 112), Hang ton kho (B01 row 152), No ngan han (B01 row 311)
+- Unit: times
 
-**Hệ số tiền mặt (Cash Ratio):**
+**Cash Ratio (HeSoTienMat):**
 ```
 HeSoTienMat = (TienMat + TienGuiNganHan) / NoNganHan
 ```
-- Inputs: Tiền mặt (B01 dòng `111`), Tiền gửi ngân hàng (B01 dòng `112`), Nợ ngắn hạn (B01 dòng `311`)
-- Đơn vị: lần
+- Inputs: Tien mat (B01 row 111), Tien gui NH (B01 row 112), No ngan han (B01 row 311)
+- Unit: times
 
-**Tổng số dư khả dụng:**
+**Available Balance:**
 ```
 TongSoDuKhaDung = Σ(accountId ∈ LinkedBankAccounts) SoDuHienTai(accountId)
 ```
-- Số dư khả dụng = số dư tài khoản trừ tiền đang chờ xử lý (pending)
-- Không khớp sổ kế toán 112 — chỉ phản ánh thanh khoản ngân hàng
+- Available balance = account balance minus pending items
+- Does NOT reconcile to GL 112 — reflects bank liquidity only
 
-**Quy tắc làm mới:**
-- `TuNgay` mặc định: hôm nay - 30 ngày
-- `DenNgay` mặc định: hôm nay
-- `TuNgay` ≤ `DenNgay` ≤ hôm nay (validation rule)
-- Stale: nếu `asOf` > 2 ngày → ô NH trên DATA-01 matrix hiển thị badge Stale
+**Validation Rules:**
+- `TuNgay` default: today - 30 days
+- `DenNgay` default: today
+- `TuNgay` ≤ `DenNgay` ≤ today
+- Stale threshold: if `asOf` > 2 days → NH cell on DATA-01 shows Stale badge
+- Reconciliation: if B03 `TienCuoiKy` differs from `TongSoDuKhaDung` by > threshold → yellow banner
 
----
+## 7. Domain State (LOCKED scenario)
 
-## Domain Events
+| State | Description |
+|---|---|
+| `INITIAL` | Screen loaded, no data fetched |
+| `LOADING` | Fetching accounts + summary + transactions |
+| `LOADED` | All data displayed |
+| `EMPTY` | No linked bank accounts |
+| `ERROR` | API error or all feeds failed |
+| `REFRESHING` | Refresh operation in progress |
 
-| Event | Trigger | Consumers |
-|-------|---------|-----------|
-| `CashPositionRefreshed` | POST `/cf/position/refresh` | DATA-01 (NH cell), HOME (KPI widget), CF-02 (opening balance) |
-| `CashPositionImported` | Import CSV/JSON via DATA-03 | DATA-01, CF-01 |
-| `BankAccountLinked` | SET-CF-01 save | CF-01 (adds tab), DATA-01 |
-| `BankAccountUnlinked` | SET-CF-01 delete | CF-01 (removes tab) |
-| `LiquidityRatiosComputed` | CF-01 load with BCTC available | HOME (KPI), CFN-002 (covenant) |
-
----
-
-## API Contract
-
-| Method | Resource | DTO | Notes |
-|--------|----------|-----|-------|
-| GET | `/cf/position` | `CashPositionQuery` → `CashPositionResponse[]` | ?accountId=, from=, to= |
-| GET | `/cf/position/summary` | `CashSummaryDTO` | Tổng số dư, DT thuần, hệ số thanh toán |
-| POST | `/cf/position/refresh` | `RefreshCommand` → `RefreshResult` | Trigger feed hoặc re-import |
-| GET | `/cf/transactions` | `TransactionQuery` → `TransactionDTO[]` | Grid pagination: page, size |
+## 8. Domain Service
 
 ```typescript
+// CAS-001 — CashPositionService
+
+interface CashPositionService {
+  // ALGO-CAS-001: Get aggregated cash position summary
+  getSummary(params: { currency?: BoLocTienTe }): Promise<CashSummaryDTO>
+
+  // ALGO-CAS-002: Get paginated transaction list
+  getTransactions(params: TransactionQuery): Promise<Page<TransactionDTO>>
+
+  // ALGO-CAS-003: Trigger balance refresh (feed or re-import)
+  refreshPosition(params: RefreshCommand): Promise<RefreshResult>
+
+  // ALGO-CAS-004: Export cash data to Excel
+  exportCashData(params: TransactionQuery): Promise<Blob>
+}
+
 interface CashSummaryDTO {
-  totalAvailable: number          // Tổng số dư KĐ (VND)
-  netCashFlow: number            // DT thuần LK trong dải
-  quickRatio: number             // Hệ số thanh toán nhanh (lần)
-  cashRatio: number              // Hệ số tiền mặt (lần)
-  asOf: string                  // ISO date số dư cuối
+  totalAvailable: number      // TongSoDuKhaDung (VND)
+  netCashFlow: number        // DongTienThuanLuyKe
+  quickRatio: number         // HeSoThanhToanNhanh (times)
+  cashRatio: number          // HeSoTienMat (times)
+  asOf: string               // ISO date of latest balance
+  currency: BoLocTienTe
+  accountCount: number
 }
 
-interface CashPositionQuery {
+interface TransactionQuery {
   accountId?: string
-  from: string                  // yyyy-MM-dd
-  to: string                  // yyyy-MM-dd
-  currency?: string            // VND (default), USD, EUR
+  from: string               // yyyy-MM-dd
+  to: string                 // yyyy-MM-dd
+  currency?: BoLocTienTe
+  page: number
+  size: number
 }
 
-interface TransactionDTO {
-  transactionId: string
-  accountId: string
-  transactionDate: string       // yyyy-MM-dd
-  description: string           // NoiDungGD
-  inflow: number               // SoTienThu
-  outflow: number              // SoTienChi
-  balanceAfter: number         // SoDuSauGD
-  source: 'IMPORT' | 'FEED'  // NguonSo
+interface RefreshCommand {
+  accountId?: string         // If omitted, refresh all
+  source?: NguonSo
+}
+
+interface RefreshResult {
+  success: boolean
+  updatedAccounts: number
+  errorCount: number
+  errors: string[]
 }
 ```
+
+## 9. Data Lineage
+
+### §6.1 Screen Item Traceability
+
+| Screen Item | Data Source | Field / API |
+|---|---|---|
+| Page title "Bang dieu khien Dong tien" | Static | I18N: `cas_001_title` |
+| Tab bank account selector | CAS-101 linked accounts | GET `/settings/cf/accounts` → `tenNganHang` |
+| Donut chart: phan bo TK NH | CAS-001 aggregated | TyLePhanBo per accountId |
+| KPI card: Tong so du Kha dung | CAS-001 summary | `CashSummaryDTO.totalAvailable` |
+| KPI card: DT thuan LK | CAS-001 summary | `CashSummaryDTO.netCashFlow` |
+| KPI card: He so TT nhanh | BCTC BC-3 | `CashSummaryDTO.quickRatio` |
+| KPI card: He so Tien mat | BCTC BC-3 | `CashSummaryDTO.cashRatio` |
+| KPI card: asOf timestamp | CAS-001 | `CashSummaryDTO.asOf` |
+| Filter: TuNgay date picker | UI state | Default: today - 30 days |
+| Filter: DenNgay date picker | UI state | Default: today |
+| Filter: Bo loc tien te | UI state | VND/USD/EUR |
+| Bar chart: Thu/Chi theo tuan | CAS-001 transactions | Week aggregates of inflow/outflow |
+| Transaction grid: Ngay GD | CAS-001 | `TransactionDTO.transactionDate` |
+| Transaction grid: Noi dung | CAS-001 | `TransactionDTO.description` |
+| Transaction grid: Thu | CAS-001 | `TransactionDTO.inflow` |
+| Transaction grid: Chi | CAS-001 | `TransactionDTO.outflow` |
+| Transaction grid: So du | CAS-001 | `TransactionDTO.balanceAfter` |
+| Transaction grid: Nguon | CAS-001 | `TransactionDTO.source` (IMPORT/FEED badge) |
+| Transaction grid: pagination | CAS-001 | Page 1-20, 20 rows per page |
+| Button: Lam moi so du | CAS-001 | POST `/cf/position/refresh` |
+| Button: Xuat Excel | CAS-001 | GET `/cf/position` + client-side xlsx |
+| Banner: Canh baolech B03 | CAS-001 + BCTC | `TienCuoiKy(B03)` vs `TongSoDuKhaDung` |
+| Banner: Loi feed | CAS-001 | `RefreshResult.errors` |
+| Empty state: Chua co TK | CAS-101 | No linked accounts |
+| Stale badge: TK NH | CAS-101 | `lanDongBoCuoi` > 48h |
+| Bank account tab list | CAS-101 | GET `/settings/cf/accounts` |
+
+### §6.2 Domain Traceability Summary
+
+| Direction | BC / Screen | Data Flow |
+|---|---|---|
+| **Produces for** | HOM-001 | Cash summary (KPI: totalAvailable, netCashFlow) |
+| **Produces for** | DATA-01 | Matrix cell NH (cash balance) |
+| **Consumes from** | CAS-101 | Bank account list + connection status + last sync |
+| **Consumes from** | BCTC BC-3 | Quick ratio, cash ratio, current period |
+| **Cross-checks with** | CAS-003 | B03 TienCuoiKy vs TongSoDuKhaDung |
+| **Triggers** | CAS-002 | Opening balance as SoDuDauKy |
+| **Traces to** | fn-formula.md §1 | BC-14 cash flow metrics (quick ratio, cash ratio, net cash flow) |
+
+### §6.3 I18N Key Coverage
+
+| Key Prefix | Coverage |
+|---|---|
+| `cas_001_` | All screen labels, KPI names, column headers, button labels |
+| `cf_dashboard_` | Section headers, empty state messages |
+| `cf_position_` | API field labels, error messages |
+| `cf_source_` | NguonSo badge labels (IMPORT, FEED) |
+| `cf_ratio_` | Ratio display labels and unit |
+| `common_date_` | Date format labels |
+| `common_action_` | Common action labels (refresh, export) |
+
+## 10. Service Algorithm Index
+
+| ALGO-ID | Method | Input | Output | File |
+|---|---|---|---|---|
+| ALGO-CAS-001 | `getCashPositionSummary` | `{ currency }` | `CashSummaryDTO` | `CashPositionService.getSummary()` |
+| ALGO-CAS-002 | `getTransactions` | `TransactionQuery` | `Page<TransactionDTO>` | `CashPositionService.getTransactions()` |
+| ALGO-CAS-003 | `refreshPosition` | `RefreshCommand` | `RefreshResult` | `CashPositionService.refreshPosition()` |
+| ALGO-CAS-004 | `exportCashData` | `TransactionQuery` | `Blob (.xlsx)` | `CashPositionService.exportCashData()` |

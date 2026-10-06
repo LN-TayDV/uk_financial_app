@@ -1,258 +1,257 @@
-# SET-001 — Domain Design (User Settings)
+# SET-001/b — Domain Design
 
-## Bounded Context: User Management
-
-## Ubiquitous Language
-
-| Term                  | Definition        |
-|-----------------------|-------------------|
-| User                  | Người dùng        |
-| Profile               | Thông tin cá nhân |
-| Notification Settings | Cài đặt thông báo |
-| Security Settings     | Cài đặt bảo mật   |
-| Session               | Phiên đăng nhập   |
+> **Bounded Context**: User Management (Supporting — Generic)
+> **Sub-domain**: User Profile
+> **Parent screen**: SET-001/a (Settings Hub)
+> **Screen mapping**: SET-001/a → [Profile Tab]
+> **Damodaran BC**: None (pure user management)
 
 ---
 
-## Aggregates
+## 1. Bounded Context & Sub-domain
 
-### User (Aggregate Root)
+| Field               | Value                                                                 |
+|---------------------|------------------------------------------------------------------------|
+| **Bounded Context**  | User Management (Supporting — Generic)                                     |
+| **Sub-domain**      | User Profile                                                           |
+| **Subdomain Type**  | Supporting                                                            |
+| **Business Logic Pattern** | Transaction Script (profile read + update)                  |
+| **Architecture**    | Layered (FE Vue-TS + BE Django DDD)                                    |
+| **Screen mapping**  | SET-001/a (Settings Hub) → [Profile Tab]                               |
+| **Damodaran BC**    | None                                                                  |
 
+---
+
+## 2. Domain Events
+
+| Event                | Description                                                    |
+|----------------------|----------------------------------------------------------------|
+| `ProfileLoaded`        | User profile fetched from backend                               |
+| `ProfileUpdated`       | User updated profile fields                                     |
+| `AvatarChanged`        | User uploaded new avatar                                        |
+| `EmailVerified`        | Email verification completed                                    |
+| `PhoneVerified`        | Phone verification completed                                   |
+
+---
+
+## 3. Core Domain Concepts
+
+| Concept               | Description                                                    | Damodaran BC |
+|-----------------------|----------------------------------------------------------------|--------------|
+| **User**               | Người dung duoc xac thuc                                        | —            |
+| **UserProfile**        | Thông tin ca nhan: fullName, phone, DOB, address               | —            |
+| **AvatarUrl**          | URL cua avatar nguoi dung                                      | —            |
+| **EmailVerified**      | Email da duoc xac thuc                                        | —            |
+| **PhoneVerified**      | So dien thoai da duoc xac thuc                                | —            |
+
+---
+
+## 4. Value Objects
+
+### UserProfileVO
 ```typescript
-interface User {
+interface UserProfileVO {
   id: string;
   email: string;
-  password: string;
-  
-  // Profile
   fullName: string;
   phone?: string;
-  dateOfBirth?: Date;
+  dateOfBirth?: string;
   address?: string;
   avatarUrl?: string;
-  
-  // Settings
-  notificationSettings: NotificationSettings;
-  securitySettings: SecuritySettings;
-  
-  // Status
-  status: UserStatus;
   emailVerified: boolean;
   phoneVerified: boolean;
-  
-  // Timestamps
-  createdAt: Date;
-  updatedAt: Date;
+  status: UserStatus;
+  updatedAt: string;
 }
 
 type UserStatus = 'ACTIVE' | 'SUSPENDED' | 'DELETED';
 ```
 
-### NotificationSettings Value Object
-
+### ProfileUpdateVO
 ```typescript
-interface NotificationSettings {
-  // Email
-  emailOrder: boolean;
-  emailDividend: boolean;
-  emailWeeklyReport: boolean;
-  emailMonthlyReport: boolean;
-  emailPromotions: boolean;
-  
-  // Push
-  pushOrder: boolean;
-  pushDividend: boolean;
-  pushPriceAlert: boolean;
-  pushNews: boolean;
-  
-  // SMS
-  smsOtp: boolean;
-  smsSecurity: boolean;
-}
-```
-
-### SecuritySettings Value Object
-
-```typescript
-interface SecuritySettings {
-  twoFactorEnabled: boolean;
-  twoFactorMethod: 'SMS' | 'APP';
-  twoFactorPhone?: string;
-  lastPasswordChange?: Date;
-}
-```
-
-### Session Entity
-
-```typescript
-interface Session {
-  id: string;
-  userId: string;
-  device: string;
-  browser: string;
-  os: string;
-  ipAddress: string;
-  userAgent: string;
-  isCurrent: boolean;
-  createdAt: Date;
-  expiresAt: Date;
-  lastActiveAt: Date;
-}
-```
-
----
-
-## Domain Services
-
-```typescript
-class UserService {
-  // Profile
-  getProfile(userId: string): User;
-  updateProfile(userId: string, data: ProfileUpdate): User;
-  uploadAvatar(userId: string, file: File): string;
-  
-  // Notifications
-  getNotificationSettings(userId: string): NotificationSettings;
-  updateNotificationSettings(userId: string, settings: NotificationSettings): NotificationSettings;
-  
-  // Security
-  changePassword(userId: string, currentPassword: string, newPassword: string): void;
-  enableTwoFactor(userId: string, method: 'SMS' | 'APP'): TwoFactorSetup;
-  disableTwoFactor(userId: string): void;
-  getSessions(userId: string): Session[];
-  revokeSession(sessionId: string): void;
-  revokeAllSessions(userId: string): void;
-}
-
-interface ProfileUpdate {
+interface ProfileUpdateVO {
   fullName?: string;
   phone?: string;
-  dateOfBirth?: Date;
+  dateOfBirth?: string;
   address?: string;
 }
 ```
 
 ---
 
-## Domain Events
+## 5. Entity & Aggregate Root
+
+### User (Aggregate Root)
 
 ```typescript
-interface ProfileUpdated {
-  eventType: 'ProfileUpdated';
-  userId: string;
-  fields: string[];
-  timestamp: Date;
-}
+class User {
+  id: string;
+  email: string;
+  password: string;   // hashed, never exposed
 
-interface AvatarChanged {
-  eventType: 'AvatarChanged';
-  userId: string;
-  oldUrl?: string;
-  newUrl: string;
-  timestamp: Date;
-}
+  // Profile
+  fullName: string;
+  phone?: string;
+  dateOfBirth?: string;
+  address?: string;
+  avatarUrl?: string;
 
-interface PasswordChanged {
-  eventType: 'PasswordChanged';
-  userId: string;
-  timestamp: Date;
-}
+  // Status
+  emailVerified: boolean;
+  phoneVerified: boolean;
+  status: UserStatus;
 
-interface TwoFactorEnabled {
-  eventType: 'TwoFactorEnabled';
-  userId: string;
-  method: 'SMS' | 'APP';
-  timestamp: Date;
-}
+  // Audit
+  createdAt: string;
+  updatedAt: string;
 
-interface TwoFactorDisabled {
-  eventType: 'TwoFactorDisabled';
-  userId: string;
-  timestamp: Date;
-}
-
-interface SessionRevoked {
-  eventType: 'SessionRevoked';
-  userId: string;
-  sessionId: string;
-  timestamp: Date;
+  // Methods
+  updateProfile(data: ProfileUpdateVO): void;
+  uploadAvatar(url: string): void;
 }
 ```
 
 ---
 
-## Business Rules
+## 6. Business Rules & Invariants
 
-1. **Password Policy**
-    - Min 8 characters
-    - At least 1 uppercase letter
-    - At least 1 number
-    - Cannot reuse last 5 passwords
-
-2. **Two-Factor Authentication**
-    - Method: SMS or Authenticator App
-    - Required for: Password change, withdrawal
-    - SMS: 6-digit code, expires in 5 minutes
-
-3. **Session Management**
-    - Max 5 active sessions
-    - Session expires after 30 days of inactivity
-    - Can revoke individual sessions or all at once
-
-4. **Avatar**
-    - Max size: 5MB
-    - Formats: JPG, PNG, GIF
-    - Auto-resize to 200x200px
+| ID            | Rule                                                              | Severity |
+|---------------|-------------------------------------------------------------------|----------|
+| BR-SET001B-01 | Email must be valid format                                       | CRITICAL |
+| BR-SET001B-02 | Phone must be valid VN format                                    | WARNING  |
+| BR-SET001B-03 | Avatar: max 5MB, JPG/PNG/GIF only                               | WARNING  |
+| BR-SET001B-04 | Avatar auto-resized to 200x200px                                 | WARNING  |
+| BR-SET001B-05 | FullName required and non-empty                                  | CRITICAL |
+| BR-SET001B-06 | dateOfBirth must be in the past                                 | WARNING  |
 
 ---
 
-## API Contract
+## 7. Domain State
 
-### Profile Endpoints
+**Screen State Machine:**
 
-```typescript
-// GET /api/users/profile
-// Response: User
+| State          | Description                                      |
+|----------------|--------------------------------------------------|
+| `INITIAL`      | Tab selected, profile not yet fetched                 |
+| `LOADING`      | GET profile in-flight                             |
+| `LOADED`       | Profile form displayed                           |
+| `DIRTY`        | User changed fields, save available               |
+| `SAVING`       | PUT profile in-flight                           |
+| `SAVED`        | Save confirmed                                  |
+| `UPLOADING`    | Avatar upload in progress                        |
+| `ERROR`        | API error                                       |
 
-// PUT /api/users/profile
-// Request: ProfileUpdate
-// Response: User
+---
 
-// POST /api/users/avatar
-// Request: FormData (file)
-// Response: { url: string }
-```
-
-### Notifications Endpoints
-
-```typescript
-// GET /api/users/notifications
-// Response: NotificationSettings
-
-// PUT /api/users/notifications
-// Request: NotificationSettings
-// Response: NotificationSettings
-```
-
-### Security Endpoints
+## 8. Domain Service
 
 ```typescript
-// PUT /api/users/password
-// Request: { currentPassword: string, newPassword: string }
+class UserProfileService {
+  /**
+   * UC-SET001B-001: Get user profile
+   */
+  getProfile(userId: string): UserProfileVO;
 
-// GET /api/users/2fa
-// Response: SecuritySettings
+  /**
+   * UC-SET001B-002: Update user profile
+   */
+  updateProfile(userId: string, data: ProfileUpdateVO): UserProfileVO;
 
-// POST /api/users/2fa/enable
-// Request: { method: 'SMS' | 'APP' }
-// Response: TwoFactorSetup
+  /**
+   * UC-SET001B-003: Upload avatar
+   */
+  uploadAvatar(userId: string, file: File): string;
 
-// DELETE /api/users/2fa
+  /**
+   * UC-SET001B-004: Verify email
+   */
+  verifyEmail(userId: string, code: string): void;
 
-// GET /api/sessions
-// Response: Session[]
-
-// DELETE /api/sessions/:id
-
-// DELETE /api/sessions (revoke all)
+  /**
+   * UC-SET001B-005: Verify phone
+   */
+  verifyPhone(userId: string, code: string): void;
+}
 ```
+
+---
+
+## 9. Data Lineage
+
+```
+User domain: User aggregate
+  └─ User (aggregate root)
+      ├─ id, email, fullName → SET-001/b
+      ├─ phone, dateOfBirth, address → SET-001/b
+      ├─ avatarUrl → SET-001/b
+      └─ emailVerified, phoneVerified → SET-001/b
+
+Avatar storage: S3/CDN
+  └─ avatarUrl → User.avatarUrl → SET-001/b
+```
+
+---
+
+## §6.1 Screen Item Traceability
+
+> **Screen**: SET-001/b — Profile Tab
+> **Screen Type**: S2 Detail Tab | **Density**: D2 | **Anchor**: profileForm
+> **Screen Role**: detail-tab | **Pattern**: PATTERN-006 (Form with Sections)
+
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction | BC |
+|---|---|---|---|---|---|---|---|---|
+| 1 | profileForm | FORM | UserProfileVO — form thong tin ca nhan | UserProfileDTO | UC-SET001B-001 | LOADED | — | — |
+| 2 | avatarDisplay | DISPLAY | User.avatarUrl — avatar hien tai | UserProfileDTO.avatarUrl | UC-SET001B-001 | LOADED | — | — |
+| 3 | avatarUpload | COMMAND | UploadAvatar command — tai avatar moi | — | UC-SET001B-003 | LOADED | Click → uploading | — |
+| 4 | emailDisplay | DISPLAY | User.email — email | UserProfileDTO.email | UC-SET001B-001 | LOADED | — | — |
+| 5 | emailVerifiedBadge | STATUS | emailVerified=true — da xac thuc | UserProfileDTO.emailVerified | UC-SET001B-001 | LOADED | — | — |
+| 6 | emailUnverifiedBadge | STATUS | emailVerified=false — chua xac thuc | UserProfileDTO.emailVerified | UC-SET001B-001 | LOADED | — | — |
+| 7 | fullNameInput | INPUT | User.fullName — ho va ten | ProfileUpdateDTO.fullName | UC-SET001B-002 | LOADED | Change → dirty | — |
+| 8 | phoneInput | INPUT | User.phone — so dien thoai | ProfileUpdateDTO.phone | UC-SET001B-002 | LOADED | Change → dirty | — |
+| 9 | phoneVerifiedBadge | STATUS | phoneVerified=true | UserProfileDTO.phoneVerified | UC-SET001B-001 | LOADED | — | — |
+| 10 | dateOfBirthInput | INPUT | User.dateOfBirth — ngay sinh | ProfileUpdateDTO.dateOfBirth | UC-SET001B-002 | LOADED | Change → dirty | — |
+| 11 | addressInput | INPUT | User.address — dia chi | ProfileUpdateDTO.address | UC-SET001B-002 | LOADED | Change → dirty | — |
+| 12 | saveBtn | COMMAND | UpdateProfile command — luu | — | UC-SET001B-002 | DIRTY | Click → saving | — |
+| 13 | cancelBtn | COMMAND | DiscardChanges command — huy | — | UC-SET001B-002 | DIRTY | Click → reset | — |
+| 14 | loadingSkeleton | FEEDBACK | Form skeleton | — | UC-SET001B-001 | LOADING | — | — |
+| 15 | savedIndicator | FEEDBACK | Save confirmed | — | UC-SET001B-002 | SAVED | — | — |
+| 16 | errorState | FEEDBACK | Error message | — | UC-SET001B-002 | ERROR | — + retry | — |
+
+**Total: 16 screen items. Target: >= 10. Status: PASS.**
+
+---
+
+## §6.2 Domain Traceability Summary
+
+| Domain Concept    | Source Entity  | DTO                  | Screen Item(s)  |
+|------------------|---------------|----------------------|----------------|
+| User profile      | UM.User       | UserProfileDTO        | #1, #4, #7-#11 |
+| Avatar           | User.avatarUrl | UserProfileDTO       | #2, #3         |
+| Email verified    | User.emailVerified | UserProfileDTO  | #5, #6         |
+| Phone verified    | User.phoneVerified | UserProfileDTO | #9             |
+
+---
+
+## §6.3 I18N Key Coverage
+
+| Key                       | Screen Item      | Status |
+|---------------------------|-----------------|--------|
+| `SET.profile.title`       | profileForm     | OK     |
+| `SET.profile.fullName`    | fullNameInput   | OK     |
+| `SET.profile.email`       | emailDisplay    | OK     |
+| `SET.profile.phone`        | phoneInput      | OK     |
+| `SET.profile.dob`        | dateOfBirthInput | OK    |
+| `SET.profile.address`      | addressInput    | OK     |
+| `SET.profile.avatar`      | avatarDisplay   | OK     |
+| `SET.profile.save`        | saveBtn         | OK     |
+| `SET.profile.cancel`      | cancelBtn       | OK     |
+
+---
+
+## §10 Service Algorithm Index
+
+| ALGO-ID         | Service Method     | Input       | Output             | File |
+|-----------------|------------------|-------------|--------------------|------|
+| ALGO-SET001B-001 | getProfile         | userId      | UserProfileVO      | domain/service/ALGO-SET001B-001_get-profile.md |
+| ALGO-SET001B-002 | updateProfile     | userId, ProfileUpdateVO | UserProfileVO | domain/service/ALGO-SET001B-002_update-profile.md |
+| ALGO-SET001B-003 | uploadAvatar      | userId, File | string (url)       | domain/service/ALGO-SET001B-003_upload-avatar.md |

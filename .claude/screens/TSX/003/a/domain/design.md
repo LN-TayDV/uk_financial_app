@@ -73,3 +73,73 @@ interface CompareResult {
   cagr?: number; ttm?: number;
 }
 ```
+
+---
+
+## §6.1 Screen Item Traceability
+
+> **Screen**: TSX-003/a — Period Comparison (YoY/TTM/CAGR)
+> **Screen Type**: S1 Analysis | **Density**: D1 | **Anchor**: comparisonTable
+> **Screen Role**: main | **Pattern**: PATTERN-007 (List Table + Action Bar)
+
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction | BC |
+|---|---|---|---|---|---|---|---|---|
+| 1 | comparisonTitle | DISPLAY | Page title - So sanh ky | — | — | Static | — | BC-3 |
+| 2 | metricSelector | COMMAND | MetricIds[] — chi tieu so sanh | CompareQuery.metricIds | UC-TSX-003 | LOADED | Select metrics | BC-5 |
+| 3 | comparisonTypeSelector | COMMAND | YoY/TTM/CAGR selection | CompareQuery.type | UC-TSX-003 | LOADED | Click → re-fetch | BC-3 |
+| 4 | periodASelector | COMMAND | Period A (kyA) | CompareQuery.kyA | UC-TSX-003 | LOADED | Change → re-fetch | BC-3 |
+| 5 | periodBSelector | COMMAND | Period B (kyB) | CompareQuery.kyB | UC-TSX-003 | LOADED | Change → re-fetch | BC-3 |
+| 6 | fromPeriodInput | INPUT | From period (for CAGR) | CompareQuery.from | UC-TSX-003 | LOADED | Change → re-fetch | BC-3 |
+| 7 | toPeriodInput | INPUT | To period (for CAGR) | CompareQuery.to | UC-TSX-003 | LOADED | Change → re-fetch | BC-3 |
+| 8 | grainSelector | COMMAND | Grain (M/Q/Y) | CompareQuery.grain | UC-TSX-003 | LOADED | Change → re-fetch | BC-3 |
+| 9 | comparisonTable | TABLE | CompareResult[] — bang so sanh | CompareResult[] | UC-TSX-003 | LOADED | — | BC-5 |
+| 10 | metricNameCol | DISPLAY | CompareResult.metricId — ten chi tieu | CompareResult.metricId | UC-TSX-003 | LOADED | — | BC-5 |
+| 11 | valueACol | DISPLAY | CompareResult.valueA — gia tri ky A | CompareResult.valueA | UC-TSX-003 | LOADED | — | BC-3 |
+| 12 | valueBCol | DISPLAY | CompareResult.valueB — gia tri ky B | CompareResult.valueB | UC-TSX-003 | LOADED | — | BC-3 |
+| 13 | deltaCol | DISPLAY | CompareResult.delta — chenh lenh | CompareResult.delta | UC-TSX-003 | LOADED | — | BC-5 |
+| 14 | deltaPctCol | DISPLAY | CompareResult.deltaPct — % chenh lenh | CompareResult.deltaPct | UC-TSX-003 | LOADED | — | BC-5 |
+| 15 | cagrCol | DISPLAY | CompareResult.cagr — CAGR ky | CompareResult.cagr | UC-TSX-003 | LOADED | — | BC-5 |
+| 16 | ttmCol | DISPLAY | CompareResult.ttm — TTM | CompareResult.ttm | UC-TSX-003 | LOADED | — | BC-3 |
+| 17 | positiveDelta | STATUS | Delta > 0 — xanh | CompareResult.delta > 0 | UC-TSX-003 | LOADED | — | BC-5 |
+| 18 | negativeDelta | STATUS | Delta < 0 — do | CompareResult.delta < 0 | UC-TSX-003 | LOADED | — | BC-5 |
+| 19 | exportBtn | COMMAND | Export comparison to XLSX | — | UC-TSX-004 | LOADED | Click → export | — |
+| 20 | loadingState | FEEDBACK | Comparison loading | — | UC-TSX-003 | LOADING | — | — |
+| 21 | errorState | FEEDBACK | Error message | — | UC-TSX-003 | ERROR | — + retry | — |
+
+**Total: 21 screen items. Target: >= 10. Status: PASS.**
+
+---
+
+## §6.2 Domain Traceability Summary
+
+| Domain Concept       | Source Entity     | DTO                  | Screen Item(s)    |
+|-------------------|-----------------|----------------------|------------------|
+| Period spine        | DAT.Period       | CompareQuery.kyA/kyB  | #4, #5         |
+| Grain (M/Q/Y)      | CompareQuery     | CompareQuery.grain     | #8              |
+| Metric selection    | ANL domain      | CompareQuery.metricIds | #2              |
+| Comparison results  | CompareResult   | CompareResult[]       | #9-#18         |
+| Delta calculations  | CompareResult   | delta, deltaPct       | #13, #14        |
+| CAGR              | CompareResult   | cagr                  | #15             |
+| TTM               | CompareResult   | ttm                   | #16             |
+
+---
+
+## §6.3 I18N Key Coverage
+
+| Key                           | Screen Item           | Status |
+|------------------------------|---------------------|--------|
+| `TSX.comparison.title`          | comparisonTitle     | OK     |
+| `TSX.comparison.metrics`        | metricSelector      | OK     |
+| `TSX.comparison.type`         | comparisonTypeSelector | OK     |
+| `TSX.comparison.periodA`      | periodASelector    | OK     |
+| `TSX.comparison.periodB`      | periodBSelector    | OK     |
+| `TSX.comparison.export`       | exportBtn          | OK     |
+
+---
+
+## §10 Service Algorithm Index
+
+| ALGO-ID        | Service Method      | Input          | Output           | File |
+|---------------|------------------|----------------|------------------|------|
+| ALGO-TSX003-001 | comparePeriods   | CompareQuery    | CompareResult[]    | domain/service/ALGO-TSX003-001_compare-periods.md |
+| ALGO-TSX003-002 | calculateCagr   | from, to, values | number         | domain/service/ALGO-TSX003-002_calculate-cagr.md |

@@ -321,7 +321,51 @@ TAX-001 display:
 
 ---
 
-## 10. Service Algorithm Index
+---
+
+## §6.2 Domain Traceability Summary
+
+| Domain Concept              | Source Entity       | DTO                    | Screen Item(s)   |
+|--------------------------|--------------------|------------------------|-----------------|
+| Tax liability (0.1%)       | TaxSummary          | TaxSummaryDTO           | #3              |
+| Realized gains             | TaxSummary          | TaxSummaryDTO           | #4              |
+| Unrealized gains           | TaxSummary          | TaxSummaryDTO           | #5              |
+| Paid tax                  | TaxSummary          | TaxSummaryDTO           | #6              |
+| Tax lots                  | TAX.TaxLot         | TaxLotDTO[]             | #11-#18        |
+| Cost basis                 | TaxLot.costBasis   | TaxLotDTO               | #14             |
+| Market value               | TaxLot.marketValue | TaxLotDTO               | #15             |
+| Gain/loss                  | TaxLot.gainLoss    | TaxLotDTO               | #16             |
+| Holding term               | TaxLot.holdingTerm | TaxLotDTO               | #17             |
+| Wash status               | TaxLot.washStatus  | TaxLotDTO               | #18             |
+| Wash sales                | TAX.WashSale       | WashSaleDTO[]           | #19             |
+| Harvesting opportunities  | TAX.HarvestingOpportunity | HarvestingOpportunityDTO[] | #20          |
+
+---
+
+## §6.3 I18N Key Coverage
+
+| Key                           | Screen Item          | Status |
+|-------------------------------|--------------------|--------|
+| `TAX.dashboard.title`           | headerTitle        | OK     |
+| `TAX.kpi.taxLiabilities`       | kpiTaxLiabilities  | OK     |
+| `TAX.kpi.realizedGains`         | kpiRealizedGains   | OK     |
+| `TAX.kpi.unrealizedGains`      | kpiUnrealizedGains | OK     |
+| `TAX.kpi.paidTax`               | kpiPaidTax         | OK     |
+| `TAX.tabs.taxLots`            | tabTaxLots         | OK     |
+| `TAX.tabs.washSales`           | tabWashSales       | OK     |
+| `TAX.tabs.harvesting`           | tabHarvesting       | OK     |
+| `TAX.tabs.reports`             | tabReports         | OK     |
+| `TAX.lots.symbol`               | lotSymbol          | OK     |
+| `TAX.lots.costBasis`            | lotCostBasis       | OK     |
+| `TAX.lots.marketValue`          | lotMarketValue     | OK     |
+| `TAX.lots.gainLoss`             | lotGainLoss        | OK     |
+| `TAX.lots.holdingTerm`         | lotHoldingTerm     | OK     |
+| `TAX.lots.washStatus`          | lotWashStatus      | OK     |
+| `TAX.harvest.execute`           | harvestBtn          | OK     |
+
+---
+
+## §10 Service Algorithm Index
 
 | ALGO-ID | Service Method | Input | Output | File |
 |---|---|---|---|---|

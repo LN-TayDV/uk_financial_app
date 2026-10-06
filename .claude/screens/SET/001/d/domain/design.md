@@ -1,80 +1,328 @@
-# SET-001d — Domain Design
+# SET-001/d — Domain Design
 
-**Screen:** SET-001d — Security Tab
-**Bounded Context:** User Management (Supporting — Generic)
-**Parent screen:** SET-001/a (Settings)
-
----
-
-## Use Cases
-
-### UC-SET-020: Change Password
-**Actor:** Any user
-**Trigger:** Click "Lưu thay đổi" in password section
-**Precondition:** Current password verified
-**Postcondition:** Password updated, all other sessions invalidated
-
-#### Flow
-1. User enters current + new + confirm password
-2. Validate: current password matches hash
-3. Validate: new password min 8 chars, 1 uppercase, 1 number
-4. Validate: new = confirm
-5. Hash new password (bcrypt)
-6. `PUT /api/users/:id/password`
-7. Invalidate all sessions except current
-8. Emit `PasswordChanged`
-
-### UC-SET-021: Enable 2FA
-**Actor:** Any user
-**Trigger:** Toggle 2FA on
-**Postcondition:** 2FA enabled with SMS
-
-#### Flow
-1. User enters phone number
-2. Send OTP via SMS
-3. User enters OTP
-4. Verify OTP
-5. `PUT /api/users/:id/2fa` (enable)
-6. Emit `TwoFactorEnabled`
-
-### UC-SET-022: Disable 2FA
-**Actor:** Any user
-**Trigger:** Click "Tắt 2FA"
-**Precondition:** Current password required
-**Flow:**
-1. User enters current password
-2. Verify password
-3. `PUT /api/users/:id/2fa` (disable)
-4. Emit `TwoFactorDisabled`
-
-### UC-SET-023: Revoke Session
-**Actor:** Any user
-**Trigger:** Click "Thu hồi" on session row
-**Precondition:** Cannot revoke current session
-**Flow:**
-1. `DELETE /api/sessions/:id`
-2. Emit `SessionRevoked`
+> **Bounded Context**: User Management (Supporting — Generic)
+> **Sub-domain**: Security & Session Management
+> **Parent screen**: SET-001/a (Settings Hub)
+> **Screen mapping**: SET-001/a → [Security Tab]
+> **Damodaran BC**: None (pure user management)
 
 ---
 
-## Validation Rules
+## 1. Bounded Context & Sub-domain
 
-| Rule                          | Message                               | Domain Rule    |
-|-------------------------------|---------------------------------------|---------------|
-| currentPassword matches hash   | "Mật khẩu hiện tại không đúng"      | BR-SET-001    |
-| newPassword min 8 chars        | "Mật khẩu phải có ít nhất 8 ký tự" | BR-SET-002    |
-| newPassword 1 uppercase        | "Mật khẩu phải có ít nhất 1 chữ hoa" | BR-SET-002 |
-| newPassword 1 number           | "Mật khẩu phải có ít nhất 1 số"    | BR-SET-002    |
-| confirmPassword = newPassword  | "Xác nhận mật khẩu không khớp"      | BR-SET-003    |
+| Field               | Value                                                                 |
+|---------------------|------------------------------------------------------------------------|
+| **Bounded Context**  | User Management (Supporting — Generic)                                     |
+| **Sub-domain**      | Security & Session Management                                            |
+| **Subdomain Type**  | Supporting                                                            |
+| **Business Logic Pattern** | Transaction Script (password/2FA/session management)           |
+| **Architecture**    | Layered (FE Vue-TS + BE Django DDD)                                    |
+| **Screen mapping**  | SET-001/a (Settings Hub) → [Security Tab]                              |
+| **Damodaran BC**    | None                                                                  |
 
 ---
 
-## API Contract
+## 2. Domain Events
 
-| Method | Resource                      | DTO                              |
-|--------|-------------------------------|----------------------------------|
-| PUT    | `/api/users/:id/password`     | `ChangePasswordDTO`              |
-| PUT    | `/api/users/:id/2fa`          | `TwoFactorSettingsDTO`          |
-| GET    | `/api/sessions`               | `SessionDTO[]`                  |
-| DELETE | `/api/sessions/:id`           | void                            |
-| POST   | `/api/auth/verify-otp`         | `VerifyOTPRequest` → void      |
+| Event                | Description                                                    |
+|----------------------|----------------------------------------------------------------|
+| `PasswordChanged`       | User changed password                                          |
+| `TwoFactorEnabled`      | 2FA enabled successfully                                       |
+| `TwoFactorDisabled`     | 2FA disabled by user                                          |
+| `SessionRevoked`       | Individual session revoked                                    |
+| `AllSessionsRevoked`    | All sessions except current revoked                           |
+| `OtpSent`             | OTP sent to phone for 2FA setup                               |
+
+---
+
+## 3. Core Domain Concepts
+
+| Concept               | Description                                                    | Damodaran BC |
+|-----------------------|----------------------------------------------------------------|--------------|
+| **Password**           | Hashed credential (bcrypt)                                     | —            |
+| **PasswordPolicy**     | Min 8 chars, 1 uppercase, 1 number, no reuse last 5           | —            |
+| **TwoFactor**          | 2FA: SMS (OTP) or App (TOTP)                                 | —            |
+| **Session**            | Active login session with device/browser/IP info                | —            |
+| **OtpCode**            | 6-digit SMS code, expires in 5 minutes                         | —            |
+| **CurrentSession**      | The active session being used                                   | —            |
+
+---
+
+## 4. Value Objects
+
+### ChangePasswordVO
+```typescript
+interface ChangePasswordVO {
+  currentPassword: string;
+  newPassword: string;
+  confirmPassword: string;
+}
+```
+
+### TwoFactorSettingsVO
+```typescript
+interface TwoFactorSettingsVO {
+  enabled: boolean;
+  method: 'SMS' | 'APP';
+  phone?: string;
+  lastEnabledAt?: string;
+}
+```
+
+### SessionVO
+```typescript
+interface SessionVO {
+  id: string;
+  userId: string;
+  device: string;
+  browser: string;
+  os: string;
+  ipAddress: string;
+  userAgent: string;
+  isCurrent: boolean;
+  createdAt: string;
+  expiresAt: string;
+  lastActiveAt: string;
+}
+```
+
+### OtpRequestVO
+```typescript
+interface OtpRequestVO {
+  phone: string;
+  purpose: 'ENABLE_2FA' | 'DISABLE_2FA' | 'PASSWORD_CHANGE';
+}
+```
+
+---
+
+## 5. Entity & Aggregate Root
+
+### User (Aggregate Root) — Security Settings
+
+```typescript
+class User {
+  id: string;
+  email: string;
+  passwordHash: string;
+
+  // Security
+  twoFactorEnabled: boolean;
+  twoFactorMethod?: 'SMS' | 'APP';
+  twoFactorPhone?: string;
+  lastPasswordChange?: string;
+  passwordHistory: string[];  // last 5 hashes
+
+  // Methods
+  changePassword(current: string, newPw: string): void;
+  enableTwoFactor(method: 'SMS' | 'APP', phone: string): void;
+  disableTwoFactor(): void;
+}
+```
+
+### Session (Entity)
+
+```typescript
+class Session {
+  id: string;
+  userId: string;
+  device: string;
+  browser: string;
+  os: string;
+  ipAddress: string;
+  userAgent: string;
+  isCurrent: boolean;
+  createdAt: string;
+  expiresAt: string;
+  lastActiveAt: string;
+
+  // Methods
+  revoke(): void;
+  isExpired(): boolean;
+  isActive(): boolean;
+}
+```
+
+---
+
+## 6. Business Rules & Invariants
+
+| ID            | Rule                                                              | Severity |
+|---------------|-------------------------------------------------------------------|----------|
+| BR-SET001D-01 | New password: min 8 chars, 1 uppercase, 1 number                 | CRITICAL |
+| BR-SET001D-02 | Cannot reuse last 5 passwords                                    | CRITICAL |
+| BR-SET001D-03 | Confirm password must match new password                          | CRITICAL |
+| BR-SET001D-04 | Current password must be verified before change                   | CRITICAL |
+| BR-SET001D-05 | Password change invalidates all other sessions                    | CRITICAL |
+| BR-SET001D-06 | Cannot revoke current session                                    | CRITICAL |
+| BR-SET001D-07 | Max 5 active sessions per user                                   | WARNING  |
+| BR-SET001D-08 | OTP expires in 5 minutes                                         | CRITICAL |
+| BR-SET001D-09 | OTP is 6 digits                                                  | CRITICAL |
+| BR-SET001D-10 | Disable 2FA requires password verification                       | CRITICAL |
+
+---
+
+## 7. Domain State
+
+**Screen State Machine:**
+
+| State          | Description                                      |
+|----------------|--------------------------------------------------|
+| `INITIAL`      | Tab selected, settings/sessions not yet fetched     |
+| `LOADING`      | GET settings + sessions in-flight                   |
+| `LOADED`       | Password form + 2FA + sessions displayed           |
+| `PASSWORD_DIRTY` | Password fields modified                         |
+| `CHANGING_PASSWORD` | PUT password in-flight                        |
+| `PASSWORD_CHANGED` | Password changed, sessions invalidated           |
+| `ENABLING_2FA` | OTP sent, awaiting verification                    |
+| `DISABLING_2FA` | Password verified, disabling 2FA                   |
+| `REVOKING_SESSION` | DELETE session in-flight                        |
+| `ERROR`        | API error                                        |
+
+---
+
+## 8. Domain Service
+
+```typescript
+class SecuritySettingsService {
+  /**
+   * UC-SET001D-001: Get security settings
+   */
+  getSecuritySettings(userId: string): TwoFactorSettingsVO;
+
+  /**
+   * UC-SET001D-002: Change password
+   */
+  changePassword(userId: string, cmd: ChangePasswordVO): void;
+
+  /**
+   * UC-SET001D-003: Enable 2FA (send OTP)
+   */
+  sendTwoFactorOtp(userId: string, phone: string, method: 'SMS' | 'APP'): void;
+
+  /**
+   * UC-SET001D-004: Verify OTP and enable 2FA
+   */
+  verifyAndEnableTwoFactor(userId: string, otp: string): TwoFactorSettingsVO;
+
+  /**
+   * UC-SET001D-005: Disable 2FA (requires password)
+   */
+  disableTwoFactor(userId: string, currentPassword: string): void;
+
+  /**
+   * UC-SET001D-006: Get active sessions
+   */
+  getSessions(userId: string): SessionVO[];
+
+  /**
+   * UC-SET001D-007: Revoke single session
+   */
+  revokeSession(sessionId: string): void;
+
+  /**
+   * UC-SET001D-008: Revoke all sessions except current
+   */
+  revokeAllSessions(userId: string, exceptSessionId: string): void;
+}
+```
+
+---
+
+## 9. Data Lineage
+
+```
+User domain: User aggregate
+  ├─ User.passwordHash → SET-001/d
+  ├─ User.twoFactorEnabled → SET-001/d
+  └─ User.sessions[] → SET-001/d
+
+Session storage: database
+  └─ Session[] per userId
+
+OTP: SMS gateway integration
+  └─ OtpRequest → SMS send
+```
+
+---
+
+## §6.1 Screen Item Traceability
+
+> **Screen**: SET-001/d — Security Tab
+> **Screen Type**: S2 Detail Tab | **Density**: D2 | **Anchor**: securityForm
+> **Screen Role**: detail-tab | **Pattern**: PATTERN-006 (Form with Sections)
+
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction | BC |
+|---|---|---|---|---|---|---|---|---|
+| 1 | passwordSection | DISPLAY | Password change section | — | UC-SET001D-002 | LOADED | — | — |
+| 2 | currentPasswordInput | INPUT | Current password — mat khau hien tai | ChangePasswordDTO.currentPassword | UC-SET001D-002 | PASSWORD_DIRTY | Type → dirty | — |
+| 3 | newPasswordInput | INPUT | New password — mat khau moi | ChangePasswordDTO.newPassword | UC-SET001D-002 | PASSWORD_DIRTY | Type → dirty | — |
+| 4 | confirmPasswordInput | INPUT | Confirm password — xac nhan mat khau | ChangePasswordDTO.confirmPassword | UC-SET001D-002 | PASSWORD_DIRTY | Type → dirty | — |
+| 5 | passwordPolicyHint | DISPLAY | Password policy — yeu cau mat khau | — | UC-SET001D-002 | LOADED | — | — |
+| 6 | passwordMismatchError | STATUS | confirm != newPassword | — | UC-SET001D-002 | LOADED | — | — |
+| 7 | changePasswordBtn | COMMAND | ChangePassword command | — | UC-SET001D-002 | PASSWORD_DIRTY | Click → changing_password | — |
+| 8 | twoFactorSection | DISPLAY | 2FA section | — | UC-SET001D-001 | LOADED | — | — |
+| 9 | twoFactorToggle | COMMAND | Enable/Disable 2FA | TwoFactorSettingsDTO.enabled | UC-SET001D-003, UC-SET001D-005 | LOADED | Toggle → enabling_2fa | — |
+| 10 | twoFactorMethodDisplay | DISPLAY | 2FA method (SMS/APP) | TwoFactorSettingsDTO.method | UC-SET001D-001 | LOADED | — | — |
+| 11 | twoFactorPhoneInput | INPUT | Phone for SMS 2FA | TwoFactorSettingsDTO.phone | UC-SET001D-003 | ENABLING_2FA | Type | — |
+| 12 | otpInput | INPUT | 6-digit OTP — ma xac thuc | VerifyOTPRequest.otp | UC-SET001D-004 | ENABLING_2FA | Type | — |
+| 13 | sendOtpBtn | COMMAND | Send OTP command | — | UC-SET001D-003 | LOADED | Click → enabling_2fa | — |
+| 14 | verifyOtpBtn | COMMAND | Verify OTP + enable 2FA | — | UC-SET001D-004 | ENABLING_2FA | Click | — |
+| 15 | disable2FaBtn | COMMAND | Disable 2FA (needs password) | — | UC-SET001D-005 | LOADED | Click → disabling_2fa | — |
+| 16 | sessionsSection | DISPLAY | Active sessions section | — | UC-SET001D-006 | LOADED | — | — |
+| 17 | sessionsTable | TABLE | SessionVO[] — danh sach phien | SessionDTO[] | UC-SET001D-006 | LOADED | — | — |
+| 18 | sessionDeviceCol | DISPLAY | Session.device — thiet bi | SessionDTO.device | UC-SET001D-006 | LOADED | — | — |
+| 19 | sessionBrowserCol | DISPLAY | Session.browser — trinh duyet | SessionDTO.browser | UC-SET001D-006 | LOADED | — | — |
+| 20 | sessionIpCol | DISPLAY | Session.ipAddress — IP | SessionDTO.ipAddress | UC-SET001D-006 | LOADED | — | — |
+| 21 | sessionLastActiveCol | DISPLAY | Session.lastActiveAt — hoat dong cuoi | SessionDTO.lastActiveAt | UC-SET001D-006 | LOADED | — | — |
+| 22 | currentSessionBadge | STATUS | isCurrent=true — phien hien tai | SessionDTO.isCurrent=true | UC-SET001D-006 | LOADED | — | — |
+| 23 | revokeSessionBtn | COMMAND | RevokeSession command | SessionDTO.id | UC-SET001D-007 | LOADED | Click → revoking | — |
+| 24 | revokeAllSessionsBtn | COMMAND | RevokeAllSessions command | — | UC-SET001D-008 | LOADED | Click | — |
+| 25 | loadingSkeleton | FEEDBACK | Form skeleton | — | UC-SET001D-001 | LOADING | — | — |
+| 26 | errorState | FEEDBACK | Error message | — | UC-SET001D-002 | ERROR | — + retry | — |
+
+**Total: 26 screen items. Target: >= 10. Status: PASS.**
+
+---
+
+## §6.2 Domain Traceability Summary
+
+| Domain Concept       | Source Entity  | DTO                    | Screen Item(s)  |
+|--------------------|--------------|------------------------|----------------|
+| Password change     | UM.User       | ChangePasswordDTO       | #1-#7         |
+| 2FA settings        | UM.User       | TwoFactorSettingsDTO    | #8-#15        |
+| OTP verification   | OtpRequest    | VerifyOTPRequest        | #11-#14       |
+| Sessions           | UM.Session    | SessionDTO[]            | #16-#24       |
+
+---
+
+## §6.3 I18N Key Coverage
+
+| Key                              | Screen Item           | Status |
+|----------------------------------|----------------------|--------|
+| `SET.security.password.title`      | passwordSection      | OK     |
+| `SET.security.currentPassword`     | currentPasswordInput | OK     |
+| `SET.security.newPassword`        | newPasswordInput     | OK     |
+| `SET.security.confirmPassword`    | confirmPasswordInput | OK     |
+| `SET.security.2fa.title`         | twoFactorSection     | OK     |
+| `SET.security.2fa.toggle`         | twoFactorToggle      | OK     |
+| `SET.security.2fa.phone`          | twoFactorPhoneInput  | OK     |
+| `SET.security.2fa.otp`            | otpInput             | OK     |
+| `SET.security.sessions.title`      | sessionsSection      | OK     |
+| `SET.security.sessions.revoke`     | revokeSessionBtn     | OK     |
+| `SET.security.sessions.revokeAll` | revokeAllSessionsBtn | OK     |
+
+---
+
+## §10 Service Algorithm Index
+
+| ALGO-ID         | Service Method         | Input                        | Output              | File |
+|-----------------|---------------------|------------------------------|---------------------|------|
+| ALGO-SET001D-001 | getSecuritySettings  | userId                       | TwoFactorSettingsVO | domain/service/ALGO-SET001D-001_get-security-settings.md |
+| ALGO-SET001D-002 | changePassword       | userId, ChangePasswordVO     | void                | domain/service/ALGO-SET001D-002_change-password.md |
+| ALGO-SET001D-003 | sendTwoFactorOtp    | userId, phone, method        | void                | domain/service/ALGO-SET001D-003_send-two-factor-otp.md |
+| ALGO-SET001D-004 | verifyAndEnableTwoFactor | userId, otp              | TwoFactorSettingsVO | domain/service/ALGO-SET001D-004_verify-and-enable-two-factor.md |
+| ALGO-SET001D-005 | disableTwoFactor    | userId, currentPassword      | void                | domain/service/ALGO-SET001D-005_disable-two-factor.md |
+| ALGO-SET001D-006 | getSessions          | userId                       | SessionVO[]         | domain/service/ALGO-SET001D-006_get-sessions.md |
+| ALGO-SET001D-007 | revokeSession        | sessionId                    | void                | domain/service/ALGO-SET001D-007_revoke-session.md |
+| ALGO-SET001D-008 | revokeAllSessions    | userId, exceptSessionId      | void                | domain/service/ALGO-SET001D-008_revoke-all-sessions.md |

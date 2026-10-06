@@ -195,7 +195,33 @@ WACC Calculation (CFN-001):
 
 ---
 
-## 10. Service Algorithm Index
+---
+
+## §6.2 Domain Traceability Summary
+
+| Domain Concept          | Source Entity            | DTO                      | Screen Item(s)  |
+|----------------------|------------------------|--------------------------|----------------|
+| Tax rate for WACC     | TaxModelSettings.taxRate | TaxModelSettingsDTO       | #2, #3        |
+| VAT method (ref)     | TaxModelSettings.vatMethod | TaxModelSettingsDTO      | #4            |
+| VAT period (ref)     | TaxModelSettings.vatPeriod | TaxModelSettingsDTO      | #5            |
+| After-tax cost factor | TaxModelSettings       | —                        | → CFN-001 WACC |
+
+---
+
+## §6.3 I18N Key Coverage
+
+| Key                         | Screen Item             | Status |
+|-----------------------------|------------------------|--------|
+| `SYS.tax.title`              | headerTitle            | OK     |
+| `SYS.tax.tndnRate`           | thueSuatTNDNInput      | OK     |
+| `SYS.tax.vatMethod`          | phuongPhapVATDropdown  | OK     |
+| `SYS.tax.vatPeriod`          | kyKeKhaiVATDropdown    | OK     |
+| `SYS.tax.save`               | saveBtn                | OK     |
+| `SYS.tax.cancel`             | cancelBtn              | OK     |
+
+---
+
+## §10 Service Algorithm Index
 
 | ALGO-ID | Service Method | Input | Output | File |
 |---|---|---|---|---|

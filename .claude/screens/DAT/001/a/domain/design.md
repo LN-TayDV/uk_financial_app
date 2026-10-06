@@ -1,78 +1,132 @@
 # DAT-001 — Domain Design
 
-**Screen:** Trung tâm & Ma trận sẵn sàng dữ liệu
-**Bounded Context:** Data Governance (DAT) — Data Readiness sub-domain
-**Parent screen:** 04-nguon-du-lieu.md
-**Damodaran Refs:** N/A — data governance context
+## 1. Bounded Context & Sub-domain
+| Field | Value |
+|---|---|
+| Bounded Context | Data Governance (DAT) |
+| Sub-domain | Data Readiness Matrix |
+| Sub-domain Type | Supporting |
+| Business Logic Pattern | Transaction Script |
+| Architecture | Layered (FE Vue-TS + BE Django DDD) |
+| Screen mapping | `04-nguon-du-lieu.md` (parent) |
 
----
+## 2. Domain Events
+| Event | Description |
+|---|---|
+| `ReadinessMatrixRefreshed` | Data readiness matrix was re-evaluated |
+| `DraftPublished` | Period was marked as draft (not certified) |
+| `PeriodCertified` | Period was certified by GOV-001 |
 
-## Ubiquitous Language
+## 3. Core Domain Concepts
+| Concept | Description | Consistent with parent |
+|---|---|---|
+| `KyPhanTich` | Analysis period selected from SET-SYS-05 (e.g., "2026-Q2") | SET-SYS-05 |
+| `BangSanSang` | 2D grid: rows = analysis packs, cols = sources; each cell shows TrangThaiO | — |
+| `TyLeSanSang` | % of packs that are "Đủ" on total pack count (e.g., 6/8 = 75%) | — |
+| `DanhSachViecThieu` | Actionable todo list: cells that are Thiếu/Stale/Lỗi → deep-link to DATA screen | — |
+| `TrangThaiO` | Cell status: Đủ (green), Thiếu (red), Stale (yellow), Lỗi (red), Thiếu kỳ (gray) | — |
+| `CertificationBadge` | Draft (amber) or Certified (green) per GOV-001 | GOV-001 |
+| `TabLichSu` | Multi-period tab showing spine × pack readiness % for trend analysis | — |
 
-| Term | VN | Type | Definition |
-|------|-----|------|------------|
-| `KyPhanTich` | Kỳ phân tích | ValueObject | Kỳ được chọn để check readiness. Nạp từ SET-SYS-05. VD: "2026-Q2" |
-| `BangSanSang` | Ma trận pack×source | ValueObject | Grid 2 chiều: hàng = analysis pack (Dupont, Z, CF, TS RANGE, APAR), cột = source (BCTC, NH, AR, AP, Vay). Mỗi ô hiển thị TrangThaiO |
-| `TyLeSanSang` | % pack Đủ | ValueObject | Tỷ lệ pack đã "Đủ" trên tổng. VD: 6/8 = 75%. Dùng cho header summary |
-| `DanhSachViecThieu` | Việc cần làm | ValueObject | Danh sách hành động cần thực hiện: nạp BCTC, nạp NH, cấu hình AR/AP. Deep-link tới màn DATA tương ứng |
-| `CertificationBadge` | Nháp / Đã chốt | ValueObject | Badge trạng thái CERT: *Nháp* (amber) hoặc *Đã chốt* (green) theo GOV-001 |
-| `TrangThaiO` | Trạng thái ô | ValueObject | Đủ (xanh ✓), Thiếu (đỏ ✗), Stale (vàng ⚠), Lỗi (đỏ !), Thiếu kỳ (xám —) |
-| `TabLichSu` | Lịch sử đa kỳ | ValueObject | Tab 2 hiển thị spine đa kỳ: mỗi kỳ × tỷ lệ pack Đủ. Dùng cho trend analysis |
+## 4. Value Objects
 
----
+### TrangThaiO
+```typescript
+type TrangThaiO = 'DU' | 'THIEU' | 'STALE' | 'LOI' | 'THIEU_KY';
+// DU     — source exists, data quality OK, asOf fresh
+// THIEU  — source does not exist
+// STALE  — source exists but asOf > threshold
+// LOI    — source exists but validation errors
+// THIEU_KY — missing period in the required range
+```
 
-## Use Cases
+### TyLeSanSang
+```typescript
+interface TyLeSanSang {
+  duCount: number;
+  totalPacks: number;
+  percentage: number; // 0-100
+}
+```
 
-### UC-DAT-011: Xem ma trận sẵn sàng kỳ hiện tại
-- **Actor:** KTT, CFO (xem), QTV
-- **Trigger:** Mở màn, đổi kỳ dropdown
-- **Preconditions:** SYS đã cấu hình
-- **Flow:**
-  1. Load KyPhanTich từ SET-SYS-05
-  2. Fetch readiness status cho mỗi pack × source từ DATA
-  3. Tính TyLeSanSang = Đủ / Tổng pack
-  4. Generate DanhSachViecThieu: những ô Thiếu/Stale/Lỗi → deep-link tới DATA tương ứng
-  5. Vẽ ma trận pack × source với TrangThaiO color-coded
-  6. Kiểm tra CertificationBadge từ GOV-001
-- **Postconditions:** Ma trận hiển thị; DanhSachViecThieu có deep-link; header % Đủ
+### DanhSachViecThieu
+```typescript
+interface TodoItemDTO {
+  action: string;       // e.g., "Nạp BCTC kỳ trước"
+  deepLink: string;     // URL to DATA screen
+  priority: 'HIGH' | 'MEDIUM';
+  packId: string;
+  sourceId: string;
+}
+```
 
-### UC-DAT-012: Publish nháp tổng
-- **Actor:** KTT
-- **Trigger:** Bấm "Publish nháp tổng"
-- **Preconditions:** Đã có đủ pack nguồn cho kỳ
-- **Flow:**
-  1. Gọi POST `/data/readiness/publish-draft?periodId=`
-  2. Backend gắn kỳ = nháp (chưa CERT)
-  3. Update CertificationBadge = Nháp trên header
-  4. Trigger refresh cho các màn đang dùng kỳ này
-- **Postconditions:** Kỳ gắn trạng thái nháp; GOV-001 ready
+### PackReadiness
+```typescript
+interface PackReadinessDTO {
+  packId: string;        // 'Dupont' | 'ZScore' | 'CF' | 'TS_RANGE' | 'APAR'
+  label: string;
+  sources: SourceReadinessDTO[];
+  overallStatus: 'READY' | 'WARNING' | 'MISSING' | 'ERROR';
+}
 
-### UC-DAT-013: Chốt số kỳ
-- **Actor:** KTT
-- **Trigger:** Bấm "Chốt số kỳ" khi pack đủ
-- **Preconditions:** TyLeSanSang = 100% (tất cả pack Đủ)
-- **Flow:**
-  1. Validate: tất cả ô Đủ (không có Thiếu/Lỗi)
-  2. Navigate tới GOV-001 prefill kỳ
-  3. GOV-001 perform certification
-- **Postconditions:** Navigate to GOV-001; sau CERT → CertificationBadge = Đã chốt
+interface SourceReadinessDTO {
+  sourceId: string;      // 'BCTC' | 'NH' | 'AR' | 'AP' | 'Vay'
+  status: 'OK' | 'STALE' | 'MISSING' | 'ERROR';
+  asOf?: string;        // ISO date
+  errorCount?: number;
+  deepLink?: string;
+}
+```
 
----
+## 5. Entity & Aggregate Root
 
-## Key Calculations / Business Rules
+### ReadinessMatrix (Aggregate Root)
 
-### Pack Definitions
+> Represents the data readiness state for one analysis period. Serves as the gate for all downstream analytics screens (CFN-001, CFN-002, CAS-001, CAS-002, APAR-001, APAR-002, TS-01).
+
+```typescript
+class ReadinessMatrix {
+  periodId: string;
+  packs: PackReadiness[];
+  overallReadyPct: number;
+  certificationStatus: 'DRAFT' | 'CERTIFIED';
+  todoList: TodoItemDTO[];
+  refreshedAt: string;
+
+  // Derived
+  getTyLeSanSang(): TyLeSanSang;
+  getViecThieu(): DanhSachViecThieu;
+  canPublishDraft(): { ok: boolean; reason?: string };
+  canCertify(): { ok: boolean; reason?: string };
+}
+```
+
+### Pack Requirements (referenced, not entities)
 
 | Pack | Required Sources | Consumer Screens |
-|------|---------------|-----------------|
+|------|----------------|-----------------|
 | Dupont | BCTC (DT, LNST, EBIT, TS, VCSH, NO, LN lũy kế, WC) | CFN-001 |
 | Z-Score | BCTC (TS, VCSH, Nợ, LNST, EBIT) | CFN-002 |
 | CF | BCTC (B03), NH (TK), AR (DAT-004), AP (DAT-004), Vay (DAT-005) | CAS-001, CAS-002, CAS-003 |
-| TS RANGE | BCTC (nhiều kỳ liên tiếp) | CFN-001, CFN-002, TS-01 |
-| APAR | AR + AP open items (DAT-004) | APAR-01, APAR-02 |
+| TS RANGE | BCTC (multi-period consecutive) | CFN-001, CFN-002, TS-01 |
+| APAR | AR + AP open items (DAT-004) | APAR-001, APAR-002 |
+
+## 6. Business Rules & Invariants
+
+| ID | Rule | Severity |
+|---|---|---|
+| BR-DAT001-001 | TrangThaiO = "Đủ" iff: source exists AND data quality OK AND asOf fresh | CRITICAL |
+| BR-DAT001-002 | TrangThaiO = "Stale" iff: source exists AND asOf > threshold | WARNING |
+| BR-DAT001-003 | TrangThaiO = "Lỗi" iff: source exists AND validation errors present | ERROR |
+| BR-DAT001-004 | TrangThaiO = "Thiếu" iff: source does not exist for required period | ERROR |
+| BR-DAT001-005 | TrangThaiO = "Thiếu kỳ" iff: missing period in the required multi-period range | WARNING |
+| BR-DAT001-006 | "Publish nháp" disabled if any TRANGTHAI_O = LOI | CRITICAL |
+| BR-DAT001-007 | "Chốt số" disabled if any TrangThaiO ∈ {THIEU, LOI} | CRITICAL |
+| BR-DAT001-008 | "Chốt số" allowed (with confirm) if TrangThaiO = STALE (warn only) | WARNING |
+| BR-DAT001-009 | "Thiếu kỳ" triggers banner linking to DAT-006 | WARNING |
+| BR-DAT001-010 | TS RANGE pack requires at least 3 consecutive periods in SpineKy | CRITICAL |
 
 ### TrangThaiO Logic
-
 ```
 IF source exists AND data quality OK AND asOf fresh:
     TrangThaiO = "Đủ"
@@ -86,60 +140,78 @@ ELIF missing period in range:
     TrangThaiO = "Thiếu kỳ"
 ```
 
-### Quy tắc chốt số
+## 7. Domain State (LOCKED scenario)
 
-- Pack có ô bắt buộc Thiếu/Lỗi → "Chốt" disable + tooltip
-- Stale vẫn chốt được nhưng modal xác nhận
-- Thiếu ≥1 kỳ trong dải → banner link DATA-06
+| State | Description |
+|---|---|
+| `INITIAL` | Page loaded, no period selected |
+| `LOADING` | Fetching readiness matrix |
+| `LOADED` | Matrix displayed, all cells color-coded |
+| `DIRTY` | User changed period → matrix stale |
+| `PUBLISHING` | POST `/data/readiness/publish-draft` in-flight |
+| `CERTIFYING` | Navigating to GOV-001 |
+| `ERROR` | Load/save error |
 
----
-
-## Domain Events
-
-| Event | Trigger | Consumers |
-|-------|---------|-----------|
-| `ReadinessMatrixRefreshed` | POST `/data/readiness/refresh` | All screens depending on data |
-| `DraftPublished` | POST `/data/publish-draft` | GOV-001, HOME |
-| `PeriodCertified` | GOV-001 certify | All analytics screens |
-
----
-
-## API Contract
-
-| Method | Resource | DTO |
-|--------|----------|------|
-| GET | `/data/readiness/matrix` | `ReadinessMatrixQuery` → `ReadinessMatrixDTO` |
-| GET | `/data/readiness/history` | `ReadinessHistoryQuery` → `ReadinessHistoryDTO[]` |
-| POST | `/data/readiness/refresh` | `RefreshCommand` → `ReadinessMatrixDTO` |
-| POST | `/data/publish-draft` | `PublishDraftCommand` → `PublishResult` |
-
+## 8. Domain Service
 ```typescript
+// TypeScript signatures
+interface ReadinessMatrixQuery { periodId: string }
 interface ReadinessMatrixDTO {
-  periodId: string
-  packs: PackReadinessDTO[]
-  overallReadyPct: number
-  certificationStatus: 'DRAFT' | 'CERTIFIED'
-  todoList: TodoItemDTO[]
+  periodId: string;
+  packs: PackReadinessDTO[];
+  overallReadyPct: number;
+  certificationStatus: 'DRAFT' | 'CERTIFIED';
+  todoList: TodoItemDTO[];
 }
-
-interface PackReadinessDTO {
-  packId: string         // 'Dupont', 'ZScore', 'CF', 'TS_RANGE', 'APAR'
-  label: string
-  sources: SourceReadinessDTO[]
-  overallStatus: 'READY' | 'WARNING' | 'MISSING' | 'ERROR'
+interface ReadinessHistoryQuery { fromPeriod: string; toPeriod: string }
+interface ReadinessHistoryDTO {
+  periodId: string;
+  readyPct: number;
+  certificationStatus: 'DRAFT' | 'CERTIFIED';
 }
+interface RefreshCommand { periodId: string }
+interface PublishDraftCommand { periodId: string }
 
-interface SourceReadinessDTO {
-  sourceId: string        // 'BCTC', 'NH', 'AR', 'AP', 'Vay'
-  status: 'OK' | 'STALE' | 'MISSING' | 'ERROR'
-  asOf?: string           // ISO date
-  errorCount?: number
-  deepLink?: string       // URL to DATA screen
-}
-
-interface TodoItemDTO {
-  action: string          // "Nạp BCTC kỳ trước"
-  deepLink: string
-  priority: 'HIGH' | 'MEDIUM'
+interface IReadinessService {
+  getMatrix(query: ReadinessMatrixQuery): Promise<ReadinessMatrixDTO>;
+  getHistory(query: ReadinessHistoryQuery): Promise<ReadinessHistoryDTO[]>;
+  refresh(cmd: RefreshCommand): Promise<ReadinessMatrixDTO>;
+  publishDraft(cmd: PublishDraftCommand): Promise<PublishResult>;
 }
 ```
+
+## 9. Data Lineage
+
+```
+DAT-001: ReadinessMatrix
+  ├─ KyPhanTich → SET-SYS-05 (period spine)
+  ├─ BCTC cell → DAT-002 (BCTC import)
+  ├─ NH cell → DAT-003 (Bank Cash import)
+  ├─ AR cell → DAT-004 (AR Open Items import)
+  ├─ AP cell → DAT-004 (AP Open Items import)
+  ├─ Vay cell → DAT-005 (Forecast Assumption Drivers)
+  ├─ TS RANGE pack → DAT-006 (Bulk History Import — multi-period BCTC)
+  └─ APAR pack → DAT-004 (AR + AP open items)
+      └─ APAR-001, APAR-002 ← CAS-001, CAS-002 ← CFN-001, CFN-002
+
+Certification flow:
+  DAT-001 → GOV-001 → CertificationBadge = "Đã chốt"
+```
+
+## §6.1 Screen Item Traceability
+> Deferred — DAT-001 SPEC.md not yet created. Screen item traceability will be generated when SPEC.md exists.
+
+## §6.2 Domain Traceability Summary
+> DAT-001 is the central gate screen. It aggregates readiness from DAT-002, DAT-003, DAT-004, DAT-005, DAT-006 and publishes status to all downstream consumer screens (CFN-001, CFN-002, CAS-001, CAS-002, CAS-003, APAR-001, APAR-002, TS-01).
+
+## §6.3 I18N Key Coverage
+> Deferred — DAT-001 SPEC.md not yet created. I18N key coverage will be generated when SPEC.md exists.
+
+## 10. Service Algorithm Index
+| ALGO-ID | Method | Input | Output | File |
+|---|---|---|---|---|
+| ALGO-DAT001-001 | getMatrix | ReadinessMatrixQuery | ReadinessMatrixDTO | fn.ctx/dat/ |
+| ALGO-DAT001-002 | getHistory | ReadinessHistoryQuery | ReadinessHistoryDTO[] | fn.ctx/dat/ |
+| ALGO-DAT001-003 | refresh | RefreshCommand | ReadinessMatrixDTO | fn.ctx/dat/ |
+| ALGO-DAT001-004 | publishDraft | PublishDraftCommand | PublishResult | fn.ctx/dat/ |
+| ALGO-DAT001-005 | evaluateCellStatus | sourceId, dataQuality, asOf, threshold | TrangThaiO | fn.ctx/dat/ |
