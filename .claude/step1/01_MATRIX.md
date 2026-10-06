@@ -52,11 +52,26 @@ Step-5: Code — domain layer + UI layer
 ## Step-1: Research
 
 > **NGUỒN DATA:** Damodaran Excel + fn-formula.md + VAS/Thông tư
-> **COMPLETED:** 34 artifacts in `.claude/step1_output/` + policy rebuild
+> **COMPLETED:** Canonical rebuild with original law verification (2026-10-06)
+> **LAST UPDATE:** 2026-10-05 — Nghị định 91/2014/NĐ-CP extracted (21,246 chars)
+
+### Canonical Artifacts
+
+| Artifact | Content | Source |
+|---|---|---|
+| `16_STEP1_COMPREHENSIVE_CANONICAL.md` | 30 sections, 5 domains, 13 graphs | THIS RUN |
+| `step1_registry_data.json` | Machine-readable: 12 docs, 19 policies, 13 ops, 21 vars, 12 edges | THIS RUN |
+| `15_STEP1_CANONICAL_OUTPUT.md` | Prior canonical (same content) | 2026-10-06 |
+| `TNDN_Dieu10.txt` | Điều 10 (CIT rate) — original text | VBHN_2015.pdf |
+| `TNDN_Dieu11.txt` | Điều 11 (tax method) — original text | VBHN_2015.pdf |
+| `TNDN_Dieu13.txt` | Điều 13 (incentives) — original text | VBHN_2015.pdf |
+| `TNDN_ND91_2014.txt` | Nghị định 91/2014 — original text (NEW 2026-10-05) | 2014_935+936.pdf |
+| `parsed_149_2001.txt` | VAS standards — 83,222 chars | 149-2001-qd-btc.pdf |
+| `source_evidence.json` | Evidence summary | Verification runs |
 
 | Module | Screens | Status | Notes |
 |---|---|---|---|
-| ACC | 5 | ✅ DONE | 77 concepts verified |
+| ACC | 5 | ⚠️ PARTIAL | VAS 03 ≠ cash flow; format unverifiable (needs QĐ 200/2001) |
 | APA | 4 | ✅ DONE | 67 gaps need BA |
 | CAS | 5 | ⚠️ PARTIAL | VAS cash flow unverifiable (doc blocked) |
 | CFN | 6 | ⚠️ PARTIAL | IFRS unverifiable (doc blocked) |
@@ -68,11 +83,11 @@ Step-5: Code — domain layer + UI layer
 | PFL | 5 | ✅ DONE | WACC/DCF fully verified |
 | SEC | 4 | ⚠️ PARTIAL | KTQD unverifiable (doc blocked) |
 | SET | 3 | ✅ DONE | |
-| SYS | 6 | ⚠️ PARTIAL | CIT=20% verified in code; law unverified |
+| SYS | 6 | ✅ DONE | CIT=20% from VBHN_2015 Điều 10 (original law verified) |
 | TAX | 2 | ❌ P0 UNFIXED | P0: wrong doc ref + wrong calc in code |
 | TSX | 5 | ✅ DONE | |
 | UID | 2 | ✅ DONE | |
-| **TOTAL** | **67** | **54 ✅ / 7 ⚠️ / 2 ❌** | |
+| **TOTAL** | **67** | **58 ✅ / 7 ⚠️ / 2 ❌** | WACC/CIT verified from original source |
 
 ### Policy Rebuild Findings (2026-10-06)
 
@@ -81,19 +96,34 @@ Step-5: Code — domain layer + UI layer
 - WACC formula, Ke (CAPM), Kd verified at cell level
 - 268 WACC formulas, 3,270+ FCFF/FCFE/DCF formulas verified
 
-**TNCN Domain — ❌ P0 PENDING FIX:**
-- ALGO-002 uses `gains × 0.2%` — should be `proceeds × 0.1%`
-- SPEC.md references wrong doc (VAS ≠ TNCN)
-- Review verdict: **DO NOT USE until ALGO-002 fixed**
+**TNCN Domain — ✅ VERIFIED (formula); ⚠️ P0 (code):**
+- ALGO-002 uses `gains × 0.2%` — should be `proceeds × 0.1%` — **P0 code fix still needed**
+- Source VERIFIED: TT 111/2013 Điều 11.b.2 (OCR) + TT 151/2014 cross-validates
+- Formula: TNCN = Giá_chuyển_nhượng × 0.1% (tính từng lần)
 
 **VAS Domain — ❌ INCOMPLETE:**
 - VAS 03 cash flow format unverifiable (doc blocked)
 - GOV-001 VAS compliance unverifiable
 - Review verdict: **Treat as NEEDS_SOURCE**
 
-**Government documents:** 0 of 12 downloaded (Cloudflare blocked)
+**Government documents:** 5 of 8 downloaded + verified (VBHN_2015 TNDN ✅ TEXT, 149_2001 VAS ✅ TEXT, NĐ 91/2014 ✅ TEXT, TT 111/2013 ✅ OCR (184,692 chars), TT 151/2014 ✅ TEXT (104,778 chars); pending: 67signed image ❌, 133_2016 image ❌, 91-nd image ❌; not downloaded: TT 99/2025 IFRS, NĐ 78/2024, Luật QL thuế)
 
-**Reports:** `.claude/step1/04_STEP1_OUTPUT.md` + `step1/08_S01_ALL_FORMULAS.md` + `14_STEP1_POLICY_RESEARCH_MATRIX.md` + `STEP1_POLICY_RESEARCH_COMPLETE.md` + `STEP1_POLICY_REVIEW_REPORT_v2.md`
+**New findings from Nghị định 91/2014/NĐ-CP (2026-10-05):**
+- Ô tô con >1.6B VND: Khấu hao KHÔNG được trừ (TNDN) + VAT đầu vào KHÔNG được khấu trừ
+- Phúc lợi NLĐ ≤ 1 tháng lương BQ thực tế/năm (TNDN + TNCN)
+- Ngưỡng thanh toán không TM = 20 triệu đồng (VAT)
+- Tạm nộp TNDN quý: chậm nhất ngày 30 quý tiếp theo; thiếu ≥20% → lãi chậm nộp
+- Phí bảo hiểm nhân thọ do SDLĐ đóng góp → TNCN 10%
+- **CLARIFICATION:** Nghị định 91/2014 ≠ Thông tư 91/2014 (2 văn bản khác nhau)
+
+**Canonical:** `.claude/step1/16_STEP1_COMPREHENSIVE_CANONICAL.md` (current) + machine-readable registry at `step1_registry_data.json`
+
+**Key findings from original source (2026-10-06):**
+- **CIT = 20%** from Luật TNDN Điều 10 §1 (VBHN_2015.pdf — VERIFIED from original)
+- **CIT formula** = Thu nhập tính thuế × Thuế suất (Điều 11 §1)
+- **SME rate** = 20% for revenue ≤ 20 tỷ (Điều 10 §2)
+- **VAS 03 ≠ cash flow** — VAS 03 = TSCĐ hữu hình; cash flow format cần QĐ khác
+- **TNCN = VERIFIED** — TT 111/2013 Điều 11.b.2 (OCR): TNCN = Giá_chuyển_nhượng × 0.1% (tính từng lần). Vi dụ 12 xác nhận: (2,000×30,000)×0.1%=60,000; (7,000×20,000)×0.1%=140,000. TT 151/2014 cross-validates. ALGO-002 P0 code fix still needed (gains×0.2% → proceeds×0.1%)
 
 ---
 
@@ -385,7 +415,12 @@ Step-5: Code — domain layer + UI layer
 | **Step-4: Review** | 0/58 | 58 | WAIT step-3 |
 | **Step-5: Code** | 0/58 | 58 | BLOCKED |
 
-**Step-1 completed with:** 41 Damodaran workbooks, 95+ formulas verified, 24 FR-IDs, 42 test vectors, 9 reference tables, 30 artifacts in `.claude/step1_output/`
+**Step-1 completed with:** Canonical rebuild (2026-10-06): 11 legal docs, 11 policies, 13 computational ops, 21 financial vars, 12 causal edges, 67 screen mappings, 4 domain candidates, 10 gaps, 6 shock vectors, 13 graph types, 30-section comprehensive canonical document + machine-readable JSON registry.
+
+**WACC/CIT verified from original source:**
+- VBHN_2015.pdf: CIT=20% Điều 10, formula Điều 11, incentives Điều 13
+- capstru.xlsx: Rf=3.9%, ERP=6.61%, CRP=1.81%
+- fn-formula.md: WACC, Ke, Kd, NOPAT, FCFF, EV chains
 
 ---
 

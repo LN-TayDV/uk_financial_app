@@ -1,0 +1,60 @@
+# TNCN Securities Tax — Extracted from TT 111/2013/TT-BTC
+# Thông tư 111/2013/TT-BTC — Hướng dẫn Luật TNCN + Nghị định 65/2013/NĐ-CP
+# Ban hành: 2013-08-15, Hiệu lực: 2013-10-01
+# Nguồn: tt-111.pdf (78 pages) — OCR via Tesseract (C:\Program Files\Tesseract-OCR	esseract.exe)
+# OCR verified: 184,692 chars
+
+## CRITICAL FINDING: Securities Transfer Tax Rate
+
+### Điều 11, Khoản 2.b.2 — TNCN from Securities Transfer
+
+**RATE: 0.1% on GROSS PROCEEDS (giá chuyển nhượng)**
+
+Original text (OCR, cleaned):
+  "Cá nhân chuyển nhượng chứng khoán phải tạm nộp thuế theo thuế suất
+   0,1% trên giá chuyển nhượng chứng khoán tính từng lần"
+
+**FORMULA:**
+  TNCN_phải_nộp = Giá_chuyển_nhượng × 0.1%
+
+**WRONG (previous code):**
+  TNCN_phải_nộp = Lợi_nhuận × 0.2%  ← WRONG!
+
+**CORRECT (from TT 111/2013):**
+  TNCN_phải_nộp = Giá_chuyển_nhượng × 0.1%
+  → i.e., quantity × price_per_share × 0.1%
+
+**EXAMPLES from TT 111/2013 Điều 11, Ví dụ 12:**
+  - Transfer 2,000 shares @ 30,000 VND: TNCN = (2,000 × 30,000) × 0.1% = 60,000 VND
+  - Transfer 7,000 shares @ 20,000 VND: TNCN = (7,000 × 20,000) × 0.1% = 140,000 VND
+
+### Điều 11, Khoản 2.b.1 — Capital Gains (if taxed at 20%)
+
+When annual income tax settlement applies at 20% rate:
+  "Khi quyết toán thuế, cá nhân áp dụng thuế suất 20% được trừ số thuế đã
+   tạm nộp theo thuế suất 0,1% trong năm tính thuế."
+
+### Withholding Rules (Điều 16/17 — Securities Transfer Withholding)
+
+"Mọi trường hợp chuyển nhượng chứng khoán đều phải khấu trừ thuế theo
+ thuế suất 0,1% trên giá chuyển nhượng trước khi thanh toán cho người chuyển nhượng."
+
+**Who withholds:**
+1. Securities companies, commercial banks with custody account → withhold 0.1% before payment
+2. Securities investment trust company → withhold 0.1% per allocation table
+3. Listed company (not through exchange) → company withholds before registering transfer
+4. Private company (not listed) → securities company withholds before transfer registration
+5. Individual receiving capital contribution transfer → 0.1% on transfer price
+
+### Điều 11.b.2 — Timing of Tax Recognition
+
+Timing depends on transfer type:
+- Listed securities: time of receiving proceeds from transfer
+- OTC listed company: time of share transfer registration at VSD
+- Unlisted: time of effective transfer contract
+
+### Điều 11.d — Stock Dividends (special rule)
+
+When receiving stock dividends (cổ phiếu thưởng):
+- No tax at receipt
+- When transferring: apply both capital gains tax (5% on original value) AND securities transfer tax (0.1% on proceeds)

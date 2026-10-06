@@ -1,0 +1,9 @@
+L904: Đối với những doanh nghiệp phải lập báo cáo tài chính quý theo quy định của 
+L905: pháp lu ật (nh ư doanh nghi ệp nhà n ước, doanh nghi ệp niêm y ết trên th ị tr ường 
+L906: chứng khoán và các tr ường hợp khác theo quy định) thì doanh nghi ệp căn cứ vào 
+L907: báo cáo tài chính quý và các quy định của pháp luật về thuế để xác định số thuế thu 
+L908: nhập doanh nghiệp tạm nộp hàng quý. 
+L909: Đối với những doanh nghi ệp không ph ải lập báo cáo tài chính quý thì doanh 
+L910: nghiệp c ăn c ứ vào s ố thu ế thu nh ập doanh nghi ệp của năm trước và d ự ki ến k ết 
+L911: quả sản xuất kinh doanh trong năm để xác định số thuế thu nhập doanh nghiệp tạm 
+===
