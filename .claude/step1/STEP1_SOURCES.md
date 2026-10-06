@@ -190,7 +190,7 @@ Ví dụ 12 (pp.69-70):
 | Synthetic Rating Tables | `reference_data_damodaran.json` | 60 rows | 4 types × 15 bands | `native/leverage.py` |
 | Country CRP | `reference_data_damodaran.json` | 154 countries | Vietnam 4.2% | `uk.fn/` |
 | Industry Beta (β_U) | `reference_data_damodaran.json` | 96 industries | lookup | `uk.fn/` |
-| Damodaran WACC | `capstru.xlsx` | 37 wb, 223 sheets | Rf=3.9%, ERP=6.61%, CRP=1.81% | ANL, PFL, CFN, FRM |
+| Damodaran WACC | `capstru.xlsx` | 8 sheets | Rf=3.9%!B37, ERP=6.61%!B38, CRP=1.81%!B39 | ANL, PFL, CFN, FRM |
 
 ---
 

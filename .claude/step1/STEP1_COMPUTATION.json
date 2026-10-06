@@ -12,22 +12,19 @@
         "value": 0.039,
         "unit": "decimal",
         "label": "Rf",
-        "source": "capstru.xlsx!B37 (Damodaran US T-bond 10Y)",
-        "note": "Vietnam typically uses 3.9% or 4.0% depending on market conditions"
+        "source": "capstru.xlsx!Inputs!B37 (Damodaran US T-bond 10Y)"
       },
       "equity_risk_premium": {
         "value": 0.0661,
         "unit": "decimal",
         "label": "ERP",
-        "source": "capstru.xlsx!B38 (Damodaran implied ERP)",
-        "note": "US mature market ERP — adjust for Vietnam"
+        "source": "capstru.xlsx!Inputs!B38 (Damodaran implied ERP)"
       },
       "country_risk_premium": {
         "value": 0.0181,
         "unit": "decimal",
         "label": "CRP",
-        "source": "capstru.xlsx!B39 (Vietnam CDS spread)",
-        "note": "Vietnam specific: 4.2% per reference_data_damodaran.json"
+        "source": "capstru.xlsx!Inputs!B39 (country default spread, US baseline)"
       },
       "cost_of_debt_spreads": {
         "synthetic_rating_table": {

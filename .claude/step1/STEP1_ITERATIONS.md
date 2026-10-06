@@ -157,4 +157,94 @@ def leaseAdjustedWacc(mv_equity, mv_debt, pv_lease, ke, kd, tax_rate):
 
 ---
 
+# ITERATION 9 — Label-Aware Verification via openpyxl (2026-10-06)
+
+**Date:** 2026-10-06
+**Goal:** Verify WACC chain formulas via direct openpyxl extraction on converted .xlsx corpus
+**Corpus:** 37 `.xlsx` files in `damodaran/converted/` + `fcffginzu.xlsx` (original .xlsx)
+
+## WACC Chain — Verified Formulas
+
+### Hamada Unlevering/Re-levering
+```
+B47 = B39/(1+(1-B41)*B40/F39)*(1+(1-B41)*B45)
+  B39 = F3 = Inputs!B14 = Current Beta = 1.1
+  F39 = C3 = Current MV Equity = 4593.12
+  B40 = C4+C6 = MV Debt + PV Lease = 4325.99
+  B41 = I5 = Tax rate = 0.35 (capstruo assumption)
+  B45 = B44/(1-B44) = D/E from D/(D+E) scenario
+  → Pattern: β_L = β_U / (1+(1-T)*D/E)
+```
+
+### CAPM Cost of Equity
+```
+B48 = $F$6 + B47*$C$7
+  F6 = Inputs!B22 = Risk-free rate (capstruo input)
+  C7 = Inputs!B23 = Equity Risk Premium = 0.0631
+  → Ke = Rf + β_L * ERP
+```
+
+### Tax Chain
+```
+B52 = B50 - B51  (EBIT = EBITDA - D&A)
+B54 = B52 - B53  (Taxable Income = EBIT - Interest)
+B55 = B41 * B54  (Tax = Tax rate × Taxable Income)
+B56 = B54 - B55  (Net Income = Taxable Income - Tax)
+```
+
+### WACC (Current = column E)
+```
+E11 = (C4+C6)/(C4+C6+C3)  → D/(D+E) current ratio
+E14 = F6 + F3*C7           → Ke = Rf + β * ERP
+E16 = K26*(1-I5)            → AT cost of debt (synthetic rating path)
+E18 = E14*(1-E11) + E16*E11  → WACC = Ke*(1-D/(D+E)) + Kd*(1-T)*(D/(D+E))
+```
+
+### WACC (Optimal = column F, blended by 10 debt tranches B-K)
+```
+F18 = weighted average of B71:K71  (10 debt-scenario WACCs)
+```
+
+## Black-Scholes with Dilution (fcffginzu.xlsx!Option Value)
+
+```
+d1 = (LN(S_adj/K) + (r + σ²/2)*T) / (σ*√T)
+d2 = d1 - σ*√T
+N(d1), N(d2) = NORMSDIST(d1), NORMSDIST(d2)
+C26 = S_adj*e^(-δ*T)*N(d1) - K*e^(-r*T)*N(d2)   ← Merton dilution adjustment
+D27 = C26 * (# warrants outstanding)
+```
+
+## Black-Scholes Interest Coverage (wacccalc.xlsx)
+
+```
+B64 = B23 + C59*B26  → Ke = Rf + β_L*ERP
+C64 = B37*(1-B40)    → AT Kd = Pre-tax Kd * (1-T)
+```
+
+## Key Findings: I-9 Verification
+
+| Claim | Source File | Verified |
+|---|---|---|
+| Rf=3.9% | `capstru.xlsx!Inputs!B37` | ✅ CONFIRMED (openpyxl read) |
+| ERP=6.61% | `capstru.xlsx!Inputs!B38` | ✅ CONFIRMED (openpyxl read) |
+| CRP=1.81% | `capstru.xlsx!Inputs!B39` | ✅ CONFIRMED (openpyxl read) |
+| Kd = F5+D9 | `capstru.xlsx!Default Spreads!D10` | ✅ CONFIRMED formula |
+| D9 = VLOOKUP+CRP | `capstru.xlsx!Default Spreads!D9` | ✅ CONFIRMED |
+| Hamada β_L | `capstruo.xlsx!Optimal Capital Structure!B47` | ✅ CONFIRMED formula |
+| Black-Scholes | `fcffginzu.xlsx!Option Value!B20-B27` | ✅ CONFIRMED formulas |
+| implprem ERP | `implprem.xlsx!C16` | 4.16% (implied, different date) |
+
+**Corpus correction:** `countryERPdata.xlsx` NOT in corpus (only `converted/` has 37 files). `capstru.xlsx` (original .xlsx) is separate from `capstruo.xlsx`.
+
+## Gap: countryERPdata.xlsx not in corpus
+
+| File | Available | Format | Used For |
+|---|---|---|---|
+| `damodaran/converted/*.xlsx` | 37 files | LibreOffice-converted | Primary extraction |
+| `fcffginzu.xlsx` | Original | .xlsx | Option Value sheet |
+| `capstru.xlsx` | Original | .xlsx | NOT converted |
+| `countryERPdata.xlsx` | NOT FOUND | — | CRP by country |
+| `inddata.xlsx` | NOT FOUND | — | Industry betas |
+
 **Replacement for:** `ITERATION_6_REVIEW.md`, `ITERATION_7_REVIEW.md`, `ITERATION_8_REVIEW.md`
