@@ -7,7 +7,7 @@
 
 ## Use Case Description
 
-The actor views wash sale violations where substantially identical securities were purchased within 30 days before or after a sale at a loss, with disallowed loss amounts and carry-forward adjustments per VAS 08.
+The actor views wash sale violations where substantially identical securities were purchased within 30 days before or after a sale at a loss, with disallowed loss amounts and carry-forward adjustments per TT 111/2013/TT-BTC Điều 10/11.
 
 ## Precondition
 
@@ -55,7 +55,7 @@ Wash sale violations displayed with disallowed amounts and adjustments.
 
 | Rule ID | Rule |
 |---|---|
-| BR-TAX-011 | Wash sale period is 30 days before and 30 days after a sale at a loss per VAS 08/2006-BTC |
+| BR-TAX-011 | Wash sale period is 30 days before and 30 days after a sale at a loss per TT 111/2013/TT-BTC Điều 10/11 |
 | BR-TAX-012 | Disallowed loss is added to the cost basis of the replacement security |
 | BR-TAX-013 | Carry-forward disallowed losses may be used to offset future gains on the same security |
 | BR-TAX-014 | Substantially identical securities are determined by same issuer and same asset class |
@@ -63,4 +63,4 @@ Wash sale violations displayed with disallowed amounts and adjustments.
 
 ## Notes
 
-Wash sale adjustments affect the cost basis of replacement lots. The disallowed loss is deferred, not eliminated, and will be recognized when the replacement security is eventually sold at a gain. Per VAS 08, wash sale rules apply to TNCN at 0.2% rate where applicable.
+Wash sale adjustments affect the cost basis of replacement lots. The disallowed loss is deferred, not eliminated, and will be recognized when the replacement security is eventually sold at a gain. Per Thông tư 111/2013/TT-BTC Điều 10/11, wash sale rules apply to TNCN at 0.1% rate (on gross proceeds) where applicable.

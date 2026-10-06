@@ -1,0 +1,3137 @@
+{
+  "file": "wacccalc",
+  "type": "xlsx",
+  "sheets": [
+    {
+      "sheet": "Cost of Capital worksheet",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {
+          "1": "Estimation of Current Cost of Capital",
+          "2": "Inputs",
+          "3": "Company",
+          "4": "Country of incorporation",
+          "5": "Industry (US)",
+          "6": "Industry (Global)",
+          "7": "Do you have operating leases?",
+          "8": "If yes, please enter your commitments below:",
+          "9": "Current year's lease expense =",
+          "10": "Lease commitment in year 1 =",
+          "11": "Lease commitment in year 2 =",
+          "12": "Lease commitment in year 3 =",
+          "13": "Lease commitment in year 4 =",
+          "14": "Lease commitment in year 5 =",
+          "15": "Lease commitments beyond year 5 =",
+          "17": "Number of Shares outstanding =",
+          "18": "Current Market Price per share =",
+          "20": "Approach for estimating beta",
+          "21": "If direct input, enter levered beta (or regression beta)",
+          "22": "Unlevered beta =",
+          "23": "Riskfree Rate =",
+          "24": "What approach do you want to use to input ERP?",
+          "25": "Direct input for ERP (if you choose \"will input\"",
+          "26": "Equity Risk Premium used in cost of equity =",
+          "28": "Debt",
+          "29": "Book Value of Straight Debt =",
+          "30": "Interest Expense on Debt =",
+          "31": "Average Maturity =",
+          "32": "Approach for estimating pre-tax cost of debt",
+          "33": "If direct input, input the pre-tax cost of debt",
+          "34": "If actual rating, input the rating",
+          "35": "If synethetic rating, input the type of company",
+          "36": "The pre-tax operating income for the company =",
+          "37": "Pre-tax Cost of Debt =",
+          "38": "Approach for estimating marginal tax rate =",
+          "39": "If direct input, enter the tax rate",
+          "40": "Tax Rate =",
+          "42": "Book Value of Convertible Debt =",
+          "43": "Interest Expense on Convertible =",
+          "44": "Maturity of Convertible Bond =",
+          "45": "Market Value of Convertible =",
+          "47": "Debt value of operating leases =",
+          "49": "Preferred Stock",
+          "50": "Number of Preferred Shares =",
+          "51": "Current Market Price per Share=",
+          "52": "Annual Dividend per Share =",
+          "54": "Output",
+          "55": "Estimating Market Value of Straight Debt =",
+          "56": "Estimated Value of Straight Debt in Convertible =",
+          "57": "Value of Debt in Operating leases =",
+          "58": "Estimated Value of Equity in Convertible =",
+          "59": "Levered Beta for equity =",
+          "62": "Market Value",
+          "63": "Weight in Cost of Capital",
+          "64": "Cost of Component"
+        },
+        "col_labels": {
+          "1": "Estimation of Current Cost of Capital",
+          "8": "Operating Countries ERP calculator"
+        },
+        "row_label_count": 55,
+        "col_label_count": 2
+      },
+      "formulas": [
+        {
+          "cell": "J3",
+          "formula": "=IF(I3=0,0,VLOOKUP(H3,'Country risk and taxes'!$A$2:$E$162,3))",
+          "semantic": "=IF([Company]=0,0,VLOOKUP([Operating Countries ERP calculator × Company],[Country × Abu Dhabi × @Country risk and taxes]:[E162],3))"
+        },
+        {
+          "cell": "K3",
+          "formula": "=IF(I3>0,I3/$I$22,0)",
+          "semantic": "=IF([Company]>0,[Company]/[Unlevered beta =],0)"
+        },
+        {
+          "cell": "L3",
+          "formula": "=IF(K3=0,0,J3*K3)",
+          "semantic": "=IF([Company]=0,0,[Company]*[Company])"
+        },
+        {
+          "cell": "J4",
+          "formula": "=IF(I4=0,0,VLOOKUP(H4,'Country risk and taxes'!$A$2:$E$162,3))",
+          "semantic": "=IF([Country of incorporation]=0,0,VLOOKUP([Operating Countries ERP calculator × Country of incorporation],[Country × Abu Dhabi × @Country risk and taxes]:[E162],3))"
+        },
+        {
+          "cell": "K4",
+          "formula": "=IF(I4>0,I4/$I$22,0)",
+          "semantic": "=IF([Country of incorporation]>0,[Country of incorporation]/[Unlevered beta =],0)"
+        },
+        {
+          "cell": "L4",
+          "formula": "=IF(K4=0,0,J4*K4)",
+          "semantic": "=IF([Country of incorporation]=0,0,[Country of incorporation]*[Country of incorporation])"
+        },
+        {
+          "cell": "J5",
+          "formula": "=IF(I5=0,0,VLOOKUP(H5,'Country risk and taxes'!$A$2:$E$162,3))",
+          "semantic": "=IF([Industry (US)]=0,0,VLOOKUP([Operating Countries ERP calculator × Industry (US)],[Country × Abu Dhabi × @Country risk and taxes]:[E162],3))"
+        },
+        {
+          "cell": "K5",
+          "formula": "=IF(I5>0,I5/$I$22,0)",
+          "semantic": "=IF([Industry (US)]>0,[Industry (US)]/[Unlevered beta =],0)"
+        },
+        {
+          "cell": "L5",
+          "formula": "=IF(K5=0,0,J5*K5)",
+          "semantic": "=IF([Industry (US)]=0,0,[Industry (US)]*[Industry (US)])"
+        },
+        {
+          "cell": "J6",
+          "formula": "=IF(I6=0,0,VLOOKUP(H6,'Country risk and taxes'!$A$2:$E$162,3))",
+          "semantic": "=IF([Industry (Global)]=0,0,VLOOKUP([Operating Countries ERP calculator × Industry (Global)],[Country × Abu Dhabi × @Country risk and taxes]:[E162],3))"
+        },
+        {
+          "cell": "K6",
+          "formula": "=IF(I6>0,I6/$I$22,0)",
+          "semantic": "=IF([Industry (Global)]>0,[Industry (Global)]/[Unlevered beta =],0)"
+        },
+        {
+          "cell": "L6",
+          "formula": "=IF(K6=0,0,J6*K6)",
+          "semantic": "=IF([Industry (Global)]=0,0,[Industry (Global)]*[Industry (Global)])"
+        },
+        {
+          "cell": "J7",
+          "formula": "=IF(I7=0,0,VLOOKUP(H7,'Country risk and taxes'!$A$2:$E$162,3))",
+          "semantic": "=IF([Do you have operating leases?]=0,0,VLOOKUP([Operating Countries ERP calculator × Do you have operating leases?],[Country × Abu Dhabi × @Country risk and taxes]:[E162],3))"
+        },
+        {
+          "cell": "K7",
+          "formula": "=IF(I7>0,I7/$I$22,0)",
+          "semantic": "=IF([Do you have operating leases?]>0,[Do you have operating leases?]/[Unlevered beta =],0)"
+        },
+        {
+          "cell": "L7",
+          "formula": "=IF(K7=0,0,J7*K7)",
+          "semantic": "=IF([Do you have operating leases?]=0,0,[Do you have operating leases?]*[Do you have operating leases?])"
+        },
+        {
+          "cell": "J8",
+          "formula": "=IF(I8=0,0,VLOOKUP(H8,'Country risk and taxes'!$A$2:$E$162,3))",
+          "semantic": "=IF([If yes, please enter your commitments below:]=0,0,VLOOKUP([Operating Countries ERP calculator × If yes, please enter your commitments below:],[Country × Abu Dhabi × @Country risk and taxes]:[E162],3))"
+        },
+        {
+          "cell": "K8",
+          "formula": "=IF(I8>0,I8/$I$22,0)",
+          "semantic": "=IF([If yes, please enter your commitments below:]>0,[If yes, please enter your commitments below:]/[Unlevered beta =],0)"
+        },
+        {
+          "cell": "L8",
+          "formula": "=IF(K8=0,0,J8*K8)",
+          "semantic": "=IF([If yes, please enter your commitments below:]=0,0,[If yes, please enter your commitments below:]*[If yes, please enter your commitments below:])"
+        },
+        {
+          "cell": "J9",
+          "formula": "=IF(I9=0,0,VLOOKUP(H9,'Country risk and taxes'!$A$2:$E$162,3))",
+          "semantic": "=IF([Current year's lease expense =]=0,0,VLOOKUP([Operating Countries ERP calculator × Current year's lease expense =],[Country × Abu Dhabi × @Country risk and taxes]:[E162],3))"
+        },
+        {
+          "cell": "K9",
+          "formula": "=IF(I9>0,I9/$I$22,0)",
+          "semantic": "=IF([Current year's lease expense =]>0,[Current year's lease expense =]/[Unlevered beta =],0)"
+        },
+        {
+          "cell": "L9",
+          "formula": "=IF(K9=0,0,J9*K9)",
+          "semantic": "=IF([Current year's lease expense =]=0,0,[Current year's lease expense =]*[Current year's lease expense =])"
+        },
+        {
+          "cell": "J10",
+          "formula": "=IF(I10=0,0,VLOOKUP(H10,'Country risk and taxes'!$A$2:$E$162,3))",
+          "semantic": "=IF([Lease commitment in year 1 =]=0,0,VLOOKUP([Operating Countries ERP calculator × Lease commitment in year 1 =],[Country × Abu Dhabi × @Country risk and taxes]:[E162],3))"
+        },
+        {
+          "cell": "K10",
+          "formula": "=IF(I10>0,I10/$I$22,0)",
+          "semantic": "=IF([Lease commitment in year 1 =]>0,[Lease commitment in year 1 =]/[Unlevered beta =],0)"
+        },
+        {
+          "cell": "L10",
+          "formula": "=IF(K10=0,0,J10*K10)",
+          "semantic": "=IF([Lease commitment in year 1 =]=0,0,[Lease commitment in year 1 =]*[Lease commitment in year 1 =])"
+        },
+        {
+          "cell": "J11",
+          "formula": "=IF(I11=0,0,VLOOKUP(H11,'Country risk and taxes'!$A$2:$E$162,3))",
+          "semantic": "=IF([Lease commitment in year 2 =]=0,0,VLOOKUP([Operating Countries ERP calculator × Lease commitment in year 2 =],[Country × Abu Dhabi × @Country risk and taxes]:[E162],3))"
+        },
+        {
+          "cell": "K11",
+          "formula": "=IF(I11>0,I11/$I$22,0)",
+          "semantic": "=IF([Lease commitment in year 2 =]>0,[Lease commitment in year 2 =]/[Unlevered beta =],0)"
+        },
+        {
+          "cell": "L11",
+          "formula": "=IF(K11=0,0,J11*K11)",
+          "semantic": "=IF([Lease commitment in year 2 =]=0,0,[Lease commitment in year 2 =]*[Lease commitment in year 2 =])"
+        },
+        {
+          "cell": "J12",
+          "formula": "=IF(I12=0,0,VLOOKUP(H12,'Country risk and taxes'!$A$2:$E$162,3))",
+          "semantic": "=IF([Lease commitment in year 3 =]=0,0,VLOOKUP([Operating Countries ERP calculator × Lease commitment in year 3 =],[Country × Abu Dhabi × @Country risk and taxes]:[E162],3))"
+        },
+        {
+          "cell": "K12",
+          "formula": "=IF(I12>0,I12/$I$22,0)",
+          "semantic": "=IF([Lease commitment in year 3 =]>0,[Lease commitment in year 3 =]/[Unlevered beta =],0)"
+        },
+        {
+          "cell": "L12",
+          "formula": "=IF(K12=0,0,J12*K12)",
+          "semantic": "=IF([Lease commitment in year 3 =]=0,0,[Lease commitment in year 3 =]*[Lease commitment in year 3 =])"
+        },
+        {
+          "cell": "J13",
+          "formula": "=IF(I13=0,0,VLOOKUP(H13,'Country risk and taxes'!$A$2:$E$162,3))",
+          "semantic": "=IF([Lease commitment in year 4 =]=0,0,VLOOKUP([Operating Countries ERP calculator × Lease commitment in year 4 =],[Country × Abu Dhabi × @Country risk and taxes]:[E162],3))"
+        },
+        {
+          "cell": "K13",
+          "formula": "=IF(I13>0,I13/$I$22,0)",
+          "semantic": "=IF([Lease commitment in year 4 =]>0,[Lease commitment in year 4 =]/[Unlevered beta =],0)"
+        },
+        {
+          "cell": "L13",
+          "formula": "=IF(K13=0,0,J13*K13)",
+          "semantic": "=IF([Lease commitment in year 4 =]=0,0,[Lease commitment in year 4 =]*[Lease commitment in year 4 =])"
+        },
+        {
+          "cell": "J14",
+          "formula": "=IF(I14=0,0,VLOOKUP(H14,'Country risk and taxes'!$A$2:$E$162,3))",
+          "semantic": "=IF([Lease commitment in year 5 =]=0,0,VLOOKUP([Operating Countries ERP calculator × Lease commitment in year 5 =],[Country × Abu Dhabi × @Country risk and taxes]:[E162],3))"
+        },
+        {
+          "cell": "K14",
+          "formula": "=IF(I14>0,I14/$I$22,0)",
+          "semantic": "=IF([Lease commitment in year 5 =]>0,[Lease commitment in year 5 =]/[Unlevered beta =],0)"
+        },
+        {
+          "cell": "L14",
+          "formula": "=IF(K14=0,0,J14*K14)",
+          "semantic": "=IF([Lease commitment in year 5 =]=0,0,[Lease commitment in year 5 =]*[Lease commitment in year 5 =])"
+        },
+        {
+          "cell": "J15",
+          "formula": "=IF(I15=0,0,VLOOKUP(H15,'Country risk and taxes'!$A$2:$E$162,3))",
+          "semantic": "=IF([Lease commitments beyond year 5 =]=0,0,VLOOKUP([Operating Countries ERP calculator × Lease commitments beyond year 5 =],[Country × Abu Dhabi × @Country risk and taxes]:[E162],3))"
+        },
+        {
+          "cell": "K15",
+          "formula": "=IF(I15>0,I15/$I$22,0)",
+          "semantic": "=IF([Lease commitments beyond year 5 =]>0,[Lease commitments beyond year 5 =]/[Unlevered beta =],0)"
+        },
+        {
+          "cell": "L15",
+          "formula": "=IF(K15=0,0,J15*K15)",
+          "semantic": "=IF([Lease commitments beyond year 5 =]=0,0,[Lease commitments beyond year 5 =]*[Lease commitments beyond year 5 =])"
+        },
+        {
+          "cell": "J16",
+          "formula": "=IF(I16=0,0,VLOOKUP(H16,'Country risk and taxes'!$A$2:$E$162,3))",
+          "semantic": "=IF(I16=0,0,VLOOKUP([Operating Countries ERP calculator],[Country × Abu Dhabi × @Country risk and taxes]:[E162],3))"
+        },
+        {
+          "cell": "K16",
+          "formula": "=IF(I16>0,I16/$I$22,0)",
+          "semantic": "=IF(I16>0,I16/[Unlevered beta =],0)"
+        },
+        {
+          "cell": "L16",
+          "formula": "=IF(K16=0,0,J16*K16)",
+          "semantic": "=IF(K16=0,0,J16*K16)"
+        },
+        {
+          "cell": "J17",
+          "formula": "=IF(I17=0,0,VLOOKUP(H17,'Country risk and taxes'!$A$2:$E$162,3))",
+          "semantic": "=IF([Number of Shares outstanding =]=0,0,VLOOKUP([Operating Countries ERP calculator × Number of Shares outstanding =],[Country × Abu Dhabi × @Country risk and taxes]:[E162],3))"
+        },
+        {
+          "cell": "K17",
+          "formula": "=IF(I17>0,I17/$I$22,0)",
+          "semantic": "=IF([Number of Shares outstanding =]>0,[Number of Shares outstanding =]/[Unlevered beta =],0)"
+        },
+        {
+          "cell": "L17",
+          "formula": "=IF(K17=0,0,J17*K17)",
+          "semantic": "=IF([Number of Shares outstanding =]=0,0,[Number of Shares outstanding =]*[Number of Shares outstanding =])"
+        },
+        {
+          "cell": "J18",
+          "formula": "=IF(I18=0,0,VLOOKUP(H18,'Country risk and taxes'!$A$2:$E$162,3))",
+          "semantic": "=IF([Current Market Price per share =]=0,0,VLOOKUP([Operating Countries ERP calculator × Current Market Price per share =],[Country × Abu Dhabi × @Country risk and taxes]:[E162],3))"
+        },
+        {
+          "cell": "K18",
+          "formula": "=IF(I18>0,I18/$I$22,0)",
+          "semantic": "=IF([Current Market Price per share =]>0,[Current Market Price per share =]/[Unlevered beta =],0)"
+        },
+        {
+          "cell": "L18",
+          "formula": "=IF(K18=0,0,J18*K18)",
+          "semantic": "=IF([Current Market Price per share =]=0,0,[Current Market Price per share =]*[Current Market Price per share =])"
+        },
+        {
+          "cell": "J19",
+          "formula": "=IF(I19=0,0,VLOOKUP(H19,'Country risk and taxes'!$A$2:$E$162,3))",
+          "semantic": "=IF(I19=0,0,VLOOKUP([Operating Countries ERP calculator],[Country × Abu Dhabi × @Country risk and taxes]:[E162],3))"
+        },
+        {
+          "cell": "K19",
+          "formula": "=IF(I19>0,I19/$I$22,0)",
+          "semantic": "=IF(I19>0,I19/[Unlevered beta =],0)"
+        },
+        {
+          "cell": "L19",
+          "formula": "=IF(K19=0,0,J19*K19)",
+          "semantic": "=IF(K19=0,0,J19*K19)"
+        },
+        {
+          "cell": "J20",
+          "formula": "=IF(I20=0,0,VLOOKUP(H20,'Country risk and taxes'!$A$2:$E$162,3))",
+          "semantic": "=IF([Approach for estimating beta]=0,0,VLOOKUP([Operating Countries ERP calculator × Approach for estimating beta],[Country × Abu Dhabi × @Country risk and taxes]:[E162],3))"
+        },
+        {
+          "cell": "K20",
+          "formula": "=IF(I20>0,I20/$I$22,0)",
+          "semantic": "=IF([Approach for estimating beta]>0,[Approach for estimating beta]/[Unlevered beta =],0)"
+        },
+        {
+          "cell": "L20",
+          "formula": "=IF(K20=0,0,J20*K20)",
+          "semantic": "=IF([Approach for estimating beta]=0,0,[Approach for estimating beta]*[Approach for estimating beta])"
+        },
+        {
+          "cell": "J21",
+          "formula": "=IF(I21=0,0,VLOOKUP(H21,'Country risk and taxes'!$A$2:$E$162,3))",
+          "semantic": "=IF([If direct input, enter levered beta (or regression beta)]=0,0,VLOOKUP([Operating Countries ERP calculator × If direct input, enter levered beta (or regression beta)],[Country × Abu Dhabi × @Country risk and taxes]:[E162],3))"
+        },
+        {
+          "cell": "K21",
+          "formula": "=IF(I21>0,I21/$I$22,0)",
+          "semantic": "=IF([If direct input, enter levered beta (or regression beta)]>0,[If direct input, enter levered beta (or regression beta)]/[Unlevered beta =],0)"
+        },
+        {
+          "cell": "L21",
+          "formula": "=IF(K21=0,0,J21*K21)",
+          "semantic": "=IF([If direct input, enter levered beta (or regression beta)]=0,0,[If direct input, enter levered beta (or regression beta)]*[If direct input, enter levered beta (or regression beta)])"
+        },
+        {
+          "cell": "B22",
+          "formula": "=IF(B20=\"Single Business(US)\",VLOOKUP(B5,'Industry Averages(US)'!A2:G96,7),IF(B20=\"Multibusiness(US)\",L52,IF(B20=\"Single Business(Global)\",VLOOKUP(B6,'Global industry averages'!A2:G96,7),'Cost of Capital worksheet'!L68)))",
+          "semantic": "=IF([Approach for estimating beta]=\"Single Business(US)\",VLOOKUP([Industry (US)],[Industry Name × Advertising × @Industry Averages(US)]:G96,7),IF([Approach for estimating beta]=\"Multibusiness(US)\",[Annual Dividend per Share =],IF([Approach for estimating beta]=\"Single Business(Global)\",VLOOKUP([Industry (Global)],[Industry Name × Advertising × @Global industry averages]:G96,7),'Cost of Capital worksheet'!L68)))"
+        },
+        {
+          "cell": "I22",
+          "formula": "=SUM(I3:I21)",
+          "semantic": "=SUM([Company]:[If direct input, enter levered beta (or regression beta)])"
+        },
+        {
+          "cell": "K22",
+          "formula": "=SUM(K3:K21)",
+          "semantic": "=SUM([Company]:[If direct input, enter levered beta (or regression beta)])"
+        },
+        {
+          "cell": "L22",
+          "formula": "=SUM(L3:L21)",
+          "semantic": "=SUM([Company]:[If direct input, enter levered beta (or regression beta)])"
+        },
+        {
+          "cell": "H25",
+          "formula": "='Country risk and taxes'!A166",
+          "semantic": "=[Country × Africa × @Country risk and taxes]"
+        },
+        {
+          "cell": "J25",
+          "formula": "='Country risk and taxes'!C166",
+          "semantic": "=[ERP × Africa × @Country risk and taxes]"
+        },
+        {
+          "cell": "K25",
+          "formula": "=I25/$I$35",
+          "semantic": "=[Direct input for ERP (if you choose \"will input\"]/[If synethetic rating, input the type of company]"
+        },
+        {
+          "cell": "L25",
+          "formula": "=J25*K25",
+          "semantic": "=[Direct input for ERP (if you choose \"will input\"]*[Direct input for ERP (if you choose \"will input\"]"
+        },
+        {
+          "cell": "B26",
+          "formula": "=IF(B24=\"Will Input\",B25,IF(B24=\"Country of Incorporation\",VLOOKUP(B4,'Country risk and taxes'!A2:E162,3),IF(B24=\"Operating regions\",'Cost of Capital worksheet'!L35,'Cost of Capital worksheet'!L22)))",
+          "semantic": "=IF([What approach do you want to use to input ERP?]=\"Will Input\",[Direct input for ERP (if you choose \"will input\"],IF([What approach do you want to use to input ERP?]=\"Country of Incorporation\",VLOOKUP([Country of incorporation],[Country × Abu Dhabi × @Country risk and taxes]:E162,3),IF([What approach do you want to use to input ERP?]=\"Operating regions\",[If synethetic rating, input the type of company × @Cost of Capital worksheet],[Unlevered beta = × @Cost of Capital worksheet])))"
+        },
+        {
+          "cell": "H26",
+          "formula": "='Country risk and taxes'!A167",
+          "semantic": "=[Country × Asia × @Country risk and taxes]"
+        },
+        {
+          "cell": "J26",
+          "formula": "='Country risk and taxes'!C167",
+          "semantic": "=[ERP × Asia × @Country risk and taxes]"
+        },
+        {
+          "cell": "K26",
+          "formula": "=I26/$I$35",
+          "semantic": "=[Equity Risk Premium used in cost of equity =]/[If synethetic rating, input the type of company]"
+        },
+        {
+          "cell": "L26",
+          "formula": "=J26*K26",
+          "semantic": "=[Equity Risk Premium used in cost of equity =]*[Equity Risk Premium used in cost of equity =]"
+        },
+        {
+          "cell": "H27",
+          "formula": "='Country risk and taxes'!A168",
+          "semantic": "=[Country × Australia & New Zealand × @Country risk and taxes]"
+        },
+        {
+          "cell": "J27",
+          "formula": "='Country risk and taxes'!C168",
+          "semantic": "=[ERP × Australia & New Zealand × @Country risk and taxes]"
+        },
+        {
+          "cell": "K27",
+          "formula": "=I27/$I$35",
+          "semantic": "=I27/[If synethetic rating, input the type of company]"
+        },
+        {
+          "cell": "L27",
+          "formula": "=J27*K27",
+          "semantic": "=J27*K27"
+        },
+        {
+          "cell": "H28",
+          "formula": "='Country risk and taxes'!A169",
+          "semantic": "=[Country × Caribbean × @Country risk and taxes]"
+        },
+        {
+          "cell": "J28",
+          "formula": "='Country risk and taxes'!C169",
+          "semantic": "=[ERP × Caribbean × @Country risk and taxes]"
+        },
+        {
+          "cell": "K28",
+          "formula": "=I28/$I$35",
+          "semantic": "=[Debt]/[If synethetic rating, input the type of company]"
+        },
+        {
+          "cell": "L28",
+          "formula": "=J28*K28",
+          "semantic": "=[Debt]*[Debt]"
+        },
+        {
+          "cell": "H29",
+          "formula": "='Country risk and taxes'!A170",
+          "semantic": "=[Country × Central and South America × @Country risk and taxes]"
+        },
+        {
+          "cell": "J29",
+          "formula": "='Country risk and taxes'!C170",
+          "semantic": "=[ERP × Central and South America × @Country risk and taxes]"
+        },
+        {
+          "cell": "K29",
+          "formula": "=I29/$I$35",
+          "semantic": "=[Book Value of Straight Debt =]/[If synethetic rating, input the type of company]"
+        },
+        {
+          "cell": "L29",
+          "formula": "=J29*K29",
+          "semantic": "=[Book Value of Straight Debt =]*[Book Value of Straight Debt =]"
+        },
+        {
+          "cell": "H30",
+          "formula": "='Country risk and taxes'!A171",
+          "semantic": "=[Country × Eastern Europe & Russia × @Country risk and taxes]"
+        },
+        {
+          "cell": "J30",
+          "formula": "='Country risk and taxes'!C171",
+          "semantic": "=[ERP × Eastern Europe & Russia × @Country risk and taxes]"
+        },
+        {
+          "cell": "K30",
+          "formula": "=I30/$I$35",
+          "semantic": "=[Interest Expense on Debt =]/[If synethetic rating, input the type of company]"
+        },
+        {
+          "cell": "L30",
+          "formula": "=J30*K30",
+          "semantic": "=[Interest Expense on Debt =]*[Interest Expense on Debt =]"
+        },
+        {
+          "cell": "H31",
+          "formula": "='Country risk and taxes'!A172",
+          "semantic": "=[Country × Middle East × @Country risk and taxes]"
+        },
+        {
+          "cell": "J31",
+          "formula": "='Country risk and taxes'!C172",
+          "semantic": "=[ERP × Middle East × @Country risk and taxes]"
+        },
+        {
+          "cell": "K31",
+          "formula": "=I31/$I$35",
+          "semantic": "=[Average Maturity =]/[If synethetic rating, input the type of company]"
+        },
+        {
+          "cell": "L31",
+          "formula": "=J31*K31",
+          "semantic": "=[Average Maturity =]*[Average Maturity =]"
+        },
+        {
+          "cell": "H32",
+          "formula": "='Country risk and taxes'!A173",
+          "semantic": "=[Country × North America × @Country risk and taxes]"
+        },
+        {
+          "cell": "J32",
+          "formula": "='Country risk and taxes'!C173",
+          "semantic": "=[ERP × North America × @Country risk and taxes]"
+        },
+        {
+          "cell": "K32",
+          "formula": "=I32/$I$35",
+          "semantic": "=[Approach for estimating pre-tax cost of debt]/[If synethetic rating, input the type of company]"
+        },
+        {
+          "cell": "L32",
+          "formula": "=J32*K32",
+          "semantic": "=[Approach for estimating pre-tax cost of debt]*[Approach for estimating pre-tax cost of debt]"
+        },
+        {
+          "cell": "H33",
+          "formula": "='Country risk and taxes'!A174",
+          "semantic": "=[Country × Western Europe × @Country risk and taxes]"
+        },
+        {
+          "cell": "J33",
+          "formula": "='Country risk and taxes'!C174",
+          "semantic": "=[ERP × Western Europe × @Country risk and taxes]"
+        },
+        {
+          "cell": "K33",
+          "formula": "=I33/$I$35",
+          "semantic": "=[If direct input, input the pre-tax cost of debt]/[If synethetic rating, input the type of company]"
+        },
+        {
+          "cell": "L33",
+          "formula": "=J33*K33",
+          "semantic": "=[If direct input, input the pre-tax cost of debt]*[If direct input, input the pre-tax cost of debt]"
+        },
+        {
+          "cell": "I35",
+          "formula": "=SUM(I25:I34)",
+          "semantic": "=SUM([Direct input for ERP (if you choose \"will input\"]:[If actual rating, input the rating])"
+        },
+        {
+          "cell": "K35",
+          "formula": "=I35/$I$35",
+          "semantic": "=[If synethetic rating, input the type of company]/[If synethetic rating, input the type of company]"
+        },
+        {
+          "cell": "L35",
+          "formula": "=SUM(L25:L34)",
+          "semantic": "=SUM([Direct input for ERP (if you choose \"will input\"]:[If actual rating, input the rating])"
+        },
+        {
+          "cell": "B37",
+          "formula": "=IF(B32=\"Direct Input\",B33,IF(B32=\"Synthetic Rating\",'Synthetic rating'!D13,B23+VLOOKUP('Cost of Capital worksheet'!B34,'Synthetic rating'!G39:H53,2)))",
+          "semantic": "=IF([Approach for estimating pre-tax cost of debt]=\"Direct Input\",[If direct input, input the pre-tax cost of debt],IF([Approach for estimating pre-tax cost of debt]=\"Synthetic Rating\",[Estimated Cost of Debt = × @Synthetic rating],[Riskfree Rate =]+VLOOKUP([If actual rating, input the rating × @Cost of Capital worksheet],[0.5 × @Synthetic rating]:[Operating Countries ERP calculator],2)))"
+        },
+        {
+          "cell": "J40",
+          "formula": "=IF(H40=0,0,VLOOKUP(H40,'Industry Averages(US)'!$A$2:$S$96,15))",
+          "semantic": "=IF([Operating Countries ERP calculator × Tax Rate =]=0,0,VLOOKUP([Operating Countries ERP calculator × Tax Rate =],[Industry Name × Advertising × @Industry Averages(US)]:[S96],15))"
+        },
+        {
+          "cell": "K40",
+          "formula": "=I40*J40",
+          "semantic": "=[Tax Rate =]*[Tax Rate =]"
+        },
+        {
+          "cell": "L40",
+          "formula": "=IF(J40=0,0,VLOOKUP(H40,'Industry Averages(US)'!$A$2:$S$96,7))",
+          "semantic": "=IF([Tax Rate =]=0,0,VLOOKUP([Operating Countries ERP calculator × Tax Rate =],[Industry Name × Advertising × @Industry Averages(US)]:[S96],7))"
+        },
+        {
+          "cell": "J41",
+          "formula": "=IF(H41=0,0,VLOOKUP(H41,'Industry Averages(US)'!$A$2:$S$96,15))",
+          "semantic": "=IF([Operating Countries ERP calculator]=0,0,VLOOKUP([Operating Countries ERP calculator],[Industry Name × Advertising × @Industry Averages(US)]:[S96],15))"
+        },
+        {
+          "cell": "K41",
+          "formula": "=I41*J41",
+          "semantic": "=I41*J41"
+        },
+        {
+          "cell": "L41",
+          "formula": "=IF(J41=0,0,VLOOKUP(H41,'Industry Averages(US)'!$A$2:$S$96,7))",
+          "semantic": "=IF(J41=0,0,VLOOKUP([Operating Countries ERP calculator],[Industry Name × Advertising × @Industry Averages(US)]:[S96],7))"
+        },
+        {
+          "cell": "J42",
+          "formula": "=IF(H42=0,0,VLOOKUP(H42,'Industry Averages(US)'!$A$2:$S$96,15))",
+          "semantic": "=IF([Operating Countries ERP calculator × Book Value of Convertible Debt =]=0,0,VLOOKUP([Operating Countries ERP calculator × Book Value of Convertible Debt =],[Industry Name × Advertising × @Industry Averages(US)]:[S96],15))"
+        },
+        {
+          "cell": "K42",
+          "formula": "=I42*J42",
+          "semantic": "=[Book Value of Convertible Debt =]*[Book Value of Convertible Debt =]"
+        },
+        {
+          "cell": "L42",
+          "formula": "=IF(J42=0,0,VLOOKUP(H42,'Industry Averages(US)'!$A$2:$S$96,7))",
+          "semantic": "=IF([Book Value of Convertible Debt =]=0,0,VLOOKUP([Operating Countries ERP calculator × Book Value of Convertible Debt =],[Industry Name × Advertising × @Industry Averages(US)]:[S96],7))"
+        },
+        {
+          "cell": "J43",
+          "formula": "=IF(H43=0,0,VLOOKUP(H43,'Industry Averages(US)'!$A$2:$S$96,15))",
+          "semantic": "=IF([Operating Countries ERP calculator × Interest Expense on Convertible =]=0,0,VLOOKUP([Operating Countries ERP calculator × Interest Expense on Convertible =],[Industry Name × Advertising × @Industry Averages(US)]:[S96],15))"
+        },
+        {
+          "cell": "K43",
+          "formula": "=I43*J43",
+          "semantic": "=[Interest Expense on Convertible =]*[Interest Expense on Convertible =]"
+        },
+        {
+          "cell": "L43",
+          "formula": "=IF(J43=0,0,VLOOKUP(H43,'Industry Averages(US)'!$A$2:$S$96,7))",
+          "semantic": "=IF([Interest Expense on Convertible =]=0,0,VLOOKUP([Operating Countries ERP calculator × Interest Expense on Convertible =],[Industry Name × Advertising × @Industry Averages(US)]:[S96],7))"
+        },
+        {
+          "cell": "J44",
+          "formula": "=IF(H44=0,0,VLOOKUP(H44,'Industry Averages(US)'!$A$2:$S$96,15))",
+          "semantic": "=IF([Operating Countries ERP calculator × Maturity of Convertible Bond =]=0,0,VLOOKUP([Operating Countries ERP calculator × Maturity of Convertible Bond =],[Industry Name × Advertising × @Industry Averages(US)]:[S96],15))"
+        },
+        {
+          "cell": "K44",
+          "formula": "=I44*J44",
+          "semantic": "=[Maturity of Convertible Bond =]*[Maturity of Convertible Bond =]"
+        },
+        {
+          "cell": "L44",
+          "formula": "=IF(J44=0,0,VLOOKUP(H44,'Industry Averages(US)'!$A$2:$S$96,7))",
+          "semantic": "=IF([Maturity of Convertible Bond =]=0,0,VLOOKUP([Operating Countries ERP calculator × Maturity of Convertible Bond =],[Industry Name × Advertising × @Industry Averages(US)]:[S96],7))"
+        },
+        {
+          "cell": "J45",
+          "formula": "=IF(H45=0,0,VLOOKUP(H45,'Industry Averages(US)'!$A$2:$S$96,15))",
+          "semantic": "=IF([Operating Countries ERP calculator × Market Value of Convertible =]=0,0,VLOOKUP([Operating Countries ERP calculator × Market Value of Convertible =],[Industry Name × Advertising × @Industry Averages(US)]:[S96],15))"
+        },
+        {
+          "cell": "K45",
+          "formula": "=I45*J45",
+          "semantic": "=[Market Value of Convertible =]*[Market Value of Convertible =]"
+        },
+        {
+          "cell": "L45",
+          "formula": "=IF(J45=0,0,VLOOKUP(H45,'Industry Averages(US)'!$A$2:$S$96,7))",
+          "semantic": "=IF([Market Value of Convertible =]=0,0,VLOOKUP([Operating Countries ERP calculator × Market Value of Convertible =],[Industry Name × Advertising × @Industry Averages(US)]:[S96],7))"
+        },
+        {
+          "cell": "J46",
+          "formula": "=IF(H46=0,0,VLOOKUP(H46,'Industry Averages(US)'!$A$2:$S$96,15))",
+          "semantic": "=IF([Operating Countries ERP calculator]=0,0,VLOOKUP([Operating Countries ERP calculator],[Industry Name × Advertising × @Industry Averages(US)]:[S96],15))"
+        },
+        {
+          "cell": "K46",
+          "formula": "=I46*J46",
+          "semantic": "=I46*J46"
+        },
+        {
+          "cell": "L46",
+          "formula": "=IF(J46=0,0,VLOOKUP(H46,'Industry Averages(US)'!$A$2:$S$96,7))",
+          "semantic": "=IF(J46=0,0,VLOOKUP([Operating Countries ERP calculator],[Industry Name × Advertising × @Industry Averages(US)]:[S96],7))"
+        },
+        {
+          "cell": "B47",
+          "formula": "=IF(B7=\"Yes\",'Operating lease converter'!F33,0)",
+          "semantic": "=IF([Do you have operating leases?]=\"Yes\",[Adjustment to Total Debt outstanding = × @Operating lease converter],0)"
+        },
+        {
+          "cell": "J47",
+          "formula": "=IF(H47=0,0,VLOOKUP(H47,'Industry Averages(US)'!$A$2:$S$96,15))",
+          "semantic": "=IF([Operating Countries ERP calculator × Debt value of operating leases =]=0,0,VLOOKUP([Operating Countries ERP calculator × Debt value of operating leases =],[Industry Name × Advertising × @Industry Averages(US)]:[S96],15))"
+        },
+        {
+          "cell": "K47",
+          "formula": "=I47*J47",
+          "semantic": "=[Debt value of operating leases =]*[Debt value of operating leases =]"
+        },
+        {
+          "cell": "L47",
+          "formula": "=IF(J47=0,0,VLOOKUP(H47,'Industry Averages(US)'!$A$2:$S$96,7))",
+          "semantic": "=IF([Debt value of operating leases =]=0,0,VLOOKUP([Operating Countries ERP calculator × Debt value of operating leases =],[Industry Name × Advertising × @Industry Averages(US)]:[S96],7))"
+        },
+        {
+          "cell": "J48",
+          "formula": "=IF(H48=0,0,VLOOKUP(H48,'Industry Averages(US)'!$A$2:$S$96,15))",
+          "semantic": "=IF([Operating Countries ERP calculator]=0,0,VLOOKUP([Operating Countries ERP calculator],[Industry Name × Advertising × @Industry Averages(US)]:[S96],15))"
+        },
+        {
+          "cell": "K48",
+          "formula": "=I48*J48",
+          "semantic": "=I48*J48"
+        },
+        {
+          "cell": "L48",
+          "formula": "=IF(J48=0,0,VLOOKUP(H48,'Industry Averages(US)'!$A$2:$S$96,7))",
+          "semantic": "=IF(J48=0,0,VLOOKUP([Operating Countries ERP calculator],[Industry Name × Advertising × @Industry Averages(US)]:[S96],7))"
+        },
+        {
+          "cell": "J49",
+          "formula": "=IF(H49=0,0,VLOOKUP(H49,'Industry Averages(US)'!$A$2:$S$96,15))",
+          "semantic": "=IF([Operating Countries ERP calculator × Preferred Stock]=0,0,VLOOKUP([Operating Countries ERP calculator × Preferred Stock],[Industry Name × Advertising × @Industry Averages(US)]:[S96],15))"
+        },
+        {
+          "cell": "K49",
+          "formula": "=I49*J49",
+          "semantic": "=[Preferred Stock]*[Preferred Stock]"
+        },
+        {
+          "cell": "L49",
+          "formula": "=IF(J49=0,0,VLOOKUP(H49,'Industry Averages(US)'!$A$2:$S$96,7))",
+          "semantic": "=IF([Preferred Stock]=0,0,VLOOKUP([Operating Countries ERP calculator × Preferred Stock],[Industry Name × Advertising × @Industry Averages(US)]:[S96],7))"
+        },
+        {
+          "cell": "J50",
+          "formula": "=IF(H50=0,0,VLOOKUP(H50,'Industry Averages(US)'!$A$2:$S$96,15))",
+          "semantic": "=IF([Operating Countries ERP calculator × Number of Preferred Shares =]=0,0,VLOOKUP([Operating Countries ERP calculator × Number of Preferred Shares =],[Industry Name × Advertising × @Industry Averages(US)]:[S96],15))"
+        },
+        {
+          "cell": "K50",
+          "formula": "=I50*J50",
+          "semantic": "=[Number of Preferred Shares =]*[Number of Preferred Shares =]"
+        },
+        {
+          "cell": "L50",
+          "formula": "=IF(J50=0,0,VLOOKUP(H50,'Industry Averages(US)'!$A$2:$S$96,7))",
+          "semantic": "=IF([Number of Preferred Shares =]=0,0,VLOOKUP([Operating Countries ERP calculator × Number of Preferred Shares =],[Industry Name × Advertising × @Industry Averages(US)]:[S96],7))"
+        },
+        {
+          "cell": "J51",
+          "formula": "=IF(H51=0,0,VLOOKUP(H51,'Industry Averages(US)'!$A$2:$S$96,15))",
+          "semantic": "=IF([Operating Countries ERP calculator × Current Market Price per Share=]=0,0,VLOOKUP([Operating Countries ERP calculator × Current Market Price per Share=],[Industry Name × Advertising × @Industry Averages(US)]:[S96],15))"
+        },
+        {
+          "cell": "K51",
+          "formula": "=I51*J51",
+          "semantic": "=[Current Market Price per Share=]*[Current Market Price per Share=]"
+        },
+        {
+          "cell": "L51",
+          "formula": "=IF(J51=0,0,VLOOKUP(H51,'Industry Averages(US)'!$A$2:$S$96,7))",
+          "semantic": "=IF([Current Market Price per Share=]=0,0,VLOOKUP([Operating Countries ERP calculator × Current Market Price per Share=],[Industry Name × Advertising × @Industry Averages(US)]:[S96],7))"
+        },
+        {
+          "cell": "I52",
+          "formula": "=SUM(I40:I51)",
+          "semantic": "=SUM([Tax Rate =]:[Current Market Price per Share=])"
+        },
+        {
+          "cell": "K52",
+          "formula": "=SUM(K40:K51)",
+          "semantic": "=SUM([Tax Rate =]:[Current Market Price per Share=])"
+        },
+        {
+          "cell": "L52",
+          "formula": "=L40*(K40/K52)+L41*K41/K52+L42*K42/K52+L43*K43/K52+L44*K44/K52+L45*K45/K52+L46*K46/K52+L47*K47/K52+L48*K48/K52+L49*K49/K52+L50*K50/K52+L51*K51/K52",
+          "semantic": "=[Tax Rate =]*([Tax Rate =]/[Annual Dividend per Share =])+L41*K41/[Annual Dividend per Share =]+[Book Value of Convertible Debt =]*[Book Value of Convertible Debt =]/[Annual Dividend per Share =]+[Interest Expense on Convertible =]*[Interest Expense on Convertible =]/[Annual Dividend per Share =]+[Maturity of Convertible Bond =]*[Maturity of Convertible Bond =]/[Annual Dividend per Share =]+[Market Value of Convertible =]*[Market Value of Convertible =]/[Annual Dividend per Share =]+L46*K46/[Annual Dividend per Share =]+[Debt value of operating leases =]*[Debt value of operating leases =]/[Annual Dividend per Share =]+L48*K48/[Annual Dividend per Share =]+[Preferred Stock]*[Preferred Stock]/[Annual Dividend per Share =]+[Number of Preferred Shares =]*[Number of Preferred Shares =]/[Annual Dividend per Share =]+[Current Market Price per Share=]*[Current Market Price per Share=]/[Annual Dividend per Share =]"
+        },
+        {
+          "cell": "C55",
+          "formula": "=B30*(1-(1+B37)^(-B31))/B37+B29/(1+B37)^B31",
+          "semantic": "=[Interest Expense on Debt =]*(1-(1+[Pre-tax Cost of Debt =])^(-[Average Maturity =]))/[Pre-tax Cost of Debt =]+[Book Value of Straight Debt =]/(1+[Pre-tax Cost of Debt =])^[Average Maturity =]"
+        },
+        {
+          "cell": "C56",
+          "formula": "=B43*(1-(1+B37)^(-B44))/B37+B42/(1+B37)^B44",
+          "semantic": "=[Interest Expense on Convertible =]*(1-(1+[Pre-tax Cost of Debt =])^(-[Maturity of Convertible Bond =]))/[Pre-tax Cost of Debt =]+[Book Value of Convertible Debt =]/(1+[Pre-tax Cost of Debt =])^[Maturity of Convertible Bond =]"
+        },
+        {
+          "cell": "J56",
+          "formula": "=IF(H56=0,0,VLOOKUP(H56,'Global industry averages'!$A$2:$O$96,15))",
+          "semantic": "=IF([Operating Countries ERP calculator × Estimated Value of Straight Debt in Convertible =]=0,0,VLOOKUP([Operating Countries ERP calculator × Estimated Value of Straight Debt in Convertible =],[Industry Name × Advertising × @Global industry averages]:[O96],15))"
+        },
+        {
+          "cell": "K56",
+          "formula": "=I56*J56",
+          "semantic": "=[Estimated Value of Straight Debt in Convertible =]*[Estimated Value of Straight Debt in Convertible =]"
+        },
+        {
+          "cell": "L56",
+          "formula": "=IF(H56=0,0,VLOOKUP(H56,'Global industry averages'!$A$2:$O$96,7))",
+          "semantic": "=IF([Operating Countries ERP calculator × Estimated Value of Straight Debt in Convertible =]=0,0,VLOOKUP([Operating Countries ERP calculator × Estimated Value of Straight Debt in Convertible =],[Industry Name × Advertising × @Global industry averages]:[O96],7))"
+        },
+        {
+          "cell": "C57",
+          "formula": "=B47",
+          "semantic": "=[Debt value of operating leases =]"
+        },
+        {
+          "cell": "J57",
+          "formula": "=IF(H57=0,0,VLOOKUP(H57,'Global industry averages'!$A$2:$O$96,15))",
+          "semantic": "=IF([Operating Countries ERP calculator × Value of Debt in Operating leases =]=0,0,VLOOKUP([Operating Countries ERP calculator × Value of Debt in Operating leases =],[Industry Name × Advertising × @Global industry averages]:[O96],15))"
+        },
+        {
+          "cell": "K57",
+          "formula": "=I57*J57",
+          "semantic": "=[Value of Debt in Operating leases =]*[Value of Debt in Operating leases =]"
+        },
+        {
+          "cell": "L57",
+          "formula": "=IF(H57=0,0,VLOOKUP(H57,'Global industry averages'!$A$2:$O$96,7))",
+          "semantic": "=IF([Operating Countries ERP calculator × Value of Debt in Operating leases =]=0,0,VLOOKUP([Operating Countries ERP calculator × Value of Debt in Operating leases =],[Industry Name × Advertising × @Global industry averages]:[O96],7))"
+        },
+        {
+          "cell": "C58",
+          "formula": "=B45-C56",
+          "semantic": "=[Market Value of Convertible =]-[Estimated Value of Straight Debt in Convertible =]"
+        },
+        {
+          "cell": "J58",
+          "formula": "=IF(H58=0,0,VLOOKUP(H58,'Global industry averages'!$A$2:$O$96,15))",
+          "semantic": "=IF([Operating Countries ERP calculator × Estimated Value of Equity in Convertible =]=0,0,VLOOKUP([Operating Countries ERP calculator × Estimated Value of Equity in Convertible =],[Industry Name × Advertising × @Global industry averages]:[O96],15))"
+        },
+        {
+          "cell": "K58",
+          "formula": "=I58*J58",
+          "semantic": "=[Estimated Value of Equity in Convertible =]*[Estimated Value of Equity in Convertible =]"
+        },
+        {
+          "cell": "L58",
+          "formula": "=IF(H58=0,0,VLOOKUP(H58,'Global industry averages'!$A$2:$O$96,7))",
+          "semantic": "=IF([Operating Countries ERP calculator × Estimated Value of Equity in Convertible =]=0,0,VLOOKUP([Operating Countries ERP calculator × Estimated Value of Equity in Convertible =],[Industry Name × Advertising × @Global industry averages]:[O96],7))"
+        },
+        {
+          "cell": "C59",
+          "formula": "=IF(B20=\"Direct Input\",B21,B22*(1+(1-B40)*(C62/B62)))",
+          "semantic": "=IF([Approach for estimating beta]=\"Direct Input\",[If direct input, enter levered beta (or regression beta)],[Unlevered beta =]*(1+(1-[Tax Rate =])*([Market Value]/[Market Value])))"
+        },
+        {
+          "cell": "J59",
+          "formula": "=IF(H59=0,0,VLOOKUP(H59,'Global industry averages'!$A$2:$O$96,15))",
+          "semantic": "=IF([Operating Countries ERP calculator × Levered Beta for equity =]=0,0,VLOOKUP([Operating Countries ERP calculator × Levered Beta for equity =],[Industry Name × Advertising × @Global industry averages]:[O96],15))"
+        },
+        {
+          "cell": "K59",
+          "formula": "=I59*J59",
+          "semantic": "=[Levered Beta for equity =]*[Levered Beta for equity =]"
+        },
+        {
+          "cell": "L59",
+          "formula": "=IF(H59=0,0,VLOOKUP(H59,'Global industry averages'!$A$2:$O$96,7))",
+          "semantic": "=IF([Operating Countries ERP calculator × Levered Beta for equity =]=0,0,VLOOKUP([Operating Countries ERP calculator × Levered Beta for equity =],[Industry Name × Advertising × @Global industry averages]:[O96],7))"
+        },
+        {
+          "cell": "J60",
+          "formula": "=IF(H60=0,0,VLOOKUP(H60,'Global industry averages'!$A$2:$O$96,15))",
+          "semantic": "=IF([Operating Countries ERP calculator]=0,0,VLOOKUP([Operating Countries ERP calculator],[Industry Name × Advertising × @Global industry averages]:[O96],15))"
+        },
+        {
+          "cell": "K60",
+          "formula": "=I60*J60",
+          "semantic": "=I60*J60"
+        },
+        {
+          "cell": "L60",
+          "formula": "=IF(H60=0,0,VLOOKUP(H60,'Global industry averages'!$A$2:$O$96,7))",
+          "semantic": "=IF([Operating Countries ERP calculator]=0,0,VLOOKUP([Operating Countries ERP calculator],[Industry Name × Advertising × @Global industry averages]:[O96],7))"
+        },
+        {
+          "cell": "J61",
+          "formula": "=IF(H61=0,0,VLOOKUP(H61,'Global industry averages'!$A$2:$O$96,15))",
+          "semantic": "=IF([Operating Countries ERP calculator]=0,0,VLOOKUP([Operating Countries ERP calculator],[Industry Name × Advertising × @Global industry averages]:[O96],15))"
+        },
+        {
+          "cell": "K61",
+          "formula": "=I61*J61",
+          "semantic": "=I61*J61"
+        },
+        {
+          "cell": "L61",
+          "formula": "=IF(H61=0,0,VLOOKUP(H61,'Global industry averages'!$A$2:$O$96,7))",
+          "semantic": "=IF([Operating Countries ERP calculator]=0,0,VLOOKUP([Operating Countries ERP calculator],[Industry Name × Advertising × @Global industry averages]:[O96],7))"
+        },
+        {
+          "cell": "B62",
+          "formula": "=B17*B18",
+          "semantic": "=[Number of Shares outstanding =]*[Current Market Price per share =]"
+        },
+        {
+          "cell": "C62",
+          "formula": "=C55+C56+C57",
+          "semantic": "=[Estimating Market Value of Straight Debt =]+[Estimated Value of Straight Debt in Convertible =]+[Value of Debt in Operating leases =]"
+        },
+        {
+          "cell": "D62",
+          "formula": "=B50*B51",
+          "semantic": "=[Number of Preferred Shares =]*[Current Market Price per Share=]"
+        },
+        {
+          "cell": "E62",
+          "formula": "=SUM(B62:D62)",
+          "semantic": "=SUM([Market Value]:[Market Value])"
+        },
+        {
+          "cell": "J62",
+          "formula": "=IF(H62=0,0,VLOOKUP(H62,'Global industry averages'!$A$2:$O$96,15))",
+          "semantic": "=IF([Operating Countries ERP calculator × Market Value]=0,0,VLOOKUP([Operating Countries ERP calculator × Market Value],[Industry Name × Advertising × @Global industry averages]:[O96],15))"
+        },
+        {
+          "cell": "K62",
+          "formula": "=I62*J62",
+          "semantic": "=[Market Value]*[Market Value]"
+        },
+        {
+          "cell": "L62",
+          "formula": "=IF(H62=0,0,VLOOKUP(H62,'Global industry averages'!$A$2:$O$96,7))",
+          "semantic": "=IF([Operating Countries ERP calculator × Market Value]=0,0,VLOOKUP([Operating Countries ERP calculator × Market Value],[Industry Name × Advertising × @Global industry averages]:[O96],7))"
+        },
+        {
+          "cell": "B63",
+          "formula": "=B62/$E$62",
+          "semantic": "=[Market Value]/[Market Value]"
+        },
+        {
+          "cell": "C63",
+          "formula": "=C62/$E$62",
+          "semantic": "=[Market Value]/[Market Value]"
+        },
+        {
+          "cell": "D63",
+          "formula": "=D62/$E$62",
+          "semantic": "=[Market Value]/[Market Value]"
+        },
+        {
+          "cell": "E63",
+          "formula": "=SUM(B63:D63)",
+          "semantic": "=SUM([Weight in Cost of Capital]:[Weight in Cost of Capital])"
+        },
+        {
+          "cell": "J63",
+          "formula": "=IF(H63=0,0,VLOOKUP(H63,'Global industry averages'!$A$2:$O$96,15))",
+          "semantic": "=IF([Operating Countries ERP calculator × Weight in Cost of Capital]=0,0,VLOOKUP([Operating Countries ERP calculator × Weight in Cost of Capital],[Industry Name × Advertising × @Global industry averages]:[O96],15))"
+        },
+        {
+          "cell": "K63",
+          "formula": "=I63*J63",
+          "semantic": "=[Weight in Cost of Capital]*[Weight in Cost of Capital]"
+        },
+        {
+          "cell": "L63",
+          "formula": "=IF(H63=0,0,VLOOKUP(H63,'Global industry averages'!$A$2:$O$96,7))",
+          "semantic": "=IF([Operating Countries ERP calculator × Weight in Cost of Capital]=0,0,VLOOKUP([Operating Countries ERP calculator × Weight in Cost of Capital],[Industry Name × Advertising × @Global industry averages]:[O96],7))"
+        },
+        {
+          "cell": "B64",
+          "formula": "=B23+C59*B26",
+          "semantic": "=[Riskfree Rate =]+[Levered Beta for equity =]*[Equity Risk Premium used in cost of equity =]"
+        },
+        {
+          "cell": "C64",
+          "formula": "=B37*(1-B40)",
+          "semantic": "=[Pre-tax Cost of Debt =]*(1-[Tax Rate =])"
+        },
+        {
+          "cell": "D64",
+          "formula": "=B52/B51",
+          "semantic": "=[Annual Dividend per Share =]/[Current Market Price per Share=]"
+        },
+        {
+          "cell": "E64",
+          "formula": "=B63*B64+C63*C64+D63*D64",
+          "semantic": "=[Weight in Cost of Capital]*[Cost of Component]+[Weight in Cost of Capital]*[Cost of Component]+[Weight in Cost of Capital]*[Cost of Component]"
+        },
+        {
+          "cell": "J64",
+          "formula": "=IF(H64=0,0,VLOOKUP(H64,'Global industry averages'!$A$2:$O$96,15))",
+          "semantic": "=IF([Operating Countries ERP calculator × Cost of Component]=0,0,VLOOKUP([Operating Countries ERP calculator × Cost of Component],[Industry Name × Advertising × @Global industry averages]:[O96],15))"
+        },
+        {
+          "cell": "K64",
+          "formula": "=I64*J64",
+          "semantic": "=[Cost of Component]*[Cost of Component]"
+        },
+        {
+          "cell": "L64",
+          "formula": "=IF(H64=0,0,VLOOKUP(H64,'Global industry averages'!$A$2:$O$96,7))",
+          "semantic": "=IF([Operating Countries ERP calculator × Cost of Component]=0,0,VLOOKUP([Operating Countries ERP calculator × Cost of Component],[Industry Name × Advertising × @Global industry averages]:[O96],7))"
+        },
+        {
+          "cell": "J65",
+          "formula": "=IF(H65=0,0,VLOOKUP(H65,'Global industry averages'!$A$2:$O$96,15))",
+          "semantic": "=IF([Operating Countries ERP calculator]=0,0,VLOOKUP([Operating Countries ERP calculator],[Industry Name × Advertising × @Global industry averages]:[O96],15))"
+        },
+        {
+          "cell": "K65",
+          "formula": "=I65*J65",
+          "semantic": "=I65*J65"
+        },
+        {
+          "cell": "L65",
+          "formula": "=IF(H65=0,0,VLOOKUP(H65,'Global industry averages'!$A$2:$O$96,7))",
+          "semantic": "=IF([Operating Countries ERP calculator]=0,0,VLOOKUP([Operating Countries ERP calculator],[Industry Name × Advertising × @Global industry averages]:[O96],7))"
+        },
+        {
+          "cell": "J66",
+          "formula": "=IF(H66=0,0,VLOOKUP(H66,'Global industry averages'!$A$2:$O$96,15))",
+          "semantic": "=IF([Operating Countries ERP calculator]=0,0,VLOOKUP([Operating Countries ERP calculator],[Industry Name × Advertising × @Global industry averages]:[O96],15))"
+        },
+        {
+          "cell": "K66",
+          "formula": "=I66*J66",
+          "semantic": "=I66*J66"
+        },
+        {
+          "cell": "L66",
+          "formula": "=IF(H66=0,0,VLOOKUP(H66,'Global industry averages'!$A$2:$O$96,7))",
+          "semantic": "=IF([Operating Countries ERP calculator]=0,0,VLOOKUP([Operating Countries ERP calculator],[Industry Name × Advertising × @Global industry averages]:[O96],7))"
+        },
+        {
+          "cell": "J67",
+          "formula": "=IF(H67=0,0,VLOOKUP(H67,'Global industry averages'!$A$2:$O$96,15))",
+          "semantic": "=IF([Operating Countries ERP calculator]=0,0,VLOOKUP([Operating Countries ERP calculator],[Industry Name × Advertising × @Global industry averages]:[O96],15))"
+        },
+        {
+          "cell": "K67",
+          "formula": "=I67*J67",
+          "semantic": "=I67*J67"
+        },
+        {
+          "cell": "L67",
+          "formula": "=IF(H67=0,0,VLOOKUP(H67,'Global industry averages'!$A$2:$O$96,7))",
+          "semantic": "=IF([Operating Countries ERP calculator]=0,0,VLOOKUP([Operating Countries ERP calculator],[Industry Name × Advertising × @Global industry averages]:[O96],7))"
+        },
+        {
+          "cell": "I68",
+          "formula": "=SUM(I56:I67)",
+          "semantic": "=SUM([Estimated Value of Straight Debt in Convertible =]:I67)"
+        },
+        {
+          "cell": "K68",
+          "formula": "=SUM(K56:K67)",
+          "semantic": "=SUM([Estimated Value of Straight Debt in Convertible =]:K67)"
+        },
+        {
+          "cell": "L68",
+          "formula": "=IF(H68=0,0,VLOOKUP(H68,'Global industry averages'!$A$2:$O$96,7))",
+          "semantic": "=IF([Operating Countries ERP calculator]=0,0,VLOOKUP([Operating Countries ERP calculator],[Industry Name × Advertising × @Global industry averages]:[O96],7))"
+        }
+      ],
+      "semantic_formulas": [
+        {
+          "cell": "J3",
+          "semantic": "=IF([Company]=0,0,VLOOKUP([Operating Countries ERP calculator × Company],[Country × Abu Dhabi × @Country risk and taxes]:[E162],3))"
+        },
+        {
+          "cell": "K3",
+          "semantic": "=IF([Company]>0,[Company]/[Unlevered beta =],0)"
+        },
+        {
+          "cell": "L3",
+          "semantic": "=IF([Company]=0,0,[Company]*[Company])"
+        },
+        {
+          "cell": "J4",
+          "semantic": "=IF([Country of incorporation]=0,0,VLOOKUP([Operating Countries ERP calculator × Country of incorporation],[Country × Abu Dhabi × @Country risk and taxes]:[E162],3))"
+        },
+        {
+          "cell": "K4",
+          "semantic": "=IF([Country of incorporation]>0,[Country of incorporation]/[Unlevered beta =],0)"
+        },
+        {
+          "cell": "L4",
+          "semantic": "=IF([Country of incorporation]=0,0,[Country of incorporation]*[Country of incorporation])"
+        },
+        {
+          "cell": "J5",
+          "semantic": "=IF([Industry (US)]=0,0,VLOOKUP([Operating Countries ERP calculator × Industry (US)],[Country × Abu Dhabi × @Country risk and taxes]:[E162],3))"
+        },
+        {
+          "cell": "K5",
+          "semantic": "=IF([Industry (US)]>0,[Industry (US)]/[Unlevered beta =],0)"
+        },
+        {
+          "cell": "L5",
+          "semantic": "=IF([Industry (US)]=0,0,[Industry (US)]*[Industry (US)])"
+        },
+        {
+          "cell": "J6",
+          "semantic": "=IF([Industry (Global)]=0,0,VLOOKUP([Operating Countries ERP calculator × Industry (Global)],[Country × Abu Dhabi × @Country risk and taxes]:[E162],3))"
+        },
+        {
+          "cell": "K6",
+          "semantic": "=IF([Industry (Global)]>0,[Industry (Global)]/[Unlevered beta =],0)"
+        },
+        {
+          "cell": "L6",
+          "semantic": "=IF([Industry (Global)]=0,0,[Industry (Global)]*[Industry (Global)])"
+        },
+        {
+          "cell": "J7",
+          "semantic": "=IF([Do you have operating leases?]=0,0,VLOOKUP([Operating Countries ERP calculator × Do you have operating leases?],[Country × Abu Dhabi × @Country risk and taxes]:[E162],3))"
+        },
+        {
+          "cell": "K7",
+          "semantic": "=IF([Do you have operating leases?]>0,[Do you have operating leases?]/[Unlevered beta =],0)"
+        },
+        {
+          "cell": "L7",
+          "semantic": "=IF([Do you have operating leases?]=0,0,[Do you have operating leases?]*[Do you have operating leases?])"
+        },
+        {
+          "cell": "J8",
+          "semantic": "=IF([If yes, please enter your commitments below:]=0,0,VLOOKUP([Operating Countries ERP calculator × If yes, please enter your commitments below:],[Country × Abu Dhabi × @Country risk and taxes]:[E162],3))"
+        },
+        {
+          "cell": "K8",
+          "semantic": "=IF([If yes, please enter your commitments below:]>0,[If yes, please enter your commitments below:]/[Unlevered beta =],0)"
+        },
+        {
+          "cell": "L8",
+          "semantic": "=IF([If yes, please enter your commitments below:]=0,0,[If yes, please enter your commitments below:]*[If yes, please enter your commitments below:])"
+        },
+        {
+          "cell": "J9",
+          "semantic": "=IF([Current year's lease expense =]=0,0,VLOOKUP([Operating Countries ERP calculator × Current year's lease expense =],[Country × Abu Dhabi × @Country risk and taxes]:[E162],3))"
+        },
+        {
+          "cell": "K9",
+          "semantic": "=IF([Current year's lease expense =]>0,[Current year's lease expense =]/[Unlevered beta =],0)"
+        },
+        {
+          "cell": "L9",
+          "semantic": "=IF([Current year's lease expense =]=0,0,[Current year's lease expense =]*[Current year's lease expense =])"
+        },
+        {
+          "cell": "J10",
+          "semantic": "=IF([Lease commitment in year 1 =]=0,0,VLOOKUP([Operating Countries ERP calculator × Lease commitment in year 1 =],[Country × Abu Dhabi × @Country risk and taxes]:[E162],3))"
+        },
+        {
+          "cell": "K10",
+          "semantic": "=IF([Lease commitment in year 1 =]>0,[Lease commitment in year 1 =]/[Unlevered beta =],0)"
+        },
+        {
+          "cell": "L10",
+          "semantic": "=IF([Lease commitment in year 1 =]=0,0,[Lease commitment in year 1 =]*[Lease commitment in year 1 =])"
+        },
+        {
+          "cell": "J11",
+          "semantic": "=IF([Lease commitment in year 2 =]=0,0,VLOOKUP([Operating Countries ERP calculator × Lease commitment in year 2 =],[Country × Abu Dhabi × @Country risk and taxes]:[E162],3))"
+        },
+        {
+          "cell": "K11",
+          "semantic": "=IF([Lease commitment in year 2 =]>0,[Lease commitment in year 2 =]/[Unlevered beta =],0)"
+        },
+        {
+          "cell": "L11",
+          "semantic": "=IF([Lease commitment in year 2 =]=0,0,[Lease commitment in year 2 =]*[Lease commitment in year 2 =])"
+        },
+        {
+          "cell": "J12",
+          "semantic": "=IF([Lease commitment in year 3 =]=0,0,VLOOKUP([Operating Countries ERP calculator × Lease commitment in year 3 =],[Country × Abu Dhabi × @Country risk and taxes]:[E162],3))"
+        },
+        {
+          "cell": "K12",
+          "semantic": "=IF([Lease commitment in year 3 =]>0,[Lease commitment in year 3 =]/[Unlevered beta =],0)"
+        },
+        {
+          "cell": "L12",
+          "semantic": "=IF([Lease commitment in year 3 =]=0,0,[Lease commitment in year 3 =]*[Lease commitment in year 3 =])"
+        },
+        {
+          "cell": "J13",
+          "semantic": "=IF([Lease commitment in year 4 =]=0,0,VLOOKUP([Operating Countries ERP calculator × Lease commitment in year 4 =],[Country × Abu Dhabi × @Country risk and taxes]:[E162],3))"
+        },
+        {
+          "cell": "K13",
+          "semantic": "=IF([Lease commitment in year 4 =]>0,[Lease commitment in year 4 =]/[Unlevered beta =],0)"
+        },
+        {
+          "cell": "L13",
+          "semantic": "=IF([Lease commitment in year 4 =]=0,0,[Lease commitment in year 4 =]*[Lease commitment in year 4 =])"
+        },
+        {
+          "cell": "J14",
+          "semantic": "=IF([Lease commitment in year 5 =]=0,0,VLOOKUP([Operating Countries ERP calculator × Lease commitment in year 5 =],[Country × Abu Dhabi × @Country risk and taxes]:[E162],3))"
+        },
+        {
+          "cell": "K14",
+          "semantic": "=IF([Lease commitment in year 5 =]>0,[Lease commitment in year 5 =]/[Unlevered beta =],0)"
+        },
+        {
+          "cell": "L14",
+          "semantic": "=IF([Lease commitment in year 5 =]=0,0,[Lease commitment in year 5 =]*[Lease commitment in year 5 =])"
+        },
+        {
+          "cell": "J15",
+          "semantic": "=IF([Lease commitments beyond year 5 =]=0,0,VLOOKUP([Operating Countries ERP calculator × Lease commitments beyond year 5 =],[Country × Abu Dhabi × @Country risk and taxes]:[E162],3))"
+        },
+        {
+          "cell": "K15",
+          "semantic": "=IF([Lease commitments beyond year 5 =]>0,[Lease commitments beyond year 5 =]/[Unlevered beta =],0)"
+        },
+        {
+          "cell": "L15",
+          "semantic": "=IF([Lease commitments beyond year 5 =]=0,0,[Lease commitments beyond year 5 =]*[Lease commitments beyond year 5 =])"
+        },
+        {
+          "cell": "J16",
+          "semantic": "=IF(I16=0,0,VLOOKUP([Operating Countries ERP calculator],[Country × Abu Dhabi × @Country risk and taxes]:[E162],3))"
+        },
+        {
+          "cell": "K16",
+          "semantic": "=IF(I16>0,I16/[Unlevered beta =],0)"
+        },
+        {
+          "cell": "J17",
+          "semantic": "=IF([Number of Shares outstanding =]=0,0,VLOOKUP([Operating Countries ERP calculator × Number of Shares outstanding =],[Country × Abu Dhabi × @Country risk and taxes]:[E162],3))"
+        },
+        {
+          "cell": "K17",
+          "semantic": "=IF([Number of Shares outstanding =]>0,[Number of Shares outstanding =]/[Unlevered beta =],0)"
+        },
+        {
+          "cell": "L17",
+          "semantic": "=IF([Number of Shares outstanding =]=0,0,[Number of Shares outstanding =]*[Number of Shares outstanding =])"
+        },
+        {
+          "cell": "J18",
+          "semantic": "=IF([Current Market Price per share =]=0,0,VLOOKUP([Operating Countries ERP calculator × Current Market Price per share =],[Country × Abu Dhabi × @Country risk and taxes]:[E162],3))"
+        },
+        {
+          "cell": "K18",
+          "semantic": "=IF([Current Market Price per share =]>0,[Current Market Price per share =]/[Unlevered beta =],0)"
+        },
+        {
+          "cell": "L18",
+          "semantic": "=IF([Current Market Price per share =]=0,0,[Current Market Price per share =]*[Current Market Price per share =])"
+        },
+        {
+          "cell": "J19",
+          "semantic": "=IF(I19=0,0,VLOOKUP([Operating Countries ERP calculator],[Country × Abu Dhabi × @Country risk and taxes]:[E162],3))"
+        },
+        {
+          "cell": "K19",
+          "semantic": "=IF(I19>0,I19/[Unlevered beta =],0)"
+        },
+        {
+          "cell": "J20",
+          "semantic": "=IF([Approach for estimating beta]=0,0,VLOOKUP([Operating Countries ERP calculator × Approach for estimating beta],[Country × Abu Dhabi × @Country risk and taxes]:[E162],3))"
+        },
+        {
+          "cell": "K20",
+          "semantic": "=IF([Approach for estimating beta]>0,[Approach for estimating beta]/[Unlevered beta =],0)"
+        },
+        {
+          "cell": "L20",
+          "semantic": "=IF([Approach for estimating beta]=0,0,[Approach for estimating beta]*[Approach for estimating beta])"
+        },
+        {
+          "cell": "J21",
+          "semantic": "=IF([If direct input, enter levered beta (or regression beta)]=0,0,VLOOKUP([Operating Countries ERP calculator × If direct input, enter levered beta (or regression beta)],[Country × Abu Dhabi × @Country risk and taxes]:[E162],3))"
+        },
+        {
+          "cell": "K21",
+          "semantic": "=IF([If direct input, enter levered beta (or regression beta)]>0,[If direct input, enter levered beta (or regression beta)]/[Unlevered beta =],0)"
+        },
+        {
+          "cell": "L21",
+          "semantic": "=IF([If direct input, enter levered beta (or regression beta)]=0,0,[If direct input, enter levered beta (or regression beta)]*[If direct input, enter levered beta (or regression beta)])"
+        },
+        {
+          "cell": "B22",
+          "semantic": "=IF([Approach for estimating beta]=\"Single Business(US)\",VLOOKUP([Industry (US)],[Industry Name × Advertising × @Industry Averages(US)]:G96,7),IF([Approach for estimating beta]=\"Multibusiness(US)\",[Annual Dividend per Share =],IF([Approach for estimating beta]=\"Single Business(Global)\",VLOOKUP([Industry (Global)],[Industry Name × Advertising × @Global industry averages]:G96,7),'Cost of Capital worksheet'!L68)))"
+        },
+        {
+          "cell": "I22",
+          "semantic": "=SUM([Company]:[If direct input, enter levered beta (or regression beta)])"
+        },
+        {
+          "cell": "K22",
+          "semantic": "=SUM([Company]:[If direct input, enter levered beta (or regression beta)])"
+        },
+        {
+          "cell": "L22",
+          "semantic": "=SUM([Company]:[If direct input, enter levered beta (or regression beta)])"
+        },
+        {
+          "cell": "H25",
+          "semantic": "=[Country × Africa × @Country risk and taxes]"
+        },
+        {
+          "cell": "J25",
+          "semantic": "=[ERP × Africa × @Country risk and taxes]"
+        },
+        {
+          "cell": "K25",
+          "semantic": "=[Direct input for ERP (if you choose \"will input\"]/[If synethetic rating, input the type of company]"
+        },
+        {
+          "cell": "L25",
+          "semantic": "=[Direct input for ERP (if you choose \"will input\"]*[Direct input for ERP (if you choose \"will input\"]"
+        },
+        {
+          "cell": "B26",
+          "semantic": "=IF([What approach do you want to use to input ERP?]=\"Will Input\",[Direct input for ERP (if you choose \"will input\"],IF([What approach do you want to use to input ERP?]=\"Country of Incorporation\",VLOOKUP([Country of incorporation],[Country × Abu Dhabi × @Country risk and taxes]:E162,3),IF([What approach do you want to use to input ERP?]=\"Operating regions\",[If synethetic rating, input the type of company × @Cost of Capital worksheet],[Unlevered beta = × @Cost of Capital worksheet])))"
+        },
+        {
+          "cell": "H26",
+          "semantic": "=[Country × Asia × @Country risk and taxes]"
+        },
+        {
+          "cell": "J26",
+          "semantic": "=[ERP × Asia × @Country risk and taxes]"
+        },
+        {
+          "cell": "K26",
+          "semantic": "=[Equity Risk Premium used in cost of equity =]/[If synethetic rating, input the type of company]"
+        },
+        {
+          "cell": "L26",
+          "semantic": "=[Equity Risk Premium used in cost of equity =]*[Equity Risk Premium used in cost of equity =]"
+        },
+        {
+          "cell": "H27",
+          "semantic": "=[Country × Australia & New Zealand × @Country risk and taxes]"
+        },
+        {
+          "cell": "J27",
+          "semantic": "=[ERP × Australia & New Zealand × @Country risk and taxes]"
+        },
+        {
+          "cell": "K27",
+          "semantic": "=I27/[If synethetic rating, input the type of company]"
+        },
+        {
+          "cell": "H28",
+          "semantic": "=[Country × Caribbean × @Country risk and taxes]"
+        },
+        {
+          "cell": "J28",
+          "semantic": "=[ERP × Caribbean × @Country risk and taxes]"
+        },
+        {
+          "cell": "K28",
+          "semantic": "=[Debt]/[If synethetic rating, input the type of company]"
+        },
+        {
+          "cell": "L28",
+          "semantic": "=[Debt]*[Debt]"
+        },
+        {
+          "cell": "H29",
+          "semantic": "=[Country × Central and South America × @Country risk and taxes]"
+        },
+        {
+          "cell": "J29",
+          "semantic": "=[ERP × Central and South America × @Country risk and taxes]"
+        },
+        {
+          "cell": "K29",
+          "semantic": "=[Book Value of Straight Debt =]/[If synethetic rating, input the type of company]"
+        },
+        {
+          "cell": "L29",
+          "semantic": "=[Book Value of Straight Debt =]*[Book Value of Straight Debt =]"
+        },
+        {
+          "cell": "H30",
+          "semantic": "=[Country × Eastern Europe & Russia × @Country risk and taxes]"
+        },
+        {
+          "cell": "J30",
+          "semantic": "=[ERP × Eastern Europe & Russia × @Country risk and taxes]"
+        },
+        {
+          "cell": "K30",
+          "semantic": "=[Interest Expense on Debt =]/[If synethetic rating, input the type of company]"
+        },
+        {
+          "cell": "L30",
+          "semantic": "=[Interest Expense on Debt =]*[Interest Expense on Debt =]"
+        },
+        {
+          "cell": "H31",
+          "semantic": "=[Country × Middle East × @Country risk and taxes]"
+        },
+        {
+          "cell": "J31",
+          "semantic": "=[ERP × Middle East × @Country risk and taxes]"
+        },
+        {
+          "cell": "K31",
+          "semantic": "=[Average Maturity =]/[If synethetic rating, input the type of company]"
+        },
+        {
+          "cell": "L31",
+          "semantic": "=[Average Maturity =]*[Average Maturity =]"
+        },
+        {
+          "cell": "H32",
+          "semantic": "=[Country × North America × @Country risk and taxes]"
+        },
+        {
+          "cell": "J32",
+          "semantic": "=[ERP × North America × @Country risk and taxes]"
+        },
+        {
+          "cell": "K32",
+          "semantic": "=[Approach for estimating pre-tax cost of debt]/[If synethetic rating, input the type of company]"
+        },
+        {
+          "cell": "L32",
+          "semantic": "=[Approach for estimating pre-tax cost of debt]*[Approach for estimating pre-tax cost of debt]"
+        },
+        {
+          "cell": "H33",
+          "semantic": "=[Country × Western Europe × @Country risk and taxes]"
+        },
+        {
+          "cell": "J33",
+          "semantic": "=[ERP × Western Europe × @Country risk and taxes]"
+        },
+        {
+          "cell": "K33",
+          "semantic": "=[If direct input, input the pre-tax cost of debt]/[If synethetic rating, input the type of company]"
+        },
+        {
+          "cell": "L33",
+          "semantic": "=[If direct input, input the pre-tax cost of debt]*[If direct input, input the pre-tax cost of debt]"
+        },
+        {
+          "cell": "I35",
+          "semantic": "=SUM([Direct input for ERP (if you choose \"will input\"]:[If actual rating, input the rating])"
+        },
+        {
+          "cell": "K35",
+          "semantic": "=[If synethetic rating, input the type of company]/[If synethetic rating, input the type of company]"
+        },
+        {
+          "cell": "L35",
+          "semantic": "=SUM([Direct input for ERP (if you choose \"will input\"]:[If actual rating, input the rating])"
+        },
+        {
+          "cell": "B37",
+          "semantic": "=IF([Approach for estimating pre-tax cost of debt]=\"Direct Input\",[If direct input, input the pre-tax cost of debt],IF([Approach for estimating pre-tax cost of debt]=\"Synthetic Rating\",[Estimated Cost of Debt = × @Synthetic rating],[Riskfree Rate =]+VLOOKUP([If actual rating, input the rating × @Cost of Capital worksheet],[0.5 × @Synthetic rating]:[Operating Countries ERP calculator],2)))"
+        },
+        {
+          "cell": "J40",
+          "semantic": "=IF([Operating Countries ERP calculator × Tax Rate =]=0,0,VLOOKUP([Operating Countries ERP calculator × Tax Rate =],[Industry Name × Advertising × @Industry Averages(US)]:[S96],15))"
+        },
+        {
+          "cell": "K40",
+          "semantic": "=[Tax Rate =]*[Tax Rate =]"
+        },
+        {
+          "cell": "L40",
+          "semantic": "=IF([Tax Rate =]=0,0,VLOOKUP([Operating Countries ERP calculator × Tax Rate =],[Industry Name × Advertising × @Industry Averages(US)]:[S96],7))"
+        },
+        {
+          "cell": "J41",
+          "semantic": "=IF([Operating Countries ERP calculator]=0,0,VLOOKUP([Operating Countries ERP calculator],[Industry Name × Advertising × @Industry Averages(US)]:[S96],15))"
+        },
+        {
+          "cell": "L41",
+          "semantic": "=IF(J41=0,0,VLOOKUP([Operating Countries ERP calculator],[Industry Name × Advertising × @Industry Averages(US)]:[S96],7))"
+        },
+        {
+          "cell": "J42",
+          "semantic": "=IF([Operating Countries ERP calculator × Book Value of Convertible Debt =]=0,0,VLOOKUP([Operating Countries ERP calculator × Book Value of Convertible Debt =],[Industry Name × Advertising × @Industry Averages(US)]:[S96],15))"
+        },
+        {
+          "cell": "K42",
+          "semantic": "=[Book Value of Convertible Debt =]*[Book Value of Convertible Debt =]"
+        },
+        {
+          "cell": "L42",
+          "semantic": "=IF([Book Value of Convertible Debt =]=0,0,VLOOKUP([Operating Countries ERP calculator × Book Value of Convertible Debt =],[Industry Name × Advertising × @Industry Averages(US)]:[S96],7))"
+        },
+        {
+          "cell": "J43",
+          "semantic": "=IF([Operating Countries ERP calculator × Interest Expense on Convertible =]=0,0,VLOOKUP([Operating Countries ERP calculator × Interest Expense on Convertible =],[Industry Name × Advertising × @Industry Averages(US)]:[S96],15))"
+        },
+        {
+          "cell": "K43",
+          "semantic": "=[Interest Expense on Convertible =]*[Interest Expense on Convertible =]"
+        },
+        {
+          "cell": "L43",
+          "semantic": "=IF([Interest Expense on Convertible =]=0,0,VLOOKUP([Operating Countries ERP calculator × Interest Expense on Convertible =],[Industry Name × Advertising × @Industry Averages(US)]:[S96],7))"
+        },
+        {
+          "cell": "J44",
+          "semantic": "=IF([Operating Countries ERP calculator × Maturity of Convertible Bond =]=0,0,VLOOKUP([Operating Countries ERP calculator × Maturity of Convertible Bond =],[Industry Name × Advertising × @Industry Averages(US)]:[S96],15))"
+        },
+        {
+          "cell": "K44",
+          "semantic": "=[Maturity of Convertible Bond =]*[Maturity of Convertible Bond =]"
+        },
+        {
+          "cell": "L44",
+          "semantic": "=IF([Maturity of Convertible Bond =]=0,0,VLOOKUP([Operating Countries ERP calculator × Maturity of Convertible Bond =],[Industry Name × Advertising × @Industry Averages(US)]:[S96],7))"
+        },
+        {
+          "cell": "J45",
+          "semantic": "=IF([Operating Countries ERP calculator × Market Value of Convertible =]=0,0,VLOOKUP([Operating Countries ERP calculator × Market Value of Convertible =],[Industry Name × Advertising × @Industry Averages(US)]:[S96],15))"
+        },
+        {
+          "cell": "K45",
+          "semantic": "=[Market Value of Convertible =]*[Market Value of Convertible =]"
+        },
+        {
+          "cell": "L45",
+          "semantic": "=IF([Market Value of Convertible =]=0,0,VLOOKUP([Operating Countries ERP calculator × Market Value of Convertible =],[Industry Name × Advertising × @Industry Averages(US)]:[S96],7))"
+        },
+        {
+          "cell": "J46",
+          "semantic": "=IF([Operating Countries ERP calculator]=0,0,VLOOKUP([Operating Countries ERP calculator],[Industry Name × Advertising × @Industry Averages(US)]:[S96],15))"
+        },
+        {
+          "cell": "L46",
+          "semantic": "=IF(J46=0,0,VLOOKUP([Operating Countries ERP calculator],[Industry Name × Advertising × @Industry Averages(US)]:[S96],7))"
+        },
+        {
+          "cell": "B47",
+          "semantic": "=IF([Do you have operating leases?]=\"Yes\",[Adjustment to Total Debt outstanding = × @Operating lease converter],0)"
+        },
+        {
+          "cell": "J47",
+          "semantic": "=IF([Operating Countries ERP calculator × Debt value of operating leases =]=0,0,VLOOKUP([Operating Countries ERP calculator × Debt value of operating leases =],[Industry Name × Advertising × @Industry Averages(US)]:[S96],15))"
+        },
+        {
+          "cell": "K47",
+          "semantic": "=[Debt value of operating leases =]*[Debt value of operating leases =]"
+        },
+        {
+          "cell": "L47",
+          "semantic": "=IF([Debt value of operating leases =]=0,0,VLOOKUP([Operating Countries ERP calculator × Debt value of operating leases =],[Industry Name × Advertising × @Industry Averages(US)]:[S96],7))"
+        },
+        {
+          "cell": "J48",
+          "semantic": "=IF([Operating Countries ERP calculator]=0,0,VLOOKUP([Operating Countries ERP calculator],[Industry Name × Advertising × @Industry Averages(US)]:[S96],15))"
+        },
+        {
+          "cell": "L48",
+          "semantic": "=IF(J48=0,0,VLOOKUP([Operating Countries ERP calculator],[Industry Name × Advertising × @Industry Averages(US)]:[S96],7))"
+        },
+        {
+          "cell": "J49",
+          "semantic": "=IF([Operating Countries ERP calculator × Preferred Stock]=0,0,VLOOKUP([Operating Countries ERP calculator × Preferred Stock],[Industry Name × Advertising × @Industry Averages(US)]:[S96],15))"
+        },
+        {
+          "cell": "K49",
+          "semantic": "=[Preferred Stock]*[Preferred Stock]"
+        },
+        {
+          "cell": "L49",
+          "semantic": "=IF([Preferred Stock]=0,0,VLOOKUP([Operating Countries ERP calculator × Preferred Stock],[Industry Name × Advertising × @Industry Averages(US)]:[S96],7))"
+        },
+        {
+          "cell": "J50",
+          "semantic": "=IF([Operating Countries ERP calculator × Number of Preferred Shares =]=0,0,VLOOKUP([Operating Countries ERP calculator × Number of Preferred Shares =],[Industry Name × Advertising × @Industry Averages(US)]:[S96],15))"
+        },
+        {
+          "cell": "K50",
+          "semantic": "=[Number of Preferred Shares =]*[Number of Preferred Shares =]"
+        },
+        {
+          "cell": "L50",
+          "semantic": "=IF([Number of Preferred Shares =]=0,0,VLOOKUP([Operating Countries ERP calculator × Number of Preferred Shares =],[Industry Name × Advertising × @Industry Averages(US)]:[S96],7))"
+        },
+        {
+          "cell": "J51",
+          "semantic": "=IF([Operating Countries ERP calculator × Current Market Price per Share=]=0,0,VLOOKUP([Operating Countries ERP calculator × Current Market Price per Share=],[Industry Name × Advertising × @Industry Averages(US)]:[S96],15))"
+        },
+        {
+          "cell": "K51",
+          "semantic": "=[Current Market Price per Share=]*[Current Market Price per Share=]"
+        },
+        {
+          "cell": "L51",
+          "semantic": "=IF([Current Market Price per Share=]=0,0,VLOOKUP([Operating Countries ERP calculator × Current Market Price per Share=],[Industry Name × Advertising × @Industry Averages(US)]:[S96],7))"
+        },
+        {
+          "cell": "I52",
+          "semantic": "=SUM([Tax Rate =]:[Current Market Price per Share=])"
+        },
+        {
+          "cell": "K52",
+          "semantic": "=SUM([Tax Rate =]:[Current Market Price per Share=])"
+        },
+        {
+          "cell": "L52",
+          "semantic": "=[Tax Rate =]*([Tax Rate =]/[Annual Dividend per Share =])+L41*K41/[Annual Dividend per Share =]+[Book Value of Convertible Debt =]*[Book Value of Convertible Debt =]/[Annual Dividend per Share =]+[Interest Expense on Convertible =]*[Interest Expense on Convertible =]/[Annual Dividend per Share =]+[Maturity of Convertible Bond =]*[Maturity of Convertible Bond =]/[Annual Dividend per Share =]+[Market Value of Convertible =]*[Market Value of Convertible =]/[Annual Dividend per Share =]+L46*K46/[Annual Dividend per Share =]+[Debt value of operating leases =]*[Debt value of operating leases =]/[Annual Dividend per Share =]+L48*K48/[Annual Dividend per Share =]+[Preferred Stock]*[Preferred Stock]/[Annual Dividend per Share =]+[Number of Preferred Shares =]*[Number of Preferred Shares =]/[Annual Dividend per Share =]+[Current Market Price per Share=]*[Current Market Price per Share=]/[Annual Dividend per Share =]"
+        },
+        {
+          "cell": "C55",
+          "semantic": "=[Interest Expense on Debt =]*(1-(1+[Pre-tax Cost of Debt =])^(-[Average Maturity =]))/[Pre-tax Cost of Debt =]+[Book Value of Straight Debt =]/(1+[Pre-tax Cost of Debt =])^[Average Maturity =]"
+        },
+        {
+          "cell": "C56",
+          "semantic": "=[Interest Expense on Convertible =]*(1-(1+[Pre-tax Cost of Debt =])^(-[Maturity of Convertible Bond =]))/[Pre-tax Cost of Debt =]+[Book Value of Convertible Debt =]/(1+[Pre-tax Cost of Debt =])^[Maturity of Convertible Bond =]"
+        },
+        {
+          "cell": "J56",
+          "semantic": "=IF([Operating Countries ERP calculator × Estimated Value of Straight Debt in Convertible =]=0,0,VLOOKUP([Operating Countries ERP calculator × Estimated Value of Straight Debt in Convertible =],[Industry Name × Advertising × @Global industry averages]:[O96],15))"
+        },
+        {
+          "cell": "K56",
+          "semantic": "=[Estimated Value of Straight Debt in Convertible =]*[Estimated Value of Straight Debt in Convertible =]"
+        },
+        {
+          "cell": "L56",
+          "semantic": "=IF([Operating Countries ERP calculator × Estimated Value of Straight Debt in Convertible =]=0,0,VLOOKUP([Operating Countries ERP calculator × Estimated Value of Straight Debt in Convertible =],[Industry Name × Advertising × @Global industry averages]:[O96],7))"
+        },
+        {
+          "cell": "C57",
+          "semantic": "=[Debt value of operating leases =]"
+        },
+        {
+          "cell": "J57",
+          "semantic": "=IF([Operating Countries ERP calculator × Value of Debt in Operating leases =]=0,0,VLOOKUP([Operating Countries ERP calculator × Value of Debt in Operating leases =],[Industry Name × Advertising × @Global industry averages]:[O96],15))"
+        },
+        {
+          "cell": "K57",
+          "semantic": "=[Value of Debt in Operating leases =]*[Value of Debt in Operating leases =]"
+        },
+        {
+          "cell": "L57",
+          "semantic": "=IF([Operating Countries ERP calculator × Value of Debt in Operating leases =]=0,0,VLOOKUP([Operating Countries ERP calculator × Value of Debt in Operating leases =],[Industry Name × Advertising × @Global industry averages]:[O96],7))"
+        },
+        {
+          "cell": "C58",
+          "semantic": "=[Market Value of Convertible =]-[Estimated Value of Straight Debt in Convertible =]"
+        },
+        {
+          "cell": "J58",
+          "semantic": "=IF([Operating Countries ERP calculator × Estimated Value of Equity in Convertible =]=0,0,VLOOKUP([Operating Countries ERP calculator × Estimated Value of Equity in Convertible =],[Industry Name × Advertising × @Global industry averages]:[O96],15))"
+        },
+        {
+          "cell": "K58",
+          "semantic": "=[Estimated Value of Equity in Convertible =]*[Estimated Value of Equity in Convertible =]"
+        },
+        {
+          "cell": "L58",
+          "semantic": "=IF([Operating Countries ERP calculator × Estimated Value of Equity in Convertible =]=0,0,VLOOKUP([Operating Countries ERP calculator × Estimated Value of Equity in Convertible =],[Industry Name × Advertising × @Global industry averages]:[O96],7))"
+        },
+        {
+          "cell": "C59",
+          "semantic": "=IF([Approach for estimating beta]=\"Direct Input\",[If direct input, enter levered beta (or regression beta)],[Unlevered beta =]*(1+(1-[Tax Rate =])*([Market Value]/[Market Value])))"
+        },
+        {
+          "cell": "J59",
+          "semantic": "=IF([Operating Countries ERP calculator × Levered Beta for equity =]=0,0,VLOOKUP([Operating Countries ERP calculator × Levered Beta for equity =],[Industry Name × Advertising × @Global industry averages]:[O96],15))"
+        },
+        {
+          "cell": "K59",
+          "semantic": "=[Levered Beta for equity =]*[Levered Beta for equity =]"
+        },
+        {
+          "cell": "L59",
+          "semantic": "=IF([Operating Countries ERP calculator × Levered Beta for equity =]=0,0,VLOOKUP([Operating Countries ERP calculator × Levered Beta for equity =],[Industry Name × Advertising × @Global industry averages]:[O96],7))"
+        },
+        {
+          "cell": "J60",
+          "semantic": "=IF([Operating Countries ERP calculator]=0,0,VLOOKUP([Operating Countries ERP calculator],[Industry Name × Advertising × @Global industry averages]:[O96],15))"
+        },
+        {
+          "cell": "L60",
+          "semantic": "=IF([Operating Countries ERP calculator]=0,0,VLOOKUP([Operating Countries ERP calculator],[Industry Name × Advertising × @Global industry averages]:[O96],7))"
+        },
+        {
+          "cell": "J61",
+          "semantic": "=IF([Operating Countries ERP calculator]=0,0,VLOOKUP([Operating Countries ERP calculator],[Industry Name × Advertising × @Global industry averages]:[O96],15))"
+        },
+        {
+          "cell": "L61",
+          "semantic": "=IF([Operating Countries ERP calculator]=0,0,VLOOKUP([Operating Countries ERP calculator],[Industry Name × Advertising × @Global industry averages]:[O96],7))"
+        },
+        {
+          "cell": "B62",
+          "semantic": "=[Number of Shares outstanding =]*[Current Market Price per share =]"
+        },
+        {
+          "cell": "C62",
+          "semantic": "=[Estimating Market Value of Straight Debt =]+[Estimated Value of Straight Debt in Convertible =]+[Value of Debt in Operating leases =]"
+        },
+        {
+          "cell": "D62",
+          "semantic": "=[Number of Preferred Shares =]*[Current Market Price per Share=]"
+        },
+        {
+          "cell": "E62",
+          "semantic": "=SUM([Market Value]:[Market Value])"
+        },
+        {
+          "cell": "J62",
+          "semantic": "=IF([Operating Countries ERP calculator × Market Value]=0,0,VLOOKUP([Operating Countries ERP calculator × Market Value],[Industry Name × Advertising × @Global industry averages]:[O96],15))"
+        },
+        {
+          "cell": "K62",
+          "semantic": "=[Market Value]*[Market Value]"
+        },
+        {
+          "cell": "L62",
+          "semantic": "=IF([Operating Countries ERP calculator × Market Value]=0,0,VLOOKUP([Operating Countries ERP calculator × Market Value],[Industry Name × Advertising × @Global industry averages]:[O96],7))"
+        },
+        {
+          "cell": "B63",
+          "semantic": "=[Market Value]/[Market Value]"
+        },
+        {
+          "cell": "C63",
+          "semantic": "=[Market Value]/[Market Value]"
+        },
+        {
+          "cell": "D63",
+          "semantic": "=[Market Value]/[Market Value]"
+        },
+        {
+          "cell": "E63",
+          "semantic": "=SUM([Weight in Cost of Capital]:[Weight in Cost of Capital])"
+        },
+        {
+          "cell": "J63",
+          "semantic": "=IF([Operating Countries ERP calculator × Weight in Cost of Capital]=0,0,VLOOKUP([Operating Countries ERP calculator × Weight in Cost of Capital],[Industry Name × Advertising × @Global industry averages]:[O96],15))"
+        },
+        {
+          "cell": "K63",
+          "semantic": "=[Weight in Cost of Capital]*[Weight in Cost of Capital]"
+        },
+        {
+          "cell": "L63",
+          "semantic": "=IF([Operating Countries ERP calculator × Weight in Cost of Capital]=0,0,VLOOKUP([Operating Countries ERP calculator × Weight in Cost of Capital],[Industry Name × Advertising × @Global industry averages]:[O96],7))"
+        },
+        {
+          "cell": "B64",
+          "semantic": "=[Riskfree Rate =]+[Levered Beta for equity =]*[Equity Risk Premium used in cost of equity =]"
+        },
+        {
+          "cell": "C64",
+          "semantic": "=[Pre-tax Cost of Debt =]*(1-[Tax Rate =])"
+        },
+        {
+          "cell": "D64",
+          "semantic": "=[Annual Dividend per Share =]/[Current Market Price per Share=]"
+        },
+        {
+          "cell": "E64",
+          "semantic": "=[Weight in Cost of Capital]*[Cost of Component]+[Weight in Cost of Capital]*[Cost of Component]+[Weight in Cost of Capital]*[Cost of Component]"
+        },
+        {
+          "cell": "J64",
+          "semantic": "=IF([Operating Countries ERP calculator × Cost of Component]=0,0,VLOOKUP([Operating Countries ERP calculator × Cost of Component],[Industry Name × Advertising × @Global industry averages]:[O96],15))"
+        },
+        {
+          "cell": "K64",
+          "semantic": "=[Cost of Component]*[Cost of Component]"
+        },
+        {
+          "cell": "L64",
+          "semantic": "=IF([Operating Countries ERP calculator × Cost of Component]=0,0,VLOOKUP([Operating Countries ERP calculator × Cost of Component],[Industry Name × Advertising × @Global industry averages]:[O96],7))"
+        },
+        {
+          "cell": "J65",
+          "semantic": "=IF([Operating Countries ERP calculator]=0,0,VLOOKUP([Operating Countries ERP calculator],[Industry Name × Advertising × @Global industry averages]:[O96],15))"
+        },
+        {
+          "cell": "L65",
+          "semantic": "=IF([Operating Countries ERP calculator]=0,0,VLOOKUP([Operating Countries ERP calculator],[Industry Name × Advertising × @Global industry averages]:[O96],7))"
+        },
+        {
+          "cell": "J66",
+          "semantic": "=IF([Operating Countries ERP calculator]=0,0,VLOOKUP([Operating Countries ERP calculator],[Industry Name × Advertising × @Global industry averages]:[O96],15))"
+        },
+        {
+          "cell": "L66",
+          "semantic": "=IF([Operating Countries ERP calculator]=0,0,VLOOKUP([Operating Countries ERP calculator],[Industry Name × Advertising × @Global industry averages]:[O96],7))"
+        },
+        {
+          "cell": "J67",
+          "semantic": "=IF([Operating Countries ERP calculator]=0,0,VLOOKUP([Operating Countries ERP calculator],[Industry Name × Advertising × @Global industry averages]:[O96],15))"
+        },
+        {
+          "cell": "L67",
+          "semantic": "=IF([Operating Countries ERP calculator]=0,0,VLOOKUP([Operating Countries ERP calculator],[Industry Name × Advertising × @Global industry averages]:[O96],7))"
+        },
+        {
+          "cell": "I68",
+          "semantic": "=SUM([Estimated Value of Straight Debt in Convertible =]:I67)"
+        },
+        {
+          "cell": "K68",
+          "semantic": "=SUM([Estimated Value of Straight Debt in Convertible =]:K67)"
+        },
+        {
+          "cell": "L68",
+          "semantic": "=IF([Operating Countries ERP calculator]=0,0,VLOOKUP([Operating Countries ERP calculator],[Industry Name × Advertising × @Global industry averages]:[O96],7))"
+        }
+      ],
+      "formula_count": 198,
+      "semantic_count": 187
+    },
+    {
+      "sheet": "Operating lease converter",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {
+          "1": "Operating Lease Converter",
+          "2": "The yellow cells are input cells. Please enter them.",
+          "3": "Inputs",
+          "4": "Operating lease expense in current year =",
+          "5": "Operating Lease Commitments (From footnote to financials)",
+          "6": "Year",
+          "7": "1",
+          "8": "2",
+          "9": "3",
+          "10": "4",
+          "11": "5",
+          "12": "6 and beyond",
+          "14": "Output",
+          "15": "Pre-tax Cost of Debt =",
+          "18": "Number of years embedded in yr 6 estimate =",
+          "20": "Converting Operating Leases into debt",
+          "21": "Year",
+          "22": "=A7",
+          "23": "=A8",
+          "24": "=A9",
+          "25": "=A10",
+          "26": "=A11",
+          "27": "=A12",
+          "28": "Debt Value of leases =",
+          "30": "Restated Financials",
+          "31": "Depreciation on Operating Lease Asset =",
+          "32": "Adjustment to Operating Earnings =",
+          "33": "Adjustment to Total Debt outstanding =",
+          "34": "Adjustment to Depreciation ="
+        },
+        "col_labels": {
+          "1": "Operating Lease Converter"
+        },
+        "row_label_count": 29,
+        "col_label_count": 1
+      },
+      "formulas": [
+        {
+          "cell": "E4",
+          "formula": "='Cost of Capital worksheet'!B9",
+          "semantic": "=[Current year's lease expense = × @Cost of Capital worksheet]"
+        },
+        {
+          "cell": "B7",
+          "formula": "='Cost of Capital worksheet'!B10",
+          "semantic": "=[Lease commitment in year 1 = × @Cost of Capital worksheet]"
+        },
+        {
+          "cell": "B8",
+          "formula": "='Cost of Capital worksheet'!B11",
+          "semantic": "=[Lease commitment in year 2 = × @Cost of Capital worksheet]"
+        },
+        {
+          "cell": "B9",
+          "formula": "='Cost of Capital worksheet'!B12",
+          "semantic": "=[Lease commitment in year 3 = × @Cost of Capital worksheet]"
+        },
+        {
+          "cell": "B10",
+          "formula": "='Cost of Capital worksheet'!B13",
+          "semantic": "=[Lease commitment in year 4 = × @Cost of Capital worksheet]"
+        },
+        {
+          "cell": "B11",
+          "formula": "='Cost of Capital worksheet'!B14",
+          "semantic": "=[Lease commitment in year 5 = × @Cost of Capital worksheet]"
+        },
+        {
+          "cell": "B12",
+          "formula": "='Cost of Capital worksheet'!B15",
+          "semantic": "=[Lease commitments beyond year 5 = × @Cost of Capital worksheet]"
+        },
+        {
+          "cell": "C15",
+          "formula": "='Cost of Capital worksheet'!B37",
+          "semantic": "=[Pre-tax Cost of Debt = × @Cost of Capital worksheet]"
+        },
+        {
+          "cell": "D18",
+          "formula": "=IF(B12>0,ROUND(B12/AVERAGE(B7:B11),0),0)",
+          "semantic": "=IF([6 and beyond]>0,ROUND([6 and beyond]/AVERAGE([1]:[5]),0),0)"
+        },
+        {
+          "cell": "A22",
+          "formula": "=A7",
+          "semantic": "=[Operating Lease Converter × 1]"
+        },
+        {
+          "cell": "B22",
+          "formula": "=B7",
+          "semantic": "=[1]"
+        },
+        {
+          "cell": "C22",
+          "formula": "=B22/(1+$C$15)^A22",
+          "semantic": "=[=A7]/(1+[Pre-tax Cost of Debt =])^[Operating Lease Converter × =A7]"
+        },
+        {
+          "cell": "A23",
+          "formula": "=A8",
+          "semantic": "=[Operating Lease Converter × 2]"
+        },
+        {
+          "cell": "B23",
+          "formula": "=B8",
+          "semantic": "=[2]"
+        },
+        {
+          "cell": "C23",
+          "formula": "=B23/(1+$C$15)^A23",
+          "semantic": "=[=A8]/(1+[Pre-tax Cost of Debt =])^[Operating Lease Converter × =A8]"
+        },
+        {
+          "cell": "A24",
+          "formula": "=A9",
+          "semantic": "=[Operating Lease Converter × 3]"
+        },
+        {
+          "cell": "B24",
+          "formula": "=B9",
+          "semantic": "=[3]"
+        },
+        {
+          "cell": "C24",
+          "formula": "=B24/(1+$C$15)^A24",
+          "semantic": "=[=A9]/(1+[Pre-tax Cost of Debt =])^[Operating Lease Converter × =A9]"
+        },
+        {
+          "cell": "A25",
+          "formula": "=A10",
+          "semantic": "=[Operating Lease Converter × 4]"
+        },
+        {
+          "cell": "B25",
+          "formula": "=B10",
+          "semantic": "=[4]"
+        },
+        {
+          "cell": "C25",
+          "formula": "=B25/(1+$C$15)^A25",
+          "semantic": "=[=A10]/(1+[Pre-tax Cost of Debt =])^[Operating Lease Converter × =A10]"
+        },
+        {
+          "cell": "A26",
+          "formula": "=A11",
+          "semantic": "=[Operating Lease Converter × 5]"
+        },
+        {
+          "cell": "B26",
+          "formula": "=B11",
+          "semantic": "=[5]"
+        },
+        {
+          "cell": "C26",
+          "formula": "=B26/(1+$C$15)^A26",
+          "semantic": "=[=A11]/(1+[Pre-tax Cost of Debt =])^[Operating Lease Converter × =A11]"
+        },
+        {
+          "cell": "A27",
+          "formula": "=A12",
+          "semantic": "=[Operating Lease Converter × 6 and beyond]"
+        },
+        {
+          "cell": "B27",
+          "formula": "=IF(B12>0,IF(D18>0,B12/D18,B12),0)",
+          "semantic": "=IF([6 and beyond]>0,IF([Number of years embedded in yr 6 estimate =]>0,[6 and beyond]/[Number of years embedded in yr 6 estimate =],[6 and beyond]),0)"
+        },
+        {
+          "cell": "C27",
+          "formula": "=IF(D18>0,(B27*(1-(1+C15)^(-D18))/C15)/(1+$C$15)^5,B27/(1+C15)^6)",
+          "semantic": "=IF([Number of years embedded in yr 6 estimate =]>0,([=A12]*(1-(1+[Pre-tax Cost of Debt =])^(-[Number of years embedded in yr 6 estimate =]))/[Pre-tax Cost of Debt =])/(1+[Pre-tax Cost of Debt =])^5,[=A12]/(1+[Pre-tax Cost of Debt =])^6)"
+        },
+        {
+          "cell": "C28",
+          "formula": "=SUM(C22:C27)",
+          "semantic": "=SUM([=A7]:[=A12])"
+        },
+        {
+          "cell": "F31",
+          "formula": "=C28/(5+D18)",
+          "semantic": "=[Debt Value of leases =]/(5+[Number of years embedded in yr 6 estimate =])"
+        },
+        {
+          "cell": "F32",
+          "formula": "=E4-F31",
+          "semantic": "=[Operating lease expense in current year =]-[Depreciation on Operating Lease Asset =]"
+        },
+        {
+          "cell": "F33",
+          "formula": "=C28",
+          "semantic": "=[Debt Value of leases =]"
+        },
+        {
+          "cell": "F34",
+          "formula": "=C28/(5+D18)",
+          "semantic": "=[Debt Value of leases =]/(5+[Number of years embedded in yr 6 estimate =])"
+        }
+      ],
+      "semantic_formulas": [
+        {
+          "cell": "E4",
+          "semantic": "=[Current year's lease expense = × @Cost of Capital worksheet]"
+        },
+        {
+          "cell": "B7",
+          "semantic": "=[Lease commitment in year 1 = × @Cost of Capital worksheet]"
+        },
+        {
+          "cell": "B8",
+          "semantic": "=[Lease commitment in year 2 = × @Cost of Capital worksheet]"
+        },
+        {
+          "cell": "B9",
+          "semantic": "=[Lease commitment in year 3 = × @Cost of Capital worksheet]"
+        },
+        {
+          "cell": "B10",
+          "semantic": "=[Lease commitment in year 4 = × @Cost of Capital worksheet]"
+        },
+        {
+          "cell": "B11",
+          "semantic": "=[Lease commitment in year 5 = × @Cost of Capital worksheet]"
+        },
+        {
+          "cell": "B12",
+          "semantic": "=[Lease commitments beyond year 5 = × @Cost of Capital worksheet]"
+        },
+        {
+          "cell": "C15",
+          "semantic": "=[Pre-tax Cost of Debt = × @Cost of Capital worksheet]"
+        },
+        {
+          "cell": "D18",
+          "semantic": "=IF([6 and beyond]>0,ROUND([6 and beyond]/AVERAGE([1]:[5]),0),0)"
+        },
+        {
+          "cell": "A22",
+          "semantic": "=[Operating Lease Converter × 1]"
+        },
+        {
+          "cell": "B22",
+          "semantic": "=[1]"
+        },
+        {
+          "cell": "C22",
+          "semantic": "=[=A7]/(1+[Pre-tax Cost of Debt =])^[Operating Lease Converter × =A7]"
+        },
+        {
+          "cell": "A23",
+          "semantic": "=[Operating Lease Converter × 2]"
+        },
+        {
+          "cell": "B23",
+          "semantic": "=[2]"
+        },
+        {
+          "cell": "C23",
+          "semantic": "=[=A8]/(1+[Pre-tax Cost of Debt =])^[Operating Lease Converter × =A8]"
+        },
+        {
+          "cell": "A24",
+          "semantic": "=[Operating Lease Converter × 3]"
+        },
+        {
+          "cell": "B24",
+          "semantic": "=[3]"
+        },
+        {
+          "cell": "C24",
+          "semantic": "=[=A9]/(1+[Pre-tax Cost of Debt =])^[Operating Lease Converter × =A9]"
+        },
+        {
+          "cell": "A25",
+          "semantic": "=[Operating Lease Converter × 4]"
+        },
+        {
+          "cell": "B25",
+          "semantic": "=[4]"
+        },
+        {
+          "cell": "C25",
+          "semantic": "=[=A10]/(1+[Pre-tax Cost of Debt =])^[Operating Lease Converter × =A10]"
+        },
+        {
+          "cell": "A26",
+          "semantic": "=[Operating Lease Converter × 5]"
+        },
+        {
+          "cell": "B26",
+          "semantic": "=[5]"
+        },
+        {
+          "cell": "C26",
+          "semantic": "=[=A11]/(1+[Pre-tax Cost of Debt =])^[Operating Lease Converter × =A11]"
+        },
+        {
+          "cell": "A27",
+          "semantic": "=[Operating Lease Converter × 6 and beyond]"
+        },
+        {
+          "cell": "B27",
+          "semantic": "=IF([6 and beyond]>0,IF([Number of years embedded in yr 6 estimate =]>0,[6 and beyond]/[Number of years embedded in yr 6 estimate =],[6 and beyond]),0)"
+        },
+        {
+          "cell": "C27",
+          "semantic": "=IF([Number of years embedded in yr 6 estimate =]>0,([=A12]*(1-(1+[Pre-tax Cost of Debt =])^(-[Number of years embedded in yr 6 estimate =]))/[Pre-tax Cost of Debt =])/(1+[Pre-tax Cost of Debt =])^5,[=A12]/(1+[Pre-tax Cost of Debt =])^6)"
+        },
+        {
+          "cell": "C28",
+          "semantic": "=SUM([=A7]:[=A12])"
+        },
+        {
+          "cell": "F31",
+          "semantic": "=[Debt Value of leases =]/(5+[Number of years embedded in yr 6 estimate =])"
+        },
+        {
+          "cell": "F32",
+          "semantic": "=[Operating lease expense in current year =]-[Depreciation on Operating Lease Asset =]"
+        },
+        {
+          "cell": "F33",
+          "semantic": "=[Debt Value of leases =]"
+        },
+        {
+          "cell": "F34",
+          "semantic": "=[Debt Value of leases =]/(5+[Number of years embedded in yr 6 estimate =])"
+        }
+      ],
+      "formula_count": 32,
+      "semantic_count": 32
+    },
+    {
+      "sheet": "Synthetic rating",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {
+          "1": "Inputs for synthetic rating estimation",
+          "2": "Please read the special cases worksheet (see below) before you use this spreadsheet.",
+          "3": "Before you use this spreadsheet, make sure that the iteration box (under calculation options in excel) is checked.",
+          "4": "Enter the type of firm =",
+          "5": "Enter current Earnings before interest and taxes (EBIT) =",
+          "6": "Enter current interest expenses =",
+          "7": "Enter long term risk free rate  =",
+          "8": "Output",
+          "9": "Interest  coverage ratio =",
+          "10": "Estimated Bond Rating =",
+          "11": "Estimated Company Default Spread =",
+          "12": "Estimated County Default Spread (if any) =",
+          "13": "Estimated Cost of Debt =",
+          "15": "If you want to update the spreads listed below, please visit http://www.bondsonline.com",
+          "16": "For large manufacturing firms",
+          "17": "If interest coverage ratio is",
+          "18": ">",
+          "19": "-100000",
+          "20": "0.2",
+          "21": "0.65",
+          "22": "0.8",
+          "23": "1.25",
+          "24": "1.5",
+          "25": "1.75",
+          "26": "2",
+          "27": "2.25",
+          "28": "2.5",
+          "29": "3",
+          "30": "4.25",
+          "31": "5.5",
+          "32": "6.5",
+          "33": "8.5",
+          "35": "For smaller and riskier firms",
+          "36": "If interest coverage ratio is",
+          "37": "greater than",
+          "38": "-100000",
+          "39": "0.5",
+          "40": "0.8",
+          "41": "1.25",
+          "42": "1.5",
+          "43": "2",
+          "44": "2.5",
+          "45": "3",
+          "46": "3.5",
+          "47": "4",
+          "48": "4.5",
+          "49": "6",
+          "50": "7.5",
+          "51": "9.5",
+          "52": "12.5"
+        },
+        "col_labels": {
+          "1": "Inputs for synthetic rating estimation"
+        },
+        "row_label_count": 50,
+        "col_label_count": 1
+      },
+      "formulas": [
+        {
+          "cell": "C4",
+          "formula": "='Cost of Capital worksheet'!B35",
+          "semantic": "=[If synethetic rating, input the type of company × @Cost of Capital worksheet]"
+        },
+        {
+          "cell": "F5",
+          "formula": "=IF('Cost of Capital worksheet'!B7=\"Yes\",'Cost of Capital worksheet'!B36+'Operating lease converter'!F32,'Cost of Capital worksheet'!B36)",
+          "semantic": "=IF([Do you have operating leases? × @Cost of Capital worksheet]=\"Yes\",[The pre-tax operating income for the company = × @Cost of Capital worksheet]+[Adjustment to Operating Earnings = × @Operating lease converter],[The pre-tax operating income for the company = × @Cost of Capital worksheet])"
+        },
+        {
+          "cell": "F6",
+          "formula": "=IF('Cost of Capital worksheet'!B7=\"Yes\",'Cost of Capital worksheet'!B30+'Operating lease converter'!C28*'Operating lease converter'!C15,'Cost of Capital worksheet'!B30)",
+          "semantic": "=IF([Do you have operating leases? × @Cost of Capital worksheet]=\"Yes\",[Interest Expense on Debt = × @Cost of Capital worksheet]+[Debt Value of leases = × @Operating lease converter]*[Pre-tax Cost of Debt = × @Operating lease converter],[Interest Expense on Debt = × @Cost of Capital worksheet])"
+        },
+        {
+          "cell": "F7",
+          "formula": "='Cost of Capital worksheet'!B23",
+          "semantic": "=[Riskfree Rate = × @Cost of Capital worksheet]"
+        },
+        {
+          "cell": "D9",
+          "formula": "=IF(F6=0,1000000,IF(F5<0,-100000,F5/F6))",
+          "semantic": "=IF([Enter current interest expenses =]=0,1000000,IF([Enter current Earnings before interest and taxes (EBIT) =]<0,-100000,[Enter current Earnings before interest and taxes (EBIT) =]/[Enter current interest expenses =]))"
+        },
+        {
+          "cell": "D10",
+          "formula": "=IF(C4=1,VLOOKUP(D9,A19:D33,3),(IF(C4=2,VLOOKUP(D9,A38:D52,3),VLOOKUP(D9,F19:I33,3))))",
+          "semantic": "=IF([Enter the type of firm =]=1,VLOOKUP([Interest  coverage ratio =],[Inputs for synthetic rating estimation × -100000]:[8.5],3),(IF([Enter the type of firm =]=2,VLOOKUP([Interest  coverage ratio =],[Inputs for synthetic rating estimation × -100000]:[12.5],3),VLOOKUP([Interest  coverage ratio =],[-100000]:[8.5],3))))"
+        },
+        {
+          "cell": "D11",
+          "formula": "=IF(C4=1,VLOOKUP(D9,A19:D33,4),(IF(C4=2,VLOOKUP(D9,A38:D52,4),VLOOKUP(D9,F19:I33,4))))",
+          "semantic": "=IF([Enter the type of firm =]=1,VLOOKUP([Interest  coverage ratio =],[Inputs for synthetic rating estimation × -100000]:[8.5],4),(IF([Enter the type of firm =]=2,VLOOKUP([Interest  coverage ratio =],[Inputs for synthetic rating estimation × -100000]:[12.5],4),VLOOKUP([Interest  coverage ratio =],[-100000]:[8.5],4))))"
+        },
+        {
+          "cell": "D12",
+          "formula": "=VLOOKUP('Cost of Capital worksheet'!B4,'Country risk and taxes'!A2:E162,2)",
+          "semantic": "=VLOOKUP([Country of incorporation × @Cost of Capital worksheet],[Country × Abu Dhabi × @Country risk and taxes]:E162,2)"
+        },
+        {
+          "cell": "D13",
+          "formula": "=F7+D11+D12",
+          "semantic": "=[Enter long term risk free rate  =]+[Estimated Company Default Spread =]+[Estimated County Default Spread (if any) =]"
+        }
+      ],
+      "semantic_formulas": [
+        {
+          "cell": "C4",
+          "semantic": "=[If synethetic rating, input the type of company × @Cost of Capital worksheet]"
+        },
+        {
+          "cell": "F5",
+          "semantic": "=IF([Do you have operating leases? × @Cost of Capital worksheet]=\"Yes\",[The pre-tax operating income for the company = × @Cost of Capital worksheet]+[Adjustment to Operating Earnings = × @Operating lease converter],[The pre-tax operating income for the company = × @Cost of Capital worksheet])"
+        },
+        {
+          "cell": "F6",
+          "semantic": "=IF([Do you have operating leases? × @Cost of Capital worksheet]=\"Yes\",[Interest Expense on Debt = × @Cost of Capital worksheet]+[Debt Value of leases = × @Operating lease converter]*[Pre-tax Cost of Debt = × @Operating lease converter],[Interest Expense on Debt = × @Cost of Capital worksheet])"
+        },
+        {
+          "cell": "F7",
+          "semantic": "=[Riskfree Rate = × @Cost of Capital worksheet]"
+        },
+        {
+          "cell": "D9",
+          "semantic": "=IF([Enter current interest expenses =]=0,1000000,IF([Enter current Earnings before interest and taxes (EBIT) =]<0,-100000,[Enter current Earnings before interest and taxes (EBIT) =]/[Enter current interest expenses =]))"
+        },
+        {
+          "cell": "D10",
+          "semantic": "=IF([Enter the type of firm =]=1,VLOOKUP([Interest  coverage ratio =],[Inputs for synthetic rating estimation × -100000]:[8.5],3),(IF([Enter the type of firm =]=2,VLOOKUP([Interest  coverage ratio =],[Inputs for synthetic rating estimation × -100000]:[12.5],3),VLOOKUP([Interest  coverage ratio =],[-100000]:[8.5],3))))"
+        },
+        {
+          "cell": "D11",
+          "semantic": "=IF([Enter the type of firm =]=1,VLOOKUP([Interest  coverage ratio =],[Inputs for synthetic rating estimation × -100000]:[8.5],4),(IF([Enter the type of firm =]=2,VLOOKUP([Interest  coverage ratio =],[Inputs for synthetic rating estimation × -100000]:[12.5],4),VLOOKUP([Interest  coverage ratio =],[-100000]:[8.5],4))))"
+        },
+        {
+          "cell": "D12",
+          "semantic": "=VLOOKUP([Country of incorporation × @Cost of Capital worksheet],[Country × Abu Dhabi × @Country risk and taxes]:E162,2)"
+        },
+        {
+          "cell": "D13",
+          "semantic": "=[Enter long term risk free rate  =]+[Estimated Company Default Spread =]+[Estimated County Default Spread (if any) =]"
+        }
+      ],
+      "formula_count": 9,
+      "semantic_count": 9
+    },
+    {
+      "sheet": "Industry Averages(US)",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {
+          "1": "Industry Name",
+          "2": "Advertising",
+          "3": "Aerospace/Defense",
+          "4": "Air Transport",
+          "5": "Apparel",
+          "6": "Auto & Truck",
+          "7": "Auto Parts",
+          "8": "Bank (Money Center)",
+          "9": "Banks (Regional)",
+          "10": "Beverage (Alcoholic)",
+          "11": "Beverage (Soft)",
+          "12": "Broadcasting",
+          "13": "Brokerage & Investment Banking",
+          "14": "Building Materials",
+          "15": "Business & Consumer Services",
+          "16": "Cable TV",
+          "17": "Chemical (Basic)",
+          "18": "Chemical (Diversified)",
+          "19": "Chemical (Specialty)",
+          "20": "Coal & Related Energy",
+          "21": "Computer Services",
+          "22": "Computers/Peripherals",
+          "23": "Construction Supplies",
+          "24": "Diversified",
+          "25": "Drugs (Biotechnology)",
+          "26": "Drugs (Pharmaceutical)",
+          "27": "Education",
+          "28": "Electrical Equipment",
+          "29": "Electronics (Consumer & Office)",
+          "30": "Electronics (General)",
+          "31": "Engineering/Construction",
+          "32": "Entertainment",
+          "33": "Environmental & Waste Services",
+          "34": "Farming/Agriculture",
+          "35": "Financial Svcs. (Non-bank & Insurance)",
+          "36": "Food Processing",
+          "37": "Food Wholesalers",
+          "38": "Furn/Home Furnishings",
+          "39": "Green & Renewable Energy",
+          "40": "Healthcare Products",
+          "41": "Healthcare Support Services",
+          "42": "Heathcare Information and Technology",
+          "43": "Homebuilding",
+          "44": "Hospitals/Healthcare Facilities",
+          "45": "Hotel/Gaming",
+          "46": "Household Products",
+          "47": "Information Services",
+          "48": "Insurance (General)",
+          "49": "Insurance (Life)",
+          "50": "Insurance (Prop/Cas.)",
+          "51": "Investments & Asset Management",
+          "52": "Machinery",
+          "53": "Metals & Mining",
+          "54": "Office Equipment & Services",
+          "55": "Oil/Gas (Integrated)",
+          "56": "Oil/Gas (Production and Exploration)",
+          "57": "Oil/Gas Distribution",
+          "58": "Oilfield Svcs/Equip.",
+          "59": "Packaging & Container",
+          "60": "Paper/Forest Products",
+          "61": "Power",
+          "62": "Precious Metals",
+          "63": "Publshing & Newspapers",
+          "64": "R.E.I.T.",
+          "65": "Real Estate (Development)",
+          "66": "Real Estate (General/Diversified)",
+          "67": "Real Estate (Operations & Services)",
+          "68": "Recreation",
+          "69": "Reinsurance",
+          "70": "Restaurant/Dining",
+          "71": "Retail (Automotive)",
+          "72": "Retail (Building Supply)",
+          "73": "Retail (Distributors)",
+          "74": "Retail (General)",
+          "75": "Retail (Grocery and Food)",
+          "76": "Retail (Online)",
+          "77": "Retail (Special Lines)",
+          "78": "Rubber& Tires",
+          "79": "Semiconductor",
+          "80": "Semiconductor Equip",
+          "81": "Shipbuilding & Marine",
+          "82": "Shoe",
+          "83": "Software (Entertainment)",
+          "84": "Software (Internet)",
+          "85": "Software (System & Application)",
+          "86": "Steel",
+          "87": "Telecom (Wireless)",
+          "88": "Telecom. Equipment",
+          "89": "Telecom. Services",
+          "90": "Tobacco",
+          "91": "Transportation",
+          "92": "Transportation (Railroads)",
+          "93": "Trucking",
+          "94": "Unclassified",
+          "95": "Utility (General)",
+          "96": "Utility (Water)",
+          "97": "Total Market"
+        },
+        "col_labels": {
+          "1": "Industry Name",
+          "2": "Number of firms",
+          "3": "Annual Average Revenue growth - Last 5 years",
+          "4": "Pre-tax Operating Margin",
+          "5": "After-tax ROC",
+          "6": "Average effective tax rate",
+          "7": "Unlevered Beta",
+          "8": "Equity (Levered) Beta",
+          "9": "Cost of equity",
+          "10": "Std deviation in stock prices",
+          "11": "Pre-tax cost of debt",
+          "12": "Market Debt/Capital",
+          "13": "Cost of capital",
+          "14": "Sales/Capital",
+          "15": "EV/Sales",
+          "16": "EV/EBITDA",
+          "17": "EV/EBIT",
+          "18": "Price/Book",
+          "19": "Trailing PE",
+          "20": "Non-cash WC as % of Revenues",
+          "21": "Cap Ex as % of Revenues",
+          "22": "Net Cap Ex as % of Revenues",
+          "23": "Reinvestment Rate",
+          "24": "ROE",
+          "25": "Dividend Payout Ratio",
+          "26": "Equity Reinvestment Rate"
+        },
+        "row_label_count": 97,
+        "col_label_count": 26
+      },
+      "formulas": [
+        {
+          "cell": "J94",
+          "formula": "=#REF!",
+          "semantic": "=#REF!"
+        },
+        {
+          "cell": "K94",
+          "formula": "=#REF!",
+          "semantic": "=#REF!"
+        },
+        {
+          "cell": "M94",
+          "formula": "=#REF!",
+          "semantic": "=#REF!"
+        }
+      ],
+      "semantic_formulas": [],
+      "formula_count": 3,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Global industry averages",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {
+          "1": "Industry Name",
+          "2": "Advertising",
+          "3": "Aerospace/Defense",
+          "4": "Air Transport",
+          "5": "Apparel",
+          "6": "Auto & Truck",
+          "7": "Auto Parts",
+          "8": "Bank (Money Center)",
+          "9": "Banks (Regional)",
+          "10": "Beverage (Alcoholic)",
+          "11": "Beverage (Soft)",
+          "12": "Broadcasting",
+          "13": "Brokerage & Investment Banking",
+          "14": "Building Materials",
+          "15": "Business & Consumer Services",
+          "16": "Cable TV",
+          "17": "Chemical (Basic)",
+          "18": "Chemical (Diversified)",
+          "19": "Chemical (Specialty)",
+          "20": "Coal & Related Energy",
+          "21": "Computer Services",
+          "22": "Computers/Peripherals",
+          "23": "Construction Supplies",
+          "24": "Diversified",
+          "25": "Drugs (Biotechnology)",
+          "26": "Drugs (Pharmaceutical)",
+          "27": "Education",
+          "28": "Electrical Equipment",
+          "29": "Electronics (Consumer & Office)",
+          "30": "Electronics (General)",
+          "31": "Engineering/Construction",
+          "32": "Entertainment",
+          "33": "Environmental & Waste Services",
+          "34": "Farming/Agriculture",
+          "35": "Financial Svcs. (Non-bank & Insurance)",
+          "36": "Food Processing",
+          "37": "Food Wholesalers",
+          "38": "Furn/Home Furnishings",
+          "39": "Green & Renewable Energy",
+          "40": "Healthcare Products",
+          "41": "Healthcare Support Services",
+          "42": "Heathcare Information and Technology",
+          "43": "Homebuilding",
+          "44": "Hospitals/Healthcare Facilities",
+          "45": "Hotel/Gaming",
+          "46": "Household Products",
+          "47": "Information Services",
+          "48": "Insurance (General)",
+          "49": "Insurance (Life)",
+          "50": "Insurance (Prop/Cas.)",
+          "51": "Investments & Asset Management",
+          "52": "Machinery",
+          "53": "Metals & Mining",
+          "54": "Office Equipment & Services",
+          "55": "Oil/Gas (Integrated)",
+          "56": "Oil/Gas (Production and Exploration)",
+          "57": "Oil/Gas Distribution",
+          "58": "Oilfield Svcs/Equip.",
+          "59": "Packaging & Container",
+          "60": "Paper/Forest Products",
+          "61": "Power",
+          "62": "Precious Metals",
+          "63": "Publshing & Newspapers",
+          "64": "R.E.I.T.",
+          "65": "Real Estate (Development)",
+          "66": "Real Estate (General/Diversified)",
+          "67": "Real Estate (Operations & Services)",
+          "68": "Recreation",
+          "69": "Reinsurance",
+          "70": "Restaurant/Dining",
+          "71": "Retail (Automotive)",
+          "72": "Retail (Building Supply)",
+          "73": "Retail (Distributors)",
+          "74": "Retail (General)",
+          "75": "Retail (Grocery and Food)",
+          "76": "Retail (Online)",
+          "77": "Retail (Special Lines)",
+          "78": "Rubber& Tires",
+          "79": "Semiconductor",
+          "80": "Semiconductor Equip",
+          "81": "Shipbuilding & Marine",
+          "82": "Shoe",
+          "83": "Software (Entertainment)",
+          "84": "Software (Internet)",
+          "85": "Software (System & Application)",
+          "86": "Steel",
+          "87": "Telecom (Wireless)",
+          "88": "Telecom. Equipment",
+          "89": "Telecom. Services",
+          "90": "Tobacco",
+          "91": "Transportation",
+          "92": "Transportation (Railroads)",
+          "93": "Trucking",
+          "94": "Unclassified",
+          "95": "Utility (General)",
+          "96": "Utility (Water)",
+          "97": "='[1]Master data'!A97"
+        },
+        "col_labels": {
+          "1": "Industry Name",
+          "2": "Number of firms",
+          "3": "Annual Average Revenue growth - Last 5 years",
+          "4": "Pre-tax Operating Margin",
+          "5": "After-tax ROC",
+          "6": "Average effective tax rate",
+          "7": "Unlevered Beta",
+          "8": "Equity (Levered) Beta",
+          "9": "Cost of equity",
+          "10": "Std deviation in stock prices",
+          "11": "Pre-tax cost of debt",
+          "12": "Market Debt/Capital",
+          "13": "Cost of capital",
+          "14": "Sales/Capital",
+          "15": "EV/Sales",
+          "16": "EV/EBITDA",
+          "17": "EV/EBIT",
+          "18": "Price/Book",
+          "19": "Trailing PE",
+          "20": "Non-cash WC as % of Revenues",
+          "21": "Cap Ex as % of Revenues",
+          "22": "Net Cap Ex as % of Revenues",
+          "23": "Reinvestment Rate",
+          "24": "ROE",
+          "25": "Dividend Payout Ratio",
+          "26": "Equity Reinvestment Rate"
+        },
+        "row_label_count": 97,
+        "col_label_count": 26
+      },
+      "formulas": [
+        {
+          "cell": "A97",
+          "formula": "='[1]Master data'!A97",
+          "semantic": "='[1]Master data'!A97"
+        },
+        {
+          "cell": "B97",
+          "formula": "='[1]Master data'!B97",
+          "semantic": "='[1]Master data'!B97"
+        },
+        {
+          "cell": "C97",
+          "formula": "='[1]Hist Growth'!D97",
+          "semantic": "='[1]Hist Growth'!D97"
+        },
+        {
+          "cell": "D97",
+          "formula": "=[1]Margins!H98",
+          "semantic": "=[1]Margins!H98"
+        },
+        {
+          "cell": "E97",
+          "formula": "='[1]Return on capital'!H97",
+          "semantic": "='[1]Return on capital'!H97"
+        },
+        {
+          "cell": "F97",
+          "formula": "='[1]Tax rates'!D97",
+          "semantic": "='[1]Tax rates'!D97"
+        },
+        {
+          "cell": "G97",
+          "formula": "=[1]Beta!H97",
+          "semantic": "=[1]Beta!H97"
+        },
+        {
+          "cell": "H97",
+          "formula": "=[1]Beta!C97",
+          "semantic": "=[1]Beta!C97"
+        },
+        {
+          "cell": "I97",
+          "formula": "=[1]WACC!D108",
+          "semantic": "=[1]WACC!D108"
+        },
+        {
+          "cell": "J97",
+          "formula": "=[1]optvar!C102",
+          "semantic": "=[1]optvar!C102"
+        },
+        {
+          "cell": "K97",
+          "formula": "=[1]WACC!G108",
+          "semantic": "=[1]WACC!G108"
+        },
+        {
+          "cell": "L97",
+          "formula": "='[1]Debt fundamentals'!F97",
+          "semantic": "='[1]Debt fundamentals'!F97"
+        },
+        {
+          "cell": "M97",
+          "formula": "=[1]WACC!K108",
+          "semantic": "=[1]WACC!K108"
+        },
+        {
+          "cell": "N97",
+          "formula": "='[1]Cap Ex'!J97",
+          "semantic": "='[1]Cap Ex'!J97"
+        },
+        {
+          "cell": "O97",
+          "formula": "=[1]PS!E97",
+          "semantic": "=[1]PS!E97"
+        },
+        {
+          "cell": "P97",
+          "formula": "=[1]EVEBITDA!D97",
+          "semantic": "=[1]EVEBITDA!D97"
+        },
+        {
+          "cell": "Q97",
+          "formula": "=[1]EVEBITDA!E97",
+          "semantic": "=[1]EVEBITDA!E97"
+        },
+        {
+          "cell": "R97",
+          "formula": "=[1]PBV!C97",
+          "semantic": "=[1]PBV!C97"
+        },
+        {
+          "cell": "S97",
+          "formula": "=[1]PE!D97",
+          "semantic": "=[1]PE!D97"
+        },
+        {
+          "cell": "T97",
+          "formula": "='[1]Working capital'!F97",
+          "semantic": "='[1]Working capital'!F97"
+        },
+        {
+          "cell": "U97",
+          "formula": "='[1]Summary sheet uValue'!G106",
+          "semantic": "='[1]Summary sheet uValue'!G106"
+        },
+        {
+          "cell": "V97",
+          "formula": "='[1]Cap Ex'!H97",
+          "semantic": "='[1]Cap Ex'!H97"
+        },
+        {
+          "cell": "W97",
+          "formula": "=[1]fundgrEB!D97",
+          "semantic": "=[1]fundgrEB!D97"
+        },
+        {
+          "cell": "X97",
+          "formula": "=[1]Fundgr!C97",
+          "semantic": "=[1]Fundgr!C97"
+        },
+        {
+          "cell": "Y97",
+          "formula": "='[1]Dividend fundamentals'!C97",
+          "semantic": "='[1]Dividend fundamentals'!C97"
+        },
+        {
+          "cell": "Z97",
+          "formula": "=1-[1]Fundgr!D97",
+          "semantic": "=1-[1]Fundgr!D97"
+        }
+      ],
+      "semantic_formulas": [],
+      "formula_count": 26,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Country risk and taxes",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {
+          "1": "Country",
+          "2": "Abu Dhabi",
+          "3": "Albania",
+          "4": "Andorra",
+          "5": "Angola",
+          "6": "Anguilla",
+          "7": "Argentina",
+          "8": "Armenia",
+          "9": "Aruba",
+          "10": "Australia",
+          "11": "Austria",
+          "12": "Azerbaijan",
+          "13": "Bahamas",
+          "14": "Bahrain",
+          "15": "Bangladesh",
+          "16": "Barbados",
+          "17": "Belarus",
+          "18": "Belgium",
+          "19": "Belize",
+          "20": "Benin",
+          "21": "Bermuda",
+          "22": "Bolivia",
+          "23": "Bosnia and Herzegovina",
+          "24": "Botswana",
+          "25": "Brazil",
+          "26": "British Virgin Islands",
+          "27": "Bulgaria",
+          "28": "Burkina Faso",
+          "29": "Cambodia",
+          "30": "Cameroon",
+          "31": "Canada",
+          "32": "Cape Verde",
+          "33": "Cayman Islands",
+          "34": "Channel Islands",
+          "35": "Chile",
+          "36": "China",
+          "37": "Colombia",
+          "38": "Congo (Democratic Republic of)",
+          "39": "Congo (Republic of)",
+          "40": "Cook Islands",
+          "41": "Costa Rica",
+          "42": "Croatia",
+          "43": "Cuba",
+          "44": "Curaçao",
+          "45": "Cyprus",
+          "46": "Czech Republic",
+          "47": "Denmark",
+          "48": "Dominican Republic",
+          "49": "Ecuador",
+          "50": "Egypt",
+          "51": "El Salvador",
+          "52": "Estonia",
+          "53": "Falkland Islands",
+          "54": "Fiji",
+          "55": "Finland",
+          "56": "France",
+          "57": "Gabon",
+          "58": "Georgia",
+          "59": "Germany",
+          "60": "Ghana",
+          "61": "Gibraltar",
+          "62": "Greece",
+          "63": "Greenland",
+          "64": "Guatemala",
+          "65": "Honduras",
+          "66": "Hong Kong",
+          "67": "Hungary",
+          "68": "Iceland",
+          "69": "India",
+          "70": "Indonesia",
+          "71": "Ireland",
+          "72": "Isle of Man",
+          "73": "Israel",
+          "74": "Italy",
+          "75": "Ivory Coast",
+          "76": "Jamaica",
+          "77": "Japan",
+          "78": "Jordan",
+          "79": "Kazakhstan",
+          "80": "Kenya",
+          "81": "Korea",
+          "82": "Kuwait",
+          "83": "Kyrgyzstan",
+          "84": "Laos",
+          "85": "Latvia",
+          "86": "Lebanon",
+          "87": "Liechtenstein",
+          "88": "Lithuania",
+          "89": "Luxembourg",
+          "90": "Macau",
+          "91": "Macedonia",
+          "92": "Malawi",
+          "93": "Malaysia",
+          "94": "Malta",
+          "95": "Marshall Islands",
+          "96": "Mauritius",
+          "97": "Mexico",
+          "98": "Moldova",
+          "99": "Monaco",
+          "100": "Mongolia",
+          "101": "Montenegro",
+          "102": "Montserrat",
+          "103": "Morocco",
+          "104": "Mozambique",
+          "105": "Namibia",
+          "106": "Netherlands",
+          "107": "Netherlands Antilles",
+          "108": "New Zealand",
+          "109": "Nicaragua",
+          "110": "Niger",
+          "111": "Nigeria",
+          "112": "Norway",
+          "113": "Oman",
+          "114": "Pakistan",
+          "115": "Palestinian Authority",
+          "116": "Panama",
+          "117": "Papua New Guinea",
+          "118": "Paraguay",
+          "119": "Peru",
+          "120": "Philippines",
+          "121": "Poland",
+          "122": "Portugal",
+          "123": "Qatar",
+          "124": "Reunion",
+          "125": "Romania",
+          "126": "Russia",
+          "127": "Rwanda",
+          "128": "Samoa",
+          "129": "Saudi Arabia",
+          "130": "Senegal",
+          "131": "Serbia",
+          "132": "Sierra Leone",
+          "133": "Singapore",
+          "134": "Slovakia",
+          "135": "Slovenia",
+          "136": "South Africa",
+          "137": "Spain",
+          "138": "Sri Lanka",
+          "139": "St. Maarten",
+          "140": "St. Vincent & the Grenadines",
+          "141": "Sudan",
+          "142": "Suriname",
+          "143": "Sweden",
+          "144": "Switzerland",
+          "145": "Taiwan",
+          "146": "Tanzania",
+          "147": "Thailand",
+          "148": "Togo",
+          "149": "Trinidad & Tobago",
+          "150": "Tunisia",
+          "151": "Turkey",
+          "152": "Turks & Caicos Islands",
+          "153": "Uganda",
+          "154": "Ukraine",
+          "155": "United Arab Emirates",
+          "156": "United Kingdom",
+          "157": "United States",
+          "158": "Uruguay",
+          "159": "Venezuela",
+          "160": "Vietnam",
+          "161": "Zambia",
+          "162": "Zimbabwe",
+          "165": "Region",
+          "166": "Africa",
+          "167": "Asia",
+          "168": "Australia & New Zealand",
+          "169": "Caribbean",
+          "170": "Central and South America",
+          "171": "Eastern Europe & Russia",
+          "172": "Middle East",
+          "173": "North America",
+          "174": "Western Europe",
+          "175": "Global"
+        },
+        "col_labels": {
+          "1": "Country",
+          "2": "Country Default Spread",
+          "3": "ERP",
+          "4": "Marginal tax rate",
+          "5": "CRP"
+        },
+        "row_label_count": 173,
+        "col_label_count": 5
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Country equity risk premiums",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {
+          "1": "Country",
+          "2": "Abu Dhabi",
+          "3": "Albania",
+          "4": "Andorra (Principality of)",
+          "5": "Angola",
+          "6": "Argentina",
+          "7": "Armenia",
+          "8": "Aruba",
+          "9": "Australia",
+          "10": "Austria",
+          "11": "Azerbaijan",
+          "12": "Bahamas",
+          "13": "Bahrain",
+          "14": "Bangladesh",
+          "15": "Barbados",
+          "16": "Belarus",
+          "17": "Belgium",
+          "18": "Belize",
+          "19": "Bermuda",
+          "20": "Bolivia",
+          "21": "Bosnia and Herzegovina",
+          "22": "Botswana",
+          "23": "Brazil",
+          "24": "Bulgaria",
+          "25": "Burkina Faso",
+          "26": "Cambodia",
+          "27": "Cameroon",
+          "28": "Canada",
+          "29": "Cayman Islands",
+          "30": "Cape Verde",
+          "31": "Chile",
+          "32": "China",
+          "33": "Colombia",
+          "34": "Congo (Democratic Republic of)",
+          "35": "Congo (Republic of)",
+          "36": "Cook Islands",
+          "37": "Costa Rica",
+          "38": "Côte d'Ivoire",
+          "39": "Croatia",
+          "40": "Cuba",
+          "41": "Curacao",
+          "42": "Cyprus",
+          "43": "Czech Republic",
+          "44": "Denmark",
+          "45": "Dominican Republic",
+          "46": "Ecuador",
+          "47": "Egypt",
+          "48": "El Salvador",
+          "49": "Estonia",
+          "50": "Ethiopia",
+          "51": "Fiji",
+          "52": "Finland",
+          "53": "France",
+          "54": "Gabon",
+          "55": "Georgia",
+          "56": "Germany",
+          "57": "Ghana",
+          "58": "Greece",
+          "59": "Guatemala",
+          "60": "Guernsey (States of)",
+          "61": "Honduras",
+          "62": "Hong Kong",
+          "63": "Hungary",
+          "64": "Iceland",
+          "65": "India",
+          "66": "Indonesia",
+          "67": "Ireland",
+          "68": "Isle of Man",
+          "69": "Israel",
+          "70": "Italy",
+          "71": "Jamaica",
+          "72": "Japan",
+          "73": "Jersey (States of)",
+          "74": "Jordan",
+          "75": "Kazakhstan",
+          "76": "Kenya",
+          "77": "Korea",
+          "78": "Kuwait",
+          "79": "Latvia",
+          "80": "Lebanon",
+          "81": "Liechtenstein",
+          "82": "Lithuania",
+          "83": "Luxembourg",
+          "84": "Macao",
+          "85": "Macedonia",
+          "86": "Malaysia",
+          "87": "Malta",
+          "88": "Mauritius",
+          "89": "Mexico",
+          "90": "Moldova",
+          "91": "Mongolia",
+          "92": "Montenegro",
+          "93": "Montserrat",
+          "94": "Morocco",
+          "95": "Mozambique",
+          "96": "Namibia",
+          "97": "Netherlands",
+          "98": "New Zealand",
+          "99": "Nicaragua",
+          "100": "Nigeria",
+          "101": "Norway",
+          "102": "Oman",
+          "103": "Pakistan",
+          "104": "Panama",
+          "105": "Papua New Guinea",
+          "106": "Paraguay",
+          "107": "Peru",
+          "108": "Philippines",
+          "109": "Poland",
+          "110": "Portugal",
+          "111": "Qatar",
+          "112": "Ras Al Khaimah (Emirate of)",
+          "113": "Romania",
+          "114": "Russia",
+          "115": "Rwanda",
+          "116": "Saudi Arabia",
+          "117": "Senegal",
+          "118": "Serbia",
+          "119": "Sharjah",
+          "120": "Singapore",
+          "121": "Slovakia",
+          "122": "Slovenia",
+          "123": "South Africa",
+          "124": "Spain",
+          "125": "Sri Lanka",
+          "126": "St. Maarten",
+          "127": "St. Vincent & the Grenadines",
+          "128": "Suriname",
+          "129": "Sweden",
+          "130": "Switzerland",
+          "131": "Taiwan",
+          "132": "Thailand",
+          "133": "Trinidad and Tobago",
+          "134": "Tunisia",
+          "135": "Turkey",
+          "136": "Turks and Caicos Islands",
+          "137": "Uganda",
+          "138": "Ukraine",
+          "139": "United Arab Emirates",
+          "140": "United Kingdom",
+          "141": "United States of America",
+          "142": "Uruguay",
+          "143": "Venezuela",
+          "144": "Vietnam",
+          "145": "Zambia",
+          "148": "Region",
+          "149": "Africa",
+          "150": "Asia",
+          "151": "Australia & New Zealand",
+          "152": "Caribbean",
+          "153": "Central and South America",
+          "154": "Eastern Europe & Russia",
+          "155": "Middle East",
+          "156": "North America",
+          "157": "Western Europe",
+          "158": "Global"
+        },
+        "col_labels": {
+          "1": "Country",
+          "2": "GDP (in billions)",
+          "3": "Adj. Default Spread",
+          "4": "Total Risk Premium",
+          "5": "Country Risk Premium",
+          "6": "Region"
+        },
+        "row_label_count": 156,
+        "col_label_count": 6
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Answer keys",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {
+          "1": "Yes/No",
+          "2": "Yes",
+          "3": "No"
+        },
+        "col_labels": {
+          "1": "Yes/No",
+          "2": "Book or Market Value",
+          "3": "ERP choices",
+          "4": "Cost of debt",
+          "5": "Synthetic rating",
+          "6": "Beta"
+        },
+        "row_label_count": 3,
+        "col_label_count": 6
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    }
+  ],
+  "total_formulas": 268,
+  "total_semantic": 228
+}

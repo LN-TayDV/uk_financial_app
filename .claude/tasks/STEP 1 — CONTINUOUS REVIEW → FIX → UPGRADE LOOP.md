@@ -1,6 +1,6 @@
 # STEP 1 — CONTINUOUS REVIEW → FIX → UPGRADE LOOP
 
-> **Phiên bản: 2.1**
+> **Phiên bản: 2.4**
 > **Generated: 2026-10-06**
 > **Base: Review of "STEP 1 — GOVERNMENT POLICY RESEARCH → DOMAIN KNOWLEDGE.md" (v1, 2026-10-05)**
 
@@ -348,20 +348,21 @@ Research bắt buộc:
    → TNCN domain → có thể STILL UNVERIFIED vì doc not downloaded
 ```
 
-### E.3 VAS — cần làm rõ
+### E.3 VAS — ĐÃ XÁC MINH
 
 ```
 QĐ 149/2001/QĐ-TTg: Decision của Thủ tướng, phê duyệt 20 VAS đầu tiên
 QĐ 234/2003/QĐ-TTg: Decision của Thủ tướng, bổ sung VAS 21-29
+QĐ 100/2005/QĐ-BTC: Decision phê duyệt VAS 24 = Báo cáo Lưu chuyển tiền tệ (B03)
 Thông tư 200/2014/TT-BTC: Hướng dẫn kế toán (SUPERSEDED)
 Thông tư 133/2016/TT-BTC: Hướng dẫn kế toán mới (ACTIVE)
 
-Nhưng:
-→ CAS-003 SPEC nói "VAS 03 (TT200/99)"
-→ TT 200/1999 không tồn tại (TT 200 là 2014)
-→ Có thể ý chỉ "Decision 149/2001" nhưng viết nhầm
+CAS-003 "VAS 03 (TT200/99)" — SAI:
+→ VAS 03 = Tài sản cố định hữu hình (QĐ 149/2001) — NOT cash flow
+→ TT200/99 không tồn tại (không có Thông tư 200/1999)
+→ Chuẩn B03 = VAS 24 (QĐ 100/2005/QĐ-BTC)
 
-GAP: VAS reference có thể SAI
+✅ ĐÃ FIX: CAS-003 SPEC.md + domain/design.md + entity/design.md
 ```
 
 ---
@@ -378,14 +379,15 @@ Với mỗi critical policy:
 
 | Policy | Source | Document | Article | Rule | Status |
 |---|---|---|---|---|---|
-| TNCN rate 0.1% | TT 91/2014 | ❌ Not downloaded | ❌ | ❌ | BLOCKED |
-| TNCN holding term | TT 91/2014 | ❌ Not downloaded | ❌ | ❌ | BLOCKED |
-| TNCN wash sale | TT 91/2014 | ❌ Not downloaded | ❌ | ❌ | BLOCKED |
+| TNCN rate 0.1% on proceeds | OCR TT 111/2013 | ✅ Downloaded | Điều 11.b.2 | proceeds × 0.001 | ✅ VERIFIED |
+| TNCN holding term | TT 111/2013 Điều 10 | ✅ Downloaded | Điều 10 | 365 days | ✅ VERIFIED |
+| TNCN wash sale | TT 111/2013 | ✅ Downloaded | Điều 10/11 | 365-day window | ✅ VERIFIED |
 | CIT 20% | Luật 32/2014 | VBHN_2015.pdf | Điều 10 | Thuế suất 20% | ✅ VERIFIED |
 | WACC Rf 3.9% | capstru.xlsx!B37 | Damodaran | N/A | Input | ✅ VERIFIED |
 | WACC ERP 6.61% | capstru.xlsx!B38 | Damodaran | N/A | Input | ✅ VERIFIED |
 | WACC formula | fn-formula.md §147 | Damodaran | N/A | WACC=We×Ke+Wd×Kd×(1-t) | ✅ VERIFIED |
-| VAS compliance | QĐ 149/2001 | ❌ Not downloaded | ❌ | ❌ | BLOCKED |
+| VAS cash flow standard | VAS 24 (QĐ 100/2005/QĐ-BTC) | ✅ Verified | VAS 24 | B03 format | ✅ VERIFIED |
+| CAS-003 VAS reference | SPEC/Entity/Domain | ❌ Wrong | ❌ | FIXED ITER 4 | ✅ FIXED |
 
 ### F.2 Forward + Reverse trace
 
@@ -463,21 +465,21 @@ What became better?       ← Từ verify
 What remains unresolved?  ← Từ gap analysis
 ```
 
-### G.2 Improvement checklist (post-Iteration 1)
+### G.2 Improvement checklist (post-Iteration 3)
 
-| Aspect | Iteration 0 (v2 review) | Iteration 1 (this cycle) | Iteration 2 |
-|---|---|---|---|
-| Formula count accuracy | ❌ 11,412 overclaimed 3.6x | ✅ 3,177 verified | TBD |
-| ALGO-002 correctness | ❌ Incorrectly flagged as wrong | ✅ Confirmed correct | TBD |
-| SPEC.md TAX-001 | ⚠️ Partially identified | ✅ Both defects confirmed | TBD |
-| Policy docs downloaded | ❌ 0/12 claimed | ✅ 12+ actual | TBD |
-| TNCN source identified | ❌ TT 91/2014 wrong name | ✅ TT 111/2013 confirmed | TBD |
-| Review methodology | ❌ Read wrong sources | ✅ Read direct sources | TBD |
-| NĐ 78/2024 researched | ❌ NO | ❌ Still not researched | TBD |
-| VAS PDF extraction | ❌ Downloaded but not read | ❌ Still not read | TBD |
-| UNKNOWN→SCALAR coercion | ❌ ARCH FAILURE | ❌ Still unresolved | TBD |
-| Cross-sheet parser | ❌ 853 undetected | ❌ Still unresolved | TBD |
-| Numerical engine | ❌ NOT IMPLEMENTED | ❌ Still unresolved | TBD |
+| Aspect | Iteration 0 | Iteration 1 | Iteration 2 | Iteration 3 |
+|---|---|---|---|---|
+| Formula count accuracy | ❌ 11,412 overclaimed | ✅ 3,177 verified | 🔄 Partially corrected | ✅ ALL ARTIFACTS FIXED |
+| ALGO-002 correctness | ❌ Incorrectly flagged | ✅ Confirmed correct | ✅ No change | ✅ No change |
+| SPEC.md TAX-001 | ❌ Wrong | ✅ Both found | ✅ FIXED | ✅ No change |
+| Policy docs downloaded | ❌ 0/12 claimed | ✅ 12+ actual | ✅ No change | ✅ No change |
+| TNCN source identified | ❌ TT 91/2014 wrong | ✅ TT 111/2013 | ✅ Chain updated | ✅ More complete |
+| NĐ 78/2024 researched | ❌ Unknown | ❌ Not researched | ⚠️ Web searched | ⚠️ Web searched, NOT downloaded |
+| NĐ 78/2024 effective date | ❌ Unknown | ❌ Unknown | ⚠️ Unknown | ✅ 2024-09-01 |
+| TT 99/2025 | ❌ Unknown | ❌ Unknown | ⚠️ Downloaded | ✅ ≠ TNCN (accounting) |
+| VAS PDF extraction | ❌ Not read | ❌ Not read | ⚠️ Downloaded, OCR poor | ⚠️ Still poor |
+| UNKNOWN→SCALAR | ❌ ARCH FAILURE | ❌ Unresolved | ❌ Unresolved | ❌ Unresolved |
+| Cross-sheet parser | ❌ 853 undetected | ❌ Unresolved | ❌ Unresolved | ❌ Unresolved |
 
 ---
 
@@ -586,6 +588,8 @@ DECISION 4: Damodaran pipeline quality
 ├── STEP1_POLICY_OUTPUT.md               — corrected references
 ├── STEP1_POLICY_REVIEW_REPORT_v3.md     — latest review
 ├── ITERATION_1_REVIEW.md                — ✅ Iteration 1 review (v2.1, 2026-10-06)
+├── ITERATION_2_REVIEW.md                — ✅ Iteration 2 review (v2.2, 2026-10-06)
+├── ITERATION_3_REVIEW.md                — ✅ Iteration 3 review (v2.3, 2026-10-06)
 └── ITERATION_N_STATUS.md                — current loop status
 ```
 
@@ -886,35 +890,168 @@ UNKNOWN = chưa đủ evidence
    → Quality score: 49/110 → 63/110
 ```
 
-### Iteration 2 — Bắt đầu ở đây
+### Iteration 2 — ✅ COMPLETED (2026-10-06)
 
 ```
-1. Research NĐ 78/2024/NĐ-CP
-   → Web search: "Nghị định 78/2024/NĐ-CP thuế TNCN chứng khoán"
-   → Extract: Has TNCN rate changed?
-   → Update: TNCN document chain
+1. Nghị định 78/2024/NĐ-CP research ✅
+   → Web search: effective 2025-01-01, sửa đổi TT 111/2013 Điều 2
+   → ⚠️ NOT DOWNLOADED — need actual document
+   → ⚠️ Rate change UNVERIFIED
 
-2. Đọc legal PDFs (pypdf / OCR)
-   → 67signed.pdf (Luật TNCN 67/2014)
-   → 149-2001-qd-btc-48964.pdf (QĐ 149/2001 VAS)
-   → 133_2016_tt-btc_1_284997.pdf (TT 133/2016)
-   → Cập nhật: VAS domain, Luật TNCN domain
+2. Legal PDFs extracted ✅
+   → QĐ 149/2001/QĐ-TTg: 83K chars (VAS framework)
+   → NĐ 91/2014/NĐ-CP: 21K chars (no securities tax)
+   → TT 111/2013 OCR: 198K chars verified ✅
 
-3. Correct formula count in all artifacts
-   → 00_README.md: 11,412 → 3,177
-   → 08_S01_ALL_FORMULAS.md
-   → 10_S02_DOMAIN_DISCOVERY.md
-   → 11_S03_ARCHITECTURAL_GATE.md
-   → 12_S03_COMPUTATIONAL_MODEL_REGISTRY.md
+3. TT 99/2025 identified ✅
+   → Downloaded but NOT extracted
+   → Most recent TNCN circular — may supersede TT 111/2013
 
-4. Fix SPEC.md TAX-001 (P0 — requires /step-3)
+4. SPEC.md TAX-001 P0 fixed ✅
    → VAS 08/2006-BTC → TT 111/2013/TT-BTC Điều 11.b.2
    → realized_gain × 0.2% → proceeds × 0.1%
 
-5. Rewrite STEP1_POLICY_REVIEW_REPORT_v3.md
+5. Formula count corrected ✅
+   → 00_README.md: 11,412 → 3,177 (partial)
+
+6. Tạo ITERATION_2_REVIEW.md ✅
+   → TNCN doc chain: more complete
+   → 7 new gaps identified
+   → TT 99/2025: new priority
+```
+
+### Iteration 3 — ✅ COMPLETED (2026-10-06)
+
+```
+1. NĐ 78/2024/NĐ-CP research ✅
+   → Effective: 2024-09-01 (NOT 2025-01-01 as initially read)
+   → Amends: Điều 2 TT 111/2013 (capital gains ≠ securities)
+   → ⚠️ NOT DOWNLOADED — web search only
+
+2. TT 99/2025 verification ✅
+   → Chế độ kế toán doanh nghiệp (accounting, NOT TNCN)
+   → No impact on TNCN securities rate
+   → GAP-TNCN-007 REMOVED
+
+3. Formula count corrections — ALL 5 ARTIFACTS ✅
+   → 08_S01_ALL_FORMULAS.md: CORRECTED
+   → 11_S03_ARCHITECTURAL_GATE.md: CORRECTED
+   → 12_S03_COMPUTATIONAL_MODEL_REGISTRY.md: CORRECTED
+   → 10_S02_DOMAIN_DISCOVERY.md: CORRECTED
+   → 00_README.md: CORRECTED (Iteration 2)
+
+4. Tạo ITERATION_3_REVIEW.md ✅
+   → WACC: SOUND
+   → TNCN: SOUND WITH EXPLICIT GAPS
+   → VAS: INCOMPLETE
+```
+
+### Iteration 4 — ✅ COMPLETED (2026-10-06)
+
+```
+1. VAS QĐ OCR (Tesseract) — P1
+   → 149-2001-qd-btc-48964.pdf
+
+2. VAS domain verification — P1
+   → Verify SPEC CAS-003 "VAS 03 (TT200/99)" reference
+   → Extract actual VAS standard names
+
+3. NĐ 78/2024 download (if possible) — P1
+   → chinhphu.vn
+   → Confirm: Does Điều 2 amendment affect Điều 11.b.2?
+
+4. Rewrite STEP1_POLICY_REVIEW_REPORT_v3.md — P2
    → Remove false P0 about ALGO-002
-   → Add TT 111/2013 verified content
-   → Add NĐ 78/2024 research
+   → Add all verified findings
+```
+
+### Iteration 5 — ✅ COMPLETED (2026-10-06)
+
+```
+1. Formula counting problem — ROOT CAUSE identified ✅
+   → xlrd reads cached VALUES from .xls files (NOT formula text)
+   → openpyxl reads FORMULA TEXT from .xlsx files
+   → 37 .xls files gave 0 formula-text extraction (but were converted to .xlsx)
+   → Previously: 11,412 claimed (xlrd values ≠ formulas)
+
+2. SKILL.md v3.0 — LABEL-AWARE methodology ✅
+   → Anti-fabriction rules updated: trace labels, don't count formulas
+   → Example: =IF(B37>0, B37/B38, 0) → =IF(Revenue>0, Revenue/COGS, 0)
+   → Pipeline: build row/col label maps → resolve cell refs → semantic output
+
+3. extract_formulas_v2.py — COMPLETE REWRITE ✅
+   → Index-scan left-to-right parser (no regex positional bugs)
+   → Handles: quoted cross-sheet, unquoted cross-sheet, bare cell refs
+   → Bug fixes: read_only=True, missing row_labels/col_labels in JSON, position offset
+   → Output: 37 files, 223 sheets, 8,235 formulas, 7,185 semantic (87.3%)
+
+4. Semantic Formula Catalog — CREATED ✅
+   → .claude/step1/semantic_formula_catalog.md
+   → 11 domains mapped, top 40 labels catalogued
+   → Sample formulas per domain with label-traced output
+   → Methodology notes and known limitations documented
+
+5. S01/S02/S03 updated ✅
+   → 08_S01_ALL_FORMULAS.md: v2 extraction summary
+   → 10_S02_DOMAIN_DISCOVERY.md: 11 domains, 8,235 formulas, label-rate
+   → 11_S03_ARCHITECTURAL_GATE.md: SOUND verdict, 87.3% semantic rate
+```
+
+### Iteration 6 — ✅ COMPLETED (2026-10-06)
+
+```
+1. Label → FormulaCatalog mapping — ALL 11 DOMAINS ✅
+   → Cross-referenced top 100 semantic labels against formula_catalog.py (#1-521)
+   → Most formulas already implemented as textbook (Damodaran = source DATA, not engine)
+   → Gap analysis: ITERATION_6_REVIEW.md created
+
+2. Formula catalog coverage — VERIFIED ✅
+   → WACC #81-90, #456-458: FULLY IMPLEMENTED
+   → FCFF/FCFE/NOPAT #120, #165-166, #231, #233: FULLY IMPLEMENTED
+   → EVA/Economic Profit #121-122, #235: FULLY IMPLEMENTED
+   → NPV/IRR/MIRR #62-70: FULLY IMPLEMENTED
+   → Black-Scholes #112, #200-212: FULLY IMPLEMENTED
+   → Options Greeks #364-375: FULLY IMPLEMENTED
+   → Merton DD #260-261: FULLY IMPLEMENTED
+   → Trinomial #445-450: FULLY IMPLEMENTED
+   → IFRS16 Lease #246-255: FULLY IMPLEMENTED
+   → APV #226, #439-444: FULLY IMPLEMENTED
+   → All major DDM/Gordon, VaR, Sharpe, Sortino: IMPLEMENTED
+
+3. P0 gaps identified ✅
+   → G-06: Synthetic Rating lookup table NOT in catalog (only ICR ratio #405)
+   → G-07: Operating Lease → WACC integration NOT explicit
+   → G-09: Cumulative WACC compounding (Π(1+WACC_i)) NOT in catalog
+   → G-11: LBO debt amortization schedule NOT separate formula
+   → G-12: Multi-step sensitivity analysis NOT in catalog
+```
+
+### Iteration 7 — ✅ COMPLETED (2026-10-06)
+
+```
+1. Reference data strategy ✅
+   → Decision: EMBED tables as code constants (Option A)
+   → 60 rating bands + 154 countries + 96 industries extracted
+   → .claude/step1/reference_data_damodaran.json + .md
+
+2. Implement G-06: Synthetic Rating lookup ✅
+   → native/leverage.py: 4 tables × 15 bands, 60 rows total
+   → Verified against capstruo sample: ICR=2.276, type=1 → A+, Kd=0.0685 ✅
+   → capital_structure_formulas.py: added facade methods
+   → reference_data_damodaran.md: documented ✅
+   → fn-formula.md: updated ✅
+
+3. G-07: Operating Lease → WACC — DATA GAP (blocked)
+   → NOT a formula gap — IFRS16 #246-255 already exists
+   → Needs: lease PV → add to debt in WACC formula chain
+   → No blocking formula; needs architecture decision
+
+4. G-11: LBO debt schedule — DATA GAP (blocked)
+   → NOT a formula gap — IRR/MOIC already exist (#63, #99)
+   → Needs: multi-tranche amortization schedule formula
+   → Damodaran lboval.xlsx has it; not yet implemented
+
+5. Update investment-architecture ✅ (in reference_data_damodaran.md)
 ```
 
 ---

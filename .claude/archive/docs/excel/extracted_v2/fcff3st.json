@@ -1,0 +1,2437 @@
+{
+  "file": "fcff3st",
+  "type": "xlsx",
+  "sheets": [
+    {
+      "sheet": "Sheet1",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {
+          "1": "INPUTS FOR VALUATION",
+          "2": "Current Inputs",
+          "3": "Enter the current revenues of the firm =",
+          "4": "Enterr the current operating income of the firm =",
+          "5": "Enter the current capital expenditures =",
+          "6": "Enter the current dollar depreciation for the firm =",
+          "7": "Enter the change in Working Capital in last year =",
+          "8": "Enter the value of current debt outstanding =",
+          "9": "Cash and Marketable Securities at the firm =",
+          "10": "Value of equity options issued by the firm =",
+          "11": "Enter the number of shares outstanding =",
+          "13": "High Growth Period",
+          "14": "Enter the growth rate in revenues for the next 5 years =",
+          "15": "Your current pre-tax operating margin is",
+          "16": "Enter the pre-tax operating margin you expect your firm to have in year 5 =",
+          "17": "How much debt do you plan to use in financing investments?",
+          "18": "Enter the growth rate in capital expenditures & depreciation",
+          "19": "Enter working capital as a percent of revenues",
+          "20": "Enter the tax rate that you have on corporate income",
+          "21": "What beta do you want to use to calculate cost of equity =",
+          "22": "Enter the current long term bond rate =",
+          "23": "Enter the market risk premium you want to use =",
+          "24": "Enter your cost of borrowing money =",
+          "25": "Stable Period",
+          "26": "Enter the growth rate in revenues =",
+          "27": "Enter the pre-tax operating margin in perpetuity =",
+          "28": "Do you want to compute reinvestment from fundamentals?",
+          "29": "Return on capital in perpetuity for the firm =",
+          "30": "Enter capital expenditures as a percent of depreciation in this period",
+          "31": "How much debt do you plan to use in financing investments?",
+          "32": "Enter interest rate of debt in stable period =",
+          "33": "What beta do you want to use in the stable period =",
+          "34": "ESTIMATED CASHFLOWS",
+          "36": "Growth in Revenue",
+          "37": "Growth in Deprec'n",
+          "38": "Revenues",
+          "39": "COGS",
+          "40": "% of Revenues",
+          "41": "- $ COGS",
+          "42": "EBIT",
+          "43": "Tax Rate",
+          "45": "EBIT (1-t)",
+          "46": "+ Depreciation",
+          "47": "- Capital Expenditures",
+          "48": "- Change in  WC",
+          "49": "= FCFF",
+          "50": "Terminal Value (in '05)",
+          "51": "COSTS OF EQUITY AND CAPITAL",
+          "53": "Cost of Equity",
+          "54": "Proportion of Equity",
+          "55": "After-tax Cost of Debt",
+          "56": "Proportion of Debt",
+          "57": "Cost of Capital",
+          "58": "Cumulative WACC",
+          "60": "Present Value",
+          "62": "FIRM VALUATION",
+          "63": "Value of Firm",
+          "64": "+ Cash and marketable securities =",
+          "65": "- Value of Debt",
+          "66": "Value of Equity",
+          "67": "- Value of Equity options issued by firm",
+          "68": "Value of Equity per Share",
+          "72": "Value of firm by year",
+          "73": "$ Value of Debt"
+        },
+        "col_labels": {
+          "1": "INPUTS FOR VALUATION"
+        },
+        "row_label_count": 64,
+        "col_label_count": 1
+      },
+      "formulas": [
+        {
+          "cell": "E15",
+          "formula": "=D4/D3",
+          "semantic": "=[Enterr the current operating income of the firm =]/[Enter the current revenues of the firm =]"
+        },
+        {
+          "cell": "E18",
+          "formula": "=E14",
+          "semantic": "=[Enter the growth rate in revenues for the next 5 years =]"
+        },
+        {
+          "cell": "F26",
+          "formula": "=IF(E26>7%,\"This is high for a long term growth rate.\",\" \")",
+          "semantic": "=IF([Enter the growth rate in revenues =]>7%,\"This is high for a long term growth rate.\",\" \")"
+        },
+        {
+          "cell": "C36",
+          "formula": "=E14",
+          "semantic": "=[Enter the growth rate in revenues for the next 5 years =]"
+        },
+        {
+          "cell": "D36",
+          "formula": "=E14",
+          "semantic": "=[Enter the growth rate in revenues for the next 5 years =]"
+        },
+        {
+          "cell": "E36",
+          "formula": "=E14",
+          "semantic": "=[Enter the growth rate in revenues for the next 5 years =]"
+        },
+        {
+          "cell": "F36",
+          "formula": "=E14",
+          "semantic": "=[Enter the growth rate in revenues for the next 5 years =]"
+        },
+        {
+          "cell": "G36",
+          "formula": "=E14",
+          "semantic": "=[Enter the growth rate in revenues for the next 5 years =]"
+        },
+        {
+          "cell": "H36",
+          "formula": "=$E$26+(($E$14-$E$26)/5)*($L$35-H35)",
+          "semantic": "=[Enter the growth rate in revenues =]+(([Enter the growth rate in revenues for the next 5 years =]-[Enter the growth rate in revenues =])/5)*([L35]-H35)"
+        },
+        {
+          "cell": "I36",
+          "formula": "=$E$26+(($E$14-$E$26)/5)*($L$35-I35)",
+          "semantic": "=[Enter the growth rate in revenues =]+(([Enter the growth rate in revenues for the next 5 years =]-[Enter the growth rate in revenues =])/5)*([L35]-I35)"
+        },
+        {
+          "cell": "J36",
+          "formula": "=$E$26+(($E$14-$E$26)/5)*($L$35-J35)",
+          "semantic": "=[Enter the growth rate in revenues =]+(([Enter the growth rate in revenues for the next 5 years =]-[Enter the growth rate in revenues =])/5)*([L35]-J35)"
+        },
+        {
+          "cell": "K36",
+          "formula": "=$E$26+(($E$14-$E$26)/5)*($L$35-K35)",
+          "semantic": "=[Enter the growth rate in revenues =]+(([Enter the growth rate in revenues for the next 5 years =]-[Enter the growth rate in revenues =])/5)*([L35]-K35)"
+        },
+        {
+          "cell": "L36",
+          "formula": "=$E$26+(($E$14-$E$26)/5)*($L$35-L35)",
+          "semantic": "=[Enter the growth rate in revenues =]+(([Enter the growth rate in revenues for the next 5 years =]-[Enter the growth rate in revenues =])/5)*([L35]-L35)"
+        },
+        {
+          "cell": "C37",
+          "formula": "=$E$18",
+          "semantic": "=[Enter the growth rate in capital expenditures & depreciation]"
+        },
+        {
+          "cell": "D37",
+          "formula": "=$E$18",
+          "semantic": "=[Enter the growth rate in capital expenditures & depreciation]"
+        },
+        {
+          "cell": "E37",
+          "formula": "=$E$18",
+          "semantic": "=[Enter the growth rate in capital expenditures & depreciation]"
+        },
+        {
+          "cell": "F37",
+          "formula": "=$E$18",
+          "semantic": "=[Enter the growth rate in capital expenditures & depreciation]"
+        },
+        {
+          "cell": "G37",
+          "formula": "=$E$18",
+          "semantic": "=[Enter the growth rate in capital expenditures & depreciation]"
+        },
+        {
+          "cell": "H37",
+          "formula": "=$E$26+(($E$18-$E$26)/5)*($L$35-H35)",
+          "semantic": "=[Enter the growth rate in revenues =]+(([Enter the growth rate in capital expenditures & depreciation]-[Enter the growth rate in revenues =])/5)*([L35]-H35)"
+        },
+        {
+          "cell": "I37",
+          "formula": "=$E$26+(($E$18-$E$26)/5)*($L$35-I35)",
+          "semantic": "=[Enter the growth rate in revenues =]+(([Enter the growth rate in capital expenditures & depreciation]-[Enter the growth rate in revenues =])/5)*([L35]-I35)"
+        },
+        {
+          "cell": "J37",
+          "formula": "=$E$26+(($E$18-$E$26)/5)*($L$35-J35)",
+          "semantic": "=[Enter the growth rate in revenues =]+(([Enter the growth rate in capital expenditures & depreciation]-[Enter the growth rate in revenues =])/5)*([L35]-J35)"
+        },
+        {
+          "cell": "K37",
+          "formula": "=$E$26+(($E$18-$E$26)/5)*($L$35-K35)",
+          "semantic": "=[Enter the growth rate in revenues =]+(([Enter the growth rate in capital expenditures & depreciation]-[Enter the growth rate in revenues =])/5)*([L35]-K35)"
+        },
+        {
+          "cell": "L37",
+          "formula": "=$E$26+(($E$18-$E$26)/5)*($L$35-L35)",
+          "semantic": "=[Enter the growth rate in revenues =]+(([Enter the growth rate in capital expenditures & depreciation]-[Enter the growth rate in revenues =])/5)*([L35]-L35)"
+        },
+        {
+          "cell": "B38",
+          "formula": "=D3",
+          "semantic": "=[Enter the current revenues of the firm =]"
+        },
+        {
+          "cell": "C38",
+          "formula": "=B38*(1+$E$14)",
+          "semantic": "=[Revenues]*(1+[Enter the growth rate in revenues for the next 5 years =])"
+        },
+        {
+          "cell": "D38",
+          "formula": "=C38*(1+$E$14)",
+          "semantic": "=[Revenues]*(1+[Enter the growth rate in revenues for the next 5 years =])"
+        },
+        {
+          "cell": "E38",
+          "formula": "=D38*(1+$E$14)",
+          "semantic": "=[Revenues]*(1+[Enter the growth rate in revenues for the next 5 years =])"
+        },
+        {
+          "cell": "F38",
+          "formula": "=E38*(1+$E$14)",
+          "semantic": "=[Revenues]*(1+[Enter the growth rate in revenues for the next 5 years =])"
+        },
+        {
+          "cell": "G38",
+          "formula": "=F38*(1+G36)",
+          "semantic": "=[Revenues]*(1+[Growth in Revenue])"
+        },
+        {
+          "cell": "H38",
+          "formula": "=G38*(1+H36)",
+          "semantic": "=[Revenues]*(1+[Growth in Revenue])"
+        },
+        {
+          "cell": "I38",
+          "formula": "=H38*(1+I36)",
+          "semantic": "=[Revenues]*(1+[Growth in Revenue])"
+        },
+        {
+          "cell": "J38",
+          "formula": "=I38*(1+J36)",
+          "semantic": "=[Revenues]*(1+[Growth in Revenue])"
+        },
+        {
+          "cell": "K38",
+          "formula": "=J38*(1+K36)",
+          "semantic": "=[Revenues]*(1+[Growth in Revenue])"
+        },
+        {
+          "cell": "L38",
+          "formula": "=K38*(1+L36)",
+          "semantic": "=[Revenues]*(1+[Growth in Revenue])"
+        },
+        {
+          "cell": "B40",
+          "formula": "=1-B42/B38",
+          "semantic": "=1-[EBIT]/[Revenues]"
+        },
+        {
+          "cell": "C40",
+          "formula": "=$G$40+(($B$40-$G$40)/5)*($G$35-C35)",
+          "semantic": "=[% of Revenues]+(([% of Revenues]-[% of Revenues])/5)*([G35]-C35)"
+        },
+        {
+          "cell": "D40",
+          "formula": "=$G$40+(($B$40-$G$40)/5)*($G$35-D35)",
+          "semantic": "=[% of Revenues]+(([% of Revenues]-[% of Revenues])/5)*([G35]-D35)"
+        },
+        {
+          "cell": "E40",
+          "formula": "=$G$40+(($B$40-$G$40)/5)*($G$35-E35)",
+          "semantic": "=[% of Revenues]+(([% of Revenues]-[% of Revenues])/5)*([G35]-E35)"
+        },
+        {
+          "cell": "F40",
+          "formula": "=$G$40+(($B$40-$G$40)/5)*($G$35-F35)",
+          "semantic": "=[% of Revenues]+(([% of Revenues]-[% of Revenues])/5)*([G35]-F35)"
+        },
+        {
+          "cell": "G40",
+          "formula": "=1-E16",
+          "semantic": "=1-[Enter the pre-tax operating margin you expect your firm to have in year 5 =]"
+        },
+        {
+          "cell": "H40",
+          "formula": "=$L$40+($G$40-$L$40)/5*($L$35-H35)",
+          "semantic": "=[% of Revenues]+([% of Revenues]-[% of Revenues])/5*([L35]-H35)"
+        },
+        {
+          "cell": "I40",
+          "formula": "=$L$40+($G$40-$L$40)/5*($L$35-I35)",
+          "semantic": "=[% of Revenues]+([% of Revenues]-[% of Revenues])/5*([L35]-I35)"
+        },
+        {
+          "cell": "J40",
+          "formula": "=$L$40+($G$40-$L$40)/5*($L$35-J35)",
+          "semantic": "=[% of Revenues]+([% of Revenues]-[% of Revenues])/5*([L35]-J35)"
+        },
+        {
+          "cell": "K40",
+          "formula": "=$L$40+($G$40-$L$40)/5*($L$35-K35)",
+          "semantic": "=[% of Revenues]+([% of Revenues]-[% of Revenues])/5*([L35]-K35)"
+        },
+        {
+          "cell": "L40",
+          "formula": "=1-E27",
+          "semantic": "=1-[Enter the pre-tax operating margin in perpetuity =]"
+        },
+        {
+          "cell": "B41",
+          "formula": "=B40*B38",
+          "semantic": "=[% of Revenues]*[Revenues]"
+        },
+        {
+          "cell": "C41",
+          "formula": "=C40*C38",
+          "semantic": "=[% of Revenues]*[Revenues]"
+        },
+        {
+          "cell": "D41",
+          "formula": "=D40*D38",
+          "semantic": "=[% of Revenues]*[Revenues]"
+        },
+        {
+          "cell": "E41",
+          "formula": "=E40*E38",
+          "semantic": "=[% of Revenues]*[Revenues]"
+        },
+        {
+          "cell": "F41",
+          "formula": "=F40*F38",
+          "semantic": "=[% of Revenues]*[Revenues]"
+        },
+        {
+          "cell": "G41",
+          "formula": "=G40*G38",
+          "semantic": "=[% of Revenues]*[Revenues]"
+        },
+        {
+          "cell": "H41",
+          "formula": "=H40*H38",
+          "semantic": "=[% of Revenues]*[Revenues]"
+        },
+        {
+          "cell": "I41",
+          "formula": "=I40*I38",
+          "semantic": "=[% of Revenues]*[Revenues]"
+        },
+        {
+          "cell": "J41",
+          "formula": "=J40*J38",
+          "semantic": "=[% of Revenues]*[Revenues]"
+        },
+        {
+          "cell": "K41",
+          "formula": "=K40*K38",
+          "semantic": "=[% of Revenues]*[Revenues]"
+        },
+        {
+          "cell": "L41",
+          "formula": "=L40*L38",
+          "semantic": "=[% of Revenues]*[Revenues]"
+        },
+        {
+          "cell": "B42",
+          "formula": "=D4",
+          "semantic": "=[Enterr the current operating income of the firm =]"
+        },
+        {
+          "cell": "C42",
+          "formula": "=C38-C41",
+          "semantic": "=[Revenues]-[- $ COGS]"
+        },
+        {
+          "cell": "D42",
+          "formula": "=D38-D41",
+          "semantic": "=[Revenues]-[- $ COGS]"
+        },
+        {
+          "cell": "E42",
+          "formula": "=E38-E41",
+          "semantic": "=[Revenues]-[- $ COGS]"
+        },
+        {
+          "cell": "F42",
+          "formula": "=F38-F41",
+          "semantic": "=[Revenues]-[- $ COGS]"
+        },
+        {
+          "cell": "G42",
+          "formula": "=G38-G41",
+          "semantic": "=[Revenues]-[- $ COGS]"
+        },
+        {
+          "cell": "H42",
+          "formula": "=H38-H41",
+          "semantic": "=[Revenues]-[- $ COGS]"
+        },
+        {
+          "cell": "I42",
+          "formula": "=I38-I41",
+          "semantic": "=[Revenues]-[- $ COGS]"
+        },
+        {
+          "cell": "J42",
+          "formula": "=J38-J41",
+          "semantic": "=[Revenues]-[- $ COGS]"
+        },
+        {
+          "cell": "K42",
+          "formula": "=K38-K41",
+          "semantic": "=[Revenues]-[- $ COGS]"
+        },
+        {
+          "cell": "L42",
+          "formula": "=L38-L41",
+          "semantic": "=[Revenues]-[- $ COGS]"
+        },
+        {
+          "cell": "B43",
+          "formula": "=E20",
+          "semantic": "=[Enter the tax rate that you have on corporate income]"
+        },
+        {
+          "cell": "C43",
+          "formula": "=B43",
+          "semantic": "=[Tax Rate]"
+        },
+        {
+          "cell": "D43",
+          "formula": "=C43",
+          "semantic": "=[Tax Rate]"
+        },
+        {
+          "cell": "E43",
+          "formula": "=D43",
+          "semantic": "=[Tax Rate]"
+        },
+        {
+          "cell": "F43",
+          "formula": "=E43",
+          "semantic": "=[Tax Rate]"
+        },
+        {
+          "cell": "G43",
+          "formula": "=F43",
+          "semantic": "=[Tax Rate]"
+        },
+        {
+          "cell": "H43",
+          "formula": "=G43",
+          "semantic": "=[Tax Rate]"
+        },
+        {
+          "cell": "I43",
+          "formula": "=H43",
+          "semantic": "=[Tax Rate]"
+        },
+        {
+          "cell": "J43",
+          "formula": "=I43",
+          "semantic": "=[Tax Rate]"
+        },
+        {
+          "cell": "K43",
+          "formula": "=J43",
+          "semantic": "=[Tax Rate]"
+        },
+        {
+          "cell": "L43",
+          "formula": "=K43",
+          "semantic": "=[Tax Rate]"
+        },
+        {
+          "cell": "B45",
+          "formula": "=B42*(1-B43)",
+          "semantic": "=[EBIT]*(1-[Tax Rate])"
+        },
+        {
+          "cell": "C45",
+          "formula": "=C42*(1-C43)",
+          "semantic": "=[EBIT]*(1-[Tax Rate])"
+        },
+        {
+          "cell": "D45",
+          "formula": "=D42*(1-D43)",
+          "semantic": "=[EBIT]*(1-[Tax Rate])"
+        },
+        {
+          "cell": "E45",
+          "formula": "=E42*(1-E43)",
+          "semantic": "=[EBIT]*(1-[Tax Rate])"
+        },
+        {
+          "cell": "F45",
+          "formula": "=F42*(1-F43)",
+          "semantic": "=[EBIT]*(1-[Tax Rate])"
+        },
+        {
+          "cell": "G45",
+          "formula": "=G42*(1-G43)",
+          "semantic": "=[EBIT]*(1-[Tax Rate])"
+        },
+        {
+          "cell": "H45",
+          "formula": "=H42*(1-H43)",
+          "semantic": "=[EBIT]*(1-[Tax Rate])"
+        },
+        {
+          "cell": "I45",
+          "formula": "=I42*(1-I43)",
+          "semantic": "=[EBIT]*(1-[Tax Rate])"
+        },
+        {
+          "cell": "J45",
+          "formula": "=J42*(1-J43)",
+          "semantic": "=[EBIT]*(1-[Tax Rate])"
+        },
+        {
+          "cell": "K45",
+          "formula": "=K42*(1-K43)",
+          "semantic": "=[EBIT]*(1-[Tax Rate])"
+        },
+        {
+          "cell": "L45",
+          "formula": "=L42*(1-L43)",
+          "semantic": "=[EBIT]*(1-[Tax Rate])"
+        },
+        {
+          "cell": "B46",
+          "formula": "=D6",
+          "semantic": "=[Enter the current dollar depreciation for the firm =]"
+        },
+        {
+          "cell": "C46",
+          "formula": "=B46*(1+C37)",
+          "semantic": "=[+ Depreciation]*(1+[Growth in Deprec'n])"
+        },
+        {
+          "cell": "D46",
+          "formula": "=C46*(1+D37)",
+          "semantic": "=[+ Depreciation]*(1+[Growth in Deprec'n])"
+        },
+        {
+          "cell": "E46",
+          "formula": "=D46*(1+E37)",
+          "semantic": "=[+ Depreciation]*(1+[Growth in Deprec'n])"
+        },
+        {
+          "cell": "F46",
+          "formula": "=E46*(1+F37)",
+          "semantic": "=[+ Depreciation]*(1+[Growth in Deprec'n])"
+        },
+        {
+          "cell": "G46",
+          "formula": "=F46*(1+G37)",
+          "semantic": "=[+ Depreciation]*(1+[Growth in Deprec'n])"
+        },
+        {
+          "cell": "H46",
+          "formula": "=G46*(1+H37)",
+          "semantic": "=[+ Depreciation]*(1+[Growth in Deprec'n])"
+        },
+        {
+          "cell": "I46",
+          "formula": "=H46*(1+I37)",
+          "semantic": "=[+ Depreciation]*(1+[Growth in Deprec'n])"
+        },
+        {
+          "cell": "J46",
+          "formula": "=I46*(1+J37)",
+          "semantic": "=[+ Depreciation]*(1+[Growth in Deprec'n])"
+        },
+        {
+          "cell": "K46",
+          "formula": "=J46*(1+K37)",
+          "semantic": "=[+ Depreciation]*(1+[Growth in Deprec'n])"
+        },
+        {
+          "cell": "L46",
+          "formula": "=K46*(1+L37)",
+          "semantic": "=[+ Depreciation]*(1+[Growth in Deprec'n])"
+        },
+        {
+          "cell": "B47",
+          "formula": "=D5",
+          "semantic": "=[Enter the current capital expenditures =]"
+        },
+        {
+          "cell": "C47",
+          "formula": "=B47*(1+$E$18)",
+          "semantic": "=[- Capital Expenditures]*(1+[Enter the growth rate in capital expenditures & depreciation])"
+        },
+        {
+          "cell": "D47",
+          "formula": "=C47*(1+$E$18)",
+          "semantic": "=[- Capital Expenditures]*(1+[Enter the growth rate in capital expenditures & depreciation])"
+        },
+        {
+          "cell": "E47",
+          "formula": "=D47*(1+$E$18)",
+          "semantic": "=[- Capital Expenditures]*(1+[Enter the growth rate in capital expenditures & depreciation])"
+        },
+        {
+          "cell": "F47",
+          "formula": "=E47*(1+$E$18)",
+          "semantic": "=[- Capital Expenditures]*(1+[Enter the growth rate in capital expenditures & depreciation])"
+        },
+        {
+          "cell": "G47",
+          "formula": "=F47*(1+$E$18)",
+          "semantic": "=[- Capital Expenditures]*(1+[Enter the growth rate in capital expenditures & depreciation])"
+        },
+        {
+          "cell": "H47",
+          "formula": "=$L$47+(($G$47-$L$47)/5)*($L$35-H35)",
+          "semantic": "=[- Capital Expenditures]+(([- Capital Expenditures]-[- Capital Expenditures])/5)*([L35]-H35)"
+        },
+        {
+          "cell": "I47",
+          "formula": "=$L$47+(($G$47-$L$47)/5)*($L$35-I35)",
+          "semantic": "=[- Capital Expenditures]+(([- Capital Expenditures]-[- Capital Expenditures])/5)*([L35]-I35)"
+        },
+        {
+          "cell": "J47",
+          "formula": "=$L$47+(($G$47-$L$47)/5)*($L$35-J35)",
+          "semantic": "=[- Capital Expenditures]+(([- Capital Expenditures]-[- Capital Expenditures])/5)*([L35]-J35)"
+        },
+        {
+          "cell": "K47",
+          "formula": "=$L$47+(($G$47-$L$47)/5)*($L$35-K35)",
+          "semantic": "=[- Capital Expenditures]+(([- Capital Expenditures]-[- Capital Expenditures])/5)*([L35]-K35)"
+        },
+        {
+          "cell": "L47",
+          "formula": "=IF(E28=\"Yes\",(E26/E29)*L45-L48+L46,L46*E30)",
+          "semantic": "=IF([Do you want to compute reinvestment from fundamentals?]=\"Yes\",([Enter the growth rate in revenues =]/[Return on capital in perpetuity for the firm =])*[EBIT (1-t)]-[- Change in  WC]+[+ Depreciation],[+ Depreciation]*[Enter capital expenditures as a percent of depreciation in this period])"
+        },
+        {
+          "cell": "B48",
+          "formula": "=D7",
+          "semantic": "=[Enter the change in Working Capital in last year =]"
+        },
+        {
+          "cell": "C48",
+          "formula": "=$E$19*(C38-B38)",
+          "semantic": "=[Enter working capital as a percent of revenues]*([Revenues]-[Revenues])"
+        },
+        {
+          "cell": "D48",
+          "formula": "=$E$19*(D38-C38)",
+          "semantic": "=[Enter working capital as a percent of revenues]*([Revenues]-[Revenues])"
+        },
+        {
+          "cell": "E48",
+          "formula": "=$E$19*(E38-D38)",
+          "semantic": "=[Enter working capital as a percent of revenues]*([Revenues]-[Revenues])"
+        },
+        {
+          "cell": "F48",
+          "formula": "=$E$19*(F38-E38)",
+          "semantic": "=[Enter working capital as a percent of revenues]*([Revenues]-[Revenues])"
+        },
+        {
+          "cell": "G48",
+          "formula": "=$E$19*(G38-F38)",
+          "semantic": "=[Enter working capital as a percent of revenues]*([Revenues]-[Revenues])"
+        },
+        {
+          "cell": "H48",
+          "formula": "=$E$19*(H38-G38)",
+          "semantic": "=[Enter working capital as a percent of revenues]*([Revenues]-[Revenues])"
+        },
+        {
+          "cell": "I48",
+          "formula": "=$E$19*(I38-H38)",
+          "semantic": "=[Enter working capital as a percent of revenues]*([Revenues]-[Revenues])"
+        },
+        {
+          "cell": "J48",
+          "formula": "=$E$19*(J38-I38)",
+          "semantic": "=[Enter working capital as a percent of revenues]*([Revenues]-[Revenues])"
+        },
+        {
+          "cell": "K48",
+          "formula": "=$E$19*(K38-J38)",
+          "semantic": "=[Enter working capital as a percent of revenues]*([Revenues]-[Revenues])"
+        },
+        {
+          "cell": "L48",
+          "formula": "=$E$19*(L38-K38)",
+          "semantic": "=[Enter working capital as a percent of revenues]*([Revenues]-[Revenues])"
+        },
+        {
+          "cell": "B49",
+          "formula": "=B45+B46-B47-B48",
+          "semantic": "=[EBIT (1-t)]+[+ Depreciation]-[- Capital Expenditures]-[- Change in  WC]"
+        },
+        {
+          "cell": "C49",
+          "formula": "=C45+C46-C47-C48",
+          "semantic": "=[EBIT (1-t)]+[+ Depreciation]-[- Capital Expenditures]-[- Change in  WC]"
+        },
+        {
+          "cell": "D49",
+          "formula": "=D45+D46-D47-D48",
+          "semantic": "=[EBIT (1-t)]+[+ Depreciation]-[- Capital Expenditures]-[- Change in  WC]"
+        },
+        {
+          "cell": "E49",
+          "formula": "=E45+E46-E47-E48",
+          "semantic": "=[EBIT (1-t)]+[+ Depreciation]-[- Capital Expenditures]-[- Change in  WC]"
+        },
+        {
+          "cell": "F49",
+          "formula": "=F45+F46-F47-F48",
+          "semantic": "=[EBIT (1-t)]+[+ Depreciation]-[- Capital Expenditures]-[- Change in  WC]"
+        },
+        {
+          "cell": "G49",
+          "formula": "=G45+G46-G47-G48",
+          "semantic": "=[EBIT (1-t)]+[+ Depreciation]-[- Capital Expenditures]-[- Change in  WC]"
+        },
+        {
+          "cell": "H49",
+          "formula": "=H45+H46-H47-H48",
+          "semantic": "=[EBIT (1-t)]+[+ Depreciation]-[- Capital Expenditures]-[- Change in  WC]"
+        },
+        {
+          "cell": "I49",
+          "formula": "=I45+I46-I47-I48",
+          "semantic": "=[EBIT (1-t)]+[+ Depreciation]-[- Capital Expenditures]-[- Change in  WC]"
+        },
+        {
+          "cell": "J49",
+          "formula": "=J45+J46-J47-J48",
+          "semantic": "=[EBIT (1-t)]+[+ Depreciation]-[- Capital Expenditures]-[- Change in  WC]"
+        },
+        {
+          "cell": "K49",
+          "formula": "=K45+K46-K47-K48",
+          "semantic": "=[EBIT (1-t)]+[+ Depreciation]-[- Capital Expenditures]-[- Change in  WC]"
+        },
+        {
+          "cell": "L49",
+          "formula": "=L45+L46-L47-L48",
+          "semantic": "=[EBIT (1-t)]+[+ Depreciation]-[- Capital Expenditures]-[- Change in  WC]"
+        },
+        {
+          "cell": "L50",
+          "formula": "=L49*(1+E26)/(L57-E26)",
+          "semantic": "=[= FCFF]*(1+[Enter the growth rate in revenues =])/([Cost of Capital]-[Enter the growth rate in revenues =])"
+        },
+        {
+          "cell": "C52",
+          "formula": "=C35",
+          "semantic": "=C35"
+        },
+        {
+          "cell": "D52",
+          "formula": "=D35",
+          "semantic": "=D35"
+        },
+        {
+          "cell": "E52",
+          "formula": "=E35",
+          "semantic": "=E35"
+        },
+        {
+          "cell": "F52",
+          "formula": "=F35",
+          "semantic": "=F35"
+        },
+        {
+          "cell": "G52",
+          "formula": "=G35",
+          "semantic": "=G35"
+        },
+        {
+          "cell": "H52",
+          "formula": "=H35",
+          "semantic": "=H35"
+        },
+        {
+          "cell": "I52",
+          "formula": "=I35",
+          "semantic": "=I35"
+        },
+        {
+          "cell": "J52",
+          "formula": "=J35",
+          "semantic": "=J35"
+        },
+        {
+          "cell": "K52",
+          "formula": "=K35",
+          "semantic": "=K35"
+        },
+        {
+          "cell": "L52",
+          "formula": "=L35",
+          "semantic": "=L35"
+        },
+        {
+          "cell": "C53",
+          "formula": "=$E$21*$E$23+$E$22",
+          "semantic": "=[What beta do you want to use to calculate cost of equity =]*[Enter the market risk premium you want to use =]+[Enter the current long term bond rate =]"
+        },
+        {
+          "cell": "D53",
+          "formula": "=$E$21*$E$23+$E$22",
+          "semantic": "=[What beta do you want to use to calculate cost of equity =]*[Enter the market risk premium you want to use =]+[Enter the current long term bond rate =]"
+        },
+        {
+          "cell": "E53",
+          "formula": "=$E$21*$E$23+$E$22",
+          "semantic": "=[What beta do you want to use to calculate cost of equity =]*[Enter the market risk premium you want to use =]+[Enter the current long term bond rate =]"
+        },
+        {
+          "cell": "F53",
+          "formula": "=$E$21*$E$23+$E$22",
+          "semantic": "=[What beta do you want to use to calculate cost of equity =]*[Enter the market risk premium you want to use =]+[Enter the current long term bond rate =]"
+        },
+        {
+          "cell": "G53",
+          "formula": "=$E$21*$E$23+$E$22",
+          "semantic": "=[What beta do you want to use to calculate cost of equity =]*[Enter the market risk premium you want to use =]+[Enter the current long term bond rate =]"
+        },
+        {
+          "cell": "H53",
+          "formula": "=$L$53+($G$53-$L$53)/5*($L$35-H35)",
+          "semantic": "=[Cost of Equity]+([Cost of Equity]-[Cost of Equity])/5*([L35]-H35)"
+        },
+        {
+          "cell": "I53",
+          "formula": "=$L$53+($G$53-$L$53)/5*($L$35-I35)",
+          "semantic": "=[Cost of Equity]+([Cost of Equity]-[Cost of Equity])/5*([L35]-I35)"
+        },
+        {
+          "cell": "J53",
+          "formula": "=$L$53+($G$53-$L$53)/5*($L$35-J35)",
+          "semantic": "=[Cost of Equity]+([Cost of Equity]-[Cost of Equity])/5*([L35]-J35)"
+        },
+        {
+          "cell": "K53",
+          "formula": "=$L$53+($G$53-$L$53)/5*($L$35-K35)",
+          "semantic": "=[Cost of Equity]+([Cost of Equity]-[Cost of Equity])/5*([L35]-K35)"
+        },
+        {
+          "cell": "L53",
+          "formula": "=$E$33*$E$23+$E$22",
+          "semantic": "=[What beta do you want to use in the stable period =]*[Enter the market risk premium you want to use =]+[Enter the current long term bond rate =]"
+        },
+        {
+          "cell": "C54",
+          "formula": "=1-$E$17",
+          "semantic": "=1-[How much debt do you plan to use in financing investments?]"
+        },
+        {
+          "cell": "D54",
+          "formula": "=1-$E$17",
+          "semantic": "=1-[How much debt do you plan to use in financing investments?]"
+        },
+        {
+          "cell": "E54",
+          "formula": "=1-$E$17",
+          "semantic": "=1-[How much debt do you plan to use in financing investments?]"
+        },
+        {
+          "cell": "F54",
+          "formula": "=1-$E$17",
+          "semantic": "=1-[How much debt do you plan to use in financing investments?]"
+        },
+        {
+          "cell": "G54",
+          "formula": "=1-$E$17",
+          "semantic": "=1-[How much debt do you plan to use in financing investments?]"
+        },
+        {
+          "cell": "H54",
+          "formula": "=$L$54+($G$54-$L$54)/5*($L$35-H35)",
+          "semantic": "=[Proportion of Equity]+([Proportion of Equity]-[Proportion of Equity])/5*([L35]-H35)"
+        },
+        {
+          "cell": "I54",
+          "formula": "=$L$54+($G$54-$L$54)/5*($L$35-I35)",
+          "semantic": "=[Proportion of Equity]+([Proportion of Equity]-[Proportion of Equity])/5*([L35]-I35)"
+        },
+        {
+          "cell": "J54",
+          "formula": "=$L$54+($G$54-$L$54)/5*($L$35-J35)",
+          "semantic": "=[Proportion of Equity]+([Proportion of Equity]-[Proportion of Equity])/5*([L35]-J35)"
+        },
+        {
+          "cell": "K54",
+          "formula": "=$L$54+($G$54-$L$54)/5*($L$35-K35)",
+          "semantic": "=[Proportion of Equity]+([Proportion of Equity]-[Proportion of Equity])/5*([L35]-K35)"
+        },
+        {
+          "cell": "L54",
+          "formula": "=1-E31",
+          "semantic": "=1-[How much debt do you plan to use in financing investments?]"
+        },
+        {
+          "cell": "C55",
+          "formula": "=$E$24*(1-$B$43)",
+          "semantic": "=[Enter your cost of borrowing money =]*(1-[Tax Rate])"
+        },
+        {
+          "cell": "D55",
+          "formula": "=$E$24*(1-$B$43)",
+          "semantic": "=[Enter your cost of borrowing money =]*(1-[Tax Rate])"
+        },
+        {
+          "cell": "E55",
+          "formula": "=$E$24*(1-$B$43)",
+          "semantic": "=[Enter your cost of borrowing money =]*(1-[Tax Rate])"
+        },
+        {
+          "cell": "F55",
+          "formula": "=$E$24*(1-$B$43)",
+          "semantic": "=[Enter your cost of borrowing money =]*(1-[Tax Rate])"
+        },
+        {
+          "cell": "G55",
+          "formula": "=$E$24*(1-$B$43)",
+          "semantic": "=[Enter your cost of borrowing money =]*(1-[Tax Rate])"
+        },
+        {
+          "cell": "H55",
+          "formula": "=($E$32+(($E$24-$E$32)/5)*($L$52-H52))*(1-$B$43)",
+          "semantic": "=([Enter interest rate of debt in stable period =]+(([Enter your cost of borrowing money =]-[Enter interest rate of debt in stable period =])/5)*([L52]-H52))*(1-[Tax Rate])"
+        },
+        {
+          "cell": "I55",
+          "formula": "=($E$32+(($E$24-$E$32)/5)*($L$52-I52))*(1-$B$43)",
+          "semantic": "=([Enter interest rate of debt in stable period =]+(([Enter your cost of borrowing money =]-[Enter interest rate of debt in stable period =])/5)*([L52]-I52))*(1-[Tax Rate])"
+        },
+        {
+          "cell": "J55",
+          "formula": "=($E$32+(($E$24-$E$32)/5)*($L$52-J52))*(1-$B$43)",
+          "semantic": "=([Enter interest rate of debt in stable period =]+(([Enter your cost of borrowing money =]-[Enter interest rate of debt in stable period =])/5)*([L52]-J52))*(1-[Tax Rate])"
+        },
+        {
+          "cell": "K55",
+          "formula": "=($E$32+(($E$24-$E$32)/5)*($L$52-K52))*(1-$B$43)",
+          "semantic": "=([Enter interest rate of debt in stable period =]+(([Enter your cost of borrowing money =]-[Enter interest rate of debt in stable period =])/5)*([L52]-K52))*(1-[Tax Rate])"
+        },
+        {
+          "cell": "L55",
+          "formula": "=($E$32+(($E$24-$E$32)/5)*($L$52-L52))*(1-$B$43)",
+          "semantic": "=([Enter interest rate of debt in stable period =]+(([Enter your cost of borrowing money =]-[Enter interest rate of debt in stable period =])/5)*([L52]-L52))*(1-[Tax Rate])"
+        },
+        {
+          "cell": "C56",
+          "formula": "=1-C54",
+          "semantic": "=1-[Proportion of Equity]"
+        },
+        {
+          "cell": "D56",
+          "formula": "=1-D54",
+          "semantic": "=1-[Proportion of Equity]"
+        },
+        {
+          "cell": "E56",
+          "formula": "=1-E54",
+          "semantic": "=1-[Proportion of Equity]"
+        },
+        {
+          "cell": "F56",
+          "formula": "=1-F54",
+          "semantic": "=1-[Proportion of Equity]"
+        },
+        {
+          "cell": "G56",
+          "formula": "=1-G54",
+          "semantic": "=1-[Proportion of Equity]"
+        },
+        {
+          "cell": "H56",
+          "formula": "=1-H54",
+          "semantic": "=1-[Proportion of Equity]"
+        },
+        {
+          "cell": "I56",
+          "formula": "=1-I54",
+          "semantic": "=1-[Proportion of Equity]"
+        },
+        {
+          "cell": "J56",
+          "formula": "=1-J54",
+          "semantic": "=1-[Proportion of Equity]"
+        },
+        {
+          "cell": "K56",
+          "formula": "=1-K54",
+          "semantic": "=1-[Proportion of Equity]"
+        },
+        {
+          "cell": "L56",
+          "formula": "=1-L54",
+          "semantic": "=1-[Proportion of Equity]"
+        },
+        {
+          "cell": "C57",
+          "formula": "=C53*C54+C55*C56",
+          "semantic": "=[Cost of Equity]*[Proportion of Equity]+[After-tax Cost of Debt]*[Proportion of Debt]"
+        },
+        {
+          "cell": "D57",
+          "formula": "=D53*D54+D55*D56",
+          "semantic": "=[Cost of Equity]*[Proportion of Equity]+[After-tax Cost of Debt]*[Proportion of Debt]"
+        },
+        {
+          "cell": "E57",
+          "formula": "=E53*E54+E55*E56",
+          "semantic": "=[Cost of Equity]*[Proportion of Equity]+[After-tax Cost of Debt]*[Proportion of Debt]"
+        },
+        {
+          "cell": "F57",
+          "formula": "=F53*F54+F55*F56",
+          "semantic": "=[Cost of Equity]*[Proportion of Equity]+[After-tax Cost of Debt]*[Proportion of Debt]"
+        },
+        {
+          "cell": "G57",
+          "formula": "=G53*G54+G55*G56",
+          "semantic": "=[Cost of Equity]*[Proportion of Equity]+[After-tax Cost of Debt]*[Proportion of Debt]"
+        },
+        {
+          "cell": "H57",
+          "formula": "=H53*H54+H55*H56",
+          "semantic": "=[Cost of Equity]*[Proportion of Equity]+[After-tax Cost of Debt]*[Proportion of Debt]"
+        },
+        {
+          "cell": "I57",
+          "formula": "=I53*I54+I55*I56",
+          "semantic": "=[Cost of Equity]*[Proportion of Equity]+[After-tax Cost of Debt]*[Proportion of Debt]"
+        },
+        {
+          "cell": "J57",
+          "formula": "=J53*J54+J55*J56",
+          "semantic": "=[Cost of Equity]*[Proportion of Equity]+[After-tax Cost of Debt]*[Proportion of Debt]"
+        },
+        {
+          "cell": "K57",
+          "formula": "=K53*K54+K55*K56",
+          "semantic": "=[Cost of Equity]*[Proportion of Equity]+[After-tax Cost of Debt]*[Proportion of Debt]"
+        },
+        {
+          "cell": "L57",
+          "formula": "=L53*L54+L55*L56",
+          "semantic": "=[Cost of Equity]*[Proportion of Equity]+[After-tax Cost of Debt]*[Proportion of Debt]"
+        },
+        {
+          "cell": "C58",
+          "formula": "=1+C57",
+          "semantic": "=1+[Cost of Capital]"
+        },
+        {
+          "cell": "D58",
+          "formula": "=C58*(1+D57)",
+          "semantic": "=[Cumulative WACC]*(1+[Cost of Capital])"
+        },
+        {
+          "cell": "E58",
+          "formula": "=D58*(1+E57)",
+          "semantic": "=[Cumulative WACC]*(1+[Cost of Capital])"
+        },
+        {
+          "cell": "F58",
+          "formula": "=E58*(1+F57)",
+          "semantic": "=[Cumulative WACC]*(1+[Cost of Capital])"
+        },
+        {
+          "cell": "G58",
+          "formula": "=F58*(1+G57)",
+          "semantic": "=[Cumulative WACC]*(1+[Cost of Capital])"
+        },
+        {
+          "cell": "H58",
+          "formula": "=G58*(1+H57)",
+          "semantic": "=[Cumulative WACC]*(1+[Cost of Capital])"
+        },
+        {
+          "cell": "I58",
+          "formula": "=H58*(1+I57)",
+          "semantic": "=[Cumulative WACC]*(1+[Cost of Capital])"
+        },
+        {
+          "cell": "J58",
+          "formula": "=I58*(1+J57)",
+          "semantic": "=[Cumulative WACC]*(1+[Cost of Capital])"
+        },
+        {
+          "cell": "K58",
+          "formula": "=J58*(1+K57)",
+          "semantic": "=[Cumulative WACC]*(1+[Cost of Capital])"
+        },
+        {
+          "cell": "L58",
+          "formula": "=K58*(1+L57)",
+          "semantic": "=[Cumulative WACC]*(1+[Cost of Capital])"
+        },
+        {
+          "cell": "C60",
+          "formula": "=C49/C58",
+          "semantic": "=[= FCFF]/[Cumulative WACC]"
+        },
+        {
+          "cell": "D60",
+          "formula": "=D49/D58",
+          "semantic": "=[= FCFF]/[Cumulative WACC]"
+        },
+        {
+          "cell": "E60",
+          "formula": "=E49/E58",
+          "semantic": "=[= FCFF]/[Cumulative WACC]"
+        },
+        {
+          "cell": "F60",
+          "formula": "=F49/F58",
+          "semantic": "=[= FCFF]/[Cumulative WACC]"
+        },
+        {
+          "cell": "G60",
+          "formula": "=G49/G58",
+          "semantic": "=[= FCFF]/[Cumulative WACC]"
+        },
+        {
+          "cell": "H60",
+          "formula": "=H49/H58",
+          "semantic": "=[= FCFF]/[Cumulative WACC]"
+        },
+        {
+          "cell": "I60",
+          "formula": "=I49/I58",
+          "semantic": "=[= FCFF]/[Cumulative WACC]"
+        },
+        {
+          "cell": "J60",
+          "formula": "=J49/J58",
+          "semantic": "=[= FCFF]/[Cumulative WACC]"
+        },
+        {
+          "cell": "K60",
+          "formula": "=K49/K58",
+          "semantic": "=[= FCFF]/[Cumulative WACC]"
+        },
+        {
+          "cell": "L60",
+          "formula": "=(L49+L50)/L58",
+          "semantic": "=([= FCFF]+[Terminal Value (in '05)])/[Cumulative WACC]"
+        },
+        {
+          "cell": "C63",
+          "formula": "=SUM(C60:L60)",
+          "semantic": "=SUM([Present Value]:[Present Value])"
+        },
+        {
+          "cell": "C64",
+          "formula": "=D9",
+          "semantic": "=[Cash and Marketable Securities at the firm =]"
+        },
+        {
+          "cell": "C65",
+          "formula": "=D8",
+          "semantic": "=[Enter the value of current debt outstanding =]"
+        },
+        {
+          "cell": "C66",
+          "formula": "=C63+C64-C65",
+          "semantic": "=[Value of Firm]+[+ Cash and marketable securities =]-[- Value of Debt]"
+        },
+        {
+          "cell": "C67",
+          "formula": "=D10",
+          "semantic": "=[Value of equity options issued by the firm =]"
+        },
+        {
+          "cell": "C68",
+          "formula": "=(C66-C67)/D11",
+          "semantic": "=([Value of Equity]-[- Value of Equity options issued by firm])/[Enter the number of shares outstanding =]"
+        },
+        {
+          "cell": "C72",
+          "formula": "=C63",
+          "semantic": "=[Value of Firm]"
+        },
+        {
+          "cell": "D72",
+          "formula": "=SUM(D60:L60)*C58",
+          "semantic": "=SUM([Present Value]:[Present Value])*[Cumulative WACC]"
+        },
+        {
+          "cell": "E72",
+          "formula": "=SUM(E60:L60)*D58",
+          "semantic": "=SUM([Present Value]:[Present Value])*[Cumulative WACC]"
+        },
+        {
+          "cell": "F72",
+          "formula": "=SUM(F60:L60)*E58",
+          "semantic": "=SUM([Present Value]:[Present Value])*[Cumulative WACC]"
+        },
+        {
+          "cell": "G72",
+          "formula": "=SUM(G60:$L$60)*F58",
+          "semantic": "=SUM([Present Value]:[Present Value])*[Cumulative WACC]"
+        },
+        {
+          "cell": "H72",
+          "formula": "=SUM(H60:$L$60)*G58",
+          "semantic": "=SUM([Present Value]:[Present Value])*[Cumulative WACC]"
+        },
+        {
+          "cell": "I72",
+          "formula": "=SUM(I60:$L$60)*H58",
+          "semantic": "=SUM([Present Value]:[Present Value])*[Cumulative WACC]"
+        },
+        {
+          "cell": "J72",
+          "formula": "=SUM(J60:$L$60)*I58",
+          "semantic": "=SUM([Present Value]:[Present Value])*[Cumulative WACC]"
+        },
+        {
+          "cell": "K72",
+          "formula": "=SUM(K60:$L$60)*J58",
+          "semantic": "=SUM([Present Value]:[Present Value])*[Cumulative WACC]"
+        },
+        {
+          "cell": "L72",
+          "formula": "=SUM(L60:$L$60)*K58",
+          "semantic": "=SUM([Present Value]:[Present Value])*[Cumulative WACC]"
+        },
+        {
+          "cell": "C73",
+          "formula": "=C56*C72",
+          "semantic": "=[Proportion of Debt]*[Value of firm by year]"
+        },
+        {
+          "cell": "D73",
+          "formula": "=D56*D72",
+          "semantic": "=[Proportion of Debt]*[Value of firm by year]"
+        },
+        {
+          "cell": "E73",
+          "formula": "=E56*E72",
+          "semantic": "=[Proportion of Debt]*[Value of firm by year]"
+        },
+        {
+          "cell": "F73",
+          "formula": "=F56*F72",
+          "semantic": "=[Proportion of Debt]*[Value of firm by year]"
+        },
+        {
+          "cell": "G73",
+          "formula": "=G56*G72",
+          "semantic": "=[Proportion of Debt]*[Value of firm by year]"
+        },
+        {
+          "cell": "H73",
+          "formula": "=H56*H72",
+          "semantic": "=[Proportion of Debt]*[Value of firm by year]"
+        },
+        {
+          "cell": "I73",
+          "formula": "=I56*I72",
+          "semantic": "=[Proportion of Debt]*[Value of firm by year]"
+        },
+        {
+          "cell": "J73",
+          "formula": "=J56*J72",
+          "semantic": "=[Proportion of Debt]*[Value of firm by year]"
+        },
+        {
+          "cell": "K73",
+          "formula": "=K56*K72",
+          "semantic": "=[Proportion of Debt]*[Value of firm by year]"
+        },
+        {
+          "cell": "L73",
+          "formula": "=L56*L72",
+          "semantic": "=[Proportion of Debt]*[Value of firm by year]"
+        }
+      ],
+      "semantic_formulas": [
+        {
+          "cell": "E15",
+          "semantic": "=[Enterr the current operating income of the firm =]/[Enter the current revenues of the firm =]"
+        },
+        {
+          "cell": "E18",
+          "semantic": "=[Enter the growth rate in revenues for the next 5 years =]"
+        },
+        {
+          "cell": "F26",
+          "semantic": "=IF([Enter the growth rate in revenues =]>7%,\"This is high for a long term growth rate.\",\" \")"
+        },
+        {
+          "cell": "C36",
+          "semantic": "=[Enter the growth rate in revenues for the next 5 years =]"
+        },
+        {
+          "cell": "D36",
+          "semantic": "=[Enter the growth rate in revenues for the next 5 years =]"
+        },
+        {
+          "cell": "E36",
+          "semantic": "=[Enter the growth rate in revenues for the next 5 years =]"
+        },
+        {
+          "cell": "F36",
+          "semantic": "=[Enter the growth rate in revenues for the next 5 years =]"
+        },
+        {
+          "cell": "G36",
+          "semantic": "=[Enter the growth rate in revenues for the next 5 years =]"
+        },
+        {
+          "cell": "H36",
+          "semantic": "=[Enter the growth rate in revenues =]+(([Enter the growth rate in revenues for the next 5 years =]-[Enter the growth rate in revenues =])/5)*([L35]-H35)"
+        },
+        {
+          "cell": "I36",
+          "semantic": "=[Enter the growth rate in revenues =]+(([Enter the growth rate in revenues for the next 5 years =]-[Enter the growth rate in revenues =])/5)*([L35]-I35)"
+        },
+        {
+          "cell": "J36",
+          "semantic": "=[Enter the growth rate in revenues =]+(([Enter the growth rate in revenues for the next 5 years =]-[Enter the growth rate in revenues =])/5)*([L35]-J35)"
+        },
+        {
+          "cell": "K36",
+          "semantic": "=[Enter the growth rate in revenues =]+(([Enter the growth rate in revenues for the next 5 years =]-[Enter the growth rate in revenues =])/5)*([L35]-K35)"
+        },
+        {
+          "cell": "L36",
+          "semantic": "=[Enter the growth rate in revenues =]+(([Enter the growth rate in revenues for the next 5 years =]-[Enter the growth rate in revenues =])/5)*([L35]-L35)"
+        },
+        {
+          "cell": "C37",
+          "semantic": "=[Enter the growth rate in capital expenditures & depreciation]"
+        },
+        {
+          "cell": "D37",
+          "semantic": "=[Enter the growth rate in capital expenditures & depreciation]"
+        },
+        {
+          "cell": "E37",
+          "semantic": "=[Enter the growth rate in capital expenditures & depreciation]"
+        },
+        {
+          "cell": "F37",
+          "semantic": "=[Enter the growth rate in capital expenditures & depreciation]"
+        },
+        {
+          "cell": "G37",
+          "semantic": "=[Enter the growth rate in capital expenditures & depreciation]"
+        },
+        {
+          "cell": "H37",
+          "semantic": "=[Enter the growth rate in revenues =]+(([Enter the growth rate in capital expenditures & depreciation]-[Enter the growth rate in revenues =])/5)*([L35]-H35)"
+        },
+        {
+          "cell": "I37",
+          "semantic": "=[Enter the growth rate in revenues =]+(([Enter the growth rate in capital expenditures & depreciation]-[Enter the growth rate in revenues =])/5)*([L35]-I35)"
+        },
+        {
+          "cell": "J37",
+          "semantic": "=[Enter the growth rate in revenues =]+(([Enter the growth rate in capital expenditures & depreciation]-[Enter the growth rate in revenues =])/5)*([L35]-J35)"
+        },
+        {
+          "cell": "K37",
+          "semantic": "=[Enter the growth rate in revenues =]+(([Enter the growth rate in capital expenditures & depreciation]-[Enter the growth rate in revenues =])/5)*([L35]-K35)"
+        },
+        {
+          "cell": "L37",
+          "semantic": "=[Enter the growth rate in revenues =]+(([Enter the growth rate in capital expenditures & depreciation]-[Enter the growth rate in revenues =])/5)*([L35]-L35)"
+        },
+        {
+          "cell": "B38",
+          "semantic": "=[Enter the current revenues of the firm =]"
+        },
+        {
+          "cell": "C38",
+          "semantic": "=[Revenues]*(1+[Enter the growth rate in revenues for the next 5 years =])"
+        },
+        {
+          "cell": "D38",
+          "semantic": "=[Revenues]*(1+[Enter the growth rate in revenues for the next 5 years =])"
+        },
+        {
+          "cell": "E38",
+          "semantic": "=[Revenues]*(1+[Enter the growth rate in revenues for the next 5 years =])"
+        },
+        {
+          "cell": "F38",
+          "semantic": "=[Revenues]*(1+[Enter the growth rate in revenues for the next 5 years =])"
+        },
+        {
+          "cell": "G38",
+          "semantic": "=[Revenues]*(1+[Growth in Revenue])"
+        },
+        {
+          "cell": "H38",
+          "semantic": "=[Revenues]*(1+[Growth in Revenue])"
+        },
+        {
+          "cell": "I38",
+          "semantic": "=[Revenues]*(1+[Growth in Revenue])"
+        },
+        {
+          "cell": "J38",
+          "semantic": "=[Revenues]*(1+[Growth in Revenue])"
+        },
+        {
+          "cell": "K38",
+          "semantic": "=[Revenues]*(1+[Growth in Revenue])"
+        },
+        {
+          "cell": "L38",
+          "semantic": "=[Revenues]*(1+[Growth in Revenue])"
+        },
+        {
+          "cell": "B40",
+          "semantic": "=1-[EBIT]/[Revenues]"
+        },
+        {
+          "cell": "C40",
+          "semantic": "=[% of Revenues]+(([% of Revenues]-[% of Revenues])/5)*([G35]-C35)"
+        },
+        {
+          "cell": "D40",
+          "semantic": "=[% of Revenues]+(([% of Revenues]-[% of Revenues])/5)*([G35]-D35)"
+        },
+        {
+          "cell": "E40",
+          "semantic": "=[% of Revenues]+(([% of Revenues]-[% of Revenues])/5)*([G35]-E35)"
+        },
+        {
+          "cell": "F40",
+          "semantic": "=[% of Revenues]+(([% of Revenues]-[% of Revenues])/5)*([G35]-F35)"
+        },
+        {
+          "cell": "G40",
+          "semantic": "=1-[Enter the pre-tax operating margin you expect your firm to have in year 5 =]"
+        },
+        {
+          "cell": "H40",
+          "semantic": "=[% of Revenues]+([% of Revenues]-[% of Revenues])/5*([L35]-H35)"
+        },
+        {
+          "cell": "I40",
+          "semantic": "=[% of Revenues]+([% of Revenues]-[% of Revenues])/5*([L35]-I35)"
+        },
+        {
+          "cell": "J40",
+          "semantic": "=[% of Revenues]+([% of Revenues]-[% of Revenues])/5*([L35]-J35)"
+        },
+        {
+          "cell": "K40",
+          "semantic": "=[% of Revenues]+([% of Revenues]-[% of Revenues])/5*([L35]-K35)"
+        },
+        {
+          "cell": "L40",
+          "semantic": "=1-[Enter the pre-tax operating margin in perpetuity =]"
+        },
+        {
+          "cell": "B41",
+          "semantic": "=[% of Revenues]*[Revenues]"
+        },
+        {
+          "cell": "C41",
+          "semantic": "=[% of Revenues]*[Revenues]"
+        },
+        {
+          "cell": "D41",
+          "semantic": "=[% of Revenues]*[Revenues]"
+        },
+        {
+          "cell": "E41",
+          "semantic": "=[% of Revenues]*[Revenues]"
+        },
+        {
+          "cell": "F41",
+          "semantic": "=[% of Revenues]*[Revenues]"
+        },
+        {
+          "cell": "G41",
+          "semantic": "=[% of Revenues]*[Revenues]"
+        },
+        {
+          "cell": "H41",
+          "semantic": "=[% of Revenues]*[Revenues]"
+        },
+        {
+          "cell": "I41",
+          "semantic": "=[% of Revenues]*[Revenues]"
+        },
+        {
+          "cell": "J41",
+          "semantic": "=[% of Revenues]*[Revenues]"
+        },
+        {
+          "cell": "K41",
+          "semantic": "=[% of Revenues]*[Revenues]"
+        },
+        {
+          "cell": "L41",
+          "semantic": "=[% of Revenues]*[Revenues]"
+        },
+        {
+          "cell": "B42",
+          "semantic": "=[Enterr the current operating income of the firm =]"
+        },
+        {
+          "cell": "C42",
+          "semantic": "=[Revenues]-[- $ COGS]"
+        },
+        {
+          "cell": "D42",
+          "semantic": "=[Revenues]-[- $ COGS]"
+        },
+        {
+          "cell": "E42",
+          "semantic": "=[Revenues]-[- $ COGS]"
+        },
+        {
+          "cell": "F42",
+          "semantic": "=[Revenues]-[- $ COGS]"
+        },
+        {
+          "cell": "G42",
+          "semantic": "=[Revenues]-[- $ COGS]"
+        },
+        {
+          "cell": "H42",
+          "semantic": "=[Revenues]-[- $ COGS]"
+        },
+        {
+          "cell": "I42",
+          "semantic": "=[Revenues]-[- $ COGS]"
+        },
+        {
+          "cell": "J42",
+          "semantic": "=[Revenues]-[- $ COGS]"
+        },
+        {
+          "cell": "K42",
+          "semantic": "=[Revenues]-[- $ COGS]"
+        },
+        {
+          "cell": "L42",
+          "semantic": "=[Revenues]-[- $ COGS]"
+        },
+        {
+          "cell": "B43",
+          "semantic": "=[Enter the tax rate that you have on corporate income]"
+        },
+        {
+          "cell": "C43",
+          "semantic": "=[Tax Rate]"
+        },
+        {
+          "cell": "D43",
+          "semantic": "=[Tax Rate]"
+        },
+        {
+          "cell": "E43",
+          "semantic": "=[Tax Rate]"
+        },
+        {
+          "cell": "F43",
+          "semantic": "=[Tax Rate]"
+        },
+        {
+          "cell": "G43",
+          "semantic": "=[Tax Rate]"
+        },
+        {
+          "cell": "H43",
+          "semantic": "=[Tax Rate]"
+        },
+        {
+          "cell": "I43",
+          "semantic": "=[Tax Rate]"
+        },
+        {
+          "cell": "J43",
+          "semantic": "=[Tax Rate]"
+        },
+        {
+          "cell": "K43",
+          "semantic": "=[Tax Rate]"
+        },
+        {
+          "cell": "L43",
+          "semantic": "=[Tax Rate]"
+        },
+        {
+          "cell": "B45",
+          "semantic": "=[EBIT]*(1-[Tax Rate])"
+        },
+        {
+          "cell": "C45",
+          "semantic": "=[EBIT]*(1-[Tax Rate])"
+        },
+        {
+          "cell": "D45",
+          "semantic": "=[EBIT]*(1-[Tax Rate])"
+        },
+        {
+          "cell": "E45",
+          "semantic": "=[EBIT]*(1-[Tax Rate])"
+        },
+        {
+          "cell": "F45",
+          "semantic": "=[EBIT]*(1-[Tax Rate])"
+        },
+        {
+          "cell": "G45",
+          "semantic": "=[EBIT]*(1-[Tax Rate])"
+        },
+        {
+          "cell": "H45",
+          "semantic": "=[EBIT]*(1-[Tax Rate])"
+        },
+        {
+          "cell": "I45",
+          "semantic": "=[EBIT]*(1-[Tax Rate])"
+        },
+        {
+          "cell": "J45",
+          "semantic": "=[EBIT]*(1-[Tax Rate])"
+        },
+        {
+          "cell": "K45",
+          "semantic": "=[EBIT]*(1-[Tax Rate])"
+        },
+        {
+          "cell": "L45",
+          "semantic": "=[EBIT]*(1-[Tax Rate])"
+        },
+        {
+          "cell": "B46",
+          "semantic": "=[Enter the current dollar depreciation for the firm =]"
+        },
+        {
+          "cell": "C46",
+          "semantic": "=[+ Depreciation]*(1+[Growth in Deprec'n])"
+        },
+        {
+          "cell": "D46",
+          "semantic": "=[+ Depreciation]*(1+[Growth in Deprec'n])"
+        },
+        {
+          "cell": "E46",
+          "semantic": "=[+ Depreciation]*(1+[Growth in Deprec'n])"
+        },
+        {
+          "cell": "F46",
+          "semantic": "=[+ Depreciation]*(1+[Growth in Deprec'n])"
+        },
+        {
+          "cell": "G46",
+          "semantic": "=[+ Depreciation]*(1+[Growth in Deprec'n])"
+        },
+        {
+          "cell": "H46",
+          "semantic": "=[+ Depreciation]*(1+[Growth in Deprec'n])"
+        },
+        {
+          "cell": "I46",
+          "semantic": "=[+ Depreciation]*(1+[Growth in Deprec'n])"
+        },
+        {
+          "cell": "J46",
+          "semantic": "=[+ Depreciation]*(1+[Growth in Deprec'n])"
+        },
+        {
+          "cell": "K46",
+          "semantic": "=[+ Depreciation]*(1+[Growth in Deprec'n])"
+        },
+        {
+          "cell": "L46",
+          "semantic": "=[+ Depreciation]*(1+[Growth in Deprec'n])"
+        },
+        {
+          "cell": "B47",
+          "semantic": "=[Enter the current capital expenditures =]"
+        },
+        {
+          "cell": "C47",
+          "semantic": "=[- Capital Expenditures]*(1+[Enter the growth rate in capital expenditures & depreciation])"
+        },
+        {
+          "cell": "D47",
+          "semantic": "=[- Capital Expenditures]*(1+[Enter the growth rate in capital expenditures & depreciation])"
+        },
+        {
+          "cell": "E47",
+          "semantic": "=[- Capital Expenditures]*(1+[Enter the growth rate in capital expenditures & depreciation])"
+        },
+        {
+          "cell": "F47",
+          "semantic": "=[- Capital Expenditures]*(1+[Enter the growth rate in capital expenditures & depreciation])"
+        },
+        {
+          "cell": "G47",
+          "semantic": "=[- Capital Expenditures]*(1+[Enter the growth rate in capital expenditures & depreciation])"
+        },
+        {
+          "cell": "H47",
+          "semantic": "=[- Capital Expenditures]+(([- Capital Expenditures]-[- Capital Expenditures])/5)*([L35]-H35)"
+        },
+        {
+          "cell": "I47",
+          "semantic": "=[- Capital Expenditures]+(([- Capital Expenditures]-[- Capital Expenditures])/5)*([L35]-I35)"
+        },
+        {
+          "cell": "J47",
+          "semantic": "=[- Capital Expenditures]+(([- Capital Expenditures]-[- Capital Expenditures])/5)*([L35]-J35)"
+        },
+        {
+          "cell": "K47",
+          "semantic": "=[- Capital Expenditures]+(([- Capital Expenditures]-[- Capital Expenditures])/5)*([L35]-K35)"
+        },
+        {
+          "cell": "L47",
+          "semantic": "=IF([Do you want to compute reinvestment from fundamentals?]=\"Yes\",([Enter the growth rate in revenues =]/[Return on capital in perpetuity for the firm =])*[EBIT (1-t)]-[- Change in  WC]+[+ Depreciation],[+ Depreciation]*[Enter capital expenditures as a percent of depreciation in this period])"
+        },
+        {
+          "cell": "B48",
+          "semantic": "=[Enter the change in Working Capital in last year =]"
+        },
+        {
+          "cell": "C48",
+          "semantic": "=[Enter working capital as a percent of revenues]*([Revenues]-[Revenues])"
+        },
+        {
+          "cell": "D48",
+          "semantic": "=[Enter working capital as a percent of revenues]*([Revenues]-[Revenues])"
+        },
+        {
+          "cell": "E48",
+          "semantic": "=[Enter working capital as a percent of revenues]*([Revenues]-[Revenues])"
+        },
+        {
+          "cell": "F48",
+          "semantic": "=[Enter working capital as a percent of revenues]*([Revenues]-[Revenues])"
+        },
+        {
+          "cell": "G48",
+          "semantic": "=[Enter working capital as a percent of revenues]*([Revenues]-[Revenues])"
+        },
+        {
+          "cell": "H48",
+          "semantic": "=[Enter working capital as a percent of revenues]*([Revenues]-[Revenues])"
+        },
+        {
+          "cell": "I48",
+          "semantic": "=[Enter working capital as a percent of revenues]*([Revenues]-[Revenues])"
+        },
+        {
+          "cell": "J48",
+          "semantic": "=[Enter working capital as a percent of revenues]*([Revenues]-[Revenues])"
+        },
+        {
+          "cell": "K48",
+          "semantic": "=[Enter working capital as a percent of revenues]*([Revenues]-[Revenues])"
+        },
+        {
+          "cell": "L48",
+          "semantic": "=[Enter working capital as a percent of revenues]*([Revenues]-[Revenues])"
+        },
+        {
+          "cell": "B49",
+          "semantic": "=[EBIT (1-t)]+[+ Depreciation]-[- Capital Expenditures]-[- Change in  WC]"
+        },
+        {
+          "cell": "C49",
+          "semantic": "=[EBIT (1-t)]+[+ Depreciation]-[- Capital Expenditures]-[- Change in  WC]"
+        },
+        {
+          "cell": "D49",
+          "semantic": "=[EBIT (1-t)]+[+ Depreciation]-[- Capital Expenditures]-[- Change in  WC]"
+        },
+        {
+          "cell": "E49",
+          "semantic": "=[EBIT (1-t)]+[+ Depreciation]-[- Capital Expenditures]-[- Change in  WC]"
+        },
+        {
+          "cell": "F49",
+          "semantic": "=[EBIT (1-t)]+[+ Depreciation]-[- Capital Expenditures]-[- Change in  WC]"
+        },
+        {
+          "cell": "G49",
+          "semantic": "=[EBIT (1-t)]+[+ Depreciation]-[- Capital Expenditures]-[- Change in  WC]"
+        },
+        {
+          "cell": "H49",
+          "semantic": "=[EBIT (1-t)]+[+ Depreciation]-[- Capital Expenditures]-[- Change in  WC]"
+        },
+        {
+          "cell": "I49",
+          "semantic": "=[EBIT (1-t)]+[+ Depreciation]-[- Capital Expenditures]-[- Change in  WC]"
+        },
+        {
+          "cell": "J49",
+          "semantic": "=[EBIT (1-t)]+[+ Depreciation]-[- Capital Expenditures]-[- Change in  WC]"
+        },
+        {
+          "cell": "K49",
+          "semantic": "=[EBIT (1-t)]+[+ Depreciation]-[- Capital Expenditures]-[- Change in  WC]"
+        },
+        {
+          "cell": "L49",
+          "semantic": "=[EBIT (1-t)]+[+ Depreciation]-[- Capital Expenditures]-[- Change in  WC]"
+        },
+        {
+          "cell": "L50",
+          "semantic": "=[= FCFF]*(1+[Enter the growth rate in revenues =])/([Cost of Capital]-[Enter the growth rate in revenues =])"
+        },
+        {
+          "cell": "C53",
+          "semantic": "=[What beta do you want to use to calculate cost of equity =]*[Enter the market risk premium you want to use =]+[Enter the current long term bond rate =]"
+        },
+        {
+          "cell": "D53",
+          "semantic": "=[What beta do you want to use to calculate cost of equity =]*[Enter the market risk premium you want to use =]+[Enter the current long term bond rate =]"
+        },
+        {
+          "cell": "E53",
+          "semantic": "=[What beta do you want to use to calculate cost of equity =]*[Enter the market risk premium you want to use =]+[Enter the current long term bond rate =]"
+        },
+        {
+          "cell": "F53",
+          "semantic": "=[What beta do you want to use to calculate cost of equity =]*[Enter the market risk premium you want to use =]+[Enter the current long term bond rate =]"
+        },
+        {
+          "cell": "G53",
+          "semantic": "=[What beta do you want to use to calculate cost of equity =]*[Enter the market risk premium you want to use =]+[Enter the current long term bond rate =]"
+        },
+        {
+          "cell": "H53",
+          "semantic": "=[Cost of Equity]+([Cost of Equity]-[Cost of Equity])/5*([L35]-H35)"
+        },
+        {
+          "cell": "I53",
+          "semantic": "=[Cost of Equity]+([Cost of Equity]-[Cost of Equity])/5*([L35]-I35)"
+        },
+        {
+          "cell": "J53",
+          "semantic": "=[Cost of Equity]+([Cost of Equity]-[Cost of Equity])/5*([L35]-J35)"
+        },
+        {
+          "cell": "K53",
+          "semantic": "=[Cost of Equity]+([Cost of Equity]-[Cost of Equity])/5*([L35]-K35)"
+        },
+        {
+          "cell": "L53",
+          "semantic": "=[What beta do you want to use in the stable period =]*[Enter the market risk premium you want to use =]+[Enter the current long term bond rate =]"
+        },
+        {
+          "cell": "C54",
+          "semantic": "=1-[How much debt do you plan to use in financing investments?]"
+        },
+        {
+          "cell": "D54",
+          "semantic": "=1-[How much debt do you plan to use in financing investments?]"
+        },
+        {
+          "cell": "E54",
+          "semantic": "=1-[How much debt do you plan to use in financing investments?]"
+        },
+        {
+          "cell": "F54",
+          "semantic": "=1-[How much debt do you plan to use in financing investments?]"
+        },
+        {
+          "cell": "G54",
+          "semantic": "=1-[How much debt do you plan to use in financing investments?]"
+        },
+        {
+          "cell": "H54",
+          "semantic": "=[Proportion of Equity]+([Proportion of Equity]-[Proportion of Equity])/5*([L35]-H35)"
+        },
+        {
+          "cell": "I54",
+          "semantic": "=[Proportion of Equity]+([Proportion of Equity]-[Proportion of Equity])/5*([L35]-I35)"
+        },
+        {
+          "cell": "J54",
+          "semantic": "=[Proportion of Equity]+([Proportion of Equity]-[Proportion of Equity])/5*([L35]-J35)"
+        },
+        {
+          "cell": "K54",
+          "semantic": "=[Proportion of Equity]+([Proportion of Equity]-[Proportion of Equity])/5*([L35]-K35)"
+        },
+        {
+          "cell": "L54",
+          "semantic": "=1-[How much debt do you plan to use in financing investments?]"
+        },
+        {
+          "cell": "C55",
+          "semantic": "=[Enter your cost of borrowing money =]*(1-[Tax Rate])"
+        },
+        {
+          "cell": "D55",
+          "semantic": "=[Enter your cost of borrowing money =]*(1-[Tax Rate])"
+        },
+        {
+          "cell": "E55",
+          "semantic": "=[Enter your cost of borrowing money =]*(1-[Tax Rate])"
+        },
+        {
+          "cell": "F55",
+          "semantic": "=[Enter your cost of borrowing money =]*(1-[Tax Rate])"
+        },
+        {
+          "cell": "G55",
+          "semantic": "=[Enter your cost of borrowing money =]*(1-[Tax Rate])"
+        },
+        {
+          "cell": "H55",
+          "semantic": "=([Enter interest rate of debt in stable period =]+(([Enter your cost of borrowing money =]-[Enter interest rate of debt in stable period =])/5)*([L52]-H52))*(1-[Tax Rate])"
+        },
+        {
+          "cell": "I55",
+          "semantic": "=([Enter interest rate of debt in stable period =]+(([Enter your cost of borrowing money =]-[Enter interest rate of debt in stable period =])/5)*([L52]-I52))*(1-[Tax Rate])"
+        },
+        {
+          "cell": "J55",
+          "semantic": "=([Enter interest rate of debt in stable period =]+(([Enter your cost of borrowing money =]-[Enter interest rate of debt in stable period =])/5)*([L52]-J52))*(1-[Tax Rate])"
+        },
+        {
+          "cell": "K55",
+          "semantic": "=([Enter interest rate of debt in stable period =]+(([Enter your cost of borrowing money =]-[Enter interest rate of debt in stable period =])/5)*([L52]-K52))*(1-[Tax Rate])"
+        },
+        {
+          "cell": "L55",
+          "semantic": "=([Enter interest rate of debt in stable period =]+(([Enter your cost of borrowing money =]-[Enter interest rate of debt in stable period =])/5)*([L52]-L52))*(1-[Tax Rate])"
+        },
+        {
+          "cell": "C56",
+          "semantic": "=1-[Proportion of Equity]"
+        },
+        {
+          "cell": "D56",
+          "semantic": "=1-[Proportion of Equity]"
+        },
+        {
+          "cell": "E56",
+          "semantic": "=1-[Proportion of Equity]"
+        },
+        {
+          "cell": "F56",
+          "semantic": "=1-[Proportion of Equity]"
+        },
+        {
+          "cell": "G56",
+          "semantic": "=1-[Proportion of Equity]"
+        },
+        {
+          "cell": "H56",
+          "semantic": "=1-[Proportion of Equity]"
+        },
+        {
+          "cell": "I56",
+          "semantic": "=1-[Proportion of Equity]"
+        },
+        {
+          "cell": "J56",
+          "semantic": "=1-[Proportion of Equity]"
+        },
+        {
+          "cell": "K56",
+          "semantic": "=1-[Proportion of Equity]"
+        },
+        {
+          "cell": "L56",
+          "semantic": "=1-[Proportion of Equity]"
+        },
+        {
+          "cell": "C57",
+          "semantic": "=[Cost of Equity]*[Proportion of Equity]+[After-tax Cost of Debt]*[Proportion of Debt]"
+        },
+        {
+          "cell": "D57",
+          "semantic": "=[Cost of Equity]*[Proportion of Equity]+[After-tax Cost of Debt]*[Proportion of Debt]"
+        },
+        {
+          "cell": "E57",
+          "semantic": "=[Cost of Equity]*[Proportion of Equity]+[After-tax Cost of Debt]*[Proportion of Debt]"
+        },
+        {
+          "cell": "F57",
+          "semantic": "=[Cost of Equity]*[Proportion of Equity]+[After-tax Cost of Debt]*[Proportion of Debt]"
+        },
+        {
+          "cell": "G57",
+          "semantic": "=[Cost of Equity]*[Proportion of Equity]+[After-tax Cost of Debt]*[Proportion of Debt]"
+        },
+        {
+          "cell": "H57",
+          "semantic": "=[Cost of Equity]*[Proportion of Equity]+[After-tax Cost of Debt]*[Proportion of Debt]"
+        },
+        {
+          "cell": "I57",
+          "semantic": "=[Cost of Equity]*[Proportion of Equity]+[After-tax Cost of Debt]*[Proportion of Debt]"
+        },
+        {
+          "cell": "J57",
+          "semantic": "=[Cost of Equity]*[Proportion of Equity]+[After-tax Cost of Debt]*[Proportion of Debt]"
+        },
+        {
+          "cell": "K57",
+          "semantic": "=[Cost of Equity]*[Proportion of Equity]+[After-tax Cost of Debt]*[Proportion of Debt]"
+        },
+        {
+          "cell": "L57",
+          "semantic": "=[Cost of Equity]*[Proportion of Equity]+[After-tax Cost of Debt]*[Proportion of Debt]"
+        },
+        {
+          "cell": "C58",
+          "semantic": "=1+[Cost of Capital]"
+        },
+        {
+          "cell": "D58",
+          "semantic": "=[Cumulative WACC]*(1+[Cost of Capital])"
+        },
+        {
+          "cell": "E58",
+          "semantic": "=[Cumulative WACC]*(1+[Cost of Capital])"
+        },
+        {
+          "cell": "F58",
+          "semantic": "=[Cumulative WACC]*(1+[Cost of Capital])"
+        },
+        {
+          "cell": "G58",
+          "semantic": "=[Cumulative WACC]*(1+[Cost of Capital])"
+        },
+        {
+          "cell": "H58",
+          "semantic": "=[Cumulative WACC]*(1+[Cost of Capital])"
+        },
+        {
+          "cell": "I58",
+          "semantic": "=[Cumulative WACC]*(1+[Cost of Capital])"
+        },
+        {
+          "cell": "J58",
+          "semantic": "=[Cumulative WACC]*(1+[Cost of Capital])"
+        },
+        {
+          "cell": "K58",
+          "semantic": "=[Cumulative WACC]*(1+[Cost of Capital])"
+        },
+        {
+          "cell": "L58",
+          "semantic": "=[Cumulative WACC]*(1+[Cost of Capital])"
+        },
+        {
+          "cell": "C60",
+          "semantic": "=[= FCFF]/[Cumulative WACC]"
+        },
+        {
+          "cell": "D60",
+          "semantic": "=[= FCFF]/[Cumulative WACC]"
+        },
+        {
+          "cell": "E60",
+          "semantic": "=[= FCFF]/[Cumulative WACC]"
+        },
+        {
+          "cell": "F60",
+          "semantic": "=[= FCFF]/[Cumulative WACC]"
+        },
+        {
+          "cell": "G60",
+          "semantic": "=[= FCFF]/[Cumulative WACC]"
+        },
+        {
+          "cell": "H60",
+          "semantic": "=[= FCFF]/[Cumulative WACC]"
+        },
+        {
+          "cell": "I60",
+          "semantic": "=[= FCFF]/[Cumulative WACC]"
+        },
+        {
+          "cell": "J60",
+          "semantic": "=[= FCFF]/[Cumulative WACC]"
+        },
+        {
+          "cell": "K60",
+          "semantic": "=[= FCFF]/[Cumulative WACC]"
+        },
+        {
+          "cell": "L60",
+          "semantic": "=([= FCFF]+[Terminal Value (in '05)])/[Cumulative WACC]"
+        },
+        {
+          "cell": "C63",
+          "semantic": "=SUM([Present Value]:[Present Value])"
+        },
+        {
+          "cell": "C64",
+          "semantic": "=[Cash and Marketable Securities at the firm =]"
+        },
+        {
+          "cell": "C65",
+          "semantic": "=[Enter the value of current debt outstanding =]"
+        },
+        {
+          "cell": "C66",
+          "semantic": "=[Value of Firm]+[+ Cash and marketable securities =]-[- Value of Debt]"
+        },
+        {
+          "cell": "C67",
+          "semantic": "=[Value of equity options issued by the firm =]"
+        },
+        {
+          "cell": "C68",
+          "semantic": "=([Value of Equity]-[- Value of Equity options issued by firm])/[Enter the number of shares outstanding =]"
+        },
+        {
+          "cell": "C72",
+          "semantic": "=[Value of Firm]"
+        },
+        {
+          "cell": "D72",
+          "semantic": "=SUM([Present Value]:[Present Value])*[Cumulative WACC]"
+        },
+        {
+          "cell": "E72",
+          "semantic": "=SUM([Present Value]:[Present Value])*[Cumulative WACC]"
+        },
+        {
+          "cell": "F72",
+          "semantic": "=SUM([Present Value]:[Present Value])*[Cumulative WACC]"
+        },
+        {
+          "cell": "G72",
+          "semantic": "=SUM([Present Value]:[Present Value])*[Cumulative WACC]"
+        },
+        {
+          "cell": "H72",
+          "semantic": "=SUM([Present Value]:[Present Value])*[Cumulative WACC]"
+        },
+        {
+          "cell": "I72",
+          "semantic": "=SUM([Present Value]:[Present Value])*[Cumulative WACC]"
+        },
+        {
+          "cell": "J72",
+          "semantic": "=SUM([Present Value]:[Present Value])*[Cumulative WACC]"
+        },
+        {
+          "cell": "K72",
+          "semantic": "=SUM([Present Value]:[Present Value])*[Cumulative WACC]"
+        },
+        {
+          "cell": "L72",
+          "semantic": "=SUM([Present Value]:[Present Value])*[Cumulative WACC]"
+        },
+        {
+          "cell": "C73",
+          "semantic": "=[Proportion of Debt]*[Value of firm by year]"
+        },
+        {
+          "cell": "D73",
+          "semantic": "=[Proportion of Debt]*[Value of firm by year]"
+        },
+        {
+          "cell": "E73",
+          "semantic": "=[Proportion of Debt]*[Value of firm by year]"
+        },
+        {
+          "cell": "F73",
+          "semantic": "=[Proportion of Debt]*[Value of firm by year]"
+        },
+        {
+          "cell": "G73",
+          "semantic": "=[Proportion of Debt]*[Value of firm by year]"
+        },
+        {
+          "cell": "H73",
+          "semantic": "=[Proportion of Debt]*[Value of firm by year]"
+        },
+        {
+          "cell": "I73",
+          "semantic": "=[Proportion of Debt]*[Value of firm by year]"
+        },
+        {
+          "cell": "J73",
+          "semantic": "=[Proportion of Debt]*[Value of firm by year]"
+        },
+        {
+          "cell": "K73",
+          "semantic": "=[Proportion of Debt]*[Value of firm by year]"
+        },
+        {
+          "cell": "L73",
+          "semantic": "=[Proportion of Debt]*[Value of firm by year]"
+        }
+      ],
+      "formula_count": 240,
+      "semantic_count": 230
+    },
+    {
+      "sheet": "Sheet2",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet3",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet4",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet5",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet6",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet7",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet8",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet9",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet10",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet11",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet12",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet13",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet14",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet15",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet16",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    }
+  ],
+  "total_formulas": 240,
+  "total_semantic": 230
+}

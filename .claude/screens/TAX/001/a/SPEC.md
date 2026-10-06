@@ -15,7 +15,7 @@
 
 ## 1. Mục đích (1–2 câu)
 
-Trang quản lý thuế đầu tư — hiển thị tax lots, wash sales, harvesting opportunities, và tax KPIs (thuế phải nộp, lãi đã thực hiện). Gắn tham chiếu VAS 08/2006-BTC.
+Trang quản lý thuế đầu tư — hiển thị tax lots, wash sales, harvesting opportunities, và tax KPIs (thuế phải nộp, lãi đã thực hiện). Gắn tham chiếu Thông tư 111/2013/TT-BTC Điều 11.b.2 (TNCN chứng khoán: 0.1% trên giá chuyển nhượng).
 
 ## 2. User story
 
@@ -35,14 +35,14 @@ Trang quản lý thuế đầu tư — hiển thị tax lots, wash sales, harves
 ┌─────────────────────────────────────────────────────────────────┐
 │ Header: "Quản lý thuế" + [Tạo Tax Report]               │
 ├─────────────────────────────────────────────────────────────────┤
-│ KPI Summary (VAS 08/2006-BTC basis)                              │
+│ KPI Summary (TT 111/2013/TT-BTC Điều 11.b.2 basis)                    │
 │ ┌─────────────────────────────────────────────────────────────┐│
 │ │ Thuế phải nộp │ Đã thực hiện │ Chưa thực hiện │ Thuế đã nộp ││
 │ └─────────────────────────────────────────────────────────────┘│
 ├─────────────────────────────────────────────────────────────────┤
 │ Tabs: [Tax Lots] [Wash Sales] [Harvesting] [Reports]       │
 ├─────────────────────────────────────────────────────────────────┤
-│ Tax Lots Table (VAS 08/2006-BTC — §4.2)                          │
+│ Tax Lots Table (TT 111/2013/TT-BTC — Điều 11.b.2)                    │
 │ ┌─────────────────────────────────────────────────────────────┐│
 │ │ Symbol│ Qty  │ Cost   │ Market │ Gain   │ Term  │ Wash? ││
 │ ├───────┼───────┼────────┼────────┼────────┼───────┼───────┤│
@@ -52,7 +52,7 @@ Trang quản lý thuế đầu tư — hiển thị tax lots, wash sales, harves
 ```
 
 **KPI nguồn:**
-- `Thuế phải nộp`: Σ(realized_gain × 0.2%) — VAS 08/2006-BTC §4.3
+- `Thuế phải nộp`: Σ(proceeds × 0.1%) — TT 111/2013/TT-BTC Điều 11.b.2 (khấu trừ 0.1% trên giá chuyển nhượng, không phải lãi)
 - `Đã thực hiện`: Σ(realized_gain) — from Transactions (BUY/SELL)
 - `Chưa thực hiện`: Σ(unrealized_gain) — from Position (PFL domain)
 
@@ -60,7 +60,7 @@ Trang quản lý thuế đầu tư — hiển thị tax lots, wash sales, harves
 
 | Mã                       | Nhãn VN          | Kiểu   | BB | Nguồn / Domain              |
 |--------------------------|-------------------|--------|:--:|------------------------------|
-| `taxLiabilities`        | Thuế phải nộp     | Money  |    | Σ(realized_gain × 0.2%) — VAS §4.3 |
+| `taxLiabilities`        | Thuế phải nộp     | Money  |    | Σ(proceeds × 0.1%) — TT 111/2013/TT-BTC Điều 11.b.2 |
 | `realizedGains`         | Đã thực hiện     | Money  |    | Σ(transaction.gain_loss) — PFL Transaction |
 | `unrealizedGains`       | Chưa thực hiện   | Money  |    | Σ(position.unrealized_gain) — PFL Position |
 | `paidTax`               | Thuế đã nộp       | Money  |    | From TaxPayment entity       |
@@ -101,7 +101,7 @@ Trang quản lý thuế đầu tư — hiển thị tax lots, wash sales, harves
 
 ```typescript
 interface TaxSummaryDTO {
-    taxLiabilities: number;    // Σ(realized_gain × 0.002) — VAS §4.3
+    taxLiabilities: number;    // Σ(proceeds × 0.001) — TT 111/2013/TT-BTC Điều 11.b.2
     realizedGains: number;     // Σ(realized gains)
     unrealizedGains: number;  // Σ(unrealized gains) — PFL Position
     paidTax: number;          // From TaxPayment
@@ -133,13 +133,13 @@ interface TaxLotDTO {
 | Field          | Values                      | Notes |
 |----------------|----------------------------|-------|
 | HOLDING_TERM  | `SHORT_TERM`, `LONG_TERM` | < 12 months / ≥ 12 months |
-| WASH_STATUS   | `WASHED`, `NOT_WASHED`   | VAS §4.2.a |
+| WASH_STATUS   | `WASHED`, `NOT_WASHED`   | TT 111/2013 (withholding rules) |
 
 ## 9. §36A Domain Traceability
 
 | Screen Item              | Domain Concept                  | DTO Field                        |
 |------------------------|--------------------------------|----------------------------------|
-| KPI: Thuế phải nộp   | Tax liability (realized × 0.2%) | `TaxSummaryDTO.taxLiabilities`    | VAS §4.3 |
+| KPI: Thuế phải nộp   | Tax liability (proceeds × 0.1%) | `TaxSummaryDTO.taxLiabilities`    | TT 111/2013 Điều 11.b.2 |
 | KPI: Đã thực hiện   | Realized gains (from Transactions) | `TaxSummaryDTO.realizedGains`     | PFL |
 | KPI: Chưa thực hiện  | Unrealized gains (from Positions) | `TaxSummaryDTO.unrealizedGains`   | PFL |
 | KPI: Thuế đã nộp     | Tax payment                    | `TaxSummaryDTO.paidTax`            |
@@ -148,8 +148,8 @@ interface TaxLotDTO {
 | Col: Cost          | TaxLot.costBasis (qty × avgCost) | `TaxLotDTO.costBasis`            |
 | Col: Market        | TaxLot.marketValue (qty × price) | `TaxLotDTO.marketValue`          |
 | Col: Gain          | TaxLot.gainLoss (market − cost) | `TaxLotDTO.gainLoss`            |
-| Col: Term          | HoldingTerm enum (< 12m / ≥ 12m) | `TaxLotDTO.holdingTerm`       | VAS §4.1 |
-| Col: Wash?         | WashStatus enum                | `TaxLotDTO.washStatus`            | VAS §4.2 |
+| Col: Term          | HoldingTerm enum (< 12m / ≥ 12m) | `TaxLotDTO.holdingTerm`       | TT 111/2013 (withholding) |
+| Col: Wash?         | WashStatus enum                | `TaxLotDTO.washStatus`            | TT 111/2013 Điều 16/17 |
 | Tab: Wash Sales    | WashSale entity               | `WashSaleDTO[]`                  |
 | Tab: Harvesting    | HarvestingOpportunity VO      | `HarvestingOpportunityDTO[]`      |
 | Button: Tạo Report | UC-TAX-001 GenerateTaxReport  | → TAX-002                       |
@@ -164,7 +164,7 @@ interface TaxLotDTO {
 | Bounded Context | ✅ | Tax Management (Supporting — Domain Service) |
 | §36A traceable | ✅ | §9: 15 screen items traceable |
 | DTO definitions | ✅ | §7.1–7.2: TaxSummaryDTO, TaxLotDTO |
-| Tax regulation ref | ✅ | VAS 08/2006-BTC §4.1 (holding term), §4.2.a (wash sale), §4.3 (TNCN rate) |
+| Tax regulation ref | ✅ | TT 111/2013/TT-BTC Điều 11.b.2 (0.1% on gross proceeds); Điều 16/17 (withholding) |
 | State machine | ✅ | Dashboard states: INITIAL→LOADING→LOADED→ERROR |
 | Error state | ✅ | §8: API error + retry |
 | Empty state | ✅ | Tax lot / wash sale / harvesting empty |
@@ -173,4 +173,4 @@ interface TaxLotDTO {
 
 - Reports: [TAX-002a](./../002/a/SPEC.md)
 - Source data: PFL domain (Transactions → realized gains, Positions → unrealized gains)
-- Tax regulation: VAS 08/2006-BTC §4
+- Tax regulation: TT 111/2013/TT-BTC Điều 11.b.2 (TNCN chứng khoán: 0.1% trên giá chuyển nhượng)

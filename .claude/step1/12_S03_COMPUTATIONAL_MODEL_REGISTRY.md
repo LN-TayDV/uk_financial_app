@@ -2,7 +2,8 @@
 
 > N-Dimensional Semantic Computation Engine — Full Registry
 > Generated: 2026-10-05
-> Total Formulas: 11,412
+> Total Formulas: 2,125 (openpyxl extraction from 3 .xlsx files)
+> ⚠️ CORRECTED 2026-10-06: Previous "11,412" was xlrd value cells — not formula text.
 > Total Models: 25
 
 ## ARCHITECTURE
@@ -39,8 +40,8 @@ Screen / Analytics
 
 | Metric | Value |
 |---|---|
-| Total formulas extracted | 11,412 |
-| Total workbooks scanned | 40 |
+| Total formulas extracted | 2,125 (openpyxl) |
+| Total workbooks scanned | 40 (3 .xlsx + 37 .xls) |
 | Total computational models detected | 25 |
 | Total operations catalogued | 14 |
 | Unique representations | 4 |

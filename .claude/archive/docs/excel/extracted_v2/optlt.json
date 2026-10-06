@@ -1,0 +1,200 @@
+{
+  "file": "optlt",
+  "type": "xlsx",
+  "sheets": [
+    {
+      "sheet": "LT Option ",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {
+          "1": "VALUING A LONG TERM OPTION - WITH DIVIDEND ADJUSTMENT",
+          "2": "VALUING A LONG TERM OPTION/WARRANT",
+          "3": "Stock Price=",
+          "4": "Strike Price=",
+          "5": "Expiration (in years) =",
+          "14": "Value of the call ="
+        },
+        "col_labels": {
+          "1": "VALUING A LONG TERM OPTION - WITH DIVIDEND ADJUSTMENT"
+        },
+        "row_label_count": 6,
+        "col_label_count": 1
+      },
+      "formulas": [
+        {
+          "cell": "C8",
+          "formula": "=(LN(C3/C4)+(G3-G5+(G4/2))*C5)/(((G4)^(0.5))*(C5^0.5))",
+          "semantic": "=(LN([Stock Price=]/[Strike Price=])+([Stock Price=]-[Expiration (in years) =]+([Strike Price=]/2))*[Expiration (in years) =])/((([Strike Price=])^(0.5))*([Expiration (in years) =]^0.5))"
+        },
+        {
+          "cell": "C9",
+          "formula": "=NORMSDIST(C8)",
+          "semantic": "=NORMSDIST(C8)"
+        },
+        {
+          "cell": "C11",
+          "formula": "=C8-((G4^0.5)*(C5^(0.5)))",
+          "semantic": "=C8-(([Strike Price=]^0.5)*([Expiration (in years) =]^(0.5)))"
+        },
+        {
+          "cell": "C12",
+          "formula": "=NORMSDIST(C11)",
+          "semantic": "=NORMSDIST(C11)"
+        },
+        {
+          "cell": "C14",
+          "formula": "=(EXP((0-G5)*C5))*C3*C9-C4*(EXP((0-G3)*C5))*C12",
+          "semantic": "=(EXP((0-[Expiration (in years) =])*[Expiration (in years) =]))*[Stock Price=]*C9-[Strike Price=]*(EXP((0-[Stock Price=])*[Expiration (in years) =]))*C12"
+        },
+        {
+          "cell": "G14",
+          "formula": "=C14-C3*EXP((-G5)*C5)+C4*EXP((-G3)*(C5))",
+          "semantic": "=[Value of the call =]-[Stock Price=]*EXP((-[Expiration (in years) =])*[Expiration (in years) =])+[Strike Price=]*EXP((-[Stock Price=])*([Expiration (in years) =]))"
+        }
+      ],
+      "semantic_formulas": [
+        {
+          "cell": "C8",
+          "semantic": "=(LN([Stock Price=]/[Strike Price=])+([Stock Price=]-[Expiration (in years) =]+([Strike Price=]/2))*[Expiration (in years) =])/((([Strike Price=])^(0.5))*([Expiration (in years) =]^0.5))"
+        },
+        {
+          "cell": "C11",
+          "semantic": "=C8-(([Strike Price=]^0.5)*([Expiration (in years) =]^(0.5)))"
+        },
+        {
+          "cell": "C14",
+          "semantic": "=(EXP((0-[Expiration (in years) =])*[Expiration (in years) =]))*[Stock Price=]*C9-[Strike Price=]*(EXP((0-[Stock Price=])*[Expiration (in years) =]))*C12"
+        },
+        {
+          "cell": "G14",
+          "semantic": "=[Value of the call =]-[Stock Price=]*EXP((-[Expiration (in years) =])*[Expiration (in years) =])+[Strike Price=]*EXP((-[Stock Price=])*([Expiration (in years) =]))"
+        }
+      ],
+      "formula_count": 6,
+      "semantic_count": 4
+    },
+    {
+      "sheet": "Variance by Industry Grouping",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {
+          "1": "Industry Name",
+          "2": "Advertising",
+          "3": "Aerospace/Defense",
+          "4": "Air Transport",
+          "5": "Apparel",
+          "6": "Auto & Truck",
+          "7": "Auto Parts",
+          "8": "Bank (Money Center)",
+          "9": "Banks (Regional)",
+          "10": "Beverage (Alcoholic)",
+          "11": "Beverage (Soft)",
+          "12": "Broadcasting",
+          "13": "Brokerage & Investment Banking",
+          "14": "Building Materials",
+          "15": "Business & Consumer Services",
+          "16": "Cable TV",
+          "17": "Chemical (Basic)",
+          "18": "Chemical (Diversified)",
+          "19": "Chemical (Specialty)",
+          "20": "Coal & Related Energy",
+          "21": "Computer Services",
+          "22": "Computers/Peripherals",
+          "23": "Construction Supplies",
+          "24": "Diversified",
+          "25": "Drugs (Biotechnology)",
+          "26": "Drugs (Pharmaceutical)",
+          "27": "Education",
+          "28": "Electrical Equipment",
+          "29": "Electronics (Consumer & Office)",
+          "30": "Electronics (General)",
+          "31": "Engineering/Construction",
+          "32": "Entertainment",
+          "33": "Environmental & Waste Services",
+          "34": "Farming/Agriculture",
+          "35": "Financial Svcs. (Non-bank & Insurance)",
+          "36": "Food Processing",
+          "37": "Food Wholesalers",
+          "38": "Furn/Home Furnishings",
+          "39": "Green & Renewable Energy",
+          "40": "Healthcare Products",
+          "41": "Healthcare Support Services",
+          "42": "Heathcare Information and Technology",
+          "43": "Homebuilding",
+          "44": "Hospitals/Healthcare Facilities",
+          "45": "Hotel/Gaming",
+          "46": "Household Products",
+          "47": "Information Services",
+          "48": "Insurance (General)",
+          "49": "Insurance (Life)",
+          "50": "Insurance (Prop/Cas.)",
+          "51": "Investments & Asset Management",
+          "52": "Machinery",
+          "53": "Metals & Mining",
+          "54": "Office Equipment & Services",
+          "55": "Oil/Gas (Integrated)",
+          "56": "Oil/Gas (Production and Exploration)",
+          "57": "Oil/Gas Distribution",
+          "58": "Oilfield Svcs/Equip.",
+          "59": "Packaging & Container",
+          "60": "Paper/Forest Products",
+          "61": "Power",
+          "62": "Precious Metals",
+          "63": "Publishing & Newspapers",
+          "64": "R.E.I.T.",
+          "65": "Real Estate (Development)",
+          "66": "Real Estate (General/Diversified)",
+          "67": "Real Estate (Operations & Services)",
+          "68": "Recreation",
+          "69": "Reinsurance",
+          "70": "Restaurant/Dining",
+          "71": "Retail (Automotive)",
+          "72": "Retail (Building Supply)",
+          "73": "Retail (Distributors)",
+          "74": "Retail (General)",
+          "75": "Retail (Grocery and Food)",
+          "76": "Retail (REITs)",
+          "77": "Retail (Special Lines)",
+          "78": "Rubber& Tires",
+          "79": "Semiconductor",
+          "80": "Semiconductor Equip",
+          "81": "Shipbuilding & Marine",
+          "82": "Shoe",
+          "83": "Software (Entertainment)",
+          "84": "Software (Internet)",
+          "85": "Software (System & Application)",
+          "86": "Steel",
+          "87": "Telecom (Wireless)",
+          "88": "Telecom. Equipment",
+          "89": "Telecom. Services",
+          "90": "Tobacco",
+          "91": "Transportation",
+          "92": "Transportation (Railroads)",
+          "93": "Trucking",
+          "94": "Utility (General)",
+          "95": "Utility (Water)",
+          "96": "Total Market",
+          "97": "Total Market (without financials)"
+        },
+        "col_labels": {
+          "1": "Industry Name",
+          "2": "Number of Firms",
+          "3": "Std Deviation in Equity",
+          "4": "Std Deviation in Firm Value",
+          "5": "E/(D+E)",
+          "6": "D/(D+E)"
+        },
+        "row_label_count": 97,
+        "col_label_count": 6
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    }
+  ],
+  "total_formulas": 6,
+  "total_semantic": 4
+}

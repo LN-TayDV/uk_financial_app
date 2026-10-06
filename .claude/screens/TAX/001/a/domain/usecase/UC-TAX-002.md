@@ -65,4 +65,4 @@ Tax summary displayed with realized/unrealized gains and estimated tax.
 
 ## Notes
 
-The tax summary provides an overview for planning purposes. Actual tax reporting must be performed by a qualified tax professional using official forms. VAS 08/2006-BTC governs holding period classification.
+The tax summary provides an overview for planning purposes. Actual tax reporting must be performed by a qualified tax professional using official forms. Thông tư 111/2013/TT-BTC Điều 10/11 governs holding period classification and tax rates.

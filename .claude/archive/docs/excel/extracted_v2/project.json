@@ -1,0 +1,103 @@
+{
+  "file": "project",
+  "type": "xlsx",
+  "sheets": [
+    {
+      "sheet": "project.xls",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {
+          "1": "VALUING A PRODUCT PATENT/PROJECT AS AN OPTION",
+          "3": "This program calculates the value of a product patent or",
+          "4": "a project as an option.",
+          "35": "VALUING A LONG TERM OPTION/WARRANT",
+          "36": "Stock Price=",
+          "37": "Strike Price=",
+          "38": "Expiration (in years) =",
+          "47": "Value of the product patent/project right ="
+        },
+        "col_labels": {
+          "1": "VALUING A PRODUCT PATENT/PROJECT AS AN OPTION"
+        },
+        "row_label_count": 8,
+        "col_label_count": 1
+      },
+      "formulas": [
+        {
+          "cell": "C36",
+          "formula": "=F19",
+          "semantic": "=F19"
+        },
+        {
+          "cell": "G36",
+          "formula": "=F33",
+          "semantic": "=F33"
+        },
+        {
+          "cell": "C37",
+          "formula": "=F24",
+          "semantic": "=F24"
+        },
+        {
+          "cell": "G37",
+          "formula": "=F21^2",
+          "semantic": "=F21^2"
+        },
+        {
+          "cell": "C38",
+          "formula": "=E26",
+          "semantic": "=E26"
+        },
+        {
+          "cell": "G38",
+          "formula": "=IF(F30=\"No\",(1/E26),F31)",
+          "semantic": "=IF(F30=\"No\",(1/E26),F31)"
+        },
+        {
+          "cell": "C41",
+          "formula": "=(LN(C36/C37)+(G36-G38+(G37/2))*C38)/(((G37)^(0.5))*(C38^0.5))",
+          "semantic": "=(LN([Stock Price=]/[Strike Price=])+([Stock Price=]-[Expiration (in years) =]+([Strike Price=]/2))*[Expiration (in years) =])/((([Strike Price=])^(0.5))*([Expiration (in years) =]^0.5))"
+        },
+        {
+          "cell": "C42",
+          "formula": "=NORMSDIST(C41)",
+          "semantic": "=NORMSDIST(C41)"
+        },
+        {
+          "cell": "C44",
+          "formula": "=C41-((G37^0.5)*(C38^(0.5)))",
+          "semantic": "=C41-(([Strike Price=]^0.5)*([Expiration (in years) =]^(0.5)))"
+        },
+        {
+          "cell": "C45",
+          "formula": "=NORMSDIST(C44)",
+          "semantic": "=NORMSDIST(C44)"
+        },
+        {
+          "cell": "E47",
+          "formula": "=(EXP((0-G38)*C38))*C36*C42-C37*(EXP((0-G36)*C38))*C45",
+          "semantic": "=(EXP((0-[Expiration (in years) =])*[Expiration (in years) =]))*[Stock Price=]*C42-[Strike Price=]*(EXP((0-[Stock Price=])*[Expiration (in years) =]))*C45"
+        }
+      ],
+      "semantic_formulas": [
+        {
+          "cell": "C41",
+          "semantic": "=(LN([Stock Price=]/[Strike Price=])+([Stock Price=]-[Expiration (in years) =]+([Strike Price=]/2))*[Expiration (in years) =])/((([Strike Price=])^(0.5))*([Expiration (in years) =]^0.5))"
+        },
+        {
+          "cell": "C44",
+          "semantic": "=C41-(([Strike Price=]^0.5)*([Expiration (in years) =]^(0.5)))"
+        },
+        {
+          "cell": "E47",
+          "semantic": "=(EXP((0-[Expiration (in years) =])*[Expiration (in years) =]))*[Stock Price=]*C42-[Strike Price=]*(EXP((0-[Stock Price=])*[Expiration (in years) =]))*C45"
+        }
+      ],
+      "formula_count": 11,
+      "semantic_count": 3
+    }
+  ],
+  "total_formulas": 11,
+  "total_semantic": 3
+}

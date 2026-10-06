@@ -1,0 +1,193 @@
+{
+  "file": "ddmst",
+  "type": "xlsx",
+  "sheets": [
+    {
+      "sheet": "ddmst.xls",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {
+          "2": "GORDON GROWTH MODEL"
+        },
+        "row_label_count": 0,
+        "col_label_count": 1
+      },
+      "formulas": [
+        {
+          "cell": "C33",
+          "formula": "=IF(D28>10%,\"This is high for a stable growth rate\",\"\")",
+          "semantic": "=IF(D28>10%,\"This is high for a stable growth rate\",\"\")"
+        },
+        {
+          "cell": "C34",
+          "formula": "=IF(D24>1.5,\"This Beta is high for a stable firm\",\" \")",
+          "semantic": "=IF(D24>1.5,\"This Beta is high for a stable firm\",\" \")"
+        },
+        {
+          "cell": "C35",
+          "formula": "=IF(D19<0.2,\"Payout ratio is low for a stable firm\",\" \")",
+          "semantic": "=IF(D19<0.2,\"Payout ratio is low for a stable firm\",\" \")"
+        },
+        {
+          "cell": "D39",
+          "formula": "=D18*D19",
+          "semantic": "=D18*D19"
+        },
+        {
+          "cell": "D41",
+          "formula": "=IF(F21=\"Yes\",D22,D25+D24*D26)",
+          "semantic": "=IF(F21=\"Yes\",D22,D25+D24*D26)"
+        },
+        {
+          "cell": "D42",
+          "formula": "=D28",
+          "semantic": "=D28"
+        },
+        {
+          "cell": "E42",
+          "formula": "=IF(D42>0.1,\"This is high for an infinite growth rate. Check it\",\" \")",
+          "semantic": "=IF(D42>0.1,\"This is high for an infinite growth rate. Check it\",\" \")"
+        },
+        {
+          "cell": "F44",
+          "formula": "=D39*(1+D42)/(D41-D42)",
+          "semantic": "=D39*(1+D42)/(D41-D42)"
+        },
+        {
+          "cell": "B48",
+          "formula": "=D42+2%",
+          "semantic": "=D42+2%"
+        },
+        {
+          "cell": "C48",
+          "formula": "=$D$39*(1+B48)/($D$41-B48)",
+          "semantic": "=[D39]*(1+[GORDON GROWTH MODEL])/([D41]-[GORDON GROWTH MODEL])"
+        },
+        {
+          "cell": "B49",
+          "formula": "=D42+1%",
+          "semantic": "=D42+1%"
+        },
+        {
+          "cell": "C49",
+          "formula": "=$D$39*(1+B49)/($D$41-B49)",
+          "semantic": "=[D39]*(1+[GORDON GROWTH MODEL])/([D41]-[GORDON GROWTH MODEL])"
+        },
+        {
+          "cell": "B50",
+          "formula": "=D42",
+          "semantic": "=D42"
+        },
+        {
+          "cell": "C50",
+          "formula": "=$D$39*(1+B50)/($D$41-B50)",
+          "semantic": "=[D39]*(1+[GORDON GROWTH MODEL])/([D41]-[GORDON GROWTH MODEL])"
+        },
+        {
+          "cell": "B51",
+          "formula": "=D42-1%",
+          "semantic": "=D42-1%"
+        },
+        {
+          "cell": "C51",
+          "formula": "=$D$39*(1+B51)/($D$41-B51)",
+          "semantic": "=[D39]*(1+[GORDON GROWTH MODEL])/([D41]-[GORDON GROWTH MODEL])"
+        },
+        {
+          "cell": "B52",
+          "formula": "=D42-2%",
+          "semantic": "=D42-2%"
+        },
+        {
+          "cell": "C52",
+          "formula": "=$D$39*(1+B52)/($D$41-B52)",
+          "semantic": "=[D39]*(1+[GORDON GROWTH MODEL])/([D41]-[GORDON GROWTH MODEL])"
+        },
+        {
+          "cell": "B53",
+          "formula": "=D42-3%",
+          "semantic": "=D42-3%"
+        },
+        {
+          "cell": "C53",
+          "formula": "=$D$39*(1+B53)/($D$41-B53)",
+          "semantic": "=[D39]*(1+[GORDON GROWTH MODEL])/([D41]-[GORDON GROWTH MODEL])"
+        },
+        {
+          "cell": "B54",
+          "formula": "=D42-4%",
+          "semantic": "=D42-4%"
+        },
+        {
+          "cell": "C54",
+          "formula": "=$D$39*(1+B54)/($D$41-B54)",
+          "semantic": "=[D39]*(1+[GORDON GROWTH MODEL])/([D41]-[GORDON GROWTH MODEL])"
+        },
+        {
+          "cell": "B55",
+          "formula": "=D42-5%",
+          "semantic": "=D42-5%"
+        },
+        {
+          "cell": "C55",
+          "formula": "=$D$39*(1+B55)/($D$41-B55)",
+          "semantic": "=[D39]*(1+[GORDON GROWTH MODEL])/([D41]-[GORDON GROWTH MODEL])"
+        },
+        {
+          "cell": "B56",
+          "formula": "=D42-6%",
+          "semantic": "=D42-6%"
+        },
+        {
+          "cell": "C56",
+          "formula": "=$D$39*(1+B56)/($D$41-B56)",
+          "semantic": "=[D39]*(1+[GORDON GROWTH MODEL])/([D41]-[GORDON GROWTH MODEL])"
+        }
+      ],
+      "semantic_formulas": [
+        {
+          "cell": "C48",
+          "semantic": "=[D39]*(1+[GORDON GROWTH MODEL])/([D41]-[GORDON GROWTH MODEL])"
+        },
+        {
+          "cell": "C49",
+          "semantic": "=[D39]*(1+[GORDON GROWTH MODEL])/([D41]-[GORDON GROWTH MODEL])"
+        },
+        {
+          "cell": "C50",
+          "semantic": "=[D39]*(1+[GORDON GROWTH MODEL])/([D41]-[GORDON GROWTH MODEL])"
+        },
+        {
+          "cell": "C51",
+          "semantic": "=[D39]*(1+[GORDON GROWTH MODEL])/([D41]-[GORDON GROWTH MODEL])"
+        },
+        {
+          "cell": "C52",
+          "semantic": "=[D39]*(1+[GORDON GROWTH MODEL])/([D41]-[GORDON GROWTH MODEL])"
+        },
+        {
+          "cell": "C53",
+          "semantic": "=[D39]*(1+[GORDON GROWTH MODEL])/([D41]-[GORDON GROWTH MODEL])"
+        },
+        {
+          "cell": "C54",
+          "semantic": "=[D39]*(1+[GORDON GROWTH MODEL])/([D41]-[GORDON GROWTH MODEL])"
+        },
+        {
+          "cell": "C55",
+          "semantic": "=[D39]*(1+[GORDON GROWTH MODEL])/([D41]-[GORDON GROWTH MODEL])"
+        },
+        {
+          "cell": "C56",
+          "semantic": "=[D39]*(1+[GORDON GROWTH MODEL])/([D41]-[GORDON GROWTH MODEL])"
+        }
+      ],
+      "formula_count": 26,
+      "semantic_count": 9
+    }
+  ],
+  "total_formulas": 26,
+  "total_semantic": 9
+}

@@ -1,5 +1,11 @@
 # CAS-003 — Entity Design
 
+> ⚠️ CORRECTION 2026-10-06: Previous "VAS 03 (TT200/99)" was WRONG throughout.
+> - VAS 03 = Tài sản cố định hữu hình (QĐ 149/2001) — NOT cash flow
+> - TT200/99 does not exist (no such circular)
+> - Cash flow statement standard = VAS 24 (QĐ 100/2005/QĐ-BTC)
+> - Accounting guidance: TT 133/2016/TT-BTC (active) or TT 200/2014/TT-BTC (superseded)
+
 **Screen:** Báo cáo Lưu chuyển Tiền tệ (B03)
 **Bounded Context:** Cash Flow (CF) — BC-14 (Portfolio NAV / Liquidity)
 **Spec:** `../SPEC.md` §5, §9 · Domain: `../domain/design.md`
@@ -13,7 +19,7 @@
 | id | UUID | PK, auto | Report identity | system |
 | periodId | string | required, FK | Kỳ báo cáo (KyBaoCao) | BCTC import |
 | method | PhuongPhap | required | TT (Trực tiếp) / GT (Gián tiếp) | user/input |
-| accountingStandard | CheDoKeToan | required | VAS 03 (TT200/99) | SET-SYS-01 |
+| accountingStandard | CheDoKeToan | required | VAS 24 (QĐ 100/2005/QĐ-BTC) | SET-SYS-01 |
 | companyHeader | CompanyHeader | required | Tên DN, MST, địa chỉ | SET-SYS-01 |
 | cashBeginning | MonetaryAmount | required | Tiền đầu kỳ (111+112) | B01 lines |
 | cashEnding | MonetaryAmount | required | Tiền cuối kỳ (111+112) | B01 lines |
@@ -30,13 +36,13 @@
 |---|---|---|---|---|
 | id | UUID | PK, auto | Row identity | system |
 | reportId | UUID | FK, required | Parent B03Report | FK |
-| group | B03Group | required | I / II / III | VAS 03 |
-| code | string | required | Mã dòng B03 (VD: "01", "02") | VAS 03 |
-| label | string | required | Nhãn tiếng Việt | VAS 03 |
+| group | B03Group | required | I / II / III | VAS 24 |
+| code | string | required | Mã dòng B03 (VD: "01", "02") | VAS 24 |
+| label | string | required | Nhãn tiếng Việt | VAS 24 |
 | currentYear | MonetaryAmount | nullable | Giá trị năm nay | BCTC |
 | priorYear | MonetaryAmount | nullable | Giá trị năm trước | BCTC |
-| isTotal | boolean | default false | Là dòng tổng cộng? | VAS 03 |
-| displayOrder | integer | required | Thứ tự hiển thị | VAS 03 |
+| isTotal | boolean | default false | Là dòng tổng cộng? | VAS 24 |
+| displayOrder | integer | required | Thứ tự hiển thị | VAS 24 |
 
 ---
 
@@ -72,7 +78,7 @@
 
 | Field | Type | Description |
 |---|---|---|
-| value | string | TT200/99 / ThongTu133 |
+| value | string | TT133_2016 / TT200_2014 |
 | label | string | Nhãn |
 
 ### DongTienKD (Nhóm I)
@@ -165,8 +171,8 @@
 
 | Value | i18n | Description |
 |---|---|---|
-| TT200_99 | TT 200/99 | Thông tư 200/99-BTC |
-| THONGTU133 | TT 133 | Thông tư 133/2016/TT-BTC |
+| TT200_2014 | TT 200/2014 | Thông tư 200/2014/TT-BTC (superseded) |
+| TT133_2016 | TT 133 | Thông tư 133/2016/TT-BTC (active) |
 
 ---
 
@@ -222,4 +228,4 @@ B03Report (aggregate root)
 - **B01**: TienDauKy, TienCuoiKy (111+112)
 - **SET-SYS-01**: CompanyHeader (tên DN, MST, địa chỉ)
 - **CF-01**: Cross-check TienCuoiKy vs SoDuHienTai
-- **BC Reference:** BC-14 (Cash Flow Statement — VAS 03 standard format)
+- **BC Reference:** BC-14 (Cash Flow Statement — VAS 24 (QĐ 100/2005/QĐ-BTC) standard format)

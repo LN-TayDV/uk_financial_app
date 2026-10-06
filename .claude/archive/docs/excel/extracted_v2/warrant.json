@@ -1,0 +1,197 @@
+{
+  "file": "warrant",
+  "type": "xlsx",
+  "sheets": [
+    {
+      "sheet": "Warrant Valuation",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {
+          "1": "Valuing Management Options or Warrants when there is dilution",
+          "2": "This program is designed to value options, the exercise of which can create more shares and thus affect the stock price. This is the case",
+          "3": "with warrants and management options. It is also the case with convertible bonds. As a general rule, using an unadjusted",
+          "4": "option pricing model to value these options will overstate their value.",
+          "5": "Note: Before you run this program, check under preferences (under tools), and calculations, and ensure that  there is a check against the iteration",
+          "6": "box. You will get a circular reasoning warning, but this program needs circular reasoning to compute the option value.",
+          "8": "Enter the current stock price =",
+          "9": "Enter the strike price on the option =",
+          "10": "Enter the expiration of the option =",
+          "11": "Enter the standard deviation in stock prices =",
+          "12": "Enter the annualized dividend yield on stock =",
+          "13": "Enter the treasury bond rate =",
+          "14": "Enter the number of warrants (options) outstanding =",
+          "15": "Enter the number of shares outstanding =",
+          "18": "VALUING WARRANTS WHEN THERE IS DILUTION",
+          "19": "Stock Price=",
+          "20": "Strike Price=",
+          "21": "Adjusted S =",
+          "22": "Adjusted K=",
+          "23": "Expiration (in years) =",
+          "26": "d1 =",
+          "27": "N (d1) =",
+          "29": "d2 =",
+          "30": "N (d2) =",
+          "32": "Value of the call ="
+        },
+        "col_labels": {
+          "1": "Valuing Management Options or Warrants when there is dilution"
+        },
+        "row_label_count": 25,
+        "col_label_count": 1
+      },
+      "formulas": [
+        {
+          "cell": "C19",
+          "formula": "=D8",
+          "semantic": "=[Enter the current stock price =]"
+        },
+        {
+          "cell": "F19",
+          "formula": "=D14",
+          "semantic": "=[Enter the number of warrants (options) outstanding =]"
+        },
+        {
+          "cell": "C20",
+          "formula": "=D9",
+          "semantic": "=[Enter the strike price on the option =]"
+        },
+        {
+          "cell": "F20",
+          "formula": "=D15",
+          "semantic": "=[Enter the number of shares outstanding =]"
+        },
+        {
+          "cell": "C21",
+          "formula": "=(C19*F20+C32*F19)/(F20+F19)",
+          "semantic": "=([Stock Price=]*[Strike Price=]+[Value of the call =]*[Stock Price=])/([Strike Price=]+[Stock Price=])"
+        },
+        {
+          "cell": "F21",
+          "formula": "=D13",
+          "semantic": "=[Enter the treasury bond rate =]"
+        },
+        {
+          "cell": "C22",
+          "formula": "=C20",
+          "semantic": "=[Strike Price=]"
+        },
+        {
+          "cell": "F22",
+          "formula": "=D11^2",
+          "semantic": "=[Enter the standard deviation in stock prices =]^2"
+        },
+        {
+          "cell": "C23",
+          "formula": "=D10",
+          "semantic": "=[Enter the expiration of the option =]"
+        },
+        {
+          "cell": "F23",
+          "formula": "=D12",
+          "semantic": "=[Enter the annualized dividend yield on stock =]"
+        },
+        {
+          "cell": "F24",
+          "formula": "=F21-F23",
+          "semantic": "=[Adjusted S =]-[Expiration (in years) =]"
+        },
+        {
+          "cell": "B26",
+          "formula": "=(LN(C21/C22)+(F24+(F22/2))*C23)/(((F22)^(0.5))*(C23^0.5))",
+          "semantic": "=(LN([Adjusted S =]/[Adjusted K=])+(F24+([Adjusted K=]/2))*[Expiration (in years) =])/((([Adjusted K=])^(0.5))*([Expiration (in years) =]^0.5))"
+        },
+        {
+          "cell": "B27",
+          "formula": "=NORMSDIST(B26)",
+          "semantic": "=NORMSDIST([d1 =])"
+        },
+        {
+          "cell": "B29",
+          "formula": "=B26-((F22^0.5)*(C23^(0.5)))",
+          "semantic": "=[d1 =]-(([Adjusted K=]^0.5)*([Expiration (in years) =]^(0.5)))"
+        },
+        {
+          "cell": "B30",
+          "formula": "=NORMSDIST(B29)",
+          "semantic": "=NORMSDIST([d2 =])"
+        },
+        {
+          "cell": "C32",
+          "formula": "=((EXP((0-F23)*C23))*C21*B27-C22*(EXP((0-F21)*C23))*B30)",
+          "semantic": "=((EXP((0-[Expiration (in years) =])*[Expiration (in years) =]))*[Adjusted S =]*[N (d1) =]-[Adjusted K=]*(EXP((0-[Adjusted S =])*[Expiration (in years) =]))*[N (d2) =])"
+        }
+      ],
+      "semantic_formulas": [
+        {
+          "cell": "C19",
+          "semantic": "=[Enter the current stock price =]"
+        },
+        {
+          "cell": "F19",
+          "semantic": "=[Enter the number of warrants (options) outstanding =]"
+        },
+        {
+          "cell": "C20",
+          "semantic": "=[Enter the strike price on the option =]"
+        },
+        {
+          "cell": "F20",
+          "semantic": "=[Enter the number of shares outstanding =]"
+        },
+        {
+          "cell": "C21",
+          "semantic": "=([Stock Price=]*[Strike Price=]+[Value of the call =]*[Stock Price=])/([Strike Price=]+[Stock Price=])"
+        },
+        {
+          "cell": "F21",
+          "semantic": "=[Enter the treasury bond rate =]"
+        },
+        {
+          "cell": "C22",
+          "semantic": "=[Strike Price=]"
+        },
+        {
+          "cell": "F22",
+          "semantic": "=[Enter the standard deviation in stock prices =]^2"
+        },
+        {
+          "cell": "C23",
+          "semantic": "=[Enter the expiration of the option =]"
+        },
+        {
+          "cell": "F23",
+          "semantic": "=[Enter the annualized dividend yield on stock =]"
+        },
+        {
+          "cell": "F24",
+          "semantic": "=[Adjusted S =]-[Expiration (in years) =]"
+        },
+        {
+          "cell": "B26",
+          "semantic": "=(LN([Adjusted S =]/[Adjusted K=])+(F24+([Adjusted K=]/2))*[Expiration (in years) =])/((([Adjusted K=])^(0.5))*([Expiration (in years) =]^0.5))"
+        },
+        {
+          "cell": "B27",
+          "semantic": "=NORMSDIST([d1 =])"
+        },
+        {
+          "cell": "B29",
+          "semantic": "=[d1 =]-(([Adjusted K=]^0.5)*([Expiration (in years) =]^(0.5)))"
+        },
+        {
+          "cell": "B30",
+          "semantic": "=NORMSDIST([d2 =])"
+        },
+        {
+          "cell": "C32",
+          "semantic": "=((EXP((0-[Expiration (in years) =])*[Expiration (in years) =]))*[Adjusted S =]*[N (d1) =]-[Adjusted K=]*(EXP((0-[Adjusted S =])*[Expiration (in years) =]))*[N (d2) =])"
+        }
+      ],
+      "formula_count": 16,
+      "semantic_count": 16
+    }
+  ],
+  "total_formulas": 16,
+  "total_semantic": 16
+}

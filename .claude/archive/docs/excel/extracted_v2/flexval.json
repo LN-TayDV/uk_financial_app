@@ -1,0 +1,374 @@
+{
+  "file": "flexval",
+  "type": "xlsx",
+  "sheets": [
+    {
+      "sheet": "Reinvestment Needs",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {
+          "1": "Year",
+          "2": "1",
+          "3": "2",
+          "4": "3",
+          "5": "4",
+          "6": "5",
+          "7": "6",
+          "8": "7",
+          "9": "8",
+          "10": "9",
+          "11": "10",
+          "13": "Average Reinvestment Need as % of Value =",
+          "14": "Standard Deviation in reinvestment needs ="
+        },
+        "col_labels": {
+          "1": "Year",
+          "2": "Reinvestment Needs",
+          "3": "Firm Value",
+          "4": "Reinvestment Needs as percent of Firm Value",
+          "5": "ln(Reinvestment Needs)"
+        },
+        "row_label_count": 13,
+        "col_label_count": 5
+      },
+      "formulas": [
+        {
+          "cell": "D2",
+          "formula": "=B2/C2",
+          "semantic": "=[Reinvestment Needs × 1]/[Firm Value × 1]"
+        },
+        {
+          "cell": "E2",
+          "formula": "=IF(B2>0,LN(D2),0)",
+          "semantic": "=IF([Reinvestment Needs × 1]>0,LN([Reinvestment Needs as percent of Firm Value × 1]),0)"
+        },
+        {
+          "cell": "D3",
+          "formula": "=B3/C3",
+          "semantic": "=[Reinvestment Needs × 2]/[Firm Value × 2]"
+        },
+        {
+          "cell": "E3",
+          "formula": "=IF(B3>0,LN(D3),0)",
+          "semantic": "=IF([Reinvestment Needs × 2]>0,LN([Reinvestment Needs as percent of Firm Value × 2]),0)"
+        },
+        {
+          "cell": "D4",
+          "formula": "=B4/C4",
+          "semantic": "=[Reinvestment Needs × 3]/[Firm Value × 3]"
+        },
+        {
+          "cell": "E4",
+          "formula": "=IF(B4>0,LN(D4),0)",
+          "semantic": "=IF([Reinvestment Needs × 3]>0,LN([Reinvestment Needs as percent of Firm Value × 3]),0)"
+        },
+        {
+          "cell": "D5",
+          "formula": "=B5/C5",
+          "semantic": "=[Reinvestment Needs × 4]/[Firm Value × 4]"
+        },
+        {
+          "cell": "E5",
+          "formula": "=IF(B5>0,LN(D5),0)",
+          "semantic": "=IF([Reinvestment Needs × 4]>0,LN([Reinvestment Needs as percent of Firm Value × 4]),0)"
+        },
+        {
+          "cell": "D6",
+          "formula": "=B6/C6",
+          "semantic": "=[Reinvestment Needs × 5]/[Firm Value × 5]"
+        },
+        {
+          "cell": "E6",
+          "formula": "=IF(B6>0,LN(D6),0)",
+          "semantic": "=IF([Reinvestment Needs × 5]>0,LN([Reinvestment Needs as percent of Firm Value × 5]),0)"
+        },
+        {
+          "cell": "D7",
+          "formula": "=B7/C7",
+          "semantic": "=[Reinvestment Needs × 6]/[Firm Value × 6]"
+        },
+        {
+          "cell": "E7",
+          "formula": "=IF(B7>0,LN(D7),0)",
+          "semantic": "=IF([Reinvestment Needs × 6]>0,LN([Reinvestment Needs as percent of Firm Value × 6]),0)"
+        },
+        {
+          "cell": "D8",
+          "formula": "=B8/C8",
+          "semantic": "=[Reinvestment Needs × 7]/[Firm Value × 7]"
+        },
+        {
+          "cell": "E8",
+          "formula": "=IF(B8>0,LN(D8),0)",
+          "semantic": "=IF([Reinvestment Needs × 7]>0,LN([Reinvestment Needs as percent of Firm Value × 7]),0)"
+        },
+        {
+          "cell": "D9",
+          "formula": "=B9/C9",
+          "semantic": "=[Reinvestment Needs × 8]/[Firm Value × 8]"
+        },
+        {
+          "cell": "E9",
+          "formula": "=IF(B9>0,LN(D9),0)",
+          "semantic": "=IF([Reinvestment Needs × 8]>0,LN([Reinvestment Needs as percent of Firm Value × 8]),0)"
+        },
+        {
+          "cell": "D10",
+          "formula": "=B10/C10",
+          "semantic": "=[Reinvestment Needs × 9]/[Firm Value × 9]"
+        },
+        {
+          "cell": "E10",
+          "formula": "=IF(B10>0,LN(D10),0)",
+          "semantic": "=IF([Reinvestment Needs × 9]>0,LN([Reinvestment Needs as percent of Firm Value × 9]),0)"
+        },
+        {
+          "cell": "D11",
+          "formula": "=B11/C11",
+          "semantic": "=[Reinvestment Needs × 10]/[Firm Value × 10]"
+        },
+        {
+          "cell": "E11",
+          "formula": "=IF(B11>0,LN(D11),0)",
+          "semantic": "=IF([Reinvestment Needs × 10]>0,LN([Reinvestment Needs as percent of Firm Value × 10]),0)"
+        },
+        {
+          "cell": "D13",
+          "formula": "=AVERAGE(D2:D11)",
+          "semantic": "=AVERAGE([Reinvestment Needs as percent of Firm Value × 1]:[Reinvestment Needs as percent of Firm Value × 10])"
+        },
+        {
+          "cell": "E14",
+          "formula": "=STDEV(E2:E11)",
+          "semantic": "=STDEV([ln(Reinvestment Needs) × 1]:[ln(Reinvestment Needs) × 10])"
+        }
+      ],
+      "semantic_formulas": [
+        {
+          "cell": "D2",
+          "semantic": "=[Reinvestment Needs × 1]/[Firm Value × 1]"
+        },
+        {
+          "cell": "E2",
+          "semantic": "=IF([Reinvestment Needs × 1]>0,LN([Reinvestment Needs as percent of Firm Value × 1]),0)"
+        },
+        {
+          "cell": "D3",
+          "semantic": "=[Reinvestment Needs × 2]/[Firm Value × 2]"
+        },
+        {
+          "cell": "E3",
+          "semantic": "=IF([Reinvestment Needs × 2]>0,LN([Reinvestment Needs as percent of Firm Value × 2]),0)"
+        },
+        {
+          "cell": "D4",
+          "semantic": "=[Reinvestment Needs × 3]/[Firm Value × 3]"
+        },
+        {
+          "cell": "E4",
+          "semantic": "=IF([Reinvestment Needs × 3]>0,LN([Reinvestment Needs as percent of Firm Value × 3]),0)"
+        },
+        {
+          "cell": "D5",
+          "semantic": "=[Reinvestment Needs × 4]/[Firm Value × 4]"
+        },
+        {
+          "cell": "E5",
+          "semantic": "=IF([Reinvestment Needs × 4]>0,LN([Reinvestment Needs as percent of Firm Value × 4]),0)"
+        },
+        {
+          "cell": "D6",
+          "semantic": "=[Reinvestment Needs × 5]/[Firm Value × 5]"
+        },
+        {
+          "cell": "E6",
+          "semantic": "=IF([Reinvestment Needs × 5]>0,LN([Reinvestment Needs as percent of Firm Value × 5]),0)"
+        },
+        {
+          "cell": "D7",
+          "semantic": "=[Reinvestment Needs × 6]/[Firm Value × 6]"
+        },
+        {
+          "cell": "E7",
+          "semantic": "=IF([Reinvestment Needs × 6]>0,LN([Reinvestment Needs as percent of Firm Value × 6]),0)"
+        },
+        {
+          "cell": "D8",
+          "semantic": "=[Reinvestment Needs × 7]/[Firm Value × 7]"
+        },
+        {
+          "cell": "E8",
+          "semantic": "=IF([Reinvestment Needs × 7]>0,LN([Reinvestment Needs as percent of Firm Value × 7]),0)"
+        },
+        {
+          "cell": "D9",
+          "semantic": "=[Reinvestment Needs × 8]/[Firm Value × 8]"
+        },
+        {
+          "cell": "E9",
+          "semantic": "=IF([Reinvestment Needs × 8]>0,LN([Reinvestment Needs as percent of Firm Value × 8]),0)"
+        },
+        {
+          "cell": "D10",
+          "semantic": "=[Reinvestment Needs × 9]/[Firm Value × 9]"
+        },
+        {
+          "cell": "E10",
+          "semantic": "=IF([Reinvestment Needs × 9]>0,LN([Reinvestment Needs as percent of Firm Value × 9]),0)"
+        },
+        {
+          "cell": "D11",
+          "semantic": "=[Reinvestment Needs × 10]/[Firm Value × 10]"
+        },
+        {
+          "cell": "E11",
+          "semantic": "=IF([Reinvestment Needs × 10]>0,LN([Reinvestment Needs as percent of Firm Value × 10]),0)"
+        },
+        {
+          "cell": "D13",
+          "semantic": "=AVERAGE([Reinvestment Needs as percent of Firm Value × 1]:[Reinvestment Needs as percent of Firm Value × 10])"
+        },
+        {
+          "cell": "E14",
+          "semantic": "=STDEV([ln(Reinvestment Needs) × 1]:[ln(Reinvestment Needs) × 10])"
+        }
+      ],
+      "formula_count": 22,
+      "semantic_count": 22
+    },
+    {
+      "sheet": "Value of Flexibility",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {
+          "1": "VALUING FINANCIAL FLEXIBILITY",
+          "3": "This program calculates the value of financial flexibility",
+          "4": "on an annualized basis. It can be used to",
+          "5": "determine if firms should maintain excess debt capacity.",
+          "33": "Output",
+          "34": "Stock Price=",
+          "35": "Strike Price=",
+          "36": "Expiration (in years) =",
+          "37": "Annual Excess Return=",
+          "38": "Maximum Flexibility =",
+          "47": "Value of the call ="
+        },
+        "col_labels": {
+          "1": "VALUING FINANCIAL FLEXIBILITY"
+        },
+        "row_label_count": 11,
+        "col_label_count": 1
+      },
+      "formulas": [
+        {
+          "cell": "C34",
+          "formula": "=F19",
+          "semantic": "=F19"
+        },
+        {
+          "cell": "G34",
+          "formula": "=F27",
+          "semantic": "=F27"
+        },
+        {
+          "cell": "C35",
+          "formula": "=F24",
+          "semantic": "=F24"
+        },
+        {
+          "cell": "G35",
+          "formula": "=F21^2",
+          "semantic": "=F21^2"
+        },
+        {
+          "cell": "C37",
+          "formula": "=F31-F30",
+          "semantic": "=F31-F30"
+        },
+        {
+          "cell": "G37",
+          "formula": "=F30",
+          "semantic": "=F30"
+        },
+        {
+          "cell": "C38",
+          "formula": "=F25",
+          "semantic": "=F25"
+        },
+        {
+          "cell": "C41",
+          "formula": "=(LN(C34/C35)+(G34-G36+(G35/2))*C36)/(((G35)^(0.5))*(C36^0.5))",
+          "semantic": "=(LN([Stock Price=]/[Strike Price=])+([Stock Price=]-[Expiration (in years) =]+([Strike Price=]/2))*[Expiration (in years) =])/((([Strike Price=])^(0.5))*([Expiration (in years) =]^0.5))"
+        },
+        {
+          "cell": "F41",
+          "formula": "=(LN(C34/C38)+(G34-G36+(G35/2))*C36)/(((G35)^(0.5))*(C36^0.5))",
+          "semantic": "=(LN([Stock Price=]/[Maximum Flexibility =])+([Stock Price=]-[Expiration (in years) =]+([Strike Price=]/2))*[Expiration (in years) =])/((([Strike Price=])^(0.5))*([Expiration (in years) =]^0.5))"
+        },
+        {
+          "cell": "C42",
+          "formula": "=NORMSDIST(C41)",
+          "semantic": "=NORMSDIST(C41)"
+        },
+        {
+          "cell": "F42",
+          "formula": "=NORMSDIST(F41)",
+          "semantic": "=NORMSDIST(F41)"
+        },
+        {
+          "cell": "C44",
+          "formula": "=C41-((G35^0.5)*(C36^(0.5)))",
+          "semantic": "=C41-(([Strike Price=]^0.5)*([Expiration (in years) =]^(0.5)))"
+        },
+        {
+          "cell": "F44",
+          "formula": "=F41-((G35^0.5)*(C36^(0.5)))",
+          "semantic": "=F41-(([Strike Price=]^0.5)*([Expiration (in years) =]^(0.5)))"
+        },
+        {
+          "cell": "C45",
+          "formula": "=NORMSDIST(C44)",
+          "semantic": "=NORMSDIST(C44)"
+        },
+        {
+          "cell": "F45",
+          "formula": "=NORMSDIST(F44)",
+          "semantic": "=NORMSDIST(F44)"
+        },
+        {
+          "cell": "E47",
+          "formula": "=(((EXP((0-G36)*C36))*C34*C42-C35*(EXP((0-G34)*C36))*C45)-((EXP((0-G36)*C36))*C34*F42-C38*(EXP((0-G34)*C36))*F45))*C37/G37",
+          "semantic": "=(((EXP((0-[Expiration (in years) =])*[Expiration (in years) =]))*[Stock Price=]*C42-[Strike Price=]*(EXP((0-[Stock Price=])*[Expiration (in years) =]))*C45)-((EXP((0-[Expiration (in years) =])*[Expiration (in years) =]))*[Stock Price=]*F42-[Maximum Flexibility =]*(EXP((0-[Stock Price=])*[Expiration (in years) =]))*F45))*[Annual Excess Return=]/[Annual Excess Return=]"
+        }
+      ],
+      "semantic_formulas": [
+        {
+          "cell": "C41",
+          "semantic": "=(LN([Stock Price=]/[Strike Price=])+([Stock Price=]-[Expiration (in years) =]+([Strike Price=]/2))*[Expiration (in years) =])/((([Strike Price=])^(0.5))*([Expiration (in years) =]^0.5))"
+        },
+        {
+          "cell": "F41",
+          "semantic": "=(LN([Stock Price=]/[Maximum Flexibility =])+([Stock Price=]-[Expiration (in years) =]+([Strike Price=]/2))*[Expiration (in years) =])/((([Strike Price=])^(0.5))*([Expiration (in years) =]^0.5))"
+        },
+        {
+          "cell": "C44",
+          "semantic": "=C41-(([Strike Price=]^0.5)*([Expiration (in years) =]^(0.5)))"
+        },
+        {
+          "cell": "F44",
+          "semantic": "=F41-(([Strike Price=]^0.5)*([Expiration (in years) =]^(0.5)))"
+        },
+        {
+          "cell": "E47",
+          "semantic": "=(((EXP((0-[Expiration (in years) =])*[Expiration (in years) =]))*[Stock Price=]*C42-[Strike Price=]*(EXP((0-[Stock Price=])*[Expiration (in years) =]))*C45)-((EXP((0-[Expiration (in years) =])*[Expiration (in years) =]))*[Stock Price=]*F42-[Maximum Flexibility =]*(EXP((0-[Stock Price=])*[Expiration (in years) =]))*F45))*[Annual Excess Return=]/[Annual Excess Return=]"
+        }
+      ],
+      "formula_count": 16,
+      "semantic_count": 5
+    }
+  ],
+  "total_formulas": 38,
+  "total_semantic": 27
+}

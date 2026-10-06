@@ -23,7 +23,7 @@ Tax lot list displayed with cost basis and holding period per lot.
 1. User opens TAX-001 screen or clicks the Tax Lots tab.
 2. System loads the current portfolio's holdings.
 3. System retrieves all TaxLot entities for each security position.
-4. System calculates HoldingStatus for each lot based on acquisition date (long-term: held > 12 months per VAS 08; short-term: held <= 12 months).
+4. System calculates HoldingStatus for each lot based on acquisition date (long-term: held > 12 months per TT 111/2013; short-term: held <= 12 months).
 5. System calculates TaxCostBasis, UnrealizedGain, and RealizedGain for each lot.
 6. System displays the tax lot table with columns: Security Name, Acquisition Date, Quantity, Cost Basis, Current Market Value, Unrealized Gain/Loss, Holding Period, Holding Status.
 7. System renders the table sorted by security name, then by acquisition date.
@@ -56,7 +56,7 @@ Tax lot list displayed with cost basis and holding period per lot.
 
 | Rule ID | Rule |
 |---|---|
-| BR-TAX-001 | Long-term holding period is defined as greater than 12 months from acquisition date per VAS 08/2006-BTC |
+| BR-TAX-001 | Long-term holding period is defined as greater than 12 months from acquisition date per TT 111/2013/TT-BTC |
 | BR-TAX-002 | TaxCostBasis is calculated using FIFO method unless specific lot identification is selected |
 | BR-TAX-003 | UnrealizedGain equals CurrentMarketValue minus TaxCostBasis |
 | BR-TAX-004 | TaxLot is created when an order fill (ORD-001) is posted |
@@ -64,4 +64,4 @@ Tax lot list displayed with cost basis and holding period per lot.
 
 ## Notes
 
-Tax lot data is foundational for all downstream tax reporting. Cost basis calculations must comply with VAS 08/2006-BTC. Wash sale adjustments may affect the cost basis of replacement lots.
+Tax lot data is foundational for all downstream tax reporting. Cost basis calculations must comply with Thông tư 111/2013/TT-BTC. Wash sale adjustments may affect the cost basis of replacement lots.

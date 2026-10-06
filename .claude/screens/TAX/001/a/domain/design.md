@@ -17,7 +17,7 @@
 | **Business Logic Pattern** | Domain Model (Tax Lot tracking + Wash Sale rules)                    |
 | **Architecture**    | Layered (FE Vue-TS + BE Django DDD)                                            |
 | **Screen mapping**  | PFL-001 → TAX-001 (tax dashboard). TAX-001 → TAX-002 (report generation)      |
-| **Regulatory ref**  | VAS 08/2006-BTC §4.1 (holding term), §4.2.a (wash sale), §4.3 (TNCN 0.2%)     |
+| **Regulatory ref**  | Thông tư 111/2013/TT-BTC Điều 11.b.2 (TNCN 0.1% on gross proceeds)     |
 
 ---
 
@@ -39,17 +39,17 @@
 
 | Concept                       | Description                                                   | Regulatory ref   |
 |------------------------------|--------------------------------------------------------------|----------------|
-| **TaxLot**                   | Per-share purchase record for cost basis tracking             | VAS §4.1       |
-| **CostBasis**               | qty × average purchase price per lot                         | VAS §4.1       |
+| **TaxLot**                   | Per-share purchase record for cost basis tracking             | TT 111/2013 Điều 11.b.2 |
+| **CostBasis**               | qty × average purchase price per lot                         | TT 111/2013 Điều 11.b.2 |
 | **MarketValue**             | qty × current market price                                   | —              |
-| **GainLoss**                | marketValue - costBasis (realized or unrealized)             | VAS §4.1       |
-| **HoldingTerm**             | SHORT_TERM (<12 months) / LONG_TERM (>=12 months)             | VAS §4.1       |
-| **WashSale**               | Replacement purchase within 365 days of a loss sale          | VAS §4.2.a     |
-| **DisallowedLoss**         | Loss disallowed due to wash sale                             | VAS §4.2.a     |
+| **GainLoss**                | marketValue - costBasis (realized or unrealized)             | TT 111/2013 Điều 11.b.2 |
+| **HoldingTerm**             | SHORT_TERM (<12 months) / LONG_TERM (>=12 months)             | TT 111/2013 Điều 11.b.2 |
+| **WashSale**               | Replacement purchase within 365 days of a loss sale          | TT 111/2013 Điều 10/11 |
+| **DisallowedLoss**         | Loss disallowed due to wash sale                             | TT 111/2013 Điều 10/11 |
 | **HarvestingOpportunity**  | Security with unrealized loss suitable for tax-loss harvest   | —              |
-| **TaxLiability**           | Σ(realized_gain × 0.002) — 0.2% TNCN on Vietnam securities | VAS §4.3       |
-| **RealizedGain**           | Gain from closed tax lots (SELL)                             | VAS §4.1       |
-| **UnrealizedGain**         | Gain from open tax lots (position not yet sold)               | VAS §4.1       |
+| **TaxLiability**           | Σ(proceeds × 0.001) — 0.1% TNCN on Vietnam securities (gross proceeds) | TT 111/2013 Điều 11.b.2 |
+| **RealizedGain**           | Gain from closed tax lots (SELL)                             | TT 111/2013 Điều 11.b.2 |
+| **UnrealizedGain**         | Gain from open tax lots (position not yet sold)               | TT 111/2013 Điều 11.b.2 |
 
 ---
 
@@ -58,7 +58,7 @@
 ### TaxLiabilityVO
 ```typescript
 interface TaxLiabilityVO {
-  taxLiabilities: number;      // Σ(realized_gain × 0.002) — VAS §4.3
+  taxLiabilities: number;      // Σ(proceeds × 0.001) — TT 111/2013 Điều 11.b.2 (0.1% on gross proceeds)
   realizedGains: number;        // Σ(realized gains)
   unrealizedGains: number;      // Σ(unrealized gains) from PFL Positions
   paidTax: number;             // From TaxPayment entity
@@ -77,8 +77,8 @@ interface TaxLotVO {
   costBasis: number;            // qty × avgCost
   marketValue: number;          // qty × currentPrice
   gainLoss: number;             // marketValue - costBasis
-  holdingTerm: 'SHORT_TERM' | 'LONG_TERM';  // < 12 months / ≥ 12 months (VAS §4.1)
-  washStatus: 'WASHED' | 'NOT_WASHED';      // VAS §4.2.a
+  holdingTerm: 'SHORT_TERM' | 'LONG_TERM';  // < 12 months / ≥ 12 months (TT 111/2013 Điều 10)
+  washStatus: 'WASHED' | 'NOT_WASHED';      // TT 111/2013 Điều 10/11
   acquisitionDate: string;
 }
 ```
@@ -131,8 +131,8 @@ class TaxLot {
   adjustedCostBasis: number;   // Adjusted for wash sale disallowed losses
 
   // Computed
-  holdingTerm: 'SHORT_TERM' | 'LONG_TERM';  // VAS §4.1
-  washStatus: 'WASHED' | 'NOT_WASHED';      // VAS §4.2.a
+  holdingTerm: 'SHORT_TERM' | 'LONG_TERM';  // TT 111/2013 Điều 10
+  washStatus: 'WASHED' | 'NOT_WASHED';      // TT 111/2013 Điều 10/11
 
   // Methods
   calculateGainLoss(currentPrice: number): number;
@@ -166,7 +166,7 @@ class TaxSummary {
   year: number;
 
   // KPI aggregates
-  taxLiabilities: number;      // VAS §4.3: Σ(realized_gain × 0.002)
+  taxLiabilities: number;      // TT 111/2013 Điều 11.b.2: Σ(proceeds × 0.001)
   realizedGains: number;
   unrealizedGains: number;
   paidTax: number;
@@ -185,16 +185,16 @@ class TaxSummary {
 
 | ID           | Rule                                                                        | Severity    |
 |--------------|-----------------------------------------------------------------------------|-------------|
-| BR-TAX-001   | HoldingTerm = SHORT if acquisitionDate + 365 days > today (VAS §4.1)       | CRITICAL    |
-| BR-TAX-001b  | HoldingTerm = LONG if acquisitionDate + 365 days <= today (VAS §4.1)      | CRITICAL    |
-| BR-TAX-002   | Wash sale: BUY substantially identical security within 61 days before/after SELL at loss (VAS §4.2.a) | CRITICAL |
+| BR-TAX-001   | HoldingTerm = SHORT if acquisitionDate + 365 days > today (TT 111/2013 Điều 10)       | CRITICAL    |
+| BR-TAX-001b  | HoldingTerm = LONG if acquisitionDate + 365 days <= today (TT 111/2013 Điều 10)      | CRITICAL    |
+| BR-TAX-002   | Wash sale: BUY substantially identical security within 61 days before/after SELL at loss (TT 111/2013 Điều 10/11) | CRITICAL |
 | BR-TAX-003   | Disallowed loss = loss × (replaced quantity / original sale quantity)      | CRITICAL    |
-| BR-TAX-004   | Tax liability = Σ(realized_gains) × 0.002 (0.2% TNCN on securities)       | CRITICAL    |
+| BR-TAX-004   | Tax liability = Σ(proceeds) × 0.001 (0.1% TNCN on securities, gross proceeds)       | CRITICAL    |
 | BR-TAX-005   | TaxLot closed via FIFO (first-in-first-out) unless specific ID specified     | WARNING     |
 | BR-TAX-006   | Short-term losses offset short-term gains first; long-term offsets long-term | WARNING     |
 | BR-TAX-007   | Unrealized gain = TaxLot.marketValue - TaxLot.costBasis (open positions)   | WARNING     |
-| BR-TAX-008   | Wash sale period = 365 days (61 days × 6) per VAS §4.2.a interpretation   | CRITICAL    |
-| BR-TAX-009   | Replacement security must be "substantially identical" (VAS §4.2.a)        | WARNING     |
+| BR-TAX-008   | Wash sale period = 365 days (61 days × 6) per TT 111/2013 Điều 10/11 interpretation   | CRITICAL    |
+| BR-TAX-009   | Replacement security must be "substantially identical" (TT 111/2013 Điều 10/11)        | WARNING     |
 | BR-TAX-010   | Harvesting opportunity requires unrealized loss > threshold                  | WARNING     |
 
 ---
@@ -218,14 +218,14 @@ class TaxSummary {
 class TaxService {
   /**
    * UC-TAX-001: Get tax summary KPIs for portfolio
-   * VAS 08/2006-BTC §4.3
+   * Thông tư 111/2013/TT-BTC Điều 11.b.2 (0.1% on gross proceeds)
    * Sources: realized gains from PFL Transactions, unrealized from PFL Positions
    */
   getTaxSummary(portfolioId: string, year: number): TaxSummary;
 
   /**
    * UC-TAX-002: Get all tax lots for portfolio
-   * VAS §4.1 — cost basis tracking per acquisition
+   * TT 111/2013/TT-BTC Điều 11.b.2 — cost basis tracking per acquisition
    */
   getTaxLots(portfolioId: string): TaxLot[];
 
@@ -237,7 +237,7 @@ class TaxService {
 
   /**
    * UC-TAX-004: Get wash sales for portfolio
-   * VAS §4.2.a
+   * TT 111/2013 Điều 10/11 — wash sale rules
    */
   getWashSales(portfolioId: string): WashSale[];
 
@@ -276,7 +276,7 @@ SEC domain (Market Data):
 
 TAX-001 display:
   └─ TaxSummaryVO: realizedGains (from closed lots), unrealizedGains (from open lots)
-  └─ TaxLiability = Σ(realized_gains) × 0.002 (VAS §4.3)
+  └─ TaxLiability = Σ(proceeds) × 0.001 (TT 111/2013 Điều 11.b.2)
 ```
 
 ---
@@ -291,30 +291,30 @@ TAX-001 display:
 |---|---|---|---|---|---|---|---|---|
 | 1 | headerTitle | DISPLAY | Page title - Quản lý thuế | — | — | Static | — | — |
 | 2 | createReportBtn | COMMAND | GenerateTaxReport command — tạo báo cáo | — | UC-TAX-001 | LOADED | Click → TAX-002 | — |
-| 3 | kpiTaxLiabilities | KPI | TaxLiabilityVO — thuế phải nộp | TaxSummaryDTO.taxLiabilities | UC-TAX-001 | LOADING/LOADED | — | VAS §4.3 |
+| 3 | kpiTaxLiabilities | KPI | TaxLiabilityVO — thuế phải nộp | TaxSummaryDTO.taxLiabilities | UC-TAX-001 | LOADING/LOADED | — | TT 111/2013 Điều 11.b.2 |
 | 4 | kpiRealizedGains | KPI | RealizedGainVO — đã thực hiện | TaxSummaryDTO.realizedGains | UC-TAX-001 | LOADING/LOADED | — | — |
 | 5 | kpiUnrealizedGains | KPI | UnrealizedGainVO — chưa thực hiện | TaxSummaryDTO.unrealizedGains | UC-TAX-001 | LOADING/LOADED | — | — |
 | 6 | kpiPaidTax | KPI | TaxPaymentVO — thuế đã nộp | TaxSummaryDTO.paidTax | UC-TAX-001 | LOADING/LOADED | — | — |
-| 7 | tabTaxLots | NAVIGATION | TabNavItemVO — Tax Lots | — | UC-TAX-002 | LOADED | Click → Tax Lots tab | VAS §4.1 |
-| 8 | tabWashSales | NAVIGATION | TabNavItemVO — Wash Sales | — | UC-TAX-004 | LOADED | Click → Wash Sales tab | VAS §4.2 |
+| 7 | tabTaxLots | NAVIGATION | TabNavItemVO — Tax Lots | — | UC-TAX-002 | LOADED | Click → Tax Lots tab | TT 111/2013 Điều 10/11 |
+| 8 | tabWashSales | NAVIGATION | TabNavItemVO — Wash Sales | — | UC-TAX-004 | LOADED | Click → Wash Sales tab | TT 111/2013 Điều 10/11 |
 | 9 | tabHarvesting | NAVIGATION | TabNavItemVO — Harvesting | — | UC-TAX-005 | LOADED | Click → Harvesting tab | — |
 | 10 | tabReports | NAVIGATION | TabNavItemVO — Reports | — | UC-TAX-001 | LOADED | Click → Reports tab | — |
-| 11 | lotsTable | TABLE | TaxLotAggregate list | TaxLotDTO[] | UC-TAX-002 | LOADING/LOADED | — | VAS §4.1 |
+| 11 | lotsTable | TABLE | TaxLotAggregate list | TaxLotDTO[] | UC-TAX-002 | LOADING/LOADED | — | TT 111/2013 Điều 10/11 |
 | 12 | lotSymbol | TABLE-COL | Security.symbol — mã CK | TaxLotDTO.symbol | UC-TAX-002 | LOADED | — | — |
 | 13 | lotQuantity | TABLE-COL | TaxLot.quantity — số lượng | TaxLotDTO.quantity | UC-TAX-002 | LOADED | — | — |
-| 14 | lotCostBasis | TABLE-COL | TaxLot.costBasis — giá vốn | TaxLotDTO.costBasis | UC-TAX-002 | LOADED | — | VAS §4.1 |
-| 15 | lotMarketValue | TABLE-COL | TaxLot.marketValue — giá trị thị trường | TaxLotDTO.marketValue | UC-TAX-002 | LOADED | — | VAS §4.1 |
-| 16 | lotGainLoss | TABLE-COL | GainLossVO — lãi/lỗ | TaxLotDTO.gainLoss | UC-TAX-002 | LOADED | Color-coded +/- | VAS §4.1 |
-| 17 | lotHoldingTerm | TABLE-COL | HoldingTermVO — kỳ hạn | TaxLotDTO.holdingTerm | UC-TAX-002 | LOADED | Badge: SHORT/LONG | VAS §4.1 |
-| 18 | lotWashStatus | TABLE-COL | WashStatusVO — wash? | TaxLotDTO.washStatus | UC-TAX-002 | LOADED | Badge: WASHED/NOT_WASHED | VAS §4.2 |
-| 19 | washSalesTable | TABLE | WashSale entity list | WashSaleDTO[] | UC-TAX-004 | LOADED | — | VAS §4.2 |
+| 14 | lotCostBasis | TABLE-COL | TaxLot.costBasis — giá vốn | TaxLotDTO.costBasis | UC-TAX-002 | LOADED | — | TT 111/2013 Điều 10/11 |
+| 15 | lotMarketValue | TABLE-COL | TaxLot.marketValue — giá trị thị trường | TaxLotDTO.marketValue | UC-TAX-002 | LOADED | — | TT 111/2013 Điều 10/11 |
+| 16 | lotGainLoss | TABLE-COL | GainLossVO — lãi/lỗ | TaxLotDTO.gainLoss | UC-TAX-002 | LOADED | Color-coded +/- | TT 111/2013 Điều 10/11 |
+| 17 | lotHoldingTerm | TABLE-COL | HoldingTermVO — kỳ hạn | TaxLotDTO.holdingTerm | UC-TAX-002 | LOADED | Badge: SHORT/LONG | TT 111/2013 Điều 10/11 |
+| 18 | lotWashStatus | TABLE-COL | WashStatusVO — wash? | TaxLotDTO.washStatus | UC-TAX-002 | LOADED | Badge: WASHED/NOT_WASHED | TT 111/2013 Điều 10/11 |
+| 19 | washSalesTable | TABLE | WashSale entity list | WashSaleDTO[] | UC-TAX-004 | LOADED | — | TT 111/2013 Điều 10/11 |
 | 20 | harvestingTable | TABLE | HarvestingOpportunityVO list | HarvestingOpportunityDTO[] | UC-TAX-005 | LOADED | — | — |
 | 21 | harvestBtn | COMMAND | ExecuteHarvest command — thực hiện harvest | — | UC-TAX-006 | LOADED | Click → execute harvest | — |
 | 22 | exportBtn | COMMAND | ExportTaxData command — xuất CSV | — | UC-TAX-003 | LOADED | Click → export | — |
 | 23 | loadingSkeleton | FEEDBACK | Skeleton cho KPI + tables | — | UC-TAX-001 | LOADING | — | — |
 | 24 | errorState | FEEDBACK | ErrorMessageVO — lỗi API | — | UC-TAX-001 | ERROR | — + retry | — |
 | 25 | emptyLots | FEEDBACK | EmptyDataVO — không có tax lots | — | UC-TAX-002 | LOADED | — | — |
-| 26 | emptyWashSales | FEEDBACK | EmptyDataVO — không có wash sales | — | UC-TAX-004 | LOADED | — | VAS §4.2 |
+| 26 | emptyWashSales | FEEDBACK | EmptyDataVO — không có wash sales | — | UC-TAX-004 | LOADED | — | TT 111/2013 Điều 10/11 |
 | 27 | emptyHarvesting | FEEDBACK | EmptyDataVO — không có cơ hội harvest | — | UC-TAX-005 | LOADED | — | — |
 
 **Total: 27 screen items. Target: >= 15. Status: PASS.**

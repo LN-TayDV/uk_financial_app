@@ -1,0 +1,4915 @@
+{
+  "file": "lboval",
+  "type": "xlsx",
+  "sheets": [
+    {
+      "sheet": "Sheet1",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {
+          "1": "INPUT SHEET: MERGER & LBO VALUATION",
+          "2": "STEP 1: Estimate the total cost of the deal",
+          "3": "Price per share=",
+          "4": "# shares outstanding (mil)=",
+          "5": "Total cost of the deal=",
+          "7": "STEP 2: Define how the deal will be financed",
+          "9": "Source",
+          "10": "Equity",
+          "11": "Pfd. STOCK",
+          "12": "Debt: Type 1",
+          "13": "Debt: Type 2",
+          "14": "Debt: Type 3",
+          "15": "Debt: Type 4",
+          "16": "Interest rate on debt remaining in terminal year=",
+          "17": "Suggestion: For the first run, enter an arbitrary schedule; Check cashflows to equity; If -'ve modify schedule;",
+          "19": "STEP 3: Define rates of future growth",
+          "21": "Revenues",
+          "22": "Depreciation (See below)",
+          "23": "Cap. Spending (See below)",
+          "24": "Working Cap : % of Revenue",
+          "25": "COGS: % of Revenues",
+          "26": "Default values= If you do not enter rates, the growth rates in depreciation, capital spending  = growth rate in revenues.",
+          "29": "STEP 4: GENERAL INFORMATION",
+          "30": "Current T.Bill rate=",
+          "31": "Ordinary tax rate=",
+          "33": "STEP 5: SPECIFY  ASSETS TO BE SOLD (Enter the year in which assets will be sold and market value and CF to the firm from those assets)",
+          "35": "Assets sold: Mkt. Value",
+          "36": "Assets sold: Revenues",
+          "37": "Assets sold: COGS (%)",
+          "38": "Assets sold: Depreciation",
+          "39": "Assets sold: Capital Spending",
+          "40": "[ Enter the market value of the asset sold; Enter the EBIT, Depreciation and Capital Spending of the asset; Only in the year sold]",
+          "42": "STEP 6: ENTER INFORMATION ON CURRENT INCOME STATEMENT",
+          "43": "Revenues =",
+          "44": "Current EBIT =",
+          "45": "Current Int. Exp=",
+          "46": "Current Deprec'n=",
+          "50": "Revenues",
+          "51": "COGS",
+          "52": "Depreciation",
+          "53": "EBIT",
+          "54": "-Int: Type 1",
+          "55": "-Int: Type 2",
+          "56": "-Int: Type 3",
+          "57": "-Int: Type 4",
+          "58": "Taxable Income",
+          "59": "- Taxes",
+          "60": "Net Income",
+          "61": "+ Deprec'n",
+          "62": "CF from Oper.",
+          "63": "- Capital Sp.",
+          "64": "- WC Chg",
+          "65": "- Prin. Rep:1",
+          "66": "- Prin. Rep:2",
+          "67": "- Prin. Rep:3",
+          "68": "- Prin. Rep:4",
+          "69": "- Pref. Div",
+          "70": "+ Asset Sales",
+          "71": "CF to Equity",
+          "72": "+ Pref. Div",
+          "73": "+ Int (1-t)",
+          "74": "+ Princ. Rep",
+          "75": "CF to firm",
+          "76": "Term Value of Equity=",
+          "77": "Term Value of Firm=",
+          "82": "Debt: Type 1",
+          "83": "Debt: Type 2",
+          "84": "Debt: Type 3",
+          "85": "Debt: Type 4",
+          "86": "Pfd. Div",
+          "87": "Equity",
+          "88": "D/E",
+          "89": "D/(D+E+Pfd)",
+          "90": "Pfd/(D+E+Pfd)",
+          "92": "Beta",
+          "93": "Cost of Equity",
+          "94": "Interest rate",
+          "95": "WACC",
+          "97": "Cum Cost of Eq.",
+          "98": "Cum WACC"
+        },
+        "col_labels": {
+          "1": "INPUT SHEET: MERGER & LBO VALUATION"
+        },
+        "row_label_count": 80,
+        "col_label_count": 1
+      },
+      "formulas": [
+        {
+          "cell": "C5",
+          "formula": "=C3*C4+H3+H4",
+          "semantic": "=[Price per share=]*[# shares outstanding (mil)=]+[Price per share=]+[# shares outstanding (mil)=]"
+        },
+        {
+          "cell": "C22",
+          "formula": "=C21",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "D22",
+          "formula": "=D21",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "E22",
+          "formula": "=E21",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "F22",
+          "formula": "=F21",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "G22",
+          "formula": "=G21",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "H22",
+          "formula": "=H21",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "I22",
+          "formula": "=I21",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "J22",
+          "formula": "=J21",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "K22",
+          "formula": "=K21",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "L22",
+          "formula": "=L21",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "M22",
+          "formula": "=M21",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "C23",
+          "formula": "=C21",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "D23",
+          "formula": "=D21",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "E23",
+          "formula": "=E21",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "F23",
+          "formula": "=F21",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "G23",
+          "formula": "=G21",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "H23",
+          "formula": "=H21",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "I23",
+          "formula": "=I21",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "J23",
+          "formula": "=J21",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "K23",
+          "formula": "=K21",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "L23",
+          "formula": "=L21",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "M23",
+          "formula": "=M21",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "D24",
+          "formula": "=$C24",
+          "semantic": "=[Working Cap : % of Revenue]"
+        },
+        {
+          "cell": "E24",
+          "formula": "=$C24",
+          "semantic": "=[Working Cap : % of Revenue]"
+        },
+        {
+          "cell": "F24",
+          "formula": "=$C24",
+          "semantic": "=[Working Cap : % of Revenue]"
+        },
+        {
+          "cell": "G24",
+          "formula": "=$C24",
+          "semantic": "=[Working Cap : % of Revenue]"
+        },
+        {
+          "cell": "H24",
+          "formula": "=$C24",
+          "semantic": "=[Working Cap : % of Revenue]"
+        },
+        {
+          "cell": "I24",
+          "formula": "=$C24",
+          "semantic": "=[Working Cap : % of Revenue]"
+        },
+        {
+          "cell": "J24",
+          "formula": "=$C24",
+          "semantic": "=[Working Cap : % of Revenue]"
+        },
+        {
+          "cell": "K24",
+          "formula": "=$C24",
+          "semantic": "=[Working Cap : % of Revenue]"
+        },
+        {
+          "cell": "L24",
+          "formula": "=$C24",
+          "semantic": "=[Working Cap : % of Revenue]"
+        },
+        {
+          "cell": "M24",
+          "formula": "=$C24",
+          "semantic": "=[Working Cap : % of Revenue]"
+        },
+        {
+          "cell": "C25",
+          "formula": "=H43",
+          "semantic": "=[Revenues =]"
+        },
+        {
+          "cell": "D25",
+          "formula": "=$C25",
+          "semantic": "=[COGS: % of Revenues]"
+        },
+        {
+          "cell": "E25",
+          "formula": "=$C25",
+          "semantic": "=[COGS: % of Revenues]"
+        },
+        {
+          "cell": "F25",
+          "formula": "=$C25",
+          "semantic": "=[COGS: % of Revenues]"
+        },
+        {
+          "cell": "G25",
+          "formula": "=$C25",
+          "semantic": "=[COGS: % of Revenues]"
+        },
+        {
+          "cell": "H25",
+          "formula": "=$C25",
+          "semantic": "=[COGS: % of Revenues]"
+        },
+        {
+          "cell": "I25",
+          "formula": "=$C25",
+          "semantic": "=[COGS: % of Revenues]"
+        },
+        {
+          "cell": "J25",
+          "formula": "=$C25",
+          "semantic": "=[COGS: % of Revenues]"
+        },
+        {
+          "cell": "K25",
+          "formula": "=$C25",
+          "semantic": "=[COGS: % of Revenues]"
+        },
+        {
+          "cell": "L25",
+          "formula": "=$C25",
+          "semantic": "=[COGS: % of Revenues]"
+        },
+        {
+          "cell": "M25",
+          "formula": "=$C25",
+          "semantic": "=[COGS: % of Revenues]"
+        },
+        {
+          "cell": "H43",
+          "formula": "=1-(C44+C46)/C43",
+          "semantic": "=1-([Current EBIT =]+[Current Deprec'n=])/[Revenues =]"
+        },
+        {
+          "cell": "B50",
+          "formula": "=C43",
+          "semantic": "=[Revenues =]"
+        },
+        {
+          "cell": "C50",
+          "formula": "=B50*(1+C21)-C36",
+          "semantic": "=[Revenues]*(1+[Revenues])-[Assets sold: Revenues]"
+        },
+        {
+          "cell": "D50",
+          "formula": "=C50*(1+D21)-D36",
+          "semantic": "=[Revenues]*(1+[Revenues])-[Assets sold: Revenues]"
+        },
+        {
+          "cell": "E50",
+          "formula": "=D50*(1+E21)-E36",
+          "semantic": "=[Revenues]*(1+[Revenues])-[Assets sold: Revenues]"
+        },
+        {
+          "cell": "F50",
+          "formula": "=E50*(1+F21)-F36",
+          "semantic": "=[Revenues]*(1+[Revenues])-[Assets sold: Revenues]"
+        },
+        {
+          "cell": "G50",
+          "formula": "=F50*(1+G21)-G36",
+          "semantic": "=[Revenues]*(1+[Revenues])-[Assets sold: Revenues]"
+        },
+        {
+          "cell": "H50",
+          "formula": "=G50*(1+H21)-H36",
+          "semantic": "=[Revenues]*(1+[Revenues])-[Assets sold: Revenues]"
+        },
+        {
+          "cell": "I50",
+          "formula": "=H50*(1+I21)-I36",
+          "semantic": "=[Revenues]*(1+[Revenues])-[Assets sold: Revenues]"
+        },
+        {
+          "cell": "J50",
+          "formula": "=I50*(1+J21)-J36",
+          "semantic": "=[Revenues]*(1+[Revenues])-[Assets sold: Revenues]"
+        },
+        {
+          "cell": "K50",
+          "formula": "=J50*(1+K21)-K36",
+          "semantic": "=[Revenues]*(1+[Revenues])-[Assets sold: Revenues]"
+        },
+        {
+          "cell": "L50",
+          "formula": "=K50*(1+L21)-L36",
+          "semantic": "=[Revenues]*(1+[Revenues])-[Assets sold: Revenues]"
+        },
+        {
+          "cell": "M50",
+          "formula": "=L50*(1+M21)",
+          "semantic": "=[Revenues]*(1+[Revenues])"
+        },
+        {
+          "cell": "B51",
+          "formula": "=B50*$H43",
+          "semantic": "=[Revenues]*[Revenues =]"
+        },
+        {
+          "cell": "C51",
+          "formula": "=(C50+C36)*C25-C36*C37",
+          "semantic": "=([Revenues]+[Assets sold: Revenues])*[COGS: % of Revenues]-[Assets sold: Revenues]*[Assets sold: COGS (%)]"
+        },
+        {
+          "cell": "D51",
+          "formula": "=(D50+D36)*D25-D36*D37",
+          "semantic": "=([Revenues]+[Assets sold: Revenues])*[COGS: % of Revenues]-[Assets sold: Revenues]*[Assets sold: COGS (%)]"
+        },
+        {
+          "cell": "E51",
+          "formula": "=(E50+E36)*E25-E36*E37",
+          "semantic": "=([Revenues]+[Assets sold: Revenues])*[COGS: % of Revenues]-[Assets sold: Revenues]*[Assets sold: COGS (%)]"
+        },
+        {
+          "cell": "F51",
+          "formula": "=(F50+F36)*F25-F36*F37",
+          "semantic": "=([Revenues]+[Assets sold: Revenues])*[COGS: % of Revenues]-[Assets sold: Revenues]*[Assets sold: COGS (%)]"
+        },
+        {
+          "cell": "G51",
+          "formula": "=(G50+G36)*G25-G36*G37",
+          "semantic": "=([Revenues]+[Assets sold: Revenues])*[COGS: % of Revenues]-[Assets sold: Revenues]*[Assets sold: COGS (%)]"
+        },
+        {
+          "cell": "H51",
+          "formula": "=(H50+H36)*H25-H36*H37",
+          "semantic": "=([Revenues]+[Assets sold: Revenues])*[COGS: % of Revenues]-[Assets sold: Revenues]*[Assets sold: COGS (%)]"
+        },
+        {
+          "cell": "I51",
+          "formula": "=(I50+I36)*I25-I36*I37",
+          "semantic": "=([Revenues]+[Assets sold: Revenues])*[COGS: % of Revenues]-[Assets sold: Revenues]*[Assets sold: COGS (%)]"
+        },
+        {
+          "cell": "J51",
+          "formula": "=(J50+J36)*J25-J36*J37",
+          "semantic": "=([Revenues]+[Assets sold: Revenues])*[COGS: % of Revenues]-[Assets sold: Revenues]*[Assets sold: COGS (%)]"
+        },
+        {
+          "cell": "K51",
+          "formula": "=(K50+K36)*K25-K36*K37",
+          "semantic": "=([Revenues]+[Assets sold: Revenues])*[COGS: % of Revenues]-[Assets sold: Revenues]*[Assets sold: COGS (%)]"
+        },
+        {
+          "cell": "L51",
+          "formula": "=(L50+L36)*L25-L36*L37",
+          "semantic": "=([Revenues]+[Assets sold: Revenues])*[COGS: % of Revenues]-[Assets sold: Revenues]*[Assets sold: COGS (%)]"
+        },
+        {
+          "cell": "M51",
+          "formula": "=(M50+M36)*M25-M36*M37",
+          "semantic": "=([Revenues]+[Assets sold: Revenues])*[COGS: % of Revenues]-[Assets sold: Revenues]*[Assets sold: COGS (%)]"
+        },
+        {
+          "cell": "B52",
+          "formula": "=C46",
+          "semantic": "=[Current Deprec'n=]"
+        },
+        {
+          "cell": "C52",
+          "formula": "=(B61-C38)*(1+C22)",
+          "semantic": "=([+ Deprec'n]-[Assets sold: Depreciation])*(1+[Depreciation (See below)])"
+        },
+        {
+          "cell": "D52",
+          "formula": "=(C61-D38)*(1+D22)",
+          "semantic": "=([+ Deprec'n]-[Assets sold: Depreciation])*(1+[Depreciation (See below)])"
+        },
+        {
+          "cell": "E52",
+          "formula": "=(D61-E38)*(1+E22)",
+          "semantic": "=([+ Deprec'n]-[Assets sold: Depreciation])*(1+[Depreciation (See below)])"
+        },
+        {
+          "cell": "F52",
+          "formula": "=(E61-F38)*(1+F22)",
+          "semantic": "=([+ Deprec'n]-[Assets sold: Depreciation])*(1+[Depreciation (See below)])"
+        },
+        {
+          "cell": "G52",
+          "formula": "=(F61-G38)*(1+G22)",
+          "semantic": "=([+ Deprec'n]-[Assets sold: Depreciation])*(1+[Depreciation (See below)])"
+        },
+        {
+          "cell": "H52",
+          "formula": "=(G61-H38)*(1+H22)",
+          "semantic": "=([+ Deprec'n]-[Assets sold: Depreciation])*(1+[Depreciation (See below)])"
+        },
+        {
+          "cell": "I52",
+          "formula": "=(H61-I38)*(1+I22)",
+          "semantic": "=([+ Deprec'n]-[Assets sold: Depreciation])*(1+[Depreciation (See below)])"
+        },
+        {
+          "cell": "J52",
+          "formula": "=(I61-J38)*(1+J22)",
+          "semantic": "=([+ Deprec'n]-[Assets sold: Depreciation])*(1+[Depreciation (See below)])"
+        },
+        {
+          "cell": "K52",
+          "formula": "=(J61-K38)*(1+K22)",
+          "semantic": "=([+ Deprec'n]-[Assets sold: Depreciation])*(1+[Depreciation (See below)])"
+        },
+        {
+          "cell": "L52",
+          "formula": "=(K61-L38)*(1+L22)",
+          "semantic": "=([+ Deprec'n]-[Assets sold: Depreciation])*(1+[Depreciation (See below)])"
+        },
+        {
+          "cell": "M52",
+          "formula": "=(L61-M38)*(1+M22)",
+          "semantic": "=([+ Deprec'n]-[Assets sold: Depreciation])*(1+[Depreciation (See below)])"
+        },
+        {
+          "cell": "B53",
+          "formula": "=B50-B51-B52",
+          "semantic": "=[Revenues]-[COGS]-[Depreciation]"
+        },
+        {
+          "cell": "C53",
+          "formula": "=C50-C51-C52",
+          "semantic": "=[Revenues]-[COGS]-[Depreciation]"
+        },
+        {
+          "cell": "D53",
+          "formula": "=D50-D51-D52",
+          "semantic": "=[Revenues]-[COGS]-[Depreciation]"
+        },
+        {
+          "cell": "E53",
+          "formula": "=E50-E51-E52",
+          "semantic": "=[Revenues]-[COGS]-[Depreciation]"
+        },
+        {
+          "cell": "F53",
+          "formula": "=F50-F51-F52",
+          "semantic": "=[Revenues]-[COGS]-[Depreciation]"
+        },
+        {
+          "cell": "G53",
+          "formula": "=G50-G51-G52",
+          "semantic": "=[Revenues]-[COGS]-[Depreciation]"
+        },
+        {
+          "cell": "H53",
+          "formula": "=H50-H51-H52",
+          "semantic": "=[Revenues]-[COGS]-[Depreciation]"
+        },
+        {
+          "cell": "I53",
+          "formula": "=I50-I51-I52",
+          "semantic": "=[Revenues]-[COGS]-[Depreciation]"
+        },
+        {
+          "cell": "J53",
+          "formula": "=J50-J51-J52",
+          "semantic": "=[Revenues]-[COGS]-[Depreciation]"
+        },
+        {
+          "cell": "K53",
+          "formula": "=K50-K51-K52",
+          "semantic": "=[Revenues]-[COGS]-[Depreciation]"
+        },
+        {
+          "cell": "L53",
+          "formula": "=L50-L51-L52",
+          "semantic": "=[Revenues]-[COGS]-[Depreciation]"
+        },
+        {
+          "cell": "M53",
+          "formula": "=M50-M51-M52",
+          "semantic": "=[Revenues]-[COGS]-[Depreciation]"
+        },
+        {
+          "cell": "B54",
+          "formula": "=C45",
+          "semantic": "=[Current Int. Exp=]"
+        },
+        {
+          "cell": "C54",
+          "formula": "=C12*C82",
+          "semantic": "=[Debt: Type 1]*[Debt: Type 1]"
+        },
+        {
+          "cell": "D54",
+          "formula": "=C12*D82",
+          "semantic": "=[Debt: Type 1]*[Debt: Type 1]"
+        },
+        {
+          "cell": "E54",
+          "formula": "=C12*E82",
+          "semantic": "=[Debt: Type 1]*[Debt: Type 1]"
+        },
+        {
+          "cell": "F54",
+          "formula": "=C12*F82",
+          "semantic": "=[Debt: Type 1]*[Debt: Type 1]"
+        },
+        {
+          "cell": "G54",
+          "formula": "=C12*G82",
+          "semantic": "=[Debt: Type 1]*[Debt: Type 1]"
+        },
+        {
+          "cell": "H54",
+          "formula": "=C12*H82",
+          "semantic": "=[Debt: Type 1]*[Debt: Type 1]"
+        },
+        {
+          "cell": "I54",
+          "formula": "=C12*I82",
+          "semantic": "=[Debt: Type 1]*[Debt: Type 1]"
+        },
+        {
+          "cell": "J54",
+          "formula": "=C12*J82",
+          "semantic": "=[Debt: Type 1]*[Debt: Type 1]"
+        },
+        {
+          "cell": "K54",
+          "formula": "=C12*K82",
+          "semantic": "=[Debt: Type 1]*[Debt: Type 1]"
+        },
+        {
+          "cell": "L54",
+          "formula": "=C12*L82",
+          "semantic": "=[Debt: Type 1]*[Debt: Type 1]"
+        },
+        {
+          "cell": "M54",
+          "formula": "=E16*M82",
+          "semantic": "=[Interest rate on debt remaining in terminal year=]*[Debt: Type 1]"
+        },
+        {
+          "cell": "C55",
+          "formula": "=C13*C83",
+          "semantic": "=[Debt: Type 2]*[Debt: Type 2]"
+        },
+        {
+          "cell": "D55",
+          "formula": "=C13*D83",
+          "semantic": "=[Debt: Type 2]*[Debt: Type 2]"
+        },
+        {
+          "cell": "E55",
+          "formula": "=C13*E83",
+          "semantic": "=[Debt: Type 2]*[Debt: Type 2]"
+        },
+        {
+          "cell": "F55",
+          "formula": "=C13*F83",
+          "semantic": "=[Debt: Type 2]*[Debt: Type 2]"
+        },
+        {
+          "cell": "G55",
+          "formula": "=C13*G83",
+          "semantic": "=[Debt: Type 2]*[Debt: Type 2]"
+        },
+        {
+          "cell": "H55",
+          "formula": "=C13*H83",
+          "semantic": "=[Debt: Type 2]*[Debt: Type 2]"
+        },
+        {
+          "cell": "I55",
+          "formula": "=C13*I83",
+          "semantic": "=[Debt: Type 2]*[Debt: Type 2]"
+        },
+        {
+          "cell": "J55",
+          "formula": "=C13*J83",
+          "semantic": "=[Debt: Type 2]*[Debt: Type 2]"
+        },
+        {
+          "cell": "K55",
+          "formula": "=C13*K83",
+          "semantic": "=[Debt: Type 2]*[Debt: Type 2]"
+        },
+        {
+          "cell": "L55",
+          "formula": "=C13*L83",
+          "semantic": "=[Debt: Type 2]*[Debt: Type 2]"
+        },
+        {
+          "cell": "M55",
+          "formula": "=E16*M83",
+          "semantic": "=[Interest rate on debt remaining in terminal year=]*[Debt: Type 2]"
+        },
+        {
+          "cell": "C56",
+          "formula": "=C14*C84",
+          "semantic": "=[Debt: Type 3]*[Debt: Type 3]"
+        },
+        {
+          "cell": "D56",
+          "formula": "=C14*D84",
+          "semantic": "=[Debt: Type 3]*[Debt: Type 3]"
+        },
+        {
+          "cell": "E56",
+          "formula": "=C14*E84",
+          "semantic": "=[Debt: Type 3]*[Debt: Type 3]"
+        },
+        {
+          "cell": "F56",
+          "formula": "=C14*F84",
+          "semantic": "=[Debt: Type 3]*[Debt: Type 3]"
+        },
+        {
+          "cell": "G56",
+          "formula": "=C14*G84",
+          "semantic": "=[Debt: Type 3]*[Debt: Type 3]"
+        },
+        {
+          "cell": "H56",
+          "formula": "=C14*H84",
+          "semantic": "=[Debt: Type 3]*[Debt: Type 3]"
+        },
+        {
+          "cell": "I56",
+          "formula": "=C14*I84",
+          "semantic": "=[Debt: Type 3]*[Debt: Type 3]"
+        },
+        {
+          "cell": "J56",
+          "formula": "=C14*J84",
+          "semantic": "=[Debt: Type 3]*[Debt: Type 3]"
+        },
+        {
+          "cell": "K56",
+          "formula": "=C14*K84",
+          "semantic": "=[Debt: Type 3]*[Debt: Type 3]"
+        },
+        {
+          "cell": "L56",
+          "formula": "=C14*L84",
+          "semantic": "=[Debt: Type 3]*[Debt: Type 3]"
+        },
+        {
+          "cell": "M56",
+          "formula": "=E16*M84",
+          "semantic": "=[Interest rate on debt remaining in terminal year=]*[Debt: Type 3]"
+        },
+        {
+          "cell": "C57",
+          "formula": "=C15*C85",
+          "semantic": "=[Debt: Type 4]*[Debt: Type 4]"
+        },
+        {
+          "cell": "D57",
+          "formula": "=C15*D85",
+          "semantic": "=[Debt: Type 4]*[Debt: Type 4]"
+        },
+        {
+          "cell": "E57",
+          "formula": "=C15*E85",
+          "semantic": "=[Debt: Type 4]*[Debt: Type 4]"
+        },
+        {
+          "cell": "F57",
+          "formula": "=C15*F85",
+          "semantic": "=[Debt: Type 4]*[Debt: Type 4]"
+        },
+        {
+          "cell": "G57",
+          "formula": "=C15*G85",
+          "semantic": "=[Debt: Type 4]*[Debt: Type 4]"
+        },
+        {
+          "cell": "H57",
+          "formula": "=C15*H85",
+          "semantic": "=[Debt: Type 4]*[Debt: Type 4]"
+        },
+        {
+          "cell": "I57",
+          "formula": "=C15*I85",
+          "semantic": "=[Debt: Type 4]*[Debt: Type 4]"
+        },
+        {
+          "cell": "J57",
+          "formula": "=C15*J85",
+          "semantic": "=[Debt: Type 4]*[Debt: Type 4]"
+        },
+        {
+          "cell": "K57",
+          "formula": "=C15*K85",
+          "semantic": "=[Debt: Type 4]*[Debt: Type 4]"
+        },
+        {
+          "cell": "L57",
+          "formula": "=C15*L85",
+          "semantic": "=[Debt: Type 4]*[Debt: Type 4]"
+        },
+        {
+          "cell": "M57",
+          "formula": "=E16*M85",
+          "semantic": "=[Interest rate on debt remaining in terminal year=]*[Debt: Type 4]"
+        },
+        {
+          "cell": "B58",
+          "formula": "=B53-B54-B55-B56-B57",
+          "semantic": "=[EBIT]-[-Int: Type 1]-[-Int: Type 2]-[-Int: Type 3]-[-Int: Type 4]"
+        },
+        {
+          "cell": "C58",
+          "formula": "=C53-C54-C55-C56-C57",
+          "semantic": "=[EBIT]-[-Int: Type 1]-[-Int: Type 2]-[-Int: Type 3]-[-Int: Type 4]"
+        },
+        {
+          "cell": "D58",
+          "formula": "=D53-D54-D55-D56-D57",
+          "semantic": "=[EBIT]-[-Int: Type 1]-[-Int: Type 2]-[-Int: Type 3]-[-Int: Type 4]"
+        },
+        {
+          "cell": "E58",
+          "formula": "=E53-E54-E55-E56-E57",
+          "semantic": "=[EBIT]-[-Int: Type 1]-[-Int: Type 2]-[-Int: Type 3]-[-Int: Type 4]"
+        },
+        {
+          "cell": "F58",
+          "formula": "=F53-F54-F55-F56-F57",
+          "semantic": "=[EBIT]-[-Int: Type 1]-[-Int: Type 2]-[-Int: Type 3]-[-Int: Type 4]"
+        },
+        {
+          "cell": "G58",
+          "formula": "=G53-G54-G55-G56-G57",
+          "semantic": "=[EBIT]-[-Int: Type 1]-[-Int: Type 2]-[-Int: Type 3]-[-Int: Type 4]"
+        },
+        {
+          "cell": "H58",
+          "formula": "=H53-H54-H55-H56-H57",
+          "semantic": "=[EBIT]-[-Int: Type 1]-[-Int: Type 2]-[-Int: Type 3]-[-Int: Type 4]"
+        },
+        {
+          "cell": "I58",
+          "formula": "=I53-I54-I55-I56-I57",
+          "semantic": "=[EBIT]-[-Int: Type 1]-[-Int: Type 2]-[-Int: Type 3]-[-Int: Type 4]"
+        },
+        {
+          "cell": "J58",
+          "formula": "=J53-J54-J55-J56-J57",
+          "semantic": "=[EBIT]-[-Int: Type 1]-[-Int: Type 2]-[-Int: Type 3]-[-Int: Type 4]"
+        },
+        {
+          "cell": "K58",
+          "formula": "=K53-K54-K55-K56-K57",
+          "semantic": "=[EBIT]-[-Int: Type 1]-[-Int: Type 2]-[-Int: Type 3]-[-Int: Type 4]"
+        },
+        {
+          "cell": "L58",
+          "formula": "=L53-L54-L55-L56-L57",
+          "semantic": "=[EBIT]-[-Int: Type 1]-[-Int: Type 2]-[-Int: Type 3]-[-Int: Type 4]"
+        },
+        {
+          "cell": "M58",
+          "formula": "=M53-M54-M55-M56-M57",
+          "semantic": "=[EBIT]-[-Int: Type 1]-[-Int: Type 2]-[-Int: Type 3]-[-Int: Type 4]"
+        },
+        {
+          "cell": "B59",
+          "formula": "=C31*B58",
+          "semantic": "=[Ordinary tax rate=]*[Taxable Income]"
+        },
+        {
+          "cell": "C59",
+          "formula": "=C31*C58",
+          "semantic": "=[Ordinary tax rate=]*[Taxable Income]"
+        },
+        {
+          "cell": "D59",
+          "formula": "=C31*D58",
+          "semantic": "=[Ordinary tax rate=]*[Taxable Income]"
+        },
+        {
+          "cell": "E59",
+          "formula": "=C31*E58",
+          "semantic": "=[Ordinary tax rate=]*[Taxable Income]"
+        },
+        {
+          "cell": "F59",
+          "formula": "=C31*F58",
+          "semantic": "=[Ordinary tax rate=]*[Taxable Income]"
+        },
+        {
+          "cell": "G59",
+          "formula": "=C31*G58",
+          "semantic": "=[Ordinary tax rate=]*[Taxable Income]"
+        },
+        {
+          "cell": "H59",
+          "formula": "=C31*H58",
+          "semantic": "=[Ordinary tax rate=]*[Taxable Income]"
+        },
+        {
+          "cell": "I59",
+          "formula": "=C31*I58",
+          "semantic": "=[Ordinary tax rate=]*[Taxable Income]"
+        },
+        {
+          "cell": "J59",
+          "formula": "=C31*J58",
+          "semantic": "=[Ordinary tax rate=]*[Taxable Income]"
+        },
+        {
+          "cell": "K59",
+          "formula": "=C31*K58",
+          "semantic": "=[Ordinary tax rate=]*[Taxable Income]"
+        },
+        {
+          "cell": "L59",
+          "formula": "=C31*L58",
+          "semantic": "=[Ordinary tax rate=]*[Taxable Income]"
+        },
+        {
+          "cell": "M59",
+          "formula": "=C31*M58",
+          "semantic": "=[Ordinary tax rate=]*[Taxable Income]"
+        },
+        {
+          "cell": "B60",
+          "formula": "=B58-B59",
+          "semantic": "=[Taxable Income]-[- Taxes]"
+        },
+        {
+          "cell": "C60",
+          "formula": "=C58-C59",
+          "semantic": "=[Taxable Income]-[- Taxes]"
+        },
+        {
+          "cell": "D60",
+          "formula": "=D58-D59",
+          "semantic": "=[Taxable Income]-[- Taxes]"
+        },
+        {
+          "cell": "E60",
+          "formula": "=E58-E59",
+          "semantic": "=[Taxable Income]-[- Taxes]"
+        },
+        {
+          "cell": "F60",
+          "formula": "=F58-F59",
+          "semantic": "=[Taxable Income]-[- Taxes]"
+        },
+        {
+          "cell": "G60",
+          "formula": "=G58-G59",
+          "semantic": "=[Taxable Income]-[- Taxes]"
+        },
+        {
+          "cell": "H60",
+          "formula": "=H58-H59",
+          "semantic": "=[Taxable Income]-[- Taxes]"
+        },
+        {
+          "cell": "I60",
+          "formula": "=I58-I59",
+          "semantic": "=[Taxable Income]-[- Taxes]"
+        },
+        {
+          "cell": "J60",
+          "formula": "=J58-J59",
+          "semantic": "=[Taxable Income]-[- Taxes]"
+        },
+        {
+          "cell": "K60",
+          "formula": "=K58-K59",
+          "semantic": "=[Taxable Income]-[- Taxes]"
+        },
+        {
+          "cell": "L60",
+          "formula": "=L58-L59",
+          "semantic": "=[Taxable Income]-[- Taxes]"
+        },
+        {
+          "cell": "M60",
+          "formula": "=M58-M59",
+          "semantic": "=[Taxable Income]-[- Taxes]"
+        },
+        {
+          "cell": "B61",
+          "formula": "=C46",
+          "semantic": "=[Current Deprec'n=]"
+        },
+        {
+          "cell": "C61",
+          "formula": "=(B61-C38)*(1+C22)",
+          "semantic": "=([+ Deprec'n]-[Assets sold: Depreciation])*(1+[Depreciation (See below)])"
+        },
+        {
+          "cell": "D61",
+          "formula": "=(C61-D38)*(1+D22)",
+          "semantic": "=([+ Deprec'n]-[Assets sold: Depreciation])*(1+[Depreciation (See below)])"
+        },
+        {
+          "cell": "E61",
+          "formula": "=(D61-E38)*(1+E22)",
+          "semantic": "=([+ Deprec'n]-[Assets sold: Depreciation])*(1+[Depreciation (See below)])"
+        },
+        {
+          "cell": "F61",
+          "formula": "=(E61-F38)*(1+F22)",
+          "semantic": "=([+ Deprec'n]-[Assets sold: Depreciation])*(1+[Depreciation (See below)])"
+        },
+        {
+          "cell": "G61",
+          "formula": "=(F61-G38)*(1+G22)",
+          "semantic": "=([+ Deprec'n]-[Assets sold: Depreciation])*(1+[Depreciation (See below)])"
+        },
+        {
+          "cell": "H61",
+          "formula": "=(G61-H38)*(1+H22)",
+          "semantic": "=([+ Deprec'n]-[Assets sold: Depreciation])*(1+[Depreciation (See below)])"
+        },
+        {
+          "cell": "I61",
+          "formula": "=(H61-I38)*(1+I22)",
+          "semantic": "=([+ Deprec'n]-[Assets sold: Depreciation])*(1+[Depreciation (See below)])"
+        },
+        {
+          "cell": "J61",
+          "formula": "=(I61-J38)*(1+J22)",
+          "semantic": "=([+ Deprec'n]-[Assets sold: Depreciation])*(1+[Depreciation (See below)])"
+        },
+        {
+          "cell": "K61",
+          "formula": "=(J61-K38)*(1+K22)",
+          "semantic": "=([+ Deprec'n]-[Assets sold: Depreciation])*(1+[Depreciation (See below)])"
+        },
+        {
+          "cell": "L61",
+          "formula": "=(K61-L38)*(1+L22)",
+          "semantic": "=([+ Deprec'n]-[Assets sold: Depreciation])*(1+[Depreciation (See below)])"
+        },
+        {
+          "cell": "M61",
+          "formula": "=(L61-M38)*(1+M22)",
+          "semantic": "=([+ Deprec'n]-[Assets sold: Depreciation])*(1+[Depreciation (See below)])"
+        },
+        {
+          "cell": "B62",
+          "formula": "=B60+B61",
+          "semantic": "=[Net Income]+[+ Deprec'n]"
+        },
+        {
+          "cell": "C62",
+          "formula": "=C60+C61",
+          "semantic": "=[Net Income]+[+ Deprec'n]"
+        },
+        {
+          "cell": "D62",
+          "formula": "=D60+D61",
+          "semantic": "=[Net Income]+[+ Deprec'n]"
+        },
+        {
+          "cell": "E62",
+          "formula": "=E60+E61",
+          "semantic": "=[Net Income]+[+ Deprec'n]"
+        },
+        {
+          "cell": "F62",
+          "formula": "=F60+F61",
+          "semantic": "=[Net Income]+[+ Deprec'n]"
+        },
+        {
+          "cell": "G62",
+          "formula": "=G60+G61",
+          "semantic": "=[Net Income]+[+ Deprec'n]"
+        },
+        {
+          "cell": "H62",
+          "formula": "=H60+H61",
+          "semantic": "=[Net Income]+[+ Deprec'n]"
+        },
+        {
+          "cell": "I62",
+          "formula": "=I60+I61",
+          "semantic": "=[Net Income]+[+ Deprec'n]"
+        },
+        {
+          "cell": "J62",
+          "formula": "=J60+J61",
+          "semantic": "=[Net Income]+[+ Deprec'n]"
+        },
+        {
+          "cell": "K62",
+          "formula": "=K60+K61",
+          "semantic": "=[Net Income]+[+ Deprec'n]"
+        },
+        {
+          "cell": "L62",
+          "formula": "=L60+L61",
+          "semantic": "=[Net Income]+[+ Deprec'n]"
+        },
+        {
+          "cell": "M62",
+          "formula": "=M60+M61",
+          "semantic": "=[Net Income]+[+ Deprec'n]"
+        },
+        {
+          "cell": "B63",
+          "formula": "=H44",
+          "semantic": "=[Current EBIT =]"
+        },
+        {
+          "cell": "C63",
+          "formula": "=(B63-C39)*(1+C23)",
+          "semantic": "=([- Capital Sp.]-[Assets sold: Capital Spending])*(1+[Cap. Spending (See below)])"
+        },
+        {
+          "cell": "D63",
+          "formula": "=(C63-D39)*(1+D23)",
+          "semantic": "=([- Capital Sp.]-[Assets sold: Capital Spending])*(1+[Cap. Spending (See below)])"
+        },
+        {
+          "cell": "E63",
+          "formula": "=(D63-E39)*(1+E23)",
+          "semantic": "=([- Capital Sp.]-[Assets sold: Capital Spending])*(1+[Cap. Spending (See below)])"
+        },
+        {
+          "cell": "F63",
+          "formula": "=(E63-F39)*(1+F23)",
+          "semantic": "=([- Capital Sp.]-[Assets sold: Capital Spending])*(1+[Cap. Spending (See below)])"
+        },
+        {
+          "cell": "G63",
+          "formula": "=(F63-G39)*(1+G23)",
+          "semantic": "=([- Capital Sp.]-[Assets sold: Capital Spending])*(1+[Cap. Spending (See below)])"
+        },
+        {
+          "cell": "H63",
+          "formula": "=(G63-H39)*(1+H23)",
+          "semantic": "=([- Capital Sp.]-[Assets sold: Capital Spending])*(1+[Cap. Spending (See below)])"
+        },
+        {
+          "cell": "I63",
+          "formula": "=(H63-I39)*(1+I23)",
+          "semantic": "=([- Capital Sp.]-[Assets sold: Capital Spending])*(1+[Cap. Spending (See below)])"
+        },
+        {
+          "cell": "J63",
+          "formula": "=(I63-J39)*(1+J23)",
+          "semantic": "=([- Capital Sp.]-[Assets sold: Capital Spending])*(1+[Cap. Spending (See below)])"
+        },
+        {
+          "cell": "K63",
+          "formula": "=(J63-K39)*(1+K23)",
+          "semantic": "=([- Capital Sp.]-[Assets sold: Capital Spending])*(1+[Cap. Spending (See below)])"
+        },
+        {
+          "cell": "L63",
+          "formula": "=(K63-L39)*(1+L23)",
+          "semantic": "=([- Capital Sp.]-[Assets sold: Capital Spending])*(1+[Cap. Spending (See below)])"
+        },
+        {
+          "cell": "M63",
+          "formula": "=(L63-M39)*(1+M23)",
+          "semantic": "=([- Capital Sp.]-[Assets sold: Capital Spending])*(1+[Cap. Spending (See below)])"
+        },
+        {
+          "cell": "B64",
+          "formula": "=C64*(B50/C50)",
+          "semantic": "=[- WC Chg]*([Revenues]/[Revenues])"
+        },
+        {
+          "cell": "C64",
+          "formula": "=(C50-B50)*C24",
+          "semantic": "=([Revenues]-[Revenues])*[Working Cap : % of Revenue]"
+        },
+        {
+          "cell": "D64",
+          "formula": "=(D50-C50)*D24",
+          "semantic": "=([Revenues]-[Revenues])*[Working Cap : % of Revenue]"
+        },
+        {
+          "cell": "E64",
+          "formula": "=(E50-D50)*E24",
+          "semantic": "=([Revenues]-[Revenues])*[Working Cap : % of Revenue]"
+        },
+        {
+          "cell": "F64",
+          "formula": "=(F50-E50)*F24",
+          "semantic": "=([Revenues]-[Revenues])*[Working Cap : % of Revenue]"
+        },
+        {
+          "cell": "G64",
+          "formula": "=(G50-F50)*G24",
+          "semantic": "=([Revenues]-[Revenues])*[Working Cap : % of Revenue]"
+        },
+        {
+          "cell": "H64",
+          "formula": "=(H50-G50)*H24",
+          "semantic": "=([Revenues]-[Revenues])*[Working Cap : % of Revenue]"
+        },
+        {
+          "cell": "I64",
+          "formula": "=(I50-H50)*I24",
+          "semantic": "=([Revenues]-[Revenues])*[Working Cap : % of Revenue]"
+        },
+        {
+          "cell": "J64",
+          "formula": "=(J50-I50)*J24",
+          "semantic": "=([Revenues]-[Revenues])*[Working Cap : % of Revenue]"
+        },
+        {
+          "cell": "K64",
+          "formula": "=(K50-J50)*K24",
+          "semantic": "=([Revenues]-[Revenues])*[Working Cap : % of Revenue]"
+        },
+        {
+          "cell": "L64",
+          "formula": "=(L50-K50)*L24",
+          "semantic": "=([Revenues]-[Revenues])*[Working Cap : % of Revenue]"
+        },
+        {
+          "cell": "M64",
+          "formula": "=(M50-L50)*M24",
+          "semantic": "=([Revenues]-[Revenues])*[Working Cap : % of Revenue]"
+        },
+        {
+          "cell": "C65",
+          "formula": "=D12*B12",
+          "semantic": "=[Debt: Type 1]*[Debt: Type 1]"
+        },
+        {
+          "cell": "D65",
+          "formula": "=E12*B12",
+          "semantic": "=[Debt: Type 1]*[Debt: Type 1]"
+        },
+        {
+          "cell": "E65",
+          "formula": "=F12*B12",
+          "semantic": "=[Debt: Type 1]*[Debt: Type 1]"
+        },
+        {
+          "cell": "F65",
+          "formula": "=G12*B12",
+          "semantic": "=[Debt: Type 1]*[Debt: Type 1]"
+        },
+        {
+          "cell": "G65",
+          "formula": "=H12*B12",
+          "semantic": "=[Debt: Type 1]*[Debt: Type 1]"
+        },
+        {
+          "cell": "H65",
+          "formula": "=I12*B12",
+          "semantic": "=[Debt: Type 1]*[Debt: Type 1]"
+        },
+        {
+          "cell": "I65",
+          "formula": "=J12*B12",
+          "semantic": "=[Debt: Type 1]*[Debt: Type 1]"
+        },
+        {
+          "cell": "J65",
+          "formula": "=K12*B12",
+          "semantic": "=[Debt: Type 1]*[Debt: Type 1]"
+        },
+        {
+          "cell": "K65",
+          "formula": "=L12*B12",
+          "semantic": "=[Debt: Type 1]*[Debt: Type 1]"
+        },
+        {
+          "cell": "L65",
+          "formula": "=M12*B12",
+          "semantic": "=[Debt: Type 1]*[Debt: Type 1]"
+        },
+        {
+          "cell": "C66",
+          "formula": "=D13*B13",
+          "semantic": "=[Debt: Type 2]*[Debt: Type 2]"
+        },
+        {
+          "cell": "D66",
+          "formula": "=E13*B13",
+          "semantic": "=[Debt: Type 2]*[Debt: Type 2]"
+        },
+        {
+          "cell": "E66",
+          "formula": "=F13*B13",
+          "semantic": "=[Debt: Type 2]*[Debt: Type 2]"
+        },
+        {
+          "cell": "F66",
+          "formula": "=G13*B13",
+          "semantic": "=[Debt: Type 2]*[Debt: Type 2]"
+        },
+        {
+          "cell": "G66",
+          "formula": "=H13*B13",
+          "semantic": "=[Debt: Type 2]*[Debt: Type 2]"
+        },
+        {
+          "cell": "H66",
+          "formula": "=I13*B13",
+          "semantic": "=[Debt: Type 2]*[Debt: Type 2]"
+        },
+        {
+          "cell": "I66",
+          "formula": "=J13*B13",
+          "semantic": "=[Debt: Type 2]*[Debt: Type 2]"
+        },
+        {
+          "cell": "J66",
+          "formula": "=K13*B13",
+          "semantic": "=[Debt: Type 2]*[Debt: Type 2]"
+        },
+        {
+          "cell": "K66",
+          "formula": "=L13*B13",
+          "semantic": "=[Debt: Type 2]*[Debt: Type 2]"
+        },
+        {
+          "cell": "L66",
+          "formula": "=M13*B13",
+          "semantic": "=[Debt: Type 2]*[Debt: Type 2]"
+        },
+        {
+          "cell": "C67",
+          "formula": "=D14*B14",
+          "semantic": "=[Debt: Type 3]*[Debt: Type 3]"
+        },
+        {
+          "cell": "D67",
+          "formula": "=E14*B14",
+          "semantic": "=[Debt: Type 3]*[Debt: Type 3]"
+        },
+        {
+          "cell": "E67",
+          "formula": "=F14*B14",
+          "semantic": "=[Debt: Type 3]*[Debt: Type 3]"
+        },
+        {
+          "cell": "F67",
+          "formula": "=G14*B14",
+          "semantic": "=[Debt: Type 3]*[Debt: Type 3]"
+        },
+        {
+          "cell": "G67",
+          "formula": "=H14*B14",
+          "semantic": "=[Debt: Type 3]*[Debt: Type 3]"
+        },
+        {
+          "cell": "H67",
+          "formula": "=I14*B14",
+          "semantic": "=[Debt: Type 3]*[Debt: Type 3]"
+        },
+        {
+          "cell": "I67",
+          "formula": "=J14*B14",
+          "semantic": "=[Debt: Type 3]*[Debt: Type 3]"
+        },
+        {
+          "cell": "J67",
+          "formula": "=K14*B14",
+          "semantic": "=[Debt: Type 3]*[Debt: Type 3]"
+        },
+        {
+          "cell": "K67",
+          "formula": "=L14*B14",
+          "semantic": "=[Debt: Type 3]*[Debt: Type 3]"
+        },
+        {
+          "cell": "L67",
+          "formula": "=M14*B14",
+          "semantic": "=[Debt: Type 3]*[Debt: Type 3]"
+        },
+        {
+          "cell": "C68",
+          "formula": "=D15*B15",
+          "semantic": "=[Debt: Type 4]*[Debt: Type 4]"
+        },
+        {
+          "cell": "D68",
+          "formula": "=E15*B15",
+          "semantic": "=[Debt: Type 4]*[Debt: Type 4]"
+        },
+        {
+          "cell": "E68",
+          "formula": "=F15*B15",
+          "semantic": "=[Debt: Type 4]*[Debt: Type 4]"
+        },
+        {
+          "cell": "F68",
+          "formula": "=G15*B15",
+          "semantic": "=[Debt: Type 4]*[Debt: Type 4]"
+        },
+        {
+          "cell": "G68",
+          "formula": "=H15*B15",
+          "semantic": "=[Debt: Type 4]*[Debt: Type 4]"
+        },
+        {
+          "cell": "H68",
+          "formula": "=I15*B15",
+          "semantic": "=[Debt: Type 4]*[Debt: Type 4]"
+        },
+        {
+          "cell": "I68",
+          "formula": "=J15*B15",
+          "semantic": "=[Debt: Type 4]*[Debt: Type 4]"
+        },
+        {
+          "cell": "J68",
+          "formula": "=K15*B15",
+          "semantic": "=[Debt: Type 4]*[Debt: Type 4]"
+        },
+        {
+          "cell": "K68",
+          "formula": "=L15*B15",
+          "semantic": "=[Debt: Type 4]*[Debt: Type 4]"
+        },
+        {
+          "cell": "L68",
+          "formula": "=M15*B15",
+          "semantic": "=[Debt: Type 4]*[Debt: Type 4]"
+        },
+        {
+          "cell": "C69",
+          "formula": "=B11*C11",
+          "semantic": "=[Pfd. STOCK]*[Pfd. STOCK]"
+        },
+        {
+          "cell": "D69",
+          "formula": "=B11*C11",
+          "semantic": "=[Pfd. STOCK]*[Pfd. STOCK]"
+        },
+        {
+          "cell": "E69",
+          "formula": "=B11*C11",
+          "semantic": "=[Pfd. STOCK]*[Pfd. STOCK]"
+        },
+        {
+          "cell": "F69",
+          "formula": "=B11*C11",
+          "semantic": "=[Pfd. STOCK]*[Pfd. STOCK]"
+        },
+        {
+          "cell": "G69",
+          "formula": "=B11*C11",
+          "semantic": "=[Pfd. STOCK]*[Pfd. STOCK]"
+        },
+        {
+          "cell": "H69",
+          "formula": "=B11*C11",
+          "semantic": "=[Pfd. STOCK]*[Pfd. STOCK]"
+        },
+        {
+          "cell": "I69",
+          "formula": "=B11*C11",
+          "semantic": "=[Pfd. STOCK]*[Pfd. STOCK]"
+        },
+        {
+          "cell": "J69",
+          "formula": "=B11*C11",
+          "semantic": "=[Pfd. STOCK]*[Pfd. STOCK]"
+        },
+        {
+          "cell": "K69",
+          "formula": "=B11*C11",
+          "semantic": "=[Pfd. STOCK]*[Pfd. STOCK]"
+        },
+        {
+          "cell": "L69",
+          "formula": "=B11*C11",
+          "semantic": "=[Pfd. STOCK]*[Pfd. STOCK]"
+        },
+        {
+          "cell": "M69",
+          "formula": "=B11*C11",
+          "semantic": "=[Pfd. STOCK]*[Pfd. STOCK]"
+        },
+        {
+          "cell": "C70",
+          "formula": "=C35",
+          "semantic": "=[Assets sold: Mkt. Value]"
+        },
+        {
+          "cell": "D70",
+          "formula": "=D35",
+          "semantic": "=[Assets sold: Mkt. Value]"
+        },
+        {
+          "cell": "E70",
+          "formula": "=E35",
+          "semantic": "=[Assets sold: Mkt. Value]"
+        },
+        {
+          "cell": "F70",
+          "formula": "=F35",
+          "semantic": "=[Assets sold: Mkt. Value]"
+        },
+        {
+          "cell": "G70",
+          "formula": "=G35",
+          "semantic": "=[Assets sold: Mkt. Value]"
+        },
+        {
+          "cell": "H70",
+          "formula": "=H35",
+          "semantic": "=[Assets sold: Mkt. Value]"
+        },
+        {
+          "cell": "I70",
+          "formula": "=I35",
+          "semantic": "=[Assets sold: Mkt. Value]"
+        },
+        {
+          "cell": "J70",
+          "formula": "=J35",
+          "semantic": "=[Assets sold: Mkt. Value]"
+        },
+        {
+          "cell": "K70",
+          "formula": "=K35",
+          "semantic": "=[Assets sold: Mkt. Value]"
+        },
+        {
+          "cell": "L70",
+          "formula": "=L35",
+          "semantic": "=[Assets sold: Mkt. Value]"
+        },
+        {
+          "cell": "M70",
+          "formula": "=M35",
+          "semantic": "=[Assets sold: Mkt. Value]"
+        },
+        {
+          "cell": "B71",
+          "formula": "=B62-B63-B64-B65-B66-B67-B68-B69",
+          "semantic": "=[CF from Oper.]-[- Capital Sp.]-[- WC Chg]-[- Prin. Rep:1]-[- Prin. Rep:2]-[- Prin. Rep:3]-[- Prin. Rep:4]-[- Pref. Div]"
+        },
+        {
+          "cell": "C71",
+          "formula": "=C62-C63-C64-C65-C66-C67-C68-C69+C70",
+          "semantic": "=[CF from Oper.]-[- Capital Sp.]-[- WC Chg]-[- Prin. Rep:1]-[- Prin. Rep:2]-[- Prin. Rep:3]-[- Prin. Rep:4]-[- Pref. Div]+[+ Asset Sales]"
+        },
+        {
+          "cell": "D71",
+          "formula": "=D62-D63-D64-D65-D66-D67-D68-D69+D70",
+          "semantic": "=[CF from Oper.]-[- Capital Sp.]-[- WC Chg]-[- Prin. Rep:1]-[- Prin. Rep:2]-[- Prin. Rep:3]-[- Prin. Rep:4]-[- Pref. Div]+[+ Asset Sales]"
+        },
+        {
+          "cell": "E71",
+          "formula": "=E62-E63-E64-E65-E66-E67-E68-E69+E70",
+          "semantic": "=[CF from Oper.]-[- Capital Sp.]-[- WC Chg]-[- Prin. Rep:1]-[- Prin. Rep:2]-[- Prin. Rep:3]-[- Prin. Rep:4]-[- Pref. Div]+[+ Asset Sales]"
+        },
+        {
+          "cell": "F71",
+          "formula": "=F62-F63-F64-F65-F66-F67-F68-F69+F70",
+          "semantic": "=[CF from Oper.]-[- Capital Sp.]-[- WC Chg]-[- Prin. Rep:1]-[- Prin. Rep:2]-[- Prin. Rep:3]-[- Prin. Rep:4]-[- Pref. Div]+[+ Asset Sales]"
+        },
+        {
+          "cell": "G71",
+          "formula": "=G62-G63-G64-G65-G66-G67-G68-G69+G70",
+          "semantic": "=[CF from Oper.]-[- Capital Sp.]-[- WC Chg]-[- Prin. Rep:1]-[- Prin. Rep:2]-[- Prin. Rep:3]-[- Prin. Rep:4]-[- Pref. Div]+[+ Asset Sales]"
+        },
+        {
+          "cell": "H71",
+          "formula": "=H62-H63-H64-H65-H66-H67-H68-H69+H70",
+          "semantic": "=[CF from Oper.]-[- Capital Sp.]-[- WC Chg]-[- Prin. Rep:1]-[- Prin. Rep:2]-[- Prin. Rep:3]-[- Prin. Rep:4]-[- Pref. Div]+[+ Asset Sales]"
+        },
+        {
+          "cell": "I71",
+          "formula": "=I62-I63-I64-I65-I66-I67-I68-I69+I70",
+          "semantic": "=[CF from Oper.]-[- Capital Sp.]-[- WC Chg]-[- Prin. Rep:1]-[- Prin. Rep:2]-[- Prin. Rep:3]-[- Prin. Rep:4]-[- Pref. Div]+[+ Asset Sales]"
+        },
+        {
+          "cell": "J71",
+          "formula": "=J62-J63-J64-J65-J66-J67-J68-J69+J70",
+          "semantic": "=[CF from Oper.]-[- Capital Sp.]-[- WC Chg]-[- Prin. Rep:1]-[- Prin. Rep:2]-[- Prin. Rep:3]-[- Prin. Rep:4]-[- Pref. Div]+[+ Asset Sales]"
+        },
+        {
+          "cell": "K71",
+          "formula": "=K62-K63-K64-K65-K66-K67-K68-K69+K70",
+          "semantic": "=[CF from Oper.]-[- Capital Sp.]-[- WC Chg]-[- Prin. Rep:1]-[- Prin. Rep:2]-[- Prin. Rep:3]-[- Prin. Rep:4]-[- Pref. Div]+[+ Asset Sales]"
+        },
+        {
+          "cell": "L71",
+          "formula": "=L62-L63-L64-L65-L66-L67-L68-L69+L70",
+          "semantic": "=[CF from Oper.]-[- Capital Sp.]-[- WC Chg]-[- Prin. Rep:1]-[- Prin. Rep:2]-[- Prin. Rep:3]-[- Prin. Rep:4]-[- Pref. Div]+[+ Asset Sales]"
+        },
+        {
+          "cell": "M71",
+          "formula": "=M62-M63-M64-M65-M66-M67-M68-M69+M70",
+          "semantic": "=[CF from Oper.]-[- Capital Sp.]-[- WC Chg]-[- Prin. Rep:1]-[- Prin. Rep:2]-[- Prin. Rep:3]-[- Prin. Rep:4]-[- Pref. Div]+[+ Asset Sales]"
+        },
+        {
+          "cell": "B72",
+          "formula": "=B69",
+          "semantic": "=[- Pref. Div]"
+        },
+        {
+          "cell": "C72",
+          "formula": "=C69",
+          "semantic": "=[- Pref. Div]"
+        },
+        {
+          "cell": "D72",
+          "formula": "=D69",
+          "semantic": "=[- Pref. Div]"
+        },
+        {
+          "cell": "E72",
+          "formula": "=E69",
+          "semantic": "=[- Pref. Div]"
+        },
+        {
+          "cell": "F72",
+          "formula": "=F69",
+          "semantic": "=[- Pref. Div]"
+        },
+        {
+          "cell": "G72",
+          "formula": "=G69",
+          "semantic": "=[- Pref. Div]"
+        },
+        {
+          "cell": "H72",
+          "formula": "=H69",
+          "semantic": "=[- Pref. Div]"
+        },
+        {
+          "cell": "I72",
+          "formula": "=I69",
+          "semantic": "=[- Pref. Div]"
+        },
+        {
+          "cell": "J72",
+          "formula": "=J69",
+          "semantic": "=[- Pref. Div]"
+        },
+        {
+          "cell": "K72",
+          "formula": "=K69",
+          "semantic": "=[- Pref. Div]"
+        },
+        {
+          "cell": "L72",
+          "formula": "=L69",
+          "semantic": "=[- Pref. Div]"
+        },
+        {
+          "cell": "M72",
+          "formula": "=M69",
+          "semantic": "=[- Pref. Div]"
+        },
+        {
+          "cell": "B73",
+          "formula": "=(B54+B55+B56+B57)*(1-C31)",
+          "semantic": "=([-Int: Type 1]+[-Int: Type 2]+[-Int: Type 3]+[-Int: Type 4])*(1-[Ordinary tax rate=])"
+        },
+        {
+          "cell": "C73",
+          "formula": "=(C54+C55+C56+C57)*(1-C31)",
+          "semantic": "=([-Int: Type 1]+[-Int: Type 2]+[-Int: Type 3]+[-Int: Type 4])*(1-[Ordinary tax rate=])"
+        },
+        {
+          "cell": "D73",
+          "formula": "=(D54+D55+D56+D57)*(1-C31)",
+          "semantic": "=([-Int: Type 1]+[-Int: Type 2]+[-Int: Type 3]+[-Int: Type 4])*(1-[Ordinary tax rate=])"
+        },
+        {
+          "cell": "E73",
+          "formula": "=(E54+E55+E56+E57)*(1-C31)",
+          "semantic": "=([-Int: Type 1]+[-Int: Type 2]+[-Int: Type 3]+[-Int: Type 4])*(1-[Ordinary tax rate=])"
+        },
+        {
+          "cell": "F73",
+          "formula": "=(F54+F55+F56+F57)*(1-C31)",
+          "semantic": "=([-Int: Type 1]+[-Int: Type 2]+[-Int: Type 3]+[-Int: Type 4])*(1-[Ordinary tax rate=])"
+        },
+        {
+          "cell": "G73",
+          "formula": "=(G54+G55+G56+G57)*(1-C31)",
+          "semantic": "=([-Int: Type 1]+[-Int: Type 2]+[-Int: Type 3]+[-Int: Type 4])*(1-[Ordinary tax rate=])"
+        },
+        {
+          "cell": "H73",
+          "formula": "=(H54+H55+H56+H57)*(1-C31)",
+          "semantic": "=([-Int: Type 1]+[-Int: Type 2]+[-Int: Type 3]+[-Int: Type 4])*(1-[Ordinary tax rate=])"
+        },
+        {
+          "cell": "I73",
+          "formula": "=(I54+I55+I56+I57)*(1-C31)",
+          "semantic": "=([-Int: Type 1]+[-Int: Type 2]+[-Int: Type 3]+[-Int: Type 4])*(1-[Ordinary tax rate=])"
+        },
+        {
+          "cell": "J73",
+          "formula": "=(J54+J55+J56+J57)*(1-C31)",
+          "semantic": "=([-Int: Type 1]+[-Int: Type 2]+[-Int: Type 3]+[-Int: Type 4])*(1-[Ordinary tax rate=])"
+        },
+        {
+          "cell": "K73",
+          "formula": "=(K54+K55+K56+K57)*(1-C31)",
+          "semantic": "=([-Int: Type 1]+[-Int: Type 2]+[-Int: Type 3]+[-Int: Type 4])*(1-[Ordinary tax rate=])"
+        },
+        {
+          "cell": "L73",
+          "formula": "=(L54+L55+L56+L57)*(1-C31)",
+          "semantic": "=([-Int: Type 1]+[-Int: Type 2]+[-Int: Type 3]+[-Int: Type 4])*(1-[Ordinary tax rate=])"
+        },
+        {
+          "cell": "M73",
+          "formula": "=(M54+M55+M56+M57)*(1-C31)",
+          "semantic": "=([-Int: Type 1]+[-Int: Type 2]+[-Int: Type 3]+[-Int: Type 4])*(1-[Ordinary tax rate=])"
+        },
+        {
+          "cell": "B74",
+          "formula": "=B65",
+          "semantic": "=[- Prin. Rep:1]"
+        },
+        {
+          "cell": "C74",
+          "formula": "=C65+C66+C67+C68",
+          "semantic": "=[- Prin. Rep:1]+[- Prin. Rep:2]+[- Prin. Rep:3]+[- Prin. Rep:4]"
+        },
+        {
+          "cell": "D74",
+          "formula": "=D65+D66+D67+D68",
+          "semantic": "=[- Prin. Rep:1]+[- Prin. Rep:2]+[- Prin. Rep:3]+[- Prin. Rep:4]"
+        },
+        {
+          "cell": "E74",
+          "formula": "=E65+E66+E67+E68",
+          "semantic": "=[- Prin. Rep:1]+[- Prin. Rep:2]+[- Prin. Rep:3]+[- Prin. Rep:4]"
+        },
+        {
+          "cell": "F74",
+          "formula": "=F65+F66+F67+F68",
+          "semantic": "=[- Prin. Rep:1]+[- Prin. Rep:2]+[- Prin. Rep:3]+[- Prin. Rep:4]"
+        },
+        {
+          "cell": "G74",
+          "formula": "=G65+G66+G67+G68",
+          "semantic": "=[- Prin. Rep:1]+[- Prin. Rep:2]+[- Prin. Rep:3]+[- Prin. Rep:4]"
+        },
+        {
+          "cell": "H74",
+          "formula": "=H65+H66+H67+H68",
+          "semantic": "=[- Prin. Rep:1]+[- Prin. Rep:2]+[- Prin. Rep:3]+[- Prin. Rep:4]"
+        },
+        {
+          "cell": "I74",
+          "formula": "=I65+I66+I67+I68",
+          "semantic": "=[- Prin. Rep:1]+[- Prin. Rep:2]+[- Prin. Rep:3]+[- Prin. Rep:4]"
+        },
+        {
+          "cell": "J74",
+          "formula": "=J65+J66+J67+J68",
+          "semantic": "=[- Prin. Rep:1]+[- Prin. Rep:2]+[- Prin. Rep:3]+[- Prin. Rep:4]"
+        },
+        {
+          "cell": "K74",
+          "formula": "=K65+K66+K67+K68",
+          "semantic": "=[- Prin. Rep:1]+[- Prin. Rep:2]+[- Prin. Rep:3]+[- Prin. Rep:4]"
+        },
+        {
+          "cell": "L74",
+          "formula": "=L65+L66+L67+L68",
+          "semantic": "=[- Prin. Rep:1]+[- Prin. Rep:2]+[- Prin. Rep:3]+[- Prin. Rep:4]"
+        },
+        {
+          "cell": "M74",
+          "formula": "=M65+M66+M67+M68",
+          "semantic": "=[- Prin. Rep:1]+[- Prin. Rep:2]+[- Prin. Rep:3]+[- Prin. Rep:4]"
+        },
+        {
+          "cell": "B75",
+          "formula": "=B71+B72+B73+B74",
+          "semantic": "=[CF to Equity]+[+ Pref. Div]+[+ Int (1-t)]+[+ Princ. Rep]"
+        },
+        {
+          "cell": "C75",
+          "formula": "=C71+C72+C73+C74",
+          "semantic": "=[CF to Equity]+[+ Pref. Div]+[+ Int (1-t)]+[+ Princ. Rep]"
+        },
+        {
+          "cell": "D75",
+          "formula": "=D71+D72+D73+D74",
+          "semantic": "=[CF to Equity]+[+ Pref. Div]+[+ Int (1-t)]+[+ Princ. Rep]"
+        },
+        {
+          "cell": "E75",
+          "formula": "=E71+E72+E73+E74",
+          "semantic": "=[CF to Equity]+[+ Pref. Div]+[+ Int (1-t)]+[+ Princ. Rep]"
+        },
+        {
+          "cell": "F75",
+          "formula": "=F71+F72+F73+F74",
+          "semantic": "=[CF to Equity]+[+ Pref. Div]+[+ Int (1-t)]+[+ Princ. Rep]"
+        },
+        {
+          "cell": "G75",
+          "formula": "=G71+G72+G73+G74",
+          "semantic": "=[CF to Equity]+[+ Pref. Div]+[+ Int (1-t)]+[+ Princ. Rep]"
+        },
+        {
+          "cell": "H75",
+          "formula": "=H71+H72+H73+H74",
+          "semantic": "=[CF to Equity]+[+ Pref. Div]+[+ Int (1-t)]+[+ Princ. Rep]"
+        },
+        {
+          "cell": "I75",
+          "formula": "=I71+I72+I73+I74",
+          "semantic": "=[CF to Equity]+[+ Pref. Div]+[+ Int (1-t)]+[+ Princ. Rep]"
+        },
+        {
+          "cell": "J75",
+          "formula": "=J71+J72+J73+J74",
+          "semantic": "=[CF to Equity]+[+ Pref. Div]+[+ Int (1-t)]+[+ Princ. Rep]"
+        },
+        {
+          "cell": "K75",
+          "formula": "=K71+K72+K73+K74",
+          "semantic": "=[CF to Equity]+[+ Pref. Div]+[+ Int (1-t)]+[+ Princ. Rep]"
+        },
+        {
+          "cell": "L75",
+          "formula": "=L71+L72+L73+L74",
+          "semantic": "=[CF to Equity]+[+ Pref. Div]+[+ Int (1-t)]+[+ Princ. Rep]"
+        },
+        {
+          "cell": "M75",
+          "formula": "=M71+M72+M73+M74",
+          "semantic": "=[CF to Equity]+[+ Pref. Div]+[+ Int (1-t)]+[+ Princ. Rep]"
+        },
+        {
+          "cell": "L76",
+          "formula": "=M71/(M93-M21)",
+          "semantic": "=[CF to Equity]/([Cost of Equity]-[Revenues])"
+        },
+        {
+          "cell": "L77",
+          "formula": "=L76+SUM(M82:M85)",
+          "semantic": "=[Term Value of Equity=]+SUM([Debt: Type 1]:[Debt: Type 4])"
+        },
+        {
+          "cell": "B82",
+          "formula": "=H3",
+          "semantic": "=[Price per share=]"
+        },
+        {
+          "cell": "C82",
+          "formula": "=B12",
+          "semantic": "=[Debt: Type 1]"
+        },
+        {
+          "cell": "D82",
+          "formula": "=C82-C65",
+          "semantic": "=[Debt: Type 1]-[- Prin. Rep:1]"
+        },
+        {
+          "cell": "E82",
+          "formula": "=D82-D65",
+          "semantic": "=[Debt: Type 1]-[- Prin. Rep:1]"
+        },
+        {
+          "cell": "F82",
+          "formula": "=E82-E65",
+          "semantic": "=[Debt: Type 1]-[- Prin. Rep:1]"
+        },
+        {
+          "cell": "G82",
+          "formula": "=F82-F65",
+          "semantic": "=[Debt: Type 1]-[- Prin. Rep:1]"
+        },
+        {
+          "cell": "H82",
+          "formula": "=G82-G65",
+          "semantic": "=[Debt: Type 1]-[- Prin. Rep:1]"
+        },
+        {
+          "cell": "I82",
+          "formula": "=H82-H65",
+          "semantic": "=[Debt: Type 1]-[- Prin. Rep:1]"
+        },
+        {
+          "cell": "J82",
+          "formula": "=I82-I65",
+          "semantic": "=[Debt: Type 1]-[- Prin. Rep:1]"
+        },
+        {
+          "cell": "K82",
+          "formula": "=J82-J65",
+          "semantic": "=[Debt: Type 1]-[- Prin. Rep:1]"
+        },
+        {
+          "cell": "L82",
+          "formula": "=K82-K65",
+          "semantic": "=[Debt: Type 1]-[- Prin. Rep:1]"
+        },
+        {
+          "cell": "M82",
+          "formula": "=L82-L65",
+          "semantic": "=[Debt: Type 1]-[- Prin. Rep:1]"
+        },
+        {
+          "cell": "C83",
+          "formula": "=B13",
+          "semantic": "=[Debt: Type 2]"
+        },
+        {
+          "cell": "D83",
+          "formula": "=C83-C66",
+          "semantic": "=[Debt: Type 2]-[- Prin. Rep:2]"
+        },
+        {
+          "cell": "E83",
+          "formula": "=D83-D66",
+          "semantic": "=[Debt: Type 2]-[- Prin. Rep:2]"
+        },
+        {
+          "cell": "F83",
+          "formula": "=E83-E66",
+          "semantic": "=[Debt: Type 2]-[- Prin. Rep:2]"
+        },
+        {
+          "cell": "G83",
+          "formula": "=F83-F66",
+          "semantic": "=[Debt: Type 2]-[- Prin. Rep:2]"
+        },
+        {
+          "cell": "H83",
+          "formula": "=G83-G66",
+          "semantic": "=[Debt: Type 2]-[- Prin. Rep:2]"
+        },
+        {
+          "cell": "I83",
+          "formula": "=H83-H66",
+          "semantic": "=[Debt: Type 2]-[- Prin. Rep:2]"
+        },
+        {
+          "cell": "J83",
+          "formula": "=I83-I66",
+          "semantic": "=[Debt: Type 2]-[- Prin. Rep:2]"
+        },
+        {
+          "cell": "K83",
+          "formula": "=J83-J66",
+          "semantic": "=[Debt: Type 2]-[- Prin. Rep:2]"
+        },
+        {
+          "cell": "L83",
+          "formula": "=K83-K66",
+          "semantic": "=[Debt: Type 2]-[- Prin. Rep:2]"
+        },
+        {
+          "cell": "M83",
+          "formula": "=L83-L66",
+          "semantic": "=[Debt: Type 2]-[- Prin. Rep:2]"
+        },
+        {
+          "cell": "C84",
+          "formula": "=B14",
+          "semantic": "=[Debt: Type 3]"
+        },
+        {
+          "cell": "D84",
+          "formula": "=C84-C67",
+          "semantic": "=[Debt: Type 3]-[- Prin. Rep:3]"
+        },
+        {
+          "cell": "E84",
+          "formula": "=D84-D67",
+          "semantic": "=[Debt: Type 3]-[- Prin. Rep:3]"
+        },
+        {
+          "cell": "F84",
+          "formula": "=E84-E67",
+          "semantic": "=[Debt: Type 3]-[- Prin. Rep:3]"
+        },
+        {
+          "cell": "G84",
+          "formula": "=F84-F67",
+          "semantic": "=[Debt: Type 3]-[- Prin. Rep:3]"
+        },
+        {
+          "cell": "H84",
+          "formula": "=G84-G67",
+          "semantic": "=[Debt: Type 3]-[- Prin. Rep:3]"
+        },
+        {
+          "cell": "I84",
+          "formula": "=H84-H67",
+          "semantic": "=[Debt: Type 3]-[- Prin. Rep:3]"
+        },
+        {
+          "cell": "J84",
+          "formula": "=I84-I67",
+          "semantic": "=[Debt: Type 3]-[- Prin. Rep:3]"
+        },
+        {
+          "cell": "K84",
+          "formula": "=J84-J67",
+          "semantic": "=[Debt: Type 3]-[- Prin. Rep:3]"
+        },
+        {
+          "cell": "L84",
+          "formula": "=K84-K67",
+          "semantic": "=[Debt: Type 3]-[- Prin. Rep:3]"
+        },
+        {
+          "cell": "M84",
+          "formula": "=L84-L67",
+          "semantic": "=[Debt: Type 3]-[- Prin. Rep:3]"
+        },
+        {
+          "cell": "C85",
+          "formula": "=B15",
+          "semantic": "=[Debt: Type 4]"
+        },
+        {
+          "cell": "D85",
+          "formula": "=C85-C68",
+          "semantic": "=[Debt: Type 4]-[- Prin. Rep:4]"
+        },
+        {
+          "cell": "E85",
+          "formula": "=D85-D68",
+          "semantic": "=[Debt: Type 4]-[- Prin. Rep:4]"
+        },
+        {
+          "cell": "F85",
+          "formula": "=E85-E68",
+          "semantic": "=[Debt: Type 4]-[- Prin. Rep:4]"
+        },
+        {
+          "cell": "G85",
+          "formula": "=F85-F68",
+          "semantic": "=[Debt: Type 4]-[- Prin. Rep:4]"
+        },
+        {
+          "cell": "H85",
+          "formula": "=G85-G68",
+          "semantic": "=[Debt: Type 4]-[- Prin. Rep:4]"
+        },
+        {
+          "cell": "I85",
+          "formula": "=H85-H68",
+          "semantic": "=[Debt: Type 4]-[- Prin. Rep:4]"
+        },
+        {
+          "cell": "J85",
+          "formula": "=I85-I68",
+          "semantic": "=[Debt: Type 4]-[- Prin. Rep:4]"
+        },
+        {
+          "cell": "K85",
+          "formula": "=J85-J68",
+          "semantic": "=[Debt: Type 4]-[- Prin. Rep:4]"
+        },
+        {
+          "cell": "L85",
+          "formula": "=K85-K68",
+          "semantic": "=[Debt: Type 4]-[- Prin. Rep:4]"
+        },
+        {
+          "cell": "M85",
+          "formula": "=L85-L68",
+          "semantic": "=[Debt: Type 4]-[- Prin. Rep:4]"
+        },
+        {
+          "cell": "C86",
+          "formula": "=B11",
+          "semantic": "=[Pfd. STOCK]"
+        },
+        {
+          "cell": "D86",
+          "formula": "=C86",
+          "semantic": "=[Pfd. Div]"
+        },
+        {
+          "cell": "E86",
+          "formula": "=D86",
+          "semantic": "=[Pfd. Div]"
+        },
+        {
+          "cell": "F86",
+          "formula": "=E86",
+          "semantic": "=[Pfd. Div]"
+        },
+        {
+          "cell": "G86",
+          "formula": "=F86",
+          "semantic": "=[Pfd. Div]"
+        },
+        {
+          "cell": "H86",
+          "formula": "=G86",
+          "semantic": "=[Pfd. Div]"
+        },
+        {
+          "cell": "I86",
+          "formula": "=H86",
+          "semantic": "=[Pfd. Div]"
+        },
+        {
+          "cell": "J86",
+          "formula": "=I86",
+          "semantic": "=[Pfd. Div]"
+        },
+        {
+          "cell": "K86",
+          "formula": "=J86",
+          "semantic": "=[Pfd. Div]"
+        },
+        {
+          "cell": "L86",
+          "formula": "=K86",
+          "semantic": "=[Pfd. Div]"
+        },
+        {
+          "cell": "M86",
+          "formula": "=L86",
+          "semantic": "=[Pfd. Div]"
+        },
+        {
+          "cell": "B87",
+          "formula": "=C4*C3",
+          "semantic": "=[# shares outstanding (mil)=]*[Price per share=]"
+        },
+        {
+          "cell": "C87",
+          "formula": "=B10",
+          "semantic": "=[Equity]"
+        },
+        {
+          "cell": "D87",
+          "formula": "=C87+C60",
+          "semantic": "=[Equity]+[Net Income]"
+        },
+        {
+          "cell": "E87",
+          "formula": "=D87+D60",
+          "semantic": "=[Equity]+[Net Income]"
+        },
+        {
+          "cell": "F87",
+          "formula": "=E87+E60",
+          "semantic": "=[Equity]+[Net Income]"
+        },
+        {
+          "cell": "G87",
+          "formula": "=F87+F60",
+          "semantic": "=[Equity]+[Net Income]"
+        },
+        {
+          "cell": "H87",
+          "formula": "=G87+G60",
+          "semantic": "=[Equity]+[Net Income]"
+        },
+        {
+          "cell": "I87",
+          "formula": "=H87+H60",
+          "semantic": "=[Equity]+[Net Income]"
+        },
+        {
+          "cell": "J87",
+          "formula": "=I87+I60",
+          "semantic": "=[Equity]+[Net Income]"
+        },
+        {
+          "cell": "K87",
+          "formula": "=J87+J60",
+          "semantic": "=[Equity]+[Net Income]"
+        },
+        {
+          "cell": "L87",
+          "formula": "=K87+K60",
+          "semantic": "=[Equity]+[Net Income]"
+        },
+        {
+          "cell": "M87",
+          "formula": "=L87+L60",
+          "semantic": "=[Equity]+[Net Income]"
+        },
+        {
+          "cell": "B88",
+          "formula": "=(B82+B83+B84+B85)/B87",
+          "semantic": "=([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])/[Equity]"
+        },
+        {
+          "cell": "C88",
+          "formula": "=(C82+C83+C84+C85)/C87",
+          "semantic": "=([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])/[Equity]"
+        },
+        {
+          "cell": "D88",
+          "formula": "=(D82+D83+D84+D85)/D87",
+          "semantic": "=([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])/[Equity]"
+        },
+        {
+          "cell": "E88",
+          "formula": "=(E82+E83+E84+E85)/E87",
+          "semantic": "=([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])/[Equity]"
+        },
+        {
+          "cell": "F88",
+          "formula": "=(F82+F83+F84+F85)/F87",
+          "semantic": "=([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])/[Equity]"
+        },
+        {
+          "cell": "G88",
+          "formula": "=(G82+G83+G84+G85)/G87",
+          "semantic": "=([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])/[Equity]"
+        },
+        {
+          "cell": "H88",
+          "formula": "=(H82+H83+H84+H85)/H87",
+          "semantic": "=([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])/[Equity]"
+        },
+        {
+          "cell": "I88",
+          "formula": "=(I82+I83+I84+I85)/I87",
+          "semantic": "=([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])/[Equity]"
+        },
+        {
+          "cell": "J88",
+          "formula": "=(J82+J83+J84+J85)/J87",
+          "semantic": "=([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])/[Equity]"
+        },
+        {
+          "cell": "K88",
+          "formula": "=(K82+K83+K84+K85)/K87",
+          "semantic": "=([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])/[Equity]"
+        },
+        {
+          "cell": "L88",
+          "formula": "=(L82+L83+L84+L85)/L87",
+          "semantic": "=([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])/[Equity]"
+        },
+        {
+          "cell": "M88",
+          "formula": "=(M82+M83+M84+M85)/M87",
+          "semantic": "=([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])/[Equity]"
+        },
+        {
+          "cell": "B89",
+          "formula": "=(B82+B83+B84+B85)/(B82+B83+B84+B85+B86+B87)",
+          "semantic": "=([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4]+[Pfd. Div]+[Equity])"
+        },
+        {
+          "cell": "C89",
+          "formula": "=(C82+C83+C84+C85)/(C82+C83+C84+C85+C86+C87)",
+          "semantic": "=([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4]+[Pfd. Div]+[Equity])"
+        },
+        {
+          "cell": "D89",
+          "formula": "=(D82+D83+D84+D85)/(D82+D83+D84+D85+D86+D87)",
+          "semantic": "=([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4]+[Pfd. Div]+[Equity])"
+        },
+        {
+          "cell": "E89",
+          "formula": "=(E82+E83+E84+E85)/(E82+E83+E84+E85+E86+E87)",
+          "semantic": "=([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4]+[Pfd. Div]+[Equity])"
+        },
+        {
+          "cell": "F89",
+          "formula": "=(F82+F83+F84+F85)/(F82+F83+F84+F85+F86+F87)",
+          "semantic": "=([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4]+[Pfd. Div]+[Equity])"
+        },
+        {
+          "cell": "G89",
+          "formula": "=(G82+G83+G84+G85)/(G82+G83+G84+G85+G86+G87)",
+          "semantic": "=([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4]+[Pfd. Div]+[Equity])"
+        },
+        {
+          "cell": "H89",
+          "formula": "=(H82+H83+H84+H85)/(H82+H83+H84+H85+H86+H87)",
+          "semantic": "=([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4]+[Pfd. Div]+[Equity])"
+        },
+        {
+          "cell": "I89",
+          "formula": "=(I82+I83+I84+I85)/(I82+I83+I84+I85+I86+I87)",
+          "semantic": "=([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4]+[Pfd. Div]+[Equity])"
+        },
+        {
+          "cell": "J89",
+          "formula": "=(J82+J83+J84+J85)/(J82+J83+J84+J85+J86+J87)",
+          "semantic": "=([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4]+[Pfd. Div]+[Equity])"
+        },
+        {
+          "cell": "K89",
+          "formula": "=(K82+K83+K84+K85)/(K82+K83+K84+K85+K86+K87)",
+          "semantic": "=([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4]+[Pfd. Div]+[Equity])"
+        },
+        {
+          "cell": "L89",
+          "formula": "=(L82+L83+L84+L85)/(L82+L83+L84+L85+L86+L87)",
+          "semantic": "=([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4]+[Pfd. Div]+[Equity])"
+        },
+        {
+          "cell": "M89",
+          "formula": "=(M82+M83+M84+M85)/(M82+M83+M84+M85+M86+M87)",
+          "semantic": "=([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4]+[Pfd. Div]+[Equity])"
+        },
+        {
+          "cell": "B90",
+          "formula": "=B86/(B82+B83+B84+B85+B86+B87)",
+          "semantic": "=[Pfd. Div]/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4]+[Pfd. Div]+[Equity])"
+        },
+        {
+          "cell": "C90",
+          "formula": "=C86/(C82+C83+C84+C85+C86+C87)",
+          "semantic": "=[Pfd. Div]/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4]+[Pfd. Div]+[Equity])"
+        },
+        {
+          "cell": "D90",
+          "formula": "=D86/(D82+D83+D84+D85+D86+D87)",
+          "semantic": "=[Pfd. Div]/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4]+[Pfd. Div]+[Equity])"
+        },
+        {
+          "cell": "E90",
+          "formula": "=E86/(E82+E83+E84+E85+E86+E87)",
+          "semantic": "=[Pfd. Div]/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4]+[Pfd. Div]+[Equity])"
+        },
+        {
+          "cell": "F90",
+          "formula": "=F86/(F82+F83+F84+F85+F86+F87)",
+          "semantic": "=[Pfd. Div]/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4]+[Pfd. Div]+[Equity])"
+        },
+        {
+          "cell": "G90",
+          "formula": "=G86/(G82+G83+G84+G85+G86+G87)",
+          "semantic": "=[Pfd. Div]/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4]+[Pfd. Div]+[Equity])"
+        },
+        {
+          "cell": "H90",
+          "formula": "=H86/(H82+H83+H84+H85+H86+H87)",
+          "semantic": "=[Pfd. Div]/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4]+[Pfd. Div]+[Equity])"
+        },
+        {
+          "cell": "I90",
+          "formula": "=I86/(I82+I83+I84+I85+I86+I87)",
+          "semantic": "=[Pfd. Div]/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4]+[Pfd. Div]+[Equity])"
+        },
+        {
+          "cell": "J90",
+          "formula": "=J86/(J82+J83+J84+J85+J86+J87)",
+          "semantic": "=[Pfd. Div]/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4]+[Pfd. Div]+[Equity])"
+        },
+        {
+          "cell": "K90",
+          "formula": "=K86/(K82+K83+K84+K85+K86+K87)",
+          "semantic": "=[Pfd. Div]/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4]+[Pfd. Div]+[Equity])"
+        },
+        {
+          "cell": "L90",
+          "formula": "=L86/(L82+L83+L84+L85+L86+L87)",
+          "semantic": "=[Pfd. Div]/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4]+[Pfd. Div]+[Equity])"
+        },
+        {
+          "cell": "M90",
+          "formula": "=M86/(M82+M83+M84+M85+M86+M87)",
+          "semantic": "=[Pfd. Div]/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4]+[Pfd. Div]+[Equity])"
+        },
+        {
+          "cell": "B92",
+          "formula": "=G31",
+          "semantic": "=[Ordinary tax rate=]"
+        },
+        {
+          "cell": "C92",
+          "formula": "=(B92/(1+(1-C31)*B88))*(1+(1-C31)*C88)",
+          "semantic": "=([Beta]/(1+(1-[Ordinary tax rate=])*[D/E]))*(1+(1-[Ordinary tax rate=])*[D/E])"
+        },
+        {
+          "cell": "D92",
+          "formula": "=(B92/(1+(1-C31)*B88))*(1+(1-C31)*D88)",
+          "semantic": "=([Beta]/(1+(1-[Ordinary tax rate=])*[D/E]))*(1+(1-[Ordinary tax rate=])*[D/E])"
+        },
+        {
+          "cell": "E92",
+          "formula": "=(B92/(1+(1-C31)*B88))*(1+(1-C31)*E88)",
+          "semantic": "=([Beta]/(1+(1-[Ordinary tax rate=])*[D/E]))*(1+(1-[Ordinary tax rate=])*[D/E])"
+        },
+        {
+          "cell": "F92",
+          "formula": "=(B92/(1+(1-C31)*B88))*(1+(1-C31)*F88)",
+          "semantic": "=([Beta]/(1+(1-[Ordinary tax rate=])*[D/E]))*(1+(1-[Ordinary tax rate=])*[D/E])"
+        },
+        {
+          "cell": "G92",
+          "formula": "=(B92/(1+(1-C31)*B88))*(1+(1-C31)*G88)",
+          "semantic": "=([Beta]/(1+(1-[Ordinary tax rate=])*[D/E]))*(1+(1-[Ordinary tax rate=])*[D/E])"
+        },
+        {
+          "cell": "H92",
+          "formula": "=(B92/(1+(1-C31)*B88))*(1+(1-C31)*H88)",
+          "semantic": "=([Beta]/(1+(1-[Ordinary tax rate=])*[D/E]))*(1+(1-[Ordinary tax rate=])*[D/E])"
+        },
+        {
+          "cell": "I92",
+          "formula": "=(B92/(1+(1-C31)*B88))*(1+(1-C31)*I88)",
+          "semantic": "=([Beta]/(1+(1-[Ordinary tax rate=])*[D/E]))*(1+(1-[Ordinary tax rate=])*[D/E])"
+        },
+        {
+          "cell": "J92",
+          "formula": "=(B92/(1+(1-C31)*B88))*(1+(1-C31)*J88)",
+          "semantic": "=([Beta]/(1+(1-[Ordinary tax rate=])*[D/E]))*(1+(1-[Ordinary tax rate=])*[D/E])"
+        },
+        {
+          "cell": "K92",
+          "formula": "=(B92/(1+(1-C31)*B88))*(1+(1-C31)*K88)",
+          "semantic": "=([Beta]/(1+(1-[Ordinary tax rate=])*[D/E]))*(1+(1-[Ordinary tax rate=])*[D/E])"
+        },
+        {
+          "cell": "L92",
+          "formula": "=(B92/(1+(1-C31)*B88))*(1+(1-C31)*L88)",
+          "semantic": "=([Beta]/(1+(1-[Ordinary tax rate=])*[D/E]))*(1+(1-[Ordinary tax rate=])*[D/E])"
+        },
+        {
+          "cell": "M92",
+          "formula": "=(B92/(1+(1-C31)*B88))*(1+(1-C31)*M88)",
+          "semantic": "=([Beta]/(1+(1-[Ordinary tax rate=])*[D/E]))*(1+(1-[Ordinary tax rate=])*[D/E])"
+        },
+        {
+          "cell": "B93",
+          "formula": "=$C30+B92*$G30",
+          "semantic": "=[Current T.Bill rate=]+[Beta]*[Current T.Bill rate=]"
+        },
+        {
+          "cell": "C93",
+          "formula": "=$C30+C92*$G30",
+          "semantic": "=[Current T.Bill rate=]+[Beta]*[Current T.Bill rate=]"
+        },
+        {
+          "cell": "D93",
+          "formula": "=$C30+D92*$G30",
+          "semantic": "=[Current T.Bill rate=]+[Beta]*[Current T.Bill rate=]"
+        },
+        {
+          "cell": "E93",
+          "formula": "=$C30+E92*$G30",
+          "semantic": "=[Current T.Bill rate=]+[Beta]*[Current T.Bill rate=]"
+        },
+        {
+          "cell": "F93",
+          "formula": "=$C30+F92*$G30",
+          "semantic": "=[Current T.Bill rate=]+[Beta]*[Current T.Bill rate=]"
+        },
+        {
+          "cell": "G93",
+          "formula": "=$C30+G92*$G30",
+          "semantic": "=[Current T.Bill rate=]+[Beta]*[Current T.Bill rate=]"
+        },
+        {
+          "cell": "H93",
+          "formula": "=$C30+H92*$G30",
+          "semantic": "=[Current T.Bill rate=]+[Beta]*[Current T.Bill rate=]"
+        },
+        {
+          "cell": "I93",
+          "formula": "=$C30+I92*$G30",
+          "semantic": "=[Current T.Bill rate=]+[Beta]*[Current T.Bill rate=]"
+        },
+        {
+          "cell": "J93",
+          "formula": "=$C30+J92*$G30",
+          "semantic": "=[Current T.Bill rate=]+[Beta]*[Current T.Bill rate=]"
+        },
+        {
+          "cell": "K93",
+          "formula": "=$C30+K92*$G30",
+          "semantic": "=[Current T.Bill rate=]+[Beta]*[Current T.Bill rate=]"
+        },
+        {
+          "cell": "L93",
+          "formula": "=$C30+L92*$G30",
+          "semantic": "=[Current T.Bill rate=]+[Beta]*[Current T.Bill rate=]"
+        },
+        {
+          "cell": "M93",
+          "formula": "=$C30+M92*$G30",
+          "semantic": "=[Current T.Bill rate=]+[Beta]*[Current T.Bill rate=]"
+        },
+        {
+          "cell": "B94",
+          "formula": "=H46",
+          "semantic": "=[Current Deprec'n=]"
+        },
+        {
+          "cell": "C94",
+          "formula": "=(C82*C12+C83*C13+C84*C14+C85*C15)/(C82+C83+C84+C85)",
+          "semantic": "=([Debt: Type 1]*[Debt: Type 1]+[Debt: Type 2]*[Debt: Type 2]+[Debt: Type 3]*[Debt: Type 3]+[Debt: Type 4]*[Debt: Type 4])/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])"
+        },
+        {
+          "cell": "D94",
+          "formula": "=(D82*C12+D83*C13+D84*C14+D85*C15)/(D82+D83+D84+D85)",
+          "semantic": "=([Debt: Type 1]*[Debt: Type 1]+[Debt: Type 2]*[Debt: Type 2]+[Debt: Type 3]*[Debt: Type 3]+[Debt: Type 4]*[Debt: Type 4])/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])"
+        },
+        {
+          "cell": "E94",
+          "formula": "=(E82*C12+E83*C13+E84*C14+E85*C15)/(E82+E83+E84+E85)",
+          "semantic": "=([Debt: Type 1]*[Debt: Type 1]+[Debt: Type 2]*[Debt: Type 2]+[Debt: Type 3]*[Debt: Type 3]+[Debt: Type 4]*[Debt: Type 4])/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])"
+        },
+        {
+          "cell": "F94",
+          "formula": "=(F82*C12+F83*C13+F84*C14+F85*C15)/(F82+F83+F84+F85)",
+          "semantic": "=([Debt: Type 1]*[Debt: Type 1]+[Debt: Type 2]*[Debt: Type 2]+[Debt: Type 3]*[Debt: Type 3]+[Debt: Type 4]*[Debt: Type 4])/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])"
+        },
+        {
+          "cell": "G94",
+          "formula": "=(G82*C12+G83*C13+G84*C14+G85*C15)/(G82+G83+G84+G85)",
+          "semantic": "=([Debt: Type 1]*[Debt: Type 1]+[Debt: Type 2]*[Debt: Type 2]+[Debt: Type 3]*[Debt: Type 3]+[Debt: Type 4]*[Debt: Type 4])/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])"
+        },
+        {
+          "cell": "H94",
+          "formula": "=(H82*C12+H83*C13+H84*C14+H85*C15)/(H82+H83+H84+H85)",
+          "semantic": "=([Debt: Type 1]*[Debt: Type 1]+[Debt: Type 2]*[Debt: Type 2]+[Debt: Type 3]*[Debt: Type 3]+[Debt: Type 4]*[Debt: Type 4])/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])"
+        },
+        {
+          "cell": "I94",
+          "formula": "=(I82*C12+I83*C13+I84*C14+I85*C15)/(I82+I83+I84+I85)",
+          "semantic": "=([Debt: Type 1]*[Debt: Type 1]+[Debt: Type 2]*[Debt: Type 2]+[Debt: Type 3]*[Debt: Type 3]+[Debt: Type 4]*[Debt: Type 4])/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])"
+        },
+        {
+          "cell": "J94",
+          "formula": "=(J82*C12+J83*C13+J84*C14+J85*C15)/(J82+J83+J84+J85)",
+          "semantic": "=([Debt: Type 1]*[Debt: Type 1]+[Debt: Type 2]*[Debt: Type 2]+[Debt: Type 3]*[Debt: Type 3]+[Debt: Type 4]*[Debt: Type 4])/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])"
+        },
+        {
+          "cell": "K94",
+          "formula": "=(K82*C12+K83*C13+K84*C14+K85*C15)/(K82+K83+K84+K85)",
+          "semantic": "=([Debt: Type 1]*[Debt: Type 1]+[Debt: Type 2]*[Debt: Type 2]+[Debt: Type 3]*[Debt: Type 3]+[Debt: Type 4]*[Debt: Type 4])/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])"
+        },
+        {
+          "cell": "L94",
+          "formula": "=(L82*C12+L83*C13+L84*C14+L85*C15)/(L82+L83+L84+L85)",
+          "semantic": "=([Debt: Type 1]*[Debt: Type 1]+[Debt: Type 2]*[Debt: Type 2]+[Debt: Type 3]*[Debt: Type 3]+[Debt: Type 4]*[Debt: Type 4])/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])"
+        },
+        {
+          "cell": "M94",
+          "formula": "=(M82*E16+M83*E16+M84*E16+M85*E16)/(M82+M83+M84+M85)",
+          "semantic": "=([Debt: Type 1]*[Interest rate on debt remaining in terminal year=]+[Debt: Type 2]*[Interest rate on debt remaining in terminal year=]+[Debt: Type 3]*[Interest rate on debt remaining in terminal year=]+[Debt: Type 4]*[Interest rate on debt remaining in terminal year=])/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])"
+        },
+        {
+          "cell": "B95",
+          "formula": "=B93*(1-B89-B90)+B94*(1-C31)*B89+B90*C11",
+          "semantic": "=[Cost of Equity]*(1-[D/(D+E+Pfd)]-[Pfd/(D+E+Pfd)])+[Interest rate]*(1-[Ordinary tax rate=])*[D/(D+E+Pfd)]+[Pfd/(D+E+Pfd)]*[Pfd. STOCK]"
+        },
+        {
+          "cell": "C95",
+          "formula": "=C93*(1-C89-C90)+C94*(1-C31)*C89+C90*C11",
+          "semantic": "=[Cost of Equity]*(1-[D/(D+E+Pfd)]-[Pfd/(D+E+Pfd)])+[Interest rate]*(1-[Ordinary tax rate=])*[D/(D+E+Pfd)]+[Pfd/(D+E+Pfd)]*[Pfd. STOCK]"
+        },
+        {
+          "cell": "D95",
+          "formula": "=D93*(1-D89-D90)+D94*(1-C31)*D89+D90*C11",
+          "semantic": "=[Cost of Equity]*(1-[D/(D+E+Pfd)]-[Pfd/(D+E+Pfd)])+[Interest rate]*(1-[Ordinary tax rate=])*[D/(D+E+Pfd)]+[Pfd/(D+E+Pfd)]*[Pfd. STOCK]"
+        },
+        {
+          "cell": "E95",
+          "formula": "=E93*(1-E89-E90)+E94*(1-C31)*E89+E90*C11",
+          "semantic": "=[Cost of Equity]*(1-[D/(D+E+Pfd)]-[Pfd/(D+E+Pfd)])+[Interest rate]*(1-[Ordinary tax rate=])*[D/(D+E+Pfd)]+[Pfd/(D+E+Pfd)]*[Pfd. STOCK]"
+        },
+        {
+          "cell": "F95",
+          "formula": "=F93*(1-F89-F90)+F94*(1-C31)*F89+F90*C11",
+          "semantic": "=[Cost of Equity]*(1-[D/(D+E+Pfd)]-[Pfd/(D+E+Pfd)])+[Interest rate]*(1-[Ordinary tax rate=])*[D/(D+E+Pfd)]+[Pfd/(D+E+Pfd)]*[Pfd. STOCK]"
+        },
+        {
+          "cell": "G95",
+          "formula": "=G93*(1-G89-G90)+G94*(1-C31)*G89+G90*C11",
+          "semantic": "=[Cost of Equity]*(1-[D/(D+E+Pfd)]-[Pfd/(D+E+Pfd)])+[Interest rate]*(1-[Ordinary tax rate=])*[D/(D+E+Pfd)]+[Pfd/(D+E+Pfd)]*[Pfd. STOCK]"
+        },
+        {
+          "cell": "H95",
+          "formula": "=H93*(1-H89-H90)+H94*(1-C31)*H89+H90*C11",
+          "semantic": "=[Cost of Equity]*(1-[D/(D+E+Pfd)]-[Pfd/(D+E+Pfd)])+[Interest rate]*(1-[Ordinary tax rate=])*[D/(D+E+Pfd)]+[Pfd/(D+E+Pfd)]*[Pfd. STOCK]"
+        },
+        {
+          "cell": "I95",
+          "formula": "=I93*(1-I89-I90)+I94*(1-C31)*I89+I90*C11",
+          "semantic": "=[Cost of Equity]*(1-[D/(D+E+Pfd)]-[Pfd/(D+E+Pfd)])+[Interest rate]*(1-[Ordinary tax rate=])*[D/(D+E+Pfd)]+[Pfd/(D+E+Pfd)]*[Pfd. STOCK]"
+        },
+        {
+          "cell": "J95",
+          "formula": "=J93*(1-J89-J90)+J94*(1-C31)*J89+J90*C11",
+          "semantic": "=[Cost of Equity]*(1-[D/(D+E+Pfd)]-[Pfd/(D+E+Pfd)])+[Interest rate]*(1-[Ordinary tax rate=])*[D/(D+E+Pfd)]+[Pfd/(D+E+Pfd)]*[Pfd. STOCK]"
+        },
+        {
+          "cell": "K95",
+          "formula": "=K93*(1-K89-K90)+K94*(1-C31)*K89+K90*C11",
+          "semantic": "=[Cost of Equity]*(1-[D/(D+E+Pfd)]-[Pfd/(D+E+Pfd)])+[Interest rate]*(1-[Ordinary tax rate=])*[D/(D+E+Pfd)]+[Pfd/(D+E+Pfd)]*[Pfd. STOCK]"
+        },
+        {
+          "cell": "L95",
+          "formula": "=L93*(1-L89-L90)+L94*(1-C31)*L89+L90*C11",
+          "semantic": "=[Cost of Equity]*(1-[D/(D+E+Pfd)]-[Pfd/(D+E+Pfd)])+[Interest rate]*(1-[Ordinary tax rate=])*[D/(D+E+Pfd)]+[Pfd/(D+E+Pfd)]*[Pfd. STOCK]"
+        },
+        {
+          "cell": "M95",
+          "formula": "=M93*(1-M89-M90)+M94*(1-C31)*M89+M90*C11",
+          "semantic": "=[Cost of Equity]*(1-[D/(D+E+Pfd)]-[Pfd/(D+E+Pfd)])+[Interest rate]*(1-[Ordinary tax rate=])*[D/(D+E+Pfd)]+[Pfd/(D+E+Pfd)]*[Pfd. STOCK]"
+        },
+        {
+          "cell": "C97",
+          "formula": "=(1+C93)",
+          "semantic": "=(1+[Cost of Equity])"
+        },
+        {
+          "cell": "D97",
+          "formula": "=C97*(1+D93)",
+          "semantic": "=[Cum Cost of Eq.]*(1+[Cost of Equity])"
+        },
+        {
+          "cell": "E97",
+          "formula": "=D97*(1+E93)",
+          "semantic": "=[Cum Cost of Eq.]*(1+[Cost of Equity])"
+        },
+        {
+          "cell": "F97",
+          "formula": "=E97*(1+F93)",
+          "semantic": "=[Cum Cost of Eq.]*(1+[Cost of Equity])"
+        },
+        {
+          "cell": "G97",
+          "formula": "=F97*(1+G93)",
+          "semantic": "=[Cum Cost of Eq.]*(1+[Cost of Equity])"
+        },
+        {
+          "cell": "H97",
+          "formula": "=G97*(1+H93)",
+          "semantic": "=[Cum Cost of Eq.]*(1+[Cost of Equity])"
+        },
+        {
+          "cell": "I97",
+          "formula": "=H97*(1+I93)",
+          "semantic": "=[Cum Cost of Eq.]*(1+[Cost of Equity])"
+        },
+        {
+          "cell": "J97",
+          "formula": "=I97*(1+J93)",
+          "semantic": "=[Cum Cost of Eq.]*(1+[Cost of Equity])"
+        },
+        {
+          "cell": "K97",
+          "formula": "=J97*(1+K93)",
+          "semantic": "=[Cum Cost of Eq.]*(1+[Cost of Equity])"
+        },
+        {
+          "cell": "L97",
+          "formula": "=K97*(1+L93)",
+          "semantic": "=[Cum Cost of Eq.]*(1+[Cost of Equity])"
+        },
+        {
+          "cell": "C98",
+          "formula": "=(1+C95)",
+          "semantic": "=(1+[WACC])"
+        },
+        {
+          "cell": "D98",
+          "formula": "=C98*(1+D95)",
+          "semantic": "=[Cum WACC]*(1+[WACC])"
+        },
+        {
+          "cell": "E98",
+          "formula": "=D98*(1+E95)",
+          "semantic": "=[Cum WACC]*(1+[WACC])"
+        },
+        {
+          "cell": "F98",
+          "formula": "=E98*(1+F95)",
+          "semantic": "=[Cum WACC]*(1+[WACC])"
+        },
+        {
+          "cell": "G98",
+          "formula": "=F98*(1+G95)",
+          "semantic": "=[Cum WACC]*(1+[WACC])"
+        },
+        {
+          "cell": "H98",
+          "formula": "=G98*(1+H95)",
+          "semantic": "=[Cum WACC]*(1+[WACC])"
+        },
+        {
+          "cell": "I98",
+          "formula": "=H98*(1+I95)",
+          "semantic": "=[Cum WACC]*(1+[WACC])"
+        },
+        {
+          "cell": "J98",
+          "formula": "=I98*(1+J95)",
+          "semantic": "=[Cum WACC]*(1+[WACC])"
+        },
+        {
+          "cell": "K98",
+          "formula": "=J98*(1+K95)",
+          "semantic": "=[Cum WACC]*(1+[WACC])"
+        },
+        {
+          "cell": "L98",
+          "formula": "=K98*(1+L95)",
+          "semantic": "=[Cum WACC]*(1+[WACC])"
+        },
+        {
+          "cell": "F102",
+          "formula": "=C71/C97+D71/D97+E71/E97+F71/F97+G71/G97+H71/H97+I71/I97+J71/J97+K71/K97+(L71+L76)/L97",
+          "semantic": "=[CF to Equity]/[Cum Cost of Eq.]+[CF to Equity]/[Cum Cost of Eq.]+[CF to Equity]/[Cum Cost of Eq.]+[CF to Equity]/[Cum Cost of Eq.]+[CF to Equity]/[Cum Cost of Eq.]+[CF to Equity]/[Cum Cost of Eq.]+[CF to Equity]/[Cum Cost of Eq.]+[CF to Equity]/[Cum Cost of Eq.]+[CF to Equity]/[Cum Cost of Eq.]+([CF to Equity]+[Term Value of Equity=])/[Cum Cost of Eq.]"
+        },
+        {
+          "cell": "G102",
+          "formula": "=B10",
+          "semantic": "=[Equity]"
+        },
+        {
+          "cell": "H102",
+          "formula": "=IF(F102>G102,\"     ACCEPT THE DEAL\",\"     REJECT THE DEAL\")",
+          "semantic": "=IF(F102>G102,\"     ACCEPT THE DEAL\",\"     REJECT THE DEAL\")"
+        },
+        {
+          "cell": "F103",
+          "formula": "=C75/C98+D75/D98+E75/E98+F75/F98+G75/G98+H75/H98+I75/I98+J75/J98+K75/K98+(L75+L77)/L98",
+          "semantic": "=[CF to firm]/[Cum WACC]+[CF to firm]/[Cum WACC]+[CF to firm]/[Cum WACC]+[CF to firm]/[Cum WACC]+[CF to firm]/[Cum WACC]+[CF to firm]/[Cum WACC]+[CF to firm]/[Cum WACC]+[CF to firm]/[Cum WACC]+[CF to firm]/[Cum WACC]+([CF to firm]+[Term Value of Firm=])/[Cum WACC]"
+        },
+        {
+          "cell": "G103",
+          "formula": "=SUM(B10:B15)",
+          "semantic": "=SUM([Equity]:[Debt: Type 4])"
+        },
+        {
+          "cell": "H103",
+          "formula": "=IF(F103>G103,\"     ACCEPT THE DEAL\",\"     REJECT THE DEAL\")",
+          "semantic": "=IF(F103>G103,\"     ACCEPT THE DEAL\",\"     REJECT THE DEAL\")"
+        },
+        {
+          "cell": "F107",
+          "formula": "=AVERAGE(C71:L71)",
+          "semantic": "=AVERAGE([CF to Equity]:[CF to Equity])"
+        },
+        {
+          "cell": "F108",
+          "formula": "=MAX(C71:L71)",
+          "semantic": "=MAX([CF to Equity]:[CF to Equity])"
+        },
+        {
+          "cell": "F109",
+          "formula": "=MIN(C71:L71)",
+          "semantic": "=MIN([CF to Equity]:[CF to Equity])"
+        },
+        {
+          "cell": "F110",
+          "formula": "=STDEV(C71:L71)",
+          "semantic": "=STDEV([CF to Equity]:[CF to Equity])"
+        },
+        {
+          "cell": "F114",
+          "formula": "=B88",
+          "semantic": "=[D/E]"
+        },
+        {
+          "cell": "F115",
+          "formula": "=C88",
+          "semantic": "=[D/E]"
+        },
+        {
+          "cell": "F116",
+          "formula": "=H88",
+          "semantic": "=[D/E]"
+        },
+        {
+          "cell": "F117",
+          "formula": "=M88",
+          "semantic": "=[D/E]"
+        },
+        {
+          "cell": "F120",
+          "formula": "=B92",
+          "semantic": "=[Beta]"
+        },
+        {
+          "cell": "F121",
+          "formula": "=C92",
+          "semantic": "=[Beta]"
+        },
+        {
+          "cell": "F122",
+          "formula": "=M92",
+          "semantic": "=[Beta]"
+        }
+      ],
+      "semantic_formulas": [
+        {
+          "cell": "C5",
+          "semantic": "=[Price per share=]*[# shares outstanding (mil)=]+[Price per share=]+[# shares outstanding (mil)=]"
+        },
+        {
+          "cell": "C22",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "D22",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "E22",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "F22",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "G22",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "H22",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "I22",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "J22",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "K22",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "L22",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "M22",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "C23",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "D23",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "E23",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "F23",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "G23",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "H23",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "I23",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "J23",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "K23",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "L23",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "M23",
+          "semantic": "=[Revenues]"
+        },
+        {
+          "cell": "D24",
+          "semantic": "=[Working Cap : % of Revenue]"
+        },
+        {
+          "cell": "E24",
+          "semantic": "=[Working Cap : % of Revenue]"
+        },
+        {
+          "cell": "F24",
+          "semantic": "=[Working Cap : % of Revenue]"
+        },
+        {
+          "cell": "G24",
+          "semantic": "=[Working Cap : % of Revenue]"
+        },
+        {
+          "cell": "H24",
+          "semantic": "=[Working Cap : % of Revenue]"
+        },
+        {
+          "cell": "I24",
+          "semantic": "=[Working Cap : % of Revenue]"
+        },
+        {
+          "cell": "J24",
+          "semantic": "=[Working Cap : % of Revenue]"
+        },
+        {
+          "cell": "K24",
+          "semantic": "=[Working Cap : % of Revenue]"
+        },
+        {
+          "cell": "L24",
+          "semantic": "=[Working Cap : % of Revenue]"
+        },
+        {
+          "cell": "M24",
+          "semantic": "=[Working Cap : % of Revenue]"
+        },
+        {
+          "cell": "C25",
+          "semantic": "=[Revenues =]"
+        },
+        {
+          "cell": "D25",
+          "semantic": "=[COGS: % of Revenues]"
+        },
+        {
+          "cell": "E25",
+          "semantic": "=[COGS: % of Revenues]"
+        },
+        {
+          "cell": "F25",
+          "semantic": "=[COGS: % of Revenues]"
+        },
+        {
+          "cell": "G25",
+          "semantic": "=[COGS: % of Revenues]"
+        },
+        {
+          "cell": "H25",
+          "semantic": "=[COGS: % of Revenues]"
+        },
+        {
+          "cell": "I25",
+          "semantic": "=[COGS: % of Revenues]"
+        },
+        {
+          "cell": "J25",
+          "semantic": "=[COGS: % of Revenues]"
+        },
+        {
+          "cell": "K25",
+          "semantic": "=[COGS: % of Revenues]"
+        },
+        {
+          "cell": "L25",
+          "semantic": "=[COGS: % of Revenues]"
+        },
+        {
+          "cell": "M25",
+          "semantic": "=[COGS: % of Revenues]"
+        },
+        {
+          "cell": "H43",
+          "semantic": "=1-([Current EBIT =]+[Current Deprec'n=])/[Revenues =]"
+        },
+        {
+          "cell": "B50",
+          "semantic": "=[Revenues =]"
+        },
+        {
+          "cell": "C50",
+          "semantic": "=[Revenues]*(1+[Revenues])-[Assets sold: Revenues]"
+        },
+        {
+          "cell": "D50",
+          "semantic": "=[Revenues]*(1+[Revenues])-[Assets sold: Revenues]"
+        },
+        {
+          "cell": "E50",
+          "semantic": "=[Revenues]*(1+[Revenues])-[Assets sold: Revenues]"
+        },
+        {
+          "cell": "F50",
+          "semantic": "=[Revenues]*(1+[Revenues])-[Assets sold: Revenues]"
+        },
+        {
+          "cell": "G50",
+          "semantic": "=[Revenues]*(1+[Revenues])-[Assets sold: Revenues]"
+        },
+        {
+          "cell": "H50",
+          "semantic": "=[Revenues]*(1+[Revenues])-[Assets sold: Revenues]"
+        },
+        {
+          "cell": "I50",
+          "semantic": "=[Revenues]*(1+[Revenues])-[Assets sold: Revenues]"
+        },
+        {
+          "cell": "J50",
+          "semantic": "=[Revenues]*(1+[Revenues])-[Assets sold: Revenues]"
+        },
+        {
+          "cell": "K50",
+          "semantic": "=[Revenues]*(1+[Revenues])-[Assets sold: Revenues]"
+        },
+        {
+          "cell": "L50",
+          "semantic": "=[Revenues]*(1+[Revenues])-[Assets sold: Revenues]"
+        },
+        {
+          "cell": "M50",
+          "semantic": "=[Revenues]*(1+[Revenues])"
+        },
+        {
+          "cell": "B51",
+          "semantic": "=[Revenues]*[Revenues =]"
+        },
+        {
+          "cell": "C51",
+          "semantic": "=([Revenues]+[Assets sold: Revenues])*[COGS: % of Revenues]-[Assets sold: Revenues]*[Assets sold: COGS (%)]"
+        },
+        {
+          "cell": "D51",
+          "semantic": "=([Revenues]+[Assets sold: Revenues])*[COGS: % of Revenues]-[Assets sold: Revenues]*[Assets sold: COGS (%)]"
+        },
+        {
+          "cell": "E51",
+          "semantic": "=([Revenues]+[Assets sold: Revenues])*[COGS: % of Revenues]-[Assets sold: Revenues]*[Assets sold: COGS (%)]"
+        },
+        {
+          "cell": "F51",
+          "semantic": "=([Revenues]+[Assets sold: Revenues])*[COGS: % of Revenues]-[Assets sold: Revenues]*[Assets sold: COGS (%)]"
+        },
+        {
+          "cell": "G51",
+          "semantic": "=([Revenues]+[Assets sold: Revenues])*[COGS: % of Revenues]-[Assets sold: Revenues]*[Assets sold: COGS (%)]"
+        },
+        {
+          "cell": "H51",
+          "semantic": "=([Revenues]+[Assets sold: Revenues])*[COGS: % of Revenues]-[Assets sold: Revenues]*[Assets sold: COGS (%)]"
+        },
+        {
+          "cell": "I51",
+          "semantic": "=([Revenues]+[Assets sold: Revenues])*[COGS: % of Revenues]-[Assets sold: Revenues]*[Assets sold: COGS (%)]"
+        },
+        {
+          "cell": "J51",
+          "semantic": "=([Revenues]+[Assets sold: Revenues])*[COGS: % of Revenues]-[Assets sold: Revenues]*[Assets sold: COGS (%)]"
+        },
+        {
+          "cell": "K51",
+          "semantic": "=([Revenues]+[Assets sold: Revenues])*[COGS: % of Revenues]-[Assets sold: Revenues]*[Assets sold: COGS (%)]"
+        },
+        {
+          "cell": "L51",
+          "semantic": "=([Revenues]+[Assets sold: Revenues])*[COGS: % of Revenues]-[Assets sold: Revenues]*[Assets sold: COGS (%)]"
+        },
+        {
+          "cell": "M51",
+          "semantic": "=([Revenues]+[Assets sold: Revenues])*[COGS: % of Revenues]-[Assets sold: Revenues]*[Assets sold: COGS (%)]"
+        },
+        {
+          "cell": "B52",
+          "semantic": "=[Current Deprec'n=]"
+        },
+        {
+          "cell": "C52",
+          "semantic": "=([+ Deprec'n]-[Assets sold: Depreciation])*(1+[Depreciation (See below)])"
+        },
+        {
+          "cell": "D52",
+          "semantic": "=([+ Deprec'n]-[Assets sold: Depreciation])*(1+[Depreciation (See below)])"
+        },
+        {
+          "cell": "E52",
+          "semantic": "=([+ Deprec'n]-[Assets sold: Depreciation])*(1+[Depreciation (See below)])"
+        },
+        {
+          "cell": "F52",
+          "semantic": "=([+ Deprec'n]-[Assets sold: Depreciation])*(1+[Depreciation (See below)])"
+        },
+        {
+          "cell": "G52",
+          "semantic": "=([+ Deprec'n]-[Assets sold: Depreciation])*(1+[Depreciation (See below)])"
+        },
+        {
+          "cell": "H52",
+          "semantic": "=([+ Deprec'n]-[Assets sold: Depreciation])*(1+[Depreciation (See below)])"
+        },
+        {
+          "cell": "I52",
+          "semantic": "=([+ Deprec'n]-[Assets sold: Depreciation])*(1+[Depreciation (See below)])"
+        },
+        {
+          "cell": "J52",
+          "semantic": "=([+ Deprec'n]-[Assets sold: Depreciation])*(1+[Depreciation (See below)])"
+        },
+        {
+          "cell": "K52",
+          "semantic": "=([+ Deprec'n]-[Assets sold: Depreciation])*(1+[Depreciation (See below)])"
+        },
+        {
+          "cell": "L52",
+          "semantic": "=([+ Deprec'n]-[Assets sold: Depreciation])*(1+[Depreciation (See below)])"
+        },
+        {
+          "cell": "M52",
+          "semantic": "=([+ Deprec'n]-[Assets sold: Depreciation])*(1+[Depreciation (See below)])"
+        },
+        {
+          "cell": "B53",
+          "semantic": "=[Revenues]-[COGS]-[Depreciation]"
+        },
+        {
+          "cell": "C53",
+          "semantic": "=[Revenues]-[COGS]-[Depreciation]"
+        },
+        {
+          "cell": "D53",
+          "semantic": "=[Revenues]-[COGS]-[Depreciation]"
+        },
+        {
+          "cell": "E53",
+          "semantic": "=[Revenues]-[COGS]-[Depreciation]"
+        },
+        {
+          "cell": "F53",
+          "semantic": "=[Revenues]-[COGS]-[Depreciation]"
+        },
+        {
+          "cell": "G53",
+          "semantic": "=[Revenues]-[COGS]-[Depreciation]"
+        },
+        {
+          "cell": "H53",
+          "semantic": "=[Revenues]-[COGS]-[Depreciation]"
+        },
+        {
+          "cell": "I53",
+          "semantic": "=[Revenues]-[COGS]-[Depreciation]"
+        },
+        {
+          "cell": "J53",
+          "semantic": "=[Revenues]-[COGS]-[Depreciation]"
+        },
+        {
+          "cell": "K53",
+          "semantic": "=[Revenues]-[COGS]-[Depreciation]"
+        },
+        {
+          "cell": "L53",
+          "semantic": "=[Revenues]-[COGS]-[Depreciation]"
+        },
+        {
+          "cell": "M53",
+          "semantic": "=[Revenues]-[COGS]-[Depreciation]"
+        },
+        {
+          "cell": "B54",
+          "semantic": "=[Current Int. Exp=]"
+        },
+        {
+          "cell": "C54",
+          "semantic": "=[Debt: Type 1]*[Debt: Type 1]"
+        },
+        {
+          "cell": "D54",
+          "semantic": "=[Debt: Type 1]*[Debt: Type 1]"
+        },
+        {
+          "cell": "E54",
+          "semantic": "=[Debt: Type 1]*[Debt: Type 1]"
+        },
+        {
+          "cell": "F54",
+          "semantic": "=[Debt: Type 1]*[Debt: Type 1]"
+        },
+        {
+          "cell": "G54",
+          "semantic": "=[Debt: Type 1]*[Debt: Type 1]"
+        },
+        {
+          "cell": "H54",
+          "semantic": "=[Debt: Type 1]*[Debt: Type 1]"
+        },
+        {
+          "cell": "I54",
+          "semantic": "=[Debt: Type 1]*[Debt: Type 1]"
+        },
+        {
+          "cell": "J54",
+          "semantic": "=[Debt: Type 1]*[Debt: Type 1]"
+        },
+        {
+          "cell": "K54",
+          "semantic": "=[Debt: Type 1]*[Debt: Type 1]"
+        },
+        {
+          "cell": "L54",
+          "semantic": "=[Debt: Type 1]*[Debt: Type 1]"
+        },
+        {
+          "cell": "M54",
+          "semantic": "=[Interest rate on debt remaining in terminal year=]*[Debt: Type 1]"
+        },
+        {
+          "cell": "C55",
+          "semantic": "=[Debt: Type 2]*[Debt: Type 2]"
+        },
+        {
+          "cell": "D55",
+          "semantic": "=[Debt: Type 2]*[Debt: Type 2]"
+        },
+        {
+          "cell": "E55",
+          "semantic": "=[Debt: Type 2]*[Debt: Type 2]"
+        },
+        {
+          "cell": "F55",
+          "semantic": "=[Debt: Type 2]*[Debt: Type 2]"
+        },
+        {
+          "cell": "G55",
+          "semantic": "=[Debt: Type 2]*[Debt: Type 2]"
+        },
+        {
+          "cell": "H55",
+          "semantic": "=[Debt: Type 2]*[Debt: Type 2]"
+        },
+        {
+          "cell": "I55",
+          "semantic": "=[Debt: Type 2]*[Debt: Type 2]"
+        },
+        {
+          "cell": "J55",
+          "semantic": "=[Debt: Type 2]*[Debt: Type 2]"
+        },
+        {
+          "cell": "K55",
+          "semantic": "=[Debt: Type 2]*[Debt: Type 2]"
+        },
+        {
+          "cell": "L55",
+          "semantic": "=[Debt: Type 2]*[Debt: Type 2]"
+        },
+        {
+          "cell": "M55",
+          "semantic": "=[Interest rate on debt remaining in terminal year=]*[Debt: Type 2]"
+        },
+        {
+          "cell": "C56",
+          "semantic": "=[Debt: Type 3]*[Debt: Type 3]"
+        },
+        {
+          "cell": "D56",
+          "semantic": "=[Debt: Type 3]*[Debt: Type 3]"
+        },
+        {
+          "cell": "E56",
+          "semantic": "=[Debt: Type 3]*[Debt: Type 3]"
+        },
+        {
+          "cell": "F56",
+          "semantic": "=[Debt: Type 3]*[Debt: Type 3]"
+        },
+        {
+          "cell": "G56",
+          "semantic": "=[Debt: Type 3]*[Debt: Type 3]"
+        },
+        {
+          "cell": "H56",
+          "semantic": "=[Debt: Type 3]*[Debt: Type 3]"
+        },
+        {
+          "cell": "I56",
+          "semantic": "=[Debt: Type 3]*[Debt: Type 3]"
+        },
+        {
+          "cell": "J56",
+          "semantic": "=[Debt: Type 3]*[Debt: Type 3]"
+        },
+        {
+          "cell": "K56",
+          "semantic": "=[Debt: Type 3]*[Debt: Type 3]"
+        },
+        {
+          "cell": "L56",
+          "semantic": "=[Debt: Type 3]*[Debt: Type 3]"
+        },
+        {
+          "cell": "M56",
+          "semantic": "=[Interest rate on debt remaining in terminal year=]*[Debt: Type 3]"
+        },
+        {
+          "cell": "C57",
+          "semantic": "=[Debt: Type 4]*[Debt: Type 4]"
+        },
+        {
+          "cell": "D57",
+          "semantic": "=[Debt: Type 4]*[Debt: Type 4]"
+        },
+        {
+          "cell": "E57",
+          "semantic": "=[Debt: Type 4]*[Debt: Type 4]"
+        },
+        {
+          "cell": "F57",
+          "semantic": "=[Debt: Type 4]*[Debt: Type 4]"
+        },
+        {
+          "cell": "G57",
+          "semantic": "=[Debt: Type 4]*[Debt: Type 4]"
+        },
+        {
+          "cell": "H57",
+          "semantic": "=[Debt: Type 4]*[Debt: Type 4]"
+        },
+        {
+          "cell": "I57",
+          "semantic": "=[Debt: Type 4]*[Debt: Type 4]"
+        },
+        {
+          "cell": "J57",
+          "semantic": "=[Debt: Type 4]*[Debt: Type 4]"
+        },
+        {
+          "cell": "K57",
+          "semantic": "=[Debt: Type 4]*[Debt: Type 4]"
+        },
+        {
+          "cell": "L57",
+          "semantic": "=[Debt: Type 4]*[Debt: Type 4]"
+        },
+        {
+          "cell": "M57",
+          "semantic": "=[Interest rate on debt remaining in terminal year=]*[Debt: Type 4]"
+        },
+        {
+          "cell": "B58",
+          "semantic": "=[EBIT]-[-Int: Type 1]-[-Int: Type 2]-[-Int: Type 3]-[-Int: Type 4]"
+        },
+        {
+          "cell": "C58",
+          "semantic": "=[EBIT]-[-Int: Type 1]-[-Int: Type 2]-[-Int: Type 3]-[-Int: Type 4]"
+        },
+        {
+          "cell": "D58",
+          "semantic": "=[EBIT]-[-Int: Type 1]-[-Int: Type 2]-[-Int: Type 3]-[-Int: Type 4]"
+        },
+        {
+          "cell": "E58",
+          "semantic": "=[EBIT]-[-Int: Type 1]-[-Int: Type 2]-[-Int: Type 3]-[-Int: Type 4]"
+        },
+        {
+          "cell": "F58",
+          "semantic": "=[EBIT]-[-Int: Type 1]-[-Int: Type 2]-[-Int: Type 3]-[-Int: Type 4]"
+        },
+        {
+          "cell": "G58",
+          "semantic": "=[EBIT]-[-Int: Type 1]-[-Int: Type 2]-[-Int: Type 3]-[-Int: Type 4]"
+        },
+        {
+          "cell": "H58",
+          "semantic": "=[EBIT]-[-Int: Type 1]-[-Int: Type 2]-[-Int: Type 3]-[-Int: Type 4]"
+        },
+        {
+          "cell": "I58",
+          "semantic": "=[EBIT]-[-Int: Type 1]-[-Int: Type 2]-[-Int: Type 3]-[-Int: Type 4]"
+        },
+        {
+          "cell": "J58",
+          "semantic": "=[EBIT]-[-Int: Type 1]-[-Int: Type 2]-[-Int: Type 3]-[-Int: Type 4]"
+        },
+        {
+          "cell": "K58",
+          "semantic": "=[EBIT]-[-Int: Type 1]-[-Int: Type 2]-[-Int: Type 3]-[-Int: Type 4]"
+        },
+        {
+          "cell": "L58",
+          "semantic": "=[EBIT]-[-Int: Type 1]-[-Int: Type 2]-[-Int: Type 3]-[-Int: Type 4]"
+        },
+        {
+          "cell": "M58",
+          "semantic": "=[EBIT]-[-Int: Type 1]-[-Int: Type 2]-[-Int: Type 3]-[-Int: Type 4]"
+        },
+        {
+          "cell": "B59",
+          "semantic": "=[Ordinary tax rate=]*[Taxable Income]"
+        },
+        {
+          "cell": "C59",
+          "semantic": "=[Ordinary tax rate=]*[Taxable Income]"
+        },
+        {
+          "cell": "D59",
+          "semantic": "=[Ordinary tax rate=]*[Taxable Income]"
+        },
+        {
+          "cell": "E59",
+          "semantic": "=[Ordinary tax rate=]*[Taxable Income]"
+        },
+        {
+          "cell": "F59",
+          "semantic": "=[Ordinary tax rate=]*[Taxable Income]"
+        },
+        {
+          "cell": "G59",
+          "semantic": "=[Ordinary tax rate=]*[Taxable Income]"
+        },
+        {
+          "cell": "H59",
+          "semantic": "=[Ordinary tax rate=]*[Taxable Income]"
+        },
+        {
+          "cell": "I59",
+          "semantic": "=[Ordinary tax rate=]*[Taxable Income]"
+        },
+        {
+          "cell": "J59",
+          "semantic": "=[Ordinary tax rate=]*[Taxable Income]"
+        },
+        {
+          "cell": "K59",
+          "semantic": "=[Ordinary tax rate=]*[Taxable Income]"
+        },
+        {
+          "cell": "L59",
+          "semantic": "=[Ordinary tax rate=]*[Taxable Income]"
+        },
+        {
+          "cell": "M59",
+          "semantic": "=[Ordinary tax rate=]*[Taxable Income]"
+        },
+        {
+          "cell": "B60",
+          "semantic": "=[Taxable Income]-[- Taxes]"
+        },
+        {
+          "cell": "C60",
+          "semantic": "=[Taxable Income]-[- Taxes]"
+        },
+        {
+          "cell": "D60",
+          "semantic": "=[Taxable Income]-[- Taxes]"
+        },
+        {
+          "cell": "E60",
+          "semantic": "=[Taxable Income]-[- Taxes]"
+        },
+        {
+          "cell": "F60",
+          "semantic": "=[Taxable Income]-[- Taxes]"
+        },
+        {
+          "cell": "G60",
+          "semantic": "=[Taxable Income]-[- Taxes]"
+        },
+        {
+          "cell": "H60",
+          "semantic": "=[Taxable Income]-[- Taxes]"
+        },
+        {
+          "cell": "I60",
+          "semantic": "=[Taxable Income]-[- Taxes]"
+        },
+        {
+          "cell": "J60",
+          "semantic": "=[Taxable Income]-[- Taxes]"
+        },
+        {
+          "cell": "K60",
+          "semantic": "=[Taxable Income]-[- Taxes]"
+        },
+        {
+          "cell": "L60",
+          "semantic": "=[Taxable Income]-[- Taxes]"
+        },
+        {
+          "cell": "M60",
+          "semantic": "=[Taxable Income]-[- Taxes]"
+        },
+        {
+          "cell": "B61",
+          "semantic": "=[Current Deprec'n=]"
+        },
+        {
+          "cell": "C61",
+          "semantic": "=([+ Deprec'n]-[Assets sold: Depreciation])*(1+[Depreciation (See below)])"
+        },
+        {
+          "cell": "D61",
+          "semantic": "=([+ Deprec'n]-[Assets sold: Depreciation])*(1+[Depreciation (See below)])"
+        },
+        {
+          "cell": "E61",
+          "semantic": "=([+ Deprec'n]-[Assets sold: Depreciation])*(1+[Depreciation (See below)])"
+        },
+        {
+          "cell": "F61",
+          "semantic": "=([+ Deprec'n]-[Assets sold: Depreciation])*(1+[Depreciation (See below)])"
+        },
+        {
+          "cell": "G61",
+          "semantic": "=([+ Deprec'n]-[Assets sold: Depreciation])*(1+[Depreciation (See below)])"
+        },
+        {
+          "cell": "H61",
+          "semantic": "=([+ Deprec'n]-[Assets sold: Depreciation])*(1+[Depreciation (See below)])"
+        },
+        {
+          "cell": "I61",
+          "semantic": "=([+ Deprec'n]-[Assets sold: Depreciation])*(1+[Depreciation (See below)])"
+        },
+        {
+          "cell": "J61",
+          "semantic": "=([+ Deprec'n]-[Assets sold: Depreciation])*(1+[Depreciation (See below)])"
+        },
+        {
+          "cell": "K61",
+          "semantic": "=([+ Deprec'n]-[Assets sold: Depreciation])*(1+[Depreciation (See below)])"
+        },
+        {
+          "cell": "L61",
+          "semantic": "=([+ Deprec'n]-[Assets sold: Depreciation])*(1+[Depreciation (See below)])"
+        },
+        {
+          "cell": "M61",
+          "semantic": "=([+ Deprec'n]-[Assets sold: Depreciation])*(1+[Depreciation (See below)])"
+        },
+        {
+          "cell": "B62",
+          "semantic": "=[Net Income]+[+ Deprec'n]"
+        },
+        {
+          "cell": "C62",
+          "semantic": "=[Net Income]+[+ Deprec'n]"
+        },
+        {
+          "cell": "D62",
+          "semantic": "=[Net Income]+[+ Deprec'n]"
+        },
+        {
+          "cell": "E62",
+          "semantic": "=[Net Income]+[+ Deprec'n]"
+        },
+        {
+          "cell": "F62",
+          "semantic": "=[Net Income]+[+ Deprec'n]"
+        },
+        {
+          "cell": "G62",
+          "semantic": "=[Net Income]+[+ Deprec'n]"
+        },
+        {
+          "cell": "H62",
+          "semantic": "=[Net Income]+[+ Deprec'n]"
+        },
+        {
+          "cell": "I62",
+          "semantic": "=[Net Income]+[+ Deprec'n]"
+        },
+        {
+          "cell": "J62",
+          "semantic": "=[Net Income]+[+ Deprec'n]"
+        },
+        {
+          "cell": "K62",
+          "semantic": "=[Net Income]+[+ Deprec'n]"
+        },
+        {
+          "cell": "L62",
+          "semantic": "=[Net Income]+[+ Deprec'n]"
+        },
+        {
+          "cell": "M62",
+          "semantic": "=[Net Income]+[+ Deprec'n]"
+        },
+        {
+          "cell": "B63",
+          "semantic": "=[Current EBIT =]"
+        },
+        {
+          "cell": "C63",
+          "semantic": "=([- Capital Sp.]-[Assets sold: Capital Spending])*(1+[Cap. Spending (See below)])"
+        },
+        {
+          "cell": "D63",
+          "semantic": "=([- Capital Sp.]-[Assets sold: Capital Spending])*(1+[Cap. Spending (See below)])"
+        },
+        {
+          "cell": "E63",
+          "semantic": "=([- Capital Sp.]-[Assets sold: Capital Spending])*(1+[Cap. Spending (See below)])"
+        },
+        {
+          "cell": "F63",
+          "semantic": "=([- Capital Sp.]-[Assets sold: Capital Spending])*(1+[Cap. Spending (See below)])"
+        },
+        {
+          "cell": "G63",
+          "semantic": "=([- Capital Sp.]-[Assets sold: Capital Spending])*(1+[Cap. Spending (See below)])"
+        },
+        {
+          "cell": "H63",
+          "semantic": "=([- Capital Sp.]-[Assets sold: Capital Spending])*(1+[Cap. Spending (See below)])"
+        },
+        {
+          "cell": "I63",
+          "semantic": "=([- Capital Sp.]-[Assets sold: Capital Spending])*(1+[Cap. Spending (See below)])"
+        },
+        {
+          "cell": "J63",
+          "semantic": "=([- Capital Sp.]-[Assets sold: Capital Spending])*(1+[Cap. Spending (See below)])"
+        },
+        {
+          "cell": "K63",
+          "semantic": "=([- Capital Sp.]-[Assets sold: Capital Spending])*(1+[Cap. Spending (See below)])"
+        },
+        {
+          "cell": "L63",
+          "semantic": "=([- Capital Sp.]-[Assets sold: Capital Spending])*(1+[Cap. Spending (See below)])"
+        },
+        {
+          "cell": "M63",
+          "semantic": "=([- Capital Sp.]-[Assets sold: Capital Spending])*(1+[Cap. Spending (See below)])"
+        },
+        {
+          "cell": "B64",
+          "semantic": "=[- WC Chg]*([Revenues]/[Revenues])"
+        },
+        {
+          "cell": "C64",
+          "semantic": "=([Revenues]-[Revenues])*[Working Cap : % of Revenue]"
+        },
+        {
+          "cell": "D64",
+          "semantic": "=([Revenues]-[Revenues])*[Working Cap : % of Revenue]"
+        },
+        {
+          "cell": "E64",
+          "semantic": "=([Revenues]-[Revenues])*[Working Cap : % of Revenue]"
+        },
+        {
+          "cell": "F64",
+          "semantic": "=([Revenues]-[Revenues])*[Working Cap : % of Revenue]"
+        },
+        {
+          "cell": "G64",
+          "semantic": "=([Revenues]-[Revenues])*[Working Cap : % of Revenue]"
+        },
+        {
+          "cell": "H64",
+          "semantic": "=([Revenues]-[Revenues])*[Working Cap : % of Revenue]"
+        },
+        {
+          "cell": "I64",
+          "semantic": "=([Revenues]-[Revenues])*[Working Cap : % of Revenue]"
+        },
+        {
+          "cell": "J64",
+          "semantic": "=([Revenues]-[Revenues])*[Working Cap : % of Revenue]"
+        },
+        {
+          "cell": "K64",
+          "semantic": "=([Revenues]-[Revenues])*[Working Cap : % of Revenue]"
+        },
+        {
+          "cell": "L64",
+          "semantic": "=([Revenues]-[Revenues])*[Working Cap : % of Revenue]"
+        },
+        {
+          "cell": "M64",
+          "semantic": "=([Revenues]-[Revenues])*[Working Cap : % of Revenue]"
+        },
+        {
+          "cell": "C65",
+          "semantic": "=[Debt: Type 1]*[Debt: Type 1]"
+        },
+        {
+          "cell": "D65",
+          "semantic": "=[Debt: Type 1]*[Debt: Type 1]"
+        },
+        {
+          "cell": "E65",
+          "semantic": "=[Debt: Type 1]*[Debt: Type 1]"
+        },
+        {
+          "cell": "F65",
+          "semantic": "=[Debt: Type 1]*[Debt: Type 1]"
+        },
+        {
+          "cell": "G65",
+          "semantic": "=[Debt: Type 1]*[Debt: Type 1]"
+        },
+        {
+          "cell": "H65",
+          "semantic": "=[Debt: Type 1]*[Debt: Type 1]"
+        },
+        {
+          "cell": "I65",
+          "semantic": "=[Debt: Type 1]*[Debt: Type 1]"
+        },
+        {
+          "cell": "J65",
+          "semantic": "=[Debt: Type 1]*[Debt: Type 1]"
+        },
+        {
+          "cell": "K65",
+          "semantic": "=[Debt: Type 1]*[Debt: Type 1]"
+        },
+        {
+          "cell": "L65",
+          "semantic": "=[Debt: Type 1]*[Debt: Type 1]"
+        },
+        {
+          "cell": "C66",
+          "semantic": "=[Debt: Type 2]*[Debt: Type 2]"
+        },
+        {
+          "cell": "D66",
+          "semantic": "=[Debt: Type 2]*[Debt: Type 2]"
+        },
+        {
+          "cell": "E66",
+          "semantic": "=[Debt: Type 2]*[Debt: Type 2]"
+        },
+        {
+          "cell": "F66",
+          "semantic": "=[Debt: Type 2]*[Debt: Type 2]"
+        },
+        {
+          "cell": "G66",
+          "semantic": "=[Debt: Type 2]*[Debt: Type 2]"
+        },
+        {
+          "cell": "H66",
+          "semantic": "=[Debt: Type 2]*[Debt: Type 2]"
+        },
+        {
+          "cell": "I66",
+          "semantic": "=[Debt: Type 2]*[Debt: Type 2]"
+        },
+        {
+          "cell": "J66",
+          "semantic": "=[Debt: Type 2]*[Debt: Type 2]"
+        },
+        {
+          "cell": "K66",
+          "semantic": "=[Debt: Type 2]*[Debt: Type 2]"
+        },
+        {
+          "cell": "L66",
+          "semantic": "=[Debt: Type 2]*[Debt: Type 2]"
+        },
+        {
+          "cell": "C67",
+          "semantic": "=[Debt: Type 3]*[Debt: Type 3]"
+        },
+        {
+          "cell": "D67",
+          "semantic": "=[Debt: Type 3]*[Debt: Type 3]"
+        },
+        {
+          "cell": "E67",
+          "semantic": "=[Debt: Type 3]*[Debt: Type 3]"
+        },
+        {
+          "cell": "F67",
+          "semantic": "=[Debt: Type 3]*[Debt: Type 3]"
+        },
+        {
+          "cell": "G67",
+          "semantic": "=[Debt: Type 3]*[Debt: Type 3]"
+        },
+        {
+          "cell": "H67",
+          "semantic": "=[Debt: Type 3]*[Debt: Type 3]"
+        },
+        {
+          "cell": "I67",
+          "semantic": "=[Debt: Type 3]*[Debt: Type 3]"
+        },
+        {
+          "cell": "J67",
+          "semantic": "=[Debt: Type 3]*[Debt: Type 3]"
+        },
+        {
+          "cell": "K67",
+          "semantic": "=[Debt: Type 3]*[Debt: Type 3]"
+        },
+        {
+          "cell": "L67",
+          "semantic": "=[Debt: Type 3]*[Debt: Type 3]"
+        },
+        {
+          "cell": "C68",
+          "semantic": "=[Debt: Type 4]*[Debt: Type 4]"
+        },
+        {
+          "cell": "D68",
+          "semantic": "=[Debt: Type 4]*[Debt: Type 4]"
+        },
+        {
+          "cell": "E68",
+          "semantic": "=[Debt: Type 4]*[Debt: Type 4]"
+        },
+        {
+          "cell": "F68",
+          "semantic": "=[Debt: Type 4]*[Debt: Type 4]"
+        },
+        {
+          "cell": "G68",
+          "semantic": "=[Debt: Type 4]*[Debt: Type 4]"
+        },
+        {
+          "cell": "H68",
+          "semantic": "=[Debt: Type 4]*[Debt: Type 4]"
+        },
+        {
+          "cell": "I68",
+          "semantic": "=[Debt: Type 4]*[Debt: Type 4]"
+        },
+        {
+          "cell": "J68",
+          "semantic": "=[Debt: Type 4]*[Debt: Type 4]"
+        },
+        {
+          "cell": "K68",
+          "semantic": "=[Debt: Type 4]*[Debt: Type 4]"
+        },
+        {
+          "cell": "L68",
+          "semantic": "=[Debt: Type 4]*[Debt: Type 4]"
+        },
+        {
+          "cell": "C69",
+          "semantic": "=[Pfd. STOCK]*[Pfd. STOCK]"
+        },
+        {
+          "cell": "D69",
+          "semantic": "=[Pfd. STOCK]*[Pfd. STOCK]"
+        },
+        {
+          "cell": "E69",
+          "semantic": "=[Pfd. STOCK]*[Pfd. STOCK]"
+        },
+        {
+          "cell": "F69",
+          "semantic": "=[Pfd. STOCK]*[Pfd. STOCK]"
+        },
+        {
+          "cell": "G69",
+          "semantic": "=[Pfd. STOCK]*[Pfd. STOCK]"
+        },
+        {
+          "cell": "H69",
+          "semantic": "=[Pfd. STOCK]*[Pfd. STOCK]"
+        },
+        {
+          "cell": "I69",
+          "semantic": "=[Pfd. STOCK]*[Pfd. STOCK]"
+        },
+        {
+          "cell": "J69",
+          "semantic": "=[Pfd. STOCK]*[Pfd. STOCK]"
+        },
+        {
+          "cell": "K69",
+          "semantic": "=[Pfd. STOCK]*[Pfd. STOCK]"
+        },
+        {
+          "cell": "L69",
+          "semantic": "=[Pfd. STOCK]*[Pfd. STOCK]"
+        },
+        {
+          "cell": "M69",
+          "semantic": "=[Pfd. STOCK]*[Pfd. STOCK]"
+        },
+        {
+          "cell": "C70",
+          "semantic": "=[Assets sold: Mkt. Value]"
+        },
+        {
+          "cell": "D70",
+          "semantic": "=[Assets sold: Mkt. Value]"
+        },
+        {
+          "cell": "E70",
+          "semantic": "=[Assets sold: Mkt. Value]"
+        },
+        {
+          "cell": "F70",
+          "semantic": "=[Assets sold: Mkt. Value]"
+        },
+        {
+          "cell": "G70",
+          "semantic": "=[Assets sold: Mkt. Value]"
+        },
+        {
+          "cell": "H70",
+          "semantic": "=[Assets sold: Mkt. Value]"
+        },
+        {
+          "cell": "I70",
+          "semantic": "=[Assets sold: Mkt. Value]"
+        },
+        {
+          "cell": "J70",
+          "semantic": "=[Assets sold: Mkt. Value]"
+        },
+        {
+          "cell": "K70",
+          "semantic": "=[Assets sold: Mkt. Value]"
+        },
+        {
+          "cell": "L70",
+          "semantic": "=[Assets sold: Mkt. Value]"
+        },
+        {
+          "cell": "M70",
+          "semantic": "=[Assets sold: Mkt. Value]"
+        },
+        {
+          "cell": "B71",
+          "semantic": "=[CF from Oper.]-[- Capital Sp.]-[- WC Chg]-[- Prin. Rep:1]-[- Prin. Rep:2]-[- Prin. Rep:3]-[- Prin. Rep:4]-[- Pref. Div]"
+        },
+        {
+          "cell": "C71",
+          "semantic": "=[CF from Oper.]-[- Capital Sp.]-[- WC Chg]-[- Prin. Rep:1]-[- Prin. Rep:2]-[- Prin. Rep:3]-[- Prin. Rep:4]-[- Pref. Div]+[+ Asset Sales]"
+        },
+        {
+          "cell": "D71",
+          "semantic": "=[CF from Oper.]-[- Capital Sp.]-[- WC Chg]-[- Prin. Rep:1]-[- Prin. Rep:2]-[- Prin. Rep:3]-[- Prin. Rep:4]-[- Pref. Div]+[+ Asset Sales]"
+        },
+        {
+          "cell": "E71",
+          "semantic": "=[CF from Oper.]-[- Capital Sp.]-[- WC Chg]-[- Prin. Rep:1]-[- Prin. Rep:2]-[- Prin. Rep:3]-[- Prin. Rep:4]-[- Pref. Div]+[+ Asset Sales]"
+        },
+        {
+          "cell": "F71",
+          "semantic": "=[CF from Oper.]-[- Capital Sp.]-[- WC Chg]-[- Prin. Rep:1]-[- Prin. Rep:2]-[- Prin. Rep:3]-[- Prin. Rep:4]-[- Pref. Div]+[+ Asset Sales]"
+        },
+        {
+          "cell": "G71",
+          "semantic": "=[CF from Oper.]-[- Capital Sp.]-[- WC Chg]-[- Prin. Rep:1]-[- Prin. Rep:2]-[- Prin. Rep:3]-[- Prin. Rep:4]-[- Pref. Div]+[+ Asset Sales]"
+        },
+        {
+          "cell": "H71",
+          "semantic": "=[CF from Oper.]-[- Capital Sp.]-[- WC Chg]-[- Prin. Rep:1]-[- Prin. Rep:2]-[- Prin. Rep:3]-[- Prin. Rep:4]-[- Pref. Div]+[+ Asset Sales]"
+        },
+        {
+          "cell": "I71",
+          "semantic": "=[CF from Oper.]-[- Capital Sp.]-[- WC Chg]-[- Prin. Rep:1]-[- Prin. Rep:2]-[- Prin. Rep:3]-[- Prin. Rep:4]-[- Pref. Div]+[+ Asset Sales]"
+        },
+        {
+          "cell": "J71",
+          "semantic": "=[CF from Oper.]-[- Capital Sp.]-[- WC Chg]-[- Prin. Rep:1]-[- Prin. Rep:2]-[- Prin. Rep:3]-[- Prin. Rep:4]-[- Pref. Div]+[+ Asset Sales]"
+        },
+        {
+          "cell": "K71",
+          "semantic": "=[CF from Oper.]-[- Capital Sp.]-[- WC Chg]-[- Prin. Rep:1]-[- Prin. Rep:2]-[- Prin. Rep:3]-[- Prin. Rep:4]-[- Pref. Div]+[+ Asset Sales]"
+        },
+        {
+          "cell": "L71",
+          "semantic": "=[CF from Oper.]-[- Capital Sp.]-[- WC Chg]-[- Prin. Rep:1]-[- Prin. Rep:2]-[- Prin. Rep:3]-[- Prin. Rep:4]-[- Pref. Div]+[+ Asset Sales]"
+        },
+        {
+          "cell": "M71",
+          "semantic": "=[CF from Oper.]-[- Capital Sp.]-[- WC Chg]-[- Prin. Rep:1]-[- Prin. Rep:2]-[- Prin. Rep:3]-[- Prin. Rep:4]-[- Pref. Div]+[+ Asset Sales]"
+        },
+        {
+          "cell": "B72",
+          "semantic": "=[- Pref. Div]"
+        },
+        {
+          "cell": "C72",
+          "semantic": "=[- Pref. Div]"
+        },
+        {
+          "cell": "D72",
+          "semantic": "=[- Pref. Div]"
+        },
+        {
+          "cell": "E72",
+          "semantic": "=[- Pref. Div]"
+        },
+        {
+          "cell": "F72",
+          "semantic": "=[- Pref. Div]"
+        },
+        {
+          "cell": "G72",
+          "semantic": "=[- Pref. Div]"
+        },
+        {
+          "cell": "H72",
+          "semantic": "=[- Pref. Div]"
+        },
+        {
+          "cell": "I72",
+          "semantic": "=[- Pref. Div]"
+        },
+        {
+          "cell": "J72",
+          "semantic": "=[- Pref. Div]"
+        },
+        {
+          "cell": "K72",
+          "semantic": "=[- Pref. Div]"
+        },
+        {
+          "cell": "L72",
+          "semantic": "=[- Pref. Div]"
+        },
+        {
+          "cell": "M72",
+          "semantic": "=[- Pref. Div]"
+        },
+        {
+          "cell": "B73",
+          "semantic": "=([-Int: Type 1]+[-Int: Type 2]+[-Int: Type 3]+[-Int: Type 4])*(1-[Ordinary tax rate=])"
+        },
+        {
+          "cell": "C73",
+          "semantic": "=([-Int: Type 1]+[-Int: Type 2]+[-Int: Type 3]+[-Int: Type 4])*(1-[Ordinary tax rate=])"
+        },
+        {
+          "cell": "D73",
+          "semantic": "=([-Int: Type 1]+[-Int: Type 2]+[-Int: Type 3]+[-Int: Type 4])*(1-[Ordinary tax rate=])"
+        },
+        {
+          "cell": "E73",
+          "semantic": "=([-Int: Type 1]+[-Int: Type 2]+[-Int: Type 3]+[-Int: Type 4])*(1-[Ordinary tax rate=])"
+        },
+        {
+          "cell": "F73",
+          "semantic": "=([-Int: Type 1]+[-Int: Type 2]+[-Int: Type 3]+[-Int: Type 4])*(1-[Ordinary tax rate=])"
+        },
+        {
+          "cell": "G73",
+          "semantic": "=([-Int: Type 1]+[-Int: Type 2]+[-Int: Type 3]+[-Int: Type 4])*(1-[Ordinary tax rate=])"
+        },
+        {
+          "cell": "H73",
+          "semantic": "=([-Int: Type 1]+[-Int: Type 2]+[-Int: Type 3]+[-Int: Type 4])*(1-[Ordinary tax rate=])"
+        },
+        {
+          "cell": "I73",
+          "semantic": "=([-Int: Type 1]+[-Int: Type 2]+[-Int: Type 3]+[-Int: Type 4])*(1-[Ordinary tax rate=])"
+        },
+        {
+          "cell": "J73",
+          "semantic": "=([-Int: Type 1]+[-Int: Type 2]+[-Int: Type 3]+[-Int: Type 4])*(1-[Ordinary tax rate=])"
+        },
+        {
+          "cell": "K73",
+          "semantic": "=([-Int: Type 1]+[-Int: Type 2]+[-Int: Type 3]+[-Int: Type 4])*(1-[Ordinary tax rate=])"
+        },
+        {
+          "cell": "L73",
+          "semantic": "=([-Int: Type 1]+[-Int: Type 2]+[-Int: Type 3]+[-Int: Type 4])*(1-[Ordinary tax rate=])"
+        },
+        {
+          "cell": "M73",
+          "semantic": "=([-Int: Type 1]+[-Int: Type 2]+[-Int: Type 3]+[-Int: Type 4])*(1-[Ordinary tax rate=])"
+        },
+        {
+          "cell": "B74",
+          "semantic": "=[- Prin. Rep:1]"
+        },
+        {
+          "cell": "C74",
+          "semantic": "=[- Prin. Rep:1]+[- Prin. Rep:2]+[- Prin. Rep:3]+[- Prin. Rep:4]"
+        },
+        {
+          "cell": "D74",
+          "semantic": "=[- Prin. Rep:1]+[- Prin. Rep:2]+[- Prin. Rep:3]+[- Prin. Rep:4]"
+        },
+        {
+          "cell": "E74",
+          "semantic": "=[- Prin. Rep:1]+[- Prin. Rep:2]+[- Prin. Rep:3]+[- Prin. Rep:4]"
+        },
+        {
+          "cell": "F74",
+          "semantic": "=[- Prin. Rep:1]+[- Prin. Rep:2]+[- Prin. Rep:3]+[- Prin. Rep:4]"
+        },
+        {
+          "cell": "G74",
+          "semantic": "=[- Prin. Rep:1]+[- Prin. Rep:2]+[- Prin. Rep:3]+[- Prin. Rep:4]"
+        },
+        {
+          "cell": "H74",
+          "semantic": "=[- Prin. Rep:1]+[- Prin. Rep:2]+[- Prin. Rep:3]+[- Prin. Rep:4]"
+        },
+        {
+          "cell": "I74",
+          "semantic": "=[- Prin. Rep:1]+[- Prin. Rep:2]+[- Prin. Rep:3]+[- Prin. Rep:4]"
+        },
+        {
+          "cell": "J74",
+          "semantic": "=[- Prin. Rep:1]+[- Prin. Rep:2]+[- Prin. Rep:3]+[- Prin. Rep:4]"
+        },
+        {
+          "cell": "K74",
+          "semantic": "=[- Prin. Rep:1]+[- Prin. Rep:2]+[- Prin. Rep:3]+[- Prin. Rep:4]"
+        },
+        {
+          "cell": "L74",
+          "semantic": "=[- Prin. Rep:1]+[- Prin. Rep:2]+[- Prin. Rep:3]+[- Prin. Rep:4]"
+        },
+        {
+          "cell": "M74",
+          "semantic": "=[- Prin. Rep:1]+[- Prin. Rep:2]+[- Prin. Rep:3]+[- Prin. Rep:4]"
+        },
+        {
+          "cell": "B75",
+          "semantic": "=[CF to Equity]+[+ Pref. Div]+[+ Int (1-t)]+[+ Princ. Rep]"
+        },
+        {
+          "cell": "C75",
+          "semantic": "=[CF to Equity]+[+ Pref. Div]+[+ Int (1-t)]+[+ Princ. Rep]"
+        },
+        {
+          "cell": "D75",
+          "semantic": "=[CF to Equity]+[+ Pref. Div]+[+ Int (1-t)]+[+ Princ. Rep]"
+        },
+        {
+          "cell": "E75",
+          "semantic": "=[CF to Equity]+[+ Pref. Div]+[+ Int (1-t)]+[+ Princ. Rep]"
+        },
+        {
+          "cell": "F75",
+          "semantic": "=[CF to Equity]+[+ Pref. Div]+[+ Int (1-t)]+[+ Princ. Rep]"
+        },
+        {
+          "cell": "G75",
+          "semantic": "=[CF to Equity]+[+ Pref. Div]+[+ Int (1-t)]+[+ Princ. Rep]"
+        },
+        {
+          "cell": "H75",
+          "semantic": "=[CF to Equity]+[+ Pref. Div]+[+ Int (1-t)]+[+ Princ. Rep]"
+        },
+        {
+          "cell": "I75",
+          "semantic": "=[CF to Equity]+[+ Pref. Div]+[+ Int (1-t)]+[+ Princ. Rep]"
+        },
+        {
+          "cell": "J75",
+          "semantic": "=[CF to Equity]+[+ Pref. Div]+[+ Int (1-t)]+[+ Princ. Rep]"
+        },
+        {
+          "cell": "K75",
+          "semantic": "=[CF to Equity]+[+ Pref. Div]+[+ Int (1-t)]+[+ Princ. Rep]"
+        },
+        {
+          "cell": "L75",
+          "semantic": "=[CF to Equity]+[+ Pref. Div]+[+ Int (1-t)]+[+ Princ. Rep]"
+        },
+        {
+          "cell": "M75",
+          "semantic": "=[CF to Equity]+[+ Pref. Div]+[+ Int (1-t)]+[+ Princ. Rep]"
+        },
+        {
+          "cell": "L76",
+          "semantic": "=[CF to Equity]/([Cost of Equity]-[Revenues])"
+        },
+        {
+          "cell": "L77",
+          "semantic": "=[Term Value of Equity=]+SUM([Debt: Type 1]:[Debt: Type 4])"
+        },
+        {
+          "cell": "B82",
+          "semantic": "=[Price per share=]"
+        },
+        {
+          "cell": "C82",
+          "semantic": "=[Debt: Type 1]"
+        },
+        {
+          "cell": "D82",
+          "semantic": "=[Debt: Type 1]-[- Prin. Rep:1]"
+        },
+        {
+          "cell": "E82",
+          "semantic": "=[Debt: Type 1]-[- Prin. Rep:1]"
+        },
+        {
+          "cell": "F82",
+          "semantic": "=[Debt: Type 1]-[- Prin. Rep:1]"
+        },
+        {
+          "cell": "G82",
+          "semantic": "=[Debt: Type 1]-[- Prin. Rep:1]"
+        },
+        {
+          "cell": "H82",
+          "semantic": "=[Debt: Type 1]-[- Prin. Rep:1]"
+        },
+        {
+          "cell": "I82",
+          "semantic": "=[Debt: Type 1]-[- Prin. Rep:1]"
+        },
+        {
+          "cell": "J82",
+          "semantic": "=[Debt: Type 1]-[- Prin. Rep:1]"
+        },
+        {
+          "cell": "K82",
+          "semantic": "=[Debt: Type 1]-[- Prin. Rep:1]"
+        },
+        {
+          "cell": "L82",
+          "semantic": "=[Debt: Type 1]-[- Prin. Rep:1]"
+        },
+        {
+          "cell": "M82",
+          "semantic": "=[Debt: Type 1]-[- Prin. Rep:1]"
+        },
+        {
+          "cell": "C83",
+          "semantic": "=[Debt: Type 2]"
+        },
+        {
+          "cell": "D83",
+          "semantic": "=[Debt: Type 2]-[- Prin. Rep:2]"
+        },
+        {
+          "cell": "E83",
+          "semantic": "=[Debt: Type 2]-[- Prin. Rep:2]"
+        },
+        {
+          "cell": "F83",
+          "semantic": "=[Debt: Type 2]-[- Prin. Rep:2]"
+        },
+        {
+          "cell": "G83",
+          "semantic": "=[Debt: Type 2]-[- Prin. Rep:2]"
+        },
+        {
+          "cell": "H83",
+          "semantic": "=[Debt: Type 2]-[- Prin. Rep:2]"
+        },
+        {
+          "cell": "I83",
+          "semantic": "=[Debt: Type 2]-[- Prin. Rep:2]"
+        },
+        {
+          "cell": "J83",
+          "semantic": "=[Debt: Type 2]-[- Prin. Rep:2]"
+        },
+        {
+          "cell": "K83",
+          "semantic": "=[Debt: Type 2]-[- Prin. Rep:2]"
+        },
+        {
+          "cell": "L83",
+          "semantic": "=[Debt: Type 2]-[- Prin. Rep:2]"
+        },
+        {
+          "cell": "M83",
+          "semantic": "=[Debt: Type 2]-[- Prin. Rep:2]"
+        },
+        {
+          "cell": "C84",
+          "semantic": "=[Debt: Type 3]"
+        },
+        {
+          "cell": "D84",
+          "semantic": "=[Debt: Type 3]-[- Prin. Rep:3]"
+        },
+        {
+          "cell": "E84",
+          "semantic": "=[Debt: Type 3]-[- Prin. Rep:3]"
+        },
+        {
+          "cell": "F84",
+          "semantic": "=[Debt: Type 3]-[- Prin. Rep:3]"
+        },
+        {
+          "cell": "G84",
+          "semantic": "=[Debt: Type 3]-[- Prin. Rep:3]"
+        },
+        {
+          "cell": "H84",
+          "semantic": "=[Debt: Type 3]-[- Prin. Rep:3]"
+        },
+        {
+          "cell": "I84",
+          "semantic": "=[Debt: Type 3]-[- Prin. Rep:3]"
+        },
+        {
+          "cell": "J84",
+          "semantic": "=[Debt: Type 3]-[- Prin. Rep:3]"
+        },
+        {
+          "cell": "K84",
+          "semantic": "=[Debt: Type 3]-[- Prin. Rep:3]"
+        },
+        {
+          "cell": "L84",
+          "semantic": "=[Debt: Type 3]-[- Prin. Rep:3]"
+        },
+        {
+          "cell": "M84",
+          "semantic": "=[Debt: Type 3]-[- Prin. Rep:3]"
+        },
+        {
+          "cell": "C85",
+          "semantic": "=[Debt: Type 4]"
+        },
+        {
+          "cell": "D85",
+          "semantic": "=[Debt: Type 4]-[- Prin. Rep:4]"
+        },
+        {
+          "cell": "E85",
+          "semantic": "=[Debt: Type 4]-[- Prin. Rep:4]"
+        },
+        {
+          "cell": "F85",
+          "semantic": "=[Debt: Type 4]-[- Prin. Rep:4]"
+        },
+        {
+          "cell": "G85",
+          "semantic": "=[Debt: Type 4]-[- Prin. Rep:4]"
+        },
+        {
+          "cell": "H85",
+          "semantic": "=[Debt: Type 4]-[- Prin. Rep:4]"
+        },
+        {
+          "cell": "I85",
+          "semantic": "=[Debt: Type 4]-[- Prin. Rep:4]"
+        },
+        {
+          "cell": "J85",
+          "semantic": "=[Debt: Type 4]-[- Prin. Rep:4]"
+        },
+        {
+          "cell": "K85",
+          "semantic": "=[Debt: Type 4]-[- Prin. Rep:4]"
+        },
+        {
+          "cell": "L85",
+          "semantic": "=[Debt: Type 4]-[- Prin. Rep:4]"
+        },
+        {
+          "cell": "M85",
+          "semantic": "=[Debt: Type 4]-[- Prin. Rep:4]"
+        },
+        {
+          "cell": "C86",
+          "semantic": "=[Pfd. STOCK]"
+        },
+        {
+          "cell": "D86",
+          "semantic": "=[Pfd. Div]"
+        },
+        {
+          "cell": "E86",
+          "semantic": "=[Pfd. Div]"
+        },
+        {
+          "cell": "F86",
+          "semantic": "=[Pfd. Div]"
+        },
+        {
+          "cell": "G86",
+          "semantic": "=[Pfd. Div]"
+        },
+        {
+          "cell": "H86",
+          "semantic": "=[Pfd. Div]"
+        },
+        {
+          "cell": "I86",
+          "semantic": "=[Pfd. Div]"
+        },
+        {
+          "cell": "J86",
+          "semantic": "=[Pfd. Div]"
+        },
+        {
+          "cell": "K86",
+          "semantic": "=[Pfd. Div]"
+        },
+        {
+          "cell": "L86",
+          "semantic": "=[Pfd. Div]"
+        },
+        {
+          "cell": "M86",
+          "semantic": "=[Pfd. Div]"
+        },
+        {
+          "cell": "B87",
+          "semantic": "=[# shares outstanding (mil)=]*[Price per share=]"
+        },
+        {
+          "cell": "C87",
+          "semantic": "=[Equity]"
+        },
+        {
+          "cell": "D87",
+          "semantic": "=[Equity]+[Net Income]"
+        },
+        {
+          "cell": "E87",
+          "semantic": "=[Equity]+[Net Income]"
+        },
+        {
+          "cell": "F87",
+          "semantic": "=[Equity]+[Net Income]"
+        },
+        {
+          "cell": "G87",
+          "semantic": "=[Equity]+[Net Income]"
+        },
+        {
+          "cell": "H87",
+          "semantic": "=[Equity]+[Net Income]"
+        },
+        {
+          "cell": "I87",
+          "semantic": "=[Equity]+[Net Income]"
+        },
+        {
+          "cell": "J87",
+          "semantic": "=[Equity]+[Net Income]"
+        },
+        {
+          "cell": "K87",
+          "semantic": "=[Equity]+[Net Income]"
+        },
+        {
+          "cell": "L87",
+          "semantic": "=[Equity]+[Net Income]"
+        },
+        {
+          "cell": "M87",
+          "semantic": "=[Equity]+[Net Income]"
+        },
+        {
+          "cell": "B88",
+          "semantic": "=([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])/[Equity]"
+        },
+        {
+          "cell": "C88",
+          "semantic": "=([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])/[Equity]"
+        },
+        {
+          "cell": "D88",
+          "semantic": "=([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])/[Equity]"
+        },
+        {
+          "cell": "E88",
+          "semantic": "=([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])/[Equity]"
+        },
+        {
+          "cell": "F88",
+          "semantic": "=([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])/[Equity]"
+        },
+        {
+          "cell": "G88",
+          "semantic": "=([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])/[Equity]"
+        },
+        {
+          "cell": "H88",
+          "semantic": "=([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])/[Equity]"
+        },
+        {
+          "cell": "I88",
+          "semantic": "=([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])/[Equity]"
+        },
+        {
+          "cell": "J88",
+          "semantic": "=([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])/[Equity]"
+        },
+        {
+          "cell": "K88",
+          "semantic": "=([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])/[Equity]"
+        },
+        {
+          "cell": "L88",
+          "semantic": "=([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])/[Equity]"
+        },
+        {
+          "cell": "M88",
+          "semantic": "=([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])/[Equity]"
+        },
+        {
+          "cell": "B89",
+          "semantic": "=([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4]+[Pfd. Div]+[Equity])"
+        },
+        {
+          "cell": "C89",
+          "semantic": "=([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4]+[Pfd. Div]+[Equity])"
+        },
+        {
+          "cell": "D89",
+          "semantic": "=([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4]+[Pfd. Div]+[Equity])"
+        },
+        {
+          "cell": "E89",
+          "semantic": "=([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4]+[Pfd. Div]+[Equity])"
+        },
+        {
+          "cell": "F89",
+          "semantic": "=([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4]+[Pfd. Div]+[Equity])"
+        },
+        {
+          "cell": "G89",
+          "semantic": "=([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4]+[Pfd. Div]+[Equity])"
+        },
+        {
+          "cell": "H89",
+          "semantic": "=([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4]+[Pfd. Div]+[Equity])"
+        },
+        {
+          "cell": "I89",
+          "semantic": "=([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4]+[Pfd. Div]+[Equity])"
+        },
+        {
+          "cell": "J89",
+          "semantic": "=([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4]+[Pfd. Div]+[Equity])"
+        },
+        {
+          "cell": "K89",
+          "semantic": "=([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4]+[Pfd. Div]+[Equity])"
+        },
+        {
+          "cell": "L89",
+          "semantic": "=([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4]+[Pfd. Div]+[Equity])"
+        },
+        {
+          "cell": "M89",
+          "semantic": "=([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4]+[Pfd. Div]+[Equity])"
+        },
+        {
+          "cell": "B90",
+          "semantic": "=[Pfd. Div]/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4]+[Pfd. Div]+[Equity])"
+        },
+        {
+          "cell": "C90",
+          "semantic": "=[Pfd. Div]/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4]+[Pfd. Div]+[Equity])"
+        },
+        {
+          "cell": "D90",
+          "semantic": "=[Pfd. Div]/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4]+[Pfd. Div]+[Equity])"
+        },
+        {
+          "cell": "E90",
+          "semantic": "=[Pfd. Div]/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4]+[Pfd. Div]+[Equity])"
+        },
+        {
+          "cell": "F90",
+          "semantic": "=[Pfd. Div]/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4]+[Pfd. Div]+[Equity])"
+        },
+        {
+          "cell": "G90",
+          "semantic": "=[Pfd. Div]/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4]+[Pfd. Div]+[Equity])"
+        },
+        {
+          "cell": "H90",
+          "semantic": "=[Pfd. Div]/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4]+[Pfd. Div]+[Equity])"
+        },
+        {
+          "cell": "I90",
+          "semantic": "=[Pfd. Div]/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4]+[Pfd. Div]+[Equity])"
+        },
+        {
+          "cell": "J90",
+          "semantic": "=[Pfd. Div]/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4]+[Pfd. Div]+[Equity])"
+        },
+        {
+          "cell": "K90",
+          "semantic": "=[Pfd. Div]/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4]+[Pfd. Div]+[Equity])"
+        },
+        {
+          "cell": "L90",
+          "semantic": "=[Pfd. Div]/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4]+[Pfd. Div]+[Equity])"
+        },
+        {
+          "cell": "M90",
+          "semantic": "=[Pfd. Div]/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4]+[Pfd. Div]+[Equity])"
+        },
+        {
+          "cell": "B92",
+          "semantic": "=[Ordinary tax rate=]"
+        },
+        {
+          "cell": "C92",
+          "semantic": "=([Beta]/(1+(1-[Ordinary tax rate=])*[D/E]))*(1+(1-[Ordinary tax rate=])*[D/E])"
+        },
+        {
+          "cell": "D92",
+          "semantic": "=([Beta]/(1+(1-[Ordinary tax rate=])*[D/E]))*(1+(1-[Ordinary tax rate=])*[D/E])"
+        },
+        {
+          "cell": "E92",
+          "semantic": "=([Beta]/(1+(1-[Ordinary tax rate=])*[D/E]))*(1+(1-[Ordinary tax rate=])*[D/E])"
+        },
+        {
+          "cell": "F92",
+          "semantic": "=([Beta]/(1+(1-[Ordinary tax rate=])*[D/E]))*(1+(1-[Ordinary tax rate=])*[D/E])"
+        },
+        {
+          "cell": "G92",
+          "semantic": "=([Beta]/(1+(1-[Ordinary tax rate=])*[D/E]))*(1+(1-[Ordinary tax rate=])*[D/E])"
+        },
+        {
+          "cell": "H92",
+          "semantic": "=([Beta]/(1+(1-[Ordinary tax rate=])*[D/E]))*(1+(1-[Ordinary tax rate=])*[D/E])"
+        },
+        {
+          "cell": "I92",
+          "semantic": "=([Beta]/(1+(1-[Ordinary tax rate=])*[D/E]))*(1+(1-[Ordinary tax rate=])*[D/E])"
+        },
+        {
+          "cell": "J92",
+          "semantic": "=([Beta]/(1+(1-[Ordinary tax rate=])*[D/E]))*(1+(1-[Ordinary tax rate=])*[D/E])"
+        },
+        {
+          "cell": "K92",
+          "semantic": "=([Beta]/(1+(1-[Ordinary tax rate=])*[D/E]))*(1+(1-[Ordinary tax rate=])*[D/E])"
+        },
+        {
+          "cell": "L92",
+          "semantic": "=([Beta]/(1+(1-[Ordinary tax rate=])*[D/E]))*(1+(1-[Ordinary tax rate=])*[D/E])"
+        },
+        {
+          "cell": "M92",
+          "semantic": "=([Beta]/(1+(1-[Ordinary tax rate=])*[D/E]))*(1+(1-[Ordinary tax rate=])*[D/E])"
+        },
+        {
+          "cell": "B93",
+          "semantic": "=[Current T.Bill rate=]+[Beta]*[Current T.Bill rate=]"
+        },
+        {
+          "cell": "C93",
+          "semantic": "=[Current T.Bill rate=]+[Beta]*[Current T.Bill rate=]"
+        },
+        {
+          "cell": "D93",
+          "semantic": "=[Current T.Bill rate=]+[Beta]*[Current T.Bill rate=]"
+        },
+        {
+          "cell": "E93",
+          "semantic": "=[Current T.Bill rate=]+[Beta]*[Current T.Bill rate=]"
+        },
+        {
+          "cell": "F93",
+          "semantic": "=[Current T.Bill rate=]+[Beta]*[Current T.Bill rate=]"
+        },
+        {
+          "cell": "G93",
+          "semantic": "=[Current T.Bill rate=]+[Beta]*[Current T.Bill rate=]"
+        },
+        {
+          "cell": "H93",
+          "semantic": "=[Current T.Bill rate=]+[Beta]*[Current T.Bill rate=]"
+        },
+        {
+          "cell": "I93",
+          "semantic": "=[Current T.Bill rate=]+[Beta]*[Current T.Bill rate=]"
+        },
+        {
+          "cell": "J93",
+          "semantic": "=[Current T.Bill rate=]+[Beta]*[Current T.Bill rate=]"
+        },
+        {
+          "cell": "K93",
+          "semantic": "=[Current T.Bill rate=]+[Beta]*[Current T.Bill rate=]"
+        },
+        {
+          "cell": "L93",
+          "semantic": "=[Current T.Bill rate=]+[Beta]*[Current T.Bill rate=]"
+        },
+        {
+          "cell": "M93",
+          "semantic": "=[Current T.Bill rate=]+[Beta]*[Current T.Bill rate=]"
+        },
+        {
+          "cell": "B94",
+          "semantic": "=[Current Deprec'n=]"
+        },
+        {
+          "cell": "C94",
+          "semantic": "=([Debt: Type 1]*[Debt: Type 1]+[Debt: Type 2]*[Debt: Type 2]+[Debt: Type 3]*[Debt: Type 3]+[Debt: Type 4]*[Debt: Type 4])/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])"
+        },
+        {
+          "cell": "D94",
+          "semantic": "=([Debt: Type 1]*[Debt: Type 1]+[Debt: Type 2]*[Debt: Type 2]+[Debt: Type 3]*[Debt: Type 3]+[Debt: Type 4]*[Debt: Type 4])/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])"
+        },
+        {
+          "cell": "E94",
+          "semantic": "=([Debt: Type 1]*[Debt: Type 1]+[Debt: Type 2]*[Debt: Type 2]+[Debt: Type 3]*[Debt: Type 3]+[Debt: Type 4]*[Debt: Type 4])/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])"
+        },
+        {
+          "cell": "F94",
+          "semantic": "=([Debt: Type 1]*[Debt: Type 1]+[Debt: Type 2]*[Debt: Type 2]+[Debt: Type 3]*[Debt: Type 3]+[Debt: Type 4]*[Debt: Type 4])/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])"
+        },
+        {
+          "cell": "G94",
+          "semantic": "=([Debt: Type 1]*[Debt: Type 1]+[Debt: Type 2]*[Debt: Type 2]+[Debt: Type 3]*[Debt: Type 3]+[Debt: Type 4]*[Debt: Type 4])/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])"
+        },
+        {
+          "cell": "H94",
+          "semantic": "=([Debt: Type 1]*[Debt: Type 1]+[Debt: Type 2]*[Debt: Type 2]+[Debt: Type 3]*[Debt: Type 3]+[Debt: Type 4]*[Debt: Type 4])/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])"
+        },
+        {
+          "cell": "I94",
+          "semantic": "=([Debt: Type 1]*[Debt: Type 1]+[Debt: Type 2]*[Debt: Type 2]+[Debt: Type 3]*[Debt: Type 3]+[Debt: Type 4]*[Debt: Type 4])/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])"
+        },
+        {
+          "cell": "J94",
+          "semantic": "=([Debt: Type 1]*[Debt: Type 1]+[Debt: Type 2]*[Debt: Type 2]+[Debt: Type 3]*[Debt: Type 3]+[Debt: Type 4]*[Debt: Type 4])/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])"
+        },
+        {
+          "cell": "K94",
+          "semantic": "=([Debt: Type 1]*[Debt: Type 1]+[Debt: Type 2]*[Debt: Type 2]+[Debt: Type 3]*[Debt: Type 3]+[Debt: Type 4]*[Debt: Type 4])/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])"
+        },
+        {
+          "cell": "L94",
+          "semantic": "=([Debt: Type 1]*[Debt: Type 1]+[Debt: Type 2]*[Debt: Type 2]+[Debt: Type 3]*[Debt: Type 3]+[Debt: Type 4]*[Debt: Type 4])/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])"
+        },
+        {
+          "cell": "M94",
+          "semantic": "=([Debt: Type 1]*[Interest rate on debt remaining in terminal year=]+[Debt: Type 2]*[Interest rate on debt remaining in terminal year=]+[Debt: Type 3]*[Interest rate on debt remaining in terminal year=]+[Debt: Type 4]*[Interest rate on debt remaining in terminal year=])/([Debt: Type 1]+[Debt: Type 2]+[Debt: Type 3]+[Debt: Type 4])"
+        },
+        {
+          "cell": "B95",
+          "semantic": "=[Cost of Equity]*(1-[D/(D+E+Pfd)]-[Pfd/(D+E+Pfd)])+[Interest rate]*(1-[Ordinary tax rate=])*[D/(D+E+Pfd)]+[Pfd/(D+E+Pfd)]*[Pfd. STOCK]"
+        },
+        {
+          "cell": "C95",
+          "semantic": "=[Cost of Equity]*(1-[D/(D+E+Pfd)]-[Pfd/(D+E+Pfd)])+[Interest rate]*(1-[Ordinary tax rate=])*[D/(D+E+Pfd)]+[Pfd/(D+E+Pfd)]*[Pfd. STOCK]"
+        },
+        {
+          "cell": "D95",
+          "semantic": "=[Cost of Equity]*(1-[D/(D+E+Pfd)]-[Pfd/(D+E+Pfd)])+[Interest rate]*(1-[Ordinary tax rate=])*[D/(D+E+Pfd)]+[Pfd/(D+E+Pfd)]*[Pfd. STOCK]"
+        },
+        {
+          "cell": "E95",
+          "semantic": "=[Cost of Equity]*(1-[D/(D+E+Pfd)]-[Pfd/(D+E+Pfd)])+[Interest rate]*(1-[Ordinary tax rate=])*[D/(D+E+Pfd)]+[Pfd/(D+E+Pfd)]*[Pfd. STOCK]"
+        },
+        {
+          "cell": "F95",
+          "semantic": "=[Cost of Equity]*(1-[D/(D+E+Pfd)]-[Pfd/(D+E+Pfd)])+[Interest rate]*(1-[Ordinary tax rate=])*[D/(D+E+Pfd)]+[Pfd/(D+E+Pfd)]*[Pfd. STOCK]"
+        },
+        {
+          "cell": "G95",
+          "semantic": "=[Cost of Equity]*(1-[D/(D+E+Pfd)]-[Pfd/(D+E+Pfd)])+[Interest rate]*(1-[Ordinary tax rate=])*[D/(D+E+Pfd)]+[Pfd/(D+E+Pfd)]*[Pfd. STOCK]"
+        },
+        {
+          "cell": "H95",
+          "semantic": "=[Cost of Equity]*(1-[D/(D+E+Pfd)]-[Pfd/(D+E+Pfd)])+[Interest rate]*(1-[Ordinary tax rate=])*[D/(D+E+Pfd)]+[Pfd/(D+E+Pfd)]*[Pfd. STOCK]"
+        },
+        {
+          "cell": "I95",
+          "semantic": "=[Cost of Equity]*(1-[D/(D+E+Pfd)]-[Pfd/(D+E+Pfd)])+[Interest rate]*(1-[Ordinary tax rate=])*[D/(D+E+Pfd)]+[Pfd/(D+E+Pfd)]*[Pfd. STOCK]"
+        },
+        {
+          "cell": "J95",
+          "semantic": "=[Cost of Equity]*(1-[D/(D+E+Pfd)]-[Pfd/(D+E+Pfd)])+[Interest rate]*(1-[Ordinary tax rate=])*[D/(D+E+Pfd)]+[Pfd/(D+E+Pfd)]*[Pfd. STOCK]"
+        },
+        {
+          "cell": "K95",
+          "semantic": "=[Cost of Equity]*(1-[D/(D+E+Pfd)]-[Pfd/(D+E+Pfd)])+[Interest rate]*(1-[Ordinary tax rate=])*[D/(D+E+Pfd)]+[Pfd/(D+E+Pfd)]*[Pfd. STOCK]"
+        },
+        {
+          "cell": "L95",
+          "semantic": "=[Cost of Equity]*(1-[D/(D+E+Pfd)]-[Pfd/(D+E+Pfd)])+[Interest rate]*(1-[Ordinary tax rate=])*[D/(D+E+Pfd)]+[Pfd/(D+E+Pfd)]*[Pfd. STOCK]"
+        },
+        {
+          "cell": "M95",
+          "semantic": "=[Cost of Equity]*(1-[D/(D+E+Pfd)]-[Pfd/(D+E+Pfd)])+[Interest rate]*(1-[Ordinary tax rate=])*[D/(D+E+Pfd)]+[Pfd/(D+E+Pfd)]*[Pfd. STOCK]"
+        },
+        {
+          "cell": "C97",
+          "semantic": "=(1+[Cost of Equity])"
+        },
+        {
+          "cell": "D97",
+          "semantic": "=[Cum Cost of Eq.]*(1+[Cost of Equity])"
+        },
+        {
+          "cell": "E97",
+          "semantic": "=[Cum Cost of Eq.]*(1+[Cost of Equity])"
+        },
+        {
+          "cell": "F97",
+          "semantic": "=[Cum Cost of Eq.]*(1+[Cost of Equity])"
+        },
+        {
+          "cell": "G97",
+          "semantic": "=[Cum Cost of Eq.]*(1+[Cost of Equity])"
+        },
+        {
+          "cell": "H97",
+          "semantic": "=[Cum Cost of Eq.]*(1+[Cost of Equity])"
+        },
+        {
+          "cell": "I97",
+          "semantic": "=[Cum Cost of Eq.]*(1+[Cost of Equity])"
+        },
+        {
+          "cell": "J97",
+          "semantic": "=[Cum Cost of Eq.]*(1+[Cost of Equity])"
+        },
+        {
+          "cell": "K97",
+          "semantic": "=[Cum Cost of Eq.]*(1+[Cost of Equity])"
+        },
+        {
+          "cell": "L97",
+          "semantic": "=[Cum Cost of Eq.]*(1+[Cost of Equity])"
+        },
+        {
+          "cell": "C98",
+          "semantic": "=(1+[WACC])"
+        },
+        {
+          "cell": "D98",
+          "semantic": "=[Cum WACC]*(1+[WACC])"
+        },
+        {
+          "cell": "E98",
+          "semantic": "=[Cum WACC]*(1+[WACC])"
+        },
+        {
+          "cell": "F98",
+          "semantic": "=[Cum WACC]*(1+[WACC])"
+        },
+        {
+          "cell": "G98",
+          "semantic": "=[Cum WACC]*(1+[WACC])"
+        },
+        {
+          "cell": "H98",
+          "semantic": "=[Cum WACC]*(1+[WACC])"
+        },
+        {
+          "cell": "I98",
+          "semantic": "=[Cum WACC]*(1+[WACC])"
+        },
+        {
+          "cell": "J98",
+          "semantic": "=[Cum WACC]*(1+[WACC])"
+        },
+        {
+          "cell": "K98",
+          "semantic": "=[Cum WACC]*(1+[WACC])"
+        },
+        {
+          "cell": "L98",
+          "semantic": "=[Cum WACC]*(1+[WACC])"
+        },
+        {
+          "cell": "F102",
+          "semantic": "=[CF to Equity]/[Cum Cost of Eq.]+[CF to Equity]/[Cum Cost of Eq.]+[CF to Equity]/[Cum Cost of Eq.]+[CF to Equity]/[Cum Cost of Eq.]+[CF to Equity]/[Cum Cost of Eq.]+[CF to Equity]/[Cum Cost of Eq.]+[CF to Equity]/[Cum Cost of Eq.]+[CF to Equity]/[Cum Cost of Eq.]+[CF to Equity]/[Cum Cost of Eq.]+([CF to Equity]+[Term Value of Equity=])/[Cum Cost of Eq.]"
+        },
+        {
+          "cell": "G102",
+          "semantic": "=[Equity]"
+        },
+        {
+          "cell": "F103",
+          "semantic": "=[CF to firm]/[Cum WACC]+[CF to firm]/[Cum WACC]+[CF to firm]/[Cum WACC]+[CF to firm]/[Cum WACC]+[CF to firm]/[Cum WACC]+[CF to firm]/[Cum WACC]+[CF to firm]/[Cum WACC]+[CF to firm]/[Cum WACC]+[CF to firm]/[Cum WACC]+([CF to firm]+[Term Value of Firm=])/[Cum WACC]"
+        },
+        {
+          "cell": "G103",
+          "semantic": "=SUM([Equity]:[Debt: Type 4])"
+        },
+        {
+          "cell": "F107",
+          "semantic": "=AVERAGE([CF to Equity]:[CF to Equity])"
+        },
+        {
+          "cell": "F108",
+          "semantic": "=MAX([CF to Equity]:[CF to Equity])"
+        },
+        {
+          "cell": "F109",
+          "semantic": "=MIN([CF to Equity]:[CF to Equity])"
+        },
+        {
+          "cell": "F110",
+          "semantic": "=STDEV([CF to Equity]:[CF to Equity])"
+        },
+        {
+          "cell": "F114",
+          "semantic": "=[D/E]"
+        },
+        {
+          "cell": "F115",
+          "semantic": "=[D/E]"
+        },
+        {
+          "cell": "F116",
+          "semantic": "=[D/E]"
+        },
+        {
+          "cell": "F117",
+          "semantic": "=[D/E]"
+        },
+        {
+          "cell": "F120",
+          "semantic": "=[Beta]"
+        },
+        {
+          "cell": "F121",
+          "semantic": "=[Beta]"
+        },
+        {
+          "cell": "F122",
+          "semantic": "=[Beta]"
+        }
+      ],
+      "formula_count": 535,
+      "semantic_count": 533
+    }
+  ],
+  "total_formulas": 535,
+  "total_semantic": 533
+}

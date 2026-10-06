@@ -3,7 +3,7 @@
 **Screen:** Báo cáo Lưu chuyển Tiền tệ (B03)
 **Bounded Context:** Cash Flow (CF) — Reporting sub-domain
 **Parent screen:** 01-phan-he-dong-tien.md
-**Damodaran Refs:** BC-14 (Cash Flow Statement); VAS 03 (TT200/99) standard format
+**Damodaran Refs:** BC-14 (Cash Flow Statement); VAS 24 (QĐ 100/2005/QĐ-BTC) standard format
 
 ---
 
@@ -12,8 +12,8 @@
 | Term | VN | Type | Definition |
 |------|-----|------|------------|
 | `KyBaoCao` | Kỳ báo cáo | ValueObject | Kỳ được chọn làm kỳ neo (anchor) cho waterfall chart và xuất PDF. Quý hoặc Năm |
-| `PhuongPhap` | Phương pháp | ValueObject | TT (Trực tiếp) hoặc GT (Gián tiếp). VAS 03 cho phép cả hai |
-| `CheDoKeToan` | Chế độ kế toán | ValueObject | TT200/99 hoặc Thông tư 133/2016/TT-BTC. Cấu hình từ SET-SYS-01 |
+| `PhuongPhap` | Phương pháp | ValueObject | TT (Trực tiếp) hoặc GT (Gián tiếp). VAS 24 cho phép cả hai |
+| `CheDoKeToan` | Chế độ kế toán | ValueObject | Thông tư 133/2016/TT-BTC (active) hoặc Thông tư 200/2014/TT-BTC (superseded). Cấu hình từ SET-SYS-01 |
 | `DongTienKD` | Dòng tiền hoạt động | ValueObject | Nhóm I trong B03. Phương pháp GT bắt đầu từ LNST và điều chỉnh các khoản phi tiền tệ |
 | `DT` | Dòng tiền từ hoạt động đầu tư | ValueObject | Nhóm II. Mua sắm TSCĐ, thanh lý, đầu tư tài chính |
 | `TC` | Dòng tiền từ hoạt động tài chính | ValueObject | Nhóm III. Vay nợ, trả nợ, cổ tức, tăng vốn |
@@ -48,7 +48,7 @@
   1. Luôn render FILING_2COL cho KyBaoCao đang chọn — không phụ thuộc UI đang ở RANGE_5Y
   2. Fetch B03 Năm nay và Năm trước cùng grain (Q hoặc Y)
   3. Header DN từ SET-SYS-01 (tên DN, MST, địa chỉ)
-  4. Render PDF với 2 cột theo layout mẫu B03 VAS 03
+  4. Render PDF với 2 cột theo layout mẫu B03 VAS 24
 - **Postconditions:** PDF tải về với 2 cột chuẩn mẫu B03
 
 ### UC-CF-033: Validate đối chiếu B03 vs CF-01
@@ -65,7 +65,7 @@
 
 ## Key Calculations / Business Rules
 
-### Phương pháp Gián tiếp (GT) — VAS 03 chuẩn
+### Phương pháp Gián tiếp (GT) — VAS 24 chuẩn
 
 **Dòng tiền hoạt động (Nhóm I):**
 ```

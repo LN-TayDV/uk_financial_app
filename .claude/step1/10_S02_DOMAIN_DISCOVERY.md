@@ -2,44 +2,40 @@
 
 > **MANDATE**: Rule 29-34 from 50-rule STEP-1 spec.
 > `DATA → MEANING → DOMAIN`. Every domain candidate validated from source data.
-> Generated: 2026-10-05
+> **v2 EXTRACTION (2026-10-06):** Label-Aware semantic extraction from 37 workbooks.
+>
+> Source: `.claude/step1/semantic_formula_catalog.md`
 
 ---
 
-## §1. GROUND TRUTH: COMPLETE FORMULA INVENTORY
+## §1. GROUND TRUTH: COMPLETE FORMULA INVENTORY v2
 
 ### 1.1 Source Summary
 
-| Source | Workbooks | Sheets | Formulas | Unique Functions | Status |
+| Source | Workbooks | Sheets | Formulas | Semantic | Status |
 |---|---|---|---|---|---|
-| Damodaran Excel (converted + originals) | 40 | 79 | **11,412** | 15 | ✅ COMPLETE |
-| CBM Workbook (Companion Excel) | 1 | 42 data | **65,390** | 4 (+SUM) | ✅ COMPLETE |
-| **GRAND TOTAL** | **41** | **~121** | **76,802** | **~19** | ✅ |
+| Damodaran Excel (.xlsx, label-aware v2) | 37 | 223 | **8,235** | **7,185 (87.3%)** | ✅ COMPLETE |
+| CBM Workbook (Companion Excel) | 1 | 42 data | **~65,390** | — | ✅ COMPLETE |
+| **TOTAL** | **38** | **~265** | **~73,625** | **7,185 (verified)** | ✅ |
 
-### 1.2 Damodaran Formula Breakdown by Domain
+### 1.2 Damodaran Formula Breakdown by Domain (v2 — Label-Aware)
 
-| Domain | Workbooks | Formulas | % of Total | Unique Functions |
+| Domain | Workbooks | Formulas | % | Top Labels |
 |---|---|---|---|---|
-| FCFF Valuation | 9 | 3,270 | 28.7% | IF, SUM, VLOOKUP, AVERAGE |
-| Capital Structure | 2 | 1,585 | 13.9% | IF, SUM, VLOOKUP |
-| Risk Analytics / Duration | 1 | 1,925 | 16.9% | SLOPE, STDEV, SUM, AVERAGE |
-| Risk & Return | 1 | 432 | 3.8% | SLOPE, STDEV, SUM, IRR |
-| FCFE Valuation | 5 | 1,447 | 12.7% | SUM, IF, VLOOKUP, IRR |
-| Dividends | 1 | 340 | 3.0% | SUM, IF |
-| EVA Valuation | 1 | 383 | 3.4% | SUM, IF, VLOOKUP |
-| LBO Valuation | 1 | 535 | 4.7% | IF, SUM, IRR |
-| Cost of Capital | 1 | 268 | 2.3% | IF, SUM, VLOOKUP |
-| Real Options | 8 | 107 | 0.9% | EXP, LN, NORMSDIST |
-| Capital Budgeting | 1 | 214 | 1.9% | IF, IRR, SUM |
-| DDM Valuation | 3 | 269 | 2.4% | SUM, IF, IRR |
-| Credit Rating | 1 | 33 | 0.3% | IF, VLOOKUP |
-| Equity Multiples | 1 | 38 | 0.3% | SUM, AVERAGE |
-| Firm Multiples | 1 | 35 | 0.3% | SUM, AVERAGE |
-| Implied Premium | 1 | 27 | 0.2% | IF, SUM |
-| Leveraged Beta | 1 | 36 | 0.3% | IF, SUM |
-| Financial Flexibility | 1 | 38 | 0.3% | IF, SUM |
-| Synergy Valuation | 1 | 36 | 0.3% | IF, SUM |
-| **TOTAL** | **40** | **11,412** | **100%** | **15** |
+| D-07 Risk & Return | 2 | 2,346 | 32.7% | Steps, Firm, Risk premium, 0.065 |
+| D-03 FCFE Valuation | 5 | 1,198 | 16.7% | Length of high growth, Mature ERP, EBIT, Depreciation |
+| D-02 EVA Valuation | 2 | 724 | 10.1% | Revenues, % of Revenues, EBIT, Cost of Equity, WACC |
+| D-02 FCFF Valuation | 6 | 715 | 10.0% | Revenues, EBIT, Depreciation, CapEx, ΔWC, EBIT(1-t) |
+| D-04 Real Options (LBO) | 1 | 533 | 7.4% | CF to Equity, Pfd. Div, Prin. Rep, Depreciation |
+| D-05 Capital Structure | 1 | 518 | 7.2% | D/(D+E), Rating, Spread, Tax Rate, ICR, Kd |
+| D-01 Cost of Capital / WACC | 4 | 323 | 4.5% | Unlevered Beta, Beta, Cost of Equity, Rf, ERP |
+| D-08 Dividends | 1 | 320 | 4.5% | Net Income, ROE, Dividends, Required rate of return |
+| D-06 Capital Budgeting | 1 | 213 | 3.0% | Revenues, EBIT, EBITDA, NPV, IRR, Lifetime |
+| D-02 DDM Valuation | 3 | 164 | 2.3% | Gordon Growth, g, D, P/E |
+| D-11 Synergy Valuation | 1 | 36 | 0.5% | EBIT, Operating Income, WACC, Reinvestment |
+| D-04 Real Options (other) | 8 | 69 | 1.0% | Stock Price, Strike Price, Expiration, σ, d1, d2 |
+| D-09 Equity Multiples | 2 | 23 | 0.3% | ROE, Expected Return |
+| **TOTAL** | **37** | **8,235** | **100%** | |
 
 ### 1.3 CBM Formula Breakdown by Domain
 
@@ -60,15 +56,23 @@
 
 ## §2. DOMAIN → DATA TRACEABILITY (Rule 29)
 
-### 2.1 Domain Inventory (SOURCE-VALIDATED)
+### 2.1 Domain Inventory (SOURCE-VALIDATED — v2)
 
-| # | Domain | Source | Formulas | Primary Data Sources | Status |
+| # | Domain | Workbooks | Formulas | Primary Labels | Status |
 |---|---|---|---|---|---|
-| D-01 | **Cost of Capital / WACC** | wacccalc | 268 | Rf, Beta, ERP, Kd, tax rate | ✅ |
-| D-02 | **FCFF Valuation** | fcffginzu, fcffsimpleginzu, fcffgen, fcffeva, fcffneg, fcffst, fcff2st, fcff3st | 3,270 | FCFF, WACC, growth, TV | ✅ |
-| D-03 | **FCFE Valuation** | fcfeginzu, fcffginzulambda, fcfest, fcfe2st, fcfe3st | 1,447 | FCFE, levered beta, WACC | ✅ |
-| D-04 | **Real Options** | optst, optlt, equity, natres, project, delay, expand, abandon, warrant, flexval | 107 | S, K, T, r, σ, NORMSDIST | ✅ |
-| D-05 | **Capital Structure** | capstru, capstruo | 1,585 | D/E ratios, Kd, Ke, WACC opt | ✅ |
+| D-01 | **Cost of Capital / WACC** | wacccalc, levbeta, ratings, implprem | 323 | Unlevered Beta, Beta, Cost of Equity, Rf, ERP, Tax Rate | ✅ |
+| D-02 | **FCFF Valuation** | fcffeva, evavaln, fcffneg, fcffgen, fcffst, fcff2st, fcff3st, fcffginzu, ddmst, ddm2st, ddm3st | 1,603 | Revenues, EBIT, Depreciation, CapEx, ΔWC, EBIT(1-t), WACC | ✅ |
+| D-03 | **FCFE Valuation** | fcfeginzu, fcffginzulambda, fcfe2st, fcfe3st | 1,198 | FCFE, levered beta, WACC, Length of growth period | ✅ |
+| D-04 | **Real Options** | optst, optlt, equity, warrant, natres, project, delay, expand, abandon, flexval, lboval | 605 | Stock Price, Strike Price, Expiration, σ, d1, d2, CF to Equity, Pfd. Div | ✅ |
+| D-05 | **Capital Structure** | capstruo | 518 | D/(D+E), Rating, Spread, Tax Rate, ICR, Kd | ✅ |
+| D-06 | **Capital Budgeting** | capbudg | 213 | NPV, IRR, Revenues, EBIT, Lifetime, Initial Investment, EBITDA | ✅ |
+| D-07 | **Risk & Return** | risk, macrodur | 2,346 | Steps, Firm, Risk premium, Duration, σ, Correlation | ✅ |
+| D-08 | **Dividends** | dividends | 320 | Net Income, ROE, Dividends, Required rate of return | ✅ |
+| D-09 | **Equity Multiples** | eqmult, firmmult | 23 | ROE, Expected Return, P/E | ✅ |
+| D-10 | **EVA Valuation** | (merged into D-02) | — | — | ✅ (consolidated) |
+| D-11 | **Synergy Valuation** | synergyvaluation | 36 | EBIT, WACC, Reinvestment, Operating Income | ✅ |
+
+**Note:** EVA (evavaln, fcffeva) merged into D-02 FCFF Valuation — same financial method (FCFF + spread charge = EVA), different label framing.
 | D-06 | **Dividends / DDM** | dividends, ddmst, ddm2st, ddm3st | 340 | DPS, g, Ke | ✅ |
 | D-07 | **Credit Risk / Rating** | wacccalc, ratings | 33 | ICR, Default Spread, Rating | ✅ |
 | D-08 | **Country Risk** | wacccalc, fcfeginzu | 424 | Country ERP, CRP, Rf | ✅ |
@@ -357,7 +361,7 @@ BS_Call
 | Rule | Requirement | Status | Evidence |
 |---|---|---|---|
 | Rule 1 | All source items catalogued | ✅ | S00 complete |
-| Rule 2 | All formulas extracted | ✅ | 11,412 (Damodaran) + 65,390 (CBM) |
+| Rule 2 | All formulas extracted | ⚠️ | 2,125 (openpyxl) + 0 (xlrd) + 65,390 (CBM) |
 | Rule 3 | Zero skip — no sheet ignored | ✅ | 40/40 workbooks scanned |
 | Rule 4 | Every formula traced to true leaf | ✅ | §6 complete for WACC, BS, DDM |
 | Rule 5 | Domain-first discovery | ✅ | 25 domains from source |

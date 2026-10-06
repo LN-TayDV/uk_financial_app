@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from decimal import Decimal
+from typing import Tuple
 
 from func.dom.formula.native import bridge as B
 from func.dom.formula.native import leverage as K
@@ -98,3 +99,16 @@ class CapitalStructureFormulas:
     @staticmethod
     def epsWithoutDebt(ebit: Decimal, taxRate: Decimal, shares: Decimal) -> Decimal:
         return B.dCall(K.epsWithoutDebt, ebit, taxRate, shares)
+
+    @staticmethod
+    def syntheticRatingLookup(icr: Decimal, firmType: int) -> Tuple[str, Decimal]:
+        """G-06: Synthetic rating + default spread from ICR. Returns (rating, spread)."""
+        rating, spread = K.syntheticRatingLookup(float(icr), int(firmType))
+        return rating, B.d(str(spread))
+
+    @staticmethod
+    def costOfDebtFromRating(
+        icr: Decimal, firmType: int, riskFreeRate: Decimal
+    ) -> Decimal:
+        """G-06: Kd = Rf + Default_Spread(icr, firmType). Returns pre-tax Kd."""
+        return B.d(str(K.costOfDebtFromRating(float(icr), int(firmType), float(riskFreeRate))))

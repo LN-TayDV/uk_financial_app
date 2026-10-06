@@ -3,7 +3,7 @@
 **Service:** TaxService
 **File:** domain/service/ALGO-003_get-wash-sales.md
 **Screen:** TAX-001
-**Source:** VAS 08/2006-BTC §4.2.a
+**Source:** Thông tư 111/2013/TT-BTC Điều 10/11
 
 ---
 
@@ -117,5 +117,5 @@ INV-002: disallowedLoss <= lossAmount (never exceeds original loss)
 INV-003: totalDisallowedLoss = SUM(disallowedLoss) (always)
 INV-004: wash sale detected only for loss sales
 INV-005: replacement purchase must be of SAME security (substantially identical)
-INV-006: wash sale window = saleDate ± 365 days (VAS §4.2.a)
+INV-006: wash sale window = saleDate ± 365 days (TT 111/2013 Điều 10/11)
 ```

@@ -3,7 +3,7 @@
 **Service:** TaxService
 **File:** domain/service/ALGO-001_get-tax-lots.md
 **Screen:** TAX-001
-**Source:** VAS 08/2006-BTC §4.1
+**Source:** Thông tư 111/2013/TT-BTC Điều 10/11
 
 ---
 
@@ -121,7 +121,7 @@ FUNCTION getTaxLots(input: GetTaxLotsInput): TaxLotResponse
 
 ```
 INV-001: gainLoss = marketValue - costBasis (always)
-INV-002: holdingTerm = 'SHORT_TERM' if holdingDays < 365, else 'LONG_TERM' (VAS §4.1)
+INV-002: holdingTerm = 'SHORT_TERM' if holdingDays < 365, else 'LONG_TERM' (TT 111/2013 Điều 10)
 INV-003: ageInYears = holdingDays / 365 (always)
 INV-004: totalGainLoss = shortTermGain + longTermGain (always)
 INV-005: marketValue = quantity × currentPrice (always)

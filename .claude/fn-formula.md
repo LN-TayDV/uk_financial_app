@@ -56,11 +56,20 @@ disable-model-invocation: false
 
 | Formula | Description | Key Conventions |
 |---|---|---|
-| **VaR** | Value at Risk | Methods: Parametric (normal), Historical, Monte Carlo. Confidence: 95%, 99%. Horizon: 1d, 10d. |
-| **Volatility** | Standard Deviation of Returns | Sample vs Population. Annualization: ×√(periods_per_year). Periods: daily=252, monthly=12. |
-| **Beta** | Covariance / Market Variance | Cov(asset, market) / Var(market). Lookback: 252d, 5y. Regression: OLS. |
-| **Correlation** | Pearson Correlation | corr(X,Y) = Cov(X,Y) / (σX × σY). Lookback configurable. |
-| **Covariance** | Covariance Matrix Element | Cov(X,Y) = E[(X-μX)(Y-μY)]. Used for portfolio variance. |
+| **Synthetic Rating** | Interest Coverage Ratio → Rating → Spread | ICR = EBIT / Interest. Band-lookup by firm type (1-4). 60 bands across 4 tables. |
+| **Cost of Debt from Rating** | Kd = Rf + Default_Spread | Spread from synthetic rating lookup. 4 firm types × 15 bands. |
+
+### Reference Data
+
+| Dataset | Records | Source | Used By |
+|---|---|---|---|
+| Synthetic Rating Tables (4 firm types × 15 ICR bands) | 60 rows | `wacccalc.xlsx` + `capstruo.xlsx` | Kd calculation, Rating lookup |
+| Country CRP Table | 154 countries | `wacccalc.xlsx` "Country equity risk premiums" | Ke = Rf + β × (ERP + CRP) |
+| Industry Beta (β_U) Table | 96 industries | `wacccalc.xlsx` "Global industry averages" | β_L = β_U × (1 + (1-t) × D/E) |
+
+**Source files:**
+- Rating tables: `uk.fn/fn.ctx/func/dom/formula/native/leverage.py` → `_SYNTHETIC_RATING_TABLES`
+- Country CRP + Industry beta: `.claude/step1/reference_data_damodaran.json`
 
 ### Performance
 

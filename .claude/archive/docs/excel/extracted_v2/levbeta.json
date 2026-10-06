@@ -1,0 +1,603 @@
+{
+  "file": "levbeta",
+  "type": "xlsx",
+  "sheets": [
+    {
+      "sheet": "Sheet1",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {
+          "1": "Betas and Leverage",
+          "2": "These inputs are absolutely essential to the calculation.",
+          "3": "Enter the current beta of the company =",
+          "4": "Enter the marginal tax rate for the company =",
+          "5": "Enter the average debt/equity ratio over the period of the regression =",
+          "6": "The following inputs are useful for the re-estimation of the beta, if the current D/E ratio is different from the average.",
+          "7": "Enter the current market value of equity in the company =",
+          "8": "Enter the current book value of debt in the company =",
+          "9": "Enter the average maturity of the debt in the company =",
+          "10": "Enter the interest expenses from the most recent 12 months =",
+          "11": "Enter the current market interest rate on this company's debt =",
+          "12": "Market Value of Debt =",
+          "13": "Enter the estimated debt value of the firm's operating leases",
+          "16": "Output from the Analysis",
+          "17": "Unlevered Beta for the firm (based upon average debt/equity ratio) =",
+          "18": "Current Beta for the firm (based upon current debt/equity ratio) =",
+          "20": "Debt to Capital",
+          "21": "0",
+          "22": "0.1",
+          "23": "0.2",
+          "24": "0.3",
+          "25": "0.4",
+          "26": "0.5",
+          "27": "0.6",
+          "28": "0.7",
+          "29": "0.8",
+          "30": "0.9",
+          "32": "Customized Inputs",
+          "33": "Enter the debt/equity ratio that you think the firm will have =",
+          "35": "Levered Beta based upon this debt/equity ratio ="
+        },
+        "col_labels": {
+          "1": "Betas and Leverage"
+        },
+        "row_label_count": 30,
+        "col_label_count": 1
+      },
+      "formulas": [
+        {
+          "cell": "E7",
+          "formula": "=75.38*675.1",
+          "semantic": "=75.38*675.1"
+        },
+        {
+          "cell": "E10",
+          "formula": "=0.071*E8",
+          "semantic": "=0.071*[Enter the current book value of debt in the company =]"
+        },
+        {
+          "cell": "E12",
+          "formula": "=E10*(1-(1+E11)^(0-E9))/E11+E8/(1+E11)^E9",
+          "semantic": "=[Enter the interest expenses from the most recent 12 months =]*(1-(1+[Enter the current market interest rate on this company's debt =])^(0-[Enter the average maturity of the debt in the company =]))/[Enter the current market interest rate on this company's debt =]+[Enter the current book value of debt in the company =]/(1+[Enter the current market interest rate on this company's debt =])^[Enter the average maturity of the debt in the company =]"
+        },
+        {
+          "cell": "E17",
+          "formula": "=E3/(1+(1-E4)*(E5))",
+          "semantic": "=[Enter the current beta of the company =]/(1+(1-[Enter the marginal tax rate for the company =])*([Enter the average debt/equity ratio over the period of the regression =]))"
+        },
+        {
+          "cell": "E18",
+          "formula": "=E17*(1+(1-E4)*((E12+E13)/E7))",
+          "semantic": "=[Unlevered Beta for the firm (based upon average debt/equity ratio) =]*(1+(1-[Enter the marginal tax rate for the company =])*(([Market Value of Debt =]+[Enter the estimated debt value of the firm's operating leases])/[Enter the current market value of equity in the company =]))"
+        },
+        {
+          "cell": "B21",
+          "formula": "=A21/(1-A21)",
+          "semantic": "=[Betas and Leverage × 0]/(1-[Betas and Leverage × 0])"
+        },
+        {
+          "cell": "C21",
+          "formula": "=$E$17*(1+(1-$E$4)*B21)",
+          "semantic": "=[Unlevered Beta for the firm (based upon average debt/equity ratio) =]*(1+(1-[Enter the marginal tax rate for the company =])*[0])"
+        },
+        {
+          "cell": "D21",
+          "formula": "=C21-$E$17",
+          "semantic": "=[0]-[Unlevered Beta for the firm (based upon average debt/equity ratio) =]"
+        },
+        {
+          "cell": "B22",
+          "formula": "=A22/(1-A22)",
+          "semantic": "=[Betas and Leverage × 0.1]/(1-[Betas and Leverage × 0.1])"
+        },
+        {
+          "cell": "C22",
+          "formula": "=$E$17*(1+(1-$E$4)*B22)",
+          "semantic": "=[Unlevered Beta for the firm (based upon average debt/equity ratio) =]*(1+(1-[Enter the marginal tax rate for the company =])*[0.1])"
+        },
+        {
+          "cell": "D22",
+          "formula": "=C22-$E$17",
+          "semantic": "=[0.1]-[Unlevered Beta for the firm (based upon average debt/equity ratio) =]"
+        },
+        {
+          "cell": "B23",
+          "formula": "=A23/(1-A23)",
+          "semantic": "=[Betas and Leverage × 0.2]/(1-[Betas and Leverage × 0.2])"
+        },
+        {
+          "cell": "C23",
+          "formula": "=$E$17*(1+(1-$E$4)*B23)",
+          "semantic": "=[Unlevered Beta for the firm (based upon average debt/equity ratio) =]*(1+(1-[Enter the marginal tax rate for the company =])*[0.2])"
+        },
+        {
+          "cell": "D23",
+          "formula": "=C23-$E$17",
+          "semantic": "=[0.2]-[Unlevered Beta for the firm (based upon average debt/equity ratio) =]"
+        },
+        {
+          "cell": "B24",
+          "formula": "=A24/(1-A24)",
+          "semantic": "=[Betas and Leverage × 0.3]/(1-[Betas and Leverage × 0.3])"
+        },
+        {
+          "cell": "C24",
+          "formula": "=$E$17*(1+(1-$E$4)*B24)",
+          "semantic": "=[Unlevered Beta for the firm (based upon average debt/equity ratio) =]*(1+(1-[Enter the marginal tax rate for the company =])*[0.3])"
+        },
+        {
+          "cell": "D24",
+          "formula": "=C24-$E$17",
+          "semantic": "=[0.3]-[Unlevered Beta for the firm (based upon average debt/equity ratio) =]"
+        },
+        {
+          "cell": "B25",
+          "formula": "=A25/(1-A25)",
+          "semantic": "=[Betas and Leverage × 0.4]/(1-[Betas and Leverage × 0.4])"
+        },
+        {
+          "cell": "C25",
+          "formula": "=$E$17*(1+(1-$E$4)*B25)",
+          "semantic": "=[Unlevered Beta for the firm (based upon average debt/equity ratio) =]*(1+(1-[Enter the marginal tax rate for the company =])*[0.4])"
+        },
+        {
+          "cell": "D25",
+          "formula": "=C25-$E$17",
+          "semantic": "=[0.4]-[Unlevered Beta for the firm (based upon average debt/equity ratio) =]"
+        },
+        {
+          "cell": "B26",
+          "formula": "=A26/(1-A26)",
+          "semantic": "=[Betas and Leverage × 0.5]/(1-[Betas and Leverage × 0.5])"
+        },
+        {
+          "cell": "C26",
+          "formula": "=$E$17*(1+(1-$E$4)*B26)",
+          "semantic": "=[Unlevered Beta for the firm (based upon average debt/equity ratio) =]*(1+(1-[Enter the marginal tax rate for the company =])*[0.5])"
+        },
+        {
+          "cell": "D26",
+          "formula": "=C26-$E$17",
+          "semantic": "=[0.5]-[Unlevered Beta for the firm (based upon average debt/equity ratio) =]"
+        },
+        {
+          "cell": "B27",
+          "formula": "=A27/(1-A27)",
+          "semantic": "=[Betas and Leverage × 0.6]/(1-[Betas and Leverage × 0.6])"
+        },
+        {
+          "cell": "C27",
+          "formula": "=$E$17*(1+(1-$E$4)*B27)",
+          "semantic": "=[Unlevered Beta for the firm (based upon average debt/equity ratio) =]*(1+(1-[Enter the marginal tax rate for the company =])*[0.6])"
+        },
+        {
+          "cell": "D27",
+          "formula": "=C27-$E$17",
+          "semantic": "=[0.6]-[Unlevered Beta for the firm (based upon average debt/equity ratio) =]"
+        },
+        {
+          "cell": "B28",
+          "formula": "=A28/(1-A28)",
+          "semantic": "=[Betas and Leverage × 0.7]/(1-[Betas and Leverage × 0.7])"
+        },
+        {
+          "cell": "C28",
+          "formula": "=$E$17*(1+(1-$E$4)*B28)",
+          "semantic": "=[Unlevered Beta for the firm (based upon average debt/equity ratio) =]*(1+(1-[Enter the marginal tax rate for the company =])*[0.7])"
+        },
+        {
+          "cell": "D28",
+          "formula": "=C28-$E$17",
+          "semantic": "=[0.7]-[Unlevered Beta for the firm (based upon average debt/equity ratio) =]"
+        },
+        {
+          "cell": "B29",
+          "formula": "=A29/(1-A29)",
+          "semantic": "=[Betas and Leverage × 0.8]/(1-[Betas and Leverage × 0.8])"
+        },
+        {
+          "cell": "C29",
+          "formula": "=$E$17*(1+(1-$E$4)*B29)",
+          "semantic": "=[Unlevered Beta for the firm (based upon average debt/equity ratio) =]*(1+(1-[Enter the marginal tax rate for the company =])*[0.8])"
+        },
+        {
+          "cell": "D29",
+          "formula": "=C29-$E$17",
+          "semantic": "=[0.8]-[Unlevered Beta for the firm (based upon average debt/equity ratio) =]"
+        },
+        {
+          "cell": "B30",
+          "formula": "=A30/(1-A30)",
+          "semantic": "=[Betas and Leverage × 0.9]/(1-[Betas and Leverage × 0.9])"
+        },
+        {
+          "cell": "C30",
+          "formula": "=$E$17*(1+(1-$E$4)*B30)",
+          "semantic": "=[Unlevered Beta for the firm (based upon average debt/equity ratio) =]*(1+(1-[Enter the marginal tax rate for the company =])*[0.9])"
+        },
+        {
+          "cell": "D30",
+          "formula": "=C30-$E$17",
+          "semantic": "=[0.9]-[Unlevered Beta for the firm (based upon average debt/equity ratio) =]"
+        },
+        {
+          "cell": "E35",
+          "formula": "=E17*(1+(1-E4)*E33)",
+          "semantic": "=[Unlevered Beta for the firm (based upon average debt/equity ratio) =]*(1+(1-[Enter the marginal tax rate for the company =])*[Enter the debt/equity ratio that you think the firm will have =])"
+        }
+      ],
+      "semantic_formulas": [
+        {
+          "cell": "E10",
+          "semantic": "=0.071*[Enter the current book value of debt in the company =]"
+        },
+        {
+          "cell": "E12",
+          "semantic": "=[Enter the interest expenses from the most recent 12 months =]*(1-(1+[Enter the current market interest rate on this company's debt =])^(0-[Enter the average maturity of the debt in the company =]))/[Enter the current market interest rate on this company's debt =]+[Enter the current book value of debt in the company =]/(1+[Enter the current market interest rate on this company's debt =])^[Enter the average maturity of the debt in the company =]"
+        },
+        {
+          "cell": "E17",
+          "semantic": "=[Enter the current beta of the company =]/(1+(1-[Enter the marginal tax rate for the company =])*([Enter the average debt/equity ratio over the period of the regression =]))"
+        },
+        {
+          "cell": "E18",
+          "semantic": "=[Unlevered Beta for the firm (based upon average debt/equity ratio) =]*(1+(1-[Enter the marginal tax rate for the company =])*(([Market Value of Debt =]+[Enter the estimated debt value of the firm's operating leases])/[Enter the current market value of equity in the company =]))"
+        },
+        {
+          "cell": "B21",
+          "semantic": "=[Betas and Leverage × 0]/(1-[Betas and Leverage × 0])"
+        },
+        {
+          "cell": "C21",
+          "semantic": "=[Unlevered Beta for the firm (based upon average debt/equity ratio) =]*(1+(1-[Enter the marginal tax rate for the company =])*[0])"
+        },
+        {
+          "cell": "D21",
+          "semantic": "=[0]-[Unlevered Beta for the firm (based upon average debt/equity ratio) =]"
+        },
+        {
+          "cell": "B22",
+          "semantic": "=[Betas and Leverage × 0.1]/(1-[Betas and Leverage × 0.1])"
+        },
+        {
+          "cell": "C22",
+          "semantic": "=[Unlevered Beta for the firm (based upon average debt/equity ratio) =]*(1+(1-[Enter the marginal tax rate for the company =])*[0.1])"
+        },
+        {
+          "cell": "D22",
+          "semantic": "=[0.1]-[Unlevered Beta for the firm (based upon average debt/equity ratio) =]"
+        },
+        {
+          "cell": "B23",
+          "semantic": "=[Betas and Leverage × 0.2]/(1-[Betas and Leverage × 0.2])"
+        },
+        {
+          "cell": "C23",
+          "semantic": "=[Unlevered Beta for the firm (based upon average debt/equity ratio) =]*(1+(1-[Enter the marginal tax rate for the company =])*[0.2])"
+        },
+        {
+          "cell": "D23",
+          "semantic": "=[0.2]-[Unlevered Beta for the firm (based upon average debt/equity ratio) =]"
+        },
+        {
+          "cell": "B24",
+          "semantic": "=[Betas and Leverage × 0.3]/(1-[Betas and Leverage × 0.3])"
+        },
+        {
+          "cell": "C24",
+          "semantic": "=[Unlevered Beta for the firm (based upon average debt/equity ratio) =]*(1+(1-[Enter the marginal tax rate for the company =])*[0.3])"
+        },
+        {
+          "cell": "D24",
+          "semantic": "=[0.3]-[Unlevered Beta for the firm (based upon average debt/equity ratio) =]"
+        },
+        {
+          "cell": "B25",
+          "semantic": "=[Betas and Leverage × 0.4]/(1-[Betas and Leverage × 0.4])"
+        },
+        {
+          "cell": "C25",
+          "semantic": "=[Unlevered Beta for the firm (based upon average debt/equity ratio) =]*(1+(1-[Enter the marginal tax rate for the company =])*[0.4])"
+        },
+        {
+          "cell": "D25",
+          "semantic": "=[0.4]-[Unlevered Beta for the firm (based upon average debt/equity ratio) =]"
+        },
+        {
+          "cell": "B26",
+          "semantic": "=[Betas and Leverage × 0.5]/(1-[Betas and Leverage × 0.5])"
+        },
+        {
+          "cell": "C26",
+          "semantic": "=[Unlevered Beta for the firm (based upon average debt/equity ratio) =]*(1+(1-[Enter the marginal tax rate for the company =])*[0.5])"
+        },
+        {
+          "cell": "D26",
+          "semantic": "=[0.5]-[Unlevered Beta for the firm (based upon average debt/equity ratio) =]"
+        },
+        {
+          "cell": "B27",
+          "semantic": "=[Betas and Leverage × 0.6]/(1-[Betas and Leverage × 0.6])"
+        },
+        {
+          "cell": "C27",
+          "semantic": "=[Unlevered Beta for the firm (based upon average debt/equity ratio) =]*(1+(1-[Enter the marginal tax rate for the company =])*[0.6])"
+        },
+        {
+          "cell": "D27",
+          "semantic": "=[0.6]-[Unlevered Beta for the firm (based upon average debt/equity ratio) =]"
+        },
+        {
+          "cell": "B28",
+          "semantic": "=[Betas and Leverage × 0.7]/(1-[Betas and Leverage × 0.7])"
+        },
+        {
+          "cell": "C28",
+          "semantic": "=[Unlevered Beta for the firm (based upon average debt/equity ratio) =]*(1+(1-[Enter the marginal tax rate for the company =])*[0.7])"
+        },
+        {
+          "cell": "D28",
+          "semantic": "=[0.7]-[Unlevered Beta for the firm (based upon average debt/equity ratio) =]"
+        },
+        {
+          "cell": "B29",
+          "semantic": "=[Betas and Leverage × 0.8]/(1-[Betas and Leverage × 0.8])"
+        },
+        {
+          "cell": "C29",
+          "semantic": "=[Unlevered Beta for the firm (based upon average debt/equity ratio) =]*(1+(1-[Enter the marginal tax rate for the company =])*[0.8])"
+        },
+        {
+          "cell": "D29",
+          "semantic": "=[0.8]-[Unlevered Beta for the firm (based upon average debt/equity ratio) =]"
+        },
+        {
+          "cell": "B30",
+          "semantic": "=[Betas and Leverage × 0.9]/(1-[Betas and Leverage × 0.9])"
+        },
+        {
+          "cell": "C30",
+          "semantic": "=[Unlevered Beta for the firm (based upon average debt/equity ratio) =]*(1+(1-[Enter the marginal tax rate for the company =])*[0.9])"
+        },
+        {
+          "cell": "D30",
+          "semantic": "=[0.9]-[Unlevered Beta for the firm (based upon average debt/equity ratio) =]"
+        },
+        {
+          "cell": "E35",
+          "semantic": "=[Unlevered Beta for the firm (based upon average debt/equity ratio) =]*(1+(1-[Enter the marginal tax rate for the company =])*[Enter the debt/equity ratio that you think the firm will have =])"
+        }
+      ],
+      "formula_count": 36,
+      "semantic_count": 35
+    },
+    {
+      "sheet": "Sheet2",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet3",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet4",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet5",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet6",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet7",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet8",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet9",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet10",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet11",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet12",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet13",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet14",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet15",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "Sheet16",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    }
+  ],
+  "total_formulas": 36,
+  "total_semantic": 35
+}

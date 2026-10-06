@@ -1,0 +1,1720 @@
+{
+  "large_manufacturing_rating": [
+    {
+      "icr_gt": -100000.0,
+      "icr_lte": 0.199999,
+      "rating": "D2/D",
+      "spread": 0.12
+    },
+    {
+      "icr_gt": 0.2,
+      "icr_lte": 0.649999,
+      "rating": "Caa/CCC",
+      "spread": 0.1
+    },
+    {
+      "icr_gt": 0.65,
+      "icr_lte": 0.799999,
+      "rating": "Ca2/CC",
+      "spread": 0.08
+    },
+    {
+      "icr_gt": 0.8,
+      "icr_lte": 1.249999,
+      "rating": "C2/C",
+      "spread": 0.07
+    },
+    {
+      "icr_gt": 1.25,
+      "icr_lte": 1.499999,
+      "rating": "B3/B-",
+      "spread": 0.06
+    },
+    {
+      "icr_gt": 1.5,
+      "icr_lte": 1.749999,
+      "rating": "B2/B",
+      "spread": 0.05
+    },
+    {
+      "icr_gt": 1.75,
+      "icr_lte": 1.999999,
+      "rating": "B1/B+",
+      "spread": 0.04
+    },
+    {
+      "icr_gt": 2.0,
+      "icr_lte": 2.2499999,
+      "rating": "Ba2/BB",
+      "spread": 0.0325
+    },
+    {
+      "icr_gt": 2.25,
+      "icr_lte": 2.49999,
+      "rating": "Ba1/BB+",
+      "spread": 0.0275
+    },
+    {
+      "icr_gt": 2.5,
+      "icr_lte": 2.999999,
+      "rating": "Baa2/BBB",
+      "spread": 0.0175
+    },
+    {
+      "icr_gt": 3.0,
+      "icr_lte": 4.249999,
+      "rating": "A3/A-",
+      "spread": 0.012
+    },
+    {
+      "icr_gt": 4.25,
+      "icr_lte": 5.499999,
+      "rating": "A2/A",
+      "spread": 0.01
+    },
+    {
+      "icr_gt": 5.5,
+      "icr_lte": 6.499999,
+      "rating": "A1/A+",
+      "spread": 0.009
+    },
+    {
+      "icr_gt": 6.5,
+      "icr_lte": 8.499999,
+      "rating": "Aa2/AA",
+      "spread": 0.007
+    },
+    {
+      "icr_gt": 8.5,
+      "icr_lte": 100000.0,
+      "rating": "Aaa/AAA",
+      "spread": 0.004
+    }
+  ],
+  "small_risky_rating": [
+    {
+      "icr_gt": -100000.0,
+      "icr_lte": 0.499999,
+      "rating": "D2/D",
+      "spread": 0.12
+    },
+    {
+      "icr_gt": 0.5,
+      "icr_lte": 0.799999,
+      "rating": "Caa/CCC",
+      "spread": 0.1
+    },
+    {
+      "icr_gt": 0.8,
+      "icr_lte": 1.249999,
+      "rating": "Ca2/CC",
+      "spread": 0.08
+    },
+    {
+      "icr_gt": 1.25,
+      "icr_lte": 1.499999,
+      "rating": "C2/C",
+      "spread": 0.07
+    },
+    {
+      "icr_gt": 1.5,
+      "icr_lte": 1.999999,
+      "rating": "B3/B-",
+      "spread": 0.06
+    },
+    {
+      "icr_gt": 2.0,
+      "icr_lte": 2.499999,
+      "rating": "B2/B",
+      "spread": 0.05
+    },
+    {
+      "icr_gt": 2.5,
+      "icr_lte": 2.999999,
+      "rating": "B1/B+",
+      "spread": 0.04
+    },
+    {
+      "icr_gt": 3.0,
+      "icr_lte": 3.499999,
+      "rating": "Ba2/BB",
+      "spread": 0.0325
+    },
+    {
+      "icr_gt": 3.5,
+      "icr_lte": 3.9999999,
+      "rating": "Ba1/BB+",
+      "spread": 0.0275
+    },
+    {
+      "icr_gt": 4.0,
+      "icr_lte": 4.499999,
+      "rating": "Baa2/BBB",
+      "spread": 0.0175
+    },
+    {
+      "icr_gt": 4.5,
+      "icr_lte": 5.999999,
+      "rating": "A3/A-",
+      "spread": 0.012
+    },
+    {
+      "icr_gt": 6.0,
+      "icr_lte": 7.499999,
+      "rating": "A2/A",
+      "spread": 0.01
+    },
+    {
+      "icr_gt": 7.5,
+      "icr_lte": 9.499999,
+      "rating": "A1/A+",
+      "spread": 0.009
+    },
+    {
+      "icr_gt": 9.5,
+      "icr_lte": 12.499999,
+      "rating": "Aa2/AA",
+      "spread": 0.007
+    },
+    {
+      "icr_gt": 12.5,
+      "icr_lte": 100000.0,
+      "rating": "Aaa/AAA",
+      "spread": 0.004
+    }
+  ],
+  "large_financial_rating": [
+    {
+      "icr_gt": -100000.0,
+      "icr_lte": 0.049999,
+      "rating": "D",
+      "spread": 0.12
+    },
+    {
+      "icr_gt": 0.05,
+      "icr_lte": 0.099999,
+      "rating": "C",
+      "spread": 0.105
+    },
+    {
+      "icr_gt": 0.1,
+      "icr_lte": 0.199999,
+      "rating": "CC",
+      "spread": 0.095
+    },
+    {
+      "icr_gt": 0.2,
+      "icr_lte": 0.299999,
+      "rating": "CCC",
+      "spread": 0.0875
+    },
+    {
+      "icr_gt": 0.3,
+      "icr_lte": 0.399999,
+      "rating": "B-",
+      "spread": 0.0725
+    },
+    {
+      "icr_gt": 0.4,
+      "icr_lte": 0.499999,
+      "rating": "B",
+      "spread": 0.065
+    },
+    {
+      "icr_gt": 0.5,
+      "icr_lte": 0.599999,
+      "rating": "B+",
+      "spread": 0.055
+    },
+    {
+      "icr_gt": 0.6,
+      "icr_lte": 0.749999,
+      "rating": "BB",
+      "spread": 0.04
+    },
+    {
+      "icr_gt": 0.75,
+      "icr_lte": 0.899999,
+      "rating": "BB+",
+      "spread": 0.03
+    },
+    {
+      "icr_gt": 0.9,
+      "icr_lte": 1.199999,
+      "rating": "BBB",
+      "spread": 0.02
+    },
+    {
+      "icr_gt": 1.2,
+      "icr_lte": 1.49999,
+      "rating": "A-",
+      "spread": 0.013
+    },
+    {
+      "icr_gt": 1.5,
+      "icr_lte": 1.99999,
+      "rating": "A",
+      "spread": 0.01
+    },
+    {
+      "icr_gt": 2.0,
+      "icr_lte": 2.49999,
+      "rating": "A+",
+      "spread": 0.0085
+    },
+    {
+      "icr_gt": 2.5,
+      "icr_lte": 2.99999,
+      "rating": "AA",
+      "spread": 0.007
+    },
+    {
+      "icr_gt": 3.0,
+      "icr_lte": 100000.0,
+      "rating": "AAA",
+      "spread": 0.004
+    }
+  ],
+  "small_financial_rating": [
+    {
+      "icr_gt": -100000.0,
+      "icr_lte": 0.049999,
+      "rating": "D",
+      "spread": 0.12
+    },
+    {
+      "icr_gt": 0.05,
+      "icr_lte": 0.099999,
+      "rating": "C",
+      "spread": 0.105
+    },
+    {
+      "icr_gt": 0.1,
+      "icr_lte": 0.199999,
+      "rating": "CC",
+      "spread": 0.095
+    },
+    {
+      "icr_gt": 0.2,
+      "icr_lte": 0.299999,
+      "rating": "CCC",
+      "spread": 0.0875
+    },
+    {
+      "icr_gt": 0.3,
+      "icr_lte": 0.399999,
+      "rating": "B-",
+      "spread": 0.0725
+    },
+    {
+      "icr_gt": 0.4,
+      "icr_lte": 0.549999,
+      "rating": "B",
+      "spread": 0.065
+    },
+    {
+      "icr_gt": 0.55,
+      "icr_lte": 0.699999,
+      "rating": "B+",
+      "spread": 0.055
+    },
+    {
+      "icr_gt": 0.7,
+      "icr_lte": 0.999999,
+      "rating": "BB",
+      "spread": 0.04
+    },
+    {
+      "icr_gt": 1.0,
+      "icr_lte": 1.199999,
+      "rating": "BB+",
+      "spread": 0.03
+    },
+    {
+      "icr_gt": 1.0,
+      "icr_lte": 1.499999,
+      "rating": "BBB",
+      "spread": 0.02
+    },
+    {
+      "icr_gt": 1.5,
+      "icr_lte": 1.999999,
+      "rating": "A-",
+      "spread": 0.013
+    },
+    {
+      "icr_gt": 2.0,
+      "icr_lte": 2.499999,
+      "rating": "A",
+      "spread": 0.01
+    },
+    {
+      "icr_gt": 2.5,
+      "icr_lte": 2.999999,
+      "rating": "A+",
+      "spread": 0.0085
+    },
+    {
+      "icr_gt": 3.0,
+      "icr_lte": 3.499999,
+      "rating": "AA",
+      "spread": 0.007
+    },
+    {
+      "icr_gt": 3.5,
+      "icr_lte": 100000.0,
+      "rating": "AAA",
+      "spread": 0.004
+    }
+  ],
+  "countries": [
+    {
+      "country": "Abu Dhabi",
+      "gdp_b": 390.0,
+      "crp": 0.0075
+    },
+    {
+      "country": "Albania",
+      "gdp_b": 12.9,
+      "crp": 0.0675
+    },
+    {
+      "country": "Andorra (Principality of)",
+      "gdp_b": 4.5,
+      "crp": 0.024
+    },
+    {
+      "country": "Angola",
+      "gdp_b": 124.2,
+      "crp": 0.045
+    },
+    {
+      "country": "Argentina",
+      "gdp_b": 609.9,
+      "crp": 0.1125
+    },
+    {
+      "country": "Armenia",
+      "gdp_b": 10.4,
+      "crp": 0.045
+    },
+    {
+      "country": "Aruba",
+      "gdp_b": 2.6,
+      "crp": 0.0975
+    },
+    {
+      "country": "Australia",
+      "gdp_b": 1560.4,
+      "crp": 0.0
+    },
+    {
+      "country": "Austria",
+      "gdp_b": 428.3,
+      "crp": 0.0
+    },
+    {
+      "country": "Azerbaijan",
+      "gdp_b": 73.4,
+      "crp": 0.033
+    },
+    {
+      "country": "Bahamas",
+      "gdp_b": 8.4,
+      "crp": 0.0285
+    },
+    {
+      "country": "Bahrain",
+      "gdp_b": 32.9,
+      "crp": 0.0285
+    },
+    {
+      "country": "Bangladesh",
+      "gdp_b": 150.0,
+      "crp": 0.054
+    },
+    {
+      "country": "Barbados",
+      "gdp_b": 3.7,
+      "crp": 0.0975
+    },
+    {
+      "country": "Belarus",
+      "gdp_b": 71.7,
+      "crp": 0.0975
+    },
+    {
+      "country": "Belgium",
+      "gdp_b": 524.8,
+      "crp": 0.009
+    },
+    {
+      "country": "Belize",
+      "gdp_b": 1.6,
+      "crp": 0.135
+    },
+    {
+      "country": "Bermuda",
+      "gdp_b": 5.557,
+      "crp": 0.0105
+    },
+    {
+      "country": "Bolivia",
+      "gdp_b": 30.6,
+      "crp": 0.054
+    },
+    {
+      "country": "Bosnia and Herzegovina",
+      "gdp_b": 17.9,
+      "crp": 0.0975
+    },
+    {
+      "country": "Botswana",
+      "gdp_b": 14.8,
+      "crp": 0.0128
+    },
+    {
+      "country": "Brazil",
+      "gdp_b": 2245.7,
+      "crp": 0.0285
+    },
+    {
+      "country": "Bulgaria",
+      "gdp_b": 54.5,
+      "crp": 0.0285
+    },
+    {
+      "country": "Burkina Faso",
+      "gdp_b": 11.6,
+      "crp": 0.0975
+    },
+    {
+      "country": "Cambodia",
+      "gdp_b": 15.2,
+      "crp": 0.0825
+    },
+    {
+      "country": "Cameroon",
+      "gdp_b": 29.6,
+      "crp": 0.0825
+    },
+    {
+      "country": "Canada",
+      "gdp_b": 1826.8,
+      "crp": 0.0
+    },
+    {
+      "country": "Cayman Islands",
+      "gdp_b": 1.897,
+      "crp": 0.009
+    },
+    {
+      "country": "Cape Verde",
+      "gdp_b": 4.0,
+      "crp": 0.0825
+    },
+    {
+      "country": "Chile",
+      "gdp_b": 277.2,
+      "crp": 0.009
+    },
+    {
+      "country": "China",
+      "gdp_b": 9240.3,
+      "crp": 0.009
+    },
+    {
+      "country": "Colombia",
+      "gdp_b": 378.4,
+      "crp": 0.0285
+    },
+    {
+      "country": "Congo (Democratic Republic of)",
+      "gdp_b": 32.7,
+      "crp": 0.0975
+    },
+    {
+      "country": "Congo (Republic of)",
+      "gdp_b": 14.1,
+      "crp": 0.054
+    },
+    {
+      "country": "Cook Islands",
+      "gdp_b": 1.2,
+      "crp": 0.0675
+    },
+    {
+      "country": "Costa Rica",
+      "gdp_b": 49.6,
+      "crp": 0.0375
+    },
+    {
+      "country": "Côte d'Ivoire",
+      "gdp_b": 31.1,
+      "crp": 0.0675
+    },
+    {
+      "country": "Croatia",
+      "gdp_b": 57.9,
+      "crp": 0.0375
+    },
+    {
+      "country": "Cuba",
+      "gdp_b": 60.8,
+      "crp": 0.135
+    },
+    {
+      "country": "Curacao",
+      "gdp_b": 1.0,
+      "crp": 0.018
+    },
+    {
+      "country": "Cyprus",
+      "gdp_b": 21.9,
+      "crp": 0.0975
+    },
+    {
+      "country": "Czech Republic",
+      "gdp_b": 208.9,
+      "crp": 0.0105
+    },
+    {
+      "country": "Denmark",
+      "gdp_b": 335.9,
+      "crp": 0.0
+    },
+    {
+      "country": "Dominican Republic",
+      "gdp_b": 61.2,
+      "crp": 0.0675
+    },
+    {
+      "country": "Ecuador",
+      "gdp_b": 94.5,
+      "crp": 0.0975
+    },
+    {
+      "country": "Egypt",
+      "gdp_b": 272.0,
+      "crp": 0.1125
+    },
+    {
+      "country": "El Salvador",
+      "gdp_b": 24.3,
+      "crp": 0.054
+    },
+    {
+      "country": "Estonia",
+      "gdp_b": 24.9,
+      "crp": 0.0105
+    },
+    {
+      "country": "Ethiopia",
+      "gdp_b": 47.5,
+      "crp": 0.0675
+    },
+    {
+      "country": "Fiji",
+      "gdp_b": 3.9,
+      "crp": 0.0675
+    },
+    {
+      "country": "Finland",
+      "gdp_b": 267.3,
+      "crp": 0.0
+    },
+    {
+      "country": "France",
+      "gdp_b": 2806.4,
+      "crp": 0.006
+    },
+    {
+      "country": "Gabon",
+      "gdp_b": 19.3,
+      "crp": 0.054
+    },
+    {
+      "country": "Georgia",
+      "gdp_b": 16.1,
+      "crp": 0.054
+    },
+    {
+      "country": "Germany",
+      "gdp_b": 3730.3,
+      "crp": 0.0
+    },
+    {
+      "country": "Ghana",
+      "gdp_b": 48.1,
+      "crp": 0.0825
+    },
+    {
+      "country": "Greece",
+      "gdp_b": 242.2,
+      "crp": 0.1125
+    },
+    {
+      "country": "Guatemala",
+      "gdp_b": 53.8,
+      "crp": 0.0375
+    },
+    {
+      "country": "Guernsey (States of)",
+      "gdp_b": 0.5,
+      "crp": 0.006
+    },
+    {
+      "country": "Honduras",
+      "gdp_b": 18.6,
+      "crp": 0.0975
+    },
+    {
+      "country": "Hong Kong",
+      "gdp_b": 274.0,
+      "crp": 0.006
+    },
+    {
+      "country": "Hungary",
+      "gdp_b": 133.4,
+      "crp": 0.0375
+    },
+    {
+      "country": "Iceland",
+      "gdp_b": 15.3,
+      "crp": 0.033
+    },
+    {
+      "country": "India",
+      "gdp_b": 1876.8,
+      "crp": 0.033
+    },
+    {
+      "country": "Indonesia",
+      "gdp_b": 868.4,
+      "crp": 0.033
+    },
+    {
+      "country": "Ireland",
+      "gdp_b": 232.1,
+      "crp": 0.024
+    },
+    {
+      "country": "Isle of Man",
+      "gdp_b": 1.4,
+      "crp": 0.006
+    },
+    {
+      "country": "Israel",
+      "gdp_b": 290.6,
+      "crp": 0.0105
+    },
+    {
+      "country": "Italy",
+      "gdp_b": 2149.5,
+      "crp": 0.0285
+    },
+    {
+      "country": "Jamaica",
+      "gdp_b": 14.4,
+      "crp": 0.15
+    },
+    {
+      "country": "Japan",
+      "gdp_b": 4919.6,
+      "crp": 0.0105
+    },
+    {
+      "country": "Jersey (States of)",
+      "gdp_b": 1.0,
+      "crp": 0.006
+    },
+    {
+      "country": "Jordan",
+      "gdp_b": 33.7,
+      "crp": 0.0675
+    },
+    {
+      "country": "Kazakhstan",
+      "gdp_b": 321.9,
+      "crp": 0.0285
+    },
+    {
+      "country": "Kenya",
+      "gdp_b": 55.2,
+      "crp": 0.0675
+    },
+    {
+      "country": "Korea",
+      "gdp_b": 1304.6,
+      "crp": 0.009
+    },
+    {
+      "country": "Kuwait",
+      "gdp_b": 175.8,
+      "crp": 0.0075
+    },
+    {
+      "country": "Latvia",
+      "gdp_b": 31.0,
+      "crp": 0.024
+    },
+    {
+      "country": "Lebanon",
+      "gdp_b": 44.4,
+      "crp": 0.0825
+    },
+    {
+      "country": "Liechtenstein",
+      "gdp_b": 10.5,
+      "crp": 0.0
+    },
+    {
+      "country": "Lithuania",
+      "gdp_b": 45.9,
+      "crp": 0.024
+    },
+    {
+      "country": "Luxembourg",
+      "gdp_b": 60.1,
+      "crp": 0.0
+    },
+    {
+      "country": "Macao",
+      "gdp_b": 51.8,
+      "crp": 0.0075
+    },
+    {
+      "country": "Macedonia",
+      "gdp_b": 10.2,
+      "crp": 0.054
+    },
+    {
+      "country": "Malaysia",
+      "gdp_b": 313.2,
+      "crp": 0.018
+    },
+    {
+      "country": "Malta",
+      "gdp_b": 9.6,
+      "crp": 0.018
+    },
+    {
+      "country": "Mauritius",
+      "gdp_b": 11.9,
+      "crp": 0.024
+    },
+    {
+      "country": "Mexico",
+      "gdp_b": 1260.9,
+      "crp": 0.018
+    },
+    {
+      "country": "Moldova",
+      "gdp_b": 8.0,
+      "crp": 0.0975
+    },
+    {
+      "country": "Mongolia",
+      "gdp_b": 11.5,
+      "crp": 0.0825
+    },
+    {
+      "country": "Montenegro",
+      "gdp_b": 4.4,
+      "crp": 0.054
+    },
+    {
+      "country": "Montserrat",
+      "gdp_b": 1.5,
+      "crp": 0.033
+    },
+    {
+      "country": "Morocco",
+      "gdp_b": 103.8,
+      "crp": 0.0375
+    },
+    {
+      "country": "Mozambique",
+      "gdp_b": 15.6,
+      "crp": 0.0675
+    },
+    {
+      "country": "Namibia",
+      "gdp_b": 13.1,
+      "crp": 0.033
+    },
+    {
+      "country": "Netherlands",
+      "gdp_b": 853.54,
+      "crp": 0.0
+    },
+    {
+      "country": "New Zealand",
+      "gdp_b": 185.8,
+      "crp": 0.0
+    },
+    {
+      "country": "Nicaragua",
+      "gdp_b": 11.3,
+      "crp": 0.0975
+    },
+    {
+      "country": "Nigeria",
+      "gdp_b": 521.8,
+      "crp": 0.054
+    },
+    {
+      "country": "Norway",
+      "gdp_b": 512.6,
+      "crp": 0.0
+    },
+    {
+      "country": "Oman",
+      "gdp_b": 80.0,
+      "crp": 0.0105
+    },
+    {
+      "country": "Pakistan",
+      "gdp_b": 232.3,
+      "crp": 0.1125
+    },
+    {
+      "country": "Panama",
+      "gdp_b": 42.7,
+      "crp": 0.0285
+    },
+    {
+      "country": "Papua New Guinea",
+      "gdp_b": 15.3,
+      "crp": 0.0675
+    },
+    {
+      "country": "Paraguay",
+      "gdp_b": 29.0,
+      "crp": 0.045
+    },
+    {
+      "country": "Peru",
+      "gdp_b": 202.4,
+      "crp": 0.018
+    },
+    {
+      "country": "Philippines",
+      "gdp_b": 272.1,
+      "crp": 0.0285
+    },
+    {
+      "country": "Poland",
+      "gdp_b": 525.9,
+      "crp": 0.0128
+    },
+    {
+      "country": "Portugal",
+      "gdp_b": 227.3,
+      "crp": 0.0375
+    },
+    {
+      "country": "Qatar",
+      "gdp_b": 203.2,
+      "crp": 0.0075
+    },
+    {
+      "country": "Ras Al Khaimah (Emirate of)",
+      "gdp_b": 5.2,
+      "crp": 0.0128
+    },
+    {
+      "country": "Romania",
+      "gdp_b": 189.6,
+      "crp": 0.033
+    },
+    {
+      "country": "Russia",
+      "gdp_b": 2096.8,
+      "crp": 0.0285
+    },
+    {
+      "country": "Rwanda",
+      "gdp_b": 7.5,
+      "crp": 0.0825
+    },
+    {
+      "country": "Saudi Arabia",
+      "gdp_b": 748.5,
+      "crp": 0.009
+    },
+    {
+      "country": "Senegal",
+      "gdp_b": 14.8,
+      "crp": 0.0675
+    },
+    {
+      "country": "Serbia",
+      "gdp_b": 45.5,
+      "crp": 0.0675
+    },
+    {
+      "country": "Sharjah",
+      "gdp_b": 1.0,
+      "crp": 0.018
+    },
+    {
+      "country": "Singapore",
+      "gdp_b": 297.9,
+      "crp": 0.0
+    },
+    {
+      "country": "Slovakia",
+      "gdp_b": 97.7,
+      "crp": 0.0128
+    },
+    {
+      "country": "Slovenia",
+      "gdp_b": 48.0,
+      "crp": 0.0375
+    },
+    {
+      "country": "South Africa",
+      "gdp_b": 350.6,
+      "crp": 0.0285
+    },
+    {
+      "country": "Spain",
+      "gdp_b": 1393.0,
+      "crp": 0.0285
+    },
+    {
+      "country": "Sri Lanka",
+      "gdp_b": 67.2,
+      "crp": 0.0675
+    },
+    {
+      "country": "St. Maarten",
+      "gdp_b": 1.5,
+      "crp": 0.024
+    },
+    {
+      "country": "St. Vincent & the Grenadines",
+      "gdp_b": 0.713,
+      "crp": 0.0975
+    },
+    {
+      "country": "Suriname",
+      "gdp_b": 5.3,
+      "crp": 0.054
+    },
+    {
+      "country": "Sweden",
+      "gdp_b": 579.7,
+      "crp": 0.0
+    },
+    {
+      "country": "Switzerland",
+      "gdp_b": 685.4,
+      "crp": 0.0
+    },
+    {
+      "country": "Taiwan",
+      "gdp_b": 970.9,
+      "crp": 0.009
+    },
+    {
+      "country": "Thailand",
+      "gdp_b": 387.3,
+      "crp": 0.024
+    },
+    {
+      "country": "Trinidad and Tobago",
+      "gdp_b": 24.6,
+      "crp": 0.024
+    },
+    {
+      "country": "Tunisia",
+      "gdp_b": 47.0,
+      "crp": 0.054
+    },
+    {
+      "country": "Turkey",
+      "gdp_b": 822.1,
+      "crp": 0.033
+    },
+    {
+      "country": "Turks and Caicos Islands",
+      "gdp_b": 1.5,
+      "crp": 0.024
+    },
+    {
+      "country": "Uganda",
+      "gdp_b": 21.5,
+      "crp": 0.0675
+    },
+    {
+      "country": "Ukraine",
+      "gdp_b": 177.4,
+      "crp": 0.15
+    },
+    {
+      "country": "United Arab Emirates",
+      "gdp_b": 402.3,
+      "crp": 0.0075
+    },
+    {
+      "country": "United Kingdom",
+      "gdp_b": 2678.5,
+      "crp": 0.006
+    },
+    {
+      "country": "United States of America",
+      "gdp_b": 16768.4,
+      "crp": 0.0
+    },
+    {
+      "country": "Uruguay",
+      "gdp_b": 55.7,
+      "crp": 0.0285
+    },
+    {
+      "country": "Venezuela",
+      "gdp_b": 438.3,
+      "crp": 0.1125
+    },
+    {
+      "country": "Vietnam",
+      "gdp_b": 171.4,
+      "crp": 0.0675
+    },
+    {
+      "country": "Zambia",
+      "gdp_b": 26.8,
+      "crp": 0.0675
+    },
+    {
+      "country": "Africa",
+      "gdp_b": 0.117299310231565,
+      "crp": 0.0
+    },
+    {
+      "country": "Asia",
+      "gdp_b": 0.0726351325528067,
+      "crp": 0.0
+    },
+    {
+      "country": "Australia & New Zealand",
+      "gdp_b": 0.0575463545839533,
+      "crp": 0.0
+    },
+    {
+      "country": "Caribbean",
+      "gdp_b": 0.143685913438763,
+      "crp": 0.0
+    },
+    {
+      "country": "Central and South America",
+      "gdp_b": 0.0995471113931867,
+      "crp": 0.0
+    },
+    {
+      "country": "Eastern Europe & Russia",
+      "gdp_b": 0.0907806176038093,
+      "crp": 0.0
+    },
+    {
+      "country": "Middle East",
+      "gdp_b": 0.0684537506230271,
+      "crp": 0.0
+    },
+    {
+      "country": "North America",
+      "gdp_b": 0.0575,
+      "crp": 0.0
+    },
+    {
+      "country": "Western Europe",
+      "gdp_b": 0.0687942931330652,
+      "crp": 0.0
+    },
+    {
+      "country": "Global",
+      "gdp_b": 0.0718380855089726,
+      "crp": 0.0
+    }
+  ],
+  "industries": [
+    {
+      "industry": "Advertising",
+      "n_firms": 253,
+      "beta_u": 1.0965182129123,
+      "beta_l": 1.27241252029548
+    },
+    {
+      "industry": "Aerospace/Defense",
+      "n_firms": 208,
+      "beta_u": 0.973467333435415,
+      "beta_l": 1.07853897168131
+    },
+    {
+      "industry": "Air Transport",
+      "n_firms": 158,
+      "beta_u": 0.642689087798309,
+      "beta_l": 1.08836267002865
+    },
+    {
+      "industry": "Apparel",
+      "n_firms": 1174,
+      "beta_u": 0.725548289570528,
+      "beta_l": 0.820830748908328
+    },
+    {
+      "industry": "Auto & Truck",
+      "n_firms": 125,
+      "beta_u": 0.838760364902755,
+      "beta_l": 1.28092320309164
+    },
+    {
+      "industry": "Auto Parts",
+      "n_firms": 632,
+      "beta_u": 1.14625601104271,
+      "beta_l": 1.24942790440358
+    },
+    {
+      "industry": "Bank (Money Center)",
+      "n_firms": 604,
+      "beta_u": 0.385404017952289,
+      "beta_l": 1.02387581010566
+    },
+    {
+      "industry": "Banks (Regional)",
+      "n_firms": 911,
+      "beta_u": 0.493978813355994,
+      "beta_l": 0.655875363447812
+    },
+    {
+      "industry": "Beverage (Alcoholic)",
+      "n_firms": 216,
+      "beta_u": 0.687154900020459,
+      "beta_l": 0.790619124073932
+    },
+    {
+      "industry": "Beverage (Soft)",
+      "n_firms": 108,
+      "beta_u": 0.809410172249504,
+      "beta_l": 0.931265796995403
+    },
+    {
+      "industry": "Broadcasting",
+      "n_firms": 138,
+      "beta_u": 1.05277572219965,
+      "beta_l": 1.3481081790733
+    },
+    {
+      "industry": "Brokerage & Investment Banking",
+      "n_firms": 551,
+      "beta_u": 0.452756003191312,
+      "beta_l": 1.04808161064933
+    },
+    {
+      "industry": "Building Materials",
+      "n_firms": 432,
+      "beta_u": 0.799764284149197,
+      "beta_l": 0.960022363771286
+    },
+    {
+      "industry": "Business & Consumer Services",
+      "n_firms": 759,
+      "beta_u": 0.907405490730216,
+      "beta_l": 1.0469551539925
+    },
+    {
+      "industry": "Cable TV",
+      "n_firms": 64,
+      "beta_u": 0.705229953093461,
+      "beta_l": 0.964682078514706
+    },
+    {
+      "industry": "Chemical (Basic)",
+      "n_firms": 731,
+      "beta_u": 0.752593566581214,
+      "beta_l": 0.949579125360908
+    },
+    {
+      "industry": "Chemical (Diversified)",
+      "n_firms": 85,
+      "beta_u": 1.13726845044754,
+      "beta_l": 1.42233976515452
+    },
+    {
+      "industry": "Chemical (Specialty)",
+      "n_firms": 700,
+      "beta_u": 0.916382856487755,
+      "beta_l": 1.02836990784869
+    },
+    {
+      "industry": "Coal & Related Energy",
+      "n_firms": 321,
+      "beta_u": 1.05102009626516,
+      "beta_l": 1.38050042460374
+    },
+    {
+      "industry": "Computer Services",
+      "n_firms": 934,
+      "beta_u": 0.922282038870038,
+      "beta_l": 0.986917678002756
+    },
+    {
+      "industry": "Computers/Peripherals",
+      "n_firms": 329,
+      "beta_u": 1.12538102456474,
+      "beta_l": 1.13132486430588
+    },
+    {
+      "industry": "Construction Supplies",
+      "n_firms": 751,
+      "beta_u": 0.893401637296443,
+      "beta_l": 1.15451179972544
+    },
+    {
+      "industry": "Diversified",
+      "n_firms": 378,
+      "beta_u": 0.761639744665955,
+      "beta_l": 1.08051274447154
+    },
+    {
+      "industry": "Drugs (Biotechnology)",
+      "n_firms": 782,
+      "beta_u": 1.12039491644384,
+      "beta_l": 1.15779621050888
+    },
+    {
+      "industry": "Drugs (Pharmaceutical)",
+      "n_firms": 877,
+      "beta_u": 0.852662627589399,
+      "beta_l": 0.907190676178129
+    },
+    {
+      "industry": "Education",
+      "n_firms": 170,
+      "beta_u": 1.02202402948816,
+      "beta_l": 1.13595628045326
+    },
+    {
+      "industry": "Electrical Equipment",
+      "n_firms": 838,
+      "beta_u": 0.988510026852004,
+      "beta_l": 1.0988086019838
+    },
+    {
+      "industry": "Electronics (Consumer & Office)",
+      "n_firms": 151,
+      "beta_u": 1.06727156316114,
+      "beta_l": 1.21665070482054
+    },
+    {
+      "industry": "Electronics (General)",
+      "n_firms": 1227,
+      "beta_u": 1.04259980951719,
+      "beta_l": 1.07718640795095
+    },
+    {
+      "industry": "Engineering/Construction",
+      "n_firms": 1148,
+      "beta_u": 0.885736303110951,
+      "beta_l": 1.25216665182204
+    },
+    {
+      "industry": "Entertainment",
+      "n_firms": 350,
+      "beta_u": 0.935264516979734,
+      "beta_l": 1.12117175750709
+    },
+    {
+      "industry": "Environmental & Waste Services",
+      "n_firms": 307,
+      "beta_u": 1.00074246689481,
+      "beta_l": 1.26671468913542
+    },
+    {
+      "industry": "Farming/Agriculture",
+      "n_firms": 408,
+      "beta_u": 0.644797439878137,
+      "beta_l": 0.901657503807879
+    },
+    {
+      "industry": "Financial Svcs. (Non-bank & Insurance)",
+      "n_firms": 966,
+      "beta_u": 0.104016270187399,
+      "beta_l": 0.786583881073888
+    },
+    {
+      "industry": "Food Processing",
+      "n_firms": 1247,
+      "beta_u": 0.664897356525401,
+      "beta_l": 0.772014401689304
+    },
+    {
+      "industry": "Food Wholesalers",
+      "n_firms": 125,
+      "beta_u": 0.536194276766813,
+      "beta_l": 0.807365588262748
+    },
+    {
+      "industry": "Furn/Home Furnishings",
+      "n_firms": 303,
+      "beta_u": 0.992007252691718,
+      "beta_l": 1.00962737203137
+    },
+    {
+      "industry": "Green & Renewable Energy",
+      "n_firms": 167,
+      "beta_u": 0.743079111577363,
+      "beta_l": 1.20089654106106
+    },
+    {
+      "industry": "Healthcare Products",
+      "n_firms": 642,
+      "beta_u": 0.902900611490905,
+      "beta_l": 0.973237326899827
+    },
+    {
+      "industry": "Healthcare Support Services",
+      "n_firms": 335,
+      "beta_u": 0.949193084291405,
+      "beta_l": 1.11154632631923
+    },
+    {
+      "industry": "Heathcare Information and Technology",
+      "n_firms": 285,
+      "beta_u": 1.00712040062866,
+      "beta_l": 1.1367257457383
+    },
+    {
+      "industry": "Homebuilding",
+      "n_firms": 160,
+      "beta_u": 1.00772151061941,
+      "beta_l": 1.33688478351151
+    },
+    {
+      "industry": "Hospitals/Healthcare Facilities",
+      "n_firms": 199,
+      "beta_u": 0.557543581288896,
+      "beta_l": 0.832510091139019
+    },
+    {
+      "industry": "Hotel/Gaming",
+      "n_firms": 665,
+      "beta_u": 0.747612164800923,
+      "beta_l": 0.937417574582687
+    },
+    {
+      "industry": "Household Products",
+      "n_firms": 465,
+      "beta_u": 0.909496984776614,
+      "beta_l": 0.978259593499786
+    },
+    {
+      "industry": "Information Services",
+      "n_firms": 185,
+      "beta_u": 0.996182537718303,
+      "beta_l": 1.06005675381489
+    },
+    {
+      "industry": "Insurance (General)",
+      "n_firms": 233,
+      "beta_u": 0.631557250599889,
+      "beta_l": 0.715193021205349
+    },
+    {
+      "industry": "Insurance (Life)",
+      "n_firms": 124,
+      "beta_u": 0.9382143145888,
+      "beta_l": 1.03632102565309
+    },
+    {
+      "industry": "Insurance (Prop/Cas.)",
+      "n_firms": 220,
+      "beta_u": 0.523028146414479,
+      "beta_l": 0.596427693543457
+    },
+    {
+      "industry": "Investments & Asset Management",
+      "n_firms": 914,
+      "beta_u": 0.651028967759557,
+      "beta_l": 0.891924170270654
+    },
+    {
+      "industry": "Machinery",
+      "n_firms": 1272,
+      "beta_u": 1.05648098658576,
+      "beta_l": 1.12259142373733
+    },
+    {
+      "industry": "Metals & Mining",
+      "n_firms": 1589,
+      "beta_u": 1.06543819886329,
+      "beta_l": 1.43142197383171
+    },
+    {
+      "industry": "Office Equipment & Services",
+      "n_firms": 155,
+      "beta_u": 0.738872745679541,
+      "beta_l": 0.914289092759093
+    },
+    {
+      "industry": "Oil/Gas (Integrated)",
+      "n_firms": 55,
+      "beta_u": 1.17398473197952,
+      "beta_l": 1.39572610264473
+    },
+    {
+      "industry": "Oil/Gas (Production and Exploration)",
+      "n_firms": 1140,
+      "beta_u": 1.10151953340623,
+      "beta_l": 1.48353076551291
+    },
+    {
+      "industry": "Oil/Gas Distribution",
+      "n_firms": 215,
+      "beta_u": 0.847298158276947,
+      "beta_l": 1.23190529215529
+    },
+    {
+      "industry": "Oilfield Svcs/Equip.",
+      "n_firms": 586,
+      "beta_u": 1.04784535066558,
+      "beta_l": 1.38457480948814
+    },
+    {
+      "industry": "Packaging & Container",
+      "n_firms": 398,
+      "beta_u": 0.605692409807482,
+      "beta_l": 0.789633053705555
+    },
+    {
+      "industry": "Paper/Forest Products",
+      "n_firms": 303,
+      "beta_u": 0.616621854352884,
+      "beta_l": 0.959462975288362
+    },
+    {
+      "industry": "Power",
+      "n_firms": 574,
+      "beta_u": 0.5105923775459,
+      "beta_l": 0.87017549990784
+    },
+    {
+      "industry": "Precious Metals",
+      "n_firms": 1079,
+      "beta_u": 1.20626292894831,
+      "beta_l": 1.48065722682845
+    },
+    {
+      "industry": "Publshing & Newspapers",
+      "n_firms": 373,
+      "beta_u": 0.864810562615553,
+      "beta_l": 1.02092933548071
+    },
+    {
+      "industry": "R.E.I.T.",
+      "n_firms": 482,
+      "beta_u": 0.449971480776824,
+      "beta_l": 0.785896943484173
+    },
+    {
+      "industry": "Real Estate (Development)",
+      "n_firms": 703,
+      "beta_u": 0.784975456327654,
+      "beta_l": 1.16247206344096
+    },
+    {
+      "industry": "Real Estate (General/Diversified)",
+      "n_firms": 449,
+      "beta_u": 0.703451884954814,
+      "beta_l": 1.07664205283592
+    },
+    {
+      "industry": "Real Estate (Operations & Services)",
+      "n_firms": 577,
+      "beta_u": 0.548191653676709,
+      "beta_l": 0.919082655874855
+    },
+    {
+      "industry": "Recreation",
+      "n_firms": 293,
+      "beta_u": 0.945121026210951,
+      "beta_l": 1.0655341365465
+    },
+    {
+      "industry": "Reinsurance",
+      "n_firms": 40,
+      "beta_u": 1.06972641903067,
+      "beta_l": 1.20602235155196
+    },
+    {
+      "industry": "Restaurant/Dining",
+      "n_firms": 306,
+      "beta_u": 0.697258373872637,
+      "beta_l": 0.841486521687638
+    },
+    {
+      "industry": "Retail (Automotive)",
+      "n_firms": 149,
+      "beta_u": 0.720364714834796,
+      "beta_l": 0.958570600362867
+    },
+    {
+      "industry": "Retail (Building Supply)",
+      "n_firms": 50,
+      "beta_u": 0.896951553598632,
+      "beta_l": 1.02666187886188
+    },
+    {
+      "industry": "Retail (Distributors)",
+      "n_firms": 889,
+      "beta_u": 0.584865396774757,
+      "beta_l": 0.929303923239895
+    },
+    {
+      "industry": "Retail (General)",
+      "n_firms": 231,
+      "beta_u": 0.730704898801631,
+      "beta_l": 0.928393810028018
+    },
+    {
+      "industry": "Retail (Grocery and Food)",
+      "n_firms": 180,
+      "beta_u": 0.598829024631542,
+      "beta_l": 0.845902576253712
+    },
+    {
+      "industry": "Retail (Online)",
+      "n_firms": 115,
+      "beta_u": 1.40486610824179,
+      "beta_l": 1.41654388642966
+    },
+    {
+      "industry": "Retail (Special Lines)",
+      "n_firms": 540,
+      "beta_u": 0.871478295416623,
+      "beta_l": 1.03102856465169
+    },
+    {
+      "industry": "Rubber& Tires",
+      "n_firms": 89,
+      "beta_u": 0.933726475219658,
+      "beta_l": 1.13089876553185
+    },
+    {
+      "industry": "Semiconductor",
+      "n_firms": 564,
+      "beta_u": 1.23496774636901,
+      "beta_l": 1.27173266952955
+    },
+    {
+      "industry": "Semiconductor Equip",
+      "n_firms": 259,
+      "beta_u": 1.35337261378875,
+      "beta_l": 1.40421199847161
+    },
+    {
+      "industry": "Shipbuilding & Marine",
+      "n_firms": 354,
+      "beta_u": 0.825864640895009,
+      "beta_l": 1.25691606770755
+    },
+    {
+      "industry": "Shoe",
+      "n_firms": 95,
+      "beta_u": 0.838296596804063,
+      "beta_l": 0.861208513091846
+    },
+    {
+      "industry": "Software (Entertainment)",
+      "n_firms": 119,
+      "beta_u": 1.34579724446178,
+      "beta_l": 1.19059593244058
+    },
+    {
+      "industry": "Software (Internet)",
+      "n_firms": 759,
+      "beta_u": 1.35308698339133,
+      "beta_l": 1.33671871680067
+    },
+    {
+      "industry": "Software (System & Application)",
+      "n_firms": 991,
+      "beta_u": 1.09940388212478,
+      "beta_l": 1.12347577830343
+    },
+    {
+      "industry": "Steel",
+      "n_firms": 757,
+      "beta_u": 0.793603751429485,
+      "beta_l": 1.27784797980568
+    },
+    {
+      "industry": "Telecom (Wireless)",
+      "n_firms": 117,
+      "beta_u": 0.875855246190661,
+      "beta_l": 1.16689942028136
+    },
+    {
+      "industry": "Telecom. Equipment",
+      "n_firms": 484,
+      "beta_u": 1.14961796090023,
+      "beta_l": 1.1757786115765
+    },
+    {
+      "industry": "Telecom. Services",
+      "n_firms": 308,
+      "beta_u": 0.692308730208677,
+      "beta_l": 1.01255638435309
+    },
+    {
+      "industry": "Tobacco",
+      "n_firms": 61,
+      "beta_u": 0.687881181341124,
+      "beta_l": 0.765037734487734
+    },
+    {
+      "industry": "Transportation",
+      "n_firms": 225,
+      "beta_u": 0.695190745394193,
+      "beta_l": 0.879655736460866
+    },
+    {
+      "industry": "Transportation (Railroads)",
+      "n_firms": 53,
+      "beta_u": 0.808639880158437,
+      "beta_l": 1.00104460983461
+    },
+    {
+      "industry": "Trucking",
+      "n_firms": 190,
+      "beta_u": 0.681225716625251,
+      "beta_l": 0.956210599933143
+    },
+    {
+      "industry": "Unclassified",
+      "n_firms": 33,
+      "beta_u": 0.610217264552209,
+      "beta_l": 0.859246446840197
+    },
+    {
+      "industry": "Utility (General)",
+      "n_firms": 56,
+      "beta_u": 0.51173071449478,
+      "beta_l": 0.797539106726607
+    },
+    {
+      "industry": "Utility (Water)",
+      "n_firms": 98,
+      "beta_u": 0.729442389345009,
+      "beta_l": 0.97549956511965
+    },
+    {
+      "industry": "Total Market",
+      "n_firms": 42410,
+      "beta_u": 0.705381042711025,
+      "beta_l": 1.07221157519954
+    }
+  ]
+}

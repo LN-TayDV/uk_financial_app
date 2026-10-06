@@ -12,7 +12,7 @@
 | Term | VN | Type | Definition |
 |------|-----|------|------------|
 | `KyBaoCao` | Kỳ báo cáo | ValueObject | Kỳ BCTC. VD: "2026-Q2". Phải nằm trong spine SET-TS-02 |
-| `CheDoKeToan` | Chế độ kế toán | ValueObject | TT200/99 hoặc TT133/2016. Cấu hình từ SET-SYS-01. Xác định mã dòng B01/B02/B03 chuẩn |
+| `CheDoKeToan` | Chế độ kế toán | ValueObject | TT133/2016 (active) hoặc TT200/2014 (superseded). Cấu hình từ SET-SYS-01. Xác định mã dòng B01/B02/B03 chuẩn |
 | `MaChiTieu` | Mã chỉ tiêu | ValueObject | Identifier chỉ tiêu: DT, LNST, EBIT, TS, VCSH, NO, TS_NHANH, NO_NHANH, LN_GIU_LAI, WC. Format: text |
 | `NhanVN` | Nhãn VN | ValueObject | Nhãn tiếng Việt theo thông tư tương ứng. VD: "Doanh thu thuần" |
 | `GiaTri` | Giá trị | ValueObject | Giá trị chỉ tiêu. Có thể tiền (VND) hoặc số (lần, %). Theo pack yêu cầu |

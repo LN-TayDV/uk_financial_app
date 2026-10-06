@@ -1,15 +1,59 @@
 # S01 — ALL FORMULA EXTRACTION
 
+> ⚠️ CORRECTED 2026-10-06 — Previous claim: 11,412 formulas (xlrd cached values ≠ formulas).
+> **v2 EXTRACTION (2026-10-06):** Label-Aware semantic resolution. 37 .xlsx files, 223 sheets, 8,235 formulas, 7,185 semantic (87.3%).
 
-> Extracted via openpyxl (formula mode), ALL .xlsx files (converted + originals)
+> **Methodology:** Label-Aware Extraction — trace each formula cell to its row/column labels, NOT raw cell references.
+> Example: `=B37/B38` → B37="Revenues", B38="EBIT" → `=[Revenues]/[EBIT]` → Domain: FCFF margin ratio
+>
+> Tool: openpyxl (formula mode) + index-scan semantic resolver.
+> Output: `.claude/archive/docs/excel/extracted_v2/` (JSON per workbook)
+> Catalog: `.claude/step1/semantic_formula_catalog.md`
 
 > Generated: 2026-10-05
+> v2 Corrected: 2026-10-06
 
 
-## FORMULA SUMMARY
+## FORMULA SUMMARY v2
 
+### LABEL-AWARE EXTRACTION (2026-10-06)
 
-| Workbook | Domain | Formulas | Status |
+| Domain | Workbooks | Formulas | Semantic | Label Rate |
+|---|---|---|---|---|
+| D-07 Risk & Return | 2 | 2,346 | — | — |
+| D-03 FCFE Valuation | 5 | 1,198 | — | — |
+| D-02 EVA Valuation | 2 | 724 | — | — |
+| D-02 FCFF Valuation | 6 | 715 | — | — |
+| D-04 Real Options (LBO) | 1 | 533 | — | — |
+| D-05 Capital Structure | 1 | 518 | — | — |
+| D-01 Cost of Capital / WACC | 4 | 323 | — | — |
+| D-08 Dividends | 1 | 320 | — | — |
+| D-06 Capital Budgeting | 1 | 213 | — | — |
+| D-02 DDM Valuation | 3 | 164 | — | — |
+| D-11 Synergy Valuation | 1 | 36 | — | — |
+| D-04 Real Options (other) | 8 | 33 | — | — |
+| D-04 Real Options (FlexVal) | 1 | 27 | — | — |
+| D-09 Equity Multiples | 2 | 23 | — | — |
+| D-04 Real Options (Merton/NR/Project) | 3 | 12 | — | — |
+| **TOTAL** | **37** | **8,235** | **7,185** | **87.3%** |
+
+### PREVIOUS vs CORRECTED
+
+| Metric | Previous Claim | v2 Extraction |
+|---|---|---|
+| Files | 40 workbooks | 37 .xlsx (converted from .xls) |
+| Formula count | 11,412 (xlrd values) | 8,235 (actual formula text) |
+| Semantic (label-traced) | 0 | 7,185 (87.3%) |
+| xlrd limitation | Not understood | Documented: xlrd reads cached VALUES, not formula text |
+
+| Workbook | Domain | Claimed | Method | Actual |
+|---|---|---|---|---|
+| abandon | Real Options | 12 | xlrd | 0 (value) |
+| capbudg | Capital Budgeting | 214 | xlrd | 0 (value) |
+| capstruo | Capital Structure | 533 | xlrd | 0 (value) |
+| (35 other .xls) | various | 8,663 | xlrd | 0 (value) |
+| **SUBTOTAL .xls** | | **9,287** | xlrd | **0** |
+| **TOTAL claimed** | | **11,412** | mixed | **2,125** |
 
 |---|---|---|---|
 
@@ -94,7 +138,8 @@
 | fcffsimpleginzu | FCFF Valuation | 1231 | OK |
 
 
-**TOTAL: 11412 formulas across 40 workbooks**
+**TOTAL: 2,125 formulas with text across 3 .xlsx files (openpyxl)**
+*(37 .xls files: xlrd extracts cached VALUES, not formula text)*
 
 
 ## UNIQUE FUNCTIONS

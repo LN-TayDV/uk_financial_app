@@ -1,0 +1,205 @@
+{
+  "file": "fcffst",
+  "type": "xlsx",
+  "sheets": [
+    {
+      "sheet": "Sheet1",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {},
+        "row_label_count": 0,
+        "col_label_count": 0
+      },
+      "formulas": [],
+      "semantic_formulas": [],
+      "formula_count": 0,
+      "semantic_count": 0
+    },
+    {
+      "sheet": "NewFCFFStableGrowth",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {},
+        "col_labels": {
+          "2": "FCFF STABLE GROWTH MODEL"
+        },
+        "row_label_count": 0,
+        "col_label_count": 1
+      },
+      "formulas": [
+        {
+          "cell": "C45",
+          "formula": "=IF(D40>10%,\"This is high for a stable growth rate\",\"\")",
+          "semantic": "=IF(D40>10%,\"This is high for a stable growth rate\",\"\")"
+        },
+        {
+          "cell": "C46",
+          "formula": "=IF(D34>1.5,\"This Beta is high for a stable firm\",\" \")",
+          "semantic": "=IF(D34>1.5,\"This Beta is high for a stable firm\",\" \")"
+        },
+        {
+          "cell": "C47",
+          "formula": "=IF(D24>1.5*D25,\"Capital Spending seems high relative to depreciation\",\" \")",
+          "semantic": "=IF(D24>1.5*D25,\"Capital Spending seems high relative to depreciation\",\" \")"
+        },
+        {
+          "cell": "F51",
+          "formula": "=D21*(1-D22)",
+          "semantic": "=D21*(1-D22)"
+        },
+        {
+          "cell": "F52",
+          "formula": "=IF(F27=\"Yes\",(F28-1)*D25,D24-D25)",
+          "semantic": "=IF(F27=\"Yes\",(F28-1)*D25,D24-D25)"
+        },
+        {
+          "cell": "F53",
+          "formula": "=D26",
+          "semantic": "=D26"
+        },
+        {
+          "cell": "F54",
+          "formula": "=F51-F52-F53",
+          "semantic": "=F51-F52-F53"
+        },
+        {
+          "cell": "D56",
+          "formula": "=IF(F31=\"Yes\",D32,D35+D34*D36)",
+          "semantic": "=IF(F31=\"Yes\",D32,D35+D34*D36)"
+        },
+        {
+          "cell": "D57",
+          "formula": "=D38*(1-D22)",
+          "semantic": "=D38*(1-D22)"
+        },
+        {
+          "cell": "D58",
+          "formula": "=D56*(1-D29)+D57*D29",
+          "semantic": "=D56*(1-D29)+D57*D29"
+        },
+        {
+          "cell": "D59",
+          "formula": "=D40",
+          "semantic": "=D40"
+        },
+        {
+          "cell": "E59",
+          "formula": "=IF(D59>0.1,\"This is high for an infinite growth rate. Check it\",\" \")",
+          "semantic": "=IF(D59>0.1,\"This is high for an infinite growth rate. Check it\",\" \")"
+        },
+        {
+          "cell": "F61",
+          "formula": "=F54*(1+D59)/(D58-D59)",
+          "semantic": "=F54*(1+D59)/(D58-D59)"
+        },
+        {
+          "cell": "B65",
+          "formula": "=D59+2%",
+          "semantic": "=D59+2%"
+        },
+        {
+          "cell": "C65",
+          "formula": "=$F$54*(1+B65)/($D$58-B65)",
+          "semantic": "=[F54]*(1+[FCFF STABLE GROWTH MODEL])/([D58]-[FCFF STABLE GROWTH MODEL])"
+        },
+        {
+          "cell": "B66",
+          "formula": "=D59+1%",
+          "semantic": "=D59+1%"
+        },
+        {
+          "cell": "C66",
+          "formula": "=$F$54*(1+B66)/($D$58-B66)",
+          "semantic": "=[F54]*(1+[FCFF STABLE GROWTH MODEL])/([D58]-[FCFF STABLE GROWTH MODEL])"
+        },
+        {
+          "cell": "B67",
+          "formula": "=D59",
+          "semantic": "=D59"
+        },
+        {
+          "cell": "C67",
+          "formula": "=$F$54*(1+B67)/($D$58-B67)",
+          "semantic": "=[F54]*(1+[FCFF STABLE GROWTH MODEL])/([D58]-[FCFF STABLE GROWTH MODEL])"
+        },
+        {
+          "cell": "B68",
+          "formula": "=D59-1%",
+          "semantic": "=D59-1%"
+        },
+        {
+          "cell": "C68",
+          "formula": "=$F$54*(1+B68)/($D$58-B68)",
+          "semantic": "=[F54]*(1+[FCFF STABLE GROWTH MODEL])/([D58]-[FCFF STABLE GROWTH MODEL])"
+        },
+        {
+          "cell": "B69",
+          "formula": "=D59-2%",
+          "semantic": "=D59-2%"
+        },
+        {
+          "cell": "C69",
+          "formula": "=$F$54*(1+B69)/($D$58-B69)",
+          "semantic": "=[F54]*(1+[FCFF STABLE GROWTH MODEL])/([D58]-[FCFF STABLE GROWTH MODEL])"
+        },
+        {
+          "cell": "B70",
+          "formula": "=D59-3%",
+          "semantic": "=D59-3%"
+        },
+        {
+          "cell": "C70",
+          "formula": "=$F$54*(1+B70)/($D$58-B70)",
+          "semantic": "=[F54]*(1+[FCFF STABLE GROWTH MODEL])/([D58]-[FCFF STABLE GROWTH MODEL])"
+        },
+        {
+          "cell": "B71",
+          "formula": "=D59-4%",
+          "semantic": "=D59-4%"
+        },
+        {
+          "cell": "C71",
+          "formula": "=$F$54*(1+B71)/($D$58-B71)",
+          "semantic": "=[F54]*(1+[FCFF STABLE GROWTH MODEL])/([D58]-[FCFF STABLE GROWTH MODEL])"
+        }
+      ],
+      "semantic_formulas": [
+        {
+          "cell": "C65",
+          "semantic": "=[F54]*(1+[FCFF STABLE GROWTH MODEL])/([D58]-[FCFF STABLE GROWTH MODEL])"
+        },
+        {
+          "cell": "C66",
+          "semantic": "=[F54]*(1+[FCFF STABLE GROWTH MODEL])/([D58]-[FCFF STABLE GROWTH MODEL])"
+        },
+        {
+          "cell": "C67",
+          "semantic": "=[F54]*(1+[FCFF STABLE GROWTH MODEL])/([D58]-[FCFF STABLE GROWTH MODEL])"
+        },
+        {
+          "cell": "C68",
+          "semantic": "=[F54]*(1+[FCFF STABLE GROWTH MODEL])/([D58]-[FCFF STABLE GROWTH MODEL])"
+        },
+        {
+          "cell": "C69",
+          "semantic": "=[F54]*(1+[FCFF STABLE GROWTH MODEL])/([D58]-[FCFF STABLE GROWTH MODEL])"
+        },
+        {
+          "cell": "C70",
+          "semantic": "=[F54]*(1+[FCFF STABLE GROWTH MODEL])/([D58]-[FCFF STABLE GROWTH MODEL])"
+        },
+        {
+          "cell": "C71",
+          "semantic": "=[F54]*(1+[FCFF STABLE GROWTH MODEL])/([D58]-[FCFF STABLE GROWTH MODEL])"
+        }
+      ],
+      "formula_count": 27,
+      "semantic_count": 7
+    }
+  ],
+  "total_formulas": 27,
+  "total_semantic": 7
+}

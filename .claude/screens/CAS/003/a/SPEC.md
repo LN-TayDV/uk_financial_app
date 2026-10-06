@@ -14,7 +14,13 @@
 
 ## 1. Mục đích (1–2 câu)
 
-Lập/xem B03 theo VAS 03 (TT200/99); **dual view**: nộp 2 cột + insight **RANGE 5 năm** (bảng × năm + line tiền cuối kỳ).
+Lập/xem B03 theo VAS 24 (QĐ 100/2005/QĐ-BTC); **dual view**: nộp 2 cột + insight **RANGE 5 năm** (bảng × năm + line tiền cuối kỳ).
+
+> ⚠️ CORRECTION 2026-10-06: Previous "VAS 03 (TT200/99)" was WRONG.
+> - VAS 03 = Tài sản cố định hữu hình (QĐ 149/2001) — WRONG standard
+> - TT200/99 does not exist (no such circular)
+> - Cash flow statement standard = VAS 24 (QĐ 100/2005/QĐ-BTC)
+> - Accounting guidance: TT 133/2016/TT-BTC (active) or TT 200/2014/TT-BTC (superseded)
 
 ## 2. User story
 

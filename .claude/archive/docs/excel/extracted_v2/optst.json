@@ -1,0 +1,134 @@
+{
+  "file": "optst",
+  "type": "xlsx",
+  "sheets": [
+    {
+      "sheet": "NewShTermOptions",
+      "label_map": {
+        "row_label_col": 1,
+        "header_row": 1,
+        "row_labels": {
+          "1": "VALUING A SHORT TERM OPTION - WITH DIVIDEND ADJUSTMENT",
+          "3": "This program calculates the value of a short term option (< 1 year)",
+          "4": "adjusting for dividends by subtracting the present value of expected",
+          "5": "dividend from the current value of the asset.",
+          "41": "VALUING A LISTED OPTION",
+          "42": "Stock Price=",
+          "43": "Strike Price=",
+          "44": "Expiration (as fraction of yr) =",
+          "53": "Value of the call =",
+          "54": "Value of the put= Call - Stock Price + K e (-rt) ="
+        },
+        "col_labels": {
+          "1": "VALUING A SHORT TERM OPTION - WITH DIVIDEND ADJUSTMENT"
+        },
+        "row_label_count": 10,
+        "col_label_count": 1
+      },
+      "formulas": [
+        {
+          "cell": "B29",
+          "formula": "=IF(G24>0,1,0)",
+          "semantic": "=IF(G24>0,1,0)"
+        },
+        {
+          "cell": "B30",
+          "formula": "=IF(G24>1,1,0)",
+          "semantic": "=IF(G24>1,1,0)"
+        },
+        {
+          "cell": "B31",
+          "formula": "=IF(G24>2,1,0)",
+          "semantic": "=IF(G24>2,1,0)"
+        },
+        {
+          "cell": "B32",
+          "formula": "=IF(G24>3,1,0)",
+          "semantic": "=IF(G24>3,1,0)"
+        },
+        {
+          "cell": "D42",
+          "formula": "=G19",
+          "semantic": "=G19"
+        },
+        {
+          "cell": "H42",
+          "formula": "=1-EXP(-G40)",
+          "semantic": "=1-EXP(-G40)"
+        },
+        {
+          "cell": "D43",
+          "formula": "=F35",
+          "semantic": "=F35"
+        },
+        {
+          "cell": "H43",
+          "formula": "=G21^2",
+          "semantic": "=G21^2"
+        },
+        {
+          "cell": "D44",
+          "formula": "=F37/365",
+          "semantic": "=F37/365"
+        },
+        {
+          "cell": "H44",
+          "formula": "=(C29/((1+G40)^(D29/365)))*B29+(C30/((1+G40)^(D30/365)))*B30+(C31/((1+G40)^(D31/365)))*B31+(C32/((1+G40)^(D32/365)))*B32",
+          "semantic": "=(C29/((1+G40)^(D29/365)))*B29+(C30/((1+G40)^(D30/365)))*B30+(C31/((1+G40)^(D31/365)))*B31+(C32/((1+G40)^(D32/365)))*B32"
+        },
+        {
+          "cell": "C47",
+          "formula": "=(LN((D42-H44)/D43)+(H42+(H43/2))*D44)/(((H43)^(0.5))*(D44^0.5))",
+          "semantic": "=(LN(([Stock Price=]-[Expiration (as fraction of yr) =])/[Strike Price=])+([Stock Price=]+([Strike Price=]/2))*[Expiration (as fraction of yr) =])/((([Strike Price=])^(0.5))*([Expiration (as fraction of yr) =]^0.5))"
+        },
+        {
+          "cell": "C48",
+          "formula": "=NORMSDIST(C47)",
+          "semantic": "=NORMSDIST(C47)"
+        },
+        {
+          "cell": "C50",
+          "formula": "=C47-((H43^0.5)*(D44^(0.5)))",
+          "semantic": "=C47-(([Strike Price=]^0.5)*([Expiration (as fraction of yr) =]^(0.5)))"
+        },
+        {
+          "cell": "C51",
+          "formula": "=NORMSDIST(C50)",
+          "semantic": "=NORMSDIST(C50)"
+        },
+        {
+          "cell": "D53",
+          "formula": "=(D42-(H44/(1+H42)^D44))*C48-D43*(EXP((0-H42)*D44))*C51",
+          "semantic": "=([Stock Price=]-([Expiration (as fraction of yr) =]/(1+[Stock Price=])^[Expiration (as fraction of yr) =]))*C48-[Strike Price=]*(EXP((0-[Stock Price=])*[Expiration (as fraction of yr) =]))*C51"
+        },
+        {
+          "cell": "F54",
+          "formula": "=D53-(D42-(H44/(1+H42)^D44))+D43*(EXP((0-H42)*D44))",
+          "semantic": "=[Value of the call =]-([Stock Price=]-([Expiration (as fraction of yr) =]/(1+[Stock Price=])^[Expiration (as fraction of yr) =]))+[Strike Price=]*(EXP((0-[Stock Price=])*[Expiration (as fraction of yr) =]))"
+        }
+      ],
+      "semantic_formulas": [
+        {
+          "cell": "C47",
+          "semantic": "=(LN(([Stock Price=]-[Expiration (as fraction of yr) =])/[Strike Price=])+([Stock Price=]+([Strike Price=]/2))*[Expiration (as fraction of yr) =])/((([Strike Price=])^(0.5))*([Expiration (as fraction of yr) =]^0.5))"
+        },
+        {
+          "cell": "C50",
+          "semantic": "=C47-(([Strike Price=]^0.5)*([Expiration (as fraction of yr) =]^(0.5)))"
+        },
+        {
+          "cell": "D53",
+          "semantic": "=([Stock Price=]-([Expiration (as fraction of yr) =]/(1+[Stock Price=])^[Expiration (as fraction of yr) =]))*C48-[Strike Price=]*(EXP((0-[Stock Price=])*[Expiration (as fraction of yr) =]))*C51"
+        },
+        {
+          "cell": "F54",
+          "semantic": "=[Value of the call =]-([Stock Price=]-([Expiration (as fraction of yr) =]/(1+[Stock Price=])^[Expiration (as fraction of yr) =]))+[Strike Price=]*(EXP((0-[Stock Price=])*[Expiration (as fraction of yr) =]))"
+        }
+      ],
+      "formula_count": 16,
+      "semantic_count": 4
+    }
+  ],
+  "total_formulas": 16,
+  "total_semantic": 4
+}

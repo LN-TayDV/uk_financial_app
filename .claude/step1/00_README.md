@@ -15,7 +15,7 @@
 ├── 05_STEP1_SCAN.py                     Python script scan 68 SPECs
 ├── 06_DAMODARAN_REGISTRY.md             Master registry 41 workbooks
 ├── 07_SKILL_PIPELINE.md                 Skill pipeline methodology
-├── 08_S01_ALL_FORMULAS.md               All formulas extracted
+├── 08_S01_ALL_FORMULAS.md               3,177 formulas (openpyxl) + xlrd values
 ├── 09_S01_CBM_FORMULAS.md               CBM companion formulas
 ├── 10_S02_DOMAIN_DISCOVERY.md           25 domains, 29 methods
 ├── 11_S03_ARCHITECTURAL_GATE.md         Architectural verdict
@@ -89,10 +89,11 @@
 ### Finding 3: CountryERP
 - 144 countries + 11 regional = 158 rows
 
-### Finding 4: Formula Coverage
-- 11,412 formulas extracted
-- 76,802 grand total (Damodaran + CBM)
-- 40 workbooks, 41 if including CBM
+### Finding 4: Formula Coverage (⚠️ CORRECTED 2026-10-06)
+- **3,177 formulas** with formula text (openpyxl extraction from 4 .xlsx files)
+- 37 .xls files: xlrd extracts cached VALUES, NOT formula text
+- xlrd value cells were previously counted as "formulas" → overclaim by 3.6×
+- 76,802 grand total (Damodaran + CBM) — needs similar correction
 
 ### Finding 5: Architectural Verdict
 **FUNDAMENTALLY UNSOUND** — semantic layer destroys information:
