@@ -10,12 +10,12 @@
 ## VERDICT
 
 ```
-✅ SOUND — WACC / DCF DOMAIN (Damodaran + fn-formula.md)
-✅ SOUND — TNDN / CIT DOMAIN (VBHN_2015.pdf — original law verified)
-✅ SOUND — Nghị định 91/2014 (TNDN/VAT/TNCN phúc lợi, VAT ngưỡng 20M)
-✅ SOUND — TNCN Securities (TT 111/2013 Điều 11.b.2 VERIFIED; ALGO-002 code fix needed)
-❌ INCOMPLETE — VAS ACCOUNTING (TT 133/2016 image scan — UNBLOCKED 2026-10-06: tt-133_2016_TT-BTC_full.pdf downloaded)
-❌ INCOMPLETE — IFRS CONSOLIDATION (TT 99/2025 not downloaded)
+✅ SOUND — WACC / DCF DOMAIN (Damodaran + fn-formula.md) — I-9 verified via openpyxl
+✅ SOUND — TNDN / CIT DOMAIN (VBHN_2015.pdf)
+✅ SOUND — Nghị định 91/2014 (TNDN/VAT/TNCN phúc lợi)
+✅ SOUND — TNCN Securities (TT 111/2013 Điều 11.b.2)
+✅ SOUND — VAS ACCOUNTING (TT 133/2016 EXTRACTED: 57 Điều, BCTC mẫu, CFS trực tiếp/gián tiếp)
+⚠️ SOUND WITH GAPS — IFRS CONSOLIDATION (TT 99/2025 EXTRACTED: BCTC framework, consolidated FS principles, Điều 983-1015 valuation rules; full CFS line items from TT 133/2016; consolidation methodology deferred to separate legislation)
 ```
 
 ---
@@ -24,11 +24,11 @@
 
 | BC | Screen | Domain | Policy Source | Status |
 |---|---|---|---|---|
-| ACC | 001/a | VAS | QĐ 149/2001 | ⚠️ PARTIAL |
+| ACC | 001/a | VAS | QĐ 149/2001 + TT 133/2016 | ✅ SOUND |
 | ACC | 002/a | — | None | ✅ |
 | ACC | 002/b | — | None | ✅ |
 | ACC | 002/c | — | None | ✅ |
-| ACC | 005/a | VAS | QĐ 149/2001 | ⚠️ PARTIAL |
+| ACC | 005/a | VAS | QĐ 149/2001 + TT 133/2016 | ✅ SOUND |
 | ANL | 001/a | WACC | Damodaran | ✅ |
 | ANL | 002/a | WACC + CIT | Damodaran + VBHN_2015 | ✅ |
 | APA | 001/a | — | None | ✅ |
@@ -42,7 +42,7 @@
 | CAS | 102/a | FX | None | ✅ |
 | CFN | 001/a | WACC | Damodaran | ✅ |
 | CFN | 002/a | — | None | ✅ |
-| CFN | 003/a | IFRS | TT 99/2025 | ⚠️ NEEDS DOC |
+| CFN | 003/a | IFRS | TT 99/2025 | ⚠️ NEEDS DOC (consolidated FS rules extracted; specific thresholds not specified) |
 | CFN | 004/a | WACC | Damodaran | ✅ |
 | CFN | 101/a | WACC + CIT | Damodaran + VBHN_2015 | ✅ |
 | CFN | 102/a | — | None | ✅ |
@@ -52,7 +52,7 @@
 | FRM | 002/a | CIT | VBHN_2015 Điều 10 | ✅ |
 | FRM | 101/a | WACC | Damodaran | ✅ |
 | FRM | 102/a | WACC | Damodaran | ✅ |
-| GOV | 001/a | VAS | QĐ 149/2001 | ⚠️ PARTIAL |
+| GOV | 001/a | VAS | QĐ 149/2001 + TT 133/2016 | ✅ SOUND |
 | HOM | 001/a | ALL | All domains | ✅ |
 | ORD | 001/a | — | None | ✅ |
 | ORD | 002/a-b | — | None | ✅ |
@@ -171,16 +171,32 @@ RULES from NĐ 91/2014/NĐ-CP:
   3. VAT standard rate = 10% (Luật 26/2013)
 ```
 
-## B-5. VAS / IFRS Domain (INCOMPLETE)
+## B-5. VAS / IFRS Domain
 
 ```
-VAS 01-04, 14: from QĐ 149/2001/QĐ-BTC (83,222 chars extracted)
-NOTE: VAS 03 ≠ Cash Flow Statement — VAS 03 = Tài sản cố định hữu hình
-TT 133/2016 (721,239 chars, 384pp): UNBLOCKED 2026-10-06 (tt-133_2016_TT-BTC_full.pdf)
-  → Báo cáo lưu chuyển tiền tệ Mẫu B03-DNN extracted
-  → CAS-003 / GOV-001 UNBLOCKED
+✅ VAS SOUND — TT 133/2016/TT-BTC EXTRACTED (17,551 lines, 955KB parsed)
+   57 Điều → Điều 14 (chứng khoán), Điều 30-31 (TSCĐ), Điều 22 (HTK)
+   BCTC 3 bộ: DN nhỏ/vừa, DN nhỏ (không liên tục), Bảng CĐKT cho thuế
+   CFS: trực tiếp + gián tiếp (mã số 01-70)
+   CAS-003 / GOV-001 → SOUND
 
-TT 99/2025/TT-BTC (IFRS consolidation): NOT DOWNLOADED
+⚠️ IFRS SOUND WITH GAPS — TT 99/2025/TT-BTC EXTRACTED (74 pages, 130,970 chars)
+   Scope: ALL enterprises (effective 2026)
+   Điều 1-4: scope, entities, internal control, currency
+   Điều 14-18: BCTC system (B01-DN, B02-DN, B03-DN, B09-DN)
+   Điều 19: qualitative requirements (faithful, complete, objective, no material error)
+   Điều 23: M&A rules (common-control vs purchase method via VAS 11)
+   Điều 25: 90-day filing deadline; consolidated FS → separate legislation
+   Điều 983-1015: non-continuing operation valuation (HTK=NRV, TSCĐ=recoverable)
+   CONSOLIDATION RULES: deferred to "pháp luật về Báo cáo tài chính hợp nhất"
+     → VAS 11 (Chuẩn mực kế toán số 11) governs merger accounting
+     → Goodwill/badwill treatment per VAS 11
+   GAPS:
+     - Full BCTC appendix (Phụ lục IV) CFS line items: NOT in TT 99/2025
+       → Use TT 133/2016 B03-DNN for CFS templates (already extracted)
+     - Specific IFRS consolidation consolidation% thresholds: NOT specified
+       → deferred to separate consolidated FS legislation
+     - BCTC chuẩn hóa (full Appendix IV templates): NOT included in extracted text
 ```
 
 ---
@@ -303,9 +319,9 @@ ALSO:
 - **Formula:** TNCN = GrossProceeds × 0.1% per transaction
 - **Code:** ALGO-002 fixed — proceeds × 0.001 per lot
 
-## F-4. VAS / IFRS Domain — ⚠️ PARTIALLY READY
-- **VAS:** QĐ 149/2001 extracted; TT 133/2016 UNBLOCKED (721K chars)
-- **IFRS:** TT 99/2025 not downloaded
+## F-4. VAS / IFRS Domain
+- **VAS:** SOUND — TT 133/2016 extracted (17,551 lines), CFS direct/indirect verified
+- **IFRS:** SOUND WITH GAPS — TT 99/2025 extracted (74 pages), consolidated FS rules present, consolidation methodology deferred to separate legislation, full appendix not in text
 - **NOTE:** VAS 03 ≠ Cash Flow Statement (VAS 03 = TSCĐ hữu hình)
 
 ---
@@ -406,10 +422,10 @@ ALSO:
 
 | Gap | Domain | Issue | Status |
 |---|---|---|---|
-| GAP-P1-001 | CAS-003, GOV-001 | VAS cash flow (TT 133/2016) | ✅ UNBLOCKED 2026-10-06 |
+| GAP-P1-001 | CAS-003, GOV-001 | VAS cash flow (TT 133/2016) | ✅ SOUND 2026-10-06 (17,551 lines extracted) |
 | GAP-P1-002 | TAX | TNCN rate conflict | ✅ VERIFIED (0.1% on proceeds) |
 | GAP-P1-003 | TAX | TNCN 2024 amendment | OPEN — NĐ 78/2024 ≠ TNCN |
-| GAP-P1-004 | CFN-101 | IFRS consolidated | OPEN — TT 99/2025 not downloaded |
+| GAP-P1-004 | CFN-101 | IFRS consolidated | ✅ SOUND WITH GAPS — TT 99/2025 extracted; consolidation methodology deferred to separate legislation; full Appendix IV not in extracted text |
 | GAP-P1-005 | SEC-001 | KTQD classification | OPEN |
 | GAP-P1-006 | CAS-002 | VAT non-deductible rules: no ALGO | NEW |
 | GAP-P1-007 | CAS-002 | VAT 20M threshold: no ALGO | NEW |

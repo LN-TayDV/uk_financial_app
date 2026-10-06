@@ -29,9 +29,9 @@
 |---|---|---|---|---|---|---|
 | DOC-VAS-001 | QĐ 149/2001/QĐ-TTg | QĐ | 149/2001 | 2003-01-01 | ACTIVE (VAS 01-20) | legal_docs/ |
 | DOC-VAS-002 | QĐ 234/2003/QĐ-TTg | QĐ | 234/2003 | 2004-01-01 | ACTIVE (VAS 21-29) | — |
-| DOC-VAS-003 | Thông tư 133/2016/TT-BTC | TT | 133/2016/TT-BTC | 2017-01-01 | **UNBLOCKED** | legal_docs/tt-133_2016_TT-BTC_full.pdf |
+| DOC-VAS-003 | Thông tư 133/2016/TT-BTC | TT | 133/2016/TT-BTC | 2017-01-01 | **EXTRACTED** (17,551 lines, 955KB parsed text) | legal_docs/tt-133_2016_TT-BTC_full.pdf + parsed_tt-133_2016.txt |
 | DOC-VAS-004 | Thông tư 200/2014/TT-BTC | TT | 200/2014/TT-BTC | 2015-02-05 | SUPERSEDED | — |
-| DOC-IFRS-001 | Thông tư 99/2025/TT-BTC (IFRS) | TT | 99/2025/TT-BTC | — | NOT DOWNLOADED | — |
+| DOC-IFRS-001 | Thông tư 99/2025/TT-BTC (IFRS) | TT | 99/2025/TT-BTC | 2026-01-01 | **EXTRACTED** (74 pages, 130,970 chars) — Công báo 1563+1564/2025 | legal_docs/tt-99_2025_TT-BTC.pdf + parsed_tt-99_2025.txt |
 
 ---
 
@@ -173,13 +173,129 @@ Ví dụ 12 (pp.69-70):
 **Điều 26 — Tạm nộp:**
 - §6: Tạm nộp TNDN quý: chậm nhất ngày 30 quý tiếp theo
 
-## 4d. VAS — QĐ 149/2001 + TT 133/2016
+## 4d. VAS — TT 133/2016/TT-BTC (DN nhỏ và vừa)
 
-**QĐ 149/2001:** VAS 01-20 (Tài sản cố định, Hàng tồn kho, Báo cáo Tài chính, v.v.)
-**TT 133/2016:** Hướng dẫn kế toán DN — **UNBLOCKED 2026-10-06**
-- Extracted: 721,239 chars, 384 pages
-- Báo cáo lưu chuyển tiền tệ (Mẫu B03-DNN) extracted
-- CAS-003 / GOV-001 now unblocked
+**Source:** `parsed_tt-133_2016.txt` (17,551 lines, 955KB)
+**Effective:** 2017-01-01 (cho DN nhỏ và vừa; DN lớn dùng TT 200/2014)
+**Scope:** 57 Điều, 3 bộ biểu mẫu BCTC
+
+### Báo cáo tài chính (3 bộ)
+
+| Bộ | Mẫu | Áp dụng |
+|---|---|---|
+| BCTC DN nhỏ và vừa | B01a-DNN, B02a-DNN, B03-DNN | DN quy mô nhỏ/vừa |
+| BCTC DN nhỏ (không liên tục) | B01-DNNKLT, B02-DNNKLT | DN không đáp ứng GLĐL |
+| Bảng CĐKT cho thuế | F01-DNN | Nộp cơ quan thuế |
+
+### Báo cáo Lưu chuyển tiền tệ (B03-DNN)
+Hai phương pháp: **trực tiếp** (dòng 7932) và **gián tiếp** (dòng 7990).
+
+**Trực tiếp (Mã số):**
+```
+01: Tiền thu từ bán hàng, cung cấp dịch vụ
+02: Tiền chi trả cho người cung cấp
+03: Tiền chi trả cho người lao động
+04: Tiền lãi vay đã trả
+05: Thuế TNDN đã nộp
+20: Lưu chuyển tiền thuần từ HĐKD
+21-25: Dòng tiền từ HĐĐT
+31-35: Dòng tiền từ HĐTC
+50: Lưu chuyển tiền thuần trong kỳ (50 = 20 + 30 + 40)
+60: Tiền và tương đương tiền đầu kỳ
+70: Tiền cuối kỳ (70 = 50 + 60 + 61)
+```
+
+**Gián tiếp (điều chỉnh):**
+```
+01: Lợi nhuận trước thuế
+02: Điều chỉnh:
+    03: Khấu hao TSCĐ và BĐSĐT
+    04: Các khoản dự phòng
+    05: Lãi/lỗ chênh lệch tỷ giá
+    06: Lãi/lỗ từ HĐĐT
+    07: Chi phí lãi vay
+09: Lợi nhuận từ HĐKD trước thay đổi VLĐ
+10-18: Thay đổi VLĐ (trừ 15=lãi vay, 16=thuế)
+```
+
+### Tài khoản 121 — Chứng khoán kinh doanh (Điều 14)
+```
+Nguyên tắc: Giá gốc (FIFO hoặc bình quân gia quyền)
+Giá gốc = Giá mua + Chi phí mua (môi giới, thuế, phí NH)
+Dự phòng: Cuối năm nếu giá thị trường < giá gốc
+Thanh lý: Lãi/lỗ → doanh thu/chi phí tài chính
+Định giá: Niêm yết = giá đóng cửa; UPCOM = giá UPCOM; chưa NY = thỏa thuận
+```
+
+### Tài sản cố định (Điều 30-31)
+```
+Tiêu chuẩn ghi nhận TSCĐ:
+  (1) Chắc chắn thu được lợi ích kinh tế
+  (2) Nguyên giá xác định tin cậy
+  (3) Thời gian sử dụng ≥ 1 năm
+  (4) Giá trị theo quy định hiện hành
+Nguyên giá = Giá mua (trừ CKTM, giảm giá) + Thuế không hoàn lại + Chi phí liên quan
+Lưu ý: Chi phí lãi vay cho TSCĐ hoàn thiện → KHÔNG vốn hóa
+TSCĐ thuê tài chính: Ghi nhận như tài sản thuộc quyền sở hữu
+```
+Các loại TSCĐ: Hữu hình (Điều 31), Vô hình, Thuê tài chính (Điều 31.1.2.c)
+
+### Hàng tồn kho (Điều 22)
+```
+Nguyên tắc: Giá gốc (không vượt giá trị thuần có thể thực hiện)
+Phương pháp tính giá: Bình quân gia quyền / Nhập trước xuất trước / Thực tế đích danh
+Dự phòng: Giảm giá HTK nếu giá thị trường < giá gốc
+```
+
+### Nguồn vốn chủ sở hữu (Điều 50-55)
+```
+TK 411: Vốn đầu tư của chủ sở hữu
+TK 413: Chênh lệch tỷ giá hối đoái
+TK 421: Lợi nhuận sau thuế chưa phân phối
+```
+
+### VAS ≠ IFRS Gap (cập nhật 2026-10-06)
+TT 133/2016 = chế độ kế toán đơn giản hóa cho DN nhỏ/vừa (effective 2017).
+TT 99/2025 = chế độ kế toán cho TẤT CẢ doanh nghiệp (effective 2026, thay TT 200/2014).
+CFS templates cho B03-DN: dùng TT 133/2016 B03-DNN (đã extract).
+IFRS consolidation methodology: deferred to "pháp luật về Báo cáo tài chính hợp nhất" (Điều 16 §3).
+
+---
+
+# §5b. TT 99/2025/TT-BTC — IFRS Consolidation Framework
+
+**Source:** `parsed_tt-99_2025.txt` (74 pages, 130,970 chars)
+**Effective:** 2026-01-01 — replaces TT 200/2014/TT-BTC
+
+### Báo cáo tài chính (4 mẫu, Điều 17)
+| Mẫu | Tên | Áp dụng |
+|---|---|---|
+| B01-DN | Báo cáo tình hình tài chính | DN đáp ứng giả định hoạt động liên tục |
+| B02-DN | Báo cáo kết quả HĐKD | DN đáp ứng giả định hoạt động liên tục |
+| B03-DN | Báo cáo lưu chuyển tiền tệ | DN đáp ứng giả định hoạt động liên tục |
+| B09-DN | Bản thuyết minh BCTC | DN đáp ứng giả định hoạt động liên tục |
+| B01-DNKLT | Phiên bản không liên tục | DN không đáp ứng giả định hoạt động liên tục |
+| B01a/01b-DN | Giữa niên độ | DN lập BCTC giữa niên độ |
+
+### Consolidated FS (Điều 16 §3)
+Việc lập, trình bày BCTC hợp nhất năm và giữa niên độ → "theo quy định của pháp luật về Báo cáo tài chính hợp nhất" (NOT in TT 99/2025 itself).
+
+### M&A / Hợp nhất kinh doanh (Điều 23)
+- Common control (dưới sự kiểm soát chung): ghi nhận theo **giá trị ghi sổ** (book value method)
+- Non-common control: phương pháp **mua** (purchase method) — theo VAS 11 (Chuẩn mực kế toán số 11)
+- Goodwill/badwill: theo VAS 11
+- Amortization of goodwill: ≤ 10 năm, đường thẳng hoặc phương pháp hợp lý hơn (Điều 23 a4)
+
+### Non-continuing operation valuation (Điều 983-1015)
+- HTK = lower of cost / NRV (giá gốc / giá trị thuần có thể thực hiện)
+- TSCĐ = lower of carrying amount / recoverable amount
+- Trading securities = fair value
+- Provisions for receivables = expected credit loss
+
+### Gaps (TT 99/2025 alone cannot fully answer)
+1. CFS line item codes: Phụ lục IV không có trong text đã extract → dùng TT 133/2016 B03-DNN
+2. Consolidation thresholds (% ownership): NOT in TT 99/2025 → deferred to separate legislation
+3. VAS 25 (equivalent to IFRS 10): reference only, deferred to VAS framework
 
 ---
 

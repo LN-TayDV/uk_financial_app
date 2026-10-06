@@ -24,5 +24,5 @@
 
 ## Evidence status (2026-09-05)
 
-- ✅ **Có evidence:** financial formulas (37 workbooks, 7,185 semantic formulas), `FormulaCatalog` #1–521, Vietnamese tax law (VBHN_2015, TT 111/2013, NĐ 91/2014), Damodaran reference data
-- ⚠️ **Chưa có evidence:** IFRS consolidation (TT 99/2025), VAS TT 133/2016 content (unblocked 2026-10-06), user interviews
+- ✅ **Có evidence:** financial formulas (37 workbooks, 7,185 semantic formulas), `FormulaCatalog` #1–521, Vietnamese tax law (VBHN_2015, TT 111/2013, NĐ 91/2014), VAS (TT 133/2016 extracted 17,551 lines), IFRS (TT 99/2025 extracted 74 pages, Công báo 1563+1564/2025), Damodaran reference data
+- ⚠️ **Chưa có evidence:** IFRS consolidation methodology (deferred to separate legislation), user interviews
