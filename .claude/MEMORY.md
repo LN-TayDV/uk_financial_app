@@ -8,7 +8,7 @@
 |---|---|
 | Routing · ownership · precedence | [`fn-router.md`](./fn-router.md) §1–§7 |
 | UI SoT | [`LAW.md`](./LAW.md) · [`uk-design/SKILL.md`](./skills/uk-design/SKILL.md) |
-| Step 1 (Damodaran) audit: FUNDAMENTALLY UNSOUND, 3 CRITICAL root causes | [`step1/11_S03_ARCHITECTURAL_GATE.md`](./step1/11_S03_ARCHITECTURAL_GATE.md) |
+| Step 1 knowledge (2026-10-06 consolidated) | [`step1/STEP1_MASTER.md`](./step1/STEP1_MASTER.md) (4 master files · 65→8 files) |
 | Business architecture | [`investment-architecture/`](./skills/investment-architecture/SKILL.md) · `ARCHITECTURE.md` §53 = Source Authority |
 | DDD decision (HOW-TO-DECIDE) | [`DDD-DECISION-FRAMEWORK.md`](archive/docs/ddd/DDD-DECISION-FRAMEWORK.md) R-101→R-112 |
 | Domain design artifacts | [`uk-domain/SKILL.md`](./skills/uk-domain/SKILL.md) (merged from uk-business, 2026-10-04) |
@@ -19,12 +19,10 @@
 ## Project
 
 - **Owner:** PC · **Stack:** Django (`uk.core`) + DDD feature (`uk.fn/fn.ctx`) + Vue-TS (`uk.vue`, `uk.fn/fn.web`)
-- **Excel corpus:** Damodaran NYU Stern — 40 workbooks, 11,412 formulas (all extracted)
+- **Excel corpus:** Damodaran — 37 workbooks, 223 sheets, 7,185/8,235 semantic formulas (87.3% resolved; xlrd cached-value overcount corrected)
 - **Language:** Vietnamese (primary) · framework: DDD
 
 ## Evidence status (2026-09-05)
 
-- ✅ **Có evidence:** financial formulas (40 workbooks, 11,412 formulas), `FormulaCatalog` #1–521, runtime code (`ffr`/`func`/`view`)
-- ⚠️ **Chưa có evidence:** Vietnamese regulations (`skills/uk-doc/SKILL.md + archive/docs/excel/` §3 `EMPTY`), user interviews (§6 `EMPTY`)
-- ⚠️ **Step 1 architecture unsound:** 3 CRITICAL root causes — refactor required before Step 1→Step 2 integration
-- → Business rules chưa có nguồn thì phải gắn `PROVISIONAL-INFERENCE`, không được trích như quy định.
+- ✅ **Có evidence:** financial formulas (37 workbooks, 7,185 semantic formulas), `FormulaCatalog` #1–521, Vietnamese tax law (VBHN_2015, TT 111/2013, NĐ 91/2014), Damodaran reference data
+- ⚠️ **Chưa có evidence:** IFRS consolidation (TT 99/2025), VAS TT 133/2016 content (unblocked 2026-10-06), user interviews
