@@ -1,0 +1,2 @@
+Unique docids found: 0
+Unique hrefs: 106

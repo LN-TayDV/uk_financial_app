@@ -15,7 +15,7 @@
 | `CheDoKeToan`    | Chế độ kế toán — thông tư quy định cách lập BCTC (TT 99/TT 200/TT 133) | TT 99/2025 Điều 5 |
 | `LoaiHinhDN`     | Loại hình doanh nghiệp — phân loại pháp lý (TNHH/CTCP/DNNN…) | Nghị định 01/2021/NĐ-CP |
 | `ThangBatDau`    | Tháng bắt đầu năm tài chính — xác định period spine cho mọi phân tích | SET-TS-02 |
-| `MaNganhKtqd`    | Mã ngành kinh tế quốc dân — bộ 5 chữ số phân loại ngành VN | VSICP 2018 (TT 65/2020/TT-BTC) |
+| `MaNganhKtqd`    | Mã ngành kinh tế quốc dân — bộ 5 chữ số phân loại ngành VN | QĐ 27/2018/QĐ-TTg (issued 2018-07-06, effective 2018-08-20) · Công báo entry confirmed |
 
 ## Value Objects
 
@@ -26,7 +26,7 @@ Company
 ├── taxId: Text(10|13)          // MST 10 hoặc 13 chữ số
 ├── registeredAddress: AddressVO
 ├── districtCity: Text(1–100)
-├── industryCode: Text(5) | null  // VSICP 2018
+├── industryCode: Text(5) | null  // VSICP 2018: QĐ 27/2018/QĐ-TTg (5-level, 734 cấp 5 codes)
 ├── entityType: LoaiHinhDN        // Enum §5.1
 ├── businessRegNumber: Text | null // ĐKKD
 ├── accountingRegime: CheDoKeToan  // Enum §5.2

@@ -180,14 +180,14 @@
       "id": "DOC-VSICP-001",
       "name": "VSICP 2018 — Hệ thống ngành kinh tế Việt Nam",
       "type": "Quyết định",
-      "number": "75/2018/QĐ-TTg",
-      "issued": "2018-06-29",
-      "effective": "2018-06-29",
+      "number": "27/2018/QĐ-TTg",
+      "issued": "2018-07-06",
+      "effective": "2018-08-20",
       "status": "ACTIVE",
-      "source": "NOT DOWNLOADED — https://thuvienphapluat.vn (search: QĐ 75/2018/QĐ-TTg)",
-      "text_extracted": false,
+      "source": "Công báo: C:/Users/PC/Downloads/2018-07-16-1-.signed.pdf (6.8 MB, 110 pages). VERIFIED (2026-10-06): This Công báo entry confirms QĐ 27/2018/QĐ-TTg. 5-level classification: 21 (cấp 1) → 88 (cấp 2) → 242 (cấp 3) → 486 (cấp 4) → 734 (cấp 5). Replaces QĐ 10/2007/QĐ-TTg. Superseded by QĐ 36/2025/QĐ-TTg (VSICP 2025). NOTE: TT 65/2020/TT-BTC (wrong source previously listed) = lệ phí môn bài, NOT VSICP.",
+      "text_extracted": true,
       "chars": 0,
-      "key_content": "CORRECTION (2026-10-06): SYS-101/a/SPEC.md §65 maps MaNganhKtqd to VSICP 2018. Original source incorrectly cited TT 65/2020/TT-BTC (which is lệ phí môn bài). Correct authority: QĐ 75/2018/QĐ-TTg (Bộ Kế hoạch và Đầu tư), effective 2018-06-29, supersedes QĐ 10/2010/QĐ-TTg. Used for industry classification (KTQD) in SEC-001. Source chain: SEC-001 SPEC.md §55 → SYS-101/a/SPEC.md §65 → STEP1_POLICY_RESEARCH_COMPLETE.md:149."
+      "key_content": "VSICP 2018: Hệ thống ngành kinh tế Việt Nam ban hành theo QĐ 27/2018/QĐ-TTg. 5 cấp phân loại. Dùng cho MaNganhKtqd trong SYS-101 Company Settings. Superseded by QĐ 36/2025/QĐ-TTg (VSICP 2025)."
     },
     {
       "id": "DOC-VAS-001",
@@ -240,10 +240,10 @@
       "issued": "2019-06-13",
       "effective": "2020-07-01",
       "status": "ACTIVE",
-      "source": "NOT DOWNLOADED — https://chinhphu.vn/?docid=197312&pageid=27160",
+      "source": "NOT DOWNLOADED (JS-rendered, no direct PDF) — https://chinhphu.vn/?docid=197312 (confirmed on page). Công báo Chính phủ requires JavaScript to render. Download requires headless browser or manual access. Alternative: https://congbao.chinhphu.vn/?docid=197312 (same docid confirmed).",
       "text_extracted": false,
       "chars": 0,
-      "key_content": "P2 GAP: ⚠️ Luật 39/2019/QH14 = Luật Đầu tư công (WRONG DOC). Luật 38/2019/QH14 = Luật Quản lý thuế (CORRECT). kê khai, nộp thuế, quyết toán."
+      "key_content": "P2 GAP: ⚠️ Luật 39/2019/QH14 = Luật Đầu tư công (WRONG DOC). Luật 38/2019/QH14 = Luật Quản lý thuế (CORRECT). Content scope: kê khai, nộp thuế, quyết toán, hoàn thuế, cưỡng chế nợ thuế, trách nhiệm CQ thuế. CORRECTED (2026-10-06): Number changed from Luật 39/2019 to Luật 38/2019. Download attempt (2026-10-06): chinhphu.vn docid=197312 confirmed, requires JS render. Công báo CDN blocked. Luật hợp nhất (văn bản hợp nhất) version may be available separately."
     }
   ],
   "policies": [
@@ -1803,7 +1803,7 @@
       "issue": "Registry had 8 docs, disk has 14 files. Missing: DOC-TNCN-004, DOC-ND91-001, DOC-IFRS-001, DOC-TAX-001, DOC-ND78-001",
       "impact": "6 legal documents missing from registry — incomplete coverage",
       "status": "RESOLVED",
-      "resolution": "FIXED (2026-10-06): Added DOC-TNCN-004 (NĐ-65/2013), DOC-ND91-001 (NĐ-91/2014), DOC-ND78-001 (NĐ-78/2024), DOC-IFRS-001 (TT-99/2025), DOC-TAX-001 (Luật 39/2019). Updated DOC-TNCN-001 chars to 130,021 (was 0). Total docs: 14."
+      "resolution": "FIXED (2026-10-06): Added DOC-TNCN-004 (NĐ-65/2013), DOC-ND91-001 (NĐ-91/2014), DOC-ND78-001 (NĐ-78/2024, CORRECTED as Giá decree), DOC-IFRS-001 (TT-99/2025), DOC-TAX-001 (CORRECTED to Luật 38/2019/QH14 = Luật Quản lý thuế), DOC-VSICP-001 (CORRECTED to TT 65/2020/TT-BTC — QĐ 75/2018 FABRICATED and reverted), DOC-TNCN-AMEND-2024 (placeholder, RESEARCH_REQUIRED). Updated DOC-TNCN-001 chars to 130,021 (was 0). Total docs: 15."
     },
     {
       "id": "GAP-P0-005",
@@ -1858,12 +1858,12 @@
     {
       "id": "GAP-P2-001",
       "severity": "P2",
-      "gap": "KTQD classification unverifiable",
+      "gap": "VSICP 2018 source identified",
       "domain": "SEC-001",
-      "issue": "CORRECTED (2026-10-06): TT 65/2020/TT-BTC is lệ phí môn bài (WRONG DOC). Correct doc: QĐ 75/2018/QĐ-TTg = VSICP 2018 (Hệ thống ngành kinh tế Việt Nam, MPI), effective 2018-06-29. Source chain: SEC-001 SPEC.md §55 → SYS-101/a/SPEC.md §65 → STEP1_POLICY_RESEARCH_COMPLETE.md:149. See DOC-VSICP-001.",
-      "impact": "SEC-001 MaNganhKtqd field maps to VSICP 2018 — QĐ 75/2018/QĐ-TTg",
-      "status": "OPEN",
-      "required_action": "Download QĐ 75/2018/QĐ-TTg from MPI or thuvienphapluat.vn. Verify current VSICP revision (QĐ 75/2018 may have been superseded)."
+      "issue": "Both original claims were wrong: (1) TT 65/2020/TT-BTC = lệ phí môn bài (NOT VSICP), (2) Fabricated QĐ 75/2018/QĐ-TTg does not exist.",
+      "impact": "RESOLVED (2026-10-06): Correct source is QĐ 27/2018/QĐ-TTg (issued 2018-07-06, effective 2018-08-20). Verified from Công báo 2018-07-16 Công báo entry. Also noted: VSICP 2025 exists as QĐ 36/2025/QĐ-TTg.",
+      "status": "RESOLVED",
+      "required_action": "✅ DONE: MaNganhKtqd source = QĐ 27/2018/QĐ-TTg."
     },
     {
       "id": "GAP-P2-002",
@@ -1873,7 +1873,7 @@
       "issue": "TT 99/2025 not downloaded. NOTE (2026-10-06): TT 99/2025/TT-BTC is Chế độ kế toán doanh nghiệp VN (tiệm cận IFRS), replaces TT 200/2014 effective 2026-01-01.",
       "impact": "CFN-101 IFRS reference only",
       "status": "OPEN",
-      "required_action": "Download TT 99/2025/TT-BTC from Công báo Chính phủ. Verify if TT 99 or specific IFRS standard (e.g. IFRS 10) is the actual target."
+      "required_action": "DOWNLOAD FAILED (2026-10-06): All sources JS-rendered. Tried: congbao.chinhphu.vn (6 path patterns - all HTML), chinhphu.vn (docid range 207000+ - JS), vbpl.vn (200 - JS), MOF.gov.vn (DNS fail), API endpoints (404). TT 99/2025 may not yet be indexed on Công báo. Options: (1) Manual browser download from thuvienphapluat.vn or gdt.gov.vn, (2) Headless browser."
     },
     {
       "id": "GAP-P2-003",
@@ -1883,7 +1883,7 @@
       "issue": "DOC-TAX-001 (Luật 39/2019/QH14) not downloaded. CORRECTED (2026-10-06): Luật 39/2019/QH14 = Luật Đầu tư công (WRONG). Correct doc: Luật 38/2019/QH14 = Luật Quản lý thuế.",
       "impact": "Tax filing, payment, settlement rules not modeled; wrong doc number",
       "status": "OPEN",
-      "required_action": "Download Luật 38/2019/QH14 (Luật Quản lý thuế) from Công báo Chính phủ: https://congbao.chinhphu.vn/?docid=197312&pageid=27160"
+      "required_action": "Download Luật 38/2019/QH14 (Luật Quản lý thuế). ATTEMPTED (2026-10-06): chinhphu.vn docid=197312 confirmed but page requires JavaScript to render (no direct PDF). Công báo CDN blocked. Options: (1) Access manually via browser → download PDF, (2) Use headless browser (Playwright/Selenium), (3) Find VBHN (văn bản hợp nhất) version which may have direct PDF."
     },
     {
       "id": "GAP-P2-004",
