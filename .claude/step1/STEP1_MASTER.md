@@ -240,14 +240,14 @@ ENTERPRISE VALUE
   ← NOPAT = EBIT × (1 − T)              [fn-formula.md §114]
   ← WACC = We×Ke + Wd×Kd×(1−T)        [fn-formula.md §147]
     ← Ke = Rf + β×ERP                  [fn-formula.md §140]
-      ← Rf = 3.9%                     [capstru.xlsx!Inputs!B37 — Damodaran]
-      ← ERP = 6.61%                    [capstru.xlsx!Inputs!B38 — Damodaran]
+      ← Rf = 3.9%                     [capstruo.xlsx!Inputs!B37 — Damodaran]
+      ← ERP = 6.61%                    [capstruo.xlsx!Inputs!B38 — Damodaran]
       ← β = from industry lookup      [wacccalc — Damodaran]
     ← Kd = Rf + Spread + CRP          [fn-formula.md §126]
       ← Spread = VLOOKUP(rating)       [default_spreads — Damodaran]
-        ← ICR = EBIT / Interest        [capstru.xlsx]
+        ← ICR = EBIT / Interest        [capstruo.xlsx]
         ← Rating Table (4 types)         [native/leverage.py]
-      ← CRP = 1.81%                    [capstru.xlsx!Inputs!B39 — Damodaran]
+      ← CRP = 1.81%                    [capstruo.xlsx!Inputs!B39 — Damodaran]
       ← Vietnam: 4.2%                   [reference_data_damodaran.json]
     ← We, Wd = from capital structure  [fn-formula.md §127]
     ← T = 20%                          [VBHN_2015.pdf Điều 10]
@@ -334,7 +334,7 @@ ALSO:
 # §F. DOMAIN CANDIDATES FOR STEP-2
 
 ## F-1. WACC / DCF Domain — ✅ READY
-- **Source:** Damodaran + fn-formula.md + capstru.xlsx
+- **Source:** Damodaran + fn-formula.md + capstruo.xlsx
 - **Formulas:** WACC, Ke (CAPM), Kd, NOPAT, FCFF, FCFE, EV, XIRR, CAGR, Hamada
 - **Reference data:** Rating tables (60 bands), Country CRP (154 countries), Industry β_U (96 industries)
 - **Lease bridge:** G-07 RESOLVED — `leaseAdjustedWacc()` implemented
@@ -383,9 +383,9 @@ ALSO:
 
 | ID | Name | Type | Unit | Domain | Source | Value |
 |---|---|---|---|---|---|---|
-| FV-Rf | Risk-Free Rate | Rate | % | Risk | capstru.xlsx!Inputs!B37 | 3.9% |
-| FV-ERP | Equity Risk Premium | Rate | % | Risk | capstru.xlsx!Inputs!B38 | 6.61% |
-| FV-CRP | Country Risk Premium | Rate | % | Risk | capstru.xlsx!Inputs!B39 | 1.81% (US baseline); Vietnam=4.2% [ref_data] |
+| FV-Rf | Risk-Free Rate | Rate | % | Risk | capstruo.xlsx!Inputs!B37 | 3.9% |
+| FV-ERP | Equity Risk Premium | Rate | % | Risk | capstruo.xlsx!Inputs!B38 | 6.61% |
+| FV-CRP | Country Risk Premium | Rate | % | Risk | capstruo.xlsx!Inputs!B39 | 1.81% (US baseline); Vietnam=4.2% [ref_data] |
 | FV-BetaL | Levered Beta | Index | ratio | Risk | Damodaran | — |
 | FV-BetaU | Unlevered Beta | Index | ratio | Risk | fn-formula.md §136 | — |
 | FV-Ke | Cost of Equity | Rate | % | Capital | fn-formula.md §140 | — |
@@ -481,9 +481,9 @@ ALSO:
 | FV-CITTax | FV-NOPAT | REDUCES | §114: NOPAT = EBIT×(1−T) |
 | FV-NOPAT | FV-FCFF | COMPOSES | §151 |
 | FV-FCFF | FV-EV | DISCOUNTS | §153 |
-| POL-WACC-001 | FV-Ke | INPUTS | §140 via capstru.xlsx!Inputs!B37 (Rf=3.9%) |
-| POL-WACC-002 | FV-Ke | INPUTS | §140 via capstru.xlsx!Inputs!B38 (ERP=6.61%) |
-| POL-WACC-003 | FV-Kd | INPUTS | §126 via capstru.xlsx!Inputs!B39 (CRP=1.81%) |
+| POL-WACC-001 | FV-Ke | INPUTS | §140 via capstruo.xlsx!Inputs!B37 (Rf=3.9%) |
+| POL-WACC-002 | FV-Ke | INPUTS | §140 via capstruo.xlsx!Inputs!B38 (ERP=6.61%) |
+| POL-WACC-003 | FV-Kd | INPUTS | §126 via capstruo.xlsx!Inputs!B39 (CRP=1.81%) |
 | FV-Ke | FV-WACC | WEIGHS | §147 |
 | FV-Kd | FV-WACC | WEIGHS | §147 |
 | FV-WACC | FV-EV | DISCOUNT_RATE | §153 |

@@ -261,6 +261,21 @@ interface VerifyResultDTO {
 | 41 | emptyState | feedback | EmptyState | — | UC-GOV-011 | loaded | — |
 | 42 | paramMismatchWarn | banner | WarningBanner | — | UC-GOV-011 | loaded | — |
 
+## §6.2 Domain Traceability Summary
+
+| Direction | BC / Module | Produces | Consumes | Cross-checks |
+|---|---|---|---|---|
+| Upstream | DAT | — | BCTC, NH, AR, AP, VAY hashes | CertificationBadge |
+| Upstream | CFN-101 | — | paramHash (WACC inputs) | — |
+| Same | GOV-001 | Certificate, ChuKySo, dataHash | — | — |
+| Downstream | ALL BCs | — | Lock trigger (data locked after CERT) | — |
+
+## §6.3 I18N Key Coverage
+
+| Prefix | Keys | Count |
+|---|---|---|
+| `gov_001_` | header, title, label_period, badge_draft, badge_certified, badge_reopened, label_cert_date, label_cert_user, label_data_hash, label_param_hash, badge_chain_ok, badge_chain_broken, button_certify, button_reopen, button_verify, label_verify_result, badge_hash_match, badge_hash_mismatch, label_stored_hash, label_computed_hash, prerequisite_check, button_confirm_cert, button_confirm_reopen, input_reopen_reason, empty_no_periods, loading_text, error_verification_failed | 28 |
+
 ---
 
 ## §36B Canonical Checklist

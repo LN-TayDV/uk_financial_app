@@ -265,7 +265,15 @@ ACC-002c: WithdrawRequest (accountId pre-filled) → Transaction (PENDING) → b
 | **Invariant** | INV-BAL-001..003 · INV-WIT-001..004 · INV-DEP-001..003 | :white_check_mark: PASS |
 | **External Dependency** | HOM-001 (drill-down source), ACC-002b/ACC-002c (modal children) | :white_check_mark: PASS |
 
-### §6.3 I18N Key Coverage
+## §6.2 Domain Traceability Summary
+
+| Direction | BC / Module | Produces | Consumes | Cross-checks |
+|---|---|---|---|---|
+| Upstream | DAT | Account, Transaction | — | — |
+| Same | ACC | Account, Transaction | — | — |
+| Downstream | ACC (modals) | — | Account, Transaction | — |
+
+## §6.3 I18N Key Coverage
 
 | i18n Key Prefix | Screen Item | Count |
 |---|---|---|

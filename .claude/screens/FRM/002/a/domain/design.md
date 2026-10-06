@@ -249,6 +249,20 @@ interface ErrorTokenDTO {
 | 31 | errorState | feedback | ErrorState | — | UC-FRM-021 | error | — + retry |
 | 32 | emptyState | feedback | EmptyState | — | UC-FRM-021 | loaded | — |
 
+## §6.2 Domain Traceability Summary
+
+| Direction | BC / Module | Produces | Consumes | Cross-checks |
+|---|---|---|---|---|
+| Upstream | FRM-101 | — | BienSo catalog | — |
+| Same | FRM-002 | Formula (BieuThuc, ParseTree, KetQuaMau) | BienSo inputs | FRM-102 |
+| Downstream | FRM-001 | — | FormulaCreated/Updated | — |
+
+## §6.3 I18N Key Coverage
+
+| Prefix | Keys | Count |
+|---|---|---|
+| `frm_002_` | header, title, label_formula_name, label_category, label_description, label_expression, button_insert_function, button_insert_library, column_variable, validation_status_valid, validation_status_error, tooltip_parse_error, warning_undefined_vars, warning_circular_ref, label_test_result, badge_pass, badge_fail, button_test, button_save, button_cancel, error_syntax, error_parsing, loading_text | 23 |
+
 ---
 
 ## §36B Canonical Checklist

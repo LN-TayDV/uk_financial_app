@@ -199,7 +199,15 @@ WithdrawalRequested event fires
 | **Invariant** | INV-WIT-001..007, INV-FEE-001..002 | :white_check_mark: PASS |
 | **External Dependency** | ACC-002a (parent), ACC-001 (cash outflow event consumer) | :white_check_mark: PASS |
 
-### §6.3 I18N Key Coverage
+## §6.2 Domain Traceability Summary
+
+| Direction | BC / Module | Produces | Consumes | Cross-checks |
+|---|---|---|---|---|
+| Upstream | ACC-002a | Account (read-only) | — | — |
+| Same | ACC-002c | Transaction, WithdrawResponseVO | WithdrawRequestVO | — |
+| Downstream | ACC-001 | — | Transaction (cash outflow) | — |
+
+## §6.3 I18N Key Coverage
 
 | i18n Key Prefix | Screen Item | Count |
 |---|---|---|

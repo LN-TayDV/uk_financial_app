@@ -260,6 +260,21 @@ interface BatchTestResultDTO {
 | 36 | errorState | feedback | ErrorState | — | UC-FRM-121 | error | — + retry |
 | 37 | emptyState | feedback | EmptyState | — | UC-FRM-121 | loaded | — |
 
+## §6.2 Domain Traceability Summary
+
+| Direction | BC / Module | Produces | Consumes | Cross-checks |
+|---|---|---|---|---|
+| Upstream | FRM-001 | — | Formula catalog | — |
+| Upstream | FRM-101 | — | BienSo values | — |
+| Same | FRM-102 | TestResult, BatchSummary, CompareOutput | Formula + BienSo inputs | FRM-002 |
+| Downstream | FRM-002 | — | KetQuaMau | — |
+
+## §6.3 I18N Key Coverage
+
+| Prefix | Keys | Count |
+|---|---|---|
+| `frm_102_` | header, title, label_formula, column_test_name, column_input_name, column_input_value, column_expected, column_tolerance, badge_pass, badge_fail, badge_warn, badge_inconclusive, label_actual, label_expected, label_diff, label_pass_count, label_fail_count, label_warn_count, label_total, button_run_test, button_run_batch, button_save, button_compare, warning_regression, button_deep_link, empty_no_cases, loading_text | 27 |
+
 ---
 
 ## §36B Canonical Checklist

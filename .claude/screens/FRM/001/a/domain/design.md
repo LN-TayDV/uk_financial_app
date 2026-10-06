@@ -205,6 +205,19 @@ interface FormulaDTO {
 | 20 | errorState | feedback | ErrorState | — | UC-FRM-011 | error | — + retry |
 | 21 | emptyState | feedback | EmptyState | — | UC-FRM-011 | loaded | — |
 
+## §6.2 Domain Traceability Summary
+
+| Direction | BC / Module | Produces | Consumes | Cross-checks |
+|---|---|---|---|---|
+| Same | FRM-001 | Formula catalog | — | FRM-002, FRM-101, FRM-102 |
+| Downstream | ALL BCs | Formula (BieuThuc, BienSo) | FormulaCatalog (SSOT) | — |
+
+## §6.3 I18N Key Coverage
+
+| Prefix | Keys | Count |
+|---|---|---|
+| `frm_001_` | header, title, filter_category, filter_search, button_create, card_name, card_category, card_description, card_variables, badge_active, badge_deprecated, badge_draft, card_version, card_updated, button_deprecate, empty_no_formulas, loading_text, error_load_failed | 18 |
+
 ---
 
 ## §36B Canonical Checklist

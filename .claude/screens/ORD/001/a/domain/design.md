@@ -345,6 +345,22 @@ Order filled
 | ALGO-ORD-006 | getOrderHistory | portfolioId | Transaction[] | domain/service/ALGO-ORD-006_get-order-history.md |
 | ALGO-ORD-007 | applyFill | orderId, qty, price | void | domain/service/ALGO-ORD-007_apply-fill.md |
 
+## §6.2 Domain Traceability Summary
+
+| Direction | BC / Module | Produces | Consumes | Cross-checks |
+|---|---|---|---|---|
+| Upstream | PFL | — | Portfolio holdings, cash balance | — |
+| Upstream | SEC | — | Security.currentPrice (MARKET order) | — |
+| Same | ORD-001 | Order, OrderStatus | Portfolio, Security | — |
+| Downstream | PFL | — | Position updated (holdings) | — |
+| Downstream | ACC | CashMovement (cash flow) | — | — |
+
+## §6.3 I18N Key Coverage
+
+| Prefix | Keys | Count |
+|---|---|---|
+| `ord_001_` | header, title, button_buy, button_sell, filter_status, filter_date_from, filter_date_to, filter_search, table_header_id, table_header_created, table_header_symbol, table_header_type, table_header_quantity, table_header_price, table_header_amount, table_header_status, badge_pending, badge_partial, badge_filled, badge_cancelled, badge_rejected, button_cancel, empty_no_orders, loading_text, error_load_failed, button_retry, pagination_label | 27 |
+
 ---
 
 ## §36B Canonical Checklist

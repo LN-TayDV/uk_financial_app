@@ -343,24 +343,29 @@ GET /api/apar/ar/aging?companyId=&asOf=&range=&bucket[]=
 | 11 | Screen Traceability — §6.1 with subsections §6.1.1 through §6.1.7 | PASS |
 | 12 | Algorithm Index — §10 with ALGO-APA-001 through ALGO-APA-003 | PASS |
 
-### §6.3 I18N Key Coverage
+## §6.2 Domain Traceability Summary
 
-| Screen Item | i18n Key (suggested) |
-|---|---|
-| Page title | `apa.001.title` — "Phân tích phải thu" |
-| KPI: Tổng phải thu | `apa.001.kpi.totalReceivables` |
-| KPI: Tỷ lệ quá hạn | `apa.001.kpi.overdueRate` |
-| KPI: DSO | `apa.001.kpi.dso` |
-| KPI: CCC | `apa.001.kpi.ccc` |
-| Bucket CURRENT | `apa.bucket.current` |
-| Bucket PD1_30 | `apa.bucket.pd1_30` |
-| Bucket PD31_60 | `apa.bucket.pd31_60` |
-| Bucket PD61_90 | `apa.bucket.pd61_90` |
-| Bucket PD90P | `apa.bucket.pd90p` |
-| Freshness FRESH | `apa.freshness.fresh` |
-| Freshness WARNING | `apa.freshness.warning` |
-| Freshness STALE | `apa.freshness.stale` |
-| Empty state | `apa.001.empty` |
+| Direction | BC / Module | Produces | Consumes | Cross-checks |
+|---|---|---|---|---|
+| Upstream | APA-101 | Partner, CreditLimit | — | Inventory (DIO) |
+| Same | APA-001 | AROpenItem, AccountsReceivable | Partner | — |
+| Downstream | APA-003 | — | AROpenItem | CAS (cash inflow) |
+
+## §6.3 I18N Key Coverage
+
+| Prefix | Keys | Count |
+|---|---|---|
+| `apa_001_` | header, title, asOf, DSO range | 4 |
+| `apa_001_kpi_` | totalReceivables, overdueRate, dso, ccc, dsoYoy | 5 |
+| `apa_001_bucket_` | current, pd1_30, pd31_60, pd61_90, pd90p, all | 6 |
+| `apa_001_column_` | customer, invoice, issueDate, dueDate, openAmount, daysPastDue, bucket, creditUtil, status | 9 |
+| `apa_001_filter_` | all, overdue, within term | 3 |
+| `apa_001_dso_` | period, dsoDays, delta, yoy, cert | 5 |
+| `apa_001_error_` | empty, error, retry, stale | 4 |
+| `apa_001_btn_` | export, refresh | 2 |
+| `apa.bucket._` | current, pd1_30, pd31_60, pd61_90, pd90p (shared) | 5 |
+| `apa.freshness._` | fresh, warning, stale, failed, noData (shared) | 5 |
+| **Total** | | **48 keys** |
 
 ---
 

@@ -390,25 +390,29 @@ Body: { companyId, paymentSchedule[] }
 | 11 | Screen Traceability — §6.1 with subsections §6.1.1 through §6.1.8 | PASS |
 | 12 | Algorithm Index — §10 with ALGO-APA-004 through ALGO-APA-007 | PASS |
 
-### §6.3 I18N Key Coverage
+## §6.2 Domain Traceability Summary
 
-| Screen Item | i18n Key (suggested) |
-|---|---|
-| Page title | `apa.002.title` — "Phân tích phải trả" |
-| KPI: Tổng phải trả | `apa.002.kpi.totalPayables` |
-| KPI: Kỳ trả nợ | `apa.002.kpi.dpo` |
-| KPI: Tiết kiệm CK sớm | `apa.002.kpi.earlyPaymentSavings` |
-| KPI: Đến hạn 7 ngày | `apa.002.kpi.dueIn7Days` |
-| Bucket CURRENT | `apa.bucket.current` |
-| Bucket PD1_30 | `apa.bucket.pd1_30` |
-| Bucket PD31_60 | `apa.bucket.pd31_60` |
-| Bucket PD61_90 | `apa.bucket.pd61_90` |
-| Bucket PD90P | `apa.bucket.pd90p` |
-| Freshness FRESH | `apa.freshness.fresh` |
-| Freshness WARNING | `apa.freshness.warning` |
-| Freshness STALE | `apa.freshness.stale` |
-| Empty state | `apa.002.empty` |
-| Feed CF button | `apa.002.feedCf` |
+| Direction | BC / Module | Produces | Consumes | Cross-checks |
+|---|---|---|---|---|
+| Upstream | APA-101 | Partner, Contract | — | Inventory (DIO) |
+| Same | APA-002 | APOpenItem, PaymentSchedule | Partner | — |
+| Downstream | CAS-002 | PaymentSchedule (feed CF) | — | — |
+
+## §6.3 I18N Key Coverage
+
+| Prefix | Keys | Count |
+|---|---|---|
+| `apa_002_` | header, title, asOf, DPO range | 4 |
+| `apa_002_kpi_` | totalPayables, dpo, dpoYoy, earlyPaymentSavings, dueIn7Days | 5 |
+| `apa_002_schedule_` | supplier, contract, dueDate, amount, discountPct, savingAmount | 6 |
+| `apa_002_bucket_` | current, pd1_30, pd31_60, pd61_90, pd90p, all | 6 |
+| `apa_002_column_` | supplier, invoice, dueDate, amount, bucket, pastDue | 6 |
+| `apa_002_dpo_` | period, dpoDays, delta, yoy, cert | 5 |
+| `apa_002_btn_` | export, feedCf, refresh | 3 |
+| `apa_002_error_` | empty, error, retry, stale | 4 |
+| `apa.bucket._` | current, pd1_30, pd31_60, pd61_90, pd90p (shared) | 5 |
+| `apa.freshness._` | fresh, warning, stale, failed, noData (shared) | 5 |
+| **Total** | | **49 keys** |
 
 ---
 

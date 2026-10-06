@@ -225,6 +225,20 @@ interface ProjectDTO {
 | 29 | errorState | feedback | ErrorState | — | UC-CFO-031 | error | — + retry |
 | 30 | emptyState | feedback | EmptyState | — | UC-CFO-031 | loaded | — |
 
+## §6.2 Domain Traceability Summary
+
+| Direction | BC / Module | Produces | Consumes | Cross-checks |
+|---|---|---|---|---|
+| Upstream | DAT | — | — | — |
+| Same | CFN-003 | NPV, IRR, Payback, KetLuan | WACC (SET-CFN-101) | — |
+| Downstream | HOM | — | ProjectEvaluated | GOV-001 (audit) |
+
+## §6.3 I18N Key Coverage
+
+| Prefix | Keys | Count |
+|---|---|---|
+| `cfn_003_` | header, title, label_project_name, label_initial_investment, label_discount_rate, label_cash_flow, label_year, column_result, label_npv, label_irr, label_payback, badge_recommend, badge_consider, badge_not_recommend, button_calculate, button_save, button_compare, tooltip_irr_not_converged, error_validation, empty_no_projects, loading_text | 20 |
+
 ---
 
 ## §36B Canonical Checklist

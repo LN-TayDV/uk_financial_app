@@ -192,7 +192,15 @@ TransactionViewed event → audit log
 | **Invariant** | INV-TXN-V-001..004 | :white_check_mark: PASS |
 | **External Dependency** | ACC-002a (Transaction.id source) | :white_check_mark: PASS |
 
-### §6.3 I18N Key Coverage
+## §6.2 Domain Traceability Summary
+
+| Direction | BC / Module | Produces | Consumes | Cross-checks |
+|---|---|---|---|---|
+| Upstream | ACC-002a | Account (read-only) | — | — |
+| Same | ACC-102 | TransactionDetailVM | Transaction, Account | — |
+| Downstream | — | — | — | — |
+
+## §6.3 I18N Key Coverage
 
 | i18n Key Prefix | Screen Item | Count |
 |---|---|---|

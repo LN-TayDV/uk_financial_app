@@ -235,6 +235,21 @@ interface MatrixRowDTO {
 | 32 | errorState | feedback | ErrorState | — | UC-CFO-011 | error | — + retry |
 | 33 | emptyState | feedback | EmptyState | — | UC-CFO-011 | loaded | — |
 
+## §6.2 Domain Traceability Summary
+
+| Direction | BC / Module | Produces | Consumes | Cross-checks |
+|---|---|---|---|---|
+| Upstream | DAT | — | B01, B02 (BCTC) | ACC (cert status) |
+| Same | CFN-001 | ROE, DupontFactors, ROIC, EVA, SGR | ReportingPeriod, CertificationBadge | — |
+| Downstream | HOM | DashboardKPIs | ROE, ZScore, ROIC, EVA | GOV-001 (KPI freeze) |
+| Downstream | GOV | — | ROIC, EVA, paramHash | — |
+
+## §6.3 I18N Key Coverage
+
+| Prefix | Keys | Count |
+|---|---|---|
+| `cfn_001_` | header, title, tab_roe, tab_roic, tab_economics, column_roe, column_margin, column_turnover, column_leverage, column_delta_qoq, column_delta_yoy, column_cagr, column_cert, button_compare, label_wacc_status, tooltip_roe, empty_no_data, error_load_failed, loading_text | 20 |
+
 ---
 
 ## §36B Canonical Checklist

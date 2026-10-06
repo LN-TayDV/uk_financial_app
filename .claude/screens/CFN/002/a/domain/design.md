@@ -217,6 +217,21 @@ interface CovenantHeadroomDTO {
 | 36 | errorState | feedback | ErrorState | — | UC-CFO-021 | error | — + retry |
 | 37 | emptyState | feedback | EmptyState | — | UC-CFO-021 | loaded | — |
 
+## §6.2 Domain Traceability Summary
+
+| Direction | BC / Module | Produces | Consumes | Cross-checks |
+|---|---|---|---|---|
+| Upstream | DAT | — | B01, B02 (BCTC) | ACC (cert status) |
+| Same | CFN-002 | ZScore, ICR, DebtEBITDA, DSCR, HeadroomPct | ReportingPeriod, CertificationBadge | — |
+| Downstream | HOM | DashboardKPIs | ZScore, CovenantAlert | GOV-001 (KPI freeze) |
+| Downstream | GOV | — | ZScore, paramHash | — |
+
+## §6.3 I18N Key Coverage
+
+| Prefix | Keys | Count |
+|---|---|---|
+| `cfn_002_` | header, title, tab_main, tab_covenant, column_period, column_zscore, column_zone, column_x1, column_x2, column_x3, column_x4, column_x5, column_cert, filter_weight_scheme, label_safe, label_grey, label_distress, button_compare, tooltip_x1, tooltip_icr, empty_no_data, error_load_failed, loading_text | 23 |
+
 ---
 
 ## §36B Canonical Checklist

@@ -91,7 +91,7 @@ Synthetic Rating → ICR = EBIT/Interest      [wacccalc/Synthetic rating]
 ERP = Mature Market ERP + Country Risk        [wacccalc/Country risk]
 Operating Lease PV = Σ CF/(1+r)^n             [wacccalc/Operating lease]
 Industry Beta lookup (96 industries)          [wacccalc/Industry Averages]
-Country CRP (144 countries + 11 regions)      [wacccalc/Country risk]
+Country CRP (154 countries)                   [wacccalc/Country risk]
 ```
 
 ### D-02 FCFF / Enterprise DCF
@@ -255,9 +255,9 @@ Synergy NPV = Synergy CF / WACC − Cost of acquisition        [synergyvaluation
 
 | Dataset | File | Coverage | Used By |
 |---|---|---|---|
-| Country CRP | wacccalc | 144 countries + 11 regions | WACC, ERP |
+| Country CRP | wacccalc | 154 countries | WACC, ERP |
 | Industry Beta (β_U) | wacccalc | 96 industries | Beta estimation |
-| Synthetic Rating Tables | capstruo | 3 firm types × 15 ICR bands | WACC, Default spreads |
+| Synthetic Rating Tables | capstruo / wacccalc | 4 firm types × 15 ICR bands | WACC, Default spreads |
 | Macro Duration Regression | macrodur | Annual 1984-2025 + Quarterly | Risk management |
 | SIC Code Averages | macrodur | 393 codes × 8 metrics | Industry comparison |
 | Country ERP | wacccalc | 154 countries | ERP calculation |

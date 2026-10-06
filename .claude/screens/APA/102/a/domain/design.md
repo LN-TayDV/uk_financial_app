@@ -333,7 +333,28 @@ POST /api/apar/settings/reset
 | 11 | Screen Traceability — §6.1 with subsections §6.1.1 through §6.1.5 | PASS |
 | 12 | Algorithm Index — §10 with ALGO-APA-015 through ALGO-APA-019 | PASS |
 
-### §6.3 I18N Key Coverage
+## §6.2 Domain Traceability Summary
+
+| Direction | BC / Module | Produces | Consumes | Cross-checks |
+|---|---|---|---|---|
+| Upstream | — | — | — | — |
+| Same | APA-102 | APARSettings | — | — |
+| Downstream | APA-001 | APARSettings | — | APA-002, APA-003, APA-101 |
+
+## §6.3 I18N Key Coverage
+
+| Prefix | Keys | Count |
+|---|---|---|
+| `apa_102_` | title | 1 |
+| `apa_102_section_` | staleThresholds, agingBuckets, notifications, defaults | 4 |
+| `apa_102_field_` | freshMaxDays, warningMaxDays, staleMaxDays, label, minDays, maxDays, emailOnBreach, recipients, dashboardBadge, defaultCreditLimit, defaultPaymentDays | 11 |
+| `apa_102_toggle_` | emailOnBreach, dashboardBadge | 2 |
+| `apa_102_btn_` | save, cancel, reset | 3 |
+| `apa_102_validation_` | thresholdsOrdered, bucketsNonOverlap, emailRequired | 3 |
+| `apa_102_success_` | saved | 1 |
+| `apa_102_bucket_` | label, minDays, maxDays for current/pd1_30/pd31_60/pd61_90/pd90p | 15 |
+| `apa.bucket._` | current, pd1_30, pd31_60, pd61_90, pd90p (shared) | 5 |
+| **Total** | | **45 keys** |
 
 | Screen Item | i18n Key (suggested) |
 |---|---|

@@ -196,7 +196,15 @@ Account (updated) → AccountSettingsUpdated event
 | **Invariant** | INV-SET-001..006 | :white_check_mark: PASS |
 | **External Dependency** | ACC-002a (Account context), NotificationService | :white_check_mark: PASS |
 
-### §6.3 I18N Key Coverage
+## §6.2 Domain Traceability Summary
+
+| Direction | BC / Module | Produces | Consumes | Cross-checks |
+|---|---|---|---|---|
+| Upstream | ACC-002a | Account (read-only) | — | — |
+| Same | ACC-101 | AccountSettingsVO | Account | — |
+| Downstream | ACC-002a | — | Account (updated) | NotificationService |
+
+## §6.3 I18N Key Coverage
 
 | i18n Key Prefix | Screen Item | Count |
 |---|---|---|

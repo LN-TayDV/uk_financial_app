@@ -375,6 +375,30 @@ ANL-001 (Portfolio Metrics)
 
 ---
 
+## §6.2 Domain Traceability Summary
+
+| Direction | BC / Module | Produces | Consumes | Cross-checks |
+|---|---|---|---|---|
+| Upstream | ANL-001 | PortfolioAnalytics, Holdings, DriftItem | — | — |
+| Same | ANL-002 | RebalanceAnalysis, ProposedTrade | PortfolioAnalytics | — |
+| Downstream | — | — | — | — |
+
+## §6.3 I18N Key Coverage
+
+| Prefix | Keys | Count |
+|---|---|---|
+| `anl_002_` | header, buttons, threshold label, execution mode | 6 |
+| `anl_002_alloc_` | sector, targetPct, actualPct, driftPct column headers | 4 |
+| `anl_002_trade_` | symbol, action, quantity, estValue, estFee, reason, totalBuy, totalSell | 8 |
+| `anl_002_status_` | INITIAL, ANALYZING, TRADES_PROPOSED, EXECUTING, COMPLETED, ERROR | 6 |
+| `anl_002_badge_` | OVER, UNDER, ON_TARGET drift direction badges | 3 |
+| `anl_002_summary_` | maxDrift, tradesCount, estFee labels | 3 |
+| `anl_002_error_` | analyze error, execute error | 2 |
+| `anl_002_empty_` | no holdings, no trades | 2 |
+| **Total** | | **34 keys** |
+
+---
+
 ## §36B Canonical Checklist
 
 | # | Checklist Item | Status |

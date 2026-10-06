@@ -319,6 +319,21 @@ ANL domain: Performance
 
 **Total: 39 screen items. Target: >= 15. Status: PASS.**
 
+## §6.2 Domain Traceability Summary
+
+| Direction | BC / Module | Produces | Consumes | Cross-checks |
+|---|---|---|---|---|
+| Upstream | SEC | — | Security.currentPrice, marketValue | — |
+| Same | PFL-002 | Portfolio, Position, PerformanceMetrics | Security prices | — |
+| Downstream | TAX | TaxLot (on position close) | realizedGain, costBasis | — |
+| Downstream | ORD | — | Portfolio holdings for SELL validation | — |
+
+## §6.3 I18N Key Coverage
+
+| Prefix | Keys | Count |
+|---|---|---|
+| `pfl_002_` | header, title, label_portfolio_name, label_currency, kpi_total_nav, kpi_total_cost, kpi_total_gain, kpi_gain_pct, kpi_cash_balance, tab_positions, tab_performance, tab_allocation, table_header_symbol, table_header_name, table_header_quantity, table_header_avg_cost, table_header_cost_basis, table_header_current_price, table_header_market_value, table_header_gain, table_header_gain_pct, table_header_allocation, button_add_position, button_close_position, metric_xirr, metric_cagr, metric_sharpe, metric_alpha, metric_beta, metric_max_drawdown, chart_allocation, table_allocation, loading_text, empty_no_positions, error_load_failed | 37 |
+
 ---
 
 ## §36B Canonical Checklist (§6.2)

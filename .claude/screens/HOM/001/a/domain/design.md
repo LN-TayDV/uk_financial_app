@@ -584,6 +584,22 @@ AND Route to CF-02 non-CF adjustment workflow
 | Chứng thực     | Certification         | Certification                 | certification.status                      |
 | Kỳ             | Period                | ReportingPeriod               | currentPeriod.label                       |
 
+## §6.2 Domain Traceability Summary
+
+| Direction | BC / Module | Produces | Consumes | Cross-checks |
+|---|---|---|---|---|
+| Upstream | PFL | — | NAV, UnrealizedGain, Position data | — |
+| Upstream | CFN | — | ROE, ZScore, ROIC, EVA, ICR | — |
+| Upstream | CFN-102 | — | CovenantHeadroomPct | — |
+| Upstream | GOV | — | CertificationStatus | — |
+| Same | HOM-001 | DashboardKPIs, CashShortfall, DecisionAlert | — | — |
+
+## §6.3 I18N Key Coverage
+
+| Prefix | Keys | Count |
+|---|---|---|
+| `hom_001_` | header, label_company, label_period, badge_certified, badge_not_certified, label_cash_position, label_safety_threshold, button_cta_shortfall, label_shortfall_amount, label_breach_date, label_scenario, label_kpi_cash, label_kpi_dso, label_kpi_current_ratio, label_kpi_ccc, label_kpi_headroom, tooltip_cash, tooltip_dso, tooltip_current_ratio, tooltip_ccc, tooltip_headroom, badge_ok, badge_warn, badge_danger, table_col_period, table_col_roe, table_col_dso, table_col_ccc, table_col_cash, chart_caption, alert_title, alert_detail, button_action, label_no_alerts, loading_text, error_load_failed | 36 |
+
 ---
 
 ## §36B Canonical Checklist

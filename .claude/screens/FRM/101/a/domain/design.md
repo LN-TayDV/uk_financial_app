@@ -239,6 +239,20 @@ interface RefreshResult {
 | 34 | errorState | feedback | ErrorState | — | UC-FRM-111 | error | — + retry |
 | 35 | emptyState | feedback | EmptyState | — | UC-FRM-111 | loaded | — |
 
+## §6.2 Domain Traceability Summary
+
+| Direction | BC / Module | Produces | Consumes | Cross-checks |
+|---|---|---|---|---|
+| Upstream | DAT | — | BCTC, NH, AR, AP, VAY data | — |
+| Same | FRM-101 | BienSo catalog (SYSTEM/CALCULATED/USER) | — | FRM-002, FRM-001 |
+| Downstream | FRM-002 | — | BienSo catalog | FRM-102 |
+
+## §6.3 I18N Key Coverage
+
+| Prefix | Keys | Count |
+|---|---|---|
+| `frm_101_` | header, title, filter_loai, filter_nguon, filter_search, column_code, column_name, column_type, column_source, column_unit, column_formula, column_value, column_period, button_add, button_edit, button_refresh, label_refreshed_at, error_circular_ref, warning_readonly, button_save, button_cancel, empty_no_variables, loading_text | 23 |
+
 ---
 
 ## §36B Canonical Checklist

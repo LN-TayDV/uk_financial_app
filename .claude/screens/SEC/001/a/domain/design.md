@@ -298,6 +298,27 @@ PriceHistory entity
 
 ---
 
+## §6.2 Domain Traceability Summary
+
+| Direction | BC / Module | Produces | Consumes | Cross-checks |
+|---|---|---|---|---|
+| Upstream | External market data feed | PriceQuoteVO, Security.currentPrice | — | — |
+| Same | SEC domain | Security, PriceHistory, Watchlist | Security, PriceHistory | BR-SEC-007 |
+| Downstream | PFL domain | Security.currentPrice (NAV calc) | — | Market value |
+| Downstream | ORD domain | Security (securityId FK) | — | Order validation |
+| Downstream | ANL domain | PriceHistory (returns, beta, volatility) | — | Analytics |
+| Downstream | TAX domain | Security.price (TaxLot.gainLoss) | — | Tax calc |
+
+---
+
+## §6.3 I18N Key Coverage
+
+| Prefix | Keys | Count |
+|---|---|---|
+| sec_001_ | header, searchBox, searchBtn, exchangeFilter, sectorFilter, assetClassFilter, colSymbol, colName, colExchange, colPrice, colDayChange, colVolume, watchlistBtn, emptyState, errorState, retryBtn | 16 |
+
+---
+
 ## 10. Service Algorithm Index
 
 | ALGO-ID | Service Method | Input | Output | File |

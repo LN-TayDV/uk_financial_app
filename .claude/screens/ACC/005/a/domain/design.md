@@ -278,7 +278,15 @@ ACC-005:
 | **Invariant** | INV-DESC-001..009 (006 deprecated), INV-AGGR-01 | :white_check_mark: PASS |
 | **External Dependency** | CashFlowStatement (usageCount read-model) · CashFlowEntryPicker · DescriptionCodeCache | :white_check_mark: PASS |
 
-### §6.3 I18N Key Coverage
+## §6.2 Domain Traceability Summary
+
+| Direction | BC / Module | Produces | Consumes | Cross-checks |
+|---|---|---|---|---|
+| Upstream | — | — | — | — |
+| Same | ACC-005 | DescriptionCodeBook, DescriptionCode | — | — |
+| Downstream | ACC-001 | DescriptionCodeId | — | CashFlowEntryPicker |
+
+## §6.3 I18N Key Coverage
 
 | i18n Key Prefix | Screen Item | Count |
 |---|---|---|

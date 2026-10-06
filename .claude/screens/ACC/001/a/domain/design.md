@@ -163,7 +163,15 @@ LOCKED_V2: CashFlow[] (locked, read-only) → no edit category
 | **Value Object** | CashTrendVO, MovementType, FlowCategory | :white_check_mark: PASS |
 | **Domain Event** | CashMovementCreated, FlowCategoryChanged | :white_check_mark: PASS |
 
-### §6.3 I18N Key Coverage
+## §6.2 Domain Traceability Summary
+
+| Direction | BC / Module | Produces | Consumes | Cross-checks |
+|---|---|---|---|---|
+| Upstream | DAT (BCTC/Bank) | CashPositionSnapshot, CashFlowStatement | — | — |
+| Same | ACC (Cash Flow) | CashFlowStatement, CashMovement | CashPosition | — |
+| Downstream | HOM | — | CashFlowStatement, netFlow | — |
+
+## §6.3 I18N Key Coverage
 
 | i18n Key Prefix | Screen Item | Count |
 |---|---|---|

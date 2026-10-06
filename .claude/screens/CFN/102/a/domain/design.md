@@ -194,6 +194,21 @@ interface CovenantHeadroomDTO {
 | 34 | errorState | feedback | ErrorState | — | UC-CFO-121 | error | — + retry |
 | 35 | emptyState | feedback | EmptyState | — | UC-CFO-121 | loaded | — |
 
+## §6.2 Domain Traceability Summary
+
+| Direction | BC / Module | Produces | Consumes | Cross-checks |
+|---|---|---|---|---|
+| Upstream | DAT | — | BCTC (ICR, DebtEBITDA, DSCR actuals) | — |
+| Same | CFN-102 | Covenant config, HeadroomPct | ICR, DebtEBITDA, DSCR thresholds | — |
+| Downstream | CFN-002 | — | HeadroomPct, CovenantHeadroomDTO | — |
+| Downstream | HOM | — | CovenantAlert | — |
+
+## §6.3 I18N Key Coverage
+
+| Prefix | Keys | Count |
+|---|---|---|
+| `cfn_102_` | header, title, label_bank_name, label_icr_threshold, label_debt_ebitda_threshold, label_current_ratio_threshold, label_warning_threshold, column_bank, column_metric, column_actual, column_threshold, column_headroom, badge_ok, badge_warning, badge_breach, button_add, button_edit, button_delete, error_duplicate_bank, loading_text, empty_no_covenant | 20 |
+
 ---
 
 ## §36B Canonical Checklist

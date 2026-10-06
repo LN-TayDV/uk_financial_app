@@ -433,6 +433,30 @@ Downstream:
 
 ---
 
+## §6.2 Domain Traceability Summary
+
+| Direction | BC / Module | Produces | Consumes | Cross-checks |
+|---|---|---|---|---|
+| Upstream | PFL (Portfolio) | Holdings, PortfolioAggregate | — | SEC (prices) |
+| Same | ANL-001 | AnalyticsResult, PerformanceMetrics, AllocationMetrics, RiskMetrics | PortfolioAggregate, SEC prices | — |
+| Downstream | ANL-002 | — | PortfolioAnalytics, DriftItem | — |
+
+## §6.3 I18N Key Coverage
+
+| Prefix | Keys | Count |
+|---|---|---|
+| `anl_001_` | header, title, refresh, export, rebalance buttons, KPI labels, period buttons | 15 |
+| `anl_001_tab_` | tab labels: performance, allocation, risk, rebalance | 4 |
+| `anl_001_kpi_` | alpha, beta, totalReturn, ytdReturn, volatility, sharpe, var, maxDD, sortino, trackingError, infoRatio | 11 |
+| `anl_001_holding_` | symbol, weight, value, gainLoss, gainLossPct, sparkline | 6 |
+| `anl_001_alloc_` | category, currentPct, targetPct, drift, value, chart labels | 8 |
+| `anl_001_error_` | loading, empty, retry | 3 |
+| `anl_001_column_` | col headers for holdings and allocation tables | 8 |
+| `anl_001_enum_` | positive/negative/neutral, OVER/UNDER/ON_TARGET | 5 |
+| **Total** | | **60 keys** |
+
+---
+
 ## §36B Canonical Checklist
 
 | # | Checklist Item | Status |

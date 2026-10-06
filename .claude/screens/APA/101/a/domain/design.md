@@ -349,7 +349,31 @@ GET  /api/v1/aging-buckets   → AgingBucketDto[] (readonly catalog)
 | 11 | Screen Traceability — §6.1 with subsections §6.1.1 through §6.1.5 | PASS |
 | 12 | Algorithm Index — §10 with ALGO-APA-012 through ALGO-APA-014 | PASS |
 
-### §6.3 ORD Fee Calculation Verification
+## §6.2 Domain Traceability Summary
+
+| Direction | BC / Module | Produces | Consumes | Cross-checks |
+|---|---|---|---|---|
+| Upstream | — | — | — | — |
+| Same | APA-101 | Partner | — | — |
+| Downstream | APA-001 | Partner, CreditLimit | — | APA-002, APA-003 |
+
+## §6.3 I18N Key Coverage
+
+| Prefix | Keys | Count |
+|---|---|---|
+| `apa_101_` | title | 1 |
+| `apa_101_tab_` | partnerLimits, agingStandard | 2 |
+| `apa_101_btn_` | addPartner, import, save, cancel, edit, delete | 6 |
+| `apa_101_column_` | name, type, creditLimit, paymentDays, discountRate, warningPct | 6 |
+| `apa_101_field_` | name, creditLimit, paymentDays, earlyDiscountRate, warningPct | 5 |
+| `apa_101_bucket_` | label, minDays, maxDays (READONLY) | 3 |
+| `apa_101_type_` | customer, supplier | 2 |
+| `apa_101_validation_` | creditLimitPositive, paymentDaysRange, nameUnique | 3 |
+| `apa_101_empty_` | noPartners | 1 |
+| `apa_101_error_` | load error | 1 |
+| **Total** | | **30 keys** |
+
+## §6.3 ORD Fee Calculation Verification
 
 > Cross-screen consistency check: ORD-002 §36B fee calculation must align with APAR credit limit logic.
 

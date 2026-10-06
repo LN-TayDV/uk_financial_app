@@ -215,6 +215,22 @@ interface PreviewWACCCommand {
 | 27 | errorState | feedback | ErrorState | — | UC-CFO-111 | error | — + retry |
 | 28 | emptyState | feedback | EmptyState | — | UC-CFO-111 | loaded | — |
 
+## §6.2 Domain Traceability Summary
+
+| Direction | BC / Module | Produces | Consumes | Cross-checks |
+|---|---|---|---|---|
+| Upstream | SYS | ThueSuatTNDN (readonly) | — | — |
+| Same | CFN-101 | WACC, Ke, Kd, paramHash | Rf, ERP, Beta, D/V, Rd | GOV (paramHash at CERT) |
+| Downstream | CFN-003 | WACC params | — | — |
+| Downstream | CFN-004 | WACC params | — | — |
+| Downstream | GOV | — | paramHash | WACC lock |
+
+## §6.3 I18N Key Coverage
+
+| Prefix | Keys | Count |
+|---|---|---|
+| `cfn_101_` | header, title, label_rf, label_erp, label_beta, label_dv, label_rd, label_tax_rate, label_wacc_result, label_re_result, label_rds_result, label_param_hash, label_updated_by, label_updated_at, button_save, banner_locked, error_validation_rf, error_validation_erp, error_validation_beta, error_validation_dv, loading_text | 21 |
+
 ---
 
 ## §36B Canonical Checklist

@@ -432,23 +432,32 @@ GET  /api/apar/ar/summary/aging  → Map<AgingBucket, number>
 | 11 | Screen Traceability — §6.1 with subsections §6.1.1 through §6.1.4 | PASS |
 | 12 | Algorithm Index — §10 with ALGO-APA-008 through ALGO-APA-011 | PASS |
 
-### §6.3 I18N Key Coverage
+## §6.2 Domain Traceability Summary
 
-| Screen Item | i18n Key (suggested) |
-|---|---|
-| Page title | `apa.003.title` — "Ghi nhận & Đối soát Thu" |
-| KPI: Tổng thu tháng | `apa.003.kpi.totalReceived` |
-| KPI: Đã đối soát | `apa.003.kpi.totalApplied` |
-| KPI: Chưa đối soát | `apa.003.kpi.totalUnapplied` |
-| KPI: DS KH nợ | `apa.003.kpi.customerDebtCount` |
-| Tab: Phiếu thu | `apa.003.tab.receipts` |
-| Tab: Đối soát | `apa.003.tab.cashApplication` |
-| Tab: Danh sách KH nợ | `apa.003.tab.customerList` |
-| Status OPEN | `apa.003.status.open` |
-| Status FULLY_APPLIED | `apa.003.status.fullyApplied` |
-| Button: Tạo phiếu thu | `apa.003.btn.createReceipt` |
-| Button: Auto Match | `apa.003.btn.autoMatch` |
-| Button: Áp dụng | `apa.003.btn.apply` |
+| Direction | BC / Module | Produces | Consumes | Cross-checks |
+|---|---|---|---|---|
+| Upstream | APA-001 | AROpenItem | — | APA-101 (Partner) |
+| Upstream | APA-101 | Partner, Customer | — | — |
+| Same | APA-003 | PaymentReceipt, ReceiptLine, WriteOff | AROpenItem, Partner | — |
+| Downstream | APA-001 | — | AROpenItem (update/remove) | — |
+| Downstream | ACC-001 | — | PaymentReceipt (cash inflow) | — |
+
+## §6.3 I18N Key Coverage
+
+| Prefix | Keys | Count |
+|---|---|---|
+| `apa_003_` | title, asOf | 2 |
+| `apa_003_kpi_` | totalReceived, totalApplied, totalUnapplied, customerDebtCount | 4 |
+| `apa_003_tab_` | receipts, cashApplication, customerList | 3 |
+| `apa_003_column_` | receiptNumber, customerName, receiptDate, amount, status | 5 |
+| `apa_003_status_` | open, fullyApplied, partial, closed | 4 |
+| `apa_003_btn_` | createReceipt, autoMatch, apply, undo, writeOff, cancel, postGl | 7 |
+| `apa_003_field_` | customerSearch, openAmount, appliedAmount, unappliedAmount, paymentMethod | 5 |
+| `apa_003_error_` | empty, error, retry | 3 |
+| `apa_003_toast_` | success, error | 2 |
+| `apa.payment_method._` | cash, bankTransfer, cheque, card (shared) | 4 |
+| `apa.write_off_reason._` | dispute, badDebt, courtesy | 3 |
+| **Total** | | **42 keys** |
 
 ---
 

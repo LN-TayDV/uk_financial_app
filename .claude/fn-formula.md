@@ -84,7 +84,7 @@ Equity → EV − MV_Debt + Excess Cash
 ```
 Large non-financial  → wacccalc.xlsx  Sheet: Synthetic rating  Range: A18:D33
 Small / risky        → wacccalc.xlsx  Sheet: Synthetic rating  Range: A38:D52
-Infrastructure       → capstru.xlsx   Sheet: Default Spreads    Range: A52:D66
+Infrastructure       → capstruo.xlsx   Sheet: Default Spreads    Range: A52:D66
 ```
 
 **ICR → Rating chain:** `wacccalc` Type 1 = large mfg/non-fin · `capstruo` Type 3 = large financial
@@ -301,15 +301,7 @@ XIRR/IRR         → Financial method (not inverse NPV)
 ```
 G-01  MV_Debt = PV(Interest, Maturity, Kd)     HIGH    PV() not in FormulaCatalog
 G-05  Multi-business β_U = Σ w_i×β_i          MEDIUM  Unlevering not in inputs sheet
-G-08  Operating Lease → WACC bridge             HIGH    BA: VAS / IFRS 16 / Damodaran
-G-28  LBO IRR                                  HIGH    lboval.xlsx extraction needed
+G-08  Operating Lease → WACC bridge             ✅ RESOLVED  leaseAdjustedWacc() in cost_of_capital_formulas.py
+G-28  LBO IRR                                  HIGH    lboval.xlsx extraction complete but not in catalog
 G-50  Merton σ_V from σ_E                     MEDIUM  equity.xlsx only 17 formulas
-```
-
-**Operating Lease BA decision required:**
-```
-A: VAS        — rent = expense, no debt adjustment
-B: IFRS 16    — ROU + liability on BS
-C: Damodaran  — analytical PV adjustment only
-D: Support all three (configurable)
 ```

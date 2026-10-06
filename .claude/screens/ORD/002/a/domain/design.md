@@ -338,6 +338,22 @@ interface OrderResponse {
 | 39 | errorState | feedback | ErrorState | — | UC-ORD-002 | error | — + retry |
 | 40 | notFoundState | feedback | NotFoundState | — | UC-ORD-002 | loaded | — |
 
+## §6.2 Domain Traceability Summary
+
+| Direction | BC / Module | Produces | Consumes | Cross-checks |
+|---|---|---|---|---|
+| Upstream | PFL | — | Portfolio details | — |
+| Upstream | SEC | — | Security price, symbol | — |
+| Same | ORD-002 | Order, Fill, Fee | Portfolio, Security | — |
+| Downstream | PFL | — | Position updated | — |
+| Downstream | ACC | CashMovement | — | — |
+
+## §6.3 I18N Key Coverage
+
+| Prefix | Keys | Count |
+|---|---|---|
+| `ord_002_` | header, title, label_order_id, label_order_number, label_status, label_side, label_symbol, label_portfolio, label_type, label_quantity, label_price, label_total_amount, label_filled_amount, label_fee, label_created_at, label_updated_at, label_executed_at, label_filled_quantity, label_remaining_quantity, table_header_fill_id, table_header_fill_qty, table_header_fill_price, table_header_fill_amount, table_header_fill_fee, table_header_fill_time, badge_pending, badge_partial, badge_filled, badge_cancelled, badge_rejected, button_cancel, button_modify, badge_buy, badge_sell, badge_market, badge_limit, progress_label, check_balance, check_position, empty_no_fills, loading_text, error_load_failed, error_not_found, button_back | 44 |
+
 ---
 
 ## §36B Canonical Checklist

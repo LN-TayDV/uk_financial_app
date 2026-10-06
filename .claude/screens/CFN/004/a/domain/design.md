@@ -220,6 +220,20 @@ interface SimulateResult {
 | 34 | errorState | feedback | ErrorState | — | UC-CFO-041 | error | — + retry |
 | 35 | emptyState | feedback | EmptyState | — | UC-CFO-041 | loaded | — |
 
+## §6.2 Domain Traceability Summary
+
+| Direction | BC / Module | Produces | Consumes | Cross-checks |
+|---|---|---|---|---|
+| Upstream | DAT | — | BCTC (DSO/DPO baseline) | — |
+| Same | CFN-004 | WACCMoPhong, FCFEMoPhong, APV, HeatmapNhay | WACC (SET-CFN-101), BCTC data | — |
+| Downstream | GOV | — | APVComputed, paramHash | — |
+
+## §6.3 I18N Key Coverage
+
+| Prefix | Keys | Count |
+|---|---|---|
+| `cfn_004_` | header, title, tab_wc_sim, tab_capital, tab_saved, label_dso, label_dpo, label_leverage, label_baseline, label_roe_sim, label_wacc_sim, label_fcfe_sim, label_spread, button_simulate, button_run_apv, button_save_plan, tooltip_sensitivity, tooltip_stress, empty_no_plans, loading_text | 20 |
+
 ---
 
 ## §36B Canonical Checklist

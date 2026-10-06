@@ -191,7 +191,15 @@ CashFlowExportCompleted event → ACC-001 modal close
 | **Invariant** | INV-EXP-001..006 | :white_check_mark: PASS |
 | **External Dependency** | ACC-001a (source data), ExportHistoryService (audit log) | :white_check_mark: PASS |
 
-### §6.3 I18N Key Coverage
+## §6.2 Domain Traceability Summary
+
+| Direction | BC / Module | Produces | Consumes | Cross-checks |
+|---|---|---|---|---|
+| Upstream | ACC-001 | CashFlowStatement | — | — |
+| Same | ACC-003 | ExportResponse | CashFlowStatement | — |
+| Downstream | — | — | — | — |
+
+## §6.3 I18N Key Coverage
 
 | i18n Key Prefix | Screen Item | Count |
 |---|---|---|

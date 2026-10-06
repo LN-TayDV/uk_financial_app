@@ -230,6 +230,21 @@ BC-14 lineage:
 
 **Total: 27 screen items. Target: >= 20. Status: PASS.**
 
+## §6.2 Domain Traceability Summary
+
+| Direction | BC / Module | Produces | Consumes | Cross-checks |
+|---|---|---|---|---|
+| Upstream | SEC | — | Security.currentPrice | — |
+| Same | PFL-001 | Portfolio (NAV, UnrealizedGain) | Security prices | — |
+| Downstream | HOM | DashboardKPIs | NAV, unrealizedGain, pendingOrders | — |
+| Downstream | ORD | — | Portfolio holdings, cash balance | — |
+
+## §6.3 I18N Key Coverage
+
+| Prefix | Keys | Count |
+|---|---|---|
+| `pfl_001_` | header, title, table_header_name, table_header_currency, table_header_status, table_header_nav, table_header_unrealized_gain, table_header_gain_pct, badge_active, badge_inactive, badge_archived, kpi_total_nav, kpi_total_gain, kpi_portfolio_count, button_create, button_edit, button_delete, button_sort_nav, button_sort_gain, filter_status, empty_no_portfolios, loading_text, error_load_failed | 23 |
+
 ---
 
 ## §36B Canonical Checklist (§6.2)

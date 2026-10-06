@@ -98,3 +98,23 @@
 |-----------------------|-------------------------|
 | `PreferenceUpdated`   | User changed setting     |
 | `SystemSettingUpdated`| Admin changed system set |
+
+---
+
+## §6.2 Domain Traceability Summary
+
+| Direction | BC / Module | Produces | Consumes | Cross-checks |
+|---|---|---|---|---|
+| Upstream | None | — | — | — |
+| Same | SET domain | Setting categories (general, display, notification, security) | — | — |
+| Downstream | SET-001/b (Profile) | UserProfileVO | — | User profile |
+| Downstream | SET-001/c (Notifications) | NotificationPreferencesVO | — | Notification prefs |
+| Downstream | SET-001/d (Security) | TwoFactorSettingsVO, SessionVO[] | — | Security settings |
+
+---
+
+## §6.3 I18N Key Coverage
+
+| Prefix | Keys | Count |
+|---|---|---|
+| set_001a_ | header, settings.general, settings.display, settings.notification, settings.security | 5 |
