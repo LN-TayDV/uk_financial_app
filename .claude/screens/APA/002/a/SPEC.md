@@ -34,12 +34,12 @@ và tối ưu dòng tiền**.
 
 ```
 ┌─ Ngày snapshot: [30/06/2026]  Dải: [24 tháng ▼] ───────────────────────────────┐
-│ [Xuất lịch thanh toán] [Đưa vào giả định CF-02]         [Giải thích kỳ trả nợ] [Xem dữ liệu nguồn] │
-│ KPI: Tổng phải trả | Kỳ trả nợ bình quân | Tiết kiệm chiết khấu sớm | Đến hạn 7 ngày │
-│ Chip aging AP: [Tất cả] [Trong hạn] [1–30] [31–60] [61–90] [Hơn 90]             │
+│ [Xuất lịch thanh toán] [Đưa vào giả định dòng tiền]        [Giải thích DPO] [Xem dữ liệu nguồn] │
+│ KPI: Tổng phải trả | Số ngày phải trả bình quân | Tiết kiệm chiết khấu sớm | Đến hạn trong 7 ngày │
+│ Chip aging AP: [Tất cả] [Trong hạn] [1–30 ngày quá hạn] [31–60 ngày quá hạn] [61–90 ngày quá hạn] [Trên 90 ngày quá hạn]             │
 ├─ Lịch thanh toán tuần này ───────────────────────────────────────────────────────┤
-├─ Kỳ trả nợ 24 tháng: Kỳ | Kỳ trả nợ | Thay đổi | Cùng kỳ năm ngoái | Đã chứng thực ─┤
-├─ Kỳ trả nợ + Cơ cấu tuổi nợ (chart) ─────────────────────────────────────────────┤
+├─ Số ngày phải trả bình quân 24 tháng: Kỳ | Số ngày phải trả | Thay đổi | Cùng kỳ năm ngoái | Đã xác minh ─┤
+├─ Số ngày phải trả bình quân + Nhóm quá hạn (chart) ────────────────────────────────────────────────┤
 ```
 
 ## 5. Trường & control
@@ -47,7 +47,7 @@ và tối ưu dòng tiền**.
 | Mã               | Nhãn VN user           | Kiểu   | BB | Nguồn / Ghi chú               |
 |------------------|------------------------|--------|:--:|-------------------------------|
 | `TongPhaiTra`    | Tổng phải trả           | Tiền   |    |                               |
-| `DPO`            | Kỳ trả nợ bình quân    | Ngày   |    | DPO VO — số ngày trả nợ BQ   |
+| `DPO`            | Số ngày phải trả bình quân | Ngày   |    | DPO VO — số ngày phải trả BQ   |
 | `TietKiemCKSom`  | Tiết kiệm chiết khấu sớm | Tiền   |    | Mô phỏng SET-APAR             |
 | `LichTuan`       | Lịch tuần               | Grid   |    | Feed CF-02                    |
 | `TuKy` / `DenKy` | Dải thời gian          | Period | ✓  | 24 tháng                      |
@@ -225,9 +225,9 @@ interface APScheduleResponse {
 | Nút                          | Kết quả                  | Quyền |
 |------------------------------|--------------------------|-------|
 | **Xuất lịch thanh toán**     | Excel/PDF                | CFO   |
-| **Đưa vào giả định CF-02**   | Deep-link / flag feed    | CFO   |
+| **Đưa vào giả định dòng tiền** | Deep-link / flag feed    | CFO   |
 | **Chip tuổi nợ**             | Lọc aging AP             | CFO   |
-| **Giải thích kỳ trả nợ**     | UI-EXPLAIN               | Xem   |
+| **Giải thích DPO**          | UI-EXPLAIN | Xem   |
 | **Xem dữ liệu nguồn**        | DATA-04 AP               | KTT   |
 
 ## 9. Quy tắc & validation
@@ -401,7 +401,7 @@ interface APScheduleResponse {
 
 | State            | Copy VN                              |
 |------------------|--------------------------------------|
-| Chưa AP          | *"Chưa nạp phải trả mở."*            |
+| Chưa AP          | *"Chưa có dữ liệu phải trả."*            |
 | Tuần không có HĐ | *"Không có khoản đến hạn tuần này."* |
 
 ## 11. UAT tối thiểu
@@ -409,7 +409,7 @@ interface APScheduleResponse {
 | ID            | Given         | When     | Then                      |
 |---------------|---------------|----------|---------------------------|
 | UAT-APAR02-01 | AP + 24M      | Mở       | DPO bảng + chart 5 bucket |
-| UAT-APAR02-02 | Đưa vào CF-02 | Bấm      | CF-02 chi có AP           |
+| UAT-APAR02-02 | Đưa vào giả định dòng tiền | Bấm      | CF-02 chi có AP           |
 | UAT-APAR02-03 | CK sớm 2%     | Hiển thị | Tiết kiệm mô phỏng        |
 | UAT-APAR02-04 | Xuất lịch     | PDF      | Có NCC + hạn              |
 | UAT-APAR02-05 | Σ AP aging    | Validate | = Tổng AP ±1₫             |
@@ -418,7 +418,7 @@ interface APScheduleResponse {
 
 | # | Thiếu                          | Mức | Đề xuất                   |
 |---|--------------------------------|:---:|----------------------------|
-| 1 | UX confirm *Đưa vào CF-02*     | P1  | P1-6 gap — cần thêm confirm dialog |
+| 1 | UX confirm *Đưa vào giả định dòng tiền*     | P1  | P1-6 gap — cần thêm confirm dialog |
 | 2 | Xuất lịch: format PDF vs Excel  | P2  | Confirm format trước khi export |
 | 3 | CERT status: BA confirm         | P2  | TBD per domain/design.md §4 |
 
@@ -434,37 +434,59 @@ interface APScheduleResponse {
 
 ## §13 I18N Keys
 
-| Key | Label |
-|---|---|
-| APA002_1 | Tổng phải trả |
-| APA002_2 | Kỳ trả nợ bình quân |
-| APA002_3 | Kỳ trả nợ cùng kỳ |
-| APA002_4 | Tiết kiệm CK sớm |
-| APA002_5 | Đến hạn 7 ngày |
-| APA002_6 | Nhà cung cấp |
-| APA002_7 | Hạn thanh toán |
-| APA002_8 | Số tiền |
-| APA002_9 | % Trả sớm |
-| APA002_10 | Tiết kiệm được |
-| APA002_11 | Trong hạn |
-| APA002_12 | 1–30 ngày |
-| APA002_13 | 31–60 ngày |
-| APA002_14 | 61–90 ngày |
-| APA002_15 | Trên 90 ngày |
-| APA002_16 | Xuất lịch thanh toán |
-| APA002_17 | Đưa vào giả định CF-02 |
-| APA002_18 | Giải thích kỳ trả nợ |
-| APA002_19 | Xem dữ liệu nguồn |
-| APA002_20 | Chưa nạp phải trả mở. |
-| APA002_21 | Không có khoản đến hạn tuần này. |
-| APA002_22 | Dữ liệu tươi |
-| APA002_23 | Dữ liệu cũ hơn 1 ngày |
-| APA002_24 | Dữ liệu lỗi thời |
-| APA002_25 | Lỗi tạo snapshot |
-| APA002_26 | Chưa có dữ liệu |
-| APA002_27 | Kỳ |
-| APA002_28 | Kỳ trả nợ |
-| APA002_29 | Thay đổi |
-| APA002_30 | Cùng kỳ năm ngoái |
-| APA002_31 | Chứng thực |
-| APA002_32 | Thử lại |
+> SoT: `i18n/vi.json` + `i18n/en.json` (50 keys). Đã review i18n business-grade (2026-10-07):
+> DPO = "Số ngày phải trả bình quân" (không "kỳ trả nợ"); bucket là **ngày quá hạn** (DPd);
+> action feed CF-02 = "Đưa vào giả định dòng tiền" (CF-02 = Dự báo dòng tiền, data vào giả định, không phải kế hoạch).
+
+| Key | Vietnamese | English |
+|---|---|---|
+| APA002_1 | Phải trả & Lịch đến hạn | Accounts Payable & Due Dates |
+| APA002_2 | Tính đến ngày | As of date |
+| APA002_3 | Dải thời gian | Time range |
+| APA002_4 | 24 tháng | 24 months |
+| APA002_5 | 12 tháng | 12 months |
+| APA002_6 | Tổng phải trả | Total payables |
+| APA002_7 | Số ngày phải trả bình quân | Days payable outstanding |
+| APA002_8 | Tiết kiệm chiết khấu sớm | Early payment discount savings |
+| APA002_9 | Đến hạn trong 7 ngày | Due within 7 days |
+| APA002_10 | ngày | days |
+| APA002_11 | Tất cả | All |
+| APA002_12 | Trong hạn | Current |
+| APA002_13 | 1–30 ngày quá hạn | 1–30 days past due |
+| APA002_14 | 31–60 ngày quá hạn | 31–60 days past due |
+| APA002_15 | 61–90 ngày quá hạn | 61–90 days past due |
+| APA002_16 | Trên 90 ngày quá hạn | Over 90 days past due |
+| APA002_17 | Nhà cung cấp | Supplier |
+| APA002_18 | Hợp đồng | Contract |
+| APA002_19 | Hạn thanh toán | Due date |
+| APA002_20 | Số tiền | Amount |
+| APA002_21 | % chiết khấu trả sớm | % early payment discount |
+| APA002_22 | Tiết kiệm được | Savings |
+| APA002_23 | Lịch thanh toán tuần này | Payment schedule this week |
+| APA002_24 | Kỳ | Period |
+| APA002_25 | Số ngày phải trả | Days payable |
+| APA002_26 | Thay đổi | Change |
+| APA002_27 | Cùng kỳ năm ngoái | Same period last year |
+| APA002_28 | Đã xác minh | Verified |
+| APA002_29 | Số ngày phải trả bình quân — 24 tháng | Days Payable Outstanding — 24 months |
+| APA002_30 | Số ngày phải trả bình quân & Nhóm quá hạn | Days Payable Outstanding & Past Due Aging |
+| APA002_31 | Xuất lịch thanh toán | Export payment schedule |
+| APA002_32 | Đưa vào giả định dòng tiền | Add to cash flow assumptions |
+| APA002_33 | Số ngày phải trả bình quân (DPO) là gì? | What is days payable outstanding (DPO)? |
+| APA002_34 | Xem dữ liệu nguồn | View source data |
+| APA002_35 | Đang tải dữ liệu… | Loading data… |
+| APA002_36 | Không thể tải dữ liệu. Vui lòng thử lại. | Cannot load data. Please try again. |
+| APA002_37 | Thử lại | Retry |
+| APA002_38 | Chưa có dữ liệu phải trả. | No payables data yet. |
+| APA002_39 | Không có khoản đến hạn tuần này. | No items due this week. |
+| APA002_40 | Chọn kỳ khác để kiểm tra. | Select another period to check. |
+| APA002_41 | Cùng kỳ năm ngoái | Same period last year |
+| APA002_42 | Dữ liệu mới nhất | Up to date |
+| APA002_43 | Dữ liệu cũ hơn 1 ngày | Older than 1 day |
+| APA002_44 | Dữ liệu lỗi thời | Stale |
+| APA002_45 | Tạo dữ liệu thất bại | Data generation failed |
+| APA002_46 | Chưa có dữ liệu | No data |
+| APA002_47 | Hóa đơn | Invoice |
+| APA002_48 | Quá hạn (ngày) | Days past due |
+| APA002_49 | Giải thích DPO | Explain DPO |
+| APA002_50 | Làm mới | Refresh |

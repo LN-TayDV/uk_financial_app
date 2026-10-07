@@ -47,6 +47,7 @@ Implement domain layer + UI layer cho mỗi screen, dựa trên:
 ✅ SPEC.md §9 có State Machine
 ✅ domain/design.md tồn tại
 ✅ domain/service/ALGO-*.md tồn tại
+✅ SCREEN_DESIGN_LANGUAGE.md (cùng thư mục skill) đã nạp — UI design SoT
 ```
 
 ## IMPLEMENTATION FLOW
@@ -62,17 +63,22 @@ Implement domain layer + UI layer cho mỗi screen, dựa trên:
    d. Đọc entity/design.md → entity/VO/enum TypeScript
    e. Đọc domain/design.md §2 → Domain Events
 
-   UI LAYER (từ SPEC):
-   f. Đọc SPEC.md §4 → Vue component từ wireframe
-   g. Đọc SPEC.md §9 → store với state machine
-   h. Đọc SPEC.md §13 → bind i18n keys
-   i. Đọc SPEC.md §10 §36A → wire each screen item to domain
+    UI LAYER (từ SPEC):
+    f. Đọc SPEC.md §4 → Vue component từ wireframe
+       (wireframe phải đúng SDL pattern — xem SCREEN_DESIGN_LANGUAGE.md §VII/§VIII)
+    g. Đọc SPEC.md §9 → store với state machine
+    h. Đọc SPEC.md §13 → bind i18n keys
+    i. Đọc SPEC.md §10 §36A → wire each screen item to domain
+    j. Áp dụng SCREEN_DESIGN_LANGUAGE.md: zone (Z-CMD/Z-SUB/Z-WORK/Z-AUX),
+       glyph ([PRI]/[DES]/[SEC]/[NEW]/[NAV]/[RUN]), control semantic (R11–R18),
+       button priority (R24–R26), enablement (R36–R39)
+    ❌ KHÔNG: invent layout khi đã có SDL pattern (R03)
 
-   DOMAIN → UI TRACE:
-   j. Mỗi KPI → ALGO output field
-   k. Mỗi table column → ALGO output field
-   l. Mỗi chart → ALGO output field
-   m. Mỗi filter → ALGO input field
+    DOMAIN → UI TRACE:
+    k. Mỗi KPI → ALGO output field
+    l. Mỗi table column → ALGO output field
+    m. Mỗi chart → ALGO output field
+    n. Mỗi filter → ALGO input field
 
 3. Update MATRIX.md uk-code = DONE
 ```
@@ -125,6 +131,10 @@ view/{CTX}/{NNN}/
 | Rule | Level |
 |---|---|
 | HTML mock = blueprint | M |
+| SDL pattern trước khi invent layout (SCREEN_DESIGN_LANGUAGE.md) | M |
+| Zone semantics: Z-CMD/Z-SUB/Z-WORK/Z-AUX + dialog BODY/CMD | M |
+| Button order: PRI→DES; dialog PRI→Cancel | M |
+| Control selection theo data semantic (R11–R18) | M |
 | Container vs presentational separation | M |
 | Store wrap service (no direct service call) | M |
 | All text = i18n key | M |
@@ -133,6 +143,22 @@ view/{CTX}/{NNN}/
 | Unit test for domain service (from ALGO) | M |
 | Component test for UI | M |
 | Domain → ALGO → screen item trace | M |
+
+## UI DESIGN FOUNDATION
+
+```
+SCREEN_DESIGN_LANGUAGE.md (cùng thư mục) = SoT duy nhất cho UI design.
+Thống nhất từ archive/docs/ui-reference/ (2 file) — archive originals = history.
+
+Khi code UI layer:
+✅ PHẢI: xác định Pattern (SDL-A…I) trước khi vẽ/wireframe component
+✅ PHẢI: wireframe không chứa framework class / API / DB name
+✅ PHẢI: [PRI] enable khi valid; [DES] khi selected + authorized
+✅ PHẢI: search-run thuộc Work/Aux, không mặc định Z-CMD
+❌ KHÔNG: bắt đầu từ component — bắt đầu từ task → hierarchy → pattern → wireframe → binding
+❌ KHÔNG: business rule / persist trong UI (R44)
+❌ KHÔNG: phá rule âm thầm — exception phải ghi Exception/Reason/Impact/Alternative (R04)
+```
 
 ## STOP CONDITION
 

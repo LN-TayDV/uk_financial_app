@@ -180,6 +180,32 @@ interface CompareResult {
 | GET/POST | `/cfo/projects`          |
 | GET      | `/settings/cfo/wacc`     |
 
+## §13 I18N Keys
+
+| Key | Label |
+|---|---|
+| CFN003A_1 | Tính toán |
+| CFN003A_2 | Lưu dự án |
+| CFN003A_3 | So sánh dự án |
+|CFN003A_4|Giải thích|
+| CFN003A_5 | Giá trị |
+| CFN003A_6 | Không áp dụng |
+|CFN003A_7|Độ mịn · Dải kỳ|
+| CFN003A_8 | Bảng |
+|CFN003A_9|Biểu đồ|
+|CFN003A_10|Phương pháp|
+|CFN003A_11|Danh sách|
+|CFN003A_12|Không tính được Tỷ suất hoàn vốn nội bộ — kiểm tra dòng tiền.|
+| CFN003A_13 | Tải |
+| CFN003A_14 | Thử lại |
+| CFN003A_15 | Đóng |
+| CFN003A_16 | Đang tải... |
+| CFN003A_17 | Không có dữ liệu |
+| CFN003A_18 | Đã xảy ra lỗi |
+
+**§13 total: 18 keys. Format: `{BC}_{N}`. Status: PASS.**
+
+
 ## 10. Empty / Error / Stale
 
 | State            | Copy VN                                       |

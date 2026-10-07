@@ -207,7 +207,7 @@ Schema: IMPORT-SCHEMAS §5 · `bank_cash.json`.
 | Key | Label |
 |---|---|
 | DAT003_1 | Cập nhật đến |
-| DAT003_2 | Import CSV/JSON |
+|DAT003_2|Nhập CSV/JSON|
 | DAT003_3 | Feed NH |
 | DAT003_4 | Tổng khả dụng |
 | DAT003_5 | Lệch BCTC |
@@ -226,8 +226,8 @@ Schema: IMPORT-SCHEMAS §5 · `bank_cash.json`.
 | DAT003_18 | Số dư sau GD |
 | DAT003_19 | Xuất lỗi |
 | DAT003_20 | Chưa liên kết TK |
-| DAT003_21 | Stale |
-| DAT003_22 | Import lỗi |
+|DAT003_21|Lỗi thời|
+|DAT003_22|Nhập lỗi|
 
 ## 14. Liên kết
 

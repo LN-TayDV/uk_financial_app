@@ -170,6 +170,50 @@ INITIAL (tab mounted)
 
 ---
 
+## §13 I18N Keys
+
+| Key | Label |
+|---|---|
+| SEC002B_1 | Đường |
+| SEC002B_2 | Nến |
+| SEC002B_3 | Cột |
+|SEC002B_4|Tất cả|
+| SEC002B_5 | Biểu đồ đường thể hiện giá theo thời gian |
+| SEC002B_6 | Mục màn hình |
+|SEC002B_7|Loại biểu đồ: Đường|
+|SEC002B_8|Loại biểu đồ: Nến|
+|SEC002B_9|Loại biểu đồ: Cột|
+|SEC002B_10|Kỳ: 1 ngày|
+|SEC002B_11|Kỳ: 1 tuần|
+|SEC002B_12|Kỳ: 1 tháng|
+|SEC002B_13|Kỳ: 3 tháng|
+|SEC002B_14|Kỳ: 6 tháng|
+|SEC002B_15|Kỳ: 1 năm|
+|SEC002B_16|Kỳ: Tất cả|
+|SEC002B_17|Biểu đồ diện tích|
+| SEC002B_18 | Tooltip di chuột |
+|SEC002B_19|Khối lượng|
+|SEC002B_20|Đang tải|
+|SEC002B_21|Lỗi|
+|SEC002B_22|Phương pháp|
+|SEC002B_23|Kỳ|
+| SEC002B_24 | 1 ngày, 5 phút |
+| SEC002B_25 | 1 tuần, 30 phút |
+| SEC002B_26 | 1 tháng, ngày |
+| SEC002B_27 | 3 tháng, ngày |
+| SEC002B_28 | 6 tháng, ngày |
+| SEC002B_29 | 1 năm, ngày |
+| SEC002B_30 | Toàn bộ lịch sử, tuần |
+| SEC002B_31 | Tải |
+| SEC002B_32 | Thử lại |
+| SEC002B_33 | Đóng |
+| SEC002B_34 | Đang tải... |
+| SEC002B_35 | Không có dữ liệu |
+| SEC002B_36 | Đã xảy ra lỗi |
+
+**§13 total: 36 keys. Format: `{BC}_{N}`. Status: PASS.**
+
+
 ## 10. Empty / Loading / Error
 
 | State       | UX                                                                      |

@@ -154,8 +154,8 @@ interface SystemSpineConfigDTO {
 
 | Key | Label |
 |---|---|
-| TSX102_1 | Period spine & Horizon hệ thống |
-| TSX102_2 | Period spine hệ thống |
+|TSX102_1|Kỳ báo cáo spine & Dải kỳ hệ thống|
+|TSX102_2|Kỳ báo cáo spine hệ thống|
 | TSX102_3 | Max tháng lịch sử |
 | TSX102_4 | Max năm lịch sử |
 | TSX102_5 | Tháng NT bắt đầu |

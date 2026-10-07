@@ -444,6 +444,35 @@ Step1 ──[Next]──→ Step2 ──[Next]──→ Step3 ──[Submit]─�
 
 ---
 
+## §13 I18N Keys
+
+| Key | Label |
+|---|---|
+| GOV001A_1 | Thành phần |
+| GOV001A_2 | Chế độ tab |
+| GOV001A_3 | Nhấn chuột |
+| GOV001A_4 | Mục checklist |
+| GOV001A_5 | Nút Tiếp theo |
+| GOV001A_6 | Nút Quay lại |
+| GOV001A_7 | Thay đổi |
+| GOV001A_8 | Chấp nhận ô lỗi thời |
+| GOV001A_11 | Xác nhận mở lại kỳ |
+| GOV001A_13 | Nút Thử lại |
+| GOV001A_14 | Loại mục |
+| GOV001A_15 | Trạng thái đang tải |
+| GOV001A_16 | Trạng thái lỗi |
+| GOV001A_17 | Trạng thái xử lý |
+| GOV001A_18 | Trạng thái trống |
+| GOV001A_19 | Tải |
+| GOV001A_20 | Thử lại |
+| GOV001A_21 | Đóng |
+| GOV001A_22 | Đang tải... |
+| GOV001A_23 | Không có dữ liệu |
+| GOV001A_24 | Đã xảy ra lỗi |
+
+**§13 total: 24 keys. Format: `{BC}_{N}`. Status: PASS.**
+
+
 ## 10. API / dữ liệu
 
 ### 9.1 Endpoints

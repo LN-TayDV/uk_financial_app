@@ -175,18 +175,19 @@ interface ValidationResultDTO {
 |---|---|
 | DAT102_1 | Chế độ kế toán |
 | DAT102_2 | Bảng map BCTC |
-| DAT102_3 | Pack field rules |
+| DAT102_3 | Quy tắc trường pack |
 | DAT102_4 | Mã nội bộ |
 | DAT102_5 | Nhãn |
 | DAT102_6 | Cột file |
 | DAT102_7 | Mã dòng TT |
 | DAT102_8 | Bắt buộc pack |
-| DAT102_9 | Import map |
+|DAT102_9|Nhập map|
 | DAT102_10 | Lưu |
 | DAT102_11 | Hủy |
 | DAT102_12 | Tính WC từ CA−CL |
 | DAT102_13 | Chưa map |
 | DAT102_14 | Xung đột cột |
+| DAT102_15 | Chưa có dữ liệu |
 
 ## 14. Liên kết
 

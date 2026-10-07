@@ -416,9 +416,9 @@ UID-001 does not create new KPIs — it only displays metadata and lineage from 
 
 | Key | Label |
 |---|---|
-| UID001_1 | Giải thích KPI |
+|UID001_1|Giải thích Chỉ số tài chính|
 | UID001_2 | Đóng |
-| UID001_3 | KPI Name |
+|UID001_3|Chỉ số tài chính Tên|
 | UID001_4 | Công thức |
 | UID001_5 | Giá trị |
 | UID001_6 | Đơn vị |
@@ -433,10 +433,10 @@ UID-001 does not create new KPIs — it only displays metadata and lineage from 
 | UID001_15 | Công thức |
 | UID001_16 | Dòng tính toán |
 | UID001_17 | Bước {n} |
-| UID001_18 | Không thể tải giải thích KPI |
+|UID001_18|Không thể tải giải thích Chỉ số tài chính|
 | UID001_19 | Thử lại |
-| UID001_20 | Đang tải giải thích KPI... |
-| UID001_21 | Không tìm thấy KPI |
+|UID001_20|Đang tải giải thích Chỉ số tài chính...|
+|UID001_21|Không tìm thấy Chỉ số tài chính|
 | UID001_22 | Xem chi tiết |
 
 **§13 total: 22 keys. Format: `{BC}_{N}`. Status: PASS.**

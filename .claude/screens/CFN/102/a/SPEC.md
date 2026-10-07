@@ -180,7 +180,29 @@ interface HeadroomResultDTO {
 | 1 | Multi HĐ vay / NH | P1  | Phase 1.1   |
 | 2 | **CRUD layout**   | P0  | §4 invented |
 
-## 13. Liên kết
+## §13 I18N Keys
+
+| Key | Label |
+|---|---|
+| CFN102_1 | Danh sách covenant theo NH cho vay |
+| CFN102_2 | Ngân hàng cho vay |
+| CFN102_3 | ICR tối thiểu |
+| CFN102_4 | Nợ/EBITDA tối đa |
+| CFN102_5 | Hệ số thanh toán TT |
+| CFN102_6 | Ngưỡng cảnh báo |
+| CFN102_7 | Sửa |
+| CFN102_8 | Xóa |
+| CFN102_9 | Thêm covenant |
+| CFN102_10 | Lưu |
+| CFN102_11 | Hủy |
+| CFN102_12 | VD ≥ 2,0 |
+| CFN102_13 | VD ≤ 3,5 |
+| CFN102_14 | VD ≥ 1,2 |
+| CFN102_15 | 90% → vàng HOME |
+
+---
+
+## 14. Liên kết
 
 - Parent: [05-phan-he-phan-tich-cfo.md](../../05-phan-he-phan-tich-cfo.md)
 - HOME: [HOME-00.md](../HOME-00/)

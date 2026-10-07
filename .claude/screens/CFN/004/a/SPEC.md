@@ -181,6 +181,31 @@ interface ComparisonResult {
 | POST   | `/cfo/command/save-plan` |
 | GET    | `/cfo/command/plans`     |
 
+## §13 I18N Keys
+
+| Key | Label |
+|---|---|
+|CFN004A_1|Phân tích what-if vốn lưu động|
+| CFN004A_2 | Chạy |
+| CFN004A_3 | Lưu kế hoạch |
+| CFN004A_4 | So sánh |
+| CFN004A_5 | Giá trị |
+|CFN004A_6|Độ mịn · Dải kỳ|
+| CFN004A_7 | Bảng |
+|CFN004A_8|Biểu đồ|
+|CFN004A_9|Phương pháp|
+|CFN004A_10|Danh sách|
+| CFN004A_11 | Chưa có DSO/DPO — nạp AR/AP. |
+| CFN004A_12 | Tải |
+| CFN004A_13 | Thử lại |
+| CFN004A_14 | Đóng |
+| CFN004A_15 | Đang tải... |
+| CFN004A_16 | Không có dữ liệu |
+| CFN004A_17 | Đã xảy ra lỗi |
+
+**§13 total: 17 keys. Format: `{BC}_{N}`. Status: PASS.**
+
+
 ## 10. Empty / Error / Stale
 
 | State                  | Copy VN                          |

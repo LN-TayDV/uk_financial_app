@@ -183,7 +183,38 @@ interface WACCPreviewDTO {
 
 **Đã đóng:** Form layout 3 card + Lưu/Hủy + validation + preview API.
 
-## 13. Liên kết
+## §13 I18N Keys
+
+| Key | Label |
+|---|---|
+|CFN101_1|Tham số Chi phí vốn bình quân & CAPM|
+| CFN101_2 | Rf (%) |
+| CFN101_3 | Rm−Rf (%) |
+| CFN101_4 | Beta |
+| CFN101_5 | Nợ/(nợ+VCSH) (%) |
+| CFN101_6 | Chi phí vay TT (%) |
+| CFN101_7 | Thuế TNDN (%) |
+| CFN101_8 | Re (%) |
+| CFN101_9 | Rd sau thuế (%) |
+|CFN101_10|Chi phí vốn bình quân (%)|
+| CFN101_11 | Lấy Rf từ thị trường |
+| CFN101_12 | Lưu |
+| CFN101_13 | Hủy |
+| CFN101_14 | Re = Rf + β×(Rm−Rf) |
+|CFN101_15|Chi phí vốn bình quân = E/V×Re + D/V×Rd×(1−T)|
+| CFN101_16 | Trái CP VN 10Y |
+| CFN101_17 | VN-Index equity premium |
+| CFN101_18 | ≥ 0 |
+| CFN101_19 | D/V; E/V = 1 − D/V |
+| CFN101_20 | Rd trước thuế |
+| CFN101_21 | SET-SYS-02 readonly |
+| CFN101_22 | Auto: Rf + β×(Rm−Rf) |
+| CFN101_23 | Auto: Rd×(1−T) |
+| CFN101_24 | Auto readonly |
+
+---
+
+## 14. Liên kết
 
 - Parent: [05-phan-he-phan-tich-cfo.md](../../05-phan-he-phan-tich-cfo.md)
 - SYS-02: [SET-SYS-02](../SET-SYS-02/)

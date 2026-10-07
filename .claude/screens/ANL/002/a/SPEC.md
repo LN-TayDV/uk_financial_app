@@ -378,11 +378,11 @@ Drift % = max(|drift|) across all sectors
 
 | Key | Label |
 |---|---|
-| ANL002_1 | Rebalance Portfolio |
+|ANL002_1|Cân bằng lại Danh mục|
 | ANL002_2 | Danh mục |
-| ANL002_3 | Current D/E |
-| ANL002_4 | Target D/E |
-| ANL002_5 | Drift % |
+|ANL002_3|Nợ/Vốn hiện tại|
+|ANL002_4|Nợ/Vốn mục tiêu|
+|ANL002_5|Độ lệch %|
 | ANL002_6 | Ngành |
 | ANL002_7 | Hiện tại |
 | ANL002_8 | Mục tiêu |
@@ -410,9 +410,9 @@ Drift % = max(|drift|) across all sectors
 | ANL002_30 | Thử lại |
 | ANL002_31 | Trades cần thực hiện |
 | ANL002_32 | Tổng phí |
-| ANL002_33 | Symbol |
+|ANL002_33|Mã CK|
 | ANL002_34 | Qty |
-| ANL002_35 | Est. Fee |
+|ANL002_35|Phí ước tính|
 
 ---
 

@@ -222,12 +222,12 @@ interface UpdatePermissionMatrixDTO {
 | SYS104_13 | Không thể thu hẹp quyền QTV |
 | SYS104_14 | Thay đổi sẽ yêu cầu đăng nhập lại |
 | SYS104_15 | Mặc định nhà máy |
-| SYS104_16 | HOME |
+|SYS104_16|Trang chủ|
 | SYS104_17 | CFO-* |
-| SYS104_18 | FORM |
+|SYS104_18|Form|
 | SYS104_19 | CF |
-| SYS104_20 | APAR |
-| SYS104_21 | DATA |
+|SYS104_20|Công nợ|
+|SYS104_21|Dữ liệu|
 | SYS104_22 | SET-* |
 | SYS104_23 | Đã xảy ra lỗi khi lưu |
 | SYS104_24 | Đã lưu ma trận phân quyền |

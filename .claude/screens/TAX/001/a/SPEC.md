@@ -265,9 +265,9 @@ interface TaxLotDTO {
 | TAX001_4 | Chưa thực hiện |
 | TAX001_5 | Thuế đã nộp |
 | TAX001_6 | Thuế còn phải nộp |
-| TAX001_7 | Tax Lots |
-| TAX001_8 | Wash Sales |
-| TAX001_9 | Harvesting |
+|TAX001_7|Lô thuế|
+|TAX001_8|Bán wash|
+|TAX001_9|Thu hoạch|
 | TAX001_10 | Báo cáo |
 | TAX001_11 | Mã CK |
 | TAX001_12 | Số lượng |
@@ -277,7 +277,7 @@ interface TaxLotDTO {
 | TAX001_16 | Kỳ hạn |
 | TAX001_17 | Wash? |
 | TAX001_18 | Tạo báo cáo |
-| TAX001_19 | Harvest |
+|TAX001_19|Thu hoạch|
 | TAX001_20 | Xuất CSV |
 | TAX001_21 | Ngắn hạn |
 | TAX001_22 | Dài hạn |

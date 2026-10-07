@@ -215,10 +215,10 @@ Schema bulk: IMPORT-SCHEMAS `periods[]`.
 | Key | Label |
 |---|---|
 | DAT006_1 | Nguồn |
-| DAT006_2 | Grain đích |
+|DAT006_2|Độ mịn đích|
 | DAT006_3 | Dải spine |
 | DAT006_4 | Tải mẫu đa kỳ |
-| DAT006_5 | Upload |
+|DAT006_5|Tải lên|
 | DAT006_6 | Preview ma trận |
 | DAT006_7 | Publish nháp từng kỳ |
 | DAT006_8 | Publish tất cả OK |

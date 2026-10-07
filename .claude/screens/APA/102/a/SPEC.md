@@ -251,7 +251,56 @@ interface AgingBucketDefinitionDto {
 
 **Total: 40 I18N keys. Target: >= 15. Status: PASS.**
 
-## 13. §36F — Liên kết
+---
+
+## §13 I18N Keys
+
+| Key | Label |
+|---|---|
+| APA102_1 | Cấu hình APAR |
+| APA102_2 | Lưu |
+| APA102_3 | Hủy |
+| APA102_4 | Đặt lại mặc định |
+| APA102_5 | Ngưỡng cập nhật dữ liệu |
+| APA102_6 | Dữ liệu FRESH (số ngày làm việc) |
+| APA102_7 | Dữ liệu WARNING (số ngày làm việc) |
+| APA102_8 | Dữ liệu STALE (số ngày làm việc) |
+| APA102_9 | Thứ tự: FRESH < WARNING < STALE phải đúng |
+| APA102_10 | Số ngày phải >= 0 |
+|APA102_11|Phân tích tuổi nợ Buckets|
+| APA102_12 | CURRENT — Trong hạn |
+| APA102_13 | PD1_30 — 1–30 ngày |
+| APA102_14 | PD31_60 — 31–60 ngày |
+| APA102_15 | PD61_90 — 61–90 ngày |
+| APA102_16 | PD90P — Trên 90 ngày |
+| APA102_17 | Tối thiểu (ngày) |
+| APA102_18 | Tối đa (ngày) |
+| APA102_19 | Khoảng ngày không được chồng lấn |
+| APA102_20 | Các khoảng phải liên tục |
+| APA102_21 | Thông báo khi dữ liệu stale |
+| APA102_22 | Hiển thị badge trên dashboard khi stale |
+| APA102_23 | Gửi email khi threshold bị vi phạm |
+| APA102_24 | Người nhận |
+| APA102_25 | Phải có ít nhất 1 email hợp lệ |
+| APA102_26 | Giá trị mặc định cho đối tác mới |
+| APA102_27 | Hạn mức tín dụng mặc định (VND) |
+| APA102_28 | Kỳ hạn thanh toán mặc định (ngày) |
+| APA102_29 | Hạn mức tín dụng phải >= 0 |
+| APA102_30 | Kỳ hạn phải từ 1 đến 365 ngày |
+| APA102_31 | Cấu hình đã được lưu |
+| APA102_32 | Không thể tải cấu hình |
+| APA102_33 | Không thể lưu cấu hình |
+| APA102_34 | Bạn có chắc muốn đặt lại mặc định? |
+| APA102_35 | Đã đặt lại mặc định |
+| APA102_36 | FRESH — Dữ liệu mới |
+| APA102_37 | WARNING — Cần cập nhật |
+| APA102_38 | STALE — Dữ liệu cũ |
+| APA102_39 | FAILED — Lỗi |
+| APA102_40 | Đang tải cấu hình... |
+
+---
+
+## 14. §36F — Liên kết
 
 - **Consumer screens** (downstream — cấu hình được apply):
   - [APA-001/a](./../../APA/001/a/SPEC.md) — AR Aging (consumes staleThresholds, agingBuckets)

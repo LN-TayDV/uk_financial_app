@@ -174,7 +174,39 @@ interface ExportResponse {
 
 **Total: 22 I18N keys. Target: >= 15. Status: PASS.**
 
-## 13. §36F — Liên kết
+---
+
+## §13 I18N Keys
+
+| Key | Label |
+|---|---|
+| ACC003_1 | Xuất báo cáo dòng tiền |
+| ACC003_2 | Định dạng |
+| ACC003_3 | PDF |
+| ACC003_4 | Excel |
+| ACC003_5 | CSV |
+| ACC003_6 | JSON |
+| ACC003_7 | Khoảng ngày (tùy chọn) |
+| ACC003_8 | Từ ngày |
+| ACC003_9 | Đến ngày |
+| ACC003_10 | Gợi ý: chọn trong cùng kỳ tài chính |
+| ACC003_11 | Ngày bắt đầu phải trước ngày kết thúc |
+| ACC003_12 | Ước tính: ~{n} bản ghi |
+| ACC003_13 | Dữ liệu quá lớn — vui lòng thu hẹp khoảng ngày |
+| ACC003_14 | Bắt đầu xuất |
+| ACC003_15 | Hủy |
+| ACC003_16 | Tải file |
+| ACC003_17 | File sẵn sàng |
+| ACC003_18 | {filename} — {n} bản ghi |
+| ACC003_19 | Link hết hạn sau: 1 giờ |
+| ACC003_20 | Không thể tạo file — vui lòng thử lại |
+| ACC003_21 | Không có dữ liệu trong khoảng đã chọn |
+| ACC003_22 | Bắt đầu tải file... |
+| ACC003_23 | Đang tạo file... |
+
+---
+
+## 14. §36F — Liên kết
 
 - **Parent**: [ACC-001/a](./../../ACC/001/a/SPEC.md) — Cash Flow detail → click "Xuất"
 - **Source data**: ACC-001 (CashFlowStatement[] filtered by date range)

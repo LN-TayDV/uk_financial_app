@@ -268,12 +268,54 @@ interface UnlockCommand {
 
 **Đã đóng E2:** Khóa → `home-alert` · Feed APAR badge · unlock cắt HOME.
 
-## 13. Liên kết
+## §13 I18N Keys
+
+| Key | Label |
+|---|---|
+| CAS002_1 | Kỳ dự báo |
+| CAS002_2 | Kịch bản |
+| CAS002_3 | Chạy dự báo |
+| CAS002_4 | Lưu phiên bản |
+| CAS002_5 | Khóa phiên bản |
+| CAS002_6 | Xuất báo cáo |
+| CAS002_7 | Cảnh báo thanh khoản |
+| CAS002_8 | Dữ liệu APAR |
+| CAS002_9 | Trang chủ |
+| CAS002_10 | Biểu đồ số dư và ngưỡng |
+| CAS002_11 | Tóm tắt kịch bản |
+| CAS002_12 | Bảng dự báo 13 tuần |
+| CAS002_13 | Bảng thực tế 12 tháng |
+| CAS002_14 | Số dư đầu kỳ |
+| CAS002_15 | Tổng thu dự kiến |
+| CAS002_16 | Tổng chi dự kiến |
+| CAS002_17 | Số dư cuối dự kiến |
+| CAS002_18 | Ngày chạm ngưỡng |
+| CAS002_19 | Thiếu hụt tối đa |
+| CAS002_20 | Ngưỡng an toàn |
+| CAS002_21 | Phiên bản |
+| CAS002_22 | Đẩy cảnh báo lên Trang chủ |
+| CAS002_23 | Đang phát trực tiếp |
+| CAS002_24 | Nháp |
+| CAS002_25 | Mở khóa |
+| CAS002_26 | So sánh 2 phiên bản |
+| CAS002_27 | Cài đặt kịch bản |
+| CAS002_28 | Giải thích chi tiết |
+| CAS002_29 | Xem trên Trang chủ |
+| CAS002_30 | Chưa có kịch bản nào |
+| CAS002_31 | Thiếu dữ liệu AR/AP |
+| CAS002_32 | Dưới ngưỡng an toàn |
+| CAS002_33 | Đang tải dữ liệu... |
+| CAS002_34 | Thử lại |
+| CAS002_35 | Đóng |
+
+---
+
+## 14. Liên kết
 
 - Parent: [01-phan-he-dong-tien.md](../../01-phan-he-dong-tien.md)
 - GOV scenario: [08-quan-tri-so-lieu-va-giai-thich.md](../../08-quan-tri-so-lieu-va-giai-thich.md) §4
 
-## §14 I18N Keys
+## §13 I18N Keys
 
 | Key | Label |
 |---|---|
@@ -284,12 +326,12 @@ interface UnlockCommand {
 | CAS002_5 | Khóa |
 | CAS002_6 | Xuất |
 | CAS002_7 | Cảnh báo |
-| CAS002_8 | Feed APAR |
-| CAS002_9 | HOME |
-| CAS002_10 | Chart closing + ngưỡng |
+|CAS002_8|Dữ liệu Công nợ|
+| CAS002_9 | Trang chủ |
+| CAS002_10 | Biểu đồ số dư + ngưỡng |
 | CAS002_11 | Tóm tắt |
-| CAS002_12 | Bảng 13W |
-| CAS002_13 | Actual 12M |
+| CAS002_12 | Bảng 13 tuần |
+| CAS002_13 | Thực tế 12 tháng |
 | CAS002_14 | Số dư đầu kỳ |
 | CAS002_15 | Tổng thu dự kiến |
 | CAS002_16 | Tổng chi dự kiến |
@@ -298,7 +340,7 @@ interface UnlockCommand {
 | CAS002_19 | Thiếu hụt lớn nhất |
 | CAS002_20 | Ngưỡng an toàn |
 | CAS002_21 | Phiên bản |
-| CAS002_22 | Đẩy alert HOME |
+| CAS002_22 | Đẩy cảnh báo về Trang chủ |
 | CAS002_23 | Đang phát |
 | CAS002_24 | Nháp |
 | CAS002_25 | Chạy dự báo |
@@ -307,8 +349,8 @@ interface UnlockCommand {
 | CAS002_28 | So sánh 2 phiên bản |
 | CAS002_29 | Xuất báo cáo |
 | CAS002_30 | Cài đặt kịch bản |
-| CAS002_31 | Explain |
-| CAS002_32 | Xem trên HOME |
+| CAS002_31 | Giải thích |
+| CAS002_32 | Xem trên Trang chủ |
 | CAS002_33 | Chưa có kịch bản |
 | CAS002_34 | Thiếu AR/AP |
 | CAS002_35 | Dưới ngưỡng |

@@ -381,7 +381,7 @@ Sections: `kpi`, `tab`, `table`, `modal`, `form`, `state`, `action`, `status`, `
 
 ---
 
-## §15 I18N Keys
+## §13 I18N Keys
 
 | Key | Label |
 |---|---|
@@ -403,7 +403,7 @@ Sections: `kpi`, `tab`, `table`, `modal`, `form`, `state`, `action`, `status`, `
 | APA003_16 | Một phần |
 | APA003_17 | Đã đóng |
 | APA003_18 | Tạo phiếu thu |
-| APA003_19 | Auto Match |
+| APA003_19 | Tự động khớp |
 | APA003_20 | Áp dụng |
 | APA003_21 | Hoàn tác |
 | APA003_22 | Xóa nợ |

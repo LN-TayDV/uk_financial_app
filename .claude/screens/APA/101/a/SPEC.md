@@ -374,9 +374,9 @@ Xem `i18n/vi.json` + `i18n/en.json`.
 | Key | Label |
 |---|---|
 | APA101_1 | Hạn mức đối tác |
-| APA101_2 | Chuẩn Aging |
+|APA101_2|Chuẩn Phân tích tuổi nợ|
 | APA101_3 | Thêm đối tác |
-| APA101_4 | Import master |
+|APA101_4|Nhập danh mục|
 | APA101_5 | Lưu |
 | APA101_6 | Hủy |
 | APA101_7 | Sửa |

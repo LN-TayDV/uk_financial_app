@@ -188,7 +188,7 @@ interface OrderDTO {
 | ORD002b_3 | Mua |
 | ORD002b_4 | Bán |
 | ORD002b_5 | Mã chứng khoán |
-| ORD002b_6 | Order Type |
+| ORD002b_6 | Loại lệnh |
 | ORD002b_7 | Thị trường |
 | ORD002b_8 | Giới hạn |
 | ORD002b_9 | Số lượng |

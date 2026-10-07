@@ -152,12 +152,12 @@ interface DeleteScenarioCommand {
 | 1 | **Grid layout + inline edit** | P0  | §4 invented |
 | 2 | Preview tác động lên CF-02    | P1  | UX          |
 
-## 13. Liên kết
+## 14. Liên kết
 
 - Parent: [01-phan-he-dong-tien.md](../../01-phan-he-dong-tien.md)
 - CF-02: [MAIN-CF-02.md](../MAIN-CF-02/)
 
-## §14 I18N Keys
+## §13 I18N Keys
 
 | Key | Label |
 |---|---|
@@ -171,7 +171,7 @@ interface DeleteScenarioCommand {
 | CAS102_8 | Lưu tất cả |
 | CAS102_9 | Đặt mặc định |
 | CAS102_10 | Hủy |
-| CAS102_11 | Grid kịch bản |
+| CAS102_11 | Bảng kịch bản |
 | CAS102_12 | Chỉnh sửa |
 | CAS102_13 | Kịch bản dự báo |
 | CAS102_14 | Chưa có kịch bản |

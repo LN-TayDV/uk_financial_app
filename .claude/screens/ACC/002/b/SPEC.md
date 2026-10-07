@@ -92,7 +92,37 @@ Modal nạp tiền vào tài khoản.
 4. Close modal after 3 seconds
 5. Refresh ACC-001/ACC-002
 
-## 10. Liên kết
+## §13 I18N Keys
+
+| Key | Label VN | Type | Source / Note |
+|---|---|---|---|
+| ACC002B_1 | Nạp tiền | Modal title | Tên màn hình modal |
+| ACC002B_2 | Số tài khoản | Field label | Tài khoản ngân hàng |
+| ACC002B_3 | Số tiền nạp | Field label | Nhập số tiền nạp |
+| ACC002B_4 | Phương thức thanh toán | Field label | Chuyển khoản / Thẻ |
+| ACC002B_5 | Nội dung chuyển khoản | Field label | Tham chiêu CK |
+| ACC002B_6 | Thông tin chuyển khoản | Info panel | Thông tin TK ngân hàng |
+| ACC002B_7 | Hủy | Button | Đóng modal |
+| ACC002B_8 | Xác nhận nạp | Button | Gửi yêu cầu nạp tiền |
+| ACC002B_9 | Số tiền phải lớn hơn 0 | Error | Validation âm |
+| ACC002B_10 | Số tiền vượt quá hạn mức | Error | Validation max_deposit |
+| ACC002B_11 | Vui lòng chọn phương thức | Error | Validation paymentMethod |
+| ACC002B_12 | Mã tham chiếu đã tồn tại | Error | Validation unique reference |
+| ACC002B_13 | Nạp tiền thành công | Success | Thành công |
+| ACC002B_14 | Đang xử lý... | Loading | Trạng thái xử lý |
+| ACC002B_15 | Đã xảy ra lỗi | Error | Lỗi hệ thống |
+| ACC002B_16 | Thử lại | Button | Retry |
+| ACC002B_17 | Đóng | Button | Close |
+
+**§13 total: 17 keys. Format: `{BC}_{N}`. Status: PASS.**
+
+---
+
+## 14. Liên kết
+
+- Parent: [ACC-001a](../../001/a/SPEC.md), [ACC-002a](../a/SPEC.md)
+- Domain: [domain/design.md](./domain/design.md)
+- Entity: [entity/design.md](./entity/design.md)
 
 - Parent: [ACC-001a](../../001/a/SPEC.md), [ACC-002a](../a/SPEC.md)
 

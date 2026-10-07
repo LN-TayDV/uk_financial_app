@@ -531,38 +531,37 @@ Any → LOADING:     On Refresh or portfolio change
 
 | Key | Label |
 |---|---|
-| ANL001_1 | Portfolio Analytics |
+|ANL001_1|Danh mục Analytics|
 | ANL001_2 | Alpha |
 | ANL001_3 | Beta |
-| ANL001_4 | Total Return |
+|ANL001_4|Tổng sinh lời|
 | ANL001_5 | YTD |
-| ANL001_6 | Performance |
-| ANL001_7 | Allocation |
-| ANL001_8 | Risk |
-| ANL001_9 | Rebalance |
+|ANL001_6|Hiệu suất|
+|ANL001_7|Phân bổ|
+|ANL001_8|Rủi ro|
+|ANL001_9|Cân bằng lại|
 | ANL001_10 | 1W |
 | ANL001_11 | 1M |
 | ANL001_12 | 3M |
 | ANL001_13 | 6M |
 | ANL001_14 | 1Y |
 | ANL001_15 | 3Y |
-| ANL001_16 | All |
-| ANL001_17 | Portfolio |
-| ANL001_18 | Benchmark |
-| ANL001_19 | Symbol |
-| ANL001_20 | % Weight |
-| ANL001_21 | Value |
-| ANL001_22 | Gain/Loss |
-| ANL001_23 | Volatility |
-| ANL001_24 | Sharpe Ratio |
-| ANL001_25 | VaR 95% |
-| ANL001_26 | Max Drawdown |
-| ANL001_27 | Refresh |
-| ANL001_28 | Export |
-| ANL001_29 | Rebalance |
-| ANL001_30 | Loading... |
-| ANL001_31 | No data available |
-| ANL001_32 | Failed to load data |
+|ANL001_16|Tất cả|
+|ANL001_17|Danh mục|
+|ANL001_18|Chỉ số so sánh|
+|ANL001_19|Mã CK|
+| ANL001_20 | % Trọng số |
+|ANL001_21|Giá trị|
+| ANL001_22 | Lãi/Lỗ |
+|ANL001_23|Biến động|
+|ANL001_24|Tỷ số Sharpe|
+|ANL001_26|Mức giảm tối đa|
+|ANL001_27|Làm mới|
+|ANL001_28|Xuất|
+|ANL001_29|Cân bằng lại|
+|ANL001_30|Đang tải...|
+|ANL001_31|Không có dữ liệu|
+|ANL001_32|Đã xảy ra lỗi|
 
 ---
 

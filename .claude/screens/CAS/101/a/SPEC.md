@@ -178,13 +178,13 @@ interface DeleteBankAccountCommand {
 |---|------------------------------|:---:|------------|
 | 1 | Open Banking provider matrix | P1  | product/14 |
 
-## 13. Liên kết
+## 14. Liên kết
 
 - Parent: [01-phan-he-dong-tien.md](../../01-phan-he-dong-tien.md)
 - SYS-03: [SET-SYS-03.md](../SET-SYS-03/)
 - DATA-03: [MAIN-DATA-03.md](../MAIN-DATA-03/)
 
-## §14 I18N Keys
+## §13 I18N Keys
 
 | Key | Label |
 |---|---|

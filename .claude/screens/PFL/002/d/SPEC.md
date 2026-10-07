@@ -195,8 +195,8 @@ interface TransactionDTO {
 
 | Key | Label |
 |---|---|
-| PFL002D_1 | Transactions |
-| PFL002D_2 | Export |
+|PFL002D_1|Giao dịch|
+|PFL002D_2|Xuất|
 | PFL002D_3 | Loại |
 | PFL002D_4 | Ngày |
 | PFL002D_5 | Mã |

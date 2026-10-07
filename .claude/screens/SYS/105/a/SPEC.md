@@ -194,10 +194,10 @@ interface PeriodDTO {
 | SYS105_4 | Hạn nộp BCTC năm |
 | SYS105_5 | Có BCTC |
 | SYS105_6 | Thiếu |
-| SYS105_7 | Stale |
+|SYS105_7|Lỗi thời|
 | SYS105_8 | Lưu |
 | SYS105_9 | Hủy |
-| SYS105_10 | Kỳ chưa được khởi tạo — nạp DATA hoặc mở SET-TS-02 |
+|SYS105_10|Kỳ chưa được khởi tạo — nạp Dữ liệu hoặc mở SET-TS-02|
 | SYS105_11 | Đã xảy ra lỗi khi lưu |
 | SYS105_12 | Đã lưu kỳ phân tích |
 | SYS105_13 | Đã đồng bộ đến tất cả màn hình |

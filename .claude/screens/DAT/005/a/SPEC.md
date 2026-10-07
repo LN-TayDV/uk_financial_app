@@ -217,7 +217,7 @@ Schema + sample: [IMPORT-SCHEMAS §6](../../../ba-prototype/mock/IMPORT-SCHEMAS.
 | DAT005_1 | Lịch vay |
 | DAT005_2 | Chi định kỳ |
 | DAT005_3 | Tải mẫu JSON |
-| DAT005_4 | Import |
+|DAT005_4|Nhập|
 | DAT005_5 | Thêm dòng |
 | DAT005_6 | Publish |
 | DAT005_7 | Hợp đồng vay |
@@ -235,7 +235,7 @@ Schema + sample: [IMPORT-SCHEMAS §6](../../../ba-prototype/mock/IMPORT-SCHEMAS.
 | DAT005_19 | Từ vay |
 | DAT005_20 | Từ định kỳ |
 | DAT005_21 | Chưa có driver |
-| DAT005_22 | Import lỗi |
+|DAT005_22|Nhập lỗi|
 | DAT005_23 | Trùng loanId |
 
 ## 14. Liên kết

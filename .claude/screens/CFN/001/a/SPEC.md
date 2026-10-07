@@ -163,6 +163,32 @@ interface RunAnalysisCommand {
 | GET    | `/analytics/matrix?metrics=ROE,...&grain=Q&from=&to=` |
 | GET    | `/analytics/series?series_id=cfo.roe&...`             |
 
+## §13 I18N Keys
+
+| Key | Label |
+|---|---|
+|CFN001A_1|Phân tích Dupont ROE|
+|CFN001A_2|→ Trung tâm TS|
+| CFN001A_3 | Xuất Excel |
+|CFN001A_4|? Giải thích|
+| CFN001A_5 | Giá trị |
+|CFN001A_6|Độ mịn · Dải kỳ|
+| CFN001A_7 | Bảng |
+|CFN001A_8|Biểu đồ|
+| CFN001A_9 | Có |
+|CFN001A_10|Phương pháp|
+|CFN001A_11|Danh sách|
+| CFN001A_12 | Dải có lỗ dữ liệu — cột hiển thị — |
+| CFN001A_13 | Tải |
+| CFN001A_14 | Thử lại |
+| CFN001A_15 | Đóng |
+| CFN001A_16 | Đang tải... |
+| CFN001A_17 | Không có dữ liệu |
+| CFN001A_18 | Đã xảy ra lỗi |
+
+**§13 total: 18 keys. Format: `{BC}_{N}`. Status: PASS.**
+
+
 ## 10. Empty / Error / Stale
 
 | State      | Copy VN                                |

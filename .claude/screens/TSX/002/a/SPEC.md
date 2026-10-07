@@ -121,6 +121,31 @@ type HeatmapColor = 'RED' | 'YELLOW' | 'GREEN';
 |------------|--------------------------------------------|
 | Pack trống | *"Chọn gói chỉ tiêu hoặc tùy chỉnh hàng."* |
 
+## §13 I18N Keys
+
+| Key | Label |
+|---|---|
+| TSX002A_1 | Sinh lời ▼ |
+| TSX002A_2 | Xuất Excel |
+| TSX002A_3 | Mở TS-01 chart |
+| TSX002A_4 | Lưu preset |
+| TSX002A_5 | Giá trị |
+|TSX002A_6|Độ mịn · Dải kỳ|
+| TSX002A_7 | Bảng |
+|TSX002A_8|Biểu đồ|
+|TSX002A_9|Truy vấn ma trận hàng loạt|
+| TSX002A_10 | Có |
+| TSX002A_11 | Chọn gói chỉ tiêu hoặc tùy chỉnh hàng. |
+| TSX002A_12 | Tải |
+| TSX002A_13 | Thử lại |
+| TSX002A_14 | Đóng |
+| TSX002A_15 | Đang tải... |
+| TSX002A_16 | Không có dữ liệu |
+| TSX002A_17 | Đã xảy ra lỗi |
+
+**§13 total: 17 keys. Format: `{BC}_{N}`. Status: PASS.**
+
+
 ## 10. UAT tối thiểu
 
 | ID          | Given            | When   | Then                    |

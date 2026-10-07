@@ -205,10 +205,6 @@ interface PublishResult {
 
 ## 13. I18N Keys
 
-*(Keys already migrated — see §14)*
-
-## 14. I18N Keys (canonical)
-
 | Key | Label |
 |---|---|
 | DAT001_1 | Kỳ phân tích |
@@ -217,7 +213,7 @@ interface PublishResult {
 | DAT001_4 | % pack Đủ |
 | DAT001_5 | Việc cần làm |
 | DAT001_6 | Nháp / Đã chốt |
-| DAT001_7 | Đủ / Thiếu / Stale / Lỗi / Thiếu kỳ |
+|DAT001_7|Đủ / Thiếu / Lỗi thời / Lỗi / Thiếu kỳ|
 | DAT001_8 | Lịch sử đa kỳ |
 | DAT001_9 | Làm mới ma trận |
 | DAT001_10 | Nạp / mở nguồn |
@@ -227,10 +223,10 @@ interface PublishResult {
 | DAT001_14 | Tải bộ mẫu |
 | DAT001_15 | Chưa cấu hình SYS |
 | DAT001_16 | Chưa có dữ liệu kỳ này |
-| DAT001_17 | Stale ô |
+|DAT001_17|Lỗi thời ô|
 | DAT001_18 | Kỳ hiện tại |
 
-## 15. Liên kết
+## 14. Liên kết
 
 - Parent: [04-nguon-du-lieu.md](../../04-nguon-du-lieu.md)
 - GOV: [08-quan-tri-so-lieu-va-giai-thich.md](../../08-quan-tri-so-lieu-va-giai-thich.md)

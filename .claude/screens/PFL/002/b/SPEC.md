@@ -164,6 +164,11 @@ interface UpdatePortfolioDTO {
 | PFL002B_8 | Tên danh mục là bắt buộc |
 | PFL002B_9 | Đã xảy ra lỗi khi lưu |
 | PFL002B_10 | Thử lại |
+| PFL002B_11 | Đóng |
+| PFL002B_12 | Danh mục đầu tư |
+| PFL002B_13 | Tên danh mục không được để trống |
+| PFL002B_14 | Đang lưu... |
+| PFL002B_15 | Đã tạo danh mục |
 
 ## 12. Liên kết
 

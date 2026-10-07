@@ -281,14 +281,14 @@ interface FormulaRangeResponse {
 | TSX001_11 | CAGR |
 | TSX001_12 | Chỉ tiêu |
 | TSX001_13 | Kịch bản |
-| TSX001_14 | Chỉ CERT |
+|TSX001_14|Chỉ Chứng thực|
 | TSX001_15 | Kỳ cuối |
 | TSX001_16 | Δ QoQ |
 | TSX001_17 | Δ YoY |
-| TSX001_18 | CAGR dải |
+|TSX001_18|Tăng trưởng kép dải|
 | TSX001_19 | TTM |
 | TSX001_20 | Xuất Excel |
-| TSX001_21 | Mở Explain |
+|TSX001_21|Mở Giải thích|
 | TSX001_22 | Lưu view |
 | TSX001_23 | Gửi sang CFO-01 |
 | TSX001_24 | Chọn ít nhất một chỉ tiêu. |

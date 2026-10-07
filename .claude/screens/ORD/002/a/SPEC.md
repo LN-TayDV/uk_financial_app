@@ -176,12 +176,12 @@ interface FillDTO {
 | Error state | ✅ | §9: not found + API error |
 | Tabs | ✅ | §6: Details + Fills tabs |
 
-## 12. I18N Keys
+## §13 I18N Keys
 
 | Key | Label |
 |---|---|
 | ORD002_1 | Chi tiết lệnh |
-| ORD002_2 | Back |
+| ORD002_2 | Quay lại |
 | ORD002_3 | Mã lệnh |
 | ORD002_4 | Trạng thái |
 | ORD002_5 | Đã khớp |
@@ -199,7 +199,7 @@ interface FillDTO {
 | ORD002_17 | Không tìm thấy lệnh |
 | ORD002_18 | Đã xảy ra lỗi |
 
-## 13. Liên kết
+## 14. Liên kết
 
 - Parent: [ORD-001a](./../001/a/SPEC.md)
 - Create Order Modal: [ORD-002b](./../b/SPEC.md)

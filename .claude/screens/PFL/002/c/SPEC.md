@@ -166,8 +166,8 @@ interface PositionDTO {
 
 | Key | Label |
 |---|---|
-| PFL002C_1 | Positions |
-| PFL002C_2 | Thêm Position |
+|PFL002C_1|Vị thế|
+|PFL002C_2|Thêm Vị thế|
 | PFL002C_3 | Mã |
 | PFL002C_4 | Tên |
 | PFL002C_5 | SL |

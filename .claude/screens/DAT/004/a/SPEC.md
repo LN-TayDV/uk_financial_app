@@ -207,7 +207,7 @@ Schema §3–§4: `ar_open_items.json`, `ap_open_items.json`.
 | DAT004_1 | Phải thu |
 | DAT004_2 | Phải trả |
 | DAT004_3 | Ngày snapshot |
-| DAT004_4 | Import |
+|DAT004_4|Nhập|
 | DAT004_5 | Xem trước |
 | DAT004_6 | Publish nháp |
 | DAT004_7 | Xuất lỗi dòng |
@@ -221,7 +221,7 @@ Schema §3–§4: `ar_open_items.json`, `ap_open_items.json`.
 | DAT004_15 | Tóm tắt |
 | DAT004_16 | Chưa import |
 | DAT004_17 | Dòng lỗi |
-| DAT004_18 | Stale asOf |
+|DAT004_18|Lỗi thời asOf|
 
 ## 14. Liên kết
 

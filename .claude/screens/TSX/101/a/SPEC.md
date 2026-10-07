@@ -183,16 +183,16 @@ interface PresetPackVO {
 |---|---|
 | TSX101_1 | Cài đặt View & Preset |
 | TSX101_2 | Mặc định workspace |
-| TSX101_3 | Grain mặc định |
+|TSX101_3|Độ mịn mặc định|
 | TSX101_4 | Tháng |
 | TSX101_5 | Quý |
 | TSX101_6 | Năm |
-| TSX101_7 | Horizon lùi mặc định |
+|TSX101_7|Dải kỳ lùi mặc định|
 | TSX101_8 | Mode mở |
 | TSX101_9 | Dải |
 | TSX101_10 | YTD |
 | TSX101_11 | QTD |
-| TSX101_12 | Metric yêu thích |
+|TSX101_12|Chỉ tiêu yêu thích|
 | TSX101_13 | Gói preset |
 | TSX101_14 | Tên gói |
 | TSX101_15 | Chỉ tiêu |
@@ -202,7 +202,7 @@ interface PresetPackVO {
 | TSX101_19 | Lưu |
 | TSX101_20 | Hủy |
 | TSX101_21 | Khôi phục mặc định |
-| TSX101_22 | Horizon vượt quá giới hạn TSX-102 |
+|TSX101_22|Dải kỳ vượt quá giới hạn TSX-102|
 | TSX101_23 | Đang tải cài đặt... |
 | TSX101_24 | Cài đặt đã được lưu |
 | TSX101_25 | Đã xảy ra lỗi khi lưu. |

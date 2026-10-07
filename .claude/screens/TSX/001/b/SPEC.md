@@ -165,28 +165,28 @@ interface FXRateVO {
 
 | Key | Label |
 |---|---|
-| TSX001B_1 | Da Tiên Tê |
-| TSX001B_2 | Tiên tê gôc |
-| TSX001B_3 | Dôn vi qui doi |
-| TSX001B_4 | Chê dô hiên thi |
-| TSX001B_5 | Giá tri gôc |
-| TSX001B_6 | Giá tri qui doi |
-| TSX001B_7 | Phân tram thay dôi |
-| TSX001B_8 | Ty gia |
-| TSX001B_9 | Câp nhât lân cuôi |
-| TSX001B_10 | Làm moi ty gia |
-| TSX001B_11 | Ty gia có thê chua câp nhât |
-| TSX001B_12 | N/A |
-| TSX001B_13 | Thêm tiên tê |
-| TSX001B_14 | Xóa tiên tê |
-| TSX001B_15 | Nguôn ty gia |
+| TSX001B_1 | Đa tiền tệ |
+| TSX001B_2 | Tiền tệ gốc |
+| TSX001B_3 | Đơn vị quy đổi |
+| TSX001B_4 | Chế độ hiển thị |
+| TSX001B_5 | Giá trị gốc |
+| TSX001B_6 | Giá trị quy đổi |
+| TSX001B_7 | Phần trăm thay đổi |
+| TSX001B_8 | Tỷ giá |
+| TSX001B_9 | Cập nhật lần cuối |
+| TSX001B_10 | Làm mới tỷ giá |
+| TSX001B_11 | Tỷ giá có thể chưa cập nhật |
+| TSX001B_12 | Không áp dụng |
+| TSX001B_13 | Thêm tiền tệ |
+| TSX001B_14 | Xóa tiền tệ |
+| TSX001B_15 | Nguồn tỷ giá |
 | TSX001B_16 | Giá mua |
 | TSX001B_17 | Giá bán |
-| TSX001B_18 | Chênh léch |
-| TSX001B_19 | Ty gia chéo |
-| TSX001B_20 | Cân chon toi thiêu 2 loai tiên tê |
-| TSX001B_21 | Đang tai ty gia... |
-| TSX001B_22 | Đã xây ra lôi khi tai ty gia. |
+| TSX001B_18 | Chênh lệch |
+| TSX001B_19 | Tỷ giá chéo |
+| TSX001B_20 | Cần chọn ít nhất 2 loại tiền tệ |
+| TSX001B_21 | Đang tải tỷ giá... |
+| TSX001B_22 | Đã xảy ra lỗi khi tải tỷ giá. |
 
 **§13 total: 22 keys. Format: `{BC}_{N}`. Status: PASS (>= 15).**
 

@@ -190,7 +190,7 @@ interface UpdateTaxModelSettingsDTO {
 | SYS102_10 | Hủy |
 | SYS102_11 | Thuế suất phải từ 0 đến 50% |
 | SYS102_12 | 20% nếu chưa lưu |
-| SYS102_13 | WACC = (E/V)×Re + (D/V)×Rd×(1−T) |
+|SYS102_13|Chi phí vốn bình quân = (E/V)×Re + (D/V)×Rd×(1−T)|
 | SYS102_14 | Hệ số sau thuế: (1 − T) |
 | SYS102_15 | Tham chiếu — không ảnh hưởng tính toán |
 | SYS102_16 | Kỳ kê khai thuế GTGT |
@@ -198,7 +198,7 @@ interface UpdateTaxModelSettingsDTO {
 | SYS102_18 | Đã lưu cài đặt thuế |
 | SYS102_19 | Phương pháp trực tiếp: tính thuế trên giá trị gia tăng |
 | SYS102_20 | Phương pháp khấu trừ: khấu trừ thuế đầu ra - đầu vào |
-| SYS102_21 | Cài đặt này chỉ ảnh hưởng mô hình WACC và NPV |
+|SYS102_21|Cài đặt này chỉ ảnh hưởng mô hình Chi phí vốn bình quân và NPV|
 
 ## §15 Liên kết (back links)
 

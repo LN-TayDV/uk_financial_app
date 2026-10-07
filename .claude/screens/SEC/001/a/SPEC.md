@@ -166,6 +166,30 @@ interface AssetClassDTO {
 
 **§36A total: 14 items**
 
+## §13 I18N Keys
+
+| Key | Label |
+|---|---|
+| SEC001A_1 | Tìm kiếm |
+| SEC001A_2 | Sàn ▼ |
+| SEC001A_3 | Ngành ▼ |
+| SEC001A_4 | Loại ▼ |
+| SEC001A_5 | Nút |
+| SEC001A_6 | **Tìm kiếm** |
+| SEC001A_7 | **Click row** |
+| SEC001A_8 | Thêm vào watchlist |
+| SEC001A_9 | **Lọc** |
+|SEC001A_10|Phương pháp|
+| SEC001A_11 | Tải |
+| SEC001A_12 | Thử lại |
+| SEC001A_13 | Đóng |
+| SEC001A_14 | Đang tải... |
+| SEC001A_15 | Không có dữ liệu |
+| SEC001A_16 | Đã xảy ra lỗi |
+
+**§13 total: 16 keys. Format: `{BC}_{N}`. Status: PASS.**
+
+
 ## 10. §36A Domain Traceability
 
 > Trace each screen item to its Domain Concept and Business Meaning. Minimum 20 rows.

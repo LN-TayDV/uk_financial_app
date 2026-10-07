@@ -411,6 +411,41 @@ Given: Mọi screen item
 Then:  Mỗi item đều có domain mapping → DTO field → use case → state → interaction
 ```
 
+## §13 I18N Keys
+
+| Key | Label |
+|---|---|
+| HOM001A_1 | Thành phần |
+|HOM001A_2|Chọn kỳ|
+|HOM001A_3|Nút CTA chính|
+|HOM001A_4|Thẻ Chỉ số tài chính|
+|HOM001A_5|Dòng bảng nhỏ|
+|HOM001A_6|Mục cảnh báo|
+|HOM001A_7|Nút lối tắt|
+|HOM001A_8|Thử lại button|
+|HOM001A_9|Nút người dùng|
+|HOM001A_10|Biểu đồ data point|
+|HOM001A_11|Loại mục|
+|HOM001A_12|Trạng thái tải|
+|HOM001A_13|Trạng thái trống|
+|HOM001A_14|Trạng thái lỗi|
+| HOM001A_15 | Nhấn vào → Màn hình |
+| HOM001A_16 | Tiền mặt |
+| HOM001A_17 | Khách chưa trả tiền |
+| HOM001A_18 | Công nợ 7 ngày tới |
+| HOM001A_19 | Khả năng trả nợ |
+| HOM001A_20 | Vòng quay tiền |
+| HOM001A_21 | Dòng bảo đảm vay |
+| HOM001A_22 | Tải |
+| HOM001A_23 | Thử lại |
+| HOM001A_24 | Đóng |
+| HOM001A_25 | Đang tải... |
+| HOM001A_26 | Không có dữ liệu |
+| HOM001A_27 | Đã xảy ra lỗi |
+
+**§13 total: 27 keys. Format: `{BC}_{N}`. Status: PASS.**
+
+
 ## 10. I18N Keys
 
 | Key | Label |

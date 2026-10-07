@@ -143,15 +143,21 @@ interface StaleThresholdDTO {
 
 | Key | Label |
 |---|---|
-| DAT103_1 | Stale BCTC (ngày) |
-| DAT103_2 | Stale NH (ngày) |
-| DAT103_3 | Stale AR/AP (ngày) |
+|DAT103_1|Lỗi thời BCTC (ngày)|
+|DAT103_2|Lỗi thời NH (ngày)|
+|DAT103_3|Lỗi thời AR/AP (ngày)|
 | DAT103_4 | Lệch BCTC–NH |
 | DAT103_5 | Email cảnh báo |
 | DAT103_6 | Lưu |
 | DAT103_7 | Hủy |
 | DAT103_8 | Gửi email thử |
 | DAT103_9 | Mặc định hệ thống |
+| DAT103_10 | Ngưỡng BCTC (ngày) |
+| DAT103_11 | Ngưỡng NH (ngày) |
+| DAT103_12 | Ngưỡng AR/AP (ngày) |
+| DAT103_13 | Lệch BCTC–NH (%) |
+| DAT103_14 | Đang tải... |
+| DAT103_15 | Không thể lưu cài đặt |
 
 ## 14. Liên kết
 

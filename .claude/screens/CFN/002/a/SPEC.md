@@ -173,6 +173,32 @@ interface SelectGaugePeriodCommand {
 | GET    | `/analytics/matrix?metrics=ZScore,X1,...` |
 | GET    | `/explain?kpiCode=ZScore&periodId=`       |
 
+## §13 I18N Keys
+
+| Key | Label |
+|---|---|
+|CFN002A_1|Dư địa covenant|
+| CFN002A_2 | Xuất |
+|CFN002A_3|Giải thích|
+| CFN002A_4 | Trung tâm phân tích |
+| CFN002A_5 | Cài đặt WACC |
+| CFN002A_6 | Giá trị |
+|CFN002A_7|Độ mịn · Dải kỳ|
+| CFN002A_8 | Bảng |
+|CFN002A_9|Biểu đồ|
+| CFN002A_10 | Có |
+|CFN002A_11|Phương pháp|
+|CFN002A_12|Danh sách|
+| CFN002A_13 | Tải |
+| CFN002A_14 | Thử lại |
+| CFN002A_15 | Đóng |
+| CFN002A_16 | Đang tải... |
+| CFN002A_17 | Không có dữ liệu |
+| CFN002A_18 | Đã xảy ra lỗi |
+
+**§13 total: 18 keys. Format: `{BC}_{N}`. Status: PASS.**
+
+
 ## 10. Empty / Error / Stale
 
 | State         | Copy VN                              |

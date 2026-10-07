@@ -196,7 +196,7 @@ SEC-003/a (Watchlist) maps to Damodaran BC-6 through its live price data:
 
 | Key | Label |
 |---|---|
-| SEC003_1 | Watchlist |
+|SEC003_1|Danh sách theo dõi|
 | SEC003_2 | Tạo mới |
 | SEC003_3 | Xóa danh sách |
 | SEC003_4 | Thêm chứng khoán |
@@ -206,7 +206,7 @@ SEC-003/a (Watchlist) maps to Damodaran BC-6 through its live price data:
 | SEC003_8 | Tên |
 | SEC003_9 | Giá |
 | SEC003_10 | Thay đổi |
-| SEC003_11 | KLGD |
+|SEC003_11|Khối lượng giao dịch|
 | SEC003_12 | Danh sách trống |
 | SEC003_13 | Thêm chứng khoán |
 | SEC003_14 | Đã xảy ra lỗi |

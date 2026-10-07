@@ -155,6 +155,40 @@ interface OrderDTO {
 
 **§36A total: 16 items**
 
+## §13 I18N Keys
+
+| Key | Label |
+|---|---|
+| ORD001A_1 | Mua |
+| ORD001A_2 | Bán |
+| ORD001A_3 | + Lệnh mới |
+| ORD001A_4 | Trạng thái ▼ |
+| ORD001A_5 | Từ ngày |
+| ORD001A_6 | Đến ngày |
+| ORD001A_7 | Tìm kiếm |
+| ORD001A_8 | Nút |
+| ORD001A_9 | Mở modal Buy |
+| ORD001A_10 | **Bán** |
+| ORD001A_11 | **Lệnh mới** |
+| ORD001A_12 | **Click row** |
+| ORD001A_13 | **Hủy lệnh** |
+|ORD001A_14|Phương pháp|
+|ORD001A_15|Giá trị|
+| ORD001A_16 | Chờ khớp |
+| ORD001A_17 | Khớp một phần |
+| ORD001A_18 | Đã khớp |
+| ORD001A_19 | Đã hủy |
+| ORD001A_20 | Từ chối |
+| ORD001A_21 | Tải |
+| ORD001A_22 | Thử lại |
+| ORD001A_23 | Đóng |
+| ORD001A_24 | Đang tải... |
+| ORD001A_25 | Không có dữ liệu |
+| ORD001A_26 | Đã xảy ra lỗi |
+
+**§13 total: 26 keys. Format: `{BC}_{N}`. Status: PASS.**
+
+
 ## 10. §36B Canonical Checklist
 
 | Check | Status | Evidence |

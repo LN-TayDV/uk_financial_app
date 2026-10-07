@@ -208,6 +208,43 @@ TAB CONTENT (L3 — PRIMARY)
 | **Empty**   | "Khong tim thay chung khoan" — if security not found.                          |
 | **Error**   | StatusMessage alert + retry button. Does not cover full-width toolbar.           |
 
+## §13 I18N Keys
+
+| Key | Label |
+|---|---|
+|SEC002A_1|← Quay lại|
+| SEC002A_2 | Tong quan |
+| SEC002A_3 | Bieu do |
+| SEC002A_4 | Thong ke |
+| SEC002A_5 | Screen Item |
+|SEC002A_6|Quay lại button|
+|SEC002A_7|Danh sách theo dõi toggle|
+|SEC002A_8|Chỉ số tài chính: Giá|
+|SEC002A_9|Chỉ số tài chính: Thay đổi|
+|SEC002A_10|Thẻ Chỉ số tài chính|
+|SEC002A_11|Chỉ số tài chính: Vốn hóa|
+|SEC002A_12|Tab: Tổng quan|
+|SEC002A_13|Tab: Biểu đồ|
+|SEC002A_14|Tab: Thống kê|
+|SEC002A_15|Tổng quan: Mở cửa|
+|SEC002A_16|Tổng quan: Cao nhất|
+|SEC002A_17|Tổng quan: Thấp nhất|
+|SEC002A_18|Tổng quan: Khối lượng|
+|SEC002A_19|Tổng quan: Vốn hóa|
+|SEC002A_20|Tổng quan: P/E|
+|SEC002A_21|Tổng quan: Giới thiệu|
+|SEC002A_22|Thử lại button|
+|SEC002A_23|Phương pháp|
+| SEC002A_24 | Tải |
+| SEC002A_25 | Thử lại |
+| SEC002A_26 | Đóng |
+| SEC002A_27 | Đang tải... |
+| SEC002A_28 | Không có dữ liệu |
+| SEC002A_29 | Đã xảy ra lỗi |
+
+**§13 total: 29 keys. Format: `{BC}_{N}`. Status: PASS.**
+
+
 ## 10. State Machine (Per-Tab Lazy Loading)
 
 ```

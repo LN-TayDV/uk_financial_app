@@ -163,17 +163,17 @@ interface CashFlowAccountDTO {
 |---|---|
 | SYS103_1 | Ngân hàng — nguồn thanh khoản |
 | SYS103_2 | Cấu hình chi tiết |
-| SYS103_3 | Tài khoản hiển thị mặc định trên CF-01 |
-| SYS103_4 | Mở SET-CF-01 |
+|SYS103_3|Tài khoản hiển thị mặc định trên Dòng tiền-01|
+|SYS103_4|Mở SET-Dòng tiền-01|
 | SYS103_5 | Lưu |
 | SYS103_6 | Hủy |
-| SYS103_7 | Chưa có tài khoản — [Cấu hình CF] |
-| SYS103_8 | Cấu hình CF |
+|SYS103_7|Chưa có tài khoản — [Cấu hình Dòng tiền]|
+|SYS103_8|Cấu hình Dòng tiền|
 | SYS103_9 | Đã xảy ra lỗi khi lưu |
 | SYS103_10 | Chọn tài khoản ngân hàng |
 | SYS103_11 | VND |
 | SYS103_12 | USD |
-| SYS103_13 | Chọn tài khoản sẽ hiển thị mặc định khi mở CF-01 |
+|SYS103_13|Chọn tài khoản sẽ hiển thị mặc định khi mở Dòng tiền-01|
 | SYS103_14 | Đang tải... |
 | SYS103_15 | Đã lưu tài khoản mặc định |
 

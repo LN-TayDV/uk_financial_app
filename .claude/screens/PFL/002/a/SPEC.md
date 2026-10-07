@@ -255,22 +255,22 @@ interface PerformanceMetricsDTO {
 | Key | Label |
 |---|---|
 | PFL002_1 | Chi tiết danh mục đầu tư |
-| PFL002_2 | Tổng NAV |
+|PFL002_2|Tổng Giá trị tài sản ròng|
 | PFL002_3 | Lãi/Lỗ |
 | PFL002_4 | Tổng lợi nhuận |
 | PFL002_5 | % |
 | PFL002_6 | Sửa |
 | PFL002_7 | Xóa |
-| PFL002_8 | Thêm Position |
+|PFL002_8|Thêm Vị thế|
 | PFL002_9 | Chưa có position nào |
 | PFL002_10 | Thêm position |
 | PFL002_11 | Chưa có giao dịch nào |
 | PFL002_12 | Đã xảy ra lỗi khi tải dữ liệu |
 | PFL002_13 | Thử lại |
 | PFL002_14 | Tổng quan |
-| PFL002_15 | Positions |
-| PFL002_16 | Transactions |
-| PFL002_17 | Allocation |
+|PFL002_15|Vị thế|
+|PFL002_16|Giao dịch|
+|PFL002_17|Phân bổ|
 | PFL002_18 | Mã |
 | PFL002_19 | Tên |
 | PFL002_20 | SL |

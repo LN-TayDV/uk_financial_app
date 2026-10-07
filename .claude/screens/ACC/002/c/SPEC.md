@@ -169,28 +169,31 @@ CLOSED ──(open from parent)──► IDLE ──(click Xác nhận)──►
 
 ---
 
-## 13. I18N Keys
+## §13 I18N Keys
 
-| Key | Vietnamese | English |
-|---|---|---|
-| ACC002C_title | Rút tiền | Withdraw |
-| ACC002C_account | Số tài khoản | Account |
-| ACC002C_availableBalance | Khả dụng | Available |
-| ACC002C_amount | Số tiền rút | Withdrawal Amount |
-| ACC002C_bankCode | Ngân hàng nhận | Receiving Bank |
-| ACC002C_bankAccountNumber | Số tài khoản | Account Number |
-| ACC002C_bankAccountName | Tên chủ tài khoản | Account Holder Name |
-| ACC002C_fee | Phí rút tiền | Withdrawal Fee |
-| ACC002C_net | Thực nhận | Net Received |
-| ACC002C_processingTime | Thời gian xử lý: 1-3 ngày làm việc | Processing time: 1-3 business days |
-| ACC002C_btn_cancel | Hủy | Cancel |
-| ACC002C_btn_confirm | Xác nhận rút | Confirm Withdrawal |
-| ACC002C_err_amount_positive | Số tiền phải lớn hơn 0 | Amount must be greater than 0 |
-| ACC002C_err_amount_balance | Số tiền vượt quá số dư khả dụng | Amount exceeds available balance |
-| ACC002C_err_amount_limit | Số tiền vượt quá hạn mức rút | Amount exceeds daily withdrawal limit |
-| ACC002C_err_bank_required | Vui lòng nhập số tài khoản | Please enter account number |
-| ACC002C_err_name_required | Vui lòng nhập tên chủ tài khoản | Please enter account holder name |
-| ACC002C_success | Yêu cầu rút tiền đã được gửi | Withdrawal request submitted |
+| Key | Label |
+|---|---|
+| ACC002C_1 | Rút tiền |
+| ACC002C_2 | Số tài khoản |
+| ACC002C_3 | Khả dụng |
+| ACC002C_4 | Số tiền rút |
+| ACC002C_5 | Ngân hàng nhận |
+| ACC002C_6 | Số tài khoản |
+| ACC002C_7 | Tên chủ tài khoản |
+| ACC002C_8 | Phí rút tiền |
+| ACC002C_9 | Thực nhận |
+| ACC002C_10 | Thời gian xử lý: 1-3 ngày làm việc |
+| ACC002C_11 | Hủy |
+| ACC002C_12 | Xác nhận rút |
+| ACC002C_13 | Số tiền phải lớn hơn 0 |
+| ACC002C_14 | Số tiền vượt quá số dư khả dụng |
+| ACC002C_15 | Số tiền vượt quá hạn mức rút |
+| ACC002C_16 | Vui lòng nhập số tài khoản |
+| ACC002C_17 | Vui lòng nhập tên chủ tài khoản |
+| ACC002C_18 | Yêu cầu rút tiền đã được gửi |
+| ACC002C_19 | Đang xử lý... |
+| ACC002C_20 | Thành công |
+| ACC002C_21 | Thất bại |
 
 ---
 

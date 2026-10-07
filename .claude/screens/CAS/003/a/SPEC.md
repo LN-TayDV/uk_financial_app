@@ -227,26 +227,26 @@ interface B03ImportCommand {
 
 **Đã đóng:** G4 — dual view `RANGE_5Y` (default) + `FILING_2COL` (PDF).
 
-## 13. Liên kết
+## 14. Liên kết
 
 - Parent: [01-phan-he-dong-tien.md](../../01-phan-he-dong-tien.md)
 - Period bar: [UI-PERIOD-BAR](../UI-PERIOD-BAR/)
 - DATA-02 / 06: [MAIN-DATA-02](../MAIN-DATA-02/) · [MAIN-DATA-06](../MAIN-DATA-06/)
 
-## §14 I18N Keys
+## §13 I18N Keys
 
 | Key | Label |
 |---|---|
 | CAS003_1 | Kỳ neo / kỳ nộp |
 | CAS003_2 | Phương pháp |
 | CAS003_3 | Chế độ KT |
-| CAS003_4 | RANGE 5Y |
-| CAS003_5 | FILING 2COL |
+| CAS003_4 | Dải 5 năm |
+| CAS003_5 | 2 cột kỳ neo |
 | CAS003_6 | Năm nay |
 | CAS003_7 | Năm trước |
 | CAS003_8 | Xuất PDF |
 | CAS003_9 | Tạo báo cáo |
-| CAS003_10 | Đối chiếu CF-01 |
+|CAS003_10|Đối chiếu Dòng tiền-01|
 | CAS003_11 | Báo cáo LCTT |
 | CAS003_12 | Bảng dòng B03 |
 | CAS003_13 | Nhóm I |
@@ -256,8 +256,8 @@ interface B03ImportCommand {
 | CAS003_17 | Tiền cuối kỳ |
 | CAS003_18 | Phương pháp trực tiếp |
 | CAS003_19 | Phương pháp gián tiếp |
-| CAS003_20 | Line tiền cuối kỳ 5Y |
+|CAS003_20|Line tiền cuối kỳ 5 năm|
 | CAS003_21 | Waterfall kỳ neo |
 | CAS003_22 | Chưa có B03 |
 | CAS003_23 | Thiếu năm |
-| CAS003_24 | Lệch CF-01 |
+|CAS003_24|Lệch Dòng tiền-01|

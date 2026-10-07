@@ -191,7 +191,7 @@ interface TestHistoryDTO {
 | FRM102_3 | Giá trị biến |
 | FRM102_4 | Kết quả thực tế |
 | FRM102_5 | Kỳ vọng |
-| FRM102_6 | PASS/FAIL |
+| FRM102_6 | Đạt / Không đạt |
 | FRM102_7 | Nhật ký bước |
 | FRM102_8 | Chạy thử |
 | FRM102_9 | Lưu test case |
@@ -200,6 +200,7 @@ interface TestHistoryDTO {
 | FRM102_12 | Không đạt |
 | FRM102_13 | Cảnh báo |
 | FRM102_14 | Không xác định |
+| FRM102_15 | Đang chạy... |
 
 ## 14. Cần bổ sung? (review)
 

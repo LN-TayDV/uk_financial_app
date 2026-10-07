@@ -441,13 +441,12 @@ I18N key reference: see §13 above.
 | APA001_20 | Kỳ |
 | APA001_21 | DSO |
 | APA001_22 | Δ |
-| APA001_23 | YoY |
-| APA001_24 | CERT |
+|APA001_24|Chứng thực|
 | APA001_25 | Xuất Excel |
 | APA001_26 | Lọc quá hạn |
 | APA001_27 | ? DSO |
-| APA001_28 | Mở DATA-04 |
-| APA001_29 | → CF-02 thu |
+|APA001_28|Mở Dữ liệu-04|
+|APA001_29|→ Dòng tiền-02 thu|
 | APA001_30 | Trong hạn mức |
 | APA001_31 | Gần đạt hạn mức |
 | APA001_32 | Vượt hạn mức |

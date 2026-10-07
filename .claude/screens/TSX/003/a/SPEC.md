@@ -223,7 +223,7 @@ interface CompareResultDTO {
 | TSX003_20 | Xuất Excel |
 | TSX003_21 | → TS-01 |
 | TSX003_22 | Không có kỳ cùng mùa năm trước. |
-| TSX003_23 | CAGR cần dải ≥ 3 kỳ |
+|TSX003_23|Tăng trưởng kép cần dải ≥ 3 kỳ|
 
 **§13 total: 23 keys. Format: `{BC}_{N}`. Status: PASS.**
 

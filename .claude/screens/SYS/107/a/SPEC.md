@@ -189,7 +189,7 @@ interface UpdateLocaleSettingsDTO {
 | SYS107_7 | #.### ₫ |
 | SYS107_8 | Đơn vị tiền mặc định |
 | SYS107_9 | Việt Nam Đồng (₫) |
-| SYS107_10 | US Dollar ($) |
+|SYS107_10|Đô la Mỹ ($)|
 | SYS107_11 | Lưu |
 | SYS107_12 | Hủy |
 | SYS107_13 | (readonly MVP) |
