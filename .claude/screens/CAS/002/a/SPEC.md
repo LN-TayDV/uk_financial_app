@@ -30,15 +30,58 @@ khóa**.
 | APAR-02             | Đưa vào giả định  | CF-02 feed AP               |
 | Deep-link           | `?scenarioId=`    | Load scenario               |
 
-## 4. Bố cục (wire)
+## 4. Bố cục (wireframe — SDL-B: Master-Detail List + KPI)
+
+**Pattern:** SDL-B / T2 — Analysis + Command
+**Zone:** Z-CMD (TOP) + Z-SUB (KPI) + Z-WORK (chart + tabs + table)
 
 ```
-┌─ [Kỳ ▼] [Kịch bản ▼] [Chạy] [Lưu] [Khóa → đẩy HOME] [Xuất] ──────────────────────┐
-│ ⚠ Cảnh báo: Chạm ngưỡng 25/08/2026 — thiếu 2,3 tỷ ₫                               │
-│ 📡 Feed APAR: thu AR schedule · chi AP 7N  [badge]     HOME: ● đang phát / ○ nháp   │
-├─ Chart closing + ngưỡng ─────────────────────────────────────────────────────────────┤
-├─ Tóm tắt ──┬─ Bảng 13W ──┬─ Actual 12M ──────────────────────────────────────────────┤
-└────────────┴─────────────┴───────────────────────────────────────────────────────────┘
+┌─ Z-CMD ─────────────────────────────────────────────────────────────┐
+│ [PRI Chạy dự báo] [SEC Lưu phiên bản] [DES Khóa] [NAV Trang chủ]   │
+│ Kỳ: [Q3-2026 ▼] Kịch bản: [Cơ sở ▼] [Mở khóa] [So sánh] [Xuất]    │
+│ ⚠ Cảnh báo: Chạm ngưỡng 25/08/2026 — thiếu 2,3 tỷ ₫               │
+├─────────────────────────────────────────────────────────────────────┤
+│ Z-SUB:                                                              │
+│ ┌─ KPI STRIP ─────────────────────────────────────────────────────┐ │
+│ │ [Số dư đầu kỳ] [Tổng thu] [Tổng chi] [Số dư cuối]              │ │
+│ │ [Ngày chạm ngưỡng] [Thiếu hụt max] ← tooltip                  │ │
+│ └──────────────────────────────────────────────────────────────────┘ │
+│                                                                      │
+│ Z-WORK:                                                              │
+│ ┌─ TABS ──────────────────────────────────────────────────────────┐ │
+│ │ {Bảng 13 tuần} | Thực tế 12 tháng | Tóm tắt                    │ │
+│ └──────────────────────────────────────────────────────────────────┘ │
+│                                                                      │
+│ ┌─ CHART ────────────────────────────────────────────────────────┐ │
+│ │ Line: Số dư cuối kỳ + Ngưỡng an toàn (đường đỏ)               │ │
+│ │ X-axis: Tuần 1-13 · Y-axis: Tỷ đồng                            │ │
+│ └──────────────────────────────────────────────────────────────────┘ │
+│                                                                      │
+│ ┌─ FILTER CHIPS ─────────────────────────────────────────────────┐ │
+│ │ [Tất cả] [Có breach] [Trong hạn] [Quá hạn]                     │ │
+│ └──────────────────────────────────────────────────────────────────┘ │
+│                                                                      │
+│ ┌─ TABLE 13W ────────────────────────────────────────────────────┐ │
+│ │ Tuần | Từ ngày | Đến ngày | Thu | Chi | Số dư cuối | Trạng thái │ │
+│ │ W1   | 01/07   | 07/07   | 45  | 12  | 33         | Hoàn thành │ │
+│ │ W2   | 08/07   | 14/07   | 38  | 15  | 56         | Hoàn thành │ │
+│ │ W3   | 15/07   | 21/07   | 50  | 20  | 86         | Hoàn thành │ │
+│ └──────────────────────────────────────────────────────────────────┘ │
+│                                                                      │
+│ [Trang 1/1]                                                         │
+│                                                                      │
+├─────────────────────────────────────────────────────────────────────┤
+│ [NAV Trang chủ] [PRI Chạy dự báo] [SEC Lưu] [DES Khóa] [Xuất]      │
+└─────────────────────────────────────────────────────────────────────┘
+
+MODALS:
+• Xuất báo cáo: Click [Xuất] → Z-DLG-BODY format select + Z-DLG-CMD [PRI Xuất] [Cancel Hủy]
+• So sánh 2 phiên bản: Click [So sánh] → Z-DLG-BODY version A/B select + overlay chart + Z-DLG-CMD [PRI Đóng] [Cancel Hủy]
+• Cài đặt kịch bản: Click [Cài đặt] → Z-DLG-BODY threshold + feed config + Z-DLG-CMD [PRI Lưu] [Cancel Hủy]
+
+EMPTY STATE: "Chưa có kịch bản nào — vui lòng chạy dự báo."
+ERROR STATE: "Đã xảy ra lỗi khi chạy dự báo." + [Thử lại]
+LOADING STATE: Skeleton KPI + table rows + chart placeholder
 ```
 
 ## 5. Trường & control
@@ -230,18 +273,66 @@ interface UnlockCommand {
 }
 ```
 
-## 9. API / dữ liệu
+## 9. State Machine
 
-| Method | Resource                            |
-|--------|-------------------------------------|
-| POST   | `/cf/forecast/run`                  |
-| POST   | `/cf/forecast/versions`             |
-| POST   | `/cf/forecast/versions/{id}/lock`   |
-| POST   | `/cf/forecast/versions/{id}/unlock` |
-| GET    | `/cf/forecast/home-alert?periodId=` |
-| GET    | `/cf/forecast/compare?a=&b=`        |
+```
+INITIAL → LOADING → LOADED → ERROR
+              ↓         ↓
+          EMPTY    BREACH (threshold violated)
+```
 
-## 10. Empty / Error / Stale
+- INITIAL: Mount, show skeleton
+- LOADING: Running forecast / loading data
+- LOADED: Data rendered, table + chart + KPI
+- EMPTY: No scenario data
+- BREACH: forecast has breachDate < today
+- ERROR: API/network failure, show retry
+
+## 10. §36A Domain Traceability
+
+> Trace từ domain/design.md §6.1 + §10 ALGO Index.
+
+| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State |
+|---|-------------|------|----------------|-----------|------|----------|-------|
+| 1 | periodSelector | SELECT | Kỳ báo cáo | ForecastRunQuery.periodId | ALGO-001 | UC-CAS-002 | Idle |
+| 2 | scenarioSelector | SELECT | Kịch bản | ForecastRunQuery.scenarioId | ALGO-001 | UC-CAS-002 | Idle |
+| 3 | runBtn | COMMAND | Chạy dự báo | ForecastRunCommand | ALGO-001 | UC-CAS-002 | Idle |
+| 4 | saveBtn | COMMAND | Lưu phiên bản | SaveVersionCommand | — | UC-CAS-002 | Loaded |
+| 5 | lockBtn | COMMAND | Khóa + push HOME | LockCommand | — | UC-CAS-002 | Loaded |
+| 6 | unlockBtn | COMMAND | Mở khóa | UnlockCommand | — | UC-CAS-002 | Locked |
+| 7 | compareBtn | COMMAND | So sánh 2 phiên bản | CompareQuery | — | UC-CAS-002 | Loaded |
+| 8 | exportBtn | COMMAND | Xuất PDF/Excel | — | — | UC-CAS-002 | Loaded |
+| 9 | settingsBtn | COMMAND | Cài đặt kịch bản | — | — | UC-CAS-002 | Loaded |
+| 10 | explainBtn | COMMAND | Giải thích closing | — | — | UC-CAS-002 | Loaded |
+| 11 | homeLink | NAVIGATION | Xem trên Trang chủ | HomeAlertPayload.href | — | — | Idle |
+| 12 | kpiOpeningBalance | KPI | Số dư đầu kỳ | ForecastRunResult.openingBalance | ALGO-001 | — | Loaded |
+| 13 | kpiTotalInflow | KPI | Tổng thu dự kiến | ForecastWeekRow[].inflow | ALGO-001 | — | Loaded |
+| 14 | kpiTotalOutflow | KPI | Tổng chi dự kiến | ForecastWeekRow[].outflow | ALGO-001 | — | Loaded |
+| 15 | kpiClosingBalance | KPI | Số dư cuối dự kiến | ForecastWeekRow[].closingBalance | ALGO-001 | — | Loaded |
+| 16 | kpiFirstBreachDate | STATUS | Ngày chạm ngưỡng | ForecastRunResult.firstBreachDate | ALGO-001 | — | Loaded/Breach |
+| 17 | kpiMaxShortfall | KPI | Thiếu hụt lớn nhất | ForecastRunResult.maxShortfall | ALGO-001 | — | Loaded/Breach |
+| 18 | kpiSafetyThreshold | KPI | Ngưỡng an toàn | Money | — | — | Loaded |
+| 19 | chartClosingBalance | CHART | Biểu đồ số dư + ngưỡng | ForecastWeekRow[] | ALGO-001 | — | Loaded |
+| 20 | tab13W | NAVIGATION | Bảng 13 tuần | ForecastWeekRow[] | ALGO-001 | — | Idle |
+| 21 | tabActual12M | NAVIGATION | Thực tế 12 tháng | — | — | UC-CAS-002 | Idle |
+| 22 | tabSummary | NAVIGATION | Tóm tắt | CategoryBreakdown[] | ALGO-002 | UC-CAS-002 | Idle |
+| 23 | chipFilterAll | FILTER | Tất cả | — | — | UC-CAS-002 | Idle |
+| 24 | chipFilterBreach | FILTER | Có breach | isBreachWeek | ALGO-001 | UC-CAS-002 | Idle |
+| 25 | table13W | TABLE | Bảng dự báo 13 tuần | ForecastWeekRow[] | ALGO-001 | — | Loaded |
+| 26 | colWeek | DISPLAY | Tuần | week | ALGO-001 | — | Loaded |
+| 27 | colDateRange | DISPLAY | Từ/Đến ngày | weekStart | ALGO-001 | — | Loaded |
+| 28 | colInflow | DISPLAY | Thu | inflow | ALGO-001 | — | Loaded |
+| 29 | colOutflow | DISPLAY | Chi | outflow | ALGO-001 | — | Loaded |
+| 30 | colClosing | DISPLAY | Số dư cuối | closingBalance | ALGO-001 | — | Loaded |
+| 31 | colStatus | STATUS | Trạng thái | isBreachWeek | ALGO-001 | — | Loaded |
+| 32 | pagination | NAVIGATION | Phân trang | pagination | ALGO-001 | — | Loaded |
+| 33 | emptyState | FEEDBACK | Chưa có dữ liệu | — | — | — | Empty |
+| 34 | loadingState | FEEDBACK | Đang tải | — | — | — | Loading |
+| 35 | errorState | FEEDBACK | Lỗi tải | — | — | — | Error |
+
+**Total: 35 items. Target: >= 30. Status: PASS.**
+
+## 11. §36B Canonical Checklist
 
 | State          | Copy VN                                             |
 |----------------|-----------------------------------------------------|
@@ -311,11 +402,6 @@ interface UnlockCommand {
 ---
 
 ## 14. Liên kết
-
-- Parent: [01-phan-he-dong-tien.md](../../01-phan-he-dong-tien.md)
-- GOV scenario: [08-quan-tri-so-lieu-va-giai-thich.md](../../08-quan-tri-so-lieu-va-giai-thich.md) §4
-
-## §13 I18N Keys
 
 | Key | Label |
 |---|---|

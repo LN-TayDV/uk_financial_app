@@ -378,18 +378,18 @@ Drift % = max(|drift|) across all sectors
 
 | Key | Label |
 |---|---|
-|ANL002_1|Cân bằng lại Danh mục|
+|ANL002_1|Cân bằng lại danh mục|
 | ANL002_2 | Danh mục |
 |ANL002_3|Nợ/Vốn hiện tại|
 |ANL002_4|Nợ/Vốn mục tiêu|
-|ANL002_5|Độ lệch %|
+|ANL002_5|Độ lệch|
 | ANL002_6 | Ngành |
 | ANL002_7 | Hiện tại |
 | ANL002_8 | Mục tiêu |
 | ANL002_9 | Chênh lệch |
 | ANL002_10 | Trạng thái |
-| ANL002_11 | Vượt target |
-| ANL002_12 | Dưới target |
+| ANL002_11 | Vượt mục tiêu |
+| ANL002_12 | Dưới mục tiêu |
 | ANL002_13 | Cân bằng |
 | ANL002_14 | Hành động |
 | ANL002_15 | Bán |

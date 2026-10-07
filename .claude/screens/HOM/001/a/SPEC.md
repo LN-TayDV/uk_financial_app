@@ -411,7 +411,7 @@ Given: Mọi screen item
 Then:  Mỗi item đều có domain mapping → DTO field → use case → state → interaction
 ```
 
-## §13 I18N Keys
+## §13 I18N Keys (EDIT-TEST)
 
 | Key | Label |
 |---|---|

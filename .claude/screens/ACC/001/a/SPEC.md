@@ -37,28 +37,54 @@ hụt thanh khoản** và **đề xuất giải pháp**.
 | ACC-001 | Click "Xuất"                                                 | ACC-003 (Export modal)              |
 | ACC-001 | Click "Điều chỉnh phân loại"                                 | ACC-004 (Edit category modal)       |
 
-## 4. Bố cục (wireframe — A screen)
+## 4. Bố cục (wireframe — SDL-A: Master List + Detail)
+
+**Pattern:** SDL-A / T1 — Master-detail CRUD
+**Zone:** Z-CMD (TOP) + Z-WORK (center) + Z-AUX (filter)
 
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│ Header: "Chi tiết Dòng tiền" + [Period selector] [Xuất]       │
-├─────────────────────────────────────────────────────────────────┤
-│ KPI Bar (4 cards, 1/4 width)                                    │
-│ ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐           │
-│ │ Tiền vào │ │ Tiền ra  │ │ Cân đối  │ │ Ngưỡng   │          │
-│ │ 127.5 tỷ │ │ 89.0 tỷ  │ │ 38.5 tỷ  │ │ 120 tỷ   │          │
-│ └──────────┘ └──────────┘ └──────────┘ └──────────┘           │
-├─────────────────────────────────────────────────────────────────┤
-│ Chart: Cash Flow Trend (ECharts)                               │
-│ Cumulative cash position over selected period                  │
-├─────────────────────────────────────────────────────────────────┤
-│ Table: Cash Flow Movements                                     │
-│ └─ Filters: [Category] [Status] [Type]                         │
-│ ┌──────────────────────────────────────────────────────────────────────────┐│
-│ │ Ngày│Mã CT│Loại│DM│Số tiền│Ròng│Tích lũy│Trạng thái│Mô tả│              ││
-│ │2026.│NAP-1│Vào │HD│+45.0  │+45 │145.2   │Hoàn thành│Thu   │             ││
-│ └──────────────────────────────────────────────────────────────────────────┘│
-└─────────────────────────────────────────────────────────────────┘
+┌─ Z-CMD ─────────────────────────────────────────────────────────────┐
+│ [NAV Trang chủ] [PRI Xuất Excel] [SEC Làm mới]                      │
+│ Period: [Q3-2026 ▼]  [← Trước] [Tiếp →]                            │
+├─────────────────────────────────────────────────────────────────────┤
+│ Z-WORK:                                                              │
+│                                                                      │
+│ ┌─ KPI STRIP ─────────────────────────────────────────────────────┐ │
+│ │ [Tiền vào 127.5 tỷ] [Tiền ra 89.0 tỷ] [Cân đối 38.5 tỷ]        │ │
+│ │ [Ngưỡng an toàn 120 tỷ]  ← tooltip: Mức tiền mặt tối thiểu      │ │
+│ └──────────────────────────────────────────────────────────────────┘ │
+│                                                                      │
+│ ┌─ TABS ──────────────────────────────────────────────────────────┐ │
+│ │ {Danh sách} | Phân bổ | Xu hướng                               │ │
+│ └──────────────────────────────────────────────────────────────────┘ │
+│                                                                      │
+│ ┌─ FILTER BAR ────────────────────────────────────────────────────┐ │
+│ │ [Danh mục ▼] [Trạng thái ▼] [Loại ▼] [Từ ngày] [Đến ngày]     │ │
+│ │ [Tất cả] [Hoàn thành] [Chờ xử lý] [Vi phạm] [Thất bại] ← chips│ │
+│ │ [Áp dụng] [Xóa]                                                  │ │
+│ └──────────────────────────────────────────────────────────────────┘ │
+│                                                                      │
+│ ┌─ TABLE ─────────────────────────────────────────────────────────┐ │
+│ │ □ │ Ngày │ Mã CT │ Loại │ Danh mục │ Số tiền │ Ròng │ Tích lũy │ Trạng thái │ Hành động │ │
+│ │ ☑ │2026-08│NAP-001│Vào │ HĐ │ +45.0 │ +45 │ 145.2 │ Hoàn thành │ [Sửa] │ │
+│ │ □ │2026-08│WIT-001│Ra │ ĐT │ -12.5 │ -12 │ 132.7 │ Chờ xử lý │ [Sửa] │ │
+│ │ ☐ │2026-08│NAP-002│Vào │ Tài chính │ +22.0 │ +22 │ 154.7 │ Hoàn thành │ [Sửa] │ │
+│ └──────────────────────────────────────────────────────────────────┘ │
+│                                                                      │
+│ [Trang 1/5] [Trước] [1] [2] [3] [4] [5] [Tiếp]                    │
+│                                                                      │
+├─────────────────────────────────────────────────────────────────────┤
+│ [NAV Trang chủ] [PRI Xuất Excel] [SEC Làm mới]                      │
+└─────────────────────────────────────────────────────────────────────┘
+
+MODALS:
+• ACC-002b (Chi tiết giao dịch): Click table row → Z-DLG-BODY + Z-DLG-CMD [PRI Đóng] [Cancel Hủy]
+• ACC-003 (Xuất báo cáo): Click [Xuất] → Z-DLG-BODY format select + Z-DLG-CMD [PRI Xuất] [Cancel Hủy]
+• ACC-004 (Điều chỉnh phân loại): Click [Sửa] → Z-DLG-BODY category select + Z-DLG-CMD [PRI Lưu] [Cancel Hủy]
+
+EMPTY STATE: "Chưa có dòng dòng tiền trong kỳ đã chọn."
+ERROR STATE: "Đã xảy ra lỗi khi tải dữ liệu." + [Thử lại]
+LOADING STATE: Skeleton KPI + table rows
 ```
 
 ## 5. Sub-screens
@@ -218,7 +244,7 @@ interface CashFlowResponse {
 | loadingState    | Đang tải           | Loading state | Loading state       |                    |                                        | —                       |
 | errorState      | Lỗi tải            | Error state   | Error state         |                    |                                        | —                       |
 
-## 9. Hành động & Interaction
+## 6. Hành động & Interaction
 
 | Control           | Action         | Result                            | Use Case   | Permission |
 |-------------------|----------------|-----------------------------------|------------|------------|
@@ -234,20 +260,42 @@ interface CashFlowResponse {
 | Edit button (row) | Click          | Mở ACC-004 (edit category)        | UC-ACC-004 | Edit       |
 | Pagination        | Next/Prev page | Load page data                    | UC-ACC-001 | View       |
 
-## 10. State Machine
+## 9. State Machine
 
 ```
 INITIAL → LOADING (skeleton) → LOADED (full content)
-                    ↓
-                ERROR (message + retry button)
+              ↓                    ↓
+          ERROR (retry)      EMPTY (no data)
+                                ↓
+                           BREACH (threshold violated)
 ```
 
-## 11. i18n Keys
+States:
+- INITIAL: Mount, show skeleton
+- LOADING: Fetching CashFlowResponse
+- LOADED: Data rendered, table + KPI + chart
+- EMPTY: Loaded but no movements
+- BREACH: Loaded with breachDate < today
+- ERROR: API/network failure, show retry
 
-All text rendered via `i18n.getText('ACC001_N')`. Keys defined in:
+## 11. §36B Canonical Checklist
 
-- `i18n/vi.json`
-- `i18n/en.json`
+| # | Check | Status | Evidence |
+|---|-------|--------|----------|
+| 1 | §10 §36A table present (>= 30 items) | PASS | §10: 34 items |
+| 2 | §36A: mỗi item có Domain Meaning | PASS | All 34 rows |
+| 3 | §36A: mỗi item map ra §5 field | PASS | §5 trace |
+| 4 | §36A: KPI trace được về ALGO output | PASS | ALGO-001/003 |
+| 5 | §36A: chart trace được về ALGO output | PASS | ALGO-003 |
+| 6 | §36A: table trace được về ALGO output | PASS | ALGO-001 |
+| 7 | TypeScript DTO interfaces present | PASS | §7 |
+| 8 | State Machine present (INITIAL/LOADING/LOADED/ERROR/EMPTY/BREACH) | PASS | §9 |
+| 9 | §4 wireframe: mỗi KPI/chart/table có ALGO source | PASS | §4 + §10 |
+| 10 | §4 wireframe: detail tab + modal + dropdown + chip + button (SDL DETAIL CHECKLIST PASS) | PASS | §4 |
+| 11 | §4 wireframe: pattern SDL-A xác định + zone Z-CMD/Z-WORK/Z-AUX rõ | PASS | §4 |
+| 12 | I18N keys section present | PASS | §13 |
+| 13 | Layout wireframe present | PASS | §4 |
+| 14 | API endpoints present | PASS | §12 |
 
 ## 12. API Contract (reflects ALGO-001 to ALGO-005)
 

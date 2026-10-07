@@ -288,9 +288,9 @@ interface FormulaRangeResponse {
 |TSX001_18|Tăng trưởng kép dải|
 | TSX001_19 | TTM |
 | TSX001_20 | Xuất Excel |
-|TSX001_21|Mở Giải thích|
+|TSX001_21|Mở giải thích KPI|
 | TSX001_22 | Lưu view |
-| TSX001_23 | Gửi sang CFO-01 |
+| TSX001_23 | Gửi sang phân tích CFO |
 | TSX001_24 | Chọn ít nhất một chỉ tiêu. |
 | TSX001_25 | Không có dữ liệu trên dải — [Nạp lịch sử] |
 | TSX001_26 | Đang tải dữ liệu... |

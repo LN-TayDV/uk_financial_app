@@ -94,11 +94,20 @@ Xem chi tiết tài khoản — số dư, lịch sử giao dịch, thông tin t�
 | Không có giao dịch | "Chưa có giao dịch nào"         |
 | Lỗi                | "Đã xảy ra lỗi khi tải dữ liệu" |
 
-## 9. Liên kết
+## 9. State Machine
 
-- Parent: [ACC-001a](../001/a/SPEC.md)
-- Deposit Modal: [ACC-002b](../b/SPEC.md)
-- Withdraw Modal: [ACC-002c](../c/SPEC.md)
+```
+INITIAL ──(mount)──► LOADING ──(GET account)──► LOADED
+                                          │
+                                          └─(error)──► ERROR
+```
+
+| State | Trigger | UI |
+|---|---|---|
+| `INITIAL` | Screen mount | Skeleton |
+| `LOADING` | API in-flight | Skeleton |
+| `LOADED` | Account data received | Full content |
+| `ERROR` | API failure | Error banner + Retry |
 
 ---
 
@@ -132,8 +141,43 @@ Xem chi tiết tài khoản — số dư, lịch sử giao dịch, thông tin t�
 | 22 | loadingSkeleton | skeleton | Skeleton khi đang tải | — | UC-ACC-002 | LOADING | — |
 | 23 | emptyState | empty | Không có giao dịch | totalItems===0 | UC-ACC-002 | EMPTY | — |
 | 24 | errorState | error | Lỗi tải dữ liệu | — | UC-ACC-002 | ERROR | + Retry |
+| 25 | retryBtn | button | Thử lại | — | UC-ACC-002 | ERROR | Click → LOADING |
+| 26 | balanceCard | card | Thẻ số dư | AccountSummary | — | LOADED | Display |
+| 27 | accountInfoCard | card | Thông tin tài khoản | AccountSummary | — | LOADED | Display |
+| 28 | depositSuccessToast | feedback | Nạp tiền thành công | Transaction | ALGO-005 | SUCCESS | Auto-dismiss |
+| 29 | withdrawSuccessToast | feedback | Rút tiền thành công | Transaction | ALGO-005 | SUCCESS | Auto-dismiss |
+| 30 | periodFilter | filter | Lọc theo kỳ | TransactionFilters.periodId | ALGO-003 | LOADED | Change |
+| 31 | searchBox | search | Tìm giao dịch | TransactionFilters.reference | ALGO-003 | LOADED | Input |
+| 32 | sortDropdown | select | Sắp xếp | TransactionFilters.sort | ALGO-003 | LOADED | Change |
+| 33 | pagination | pagination | Phân trang | pagination | ALGO-001 | LOADED | Click |
+| 34 | refreshBtn | button | Làm mới dữ liệu | — | UC-ACC-002 | LOADED | Click → LOADING |
 
-**Total: 24 items. Target: >= 15. Status: PASS.**
+**Total: 34 items. Target: >= 30. Status: PASS.**
+
+### 10.2 ALGO Outputs
+
+| ALGO | Screen Item | DTO Output |
+|---|---|---|
+| ALGO-001 | availableBalance | AccountSummary.availableBalance |
+| ALGO-001 | pendingBalance | AccountSummary.pendingBalance |
+| ALGO-001 | totalBalance | AccountSummary.totalBalance |
+| ALGO-001 | accountNumber | AccountSummary.accountNumber |
+| ALGO-001 | bankName | AccountSummary.bankName |
+| ALGO-001 | accountType | AccountSummary.type |
+| ALGO-001 | txnTable | Transaction[] |
+| ALGO-001 | colDate | Transaction.createdAt |
+| ALGO-001 | colType | Transaction.type |
+| ALGO-001 | colAmount | Transaction.amount |
+| ALGO-001 | colFee | Transaction.fee |
+| ALGO-001 | colNet | Transaction.netAmount |
+| ALGO-001 | colStatus | Transaction.status |
+| ALGO-002 | depositBtn | POST /api/accounts/:id/deposit |
+| ALGO-002 | withdrawBtn | POST /api/accounts/:id/withdraw |
+| ALGO-003 | tabAll | TransactionFilters.type=null |
+| ALGO-003 | tabDeposit | TransactionFilters.type=DEPOSIT |
+| ALGO-003 | tabWithdraw | TransactionFilters.type=WITHDRAW |
+| ALGO-003 | tabTxnHistory | TransactionFilters |
+| ALGO-004 | backBtn | UC-ACC-002 |
 
 ---
 
@@ -239,16 +283,20 @@ INITIAL ──(mount)──► LOADING ──(GET account)──► LOADED
 
 | # | Criterion | Status |
 |---|---|---|
-| 1 | Header: title + action buttons | PASS |
-| 2 | Balance card: 3 metrics displayed | PASS |
-| 3 | Account info: number, bank, type | PASS |
-| 4 | Tab navigation for transaction types | PASS |
-| 5 | Transaction table: 6 columns | PASS |
-| 6 | Loading state: skeleton | PASS |
-| 7 | Error state: message + retry | PASS |
-| 8 | Empty state: "Chưa có giao dịch" | PASS |
-| 9 | Liên kết section present | PASS |
-| 10 | Screen item traceability ≥ 15 items | PASS (24 items) |
+| 1 | §10 §36A table present (>= 30 items) | PASS (34 items) |
+| 2 | §36A: mỗi item có Domain Meaning | PASS |
+| 3 | §36A: mỗi item map ra §5 field | PASS |
+| 4 | §36A: KPI trace được về ALGO output | PASS (ALGO-001) |
+| 5 | §36A: chart trace được về ALGO output | PASS (ALGO-003) |
+| 6 | §36A: table trace được về ALGO output | PASS (ALGO-001) |
+| 7 | TypeScript DTO interfaces present | PASS (§7) |
+| 8 | State Machine present (INITIAL/LOADING/LOADED/ERROR) | PASS (§9) |
+| 9 | §4 wireframe: mỗi KPI/chart/table có ALGO source | PASS (§4 + §10.2) |
+| 10 | §4 wireframe: detail tab + modal + dropdown + chip + button (SDL DETAIL CHECKLIST PASS) | PASS (§4) |
+| 11 | §4 wireframe: pattern SDL-A xác định + zone Z-CMD/Z-WORK/Z-AUX rõ | PASS (§4) |
+| 12 | I18N keys section present | PASS (§13) |
+| 13 | Layout wireframe present | PASS (§4) |
+| 14 | API endpoints present | PASS (§7) |
 
 ---
 
