@@ -268,7 +268,7 @@ interface FormulaRangeResponse {
 
 | Key | Label |
 |---|---|
-| TSX001_1 | Workspace Đa kỳ |
+| TSX001_1 | Workspace phân tích đa kỳ |
 | TSX001_2 | Tháng |
 | TSX001_3 | Quý |
 | TSX001_4 | Năm |
@@ -281,10 +281,10 @@ interface FormulaRangeResponse {
 | TSX001_11 | CAGR |
 | TSX001_12 | Chỉ tiêu |
 | TSX001_13 | Kịch bản |
-|TSX001_14|Chỉ Chứng thực|
+|TSX001_14|Chỉ kỳ đã chứng thực|
 | TSX001_15 | Kỳ cuối |
-| TSX001_16 | Δ QoQ |
-| TSX001_17 | Δ YoY |
+| TSX001_16 | Biến động quý (QoQ) |
+| TSX001_17 | Biến động năm (YoY) |
 |TSX001_18|Tăng trưởng kép dải|
 | TSX001_19 | TTM |
 | TSX001_20 | Xuất Excel |

@@ -45,6 +45,7 @@ domain/design.md (Step 2)
 ✅ step-2 DONE (domain/design.md + ALGO files + DTOs)
 ✅ domain/design.md tồn tại cho mỗi screen
 ✅ domain/service/ALGO-*.md tồn tại (1 per service method)
+✅ SCREEN_DESIGN_LANGUAGE.md (cùng thư mục skill) đã nạp — UI design SoT
 ```
 
 ## SPEC.MD 14 SECTIONS
@@ -74,7 +75,7 @@ domain/design.md (Step 2)
 
 **Nguồn**: §6.1 Screen Item Traceability trong domain/design.md
 
-## §4 WIREFRAME (từ §6.1 domain + ALGO)
+## §4 WIREFRAME (từ §6.1 domain + ALGO) — PHẢI ĐẾN DETAIL TAB/MODAL
 
 ```
 Wireframe phải thể hiện:
@@ -83,6 +84,34 @@ Wireframe phải thể hiện:
 - Chart ← ALGO outputs (trend points)
 - Filter ← ALGO inputs (query params)
 - Mỗi element phải trace được về §6.1 Domain Meaning
+
+DETAIL BẮT BUỘC (mọi màn hình, theo SCREEN_DESIGN_LANGUAGE.md):
+- Tab: liệt kê đủ tab, tab default, tab nào chứa content gì
+- Modal/Dialog: trigger, body, [PRI]/[Cancel] order (Z-DLG-BODY + Z-DLG-CMD)
+- Dropdown/Select: option list, default, closed catalog hay «Picker»
+- Chip/Filter: đủ bucket chips, default chip
+- Button: đủ [PRI]/[DES]/[SEC]/[NEW]/[NAV]/[RUN], enable rule
+- Empty/Error/Loading state cho mỗi zone
+- Tooltip cho KPI/term khó
+- Validation field-level (required/format)
+KHÔNG được dừng ở wireframe tổng thể — thiếu tab/modal = SPEC chưa đạt
+```
+
+## SDL DETAIL CHECKLIST (màn hình nào cũng phải PASS)
+
+```
+[ ] Pattern SDL-A…I đã xác định (taxonomy T1–T10)
+[ ] Zone Z-CMD / Z-SUB / Z-WORK (+Z-AUX) rõ trong wireframe
+[ ] Tab: đầy đủ tab + default + content per tab
+[ ] Modal/Dialog: trigger + body + [PRI] [Cancel] (PRI trước Cancel)
+[ ] Dropdown/Select/«Picker» theo control semantic (R11–R18)
+[ ] Chip filter đủ bucket, default = Tất cả
+[ ] Button order: PRI → DES; enable rule (R36–R39)
+[ ] Search-run thuộc Z-AUX/Z-WORK, không mặc định Z-CMD (R27)
+[ ] Empty / Error / Loading state
+[ ] Tooltip cho KPI/term khó (R: tooltip giải thích thuật ngữ)
+[ ] Wireframe không chứa framework class / API / DB name
+[ ] Mỗi slot có binding: Event → App → Domain → Next state
 ```
 
 ## §9 STATE MACHINE
@@ -105,6 +134,8 @@ INITIAL → LOADING → LOADED → ERROR
 [ ] TypeScript DTO interfaces present (from §7)
 [ ] State Machine section present (INITIAL/LOADING/LOADED/ERROR)
 [ ] §4 wireframe: mỗi KPI/chart/table có ALGO source
+[ ] §4 wireframe: detail tab + modal + dropdown + chip + button (SDL DETAIL CHECKLIST PASS)
+[ ] §4 wireframe: pattern SDL-A…I xác định + zone Z-CMD/Z-SUB/Z-WORK rõ
 [ ] I18N keys section present
 [ ] Layout wireframe present
 [ ] API endpoints present (from §7)
@@ -115,15 +146,17 @@ INITIAL → LOADING → LOADED → ERROR
 ```
 1. Đọc MATRIX.md — màn chưa done uk-design
 2. Với mỗi màn:
+   0. Đọc SCREEN_DESIGN_LANGUAGE.md — UI design SoT (pattern, zone, glyph, rule)
    a. Đọc domain/design.md — lấy §6.1 Screen Item Traceability
    b. Đọc domain/design.md §10 — lấy Service Algorithm Index
    c. Đọc domain/service/ALGO-*.md — lấy outputs cho KPI/chart/table
    d. Đọc SPEC.md hiện tại
    e. §4 wireframe: mỗi element → ALGO output trace
-   f. §10 §36A: cập nhật table với đầy đủ domain meaning + ALGO
-   g. §9 State Machine: INIT → LOADING → LOADED → ERROR
-   h. §13 I18N: key placeholder cho mọi text
-   i. §11 §36B checklist: PASS/FAIL per row
+   f. §4 wireframe: áp dụng SDL — chọn pattern (SDL-A…I), vẽ detail tab/modal/dropdown/chip/button
+   g. §10 §36A: cập nhật table với đầy đủ domain meaning + ALGO
+   h. §9 State Machine: INIT → LOADING → LOADED → ERROR
+   i. §13 I18N: key placeholder cho mọi text
+   j. §11 §36B checklist: PASS/FAIL per row (bao gồm SDL DETAIL CHECKLIST)
 3. Update MATRIX.md uk-design = DONE
 ```
 
@@ -141,4 +174,5 @@ INITIAL → LOADING → LOADED → ERROR
 ✅ §36B checklist present
 ✅ State Machine present với >= 3 states
 ✅ §13 I18N key section present
+✅ §4 wireframe detail tab/modal/dropdown/chip/button theo SDL (SDL DETAIL CHECKLIST PASS)
 ```

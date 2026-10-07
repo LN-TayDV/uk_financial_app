@@ -265,23 +265,23 @@ All text rendered via `i18n.getText('ACC001_N')`. Keys defined in:
 
 | Key | Label |
 |---|---|
-| ACC001_1 | Phải thu & Tuổi nợ |
-| ACC001_2 | Tổng thu |
-| ACC001_3 | Tổng chi |
+| ACC001_1 | Báo cáo dòng tiền |
+| ACC001_2 | Tổng dòng tiền vào |
+| ACC001_3 | Tổng dòng tiền ra |
 | ACC001_4 | Dòng tiền ròng |
-| ACC001_5 | Ngày thiếu hụt |
+| ACC001_5 | Ngày vi phạm ngưỡng |
 | ACC001_6 | Ngưỡng an toàn |
 | ACC001_7 | Ngày |
-| ACC001_8 | Diễn giải |
+| ACC001_8 | Mô tả |
 | ACC001_9 | Số tiền |
 | ACC001_10 | Loại |
 | ACC001_11 | Trạng thái |
 | ACC001_12 | Xuất Excel |
-| ACC001_13 | Tải lại |
+| ACC001_13 | Làm mới |
 | ACC001_14 | Lọc |
 | ACC001_15 | Xem chi tiết |
 | ACC001_16 | Tổng |
-| ACC001_17 | Tính tổng |
+| ACC001_17 | Tổng hợp |
 | ACC001_18 | Đang tải dữ liệu... |
 | ACC001_19 | Không có dữ liệu |
 | ACC001_20 | Đã xảy ra lỗi |

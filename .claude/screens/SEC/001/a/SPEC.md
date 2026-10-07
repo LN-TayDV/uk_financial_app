@@ -171,16 +171,16 @@ interface AssetClassDTO {
 | Key | Label |
 |---|---|
 | SEC001A_1 | Tìm kiếm |
-| SEC001A_2 | Sàn ▼ |
-| SEC001A_3 | Ngành ▼ |
-| SEC001A_4 | Loại ▼ |
-| SEC001A_5 | Nút |
-| SEC001A_6 | **Tìm kiếm** |
-| SEC001A_7 | **Click row** |
-| SEC001A_8 | Thêm vào watchlist |
-| SEC001A_9 | **Lọc** |
+| SEC001A_2 | Sàn giao dịch |
+| SEC001A_3 | Ngành |
+| SEC001A_4 | Loại chứng khoán |
+| SEC001A_5 | Nút hành động |
+| SEC001A_6 | Tìm kiếm |
+| SEC001A_7 | Chọn dòng |
+| SEC001A_8 | Thêm vào danh sách theo dõi |
+| SEC001A_9 | Lọc |
 |SEC001A_10|Phương pháp|
-| SEC001A_11 | Tải |
+| SEC001A_11 | Tải dữ liệu |
 | SEC001A_12 | Thử lại |
 | SEC001A_13 | Đóng |
 | SEC001A_14 | Đang tải... |

@@ -26,8 +26,9 @@ APPROVAL
 IMPLEMENTATION
 ```
 
-SDL là **nền tảng UI** cho skill `/step-5`: mọi Vue component, store, wireframe SPEC §4
-phải trace được về pattern + rule ở đây trước khi code.
+SDL là **nền tảng UI** cho skill `/step-3` (thiết kế màn hình) và `/step-5` (code):
+mọi wireframe SPEC §4, Vue component, store đều phải trace được về pattern + rule ở đây
+trước khi approve / code.
 
 ---
 

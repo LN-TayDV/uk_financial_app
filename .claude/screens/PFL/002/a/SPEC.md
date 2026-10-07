@@ -255,32 +255,25 @@ interface PerformanceMetricsDTO {
 | Key | Label |
 |---|---|
 | PFL002_1 | Chi tiết danh mục đầu tư |
-|PFL002_2|Tổng Giá trị tài sản ròng|
+|PFL002_2|Tổng giá trị tài sản ròng|
 | PFL002_3 | Lãi/Lỗ |
 | PFL002_4 | Tổng lợi nhuận |
-| PFL002_5 | % |
+| PFL002_5 | % Lợi nhuận |
 | PFL002_6 | Sửa |
 | PFL002_7 | Xóa |
-|PFL002_8|Thêm Vị thế|
-| PFL002_9 | Chưa có position nào |
-| PFL002_10 | Thêm position |
+|PFL002_8|Thêm vị thế đầu tư|
+| PFL002_9 | Chưa có vị thế đầu tư nào |
+| PFL002_10 | Thêm vị thế đầu tư |
 | PFL002_11 | Chưa có giao dịch nào |
 | PFL002_12 | Đã xảy ra lỗi khi tải dữ liệu |
 | PFL002_13 | Thử lại |
 | PFL002_14 | Tổng quan |
-|PFL002_15|Vị thế|
+|PFL002_15|Vị thế đầu tư|
 |PFL002_16|Giao dịch|
-|PFL002_17|Phân bổ|
-| PFL002_18 | Mã |
-| PFL002_19 | Tên |
-| PFL002_20 | SL |
-| PFL002_21 | Giá mua TB |
-| PFL002_22 | Giá hiện tại |
-| PFL002_23 | Đã xảy ra lỗi khi tải |
-| PFL002_24 | Mã CK |
-| PFL002_25 | Số lượng |
-| PFL002_26 | Tổng |
-| PFL002_27 | Trạng thái |
+|PFL002_17|Phân bổ tài sản|
+| PFL002_20 | Số lượng |
+| PFL002_21 | Giá mua trung bình |
+| PFL002_26 | Tổng giá trị |
 
 ## 14. Liên kết
 

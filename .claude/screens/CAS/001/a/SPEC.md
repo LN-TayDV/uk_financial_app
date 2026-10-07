@@ -213,10 +213,10 @@ interface RefreshResult {
 | CAS001_3 | Quỹ tiền mặt |
 | CAS001_4 | Thêm |
 | CAS001_5 | Tổng số dư khả dụng |
-| CAS001_6 | DT thuần LK |
-| CAS001_7 | HS thanh toán nhanh |
-| CAS001_8 | HS tiền mặt |
-| CAS001_9 | Phân bổ theo NH |
+| CAS001_6 | Dòng tiền thuần lũy kế |
+| CAS001_7 | Hệ số thanh toán nhanh |
+| CAS001_8 | Hệ số tiền mặt |
+| CAS001_9 | Phân bổ theo ngân hàng |
 | CAS001_10 | Thu / Chi theo tuần |
 | CAS001_11 | Làm mới |
 | CAS001_12 | Xuất Excel |
@@ -225,7 +225,7 @@ interface RefreshResult {
 | CAS001_15 | Loại tiền |
 | CAS001_16 | Từ ngày |
 | CAS001_17 | Đến ngày |
-| CAS001_18 | Ngày GD |
+| CAS001_18 | Ngày giao dịch |
 | CAS001_19 | Nội dung |
 | CAS001_20 | Thu |
 | CAS001_21 | Chi |
