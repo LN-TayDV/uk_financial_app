@@ -436,17 +436,17 @@ I18N key reference: see §13 above.
 | APA001_15 | Hạn thanh toán |
 | APA001_16 | Còn nợ |
 | APA001_17 | Quá hạn |
-| APA001_18 | Bucket |
-| APA001_19 | % HM |
+| APA001_18 | Nhóm tuổi nợ |
+| APA001_19 | % Quá hạn |
 | APA001_20 | Kỳ |
-| APA001_21 | DSO |
-| APA001_22 | Δ |
+| APA001_21 | Số ngày phải thu bình quân |
+| APA001_22 | Biến động |
 |APA001_24|Chứng thực|
 | APA001_25 | Xuất Excel |
 | APA001_26 | Lọc quá hạn |
-| APA001_27 | ? DSO |
-|APA001_28|Mở Dữ liệu-04|
-|APA001_29|→ Dòng tiền-02 thu|
+| APA001_27 | ? Số ngày phải thu bình quân |
+|APA001_28|Mở Dữ liệu|
+|APA001_29|Dòng tiền thu|
 | APA001_30 | Trong hạn mức |
 | APA001_31 | Gần đạt hạn mức |
 | APA001_32 | Vượt hạn mức |
@@ -454,11 +454,11 @@ I18N key reference: see §13 above.
 | APA001_34 | Không thể tải dữ liệu |
 | APA001_35 | Thử lại |
 | APA001_36 | Ngày snapshot |
-| APA001_37 | Dải |
+| APA001_37 | Dải kỳ |
 | APA001_38 | Số tiền gốc |
 | APA001_39 | Hạn mức |
-| APA001_40 | % SD |
-| APA001_41 | Chứng thực |
+| APA001_40 | % Số dư |
+| APA001_41 | Đã chứng thực |
 | APA001_42 | Thay đổi |
 | APA001_43 | Cùng kỳ năm ngoái |
 

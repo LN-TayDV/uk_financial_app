@@ -449,7 +449,7 @@ interface APScheduleResponse {
 | APA002_7 | Số ngày phải trả bình quân | Days payable outstanding |
 | APA002_8 | Tiết kiệm chiết khấu sớm | Early payment discount savings |
 | APA002_9 | Đến hạn trong 7 ngày | Due within 7 days |
-| APA002_10 | ngày | days |
+| APA002_10 | Ngày | Days |
 | APA002_11 | Tất cả | All |
 | APA002_12 | Trong hạn | Current |
 | APA002_13 | 1–30 ngày quá hạn | 1–30 days past due |

@@ -417,14 +417,14 @@ Then:  Mỗi item đều có domain mapping → DTO field → use case → state
 |---|---|
 | HOM001A_1 | Thành phần |
 |HOM001A_2|Chọn kỳ|
-|HOM001A_3|Nút CTA chính|
-|HOM001A_4|Thẻ Chỉ số tài chính|
-|HOM001A_5|Dòng bảng nhỏ|
+|HOM001A_3|Hành động chính|
+|HOM001A_4|Thẻ chỉ số tài chính|
+|HOM001A_5|Mục bảng|
 |HOM001A_6|Mục cảnh báo|
 |HOM001A_7|Nút lối tắt|
-|HOM001A_8|Thử lại button|
+|HOM001A_8|Thử lại|
 |HOM001A_9|Nút người dùng|
-|HOM001A_10|Biểu đồ data point|
+|HOM001A_10|Điểm dữ liệu biểu đồ|
 |HOM001A_11|Loại mục|
 |HOM001A_12|Trạng thái tải|
 |HOM001A_13|Trạng thái trống|

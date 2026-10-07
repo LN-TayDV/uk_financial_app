@@ -161,16 +161,16 @@ interface OrderDTO {
 |---|---|
 | ORD001A_1 | Mua |
 | ORD001A_2 | Bán |
-| ORD001A_3 | + Lệnh mới |
-| ORD001A_4 | Trạng thái ▼ |
+| ORD001A_3 | Lệnh mới |
+| ORD001A_4 | Trạng thái |
 | ORD001A_5 | Từ ngày |
 | ORD001A_6 | Đến ngày |
 | ORD001A_7 | Tìm kiếm |
-| ORD001A_8 | Nút |
-| ORD001A_9 | Mở modal Buy |
+| ORD001A_8 | Nút hành động |
+| ORD001A_9 | Mở modal Mua |
 | ORD001A_10 | **Bán** |
 | ORD001A_11 | **Lệnh mới** |
-| ORD001A_12 | **Click row** |
+| ORD001A_12 | Chọn dòng |
 | ORD001A_13 | **Hủy lệnh** |
 |ORD001A_14|Phương pháp|
 |ORD001A_15|Giá trị|
