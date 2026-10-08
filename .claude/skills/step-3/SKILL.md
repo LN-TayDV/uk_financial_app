@@ -225,12 +225,24 @@ Chỉ đọc những gì cần cho screen hiện tại:
 1. MATRIX.md
 2. SCREEN_DESIGN_LANGUAGE.md
 3. domain/design.md
-4. Screen Item Traceability của screen
+4. Screen Item Traceability của screen (domain/design.md §6.1)
 5. Use Case liên quan
 6. DTO / View Model liên quan
 7. ALGO liên quan nếu có
 8. SPEC.md hiện tại nếu đã tồn tại
 ```
+
+Để trace domain meaning, STEP-3 cũng đọc STEP-1 artifact (KHÔNG research lại):
+
+```text
+9. business_concept_catalog.md — để confirm domain meaning
+10. business_rule_catalog.md — để confirm business rule
+11. business_event_catalog.md — để confirm domain event
+12. semantic_formula_catalog.md — để confirm calculation/ALGO
+13. source_registry.md — để confirm source
+```
+
+**Đọc để confirm, KHÔNG research lại.**
 
 Không đọc toàn bộ repository.
 
@@ -704,11 +716,40 @@ Domain State
 
 Đây là phần quan trọng nhất của SPEC.
 
-Format:
+**QUAN TRỌNG: STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
+
+STEP-2 đã tạo `domain/design.md §6.1 Screen Item Traceability` — bảng canonical.
+
+STEP-3 §10 chỉ **trích dẫn** bảng đó:
+
+```text
+STEP-3 §10 = reference đến domain/design.md §6.1
+```
+
+Format trong SPEC:
 
 ```markdown
+## §10 — Domain Traceability
+
+Xem domain/design.md §6.1 Screen Item Traceability (canonical).
+
 | ID | Screen Item | Type | Domain Concept | Domain Meaning | DTO | ALGO | Use Case | Event | State |
 |---|---|---|---|---|---|---|---|---|---|
+| [trích dẫn từ step-2 §6.1 — KHÔNG invent row mới] |
+```
+
+**STEP-3 KHÔNG được:**
+```text
+❌ tạo lại bảng traceability với row mới
+❌ thêm column không có trong step-2 §6.1
+❌ thay đổi Domain Concept / DTO / ALGO / Use Case đã step-2 định
+❌ invent screen item chưa có trong step-2 Screen Item Traceability
+```
+
+Nếu UI cần một item mà step-2 §6.1 chưa có:
+
+```text
+DOMAIN_GAP
 ```
 
 Mỗi UI item thực tế phải có trace.

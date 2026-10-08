@@ -46,7 +46,7 @@ Audit toàn bộ 68 SPEC.md:
 
 ```
 [ ] §36A section present
-[ ] Table has >= 30 rows
+[ ] Table rows = step-2 §6.1 Screen Item Traceability (KHÔNG yêu cầu >= 30)
 [ ] Columns: Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s)
 [ ] Mỗi KPI có Domain Meaning (trả lời được "cho biết gì?")
 [ ] Mỗi KPI trace được về ALGO output
@@ -55,13 +55,14 @@ Audit toàn bộ 68 SPEC.md:
 [ ] Mỗi filter trace được về ALGO input (query params)
 [ ] Mỗi row có Domain Meaning đầy đủ
 [ ] Không có orphan UI (item nào không trace được -> P0)
+[ ] §36A table = trích dẫn từ domain/design.md §6.1 (KHÔNG tự tạo row mới)
 ```
 
 ### §36B — Canonical Standard
 
 ```
 [ ] §36B section present
-[ ] >= 13 checklist rows
+[ ] Checklist rows = step-2 §6.2 Domain Traceability Summary
 [ ] All rows have PASS/FAIL status
 [ ] Evidence for each FAIL
 ```
@@ -88,9 +89,9 @@ Audit toàn bộ 68 SPEC.md:
 
 ```
 [ ] State machine section present
-[ ] >= 3 states defined
 [ ] Transitions documented
 [ ] State: INITIAL / LOADING / LOADED / ERROR present
+[ ] UI State / Application State / Domain State được phân biệt
 ```
 
 ## FINDING CLASSIFICATION
@@ -107,8 +108,9 @@ Audit toàn bộ 68 SPEC.md:
 1. Đọc MATRIX.md — màn chưa done uk-review
 2. Với mỗi màn:
    a. Đọc SPEC.md
-   b. Đọc domain/design.md §10 ALGO Index
+   b. Đọc domain/design.md §6.1 Screen Item Traceability (canonical traceability table)
    c. §36A: trace mỗi KPI/chart/table về ALGO -> FAIL = P0
+      §36A table phải = trích dẫn từ domain/design.md §6.1
    d. §36B checklist -> FAIL = P1/P2
    e. §36D checklist -> FAIL = P1/P2
    f. §7 DTO checklist -> FAIL = P1
@@ -139,3 +141,20 @@ Sau checklist, chạy second pass — tìm >= 3 vấn đề ẩn:
 2. **Trace forward**: DTO field → UI element → State
 3. **Edge cases**: Empty state có domain meaning? Error state có operation meaning?
 4. **I18N**: Hardcoded text còn lại? Key mismatch vi/en?
+
+## STEP-4 KHÔNG TẠO MỚI
+
+STEP-4 là **READ-ONLY audit**.
+
+STEP-4 KHÔNG được:
+```text
+❌ tạo lại traceability table
+❌ thêm screen item
+❌ sửa SPEC.md
+❌ tạo domain artifact
+❌ thêm business rule / event / concept
+❌ research lại Damodaran (step-1 đã mapping candidate domain)
+❌ research lại business purpose / concept / rule / event / relationship
+```
+
+STEP-4 chỉ **đọc** và **so sánh**.

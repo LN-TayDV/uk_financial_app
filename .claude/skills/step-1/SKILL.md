@@ -1089,8 +1089,7 @@ Tạo/cập nhật:
 ├── evidence_registry.md
 ├── gap_registry.md
 ├── conflict_registry.md
-├── S02_DOMAIN_DISCOVERY_v2.md
-└── S03_ARCHITECTURAL_GATE_v2.md
+└── HANDOFF_MANIFEST.md
 ```
 
 Raw extraction:
@@ -1100,6 +1099,73 @@ Raw extraction:
 ```
 
 hoặc canonical extraction location đã được project chỉ định.
+
+### KHÔNG TẠO S02 / S03
+
+`S02_DOMAIN_DISCOVERY_v2.md` và `S03_ARCHITECTURAL_GATE_v2.md` **KHÔNG** thuộc STEP-1.
+
+Đây là artifact của STEP-2. STEP-1 chỉ ghi `HANDOFF_MANIFEST.md` — danh sách file +
+trạng thái mỗi artifact STEP-2 phải đọc.
+
+---
+
+# 34b. HANDOFF MANIFEST (bắt buộc)
+
+Tạo `step1/HANDOFF_MANIFEST.md`:
+
+```markdown
+# STEP-1 → STEP-2 HANDOFF MANIFEST
+
+| Artifact | File | Status | Consumed By STEP-2 |
+|---|---|---|---|
+| Business Concept Catalog | business_concept_catalog.md | VERIFIED/PARTIAL/NEEDS_SOURCE | §3 Domain Concepts |
+| Business Rule Catalog | business_rule_catalog.md | ... | §14 Business Rules |
+| Business Event Catalog | business_event_catalog.md | ... | §13 Domain Events |
+| Business Relationship Catalog | business_relationship_catalog.md | ... | §6 Relationships |
+| Semantic Formula Catalog | semantic_formula_catalog.md | ... | §16 ALGO |
+| Calculation Dependency Graph | calculation_dependency_graph.md | ... | §16 ALGO |
+| Source Registry | source_registry.md | ... | §3 Source of Truth |
+| Evidence Registry | evidence_registry.md | ... | §3 Source of Truth |
+| Cross-Screen Concept Registry | cross_screen_concept_registry.md | ... | §27 Reconciliation |
+| Gap Registry | gap_registry.md | ... | §29 Domain Gap Policy |
+| Conflict Registry | conflict_registry.md | ... | §29 Domain Gap Policy |
+| Candidate Domain Mapping | business_concept_catalog.md §DOMAIN-CANDIDATE | ... | §7 Bounded Context |
+```
+
+---
+
+# 34c. STEP-2 KHÔNG ĐƯỢC LÀM LẠI VIỆC STEP-1
+
+STEP-1 đã xác định xong:
+
+```text
+Business Purpose (L1)
+Business Concepts (L2)
+Business State (L3)
+Business Rules (L4)
+Business Events (L5)
+Relationships (L6)
+Calculations / Metrics (L7)
+Evidence / Source (L8)
+Candidate Domain / Subdomain
+```
+
+STEP-2 **đọc** các artifact trên và **không research lại**.
+
+Nếu STEP-2 cần thêm knowledge:
+
+```text
+STEP-2 → NEEDS_RESEARCH → STEP-1 → new evidence → STEP-2
+```
+
+STEP-2 KHÔNG được:
+```text
+❌ research lại business purpose
+❌ research lại business concept đã có trong step1 catalog
+❌ research lại formula đã có trong semantic_formula_catalog
+❌ research lại source đã có trong source_registry
+❌ tự đặt Candidate Domain mới khi step-1 đã mapping
+```
 
 ---
 
@@ -1368,24 +1434,24 @@ STEP-2 không được bỏ qua evidence.
 # 43. STEP-2 KHÔNG ĐƯỢC LÀM NGƯỢC
 
 STEP-2 không được:
-
 ```text
 Entity
- ↓
+↓
 invent business meaning
 ```
 
-Nếu cần thêm knowledge:
+STEP-2 KHÔNG research lại step-1 đã làm. Xem §34c.
 
+Nếu cần thêm knowledge:
 ```text
 STEP-2
- ↓
+↓
 NEEDS_RESEARCH
- ↓
+↓
 STEP-1
- ↓
+↓
 new evidence
- ↓
+↓
 STEP-2
 ```
 
@@ -1394,28 +1460,26 @@ STEP-2
 # 44. RESEARCH ORDER
 
 Thực hiện theo thứ tự:
-
 ```text
 1. Read MATRIX.md
 2. Enumerate ALL screens
 3. Enumerate source materials
 4. Build source registry
-5. Research business purpose
-6. Extract business concepts
-7. Extract states
-8. Extract business rules
-9. Extract business events
-10. Extract relationships
-11. Extract formulas
+5. Research business purpose (L1)
+6. Extract business concepts (L2)
+7. Extract states (L3)
+8. Extract business rules (L4)
+9. Extract business events (L5)
+10. Extract relationships (L6)
+11. Extract formulas (L7)
 12. Build semantic formula traces
 13. Build calculation dependencies
 14. Map candidate domains
 15. Reconcile cross-screen concepts
 16. Detect conflicts
 17. Detect gaps
-18. Update S02
-19. Update S03
-20. Run final validation
+18. Build HANDOFF_MANIFEST.md
+19. Run final validation
 ```
 
 ---
@@ -1488,9 +1552,10 @@ STEP-1 chỉ PASS khi:
 [ ] Candidate domain mapping đã có
 [ ] Không biến assumption thành fact
 [ ] Không tự tạo Entity
-[ ] S02 updated
-[ ] S03 updated
+[ ] HANDOFF_MANIFEST.md đã tạo
 ```
+
+**Không tạo S02 / S03.**
 
 ---
 

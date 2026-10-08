@@ -138,7 +138,7 @@ Trước khi thiết kế bất kỳ screen nào, PHẢI đọc:
 
 .claude/screens/ACC/001/a/domain/design.md
 
-STEP-1 outputs:
+STEP-1 outputs (đọc TRƯỚC — KHÔNG research lại):
 - semantic_formula_catalog.md
 - business_concept_catalog.md
 - business_rule_catalog.md
@@ -149,9 +149,54 @@ STEP-1 outputs:
 - evidence_registry.md
 - gap_registry.md
 - conflict_registry.md
+- cross_screen_concept_registry.md
+- HANDOFF_MANIFEST.md
 
 .claude/skills/investment-architecture/ARCHITECTURE.md
 ```
+
+---
+
+# 4b. KHÔNG RESEARCH LẠI STEP-1
+
+STEP-1 đã research xong:
+
+```text
+L1 — Business Purpose
+L2 — Business Concepts
+L3 — Business State
+L4 — Business Rules
+L5 — Business Events
+L6 — Relationships
+L7 — Calculations / Metrics
+L8 — Evidence / Source
+Candidate Domain / Subdomain
+```
+
+STEP-2 **đọc** các artifact trên và **KHÔNG research lại**.
+
+STEP-2 KHÔNG được:
+```text
+❌ research lại business purpose
+❌ research lại business concept đã có trong step1 catalog
+❌ research lại formula đã có trong semantic_formula_catalog
+❌ research lại source đã có trong source_registry
+❌ tự đặt Candidate Domain mới khi step-1 đã mapping
+❌ tự tạo business rule mới khi step-1 đã catalog
+❌ tự tạo business event mới khi step-1 đã catalog
+❌ tự tạo relationship mới khi step-1 đã catalog
+```
+
+Nếu STEP-2 cần thêm knowledge:
+
+```text
+STEP-2 → NEEDS_RESEARCH → STEP-1 → new evidence → STEP-2
+```
+
+STEP-2 chỉ được research lại khi STEP-1 artifact ghi `NEEDS_SOURCE` hoặc `DOMAIN_GAP`
+và STEP-2 có source mới (regulation, paper, template) chưa có trong step-1 registry.
+
+---
 
 Nếu có:
 
@@ -207,26 +252,31 @@ SPEC.md
 
 ---
 
-# 6. DDD PIPELINE — 12 STEPS
+# 6. DDD PIPELINE — 11 STEPS (STEP-1 đã làm Bước 1)
 
-## Step 1 — Identify Business Purpose
+## Bước 1 — [STEP-1 DONE] Business Purpose & Concepts
 
-Xác định screen/business operation đang phục vụ nghiệp vụ gì.
-
-Không mô tả UI.
-
-Phải trả lời:
+STEP-1 đã research xong:
 
 ```text
-Business purpose là gì?
-Actor nào sử dụng?
-Business outcome là gì?
-Nó thuộc domain nào?
+L1 — Business Purpose
+L2 — Business Concepts
+L3 — Business State
+L4 — Business Rules
+L5 — Business Events
+L6 — Relationships
+L7 — Calculations / Metrics
+L8 — Evidence / Source
+Candidate Domain / Subdomain
 ```
+
+STEP-2 **đọc** step-1 artifact và **không research lại**. Xem §4b.
+
+STEP-2 bắt đầu từ Bước 2.
 
 ---
 
-## Step 2 — Identify Domain Concepts
+## Bước 2 — Identify Domain Concepts
 
 Từ STEP-1 evidence xác định:
 
@@ -248,9 +298,20 @@ Business Concept ≠ Screen Field
 
 STEP-2 chỉ classify thành Entity/VO/etc khi có đủ evidence.
 
+STEP-2 KHÔNG tự tạo business concept mới.
+Nếu step-1 catalog chưa có concept đó → `NEEDS_RESEARCH` → STEP-1.
+
 ---
 
 # 7. STEP 3 — BOUNDED CONTEXT & SUBDOMAIN
+
+STEP-1 đã tạo `Candidate Domain` / `Candidate Subdomain` (xem business_concept_catalog.md §DOMAIN-CANDIDATE).
+
+STEP-2 **đọc** mapping đó và **chuyển thành quyết định chính thức**.
+
+STEP-2 KHÔNG research lại candidate domain.
+Nếu step-1 ghi `Confidence: LOW` hoặc `Status: NEEDS_SOURCE`:
+→ STEP-2 ghi `DOMAIN_GAP` và không tự quyết định.
 
 Phân loại:
 
@@ -262,12 +323,12 @@ Generic
 
 Phải ghi:
 
-| Field           | Value                   | Evidence |
-| --------------- | ----------------------- | -------- |
-| Bounded Context | ...                     | ...      |
-| Subdomain       | ...                     | ...      |
-| Subdomain Type  | Core/Supporting/Generic | ...      |
-| Reason          | ...                     | ...      |
+| Field           | Value                   | Evidence (STEP-1) |
+| --------------- | ----------------------- | ----------------- |
+| Bounded Context | ...                     | ...               |
+| Subdomain       | ...                     | ...               |
+| Subdomain Type  | Core/Supporting/Generic | ...               |
+| Reason          | ...                     | ...               |
 
 Không được chọn `Core` chỉ vì screen quan trọng.
 
@@ -506,6 +567,18 @@ Output
 
 # 14. STEP 10 — BUSINESS RULE & INVARIANT
 
+STEP-1 đã catalog business rules (business_rule_catalog.md).
+STEP-2 **đọc** catalog và **chuyển thành invariant** trong Entity/Aggregate.
+
+STEP-2 KHÔNG:
+```text
+❌ invent business rule mới khi step-1 đã catalog
+❌ research lại rule đã có source trong step-1
+```
+
+Nếu step-1 catalog chưa có rule đó → `NEEDS_RESEARCH` → STEP-1.
+Nếu step-1 ghi `NEEDS_SOURCE` → STEP-2 ghi `DOMAIN_GAP` và không tự điền.
+
 Mỗi rule phải có:
 
 ```text
@@ -518,6 +591,7 @@ Condition
 Outcome
 Source
 Evidence
+STEP-1 Rule ID (trace)
 ```
 
 Ví dụ:
@@ -1420,14 +1494,14 @@ Cho từng screen trong MATRIX:
 
 ```text
 1. Read MATRIX
-2. Read STEP-1 evidence
+2. Read STEP-1 evidence (đọc, KHÔNG research lại) — §4b
 3. Read DDD framework
 4. Read ACC-001 canonical
 5. Read existing domain artifacts
 6. Read existing SPEC only for reconciliation
-7. Identify Business Purpose
-8. Identify Domain Concepts
-9. Classify BC/Subdomain
+7. [SKIP] Identify Business Purpose — STEP-1 L1 đã làm
+8. Identify Domain Concepts (chỉ classify, KHÔNG invent)
+9. Classify BC/Subdomain (dựa trên STEP-1 Candidate Domain)
 10. Select Pattern
 11. Select Architecture
 12. Design Entity/VO/Enum
@@ -1436,7 +1510,7 @@ Cho từng screen trong MATRIX:
 15. Define Rules/Invariants
 16. Define Events/Commands/Queries
 17. Define Domain Services
-18. Define ALGO
+18. Define ALGO (dựa trên STEP-1 semantic_formula_catalog)
 19. Define Use Cases
 20. Define DTOs
 21. Build Screen Item Contract

@@ -29,11 +29,15 @@ Implement domain layer + UI layer cho mỗi screen, dựa trên:
 ✅ PHẢI: kiểm tra MATRIX uk-review = PASS trước khi code
 ✅ PHẢI: DTO field name = SPEC.md §7 field name
 ✅ PHẢI: Service method signature = domain/design.md §8
+✅ PHẢI: i18n key = SPEC.md §13 (KHÔNG tự đặt key)
 ❌ KHÔNG: thêm field không có trong SPEC.md §7
 ❌ KHÔNG: thêm service method không có trong domain/design.md §8
 ❌ KHÔNG: viết algorithm không theo ALGO pseudocode
-❌ KHÔNG: hardcode text — dùng i18n key
+❌ KHÔNG: hardcode text — dùng i18n key từ SPEC §13
 ❌ KHÔNG: code khi uk-review chưa PASS
+❌ KHÔNG: research lại business concept / rule / event / formula
+❌ KHÔNG: invent domain artifact (entity/VO/ALGO/DTO/UC)
+❌ KHÔNG: sửa domain/design.md hoặc SPEC.md
 ```
 
 ## PREREQUISITE
@@ -49,6 +53,33 @@ Implement domain layer + UI layer cho mỗi screen, dựa trên:
 ✅ domain/service/ALGO-*.md tồn tại
 ✅ SCREEN_DESIGN_LANGUAGE.md (cùng thư mục skill) đã nạp — UI design SoT
 ```
+
+---
+
+## STEP-5 KHÔNG LÀM LẠI STEP-1/2/3
+
+STEP-5 là **implementation** — không research, không design, không audit.
+
+STEP-5 KHÔNG được:
+```text
+❌ research lại business concept / rule / event / formula (step-1)
+❌ thiết kế lại Entity / VO / Aggregate / ALGO (step-2)
+❌ thiết kế lại UI / wireframe / layout (step-3)
+❌ tạo domain artifact mới
+❌ tạo DTO field mới không có trong SPEC §7
+❌ tạo service method mới không có trong domain/design.md §8
+❌ tạo i18n key mới không có trong SPEC §13
+❌ sửa domain/design.md
+❌ sửa SPEC.md
+```
+
+Nếu thiếu artifact:
+
+```text
+BLOCKED → quay lại step-2 hoặc step-3
+```
+
+STEP-5 chỉ **implement** những gì đã được design.
 
 ## IMPLEMENTATION FLOW
 

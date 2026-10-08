@@ -566,9 +566,70 @@ interface DrillDownResult {
 | ALGO-005 | drill-down entry | DrillDownResult (auto-scroll to breach) |
 
 ---
-
-## 16. Liên kết
-
+ 
+## 12. §36D — Damodaran BC Mapping
+ 
+| BC | Domain Concept | Formula | Source | Screen Item |
+|---|---|---|---|---|
+| CF | Operating Cash Flow | Net Income + D&A + ΔWC | Damodaran BC-08 | KPI: Tiền vào (Operating) |
+| CF | Investing Cash Flow | CapEx + Acquisitions - Divestitures | Damodaran BC-08 | KPI: Tiền ra (Investing) |
+| CF | Financing Cash Flow | Debt Issuance - Repayment + Equity Issuance - Buyback | Damodaran BC-08 | KPI: Tiền vào/ra (Financing) |
+| CF | Free Cash Flow | Operating CF - CapEx | Damodaran BC-09 | netFlow KPI |
+| CF | Cash Safety Threshold | Minimum liquidity buffer (120t) | Internal policy | safetyThreshold KPI |
+| CF | Breach Detection | Cumulative CF < Safety Threshold | ALGO-011 | breachHighlight, netFlowIndicator |
+| CF | Category Breakdown | CF grouped by Operating/Investing/Financing | Damodaran BC-08 | categoryTab chart |
+| CF | Cash Trend | Cumulative cash position over time | Damodaran BC-09 | trendTab chart |
+| LIQ | Liquidity Position | Cash + Short-term investments | Damodaran BC-10 | CashPositionVM.liquidityAmount |
+| LIQ | Net Cash Flow | Operating + Investing + Financing CF | Damodaran BC-08 | netFlow KPI |
+ 
+> **Note**: ACC-001 implements Cash Flow Statement per TT200/TT133 (Vietnam B03-DN/B03-DNN) mapped to Damodaran Operating/Investing/Financing classification. Safety threshold (120t) is internal risk policy, not Damodaran standard.
+ 
+## 13. §13 I18N Keys
+ 
+| Key | Label |
+|---|---|
+| ACC001_1 | Báo cáo dòng tiền |
+| ACC001_2 | Tổng dòng tiền vào |
+| ACC001_3 | Tổng dòng tiền ra |
+| ACC001_4 | Dòng tiền ròng |
+| ACC001_5 | Ngày vi phạm ngưỡng |
+| ACC001_6 | Ngưỡng an toàn |
+| ACC001_7 | Ngày |
+| ACC001_8 | Mô tả |
+| ACC001_9 | Số tiền |
+| ACC001_10 | Loại |
+| ACC001_11 | Trạng thái |
+| ACC001_12 | Xuất Excel |
+| ACC001_13 | Làm mới |
+| ACC001_14 | Lọc |
+| ACC001_15 | Xem chi tiết |
+| ACC001_16 | Tổng |
+| ACC001_17 | Tổng hợp |
+| ACC001_18 | Đang tải dữ liệu... |
+| ACC001_19 | Không có dữ liệu |
+| ACC001_20 | Đã xảy ra lỗi |
+| ACC001_21 | Kỳ báo cáo |
+| ACC001_22 | Danh mục |
+| ACC001_23 | Tất cả |
+| ACC001_24 | Hoàn thành |
+| ACC001_25 | Chờ xử lý |
+| ACC001_26 | Vi phạm |
+| ACC001_27 | Thất bại |
+| ACC001_28 | Áp dụng |
+| ACC001_29 | Xóa |
+| ACC001_30 | Xuất |
+| ACC001_31 | Đóng |
+| ACC001_32 | Hủy |
+| ACC001_33 | Phân bổ |
+| ACC001_34 | Xu hướng |
+| ACC001_35 | Cân đối tích lũy |
+| ACC001_36 | Số tiền ròng |
+| ACC001_37 | Mã chứng từ |
+ 
+**§13 total: 37 keys. Format: `ACC001_{N}`. Status: PASS.**
+ 
+## 14. §36F — Liên kết
+ 
 - Parent: [HOM-001](../../HOM/001/a/SPEC.md)
 - Domain: [domain/design.md](./domain/design.md)
 - Entity: [entity/design.md](./entity/design.md)
