@@ -12,15 +12,15 @@
 
 | # | Screen ID | Screen Name | uk-design | Notes |
 |---|-----------|-------------|-----------|-------|
-| 1 | ACC-001A | Chi tiết Dòng tiền & Thanh khoản | DONE | SDL-A wireframe + §36A 34 items + §36B 14 checks |
-| 2 | ACC-002A | Chi tiết Tài khoản | TODO | |
+| 1 | ACC-001A | Chi tiết Dòng tiền & Thanh khoản | IN_PROGRESS | Has §36A (34), §36B, State Machine, I18N — needs SDL wireframe + ALGO mapping in wireframe |
+| 2 | ACC-002A | Chi tiết Tài khoản | IN_PROGRESS | Has §36A (34), §36B, State Machine, I18N — needs SDL wireframe + ALGO mapping |
 | 3 | ACC-002B | Nạp tiền (modal) | TODO | |
 | 4 | ACC-002C | Rút tiền (modal) | TODO | |
 | 5 | ACC-003A | Xuất báo cáo dòng tiền | TODO | |
 | 6 | ACC-005A | Thiết lập tài khoản | TODO | |
 | 7 | ACC-101A | Cài đặt tài khoản | TODO | |
 | 8 | ACC-102A | Chi tiết Giao dịch | TODO | |
-| 9 | ANL-001A | Analytics Dashboard | TODO | |
+| 9 | ANL-001A | Analytics Dashboard | IN_PROGRESS | Has §36A (61), §36B (40), State Machine, I18N — needs SDL wireframe + ALGO mapping |
 | 10 | ANL-002A | Cân bằng lại Danh mục | TODO | |
 | 11 | APA-001A | Phân tích phải thu & Tuổi nợ | TODO | |
 | 12 | APA-002A | Phân tích phải trả & DPO | TODO | |
@@ -28,7 +28,7 @@
 | 14 | APA-101A | Cài đặt Đối tác | TODO | |
 | 15 | APA-102A | Cấu hình APAR | TODO | |
 | 16 | CAS-001A | Bảng điều khiển Dòng tiền | TODO | |
-| 17 | CAS-002A | Dự báo Dòng tiền | DONE | SDL-B wireframe + §36A 35 items + §36B checklist |
+| 17 | CAS-002A | Dự báo Dòng tiền | IN_PROGRESS | Has §36A (35), §36B, State Machine, I18N — needs SDL wireframe + ALGO mapping |
 | 18 | CAS-003A | Dự báo Tài chính | TODO | |
 | 19 | CAS-101A | Cài đặt Ngân hàng | TODO | |
 | 20 | CAS-102A | Cài đặt Kịch bản | TODO | |
@@ -52,16 +52,16 @@
 | 38 | FRM-101A | Cài đặt Biến số | TODO | |
 | 39 | FRM-102A | Kiểm tra Công thức | TODO | |
 | 40 | GOV-001A | Chốt kỳ Báo cáo | TODO | |
-| 41 | HOM-001A | Bảng điều khiển | DONE | SDL-A wireframe + §36A items + §36B checklist |
+| 41 | HOM-001A | Bảng điều khiển | IN_PROGRESS | Has §36A, §36B, State Machine, I18N — needs SDL wireframe + ALGO mapping |
 | 42 | ORD-001A | Danh sách Lệnh | TODO | |
 | 43 | ORD-002A | Chi tiết Lệnh | TODO | |
 | 44 | ORD-002B | Tạo Lệnh (modal) | TODO | |
-| 45 | PFL-001A | Danh sách Danh mục | TODO | |
-| 46 | PFL-002A | Chi tiết Danh mục | TODO | |
+| 45 | PFL-001A | Danh sách Danh mục | IN_PROGRESS | Has §36A (13), State Machine, I18N — needs SDL wireframe + §36A ≥30 + §36B + ALGO mapping |
+| 46 | PFL-002A | Chi tiết Danh mục | IN_PROGRESS | Has §36A (23), §36B, State Machine, I18N — needs SDL wireframe + §36A ≥30 + ALGO mapping |
 | 47 | PFL-002B | Sửa Vị thế (modal) | TODO | |
 | 48 | PFL-002C | Tab Vị thế | TODO | |
 | 49 | PFL-002D | Tab Giao dịch | TODO | |
-| 50 | SEC-001A | Danh sách Chứng khoán | TODO | |
+| 50 | SEC-001A | Danh sách Chứng khoán | IN_PROGRESS | Has §36A (20), §36B, I18N — needs SDL wireframe + §36A ≥30 + State Machine + ALGO mapping |
 | 51 | SEC-002A | Chi tiết Chứng khoán | TODO | |
 | 52 | SEC-002B | Lịch sử Giá | TODO | |
 | 53 | SEC-003A | Cài đặt Chứng khoán | TODO | |
@@ -90,5 +90,5 @@
 
 **Total: 75 screens**
 **DONE: 0**
-**IN_PROGRESS: 1**
-**TODO: 74**
+**IN_PROGRESS: 10**
+**TODO: 65**
