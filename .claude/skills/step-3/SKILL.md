@@ -1,369 +1,443 @@
-Đúng. Bản hiện tại vẫn quá dài và có nhiều rule tự khiến agent **đọc → kiểm tra → suy nghĩ → kiểm tra lại**, dù đã nói “validate once”. Tôi gom lại thành một prompt thực thi ngắn hơn, ưu tiên **làm ra SPEC**, không làm report/audit trung gian.
+Đúng. **STEP-3 không nên làm lại công việc của STEP-2.** STEP-2 đã tạo Domain / Entity / VO / Use Case / DTO / ALGO / Traceability. STEP-3 chỉ **kế thừa các artifact đó để chuyển thành Screen Design**.
 
-Bạn có thể dùng nguyên khối này:
+Vấn đề prompt hiện tại là nó có quá nhiều luật `check → validate → reread → audit`, khiến agent biến STEP-3 thành một **audit agent** thay vì **execution agent**.
+
+Dưới đây là bản tôi gom lại thành **prompt/skill STEP-3 cuối cùng**, tập trung vào: **đọc STEP-2 → đọc SDL → thiết kế → ghi SPEC → chuyển màn tiếp theo**.
 
 ````markdown
 ---
 name: step-3
 description: >-
-  Domain-Driven Screen Design — tạo/cập nhật SPEC.md cho toàn bộ screen trong
-  MATRIX.md. Đọc source cần thiết một lần, thiết kế trực tiếp, ghi SPEC,
-  validation một lần và chuyển sang screen tiếp theo. Không audit lặp,
-  không tạo report trung gian, không reread vô hạn.
+  Screen Design skill — kế thừa toàn bộ Domain Design từ STEP-2 và chuyển
+  Domain/Application behavior thành SPEC.md cho các screen trong MATRIX.md.
+  STEP-3 không thiết kế lại Domain, không audit STEP-2, không tạo Domain artifact.
+  SCREEN_DESIGN_LANGUAGE.md là tài liệu chuẩn về UI/UX design.
 version: 5.0
 ---
 
 # /step-3 — DOMAIN-DRIVEN SCREEN DESIGN
 
-## MISSION
+> **STEP-2 = DOMAIN / APPLICATION TRUTH**
+>
+> **STEP-3 = SCREEN DESIGN**
+>
+> **DOMAIN → USE CASE → DTO → SCREEN ITEM → UI → INTERACTION → STATE → SPEC**
 
-Thực thi STEP-3 cho toàn bộ screen thuộc `MATRIX.md`.
+STEP-3 chỉ làm một việc:
 
-Pipeline duy nhất:
+> **Dùng kết quả của STEP-2 + SCREEN_DESIGN_LANGUAGE.md để thiết kế SPEC.md cho từng screen.**
+
+Không làm lại STEP-2.
+
+Không audit lại Domain.
+
+Không nghiên cứu lại nghiệp vụ đã được STEP-2 xác định.
+
+Không tạo Domain artifact mới.
+
+---
+
+# 1. SOURCE OF TRUTH
+
+STEP-3 kế thừa kết quả đã có từ STEP-2.
+
+## STEP-2 là nguồn nghiệp vụ
+
+Sử dụng trực tiếp:
 
 ```text
-MATRIX
+domain/design.md
+Domain Concepts
+Entities
+Value Objects
+Enums
+Aggregates
+Use Cases
+Application Services
+DTO / View Models
+Domain Events
+Business Rules
+ALGO
+Screen Item Traceability
+Service Algorithm Index
+````
+
+Các artifact này đã được STEP-2 xác định.
+
+### STEP-3 KHÔNG được:
+
+```text
+❌ thiết kế lại Entity
+❌ thiết kế lại VO
+❌ thiết kế lại Aggregate
+❌ tạo Use Case mới
+❌ tạo Business Rule mới
+❌ tạo DTO mới để hợp thức hóa UI
+❌ tạo ALGO mới
+❌ sửa Domain để phục vụ UI
+❌ audit lại toàn bộ STEP-2
+```
+
+Nếu STEP-2 thiếu thông tin cần thiết:
+
+```text
+DOMAIN_GAP / BLOCKED
+```
+
+và chuyển sang screen tiếp theo.
+
+Không tự sửa Domain.
+
+---
+
+# 2. UI SOURCE OF TRUTH
+
+Đọc và kế thừa:
+
+```text
+C:\Users\PC\Documents\AI_project\uk_financial_app\.claude\skills\step-3\SCREEN_DESIGN_LANGUAGE.md
+```
+
+Đây là:
+
+```text
+UI / UX / SCREEN DESIGN SOURCE OF TRUTH
+```
+
+Phải sử dụng tài liệu này để quyết định:
+
+```text
+SDL Pattern
+Z-CMD
+Z-SUB
+Z-WORK
+Z-AUX
+Layout
+Navigation
+Tabs
+Table
+Form
+Chart
+Modal
+Dialog
+Drawer
+Select
+Picker
+Filter
+Chip
+Button
+State presentation
+Detail UI
+Interaction grammar
+```
+
+**Không tự phát minh UI convention khác với SDL.**
+
+Domain quyết định:
+
+```text
+WHAT
+WHY
+MEANING
+BEHAVIOR
+```
+
+SDL quyết định:
+
+```text
+HOW IT IS PRESENTED
+```
+
+---
+
+# 3. SCREEN SCOPE
+
+`MATRIX.md` là nguồn duy nhất xác định screen cần xử lý.
+
+Thực hiện:
+
+```text
+READ MATRIX.md
+↓
+LẤY DANH SÁCH SCREEN
+↓
+XỬ LÝ TỪNG SCREEN
+```
+
+Không:
+
+```text
+❌ invent screen
+❌ đổi Screen ID
+❌ tạo screen phụ
+❌ scan lại MATRIX liên tục
+```
+
+Nếu MATRIX đã có status:
+
+```text
+uk-design = DONE
+```
+
+thì bỏ qua screen đó.
+
+Chỉ xử lý screen chưa DONE.
+
+---
+
+# 4. STEP-3 EXECUTION MODEL
+
+Mỗi screen chỉ chạy một flow:
+
+```text
+SCREEN
   ↓
-READ REQUIRED SOURCE
+READ STEP-2 INPUT
   ↓
-BUILD SCREEN MODEL
+READ SDL
+  ↓
+BUILD SCREEN DESIGN
   ↓
 WRITE SPEC.md
   ↓
-ONE FINAL VALIDATION
+QUICK FINAL CHECK
   ↓
 DONE / BLOCKED
   ↓
 NEXT SCREEN
-````
+```
 
-**STEP-3 là execution skill, không phải audit skill.**
+**Không có audit loop.**
 
-Mục tiêu là tạo artifact thực tế, không phải tạo báo cáo kiểm tra.
+**Không có recursive validation.**
+
+**Không reread cùng artifact nhiều lần.**
+
+**Không tạo report trung gian.**
 
 ---
 
-# 1. SCOPE
+# 5. INPUT CHO MỖI SCREEN
 
-`MATRIX.md` là nguồn duy nhất xác định screen.
+Chỉ đọc những gì cần cho screen hiện tại:
 
-Bắt buộc:
+```text
+1. MATRIX.md
+2. SCREEN_DESIGN_LANGUAGE.md
+3. domain/design.md
+4. Screen Item Traceability của screen
+5. Use Case liên quan
+6. DTO / View Model liên quan
+7. ALGO liên quan nếu có
+8. SPEC.md hiện tại nếu đã tồn tại
+```
 
-* Đọc `MATRIX.md` một lần.
-* Lấy danh sách Screen ID cần xử lý.
-* Không invent Screen ID.
-* Không đổi Screen ID.
-* Không tạo screen phụ.
-* Không bỏ qua screen trong scope.
-* Không scan lại MATRIX sau khi đã lấy inventory.
+Không đọc toàn bộ repository.
 
-Nếu screen đã có `uk-design = DONE`, không xử lý lại trừ khi task hiện tại yêu cầu chạy lại.
+Không đọc archive.
+
+Không audit các screen khác.
+
+Không đọc lại artifact đã đủ thông tin.
 
 ---
 
-# 2. SOURCE OF TRUTH
+# 6. SCREEN DESIGN MODEL
 
-Thứ tự ưu tiên:
-
-```text
-1. Domain artifacts
-2. Use Case / Application Service
-3. DTO / View Model
-4. ALGO
-5. SCREEN_DESIGN_LANGUAGE.md
-6. Existing SPEC.md
-7. Existing mock
-```
-
-Quy tắc:
+Sau khi đọc STEP-2 và SDL, lập một model duy nhất trong reasoning:
 
 ```text
-Domain = business truth
-SDL = UI grammar
-SPEC = contract giữa Domain và UI
-Mock = visual reference בלבד
-```
-
-Mock hoặc SPEC cũ không được override domain.
-
----
-
-# 3. REQUIRED INPUT
-
-Chỉ đọc những source cần thiết cho screen:
-
-```text
-MATRIX.md
-SCREEN_DESIGN_LANGUAGE.md
-domain/design.md
-domain/design.md §6.1 Screen Item Traceability
-domain/design.md §10 ALGO Index
-Relevant Use Cases
-Relevant DTO / View Model
-Relevant ALGO
-Existing SPEC.md nếu có
-```
-
-**Không đọc toàn repository nếu không cần.**
-
-**Không đọc archive.**
-
-**Không tạo planning document.**
-
-**Không tạo audit report.**
-
-**Không tạo validation report.**
-
-Mỗi source chỉ đọc đủ một lần để thiết kế screen.
-
-Không reread chỉ để xác nhận thông tin đã biết.
-
----
-
-# 4. SCREEN EXECUTION
-
-Với từng screen:
-
-```text
-1. READ
-2. MODEL
-3. WRITE
-4. VALIDATE
-5. STATUS
-6. NEXT
-```
-
-Không được:
-
-```text
-READ
-→ AUDIT
-→ READ AGAIN
-→ AUDIT AGAIN
-→ REWRITE
-→ AUDIT AGAIN
-```
-
-Sau khi screen PASS:
-
-```text
-DO NOT RE-AUDIT
-DO NOT RE-READ
-DO NOT REWRITE
-MOVE TO NEXT SCREEN
-```
-
----
-
-# 5. DOMAIN READINESS
-
-Trước khi viết SPEC, chỉ kiểm tra nhanh source bắt buộc:
-
-```text
-Domain
-Use Case
-DTO
-ALGO nếu screen cần calculation/analytics
-Screen Item Traceability
-SDL
-```
-
-Nếu thiếu artifact bắt buộc:
-
-```text
-BLOCKED
-```
-
-Ghi trực tiếp vào SPEC:
-
-```markdown
-## DOMAIN GAP
-
-- Missing Artifact: ...
-- Required For: ...
-- Reason: ...
-- Status: BLOCKED
-```
-
-Sau đó chuyển ngay sang screen tiếp theo.
-
-**Không tự tạo domain artifact.**
-
----
-
-# 6. SCREEN MODEL
-
-Sau khi đọc source, tạo một model nội bộ duy nhất:
-
-```text
-Screen
+SCREEN
 ├── Purpose
 ├── Actor
-├── Business Task
+├── Primary Task
 ├── Entry / Context
 ├── Use Cases
 ├── DTO
 ├── ALGO
 ├── Screen Items
+├── SDL Pattern
 ├── Zones
 ├── Tabs
 ├── Fields
 ├── Actions
-├── States
 ├── Detail UI
+├── States
 └── I18N
 ```
 
-Tất cả §1–§14 phải được viết từ model này.
+Sau đó dùng model này để viết toàn bộ SPEC.
 
-Không thiết kế section riêng lẻ rồi quay lại sửa section khác.
-
----
-
-# 7. ANTI-FABRICATION
-
-Mọi UI item phải có:
-
-```text
-Domain Meaning
-+
-Source / DTO / ALGO
-+
-Use Case nếu interactive
-+
-State nếu stateful
-```
-
-Nếu không trace được:
-
-```text
-DO NOT ADD
-```
-
-Không invent:
-
-```text
-Domain Concept
-KPI
-Chart
-Table
-Column
-Filter
-Button
-Action
-Modal
-Field
-DTO field
-API
-Business Rule
-State
-```
-
-Không tạo UI item chỉ để làm SPEC dài hoặc đạt số lượng.
+Không thiết kế §1, §4, §6, §10 một cách độc lập rồi tìm cách ghép lại.
 
 ---
 
-# 8. SCREEN ITEM TRACEABILITY
+# 7. SCREEN ITEM RULE
 
-Nguồn chính:
+Ưu tiên tuyệt đối:
 
 ```text
-domain/design.md §6.1
+domain/design.md
+→ Screen Item Traceability
 ```
 
-Mỗi item phải trace được:
+Nếu STEP-2 đã xác định:
 
 ```text
 Screen Item
-Type
-Domain Concept
 Domain Meaning
 DTO
 ALGO
 Use Case
-Event / Interaction
 State
 ```
 
-Canonical §10:
+thì STEP-3 kế thừa nguyên nghĩa đó và thiết kế UI tương ứng.
 
-```markdown
-| ID | Screen Item | Type | Domain Concept | Domain Meaning | DTO | ALGO | Use Case | Event | State |
-|---|---|---|---|---|---|---|---|---|---|
-```
-
-Nếu domain có concept nhưng chưa có Screen Item mapping:
+Nếu không có Screen Item:
 
 ```text
-BLOCKED / DOMAIN_GAP
+DO NOT INVENT
 ```
 
-Không tự sửa domain trong STEP-3.
-
-### ITEM COUNT
-
-Không có quota bắt buộc.
-
-`30 items` chỉ là coverage reference.
+Nếu UI cần một business item mà STEP-2 chưa xác định:
 
 ```text
-17 items → PASS nếu coverage đầy đủ
-42 items → phải trace đủ 42
+DOMAIN_GAP
 ```
 
-Không invent item để đạt 30.
+Không tự bổ sung Domain.
 
 ---
 
-# 9. SDL
+# 8. NO FABRICATION
 
-Đọc `SCREEN_DESIGN_LANGUAGE.md` và chọn pattern phù hợp.
-
-Mỗi screen phải xác định:
+Không invent:
 
 ```text
-Pattern
+Business Concept
+KPI
+Chart
+Filter
+Column
+Action
+Button behavior
+DTO field
+API
+Use Case
+ALGO
+Business Rule
+Domain State
+```
+
+UI element chỉ được tồn tại nếu có business/data/application meaning từ STEP-2.
+
+Nhưng:
+
+> **STEP-3 được phép quyết định cách trình bày một item đã có trong STEP-2.**
+
+Ví dụ:
+
+```text
+STEP-2:
+PerformanceResult
+        ↓
+STEP-3:
+KPI / Table / Chart / Summary
+```
+
+miễn là cách trình bày phù hợp với:
+
+```text
+Domain meaning
+DTO
+ALGO
+SDL
+```
+
+---
+
+# 9. SDL DESIGN
+
+Đọc:
+
+```text
+.claude/skills/step-3/SCREEN_DESIGN_LANGUAGE.md
+```
+
+và chọn pattern phù hợp.
+
+SPEC phải xác định:
+
+```text
+SDL Pattern
 Primary Task
+
 Z-CMD
 Z-SUB
 Z-WORK
 Z-AUX
 ```
 
-Domain quyết định meaning.
+Sau đó thiết kế:
 
-SDL quyết định UI grammar.
+```text
+Page
+↓
+Zone
+↓
+Section
+↓
+Tab
+↓
+Table / Form / Chart / Summary
+↓
+Field / Row / Column
+↓
+Action
+↓
+Modal / Dialog / Drawer
+↓
+Control
+↓
+State
+```
 
-Không chọn pattern chỉ vì mock đẹp.
+Không dùng SDL như checklist để tạo thêm UI.
+
+SDL chỉ hướng dẫn **cách thiết kế** những gì screen thực sự cần.
 
 ---
 
-# 10. DETAIL UI
+# 10. DETAIL-FIRST
 
-SPEC phải đi đến mức detail thực tế:
+Không dừng ở page-level.
+
+Nếu screen có detail, phải mô tả đến mức:
 
 ```text
 PAGE
 → ZONE
+→ TAB
 → SECTION
-→ TAB nếu cần
 → TABLE / FORM / CHART
-→ ROW / FIELD
+→ FIELD / COLUMN / ROW
 → ACTION
-→ MODAL / DIALOG / DRAWER nếu có
+→ MODAL / DIALOG / DRAWER
 → CONTROL
+→ VALIDATION
 → STATE
 ```
 
-Chỉ tạo Tab/Modal/Dialog/Select/Picker/Filter/Button khi có business/application meaning.
+Chỉ mô tả những thành phần thực sự có nguồn từ STEP-2.
 
-Không tạo để hoàn thành checklist.
+Không thêm UI chỉ để làm SPEC dài.
 
 ---
 
-# 11. SPEC — 14 SECTIONS
+# 11. SPEC CANONICAL STRUCTURE
 
-Mỗi screen phải có **đúng 14 sections canonical**:
+Mỗi screen phải có đúng:
 
 ```text
 §1  Mục đích
@@ -386,22 +460,22 @@ Không tạo:
 
 ```text
 §4 bổ sung
-§10 extended
-§13 revised
-Appendix thay thế section
-SPEC v2
+§4 revised
+§10A
+§10B
+appendix thay thế section
 SPEC final-final
 ```
 
-Mỗi section chỉ có **một canonical version**.
+Một screen chỉ có **một SPEC.md canonical**.
 
 ---
 
-# 12. §1–§3
+# 12. §1 — MỤC ĐÍCH
 
-### §1 Mục đích
+Dựa trên Domain + Use Case.
 
-Phải nêu:
+Ghi:
 
 ```text
 Business Purpose
@@ -411,9 +485,13 @@ Decision / Outcome
 Domain Capability
 ```
 
-Không mô tả UI thay cho business purpose.
+Không bắt đầu bằng mô tả UI.
 
-### §2 User Story
+---
+
+# 13. §2 — USER STORY
+
+Dựa trên Use Case của STEP-2:
 
 ```text
 As a [actor]
@@ -421,73 +499,58 @@ I want to [business action]
 So that [business outcome]
 ```
 
-Phải phản ánh Use Case.
+Không tạo user story mới ngoài Use Case.
 
-### §3 Entry / Deep-link
+---
 
-Chỉ ghi context có source:
+# 14. §3 — ENTRY / DEEP-LINK
+
+Chỉ ghi context được STEP-2 yêu cầu:
 
 ```text
 Entry Point
 Preconditions
 Required Context
-Route Parameters
+Route / Deep-link Parameters
 Authorization
 Default Context
 ```
 
+Không invent parameter.
+
 ---
 
-# 13. §4 — LAYOUT + DETAIL
+# 15. §4 — LAYOUT / WIREFRAME / DETAIL
 
-Phải có:
+Bắt buộc:
 
 ```text
-Pattern
+SDL Pattern
 Primary Task
+
 Z-CMD
 Z-SUB
 Z-WORK
 Z-AUX
 ```
 
-Sau đó mô tả:
+Sau đó mô tả screen hierarchy.
 
-```text
-Page
-→ Zone
-→ Section
-→ Item
-→ Detail
-```
-
-Mọi item phải có trace reference.
-
-Không chứa implementation detail:
-
-```text
-Vue
-React
-Tailwind
-CSS
-SQL
-Database table
-API URL
-```
+Mỗi UI element phải trace được về Screen Item / Domain meaning.
 
 ---
 
-# 14. §5 — FIELDS & CONTROLS
+# 16. §5 — FIELDS & CONTROLS
 
 Mỗi field/control thực tế:
 
 ```text
-ID
+Field ID
 Label
 Type
 Domain Concept
 DTO Field
-Input/Output
+Input / Output
 Required
 Format
 Default
@@ -498,11 +561,11 @@ Tooltip
 I18N Key
 ```
 
-Không biến toàn bộ DTO/database thành UI.
+Không biến toàn bộ DTO thành UI field.
 
 ---
 
-# 15. §6 — ACTIONS
+# 17. §6 — ACTIONS
 
 Mỗi action:
 
@@ -514,7 +577,7 @@ Trigger
 Use Case
 Input
 Validation
-Domain Effect
+Domain/Application Effect
 Success
 Failure
 Next State
@@ -532,56 +595,53 @@ NAV
 RUN
 ```
 
-Interactive action không có Use Case:
-
-```text
-BLOCKED / DOMAIN_GAP
-```
+Action phải kế thừa Use Case của STEP-2.
 
 ---
 
-# 16. §7 — API / DTO
+# 18. §7 — API / DTO
 
-Chỉ sử dụng contract từ STEP-2.
+Kế thừa DTO / View Model từ STEP-2.
 
-Có thể mô tả:
+Nếu cần thể hiện TypeScript contract:
 
 ```typescript
 interface ScreenViewModel {
   ...
 }
+```
 
+Query:
+
+```typescript
 interface ScreenQuery {
-  ...
-}
-
-interface ActionRequest {
   ...
 }
 ```
 
-Chỉ tạo interface nếu screen thực sự cần.
+Mutation:
+
+```typescript
+interface ActionRequest {
+  ...
+}
+```
 
 Không invent:
 
 ```text
 API endpoint
 DTO field
-Request field
-Response field
-```
-
-Thiếu contract:
-
-```text
-DOMAIN_GAP / BLOCKED
+request
+response
+database field
 ```
 
 ---
 
-# 17. §8–§9 — STATE
+# 19. §8 — DATA STATES
 
-Mỗi data zone cần:
+Thiết kế presentation state cho từng data zone:
 
 ```text
 LOADING
@@ -590,32 +650,45 @@ LOADED
 ERROR
 ```
 
-Chỉ thêm:
+Nếu STEP-2 có business/application state:
 
 ```text
 WARNING
 BREACH
 LOCKED
 DISABLED
+...
 ```
 
-khi domain/application có source.
+thì thể hiện trong UI.
 
-§9 phải mô tả:
+Không tự tạo business state.
+
+---
+
+# 20. §9 — STATE MACHINE
+
+Trace từ Application behavior:
 
 ```text
 INITIAL
-→ LOADING
-→ LOADED
-
+↓
 LOADING
-→ ERROR
-
+↓
 LOADED
-→ EMPTY
 ```
 
-và business state nếu có.
+và khi có:
+
+```text
+ERROR
+EMPTY
+WARNING
+BREACH
+LOCKED
+```
+
+phải thể hiện.
 
 Phân biệt:
 
@@ -627,109 +700,74 @@ Domain State
 
 ---
 
-# 18. INTERACTION TRACE
+# 21. §10 — DOMAIN TRACEABILITY
 
-Mọi interaction quan trọng phải trace:
+Đây là phần quan trọng nhất của SPEC.
 
-```text
-UI Event
-→ Application Use Case
-→ Domain/Application Operation
-→ Result
-→ Next State
+Format:
+
+```markdown
+| ID | Screen Item | Type | Domain Concept | Domain Meaning | DTO | ALGO | Use Case | Event | State |
+|---|---|---|---|---|---|---|---|---|---|
 ```
+
+Mỗi UI item thực tế phải có trace.
 
 Ví dụ:
 
 ```text
-Click Run
-→ UC-001
-→ CalculatePerformance
-→ PerformanceResult
-→ LOADED
+Domain Concept
+↓
+DTO
+↓
+Screen Item
+↓
+UI representation
 ```
 
-Không có Use Case:
+Action:
 
 ```text
-BLOCKED
-```
-
----
-
-# 19. §10 — DOMAIN TRACEABILITY
-
-§10 là traceability SoT của SPEC.
-
-Mỗi row phải trả lời:
-
-```text
-Item đại diện cho điều gì?
-Dữ liệu từ đâu?
-ALGO nào nếu calculated?
-Use Case nào nếu interactive?
-State nào?
-```
-
-Không viết meaning chung chung:
-
-```text
-Hiển thị dữ liệu
-KPI
-Cho user xem
-```
-
-Phải ghi semantic business meaning.
-
-Trace tất cả item thực sự tồn tại:
-
-```text
-KPI
-Table
-Column
-Chart
-Axis
-Legend
-Filter
-Search
-Select
-Picker
-Button
-Tab
-Field
-Modal
-Dialog
-Tooltip
-Pagination
-Summary
+UI Event
+↓
+Use Case
+↓
+Application / Domain Operation
+↓
+Result
+↓
 State
-Validation
-Navigation
 ```
 
-Chỉ ghi những gì thực sự tồn tại.
+Không tạo item để đạt số lượng.
+
+**Không có quota 30 item.**
+
+Coverage quan trọng hơn số lượng.
 
 ---
 
-# 20. §11 — CHECKLIST
+# 22. §11 — CHECKLIST
 
-Checklist ngắn và nằm ngay trong SPEC:
+Checklist chỉ để xác nhận SPEC đã hoàn thành.
+
+Không dùng checklist để mở ra một vòng audit mới.
 
 ```markdown
 | Check | Status | Evidence |
 |---|---|---|
 | Domain traceability | PASS | §10 |
-| DTO mapping | PASS | §7 / §10 |
-| ALGO mapping | PASS / N/A | §10 |
 | Use Case mapping | PASS | §6 / §10 |
-| State machine | PASS | §9 |
+| DTO mapping | PASS | §7 |
+| ALGO mapping | PASS / N/A | §10 |
 | Detail UI | PASS | §4 |
+| State machine | PASS | §9 |
 | SDL | PASS | §4 |
 | I18N | PASS | §13 |
 | No fabricated item | PASS | §10 |
 ```
 
-Chỉ dùng:
+Chỉ:
 
 ```text
 PASS
@@ -738,13 +776,13 @@ N/A
 BLOCKED
 ```
 
-N/A phải có reason.
-
 ---
 
-# 21. §12 — DAMODARAN
+# 23. §12 — DAMODARAN
 
-Chỉ mapping nếu có source:
+Chỉ sử dụng mapping đã có source.
+
+Nếu có:
 
 ```text
 BC Code
@@ -760,13 +798,13 @@ Nếu không có:
 N/A
 ```
 
-Không suy luận mapping chỉ vì label tương tự.
+Không nghiên cứu Damodaran lại trong STEP-3.
 
 ---
 
-# 22. §13 — I18N
+# 24. §13 — I18N
 
-Mọi user-facing string phải có key:
+Tất cả user-facing text phải có:
 
 ```text
 {SCREEN_ID}_{N}
@@ -775,9 +813,9 @@ Mọi user-facing string phải có key:
 Ví dụ:
 
 ```text
-PFL001_1
-PFL001_2
-PFL001_3
+APA001_1
+APA001_2
+APA001_3
 ```
 
 Áp dụng cho:
@@ -786,23 +824,21 @@ PFL001_3
 Title
 Label
 Button
-Tooltip
 Tab
 Column
 Filter
+Tooltip
 Empty
 Error
 Validation
 Modal
 ```
 
-Không hardcode business labels.
-
-Không dùng random key.
+Label phải là tiếng Việt nghiệp vụ tự nhiên, không dịch máy móc.
 
 ---
 
-# 23. §14 — LINKS
+# 25. §14 — LINKS
 
 Chỉ link artifact thực sự tồn tại:
 
@@ -813,162 +849,76 @@ DTO
 ALGO
 Related Screens
 Source Research
-SDL Pattern
+SCREEN_DESIGN_LANGUAGE.md
 ```
 
 Không tạo link giả.
 
 ---
 
-# 24. TABLE / CHART / KPI / FILTER / FORM
+# 26. EXISTING SPEC
 
-## Table
-
-Mỗi column thực tế:
+Nếu SPEC.md đã tồn tại:
 
 ```text
-Column ID
-Label
-Domain Meaning
-DTO Field
-Format
-Sort
-Filter
-Alignment
-Empty Behavior
-Tooltip
-I18N
-```
-
-## Chart
-
-Chỉ tạo khi có business question.
-
-```text
-Chart ID
-Business Question
-Domain Meaning
-ALGO
-Input
-Output
-X-axis
-Y-axis
-Series
-Unit
-Period
-Empty
-Tooltip
-```
-
-Không trả lời được business question → không tạo chart.
-
-## KPI
-
-Chỉ tạo nếu có domain meaning:
-
-```text
-KPI ID
-Metric
-Business Meaning
-ALGO
-DTO
-Unit
-Period
-Comparison
-Threshold
-Tooltip
-```
-
-Calculated KPI bắt buộc có ALGO.
-
-## Filter
-
-Chỉ tạo nếu domain/use case cần:
-
-```text
-Filter ID
-Business Concept
-Input Type
-Options
-Default
-DTO Query Field
-Effect
-Reset
-I18N
-```
-
-## Form
-
-Phân biệt:
-
-```text
-Create
-Update
-View
-Delete Confirmation
-```
-
-Field phải trace Domain/VO/Entity + DTO + validation.
-
----
-
-# 25. EXISTING SPEC
-
-Nếu `SPEC.md` đã tồn tại:
-
-```text
-READ ONCE
-→ KEEP valid domain-backed content
-→ REMOVE/FIX stale or fabricated content
-→ WRITE ONE canonical SPEC
+READ
+↓
+KEEP valid content
+↓
+REPLACE stale/invented content
+↓
+WRITE ONE canonical SPEC
 ```
 
 Không append.
 
-Không giữ duplicate sections.
-
-Kết quả cuối cùng chỉ có một:
-
-```text
-SPEC.md
-```
+Không tạo version phụ.
 
 ---
 
-# 26. MOCK DATA
+# 27. WRITE POLICY
 
-Nếu cần mock/example data:
+**WRITE là hành động chính của STEP-3.**
+
+Sau khi đã có đủ input:
 
 ```text
-Mock follows domain relationships.
+DESIGN
+↓
+WRITE SPEC.md
 ```
 
-Không dùng random independent values.
+Không cần:
 
-Mock không phải source of truth.
+```text
+planning document
+audit report
+research report
+validation report
+progress report
+```
+
+Không tạo artifact trung gian.
 
 ---
 
-# 27. FINAL VALIDATION — ONE PASS
+# 28. FINAL CHECK — MỘT LẦN
 
-Sau khi viết SPEC, thực hiện **một validation pass duy nhất**:
+Sau khi ghi SPEC:
+
+Kiểm tra nhanh:
 
 ```text
-[ ] 14 sections
-[ ] Domain source exists
-[ ] Use Case mapped
-[ ] DTO mapped
-[ ] ALGO mapped where required
-[ ] Screen Items traceable
-[ ] Actions traceable
-[ ] Calculated values traceable
-[ ] Detail UI complete
-[ ] State machine exists
-[ ] Interaction trace exists
-[ ] SDL pattern exists
-[ ] I18N complete
-[ ] No fabricated item
-[ ] No unresolved blocking gap
+[ ] 14 sections tồn tại
+[ ] Domain/Use Case/DTO được kế thừa
+[ ] ALGO được trace nếu cần
+[ ] Screen Items có trace
+[ ] Actions có Use Case
+[ ] Detail UI đã mô tả
+[ ] State Machine tồn tại
+[ ] SDL Pattern tồn tại
+[ ] I18N tồn tại
+[ ] Không có invented item
 ```
 
 Nếu PASS:
@@ -977,241 +927,199 @@ Nếu PASS:
 DONE
 ```
 
-Nếu FAIL do thiếu source:
+Nếu phát hiện lỗi đơn giản trong chính SPEC:
+
+```text
+FIX ONCE
+→ PASS
+```
+
+Không chạy audit vòng 2.
+
+Nếu lỗi cần thay đổi Domain / Use Case / DTO / ALGO:
 
 ```text
 BLOCKED
 ```
 
-Nếu lỗi nhỏ có thể sửa trực tiếp trong SPEC mà **không cần đọc thêm source**:
-
-```text
-FIX ONCE
-→ CHECK ONLY THE AFFECTED CONDITION
-→ DONE
-```
-
-Không re-audit toàn bộ screen.
-
-Không chạy validation vòng 2.
-
 ---
 
-# 28. MATRIX UPDATE
+# 29. MATRIX UPDATE
 
-Chỉ sau khi SPEC PASS:
+Chỉ sau khi SPEC hoàn tất:
 
 ```text
-uk-design = DONE
+PASS
+→ uk-design = DONE
 ```
 
-Nếu blocked:
+Nếu thiếu artifact từ STEP-2:
 
 ```text
 uk-design = BLOCKED
 ```
 
-Không cập nhật DONE trước khi SPEC hoàn thành.
+Không sửa STEP-2 trong STEP-3.
 
 ---
 
-# 29. BLOCKED RULE
+# 30. SCREEN EXECUTION LOOP
 
-Screen chỉ BLOCKED khi thực sự có:
-
-```text
-Missing Domain
-Missing Use Case
-Missing DTO
-Missing Required ALGO
-Missing Required Source
-Missing Domain Meaning
-Unresolved Domain Conflict
-```
-
-Khi BLOCKED:
+Đây là loop duy nhất:
 
 ```text
-WRITE BLOCKED REASON
-→ MOVE TO NEXT SCREEN
+FOR EACH SCREEN IN MATRIX:
+
+    READ REQUIRED STEP-2 INPUT
+    READ RELEVANT SDL
+    BUILD SCREEN MODEL
+    WRITE SPEC.md
+
+    QUICK FINAL CHECK
+
+    IF PASS:
+        uk-design = DONE
+    ELSE:
+        uk-design = BLOCKED
+
+    MOVE TO NEXT SCREEN
 ```
 
-Không tiếp tục audit screen đó.
+Không:
+
+```text
+audit → reread → audit → rewrite → audit
+```
+
+Không quay lại screen đã DONE.
 
 ---
 
-# 30. PARALLEL EXECUTION
+# 31. BLOCKED RULE
 
-Có thể parallel theo screen.
-
-Tất cả agent phải dùng cùng:
+Chỉ BLOCKED khi thật sự không thể thiết kế vì thiếu:
 
 ```text
-Domain SSOT
-SDL
-SPEC schema
-I18N convention
-Traceability rules
+Domain artifact
+Use Case
+DTO / View Model
+Required ALGO
+Screen Item Traceability
+Required application behavior
+Unresolved source conflict
 ```
 
-Cross-screen concepts phải giữ cùng semantic meaning.
+Khi BLOCKED, ghi ngắn:
 
-Không để agent tự định nghĩa khác nhau:
+```markdown
+### DOMAIN GAP
 
-```text
-Portfolio
-Security
-Position
-Performance
-Risk
-Account
+- Missing: <artifact>
+- Required for: <screen item>
+- Status: BLOCKED
 ```
+
+Sau đó **MOVE TO NEXT SCREEN**.
+
+Không dành session còn lại để audit screen bị blocked.
 
 ---
 
-# 31. TOKEN / SESSION EFFICIENCY
+# 32. NO LOOP / NO WASTE
 
-TUYỆT ĐỐI KHÔNG:
+STEP-3 TUYỆT ĐỐI KHÔNG:
 
 ```text
-Audit toàn project
-Reread MATRIX
-Reread SDL vô hạn
-Reread domain vô hạn
-Tạo planning report
-Tạo audit report
-Tạo research report
-Tạo validation report
-Tạo progress report
-Tạo SPEC draft rồi append nhiều lần
+❌ Audit toàn repository
+❌ Audit lại STEP-2
+❌ Reread MATRIX nhiều lần
+❌ Reread SDL nhiều lần
+❌ Reread domain nhiều lần
+❌ Tạo report trung gian
+❌ Tạo planning document
+❌ Tạo checklist riêng bên ngoài SPEC
+❌ Kiểm tra cùng một rule nhiều lần
+❌ Re-open screen đã DONE
+❌ Chạy recursive validation
+❌ Đợi "hoàn thiện audit" mới WRITE
 ```
 
-PHẢI:
+STEP-3 PHẢI:
 
 ```text
-READ ONCE
-→ MODEL ONCE
-→ WRITE ONCE
-→ VALIDATE ONCE
+READ
+→ DESIGN
+→ WRITE
+→ CHECK ONCE
+→ DONE/BLOCKED
 → NEXT
 ```
 
-Không dừng ở:
-
-```text
-Analyzing...
-Checking...
-Reviewing...
-Planning...
-```
-
-mà không tạo artifact.
-
 ---
 
-# 32. EXECUTION LOOP — CHỈ ĐƯỢC DÙNG LOOP NÀY
+# 33. FINAL OUTPUT
+
+Sau khi chạy xong, kết quả phải là:
 
 ```text
-READ MATRIX ONCE
-
-FOR EACH REQUIRED SCREEN:
-
-    READ REQUIRED SOURCE ONCE
-
-    IF SOURCE MISSING:
-        WRITE BLOCKED
-        CONTINUE
-
-    BUILD SCREEN MODEL
-
-    WRITE SPEC.md
-
-    FINAL VALIDATION ONCE
-
-    IF PASS:
-        MATRIX = DONE
-    ELSE:
-        MATRIX = BLOCKED
-
-    MOVE TO NEXT SCREEN
-
-STOP
+MATRIX.md
+    ↓
+SCREEN-001/SPEC.md
+SCREEN-002/SPEC.md
+SCREEN-003/SPEC.md
+...
+    ↓
+DONE / BLOCKED
 ```
 
-**Không nested audit loop.**
-
-**Không recursive validation.**
-
-**Không quay lại screen đã DONE.**
-
----
-
-# 33. FINAL STOP CONDITION
-
-STEP-3 hoàn thành khi:
+Không cần tạo:
 
 ```text
-ALL SCREENS IN MATRIX
-        ↓
-PROCESSED
-        ↓
-EACH HAS SPEC.md OR BLOCKED
-        ↓
-DONE / BLOCKED STATUS SET
-        ↓
-STOP
+STEP-3-AUDIT.md
+STEP-3-REPORT.md
+STEP-3-VALIDATION.md
+STEP-3-PLAN.md
+STEP-3-SUMMARY.md
 ```
-
-Không chạy thêm audit sau đó.
 
 ---
 
 # FINAL LAW
 
+> **STEP-2 đã làm Domain Design. STEP-3 không làm lại Domain Design.**
+
+> **STEP-3 chỉ chuyển kết quả STEP-2 thành Screen Design.**
+
+> **SCREEN_DESIGN_LANGUAGE.md là UI Design Source of Truth.**
+
+> **Domain quyết định meaning. SDL quyết định presentation.**
+
+> **Không invent business meaning.**
+
+> **Không invent UI item.**
+
+> **Không invent DTO/API/Use Case/ALGO.**
+
+> **Không tạo quota item.**
+
+> **Không audit STEP-2.**
+
+> **Không audit lặp.**
+
+> **Không tạo report trung gian.**
+
 > **WRITE FIRST. VALIDATE ONCE. MOVE ON.**
 
-> Domain là Source of Truth.
-
-> SDL là UI grammar.
-
-> SPEC là contract giữa Domain và UI.
-
-> Không invent domain.
-
-> Không invent UI.
-
-> Không invent KPI.
-
-> Không invent chart.
-
-> Không invent action.
-
-> Không invent DTO.
-
-> Không invent API.
-
-> Không tạo item để đạt quota.
-
-> Không tạo report trung gian.
-
-> Không audit lặp.
-
-> Không reread vô hạn.
-
-> **Mỗi screen phải tạo ra SPEC.md hoặc BLOCKED status.**
-
-## FINAL COMMAND
+## EXECUTE
 
 ```text
 READ MATRIX
-→ PROCESS SCREEN 1
-→ WRITE SPEC
-→ VALIDATE ONCE
+→ READ STEP-2 OUTPUT
+→ READ SCREEN_DESIGN_LANGUAGE.md
+→ DESIGN SCREEN
+→ WRITE SPEC.md
+→ CHECK ONCE
 → DONE/BLOCKED
-→ SCREEN 2
-→ WRITE SPEC
-→ VALIDATE ONCE
-→ DONE/BLOCKED
-→ ...
+→ NEXT SCREEN
 → STOP
 ```
