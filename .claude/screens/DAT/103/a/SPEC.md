@@ -29,6 +29,8 @@ lặng**.
 
 ## 4. Bố cục (wire)
 
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Chọn pattern phù hợp từ §VII (SDL-A…I) dựa trên task.
+
 ```
 ┌─ Ngưỡng stale & cảnh báo ───────────────────────────────────────────────────────┐
 │ BCTC (ngày) * | NH (ngày) * | AR/AP (ngày) * | Lệch BCTC–NH (%) * | Email *     │

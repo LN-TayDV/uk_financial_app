@@ -268,8 +268,11 @@ SCREEN
 ├── DTO
 ├── ALGO
 ├── Screen Items
-├── SDL Pattern
-├── Zones
+├── SDL Pattern Decision        ← BẮT BUỘC: chọn từ §VII
+├── Zone Allocation             ← BẮT BUỘC: 4 zone full / 2 zone dialog
+├── ASCII Wireframe             ← BẮT BUỘC: glyph SDL §V
+├── Slot Sheet                  ← BẮT BUỘC: từng control/button
+├── Binding Sheet               ← BẮT BUỘC: event chain
 ├── Tabs
 ├── Fields
 ├── Actions
@@ -369,55 +372,73 @@ SDL
 
 ---
 
-# 9. SDL DESIGN
+# 9. SDL DESIGN — MANDATORY APPLICATION
 
-Đọc:
+## 9.1 BẮT BUỘC: Xác định SDL Pattern trước khi vẽ wireframe
+
+Đọc `SCREEN_DESIGN_LANGUAGE.md` §VII (Taxonomy → Pattern) và §VIII (Pattern Library ASCII). Chọn **DUY NHẤT 1 pattern** phù hợp với task:
+
+| Type | Khi nào | Pattern |
+|------|---------|---------|
+| T1 Master-detail CRUD | Sửa 1 bản ghi từ list | **SDL-A** |
+| T2 Settings register | Form/tabs, ít delete | **SDL-A** rút gọn |
+| T3 Operation list | Filter + multi + execute | **SDL-B** |
+| T4 Subject + rich form | Picker rồi form phức tạp | **SDL-D** |
+| T5 Selection dialog | Trả lựa chọn về parent | **SDL-F** |
+| T6 Message/confirm | Thông báo / xác nhận | **SDL-I-msg** |
+| T7 Sidebar | Đa đơn vị (hiếm) | **SDL-H** (exception) |
+| T8 Thin host | Embed widget | **SDL-I-host** |
+| T9 Batch grid | Ma trận nhiều ô | **SDL-E** |
+| T10 Condition editor | Định nghĩa điều kiện + run | **SDL-C** |
+
+**KHÔNG được:** tự vẽ layout không khớp pattern nào. Nếu không khớp → `DOMAIN_GAP` / `BLOCKED`.
+
+## 9.2 SPEC §4 PHẢI CÓ CẤU TRÚC BẮT BUỘC
+
+```markdown
+## §4 — Layout / Wireframe / Detail
+
+### 4.1 SDL Pattern Decision
+- **Pattern**: SDL-X (từ §VII)
+- **Type**: Tn
+- **Primary Task**: [1 câu mô tả task chính]
+- **Why this pattern**: [tại sao pattern này phù hợp với task]
+
+### 4.2 Zone Allocation (bắt buộc đầy đủ 4 zone full-screen / 2 zone dialog)
+
+**Full-screen:**
+| Zone | ASCII Region | Content | SDL Rule |
+|------|--------------|---------|----------|
+| Z-CMD | Top bar | [PRI] [DES] [SEC] [NEW] [NAV] | R06, R19-R24 |
+| Z-SUB | Left panel | Subject list / Filter / Picker | R08 |
+| Z-WORK | Center/Right | Form / Table / Chart / Tabs | R07 |
+| Z-AUX | Inside Z-WORK | Search-run / CTA phụ | R12, R27 |
+
+**Dialog:**
+| Zone | ASCII Region | Content | SDL Rule |
+|------|--------------|---------|----------|
+| Z-DLG-BODY | Upper | Fields / Selection / Message | R33-R35 |
+| Z-DLG-CMD | Bottom | [PRI] [Cancel] | R25 |
+
+### 4.3 ASCII Wireframe (bắt buộc dùng glyph SDL §V)
 
 ```text
-.claude/skills/step-3/SCREEN_DESIGN_LANGUAGE.md
+[COPY ASCII TỪ SDL-§VIII PATTERN ĐÃ CHỌN, ĐIỀN CỤM CONTROL CỤ THỂ]
 ```
 
-và chọn pattern phù hợp.
+### 4.4 Slot Sheet (bắt buộc từng control/button trên wireframe)
 
-SPEC phải xác định:
+| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule (R36-R39) |
+|------|------|-------|----------|------------------|------------------------|
 
-```text
-SDL Pattern
-Primary Task
+### 4.5 Binding Sheet (bắt buộc event chain §X)
 
-Z-CMD
-Z-SUB
-Z-WORK
-Z-AUX
-```
+| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
+|------|-------|---------------|------------------|---------------|---------|
 
-Sau đó thiết kế:
-
-```text
-Page
-↓
-Zone
-↓
-Section
-↓
-Tab
-↓
-Table / Form / Chart / Summary
-↓
-Field / Row / Column
-↓
-Action
-↓
-Modal / Dialog / Drawer
-↓
-Control
-↓
-State
-```
-
-Không dùng SDL như checklist để tạo thêm UI.
-
-SDL chỉ hướng dẫn **cách thiết kế** những gì screen thực sự cần.
+### 4.6 Exceptions (nếu có)
+| Exception | Reason | Impact | Alternative |
+|-----------|--------|--------|-------------|
 
 ---
 
@@ -534,21 +555,22 @@ Không invent parameter.
 
 # 15. §4 — LAYOUT / WIREFRAME / DETAIL
 
-Bắt buộc:
+**BẮT BUỘC tuân theo §9.2 cấu trúc bắt buộc:**
 
 ```text
-SDL Pattern
-Primary Task
-
-Z-CMD
-Z-SUB
-Z-WORK
-Z-AUX
+4.1 SDL Pattern Decision
+4.2 Zone Allocation
+4.3 ASCII Wireframe (glyph SDL §V)
+4.4 Slot Sheet
+4.5 Binding Sheet
+4.6 Exceptions
 ```
 
-Sau đó mô tả screen hierarchy.
-
 Mỗi UI element phải trace được về Screen Item / Domain meaning.
+
+Không dùng SDL như checklist để tạo thêm UI.
+
+SDL chỉ hướng dẫn **cách thiết kế** những gì screen thực sự cần.
 
 ---
 
@@ -801,9 +823,12 @@ Không dùng checklist để mở ra một vòng audit mới.
 | Use Case mapping | PASS | §6 / §10 |
 | DTO mapping | PASS | §7 |
 | ALGO mapping | PASS / N/A | §10 |
-| Detail UI | PASS | §4 |
+| §4 SDL Pattern Decision | PASS | §4.1 |
+| §4 Zone Allocation | PASS | §4.2 |
+| §4 ASCII Wireframe (SDL glyphs) | PASS | §4.3 |
+| §4 Slot Sheet | PASS | §4.4 |
+| §4 Binding Sheet | PASS | §4.5 |
 | State machine | PASS | §9 |
-| SDL | PASS | §4 |
 | I18N | PASS | §13 |
 | No fabricated item | PASS | §10 |
 ```
@@ -955,9 +980,8 @@ Kiểm tra nhanh:
 [ ] ALGO được trace nếu cần
 [ ] Screen Items có trace
 [ ] Actions có Use Case
-[ ] Detail UI đã mô tả
+[ ] §4 có 4.1 SDL Pattern Decision + 4.2 Zone Allocation + 4.3 ASCII Wireframe + 4.4 Slot Sheet + 4.5 Binding Sheet
 [ ] State Machine tồn tại
-[ ] SDL Pattern tồn tại
 [ ] I18N tồn tại
 [ ] Không có invented item
 ```

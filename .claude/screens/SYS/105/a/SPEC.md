@@ -32,6 +32,8 @@
 
 ## 4. Bố cục (wire)
 
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern hiện có: `| PATTERN-006 (Form with Sections) |`.
+
 ```
 ┌─ Kỳ phân tích & báo cáo ─────────────────────────────────────────────────────────┐
 │ Kỳ hiện tại *: [2026-Q2 ▼]   Trạng thái: [Có BCTC / Thiếu / Stale] (readonly)   │
@@ -119,18 +121,11 @@ interface PeriodDTO {
 | Kỳ chưa có trên spine | *"Kỳ chưa được khởi tạo — nạp DATA hoặc mở SET-TS-02"* | No period on spine   |
 | API error             | "Đã xảy ra lỗi khi lưu. [Thử lại]"                   | Operation failed      |
 
-## 9. §36A Domain Traceability
+## 9. State Machine
 
-| Screen Item            | Domain Concept                   | DTO Field                               |
-|----------------------|----------------------------------|----------------------------------------|
-| Dropdown: Kỳ hiện tại | Current period selection           | `CurrentPeriodSettingsDTO.currentPeriodId` |
-| Badge: Trạng thái     | Data readiness status             | `DataReadinessDTO.status`              |
-| Field: Hạn nộp BCTC  | Annual filing deadline reminder     | `CurrentPeriodSettingsDTO.annualDeadline` |
-| Button: Lưu           | UC-SYS-005 UpdateCurrentPeriod    | `UpdateCurrentPeriodSettingsDTO`        |
-| Button: Hủy           | Discard action                    | —                                       |
-| Side effect: HOME/CFO | All screens sync to new periodId  | Global state update                     |
+> Xem `domain/design.md` §7 Domain State (canonical state machine).
 
-**§36A total: 6 items**
+---
 
 ## 10. §36B Canonical Checklist
 

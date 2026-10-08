@@ -30,6 +30,8 @@ Modal tạo mới hoặc sửa thông tin danh mục đầu tư. Thu thập tên
 
 ## 4. Bố cục (wire)
 
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern hiện có: `| PATTERN-002 (Form Modal) |`.
+
 ```
 ┌────────────────────────────────────────┐
 │ Tạo danh mục mới                  ✕ │
@@ -121,34 +123,24 @@ interface UpdatePortfolioDTO {
 | UAT-PFL002b-02 | name = "DM001" | Click Tạo | Success + modal đóng + PFL-001 reload |
 | UAT-PFL002b-03 | name > 255 chars | Type  | Error: "Tên không quá 255 ký tự"   |
 
-## 10. §36A Domain Traceability
+## §36A — Domain Traceability
 
-| Screen Item         | Domain Concept              | DTO Field                 | Damodaran Ref |
-|--------------------|---------------------------|---------------------------|--------------|
-| Field: Tên danh mục | Portfolio.name            | `CreatePortfolioDTO.name` | —             |
-| Field: Mô tả      | Portfolio.description       | `CreatePortfolioDTO.description` | —       |
-| Field: Tiền tệ    | Portfolio.currency          | `CreatePortfolioDTO.currency` | —         |
-| Button: Tạo       | UC-PFL-001 CreatePortfolio | `CreatePortfolioDTO`       | —             |
-| Button: Hủy       | Dismiss action             | —                         | —             |
-| Button: X          | Dismiss action             | —                         | —             |
-| Event: PortfolioCreated | Domain event         | Payload: portfolioId, name | —             |
-| Validation: name required | BR-PFL-INV-01    | —                         | —             |
-| Error: API fail    | Operation meaning          | —                         | —             |
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
+>
+> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
+> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
-**§36A total: 9 items**
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
-## 11. §36B Canonical Checklist
+**STEP-3 KHÔNG được:**
+- ❌ tạo lại bảng traceability với row mới
+- ❌ thêm column không có trong step-2 §6.1
+- ❌ thay đổi Domain Concept / DTO / ALGO / Use Case đã step-2 định
+- ❌ invent screen item chưa có trong step-2 Screen Item Traceability
 
-| Check | Status | Evidence |
-|-------|--------|---------|
-| CSS tokens `--uk-app-*` | N/A | Modal — shared component |
-| State machine (INITIAL→LOADING→LOADED→ERROR) | ✅ | Form states: initial → submitting → success/error |
-| §36A traceable | ✅ | §10: 9 screen items traceable |
-| Damodaran BC-14/15 refs | N/A | Modal là form, không có KPI/NAV (refs nằm ở PFL-001/002) |
-| DTO with field definitions | ✅ | §7.1–7.2: Create/Update DTOs |
-| Empty state | N/A | Modal — not a list |
-| Error state | ✅ | §8: API error message + retry |
-| A11Y | ✅ | Modal: focus trap, ESC to close, aria-modal |
+Nếu UI cần một item mà step-2 §6.6.1 chưa có → `DOMAIN_GAP`.
+
+---
 
 ## §13 I18N Keys
 

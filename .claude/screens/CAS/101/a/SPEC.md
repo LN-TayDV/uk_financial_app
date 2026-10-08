@@ -30,6 +30,8 @@ Liên kết tài khoản ngân hàng (API/ánh xạ TK KT) — bắt buộc trư
 
 ## 4. Bố cục (wire)
 
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Chọn pattern phù hợp từ §VII (SDL-A…I) dựa trên task.
+
 ```
 ┌─ Danh sách tài khoản liên kết ─────────────────────────────────────────────┐
 │ NH      | Số TK        | TK KT | Trạng thái | Đồng bộ cuối    | [Sửa][Xóa] │

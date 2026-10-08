@@ -32,6 +32,8 @@ kế toán.
 
 ## 4. Bố cục (wire)
 
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Chọn pattern phù hợp từ §VII (SDL-A…I) dựa trên task.
+
 ```
 ┌─ Kỳ asOf: [11/07/2026]  [Import CSV/JSON] [Feed NH] [Publish nháp] ─────────────┐
 │ Tổng khả dụng: 154.230.000.000 ₫   Lệch BCTC: 0,2% ⚠                            │

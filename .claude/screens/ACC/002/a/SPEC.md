@@ -26,36 +26,90 @@ Xem chi tiết tài khoản — số dư, lịch sử giao dịch, thông tin t�
 | ACC-001   | Click vào tài khoản | ACC-002  |
 | Deep-link | `/accounts/:id`     | ACC-002  |
 
-## 4. Bố cục (wire)
+## 4. Bố cục (wireframe — SDL-A: Master List + Detail)
+
+**Pattern:** SDL-A / T1 — Master-detail CRUD (List → Detail via tabs)
+**Zone:** Z-CMD (TOP) + Z-SUB (Balance Card) + Z-WORK (Tabs + Table) + Z-AUX (Filter bar in work)
 
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│ Header: [← Back] "Tài khoản chính" + [Nạp] [Rút]       │
-├─────────────────────────────────────────────────────────────────┤
-│ Balance Card                                                   │
-│ ┌─────────────────────────────────────────────────────────────┐│
-│ │ Tiền khả dụng: 50.000.000 đ                             ││
-│ │ Tiền đang xử lý: 5.000.000 đ                            ││
-│ │ Tổng: 55.000.000 đ                                      ││
-│ └─────────────────────────────────────────────────────────────┘│
-├─────────────────────────────────────────────────────────────────┤
-│ Account Info                                                  │
-│ ┌─────────────────────────────────────────────────────────────┐│
-│ │ Số tài khoản: 1234567890                                 ││
-│ │ Ngân hàng: VietinBank                                    ││
-│ │ Loại: Tài khoản chính                                   ││
-│ └─────────────────────────────────────────────────────────────┘│
-├─────────────────────────────────────────────────────────────────┤
-│ Tabs: [Tất cả] [Nạp tiền] [Rút tiền] [Giao dịch]      │
-├─────────────────────────────────────────────────────────────────┤
-│ Transaction Table                                              │
-│ ┌─────────────────────────────────────────────────────────────┐│
-│ │ Ngày  | Loại     | Số tiền    | Trạng thái           ││
-│ ├───────┼──────────┼─────────────┼───────────────────────┤│
-│ │ 19/09 │ Nạp tiền│ +10.000.000│ Hoàn thành          ││
-│ └─────────────────────────────────────────────────────────────┘│
-└─────────────────────────────────────────────────────────────────┘
+┌─ Z-CMD ─────────────────────────────────────────────────────────────┐
+│ [NAV ← Back] "Tài khoản chính"        [PRI Nạp tiền] [PRI Rút tiền] │
+├─────────────────────────────────────────────────────────────────────┤
+│ Z-SUB:                                                               │
+│ ┌─ BALANCE CARD ──────────────────────────────────────────────────┐ │
+│ │ [Tiền khả dụng 50.000.000 đ] [Tiền đang xử lý 5.000.000 đ]     │ │
+│ │ [Tổng số dư 55.000.000 đ]                                      │ │
+│ └──────────────────────────────────────────────────────────────────┘ │
+│                                                                      │
+│ ┌─ ACCOUNT INFO ──────────────────────────────────────────────────┐ │
+│ │ Số TK: 1234567890  |  Ngân hàng: VietinBank  |  Loại: Chính    │ │
+│ └──────────────────────────────────────────────────────────────────┘ │
+├─────────────────────────────────────────────────────────────────────┤
+│ Z-WORK:                                                              │
+│ ┌─ TABS ──────────────────────────────────────────────────────────┐ │
+│ │ {Tất cả} | Nạp tiền | Rút tiền | Lịch sử                       │ │
+│ └──────────────────────────────────────────────────────────────────┘ │
+│                                                                      │
+│ ┌─ TAB: Tất cả (default active) ─────────────────────────────────┐ │
+│ │ Z-AUX: FILTER BAR                                              │ │
+│ │ [Kỳ ▼] [Loại ▼] [Tìm kiếm...] [Áp dụng] [Xóa]                 │ │
+│ │                                                                  │ │
+│ │ ┌─ TABLE ─────────────────────────────────────────────────────┐ │ │
+│ │ │ Ngày │ Loại │ Số tiền │ Phí │ Thực nhận │ Trạng thái │      │ │
+│ │ │ 19/09│ Nạp  │+10.000K │ 0   │ +10.000K │ Hoàn thành │      │ │
+│ │ └────────────────────────────────────────────────────────────────┘ │
+│ │                                                                  │ │
+│ │ [Trang 1/5] [Trước] [1] [2] [3] [4] [5] [Tiếp]                  │ │
+│ └──────────────────────────────────────────────────────────────────┘ │
+│                                                                      │
+│ ┌─ TAB: Nạp tiền ─────────────────────────────────────────────────┐ │
+│ │ (Filtered table — type=DEPOSIT)                                  │ │
+│ └──────────────────────────────────────────────────────────────────┘ │
+│                                                                      │
+│ ┌─ TAB: Rút tiền ─────────────────────────────────────────────────┐ │
+│ │ (Filtered table — type=WITHDRAW)                                 │ │
+│ └──────────────────────────────────────────────────────────────────┘ │
+│                                                                      │
+│ ┌─ TAB: Lịch sử ──────────────────────────────────────────────────┐ │
+│ │ (Full table with all types)                                      │ │
+│ └──────────────────────────────────────────────────────────────────┘ │
+├─────────────────────────────────────────────────────────────────────┤
+│ [NAV ← Back] [PRI Nạp tiền] [PRI Rút tiền] [SEC Làm mới]           │
+└─────────────────────────────────────────────────────────────────────┘
+
+MODALS (SDL-G / SDL-F):
+• ACC-002b (Nạp tiền): Click [PRI Nạp tiền] → Z-DLG-BODY amount input + Z-DLG-CMD [PRI Xác nhận] [Cancel Hủy]
+• ACC-002c (Rút tiền): Click [PRI Rút tiền] → Z-DLG-BODY amount input + Z-DLG-CMD [PRI Xác nhận] [Cancel Hủy]
+
+EMPTY STATE: "Chưa có giao dịch nào trong kỳ đã chọn."
+ERROR STATE: "Đã xảy ra lỗi khi tải dữ liệu." + [Thử lại]
+LOADING STATE: Skeleton balance card + table rows
 ```
+
+**ALGO Mapping in Wireframe:**
+
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| Balance Card: Tiền khả dụng | ALGO-001 | `AccountSummary.availableBalance` |
+| Balance Card: Tiền đang xử lý | ALGO-001 | `AccountSummary.pendingBalance` |
+| Balance Card: Tổng số dư | ALGO-001 | `AccountSummary.totalBalance` |
+| Account Info: Số tài khoản | ALGO-001 | `AccountSummary.accountNumber` |
+| Account Info: Ngân hàng | ALGO-001 | `AccountSummary.bankName` |
+| Account Info: Loại tài khoản | ALGO-001 | `AccountSummary.type` |
+| Table: transactions | ALGO-001 | `Transaction[]` |
+| Table: colDate | ALGO-001 | `Transaction.createdAt` |
+| Table: colType | ALGO-001 | `Transaction.type` |
+| Table: colAmount | ALGO-001 | `Transaction.amount` |
+| Table: colFee | ALGO-001 | `Transaction.fee` |
+| Table: colNet | ALGO-001 | `Transaction.netAmount` |
+| Table: colStatus | ALGO-001 | `Transaction.status` |
+| Filter: Kỳ | ALGO-003 | `TransactionFilters.periodId` |
+| Filter: Loại | ALGO-003 | `TransactionFilters.type` |
+| Filter: Tìm kiếm | ALGO-003 | `TransactionFilters.reference` |
+| Pagination | ALGO-001 | `pagination` |
+| Deposit Button | ALGO-002 | `POST /api/accounts/:id/deposit` |
+| Withdraw Button | ALGO-002 | `POST /api/accounts/:id/withdraw` |
+| Back Button | ALGO-004 | `UC-ACC-002` (navigate back) |
 
 ## 5. Trường & control
 

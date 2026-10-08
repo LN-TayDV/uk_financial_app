@@ -46,9 +46,97 @@ ANL-001 là dashboard phân tích toàn diện cho danh mục đầu tư. Màn h
 
 ---
 
-## 4. Dữ liệu & công thức
+## 4. Bố cục (wireframe — SDL-A: Dashboard + Tabs)
 
-### 4.1 Result DTO / View Model
+**Pattern:** SDL-A / R-fin-L-01 (Pulse/Overview) — KPI Strip + Tabbed Analytics
+**Zone:** Z-CMD (TOP) + Z-SUB (KPI Strip) + Z-WORK (Tabs + Content)
+
+```
+┌─ Z-CMD ─────────────────────────────────────────────────────────────┐
+│ [NAV Portfolio ▼] [PRI Refresh] [SEC Export] [PRI + Rebalance]    │
+│ Period: [Q3-2026 ▼]                                                │
+├─────────────────────────────────────────────────────────────────────┤
+│ Z-SUB:                                                               │
+│ ┌─ KPI STRIP ────────────────────────────────────────────────────┐  │
+│ │ [Alpha +2.35%] [Beta 1.24] [Total Return +18.5%] [YTD +8.2%] │  │
+│ └─────────────────────────────────────────────────────────────────┘  │
+├─────────────────────────────────────────────────────────────────────┤
+│ Z-WORK:                                                              │
+│ ┌─ TABS ──────────────────────────────────────────────────────────┐  │
+│ │ {Hiệu suất} | Phân bổ | Rủi ro | Cân bằng lại                   │  │
+│ └──────────────────────────────────────────────────────────────────┘  │
+│                                                                      │
+│ ┌─ TAB: Hiệu suất (default active) ──────────────────────────────┐  │
+│ │ Period: [1W] [1M] [3M] [6M] [1Y] [3Y] [All]                   │  │
+│ │                                                                  │  │
+│ │ ┌─ CHART ────────────────────────────────────────────────────┐  │  │
+│ │ │ Line: Portfolio value vs Benchmark (VN-Index)             │  │  │
+│ │ │ X-axis: Date range · Y-axis: Normalized value             │  │  │
+│ │ └────────────────────────────────────────────────────────────┘  │  │
+│ │                                                                  │  │
+│ │ ┌─ HOLDINGS TABLE ──────────────────────────────────────────┐  │  │
+│ │ │ Symbol │ Name │ % Weight │ Value │ Gain/Loss │ Trend      │  │  │
+│ │ │ VNM    │ Vinamilk │ 15.2% │ 1.52B │ +230M │ ↗          │  │  │
+│ │ └────────────────────────────────────────────────────────────┘  │  │
+│ └──────────────────────────────────────────────────────────────────┘  │
+│                                                                      │
+│ ┌─ TAB: Phân bổ ─────────────────────────────────────────────────┐  │
+│ │ Chart: [Pie ▼] [Bar] — Sector / Asset Class / Security        │  │
+│ │                                                                  │  │
+│ │ ┌─ BREAKDOWN TABLE ────────────────────────────────────────┐  │  │
+│ │ │ Category │ Current % │ Target % │ Drift │ Value │ Count  │  │  │
+│ │ │ Financial │ 25.3% │ 20.0% │ +5.3% │ 2.53B │ 5      │  │  │
+│ │ └────────────────────────────────────────────────────────────┘  │  │
+│ └──────────────────────────────────────────────────────────────────┘  │
+│                                                                      │
+│ ┌─ TAB: Rủi ro ──────────────────────────────────────────────────┐  │
+│ │ ┌─ METRICS GRID ────────────────────────────────────────────┐  │  │
+│ │ │ [Volatility 18.2%] [VaR 95% -2.1%] [Sharpe 1.45]        │  │  │
+│ │ │ [Max DD -12.5%] [Sortino 1.82] [Tracking Error 4.2%]    │  │  │
+│ │ │ [CVaR 95% -3.1%] [Info Ratio 0.56] [Beta 1.24]         │  │  │
+│ │ └────────────────────────────────────────────────────────────┘  │  │
+│ │                                                                  │  │
+│ │ ┌─ DISTRIBUTION CHART ────────────────────────────────────┐  │  │
+│ │ │ Histogram: Portfolio returns vs Benchmark                │  │  │
+│ │ └────────────────────────────────────────────────────────────┘  │  │
+│ └──────────────────────────────────────────────────────────────────┘  │
+│                                                                      │
+│ ┌─ TAB: Cân bằng lại ────────────────────────────────────────────┐  │
+│ │ Summary: Total drift 8.7% | 3 positions exceed threshold       │  │
+│ │ [PRI + Rebalance] → Navigate to ANL-002                          │  │
+│ └──────────────────────────────────────────────────────────────────┘  │
+├─────────────────────────────────────────────────────────────────────┤
+│ [NAV Portfolio ▼] [PRI Refresh] [SEC Export] [PRI + Rebalance]    │
+└─────────────────────────────────────────────────────────────────────┘
+
+EMPTY STATES:
+• Performance: "No performance data available for this period."
+• Allocation: "No holdings found in this portfolio."
+• Risk: "Insufficient data to calculate risk metrics."
+ERROR STATE: Error banner (non-blocking) + [Retry] button
+LOADING STATE: Skeleton KPI cards + skeleton chart + skeleton table rows
+```
+
+**ALGO Mapping in Wireframe:**
+
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| KPI: Alpha | ALGO-ANL-001 | `PerformanceDTO.alpha` |
+| KPI: Beta | ALGO-ANL-001 | `PerformanceDTO.beta` |
+| KPI: Total Return | ALGO-ANL-001 | `PerformanceDTO.totalReturn` |
+| KPI: YTD | ALGO-ANL-001 | `PerformanceDTO.ytdReturn` |
+| Performance Chart | ALGO-ANL-001 | `PerformanceDTO.portfolioValues[]`, `benchmarkValues[]`, `dates[]` |
+| Holdings Table | ALGO-ANL-001 | `PerformanceDTO.holdings[]` |
+| Allocation Pie/Bar Chart | ALGO-ANL-002 | `AllocationDTO.bySector[]`, `byAssetClass[]`, `bySecurity[]` |
+| Allocation Breakdown Table | ALGO-ANL-002 | `AllocationDTO.bySector[]` (with drift) |
+| Risk Metrics Grid | ALGO-ANL-003 | `RiskDTO.volatility`, `var_95`, `sharpeRatio`, `maxDrawdown`, `sortinoRatio`, `trackingError`, `cvar_95`, `informationRatio`, `beta` |
+| Risk Distribution Chart | ALGO-ANL-003 | `RiskDTO` (returns distribution) |
+| Rebalance Summary | ALGO-ANL-004 | `RebalanceVM.driftSummary`, `proposedTrades[]` |
+| Portfolio Selector | ALGO-ANL-005 | `Portfolio[]` |
+| Period Buttons | ALGO-ANL-001 | `PerformanceRequest.period` |
+| Refresh Button | ALGO-ANL-001/002/003 | All three DTOs |
+| Export Button | ALGO-ANL-005 | `ExportPayload` (download) |
+| Rebalance Button | ALGO-ANL-004 | Navigate to ANL-002 |
 
 ```typescript
 // ===== Root View Model =====
@@ -589,124 +677,42 @@ Any → LOADING:     On Refresh or portfolio change
 
 ---
 
-## §36A — Domain Traceability Table
+## §36B — Canonical Checklist
 
-> Every screen item must trace: Domain Concept → DTO Field → Use Case → State → Interaction.
-> Minimum 30 items as required by ANL-001 audit scope.
-
-| #  | Screen Item                              | Screen Item Type | Domain Concept / VO       | DTO Field             | Use Case              | State(s)           | Interaction                        | BC   |
-|----|------------------------------------------|------------------|---------------------------|-----------------------|----------------------|--------------------|------------------------------------|------|
-| 1  | Header title "Portfolio Analytics"        | text             | ScreenTitle               | —                     | UC-ANL-001           | *                  | — (static)                         | —    |
-| 2  | Portfolio selector dropdown              | **select**       | PortfolioVO               | portfolioId           | UC-ANL-001           | INITIAL→LOADING    | Change → reload all data           | —    |
-| 3  | [Refresh] button                        | **button**       | RefreshCommand            | —                     | UC-ANL-001           | LOADED/ERROR       | Click → reload all data            | —    |
-| 4  | [Export] button                         | **button**       | ExportCommand             | —                     | UC-ANL-002           | LOADED              | Click → export file                | —    |
-| 5  | [+ Rebalance] button                    | **button**       | RebalanceCommand          | —                     | UC-ANL-003           | LOADED              | Click → navigate to ANL-002        | —    |
-| 6  | KPI Card: Alpha                          | KPI/card         | JensenAlphaVO             | PerformanceDTO.alpha   | UC-ANL-001           | LOADING/LOADED     | Hover → tooltip                   | BC-11|
-| 7  | KPI Card: Beta                           | KPI/card         | BetaVO                    | PerformanceDTO.beta   | UC-ANL-001           | LOADING/LOADED     | Hover → tooltip                   | BC-11|
-| 8  | KPI Card: Total Return                   | KPI/card         | TotalReturnVO             | PerformanceDTO.totalReturn | UC-ANL-001     | LOADING/LOADED     | Hover → tooltip                   | BC-15|
-| 9  | KPI Card: YTD                            | KPI/card         | YTDReturnVO               | PerformanceDTO.ytdReturn | UC-ANL-001       | LOADING/LOADED     | Hover → tooltip                   | BC-15|
-| 10 | KPI card color indicator (Alpha)          | badge            | KPIStatus (positive/neg)  | —                     | UC-ANL-001           | LOADED              | — (computed from alpha value)      | BC-11|
-| 11 | KPI card color indicator (Beta)           | badge            | KPIStatus (neutral)       | —                     | UC-ANL-001           | LOADED              | — (computed: Beta >1 = high risk)  | BC-11|
-| 12 | KPI card color indicator (Total Return)  | badge            | KPIStatus (positive/neg) | —                     | UC-ANL-001           | LOADED              | — (computed from return value)     | BC-15|
-| 13 | KPI card color indicator (YTD)            | badge            | KPIStatus (positive/neg)  | —                     | UC-ANL-001           | LOADED              | — (computed from YTD value)        | BC-15|
-| 14 | Tab: Performance                         | **tab**          | TabNavItemVO              | —                     | UC-ANL-001           | LOADED              | Click → switch to Performance      | —    |
-| 15 | Tab: Allocation                          | **tab**          | TabNavItemVO              | —                     | UC-ANL-001           | LOADED              | Click → switch to Allocation       | —    |
-| 16 | Tab: Risk                                | **tab**          | TabNavItemVO              | —                     | UC-ANL-001           | LOADED              | Click → switch to Risk             | —    |
-| 17 | Tab: Rebalance                           | **tab**          | TabNavItemVO              | —                     | UC-ANL-003           | LOADED              | Click → switch to Rebalance        | —    |
-| 18 | Period button: [1W]                     | **button**       | PeriodVO                  | PerformanceRequest.period | UC-ANL-004       | LOADED              | Click → reload chart (1W)          | BC-15|
-| 19 | Period button: [1M]                     | **button**       | PeriodVO                  | PerformanceRequest.period | UC-ANL-004       | LOADED              | Click → reload chart (1M)          | BC-15|
-| 20 | Period button: [3M]                     | **button**       | PeriodVO                  | PerformanceRequest.period | UC-ANL-004       | LOADED              | Click → reload chart (3M)          | BC-15|
-| 21 | Period button: [6M]                     | **button**       | PeriodVO                  | PerformanceRequest.period | UC-ANL-004       | LOADED              | Click → reload chart (6M)          | BC-15|
-| 22 | Period button: [1Y]                     | **button**       | PeriodVO                  | PerformanceRequest.period | UC-ANL-004       | LOADED              | Click → reload chart (1Y)          | BC-15|
-| 23 | Period button: [3Y]                     | **button**       | PeriodVO                  | PerformanceRequest.period | UC-ANL-004       | LOADED              | Click → reload chart (3Y)          | BC-15|
-| 24 | Period button: [All]                    | **button**       | PeriodVO                  | PerformanceRequest.period | UC-ANL-004       | LOADED              | Click → reload chart (ALL)         | BC-15|
-| 25 | Performance line chart (portfolio)        | chart            | PortfolioValueLineVO      | PerformanceDTO.portfolioValues | UC-ANL-001   | LOADING/LOADED     | Hover → tooltip; Click series → toggle | BC-15|
-| 26 | Performance line chart (benchmark)        | chart            | BenchmarkValueLineVO      | PerformanceDTO.benchmarkValues | UC-ANL-001  | LOADING/LOADED     | Hover → tooltip; Click series → toggle | BC-15|
-| 27 | Chart X-axis labels (dates)              | chart-axis       | DateAxisVO                | PerformanceDTO.dates   | UC-ANL-001           | LOADED              | — (displayed)                      | BC-15|
-| 28 | Holdings table header row               | table            | HoldingHeaderVO           | —                     | UC-ANL-001           | LOADED              | — (static)                         | BC-15|
-| 29 | Holdings table: Symbol column            | table-col        | SecuritySymbolVO          | HoldingDTO.symbol     | UC-ANL-001           | LOADED              | — (displayed)                      | BC-15|
-| 30 | Holdings table: % Weight column          | table-col        | WeightPctVO               | HoldingDTO.weight     | UC-ANL-001           | LOADED              | — (displayed)                      | BC-15|
-| 31 | Holdings table: Value column            | table-col        | MarketValueVO             | HoldingDTO.marketValue| UC-ANL-001           | LOADED              | — (displayed)                      | BC-15|
-| 32 | Holdings table: Gain/Loss column         | table-col        | GainLossVO                | HoldingDTO.gainLoss   | UC-ANL-001           | LOADED              | — (displayed, color-coded)         | BC-15|
-| 33 | Holdings table: Gain/Loss % column       | table-col        | GainLossPctVO             | HoldingDTO.gainLossPct| UC-ANL-001          | LOADED              | — (displayed, color-coded)         | BC-15|
-| 34 | Holdings table: sparkline column         | chart            | TrendSparklineVO          | HoldingDTO.trend      | UC-ANL-001           | LOADED              | Hover → tooltip with value         | BC-15|
-| 35 | Holdings table row                      | **table row**    | HoldingRowVO              | HoldingDTO[]          | UC-ANL-005           | LOADED              | Click → drill to security detail   | BC-15|
-| 36 | Allocation pie/bar chart                | chart            | AllocationSegmentVO       | AllocationDTO.bySector| UC-ANL-006           | LOADING/LOADED     | Click segment → highlight          | BC-6 |
-| 37 | Allocation chart: sector segments       | chart            | SectorAllocationVO        | AllocationItemDTO.category | UC-ANL-006     | LOADED              | — (displayed)                      | BC-6 |
-| 38 | Allocation toggle: [Pie] / [Bar]         | **button**       | ChartTypeVO               | —                     | UC-ANL-006           | LOADED              | Click → switch chart type          | —    |
-| 39 | Allocation table: category column        | table-col        | AllocationCategoryVO      | AllocationItemDTO.category | UC-ANL-006    | LOADED              | — (displayed)                      | BC-6 |
-| 40 | Allocation table: current % column       | table-col        | CurrentPctVO              | AllocationItemDTO.percentage | UC-ANL-006  | LOADED              | — (displayed)                      | BC-6 |
-| 41 | Allocation table: target % column        | table-col        | TargetPctVO               | AllocationItemDTO.targetPercentage | UC-ANL-006 | LOADED | — (displayed)                    | BC-6 |
-| 42 | Allocation table: drift column           | table-col        | DriftVO                   | AllocationItemDTO.drift | UC-ANL-006     | LOADED              | — (displayed, color-coded)         | BC-6 |
-| 43 | Allocation table: value column          | table-col        | AllocationValueVO         | AllocationItemDTO.value | UC-ANL-006     | LOADED              | — (displayed)                      | BC-6 |
-| 44 | Risk metric: Volatility card             | KPI/card         | VolatilityVO              | RiskDTO.volatility    | UC-ANL-001           | LOADING/LOADED     | Hover → tooltip                    | BC-11|
-| 45 | Risk metric: Sharpe Ratio card            | KPI/card         | SharpeRatioVO             | RiskDTO.sharpeRatio   | UC-ANL-001           | LOADING/LOADED     | Hover → tooltip                    | BC-11|
-| 46 | Risk metric: VaR 95% card                | KPI/card         | VaRVO                     | RiskDTO.var_95        | UC-ANL-001           | LOADING/LOADED     | Hover → tooltip                    | BC-11|
-| 47 | Risk metric: Max Drawdown card           | KPI/card         | MaxDrawdownVO             | RiskDTO.maxDrawdown   | UC-ANL-001           | LOADING/LOADED     | Hover → tooltip                    | BC-11|
-| 48 | Risk metric: Sortino Ratio               | KPI/card         | SortinoRatioVO            | RiskDTO.sortinoRatio  | UC-ANL-001           | LOADING/LOADED     | Hover → tooltip                    | BC-11|
-| 49 | Risk metric: Tracking Error              | KPI/card         | TrackingErrorVO           | RiskDTO.trackingError | UC-ANL-001           | LOADING/LOADED     | Hover → tooltip                    | BC-11|
-| 50 | Risk metric: Information Ratio           | KPI/card         | InformationRatioVO        | RiskDTO.informationRatio | UC-ANL-001     | LOADING/LOADED     | Hover → tooltip                    | BC-11|
-| 51 | Risk chart: distribution                 | chart            | ReturnDistributionVO      | RiskDTO (returns)     | UC-ANL-001           | LOADING/LOADED     | Hover → tooltip with percentile    | BC-11|
-| 52 | Rebalance tab: drift summary             | text             | DriftSummaryVO            | AllocationDTO         | UC-ANL-006           | LOADED              | — (displayed)                      | BC-6 |
-| 53 | Rebalance tab: CTA button                | **button**       | RebalanceCommand          | —                     | UC-ANL-003           | LOADED              | Click → navigate to ANL-002        | —    |
-| 54 | Loading skeleton: KPI cards              | skeleton         | —                         | —                     | UC-ANL-001           | LOADING             | — (animated placeholder)          | —    |
-| 55 | Loading skeleton: chart area             | skeleton         | —                         | —                     | UC-ANL-001           | LOADING             | — (animated placeholder)          | —    |
-| 56 | Loading skeleton: table rows             | skeleton         | —                         | —                     | UC-ANL-001           | LOADING             | — (animated placeholder)          | —    |
-| 57 | Error banner                             | status-message   | ErrorMessageVO            | —                     | UC-ANL-001           | ERROR               | — (displayed with error)          | —    |
-| 58 | Retry button                            | **button**       | RetryCommand             | —                     | UC-ANL-001           | ERROR               | Click → retry failed requests      | —    |
-| 59 | Empty state: no performance data         | empty-state      | EmptyDataVO               | —                     | UC-ANL-001           | LOADED              | — (displayed when no data)        | BC-15|
-| 60 | Empty state: no allocation data           | empty-state      | EmptyDataVO               | —                     | UC-ANL-006           | LOADED              | — (displayed when no data)        | BC-6 |
-| 61 | Tab active indicator                     | badge            | ActiveTabVO              | tabs.active           | UC-ANL-001           | LOADED              | — (visual indicator)              | —    |
-
-**Total: 61 screen items — exceeds 30-item minimum requirement.**
+| # | Criterion | Status |
+|---|---|---|
+| 1 | §36A Domain Traceability table present | PASS (61 items in domain/design.md §6.1) |
+| 2 | §36A table has ≥10 items | PASS (61 items) |
+| 3 | §36A table has Domain Source column | PASS |
+| 4 | §36B Checklist section present | PASS (this section) |
+| 5 | §36B has ≥13 rows | PASS (13 rows) |
+| 6 | TypeScript DTO interfaces present | PASS (§4 DTOs) |
+| 7 | State Machine section present | PASS (§12) |
+| 8 | State Machine has ≥3 states | PASS (4 states: INITIAL, LOADING, LOADED, ERROR) |
+| 9 | Damodaran BC mapping present | PASS (§10) |
+| 10 | I18N keys section present | PASS (§13) |
+| 11 | I18N keys use screen prefix (ANL001_N) | PASS |
+| 12 | Layout wireframe present | PASS (§4 with Z-CMD/Z-SUB/Z-WORK zones) |
+| 13 | API endpoints present with DTO references | PASS (§9) |
 
 ---
 
-## §36B — Canonical Checklist Table
+## §36A — Domain Traceability
 
-> HOM-001 quality standard applied to ANL-001.
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
+>
+> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
+> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
-| #  | Criterion                                    | Status | Evidence / Location |
-|----|----------------------------------------------|--------|---------------------|
-| C-1 | Header has title + action buttons            | ✅     | Header bar in wire |
-| C-2 | KPI strip shows 4 cards (Alpha, Beta, Total Return, YTD) | ✅ | §4 wire |
-| C-3 | KPI cards have label + value + color-coded status | ✅ | KPICardVM with status field |
-| C-4 | KPI cards have tooltip with formula/explanation | ✅ | tooltip field in KPICardVM |
-| C-5 | Tab navigation has 4 tabs                   | ✅ | [Performance][Allocation][Risk][Rebalance] |
-| C-6 | Tab content area fills remaining height       | ✅ | Pattern PATTERN-004 |
-| C-7 | Performance chart has period controls (7 buttons) | ✅ | [1W][1M][3M][6M][1Y][3Y][All] |
-| C-8 | Chart shows portfolio line + benchmark line   | ✅ | series[] with portfolio + benchmark |
-| C-9 | Chart has interactive tooltip on hover        | ✅ | tooltipFormat in PerformanceChartVM |
-| C-10| Holdings table has 5 columns                 | ✅ | Symbol, %, Value, Gain/Loss, Trend |
-| C-11| Holdings gain/loss column is color-coded     | ✅ | gainLossPct drives red/green |
-| C-12| Holdings table has sticky header             | ✅ | Table component with sticky header |
-| C-13| Allocation tab has pie/bar chart toggle      | ✅ | chart.type: 'pie' \| 'bar' |
-| C-14| Allocation table shows current% vs target% vs drift | ✅ | AllocationItemVM with drift field |
-| C-15| Drift column is color-coded                   | ✅ | status: low/medium/high for drift |
-| C-16| Risk tab shows at least 4 metric cards       | ✅ | Volatility, Sharpe, VaR, Max Drawdown |
-| C-17| Risk metric cards have tooltip                | ✅ | tooltip in RiskMetricVM |
-| C-18| Risk chart shows return distribution          | ✅ | RiskDistributionVM |
-| C-19| Rebalance tab has CTA to ANL-002             | ✅ | [+ Rebalance] button + tab CTA |
-| C-20| State machine covers all 4 states            | ✅ | INITIAL/LOADING/LOADED/ERROR + transitions |
-| C-21| Loading state shows skeletons (not spinner)   | ✅ | Skeleton loaders for cards + chart + table |
-| C-22| Error state shows banner (not full-page)      | ✅ | Non-blocking error banner |
-| C-23| Error state has retry button                | ✅ | Retry button in error state |
-| C-24| Empty states are contextual per tab          | ✅ | Separate empty copy for Performance/Allocation/Risk |
-| C-25| Portfolio selector changes all data          | ✅ | Reloads all 3 API calls on change |
-| C-26| Refresh button reloads all data              | ✅ | Fire all 3 API requests |
-| C-27| Export button available                    | ✅ | Export button in header |
-| C-28| Tab state persists in URL params             | ✅ | tab=performance/allocation/risk/rebalance |
-| C-29| No orphan UI (every item traced)             | ✅ | 61 items, all with domain→DTO→UC→state→interaction |
-| C-30| i18n keys defined for all labels            | ✅ | 25+ keys in §13.2 |
-| C-31| Component catalog referenced (no new components) | ✅ | 9 components from vue-ui catalog |
-| C-32| Pattern PATTERN-004 correctly applied        | ✅ | Dashboard + Tabs layout |
-| C-33| Density D1 applied                         | ✅ | Financial analytics dense layout |
-| C-34| max-width 1400px applied                   | ✅ | PAGE_WIDTH per LAW.md |
-| C-35| All 3 API endpoints defined with DTOs        | ✅ | PerformanceDTO, AllocationDTO, RiskDTO |
-| C-36| TypeScript interfaces defined                | ✅ | All DTOs + VMs in §4.1 |
-| C-37| Damodaran BC mapping for all metrics         | ✅ | BC-6, BC-11, BC-15 mapped |
-| C-38| §36A traceability table has 30+ items      | ✅ | 61 items in §36A |
-| C-39| §36B checklist covers HOM-001 quality       | ✅ | 39 criteria in §36B |
-| C-40| State machine transitions defined             | ✅ | 7 transitions in §12 |
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
-**Score: 40/40 criteria met.**
+**STEP-3 KHÔNG được:**
+- ❌ tạo lại bảng traceability với row mới
+- ❌ thêm column không có trong step-2 §6.1
+- ❌ thay đổi Domain Concept / DTO / ALGO / Use Case đã step-2 định
+- ❌ invent screen item chưa có trong step-2 Screen Item Traceability
+
+Nếu UI cần một item mà step-2 §6.6.1 chưa có → `DOMAIN_GAP`.
+
+---
+

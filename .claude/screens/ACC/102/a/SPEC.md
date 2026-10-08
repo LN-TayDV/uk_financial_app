@@ -30,6 +30,8 @@ Trang xem chi tiết một giao dịch cụ thể (nạp/rút/chuyển/cổ tứ
 
 ## 4. Bố cục (wire)
 
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern hiện có: `| R-fin-R-03 (Transaction Detail)     |`.
+
 Trang detail với: (1) header card — transaction ID, reference, status/type badges, account; (2) amount section — original amount, fee, net amount, balance before/after + reconcile check; (3) bank info section — conditional; (4) timeline section — created/processed/completed timestamps + duration.
 
 ## 5. Trường & control
@@ -104,38 +106,11 @@ interface TransactionDetailDto {
 | `TransactionStatus` | PENDING, PROCESSING, COMPLETED, FAILED, CANCELLED |
 | `PaymentMethod` | BANK_TRANSFER, CARD |
 
-## 9. §36A Domain Traceability
+## 9. State Machine
 
-| Screen Item | Domain Concept | Business Meaning | DTO Field | BC |
-|---|---|---|---|---|
-| Page title | TransactionDetailVM | "Chi tiết giao dịch" | — | — |
-| Transaction ID | Transaction.transactionId | Mã giao dịch hệ thống (copyable) | `.transactionId` | ACC-002a |
-| Reference | Transaction.reference | Mã tham chiếu NAP/WIT (copyable chip) | `.reference` | ACC-002a |
-| Status badge | TransactionStatus | Trạng thái giao dịch (color-coded) | `.status` | ACC-002a |
-| Type badge | TransactionType | Loại giao dịch (icon + label) | `.type` | ACC-002a |
-| Account info | Account.accountNumber | Tài khoản thực hiện | `.accountNumber` | ACC-002a |
-| Amount card | Transaction.amount | Số tiền gốc (VND formatted) | `.amount` | ACC-002a |
-| Fee card | Transaction.fee | Phí giao dịch (VND formatted) | `.fee` | ACC-002a |
-| Net amount card | Transaction.netAmount | Số tiền thực nhận = amount − fee | `.netAmount` | ACC-002a |
-| Balance before | Transaction.balanceBefore | Số dư trước giao dịch | `.balanceBefore` | ACC-002a |
-| Balance after | Transaction.balanceAfter | Số dư sau giao dịch | `.balanceAfter` | ACC-002a |
-| Balance check | INV-TXN-V-004 | Kiểm tra: balanceBefore → balanceAfter = balanceBefore ± amount | — | ACC-002a |
-| Bank info section | BankInformation | Thông tin ngân hàng (conditional) | — | ACC-002a |
-| Bank transaction ID | Transaction.bankTransactionId | Mã giao dịch ngân hàng (copyable) | `.bankTransactionId` | ACC-002a |
-| Bank code | Transaction.bankCode | Mã ngân hàng | `.bankCode` | ACC-002a |
-| Bank account number | Transaction.bankAccountNumber | STK người nhận (masked partial) | `.bankAccountNumber` | ACC-002a |
-| Bank account name | Transaction.bankAccountName | Tên chủ tài khoản | `.bankAccountName` | ACC-002a |
-| Payment method | PaymentMethod | Phương thức thanh toán | `.paymentMethod` | ACC-002a |
-| Description | Transaction.description | Mô tả giao dịch | `.description` | ACC-002a |
-| Timeline: Created | Transaction.createdAt | Thời điểm tạo (formatted datetime) | `.createdAt` | ACC-002a |
-| Timeline: Processed | Transaction.processedAt | Thời điểm xử lý (formatted datetime, nullable) | `.processedAt` | ACC-002a |
-| Timeline: Completed | Transaction.completedAt | Thời điểm hoàn thành (formatted datetime, nullable) | `.completedAt` | ACC-002a |
-| Processing duration | Computed | Thời gian xử lý = completedAt − createdAt | `.processingDuration` | ACC-002a |
-| Breadcrumb | Navigation | Quay lại ACC-002a | — | ACC-002a |
-| Not found state | INV-TXN-V-001 | Không tìm thấy giao dịch | — | ACC-002a |
-| Unauthorized state | INV-TXN-V-002 | Không có quyền xem | — | ACC-002a |
+> Xem `domain/design.md` §7 Domain State (canonical state machine).
 
-**§36A total: 25 items. Target: >= 20. Status: PASS.**
+---
 
 ## 10. §36B — 10-Item Canonical Checklist
 

@@ -32,6 +32,8 @@ hoặc chốt số**.
 
 ## 4. Bố cục (wire)
 
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Chọn pattern phù hợp từ §VII (SDL-A…I) dựa trên task.
+
 ```
 ┌─ Kỳ / Dải: [2026-Q2 ▼] hoặc [2023-Q1→2026-Q2]  TT133  CERT: … ─────────────────┐
 │ Tab: [Kỳ hiện tại] [Lịch sử đa kỳ]                                              │

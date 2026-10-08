@@ -29,6 +29,8 @@ Lưu grain/horizon mặc định, metric yêu thích và preset pack cho TS-01/T
 
 ## 4. Bố cục (wire)
 
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Chọn pattern phù hợp từ §VII (SDL-A…I) dựa trên task.
+
 ```
 ┌─ Mặc định workspace ─────────────────────────────────────────────────────────────┐
 │ Grain mặc định | Horizon lùi | Mode mở | Metric yêu thích (multi)               │
@@ -121,59 +123,22 @@ interface PresetPackVO {
 | 1 | UI editor preset (không JSON thô) | P1  | UX          |
 | 2 | **Form layout**                   | P0  | §4 invented |
 
-## 10. §36A Domain Traceability
+## §36A — Domain Traceability
 
-| # | Screen Item | Domain Concept | Business Meaning |
-|---|---|---|---|
-| 1 | headerTitle | "Cài đặt View & Preset" | Tiêu đề trang cài đặt workspace |
-| 2 | defaultGrainDropdown | DefaultGrainVO — grain mặc định | Độ mịn kỳ mặc định khi mở TS-01 (Q) |
-| 3 | defaultHorizonBackDropdown | DefaultHorizonBackVO — horizon lùi mặc định | Số kỳ nhìn lại mặc định (12Q/24M/5Y) |
-| 4 | openModeDropdown | OpenModeVO — mode mở mặc định | Chế độ phân tích mặc định (RANGE) |
-| 5 | favoriteMetricsSelector | FavoriteMetricVO[] — metric yêu thích | Danh sách KPI được đánh dấu yêu thích |
-| 6 | favoriteMetricChip | FavoriteMetricVO — chip metric đã chọn | Chip hiển thị metric yêu thích đã chọn |
-| 7 | presetPacksGrid | PresetPackVO[] — danh sách gói preset | Bảng gói chỉ tiêu định sẵn |
-| 8 | presetPackName | PresetPackVO.packName — tên gói | Tên gói preset (VD: "Sinh lời", "Thanh khoản") |
-| 9 | presetPackMetrics | PresetPackVO.metricIds — metrics trong gói | Danh sách KPI trong gói preset |
-| 10 | presetPackDefault | PresetPackVO.isDefault — default pack | Đánh dấu gói mặc định tự động load |
-| 11 | createPresetPackBtn | CreatePresetPack command — tạo gói mới | Tạo gói preset mới |
-| 12 | deletePresetPackBtn | DeletePresetPack command — xóa gói | Xóa gói preset |
-| 13 | saveBtn | SaveWorkspaceSettings command — lưu | Lưu tất cả cài đặt workspace |
-| 14 | cancelBtn | DiscardChanges command — hủy | Hủy thay đổi, revert về giá trị đã lưu |
-| 15 | resetBtn | ResetToDefaults command — khôi phục mặc định | Reset về factory defaults |
-| 16 | horizonValidationError | ValidationErrorVO — horizon vượt max TSX-102 | Cảnh báo khi horizon vượt TSX-102 maxHistoryMonths |
-| 17 | loadingState | Loading skeleton | Skeleton loading khi fetch settings |
-| 18 | savingIndicator | Saving feedback | Spinner/loading khi đang lưu |
-| 19 | savedIndicator | Saved confirmation | Toast thành công sau khi lưu |
-| 20 | errorState | ErrorMessageVO — lỗi | Thông báo lỗi + retry |
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
+>
+> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
+> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
-**§36A total: 20 rows. Status: PASS (>= 20).**
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
----
+**STEP-3 KHÔNG được:**
+- ❌ tạo lại bảng traceability với row mới
+- ❌ thêm column không có trong step-2 §6.1
+- ❌ thay đổi Domain Concept / DTO / ALGO / Use Case đã step-2 định
+- ❌ invent screen item chưa có trong step-2 Screen Item Traceability
 
-## 11. §36B Checklist
-
-| # | Item | Status | Evidence |
-|---|---|---|---|
-| 1 | Bounded Context: Time Series Analytics (Core — Analysis Service) defined | PASS | Header: Phân hệ TS |
-| 2 | §36A Domain Traceability present (>= 20 rows) | PASS | §10: 20 rows |
-| 3 | §36A: Screen Item column filled (not empty) | PASS | All 20 rows |
-| 4 | §36A: Domain Concept column filled (not empty) | PASS | All 20 rows |
-| 5 | §36A: Business Meaning column filled (not empty) | PASS | All 20 rows |
-| 6 | §36B 10-item checklist present | PASS | §11 has 10 items |
-| 7 | §36B: All items marked PASS | PASS | 10 PASS |
-| 8 | §12 Damodaran BC Mapping present | PASS | §12: BC-3 |
-| 9 | §13 I18N keys present (>= 15 keys) | PASS | §13: 25 keys |
-| 10 | §14 Liên kết present | PASS | §14: Parent + Domain |
-
----
-
-## 12. §12 Damodaran BC Mapping
-
-| Damodaran BC | TSX-101/a Mapping | Notes |
-|---|---|---|
-| BC-3: Time Spine | DefaultGrain, DefaultHorizonBack, OpenMode, PresetPacks | Cấu hình workspace — grain/horizon/spine default |
-
-**TSX-101/a is a settings/configuration screen. Damodaran BC-3 (Time Spine) governs default grain, horizon, and period spine configuration.**
+Nếu UI cần một item mà step-2 §6.6.1 chưa có → `DOMAIN_GAP`.
 
 ---
 

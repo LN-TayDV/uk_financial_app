@@ -30,6 +30,8 @@ Mô phỏng what-if WC + **cơ cấu vốn / APV (Phase 5 #456–495)** → ROE,
 
 ## 4. Bố cục (wire)
 
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Chọn pattern phù hợp từ §VII (SDL-A…I) dựa trên task.
+
 ```
 ┌─ Tab: [WC what-if] [Cơ cấu vốn / APV #456–495] ──────────────────────────────────┐
 │ Tab1: Slider DSO/DPO/leverage · FCFE chart · heatmap · gợi ý VN                   │

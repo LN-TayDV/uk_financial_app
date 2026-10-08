@@ -35,6 +35,8 @@ SEC-002b la tab fragment hien thi bieu do gia chung khoan theo thoi gian voi cac
 
 ## 4. Bo cuc (wire)
 
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern hiện có: `| PATTERN-003 (Chart Panel)                               |`.
+
 ```
 ┌─────────────────────────────────────────────────────────────────┐
 │ Chart Controls                                                     │
@@ -222,169 +224,22 @@ INITIAL (tab mounted)
 | **Empty**   | "Chua co du lieu gia cho khoang thoi gian nay" + period suggestion       |
 | **Error**   | StatusMessage alert + retry button. Chart area shows error state.       |
 
-## 11. §36A Domain Traceability (Full — 20+ rows)
+## §36A — Domain Traceability
 
-> Trace each screen item to its Domain Concept and Business Meaning. Minimum 20 rows.
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
+>
+> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
+> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
-| Screen Item | Domain Concept | Business Meaning | DTO Field | BC |
-|---|---|---|---|---|
-| chartTypeSelector | ChartType enum — loại biểu đồ | Chọn loại render: LINE/CANDLE/BAR | `ChartConfigDTO.chartType` | BC-6 |
-| chartTypeLine | ChartType=LINE — đường giá | Biểu đồ đường giá đóng cửa điều chỉnh | `ChartType.LINE` | BC-6 |
-| chartTypeCandle | ChartType=CANDLE — nến Nhật | Biểu đồ nến OHLC | `ChartType.CANDLE` | BC-6 |
-| chartTypeBar | ChartType=BAR — thanh OHLC | Biểu đồ thanh giá mở/cao/thấp/đóng | `ChartType.BAR` | BC-6 |
-| periodSelector | Period enum — khoảng thời gian | Chọn khoảng thời gian hiển thị | `ChartConfigDTO.period` | BC-3 |
-| period1D | Period=1D — 1 ngày | Dữ liệu intraday 5 phút (~78 điểm) | `period=1D` | BC-3 |
-| period1W | Period=1W — 1 tuần | Dữ liệu 30 phút (~48 điểm) | `period=1W` | BC-3 |
-| period1M | Period=1M — 1 tháng | Dữ liệu daily (~22 điểm) | `period=1M` | BC-3 |
-| period3M | Period=3M — 3 tháng | Dữ liệu daily (~65 điểm) | `period=3M` | BC-3 |
-| period6M | Period=6M — 6 tháng | Dữ liệu daily (~130 điểm) | `period=6M` | BC-3 |
-| period1Y | Period=1Y — 1 năm | Dữ liệu daily (~252 điểm) | `period=1Y` | BC-3 |
-| periodAll | Period=ALL — toàn bộ | Dữ liệu weekly (~260 điểm) | `period=ALL` | BC-3 |
-| priceChart | PriceHistoryVO[] — biểu đồ giá | Trực quan hoá chuỗi giá theo thời gian | `PriceHistoryDTO.dataPoints` | BC-6 |
-| volumeToggle | Volume overlay toggle — KLGD | Hiển/thị thanh khối lượng dưới giá | `ChartConfigDTO.showVolume` | BC-6 |
-| volumeOverlay | VolumeBar — thanh KLGD | Trực quan hoá khối lượng giao dịch | `PricePoint.volume` | BC-6 |
-| priceLine | adjustedClose series — đường giá | Đường giá đóng cửa đã điều chỉnh | `PricePoint.adjustedClose` | BC-6 |
-| ohlcBars | OHLC bars — thanh OHLC | Thanh open/high/low/close cho CANDLE/BAR | `PricePoint.open/high/low/close` | BC-6 |
-| chartTooltip | OHLCV tooltip — tooltip | Hover hiển thị O/H/L/C/V cho điểm dữ liệu | `PricePoint` (hovered) | BC-6 |
-| priceAxis | Y-axis — trục giá | Thang đo giá trên trục Y | — | BC-6 |
-| dateAxis | X-axis — trục ngày | Nhãn ngày/tháng trên trục X | — | BC-3 |
-| zoomControl | Zoom command — phóng to/thu nh | Scroll/pinch để phóng to biểu đồ | — | BC-6 |
-| loadingSpinner | State: LOADING | Spinner chờ tải dữ liệu biểu đồ | — | — |
-| emptyChartState | State: EMPTY — không có dữ liệu | Thông báo khi khoảng thời gian không có dữ liệu | — | BC-6 |
-| errorState | State: ERROR — lỗi | Thông báo lỗi khi tải price history | — | — |
-| retryBtn | RetryCommand — thử lại | Cho phép thử lại sau khi lỗi | — | — |
-| currentPriceBadge | currentPrice — giá hiện tại | Hiển thị giá hiện tại phía trên biểu đồ | `PriceHistoryDTO.currentPrice` | BC-6 |
-| dayChangeBadge | dayChange — thay đổi | Biến động giá từ đầu kỳ | `PriceHistoryDTO.dayChange` | BC-6 |
-| chartTypeIndicator | ChartType active — loại đang chọn | Đánh dấu loại biểu đồ đang active | `chartType` | BC-6 |
-| periodIndicator | Period active — kỳ đang chọn | Đánh dấu khoảng thời gian đang active | `period` | BC-3 |
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
-**§36A total: 28 items. Status: PASS (>= 20)**
+**STEP-3 KHÔNG được:**
+- ❌ tạo lại bảng traceability với row mới
+- ❌ thêm column không có trong step-2 §6.1
+- ❌ thay đổi Domain Concept / DTO / ALGO / Use Case đã step-2 định
+- ❌ invent screen item chưa có trong step-2 Screen Item Traceability
+
+Nếu UI cần một item mà step-2 §6.6.1 chưa có → `DOMAIN_GAP`.
 
 ---
 
-## 13. §36B I18N Keys
-
-| Key | Label |
-|---|---|
-| SEC002B_1 | Biểu đồ giá |
-| SEC002B_2 | Đường |
-| SEC002B_3 | Nến |
-| SEC002B_4 | Thanh |
-| SEC002B_5 | 1D |
-| SEC002B_6 | 1T |
-| SEC002B_7 | 3T |
-| SEC002B_8 | 6T |
-| SEC002B_9 | 1N |
-| SEC002B_10 | Tất cả |
-| SEC002B_11 | Khối lượng |
-| SEC002B_12 | Mở |
-| SEC002B_13 | Cao |
-| SEC002B_14 | Thấp |
-| SEC002B_15 | Đóng |
-| SEC002B_16 | KLGD |
-| SEC002B_17 | Chưa có dữ liệu cho khoảng thời gian này |
-| SEC002B_18 | Đã xảy ra lỗi khi tải dữ liệu biểu đồ |
-| SEC002B_19 | Thử lại |
-| SEC002B_20 | Giá hiện tại |
-| SEC002B_21 | Thay đổi |
-| SEC002B_22 | Phóng to |
-| SEC002B_23 | Thu nhỏ |
-
-
-## 12. §36B Damodaran BC Mapping
-
-
----
-
-## 13. §36B I18N Keys
-
-
-| Key | Label |
-|---|---|
-| SEC002B_1 | Biểu đồ giá |
-| SEC002B_2 | Đường |
-| SEC002B_3 | Nến |
-| SEC002B_4 | Thanh |
-| SEC002B_5 | 1D |
-| SEC002B_6 | 1T |
-| SEC002B_7 | 3T |
-| SEC002B_8 | 6T |
-| SEC002B_9 | 1N |
-| SEC002B_10 | Tất cả |
-| SEC002B_11 | Khối lượng |
-| SEC002B_12 | Mở |
-| SEC002B_13 | Cao |
-| SEC002B_14 | Thấp |
-| SEC002B_15 | Đóng |
-| SEC002B_16 | KLGD |
-| SEC002B_17 | Chưa có dữ liệu cho khoảng thời gian này |
-| SEC002B_18 | Đã xảy ra lỗi khi tải dữ liệu biểu đồ |
-| SEC002B_19 | Thử lại |
-| SEC002B_20 | Giá hiện tại |
-| SEC002B_21 | Thay đổi |
-| SEC002B_22 | Phóng to |
-| SEC002B_23 | Thu nhỏ |
-
----
-
-## 14. §36B 10-Item Checklist
-
-| # | Item | Status | Evidence |
-|---|---|---|---|
-| 1 | Bounded Context: Market Data (Supporting) defined | PASS | Header + Pattern |
-| 2 | §36A Domain Traceability present (>= 20 rows) | PASS | §11: 28 rows |
-| 3 | §36A: Screen Item column filled (not empty) | PASS | All 28 rows |
-| 4 | §36A: Domain Concept column filled (not empty) | PASS | All rows |
-| 5 | §36A: Business Meaning column filled (not empty) | PASS | All rows |
-| 6 | §36B 10-item checklist present | PASS | This section |
-| 7 | §36B: All items marked PASS | PASS | 11 PASS |
-| 8 | §12 Damodaran BC Mapping present | PASS | BC-6 + BC-3 mappings |
-| 9 | §13 I18N keys present (>= 15 keys) | PASS | §13: 23 keys |
-| 10 | §14 Lien kết (back links) present | PASS | Parent + downstream links |
-
----
-
-## 15. Acceptance Criteria (Given / When / Then)
-
-### AC-1: Default Chart Load
-
-```
-Given:  User clicks "Bieu do" tab on SEC-002
-When:   Tab mounts
-Then:   LOADING state shows chart skeleton
-And:    API GET /api/securities/:id/price-history?period=1M&chartType=LINE fires
-And:    On success: line chart renders with 1-month daily data
-```
-
-### AC-2: Period Switch
-
-```
-Given:  Chart is showing 1-month data (LOADED)
-When:   User clicks "1Y" period button
-Then:   LOADING state shows chart skeleton
-And:    API fires with period=1Y
-And:    Chart re-renders with 1-year daily data
-```
-
-### AC-3: Chart Type Switch (No Refetch)
-
-```
-Given:  Chart is showing LINE chart with data loaded
-When:   User clicks "Candle"
-Then:   No API call fires
-And:    Chart re-renders as candlestick using same dataPoints
-```
-
-### AC-4: Tooltip
-
-```
-Given:  Chart is rendered with dataPoints
-When:   User hovers over a data point
-Then:   Tooltip shows: Date (YYYY-MM-DD) | Price (formatted) | Volume (formatted)
-```
-
-## 16. Lien ket
-
-- Parent: [SEC-002a](../a/SPEC.md) — Securities Detail (main spec)
-- Statistics Tab: [SEC-002c](./c/SPEC.md) — Valuation metrics
-- Damodaran: BC-6 (Multiples) — price history drives valuation multiple analysis

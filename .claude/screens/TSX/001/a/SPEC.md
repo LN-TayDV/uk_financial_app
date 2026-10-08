@@ -31,6 +31,8 @@ Workspace chọn metric + dải kỳ — bảng cột=kỳ đồng bộ chart li
 
 ## 4. Bố cục (wire)
 
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Chọn pattern phù hợp từ §VII (SDL-A…I) dựa trên task.
+
 ```
 ┌─ Grain: ( ) Tháng (•) Quý ( ) Năm   Dải: [2023-Q1] → [2026-Q2]   Mode: RANGE ▼ ─┐
 │ Metric: [ROE #30 ▼] [+ Thêm series]   Scenario: Actual ▼   Chỉ CERT: ☑          │
@@ -198,69 +200,22 @@ interface FormulaRangeResponse {
 |---|----------------------|:---:|---------|
 | 1 | UI-PERIOD-BAR shared | P0  | G1      |
 
-## 10. §36A Domain Traceability
+## §36A — Domain Traceability
 
-| # | Screen Item | Domain Concept | Business Meaning |
-|---|---|---|---|
-| 1 | workspaceTitle | "Phân tích đa kỳ" | Tiêu đề trang workspace đa kỳ |
-| 2 | grainSelector | Grain (M/Q/Y) | Độ mịn kỳ — Tháng, Quý, hoặc Năm |
-| 3 | metricSelector | MetricIds[] — KPI đã chọn | Danh sách chỉ tiêu phân tích (tối đa 8) |
-| 4 | fromPeriodSelector | FromPeriodId — kỳ bắt đầu | Ngày bắt đầu dải phân tích |
-| 5 | toPeriodSelector | ToPeriodId — kỳ kết thúc | Ngày kết thúc dải phân tích |
-| 6 | certifiedOnlyToggle | OnlyCertified | Chỉ hiển thị kỳ đã CERT (trạng thái chốt số liệu) |
-| 7 | scenarioSelector | Scenario (Actual/Budget/Forecast) | Kịch bản dữ liệu hiển thị |
-| 8 | analysisModeSelector | AnalysisMode (RANGE/YTD/QTD/MTD/CAGR) | Chế độ phân tích |
-| 9 | workspaceMatrix | MetricRow[] — bảng KPI × kỳ | Ma trận dữ liệu: hàng = metric, cột = kỳ |
-| 10 | periodColHeader | PeriodId — cột kỳ | Tiêu đề cột mỗi kỳ trên bảng |
-| 11 | metricRowLabel | MetricRow.metricName — tên metric | Tên chỉ tiêu ở đầu mỗi hàng |
-| 12 | matrixCell | MetricRow.values[] — giá trị | Giá trị KPI tại mỗi ô bảng |
-| 13 | deltaQoQCell | MetricRow.deltaQoQ[] — Δ QoQ | Thay đổi quarter-over-quarter |
-| 14 | deltaYoYCell | MetricRow.deltaYoY[] — Δ YoY | Thay đổi year-over-year |
-| 15 | positiveDelta | Delta > 0 | Giá trị dương — tô xanh (trend tốt) |
-| 16 | negativeDelta | Delta < 0 | Giá trị âm — tô đỏ (trend xấu) |
-| 17 | nullCell | Giá trị null — kỳ thiếu | Kỳ không có dữ liệu — hiển thị "—" |
-| 18 | workspaceChart | SeriesResponse — chart line/area | Biểu đồ đa series theo thời gian |
-| 19 | brushChart | BrushRangeSelected — lọc chart | Kéo brush trên chart để lọc bảng |
-| 20 | chartTooltip | SeriesPoint — tooltip chart | Hover hiển thị giá trị + kỳ |
-| 21 | kpiTomTatStrip | KpiTomTatVO — KPI tóm tắt | Giá trị kỳ cuối, Δ QoQ, Δ YoY, CAGR, TTM |
-| 22 | kpiCagr | CAGR dải kỳ | Tốc độ tăng trưởng kép theo dải |
-| 23 | kpiTtm | TTM (Trailing 12 Months) | Tổng 12 tháng gần nhất (grain M) |
-| 24 | openKpiExplainBtn | UID-001 KPI Explain | Mở bảng giải thích công thức KPI |
-| 25 | sendToCfo01Btn | Deep-link CFO-01 | Gửi dải kỳ + metric sang CFO-01 |
-| 26 | exportBtn | Xuất bảng XLSX | Export matrix ra Excel giữ nguyên format |
-| 27 | saveViewBtn | Lưu view SET-TS-01 | Lưu grain/horizon/metric vào favorite |
-| 28 | loadingState | Matrix + chart loading | Skeleton loading khi fetch dữ liệu |
-| 29 | errorState | Error message | Thông báo lỗi + retry |
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
+>
+> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
+> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
-**§36A total: 29 rows. Status: PASS (>= 20).**
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
----
+**STEP-3 KHÔNG được:**
+- ❌ tạo lại bảng traceability với row mới
+- ❌ thêm column không có trong step-2 §6.1
+- ❌ thay đổi Domain Concept / DTO / ALGO / Use Case đã step-2 định
+- ❌ invent screen item chưa có trong step-2 Screen Item Traceability
 
-## 11. §36B Checklist
-
-| # | Item | Status | Evidence |
-|---|---|---|---|
-| 1 | Bounded Context: Time Series Analytics (Core — Analysis Service) defined | PASS | Header: Phân hệ TS |
-| 2 | §36A Domain Traceability present (>= 20 rows) | PASS | §10: 29 rows |
-| 3 | §36A: Screen Item column filled (not empty) | PASS | All 29 rows |
-| 4 | §36A: Domain Concept column filled (not empty) | PASS | All 29 rows |
-| 5 | §36A: Business Meaning column filled (not empty) | PASS | All 29 rows |
-| 6 | §36B 10-item checklist present | PASS | §11 has 10 items |
-| 7 | §36B: All items marked PASS | PASS | 10 PASS |
-| 8 | §12 Damodaran BC Mapping present | PASS | §12: BC-3, BC-5 |
-| 9 | §13 I18N keys present (>= 15 keys) | PASS | §13: 29 keys |
-| 10 | §14 Liên kết present | PASS | §14: Parent + Domain |
-
----
-
-## 12. §12 Damodaran BC Mapping
-
-| Damodaran BC | TSX-001/a Mapping | Notes |
-|---|---|---|
-| BC-3: Time Spine | TuKy/DenKy, Grain, PeriodId, CertifiedOnly | Dải kỳ + grain quản lý period spine |
-| BC-5: Performance KPIs | MetricIds[], MetricRow, deltaQoQ, deltaYoY | KPI × kỳ matrix + Δ calculations |
-
-**TSX-001/a is the core multi-period analysis workspace. Primary Damodaran BCs: BC-3 (time spine) and BC-5 (performance KPIs).**
+Nếu UI cần một item mà step-2 §6.6.1 chưa có → `DOMAIN_GAP`.
 
 ---
 

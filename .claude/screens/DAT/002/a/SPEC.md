@@ -31,6 +31,8 @@ sổ.
 
 ## 4. Bố cục (wire)
 
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Chọn pattern phù hợp từ §VII (SDL-A…I) dựa trên task.
+
 ```
 ┌─ Tab: [Bộ chỉ tiêu phẳng] [B01 CDKT] [B02 KQHĐ] [B03 LCTT] [Lịch sử version] ──┐
 │ Kỳ: [2026-Q2 ▼]  TT99  [Import JSON/Excel] [Xem trước] [So với kỳ trước]       │

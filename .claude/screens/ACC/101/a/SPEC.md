@@ -31,6 +31,8 @@ Trang cài đặt tài khoản — cho phép người dùng cấu hình hạn m�
 
 ## 4. Bố cục (wire)
 
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern hiện có: `| R-fin-R-02 (Settings Form)         |`.
+
 Trang settings với 2 phần: (1) Cài đặt hạn mức (deposit/withdraw limit inputs + warning), (2) Cài đặt thông báo (email/SMS toggles + threshold). Nút Lưu/Hủy ở footer.
 
 ## 5. Trường & control
@@ -108,33 +110,11 @@ interface UpdateSettingsRequest {
 | INV-SET-005 | Settings change only when `Account.status = ACTIVE` | "Tài khoản không hoạt động — không thể sửa" |
 | INV-SET-006 | Cannot exceed system maximum (5,000,000,000 VND) | "Vượt quá hạn mức hệ thống" |
 
-## 9. §36A Domain Traceability
+## 9. State Machine
 
-| Screen Item | Domain Concept | Business Meaning | DTO Field | BC |
-|---|---|---|---|---|
-| Page title | AccountSettings | "Cài đặt tài khoản" | — | — |
-| Account info | Account | Tài khoản đang sửa | Account.accountNumber | ACC-002a |
-| Section: Limits | DailyLimit | Cài đặt hạn mức | — | — |
-| Deposit limit input | DailyLimit.dailyDepositLimit | Hạn mức nạp hàng ngày (VND) | `.dailyDepositLimit` | ACC-002a |
-| Deposit limit error | INV-SET-001, INV-SET-006 | Lỗi hạn mức nạp | — | — |
-| Withdraw limit input | DailyLimit.dailyWithdrawLimit | Hạn mức rút hàng ngày (VND) | `.dailyWithdrawLimit` | ACC-002a |
-| Withdraw limit error | INV-SET-002, INV-SET-006 | Lỗi hạn mức rút | — | — |
-| Limit warning | INV-SET-003 | Cảnh báo tỷ lệ rút/nạp > 50% | — | — |
-| Section: Notifications | NotificationPrefs | Cài đặt thông báo | — | — |
-| Email on deposit toggle | NotificationPrefs.emailOnDeposit | Email khi có tiền vào | `.notifications.emailOnDeposit` | — |
-| Email on withdraw toggle | NotificationPrefs.emailOnWithdraw | Email khi có tiền ra | `.notifications.emailOnWithdraw` | — |
-| Email on large balance toggle | NotificationPrefs.emailOnLargeBalanceChange | Email khi số dư thay đổi lớn | `.notifications.emailOnLargeBalanceChange` | — |
-| Large balance threshold input | NotificationPrefs.largeBalanceThreshold | Ngưỡng thay đổi lớn (VND) | `.notifications.largeBalanceThreshold` | — |
-| SMS on deposit toggle | NotificationPrefs.smsOnDeposit | SMS khi có tiền vào | `.notifications.smsOnDeposit` | — |
-| SMS on withdraw toggle | NotificationPrefs.smsOnWithdraw | SMS khi có tiền ra | `.notifications.smsOnWithdraw` | — |
-| Save button | UpdateSettings command | Lưu cài đặt | `UpdateSettingsRequest` | — |
-| Cancel button | Revert | Hủy thay đổi | — | — |
-| Processing indicator | AccountSettingsUpdated event | Đang lưu | — | — |
-| Success state | UpdateSettingsResponse | Lưu thành công | `UpdateSettingsResponse` | — |
-| Error state | INV-SET-* | Lỗi lưu cài đặt | — | — |
-| Inactive warning | Account.status != ACTIVE | Cảnh báo tài khoản không hoạt động | `Account.status` | ACC-002a |
+> Xem `domain/design.md` §7 Domain State (canonical state machine).
 
-**§36A total: 21 items. Target: >= 15. Status: PASS.**
+---
 
 ## 10. §36B — 10-Item Canonical Checklist
 

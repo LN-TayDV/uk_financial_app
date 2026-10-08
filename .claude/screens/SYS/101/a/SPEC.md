@@ -33,6 +33,8 @@ Thông tin pháp lý DN (theo Thông tư 99/200/133) + chọn thông tư BCTC đ
 
 ## 4. Bố cục (wire)
 
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern hiện có: `| PATTERN-005 (Master-Detail CRUD)                       |`.
+
 ```
 ┌─ Thông tin doanh nghiệp & chế độ BCTC ──────────────────────────────────────────┐
 │ ⚠ Đổi thông tư → nhắc remap SET-DATA-02                                          │
@@ -158,28 +160,24 @@ interface CompanySettings {
 | UAT-SYS101-03  | MST 0123456789 | Save | Pass (10 chữ số hợp lệ)        |
 | UAT-SYS101-04  | MST 123        | Save | Lỗi "MST phải 10 hoặc 13 số" |
 
-## 12. §36A Domain Traceability
+## §36A — Domain Traceability
 
-| Screen Item         | Domain Concept          | DTO Field            | §36A |
-|---------------------|-------------------------|----------------------|------|
-| `TenDoanhNghiep`    | Legal entity name       | `CompanySettings.tenDoanhNghiep` | ✅ |
-| `MaSoThue`         | Tax identification      | `CompanySettings.maSoThue` | ✅ |
-| `DiaChiTruSo`       | Legal registered address| `CompanySettings.diaChiTruSo` | ✅ |
-| `LoaiHinhDN`        | Legal entity type       | `CompanySettings.loaiHinhDN` | ✅ |
-| `CheDoKeToan`      | Accounting standard regime | `CompanySettings.cheDoKeToan` | ✅ |
-| `ThangBatDau`       | Fiscal year start month | `CompanySettings.thangBatDau` | ✅ |
-| `NgayNiemYet`      | Listing date (for P&L reports) | `CompanySettings.ngayNiemYet` | ✅ |
-| `MaNganhKtqd`      | Industry code (VSICP)   | `CompanySettings.maNganhKtqd` | ✅ |
-| Alert TT change     | Accounting standard migration trigger | — | ✅ |
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
+>
+> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
+> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
-## 13. Cần bổ sung? (review)
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
-| # | Thiếu                    | Mức | Đề xuất                |
-|---|---------------------------|:---:|------------------------|
-| 1 | Wire §4 domain-researched | P0  | ✅ FIXED — đã research TT 99/200/133 |
-| 2 | VSICP industry code P1    | P1  | Mapping SET-IND (Damodaran IND lookup) |
+**STEP-3 KHÔNG được:**
+- ❌ tạo lại bảng traceability với row mới
+- ❌ thêm column không có trong step-2 §6.1
+- ❌ thay đổi Domain Concept / DTO / ALGO / Use Case đã step-2 định
+- ❌ invent screen item chưa có trong step-2 Screen Item Traceability
 
-**Đã đóng:** G1 wire domain-researched (TT 99/2025 + TT 200/2014 + TT 133/2016).
+Nếu UI cần một item mà step-2 §6.6.1 chưa có → `DOMAIN_GAP`.
+
+---
 
 ## §10 Damodaran BC Mapping
 

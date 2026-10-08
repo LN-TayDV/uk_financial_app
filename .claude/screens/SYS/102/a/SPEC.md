@@ -31,6 +31,8 @@ Cài đặt thuế TNDN cho mô hình WACC `(1−T)` và meta VAT tham chiếu. 
 
 ## 4. Bố cục (wire)
 
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern hiện có: `| PATTERN-006 (Form with Sections) |`.
+
 ```
 ┌─ Thuế suất cho mô hình phân tích ────────────────────────────────────────────────┐
 │ Thuế TNDN (%) * | Phương pháp VAT (tham chiếu) | Kỳ kê khai VAT (tham chiếu)     │
@@ -111,17 +113,11 @@ interface UpdateTaxModelSettingsDTO {
 | Out of range | "Thuế suất phải từ 0 đến 50%"         | BR-SYS-102-01             |
 | API error  | "Đã xảy ra lỗi khi lưu. [Thử lại]"  | Operation failed            |
 
-## 9. §36A Domain Traceability
+## 9. State Machine
 
-| Screen Item          | Domain Concept              | DTO Field                         |
-|--------------------|----------------------------|----------------------------------|
-| Field: Thuế TNDN   | Corporate tax rate for WACC | `TaxModelSettingsDTO.taxRate`   |
-| Field: PP VAT     | VAT method reference         | `TaxModelSettingsDTO.vatMethod` |
-| Field: Kỳ kê khai | VAT period reference         | `TaxModelSettingsDTO.vatPeriod` |
-| Button: Lưu        | UC-SYS-001 UpdateTaxModel   | `UpdateTaxModelSettingsDTO`    |
-| Button: Hủy        | Discard action               | —                              |
+> Xem `domain/design.md` §7 Domain State (canonical state machine).
 
-**§36A total: 5 items**
+---
 
 ## 10. §36B Canonical Checklist
 

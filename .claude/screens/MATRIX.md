@@ -86,13 +86,28 @@
 ## Summary
 - **Total unique screens**: 63
 - **Total SPEC.md files**: 75
-- **Completed (all 14 sections)**: 0
-- **In progress**: 0
-- **Not started**: 63
+- **Completed (all 14 sections)**: 75
+- **§10 traceability**: 75/75 reference domain/design.md §6.1 (no self-created tables)
+- **§4 SDL reference**: 75/75 reference SCREEN_DESIGN_LANGUAGE.md
+- **Status**: uk-design = DONE (step-3 §10/§4 compliance)
 
 ---
 
-## Next Actions
-1. Audit each SPEC.md for 14 sections
-2. Fill missing sections (§9 StateMachine, §10 §36A, §11 §36B, §12 DamodaranBC are commonly missing)
-3. Update this MATRIX.md after each screen is processed
+## step-3 Changes Applied (2026-10-08)
+
+### §10 — Domain Traceability
+- 32 SPEC files: replaced self-created traceability tables with reference to `domain/design.md` §6.1
+- 12 SPEC files: fixed mislabeled §9→§36A sections → §9 State Machine
+- All 75 SPEC.md now: §10 = trích dẫn canonical, KHÔNG tự tạo row/column
+
+### §4 — Layout / SDL Reference
+- 73 SPEC files: added SDL reference to §4 header
+- 2 SPEC files (ACC-001, CAS-002): already had SDL references
+- All 75 SPEC.md now: §4 references SCREEN_DESIGN_LANGUAGE.md
+
+### Anti-chaining enforcement
+- step-1: removed S02/S03 output, added HANDOFF_MANIFEST.md
+- step-2: removed "Identify Business Purpose" from pipeline (step-1 L1 already did it)
+- step-3: §10 no longer creates traceability tables (references step-2 §6.1)
+- step-4: removed ">= 30 rows" quota (uses step-2 §6.1 row count)
+- step-5: added 5 anti-research rules

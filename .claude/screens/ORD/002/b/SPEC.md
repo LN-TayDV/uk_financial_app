@@ -32,6 +32,8 @@ Modal tạo lệnh BUY hoặc SELL — nhập mã CK, số lượng, giá (LIMIT
 
 ## 4. Bố cục (wire)
 
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern hiện có: `| PATTERN-002 (Form Modal)           |`.
+
 ```
 ┌────────────────────────────────────────┐
 │ Tạo lệnh                         ✕ │
@@ -149,63 +151,22 @@ interface OrderDTO {
 5. Refresh ORD-001 list
 6. **Side effect**: FILLED order → `Transaction` created in PFL domain
 
-## 11. §36A Domain Traceability
+## §36A — Domain Traceability
 
-| Screen Item       | Domain Concept                | DTO Field                     |
-|------------------|------------------------------|--------------------------------|
-| Radio: Buy/Sell  | OrderType enum (BUY/SELL)   | `CreateOrderDTO.side`           |
-| Autocomplete: Mã | Security lookup              | `CreateOrderDTO.securityId`     |
-| Radio: LO/LMT   | OrderType enum (MARKET/LIMIT) | `CreateOrderDTO.orderType`     |
-| Field: Số lượng  | Order.quantity (qty > 0)     | `CreateOrderDTO.quantity`        |
-| Field: Giá       | Order.price (LIMIT only)      | `CreateOrderDTO.price`           |
-| Field: Danh mục | Portfolio FK                  | `CreateOrderDTO.portfolioId`    |
-| Summary: Tổng   | order.totalAmount = qty × price | Calculated, not a DTO field |
-| Summary: Phí    | Total × fee_rate (0.3%)     | Calculated                      |
-| Button: Đặt lệnh | UC-ORD-003 CreateOrder      | `CreateOrderDTO`               |
-| Button: Hủy      | Dismiss action                | —                              |
-| Button: X        | Dismiss action                | —                              |
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
+>
+> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
+> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
-**§36A total: 10 items**
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
-## 12. §36B Canonical Checklist
+**STEP-3 KHÔNG được:**
+- ❌ tạo lại bảng traceability với row mới
+- ❌ thêm column không có trong step-2 §6.1
+- ❌ thay đổi Domain Concept / DTO / ALGO / Use Case đã step-2 định
+- ❌ invent screen item chưa có trong step-2 Screen Item Traceability
 
-| Check | Status | Evidence |
-|-------|--------|---------|
-| Bounded Context | ✅ | Order Management (Core — Transaction) |
-| §36A traceable | ✅ | §11: 10 screen items traceable |
-| DTO definitions | ✅ | §8.1–8.2: CreateOrderDTO, OrderDTO |
-| State machine | ✅ | Form states: initial → dirty → validating → submitting → success/error |
-| Error state | ✅ | §6: validation errors; §9: fee calc |
-| A11Y | ✅ | Focus trap, ESC to close, aria-modal |
-| Domain event | ✅ | §10: FILLED → Transaction (PFL) |
+Nếu UI cần một item mà step-2 §6.6.1 chưa có → `DOMAIN_GAP`.
 
-## 13. I18N Keys
+---
 
-| Key | Label |
-|---|---|
-| ORD002b_1 | Tạo lệnh |
-| ORD002b_2 | Loại |
-| ORD002b_3 | Mua |
-| ORD002b_4 | Bán |
-| ORD002b_5 | Mã chứng khoán |
-| ORD002b_6 | Loại lệnh |
-| ORD002b_7 | Thị trường |
-| ORD002b_8 | Giới hạn |
-| ORD002b_9 | Số lượng |
-| ORD002b_10 | Giá (nếu giới hạn) |
-| ORD002b_11 | Danh mục |
-| ORD002b_12 | Tổng |
-| ORD002b_13 | Phí ước tính |
-| ORD002b_14 | Hủy |
-| ORD002b_15 | Đặt lệnh |
-| ORD002b_16 | Vui lòng nhập mã chứng khoán |
-| ORD002b_17 | Số lượng phải lớn hơn 0 |
-| ORD002b_18 | Giá phải lớn hơn 0 |
-| ORD002b_19 | Số dư không đủ |
-| ORD002b_20 | Không đủ cổ phiếu để bán |
-
-## 14. Liên kết
-
-- Parent: [ORD-001a](./../001/a/SPEC.md), [ORD-002a](./../002/a/SPEC.md)
-- Security domain: SEC domain (FK lookup for symbol)
-- Portfolio domain: PFL domain (FK for portfolioId)

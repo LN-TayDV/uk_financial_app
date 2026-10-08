@@ -29,6 +29,8 @@ Chạy thử công thức với giá trị biến — so sánh kỳ vọng PASS/
 
 ## 4. Bố cục (wire)
 
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Chọn pattern phù hợp từ §VII (SDL-A…I) dựa trên task.
+
 ```
 ┌─ Chọn công thức: [#4 OCF ▼] ──────────────────────────────────────────────────────┐
 ├─ Nhập giá trị biến (dynamic form) ───────────────────────────────────────────────┤

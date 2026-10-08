@@ -37,6 +37,8 @@ bộ đúng mẫu**.
 
 ## 4. Bố cục (wire)
 
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Chọn pattern phù hợp từ §VII (SDL-A…I) dựa trên task.
+
 ```
 ┌─ UI-PERIOD-BAR (grain Y) + [Phương pháp TT|GT] + ViewMode [RANGE 5Y ▼|2 cột] ────┐
 │ Chế độ KT: TT 99/2025 (readonly)                                                │

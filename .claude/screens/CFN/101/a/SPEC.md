@@ -29,6 +29,8 @@ Cấu hình Rf, β, cơ cấu vốn và chi phí vay để tính WACC — feed C
 
 ## 4. Bố cục (wire)
 
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Chọn pattern phù hợp từ §VII (SDL-A…I) dựa trên task.
+
 ```
 ┌─ Tham số WACC & CAPM ────────────────────────────────────────────────────────────┐
 │ Card «CAPM»                                                                      │

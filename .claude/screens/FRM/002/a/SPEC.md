@@ -35,6 +35,8 @@ Tạo/sửa công thức tùy chỉnh — MVP = nhân bản (clone) từ FRM-001
 
 ## 4. Bố cục (wire)
 
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern hiện có: `| PATTERN-006 (Form with Sections)                              |`.
+
 ```
 ┌─ Tên * | Mã (auto) | Nhóm * | Trạng thái ────────────────────────────────────────┐
 ├─ Trái: Thư viện biến ────┬─ Phải: Editor biểu thức ────────────────────────────┤
@@ -190,23 +192,11 @@ interface ExecuteResult {
 | Group required         | "Nhóm là bắt buộc"             | BR-FRM-004 |
 | LOCKED formula         | "Công thức đã đóng băng — không lưu" | BR-FRM-005 |
 
-## 9. §36A Domain Traceability
+## 9. State Machine
 
-| Screen Item             | Domain Concept                  | DTO Field                     |
-|-----------------------|--------------------------------|-------------------------------|
-| Field: Tên           | Formula.name (VN)             | `CreateFormulaDTO.name`        |
-| Field: Mã            | Formula.code (identifier)      | `CreateFormulaDTO.code`        |
-| Field: Nhóm          | FormulaGroup FK                 | `CreateFormulaDTO.groupId`     |
-| Field: Biểu thức     | Formula.expression             | `CreateFormulaDTO.expression`   |
-| Field: Biến dùng    | Variable library reference       | Used in expression            |
-| Field: Mô tả        | Formula.description            | `CreateFormulaDTO.description`  |
-| Field: Trạng thái    | FormulaStatus enum              | `CreateFormulaDTO.status`      |
-| Button: Kiểm tra    | UC-FRM-002 ValidateSyntax      | `ValidateSyntaxDTO`           |
-| Button: Lưu nháp    | UC-FRM-003 SaveAsDraft          | `CreateFormulaDTO` (DRAFT)    |
-| Button: Kích hoạt   | UC-FRM-004 ActivateFormula      | `CreateFormulaDTO` (ACTIVE)   |
-| Button: Chạy thử    | UC-FRM-005 RunFormula          | → FRM-101                    |
+> Xem `domain/design.md` §7 Domain State (canonical state machine).
 
-**§36A total: 10 items**
+---
 
 ## 10. §36B Canonical Checklist
 

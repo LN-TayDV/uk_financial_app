@@ -31,6 +31,8 @@ Ma trận vai trò × màn (Xem / Cấu hình) cho HOME, CFO, FORM, CF, APAR, DA
 
 ## 4. Bố cục (wire)
 
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern hiện có: `| PATTERN-005 (Permission Matrix) |`.
+
 ```
 ┌─ Ma trận phân quyền ────────────────────────────────────────────────────────────┐
 │ Hàng: màn Core (HOME, CFO-*, FORM, CF, APAR, DATA, SET-*)                        │
@@ -139,19 +141,11 @@ interface UpdatePermissionMatrixDTO {
 | Session stale  | Permission cache invalidates on change       | BR-SYS-104-02           |
 | API error      | "Đã xảy ra lỗi khi lưu. [Thử lại]"      | Operation failed        |
 
-## 9. §36A Domain Traceability
+## 9. State Machine
 
-| Screen Item            | Domain Concept               | DTO Field                          |
-|----------------------|-----------------------------|------------------------------------|
-| Matrix: Screen rows | Screen entity               | `ScreenPermission.screenId`         |
-| Matrix: Role columns | Role enum                  | `PermissionMatrixDTO.roles`          |
-| Matrix: Cell        | Permission VO (NONE/VIEW/EDIT) | `ScreenPermission.permissions[role]` |
-| Button: Lưu          | UC-SYS-003 UpdatePermissions | `UpdatePermissionMatrixDTO`        |
-| Button: Hủy         | Discard action               | —                                  |
-| Button: Khôi phục    | UC-SYS-004 RestoreDefaults  | —                                  |
-| Business Rule: QTV always EDIT | QTV invariant      | BR-SYS-104-01                     |
+> Xem `domain/design.md` §7 Domain State (canonical state machine).
 
-**§36A total: 7 items**
+---
 
 ## 10. §36B Canonical Checklist
 

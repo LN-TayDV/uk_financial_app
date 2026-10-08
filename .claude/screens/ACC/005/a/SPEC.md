@@ -35,6 +35,8 @@ Hôm nay ACC-001 lưu mô tả dòng tiền dạng chuỗi tự do. Màn này đ
 
 ## 4. Layout
 
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern hiện có: `PATTERN-005 Master-Detail CRUD (`screen/form.md`)`.
+
 ### 4.1 Wireframe — View `list` (PRIMARY anchor)
 
 ```

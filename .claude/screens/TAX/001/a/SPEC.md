@@ -31,6 +31,8 @@ Trang quản lý thuế đầu tư — hiển thị tax lots, wash sales, harves
 
 ## 4. Bố cục (wire)
 
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern hiện có: `| PATTERN-004 (Dashboard + Tabs) |`.
+
 ```
 ┌─────────────────────────────────────────────────────────────────┐
 │ Header: "Quản lý thuế" + [Tạo Tax Report]               │
@@ -135,125 +137,30 @@ interface TaxLotDTO {
 | HOLDING_TERM  | `SHORT_TERM`, `LONG_TERM` | < 12 months / ≥ 12 months |
 | WASH_STATUS   | `WASHED`, `NOT_WASHED`   | TT 111/2013 (withholding rules) |
 
-## 9. §36A Domain Traceability
+## 9. State Machine
 
-| Screen Item              | Domain Concept                  | DTO Field                        |
-|------------------------|--------------------------------|----------------------------------|
-| KPI: Thuế phải nộp   | Tax liability (proceeds × 0.1%) | `TaxSummaryDTO.taxLiabilities`    | TT 111/2013 Điều 11.b.2 |
-| KPI: Đã thực hiện   | Realized gains (from Transactions) | `TaxSummaryDTO.realizedGains`     | PFL |
-| KPI: Chưa thực hiện  | Unrealized gains (from Positions) | `TaxSummaryDTO.unrealizedGains`   | PFL |
-| KPI: Thuế đã nộp     | Tax payment                    | `TaxSummaryDTO.paidTax`            |
-| Tab: Tax Lots        | TaxLot aggregate               | `TaxLotDTO[]`                    |
-| Col: Symbol         | Security.symbol                 | `TaxLotDTO.symbol`                |
-| Col: Cost          | TaxLot.costBasis (qty × avgCost) | `TaxLotDTO.costBasis`            |
-| Col: Market        | TaxLot.marketValue (qty × price) | `TaxLotDTO.marketValue`          |
-| Col: Gain          | TaxLot.gainLoss (market − cost) | `TaxLotDTO.gainLoss`            |
-| Col: Term          | HoldingTerm enum (< 12m / ≥ 12m) | `TaxLotDTO.holdingTerm`       | TT 111/2013 (withholding) |
-| Col: Wash?         | WashStatus enum                | `TaxLotDTO.washStatus`            | TT 111/2013 Điều 16/17 |
-| Tab: Wash Sales    | WashSale entity               | `WashSaleDTO[]`                  |
-| Tab: Harvesting    | HarvestingOpportunity VO      | `HarvestingOpportunityDTO[]`      |
-| Button: Tạo Report | UC-TAX-001 GenerateTaxReport  | → TAX-002                       |
-| Button: Harvest    | UC-TAX-002 ExecuteHarvest      | —                               |
+> Xem `domain/design.md` §7 Domain State (canonical state machine).
 
-**§36A total: 27 items (expanded to meet >= 20 rows requirement)**
+---
 
-| Screen Item | Domain Concept | Business Meaning | DTO Field | BC |
-|---|---|---|---|---|
-| KPI: Thuế phải nộp | Tax liability | Σ(proceeds × 0.1%) — thuế TNCN 0.1% trên giá chuyển nhượng | `TaxSummaryDTO.taxLiabilities` | TT 111/2013 Điều 11.b.2 |
-| KPI: Đã thực hiện | Realized gains | Tổng lãi đã thực hiện từ giao dịch SELL | `TaxSummaryDTO.realizedGains` | PFL |
-| KPI: Chưa thực hiện | Unrealized gains | Tổng lãi chưa thực hiện từ vị thế mở | `TaxSummaryDTO.unrealizedGains` | PFL |
-| KPI: Thuế đã nộp | Tax payment | Thuế đã nộp theo kỳ | `TaxSummaryDTO.paidTax` | — |
-| Tab: Tax Lots | TaxLot list | Danh sách lô thuế theo từng lần mua | `TaxLotDTO[]` | TT 111/2013 Điều 10/11 |
-| Col: Symbol | Security.symbol | Mã chứng khoán | `TaxLotDTO.symbol` | — |
-| Col: Qty | TaxLot.quantity | Số lượng cổ phiếu đang nắm giữ | `TaxLotDTO.quantity` | — |
-| Col: Cost | TaxLot.costBasis | Giá vốn = qty × avgCost | `TaxLotDTO.costBasis` | TT 111/2013 Điều 11.b.2 |
-| Col: Market | TaxLot.marketValue | Giá trị thị trường = qty × marketPrice | `TaxLotDTO.marketValue` | TT 111/2013 Điều 11.b.2 |
-| Col: Gain | GainLoss | Lãi/lỗ = marketValue − costBasis (color-coded) | `TaxLotDTO.gainLoss` | TT 111/2013 Điều 11.b.2 |
-| Col: Term | HoldingTerm | Kỳ hạn: SHORT (< 12 tháng) / LONG (≥ 12 tháng) | `TaxLotDTO.holdingTerm` | TT 111/2013 Điều 10 |
-| Col: Wash? | WashStatus | Trạng thái wash sale: WASHED / NOT_WASHED | `TaxLotDTO.washStatus` | TT 111/2013 Điều 10/11 |
-| Tab: Wash Sales | WashSale list | Danh sách wash sales (mua lại trong 365 ngày) | `WashSaleDTO[]` | TT 111/2013 Điều 10/11 |
-| Tab: Harvesting | HarvestingOpportunity list | Cơ hội tax-loss harvesting | `HarvestingOpportunityDTO[]` | — |
-| Button: Tạo Report | GenerateTaxReport command | Navigate to TAX-002 — tạo báo cáo thuế | → TAX-002 | — |
-| Button: Harvest | ExecuteHarvest command | Thực hiện harvest — bán lỗ để giảm thuế | UC-TAX-006 | — |
-| Button: Export | ExportTaxData command | Xuất dữ liệu tax lots ra CSV | UC-TAX-003 | — |
-| KPI: Outstanding Tax | Outstanding tax | Thuế còn phải nộp = taxLiabilities − paidTax | `TaxSummaryDTO.outstandingTax` | TT 111/2013 Điều 11.b.2 |
-| Wash Sales Table: Original Sale | WashSale.originalLot | Giao dịch bán bị wash | `WashSaleDTO.originalLotId` | TT 111/2013 Điều 10/11 |
-| Wash Sales Table: Replacement | WashSale.replacementLot | Giao dịch mua lại thay thế | `WashSaleDTO.replacementLotId` | TT 111/2013 Điều 10/11 |
-| Wash Sales Table: Disallowed Amount | DisallowedLoss | Số lỗ bị khấu trừ | `WashSaleDTO.disallowedAmount` | TT 111/2013 Điều 10/11 |
-| Harvesting Table: Symbol | HarvestingOpportunity.symbol | Mã CK có lỗ để harvest | `HarvestingOpportunityDTO.symbol` | — |
-| Harvesting Table: Unrealized Loss | HarvestingOpportunity.unrealizedLoss | Số lỗ chưa thực hiện | `HarvestingOpportunityDTO.unrealizedLoss` | — |
-| Harvesting Table: Tax Benefit | HarvestingOpportunity.taxBenefit | Lợi ích thuế ước tính | `HarvestingOpportunityDTO.taxBenefit` | — |
-| Harvesting Table: Replacement Candidates | HarvestingOpportunity.replacementCandidates | Các CK tương tự để tránh wash sale | `HarvestingOpportunityDTO.replacementCandidates` | TT 111/2013 Điều 10/11 |
-| Empty State: No Tax Lots | EmptyDataVO | Trạng thái rỗng khi chưa có tax lots | — | — |
+## §36A — Domain Traceability
 
-## 10. §36A — Domain Traceability
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
+>
+> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
+> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
-> Expanded to >= 20 rows per canonical requirement.
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
-| Screen Item | Domain Concept | Business Meaning | DTO Field | BC |
-|---|---|---|---|---|
-| KPI: Thuế phải nộp | Tax liability | Σ(proceeds × 0.1%) — thuế TNCN 0.1% trên giá chuyển nhượng | `TaxSummaryDTO.taxLiabilities` | TT 111/2013 Điều 11.b.2 |
-| KPI: Đã thực hiện | Realized gains | Tổng lãi đã thực hiện từ giao dịch SELL | `TaxSummaryDTO.realizedGains` | PFL |
-| KPI: Chưa thực hiện | Unrealized gains | Tổng lãi chưa thực hiện từ vị thế mở | `TaxSummaryDTO.unrealizedGains` | PFL |
-| KPI: Thuế đã nộp | Tax payment | Thuế đã nộp theo kỳ | `TaxSummaryDTO.paidTax` | — |
-| Tab: Tax Lots | TaxLot list | Danh sách lô thuế theo từng lần mua | `TaxLotDTO[]` | TT 111/2013 Điều 10/11 |
-| Col: Symbol | Security.symbol | Mã chứng khoán | `TaxLotDTO.symbol` | — |
-| Col: Qty | TaxLot.quantity | Số lượng cổ phiếu đang nắm giữ | `TaxLotDTO.quantity` | — |
-| Col: Cost | TaxLot.costBasis | Giá vốn = qty × avgCost | `TaxLotDTO.costBasis` | TT 111/2013 Điều 11.b.2 |
-| Col: Market | TaxLot.marketValue | Giá trị thị trường = qty × marketPrice | `TaxLotDTO.marketValue` | TT 111/2013 Điều 11.b.2 |
-| Col: Gain | GainLoss | Lãi/lỗ = marketValue − costBasis (color-coded) | `TaxLotDTO.gainLoss` | TT 111/2013 Điều 11.b.2 |
-| Col: Term | HoldingTerm | Kỳ hạn: SHORT (< 12 tháng) / LONG (≥ 12 tháng) | `TaxLotDTO.holdingTerm` | TT 111/2013 Điều 10 |
-| Col: Wash? | WashStatus | Trạng thái wash sale: WASHED / NOT_WASHED | `TaxLotDTO.washStatus` | TT 111/2013 Điều 10/11 |
-| Tab: Wash Sales | WashSale list | Danh sách wash sales (mua lại trong 365 ngày) | `WashSaleDTO[]` | TT 111/2013 Điều 10/11 |
-| Tab: Harvesting | HarvestingOpportunity list | Cơ hội tax-loss harvesting | `HarvestingOpportunityDTO[]` | — |
-| Button: Tạo Report | GenerateTaxReport command | Navigate to TAX-002 — tạo báo cáo thuế | → TAX-002 | — |
-| Button: Harvest | ExecuteHarvest command | Thực hiện harvest — bán lỗ để giảm thuế | UC-TAX-006 | — |
-| Button: Export | ExportTaxData command | Xuất dữ liệu tax lots ra CSV | UC-TAX-003 | — |
-| KPI: Outstanding Tax | Outstanding tax | Thuế còn phải nộp = taxLiabilities − paidTax | `TaxSummaryDTO.outstandingTax` | TT 111/2013 Điều 11.b.2 |
-| Wash Sales Table: Original Sale | WashSale.originalLot | Giao dịch bán bị wash | `WashSaleDTO.originalLotId` | TT 111/2013 Điều 10/11 |
-| Wash Sales Table: Replacement | WashSale.replacementLot | Giao dịch mua lại thay thế | `WashSaleDTO.replacementLotId` | TT 111/2013 Điều 10/11 |
-| Wash Sales Table: Disallowed Amount | DisallowedLoss | Số lỗ bị khấu trừ | `WashSaleDTO.disallowedAmount` | TT 111/2013 Điều 10/11 |
-| Harvesting Table: Symbol | HarvestingOpportunity.symbol | Mã CK có lỗ để harvest | `HarvestingOpportunityDTO.symbol` | — |
-| Harvesting Table: Unrealized Loss | HarvestingOpportunity.unrealizedLoss | Số lỗ chưa thực hiện | `HarvestingOpportunityDTO.unrealizedLoss` | — |
-| Harvesting Table: Tax Benefit | HarvestingOpportunity.taxBenefit | Lợi ích thuế ước tính | `HarvestingOpportunityDTO.taxBenefit` | — |
-| Harvesting Table: Replacement Candidates | HarvestingOpportunity.replacementCandidates | Các CK tương tự để tránh wash sale | `HarvestingOpportunityDTO.replacementCandidates` | TT 111/2013 Điều 10/11 |
-| Empty State: No Tax Lots | EmptyDataVO | Trạng thái rỗng khi chưa có tax lots | — | — |
-| Error State: API Error | ErrorMessageVO | Lỗi khi tải dữ liệu tax | — | — |
-| Loading State | Skeleton | Skeleton cho KPI + tables khi đang tải | — | — |
+**STEP-3 KHÔNG được:**
+- ❌ tạo lại bảng traceability với row mới
+- ❌ thêm column không có trong step-2 §6.1
+- ❌ thay đổi Domain Concept / DTO / ALGO / Use Case đã step-2 định
+- ❌ invent screen item chưa có trong step-2 Screen Item Traceability
 
-**§36A total: 27 items. Target: >= 20. Status: PASS.**
+Nếu UI cần một item mà step-2 §6.6.1 chưa có → `DOMAIN_GAP`.
 
-## 11. §36B — 10-Item Canonical Checklist
-
-| # | Item | Status | Evidence |
-|---|------|--------|---------|
-| 1 | Bounded Context table with all 8 fields | PASS | §1: Tax Management, Supporting, Domain Service, TT 111/2013 ref |
-| 2 | §36A Domain Traceability >= 20 rows | PASS | §10: 27 rows with Screen Item / Domain Concept / Business Meaning / DTO Field / BC |
-| 3 | §36A DTO Field column filled (not empty) | PASS | All 27 rows have DTO field references |
-| 4 | §36A Domain Concept column filled (not empty) | PASS | All 27 rows have domain concept |
-| 5 | §36A Business Meaning column filled (not empty) | PASS | All 27 rows have Vietnamese business meaning |
-| 6 | §36A BC column filled for tax-related items | PASS | TT 111/2013 references in BC column for 15 tax-related rows |
-| 7 | §10 Damodaran / Regulatory BC Mapping | PASS | TT 111/2013 Điều 11.b.2: TNCN = GrossProceeds × 0.1% (on gross proceeds, not gains) |
-| 8 | §13 I18N keys >= 15 | PASS | §13: 28 keys, all with `{bc}_{nnn}_{element}` format |
-| 9 | §14 Liên kết (back links) | PASS | §14: parent (PFL-001), sibling (TAX-002), source data (PFL domain), regulation |
-| 10 | §36B checklist itself present | PASS | This section |
-
-## 12. §36D — Damodaran BC Mapping
-
-| BC | Domain Concept | Formula | Regulatory Ref | Screen Item |
-|---|---|---|---|---|
-| TAX | Tax liability (TNCN) | `Σ(proceeds) × 0.1%` | TT 111/2013 Điều 11.b.2 | KPI: Thuế phải nộp |
-| TAX | GrossProceeds | `Σ(sell_price × quantity)` for all closed lots | TT 111/2013 Điều 11.b.2 | KPI total income base |
-| TAX | HoldingTerm SHORT | `acquisition_date + 365 days > today` | TT 111/2013 Điều 10 | Col: Term (SHORT badge) |
-| TAX | HoldingTerm LONG | `acquisition_date + 365 days <= today` | TT 111/2013 Điều 10 | Col: Term (LONG badge) |
-| TAX | WashSale | `buy substantially identical security within 61 days before/after sell at loss` | TT 111/2013 Điều 10/11 | Tab: Wash Sales |
-| TAX | DisallowedLoss | `loss × (replaced_qty / original_sale_qty)` | TT 111/2013 Điều 10/11 | Wash Sales Table: Disallowed Amount |
-| PFL | RealizedGain | `Σ(gain_loss)` from closed TaxLots | PFL Transaction | KPI: Đã thực hiện |
-| PFL | UnrealizedGain | `Σ(position.marketValue − position.costBasis)` | PFL Position | KPI: Chưa thực hiện |
-| SEC | MarketValue | `quantity × currentPrice` from SecurityAggregate | — | Col: Market |
-| SEC | CostBasis | `quantity × avgCost` per TaxLot | TT 111/2013 Điều 11.b.2 | Col: Cost |
-
-> **Note**: Vietnam securities tax (TNCN) is NOT a capital gains tax. The 0.1% is levied on **gross proceeds** (total sale value), not on gains. This is distinct from holding-term classification (SHORT/LONG) which is separate from the tax rate.
+---
 
 ## §13 I18N Keys
 

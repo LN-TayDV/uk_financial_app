@@ -30,6 +30,8 @@ Tab hiển thị lịch sử giao dịch của danh mục — mua, bán, cổ t�
 
 ## 4. Bố cục (wire)
 
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern hiện có: `| PATTERN-007 (List Table + Filter Bar) |`.
+
 ```
 ┌─────────────────────────────────────────────────────────────────┐
 │ Header: "Transactions" [Export]                                 │
@@ -157,39 +159,24 @@ interface TransactionDTO {
 | UAT-PFL002d-02 | Filter type = BUY     | Select | Table = only BUY rows              |
 | UAT-PFL002d-03 | No transactions       | Load   | Empty state: "Chưa có giao dịch nào" |
 
-## 10. §36A Domain Traceability
+## §36A — Domain Traceability
 
-| Screen Item           | Domain Concept             | DTO Field                       | Damodaran Ref |
-|--------------------|--------------------------|-------------------------------|--------------|
-| Table: Transactions | Transaction aggregate     | `TransactionDTO[]`             | —             |
-| Col: Ngày          | Transaction.executedAt   | `TransactionDTO.executedAt`    | —             |
-| Col: Loại         | TransactionType enum      | `TransactionDTO.type`           | —             |
-| Col: Mã           | Security.symbol           | `TransactionDTO.securitySymbol` | SEC domain    |
-| Col: SL           | Transaction.quantity      | `TransactionDTO.quantity`       | —             |
-| Col: Giá          | Transaction.price         | `TransactionDTO.price`          | —             |
-| Col: Tổng        | Transaction amount        | `TransactionDTO.amount`         | BC-14         |
-| Col: TT           | TransactionStatus enum     | `TransactionDTO.status`         | —             |
-| Filter: Loại      | TransactionType filter    | `TransactionQuery.type`        | —             |
-| Filter: Từ ngày   | Date range filter         | `TransactionQuery.fromDate`    | —             |
-| Filter: Đến ngày  | Date range filter         | `TransactionQuery.toDate`      | —             |
-| Action: Export     | UC-PFL-009 ExportTransactions | —                        | —             |
-| Empty state        | Transaction aggregate rỗng | —                          | —             |
-| Error state        | Operation failed           | —                           | —             |
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
+>
+> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
+> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
-**§36A total: 13 items**
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
-## 11. §36B Canonical Checklist
+**STEP-3 KHÔNG được:**
+- ❌ tạo lại bảng traceability với row mới
+- ❌ thêm column không có trong step-2 §6.1
+- ❌ thay đổi Domain Concept / DTO / ALGO / Use Case đã step-2 định
+- ❌ invent screen item chưa có trong step-2 Screen Item Traceability
 
-| Check | Status | Evidence |
-|-------|--------|---------|
-| CSS tokens `--uk-app-*` | N/A | Tab of parent screen (PFL-002a) |
-| State machine | ✅ | Parent PFL-002a manages: INITIAL→LOADING→LOADED→ERROR |
-| §36A traceable | ✅ | §10: 13 screen items traceable |
-| Damodaran BC-14/15 refs | Partial | Transaction.amount = qty × price (BC-14 cost component); no performance on transaction tab |
-| DTO with field definitions | ✅ | §7.2: TransactionDTO |
-| Empty state | ✅ | §8: domain-meaningful message |
-| Error state | ✅ | §8: error message + retry |
-| Filter before result | ✅ | §5.2: filters precede table |
+Nếu UI cần một item mà step-2 §6.6.1 chưa có → `DOMAIN_GAP`.
+
+---
 
 ## §13 I18N Keys
 

@@ -28,6 +28,8 @@ Workspace tab xuất dữ liệu — cấu hình và thực thi xuất bảng KP
 
 ## 4. Bố cục (wire)
 
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Chọn pattern phù hợp từ §VII (SDL-A…I) dựa trên task.
+
 ```
 ┌─ Định dạng: [Excel (.xlsx)] [CSV (.csv)] [PDF (.pdf)] [JSON (.json)] ───────────┐
 │ Khoảng ngày: Từ [__/__/____] Đến [__/__/____]  (tuỳ chọn) ─────────────────────┤
@@ -105,63 +107,22 @@ interface ExportResponse {
 5. Concurrent export: 1 job/user session.
 6. No data: empty file with headers only.
 
-## 10. §36A Domain Traceability
+## §36A — Domain Traceability
 
-[20+ rows]
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
+>
+> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
+> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
-| # | Screen Item | Domain Concept | Business Meaning |
-|---|---|---|---|
-| 1 | exportTitle | "Xuất Dữ Liệu" | Tiêu đề tab xuất dữ liệu |
-| 2 | formatSection | ExportFormat — định dạng file | Chọn định dạng đầu ra |
-| 3 | formatExcel | ExportFormat.EXCEL | Báo cáo định dạng Excel (.xlsx) |
-| 4 | formatCSV | ExportFormat.CSV | Dữ liệu CSV (UTF-8 BOM) |
-| 5 | formatPDF | ExportFormat.PDF | Báo cáo PDF A4 landscape |
-| 6 | formatJSON | ExportFormat.JSON | Dữ liệu JSON (ISO 8601 dates) |
-| 7 | dateRangeSection | DateRange filter — khoảng ngày | Bộ lọc khoảng ngày tùy chọn |
-| 8 | dateFromInput | ExportRequest.dateFrom | Ngày bắt đầu lọc (ISO date) |
-| 9 | dateToInput | ExportRequest.dateTo | Ngày kết thúc lọc (ISO date) |
-| 10 | columnsSection | ColumnSelection[] — cột dữ liệu | Danh sách cột có thể chọn |
-| 11 | selectAllCheckbox | Select all columns | Chọn tất cả cột |
-| 12 | metricColumn | Metric values column | Cột giá trị metric |
-| 13 | deltaQoQColumn | Δ QoQ column | Cột thay đổi quarter-over-quarter |
-| 14 | deltaYoYColumn | Δ YoY column | Cột thay đổi year-over-year |
-| 15 | filenameInput | ExportFilename — tên file | Tên file (auto-generated) |
-| 16 | exportBtn | ExportTriggered command | Bắt đầu export |
-| 17 | cancelBtn | Cancel export | Hủy job đang chạy |
-| 18 | progressIndicator | Export job progress | Thanh tiến trình khi đang export |
-| 19 | downloadState | ExportCompleted — file sẵn sàng | File đã tạo xong |
-| 20 | downloadBtn | ExportResponse.downloadUrl | Tải file về máy |
-| 21 | fileInfo | .filename, .rowCount, .expiresAt | Thông tin file: tên, số bản ghi, hết hạn |
-| 22 | errorState | ExportFailed — lỗi export | Lỗi khi export + retry |
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
-**§36A total: 22 rows. Status: PASS (>= 20).**
+**STEP-3 KHÔNG được:**
+- ❌ tạo lại bảng traceability với row mới
+- ❌ thêm column không có trong step-2 §6.1
+- ❌ thay đổi Domain Concept / DTO / ALGO / Use Case đã step-2 định
+- ❌ invent screen item chưa có trong step-2 Screen Item Traceability
 
----
-
-## 11. §36B Checklist
-
-| # | Item | Status | Evidence |
-|---|---|---|---|
-| 1 | Bounded Context: Time Series Analytics (Core — Analysis Service) defined | PASS | Header: Phân hệ TS |
-| 2 | §36A Domain Traceability present (>= 20 rows) | PASS | §10: 22 rows |
-| 3 | §36A: Screen Item column filled (not empty) | PASS | All 22 rows |
-| 4 | §36A: Domain Concept column filled (not empty) | PASS | All 22 rows |
-| 5 | §36A: Business Meaning column filled (not empty) | PASS | All 22 rows |
-| 6 | §36B 10-item checklist present | PASS | §11 has 10 items |
-| 7 | §36B: All items marked PASS | PASS | 10 PASS |
-| 8 | §12 Damodaran BC Mapping present | PASS | §12: TSX — no Damodaran |
-| 9 | §13 I18N keys present (>= 15 keys) | PASS | §13: 22 keys |
-| 10 | §14 Liên kết present | PASS | §14: Parent + Domain |
-
----
-
-## 12. §12 Damodaran BC Mapping
-
-| Damodaran BC | TSX-001/c Mapping | Notes |
-|---|---|---|
-| None | Export — terminal action, no valuation BC | TSX-001/c is an export transformation screen. No Damodaran BC applies. |
-
-**TSX-001/c là tab xuất dữ liệu — hành động cuối (terminal), không có BC Damodaran.**
+Nếu UI cần một item mà step-2 §6.6.1 chưa có → `DOMAIN_GAP`.
 
 ---
 

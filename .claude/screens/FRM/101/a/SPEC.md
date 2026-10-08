@@ -29,6 +29,8 @@
 
 ## 4. Bố cục (wire)
 
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Chọn pattern phù hợp từ §VII (SDL-A…I) dựa trên task.
+
 ```
 ┌─ Grid biến: Mã | Tên hiển thị | Kiểu | Nguồn | Chỉ tiêu BCTC | Mô tả | [Sửa] ────┐
 ├─ Form thêm/sửa ───────────────────────────────────────────────────────────────────┤

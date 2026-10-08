@@ -30,6 +30,8 @@ Xem số dư thực tế và biến động thu/chi theo thời gian — thanh k
 
 ## 4. Bố cục (wire)
 
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Chọn pattern phù hợp từ §VII (SDL-A…I) dựa trên task.
+
 ```
 ┌─ Tab tài khoản: [VCB 1234567890] [TCB 9876543210] [Quỹ tiền mặt] [+Thêm] ─┐
 │ Tổng số dư khả dụng: 154.230.000.000 ₫    Hệ số thanh toán nhanh: 1,42    │

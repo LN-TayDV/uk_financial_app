@@ -31,6 +31,8 @@ Quản lý dữ liệu locale (định dạng ngày, số, tiền tệ) từ fil
 
 ## 4. Bố cục (wire)
 
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern hiện có: `| PATTERN-006 (Form with Sections) |`.
+
 ```
 ┌─ Cài đặt Ngôn ngữ & Địa phương ───────────────────────────────────────────────┐
 │ Mã địa phương: [vi-VN ▼]  Ngôn ngữ: Tiếng Việt  Quốc gia: VN              │
@@ -150,91 +152,30 @@ interface LocaleDataDTO {
 | Invalid symbol | "Ký hiệu tiền tệ phải là mã ISO 4217 (3 chữ)"   | BR-SYS-106-03        |
 | API error      | "Đã xảy ra lỗi khi lưu. [Thử lại]"             | Operation failed      |
 
-## 9. §36A Domain Traceability
+## 9. State Machine
 
-| Screen Item             | Domain Concept                | DTO Field                               |
-|----------------------|------------------------------|----------------------------------------|
-| Dropdown: Mã địa phương | LocaleResource.localeId       | `LocaleDataDTO.localeId`                 |
-| Label: Ngôn ngữ        | LocaleResource.language       | `LocaleDataDTO.language`                 |
-| Label: Quốc gia       | LocaleResource.country        | `LocaleDataDTO.country`                  |
-| Dropdown: Pattern ngày | DatePatternVO.pattern        | `LocaleDataDTO.dateFormat.pattern`       |
-| Display: Ví dụ ngày   | DatePatternVO — computed     | —                                       |
-| Dropdown: Dấu thập phân | LocaleResource.decimalSeparator | `LocaleDataDTO.decimalSeparator`         |
-| Dropdown: Dấu phân nghìn | LocaleResource.thousandSeparator | `LocaleDataDTO.thousandSeparator`       |
-| Display: Ví dụ số     | LocaleResource — computed    | —                                       |
-| Text: Ký hiệu tiền tệ | CurrencyFormatVO.symbol      | `LocaleDataDTO.currencyFormat.symbol`    |
-| Dropdown: Vị trí      | CurrencyFormatVO.symbolPosition | `LocaleDataDTO.currencyFormat.symbolPosition`|
-| Dropdown: Số thập phân | CurrencyFormatVO.decimalPlaces | `LocaleDataDTO.currencyFormat.decimalPlaces`|
-| Display: Ví dụ tiền tệ | CurrencyFormatVO — computed  | —                                       |
-| Button: Lưu           | UpdateLocaleData command      | `UpdateLocaleDataDTO`                    |
-| Button: Hủy           | DiscardChanges command        | —                                       |
-| Feedback: Validation error | BR-SYS-106-* rules        | BR-SYS-106-04/08/09                    |
+> Xem `domain/design.md` §7 Domain State (canonical state machine).
 
-**§36A total: 15 items**
+---
 
-## 10. §36A Domain Traceability (Full — 20+ rows)
+## §36A — Domain Traceability
 
-| # | Screen Item | Domain Concept | Business Meaning |
-|---|---|---|---|
-| 1 | localeCodeDropdown | LocaleResource.localeId | Mã định danh locale (vi-VN / en-US) |
-| 2 | languageLabel | LocaleResource.language | Ngôn ngữ hiển thị (ISO 639-1) |
-| 3 | countryLabel | LocaleResource.country | Quốc gia (ISO 3166-1 alpha-2) |
-| 4 | dateFormatDropdown | DatePatternVO.pattern | Pattern định dạng ngày (strftime) |
-| 5 | dateFormatInfo | DatePatternVO — tooltip | Thông tin về pattern ngày |
-| 6 | dateExample | DatePatternVO — computed | Ví dụ: 06/10/2026 |
-| 7 | decimalSepDropdown | LocaleResource.decimalSeparator | Dấu thập phân cho số |
-| 8 | thousandSepDropdown | LocaleResource.thousandSeparator | Dấu phân nghìn cho số |
-| 9 | numberExample | LocaleResource — computed | Ví dụ: 1.234.567 hoặc 1,234,567 |
-| 10 | currencySymbolInput | CurrencyFormatVO.symbol | Ký hiệu tiền tệ (₫, $, €) |
-| 11 | symbolPositionDropdown | CurrencyFormatVO.symbolPosition | Vị trí ký hiệu (before/after) |
-| 12 | decimalPlacesDropdown | CurrencyFormatVO.decimalPlaces | Số chữ số thập phân (0-4) |
-| 13 | currencyExample | CurrencyFormatVO — computed | Ví dụ: ₫1.234.567 hoặc $1,234.57 |
-| 14 | previewSection | LocaleFormat — composite | Xem trước định dạng |
-| 15 | saveBtn | UpdateLocaleData command | Lưu thay đổi locale |
-| 16 | cancelBtn | DiscardChanges command | Hủy bỏ thay đổi |
-| 17 | loadingState | LocaleResource loading | Đang tải dữ liệu locale |
-| 18 | errorSameSeparator | BR-SYS-106-04 | Lỗi: dấu thập phân = dấu phân nghìn |
-| 19 | errorInvalidSymbol | BR-SYS-106-03 | Lỗi: ký hiệu tiền tệ không hợp lệ |
-| 20 | errorInvalidDatePattern | BR-SYS-106-09 | Lỗi: pattern ngày không hợp lệ |
-| 21 | savedIndicator | LocaleDataUpdated event | Đã lưu thành công |
-| 22 | errorState | LocaleDataUpdated event (failed) | Lỗi khi lưu |
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
+>
+> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
+> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
-**§36A total: 22 rows. Status: PASS.**
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
-## 11. §36B Checklist
+**STEP-3 KHÔNG được:**
+- ❌ tạo lại bảng traceability với row mới
+- ❌ thêm column không có trong step-2 §6.1
+- ❌ thay đổi Domain Concept / DTO / ALGO / Use Case đã step-2 định
+- ❌ invent screen item chưa có trong step-2 Screen Item Traceability
 
-| # | Item | Status | Evidence |
-|---|---|---|---|
-| 1 | §1 Mục đích (1-2 câu) | PASS | "Quản lý dữ liệu locale từ file JSON" |
-| 2 | §2 User story | PASS | "QTV + tải và chỉnh sửa dữ liệu locale" |
-| 3 | §3 Điều kiện vào / Deep-link | PASS | §3: SYS-101 + deep-link |
-| 4 | §4 Wire layout | PASS | §4 ASCII wire with ISO source |
-| 5 | §5 Fields & controls | PASS | §5: 12 fields with DTO mapping |
-| 6 | §6 Actions | PASS | §6: 3 buttons |
-| 7 | §7 API / DTO | PASS | GET+PUT with LocaleDataDTO |
-| 8 | §8 Empty / Error | PASS | §8: 5 error states |
-| 9 | §9 Domain Traceability | PASS | §9: 15 screen items |
-| 10 | §10 §36A Full (20+ rows) | PASS | §10: 22 rows |
-| 11 | §11 §36B Checklist | PASS | §11: 10 items |
-| 12 | §12 Damodaran BC Mapping | PASS | §12: BC-1 + ISO standards |
-| 13 | §13 I18N keys (>=15) | PASS | §13: 24 keys |
-| 14 | §14 Liên kết | PASS | §14: parent + SYS-107 sibling |
+Nếu UI cần một item mà step-2 §6.6.1 chưa có → `DOMAIN_GAP`.
 
-**Checklist: 14 PASS / 0 FAIL**
-
-## 12. Damodaran BC Mapping
-
-| Damodaran BC | Screen Item | Regulation | Notes |
-|---|---|---|---|
-| BC-1 (System Setup) | All locale fields | ISO 639-1 + ISO 3166-1 | Language and country codes |
-| BC-1 | `currencySymbol` | ISO 4217 | Currency symbol (3-letter code) |
-| BC-1 | `dateFormat` | QCVN 102:2016/BTC | Vietnamese date format standard |
-
-**SYS-106 regulation sources:**
-- ISO 639-1: Mã ngôn ngữ
-- ISO 3166-1 alpha-2: Mã quốc gia
-- ISO 4217: Mã tiền tệ
-- QCVN 102:2016/BTC: Quy chuẩn định dạng ngày Việt Nam
+---
 
 ## §13 I18N Keys
 

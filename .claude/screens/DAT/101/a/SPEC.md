@@ -30,6 +30,8 @@ nhớ tay**.
 
 ## 4. Bố cục (wire)
 
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Chọn pattern phù hợp từ §VII (SDL-A…I) dựa trên task.
+
 ```
 ┌─ Form cấu hình kết nối ────────────────────────────────────────────────────────┐
 │ Kênh nạp * | Lịch nhắc (cron) | Owner KTT * | Hệ thống nguồn cho phép *          │

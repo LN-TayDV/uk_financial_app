@@ -30,6 +30,8 @@ chính sớm**.
 
 ## 4. Bố cục (wire)
 
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Chọn pattern phù hợp từ §VII (SDL-A…I) dựa trên task.
+
 ```
 ┌─ Tab: [Z-Score] [Covenant headroom]  · RANGE 12Q ────────────────────────────────┐
 │ Z kỳ cuối + gauge · Bảng X1…X5                                                   │

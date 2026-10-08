@@ -31,6 +31,8 @@ Xem chi tiết lệnh — thông tin lệnh, fills, status. BUY/SELL orders sinh
 
 ## 4. Bố cục (wire)
 
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern hiện có: `| PATTERN-003 (Detail View + Tabs) |`.
+
 ```
 ┌─────────────────────────────────────────────────────────────────┐
 │ Header: [← Back] "ORD-001" "Mua VNM" [Hủy lệnh]          │
@@ -143,38 +145,24 @@ interface FillDTO {
 | Không tìm thấy lệnh | "Không tìm thấy lệnh này"   | Order not found       |
 | Lỗi                 | "Đã xảy ra lỗi khi tải dữ liệu" | API error            |
 
-## 10. §36A Domain Traceability
+## §36A — Domain Traceability
 
-| Screen Item              | Domain Concept                | DTO Field                      |
-|------------------------|------------------------------|--------------------------------|
-| Status Card            | OrderStatus enum             | `OrderDTO.status`              |
-| Progress bar           | filledQty / quantity         | Calculated ratio               |
-| Col: Mã lệnh         | Order.id                    | `OrderDTO.id`                 |
-| Col: Loại            | OrderType enum               | `OrderDTO.type`               |
-| Col: Mã CK           | Security.symbol              | `OrderDTO.securitySymbol`      |
-| Col: SL              | Order.quantity               | `OrderDTO.quantity`           |
-| Col: Giá             | Order.price                  | `OrderDTO.price`              |
-| Col: Tổng            | Order.totalAmount            | `OrderDTO.totalAmount`        |
-| Fill table: Time     | Fill.executedAt              | `FillDTO.executedAt`          |
-| Fill table: Price    | Fill.price                   | `FillDTO.price`               |
-| Fill table: Quantity  | Fill.quantity                | `FillDTO.quantity`            |
-| Fill table: Amount    | Fill.amount (qty×price)     | `FillDTO.amount`              |
-| Fill table: Fee       | Fill.fee                    | `FillDTO.fee`                 |
-| Button: Hủy lệnh     | UC-ORD-004 CancelOrder       | PUT /orders/:id/cancel        |
-| Button: Lệnh mới     | UC-ORD-003 CreateOrder       | → ORD-002b                   |
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
+>
+> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
+> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
-**§36A total: 15 items**
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
-## 11. §36B Canonical Checklist
+**STEP-3 KHÔNG được:**
+- ❌ tạo lại bảng traceability với row mới
+- ❌ thêm column không có trong step-2 §6.1
+- ❌ thay đổi Domain Concept / DTO / ALGO / Use Case đã step-2 định
+- ❌ invent screen item chưa có trong step-2 Screen Item Traceability
 
-| Check | Status | Evidence |
-|-------|--------|---------|
-| Bounded Context | ✅ | Order Management (Core — Transaction) |
-| §36A traceable | ✅ | §10: 15 screen items traceable |
-| DTO definitions | ✅ | §8.1: FillDTO |
-| State machine | ✅ | Detail states: INITIAL→LOADING→LOADED→ERROR |
-| Error state | ✅ | §9: not found + API error |
-| Tabs | ✅ | §6: Details + Fills tabs |
+Nếu UI cần một item mà step-2 §6.6.1 chưa có → `DOMAIN_GAP`.
+
+---
 
 ## §13 I18N Keys
 

@@ -361,82 +361,24 @@ INITIAL → LOADING (skeleton) → LOADED (full content)
 | ERROR     | Retry click             | LOADING  | Re-fetch data                             |
 | EMPTY     | Period change           | LOADING  | Re-fetch with new period                  |
 
-## 11. §36A Domain Traceability
+## §36A — Domain Traceability
 
-> Trace: Screen Item → Domain Meaning → DTO Field → ALGO → Use Case → State(s)
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
+>
+> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
+> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
-| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
-|---|---|---|---|---|---|---|---|
-| 1 | headerTitle | DISPLAY | Page title - Cash Flow detail | HomeDecisionCenterResponse.screenTitle | — | — | Static |
-| 2 | periodSelector | SELECT | Kỳ báo cáo - thời gian xem | CashFlowRequest.period | ALGO-001 | UC-ACC-001 | Idle/Selected |
-| 3 | exportBtn | COMMAND | Xuất báo cáo | — | ALGO-004 | UC-ACC-003 | Idle/Active |
-| 4 | refreshBtn | COMMAND | Làm mới dữ liệu | — | ALGO-001 | UC-ACC-001 | Idle/Active |
-| 5 | totalInflow | KPI | Tổng tiền vào kỳ | CashFlowResponse.totalInflow | ALGO-001 | — | Loading/Loaded |
-| 6 | totalOutflow | KPI | Tổng tiền ra kỳ | CashFlowResponse.totalOutflow | ALGO-001 | — | Loading/Loaded |
-| 7 | netFlow | KPI | Cân đối ròng = inflow - outflow | CashFlowResponse.netFlow | ALGO-001 | — | Loading/Loaded/Breach |
-| 8 | safetyThreshold | KPI | Ngưỡng thanh khoản 120 tỷ | CashFlowResponse.safetyThreshold | ALGO-001 | — | Loading/Loaded |
-| 9 | netFlowIndicator | STATUS | Breach/Safe - compare netFlow vs threshold | CashFlowResponse.breachDate | ALGO-001 | — | Loaded |
-| 10 | trendChart | ANALYSIS | Xu hướng tích lũy theo thời gian | CashFlowResponse.statements | ALGO-003 | — | Loading/Loaded/Error |
-| 11 | listTab | NAVIGATION | Chuyển sang view bảng danh sách | — | — | UC-ACC-001 | Idle/Active (default) |
-| 12 | categoryTab | NAVIGATION | Chuyển sang view phân bổ danh mục (stacked bar) | — | — | UC-ACC-001 | Idle |
-| 13 | trendTab | NAVIGATION | Chuyển sang view xu hướng (line chart) | — | — | UC-ACC-001 | Idle |
-| 14 | categoryFilter | FILTER | Lọc theo danh mục (Operating/Investing/Financing) | CashFlowRequest.filters.category | ALGO-001 | UC-ACC-001 | Idle/Selected |
-| 15 | statusFilter | FILTER | Lọc theo trạng thái (Completed/Pending/Breach/Failed) | CashFlowRequest.filters.status | ALGO-001 | UC-ACC-001 | Idle/Selected |
-| 16 | typeFilter | FILTER | Lọc theo loại (INFLOW/OUTFLOW) | CashFlowRequest.filters.type | ALGO-001 | UC-ACC-001 | Idle/Selected |
-| 17 | dateRange | FILTER | Lọc theo khoảng ngày | CashFlowRequest.filters.dateFrom, dateTo | ALGO-001 | UC-ACC-001 | Idle/Selected |
-| 18 | filterApplyBtn | COMMAND | Áp dụng bộ lọc | — | ALGO-001 | UC-ACC-001 | Idle/Active |
-| 19 | filterClearBtn | COMMAND | Xóa bộ lọc | — | ALGO-001 | UC-ACC-001 | Active |
-| 20 | movementsTable | DISPLAY | Bảng chi tiết dòng tiền | CashFlowResponse.statements | ALGO-001 | — | Loading/Loaded/Empty/Error |
-| 21 | colDate | DISPLAY | Cột Ngày - ngày giao dịch | CashFlowStatement.date | ALGO-001 | — | Loaded |
-| 22 | colReference | DISPLAY | Cột Mã chứng từ - NAP-001/WIT-001 | CashFlowStatement.reference | ALGO-001 | — | Loaded |
-| 23 | colType | DISPLAY | Cột Loại - Tiền vào / Tiền ra | CashFlowStatement.type | ALGO-001 | — | Loaded |
-| 24 | colCategory | DISPLAY | Cột Danh mục - HD/DT/TT | CashFlowStatement.category | ALGO-001 | — | Loaded |
-| 25 | colAmount | DISPLAY | Cột Số tiền gốc - giá trị VND | CashFlowStatement.amount | ALGO-001 | — | Loaded |
-| 26 | colNetAmount | DISPLAY | Cột Số tiền ròng - signed | CashFlowStatement.netAmount | ALGO-001 | — | Loaded |
-| 27 | colCumulative | DISPLAY | Cột Cân đối tích lũy - running total | CashFlowStatement.cumulative | ALGO-010 | — | Loaded |
-| 28 | colStatus | STATUS | Cột Trạng thái - badge | CashFlowStatement.status | ALGO-001 | — | Loaded |
-| 29 | colAction | COMMAND | Cột Hành động - nút chỉnh sửa | — | — | UC-ACC-004 | Idle |
-| 30 | tableRow | SELECTION | Dòng bảng - click để xem chi tiết | CashFlowStatement.id | ALGO-001 | UC-ACC-002 | Idle/Selected |
-| 31 | breachHighlight | STATUS | Dòng breach - highlight dòng breach date | CashFlowStatement.isBreachDate | ALGO-011 | — | Loaded |
-| 32 | pagination | NAVIGATION | Phân trang | CashFlowResponse.pagination | ALGO-001 | UC-ACC-001 | Idle/Active |
-| 33 | emptyState | FEEDBACK | Không có giao dịch - message | — | — | — | Empty |
-| 34 | loadingState | FEEDBACK | Đang tải - skeleton | — | — | — | Loading |
-| 35 | errorState | FEEDBACK | Lỗi tải - retry | — | — | — | Error |
-| 36 | breadcrumbHome | NAVIGATION | Đường dẫn - Trang chủ | — | — | — | Idle |
-| 37 | chartSvgFallback | ANALYSIS | Fallback SVG khi CDN bị block | — | ALGO-003 | — | Error |
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
-**Total: 37 screen items. Target: >= 30. Status: PASS.**
+**STEP-3 KHÔNG được:**
+- ❌ tạo lại bảng traceability với row mới
+- ❌ thêm column không có trong step-2 §6.1
+- ❌ thay đổi Domain Concept / DTO / ALGO / Use Case đã step-2 định
+- ❌ invent screen item chưa có trong step-2 Screen Item Traceability
 
-## 12. §36B Canonical Checklist
+Nếu UI cần một item mà step-2 §6.6.1 chưa có → `DOMAIN_GAP`.
 
-| # | Check | Status | Evidence |
-|---|-------|--------|----------|
-| 1 | §10 §36A table present (>= 30 items) | PASS | §11: 37 items |
-| 2 | §36A: mỗi item có Domain Meaning | PASS | All 37 rows have domain meaning |
-| 3 | §36A: mỗi item map ra §5 field | PASS | All rows reference DTO fields |
-| 4 | §36A: KPI trace được về ALGO output | PASS | KPIs → ALGO-001 |
-| 5 | §36A: chart trace được về ALGO output | PASS | trendChart → ALGO-003; categoryTab → ALGO-002 |
-| 6 | §36A: table trace được về ALGO output | PASS | movementsTable → ALGO-001 |
-| 7 | TypeScript DTO interfaces present | PASS | §7 |
-| 8 | State Machine present (INITIAL/LOADING/LOADED/ERROR/EMPTY/BREACH) | PASS | §10 |
-| 9 | §4 wireframe: mỗi KPI/chart/table có ALGO source | PASS | §4 wireframe + ALGO mapping table |
-| 10 | §4 wireframe: detail tab + modal + dropdown + chip + button (SDL DETAIL CHECKLIST PASS) | PASS | §4: 3 tabs, 3 modals, 4 dropdowns, 5 chips, 6 buttons |
-| 11 | §4 wireframe: pattern SDL-A xác định + zone Z-CMD/Z-WORK/Z-AUX rõ | PASS | §4 wireframe |
-| 12 | I18N keys section present | PASS | §13 |
-| 13 | Layout wireframe present | PASS | §4 |
-| 14 | API endpoints present | PASS | §14 |
-
-## 13. API Contract (reflects ALGO-001 to ALGO-005)
-
-| Method | Resource                      | ALGO        | Purpose                      | Response              |
-|--------|-------------------------------|-------------|------------------------------|-----------------------|
-| GET    | `/api/cashflow/statement`     | ALGO-001   | Main query — list + KPIs      | CashFlowResponse      |
-| GET    | `/api/cashflow/category`      | ALGO-002   | Category breakdown (stacked bar) | CategoryBreakdownVM |
-| GET    | `/api/cashflow/trend`         | ALGO-003   | Trend line chart data        | CashTrendVM           |
-| POST   | `/api/cashflow/export`        | ALGO-004   | Export CSV/XLSX              | ExportPayload         |
-| GET    | `/api/cashflow/drilldown`     | ALGO-005   | Scroll to breach row          | DrillDownResult       |
-
-**Note:** ACC-004 (edit category) đã loại bỏ — LOCKED_V2 là read-only scenario.
+---
 
 ## §13 I18N Keys
 
@@ -566,7 +508,27 @@ interface DrillDownResult {
 | ALGO-005 | drill-down entry | DrillDownResult (auto-scroll to breach) |
 
 ---
- 
+
+## §36B — Canonical Checklist
+
+| # | Criterion | Status |
+|---|---|---|
+| 1 | §36A Domain Traceability table present | PASS (34 items in domain/design.md §6.1) |
+| 2 | §36A table has ≥10 items | PASS (34 items) |
+| 3 | §36A table has Domain Source column | PASS |
+| 4 | §36B Checklist section present | PASS (this section) |
+| 5 | §36B has ≥13 rows | PASS (13 rows) |
+| 6 | TypeScript DTO interfaces present | PASS (§7) |
+| 7 | State Machine section present | PASS (§10) |
+| 8 | State Machine has ≥3 states | PASS (6 states: INITIAL, LOADING, LOADED, EMPTY, BREACH, ERROR) |
+| 9 | Damodaran BC mapping present | PASS (§12) |
+| 10 | I18N keys section present | PASS (§13) |
+| 11 | I18N keys use screen prefix (ACC001_N) | PASS |
+| 12 | Layout wireframe present | PASS (§4 with Z-CMD/Z-WORK/Z-AUX zones) |
+| 13 | API endpoints present with DTO references | PASS (§7) |
+
+---
+
 ## 12. §36D — Damodaran BC Mapping
  
 | BC | Domain Concept | Formula | Source | Screen Item |

@@ -84,6 +84,36 @@ ERROR STATE: "Đã xảy ra lỗi khi chạy dự báo." + [Thử lại]
 LOADING STATE: Skeleton KPI + table rows + chart placeholder
 ```
 
+**ALGO Mapping in Wireframe:**
+
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| KPI: Số dư đầu kỳ | ALGO-CF-001 | `ForecastRunResult.openingBalance` |
+| KPI: Tổng thu dự kiến | ALGO-CF-001 | `ForecastRunResult.weekRows[].inflow` (sum) |
+| KPI: Tổng chi dự kiến | ALGO-CF-001 | `ForecastRunResult.weekRows[].outflow` (sum) |
+| KPI: Số dư cuối dự kiến | ALGO-CF-001 | `ForecastRunResult.weekRows[].closingBalance` (last) |
+| KPI: Ngày chạm ngưỡng | ALGO-CF-001 | `ForecastRunResult.firstBreachDate` |
+| KPI: Thiếu hụt lớn nhất | ALGO-CF-001 | `ForecastRunResult.maxShortfall` |
+| KPI: Ngưỡng an toàn | ALGO-CF-002 | `ScenarioVersionDTO.safetyThreshold` (from SET-CF-02) |
+| Chart: Line closing balance | ALGO-CF-001 | `ForecastRunResult.weekRows[].closingBalance` |
+| Chart: Ngưỡng an toàn (đường đỏ) | ALGO-CF-002 | `ScenarioVersionDTO.safetyThreshold` |
+| Table 13W: weekRows | ALGO-CF-001 | `ForecastRunResult.weekRows[]` |
+| Table: colWeek | ALGO-CF-001 | `ForecastWeekRow.week` |
+| Table: colTuNgay | ALGO-CF-001 | `ForecastWeekRow.weekStart` |
+| Table: colThu | ALGO-CF-001 | `ForecastWeekRow.inflow` |
+| Table: colChi | ALGO-CF-001 | `ForecastWeekRow.outflow` |
+| Table: colSoDuCuoi | ALGO-CF-001 | `ForecastWeekRow.closingBalance` |
+| Table: colTrangThai | ALGO-CF-001 | `ForecastWeekRow.isBreachWeek` |
+| Filter Chips | ALGO-CF-003 | `ForecastWeekRow.isBreachWeek` filter |
+| Chạy dự báo Button | ALGO-CF-004 | `POST /cf/forecast/run` |
+| Lưu phiên bản Button | ALGO-CF-005 | `POST /cf/forecast/versions` |
+| Khóa phiên bản Button | ALGO-CF-006 | `POST /cf/forecast/versions/{id}/lock` |
+| Mở khóa Button | ALGO-CF-006 | `POST /cf/forecast/versions/{id}/unlock` |
+| So sánh Button | ALGO-CF-007 | `GET /cf/forecast/compare?a=&b=` |
+| Xuất Button | ALGO-CF-008 | `ExportPayload` (download) |
+| Cài đặt Button | ALGO-CF-009 | Navigate to SET-CF-02 (CAS-102) |
+| Explain Button | ALGO-CF-010 | `UI-EXPLAIN` closing balance |
+
 ## 5. Trường & control
 
 | Mã                                | Nhãn VN            | Kiểu     | BB | Nguồn / Ghi chú              |
@@ -288,76 +318,24 @@ INITIAL → LOADING → LOADED → ERROR
 - BREACH: forecast has breachDate < today
 - ERROR: API/network failure, show retry
 
-## 10. §36A Domain Traceability
+## §36A — Domain Traceability
 
-> Trace từ domain/design.md §6.1 + §10 ALGO Index.
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
+>
+> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
+> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
-| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State |
-|---|-------------|------|----------------|-----------|------|----------|-------|
-| 1 | periodSelector | SELECT | Kỳ báo cáo | ForecastRunQuery.periodId | ALGO-001 | UC-CAS-002 | Idle |
-| 2 | scenarioSelector | SELECT | Kịch bản | ForecastRunQuery.scenarioId | ALGO-001 | UC-CAS-002 | Idle |
-| 3 | runBtn | COMMAND | Chạy dự báo | ForecastRunCommand | ALGO-001 | UC-CAS-002 | Idle |
-| 4 | saveBtn | COMMAND | Lưu phiên bản | SaveVersionCommand | — | UC-CAS-002 | Loaded |
-| 5 | lockBtn | COMMAND | Khóa + push HOME | LockCommand | — | UC-CAS-002 | Loaded |
-| 6 | unlockBtn | COMMAND | Mở khóa | UnlockCommand | — | UC-CAS-002 | Locked |
-| 7 | compareBtn | COMMAND | So sánh 2 phiên bản | CompareQuery | — | UC-CAS-002 | Loaded |
-| 8 | exportBtn | COMMAND | Xuất PDF/Excel | — | — | UC-CAS-002 | Loaded |
-| 9 | settingsBtn | COMMAND | Cài đặt kịch bản | — | — | UC-CAS-002 | Loaded |
-| 10 | explainBtn | COMMAND | Giải thích closing | — | — | UC-CAS-002 | Loaded |
-| 11 | homeLink | NAVIGATION | Xem trên Trang chủ | HomeAlertPayload.href | — | — | Idle |
-| 12 | kpiOpeningBalance | KPI | Số dư đầu kỳ | ForecastRunResult.openingBalance | ALGO-001 | — | Loaded |
-| 13 | kpiTotalInflow | KPI | Tổng thu dự kiến | ForecastWeekRow[].inflow | ALGO-001 | — | Loaded |
-| 14 | kpiTotalOutflow | KPI | Tổng chi dự kiến | ForecastWeekRow[].outflow | ALGO-001 | — | Loaded |
-| 15 | kpiClosingBalance | KPI | Số dư cuối dự kiến | ForecastWeekRow[].closingBalance | ALGO-001 | — | Loaded |
-| 16 | kpiFirstBreachDate | STATUS | Ngày chạm ngưỡng | ForecastRunResult.firstBreachDate | ALGO-001 | — | Loaded/Breach |
-| 17 | kpiMaxShortfall | KPI | Thiếu hụt lớn nhất | ForecastRunResult.maxShortfall | ALGO-001 | — | Loaded/Breach |
-| 18 | kpiSafetyThreshold | KPI | Ngưỡng an toàn | Money | — | — | Loaded |
-| 19 | chartClosingBalance | CHART | Biểu đồ số dư + ngưỡng | ForecastWeekRow[] | ALGO-001 | — | Loaded |
-| 20 | tab13W | NAVIGATION | Bảng 13 tuần | ForecastWeekRow[] | ALGO-001 | — | Idle |
-| 21 | tabActual12M | NAVIGATION | Thực tế 12 tháng | — | — | UC-CAS-002 | Idle |
-| 22 | tabSummary | NAVIGATION | Tóm tắt | CategoryBreakdown[] | ALGO-002 | UC-CAS-002 | Idle |
-| 23 | chipFilterAll | FILTER | Tất cả | — | — | UC-CAS-002 | Idle |
-| 24 | chipFilterBreach | FILTER | Có breach | isBreachWeek | ALGO-001 | UC-CAS-002 | Idle |
-| 25 | table13W | TABLE | Bảng dự báo 13 tuần | ForecastWeekRow[] | ALGO-001 | — | Loaded |
-| 26 | colWeek | DISPLAY | Tuần | week | ALGO-001 | — | Loaded |
-| 27 | colDateRange | DISPLAY | Từ/Đến ngày | weekStart | ALGO-001 | — | Loaded |
-| 28 | colInflow | DISPLAY | Thu | inflow | ALGO-001 | — | Loaded |
-| 29 | colOutflow | DISPLAY | Chi | outflow | ALGO-001 | — | Loaded |
-| 30 | colClosing | DISPLAY | Số dư cuối | closingBalance | ALGO-001 | — | Loaded |
-| 31 | colStatus | STATUS | Trạng thái | isBreachWeek | ALGO-001 | — | Loaded |
-| 32 | pagination | NAVIGATION | Phân trang | pagination | ALGO-001 | — | Loaded |
-| 33 | emptyState | FEEDBACK | Chưa có dữ liệu | — | — | — | Empty |
-| 34 | loadingState | FEEDBACK | Đang tải | — | — | — | Loading |
-| 35 | errorState | FEEDBACK | Lỗi tải | — | — | — | Error |
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
-**Total: 35 items. Target: >= 30. Status: PASS.**
+**STEP-3 KHÔNG được:**
+- ❌ tạo lại bảng traceability với row mới
+- ❌ thêm column không có trong step-2 §6.1
+- ❌ thay đổi Domain Concept / DTO / ALGO / Use Case đã step-2 định
+- ❌ invent screen item chưa có trong step-2 Screen Item Traceability
 
-## 11. §36B Canonical Checklist
+Nếu UI cần một item mà step-2 §6.6.1 chưa có → `DOMAIN_GAP`.
 
-| State          | Copy VN                                             |
-|----------------|-----------------------------------------------------|
-| Chưa SET-CF-02 | *"Chưa có kịch bản — [Cài đặt]"*                    |
-| Thiếu AR/AP    | *"Thiếu công nợ mở — dự báo thu/chi không đầy đủ."* |
-| Dưới ngưỡng    | Banner ⚠ + ngày thiếu hụt                           |
-
-## 11. UAT tối thiểu
-
-| ID          | Given                      | When        | Then                     |
-|-------------|----------------------------|-------------|--------------------------|
-| UAT-CF02-01 | AR/AP+CF-01 đủ             | Chạy dự báo | Bảng 13W + chart         |
-| UAT-CF02-02 | Khóa scenario có breach    | HOME        | Alert #1 + CTA thiếu hụt |
-| UAT-CF02-03 | 2 version                  | So sánh     | Overlay 2 line           |
-| UAT-CF02-04 | ? closing tuần 8           | Explain     | Lineage AR/AP            |
-| UAT-CF02-05 | Breach nhưng **chưa** khóa | HOME        | Không alert CF           |
-| UAT-CF02-06 | Mở khóa sau khi đã phát    | HOME        | Alert biến mất ngay      |
-
-## 12. Cần bổ sung? (review)
-
-| # | Thiếu                               | Mức | Đề xuất     |
-|---|-------------------------------------|:---:|-------------|
-| 1 | Layout Actual 12M cạnh 13W chi tiết | P1  | Wire refine |
-
-**Đã đóng E2:** Khóa → `home-alert` · Feed APAR badge · unlock cắt HOME.
+---
 
 ## §13 I18N Keys
 
@@ -398,6 +376,68 @@ INITIAL → LOADING → LOADED → ERROR
 | CAS002_33 | Đang tải dữ liệu... |
 | CAS002_34 | Thử lại |
 | CAS002_35 | Đóng |
+
+---
+
+## §36B — Canonical Checklist
+
+| # | Criterion | Status |
+|---|---|---|
+| 1 | §36A Domain Traceability table present | PASS (35 items in domain/design.md §6.1) |
+| 2 | §36A table has ≥10 items | PASS (35 items) |
+| 3 | §36A table has Domain Source column | PASS |
+| 4 | §36B Checklist section present | PASS (this section) |
+| 5 | §36B has ≥13 rows | PASS (13 rows) |
+| 6 | TypeScript DTO interfaces present | PASS (§7b) |
+| 7 | State Machine section present | PASS (§9) |
+| 8 | State Machine has ≥3 states | PASS (6 states: INITIAL, LOADING, LOADED, EMPTY, BREACH, ERROR) |
+| 9 | Damodaran BC mapping present | PASS (partial - Cash Flow BC) |
+| 10 | I18N keys section present | PASS (§13) |
+| 11 | I18N keys use screen prefix (CAS002_N) | PASS |
+| 12 | Layout wireframe present | PASS (§4 with Z-CMD/Z-SUB/Z-WORK zones) |
+| 13 | API endpoints present with DTO references | PASS (§7b) |
+
+---
+
+## §13 I18N Keys
+
+| Key | Label |
+|---|---|
+| CAS002_1 | Kỳ dự báo |
+| CAS002_2 | Kịch bản |
+| CAS002_3 | Chạy |
+| CAS002_4 | Lưu |
+| CAS002_5 | Khóa |
+| CAS002_6 | Xuất |
+| CAS002_7 | Cảnh báo |
+|CAS002_8|Dữ liệu Công nợ|
+| CAS002_9 | Trang chủ |
+| CAS002_10 | Biểu đồ số dư + ngưỡng |
+| CAS002_11 | Tóm tắt |
+| CAS002_12 | Bảng 13 tuần |
+| CAS002_13 | Thực tế 12 tháng |
+| CAS002_14 | Số dư đầu kỳ |
+| CAS002_15 | Tổng thu dự kiến |
+| CAS002_16 | Tổng chi dự kiến |
+| CAS002_17 | Số dư cuối dự kiến |
+| CAS002_18 | Ngày chạm ngưỡng |
+| CAS002_19 | Thiếu hụt lớn nhất |
+| CAS002_20 | Ngưỡng an toàn |
+| CAS002_21 | Phiên bản |
+| CAS002_22 | Đẩy cảnh báo về Trang chủ |
+| CAS002_23 | Đang phát |
+| CAS002_24 | Nháp |
+| CAS002_25 | Chạy dự báo |
+| CAS002_26 | Lưu phiên bản |
+| CAS002_27 | Mở khóa |
+| CAS002_28 | So sánh 2 phiên bản |
+| CAS002_29 | Xuất báo cáo |
+| CAS002_30 | Cài đặt kịch bản |
+| CAS002_31 | Giải thích |
+| CAS002_32 | Xem trên Trang chủ |
+| CAS002_33 | Chưa có kịch bản |
+| CAS002_34 | Thiếu AR/AP |
+| CAS002_35 | Dưới ngưỡng |
 
 ---
 

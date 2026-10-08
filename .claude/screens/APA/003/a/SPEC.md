@@ -43,6 +43,8 @@
 
 ## 4. Bố cục (wireframe)
 
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern hiện có: `| R-fin-L-08 (Cash Application / Receipt Recording)                   |`. Zones: Z-CMD (TOP) + Z-SUB (left) + Z-WORK (center).
+
 ```
 ┌─ Header: Ghi nhận Thu ───────────────────────────────────────────────────────┐
 │ [Tạo phiếu thu]  (fn-area)                                                   │

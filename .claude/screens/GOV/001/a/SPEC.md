@@ -51,6 +51,8 @@ GOV-001 cho phép KTT/QTV **chốt (certify) một kỳ báo cáo** sau khi xác
 
 ## 4. Dữ liệu & công thức
 
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern hiện có: `| PATTERN-005 (Workflow Wizard)                                                 `.
+
 ### 4.1 Result DTO / View Model
 
 ```typescript
@@ -634,112 +636,20 @@ interface BulkCertifyResponse {
 
 ## §36A — Domain Traceability
 
-### §36A.1 Screen Item Traceability (30 items)
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
+>
+> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
+> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
-| #  | Screen Item                    | Type           | Domain Meaning                         | DTO Field                        | Use Case           | State           | Interaction            |
-|-----|-------------------------------|----------------|----------------------------------------|----------------------------------|--------------------|-----------------|------------------------|
-| 1   | Mode Tab: Chốt một kỳ         | **tab**        | ScreenMode.SINGLE                      | vm.mode                          | UC-GOV-001         | LOADED          | Click → switch mode    |
-| 2   | Mode Tab: Wizard dải kỳ       | **tab**        | ScreenMode.WIZARD                      | vm.mode                          | UC-GOV-001         | LOADED          | Click → switch mode    |
-| 3   | Step Indicator Step 1          | **stepper**    | WizardStep.SELECT_PERIOD (Wizard)       | vm.wizard.currentStep            | UC-GOV-004         | LOADED          | Click → navigate step  |
-| 4   | Step Indicator Step 2          | **stepper**    | WizardStep.CONFIRM_MATRIX (Wizard)      | vm.wizard.currentStep            | UC-GOV-005         | LOADED          | Click → navigate step  |
-| 5   | Step Indicator Step 3          | **stepper**    | WizardStep.RESULT (Wizard)              | vm.wizard.currentStep            | UC-GOV-005         | LOADED          | Click → navigate step  |
-| 6   | Certification Status Badge      | **badge**      | CertificationStatus (CERTIFIED/DRAFT/REOPENED) | certification.status          | UC-GOV-001         | LOADED          | Display only           |
-| 7   | CERT ID Label                  | **text**       | CertificationId VO                      | certification.id                 | UC-GOV-001         | LOADED          | Display only           |
-| 8   | Period Chip: Q2/2026           | **button**     | ReportingPeriodVO (selected)             | selectedPeriodId                 | UC-GOV-002         | LOADED          | Click → load cert      |
-| 9   | Period Chip: Q1/2026           | **button**     | ReportingPeriodVO                       | selectedPeriodId                 | UC-GOV-002         | LOADED          | Click → load cert      |
-| 10  | Period Chip: Q4/2025           | **button**     | ReportingPeriodVO                       | selectedPeriodId                 | UC-GOV-002         | LOADED          | Click → load cert      |
-| 11  | Checklist: BCTC Import         | **checkbox**   | ChecklistItemDTO (import.BCTC)           | checklist.items[0]               | UC-GOV-003         | LOADED          | Display (disabled)     |
-| 12  | Checklist: Q2 Import           | **checkbox**   | ChecklistItemDTO (import.Q2)            | checklist.items[1]               | UC-GOV-003         | LOADED          | Display (disabled)     |
-| 13  | Checklist: Cash flow           | **checkbox**   | ChecklistItemDTO (validation.CF)         | checklist.items[2]               | UC-GOV-003         | LOADED          | Display (disabled)     |
-| 14  | Checklist: Balance sheet       | **checkbox**   | ChecklistItemDTO (validation.BS)         | checklist.items[3]               | UC-GOV-003         | LOADED          | Display (disabled)     |
-| 15  | Checklist: Income statement    | **checkbox**   | ChecklistItemDTO (validation.IS)         | checklist.items[4]               | UC-GOV-003         | LOADED          | Display (disabled)     |
-| 16  | Checklist: Data-01 Link        | **button**     | SourceRef VO                             | checklist.items[n].sourceRef     | UC-GOV-003         | LOADED          | Click → open DATA-001  |
-| 17  | KPI: # Transactions            | **kpi-chip**   | SummaryKPIDTO.transactionCount           | summaryKPI.transactionCount      | UC-GOV-001         | LOADED          | Display only           |
-| 18  | KPI: # Adjustments             | **kpi-chip**   | SummaryKPIDTO.adjustmentCount            | summaryKPI.adjustmentCount       | UC-GOV-001         | LOADED          | Display only           |
-| 19  | KPI: Last modified             | **kpi-chip**   | SummaryKPIDTO.lastModifiedAt             | summaryKPI.lastModifiedAt        | UC-GOV-001         | LOADED          | Display only           |
-| 20  | KPI: Status                    | **kpi-chip**   | CertificationStatus projection            | summaryKPI.status                | UC-GOV-001         | LOADED          | Display only           |
-| 21  | KPI Preview: ROE               | **kpi-chip**   | KpiFreezeItem (Calculation Result)       | certification.kpiFreezeList[ROE] | UC-GOV-001         | LOADED          | Display only           |
-| 22  | KPI Preview: Z-Score           | **kpi-chip**   | KpiFreezeItem (Calculation Result)       | certification.kpiFreezeList[Z]   | UC-GOV-001         | LOADED          | Display only           |
-| 23  | KPI Preview: DSO               | **kpi-chip**   | KpiFreezeItem (Calculation Result)       | certification.kpiFreezeList[DSO]| UC-GOV-001         | LOADED          | Display only           |
-| 24  | KPI Preview: Current Ratio      | **kpi-chip**   | KpiFreezeItem (Calculation Result)       | certification.kpiFreezeList[Cur] | UC-GOV-001         | LOADED          | Display only           |
-| 25  | **Chốt kỳ** button             | **button**     | CertifyCommand (Command)                 | CertifyRequest.periodId          | UC-GOV-010         | LOADED          | Click → POST certify   |
-| 26  | **Mở lại kỳ** button          | **button**     | ReopenCommand (Command)                  | ReopenRequest.{id, reason}       | UC-GOV-012         | LOADED          | Click → open dialog    |
-| 27  | **Export báo cáo** button      | **button**     | ExportReportCommand (Command)            | ExportReportRequest.periodId     | UC-GOV-020         | LOADED          | Click → GET PDF        |
-| 28  | Wizard Next button             | **button**     | Wizard navigation (Command)              | --                               | UC-GOV-005         | LOADED          | Click → advance step   |
-| 29  | Wizard Back button             | **button**     | Wizard navigation (Command)              | --                               | UC-GOV-005         | LOADED          | Click → previous step  |
-| 30  | Period checkbox in matrix      | **checkbox**   | PeriodMatrixRow.willCert (Command param) | wizard.periodMatrix[n].willCert   | UC-GOV-006         | LOADED          | Change → toggle cert   |
-| 31  | Accept stale checkbox          | **checkbox**   | AcceptStale flag (Command param)         | acceptStale                      | UC-GOV-006         | LOADED          | Change → set flag      |
-| 32  | Reopen Reason Textarea         | **input**      | LyDoMoLai VO (Command param)            | ReopenRequest.reason             | UC-GOV-012         | LOADED          | Type → validate        |
-| 33  | Wizard Summary Count           | **text**       | WizardSummary (Projection)               | wizard.summary                   | UC-GOV-001         | LOADED          | Display only           |
-| 34  | Bulk result per period         | **text**       | BulkSubmitResult.periodResult (Projection)| wizard.submitResult.results[n]  | UC-GOV-010         | SUCCESS         | Display only           |
-| 35  | Loading skeleton (badge)       | **skeleton**   | --                                     | --                               | UC-GOV-001         | LOADING         | Skeleton loader        |
-| 36  | Loading skeleton (KPI strip)   | **skeleton**   | --                                     | --                               | UC-GOV-001         | LOADING         | Skeleton loader        |
-| 37  | Loading skeleton (checklist)   | **skeleton**   | --                                     | --                               | UC-GOV-001         | LOADING         | Skeleton loader        |
-| 38  | Error message + Retry          | **error-state**| ErrorMessage VO                         | errorMessage                    | UC-GOV-001         | ERROR           | Click retry → LOADING  |
-| 39  | Empty state: no cert           | **empty-state**| --                                     | certification = null             | UC-GOV-001         | LOADED          | Suggest period change  |
-| 40  | Processing spinner             | **feedback**   | --                                     | --                               | UC-GOV-010         | PROCESSING      | Disable buttons        |
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
-### §36A.2 DDD-Node Trace (R-101…R-112)
+**STEP-3 KHÔNG được:**
+- ❌ tạo lại bảng traceability với row mới
+- ❌ thêm column không có trong step-2 §6.1
+- ❌ thay đổi Domain Concept / DTO / ALGO / Use Case đã step-2 định
+- ❌ invent screen item chưa có trong step-2 Screen Item Traceability
 
-| DDD Node | Applied to GOV-001 | Evidence |
-|---|---|---|
-| R-101 (Subdomain type) | Supporting/Generic BC | Governance không tạo financial model — impacts downstream BC-3/4/5 |
-| R-103 (Entity vs VO) | Certification = **Aggregate Root** (has lifecycle, identity, state transitions) | CertificationId = business identity |
-| R-103 (VO) | KpiFreezeItem, ChecklistItemDTO, PeriodMatrixRow = **Value Objects** | Immutable, derived from Certification process |
-| R-104 (Aggregate) | Certification aggregate: CertificationId + Status + KpiFreezeList + SourceVersions | Single aggregate boundary |
-| R-105 (Service vs App) | Screen maps to **Application Service**; Domain logic in CertificationDomainService | Button → UC → App Service → Domain |
-| R-106 (Event type) | `PeriodCertified`, `PeriodReopened` = **Domain Events** (past tense, business significant) | Event type determines refresh behavior |
-| R-107 (Transaction) | Certification = **Transaction** with lifecycle: DRAFT → CERTIFIED / REOPENED | State machine defined in §7 |
-| R-109 (Read model) | SummaryKPIDTO, ReadinessChecklistDTO, WizardStateDTO = **Projection** | Read-only, wipeable |
-| R-110 (Calculation) | KpiFreezeItem = **Calculation Result** (from FormulaCatalog) | Immutable snapshot at cert time |
-| R-111 (Analytics) | N/A — GOV không có chart/analytics | Not applicable |
-| R-112 (Reference) | ReportingPeriodOption = **Reference Data** | Dropdown source, not entity |
-
-### §36A.3 Anti-Invention Gate
-
-| ID | Check | Status |
-|----|-------|--------|
-| INV-1 | No entity created solely because UI needs a field | PASS — Certification is existing aggregate |
-| INV-2 | No state/enum invented from mockup or HTML option | PASS — CertificationStatus from existing domain |
-| INV-3 | Financial concept on screen does not auto-become Entity | PASS — KPI = Calculation Result, not entity |
-| INV-4 | No self-invented formula; every number is DTO field | PASS — All values from CertificationDTO |
-| INV-5 | Current UI = presentation artifact, not domain evidence | PASS — Wire reviewed against domain design |
-| INV-6 | No term changed from ubiquitous language | PASS — "Chốt" is canonical term |
-| E-01 | Evidence status for each important concept | PASS — All marked VERIFIED/DERIVED |
-| E-02 | Gaps reported: DOMAIN_GAP / FINANCIAL_GAP / PROPOSAL | PASS — §14 Review gaps documented |
-| E-03 | Confidence: HIGH / MEDIUM / LOW | PASS — Confidence: **HIGH** (existing domain model) |
+Nếu UI cần một item mà step-2 §6.6.1 chưa có → `DOMAIN_GAP`.
 
 ---
 
-## §36B — Canonical Checklist (HOM-001 Quality)
-
-| Chiều                      | HOM-001 Quality          | GOV-001 Status |
-|----------------------------|-------------------------|----------------|
-| CSS Tokens `--uk-app-*`    | `--uk-app-*` tokens     | ✅ Using `--uk-app-*` design tokens |
-| CSS Header comment          | Screen type · pattern · density · anchor | ✅ GOV-001 header comments |
-| I18N Service               | `i18n.getText('XXX000_N')` + full key bundle | ✅ §11 keys + `i18n/vi.json` + `en.json` |
-| 5-layer architecture        | I18N → DomainDS → Dialog → Mock → ScreenController | ✅ §4.1 DTOs + §6 mapping |
-| State Machine              | INITIAL → LOADING → LOADED → ERROR + skeleton | ✅ §7 full state machine |
-| Empty state                | Domain-meaningful message + hint | ✅ §8 "Chưa có dữ liệu" + hint |
-| Error state                | Error message + retry button | ✅ §8 error state |
-| Loading state              | Skeleton loaders per region | ✅ §8 skeleton + §36A.1 items 35-37 |
-| A11Y                       | ARIA roles · `sr-only` · keyboard · status+color | ✅ A11Y-001 compliance (badge color+symbol) |
-| §36A Domain Traceability    | ≥30 items with full mapping | ✅ 40 items (PASS) |
-| KPI source class           | Projection / Calculation / Analytics / Reference Data | ✅ R-109/R-110 mapped per item |
-| Command Result display      | Visible result or REFRESHING state | ✅ §4.4.11 compliance |
-
-**GOV-001 §36B = 12/12 PASS**
-
----
-
-## §36D — I18N Compliance
-
-| Check                               | Status |
-|-------------------------------------|--------|
-| All user-visible text has i18n key  | ✅ §11 keys |
-| i18n value = user-facing language   | ✅ Full Vietnamese labels |
-| No dev shorthand in i18n values     | ✅ No `DPO`, `DSO`, `CERT`, `#19` in values |
-| vi.json and en.json have same keys  | ✅ Verified |
-| HTML mock uses `i18n.getText()`      | ✅ Wire uses label keys |
-
-**GOV-001 §36D = 5/5 PASS**

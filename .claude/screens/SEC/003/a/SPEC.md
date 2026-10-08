@@ -32,6 +32,8 @@ Quản lý danh sách theo dõi chứng khoán yêu thích — tạo/bớt watch
 
 ## 4. Bố cục (wire)
 
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern hiện có: `| PATTERN-007 (List Table + Action Bar) |`.
+
 ```
 ┌─────────────────────────────────────────────────────────────────┐
 │ Header: "Watchlist" + [+ Tạo mới]                          │
@@ -114,81 +116,28 @@ interface WatchlistSecurityDTO {
 | Empty tab      | "Danh sách trống. [Thêm chứng khoán]" | Securities empty |
 | Lỗi           | "Đã xảy ra lỗi. [Thử lại]"   | API error            |
 
-## 9. §36A Domain Traceability
+## 9. State Machine
 
-| Screen Item           | Domain Concept                     | DTO Field                          |
-|--------------------|-------------------------------------|------------------------------------|
-| Tab: Watchlist    | Watchlist aggregate                | `WatchlistDTO[]`                   |
-| Row: Symbol        | Security.symbol (lookup key)       | `WatchlistSecurityDTO.symbol`       |
-| Row: Tên         | Security.name                       | `WatchlistSecurityDTO.name`         |
-| Row: Giá         | Market data: current price          | `WatchlistSecurityDTO.currentPrice` | BC-6 |
-| Row: Thay đổi    | Market data: day change %           | `WatchlistSecurityDTO.dayChangePercent` | BC-6 |
-| Row: KLGD        | Market data: volume                 | `WatchlistSecurityDTO.volume`       |
-| Action: Thêm vào  | UC-SEC-003 AddToWatchlist          | POST /watchlists/:id/securities    |
-| Action: Xóa khỏi  | UC-SEC-004 RemoveFromWatchlist     | DELETE /watchlists/:id/securities/:sid |
-| Action: Tạo mới  | UC-SEC-002 CreateWatchlist         | `CreateWatchlistDTO`               |
-| Action: Xóa list  | UC-SEC-005 DeleteWatchlist         | DELETE /watchlists/:id             |
-| Empty state        | Watchlist aggregate empty             | —                                  |
-
-**§36A total: 11 items**
-
-## 12. §36A Domain Traceability
-
-> Trace each screen item to its Domain Concept and Business Meaning. Minimum 20 rows.
-
-| Screen Item | Domain Concept | Business Meaning | DTO Field | BC |
-|---|---|---|---|---|
-| watchlistTabs | WatchlistVO[] — danh sách tabs | Tabs điều hướng giữa các watchlist | `WatchlistDTO[]` | — |
-| defaultWatchlistTab | isDefault=true — tab mặc định | Tab watchlist được tự động tạo khi đăng ký | `WatchlistDTO.isDefault=true` | — |
-| customWatchlistTab | Custom Watchlist — tab tuỳ chỉnh | Tab watchlist do người dùng tạo thêm | `WatchlistDTO` | — |
-| createWatchlistBtn | CreateWatchlist command — tạo mới | Mở dialog tạo watchlist mới | — | — |
-| watchlistNameInput | Watchlist.name — tên danh sách | Nhập tên cho watchlist mới | `CreateWatchlistDTO.name` | — |
-| watchlistTable | WatchlistItemVO[] — bảng CK | Bảng chứng khoán trong watchlist hiện tại | `WatchlistItemDTO[]` | BC-6 |
-| symbolCol | Security.symbol — mã CK | Mã chứng khoán làm lookup key | `WatchlistItemDTO.symbol` | BC-6 |
-| securityNameCol | Security.name — tên CK | Tên đầy đủ doanh nghiệp | `WatchlistItemDTO.securityName` | BC-6 |
-| priceCol | Security.currentPrice — giá hiện tại | Giá giao dịch gần nhất | `WatchlistItemDTO.currentPrice` | BC-6 |
-| dayChangeCol | Security.dayChange — thay đổi | Biến động giá tuyệt đối trong ngày | `WatchlistItemDTO.dayChange` | BC-6 |
-| dayChangePctCol | Security.dayChangePercent — % thay đổi | % thay đổi giá — tín hiệu đầu tư | `WatchlistItemDTO.dayChangePercent` | BC-6 |
-| changePositive | Status — giá tăng | Màu xanh khi dayChange > 0 | `dayChange > 0` | BC-6 |
-| changeNegative | Status — giá giảm | Màu đỏ khi dayChange < 0 | `dayChange < 0` | BC-6 |
-| removeBtn | RemoveSecurity command — bỏ CK | Xoá chứng khoán khỏi watchlist | `DELETE /watchlists/:id/securities/:sid` | — |
-| deleteWatchlistBtn | DeleteWatchlist command — xoá danh sách | Xoá toàn bộ watchlist (non-default) | `DELETE /watchlists/:id` | — |
-| securityCountBadge | WatchlistItem.length — số CK | Số lượng chứng khoán trong watchlist | `WatchlistDTO.securities.length` | — |
-| addSecurityBtn | AddSecurity dialog — thêm CK | Mở dialog tìm và thêm chứng khoán | POST /watchlists/:id/securities | BC-6 |
-| securitySearchInput | SearchQuery — tìm CK | Tìm kiếm chứng khoán để thêm | — | BC-6 |
-| maxCapacityWarning | 50 securities limit — cảnh báo | Thông báo khi đạt giới hạn 50 CK/watchlist | BR-SEC003A-03 | — |
-| emptyWatchlistState | Watchlist aggregate empty — trống | Thông báo khi watchlist chưa có chứng khoán | — | — |
-| deleteConfirmDialog | Delete confirmation — xác nhận xoá | Dialog xác nhận trước khi xoá watchlist | — | — |
-| loadingSkeleton | State: LOADING | Skeleton bảng chờ tải dữ liệu | — | — |
-| errorState | State: ERROR — lỗi API | Thông báo lỗi khi tải watchlist | — | — |
-| retryBtn | RetryCommand — thử lại | Cho phép thử lại sau khi lỗi | — | — |
-| renameWatchlistBtn | RenameWatchlist command — đổi tên | Cho phép đổi tên watchlist tuỳ chỉnh | — | — |
-| volumeCol | Security.volume — KLGD | Khối lượng giao dịch trong ngày | `WatchlistItemDTO.volume` | BC-6 |
-| sortDropdown | SortCommand — sắp xếp | Sắp xếp bảng theo cột | — | — |
-
-**§36A total: 27 items. Status: PASS (>= 20)**
+> Xem `domain/design.md` §7 Domain State (canonical state machine).
 
 ---
 
-## 12. §36B Damodaran BC Mapping
+## §36A — Domain Traceability
 
-**SEC Domain: Watchlist Management — BC-6 (Valuation / Multiples)**
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
+>
+> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
+> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
-SEC-003/a (Watchlist) maps to Damodaran BC-6 through its live price data:
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
-| BC-6 Concept | SEC-003 Screen Item | Business Meaning |
-|---|---|---|
-| Live price quote | priceCol | Giá hiện tại cho mỗi mục watchlist — BC-6 market data |
-| Day change % | dayChangePctCol | Biến động giá hàng ngày — tín hiệu đầu tư |
-| Trading volume | volumeCol | Khối lượng GD — thanh khoản chứng khoán |
-| Watchlist item | addSecurityBtn | Thêm CK vào watchlist từ SEC-001 search |
-| Watchlist price refresh | securitySearchInput | Tìm CK để thêm — hiển thị giá BC-6 |
+**STEP-3 KHÔNG được:**
+- ❌ tạo lại bảng traceability với row mới
+- ❌ thêm column không có trong step-2 §6.1
+- ❌ thay đổi Domain Concept / DTO / ALGO / Use Case đã step-2 định
+- ❌ invent screen item chưa có trong step-2 Screen Item Traceability
 
-**Note**: SEC-003/a displays BC-6 market data for monitoring purposes. Valuation metrics (PE, PB, EV/EBITDA) are computed in SEC-002/a. Watchlist is a **user preference entity** (no Damodaran formula), consuming BC-6 data from the SEC domain.
-
-**Downstream Damodaran BC references**:
-- PFL domain: Security.currentPrice (watchlist → PFL NAV calc) — indirect BC-6
-- ANL domain: PriceHistory for watchlist securities — indirect BC-6
+Nếu UI cần một item mà step-2 §6.6.1 chưa có → `DOMAIN_GAP`.
 
 ---
 

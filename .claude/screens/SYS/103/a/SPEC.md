@@ -33,6 +33,8 @@
 
 ## 4. Bố cục (wire)
 
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern hiện có: `| PATTERN-006 (Form with Sections) |`.
+
 ```
 ┌─ Ngân hàng — nguồn thanh khoản ──────────────────────────────────────────────────┐
 │ [Mở cấu hình chi tiết SET-CF-01]                                                 │
@@ -97,17 +99,11 @@ interface CashFlowAccountDTO {
 | Chưa SET-CF-01 | *"Chưa có tài khoản — [Cấu hình CF]"* | No accounts configured |
 | API error        | "Đã xảy ra lỗi khi lưu. [Thử lại]" | Operation failed      |
 
-## 9. §36A Domain Traceability
+## 9. State Machine
 
-| Screen Item               | Domain Concept                | DTO Field                            |
-|--------------------------|------------------------------|-------------------------------------|
-| Link: Cấu hình chi tiết | Navigation to SET-CF-01       | —                                   |
-| Dropdown: TK mặc định   | Default CashFlowAccount FK     | `BankDefaultSettingsDTO.defaultAccountId` |
-| Button: Mở SET-CF-01   | Navigate to SET-CF-01         | —                                   |
-| Button: Lưu              | UC-SYS-002 SaveBankDefault    | `UpdateBankDefaultSettingsDTO`       |
-| Button: Hủy              | Discard action                 | —                                   |
+> Xem `domain/design.md` §7 Domain State (canonical state machine).
 
-**§36A total: 5 items**
+---
 
 ## 10. §36B Canonical Checklist
 

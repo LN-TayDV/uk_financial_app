@@ -32,6 +32,8 @@ Modal xuất báo cáo dòng tiền — cho phép người dùng chọn định 
 
 ## 4. Bố cục (wire)
 
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern hiện có: `| R-fin-M-03 (Export Modal)         |`.
+
 Modal xuất báo cáo với 3 phần: (1) chọn định dạng PDF/Excel/CSV/JSON, (2) khoảng ngày tùy chọn, (3) nút Hủy/Bắt đầu xuất. Sau khi xuất thành công hiển thị file info + nút Tải file.
 
 ## 5. Trường & control
@@ -94,30 +96,11 @@ interface ExportResponse {
 | INV-EXP-005 | downloadUrl expires after 1 hour | "Liên kết đã hết hạn — vui lòng tạo lại" |
 | INV-EXP-006 | Minimum 1 record to export | "Không có dữ liệu trong khoảng đã chọn" |
 
-## 9. §36A Domain Traceability
+## 9. State Machine
 
-| Screen Item | Domain Concept | Business Meaning | DTO Field | BC |
-|---|---|---|---|---|
-| Modal title | CashFlowExport | "Xuất báo cáo dòng tiền" | — | — |
-| Format: PDF | ExportFormat | Định dạng PDF | `ExportRequest.format` | — |
-| Format: Excel | ExportFormat | Định dạng Excel (.xlsx) | `ExportRequest.format` | — |
-| Format: CSV | ExportFormat | Định dạng CSV | `ExportRequest.format` | — |
-| Format: JSON | ExportFormat | Định dạng JSON | `ExportRequest.format` | — |
-| Date from | ExportRequest.dateFrom | Ngày bắt đầu filter (optional) | `ExportRequest.dateFrom` | — |
-| Date to | ExportRequest.dateTo | Ngày kết thúc filter (optional) | `ExportRequest.dateTo` | — |
-| Date error | INV-EXP-002 | Lỗi dateFrom > dateTo | — | — |
-| Date hint | INV-EXP-003 | Gợi ý chọn trong kỳ tài chính | — | — |
-| Record estimate | ExportResponse.recordCount | Ước tính số bản ghi | `ExportResponse.recordCount` | — |
-| Size warning | INV-EXP-004 | Cảnh báo dữ liệu quá lớn | — | — |
-| Confirm button | ExportCashFlow command | Bắt đầu tạo file | `ExportRequest` | — |
-| Cancel button | Modal close | Hủy bỏ export | — | — |
-| Processing indicator | CashFlowExportRequested | Đang tạo file | — | — |
-| Download button | ExportResponse.downloadUrl | Tải file đã tạo | `ExportResponse.downloadUrl` | — |
-| File info | ExportResponse | Tên file, số bản ghi, thời hạn | `ExportResponse.fileName`, `.recordCount`, `.expiresAt` | — |
-| Success state | CashFlowExportCompleted | File sẵn sàng tải | `ExportResponse` | — |
-| Error state | CashFlowExportFailed | Lỗi xuất file | — | — |
+> Xem `domain/design.md` §7 Domain State (canonical state machine).
 
-**§36A total: 18 items. Target: >= 15. Status: PASS.**
+---
 
 ## 10. §36B — 10-Item Canonical Checklist
 

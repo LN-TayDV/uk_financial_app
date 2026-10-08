@@ -31,6 +31,8 @@ Trang cấu hình toàn bộ module APAR — thiết lập ngưỡng stale (FRES
 
 ## 4. Bố cục (wire)
 
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern hiện có: `| R-fin-L-09 (Form-based Config)     |`.
+
 Trang settings với 4 phần: (1) Ngưỡng stale — 3 input fields cho FRESH/WARNING/STALE days; (2) Aging Buckets — table với 5 rows (CURRENT read-only, PD1_30/31_60/61_90 editable, PD90P read-only); (3) Notifications — toggles cho dashboard badge và email on breach + recipients input; (4) Defaults — credit limit và payment days inputs. Nút Lưu/Hủy/Đặt lại mặc định ở header.
 
 ## 5. Trường & control
@@ -143,37 +145,11 @@ interface AgingBucketDefinitionDto {
 | BR-102-14 | `defaultCreditLimit >= 0` | CRITICAL |
 | BR-102-15 | `defaultPaymentDays ∈ [1, 365]` | CRITICAL |
 
-## 9. §36A Domain Traceability
+## 9. State Machine
 
-| Screen Item | Domain Concept | Business Meaning | DTO Field | BC |
-|---|---|---|---|---|
-| Page title | APARSettings | "Cấu hình APAR" | — | — |
-| Save button | SaveSettings command | Lưu tất cả cấu hình | `UpsertAPARSettingsDto` | — |
-| Cancel button | Revert | Hủy thay đổi | — | — |
-| Reset button | ResetToDefaults command | Đặt lại mặc định hệ thống | — | — |
-| Section: Stale Thresholds | StaleThresholds | Cài đặt ngưỡng stale | — | — |
-| FRESH days input | StaleThresholds.freshMaxDays | Số ngày làm việc cho FRESH (≥ 0) | `.staleThresholds.freshMaxDays` | BR-102-02 |
-| WARNING days input | StaleThresholds.warningMaxDays | Số ngày làm việc cho WARNING | `.staleThresholds.warningMaxDays` | BR-102-01 |
-| STALE days input | StaleThresholds.staleMaxDays | Số ngày làm việc cho STALE | `.staleThresholds.staleMaxDays` | BR-102-01 |
-| Ordering indicator | BR-102-01 | Kiểm tra thứ tự FRESH < WARNING < STALE | — | BR-102-01 |
-| Section: Aging Buckets | AgingBucketDefinition[] | Bảng định nghĩa aging buckets | — | — |
-| CURRENT bucket | AgingBucketDefinition | Trong hạn (maxDays = 0, READONLY) | `.agingBuckets[0]` | BR-102-09 |
-| PD1_30 bucket | AgingBucketDefinition | 1–30 ngày quá hạn | `.agingBuckets[1]` | BR-102-11 |
-| PD31_60 bucket | AgingBucketDefinition | 31–60 ngày quá hạn | `.agingBuckets[2]` | BR-102-11 |
-| PD61_90 bucket | AgingBucketDefinition | 61–90 ngày quá hạn | `.agingBuckets[3]` | BR-102-11 |
-| PD90P bucket | AgingBucketDefinition | Trên 90 ngày quá hạn (maxDays = -1, READONLY) | `.agingBuckets[4]` | BR-102-10 |
-| Bucket overlap error | BR-102-08 | Lỗi overlapping bucket ranges | — | BR-102-08 |
-| Section: Notifications | NotificationSettings | Cài đặt thông báo | — | — |
-| Dashboard badge toggle | NotificationSettings.dashboardBadge | Hiển thị badge khi stale | `.notificationSettings.dashboardBadge` | — |
-| Email on breach toggle | NotificationSettings.emailOnBreach | Gửi email khi breach | `.notificationSettings.emailOnBreach` | BR-102-12 |
-| Recipients input | NotificationSettings.recipients | Danh sách email nhận | `.notificationSettings.recipients` | BR-102-13 |
-| Section: Defaults | DefaultParameters | Giá trị mặc định cho partner mới | — | — |
-| Default credit limit input | DefaultParameters.defaultCreditLimit | Hạn mức tín dụng mặc định (VND) | `.defaultParameters.defaultCreditLimit` | BR-102-14 |
-| Default payment days input | DefaultParameters.defaultPaymentDays | Kỳ hạn thanh toán mặc định (ngày) | `.defaultParameters.defaultPaymentDays` | BR-102-15 |
-| Success toast | APARSettingsUpdated event | "Cấu hình đã được lưu" | — | — |
-| Error banner | BR-102-* validation | Lỗi validation + field-level errors | — | — |
+> Xem `domain/design.md` §7 Domain State (canonical state machine).
 
-**§36A total: 25 items. Target: >= 20. Status: PASS.**
+---
 
 ## 10. §36B — 10-Item Canonical Checklist
 

@@ -29,6 +29,8 @@ Tính NPV, IRR, thời gian hoàn vốn cho dự án đầu tư — lãi suất 
 
 ## 4. Bố cục (wire)
 
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Chọn pattern phù hợp từ §VII (SDL-A…I) dựa trên task.
+
 ```
 ┌─ Thông tin dự án ────────────────────┬─ Kết quả ──────────────────────────────┐
 │ Tên dự án *                          │ NPV:  +3,2 tỷ ₫  ✓ Khả thi             │

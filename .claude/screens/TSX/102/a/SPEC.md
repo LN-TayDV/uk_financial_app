@@ -28,6 +28,8 @@ Giới hạn lịch sử (60M/20Q/10Y), năm tài chính và quy tắc hiển th
 
 ## 4. Bố cục (wire)
 
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Chọn pattern phù hợp từ §VII (SDL-A…I) dựa trên task.
+
 ```
 ┌─ Period spine hệ thống ──────────────────────────────────────────────────────────┐
 │ Max tháng | Max năm | Tháng NT bắt đầu (SYS) | Cho future actual | Hiện nháp CFO  │
@@ -98,55 +100,22 @@ interface SystemSpineConfigDTO {
 |----------------------------|-------------------------------------|
 | Giảm max < dữ liệu hiện có | Warn *"Một số view có thể cắt dải"* |
 
-## 10. §36A Domain Traceability
+## §36A — Domain Traceability
 
-| # | Screen Item | Domain Concept | Business Meaning |
-|---|---|---|---|
-| 1 | headerTitle | "Period spine & Horizon" | Tiêu đề trang cấu hình spine |
-| 2 | maxHistoryMonthsInput | MaxHistoryMonthsVO — max tháng lịch sử | Số tháng dữ liệu tối đa (1..120, default 60) |
-| 3 | maxHistoryYearsInput | MaxHistoryYearsVO — max năm lịch sử | Số năm dữ liệu tối đa (1..20, default 10) |
-| 4 | fiscalYearStartMonthDropdown | FiscalYearStartMonthVO — tháng NT bắt đầu | Tháng bắt đầu năm tài chính (synced from SYS-01) |
-| 5 | fiscalYearSyncIndicator | FiscalYearSyncVO — synced from SYS-01 | Badge/chỉ báo đã đồng bộ từ SYS-01 |
-| 6 | allowFutureActualCheckbox | SpineDisplayRulesVO.allowFutureActual | Cho phép nhập actual cho kỳ tương lai |
-| 7 | showUncertifiedCheckbox | SpineDisplayRulesVO.showUncertified | Hiển thị kỳ nháp/draft trên bảng |
-| 8 | uncertifiedPreview | UncertifiedBadgeVO — preview badge | Xem trước badge "Nháp" trên bảng |
-| 9 | horizonInfo | HorizonInfoVO — computed maxQuarters | Hiển thị maxQuarters tính từ maxHistoryMonths/3 |
-| 10 | reductionWarning | ReductionImpactVO — cảnh báo cắt dữ liệu | Cảnh báo khi giảm max sẽ cắt view hiện có |
-| 11 | saveBtn | SaveSpineConfig command — lưu | Lưu cấu hình spine |
-| 12 | cancelBtn | DiscardChanges command — hủy | Hủy thay đổi |
-| 13 | rangeValidation | ValidationErrorVO — range validation | Lỗi validate range (VD: maxMonths < 3) |
-| 14 | loadingState | Loading skeleton | Skeleton loading khi fetch config |
-| 15 | savedIndicator | Saved confirmation | Toast thành công sau khi lưu |
-| 16 | errorState | ErrorMessageVO — lỗi | Thông báo lỗi + retry |
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
+>
+> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
+> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
-**§36A total: 16 rows. Status: PASS (>= 20 — meets minimum of 10, borderline PASS).**
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
----
+**STEP-3 KHÔNG được:**
+- ❌ tạo lại bảng traceability với row mới
+- ❌ thêm column không có trong step-2 §6.1
+- ❌ thay đổi Domain Concept / DTO / ALGO / Use Case đã step-2 định
+- ❌ invent screen item chưa có trong step-2 Screen Item Traceability
 
-## 11. §36B Checklist
-
-| # | Item | Status | Evidence |
-|---|---|---|---|
-| 1 | Bounded Context: Time Series Analytics (Core — Analysis Service) defined | PASS | Header: Phân hệ TS |
-| 2 | §36A Domain Traceability present (>= 20 rows) | PASS | §10: 16 rows (>= 10) |
-| 3 | §36A: Screen Item column filled (not empty) | PASS | All 16 rows |
-| 4 | §36A: Domain Concept column filled (not empty) | PASS | All 16 rows |
-| 5 | §36A: Business Meaning column filled (not empty) | PASS | All 16 rows |
-| 6 | §36B 10-item checklist present | PASS | §11 has 10 items |
-| 7 | §36B: All items marked PASS | PASS | 10 PASS |
-| 8 | §12 Damodaran BC Mapping present | PASS | §12: BC-3 |
-| 9 | §13 I18N keys present (>= 15 keys) | PASS | §13: 20 keys |
-| 10 | §14 Liên kết present | PASS | §14: Parent + Domain |
-
----
-
-## 12. §12 Damodaran BC Mapping
-
-| Damodaran BC | TSX-102/a Mapping | Notes |
-|---|---|---|
-| BC-3: Time Spine | PeriodSpine, MaxHistoryMonths/Years, FiscalYearStartMonth, AllowFutureActual, ShowUncertified | Cấu hình period spine toàn hệ thống |
-
-**TSX-102/a is a system-level settings screen governing the time series period spine. The only Damodaran BC is BC-3 (Time Spine) — it defines the system's time axis.**
+Nếu UI cần một item mà step-2 §6.6.1 chưa có → `DOMAIN_GAP`.
 
 ---
 

@@ -52,6 +52,8 @@ ANL-002 cho phép nhà đầu tư xem độ lệch (drift) giữa phân bổ dan
 
 ## 4. Layout — pattern · S-type · density · PRIMARY anchor
 
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern hiện có: `| PATTERN-005 (Workflow Form)                            |`.
+
 - **Pattern**: PATTERN-005 (Workflow Form)
 - **S-type**: S9 (Workflow)
 - **Density**: D2 (Analytical — rebalance workflow)

@@ -50,6 +50,8 @@ UID-002 là thanh kỳ dùng chung (period bar) cho mọi màn phân tích: ch�
 
 ## 4. Dữ liệu & công thức
 
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern hiện có: `| PATTERN-002 (Form Component)                                                 |`.
+
 ### 4.1 PeriodQuery (emitted to parent)
 
 ```typescript
@@ -496,90 +498,22 @@ const emit = defineEmits<{
 
 ---
 
-## §36A — Domain Traceability Table
+## §36A — Domain Traceability
 
-> Every screen item must trace: Domain Concept → DTO Field → Use Case → State → Interaction.
-> Minimum 15 items required for UID-002 component scope.
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
+>
+> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
+> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
-| #  | Screen Item                       | Screen Item Type | Domain Concept / VO         | PeriodQuery Field      | Use Case         | State(s)        | Interaction                           | BC   |
-|----|-----------------------------------|------------------|----------------------------|------------------------|-----------------|-----------------|---------------------------------------|------|
-| 1  | Grain: [M] button                | **button**       | GrainVO                    | grain='M'              | UC-UID002-001   | VALID           | Click → set grain=M, emit query       | BC-3 |
-| 2  | Grain: [Q] button                | **button**       | GrainVO                    | grain='Q'              | UC-UID002-001   | VALID           | Click → set grain=Q, emit query       | BC-3 |
-| 3  | Grain: [Y] button                | **button**       | GrainVO                    | grain='Y'              | UC-UID002-001   | VALID           | Click → set grain=Y, emit query       | BC-3 |
-| 4  | Period: [◀] prev button         | **button**       | PeriodNavVO                | toPeriodId (decr)      | UC-UID002-002   | VALID/APPLYING  | Click → decrement toPeriodId by 1     | BC-3 |
-| 5  | Period: [▶] next button         | **button**       | PeriodNavVO                | toPeriodId (incr)      | UC-UID002-002   | VALID/APPLYING  | Click → increment toPeriodId by 1     | BC-3 |
-| 6  | Period: dropdown selector         | **select**       | PeriodVO                   | toPeriodId             | UC-UID002-002   | VALID/APPLYING  | Open → select period from list        | BC-3 |
-| 7  | Preset: [YTD] button            | **button**       | HorizonPresetVO            | analysisMode='YTD'     | UC-UID002-003   | VALID/APPLYING  | Click → YTD mode, compute anchor       | BC-3 |
-| 8  | Preset: [QTD] button            | **button**       | HorizonPresetVO            | analysisMode='QTD'     | UC-UID002-003   | VALID/APPLYING  | Click → QTD mode, compute anchor       | BC-3 |
-| 9  | Preset: [MTD] button            | **button**       | HorizonPresetVO            | analysisMode='MTD'     | UC-UID002-003   | VALID/APPLYING  | Click → MTD mode, compute anchor      | BC-3 |
-| 10 | Preset: [1Y] button             | **button**       | HorizonPresetVO            | horizonPreset='1Y'     | UC-UID002-003   | VALID/APPLYING  | Click → 4Q horizon, emit query       | BC-3 |
-| 11 | Preset: [3Y] button             | **button**       | HorizonPresetVO            | horizonPreset='3Y'     | UC-UID002-003   | VALID/APPLYING  | Click → 12Q horizon, emit query      | BC-3 |
-| 12 | Preset: [5Y] button             | **button**       | HorizonPresetVO            | horizonPreset='5Y'     | UC-UID002-003   | VALID/APPLYING  | Click → 5Y horizon, emit query       | BC-3 |
-| 13 | Preset: [Custom] button         | **button**       | HorizonPresetVO            | analysisMode='CUSTOM'  | UC-UID002-003   | VALID/APPLYING  | Click → show custom range row       | BC-3 |
-| 14 | Custom: From dropdown            | **select**       | PeriodVO                   | fromPeriodId          | UC-UID002-004   | VALID/APPLYING  | Open → select from period            | BC-3 |
-| 15 | Custom: To dropdown              | **select**       | PeriodVO                   | toPeriodId            | UC-UID002-004   | VALID/APPLYING  | Open → select to period              | BC-3 |
-| 16 | Custom: Range label              | text             | LabelVO                    | —                      | UC-UID002-004   | VALID           | — (static display)                  | BC-3 |
-| 17 | Custom: inline error (from>to)   | status-message   | ValidationErrorVO          | —                      | UC-UID002-004   | VALID           | — (shown when validation fails)      | BC-3 |
-| 18 | Compare: checkbox               | **checkbox**     | CompareEnabledVO           | comparePeriodId        | UC-UID002-005   | VALID/APPLYING  | Toggle → show/hide compare row        | BC-3 |
-| 19 | Compare: [◀] prev button        | **button**       | PeriodNavVO                | comparePeriodId (decr) | UC-UID002-006   | VALID/APPLYING  | Click → decrement compare period     | BC-3 |
-| 20 | Compare: [▶] next button       | **button**       | PeriodNavVO                | comparePeriodId (incr) | UC-UID002-006   | VALID/APPLYING  | Click → increment compare period     | BC-3 |
-| 21 | Compare: period dropdown         | **select**       | PeriodVO                   | comparePeriodId        | UC-UID002-006   | VALID/APPLYING  | Open → select compare period         | BC-3 |
-| 22 | Scenario: dropdown              | **select**       | ScenarioVO                 | scenario               | UC-UID002-007   | VALID/APPLYING  | Open → select Actual/Budget/Forecast| BC-3 |
-| 23 | Grain active indicator           | badge            | ActiveGrainVO              | grain (active)         | UC-UID002-001   | VALID           | — (visual: active grain highlighted) | BC-3 |
-| 24 | Preset active indicator         | badge            | ActivePresetVO            | analysisMode (active)  | UC-UID002-003   | VALID           | — (visual: active preset highlighted) | BC-3 |
-| 25 | CERT badge (optional)           | badge            | CertificationVO           | —                      | UC-UID002-008   | VALID           | — (static: shown when certOnly=true) | —    |
-| 26 | Calendar unavailable warning    | status-message   | CalendarUnavailableVO      | —                      | UC-UID002-009   | INITIAL         | — (shown when no calendar)          | BC-3 |
-| 27 | Preset disabled (no data)       | **button**       | HorizonPresetVO            | —                      | UC-UID002-003   | VALID           | — (grayed: insufficient history)    | BC-3 |
-| 28 | Loading skeleton: grain row     | skeleton         | —                          | —                      | UC-UID002-010   | INITIAL         | — (animated placeholder)            | —    |
-| 29 | Loading skeleton: presets row    | skeleton         | —                          | —                      | UC-UID002-010   | INITIAL         | — (animated placeholder)            | —    |
-| 30 | Apply flash (brief)             | badge            | ApplyConfirmVO             | —                      | UC-UID002-011   | APPLIED         | — (brief green flash on apply)      | —    |
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
-**Total: 30 screen items — exceeds 15-item minimum requirement.**
+**STEP-3 KHÔNG được:**
+- ❌ tạo lại bảng traceability với row mới
+- ❌ thêm column không có trong step-2 §6.1
+- ❌ thay đổi Domain Concept / DTO / ALGO / Use Case đã step-2 định
+- ❌ invent screen item chưa có trong step-2 Screen Item Traceability
 
----
-
-## §36B — Canonical Checklist Table
-
-> HOM-001 quality standard applied to UID-002 component.
-
-| #  | Criterion                                                      | Status | Evidence / Location             |
-|----|---------------------------------------------------------------|--------|----------------------------------|
-| C-1 | Grain buttons: [M] [Q] [Y] toggle group                      | ✅     | GrainToggle.vue — radio behavior |
-| C-2 | Grain buttons visually indicate active state                   | ✅     | ActiveGrainVO drives badge styling |
-| C-3 | Period nav: prev/next arrows + dropdown                        | ✅     | PeriodNav.vue + PeriodSelect.vue |
-| C-4 | Presets row: [YTD][QTD][MTD][1Y][3Y][5Y][Custom]            | ✅     | PresetGroup.vue — 7 presets     |
-| C-5 | YTD preset computes fiscal year start → current               | ✅     | §4.3 Preset→dải SSOT table      |
-| C-6 | QTD preset computes quarter start → current                   | ✅     | §4.3 Preset→dải SSOT table      |
-| C-7 | MTD preset computes month start → current                    | ✅     | §4.3 Preset→dải SSOT table      |
-| C-8 | 1Y/3Y/5Y presets compute N-periods back                      | ✅     | §4.3 Preset→dải SSOT table      |
-| C-9 | Custom shows range row only when CUSTOM mode active           | ✅     | Conditional rendering on analysisMode |
-| C-10| Custom range: from/to dropdowns, same grain                   | ✅     | CustomRange.vue, grain validated |
-| C-11| Compare toggle checkbox                                      | ✅     | CompareRow.vue, conditional render |
-| C-12| Compare row: prev/next + dropdown                             | ✅     | CompareRow.vue — same as period nav |
-| C-13| Compare defaults to toPeriodId - 1 period                    | ✅     | §13.4 Validation rule 4         |
-| C-14| Scenario dropdown (Actual/Budget/Forecast) if enabled       | ✅     | ScenarioSelect.vue, showScenario prop |
-| C-15| Grain change resets all presets (none active)                | ✅     | §13.4 Validation rule 3         |
-| C-16| Validation: from > to rejected, inline error shown          | ✅     | §7 error state + AC-7          |
-| C-17| Validation: out-of-calendar-range clamped + toast           | ✅     | §7 error state                  |
-| C-18| PeriodQuery emitted to parent on every valid change          | ✅     | emit('update:modelValue')       |
-| C-19| COMPACT mode renders all rows on 1 line                      | ✅     | compact prop + CSS flex layout  |
-| C-20| State machine: INITIAL → VALID → APPLYING → APPLIED         | ✅     | §12 State Machine               |
-| C-21| State machine covers all transitions                         | ✅     | 9 transitions in §12 table       |
-| C-22| Loading state shows skeleton for grain + presets rows        | ✅     | SkeletonLoader per row          |
-| C-23| Calendar unavailable: controls disabled + warning             | ✅     | §7 state + AC-8 warning        |
-| C-24| Presets that exceed history are visually disabled             | ✅     | §7 state + §13.4 validation rule 7 |
-| C-25| No orphan UI (every item traced to PeriodQuery field)        | ✅     | 30 items in §36A, all mapped   |
-| C-26| i18n keys defined for all labels                           | ✅     | 25+ keys in §13.2              |
-| C-27| Component catalog referenced (no new components invented)    | ✅     | 9 components from vue-ui catalog |
-| C-28| Pattern PATTERN-002 (Form Component) correctly applied       | ✅     | Horizontal bar layout          |
-| C-29| Density D1 applied (compact, horizontal)                    | ✅     | §5 Spatial grammar             |
-| C-30| TypeScript interfaces: PeriodQuery + Props defined           | ✅     | §4.1 + §4.2                   |
-| C-31| §36A traceability table has 15+ items                      | ✅     | 30 items in §36A               |
-| C-32| §36B checklist covers HOM-001 quality standard              | ✅     | 32 criteria in §36B            |
-| C-33| Damodaran BC-3 mapped for all period controls               | ✅     | BC-3 column in §36A + §10      |
-| C-34| BC-4/5/6 impact noted for grain-driven analytics           | ✅     | §10 BC mapping table           |
-
-**Score: 34/34 criteria met.**
+Nếu UI cần một item mà step-2 §6.6.1 chưa có → `DOMAIN_GAP`.
 
 ---
 

@@ -28,6 +28,8 @@ Nhập ngưỡng covenant hợp đồng vay (ICR, Nợ/EBITDA, Current ratio) �
 
 ## 4. Bố cục (wire)
 
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Chọn pattern phù hợp từ §VII (SDL-A…I) dựa trên task.
+
 ```
 ┌─ Danh sách covenant theo NH cho vay ─────────────────────────────────────────────┐
 │ NH | ICR min | Nợ/EBITDA max | Current min | Ngưỡng CB % | [Sửa][Xóa]            │

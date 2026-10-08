@@ -54,6 +54,8 @@ UID-001 là panel giải thích KPI (KPI Explain) — mở ra khi người dùng
 
 ## 4. Dữ liệu & công thức
 
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern hiện có: `| PATTERN-006 (Detail Panel)                         |`.
+
 ### 4.1 Request / Response DTO
 
 ```typescript
@@ -462,140 +464,20 @@ UID-001 does not create new KPIs — it only displays metadata and lineage from 
 
 ## §36A — Domain Traceability
 
-| #  | Domain Concept                | Entity / VO / Enum              | Bounded Context            | Formula Ref | Use Case    | DTO Field                     | Screen Item        | API Endpoint                          | I18N Key                |
-|----|------------------------------|----------------------------------|-----------------------------|-------------|-------------|-------------------------------|--------------------|--------------------------------------|-------------------------|
-| 1  | KPI                          | KPIEntity                        | Analytics Intelligence      | —           | UC-UID-001  | ExplainDTO.kpiCode            | KPI card (src)    | GET /api/analytics/explain           | kpi.{kpiCode}          |
-| 2  | KPI Name                     | KPICode (value object)           | Analytics Intelligence      | —           | UC-UID-001  | ExplainDTO.kpiCode            | text label        | —                                    | —                       |
-| 3  | KPI Formula                  | FormulaRef                       | Analytics Intelligence      | ROE         | UC-UID-001  | ExplainDTO.formulaRef         | formula display   | —                                    | formula.{kpiCode}       |
-| 4  | KPI Formula Expression       | FormulaExpression (string)       | Analytics Intelligence      | ROE = LNST/VCSH×100 | UC-UID-001 | ExplainDTO.inputs[*].formula | text              | —                                    | —                       |
-| 5  | KPI Value                    | KPIValue (number)                | Analytics Intelligence      | —           | UC-UID-001  | ExplainDTO.value              | text + unit       | —                                    | —                       |
-| 6  | KPI Unit                     | UnitOfMeasure (enum)             | Analytics Intelligence      | —           | UC-UID-001  | ExplainDTO.unit               | text label        | —                                    | unit.{unit}             |
-| 7  | Certification                | CertificationId (VO)             | Governance (BC-7)          | —           | UC-UID-004  | ExplainDTO.certificationId    | badge             | —                                    | certification.label      |
-| 8  | Reporting Period             | PeriodId (value object)          | Analytics Intelligence      | —           | UC-UID-001  | ExplainKPIRequest.periodId    | select            | request param                        | period.{periodId}       |
-| 9  | Scenario                     | ScenarioType (enum)              | Analytics Intelligence      | —           | UC-UID-001  | ExplainKPIRequest.scenario    | badge             | request param                        | scenario.{scenario}     |
-| 10 | Input Component              | InputComponent (entity)          | Analytics Intelligence      | —           | UC-UID-001  | ExplainDTO.inputs             | table row         | —                                    | component.{name}        |
-| 11 | Input Component Name         | ComponentName (VO)               | Analytics Intelligence      | —           | UC-UID-001  | inputs[*].componentName       | text label        | —                                    | —                       |
-| 12 | Input Component Value        | ComponentValue (Money)           | Analytics Intelligence      | —           | UC-UID-001  | inputs[*].value              | text label        | —                                    | —                       |
-| 13 | Data Source / Feed          | FeedCode (value object)          | Analytics Intelligence      | —           | UC-UID-003  | inputs[*].source             | table cell        | —                                    | feed.{source}           |
-| 14 | Calculation Lineage Step     | LineageStep (entity)             | Analytics Intelligence      | —           | UC-UID-001  | ExplainDTO.lineageSteps      | card              | —                                    | —                       |
-| 15 | Lineage Step Number          | StepNumber (int)                 | Analytics Intelligence      | —           | UC-UID-001  | lineageSteps[*].step         | text label        | —                                    | —                       |
-| 16 | Lineage Step Description     | StepDescription (string)          | Analytics Intelligence      | —           | UC-UID-001  | lineageSteps[*].description  | text              | —                                    | —                       |
-| 17 | Lineage Step Formula         | StepFormula (string)              | Analytics Intelligence      | —           | UC-UID-001  | lineageSteps[*].formula      | text              | —                                    | —                       |
-| 18 | Lineage Step Result          | StepResult (number)              | Analytics Intelligence      | —           | UC-UID-001  | lineageSteps[*].result      | text              | —                                    | —                       |
-| 19 | LNST (Net Income after Tax) | IncomeVO                         | Performance Reporting (BC-5)| —           | UC-UID-001  | inputs[0].value             | table cell        | —                                    | —                       |
-| 20 | VCSH BQ (Avg Equity)         | EquityVO                         | Performance Reporting (BC-5)| —           | UC-UID-001  | inputs[1].value             | table cell        | —                                    | —                       |
-| 21 | Formula Catalog              | FormulaCatalog                   | Analytics Intelligence      | —           | UC-UID-001  | —                            | backend service   | —                                    | —                       |
-| 22 | Param Hash / ETag            | ParamHash (string)               | Analytics Intelligence      | —           | UC-UID-001  | ExplainDTO.paramHash        | cache header      | response header ETag                  | —                       |
-| 23 | As-Of Date                   | AsOfDate (ISO date)              | Analytics Intelligence      | —           | UC-UID-001  | ExplainDTO.asOf             | metadata          | —                                    | —                       |
-| 24 | Revenue                      | RevenueVO                        | Performance Reporting (BC-5)| —           | UC-UID-001  | derived from LNST/NPM       | lineage           | —                                    | —                       |
-| 25 | Net Profit Margin (NPM)      | MarginRatioVO                    | Performance Reporting (BC-5)| —           | UC-UID-001  | derived from inputs          | lineage           | —                                    | —                       |
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
+>
+> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
+> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
+
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
+
+**STEP-3 KHÔNG được:**
+- ❌ tạo lại bảng traceability với row mới
+- ❌ thêm column không có trong step-2 §6.1
+- ❌ thay đổi Domain Concept / DTO / ALGO / Use Case đã step-2 định
+- ❌ invent screen item chưa có trong step-2 Screen Item Traceability
+
+Nếu UI cần một item mà step-2 §6.6.1 chưa có → `DOMAIN_GAP`.
 
 ---
 
-## §36B — Canonical Checklist
-
-| #  | Rule ID | Description                                                    | Status |
-|----|---------|----------------------------------------------------------------|--------|
-| 1  | C-1     | SPEC.md tồn tại và chứa đủ 14 sections                         | DONE   |
-| 2  | C-2     | Header metadata table đầy đủ (Loại, Phân hệ, Menu, Priority, Độ chín, Screen Type, Pattern, Density) | DONE |
-| 3  | C-3     | §1 Mục đích: 1-2 câu mô tả screen                              | DONE   |
-| 4  | C-4     | §2 User story theo format: Actor + Want + So that               | DONE   |
-| 5  | C-5     | §3 Điều kiện vào đầy đủ; Deep-link entry points liệt kê     | DONE   |
-| 6  | C-6     | §4 Dữ liệu: Request DTO + Response DTO + Formula table + Source mapping | DONE |
-| 7  | C-7     | §5 Layout: Pattern + S-type + Density + PRIMARY anchor + wire diagram | DONE |
-| 8  | C-8     | §6 Interaction: matrix đầy đủ (trigger/action/use case/request/screen item type) | DONE |
-| 9  | C-9     | §6 State machine: INITIAL → LOADING → LOADED / ERROR            | DONE   |
-| 10 | C-10    | §7 Empty/Loading/Error: đầy đủ 3 states                        | DONE   |
-| 11 | C-11    | §8 Acceptance Criteria: Given/When/Then format, ≥5 ACs          | DONE   |
-| 12 | C-12    | §36A Domain Traceability: ≥15 rows, full traceability           | DONE   |
-| 13 | C-13    | §36B Canonical Checklist: ≥10 rows, self-audit                  | DONE   |
-| 14 | C-14    | §36D I18N: all visible strings mapped to i18n keys             | DONE   |
-| 15 | C-15    | §36E State Machine: formal diagram + transition table           | DONE   |
-| 16 | C-16    | TypeScript DTO interfaces: ExplainDTO, InputComponent, LineageStep | DONE |
-| 17 | C-17    | Screen parent mapping: ANL-001, ANL-002, HOM-001, CFO-001, CF-001 | DONE |
-| 18 | C-18    | Pattern reference: PATTERN-006 (Detail Panel)                   | DONE   |
-| 19 | C-19    | Damodaran BC mapping: KPIs map to BC-3/4/5/6 per type           | DONE   |
-| 20 | C-20    | No orphan UI: every screen item has domain → DTO → use case → state mapping | DONE |
-
----
-
-## §36D — I18N Compliance
-
-| Screen Item            | English (en)                              | Vietnamese (vi)                    | i18n Key                    |
-|------------------------|-------------------------------------------|------------------------------------|------------------------------|
-| Panel title            | KPI Explanation                            | Giải thích KPI                     | `UID001_1`                 |
-| Close button           | Close                                     | Đóng                               | `uid001.close`              |
-| KPI Name label         | KPI Name                                  | KPI Name                           | `uid001.kpiName`            |
-| Formula label          | Formula                                   | Công thức                          | `uid001.formula`            |
-| Value label            | Value                                     | Giá trị                            | `uid001.value`              |
-| Unit label             | Unit                                      | Đơn vị                             | `uid001.unit`               |
-| Certification label    | Certification                             | Chứng thực                         | `uid001.certification`      |
-| Input Breakdown header | Input Breakdown                           | Phân rã đầu vào                    | `uid001.inputBreakdown`     |
-| Component col header   | Component                                 | Thành phần                         | `uid001.col.component`      |
-| Value col header       | Value                                     | Giá trị                            | `uid001.col.value`          |
-| Source col header      | Source                                    | Nguồn                              | `uid001.col.source`         |
-| Period col header      | Period                                    | Kỳ                                 | `uid001.col.period`         |
-| Formula col header     | Formula                                   | Công thức                          | `uid001.col.formula`        |
-| Lineage section header | Calculation Lineage                       | Dòng tính toán                    | `uid001.lineage`            |
-| Step label             | Step {n}                                  | Bước {n}                          | `uid001.step`               |
-| Error title            | Failed to load KPI explanation            | Không thể tải giải thích KPI      | `uid001.error.title`        |
-| Retry button           | Retry                                     | Thử lại                            | `uid001.retry`              |
-| Loading text           | Loading KPI explanation...                | Đang tải giải thích KPI...        | `uid001.loading`            |
-| No data title          | KPI not found                             | Không tìm thấy KPI                | `uid001.noData`             |
-
----
-
-## §36E — State Machine
-
-```
-┌─────────────────────────────────────────────────────────────────────┐
-│                          STATE DIAGRAM                               │
-│                                                                      │
-│  ┌──────────┐   user click KPI   ┌──────────┐  success   ┌────────┐ │
-│  │ INITIAL  │ ─────────────────▶│ LOADING  │ ─────────▶│ LOADED │ │
-│  └──────────┘                   └──────────┘            └────────┘ │
-│      ▲                              │                            │ │
-│      │          ┌──────────────────┘                            │ │
-│      │          │ failure                                        │ │
-│      │          ▼                                                │ │
-│      │     ┌─────────┐                                          │ │
-│      └─────│  ERROR  │◀──────────────────────────────────────────┘ │
-│            └─────────┘  retry (same params)                        │
-└─────────────────────────────────────────────────────────────────────┘
-```
-
-### Transition Table
-
-| Current State | Event                | Next State | Action                                    |
-|---------------|----------------------|------------|-------------------------------------------|
-| INITIAL       | user clicks KPI      | LOADING    | Call GET /api/analytics/explain           |
-| LOADING       | API returns 200      | LOADED     | Render KPI identity + table + lineage      |
-| LOADING       | API returns 4xx/5xx | ERROR      | Render error message + Retry button       |
-| LOADED        | user closes panel    | (closed)   | Unmount component                         |
-| ERROR         | user clicks Retry    | LOADING    | Retry API call with same params           |
-| ERROR         | user closes panel    | (closed)   | Unmount component                         |
-| any           | Escape key           | (closed)   | Close panel                               |
-
-### State-based Rendering
-
-| State     | KPI Identity Zone | Input Breakdown | Lineage Section | Error Overlay |
-|-----------|:-----------------:|:---------------:|:---------------:|:-------------:|
-| INITIAL   | hidden            | hidden          | hidden          | hidden        |
-| LOADING   | skeleton          | skeleton        | skeleton        | hidden        |
-| LOADED    | visible           | visible         | visible         | hidden        |
-| ERROR     | hidden            | hidden          | hidden          | visible       |
-
----
-
-## §36F — Damodaran BC Mapping
-
-UID-001 là Supporting BC (Analytics Intelligence). Các KPI mà nó explain được map tới:
-
-| KPI Group             | Damodaran BC | KPI Codes                   |
-|----------------------|-------------|-----------------------------|
-| Profitability         | BC-5        | ROE, ROA, NPM              |
-| Liquidity / Cycle     | BC-4        | DSO, DPO, DIO, CCC         |
-| Cash Flow             | BC-3        | OCF, FCF                   |
-| Solvency / Leverage   | BC-6        | ICR, CR, QR                |
-
-KPI Explain không tạo KPI mới — nó chỉ hiển thị metadata và lineage từ Formula Catalog và các data feeds (CFN-001 → CFN-004).

@@ -30,6 +30,8 @@ thu/chi thực**.
 
 ## 4. Bố cục (wire)
 
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Chọn pattern phù hợp từ §VII (SDL-A…I) dựa trên task.
+
 ```
 ┌─ Tab: [Phải thu] [Phải trả]  asOf: [30/06/2026] ────────────────────────────────┐
 │ [Import] [Xem trước] [Publish nháp AR/AP] [Xuất lỗi dòng]                      │

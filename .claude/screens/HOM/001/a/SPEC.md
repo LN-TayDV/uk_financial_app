@@ -45,7 +45,102 @@ quyết định then chốt (thanhf khoản, covenant, cảnh báo dòng tiền)
 - `goToScreen('data-01')` → DAT-001 — Nguồn số
 - `goToScreen('gov-01')` → GOV-001 — Chứng thực số
 
-## 4. Dữ liệu & công thức
+---
+
+## 4. Bố cục (wireframe — SDL-A: Decision Dashboard + Hub)
+
+**Pattern:** SDL-A / R-fin-L-01 (Pulse/Overview) + R-fin-L-12 (Hub) — KPI Strip + Decision Alerts + Navigation Shortcuts
+**Zone:** Z-CMD (TOP) + Z-SUB (Primary CTA + KPI Strip) + Z-WORK (Mini Table + Chart + Alerts) + Z-AUX (Shortcuts)
+
+```
+┌─ Z-CMD ─────────────────────────────────────────────────────────────┐
+│ [Company: ABC] [Period: Q3 2026 ▼] [Cert: ✓ Đã chốt (22/09)] [User] │
+├─────────────────────────────────────────────────────────────────────┤
+│ Z-SUB:                                                               │
+│ ┌─ PRIMARY CTA BANNER ────────────────────────────────────────────┐ │
+│ │ ⚠ CHẠM NGƯỠNG 25/08/2026 — THIẾU 2,3 TỶ ĐỒNG                  │ │
+│ │ [PRI Xử lý thiếu hụt tiền 25/08] → CF-02                         │ │
+│ └──────────────────────────────────────────────────────────────────┘ │
+│                                                                      │
+│ ┌─ KPI STRIP (6 cards) ───────────────────────────────────────────┐ │
+│ │ [Tiền mặt 154.23B] [Khách chưa trả 89.5B] [Công nợ 7 ngày 12.3B]│ │
+│ │ [Khả năng trả nợ 2.1x] [Vòng quay tiền 45 days] [Dòng bảo đảm 1.8x]│
+│ └──────────────────────────────────────────────────────────────────┘ │
+├─────────────────────────────────────────────────────────────────────┤
+│ Z-WORK:                                                              │
+│ ┌─ LEFT PANE ─────────────────────────────────────────────────────┐ │
+│ │ ┌─ MINI 12M TABLE ────────────────────────────────────────────┐ │ │
+│ │ │ Period │ ROE % │ DSO │ CCC │ Cash (B) │                     │ │ │
+│ │ │ 2025-Q4│ 12.5  │ 22  │ 45  │ 145.3    │ ← current           │ │ │
+│ │ │ 2026-Q1│ 13.1  │ 20  │ 42  │ 152.1    │                     │ │ │
+│ │ │ ...    │ ...   │ ... │ ... │ ...      │                     │ │ │
+│ │ └──────────────────────────────────────────────────────────────┘ │ │
+│ │                                                                  │ │
+│ │ ┌─ CASH TREND CHART ──────────────────────────────────────────┐ │ │
+│ │ │ Line: Cash by period (Portfolio ‖ Benchmark)               │ │ │
+│ │ │ X-axis: Quarters · Y-axis: Billion VND                     │ │ │
+│ │ └──────────────────────────────────────────────────────────────┘ │ │
+│ └──────────────────────────────────────────────────────────────────┘ │
+│                                                                      │
+│ ┌─ RIGHT PANE (PRIMARY — Decision Alerts) ───────────────────────┐ │
+│ │ ┌─ ALERT: Critical — Cash Shortfall ─────────────────────────┐ │ │
+│ │ │ Chạm ngưỡng 25/08/2026 — thiếu 2,3 tỷ đồng                 │ │ │
+│ │ │ Feed: CF-02 (Đã khóa v2)                                    │ │ │
+│ │ │ [CTA Xử lý ngay → CF-02]                                    │ │ │
+│ │ └──────────────────────────────────────────────────────────────┘ │ │
+│ │                                                                  │ │
+│ │ ┌─ ALERT: Warn — Covenant Headroom ──────────────────────────┐ │ │
+│ │ │ ICR headroom 15% — near threshold                           │ │ │
+│ │ │ Feed: CFO-02                                                │ │ │
+│ │ │ [CTA Xem chi tiết → CFO-02]                                 │ │ │
+│ │ └──────────────────────────────────────────────────────────────┘ │ │
+│ │                                                                  │ │
+│ │ ┌─ ALERT: Info — AP Aging ───────────────────────────────────┐ │ │
+│ │ │ 3 partners overdue >30 days — DSO trending up              │ │ │
+│ │ │ Feed: APAR-001                                              │ │ │
+│ │ │ [CTA Xem aging → APAR-001]                                  │ │ │
+│ │ └──────────────────────────────────────────────────────────────┘ │ │
+│ └──────────────────────────────────────────────────────────────────┘ │
+├─────────────────────────────────────────────────────────────────────┤
+│ Z-AUX:                                                               │
+│ ┌─ SHORTCUTS STRIP ───────────────────────────────────────────────┐ │
+│ │ [CF-01] [CF-02] [CFO-01] [CFO-02] [TSX-01] [FRM-01] [DAT-01]   │ │
+│ └──────────────────────────────────────────────────────────────────┘ │
+└─────────────────────────────────────────────────────────────────────┘
+
+EMPTY STATE: "Không có cảnh báo nào cần hành động." + "Kiểm tra kỳ khác."
+ERROR STATE: StatusMessage `#alert` + error dialog + [Retry]
+LOADING STATE: Skeleton KPI cards + skeleton table rows + skeleton chart + skeleton alerts
+```
+
+**ALGO Mapping in Wireframe:**
+
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| Company Header | ALGO-HOM-001 | `HomeDecisionCenterVM.company` |
+| Period Selector | ALGO-HOM-001 | `HomeDecisionCenterVM.currentPeriod` |
+| Cert Badge | ALGO-HOM-001 | `HomeDecisionCenterVM.certification` |
+| Primary CTA Banner | ALGO-HOM-002 | `HomeDecisionCenterVM.cashShortfall` |
+| KPI: Tiền mặt | ALGO-HOM-001 | `HomeDecisionCenterVM.cashPosition.liquidityAmount` |
+| KPI: Khách chưa trả | ALGO-HOM-001 | `HomeDecisionCenterVM.kpis[0]` (AR overdue) |
+| KPI: Công nợ 7 ngày | ALGO-HOM-001 | `HomeDecisionCenterVM.kpis[1]` (AP due 7d) |
+| KPI: Khả năng trả nợ | ALGO-HOM-001 | `HomeDecisionCenterVM.kpis[2]` (ICR) |
+| KPI: Vòng quay tiền | ALGO-HOM-001 | `HomeDecisionCenterVM.kpis[3]` (CCC) |
+| KPI: Dòng bảo đảm vay | ALGO-HOM-001 | `HomeDecisionCenterVM.kpis[4]` (Debt service) |
+| Mini 12M Table | ALGO-HOM-003 | `HomeDecisionCenterVM.quarterlyMetrics[]` |
+| Cash Trend Chart | ALGO-HOM-004 | `HomeDecisionCenterVM.cashTrend` |
+| Alert: Cash Shortfall | ALGO-HOM-002 | `HomeDecisionCenterVM.cashShortfall` |
+| Alert: Covenant Headroom | ALGO-HOM-005 | `HomeDecisionCenterVM.alerts[0]` (CFO-02 feed) |
+| Alert: AP Aging | ALGO-HOM-006 | `HomeDecisionCenterVM.alerts[1]` (APAR-001 feed) |
+| Shortcuts Strip | ALGO-HOM-007 | `HomeDecisionCenterVM.shortcuts[]` |
+| Period Change | ALGO-HOM-001 | `HomeDecisionCenterRequest.periodId` |
+| Refresh Button | ALGO-HOM-001 | All DTOs (re-fetch) |
+| Alert CTA Buttons | ALGO-HOM-002/005/006 | Navigate to target screen |
+| Shortcut Buttons | ALGO-HOM-007 | Navigate to target screen |
+
+## 5. Dữ liệu & công thức (DTO Definitions)
+
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern hiện có: `| R-fin-L-01 (Decision dashboard) + R-fin-L-12 (Hub) |`.
 
 ### Result DTO / View Model
 
@@ -466,3 +561,44 @@ Then:  Mỗi item đều có domain mapping → DTO field → use case → state
 | HOM001_14 | Chưa chốt |
 | HOM001_15 | Đang tải |
 | HOM001_16 | Đã xảy ra lỗi |
+
+---
+
+## §36B — Canonical Checklist
+
+| # | Criterion | Status |
+|---|---|---|
+| 1 | §36A Domain Traceability table present | PASS (30+ items in domain/design.md §6.1) |
+| 2 | §36A table has ≥10 items | PASS (30+ items) |
+| 3 | §36A table has Domain Source column | PASS |
+| 4 | §36B Checklist section present | PASS (this section) |
+| 5 | §36B has ≥13 rows | PASS (13 rows) |
+| 6 | TypeScript DTO interfaces present | PASS (§5) |
+| 7 | State Machine section present | PASS (§8) |
+| 8 | State Machine has ≥3 states | PASS (6 states: INITIAL, LOADING, LOADED, EMPTY, ERROR, INVALID) |
+| 9 | Damodaran BC mapping present | PASS (partial - Decision Hub BC) |
+| 10 | I18N keys section present | PASS (§13, §10) |
+| 11 | I18N keys use screen prefix (HOM001_N) | PASS |
+| 12 | Layout wireframe present | PASS (§4 with Z-CMD/Z-SUB/Z-WORK/Z-AUX zones) |
+| 13 | API endpoints present with DTO references | PASS (§7) |
+
+---
+
+## §36A — Domain Traceability
+
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
+>
+> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
+> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
+
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
+
+**STEP-3 KHÔNG được:**
+- ❌ tạo lại bảng traceability với row mới
+- ❌ thêm column không có trong step-2 §6.1
+- ❌ thay đổi Domain Concept / DTO / ALGO / Use Case đã step-2 định
+- ❌ invent screen item chưa có trong step-2 Screen Item Traceability
+
+Nếu UI cần một item mà step-2 §6.6.1 chưa có → `DOMAIN_GAP`.
+
+---

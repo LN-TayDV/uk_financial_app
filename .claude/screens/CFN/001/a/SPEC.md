@@ -30,6 +30,8 @@ Phân tích ROE và 3 nhân tố Dupont trên dải nhiều kỳ — bảng cộ
 
 ## 4. Bố cục (wire)
 
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Chọn pattern phù hợp từ §VII (SDL-A…I) dựa trên task.
+
 ```
 ┌─ Tab: [Dupont ROE] [ROIC / Kinh tế]  · UI-PERIOD-BAR RANGE 8Q ──────────────────┐
 │ ROE kỳ cuối 18,5%  | ΔQoQ | ΔYoY | CAGR · Tree Dupont                          │

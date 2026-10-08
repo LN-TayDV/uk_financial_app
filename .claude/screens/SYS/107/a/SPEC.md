@@ -31,6 +31,8 @@ Locale VN cố định: tiếng Việt, ngày `dd/MM/yyyy`, tiền `#.### ₫`. 
 
 ## 4. Bố cục (wire)
 
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern hiện có: `| PATTERN-006 (Form with Sections) |`.
+
 ```
 ┌─ Ngôn ngữ & định dạng ────────────────────────────────────────────────────────────┐
 │ Ngôn ngữ: Tiếng Việt (readonly MVP)                                               │
@@ -110,19 +112,11 @@ interface UpdateLocaleSettingsDTO {
 | Default factory | VN / dd/MM/yyyy / VND                 | Factory defaults      |
 | API error        | "Đã xảy ra lỗi khi lưu. [Thử lại]" | Operation failed      |
 
-## 9. §36A Domain Traceability
+## 9. State Machine
 
-| Screen Item          | Domain Concept                | DTO Field                          |
-|--------------------|-----------------------------|------------------------------------|
-| Label: Ngôn ngữ    | Locale language              | `LocaleSettingsDTO.language`         |
-| Label: Định dạng ngày | Locale date format         | `LocaleSettingsDTO.dateFormat`       |
-| Label: Định dạng tiền | Locale currency format     | `LocaleSettingsDTO.currencyFormat`   |
-| Dropdown: Đơn vị tiền | Default currency            | `LocaleSettingsDTO.defaultCurrency`  |
-| Button: Lưu        | UC-SYS-006 UpdateLocale       | `UpdateLocaleSettingsDTO`          |
-| Button: Hủy        | Discard action                | —                                  |
-| Side effect: All screens | Global locale update      | All display + PDF export affected   |
+> Xem `domain/design.md` §7 Domain State (canonical state machine).
 
-**§36A total: 7 items**
+---
 
 ## 10. §36B Canonical Checklist
 

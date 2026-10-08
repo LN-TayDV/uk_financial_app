@@ -30,6 +30,8 @@ Tab hiển thị danh sách positions (chứng khoán đang nắm giữ) trong d
 
 ## 4. Bố cục (wire)
 
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern hiện có: `| PATTERN-007 (List Table + Action Bar) |`.
+
 ```
 ┌─────────────────────────────────────────────────────────────────┐
 │ Header: "Positions" [+ Thêm Position]                          │
@@ -128,39 +130,24 @@ interface PositionDTO {
 | UAT-PFL002c-02 | Không có position | Load  | Empty state: "Chưa có position nào"  |
 | UAT-PFL002c-03 | 1 position (VNM)  | Load  | Row: qty × avgCost = costBasis; qty × price = marketValue |
 
-## 10. §36A Domain Traceability
+## §36A — Domain Traceability
 
-| Screen Item           | Domain Concept                | DTO Field                     | Damodaran Ref |
-|---------------------|----------------------------|------------------------------|--------------|
-| Table: Positions      | Position aggregate           | `PositionDTO[]`              | —             |
-| Col: Mã             | Security.symbol              | `PositionDTO.securitySymbol`  | SEC domain    |
-| Col: Tên            | Security.name                | `PositionDTO.securityName`   | SEC domain    |
-| Col: SL             | Position.quantity             | `PositionDTO.quantity`        | —             |
-| Col: Giá mua TB    | Average Cost                 | `PositionDTO.averageCost`     | BC-14         |
-| Col: Giá hiện tại  | Current Price                | `PositionDTO.currentPrice`     | BC-14         |
-| Col: Giá trị        | Market Value (position)      | `PositionDTO.marketValue`      | BC-14         |
-| Col: Lãi/Lỗ        | Unrealized Gain per position  | `PositionDTO.gainLoss`         | BC-14         |
-| Col: %              | Unrealized Gain %            | `PositionDTO.gainLossPercent`  | BC-14         |
-| Filter: Mã         | Security filter              | Query param: `securityId`     | SEC domain    |
-| Action: Thêm        | UC-PFL-006 AddPosition       | `CreatePositionDTO`           | —             |
-| Action: Sửa        | UC-PFL-007 UpdatePosition    | `UpdatePositionDTO`           | —             |
-| Action: Xóa        | UC-PFL-008 DeletePosition    | DELETE /positions/:id         | —             |
-| Empty state         | Position aggregate rỗng      | —                            | —             |
-| Error state         | Operation failed              | —                            | —             |
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
+>
+> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
+> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
-**§36A total: 15 items**
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
-## 11. §36B Canonical Checklist
+**STEP-3 KHÔNG được:**
+- ❌ tạo lại bảng traceability với row mới
+- ❌ thêm column không có trong step-2 §6.1
+- ❌ thay đổi Domain Concept / DTO / ALGO / Use Case đã step-2 định
+- ❌ invent screen item chưa có trong step-2 Screen Item Traceability
 
-| Check | Status | Evidence |
-|-------|--------|---------|
-| CSS tokens `--uk-app-*` | N/A | Tab of parent screen (PFL-002a) |
-| State machine | ✅ | Parent PFL-002a manages: INITIAL→LOADING→LOADED→ERROR |
-| §36A traceable | ✅ | §10: 15 screen items traceable |
-| Damodaran BC-14 refs | ✅ | All 5 columns traceable to BC-14 formulas |
-| DTO with field definitions | ✅ | §7.2: PositionDTO with calculation annotations |
-| Empty state | ✅ | §8: domain-meaningful message |
-| Error state | ✅ | §8: error message + retry |
+Nếu UI cần một item mà step-2 §6.6.1 chưa có → `DOMAIN_GAP`.
+
+---
 
 ## §13 I18N Keys
 

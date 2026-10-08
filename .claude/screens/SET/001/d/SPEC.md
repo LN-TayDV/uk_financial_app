@@ -30,6 +30,8 @@ Tab quản lý bảo mật tài khoản — đổi mật khẩu, 2FA, và active
 
 ## 4. Bố cục (wire)
 
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern hiện có: `| PATTERN-006 (Form with Sections) |`.
+
 ```
 ┌─────────────────────────────────────────────────────────────────┐
 │ Security                                                        │
@@ -140,80 +142,30 @@ interface SessionDTO {
 | API error        | "Đã xảy ra lỗi. [Thử lại]"              | Operation failed            |
 | Success          | Toast thành công + form reset               | Password changed           |
 
-## 9. §36A Domain Traceability
+## 9. State Machine
 
-| Screen Item             | Domain Concept              | DTO Field                         |
-|-----------------------|----------------------------|-----------------------------------|
-| Section: Password      | User authentication         | `ChangePasswordDTO`               |
-| Field: Current pwd    | Current credential           | `ChangePasswordDTO.currentPassword` |
-| Field: New pwd       | New credential               | `ChangePasswordDTO.newPassword`    |
-| Field: Confirm pwd   | Credential confirmation       | `ChangePasswordDTO.confirmPassword` |
-| Section: 2FA         | Two-factor auth aggregate    | `TwoFactorSettingsDTO`            |
-| Toggle: 2FA enabled  | 2FA status                  | `TwoFactorSettingsDTO.enabled`     |
-| Phone: 2FA           | 2FA phone                   | `TwoFactorSettingsDTO.phone`       |
-| Section: Sessions    | Session aggregate            | `SessionDTO[]`                    |
-| Row: Session device  | Session.userAgent            | `SessionDTO.userAgent`            |
-| Row: Session IP      | Session.ipAddress            | `SessionDTO.ipAddress`            |
-| Row: Session time   | Session.lastActiveAt         | `SessionDTO.lastActiveAt`          |
-| Row: Current badge  | Session.isCurrent            | `SessionDTO.isCurrent`             |
-| Button: Đổi mật khẩu | UC-SET-004 ChangePassword | `ChangePasswordDTO`              |
-| Button: Tắt 2FA    | UC-SET-006 Disable2FA        | DELETE /api/users/2fa            |
-| Button: Thu hồi     | UC-SET-007 RevokeSession     | DELETE /api/sessions/:id        |
+> Xem `domain/design.md` §7 Domain State (canonical state machine).
 
-## 10. §36A Domain Traceability
+---
 
-| # | Screen Item | Domain Concept | Business Meaning |
-|---|---|---|---|
-| 1 | passwordSection | Password change section | Thay đổi mật khẩu |
-| 2 | currentPasswordInput | User.passwordHash | Mật khẩu hiện tại (xác thực trước khi đổi) |
-| 3 | newPasswordInput | User.passwordHash (new) | Mật khẩu mới (min 8 chars, 1 uppercase, 1 number) |
-| 4 | confirmPasswordInput | confirmPassword VO | Xác nhận mật khẩu mới (phải khớp newPassword) |
-| 5 | passwordPolicyHint | PasswordPolicy | Gợi ý chính sách mật khẩu |
-| 6 | passwordMismatchError | BR-SET001D-03 | Lỗi mật khẩu mới không khớp |
-| 7 | changePasswordBtn | ChangePassword command | Nút đổi mật khẩu |
-| 8 | twoFactorSection | TwoFactor aggregate | Cài đặt xác thực 2 lớp |
-| 9 | twoFactorToggle | twoFactorEnabled | Toggle bật/tắt 2FA |
-| 10 | twoFactorMethodDisplay | twoFactorMethod | Phương thức 2FA (SMS/App) |
-| 11 | twoFactorPhoneInput | twoFactorPhone | Số điện thoại nhận OTP |
-| 12 | otpInput | OtpCode (6-digit) | Mã OTP 6 chữ số (expires 5 min) |
-| 13 | sendOtpBtn | SendTwoFactorOtp command | Gửi mã OTP |
-| 14 | verifyOtpBtn | VerifyAndEnableTwoFactor command | Xác thực OTP + bật 2FA |
-| 15 | disable2FaBtn | DisableTwoFactor command | Tắt 2FA (cần xác thực mật khẩu) |
-| 16 | sessionsSection | Session[] entity | Danh sách phiên đăng nhập |
-| 17 | sessionsTable | SessionVO[] | Bảng phiên với device/browser/IP/lastActive |
-| 18 | currentSessionBadge | Session.isCurrent = true | Badge "Hiện tại" cho phiên đang dùng |
-| 19 | revokeSessionBtn | RevokeSession command | Thu hồi một phiên đăng nhập |
-| 20 | revokeAllSessionsBtn | RevokeAllSessions command | Thu hồi tất cả phiên trừ hiện tại |
-| 21 | loadingSkeleton | Form skeleton | Skeleton loading khi fetch settings |
-| 22 | errorState | Error feedback | Thông báo lỗi + retry |
-| 23 | passwordChangedSuccess | PasswordChanged event | Toast thành công khi đổi mật khẩu |
-| 24 | sessionsInvalidatedNote | BR-SET001D-05 | Thông báo phiên đã bị vô hiệu hóa |
+## §36A — Domain Traceability
 
-**§36A total: 24 rows. Status: PASS.**
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
+>
+> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
+> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
-## 11. §36B Canonical Checklist
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
-| # | Item | Status | Evidence |
-|---|---|---|---|
-| 1 | Bounded Context: User Management (Supporting) defined | PASS | Header + §1 |
-| 2 | §36A Domain Traceability present (>= 20 rows) | PASS | §10: 24 rows |
-| 3 | §36A: Screen Item column filled (not empty) | PASS | All 24 rows have Screen Item |
-| 4 | §36A: Domain Concept column filled (not empty) | PASS | All rows trace to domain concept |
-| 5 | §36A: Business Meaning column filled (not empty) | PASS | All rows have VN business meaning |
-| 6 | §36B 10-item checklist present | PASS | §11 has 10 items |
-| 7 | §36B: All items marked PASS | PASS | 9 PASS / 1 N/A |
-| 8 | §12 Damodaran BC Mapping present | PASS | §12: No Damodaran (generic subdomain) |
-| 9 | §13 I18N keys present (>= 15 keys) | PASS | §13: 22 keys |
-| 10 | §14 Liên kết present | PASS | §14: Parent + Domain links |
+**STEP-3 KHÔNG được:**
+- ❌ tạo lại bảng traceability với row mới
+- ❌ thêm column không có trong step-2 §6.1
+- ❌ thay đổi Domain Concept / DTO / ALGO / Use Case đã step-2 định
+- ❌ invent screen item chưa có trong step-2 Screen Item Traceability
 
-## 12. §12 Damodaran BC Mapping
+Nếu UI cần một item mà step-2 §6.6.1 chưa có → `DOMAIN_GAP`.
 
-| Damodaran BC | SET-001/d Mapping | Notes |
-|---|---|---|
-| None | User Management — Supporting | Pure user management, no Damodaran valuation BC |
-
-**SET-001/d is a User Management screen (Supporting — Generic). No Damodaran BC applies.**
-Damodaran BCs (DCF Valuation, Risk-Adjusted Returns, Portfolio Analytics, etc.) do not map to SET-001/d.
+---
 
 ## §13 I18N Keys
 
