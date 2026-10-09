@@ -258,8 +258,6 @@ interface ExecuteResult {
 
 ## 9. State Machine
 
-> Xem `domain/design.md` §7 Domain State (canonical state machine).
-
 | State          | Trigger                      | UI                                      |
 |----------------|------------------------------|-----------------------------------------|
 | `INITIAL`      | Screen mount (clone/blank)   | Skeleton / Pre-filled form              |
