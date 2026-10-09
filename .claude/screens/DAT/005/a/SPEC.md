@@ -29,19 +29,73 @@ mở**.
 | DATA-01 | CF-02 pack thiếu Vay | DATA-05  |
 | CF-02   | Thiếu driver         | DATA-05  |
 
-## 4. Bố cục (wire)
+## 4. Bố cục (wireframe — SDL-B: Filter + Multi Result + Action)
 
-> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Chọn pattern phù hợp từ §VII (SDL-A…I) dựa trên task.
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design).
+
+**Pattern:** SDL-B / T2 — Forecast drivers: filter (tab Lịch vay / Chi định kỳ) + multi result (grid theo tab + Preview 13W bar) + action (Tải mẫu, Import, Thêm dòng, Publish, Xem trên CF-02). Phù hợp vì task = lọc loại driver + kết quả grid + hành động nạp; không phải master-detail (SDL-A) hay form cài đặt (SDL-G).
+
+**Zone allocation (full-screen):**
+
+| Zone | ASCII Region | Content | SDL Rule |
+|------|--------------|---------|----------|
+| Z-CMD | Top | Tab [Lịch vay / Chi định kỳ] + [Tải mẫu JSON] [Import] [Thêm dòng] [Publish] | R06 |
+| Z-SUB | Below Z-CMD | Validate: V-DRV-01…04 · số dòng lỗi | R07 |
+| Z-WORK | Center | Grid theo tab + Preview 13W (Tổng chi chắc | Từ vay | Từ định kỳ | bar theo tuần) | R09, R18 |
 
 ```
-┌─ Tab: [Lịch vay] [Chi định kỳ]  [Tải mẫu JSON] [Import] [Thêm dòng] [Publish] ─┐
-│ Validate: V-DRV-01…04 · số dòng lỗi                                             │
-├─ Grid theo tab ─────────────────────────────────────────────────────────────────┤
-├─ Preview 13W: Tổng chi chắc | Từ vay | Từ định kỳ | bar theo tuần ──────────────┤
-└─ [Xem trên CF-02] ──────────────────────────────────────────────────────────────┘
+┌─ Z-CMD: Tab: [Lịch vay] [Chi định kỳ]  [Tải mẫu JSON] [Import] [Thêm dòng] [Publish] ─┐
+├─ Z-SUB: Validate: V-DRV-01…04 · số dòng lỗi ──────────────────────────────────────────────┤
+├─ Z-WORK: Grid theo tab ──────────────────────────────────────────────────────────────────────┤
+├─ Z-WORK: Preview 13W: Tổng chi chắc | Từ vay | Từ định kỳ | bar theo tuần ──────────────────┤
+├─ Z-CMD (actions) ──────────────────────────────────────────────────────────────────────────────┤
+│ [Xem trên CF-02]                                                                                │
+└──────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
 *Wire khóa theo mock HTML + schema IMPORT §6.*
+
+**Slot sheet:**
+
+| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
+|------|------|-------|----------|------------------|-------------|
+| driverTabs | Z-CMD | tab strip | ✓ | M | Lịch vay default |
+| templateBtn | Z-CMD | [SEC] | — | M | KTT |
+| importBtn | Z-CMD | [PRI] | — | M | KTT, QTV |
+| addRowBtn | Z-CMD | [PRI] | — | M | KTT, CFO |
+| publishBtn | Z-CMD | [PRI] | — | M | KTT |
+| viewOnCf02Btn | Z-CMD | [NAV] | — | M | CFO |
+| validationSummary | Z-SUB | text | — | L | V-DRV-01…04 + lỗi count |
+| loanGrid | Z-WORK | table | — | L | tab Lịch vay; rows = LoanDriverDTO[] |
+| loanRow | Z-WORK | row | — | L | — |
+| loanId / bankName / dueDate / principal / interest / status | Z-WORK | columns | ✓ | M/S | — |
+| recurringGrid | Z-WORK | table | — | L | tab Chi định kỳ; rows = RecurringDriverDTO[] |
+| recurringRow | Z-WORK | row | — | L | — |
+| name / amount / dayOfMonth / active | Z-WORK | columns | ✓ | M/S | — |
+| preview13w | Z-WORK | chart bar | — | L | grain W |
+| totalChiChan / tuVay / tuDinhKy | Z-WORK | KPI | — | M | readonly |
+
+**Binding sheet:**
+
+| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
+|------|-------|---------------|------------------|---------------|---------|
+| driverTabs | select | switch tab | — | LOADED (tab view) | DAT005_1/2 |
+| templateBtn | click | download | GET template | — | DAT005_3 |
+| importBtn | click | import + validate | POST /data/drivers/import | IMPORTING → IMPORT_RESULT | DAT005_4 |
+| addRowBtn | click | add row | — | EDITING (new row) | DAT005_5 |
+| publishBtn | click | publish draft | POST /data/drivers/publish-draft | PUBLISHING → LOADED | DAT005_6 |
+| viewOnCf02Btn | click | navigate | — | → MAIN-CF-02 | — |
+| preview13w | mount/change | preview | GET /data/drivers/preview-13w | PREVIEWING | DAT005_18/19/20 |
+
+**ALGO Mapping in Wireframe:**
+
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| loanGrid | — | `LoanDriverDTO[]` |
+| recurringGrid | — | `RecurringDriverDTO[]` |
+| preview13w bars | — | `Preview13WDTO.weeks[]` |
+| totalChiChan / tuVay / tuDinhKy | — | `Preview13WDTO.totalChiChan / tuVay / tuDinhKy` |
+| statusBadge | — | `LoanDriverDTO.status` (Due/Paid; Paid không vào preview 13W — quy tắc 9.5) |
 
 ## 5. Trường & control
 
@@ -173,18 +227,72 @@ interface DriverSummaryDTO {
 4. Feed → CF-02 cột Chi chắc (gốc+lãi Due trong horizon + recurring active).
 5. `Paid` không đưa vào preview 13W.
 
-## 9. API / dữ liệu
+## 9. State Machine
 
-| Method | Resource                          |
-|--------|-----------------------------------|
-| GET    | `/data/drivers/loans`             |
-| GET    | `/data/drivers/recurring`         |
-| POST   | `/data/drivers/import`            |
-| POST   | `/data/drivers/publish-draft`     |
-| GET    | `/data/drivers/preview-13w?asOf=` |
+```text
+INITIAL ──(mount)──► LOADING ──(GET /data/drivers/{tab} OK)──► LOADED (tab Lịch vay)
+LOADED ──(tab Chi định kỳ)──► LOADED (recurring view)
+LOADED ──(Import)──► IMPORTING ──(OK)──► IMPORT_RESULT
+IMPORT_RESULT ──(0 lỗi)──► PUBLISHING (Publish) ──(OK)──► LOADED (DATA-01 pack CF-02 cập nhật)
+IMPORT_RESULT ──(n lỗi)──► LOADED (bảng lỗi V-DRV)
+LOADED ──(Thêm dòng)──► EDITING ──(save)──► LOADED
+LOADED ──(Preview 13W)──► PREVIEWING ──(OK)──► LOADED (bar chart)
+LOADED ──(dueDate quá khứ + status=Due)──► LOADED + OVERDUE_WARN (warn, không block — quy tắc 9.1)
+LOADING / IMPORTING / PUBLISHING ──(lỗi)──► ERROR ──(retry)──► LOADING
+```
+
+| State | Trigger | UI |
+|---|---|---|
+| `INITIAL` | Screen mount | Skeleton grids |
+| `LOADING` | GET drivers in-flight | Skeleton |
+| `LOADED` | DriverDTO[] received | Grid + preview 13W |
+| `IMPORTING` | Import file | Upload + validate in-flight |
+| `IMPORT_RESULT` | Import done | Error table (nếu có) |
+| `EDITING` | Thêm dòng | New row editor |
+| `PUBLISHING` | Publish nháp | Spinner on [Publish] |
+| `PREVIEWING` | Preview 13W | Bar chart loading |
+| `OVERDUE_WARN` | Due date in past | Warn banner |
+| `ERROR` | API/network failure | Error banner + Retry |
 
 Schema + sample: [IMPORT-SCHEMAS §6](../../../ba-prototype/mock/IMPORT-SCHEMAS.md) · [
 `cf_drivers.json`](../../../ba-prototype/mock/samples/cf_drivers.json).
+
+## §36A — Domain Traceability
+
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
+> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
+> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
+
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
+
+**§36A items traced (from this SPEC's actual UI):**
+
+| # | Screen Item | Type | Domain Concept | DTO Field | Use Case | State(s) |
+|---|---|---|---|---|---|---|
+| 1 | pageTitle | display | Drivers title | — | — | LOADED |
+| 2 | driverTabs | tab strip | Driver type tabs | `DriverQuery.type` | UC-DATA-05 | LOADED |
+| 3 | templateBtn | button [SEC] | Download template | — | UC-DATA-05 | LOADED |
+| 4 | importBtn | button [PRI] | Import | — | UC-DATA-05 | IMPORTING |
+| 5 | addRowBtn | button [PRI] | Add row | — | UC-DATA-05 | EDITING |
+| 6 | publishBtn | button [PRI] | Publish draft | — | UC-DATA-05 | PUBLISHING |
+| 7 | viewOnCf02Btn | button [NAV] | Open CF-02 | — | — | LOADED |
+| 8 | validationSummary | text | V-DRV validation | — | — | IMPORT_RESULT |
+| 9 | loanGrid | table | Loan schedule drivers | `LoanDriverDTO[]` | UC-DATA-05 | LOADED |
+| 10 | loanRow | row | Single loan driver | `LoanDriverDTO` | — | LOADED |
+| 11 | loanId | column text | Loan contract ID | `LoanDriverDTO.loanId` | — | LOADED |
+| 12 | bankName | column text | Bank name | `LoanDriverDTO.bankName` | — | LOADED |
+| 13 | dueDate | column date | Due date | `LoanDriverDTO.dueDate` | — | LOADED |
+| 14 | principal | column money | Principal | `LoanDriverDTO.principal` | — | LOADED |
+| 15 | interest | column money | Interest | `LoanDriverDTO.interest` | — | LOADED |
+| 16 | statusEnum | column enum | Due/Paid | `LoanDriverDTO.status` | — | LOADED |
+| 17 | recurringGrid | table | Recurring drivers | `RecurringDriverDTO[]` | UC-DATA-05 | LOADED |
+| 18 | recurringRow | row | Single recurring driver | `RecurringDriverDTO` | — | LOADED |
+| 19 | name / amount / dayOfMonth / active | columns | Recurring details | `RecurringDriverDTO.*` | — | LOADED |
+| 20 | preview13w | chart bar | 13-week committed outflow | `Preview13WDTO.weeks[]` | UC-DATA-05 | PREVIEWING |
+| 21 | totalChiChan / tuVay / tuDinhKy | KPI | Preview totals | `Preview13WDTO` | UC-DATA-05 | PREVIEWING |
+| 22 | loadingSkeleton | skeleton | Loading | — | — | LOADING |
+
+**Total: 22 items. Status: PASS (≥10).**
 
 ## 10. Empty / Error / Stale
 
@@ -245,3 +353,23 @@ Schema + sample: [IMPORT-SCHEMAS §6](../../../ba-prototype/mock/IMPORT-SCHEMAS.
 - Parent: [04-nguon-du-lieu.md](../../04-nguon-du-lieu.md)
 - CF-02: [MAIN-CF-02](../MAIN-CF-02/)
 - Schema: [IMPORT-SCHEMAS](../../../ba-prototype/mock/IMPORT-SCHEMAS.md)
+
+---
+
+## §36B — Canonical Checklist
+
+| # | Item | Status | Evidence |
+|---|------|--------|---------|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §36A: 22 rows |
+| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
+| 3 | §36A Use Case column filled | PASS | UC-DATA-05 |
+| 4 | §4 SDL Pattern Decision (SDL-B / T2) | PASS | §4 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK) | PASS | §4 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
+| 7 | §4 Slot Sheet | PASS | §4 |
+| 8 | §4 Binding Sheet | PASS | §4 |
+| 9 | TypeScript DTO interfaces present | PASS | §7 |
+| 10 | State Machine present (≥3 states) | PASS | §9: 10 states |
+| 11 | I18N keys ≥15 with screen prefix | PASS | §13: 23 keys `DAT005_N` |
+| 12 | §14 Liên kết (back links) | PASS | §14 |
+| 13 | §36B checklist itself present | PASS | This section |

@@ -140,8 +140,6 @@ interface StaleThresholdDTO {
 
 ## 9. State Machine
 
-> Xem `domain/design.md` §7 Domain State (canonical state machine).
-
 | State      | Trigger                        | UI                                  |
 |------------|--------------------------------|-------------------------------------|
 | `INITIAL`  | Screen mount                   | Skeleton loader                     |
@@ -180,6 +178,28 @@ interface StaleThresholdDTO {
 | ALGO-DAT103-001 | inputStaleBCTC, inputStaleBANK...        | UpdateStaleThresholdDTO             |
 | ALGO-DAT103-002 | btnSave                                  | PUT /settings/data/stale-thresholds |
 | ALGO-DAT103-003 | btnTest                                  | TestNotificationDTO → { ok }        |
+
+---
+
+## 11b. §36B — Canonical Checklist
+
+| # | Criterion | Status | Evidence |
+|---|-----------|--------|----------|
+| 1 | §36A Domain Traceability table present (>= 10 items) | PASS | 12 items in §10 |
+| 2 | §36A: mỗi item có Domain Source | PASS | All 12 rows have domain source |
+| 3 | §36A: mỗi item map ra DTO field | PASS | All 12 rows have DTO field |
+| 4 | §36A: item trace được về §5 field | PASS | All trace to §5 fields |
+| 5 | §36A: State column filled | PASS | All 12 rows have State |
+| 6 | TypeScript DTO interfaces present | PASS | §7 has 2 interfaces + TestNotificationDTO |
+| 7 | State Machine present (>= 3 states) | PASS | 7 states (§9) |
+| 8 | §4 SDL Pattern Decision (SDL-A rút gọn) | PASS | §4 |
+| 9 | §4 Zone Allocation (Z-CMD / Z-WORK) | PASS | §4 |
+| 10 | §4 ASCII Wireframe + ALGO mapping present | PASS | §4 (7 ALGO rows) |
+| 11 | I18N keys >= 15 (vi/en paired) | PASS | §13: 18 keys × 2 |
+| 12 | §14 Liên kết (back links) | PASS | §14 |
+| 13 | §36B checklist itself present | PASS | This section |
+
+**Checklist Result: 13/13 PASS**
 
 ## 12. §36D — Damodaran BC Mapping
 

@@ -30,21 +30,81 @@ hoặc chốt số**.
 | Deep-link         | `?pack=Dupont&periodId=` | Highlight ô ma trận    |
 | Tab Lịch sử       | —                        | Spine đa kỳ            |
 
-## 4. Bố cục (wire)
+## 4. Bố cục (wireframe — SDL-B: Filter + Multi Result + Action)
 
-> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Chọn pattern phù hợp từ §VII (SDL-A…I) dựa trên task.
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design).
+
+**Pattern:** SDL-B / T2 — Data readiness: filter (Kỳ/Dải + TT + CERT) + multi result (ma trận Pack × Nguồn + việc cần làm + tab Lịch sử đa kỳ) + action (Làm mới, Nạp nguồn, Nạp lịch sử, Publish nháp, Chốt số kỳ, Tải mẫu). Phù hợp vì task = lọc kỳ + nhiều dạng kết quả + hành động; không phải master-detail (SDL-A) hay form cài đặt (SDL-G).
+
+**Zone allocation (full-screen):**
+
+| Zone | ASCII Region | Content | SDL Rule |
+|------|--------------|---------|----------|
+| Z-CMD | Top | Kỳ / Dải selector + TT + CERT badge + Tab [Kỳ hiện tại / Lịch sử đa kỳ] | R06 |
+| Z-SUB | Below Z-CMD | KPI strip: Sẵn sàng 6/8 pack Đủ · Lịch sử BCTC 18/20 quý · 2 lỗ kỳ | R07 |
+| Z-WORK | Center | Ma trận Pack × Nguồn + Việc cần làm (2 pane) | R09, R18 |
 
 ```
-┌─ Kỳ / Dải: [2026-Q2 ▼] hoặc [2023-Q1→2026-Q2]  TT133  CERT: … ─────────────────┐
+┌─ Z-CMD: Kỳ / Dải: [2026-Q2 ▼] hoặc [2023-Q1→2026-Q2]  TT133  CERT: … ──────┐
 │ Tab: [Kỳ hiện tại] [Lịch sử đa kỳ]                                              │
-│ Sẵn sàng: 6/8 pack Đủ · Lịch sử BCTC: 18/20 quý · 2 lỗ kỳ                       │
-├─ Ma trận Pack × Nguồn ─────────────────────────┬─ Việc cần làm ────────────────┤
-│ Dupont    BCTC✓  Kỳtrước⚠                      │ • Nạp BCTC kỳ trước           │
-│ TS RANGE  Lỗ 2024-Q3 ✗                         │ • [DATA-06] nạp bulk lịch sử  │
-│ CF-02     NH✓ AR✓ AP✓ Vay✗                     │ • [DATA-05] lịch vay          │
-├─ [BCTC] [NH] [AR/AP] [Drivers] [Nạp lịch sử] [Chốt số kỳ] [Tải mẫu] ───────────┤
+├─ Z-SUB: Sẵn sàng: 6/8 pack Đủ · Lịch sử BCTC: 18/20 quý · 2 lỗ kỳ ────────────┤
+├─ Z-WORK: Ma trận Pack × Nguồn ─────────────────────┬─ Việc cần làm ────────────┤
+│ Dupont    BCTC✓  Kỳtrước⚠                          │ • Nạp BCTC kỳ trước       │
+│ TS RANGE  Lỗ 2024-Q3 ✗                             │ • [DATA-06] nạp bulk LS   │
+│ CF-02     NH✓ AR✓ AP✓ Vay✗                         │ • [DATA-05] lịch vay      │
+├─ Z-CMD (actions) ────────────────────────────────────────────────────────────────┤
+│ [BCTC] [NH] [AR/AP] [Drivers] [Nạp lịch sử] [Chốt số kỳ] [Tải mẫu]              │
 └──────────────────────────────────────────────────────────────────────────────────┘
 ```
+
+**Slot sheet:**
+
+| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
+|------|------|-------|----------|------------------|-------------|
+| periodSelector | Z-CMD | [▼] dropdown | ✓ | M | SET-SYS-05 |
+| dateRange | Z-CMD | [__]→[__] period | — | L | tab Lịch sử |
+| accountingStandard | Z-CMD | label | — | S | TT133 readonly |
+| certificationBadge | Z-CMD | badge | — | S | DRAFT/CERTIFIED (GOV) |
+| currentTab / historyTab | Z-CMD | tab strip | ✓ | M | Kỳ hiện tại default |
+| overallReadyPct | Z-SUB | KPI % | — | M | readonly |
+| historyCoverage | Z-SUB | KPI | — | M | readonly |
+| missingPeriodCount | Z-SUB | KPI | — | S | readonly |
+| readinessMatrix | Z-WORK | grid pack×source | ✓ | L | §2 parent |
+| packRow | Z-WORK | row | — | L | — |
+| sourceCell | Z-WORK | cell | — | S | deep-link |
+| cellStatusBadge | Z-WORK | badge | — | S | ĐỦ/THIEU/STALE/LOI/THIEU KY |
+| todoList | Z-WORK | list | — | M | deep-link |
+| todoItem | Z-WORK | list item | — | M | priority HIGH/MED/LOW |
+| loadSourceBtn | Z-CMD | [SEC] | — | S | → DATA-02/03/04/05 |
+| loadHistoryBtn | Z-CMD | [SEC] | — | S | → MAIN-DATA-06 |
+| refreshBtn | Z-CMD | [PRI] | — | S | KTT, QTV |
+| publishDraftBtn | Z-CMD | [SEC] | — | S | KTT |
+| certifyPeriodBtn | Z-CMD | [PRI] | — | S | KTT; disabled khi ô bắt buộc Thiếu/Lỗi (quy tắc 9.1) |
+| downloadTemplateBtn | Z-CMD | [SEC] | — | S | all |
+
+**Binding sheet:**
+
+| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
+|------|-------|---------------|------------------|---------------|---------|
+| periodSelector | change | reload | — | LOADING → LOADED | DAT001_1 |
+| currentTab / historyTab | select | switch tab | — | LOADED / HISTORY | DAT001_18/8 |
+| sourceCell | click | deep-link | — | → DATA-02/03/04/05 | — |
+| refreshBtn | click | re-validate | POST /data/readiness/refresh | REFRESHING → LOADED | DAT001_9 |
+| loadHistoryBtn | click | navigate | — | → MAIN-DATA-06 | DAT001_11 |
+| publishDraftBtn | click | publish draft | POST /data/publish-draft | PUBLISHING → LOADED | DAT001_12 |
+| certifyPeriodBtn | click | navigate | — | → MAIN-GOV-01 (khi Đủ) | DAT001_13 |
+| downloadTemplateBtn | click | download | — | — | DAT001_14 |
+
+**ALGO Mapping in Wireframe:**
+
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| readinessMatrix | — | `ReadinessMatrixDTO.packs[]` |
+| sourceCell | — | `SourceReadinessDTO.status / deepLink` |
+| overallReadyPct | — | `ReadinessMatrixDTO.overallReadyPct` |
+| certificationBadge | — | `ReadinessMatrixDTO.certificationStatus` |
+| todoList | — | `ReadinessMatrixDTO.todoList[]` |
+| historyTable (tab Lịch sử) | — | `ReadinessHistoryDTO[]` |
 
 ## 5. Trường & control
 
@@ -173,14 +233,71 @@ interface PublishResult {
 3. CFO mở Dupont khi Thiếu BCTC → redirect soft về DATA-01.
 4. Thiếu ≥1 kỳ trong dải → banner link DATA-06.
 
-## 9. API / dữ liệu
+## 9. State Machine
 
-| Method | Resource                                   |
-|--------|--------------------------------------------|
-| GET    | `/data/readiness/matrix?periodId=`         |
-| GET    | `/data/readiness/history?from=&to=&grain=` |
-| POST   | `/data/readiness/refresh`                  |
-| POST   | `/data/publish-draft?periodId=`            |
+```text
+INITIAL ──(mount)──► LOADING ──(GET /data/readiness/matrix OK)──► LOADED (tab Kỳ hiện tại)
+LOADED ──(tab Lịch sử đa kỳ)──► HISTORY (GET /data/readiness/history)
+LOADED ──(Làm mới ma trận)──► REFRESHING ──(OK)──► LOADED
+LOADED ──(Publish nháp tổng)──► PUBLISHING ──(OK)──► LOADED (DATA-01 cập nhật)
+LOADED ──(Chốt số kỳ, khi Đủ)──► → MAIN-GOV-01
+LOADED ──(ô bắt buộc Thiếu/Lỗi)──► LOADED (Chốt disable + tooltip — quy tắc 9.1)
+LOADED ──(Stale ô)──► LOADED (confirm modal khi chốt — quy tắc 9.2)
+LOADED ──(CFO mở Dupont khi Thiếu BCTC)──► REDIRECT_SOFT → DATA-01 (quy tắc 9.3)
+HISTORY ──(thiếu ≥1 kỳ trong dải)──► HISTORY + MISSING_PERIOD banner (quy tắc 9.4)
+LOADING / REFRESHING / PUBLISHING ──(lỗi)──► ERROR ──(retry)──► LOADING
+```
+
+| State | Trigger | UI |
+|---|---|---|
+| `INITIAL` | Screen mount | Skeleton matrix |
+| `LOADING` | GET matrix in-flight | Skeleton |
+| `LOADED` | ReadinessMatrixDTO received | Matrix + todo list |
+| `HISTORY` | Tab Lịch sử đa kỳ | Spine table `ReadinessHistoryDTO[]` |
+| `REFRESHING` | Làm mới | Spinner on [Làm mới ma trận] |
+| `PUBLISHING` | Publish nháp | Spinner on [Publish nháp tổng] |
+| `MISSING_PERIOD` | Thiếu kỳ trong dải | Banner link DATA-06 |
+| `REDIRECT_SOFT` | Thiếu BCTC (CFO Dupont) | Soft redirect DATA-01 |
+| `ERROR` | API/network failure | Error banner + Retry |
+
+## §36A — Domain Traceability
+
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
+> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
+> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
+
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
+
+**§36A items traced (from this SPEC's actual UI):**
+
+| # | Screen Item | Type | Domain Concept | DTO Field | Use Case | State(s) |
+|---|---|---|---|---|---|---|
+| 1 | pageTitle | display | Readiness center title | — | — | LOADED |
+| 2 | periodSelector | dropdown | Analysis period | `ReadinessMatrixQuery.periodId` | UC-DATA-01 | LOADED |
+| 3 | dateRange | period input | History range | `ReadinessHistoryQuery.from / to` | UC-DATA-01 | HISTORY |
+| 4 | accountingStandard | label | Accounting guidance | — | — | LOADED |
+| 5 | certificationBadge | badge | Draft/Certified | `ReadinessMatrixDTO.certificationStatus` | — | LOADED |
+| 6 | currentTab / historyTab | tab strip | View mode | — | UC-DATA-01 | LOADED / HISTORY |
+| 7 | overallReadyPct | KPI % | Ready pack % | `ReadinessMatrixDTO.overallReadyPct` | UC-DATA-01 | LOADED |
+| 8 | historyCoverage | KPI | BCTC history coverage | `ReadinessHistoryDTO[]` | UC-DATA-01 | HISTORY |
+| 9 | missingPeriodCount | KPI | Missing periods | — | — | HISTORY |
+| 10 | readinessMatrix | grid | Pack × source matrix | `ReadinessMatrixDTO.packs[]` | UC-DATA-01 | LOADED |
+| 11 | packRow | row | Single pack | `PackReadinessDTO` | — | LOADED |
+| 12 | sourceCell | cell | Source readiness | `SourceReadinessDTO` | — | LOADED |
+| 13 | cellStatusBadge | badge | Cell status | `SourceReadinessDTO.status` | — | LOADED |
+| 14 | todoList | list | Action items | `ReadinessMatrixDTO.todoList[]` | UC-DATA-01 | LOADED |
+| 15 | todoItem | list item | Single action | `TodoItemDTO` | — | LOADED |
+| 16 | refreshBtn | button [PRI] | Refresh matrix | — | UC-DATA-01 | REFRESHING |
+| 17 | loadSourceBtn | button [SEC] | Open source screen | — | UC-DATA-01 | LOADED |
+| 18 | loadHistoryBtn | button [SEC] | Load history bulk | — | UC-DATA-01 | LOADED |
+| 19 | publishDraftBtn | button [SEC] | Publish draft | — | UC-DATA-01 | PUBLISHING |
+| 20 | certifyPeriodBtn | button [PRI] | Certify period | — | UC-DATA-01 | LOADED |
+| 21 | downloadTemplateBtn | button [SEC] | Download template | — | — | LOADED |
+| 22 | historyTable | table | Period spine | `ReadinessHistoryDTO[]` | UC-DATA-01 | HISTORY |
+| 23 | missingPeriodBanner | banner | Missing period warning | — | — | MISSING_PERIOD |
+| 24 | loadingSkeleton | skeleton | Loading | — | — | LOADING |
+
+**Total: 24 items. Status: PASS (≥10).**
 
 ## 10. Empty / Error / Stale
 
@@ -233,3 +350,23 @@ interface PublishResult {
 - Parent: [04-nguon-du-lieu.md](../../04-nguon-du-lieu.md)
 - GOV: [08-quan-tri-so-lieu-va-giai-thich.md](../../08-quan-tri-so-lieu-va-giai-thich.md)
 - Schema: [../ba-prototype/mock/IMPORT-SCHEMAS.md](../../ba-prototype/mock/IMPORT-SCHEMAS.md)
+
+---
+
+## §36B — Canonical Checklist
+
+| # | Item | Status | Evidence |
+|---|------|--------|---------|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §36A: 24 rows |
+| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
+| 3 | §36A Use Case column filled | PASS | UC-DATA-01 |
+| 4 | §4 SDL Pattern Decision (SDL-B / T2) | PASS | §4 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK) | PASS | §4 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
+| 7 | §4 Slot Sheet | PASS | §4 |
+| 8 | §4 Binding Sheet | PASS | §4 |
+| 9 | TypeScript DTO interfaces present | PASS | §7 |
+| 10 | State Machine present (≥3 states) | PASS | §9: 9 states |
+| 11 | I18N keys ≥15 with screen prefix | PASS | §13: 18 keys `DAT001_N` |
+| 12 | §14 Liên kết (back links) | PASS | §14 |
+| 13 | §36B checklist itself present | PASS | This section |

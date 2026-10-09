@@ -27,48 +27,91 @@
 | FORM-02       | Thiếu biến | FRM-101  |
 | FORM settings | —          | FRM-101  |
 
-## 4. Bố cục (wire)
+## 4. Bố cục (wireframe — SDL-A: Master List + Detail)
 
-> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: **SDL-A** (Master List + Detail) với zones Z-CMD / Z-SUB(Grid) / Z-WORK(Form). Phù hợp vì màn hình dạng Master-Detail CRUD: danh sách biến (Z-SUB) → chọn subject rồi thao tác trên subject đó trong form (Z-WORK), command level ở Z-CMD (R05, R06, R07).
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design).
+
+**Pattern:** SDL-A / T1 — Quản lý biến số: list master (grid Mã biến | Tên | Kiểu | Nguồn | Đơn vị | Công thức | Giá trị | Kỳ) + detail form (Z-WORK) thêm/sửa biến. Phù hợp vì task = chọn 1 biến từ danh sách rồi chỉnh sửa; không phải filter + multi result (SDL-B) hay settings form thuần (SDL-G).
+
+**Zone allocation (full-screen):**
+
+| Zone | ASCII Region | Content | SDL Rule |
+|------|--------------|---------|----------|
+| Z-CMD | Top | [NAV] + tiêu đề + [PRI Thêm biến] | R06 |
+| Z-SUB | Below Z-CMD | Filter (Loại, Nguồn, Tìm kiếm, [RUN Filter]) + Grid master list | R07, R08, R27 |
+| Z-WORK | Center/Bottom | Form thêm/sửa biến (slide-in panel): Mã* · Tên* · Kiểu* · Nguồn* · Đơn vị* · Công thức · Mô tả + [PRI Lưu] [SEC Hủy] | R09, R24 |
 
 ```
-┌─ Z-CMD ────────────────────────────────────────────────────────────────────────┐
-│ [NAV ← Back]  "Quản lý Biến số Hệ thống"   [PRI Thêm biến]                     │
-├─────────────────────────────────────────────────────────────────────────────────┤
-│ Z-SUB:                                                                        │
-│ ┌─ Filter:                                                                    │
-│ │ Loại [▼____]   Nguồn [▼____]   Tìm kiếm [________________] [RUN Filter]    │ │
-│ └─────────────────────────────────────────────────────────────────────────────┘ │
-│ ┌─ Grid: Mã biến | Tên hiển thị | Kiểu | Nguồn | Đơn vị | Công thức | Giá trị hiện tại | Kỳ hiện tại │ │
-│ │ ○ {DoanhThu}  | Doanh thu    | Số   | BCTC  | VND    | —         | 1,000          | 2024        │ │
-│ │ ● {LNST}      | Lợi nhuận ST | Tiền | BCTC  | VND    | —         | 200            | 2024        │ │
-│ │ ○ {CA}        | Tài sản ngắn  | Số   | BCTC  | VND    | —         | 500            | 2024        │ │
-│ └──────────────────────────────────────────────────────────────────────────────┘ │
-│ Z-WORK (Form thêm/sửa - slide-in hoặc bottom panel):                           │
-│ ┌─ Mã biến* [____]  Tên hiển thị* [________]  Kiểu* [▼____]  Nguồn* [▼____]   │ │
-│ │ Đơn vị* [▼____]   Công thức [....................]   Mô tả [....................] │ │
-│ └─ [Hủy] [Lưu] ────────────────────────────────────────────────────────────────┘ │
-└─────────────────────────────────────────────────────────────────────────────────┘
+┌─ Z-CMD ────────────────────────────────────────────────────────────┐
+│ [NAV ←]  "Quản lý Biến số Hệ thống"   [PRI Thêm biến]        │
+├─ Z-SUB: Filter + Grid master ────────────────────────────────────┤
+│ Loại [▼____]   Nguồn [▼____]   Tìm kiếm [________]   [RUN Filter] │
+│ ┌─ Grid ─────────────────────────────────────────────────────────┐  │
+│ │ Mã biến | Tên hiển thị | Kiểu | Nguồn | Đơn vị | Công thức │  │
+│ │ Giá trị HT | Kỳ HT | [Sửa] [Xóa]                                  │  │
+│ │ ○ {DoanhThu} | Doanh thu   | Số  | BCTC | VND | — | 1,000 | 2024 │  │
+│ │ ● {LNST}     | Lợi nhuận ST | Tiền | BCTC | VND | — | 200   | 2024 │  │
+│ │ ○ {CA}       | Tài sản ngắn | Số  | BCTC | VND | — | 500   | 2024 │  │
+│ └────────────────────────────────────────────────────────────────────┘  │
+├─ Z-WORK: Form thêm/sửa (slide-in panel) ────────────────────────────┤
+│ Mã biến* [____]    Tên hiển thị* [________]                     │
+│ Kiểu* [▼____]       Nguồn* [▼____]     Đơn vị* [▼____]          │
+│ Công thức [....................]   Mô tả [....................]      │
+│ [PRI Lưu]   [SEC Hủy]                                                       │
+└───────────────────────────────────────────────────────────────────────┘
 ```
 
-**Giải thích zones:**
+**Slot sheet:**
 
-- **Z-CMD** (TOP): Chứa hành động cấp cao của task - navigation quay lại, tiêu đề màn hình, command chính `[PRI Thêm biến]`. Theo SDL R06: command ở vùng trên (full-screen). Thứ tự [NAV] [PRI] tuân thủ hierarchy Command trước Action.
-- **Z-SUB** (LEFT/CENTER): Subject zone chứa danh sách biến (Master list) + bộ lọc. Đây là vùng chọn subject trước khi thao tác (SDL R08: Subject → Work). Filter thuộc Work context phục vụ việc lọc danh sách (R27: Search/filter thuộc Work khi phục vụ Work).
-- **Z-WORK** (CENTER/RIGHT): Work zone chứa form chi tiết (Detail) cho tạo mới/chỉnh sửa biến. Đây là khu vực người dùng thực hiện công việc chính.
-- **Z-AUX**: Không sử dụng trong màn hình này (có thể mở rộng sau nếu cần search-run nâng cao).
+| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
+|------|------|-------|----------|------------------|-------------|
+| navBack | Z-CMD | [NAV] | — | S | always |
+| addVariableBtn | Z-CMD | [PRI] | ✓ | M | QTV → CREATE_MODE |
+| filterLoai | Z-SUB | [▼____] | — | S | options LoaiBienSo |
+| filterNguon | Z-SUB | [▼____] | — | S | options NguonDuLieu |
+| searchInput | Z-SUB | [__] | — | M | debounce 300ms |
+| filterRunBtn | Z-SUB | [RUN] | — | S | áp dụng filter |
+| variableGrid | Z-SUB | table | ✓ | L | 20 rows/page; ○/● selection |
+| colMaBienSo | Z-SUB | grid-col | ✓ | S | readonly |
+| colTenBienSo | Z-SUB | grid-col | ✓ | M | readonly |
+| colLoai | Z-SUB | grid-col | ✓ | S | readonly |
+| colNguon | Z-SUB | grid-col | ✓ | S | readonly |
+| colDonVi | Z-SUB | grid-col | ✓ | S | readonly |
+| colCongThuc | Z-SUB | grid-col | — | M | readonly; CALCULATED only |
+| colGiaTri | Z-SUB | grid-col | — | S | readonly; giaTriHienTai |
+| colKy | Z-SUB | grid-col | — | S | readonly; kyHienTai |
+| rowEditBtn | Z-SUB | [SEC] per-row | — | S | QTV, CFO → EDIT_MODE |
+| rowDeleteBtn | Z-SUB | [DES] per-row | — | S | QTV; gated: not in-use + confirm |
+| formMaBienSo | Z-WORK | [__] | ✓ | S | edit (USER only) |
+| formTenBienSo | Z-WORK | [______] | ✓ | M | edit |
+| formLoai | Z-WORK | [▼____] | ✓ | S | select (USER only) |
+| formNguon | Z-WORK | [▼____] | ✓ | M | select (USER only) |
+| formDonVi | Z-WORK | [▼____] | ✓ | S | select |
+| formCongThuc | Z-WORK | [........] | — | L | edit (CALCULATED) |
+| formMoTa | Z-WORK | [........] | — | L | edit |
+| formSaveBtn | Z-WORK | [PRI] | ✓ | M | enabled khi valid |
+| formCancelBtn | Z-WORK | [SEC] | — | S | discard → LOADED |
 
-**Thứ tự ưu tiên thị giác & lý do bố trí:**
+**Binding sheet:**
 
-1. **Z-CMD (TOP)**: Command rõ ràng ngay khi nhìn vào màn hình - xác định context task (Quản lý Biến số) và hành động chính có thể thực hiện.
-2. **Z-SUB (TOP-MID)**: Filter ngay trên grid để người dùng thu hẹp scope trước khi chọn item, sau đó grid hiển thị master list rõ ràng.
-3. **Z-WORK (BOTTOM/MID)**: Form detail xuất hiện khi cần (slide-in/bottom panel) - không che khuất master list hoàn toàn, vẫn giữ ngữ cảnh Subject→Work.
+| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
+|------|-------|---------------|------------------|---------------|---------|
+| filterLoai / filterNguon | change | filter | VariableQuery.loaiBienSo / nguonDuLieu | LOADED (filtered) | — |
+| searchInput | input | filter (debounce) | VariableQuery.q | LOADED (filtered) | — |
+| filterRunBtn | click | apply filter | GET /settings/form/variables | LOADING → LOADED | — |
+| variableGrid | select | load | — | EDIT_MODE (prefill) | — |
+| addVariableBtn | click | create mode | — | CREATE_MODE | — |
+| rowEditBtn | click | edit mode | — | EDIT_MODE | — |
+| rowDeleteBtn | click | delete | DELETE /settings/form/variables/:maBienSo | confirm → LOADED | frm101_error_in_use |
+| formSaveBtn | click | save | POST/PUT /settings/form/variables | SAVING → LOADED | frm101_saving |
+| formCancelBtn | click | discard | — | LOADED | — |
 
-**Quan hệ giữa các thành phần:**
+**UI detail (field-level):**
 
-- Selection trong Z-SUB grid → chuyển sang EDIT_MODE, bind dữ liệu vào Z-WORK form (R29: Single selection → Load/Edit).
-- Click `[PRI Thêm biến]` (Z-CMD) → CREATE_MODE, clear form Z-WORK.
-- `[PRI Lưu]`/[Hủy] (Z-WORK) → quay về LOADED state, refresh grid Z-SUB.
+- Selection trong Z-SUB grid → EDIT_MODE, bind dữ liệu vào Z-WORK form (R29: single selection → load/edit).
+- [PRI Thêm biến] (Z-CMD) → CREATE_MODE, clear form Z-WORK.
+- [PRI Lưu] / [SEC Hủy] (Z-WORK) → quay về LOADED, refresh grid Z-SUB.
+- [PRI Lưu] disabled khi validation fails (trùng mã biến, thiếu trường bắt buộc).
 
 **ALGO Mapping in Wireframe:**
 
@@ -77,7 +120,7 @@
 | Filter: Loại select | ALGO-FRM101-001 | `VariableQuery.loaiBienSo` |
 | Filter: Nguồn select | ALGO-FRM101-002 | `VariableQuery.nguonDuLieu` |
 | Filter: Tìm kiếm input | ALGO-FRM101-003 | `VariableQuery.q` |
-| Filter: RUN Filter button | ALGO-FRM101-004 | `GET /formula/variables` (trigger filter) |
+| Filter: RUN Filter button | ALGO-FRM101-004 | `GET /settings/form/variables` (trigger filter) |
 | Grid: Mã biến column | ALGO-FRM101-005 | VariableDTO.maBienSo |
 | Grid: Tên hiển thị column | ALGO-FRM101-006 | VariableDTO.tenBienSo |
 | Grid: Kiểu column | ALGO-FRM101-007 | VariableDTO.loaiBienSo |
@@ -223,8 +266,6 @@ interface RefreshResult {
 
 ## 9. State Machine
 
-> Xem `domain/design.md` §7 Domain State (canonical state machine).
-
 | State         | Trigger                      | UI                                      |
 |---------------|------------------------------|-----------------------------------------|
 | `INITIAL`     | Screen mount                 | Skeleton loader                         |
@@ -243,62 +284,60 @@ interface RefreshResult {
 
 | # | Screen Item | Type | Domain Source | DTO Field | Use Case | State(s) |
 |---|---|---|---|---|---|---|
-| 1 | headerTitle | display | PageTitle | — | UC-FRM-111 | static |
-| 2 | filterLoai | select | LoaiBienSo | VariableQuery.loaiBienSo | UC-FRM-111 | loaded | change → filter |
-| 3 | filterNguon | select | NguonDuLieu | VariableQuery.nguonDuLieu | UC-FRM-111 | loaded | change → filter |
-| 4 | searchInput | input | SearchText | VariableQuery.q | UC-FRM-111 | loaded | type → search |
-| 5 | variableTable | table | BienSo | VariableCatalogDTO.variables[] | UC-FRM-111 | loading → loaded | — |
-| 6 | varRow | table-row | BienSo | VariableDTO | UC-FRM-111 | loaded | click → edit |
-| 7 | colMaBienSo | table-col | MaBienSo | VariableDTO.maBienSo | UC-FRM-111 | loaded | — |
-| 8 | colTenBienSo | table-col | TenBienSo | VariableDTO.tenBienSo | UC-FRM-111 | loaded | — |
-| 9 | colLoai | table-col | LoaiBienSo | VariableDTO.loaiBienSo | UC-FRM-111 | loaded | — |
-| 10 | colNguon | table-col | NguonDuLieu | VariableDTO.nguonDuLieu | UC-FRM-111 | loaded | — |
-| 11 | colDonVi | table-col | DonVi | VariableDTO.donVi | UC-FRM-111 | loaded | — |
-| 12 | colCongThuc | table-col | CongThucNguon | VariableDTO.congThucNguon | UC-FRM-111 | loaded | — |
-| 13 | colGiaTri | table-col | GiaTriHienTai | VariableDTO.giaTriHienTai | UC-FRM-111 | loaded | — |
-| 14 | colKy | table-col | KyHienTai | VariableDTO.kyHienTai | UC-FRM-111 | loaded | — |
-| 15 | addVariableBtn | button | Command | — | UC-FRM-112 | loaded | click → form |
-| 16 | editVariableBtn | button | Command | — | UC-FRM-113 | loaded | click → edit |
-| 17 | refreshBtn | button | Command | — | UC-FRM-114 | loaded | click → refresh |
-| 18 | refreshAllStatus | display | RefreshStatus | RefreshResult.refreshedAt | UC-FRM-114 | loading → loaded | — |
-| 19 | varEditModal | modal | VariableEditModal | — | UC-FRM-113 | hidden → shown | — |
-| 20 | maBienSoInput | input | MaBienSo | CreateVariableCommand.maBienSo | UC-FRM-112 | shown | edit (USER only) |
-| 21 | tenBienSoInput | input | TenBienSo | CreateVariableCommand.tenBienSo | UC-FRM-112 | shown | edit |
-| 22 | loaiSelect | select | LoaiBienSo | CreateVariableCommand.loaiBienSo | UC-FRM-112 | shown | select (USER only) |
-| 23 | nguonSelect | select | NguonDuLieu | CreateVariableCommand.nguonDuLieu | UC-FRM-112 | shown | select (USER only) |
-| 24 | donViSelect | select | DonVi | CreateVariableCommand.donVi | UC-FRM-112 | shown | select |
-| 25 | congThucInput | input | CongThucNguon | CreateVariableCommand.congThucNguon | UC-FRM-113 | shown | edit (CALCULATED) |
-| 26 | circularRefError | feedback | ValidationError | — | UC-FRM-113 | shown | V-FRM-03 |
-| 27 | readOnlyFieldWarning | feedback | WarningBanner | — | UC-FRM-113 | shown | SYSTEM/CALCULATED edit |
-| 28 | saveVariableBtn | button | Command | — | UC-FRM-112 | shown | click → save |
-| 29 | cancelEditBtn | button | Command | — | UC-FRM-113 | shown | click → cancel |
-| 30 | deleteVariableBtn | button | Command | — | UC-FRM-112 | loaded | click → confirm → delete |
-| 31 | dependencyGraph | chart | DependencyGraph | Variable graph | UC-FRM-113 | loading → loaded | — |
-| 32 | cycleWarning | banner | WarningBanner | — | UC-FRM-113 | shown | cycle detected |
-| 33 | loadingSkeleton | feedback | LoadingState | — | UC-FRM-111 | loading | — |
-| 34 | errorState | feedback | ErrorState | — | UC-FRM-111 | error | — + retry |
-| 35 | emptyState | feedback | EmptyState | — | UC-FRM-111 | loaded | — |
+| 1 | headerTitle | display | PageTitle | — | UC-FRM-101 | static |
+| 2 | filterLoai | select | LoaiBienSo | VariableQuery.loaiBienSo | UC-FRM-101 | loaded | change → filter |
+| 3 | filterNguon | select | NguonDuLieu | VariableQuery.nguonDuLieu | UC-FRM-101 | loaded | change → filter |
+| 4 | searchInput | input | SearchText | VariableQuery.q | UC-FRM-101 | loaded | type → search |
+| 5 | variableTable | table | BienSo | VariableCatalogDTO.variables[] | UC-FRM-101 | loading → loaded | — |
+| 6 | varRow | table-row | BienSo | VariableDTO | UC-FRM-101 | loaded | click → edit |
+| 7 | colMaBienSo | table-col | MaBienSo | VariableDTO.maBienSo | UC-FRM-101 | loaded | — |
+| 8 | colTenBienSo | table-col | TenBienSo | VariableDTO.tenBienSo | UC-FRM-101 | loaded | — |
+| 9 | colLoai | table-col | LoaiBienSo | VariableDTO.loaiBienSo | UC-FRM-101 | loaded | — |
+| 10 | colNguon | table-col | NguonDuLieu | VariableDTO.nguonDuLieu | UC-FRM-101 | loaded | — |
+| 11 | colDonVi | table-col | DonVi | VariableDTO.donVi | UC-FRM-101 | loaded | — |
+| 12 | colCongThuc | table-col | CongThucNguon | VariableDTO.congThucNguon | UC-FRM-101 | loaded | — |
+| 13 | colGiaTri | table-col | GiaTriHienTai | VariableDTO.giaTriHienTai | UC-FRM-101 | loaded | — |
+| 14 | colKy | table-col | KyHienTai | VariableDTO.kyHienTai | UC-FRM-101 | loaded | — |
+| 15 | addVariableBtn | button | Command | — | UC-FRM-101 | loaded | click → form |
+| 16 | editVariableBtn | button | Command | — | UC-FRM-102 | loaded | click → edit |
+| 17 | refreshBtn | button | Command | — | UC-FRM-104 | loaded | click → refresh |
+| 18 | refreshAllStatus | display | RefreshStatus | RefreshResult.refreshedAt | UC-FRM-104 | loading → loaded | — |
+| 19 | varEditModal | modal | VariableEditModal | — | UC-FRM-102 | hidden → shown | — |
+| 20 | maBienSoInput | input | MaBienSo | CreateVariableCommand.maBienSo | UC-FRM-101 | shown | edit (USER only) |
+| 21 | tenBienSoInput | input | TenBienSo | CreateVariableCommand.tenBienSo | UC-FRM-101 | shown | edit |
+| 22 | loaiSelect | select | LoaiBienSo | CreateVariableCommand.loaiBienSo | UC-FRM-101 | shown | select (USER only) |
+| 23 | nguonSelect | select | NguonDuLieu | CreateVariableCommand.nguonDuLieu | UC-FRM-101 | shown | select (USER only) |
+| 24 | donViSelect | select | DonVi | CreateVariableCommand.donVi | UC-FRM-101 | shown | select |
+| 25 | congThucInput | input | CongThucNguon | CreateVariableCommand.congThucNguon | UC-FRM-102 | shown | edit (CALCULATED) |
+| 26 | circularRefError | feedback | ValidationError | — | UC-FRM-102 | shown | V-FRM-03 |
+| 27 | readOnlyFieldWarning | feedback | WarningBanner | — | UC-FRM-102 | shown | SYSTEM/CALCULATED edit |
+| 28 | saveVariableBtn | button | Command | — | UC-FRM-101 | shown | click → save |
+| 29 | cancelEditBtn | button | Command | — | UC-FRM-102 | shown | click → cancel |
+| 30 | deleteVariableBtn | button | Command | — | UC-FRM-103 | loaded | click → confirm → delete |
+| 31 | dependencyGraph | chart | DependencyGraph | Variable graph | UC-FRM-102 | loading → loaded | — |
+| 32 | cycleWarning | banner | WarningBanner | — | UC-FRM-102 | shown | cycle detected |
+| 33 | loadingSkeleton | feedback | LoadingState | — | UC-FRM-101 | loading | — |
+| 34 | errorState | feedback | ErrorState | — | UC-FRM-101 | error | — + retry |
+| 35 | emptyState | feedback | EmptyState | — | UC-FRM-101 | loaded | — |
 
-## 11. §36B — ALGO Outputs
+## 11. §36B — Canonical Checklist
 
-| ALGO            | Screen Item                              | DTO Output                          |
-|-----------------|------------------------------------------|-------------------------------------|
-| ALGO-FRM101-001 | variableGrid                             | VariableCatalogDTO                  |
-| ALGO-FRM101-002 | filterLoai select                        | VariableQuery.loaiBienSo            |
-| ALGO-FRM101-003 | filterNguon select                       | VariableQuery.nguonDuLieu           |
-| ALGO-FRM101-004 | filterSearch input                       | VariableQuery.q                     |
-| ALGO-FRM101-005 | filterRun button                         | GET /formula/variables (trigger filter) |
-| ALGO-FRM101-006 | Grid rows                                | VariableCatalogDTO.variables[]      |
-| ALGO-FRM101-007 | Mã biến input                            | CreateVariableCommand.maBienSo      |
-| ALGO-FRM101-008 | Tên hiển thị input                       | CreateVariableCommand.tenBienSo     |
-| ALGO-FRM101-009 | Kiểu dropdown                            | CreateVariableCommand.loaiBienSo    |
-| ALGO-FRM101-010 | Nguồn dropdown                           | CreateVariableCommand.nguonDuLieu   |
-| ALGO-FRM101-011 | Chỉ tiêu BCTC input                      | CreateVariableCommand.congThucNguon |
-| ALGO-FRM101-012 | Mô tả input                              | CreateVariableCommand.moTa          |
-| ALGO-FRM101-013 | Thêm biến btn                            | Create mode                         |
-| ALGO-FRM101-014 | Sửa btn (row)                            | Edit mode → UpdateVariableCommand   |
-| ALGO-FRM101-015 | Xóa btn (row)                            | DeleteVariableCommand               |
-| ALGO-FRM101-016 | Refresh btn                              | POST /settings/form/variables/refresh |
+| # | Item | Status | Evidence |
+|---|------|--------|---------|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10: 35 rows |
+| 2 | §36A DTO Field column filled | PASS | All rows map to VariableDTO / VariableCatalogDTO / commands |
+| 3 | §36A Use Case column filled | PASS | UC-FRM-101…104 |
+| 4 | §4 SDL Pattern Decision (SDL-A / T1) | PASS | §4 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK) | PASS | §4 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
+| 7 | §4 Slot Sheet | PASS | §4 |
+| 8 | §4 Binding Sheet | PASS | §4 |
+| 9 | TypeScript DTO interfaces present | PASS | §7.1–7.3 |
+| 10 | State Machine present (≥3 states) | PASS | §9: 9 states |
+| 11 | §12 Damodaran / Regulatory BC Mapping | PASS | §12 |
+| 12 | I18N keys ≥15 with screen prefix | PASS | §13: 36 keys `frm101_*` |
+| 13 | §14 Liên kết (back links) | PASS | §14: parent 06-phan-he-cong-thuc |
+| 14 | §11 checklist itself present | PASS | This section |
 
 ## 12. §36D — Damodaran BC Mapping
 
@@ -337,8 +376,6 @@ interface RefreshResult {
 | `frm101_label_refreshed_at` | Đã làm mới vào: | Label for refresh time |
 | `frm101_error_circular_ref` | Phát hiện tham chiếu tròn | Validation error |
 | `frm101_warning_readonly` | Cảnh báo: chỉ trường không bắt buộc có thể được sửa | Warning banner |
-| `frm101_button_luu` | Lưu | Primary button (form) |
-| `frm101_button_huy` | Hủy | Secondary button (form) |
 | `frm101_field_ma_bien` | Mã biến | Form input |
 | `frm101_field_ten_bien` | Tên hiển thị | Form input |
 | `frm101_field_kieu` | Kiểu | Form dropdown |
@@ -396,7 +433,7 @@ interface RefreshResult {
 | `frm101_loading` | Loading... | Loading |
 | `frm101_empty_no_vars` | No variables defined — click Add Variable | Empty state |
 
-**Total: 38 I18N keys (vi/en paired). Target: >= 15. Status: PASS.**
+**Total: 36 I18N keys (vi/en paired). Target: >= 15. Status: PASS.**
 
 ## 14. Liên kết
 

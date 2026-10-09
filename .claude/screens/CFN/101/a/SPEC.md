@@ -27,12 +27,21 @@ Cấu hình Rf, β, cơ cấu vốn và chi phí vay để tính WACC — feed C
 | CFO-03 thiếu WACC | Banner      | CFN-101  |
 | GOV checklist     | WACC params | CFN-101  |
 
-## 4. Bố cục (wire)
+## 4. Bố cục (wireframe — SDL-G: Setting Form, full-screen variant)
 
-> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Chọn pattern phù hợp từ §VII (SDL-A…I) dựa trên task.
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design).
+
+**Pattern:** SDL-G / T2 — Setting Form: 3 card nhóm tham số (CAPM / Cơ cấu & nợ / Kết quả auto) + sticky [PRI Lưu] [Hủy]. Phù hợp vì task = form cấu hình scalar đơn entity (WACC), không có master list (SDL-A) hay multi-result (SDL-B); variant full-screen thay vì dialog.
+
+**Zone allocation (full-screen):**
+
+| Zone | ASCII Region | Content | SDL Rule |
+|------|--------------|---------|----------|
+| Z-CMD | Sticky bottom | [Lưu] [Hủy] | R06 |
+| Z-WORK | Center | Card «CAPM» + Card «Cơ cấu & nợ» + Card «Kết quả» | R07, R09 |
 
 ```
-┌─ Tham số WACC & CAPM ────────────────────────────────────────────────────────────┐
+┌─ Z-WORK: Tham số WACC & CAPM ────────────────────────────────────────────────┐
 │ Card «CAPM»                                                                      │
 │   Rf * (%) | Rm−Rf * (%) | Beta *                                                │
 │   [Lấy Rf từ thị trường — P1 SET-MKT]                                            │
@@ -41,9 +50,49 @@ Cấu hình Rf, β, cơ cấu vốn và chi phí vay để tính WACC — feed C
 │ Card «Kết quả»                                                                   │
 │   Re (auto) | Rd sau thuế (auto) | WACC (auto, lớn)                              │
 │   Tooltip: Re = Rf + β×(Rm−Rf); WACC = E/V×Re + D/V×Rd×(1−T)                     │
-│ Sticky: [Lưu] [Hủy]                                                              │
+├─ Z-CMD (sticky) ─────────────────────────────────────────────────────────────────┤
+│ [Lưu] [Hủy]                                                                      │
 └──────────────────────────────────────────────────────────────────────────────────┘
 ```
+
+**Slot sheet:**
+
+| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
+|------|------|-------|----------|------------------|-------------|
+| rfInput | Z-WORK | [__] % | ✓ | S | 0–30% (7.3) |
+| equityPremiumInput | Z-WORK | [__] % | ✓ | S | 0–20% (7.3) |
+| betaInput | Z-WORK | [__] số | ✓ | S | 0–5; warn > 3 (quy tắc 8b.1) |
+| fetchRfBtn | Z-WORK | [SEC] | — | S | P1 SET-MKT |
+| debtRatioInput | Z-WORK | [__] % | ✓ | S | 0–80% (7.3); D/V, E/V = 1 − D/V |
+| preTaxCostInput | Z-WORK | [__] % | ✓ | S | 0–30% (7.3) |
+| taxRateLabel | Z-WORK | label % | — | S | readonly (SET-SYS-02) |
+| costOfEquityAuto | Z-WORK | label % | — | M | auto: Rf + β×(Rm−Rf) — không sửa tay (quy tắc 8b.2) |
+| afterTaxCostAuto | Z-WORK | label % | — | M | auto: Rd×(1−T) — không sửa tay (quy tắc 8b.2) |
+| waccAuto | Z-WORK | label % lớn | — | L | auto readonly |
+| formulaTooltip | Z-WORK | tooltip | — | M | Re / WACC formulas |
+| saveBtn | Z-CMD | [PRI] | — | M | enabled when form valid (R36) |
+| cancelBtn | Z-CMD | [Cancel] | — | S | hỏi confirm nếu dirty (quy tắc 8b.4) |
+
+**Binding sheet:**
+
+| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
+|------|-------|---------------|------------------|---------------|---------|
+| rfInput / equityPremiumInput / betaInput / debtRatioInput / preTaxCostInput | change | preview | WACC formula | PREVIEWING (WACC đổi realtime) | CFN101_14/15 |
+| fetchRfBtn | click | prefill | SET-MKT feed (P1) | LOADED (Rf filled) | CFN101_11 |
+| saveBtn | click | upsert | PUT /settings/cfo/wacc | SAVING → SAVED | CFN101_12 |
+| cancelBtn | click | discard/revert | — | LOADED / CANCEL_CONFIRMING | CFN101_13 |
+
+**ALGO Mapping in Wireframe:**
+
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| rfInput / equityPremiumInput / betaInput | — | `UpdateWACCCommand.laiSuatPhiRuiRo / phanBuRuiRo / beta` |
+| debtRatioInput / preTaxCostInput | — | `UpdateWACCCommand.tyLeNoVCSH / chiPhiVayTruocThue` |
+| taxRateLabel | — | `WACCDTO.thueSuatTNDN` (SET-SYS-02) |
+| costOfEquityAuto | formula Re = Rf + β×(Rm−Rf) | `WACCPreviewDTO.chiPhiVonCoPhan` |
+| afterTaxCostAuto | formula Rd×(1−T) | `WACCPreviewDTO.chiPhiVaySauThue` |
+| waccAuto | formula E/V×Re + D/V×Rd×(1−T) | `WACCPreviewDTO.wacc` |
+| paramHash | — | `WACCDTO.paramHash` (GOV audit) |
 
 ## 5. Trường & control
 
@@ -147,19 +196,74 @@ interface WACCPreviewDTO {
 | **Hủy**                  | Discard về giá trị đã lưu          | CFO      |
 | **Lấy Rf từ thị trường** | Prefill Rf (P1 SET-MKT)            | CFO      |
 
-## 8. Quy tắc & validation
+## 8b. Quy tắc & validation
 
 1. % nhập: Rf, Rm−Rf, Rd, D/V ∈ [0, 100]; Beta ∈ [0, 5] (warn nếu > 3).
 2. WACC / Re / Rd sau thuế **tính auto** — không sửa tay.
 3. Thay đổi sau CERT → banner: cần reopen GOV để chốt lại paramHash.
 4. Dirty form: Hủy hỏi confirm nếu đã sửa.
 
-## 9. API / dữ liệu
+## 9. State Machine
 
-| Method  | Resource                                                           |
-|---------|--------------------------------------------------------------------|
-| GET/PUT | `/settings/cfo/wacc`                                               |
-| GET     | `/settings/cfo/wacc/preview` — body field → computed Re, Rd*, WACC |
+```text
+INITIAL ──(mount)──► LOADING ──(GET /settings/cfo/wacc OK)──► LOADED
+LOADED ──(input change)──► PREVIEWING (WACC đổi realtime — UAT-02)
+LOADED / PREVIEWING ──(dirty)──► DIRTY
+DIRTY ──(Lưu)──► SAVING ──(OK)──► SAVED ──(toast)──► LOADED
+                                             └─(lỗi)──► ERROR ──(retry)──► DIRTY
+DIRTY ──(Hủy)──► CANCEL_CONFIRMING ──(confirm)──► LOADED (revert)
+LOADED ──(sau CERT đổi tham số)──► LOADED + CERT_LOCKED banner (quy tắc 8b.3)
+LOADING / SAVING ──(API lỗi)──► ERROR ──(retry)──► LOADING
+```
+
+| State | Trigger | UI |
+|---|---|---|
+| `INITIAL` | Screen mount | Skeleton cards |
+| `LOADING` | GET WACC in-flight | Skeleton |
+| `LOADED` | WACCDTO received | 3 cards populated |
+| `PREVIEWING` | Input change | WACC/Re/Rd recalculated realtime |
+| `DIRTY` | Form changed vs saved | [Lưu] enabled when valid |
+| `SAVING` | Lưu | Spinner on [Lưu], form locked |
+| `SAVED` | PUT OK | Success toast + paramHash updated |
+| `CANCEL_CONFIRMING` | Hủy khi dirty | Confirm dialog (quy tắc 8b.4) |
+| `CERT_LOCKED` | Đổi sau CERT | Banner: cần reopen GOV chốt paramHash |
+| `ERROR` | API/network failure | Error banner + Retry |
+
+## §36A — Domain Traceability
+
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
+> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
+> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
+
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
+
+**§36A items traced (from this SPEC's actual UI):**
+
+| # | Screen Item | Type | Domain Concept | DTO Field | Use Case | State(s) |
+|---|---|---|---|---|---|---|
+| 1 | pageTitle | display | WACC settings title | — | — | LOADED |
+| 2 | cardCAPM | group card | CAPM inputs | — | — | LOADED |
+| 3 | rfInput | % input | Risk-free rate | `UpdateWACCCommand.laiSuatPhiRuiRo` | UC-SET-CFO-01 | LOADED/DIRTY |
+| 4 | equityPremiumInput | % input | Equity risk premium | `UpdateWACCCommand.phanBuRuiRo` | UC-SET-CFO-01 | LOADED/DIRTY |
+| 5 | betaInput | số input | Beta | `UpdateWACCCommand.beta` | UC-SET-CFO-01 | LOADED/DIRTY |
+| 6 | fetchRfBtn | button [SEC] | Fetch Rf from market | — | UC-SET-CFO-01 | LOADED |
+| 7 | cardCapital | group card | Capital structure inputs | — | — | LOADED |
+| 8 | debtRatioInput | % input | D/V ratio | `UpdateWACCCommand.tyLeNoVCSH` | UC-SET-CFO-01 | LOADED/DIRTY |
+| 9 | preTaxCostInput | % input | Pre-tax cost of debt | `UpdateWACCCommand.chiPhiVayTruocThue` | UC-SET-CFO-01 | LOADED/DIRTY |
+| 10 | taxRateLabel | label % | Corporate tax rate | `WACCDTO.thueSuatTNDN` | — | LOADED |
+| 11 | cardResult | group card | Computed results | — | — | LOADED/PREVIEWING |
+| 12 | costOfEquityAuto | label % | Cost of equity (auto) | `WACCPreviewDTO.chiPhiVonCoPhan` | — | PREVIEWING |
+| 13 | afterTaxCostAuto | label % | After-tax cost of debt (auto) | `WACCPreviewDTO.chiPhiVaySauThue` | — | PREVIEWING |
+| 14 | waccAuto | label % | WACC (auto) | `WACCPreviewDTO.wacc` | — | PREVIEWING |
+| 15 | formulaTooltip | tooltip | Formula explanation | — | — | LOADED |
+| 16 | saveBtn | button [PRI] | Save | — | UC-SET-CFO-01 | SAVING |
+| 17 | cancelBtn | button [Cancel] | Discard/revert | — | — | DIRTY |
+| 18 | cancelConfirmDialog | dialog | Dirty-cancel confirmation | — | — | CANCEL_CONFIRMING |
+| 19 | certBanner | banner | Post-CERT change warning | — | — | CERT_LOCKED |
+| 20 | paramHash | hidden | Parameter hash for GOV audit | `WACCDTO.paramHash` | — | SAVED |
+| 21 | loadingSkeleton | skeleton | Loading | — | — | LOADING |
+
+**Total: 21 items. Status: PASS (≥10).**
 
 ## 10. Empty / Error / Stale
 
@@ -213,6 +317,26 @@ interface WACCPreviewDTO {
 | CFN101_22 | Auto: Rf + β×(Rm−Rf) |
 | CFN101_23 | Auto: Rd×(1−T) |
 | CFN101_24 | Auto readonly |
+
+---
+
+## §36B — Canonical Checklist
+
+| # | Item | Status | Evidence |
+|---|------|--------|---------|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §36A: 21 rows |
+| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
+| 3 | §36A Use Case column filled | PASS | UC-SET-CFO-01 |
+| 4 | §4 SDL Pattern Decision (SDL-G / T2) | PASS | §4 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-WORK) | PASS | §4 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
+| 7 | §4 Slot Sheet | PASS | §4 |
+| 8 | §4 Binding Sheet | PASS | §4 |
+| 9 | TypeScript DTO interfaces present | PASS | §7 |
+| 10 | State Machine present (≥3 states) | PASS | §9: 10 states |
+| 11 | I18N keys ≥15 with screen prefix | PASS | §13: 24 keys `CFN101_N` |
+| 12 | §14 Liên kết (back links) | PASS | §14 |
+| 13 | §36B checklist itself present | PASS | This section |
 
 ---
 

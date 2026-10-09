@@ -28,17 +28,77 @@ Mô phỏng what-if WC + **cơ cấu vốn / APV (Phase 5 #456–495)** → ROE,
 | Menu CFO | —            | CFO-04                 |
 | APAR/CF  | Insight link | CFO-04 prefill DSO/DPO |
 
-## 4. Bố cục (wire)
+## 4. Bố cục (wireframe — SDL-B: Filter + Multi Result + Action)
 
-> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Chọn pattern phù hợp từ §VII (SDL-A…I) dựa trên task.
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design).
+
+**Pattern:** SDL-B / T2 — Strategy command room: filter (tab WC what-if / Cơ cấu vốn APV + sliders) + multi result (KPI ROE/WACC/FCFE + FCFE chart + heatmap + bảng so sánh + gợi ý VN) + action (Chạy, Lưu kế hoạch, So sánh, Explain). Phù hợp vì task = điều chỉnh giả định + nhiều dạng kết quả + hành động; không phải master-detail (SDL-A) hay form cài đặt (SDL-G).
+
+**Zone allocation (full-screen):**
+
+| Zone | ASCII Region | Content | SDL Rule |
+|------|--------------|---------|----------|
+| Z-CMD | Top | Tab [WC what-if / Cơ cấu vốn / APV #456–495] | R06 |
+| Z-WORK | Center | Tab1: Slider DSO/DPO/leverage · FCFE chart · heatmap · gợi ý VN; Tab2: Scenario EBIT stress #488 · max APV #493 · debt path #491–495 · bảng so sánh Cơ sở vs Kịch bản | R09, R18 |
 
 ```
-┌─ Tab: [WC what-if] [Cơ cấu vốn / APV #456–495] ──────────────────────────────────┐
-│ Tab1: Slider DSO/DPO/leverage · FCFE chart · heatmap · gợi ý VN                   │
-│ Tab2: Scenario EBIT stress #488 · max APV #493 · debt path #491–495               │
-│       Bảng so sánh Cơ sở vs Kịch bản · line/APV                                  │
-└─ [Chạy] [Lưu kế hoạch] [So sánh] [? FORM #n] ────────────────────────────────────┘
+┌─ Z-CMD: Tab: [WC what-if] [Cơ cấu vốn / APV #456–495] ──────────────────────────┐
+├─ Z-WORK (Tab1) ──────────────────────────────────────────────────────────────────────────┤
+│ Slider DSO/DPO/leverage · FCFE chart · heatmap · gợi ý VN                              │
+├─ Z-WORK (Tab2) ──────────────────────────────────────────────────────────────────────────┤
+│ Scenario EBIT stress #488 · max APV #493 · debt path #491–495                          │
+│ Bảng so sánh Cơ sở vs Kịch bản · line/APV                                                │
+├─ Z-CMD (actions) ──────────────────────────────────────────────────────────────────────────┤
+│ [Chạy] [Lưu kế hoạch] [So sánh] [? FORM #n]                                                │
+└──────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
+
+**Slot sheet:**
+
+| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
+|------|------|-------|----------|------------------|-------------|
+| simTabs | Z-CMD | tab strip | ✓ | L | WC what-if default |
+| dsoSlider | Z-WORK | slider | ✓ | L | ±30 ngày so baseline (quy tắc 8b.1) |
+| dpoSlider | Z-WORK | slider | ✓ | L | ±30 ngày so baseline (quy tắc 8b.1) |
+| leverageSlider | Z-WORK | slider % | ✓ | L | [0, 0.80] |
+| ebitStressInput | Z-WORK | [__] % | — | M | [-0.5, 0] (Tab2) |
+| scenarioSelector | Z-WORK | [▼] enum | — | M | #456–495 pack (Tab2) |
+| runBtn | Z-CMD | [PRI] | — | M | CFO |
+| savePlanBtn | Z-CMD | [PRI] | — | M | CFO |
+| compareBtn | Z-CMD | [SEC] | — | M | CFO |
+| explainBtn | Z-CMD | [?] | — | S | CFO |
+| roeResult | Z-WORK | KPI % | — | M | auto |
+| waccResult | Z-WORK | KPI % | — | M | auto (quy tắc 8b.2) |
+| fcfeChart | Z-WORK | chart line | — | L | `cfo.fcfe.sim` |
+| economicSpread | Z-WORK | KPI % | — | M | auto |
+| maxApv | Z-WORK | KPI money | — | M | auto (Tab2) |
+| heatmap | Z-WORK | heatmap | — | L | ±10% sensitivity |
+| deXuatChienLuoc | Z-WORK | text list | — | L | bullet VN (quy tắc 8b.3) |
+| comparisonTable | Z-WORK | table | — | L | Cơ sở vs Mô phỏng vs Đã lưu |
+
+**Binding sheet:**
+
+| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
+|------|-------|---------------|------------------|---------------|---------|
+| simTabs | select | switch tab | — | LOADED (tab view) | CFN004A_1 |
+| dsoSlider / dpoSlider / leverageSlider | change | validate range | ±30 ngày / [0, 0.80] | valid | — |
+| runBtn | click | simulate | POST /cfo/command/simulate | SIMULATING → SIMULATED | CFN004A_2 |
+| savePlanBtn | click | save plan | POST /cfo/command/save-plan | SAVING → SAVED | CFN004A_3 |
+| compareBtn | click | compare | GET /cfo/command/plans | COMPARING | CFN004A_4 |
+| explainBtn | click | explain | UI-EXPLAIN FORM #n | EXPLAIN panel | — |
+
+**ALGO Mapping in Wireframe:**
+
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| roeResult | simulation | `SimulateResult.roeMoPhong` |
+| waccResult | simulation + SET-CFO-01 | `SimulateResult.waccMoPhong` |
+| fcfeChart | `#166` | `SimulateResult.fcfeMoPhong[]` |
+| economicSpread | — | `SimulateResult.economicSpread` |
+| maxApv | `#493` | `SimulateResult.maxApv` |
+| heatmap | ±10% sensitivity | `SimulateResult.heatmap[][]` |
+| deXuatChienLuoc | rule-based VN | `SimulateResult.deXuatChienLuoc[]` |
+| comparisonTable | — | `ComparisonResult` |
 
 ## 5. Trường & control
 
@@ -169,44 +229,74 @@ interface ComparisonResult {
 | **Lưu thành kế hoạch** | Khóa kịch bản chỉ tiêu        | CFO   |
 | **So sánh kịch bản**   | Tab Cơ sở / Mô phỏng / Đã lưu | CFO   |
 
-## 8. Quy tắc & validation
+## 8b. Quy tắc & validation
 
 1. Slider giới hạn ±30 ngày DSO/DPO so baseline.
 2. WACC mô phỏng phụ thuộc tỷ lệ vay + SET-CFO-01.
 3. Gợi ý chiến lược rule-based tiếng Việt.
 
-## 9. API / dữ liệu
+## 9. State Machine
 
-| Method | Resource                 |
-|--------|--------------------------|
-| POST   | `/cfo/command/simulate`  |
-| POST   | `/cfo/command/save-plan` |
-| GET    | `/cfo/command/plans`     |
+```text
+INITIAL ──(mount)──► LOADING ──(GET /cfo/command/plans OK)──► LOADED (tab WC what-if)
+LOADED ──(thiếu baseline DSO/DPO)──► MISSING_BASELINE ("Chưa có DSO/DPO — nạp AR/AP.")
+LOADED ──(thiếu WACC)──► NO_WACC ("Cần tham số WACC.")
+LOADED ──(Chạy mô phỏng)──► SIMULATING ──(OK)──► SIMULATED (ROE/WACC/FCFE/heatmap/gợi ý)
+SIMULATED ──(Lưu kế hoạch)──► SAVING ──(OK)──► SAVED ──(toast)──► LOADED (Tab Đã lưu)
+SIMULATED ──(So sánh kịch bản)──► COMPARING (Cơ sở / Mô phỏng / Đã lưu)
+SIMULATING / SAVING ──(lỗi)──► ERROR ──(retry)──► LOADING
+```
 
-## §13 I18N Keys
+| State | Trigger | UI |
+|---|---|---|
+| `INITIAL` | Screen mount | Skeleton |
+| `LOADING` | GET plans in-flight | Skeleton |
+| `LOADED` | StrategicPlanDTO[] received | Tabs + sliders |
+| `MISSING_BASELINE` | Thiếu DSO/DPO baseline | Empty state + link AR/AP |
+| `NO_WACC` | Thiếu WACC | "Cần tham số WACC." |
+| `SIMULATING` | Chạy | Spinner on [Chạy] |
+| `SIMULATED` | SimulateResult received | KPI + chart + heatmap + gợi ý |
+| `SAVING` | Lưu kế hoạch | Spinner on [Lưu kế hoạch] |
+| `SAVED` | Save OK | Success toast |
+| `COMPARING` | So sánh | Comparison table |
+| `ERROR` | API/network failure | Error banner + Retry |
 
-| Key | Label |
-|---|---|
-|CFN004A_1|Phân tích what-if vốn lưu động|
-| CFN004A_2 | Chạy |
-| CFN004A_3 | Lưu kế hoạch |
-| CFN004A_4 | So sánh |
-| CFN004A_5 | Giá trị |
-|CFN004A_6|Độ mịn · Dải kỳ|
-| CFN004A_7 | Bảng |
-|CFN004A_8|Biểu đồ|
-|CFN004A_9|Phương pháp|
-|CFN004A_10|Danh sách|
-| CFN004A_11 | Chưa có DSO/DPO — nạp AR/AP. |
-| CFN004A_12 | Tải |
-| CFN004A_13 | Thử lại |
-| CFN004A_14 | Đóng |
-| CFN004A_15 | Đang tải... |
-| CFN004A_16 | Không có dữ liệu |
-| CFN004A_17 | Đã xảy ra lỗi |
+## §36A — Domain Traceability
 
-**§13 total: 17 keys. Format: `{BC}_{N}`. Status: PASS.**
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
+> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
+> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
+
+**§36A items traced (from this SPEC's actual UI):**
+
+| # | Screen Item | Type | Domain Concept | DTO Field | Use Case | State(s) |
+|---|---|---|---|---|---|---|
+| 1 | pageTitle | display | Command room title | — | — | LOADED |
+| 2 | simTabs | tab strip | Simulation type tabs | `SimulationType` | UC-CFO-04 | LOADED |
+| 3 | dsoSlider | slider | DSO assumption | `SimulateCommand.giaDinhDSO` | UC-CFO-04 | LOADED |
+| 4 | dpoSlider | slider | DPO assumption | `SimulateCommand.giaDinhDPO` | UC-CFO-04 | LOADED |
+| 5 | leverageSlider | slider % | Debt ratio assumption | `SimulateCommand.giaDinhTyLeVay` | UC-CFO-04 | LOADED |
+| 6 | ebitStressInput | % input | EBIT stress factor | `SimulateCommand.ebitStress` | UC-CFO-04 | LOADED (Tab2) |
+| 7 | scenarioSelector | dropdown | Phase5 scenario | `SimulateCommand.scenarioId` | UC-CFO-04 | LOADED (Tab2) |
+| 8 | runBtn | button [PRI] | Run simulation | — | UC-CFO-04 | SIMULATING |
+| 9 | savePlanBtn | button [PRI] | Save plan | — | UC-CFO-04 | SAVING |
+| 10 | compareBtn | button [SEC] | Compare scenarios | — | UC-CFO-04 | COMPARING |
+| 11 | explainBtn | button [?] | Explain | — | — | LOADED |
+| 12 | roeResult | KPI % | Simulated ROE | `SimulateResult.roeMoPhong` | UC-CFO-04 | SIMULATED |
+| 13 | waccResult | KPI % | Simulated WACC | `SimulateResult.waccMoPhong` | UC-CFO-04 | SIMULATED |
+| 14 | fcfeChart | chart line | FCFE projection | `SimulateResult.fcfeMoPhong[]` | UC-CFO-04 | SIMULATED |
+| 15 | economicSpread | KPI % | Economic spread | `SimulateResult.economicSpread` | — | SIMULATED |
+| 16 | maxApv | KPI money | Max APV | `SimulateResult.maxApv` | — | SIMULATED (Tab2) |
+| 17 | heatmap | heatmap | Sensitivity matrix | `SimulateResult.heatmap[][]` | UC-CFO-04 | SIMULATED |
+| 18 | deXuatChienLuoc | text list | Strategy proposals | `SimulateResult.deXuatChienLuoc[]` | UC-CFO-04 | SIMULATED |
+| 19 | comparisonTable | table | Baseline vs simulation | `ComparisonResult` | UC-CFO-04 | COMPARING |
+| 20 | planStatus | hidden | Plan status | `StrategicPlanDTO.status` | — | SAVED |
+| 21 | missingBaselineState | empty state | Missing DSO/DPO | — | — | MISSING_BASELINE |
+| 22 | loadingSkeleton | skeleton | Loading | — | — | LOADING |
+
+**Total: 22 items. Status: PASS (≥10).**
 
 ## 10. Empty / Error / Stale
 
@@ -232,7 +322,53 @@ interface ComparisonResult {
 
 **Đã chốt tận dụng:** tab APV/CS `#456–495` trên CFO-04 (không để Phase 5 chỉ trong FORM).
 
-## 13. Liên kết
+## §13 I18N Keys
+
+| Key | Label |
+|---|---|
+|CFN004A_1|Phân tích what-if vốn lưu động|
+| CFN004A_2 | Chạy |
+| CFN004A_3 | Lưu kế hoạch |
+| CFN004A_4 | So sánh |
+| CFN004A_5 | Giá trị |
+|CFN004A_6|Độ mịn · Dải kỳ|
+| CFN004A_7 | Bảng |
+|CFN004A_8|Biểu đồ|
+|CFN004A_9|Phương pháp|
+|CFN004A_10|Danh sách|
+| CFN004A_11 | Chưa có DSO/DPO — nạp AR/AP. |
+| CFN004A_12 | Tải |
+| CFN004A_13 | Thử lại |
+| CFN004A_14 | Đóng |
+| CFN004A_15 | Đang tải... |
+| CFN004A_16 | Không có dữ liệu |
+| CFN004A_17 | Đã xảy ra lỗi |
+
+**§13 total: 17 keys. Format: `{BC}_{N}`. Status: PASS.**
+
+---
+
+## §36B — Canonical Checklist
+
+| # | Item | Status | Evidence |
+|---|------|--------|---------|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §36A: 22 rows |
+| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
+| 3 | §36A Use Case column filled | PASS | UC-CFO-04 |
+| 4 | §4 SDL Pattern Decision (SDL-B / T2) | PASS | §4 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-WORK) | PASS | §4 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
+| 7 | §4 Slot Sheet | PASS | §4 |
+| 8 | §4 Binding Sheet | PASS | §4 |
+| 9 | TypeScript DTO interfaces present | PASS | §7 |
+| 10 | State Machine present (≥3 states) | PASS | §9: 11 states |
+| 11 | I18N keys ≥15 with screen prefix | PASS | §13: 17 keys `CFN004A_N` |
+| 12 | §14 Liên kết (back links) | PASS | §14 |
+| 13 | §36B checklist itself present | PASS | This section |
+
+---
+
+## 14. Liên kết
 
 - Parent: [05-phan-he-phan-tich-cfo.md](../../05-phan-he-phan-tich-cfo.md)
 - APAR: [MAIN-APAR-01.md](../MAIN-APAR-01/)

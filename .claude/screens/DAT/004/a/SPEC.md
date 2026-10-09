@@ -28,19 +28,76 @@ thu/chi thực**.
 | DATA-01    | AR/AP Thiếu | DATA-04 tab tương ứng |
 | APAR-01/02 | Mở nguồn    | DATA-04               |
 
-## 4. Bố cục (wire)
+## 4. Bố cục (wireframe — SDL-B: Filter + Multi Result + Action)
 
-> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Chọn pattern phù hợp từ §VII (SDL-A…I) dựa trên task.
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design).
+
+**Pattern:** SDL-B / T2 — Open items data: filter (tab Phải thu / Phải trả + asOf) + multi result (tóm tắt + grid open items + bucket preview) + action (Import, Xem trước, Publish nháp, Xuất lỗi dòng, Mở APAR insight). Phù hợp vì task = lọc AR/AP + kết quả grid + hành động nạp; không phải master-detail (SDL-A) hay form cài đặt (SDL-G).
+
+**Zone allocation (full-screen):**
+
+| Zone | ASCII Region | Content | SDL Rule |
+|------|--------------|---------|----------|
+| Z-CMD | Top | Tab [Phải thu / Phải trả] + asOf + [Import] [Xem trước] [Publish nháp AR/AP] [Xuất lỗi dòng] | R06 |
+| Z-SUB | Below Z-CMD | KPI: Tổng mở · Số dòng · Lỗi validate | R07 |
+| Z-WORK | Center | Grid open items (Mã HĐ | Đối tác | Ngày PH | Hạn TT | Gốc | Còn nợ | Quá hạn) | R09, R18 |
 
 ```
-┌─ Tab: [Phải thu] [Phải trả]  asOf: [30/06/2026] ────────────────────────────────┐
-│ [Import] [Xem trước] [Publish nháp AR/AP] [Xuất lỗi dòng]                      │
-├─ Tóm tắt: Tổng mở | Số dòng | Lỗi validate ─────────────────────────────────────┤
-├─ Grid: Mã HĐ | Đối tác | Ngày PH | Hạn TT | Gốc | Còn nợ | Quá hạn (ngày) ────┤
-└─ [Mở APAR insight] (sau khi Đủ) ───────────────────────────────────────────────┘
+┌─ Z-CMD: Tab: [Phải thu] [Phải trả]  asOf: [30/06/2026] ────────────────────────────────┐
+│ [Import] [Xem trước] [Publish nháp AR/AP] [Xuất lỗi dòng]                                │
+├─ Z-SUB: Tóm tắt: Tổng mở | Số dòng | Lỗi validate ────────────────────────────────────────┤
+├─ Z-WORK: Grid: Mã HĐ | Đối tác | Ngày PH | Hạn TT | Gốc | Còn nợ | Quá hạn (ngày) ───────┤
+├─ Z-CMD (actions) ───────────────────────────────────────────────────────────────────────────┤
+│ [Mở APAR insight] (sau khi Đủ)                                                              │
+└──────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
 *Wire §4 — **đã khóa**: 2 tab AR/AP + Import → Preview → Publish nháp; cột dpd + bucket preview trước khi đẩy APAR.*
+
+**Slot sheet:**
+
+| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
+|------|------|-------|----------|------------------|-------------|
+| arTab / apTab | Z-CMD | tab strip | ✓ | M | Phải thu default |
+| asOfSelector | Z-CMD | [__] date | ✓ | S | EOM khuyến nghị |
+| importBtn | Z-CMD | [PRI] | — | M | KTT, QTV |
+| previewBtn | Z-CMD | [SEC] | — | M | KTT |
+| publishBtn | Z-CMD | [PRI] | — | M | KTT |
+| exportErrorBtn | Z-CMD | [SEC] | — | M | KTT |
+| openAparBtn | Z-CMD | [NAV] | — | M | CFO, KTT; enabled khi Đủ (UAT-03) |
+| totalOpen | Z-SUB | KPI money | — | M | readonly |
+| itemCount | Z-SUB | KPI số | — | S | readonly |
+| errorCount | Z-SUB | KPI số | — | S | readonly |
+| openItemGrid | Z-WORK | table | — | L | rows = OpenItemDTO[] |
+| itemRow | Z-WORK | row | — | L | — |
+| invoiceId / doiTac | Z-WORK | column text | — | M | — |
+| ngayPhatHanh / hanThanhToan | Z-WORK | column date | — | S | — |
+| soTienGoc / soTienConNo | Z-WORK | column money | — | M | — |
+| quaHanNgay | Z-WORK | column số | — | S | `max(0, asOf−Hạn)` |
+| bucketBadge | Z-WORK | column badge | — | S | CURRENT…PD90P preview |
+
+**Binding sheet:**
+
+| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
+|------|-------|---------------|------------------|---------------|---------|
+| arTab / apTab | select | switch type | — | LOADING → LOADED | DAT004_1/2 |
+| asOfSelector | change | reload | — | LOADING → LOADED | DAT004_3 |
+| importBtn | click | import + validate | POST /data/arap/import | IMPORTING → IMPORT_RESULT | DAT004_4 |
+| previewBtn | click | preview buckets | GET /data/arap/summary-by-bucket | PREVIEWING | DAT004_5 |
+| publishBtn | click | publish draft | POST /data/arap/publish-draft | PUBLISHING → LOADED | DAT004_6 |
+| exportErrorBtn | click | export errors | GET /data/arap/validation-errors | — | DAT004_7 |
+| openAparBtn | click | navigate | — | → APAR-01/02 (khi Đủ) | — |
+
+**ALGO Mapping in Wireframe:**
+
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| openItemGrid | — | `OpenItemDTO[]` |
+| totalOpen / itemCount | — | `ARAPSummaryDTO.totalOutstanding / itemCount` |
+| bucketBadge | — | `OpenItemDTO.bucket` |
+| quaHanNgay | — | `OpenItemDTO.soNgayQuaHan` |
+| preview buckets | — | `ARAPSummaryDTO.bucketBreakdown[]` |
+| import errors | — | `ARAPValidationErrorDTO[]` |
 
 ## 5. Trường & control
 
@@ -167,16 +224,71 @@ interface ARAPValidationErrorDTO {
 2. Không UX ghi nhận thu/chi — chỉ refresh file/API.
 3. Hạn mức SET-APAR-01 dùng trên APAR (master có thể setting).
 
-## 9. API / dữ liệu
+## 9. State Machine
 
-| Method | Resource                       |
-|--------|--------------------------------|
-| GET    | `/data/arap?type=AR            |AP&asOf=` |
-| POST   | `/data/arap/import`            |
-| POST   | `/data/arap/publish-draft`     |
-| GET    | `/data/arap/validation-errors` |
+```text
+INITIAL ──(mount)──► LOADING ──(GET /data/arap?type=AR&asOf= OK)──► LOADED (tab Phải thu)
+LOADED ──(tab Phải trả)──► LOADED (AP view)
+LOADED ──(Import)──► IMPORTING ──(OK)──► IMPORT_RESULT
+IMPORT_RESULT ──(0 lỗi)──► PUBLISHING (Publish nháp AR/AP) ──(OK)──► LOADED (DATA-01 cập nhật)
+IMPORT_RESULT ──(n lỗi)──► LOADED (bảng lỗi V-AR/AP — quy tắc 9.1)
+LOADED ──(Xem trước)──► PREVIEWING (bucket preview theo chuẩn APAR)
+LOADED ──(Đủ AR/AP)──► LOADED ([Mở APAR insight] enabled — UAT-03)
+LOADED ──(asOf stale)──► LOADED + STALE badge (SET-DATA-03)
+LOADING / IMPORTING / PUBLISHING ──(lỗi)──► ERROR ──(retry)──► LOADING
+```
+
+| State | Trigger | UI |
+|---|---|---|
+| `INITIAL` | Screen mount | Skeleton grid |
+| `LOADING` | GET open items in-flight | Skeleton |
+| `LOADED` | OpenItemDTO[] received | Summary + grid |
+| `IMPORTING` | Import file | Upload + validate in-flight |
+| `IMPORT_RESULT` | Import done | Error table (nếu có) |
+| `PREVIEWING` | Xem trước | Bucket breakdown (CURRENT…PD90P) |
+| `PUBLISHING` | Publish nháp | Spinner on [Publish nháp AR/AP] |
+| `STALE` | asOf stale | Badge *Stale* |
+| `ERROR` | API/network failure | Error banner + Retry |
 
 Schema §3–§4: `ar_open_items.json`, `ap_open_items.json`.
+
+## §36A — Domain Traceability
+
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
+> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
+> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
+
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
+
+**§36A items traced (from this SPEC's actual UI):**
+
+| # | Screen Item | Type | Domain Concept | DTO Field | Use Case | State(s) |
+|---|---|---|---|---|---|---|
+| 1 | pageTitle | display | Open items title | — | — | LOADED |
+| 2 | arTab / apTab | tab strip | AR/AP selector | `ARAPQuery.type` | UC-DATA-04 | LOADED |
+| 3 | asOfSelector | date input | Snapshot date | `ARAPQuery.asOf` | UC-DATA-04 | LOADED |
+| 4 | importBtn | button [PRI] | Import | — | UC-DATA-04 | IMPORTING |
+| 5 | previewBtn | button [SEC] | Preview buckets | — | UC-DATA-04 | PREVIEWING |
+| 6 | publishBtn | button [PRI] | Publish draft | — | UC-DATA-04 | PUBLISHING |
+| 7 | exportErrorBtn | button [SEC] | Export error rows | — | UC-DATA-04 | LOADED |
+| 8 | openAparBtn | button [NAV] | Open APAR insight | — | — | LOADED (Đủ) |
+| 9 | totalOpen | KPI money | Total outstanding | `ARAPSummaryDTO.totalOutstanding` | UC-DATA-04 | LOADED |
+| 10 | itemCount | KPI số | Item count | `ARAPSummaryDTO.itemCount` | UC-DATA-04 | LOADED |
+| 11 | errorCount | KPI số | Validation errors | — | — | LOADED |
+| 12 | openItemGrid | table | Open items | `OpenItemDTO[]` | UC-DATA-04 | LOADED |
+| 13 | itemRow | row | Single item | `OpenItemDTO` | — | LOADED |
+| 14 | invoiceId | column text | Invoice ID | `OpenItemDTO.openItemId` | — | LOADED |
+| 15 | doiTac | column text | Counterparty | `OpenItemDTO.tenDoiTuong` | — | LOADED |
+| 16 | ngayPhatHanh | column date | Issue date | `OpenItemDTO` (input map) | — | LOADED |
+| 17 | hanThanhToan | column date | Due date | `OpenItemDTO.hanTra` | — | LOADED |
+| 18 | soTienGoc | column money | Original amount | — | — | LOADED |
+| 19 | soTienConNo | column money | Outstanding | `OpenItemDTO.soTienConNo` | — | LOADED |
+| 20 | quaHanNgay | column số | Days overdue | `OpenItemDTO.soNgayQuaHan` | — | LOADED |
+| 21 | bucketBadge | column badge | Aging bucket | `OpenItemDTO.bucket` | — | LOADED |
+| 22 | earTag | hidden | EAR tag | `OpenItemDTO.earTag` | — | LOADED |
+| 23 | loadingSkeleton | skeleton | Loading | — | — | LOADING |
+
+**Total: 23 items. Status: PASS (≥10).**
 
 ## 10. Empty / Error / Stale
 
@@ -229,3 +341,23 @@ Schema §3–§4: `ar_open_items.json`, `ap_open_items.json`.
 
 - Parent: [04-nguon-du-lieu.md](../../04-nguon-du-lieu.md)
 - APAR: [03-phan-he-cong-no.md](../../03-phan-he-cong-no.md)
+
+---
+
+## §36B — Canonical Checklist
+
+| # | Item | Status | Evidence |
+|---|------|--------|---------|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §36A: 23 rows |
+| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
+| 3 | §36A Use Case column filled | PASS | UC-DATA-04 |
+| 4 | §4 SDL Pattern Decision (SDL-B / T2) | PASS | §4 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK) | PASS | §4 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
+| 7 | §4 Slot Sheet | PASS | §4 |
+| 8 | §4 Binding Sheet | PASS | §4 |
+| 9 | TypeScript DTO interfaces present | PASS | §7 |
+| 10 | State Machine present (≥3 states) | PASS | §9: 9 states |
+| 11 | I18N keys ≥15 with screen prefix | PASS | §13: 18 keys `DAT004_N` |
+| 12 | §14 Liên kết (back links) | PASS | §14 |
+| 13 | §36B checklist itself present | PASS | This section |

@@ -33,81 +33,81 @@ Tạo/sửa công thức tùy chỉnh — MVP = nhân bản (clone) từ FRM-001
 | FRM-001  | Tạo mới (P2)  | FRM-002 blank |
 | Deep-link  | `/formulas/:id/edit` | FRM-002 |
 
-## 4. Bố cục (wire)
+## 4. Bố cục (wireframe — SDL-A rút gọn: Formula Editor Form)
 
-> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: **SDL-A biến thể** (Formula Editor) với zones Z-CMD / Z-SUB / Z-WORK / Z-AUX. Phù hợp vì màn hình là dạng biên tập công thức với Thư viện biến bên trái làmหน้áchọn subject và khu vực soạn thảo bên phải là khu vực công việc chính.
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design).
+
+**Pattern:** SDL-A rút gọn / T2 — Formula editor: form soạn thảo công thức (Z-WORK) với Thư viện biến (Z-SUB) làm danh sách chọn subject để chèn vào biểu thức, commands ở Z-CMD. Phù hợp vì task = chỉnh sửa 1 công thức (clone từ FRM-001) rồi lưu; không phải master-detail CRUD trên list (SDL-A đầy đủ) hay condition editor (SDL-C).
+
+**Zone allocation (full-screen):**
+
+| Zone | ASCII Region | Content | SDL Rule |
+|------|--------------|---------|----------|
+| Z-CMD | Top | [NAV] + tiêu đề + [PRI Lưu & K.A.] [SEC Lưu nháp] [SEC Hủy] | R06, R24 |
+| Z-SUB | Left | (List) Thư viện biến — chọn biến để chèn vào biểu thức | R07, R08 |
+| Z-WORK | Center/Right | Form soạn thảo: Tên · Mã · Nhóm · Trạng thái · Biểu thức · Mô tả + [Kiểm tra cú pháp] + [Chạy thử] | R09 |
 
 ```
-┌───────────────────────────────────────────────────────────────────────────────┐
-│ Z-CMD: [NAV ← Back]           "Soạn thảo Công thức"   [SEC Hủy] [PRI Lưu & K.A.] [SEC Lưu nháp] │
-├─────────────────────┬─────────────────────────────────────────────────────────┤
-│ Z-SUB               │ Z-WORK                                                │
-│ │ Thư viện biến     │ │                                                     │
-│ │ • DoanhThu [__]   │ │ │ Tên công thức   [_______________________________] │ │
-│ │ • LNST     [__]   │ │ │ Mã              [_______________________________] │ │
-│ │ • VCSH     [__]   │ │ │ Nhóm            [▼______]                         │ │
-│ │ • TS       [__]   │ │ │ Trạng thái      [▼______]                         │ │
-│ │ • NO       [__]   │ │ │                                                     │
-│ │ [Chọn biến để chèn]│ │ │ Biểu thức       [................................] │ │
-│ │                                                         │ │ [Kiểm tra cú pháp]   │ │
-│ └───────────────────┘ │ │                                                     │ │
-│                       │ │ Mô tả nghiệp vụ                                   │ │
-│                       │ │ [.................................................] │ │
-│                       │ │                                                     │ │
-│                       │ │ [Chạy thử → FRM-101]                              │ │
-│                       │ └───────────────────────────────────────────────────┘ │
-├─────────────────────┴─────────────────────────────────────────────────────────┤
-│ Z-AUX:                                                                        │
-│                                                                               │
-└───────────────────────────────────────────────────────────────────────────────┘
+┌─ Z-CMD ──────────────────────────────────────────────────────────────┐
+│ [NAV ←]  "Soạn thảo Công thức"   [PRI Lưu & K.A.] [SEC Lưu nháp] [SEC Hủy] │
+├─ Z-SUB: Thư viện biến ──────────┬─ Z-WORK: Form soạn thảo ──────────┤
+│ (List)                              │ Tên công thức* [______]              │
+│ • DoanhThu  (B02)                   │ Mã             [__]                  │
+│ • LNST      (B03)                   │ Nhóm*          [▼____]               │
+│ • VCSH      (B04)                   │ Trạng thái     [▼____]               │
+│ • TS        (B05)                   │                                        │
+│ • NO        (B06)                   │ Biểu thức*     [........]            │
+│ [Chọn biến để chèn]                 │ [Kiểm tra cú pháp]                     │
+│                                        │ Mô tả nghiệp vụ [........]           │
+│                                        │ [Chạy thử → FRM-101]                 │
+└────────────────────────────────────────┴──────────────────────────────────────┘
 ```
 
-**Giải thích zonas:**
-- **Z-CMD**: Chứa xử lý màn hình cấp cao - navigation quay lại FRM-001, tiêu đề màn hình, và các hành động chính. Theo SDL R06: commands đặt ở TOP, với thứ tự [NAV] [PRI] [SEC...]. 
-- **Z-SUB**: Chứa Thư viện biến - danh sách các biến có sẵn để chọn và chèn vào biểu thức. Đây là zone chọn subject (biến) trước khi thực hiện công việc soạn thảo trong Z-WORK (theo SDL R08: Subject → Work).
-- **Z-WORK**: Khu vực công việc chính chứa form soạn thảo công thức với các trường: Tên, Mã, Nhóm, Trạng thái, Biểu thức soạn thảo, và Mô tả nghiệp vụ.
-- **Z-AUX**: Khu vực phụ để hiển thị thông tin contextual hoặc hành động phụ - trong màn hình này hiện tại không sử dụng (để trống).
+**Slot sheet:**
 
-**Thứ tự ưu tiên thị giác và lý do bố trí:**
-1. Z-CMD (TOP): Người dùng nhìn thấy trước - navigation và tiêu đề để hiểu bối cảnh, gevolg thao tác chính để biết có thể làm gì trên màn hình này.
-2. Z-SUB (LEFT): Thư viện biến đặt bên trái vì là danh sách chọn subject - người dùng sẽ xem qua danh sách này trước khi chọn biến để chèn vào biểu thức.
-3. Z-WORK (CENTER/RIGHT): Khu vực soạn thảo công thức occupies phần lớn màn hình vì đây là tehtiệm اصلی của màn hình.
-4. Z-AUX (BOTTOM): Hiện tại không sử dụng nhưng được giữ chỗ để mở rộng trong phiên bản tương lai (ví dụ: hiển thị lỗi cú pháp chi tiết, preview kết quả).
+| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
+|------|------|-------|----------|------------------|-------------|
+| navBack | Z-CMD | [NAV] | — | S | always → FRM-001 |
+| saveActiveBtn | Z-CMD | [PRI] | ✓ | M | enabled khi biểu thức hợp lệ + tên không trống |
+| saveDraftBtn | Z-CMD | [SEC] | — | M | enabled khi biểu thức hợp lệ + tên không trống |
+| cancelBtn | Z-CMD | [SEC] | — | S | always → FRM-001 |
+| variableList | Z-SUB | (List) | — | M | biến từ SET-FORM-01 |
+| inputTen | Z-WORK | [______] | ✓ | M | max 255 ký tự |
+| inputMa | Z-WORK | [__] | — | S | max 50 ký tự; auto-gen nếu trống |
+| selectNhom | Z-WORK | [▼____] | ✓ | M | options từ FormulaGroup |
+| selectTrangThai | Z-WORK | [▼____] | — | S | DRAFT / ACTIVE |
+| editorBieuThuc | Z-WORK | [........] | ✓ | L | syntax highlighting |
+| validateBtn | Z-WORK | [SEC] | — | S | gọi UC-FRM-002 |
+| textareaMoTa | Z-WORK | [........] | — | L | max 1000 ký tự |
+| testRunBtn | Z-WORK | [RUN] | — | M | → FRM-101 với biểu thức hiện tại |
 
-**Quan hệ giữa các thành phần:**
-- Z-SUB (Thư viện biến) cung cấp dữ liệu input cho Z-WORK (Biểu thức) qua thao tác "Chèn biến"
-- Các trường thông tin công thức (Tên, Mã, Nhóm, Trạng thái, Mô tả) trong Z-WORK là các thuộc tính độc lập của đối tượng Formula
-- Biểu thức trong Z-WORK là trường chính cần soạn thảo và kiểm tra
-- Nút "Kiểm tra cú pháp" trong Z-WORK gọi tới validation engine để kiểm tra Biểu thức
-- Các nút hành động trong Z-CMD xử lý các thao tác trên toàn bộ công thức (Lưu, Hủy, etc.)
+**Binding sheet:**
 
-**Chi tiết UI đến mức trường/control:**
+| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
+|------|-------|---------------|------------------|---------------|---------|
+| variableList | click | insert text | — | DIRTY | — |
+| inputTen / inputMa / selectNhom / selectTrangThai / editorBieuThuc / textareaMoTa | change | mark dirty | — | DIRTY | — |
+| validateBtn | click | validate syntax | POST /api/formulas/validate-syntax | VALIDATING → LOADED | frm002_error_syntax / frm002_error_var_missing |
+| saveDraftBtn | click | save | POST/PUT /api/formulas → status DRAFT | SAVING_DRAFT → SUCCESS | frm002_saving |
+| saveActiveBtn | click | save + activate | POST/PUT /api/formulas → status ACTIVE | SAVING_ACTIVE → SUCCESS | frm002_saving |
+| testRunBtn | click | navigate | — | → FRM-101 | — |
+| cancelBtn / navBack | click | navigate | — | → FRM-001 | — |
 
-**Z-CMD:**
-- [NAV ← Back]: Nút quay lại, тип button, không bắt buộc, always enabled
-- "Soạn thảo Công thức": Tiêu đề màn hình, text hiển thị
-- [SEC Hủy]: Nút Hủy, тип button, không bắt buộc, sempre enabled, chuyển về FRM-001
-- [PRI Lưu & K.A.]: Nút Lưu & Kích hoạt, тип button, bắt buộc (expression valid), enabled khi biểu thức hợp lệ và tên không trống, lưu công thức với trạng thái ACTIVE
-- [SEC Lưu nháp]: Nút Lưu nháp, tipo button, không bắt buộc, enabled khi biểu thức hợp lệ và tên không trống, lưu công thức với trạng thái DRAFT
+**ALGO Mapping in Wireframe:**
 
-**Z-SUB:**
-- Thư viện biến: Panel chứa danh sách biến
-  - Mỗi mục biến: Hiển thị tên biến (DoanhThu, LNST, etc.) và mã biến (B01, B02, etc.)
-  - Hành động click vào biến: Chèn tên biến tại vị trí con trỏ trong Biểu thức editor
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| Variable list | ALGO-FRM002-001 | `FormulaGroupDTO[]` |
+| Formula fields | ALGO-FRM002-001 | `CreateFormulaDTO` / `UpdateFormulaDTO` |
+| Validate button | ALGO-FRM002-002 | `ValidateSyntaxDTO` → `ValidateResult` |
+| Save buttons | ALGO-FRM002-003 | `CreateFormulaDTO` → `FormulaDTO` |
+| Test run button | ALGO-FRM002-004 | Navigate → FRM-101 |
 
-**Z-WORK (Form fields):**
-- Tên công thức [_______________________________]: Input text, bắt buộc, tối đa 255 ký tự, liên kết với Formula.name
-- Mã [_______________________________]: Input text, không bắt buộc (auto-generated nếu để trống), tối đa 50 ký tự, liên kết với Formula.code
-- Nhóm [▼______]: Select dropdown, bắt buộc, liên kết với Formula.groupId, options từ FormulaGroup entities
-- Trạng thái [▼______]: Select dropdown, bắt buộc, liên kết với Formula.status, options: DRAFT/ACTIVE
-- Biểu thức [................................]: Editor textarea, bắt buộc, syntax highlighting, liên kết với Formula.expression
-  - [Kiểm tra cú pháp]: Nút action, gọi UC-FRM-002 để kiểm tra cú pháp biểu thức
-- Mô tả nghiệp vụ [.................................................]: Textarea, không bắt buộc, tối đa 1000 ký tự, liên kết với Formula.description
-- [Chạy thử → FRM-101]: Nút action, chuyển sang màn hình FRM-101 với biểu thức hiện tại để thực thi test
+**UI detail (field-level):**
 
-**Trạng thái UI:**
-- Biểu thức editor: Hiển thị lỗi cú pháp inline (dòng đỏ dưới text lỗi) khi validation fails
-- Nút Lưu & Kích hoạt và Lưu nháp: disabled khi biểu thức có lỗi cú pháp hoặc tên trống
+- **Z-CMD**: [NAV] luôn enabled; [PRI Lưu & K.A.] và [SEC Lưu nháp] disabled khi biểu thức có lỗi cú pháp hoặc tên trống (R36/R37).
+- **Z-SUB**: mỗi mục biến hiển thị tên (DoanhThu) + mã (B01, B02…); click chèn tên biến tại vị trí con trỏ trong editor.
+- **Z-WORK**: editor hiển thị lỗi cú pháp inline (gạch đỏ dưới text lỗi) khi validation fails.
 
 ## 5. Trường & control
 
@@ -295,18 +295,26 @@ interface ExecuteResult {
 
 **Total: 15 items. Target: >= 10. Status: PASS.**
 
-## 11. §36B — ALGO Outputs
+## 11. §36B — Canonical Checklist
 
-| ALGO            | Screen Item                              | DTO Output                          |
-|-----------------|------------------------------------------|-------------------------------------|
-| ALGO-FRM002-001 | inputTen, inputMa, selectNhom...         | CreateFormulaDTO / UpdateFormulaDTO |
-| ALGO-FRM002-002 | btnKiemTraCuPhap                         | ValidateSyntaxDTO → ValidateResult  |
-| ALGO-FRM002-003 | btnLuuNhap, btnLuuKichHoat               | CreateFormulaDTO → FormulaDTO       |
-| ALGO-FRM002-004 | btnChayThu                               | Navigate → FRM-101                  |
-**Total: 4 ALGO mappings. Status: PASS.**
-| ALGO-FRM002-004 | btnChayThu                               | Navigate → FRM-101                  |
+| # | Item | Status | Evidence |
+|---|------|--------|---------|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10: 15 rows |
+| 2 | §36A DTO Field column filled | PASS | All rows map to CreateFormulaDTO / ValidateResult / commands |
+| 3 | §36A Use Case column filled | PASS | UC-FRM-002…005 |
+| 4 | §4 SDL Pattern Decision (SDL-A rút gọn / T2) | PASS | §4 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK) | PASS | §4 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
+| 7 | §4 Slot Sheet | PASS | §4 |
+| 8 | §4 Binding Sheet | PASS | §4 |
+| 9 | TypeScript DTO interfaces present | PASS | §7.1–7.7 |
+| 10 | State Machine present (≥3 states) | PASS | §9: 8 states |
+| 11 | §12 Damodaran / Regulatory BC Mapping | PASS | §12 |
+| 12 | I18N keys ≥15 with screen prefix | PASS | §13: 20 keys `frm002_*` |
+| 13 | §14 Liên kết (back links) | PASS | §14: parent FRM-001a |
+| 14 | §11 checklist itself present | PASS | This section |
 
-**Total: 4 ALGO mappings. Status: PASS.**
+## 12. §36D — Damodaran BC Mapping
 
 | BC      | Domain Concept         | Formula / Source                          | Source Reference | Screen Item         |
 |---------|------------------------|-------------------------------------------|------------------|---------------------|

@@ -33,7 +33,7 @@ Cấu hình kênh nạp dữ liệu (file/API/Excel), lịch nhắc theo cron, v
 
 ## 4. Bố cục (wire)
 
-> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern hiện có: `| R-fin-S-01 (Setting Form)            |`. Sử dụng SDL-A (Form pattern) với zone Z-CMD/Z-SUB/Z-WORK.
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: **SDL-G** (Setting Form, full-screen variant) với zone Z-CMD/Z-SUB/Z-WORK.
 
 ```
 ┌─ Z-CMD ───────────────────────────────────────────────────────────────┐
@@ -58,8 +58,6 @@ Cấu hình kênh nạp dữ liệu (file/API/Excel), lịch nhắc theo cron, v
 │ │ ┌─ LOAD HISTORY (table) ──────────────────────────────────────────┐ │
 │ │ │ Ngày | Status | Rows | Errors | Actions                        │ │
 │ │ └────────────────────────────────────────────────────────────────────┘ │
-├────────────────────────────────────────────────────────────────────────┤
-│ [NAV ← Back] [Primary Lưu] [Secondary Hủy]                             │
 └────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -194,8 +192,6 @@ interface LoadRunResult {
 
 ## 9. State Machine
 
-> Xem `domain/design.md` §7 Domain State (canonical state machine).
-
 | State | Trigger | UI |
 |-------|---------|----|
 | `INITIAL` | Screen mount | Skeleton |
@@ -207,7 +203,7 @@ interface LoadRunResult {
 | `RUNNING` | POST run-now in-flight | Run button → Loading spinner |
 | `ERROR` | API failure | Error banner + Retry |
 
-## 10. §36B — Dữ liệu bổ sung
+## 10. §36A — Domain Traceability & ALGO Outputs
 
 ### §36A Domain Traceability
 
@@ -271,7 +267,7 @@ interface LoadRunResult {
 | 9 | §4 wireframe: SDL reference được chỉ định | PASS | §4 references SCREEN_DESIGN_LANGUAGE.md |
 | 10 | §4 wireframe: pattern xác định + zone rõ ràng | PASS | R-fin-S-01, Z-CMD/Z-SUB/Z-WORK |
 | 11 | §4 wireframe: ALGO mapping present | PASS | §4 has ALGO mapping table (9 rows) |
-| 12 | I18N keys section present (>= 15 keys) | PASS | §13 has 22 keys |
+| 12 | I18N keys section present (>= 15 keys) | PASS | §13 has 42 keys |
 | 13 | Layout wireframe present | PASS | ASCII wireframe in §4 |
 | 14 | API endpoints present with DTO references | PASS | §7 has 5 endpoints + 4 DTOs |
 | 15 | Domain Source column not empty | PASS | All rows have domain source |

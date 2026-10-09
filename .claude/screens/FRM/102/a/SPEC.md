@@ -27,9 +27,19 @@ Chạy thử công thức với giá trị biến — so sánh kỳ vọng PASS/
 | FORM-02 | Chạy thử          | FRM-102 prefill formula |
 | FORM-01 | Tính thử nâng cao | FRM-102                 |
 
-## 4. Bố cục (wire)
+## 4. Bố cục (wireframe — SDL-A: Master List + Detail)
 
-> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: **SDL-A** (Master List + Detail) với zones Z-CMD / Z-SUB(Grid) / Z-WORK(Form). Phù hợp vì màn hình dạng test suite: danh sách test case (Z-SUB) → chọn/select và chạy trên form test (Z-WORK), commands ở Z-CMD (R05,R06,R07,R08).
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design).
+
+**Pattern:** SDL-A / T1 — Môi trường kiểm thử: list master (grid Tên case | Kỳ vọng | Dung sai | Trạng thái) + test form (Z-WORK) chạy thử 1 công thức với biến nhập tay, so sánh kỳ vọng và log bước tính. Phù hợp vì task = chọn 1 test case rồi chạy/xem kết quả; không phải filter + multi result (SDL-B) hay batch grid (SDL-E).
+
+**Zone allocation (full-screen):**
+
+| Zone | ASCII Region | Content | SDL Rule |
+|------|--------------|---------|----------|
+| Z-CMD | Top | [NAV] + [SEC Chạy batch] [SEC So sánh outputs] | R06 |
+| Z-SUB | Below Z-CMD | Grid test suite (Tên case | Kỳ vọng | Dung sai | Trạng thái | [Chạy] [Xóa]) | R07, R08, R18 |
+| Z-WORK | Center/Bottom | Form test 5 sections: CHỌN CÔNG THỨC · NHẬP GIÁ TRỊ BIẾN · KỲ VỌNG & CHẠY · KẾT QUẢ · NHẬT KÝ BƯỚC TÍNH | R09 |
 
 ```
 ┌─ Z-CMD ────────────────────────────────────────────────────────────────────────┐

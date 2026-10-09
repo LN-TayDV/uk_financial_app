@@ -29,25 +29,72 @@ Dupont**.
 | Menu       | —               | FORM-01          |
 | Deep-link  | `?formulaId=30` | Panel #30        |
 
-## 4. Bố cục (wire)
+## 4. Bố cục (wireframe — SDL-A: Master List + Detail)
 
-> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: **SDL-A** (Master List + Detail) với zones Z-CMD / Z-SUB(Tabs) / Z-WORK(Grid+Panel) / Z-AUX.
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design).
+
+**Pattern:** SDL-A / T1 — Thư viện công thức: list master (grid # | Tên | Nhóm | Trạng thái | Phiên bản) + detail panel (Biểu thức | Mô tả | Biến đầu vào | Ví dụ số). Phù hợp vì task = chọn 1 công thức từ catalog rồi xem/tính chi tiết; không phải filter + multi result (SDL-B) hay form soạn thảo (SDL-G).
+
+**Zone allocation (full-screen):**
+
+| Zone | ASCII Region | Content | SDL Rule |
+|------|--------------|---------|----------|
+| Z-CMD | Top | [NAV] + tiêu đề + [SEC Nhân bản] [SEC Đóng băng] | R06 |
+| Z-SUB | Below Z-CMD | {Tabs} nhóm Ross + search + status filter | R07, R08 |
+| Z-WORK | Center | Grid catalog + Panel chi tiết (select row) | R09, R18 |
 
 ```
-┌─ Z-CMD ─────────────────────────────────────────────────────────────────────────────┐
-│ [NAV ← Back]  "Thư viện Công thức"   [SEC Nhân bản] [SEC Đóng băng]                │
-├─────────────────────────────────────────────────────────────────────────────────────┤
-│ Z-SUB (Tabs):  [Danh mục] [BCTC & Ross] [Rủi ro & vốn] [Tăng trưởng] [Lộ trình]    │
-├─────────────────────────────────────────────────────────────────────────────────────┤
-│ Z-WORK:                                                                            │
-│ ┌─ Grid: # | Tên (VN) | Nhóm | Trạng thái | Phiên bản | [Xem][Tính]              │ │
-│ │ □ #30    | ROE       | RATIO | ACTIVE    | v1.0      | [ ][ ]                   │ │
-│ │ □ #45    | D/E       | LEVER | ACTIVE    | v1.0      | [ ][ ]                   │ │
-│ └──────────────────────────────────────────────────────────────────────────────────┘ │
-│ ├─ Panel chi tiết (select row): Biểu thức | Mô tả | Biến đầu vào | Ví dụ số       │ │
-│ └──────────────────────────────────────────────────────────────────────────────────┘ │
-└─────────────────────────────────────────────────────────────────────────────────────┘
+┌─ Z-CMD ────────────────────────────────────────────────────────────────┐
+│ [NAV ←]  "Thư viện Công thức"      [SEC Nhân bản] [SEC Đóng băng]    │
+├─ Z-SUB: {Tabs} nhóm Ross + bộ lọc ───────────────────────────────────┤
+│ [Danh mục] [BCTC & Ross] [Rủi ro & vốn] [Tăng trưởng] [Lộ trình]    │
+│ Tìm kiếm [________]   Trạng thái [▼____]                             │
+├─ Z-WORK ─────────────────────────────────────────────────────────────┤
+│ ┌─ Grid catalog ───────────────────────────────────────────────────┐  │
+│ │ #   | Tên (VN) | Nhóm  | Trạng thái | Phiên bản | [Xem] [Tính] │  │
+│ │ #30 | ROE      | RATIO | Hoạt động  | v1.0      | [  ] [  ]    │  │
+│ │ #45 | D/E      | LEVER | Hoạt động  | v1.0      | [  ] [  ]    │  │
+│ └──────────────────────────────────────────────────────────────────┘  │
+│ ┌─ Panel chi tiết (select row) ────────────────────────────────────┐  │
+│ │ Biểu thức: [LaTeX] · Mô tả · Biến đầu vào · Ví dụ số            │  │
+│ │ [Xem lộ trình]                                                    │  │
+│ └──────────────────────────────────────────────────────────────────┘  │
+└───────────────────────────────────────────────────────────────────────┘
 ```
+
+**Slot sheet:**
+
+| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
+|------|------|-------|----------|------------------|-------------|
+| groupTabs | Z-SUB | {Tabs} | — | M | 5 nhóm Ross; empty → EMPTY |
+| searchBox | Z-SUB | [__] | — | M | debounce 300ms |
+| statusFilter | Z-SUB | [▼] | — | S | ACTIVE / DRAFT / DEPRECATED |
+| formulaGrid | Z-WORK | table | ✓ | L | 20 rows/page |
+| colMaCongThuc | Z-WORK | grid-col | ✓ | S | readonly |
+| colTenCongThuc | Z-WORK | grid-col | ✓ | M | readonly |
+| colNhom | Z-WORK | grid-col | ✓ | S | readonly |
+| colTrangThai | Z-WORK | grid-col badge | ✓ | S | Hoạt động / Đóng băng |
+| colPhienBan | Z-WORK | grid-col | — | S | readonly |
+| rowViewBtn | Z-WORK | [SEC] per-row | — | S | always |
+| rowEvalBtn | Z-WORK | [RUN] per-row | — | S | CFO+; DEPRECATED → disabled |
+| detailPanel | Z-WORK | panel | — | L | visible khi SELECTED |
+| btnXemLichTrinh | Z-WORK | [SEC] in panel | — | S | visible khi SELECTED |
+| cloneBtn | Z-CMD | [SEC] | — | S | QTV; DEPRECATED → disabled |
+| deprecateBtn | Z-CMD | [SEC] | — | S | QTV; gated: selected + confirm |
+
+**Binding sheet:**
+
+| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
+|------|-------|---------------|------------------|---------------|---------|
+| groupTabs | select | filter | FormulaQuery.theLoai | LOADED (filtered) | frm001_tab_* |
+| searchBox | input | filter (debounce) | FormulaQuery.q | LOADED (filtered) | frm001_empty_no_result |
+| statusFilter | change | filter | FormulaQuery.status | LOADED (filtered) | — |
+| formulaGrid | select | load detail | GET /formulas/{id} | SELECTED | — |
+| rowViewBtn | click | load detail | GET /formulas/{id} | SELECTED | — |
+| rowEvalBtn | click | evaluate | POST /formulas/{id}/evaluate | EVALUATING → LOADED | frm001_error_evaluate |
+| btnXemLichTrinh | click | load graph | GET /formulas/{id}/dependency-graph | GRAPH_LOAD | — |
+| cloneBtn | click | navigate | CreateFormulaCommand (FRM-002) | → FRM-002 | — |
+| deprecateBtn | click | deprecate | DeprecateCommand | DEPRECATING → LOADED | — |
 
 **ALGO Mapping in Wireframe:**
 
@@ -119,6 +166,7 @@ interface FormulaDTO {
     bieuThuc: string;
     bienSo: string[];
     moTa: string;
+    viDuSo?: string;
     phienBan: string;
     trangThai: 'ACTIVE' | 'DRAFT' | 'DEPRECATED';
     damodaranRef?: string;
@@ -179,16 +227,16 @@ interface DeprecateCommand {
 
 ## 9. State Machine
 
-> Xem `domain/design.md` §7 Domain State (canonical state machine).
-
 | State         | Trigger                      | UI                                      |
 |---------------|------------------------------|-----------------------------------------|
 | `INITIAL`     | Screen mount                 | Skeleton loader                         |
 | `LOADING`     | GET catalog in-flight        | Skeleton                                |
 | `LOADED`      | FormulaCatalogDTO received   | Grid populated, tabs active             |
+| `EMPTY`       | Query returns 0 formulas     | Empty state: *Không tìm thấy công thức* |
 | `SELECTED`    | Row click                    | Detail panel loaded                     |
 | `EVALUATING`  | POST evaluate in-flight      | Modal → Loading spinner                 |
 | `GRAPH_LOAD`  | GET dependency-graph in-flight| Graph panel → Loading                  |
+| `DEPRECATING` | Đóng băng in-flight          | Confirm modal → row badge Đóng băng    |
 | `ERROR`       | API failure                  | Error banner + Retry                    |
 
 ## 10. §36A — Domain Traceability
@@ -208,7 +256,7 @@ interface DeprecateCommand {
 | 9  | colPhienBan          | grid-col | Formula.phienBan               | FormulaDTO.phienBan          | UC-FRM-001   | SELECTED   | —                   |
 | 10 | btnXemDetail         | button   | Formula detail                 | FormulaDTO                   | UC-FRM-001   | SELECTED   | Click → panel       |
 | 11 | btnTinhThu           | button   | Evaluate formula               | POST /formulas/{id}/evaluate | UC-FRM-001   | SELECTED   | Click → EVALUATING  |
-| 12 | btnLichTrinh         | button   | Dependency graph               | GET /formulas/{id}/dep-graph | UC-FRM-002   | SELECTED   | Click → GRAPH_LOAD  |
+| 12 | btnLichTrinh         | button   | Dependency graph               | GET /formulas/{id}/dependency-graph | UC-FRM-002   | SELECTED   | Click → GRAPH_LOAD  |
 | 13 | btnNhanBan           | button   | Clone formula                  | CreateFormulaCommand         | UC-FRM-003   | SELECTED   | Click → FRM-002     |
 | 14 | btnDongBang          | button   | Deprecate formula              | DeprecateCommand             | UC-FRM-004   | SELECTED   | Confirm → LOADED    |
 | 15 | detailPanel          | panel    | Formula detail                 | FormulaDTO                   | UC-FRM-001   | SELECTED   | —                   |
@@ -222,15 +270,24 @@ interface DeprecateCommand {
 
 **Total: 22 items. Target: >= 10. Status: PASS.**
 
-## 11. §36B — ALGO Outputs
+## 11. §36B — Canonical Checklist
 
-| ALGO            | Screen Item                              | DTO Output                          |
-|-----------------|------------------------------------------|-------------------------------------|
-| ALGO-FRM001-001 | tabTheLoai, inputSearch, filterStatus... | FormulaCatalogDTO                   |
-| ALGO-FRM001-002 | formulaGrid select                       | FormulaDTO                          |
-| ALGO-FRM001-003 | btnTinhThu                               | POST /formulas/{id}/evaluate → result |
-| ALGO-FRM001-004 | btnLichTrinh                             | DependencyGraphDTO                  |
-| ALGO-FRM001-005 | btnNhanBan, btnDongBang                  | CreateFormulaCommand / DeprecateCommand |
+| # | Item | Status | Evidence |
+|---|------|--------|---------|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10: 22 rows |
+| 2 | §36A DTO Field column filled | PASS | All rows map to FormulaDTO / FormulaCatalogDTO / commands |
+| 3 | §36A Use Case column filled | PASS | UC-FRM-001…004 |
+| 4 | §4 SDL Pattern Decision (SDL-A / T1) | PASS | §4 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK) | PASS | §4 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
+| 7 | §4 Slot Sheet | PASS | §4 |
+| 8 | §4 Binding Sheet | PASS | §4 |
+| 9 | TypeScript DTO interfaces present | PASS | §7.1–7.3 |
+| 10 | State Machine present (≥3 states) | PASS | §9: 9 states |
+| 11 | §12 Damodaran / Regulatory BC Mapping | PASS | §12 |
+| 12 | I18N keys ≥15 with screen prefix | PASS | §13: 25 keys `frm001_*` |
+| 13 | §14 Liên kết (back links) | PASS | §14: parent 06-phan-he-cong-thuc |
+| 14 | §11 checklist itself present | PASS | This section |
 
 ## 12. §36D — Damodaran BC Mapping
 

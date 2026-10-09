@@ -29,18 +29,72 @@ sổ.
 | CFO-01        | Xem BCTC gốc | DATA-02 kỳ đang chọn    |
 | Explain drill | → dòng BCTC  | DATA-02 highlight field |
 
-## 4. Bố cục (wire)
+## 4. Bố cục (wireframe — SDL-B: Filter + Multi Result + Action)
 
-> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Chọn pattern phù hợp từ §VII (SDL-A…I) dựa trên task.
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design).
+
+**Pattern:** SDL-B / T2 — BCTC data: filter (tab BCTC statement + Kỳ + TT) + multi result (grid chỉ tiêu + tab Lịch sử version + So kỳ trước) + action (Import, Xem trước, Publish nháp). Phù hợp vì task = lọc kỳ/statement + kết quả grid + hành động import/publish; không phải master-detail (SDL-A) hay form cài đặt (SDL-G).
+
+**Zone allocation (full-screen):**
+
+| Zone | ASCII Region | Content | SDL Rule |
+|------|--------------|---------|----------|
+| Z-CMD | Top | Tab [Bộ chỉ tiêu phẳng / B01 CDKT / B02 KQHĐ / B03 LCTT / Lịch sử version] + Kỳ + TT + [Import JSON/Excel] [Xem trước] [So với kỳ trước] [Publish nháp BCTC] | R06 |
+| Z-WORK | Center | Grid: Mã | Nhãn VN | Giá trị | Đơn vị | Bắt buộc pack | Nguồn cột | Lỗi | R09, R18 |
 
 ```
-┌─ Tab: [Bộ chỉ tiêu phẳng] [B01 CDKT] [B02 KQHĐ] [B03 LCTT] [Lịch sử version] ──┐
-│ Kỳ: [2026-Q2 ▼]  TT99  [Import JSON/Excel] [Xem trước] [So với kỳ trước]       │
-│ [Publish nháp BCTC]                                                              │
-├─ Grid: Mã | Nhãn VN | Giá trị | Đơn vị | Bắt buộc pack | Nguồn cột | Lỗi ─────┤
-│ DT | Doanh thu thuần | 180.000.000.000 | ₫ | Dupont,DSO | col_DT |            │
-└──────────────────────────────────────────────────────────────────────────────────┘
+┌─ Z-CMD: Tab [Bộ chỉ tiêu phẳng] [B01 CDKT] [B02 KQHĐ] [B03 LCTT] [Lịch sử version] ──┐
+│ Kỳ: [2026-Q2 ▼]  TT99  [Import JSON/Excel] [Xem trước] [So với kỳ trước] [Publish nháp BCTC] │
+├─ Z-WORK: Grid ──────────────────────────────────────────────────────────────────────────┤
+│ Mã | Nhãn VN | Giá trị | Đơn vị | Bắt buộc pack | Nguồn cột | Lỗi                     │
+│ DT | Doanh thu thuần | 180.000.000.000 | ₫ | Dupont,DSO | col_DT |                    │
+└──────────────────────────────────────────────────────────────────────────────────────────┘
 ```
+
+**Slot sheet:**
+
+| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
+|------|------|-------|----------|------------------|-------------|
+| statementTabs | Z-CMD | tab strip | ✓ | L | Bộ chỉ tiêu phẳng default |
+| periodSelector | Z-CMD | [▼] dropdown | ✓ | M | — |
+| accountingStandard | Z-CMD | label | — | S | TT99/TT200/TT133 (SET-SYS-01) |
+| importBtn | Z-CMD | [PRI] | — | M | KTT, QTV |
+| previewBtn | Z-CMD | [SEC] | — | M | KTT |
+| compareBtn | Z-CMD | [SEC] | — | M | KTT, CFO |
+| publishBtn | Z-CMD | [PRI] | — | M | KTT; disabled khi có lỗi validate (quy tắc 9.2) |
+| itemGrid | Z-WORK | table | — | L | rows = BCTCItemDTO[] |
+| itemRow | Z-WORK | row | — | L | — |
+| maChiTieu / nhanVN | Z-WORK | column text | — | M | — |
+| giaTri | Z-WORK | column money/number | conditional | M | bắt buộc theo pack |
+| donVi | Z-WORK | column label | — | S | ₫ |
+| packBatBuoc | Z-WORK | column badge | — | M | Dupont, Z… |
+| nguonCotFile | Z-WORK | column text | — | M | — |
+| loiValidate | Z-WORK | column text | — | M | V-BCTC-* |
+| deltaKyTruoc | Z-WORK | column % | — | S | readonly (khi So kỳ trước) |
+
+**Binding sheet:**
+
+| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
+|------|-------|---------------|------------------|---------------|---------|
+| statementTabs | select | switch statement | — | LOADING → LOADED | DAT002_12/13/14 |
+| periodSelector | change | reload | — | LOADING → LOADED | DAT002_1 |
+| importBtn | click | import + validate | POST /data/bctc/import | IMPORTING → IMPORT_RESULT | DAT002_15 |
+| previewBtn | click | preview | — | PREVIEWING | DAT002_16 |
+| compareBtn | click | compare vs prev | GET /data/bctc/{id}/compare | COMPARING → LOADED (Δ%) | DAT002_17 |
+| publishBtn | click | publish draft | POST /data/bctc/{id}/publish-draft | PUBLISHING → LOADED | DAT002_18 |
+| itemGrid row (Lịch sử tab) | click | view version | — | VERSION_HISTORY | — |
+
+**ALGO Mapping in Wireframe:**
+
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| itemGrid | — | `BCTCDTO.items[]` |
+| giaTri (DT, LNST, EBIT, TS, VCSH, NO…) | — | `BCTCItemDTO.giaTri` |
+| packBatBuoc | — | `BCTCItemDTO.packBatBuoc[]` |
+| loiValidate | — | `BCTCItemDTO.loiValidate` |
+| deltaKyTruoc | — | `BCTCItemDTO.deltaKyTruoc` |
+| versionHistoryTab | — | `BCTCVersionDTO[]` |
+| importErrorTable | — | `BCTCImportResult.errors[]` |
 
 ## 5. Trường & control
 
@@ -165,15 +219,73 @@ interface CompareDTO {
 3. Đổi TT (SYS-01) → cảnh báo remap; không tự xóa số cũ.
 4. Sau publish → cập nhật ma trận DATA-01.
 
-## 9. API / dữ liệu
+## 9. State Machine
 
-| Method | Resource                                      |
-|--------|-----------------------------------------------|
-| GET    | `/data/bctc/{periodId}`                       |
-| POST   | `/data/bctc/import`                           |
-| POST   | `/data/bctc/{periodId}/publish-draft`         |
-| GET    | `/data/bctc/{periodId}/versions`              |
-| GET    | `/data/bctc/{periodId}/compare?prevPeriodId=` |
+```text
+INITIAL ──(mount)──► LOADING ──(GET /data/bctc/{periodId} OK)──► LOADED (tab Bộ chỉ tiêu phẳng)
+LOADED ──(tab B01/B02/B03)──► LOADED (statement view)
+LOADED ──(tab Lịch sử version)──► VERSION_HISTORY (GET /data/bctc/{id}/versions)
+LOADED ──(Import JSON/Excel)──► IMPORTING ──(OK)──► IMPORT_RESULT
+IMPORT_RESULT ──(0 lỗi)──► PUBLISHING (Publish nháp) ──(OK)──► LOADED (DATA-01 cập nhật)
+IMPORT_RESULT ──(n lỗi)──► LOADED (bảng lỗi V-BCTC — quy tắc 9.1)
+LOADED ──(So với kỳ trước)──► COMPARING ──(OK)──► LOADED (cột Δ%)
+LOADED ──(CERT đã chốt)──► CERTIFIED_LOCK (cần mở lại GOV — quy tắc 9.4)
+LOADED ──(đổi TT SYS-01)──► LOADED + REMAP_WARNING (cảnh báo remap — quy tắc 9.3)
+LOADING / IMPORTING / PUBLISHING ──(lỗi)──► ERROR ──(retry)──► LOADING
+```
+
+| State | Trigger | UI |
+|---|---|---|
+| `INITIAL` | Screen mount | Skeleton grid |
+| `LOADING` | GET BCTC in-flight | Skeleton |
+| `LOADED` | BCTCDTO received | Grid chỉ tiêu |
+| `VERSION_HISTORY` | Tab Lịch sử version | Version/hash table |
+| `IMPORTING` | Import file | Upload + validate in-flight |
+| `IMPORT_RESULT` | Import done | Error table (nếu có) |
+| `PUBLISHING` | Publish nháp | Spinner on [Publish nháp BCTC] |
+| `COMPARING` | So kỳ trước | Δ% column |
+| `CERTIFIED_LOCK` | Kỳ đã chốt | "Kỳ đã chốt — cần mở lại GOV để ghi đè" |
+| `REMAP_WARNING` | Đổi TT | Cảnh báo remap |
+| `ERROR` | API/network failure | Error banner + Retry |
+
+## §36A — Domain Traceability
+
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
+> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
+> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
+
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
+
+**§36A items traced (from this SPEC's actual UI):**
+
+| # | Screen Item | Type | Domain Concept | DTO Field | Use Case | State(s) |
+|---|---|---|---|---|---|---|
+| 1 | pageTitle | display | BCTC data title | — | — | LOADED |
+| 2 | statementTabs | tab strip | Statement selector | — | UC-DATA-02 | LOADED |
+| 3 | periodSelector | dropdown | Reporting period | `BCTCQuery.periodId` | UC-DATA-02 | LOADED |
+| 4 | accountingStandard | label | Accounting standard | `BCTCDTO.accountingStandard` | — | LOADED |
+| 5 | importBtn | button [PRI] | Import JSON/Excel | — | UC-DATA-02 | IMPORTING |
+| 6 | previewBtn | button [SEC] | Preview before publish | — | UC-DATA-02 | PREVIEWING |
+| 7 | compareBtn | button [SEC] | Compare vs prev period | — | UC-DATA-02 | COMPARING |
+| 8 | publishBtn | button [PRI] | Publish draft | — | UC-DATA-02 | PUBLISHING |
+| 9 | itemGrid | table | BCTC items | `BCTCDTO.items[]` | UC-DATA-02 | LOADED |
+| 10 | itemRow | row | Single item | `BCTCItemDTO` | — | LOADED |
+| 11 | maChiTieu | column text | Item code | `BCTCItemDTO.maChiTieu` | — | LOADED |
+| 12 | nhanVN | column text | Vietnamese label | `BCTCItemDTO.nhanVN` | — | LOADED |
+| 13 | giaTri | column money | Value | `BCTCItemDTO.giaTri` | — | LOADED |
+| 14 | donVi | column label | Unit | `BCTCItemDTO.donVi` | — | LOADED |
+| 15 | packBatBuoc | column badge | Required packs | `BCTCItemDTO.packBatBuoc[]` | — | LOADED |
+| 16 | nguonCotFile | column text | Import source column | `BCTCItemDTO.nguonCotFile` | — | LOADED |
+| 17 | loiValidate | column text | Validation error | `BCTCItemDTO.loiValidate` | — | LOADED |
+| 18 | deltaKyTruoc | column % | Δ vs prev period | `BCTCItemDTO.deltaKyTruoc` | — | COMPARING |
+| 19 | versionHistoryTab | tab | Version history | `BCTCVersionDTO[]` | UC-DATA-02 | VERSION_HISTORY |
+| 20 | importErrorTable | table | Import errors | `BCTCImportResult.errors[]` | — | IMPORT_RESULT |
+| 21 | certificationStatus | hidden | Draft/Certified | `BCTCDTO.status` | — | LOADED |
+| 22 | dataHash | hidden | Data integrity hash | `BCTCDTO.hash` | — | LOADED |
+| 23 | certifiedLockState | banner | Certified lock | — | — | CERTIFIED_LOCK |
+| 24 | loadingSkeleton | skeleton | Loading | — | — | LOADING |
+
+**Total: 24 items. Status: PASS (≥10).**
 
 ## 10. Empty / Error / Stale
 
@@ -229,3 +341,23 @@ interface CompareDTO {
 - Parent: [04-nguon-du-lieu.md](../../04-nguon-du-lieu.md)
 - Schema §2: [../ba-prototype/mock/IMPORT-SCHEMAS.md](../../ba-prototype/mock/IMPORT-SCHEMAS.md)
 - SET-DATA-02: [SET-DATA-02.md](../SET-DATA-02/)
+
+---
+
+## §36B — Canonical Checklist
+
+| # | Item | Status | Evidence |
+|---|------|--------|---------|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §36A: 24 rows |
+| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
+| 3 | §36A Use Case column filled | PASS | UC-DATA-02 |
+| 4 | §4 SDL Pattern Decision (SDL-B / T2) | PASS | §4 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-WORK) | PASS | §4 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
+| 7 | §4 Slot Sheet | PASS | §4 |
+| 8 | §4 Binding Sheet | PASS | §4 |
+| 9 | TypeScript DTO interfaces present | PASS | §7 |
+| 10 | State Machine present (≥3 states) | PASS | §9: 11 states |
+| 11 | I18N keys ≥15 with screen prefix | PASS | §13: 21 keys `DAT002_N` |
+| 12 | §14 Liên kết (back links) | PASS | §14 |
+| 13 | §36B checklist itself present | PASS | This section |

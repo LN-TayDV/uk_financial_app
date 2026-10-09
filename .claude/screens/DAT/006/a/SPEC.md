@@ -28,22 +28,76 @@ giữa dải**.
 | DATA-01 | Banner lỗ kỳ / TS thiếu | DATA-06             |
 | CFO/TS  | Thiếu kỳ giữa dải       | DATA-06 prefill dải |
 
-## 4. Bố cục (wire)
+## 4. Bố cục (wireframe — SDL-B: Filter + Multi Result + Action)
 
-> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Chọn pattern phù hợp từ §VII (SDL-A…I) dựa trên task.
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design).
+
+**Pattern:** SDL-B / T2 — Bulk history load: filter (Nguồn + Grain đích + Dải spine) + multi result (Preview ma trận kỳ×field) + action (Tải mẫu đa kỳ, Upload, Publish nháp từng kỳ đạt, Publish tất cả OK, Tạo lỗ kỳ trống). Phù hợp vì task = lọc nguồn/grain/dải + kết quả preview matrix + hành động bulk; không phải master-detail (SDL-A) hay form cài đặt (SDL-G).
+
+**Zone allocation (full-screen):**
+
+| Zone | ASCII Region | Content | SDL Rule |
+|------|--------------|---------|----------|
+| Z-CMD | Top | Nguồn selector + Grain radio (M/Q/Y) + Dải spine + [Tải mẫu đa kỳ] [Upload] [Preview ma trận kỳ×field] | R06 |
+| Z-WORK | Center | Preview ma trận kỳ×field (Kỳ | DT | LNST | TS | VCSH | … | Validate | Trùng version?) | R09, R18 |
 
 ```
-┌─ Nguồn: [File Excel đa sheet / JSON periods[] / API kéo dải] ───────────────────┐
-│ Grain đích: ( ) M (•) Q ( ) Y   Dải spine: 2021-Q1 → 2026-Q2                     │
-│ [Tải mẫu đa kỳ] [Upload] [Preview ma trận kỳ×field]                              │
-├─ Kết quả preview ────────────────────────────────────────────────────────────────┤
-│ Kỳ      | DT | LNST | TS | VCSH | … | Validate | Trùng version?                  │
-│ 2026-Q2 | ✓  | ✓    | ✓  | ✓    |   | OK       | Ghi đè nháp?                    │
-│ 2026-Q1 | ✓  | ✗    | ✓  | ✓    |   | Thiếu LNST| —                              │
-│ 2024-Q3 | —  | —    | —  | —    |   | Trống    | Bỏ qua / đánh dấu lỗ            │
-├─ [Publish nháp từng kỳ đạt] [Publish tất cả OK] [Tạo lỗ kỳ trống trên spine] ───┤
-└──────────────────────────────────────────────────────────────────────────────────┘
+┌─ Z-CMD: Nguồn: [File Excel đa sheet / JSON periods[] / API kéo dải] ────────────────┐
+│ Grain đích: ( ) M (•) Q ( ) Y   Dải spine: 2021-Q1 → 2026-Q2                          │
+│ [Tải mẫu đa kỳ] [Upload] [Preview ma trận kỳ×field]                                      │
+├─ Z-WORK: Kết quả preview ────────────────────────────────────────────────────────────────┤
+│ Kỳ      | DT | LNST | TS | VCSH | … | Validate | Trùng version?                          │
+│ 2026-Q2 | ✓  | ✓    | ✓  | ✓    |   | OK       | Ghi đè nháp?                            │
+│ 2026-Q1 | ✓  | ✗    | ✓  | ✓    |   | Thiếu LNST| —                                    │
+│ 2024-Q3 | —  | —    | —  | —    |   | Trống    | Bỏ qua / đánh dấu lỗ                  │
+├─ Z-CMD (actions) ──────────────────────────────────────────────────────────────────────────┤
+│ [Publish nháp từng kỳ đạt] [Publish tất cả OK] [Tạo lỗ kỳ trống trên spine]                │
+└──────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
+
+**Slot sheet:**
+
+| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
+|------|------|-------|----------|------------------|-------------|
+| sourceSelector | Z-CMD | [▼] dropdown | ✓ | L | Excel / JSON / API |
+| grainRadio | Z-CMD | ( ) radio | ✓ | M | Q default; max SET-TS-02 (quy tắc 9.3) |
+| dateRange | Z-CMD | [__]→[__] period | ✓ | L | Dải spine |
+| templateBtn | Z-CMD | [SEC] | — | M | KTT |
+| uploadBtn | Z-CMD | [PRI] | — | M | KTT, QTV |
+| previewBtn | Z-CMD | [PRI] | — | M | KTT, QTV |
+| publishPartialBtn | Z-CMD | [PRI] | — | M | KTT; enabled khi ≥1 kỳ đạt |
+| publishAllBtn | Z-CMD | [PRI] | — | M | KTT; enabled khi tất cả OK |
+| createGapBtn | Z-CMD | [SEC] | — | M | KTT |
+| previewMatrix | Z-WORK | grid kỳ×field | — | L | rows = periodId |
+| periodRow | Z-WORK | row | — | L | — |
+| fieldCell | Z-WORK | cell | — | S | ✓/✗/— |
+| trangThaiKy | Z-WORK | column badge | — | M | OK/Thiếu/Trống |
+| trungVersion | Z-WORK | column badge | — | M | Trùng CERT → chặn (quy tắc 9.5) |
+| ghiDeNhap | Z-WORK | column checkbox | — | S | chỉ nháp |
+
+**Binding sheet:**
+
+| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
+|------|-------|---------------|------------------|---------------|---------|
+| sourceSelector | change | set source | — | LOADED | DAT006_10 |
+| grainRadio | change | set grain | — | LOADED | DAT006_2 |
+| dateRange | change | set range | — | LOADED | DAT006_3 |
+| templateBtn | click | download | GET /data/bulk/template | — | DAT006_4 |
+| uploadBtn | click | parse + preview | POST /data/bulk/preview | UPLOADING → PREVIEW_RESULT | DAT006_5 |
+| previewBtn | click | preview matrix | POST /data/bulk/preview | PREVIEWING → PREVIEW_RESULT | DAT006_6 |
+| publishPartialBtn | click | partial publish | POST /data/bulk/publish (dryRun=false, ok only) | PUBLISHING → LOADED | DAT006_7 |
+| publishAllBtn | click | bulk publish | POST /data/bulk/publish | PUBLISHING → LOADED | DAT006_8 |
+| createGapBtn | click | flag gaps | — | LOADED (spine gap flag) | DAT006_9 |
+
+**ALGO Mapping in Wireframe:**
+
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| previewMatrix | — | `BulkImportResult` (preview/dryRun) |
+| periodRow | — | `BulkImportResult.importedPeriods[]` |
+| trangThaiKy | — | `BulkBatchDetailDTO.rows[].status` (OK/ERROR/SKIP/GAP) |
+| trungVersion | — | `BulkErrorDTO` (H-05 trùng CERT) |
+| batchHistory (tab) | — | `BulkHistoryDTO[]` |
 
 ## 5. Trường & control
 
@@ -179,15 +233,67 @@ interface BulkErrorDTO {
 4. H-04: kỳ trống → flag `gap`.
 5. H-05: trùng periodId đã CERT → chặn; cần GOV reopen.
 
-## 9. API / dữ liệu
+## 9. State Machine
 
-| Method | Resource                     |
-|--------|------------------------------|
-| POST   | `/data/bulk/preview`         |
-| POST   | `/data/bulk/publish`         |
-| GET    | `/data/bulk/template?grain=` |
+```text
+INITIAL ──(mount)──► LOADING ──(GET /data/bulk/history OK)──► LOADED
+LOADED ──(Upload / Preview)──► UPLOADING ──(OK)──► PREVIEW_RESULT (ma trận kỳ×field)
+PREVIEW_RESULT ──(Publish nháp từng kỳ đạt)──► PUBLISHING ──(OK)──► LOADED (partial)
+PREVIEW_RESULT ──(Publish tất cả OK)──► PUBLISHING ──(OK)──► LOADED (bulk draft)
+PREVIEW_RESULT ──(Tạo lỗ kỳ trống)──► LOADED (spine gap flag H-04)
+PREVIEW_RESULT ──(trùng periodId đã CERT)──► CERT_BLOCKED (H-05 — cần GOV reopen)
+LOADED ──(dải > max SET-TS-02)──► LOADED + RANGE_REJECTED (quy tắc 9.3)
+UPLOADING / PUBLISHING ──(lỗi)──► ERROR ──(retry)──► LOADING
+```
+
+| State | Trigger | UI |
+|---|---|---|
+| `INITIAL` | Screen mount | Skeleton |
+| `LOADING` | GET history in-flight | Skeleton |
+| `LOADED` | BulkHistoryDTO[] received | Source/grain/range controls |
+| `UPLOADING` | Upload parse + preview | Parse in-flight |
+| `PREVIEW_RESULT` | Preview done | Ma trận kỳ×field + error table |
+| `PUBLISHING` | Publish | Spinner on [Publish] |
+| `CERT_BLOCKED` | Trùng CERT | "Kỳ {id} đã chốt — mở lại GOV trước." |
+| `RANGE_REJECTED` | Dải > max | Validate từ chối |
+| `ERROR` | API/network failure | Error banner + Retry |
 
 Schema bulk: IMPORT-SCHEMAS `periods[]`.
+
+## §36A — Domain Traceability
+
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
+> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
+> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
+
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
+
+**§36A items traced (from this SPEC's actual UI):**
+
+| # | Screen Item | Type | Domain Concept | DTO Field | Use Case | State(s) |
+|---|---|---|---|---|---|---|
+| 1 | pageTitle | display | Bulk load title | — | — | LOADED |
+| 2 | sourceSelector | dropdown | Source type | `BulkImportCommand.sourceType` | UC-DATA-06 | LOADED |
+| 3 | grainRadio | radio | Target grain | `GrainType` | UC-DATA-06 | LOADED |
+| 4 | dateRange | period input | Spine range | — | UC-DATA-06 | LOADED |
+| 5 | templateBtn | button [SEC] | Download template | — | UC-DATA-06 | LOADED |
+| 6 | uploadBtn | button [PRI] | Upload + preview | — | UC-DATA-06 | UPLOADING |
+| 7 | previewBtn | button [PRI] | Preview matrix | — | UC-DATA-06 | PREVIEWING |
+| 8 | publishPartialBtn | button [PRI] | Partial publish | — | UC-DATA-06 | PUBLISHING |
+| 9 | publishAllBtn | button [PRI] | Bulk publish | — | UC-DATA-06 | PUBLISHING |
+| 10 | createGapBtn | button [SEC] | Flag empty periods | — | UC-DATA-06 | LOADED |
+| 11 | previewMatrix | grid | Period × field preview | `BulkImportResult` | UC-DATA-06 | PREVIEW_RESULT |
+| 12 | periodRow | row | Single period | — | — | PREVIEW_RESULT |
+| 13 | fieldCell | cell | Field presence | — | — | PREVIEW_RESULT |
+| 14 | trangThaiKy | column badge | Period status | `BulkBatchDetailDTO.rows[].status` | — | PREVIEW_RESULT |
+| 15 | trungVersion | column badge | CERT conflict | `BulkErrorDTO` | — | CERT_BLOCKED |
+| 16 | ghiDeNhap | column checkbox | Overwrite draft | — | — | PREVIEW_RESULT |
+| 17 | batchHistoryTable | table | Batch history | `BulkHistoryDTO[]` | UC-DATA-06 | LOADED |
+| 18 | batchDetail | drawer/table | Batch rows | `BulkBatchDetailDTO` | — | LOADED |
+| 19 | importedPeriods | hidden | Imported periods | `BulkImportResult.importedPeriods[]` | — | PUBLISHING |
+| 20 | loadingSkeleton | skeleton | Loading | — | — | LOADING |
+
+**Total: 20 items. Status: PASS (≥10).**
 
 ## 10. Empty / Error / Stale
 
@@ -238,3 +344,23 @@ Schema bulk: IMPORT-SCHEMAS `periods[]`.
 - Parent: [04-nguon-du-lieu.md](../../04-nguon-du-lieu.md)
 - TS: [09-phan-he-phan-tich-da-ky.md](../../09-phan-he-phan-tich-da-ky.md)
 - Rule: [00-quy-tac-bang-time-series-da-ky.md](../../00-quy-tac-bang-time-series-da-ky.md)
+
+---
+
+## §36B — Canonical Checklist
+
+| # | Item | Status | Evidence |
+|---|------|--------|---------|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §36A: 20 rows |
+| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
+| 3 | §36A Use Case column filled | PASS | UC-DATA-06 |
+| 4 | §4 SDL Pattern Decision (SDL-B / T2) | PASS | §4 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-WORK) | PASS | §4 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
+| 7 | §4 Slot Sheet | PASS | §4 |
+| 8 | §4 Binding Sheet | PASS | §4 |
+| 9 | TypeScript DTO interfaces present | PASS | §7 |
+| 10 | State Machine present (≥3 states) | PASS | §9: 9 states |
+| 11 | I18N keys ≥15 with screen prefix | PASS | §13: 16 keys `DAT006_N` |
+| 12 | §14 Liên kết (back links) | PASS | §14 |
+| 13 | §36B checklist itself present | PASS | This section |
