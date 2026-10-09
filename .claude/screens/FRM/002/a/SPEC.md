@@ -35,15 +35,39 @@ Tạo/sửa công thức tùy chỉnh — MVP = nhân bản (clone) từ FRM-001
 
 ## 4. Bố cục (wire)
 
-> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern hiện có: `| PATTERN-006 (Form with Sections)                              |`.
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: **SDL-A rút gọn** (Form with Sections) với zones Z-CMD / Z-WORK(split).
 
 ```
-┌─ Tên * | Mã (auto) | Nhóm * | Trạng thái ────────────────────────────────────────┐
-├─ Trái: Thư viện biến ────┬─ Phải: Editor biểu thức ────────────────────────────┤
-│ {DoanhThu} {LNST}…        │  ROE = (LNST / DoanhThu) × …  [Kiểm tra cú pháp]     │
-├─ Mô tả nghiệp vụ (textarea) ────────────────────────────────────────────────────┤
-└─ [Hủy] [Lưu nháp] [Lưu & Kích hoạt] [Chạy thử → SET-FORM-02] ───────────────────┘
+┌─ Z-CMD ────────────────────────────────────────────────────────────────────────┐
+│ [NAV ← Back]  "Soạn thảo Công thức"   [SEC Hủy] [PRI Lưu nháp] [PRI Lưu & K.A.] │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Z-WORK (split):                                                                │
+│ ┌─ LEFT: Thư viện biến ──────────────────┬─ RIGHT: Editor biểu thức ──────────┐ │
+│ │ {DoanhThu} {LNST} {VCS} {Nợ}…          │  ROE = (LNST / DoanhThu) × 100    │ │
+│ │ [Chèn biến]                             │  [Kiểm tra cú pháp]                 │ │
+│ └────────────────────────────────────────┴──────────────────────────────────────┘ │
+│ ├─ Mô tả nghiệp vụ (textarea) ─────────────────────────────────────────────────┤ │
+│ └─ [Chạy thử → FRM-101] ────────────────────────────────────────────────────────┘ │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
+
+**ALGO Mapping in Wireframe:**
+
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| Tên input | ALGO-FRM002-001 | `CreateFormulaDTO.name` |
+| Mã input | ALGO-FRM002-001 | `CreateFormulaDTO.code` |
+| Nhóm dropdown | ALGO-FRM002-001 | `CreateFormulaDTO.groupId` |
+| Biểu thức editor | ALGO-FRM002-001 | `CreateFormulaDTO.expression` |
+| Mô tả textarea | ALGO-FRM002-001 | `CreateFormulaDTO.description` |
+| Trạng thái dropdown | ALGO-FRM002-001 | `CreateFormulaDTO.status` |
+| Kiểm tra cú pháp btn | ALGO-FRM002-002 | `ValidateSyntaxDTO → ValidateResult` |
+| Lưu nháp btn | ALGO-FRM002-003 | `CreateFormulaDTO (status=DRAFT)` |
+| Lưu & Kích hoạt btn | ALGO-FRM002-003 | `CreateFormulaDTO (status=ACTIVE)` |
+| Chạy thử btn | ALGO-FRM002-004 | Navigate → FRM-101 |
+| Biến library (left) | ALGO-FRM002-001 | `FormulaGroupDTO[]` (from FRM-001) |
+
+*Wire §4 — SDL-A rút gọn compliant.*
 
 ## 5. Trường & control
 

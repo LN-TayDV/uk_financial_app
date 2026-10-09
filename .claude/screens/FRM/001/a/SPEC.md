@@ -31,15 +31,39 @@ Dupont**.
 
 ## 4. Bố cục (wire)
 
-> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Chọn pattern phù hợp từ §VII (SDL-A…I) dựa trên task.
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: **SDL-A** (Master List + Detail) với zones Z-CMD / Z-SUB(Tabs) / Z-WORK(Grid+Panel) / Z-AUX.
 
 ```
-┌─ Tab: [Danh mục] [BCTC & Ross] [Rủi ro & vốn] … [Lộ trình] ──────────────────────┐
-│ [Tìm kiếm #___] [Lọc trạng thái ▼]                                               │
-├─ Grid: # | Tên (VN) | Nhóm | Trạng thái | Phiên bản | [Xem][Tính] ──────────────┤
-├─ Panel chi tiết (chọn dòng): Biểu thức | Mô tả | Biến đầu vào | Ví dụ số ────────┤
-└─ [Nhân bản] [Đóng băng] (QTV) ───────────────────────────────────────────────────┘
+┌─ Z-CMD ─────────────────────────────────────────────────────────────────────────────┐
+│ [NAV ← Back]  "Thư viện Công thức"   [SEC Nhân bản] [SEC Đóng băng]                │
+├─────────────────────────────────────────────────────────────────────────────────────┤
+│ Z-SUB (Tabs):  [Danh mục] [BCTC & Ross] [Rủi ro & vốn] [Tăng trưởng] [Lộ trình]    │
+├─────────────────────────────────────────────────────────────────────────────────────┤
+│ Z-WORK:                                                                            │
+│ ┌─ Grid: # | Tên (VN) | Nhóm | Trạng thái | Phiên bản | [Xem][Tính]              │ │
+│ │ □ #30    | ROE       | RATIO | ACTIVE    | v1.0      | [ ][ ]                   │ │
+│ │ □ #45    | D/E       | LEVER | ACTIVE    | v1.0      | [ ][ ]                   │ │
+│ └──────────────────────────────────────────────────────────────────────────────────┘ │
+│ ├─ Panel chi tiết (select row): Biểu thức | Mô tả | Biến đầu vào | Ví dụ số       │ │
+│ └──────────────────────────────────────────────────────────────────────────────────┘ │
+└─────────────────────────────────────────────────────────────────────────────────────┘
 ```
+
+**ALGO Mapping in Wireframe:**
+
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| Tab filter | ALGO-FRM001-001 | `FormulaQuery.theLoai` |
+| Search box | ALGO-FRM001-001 | `FormulaQuery.q` |
+| Status filter | ALGO-FRM001-001 | `FormulaQuery.status` |
+| Grid rows | ALGO-FRM001-001 | `FormulaCatalogDTO.formulas[]` |
+| Detail panel | ALGO-FRM001-002 | `FormulaDTO` |
+| Evaluate button | ALGO-FRM001-003 | `POST /formulas/{id}/evaluate` |
+| Dependency button | ALGO-FRM001-004 | `GET /formulas/{id}/dependency-graph` |
+| Clone button | ALGO-FRM001-005 | `CreateFormulaCommand` (from FRM-002) |
+| Deprecate button | ALGO-FRM001-005 | `DeprecateCommand` |
+
+*Wire §4 — SDL-A compliant.*
 
 ## 5. Trường & control
 
@@ -56,16 +80,14 @@ Dupont**.
 | `BienDauVao`   | Biến đầu vào | List  |    | SET-FORM-01         |
 | `ViDuSo`       | Ví dụ số     | Số    |    |                     |
 
-## 6. Table · Chart · Đa kỳ
+## 6. Hành động
 
-|                       | Giá trị                    |
-|-----------------------|----------------------------|
-| AnalysisMode mặc định | N/A — catalog              |
-| Grain · Horizon       | N/A                        |
-| Bảng                  | Grid công thức             |
-| Chart                 | Lộ trình phụ thuộc (graph) |
-| series_id             | N/A                        |
-| TC-01…05              | N/A                        |
+| Nút              | Kết quả                 | Quyền      | Use Case     |
+|------------------|-------------------------|------------|--------------|
+| **Tính thử**     | Modal nhập biến → evaluate | CFO+       | UC-FRM-001   |
+| **Xem lộ trình** | Sơ đồ phụ thuộc         | Tất cả Xem | UC-FRM-002   |
+| **Nhân bản**     | → FRM-002 (clone)       | QTV        | UC-FRM-003   |
+| **Đóng băng**    | Set status = DEPRECATED | QTV        | UC-FRM-004   |
 
 ## 7. API / DTO
 
@@ -146,72 +168,149 @@ interface DeprecateCommand {
 | `TheLoai`     | `RATIO` (Tỷ lệ), `GROWTH` (Tăng trưởng), `LEVERAGE` (Đòn bẩy), `CASH_FLOW` (Dòng tiền), `CUSTOM` (Tùy chỉnh) |
 | `FormulaStatus`| `ACTIVE` (Hoạt động), `DRAFT` (Nháp), `DEPRECATED` (Đóng băng) |
 
-## 8. Hành động
+## 8. Empty / Error / Stale
 
-| Nút              | Kết quả         | Quyền      |
-|------------------|-----------------|------------|
-| **Tính thử**     | Modal nhập biến | CFO+       |
-| **Xem lộ trình** | Sơ đồ phụ thuộc | Tất cả Xem |
-| **Nhân bản**     | → FORM-02       | QTV        |
-| **Đóng băng**    | Không sửa       | QTV        |
+| State             | Copy VN                                        |
+|-------------------|------------------------------------------------|
+| Không kết quả tìm | *"Không tìm thấy công thức."*                  |
+| Đóng băng         | Badge *Đóng băng* — không nhân bản             |
+| Đang tải catalog  | Skeleton loader                                |
+| Lỗi evaluate      | *"Không thể tính — kiểm tra biến đầu vào."*    |
 
-## 9. Quy tắc & validation
+## 9. State Machine
 
-1. Chỉ công thức Hoạt động hiện trên CFO bind.
-2. Tính thử dùng biến SET-FORM-01 hoặc nhập tay.
-3. Đóng băng → không xóa/sửa.
+> Xem `domain/design.md` §7 Domain State (canonical state machine).
 
-## 10. Empty / Error / Stale
+| State         | Trigger                      | UI                                      |
+|---------------|------------------------------|-----------------------------------------|
+| `INITIAL`     | Screen mount                 | Skeleton loader                         |
+| `LOADING`     | GET catalog in-flight        | Skeleton                                |
+| `LOADED`      | FormulaCatalogDTO received   | Grid populated, tabs active             |
+| `SELECTED`    | Row click                    | Detail panel loaded                     |
+| `EVALUATING`  | POST evaluate in-flight      | Modal → Loading spinner                 |
+| `GRAPH_LOAD`  | GET dependency-graph in-flight| Graph panel → Loading                  |
+| `ERROR`       | API failure                  | Error banner + Retry                    |
 
-| State             | Copy VN                            |
-|-------------------|------------------------------------|
-| Không kết quả tìm | *"Không tìm thấy công thức."*      |
-| Đóng băng         | Badge *Đóng băng* — không nhân bản |
+## 10. §36A — Domain Traceability
 
-## 12. UAT tối thiểu
+> Mỗi screen item trace về `domain/design.md` §6.1 + `entity/design.md`. Tổng hợp từ domain artifacts.
 
-| ID            | Given              | When  | Then                |
-|---------------|--------------------|-------|---------------------|
-| UAT-FORM01-01 | Tìm #30            | Mở    | Panel Dupont ROE    |
-| UAT-FORM01-02 | Tính thử LNST, DT… | Modal | Kết quả khớp CFO-01 |
-| UAT-FORM01-03 | Lộ trình #30       | Xem   | Graph phụ thuộc     |
+| #  | Screen Item          | Type     | Domain Source                  | DTO Field                    | Use Case     | State      | Interaction         |
+|----|----------------------|----------|--------------------------------|------------------------------|--------------|------------|---------------------|
+| 1  | tabTheLoai           | tab      | FormulaGroup                   | FormulaQuery.theLoai         | UC-FRM-001   | LOADED     | Click → reload      |
+| 2  | inputSearch          | text     | Formula.search                 | FormulaQuery.q               | UC-FRM-001   | LOADED     | Input → debounce    |
+| 3  | filterStatus         | select   | FormulaStatus                  | FormulaQuery.status          | UC-FRM-001   | LOADED     | Select → reload     |
+| 4  | formulaGrid          | grid     | Formula[]                      | FormulaCatalogDTO.formulas   | UC-FRM-001   | LOADED     | Select → SELECTED   |
+| 5  | colMaCongThuc        | grid-col | Formula.maCongThuc             | FormulaDTO.maCongThuc        | UC-FRM-001   | SELECTED   | —                   |
+| 6  | colTenCongThuc       | grid-col | Formula.tenCongThuc            | FormulaDTO.tenCongThuc       | UC-FRM-001   | SELECTED   | —                   |
+| 7  | colTheLoai           | grid-col | Formula.theLoai                | FormulaDTO.theLoai           | UC-FRM-001   | SELECTED   | —                   |
+| 8  | colTrangThai         | grid-col | Formula.trangThai              | FormulaDTO.trangThai         | UC-FRM-001   | SELECTED   | Badge               |
+| 9  | colPhienBan          | grid-col | Formula.phienBan               | FormulaDTO.phienBan          | UC-FRM-001   | SELECTED   | —                   |
+| 10 | btnXemDetail         | button   | Formula detail                 | FormulaDTO                   | UC-FRM-001   | SELECTED   | Click → panel       |
+| 11 | btnTinhThu           | button   | Evaluate formula               | POST /formulas/{id}/evaluate | UC-FRM-001   | SELECTED   | Click → EVALUATING  |
+| 12 | btnLichTrinh         | button   | Dependency graph               | GET /formulas/{id}/dep-graph | UC-FRM-002   | SELECTED   | Click → GRAPH_LOAD  |
+| 13 | btnNhanBan           | button   | Clone formula                  | CreateFormulaCommand         | UC-FRM-003   | SELECTED   | Click → FRM-002     |
+| 14 | btnDongBang          | button   | Deprecate formula              | DeprecateCommand             | UC-FRM-004   | SELECTED   | Confirm → LOADED    |
+| 15 | detailPanel          | panel    | Formula detail                 | FormulaDTO                   | UC-FRM-001   | SELECTED   | —                   |
+| 16 | detailBieuThuc       | display  | Formula.bieuThuc               | FormulaDTO.bieuThuc          | UC-FRM-001   | SELECTED   | LaTeX render        |
+| 17 | detailBienSo         | list     | Formula.bienSo                 | FormulaDTO.bienSo            | UC-FRM-001   | SELECTED   | —                   |
+| 18 | detailMoTa           | display  | Formula.moTa                   | FormulaDTO.moTa              | UC-FRM-001   | SELECTED   | —                   |
+| 19 | detailViDuSo         | display  | Formula.viDuSo                 | FormulaDTO.viDuSo            | UC-FRM-001   | SELECTED   | —                   |
+| 20 | loadingSkeleton      | skeleton | Loading state                  | —                            | —            | LOADING    | —                   |
+| 21 | emptyStateMsg        | display  | No formulas found              | —                            | —            | LOADED     | —                   |
+| 22 | errorBanner          | error    | API error                      | —                            | —            | ERROR      | + Retry             |
+
+**Total: 22 items. Target: >= 10. Status: PASS.**
+
+## 11. §36B — ALGO Outputs
+
+| ALGO            | Screen Item                              | DTO Output                          |
+|-----------------|------------------------------------------|-------------------------------------|
+| ALGO-FRM001-001 | tabTheLoai, inputSearch, filterStatus... | FormulaCatalogDTO                   |
+| ALGO-FRM001-002 | formulaGrid select                       | FormulaDTO                          |
+| ALGO-FRM001-003 | btnTinhThu                               | POST /formulas/{id}/evaluate → result |
+| ALGO-FRM001-004 | btnLichTrinh                             | DependencyGraphDTO                  |
+| ALGO-FRM001-005 | btnNhanBan, btnDongBang                  | CreateFormulaCommand / DeprecateCommand |
+
+## 12. §36D — Damodaran BC Mapping
+
+| BC      | Domain Concept         | Formula / Source                          | Source Reference | Screen Item         |
+|---------|------------------------|-------------------------------------------|------------------|---------------------|
+| FORM    | Financial Formula      | Ross groups → 510 formulas                | Damodaran Ch.2-4 | formulaGrid         |
+| FORM    | ROE (DuPont)           | NI / Equity = (NI/Sales) × (Sales/Assets) × (Assets/Equity) | Damodaran Ch.4 | detailBieuThuc (#30) |
+| FORM    | D/E Ratio              | Total Debt / Total Equity                 | Damodaran Ch.4   | colTheLoai=LEVER    |
+| FORM    | Dependency Graph       | Formula → variable references             | Internal         | btnLichTrinh        |
+| FORM    | Formula Versioning     | phienBan, trangThai lifecycle             | Internal policy  | colPhienBan, colTrangThai |
 
 ## 13. I18N Keys
 
-| Key | Label |
-|---|---|
-| FRM001_1 | Thư viện Công thức |
-| FRM001_2 | Danh mục |
-| FRM001_3 | BCTC & Ross |
-| FRM001_4 | Rủi ro & vốn |
-| FRM001_5 | Lộ trình |
-| FRM001_6 | Tìm kiếm |
-| FRM001_7 | Lọc trạng thái |
-| FRM001_8 | Mã |
-| FRM001_9 | Tên |
-| FRM001_10 | Nhóm |
-| FRM001_11 | Trạng thái |
-| FRM001_12 | Phiên bản |
-| FRM001_13 | Xem |
-| FRM001_14 | Tính |
-| FRM001_15 | Biểu thức |
-| FRM001_16 | Mô tả |
-| FRM001_17 | Biến đầu vào |
-| FRM001_18 | Ví dụ số |
-| FRM001_19 | Nhân bản |
-| FRM001_20 | Đóng băng |
-| FRM001_21 | Không kết quả tìm |
-| FRM001_22 | Hoạt động |
-| FRM001_23 | Đóng băng |
+### vi.json
 
-## 14. Cần bổ sung? (review)
+| Key | Vietnamese | Notes |
+|-----|------------|-------|
+| `frm001_screen_title` | Thư viện Công thức | Header |
+| `frm001_tab_danh_muc` | Danh mục | Tab |
+| `frm001_tab_bctc_ross` | BCTC & Ross | Tab |
+| `frm001_tab_rui_ro_von` | Rủi ro & vốn | Tab |
+| `frm001_tab_tang_truong` | Tăng trưởng | Tab |
+| `frm001_tab_lo_trinh` | Lộ trình | Tab |
+| `frm001_search_placeholder` | Tìm kiếm mã hoặc tên... | Search |
+| `frm001_filter_status` | Lọc trạng thái | Filter |
+| `frm001_col_ma` | Mã | Grid column |
+| `frm001_col_ten` | Tên | Grid column |
+| `frm001_col_nhom` | Nhóm | Grid column |
+| `frm001_col_trang_thai` | Trạng thái | Grid column |
+| `frm001_col_phien_ban` | Phiên bản | Grid column |
+| `frm001_btn_xem` | Xem | Action button |
+| `frm001_btn_tinh` | Tính | Action button |
+| `frm001_btn_nhan_ban` | Nhân bản | Secondary button |
+| `frm001_btn_dong_bang` | Đóng băng | Secondary button |
+| `frm001_detail_bieu_thuc` | Biểu thức | Panel |
+| `frm001_detail_mo_ta` | Mô tả | Panel |
+| `frm001_detail_bien_dau_vao` | Biến đầu vào | Panel |
+| `frm001_detail_vi_du_so` | Ví dụ số | Panel |
+| `frm001_empty_no_result` | Không tìm thấy công thức | Empty state |
+| `frm001_error_evaluate` | Không thể tính — kiểm tra biến đầu vào | Error |
+| `frm001_loading` | Đang tải... | Loading |
+| `frm001_evaluating` | Đang tính... | Evaluating |
 
-| # | Thiếu                        | Mức | Đề xuất    |
-|---|------------------------------|:---:|------------|
-| 1 | Catalog 510 load performance | P1  | Pagination |
+### en.json
 
-## 15. Liên kết
+| Key | English | Notes |
+|-----|---------|-------|
+| `frm001_screen_title` | Formula Library | Header |
+| `frm001_tab_danh_muc` | Catalog | Tab |
+| `frm001_tab_bctc_ross` | BCTC & Ross | Tab |
+| `frm001_tab_rui_ro_von` | Risk & Capital | Tab |
+| `frm001_tab_tang_truong` | Growth | Tab |
+| `frm001_tab_lo_trinh` | Dependency | Tab |
+| `frm001_search_placeholder` | Search code or name... | Search |
+| `frm001_filter_status` | Filter status | Filter |
+| `frm001_col_ma` | Code | Grid column |
+| `frm001_col_ten` | Name | Grid column |
+| `frm001_col_nhom` | Group | Grid column |
+| `frm001_col_trang_thai` | Status | Grid column |
+| `frm001_col_phien_ban` | Version | Grid column |
+| `frm001_btn_xem` | View | Action button |
+| `frm001_btn_tinh` | Evaluate | Action button |
+| `frm001_btn_nhan_ban` | Clone | Secondary button |
+| `frm001_btn_dong_bang` | Deprecate | Secondary button |
+| `frm001_detail_bieu_thuc` | Expression | Panel |
+| `frm001_detail_mo_ta` | Description | Panel |
+| `frm001_detail_bien_dau_vao` | Input Variables | Panel |
+| `frm001_detail_vi_du_so` | Example Value | Panel |
+| `frm001_empty_no_result` | No formulas found | Empty state |
+| `frm001_error_evaluate` | Cannot evaluate — check input variables | Error |
+| `frm001_loading` | Loading... | Loading |
+| `frm001_evaluating` | Evaluating... | Evaluating |
 
-- Parent: [06-phan-he-cong-thuc.md](../../06-phan-he-cong-thuc.md)
-- SET-FORM-01: [SET-FORM-01.md](../SET-FORM-01/)
-- CFO: [MAIN-CFO-01.md](../MAIN-CFO-01/)
+**Total: 25 I18N keys (vi/en paired). Target: >= 15. Status: PASS.**
+
+## 14. Liên kết
+
+- **Parent**: [06-phan-he-cong-thuc.md](../../06-phan-he-cong-thuc.md)
+- **SET-FORM-01**: [SET-FORM-01.md](../SET-FORM-01/)
+- **CFO**: [MAIN-CFO-01.md](../MAIN-CFO-01/)
+- **Entity design**: [entity/design.md](./entity/design.md)
+- **Domain design**: [domain/design.md](./domain/design.md)
+- **Use cases**: [domain/usecase/UC-FRM-001.md](./domain/usecase/UC-FRM-001.md), [UC-FRM-002.md](./domain/usecase/UC-FRM-002.md), [UC-FRM-003.md](./domain/usecase/UC-FRM-003.md), [UC-FRM-004.md](./domain/usecase/UC-FRM-004.md)

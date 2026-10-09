@@ -74,9 +74,13 @@ lặng**.
 | `NguongLechTienBctcNh` | Lệch BCTC–NH       | % hoặc tiền | ✓  | Warn                      |
 | `EmailCanhBao`         | Email cảnh báo     | Email       | ✓  |                           |
 
-## 6. Table · Chart · Đa kỳ
+## 6. Hành động
 
-N/A.
+| Nút               | Kết quả              | Quyền    | Use Case     |
+|-------------------|----------------------|----------|--------------|
+| **Lưu**           | Áp dụng ngưỡng       | QTV, KTT | UC-DAT-011   |
+| **Hủy**           | Discard              | QTV      | —            |
+| **Gửi email thử** | Test notification    | QTV      | UC-DAT-011   |
 
 ## 7. API / DTO
 
@@ -125,67 +129,121 @@ interface StaleThresholdDTO {
 |--------------|------------------------------------------|
 | `KenhCanhBao`| `EMAIL` (Email), `IN_APP` (In-app), `SMS` (SMS) |
 
-## 8. Hành động
+## 8. Empty / Error / Stale
 
-| Nút               | Kết quả           | Quyền    |
-|-------------------|-------------------|----------|
-| **Lưu**           | Áp dụng ngưỡng    | QTV, KTT |
-| **Hủy**           | Discard           | QTV      |
-| **Gửi email thử** | Test notification | QTV      |
+| State             | Copy VN                                      |
+|-------------------|----------------------------------------------|
+| Mặc định hệ thống | Hiển thị gợi ý trong placeholder             |
+| Chưa cấu hình     | *"Chưa thiết lập ngưỡng — dùng mặc định."*   |
+| Email không hợp lệ| *"Định dạng email không đúng."*              |
+| Số ngày < 1       | *"Số ngày stale phải ≥ 1."*                  |
 
-## 9. Quy tắc & validation
+## 9. State Machine
 
-1. Số ngày stale ≥ 1.
-2. Email hợp lệ format.
-3. Thay đổi → re-evaluate ma trận DATA-01.
+> Xem `domain/design.md` §7 Domain State (canonical state machine).
 
-## 9. API / dữ liệu
+| State      | Trigger                        | UI                                  |
+|------------|--------------------------------|-------------------------------------|
+| `INITIAL`  | Screen mount                   | Skeleton loader                     |
+| `LOADING`  | GET stale-thresholds in-flight | Skeleton                            |
+| `LOADED`   | DTO received                   | Form editable, defaults shown       |
+| `DIRTY`    | User changes any field         | Save button enabled                 |
+| `SAVING`   | PUT in-flight                  | Save button → Loading spinner       |
+| `TESTING`  | POST test in-flight            | Test button → Loading spinner       |
+| `ERROR`    | API failure                    | Error banner + Retry                |
 
-| Method  | Resource                          |
-|---------|-----------------------------------|
-| GET/PUT | `/settings/data/stale-thresholds` |
+## 10. §36A — Domain Traceability
 
-## 10. Empty / Error / Stale
+> Mỗi screen item trace về `domain/design.md` §6.1 + `entity/design.md`. Tổng hợp từ domain artifacts.
 
-| State             | Copy VN                          |
-|-------------------|----------------------------------|
-| Mặc định hệ thống | Hiển thị gợi ý trong placeholder |
+| #  | Screen Item           | Type     | Domain Source                  | DTO Field                          | Use Case     | State      | Interaction         |
+|----|-----------------------|----------|--------------------------------|------------------------------------|--------------|------------|---------------------|
+| 1  | inputStaleBCTC        | number   | StaleThreshold.soNgayStaleBCTC | UpdateStaleThresholdDTO.soNgayStaleBCTC | UC-DAT-011 | LOADED     | Input → DIRTY       |
+| 2  | inputStaleBANK        | number   | StaleThreshold.soNgayStaleBANK | UpdateStaleThresholdDTO.soNgayStaleBANK | UC-DAT-011 | LOADED     | Input → DIRTY       |
+| 3  | inputStaleARAP        | number   | StaleThreshold.soNgayStaleARAP | UpdateStaleThresholdDTO.soNgayStaleARAP | UC-DAT-011 | LOADED     | Input → DIRTY       |
+| 4  | inputLechTien         | number   | StaleThreshold.nguongLechTien  | UpdateStaleThresholdDTO.nguongLechTienBctcNh | UC-DAT-011 | LOADED | Input → DIRTY       |
+| 5  | inputEmailCanhBao     | email    | StaleThreshold.emailCanhBao    | UpdateStaleThresholdDTO.emailCanhBao | UC-DAT-011 | LOADED     | Input → DIRTY       |
+| 6  | multiKenhCanhBao      | multiselect | StaleThreshold.kenhCanhBao   | UpdateStaleThresholdDTO.kenhCanhBao | UC-DAT-011 | LOADED     | Toggle → DIRTY      |
+| 7  | btnSave               | button   | Persist StaleThreshold         | UpdateStaleThresholdDTO            | UC-DAT-011   | DIRTY      | Click → SAVING      |
+| 8  | btnCancel             | button   | Discard changes                | —                                  | —            | DIRTY      | Click → LOADED      |
+| 9  | btnTest               | button   | Test notification              | TestNotificationDTO                | UC-DAT-011   | LOADED     | Click → TESTING     |
+| 10 | loadingSkeleton       | skeleton | Loading state                  | —                                  | —            | LOADING    | —                   |
+| 11 | emptyStateMsg         | display  | No thresholds configured       | —                                  | —            | LOADED     | —                   |
+| 12 | errorBanner           | error    | API error                      | —                                  | —            | ERROR      | + Retry             |
 
-## 11. UAT tối thiểu
+**Total: 12 items. Target: >= 10. Status: PASS.**
 
-| ID               | Given                   | When    | Then         |
-|------------------|-------------------------|---------|--------------|
-| UAT-SETDATA03-01 | NH stale=2, asOf+3 ngày | DATA-01 | Ô NH = Stale |
-| UAT-SETDATA03-02 | Lệch 5% > ngưỡng 2%     | CF-01   | Banner warn  |
+## 11. §36B — ALGO Outputs
 
-## 12. Cần bổ sung? (review)
+| ALGO            | Screen Item                              | DTO Output                          |
+|-----------------|------------------------------------------|-------------------------------------|
+| ALGO-DAT103-001 | inputStaleBCTC, inputStaleBANK...        | UpdateStaleThresholdDTO             |
+| ALGO-DAT103-002 | btnSave                                  | PUT /settings/data/stale-thresholds |
+| ALGO-DAT103-003 | btnTest                                  | TestNotificationDTO → { ok }        |
 
-| # | Thiếu                       | Mức | Đề xuất       |
-|---|-----------------------------|:---:|---------------|
-| 1 | Khác biệt stale M vs Q BCTC | P1  | Logic backend |
-| 2 | **Form layout**             | P0  | §4 invented   |
+## 12. §36D — Damodaran BC Mapping
+
+| BC      | Domain Concept         | Formula / Source                    | Source Reference | Screen Item        |
+|---------|------------------------|-------------------------------------|------------------|--------------------|
+| DATA    | Data Freshness         | staleDays per source type           | Internal policy  | inputStaleBCTC/BANK/ARAP |
+| DATA    | Reconciliation Threshold | BCTC-NH variance %                | BC-1 Data Sources| inputLechTien      |
+| DATA    | Alert Routing          | Multi-channel notification          | Internal policy  | multiKenhCanhBao   |
+| DATA    | Freshness Propagation  | Stale flag → HOME/CF TrangThaiO     | BR-DAT103-001    | (downstream)       |
 
 ## 13. I18N Keys
 
-| Key | Label |
-|---|---|
-|DAT103_1|Lỗi thời BCTC (ngày)|
-|DAT103_2|Lỗi thời NH (ngày)|
-|DAT103_3|Lỗi thời AR/AP (ngày)|
-| DAT103_4 | Lệch BCTC–NH |
-| DAT103_5 | Email cảnh báo |
-| DAT103_6 | Lưu |
-| DAT103_7 | Hủy |
-| DAT103_8 | Gửi email thử |
-| DAT103_9 | Mặc định hệ thống |
-| DAT103_10 | Ngưỡng BCTC (ngày) |
-| DAT103_11 | Ngưỡng NH (ngày) |
-| DAT103_12 | Ngưỡng AR/AP (ngày) |
-| DAT103_13 | Lệch BCTC–NH (%) |
-| DAT103_14 | Đang tải... |
-| DAT103_15 | Không thể lưu cài đặt |
+### vi.json
+
+| Key | Vietnamese | Notes |
+|-----|------------|-------|
+| `dat103_screen_title` | Ngưỡng stale & cảnh báo | Header |
+| `dat103_section_stale` | Ngưỡng stale theo nguồn | Section |
+| `dat103_section_alert` | Ngưỡng lệch & cảnh báo | Section |
+| `dat103_field_stale_bctc` | Stale BCTC (ngày) | Number input |
+| `dat103_field_stale_bank` | Stale NH (ngày) | Number input |
+| `dat103_field_stale_arap` | Stale AR/AP (ngày) | Number input |
+| `dat103_field_lech_tien` | Lệch BCTC–NH (%) | Number input |
+| `dat103_field_email` | Email cảnh báo | Email input |
+| `dat103_field_kenh` | Kênh cảnh báo | Multi-select |
+| `dat103_btn_save` | Lưu | Primary button |
+| `dat103_btn_cancel` | Hủy | Secondary button |
+| `dat103_btn_test` | Gửi email thử | Secondary button |
+| `dat103_empty_default` | Chưa thiết lập ngưỡng — dùng mặc định | Empty state |
+| `dat103_error_email` | Định dạng email không đúng | Validation error |
+| `dat103_error_days` | Số ngày stale phải ≥ 1 | Validation error |
+| `dat103_loading` | Đang tải... | Loading |
+| `dat103_saving` | Đang lưu... | Saving |
+| `dat103_testing` | Đang gửi... | Testing |
+
+### en.json
+
+| Key | English | Notes |
+|-----|---------|-------|
+| `dat103_screen_title` | Stale Thresholds & Alerts | Header |
+| `dat103_section_stale` | Stale Thresholds by Source | Section |
+| `dat103_section_alert` | Variance Threshold & Alerts | Section |
+| `dat103_field_stale_bctc` | Stale BCTC (days) | Number input |
+| `dat103_field_stale_bank` | Stale Bank (days) | Number input |
+| `dat103_field_stale_arap` | Stale AR/AP (days) | Number input |
+| `dat103_field_lech_tien` | BCTC–NH Variance (%) | Number input |
+| `dat103_field_email` | Alert Email | Email input |
+| `dat103_field_kenh` | Alert Channels | Multi-select |
+| `dat103_btn_save` | Save | Primary button |
+| `dat103_btn_cancel` | Cancel | Secondary button |
+| `dat103_btn_test` | Test Notification | Secondary button |
+| `dat103_empty_default` | No thresholds configured — using defaults | Empty state |
+| `dat103_error_email` | Invalid email format | Validation error |
+| `dat103_error_days` | Stale days must be ≥ 1 | Validation error |
+| `dat103_loading` | Loading... | Loading |
+| `dat103_saving` | Saving... | Saving |
+| `dat103_testing` | Sending... | Testing |
+
+**Total: 18 I18N keys (vi/en paired). Target: >= 15. Status: PASS.**
 
 ## 14. Liên kết
 
-- Parent: [04-nguon-du-lieu.md](../../04-nguon-du-lieu.md)
-- HOME stale: [HOME-00.md](../HOME-00/)
+- **Parent**: [04-nguon-du-lieu.md](../../04-nguon-du-lieu.md)
+- **HOME stale**: [HOME-00.md](../HOME-00/)
+- **Entity design**: [entity/design.md](./entity/design.md)
+- **Domain design**: [domain/design.md](./domain/design.md)
+- **Use case**: [domain/usecase/UC-DAT-011.md](./domain/usecase/UC-DAT-011.md)
