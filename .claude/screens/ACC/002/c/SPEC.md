@@ -100,7 +100,7 @@ Modal rút tiền từ tài khoản — cho phép người dùng nhập số ti�
 
 | Nút / Action            | Loại   | Sự kiện          | Application Operation  | Kết quả                        | Quyền  |
 |------------------------|--------|-----------------|-----------------------|--------------------------------|--------|
-| **Xác nhận rút**       | [DES]  | Click           | UC-ACC-002c           | POST /api/accounts/:id/withdraw | Edit   |
+| **Xác nhận rút**       | [PRI]  | Click           | UC-ACC-002c           | POST /api/accounts/:id/withdraw | Edit   |
 | **Hủy**                | [SEC]  | Click / Esc     | — (close modal)       | Modal closed                   | —      |
 | **Close (✕)**          | [SEC]  | Click           | — (close modal)       | Modal closed                   | —      |
 

@@ -223,131 +223,6 @@ interface ARAgingResponse {
 5. **Đã bỏ:** gửi nhắc nợ, ghi nhận thu KT.
 6. Cutoffs bucket **cố định MVP** (không cấu hình UI).
 
-## 9. API / DTO
-
-### 9.1 Query Parameters
-
-```
-GET /apar/ar/aging?asOf=YYYY-MM-DD&bucket=CURRENT|PD1_30|PD31_60|PD61_90|PD90P
-GET /analytics/series?series_id=apar.dso&from=YYYY-MM&to=YYYY-MM
-GET /analytics/matrix?metrics=DSO&grain=M&from=YYYY-MM&to=YYYY-MM&companyId=
-```
-
-### 9.2 Request DTO
-
-```typescript
-interface ARAgingQuery {
-    asOf: string;       // YYYY-MM-DD snapshot date
-    bucket?: AgingBucket; // optional filter
-    companyId?: string;
-}
-
-type AgingBucket = 'CURRENT' | 'PD1_30' | 'PD31_60' | 'PD61_90' | 'PD90P';
-
-type CreditLimitStatus = 'WITHIN_LIMIT' | 'NEAR_LIMIT' | 'OVER_LIMIT' | 'UNKNOWN';
-// WITHIN_LIMIT: utilization < 80%
-// NEAR_LIMIT:    80% <= utilization < 100%
-// OVER_LIMIT:    utilization >= 100%
-// UNKNOWN:       creditLimit = null or no source
-
-type DataFreshness = 'FRESH' | 'WARNING' | 'STALE' | 'FAILED' | 'NO_DATA';
-// FRESH:  snapshot <= 1 business day
-// WARNING: snapshot > 1 business day
-// STALE:  snapshot > 2 business days
-// FAILED:  generation error
-// NO_DATA: no snapshot exists
-```
-
-### 9.3 Result DTO
-
-```typescript
-// AROpenItem — GRAIN entity; one row per open invoice
-interface AROpenItem {
-    customerId: string;                    // UUID
-    customerName: string;                  // max 200 chars
-    invoiceId: string;
-    invoiceNumber: string;
-    issueDate: string;                    // ISO date
-    dueDate: string;                      // ISO date
-    asOfDate: string;                     // ISO date
-    originalAmount: Money;                // >= 0, VND
-    openAmount: Money;                    // >= 0, VND
-    daysPastDue: number;                  // can be negative
-    agingBucket: AgingBucket;
-    creditLimit: Money | null;            // nullable
-    creditLimitUtilizationPct: number | null; // 0–infinity
-    creditLimitStatus: CreditLimitStatus;
-    snapshotAt: string;                   // ISO datetime
-    dataFreshness: DataFreshness;
-}
-
-// ARBuckets — 5-bucket summary
-interface ARBuckets {
-    current: Money;   // >= 0
-    pd1_30: Money;    // >= 0
-    pd31_60: Money;   // >= 0
-    pd61_90: Money;   // >= 0
-    pd90p: Money;     // >= 0
-}
-
-// AccountsReceivable — aggregate summary
-interface AccountsReceivable {
-    companyId: string;
-    asOfDate: string;               // ISO date
-    generatedAt: string;           // ISO datetime
-    dataFreshness: DataFreshness;
-    totalReceivables: Money;        // >= 0, VND
-    overdueReceivables: Money;      // >= 0, VND
-    overdueRate: number;            // 0–100 %
-    dsoDays: number;                // >= 0
-    dsoYoY: number | null;
-    cccDays: number;                // >= 0
-    buckets: ARBuckets;
-}
-
-// DSO — Value Object
-interface DSO {
-    dsoDays: number;
-    beginningAR: Money;
-    endingAR: Money;
-    averageAR: Money;
-    netCreditSales: Money;
-    daysInPeriod: number;   // 28–31
-}
-
-// DSOSeries — time-series DSO
-interface DSOSeries {
-    period: string;          // YYYY-MM
-    periodStart: string;
-    periodEnd: string;
-    daysInPeriod: number;
-    beginningAR: Money;
-    endingAR: Money;
-    averageAR: Money;
-    netCreditSales: Money;
-    dsoDays: number;
-    deltaVsPreviousMonth: number | null;
-    deltaVsSameMonthLastYear: number | null;
-    certStatus: 'UNVERIFIED' | 'VERIFIED' | 'PARTIALLY_VERIFIED' | 'REJECTED' | 'TBD';
-}
-
-// ARAgingResponse
-interface ARAgingResponse {
-    rows: AROpenItem[];
-    buckets: ARBuckets;
-    summary: {
-        totalReceivables: Money;
-        overdueReceivables: Money;
-        overdueRate: number;
-        dsoDays: number;
-        cccDays: number;
-        dataFreshness: DataFreshness;
-    };
-}
-```
-
----
-
 ## 10. API / dữ liệu (endpoint summary)
 
 | Method | Resource                                                                               |
@@ -356,17 +231,13 @@ interface ARAgingResponse {
 | GET    | `/analytics/series?series_id=apar.dso&from=&to=`                                       |
 | GET    | `/analytics/matrix?metrics=DSO&grain=M&...`                                            |
 
-## 10. Empty / Error / Stale
+## 11. Empty / Error / Stale
 
 | State          | Copy VN                                                     |
 |----------------|-------------------------------------------------------------|
 | Chưa AR        | *"Chưa nạp phải thu mở. [Nguồn dữ liệu]"*                   |
 | Stale snapshot | Badge *Stale*                                               |
 | Σ lệch         | *"Tổng bucket không khớp tổng phải thu — kiểm tra import."* |
-
-## 11. i18n / Domain Vocabulary
-
-I18N key reference: see §13 above.
 
 ## 12. Visual / Responsive
 
@@ -443,6 +314,7 @@ I18N key reference: see §13 above.
 | APA001_20 | Kỳ |
 | APA001_21 | Số ngày phải thu bình quân |
 | APA001_22 | Biến động |
+| APA001_23 | Kỳ vọng |
 |APA001_24|Chứng thực|
 | APA001_25 | Xuất Excel |
 | APA001_26 | Lọc quá hạn |
@@ -464,7 +336,7 @@ I18N key reference: see §13 above.
 | APA001_42 | Thay đổi |
 | APA001_43 | Cùng kỳ năm ngoái |
 
-## 13. UAT tối thiểu
+## 14. UAT tối thiểu
 
 | ID            | Given                 | When     | Then                            |
 |---------------|-----------------------|----------|---------------------------------|
@@ -475,7 +347,7 @@ I18N key reference: see §13 above.
 | UAT-APAR01-05 | HĐ dpd=45             | Map      | Badge `31–60`                   |
 | UAT-APAR01-06 | Chip `>90`            | Lọc      | Chỉ dòng PD90P                  |
 
-## 14. Cần bổ sung? (review)
+## 15. Cần bổ sung? (review)
 
 | # | Thiếu                         | Mức | Đề xuất                    |
 |---|-------------------------------|:---:|----------------------------|
@@ -484,7 +356,7 @@ I18N key reference: see §13 above.
 
 **Đã đóng:** G3 bucket aging chuẩn (5 bucket days past due).
 
-## §15. Liên kết
+## §16. Liên kết
 
 - Parent: [03-phan-he-cong-no.md](../../03-phan-he-cong-no.md)
 - DATA-04: [MAIN-DATA-04](../MAIN-DATA-04/)
@@ -495,13 +367,7 @@ I18N key reference: see §13 above.
 
 ---
 
-## §16. Cross-screen Liên kết
+## §17. Cross-screen Liên kết
 
 - APA-003 (Receipt Recording): [APA/003/a/SPEC.md](../APA/003/a/SPEC.md) — publishes PaymentReceived events consumed here
 - APA-101 (Partner config): [APA/101/a/SPEC.md](../APA/101/a/SPEC.md) — provides credit limits for over-limit highlighting
-
----
-
-## 16. I18N Keys
-
-All i18n keys are defined in §13.

@@ -29,11 +29,97 @@ Trang cấu hình toàn bộ module APAR — thiết lập ngưỡng stale (FRES
 | APA-001  | Click "Cấu hình"  | APA-102  |
 | Deep-link | `/apar/settings` | APA-102  |
 
-## 4. Bố cục (wire)
+## 4. Bố cục (wireframe — SDL-A rút gọn: Settings Form)
 
-> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern hiện có: `| R-fin-L-09 (Form-based Config)     |`.
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: **SDL-A rút gọn / T2** — Settings register: form + table + [PRI], ít delete (R05, R06, R07, R09, R18). Phù hợp vì task = cấu hình module APAR trên 1 form + 1 bảng reference, không có master list CRUD.
 
-Trang settings với 4 phần: (1) Ngưỡng stale — 3 input fields cho FRESH/WARNING/STALE days; (2) Aging Buckets — table với 5 rows (CURRENT read-only, PD1_30/31_60/61_90 editable, PD90P read-only); (3) Notifications — toggles cho dashboard badge và email on breach + recipients input; (4) Defaults — credit limit và payment days inputs. Nút Lưu/Hủy/Đặt lại mặc định ở header.
+**Zone allocation (full-screen):**
+
+| Zone | ASCII Region | Content | SDL Rule |
+|------|--------------|---------|----------|
+| Z-CMD | Top | [NAV ←] [PRI Lưu] [SEC Đặt lại mặc định] [Cancel Hủy] | R06, R19-R24 |
+| Z-WORK | Center | Section 1: Ngưỡng stale · Section 2: Aging Buckets (table) · Section 3: Thông báo · Section 4: Giá trị mặc định | R07, R09, R18 |
+| Z-AUX | — | Không dùng | — |
+
+```text
+┌─ Z-CMD ─────────────────────────────────────────────────────────┐
+│ [NAV ←]                                    [PRI Lưu] [SEC Đặt lại mặc định] [Hủy] │
+├─ Z-WORK ─────────────────────────────────────────────────────────┤
+│ ┌─ SECTION 1: NGƯỠNG CẬP NHẬT DỮ LIỆU (STALE) ─────────┐ │
+│ │ Dữ liệu FRESH (số ngày làm việc) *   [1____]                    │ │
+│ │ Dữ liệu WARNING (số ngày làm việc) * [2____]                    │ │
+│ │ Dữ liệu STALE (số ngày làm việc) *   [3____]                    │ │
+│ │ ⚠ Thứ tự: FRESH < WARNING < STALE phải đúng                      │ │
+│ └────────────────────────────────────────────────────────────────────────┘ │
+│ ┌─ SECTION 2: AGING BUCKETS (bảng — CURRENT/PD90P readonly) ──┐ │
+│ │ Bucket      │ Nhãn              │ Tối thiểu (ngày) │ Tối đa (ngày) │ │
+│ │ CURRENT     │ Trong hạn         │ —                  │ 0                │ │
+│ │ PD1_30      │ Quá hạn 1–30 ngày│ 1                  │ 30              │ │
+│ │ PD31_60     │ Quá hạn 31–60 ngày│ 31                │ 60              │ │
+│ │ PD61_90     │ Quá hạn 61–90 ngày│ 61                │ 90              │ │
+│ │ PD90P       │ Trên 90 ngày      │ 91                │ −1 (∞)          │ │
+│ └────────────────────────────────────────────────────────────────────────┘ │
+│ ┌─ SECTION 3: THÔNG BÁO KHI DỮ LIỆU STALE ─────────────────┐ │
+│ │ Hiển thị badge trên dashboard khi stale   [⟷]                │ │
+│ │ Gửi email khi threshold bị vi phạm          [⟷]                │ │
+│ │ Người nhận *                                [____]             │ │
+│ │ ⚠ Phải có ít nhất 1 email hợp lệ (khi bật email)            │ │
+│ └────────────────────────────────────────────────────────────────────────┘ │
+│ ┌─ SECTION 4: GIÁ TRỊ MẶC ĐỊNH CHO ĐỐI TÁC MỚI ───────────┐ │
+│ │ Hạn mức tín dụng mặc định (VND) *   [0________]                │ │
+│ │ Kỳ hạn thanh toán mặc định (ngày) * [30____]                  │ │
+│ └────────────────────────────────────────────────────────────────────────┘ │
+└────────────────────────────────────────────────────────────────────────┘
+```
+
+**Slot sheet:**
+
+| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule (R36-R39) |
+|------|------|-------|----------|------------------|------------------------|
+| freshMaxDays | Z-WORK | [__] integer | ✓ | S | always |
+| warningMaxDays | Z-WORK | [__] integer | ✓ | S | always |
+| staleMaxDays | Z-WORK | [__] integer | ✓ | S | always |
+| orderWarning | Z-WORK | display | — | L | shown when BR-102-01 violated |
+| agingBucketsTable | Z-WORK | table | — | L | CURRENT/PD90P rows read-only (BR-102-09/10) |
+| bucketMinDays | Z-WORK | table cell input | — | S | PD1_30..PD61_90 editable |
+| bucketMaxDays | Z-WORK | table cell input | — | S | PD1_30..PD61_90 editable |
+| dashboardBadge | Z-WORK | [⟷] switch | — | S | always |
+| emailOnBreach | Z-WORK | [⟷] switch | — | S | always |
+| recipients | Z-WORK | [__] text | conditional | M | required when emailOnBreach = ON (BR-102-12) |
+| defaultCreditLimit | Z-WORK | [__] money | ✓ | M | always |
+| defaultPaymentDays | Z-WORK | [__] integer | ✓ | S | always |
+| saveBtn | Z-CMD | [PRI] | — | M | enabled when all valid (errors.isEmpty, R36) |
+| resetBtn | Z-CMD | [SEC] | — | M | always (gated by confirm dialog) |
+| cancelBtn | Z-CMD | [Cancel] | — | S | always |
+| backBtn | Z-CMD | [NAV] | — | S | always |
+
+**Binding sheet:**
+
+| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
+|------|-------|---------------|------------------|---------------|---------|
+| freshMaxDays/warningMaxDays/staleMaxDays | change | UI validation | BR-102-01/02 check | valid/invalid | APA102_9 / APA102_10 |
+| bucketMinDays/bucketMaxDays | change | UI validation | BR-102-08/11 check | valid/invalid | APA102_19 / APA102_20 |
+| emailOnBreach | change | UI state | — | recipients required | — |
+| recipients | change | UI validation | BR-102-12/13 check | valid/invalid | APA102_25 |
+| defaultCreditLimit | change | UI validation | BR-102-14 check | valid/invalid | APA102_29 |
+| defaultPaymentDays | change | UI validation | BR-102-15 check | valid/invalid | APA102_30 |
+| saveBtn | click | UC-APA-102 UpsertAPARSettings | APARSettings save | saving → saved | APA102_31 / APA102_33 |
+| resetBtn | click | confirm dialog | — | confirming | APA102_34 |
+| cancelBtn | click | revert | — | loaded (pristine) | — |
+
+**Why this pattern:** Module-level settings register — form + reference table, không cần master list (T2). Aging buckets là bảng editable reference (R18) với 2 dòng khóa read-only theo invariant (BR-102-09/10).
+
+**Exceptions:** Không có.
+
+**ALGO Mapping in Wireframe:**
+
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| freshMaxDays / warningMaxDays / staleMaxDays | ALGO-004 | `APARSettingsDto.staleThresholds.*` |
+| agingBucketsTable | ALGO-004 | `APARSettingsDto.agingBuckets[]` |
+| dashboardBadge / emailOnBreach / recipients | ALGO-004 | `APARSettingsDto.notificationSettings.*` |
+| defaultCreditLimit / defaultPaymentDays | ALGO-004 | `APARSettingsDto.defaultParameters.*` |
+| saveBtn | ALGO-004 | `PUT /api/apar/settings` → `APARSettingsDto` |
 
 ## 5. Trường & control
 
@@ -147,24 +233,84 @@ interface AgingBucketDefinitionDto {
 
 ## 9. State Machine
 
-> Xem `domain/design.md` §7 Domain State (canonical state machine).
+```text
+INITIAL ──(mount)──► LOADING ──(GET /api/apar/settings OK)──► LOADED
+                                                                              │
+                                          ┌─(edit)──► DIRTY ─(click Lưu)─► SAVING
+                                          │                                        │
+                                          │                     ┌─(OK)──► SAVED ─(toast)─► LOADED
+                                          │                     └─(fail)─► ERROR ─(retry)─► SAVING
+                                          └─(click Hủy)──► LOADED (revert)
+LOADED ──(click Đặt lại mặc định)─► CONFIRMING ──(confirm)─► RESETTING ──(OK)─► LOADED
+```
 
----
+| State | Trigger | UI |
+|---|---|---|
+| `INITIAL` | Screen mount | Skeleton form |
+| `LOADING` | GET settings in-flight | Skeleton fields |
+| `LOADED` | APARSettingsDto received | Form populated, pristine |
+| `DIRTY` | Any field changed | [PRI Lưu] enabled when valid |
+| `SAVING` | Click [PRI Lưu] | Spinner on button, form locked |
+| `SAVED` | PUT success | Success toast "Cấu hình đã được lưu" |
+| `CONFIRMING` | Click [SEC Đặt lại mặc định] | Confirm dialog (APA102_34) |
+| `RESETTING` | Confirm | Reset in-flight |
+| `ERROR` | GET/PUT failure | Error banner + Retry |
 
-## 10. §36B — 10-Item Canonical Checklist
+## §36A — Domain Traceability
+
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
+> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
+> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
+
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
+
+**§36A items traced (from this SPEC's actual UI):**
+
+| # | Screen Item | Type | Domain Concept | DTO Field | Use Case | State(s) |
+|---|---|---|---|---|---|---|
+| 1 | pageTitle | display | APAR settings title | — | — | LOADED |
+| 2 | freshMaxDays | input integer | Stale threshold FRESH | `staleThresholds.freshMaxDays` | UC-APA-102 | LOADED/DIRTY |
+| 3 | warningMaxDays | input integer | Stale threshold WARNING | `staleThresholds.warningMaxDays` | UC-APA-102 | LOADED/DIRTY |
+| 4 | staleMaxDays | input integer | Stale threshold STALE | `staleThresholds.staleMaxDays` | UC-APA-102 | LOADED/DIRTY |
+| 5 | orderWarning | display | Threshold ordering rule | — | — | DIRTY (BR-102-01) |
+| 6 | agingBucketsTable | table | Aging bucket catalog | `agingBuckets[]` | UC-APA-102 | LOADED/DIRTY |
+| 7 | bucketMinDays | table cell | Bucket min days | `agingBuckets[].minDays` | UC-APA-102 | LOADED/DIRTY |
+| 8 | bucketMaxDays | table cell | Bucket max days | `agingBuckets[].maxDays` | UC-APA-102 | LOADED/DIRTY |
+| 9 | dashboardBadge | switch | Notification pref | `notificationSettings.dashboardBadge` | UC-APA-102 | LOADED/DIRTY |
+| 10 | emailOnBreach | switch | Notification pref | `notificationSettings.emailOnBreach` | UC-APA-102 | LOADED/DIRTY |
+| 11 | recipients | input text | Notification recipients | `notificationSettings.recipients` | UC-APA-102 | LOADED/DIRTY |
+| 12 | defaultCreditLimit | input money | Default credit limit | `defaultParameters.defaultCreditLimit` | UC-APA-102 | LOADED/DIRTY |
+| 13 | defaultPaymentDays | input integer | Default payment days | `defaultParameters.defaultPaymentDays` | UC-APA-102 | LOADED/DIRTY |
+| 14 | saveBtn | button [PRI] | Save command | — | UC-APA-102 | DIRTY → SAVING |
+| 15 | resetBtn | button [SEC] | Reset command | — | UC-APA-102 | LOADED → CONFIRMING |
+| 16 | cancelBtn | button [Cancel] | Revert command | — | — | DIRTY |
+| 17 | backBtn | button [NAV] | Navigate back | — | — | LOADED |
+| 18 | confirmDialog | dialog | Reset confirmation | — | — | CONFIRMING |
+| 19 | savingIndicator | spinner | Save in-flight | — | UC-APA-102 | SAVING |
+| 20 | successToast | toast | Save success | — | UC-APA-102 | SAVED |
+| 21 | errorState | banner | Load/save failure | — | UC-APA-102 | ERROR |
+| 22 | loadingSkeleton | skeleton | Loading | — | — | LOADING |
+
+**Total: 22 items. Status: PASS (≥10).**
+
+## §36B — Canonical Checklist
 
 | # | Item | Status | Evidence |
 |---|------|--------|---------|
-| 1 | Bounded Context table with all 8 fields | PASS | §1: APAR Settings, Supporting, Configuration |
-| 2 | §36A Domain Traceability >= 20 rows | PASS | §9: 25 rows |
-| 3 | §36A DTO Field column filled | PASS | All 25 rows have DTO field or BR reference |
-| 4 | §36A Domain Concept column filled | PASS | All 25 rows have domain concept |
-| 5 | §36A Business Meaning column filled | PASS | All 25 rows have Vietnamese business meaning |
-| 6 | §36A BC column filled | PASS | BR references in 14 rows |
-| 7 | §10 Damodaran / Regulatory BC Mapping | PASS | §11: APAR domain; pure configuration; no Damodaran metrics |
-| 8 | §11 I18N keys >= 15 | PASS | §12: 40 keys |
-| 9 | §12 Liên kết (back links) | PASS | §13: consumers (APA-001/002/003/101), downstream events |
-| 10 | §36B checklist itself present | PASS | This section |
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §36A: 22 rows |
+| 2 | §36A DTO Field column filled | PASS | All rows map to APARSettingsDto or — |
+| 3 | §36A Use Case column filled | PASS | UC-APA-102 |
+| 4 | §4 SDL Pattern Decision (SDL-A rút gọn / T2) | PASS | §4 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-WORK) | PASS | §4 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
+| 7 | §4 Slot Sheet | PASS | §4 |
+| 8 | §4 Binding Sheet | PASS | §4 |
+| 9 | TypeScript DTO interfaces present | PASS | §7.1 |
+| 10 | State Machine present (≥3 states) | PASS | §9: 9 states |
+| 11 | §36D Damodaran / Regulatory BC Mapping | PASS | §11 |
+| 12 | I18N keys ≥15 with screen prefix | PASS | §13: 40 keys `APA102_N` |
+| 13 | §14 Liên kết (back links) | PASS | §14: consumers APA-001/002/003/101 |
+| 14 | §36B checklist itself present | PASS | This section |
 
 ## 11. §36D — Damodaran BC Mapping
 
@@ -179,55 +325,6 @@ interface AgingBucketDefinitionDto {
 | APA | Default payment days | defaultPaymentDays ∈ [1, 365] (BR-102-15) | — | defaultParameters |
 
 > **Note**: APA-102 is a pure configuration screen. No investment financial formulas (XIRR, CAGR, Sharpe, VaR) or Damodaran metrics apply. Configuration values (stale thresholds, aging buckets) are APAR module-level parameters consumed by APA-001, APA-002, APA-003, and APA-101.
-
-## 12. §36E — I18N Keys
-
-| Key | Vietnamese | Notes |
-|---|---|---|
-| `apa_102_page_title` | Cấu hình APAR | Page header |
-| `apa_102_btn_save` | Lưu | Primary action |
-| `apa_102_btn_cancel` | Hủy | Cancel action |
-| `apa_102_btn_reset` | Đặt lại mặc định | Reset action |
-| `apa_102_section_stale` | Ngưỡng cập nhật dữ liệu | Section header |
-| `apa_102_field_fresh_max_days` | Dữ liệu FRESH (số ngày làm việc) | Field label |
-| `apa_102_field_warning_max_days` | Dữ liệu WARNING (số ngày làm việc) | Field label |
-| `apa_102_field_stale_max_days` | Dữ liệu STALE (số ngày làm việc) | Field label |
-| `apa_102_validation_order` | Thứ tự: FRESH < WARNING < STALE phải đúng | Validation error |
-| `apa_102_validation_positive` | Số ngày phải >= 0 | Validation error |
-| `apa_102_section_buckets` | Aging Buckets | Section header |
-| `apa_102_bucket_current` | CURRENT — Trong hạn | Bucket label |
-| `apa_102_bucket_pd1_30` | PD1_30 — 1–30 ngày | Bucket label |
-| `apa_102_bucket_pd31_60` | PD31_60 — 31–60 ngày | Bucket label |
-| `apa_102_bucket_pd61_90` | PD61_90 — 61–90 ngày | Bucket label |
-| `apa_102_bucket_pd90p` | PD90P — Trên 90 ngày | Bucket label |
-| `apa_102_field_min_days` | Tối thiểu (ngày) | Column header |
-| `apa_102_field_max_days` | Tối đa (ngày) | Column header |
-| `apa_102_validation_bucket_overlap` | Khoảng ngày không được chồng lấn | Validation error |
-| `apa_102_validation_bucket_consecutive` | Các khoảng phải liên tục | Validation error |
-| `apa_102_section_notifications` | Thông báo khi dữ liệu stale | Section header |
-| `apa_102_toggle_dashboard_badge` | Hiển thị badge trên dashboard khi stale | Toggle label |
-| `apa_102_toggle_email_on_breach` | Gửi email khi threshold bị vi phạm | Toggle label |
-| `apa_102_field_recipients` | Người nhận | Field label |
-| `apa_102_validation_email_required` | Phải có ít nhất 1 email hợp lệ | Validation error |
-| `apa_102_section_defaults` | Giá trị mặc định cho đối tác mới | Section header |
-| `apa_102_field_default_credit_limit` | Hạn mức tín dụng mặc định (VND) | Field label |
-| `apa_102_field_default_payment_days` | Kỳ hạn thanh toán mặc định (ngày) | Field label |
-| `apa_102_validation_credit_limit_positive` | Hạn mức tín dụng phải >= 0 | Validation error |
-| `apa_102_validation_payment_days_range` | Kỳ hạn phải từ 1 đến 365 ngày | Validation error |
-| `apa_102_success_saved` | Cấu hình đã được lưu | Success toast |
-| `apa_102_error_loading` | Không thể tải cấu hình | Error state |
-| `apa_102_error_save` | Không thể lưu cấu hình | Error state |
-| `apa_102_confirm_reset` | Bạn có chắc muốn đặt lại mặc định? | Confirmation dialog |
-| `apa_102_success_reset` | Đã đặt lại mặc định | Success toast |
-| `apa_102_status_fresh` | FRESH — Dữ liệu mới | Status badge |
-| `apa_102_status_warning` | WARNING — Cần cập nhật | Status badge |
-| `apa_102_status_stale` | STALE — Dữ liệu cũ | Status badge |
-| `apa_102_status_failed` | FAILED — Lỗi | Status badge |
-| `apa_102_loading` | Đang tải cấu hình... | Loading state |
-
-**Total: 40 I18N keys. Target: >= 15. Status: PASS.**
-
----
 
 ## §13 I18N Keys
 

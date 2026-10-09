@@ -1,0 +1,36 @@
+{
+  "screenId": "TSX-001/c",
+  "screenName": "TSX-001/c — Workspace Export Tab",
+  "keys": [
+    "TSX001C_1",
+    "TSX001C_2",
+    "TSX001C_3",
+    "TSX001C_4",
+    "TSX001C_5",
+    "TSX001C_6",
+    "TSX001C_7",
+    "TSX001C_8",
+    "TSX001C_9",
+    "TSX001C_10",
+    "TSX001C_11",
+    "TSX001C_12",
+    "TSX001C_13",
+    "TSX001C_14"
+  ],
+  "i18n": {
+    "TSX001C_1": "File Format",
+    "TSX001C_2": "From Date",
+    "TSX001C_3": "To Date",
+    "TSX001C_4": "Columns",
+    "TSX001C_5": "File Name",
+    "TSX001C_6": "Export",
+    "TSX001C_7": "Cancel",
+    "TSX001C_8": "Exporting...",
+    "TSX001C_9": "File Ready",
+    "TSX001C_10": "Download",
+    "TSX001C_11": "Close",
+    "TSX001C_12": "No data to export",
+    "TSX001C_13": "Select at least one column",
+    "TSX001C_14": "Export successful"
+  }
+}

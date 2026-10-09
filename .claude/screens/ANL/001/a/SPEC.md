@@ -104,15 +104,13 @@ ANL-001 là dashboard phân tích toàn diện cho danh mục đầu tư. Màn h
 │ ┌─ TAB: Cân bằng lại ────────────────────────────────────────────┐  │
 │ │ Summary: Total drift 8.7% | 3 positions exceed threshold       │  │
 │ │ [PRI + Rebalance] → Navigate to ANL-002                          │  │
-│ └──────────────────────────────────────────────────────────────────┘  │
-├─────────────────────────────────────────────────────────────────────┤
-│ [NAV Portfolio ▼] [PRI Refresh] [SEC Export] [PRI + Rebalance]    │
+│ └──────────────────────────────────────────────────────────────────┘ │
 └─────────────────────────────────────────────────────────────────────┘
 
 EMPTY STATES:
-• Performance: "No performance data available for this period."
-• Allocation: "No holdings found in this portfolio."
-• Risk: "Insufficient data to calculate risk metrics."
+• Performance: "Không có dữ liệu hiệu suất cho kỳ đã chọn."
+• Allocation: "Không có holding nào trong danh mục này."
+• Risk: "Không đủ dữ liệu để tính chỉ số rủi ro."
 ERROR STATE: Error banner (non-blocking) + [Retry] button
 LOADING STATE: Skeleton KPI cards + skeleton chart + skeleton table rows
 ```
@@ -643,6 +641,7 @@ Any → LOADING:     On Refresh or portfolio change
 | ANL001_22 | Lãi/Lỗ |
 |ANL001_23|Biến động|
 |ANL001_24|Tỷ số Sharpe|
+|ANL001_25|Tỷ số Sortino|
 |ANL001_26|Mức giảm tối đa|
 |ANL001_27|Làm mới|
 |ANL001_28|Xuất|
@@ -650,6 +649,13 @@ Any → LOADING:     On Refresh or portfolio change
 |ANL001_30|Đang tải...|
 |ANL001_31|Không có dữ liệu|
 |ANL001_32|Đã xảy ra lỗi|
+|ANL001_33|VaR 95%|
+|ANL001_34|Sai số theo dõi|
+|ANL001_35|CVaR 95%|
+|ANL001_36|Tỷ số thông tin|
+|ANL001_37|Số lượng|
+|ANL001_38|Ngành|
+|ANL001_39|Tỷ trọng|
 
 ---
 
@@ -667,7 +673,7 @@ Any → LOADING:     On Refresh or portfolio change
 
 ---
 
-## 14. Related screens
+## 15. Related screens
 
 | Screen  | Relationship                      |
 |---------|-----------------------------------|

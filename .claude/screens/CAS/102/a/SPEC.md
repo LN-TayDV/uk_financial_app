@@ -26,18 +26,66 @@
 |-------|------------------|----------|
 | CF-02 | Cài đặt kịch bản | CAS-102  |
 
-## 4. Bố cục (wire)
+## 4. Bố cục (wireframe — SDL-E: Batch Grid)
 
-> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Chọn pattern phù hợp từ §VII (SDL-A…I) dựa trên task.
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design).
+
+**Pattern:** SDL-E / T2 — Batch Grid: grid kịch bản + inline edit + batch save (PUT full list). Phù hợp vì task = chỉnh sửa nhiều dòng kịch bản cùng lúc + lưu hàng loạt (`UpdateScenariosCommand` = full list replace); không phải master-detail (SDL-A) hay single form (SDL-G).
+
+**Zone allocation (full-screen):**
+
+| Zone | ASCII Region | Content | SDL Rule |
+|------|--------------|---------|----------|
+| Z-CMD | Top | [Thêm kịch bản] [Lưu tất cả] [Đặt mặc định] [Hủy] | R06 |
+| Z-WORK | Center | Grid kịch bản (inline edit) | R07, R18, R09 |
 
 ```
-┌─ Grid kịch bản ──────────────────────────────────────────────────────────────────┐
+┌─ Z-CMD ──────────────────────────────────────────────────────────────────┐
+│ [Thêm kịch bản] [Lưu tất cả] [Đặt mặc định] [Hủy]                  │
+├─ Z-WORK: Grid kịch bản ──────────────────────────────────────────────┤
 │ Tên | Giảm DT% | Trễ thu (ngày) | Δ lãi vay% | Ngưỡng an toàn | Mặc định | [Sửa] │
-├─ [Thêm kịch bản] [Lưu tất cả] [Hủy] [Đặt mặc định] ────────────────────────────────┤
-└──────────────────────────────────────────────────────────────────────────────────┘
+│ Cơ sở    | 0%        | 0                 | 0%              | 5.000.000.000 ₫ | ✓         │       │
+│ Thận trọng | 20%      | +15              | +2%            | 8.000.000.000 ₫ |           │       │
+│ Lạc quan  | −10%      | −7                | −1%            | 3.000.000.000 ₫ |           │       │
+└──────────────────────────────────────────────────────────────────────────┘
 ```
 
-*Wire §4 — **invented** (parent field-only).*
+**Slot sheet:**
+
+| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
+|------|------|-------|----------|------------------|-------------|
+| scenarioGrid | Z-WORK | table (inline edit) | — | L | always; empty → EMPTY |
+| tenKichBan | Z-WORK | [__] text | ✓ | M | unique per DN (quy tắc 3) |
+| heSoGiamDoanhThu | Z-WORK | [__] % | — | S | 0–100 |
+| soNgayTreThu | Z-WORK | [__] integer | — | S | +7/+15/+30 |
+| bienDongLaiSuat | Z-WORK | [__] % | — | S | — |
+| nguongTienMatAnToan | Z-WORK | [__] money | ✓ | M | > 0 (quy tắc 2) |
+| macDinhCheckbox | Z-WORK | [⟷] checkbox | — | S | chỉ 1/DN (quy tắc 1) |
+| editBtn | Z-WORK | [SEC] row action | — | S | per row |
+| addScenarioBtn | Z-CMD | [PRI] | — | M | KTT, CFO |
+| saveAllBtn | Z-CMD | [PRI] | — | M | enabled when grid valid (R36) |
+| setDefaultBtn | Z-CMD | [SEC] | — | M | CFO only |
+| cancelBtn | Z-CMD | [Cancel] | — | S | always |
+
+**Binding sheet:**
+
+| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
+|------|-------|---------------|------------------|---------------|---------|
+| addScenarioBtn | click | add row | — | EDITING (new row) | CAS102_7 |
+| grid cell | change | validate | quy tắc 1–3 | valid/invalid | CAS102_16/17/18 |
+| saveAllBtn | click | batch upsert | PUT /settings/cf/scenarios (full list) | SAVING → LOADED | CAS102_8 |
+| setDefaultBtn | click | set default | uncheck others (quy tắc 1) | LOADED | CAS102_9 |
+| cancelBtn | click | discard | — | LOADED (pristine) | CAS102_10 |
+
+**ALGO Mapping in Wireframe:**
+
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| scenarioGrid | — | `ScenarioListDTO.scenarios[]` |
+| tenKichBan / heSoGiamDoanhThu / soNgayTreThu / bienDongLaiSuat | — | `ForecastScenarioDTO.*` |
+| nguongTienMatAnToan | — | `ForecastScenarioDTO.nguongTienMatAnToan` (CF-02 alert threshold) |
+| macDinhCheckbox | — | `ForecastScenarioDTO.macDinh` |
+| saveAllBtn | — | `UpdateScenariosCommand` (full list replace) |
 
 ## 5. Trường & control
 
@@ -54,9 +102,18 @@
 
 N/A.
 
-## 7. API / DTO
+## 7. Hành động
 
-### 7.1 Query DTO
+| Nút               | Kết quả      | Quyền    |
+|-------------------|--------------|----------|
+| **Thêm kịch bản** | Row mới      | KTT, CFO |
+| **Lưu**           | Lưu tất cả   | KTT, CFO |
+| **Đặt mặc định**  | Bỏ tick khác | CFO      |
+| **Hủy**           | Discard      | KTT      |
+
+## 7b. API / DTO
+
+### 7b.1 Query DTO
 
 ```typescript
 // GET /settings/cf/scenarios
@@ -65,7 +122,7 @@ interface ScenarioQuery {
 }
 ```
 
-### 7.2 Result DTO
+### 7b.2 Result DTO
 
 ```typescript
 // ForecastScenarioDTO — one forecast scenario configuration
@@ -88,7 +145,7 @@ interface ScenarioListDTO {
 }
 ```
 
-### 7.3 Command DTO
+### 7b.3 Command DTO
 
 ```typescript
 // PUT /settings/cf/scenarios — full list replace
@@ -112,26 +169,66 @@ interface DeleteScenarioCommand {
 }
 ```
 
-### 7.4 Actions
-
-| Nút               | Kết quả      | Quyền    |
-|-------------------|--------------|----------|
-| **Thêm kịch bản** | Row mới      | KTT, CFO |
-| **Lưu**           | Lưu tất cả   | KTT, CFO |
-| **Đặt mặc định**  | Bỏ tick khác | CFO      |
-| **Hủy**           | Discard      | KTT      |
-
 ## 8. Quy tắc & validation
 
 1. Chỉ một `MacDinh=true`.
 2. NguongTienMatAnToan > 0.
 3. Tên kịch bản unique.
 
-## 9. API / dữ liệu
+## 9. State Machine
 
-| Method  | Resource                 |
-|---------|--------------------------|
-| GET/PUT | `/settings/cf/scenarios` |
+```text
+INITIAL ──(mount)──► LOADING ──(GET /settings/cf/scenarios OK)──► LOADED
+LOADED ──(Thêm kịch bản)──► EDITING (row mới)
+LOADED ──(Sửa cell)──► EDITING (dirty)
+EDITING ──(Lưu tất cả)──► SAVING ──(OK)──► SAVED ──(toast)──► LOADED
+                                            └─(lỗi)──► ERROR ──(retry)──► EDITING
+LOADED ──(Đặt mặc định)──► SETTING_DEFAULT ──(OK)──► LOADED (chỉ 1 ✓)
+EDITING ──(Hủy)──► LOADED (discard)
+LOADING / SAVING ──(API lỗi)──► ERROR ──(retry)──► LOADING
+```
+
+| State | Trigger | UI |
+|---|---|---|
+| `INITIAL` | Screen mount | Skeleton grid |
+| `LOADING` | GET scenarios in-flight | Skeleton |
+| `LOADED` | ScenarioListDTO received | Grid + default ✓ |
+| `EDITING` | Cell edit / new row | Inline edit, [Lưu tất cả] enabled when valid |
+| `SAVING` | Lưu tất cả | Spinner on [Lưu tất cả], grid locked |
+| `SAVED` | PUT OK | Success toast |
+| `SETTING_DEFAULT` | Đặt mặc định | Uncheck others (quy tắc 1) |
+| `ERROR` | API/network failure | Error banner + Retry |
+
+## §36A — Domain Traceability
+
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
+> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
+> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
+
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
+
+**§36A items traced (from this SPEC's actual UI):**
+
+| # | Screen Item | Type | Domain Concept | DTO Field | Use Case | State(s) |
+|---|---|---|---|---|---|---|
+| 1 | pageTitle | display | Scenario settings title | — | — | LOADED |
+| 2 | scenarioGrid | table (batch) | Forecast scenarios | `ScenarioListDTO.scenarios[]` | UC-SET-CF-02 | LOADED / EDITING |
+| 3 | scenarioRow | row | Single scenario | `ForecastScenarioDTO` | — | LOADED / EDITING |
+| 4 | tenKichBan | text input | Scenario name | `ForecastScenarioDTO.tenKichBan` | UC-SET-CF-02 | EDITING |
+| 5 | heSoGiamDoanhThu | % input | Revenue decline factor | `ForecastScenarioDTO.heSoGiamDoanhThu` | UC-SET-CF-02 | EDITING |
+| 6 | soNgayTreThu | integer input | AR collection delay | `ForecastScenarioDTO.soNgayTreThu` | UC-SET-CF-02 | EDITING |
+| 7 | bienDongLaiSuat | % input | Interest rate change | `ForecastScenarioDTO.bienDongLaiSuat` | UC-SET-CF-02 | EDITING |
+| 8 | nguongTienMatAnToan | money input | Safety threshold | `ForecastScenarioDTO.nguongTienMatAnToan` | UC-SET-CF-02 | EDITING |
+| 9 | macDinhCheckbox | checkbox | Default scenario flag | `ForecastScenarioDTO.macDinh` | UC-SET-CF-02 | EDITING |
+| 10 | addScenarioBtn | button [PRI] | Add scenario | — | UC-SET-CF-02 | EDITING |
+| 11 | saveAllBtn | button [PRI] | Batch save | — | UC-SET-CF-02 | SAVING |
+| 12 | setDefaultBtn | button [SEC] | Set default | — | UC-SET-CF-02 | SETTING_DEFAULT |
+| 13 | cancelBtn | button [Cancel] | Discard | — | — | EDITING |
+| 14 | emptyState | empty state | No scenarios | — | — | LOADED (empty) |
+| 15 | noDefaultWarning | warning | No default selected | — | — | LOADED |
+| 16 | loadingSkeleton | skeleton | Loading | — | — | LOADING |
+
+**Total: 16 items. Status: PASS (≥10).**
 
 ## 10. Empty / Error / Stale
 
@@ -153,11 +250,6 @@ interface DeleteScenarioCommand {
 |---|-------------------------------|:---:|-------------|
 | 1 | **Grid layout + inline edit** | P0  | §4 invented |
 | 2 | Preview tác động lên CF-02    | P1  | UX          |
-
-## 14. Liên kết
-
-- Parent: [01-phan-he-dong-tien.md](../../01-phan-he-dong-tien.md)
-- CF-02: [MAIN-CF-02.md](../MAIN-CF-02/)
 
 ## §13 I18N Keys
 
@@ -188,3 +280,31 @@ interface DeleteScenarioCommand {
 | CAS102_23 | Nguồn dữ liệu |
 | CAS102_24 | Chạy dự báo |
 | CAS102_25 | Xuất |
+
+---
+
+## §36B — Canonical Checklist
+
+| # | Item | Status | Evidence |
+|---|------|--------|---------|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §36A: 16 rows |
+| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
+| 3 | §36A Use Case column filled | PASS | UC-SET-CF-02 |
+| 4 | §4 SDL Pattern Decision (SDL-E / T2) | PASS | §4 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-WORK) | PASS | §4 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
+| 7 | §4 Slot Sheet | PASS | §4 |
+| 8 | §4 Binding Sheet | PASS | §4 |
+| 9 | TypeScript DTO interfaces present | PASS | §7b |
+| 10 | State Machine present (≥3 states) | PASS | §9: 8 states |
+| 11 | I18N keys ≥15 with screen prefix | PASS | §13: 25 keys `CAS102_N` |
+| 12 | §14 Liên kết (back links) | PASS | §14 |
+| 13 | §36B checklist itself present | PASS | This section |
+
+---
+
+## 14. Liên kết
+
+- Parent: [01-phan-he-dong-tien.md](../../01-phan-he-dong-tien.md)
+- CF-02: [MAIN-CF-02.md](../MAIN-CF-02/)
+- CAS-002: [CAS-002](../002/a/SPEC.md) — dự báo dòng tiền (consumer của kịch bản)

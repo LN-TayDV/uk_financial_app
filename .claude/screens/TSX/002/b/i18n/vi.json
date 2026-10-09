@@ -1,0 +1,38 @@
+{
+  "screenId": "TSX-002/b",
+  "screenName": "TSX-002/b — Heatmap Variance Tab",
+  "keys": [
+    "TSX002B_1",
+    "TSX002B_2",
+    "TSX002B_3",
+    "TSX002B_4",
+    "TSX002B_5",
+    "TSX002B_6",
+    "TSX002B_7",
+    "TSX002B_8",
+    "TSX002B_9",
+    "TSX002B_10",
+    "TSX002B_11",
+    "TSX002B_12",
+    "TSX002B_13",
+    "TSX002B_14",
+    "TSX002B_15"
+  ],
+  "i18n": {
+    "TSX002B_1": "Phân tích Biến động",
+    "TSX002B_2": "Ngưỡng biến động",
+    "TSX002B_3": "Bảng màu",
+    "TSX002B_4": "Bảng biến động",
+    "TSX002B_5": "Drill-down ô",
+    "TSX002B_6": "Làm mới",
+    "TSX002B_7": "Áp dụng",
+    "TSX002B_8": "Xem chi tiết",
+    "TSX002B_9": "Tùy chỉnh ngưỡng",
+    "TSX002B_10": "Không có dữ liệu biến động",
+    "TSX002B_11": "Đang tải...",
+    "TSX002B_12": "Đã xảy ra lỗi",
+    "TSX002B_13": "So với kỳ trước",
+    "TSX002B_14": "Tăng",
+    "TSX002B_15": "Giảm"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "screenId": "TSX-001/c",
+  "screenName": "TSX-001/c — Workspace Export Tab",
+  "keys": [
+    "TSX001C_1",
+    "TSX001C_2",
+    "TSX001C_3",
+    "TSX001C_4",
+    "TSX001C_5",
+    "TSX001C_6",
+    "TSX001C_7",
+    "TSX001C_8",
+    "TSX001C_9",
+    "TSX001C_10",
+    "TSX001C_11",
+    "TSX001C_12",
+    "TSX001C_13",
+    "TSX001C_14"
+  ],
+  "i18n": {
+    "TSX001C_1": "Định dạng file",
+    "TSX001C_2": "Từ ngày",
+    "TSX001C_3": "Đến ngày",
+    "TSX001C_4": "Cột dữ liệu",
+    "TSX001C_5": "Tên file",
+    "TSX001C_6": "Xuất",
+    "TSX001C_7": "Hủy",
+    "TSX001C_8": "Đang xuất...",
+    "TSX001C_9": "File đã sẵn sàng",
+    "TSX001C_10": "Tải xuống",
+    "TSX001C_11": "Đóng",
+    "TSX001C_12": "Không có dữ liệu để xuất",
+    "TSX001C_13": "Vui lòng chọn ít nhất một cột",
+    "TSX001C_14": "Đã xuất thành công"
+  }
+}

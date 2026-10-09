@@ -28,11 +28,103 @@ Trang xem chi tiết một giao dịch cụ thể (nạp/rút/chuyển/cổ tứ
 | ACC-002  | Click transaction row | ACC-102  |
 | Deep-link | `/acc/transaction/:transactionId` | ACC-102 |
 
-## 4. Bố cục (wire)
+## 4. Bố cục (wireframe — SDL-A: Read-only Detail)
 
-> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern hiện có: `| R-fin-R-03 (Transaction Detail)     |`.
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: **SDL-A / T1** — Master-detail, detail view read-only: Z-CMD [NAV] + Z-WORK sections (R05, R06, R07). Phù hợp vì task = xem chi tiết 1 giao dịch, không chỉnh sửa, không CRUD.
 
-Trang detail với: (1) header card — transaction ID, reference, status/type badges, account; (2) amount section — original amount, fee, net amount, balance before/after + reconcile check; (3) bank info section — conditional; (4) timeline section — created/processed/completed timestamps + duration.
+**Zone allocation (full-screen):**
+
+| Zone | ASCII Region | Content | SDL Rule |
+|------|--------------|---------|----------|
+| Z-CMD | Top | [NAV ← Quay lại] + transaction context badges | R06, R23 |
+| Z-WORK | Center | Section 1: Header card · Section 2: Amount · Section 3: Bank info (conditional) · Section 4: Timeline | R07 |
+| Z-AUX | — | Không dùng | — |
+
+```text
+┌─ Z-CMD ─────────────────────────────────────────────────┐
+│ [NAV ← Quay lại]    Giao dịch NAP-20261009-XXXX         │
+│                       [Nạp tiền] [Hoàn thành]              │
+├─ Z-WORK ─────────────────────────────────────────────────┤
+│ ┌─ SECTION 1: THÔNG TIN GIAO DỊCH ─────────────────┐ │
+│ │ Mã giao dịch    NAP-20261009-XXXX                        │ │
+│ │ Mã tham chiếu   NAP_20261009_1234                        │ │
+│ │ Tài khoản         1234567890 - VietinBank                │ │
+│ └────────────────────────────────────────────────────────────┘ │
+│ ┌─ SECTION 2: SỐ TIỀN ─────────────────────────────────┐ │
+│ │ Số tiền gốc        +10.000.000 đ                          │ │
+│ │ Phí giao dịch       0 đ                                      │ │
+│ │ Số tiền thực nhận  +10.000.000 đ                          │ │
+│ │ Số dư trước        40.000.000 đ                          │ │
+│ │ Số dư sau           50.000.000 đ                          │ │
+│ │ ✓ Số dư reconcile đúng                                     │ │
+│ └────────────────────────────────────────────────────────────┘ │
+│ ┌─ SECTION 3: THÔNG TIN NGÂN HÀNG (chỉ khi có bankCode) ┐ │
+│ │ Mã giao dịch NH    VTB-XXXX                                │ │
+│ │ Ngân hàng            VietinBank                            │ │
+│ │ STK người nhận      1234 **** **** 3210                   │ │
+│ │ Tên người nhận      NGUYEN VAN A                          │ │
+│ │ Phương thức         Chuyển khoản ngân hàng                │ │
+│ └────────────────────────────────────────────────────────────┘ │
+│ ┌─ SECTION 4: TIMELINE ─────────────────────────────────┐ │
+│ │ Tạo         10/09/2026 09:00                              │ │
+│ │ Xử lý       10/09/2026 09:01   ── Thời gian xử lý: 1 phút │ │
+│ │ Hoàn thành  10/09/2026 09:02                              │ │
+│ └────────────────────────────────────────────────────────────┘ │
+│ ┌─ SECTION 5: MÔ TẢ ─────────────────────────────────────┐ │
+│ │ NAP_20261009_1234                                          │ │
+│ └────────────────────────────────────────────────────────────┘ │
+└────────────────────────────────────────────────────────────────┘
+```
+
+**Slot sheet:**
+
+| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
+|------|------|-------|----------|------------------|-------------|
+| backBtn | Z-CMD | [NAV] | — | S | always |
+| typeBadge | Z-CMD | badge | — | S | always |
+| statusBadge | Z-CMD | badge | — | S | always |
+| transactionId | Z-WORK | display mono | — | M | always |
+| reference | Z-WORK | display | — | M | always |
+| accountNumber | Z-WORK | display | — | M | always |
+| amount | Z-WORK | display money | — | M | always |
+| fee | Z-WORK | display money | — | S | always |
+| netAmount | Z-WORK | display money | — | M | always |
+| balanceBefore | Z-WORK | display money | — | M | always |
+| balanceAfter | Z-WORK | display money | — | M | always |
+| balanceCheck | Z-WORK | display check | — | S | always (INV-TXN-V-004) |
+| bankInfoSection | Z-WORK | section | — | L | visible iff bankCode present |
+| bankTransactionId | Z-WORK | display | — | M | conditional |
+| bankCode | Z-WORK | display | — | S | conditional |
+| bankAccountNumber | Z-WORK | display masked | — | M | conditional (security) |
+| bankAccountName | Z-WORK | display | — | M | conditional |
+| paymentMethod | Z-WORK | display | — | M | conditional |
+| timeline | Z-WORK | timeline | — | L | always |
+| processingDuration | Z-WORK | display | — | S | always (computed) |
+| description | Z-WORK | display | — | L | always |
+
+**Binding sheet:**
+
+| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
+|------|-------|---------------|------------------|---------------|---------|
+| backBtn | click | navigate | — | → ACC-002 | — |
+| screen mount | load | UC-ACC-102 GetTransactionDetail | Transaction read model | LOADING → LOADED | 404 if not found |
+| balanceCheck | render | compute | INV-TXN-V-004 reconcile check | LOADED | "Số dư reconcile đúng" |
+
+**Why this pattern:** Read-only projection of 1 Transaction aggregate — detail view, không có form edit, không có action ngoài [NAV]. Sections theo nhóm nghĩa: identity → money → bank → time (R05 task-first).
+
+**Exceptions:** Không có.
+
+**ALGO Mapping in Wireframe:**
+
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| transactionId / reference / account | ALGO-001 | `TransactionDetailDto.transactionId` / `.reference` / `.accountNumber` |
+| amount / fee / netAmount | ALGO-001 | `TransactionDetailDto.amount` / `.fee` / `.netAmount` |
+| balanceBefore / balanceAfter | ALGO-001 | `TransactionDetailDto.balanceBefore` / `.balanceAfter` |
+| balanceCheck | ALGO-001 | computed: `balanceAfter = balanceBefore + amount` (INV-TXN-V-004) |
+| bankInfoSection | ALGO-001 | `TransactionDetailDto.bankTransactionId` / `.bankCode` / ... |
+| timeline | ALGO-001 | `TransactionDetailDto.createdAt` / `.processedAt` / `.completedAt` |
+| processingDuration | ALGO-001 | computed: `completedAt − createdAt` |
 
 ## 5. Trường & control
 
@@ -108,24 +200,80 @@ interface TransactionDetailDto {
 
 ## 9. State Machine
 
-> Xem `domain/design.md` §7 Domain State (canonical state machine).
+```text
+INITIAL ──(mount)──► LOADING ──(GET /api/acc/transactions/:id)──► LOADED
+                                                                              │
+                                          ┌─(404)──► NOT_FOUND ──(quay lại)─► ACC-002
+                                          └─(403)──► FORBIDDEN ──(quay lại)─► ACC-002
+LOADING ──(network error)──► ERROR ──(retry)──► LOADING
+```
 
----
+| State | Trigger | UI |
+|---|---|---|
+| `INITIAL` | Screen mount | Skeleton detail |
+| `LOADING` | GET detail in-flight | Skeleton sections |
+| `LOADED` | TransactionDetailDto received | Full read-only detail |
+| `NOT_FOUND` | 404 | "Không tìm thấy giao dịch" + [Quay lại] |
+| `FORBIDDEN` | 403 (INV-TXN-V-002) | "Bạn không có quyền xem giao dịch này" + [Quay lại] |
+| `ERROR` | Network failure | Error banner + Retry |
 
-## 10. §36B — 10-Item Canonical Checklist
+## §36A — Domain Traceability
+
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
+> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
+> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
+
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
+
+**§36A items traced (from this SPEC's actual UI):**
+
+| # | Screen Item | Type | Domain Concept | DTO Field | Use Case | State(s) |
+|---|---|---|---|---|---|---|
+| 1 | backBtn | button [NAV] | Navigate back | — | — | LOADED |
+| 2 | typeBadge | badge | Transaction type | `TransactionDetailDto.type` | — | LOADED |
+| 3 | statusBadge | badge | Transaction status | `TransactionDetailDto.status` | — | LOADED |
+| 4 | transactionId | display | Transaction identity | `TransactionDetailDto.transactionId` | UC-ACC-102 | LOADED |
+| 5 | reference | display | Reference code | `TransactionDetailDto.reference` | UC-ACC-102 | LOADED |
+| 6 | accountNumber | display | Account identity | `TransactionDetailDto.accountNumber` | UC-ACC-102 | LOADED |
+| 7 | amount | display money | Transaction amount | `TransactionDetailDto.amount` | UC-ACC-102 | LOADED |
+| 8 | fee | display money | Transaction fee | `TransactionDetailDto.fee` | UC-ACC-102 | LOADED |
+| 9 | netAmount | display money | Net amount | `TransactionDetailDto.netAmount` | UC-ACC-102 | LOADED |
+| 10 | balanceBefore | display money | Balance before | `TransactionDetailDto.balanceBefore` | UC-ACC-102 | LOADED |
+| 11 | balanceAfter | display money | Balance after | `TransactionDetailDto.balanceAfter` | UC-ACC-102 | LOADED |
+| 12 | balanceCheck | display check | Reconciliation | computed (INV-TXN-V-004) | UC-ACC-102 | LOADED |
+| 13 | bankInfoSection | section | Bank info (conditional) | `TransactionDetailDto.bankCode` | UC-ACC-102 | LOADED |
+| 14 | bankTransactionId | display | Bank transaction id | `TransactionDetailDto.bankTransactionId` | UC-ACC-102 | LOADED |
+| 15 | bankAccountNumber | display masked | Masked account | `TransactionDetailDto.bankAccountNumber` | UC-ACC-102 | LOADED |
+| 16 | bankAccountName | display | Account holder | `TransactionDetailDto.bankAccountName` | UC-ACC-102 | LOADED |
+| 17 | paymentMethod | display | Payment method | `TransactionDetailDto.paymentMethod` | UC-ACC-102 | LOADED |
+| 18 | timeline | timeline | Processing timeline | `createdAt`/`processedAt`/`completedAt` | UC-ACC-102 | LOADED |
+| 19 | processingDuration | display | Duration computed | computed | UC-ACC-102 | LOADED |
+| 20 | description | display | Description | `TransactionDetailDto.description` | UC-ACC-102 | LOADED |
+| 21 | notFoundState | state | 404 state | — | UC-ACC-102 | NOT_FOUND |
+| 22 | forbiddenState | state | 403 state | — | UC-ACC-102 | FORBIDDEN |
+| 23 | errorState | state | Error state | — | UC-ACC-102 | ERROR |
+| 24 | loadingSkeleton | skeleton | Loading | — | — | LOADING |
+
+**Total: 24 items. Status: PASS (≥10).**
+
+## §36B — Canonical Checklist
 
 | # | Item | Status | Evidence |
 |---|------|--------|---------|
-| 1 | Bounded Context table with all 8 fields | PASS | §1: Account Management, Supporting, Domain Model |
-| 2 | §36A Domain Traceability >= 20 rows | PASS | §9: 25 rows |
-| 3 | §36A DTO Field column filled | PASS | All 25 rows have DTO field or INV reference |
-| 4 | §36A Domain Concept column filled | PASS | All 25 rows have domain concept |
-| 5 | §36A Business Meaning column filled | PASS | All 25 rows have Vietnamese business meaning |
-| 6 | §36A BC column filled | PASS | ACC-002a in rows 2, 25, 26, 27 |
-| 7 | §10 Damodaran / Regulatory BC Mapping | PASS | §11: ACC domain; no Damodaran metrics |
-| 8 | §11 I18N keys >= 15 | PASS | §12: 32 keys |
-| 9 | §12 Liên kết (back links) | PASS | §13: parent (ACC-002a), event (TransactionViewed) |
-| 10 | §36B checklist itself present | PASS | This section |
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §36A: 24 rows |
+| 2 | §36A DTO Field column filled | PASS | All rows map to TransactionDetailDto or computed |
+| 3 | §36A Use Case column filled | PASS | UC-ACC-102 |
+| 4 | §4 SDL Pattern Decision (SDL-A / T1 read-only) | PASS | §4 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-WORK) | PASS | §4 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
+| 7 | §4 Slot Sheet | PASS | §4 |
+| 8 | §4 Binding Sheet | PASS | §4 |
+| 9 | TypeScript DTO interfaces present | PASS | §7.1 |
+| 10 | State Machine present (≥3 states) | PASS | §9: 6 states |
+| 11 | §36D Damodaran / Regulatory BC Mapping | PASS | §11 |
+| 12 | I18N keys ≥15 with screen prefix | PASS | §13: 33 keys `ACC102_N` |
+| 13 | §14 Liên kết (back links) | PASS | §14: parent ACC-002a |
+| 14 | §36B checklist itself present | PASS | This section |
 
 ## 11. §36D — Damodaran BC Mapping
 
@@ -139,48 +287,6 @@ interface TransactionDetailDto {
 | ACC | Masked account number | Partial display (first/last 4 digits) | Security | bankAccountNumber |
 
 > **Note**: ACC-102 is a read-only detail projection. No investment metrics (XIRR, CAGR, Sharpe) apply. This is a banking operations screen.
-
-## 12. §36E — I18N Keys
-
-| Key | Vietnamese | Notes |
-|---|---|---|
-| `acc_102_page_title` | Chi tiết giao dịch | Page header |
-| `acc_102_label_transaction_id` | Mã giao dịch | Field label |
-| `acc_102_label_reference` | Mã tham chiếu | Field label |
-| `acc_102_status_pending` | Đang chờ | Status badge |
-| `acc_102_status_processing` | Đang xử lý | Status badge |
-| `acc_102_status_completed` | Đã hoàn thành | Status badge |
-| `acc_102_status_failed` | Thất bại | Status badge |
-| `acc_102_status_cancelled` | Đã hủy | Status badge |
-| `acc_102_type_deposit` | Nạp tiền | Type badge |
-| `acc_102_type_withdraw` | Rút tiền | Type badge |
-| `acc_102_type_trade` | Giao dịch | Type badge |
-| `acc_102_type_dividend` | Cổ tức | Type badge |
-| `acc_102_type_fee` | Phí | Type badge |
-| `acc_102_type_interest` | Lãi | Type badge |
-| `acc_102_label_account` | Tài khoản | Field label |
-| `acc_102_label_amount` | Số tiền | Field label |
-| `acc_102_label_fee` | Phí giao dịch | Field label |
-| `acc_102_label_net_amount` | Thực nhận | Field label |
-| `acc_102_label_balance_before` | Số dư trước | Field label |
-| `acc_102_label_balance_after` | Số dư sau | Field label |
-| `acc_102_balance_ok` | Số dư reconcile đúng | Reconciliation check |
-| `acc_102_bank_section` | Thông tin ngân hàng | Section header |
-| `acc_102_label_bank_txn_id` | Mã giao dịch NH | Field label |
-| `acc_102_label_bank_code` | Ngân hàng | Field label |
-| `acc_102_label_bank_account` | STK người nhận | Field label |
-| `acc_102_label_bank_name` | Tên người nhận | Field label |
-| `acc_102_label_payment_method` | Phương thức | Field label |
-| `acc_102_label_description` | Mô tả | Field label |
-| `acc_102_timeline_section` | Timeline | Section header |
-| `acc_102_duration_label` | Thời gian xử lý | Field label |
-| `acc_102_error_not_found` | Không tìm thấy giao dịch | 404 state |
-| `acc_102_error_unauthorized` | Bạn không có quyền xem giao dịch này | 403 state |
-| `acc_102_btn_back` | Quay lại | Back navigation |
-
-**Total: 32 I18N keys. Target: >= 15. Status: PASS.**
-
----
 
 ## §13 I18N Keys
 
@@ -214,7 +320,7 @@ interface TransactionDetailDto {
 | ACC102_26 | Tên người nhận |
 | ACC102_27 | Phương thức |
 | ACC102_28 | Mô tả |
-|ACC102_29|Dòng thời gian|
+| ACC102_29 | Dòng thời gian |
 | ACC102_30 | Thời gian xử lý |
 | ACC102_31 | Không tìm thấy giao dịch |
 | ACC102_32 | Bạn không có quyền xem giao dịch này |

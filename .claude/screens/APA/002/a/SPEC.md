@@ -239,157 +239,6 @@ interface APScheduleResponse {
 3. Mode RANGE 24M; snapshot lịch tuần asOf.
 4. Aging AP: cùng công thức dpd + 5 bucket như APAR-01; Σ = `TongPhaiTra` (±1ₑ).
 
-## 9. API / DTO
-
-### 9.1 Query Parameters
-
-```
-GET /apar/ap/schedule?snapshotDate=YYYY-MM-DD&week=YYYY-Www
-GET /apar/ap/aging?snapshotDate=YYYY-MM-DD&bucket=
-GET /analytics/series?series_id=apar.dpo&from=&to=
-POST /apar/ap/feed-cf-forecast
-```
-
-### 9.2 Request DTO
-
-```typescript
-type AgingBucket = 'CURRENT' | 'PD1_30' | 'PD31_60' | 'PD61_90' | 'PD90P';
-
-type DataFreshness = 'FRESH' | 'WARNING' | 'STALE' | 'FAILED' | 'NO_DATA';
-// FRESH:  snapshot <= 1 business day
-// WARNING: snapshot > 1 business day
-// STALE:  snapshot > 2 business days
-// FAILED:  generation error
-// NO_DATA: no snapshot exists
-```
-
-### 9.3 Result DTO
-
-```typescript
-// APOpenItem — GRAIN entity; one row per open AP invoice
-interface APOpenItem {
-    supplierId: string;
-    supplierName: string;             // max 200 chars
-    invoiceId: string;
-    invoiceNumber: string;
-    issueDate: string;               // ISO date
-    dueDate: string;                 // ISO date
-    asOfDate: string;                // ISO date
-    originalAmount: Money;           // >= 0, VND
-    openAmount: Money;              // >= 0, VND
-    daysPastDue: number;            // can be negative
-    agingBucket: AgingBucket;
-    earlyDiscountPct: number | null; // 0–100
-    earlyDiscountAmount: Money | null;
-    paymentTerms: string | null;
-    contractId: string | null;
-    snapshotAt: string;             // ISO datetime
-    dataFreshness: DataFreshness;
-}
-
-// APBuckets — 5-bucket summary
-interface APBuckets {
-    current: Money;
-    pd1_30: Money;
-    pd31_60: Money;
-    pd61_90: Money;
-    pd90p: Money;
-}
-
-// AccountsPayable — aggregate summary
-interface AccountsPayable {
-    companyId: string;
-    asOfDate: string;
-    generatedAt: string;
-    dataFreshness: DataFreshness;
-    totalPayables: Money;           // >= 0, VND
-    overduePayables: Money;         // >= 0, VND
-    dpoDays: number;               // >= 0
-    dpoYoY: number | null;
-    earlyPaymentSavings: Money;    // >= 0, VND
-    dueIn7Days: Money;             // >= 0, VND
-    buckets: APBuckets;
-}
-
-// DPO — Value Object
-interface DPO {
-    dpoDays: number;
-    beginningAP: Money;
-    endingAP: Money;
-    averageAP: Money;
-    costOfSales: Money;
-    daysInPeriod: number;  // 28–31
-}
-
-// DPOSeries — time-series DPO
-interface DPOSeries {
-    period: string;         // YYYY-MM
-    periodStart: string;
-    periodEnd: string;
-    daysInPeriod: number;
-    beginningAP: Money;
-    endingAP: Money;
-    averageAP: Money;
-    costOfSales: Money;
-    dpoDays: number;
-    deltaVsPreviousMonth: number | null;
-    deltaVsSameMonthLastYear: number | null;
-    certStatus: 'UNVERIFIED' | 'VERIFIED' | 'PARTIALLY_VERIFIED' | 'REJECTED' | 'TBD';
-}
-
-// ScheduleItem — one payment line in the weekly schedule
-interface ScheduleItem {
-    id: string;                  // UUID
-    supplierId: string;
-    supplierName: string;       // max 200 chars
-    contractId: string | null;
-    dueDate: string;            // ISO date
-    asOfDate: string;
-    amount: Money;              // >= 0, VND
-    paymentTerms: string | null;
-    earlyDiscountPct: number | null;  // 0–100
-    earlyDiscountAvailable: boolean;
-    savingAmount: Money | null;
-    daysToEarlyDiscount: number | null;
-    isPastDue: boolean;
-    bucket: AgingBucket;
-    dataFreshness: DataFreshness;
-}
-
-// PaymentSchedule — weekly schedule aggregate
-interface PaymentSchedule {
-    id: string;
-    companyId: string;
-    asOfDate: string;
-    week: string;          // YYYY-Www (ISO week)
-    items: ScheduleItem[];
-}
-
-// APAgingResponse
-interface APAgingResponse {
-    rows: APOpenItem[];
-    buckets: APBuckets;
-    summary: {
-        totalPayables: Money;
-        overduePayables: Money;
-        dpoDays: number;
-        earlyPaymentSavings: Money;
-        dueIn7Days: Money;
-        dataFreshness: DataFreshness;
-    };
-}
-
-// APScheduleResponse
-interface APScheduleResponse {
-    schedule: PaymentSchedule;
-    totalAmount: Money;
-    totalSavings: Money;
-    isPastDueCount: number;
-}
-```
-
----
-
 ## 10. API / dữ liệu (endpoint summary)
 
 | Method | Resource |
@@ -399,14 +248,14 @@ interface APScheduleResponse {
 | GET    | `/analytics/series?series_id=apar.dpo&...` |
 | POST   | `/apar/ap/feed-cf-forecast` |
 
-## 10. Empty / Error / Stale
+## 11. Empty / Error / Stale
 
 | State            | Copy VN                              |
 |------------------|--------------------------------------|
 | Chưa AP          | *"Chưa có dữ liệu phải trả."*            |
 | Tuần không có HĐ | *"Không có khoản đến hạn tuần này."* |
 
-## 11. UAT tối thiểu
+## 12. UAT tối thiểu
 
 | ID            | Given         | When     | Then                      |
 |---------------|---------------|----------|---------------------------|
@@ -416,7 +265,7 @@ interface APScheduleResponse {
 | UAT-APAR02-04 | Xuất lịch     | PDF      | Có NCC + hạn              |
 | UAT-APAR02-05 | Σ AP aging    | Validate | = Tổng AP ±1₫             |
 
-## 12. Cần bổ sung? (review)
+## 13. Cần bổ sung? (review)
 
 | # | Thiếu                          | Mức | Đề xuất                   |
 |---|--------------------------------|:---:|----------------------------|
@@ -426,7 +275,7 @@ interface APScheduleResponse {
 
 **Đã đóng:** G3 bucket aging AP (đồng bộ AR).
 
-## 13. Liên kết
+## 14. Liên kết
 
 - Parent: [03-phan-he-cong-no.md](../../03-phan-he-cong-no.md)
 - CF-02: [MAIN-CF-02](../MAIN-CF-02/)
@@ -434,7 +283,7 @@ interface APScheduleResponse {
 
 ---
 
-## §13 I18N Keys
+## §15 I18N Keys
 
 > SoT: `i18n/vi.json` + `i18n/en.json` (50 keys). Đã review i18n business-grade (2026-10-07):
 > DPO = "Số ngày phải trả bình quân" (không "kỳ trả nợ"); bucket là **ngày quá hạn** (DPd);

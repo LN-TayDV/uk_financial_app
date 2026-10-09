@@ -70,8 +70,6 @@ khóa**.
 │                                                                      │
 │ [Trang 1/1]                                                         │
 │                                                                      │
-├─────────────────────────────────────────────────────────────────────┤
-│ [NAV Trang chủ] [PRI Chạy dự báo] [SEC Lưu] [DES Khóa] [Xuất]      │
 └─────────────────────────────────────────────────────────────────────┘
 
 MODALS:
@@ -399,84 +397,11 @@ Nếu UI cần một item mà step-2 §6.6.1 chưa có → `DOMAIN_GAP`.
 
 ---
 
-## §13 I18N Keys
-
-| Key | Label |
-|---|---|
-| CAS002_1 | Kỳ dự báo |
-| CAS002_2 | Kịch bản |
-| CAS002_3 | Chạy |
-| CAS002_4 | Lưu |
-| CAS002_5 | Khóa |
-| CAS002_6 | Xuất |
-| CAS002_7 | Cảnh báo |
-|CAS002_8|Dữ liệu Công nợ|
-| CAS002_9 | Trang chủ |
-| CAS002_10 | Biểu đồ số dư + ngưỡng |
-| CAS002_11 | Tóm tắt |
-| CAS002_12 | Bảng 13 tuần |
-| CAS002_13 | Thực tế 12 tháng |
-| CAS002_14 | Số dư đầu kỳ |
-| CAS002_15 | Tổng thu dự kiến |
-| CAS002_16 | Tổng chi dự kiến |
-| CAS002_17 | Số dư cuối dự kiến |
-| CAS002_18 | Ngày chạm ngưỡng |
-| CAS002_19 | Thiếu hụt lớn nhất |
-| CAS002_20 | Ngưỡng an toàn |
-| CAS002_21 | Phiên bản |
-| CAS002_22 | Đẩy cảnh báo về Trang chủ |
-| CAS002_23 | Đang phát |
-| CAS002_24 | Nháp |
-| CAS002_25 | Chạy dự báo |
-| CAS002_26 | Lưu phiên bản |
-| CAS002_27 | Mở khóa |
-| CAS002_28 | So sánh 2 phiên bản |
-| CAS002_29 | Xuất báo cáo |
-| CAS002_30 | Cài đặt kịch bản |
-| CAS002_31 | Giải thích |
-| CAS002_32 | Xem trên Trang chủ |
-| CAS002_33 | Chưa có kịch bản |
-| CAS002_34 | Thiếu AR/AP |
-| CAS002_35 | Dưới ngưỡng |
-
 ---
 
 ## 14. Liên kết
 
-| Key | Label |
-|---|---|
-| CAS002_1 | Kỳ dự báo |
-| CAS002_2 | Kịch bản |
-| CAS002_3 | Chạy |
-| CAS002_4 | Lưu |
-| CAS002_5 | Khóa |
-| CAS002_6 | Xuất |
-| CAS002_7 | Cảnh báo |
-|CAS002_8|Dữ liệu Công nợ|
-| CAS002_9 | Trang chủ |
-| CAS002_10 | Biểu đồ số dư + ngưỡng |
-| CAS002_11 | Tóm tắt |
-| CAS002_12 | Bảng 13 tuần |
-| CAS002_13 | Thực tế 12 tháng |
-| CAS002_14 | Số dư đầu kỳ |
-| CAS002_15 | Tổng thu dự kiến |
-| CAS002_16 | Tổng chi dự kiến |
-| CAS002_17 | Số dư cuối dự kiến |
-| CAS002_18 | Ngày chạm ngưỡng |
-| CAS002_19 | Thiếu hụt lớn nhất |
-| CAS002_20 | Ngưỡng an toàn |
-| CAS002_21 | Phiên bản |
-| CAS002_22 | Đẩy cảnh báo về Trang chủ |
-| CAS002_23 | Đang phát |
-| CAS002_24 | Nháp |
-| CAS002_25 | Chạy dự báo |
-| CAS002_26 | Lưu phiên bản |
-| CAS002_27 | Mở khóa |
-| CAS002_28 | So sánh 2 phiên bản |
-| CAS002_29 | Xuất báo cáo |
-| CAS002_30 | Cài đặt kịch bản |
-| CAS002_31 | Giải thích |
-| CAS002_32 | Xem trên Trang chủ |
-| CAS002_33 | Chưa có kịch bản |
-| CAS002_34 | Thiếu AR/AP |
-| CAS002_35 | Dưới ngưỡng |
+- Parent: [01-phan-he-dong-tien.md](../../01-phan-he-dong-tien.md)
+- CF-01: [CAS-001](../001/a/SPEC.md) — bảng điều khiển dòng tiền (số dư đầu kỳ)
+- SET-CF-02: [CAS-102](../102/a/SPEC.md) — cài đặt kịch bản / ngưỡng an toàn
+- HOME: alert E2 (`HomeAlertPayload`, xem §8.2)

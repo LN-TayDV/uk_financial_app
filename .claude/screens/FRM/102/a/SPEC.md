@@ -29,7 +29,7 @@ Chạy thử công thức với giá trị biến — so sánh kỳ vọng PASS/
 
 ## 4. Bố cục (wire)
 
-> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: **SDL-A** (Master List + Detail) với zones Z-CMD / Z-SUB(Grid) / Z-WORK(Form).
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: **SDL-A** (Master List + Detail) với zones Z-CMD / Z-SUB(Grid) / Z-WORK(Form). Phù hợp vì màn hình dạng test suite: danh sách test case (Z-SUB) → chọn/select và chạy trên form test (Z-WORK), commands ở Z-CMD (R05,R06,R07,R08).
 
 ```
 ┌─ Z-CMD ────────────────────────────────────────────────────────────────────────┐
@@ -37,8 +37,8 @@ Chạy thử công thức với giá trị biến — so sánh kỳ vọng PASS/
 ├─────────────────────────────────────────────────────────────────────────────────┤
 │ Z-SUB:                                                                        │
 │ ┌─ Grid: Tên case | Kỳ vọng | Dung sai | Trạng thái | [Chạy] [Xóa]          │ │
-│ │ {Test Case 1}  | 12.0%  | ±0.5%  | PASS ✓  | [ ]  │ │
-│ │ {Test Case 2}  | 8.5%   | ±1.0%  | FAIL  │ [ ]  │ │
+│ │ ○ {Test Case 1}  | 12.0%  | ±0.5%  | PASS ✓  | [ ]  │ │
+│ │ ● {Test Case 2}  | 8.5%   | ±1.0%  | FAIL  │ [ ]  │ │
 │ └──────────────────────────────────────────────────────────────────────────────┘ │
 │ Z-WORK:                                                                       │
 │ ┌─ SECTION 1: CHỌN CÔNG THỨC ────────────────────────────────────────────────┐ │
@@ -60,6 +60,26 @@ Chạy thử công thức với giá trị biến — so sánh kỳ vọng PASS/
 │ └─────────────────────────────────────────────────────────────────────────────┘ │
 └─────────────────────────────────────────────────────────────────────────────────┘
 ```
+
+**Giải thích zones:**
+
+- **Z-CMD** (TOP): Commands cấp cao của task - navigation, chạy batch toàn bộ suite, so sánh outputs lịch sử. Theo R06 full-screen CMD TOP; thứ tự [NAV] [SEC/PRI...] hợp lý.
+- **Z-SUB** (LEFT/CENTER): Subject zone chứa test suite grid (danh sách test case) - subject selection (R08). Single selection → load test case vào form (R29). [Chạy]/[Xóa] per-row actions (row-level) - ưu tiên action screen-level trong Z-CMD khi áp dụng, nhưng per-row cũng hợp lý cho thao tác nhanh trên test case cụ thể.
+- **Z-WORK** (CENTER/RIGHT): Work zone - form cấu hình test (SECTION 1-3), kết quả (SECTION 4), trace (SECTION 5). Đây là work chính của user.
+- **Z-AUX**: Không dùng.
+
+**Thứ tự ưu tiên thị giác & lý do bố trí:**
+
+1. **Z-CMD (TOP)**: Commands rõ ràng - xác định context (Test env) và global actions.
+2. **Z-SUB (TOP-MID)**: Test suite grid ngay trên - quick overview trạng thái PASS/FAIL, chọn case để chỉnh sửa.
+3. **Z-WORK (BOTTOM-MID)**: Form + kết quả + log chi tiết - user cần tập trung vào test đang chọn/chạy. Sectioning rõ ràng, theo thứ tự nhập → chạy → kết quả → log.
+
+**Quan hệ:**
+
+- Select row Z-SUB → EDIT_MODE, prefill SECTION 2-3 (R29). Result/log update sau khi chạy.
+- `[Chạy thử]` Z-WORK → RUNNING → RESULT (update SECTION 4,5, trạng thái row Z-SUB).
+- `[Chạy batch]` Z-CMD → BATCH_RUN, cập nhật nhiều row.
+- `[Lưu test case]` → save to suite, refresh Z-SUB grid.
 
 **ALGO Mapping in Wireframe:**
 
@@ -445,4 +465,4 @@ interface TestHistoryDTO {
 - **FORM-02**: [MAIN-FORM-02.md](../MAIN-FORM-02/)
 - **Entity design**: [entity/design.md](./entity/design.md)
 - **Domain design**: [domain/design.md](./domain/design.md)
-- **Use cases**: [domain/usecase/UC-FRM-105.md](./domain/usecase/UC-FRM-105.md), [UC-FRM-106.md](./domain/usecase/UC-FRM-106.md), [UC-FRM-107.md](./domain/usecase/UC-FRM-107.md), [UC-FRM-108.md](./domain/usecase/UC-FRM-108.md)
+- **Use cases**: [domain/usecase/UC-FRM-006.md](./domain/usecase/UC-FRM-006.md) (as present); canonical use cases referenced in `domain/design.md` §6.2 (UC-FRM-105/106/107/108)

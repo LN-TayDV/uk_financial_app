@@ -308,10 +308,6 @@ interface CashPositionSummaryDto {
 
 ## 8. Trạng thái Empty / Error
 
----
-
-## 8. Trạng thái Empty / Error
-
 | State | Điều kiện | Message |
 |---|---|---|
 | Loading | state === LOADING | Skeleton 4 rows |
@@ -330,14 +326,6 @@ interface CashPositionSummaryDto {
 | `ARItemFullySettled` | Applied closes invoice | APA-001 (close item) |
 | `ARItemPartiallySettled` | Partial payment | APA-001 (update openAmount) |
 | `ReceiptFullyApplied` | All lines applied | ACC-001 (cash inflow) |
-
----
-
-## 10. i18n Keys
-
-Pattern: `APA003_{section}_{item}`
-
-Sections: `kpi`, `tab`, `table`, `modal`, `form`, `state`, `action`, `status`, `badge`
 
 ---
 
@@ -370,7 +358,7 @@ Sections: `kpi`, `tab`, `table`, `modal`, `form`, `state`, `action`, `status`, `
 
 ---
 
-## 14. Cần bổ sung? (review)
+## 13. Cần bổ sung? (review)
 
 | # | Thiếu                              | Mức | Đề xuất                              |
 |---|------------------------------------|:---:|---------------------------------------|
@@ -383,7 +371,7 @@ Sections: `kpi`, `tab`, `table`, `modal`, `form`, `state`, `action`, `status`, `
 
 ---
 
-## §13 I18N Keys
+## §14 I18N Keys
 
 | Key | Label |
 |---|---|

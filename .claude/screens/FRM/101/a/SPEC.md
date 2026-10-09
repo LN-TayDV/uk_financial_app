@@ -29,7 +29,7 @@
 
 ## 4. Bố cục (wire)
 
-> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: **SDL-A** (Master List + Detail) với zones Z-CMD / Z-SUB(Grid) / Z-WORK(Form).
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: **SDL-A** (Master List + Detail) với zones Z-CMD / Z-SUB(Grid) / Z-WORK(Form). Phù hợp vì màn hình dạng Master-Detail CRUD: danh sách biến (Z-SUB) → chọn subject rồi thao tác trên subject đó trong form (Z-WORK), command level ở Z-CMD (R05, R06, R07).
 
 ```
 ┌─ Z-CMD ────────────────────────────────────────────────────────────────────────┐
@@ -40,9 +40,9 @@
 │ │ Loại [▼____]   Nguồn [▼____]   Tìm kiếm [________________] [RUN Filter]    │ │
 │ └─────────────────────────────────────────────────────────────────────────────┘ │
 │ ┌─ Grid: Mã biến | Tên hiển thị | Kiểu | Nguồn | Đơn vị | Công thức | Giá trị hiện tại | Kỳ hiện tại │ │
-│ │ □ {DoanhThu}  | Doanh thu    | Số   | BCTC  | VND    | —         | 1,000          | 2024        │ │
-│ │ □ {LNST}      | Lợi nhuận ST | Tiền | BCTC  | VND    | —         | 200            | 2024        │ │
-│ │ □ {CA}        | Tài sản ngắn  | Số   | BCTC  | VND    | —         | 500            | 2024        │ │
+│ │ ○ {DoanhThu}  | Doanh thu    | Số   | BCTC  | VND    | —         | 1,000          | 2024        │ │
+│ │ ● {LNST}      | Lợi nhuận ST | Tiền | BCTC  | VND    | —         | 200            | 2024        │ │
+│ │ ○ {CA}        | Tài sản ngắn  | Số   | BCTC  | VND    | —         | 500            | 2024        │ │
 │ └──────────────────────────────────────────────────────────────────────────────┘ │
 │ Z-WORK (Form thêm/sửa - slide-in hoặc bottom panel):                           │
 │ ┌─ Mã biến* [____]  Tên hiển thị* [________]  Kiểu* [▼____]  Nguồn* [▼____]   │ │
@@ -50,6 +50,25 @@
 │ └─ [Hủy] [Lưu] ────────────────────────────────────────────────────────────────┘ │
 └─────────────────────────────────────────────────────────────────────────────────┘
 ```
+
+**Giải thích zones:**
+
+- **Z-CMD** (TOP): Chứa hành động cấp cao của task - navigation quay lại, tiêu đề màn hình, command chính `[PRI Thêm biến]`. Theo SDL R06: command ở vùng trên (full-screen). Thứ tự [NAV] [PRI] tuân thủ hierarchy Command trước Action.
+- **Z-SUB** (LEFT/CENTER): Subject zone chứa danh sách biến (Master list) + bộ lọc. Đây là vùng chọn subject trước khi thao tác (SDL R08: Subject → Work). Filter thuộc Work context phục vụ việc lọc danh sách (R27: Search/filter thuộc Work khi phục vụ Work).
+- **Z-WORK** (CENTER/RIGHT): Work zone chứa form chi tiết (Detail) cho tạo mới/chỉnh sửa biến. Đây là khu vực người dùng thực hiện công việc chính.
+- **Z-AUX**: Không sử dụng trong màn hình này (có thể mở rộng sau nếu cần search-run nâng cao).
+
+**Thứ tự ưu tiên thị giác & lý do bố trí:**
+
+1. **Z-CMD (TOP)**: Command rõ ràng ngay khi nhìn vào màn hình - xác định context task (Quản lý Biến số) và hành động chính có thể thực hiện.
+2. **Z-SUB (TOP-MID)**: Filter ngay trên grid để người dùng thu hẹp scope trước khi chọn item, sau đó grid hiển thị master list rõ ràng.
+3. **Z-WORK (BOTTOM/MID)**: Form detail xuất hiện khi cần (slide-in/bottom panel) - không che khuất master list hoàn toàn, vẫn giữ ngữ cảnh Subject→Work.
+
+**Quan hệ giữa các thành phần:**
+
+- Selection trong Z-SUB grid → chuyển sang EDIT_MODE, bind dữ liệu vào Z-WORK form (R29: Single selection → Load/Edit).
+- Click `[PRI Thêm biến]` (Z-CMD) → CREATE_MODE, clear form Z-WORK.
+- `[PRI Lưu]`/[Hủy] (Z-WORK) → quay về LOADED state, refresh grid Z-SUB.
 
 **ALGO Mapping in Wireframe:**
 
@@ -69,9 +88,9 @@
 | Grid: Kỳ hiện tại column | ALGO-FRM101-012 | VariableDTO.kyHienTai |
 | Form: Mã biến input | ALGO-FRM101-013 | CreateVariableCommand.maBienSo |
 | Form: Tên hiển thị input | ALGO-FRM101-014 | CreateVariableCommand.tenBienSo |
-| Form: Kiểu input | ALGO-FRM101-015 | CreateVariableCommand.loaiBienSo |
-| Form: Nguồn input | ALGO-FRM101-016 | CreateVariableCommand.nguonDuLieu |
-| Form: Đơn vị input | ALGO-FRM101-017 | CreateVariableCommand.donVi |
+| Form: Kiểu select | ALGO-FRM101-015 | CreateVariableCommand.loaiBienSo |
+| Form: Nguồn select | ALGO-FRM101-016 | CreateVariableCommand.nguonDuLieu |
+| Form: Đơn vị select | ALGO-FRM101-017 | CreateVariableCommand.donVi |
 | Form: Công thức input | ALGO-FRM101-018 | CreateVariableCommand.congThucNguon |
 | Form: Mô tả input | ALGO-FRM101-019 | CreateVariableCommand.moTa |
 | Thêm biến btn | ALGO-FRM101-020 | Create mode |
@@ -385,4 +404,4 @@ interface RefreshResult {
 - **DATA-02**: [MAIN-DATA-02.md](../MAIN-DATA-02/)
 - **Entity design**: [entity/design.md](./entity/design.md)
 - **Domain design**: [domain/design.md](./domain/design.md)
-- **Use cases**: [domain/usecase/UC-FRM-101.md](./domain/usecase/UC-FRM-101.md), [UC-FRM-102.md](./domain/usecase/UC-FRM-102.md), [UC-FRM-103.md](./domain/usecase/UC-FRM-103.md), [UC-FRM-104.md](./domain/usecase/UC-FRM-104.md)
+- **Use cases**: [domain/usecase/UC-FRM-005.md](./domain/usecase/UC-FRM-005.md) (as present), refer to canonical UC-FRM-101/102/103/104 in `domain/design.md` §6.2

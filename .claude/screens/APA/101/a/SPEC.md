@@ -217,82 +217,6 @@ interface AgingBucketDto {
 
 ---
 
-## 9. API / DTO
-
-### 9.1 Request DTO
-
-```typescript
-interface PartnerListQuery {
-    query?: string;            // search by name
-    partnerType?: PartnerType; // CUSTOMER | SUPPLIER
-    page?: number;
-    size?: number;             // default 20
-}
-
-type PartnerType = 'CUSTOMER' | 'SUPPLIER';
-
-interface CreatePartnerInput {
-    name: string;               // max 200, unique per companyId + partnerType
-    partnerType: PartnerType;
-    creditLimit: Money;        // > 0, VND
-    paymentDays?: number;      // default 30, range 1–365
-    earlyDiscountRate?: number; // default 0, range 0–100
-    warningPct?: number;       // default 80, range 50–100
-}
-
-interface UpdatePartnerInput {
-    name?: string;
-    creditLimit?: Money;
-    paymentDays?: number;
-    earlyDiscountRate?: number;
-    warningPct?: number;
-}
-```
-
-### 9.2 Result DTO
-
-```typescript
-// Partner — Entity
-interface PartnerDto {
-    id: string;                  // UUID, auto-generated
-    companyId: string;
-    name: string;               // max 200, unique per companyId+partnerType
-    partnerType: PartnerType;
-    creditLimit: Money;         // > 0, VND
-    paymentDays: number;        // default 30, range 1–365
-    earlyDiscountRate: number;  // default 0, range 0–100
-    warningPct: number;        // default 80, range 50–100
-    createdAt: string;         // ISO datetime, auto
-    updatedAt: string;          // ISO datetime, auto
-}
-
-// PaginatedList<PartnerDto>
-interface PaginatedPartnerList {
-    items: PartnerDto[];
-    page: number;
-    size: number;
-    totalItems: number;
-    totalPages: number;
-}
-
-// AgingBucketDto — shared catalog (readonly)
-interface AgingBucketDto {
-    bucketId: string;   // CURRENT | PD1_30 | PD31_60 | PD61_90 | PD90P
-    label: string;     // User-facing label
-    minDays: number;    // inclusive
-    maxDays: number;    // -1 = no limit
-}
-
-// Canonical aging bucket set (shared with APA-001, APA-002):
-// CURRENT  — Trong hạn           (0, 0)
-// PD1_30   — Qua hạn 1-30 ngày   (1, 30)
-// PD31_60  — Qua hạn 31-60 ngày  (31, 60)
-// PD61_90  — Qua hạn 61-90 ngày  (61, 90)
-// PD90P    — Qua hạn trên 90 ngày (91, -1)
-```
-
----
-
 ## 10. API / dữ liệu (endpoint summary)
 
 ```
@@ -306,7 +230,7 @@ GET    /api/v1/aging-buckets                            → AgingBucketDto[] (re
 
 ---
 
-## 10. Empty / Error / Stale
+## 11. Empty / Error / Stale
 
 | State | Condition | Message (i18n key) |
 |---|---|---|
@@ -314,12 +238,6 @@ GET    /api/v1/aging-buckets                            → AgingBucketDto[] (re
 | Empty | `partners.length === 0` | `APA101_state_empty` |
 | No results | `query` filter returns 0 | `APA101_state_noResults` |
 | Error | `state === 'ERROR'` | `APA101_state_error` + Retry btn |
-
----
-
-## 11. I18N Keys
-
-Xem `i18n/vi.json` + `i18n/en.json`.
 
 ---
 
@@ -360,18 +278,7 @@ Xem `i18n/vi.json` + `i18n/en.json`.
 | 3 | Temporary credit limit | Out (P2) | Per research CL-05 |
 | 4 | Group/shared limit | Out (P2) | Per research CL-06 |
 
----
-
-## 15. Liên kết
-
-- Parent: [03-phan-he-cong-no.md](../../03-phan-he-cong-no.md)
-- Domain research: [credit-limit-management-research.md](../docs/credit-limit-management-research.md)
-- APAR-001: [APA/001/a/apa-001.html](../APA/001/a/apa-001.html) (shared AgingBucketStandard)
-- APAR-002: [APA/002/a/apa-002.html](../APA/002/a/apa-002.html) (shared AgingBucketStandard)
-
----
-
-## §13 I18N Keys
+## §14 I18N Keys
 
 | Key | Label |
 |---|---|
@@ -405,7 +312,7 @@ Xem `i18n/vi.json` + `i18n/en.json`.
 
 ---
 
-## §16. Liên kết
+## §15. Liên kết
 
 - Parent: [03-phan-he-cong-no.md](../../03-phan-he-cong-no.md)
 - Domain: [domain/design.md](./domain/design.md)

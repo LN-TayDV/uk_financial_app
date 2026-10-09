@@ -431,7 +431,7 @@ Drift % = max(|drift|) across all sectors
 
 ---
 
-## §13. Acceptance criteria (Given / When / Then)
+## §14. Acceptance criteria (Given / When / Then)
 
 ### AC-1: Portfolio selection triggers reload
 
@@ -528,7 +528,7 @@ And:    No item exists without this chain
 
 ---
 
-## §14. Review gaps
+## §15. Review gaps
 
 | Gap ID | Description | Owner |
 |--------|-------------|-------|
@@ -538,7 +538,7 @@ And:    No item exists without this chain
 
 ---
 
-## §15.1 — Domain Traceability
+## §16.1 — Domain Traceability
 
 | # | Screen Item                     | Type          | Domain Meaning                         | DTO Field / Source            | Use Case          | State     | Interaction |
 |---|---------------------------------|---------------|----------------------------------------|-------------------------------|-------------------|-----------|------------|
@@ -581,7 +581,7 @@ And:    No item exists without this chain
 
 ---
 
-## §15.2 — DDD-Node Trace
+## §16.2 — DDD-Node Trace
 
 | Screen Item         | R-node | Classification            | Notes |
 |---------------------|--------|---------------------------|-------|
@@ -599,7 +599,7 @@ And:    No item exists without this chain
 
 ---
 
-## §15.3 — Anti-Invention Gate
+## §16.3 — Anti-Invention Gate
 
 | Check                           | Status  | Evidence |
 |---------------------------------|---------|----------|
@@ -614,7 +614,7 @@ And:    No item exists without this chain
 
 ---
 
-## §16 — Canonical Checklist
+## §17 — Canonical Checklist
 
 | Check                                           | Status |
 |-------------------------------------------------|--------|
@@ -635,7 +635,7 @@ And:    No item exists without this chain
 
 ---
 
-## §17 — Damodaran BC Mapping
+## §18 — Damodaran BC Mapping
 
 | ANL-002 Concept        | Damodaran BC | BC Name                | Relevance |
 |------------------------|-------------|------------------------|-----------|
@@ -649,7 +649,7 @@ And:    No item exists without this chain
 
 ---
 
-## §18 — Damodaran Financial Reference
+## §19 — Damodaran Financial Reference
 
 > `SECONDARY AUTHORITY: uk-damodaran` — BC-6 (Relative Value) + BC-2 (Capital Structure) + BC-14 (Dividend Policy).
 
@@ -667,7 +667,7 @@ Each proposed trade follows from: overweight sector → sell to reduce exposure;
 
 ---
 
-## §19. Liên kết
+## §20. Liên kết
 
 - Parent: [ANL-001a](../001/a/SPEC.md)
 - Modal: [SET-ANL](../SET/ANL/a/SPEC.md) (chưa có — gap ANL002-GAP-01)
@@ -679,7 +679,7 @@ Each proposed trade follows from: overweight sector → sell to reduce exposure;
 
 ---
 
-## §20. Domain Evidence Status
+## §21. Domain Evidence Status
 
 | Concept              | Status             | Evidence |
 |----------------------|--------------------|----------|

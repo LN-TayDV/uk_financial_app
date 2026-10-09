@@ -29,11 +29,82 @@ Trang cài đặt tài khoản — cho phép người dùng cấu hình hạn m�
 | HOM-001  | Click tài khoản    | ACC-101  |
 | Deep-link | `/acc/settings?accountId=` | ACC-101 |
 
-## 4. Bố cục (wire)
+## 4. Bố cục (wireframe — SDL-A rút gọn: Settings Form)
 
-> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern hiện có: `| R-fin-R-02 (Settings Form)         |`.
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: **SDL-A rút gọn / T2** — Settings register: form + [PRI], ít delete (R05, R06, R07, R09). Phù hợp vì task = cấu hình hạn mức + thông báo trên 1 form, không có master list, không có batch.
 
-Trang settings với 2 phần: (1) Cài đặt hạn mức (deposit/withdraw limit inputs + warning), (2) Cài đặt thông báo (email/SMS toggles + threshold). Nút Lưu/Hủy ở footer.
+**Zone allocation (full-screen):**
+
+| Zone | ASCII Region | Content | SDL Rule |
+|------|--------------|---------|----------|
+| Z-CMD | Top | [NAV ←] [PRI Lưu cài đặt] [Cancel Hủy] | R06, R19-R24 |
+| Z-WORK | Center | Section 1: Cài đặt hạn mức · Section 2: Cài đặt thông báo | R07, R09 |
+| Z-AUX | — | Không dùng | — |
+
+```text
+┌─ Z-CMD ─────────────────────────────────────────────────────────┐
+│ [NAV ←]                    Tài khoản: 1234567890 - VietinBank   │
+│                                            [PRI Lưu cài đặt] [Hủy] │
+├─ Z-WORK ─────────────────────────────────────────────────────────┤
+│ ┌─ SECTION 1: CÀI ĐẶT HẠN MỨC ─────────────────────────────┐ │
+│ │ Hạn mức nạp hàng ngày (VND) *   [500.000.000          ]    │ │
+│ │ Hạn mức rút hàng ngày (VND) *   [250.000.000          ]    │ │
+│ │ ⚠ Hạn mức rút nên <= 50% hạn mức nạp                       │ │
+│ └────────────────────────────────────────────────────────────────┘ │
+│ ┌─ SECTION 2: CÀI ĐẶT THÔNG BÁO ─────────────────────────────┐ │
+│ │ Email khi có tiền vào        [⟷]                              │ │
+│ │ Email khi có tiền ra          [⟷]                              │ │
+│ │ Email khi số dư thay đổi lớn [⟷]                              │ │
+│ │ Ngưỡng thay đổi lớn (VND)    [100.000.000          ]          │ │
+│ │ SMS khi có tiền vào          [⟷]                              │ │
+│ │ SMS khi có tiền ra            [⟷]                              │ │
+│ └────────────────────────────────────────────────────────────────┘ │
+└────────────────────────────────────────────────────────────────────────┘
+```
+
+**Slot sheet:**
+
+| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule (R36-R39) |
+|------|------|-------|----------|------------------|------------------------|
+| accountContext | Z-CMD | display | — | M | always (read-only context) |
+| dailyDepositLimit | Z-WORK | [__] money | ✓ | M | enabled iff Account.status = ACTIVE (INV-SET-005) |
+| dailyWithdrawLimit | Z-WORK | [__] money | ✓ | M | enabled iff ACTIVE |
+| limitWarning | Z-WORK | display | — | L | shown when INV-SET-003 soft rule triggered |
+| emailOnDeposit | Z-WORK | [⟷] switch | — | S | enabled iff ACTIVE |
+| emailOnWithdraw | Z-WORK | [⟷] switch | — | S | enabled iff ACTIVE |
+| emailOnLargeBalanceChange | Z-WORK | [⟷] switch | — | S | enabled iff ACTIVE |
+| largeBalanceThreshold | Z-WORK | [__] money | — | M | enabled iff emailOnLargeBalanceChange = ON |
+| smsOnDeposit | Z-WORK | [⟷] switch | — | S | enabled iff ACTIVE |
+| smsOnWithdraw | Z-WORK | [⟷] switch | — | S | enabled iff ACTIVE |
+| saveBtn | Z-CMD | [PRI] | — | M | enabled when form valid (errors.isEmpty, R36) |
+| cancelBtn | Z-CMD | [Cancel] | — | S | always (revert to loaded values) |
+| backBtn | Z-CMD | [NAV] | — | S | always |
+
+**Binding sheet:**
+
+| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
+|------|-------|---------------|------------------|---------------|---------|
+| dailyDepositLimit | change | UI validation | INV-SET-001/006 check | valid/invalid | INV-SET-001/006 error |
+| dailyWithdrawLimit | change | UI validation | INV-SET-002/003/006 check | valid/invalid | INV-SET-002/003/006 error |
+| toggles | change | UI state | — | dirty | — |
+| largeBalanceThreshold | change | UI validation | INV-SET-004 check | valid/invalid | INV-SET-004 error |
+| saveBtn | click | UC-ACC-101 UpdateAccountSettings | AccountSettings update | saving → saved | success toast / INV-SET-005 banner |
+| cancelBtn | click | revert | — | loaded (pristine) | — |
+
+**Why this pattern:** Settings register cho 1 account — form-centric, không cần master list bên trái (T2). Toggle [⟷] cho ON/OFF notification prefs (R17). Limit inputs là money input width M (R10).
+
+**Exceptions:** Không có.
+
+**ALGO Mapping in Wireframe:**
+
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| accountContext | ALGO-011 | `AccountSettingsDto.accountId` |
+| dailyDepositLimit | ALGO-004 | `AccountSettingsDto.dailyDepositLimit` |
+| dailyWithdrawLimit | ALGO-004 | `AccountSettingsDto.dailyWithdrawLimit` |
+| email/SMS toggles | ALGO-004 | `AccountSettingsDto.notifications.*` |
+| largeBalanceThreshold | ALGO-004 | `AccountSettingsDto.notifications.largeBalanceThreshold` |
+| saveBtn | ALGO-004 | `PUT /api/acc/settings` → `UpdateSettingsResponse` |
 
 ## 5. Trường & control
 
@@ -112,24 +183,80 @@ interface UpdateSettingsRequest {
 
 ## 9. State Machine
 
-> Xem `domain/design.md` §7 Domain State (canonical state machine).
+```text
+INITIAL ──(mount)──► LOADING ──(GET /api/acc/settings OK)──► LOADED
+                                                                    │
+                                          ┌─(edit)──► DIRTY ─(click Lưu)─► SAVING
+                                          │                                        │
+                                          │                     ┌─(OK)──► SAVED ─(toast)─► LOADED
+                                          │                     └─(fail)─► ERROR ─(retry)─► SAVING
+                                          └─(click Hủy)──► LOADED (revert)
+LOADED/ERROR ──(Account.status ≠ ACTIVE)──► LOCKED (fields disabled, INV-SET-005 banner)
+```
 
----
+| State | Trigger | UI |
+|---|---|---|
+| `INITIAL` | Screen mount | Skeleton form |
+| `LOADING` | GET settings in-flight | Skeleton fields |
+| `LOADED` | Settings received | Form populated, pristine |
+| `DIRTY` | Any field changed | [PRI Lưu] enabled when valid |
+| `SAVING` | Click [PRI Lưu] | Spinner on button, form locked |
+| `SAVED` | PUT success | Success toast "Cài đặt đã được lưu", back to LOADED |
+| `ERROR` | GET/PUT failure | Error banner + Retry |
+| `LOCKED` | Account.status ≠ ACTIVE | All fields disabled, warning banner (INV-SET-005) |
 
-## 10. §36B — 10-Item Canonical Checklist
+## §36A — Domain Traceability
+
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
+> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
+> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
+
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
+
+**§36A items traced (from this SPEC's actual UI):**
+
+| # | Screen Item | Type | Domain Concept | DTO Field | Use Case | State(s) |
+|---|---|---|---|---|---|---|
+| 1 | pageTitle | display | Account settings title | — | — | LOADED |
+| 2 | accountContext | display | Account identity | `AccountSettingsDto.accountId` | — | LOADED |
+| 3 | dailyDepositLimit | input money | Daily deposit limit | `AccountSettingsDto.dailyDepositLimit` | UC-ACC-101 | LOADED/DIRTY |
+| 4 | dailyWithdrawLimit | input money | Daily withdraw limit | `AccountSettingsDto.dailyWithdrawLimit` | UC-ACC-101 | LOADED/DIRTY |
+| 5 | limitWarning | display | Soft rule warning | — | — | DIRTY (INV-SET-003) |
+| 6 | emailOnDeposit | switch | Notification pref | `notifications.emailOnDeposit` | UC-ACC-101 | LOADED/DIRTY |
+| 7 | emailOnWithdraw | switch | Notification pref | `notifications.emailOnWithdraw` | UC-ACC-101 | LOADED/DIRTY |
+| 8 | emailOnLargeBalanceChange | switch | Notification pref | `notifications.emailOnLargeBalanceChange` | UC-ACC-101 | LOADED/DIRTY |
+| 9 | largeBalanceThreshold | input money | Alert threshold | `notifications.largeBalanceThreshold` | UC-ACC-101 | LOADED/DIRTY |
+| 10 | smsOnDeposit | switch | Notification pref | `notifications.smsOnDeposit` | UC-ACC-101 | LOADED/DIRTY |
+| 11 | smsOnWithdraw | switch | Notification pref | `notifications.smsOnWithdraw` | UC-ACC-101 | LOADED/DIRTY |
+| 12 | saveBtn | button [PRI] | Save command | — | UC-ACC-101 | DIRTY → SAVING |
+| 13 | cancelBtn | button [Cancel] | Revert command | — | — | DIRTY |
+| 14 | backBtn | button [NAV] | Navigate back | — | — | LOADED |
+| 15 | inactiveWarning | banner | Account status gate | — | — | LOCKED (INV-SET-005) |
+| 16 | savingIndicator | spinner | Save in-flight | — | UC-ACC-101 | SAVING |
+| 17 | successToast | toast | Save success | — | UC-ACC-101 | SAVED |
+| 18 | errorState | banner | Load/save failure | — | UC-ACC-101 | ERROR |
+| 19 | loadingSkeleton | skeleton | Loading | — | — | LOADING |
+
+**Total: 19 items. Status: PASS (≥10).**
+
+## §36B — Canonical Checklist
 
 | # | Item | Status | Evidence |
 |---|------|--------|---------|
-| 1 | Bounded Context table with all 8 fields | PASS | §1: Account Management, Supporting, Transaction Script |
-| 2 | §36A Domain Traceability >= 20 rows | PASS | §9: 21 rows |
-| 3 | §36A DTO Field column filled | PASS | All 21 rows have DTO field or INV-SET reference |
-| 4 | §36A Domain Concept column filled | PASS | All 21 rows have domain concept |
-| 5 | §36A Business Meaning column filled | PASS | All 21 rows have Vietnamese business meaning |
-| 6 | §36A BC column filled | PASS | ACC-002a references in rows 2, 19 |
-| 7 | §10 Damodaran / Regulatory BC Mapping | PASS | §11: ACC domain; system limit = 5B VND; no Damodaran metrics |
-| 8 | §11 I18N keys >= 15 | PASS | §12: 26 keys |
-| 9 | §12 Liên kết (back links) | PASS | §13: parent (ACC-002a, HOM-001), downstream (NotificationService) |
-| 10 | §36B checklist itself present | PASS | This section |
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §36A: 19 rows |
+| 2 | §36A DTO Field column filled | PASS | All rows map to AccountSettingsDto or — |
+| 3 | §36A Use Case column filled | PASS | UC-ACC-101 on configurable items |
+| 4 | §4 SDL Pattern Decision (SDL-A rút gọn / T2) | PASS | §4 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-WORK) | PASS | §4 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
+| 7 | §4 Slot Sheet | PASS | §4 |
+| 8 | §4 Binding Sheet | PASS | §4 |
+| 9 | TypeScript DTO interfaces present | PASS | §7.1 / §7.2 |
+| 10 | State Machine present (≥3 states) | PASS | §9: 8 states |
+| 11 | §36D Damodaran / Regulatory BC Mapping | PASS | §11 |
+| 12 | I18N keys ≥15 with screen prefix | PASS | §13: 25 keys `ACC101_N` |
+| 13 | §14 Liên kết (back links) | PASS | §14: parent ACC-002a, HOM-001 |
+| 14 | §36B checklist itself present | PASS | This section |
 
 ## 11. §36D — Damodaran BC Mapping
 
@@ -142,40 +269,6 @@ interface UpdateSettingsRequest {
 | ACC | Account status check | ACTIVE required to save settings (INV-SET-005) | — | inactiveWarning |
 
 > **Note**: ACC-101 is a configuration/settings screen — no financial calculation formulas apply. Damodaran metrics (XIRR, CAGR, Sharpe, etc.) are not applicable. System maximum limit (5B VND) is a business constraint.
-
-## 12. §36E — I18N Keys
-
-| Key | Vietnamese | Notes |
-|---|---|---|
-| `acc_101_page_title` | Cài đặt tài khoản | Page header |
-| `acc_101_account_label` | Tài khoản | Account label |
-| `acc_101_limits_section` | Cài đặt hạn mức | Section header |
-| `acc_101_deposit_limit_label` | Hạn mức nạp hàng ngày (VND) | Field label |
-| `acc_101_withdraw_limit_label` | Hạn mức rút hàng ngày (VND) | Field label |
-| `acc_101_limit_warning` | Hạn mức rút nên <= 50% hạn mức nạp | Warning message |
-| `acc_101_notifications_section` | Cài đặt thông báo | Section header |
-| `acc_101_email_on_deposit` | Email khi có tiền vào | Toggle label |
-| `acc_101_email_on_withdraw` | Email khi có tiền ra | Toggle label |
-| `acc_101_email_on_large_balance` | Email khi số dư thay đổi lớn | Toggle label |
-| `acc_101_large_threshold_label` | Ngưỡng thay đổi lớn (VND) | Field label |
-| `acc_101_sms_on_deposit` | SMS khi có tiền vào | Toggle label |
-| `acc_101_sms_on_withdraw` | SMS khi có tiền ra | Toggle label |
-| `acc_101_btn_save` | Lưu cài đặt | Save button |
-| `acc_101_btn_cancel` | Hủy | Cancel button |
-| `acc_101_success_saved` | Cài đặt đã được lưu | Success toast |
-| `acc_101_error_deposit_positive` | Hạn mức nạp phải lớn hơn 0 | Validation error |
-| `acc_101_error_withdraw_positive` | Hạn mức rút phải lớn hơn 0 | Validation error |
-| `acc_101_error_threshold_positive` | Ngưỡng thông báo phải >= 0 | Validation error |
-| `acc_101_error_system_limit` | Vượt quá hạn mức hệ thống | Validation error |
-| `acc_101_warning_inactive` | Tài khoản không hoạt động — không thể sửa | Banner warning |
-| `acc_101_loading` | Đang tải cài đặt... | Loading state |
-| `acc_101_error_loading` | Không thể tải cài đặt | Error state |
-| `acc_101_error_save` | Không thể lưu cài đặt | Error state |
-| `acc_101_vnd_suffix` | VND | Currency suffix |
-
-**Total: 26 I18N keys. Target: >= 15. Status: PASS.**
-
----
 
 ## §13 I18N Keys
 

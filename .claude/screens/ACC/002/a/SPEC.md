@@ -307,23 +307,6 @@ INITIAL ──(mount)──► LOADING ──(GET account)──► LOADED
 
 ---
 
-## 15. State Machine
-
-```
-INITIAL ──(mount)──► LOADING ──(GET account)──► LOADED
-                                         │
-                                         └─(error)──► ERROR
-```
-
-| State | Trigger | UI |
-|---|---|---|
-| `INITIAL` | Screen mount | Skeleton |
-| `LOADING` | API in-flight | Skeleton |
-| `LOADED` | Account data received | Full content |
-| `ERROR` | API failure | Error banner + Retry |
-
----
-
 ## 16. Validation Rules
 
 | Rule | Message |
