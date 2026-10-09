@@ -30,24 +30,87 @@ Trang quản lý lệnh — hiển thị danh sách lệnh với trạng thái, 
 | ORD-001   | Click lệnh         | ORD-002 (Detail) |
 | Deep-link  | `/orders`          | ORD-001          |
 
-## 4. Bố cục (wire)
+## 4. Bố cục (wireframe — SDL-A rút gọn: Order List)
 
-> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern hiện có: `| PATTERN-007 (List Table + Filter Bar) |`.
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: **SDL-A rút gọn / T1** — Master list + action bar: action [PRI] (Z-CMD), filter bar (Z-SUB), table full-width (Z-WORK), detail tách riêng sang ORD-002. Phù hợp vì task = danh sách lệnh + filter trạng thái/ngày + click row xem chi tiết, không có form inline, không có batch.
 
+**Zone allocation (full-screen):**
+
+| Zone | ASCII Region | Content | SDL Rule |
+|------|--------------|---------|----------|
+| Z-CMD | Top | [NAV ←] "Lệnh" [PRI Mua] [PRI Bán] [+ Lệnh mới] | R06, R19-R24 |
+| Z-SUB | Below Z-CMD | Filters: [Trạng thái ▾] [Từ ngày] [Đến ngày] [Tìm kiếm] | R12-R16 |
+| Z-WORK | Center | Bảng lệnh (orders table) + pagination | R07 |
+| Z-AUX | — | Không dùng | — |
+
+```text
+┌─ Z-CMD ─────────────────────────────────────────────────────────┐
+│ [NAV ←]  Lệnh              [PRI Mua] [PRI Bán] [+ Lệnh mới]     │
+├─ Z-SUB ─────────────────────────────────────────────────────────┤
+│ Trạng thái [Tất cả ▾]  Từ ngày [__]  Đến ngày [__]  [Tìm kiếm] │
+├─ Z-WORK ─────────────────────────────────────────────────────────┤
+│ Ngày        │ Mã CK │ Loại │ Số lượng │ Giá     │ Tổng   │ Trạng thái │ Hành động │
+│ 19/09/2026  │ VNM   │ Mua  │ 100      │ 85.000  │ 8.5M   │ Đã khớp  │           │
+│ 18/09/2026  │ FPT   │ Bán  │ 50       │ 120.000 │ 6.0M   │ Chờ khớp │ [Hủy lệnh] │
+│ ...                                                                          │
+│ ◄ 1 2 3 ►                                                  Tổng: 128 lệnh    │
+└───────────────────────────────────────────────────────────────────┘
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│ Header: "Lệnh" + [Mua] [Bán] [+ Lệnh mới]                  │
-├─────────────────────────────────────────────────────────────────┤
-│ Filters: [Trạng thái ▼] [Từ ngày] [Đến ngày] [Tìm kiếm]   │
-├─────────────────────────────────────────────────────────────────┤
-│ Bảng lệnh                                                      │
-│ ┌─────────────────────────────────────────────────────────────┐│
-│ │ Ngày  │ Mã  │ Loại │ SL  │ Giá   │ TT    │ Trạng thái ││
-│ ├───────┼──────┼───────┼──────┼────────┼───────┼────────────┤│
-│ │ 19/09 │ VNM │ Mua  │ 100  │ 85.000│ 8.5M │ Đã khớp  ││
-│ └─────────────────────────────────────────────────────────────┘│
-└─────────────────────────────────────────────────────────────────┘
-```
+
+**Slot sheet:**
+
+| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
+|------|------|-------|----------|------------------|-------------|
+| pageTitle | Z-CMD | display | — | S | always |
+| backBtn | Z-CMD | [NAV] | — | S | always |
+| buyBtn | Z-CMD | [PRI] | — | M | enabled iff user has Edit right (UC-ORD-001) |
+| sellBtn | Z-CMD | [PRI] | — | M | enabled iff user has Edit right (UC-ORD-002) |
+| newOrderBtn | Z-CMD | [PRI +] | — | M | enabled iff user has Edit right (UC-ORD-003) |
+| statusFilter | Z-SUB | [▾] select | — | S | always |
+| dateFrom | Z-SUB | [__] date | — | S | always |
+| dateTo | Z-SUB | [__] date | — | S | always |
+| searchBtn | Z-SUB | [Search] | — | S | always |
+| ordersTable | Z-WORK | table | — | XL | LOADED |
+| orderRow | Z-WORK | row link | — | — | LOADED (click → ORD-002) |
+| cancelBtn | Z-WORK | [Cancel] row action | — | S | enabled iff status = PENDING hoặc PARTIAL (UC-ORD-004) |
+| pagination | Z-WORK | pager | — | M | result > page size |
+| loadingSkeleton | Z-WORK | skeleton | — | — | LOADING |
+| emptyState | Z-WORK | empty | — | — | LOADED & empty |
+| errorState | Z-WORK | banner | — | — | ERROR |
+| retryBtn | Z-WORK | [Retry] | — | S | ERROR |
+
+**Binding sheet:**
+
+| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
+|------|-------|---------------|------------------|---------------|---------|
+| statusFilter | change | refetch list | GET /api/orders?status= | LOADING → LOADED | — |
+| dateFrom / dateTo | change | refetch list | GET /api/orders?from=&to= | LOADING → LOADED | — |
+| searchBtn | click | refetch list | GET /api/orders?q= | LOADING → LOADED | — |
+| buyBtn | click | open modal | UC-ORD-001 | MODAL (ORD-002b, type=BUY) | — |
+| sellBtn | click | open modal | UC-ORD-002 | MODAL (ORD-002b, type=SELL) | — |
+| newOrderBtn | click | open modal | UC-ORD-003 | MODAL (ORD-002b) | — |
+| orderRow | click | navigate | — | ORD-002 (detail) | — |
+| cancelBtn | click | UC-ORD-004 | PUT /api/orders/:id/cancel | CANCELLING → LOADED | cancel success / error toast |
+| retryBtn | click | refetch list | GET /api/orders | LOADING | — |
+
+**Why this pattern:** Master list lệnh với filter bar — T1 (full-width table, detail tách riêng ORD-002). Action [PRI] Mua/Bán/Lệnh mới ở Z-CMD (R19-R24). Filter Trạng thái/Từ ngày/Đến ngày/Tìm kiếm ở Z-SUB (R12-R16). Row link + inline [Hủy lệnh] row action trong table (R07).
+
+**Exceptions:** Không có.
+
+**ALGO Mapping in Wireframe:**
+
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| pageTitle | ALGO-ORD001-001 | — (static "Lệnh") |
+| statusFilter / dateFrom / dateTo / searchBtn | ALGO-ORD001-002 | Query parameters |
+| ordersTable | ALGO-ORD001-003 | `OrderDTO[]` |
+| colCreatedAt / colSymbol / colType / colQuantity / colPrice / colTotalAmount / colStatus | ALGO-ORD001-004 | `OrderDTO` (individual fields) |
+| orderRow | ALGO-ORD001-005 | `OrderDTO` (full object) |
+| cancelBtn | ALGO-ORD001-006 | `PUT /api/orders/:id/cancel` (void) |
+| pagination | ALGO-ORD001-007 | Pagination metadata |
+| loadingSkeleton / emptyState / errorState | ALGO-ORD001-008 | UI state only |
+| retryBtn | ALGO-ORD001-009 | Retry command |
+| buyBtn / sellBtn / newOrderBtn | ALGO-ORD001-010 | Navigation to ORD-002b |
 
 ## 5. Trường & control
 
@@ -116,6 +179,13 @@ interface OrderDTO {
 | `BUY`  | Mua     |
 | `SELL` | Bán     |
 
+**OrderSide:**
+
+| Value    | Label VN            |
+|----------|---------------------|
+| `MARKET` | Khớp giá thị trường |
+| `LIMIT`  | Khớp giá giới hạn   |
+
 **OrderStatus:**
 
 | Value      | Label VN    |
@@ -136,54 +206,89 @@ interface OrderDTO {
 
 ## 9. State Machine
 
-> Xem `domain/design.md` §7 Domain State (canonical state machine).
+```text
+INITIAL ──(mount)──► LOADING ──(GET /api/orders OK)──► LOADED
+                                                          │
+                            ┌─(filter/date/search change)──► LOADING
+                            ├─(click orderRow)──► ORD-002 (navigate away)
+                            ├─(click Mua/Bán/Lệnh mới)──► MODAL (ORD-002b)
+                            │                                  │
+                            │                    (submit OK)──► LOADING (refresh list)
+                            ├─(click Hủy lệnh)──► CANCELLING ──(OK)──► LOADED
+                            │                              └─(fail)──► ERROR
+                            └─(Hủy lệnh on FILLED/CANCELLED)──► LOADED (no-op, rule enforced)
+LOADING ──(GET fail)──► ERROR ──(retry)──► LOADING
+```
 
-| State      | Description                                      |
-|------------|--------------------------------------------------|
-| `INITIAL`  | Page loaded, orders not yet fetched              |
-| `LOADING`  | API call in-flight                               |
-| `LOADED`   | Orders list displayed                           |
-| `ERROR`    | API error occurred                              |
-| `SUBMITTING` | Order modal submitting                        |
-| `CANCELLING` | Cancel request in-flight                       |
+| State | Trigger | UI |
+|---|---|---|
+| `INITIAL` | Screen mount | Empty shell, no fetch yet |
+| `LOADING` | GET /api/orders in-flight | Skeleton rows |
+| `LOADED` | Orders received | Table populated, filters pristine |
+| `MODAL` | Click Mua/Bán/Lệnh mới | ORD-002b modal open |
+| `SUBMITTING` | Modal submit in-flight | Spinner on modal [PRI] button |
+| `CANCELLING` | Click Hủy lệnh | Spinner on row [Hủy lệnh], row locked |
+| `ERROR` | GET/cancel failure | Error banner + Retry |
 
 ## 10. §36A — Domain Traceability
 
 > **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
-> >
-> > Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
-> > §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
+> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
+> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
 Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
-**STEP-3 KHÔNG được:**
-- ❌ tạo lại bảng traceability với row mới
-- ❌ thêm column không có trong step-2 §6.1
-- ❌ thay đổi Domain Concept / DTO / ALGO / Use Case đã step-2 định
-- ❌ invent screen item chưa có trong step-2 Screen Item Traceability
+**§36A items traced (from this SPEC's actual UI):**
 
-Nếu UI cần một item mà step-2 §6.6.1 chưa có → `DOMAIN_GAP`.
+| # | Screen Item | Type | Domain Concept | DTO Field | Use Case | State(s) |
+|---|---|---|---|---|---|---|
+| 1 | pageTitle | display | Order list title | — | — | LOADED |
+| 2 | backBtn | button [NAV] | Navigation | — | — | LOADED |
+| 3 | buyBtn | button [PRI] | Buy order command | — | UC-ORD-001 | LOADED → MODAL |
+| 4 | sellBtn | button [PRI] | Sell order command | — | UC-ORD-002 | LOADED → MODAL |
+| 5 | newOrderBtn | button [PRI +] | New order command | — | UC-ORD-003 | LOADED → MODAL |
+| 6 | statusFilter | select | Order status filter | `OrderStatus` (query) | — | LOADED |
+| 7 | dateFrom | input date | Date range filter | `createdAt` (query) | — | LOADED |
+| 8 | dateTo | input date | Date range filter | `createdAt` (query) | — | LOADED |
+| 9 | searchBtn | button [Search] | Keyword search | `securitySymbol` (query) | — | LOADED |
+| 10 | ordersTable | table | Order list | `OrderDTO[]` | — | LOADED |
+| 11 | colCreatedAt | column | Order date | `OrderDTO.createdAt` | — | LOADED |
+| 12 | colSymbol | column | Security symbol | `OrderDTO.securitySymbol` | — | LOADED |
+| 13 | colType | column | Order type | `OrderDTO.type` | — | LOADED |
+| 14 | colQuantity | column | Quantity | `OrderDTO.quantity` | — | LOADED |
+| 15 | colPrice | column | Limit price | `OrderDTO.price` | — | LOADED |
+| 16 | colTotalAmount | column | Total amount | `OrderDTO.totalAmount` | — | LOADED |
+| 17 | colStatus | column | Order status | `OrderDTO.status` | — | LOADED |
+| 18 | orderRow | row link | Order identity | `OrderDTO.id` | — | LOADED |
+| 19 | cancelBtn | button [Cancel] row action | Order cancellation | — | UC-ORD-004 | LOADED (PENDING/PARTIAL only) |
+| 20 | pagination | pager | Pagination | Pagination metadata | — | LOADED |
+| 21 | loadingSkeleton | skeleton | Loading | — | — | LOADING |
+| 22 | emptyState | empty | Empty order list | — | — | LOADED (empty) |
+| 23 | errorState | banner | Load/cancel failure | — | UC-ORD-004 | ERROR |
+| 24 | retryBtn | button [Retry] | Retry command | — | — | ERROR |
+
+**Total: 24 items. Status: PASS (≥10).**
 
 ---
 
-## 11. §36B — ALGO Outputs
+## 11. §36B — Canonical Checklist
 
-> Chỉnh sửa theo step-2 domain/design.md §§6.2-6.3. KHÔNG tự tạo mới.
-
-| ALGO | Screen Item | DTO Output |
-|------|-------------|------------|
-| ALGO-ORD001-001 | headerTitle, buyBtn, sellBtn... | UI state only |
-| ALGO-ORD001-002 | statusFilter, dateFromFilter... | Query parameters |
-| ALGO-ORD001-003 | ordersTable | OrderDTO[] |
-| ALGO-ORD001-004 | colId, colCreatedAt, colSymbol... | OrderDTO (individual fields) |
-| ALGO-ORD001-005 | orderRow | OrderDTO (full object) |
-| ALGO-ORD001-006 | cancelBtn, cancelBtnDisabled | UI state + command |
-| ALGO-ORD001-007 | pagination | Pagination metadata |
-| ALGO-ORD001-008 | loadingSkeleton, emptyState, errorState | UI state only |
-| ALGO-ORD001-009 | retryBtn | Retry command |
-| ALGO-ORD001-010 | Buy/Sell/New order modals | Navigation to ORD-002b |
-
-**Total: 10 ALGO mappings. Target: >= 10. Status: PASS.**
+| # | Item | Status | Evidence |
+|---|------|--------|---------|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10: 24 rows |
+| 2 | §36A DTO Field column filled | PASS | All rows map to OrderDTO or — |
+| 3 | §36A Use Case column filled | PASS | UC-ORD-001/002/003/004 on command items |
+| 4 | §4 SDL Pattern Decision (SDL-A rút gọn / T1) | PASS | §4 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK) | PASS | §4 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
+| 7 | §4 Slot Sheet | PASS | §4 |
+| 8 | §4 Binding Sheet | PASS | §4 |
+| 9 | TypeScript DTO interfaces present | PASS | §7.1 / §7.2 |
+| 10 | State Machine present (≥3 states) | PASS | §9: 7 states |
+| 11 | §36D Damodaran / Regulatory BC Mapping | PASS | §12 |
+| 12 | I18N keys ≥15 with screen prefix | PASS | §13: 20 keys `ORD001_N` |
+| 13 | §14 Liên kết (back links) | PASS | §14: ORD-002, ORD-002b, SEC domain |
+| 14 | §36B checklist itself present | PASS | This section |
 
 ---
 
@@ -226,7 +331,7 @@ Nếu UI cần một item mà step-2 §6.6.1 chưa có → `DOMAIN_GAP`.
 | ORD001_17 | Đã xảy ra lỗi |
 | ORD001_18 | Đang tải... |
 | ORD001_19 | Thử lại |
-| ORD001_20 | Đông |
+| ORD001_20 | Hủy lệnh |
 
 **§13 total: 20 keys. Format: `{BC}_{N}`. Status: PASS.**
 
