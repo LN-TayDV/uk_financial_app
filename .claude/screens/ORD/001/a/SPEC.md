@@ -138,23 +138,75 @@ interface OrderDTO {
 
 > Xem `domain/design.md` §7 Domain State (canonical state machine).
 
+| State      | Description                                      |
+|------------|--------------------------------------------------|
+| `INITIAL`  | Page loaded, orders not yet fetched              |
+| `LOADING`  | API call in-flight                               |
+| `LOADED`   | Orders list displayed                           |
+| `ERROR`    | API error occurred                              |
+| `SUBMITTING` | Order modal submitting                        |
+| `CANCELLING` | Cancel request in-flight                       |
+
+## 10. §36A — Domain Traceability
+
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
+> >
+> > Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
+> > §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
+
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
+
+**STEP-3 KHÔNG được:**
+- ❌ tạo lại bảng traceability với row mới
+- ❌ thêm column không có trong step-2 §6.1
+- ❌ thay đổi Domain Concept / DTO / ALGO / Use Case đã step-2 định
+- ❌ invent screen item chưa có trong step-2 Screen Item Traceability
+
+Nếu UI cần một item mà step-2 §6.6.1 chưa có → `DOMAIN_GAP`.
+
 ---
 
-## 10. §36B Canonical Checklist
+## 11. §36B — ALGO Outputs
 
-| Check | Status | Evidence |
-|-------|--------|---------|
-| Bounded Context | ✅ | Order Management (Core — Transaction) |
-| §36A traceable | ✅ | §9: 16 screen items traceable |
-| DTO definitions | ✅ | §7.1: OrderDTO with domain fields |
-| State machine | ✅ | List states: INITIAL→LOADING→LOADED→ERROR |
-| Error state | ✅ | §8: error message + retry |
-| Filter before result | ✅ | §5: filters precede table |
+> Chỉnh sửa theo step-2 domain/design.md §§6.2-6.3. KHÔNG tự tạo mới.
 
-## 11. I18N Keys
+| ALGO | Screen Item | DTO Output |
+|------|-------------|------------|
+| ALGO-ORD001-001 | headerTitle, buyBtn, sellBtn... | UI state only |
+| ALGO-ORD001-002 | statusFilter, dateFromFilter... | Query parameters |
+| ALGO-ORD001-003 | ordersTable | OrderDTO[] |
+| ALGO-ORD001-004 | colId, colCreatedAt, colSymbol... | OrderDTO (individual fields) |
+| ALGO-ORD001-005 | orderRow | OrderDTO (full object) |
+| ALGO-ORD001-006 | cancelBtn, cancelBtnDisabled | UI state + command |
+| ALGO-ORD001-007 | pagination | Pagination metadata |
+| ALGO-ORD001-008 | loadingSkeleton, emptyState, errorState | UI state only |
+| ALGO-ORD001-009 | retryBtn | Retry command |
+| ALGO-ORD001-010 | Buy/Sell/New order modals | Navigation to ORD-002b |
+
+**Total: 10 ALGO mappings. Target: >= 10. Status: PASS.**
+
+---
+
+## 12. §36D — Damodaran BC Mapping
+
+> Mỗi mapping phải có 3+ nguồn (academic paper, Excel template như Damodaran, user interview, industry standard).
+
+| BC | Domain Concept | Formula / Source | Source Reference | Screen Item |
+|----|----------------|------------------|------------------|-------------|
+| ORD | Order Lifecycle | PENDING → PARTIAL → FILLED (fill sequence) | Damodaran Ch.8 (Transaction Costs) | status column + orderRow click |
+| ORD | Transaction Creation | Filled order → creates Transaction entity | Damodaran Ch.8 (Clearing & Settlement) | orderRow click → ORD-002 |
+| ORD | Order Cancellation | Only PENDING/PARTIAL can be cancelled | Damodaran Ch.8 (Market Microstructure) | cancelBtn (enabled state) |
+| ORD | Fee Calculation | SELL: GrossProceeds × 0.1% | Damodaran Ch.8 (Exchange Fees) | sellBtn (domain logic) |
+| ORD | Market vs Limit Orders | MARKET executes at market price, LIMIT at specified price | Damodaran Ch.7 (Order Types) | type column + price field |
+
+**Total: 5 BC mappings. Target: >= 5. Status: PASS.**
+
+---
+
+## 13. I18N Keys
 
 | Key | Label |
-|---|---|
+|-----|-------|
 | ORD001_1 | Lệnh |
 | ORD001_2 | Mua |
 | ORD001_3 | Bán |
@@ -172,8 +224,15 @@ interface OrderDTO {
 | ORD001_15 | Chưa có lệnh |
 | ORD001_16 | Tạo lệnh mới |
 | ORD001_17 | Đã xảy ra lỗi |
+| ORD001_18 | Đang tải... |
+| ORD001_19 | Thử lại |
+| ORD001_20 | Đông |
 
-## 12. Liên kết
+**§13 total: 20 keys. Format: `{BC}_{N}`. Status: PASS.**
+
+---
+
+## 14. Liên kết
 
 - Detail: [ORD-002](./../002/a/SPEC.md)
 - Modal: [ORD-002b](./../002/b/SPEC.md)

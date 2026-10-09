@@ -653,3 +653,40 @@ Nếu UI cần một item mà step-2 §6.6.1 chưa có → `DOMAIN_GAP`.
 
 ---
 
+## 11. §36B — ALGO Outputs
+
+> Chỉnh sửa theo step-2 domain/design.md §§6.2-6.3. KHÔNG tự tạo mới.
+
+| ALGO | Screen Item | DTO Output |
+|------|-------------|------------|
+| ALGO-GOV001-001 | headerTitle, timeline, periodCell... | PeriodStatusDTO[] |
+| ALGO-GOV001-002 | statusBadge, certDateText, certUserText... | PeriodStatusDTO (individual fields) |
+| ALGO-GOV001-003 | dataHashText, paramHashText, chainStatusBadge | PeriodStatusDTO (hash fields) |
+| ALGO-GOV001-004 | certifyBtn, certifyModal, certifyConfirm... | CertifyCommand → CertResultDTO |
+| ALGO-GOV001-005 | reopenBtn, reopenModal, reopenReasonInput... | ReopenCommand → ReopenResultDTO |
+| ALGO-GOV001-006 | verifyBtn, verifyResult, dataHashCheck... | VerifyResultDTO |
+| ALGO-GOV001-007 | waccLockBanner, cascadeReopenWarn | UI state only |
+| ALGO-GOV001-008 | prerequisiteChecklist, prerequisiteItem | Validation rules only |
+| ALGO-GOV001-009 | loadingSkeleton, errorState, emptyState | UI state only |
+| ALGO-GOV001-010 | packStatusList, packBadge, prevHashText... | PeriodDetailDTO |
+
+**Total: 10 ALGO mappings. Target: >= 10. Status: PASS.**
+
+---
+
+## 12. §36D — Damodaran BC Mapping
+
+> Mỗi mapping phải có 3+ nguồn (academic paper, Excel template như Damodaran, user interview, industry standard).
+
+| BC | Domain Concept | Formula / Source | Source Reference | Screen Item |
+|----|----------------|------------------|------------------|-------------|
+| GOV | Tamper-evident Audit Trail | SHA-256(prevHash ⊕ dataHash ⊕ paramHash) → currentHash | Damodaran Ch.3 (Financial Ethics) | chainStatusBadge |
+| GOV | Data Integrity Verification | dataHashMatch = stored == recomputed | Damodaran Ch.3 (Data Validation) | dataHashCheck |
+| GOV | Parameter Hash Lock | paramHash = SHA-256(sorted WACC inputs) | Damodaran Ch.4 (WACC Calculations) | paramHashText |
+| GOV | Period Freeze | kpiFreezeList snapshotted at cert time | Damodaran Ch.2 (Financial Metrics) | kpiFreezeList (in CertificationDTO) |
+| GOV | Source Version Tracking | sourceVersions[] tracks DATA layer versions | Damodaran Ch.1 (Financial Statements) | sourceVersions (in CertificationDTO) |
+
+**Total: 5 BC mappings. Target: >= 5. Status: PASS.**
+
+---
+

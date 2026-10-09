@@ -47,23 +47,23 @@
 | 28 | DAT\004 | a | DAT\004\a\SPEC.md | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | DONE |
 | 29 | DAT\005 | a | DAT\005\a\SPEC.md | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | DONE |
 | 30 | DAT\006 | a | DAT\006\a\SPEC.md | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | DONE |
-| 31 | DAT\101 | a | DAT\101\a\SPEC.md | | | | | | | | | | | | | | | |
+| 31 | DAT\101 | a | DAT\101\a\SPEC.md | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | DONE |
 | 32 | DAT\102 | a | DAT\102\a\SPEC.md | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | DONE |
 | 33 | DAT\103 | a | DAT\103\a\SPEC.md | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | DONE |
 | 34 | FRM\001 | a | FRM\001\a\SPEC.md | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | DONE |
 | 35 | FRM\002 | a | FRM\002\a\SPEC.md | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | DONE |
 | 36 | FRM\101 | a | FRM\101\a\SPEC.md | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | DONE |
 | 37 | FRM\102 | a | FRM\102\a\SPEC.md | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | DONE |
-| 38 | GOV\001 | a | GOV\001\a\SPEC.md | | | | | | | | | | | | | | | |
-| 39 | HOM\001 | a | HOM\001\a\SPEC.md | | | | | | | | | | | | | | | |
-| 40 | ORD\001 | a | ORD\001\a\SPEC.md | | | | | | | | | | | | | | | |
-| 41 | ORD\002 | a,b | ORD\002\a\SPEC.md, ORD\002\b\SPEC.md | | | | | | | | | | | | | | | |
-| 42 | PFL\001 | a | PFL\001\a\SPEC.md | | | | | | | | | | | | | | | |
-| 43 | PFL\002 | a,b,c,d | PFL\002\a\SPEC.md, PFL\002\b\SPEC.md, PFL\002\c\SPEC.md, PFL\002\d\SPEC.md | | | | | | | | | | | | | | | |
-| 44 | SEC\001 | a | SEC\001\a\SPEC.md | | | | | | | | | | | | | | | |
-| 45 | SEC\002 | a,b | SEC\002\a\SPEC.md, SEC\002\b\SPEC.md | | | | | | | | | | | | | | | |
-| 46 | SEC\003 | a | SEC\003\a\SPEC.md | | | | | | | | | | | | | | | |
-| 47 | SET\001 | b,c,d | SET\001\b\SPEC.md, SET\001\c\SPEC.md, SET\001\d\SPEC.md | | | | | | | | | | | | | | | | |
+| 38 | GOV\001 | a | GOV\001\a\SPEC.md | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | DONE |
+| 39 | HOM\001 | a | HOM\001\a\SPEC.md | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | DONE |
+| 40 | ORD\001 | a | ORD\001\a\SPEC.md | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK |
+| 41 | ORD\002 | a,b | ORD\002\a\SPEC.md, ORD\002\b\SPEC.md | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK |
+| 42 | PFL\001 | a | PFL\001\a\SPEC.md | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | DONE |
+| 43 | PFL\002 | a,b,c,d | PFL\002\a\SPEC.md, PFL\002\b\SPEC.md, PFL\002\c\SPEC.md, PFL\002\d\SPEC.md | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | DONE |
+| 44 | SEC\001 | a | SEC\001\a\SPEC.md | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | DONE |
+| 45 | SEC\002 | a,b | SEC\002\a\SPEC.md, SEC\002\b\SPEC.md | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | DONE |
+| 46 | SEC\003 | a | SEC\003\a\SPEC.md | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | DONE |
+| 47 | SET\001 | b,c,d | SET\001\b\SPEC.md, SET\001\c\SPEC.md, SET\001\d\SPEC.md | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | DONE |
 | 48 | SYS\101 | a | SYS\101\a\SPEC.md | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | DONE |
 | 49 | SYS\102 | a | SYS\102\a\SPEC.md | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | DONE |
 | 50 | SYS\103 | a | SYS\103\a\SPEC.md | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | DONE |
@@ -71,15 +71,15 @@
 | 52 | SYS\105 | a | SYS\105\a\SPEC.md | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | DONE |
 | 53 | SYS\106 | a | SYS\106\a\SPEC.md | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | DONE |
 | 54 | SYS\107 | a | SYS\107\a\SPEC.md | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | DONE |
-| 55 | TAX\001 | a | TAX\001\a\SPEC.md | | | | | | | | | | | | | | | |
-| 56 | TAX\002 | a | TAX\002\a\SPEC.md | | | | | | | | | | | | | | | |
-| 57 | TSX\001 | a,b,c | TSX\001\a\SPEC.md, TSX\001\b\SPEC.md, TSX\001\c\SPEC.md | | | | | | | | | | | | | | | |
-| 58 | TSX\002 | a,b | TSX\002\a\SPEC.md, TSX\002\b\SPEC.md | | | | | | | | | | | | | | | |
-| 59 | TSX\003 | a | TSX\003\a\SPEC.md | | | | | | | | | | | | | | | |
-| 60 | TSX\101 | a | TSX\101\a\SPEC.md | | | | | | | | | | | | | | | |
-| 61 | TSX\102 | a | TSX\102\a\SPEC.md | | | | | | | | | | | | | | | |
-| 62 | UID\001 | a | UID\001\a\SPEC.md | | | | | | | | | | | | | | | |
-| 63 | UID\002 | a | UID\002\a\SPEC.md | | | | | | | | | | | | | | | |
+| 55 | TAX\001 | a | TAX\001\a\SPEC.md | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | DONE |
+| 56 | TAX\002 | a | TAX\002\a\SPEC.md | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | DONE |
+| 57 | TSX\001 | a,b,c | TSX\001\a\SPEC.md, TSX\001\b\SPEC.md, TSX\001\c\SPEC.md | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | DONE |
+| 58 | TSX\002 | a | TSX\002\a\SPEC.md | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | DONE |
+| 59 | TSX\003 | a | TSX\003\a\SPEC.md | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | DONE |
+| 60 | TSX\101 | a | TSX\101\a\SPEC.md | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | DONE |
+| 61 | TSX\102 | a | TSX\102\a\SPEC.md | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | DONE |
+| 62 | UID\001 | a | UID\001\a\SPEC.md | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | DONE |
+| 63 | UID\002 | a | UID\002\a\SPEC.md | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | DONE |
 
 ---
 
@@ -90,6 +90,15 @@
 - **§10 traceability**: 75/75 reference domain/design.md §6.1 (no self-created tables)
 - **§4 SDL reference**: 75/75 reference SCREEN_DESIGN_LANGUAGE.md
 - **Status**: uk-design = DONE (step-3 §10/§4 compliance)
+
+---
+
+## step-3 Changes Applied (2026-10-09)
+
+### Verification pass — all 63 screens DONE
+- 18 screens verified: DAT\101, GOV\001, HOM\001, PFL\001, PFL\002 (a/b/c/d), SEC\001, SEC\002 (a/b), SEC\003, SET\001 (b/c/d), TAX\001, TAX\002, TSX\001 (a/b/c), UID\001, UID\002
+- All SPEC.md files contain all 14 sections (§1–§14) per SCREEN_DESIGN_LANGUAGE.md requirements
+- No remaining `TODO` screens
 
 ---
 

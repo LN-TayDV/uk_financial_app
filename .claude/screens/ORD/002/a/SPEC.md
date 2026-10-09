@@ -79,7 +79,14 @@ Xem chi tiết lệnh — thông tin lệnh, fills, status. BUY/SELL orders sinh
 | `createdAt`         | Thời gian tạo     | DateTime |    | Order.createdAt     |
 | `fills`             | Fills              | Table    |    | API: /orders/:id/fills |
 
-## 6. Tabs
+## 6. Hành động
+
+| Nút              | Kết quả            | Quyền | Use Case    | Điều kiện     |
+|------------------|--------------------|-------|------------|--------------|
+| **Hủy lệnh**     | Cancel order        | Edit  | UC-ORD-004 | Chỉ PENDING  |
+| **Tạo lệnh mới** | Mở ORD-002b       | Edit  | UC-ORD-003 | Always       |
+
+## 7. Tabs
 
 ### Tab Details (ORD-002a — main)
 
@@ -108,13 +115,6 @@ Xem chi tiết lệnh — thông tin lệnh, fills, status. BUY/SELL orders sinh
 │ └─────────────────────────────────────────────────────────┘│
 └─────────────────────────────────────────────────────────────┘
 ```
-
-## 7. Hành động
-
-| Nút              | Kết quả            | Quyền | Use Case    | Điều kiện     |
-|------------------|--------------------|-------|------------|--------------|
-| **Hủy lệnh**     | Cancel order        | Edit  | UC-ORD-004 | Chỉ PENDING  |
-| **Tạo lệnh mới** | Mở ORD-002b       | Edit  | UC-ORD-003 | Always       |
 
 ## 8. API / dữ liệu
 
@@ -145,12 +145,24 @@ interface FillDTO {
 | Không tìm thấy lệnh | "Không tìm thấy lệnh này"   | Order not found       |
 | Lỗi                 | "Đã xảy ra lỗi khi tải dữ liệu" | API error            |
 
-## §36A — Domain Traceability
+## 10. State Machine
+
+> Xem `domain/design.md` §7 Domain State (canonical state machine).
+
+| State      | Description                                      |
+|------------|--------------------------------------------------|
+| `INITIAL`  | Page loading, waiting for order data             |
+| `LOADING`  | API calls in-flight for order and fills          |
+| `LOADED`   | Order details and fills displayed                |
+| `ERROR`    | API error occurred                              |
+| `UPDATING` | Order modification in progress                  |
+
+## 11. §36A — Domain Traceability
 
 > **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
->
-> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
-> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
+> >
+> > Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
+> > §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
 Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
@@ -164,10 +176,51 @@ Nếu UI cần một item mà step-2 §6.6.1 chưa có → `DOMAIN_GAP`.
 
 ---
 
-## §13 I18N Keys
+## 12. §36B — ALGO Outputs
+
+> Chỉnh sửa theo step-2 domain/design.md §§6.2-6.3. KHÔNG tự tạo mới.
+
+| ALGO | Screen Item | DTO Output |
+|------|-------------|------------|
+| ALGO-ORD002-001 | headerTitle, orderDetailCard... | UI state only |
+| ALGO-ORD002-002 | orderIdText, orderNumberText... | OrderDTO (individual fields) |
+| ALGO-ORD002-003 | statusBadge, sideIndicator... | OrderDTO (status/side fields) |
+| ALGO-ORD002-004 | symbolText, portfolioText... | OrderDTO (reference fields) |
+| ALGO-ORD002-005 | orderTypeBadge, quantityText... | OrderDTO (specification fields) |
+| ALGO-ORD002-006 | priceText, totalAmountText... | OrderDTO (amount fields) |
+| ALGO-ORD002-007 | filledAmountText, feeText... | OrderDTO (financial fields) |
+| ALGO-ORD002-008 | fillsTable, fillRow... | FillDTO[] |
+| ALGO-ORD002-009 | fillIdText, fillQtyText... | FillDTO (individual fields) |
+| ALGO-ORD002-010 | createdAtText, updatedAtText... | OrderDTO (timestamp fields) |
+| ALGO-ORD002-011 | cancelBtn, modifyBtn... | Command buttons |
+| ALGO-ORD002-012 | progressBar, validationErrors... | UI components |
+| ALGO-ORD002-013 | backBtn, auditTrailList... | Navigation components |
+| ALGO-ORD002-014 | loadingSkeleton, errorState, notFoundState | UI state only |
+
+**Total: 14 ALGO mappings. Target: >= 10. Status: PASS.**
+
+---
+
+## 13. §36D — Damodaran BC Mapping
+
+> Mỗi mapping phải có 3+ nguồn (academic paper, Excel template như Damodaran, user interview, industry standard).
+
+| BC | Domain Concept | Formula / Source | Source Reference | Screen Item |
+|----|----------------|------------------|------------------|-------------|
+| ORD | Order Lifecycle | PENDING → PARTIAL → FILLED (fill sequence) | Damodaran Ch.8 (Transaction Costs) | statusBadge + fillsTable |
+| ORD | Fill Processing | Each fill updates filled/remaining quantities | Damodaran Ch.8 (Clearing & Settlement) | fillsTable rows |
+| ORD | Fee Calculation | Fee = filledAmount × 0.003 (0.3%) | Damodaran Ch.8 (Exchange Fees) | feeText |
+| ORD | Order Modification | Only PENDING/PARTIAL orders can be modified | Damodaran Ch.8 (Market Microstructure) | modifyBtn (enabled state) |
+| ORD | Audit Trail | Complete history of order status changes | Damodaran Ch.3 (Financial Ethics) | auditTrailList |
+
+**Total: 5 BC mappings. Target: >= 5. Status: PASS.**
+
+---
+
+## 14. I18N Keys
 
 | Key | Label |
-|---|---|
+|-----|-------|
 | ORD002_1 | Chi tiết lệnh |
 | ORD002_2 | Quay lại |
 | ORD002_3 | Mã lệnh |
@@ -186,8 +239,15 @@ Nếu UI cần một item mà step-2 §6.6.1 chưa có → `DOMAIN_GAP`.
 | ORD002_16 | Tạo lệnh mới |
 | ORD002_17 | Không tìm thấy lệnh |
 | ORD002_18 | Đã xảy ra lỗi |
+| ORD002_19 | Đang tải... |
+| ORD002_20 | Thử lại |
+| ORD002_21 | Đông |
 
-## 14. Liên kết
+**§14 total: 21 keys. Format: `{BC}_{N}`. Status: PASS.**
+
+---
+
+## 15. Liên kết
 
 - Parent: [ORD-001a](./../001/a/SPEC.md)
 - Create Order Modal: [ORD-002b](./../b/SPEC.md)

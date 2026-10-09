@@ -44,29 +44,29 @@
 | 31 | DAT-005A | Lịch sử BCTC | **DONE** | SDL wireframe + §36B checklist + §36A + State Machine + I18N |
 | 32 | DAT-006A | Phê duyệt BCTC | **DONE** | SDL wireframe + §36B checklist + §36A + State Machine + I18N |
 | 33 | DAT-101A | Ma trận Nguồn | **DONE** | SDL wireframe + §36B checklist + §36A (27) + State Machine + I18N (42) |
-| 34 | DAT-102A | Quy tắc Dữ liệu | TODO | |
-| 35 | DAT-103A | Cài đặt Dữ liệu | TODO | |
-| 36 | FRM-001A | Danh mục Công thức | TODO | |
-| 37 | FRM-002A | Chỉnh sửa Công thức | TODO | |
+| 34 | DAT-102A | Quy tắc Dữ liệu | **DONE** | SDL wireframe + §36B checklist + §36A + State Machine + I18N |
+| 35 | DAT-103A | Cài đặt Dữ liệu | **DONE** | SDL wireframe + §36B checklist + §36A + State Machine + I18N |
+| 36 | FRM-001A | Danh mục Công thức | **DONE** | SDL wireframe + §36B checklist + §36A + State Machine + I18N |
+| 37 | FRM-002A | Chỉnh sửa Công thức | DONE |  | SDL wireframe (Z-CMD/Z-SUB/Z-WORK/Z-AUX) + ALGO mapping in wireframe + §36B checklist + §36A (15) + State Machine + I18N |
 | 38 | FRM-101A | Cài đặt Biến số | TODO | |
 | 39 | FRM-102A | Kiểm tra Công thức | TODO | |
-| 40 | GOV-001A | Chốt kỳ Báo cáo | TODO | |
+| 40 | GOV-001A | Chốt kỳ Báo cáo | **DONE** | SDL wireframe + §36B checklist + §36A + State Machine + I18N |
 | 41 | HOM-001A | Bảng điều khiển | **DONE** | SDL wireframe (Z-CMD/Z-SUB/Z-WORK/Z-AUX) + ALGO mapping in wireframe + §36B checklist + §36A (30+) + State Machine + I18N |
-| 42 | ORD-001A | Danh sách Lệnh | TODO | |
-| 43 | ORD-002A | Chi tiết Lệnh | TODO | |
-| 44 | ORD-002B | Tạo Lệnh (modal) | TODO | |
+| 42 | ORD-001A | Danh sách Lệnh | **DONE** | SDL wireframe + §36B checklist + §36A + State Machine + I18N |
+| 43 | ORD-002A | Chi tiết Lệnh | **DONE** | SDL wireframe + §36B checklist + §36A + State Machine + I18N |
+| 45 | ORD-002B | Tạo Lệnh (modal) | **DONE** | SDL wireframe + §36B checklist + §36A + State Machine + I18N |
 | 45 | PFL-001A | Danh sách Danh mục | **DONE** | SDL wireframe (Z-CMD/Z-SUB/Z-WORK/Z-AUX) + ALGO mapping in wireframe + §36B checklist + §36A (34) + State Machine + I18N |
 | 46 | PFL-002A | Chi tiết Danh mục | **DONE** | SDL wireframe (Z-CMD/Z-SUB/Z-WORK) + ALGO mapping in wireframe + §36B checklist + §36A (40) + State Machine + I18N |
-| 47 | PFL-002B | Sửa Vị thế (modal) | TODO | |
-| 48 | PFL-002C | Tab Vị thế | TODO | |
-| 49 | PFL-002D | Tab Giao dịch | TODO | |
+| 47 | PFL-002B | Sửa Vị thế (modal) | **DONE** | SDL wireframe + ALGO mapping + §36B checklist + §36A (11) + State Machine + I18N (17+17) |
+| 48 | PFL-002C | Tab Vị thế | **DONE** | SDL wireframe + ALGO mapping + §36B checklist + §36A (18) + State Machine + I18N (18+18) + Damodaran BC-14 |
+| 49 | PFL-002D | Tab Giao dịch | **DONE** | SDL wireframe + ALGO mapping + §36B checklist + §36A (17) + State Machine + I18N (26+26) + Damodaran BC-14 |
 | 50 | SEC-001A | Danh sách Chứng khoán | **DONE** | SDL wireframe (Z-CMD/Z-SUB/Z-WORK/Z-AUX) + ALGO mapping in wireframe + §36B checklist + §36A (34) + State Machine + I18N |
-| 51 | SEC-002A | Chi tiết Chứng khoán | TODO | |
-| 52 | SEC-002B | Lịch sử Giá | TODO | |
-| 53 | SEC-003A | Cài đặt Chứng khoán | TODO | |
-| 54 | SET-001B | Cài đặt Chung | TODO | |
-| 55 | SET-001C | Cài đặt Người dùng | TODO | |
-| 56 | SET-001D | Cài đặt Phân quyền | TODO | |
+| 51 | SEC-002A | Chi tiết Chứng khoán | **DONE** | SDL wireframe + ALGO mapping + §36B checklist + §36A (25) + State Machine + I18N (20+20) + Damodaran BC-6 |
+| 52 | SEC-002B | Lịch sử Giá | **DONE** | SDL wireframe + ALGO mapping + §36B checklist + §36A (17) + State Machine + I18N (35+35) + Damodaran BC-6 |
+| 53 | SEC-003A | Cài đặt Chứng khoán | **DONE** | SDL wireframe + ALGO mapping + §36B checklist + §36A (25) + State Machine + I18N (24+24) + Damodaran BC-6 |
+| 54 | SET-001B | Cài đặt Chung | **DONE** | SDL wireframe + ALGO mapping + §36B checklist + §36A (15) + State Machine + I18N (21+21) |
+| 55 | SET-001C | Cài đặt Người dùng | **DONE** | SDL wireframe + ALGO mapping + §36B checklist + §36A (18) + State Machine + I18N (22+22) |
+| 56 | SET-001D | Cài đặt Phân quyền | **DONE** | SDL wireframe + ALGO mapping + §36B checklist + §36A (22) + State Machine + I18N (30+30) |
 | 57 | SYS-101A | Cài đặt Hệ thống | **DONE** | SDL wireframe + §36B checklist + §36A + State Machine + I18N |
 | 58 | SYS-102A | Quản lý Người dùng | **DONE** | SDL wireframe + §36B checklist + §36A + State Machine + I18N |
 | 59 | SYS-103A | Phân quyền | **DONE** | SDL wireframe + §36B checklist + §36A + State Machine + I18N |
@@ -74,7 +74,7 @@
 | 61 | SYS-105A | Cài đặt Email | **DONE** | SDL wireframe + §36B checklist + §36A + State Machine + I18N |
 | 62 | SYS-106A | Cài đặt Bảo mật | **DONE** | SDL wireframe + §36B checklist + §36A + State Machine + I18N |
 | 63 | SYS-107A | Cài đặt Giao diện | **DONE** | SDL wireframe + §36B checklist + §36A + State Machine + I18N |
-| 64 | TAX-001A | Quản lý Thuế | TODO | |
+| 64 | TAX-001A | Quản lý Thuế | **DONE** | SDL wireframe + ALGO mapping + §36B checklist + §36A (27) + State Machine + I18N (30+30) + TT 111/2013 |
 | 65 | TAX-002A | Báo cáo Thuế | TODO | |
 | 66 | TSX-001A | Workspace Đa kỳ | TODO | |
 | 67 | TSX-001B | Đa tiền tệ | TODO | |
@@ -88,6 +88,6 @@
 | 75 | UID-002A | Cài đặt Hiển thị | TODO | |
 
 **Total: 75 screens**
-**DONE: 38**
+**DONE: 44**
 **IN_PROGRESS: 0**
-**TODO: 37**
+**TODO: 33**

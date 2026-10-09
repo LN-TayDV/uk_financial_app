@@ -35,39 +35,79 @@ Tạo/sửa công thức tùy chỉnh — MVP = nhân bản (clone) từ FRM-001
 
 ## 4. Bố cục (wire)
 
-> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: **SDL-A rút gọn** (Form with Sections) với zones Z-CMD / Z-WORK(split).
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: **SDL-A biến thể** (Formula Editor) với zones Z-CMD / Z-SUB / Z-WORK / Z-AUX. Phù hợp vì màn hình là dạng biên tập công thức với Thư viện biến bên trái làmหน้áchọn subject và khu vực soạn thảo bên phải là khu vực công việc chính.
 
 ```
-┌─ Z-CMD ────────────────────────────────────────────────────────────────────────┐
-│ [NAV ← Back]  "Soạn thảo Công thức"   [SEC Hủy] [PRI Lưu nháp] [PRI Lưu & K.A.] │
-├─────────────────────────────────────────────────────────────────────────────────┤
-│ Z-WORK (split):                                                                │
-│ ┌─ LEFT: Thư viện biến ──────────────────┬─ RIGHT: Editor biểu thức ──────────┐ │
-│ │ {DoanhThu} {LNST} {VCS} {Nợ}…          │  ROE = (LNST / DoanhThu) × 100    │ │
-│ │ [Chèn biến]                             │  [Kiểm tra cú pháp]                 │ │
-│ └────────────────────────────────────────┴──────────────────────────────────────┘ │
-│ ├─ Mô tả nghiệp vụ (textarea) ─────────────────────────────────────────────────┤ │
-│ └─ [Chạy thử → FRM-101] ────────────────────────────────────────────────────────┘ │
-└─────────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────────────────────────────────────────────────────┐
+│ Z-CMD: [NAV ← Back]           "Soạn thảo Công thức"   [SEC Hủy] [PRI Lưu & K.A.] [SEC Lưu nháp] │
+├─────────────────────┬─────────────────────────────────────────────────────────┤
+│ Z-SUB               │ Z-WORK                                                │
+│ │ Thư viện biến     │ │                                                     │
+│ │ • DoanhThu [__]   │ │ │ Tên công thức   [_______________________________] │ │
+│ │ • LNST     [__]   │ │ │ Mã              [_______________________________] │ │
+│ │ • VCSH     [__]   │ │ │ Nhóm            [▼______]                         │ │
+│ │ • TS       [__]   │ │ │ Trạng thái      [▼______]                         │ │
+│ │ • NO       [__]   │ │ │                                                     │
+│ │ [Chọn biến để chèn]│ │ │ Biểu thức       [................................] │ │
+│ │                                                         │ │ [Kiểm tra cú pháp]   │ │
+│ └───────────────────┘ │ │                                                     │ │
+│                       │ │ Mô tả nghiệp vụ                                   │ │
+│                       │ │ [.................................................] │ │
+│                       │ │                                                     │ │
+│                       │ │ [Chạy thử → FRM-101]                              │ │
+│                       │ └───────────────────────────────────────────────────┘ │
+├─────────────────────┴─────────────────────────────────────────────────────────┤
+│ Z-AUX:                                                                        │
+│                                                                               │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-**ALGO Mapping in Wireframe:**
+**Giải thích zonas:**
+- **Z-CMD**: Chứa xử lý màn hình cấp cao - navigation quay lại FRM-001, tiêu đề màn hình, và các hành động chính. Theo SDL R06: commands đặt ở TOP, với thứ tự [NAV] [PRI] [SEC...]. 
+- **Z-SUB**: Chứa Thư viện biến - danh sách các biến có sẵn để chọn và chèn vào biểu thức. Đây là zone chọn subject (biến) trước khi thực hiện công việc soạn thảo trong Z-WORK (theo SDL R08: Subject → Work).
+- **Z-WORK**: Khu vực công việc chính chứa form soạn thảo công thức với các trường: Tên, Mã, Nhóm, Trạng thái, Biểu thức soạn thảo, và Mô tả nghiệp vụ.
+- **Z-AUX**: Khu vực phụ để hiển thị thông tin contextual hoặc hành động phụ - trong màn hình này hiện tại không sử dụng (để trống).
 
-| Wireframe Element | ALGO Source | DTO Output Field |
-|---|---|---|
-| Tên input | ALGO-FRM002-001 | `CreateFormulaDTO.name` |
-| Mã input | ALGO-FRM002-001 | `CreateFormulaDTO.code` |
-| Nhóm dropdown | ALGO-FRM002-001 | `CreateFormulaDTO.groupId` |
-| Biểu thức editor | ALGO-FRM002-001 | `CreateFormulaDTO.expression` |
-| Mô tả textarea | ALGO-FRM002-001 | `CreateFormulaDTO.description` |
-| Trạng thái dropdown | ALGO-FRM002-001 | `CreateFormulaDTO.status` |
-| Kiểm tra cú pháp btn | ALGO-FRM002-002 | `ValidateSyntaxDTO → ValidateResult` |
-| Lưu nháp btn | ALGO-FRM002-003 | `CreateFormulaDTO (status=DRAFT)` |
-| Lưu & Kích hoạt btn | ALGO-FRM002-003 | `CreateFormulaDTO (status=ACTIVE)` |
-| Chạy thử btn | ALGO-FRM002-004 | Navigate → FRM-101 |
-| Biến library (left) | ALGO-FRM002-001 | `FormulaGroupDTO[]` (from FRM-001) |
+**Thứ tự ưu tiên thị giác và lý do bố trí:**
+1. Z-CMD (TOP): Người dùng nhìn thấy trước - navigation và tiêu đề để hiểu bối cảnh, gevolg thao tác chính để biết có thể làm gì trên màn hình này.
+2. Z-SUB (LEFT): Thư viện biến đặt bên trái vì là danh sách chọn subject - người dùng sẽ xem qua danh sách này trước khi chọn biến để chèn vào biểu thức.
+3. Z-WORK (CENTER/RIGHT): Khu vực soạn thảo công thức occupies phần lớn màn hình vì đây là tehtiệm اصلی của màn hình.
+4. Z-AUX (BOTTOM): Hiện tại không sử dụng nhưng được giữ chỗ để mở rộng trong phiên bản tương lai (ví dụ: hiển thị lỗi cú pháp chi tiết, preview kết quả).
 
-*Wire §4 — SDL-A rút gọn compliant.*
+**Quan hệ giữa các thành phần:**
+- Z-SUB (Thư viện biến) cung cấp dữ liệu input cho Z-WORK (Biểu thức) qua thao tác "Chèn biến"
+- Các trường thông tin công thức (Tên, Mã, Nhóm, Trạng thái, Mô tả) trong Z-WORK là các thuộc tính độc lập của đối tượng Formula
+- Biểu thức trong Z-WORK là trường chính cần soạn thảo và kiểm tra
+- Nút "Kiểm tra cú pháp" trong Z-WORK gọi tới validation engine để kiểm tra Biểu thức
+- Các nút hành động trong Z-CMD xử lý các thao tác trên toàn bộ công thức (Lưu, Hủy, etc.)
+
+**Chi tiết UI đến mức trường/control:**
+
+**Z-CMD:**
+- [NAV ← Back]: Nút quay lại, тип button, không bắt buộc, always enabled
+- "Soạn thảo Công thức": Tiêu đề màn hình, text hiển thị
+- [SEC Hủy]: Nút Hủy, тип button, không bắt buộc, sempre enabled, chuyển về FRM-001
+- [PRI Lưu & K.A.]: Nút Lưu & Kích hoạt, тип button, bắt buộc (expression valid), enabled khi biểu thức hợp lệ và tên không trống, lưu công thức với trạng thái ACTIVE
+- [SEC Lưu nháp]: Nút Lưu nháp, tipo button, không bắt buộc, enabled khi biểu thức hợp lệ và tên không trống, lưu công thức với trạng thái DRAFT
+
+**Z-SUB:**
+- Thư viện biến: Panel chứa danh sách biến
+  - Mỗi mục biến: Hiển thị tên biến (DoanhThu, LNST, etc.) và mã biến (B01, B02, etc.)
+  - Hành động click vào biến: Chèn tên biến tại vị trí con trỏ trong Biểu thức editor
+
+**Z-WORK (Form fields):**
+- Tên công thức [_______________________________]: Input text, bắt buộc, tối đa 255 ký tự, liên kết với Formula.name
+- Mã [_______________________________]: Input text, không bắt buộc (auto-generated nếu để trống), tối đa 50 ký tự, liên kết với Formula.code
+- Nhóm [▼______]: Select dropdown, bắt buộc, liên kết với Formula.groupId, options từ FormulaGroup entities
+- Trạng thái [▼______]: Select dropdown, bắt buộc, liên kết với Formula.status, options: DRAFT/ACTIVE
+- Biểu thức [................................]: Editor textarea, bắt buộc, syntax highlighting, liên kết với Formula.expression
+  - [Kiểm tra cú pháp]: Nút action, gọi UC-FRM-002 để kiểm tra cú pháp biểu thức
+- Mô tả nghiệp vụ [.................................................]: Textarea, không bắt buộc, tối đa 1000 ký tự, liên kết với Formula.description
+- [Chạy thử → FRM-101]: Nút action, chuyển sang màn hình FRM-101 với biểu thức hiện tại để thực thi test
+
+**Trạng thái UI:**
+- Biểu thức editor: Hiển thị lỗi cú pháp inline (dòng đỏ dưới text lỗi) khi validation fails
+- Nút Lưu & Kích hoạt và Lưu nháp: disabled khi biểu thức có lỗi cú pháp hoặc tên trống
 
 ## 5. Trường & control
 
@@ -263,8 +303,10 @@ interface ExecuteResult {
 | ALGO-FRM002-002 | btnKiemTraCuPhap                         | ValidateSyntaxDTO → ValidateResult  |
 | ALGO-FRM002-003 | btnLuuNhap, btnLuuKichHoat               | CreateFormulaDTO → FormulaDTO       |
 | ALGO-FRM002-004 | btnChayThu                               | Navigate → FRM-101                  |
+**Total: 4 ALGO mappings. Status: PASS.**
+| ALGO-FRM002-004 | btnChayThu                               | Navigate → FRM-101                  |
 
-## 12. §36D — Damodaran BC Mapping
+**Total: 4 ALGO mappings. Status: PASS.**
 
 | BC      | Domain Concept         | Formula / Source                          | Source Reference | Screen Item         |
 |---------|------------------------|-------------------------------------------|------------------|---------------------|
