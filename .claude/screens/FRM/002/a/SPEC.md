@@ -206,62 +206,133 @@ interface ExecuteResult {
 | `CASH_FLOW`| Dòng tiền  | OCF, FCF...                 |
 | `CUSTOM`   | Tùy chỉnh  | Công thức tự định nghĩa     |
 
-## 8. Validation Rules
+## 8. Empty / Error / Stale
 
-| Rule                   | Message                          | Domain Rule   |
-|-----------------------|----------------------------------|-------------|
-| Variables must exist   | "Biến {X} không tồn tại"        | BR-FRM-001 |
-| Syntax valid           | "Ngoặc không khớp"              | BR-FRM-002 |
-| Name required          | "Tên công thức là bắt buộc"    | BR-FRM-003 |
-| Group required         | "Nhóm là bắt buộc"             | BR-FRM-004 |
-| LOCKED formula         | "Công thức đã đóng băng — không lưu" | BR-FRM-005 |
+| State             | Copy VN                                        |
+|-------------------|------------------------------------------------|
+| Clone mode        | Pre-filled từ formula gốc — chỉnh sửa tên/mã  |
+| Blank mode (P2)   | Form trống — nhập mới hoàn toàn                |
+| Lỗi cú pháp       | *"Ngoặc không khớp / Biến {X} không tồn tại"*  |
+| Lỗi validation    | *"Tên và Nhóm là bắt buộc"*                    |
+| Đã đóng băng      | *"Công thức đã đóng băng — không lưu"*         |
 
 ## 9. State Machine
 
 > Xem `domain/design.md` §7 Domain State (canonical state machine).
 
----
+| State          | Trigger                      | UI                                      |
+|----------------|------------------------------|-----------------------------------------|
+| `INITIAL`      | Screen mount (clone/blank)   | Skeleton / Pre-filled form              |
+| `LOADED`       | FormulaDTO received (clone)  | Form editable                           |
+| `DIRTY`        | User edits any field         | Save buttons enabled                    |
+| `VALIDATING`   | Kiểm tra cú pháp in-flight   | Validate btn → Loading                  |
+| `SAVING_DRAFT` | Lưu nháp in-flight           | Save draft btn → Loading                |
+| `SAVING_ACTIVE`| Lưu & Kích hoạt in-flight    | Save active btn → Loading               |
+| `ERROR`        | API failure / validation err | Error inline + banner                   |
+| `SUCCESS`      | Save success                 | Toast → Navigate back to FRM-001        |
 
-## 10. §36B Canonical Checklist
+## 10. §36A — Domain Traceability
 
-| Check | Status | Evidence |
-|-------|--------|---------|
-| Bounded Context | ✅ | Formula Management (Supporting — Domain Service) |
-| §36A traceable | ✅ | §9: 10 screen items traceable |
-| DTO definitions | ✅ | §7.1: CreateFormulaDTO |
-| State machine | ✅ | Form states: initial → dirty → validating → saving → success/error |
-| Error state | ✅ | §8: syntax errors, validation messages |
-| DEFER note | ✅ | Portfolio: P2 — authoring full, versioning |
+> Mỗi screen item trace về `domain/design.md` §6.1 + `entity/design.md`. Tổng hợp từ domain artifacts.
 
-## 11. Liên kết
+| #  | Screen Item          | Type       | Domain Source           | DTO Field                    | Use Case     | State          | Interaction           |
+|----|----------------------|------------|-------------------------|------------------------------|--------------|----------------|-----------------------|
+| 1  | inputTen             | text       | Formula.name            | CreateFormulaDTO.name        | UC-FRM-003/4 | LOADED/DIRTY   | Input → DIRTY         |
+| 2  | inputMa              | text       | Formula.code            | CreateFormulaDTO.code        | UC-FRM-003/4 | LOADED/DIRTY   | Input → DIRTY         |
+| 3  | selectNhom           | dropdown   | FormulaGroup            | CreateFormulaDTO.groupId     | UC-FRM-003/4 | LOADED/DIRTY   | Select → DIRTY        |
+| 4  | editorBieuThuc       | editor     | Formula.expression      | CreateFormulaDTO.expression  | UC-FRM-003/4 | LOADED/DIRTY   | Input → DIRTY         |
+| 5  | textareaMoTa         | textarea   | Formula.description     | CreateFormulaDTO.description | UC-FRM-003/4 | LOADED/DIRTY   | Input → DIRTY         |
+| 6  | selectTrangThai      | dropdown   | FormulaStatus           | CreateFormulaDTO.status      | UC-FRM-003/4 | LOADED/DIRTY   | Select → DIRTY        |
+| 7  | variableLibrary      | list       | FormulaGroup.variables  | FormulaGroupDTO[]            | UC-FRM-002   | LOADED         | Click → insert        |
+| 8  | btnKiemTraCuPhap     | button     | Validate syntax         | ValidateSyntaxDTO            | UC-FRM-002   | LOADED         | Click → VALIDATING    |
+| 9  | btnLuuNhap           | button     | Save as DRAFT           | CreateFormulaDTO (DRAFT)     | UC-FRM-003   | DIRTY          | Click → SAVING_DRAFT  |
+| 10 | btnLuuKichHoat       | button     | Save as ACTIVE          | CreateFormulaDTO (ACTIVE)    | UC-FRM-004   | DIRTY          | Click → SAVING_ACTIVE |
+| 11 | btnChayThu           | button     | Navigate to FRM-101     | —                            | UC-FRM-005   | LOADED         | Click → FRM-101       |
+| 12 | btnHuy               | button     | Back to FRM-001         | —                            | —            | any            | Click → FRM-001       |
+| 13 | validationInline     | display    | ValidateResult.errors   | ValidateResult.errors        | UC-FRM-002   | VALIDATING     | Near field            |
+| 14 | errorBanner          | error      | API error               | —                            | —            | ERROR          | + Retry               |
+| 15 | loadingSkeleton      | skeleton   | Loading state           | —                            | —            | INITIAL        | —                     |
 
-- Parent: [FRM-001a](./../001/a/SPEC.md)
-- Test run: FRM-101 (Formula Evaluation)
+**Total: 15 items. Target: >= 10. Status: PASS.**
+
+## 11. §36B — ALGO Outputs
+
+| ALGO            | Screen Item                              | DTO Output                          |
+|-----------------|------------------------------------------|-------------------------------------|
+| ALGO-FRM002-001 | inputTen, inputMa, selectNhom...         | CreateFormulaDTO / UpdateFormulaDTO |
+| ALGO-FRM002-002 | btnKiemTraCuPhap                         | ValidateSyntaxDTO → ValidateResult  |
+| ALGO-FRM002-003 | btnLuuNhap, btnLuuKichHoat               | CreateFormulaDTO → FormulaDTO       |
+| ALGO-FRM002-004 | btnChayThu                               | Navigate → FRM-101                  |
+
+## 12. §36D — Damodaran BC Mapping
+
+| BC      | Domain Concept         | Formula / Source                          | Source Reference | Screen Item         |
+|---------|------------------------|-------------------------------------------|------------------|---------------------|
+| FORM    | Custom Formula         | User-defined expression                   | Internal         | editorBieuThuc      |
+| FORM    | Syntax Validation      | AST parsing, circular ref detection       | Compiler theory  | btnKiemTraCuPhap    |
+| FORM    | Variable Resolution    | Variable library from FRM-001             | Internal         | variableLibrary     |
+| FORM    | Formula Lifecycle      | DRAFT → ACTIVE → LOCKED                   | Internal policy  | selectTrangThai     |
 
 ## 13. I18N Keys
 
-| Key | Label |
-|---|---|
-| FRM002_1 | Soạn thảo Công thức |
-| FRM002_2 | Tên |
-| FRM002_3 | Mã |
-| FRM002_4 | Nhóm |
-| FRM002_5 | Trạng thái |
-| FRM002_6 | Biểu thức |
-| FRM002_7 | Kiểm tra cú pháp |
-| FRM002_8 | Biến dùng |
-| FRM002_9 | Mô tả |
-| FRM002_10 | Lưu nháp |
-| FRM002_11 | Lưu & Kích hoạt |
-| FRM002_12 | Chạy thử |
-| FRM002_13 | Hủy |
-| FRM002_14 | Biến không tồn tại |
-| FRM002_15 | Ngoặc không khớp |
-| FRM002_16 | Tên bắt buộc |
-| FRM002_17 | Nhóm bắt buộc |
-| FRM002_18 | Đã đóng băng |
+### vi.json
 
-## 14. Cần bổ sung? (review)
+| Key | Vietnamese | Notes |
+|-----|------------|-------|
+| `frm002_screen_title` | Soạn thảo Công thức | Header |
+| `frm002_field_ten` | Tên | Text input |
+| `frm002_field_ma` | Mã | Text input |
+| `frm002_field_nhom` | Nhóm | Dropdown |
+| `frm002_field_bieu_thuc` | Biểu thức | Editor |
+| `frm002_field_mo_ta` | Mô tả | Textarea |
+| `frm002_field_trang_thai` | Trạng thái | Dropdown |
+| `frm002_var_library` | Thư viện biến | Left panel |
+| `frm002_btn_kiem_tra` | Kiểm tra cú pháp | Action button |
+| `frm002_btn_luu_nhap` | Lưu nháp | Primary button |
+| `frm002_btn_luu_kich_hoat` | Lưu & Kích hoạt | Primary button |
+| `frm002_btn_chay_thu` | Chạy thử | Secondary button |
+| `frm002_btn_huy` | Hủy | Secondary button |
+| `frm002_error_syntax` | Ngoặc không khớp | Validation error |
+| `frm002_error_var_missing` | Biến {X} không tồn tại | Validation error |
+| `frm002_error_required` | Tên và Nhóm là bắt buộc | Validation error |
+| `frm002_error_locked` | Công thức đã đóng băng — không lưu | Validation error |
+| `frm002_clone_mode` | Chế độ nhân bản — chỉnh sửa tên/mã | Info banner |
+| `frm002_loading` | Đang tải... | Loading |
+| `frm002_validating` | Đang kiểm tra... | Validating |
+| `frm002_saving` | Đang lưu... | Saving |
 
-- Parent: [FRM-001a](./../001/a/SPEC.md)
-- Test run: FRM-101 (Formula Evaluation)
+### en.json
+
+| Key | English | Notes |
+|-----|---------|-------|
+| `frm002_screen_title` | Formula Editor | Header |
+| `frm002_field_ten` | Name | Text input |
+| `frm002_field_ma` | Code | Text input |
+| `frm002_field_nhom` | Group | Dropdown |
+| `frm002_field_bieu_thuc` | Expression | Editor |
+| `frm002_field_mo_ta` | Description | Textarea |
+| `frm002_field_trang_thai` | Status | Dropdown |
+| `frm002_var_library` | Variable Library | Left panel |
+| `frm002_btn_kiem_tra` | Validate Syntax | Action button |
+| `frm002_btn_luu_nhap` | Save Draft | Primary button |
+| `frm002_btn_luu_kich_hoat` | Save & Activate | Primary button |
+| `frm002_btn_chay_thu` | Test Run | Secondary button |
+| `frm002_btn_huy` | Cancel | Secondary button |
+| `frm002_error_syntax` | Parentheses mismatch | Validation error |
+| `frm002_error_var_missing` | Variable {X} does not exist | Validation error |
+| `frm002_error_required` | Name and Group are required | Validation error |
+| `frm002_error_locked` | Formula locked — cannot save | Validation error |
+| `frm002_clone_mode` | Clone mode — edit name/code | Info banner |
+| `frm002_loading` | Loading... | Loading |
+| `frm002_validating` | Validating... | Validating |
+| `frm002_saving` | Saving... | Saving |
+
+**Total: 20 I18N keys (vi/en paired). Target: >= 15. Status: PASS.**
+
+## 14. Liên kết
+
+- **Parent**: [FRM-001a](./../001/a/SPEC.md)
+- **Test run**: [FRM-101](./../101/a/SPEC.md)
+- **Entity design**: [entity/design.md](./entity/design.md)
+- **Domain design**: [domain/design.md](./domain/design.md)
+- **Use cases**: [domain/usecase/UC-FRM-002.md](./domain/usecase/UC-FRM-002.md), [UC-FRM-003.md](./domain/usecase/UC-FRM-003.md), [UC-FRM-004.md](./domain/usecase/UC-FRM-004.md), [UC-FRM-005.md](./domain/usecase/UC-FRM-005.md)

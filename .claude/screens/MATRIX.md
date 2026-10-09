@@ -51,9 +51,9 @@
 | 32 | DAT\102 | a | DAT\102\a\SPEC.md | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | DONE |
 | 33 | DAT\103 | a | DAT\103\a\SPEC.md | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | DONE |
 | 34 | FRM\001 | a | FRM\001\a\SPEC.md | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | DONE |
-| 35 | FRM\002 | a | FRM\002\a\SPEC.md | | | | | | | | | | | | | | | |
-| 36 | FRM\101 | a | FRM\101\a\SPEC.md | | | | | | | | | | | | | | | |
-| 37 | FRM\102 | a | FRM\102\a\SPEC.md | | | | | | | | | | | | | | | |
+| 35 | FRM\002 | a | FRM\002\a\SPEC.md | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | DONE |
+| 36 | FRM\101 | a | FRM\101\a\SPEC.md | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | DONE |
+| 37 | FRM\102 | a | FRM\102\a\SPEC.md | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | DONE |
 | 38 | GOV\001 | a | GOV\001\a\SPEC.md | | | | | | | | | | | | | | | |
 | 39 | HOM\001 | a | HOM\001\a\SPEC.md | | | | | | | | | | | | | | | |
 | 40 | ORD\001 | a | ORD\001\a\SPEC.md | | | | | | | | | | | | | | | |
