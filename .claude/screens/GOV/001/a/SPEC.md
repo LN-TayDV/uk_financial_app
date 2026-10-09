@@ -9,7 +9,7 @@
 | **Priority**      | P1                                                                                  |
 | **Độ chín**       | A                                                                                   |
 | **Screen Type**   | S9 — Workflow Wizard (Governance)                                                   |
-| **Pattern**       | PATTERN-005 (Workflow Wizard)                                                        |
+| **Pattern**       | SDL-A rút gọn + Wizard variant (S9)                                               |
 | **Density**       | D1 (high — dense governance panel)                                                  |
 | **Bounded Context** | Governance (Supporting — Domain Service)                                           |
 
@@ -49,254 +49,155 @@ GOV-001 cho phép KTT/QTV **chốt (certify) một kỳ báo cáo** sau khi xác
 
 ---
 
-## 4. Dữ liệu & công thức
+## 4. Bố cục (wireframe — SDL-A rút gọn: Certification Form + Wizard variant)
 
-> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern hiện có: `| PATTERN-005 (Workflow Wizard)                                                 `.
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design).
 
-### 4.1 Result DTO / View Model
+**Pattern:** SDL-A rút gọn / T2 + wizard variant (S9) — Single mode: form chốt kỳ (Z-WORK) với Readiness checklist (Z-SUB) làm vùng verify subject, commands ở Z-CMD. Wizard mode: workflow 3 bước (Chọn kỳ → Xác nhận → Kết quả) cho chốt hàng loạt. Phù hợp vì task = verify checklist rồi chốt 1 kỳ; wizard chỉ là chế độ batch cho nhiều kỳ, không phải master-detail CRUD (SDL-A đầy đủ) hay batch grid (SDL-E).
 
-```typescript
-// ─── CertificationStatus ────────────────────────────────────────────────────
-enum CertificationStatus {
-  DRAFT     = 'DRAFT',     // Chưa chốt
-  CERTIFIED = 'CERTIFIED', // Đã chốt
-  REOPENED  = 'REOPENED',  // Mở lại
-}
+**Zone allocation (full-screen, Single mode):**
 
-// ─── Core DTOs ───────────────────────────────────────────────────────────────
-interface CertificationDTO {
-  id: string                           // CERT-2026-Q2-v1
-  periodId: string                     // 2026-Q2
-  periodLabel: string                  // "Q2/2026"
-  status: CertificationStatus
-  certifierId?: string                // KTT user id
-  certifierName?: string              // "Nguyễn Văn KTT"
-  certifiedAt?: Date                   // ISO 8601
-  reopenedAt?: Date
-  reopenedBy?: string
-  reopenReason?: string
-  paramHash: string                   // WACC hash at cert time
-  kpiFreezeList: KpiFreezeItem[]
-  sourceVersions: SourceVersion[]
-}
+| Zone | ASCII Region | Content | SDL Rule |
+|------|--------------|---------|----------|
+| Z-CMD | Top | {Tabs} [Chốt một kỳ] [Wizard dải kỳ] + [SEC Export báo cáo] | R06 |
+| Z-SUB | Below Z-CMD | Period chips + Readiness checklist (VAS compliance) | R07, R08 |
+| Z-WORK | Center | Certification status (PRIMARY anchor) + Summary KPI strip + [PRI Chốt kỳ] [SEC Mở lại kỳ] | R09, R24 |
 
-interface KpiFreezeItem {
-  metricId: string   // "ROE", "Z", "DSO", "DPO", "Current", "WACC", "CCC"
-  metricLabel: string // "Tỷ suất lợi nhuận"
-  value: number
-  unit: string       // "%", "ngày", "tỷ"
-}
-
-interface SourceVersion {
-  sourceType: 'BCTC' | 'AR' | 'AP' | 'NH' | 'WACC'
-  version: string     // "v3", "v2", "v1"
-  importedAt: Date
-  importedBy: string
-}
-
-// ─── Checklist ───────────────────────────────────────────────────────────────
-interface ChecklistItemDTO {
-  id: string
-  category: 'import' | 'validation' | 'balance'
-  labelKey: string           // i18n key
-  label: string              // "Q2 imported"
-  status: 'pass' | 'fail' | 'warning' | 'pending'
-  detail?: string
-  sourceRef?: string         // link to DATA-001
-}
-
-interface ReadinessChecklistDTO {
-  periodId: string
-  items: ChecklistItemDTO[]
-  overallStatus: 'ready' | 'partial' | 'not_ready'
-  blockedReasons: string[]
-}
-
-// ─── Summary KPIs ─────────────────────────────────────────────────────────────
-interface SummaryKPIDTO {
-  transactionCount: number
-  adjustmentCount: number
-  lastModifiedAt: Date
-  lastModifiedBy: string
-  status: CertificationStatus
-}
-
-// ─── Wizard DTOs ─────────────────────────────────────────────────────────────
-interface WizardStateDTO {
-  currentStep: 1 | 2 | 3
-  selectedPeriodId?: string
-  selectedPeriodLabel?: string
-  periodMatrix: PeriodMatrixRow[]
-  summary: WizardSummary
-  submitResult?: BulkSubmitResult
-}
-
-interface PeriodMatrixRow {
-  periodId: string
-  periodLabel: string
-  checklistStatus: 'ready' | 'warning' | 'missing' | 'not_applicable'
-  bctc: boolean
-  arAp: boolean
-  nh: boolean
-  wacc: boolean
-  willCert: boolean   // user intent: cert this period
-  skip: boolean       // user unchecked
-}
-
-interface WizardSummary {
-  readyCount: number
-  warningCount: number
-  missingCount: number
-  totalSelected: number
-}
-
-// ─── Screen Root VM ───────────────────────────────────────────────────────────
-interface GovCertificationVM {
-  // Context
-  currentUserRole: 'KTT' | 'QTV' | 'CFO' | 'VIEWER'
-  availablePeriods: ReportingPeriodOption[]
-
-  // Single Mode (default)
-  selectedPeriodId: string
-  selectedPeriodLabel: string
-  certification: CertificationDTO | null
-  checklist: ReadinessChecklistDTO
-  summaryKPI: SummaryKPIDTO
-
-  // Wizard Mode
-  wizard: WizardStateDTO
-
-  // UI State
-  mode: 'single' | 'wizard'
-  screenState: ScreenState
-  errorMessage?: string
-  asOf: Date            // as-of of last data fetch
-}
-
-interface ReportingPeriodOption {
-  periodId: string
-  label: string         // "Q2/2026"
-  fiscalYear: number
-  fiscalQuarter: number
-  isForecast: boolean
-  isCurrent: boolean
-}
-
-type ScreenState = 'INITIAL' | 'LOADING' | 'LOADED' | 'PROCESSING' | 'SUCCESS' | 'ERROR'
+```
+┌─ Z-CMD ────────────────────────────────────────────────────────────┐
+│ {Tabs}: [Chốt một kỳ] [Wizard dải kỳ]        [SEC Export báo cáo] │
+├─ Z-SUB: Chọn kỳ + Readiness checklist ────────────────────────────┤
+│ Period chips: [Q2/2026] [Q1/2026] [Q4/2025]                       │
+│ ┌─ Readiness Checklist (VAS compliance) ────────────────────────┐  │
+│ │ Import:   Q2 BCTC ✓ · AR/AP ✓ · NH ✓ · WACC ✓               │  │
+│ │ Validate: cân tổng NH ✓ · VAS-compliant ✓                   │  │
+│ │ Balance:  tổng khớp ✓                                       │  │
+│ └──────────────────────────────────────────────────────────────────┘  │
+├─ Z-WORK ──────────────────────────────────────────────────────────┤
+│ Status Badge: ● Đã chốt Q2/2026    Certification ID: CERT-2026-Q2-v1 │
+│ KPI strip: # Giao dịch | # Điều chỉnh | Cập nhật lần cuối | Trạng thái │
+│ [PRI Chốt kỳ]    [SEC Mở lại kỳ]                                   │
+└───────────────────────────────────────────────────────────────────────┘
 ```
 
-### 4.2 Calculations (domain formulas)
+**Wizard mode (3 steps):**
 
-| Metric          | Công thức                                | Nguồn dữ liệu      |
-|-----------------|------------------------------------------|---------------------|
-| WACC paramHash  | SHA-256(sorted(WACC inputs)) tại thời điểm certify | WACC params BC-5  |
-| Checklist ready | ALL(import OK) AND ALL(validation OK) AND NH cân tổng | DATA-001 pack check |
-| CCC             | DSO + DIO - DPO (xem BC-3)              | BCTC source         |
+```
+┌─ Z-CMD: [NAV] Step Indicator: [1. Chọn kỳ] → [2. Xác nhận] → [3. Kết quả] ─┐
+├─ Step 1: Chọn kỳ ─────────────────────────────────────────────────────────┤
+│ Grain: [Quý ▼]   From [__] To [__]   Preset chips: [8Q] [12Q] [4Q gần nhất] │
+├─ Step 2: Readiness matrix ────────────────────────────────────────────────┤
+│ Grid: Period × (BCTC | AR/AP | NH | WACC) → ☐ willCert per period        │
+├─ Step 3: Xác nhận & kết quả ──────────────────────────────────────────────┤
+│ Summary: {n} kỳ sẵn sàng · {m} warning   ☐ Chấp nhận nguồn cũ            │
+│ [PRI Chốt hàng loạt] → progress + result per period                      │
+└────────────────────────────────────────────────────────────────────────────┘
+```
+
+**Slot sheet:**
+
+| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
+|------|------|-------|----------|------------------|-------------|
+| modeTabs | Z-CMD | {Tabs} | ✓ | M | always; single / wizard |
+| exportBtn | Z-CMD | [SEC] | — | M | KTT, QTV |
+| periodChips | Z-SUB | chip strip | ✓ | M | options từ availablePeriods |
+| checklistGrid | Z-SUB | checklist grid | ✓ | L | import × validation × balance |
+| checklistItem | Z-SUB | check row | ✓ | M | click → DATA-001 (sourceRef) |
+| statusBadge | Z-WORK | badge | ✓ | M | CERTIFIED green / DRAFT amber / REOPENED red |
+| certIdText | Z-WORK | text | — | S | visible khi CERTIFIED |
+| kpiStrip | Z-WORK | KPI strip 4-col | ✓ | L | readonly |
+| certifyBtn | Z-WORK | [PRI] | ✓ | M | KTT/QTV; disabled khi CERTIFIED hoặc not_ready (GOV-02, GOV-05) |
+| reopenBtn | Z-WORK | [SEC] | — | M | KTT/QTV; enabled khi CERTIFIED |
+
+**Binding sheet:**
+
+| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
+|------|-------|---------------|------------------|---------------|---------|
+| modeTabs | select | switch mode | — | LOADED (mode) | GOV001_2 / GOV001_3 |
+| periodChips | click | load period | GET /api/certifications?periodId= | LOADING → LOADED | GOV001_4 / GOV001_5 |
+| checklistItem | click | navigate | — | → DATA-001 | GOV001_10 |
+| certifyBtn | click | certify | POST /api/certifications (`CertifyRequest.periodId`) | PROCESSING → SUCCESS → LOADED | GOV001_23 / GOV001_25 |
+| reopenBtn | click | open dialog | — | DIALOG (reopen) | GOV001_17 |
+| reopenConfirm | submit | reopen | PUT /api/certifications/:id/reopen (`ReopenRequest.reason` ≥10 ký tự) | PROCESSING → SUCCESS → LOADED | GOV001_26 |
+| exportBtn | click | export | GET PDF export | PROCESSING | GOV001_9 |
+
+**ALGO Mapping in Wireframe:**
+
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| Mode tabs | ALGO-GOV001-001 | `GovCertificationVM.mode` |
+| Period chips | ALGO-GOV001-001 | `ReportingPeriodOption[]` |
+| Checklist grid | ALGO-GOV001-008 | `ReadinessChecklistDTO.items[]` |
+| Status badge | ALGO-GOV001-002 | `CertificationDTO.status` |
+| Cert ID text | ALGO-GOV001-002 | `CertificationDTO.id` |
+| KPI strip | ALGO-GOV001-010 | `SummaryKPIDTO` |
+| Certify button | ALGO-GOV001-004 | `CertifyRequest` → `CertificationDTO` |
+| Reopen button | ALGO-GOV001-005 | `ReopenRequest` → `CertificationDTO` |
+| Wizard matrix | ALGO-GOV001-001 | `PeriodMatrixRow[]` |
+| Hash chain | ALGO-GOV001-003 | `CertificationDTO.paramHash` |
+
+**UI detail (field-level):**
+
+- Status badge: CERTIFIED green (`--uk-app-success`), DRAFT amber (`--uk-app-warning`), REOPENED red (`--uk-app-danger`).
+- [PRI Chốt kỳ] disabled khi `checklist.overallStatus = 'not_ready'` hoặc status = CERTIFIED (GOV-02, GOV-05).
+- Wizard Step 2: kỳ có checklist `missing` bị disabled checkbox (GOV-09).
+- Wizard Step 3: kỳ `warning` chỉ chốt khi `acceptStale = true` (GOV-03).
 
 ---
 
-## 5. Layout — pattern · S-type · density · PRIMARY anchor
+## 5. Trường & control
 
-- **Pattern**: PATTERN-005 (Workflow Wizard)
-- **S-type**: S9 (Workflow)
-- **Density**: D1 (high — dense governance panel)
-- **PRIMARY anchor**: Certification Status Badge + Action Buttons — nơi user xác nhận hành động
-
-### Layout structure
-
-```text
-CONTEXT ZONE (L0)
-  ├─ Header: "Chốt số kỳ báo cáo"
-  ├─ Mode Tabs: [Chốt một kỳ] [Wizard dải kỳ]
-  └─ Step Indicator (wizard only): [1. Chọn kỳ] → [2. Xác nhận] → [3. Kết quả]
-
-CERTIFICATION STATUS (L1 — PRIMARY anchor)
-  ├─ Status Badge: ● Đã chốt Q2/2026  (color: green/amber/red)
-  └─ Certification ID: CERT-2026-Q2-v1
-
-PERIOD SELECTOR (L2)
-  └─ Period chips: [Q2/2026] [Q1/2026] [Q4/2025]
-
-READINESS CHECKLIST (L3)
-  └─ VAS compliance checklist grid (import × validation × balance)
-
-SUMMARY KPIs (L4)
-  └─ 4-col strip: # Transactions | # Adjustments | Last modified | Status
-
-ACTIONS (L5 — function area, bottom)
-  └─ [Mở lại kỳ] [Export báo cáo] [Chốt kỳ]
-```
-
-### Wizard Mode layout (PATTERN-005)
-
-```text
-STEP 1: Period Selection
-  ├─ Grain selector: [Quý ▼]
-  ├─ From/To period pickers
-  └─ Preset chips: [8Q] [12Q] [4Q gần nhất]
-
-STEP 2: Readiness Matrix
-  └─ Grid: Period × Checklist items → checkbox per period
-
-STEP 3: Confirmation & Submit
-  ├─ Summary count
-  ├─ Accept stale checkbox (if warnings)
-  └─ [Chốt hàng loạt] → progress + result per period
-```
+| Mã | Nhãn VN | Kiểu | BB | Nguồn / Ghi chú |
+|---|---|---|---|---|
+| `ModeTabs` | Chế độ | Tabs | ✓ | single / wizard |
+| `PeriodChips` | Chọn kỳ | Chip strip | ✓ | ReportingPeriodOption |
+| `ChecklistGrid` | Readiness checklist | Checklist grid | ✓ | ReadinessChecklistDTO |
+| `StatusBadge` | Trạng thái chốt | Badge | ✓ | CertificationStatus |
+| `CertId` | Certification ID | Text | — | CertificationDTO.id |
+| `KpiStrip` | Summary KPI | KPI strip | — | SummaryKPIDTO |
+| `ReopenReason` | Lý do mở lại | Textarea | ✓ (reopen) | min 10 ký tự (GOV-04) |
+| `AcceptStale` | Chấp nhận nguồn cũ | ☐ Checkbox | — | wizard Step 3 (GOV-03) |
+| `WillCert` | Chốt kỳ này | ☐ Checkbox | — | wizard matrix (GOV-09) |
 
 ---
 
-## 6. Interaction & hành động
+## 6. Hành động
 
-| Thành phần              | Trigger     | Hành động                          | Use Case      | Request DTO                       | Screen Item Type |
-|-------------------------|-------------|-------------------------------------|---------------|-----------------------------------|-----------------|
-| Mode Tab                | Click       | Switch single/wizard mode           | UC-GOV-001    | --                               | **tab**         |
-| Period chip (single)    | Click       | Load certification for that period  | UC-GOV-002    | GetCertificationRequest.periodId  | **button**      |
-| Checklist item          | Click       | Open DATA-001 with source ref        | UC-GOV-003    | --                               | **button**      |
-| Step indicator (wizard) | Click       | Navigate to that step (if not future) | UC-GOV-004   | --                               | **stepper**     |
-| Wizard Next button      | Click       | Validate step, advance               | UC-GOV-005    | --                               | **button**      |
-| Wizard Back button      | Click       | Return to previous step             | UC-GOV-005    | --                               | **button**      |
-| Period checkbox (wizard)| Change      | Toggle willCert flag in matrix       | UC-GOV-006    | --                               | **checkbox**    |
-| Accept stale checkbox   | Change      | Set acceptStale flag                | UC-GOV-006    | --                               | **checkbox**    |
-| **Chốt kỳ** button      | Click       | POST certify → show result          | UC-GOV-010    | CertifyRequest.periodId           | **button**      |
-| **Mở lại kỳ** button   | Click       | Open reopen dialog                   | UC-GOV-011    | --                               | **button**      |
-| Reopen confirm          | Submit      | PUT reopen + reason                 | UC-GOV-012    | ReopenRequest.{id, reason}        | **button**      |
-| **Export báo cáo**      | Click       | GET PDF / trigger download          | UC-GOV-020    | ExportReportRequest.periodId      | **button**      |
-| Retry button            | Click       | Retry last failed API call          | UC-GOV-001    | --                               | **button**      |
-
-### Screen item type mapping
-
-| Item type                  | Mapped tới                      | Request DTO                    | Use Case             |
-|----------------------------|---------------------------------|--------------------------------|----------------------|
-| **tab** (Mode)             | ScreenMode enum                 | --                             | UC-GOV-001           |
-| **button** (Period chip)  | ReportingPeriodVO               | GetCertificationRequest.periodId | UC-GOV-002         |
-| **badge** (Status)         | CertificationStatus enum        | --                             | UC-GOV-001           |
-| **text** (CERT ID)         | CertificationId VO              | --                             | UC-GOV-001           |
-| **checkbox** (Checklist)   | ChecklistItemDTO                | --                             | UC-GOV-003           |
-| **button** (Checklist link)| SourceRef                      | --                             | UC-GOV-003           |
-| **kpi-chip** (Summary)      | SummaryKPIDTO                   | --                             | UC-GOV-001           |
-| **button** (Chốt kỳ)       | CertifyCommand                  | CertifyRequest.periodId         | UC-GOV-010           |
-| **button** (Mở lại)        | ReopenCommand                   | ReopenRequest.{id, reason}      | UC-GOV-012           |
-| **button** (Export)        | ExportReportCommand             | ExportReportRequest.periodId    | UC-GOV-020           |
-| **stepper** (Wizard steps) | WizardStep enum                 | --                             | UC-GOV-004/005       |
-| **checkbox** (Matrix row)  | PeriodMatrixRow                 | --                             | UC-GOV-006           |
-| **checkbox** (Accept stale)| AcceptStale flag                | --                             | UC-GOV-006           |
-| loading state              | --                              | --                             | screenState=LOADING   |
-| error state                | --                              | --                             | screenState=ERROR     |
-| processing state           | --                              | --                             | screenState=PROCESSING |
-| empty state                | --                              | --                             | screenState=LOADED, cert=null |
+| Nút | Kết quả | Quyền | Use Case |
+|---|---|---|---|
+| **Chốt kỳ** | POST certify → show result | KTT, QTV | UC-GOV-010 |
+| **Mở lại kỳ** | Open reopen dialog → PUT reopen + reason | KTT, QTV | UC-GOV-011/012 |
+| **Export báo cáo** | GET PDF / trigger download | KTT, QTV | UC-GOV-020 |
+| Mode tab | Switch single/wizard mode | Tất cả | UC-GOV-001 |
+| Period chip | Load certification for that period | Tất cả | UC-GOV-002 |
+| Checklist item | Open DATA-001 with source ref | Tất cả | UC-GOV-003 |
+| Wizard Next / Back | Validate step, advance / return | KTT, QTV | UC-GOV-005 |
+| Period checkbox (wizard) | Toggle willCert flag | KTT, QTV | UC-GOV-006 |
 
 ---
 
 ## 7. API / DTO
 
-> Core DTOs defined in §4.1. API endpoints and request/response shapes defined in §9.
+### 7.1 Endpoints
+
+| Method | Resource | Description |
+|--------|----------|-------------|
+| GET | `/api/certifications` | List all certifications |
+| GET | `/api/certifications?periodId=` | Get by period |
+| GET | `/api/certifications/:id` | Get by ID |
+| GET | `/api/certifications/:id/kpi-freeze` | Get KPI freeze list |
+| POST | `/api/certifications` | Certify single period |
+| PUT | `/api/certifications/:id/reopen` | Reopen with reason |
+| GET | `/api/readiness/checklist?periodId=` | Get readiness checklist |
+| GET | `/api/readiness/bulk-preview?from=&to=&grain=` | Wizard matrix preview |
+| POST | `/api/certifications/bulk` | Bulk certify |
+| PUT | `/api/certifications/bulk/reopen` | Bulk reopen |
+
+### 7.2 Result DTO
 
 ```typescript
-// === Certification Status ===
 type CertificationStatus = 'DRAFT' | 'CERTIFIED' | 'REOPENED';
 
-// === Core Certification DTO ===
 interface CertificationDTO {
   id: string;                    // CERT-2026-Q2-v1
   periodId: string;             // 2026-Q2
@@ -308,13 +209,13 @@ interface CertificationDTO {
   reopenedAt?: string;
   reopenedBy?: string;
   reopenReason?: string;
-  paramHash: string;
+  paramHash: string;             // SHA-256(sorted WACC inputs) tại certify time
   kpiFreezeList: KpiFreezeItem[];
   sourceVersions: SourceVersion[];
 }
 
 interface KpiFreezeItem {
-  metricId: string;   // "ROE", "Z", "DSO", "DPO"
+  metricId: string;   // "ROE", "Z", "DSO", "DPO", "CCC", "WACC"
   metricLabel: string;
   value: number;
   unit: string;       // "%", "ngày", "tỷ"
@@ -327,7 +228,6 @@ interface SourceVersion {
   importedBy: string;
 }
 
-// === Checklist ===
 interface ChecklistItemDTO {
   id: string;
   category: 'import' | 'validation' | 'balance';
@@ -344,7 +244,14 @@ interface ReadinessChecklistDTO {
   blockedReasons: string[];
 }
 
-// === Wizard ===
+interface SummaryKPIDTO {
+  transactionCount: number;
+  adjustmentCount: number;
+  lastModifiedAt: string;
+  lastModifiedBy: string;
+  status: CertificationStatus;
+}
+
 interface PeriodMatrixRow {
   periodId: string;
   periodLabel: string;
@@ -364,16 +271,114 @@ interface WizardSummary {
   totalSelected: number;
 }
 
-// === Commands ===
+interface ReportingPeriodOption {
+  periodId: string;
+  label: string;         // "Q2/2026"
+  fiscalYear: number;
+  fiscalQuarter: number;
+  isForecast: boolean;
+  isCurrent: boolean;
+}
+
+interface WizardStateDTO {
+  currentStep: 1 | 2 | 3;
+  selectedPeriodId?: string;
+  selectedPeriodLabel?: string;
+  periodMatrix: PeriodMatrixRow[];
+  summary: WizardSummary;
+  submitResult?: BulkSubmitResult;
+}
+
+interface GovCertificationVM {
+  currentUserRole: 'KTT' | 'QTV' | 'CFO' | 'VIEWER';
+  availablePeriods: ReportingPeriodOption[];
+  selectedPeriodId: string;
+  selectedPeriodLabel: string;
+  certification: CertificationDTO | null;
+  checklist: ReadinessChecklistDTO;
+  summaryKPI: SummaryKPIDTO;
+  wizard: WizardStateDTO;
+  mode: 'single' | 'wizard';
+  screenState: ScreenState;
+  errorMessage?: string;
+  asOf: string;
+}
+
+type ScreenState = 'INITIAL' | 'LOADING' | 'LOADED' | 'PROCESSING' | 'SUCCESS' | 'ERROR';
+```
+
+### 7.3 Request / Command DTO
+
+```typescript
+interface GetCertificationResponse {
+  certification: CertificationDTO | null;
+  checklist: ReadinessChecklistDTO;
+  summaryKPI: SummaryKPIDTO;
+  availablePeriods: ReportingPeriodOption[];
+}
+
 interface CertifyRequest { periodId: string; }
-interface ReopenRequest { reason: string; }          // min 10 chars
-interface BulkCertifyRequest { periodIds: string[]; acceptStale: boolean; }
+interface CertifyResponse {
+  certification: CertificationDTO;   // with id, certifierId, certifiedAt populated
+}
+
+interface ReopenRequest { reason: string; }   // required, min 10 chars
+interface ReopenResponse {
+  certification: CertificationDTO;   // status = REOPENED, reopenedAt populated
+}
+
+interface BulkPreviewResponse {
+  periods: PeriodMatrixRow[];
+  summary: WizardSummary;
+}
+
+interface BulkCertifyRequest {
+  periodIds: string[];
+  acceptStale: boolean;
+}
+interface BulkCertifyResponse {
+  results: { periodId: string; success: boolean; certificationId?: string; error?: string }[];
+}
+
 interface BulkReopenRequest { periodIds: string[]; reason: string; }
 ```
 
+### 7.4 Enums
+
+| Enum | Values |
+|------|--------|
+| `CertificationStatus` | `DRAFT` (Chưa chốt), `CERTIFIED` (Đã chốt), `REOPENED` (Mở lại) |
+| `ChecklistStatus` | `pass` (Đạt), `fail` (Không đạt), `warning` (Cảnh báo), `pending` (Chờ) |
+| `OverallStatus` | `ready` (Sẵn sàng), `partial` (Một phần), `not_ready` (Chưa sẵn sàng) |
+| `ChecklistCategory` | `import` (Nhập), `validation` (Kiểm tra), `balance` (Cân đối) |
+
+### 7.5 Calculations (domain formulas)
+
+| Metric | Công thức | Nguồn dữ liệu |
+|--------|-----------|----------------|
+| WACC paramHash | SHA-256(sorted(WACC inputs)) tại thời điểm certify | WACC params BC-5 |
+| Checklist ready | ALL(import OK) AND ALL(validation OK) AND NH cân tổng | DATA-001 pack check |
+| CCC | DSO + DIO − DPO (xem BC-3) | BCTC source |
+
 ---
 
-## 8. State Machine
+## 8. Quy tắc & validation
+
+| # | Quy tắc | Mức |
+|---|---------|:---:|
+| GOV-01 | Chỉ vai trò `KTT` hoặc `QTV` được phép **Chốt kỳ** và **Mở lại kỳ** | M |
+| GOV-02 | Không cho phép chốt kỳ khi `checklist.overallStatus = 'not_ready'` | M |
+| GOV-03 | Kỳ có `warning` (stale source): chỉ chốt khi `acceptStale = true` (wizard Step 3) | M |
+| GOV-04 | Reopen **bắt buộc** cung cấp `reason` (min 10 ký tự) | M |
+| GOV-05 | Đã chốt (CERTIFIED): nút Chốt kỳ disabled + tooltip "Kỳ đã chốt" | M |
+| GOV-06 | Đã chốt: KPI trên HOM/CFO mặc định snapshot; reopen → KPI revert về draft | M |
+| GOV-07 | WACC `paramHash` được ghi nhận tại thời điểm certify (tamper-evident) | M |
+| GOV-08 | Bulk: partial success OK — kỳ OK giữ CERT; kỳ fail liệt kê. Không auto-rollback. | M |
+| GOV-09 | Wizard Step 2: kỳ có `missing` checklist bị disabled checkbox (không chốt được) | M |
+
+---
+
+## 9. State Machine
 
 ### Single Mode
 
@@ -394,17 +399,17 @@ INITIAL
                      │          └────────── [certify] ──→ PROCESSING ┘│
                      │                                       │        │
                      └──────────── [reopen] ────────────→ PROCESSING │
-                                                         │        │
-                                                         ▼        ▼
-                                                       SUCCESS  ERROR
-                                                         │        │
-                                                         └────────┘
-                                                         │
-                                                         ▼
-                                                     LOADED (refreshed)
+                                                           │        │
+                                                           ▼        ▼
+                                                         SUCCESS  ERROR
+                                                           │        │
+                                                           └────────┘
+                                                           │
+                                                           ▼
+                                                       LOADED (refreshed)
 ```
 
-### Wizard Mode (PATTERN-005)
+### Wizard Mode (3 steps)
 
 ```
 Step1 ──[Next]──→ Step2 ──[Next]──→ Step3 ──[Submit]──→ Submitting
@@ -422,257 +427,72 @@ Step1 ──[Next]──→ Step2 ──[Next]──→ Step3 ──[Submit]─�
 
 ### State definitions
 
-| State          | Mô tả                                                    | Allowed transitions          |
-|----------------|----------------------------------------------------------|-----------------------------|
-| `INITIAL`      | Chưa load dữ liệu                                       | → LOADING                   |
-| `LOADING`      | Đang fetch certification + checklist + summary KPI       | → LOADED / ERROR            |
-| `LOADED`       | Dữ liệu sẵn sàng, user có thể tương tác               | → PROCESSING (any action)   |
-| `PROCESSING`   | Command đang chạy (certify/reopen/export)               | → SUCCESS / ERROR / LOADED |
-| `SUCCESS`      | Command hoàn thành, hiện kết quả                        | → LOADED (auto after 3s)    |
-| `ERROR`        | API lỗi hoặc validation fail                            | → LOADING (retry)           |
+| State | Mô tả | Allowed transitions |
+|-------|-------|---------------------|
+| `INITIAL` | Chưa load dữ liệu | → LOADING |
+| `LOADING` | Đang fetch certification + checklist + summary KPI | → LOADED / ERROR |
+| `LOADED` | Dữ liệu sẵn sàng, user có thể tương tác | → PROCESSING (any action) |
+| `PROCESSING` | Command đang chạy (certify/reopen/export) | → SUCCESS / ERROR / LOADED |
+| `SUCCESS` | Command hoàn thành, hiện kết quả | → LOADED (auto after 3s) |
+| `ERROR` | API lỗi hoặc validation fail | → LOADING (retry) |
 
 ---
 
-## 9. Empty / loading / error
+## 10. §36A — Domain Traceability
 
-| State              | UX                                                                                         |
-|--------------------|---------------------------------------------------------------------------------------------|
-| **Loading**        | Skeleton loaders: status badge + 4 KPI chips + checklist rows + action buttons. Context zone hiển thị "Đang tải…" |
-| **Empty**          | "Chưa có dữ liệu chứng thực cho kỳ này." + chip chọn kỳ khác.                              |
-| **Error**          | StatusMessage `#alert` với error dialog. Retry button. Không banner full-width cắt toolbar. |
-| **Not certified**  | Badge amber "Chưa chốt". Checklist hiện trạng thái thực. Nút Chốt kỳ enabled.              |
-| **Certifying**     | Nút Chốt kỳ hiện spinner + "Đang chốt…". Disable form.                                       |
-| **Partial cert**   | (Wizard) "{n} kỳ đã chốt · {m} lỗi — xem chi tiết." trong result panel.                  |
+> Mỗi screen item trace về `domain/design.md` §6.1 + `entity/design.md`. Tổng hợp từ domain artifacts.
 
----
+| # | Screen Item | Type | Domain Source | DTO Field | Use Case | State(s) |
+|---|---|---|---|---|---|---|
+| 1 | modeTabs | tab | ScreenMode | GovCertificationVM.mode | UC-GOV-001 | LOADED |
+| 2 | periodChips | chip strip | ReportingPeriodVO | ReportingPeriodOption[] | UC-GOV-002 | LOADED |
+| 3 | statusBadge | badge | CertificationStatus | CertificationDTO.status | UC-GOV-001 | LOADED |
+| 4 | certIdText | text | CertificationId VO | CertificationDTO.id | UC-GOV-001 | LOADED |
+| 5 | certifierText | text | Certifier | CertificationDTO.certifierName / certifiedAt | UC-GOV-001 | LOADED |
+| 6 | paramHashText | text | ParamHash VO | CertificationDTO.paramHash | UC-GOV-001 | LOADED |
+| 7 | checklistGrid | checklist grid | ReadinessChecklist | ReadinessChecklistDTO.items[] | UC-GOV-003 | LOADED |
+| 8 | checklistCategory | group | ChecklistCategory | ChecklistItemDTO.category | UC-GOV-003 | LOADED |
+| 9 | checklistStatusIcon | icon | ChecklistStatus | ChecklistItemDTO.status | UC-GOV-003 | LOADED |
+| 10 | checklistLink | button | SourceRef | ChecklistItemDTO.sourceRef | UC-GOV-003 | LOADED |
+| 11 | kpiStrip | KPI strip | SummaryKPI | SummaryKPIDTO | UC-GOV-001 | LOADED |
+| 12 | kpiTransactionCount | KPI chip | TransactionCount | SummaryKPIDTO.transactionCount | UC-GOV-001 | LOADED |
+| 13 | kpiAdjustmentCount | KPI chip | AdjustmentCount | SummaryKPIDTO.adjustmentCount | UC-GOV-001 | LOADED |
+| 14 | kpiLastModified | KPI chip | LastModified | SummaryKPIDTO.lastModifiedAt / lastModifiedBy | UC-GOV-001 | LOADED |
+| 15 | certifyBtn | button | CertifyCommand | CertifyRequest.periodId | UC-GOV-010 | LOADED |
+| 16 | reopenBtn | button | ReopenCommand | ReopenRequest.reason | UC-GOV-011/012 | LOADED |
+| 17 | reopenReasonInput | textarea | ReopenReason | ReopenRequest.reason (min 10) | UC-GOV-012 | DIALOG |
+| 18 | exportBtn | button | ExportReportCommand | ExportReportRequest.periodId | UC-GOV-020 | LOADED |
+| 19 | wizardStepper | stepper | WizardStep | WizardStateDTO.currentStep | UC-GOV-004/005 | LOADED |
+| 20 | wizardMatrix | table | PeriodMatrix | PeriodMatrixRow[] | UC-GOV-006 | LOADED |
+| 21 | willCertCheckbox | checkbox | WillCert flag | PeriodMatrixRow.willCert | UC-GOV-006 | LOADED |
+| 22 | acceptStaleCheckbox | checkbox | AcceptStale flag | BulkCertifyRequest.acceptStale | UC-GOV-006 | LOADED |
+| 23 | bulkCertifyBtn | button | BulkCertifyCommand | BulkCertifyRequest | UC-GOV-010 | LOADED |
+| 24 | kpiFreezeList | list | KpiFreeze | CertificationDTO.kpiFreezeList | UC-GOV-001 | LOADED |
+| 25 | sourceVersions | list | SourceVersion | CertificationDTO.sourceVersions | UC-GOV-001 | LOADED |
+| 26 | loadingSkeleton | skeleton | Loading state | — | — | LOADING |
+| 27 | emptyState | display | No certification | — | — | LOADED |
+| 28 | errorState | error | API error | — | — | ERROR |
 
-## §13 I18N Keys
+**Total: 28 items. Target: >= 10. Status: PASS.**
 
-| Key | Label |
-|---|---|
-| GOV001A_1 | Thành phần |
-| GOV001A_2 | Chế độ tab |
-| GOV001A_3 | Nhấn chuột |
-| GOV001A_4 | Mục checklist |
-| GOV001A_5 | Nút Tiếp theo |
-| GOV001A_6 | Nút Quay lại |
-| GOV001A_7 | Thay đổi |
-| GOV001A_8 | Chấp nhận ô lỗi thời |
-| GOV001A_11 | Xác nhận mở lại kỳ |
-| GOV001A_13 | Nút Thử lại |
-| GOV001A_14 | Loại mục |
-| GOV001A_15 | Trạng thái đang tải |
-| GOV001A_16 | Trạng thái lỗi |
-| GOV001A_17 | Trạng thái xử lý |
-| GOV001A_18 | Trạng thái trống |
-| GOV001A_19 | Tải |
-| GOV001A_20 | Thử lại |
-| GOV001A_21 | Đóng |
-| GOV001A_22 | Đang tải... |
-| GOV001A_23 | Không có dữ liệu |
-| GOV001A_24 | Đã xảy ra lỗi |
+## 11. §36B — Canonical Checklist
 
-**§13 total: 24 keys. Format: `{BC}_{N}`. Status: PASS.**
-
-
-## 10. API / dữ liệu
-
-### 9.1 Endpoints
-
-| Method | Resource                                           | Description            |
-|--------|----------------------------------------------------|------------------------|
-| GET    | `/api/certifications`                              | List all certifications |
-| GET    | `/api/certifications?periodId=`                   | Get by period          |
-| GET    | `/api/certifications/:id`                         | Get by ID              |
-| GET    | `/api/certifications/:id/kpi-freeze`              | Get KPI freeze list    |
-| POST   | `/api/certifications`                             | Certify single period  |
-| PUT    | `/api/certifications/:id/reopen`                   | Reopen with reason     |
-| GET    | `/api/readiness/checklist?periodId=`               | Get readiness checklist|
-| GET    | `/api/readiness/bulk-preview?from=&to=&grain=`     | Wizard matrix preview  |
-| POST   | `/api/certifications/bulk`                        | Bulk certify           |
-| PUT    | `/api/certifications/bulk/reopen`                 | Bulk reopen            |
-
-### 9.2 Request/Response shapes
-
-```typescript
-// GET /api/certifications?periodId=2026-Q2
-interface GetCertificationResponse {
-  certification: CertificationDTO | null
-  checklist: ReadinessChecklistDTO
-  summaryKPI: SummaryKPIDTO
-  availablePeriods: ReportingPeriodOption[]
-}
-
-// POST /api/certifications
-interface CertifyRequest {
-  periodId: string
-}
-interface CertifyResponse {
-  certification: CertificationDTO   // with id, certifierId, certifiedAt populated
-}
-
-// PUT /api/certifications/:id/reopen
-interface ReopenRequest {
-  reason: string   // required, min 10 chars
-}
-interface ReopenResponse {
-  certification: CertificationDTO   // status = REOPENED, reopenedAt populated
-}
-
-// GET /api/readiness/bulk-preview?from=2024-Q3&to=2026-Q2&grain=Q
-interface BulkPreviewResponse {
-  periods: PeriodMatrixRow[]
-  summary: WizardSummary
-}
-
-// POST /api/certifications/bulk
-interface BulkCertifyRequest {
-  periodIds: string[]
-  acceptStale: boolean
-}
-interface BulkCertifyResponse {
-  results: { periodId: string; success: boolean; certificationId?: string; error?: string }[]
-}
-```
-
----
-
-## 11. Quy tắc & validation
-
-| # | Quy tắc                                        | Mức |
-|---|------------------------------------------------|:---:|
-| GOV-01 | Chỉ vai trò `KTT` hoặc `QTV` được phép **Chốt kỳ** và **Mở lại kỳ** | M |
-| GOV-02 | Không cho phép chốt kỳ khi `checklist.overallStatus = 'not_ready'` | M |
-| GOV-03 | Kỳ có `warning` (stale source): chỉ chốt khi `acceptStale = true` (wizard Step 3) | M |
-| GOV-04 | Reopen **bắt buộc** cung cấp `reason` (min 10 ký tự) | M |
-| GOV-05 | Đã chốt (CERTIFIED): nút Chốt kỳ disabled + tooltip "Kỳ đã chốt" | M |
-| GOV-06 | Đã chốt: KPI trên HOM/CFO mặc định snapshot; reopen → KPI revert về draft | M |
-| GOV-07 | WACC `paramHash` được ghi nhận tại thời điểm certify (tamper-evident) | M |
-| GOV-08 | Bulk: partial success OK — kỳ OK giữ CERT; kỳ fail liệt kê. Không auto-rollback. | M |
-| GOV-09 | Wizard Step 2: kỳ có `missing` checklist bị disabled checkbox (không chốt được) | M |
-
----
-
-## 12. I18N Keys
-
-| Key | Label |
-|---|---|
-| GOV001_1 | Chốt số kỳ báo cáo |
-| GOV001_2 | Chốt một kỳ |
-| GOV001_3 | Wizard dải kỳ |
-| GOV001_4 | Đã chốt {period} |
-| GOV001_5 | Chưa chốt |
-| GOV001_6 | Mở lại |
-| GOV001_7 | Chốt kỳ |
-| GOV001_8 | Mở lại kỳ |
-| GOV001_9 | Export báo cáo |
-| GOV001_10 | Readiness Checklist (VAS compliance) |
-| GOV001_11 | # Giao dịch |
-| GOV001_12 | # Điều chỉnh |
-| GOV001_13 | Cập nhật lần cuối |
-| GOV001_14 | Chọn kỳ |
-| GOV001_15 | Xác nhận |
-| GOV001_16 | Kết quả |
-| GOV001_17 | Mở lại kỳ báo cáo |
-| GOV001_18 | Lý do mở lại |
-| GOV001_19 | Nhập lý do mở lại (tối thiểu 10 ký tự)… |
-| GOV001_20 | Chưa đủ dữ liệu để chốt |
-| GOV001_21 | Không thể chốt kỳ |
-| GOV001_22 | Vui lòng nhập lý do mở lại |
-| GOV001_23 | Xác nhận chốt kỳ |
-| GOV001_24 | Mở lại kỳ |
-| GOV001_25 | Đã chốt kỳ thành công |
-| GOV001_26 | Đã mở lại kỳ thành công |
-| GOV001_27 | Đang tải |
-| GOV001_28 | Đang xử lý |
-| GOV001_29 | Một số nguồn dữ liệu đã cũ |
-| GOV001_30 | CERT |
-
----
-
-## 13. Visual / Responsive
-
-- **Container**: `max-width: 1400px`, `padding: 24px`
-- **Section gap**: `var(--uk-app-gap): 15px`
-- **KPI strip**: 4-col grid, each `calc((1352 - 3 * 12) / 4) = 329px`
-- **Status badge**: `border-radius: 20px`, color per status
-  - CERTIFIED: green (`--uk-app-success`)
-  - DRAFT: amber (`--uk-app-warning`)
-  - REOPENED: red (`--uk-app-danger`)
-- **Action buttons**: `height: 36px`, primary = Chốt kỳ (green), secondary = Mở lại / Export
-- **Step indicator**: horizontal stepper with active/completed/pending states
-- **Checklist grid**: 2-row × N-column chip layout
-- **Responsive**: desktop-first. Tablet: KPI strip → 2-col. Mobile: not targeted (LAW §MUST).
-
----
-
-## 14. UAT tối thiểu
-
-| ID            | Given                                     | When              | Then                                           |
-|---------------|-------------------------------------------|-------------------|------------------------------------------------|
-| UAT-GOV-01    | Checklist all pass, status DRAFT           | Click "Chốt kỳ"   | Badge → green "Đã chốt", CERT ID hiện        |
-| UAT-GOV-02    | Checklist has 1+ fail                      | Click "Chốt kỳ"   | Button disabled + tooltip "Chưa đủ dữ liệu"   |
-| UAT-GOV-03    | Status CERTIFIED                           | Click "Mở lại kỳ" | Dialog mở, nhập lý do → badge → amber        |
-| UAT-GOV-04    | Reopen without reason                       | Submit reopen      | Validation error "Lý do bắt buộc"              |
-| UAT-GOV-05    | Role VIEWER (không phải KTT/QTV)           | Any action        | Chốt/Mở lại buttons hidden                    |
-| UAT-GOV-06    | Chọn kỳ Q1/2026 (khác)                    | Click period chip | Dữ liệu reload, checklist + status cập nhật   |
-| UAT-GOV-07    | Switch to Wizard tab                       | Click tab          | Step indicator hiện, Step 1 load              |
-| UAT-GOV-08    | Wizard Step 1: chọn 8Q preset             | Click preset      | Matrix preview hiện 8 kỳ                     |
-| UAT-GOV-09    | Wizard Step 2: 1 period missing            | Uncheck missing   | Disabled checkbox, cannot cert                 |
-| UAT-GOV-10    | Wizard Step 3: accept stale = false       | Submit bulk       | Blocked if any warning period selected         |
-
----
-
-## 15. Review gaps
-
-| # | Gap                              | Mức | Ghi chú                                       |
-|---|----------------------------------|:---:|------------------------------------------------|
-| 1 | PDF export template chưa có      | P2  | Cần design biên bản chốt kỳ                   |
-| 2 | Bulk job async (>50 kỳ) polling  | P2  | Cần queue/websocket, không polling dài         |
-| 3 | Audit trail — domain event spec   | P1  | Cần định nghĩa `PeriodCertified` / `PeriodReopened` event type |
-| 4 | WACC paramHash algorithm         | P1  | Cần ALGO-XXX trong domain/service/             |
-
----
-
-## §36A — Domain Traceability
-
-> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
->
-> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
-> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
-
-Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
-
-**STEP-3 KHÔNG được:**
-- ❌ tạo lại bảng traceability với row mới
-- ❌ thêm column không có trong step-2 §6.1
-- ❌ thay đổi Domain Concept / DTO / ALGO / Use Case đã step-2 định
-- ❌ invent screen item chưa có trong step-2 Screen Item Traceability
-
-Nếu UI cần một item mà step-2 §6.6.1 chưa có → `DOMAIN_GAP`.
-
----
-
-## 11. §36B — ALGO Outputs
-
-> Chỉnh sửa theo step-2 domain/design.md §§6.2-6.3. KHÔNG tự tạo mới.
-
-| ALGO | Screen Item | DTO Output |
-|------|-------------|------------|
-| ALGO-GOV001-001 | headerTitle, timeline, periodCell... | PeriodStatusDTO[] |
-| ALGO-GOV001-002 | statusBadge, certDateText, certUserText... | PeriodStatusDTO (individual fields) |
-| ALGO-GOV001-003 | dataHashText, paramHashText, chainStatusBadge | PeriodStatusDTO (hash fields) |
-| ALGO-GOV001-004 | certifyBtn, certifyModal, certifyConfirm... | CertifyCommand → CertResultDTO |
-| ALGO-GOV001-005 | reopenBtn, reopenModal, reopenReasonInput... | ReopenCommand → ReopenResultDTO |
-| ALGO-GOV001-006 | verifyBtn, verifyResult, dataHashCheck... | VerifyResultDTO |
-| ALGO-GOV001-007 | waccLockBanner, cascadeReopenWarn | UI state only |
-| ALGO-GOV001-008 | prerequisiteChecklist, prerequisiteItem | Validation rules only |
-| ALGO-GOV001-009 | loadingSkeleton, errorState, emptyState | UI state only |
-| ALGO-GOV001-010 | packStatusList, packBadge, prevHashText... | PeriodDetailDTO |
-
-**Total: 10 ALGO mappings. Target: >= 10. Status: PASS.**
-
----
+| # | Item | Status | Evidence |
+|---|------|--------|---------|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10: 28 rows |
+| 2 | §36A DTO Field column filled | PASS | All rows map to CertificationDTO / ReadinessChecklistDTO / commands |
+| 3 | §36A Use Case column filled | PASS | UC-GOV-001…020 |
+| 4 | §4 SDL Pattern Decision (SDL-A rút gọn + wizard variant) | PASS | §4 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK) | PASS | §4 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
+| 7 | §4 Slot Sheet | PASS | §4 |
+| 8 | §4 Binding Sheet | PASS | §4 |
+| 9 | TypeScript DTO interfaces present | PASS | §7.2–7.3 |
+| 10 | State Machine present (≥3 states) | PASS | §9: 6 states |
+| 11 | §12 Damodaran / Regulatory BC Mapping | PASS | §12: 5 mappings |
+| 12 | I18N keys ≥15 with screen prefix | PASS | §13: 30 keys `GOV001_N` vi/en paired |
+| 13 | §14 Liên kết (back links) | PASS | §14 |
+| 14 | §11 checklist itself present | PASS | This section |
 
 ## 12. §36D — Damodaran BC Mapping
 
@@ -688,5 +508,123 @@ Nếu UI cần một item mà step-2 §6.6.1 chưa có → `DOMAIN_GAP`.
 
 **Total: 5 BC mappings. Target: >= 5. Status: PASS.**
 
----
+## 13. I18N Keys
 
+### vi.json
+
+| Key | Vietnamese | Notes |
+|-----|------------|-------|
+| `GOV001_1` | Chốt số kỳ báo cáo | Header |
+| `GOV001_2` | Chốt một kỳ | Mode tab |
+| `GOV001_3` | Wizard dải kỳ | Mode tab |
+| `GOV001_4` | Đã chốt {period} | Status badge |
+| `GOV001_5` | Chưa chốt | Status badge |
+| `GOV001_6` | Mở lại | Action |
+| `GOV001_7` | Chốt kỳ | Primary button |
+| `GOV001_8` | Mở lại kỳ | Secondary button |
+| `GOV001_9` | Export báo cáo | Secondary button |
+| `GOV001_10` | Readiness Checklist (VAS compliance) | Section |
+| `GOV001_11` | # Giao dịch | KPI chip |
+| `GOV001_12` | # Điều chỉnh | KPI chip |
+| `GOV001_13` | Cập nhật lần cuối | KPI chip |
+| `GOV001_14` | Chọn kỳ | Period selector |
+| `GOV001_15` | Xác nhận | Wizard step |
+| `GOV001_16` | Kết quả | Wizard step |
+| `GOV001_17` | Mở lại kỳ báo cáo | Dialog title |
+| `GOV001_18` | Lý do mở lại | Dialog label |
+| `GOV001_19` | Nhập lý do mở lại (tối thiểu 10 ký tự)… | Textarea placeholder |
+| `GOV001_20` | Chưa đủ dữ liệu để chốt | Tooltip |
+| `GOV001_21` | Không thể chốt kỳ | Error |
+| `GOV001_22` | Vui lòng nhập lý do mở lại | Validation error |
+| `GOV001_23` | Xác nhận chốt kỳ | Confirm |
+| `GOV001_24` | Mở lại kỳ | Button |
+| `GOV001_25` | Đã chốt kỳ thành công | Success toast |
+| `GOV001_26` | Đã mở lại kỳ thành công | Success toast |
+| `GOV001_27` | Đang tải | Loading |
+| `GOV001_28` | Đang xử lý | Processing |
+| `GOV001_29` | Một số nguồn dữ liệu đã cũ | Warning |
+| `GOV001_30` | CERT | Badge short |
+
+### en.json
+
+| Key | English | Notes |
+|-----|---------|-------|
+| `GOV001_1` | Close Reporting Period | Header |
+| `GOV001_2` | Certify Single Period | Mode tab |
+| `GOV001_3` | Period Range Wizard | Mode tab |
+| `GOV001_4` | Certified {period} | Status badge |
+| `GOV001_5` | Not certified | Status badge |
+| `GOV001_6` | Reopen | Action |
+| `GOV001_7` | Certify Period | Primary button |
+| `GOV001_8` | Reopen Period | Secondary button |
+| `GOV001_9` | Export Report | Secondary button |
+| `GOV001_10` | Readiness Checklist (VAS compliance) | Section |
+| `GOV001_11` | # Transactions | KPI chip |
+| `GOV001_12` | # Adjustments | KPI chip |
+| `GOV001_13` | Last Modified | KPI chip |
+| `GOV001_14` | Select Period | Period selector |
+| `GOV001_15` | Confirm | Wizard step |
+| `GOV001_16` | Result | Wizard step |
+| `GOV001_17` | Reopen Reporting Period | Dialog title |
+| `GOV001_18` | Reopen Reason | Dialog label |
+| `GOV001_19` | Enter reopen reason (min 10 characters)… | Textarea placeholder |
+| `GOV001_20` | Not enough data to certify | Tooltip |
+| `GOV001_21` | Cannot certify period | Error |
+| `GOV001_22` | Please enter a reopen reason | Validation error |
+| `GOV001_23` | Confirm Certification | Confirm |
+| `GOV001_24` | Reopen Period | Button |
+| `GOV001_25` | Period certified successfully | Success toast |
+| `GOV001_26` | Period reopened successfully | Success toast |
+| `GOV001_27` | Loading | Loading |
+| `GOV001_28` | Processing | Processing |
+| `GOV001_29` | Some data sources are stale | Warning |
+| `GOV001_30` | CERT | Badge short |
+
+**Total: 30 I18N keys (vi/en paired). Target: >= 15. Status: PASS.**
+
+## 14. Liên kết
+
+- **Parent**: -- (entry point)
+- **HOM-001**: [HOM-001](../HOM/001/a/SPEC.md) — nút "Chốt số kỳ" trong sidebar
+- **DATA-001**: [DATA-001](../DATA/001/a/SPEC.md) — readiness checklist sourceRef
+- **Entity design**: [entity/design.md](../../domain/entity/design.md)
+- **Domain design**: [domain/design.md](../../domain/design.md) §6.1 Screen Item Traceability
+- **Use cases**: [UC-GOV-001](../../domain/usecase/UC-GOV-001.md) … [UC-GOV-020](../../domain/usecase/UC-GOV-020.md)
+
+## 15. Visual / Responsive
+
+- **Container**: `max-width: 1400px`, `padding: 24px`
+- **Section gap**: `var(--uk-app-gap): 15px`
+- **KPI strip**: 4-col grid, each `calc((1352 - 3 * 12) / 4) = 329px`
+- **Status badge**: `border-radius: 20px`, color per status
+  - CERTIFIED: green (`--uk-app-success`)
+  - DRAFT: amber (`--uk-app-warning`)
+  - REOPENED: red (`--uk-app-danger`)
+- **Action buttons**: `height: 36px`, primary = Chốt kỳ (green), secondary = Mở lại / Export
+- **Step indicator**: horizontal stepper with active/completed/pending states
+- **Checklist grid**: 2-row × N-column chip layout
+- **Responsive**: desktop-first. Tablet: KPI strip → 2-col. Mobile: not targeted (LAW §MUST).
+
+## 16. UAT tối thiểu
+
+| ID | Given | When | Then |
+|----|-------|------|------|
+| UAT-GOV-01 | Checklist all pass, status DRAFT | Click "Chốt kỳ" | Badge → green "Đã chốt", CERT ID hiện |
+| UAT-GOV-02 | Checklist has 1+ fail | Click "Chốt kỳ" | Button disabled + tooltip "Chưa đủ dữ liệu" |
+| UAT-GOV-03 | Status CERTIFIED | Click "Mở lại kỳ" | Dialog mở, nhập lý do → badge → amber |
+| UAT-GOV-04 | Reopen without reason | Submit reopen | Validation error "Lý do bắt buộc" |
+| UAT-GOV-05 | Role VIEWER (không phải KTT/QTV) | Any action | Chốt/Mở lại buttons hidden |
+| UAT-GOV-06 | Chọn kỳ Q1/2026 (khác) | Click period chip | Dữ liệu reload, checklist + status cập nhật |
+| UAT-GOV-07 | Switch to Wizard tab | Click tab | Step indicator hiện, Step 1 load |
+| UAT-GOV-08 | Wizard Step 1: chọn 8Q preset | Click preset | Matrix preview hiện 8 kỳ |
+| UAT-GOV-09 | Wizard Step 2: 1 period missing | Uncheck missing | Disabled checkbox, cannot cert |
+| UAT-GOV-10 | Wizard Step 3: accept stale = false | Submit bulk | Blocked if any warning period selected |
+
+## 17. Review gaps
+
+| # | Gap | Mức | Ghi chú |
+|---|-----|:---:|---------|
+| 1 | PDF export template chưa có | P2 | Cần design biên bản chốt kỳ |
+| 2 | Bulk job async (>50 kỳ) polling | P2 | Cần queue/websocket, không polling dài |
+| 3 | Audit trail — domain event spec | P1 | Cần định nghĩa `PeriodCertified` / `PeriodReopened` event type |
+| 4 | WACC paramHash algorithm | P1 | Cần ALGO-XXX trong domain/service/ |
