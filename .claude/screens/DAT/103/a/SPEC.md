@@ -29,16 +29,40 @@ lặng**.
 
 ## 4. Bố cục (wire)
 
-> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Chọn pattern phù hợp từ §VII (SDL-A…I) dựa trên task.
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: **SDL-A rút gọn** (Setting Form) với zones Z-CMD / Z-WORK.
 
 ```
-┌─ Ngưỡng stale & cảnh báo ───────────────────────────────────────────────────────┐
-│ BCTC (ngày) * | NH (ngày) * | AR/AP (ngày) * | Lệch BCTC–NH (%) * | Email *     │
-│ [Lưu] [Hủy] [Gửi email thử]                                                      │
-└──────────────────────────────────────────────────────────────────────────────────┘
+┌─ Z-CMD ────────────────────────────────────────────────────────────────────────┐
+│ [NAV ← Back]  "Ngưỡng stale & cảnh báo"   [Primary Lưu] [SEC Hủy] [SEC Test]   │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Z-WORK:                                                                        │
+│ ┌─ SECTION 1: NGƯỠNG STALE THEO NGUỒN ───────────────────────────────────────┐ │
+│ │ Stale BCTC (ngày) *  [__]  Mặc định: 30 quý / 7 tháng                      │ │
+│ │ Stale NH (ngày) *    [__]  Mặc định: 2                                     │ │
+│ │ Stale AR/AP (ngày) * [__]  Mặc định: 3                                     │ │
+│ └─────────────────────────────────────────────────────────────────────────────┘ │
+│ ┌─ SECTION 2: NGƯỠNG LỆCH & CẢNH BÁO ────────────────────────────────────────┐ │
+│ │ Lệch BCTC–NH (%) *  [__]  Warn ngưỡng                                       │ │
+│ │ Email cảnh báo *    [____________]  (multi, comma-separated)                │ │
+│ │ Kênh cảnh báo       [▼____]  EMAIL / IN_APP / SMS (multi-select)            │ │
+│ └─────────────────────────────────────────────────────────────────────────────┘ │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-*Wire §4 — **invented**.*
+**ALGO Mapping in Wireframe:**
+
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| Stale BCTC input | ALGO-DAT103-001 | `UpdateStaleThresholdDTO.soNgayStaleBCTC` |
+| Stale BANK input | ALGO-DAT103-001 | `UpdateStaleThresholdDTO.soNgayStaleBANK` |
+| Stale ARAP input | ALGO-DAT103-001 | `UpdateStaleThresholdDTO.soNgayStaleARAP` |
+| Lệch BCTC-NH input | ALGO-DAT103-001 | `UpdateStaleThresholdDTO.nguongLechTienBctcNh` |
+| Email input | ALGO-DAT103-001 | `UpdateStaleThresholdDTO.emailCanhBao` |
+| Kênh cảnh báo multi | ALGO-DAT103-001 | `UpdateStaleThresholdDTO.kenhCanhBao` |
+| Save button | ALGO-DAT103-002 | `PUT /settings/data/stale-thresholds` |
+| Test button | ALGO-DAT103-003 | `POST /settings/data/stale-thresholds/test` |
+
+*Wire §4 — SDL-A rút gọn compliant.*
 
 ## 5. Trường & control
 

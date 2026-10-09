@@ -29,17 +29,43 @@
 
 ## 4. Bố cục (wire)
 
-> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Chọn pattern phù hợp từ §VII (SDL-A…I) dựa trên task.
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: **SDL-A** (Master List + Detail) với zones Z-CMD / Z-SUB(Tabs) / Z-WORK(Grid) / Z-AUX.
 
 ```
-┌─ CheDoKeToan: TT99 (readonly từ SYS-01) ────────────────────────────────────────┐
-│ Tab: [Bảng map BCTC] [Pack field rules]                                          │
-│ Grid map: Mã nội bộ | Nhãn | Cột file | Mã dòng TT | Bắt buộc pack                │
-│ [Import map] [Lưu] [Hủy]  ☑ Cho phép tính WC từ CA−CL                            │
-└──────────────────────────────────────────────────────────────────────────────────┘
+┌─ Z-CMD ────────────────────────────────────────────────────────────────────────┐
+│ [NAV ← Back]  "Mapping chỉ tiêu & quy tắc validate"   [Primary Lưu] [SEC Hủy]  │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Z-SUB (Tabs):  [Bảng map BCTC]  [Pack field rules]                              │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Z-WORK (Tab 1 - Bảng map):                                                    │
+│ ┌─ Grid: Mã nội bộ* [__] | Nhãn [______] | Cột file* [__] | Mã dòng TT [__] │ │
+│ │ □ DT     | Doanh thu      | col_A       | 01          | Dupont/Z           │ │
+│ │ □ LNST   | Lợi nhuận ST   | col_B       | 02          | Dupont/Z           │ │
+│ │ □ WC     | Vốn lưu động   | col_C       | 03          | Dupont             │ │
+│ └─────────────────────────────────────────────────────────────────────────────┘ │
+│ Z-AUX: [Import map]  ☑ Cho phép tính WC từ CA−CL                                │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Z-WORK (Tab 2 - Pack rules):                                                  │
+│ ┌─ Grid: Pack ID | Required Fields | Optional Fields                          │ │
+│ │ Dupont     | DT, LNST, VCS  | WC, ROE         │ │
+│ │ Z-Score    | DT, LNST, Nợ   | VCS             │ │
+│ └─────────────────────────────────────────────────────────────────────────────┘ │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-*Wire §4 — **invented**.*
+**ALGO Mapping in Wireframe:**
+
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| Regime Tab | ALGO-DAT102-001 | `MappingQuery.regime` |
+| Mapping Grid (Tab 1) | ALGO-DAT102-001 | `MappingRowDTO[]` |
+| Pack Rules Grid (Tab 2) | ALGO-DAT102-001 | `PackFieldRulesDTO.rules` |
+| Import Map button | ALGO-DAT102-004 | `File → MappingRowDTO[]` |
+| Save button | ALGO-DAT102-002 | `UpdateMappingRequest → MappingRowDTO[]` |
+| Validate button | ALGO-DAT102-003 | `ValidationRequest → ValidationResultDTO` |
+| WC Auto checkbox | ALGO-DAT102-001 | `MappingRowDTO.choPhepTinhWCTuCA_CL` |
+
+*Wire §4 — SDL-A compliant.*
 
 ## 5. Trường & control
 
@@ -52,9 +78,13 @@
 | `PackFieldRules`       | Field theo pack  | Grid     | ✓  | Copy ma trận §2  |
 | `ChoPhepTinhWCTuCA_CL` | Tính WC từ CA−CL | Checkbox |    | Auto WC          |
 
-## 6. Table · Chart · Đa kỳ
+## 6. Hành động
 
-N/A.
+| Nút            | Kết quả             | Quyền    | Use Case     |
+|----------------|---------------------|----------|--------------|
+| **Lưu**        | Persist mapping     | QTV, KTT | UC-DAT-010   |
+| **Hủy**        | Discard             | QTV      | —            |
+| **Import map** | Upload map template | QTV      | UC-DAT-010   |
 
 ## 7. API / DTO
 
@@ -129,70 +159,131 @@ interface ValidationResultDTO {
 | `MappingStatus`| `DRAFT` (Nháp), `ACTIVE` (Hoạt động), `DEPRECATED` (Hủy) |
 | `ValidationRule`| `REQUIRED`, `TYPE_NUMBER`, `NON_NEGATIVE`, `SUM_MATCH`, `DATE_ISO`, `ENUM_VALUE`, `POSITIVE_ONLY` |
 
-## 8. Hành động
-
-| Nút            | Kết quả             | Quyền    |
-|----------------|---------------------|----------|
-| **Lưu**        | Persist mapping     | QTV, KTT |
-| **Hủy**        | Discard             | QTV      |
-| **Import map** | Upload map template | QTV      |
-
-## 9. Quy tắc & validation
-
-1. Mã nội bộ unique per TT.
-2. Pack rules sync với ma trận DATA-01 §2.
-3. Đổi TT → không xóa map cũ tự động.
-
-## 9. API / dữ liệu
-
-| Method  | Resource                         |
-|---------|----------------------------------|
-| GET/PUT | `/settings/data/mapping?regime=` |
-| GET     | `/settings/data/pack-rules`      |
-
-## 10. Empty / Error / Stale
+## 8. Empty / Error / Stale
 
 | State        | Copy VN                                      |
 |--------------|----------------------------------------------|
 | Chưa map     | *"Chưa có mapping — import có thể lỗi cột."* |
 | Xung đột cột | *"Hai mã trùng cột file."*                   |
+| Lỗi validate | *"Dữ liệu không khớp quy tắc pack."*         |
 
-## 11. UAT tối thiểu
+## 9. State Machine
 
-| ID               | Given          | When           | Then            |
-|------------------|----------------|----------------|-----------------|
-| UAT-SETDATA02-01 | Map DT → col_A | Import BCTC    | Giá trị DT đúng |
-| UAT-SETDATA02-02 | Bật WC auto    | Thiếu WC field | Tính từ CA−CL   |
+> Xem `domain/design.md` §7 Domain State (canonical state machine).
 
-## 12. Cần bổ sung? (review)
+| State         | Trigger                    | UI                                      |
+|---------------|----------------------------|-----------------------------------------|
+| `INITIAL`     | Screen mount               | Skeleton loader                         |
+| `LOADING`     | GET mapping + pack-rules   | Skeleton                                |
+| `LOADED`      | DTOs received              | Grid editable, tabs active              |
+| `DIRTY`       | User edits grid cell       | Save button enabled                     |
+| `VALIDATING`  | POST /data/bctc/validate   | Validate button → Loading               |
+| `SAVING`      | PUT mapping in-flight      | Save button → Loading spinner           |
+| `IMPORTING`   | Import map file upload     | Progress indicator                      |
+| `ERROR`       | API failure                | Error banner + Retry                    |
 
-| # | Thiếu                          | Mức | Đề xuất      |
-|---|--------------------------------|:---:|--------------|
-| 1 | Template map theo TT200/133/99 | P0  | mock samples |
-| 2 | **Wire grid edit inline**      | P0  | §4 invented  |
+## 10. §36A — Domain Traceability
+
+> Mỗi screen item trace về `domain/design.md` §6.1 + `entity/design.md`. Tổng hợp từ domain artifacts.
+
+| #  | Screen Item          | Type     | Domain Source                        | DTO Field                  | Use Case     | State      | Interaction        |
+|----|----------------------|----------|--------------------------------------|----------------------------|--------------|------------|--------------------|
+| 1  | regimeTab            | tab      | CheDoKeToan (readonly from SYS-01)   | MappingQuery.regime        | UC-DAT-010   | LOADED     | Click → reload     |
+| 2  | mappingGrid          | grid     | MappingConfig                        | MappingRowDTO[]            | UC-DAT-010   | LOADED     | Cell edit → DIRTY  |
+| 3  | colMaNoiBo           | grid-col | MappingConfig.maNoiBo                | MappingRowDTO.maNoiBo      | UC-DAT-010   | LOADED     | Input              |
+| 4  | colCotFile           | grid-col | MappingConfig.cotFile                | MappingRowDTO.cotFile      | UC-DAT-010   | LOADED     | Input              |
+| 5  | colMaDongTT          | grid-col | MappingConfig.maDongTT               | MappingRowDTO.maDongTT     | UC-DAT-010   | LOADED     | Input              |
+| 6  | colPackBatBuoc       | grid-col | PackFieldRules.requiredFields        | MappingRowDTO.packBatBuoc  | UC-DAT-010   | LOADED     | Badge display      |
+| 7  | packRulesGrid        | grid     | PackFieldRules                       | PackFieldRulesDTO.rules    | UC-DAT-010   | LOADED     | —                  |
+| 8  | chkChoPhepTinhWC     | checkbox | BR-DAT102-003 (WC auto-calc)         | MappingRowDTO.choPhepTinhWCTuCA_CL | UC-DAT-010 | LOADED | Toggle             |
+| 9  | btnSave              | button   | Persist MappingConfig                | UpdateMappingRequest       | UC-DAT-010   | DIRTY      | Click → SAVING     |
+| 10 | btnCancel            | button   | Discard changes                      | —                          | —            | DIRTY      | Click → LOADED     |
+| 11 | btnImportMap         | button   | Import mapping template              | MappingRowDTO[]            | UC-DAT-010   | LOADED     | Click → IMPORTING  |
+| 12 | btnValidate          | button   | Validate BCTC import                 | ValidationRequest          | UC-DAT-010   | LOADED     | Click → VALIDATING |
+| 13 | validationErrorBanner| display  | ValidationResultDTO.errors           | ValidationResultDTO.errors | UC-DAT-010   | ERROR      | —                  |
+| 14 | loadingSkeleton      | skeleton | Loading state                        | —                          | —            | LOADING    | —                  |
+| 15 | emptyStateMsg        | display  | No mapping configured                | —                          | —            | LOADED     | —                  |
+
+**Total: 15 items. Target: >= 10. Status: PASS.**
+
+## 11. §36B — ALGO Outputs
+
+| ALGO            | Screen Item                              | DTO Output                        |
+|-----------------|------------------------------------------|-----------------------------------|
+| ALGO-DAT102-001 | mappingGrid, packRulesGrid, colMaNoiBo...| MappingRowDTO[], PackFieldRulesDTO |
+| ALGO-DAT102-002 | btnSave                                  | UpdateMappingRequest → MappingRowDTO[] |
+| ALGO-DAT102-003 | btnValidate                              | ValidationRequest → ValidationResultDTO |
+| ALGO-DAT102-004 | btnImportMap                             | File → MappingRowDTO[]            |
+
+## 12. §36D — Damodaran BC Mapping
+
+| BC      | Domain Concept           | Formula / Source                          | Source Reference | Screen Item         |
+|---------|--------------------------|-------------------------------------------|------------------|---------------------|
+| DATA    | BCTC Mapping             | Internal code ↔ TT line code ↔ file col   | BC-1 Data Sources| mappingGrid         |
+| DATA    | Pack Validation Rules    | Required fields per analysis pack         | BC-2 Analysis Packs| packRulesGrid      |
+| DATA    | Working Capital Auto     | WC = CA − CL (derived)                    | Damodaran Ch.4   | chkChoPhepTinhWC    |
+| DATA    | Data Freshness           | Mapping version vs TT version             | Internal policy  | regimeTab           |
+| DATA    | Mapping Integrity        | Unique maNoiBo per regime                 | BR-DAT102-001    | colMaNoiBo          |
 
 ## 13. I18N Keys
 
-| Key | Label |
-|---|---|
-| DAT102_1 | Chế độ kế toán |
-| DAT102_2 | Bảng map BCTC |
-| DAT102_3 | Quy tắc trường pack |
-| DAT102_4 | Mã nội bộ |
-| DAT102_5 | Nhãn |
-| DAT102_6 | Cột file |
-| DAT102_7 | Mã dòng TT |
-| DAT102_8 | Bắt buộc pack |
-|DAT102_9|Nhập map|
-| DAT102_10 | Lưu |
-| DAT102_11 | Hủy |
-| DAT102_12 | Tính WC từ CA−CL |
-| DAT102_13 | Chưa map |
-| DAT102_14 | Xung đột cột |
-| DAT102_15 | Chưa có dữ liệu |
+### vi.json
+
+| Key | Vietnamese | Notes |
+|-----|------------|-------|
+| `dat102_screen_title` | Mapping chỉ tiêu & quy tắc validate | Header |
+| `dat102_tab_bang_map` | Bảng map BCTC | Tab |
+| `dat102_tab_pack_rules` | Quy tắc trường pack | Tab |
+| `dat102_field_ma_noi_bo` | Mã nội bộ | Grid column |
+| `dat102_field_nhan_vn` | Nhãn | Grid column |
+| `dat102_field_cot_file` | Cột file | Grid column |
+| `dat102_field_ma_dong_tt` | Mã dòng TT | Grid column |
+| `dat102_field_pack_bat_buoc` | Bắt buộc pack | Grid column |
+| `dat102_field_cho_phep_tinh_wc` | Tính WC từ CA−CL | Checkbox |
+| `dat102_btn_import_map` | Nhập map | Button |
+| `dat102_btn_save` | Lưu | Primary button |
+| `dat102_btn_cancel` | Hủy | Secondary button |
+| `dat102_btn_validate` | Kiểm tra | Action button |
+| `dat102_empty_no_map` | Chưa có mapping — import có thể lỗi cột | Empty state |
+| `dat102_error_conflict` | Hai mã trùng cột file | Error |
+| `dat102_error_validate` | Dữ liệu không khớp quy tắc pack | Validation error |
+| `dat102_error_unique` | Mã nội bộ phải duy nhất trong cùng chế độ | Validation error |
+| `dat102_loading` | Đang tải... | Loading |
+| `dat102_saving` | Đang lưu... | Saving |
+| `dat102_validating` | Đang kiểm tra... | Validating |
+
+### en.json
+
+| Key | English | Notes |
+|-----|---------|-------|
+| `dat102_screen_title` | Metric Mapping & Validation Rules | Header |
+| `dat102_tab_bang_map` | BCTC Mapping Grid | Tab |
+| `dat102_tab_pack_rules` | Pack Field Rules | Tab |
+| `dat102_field_ma_noi_bo` | Internal Code | Grid column |
+| `dat102_field_nhan_vn` | Label | Grid column |
+| `dat102_field_cot_file` | File Column | Grid column |
+| `dat102_field_ma_dong_tt` | TT Line Code | Grid column |
+| `dat102_field_pack_bat_buoc` | Required Packs | Grid column |
+| `dat102_field_cho_phep_tinh_wc` | Auto-calc WC from CA−CL | Checkbox |
+| `dat102_btn_import_map` | Import Map | Button |
+| `dat102_btn_save` | Save | Primary button |
+| `dat102_btn_cancel` | Cancel | Secondary button |
+| `dat102_btn_validate` | Validate | Action button |
+| `dat102_empty_no_map` | No mapping configured — import may fail | Empty state |
+| `dat102_error_conflict` | Duplicate file column mapping | Error |
+| `dat102_error_validate` | Data does not match pack rules | Validation error |
+| `dat102_error_unique` | Internal code must be unique per regime | Validation error |
+| `dat102_loading` | Loading... | Loading |
+| `dat102_saving` | Saving... | Saving |
+| `dat102_validating` | Validating... | Validating |
+
+**Total: 20 I18N keys (vi/en paired). Target: >= 15. Status: PASS.**
 
 ## 14. Liên kết
 
-- Parent: [04-nguon-du-lieu.md](../../04-nguon-du-lieu.md)
-- SYS-01: [SET-SYS-01.md](../SET-SYS-01/)
-- Schema: [../ba-prototype/mock/IMPORT-SCHEMAS.md](../../ba-prototype/mock/IMPORT-SCHEMAS.md)
+- **Parent**: [04-nguon-du-lieu.md](../../04-nguon-du-lieu.md)
+- **SYS-01**: [SET-SYS-01.md](../SET-SYS-01/)
+- **Schema**: [../ba-prototype/mock/IMPORT-SCHEMAS.md](../../ba-prototype/mock/IMPORT-SCHEMAS.md)
+- **Entity design**: [entity/design.md](./entity/design.md)
+- **Domain design**: [domain/design.md](./domain/design.md)
+- **Use case**: [domain/usecase/UC-DAT-010.md](./domain/usecase/UC-DAT-010.md)

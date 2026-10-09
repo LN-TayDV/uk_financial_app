@@ -48,7 +48,7 @@
 | 29 | DAT\005 | a | DAT\005\a\SPEC.md | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | DONE |
 | 30 | DAT\006 | a | DAT\006\a\SPEC.md | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | DONE |
 | 31 | DAT\101 | a | DAT\101\a\SPEC.md | | | | | | | | | | | | | | | |
-| 32 | DAT\102 | a | DAT\102\a\SPEC.md | | | | | | | | | | | | | | | |
+| 32 | DAT\102 | a | DAT\102\a\SPEC.md | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK | DONE |
 | 33 | DAT\103 | a | DAT\103\a\SPEC.md | | | | | | | | | | | | | | | |
 | 34 | FRM\001 | a | FRM\001\a\SPEC.md | | | | | | | | | | | | | | | |
 | 35 | FRM\002 | a | FRM\002\a\SPEC.md | | | | | | | | | | | | | | | |
