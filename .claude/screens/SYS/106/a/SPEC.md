@@ -177,6 +177,33 @@ Nếu UI cần một item mà step-2 §6.6.1 chưa có → `DOMAIN_GAP`.
 
 ---
 
+## §10 Canonical Checklist
+
+| Check | Status | Evidence |
+|-------|--------|---------|
+| Bounded Context | ✅ | SYS (System Configuration) |
+| §36A traceable | ✅ | §36A references domain/design.md §6.1 (no self-created table) |
+| DTO definitions | ✅ | §7.1: LocaleDataDTO |
+| State machine | ✅ | §9: form states initial → dirty → submitting → success/error |
+| Error state | ✅ | §8: 5 states (file load fail, invalid pattern, same separator, invalid symbol, API error) |
+| Wire: **FIXED** | ✅ | §4 ASCII wire with preview panel |
+
+## §12 Damodaran BC Mapping
+
+| Damodaran BC | Screen Item | Regulation | Notes |
+|---|---|---|---|
+| BC-1 (System Setup) | `localeCode`, `dateFormat`, `decimalSeparator`, `thousandSeparator` | ISO 4217 / ISO 3166-1 | Locale identity for all report rendering |
+| BC-1 | `currencyFormat` (symbol, position, decimalPlaces) | ISO 4217 | Currency display on all financial KPIs |
+| — | `language`, `country` | ISO 639-1 / ISO 3166-1 | Display language metadata (MVP locked to vi-VN) |
+
+**SYS-106 regulation sources:**
+- ISO 639-1: Language codes
+- ISO 3166-1 alpha-2: Country codes
+- ISO 4217: Currency codes (VND, USD, EUR)
+- Information technology — Date and time format (ISO 8601)
+
+---
+
 ## §13 I18N Keys
 
 | Key | Label |

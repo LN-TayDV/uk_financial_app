@@ -354,6 +354,22 @@ INITIAL ──(mount)──► LOADING ──(GET account)──► LOADED
 
 ---
 
+## §12. §36D — Damodaran BC Mapping
+
+| BC | Domain Concept | Formula / Source | Source Reference | Screen Item |
+|---|---|---|---|---|
+| CF | Cash Flow Classification | Deposit = inflow, Withdrawal = outflow | Damodaran BC-08 | colType (badge) |
+| CF | Net Cash Flow | Transaction amount net of fees | ALGO-001 | colNet (signed ±) |
+| CF | Transaction Fee | Cost of financial operation | ALGO-001 | colFee |
+| LIQ | Available Balance | Cash available for immediate use | ALGO-001/ALGO-002 | availableBalance (balance card) |
+| LIQ | Pending Balance | Transactions awaiting settlement | ALGO-001/ALGO-002 | pendingBalance (balance card) |
+| LIQ | Total Balance | Available + Pending | ALGO-001 | totalBalance (balance card) |
+| LIQ | Balance Safety | Total balance coverage of obligations | Internal policy | balance card |
+| CF | Daily Deposit Limit | Max daily inflow allowed | ALGO-010 | (inherited from ACC-002b) |
+| CF | Daily Withdraw Limit | Max daily outflow allowed | ALGO-003 | (inherited from ACC-002c) |
+
+> **Note:** ACC-002 maps account transactions to Damodaran Cash Flow (BC-08: cash flow statement — deposits are inflows, withdrawals are outflows) and Liquidity (BC-10: balance sheet liquidity position — available/pending/total balances).
+
 ## 18. Liên kết
 
 - Parent: [ACC-001a](../001/a/SPEC.md) — Account List
