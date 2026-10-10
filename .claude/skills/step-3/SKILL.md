@@ -1,21 +1,14 @@
-Đúng. **STEP-3 không nên làm lại công việc của STEP-2.** STEP-2 đã tạo Domain / Entity / VO / Use Case / DTO / ALGO / Traceability. STEP-3 chỉ **kế thừa các artifact đó để chuyển thành Screen Design**.
-
-Vấn đề prompt hiện tại là nó có quá nhiều luật `check → validate → reread → audit`, khiến agent biến STEP-3 thành một **audit agent** thay vì **execution agent**.
-
-Dưới đây là bản tôi gom lại thành **prompt/skill STEP-3 cuối cùng**, tập trung vào: **đọc STEP-2 → đọc SDL → thiết kế → ghi SPEC → chuyển màn tiếp theo**.
-
-````markdown
 ---
 name: step-3
-description: >-
+description: >
   Screen Design skill — kế thừa toàn bộ Domain Design từ STEP-2 và chuyển
   Domain/Application behavior thành SPEC.md cho các screen trong MATRIX.md.
   STEP-3 không thiết kế lại Domain, không audit STEP-2, không tạo Domain artifact.
   SCREEN_DESIGN_LANGUAGE.md là tài liệu chuẩn về UI/UX design.
-version: 5.0
+version: 6.0
 ---
 
-# /step-3 — DOMAIN-DRIVEN SCREEN DESIGN
+# /step-3 — DOMAIN-DRIVEN SCREEN DESIGN (UPGRADED)
 
 > **STEP-2 = DOMAIN / APPLICATION TRUTH**
 >
@@ -60,7 +53,7 @@ Business Rules
 ALGO
 Screen Item Traceability
 Service Algorithm Index
-````
+```
 
 Các artifact này đã được STEP-2 xác định.
 
@@ -179,13 +172,11 @@ Nếu MATRIX đã có status:
 uk-design = DONE
 ```
 
-thì bỏ qua screen đó.
-
-Chỉ xử lý screen chưa DONE.
+thì **KHÔNG bỏ qua** — phải verify lại theo tiêu chuẩn mới (strict 14-section, layout-first, i18n governance). Chỉ bỏ qua khi đã verify PASS theo tiêu chuẩn mới.
 
 ---
 
-# 4. STEP-3 EXECUTION MODEL
+# 4. STEP-3 EXECUTION MODEL (STRICT)
 
 Mỗi screen chỉ chạy một flow:
 
@@ -196,11 +187,11 @@ READ STEP-2 INPUT
   ↓
 READ SDL
   ↓
-BUILD SCREEN DESIGN
+BUILD SCREEN DESIGN (LAYOUT-FIRST)
   ↓
-WRITE SPEC.md
+WRITE SPEC.md (EXACTLY 14 SECTIONS)
   ↓
-QUICK FINAL CHECK
+QUICK FINAL CHECK (14 sections + traceability + i18n)
   ↓
 DONE / BLOCKED
   ↓
@@ -254,32 +245,42 @@ Không đọc lại artifact đã đủ thông tin.
 
 ---
 
-# 6. SCREEN DESIGN MODEL
+# 6. SCREEN DESIGN MODEL (LAYOUT-FIRST)
 
-Sau khi đọc STEP-2 và SDL, lập một model duy nhất trong reasoning:
+Sau khi đọc STEP-2 và SDL, lập một model duy nhất trong reasoning — **LAYOUT FIRST**:
 
 ```text
 SCREEN
-├── Purpose
-├── Actor
-├── Primary Task
+├── Purpose & Actor
+├── Primary Task & Information Hierarchy
 ├── Entry / Context
 ├── Use Cases
 ├── DTO
 ├── ALGO
-├── Screen Items
+├── Screen Items (from STEP-2 §6.1)
 ├── SDL Pattern Decision        ← BẮT BUỘC: chọn từ §VII
 ├── Zone Allocation             ← BẮT BUỘC: 4 zone full / 2 zone dialog
 ├── ASCII Wireframe             ← BẮT BUỘC: glyph SDL §V
 ├── Slot Sheet                  ← BẮT BUỘC: từng control/button
 ├── Binding Sheet               ← BẮT BUỘC: event chain
-├── Tabs
-├── Fields
-├── Actions
-├── Detail UI
-├── States
-└── I18N
+├── Tabs & Tab Content Detail
+├── Fields & Controls Detail
+├── Actions Detail
+├── Modals / Drawers / Dialogs Detail
+├── States Detail
+└── I18N Keys (vi/en parity)
 ```
+
+**Quy trình Layout-First bắt buộc:**
+
+1. Xác định **Primary Task** và **Information Hierarchy** (R05)
+2. Xác định **SDL Pattern** từ §VII (Taxonomy → Pattern)
+3. Xác định **Zone Allocation** (4 zone full-screen / 2 zone dialog)
+4. Vẽ **ASCII Wireframe** với glyph SDL (§V)
+5. Tạo **Slot Sheet** cho từng control/button trên wireframe
+6. Tạo **Binding Sheet** cho event chain
+7. Chỉ sau đó mới chi tiết hóa Fields, Actions, Tabs, Modals, States
+8. Đối chiếu toàn bộ với SDL (§XVII Review Checklist)
 
 Sau đó dùng model này để viết toàn bộ SPEC.
 
@@ -393,7 +394,7 @@ SDL
 
 **KHÔNG được:** tự vẽ layout không khớp pattern nào. Nếu không khớp → `DOMAIN_GAP` / `BLOCKED`.
 
-## 9.2 SPEC §4 PHẢI CÓ CẤU TRÚC BẮT BUỘC
+## 9.2 SPEC §4 PHẢI CÓ CẤU TRÚC BẮT BUỘC (6 SUBSECTIONS)
 
 ```markdown
 ## §4 — Layout / Wireframe / Detail
@@ -442,7 +443,7 @@ SDL
 
 ---
 
-# 10. DETAIL-FIRST
+# 10. DETAIL-FIRST — IMPLEMENTATION-READY
 
 Không dừng ở page-level.
 
@@ -468,39 +469,44 @@ Không thêm UI chỉ để làm SPEC dài.
 
 ---
 
-# 11. SPEC CANONICAL STRUCTURE
+# 11. SPEC CANONICAL STRUCTURE — EXACTLY 14 SECTIONS
 
-Mỗi screen phải có đúng:
+Mỗi screen phải có **đúng 14 sections cấp cao nhất** theo thứ tự sau:
 
 ```text
 §1  Mục đích
 §2  User Story
 §3  Entry / Deep-link
-§4  Layout + Wireframe + Detail
+§4  Layout + Wireframe + Detail (with 4.1-4.6)
 §5  Fields & Controls
 §6  Actions
 §7  API / DTO
 §8  Empty / Error / Loading
 §9  State Machine
-§10 Domain Traceability
+§10 Domain Traceability (reference to domain/design.md §6.1)
 §11 Canonical Checklist
 §12 Damodaran BC Mapping
 §13 I18N Keys
 §14 Links
 ```
 
-Không tạo:
+**CẤM TUYỆT ĐỐI:**
 
 ```text
-§4 bổ sung
-§4 revised
-§10A
-§10B
-appendix thay thế section
-SPEC final-final
+❌ Tạo section thứ 15
+❌ Đổi tên section
+❌ Đổi thứ tự section
+❌ Gộp/tách section
+❌ §4 bổ sung / §4 revised / §10A / §10B / appendix
+❌ Section rỗng để đối phó kiểm tra
+❌ Chuyển nội dung bắt buộc sang tài liệu khác
 ```
 
-Một screen chỉ có **một SPEC.md canonical**.
+Subsections được phép **chỉ trong §4** (4.1-4.6) và khi cấu trúc canonical cho phép.
+
+Nội dung phải nhất quán giữa các section.
+
+Nếu thiếu thông tin domain, ghi rõ `UNKNOWN`, `UNVERIFIED` hoặc `DOMAIN_GAP` theo convention; **không tự bịa để lấp chỗ trống**.
 
 ---
 
@@ -553,9 +559,9 @@ Không invent parameter.
 
 ---
 
-# 15. §4 — LAYOUT / WIREFRAME / DETAIL
+# 15. §4 — LAYOUT / WIREFRAME / DETAIL (LAYOUT-FIRST)
 
-**BẮT BUỘC tuân theo §9.2 cấu trúc bắt buộc:**
+**BẮT BUỘC tuân theo §9.2 cấu trúc bắt buộc (6 subsections):**
 
 ```text
 4.1 SDL Pattern Decision
@@ -606,7 +612,7 @@ Mỗi action:
 ```text
 Action ID
 Label
-Semantic Type
+Semantic Type (PRI/SEC/DES/NEW/NAV/RUN)
 Trigger
 Use Case
 Input
@@ -616,17 +622,6 @@ Success
 Failure
 Next State
 I18N Key
-```
-
-Semantic type:
-
-```text
-PRI
-SEC
-DES
-NEW
-NAV
-RUN
 ```
 
 Action phải kế thừa Use Case của STEP-2.
@@ -734,9 +729,7 @@ Domain State
 
 ---
 
-# 21. §10 — DOMAIN TRACEABILITY
-
-Đây là phần quan trọng nhất của SPEC.
+# 21. §10 — DOMAIN TRACEABILITY (CRITICAL)
 
 **QUAN TRỌNG: STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
 
@@ -761,6 +754,7 @@ Xem domain/design.md §6.1 Screen Item Traceability (canonical).
 ```
 
 **STEP-3 KHÔNG được:**
+
 ```text
 ❌ tạo lại bảng traceability với row mới
 ❌ thêm column không có trong step-2 §6.1
@@ -810,7 +804,7 @@ Coverage quan trọng hơn số lượng.
 
 ---
 
-# 22. §11 — CHECKLIST
+# 22. §11 — CANONICAL CHECKLIST
 
 Checklist chỉ để xác nhận SPEC đã hoàn thành.
 
@@ -844,7 +838,7 @@ BLOCKED
 
 ---
 
-# 23. §12 — DAMODARAN
+# 23. §12 — DAMODARAN BC MAPPING
 
 Chỉ sử dụng mapping đã có source.
 
@@ -868,39 +862,67 @@ Không nghiên cứu Damodaran lại trong STEP-3.
 
 ---
 
-# 24. §13 — I18N
+# 24. §13 — I18N GOVERNANCE (FOLLOW CAS002_19 CONVENTION)
 
-Tất cả user-facing text phải có:
+## 24.1 Key Format
+
+Tất cả user-facing text phải có key theo format:
 
 ```text
 {SCREEN_ID}_{N}
 ```
 
-Ví dụ:
+Ví dụ (theo CAS002_19 convention):
 
 ```text
-APA001_1
-APA001_2
-APA001_3
+CAS002_1
+CAS002_2
+...
+CAS002_19
+CAS002_20
 ```
 
-Áp dụng cho:
+Screen ID format: `{MODULE}{NUMBER}{SUFFIX}` — ví dụ: `ACC001`, `APA002`, `CAS002`, `PFL002`, `SEC001`, `SYS101`, `TSX001`, `UID001`.
 
-```text
-Title
-Label
-Button
-Tab
-Column
-Filter
-Tooltip
-Empty
-Error
-Validation
-Modal
-```
+## 24.2 Quy trình xử lý từng text (BẮT BUỘC)
 
-Label phải là tiếng Việt nghiệp vụ tự nhiên, không dịch máy móc.
+Với mọi text xuất hiện trong giao diện:
+
+1. **Xác định** text tiếng Việt cần hiển thị (nội dung thực tế, không phải mô tả)
+2. **Tìm** key hiện hữu trong nguồn i18n có thẩm quyền (`i18n/vi.json`, `i18n/en.json` của screen/module)
+3. **Kiểm tra** key, screen scope, thứ tự và nội dung đã đăng ký
+4. **Nếu tìm thấy key phù hợp** → sử dụng đúng key đó
+5. **Nếu key hiện hữu nhưng text sai/chưa chuẩn** → đề xuất sửa theo quy trình repository cho phép
+6. **Nếu chưa có key** → ghi nhận là `MISSING_I18N_KEY` trong SPEC; **không tự phát minh mã**
+7. **Chỉ đăng ký key mới** khi đã xác minh quy tắc cấp mã và có quyền sửa registry theo quy trình dự án
+8. **Sau khi sửa**, kiểm tra lại mọi nơi tham chiếu
+
+## 24.3 Chuẩn hóa tiếng Việt (BẮT BUỘC)
+
+Kiểm tra và sửa các nội dung:
+
+* Nhãn tiếng Việt không tự nhiên hoặc sai ngữ cảnh nghiệp vụ
+* Thuật ngữ tài chính không nhất quán (DSO, DPO, CCC, VaR, Sharpe, CAGR, XIRR, Z-Score, WACC, CAPM...)
+* Text tiếng Anh còn sót khi không được yêu cầu (chỉ giữ thuật ngữ chuyên môn đã xác nhận)
+* Dịch sát chữ gây khó hiểu
+* Viết hoa, dấu câu, số ít/số nhiều và cách gọi hành động nhất quán
+* Nội dung button, tooltip, placeholder, helper text, validation, empty state, modal title, confirmation
+
+Ví dụ: không dùng "Giải thích DPO" nếu ngữ cảnh yêu cầu nhãn tiếng Việt tự nhiên hơn. Phải xác minh mục đích thực tế của thành phần trước khi sửa.
+
+**Text tiếng Việt trong SPEC phải là nội dung dự kiến hiển thị thật, không phải mô tả thay thế.**
+
+## 24.4 Thứ tự và phạm vi mã
+
+Mọi mã màn hình, i18n key và số thứ tự phải tuân thủ quy tắc canonical đã xác minh.
+
+Không nhầm lẫn giữa screen ID và i18n key. Không tự ý chuyển đổi định dạng `CAS002_19` hoặc suy diễn rằng mọi màn hình phải dùng cùng một prefix nếu chưa có quy định.
+
+Nếu convention chưa rõ, dừng việc cấp mã mới, ghi rõ blocker và tiếp tục các phần thiết kế không bị chặn.
+
+## 24.5 Vi/En Parity
+
+Mọi key phải có cả tiếng Việt và tiếng Anh, nội dung tương đương ngữ cảnh.
 
 ---
 
@@ -932,6 +954,8 @@ READ
 KEEP valid content
 ↓
 REPLACE stale/invented content
+↓
+RESTRUCTURE to exact 14 sections
 ↓
 WRITE ONE canonical SPEC
 ```
@@ -975,15 +999,18 @@ Sau khi ghi SPEC:
 Kiểm tra nhanh:
 
 ```text
-[ ] 14 sections tồn tại
-[ ] Domain/Use Case/DTO được kế thừa
+[ ] 14 sections tồn tại theo đúng thứ tự
+[ ] Không section thừa, thiếu, trùng tên
+[ ] Domain/Use Case/DTO được kế thừa (không invent)
 [ ] ALGO được trace nếu cần
-[ ] Screen Items có trace
-[ ] Actions có Use Case
-[ ] §4 có 4.1 SDL Pattern Decision + 4.2 Zone Allocation + 4.3 ASCII Wireframe + 4.4 Slot Sheet + 4.5 Binding Sheet
+[ ] Screen Items có trace về domain/design.md §6.1
+[ ] Actions có Use Case từ STEP-2
+[ ] §4 có đủ 4.1 SDL Pattern Decision + 4.2 Zone Allocation + 4.3 ASCII Wireframe + 4.4 Slot Sheet + 4.5 Binding Sheet + 4.6 Exceptions
 [ ] State Machine tồn tại
-[ ] I18N tồn tại
-[ ] Không có invented item
+[ ] I18N keys theo format {SCREEN_ID}_{N}, vi/en parity
+[ ] Không invented item (Business Concept, KPI, Chart, Filter, Column, Action, Button, DTO, API, Use Case, ALGO, Business Rule, Domain State)
+[ ] Layout-first: wireframe phản ánh Primary Task & Information Hierarchy
+[ ] Mọi text tiếng Việt là nội dung hiển thị thật, tự nhiên, đúng ngữ cảnh
 ```
 
 Nếu PASS:
@@ -1037,8 +1064,8 @@ FOR EACH SCREEN IN MATRIX:
 
     READ REQUIRED STEP-2 INPUT
     READ RELEVANT SDL
-    BUILD SCREEN MODEL
-    WRITE SPEC.md
+    BUILD SCREEN MODEL (LAYOUT-FIRST)
+    WRITE SPEC.md (EXACT 14 SECTIONS)
 
     QUICK FINAL CHECK
 
@@ -1056,7 +1083,7 @@ Không:
 audit → reread → audit → rewrite → audit
 ```
 
-Không quay lại screen đã DONE.
+Không quay lại screen đã DONE (trừ khi verify lại theo tiêu chuẩn mới).
 
 ---
 
@@ -1104,7 +1131,7 @@ STEP-3 TUYỆT ĐỐI KHÔNG:
 ❌ Tạo planning document
 ❌ Tạo checklist riêng bên ngoài SPEC
 ❌ Kiểm tra cùng một rule nhiều lần
-❌ Re-open screen đã DONE
+❌ Re-open screen đã DONE (trừ khi verify tiêu chuẩn mới)
 ❌ Chạy recursive validation
 ❌ Đợi "hoàn thiện audit" mới WRITE
 ```
@@ -1113,7 +1140,7 @@ STEP-3 PHẢI:
 
 ```text
 READ
-→ DESIGN
+→ DESIGN (LAYOUT-FIRST)
 → WRITE
 → CHECK ONCE
 → DONE/BLOCKED
@@ -1152,39 +1179,41 @@ STEP-3-SUMMARY.md
 # FINAL LAW
 
 > **STEP-2 đã làm Domain Design. STEP-3 không làm lại Domain Design.**
-
+>
 > **STEP-3 chỉ chuyển kết quả STEP-2 thành Screen Design.**
-
+>
 > **SCREEN_DESIGN_LANGUAGE.md là UI Design Source of Truth.**
-
+>
 > **Domain quyết định meaning. SDL quyết định presentation.**
-
+>
 > **Không invent business meaning.**
-
+>
 > **Không invent UI item.**
-
+>
 > **Không invent DTO/API/Use Case/ALGO.**
-
+>
 > **Không tạo quota item.**
-
+>
 > **Không audit STEP-2.**
-
+>
 > **Không audit lặp.**
-
+>
 > **Không tạo report trung gian.**
-
+>
 > **WRITE FIRST. VALIDATE ONCE. MOVE ON.**
-
-## EXECUTE
-
-```text
-READ MATRIX
-→ READ STEP-2 OUTPUT
-→ READ SCREEN_DESIGN_LANGUAGE.md
-→ DESIGN SCREEN
-→ WRITE SPEC.md
-→ CHECK ONCE
-→ DONE/BLOCKED
-→ NEXT SCREEN
-→ STOP
-```
+>
+> **LAYOUT-FIRST. EXACT 14 SECTIONS. I18N GOVERNANCE.**
+>
+> ## EXECUTE
+>
+> ```text
+> READ MATRIX
+> → READ STEP-2 OUTPUT
+> → READ SCREEN_DESIGN_LANGUAGE.md
+> → DESIGN SCREEN (LAYOUT-FIRST)
+> → WRITE SPEC.md (14 SECTIONS)
+> → CHECK ONCE
+> → DONE/BLOCKED
+> → NEXT SCREEN
+> → STOP
+> ```
