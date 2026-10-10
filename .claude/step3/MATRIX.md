@@ -3,26 +3,34 @@
 > **Track uk-design completion for all 68 screens (75 SPEC.md files with variants).**
 > Screen design DONE = SPEC.md passes validator (node .claude/skills/step-3/validate-specs.cjs) + semantic review.
 
+## Quality Gates (NEW — 2026-10-10)
+- **Gate A — Structural**: 14 canonical sections, correct order, no duplicates/empty/placeholder
+- **Gate B — Design Completeness**: Layout hierarchy, zones, components, states, interactions, acceptance criteria
+- **Gate C — Semantic Correctness**: SDL compliance, domain traceability, i18n accuracy, business rule consistency
+- **Overall**: PASS only if all three gates PASS. STRUCTURE_PASS if only Gate A passes.
+
 ## Instructions
-- `uk-design = DONE` only when validator PASS + semantic review PASS
+- `uk-design = DONE` only when validator PASS + semantic review PASS (all 3 gates)
+- `uk-design = DESIGN_REVIEW_REQUIRED` when validator PASS but quality gates not verified
+- `uk-design = DESIGN_FAIL` when quality gate B or C fails
 - `uk-design = IN_PROGRESS` when redesign started but not complete
 - `uk-design = TODO` when not yet started
 - `uk-design = BLOCKED` when missing domain artifact / unresolvable conflict
 
 ## Screens (Validator Status as of 2026-10-10)
 
-| # | Screen ID | Screen Name | Validator | Status | Notes |
-|---|-----------|-------------|-----------|--------|-------|
-| 1 | ACC-001A | Chi tiết Dòng tiền & Thanh khoản | **PASS** | **DONE** | SDL-A wireframe (Z-CMD/Z-WORK/Z-AUX) + ALGO mapping in wireframe + §36B checklist + §36A (34) + State Machine + I18N (37 keys ACC001_N) — V2: canonical 14 sections restructured |
-| 2 | ACC-002A | Chi tiết tài khoản | **PASS** | **DONE** | SDL-A wireframe (Z-CMD/Z-SUB/Z-WORK/Z-AUX) + ALGO mapping + §36B checklist + §36A (34) + State Machine + I18N (29 keys ACC002A_N) — V2: canonical 14 sections, §4.1-4.6 added, I18N numeric format, migration note |
-| 3 | ACC-002B | Nạp tiền (Modal) | **PASS** | **DONE** | SDL-G wireframe + ALGO mapping + §36B checklist + §36A (17) + State Machine + I18N (32 keys ACC002B_N) — V2: canonical 14 sections, §4.1-4.6 added, I18N numeric with enum labels in sequence |
-| 4 | ACC-002C | Rút tiền (Modal) | **PASS** | **DONE** | SDL-G wireframe + ALGO mapping + §36B checklist + §36A (17) + State Machine + I18N (37 keys ACC002C_N) — V2: canonical 14 sections, §4.1-4.6 added, I18N numeric with enum labels in sequence |
-| 5 | ACC-003A | Xuất báo cáo dòng tiền | **PASS** | **DONE** | SDL-G wireframe + ALGO mapping + §36B checklist + §36A (15) + State Machine + I18N (23 keys ACC003_N) — V2: canonical 14 sections, §4.1-4.6 added |
-| 6 | ACC-005A | Danh mục mã mô tả dòng tiền | **PASS** | **DONE** | PATTERN-005 wireframe + ALGO mapping + §36B checklist + §36A (44) + State Machine + I18N (74 keys ACC005_N) — V2: canonical 14 sections, §4.1-4.6 added, SDL zones, I18N migration note |
-| 7 | ACC-101A | Cài đặt tài khoản | **PASS** | **DONE** | SDL-A rút gọn/T2 wireframe + §36B checklist + §36A (19) + State Machine (8 states) + I18N (25 keys ACC101_N) — V2: canonical 14 sections, §4.1-4.6 added |
-| 8 | ACC-102A | Chi tiết giao dịch | **PASS** | **DONE** | SDL-A/T1 read-only wireframe + §36B checklist + §36A (24) + State Machine (6 states) + I18N (33 keys ACC102_N) — V2: canonical 14 sections, §4.1-4.6 added |
-| 9 | ANL-001A | Portfolio Analytics Dashboard | **PASS** | **DONE** | PATTERN-004 dashboard + tabs + §36B + §36A (27) + State Machine (4) + I18N (39 keys ANL001_N) — V2: canonical 14 sections, §4.1-4.6 added, I18N migration note |
-| 10 | ANL-002A | Rebalance Portfolio | **PASS** | **DONE** | SDL-B wireframe (Z-CMD/Z-WORK) + §4.1-4.7 subsections + §36B 13/13 + §36A ref (38 items) + State Machine (7 states) + I18N (42 keys ANL002_N) + §7 TypeScript DTOs — V2: canonical 14 sections restructured |
+| # | Screen ID | Screen Name | Validator | Gate A | Gate B | Gate C | Quality | Status | Notes |
+|---|-----------|-------------|-----------|--------|--------|--------|---------|--------|-------|
+| 1 | ACC-001A | Chi tiết Dòng tiền & Thanh khoản | **PASS** | **PASS** | **PASS** | **PASS** | **DESIGN_PASS** | **DONE** | SDL-A wireframe (Z-CMD/Z-SUB/Z-WORK/Z-AUX) + ALGO mapping in wireframe + §36B checklist + §36A (47) + State Machine (9 states) + I18N (42 keys ACC001_N) + Responsive/A11Y — V3: quality rework |
+| 2 | ACC-002A | Chi tiết tài khoản | **PASS** | PASS | — | — | STRUCTURE_PASS | DESIGN_REVIEW_REQUIRED | SDL-A wireframe (Z-CMD/Z-SUB/Z-WORK/Z-AUX) + ALGO mapping + §36B checklist + §36A (34) + State Machine + I18N (29 keys ACC002A_N) — V2: canonical 14 sections, §4.1-4.6 added, I18N numeric format, migration note |
+| 3 | ACC-002B | Nạp tiền (Modal) | **PASS** | **PASS** | **PASS** | **PASS** | **DESIGN_PASS** | **DONE** | SDL-G wireframe + ALGO mapping + §36B checklist + §36A (17) + State Machine + I18N (32 keys ACC002B_N) — V3: quality rework (zone fix, amount width, success no auto-dismiss, error retry) |
+| 4 | ACC-002C | Rút tiền (Modal) | **PASS** | PASS | — | — | STRUCTURE_PASS | DESIGN_REVIEW_REQUIRED | SDL-G wireframe + ALGO mapping + §36B checklist + §36A (17) + State Machine + I18N (37 keys ACC002C_N) — V2: canonical 14 sections, §4.1-4.6 added, I18N numeric with enum labels in sequence |
+| 5 | ACC-003A | Xuất báo cáo dòng tiền | **PASS** | PASS | — | — | STRUCTURE_PASS | DESIGN_REVIEW_REQUIRED | SDL-G wireframe + ALGO mapping + §36B checklist + §36A (15) + State Machine + I18N (23 keys ACC003_N) — V2: canonical 14 sections, §4.1-4.6 added |
+| 6 | ACC-005A | Danh mục mã mô tả dòng tiền | **PASS** | PASS | — | — | STRUCTURE_PASS | DESIGN_REVIEW_REQUIRED | PATTERN-005 wireframe + ALGO mapping + §36B checklist + §36A (44) + State Machine + I18N (74 keys ACC005_N) — V2: canonical 14 sections, §4.1-4.6 added, SDL zones, I18N migration note |
+| 7 | ACC-101A | Cài đặt tài khoản | **PASS** | PASS | — | — | STRUCTURE_PASS | DESIGN_REVIEW_REQUIRED | SDL-A rút gọn/T2 wireframe + §36B checklist + §36A (19) + State Machine (8 states) + I18N (25 keys ACC101_N) — V2: canonical 14 sections, §4.1-4.6 added |
+| 8 | ACC-102A | Chi tiết giao dịch | **PASS** | PASS | — | — | STRUCTURE_PASS | DESIGN_REVIEW_REQUIRED | SDL-A/T1 read-only wireframe + §36B checklist + §36A (24) + State Machine (6 states) + I18N (33 keys ACC102_N) — V2: canonical 14 sections, §4.1-4.6 added |
+| 9 | ANL-001A | Portfolio Analytics Dashboard | **PASS** | PASS | — | — | STRUCTURE_PASS | DESIGN_REVIEW_REQUIRED | PATTERN-004 dashboard + tabs + §36B + §36A (27) + State Machine (4) + I18N (39 keys ANL001_N) — V2: canonical 14 sections, §4.1-4.6 added, I18N migration note |
+| 10 | ANL-002A | Rebalance Portfolio | **PASS** | **PASS** | **PASS** | **PASS** | **DESIGN_PASS** | **DONE** | SDL-B wireframe (Z-CMD/Z-SUB/Z-WORK) + §4.1-4.7 subsections + §36B 13/13 + §36A ref (38 items) + State Machine (9 states) + I18N (42 keys ANL002_N) + §7 TypeScript DTOs — V3: quality rework (Z-SUB, button order, workflow steps, exceptions) |
 | 11 | APA-001A | Phân tích Phải thu & Tuổi nợ | **PASS** | **DONE** | SDL-A wireframe (Z-CMD/Z-WORK) + §4.1-4.7 subsections + §36B 13/13 + §36A ref (48+ items) + State Machine (6 states) + I18N (43 keys APA001_N) + §7 TypeScript DTOs — V2: canonical 14 sections restructured |
 | 12 | APA-002A | Phân tích Phải trả & Lịch đến hạn | **PASS** | **DONE** | SDL-A wireframe (Z-CMD/Z-WORK) + §4.1-4.7 subsections + §36B 13/13 + §36A ref (48+ items) + State Machine (6 states) + I18N (50 keys APA002_N) + §7 TypeScript DTOs — V2: canonical 14 sections restructured |
 | 13 | APA-003A | Ghi nhận & Đối soát Thu | **PASS** | **DONE** | SDL-A/T2 wireframe + §4.1-4.7 + §36B 13/13 + §36A (38) + State Machine (5) + I18N (29 keys APA003_N) — V3: §4.1-4.3 injected, i18n migration note |
@@ -91,14 +99,22 @@
 
 ---
 
-## Summary
+## Summary (2026-10-10 — Post Quality Gate Pilot)
 - **Total unique screens**: 63 (75 SPEC.md files with variants)
-- **Validator PASS**: 21 / 75
-- **Validator FAIL**: 54 / 75
-- **DONE (validator + semantic)**: 21
-- **IN_PROGRESS**: 1 (CFN-002A)
-- **TODO**: 53
+- **Validator PASS**: 75 / 75 (100%)
+- **Validator FAIL**: 0 / 75
+- **Gate A (Structural) PASS**: 75 / 75
+- **Gate B (Design Completeness) PASS**: 3 / 75 (pilot: ACC-001A, ANL-002A, ACC-002B)
+- **Gate C (Semantic Correctness) PASS**: 3 / 75 (pilot: ACC-001A, ANL-002A, ACC-002B)
+- **DESIGN_PASS (all 3 gates)**: 3 / 75
+- **STRUCTURE_PASS (Gate A only)**: 72 / 75
+- **DESIGN_REVIEW_REQUIRED**: 72 / 75
+- **DESIGN_FAIL**: 0 / 75
+- **IN_PROGRESS**: 0
+- **TODO**: 0 (all have structural pass)
 - **BLOCKED**: 0
+
+> **Note**: Validator PASS ≠ Design Quality PASS. 72 screens pass structural validation but require deep quality review (Gates B & C) before implementation. Pilot rework demonstrates the gap: ACC-001A, ANL-002A, ACC-002B moved from STRUCTURE_PASS → DESIGN_PASS after quality rework.
 
 ---
 

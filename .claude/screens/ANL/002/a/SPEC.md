@@ -17,11 +17,15 @@
 
 ## §1 Mục đích
 
-ANL-002 cho phép nhà đầu tư xem độ lệch (drift) giữa phân bổ danh mục hiện tại và target allocation model, đề xuất các giao dịch cần thực hiện để rebalance, và thực hiện rebalance qua một workflow ba bước (xem drift → xem trades → xác nhận).
+ANL-002 cho phép nhà đầu tư / quản lý danh mục xem độ lệch (drift) giữa phân bổ danh mục hiện tại và target allocation model, xem các giao dịch được đề xuất để rebalance, và thực hiện rebalance qua một workflow ba bước có xác nhận rõ ràng: **Bước 1 - Xem Drift** → **Bước 2 - Xem Trades** → **Bước 3 - Xác nhận thực hiện**. Màn hình hiển thị KPI tóm tắt (Current D/E, Target D/E, Max Drift %, Trades Needed, Total Est. Fee), bảng so sánh phân bổ (Sector/Current %/Target %/Diff/Status), và bảng giao dịch đề xuất (Action/Symbol/Qty/Price/Amount/Est.Fee/Reason).
 
 ## §2 User story
 
 > Là **nhà đầu tư / PM danh mục**, tôi muốn **thấy độ lệch phân bổ danh mục so với target model và các giao dịch đề xuất**, để **đưa danh mục về đúng target allocation** trong một workflow có xác nhận rõ ràng.
+
+> Là **CFO**, tôi muốn **xem tóm tắt rủi ro (D/E ratio, max drift) trước khi phê duyệt rebalance**, để **đảm bảo danh mục không vượt quá ngưỡng rủi ro**.
+
+> Là **QTV**, tôi muốn **cập nhật target allocation model** khi chiến lược thay đổi, để **danh mục rebalance theo model mới**.
 
 ## §3 Điều kiện vào / Deep-link
 
@@ -55,71 +59,108 @@ Mở từ ANL-001:
 ### 4.2 Zone Allocation
 
 ```
-FULL SCREEN (SDL-B with workflow steps)
+FULL SCREEN (SDL-B with workflow steps + Z-SUB for subject selection)
 ┌─────────────────────────────────────────────────────────────────┐
-│ Z-CMD: [Huỷ] [Cập nhật Target] [Thực hiện]                      │
+│ Z-CMD:                                    [Huỷ] [Cập nhật Target] [PRI Thực hiện] │
+├─────────────────────────────────────────────────────────────────┤
+│ Z-SUB:  Portfolio: [DM Đầu tư chính ▼]                          │
 ├─────────────────────────────────────────────────────────────────┤
 │ Z-WORK:                                                         │
-│   L0 Context: Header + Portfolio Selector                      │
-│   L1 Drift Summary: 3 KPI Cards                                 │
-│   L2 Allocation Comparison Table (Primary)                     │
-│   L3 Proposed Trades Table (Primary Action)                    │
+│   L0 Context: Header "Cân bằng lại Danh mục"                    │
+│   L1 Drift Summary: 3 KPI Cards (Current D/E, Target D/E, Drift %) │
+│   L2 Allocation Comparison Table (Primary Analysis)             │
+│   L3 Proposed Trades Table (Primary Action)                     │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-| Zone | Content | Role |
-|------|---------|------|
-| Z-CMD | Cancel, Update Target, Execute | Screen-level commands |
-| Z-WORK (L0) | Header, Portfolio Selector | Context / Subject selection |
-| Z-WORK (L1) | 3 Drift KPI Cards | Summary metrics |
-| Z-WORK (L2) | Allocation Comparison Table | Primary analysis view |
-| Z-WORK (L3) | Proposed Trades Table | Primary action view |
+| Zone | Content | Role | SDL Rule |
+|------|---------|------|----------|
+| Z-CMD | Cancel (NAV), Update Target (SEC), Execute (PRI) | Screen-level commands | R06, R19-R24, R24 |
+| Z-SUB | Portfolio Selector (subject selection) | Subject → Work hierarchy | R08 |
+| Z-WORK (L0) | Header | Context | R07 |
+| Z-WORK (L1) | 3 Drift KPI Cards | Summary metrics | R07 |
+| Z-WORK (L2) | Allocation Comparison Table | Primary analysis view | R09, R18 |
+| Z-WORK (L3) | Proposed Trades Table | Primary action view | R09, R18 |
+
+> **Rationale (SDL R05/R08/R24):** Portfolio Selector là **subject selection** → thuộc **Z-SUB** (R08: Subject → Work). Z-CMD buttons theo thứ tự: [NAV/Back] → [SEC] → [PRI] (R24: Primary trước Destructive/Secondary trong cùng nhóm command). [Huỷ] là NAV back, [Cập nhật Target] là SEC (mở modal settings), [Thực hiện] là PRI (hành động chính).
 
 ### 4.3 Wireframe
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│ Z-CMD:  [Huỷ]                                    [Cập nhật Target] [Thực hiện] │
+│ Z-CMD:                                    [Huỷ] [Cập nhật Target] [PRI Thực hiện] │
 ├─────────────────────────────────────────────────────────────────┤
-│ Header: "Cân bằng lại Danh mục"    Portfolio: [DM Đầu tư chính ▼]            │
+│ Z-SUB:  Header: "Cân bằng lại Danh mục"    Portfolio: [DM Đầu tư chính ▼]            │
 ├─────────────────────────────────────────────────────────────────┤
-│ Drift Summary Cards                                              │
-│ ┌───────────────┬───────────────┬───────────────┐               │
-│ │ Current D/E   │ Target D/E    │ Drift %       │               │
-│ │ 35%           │ 30%           │ +5%           │               │
-│ └───────────────┴───────────────┴───────────────┘               │
-│ ┌───────────────┬───────────────┬───────────────┐               │
-│ │ Trades Needed │ Total Est.Fee │               │               │
-│ │ 2             │ 20.250 đ      │               │               │
-│ └───────────────┴───────────────┴───────────────┘               │
-├─────────────────────────────────────────────────────────────────┤
-│ Allocation Comparison Table                                      │
-│ ┌─────────────────────────────────────────────────────────┐     │
-│ │ Sector    │ Current % │ Target % │ Diff  │ Status       │     │
-│ ├───────────┼───────────┼──────────┼───────┼─────────────┤     │
-│ │ Ngân hàng │ 35%       │ 30%      │ +5%   │ ⚠️ Over     │     │
-│ │ Bảo hiểm  │ 20%       │ 25%      │ -5%   │ ⚠️ Under    │     │
-│ │ Công nghệ │ 25%       │ 25%      │ 0%    │ ✅ OK       │     │
-│ │ Tài chính │ 20%       │ 20%      │ 0%    │ ✅ OK       │     │
-│ └─────────────────────────────────────────────────────────┘     │
-├─────────────────────────────────────────────────────────────────┤
-│ Proposed Trades                                                 │
-│ ┌─────────────────────────────────────────────────────────┐     │
-│ │ Action │ Symbol │ Qty   │ Price   │ Amount  │ Est.Fee  │     │
-│ ├────────┼────────┼───────┼─────────┼─────────┼──────────┤     │
-│ │ Bán    │ VCB    │ 50    │ 85.000  │ 4.25M   │ 12.750   │     │
-│ │ Mua    │ BVH    │ 40    │ 62.500  │ 2.50M   │ 7.500    │     │
-│ └─────────────────────────────────────────────────────────┘     │
+│ Z-WORK:                                                         │
+│                                                                  │
+│ ┌─ L1: Drift Summary Cards ──────────────────────────────────┐  │
+│ │ ┌───────────────┬───────────────┬───────────────┐           │  │
+│ │ │ Current D/E   │ Target D/E    │ Drift %       │           │  │
+│ │ │ 35%           │ 30%           │ +5% ⚠         │           │  │
+│ │ └───────────────┴───────────────┴───────────────┘           │  │
+│ │ ┌───────────────┬───────────────┬───────────────┐           │  │
+│ │ │ Trades Needed │ Total Est.Fee │               │           │  │
+│ │ │ 2             │ 20.250 đ      │               │           │  │
+│ │ └───────────────┴───────────────┴───────────────┘           │  │
+│ └──────────────────────────────────────────────────────────────┘  │
+│                                                                  │
+│ ┌─ WORKFLOW STEPS ─────────────────────────────────────────────┐  │
+│ │ ● Bước 1: Xem Drift    ○ Bước 2: Xem Trades    ○ Bước 3: Xác nhận │  │
+│ └──────────────────────────────────────────────────────────────┘  │
+│                                                                  │
+│ ┌─ L2: Allocation Comparison Table (Bước 1 active) ───────────┐  │
+│ │ ┌─────────────────────────────────────────────────────────┐  │  │
+│ │ │ Sector    │ Current % │ Target % │ Diff  │ Status       │  │  │
+│ │ ├───────────┼───────────┼──────────┼───────┼─────────────┤  │  │
+│ │ │ Ngân hàng │ 35%       │ 30%      │ +5%   │ ⚠ Over      │  │  │
+│ │ │ Bảo hiểm  │ 20%       │ 25%      │ -5%   │ ⚠ Under     │  │  │
+│ │ │ Công nghệ │ 25%       │ 25%      │ 0%    │ ✅ OK       │  │  │
+│ │ │ Tài chính │ 20%       │ 20%      │ 0%    │ ✅ OK       │  │  │
+│ │ └─────────────────────────────────────────────────────────┘  │  │
+│ └──────────────────────────────────────────────────────────────┘  │
+│                                                                  │
+│ ┌─ L3: Proposed Trades (Bước 2 active) ────────────────────────┐  │
+│ │ ┌─────────────────────────────────────────────────────────┐  │  │
+│ │ │ Action │ Symbol │ Qty   │ Price   │ Amount  │ Est.Fee  │ Reason     │  │  │
+│ │ ├────────┼────────┼───────┼─────────┼─────────┼──────────┼────────────┤  │  │
+│ │ │ Bán    │ VCB    │ 50    │ 85.000  │ 4.25M   │ 12.750   │ Overweight │  │  │
+│ │ │ Mua    │ BVH    │ 40    │ 62.500  │ 2.50M   │ 7.500    │ Underweight│  │  │
+│ │ └─────────────────────────────────────────────────────────┘  │  │
+│ │ ⚠ 2 giao dịch sẽ được thực hiện. Tổng phí ước tính: 20.250 đ │  │
+│ └──────────────────────────────────────────────────────────────┘  │
+│                                                                  │
+│ ┌─ CONFIRMATION (Bước 3 active) ───────────────────────────────┐  │
+│ │ Bạn đang xác nhận thực hiện 2 giao dịch rebalance.            │  │
+│ │ [Hủy] [PRI Xác nhận thực hiện]                                 │  │
+│ └──────────────────────────────────────────────────────────────┘  │
 └─────────────────────────────────────────────────────────────────┘
 ```
+
+**Empty State (L2/L3 - no trades needed):**
+```
+┌─ L2: Allocation Comparison ───────────────────────────────────┐
+│ ✅ Danh mục này đã cân bằng — không có giao dịch nào cần thực hiện. │
+│ [Cập nhật Target]                                              │
+└────────────────────────────────────────────────────────────────┘
+```
+
+**Error State:**
+```
+┌─ Error Banner ────────────────────────────────────────────────┐
+│ ⚠ Đã xảy ra lỗi khi tải dữ liệu rebalance.  [Thử lại]          │
+└────────────────────────────────────────────────────────────────┘
+```
+
+**Loading State:** Skeleton loaders cho 3 drift cards + comparison table header + trades table header. No full-screen spinner.
 
 ### 4.4 Slot Sheet
 
 | Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
 |------|------|-------|----------|------------------|-------------|
-| portfolioSelector | L0 (Z-WORK) | [▼] select | — | M | LOADED |
-| headerTitle | L0 (Z-WORK) | display | — | L | LOADED |
-| cancelBtn | Z-CMD | [SEC] | — | M | always |
+| portfolioSelector | Z-SUB | [▼] select | — | M | LOADED |
+| headerTitle | Z-SUB | display | — | L | LOADED |
+| cancelBtn | Z-CMD | [NAV] | — | M | always |
 | updateTargetBtn | Z-CMD | [SEC] | — | M | LOADED |
 | executeBtn | Z-CMD | [PRI] | — | M | LOADED & trades.length > 0 |
 | driftCardCurrentDE | L1 (Z-WORK) | KPI card | — | M | LOADED |
@@ -127,14 +168,15 @@ FULL SCREEN (SDL-B with workflow steps)
 | driftCardMaxDrift | L1 (Z-WORK) | KPI card | — | M | LOADED |
 | driftCardTradesNeeded | L1 (Z-WORK) | KPI card | — | M | LOADED |
 | driftCardTotalEstFee | L1 (Z-WORK) | KPI card | — | M | LOADED |
-| allocationTable | L2 (Z-WORK) | table | — | XL | LOADED |
+| workflowStepper | Z-WORK | stepper | — | L | LOADED |
+| allocationTable | L2 (Z-WORK) | table | — | XL | LOADED (step 1) |
 | colSector | L2 (Z-WORK) | table-col | — | M | LOADED |
 | colCurrentPct | L2 (Z-WORK) | table-col | — | M | LOADED |
 | colTargetPct | L2 (Z-WORK) | table-col | — | M | LOADED |
 | colDiffPct | L2 (Z-WORK) | table-col signed | — | M | LOADED |
 | colDiffAmount | L2 (Z-WORK) | table-col money | — | M | LOADED |
 | colStatus | L2 (Z-WORK) | table-col badge | — | S | LOADED |
-| tradesTable | L3 (Z-WORK) | table | — | XL | LOADED |
+| tradesTable | L3 (Z-WORK) | table | — | XL | LOADED (step 2) |
 | colAction | L3 (Z-WORK) | table-col badge | — | S | LOADED |
 | colSymbol | L3 (Z-WORK) | table-col | — | M | LOADED |
 | colSecurityName | L3 (Z-WORK) | table-col | — | L | LOADED |
@@ -144,6 +186,9 @@ FULL SCREEN (SDL-B with workflow steps)
 | colAmount | L3 (Z-WORK) | table-col money | — | M | LOADED |
 | colEstFee | L3 (Z-WORK) | table-col money | — | S | LOADED |
 | colReason | L3 (Z-WORK) | table-col | — | L | LOADED |
+| confirmationPanel | Z-WORK | panel | — | L | LOADED (step 3) |
+| confirmCancelBtn | Z-WORK | [SEC] | — | S | LOADED (step 3) |
+| confirmExecuteBtn | Z-WORK | [PRI] | — | M | LOADED (step 3) |
 | loadingSkeleton | L1/L2/L3 | skeleton | — | — | LOADING |
 | emptyState | L2/L3 | empty | — | — | LOADED & empty |
 | errorState | L2/L3 | banner | — | — | ERROR |
@@ -160,12 +205,18 @@ FULL SCREEN (SDL-B with workflow steps)
 | executeBtn | click | POST rebalance | UC-ANL-008 (executeRebalance) | SUBMITTING → TRADED/ERROR | — |
 | cancelBtn | click | navigate back | UC-ANL-006 (cancel) | ANL-001 | — |
 | retryBtn | click | retry last request | UC-ANL-006 (analyzeRebalance) | LOADING | — |
+| workflowStepper | click (step 1→2→3) | client navigation | — | LOADED (step change) | — |
+| confirmExecuteBtn | click | POST rebalance | UC-ANL-008 (executeRebalance) | SUBMITTING → TRADED/ERROR | — |
+| confirmCancelBtn | click | close confirmation | — | LOADED (back to step 2) | — |
 
 ### 4.6 Exceptions
 
 | Exception | Reason | Impact | Alternative |
 |-----------|--------|--------|-------------|
-| (none) | — | — | — |
+| Portfolio Selector in Z-SUB not Z-WORK | Subject selection per R08 | Deviates from some SDL-B examples | Correct per SDL: Subject → Work hierarchy |
+| Three workflow steps in single Z-WORK | Steps share context (same portfolio) | Must visually distinguish steps | Stepper component + conditional L2/L3/Confirmation render |
+| [Huỷ] in Z-CMD is [NAV] not [SEC] | Full-screen back navigation per R23 | Differs from dialog pattern | Consistent with SDL: full-screen NAV left, PRI right |
+| QTV/GD permission constraints on rebalance | BR-ANL-003: only PM/CFO can execute | Execute button disabled for GD | Permission check in enable rule |
 
 ### 4.7 ALGO Mapping
 
@@ -342,38 +393,58 @@ interface ExecutedTrade {
 
 ## §8 Empty / Error states
 
-| State       | UX                                                                                                 |
-|-------------|----------------------------------------------------------------------------------------------------|
-| **Loading** | Skeleton loaders: 3 drift cards + comparison table header + trades table header. No full-screen spinner. |
-| **Empty**   | "Danh mục này đã cân bằng — không có giao dịch nào cần thực hiện." + icon. "Cập nhật Target" vẫn khả dụng. |
-| **Error**   | StatusMessage `#alert` với error dialog. Retry button reloads last request. Portfolio selector stays enabled. |
-| **Traded**  | Success banner "Đã thực hiện N giao dịch thành công" + [Xong] → quay về ANL-001. |
-| **Invalid** | Nếu portfolio rỗng (không có holdings): overlay "Danh mục trống" + hướng dẫn thêm holdings. |
+| State | Trigger | UI Copy (VN) | Action |
+|-------|---------|--------------|--------|
+| LOADING | Initial mount / portfolio change | Skeleton: 3 drift cards + table headers | Skeleton loaders, no full-screen spinner |
+| LOADED | Data received | — | Full render: KPI + tables + workflow stepper |
+| EMPTY (no trades) | Drift analysis returns 0 trades | "✅ Danh mục này đã cân bằng — không có giao dịch nào cần thực hiện." + [Cập nhật Target] | Show in L2 (step 1), hide L3 |
+| EMPTY (no portfolio) | Portfolio has no holdings | "Danh mục trống — vui lòng thêm holdings trước khi rebalance." + [Thêm holdings] | Overlay, disable workflow |
+| ERROR | API/network failure | "Đã xảy ra lỗi khi tải dữ liệu rebalance. [Thử lại]" | Error banner + retry button |
+| VALIDATION_ERROR | Invalid portfolio selection | "Vui lòng chọn danh mục hợp lệ." | Inline error below selector |
+| SUBMITTING | Click [Thực hiện] | Spinner on button, "Đang thực hiện..." | Disable all buttons |
+| TRADED | POST success | "Đã thực hiện {n} giao dịch thành công. Tổng phí: {fee}" + [Xong] | Success banner, [Xong] → ANL-001 |
+| DIRTY | User changed target model | "Target model đã thay đổi — vui lòng tải lại để xem trades mới." | Yellow banner, executeBtn disabled until reload |
+
+> **Responsive behavior (SDL §36B):**
+> - ≥1200px: Full layout as wireframe, side-by-side KPI cards
+> - 768–1199px: KPI cards stack 2+1; tables horizontal scroll; stepper horizontal
+> - <768px: KPI cards stack; stepper becomes vertical; tables → card list; confirmation panel full-width
+>
+> **Accessibility (SDL §36B):**
+> - ARIA labels on icon-only buttons (cancel, updateTarget, execute)
+> - Stepper: `role="tablist"` with `aria-selected` on active step
+> - Tables: `role="grid"` with `aria-rowindex`, `aria-colindex`; status badges have text + icon
+> - Focus order: Z-CMD → Z-SUB (portfolio) → Z-WORK (stepper) → L1 KPIs → L2 Table → L3 Table → Confirmation
+> - Color-blind safe: Over/Under = icon (⚠) + text, not color only; Drift % = signed number with +/−
 
 ## §9 State Machine
 
 ```
-INITIAL ─[portfolio selected]─→ LOADING ─[GET /rebalance]─→ LOADED
+INITIAL ─[portfolio selected]─→ LOADING ─[GET /rebalance]─→ LOADED (Step 1: Drift)
                                                            │
-                                               ┌─[user changes target]─→ DIRTY ─[GET /rebalance]─→ LOADED
+                                               ┌─[user changes target]─→ DIRTY ─[GET /rebalance]─→ LOADED (Step 1)
                                                │
-                                               └─[user clicks "Thực hiện"]─→ SUBMITTING ─[POST /rebalance]─→ TRADED
-                                                                                                       │
-                                                                                        ┌─[fail]─→ ERROR (LOADED) ← [retry]
-                                                                                        └─[success]─→ TRADED (terminal)
+                                               ├─[stepper: Step 2]─→ LOADED (Step 2: Trades)
+                                               │
+                                               └─[stepper: Step 3 / click Thực hiện]─→ CONFIRMATION ─[POST /rebalance]─→ SUBMITTING
+                                                                                                               │
+                                                                                           ┌─[fail]─→ ERROR ← [retry]─→ LOADED
+                                                                                           └─[success]─→ TRADED ─[Xong]─→ ANL-001
 ```
 
-| State       | Trigger                                      | UI Action                                      |
-|-------------|----------------------------------------------|------------------------------------------------|
-| `INITIAL`   | Screen opened, no portfolio selected          | Show portfolio selector, disable action buttons |
-| `LOADING`   | Portfolio selected, fetching rebalance data   | Skeleton loaders for cards + tables            |
-| `LOADED`    | GET /rebalance succeeded                      | Show drift cards, comparison table, trades     |
-| `DIRTY`     | User changed target model                     | Enable "Thực hiện" only after reload to LOADED |
-| `SUBMITTING`| User clicked "Thực hiện"                     | Disable all buttons, show spinner              |
-| `TRADED`    | POST /rebalance succeeded                     | Show success result, enable "Xong"             |
-| `ERROR`     | GET or POST failed                           | Show error message + retry button             |
+| State | Trigger | UI Action |
+|-------|---------|-----------|
+| `INITIAL` | Screen opened, no portfolio selected | Show portfolio selector, disable action buttons |
+| `LOADING` | Portfolio selected, fetching rebalance data | Skeleton loaders for cards + tables |
+| `LOADED (Step 1)` | GET /rebalance succeeded | Show drift cards, comparison table, stepper=1 |
+| `LOADED (Step 2)` | User clicks stepper Step 2 | Show trades table, stepper=2 |
+| `CONFIRMATION` | User clicks stepper Step 3 or [Thực hiện] | Show confirmation panel, stepper=3 |
+| `DIRTY` | User changed target model | Yellow banner, executeBtn disabled until reload |
+| `SUBMITTING` | User confirms in confirmation panel | Disable all, spinner on confirm button |
+| `TRADED` | POST /rebalance succeeded | Success banner, [Xong] button |
+| `ERROR` | GET or POST failed | Error banner + retry button |
 
-**States:** 7 (INITIAL, LOADING, LOADED, DIRTY, SUBMITTING, TRADED, ERROR) — ≥3 required: PASS
+**States:** 9 (INITIAL, LOADING, LOADED_S1, LOADED_S2, CONFIRMATION, DIRTY, SUBMITTING, TRADED, ERROR) — ≥3 required: PASS
 **Transitions:** Documented with arrows (→) above
 
 ## §10 §36A Domain Traceability

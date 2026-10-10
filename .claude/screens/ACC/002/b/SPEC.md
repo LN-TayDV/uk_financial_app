@@ -17,11 +17,15 @@
 
 ## §1. Mục đích
 
-Modal nạp tiền vào tài khoản — cho phép người dùng nhập số tiền, chọn phương thức thanh toán, và xác nhận giao dịch nạp tiền. Hệ thống validate hạn mức hàng ngày, tạo transaction với reference tự động, cập nhật số dư và emit domain event.
+Modal nạp tiền vào tài khoản — cho phép người dùng nhập số tiền, chọn phương thức thanh toán, và xác nhận giao dịch nạp tiền. Hệ thống validate hạn mức hàng ngày (mặc định 500 triệu VND), tạo transaction với reference tự động (format: NAP_YYYYMMDD_XXXX), cập nhật số dư khả dụng và emit domain event `CashDeposited`. Modal được mở từ ACC-001 (danh sách dòng tiền) hoặc ACC-002a (chi tiết tài khoản) khi click nút [PRI Nạp tiền].
 
 ## §2. User Story
 
-> Là **nhà đầu tư**, tôi muốn **nạp tiền vào tài khoản**, để **bổ sung vốn đầu tư**.
+> Là **nhà đầu tư**, tôi muốn **nạp tiền vào tài khoản qua chuyển khoản ngân hàng**, để **bổ sung vốn đầu tư** với reference tự động để hệ thống xử lý tự động.
+
+> Là **nhà đầu tư**, tôi muốn **thấy hạn mức nạp tiền hàng ngày và số dư khả dụng**, để **biết được có thể nạp bao nhiêu**.
+
+> Là **CFO**, tôi muốn **nạp tiền qua thẻ** (nếu được bật), để **có thêm phương thức nạp tiền nhanh**.
 
 ## §3. Điều kiện vào / Deep-link
 
@@ -48,25 +52,25 @@ Modal nạp tiền vào tài khoản — cho phép người dùng nhập số ti
 ### 4.3 ASCII Wireframe
 ```
 ┌─ Z-DLG-BODY ─────────────────────────────────────────────────────────┐
-│ Nạp tiền                                                    ✕      │
+│ Nạp tiền                                                              │
 │                                                                     │
-│ Tài khoản (nhận)                                                  │
-│ [1234567890 - VietinBank          ]                              │
+│ Tài khoản (nhận)                                                    │
+│ [1234567890 - VietinBank          ]                                │
 │                                                                     │
-│ Số tiền nạp *                                                       │
-│ [đ 10.000.000                              ]   [hint: max 500M]     │
+│ Số tiền nạp *                                                        │
+│ [đ ____________________]   [hint: Tối thiểu 10.000 đ • Tối đa 500.000.000 đ/ngày]     │
 │                                                                     │
-│ Phương thức thanh toán *                                            │
+│ Phương thức thanh toán *                                             │
 │ [Chuyển khoản ngân hàng    ▼]                                       │
 │                                                                     │
-│ Nội dung chuyển khoản (auto-generated)                              │
-│ [NAP_20261009_1234                       ]   [Copy]              │
+│ Nội dung chuyển khoản (tự động tạo)                                  │
+│ NAP_20261009_1234                            [Copy]               │
 │                                                                     │
 │ ─────────────────────────────────────────────────────────────────── │
 │ Thông tin chuyển khoản:                                            │
-│   Ngân hàng: VietinBank                                            │
-│   STK: 1234567890           [Copy]                                 │
-│   ND: NAP_20261009_1234     [Copy]                                 │
+│   Ngân hàng: VietinBank                    [Copy]                  │
+│   STK: 1234567890                        [Copy]                  │
+│   Nội dung: NAP_20261009_1234           [Copy]                  │
 │                                                                     │
 │ ⚠ Lưu ý: Vui lòng ghi đúng nội dung để hệ thống tự động xử lý.    │
 ├─ Z-DLG-CMD ─────────────────────────────────────────────────────────┤
@@ -74,16 +78,46 @@ Modal nạp tiền vào tài khoản — cho phép người dùng nhập số ti
 └─────────────────────────────────────────────────────────────────────┘
 ```
 
+**Validation Error State (inline):**
+```
+Số tiền nạp *                                                        
+[đ ____________________] ❌ Số tiền phải lớn hơn 0                    
+[hint: Tối thiểu 10.000 đ • Tối đa 500.000.000 đ/ngày]              
+```
+
+**Error State (API failure - toast + inline):**
+```
+┌─ Toast ────────────────────────────────────────────────────────────┐
+│ ⚠ Đã xảy ra lỗi khi nạp tiền.  [Thử lại]                           │
+└────────────────────────────────────────────────────────────────────┘
+```
+
+**Success State (user must dismiss):**
+```
+┌─ Z-DLG-BODY ─────────────────────────────────────────────────────────┐
+│ ✅ Nạp tiền thành công                                               │
+│                                                                     │
+│ Mã giao dịch: TXN_20261009_ABCD                                     │
+│ Số tiền: 10.000.000 đ                                               │
+│ Phí: 0 đ                                                            │
+│ Số dư mới: 150.000.000 đ                                           │
+│ Thời gian: 2026-10-09 14:30:25                                      │
+│                                                                     │
+├─ Z-DLG-CMD ─────────────────────────────────────────────────────────┤
+│ [PRI Đóng]                                                          │
+└─────────────────────────────────────────────────────────────────────┘
+```
+
 ### 4.4 Slot Sheet
 | Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule (R36-R39) |
 |------|------|-------|----------|------------------|------------------------|
 | modalTitle | Z-DLG-BODY | display | ✓ | M | always |
-| closeBtn | Z-DLG-BODY | [SEC] | — | S | always |
 | accountDisplay | Z-DLG-BODY | display | — | M | always |
-| amountInput | Z-DLG-BODY | [__] | ✓ | M | IDLE |
-| amountHint | Z-DLG-BODY | hint | — | S | always |
+| amountInput | Z-DLG-BODY | [______] | ✓ | M | IDLE |
+| amountHint | Z-DLG-BODY | hint | — | M | always |
+| amountError | Z-DLG-BODY | inline error | — | M | Validation fail |
 | paymentMethodSelect | Z-DLG-BODY | [▼____] | ✓ | M | IDLE |
-| referenceDisplay | Z-DLG-BODY | [______] | — | M | always |
+| referenceDisplay | Z-DLG-BODY | display (mono) | — | M | always |
 | referenceCopyBtn | Z-DLG-BODY | [SEC] | — | S | always |
 | bankInfoPanel | Z-DLG-BODY | panel | — | L | always |
 | bankNameCopyBtn | Z-DLG-BODY | [SEC] | — | S | always |
@@ -92,6 +126,12 @@ Modal nạp tiền vào tài khoản — cho phép người dùng nhập số ti
 | noteText | Z-DLG-BODY | display | — | M | always |
 | cancelBtn | Z-DLG-CMD | [SEC] | ✓ | S | always |
 | confirmBtn | Z-DLG-CMD | [PRI] | ✓ | S | amount valid + paymentMethod selected |
+| successState | Z-DLG-BODY | display | — | L | SUCCESS |
+| successCloseBtn | Z-DLG-CMD | [PRI] | — | S | SUCCESS |
+| errorToast | Z-DLG-BODY | toast | — | L | ERROR |
+| errorRetryBtn | errorToast | [SEC] | — | S | ERROR |
+
+> **Rationale (SDL R10/R34):** Amount input dùng `[______]` (MEDIUM) vì số tiền VND có thể lớn (hàng trăm triệu). Reference display là read-only mono text, không phải input. Success state có nút [Đóng] duy nhất (PRI) - user tự quyết định khi đóng (không auto-dismiss), tuân thủ R34 (Setting dialog: BODY → Fields → [PRI Save] [Cancel]). Error toast có nút [Thử lại] để retry mà không đóng modal.
 
 ### 4.5 Binding Sheet
 | Slot | Event | App Operation | Domain Operation | Next UI State | Message |
@@ -103,12 +143,17 @@ Modal nạp tiền vào tài khoản — cho phép người dùng nhập số ti
 | accountNumberCopyBtn | click | clipboard | — | IDLE | — |
 | referenceCopyBtn2 | click | clipboard | — | IDLE | — |
 | confirmBtn | click | POST /api/accounts/:id/deposit | ALGO-005 executeDeposit | PROCESSING → SUCCESS/ERROR | ACC002B_18/16/17 |
-| cancelBtn / closeBtn | click | close modal | — | CLOSED | — |
+| cancelBtn | click | close modal | — | CLOSED | — |
+| successCloseBtn | click | close modal | — | CLOSED | — |
+| errorRetryBtn | click | POST /api/accounts/:id/deposit | ALGO-005 executeDeposit | PROCESSING → SUCCESS/ERROR | ACC002B_18/16/17 |
 
 ### 4.6 Exceptions
 | Exception | Reason | Impact | Alternative |
 |-----------|--------|--------|-------------|
-| None | Standard SDL-G dialog | — | — |
+| No header close button (✕) | SDL-G pattern: Z-DLG-BODY + Z-DLG-CMD only; close via [Hủy] in Z-DLG-CMD | Differs from web modal conventions | Consistent with SDL: dialog commands only in footer |
+| Success state not auto-dismiss | Accessibility: user must acknowledge success; auto-dismiss violates WCAG 2.2.1 | User must click [Đóng] | Better for screen readers and users needing more time |
+| Amount input width `[______]` | VND amounts up to 500M (9 digits + formatting) | Wider than standard `[__]` | Per R10: money = MEDIUM/LONG width |
+| Reference as display not input | Auto-generated, read-only | Cannot edit reference | Prevents user error; copy buttons provided |
 
 ### ALGO Mapping in Wireframe
 | Wireframe Element | ALGO Source | DTO Output Field |
@@ -128,27 +173,27 @@ Modal nạp tiền vào tài khoản — cho phép người dùng nhập số ti
 | accountId | Tài khoản | Display (read-only) | — | M | `Account.accountNumber` | — |
 | amount | Số tiền nạp | Input (VND format) | ✓ | M | `DepositRequestVO.amount` | UC-ACC-002b |
 | paymentMethod | Phương thức TT | Select | ✓ | M | `DepositRequestVO.paymentMethod` | UC-ACC-002b |
-| reference | Nội dung CK | Display (auto-copy) | — | M | `DepositRequestVO.reference` | — |
+| reference | Nội dung CK | Display (auto-copy, mono) | — | M | `DepositRequestVO.reference` | — |
 | bankInfo | Thông tin CK | Display panel | — | L | `AccountSummary` | — |
 
 ### 5.1 Enum — PaymentMethod
 | Value | Label VN | Label EN | Notes |
 |-------|----------|----------|-------|
-| `BANK_TRANSFER` | Chuyển khoản ngân hàng | Bank Transfer | |
-| `CARD` | Thẻ | Card | |
+| `BANK_TRANSFER` | Chuyển khoản ngân hàng | Bank Transfer | Default, always available |
+| `CARD` | Thẻ | Card | Conditional (feature flag) |
 
 ### 5.2 Enum — TransactionStatus
 | Value | Label VN | Label EN | Notes |
 |-------|----------|----------|-------|
-| `PENDING` | Đang xử lý | Pending | |
-| `PROCESSING` | Đang xử lý | Processing | |
-| `COMPLETED` | Hoàn thành | Completed | |
-| `FAILED` | Thất bại | Failed | |
+| `PENDING` | Đang xử lý | Pending | Initial state |
+| `PROCESSING` | Đang xử lý | Processing | API in-flight |
+| `COMPLETED` | Hoàn thành | Completed | Success |
+| `FAILED` | Thất bại | Failed | Error |
 
 ### 5.3 Enum — TransactionType
 | Value | Label VN | Label EN | Notes |
 |-------|----------|----------|-------|
-| `DEPOSIT` | Nạp tiền | Deposit | |
+| `DEPOSIT` | Nạp tiền | Deposit | Cash inflow |
 
 ## §6. Actions
 
@@ -213,42 +258,55 @@ interface AccountSummary {
 | State | Trigger | UI Copy (VN) | Action |
 |-------|---------|--------------|--------|
 | IDLE | Modal opened | Form pre-filled with account info (ACC002B_1) | Form visible, fields editable |
-| Validation error | Invalid amount/method | Inline error below field (ACC002B_13/14/15) | Field highlighted, confirm disabled |
+| VALIDATION_ERROR | Invalid amount/method | Inline error below field (ACC002B_13/14/15) | Field highlighted, confirm disabled |
 | PROCESSING | Click [PRI Xác nhận] | Spinner on button, "Đang xử lý..." (ACC002B_18) | Form locked, API in-flight |
-| SUCCESS | API returns success | Success view: "Nạp tiền thành công" (ACC002B_16) + details | Auto-dismiss 3s → CLOSED |
-| ERROR | API fails | Error toast: "Đã xảy ra lỗi khi nạp tiền" (ACC002B_17) | Modal stays open, retry enabled |
+| SUCCESS | API returns success | Success view with transaction details (ACC002B_16) | [Đóng] button (PRI), user must dismiss |
+| ERROR | API fails | Toast: "Đã xảy ra lỗi khi nạp tiền" (ACC002B_17) + [Thử lại] | Modal stays open, retry via toast button |
 
-> **Note:** Modal không có empty state (luôn có form fields). Error state = inline validation errors + optional toast.
+> **Note:** Modal không có empty state (luôn có form fields). Error state = inline validation errors + toast with retry. Success state KHÔNG auto-dismiss (accessibility) - user click [Đóng] để đóng modal.
 
 ## §9. State Machine
 
 ```
-CLOSED ──(open from parent)──► IDLE ──(click Xác nhận)──► PROCESSING
-                                                                │
-                                           ┌───────────────────┘
-                                           ▼
-                                    SUCCESS ──(3s)──► CLOSED
-                                    ERROR ◄────────────────────┘
+CLOSED ──(open from parent)──► IDLE ──(click Xác nhận, valid)──► PROCESSING
+    ▲                                                              │
+    │                                                              │
+    │                                        ┌─────────────────────┘
+    │                                        ▼
+    │                                 SUCCESS ──(click Đóng)──► CLOSED
+    │                                        │
+    │                                        └─(no auto-dismiss)────┘
+    │
+    ├──────────────(click Hủy/Esc)──────────┤
+    │                                       │
+    └─────────(validation error)────────────┘
+                IDLE (inline error)
+
+PROCESSING ──(API success)──► SUCCESS
+PROCESSING ──(API fail)──► ERROR (toast) ──[Thử lại]──► PROCESSING
+IDLE ──(validation error)──► IDLE (inline error, confirm disabled)
 ```
 
 **States:**
 - `CLOSED`: Modal not visible
-- `IDLE`: Modal opened, form visible, fields editable
+- `IDLE`: Modal opened, form visible, fields editable (may show inline validation errors)
 - `PROCESSING`: Spinner on button, form locked
-- `SUCCESS`: Success view (checkmark + details)
-- `ERROR`: Inline errors / toast error
+- `SUCCESS`: Success view with transaction details, [Đóng] button
+- `ERROR`: Toast error with [Thử lại] button (not a separate modal state)
 
 **Transitions:**
 
 | From | Event | To | Side Effects |
 |------|-------|----|--------------|
 | CLOSED | Parent clicks "Nạp tiền" | IDLE | Open modal, pre-fill account info, generate reference |
-| IDLE | Click [PRI Xác nhận] | PROCESSING | Validate, fire POST /api/accounts/:id/deposit |
-| PROCESSING | API success | SUCCESS | Show success state with transaction details |
-| PROCESSING | API failure | ERROR | Show error toast, keep modal open |
-| SUCCESS | Auto-dismiss (3s) | CLOSED | Close modal, refresh parent |
-| ERROR | Fix input / retry | IDLE | Clear error, re-enable confirm |
-| IDLE | Click [Hủy] / ✕ / Esc | CLOSED | Close modal |
+| IDLE | Click [PRI Xác nhận], valid | PROCESSING | Validate, fire POST /api/accounts/:id/deposit |
+| IDLE | Click [PRI Xác nhận], invalid | IDLE | Show inline error, confirm disabled |
+| IDLE | Click [Hủy] / Esc | CLOSED | Close modal |
+| PROCESSING | API success | SUCCESS | Show success view with transaction details |
+| PROCESSING | API failure | ERROR | Show error toast with [Thử lại] |
+| SUCCESS | Click [Đóng] | CLOSED | Close modal, refresh parent |
+| ERROR | Click [Thử lại] | PROCESSING | Retry deposit API call |
+| ERROR | Fix input / close toast | IDLE | Clear error, re-enable confirm |
 
 ## §10. §36A — Domain Traceability
 
