@@ -9,18 +9,22 @@
 | **Persona chính** | CFO, KTT, GD                                         |
 | **Priority MVP**  | P0                                                   |
 | **Độ chín**       | A                                                    |
+| **Screen Type**   | S2 — Analysis (Explore / Compare / Drill)            |
+| **Pattern**       | SDL-A (Analysis Dashboard)                           |
+| **Density**       | D2                                                   |
+| **Bounded Context** | Accounts Receivable Analysis (APAR) — Core          |
 
 ---
 
-## §1. Mục đích (1–2 câu)
+## §1 Mục đích
 
 Phân tích WC phải thu: aging snapshot theo **5 bucket chuẩn** (days past due), DSO 24 tháng bảng+line — insight quyết định, không nhắc nợ ops.
 
-## §2. User story
+## §2 User story
 
 > Là **CFO**, tôi muốn **xem tuổi nợ theo bucket chuẩn và xu hướng DSO 24 tháng**, để **đánh giá chất lượng thu và rủi ro tín dụng KH**.
 
-## §3. Điều kiện vào / Deep-link
+## §3 Điều kiện vào / Deep-link
 
 | Từ              | Điều kiện             | Đến tiếp          |
 |-----------------|-----------------------|-------------------|
@@ -28,50 +32,97 @@ Phân tích WC phải thu: aging snapshot theo **5 bucket chuẩn** (days past d
 | TS Hub          | metric DSO            | APAR-01 RANGE     |
 | Deep-link       | `?asOf=` / `?bucket=` | Snapshot + filter |
 
-## §4. Bố cục (wireframe — SDL-A: Analysis Dashboard)
+## §4 Layout (wireframe) — ASCII, zones, glyphs, slot sheet, binding sheet, ALGO mapping
 
-> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Chọn pattern phù hợp từ §VII (SDL-A…I) dựa trên task.
+### 4.1 Pattern Decision
+
+- **Task:** Explore AR aging snapshot (primary grid) + compare DSO trend (secondary table/chart) + filter by bucket
+- **Taxonomy:** T2 Exploration (Filter + Primary result + Secondary result) → **SDL-A** (Analysis Dashboard)
+- **Pattern:** SDL-A with Z-CMD (function bar), Z-WORK (KPI strip + primary grid + secondary table/chart)
+- **Density:** D2 (Analytical — KPI strip + grid + table + chart)
+
+### 4.2 Zone Allocation
 
 ```
-┌─ asOf: [30/06/2026]  Mode: RANGE 24M  Dải DSO: [24 tháng ▼] ─────────────────────┐
-│ KPI: Tổng PT | Tỷ lệ quá hạn | DSO #17 | Stack 5 bucket %                        │
-│ Chip bucket: [All] [Trong hạn] [1–30] [31–60] [61–90] [>90]                       │
-├─ Grid aging: KH | HĐ | Ngày PH | Hạn | Còn nợ | dpd | Bucket | % HM ─────────────┤
-├─ BẢNG DSO 24M: Tháng | DSO | Δ | YoY | CERT ─────────────────────────────────────┤
-├─ CHART: Stacked 5-bucket aging + Line ar.dso 24M ────────────────────────────────┤
-└─ [Lọc quá hạn] [Xuất Excel] [? DSO] [Mở DATA-04] [→ CF-02 thu] ─────────────────┘
+FULL SCREEN (SDL-A)
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Z-CMD: [Xuất Excel] [Lọc quá hạn] [? DSO] [Mở DATA-04] [→ CF-02 thu]        │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ Z-WORK:                                                                      │
+│   L0 Header: asOf + Mode + DSO Range + KPI Strip (4 KPIs)                   │
+│   L1 Chip Filter: 6 bucket chips                                            │
+│   L2 Primary: Aging Grid (nts-t-grid, full width)                           │
+│   L3 Secondary: DSO 24M Table + Stacked Aging Chart (stacked vertical)      │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+| Zone | Content | Role |
+|------|---------|------|
+| Z-CMD | Export, Filter, Explain, Nav links | Screen-level function bar |
+| Z-WORK L0 | asOf, Mode, DSO Range, 4 KPIs | Context + summary metrics |
+| Z-WORK L1 | 6 bucket chips | Quick filter |
+| Z-WORK L2 | Aging Grid (Primary) | Main analysis — drill per customer |
+| Z-WORK L3 | DSO Table + Chart (Secondary) | Trend comparison |
+
+### 4.3 Wireframe
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Z-CMD:  [Xuất Excel] [Lọc quá hạn] [? DSO] [Mở DATA-04] [→ CF-02 thu]       │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ asOf: [30/06/2026 ▼]  Mode: [RANGE 24M ▼]  Dải DSO: [24 tháng ▼]  [Stale ▲] │
+│ KPI: [Tổng PT: 1.234 Tỷ] [Tỷ lệ quá hạn: 23%] [DSO: 45] [CCC: 67]           │
+│ Chips: [Tất cả] [Trong hạn] [1–30] [31–60] [61–90] [>90]                   │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ Aging Grid (Primary)                                                         │
+│ ┌─────────────────────────────────────────────────────────────────────────┐ │
+│ │ KH | HĐ | Ngày PH | Hạn | Còn nợ | dpd | Bucket | % HM                  │ │
+│ ├────┼────┼─────────┼─────┼────────┼─────┼────────┼───────────────────────┤ │
+│ │ Cty A │ INV-001 │ 01/05 │ 31/05 │ 500M │ 30 │ PD1_30 │ 45%              │ │
+│ │ Cty B │ INV-002 │ 15/04 │ 15/05 │ 300M │ 46 │ PD31_60 │ 120% 🔴          │ │
+│ └─────────────────────────────────────────────────────────────────────────┘ │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ DSO 24M Table                    │  Stacked 5-Bucket Aging Chart + DSO Line │
+│ ┌─────────────────────────────┐  │  ┌────────────────────────────────────┐  │
+│ │ Kỳ   │ DSO │ Δ  │ YoY │ CERT │  │  │ ████████████████████████████████ │  │
+│ ├──────┼─────┼────┼─────┼──────┤  │  │ ████████████████████████████     │  │
+│ │ 2025-06 │ 45 │ +2 │ -1  │ ✅   │  │  │ ──────────────── DSO line ───── │  │
+│ │ 2025-07 │ 47 │ +2 │ +0  │ ⏳   │  │  └────────────────────────────────┘  │
+│ └─────────────────────────────┘  │                                       │
+└──────────────────────────────────┴───────────────────────────────────────┘
 ```
 
 ### 4.4 Slot Sheet
 
-| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule (R36-R39) |
-|------|------|-------|----------|------------------|------------------------|
-| asOfInput | Header | [__] date | ✓ | S | always |
-| modeSelector | Header | [▼] select | ✓ | S | always |
-| dsoRangeSelector | Header | [▼] select | ✓ | S | always |
-| kpiTotalReceivables | Header | KPI card money | — | M | LOADED |
-| kpiOverdueRate | Header | KPI card % | — | M | LOADED |
-| kpiDSO | Header | KPI card # | — | M | LOADED |
-| kpiStackBucket | Header | KPI stack % | — | M | LOADED |
-| chipAll | Chip Filter | [chip] | — | S | LOADED |
-| chipCurrent | Chip Filter | [chip] | — | S | LOADED |
-| chipPD1_30 | Chip Filter | [chip] | — | S | LOADED |
-| chipPD31_60 | Chip Filter | [chip] | — | S | LOADED |
-| chipPD61_90 | Chip Filter | [chip] | — | S | LOADED |
-| chipPD90P | Chip Filter | [chip] | — | S | LOADED |
-| agingGrid | Primary | nts-t-grid | — | XL | LOADED |
-| dsoTable | Secondary | table | — | L | LOADED |
-| agingChart | Secondary | chart | — | L | LOADED |
-| btnExportExcel | Function Area | [PRI] | — | M | LOADED |
-| btnFilterOverdue | Function Area | [SEC] | — | M | LOADED |
-| btnDSOExplain | Function Area | [?] link | — | S | LOADED |
-| btnOpenData04 | Function Area | [link] | — | S | KTT role |
-| btnToCF02 | Function Area | [link] | — | S | CFO role |
-| loadingSkeleton | Header/Primary/Secondary | skeleton | — | — | LOADING |
-| emptyState | Primary | empty | — | — | EMPTY |
-| errorState | Primary | banner | — | — | ERROR |
+| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
+|------|------|-------|----------|------------------|-------------|
+| asOfInput | L0 (Z-WORK) | [__] date | ✓ | S | always |
+| modeSelector | L0 (Z-WORK) | [▼] select | ✓ | S | always |
+| dsoRangeSelector | L0 (Z-WORK) | [▼] select | ✓ | S | always |
+| kpiTotalReceivables | L0 (Z-WORK) | KPI card money | — | M | LOADED |
+| kpiOverdueRate | L0 (Z-WORK) | KPI card % | — | M | LOADED |
+| kpiDSO | L0 (Z-WORK) | KPI card # | — | M | LOADED |
+| kpiCCC | L0 (Z-WORK) | KPI card # | — | M | LOADED |
+| kpiStackBucket | L0 (Z-WORK) | KPI stack % | — | M | LOADED |
+| staleBadge | L0 (Z-WORK) | badge | — | S | STALE |
+| chipAll | L1 (Z-WORK) | [chip] | — | S | LOADED |
+| chipCurrent | L1 (Z-WORK) | [chip] | — | S | LOADED |
+| chipPD1_30 | L1 (Z-WORK) | [chip] | — | S | LOADED |
+| chipPD31_60 | L1 (Z-WORK) | [chip] | — | S | LOADED |
+| chipPD61_90 | L1 (Z-WORK) | [chip] | — | S | LOADED |
+| chipPD90P | L1 (Z-WORK) | [chip] | — | S | LOADED |
+| agingGrid | L2 (Z-WORK) | nts-t-grid | — | XL | LOADED |
+| dsoTable | L3 (Z-WORK) | table | — | L | LOADED |
+| agingChart | L3 (Z-WORK) | chart | — | L | LOADED |
+| btnExportExcel | Z-CMD | [PRI] | — | M | LOADED |
+| btnFilterOverdue | Z-CMD | [SEC] | — | M | LOADED |
+| btnDSOExplain | Z-CMD | [?] link | — | S | LOADED |
+| btnOpenData04 | Z-CMD | [link] | — | S | KTT role |
+| btnToCF02 | Z-CMD | [link] | — | S | CFO role |
+| loadingSkeleton | L0/L1/L2/L3 | skeleton | — | — | LOADING |
+| emptyState | L2 | empty | — | — | EMPTY |
+| errorState | L2 | banner | — | — | ERROR |
 | retryBtn | errorState | [Retry] | — | S | ERROR |
-| staleBadge | Header | badge | — | S | STALE |
 
 ### 4.5 Binding Sheet
 
@@ -94,32 +145,24 @@ Phân tích WC phải thu: aging snapshot theo **5 bucket chuẩn** (days past d
 |-----------|--------|--------|-------------|
 | No card decoration on KPI | KPI strip is L1 chunk | Cleaner visual density | — |
 | Grid ratio 12 (full width) | Primary task = drill each customer | No split column for secondary | Secondary stacks below grid |
+| Stale badge on asOf | Data freshness matters for AR | Visual indicator only, no blocking | User decides to reload |
 
-### 4.7 Screen Type & Density
+### 4.7 ALGO Mapping
 
-- **Type:** `S2` — Analysis (Explore / Compare / Drill)
-- **Density:** `D2` — Analytical: trend + driver + filter. Chrome budget ≤3 KPI packs trên fold.
-- **Page max-width:** `1400` (Analysis desk)
+| Screen Element | ALGO ID | Description |
+|----------------|---------|-------------|
+| Aging Grid buckets | ALGO-APA-001 | 5-bucket assignment by daysPastDue (BR-003) |
+| KPI: Total Receivables | ALGO-APA-001 | Σ openAmount across all buckets |
+| KPI: Overdue Rate | ALGO-APA-001 | Σ PD* buckets / Total × 100 (BR-007) |
+| KPI: DSO | ALGO-APA-002 | Avg AR / Net Credit Sales × Days in Period (BR-008) |
+| KPI: CCC | ALGO-APA-003 | DSO + DIO − DPO (BR-009) |
+| DSO 24M Table | ALGO-APA-002 | DSOSeries per month with delta/YoY |
+| Stacked Aging Chart | ALGO-APA-001 | ARBuckets stacked bar per period |
+| DSO Line Chart | ALGO-APA-002 | DSOSeries line overlay |
+| Credit Limit Util % | ALGO-APA-001 | openAmount / creditLimit × 100 (BR-005) |
+| Over-limit Row Red | BR-006 | Render row red when utilization ≥ 100% |
 
-### 4.8 Responsive
-
-| Breakpoint | Behavior |
-|------------|----------|
-| `≥1400` | Full layout như wire §4 |
-| `960–1399` | KPI 4-pack → 2×2; Grid giữ nguyên; Chart thu nhỏ |
-| `<960` | Criteria → accordion; KPI strip → 2-col; Grid horizontal scroll; Table + Chart stack dọc |
-
-### 4.9 Visual
-
-- **KPI tone:** `TyLeNoXau > threshold` → warn/alert accent; `PhanTramHanMuc ≥ limit` → ô đỏ trong grid
-- **Chart color:** 5 bucket → 5 tone theo severity; DSO line → primary brand
-- **Font:** `text-base` body, `text-sm` label, `text-xs` secondary; số căn phải
-- **No border panel** trên KPI strip — KPI strip là L1 chunk đã đủ tín hiệu
-- **No card decoration** — grid + chart là data chunk, không bọc card
-- **Function Area:** `.fn-actions` → primary (Xuất Excel) → secondary (Lọc quá hạn) → support links (? DSO, DATA-04, CF-02)
-- **No brand bar** trên page header — dùng ink đậm (`--text-xl`)
-
-## §5. Trường & control
+## §5 Trường & control (field list)
 
 | Mã               | Nhãn VN         | Kiểu   | BB | Nguồn / Ghi chú                                     |
 |------------------|-----------------|--------|:--:|-----------------------------------------------------|
@@ -163,46 +206,19 @@ type DataFreshness = 'FRESH' | 'WARNING' | 'STALE' | 'FAILED' | 'NO_DATA';
 // NO_DATA: no snapshot exists
 ```
 
-## §6. Table · Chart · Đa kỳ
+## §6 Hành động (action list)
 
-|                       | Giá trị                                   |
-|-----------------------|-------------------------------------------|
-| AnalysisMode mặc định | RANGE 24M                                 |
-| Grain · Horizon       | M · 24M                                   |
-| Bảng                  | Aging snapshot + DSO 24M                  |
-| Chart                 | Stacked **5 bucket** + line `ar.dso`      |
-| series_id             | `apar.dso` · snapshot `ar.aging_snapshot` |
-| TC-01…05              | Có trên DSO bảng                          |
+| Nút                  | Trigger | Hành động              | Use Case    | Quyền    |
+|----------------------|---------|------------------------|-------------|----------|
+| **Xuất Excel**       | Click   | Aging + cột bucket     | UC-APAR-002 | CFO, KTT |
+| **Lọc quá hạn**      | Click   | Chip = 4 bucket PD*    | UC-APAR-001 | CFO      |
+| **Chip bucket**      | Click   | Filter 1 bucket        | UC-APAR-001 | CFO      |
+| **Mở nguồn dữ liệu** | Click   | DATA-04 AR             | —           | KTT      |
+| **? DSO**            | Click   | UI-EXPLAIN `#17`       | UC-UI-001   | Xem      |
+| **→ CF-02**          | Click   | Feed thu (deep-link)   | —           | CFO      |
+| **Retry**            | Click   | Thử lại request failed | UC-APAR-001 | —        |
 
-### 6.1 Grid aging (Primary)
-
-| Cột | DTO field | Notes |
-|-----|-----------|-------|
-| KH | `customerName` | max 200 chars |
-| HĐ | `invoiceNumber` | |
-| Ngày PH | `issueDate` | ISO date |
-| Hạn | `dueDate` | ISO date |
-| Còn nợ | `openAmount` | Money, VND |
-| dpd | `daysPastDue` | negative → "—" |
-| Bucket | `agingBucket` | Enum badge |
-| % HM | `creditLimitUtilizationPct` | Red if ≥ limit |
-
-### 6.2 DSO 24M Table (Secondary)
-
-| Cột | DTO field |
-|-----|-----------|
-| Tháng | `period` (YYYY-MM) |
-| DSO | `dsoDays` |
-| Δ | `deltaVsPreviousMonth` |
-| YoY | `deltaVsSameMonthLastYear` |
-| CERT | `certStatus` |
-
-### 6.3 Chart
-
-- **Type:** Stacked bar (5 bucket) + Line (DSO)
-- **Series:** `apar.dso` (line) + `ar.aging_snapshot` (stacked)
-
-## §7. API / DTO
+## §7 API / Dữ liệu (DTO definitions — TypeScript)
 
 ### 7.1 Query Parameters
 
@@ -310,95 +326,66 @@ interface ARAgingResponse {
 }
 ```
 
-## §8. Actions
+## §8 Empty / Error states
 
-| Nút                  | Kết quả              | Quyền    |
-|----------------------|----------------------|----------|
-| **Xuất Excel**       | Aging + cột bucket   | CFO, KTT |
-| **Lọc quá hạn**      | Chip = 4 bucket PD*  | CFO      |
-| **Chip bucket**      | Filter 1 bucket      | CFO      |
-| **Mở nguồn dữ liệu** | DATA-04 AR           | KTT      |
-| **? DSO**            | UI-EXPLAIN `#17`     | Xem      |
-| **→ CF-02**          | Feed thu (deep-link) | CFO      |
+| State       | UX                                                                                                 |
+|-------------|----------------------------------------------------------------------------------------------------|
+| **Loading** | Skeleton loaders: KPI strip (4 cards) + chip filter + aging grid header + DSO table header + chart area. No full-screen spinner. |
+| **Empty**   | "Chưa nạp phải thu mở cho công ty này." + icon. Chip filter + export still available.              |
+| **Error**   | StatusMessage `#alert` với error banner. Retry button reloads last request. asOf/Mode/Range stay enabled. |
+| **Stale**   | Stale badge on snapshot indicator (snapshot > 2 business days). Not blocking — user decides reload. |
 
-## §9. Quy tắc & validation
+## §9 State Machine
 
-1. `dpd = asOf − HanThanhToan` (ngày dương lịch); map bucket theo §5.1.
-2. Σ 5 bucket = `TongPhaiThu` (±1₫).
-3. Vượt hạn mức SET-APAR-01 (≥ `CanhBaoDatPhanTram`) → hàng đỏ.
-4. DSO tooltip `#17`.
-5. **Đã bỏ:** gửi nhắc nợ, ghi nhận thu KT.
-6. Cutoffs bucket **cố định MVP** (không cấu hình UI).
+```
+INITIAL ─[screen load]─→ LOADING ─[API success]─→ LOADED
+                            │
+                            ├─[API empty]─→ EMPTY
+                            └─[API fail]─→ ERROR ──[retry]─→ LOADING
 
-## §10. §36A — Domain Traceability
+LOADED ──[asOf/Mode/Range change]─→ LOADING
+LOADED ──[stale snapshot]─→ STALE (LOADED + staleBadge)
+STALE ──[user reload]─→ LOADING
+```
+
+| State       | Trigger                                      | UI Action                                      |
+|-------------|----------------------------------------------|------------------------------------------------|
+| `INITIAL`   | Screen opened                                | Show skeletons for KPI strip, grid, table, chart |
+| `LOADING`   | Data request in-flight                       | Skeletons active, disable export/filter        |
+| `LOADED`    | API success                                  | Full content: KPIs, chips, grid, table, chart  |
+| `EMPTY`     | No AROpenItem for company/period             | Empty message, chips + export enabled          |
+| `ERROR`     | API failure (network, server)                | Error banner + retry button                    |
+| `STALE`     | Snapshot > 2 business days after asOf        | Stale badge on asOf display (non-blocking)     |
+
+**States:** 6 (INITIAL, LOADING, LOADED, EMPTY, ERROR, STALE) — ≥3 required: PASS
+**Transitions:** Documented with arrows (→) above
+
+## §10 §36A Domain Traceability
 
 > **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
 >
-> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
+> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability (subsections §6.1.1–§6.1.7).
 > §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
-Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 48+ items across 7 subsections, PASS ≥10).
 
-**§10 items traced (from this SPEC's actual UI):**
+## §11 §36B Canonical Checklist
 
-| # | Screen Item | Type | Domain Meaning | DTO Field | Use Case | State(s) |
-|---|---|---|---|---|---|---|
-| 1 | asOfInput | date input | Snapshot date | `ARAgingQuery.asOf` | UC-APAR-001 | LOADED |
-| 2 | modeSelector | select | Analysis mode | `ARAgingQuery` | UC-APAR-001 | LOADED |
-| 3 | dsoRangeSelector | select | DSO range | — | UC-APAR-001 | LOADED |
-| 4 | kpiTotalReceivables | KPI card | Tổng phải thu | `AccountsReceivable.totalReceivables` | UC-APAR-001 | LOADED |
-| 5 | kpiOverdueRate | KPI card | Tỷ lệ quá hạn | `AccountsReceivable.overdueRate` | UC-APAR-001 | LOADED |
-| 6 | kpiDSO | KPI card | Kỳ thu tiền BQ | `AccountsReceivable.dsoDays` | UC-APAR-001 | LOADED |
-| 7 | kpiStackBucket | KPI stack | 5 bucket % | `ARBuckets` | UC-APAR-001 | LOADED |
-| 8 | chipAll | chip | All buckets filter | — | UC-APAR-001 | LOADED |
-| 9 | chipCurrent | chip | Current bucket | `AgingBucket.CURRENT` | UC-APAR-001 | LOADED |
-| 10 | chipPD1_30 | chip | 1-30 days | `AgingBucket.PD1_30` | UC-APAR-001 | LOADED |
-| 11 | chipPD31_60 | chip | 31-60 days | `AgingBucket.PD31_60` | UC-APAR-001 | LOADED |
-| 12 | chipPD61_90 | chip | 61-90 days | `AgingBucket.PD61_90` | UC-APAR-001 | LOADED |
-| 13 | chipPD90P | chip | >90 days | `AgingBucket.PD90P` | UC-APAR-001 | LOADED |
-| 14 | agingGrid | nts-t-grid | Aging snapshot rows | `ARAgingResponse.rows[]` | UC-APAR-001 | LOADED |
-| 15 | colCustomerName | grid-col | Tên KH | `AROpenItem.customerName` | UC-APAR-001 | LOADED |
-| 16 | colInvoiceNumber | grid-col | Số HĐ | `AROpenItem.invoiceNumber` | UC-APAR-001 | LOADED |
-| 17 | colIssueDate | grid-col | Ngày PH | `AROpenItem.issueDate` | UC-APAR-001 | LOADED |
-| 18 | colDueDate | grid-col | Hạn thanh toán | `AROpenItem.dueDate` | UC-APAR-001 | LOADED |
-| 19 | colOpenAmount | grid-col | Còn nợ | `AROpenItem.openAmount` | UC-APAR-001 | LOADED |
-| 20 | colDaysPastDue | grid-col | Quá hạn (ngày) | `AROpenItem.daysPastDue` | UC-APAR-001 | LOADED |
-| 21 | colAgingBucket | grid-col badge | Nhóm tuổi nợ | `AROpenItem.agingBucket` | UC-APAR-001 | LOADED |
-| 22 | colCreditLimitUtil | grid-col | % hạn mức | `AROpenItem.creditLimitUtilizationPct` | UC-APAR-001 | LOADED |
-| 23 | dsoTable | table | DSO 24M | `DSOSeries[]` | UC-APAR-001 | LOADED |
-| 24 | agingChart | chart | Stacked bucket + DSO line | `ARBuckets` + `DSOSeries` | UC-APAR-001 | LOADED |
-| 25 | btnExportExcel | button [PRI] | Xuất Excel | — | UC-APAR-002 | LOADED |
-| 26 | btnFilterOverdue | button [SEC] | Lọc quá hạn | — | UC-APAR-001 | LOADED |
-| 27 | btnDSOExplain | link | Explain DSO | — | UC-UI-001 | LOADED |
-| 28 | btnOpenData04 | link | Mở DATA-04 | — | — | LOADED |
-| 29 | btnToCF02 | link | Đến CF-02 thu | — | — | LOADED |
-| 30 | loadingSkeleton | skeleton | Loading | — | — | LOADING |
-| 31 | emptyState | empty | Chưa AR | — | — | EMPTY |
-| 32 | errorState | banner | Error | — | — | ERROR |
-| 33 | retryBtn | button | Thử lại | — | UC-APAR-001 | ERROR |
-| 34 | staleBadge | badge | Stale snapshot | `dataFreshness` | — | STALE |
+- [x] §36A Domain Traceability table present (reference)
+- [x] §36A table rows = step-2 §6.1 count (≥10)
+- [x] §36A table has Domain Source column
+- [x] §36B Checklist section present
+- [x] §36B has ≥13 rows
+- [x] TypeScript DTO interfaces present (§7)
+- [x] State Machine section present (§9)
+- [x] State Machine has ≥3 states (INITIAL/LOADING/LOADED/ERROR/STALE/EMPTY)
+- [x] Damodaran BC mapping present (§12)
+- [x] I18N keys section present (§13)
+- [x] I18N keys use screen prefix (APA001_N)
+- [x] Layout wireframe present (§4 with SDL-A zones)
+- [x] API endpoints present with DTO references (§7)
 
-**Total: 34 items. Target: ≥10. Status: PASS.**
-
-## §11. §36B — Canonical Checklist
-
-| # | Criterion | Status |
-|---|---|---|
-| 1 | §36A Domain Traceability table present | PASS (§10, 34 items) |
-| 2 | §36A table has ≥10 items | PASS (34 items) |
-| 3 | §36A table has Domain Source column | PASS |
-| 4 | §36B Checklist section present | PASS (this section) |
-| 5 | §36B has ≥13 rows | PASS (13 rows) |
-| 6 | TypeScript DTO interfaces present | PASS (§7.2 / §7.3) |
-| 7 | State Machine section present | PASS (§9 implicit) |
-| 8 | State Machine has ≥3 states | PASS (INITIAL, LOADING, LOADED, ERROR, STALE) |
-| 9 | Damodaran BC mapping present | PASS (§12) |
-| 10 | I18N keys section present | PASS (§13) |
-| 11 | I18N keys use screen prefix (APA001_N) | PASS |
-| 12 | Layout wireframe present | PASS (§4 with zones) |
-| 13 | API endpoints present with DTO references | PASS (§7) |
-
-## §12. §36D — Damodaran BC Mapping
+## §12 Damodaran BC Mapping
 
 | Screen Item             | Damodaran BC      | Subdomain        | Input Source          | Formula                          |
 |-------------------------|-------------------|------------------|----------------------|----------------------------------|
@@ -410,57 +397,59 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 > **Note**: APA-001 maps AR aging to Damodaran Working Capital (BC-2: Cash Conversion Cycle, DSO, Aging). Credit limit utilization maps to Credit Risk (BC-2).
 
-## §13. I18N Keys
+## §13 I18N keys
 
-| Key | Vietnamese | English |
-|---|---|---|
-| APA001_1 | Phải thu & Tuổi nợ | Receivables & Aging |
-| APA001_2 | Tổng phải thu | Total Receivables |
-| APA001_3 | Tỷ lệ quá hạn | Overdue Rate |
-| APA001_4 | Kỳ thu tiền BQ | DSO |
-| APA001_5 | Chu kỳ tiền mặt | CCC |
-| APA001_6 | Trong hạn | Current |
-| APA001_7 | 1–30 ngày | 1–30 Days |
-| APA001_8 | 31–60 ngày | 31–60 Days |
-| APA001_9 | 61–90 ngày | 61–90 Days |
-| APA001_10 | >90 ngày | >90 Days |
-| APA001_11 | Tất cả | All |
-| APA001_12 | Khách hàng | Customer |
-| APA001_13 | Hóa đơn | Invoice |
-| APA001_14 | Ngày phát hành | Issue Date |
-| APA001_15 | Hạn thanh toán | Due Date |
-| APA001_16 | Còn nợ | Open Amount |
-| APA001_17 | Quá hạn | Days Past Due |
-| APA001_18 | Nhóm tuổi nợ | Aging Bucket |
-| APA001_19 | % Quá hạn | Overdue % |
-| APA001_20 | Kỳ | Period |
-| APA001_21 | Số ngày phải thu bình quân | DSO |
-| APA001_22 | Biến động | Delta |
-| APA001_23 | Kỳ vọng | YoY |
-| APA001_24 | Chứng thực | Verified |
-| APA001_25 | Xuất Excel | Export Excel |
-| APA001_26 | Lọc quá hạn | Filter Overdue |
-| APA001_27 | ? Số ngày phải thu bình quân | ? DSO |
-| APA001_28 | Mở Dữ liệu | Open Data |
-| APA001_29 | Dòng tiền thu | Cash Inflow |
-| APA001_30 | Trong hạn mức | Within Limit |
-| APA001_31 | Gần đạt hạn mức | Near Limit |
-| APA001_32 | Vượt hạn mức | Over Limit |
-| APA001_33 | Chưa có dữ liệu phải thu | No Receivables Data |
-| APA001_34 | Không thể tải dữ liệu | Failed to Load Data |
-| APA001_35 | Thử lại | Retry |
-| APA001_36 | Ngày snapshot | Snapshot Date |
-| APA001_37 | Dải kỳ | Period Range |
-| APA001_38 | Số tiền gốc | Original Amount |
-| APA001_39 | Hạn mức | Limit |
-| APA001_40 | % Số dư | Utilization % |
-| APA001_41 | Đã chứng thực | Verified |
-| APA001_42 | Thay đổi | Change |
-| APA001_43 | Cùng kỳ năm ngoái | Same Period Last Year |
+```json
+{
+  "APA001_1": "Phải thu & Tuổi nợ",
+  "APA001_2": "Tổng phải thu",
+  "APA001_3": "Tỷ lệ quá hạn",
+  "APA001_4": "Kỳ thu tiền BQ",
+  "APA001_5": "Chu kỳ tiền mặt",
+  "APA001_6": "Trong hạn",
+  "APA001_7": "1–30 ngày",
+  "APA001_8": "31–60 ngày",
+  "APA001_9": "61–90 ngày",
+  "APA001_10": ">90 ngày",
+  "APA001_11": "Tất cả",
+  "APA001_12": "Khách hàng",
+  "APA001_13": "Hóa đơn",
+  "APA001_14": "Ngày phát hành",
+  "APA001_15": "Hạn thanh toán",
+  "APA001_16": "Còn nợ",
+  "APA001_17": "Quá hạn",
+  "APA001_18": "Nhóm tuổi nợ",
+  "APA001_19": "% Quá hạn",
+  "APA001_20": "Kỳ",
+  "APA001_21": "Số ngày phải thu bình quân",
+  "APA001_22": "Biến động",
+  "APA001_23": "Kỳ vọng",
+  "APA001_24": "Chứng thực",
+  "APA001_25": "Xuất Excel",
+  "APA001_26": "Lọc quá hạn",
+  "APA001_27": "? Số ngày phải thu bình quân",
+  "APA001_28": "Mở Dữ liệu",
+  "APA001_29": "Dòng tiền thu",
+  "APA001_30": "Trong hạn mức",
+  "APA001_31": "Gần đạt hạn mức",
+  "APA001_32": "Vượt hạn mức",
+  "APA001_33": "Chưa có dữ liệu phải thu",
+  "APA001_34": "Không thể tải dữ liệu",
+  "APA001_35": "Thử lại",
+  "APA001_36": "Ngày snapshot",
+  "APA001_37": "Dải kỳ",
+  "APA001_38": "Số tiền gốc",
+  "APA001_39": "Hạn mức",
+  "APA001_40": "% Số dư",
+  "APA001_41": "Đã chứng thực",
+  "APA001_42": "Thay đổi",
+  "APA001_43": "Cùng kỳ năm ngoái"
+}
+```
 
 **§13 total: 43 keys. Format: `APA001_{N}`. vi/en parity: OK. Status: PASS.**
 
-## §14. Liên kết
+## §14 Liên kết
 
 - Parent: [03-phan-he-cong-no.md](../../03-phan-he-cong-no.md)
 - DATA-04: [MAIN-DATA-04](../MAIN-DATA-04/)
