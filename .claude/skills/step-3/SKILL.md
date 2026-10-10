@@ -5,12 +5,12 @@ description: >
   Domain/Application behavior thành SPEC.md cho các screen trong MATRIX.md.
   STEP-3 không thiết kế lại Domain, không audit STEP-2, không tạo Domain artifact.
   SCREEN_DESIGN_LANGUAGE.md là tài liệu chuẩn về UI/UX design.
-  v7.0: strict 14-section canonical SPEC, layout-first deep design, i18n governance
+  v7.1: strict 14-section canonical SPEC, layout-first deep design, i18n governance
   theo CAS002_19 convention, validator validate-specs.cjs, PASS/FAIL per section.
-version: 7.0
+version: 7.1
 ---
 
-# /step-3 — DOMAIN-DRIVEN SCREEN DESIGN (STRICT v7.0)
+# /step-3 — DOMAIN-DRIVEN SCREEN DESIGN (STRICT v7.1)
 
 > **STEP-2 = DOMAIN / APPLICATION TRUTH**
 > **STEP-3 = SCREEN DESIGN**
@@ -29,7 +29,7 @@ Không làm lại STEP-2. Không audit lại Domain. Không nghiên cứu lại 
 | Tầng | Nguồn | Quyết định |
 |------|-------|------------|
 | 1. Domain | STEP-2 artifacts (domain/design.md, usecase/UC-*.md, entity, VO, enum, service, ALGO) | WHAT / WHY / MEANING / BEHAVIOR |
-| 2. UI | `.claude/skills/step-3/SCREEN_DESIGN_LANGUAGE.md` (SDL, R01–R47) | HOW IT IS PRESENTED (layout, pattern, zone, control, glyph) |
+| 2. UI | `.claude/skills/uk-design/SCREEN_DESIGN_LANGUAGE.md` (SDL, R01–R47) | HOW IT IS PRESENTED (layout, pattern, zone, control, glyph) |
 | 3. Scope | `.claude/MATRIX.md` | Screen inventory, ID, status |
 
 **STEP-3 KHÔNG được:** thiết kế lại Entity/VO/Aggregate; tạo Use Case / Business Rule / DTO / ALGO mới; sửa Domain để phục vụ UI; audit lại STEP-2.
@@ -45,7 +45,7 @@ Nếu STEP-2 thiếu thông tin cần thiết → `DOMAIN_GAP` / `BLOCKED` và c
 **Quy tắc status:**
 - `uk-design = TODO` → thiết kế mới theo skill này.
 - `uk-design = IN_PROGRESS` → tiếp tục, không bắt đầu lại.
-- `uk-design = DONE` → **KHÔNG bỏ qua**: phải verify lại theo chuẩn v7.0 (strict 14 section, layout-first, i18n governance). Chỉ giữ DONE khi PASS validator + review ngữ nghĩa. Nếu FAIL → sửa (Batch rework) hoặc ghi trạng thái mới + lý do.
+- `uk-design = DONE` → **KHÔNG bỏ qua**: phải verify lại theo chuẩn v7.1 (strict 14 section, layout-first, i18n governance). Chỉ giữ DONE khi PASS validator + review ngữ nghĩa. Nếu FAIL → sửa (Batch rework) hoặc ghi trạng thái mới + lý do.
 
 Không mặc định danh sách màn hình từ hội thoại là inventory đầy đủ — `MATRIX.md` là nguồn xác định phạm vi.
 
@@ -58,6 +58,8 @@ Mỗi screen chạy đúng một flow:
 ```text
 READ MATRIX (scope)
   ↓
+READ CHECKPOINT (.claude/step3_checkpoint.json) — RESUME if same screen
+  ↓
 READ STEP-2 INPUT (domain/design.md §6.1 Screen Item Traceability, UC, DTO, ALGO)
   ↓
 READ SDL (pattern §VII, glyph §V, zone §III-R07, detail protocol §XII)
@@ -66,7 +68,7 @@ BUILD SCREEN MODEL (LAYOUT-FIRST — §F)
   ↓
 WRITE SPEC.md (EXACTLY 14 SECTIONS — §D)
   ↓
-VALIDATE ONCE (validate-specs.cjs + semantic review)
+VALIDATE ONCE (node .claude/skills/step-3/validate-specs.cjs --screen=<ID>)
   ↓
 FIX ONCE (nếu lỗi đơn giản trong chính SPEC)
   ↓
@@ -74,7 +76,9 @@ DONE / BLOCKED
   ↓
 UPDATE MATRIX (theo bằng chứng — §J)
   ↓
-NEXT SCREEN
+WRITE CHECKPOINT (status=DONE, delete file)
+  ↓
+NEXT SCREEN (user invokes /step-3 again with next ID)
 ```
 
 **Cấm:** audit loop, recursive validation, reread cùng artifact nhiều lần, tạo report trung gian, tạo planning document, chờ "hoàn thiện audit" mới WRITE.
@@ -83,20 +87,20 @@ NEXT SCREEN
 
 # D. CANONICAL SPEC STRUCTURE — EXACTLY 14 SECTIONS
 
-**Nguồn xác minh:** cấu trúc 14 section được quy định tại SKILL v6.0 §11 và được xác nhận bởi SPEC mẫu đạt chuẩn `screens/CAS/002/a/SPEC.md` (CAS-002A). Không tự đặt lại tên, đổi thứ tự, gộp, tách hoặc thêm section.
+**Nguồn xác minh:** cấu trúc 14 section được quy định tại SKILL v7.0 §11 và được xác nhận bởi SPEC mẫu đạt chuẩn `screens/CAS/002/a/SPEC.md` (CAS-002A). Không tự đặt lại tên, đổi thứ tự, gộp, tách hoặc thêm section.
 
 ```text
 §1  Mục đích
 §2  User Story
-§3  Entry / Deep-link
+§3  Điều kiện vào / Deep-link
 §4  Layout / Wireframe / Detail        (bắt buộc subsections 4.1–4.6 — xem §E)
 §5  Fields & Controls
 §6  Actions
 §7  API / DTO
-§8  Empty / Error / Loading
+§8  Empty / Error states
 §9  State Machine
-§10 Domain Traceability                (trích dẫn domain/design.md §6.1 — KHÔNG tạo lại)
-§11 Canonical Checklist
+§10 §36A Domain Traceability           (trích dẫn domain/design.md §6.1 — KHÔNG tạo lại)
+§11 §36B Canonical Checklist
 §12 Damodaran BC Mapping
 §13 I18N Keys                          (CAS002_19 governance — xem §G)
 §14 Links
@@ -254,28 +258,25 @@ Validator tự động **không thay thế** review ngữ nghĩa và visual-layo
 
 ---
 
-# I. DEEP AUDIT & REWORK PER SCREEN
+# I. DEEP AUDIT & REWORK PER SCREEN (MAX 2 ROUNDS)
 
 Thực hiện lần lượt từng màn hình chưa đạt theo MATRIX.md. Với mỗi màn:
 
-1. Đọc SPEC hiện có + dependency liên quan (domain/design.md §6.1, UC, DTO, ALGO, i18n registry).
+**Round 1 — Core Structure (§1–§7):**
+1. Đọc SPEC hiện có + dependency (domain/design.md §6.1, UC, DTO, ALGO, i18n registry).
 2. Chạy validator → inventory lỗi cấu trúc.
 3. Kiểm tra đủ 14 sections (§D) + §4 subsections (§E).
-4. Audit layout theo SDL (pattern, zone, glyph, slot, binding).
-5. Audit tabs, modal, interactions, states.
-6. Audit domain consistency (mỗi UI item trace về §6.1; không bịa entity/rule/use case).
-7. Audit toàn bộ text và i18n references (§G).
-8. Phân loại lỗi theo mức độ nghiêm trọng:
-   - **P0 STRUCT** — sai cấu trúc 14 section (thiếu/thừa/trùng/ngoài thứ tự): phải restructure.
-   - **P0 §4** — thiếu 4.1–4.6 hoặc wireframe không có zone SDL.
-   - **P1 I18N** — key không đúng CAS002_19, thiếu vi/en parity, SPEC↔registry divergence.
-   - **P2 CONTENT** — stub section, thiếu state machine, thiếu traceability reference.
-9. Sửa trực tiếp SPEC và những file thuộc phạm vi được phép (SPEC.md §13 table; governance note).
-10. Đọc lại file sau khi sửa (verify diff).
-11. Chạy lại validator cho screen đó.
-12. Chỉ cập nhật status PASS khi có bằng chứng đáp ứng đủ tiêu chí (§D per-section PASS).
+4. Sửa §1–§7: Purpose, UserStory, Entry, Layout (4.1–4.6), Fields, Actions, API/DTO.
+5. Chạy lại validator cho screen đó.
+6. Nếu PASS structural → Round 2. Nếu FAIL → FIX ONCE → PASS or BLOCKED.
 
-**Không:** chỉ lập checklist rồi để người khác thực hiện; chỉ thêm vài đoạn văn vào SPEC hiện hữu rồi tuyên bố hoàn thành; audit lại màn đã PASS nếu không có lý do cụ thể.
+**Round 2 — Compliance & Polish (§8–§14):**
+1. Sửa §8 Empty/Error, §9 State Machine, §10 §36A reference, §11 §36B checklist, §12 Damodaran BC, §13 I18N, §14 Links.
+2. Chạy lại validator.
+3. Semantic review (max 1 round): traceability quality, i18n convention, wireframe SDL compliance.
+4. Nếu PASS → DONE. Nếu vẫn FAIL → ghi blocker cụ thể, status=BLOCKED, chuyển màn tiếp theo.
+
+**Không:** chỉ lập checklist rồi để người khác thực hiện; chỉ thêm vài đoạn văn vào SPEC hiện hữu rồi tuyên bố hoàn thành; audit lại màn đã PASS nếu không có lý do cụ thể; vượt quá 2 rounds per screen per session.
 
 ---
 
@@ -293,7 +294,44 @@ Không sửa STEP-2 trong STEP-3. Không cập nhật MATRIX khi chưa có bằn
 
 ---
 
-# K. BLOCKED & STOP CONDITIONS
+# K. CHECKPOINT MECHANISM
+
+**File: `.claude/step3_checkpoint.json`**
+
+```json
+{
+  "screen_id": "CFN-002A",
+  "status": "IN_PROGRESS",
+  "round": 1,
+  "phase": "LAYOUT_FIELDS_ACTIONS_API",
+  "files_modified": ["CFN/002/a/SPEC.md"],
+  "validations_run": [],
+  "blockers": [],
+  "completed_sections": ["§1", "§2", "§3", "§4", "§5", "§6", "§7"],
+  "pending_sections": ["§8", "§9", "§10", "§11", "§12", "§13", "§14"],
+  "last_updated": "2026-10-10T06:00:00Z"
+}
+```
+
+**Rules:**
+- Checkpoint updated AFTER each phase completion (Round 1 done, Round 2 done)
+- On context loss: agent reads checkpoint → resumes from `phase` and `round`
+- Checkpoint deleted only when screen = DONE (status=DONE written, then file removed)
+- Reuses existing MATRIX.md as progress tracker (no duplicate system)
+
+**Resume after context loss:**
+1. Read `.claude/step3_checkpoint.json`
+2. Read MATRIX.md for screen status
+3. If checkpoint.screen_id exists and status != DONE:
+   - Resume from `phase` and `round`
+   - Load only required files (SPEC.md, domain/design.md §6.1, SDL pattern)
+4. If checkpoint.screen_id DONE or no checkpoint:
+   - Read MATRIX.md → find next TODO/IN_PROGRESS screen
+   - Start new screen
+
+---
+
+# L. BLOCKED & STOP CONDITIONS
 
 **BLOCKED khi thật sự không thể thiết kế vì thiếu:** Domain artifact, Use Case, DTO/View Model, Required ALGO, Screen Item Traceability, Required application behavior, Unresolved source conflict, i18n convention chưa rõ (G.5).
 
@@ -310,7 +348,7 @@ Sau đó **MOVE TO NEXT SCREEN**. Không dành session còn lại để audit sc
 
 ---
 
-# L. FINAL CHECK — MỘT LẦN
+# M. FINAL CHECK — MỘT LẦN
 
 Sau khi ghi SPEC, kiểm tra nhanh một lần:
 
@@ -345,7 +383,7 @@ Nếu PASS → DONE. Nếu lỗi đơn giản trong chính SPEC → FIX ONCE →
 
 > ## EXECUTE
 > ```text
-> READ MATRIX → READ STEP-2 OUTPUT → READ SDL → DESIGN SCREEN (LAYOUT-FIRST)
+> READ MATRIX → READ CHECKPOINT → READ STEP-2 OUTPUT → READ SDL → DESIGN SCREEN (LAYOUT-FIRST)
 > → WRITE SPEC.md (14 SECTIONS) → VALIDATE ONCE → FIX ONCE
-> → DONE/BLOCKED → UPDATE MATRIX (evidence) → NEXT SCREEN → STOP
+> → DONE/BLOCKED → UPDATE MATRIX (evidence) → WRITE CHECKPOINT → NEXT SCREEN → STOP
 > ```

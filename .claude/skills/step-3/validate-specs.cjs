@@ -11,7 +11,7 @@
  *  - PREFIX rule: singleton screen (no a/b/c/d siblings) -> MODULE+NUMBER (letter dropped, per CAS002_19);
  *    sibling group -> MODULE+NUMBER+LETTER (uppercase) to avoid cross-screen collision.
  *  - numeric {PREFIX}_{N} keys -> PASS
- *  - legacy dot-namespace registry keys (screenId/screenName/fields.*/messages.* or nested JSON)
+ *  - legacy dot-namespace registry keys (screenId/screenName/fields.*\/messages.* or nested JSON)
  *    -> I18N_MIGRATION_PENDING (WARN) when section 13 carries a governance note; FAIL when note missing
  *  - semantic/snake_case keys matching neither numeric nor registry -> FAIL (invented keys)
  *  - SPEC section 13 keys vs actual i18n/vi.json registry -> divergence FAIL

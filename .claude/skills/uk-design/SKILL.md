@@ -115,7 +115,7 @@ Mỗi screen item phải có 1 row trong §36A table:
    STOP after Round 2 even if incomplete → save blockers, move to next screen
 
 4. AUTOMATED VALIDATION (separate from semantic review)
-   - Run script: validate_spec_structure.sh <SPEC.md>
+   - Run script: node .claude/skills/step-3/validate-specs.cjs --screen=<SCREEN_ID>
    - Checks: 14 sections exist, §36A references step-2 §6.1, §36B 13 rows, §9 ≥3 states, §13 keys prefixed
    - DOES NOT re-read full SDL or SPEC.md
 
@@ -198,7 +198,7 @@ DO NOT continue revising same screen in same session
 
 ### Automated Validation (script-based, fast, no LLM context)
 ```bash
-# validate_spec_structure.sh <SPEC.md>
+# node .claude/skills/step-3/validate-specs.cjs --screen=<SCREEN_ID>
 # Returns: PASS/FAIL with specific line numbers
 Checks:
   - 14 sections present (§1–§14 headers)

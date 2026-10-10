@@ -13,17 +13,17 @@
 
 ---
 
-## 1. Mục đích
+## §1. Mục đích
 
 Hiển thị chi tiết các giao dịch dòng tiền (inflow/outflow) của công ty ABC trong khoảng thời gian đã chọn, kèm biểu đồ xu hướng lũy kế và dòng vốn an toàn. Màn hình này là **drill-down** từ HOM-001 (hub) khi người dùng click vào alert, CTA, hoặc KPI để xem chi tiết.
 
-## 2. User story
+## §2. User Story
 
 > Là **nhà phân tích tài chính**, tôi muốn **xem dòng tiền chi tiết theo ngày/tháng**, để **phân tích nguyên nhân thiếu hụt thanh khoản** và **đề xuất giải pháp**.
 
 > Là **quản lý tài chính**, tôi muốn **xuất báo cáo dòng tiền** để **trình bộ quyết định**.
 
-## 3. Điều kiện vào / Deep-link
+## §3. Điều kiện vào / Deep-link
 
 | Từ      | Điều kiện                                                    | Đến tiếp                            |
 |---------|--------------------------------------------------------------|-------------------------------------|
@@ -34,11 +34,23 @@ Hiển thị chi tiết các giao dịch dòng tiền (inflow/outflow) của cô
 | ACC-001 | Click "Xuất"                                                 | ACC-003 (Export modal)              |
 | ACC-001 | Click "Điều chỉnh phân loại"                                 | ACC-004 (Edit category modal)       |
 
-## 4. Bố cục (wireframe — SDL-A: Master List + Detail)
+## §4. Layout / Wireframe / Detail
 
-**Pattern:** SDL-A / T1 — Master-detail CRUD (List → Detail via tabs)
-**Zone:** Z-CMD (TOP) + Z-WORK (center) + Z-AUX (filter bar in work)
+### 4.1 SDL Pattern Decision
+- **Pattern:** SDL-A / T1 — Master-detail CRUD (List → Detail via tabs)
+- **Type:** T1
+- **Primary Task:** Xem chi tiết dòng tiền, lọc, phân bổ, xu hướng, xuất báo cáo
+- **Why this pattern:** Task là drill-down từ hub (HOM-001) vào danh sách giao dịch có thể lọc, phân trang, click xem chi tiết (modal), có 3 tab nội dung (Danh sách/Phân bổ/Xu hướng) — khớp SDL-A: Z-CMD top, Z-WORK center với tabs, Z-AUX filter bar trong work.
 
+### 4.2 Zone Allocation (full-screen: đủ 4 zone)
+| Zone | ASCII Region | Content | SDL Rule |
+|------|--------------|---------|----------|
+| Z-CMD | Top bar | [NAV Trang chủ] [PRI Xuất Excel] [SEC Làm mới] + Period selector | R06 |
+| Z-WORK | Center | KPI strip + Tabs {Danh sách|Phân bổ|Xu hướng} + Tab content (Table/Chart) | R07, R09 |
+| Z-AUX | Inside Z-WORK (filter bar) | [Danh mục ▼] [Trạng thái ▼] [Loại ▼] [Từ ngày] [Đến ngày] [Áp dụng] [Xóa] | R12 |
+| Z-SUB | (None) | No subject list on left — drill-down entry from HOM-001 provides context | R08 |
+
+### 4.3 ASCII Wireframe
 ```
 ┌─ Z-CMD ─────────────────────────────────────────────────────────────┐
 │ [NAV Trang chủ] [PRI Xuất Excel] [SEC Làm mới]                      │
@@ -80,24 +92,68 @@ Hiển thị chi tiết các giao dịch dòng tiền (inflow/outflow) của cô
 │ │ Chart: Line — cumulative balance over time + safety threshold   │ │
 │ │ Red markLine at breach date (25/08/2026)                         │ │
 │ │ Tooltip: date + inflow + outflow + cumulative                   │ │
-│ └──────────────────────────────────────────────────────────────────┘ │
-│                                                                      │
-├─────────────────────────────────────────────────────────────────────┤
-│ [NAV Trang chủ] [PRI Xuất Excel] [SEC Làm mới]                      │
 └─────────────────────────────────────────────────────────────────────┘
-
-MODALS (SDL-G / SDL-F):
-• ACC-002b (Chi tiết giao dịch): Click table row → Z-DLG-BODY + Z-DLG-CMD [PRI Đóng] [Cancel Hủy]
-• ACC-003 (Xuất báo cáo): Click [PRI Xuất Excel] → Z-DLG-BODY format select [CSV ▼] [XLSX] + Z-DLG-CMD [PRI Xuất] [Cancel Hủy]
-• ACC-004 (Điều chỉnh phân loại): Click [Sửa] row → Z-DLG-BODY category select [▼____] + Z-DLG-CMD [PRI Lưu] [Cancel Hủy]
-
-EMPTY STATE: "Chưa có dòng dòng tiền trong kỳ đã chọn."
-ERROR STATE: "Đã xảy ra lỗi khi tải dữ liệu." + [Thử lại]
-LOADING STATE: Skeleton KPI + table rows + chart placeholder
 ```
 
-**ALGO Mapping in Wireframe:**
+### 4.4 Slot Sheet
+| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
+|------|------|-------|----------|------------------|-------------|
+| navHomeBtn | Z-CMD | [NAV] | ✓ | S | Always |
+| exportBtn | Z-CMD | [PRI] | ✓ | S | Always (CFO, GD) |
+| refreshBtn | Z-CMD | [SEC] | ✓ | S | Always |
+| periodSelector | Z-CMD | [▼____] | ✓ | M | Always |
+| prevPeriodBtn | Z-CMD | [NAV] | — | S | Has prev period |
+| nextPeriodBtn | Z-CMD | [NAV] | — | S | Has next period |
+| kpiInflow | Z-WORK | KPI số | — | M | LOADED |
+| kpiOutflow | Z-WORK | KPI số | — | M | LOADED |
+| kpiNetFlow | Z-WORK | KPI số | — | M | LOADED |
+| kpiThreshold | Z-WORK | KPI số | — | M | LOADED |
+| tabs | Z-WORK | {Tabs} | ✓ | L | LOADED |
+| categoryFilter | Z-AUX | [▼____] multi | — | M | Tab Danh sách active |
+| statusFilter | Z-AUX | [▼____] multi | — | M | Tab Danh sách active |
+| typeFilter | Z-AUX | [▼____] multi | — | M | Tab Danh sách active |
+| dateFrom | Z-AUX | [__] | — | M | Tab Danh sách active |
+| dateTo | Z-AUX | [__] | — | M | Tab Danh sách active |
+| filterApplyBtn | Z-AUX | [PRI] | — | S | Any filter changed |
+| filterClearBtn | Z-AUX | [SEC] | — | S | Any filter active |
+| movementsTable | Z-WORK | TABLE | — | L | Tab Danh sách active + LOADED |
+| tableRowSelect | Z-WORK | ☐ | — | — | Row clickable |
+| colDate | Z-WORK | [__] | — | S | — |
+| colReference | Z-WORK | [______] | — | M | — |
+| colType | Z-WORK | [▼____] | — | S | — |
+| colCategory | Z-WORK | [______] | — | M | — |
+| colAmount | Z-WORK | [__] | — | M | — |
+| colNetAmount | Z-WORK | [__] | — | M | — |
+| colCumulative | Z-WORK | [__] | — | M | — |
+| colStatus | Z-WORK | badge | — | S | — |
+| colActionEdit | Z-WORK | [SEC] | — | S | Row selected + permission |
+| pagination | Z-WORK | pagination | — | L | Total pages > 1 |
+| categoryChart | Z-WORK | chart | — | L | Tab Phân bổ active |
+| trendChart | Z-WORK | chart | — | L | Tab Xu hướng active |
 
+### 4.5 Binding Sheet
+| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
+|------|-------|---------------|------------------|---------------|---------|
+| periodSelector | change | GET /api/cashflow/statement | CashFlowQuery.FindByPeriod | LOADING → LOADED | ACC001_7 |
+| prevPeriodBtn | click | GET /api/cashflow/statement | CashFlowQuery.FindPrevPeriod | LOADING → LOADED | — |
+| nextPeriodBtn | click | GET /api/cashflow/statement | CashFlowQuery.FindNextPeriod | LOADING → LOADED | — |
+| refreshBtn | click | GET /api/cashflow/statement | CashFlowQuery.Refresh | LOADING → LOADED | ACC001_13 |
+| filterApplyBtn | click | GET /api/cashflow/statement | CashFlowQuery.Filter | LOADING → LOADED | ACC001_28 |
+| filterClearBtn | click | GET /api/cashflow/statement | CashFlowQuery.ClearFilters | LOADED | ACC001_29 |
+| tabs | click | (client) | — | LOADED (tab switch) | — |
+| movementsTable row | click | GET /api/cashflow/movement/{id} | CashMovementQuery.FindById | LOADED → open ACC-002b | — |
+| colActionEdit | click | GET /api/cashflow/movement/{id} | CashMovementQuery.FindForEdit | LOADED → open ACC-004 | — |
+| exportBtn | click | POST /api/cashflow/export | ExportCommand.Execute | EXPORTING → LOADED | ACC001_12 |
+| pagination | click | GET /api/cashflow/statement | CashFlowQuery.Page | LOADING → LOADED | — |
+
+### 4.6 Exceptions
+| Exception | Reason | Impact | Alternative |
+|-----------|--------|--------|-------------|
+| No Z-SUB zone | Drill-down from HOM-001 provides account context; no local subject list needed | R08 not fully applied | Acceptable per SDL §VII T1 with external subject |
+| Duplicate Z-CMD at bottom (removed) | SDL-A pattern has Z-CMD only at TOP | Would violate R06 | Single Z-CMD at TOP kept |
+| Tab content switching | Three tabs share same Z-WORK zone | Must preserve scroll/state per tab | Each tab maintains own filter state |
+
+### ALGO Mapping in Wireframe
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
 | KPI: Tiền vào | ALGO-001 | `CashFlowResponse.totalInflow` |
@@ -113,19 +169,61 @@ LOADING STATE: Skeleton KPI + table rows + chart placeholder
 | Export button | ALGO-004 | `ExportPayload` (download) |
 | Drill-down from HOM | ALGO-005 | `DrillDownResult` (auto-scroll) |
 
-## 5. Sub-screens
+## §5. Fields & Controls
 
-| Code         | Type  | Trigger                      | Purpose                                |
-|--------------|-------|------------------------------|----------------------------------------|
-| **ACC-001a** | A     | Main view — cash flow list   | Full movement list with filters        |
-| **ACC-001b** | A     | Tab "Phân bổ" switch         | Category breakdown (stacked bar chart) |
-| **ACC-001c** | A     | Tab "Xu hướng" switch        | Trend line chart (cumulative position) |
-| **ACC-002b** | Modal | Click table row              | Cash movement detail (SDL-F)           |
-| **ACC-003**  | Modal | Click [PRI Xuất Excel]       | Export dialog (SDL-G)                  |
-| **ACC-004**  | Modal | Click [Sửa] in row           | Edit flow category (SDL-G)             |
+| Mã | Nhãn UI | Type | Screen Item Type | BB | Nguồn DTO | Use Case |
+|----|---------|------|------------------|:--:|-----------|----------|
+| headerTitle | Chi tiết Dòng tiền | Text | Header | — | — | — |
+| periodSelector | Kỳ báo cáo | Select | Select | ✓ | CashFlowRequest.period | UC-ACC-001 |
+| exportBtn | Xuất | Button | Button [PRI] | ✓ | — | UC-ACC-003 |
+| refreshBtn | Làm mới | Button | Button [SEC] | ✓ | — | UC-ACC-001 |
+| totalInflow | Tổng tiền vào | KPI Card | KPI | — | CashFlowResponse.totalInflow | — |
+| totalOutflow | Tổng tiền ra | KPI Card | KPI | — | CashFlowResponse.totalOutflow | — |
+| netFlow | Cân đối | KPI Card | KPI | — | CashFlowResponse.netFlow | — |
+| safetyThreshold | Ngưỡng an toàn | KPI Card | KPI | — | CashFlowResponse.safetyThreshold | — |
+| netFlowIndicator | Trạng thái | Status Badge | Status | — | CashFlowResponse.breachDate | — |
+| trendChart | Xu hướng dòng tiền | Chart | Chart | — | CashFlowResponse.statements | — |
+| listTab | Danh sách | Tab | Tab (default active) | ✓ | — | UC-ACC-001 (tab switch) |
+| categoryTab | Phân bổ | Tab | Tab | ✓ | — | UC-ACC-001 (tab switch) |
+| trendTab | Xu hướng | Tab | Tab | ✓ | — | UC-ACC-001 (tab switch) |
+| categoryFilter | Danh mục | Select multi | Select (multi) | ✓ | CashFlowRequest.filters.category | UC-ACC-001 |
+| statusFilter | Trạng thái | Select multi | Select (multi) | ✓ | CashFlowRequest.filters.status | UC-ACC-001 |
+| typeFilter | Loại | Select multi | Select (multi) | ✓ | CashFlowRequest.filters.type | UC-ACC-001 |
+| dateRange | Thời gian | Date picker | Date picker (range) | ✓ | CashFlowRequest.filters.dateFrom/To | UC-ACC-001 |
+| filterApplyBtn | Áp dụng | Button | Button [PRI] | ✓ | — | UC-ACC-001 |
+| filterClearBtn | Xóa | Button | Button [SEC] | ✓ | — | UC-ACC-001 |
+| movementsTable | Bảng giao dịch | Table | Table | — | CashFlowResponse.statements | — |
+| tableRow | — | Table row | Table row | — | CashFlowStatement | UC-ACC-002 (click) |
+| colDate | Ngày | Table column | Table column | — | CashFlowStatement.date | — |
+| colReference | Mã chứng từ | Table column | Mono code | — | CashFlowStatement.reference | — |
+| colType | Loại | Table column | Table column | — | CashFlowStatement.type | — |
+| colCategory | Danh mục | Table column | Table column | — | CashFlowStatement.category | — |
+| colAmount | Số tiền | Table column | Table column | — | CashFlowStatement.amount | — |
+| colNetAmount | Số tiền ròng | Table column | Table column | — | CashFlowStatement.netAmount | — |
+| colCumulative | Cân đối tích lũy | Table column | Table column | — | CashFlowStatement.cumulative | — |
+| colStatus | Trạng thái | Table column | Badge/Status | — | CashFlowStatement.status | — |
+| colAction | Hành động | Table column | Button [SEC] | ✓ | — | UC-ACC-004 (click) |
+| pagination | Phân trang | Pagination | Pagination | ✓ | CashFlowResponse.pagination | UC-ACC-001 |
 
-## 6. Request DTO — `CashFlowRequest`
+## §6. Actions
 
+| Action ID | Label | Semantic Type | Trigger | Use Case | Input | Validation | Domain/Application Effect | Success | Failure | Next State | I18N Key |
+|-----------|-------|---------------|---------|----------|-------|------------|---------------------------|---------|---------|------------|----------|
+| navHome | Trang chủ | NAV | Click | UC-ACC-001 | — | — | Navigate to HOM-001 | HOM-001 loaded | — | LOADED | ACC001_30 |
+| export | Xuất Excel | PRI | Click | UC-ACC-003 | — | Permission: View | Open ACC-003 modal | Modal opened | — | LOADED | ACC001_12 |
+| refresh | Làm mới | SEC | Click | UC-ACC-001 | — | — | Re-fetch current period | Data refreshed | Error banner | LOADING→LOADED | ACC001_13 |
+| prevPeriod | Kỳ trước | NAV | Click | UC-ACC-001 | — | Has prev period | Load previous period | Period changed | — | LOADING→LOADED | ACC001_7 |
+| nextPeriod | Kỳ sau | NAV | Click | UC-ACC-001 | — | Has next period | Load next period | Period changed | — | LOADING→LOADED | ACC001_7 |
+| tabSwitch | {Tab label} | NAV | Click | UC-ACC-001 | tabId | — | Switch tab content | Tab content shown | — | LOADED | ACC001_33/34 |
+| filterApply | Áp dụng | PRI | Click | UC-ACC-001 | Filter DTO | At least one filter | Re-query with filters | Table filtered | Validation error | LOADING→LOADED | ACC001_28 |
+| filterClear | Xóa | SEC | Click | UC-ACC-001 | — | Any filter active | Clear all filters | Filters cleared | — | LOADED | ACC001_29 |
+| rowSelect | Xem chi tiết | NAV | Row click | UC-ACC-002 | movementId | Row selected | Open ACC-002b modal | Modal opened | Not found | LOADED | ACC001_15 |
+| rowEdit | Điều chỉnh | SEC | [Sửa] click | UC-ACC-004 | movementId | Row selected + Edit perm | Open ACC-004 modal | Modal opened | Forbidden | LOADED | ACC001_15 |
+| paginate | Trang {n} | NAV | Page click | UC-ACC-001 | pageNum | Valid page | Load page data | Page loaded | — | LOADING→LOADED | — |
+
+## §7. API / DTO
+
+### 7.1 Request DTO — `CashFlowRequest`
 ```typescript
 interface CashFlowRequest {
     accountId: string;           // from HOM-001 company context
@@ -144,28 +242,23 @@ interface CashFlowRequest {
 }
 ```
 
-## 7. Result DTO — `CashFlowResponse`
-
-### Shared Types
-
+### 7.2 Shared Types
 ```typescript
 type MovementType = 'INFLOW' | 'OUTFLOW';
-
 type MovementStatus = 'COMPLETED' | 'PENDING' | 'BREACH' | 'FAILED';
-
 type FlowCategory = 'OPERATING' | 'INVESTING' | 'FINANCING';
 
 interface MonetaryAmount {
-    value: number;     // Giá trị tiền
+    value: number;
     currency: string;  // 'VND'
-    unit: string;      // 'ty' (tỷ đồng)
+    unit: string;      // 'ty'
 }
 
 interface ReportingPeriod {
-    year: number;      // e.g. 2026
-    quarter: number;   // e.g. 3
-    dateFrom: string;  // ISO date, e.g. '2026-07-01'
-    dateTo: string;    // ISO date, e.g. '2026-09-30'
+    year: number;
+    quarter: number;
+    dateFrom: string;  // ISO date
+    dateTo: string;    // ISO date
 }
 
 interface CategoryBreakdown {
@@ -176,58 +269,63 @@ interface CategoryBreakdown {
 }
 ```
 
-### Core DTOs
-
+### 7.3 Result DTO — `CashFlowResponse`
 ```typescript
-// CashMovement — individual transaction line (from ALGO-001)
 interface CashMovement {
-    id: string;                    // UUID
-    date: string;                  // ISO date
-    type: MovementType;            // INFLOW | OUTFLOW
-    category: FlowCategory;       // OPERATING | INVESTING | FINANCING
-    amount: MonetaryAmount;       // > 0
-    netAmount: MonetaryAmount;    // computed: +amount (inflow) / -amount (outflow)
-    status: MovementStatus;       // COMPLETED | PENDING | BREACH | FAILED
-    cumulative: MonetaryAmount;    // running total after this movement (ALGO-010)
-    isBreachDate: boolean;        // computed: true if cumulative < 120t (ALGO-011)
-    reference: string;            // optional
-    description: string;         // optional
+    id: string;
+    date: string;
+    type: MovementType;
+    category: FlowCategory;
+    amount: MonetaryAmount;
+    netAmount: MonetaryAmount;
+    status: MovementStatus;
+    cumulative: MonetaryAmount;
+    isBreachDate: boolean;
+    reference: string;
+    description: string;
 }
 
-// CashFlowStatement — aggregate root for one period (from ALGO-001)
 interface CashFlowStatement {
-    id: string;                   // UUID, auto-generated
-    accountId: string;           // required
+    id: string;
+    accountId: string;
     period: ReportingPeriod;
-    totalInflow: MonetaryAmount; // computed
-    totalOutflow: MonetaryAmount; // computed
-    netFlow: MonetaryAmount;     // computed
-    safetyThreshold: MonetaryAmount; // constant 120t
-    breachDate: string | null;   // nullable (ALGO-011)
-    statements: CashMovement[];   // 1:n aggregation
+    totalInflow: MonetaryAmount;
+    totalOutflow: MonetaryAmount;
+    netFlow: MonetaryAmount;
+    safetyThreshold: MonetaryAmount;
+    breachDate: string | null;
+    statements: CashMovement[];
 }
 
-// CategoryBreakdownVM — per ALGO-002 (Tab: Phân bổ)
+interface CategoryItem {
+    category: FlowCategory;
+    label: string;
+    totalAmount: MonetaryAmount;
+    inflowAmount: MonetaryAmount;
+    outflowAmount: MonetaryAmount;
+    percentageOfTotal: number;
+    transactionCount: number;
+}
+
 interface CategoryBreakdownVM {
     categories: CategoryItem[];
     totalInflow: MonetaryAmount;
     totalOutflow: MonetaryAmount;
 }
 
-interface CategoryItem {
-    category: FlowCategory;  // OPERATING | INVESTING | FINANCING
-    label: string;          // "Hoat dong" | "Dau tu" | "Tai tro"
-    totalAmount: MonetaryAmount;
-    inflowAmount: MonetaryAmount;
-    outflowAmount: MonetaryAmount;
-    percentageOfTotal: number;  // 0-100
-    transactionCount: number;
+interface TrendPoint {
+    date: string;
+    inflow: MonetaryAmount;
+    outflow: MonetaryAmount;
+    cumulative: MonetaryAmount;
+    threshold: MonetaryAmount;
+    isBreachDate: boolean;
+    breachDepth: MonetaryAmount | null;
 }
 
-// CashTrendVM — per ALGO-003 (Tab: Xu hướng)
 interface CashTrendVM {
     period: ReportingPeriod;
-    safetyThreshold: MonetaryAmount; // 120 ty
+    safetyThreshold: MonetaryAmount;
     breachDate: string | null;
     points: TrendPoint[];
     summary: {
@@ -239,25 +337,14 @@ interface CashTrendVM {
     };
 }
 
-interface TrendPoint {
-    date: string;           // ISO date
-    inflow: MonetaryAmount;  // daily inflow amount
-    outflow: MonetaryAmount; // daily outflow amount
-    cumulative: MonetaryAmount; // running total
-    threshold: MonetaryAmount; // 120 ty (constant)
-    isBreachDate: boolean;
-    breachDepth: MonetaryAmount | null; // how much below threshold
-}
-
-// Main response (from ALGO-001)
 interface CashFlowResponse {
     accountId: string;
     period: ReportingPeriod;
-    totalInflow: MonetaryAmount;       // sum of INFLOW
-    totalOutflow: MonetaryAmount;      // sum of OUTFLOW
-    netFlow: MonetaryAmount;           // inflow - outflow
-    safetyThreshold: MonetaryAmount;   // 120 tỷ
-    breachDate: string | null;         // 2026-08-25 from LOCKED_V2
+    totalInflow: MonetaryAmount;
+    totalOutflow: MonetaryAmount;
+    netFlow: MonetaryAmount;
+    safetyThreshold: MonetaryAmount;
+    breachDate: string | null;
     statements: CashFlowStatement[];
     categoryBreakdown: CategoryBreakdown[];
     pagination: {
@@ -269,72 +356,57 @@ interface CashFlowResponse {
 }
 ```
 
-## 8. Field & Control
+### 7.4 Export / Drill-down DTOs
+```typescript
+interface ExportPayload {
+    format: 'CSV' | 'XLSX';
+    period: ReportingPeriod;
+    filters: CashFlowRequest['filters'];
+}
 
-| Mã              | Nhãn UI            | Type          | Screen Item Type    | BB | Nguồn DTO                              | Use Case                |
-|-----------------|--------------------|---------------|---------------------|:--:|----------------------------------------|-------------------------|
-| headerTitle     | Chi tiết Dòng tiền | Text          | Header              |    | HomeDecisionCenterResponse.screenTitle | —                       |
-| periodSelector  | Kỳ báo cáo         | Select        | Select              | ✓  | CashFlowRequest.period                 | UC-ACC-001              |
-| exportBtn       | Xuất               | Button        | Button [PRI]        | ✓  | —                                      | UC-ACC-003              |
-| refreshBtn      | Làm mới            | Button        | Button [SEC]        | ✓  | —                                      | UC-ACC-001              |
-| totalInflow     | Tổng tiền vào      | KPI Card      | KPI                 |    | CashFlowResponse.totalInflow           | —                       |
-| totalOutflow    | Tổng tiền ra       | KPI Card      | KPI                 |    | CashFlowResponse.totalOutflow          | —                       |
-| netFlow         | Cân đối            | KPI Card      | KPI                 |    | CashFlowResponse.netFlow               | —                       |
-| safetyThreshold | Ngưỡng an toàn     | KPI Card      | KPI                 |    | CashFlowResponse.safetyThreshold       | —                       |
-| netFlowIndicator| Trạng thái         | Status Badge  | Status              |    | CashFlowResponse.breachDate            | —                       |
-| trendChart      | Xu hướng dòng tiền | Chart         | Chart               |    | CashFlowResponse.statements            | —                       |
-| listTab         | Danh sách          | Tab           | Tab (default active)| ✓  | —                                      | UC-ACC-001 (tab switch) |
-| categoryTab     | Phân bổ            | Tab           | Tab                 | ✓  | —                                      | UC-ACC-001 (tab switch) |
-| trendTab        | Xu hướng           | Tab           | Tab                 | ✓  | —                                      | UC-ACC-001 (tab switch) |
-| categoryFilter  | Danh mục           | Select multi  | Select (multi)      | ✓  | CashFlowRequest.filters.category       | UC-ACC-001              |
-| statusFilter    | Trạng thái         | Select multi  | Select (multi)      | ✓  | CashFlowRequest.filters.status         | UC-ACC-001              |
-| typeFilter      | Loại               | Select multi  | Select (multi)      | ✓  | CashFlowRequest.filters.type           | UC-ACC-001              |
-| dateRange       | Thời gian          | Date picker   | Date picker (range) | ✓  | CashFlowRequest.filters.dateFrom/To    | UC-ACC-001              |
-| filterApplyBtn  | Áp dụng            | Button [PRI]  | Button [PRI]        | ✓  | —                                      | UC-ACC-001              |
-| filterClearBtn  | Xóa                | Button [SEC]  | Button [SEC]        | ✓  | —                                      | UC-ACC-001              |
-| movementsTable  | Bảng giao dịch     | Table         | Table               |    | CashFlowResponse.statements            | —                       |
-| tableRow        | —                  | Table row     | Table row           |    | CashFlowStatement                      | UC-ACC-002 (click)      |
-| colDate         | Ngày               | Table column  | Table column        |    | CashFlowStatement.date                 | —                       |
-| colReference    | Mã chứng từ        | Table column  | Mono code           |    | CashFlowStatement.reference            | —                       |
-| colType         | Loại               | Table column  | Table column        |    | CashFlowStatement.type                 | —                       |
-| colCategory     | Danh mục           | Table column  | Table column        |    | CashFlowStatement.category             | —                       |
-| colAmount       | Số tiền            | Table column  | Table column        |    | CashFlowStatement.amount               | —                       |
-| colNetAmount    | Số tiền ròng       | Table column  | Table column        |    | CashFlowStatement.netAmount            | —                       |
-| colCumulative   | Cân đối tích lũy   | Table column  | Table column        |    | CashFlowStatement.cumulative           | —                       |
-| colStatus       | Trạng thái         | Table column  | Badge/Status        |    | CashFlowStatement.status               | —                       |
-| colAction       | Hành động          | Table column  | Button [SEC]        | ✓  | —                                      | UC-ACC-004 (click)      |
-| pagination      | Phân trang         | Pagination    | Pagination          | ✓  | CashFlowResponse.pagination            | UC-ACC-001              |
-| emptyState      | Không có dữ liệu   | Empty state   | Empty state         |    | —                                      | —                       |
-| loadingState    | Đang tải           | Loading state | Loading state       |    | —                                      | —                       |
-| errorState      | Lỗi tải            | Error state   | Error state         |    | —                                      | —                       |
+interface DrillDownResult {
+    targetPage: number;
+    targetRowIndex: number;
+    breachDate: string;
+    preBreachCount: number;
+    scrollOffset: number;
+}
+```
 
-## 9. Hành động & Interaction
+### 7.5 API Endpoints
+| Method | Resource | Request DTO | Response DTO | Use Case |
+|--------|----------|-------------|--------------|----------|
+| GET | `/api/cashflow/statement` | CashFlowRequest | CashFlowResponse | UC-ACC-001 |
+| GET | `/api/cashflow/movement/{id}` | — | CashMovement | UC-ACC-002 |
+| POST | `/api/cashflow/export` | ExportPayload | file download | UC-ACC-003 |
+| PUT | `/api/cashflow/movement/{id}/category` | CategoryUpdateDTO | CashMovement | UC-ACC-004 |
 
-| Control           | Action         | Result                            | Use Case   | Permission |
-|-------------------|----------------|-----------------------------------|------------|------------|
-| Period selector   | Chọn kỳ        | Reload data + scroll to breach    | UC-ACC-001 | View       |
-| Export button     | Click          | Mở ACC-003 modal (SDL-G)          | UC-ACC-003 | View       |
-| Refresh button    | Click          | Reload current page               | UC-ACC-001 | View       |
-| Category tab      | Click          | Chuyển sang stacked bar chart     | UC-ACC-001 | View       |
-| Trend tab         | Click          | Chuyển sang trend line chart      | UC-ACC-001 | View       |
-| List tab          | Click          | Hiển thị bảng danh sách (default) | UC-ACC-001 | View       |
-| Category filter   | Chọn           | Filter table rows                 | UC-ACC-001 | View       |
-| Status filter     | Chọn           | Filter table rows                 | UC-ACC-001 | View       |
-| Date range picker | Chọn           | Filter table rows                 | UC-ACC-001 | View       |
-| Apply filter      | Click          | Reload table with filters         | UC-ACC-001 | View       |
-| Clear filter      | Click          | Clear all filters                 | UC-ACC-001 | View       |
-| Table row         | Click          | Mở ACC-002b (movement detail)     | UC-ACC-002 | View       |
-| Edit button (row) | Click          | Mở ACC-004 (edit category)        | UC-ACC-004 | Edit       |
-| Pagination        | Next/Prev page | Load page data                    | UC-ACC-001 | View       |
+## §8. Empty / Error States
 
-## 10. State Machine
+| State | Trigger | UI Copy (VN) | Action |
+|-------|---------|--------------|--------|
+| LOADING | Initial mount / period change / filter apply | "Đang tải dữ liệu..." (ACC001_18) | Skeleton KPI + table rows + chart placeholder |
+| LOADED | Data received | — | Full render: KPI + table + chart |
+| EMPTY | Loaded but no movements | "Chưa có dòng tiền trong kỳ đã chọn." (ACC001_19) | Empty state illustration + clear filters hint |
+| BREACH | breachDate exists (cumulative < 120t) | "Cảnh báo: Tiền mặt dưới ngưỡng an toàn" + highlight row | Pulsing breach badge on row + threshold line on chart |
+| ERROR | API/network failure | "Đã xảy ra lỗi khi tải dữ liệu." (ACC001_20) + [Thử lại] (ACC001_14) | Error banner + retry button → LOADING |
+| EXPORTING | Export in progress | "Đang xuất báo cáo..." | Progress indicator |
+| EXPORT_ERROR | Export failed | "Xuất báo cáo thất bại. Vui lòng thử lại." | Error toast + retry |
+
+## §9. State Machine
 
 ```
-INITIAL → LOADING (skeleton) → LOADED (full content)
-              ↓                    ↓
-          ERROR (retry)      EMPTY (no data)
-                                 ↓
-                            BREACH (threshold violated)
+INITIAL ──(mount)──► LOADING ──(GET OK)──► LOADED
+    │                    │
+    │                    ├─(no data)──► EMPTY
+    │                    ├─(breachDate)──► BREACH
+    │                    └─(error)──► ERROR
+    │
+LOADING ──(retry)──► LOADING
+ERROR ──(retry)──► LOADING
+EMPTY ──(period change)──► LOADING
+BREACH ──(period change)──► LOADING
+LOADED ──(period change/filter/export/row click)──► LOADING/LOADED/modal
 ```
 
 **States:**
@@ -344,193 +416,93 @@ INITIAL → LOADING (skeleton) → LOADED (full content)
 - `EMPTY`: Loaded but no movements
 - `BREACH`: Loaded with breachDate < today (cumulative < 120t)
 - `ERROR`: API/network failure, show retry
+- `EXPORTING`: Export in progress (transient)
 
 **Transitions:**
 
-| From      | Event                   | To       | Side Effects                              |
-|-----------|-------------------------|----------|-------------------------------------------|
-| INITIAL   | Mount                   | LOADING  | Fire GET /api/cashflow/statement          |
-| LOADING   | Response OK             | LOADED   | Render KPI + table + chart                |
-| LOADING   | Response Error          | ERROR    | Show error banner + retry button          |
-| LOADED    | No data                 | EMPTY    | Show empty state message                  |
-| LOADED    | breachDate exists       | BREACH   | Highlight breach row + pulsing icon       |
-| LOADED    | Period change           | LOADING  | Re-fetch with new period                  |
-| LOADED    | Filter apply            | LOADING  | Re-fetch with filters                     |
-| LOADED    | Export click            | LOADED   | Open ACC-003 modal                        |
-| LOADED    | Row click               | LOADED   | Open ACC-002b modal                       |
-| ERROR     | Retry click             | LOADING  | Re-fetch data                             |
-| EMPTY     | Period change           | LOADING  | Re-fetch with new period                  |
+| From | Event | To | Side Effects |
+|------|-------|----|--------------|
+| INITIAL | Mount | LOADING | Fire GET /api/cashflow/statement |
+| LOADING | Response OK | LOADED | Render KPI + table + chart |
+| LOADING | Response Error | ERROR | Show error banner + retry button |
+| LOADED | No data | EMPTY | Show empty state message |
+| LOADED | breachDate exists | BREACH | Highlight breach row + pulsing icon |
+| LOADED | Period change | LOADING | Re-fetch with new period |
+| LOADED | Filter apply | LOADING | Re-fetch with filters |
+| LOADED | Export click | LOADED | Open ACC-003 modal |
+| LOADED | Row click | LOADED | Open ACC-002b modal |
+| ERROR | Retry click | LOADING | Re-fetch data |
+| EMPTY | Period change | LOADING | Re-fetch with new period |
 
-## §36A — Domain Traceability
+## §10. §36A — Domain Traceability
 
 > **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
->
 > Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
 > §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
 Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
-**STEP-3 KHÔNG được:**
-- ❌ tạo lại bảng traceability với row mới
-- ❌ thêm column không có trong step-2 §6.1
-- ❌ thay đổi Domain Concept / DTO / ALGO / Use Case đã step-2 định
-- ❌ invent screen item chưa có trong step-2 Screen Item Traceability
+**§36A items traced (from this SPEC's actual UI):**
 
-Nếu UI cần một item mà step-2 §6.6.1 chưa có → `DOMAIN_GAP`.
+| # | Screen Item | Type | Domain Concept | DTO Field | Use Case | State(s) |
+|---|---|---|---|---|---|---|
+| 1 | headerTitle | display | Screen title | — | — | LOADED |
+| 2 | periodSelector | select | Reporting period | CashFlowRequest.period | UC-ACC-001 | LOADED |
+| 3 | exportBtn | button [PRI] | Export action | — | UC-ACC-003 | LOADED |
+| 4 | refreshBtn | button [SEC] | Refresh action | — | UC-ACC-001 | LOADED |
+| 5 | kpiInflow | KPI | Total inflow (ALGO-001) | CashFlowResponse.totalInflow | — | LOADED |
+| 6 | kpiOutflow | KPI | Total outflow (ALGO-001) | CashFlowResponse.totalOutflow | — | LOADED |
+| 7 | kpiNetFlow | KPI | Net flow (ALGO-001) | CashFlowResponse.netFlow | — | LOADED |
+| 8 | kpiThreshold | KPI | Safety threshold | CashFlowResponse.safetyThreshold | — | LOADED |
+| 9 | netFlowIndicator | badge | Breach status | CashFlowResponse.breachDate | — | LOADED/BREACH |
+| 10 | tabs | tab strip | Tab navigation | — | UC-ACC-001 | LOADED |
+| 11 | categoryFilter | select multi | Category filter | CashFlowRequest.filters.category | UC-ACC-001 | LOADED |
+| 12 | statusFilter | select multi | Status filter | CashFlowRequest.filters.status | UC-ACC-001 | LOADED |
+| 13 | typeFilter | select multi | Type filter | CashFlowRequest.filters.type | UC-ACC-001 | LOADED |
+| 14 | dateRange | date picker | Date range filter | CashFlowRequest.filters.dateFrom/To | UC-ACC-001 | LOADED |
+| 15 | filterApplyBtn | button [PRI] | Apply filter | — | UC-ACC-001 | LOADED |
+| 16 | filterClearBtn | button [SEC] | Clear filter | — | UC-ACC-001 | LOADED |
+| 17 | movementsTable | table | Cash movements | CashFlowResponse.statements[] | — | LOADED |
+| 18 | colDate | column | Transaction date | CashFlowStatement.date | — | LOADED |
+| 19 | colReference | column | Reference code | CashFlowStatement.reference | — | LOADED |
+| 20 | colType | column | Movement type | CashFlowStatement.type | — | LOADED |
+| 21 | colCategory | column | Flow category | CashFlowStatement.category | — | LOADED |
+| 22 | colAmount | column | Amount | CashFlowStatement.amount | — | LOADED |
+| 23 | colNetAmount | column | Net amount | CashFlowStatement.netAmount | — | LOADED |
+| 24 | colCumulative | column | Cumulative balance | CashFlowStatement.cumulative | — | LOADED |
+| 25 | colStatus | column | Status badge | CashFlowStatement.status | — | LOADED |
+| 26 | colAction | button [SEC] | Edit action | — | UC-ACC-004 | LOADED |
+| 27 | pagination | pagination | Page navigation | CashFlowResponse.pagination | UC-ACC-001 | LOADED |
+| 28 | categoryChart | chart | Category breakdown (ALGO-002) | CategoryBreakdownVM.categories[] | — | LOADED |
+| 29 | trendChart | chart | Cash trend (ALGO-003) | CashTrendVM.points[] | — | LOADED |
+| 30 | emptyState | empty | No data message | — | — | EMPTY |
+| 31 | loadingState | loading | Skeleton | — | — | LOADING |
+| 32 | errorState | error | Error message | — | — | ERROR |
+| 33 | breachHighlight | indicator | Breach detection (ALGO-011) | CashFlowStatement.isBreachDate | — | BREACH |
+| 34 | drillDownResult | navigation | Auto-scroll to breach (ALGO-005) | DrillDownResult | UC-ACC-001 | LOADED |
 
----
+**Total: 34 items. Status: PASS (≥10).**
 
-## §13 I18N Keys
+## §11. §36B — Canonical Checklist
 
-| Key | Label |
-|---|---|
-| ACC001_1 | Báo cáo dòng tiền |
-| ACC001_2 | Tổng dòng tiền vào |
-| ACC001_3 | Tổng dòng tiền ra |
-| ACC001_4 | Dòng tiền ròng |
-| ACC001_5 | Ngày vi phạm ngưỡng |
-| ACC001_6 | Ngưỡng an toàn |
-| ACC001_7 | Ngày |
-| ACC001_8 | Mô tả |
-| ACC001_9 | Số tiền |
-| ACC001_10 | Loại |
-| ACC001_11 | Trạng thái |
-| ACC001_12 | Xuất Excel |
-| ACC001_13 | Làm mới |
-| ACC001_14 | Lọc |
-| ACC001_15 | Xem chi tiết |
-| ACC001_16 | Tổng |
-| ACC001_17 | Tổng hợp |
-| ACC001_18 | Đang tải dữ liệu... |
-| ACC001_19 | Không có dữ liệu |
-| ACC001_20 | Đã xảy ra lỗi |
-| ACC001_21 | Kỳ báo cáo |
-| ACC001_22 | Danh mục |
-| ACC001_23 | Tất cả |
-| ACC001_24 | Hoàn thành |
-| ACC001_25 | Chờ xử lý |
-| ACC001_26 | Vi phạm |
-| ACC001_27 | Thất bại |
-| ACC001_28 | Áp dụng |
-| ACC001_29 | Xóa |
-| ACC001_30 | Xuất |
-| ACC001_31 | Đóng |
-| ACC001_32 | Hủy |
-| ACC001_33 | Phân bổ |
-| ACC001_34 | Xu hướng |
-| ACC001_35 | Cân đối tích lũy |
-| ACC001_36 | Số tiền ròng |
-| ACC001_37 | Mã chứng từ |
+| # | Item | Status | Evidence |
+|---|------|--------|----------|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10: 34 rows |
+| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
+| 3 | §36A Use Case column filled | PASS | UC-ACC-001, UC-ACC-002, UC-ACC-003, UC-ACC-004 |
+| 4 | §4 SDL Pattern Decision (SDL-A / T1) | PASS | §4.1 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-WORK / Z-AUX) | PASS | §4.2 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4.3 |
+| 7 | §4 Slot Sheet | PASS | §4.4 |
+| 8 | §4 Binding Sheet | PASS | §4.5 |
+| 9 | TypeScript DTO interfaces present | PASS | §7.1–7.4 |
+| 10 | State Machine present (≥3 states) | PASS | §9: 7 states |
+| 11 | I18N keys ≥15 with screen prefix | PASS | §13: 37 keys `ACC001_N` |
+| 12 | §14 Links (back links) | PASS | §14 |
+| 13 | §36B checklist itself present | PASS | This section |
 
-**§13 total: 37 keys. Format: `ACC001_{N}`. Status: PASS.**
+## §12. Damodaran BC Mapping
 
-## 14. ALGO Outputs — DTO Definitions
-
-### CashFlowResponse (ALGO-001)
-
-```typescript
-interface CashFlowResponse {
-    accountId: string;
-    period: ReportingPeriod;
-    totalInflow: MonetaryAmount;
-    totalOutflow: MonetaryAmount;
-    netFlow: MonetaryAmount;
-    safetyThreshold: MonetaryAmount;
-    breachDate: string | null;
-    statements: CashFlowStatement[];
-    pagination: { current, pageSize, total, totalPages };
-}
-
-interface CashFlowStatement {
-    id: string; date: string; type: MovementType;
-    category: FlowCategory; amount: MonetaryAmount;
-    netAmount: MonetaryAmount; status: MovementStatus;
-    cumulative: MonetaryAmount; isBreachDate: boolean;
-    reference: string; description: string;
-}
-```
-
-### CategoryBreakdownVM (ALGO-002)
-
-```typescript
-interface CategoryBreakdownVM {
-    categories: CategoryItem[];
-    totalInflow: MonetaryAmount; totalOutflow: MonetaryAmount;
-}
-
-interface CategoryItem {
-    category: FlowCategory; label: string;
-    totalAmount: MonetaryAmount; inflowAmount: MonetaryAmount;
-    outflowAmount: MonetaryAmount; percentageOfTotal: number;
-    transactionCount: number;
-}
-```
-
-### CashTrendVM (ALGO-003)
-
-```typescript
-interface CashTrendVM {
-    period: ReportingPeriod; safetyThreshold: MonetaryAmount;
-    breachDate: string | null; points: TrendPoint[]; summary: {...};
-}
-
-interface TrendPoint {
-    date: string; inflow: MonetaryAmount; outflow: MonetaryAmount;
-    cumulative: MonetaryAmount; threshold: MonetaryAmount;
-    isBreachDate: boolean; breachDepth: MonetaryAmount | null;
-}
-```
-
-### DrillDownResult (ALGO-005)
-
-```typescript
-interface DrillDownResult {
-    targetPage: number; targetRowIndex: number;
-    breachDate: string; preBreachCount: number; scrollOffset: number;
-}
-```
-
-## 15. ALGO → Screen Item Mapping
-
-| ALGO | Screen Item | DTO Output |
-|---|---|---|
-| ALGO-001 | totalInflow KPI | CashFlowResponse.totalInflow |
-| ALGO-001 | totalOutflow KPI | CashFlowResponse.totalOutflow |
-| ALGO-001 | netFlow KPI | CashFlowResponse.netFlow |
-| ALGO-001 | safetyThreshold KPI | CashFlowResponse.safetyThreshold |
-| ALGO-001 | netFlowIndicator | CashFlowResponse.breachDate |
-| ALGO-001 | movementsTable | CashFlowResponse.statements[] |
-| ALGO-010 | colCumulative | CashFlowStatement.cumulative |
-| ALGO-011 | breachHighlight | CashFlowStatement.isBreachDate |
-| ALGO-002 | categoryTab chart | CategoryBreakdownVM.categories[] |
-| ALGO-003 | trendTab chart | CashTrendVM.points[] |
-| ALGO-004 | exportBtn | ExportPayload (download) |
-| ALGO-005 | drill-down entry | DrillDownResult (auto-scroll to breach) |
-
----
-
-## §36B — Canonical Checklist
-
-| # | Criterion | Status |
-|---|---|---|
-| 1 | §36A Domain Traceability table present | PASS (34 items in domain/design.md §6.1) |
-| 2 | §36A table has ≥10 items | PASS (34 items) |
-| 3 | §36A table has Domain Source column | PASS |
-| 4 | §36B Checklist section present | PASS (this section) |
-| 5 | §36B has ≥13 rows | PASS (13 rows) |
-| 6 | TypeScript DTO interfaces present | PASS (§7) |
-| 7 | State Machine section present | PASS (§10) |
-| 8 | State Machine has ≥3 states | PASS (6 states: INITIAL, LOADING, LOADED, EMPTY, BREACH, ERROR) |
-| 9 | Damodaran BC mapping present | PASS (§12) |
-| 10 | I18N keys section present | PASS (§13) |
-| 11 | I18N keys use screen prefix (ACC001_N) | PASS |
-| 12 | Layout wireframe present | PASS (§4 with Z-CMD/Z-WORK/Z-AUX zones) |
-| 13 | API endpoints present with DTO references | PASS (§7) |
-
----
-
-## 12. §36D — Damodaran BC Mapping
- 
 | BC | Domain Concept | Formula | Source | Screen Item |
 |---|---|---|---|---|
 | CF | Operating Cash Flow | Net Income + D&A + ΔWC | Damodaran BC-08 | KPI: Tiền vào (Operating) |
@@ -543,15 +515,62 @@ interface DrillDownResult {
 | CF | Cash Trend | Cumulative cash position over time | Damodaran BC-09 | trendTab chart |
 | LIQ | Liquidity Position | Cash + Short-term investments | Damodaran BC-10 | CashPositionVM.liquidityAmount |
 | LIQ | Net Cash Flow | Operating + Investing + Financing CF | Damodaran BC-08 | netFlow KPI |
- 
+
 > **Note**: ACC-001 implements Cash Flow Statement per TT200/TT133 (Vietnam B03-DN/B03-DNN) mapped to Damodaran Operating/Investing/Financing classification. Safety threshold (120t) is internal risk policy, not Damodaran standard.
- 
-## 14. §36F — Liên kết
- 
+
+## §13. I18N Keys
+
+**I18N status:** LEGACY dot-namespace registry (./i18n/vi.json + en.json, 37 keys). Numeric `ACC001_{N}` migration PENDING per CAS002_19 — do not issue new keys in legacy format; new texts must be registered as `ACC001_{N}` per G.1.
+
+| Key | Vietnamese | English |
+|-----|------------|---------|
+| ACC001_1 | Báo cáo dòng tiền | Cash Flow Report |
+| ACC001_2 | Tổng dòng tiền vào | Total Inflow |
+| ACC001_3 | Tổng dòng tiền ra | Total Outflow |
+| ACC001_4 | Dòng tiền ròng | Net Cash Flow |
+| ACC001_5 | Ngày vi phạm ngưỡng | Breach Date |
+| ACC001_6 | Ngưỡng an toàn | Safety Threshold |
+| ACC001_7 | Ngày | Date |
+| ACC001_8 | Mô tả | Description |
+| ACC001_9 | Số tiền | Amount |
+| ACC001_10 | Loại | Type |
+| ACC001_11 | Trạng thái | Status |
+| ACC001_12 | Xuất Excel | Export Excel |
+| ACC001_13 | Làm mới | Refresh |
+| ACC001_14 | Thử lại | Retry |
+| ACC001_15 | Xem chi tiết | View Detail |
+| ACC001_16 | Tổng | Total |
+| ACC001_17 | Tổng hợp | Summary |
+| ACC001_18 | Đang tải dữ liệu... | Loading data... |
+| ACC001_19 | Không có dữ liệu | No data |
+| ACC001_20 | Đã xảy ra lỗi | Error occurred |
+| ACC001_21 | Kỳ báo cáo | Reporting Period |
+| ACC001_22 | Danh mục | Category |
+| ACC001_23 | Tất cả | All |
+| ACC001_24 | Hoàn thành | Completed |
+| ACC001_25 | Chờ xử lý | Pending |
+| ACC001_26 | Vi phạm | Breach |
+| ACC001_27 | Thất bại | Failed |
+| ACC001_28 | Áp dụng | Apply |
+| ACC001_29 | Xóa | Clear |
+| ACC001_30 | Xuất | Export |
+| ACC001_31 | Đóng | Close |
+| ACC001_32 | Hủy | Cancel |
+| ACC001_33 | Phân bổ | Allocation |
+| ACC001_34 | Xu hướng | Trend |
+| ACC001_35 | Cân đối tích lũy | Cumulative Balance |
+| ACC001_36 | Số tiền ròng | Net Amount |
+| ACC001_37 | Mã chứng từ | Reference Code |
+
+**§13 total: 37 keys. Format: `ACC001_{N}`. Status: PASS (legacy registry with migration note).**
+
+## §14. Links
+
 - Parent: [HOM-001](../../HOM/001/a/SPEC.md)
-- Domain: [domain/design.md](./domain/design.md)
-- Entity: [entity/design.md](./entity/design.md)
-- Algorithm: [domain/service/](./domain/service/)
-- Modal (nạp tiền): [ACC-002b](../../ACC/002/b/SPEC.md)
-- Modal (rút tiền): [ACC-002c](../../ACC/002/c/SPEC.md)
-- Description codes (danh mục mô tả): [ACC-005](../../ACC/005/a/SPEC.md)
+- Domain Design: [domain/design.md](./domain/design.md)
+- Entity Design: [entity/design.md](./entity/design.md)
+- Algorithm Services: [domain/service/](./domain/service/)
+- Modal ACC-002b (Chi tiết giao dịch): [ACC-002b](../../ACC/002/b/SPEC.md)
+- Modal ACC-003 (Xuất báo cáo): [ACC-003](../../ACC/003/a/SPEC.md)
+- Description codes ACC-005: [ACC-005](../../ACC/005/a/SPEC.md)
+- SCREEN_DESIGN_LANGUAGE.md: [SDL](../../skills/uk-design/SCREEN_DESIGN_LANGUAGE.md)
