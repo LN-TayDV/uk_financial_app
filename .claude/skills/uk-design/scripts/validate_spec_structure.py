@@ -1,0 +1,337 @@
+#!/usr/bin/env python3
+"""
+Automated SPEC.md Structure Validator
+Validates 14 canonical sections, §36A reference, §36B checklist, §9 states, §13 i18n keys, §4 wireframe zones, §7 DTOs.
+Usage: python validate_spec_structure.py <SPEC.md>
+Returns: PASS/FAIL with specific line numbers. No LLM context needed.
+"""
+
+import re
+import sys
+import json
+from pathlib import Path
+from typing import List, Tuple, Dict, Any
+
+class SpecValidator:
+    def __init__(self, spec_path: Path):
+        self.spec_path = spec_path
+        self.content = spec_path.read_text(encoding='utf-8')
+        self.lines = self.content.split('\n')
+        self.errors: List[str] = []
+        self.warnings: List[str] = []
+        self.section_lines: Dict[str, int] = {}
+        
+    def find_section(self, pattern: str) -> int:
+        """Find line number of section header (1-indexed). Returns -1 if not found."""
+        for i, line in enumerate(self.lines):
+            if re.match(pattern, line.strip()):
+                return i + 1
+        return -1
+    
+    def validate_sections(self) -> bool:
+        """Check all 14 canonical sections exist."""
+        required_sections = [
+            (r'^##\s*§1[\.\s]+Mục\s+đích', '§1 Mục đích'),
+            (r'^##\s*§2[\.\s]+User\s+story', '§2 User story'),
+            (r'^##\s*§3[\.\s]+Điều\s+kiện\s+vào', '§3 Điều kiện vào / Deep-link'),
+            (r'^##\s*§4[\.\s]+(Layout|Bố\s+cục)', '§4 Layout (wireframe)'),
+            (r'^##\s*§5[\.\s]+Trường', '§5 Trường & control'),
+            (r'^##\s*§6[\.\s]+Hành\s+động', '§6 Hành động'),
+            (r'^##\s*§7[\.\s]+(API|DTO)', '§7 API / Dữ liệu (DTO)'),
+            (r'^##\s*§8[\.\s]+(Empty|Error|Loading)', '§8 Empty / Error states'),
+            (r'^##\s*§9[\.\s]+State\s+Machine', '§9 State Machine'),
+            (r'^##\s*§10[\.\s]+§36A', '§10 §36A Domain Traceability'),
+            (r'^##\s*§11[\.\s]+§36B', '§11 §36B Canonical Checklist'),
+            (r'^##\s*§12[\.\s]+(§36D|Damodaran)', '§12 Damodaran BC Mapping'),
+            (r'^##\s*§13[\.\s]+I18N', '§13 I18N keys'),
+            (r'^##\s*§14[\.\s]+Liên\s+kết', '§14 Liên kết'),
+        ]
+        
+        all_pass = True
+        for pattern, name in required_sections:
+            line = self.find_section(pattern)
+            if line == -1:
+                self.errors.append(f"MISSING SECTION: {name} (pattern: {pattern})")
+                all_pass = False
+            else:
+                self.section_lines[name] = line
+        return all_pass
+    
+    def validate_section_order(self) -> bool:
+        """Check sections are in correct order 1-14."""
+        section_order = [
+            '§1 Mục đích', '§2 User story', '§3 Điều kiện vào / Deep-link',
+            '§4 Layout (wireframe)', '§5 Trường & control', '§6 Hành động',
+            '§7 API / Dữ liệu (DTO)', '§8 Empty / Error states', '§9 State Machine',
+            '§10 §36A Domain Traceability', '§11 §36B Canonical Checklist',
+            '§12 Damodaran BC Mapping', '§13 I18N keys', '§14 Liên kết'
+        ]
+        
+        lines_in_order = []
+        for s in section_order:
+            if s in self.section_lines:
+                lines_in_order.append((s, self.section_lines[s]))
+        
+        all_pass = True
+        for i in range(1, len(lines_in_order)):
+            if lines_in_order[i][1] < lines_in_order[i-1][1]:
+                self.errors.append(f"SECTION ORDER: {lines_in_order[i][0]} (line {lines_in_order[i][1]}) before {lines_in_order[i-1][0]} (line {lines_in_order[i-1][1]})")
+                all_pass = False
+        return all_pass
+    
+    def _find_section_key(self, prefix: str) -> str:
+        """Find section key by prefix (case-insensitive)."""
+        for k in self.section_lines:
+            if k.lower().startswith(prefix.lower()):
+                return k
+        return None
+    
+    def validate_section_36a(self) -> bool:
+        """§10 §36A must reference domain/design.md §6.1, not create own table."""
+        if '§10 §36A Domain Traceability' not in self.section_lines:
+            return False
+        
+        start = self.section_lines['§10 §36A Domain Traceability']
+        end = len(self.lines)
+        for s in ['§11 §36B Canonical Checklist', '§12 Damodaran BC Mapping', '§13 I18N keys', '§14 Liên kết']:
+            if s in self.section_lines and self.section_lines[s] > start:
+                end = min(end, self.section_lines[s])
+        
+        section_content = '\n'.join(self.lines[start-1:end-1])
+        
+        # Must contain reference to domain/design.md §6.1
+        if 'domain/design.md' not in section_content and 'design.md §6.1' not in section_content:
+            self.errors.append(f"§36A (line {start}): Missing reference to domain/design.md §6.1")
+            return False
+        
+        # Must NOT contain a raw traceability table (| Screen Item | Type | Domain Source |)
+        if '| Screen Item | Type | Domain Source |' in section_content:
+            self.errors.append(f"§36A (line {start}): Contains self-created traceability table — must reference domain/design.md §6.1 only")
+            return False
+        
+        return True
+    
+    def validate_section_36b(self) -> bool:
+        """§11 §36B must have 13 checklist rows with PASS/FAIL."""
+        if '§11 §36B Canonical Checklist' not in self.section_lines:
+            return False
+        
+        start = self.section_lines['§11 §36B Canonical Checklist']
+        end = len(self.lines)
+        for s in ['§12 Damodaran BC Mapping', '§13 I18N keys', '§14 Liên kết']:
+            if s in self.section_lines and self.section_lines[s] > start:
+                end = min(end, self.section_lines[s])
+        
+        section_content = '\n'.join(self.lines[start-1:end-1])
+        
+        # Count checklist items (lines with [ ] or [x] or [✓] or PASS/FAIL)
+        checklist_pattern = r'^\s*[-*]\s*\[[ x✓]\]|^\s*\d+\.\s*\[[ x✓]\]|PASS|FAIL'
+        matches = re.findall(checklist_pattern, section_content, re.MULTILINE | re.IGNORECASE)
+        
+        if len(matches) < 13:
+            self.errors.append(f"§36B (line {start}): Only {len(matches)} checklist rows, need ≥13")
+            return False
+        
+        return True
+    
+    def validate_section_9_state_machine(self) -> bool:
+        """§9 State Machine must have ≥3 states including INITIAL/LOADING/LOADED/ERROR."""
+        if '§9 State Machine' not in self.section_lines:
+            return False
+        
+        start = self.section_lines['§9 State Machine']
+        end = len(self.lines)
+        for s in ['§10 §36A Domain Traceability', '§11 §36B Canonical Checklist', '§12 Damodaran BC Mapping', '§13 I18N keys', '§14 Liên kết']:
+            if s in self.section_lines and self.section_lines[s] > start:
+                end = min(end, self.section_lines[s])
+        
+        section_content = '\n'.join(self.lines[start-1:end-1])
+        
+        required_states = ['INITIAL', 'LOADING', 'LOADED', 'ERROR']
+        found_states = [s for s in required_states if s in section_content]
+        
+        if len(found_states) < 3:
+            self.errors.append(f"§9 (line {start}): Only {len(found_states)}/4 required states found ({', '.join(found_states)}). Need >=3 of INITIAL/LOADING/LOADED/ERROR")
+            return False
+        
+        # Check for transitions documentation
+        if 'transition' not in section_content.lower() and '→' not in section_content:
+            self.warnings.append(f"§9 (line {start}): No transition documentation found (→ or 'transition')")
+        
+        return True
+    
+    def validate_section_13_i18n(self) -> bool:
+        """§13 I18N keys must use screen prefix (CTX-NNN_KEY)."""
+        # Find the actual section key (case-insensitive for Keys/keys)
+        section_key = None
+        for k in self.section_lines:
+            if k.lower().startswith('§13 i18n'):
+                section_key = k
+                break
+        if not section_key:
+            return False
+        
+        start = self.section_lines[section_key]
+        end = len(self.lines)
+        for s in ['§14 Liên kết']:
+            if s in self.section_lines and self.section_lines[s] > start:
+                end = min(end, self.section_lines[s])
+        
+        section_content = '\n'.join(self.lines[start-1:end-1])
+        
+        # Extract screen ID from file path (e.g., CAS/002/a/SPEC.md -> CAS002)
+        screen_id_match = re.search(r'([A-Z]{2,4})[\\/](\d{3})', str(self.spec_path))
+        if not screen_id_match:
+            self.warnings.append(f"§13: Could not extract screen ID from path {self.spec_path}")
+            return True
+        
+        expected_prefix = f"{screen_id_match.group(1)}{screen_id_match.group(2)}_"
+        
+        # Find i18n keys (lines with key: value pattern)
+        key_pattern = r'^\s*["\']?([A-Z]{2,4}\d{3}_[\w.]+)["\']?\s*:'
+        keys = re.findall(key_pattern, section_content, re.MULTILINE)
+        
+        if not keys:
+            self.errors.append(f"§13 (line {start}): No i18n keys found with screen prefix pattern")
+            return False
+        
+        non_prefixed = [k for k in keys if not k.startswith(expected_prefix)]
+        if non_prefixed:
+            self.errors.append(f"§13 (line {start}): {len(non_prefixed)} keys missing prefix '{expected_prefix}': {non_prefixed[:5]}")
+            return False
+        
+        return True
+    
+    def validate_section_4_wireframe(self) -> bool:
+        """§4 Layout must have wireframe with zones (Z-CMD/Z-SUB/Z-WORK/Z-AUX or Z-DLG-BODY/Z-DLG-CMD)."""
+        if '§4 Layout (wireframe)' not in self.section_lines:
+            return False
+        
+        start = self.section_lines['§4 Layout (wireframe)']
+        end = len(self.lines)
+        for s in ['§5 Trường & control', '§6 Hành động', '§7 API / Dữ liệu (DTO)', '§8 Empty / Error states', '§9 State Machine', '§10 §36A Domain Traceability', '§11 §36B Canonical Checklist', '§12 Damodaran BC Mapping', '§13 I18N keys', '§14 Liên kết']:
+            if s in self.section_lines and self.section_lines[s] > start:
+                end = min(end, self.section_lines[s])
+        
+        section_content = '\n'.join(self.lines[start-1:end-1])
+        
+        # Check for zone markers
+        full_screen_zones = ['Z-CMD', 'Z-WORK']
+        dialog_zones = ['Z-DLG-BODY', 'Z-DLG-CMD']
+        
+        has_full = all(z in section_content for z in full_screen_zones)
+        has_dialog = all(z in section_content for z in dialog_zones)
+        
+        if not (has_full or has_dialog):
+            self.errors.append(f"§4 (line {start}): Wireframe missing required zones (Z-CMD/Z-WORK for full-screen OR Z-DLG-BODY/Z-DLG-CMD for dialog)")
+            return False
+        
+        # Check for slot sheet and binding sheet
+        if 'Slot Sheet' not in section_content and 'slot sheet' not in section_content.lower():
+            self.warnings.append(f"§4 (line {start}): No slot sheet found")
+        if 'Binding Sheet' not in section_content and 'binding sheet' not in section_content.lower():
+            self.warnings.append(f"§4 (line {start}): No binding sheet found")
+        
+        return True
+    
+    def validate_section_7_dto(self) -> bool:
+        """§7 API/DTO must have TypeScript interfaces with type annotations."""
+        if '§7 API / Dữ liệu (DTO)' not in self.section_lines:
+            return False
+        
+        start = self.section_lines['§7 API / Dữ liệu (DTO)']
+        end = len(self.lines)
+        for s in ['§8 Empty / Error states', '§9 State Machine', '§10 §36A Domain Traceability', '§11 §36B Canonical Checklist', '§12 Damodaran BC Mapping', '§13 I18N keys', '§14 Liên kết']:
+            if s in self.section_lines and self.section_lines[s] > start:
+                end = min(end, self.section_lines[s])
+        
+        section_content = '\n'.join(self.lines[start-1:end-1])
+        
+        # Check for TypeScript interface definitions
+        if 'interface' not in section_content and 'type ' not in section_content:
+            self.errors.append(f"§7 (line {start}): No TypeScript interface/type definitions found")
+            return False
+        
+        # Check for type annotations (field: type)
+        if not re.search(r'\w+\s*:\s*(string|number|boolean|Date|\[\]|Record<|Partial<|Pick<)', section_content):
+            self.warnings.append(f"§7 (line {start}): DTO fields may lack type annotations")
+        
+        return True
+    
+    def run(self) -> Dict[str, Any]:
+        """Run all validations."""
+        results = {
+            'file': str(self.spec_path),
+            'sections_exist': self.validate_sections(),
+            'sections_order': self.validate_section_order(),
+            'section_36a': self.validate_section_36a(),
+            'section_36b': self.validate_section_36b(),
+            'section_9': self.validate_section_9_state_machine(),
+            'section_13': self.validate_section_13_i18n(),
+            'section_4': self.validate_section_4_wireframe(),
+            'section_7': self.validate_section_7_dto(),
+            'errors': self.errors,
+            'warnings': self.warnings,
+        }
+        results['overall'] = all([
+            results['sections_exist'],
+            results['sections_order'],
+            results['section_36a'],
+            results['section_36b'],
+            results['section_9'],
+            results['section_13'],
+            results['section_4'],
+            results['section_7'],
+        ])
+        return results
+
+def main():
+    if len(sys.argv) < 2:
+        print("Usage: python validate_spec_structure.py <SPEC.md>")
+        sys.exit(1)
+    
+    spec_path = Path(sys.argv[1])
+    if not spec_path.exists():
+        print(f"ERROR: File not found: {spec_path}")
+        sys.exit(1)
+    
+    validator = SpecValidator(spec_path)
+    results = validator.run()
+    
+    print(f"\n{'='*60}")
+    print(f"SPEC VALIDATION: {spec_path.name}")
+    print(f"{'='*60}")
+    
+    checks = [
+        ('14 Sections Exist', results['sections_exist']),
+        ('Sections Order', results['sections_order']),
+        ('§36A Reference', results['section_36a']),
+        ('§36B Checklist (13+)', results['section_36b']),
+        ('§9 State Machine (>=3 states)', results['section_9']),
+        ('§13 I18N Prefixed Keys', results['section_13']),
+        ('§4 Wireframe Zones', results['section_4']),
+        ('§7 DTO TypeScript', results['section_7']),
+    ]
+    
+    for name, passed in checks:
+        status = "PASS" if passed else "FAIL"
+        print(f"  {status}  {name}")
+    
+    if results['warnings']:
+        print(f"\nWARNINGS:")
+        for w in results['warnings']:
+            print(f"  [WARN] {w}")
+    
+    if results['errors']:
+        print(f"\nERRORS:")
+        for e in results['errors']:
+            print(f"  [ERROR] {e}")
+    
+    print(f"\n{'='*60}")
+    print(f"OVERALL: {'PASS' if results['overall'] else 'FAIL'}")
+    print(f"{'='*60}\n")
+    
+    sys.exit(0 if results['overall'] else 1)
+
+if __name__ == '__main__':
+    main()

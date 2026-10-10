@@ -29,10 +29,25 @@ Dự phóng tiền vào/ra 13 tuần + Actual 12 tháng; **khóa phiên bản** 
 | APAR-02             | Đưa vào giả định  | CF-02 feed AP               |
 | Deep-link           | `?scenarioId=`    | Load scenario               |
 
-## §4. Bố cục (wireframe — SDL-B: Master-Detail List + KPI)
+## §4. Bố cục (wireframe — SDL-B: Filter + Multi Result + Action)
 
-**Pattern:** SDL-B / T2 — Analysis + Command
-**Zone:** Z-CMD (TOP) + Z-SUB (KPI) + Z-WORK (chart + tabs + table)
+### 4.1 SDL Pattern Decision
+
+- **Pattern**: SDL-B / T2
+- **Type**: T3 Operation list (Filter + Multi Result + Action)
+- **Primary Task**: Chạy dự báo tiền 13 tuần, lưu/khóa phiên bản, so sánh, xuất báo cáo
+- **Why this pattern**: Task = lọc kịch bản/kỳ + nhiều kết quả trực quan (KPI, chart, bảng) + hành động command (chạy, lưu, khóa, so sánh, xuất). Phù hợp SDL-B vì không phải master-detail CRUD (SDL-A) hay form cài đặt (SDL-G).
+
+### 4.2 Zone Allocation (full-screen)
+
+| Zone | ASCII Region | Content | SDL Rule |
+|------|--------------|---------|----------|
+| Z-CMD | Top bar | [PRI Chạy dự báo] [SEC Lưu phiên bản] [DES Khóa] [NAV Trang chủ] + Period/Scenario selectors | R06, R19-R24 |
+| Z-SUB | Below Z-CMD | KPI Strip: [Số dư đầu kỳ] [Tổng thu] [Tổng chi] [Số dư cuối] [Ngày chạm ngưỡng] [Thiếu hụt max] | R07 |
+| Z-WORK | Center | Tabs: {Bảng 13 tuần} | Thực tế 12 tháng | Tóm tắt + Chart + Filter Chips + Table | R09, R18 |
+| Z-AUX | Inside Z-WORK | Filter chips [Tất cả] [Có breach] [Trong hạn] [Quá hạn] | R12, R27 |
+
+### 4.3 ASCII Wireframe (SDL glyphs)
 
 ```
 ┌─ Z-CMD ─────────────────────────────────────────────────────────────┐
@@ -40,12 +55,12 @@ Dự phóng tiền vào/ra 13 tuần + Actual 12 tháng; **khóa phiên bản** 
 │ Kỳ: [Q3-2026 ▼] Kịch bản: [Cơ sở ▼] [Mở khóa] [So sánh] [Xuất]    │
 │ ⚠ Cảnh báo: Chạm ngưỡng 25/08/2026 — thiếu 2,3 tỷ ₫               │
 ├─────────────────────────────────────────────────────────────────────┤
-│ Z-SUB:                                                              │
+│ Z-SUB:                                                               │
 │ ┌─ KPI STRIP ─────────────────────────────────────────────────────┐ │
 │ │ [Số dư đầu kỳ] [Tổng thu] [Tổng chi] [Số dư cuối]              │ │
 │ │ [Ngày chạm ngưỡng] [Thiếu hụt max] ← tooltip                  │ │
 │ └──────────────────────────────────────────────────────────────────┘ │
-│                                                                      │
+├─────────────────────────────────────────────────────────────────────┤
 │ Z-WORK:                                                              │
 │ ┌─ TABS ──────────────────────────────────────────────────────────┐ │
 │ │ {Bảng 13 tuần} | Thực tế 12 tháng | Tóm tắt                    │ │
@@ -71,14 +86,14 @@ Dự phóng tiền vào/ra 13 tuần + Actual 12 tháng; **khóa phiên bản** 
 └─────────────────────────────────────────────────────────────────────┘
 ```
 
-MODALS:
+**MODALS (SDL-G / SDL-F):**
 • Xuất báo cáo: Click [Xuất] → Z-DLG-BODY format select + Z-DLG-CMD [PRI Xuất] [Cancel Hủy]
 • So sánh 2 phiên bản: Click [So sánh] → Z-DLG-BODY version A/B select + overlay chart + Z-DLG-CMD [PRI Đóng] [Cancel Hủy]
 • Cài đặt kịch bản: Click [Cài đặt] → Z-DLG-BODY threshold + feed config + Z-DLG-CMD [PRI Lưu] [Cancel Hủy]
 
-EMPTY STATE: "Chưa có kịch bản nào — vui lòng chạy dự báo."
-ERROR STATE: "Đã xảy ra lỗi khi chạy dự báo." + [Thử lại]
-LOADING STATE: Skeleton KPI + table rows + chart placeholder
+**EMPTY STATE**: "Chưa có kịch bản nào — vui lòng chạy dự báo."
+**ERROR STATE**: "Đã xảy ra lỗi khi chạy dự báo." + [Thử lại]
+**LOADING STATE**: Skeleton KPI + table rows + chart placeholder
 
 ### 4.4 Slot Sheet
 
@@ -189,18 +204,7 @@ LOADING STATE: Skeleton KPI + table rows + chart placeholder
 | `FeedFromApAr`                    | Dùng lịch AR/AP    | Badge    |    | E2 badge trên HOME           |
 | `HomeAlertPayload`                | Payload E2         | Object   |    | Xem §8.2                     |
 
-## §6. Table · Chart · Đa kỳ
-
-|                       | Giá trị                                |
-|-----------------------|----------------------------------------|
-| AnalysisMode mặc định | Fwd 13W + Actual 12M cạnh (không trộn) |
-| Grain · Horizon       | W · 13W + 12M actual                   |
-| Bảng                  | 13 tuần + bảng Actual 12 tháng         |
-| Chart                 | Line closing balance + ngưỡng đỏ       |
-| series_id             | `cf.forecast.closing`, `cf.actual.12m` |
-| TC-01…05              | N/A forecast                           |
-
-## §7. Hành động
+## §6. Hành động
 
 | Nút                     | Kết quả                           | Quyền    |
 |-------------------------|-----------------------------------|----------|
@@ -214,9 +218,9 @@ LOADING STATE: Skeleton KPI + table rows + chart placeholder
 | **? Explain**           | UI-EXPLAIN closing                | CFO      |
 | Link **Xem trên HOME**  | Preview alert E2                  | CFO      |
 
-## §8. API / DTO
+## §7. API / DTO
 
-### 8.1 Query DTO
+### 7.1 Query DTO
 
 ```typescript
 // POST /cf/forecast/run
@@ -238,7 +242,7 @@ interface CompareQuery {
 }
 ```
 
-### 8.2 Result DTO
+### 7.2 Result DTO
 
 ```typescript
 // ForecastWeekRow — weekly forecast line
@@ -306,7 +310,7 @@ interface CompareResult {
 }
 ```
 
-### 8.3 Command DTO
+### 7.3 Command DTO
 
 ```typescript
 // POST /cf/forecast/run
@@ -335,32 +339,17 @@ interface UnlockCommand {
 }
 ```
 
-## §9. Quy tắc & validation
+## §8. Empty / Error / Loading
 
-1. Thu từ AR schedule; Chi từ AP + DATA-05 → `FeedFromApAr=true`.
-2. Thận trọng = hệ số SET-CF-02.
-3. **E2:** HOME alert **chỉ** khi `LockStatus=Đã khóa` **và** `NgayChamNguong` ≠ null.
-4. Khóa scenario khác cùng kỳ → thay alert (1 alert / org / period).
-5. Không trộn Actual 12M vào scenario Fwd.
+| State | Trigger | UI |
+|---|---|---|
+| **LOADING** | Running forecast / loading data | Skeleton KPI + table rows + chart placeholder |
+| **EMPTY** | No scenario data | "Chưa có kịch bản nào — vui lòng chạy dự báo." |
+| **LOADED** | Data rendered | Full table + chart + KPI |
+| **ERROR** | API/network failure | Error banner + Retry |
+| **BREACH** | forecast has breachDate < today | Breach warning banner |
 
-### 9.2 `HomeAlertPayload` (contract E2)
-
-```json
-{
-  "periodId": "2026-Q2",
-  "scenarioVersionId": "cf-v3-locked",
-  "scenarioName": "Cơ sở",
-  "version": 3,
-  "lockStatus": "LOCKED",
-  "firstBreachDate": "2026-08-25",
-  "maxShortfall": 2300000000,
-  "safetyThreshold": 50000000000,
-  "feedFromApAr": true,
-  "href": "/screens/CAS-002?scenarioVersionId=cf-v3-locked"
-}
-```
-
-## §10. State Machine
+## §9. State Machine
 
 ```text
 INITIAL → LOADING → LOADED → ERROR
@@ -377,7 +366,7 @@ INITIAL → LOADING → LOADED → ERROR
 | `BREACH` | forecast has breachDate < today | Breach warning banner |
 | `ERROR` | API/network failure | Error banner + Retry |
 
-## §11. §36A — Domain Traceability
+## §10. §36A — Domain Traceability
 
 > **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
 >
@@ -386,7 +375,7 @@ INITIAL → LOADING → LOADED → ERROR
 
 Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 35 items, PASS ≥10).
 
-**§11 items traced (from this SPEC's actual UI):**
+**§10 items traced (from this SPEC's actual UI):**
 
 | # | Screen Item | Type | Domain Concept | DTO Field | Use Case | State(s) |
 |---|---|---|---|---|---|---|
@@ -433,25 +422,25 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 35 items, 
 **Total: 39 items (from SPEC). Target: ≥10. Status: PASS.**
 > **Note:** Domain §6.1 has 35 canonical items. This SPEC traces the 39 UI elements actually present.
 
-## §12. §36B — Canonical Checklist
+## §11. §36B — Canonical Checklist
 
 | # | Criterion | Status |
 |---|---|---|
-| 1 | §36A Domain Traceability table present | PASS (§11, 39 items) |
+| 1 | §36A Domain Traceability table present | PASS (§10, 39 items) |
 | 2 | §36A table has ≥10 items | PASS (39 items) |
 | 3 | §36A table has Domain Source column | PASS |
 | 4 | §36B Checklist section present | PASS (this section) |
 | 5 | §36B has ≥13 rows | PASS (13 rows) |
-| 6 | TypeScript DTO interfaces present | PASS (§8) |
-| 7 | State Machine section present | PASS (§10) |
+| 6 | TypeScript DTO interfaces present | PASS (§7) |
+| 7 | State Machine section present | PASS (§9) |
 | 8 | State Machine has ≥3 states | PASS (6 states) |
-| 9 | §36D Damodaran / Regulatory BC Mapping | PASS (§13) |
-| 10 | I18N keys section present | PASS (§14) |
+| 9 | §36D Damodaran / Regulatory BC Mapping | PASS (§12) |
+| 10 | I18N keys section present | PASS (§13) |
 | 11 | I18N keys use screen prefix (CAS002_N) | PASS |
 | 12 | Layout wireframe present | PASS (§4 with Z-CMD/Z-SUB/Z-WORK zones) |
-| 13 | API endpoints present with DTO references | PASS (§8) |
+| 13 | API endpoints present with DTO references | PASS (§7) |
 
-## §13. §36D — Damodaran BC Mapping
+## §12. §36D — Damodaran BC Mapping
 
 | Screen Item | Damodaran BC | Subdomain | Input Source | Formula |
 |---|---|---|---|---|
@@ -465,7 +454,7 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 35 items, 
 
 > **Note**: CAS-002 maps to Damodaran BC-8 (Cash Flow Statement) for forecast modeling and BC-2 (Working Capital) for safety threshold. The 13-week rolling forecast is a standard treasury management practice.
 
-## §14. I18N Keys
+## §13. I18N Keys
 
 | Key | Vietnamese | English |
 |---|---|---|
@@ -505,14 +494,14 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 35 items, 
 | CAS002_34 | Thử lại | Retry |
 | CAS002_35 | Đóng | Close |
 
-**§14 total: 35 keys. Format: `CAS002_{N}`. vi/en parity: OK. Status: PASS.**
+**§13 total: 35 keys. Format: `CAS002_{N}`. vi/en parity: OK. Status: PASS.**
 
-## §15. Liên kết
+## §14. Liên kết
 
-- Parent: [01-phan-he-dong-tien.md](../../01-phan-he-dong-tien.md)
-- CF-01: [CAS-001](../001/a/SPEC.md) — bảng điều khiển dòng tiền (số dư đầu kỳ)
-- SET-CF-02: [CAS-102](../102/a/SPEC.md) — cài đặt kịch bản / ngưỡng an toàn
-- HOME: alert E2 (`HomeAlertPayload`, xem §9.2)
-- Domain: [domain/design.md](./domain/design.md)
-- Entity: [entity/design.md](./entity/design.md)
-- Algorithm: [domain/service/](./domain/service/)
+- **Parent**: [01-phan-he-dong-tien.md](../../01-phan-he-dong-tien.md)
+- **CF-01**: [CAS-001](../001/a/SPEC.md) — bảng điều khiển dòng tiền (số dư đầu kỳ)
+- **SET-CF-02**: [CAS-102](../102/a/SPEC.md) — cài đặt kịch bản / ngưỡng an toàn
+- **HOME**: alert E2 (`HomeAlertPayload`, xem §8.2)
+- **Domain**: [domain/design.md](./domain/design.md)
+- **Entity**: [entity/design.md](./entity/design.md)
+- **Algorithm**: [domain/service/](./domain/service/)

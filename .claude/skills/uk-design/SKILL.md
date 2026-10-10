@@ -1,9 +1,9 @@
 ---
 name: uk-design
-description: >-
+description: >
   Screen design skill — SPEC.md + HTML mock. ĐỌC domain artifacts TRƯỚC.
-  KHÔNG phát minh domain meaning. Lệnh: /step-3 — chạy cho toàn bộ 68 màn hình.
-version: 1.0
+  KHÔNG phát minh domain meaning. Lệnh: /step-3 — chạy ONE SCREEN AT A TIME.
+version: 2.0
 ---
 
 # uk-design — Screen Design SoT
@@ -27,28 +27,30 @@ version: 1.0
 
 ## 1. PURPOSE
 
-Thiết kế SPEC.md đầy đủ + HTML mock cho mỗi màn hình.
+Thiết kế SPEC.md đầy đủ + HTML mock cho **một màn hình tại một thời điểm**.
 
 ---
 
-## 2. SPEC.md SECTIONS (14)
+## 2. SPEC.md SECTIONS (14 CANONICAL)
 
 ```
 §1  Mục đích
 §2  User story
 §3  Điều kiện vào / Deep-link
-§4  Layout (wireframe)
+§4  Layout (wireframe) — ASCII, zones, glyphs, slot sheet, binding sheet
 §5  Trường & control (field list)
 §6  Hành động (action list)
 §7  API / Dữ liệu (DTO definitions — TypeScript)
 §8  Empty / Error states
 §9  State Machine
-§10 §36A Domain Traceability (UI → DTO → Domain)
+§10 §36A Domain Traceability (UI → DTO → Domain) — REFERENCE step-2 §6.1
 §11 §36B Canonical Checklist (HOM-001 quality)
 §12 Damodaran BC Mapping
 §13 I18N keys
 §14 Liên kết (related screens)
 ```
+
+**KHÔNG tự tạo cấu trúc 14 sections mới. Phải đúng thứ tự và tên section trên.**
 
 ---
 
@@ -61,7 +63,8 @@ Mỗi screen item phải có 1 row trong §36A table:
 | KPI Card: ROE | KPI | ROE = LNST/VCSH | roe: number | UC-001 | LOADED |
 | Table Row: Symbol | Data | Security entity | symbol: string | UC-002 | LOADED |
 
-**Minimum: 10 items per screen.**
+**§36A table = trích dẫn từ domain/design.md §6.1 Screen Item Traceability (KHÔNG tự tạo row mới).**
+**Minimum: 10 items per screen (theo step-2 §6.1 row count).**
 
 ---
 
@@ -70,42 +73,267 @@ Mỗi screen item phải có 1 row trong §36A table:
 13 items:
 
 ```
-[ ] §36A Domain Traceability table present
-[ ] §36A table has ≥10 items
+[ ] §36A Domain Traceability table present (reference)
+[ ] §36A table rows = step-2 §6.1 count (≥10)
 [ ] §36A table has Domain Source column
 [ ] §36B Checklist section present
 [ ] §36B has ≥13 rows
-[ ] TypeScript DTO interfaces present
-[ ] State Machine section present
-[ ] State Machine has ≥3 states
-[ ] Damodaran BC mapping present
-[ ] I18N keys section present
+[ ] TypeScript DTO interfaces present (§7)
+[ ] State Machine section present (§9)
+[ ] State Machine has ≥3 states (INITIAL/LOADING/LOADED/ERROR minimum)
+[ ] Damodaran BC mapping present (§12)
+[ ] I18N keys section present (§13)
 [ ] I18N keys use screen prefix (CTX-NNN_KEY)
-[ ] Layout wireframe present
-[ ] API endpoints present with DTO references
+[ ] Layout wireframe present (§4)
+[ ] API endpoints present with DTO references (§7)
 ```
 
 ---
 
-## 5. `/step-3` COMMAND
+## 5. `/step-3` COMMAND — ONE SCREEN AT A TIME
 
-Gõ `/step-3` → chạy design cho **tất cả 68 màn hình**.
+**Gõ `/step-3 <SCREEN_ID>` → chạy design cho MỘT màn hình.**
 
-**Logic:**
-1. Đọc MATRIX.md — lấy danh sách màn hình chưa done uk-design
-2. Với mỗi màn: kiểm tra SPEC.md có đủ 14 sections chưa
-3. SPEC chưa đủ → rewrite đầy đủ
-4. SPEC đã đủ → chỉ verify §36A + §36B + DTO + State Machine
-5. Update MATRIX.md
+### Execution Flow (MANDATORY)
 
-**ANTI-FABRICATION STEP-3 RULES:**
 ```
-✅ PHẢI: đọc domain/{CTX}/entity/design.md trước khi viết §36A
+1. READ CHECKPOINT
+   - Read .claude/step3_checkpoint.json (if exists)
+   - If screen_id matches current task → RESUME from saved state
+   - If different screen_id → START NEW screen, save checkpoint
+
+2. LOAD CONTEXT (minimal)
+   - Read MATRIX.md → find screen row
+   - Read domain/{CTX}/entity/design.md §6.1 (traceability source)
+   - Read SPEC.md (if exists) — grep existing sections first
+   - Read SCREEN_DESIGN_LANGUAGE.md pattern for screen type
+
+3. DESIGN / FIX (max 2 revision rounds)
+   Round 1: Layout (§4) + Fields (§5) + Actions (§6) + API (§7)
+   Round 2: States (§8) + State Machine (§9) + §36A + §36B + §12 + §13 + §14
+   
+   STOP after Round 2 even if incomplete → save blockers, move to next screen
+
+4. AUTOMATED VALIDATION (separate from semantic review)
+   - Run script: validate_spec_structure.sh <SPEC.md>
+   - Checks: 14 sections exist, §36A references step-2 §6.1, §36B 13 rows, §9 ≥3 states, §13 keys prefixed
+   - DOES NOT re-read full SDL or SPEC.md
+
+5. SEMANTIC REVIEW (only if automated PASS)
+   - Human/agent review: traceability quality, i18n convention, wireframe SDL compliance
+   - Max 1 round
+
+6. SAVE & CHECKPOINT
+   - Write SPEC.md
+   - Update MATRIX.md with evidence
+   - Write .claude/step3_checkpoint.json:
+     {
+       "screen_id": "CAS-002A",
+       "status": "DONE|IN_PROGRESS|BLOCKED",
+       "round": 1|2,
+       "files_modified": ["CAS/002/a/SPEC.md"],
+       "validations_run": ["structure", "traceability"],
+       "blockers": [],
+       "next_action": "proceed_to_next_screen"
+     }
+
+7. PROCEED TO NEXT SCREEN (user invokes /step-3 again with next ID)
+```
+
+---
+
+## 6. CHECKPOINT MECHANISM
+
+**File: `.claude/step3_checkpoint.json`**
+
+```json
+{
+  "screen_id": "CAS-002A",
+  "status": "IN_PROGRESS",
+  "round": 1,
+  "phase": "LAYOUT_FIELDS_ACTIONS_API",
+  "files_modified": ["CAS/002/a/SPEC.md"],
+  "validations_run": [],
+  "blockers": [],
+  "completed_sections": ["§1", "§2", "§3", "§4", "§5", "§6", "§7"],
+  "pending_sections": ["§8", "§9", "§10", "§11", "§12", "§13", "§14"],
+  "last_updated": "2026-10-10T06:00:00Z"
+}
+```
+
+**Rules:**
+- Checkpoint updated AFTER each phase completion
+- On context loss: agent reads checkpoint → resumes from `phase`
+- Checkpoint deleted only when screen = DONE
+- Reuses existing MATRIX.md as progress tracker (no duplicate system)
+
+---
+
+## 7. REVISION LIMIT — MAX 2 ROUNDS PER SCREEN
+
+```
+Round 1: Core structure (§1–§7)
+  - §1 Purpose, §2 User Story, §3 Entry/Deep-link
+  - §4 Layout: wireframe (ASCII, zones, glyphs), slot sheet, binding sheet, ALGO mapping
+  - §5 Fields: field list with control type, required, width semantic
+  - §6 Actions: action list with glyph, enablement rule, use case ref
+  - §7 API/DTO: TypeScript interfaces matching domain design
+
+Round 2: Compliance & polish (§8–§14)
+  - §8 Empty/Error states
+  - §9 State Machine: states + transitions + diagram
+  - §10 §36A: reference to domain/design.md §6.1
+  - §11 §36B: 13-row canonical checklist
+  - §12 Damodaran BC Mapping
+  - §13 I18N keys: screen prefix (CTX-NNN_KEY), vi/en parity
+  - §14 Links: related screens with relative paths
+
+IF Round 2 incomplete → save specific blockers in checkpoint → move to next screen
+DO NOT continue revising same screen in same session
+```
+
+---
+
+## 8. AUTOMATED VALIDATION vs SEMANTIC REVIEW
+
+### Automated Validation (script-based, fast, no LLM context)
+```bash
+# validate_spec_structure.sh <SPEC.md>
+# Returns: PASS/FAIL with specific line numbers
+Checks:
+  - 14 sections present (§1–§14 headers)
+  - §36A header exists + "reference to domain/design.md §6.1" text
+  - §36B 13 checklist rows with PASS/FAIL
+  - §9 State Machine ≥3 states (INITIAL/LOADING/LOADED/ERROR)
+  - §13 I18N keys all prefixed CTX-NNN_
+  - §4 wireframe has zones (Z-CMD/Z-SUB/Z-WORK/Z-AUX or Z-DLG-BODY/Z-DLG-CMD)
+  - §7 DTO interfaces have type annotations
+```
+
+### Semantic Review (LLM-based, requires context)
+- Only runs AFTER automated PASS
+- Checks: traceability quality, i18n convention (CAS002_19 style), wireframe SDL compliance
+- Max 1 round per screen
+- Findings → blockers in checkpoint
+
+---
+
+## 9. I18N KEY CONVENTION (CAS002_19 STYLE)
+
+```
+Screen prefix: <CTX><NNN>_  (e.g., CAS002_, CFN001_, SYS101_)
+
+Key categories:
+  - screenName: "Trung tâm Ra quyết định Tài chính"
+  - sections: "section.layout", "section.fields", "section.actions"
+  - fields: "fields.<fieldId>.label", "fields.<fieldId>.placeholder", "fields.<fieldId>.help"
+  - actions: "actions.<actionId>.label", "actions.<actionId>.confirm"
+  - messages: "messages.<messageId>"
+  - enums: "enums.<EnumType>.<value>"
+  - states: "states.<StateName>"
+  - tabs: "tabs.<tabId>"
+
+Example (CAS-002A):
+  CAS002_screenName: "Dự báo Dòng tiền"
+  CAS002_fields_periodSelect_label: "Chọn kỳ"
+  CAS002_actions_lockBtn_label: "Khóa phiên bản"
+  CAS002_messages.lockConfirm: "Xác nhận khóa phiên bản {0}?"
+  CAS002_enums.LockStatus.LOCKED: "Đã khóa"
+  CAS002_tabs.forecast: "Dự báo"
+```
+
+**KHÔNG tự phát minh key hoặc screen ID. Theo registry thực tế.**
+
+---
+
+## 10. ANTI-FABRICATION STEP-3 RULES (UPDATED)
+
+```
+✅ PHẢI: đọc domain/{CTX}/entity/design.md §6.1 trước khi viết §10
 ✅ PHẢI: grep existing SPEC.md trước khi rewrite
-✅ PHẢI: verify §5 field list trước khi viết §36A
+✅ PHẢI: verify §5 field list trước khi viết §10
 ✅ PHẢI: nếu DTO chưa có trong §7 → dừng, không tự tạo
+✅ PHẢI: chạy automated validation script trước semantic review
+✅ PHẢI: cập nhật checkpoint sau mỗi phase
+✅ PHẢI: max 2 rounds per screen per session
 ❌ KHÔNG: thêm field không có trong §5
 ❌ KHÔNG: thay đổi API endpoint mà không có source
 ❌ KHÔNG: tạo state machine không có trong spec
 ❌ KHÔNG: hardcode text — dùng i18n placeholder
+❌ KHÔNG: chạy tất cả 68 màn hình trong một lượt
+❌ KHÔNG: đọc lại toàn bộ SDL sau mỗi thay đổi nhỏ
+❌ KHÔNG: đọc lại toàn bộ SPEC.md sau mỗi thay đổi nhỏ
+❌ KHÔNG: đánh dấu DONE chỉ vì SPEC đã được tạo — phải validate nội dung
 ```
+
+---
+
+## 11. MATRIX.md UPDATE RULES
+
+After each screen completion, update MATRIX.md row with **evidence**:
+
+| Column | Value |
+|---|---|
+| uk-design | DONE / IN_PROGRESS / BLOCKED |
+| Notes | "SDL wireframe (PATTERN) + §36A ref + §36B 13/13 + §9 6 states + I18N 22 keys + validated" |
+
+**Evidence must be specific** — not just "DONE".
+
+---
+
+## 12. RESUME AFTER CONTEXT LOSS
+
+When session restarts:
+1. Read `.claude/step3_checkpoint.json`
+2. Read MATRIX.md for screen status
+3. If checkpoint.screen_id exists and status != DONE:
+   - Resume from `phase` and `round`
+   - Load only required files (SPEC.md, domain/design.md §6.1, SDL pattern)
+4. If checkpoint.screen_id DONE or no checkpoint:
+   - Read MATRIX.md → find next TODO/IN_PROGRESS screen
+   - Start new screen
+
+---
+
+## 13. STOP CONDITION
+
+```
+/step-3 <SCREEN_ID> completes when:
+✅ SPEC.md has all 14 sections
+✅ Automated validation PASS
+✅ Semantic review PASS (or blockers saved)
+✅ MATRIX.md updated with evidence
+✅ Checkpoint written with status=DONE
+✅ Checkpoint deleted (or next screen started)
+```
+
+---
+
+## 14. USAGE EXAMPLES
+
+```bash
+# Start/resume specific screen
+/step-3 CAS-002A
+
+# Check status of all screens
+/step-3 --status
+
+# Resume from checkpoint (auto-detects)
+/step-3 --resume
+
+# Validate single SPEC.md without design
+/step-3 --validate CAS/002/a/SPEC.md
+```
+
+---
+
+## 15. FILES TO READ BEFORE DESIGN (MINIMAL SET)
+
+For screen `CTX-NNNv`:
+1. `domain/{ctx}/entity/design.md` → §6.1 Screen Item Traceability (source for §10)
+2. `domain/{ctx}/entity/design.md` → §7 DTOs, §8 Services, §9 ALGO refs
+3. `SPEC.md` (if exists) → grep sections
+4. `SCREEN_DESIGN_LANGUAGE.md` → Pattern for screen type (SDL-A…I)
+5. `MATRIX.md` → screen row for status
+
+**DO NOT READ:** full SDL, full SPEC of other screens, archive docs, unrelated domain files.
