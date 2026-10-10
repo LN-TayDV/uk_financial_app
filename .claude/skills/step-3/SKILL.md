@@ -30,7 +30,7 @@ Không làm lại STEP-2. Không audit lại Domain. Không nghiên cứu lại 
 |------|-------|------------|
 | 1. Domain | STEP-2 artifacts (domain/design.md, usecase/UC-*.md, entity, VO, enum, service, ALGO) | WHAT / WHY / MEANING / BEHAVIOR |
 | 2. UI | `.claude/skills/uk-design/SCREEN_DESIGN_LANGUAGE.md` (SDL, R01–R47) | HOW IT IS PRESENTED (layout, pattern, zone, control, glyph) |
-| 3. Scope | `.claude/MATRIX.md` | Screen inventory, ID, status |
+| 3. Scope | `.claude/step3/MATRIX.md` | Screen inventory, ID, status |
 
 **STEP-3 KHÔNG được:** thiết kế lại Entity/VO/Aggregate; tạo Use Case / Business Rule / DTO / ALGO mới; sửa Domain để phục vụ UI; audit lại STEP-2.
 

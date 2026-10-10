@@ -21,7 +21,14 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..', '..', '..');
 const SCREENS_DIR = path.join(ROOT, '.claude', 'screens');
-const MATRIX = path.join(ROOT, '.claude', 'MATRIX.md');
+// MATRIX canonical location is .claude/step3/MATRIX.md (STEP-3 workspace).
+// Fall back to .claude/MATRIX.md only if the workspace copy does not exist.
+const MATRIX_CANDIDATES = [
+  path.join(ROOT, '.claude', 'step3', 'MATRIX.md'),
+  path.join(ROOT, '.claude', 'MATRIX.md'),
+];
+const MATRIX = MATRIX_CANDIDATES.find(p => fs.existsSync(p))
+  || MATRIX_CANDIDATES[0];
 
 const args = process.argv.slice(2);
 const JSON_OUT = args.includes('--json');
