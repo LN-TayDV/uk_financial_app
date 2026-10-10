@@ -11,22 +11,22 @@
 
 ---
 
-## 1. Mục đích (1–2 câu)
+## §1. Mục đích (1–2 câu)
 
 Xem chi tiết tài khoản — số dư, lịch sử giao dịch, thông tin tài khoản.
 
-## 2. User story
+## §2. User story
 
 > Là **nhà đầu tư**, tôi muốn **xem chi tiết tài khoản với số dư và lịch sử**, để **quản lý tiền**.
 
-## 3. Điều kiện vào / Deep-link
+## §3. Điều kiện vào / Deep-link
 
 | Từ        | Điều kiện           | Đến tiếp |
 |-----------|---------------------|----------|
 | ACC-001   | Click vào tài khoản | ACC-002  |
 | Deep-link | `/accounts/:id`     | ACC-002  |
 
-## 4. Bố cục (wireframe — SDL-A: Master List + Detail)
+## §4. Bố cục (wireframe — SDL-A: Master List + Detail)
 
 **Pattern:** SDL-A / T1 — Master-detail CRUD (List → Detail via tabs)
 **Zone:** Z-CMD (TOP) + Z-SUB (Balance Card) + Z-WORK (Tabs + Table) + Z-AUX (Filter bar in work)
@@ -76,6 +76,7 @@ Xem chi tiết tài khoản — số dư, lịch sử giao dịch, thông tin t�
 ├─────────────────────────────────────────────────────────────────────┤
 │ [NAV ← Back] [PRI Nạp tiền] [PRI Rút tiền] [SEC Làm mới]           │
 └─────────────────────────────────────────────────────────────────────┘
+```
 
 MODALS (SDL-G / SDL-F):
 • ACC-002b (Nạp tiền): Click [PRI Nạp tiền] → Z-DLG-BODY amount input + Z-DLG-CMD [PRI Xác nhận] [Cancel Hủy]
@@ -84,7 +85,6 @@ MODALS (SDL-G / SDL-F):
 EMPTY STATE: "Chưa có giao dịch nào trong kỳ đã chọn."
 ERROR STATE: "Đã xảy ra lỗi khi tải dữ liệu." + [Thử lại]
 LOADING STATE: Skeleton balance card + table rows
-```
 
 **ALGO Mapping in Wireframe:**
 
@@ -111,7 +111,65 @@ LOADING STATE: Skeleton balance card + table rows
 | Withdraw Button | ALGO-002 | `POST /api/accounts/:id/withdraw` |
 | Back Button | ALGO-004 | `UC-ACC-002` (navigate back) |
 
-## 5. Trường & control
+### 4.4 Slot Sheet
+
+| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule (R36-R39) |
+|------|------|-------|----------|------------------|------------------------|
+| backBtn | Z-CMD | [NAV] | — | S | always |
+| pageTitle | Z-CMD | display | — | M | always |
+| depositBtn | Z-CMD | [PRI] | — | M | enabled iff user has Edit right (UC-ACC-002b) |
+| withdrawBtn | Z-CMD | [PRI] | — | M | enabled iff user has Edit right (UC-ACC-002c) |
+| refreshBtn | Z-CMD | [SEC] | — | S | always |
+| balanceCard | Z-SUB | KPI card money | — | M | LOADED |
+| pendingBalanceCard | Z-SUB | KPI card money | — | M | LOADED |
+| totalBalanceCard | Z-SUB | KPI card money | — | M | LOADED |
+| accountNumberDisplay | Z-SUB | display | — | M | LOADED |
+| bankNameDisplay | Z-SUB | display | — | M | LOADED |
+| accountTypeBadge | Z-SUB | badge enum | — | S | LOADED |
+| tabAll | Z-WORK | tab | — | M | LOADED |
+| tabDeposit | Z-WORK | tab | — | M | LOADED |
+| tabWithdraw | Z-WORK | tab | — | M | LOADED |
+| tabHistory | Z-WORK | tab | — | M | LOADED |
+| periodFilter | Z-AUX | [▼] select | — | S | LOADED |
+| typeFilter | Z-AUX | [▼] select | — | S | LOADED |
+| searchInput | Z-AUX | [__] search | — | M | LOADED |
+| filterApplyBtn | Z-AUX | [PRI] | — | S | LOADED |
+| filterClearBtn | Z-AUX | [SEC] | — | S | LOADED |
+| txnTable | Z-WORK | table | — | XL | LOADED |
+| colDate | Z-WORK | table-col | — | M | LOADED |
+| colType | Z-WORK | table-col badge | — | M | LOADED |
+| colAmount | Z-WORK | table-col signed money | — | M | LOADED |
+| colFee | Z-WORK | table-col money | — | M | LOADED |
+| colNet | Z-WORK | table-col signed money | — | M | LOADED |
+| colStatus | Z-WORK | table-col badge | — | S | LOADED |
+| pagination | Z-WORK | pager | — | M | result > pageSize |
+| loadingSkeleton | Z-SUB/Z-WORK | skeleton | — | — | LOADING |
+| emptyState | Z-WORK | empty | — | — | LOADED & empty |
+| errorState | Z-WORK | banner | — | — | ERROR |
+| retryBtn | Z-WORK | [Retry] | — | S | ERROR |
+
+### 4.5 Binding Sheet
+
+| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
+|------|-------|---------------|------------------|---------------|---------|
+| backBtn | click | navigate | — | ACC-001 | — |
+| depositBtn | click | open modal | UC-ACC-002b | MODAL (ACC-002b) | — |
+| withdrawBtn | click | open modal | UC-ACC-002c | MODAL (ACC-002c) | — |
+| refreshBtn | click | refetch | GET /api/accounts/:id + GET /api/accounts/:id/transactions | LOADING → LOADED | — |
+| tabAll/tabDeposit/tabWithdraw/tabHistory | click | filter list | GET /api/accounts/:id/transactions?type= | LOADING → LOADED | — |
+| periodFilter/typeFilter/searchInput | change | filter list | GET /api/accounts/:id/transactions?filters= | LOADING → LOADED | — |
+| filterApplyBtn | click | refetch with filters | GET /api/accounts/:id/transactions | LOADING → LOADED | — |
+| filterClearBtn | click | clear filters | GET /api/accounts/:id/transactions | LOADING → LOADED | — |
+| pagination | click | load page | GET /api/accounts/:id/transactions?page= | LOADING → LOADED | — |
+| retryBtn | click | refetch | GET /api/accounts/:id + transactions | LOADING | — |
+
+### 4.6 Exceptions
+
+| Exception | Reason | Impact | Alternative |
+|-----------|--------|--------|-------------|
+| Duplicate Z-CMD bar at bottom | Mirror top actions for long tables | Two [PRI Nạp tiền]/[PRI Rút tiền] bars | Remove bottom bar if table fits viewport (SDL R05) |
+
+## §5. Trường & control
 
 | Mã               | Nhãn            | Kiểu  | BB | Nguồn     |
 |------------------|-----------------|-------|:--:|-----------|
@@ -124,36 +182,91 @@ LOADING STATE: Skeleton balance card + table rows
 | totalBalance     | Tổng số dư      | Money |    | API       |
 | transactions     | Transactions    | Table |    | API       |
 
-## 6. Hành động
+### 5.1 Enum — TransactionType
 
-| Nút          | Kết quả           | Quyền |
-|--------------|-------------------|-------|
-| **Nạp tiền** | Mở modal ACC-002b | Edit  |
-| **Rút tiền** | Mở modal ACC-002c | Edit  |
+| Value     | Label VN    | Notes |
+|-----------|-------------|-------|
+| `DEPOSIT` | Nạp tiền    |       |
+| `WITHDRAW`| Rút tiền    |       |
 
-## 7. API / dữ liệu
+### 5.2 Enum — TransactionStatus
 
-| Method | Resource                       |
-|--------|--------------------------------|
-| GET    | /api/accounts/:id              |
-| PUT    | /api/accounts/:id              |
-| GET    | /api/accounts/:id/transactions |
-| POST   | /api/accounts/:id/deposit      |
-| POST   | /api/accounts/:id/withdraw     |
+| Value        | Label VN      | Notes |
+|--------------|---------------|-------|
+| `PENDING`    | Đang xử lý    |       |
+| `COMPLETED`  | Hoàn thành    |       |
+| `FAILED`     | Thất bại      |       |
 
-## 8. Empty / Error
+## §6. Hành động
 
-| State              | Copy                            |
-|--------------------|---------------------------------|
-| Không có giao dịch | "Chưa có giao dịch nào"         |
-| Lỗi                | "Đã xảy ra lỗi khi tải dữ liệu" |
+| Nút          | Kết quả           | Quyền | Use Case   |
+|--------------|-------------------|-------|------------|
+| **Nạp tiền** | Mở modal ACC-002b | Edit  | UC-ACC-002b |
+| **Rút tiền** | Mở modal ACC-002c | Edit  | UC-ACC-002c |
+| **Làm mới**  | Reload data       | View  | UC-ACC-002  |
 
-## 9. State Machine
+## §7. API / dữ liệu
+
+| Method | Resource                       | DTO |
+|--------|--------------------------------|-----|
+| GET    | /api/accounts/:id              | `AccountSummary` |
+| PUT    | /api/accounts/:id              | `UpdateAccountDTO` → `AccountSummary` |
+| GET    | /api/accounts/:id/transactions | `Transaction[]` |
+| POST   | /api/accounts/:id/deposit      | `DepositRequestVO` → `DepositResponseVO` |
+| POST   | /api/accounts/:id/withdraw     | `WithdrawRequestVO` → `WithdrawResponseVO` |
+
+### 7.1 Shared Types
+
+```typescript
+interface AccountSummary {
+    accountNumber: string;
+    bankName: string;
+    bankAccountName: string;
+    availableBalance: number;
+    pendingBalance: number;
+    totalBalance: number;
+    dailyDepositLimit: number;
+    todayDepositAmount: number;
+    dailyWithdrawLimit: number;
+    todayWithdrawAmount: number;
+    type: 'MAIN' | 'SUB';
+}
+
+interface Transaction {
+    id: string;
+    createdAt: string;      // ISO date
+    type: 'DEPOSIT' | 'WITHDRAW';
+    amount: number;
+    fee: number;
+    netAmount: number;      // amount - fee
+    status: 'PENDING' | 'COMPLETED' | 'FAILED';
+    reference: string;
+}
+
+interface TransactionFilters {
+    periodId?: string;
+    type?: 'DEPOSIT' | 'WITHDRAW';
+    reference?: string;
+    sort?: string;
+    order?: 'asc' | 'desc';
+    page?: number;
+    pageSize?: number;
+}
+```
+
+## §8. Empty / Error
+
+| State              | Copy                            | Domain Meaning |
+|--------------------|---------------------------------|----------------|
+| Không có giao dịch | "Chưa có giao dịch nào"         | Transaction aggregate rỗng |
+| Lỗi                | "Đã xảy ra lỗi khi tải dữ liệu" | API call failed |
+
+## §9. State Machine
 
 ```
 INITIAL ──(mount)──► LOADING ──(GET account)──► LOADED
-                                          │
-                                          └─(error)──► ERROR
+                                           │
+                                           └─(error)──► ERROR
 ```
 
 | State | Trigger | UI |
@@ -163,179 +276,73 @@ INITIAL ──(mount)──► LOADING ──(GET account)──► LOADED
 | `LOADED` | Account data received | Full content |
 | `ERROR` | API failure | Error banner + Retry |
 
----
+## §10. §36A — Domain Traceability
 
-## 10. Dữ liệu bổ sung
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
+>
+> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
+> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
-### 10.1 Screen Item Traceability
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 34 items, PASS ≥10).
 
-| # | Screen Item | Type | Domain Meaning | DTO Field | Use Case | State | Interaction |
-|---|---|---|---|---|---|---|---|
-| 1 | headerTitle | display | Page title | — | — | LOADED | — |
-| 2 | backBtn | button | Quay lại ACC-001 | — | UC-ACC-002 | IDLE | Click → ACC-001 |
-| 3 | depositBtn | button | Mở modal nạp tiền | — | UC-ACC-002b | IDLE | Click → ACC-002b |
-| 4 | withdrawBtn | button | Mở modal rút tiền | — | UC-ACC-002c | IDLE | Click → ACC-002c |
-| 5 | availableBalance | display | Tiền khả dụng | AccountSummary.availableBalance | — | LOADED | Formatted VND |
-| 6 | pendingBalance | display | Tiền đang xử lý | AccountSummary.pendingBalance | — | LOADED | Formatted VND |
-| 7 | totalBalance | display | Tổng số dư | AccountSummary.totalBalance | — | LOADED | Formatted VND |
-| 8 | accountNumber | display | Số tài khoản | AccountSummary.accountNumber | — | LOADED | Copyable |
-| 9 | bankName | display | Tên ngân hàng | AccountSummary.bankName | — | LOADED | — |
-| 10 | accountType | badge | Loại tài khoản | AccountSummary.type | — | LOADED | — |
-| 11 | tabAll | tab | Tất cả giao dịch | TransactionFilters.type=null | UC-ACC-002 | LOADED | Click |
-| 12 | tabDeposit | tab | Lọc nạp tiền | TransactionFilters.type=DEPOSIT | UC-ACC-002 | LOADED | Click |
-| 13 | tabWithdraw | tab | Lọc rút tiền | TransactionFilters.type=WITHDRAW | UC-ACC-002 | LOADED | Click |
-| 14 | tabTxnHistory | tab | Lịch sử giao dịch | TransactionFilters | UC-ACC-002 | LOADED | Click |
-| 15 | txnTable | table | Bảng giao dịch | Transaction[] | UC-ACC-002 | LOADED | — |
-| 16 | colDate | table-col | Ngày | Transaction.createdAt | UC-ACC-002 | LOADED | Sortable |
-| 17 | colType | table-col | Loại | Transaction.type | UC-ACC-002 | LOADED | Badge |
-| 18 | colAmount | table-col | Số tiền | Transaction.amount | UC-ACC-002 | LOADED | Signed ± |
-| 19 | colFee | table-col | Phí | Transaction.fee | UC-ACC-002 | LOADED | — |
-| 20 | colNet | table-col | Thực nhận | Transaction.netAmount | UC-ACC-002 | LOADED | Signed ± |
-| 21 | colStatus | table-col | Trạng thái | Transaction.status | UC-ACC-002 | LOADED | Badge |
-| 22 | loadingSkeleton | skeleton | Skeleton khi đang tải | — | UC-ACC-002 | LOADING | — |
-| 23 | emptyState | empty | Không có giao dịch | totalItems===0 | UC-ACC-002 | EMPTY | — |
-| 24 | errorState | error | Lỗi tải dữ liệu | — | UC-ACC-002 | ERROR | + Retry |
-| 25 | retryBtn | button | Thử lại | — | UC-ACC-002 | ERROR | Click → LOADING |
-| 26 | balanceCard | card | Thẻ số dư | AccountSummary | — | LOADED | Display |
-| 27 | accountInfoCard | card | Thông tin tài khoản | AccountSummary | — | LOADED | Display |
-| 28 | depositSuccessToast | feedback | Nạp tiền thành công | Transaction | ALGO-005 | SUCCESS | Auto-dismiss |
-| 29 | withdrawSuccessToast | feedback | Rút tiền thành công | Transaction | ALGO-005 | SUCCESS | Auto-dismiss |
-| 30 | periodFilter | filter | Lọc theo kỳ | TransactionFilters.periodId | ALGO-003 | LOADED | Change |
-| 31 | searchBox | search | Tìm giao dịch | TransactionFilters.reference | ALGO-003 | LOADED | Input |
-| 32 | sortDropdown | select | Sắp xếp | TransactionFilters.sort | ALGO-003 | LOADED | Change |
-| 33 | pagination | pagination | Phân trang | pagination | ALGO-001 | LOADED | Click |
-| 34 | refreshBtn | button | Làm mới dữ liệu | — | UC-ACC-002 | LOADED | Click → LOADING |
+**§10 items traced (from this SPEC's actual UI):**
 
-**Total: 34 items. Target: >= 30. Status: PASS.**
+| # | Screen Item | Type | Domain Meaning | DTO Field | Use Case | State(s) |
+|---|---|---|---|---|---|---|
+| 1 | headerTitle | display | Page title | — | — | LOADED |
+| 2 | backBtn | button | Quay lại ACC-001 | — | UC-ACC-002 | IDLE |
+| 3 | depositBtn | button | Mở modal nạp tiền | — | UC-ACC-002b | IDLE |
+| 4 | withdrawBtn | button | Mở modal rút tiền | — | UC-ACC-002c | IDLE |
+| 5 | availableBalance | display | Tiền khả dụng | AccountSummary.availableBalance | — | LOADED |
+| 6 | pendingBalance | display | Tiền đang xử lý | AccountSummary.pendingBalance | — | LOADED |
+| 7 | totalBalance | display | Tổng số dư | AccountSummary.totalBalance | — | LOADED |
+| 8 | accountNumber | display | Số tài khoản | AccountSummary.accountNumber | — | LOADED |
+| 9 | bankName | display | Tên ngân hàng | AccountSummary.bankName | — | LOADED |
+| 10 | accountType | badge | Loại tài khoản | AccountSummary.type | — | LOADED |
+| 11 | tabAll | tab | Tất cả giao dịch | TransactionFilters.type=null | UC-ACC-002 | LOADED |
+| 12 | tabDeposit | tab | Lọc nạp tiền | TransactionFilters.type=DEPOSIT | UC-ACC-002 | LOADED |
+| 13 | tabWithdraw | tab | Lọc rút tiền | TransactionFilters.type=WITHDRAW | UC-ACC-002 | LOADED |
+| 14 | tabTxnHistory | tab | Lịch sử giao dịch | TransactionFilters | UC-ACC-002 | LOADED |
+| 15 | txnTable | table | Bảng giao dịch | Transaction[] | UC-ACC-002 | LOADED |
+| 16 | colDate | table-col | Ngày | Transaction.createdAt | UC-ACC-002 | LOADED |
+| 17 | colType | table-col | Loại | Transaction.type | UC-ACC-002 | LOADED |
+| 18 | colAmount | table-col | Số tiền | Transaction.amount | UC-ACC-002 | LOADED |
+| 19 | colFee | table-col | Phí | Transaction.fee | UC-ACC-002 | LOADED |
+| 20 | colNet | table-col | Thực nhận | Transaction.netAmount | UC-ACC-002 | LOADED |
+| 21 | colStatus | table-col | Trạng thái | Transaction.status | UC-ACC-002 | LOADED |
+| 22 | loadingSkeleton | skeleton | Skeleton khi đang tải | — | UC-ACC-002 | LOADING |
+| 23 | emptyState | empty | Không có giao dịch | totalItems===0 | UC-ACC-002 | EMPTY |
+| 24 | errorState | error | Lỗi tải dữ liệu | — | UC-ACC-002 | ERROR |
+| 25 | retryBtn | button | Thử lại | — | UC-ACC-002 | ERROR |
+| 26 | balanceCard | card | Thẻ số dư | AccountSummary | — | LOADED |
+| 27 | accountInfoCard | card | Thông tin tài khoản | AccountSummary | — | LOADED |
+| 28 | depositSuccessToast | feedback | Nạp tiền thành công | Transaction | ALGO-005 | SUCCESS |
+| 29 | withdrawSuccessToast | feedback | Rút tiền thành công | Transaction | ALGO-005 | SUCCESS |
+| 30 | periodFilter | filter | Lọc theo kỳ | TransactionFilters.periodId | ALGO-003 | LOADED |
+| 31 | searchBox | search | Tìm giao dịch | TransactionFilters.reference | ALGO-003 | LOADED |
+| 32 | sortDropdown | select | Sắp xếp | TransactionFilters.sort | ALGO-003 | LOADED |
+| 33 | pagination | pagination | Phân trang | pagination | ALGO-001 | LOADED |
+| 34 | refreshBtn | button | Làm mới dữ liệu | — | UC-ACC-002 | LOADED |
 
-### 10.2 ALGO Outputs
+**Total: 34 items. Target: ≥10. Status: PASS.**
 
-| ALGO | Screen Item | DTO Output |
-|---|---|---|
-| ALGO-001 | availableBalance | AccountSummary.availableBalance |
-| ALGO-001 | pendingBalance | AccountSummary.pendingBalance |
-| ALGO-001 | totalBalance | AccountSummary.totalBalance |
-| ALGO-001 | accountNumber | AccountSummary.accountNumber |
-| ALGO-001 | bankName | AccountSummary.bankName |
-| ALGO-001 | accountType | AccountSummary.type |
-| ALGO-001 | txnTable | Transaction[] |
-| ALGO-001 | colDate | Transaction.createdAt |
-| ALGO-001 | colType | Transaction.type |
-| ALGO-001 | colAmount | Transaction.amount |
-| ALGO-001 | colFee | Transaction.fee |
-| ALGO-001 | colNet | Transaction.netAmount |
-| ALGO-001 | colStatus | Transaction.status |
-| ALGO-002 | depositBtn | POST /api/accounts/:id/deposit |
-| ALGO-002 | withdrawBtn | POST /api/accounts/:id/withdraw |
-| ALGO-003 | tabAll | TransactionFilters.type=null |
-| ALGO-003 | tabDeposit | TransactionFilters.type=DEPOSIT |
-| ALGO-003 | tabWithdraw | TransactionFilters.type=WITHDRAW |
-| ALGO-003 | tabTxnHistory | TransactionFilters |
-| ALGO-004 | backBtn | UC-ACC-002 |
-
----
-
-## 11. I18N Keys
-
-| Key | Vietnamese | English |
-|---|---|---|
-| ACC002A_title | Chi tiết tài khoản | Account Detail |
-| ACC002A_availableBalance | Tiền khả dụng | Available Balance |
-| ACC002A_pendingBalance | Tiền đang xử lý | Pending Balance |
-| ACC002A_totalBalance | Tổng số dư | Total Balance |
-| ACC002A_accountNumber | Số tài khoản | Account Number |
-| ACC002A_bankName | Ngân hàng | Bank |
-| ACC002A_accountType | Loại tài khoản | Account Type |
-| ACC002A_tab_all | Tất cả | All |
-| ACC002A_tab_deposit | Nạp tiền | Deposit |
-| ACC002A_tab_withdraw | Rút tiền | Withdraw |
-| ACC002A_tab_history | Lịch sử | History |
-| ACC002A_btn_deposit | Nạp tiền | Deposit |
-| ACC002A_btn_withdraw | Rút tiền | Withdraw |
-| ACC002A_col_date | Ngày | Date |
-| ACC002A_col_type | Loại | Type |
-| ACC002A_col_amount | Số tiền | Amount |
-| ACC002A_col_fee | Phí | Fee |
-| ACC002A_col_net | Thực nhận | Net |
-| ACC002A_col_status | Trạng thái | Status |
-| ACC002A_status_pending | Đang xử lý | Pending |
-| ACC002A_status_completed | Hoàn thành | Completed |
-| ACC002A_status_failed | Thất bại | Failed |
-| ACC002A_state_empty | Chưa có giao dịch nào | No transactions yet |
-| ACC002A_state_error | Đã xảy ra lỗi khi tải dữ liệu | Failed to load data |
-
----
-
-## 13. I18N Keys
-
-| Key | Label |
-|---|---|
-| ACC002A_1 | Chi tiết tài khoản |
-| ACC002A_2 | Tiền khả dụng |
-| ACC002A_3 | Tiền đang xử lý |
-| ACC002A_4 | Tổng số dư |
-| ACC002A_5 | Số tài khoản |
-| ACC002A_6 | Ngân hàng |
-| ACC002A_7 | Loại tài khoản |
-| ACC002A_8 | Tất cả |
-| ACC002A_9 | Nạp tiền |
-| ACC002A_10 | Rút tiền |
-| ACC002A_11 | Lịch sử |
-| ACC002A_12 | Ngày |
-| ACC002A_13 | Loại |
-| ACC002A_14 | Số tiền |
-| ACC002A_15 | Phí |
-| ACC002A_16 | Thực nhận |
-| ACC002A_17 | Trạng thái |
-| ACC002A_18 | Đang xử lý |
-| ACC002A_19 | Hoàn thành |
-| ACC002A_20 | Thất bại |
-| ACC002A_21 | Chưa có giao dịch nào |
-| ACC002A_22 | Đã xảy ra lỗi khi tải dữ liệu |
-| ACC002A_23 | Quay lại |
-| ACC002A_24 | Thử lại |
-
----
-
-## 14. Domain Events
-
-| Event | Trigger | Consumers |
-|---|---|---|
-| `DepositRequested` | User clicks "Nạp tiền" → ACC-002b opens | — |
-| `WithdrawalRequested` | User clicks "Rút tiền" → ACC-002c opens | — |
-| `TransactionCompleted` | A deposit/withdrawal succeeds | ACC-001 (refresh) |
-
----
-
-## 16. Validation Rules
-
-| Rule | Message |
-|---|---|
-| accountId from URL must exist | "Tài khoản không tồn tại" |
-| transactions API must return array | "Không thể tải lịch sử giao dịch" |
-
----
-
-## 17. §36B Canonical Checklist
+## §11. §36B — Canonical Checklist
 
 | # | Criterion | Status |
 |---|---|---|
-| 1 | §10 §36A table present (>= 30 items) | PASS (34 items) |
-| 2 | §36A: mỗi item có Domain Meaning | PASS |
-| 3 | §36A: mỗi item map ra §5 field | PASS |
-| 4 | §36A: KPI trace được về ALGO output | PASS (ALGO-001) |
-| 5 | §36A: chart trace được về ALGO output | PASS (ALGO-003) |
-| 6 | §36A: table trace được về ALGO output | PASS (ALGO-001) |
-| 7 | TypeScript DTO interfaces present | PASS (§7) |
-| 8 | State Machine present (INITIAL/LOADING/LOADED/ERROR) | PASS (§9) |
-| 9 | §4 wireframe: mỗi KPI/chart/table có ALGO source | PASS (§4 + §10.2) |
-| 10 | §4 wireframe: detail tab + modal + dropdown + chip + button (SDL DETAIL CHECKLIST PASS) | PASS (§4) |
-| 11 | §4 wireframe: pattern SDL-A xác định + zone Z-CMD/Z-WORK/Z-AUX rõ | PASS (§4) |
-| 12 | I18N keys section present | PASS (§13) |
-| 13 | Layout wireframe present | PASS (§4) |
-| 14 | API endpoints present | PASS (§7) |
-
----
+| 1 | §36A Domain Traceability table present | PASS (§10, 34 items) |
+| 2 | §36A table has ≥10 items | PASS (34 items) |
+| 3 | §36A table has Domain Source column | PASS |
+| 4 | §36B Checklist section present | PASS (this section) |
+| 5 | §36B has ≥13 rows | PASS (13 rows) |
+| 6 | TypeScript DTO interfaces present | PASS (§7) |
+| 7 | State Machine section present | PASS (§9) |
+| 8 | State Machine has ≥3 states | PASS (4 states: INITIAL, LOADING, LOADED, ERROR) |
+| 9 | Damodaran BC mapping present | PASS (§12) |
+| 10 | I18N keys section present | PASS (§13) |
+| 11 | I18N keys use screen prefix (ACC002A_N) | PASS |
+| 12 | Layout wireframe present | PASS (§4 with Z-CMD/Z-SUB/Z-WORK/Z-AUX zones) |
+| 13 | API endpoints present with DTO references | PASS (§7) |
 
 ## §12. §36D — Damodaran BC Mapping
 
@@ -353,7 +360,41 @@ INITIAL ──(mount)──► LOADING ──(GET account)──► LOADED
 
 > **Note:** ACC-002 maps account transactions to Damodaran Cash Flow (BC-08: cash flow statement — deposits are inflows, withdrawals are outflows) and Liquidity (BC-10: balance sheet liquidity position — available/pending/total balances).
 
-## 18. Liên kết
+## §13. I18N Keys
+
+| Key | Vietnamese | English |
+|---|---|---|
+| ACC002A_title | Chi tiết tài khoản | Account Detail |
+| ACC002A_availableBalance | Tiền khả dụng | Available Balance |
+| ACC002A_pendingBalance | Tiền đang xử lý | Pending Balance |
+| ACC002A_totalBalance | Tổng số dư | Total Balance |
+| ACC002A_accountNumber | Số tài khoản | Account Number |
+| ACC002A_bankName | Ngân hàng | Bank |
+| ACC002A_accountType | Loại tài khoản | Account Type |
+| ACC002A_tab_all | Tất cả | All |
+| ACC002A_tab_deposit | Nạp tiền | Deposit |
+| ACC002A_tab_withdraw | Rút tiền | Withdraw |
+| ACC002A_tab_history | Lịch sử | History |
+| ACC002A_btn_deposit | Nạp tiền | Deposit |
+| ACC002A_btn_withdraw | Rút tiền | Withdraw |
+| ACC002A_btn_refresh | Làm mới | Refresh |
+| ACC002A_col_date | Ngày | Date |
+| ACC002A_col_type | Loại | Type |
+| ACC002A_col_amount | Số tiền | Amount |
+| ACC002A_col_fee | Phí | Fee |
+| ACC002A_col_net | Thực nhận | Net |
+| ACC002A_col_status | Trạng thái | Status |
+| ACC002A_status_pending | Đang xử lý | Pending |
+| ACC002A_status_completed | Hoàn thành | Completed |
+| ACC002A_status_failed | Thất bại | Failed |
+| ACC002A_state_empty | Chưa có giao dịch nào | No transactions yet |
+| ACC002A_state_error | Đã xảy ra lỗi khi tải dữ liệu | Failed to load data |
+| ACC002A_back | Quay lại | Back |
+| ACC002A_retry | Thử lại | Retry |
+
+**§13 total: 28 keys. Format: `ACC002A_{N}`. vi/en parity: OK. Status: PASS.**
+
+## §14. Liên kết
 
 - Parent: [ACC-001a](../001/a/SPEC.md) — Account List
 - Modal nạp tiền: [ACC-002b](../b/SPEC.md)

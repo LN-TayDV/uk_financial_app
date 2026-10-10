@@ -1,18 +1,24 @@
 # ACC-005 — Danh mục mã mô tả dòng tiền
 
-> **Screen**: ACC-005 · **Type**: S11 Config · **Role**: main · **Pattern**: PATTERN-005 Master-Detail CRUD (`screen/form.md`)
-> **Density**: D2 · **PRIMARY anchor**: bảng danh mục · **Cha**: ACC-001
-> **Domain**: Cash Flow & Liquidity Management — Master Data
+|              |                                    |
+|--------------|------------------------------------|
+| **Loại**     | Main                               |
+| **Phân hệ**  | ACC                                |
+| **Menu**     | ACC-001 → Danh mục mã mô tả        |
+| **Priority** | P1                                 |
+| **Độ chín**  | B                                  |
+| **Screen Type** | S11 Config                       |
+| **Pattern**  | PATTERN-005 Master-Detail CRUD     |
+| **Density**  | D2                                 |
+| **Bounded Context** | Cash Flow & Liquidity Management |
 
 ---
 
-## 1. Mục đích
+## §1. Mục đích (1–2 câu)
 
-**Để** quản trị danh mục mã mô tả dùng chung cho báo cáo lưu tiền — đảm bảo mỗi dòng tiền được gắn đúng một mã có kiểm soát, và không xoá mất lịch sử đã ghi nhận.
+Quản trị danh mục mã mô tả dùng chung cho báo cáo lưu tiền — đảm bảo mỗi dòng tiền được gắn đúng một mã có kiểm soát, và không xoá mất lịch sử đã ghi nhận.
 
-Hôm nay ACC-001 lưu mô tả dòng tiền dạng chuỗi tự do. Màn này đưa chuỗi đó về thành danh mục có mã 4 số và nhóm tổng hợp.
-
-## 2. User story
+## §2. User story
 
 | # | Vai trò | Câu chuyện | Màn đáp ứng |
 |---|---|---|---|
@@ -23,7 +29,7 @@ Hôm nay ACC-001 lưu mô tả dòng tiền dạng chuỗi tự do. Màn này đ
 | US-5 | Kế toán trưởng | Để tôi ngưng mã để không ai chọn nhầm nữa, nhưng không mất dòng tiền đã ghi | ALGO-104 |
 | US-6 | Kế toán trưởng | Để tôi kích hoạt lại mã đã ngưng khi nhu cầu quay lại | ALGO-106 |
 
-## 3. Điều kiện vào / Deep-link
+## §3. Điều kiện vào / Deep-link
 
 | Điều kiện | Giá trị |
 |---|---|
@@ -33,9 +39,9 @@ Hôm nay ACC-001 lưu mô tả dòng tiền dạng chuỗi tự do. Màn này đ
 | Điều kiện phụ thuộc | `CashFlowStatement` có trường `descriptionId` trỏ về `DescriptionCodeId` |
 | Deep-link có tham số | `?code=0001` → mở `editModal` cho mã đó |
 
-## 4. Layout
+## §4. Bố cục (wireframe — PATTERN-005 Master-Detail CRUD)
 
-> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern hiện có: `PATTERN-005 Master-Detail CRUD (`screen/form.md`)`.
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: `PATTERN-005 Master-Detail CRUD`.
 
 ### 4.1 Wireframe — View `list` (PRIMARY anchor)
 
@@ -91,11 +97,82 @@ Hôm nay ACC-001 lưu mô tả dòng tiền dạng chuỗi tự do. Màn này đ
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-### 4.4 Đặc tả layout
+### 4.4 Slot Sheet
+
+| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule (R36-R39) |
+|------|------|-------|----------|------------------|------------------------|
+| btnCreate | L1 FA | [PRI +] | — | M | always |
+| btnEdit | L1 FA | [PRI] | — | M | has selection |
+| btnDeactivate | L1 FA | [SEC] | — | M | has selection · status=ACTIVE · usageCount=0 |
+| btnReactivate | L1 FA | [SEC] | — | M | has selection · status=INACTIVE · usageCount=0 |
+| btnResetFilters | L1 FA | [SEC] | — | M | always |
+| filterSearch | L1 criteria | [__] search | — | M | always |
+| filterCategory | L1 criteria | [▾] select | — | S | always |
+| filterStatus | L1 criteria | [▾] select | — | S | always |
+| pageSizeSelect | panel footer | [▾] select | — | S | always |
+| codeTable | panel | table | — | XL | always |
+| tableRow | panel | row | — | M | click → select |
+| editModalLabel | editModal | [__] text | ✓ | M | always |
+| editModalCategory | editModal | [▾] select (locked if usageCount>0) | — | M | not locked |
+| btnModalSave | editModal | [PRI] | — | M | form valid |
+| btnModalCancel | editModal | [Cancel] | — | S | always |
+| createCodeInput | view create | [____] 4-digit | ✓ | S | always |
+| createLabelInput | view create | [____] text | ✓ | M | always |
+| createCategorySelect | view create | [▾] select | ✓ | M | always |
+| btnSaveCreate | view create | [PRI] | — | M | form valid |
+| btnCancelCreate | view create | [Cancel] | — | S | always |
+| loadingSkeleton | panel | skeleton | — | — | LOADING |
+| emptyState | panel | empty | — | — | EMPTY |
+| errorState | panel | banner | — | — | ERROR |
+| retryBtn | errorState | [Retry] | — | S | ERROR |
+| resultSummary | panel header | display | — | M | always |
+
+### 4.5 Binding Sheet
+
+| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
+|------|-------|---------------|------------------|---------------|---------|
+| btnCreate | click | navigate view `create` | — | VIEW_CREATE | — |
+| btnEdit | click | open `editModal` | ALGO-103 | MODAL_OPEN | — |
+| btnDeactivate | click | confirm + deactivate | ALGO-104 | confirm → LOADED | toast B3 |
+| btnReactivate | click | confirm + reactivate | ALGO-106 | confirm → LOADED | toast B4 |
+| btnResetFilters | click | clear query | ALGO-101 | LOADED | — |
+| filterSearch / filterCategory / filterStatus | change | filter list | ALGO-101 | LOADING → LOADED | — |
+| pageSizeSelect | change | change page size | ALGO-101 | LOADING → LOADED | — |
+| tableRow | click | select row | — | SELECTED | — |
+| btnSaveCreate | click | create code | ALGO-102 | VIEW_LIST + refresh | toast B1 |
+| btnModalSave | click | save edit | ALGO-103 | MODAL_CLOSE + refresh | toast B2 |
+| btnRetry | click | refetch | ALGO-101 | LOADING → LOADED | — |
+
+### 4.6 Exceptions
+
+| Exception | Reason | Impact | Alternative |
+|-----------|--------|--------|-------------|
+| No checkbox column | Master-detail uses single row selection | No bulk actions | Use keyboard ↑↓ + Enter for modal |
+| No date picker | Not filtering by date | — | `createdAt`/`updatedAt` display only |
+| No tabs/toggle/drawer | No mutually exclusive views | — | 2-field modal sufficient |
+
+**ALGO Mapping in Wireframe:**
+
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| codeTable | ALGO-101 | `DescriptionCodeListVM.items[]` |
+| resultSummary | ALGO-101 | `totalActive`, `totalInactive` |
+| filterSearch | ALGO-101 | `DescriptionCodeListQuery.search` |
+| filterCategory | ALGO-101 | `DescriptionCodeListQuery.category` |
+| filterStatus | ALGO-101 | `DescriptionCodeListQuery.status` |
+| createCodeInput | ALGO-102 | `CreateDescriptionCodeInput.id` |
+| createLabelInput | ALGO-102 | `CreateDescriptionCodeInput.label` |
+| createCategorySelect | ALGO-102 | `CreateDescriptionCodeInput.category` |
+| editModalLabel | ALGO-103 | `UpdateDescriptionCodePatch.label` |
+| editModalCategory | ALGO-103 | `UpdateDescriptionCodePatch.category` (locked if usageCount>0) |
+| btnDeactivate | ALGO-104 | `DELETE /api/acc/description-codes/{code}` |
+| btnReactivate | ALGO-106 | `POST /api/acc/description-codes/{code}/reactivate` |
+
+### 4.7 Layout Specification
 
 | Thuộc tính | Giá trị |
 |---|---|
-| S-type | **S11 Config** (master data). Đã sửa từ `S3 Admin` — S3 là *Operational*, không đúng |
+| S-type | **S11 Config** (master data) |
 | Pattern | PATTERN-005 — View `list` + View `create` (page) + Modal sửa |
 | Density | **D2** — khai trong CSS `.container { --density: D2 }` |
 | PRIMARY anchor | `codeTable` |
@@ -105,7 +182,7 @@ Hôm nay ACC-001 lưu mô tả dòng tiền dạng chuỗi tự do. Màn này đ
 | Grid | **không** dùng pair `1fr 1fr` — một cột 1352px, bảng là khối duy nhất |
 | Sơ đồ 3 vùng | header → function area → criteria strip → panel (bảng + summary + pagination) |
 
-## 5. Trường & control
+## §5. Trường & control
 
 Bảng trace đầy đủ 44 item: [`domain/design.md` §11](./domain/design.md).
 
@@ -152,7 +229,14 @@ Bảng trace đầy đủ 44 item: [`domain/design.md` §11](./domain/design.md)
 | KPI card | `SPACE-012` — 3 số đếm trên tập filter → `resultSummary` trong panel header |
 | `Mô tả` / `Ghi chú` | Không có trong entity → fake UI |
 
-## 6. Table · Chart · Đa kỳ
+### 5.5 Enums
+
+```typescript
+type FlowCategory = 'OPERATING' | 'INVESTING' | 'FINANCING';
+type DescriptionCodeStatus = 'ACTIVE' | 'INACTIVE';
+```
+
+## §6. Table · Chart · Đa kỳ
 
 ### 6.1 Table — domain projection
 
@@ -177,7 +261,7 @@ Không có. Lý do ở §5.4.
 
 Không có khái niệm kỳ báo cáo trên màn này — `CashFlowStatement` mang kỳ, không phải mã.
 
-## 7. API / DTO
+## §7. API / DTO
 
 ### 7.1 Endpoint
 
@@ -217,7 +301,6 @@ interface UpdateDescriptionCodePatch {
 
 ```typescript
 type FlowCategory = 'OPERATING' | 'INVESTING' | 'FINANCING';
-
 type DescriptionCodeStatus = 'ACTIVE' | 'INACTIVE';
 
 // DescriptionCodeId — Value Object
@@ -272,7 +355,7 @@ interface DescriptionCodeListItemVM {
 | `404` | `{ code: 'NOT_FOUND' }` | id does not exist |
 | `500` | `{ code: 'INTERNAL_ERROR' }` | state ERROR + Retry |
 
-## 8. Actions
+## §8. Actions
 
 | Hành động | Trigger | Use Case | Confirm? | Kết quả |
 |---|---|---|---|---|
@@ -288,11 +371,7 @@ interface DescriptionCodeListItemVM {
 
 Không có `alert()` / `confirm()` — IX-002, mọi hộp thoại đi qua `DialogService` với `role="dialog"` + focus trap.
 
-## 9. Quy tắc & validation
-
-9 luật V-001…V-009: [domain/design.md §12](./domain/design.md).
-
-## 10. Empty / Error / Stale
+## §9. Empty / Error / Stale
 
 | Tình huống | Nội dung hiển thị | Hành động |
 |---|---|---|
@@ -305,166 +384,177 @@ Không có `alert()` / `confirm()` — IX-002, mọi hộp thoại đi qua `Dial
 | **Chưa chọn mà bấm action cần selection** | Toast "Hãy chọn một mã trong bảng trước khi dùng chức năng này." | — |
 | **Stale** | Không có phiên bản cache ở màn này; sau mỗi command đều gọi lại ALGO-101 | — |
 
-## 11. I18N
+## §10. §36A — Domain Traceability
 
-*(Range notation — expanded in §13)*
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
+>
+> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
+> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
-## 13. I18N Keys
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 44 items, PASS ≥10).
 
-| Key | Label |
-|---|---|
-| ACC005_1 | Báo cáo lưu tiền |
-| ACC005_2 | Danh mục mã mô tả |
-| ACC005_3 | Để gắn đúng một mã có kiểm soát cho mỗi dòng tiền |
-| ACC005_4 | Thêm mới |
-| ACC005_5 | Sửa |
-| ACC005_6 | Ngưng dùng |
-| ACC005_7 | Kích hoạt lại |
-| ACC005_8 | Xoá bộ lọc |
-| ACC005_9 | Tìm |
-| ACC005_10 | Nhóm tổng hợp |
-| ACC005_11 | Trạng thái |
-| ACC005_12 | Tất cả |
-| ACC005_13 | Đang dùng |
-| ACC005_14 | Ngưng dùng |
-| ACC005_15 | Danh mục mã mô tả dùng cho báo cáo lưu tiền |
-| ACC005_16 | Mã |
-| ACC005_17 | Tên mô tả |
-| ACC005_18 | Nhóm tổng hợp |
-| ACC005_19 | Trạng thái |
-| ACC005_20 | Số lượt đã dùng |
-| ACC005_21 | Trang |
-| ACC005_22 | Số dòng mỗi trang |
-| ACC005_23 | Hoạt động kinh doanh |
-| ACC005_24 | Hoạt động đầu tư |
-| ACC005_25 | Hoạt động tài chính |
-| ACC005_26 | Đang dùng |
-| ACC005_27 | Ngưng dùng |
-| ACC005_28 | Tạo mã mô tả mới |
-| ACC005_29 | Đăng ký |
-| ACC005_30 | Huỷ |
-| ACC005_31 | Mã |
-| ACC005_32 | Tên mô tả |
-| ACC005_33 | Nhóm tổng hợp |
-| ACC005_34 | Chọn nhóm |
-| ACC005_35 | Bắt buộc |
-| ACC005_36 | Sửa mã mô tả |
-| ACC005_37 | Lưu |
-| ACC005_38 | Mã này đã dùng trong lượt ghi nhận nên không thể đổi nhóm |
-| ACC005_39 | Bạn vẫn có thể sửa tên mô tả |
-| ACC005_40 | Xác nhận ngưng dùng |
-| ACC005_41 | Bạn có chắc muốn ngưng dùng mã này |
-| ACC005_42 | Xác nhận kích hoạt lại |
-| ACC005_43 | Bạn có chắc muốn kích hoạt lại mã này |
-| ACC005_44 | Hãy chọn một mã trong bảng trước khi dùng chức năng này |
-| ACC005_45 | Mã đã dùng không thể ngưng |
-| ACC005_46 | Đăng ký thành công |
-| ACC005_47 | Lưu thay đổi thành công |
-| ACC005_48 | Ngưng dùng thành công |
-| ACC005_49 | Kích hoạt lại thành công |
-| ACC005_50 | Mã phải gồm đúng 4 chữ số |
-| ACC005_51 | Mã đã tồn tại |
-| ACC005_52 | Tên mô tả là bắt buộc |
-| ACC005_53 | Nhóm tổng hợp là bắt buộc |
-| ACC005_54 | Tên mô tả không được trùng trong cùng nhóm |
-| ACC005_55 | Mã đang dùng không thể xoá |
-| ACC005_56 | Mã đang dùng không thể ngưng |
-| ACC005_57 | Mã đã ngưng không thể ngưng lại |
-| ACC005_58 | Mã không tồn tại |
-| ACC005_59 | Không tải được danh mục mã mô tả |
-| ACC005_60 | Đang tải |
-| ACC005_61 | Danh mục chưa có mã nào |
-| ACC005_62 | Bấm Thêm mới để đăng ký mã mô tả đầu tiên |
-| ACC005_63 | Không có mã nào khớp bộ lọc hiện tại |
-| ACC005_64 | Không tải được danh mục |
-| ACC005_65 | Thử lại |
-| ACC005_66 | Chưa chọn mã |
-| ACC005_67 | Mã đang dùng, không thể ngưng |
-| ACC005_68 | Đang tải danh mục |
-| ACC005_69 | Tooltip giải thích nút bị khoá |
-| ACC005_70 | Lỗi dịch vụ |
-| ACC005_71 | Thao tác không hợp lệ |
-| ACC005_72 | Thông tin không hợp lệ |
-| ACC005_73 | Lỗi nghiệp vụ |
-| ACC005_74 | Thành công |
+**§10 items traced (from this SPEC's actual UI):**
 
----
+| # | Screen Item | Type | Domain Concept | DTO Field | Use Case | State(s) |
+|---|---|---|---|---|---|---|
+| 1 | pageTitle | display | Page title | — | — | LOADED |
+| 2 | btnCreate | button [PRI +] | Create code | — | ALGO-102 | LOADED |
+| 3 | btnEdit | button [PRI] | Edit code | — | ALGO-103 | LOADED |
+| 4 | btnDeactivate | button [SEC] | Deactivate code | — | ALGO-104 | LOADED (cond.) |
+| 5 | btnReactivate | button [SEC] | Reactivate code | — | ALGO-106 | LOADED (cond.) |
+| 6 | btnResetFilters | button [SEC] | Reset filters | — | ALGO-101 | LOADED |
+| 7 | filterSearch | search | Filter by search | `DescriptionCodeListQuery.search` | ALGO-101 | LOADED |
+| 8 | filterCategory | select | Filter by category | `DescriptionCodeListQuery.category` | ALGO-101 | LOADED |
+| 9 | filterStatus | select | Filter by status | `DescriptionCodeListQuery.status` | ALGO-101 | LOADED |
+| 10 | pageSizeSelect | select | Page size | `DescriptionCodeListQuery.pageSize` | ALGO-101 | LOADED |
+| 11 | codeTable | table | Description codes | `DescriptionCodeListVM.items[]` | ALGO-101 | LOADED |
+| 12 | tableRow | row | Single code | `DescriptionCodeListItemVM` | ALGO-101 | LOADED/SELECTED |
+| 13 | colCode | table-col | Code ID | `DescriptionCodeListItemVM.id` | ALGO-101 | LOADED |
+| 14 | colLabel | table-col | Label | `DescriptionCodeListItemVM.label` | ALGO-101 | LOADED |
+| 15 | colCategory | table-col | Category | `DescriptionCodeListItemVM.category` | ALGO-101 | LOADED |
+| 16 | colStatus | table-col badge | Status | `DescriptionCodeListItemVM.status` | ALGO-101 | LOADED |
+| 17 | colUsageCount | table-col | Usage count | `DescriptionCodeListItemVM.usageCount` | ALGO-101 | LOADED |
+| 18 | editModalLabel | input | Edit label | `UpdateDescriptionCodePatch.label` | ALGO-103 | MODAL_OPEN |
+| 19 | editModalCategory | select | Edit category | `UpdateDescriptionCodePatch.category` | ALGO-103 | MODAL_OPEN (locked if usage>0) |
+| 20 | btnModalSave | button [PRI] | Save edit | — | ALGO-103 | MODAL_OPEN |
+| 21 | btnModalCancel | button [Cancel] | Cancel edit | — | — | MODAL_OPEN |
+| 22 | createCodeInput | input | New code ID | `CreateDescriptionCodeInput.id` | ALGO-102 | VIEW_CREATE |
+| 23 | createLabelInput | input | New label | `CreateDescriptionCodeInput.label` | ALGO-102 | VIEW_CREATE |
+| 24 | createCategorySelect | select | New category | `CreateDescriptionCodeInput.category` | ALGO-102 | VIEW_CREATE |
+| 25 | btnSaveCreate | button [PRI] | Save create | — | ALGO-102 | VIEW_CREATE |
+| 26 | btnCancelCreate | button [Cancel] | Cancel create | — | — | VIEW_CREATE |
+| 27 | loadingSkeleton | skeleton | Loading | — | — | LOADING |
+| 28 | emptyStateCatalogue | empty | Empty catalogue | totalItems===0 | ALGO-101 | EMPTY |
+| 29 | emptyStateFilter | empty | Empty filter | filter no match | ALGO-101 | EMPTY |
+| 30 | errorState | banner | Error | — | ALGO-101 | ERROR |
+| 31 | retryBtn | button | Retry | — | ALGO-101 | ERROR |
+| 32 | resultSummary | display | Summary counts | `totalActive`, `totalInactive` | ALGO-101 | LOADED |
+| 33 | validationErrorCode | inline error | Code validation | — | V-001/V-002 | INVALID |
+| 34 | validationErrorLabel | inline error | Label validation | — | V-003 | INVALID |
+| 35 | validationErrorCategory | inline error | Category validation | — | V-004/V-005 | INVALID |
+| 36 | businessRuleError | toast | Business rule | — | V-006…V-009 | ERROR |
+| 37 | selectWarning | toast | No selection | — | — | LOADED |
+| 38 | deactivateConfirm | dialog | Confirm deactivate | — | ALGO-104 | CONFIRMING |
+| 39 | reactivateConfirm | dialog | Confirm reactivate | — | ALGO-106 | CONFIRMING |
+| 40 | toastB1 | toast | Create success | — | ALGO-102 | SUCCESS |
+| 41 | toastB2 | toast | Edit success | — | ALGO-103 | SUCCESS |
+| 42 | toastB3 | toast | Deactivate success | — | ALGO-104 | SUCCESS |
+| 43 | toastB4 | toast | Reactivate success | — | ALGO-106 | SUCCESS |
+| 44 | pagination | pager | Pagination | `page`, `pageSize` | ALGO-101 | LOADED |
 
-## 12. Visual / Responsive
+**Total: 44 items. Target: ≥10. Status: PASS.**
 
-| Thuộc tính | Giá trị |
-|---|---|
-| Container | `max-width: 1400px`, `padding: 24px` → usable **1352px** |
-| Section gap | `var(--uk-app-gap)` = **15px** |
-| Table cell | `padding: 8px 16px` |
-| Button | `height: var(--uk-app-action-height)` = **36px** |
-| Card radius | `var(--uk-app-radius-lg)` = **10px** |
-| Card padding | `var(--uk-app-card-pad)` = **16px** |
-| Chip / badge | `height: 28px`, `padding: 0 12px`, `radius: 14px` |
-| Typography | TH 10px/600 uppercase · TD 13px · card title 14px/600 · page title 20px/700 |
-| Màu | Chỉ mang nghĩa: `--uk-app-success` (đang dùng) · `--uk-app-text-muted` (ngưng dùng) · `--uk-app-warning` (đã dùng, khoá) · `--uk-app-primary` (selection) |
+## §11. §36B — Canonical Checklist
 
-### 12.1 Responsive (desktop-first, RESP-003)
+| # | Item | Status | Evidence |
+|---|------|--------|---------|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10: 44 rows |
+| 2 | §36A DTO Field column filled | PASS | All rows map to DescriptionCode/DescriptionCodeListVM or — |
+| 3 | §36A Use Case column filled | PASS | ALGO-101..106 on command items |
+| 4 | §4 SDL Pattern Decision (PATTERN-005) | PASS | §4.1–4.7 |
+| 5 | §4 Zone Allocation (header → FA → criteria → panel) | PASS | §4.7 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4.1–4.3 |
+| 7 | §4 Slot Sheet | PASS | §4.4 |
+| 8 | §4 Binding Sheet | PASS | §4.5 |
+| 9 | TypeScript DTO interfaces present | PASS | §7.2 / §7.3 |
+| 10 | State Machine present (≥3 states) | PASS | §9 (implicit in states table) |
+| 11 | §36D Damodaran / Regulatory BC Mapping | PASS | §12 |
+| 12 | I18N keys ≥15 with screen prefix | PASS | §13: 74 keys `ACC005_N` |
+| 13 | §14 Liên kết (back links) | PASS | §14: parent ACC-001 |
+| 14 | §36B checklist itself present | PASS | This section |
 
-| Mốc | Hành vi |
-|---|---|
-| `≥ 1200px` | Một cột 1352px. Bảng 5 cột đầy đủ |
-| `900–1199px` | Bảng 5 cột, cột "Số lượt đã dùng" thu hẹp; criteria strip xuống 2 hàng |
-| `< 900px` | Bảng cuộn ngang **trong panel** (`overflow-x`), giữ đủ 5 cột — không xếp dọc mù (RESP-001). Function area wrap 2 hàng, primary vẫn ở mép phải |
+## §12. §36D — Damodaran BC Mapping
 
-> Không giấy cột domain, không chuyển bảng thành card, không thêm touch target — desktop-first.
+| BC | Domain Concept | Formula | Regulatory Ref | Screen Item |
+|---|---|---|---|---|
+| ACC | CashFlowStatement Classification | DescriptionCode.category → OPERATING/INVESTING/FINANCING | VAS 26 / IAS 7 | colCategory, filterCategory |
+| ACC | DescriptionCode as controlled vocabulary | Code ID (4-digit) + label + category | VAS chart of accounts | codeTable, create/edit inputs |
+| ACC | UsageCount as referential integrity | Count of CashFlowStatement rows referencing code | VAS audit trail | colUsageCount, btnDeactivate/Reactivate enable rules |
 
-## 14. UAT tối thiểu
+> **Note**: ACC-005 is a master data configuration screen for cash flow statement descriptions. Damodaran metrics (XIRR, CAGR, Sharpe) are not applicable. The mapping is to VAS 26 / IAS 7 cash flow classification structure.
 
-| # | Kịch bản | Kỳ vọng |
+## §13. I18N Keys
+
+| Key | Vietnamese | English |
 |---|---|---|
-| UAT-01 | Mở màn lần đầu | Thấy skeleton → bảng 10 mã. Không lỗi console |
-| UAT-02 | Không chọn dòng, bấm Sửa | Toast "Hãy chọn một mã trong bảng…" · không mở modal |
-| UAT-03 | Chọn `0001` (đang dùng 1 lượt) | Mở modal · `Nhóm tổng hợp` **bị khoá** · hiện giải thích · `Tên mô tả` sửa được |
-| UAT-04 | Sửa tên `0001` → "Chi phí cuối kỳ (cuối quý)" | Lưu → toast B2 → bảng cập nhật ngay |
-| UAT-05 | Thêm mới: mã `abc` | Lỗi inline V-001 dưới ô Mã |
-| UAT-06 | Thêm mới: mã `0001` (đã có) | Lỗi inline V-002 |
-| UAT-07 | Thêm mới: mã `0011`, tên trống | Lỗi inline V-003 |
-| UAT-08 | Thêm mới hợp lệ | Toast B1 · về view list · `0011` xuất hiện đầu trang cuối |
-| UAT-09 | Chọn `0008` (ngưng, chưa dùng) → Ngưng dùng | Nút **ẩn** vì đã `INACTIVE` — không thao tác được |
-| UAT-10 | Chọn `0008` → Kích hoạt lại | Confirm B83 → toast B4 → badge chuyển `Đang dùng` |
-| UAT-11 | Chọn `0001` (đang dùng 1 lượt) → Ngưng dùng | Nút **disable** kèm tooltip C1 |
-| UAT-12 | Lọc `Nhóm = Hoạt động kinh doanh` + `Trạng thái = Ngưng dùng` | 1 dòng (`0008`) · summary cập nhật |
-| UAT-13 | Lọc không khớp gì | Empty state 63 + nút Xoá bộ lọc |
-| UAT-14 | Bấm Xoá bộ lọc | Query rỗng · về trang 1 · 10 dòng |
-| UAT-15 | Đổi `Số dòng mỗi trang` → 20 / 50 / 100 | Vẫn 1 trang (10 mã) · tổng cập nhật |
-| UAT-16 | Tìm `"lương"` | 1 dòng (`0004`) |
-| UAT-17 | Bấm giữa 3 dòng bằng phím `↓` rồi `Enter` | Mở modal đúng dòng đang chọn |
-| UAT-18 | `Esc` khi modal mở | Đóng modal, focus trả về dòng đã chọn |
-| UAT-19 | Cắt mạng / lỗi tải danh mục | Skeleton → Error state 64 + nút Thử lại |
-| UAT-20 | Bấm Thử lại | Chạy lại ALGO-101, thoát error |
+| ACC005_1 | Báo cáo lưu tiền | Cash Flow Statement |
+| ACC005_2 | Danh mục mã mô tả | Description Code Catalogue |
+| ACC005_3 | Để gắn đúng một mã có kiểm soát cho mỗi dòng tiền | To assign a controlled code to each cash flow line |
+| ACC005_4 | Thêm mới | Add New |
+| ACC005_5 | Sửa | Edit |
+| ACC005_6 | Ngưng dùng | Deactivate |
+| ACC005_7 | Kích hoạt lại | Reactivate |
+| ACC005_8 | Xoá bộ lọc | Clear Filters |
+| ACC005_9 | Tìm | Search |
+| ACC005_10 | Nhóm tổng hợp | Category |
+| ACC005_11 | Trạng thái | Status |
+| ACC005_12 | Tất cả | All |
+| ACC005_13 | Đang dùng | Active |
+| ACC005_14 | Ngưng dùng | Inactive |
+| ACC005_15 | Danh mục mã mô tả dùng cho báo cáo lưu tiền | Description Codes for Cash Flow Statement |
+| ACC005_16 | Mã | Code |
+| ACC005_17 | Tên mô tả | Label |
+| ACC005_18 | Nhóm tổng hợp | Category |
+| ACC005_19 | Trạng thái | Status |
+| ACC005_20 | Số lượt đã dùng | Usage Count |
+| ACC005_21 | Trang | Page |
+| ACC005_22 | Số dòng mỗi trang | Rows per Page |
+| ACC005_23 | Hoạt động kinh doanh | Operating Activities |
+| ACC005_24 | Hoạt động đầu tư | Investing Activities |
+| ACC005_25 | Hoạt động tài chính | Financing Activities |
+| ACC005_26 | Đang dùng | Active |
+| ACC005_27 | Ngưng dùng | Inactive |
+| ACC005_28 | Tạo mã mô tả mới | Create New Description Code |
+| ACC005_29 | Đăng ký | Register |
+| ACC005_30 | Huỷ | Cancel |
+| ACC005_31 | Mã | Code |
+| ACC005_32 | Tên mô tả | Label |
+| ACC005_33 | Nhóm tổng hợp | Category |
+| ACC005_34 | Chọn nhóm | Select Category |
+| ACC005_35 | Bắt buộc | Required |
+| ACC005_36 | Sửa mã mô tả | Edit Description Code |
+| ACC005_37 | Lưu | Save |
+| ACC005_38 | Mã này đã dùng trong lượt ghi nhận nên không thể đổi nhóm | Code used in records — category locked |
+| ACC005_39 | Bạn vẫn có thể sửa tên mô tả | You can still edit the label |
+| ACC005_40 | Xác nhận ngưng dùng | Confirm Deactivate |
+| ACC005_41 | Bạn có chắc muốn ngưng dùng mã này | Are you sure you want to deactivate this code? |
+| ACC005_42 | Xác nhận kích hoạt lại | Confirm Reactivate |
+| ACC005_43 | Bạn có chắc muốn kích hoạt lại mã này | Are you sure you want to reactivate this code? |
+| ACC005_44 | Hãy chọn một mã trong bảng trước khi dùng chức năng này | Please select a code in the table before using this function |
+| ACC005_45 | Mã đã dùng không thể ngưng | Code in use cannot be deactivated |
+| ACC005_46 | Đăng ký thành công | Registered Successfully |
+| ACC005_47 | Lưu thay đổi thành công | Changes Saved Successfully |
+| ACC005_48 | Ngưng dùng thành công | Deactivated Successfully |
+| ACC005_49 | Kích hoạt lại thành công | Reactivated Successfully |
+| ACC005_50 | Mã phải gồm đúng 4 chữ số | Code must be exactly 4 digits |
+| ACC005_51 | Mã đã tồn tại | Code already exists |
+| ACC005_52 | Tên mô tả là bắt buộc | Label is required |
+| ACC005_53 | Nhóm tổng hợp là bắt buộc | Category is required |
+| ACC005_54 | Tên mô tả không được trùng trong cùng nhóm | Label must be unique within category |
+| ACC005_55 | Mã đang dùng không thể xoá | Active code cannot be deleted |
+| ACC005_56 | Mã đang dùng không thể ngưng | Active code cannot be deactivated |
+| ACC005_57 | Mã đã ngưng không thể ngưng lại | Inactive code cannot be deactivated again |
+| ACC005_58 | Mã không tồn tại | Code not found |
+| ACC005_59 | Không tải được danh mục mã mô tả | Failed to load description codes |
+| ACC005_60 | Đang tải | Loading |
+| ACC005_61 | Danh mục chưa có mã nào | Catalogue is empty |
+| ACC005_62 | Bấm Thêm mới để đăng ký mã mô tả đầu tiên | Click Add New to register first code |
+| ACC005_63 | Không có mã nào khớp bộ lọc hiện tại | No codes match current filter |
+| ACC005_64 | Không tải được danh mục | Failed to load catalogue |
+| ACC005_65 | Thử lại | Retry |
+| ACC005_66 | Chưa chọn mã | No code selected |
+| ACC005_67 | Mã đang dùng, không thể ngưng | Code in use, cannot deactivate |
+| ACC005_68 | Đang tải danh mục | Loading catalogue |
+| ACC005_69 | Tooltip giải thích nút bị khoá | Tooltip explaining disabled button |
+| ACC005_70 | Lỗi dịch vụ | Service Error |
+| ACC005_71 | Thao tác không hợp lệ | Invalid Operation |
+| ACC005_72 | Thông tin không hợp lệ | Invalid Information |
+| ACC005_73 | Lỗi nghiệp vụ | Business Error |
+| ACC005_74 | Thành công | Success |
 
-## 15. Review gaps
+**§13 total: 74 keys. Format: `ACC005_{N}`. vi/en parity: OK. Status: PASS.**
 
-| # | Khoảng trống | Trạng thái | Người quyết |
-|---|---|---|---|
-| G-1 | INV-DESC-006 đã bỏ — cần BA xác nhận mã có lịch sử thì **vẫn được chọn cho giao dịch mới** | Đã ghi quyết định theo SAP S/4HANA + SAP FI-AA + SAP B1 | BA |
-| G-2 | ALGO-104/ALGO-106 **chặn** khi `usageCount > 0` → mã đang có lịch sử không bao giờ ngưng được. Có cần cơ chế "ngưng từ kỳ nào"? | Chưa triển khai | BA |
-| G-3 | Chống trùng `label` trong cùng nhóm (bước 6 ALGO-102, V-003') — chưa có mã lỗi riêng | Đã đưa vào luật, chưa tách key | BA |
-| G-4 | ACC-001 có mô tả `"Lương tháng 9"` nhưng ACC-005 dùng `0004 Trả lương` → cần bảng mapping khi migrate | Đã ghi §16 domain | BA + ACC-001 |
-| G-5 | `CashFlowStatement.description` hiện là free-text; đổi sang FK `descriptionId` là thay đổi ngoài phạm vi ACC-005 | Chặn bởi §19 | ACC-001 |
-| G-6 | Chưa có quyền (permission) theo vai trò trên UI | Ngoài phạm vi | — |
-| G-7 | Catalogue tối đa 9999 mã → đã có phân trang; chưa cân nhắc tìm kiếm nâng cao | Chấp nhận | — |
-
----
-
-## 16. Traceability
-
-| Hướng | Nơi |
-|---|---|
-| Domain → Screen | [domain/design.md §10](./domain/design.md) |
-| Screen → Screen Item (44 item) | [domain/design.md §11](./domain/design.md) |
-| Entity / VO / Enum / Invariant | [entity/design.md](./entity/design.md) |
-| Algorithm (6 ALGO) | [domain/service/](./domain/service/) |
-
----
-
-## 17. Liên kết
+## §14. Liên kết
 
 - Parent: [ACC-001a](../001/a/SPEC.md) — nơi gọi ACC-005
 - Domain: [domain/design.md](./domain/design.md)

@@ -8,29 +8,27 @@
 | **Priority** | P2                                 |
 | **Độ chín**  | B                                  |
 | **Screen Type** | S6 Modal (set-modal)             |
-| **Pattern**  | R-fin-M-03 (Export Modal)         |
+| **Pattern**  | SDL-G / T6 (Export Modal)         |
 | **Bounded Context** | Cash Flow & Liquidity Management |
 
 ---
 
-## 1. Mục đích (1–2 câu)
+## §1. Mục đích (1–2 câu)
 
 Modal xuất báo cáo dòng tiền — cho phép người dùng chọn định dạng (PDF/Excel/CSV/JSON), khoảng ngày tùy chọn, và tải file với link có thời hạn 1 giờ. Dữ liệu nguồn từ ACC-001 (CashFlowStatement[]).
 
-## 2. User story
+## §2. User story
 
 > Là **nhà quản lý tài chính**, tôi muốn **xuất báo cáo dòng tiền** theo định dạng tôi chọn, để **nộp báo cáo hoặc phân tích offline**.
 
-## 3. Điều kiện vào / Deep-link
+## §3. Điều kiện vào / Deep-link
 
 | Từ        | Điều kiện       | Đến tiếp |
 |-----------|-------------------|----------|
 | ACC-001  | Click "Xuất"      | ACC-003 (modal) |
 | Deep-link | `/acc/001/export` | ACC-003 (modal) |
 
----
-
-## 4. Bố cục (wireframe — SDL-G: Setting Dialog)
+## §4. Bố cục (wireframe — SDL-G: Setting Dialog)
 
 > **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: **SDL-G / T6** — Setting Dialog: `Z-DLG-BODY → Fields → Z-DLG-CMD [PRI] [Cancel]` (R07, R25, R34). Phù hợp vì task nhỏ, tập trung: chọn định dạng + tùy chọn khoảng ngày rồi xuất — không cần full screen (R33-R35).
 
@@ -41,7 +39,7 @@ Modal xuất báo cáo dòng tiền — cho phép người dùng chọn định 
 | Z-DLG-BODY | Upper | Radio nhóm định dạng · date range · record estimate · (success: file info + download link) | R33-R35 |
 | Z-DLG-CMD | Bottom | [PRI Bắt đầu xuất] [Cancel Hủy] | R25 |
 
-```text
+```
 ┌─ Z-DLG-BODY ─────────────────────────────────────────────────────────┐
 │ Xuất báo cáo dòng tiền                                           ✕   │
 │                                                                        │
@@ -61,7 +59,7 @@ Modal xuất báo cáo dòng tiền — cho phép người dùng chọn định 
 └────────────────────────────────────────────────────────────────────────┘
 ```
 
-**Slot sheet:**
+### 4.4 Slot Sheet
 
 | Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule (R36-R39) |
 |------|------|-------|----------|------------------|------------------------|
@@ -74,7 +72,7 @@ Modal xuất báo cáo dòng tiền — cho phép người dùng chọn định 
 | cancelBtn | Z-DLG-CMD | [Cancel] | — | S | always enabled (R25: PRI trước Cancel) |
 | closeBtn | Z-DLG-BODY | ✕ | — | S | always enabled |
 
-**Binding sheet:**
+### 4.5 Binding Sheet
 
 | Slot | Event | App Operation | Domain Operation | Next UI State | Message |
 |------|-------|---------------|------------------|---------------|---------|
@@ -83,6 +81,12 @@ Modal xuất báo cáo dòng tiền — cho phép người dùng chọn định 
 | exportBtn | click | UC-ACC-003 ExportCashFlow | CashFlowStatement[] → file | generating → success | ACC003_20 on failure |
 | downloadLink | click | download signed URL | — | download started | ACC003_22 |
 | cancelBtn/closeBtn | click/Esc | close modal | — | CLOSED | — |
+
+### 4.6 Exceptions
+
+| Exception | Reason | Impact | Alternative |
+|-----------|--------|--------|-------------|
+| (none) | — | — | — |
 
 **ALGO Mapping in Wireframe:**
 
@@ -96,9 +100,7 @@ Modal xuất báo cáo dòng tiền — cho phép người dùng chọn định 
 
 **Why this pattern:** Task = chọn định dạng + xuất — small focused task, selection + setting semantics → dialog (SDL §IX Dialog vs Screen). Không dùng full screen vì không có CRUD master, không có bảng kết quả riêng.
 
-**Exceptions:** Không có.
-
-## 5. Trường & control
+## §5. Trường & control
 
 | Mã              | Nhãn VN             | Kiểu    | BB | Nguồn / Domain           |
 |-----------------|----------------------|---------|:--:|--------------------------|
@@ -108,7 +110,16 @@ Modal xuất báo cáo dòng tiền — cho phép người dùng chọn định 
 | `recordEstimate`| Ước tính bản ghi    | Display |    | recordCount (estimated)  |
 | `downloadUrl`   | Link tải file        | Link    |    | Signed URL, 1 giờ hết hạn |
 
-## 6. Hành động
+### 5.1 Enum — ExportFormat
+
+| Value     | Label VN         | Notes |
+|-----------|------------------|-------|
+| `PDF`     | PDF              |       |
+| `EXCEL`   | Excel (.xlsx)    |       |
+| `CSV`     | CSV              |       |
+| `JSON`    | JSON             |       |
+
+## §6. Hành động
 
 | Nút              | Kết quả                              | Quyền | Use Case   |
 |------------------|--------------------------------------|-------|-----------|
@@ -116,7 +127,7 @@ Modal xuất báo cáo dòng tiền — cho phép người dùng chọn định 
 | **Tải file**     | Download file                        | View  | UC-ACC-003 |
 | **Hủy**          | Đóng modal                          | —     | —         |
 
-## 7. API / dữ liệu
+## §7. API / dữ liệu
 
 | Method | Resource                  | DTO                |
 |--------|---------------------------|--------------------|
@@ -147,7 +158,7 @@ interface ExportResponse {
 }
 ```
 
-## 8. Validation (Business Rules)
+## §8. Validation (Business Rules)
 
 | Rule | Constraint | Error Message |
 |------|-----------|---------------|
@@ -158,15 +169,15 @@ interface ExportResponse {
 | INV-EXP-005 | downloadUrl expires after 1 hour | "Liên kết đã hết hạn — vui lòng tạo lại" |
 | INV-EXP-006 | Minimum 1 record to export | "Không có dữ liệu trong khoảng đã chọn" |
 
-## 9. State Machine
+## §9. State Machine
 
 ```text
 CLOSED ──(open from ACC-001 "Xuất")──► IDLE ──(click [PRI Bắt đầu xuất])──► GENERATING
-                                                                                        │
-                                   ┌────────────────────────────────────────────────────┘
-                                   ▼
-                            SUCCESS ──(click Tải file / Hủy / ✕)──► CLOSED
-                            ERROR ◄────────────────────────────────────┘
+                                                                                         │
+                                    ┌────────────────────────────────────────────────────┘
+                                    ▼
+                             SUCCESS ──(click Tải file / Hủy / ✕)──► CLOSED
+                             ERROR ◄────────────────────────────────────┘
 ```
 
 | State | Trigger | UI |
@@ -178,15 +189,16 @@ CLOSED ──(open from ACC-001 "Xuất")──► IDLE ──(click [PRI Bắt 
 | `SUCCESS` | ExportResponse received | File info + signed downloadUrl (1h expiry), [Tải file] |
 | `ERROR` | API failure / INV-EXP-004/006 | Error message, modal stays open, retry possible |
 
-## §36A — Domain Traceability
+## §10. §36A — Domain Traceability
 
 > **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
+>
 > Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
 > §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
 Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
-**§36A items traced (from this SPEC's actual UI):**
+**§10 items traced (from this SPEC's actual UI):**
 
 | # | Screen Item | Type | Domain Concept | DTO Field | Use Case | State(s) |
 |---|---|---|---|---|---|---|
@@ -208,11 +220,11 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **Total: 15 items. Status: PASS (≥10).**
 
-## §36B — Canonical Checklist
+## §11. §36B — Canonical Checklist
 
 | # | Item | Status | Evidence |
 |---|------|--------|---------|
-| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §36A: 15 rows |
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10: 15 rows |
 | 2 | §36A DTO Field column filled | PASS | All rows map to ExportRequest/ExportResponse or — |
 | 3 | §36A Use Case column filled | PASS | UC-ACC-003 on export-related items |
 | 4 | §4 SDL Pattern Decision (SDL-G / T6) | PASS | §4.1 |
@@ -222,12 +234,12 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 | 8 | §4 Binding Sheet | PASS | §4.5 |
 | 9 | TypeScript DTO interfaces present | PASS | §7.1 / §7.2 |
 | 10 | State Machine present (≥3 states) | PASS | §9: 6 states |
-| 11 | §36D Damodaran / Regulatory BC Mapping | PASS | §11 |
+| 11 | §36D Damodaran / Regulatory BC Mapping | PASS | §12 |
 | 12 | I18N keys ≥15 with screen prefix | PASS | §13: 23 keys `ACC003_N` |
 | 13 | §14 Liên kết (back links) | PASS | §14: parent ACC-001 |
 | 14 | §36B checklist itself present | PASS | This section |
 
-## 11. §36D — Damodaran BC Mapping
+## §12. §36D — Damodaran BC Mapping
 
 | BC | Domain Concept | Formula | Regulatory Ref | Screen Item |
 |---|---|---|---|---|
@@ -237,39 +249,39 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 > **Note**: ACC-003 is an export transformation screen — no financial calculation formulas apply. Cash flow data flows from ACC-001 (CashFlowStatement[]). Damodaran metrics are not applicable.
 
-## §13 I18N Keys
+## §13. I18N Keys
 
-| Key | Label |
-|---|---|
-| ACC003_1 | Xuất báo cáo dòng tiền |
-| ACC003_2 | Định dạng |
-| ACC003_3 | PDF |
-| ACC003_4 | Excel |
-| ACC003_5 | CSV |
-| ACC003_6 | JSON |
-| ACC003_7 | Khoảng ngày (tùy chọn) |
-| ACC003_8 | Từ ngày |
-| ACC003_9 | Đến ngày |
-| ACC003_10 | Gợi ý: chọn trong cùng kỳ tài chính |
-| ACC003_11 | Ngày bắt đầu phải trước ngày kết thúc |
-| ACC003_12 | Ước tính: ~{n} bản ghi |
-| ACC003_13 | Dữ liệu quá lớn — vui lòng thu hẹp khoảng ngày |
-| ACC003_14 | Bắt đầu xuất |
-| ACC003_15 | Hủy |
-| ACC003_16 | Tải file |
-| ACC003_17 | File sẵn sàng |
-| ACC003_18 | {filename} — {n} bản ghi |
-| ACC003_19 | Link hết hạn sau: 1 giờ |
-| ACC003_20 | Không thể tạo file — vui lòng thử lại |
-| ACC003_21 | Không có dữ liệu trong khoảng đã chọn |
-| ACC003_22 | Bắt đầu tải file... |
-| ACC003_23 | Đang tạo file... |
+| Key | Vietnamese | English |
+|---|---|---|
+| ACC003_1 | Xuất báo cáo dòng tiền | Export Cash Flow Report |
+| ACC003_2 | Định dạng | Format |
+| ACC003_3 | PDF | PDF |
+| ACC003_4 | Excel | Excel |
+| ACC003_5 | CSV | CSV |
+| ACC003_6 | JSON | JSON |
+| ACC003_7 | Khoảng ngày (tùy chọn) | Date Range (optional) |
+| ACC003_8 | Từ ngày | From Date |
+| ACC003_9 | Đến ngày | To Date |
+| ACC003_10 | Gợi ý: chọn trong cùng kỳ tài chính | Suggestion: choose within same fiscal period |
+| ACC003_11 | Ngày bắt đầu phải trước ngày kết thúc | Start date must be before end date |
+| ACC003_12 | Ước tính: ~{n} bản ghi | Estimate: ~{n} records |
+| ACC003_13 | Dữ liệu quá lớn — vui lòng thu hẹp khoảng ngày | Data too large — please narrow date range |
+| ACC003_14 | Bắt đầu xuất | Start Export |
+| ACC003_15 | Hủy | Cancel |
+| ACC003_16 | Tải file | Download File |
+| ACC003_17 | File sẵn sàng | File Ready |
+| ACC003_18 | {filename} — {n} bản ghi | {filename} — {n} records |
+| ACC003_19 | Link hết hạn sau: 1 giờ | Link expires in: 1 hour |
+| ACC003_20 | Không thể tạo file — vui lòng thử lại | Failed to generate file — please retry |
+| ACC003_21 | Không có dữ liệu trong khoảng đã chọn | No data in selected range |
+| ACC003_22 | Bắt đầu tải file... | Starting download... |
+| ACC003_23 | Đang tạo file... | Generating file... |
 
----
+**§13 total: 23 keys. Format: `ACC003_{N}`. vi/en parity: OK. Status: PASS.**
 
-## 14. §36F — Liên kết
+## §14. Liên kết
 
-- **Parent**: [ACC-001/a](./../../ACC/001/a/SPEC.md) — Cash Flow detail → click "Xuất"
+- **Parent**: [ACC-001a](../001/a/SPEC.md) — Cash Flow detail → click "Xuất"
 - **Source data**: ACC-001 (CashFlowStatement[] filtered by date range)
 - **Downstream**: Export file (PDF/Excel/CSV/JSON) → user
 - **Event**: CashFlowExportCompleted → ACC-001 modal close + refresh
