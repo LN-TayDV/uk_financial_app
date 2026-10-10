@@ -182,30 +182,31 @@ Mỗi screen item phải có 1 row trong §36A table:
 ```
 
 **Rules:**
-- Checkpoint updated AFTER each phase completion
-- On context loss: agent reads checkpoint → resumes from `phase`
-- Checkpoint deleted only when screen = DONE
+- Checkpoint updated AFTER each phase completion (Round 1 end, Round 2 end)
+- On context loss: agent reads checkpoint → resumes from `phase` and `round`
+- Checkpoint deleted only when screen = DONE (or overwritten by next screen)
 - Reuses existing MATRIX.md as progress tracker (no duplicate system)
+- `completed_sections` and `pending_sections` track exact section progress
 
 ---
 
-## 7. REVISION LIMIT — MAX 2 ROUNDS PER SCREEN
+## 7. REVISION LIMIT — MAX 2 ROUNDS PER SCREEN PER SESSION
 
 ```
 Round 1: Core structure (§1–§7)
   - §1 Purpose, §2 User Story, §3 Entry/Deep-link
-  - §4 Layout: wireframe (ASCII, zones, glyphs), slot sheet, binding sheet, ALGO mapping
+  - §4 Layout: §4.1–4.7 (Pattern Decision, Zone Allocation, Wireframe, Slot Sheet, Binding Sheet, Exceptions, ALGO Mapping)
   - §5 Fields: field list with control type, required, width semantic
   - §6 Actions: action list with glyph, enablement rule, use case ref
   - §7 API/DTO: TypeScript interfaces matching domain design
 
 Round 2: Compliance & polish (§8–§14)
   - §8 Empty/Error states
-  - §9 State Machine: states + transitions + diagram
-  - §10 §36A: reference to domain/design.md §6.1
-  - §11 §36B: 13-row canonical checklist
+  - §9 State Machine: states + transitions + diagram (≥3 states incl. INITIAL/LOADING/LOADED/ERROR)
+  - §10 §36A: reference to domain/design.md §6.1 (NO inline table)
+  - §11 §36B: 13-row canonical checklist in `- [x]` format
   - §12 Damodaran BC Mapping
-  - §13 I18N keys: screen prefix (CTX-NNN_KEY), vi/en parity
+  - §13 I18N keys: JSON key:value format with screen prefix (CTXNNN_N), vi/en parity
   - §14 Links: related screens with relative paths
 
 IF Round 2 incomplete → save specific blockers in checkpoint → move to next screen
@@ -218,21 +219,22 @@ DO NOT continue revising same screen in same session
 
 ### Automated Validation (script-based, fast, no LLM context)
 ```bash
-# node .claude/skills/step-3/validate-specs.cjs --screen=<SCREEN_ID>
+# python .claude/skills/uk-design/scripts/validate_spec_structure.py <SPEC.md>
 # Returns: PASS/FAIL with specific line numbers
 Checks:
-  - 14 sections present (§1–§14 headers)
-  - §36A header exists + "reference to domain/design.md §6.1" text
-  - §36B 13 checklist rows with PASS/FAIL
+  - 14 sections present (§1–§14 headers in order)
+  - §36A header exists + "reference to domain/design.md §6.1" text (no inline table)
+  - §36B 13 checklist rows with PASS/FAIL (`- [x]` or `- [ ]` format)
   - §9 State Machine ≥3 states (INITIAL/LOADING/LOADED/ERROR)
-  - §13 I18N keys all prefixed CTX-NNN_
-  - §4 wireframe has zones (Z-CMD/Z-SUB/Z-WORK/Z-AUX or Z-DLG-BODY/Z-DLG-CMD)
-  - §7 DTO interfaces have type annotations
+  - §13 I18N keys all prefixed CTXNNN_ (JSON key:value format)
+  - §4 wireframe has zones (Z-CMD/Z-WORK for full-screen OR Z-DLG-BODY/Z-DLG-CMD for dialog)
+  - §4 has slot sheet, binding sheet, ALGO mapping
+  - §7 DTO interfaces have type annotations (interface/type with field: type)
 ```
 
 ### Semantic Review (LLM-based, requires context)
 - Only runs AFTER automated PASS
-- Checks: traceability quality, i18n convention (CAS002_19 style), wireframe SDL compliance
+- Checks: traceability quality, i18n convention (CAS002_19 style), wireframe SDL compliance, ALGO mapping correctness
 - Max 1 round per screen
 - Findings → blockers in checkpoint
 
@@ -260,9 +262,17 @@ Example (CAS-002A):
   CAS002_messages.lockConfirm: "Xác nhận khóa phiên bản {0}?"
   CAS002_enums.LockStatus.LOCKED: "Đã khóa"
   CAS002_tabs.forecast: "Dự báo"
+
+§13 FORMAT: JSON object with key:value pairs (not markdown table)
+{
+  "ANL002_1": "Cân bằng lại danh mục",
+  "ANL002_2": "Danh mục",
+  ...
+}
 ```
 
 **KHÔNG tự phát minh key hoặc screen ID. Theo registry thực tế.**
+**§13 MUST be JSON format for validator — not markdown table.**
 
 ---
 
@@ -274,8 +284,12 @@ Example (CAS-002A):
 ✅ PHẢI: verify §5 field list trước khi viết §10
 ✅ PHẢI: nếu DTO chưa có trong §7 → dừng, không tự tạo
 ✅ PHẢI: chạy automated validation script trước semantic review
-✅ PHẢI: cập nhật checkpoint sau mỗi phase
+✅ PHẢI: cập nhật checkpoint sau mỗi phase (Round 1 end, Round 2 end)
 ✅ PHẢI: max 2 rounds per screen per session
+✅ PHẢI: §4 có 7 subsections (§4.1–4.7) — Pattern Decision, Zone Allocation, Wireframe, Slot Sheet, Binding Sheet, Exceptions, ALGO Mapping
+✅ PHẢI: §11 §36B dùng format checklist `- [x]` / `- [ ]`
+✅ PHẢI: §13 I18N dùng format JSON key:value
+✅ PHẢI: §10 §36A chỉ reference, KHÔNG inline table
 ❌ KHÔNG: thêm field không có trong §5
 ❌ KHÔNG: thay đổi API endpoint mà không có source
 ❌ KHÔNG: tạo state machine không có trong spec
@@ -284,6 +298,8 @@ Example (CAS-002A):
 ❌ KHÔNG: đọc lại toàn bộ SDL sau mỗi thay đổi nhỏ
 ❌ KHÔNG: đọc lại toàn bộ SPEC.md sau mỗi thay đổi nhỏ
 ❌ KHÔNG: đánh dấu DONE chỉ vì SPEC đã được tạo — phải validate nội dung
+❌ KHÔNG: tự tạo §36A table — phải reference domain/design.md §6.1
+❌ KHÔNG: §4 chỉ có wireframe — phải có 7 subsections
 ```
 
 ---
@@ -295,9 +311,9 @@ After each screen completion, update MATRIX.md row with **evidence**:
 | Column | Value |
 |---|---|
 | uk-design | DONE / IN_PROGRESS / BLOCKED |
-| Notes | "SDL wireframe (PATTERN) + §36A ref + §36B 13/13 + §9 6 states + I18N 22 keys + validated" |
+| Notes | "SDL wireframe (PATTERN) + §4.1-4.7 + §36A ref (N items) + §36B 13/13 + §9 N states + I18N N keys + validated" |
 
-**Evidence must be specific** — not just "DONE".
+**Evidence must be specific** — not just "DONE". Include: pattern, §4 subsections, §36A item count, §36B checklist count, §9 state count, I18N key count, validator status.
 
 ---
 
@@ -319,10 +335,11 @@ When session restarts:
 
 ```
 /step-3 <SCREEN_ID> completes when:
-✅ SPEC.md has all 14 sections
-✅ Automated validation PASS
-✅ Semantic review PASS (or blockers saved)
-✅ MATRIX.md updated with evidence
+✅ SPEC.md has all 14 sections with correct headers and order
+✅ §4 has 7 subsections (§4.1–4.7)
+✅ Automated validation PASS (python validate_spec_structure.py)
+✅ Semantic review PASS (or blockers saved in checkpoint)
+✅ MATRIX.md updated with specific evidence
 ✅ Checkpoint written with status=DONE
 ✅ Checkpoint deleted (or next screen started)
 ```
