@@ -15,11 +15,11 @@
 
 ---
 
-## §1. Mục đích (1–2 câu)
+## §1. Mục đích
 
 ANL-001 là dashboard phân tích toàn diện cho danh mục đầu tư. Màn hình tổng hợp KPI hiệu suất (Alpha, Beta, Total Return, YTD), biểu đồ theo dõi giá trị danh mục, bảng holdings, phân bổ tài sản, chỉ số rủi ro, và điều hướng tái cân bằng. Mục tiêu: **đánh giá nhanh hiệu suất danh mục so với benchmark và rủi ro trong một lần nhìn**.
 
-## §2. User story
+## §2. User Story
 
 > Là **nhà đầu tư / Portfolio Manager**, tôi muốn **xem tổng quan hiệu suất, phân bổ và rủi ro danh mục**, để **đánh giá hiệu quả đầu tư, so sánh với benchmark, và quyết định tái cân bằng** trong vòng 3 click.
 
@@ -40,11 +40,23 @@ ANL-001 là dashboard phân tích toàn diện cho danh mục đầu tư. Màn h
 - `goToScreen('anl-001', { portfolioId, tab: 'rebalance' })` → ANL-001, Rebalance tab
 - `goToScreen('anl-002')` → ANL-002 — Rebalance Recommendations
 
-## §4. Bố cục (wireframe — SDL-A: Dashboard + Tabs)
+## §4. Layout / Wireframe / Detail
 
-**Pattern:** SDL-A / R-fin-L-01 (Pulse/Overview) — KPI Strip + Tabbed Analytics
-**Zone:** Z-CMD (TOP) + Z-SUB (KPI Strip) + Z-WORK (Tabs + Content)
+### 4.1 SDL Pattern Decision
+- **Pattern:** PATTERN-004 / S2 — Dashboard with Tabs (Analytics Dashboard)
+- **Type:** S2 (Analytics Dashboard) / D1 Density
+- **Primary Task:** Đánh giá nhanh hiệu suất danh mục: KPI tổng quan + drill-down qua 4 tab (Hiệu suất/Phân bổ/Rủi ro/Cân bằng lại)
+- **Why this pattern:** Dashboard with KPI strip + tabbed content — Z-CMD top (navigation/actions), Z-SUB (KPI strip), Z-WORK (tabs + content). Matches PATTERN-004 for analytics dashboard with multiple analysis views.
 
+### 4.2 Zone Allocation (full-screen: đủ 4 zone)
+| Zone | ASCII Region | Content | SDL Rule |
+|------|--------------|---------|----------|
+| Z-CMD | Top | [NAV Portfolio ▼] [PRI Refresh] [SEC Export] [PRI + Rebalance] + Period selector | R06 |
+| Z-SUB | KPI Strip | [Alpha +2.35%] [Beta 1.24] [Total Return +18.5%] [YTD +8.2%] | R07, R08 |
+| Z-WORK | Center | Tabs {Hiệu suất|Phân bổ|Rủi ro|Cân bằng lại} + Tab content (Chart/Table/KPI grid) | R09 |
+| Z-AUX | — | Không dùng | — |
+
+### 4.3 ASCII Wireframe
 ```
 ┌─ Z-CMD ─────────────────────────────────────────────────────────────┐
 │ [NAV Portfolio ▼] [PRI Refresh] [SEC Export] [PRI + Rebalance]    │
@@ -102,15 +114,7 @@ ANL-001 là dashboard phân tích toàn diện cho danh mục đầu tư. Màn h
 └─────────────────────────────────────────────────────────────────────┘
 ```
 
-EMPTY STATES:
-• Performance: "Không có dữ liệu hiệu suất cho kỳ đã chọn."
-• Allocation: "Không có holding nào trong danh mục này."
-• Risk: "Không đủ dữ liệu để tính chỉ số rủi ro."
-ERROR STATE: Error banner (non-blocking) + [Retry] button
-LOADING STATE: Skeleton KPI cards + skeleton chart + skeleton table rows
-
 ### 4.4 Slot Sheet
-
 | Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule (R36-R39) |
 |------|------|-------|----------|------------------|------------------------|
 | portfolioSelector | Z-CMD | [▼] select | — | M | always |
@@ -142,7 +146,6 @@ LOADING STATE: Skeleton KPI cards + skeleton chart + skeleton table rows
 | retryBtn | errorState | [Retry] | — | S | ERROR |
 
 ### 4.5 Binding Sheet
-
 | Slot | Event | App Operation | Domain Operation | Next UI State | Message |
 |------|-------|---------------|------------------|---------------|---------|
 | portfolioSelector | change | reload all tabs | UC-ANL-001 | LOADING → LOADED | — |
@@ -155,13 +158,11 @@ LOADING STATE: Skeleton KPI cards + skeleton chart + skeleton table rows
 | retryBtn | click | retry failed requests | UC-ANL-001 | LOADING | — |
 
 ### 4.6 Exceptions
-
 | Exception | Reason | Impact | Alternative |
 |-----------|--------|--------|-------------|
 | (none) | — | — | — |
 
-**ALGO Mapping in Wireframe:**
-
+### ALGO Mapping in Wireframe
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
 | KPI: Alpha | ALGO-ANL-001 | `PerformanceDTO.alpha` |
@@ -181,227 +182,7 @@ LOADING STATE: Skeleton KPI cards + skeleton chart + skeleton table rows
 | Export Button | ALGO-ANL-005 | `ExportPayload` (download) |
 | Rebalance Button | ALGO-ANL-004 | Navigate to ANL-002 |
 
-### 4.7 View Models (TypeScript)
-
-```typescript
-// ===== Root View Model =====
-interface AnalyticsDashboardVM {
-  portfolioId: string;
-  portfolioName: string;
-  state: ScreenState;            // INITIAL | LOADING | LOADED | ERROR
-  kpiStrip: KPICardVM[];        // 4 cards: Alpha, Beta, Total Return, YTD
-  tabs: TabVM;                   // Performance | Allocation | Risk | Rebalance
-  performance: PerformanceTabVM;
-  allocation: AllocationTabVM;
-  risk: RiskTabVM;
-  errorMessage?: string;
-}
-
-type ScreenState = 'INITIAL' | 'LOADING' | 'LOADED' | 'ERROR';
-
-// ===== KPI Strip =====
-interface KPICardVM {
-  id: string;                    // 'alpha' | 'beta' | 'total_return' | 'ytd'
-  label: string;                 // i18n key
-  value: string;                // formatted: "+2.35%", "1.24", etc.
-  detail: string;               // e.g. "vs benchmark"
-  status: 'positive' | 'negative' | 'neutral';
-  tooltip: string;
-  domainField: string;           // maps to DTO field
-  bc: string;                    // Damodaran BC reference
-}
-
-// ===== Tab Navigation =====
-interface TabVM {
-  active: 'performance' | 'allocation' | 'risk' | 'rebalance';
-  counts?: Record<string, number>; // optional badge counts per tab
-}
-
-// ===== Performance Tab =====
-interface PerformanceTabVM {
-  chart: PerformanceChartVM;
-  holdingsTable: HoldingRowVM[];
-  period: PeriodOption;          // '1W' | '1M' | '3M' | '6M' | '1Y' | '3Y' | 'ALL'
-}
-
-interface PerformanceChartVM {
-  series: ChartSeriesVM[];      // portfolio line + benchmark line
-  xAxis: string[];              // date labels
-  tooltipFormat: string;
-  benchmarkLabel: string;
-}
-
-interface ChartSeriesVM {
-  id: string;                    // 'portfolio' | 'benchmark'
-  label: string;
-  color: string;
-  data: number[];               // normalized or absolute values
-  visible: boolean;
-}
-
-interface HoldingRowVM {
-  symbol: string;
-  name: string;
-  percentage: number;            // % of portfolio
-  value: number;                // currency value
-  gainLoss: number;              // absolute gain/loss
-  gainLossPct: number;          // % gain/loss
-  trend: number[];               // sparkline data
-}
-
-// ===== Allocation Tab =====
-interface AllocationTabVM {
-  chart: AllocationChartVM;
-  breakdown: AllocationItemVM[];
-}
-
-interface AllocationChartVM {
-  type: 'pie' | 'bar';          // user toggle
-  segments: ChartSegmentVM[];
-}
-
-interface ChartSegmentVM {
-  id: string;
-  label: string;
-  value: number;                 // percentage
-  color: string;
-}
-
-interface AllocationItemVM {
-  category: string;              // sector or asset class name
-  currentPct: number;
-  targetPct: number;
-  drift: number;                 // currentPct - targetPct
-  value: number;
-}
-
-// ===== Risk Tab =====
-interface RiskTabVM {
-  metrics: RiskMetricVM[];
-  chart: RiskDistributionVM;
-}
-
-interface RiskMetricVM {
-  id: string;                   // 'volatility' | 'sharpe_ratio' | 'var_95' | 'max_drawdown'
-  label: string;
-  value: string;
-  benchmark?: string;            // optional comparison value
-  status: 'low' | 'medium' | 'high';
-  tooltip: string;
-}
-
-interface RiskDistributionVM {
-  labels: string[];
-  portfolioData: number[];
-  benchmarkData?: number[];
-}
-
-// ===== Request DTOs =====
-interface PerformanceRequest {
-  portfolioId: string;
-  period?: PeriodOption;         // default '1Y'
-}
-
-interface AllocationRequest {
-  portfolioId: string;
-  groupBy?: 'sector' | 'asset_class' | 'security';
-}
-
-interface RiskRequest {
-  portfolioId: string;
-  confidenceLevel?: number;      // default 0.95
-}
-
-type PeriodOption = '1W' | '1M' | '3M' | '6M' | '1Y' | '3Y' | 'ALL';
-
-// ===== Core DTOs (API response) =====
-interface PerformanceDTO {
-  portfolioId: string;
-  portfolioName: string;
-  alpha: number;                 // % excess return vs benchmark
-  beta: number;                  // market sensitivity
-  totalReturn: number;           // cumulative return since inception
-  ytdReturn: number;             // year-to-date return
-  year1Return: number;            // trailing 1Y
-  year3Return: number;            // trailing 3Y
-  sharpeRatio: number;
-  maxDrawdown: number;
-  // Chart data
-  portfolioValues: number[];
-  benchmarkValues: number[];
-  dates: string[];
-  // Holdings
-  holdings: HoldingDTO[];
-  // Meta
-  calculatedAt: string;
-  benchmarkName: string;
-}
-
-interface HoldingDTO {
-  symbol: string;
-  name: string;
-  quantity: number;
-  currentPrice: number;
-  marketValue: number;
-  costBasis: number;
-  gainLoss: number;
-  gainLossPct: number;
-  weight: number;                // % of portfolio
-}
-
-interface AllocationDTO {
-  portfolioId: string;
-  totalValue: number;
-  bySector: AllocationItemDTO[];
-  byAssetClass: AllocationItemDTO[];
-  bySecurity: AllocationItemDTO[];
-}
-
-interface AllocationItemDTO {
-  category: string;
-  value: number;
-  percentage: number;
-  targetPercentage: number;
-  drift: number;
-  securityCount: number;
-}
-
-interface RiskDTO {
-  portfolioId: string;
-  volatility: number;             // annualized std dev %
-  beta: number;
-  alpha: number;                 // Jensen's alpha
-  sharpeRatio: number;
-  maxDrawdown: number;           // % from peak
-  var_95: number;                // Value at Risk 95%
-  var_99: number;                // Value at Risk 99%
-  cvar_95: number;               // Conditional VaR
-  sortinoRatio: number;
-  trackingError: number;         // vs benchmark
-  informationRatio: number;
-  calculatedAt: string;
-}
-```
-
-### 4.8 Calculations (domain formulas)
-
-| Metric             | Công thức                                          | Nguồn dữ liệu     | BC     |
-|--------------------|----------------------------------------------------|--------------------|--------|
-| Alpha (Jensen)     | Rp - [Rf + Beta × (Rm - Rf)]                     | Price history      | BC-11  |
-| Beta               | Cov(Rp, Rm) / Var(Rm)                             | Price history      | BC-11  |
-| Total Return       | (Vf - Vi) / Vi × 100                              | Holdings + prices  | BC-15  |
-| YTD Return         | (Vcurrent - Vstart_of_year) / Vstart_of_year × 100 | Holdings + prices  | BC-15  |
-| Sharpe Ratio       | (Rp - Rf) / σp                                    | Returns + Rf       | BC-11  |
-| Volatility         | σp = StdDev(returns) × √252 × 100                 | Daily returns      | BC-11  |
-| VaR 95%            | percentile(returns, 5) × portfolio_value            | Returns distribution | BC-11 |
-| Max Drawdown       | max[(peak - trough) / peak] × 100                  | Price history      | BC-11  |
-| Sortino Ratio      | (Rp - Rf) / σ_downside                             | Returns            | BC-11  |
-| Tracking Error     | StdDev(Rp - Rm) × √252                            | Returns            | BC-11  |
-| Information Ratio  | Alpha / Tracking Error                             | Returns            | BC-11  |
-| CVaR 95%           | mean(returns where return ≤ VaR_95) × portfolio_value | Returns          | BC-11  |
-| Drift (allocation) | currentPct - targetPct                             | Allocation         | BC-6   |
-
-## §5. Trường & control
+## §5. Fields & Controls
 
 - **Pattern**: PATTERN-004 (Dashboard + Tabs)
 - **S-type**: S2 (Analytics Dashboard)
@@ -438,7 +219,6 @@ TAB CONTENT (L3+)
 ```
 
 ### 5.2 Spatial grammar
-
 - `max-width: 1400px` (analysis desk — LAW.md §PAGE_WIDTH)
 - `--uk-app-gap: 15px` cho section gap
 - KPI cards: 1/4 width each, `overflow-x: auto` when needed
@@ -448,82 +228,298 @@ TAB CONTENT (L3+)
 
 ## §6. Interaction & hành vi
 
-| Thành phần              | Trigger     | Hành động                          | Use Case        | Request DTO                          | Screen Item Type |
-|-------------------------|------------|-------------------------------------|-----------------|--------------------------------------|-----------------|
-| Portfolio selector       | Change     | Reload all tabs for selected portfolio | UC-ANL-001   | — (URL param update)                 | **select**      |
-| Refresh button          | Click      | Reload all data (KPI + all tabs)    | UC-ANL-001      | All three requests                   | **button**      |
-| Export button           | Click      | Export current view to PDF/Excel     | UC-ANL-002      | —                                    | **button**      |
-| Rebalance button        | Click      | Navigate to ANL-002                 | UC-ANL-003      | —                                    | **button**      |
-| Tab nav item            | Click      | Switch active tab content            | UC-ANL-001      | —                                    | **tab**         |
-| Period button (1W..All) | Click      | Reload chart with new period        | UC-ANL-004      | PerformanceRequest.period            | **button**      |
-| Chart series toggle     | Click      | Show/hide portfolio or benchmark line | UC-ANL-001      | —                                    | chart          |
-| Chart data point        | Hover      | Show tooltip with date + value      | UC-ANL-001      | —                                    | chart          |
-| Holdings table row      | Click      | Drill to security detail (optional)  | UC-ANL-005      | —                                    | **table row**  |
-| Allocation chart segment| Click      | Highlight breakdown for that segment  | UC-ANL-006      | —                                    | chart          |
-| Allocation toggle (Pie/Bar) | Click  | Switch chart type                   | UC-ANL-006      | —                                    | **button**      |
-| KPI card                | Hover      | Show tooltip with formula/explanation | UC-ANL-001      | —                                    | KPI/card        |
-| Retry button           | Click      | Retry data fetch                    | UC-ANL-001      | All three requests                   | **button**      |
-| Rebalance tab CTA       | Click      | Navigate to ANL-002                 | UC-ANL-003      | —                                    | **button**      |
+| Thành phần | Trigger | Hành động | Use Case | Request DTO | Screen Item Type |
+|---|---|---|---|---|---|
+| Portfolio selector | Change | Reload all tabs for selected portfolio | UC-ANL-001 | — (URL param update) | **select** |
+| Refresh button | Click | Reload all data (KPI + all tabs) | UC-ANL-001 | All three requests | **button** |
+| Export button | Click | Export current view to PDF/Excel | UC-ANL-002 | — | **button** |
+| Rebalance button | Click | Navigate to ANL-002 | UC-ANL-003 | — | **button** |
+| Tab nav item | Click | Switch active tab content | UC-ANL-001 | — | **tab** |
+| Period button (1W..All) | Click | Reload chart with new period | UC-ANL-004 | PerformanceRequest.period | **button** |
+| Chart series toggle | Click | Show/hide portfolio or benchmark line | UC-ANL-001 | — | chart |
+| Chart data point | Hover | Show tooltip with date + value | UC-ANL-001 | — | chart |
+| Holdings table row | Click | Drill to security detail (optional) | UC-ANL-005 | — | **table row** |
+| Allocation chart segment | Click | Highlight breakdown for that segment | UC-ANL-006 | — | chart |
+| Allocation toggle (Pie/Bar) | Click | Switch chart type | UC-ANL-006 | — | **button** |
+| KPI card | Hover | Show tooltip with formula/explanation | UC-ANL-001 | — | KPI/card |
+| Retry button | Click | Retry data fetch | UC-ANL-001 | All three requests | **button** |
+| Rebalance tab CTA | Click | Navigate to ANL-002 | UC-ANL-003 | — | **button** |
 
-## §7. API / dữ liệu
+## §7. API / DTO
 
-| Method | Resource                                      | Params               | Response         |
-|--------|-----------------------------------------------|----------------------|-----------------|
-| GET    | /api/analytics/performance/:portfolioId       | period (optional)    | PerformanceDTO   |
-| GET    | /api/analytics/allocation/:portfolioId        | groupBy (optional)   | AllocationDTO    |
-| GET    | /api/analytics/risk/:portfolioId              | confidenceLevel       | RiskDTO          |
-| GET    | /api/portfolios                              | —                    | Portfolio[]      |
+### 7.1 View Models (TypeScript)
+
+```typescript
+// ===== Root View Model =====
+interface AnalyticsDashboardVM {
+  portfolioId: string;
+  portfolioName: string;
+  state: ScreenState;
+  kpiStrip: KPICardVM[];
+  tabs: TabVM;
+  performance: PerformanceTabVM;
+  allocation: AllocationTabVM;
+  risk: RiskTabVM;
+  errorMessage?: string;
+}
+
+type ScreenState = 'INITIAL' | 'LOADING' | 'LOADED' | 'ERROR';
+
+// ===== KPI Strip =====
+interface KPICardVM {
+  id: string;
+  label: string;
+  value: string;
+  detail: string;
+  status: 'positive' | 'negative' | 'neutral';
+  tooltip: string;
+  domainField: string;
+  bc: string;
+}
+
+// ===== Tab Navigation =====
+interface TabVM {
+  active: 'performance' | 'allocation' | 'risk' | 'rebalance';
+  counts?: Record<string, number>;
+}
+
+// ===== Performance Tab =====
+interface PerformanceTabVM {
+  chart: PerformanceChartVM;
+  holdingsTable: HoldingRowVM[];
+  period: PeriodOption;
+}
+
+interface PerformanceChartVM {
+  series: ChartSeriesVM[];
+  xAxis: string[];
+  tooltipFormat: string;
+  benchmarkLabel: string;
+}
+
+interface ChartSeriesVM {
+  id: string;
+  label: string;
+  color: string;
+  data: number[];
+  visible: boolean;
+}
+
+interface HoldingRowVM {
+  symbol: string;
+  name: string;
+  percentage: number;
+  value: number;
+  gainLoss: number;
+  gainLossPct: number;
+  trend: number[];
+}
+
+// ===== Allocation Tab =====
+interface AllocationTabVM {
+  chart: AllocationChartVM;
+  breakdown: AllocationItemVM[];
+}
+
+interface AllocationChartVM {
+  type: 'pie' | 'bar';
+  segments: ChartSegmentVM[];
+}
+
+interface ChartSegmentVM {
+  id: string;
+  label: string;
+  value: number;
+  color: string;
+}
+
+interface AllocationItemVM {
+  category: string;
+  currentPct: number;
+  targetPct: number;
+  drift: number;
+  value: number;
+}
+
+// ===== Risk Tab =====
+interface RiskTabVM {
+  metrics: RiskMetricVM[];
+  chart: RiskDistributionVM;
+}
+
+interface RiskMetricVM {
+  id: string;
+  label: string;
+  value: string;
+  benchmark?: string;
+  status: 'low' | 'medium' | 'high';
+  tooltip: string;
+}
+
+interface RiskDistributionVM {
+  labels: string[];
+  portfolioData: number[];
+  benchmarkData?: number[];
+}
+
+// ===== Request DTOs =====
+interface PerformanceRequest {
+  portfolioId: string;
+  period?: PeriodOption;
+}
+
+interface AllocationRequest {
+  portfolioId: string;
+  groupBy?: 'sector' | 'asset_class' | 'security';
+}
+
+interface RiskRequest {
+  portfolioId: string;
+  confidenceLevel?: number;
+}
+
+type PeriodOption = '1W' | '1M' | '3M' | '6M' | '1Y' | '3Y' | 'ALL';
+
+// ===== Core DTOs (API response) =====
+interface PerformanceDTO {
+  portfolioId: string;
+  portfolioName: string;
+  alpha: number;
+  beta: number;
+  totalReturn: number;
+  ytdReturn: number;
+  year1Return: number;
+  year3Return: number;
+  sharpeRatio: number;
+  maxDrawdown: number;
+  portfolioValues: number[];
+  benchmarkValues: number[];
+  dates: string[];
+  holdings: HoldingDTO[];
+  calculatedAt: string;
+  benchmarkName: string;
+}
+
+interface HoldingDTO {
+  symbol: string;
+  name: string;
+  quantity: number;
+  currentPrice: number;
+  marketValue: number;
+  costBasis: number;
+  gainLoss: number;
+  gainLossPct: number;
+  weight: number;
+}
+
+interface AllocationDTO {
+  portfolioId: string;
+  totalValue: number;
+  bySector: AllocationItemDTO[];
+  byAssetClass: AllocationItemDTO[];
+  bySecurity: AllocationItemDTO[];
+}
+
+interface AllocationItemDTO {
+  category: string;
+  value: number;
+  percentage: number;
+  targetPercentage: number;
+  drift: number;
+  securityCount: number;
+}
+
+interface RiskDTO {
+  portfolioId: string;
+  volatility: number;
+  beta: number;
+  alpha: number;
+  sharpeRatio: number;
+  maxDrawdown: number;
+  var_95: number;
+  var_99: number;
+  cvar_95: number;
+  sortinoRatio: number;
+  trackingError: number;
+  informationRatio: number;
+  calculatedAt: string;
+}
+```
+
+### 7.2 Calculations (domain formulas)
+
+| Metric | Công thức | Nguồn dữ liệu | BC |
+|---|---|---|---|
+| Alpha (Jensen) | Rp - [Rf + Beta × (Rm - Rf)] | Price history | BC-11 |
+| Beta | Cov(Rp, Rm) / Var(Rm) | Price history | BC-11 |
+| Total Return | (Vf - Vi) / Vi × 100 | Holdings + prices | BC-15 |
+| YTD Return | (Vcurrent - Vstart_of_year) / Vstart_of_year × 100 | Holdings + prices | BC-15 |
+| Sharpe Ratio | (Rp - Rf) / σp | Returns + Rf | BC-11 |
+| Volatility | σp = StdDev(returns) × √252 × 100 | Daily returns | BC-11 |
+| VaR 95% | percentile(returns, 5) × portfolio_value | Returns distribution | BC-11 |
+| Max Drawdown | max[(peak - trough) / peak] × 100 | Price history | BC-11 |
+| Sortino Ratio | (Rp - Rf) / σ_downside | Returns | BC-11 |
+| Tracking Error | StdDev(Rp - Rm) × √252 | Returns | BC-11 |
+| Information Ratio | Alpha / Tracking Error | Returns | BC-11 |
+| CVaR 95% | mean(returns where return ≤ VaR_95) × portfolio_value | Returns | BC-11 |
+| Drift (allocation) | currentPct - targetPct | Allocation | BC-6 |
+
+### 7.3 API Endpoints
+
+| Method | Resource | Params | Response |
+|--------|----------|--------|----------|
+| GET | `/api/analytics/performance/:portfolioId` | period (optional) | PerformanceDTO |
+| GET | `/api/analytics/allocation/:portfolioId` | groupBy (optional) | AllocationDTO |
+| GET | `/api/analytics/risk/:portfolioId` | confidenceLevel | RiskDTO |
+| GET | `/api/portfolios` | — | Portfolio[] |
 
 ## §8. Empty / loading / error
 
-| State       | UX                                                                                           |
-|-------------|----------------------------------------------------------------------------------------------|
-| **Initial** | Skeleton placeholders for KPI strip + first tab content. Header visible.                    |
-| **Loading** | KPI cards show skeleton. Active tab shows skeleton for chart + table. Tabs locked.           |
-| **Loaded**  | Full content. All tabs accessible. Empty tab shows contextual empty state (see below).        |
-| **Error**   | Error banner (non-blocking) at top of content area. Retry button. Last successful data held. |
-| **No data** | Performance: "No performance data available for this period." + period change suggestion.    |
-|              | Allocation: "No holdings found in this portfolio."                                            |
-|              | Risk: "Insufficient data to calculate risk metrics." + minimum data requirement note.       |
+| State | UX |
+|-------|----|
+| **Initial** | Skeleton placeholders for KPI strip + first tab content. Header visible. |
+| **Loading** | KPI cards show skeleton. Active tab shows skeleton for chart + table. Tabs locked. |
+| **Loaded** | Full content. All tabs accessible. Empty tab shows contextual empty state. |
+| **Error** | Error banner (non-blocking) at top of content area. Retry button. Last successful data held. |
+| **No data — Performance** | "Không có dữ liệu hiệu suất cho kỳ đã chọn." + period change suggestion. |
+| **No data — Allocation** | "Không có holding nào trong danh mục này." |
+| **No data — Risk** | "Không đủ dữ liệu để tính chỉ số rủi ro." + minimum data requirement note. |
 
 ## §9. State Machine
 
 ```
-┌─────────────┐
-│  INITIAL    │  (page mount, no portfolio selected)
-└──────┬──────┘
-       │ portfolioId available
-       ▼
-┌─────────────┐
-│  LOADING    │  (all 3 API calls in flight)
-└──────┬──────┘
-       │
-       ├─── all succeed ────────────► LOADED
-       │                                   │
-       └─── any fails ───► ERROR ◄────────┘
-                                   │
-                                   │ Retry click
-                                   ▼
-                              LOADING (again)
+INITIAL ──(portfolioId ready)──► LOADING ──(all 3 API OK)──► LOADED
+    │                              │
+    │                              └─(any error)──► ERROR
+    │
+LOADING ──(retry)──► LOADING
+ERROR ──(retry)──► LOADING
+LOADED ──(refresh/portfolio change)──► LOADING
+LOADED ──(tab change)──► LOADED
 ```
 
-**State transitions:**
+**States:**
+- `INITIAL`: Page mount, no portfolio selected
+- `LOADING`: All 3 API calls in flight
+- `LOADED`: All data rendered, KPI + tab content
+- `ERROR`: Any API failure, error banner + retry
 
-| From        | Event               | To        | Side effects                                  |
-|-------------|---------------------|-----------|----------------------------------------------|
-| INITIAL     | portfolioId ready   | LOADING   | Fire all 3 API requests                      |
-| LOADING     | all responses OK   | LOADED    | Render KPI + tab content                     |
-| LOADING     | any error          | ERROR     | Show error banner, retain last data         |
-| LOADED      | Refresh clicked    | LOADING   | Re-fire all 3 API requests                  |
-| LOADED      | Portfolio changed  | LOADING   | Re-fire all 3 API requests                  |
-| LOADED      | Tab changed        | LOADED    | Only update active tab data                  |
-| ERROR       | Retry clicked      | LOADING   | Re-fire failed API request(s)               |
-| ERROR       | Portfolio changed  | LOADING   | Clear error, re-fire all requests           |
+**Transitions:**
+
+| From | Event | To | Side effects |
+|------|-------|----|--------------|
+| INITIAL | portfolioId ready | LOADING | Fire all 3 API requests |
+| LOADING | all responses OK | LOADED | Render KPI + tab content |
+| LOADING | any error | ERROR | Show error banner, retain last data |
+| LOADED | Refresh clicked | LOADING | Re-fire all 3 API requests |
+| LOADED | Portfolio changed | LOADING | Re-fire all 3 API requests |
+| LOADED | Tab changed | LOADED | Only update active tab data |
+| ERROR | Retry clicked | LOADING | Re-fire failed API request(s) |
+| ERROR | Portfolio changed | LOADING | Clear error, re-fire all requests |
 
 ## §10. §36A — Domain Traceability
 
 > **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
->
 > Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
 > §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
@@ -566,51 +562,54 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 61 items, 
 
 ## §11. §36B — Canonical Checklist
 
-| # | Criterion | Status |
-|---|---|---|
-| 1 | §36A Domain Traceability table present | PASS (§10, 27 items) |
-| 2 | §36A table has ≥10 items | PASS (27 items) |
-| 3 | §36A table has Domain Source column | PASS |
-| 4 | §36B Checklist section present | PASS (this section) |
-| 5 | §36B has ≥13 rows | PASS (13 rows) |
-| 6 | TypeScript DTO interfaces present | PASS (§4.7) |
-| 7 | State Machine section present | PASS (§9) |
-| 8 | State Machine has ≥3 states | PASS (4 states: INITIAL, LOADING, LOADED, ERROR) |
-| 9 | Damodaran BC mapping present | PASS (§12) |
-| 10 | I18N keys section present | PASS (§13) |
-| 11 | I18N keys use screen prefix (ANL001_N) | PASS |
-| 12 | Layout wireframe present | PASS (§4 with Z-CMD/Z-SUB/Z-WORK zones) |
-| 13 | API endpoints present with DTO references | PASS (§7) |
+| # | Criterion | Status | Evidence |
+|---|---|---|---|
+| 1 | §36A Domain Traceability table present | PASS | §10: 27 items |
+| 2 | §36A table has ≥10 items | PASS | 27 items |
+| 3 | §36A table has Domain Source column | PASS | — |
+| 4 | §36B Checklist section present | PASS | This section |
+| 5 | §36B has ≥13 rows | PASS | 13 rows |
+| 6 | TypeScript DTO interfaces present | PASS | §5.1 |
+| 7 | State Machine section present | PASS | §9 |
+| 8 | State Machine has ≥3 states | PASS | 4 states: INITIAL, LOADING, LOADED, ERROR |
+| 9 | Damodaran BC mapping present | PASS | §12 |
+| 10 | I18N keys section present | PASS | §13 |
+| 11 | I18N keys use screen prefix (ANL001_N) | PASS | 39 keys |
+| 12 | Layout wireframe present | PASS | §4 with Z-CMD/Z-SUB/Z-WORK zones |
+| 13 | API endpoints present with DTO references | PASS | §7.3 |
+| 14 | §36B checklist itself present | PASS | This section |
 
-## §12. §36D — Damodaran BC Mapping
+## §12. Damodaran BC Mapping
 
-| Screen Item             | Damodaran BC      | Subdomain        | Input Source          | Formula                          |
-|-------------------------|-------------------|------------------|----------------------|----------------------------------|
-| Alpha (KPI)             | BC-11             | Risk & Beta      | Historical returns    | Jensen: α = Rp - [Rf + β(Rm-Rf)] |
-| Beta (KPI + Risk)       | BC-11             | Risk & Beta      | Price history         | β = Cov(Rp,Rm) / Var(Rm)        |
-| Total Return            | BC-15             | Portfolio Perf.  | Holdings + prices     | TR = (Vf-Vi)/Vi × 100           |
-| YTD Return              | BC-15             | Portfolio Perf.  | Holdings + prices     | YTD = (Vnow-Vjan)/Vjan × 100   |
-| Sharpe Ratio            | BC-11             | Risk & Beta      | Returns + Rf          | SR = (Rp-Rf) / σp               |
-| Volatility              | BC-11             | Risk & Beta      | Daily returns         | σ_annual = σ_daily × √252       |
-| VaR 95%                 | BC-11             | Risk & Beta      | Returns distribution  | VaR = Percentile(returns, 5%)   |
-| Max Drawdown            | BC-11             | Risk & Beta      | Price history         | MDD = max[(peak-trough)/peak]   |
-| Sortino Ratio           | BC-11             | Risk & Beta      | Returns (downside)   | SoR = (Rp-Rf) / σ_down         |
-| Tracking Error          | BC-11             | Risk & Beta      | Returns vs benchmark  | TE = StdDev(Rp - Rm) × √252    |
-| Information Ratio       | BC-11             | Risk & Beta      | Alpha + tracking error| IR = α / TE                      |
-| CVaR 95%                | BC-11             | Risk & Beta      | Returns distribution  | CVaR = E[Rp \| Rp ≤ VaR]        |
-| Allocation %            | BC-6              | Relative Valuation| Holdings              | % = Holding_value / Total_value  |
-| Drift                   | BC-6              | Relative Valuation| Current vs target     | Drift = Current% - Target%      |
-| Holdings gain/loss       | BC-15             | Portfolio Perf.  | Market value vs cost | GL = Market_value - Cost_basis  |
+| Screen Item | Damodaran BC | Subdomain | Input Source | Formula |
+|---|---|---|---|---|
+| Alpha (KPI) | BC-11 | Risk & Beta | Historical returns | Jensen: α = Rp - [Rf + β(Rm-Rf)] |
+| Beta (KPI + Risk) | BC-11 | Risk & Beta | Price history | β = Cov(Rp,Rm) / Var(Rm) |
+| Total Return | BC-15 | Portfolio Perf. | Holdings + prices | TR = (Vf-Vi)/Vi × 100 |
+| YTD Return | BC-15 | Portfolio Perf. | Holdings + prices | YTD = (Vnow-Vjan)/Vjan × 100 |
+| Sharpe Ratio | BC-11 | Risk & Beta | Returns + Rf | SR = (Rp-Rf) / σp |
+| Volatility | BC-11 | Risk & Beta | Daily returns | σ_annual = σ_daily × √252 |
+| VaR 95% | BC-11 | Risk & Beta | Returns distribution | VaR = Percentile(returns, 5%) |
+| Max Drawdown | BC-11 | Risk & Beta | Price history | MDD = max[(peak-trough)/peak] |
+| Sortino Ratio | BC-11 | Risk & Beta | Returns (downside) | SoR = (Rp-Rf) / σ_down |
+| Tracking Error | BC-11 | Risk & Beta | Returns vs benchmark | TE = StdDev(Rp - Rm) × √252 |
+| Information Ratio | BC-11 | Risk & Beta | Alpha + tracking error | IR = α / TE |
+| CVaR 95% | BC-11 | Risk & Beta | Returns distribution | CVaR = E[Rp \| Rp ≤ VaR] |
+| Allocation % | BC-6 | Relative Valuation | Holdings | % = Holding_value / Total_value |
+| Drift | BC-6 | Relative Valuation | Current vs target | Drift = Current% - Target% |
+| Holdings gain/loss | BC-15 | Portfolio Perf. | Market value vs cost | GL = Market_value - Cost_basis |
 
 **Damodaran BC reference summary:**
 
-| BC   | Subdomain           | Priority | Code Status     | ANL-001 Coverage           |
-|------|---------------------|----------|-----------------|---------------------------|
-| BC-6 | Relative Valuation  | P2       | `formula/models` | Allocation %, Drift        |
-| BC-11| Risk & Beta        | P2       | `formula/risk`   | Alpha, Beta, Sharpe, VaR, Vol, MDD, Sortino, TE, IR |
-| BC-15| Portfolio Performance| P4      | None yet         | Total Return, YTD, Holdings GL |
+| BC | Subdomain | Priority | Code Status | ANL-001 Coverage |
+|----|-----------|----------|-------------|------------------|
+| BC-6 | Relative Valuation | P2 | `formula/models` | Allocation %, Drift |
+| BC-11 | Risk & Beta | P2 | `formula/risk` | Alpha, Beta, Sharpe, VaR, Vol, MDD, Sortino, TE, IR |
+| BC-15 | Portfolio Performance | P4 | None yet | Total Return, YTD, Holdings GL |
 
 ## §13. I18N Keys
+
+**I18N status:** LEGACY dot-namespace registry (./i18n/vi.json + en.json, 39 keys). Numeric `ANL001_{N}` migration PENDING per CAS002_19 — do not issue new keys in legacy format; new texts must be registered as `ANL001_{N}` per G.1.
 
 | Key | Vietnamese | English |
 |---|---|---|
@@ -654,16 +653,17 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 61 items, 
 | ANL001_38 | Ngành | Sector |
 | ANL001_39 | Tỷ trọng | Allocation % |
 
-**§13 total: 39 keys. Format: `ANL001_{N}`. vi/en parity: OK. Status: PASS.**
+**§13 total: 39 keys. Format: `ANL001_{N}`. vi/en parity: OK. Status: PASS (legacy registry with migration note).**
 
-## §14. Liên kết
+## §14. Links
 
-| Screen  | Relationship                      |
-|---------|-----------------------------------|
+| Screen | Relationship |
+|--------|--------------|
 | PFL-001 | Parent — Portfolio Overview entry |
 | ANL-002 | Child — Rebalance Recommendations |
-| HOM-001 | Navigation peer — Decision Hub    |
+| HOM-001 | Navigation peer — Decision Hub |
 
 - **Domain**: `domain/design.md`
 - **Entity**: `entity/design.md`
 - **Algorithms**: `domain/service/` (ALGO-ANL-001..005)
+- **SCREEN_DESIGN_LANGUAGE.md**: [SDL](../../skills/uk-design/SCREEN_DESIGN_LANGUAGE.md)

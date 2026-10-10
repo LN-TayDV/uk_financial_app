@@ -21,7 +21,7 @@
 | 6 | ACC-005A | Danh mục mã mô tả dòng tiền | **PASS** | **DONE** | PATTERN-005 wireframe + ALGO mapping + §36B checklist + §36A (44) + State Machine + I18N (74 keys ACC005_N) — V2: canonical 14 sections, §4.1-4.6 added, SDL zones, I18N migration note |
 | 7 | ACC-101A | Cài đặt tài khoản | **PASS** | **DONE** | SDL-A rút gọn/T2 wireframe + §36B checklist + §36A (19) + State Machine (8 states) + I18N (25 keys ACC101_N) — V2: canonical 14 sections, §4.1-4.6 added |
 | 8 | ACC-102A | Chi tiết giao dịch | **PASS** | **DONE** | SDL-A/T1 read-only wireframe + §36B checklist + §36A (24) + State Machine (6 states) + I18N (33 keys ACC102_N) — V2: canonical 14 sections, §4.1-4.6 added |
-| 9 | ANL-001A | Portfolio Analytics Dashboard | FAIL (3 defects) | TODO | Missing §4 subsections |
+| 9 | ANL-001A | Portfolio Analytics Dashboard | **PASS** | **DONE** | PATTERN-004 dashboard + tabs + §36B + §36A (27) + State Machine (4) + I18N (39 keys ANL001_N) — V2: canonical 14 sections, §4.1-4.6 added, I18N migration note |
 | 10 | ANL-002A | Rebalance Portfolio | FAIL (1 defect) | TODO | Missing §4 subsections |
 | 11 | APA-001A | Phân tích Phải thu & Tuổi nợ | FAIL (4 defects) | TODO | Missing §4 subsections |
 | 12 | APA-002A | Phân tích Phải trả & Lịch đến hạn | FAIL (5 defects) | TODO | Missing §4 subsections |
@@ -93,11 +93,11 @@
 
 ## Summary
 - **Total unique screens**: 63 (75 SPEC.md files with variants)
-- **Validator PASS**: 17 / 75
-- **Validator FAIL**: 58 / 75
-- **DONE (validator + semantic)**: 17
+- **Validator PASS**: 18 / 75
+- **Validator FAIL**: 57 / 75
+- **DONE (validator + semantic)**: 18
 - **IN_PROGRESS**: 1 (CFN-002A)
-- **TODO**: 57
+- **TODO**: 56
 - **BLOCKED**: 0
 
 ---
@@ -115,6 +115,7 @@
 | ACC-005A | Restructured to canonical 14 sections; added §4.1–4.6 (Pattern Decision, Zone Allocation, Wireframe, Slot Sheet, Binding Sheet, Exceptions) with SDL zones (Z-CMD/Z-AUX/Z-WORK); fixed I18N migration note; fixed State Machine with named states; fixed Damodaran table not parsed as I18N; validator PASS |
 | ACC-101A | Restructured to canonical 14 sections; added §4.1–4.6 (Pattern Decision, Zone Allocation, Wireframe, Slot Sheet, Binding Sheet, Exceptions); added I18N migration note; validator PASS |
 | ACC-102A | Restructured to canonical 14 sections; added §4.1–4.6 (Pattern Decision, Zone Allocation, Wireframe, Slot Sheet, Binding Sheet, Exceptions); added I18N migration note; validator PASS |
+| ANL-001A | Restructured to canonical 14 sections; added §4.1–4.6 (Pattern Decision, Zone Allocation, Wireframe, Slot Sheet, Binding Sheet, Exceptions); added I18N migration note; fixed State Machine with named states; validator PASS |
 | ACC-003A | §4 SDL-G/T6 wireframe + §9 (6 states) + §36A (15) + §36B; removed dup §12 §36E i18n |
 | ACC-005A | removed duplicated §9 + §10 legacy API/DTO (triplicates of §7) |
 | ACC-101A | §4 SDL-A rút gọn/T2 + §9 (8 states) + §36A (19) + §36B; removed dup §12 i18n |
