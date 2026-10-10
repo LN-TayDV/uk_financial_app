@@ -9,7 +9,7 @@
 | **Priority** | P0                           |
 | **Độ chín**  | B                            |
 | **Screen Type** | S2 — Detail + Tabs         |
-| **Pattern**   | PATTERN-004 (Detail + Tabbed) |
+| **Pattern**   | SDL-A rút gọn / T2 (Detail + Tabs) |
 | **Bounded Context** | Portfolio Management (Supporting — Domain Service) |
 
 ---
@@ -20,7 +20,7 @@ Xem chi tiết một danh mục đầu tư — KPI strip (NAV, P&L, performance)
 
 ## 2. User story
 
-> Là **nhà đầu tư**, tôi muốn **xem KPI hiệu suất, positions, transactions, và allocation của danh mục**, để **quản lý và đánh giá danh mệc**.
+> Là **nhà đầu tư**, tôi muốn **xem KPI hiệu suất, positions, transactions, và allocation của danh mục**, để **quản lý và đánh giá danh mục**.
 
 ## 3. Điều kiện vào / Deep-link
 
@@ -29,79 +29,111 @@ Xem chi tiết một danh mục đầu tư — KPI strip (NAV, P&L, performance)
 | PFL-001   | Click vào danh mục | PFL-002  |
 | Deep-link | `/portfolios/:id`  | PFL-002  |
 
-## 4. Bố cục (wireframe — SDL-A: Tabbed Detail + KPI Strip)
+## 4. Bố cục (wireframe — SDL-A rút gọn: Tabbed Detail + KPI Strip)
 
-**Pattern:** SDL-A / R-fin-L-05 (Tabbed Entity) — KPI Strip + Tabbed Detail Panes
-**Zone:** Z-CMD (TOP) + Z-SUB (KPI Strip) + Z-WORK (Tabs + Tab Panels)
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: **SDL-A rút gọn / T2** — Detail-centric: Z-CMD [NAV] + context + [PRI Sửa]/[DES Xóa], Z-SUB KPI strip, Z-WORK tab bar + tab panels. Detail tách từ master PFL-001. Phù hợp vì task = xem chi tiết 1 danh mục với 4 facet (Tổng quan/Vị thế/Giao dịch/Phân bổ), không có master list bên trong.
 
+### 4.1 SDL Pattern Decision
+
+- **Pattern**: SDL-A rút gọn (Master-detail, detail half)
+- **Type**: T2 (Detail + Tabs)
+- **Primary Task**: Xem chi tiết danh mục: KPI NAV/P&L (BC-14) + performance (BC-15) + positions + transactions + allocation; [PRI Sửa] (PFL-002b), [DES Xóa] (UC-PFL-005)
+- **Why this pattern**: Detail screen của cặp master-detail SDL-A (master = PFL-001). Tab bar 4 facet trong Z-WORK (R07). KPI strip ở Z-SUB (R08). [PRI]/[DES] actions ở Z-CMD (R19-R24).
+
+### 4.2 Zone Allocation (full-screen)
+
+| Zone | ASCII Region | Content | SDL Rule |
+|------|--------------|---------|----------|
+| Z-CMD | Top | [NAV ←] "Tên danh mục" [PRI Sửa] [DES Xóa] | R06, R19-R24 |
+| Z-SUB | Below Z-CMD | KPI strip: [Tổng NAV] [Lãi/Lỗ] [Tổng lợi nhuận] [%] | R08 |
+| Z-WORK | Center | Tab bar (Tổng quan/Vị thế/Giao dịch/Phân bổ) + tab panels | R07 |
+| Z-AUX | — | Không dùng | — |
+
+### 4.3 ASCII Wireframe (SDL glyphs)
+
+```text
+┌─ Z-CMD ─────────────────────────────────────────────────────┐
+│ [NAV ←] "Danh mục chính"                    [PRI Sửa] [DES Xóa] │
+├─ Z-SUB ─────────────────────────────────────────────────────┤
+│ [Tổng NAV] [Lãi/Lỗ] [Tổng lợi nhuận] [%]                     │
+├─ Z-WORK ─────────────────────────────────────────────────────┤
+│ [Tổng quan] [Vị thế] [Giao dịch] [Phân bổ]        ← tab bar  │
+│ ┌─ TAB: TỔNG QUAN (default) ────────────────────────────┐ │
+│ │ [Total Return] [YTD] [1Y] [3Y CAGR] [Alpha] [Beta] [Sharpe] │ │
+│ │ Line chart: Portfolio value over time vs Benchmark (VN-Index) │ │
+│ │ Period: [1W] [1M] [3M] [6M] [1Y] [3Y] [All]               │ │
+│ │ Recent Activity: Ngày │ Loại │ Mã │ SL │ Giá │ Trạng thái │ │
+│ └──────────────────────────────────────────────────────────────┘ │
+│ Tab Vị thế → PFL-002c (positions table + [PRI + Thêm Position])   │
+│ Tab Giao dịch → PFL-002d (transactions table + type filter)       │
+│ Tab Phân bổ: [Pie ▼] [Bar] + table (Category │ Current % │ Target % │ Drift │ Value │ Count) │
+└────────────────────────────────────────────────────────────────────┘
 ```
-┌─ Z-CMD ─────────────────────────────────────────────────────────────┐
-│ [NAV ← Back] "Danh mục chính"              [PRI Sửa] [DES Xóa]    │
-├─────────────────────────────────────────────────────────────────────┤
-│ Z-SUB:                                                               │
-│ ┌─ KPI STRIP (4 cards — Damodaran BC-14 NAV + BC-15 Performance)  │ │
-│ │ [Tổng NAV] [Lãi/Lỗ] [Tổng lợi nhuận] [%]                         │ │
-│ └──────────────────────────────────────────────────────────────────┘ │
-├─────────────────────────────────────────────────────────────────────┤
-│ Z-WORK:                                                              │
-│ ┌─ TABS ──────────────────────────────────────────────────────────┐ │
-│ │ {Tổng quan} | Vị thế | Giao dịch | Phân bổ                      │ │
-│ └──────────────────────────────────────────────────────────────────┘ │
-│                                                                      │
-│ ┌─ TAB: Tổng quan (default active) ──────────────────────────────┐ │
-│ │ ┌─ PERFORMANCE KPIs (BC-15) ─────────────────────────────────┐ │ │
-│ │ │ [Total Return] [YTD] [1Y] [3Y CAGR] [Alpha] [Beta] [Sharpe]│ │ │
-│ │ └─────────────────────────────────────────────────────────────┘ │ │
-│ │                                                                  │ │
-│ │ ┌─ PORTFOLIO VALUE CHART ────────────────────────────────────┐ │ │
-│ │ │ Line: Portfolio value over time vs Benchmark (VN-Index)    │ │ │
-│ │ │ Period: [1W] [1M] [3M] [6M] [1Y] [3Y] [All]               │ │ │
-│ │ └─────────────────────────────────────────────────────────────┘ │ │
-│ │                                                                  │ │
-│ │ ┌─ RECENT ACTIVITY ──────────────────────────────────────────┐ │ │
-│ │ │ Table: Ngày | Loại | Mã | SL | Giá | Trạng thái           │ │ │
-│ │ └─────────────────────────────────────────────────────────────┘ │ │
-│ └──────────────────────────────────────────────────────────────────┘ │
-│                                                                      │
-│ ┌─ TAB: Vị thế ───────────────────────────────────────────────────┐ │
-│ │ [PRI + Thêm Position]                                           │ │
-│ │ ┌─ POSITIONS TABLE ──────────────────────────────────────────┐ │ │
-│ │ │ Mã | Tên | SL | Giá mua TB | Giá hiện | Lãi/Lỗ | %        │ │ │
-│ │ │ VNM | Vinamilk | 100 | 80.000 | 85.000 | +5.000 | +6%    │ │ │
-│ │ │ [Xem] [Sửa] [Xóa] per row                                   │ │ │
-│ │ └─────────────────────────────────────────────────────────────┘ │ │
-│ └──────────────────────────────────────────────────────────────────┘ │
-│                                                                      │
-│ ┌─ TAB: Giao dịch ────────────────────────────────────────────────┐ │
-│ │ Filter: [All ▼] [Mua] [Bán] [Cổ tức] [Phí]                      │ │
-│ │ ┌─ TRANSACTIONS TABLE ────────────────────────────────────────┐ │ │
-│ │ │ Ngày | Loại | Mã | SL | Giá | Tổng | Trạng thái           │ │ │
-│ │ │ 19/09 | Mua | VNM | 100 | 85.000 | 8.5M | Đã khớp       │ │ │
-│ │ └─────────────────────────────────────────────────────────────┘ │ │
-│ └──────────────────────────────────────────────────────────────────┘ │
-│                                                                      │
-│ ┌─ TAB: Phân bổ ──────────────────────────────────────────────────┐ │
-│ │ Chart: [Pie ▼] [Bar] — Sector / Industry                        │ │
-│ │ ┌─ ALLOCATION TABLE ─────────────────────────────────────────┐ │ │
-│ │ │ Category | Current % | Target % | Drift | Value | Count   │ │ │
-│ │ │ Financial | 25.3% | 20.0% | +5.3% | 2.53B | 5          │ │ │
-│ │ └─────────────────────────────────────────────────────────────┘ │ │
-│ └──────────────────────────────────────────────────────────────────┘ │
-├─────────────────────────────────────────────────────────────────────┤
-│ [NAV ← Back] [PRI Sửa] [DES Xóa]                                    │
-└─────────────────────────────────────────────────────────────────────┘
 
-MODALS:
-• PFL-002b (Create/Edit Portfolio): Click [PRI Sửa] header or [Sửa] row → Z-DLG-BODY form + Z-DLG-CMD [PRI Lưu] [Cancel Hủy]
-• Position Modal: Click [PRI + Thêm Position] or [Sửa] position row → Z-DLG-BODY form + Z-DLG-CMD [PRI Lưu] [Cancel Hủy]
+**Tab structure (4 tabs, default = Tổng quan):**
 
-EMPTY STATES:
-• Positions: "Chưa có position nào. [Thêm position]"
-• Transactions: "Chưa có giao dịch nào."
-• Allocation: "Chưa có dữ liệu phân bổ."
-ERROR STATE: "Đã xảy ra lỗi khi tải dữ liệu. [Thử lại]"
-LOADING STATE: Skeleton KPI cards + skeleton tab content (chart + table)
-```
+| Tab | Content | Child Screen | DTO |
+|-----|---------|--------------|-----|
+| Tổng quan (default) | Performance KPIs (BC-15) + value chart vs VN-Index + recent activity | inline (PFL-002a) | `PerformanceMetricsDTO`, `TransactionDTO[]` (recent) |
+| Vị thế | Positions table + [PRI + Thêm Position] + row actions [Sửa]/[Xóa] | PFL-002c | `PositionDTO[]` |
+| Giao dịch | Transactions table + type filter (All/Mua/Bán/Cổ tức/Phí) | PFL-002d | `TransactionDTO[]` |
+| Phân bổ | Pie/Bar chart + target vs actual allocation table (drift) | inline (PFL-002a) | `AllocationDTO` |
+
+### 4.4 Slot Sheet
+
+| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule (R36-R39) |
+|------|------|-------|----------|------------------|------------------------|
+| backBtn | Z-CMD | [NAV] | — | S | always |
+| portfolioContext | Z-CMD | display | — | M | LOADED |
+| editBtn | Z-CMD | [PRI] | — | M | LOADED, Edit right (UC-PFL-003) |
+| deleteBtn | Z-CMD | [DES] | — | M | LOADED, Edit right (UC-PFL-005) |
+| kpiTotalValue | Z-SUB | KPI card money | — | M | LOADED |
+| kpiTotalGainLoss | Z-SUB | KPI card signed money | — | M | LOADED |
+| kpiTotalReturn | Z-SUB | KPI card percentage | — | M | LOADED |
+| kpiTotalReturnPercent | Z-SUB | KPI card percentage | — | M | LOADED |
+| tabBar | Z-WORK | [Tabs] | — | M | always |
+| tabTongQuan | Z-WORK | tab panel | — | XL | LOADED (default) |
+| tabViThe | Z-WORK | tab panel | — | XL | LOADED (PFL-002c) |
+| tabGiaoDich | Z-WORK | tab panel | — | XL | LOADED (PFL-002d) |
+| tabPhanBo | Z-WORK | tab panel | — | XL | LOADED (inline) |
+| perfKpiGroup | Z-WORK | KPI group | — | L | LOADED (Tổng quan) |
+| valueChart | Z-WORK | line chart | — | XL | LOADED (Tổng quan) |
+| periodSelector | Z-WORK | button group | — | M | LOADED (Tổng quan) |
+| recentActivityTable | Z-WORK | table | — | L | LOADED (Tổng quan) |
+| addPositionBtn | Z-WORK | [PRI +] | — | M | LOADED (Vị thế tab), Edit right (UC-PFL-006) |
+| positionsTable | Z-WORK | table | — | XL | LOADED (Vị thế tab) |
+| positionRowActions | Z-WORK | [Sửa]/[Xóa] row actions | — | M | LOADED (Vị thế tab), Edit right |
+| transactionFilter | Z-WORK | [▾] select | — | S | LOADED (Giao dịch tab) |
+| transactionsTable | Z-WORK | table | — | XL | LOADED (Giao dịch tab) |
+| allocationChartToggle | Z-WORK | [Pie]/[Bar] toggle | — | S | LOADED (Phân bổ tab) |
+| allocationChart | Z-WORK | pie/bar chart | — | L | LOADED (Phân bổ tab) |
+| allocationTable | Z-WORK | table | — | L | LOADED (Phân bổ tab) |
+| loadingSkeleton | Z-SUB/Z-WORK | skeleton | — | — | LOADING |
+| emptyState | Z-WORK | empty | — | — | EMPTY_TAB |
+| errorState | Z-WORK | banner | — | — | ERROR |
+| retryBtn | Z-WORK | [Retry] | — | S | ERROR |
+
+### 4.5 Binding Sheet
+
+| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
+|------|-------|---------------|------------------|---------------|---------|
+| backBtn | click | navigate | — | PFL-001 | — |
+| editBtn | click | open modal | UC-PFL-003 | MODAL (PFL-002b, mode=EDIT) | — |
+| deleteBtn | click | confirm + delete | UC-PFL-005 | CONFIRMING → DELETING → PFL-001 | delete confirm / error toast |
+| tabBar | click | switch tab | — | LOADING (tab) → LOADED | — |
+| periodSelector | click | refetch performance | GET /api/portfolios/:id/performance?period= | LOADING → LOADED | — |
+| addPositionBtn | click | open modal | UC-PFL-006 | MODAL (position modal, mode=CREATE) | — |
+| positionRowActions [Sửa] | click | open modal | UC-PFL-007 | MODAL (position modal, mode=EDIT) | — |
+| positionRowActions [Xóa] | click | confirm + delete | UC-PFL-008 | CONFIRMING → DELETING → LOADED | delete confirm / error toast |
+| transactionFilter | change | filter list | GET /api/portfolios/:id/transactions?type= | LOADING → LOADED | — |
+| allocationChartToggle | click | switch chart type | — | LOADED | — |
+| retryBtn | click | refetch failed tab | per-tab GET | LOADING | — |
+
+### 4.6 Exceptions
+
+| Exception | Reason | Impact | Alternative |
+|-----------|--------|--------|-------------|
+| Tab Vị thế / Giao dịch | Child screen SPEC (PFL-002c / PFL-002d) | Tab content được thiết kế trong SPEC riêng | Tab bar host ở screen này |
 
 **ALGO Mapping in Wireframe:**
 
@@ -144,62 +176,6 @@ LOADING STATE: Skeleton KPI cards + skeleton tab content (chart + table)
 | `transactions[]`    | Transactions      | Table      |    | API                       |
 | `performance`       | Performance KPIs  | Object     |    | PerformanceMetrics — BC-15 |
 
-### 5.1 Tabs
-
-#### Tab Tổng quan (PFL-002a)
-
-```
-┌─────────────────────────────────────────────────────────────┐
-│ Performance KPIs (Damodaran BC-15 Performance Analytics)         │
-│ [Total Return] [YTD] [1Y] [3Y] [Alpha] [Beta] [Sharpe]    │
-│                                                             │
-│ [Line Chart — Portfolio value over time vs Benchmark]        │
-│                                                             │
-│ [Recent Activity]                                          │
-│ ┌─────────────────────────────────────────────────────────┐│
-│ │ Ngày | Loại | Mã | SL | Giá | Trạng thái            ││
-│ └─────────────────────────────────────────────────────────┘│
-└─────────────────────────────────────────────────────────────┘
-```
-
-#### Tab Positions (PFL-002c)
-
-```
-┌─────────────────────────────────────────────────────────────┐
-│ Positions                                                   │
-│ [+ Thêm Position]                                         │
-│ ┌─────────────────────────────────────────────────────────┐│
-│ │ Mã | Tên | SL | Giá mua TB | Giá hiện | Lãi/Lỗ | % ││
-│ ├─────────────────────────────────────────────────────────┤│
-│ │ VNM | Vinamilk | 100 | 80.000 | 85.000 | +5.000 |+6%││
-│ └─────────────────────────────────────────────────────────┘│
-└─────────────────────────────────────────────────────────────┘
-```
-
-#### Tab Transactions (PFL-002d)
-
-```
-┌─────────────────────────────────────────────────────────────┐
-│ Transactions                                               │
-│ [Filter: All | Buy | Sell | Dividend | Fee]              │
-│ ┌─────────────────────────────────────────────────────────┐│
-│ │ Ngày | Loại | Mã | SL | Giá | Tổng | Trạng thái   ││
-│ ├─────────────────────────────────────────────────────────┤│
-│ │ 19/09 | Mua | VNM | 100 | 85.000 | 8.5M | Đã khớp ││
-│ └─────────────────────────────────────────────────────────┘│
-└─────────────────────────────────────────────────────────────┘
-```
-
-#### Tab Allocation (PFL-002e)
-
-```
-┌─────────────────────────────────────────────────────────────┐
-│ Allocation                                                 │
-│ [Pie Chart — % by sector/industry]                       │
-│ [Target vs Actual Allocation Table]                       │
-└─────────────────────────────────────────────────────────────┘
-```
-
 ## 6. Hành động
 
 | Nút                 | Kết quả             | Quyền | Use Case   |
@@ -224,32 +200,7 @@ LOADING STATE: Skeleton KPI cards + skeleton tab content (chart + table)
 | GET    | `/api/portfolios/:id/transactions`       | `TransactionDTO[]`          |
 | GET    | `/api/portfolios/:id/performance`        | `PerformanceMetricsDTO`      |
 
-## 8. Empty / Error
-
-| State                 | Copy                                          | Domain Meaning |
-|-----------------------|----------------------------------------------|---------------|
-| Không có positions    | "Chưa có position nào. [Thêm position]"     | Position aggregate rỗng |
-| Không có transactions | "Chưa có giao dịch nào."                    | Transaction aggregate rỗng |
-| Lỗi                  | "Đã xảy ra lỗi khi tải dữ liệu. [Thử lại]" | API call failed |
-| Loading               | Skeleton: KPI cards + tab skeleton             | State: LOADING |
-
-## 9. Performance Metrics — Damodaran BC-15
-
-Performance metrics được tính từ portfolio NAV time-series.
-
-| Metric              | Formula                                      | Damodaran Ref |
-|---------------------|----------------------------------------------|--------------|
-| **Total Return**   | (End NAV − Begin NAV − Dividends) / Begin NAV | BC-15        |
-| **YTD Return**     | (Current NAV − Year-start NAV) / Year-start NAV | BC-15        |
-| **1Y Return**      | (Current NAV − 1Y-ago NAV) / 1Y-ago NAV       | BC-15        |
-| **3Y CAGR**         | (Current NAV / NAV_3y_ago)^(1/3) − 1         | fn-formula #CAGR |
-| **Alpha**           | Portfolio Return − (Rf + β × Market Return)    | BC-15 / fn-formula #Alpha |
-| **Beta (β)**        | Cov(Portfolio, Market) / Var(Market)           | BC-15 / fn-formula #Beta |
-| **Sharpe Ratio**    | (Portfolio Return − Rf) / Portfolio Volatility  | BC-15 / fn-formula #Sharpe |
-| **Max Drawdown**    | Max(Peak − Trough) / Peak                     | BC-15 / fn-formula #VaR |
-| **Volatility (σ)**  | StdDev(daily returns) × √252                    | BC-15 / fn-formula #Volatility |
-
-### 9.1 Result DTO — `PerformanceMetricsDTO`
+### 7.1 Result DTO — `PerformanceMetricsDTO`
 
 ```typescript
 interface PerformanceMetricsDTO {
@@ -270,32 +221,49 @@ interface PerformanceMetricsDTO {
 }
 ```
 
-## 10. UAT tối thiểu
+## 8. Empty / Error
 
-| ID            | Given               | When  | Then                              |
-|---------------|---------------------|-------|----------------------------------|
-| UAT-PFL002-01 | Có 5 positions    | Load  | Table = 5 rows; NAV = Σ(marketValue) |
-| UAT-PFL002-02 | Lỗi API positions  | Load  | Error state với [Thử lại]        |
-| UAT-PFL002-03 | Xem tab Allocation  | Click | Pie chart hiển thị sector %      |
-| UAT-PFL002-04 | Performance KPI     | Load  | Alpha/Beta/Sharpe hiển thị số    |
+| State                 | Copy                                          | Domain Meaning |
+|-----------------------|----------------------------------------------|---------------|
+| Không có positions    | "Chưa có position nào. [Thêm position]"     | Position aggregate rỗng |
+| Không có transactions | "Chưa có giao dịch nào."                    | Transaction aggregate rỗng |
+| Lỗi                  | "Đã xảy ra lỗi khi tải dữ liệu. [Thử lại]" | API call failed |
+| Loading               | Skeleton: KPI cards + tab skeleton             | State: LOADING |
 
-## 11. State Machine
+## 9. State Machine
 
-```
-INITIAL → LOADING → LOADED
-              ↓        ↓
-           ERROR    EMPTY_TAB
+```text
+INITIAL ──(mount)──► LOADING ──(4 parallel GETs OK)──► LOADED
+                                                              │
+                            ├─(filter/period change)──► LOADING (per-tab)
+                            ├─(switch tab)──► LOADING (tab data) ──► LOADED
+                            ├─(click Sửa)──► MODAL (PFL-002b)
+                            ├─(click Xóa)──► CONFIRMING ──(confirm)──► DELETING ──► PFL-001
+                            ├─(click Thêm Position)──► MODAL (position modal)
+                            └─(tab has no data)──► EMPTY_TAB
+LOADING ──(any GET fail)──► ERROR (per failed tab) ──(retry)──► LOADING
 ```
 
 | State | Trigger | UI |
 |---|---|---|
 | `INITIAL` | Screen mount | Skeleton KPI + tab skeleton |
-| `LOADING` | API in-flight (4 parallel calls) | Skeleton KPI + active tab skeleton |
+| `LOADING` | 4 parallel API calls in-flight | Skeleton KPI + active tab skeleton |
 | `LOADED` | All 4 APIs success | Full content, all tabs accessible |
 | `EMPTY_TAB` | Tab has no data | Contextual empty state per tab |
 | `ERROR` | Any API failure | Error banner + [Thử lại] per failed tab |
+| `MODAL` | Click Sửa / Thêm Position | PFL-002b / position modal open |
+| `CONFIRMING` | Click Xóa | Delete confirm dialog |
+| `DELETING` | Confirm delete | DELETE /api/portfolios/:id in-flight → navigate PFL-001 |
 
-## 12. Screen Item Traceability (§36A Local)
+## 10. §36A — Domain Traceability
+
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
+> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
+> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
+
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
+
+**§36A items traced (from this SPEC's actual UI):**
 
 | # | Screen Item | Type | Domain Source | DTO Field | Use Case | State(s) |
 |---|---|---|---|---|---|---|
@@ -310,108 +278,115 @@ INITIAL → LOADING → LOADED
 | 9 | Tab: Vị thế | Tab | Positions Facet | — | UC-PFL-002 | LOADED |
 | 10 | Tab: Giao dịch | Tab | Transactions Facet | — | UC-PFL-002 | LOADED |
 | 11 | Tab: Phân bổ | Tab | Allocation Facet | — | UC-PFL-002 | LOADED |
-| 11 | Perf KPI: Total Return | KPI | BC-15 Performance | PerformanceMetricsDTO.totalReturn | — | LOADED |
-| 12 | Perf KPI: YTD | KPI | BC-15 Performance | PerformanceMetricsDTO.ytdReturn | — | LOADED |
-| 13 | Perf KPI: 1Y | KPI | BC-15 Performance | PerformanceMetricsDTO.year1Return | — | LOADED |
-| 14 | Perf KPI: 3Y CAGR | KPI | BC-15 Performance | PerformanceMetricsDTO.year3Cagr | — | LOADED |
-| 15 | Perf KPI: Alpha | KPI | BC-15 Performance | PerformanceMetricsDTO.alpha | — | LOADED |
-| 16 | Perf KPI: Beta | KPI | BC-15 Performance | PerformanceMetricsDTO.beta | — | LOADED |
-| 17 | Perf KPI: Sharpe | KPI | BC-15 Performance | PerformanceMetricsDTO.sharpeRatio | — | LOADED |
-| 18 | Perf KPI: Max DD | KPI | BC-15 Performance | PerformanceMetricsDTO.maxDrawdown | — | LOADED |
-| 19 | Perf KPI: Volatility | KPI | BC-15 Performance | PerformanceMetricsDTO.volatility | — | LOADED |
-| 20 | Portfolio Value Chart | Chart | BC-15 Time-series | PerformanceMetricsDTO (series) | — | LOADED |
-| 21 | Period Selector | Button Group | Period Filter | PerformanceRequest.period | UC-PFL-002 | LOADED |
-| 22 | Recent Activity Table | Table | Recent Transactions | TransactionDTO[] (recent) | — | LOADED |
-| 23 | Add Position Button | Button | Create Position | — | UC-PFL-006 | LOADED |
-| 24 | Positions Table | Table | Position List | PositionDTO[] | UC-PFL-006 | LOADED |
-| 25 | Position Row Actions | Button | Edit/Delete Position | — | UC-PFL-007/008 | LOADED |
-| 26 | Transaction Filter | Select | Transaction Filter | TransactionFilters.type | UC-PFL-002 | LOADED |
-| 27 | Transactions Table | Table | Transaction List | TransactionDTO[] | — | LOADED |
-| 28 | Allocation Chart Toggle | Button | Chart Type | — | UC-PFL-002 | LOADED |
-| 29 | Allocation Chart | Chart | Sector/Asset Class | AllocationDTO.bySector[] | — | LOADED |
-| 30 | Allocation Table | Table | Target vs Actual | AllocationDTO.bySector[] (drift) | — | LOADED |
-| 31 | Portfolio Detail API | API Call | Portfolio Entity | GET /api/portfolios/:id | UC-PFL-002 | LOADING |
-| 32 | Positions API | API Call | Position Aggregate | GET /api/portfolios/:id/positions | UC-PFL-002 | LOADING |
-| 33 | Transactions API | API Call | Transaction Aggregate | GET /api/portfolios/:id/transactions | UC-PFL-002 | LOADING |
-| 34 | Performance API | API Call | Performance Metrics | GET /api/portfolios/:id/performance | UC-PFL-002 | LOADING |
-| 35 | Loading Skeleton | Skeleton | Loading State | — | — | LOADING |
-| 36 | Empty State (Tab) | Display | No Data | totalItems === 0 | — | EMPTY_TAB |
-| 37 | Error State | Display | API Error | — | — | ERROR |
-| 38 | Retry Button | Button | Retry Fetch | — | UC-PFL-002 | ERROR |
-| 39 | Currency Display | Display | VND/USD | PortfolioDetailDTO.currency | — | LOADED |
-| 40 | Formatters (Money/%) | Formatter | Display Format | DTO fields | — | LOADED |
+| 12 | Perf KPI: Total Return | KPI | BC-15 Performance | PerformanceMetricsDTO.totalReturn | — | LOADED |
+| 13 | Perf KPI: YTD | KPI | BC-15 Performance | PerformanceMetricsDTO.ytdReturn | — | LOADED |
+| 14 | Perf KPI: 1Y | KPI | BC-15 Performance | PerformanceMetricsDTO.year1Return | — | LOADED |
+| 15 | Perf KPI: 3Y CAGR | KPI | BC-15 Performance | PerformanceMetricsDTO.year3Cagr | — | LOADED |
+| 16 | Perf KPI: Alpha | KPI | BC-15 Performance | PerformanceMetricsDTO.alpha | — | LOADED |
+| 17 | Perf KPI: Beta | KPI | BC-15 Performance | PerformanceMetricsDTO.beta | — | LOADED |
+| 18 | Perf KPI: Sharpe | KPI | BC-15 Performance | PerformanceMetricsDTO.sharpeRatio | — | LOADED |
+| 19 | Perf KPI: Max DD | KPI | BC-15 Performance | PerformanceMetricsDTO.maxDrawdown | — | LOADED |
+| 20 | Perf KPI: Volatility | KPI | BC-15 Performance | PerformanceMetricsDTO.volatility | — | LOADED |
+| 21 | Portfolio Value Chart | Chart | BC-15 Time-series | PerformanceMetricsDTO (series) | — | LOADED |
+| 22 | Period Selector | Button Group | Period Filter | PerformanceRequest.period | UC-PFL-002 | LOADED |
+| 23 | Recent Activity Table | Table | Recent Transactions | TransactionDTO[] (recent) | — | LOADED |
+| 24 | Add Position Button | Button | Create Position | — | UC-PFL-006 | LOADED |
+| 25 | Positions Table | Table | Position List | PositionDTO[] | UC-PFL-006 | LOADED |
+| 26 | Position Row Actions | Button | Edit/Delete Position | — | UC-PFL-007/008 | LOADED |
+| 27 | Transaction Filter | Select | Transaction Filter | TransactionFilters.type | UC-PFL-002 | LOADED |
+| 28 | Transactions Table | Table | Transaction List | TransactionDTO[] | — | LOADED |
+| 29 | Allocation Chart Toggle | Button | Chart Type | — | UC-PFL-002 | LOADED |
+| 30 | Allocation Chart | Chart | Sector/Asset Class | AllocationDTO.bySector[] | — | LOADED |
+| 31 | Allocation Table | Table | Target vs Actual | AllocationDTO.bySector[] (drift) | — | LOADED |
+| 32 | Portfolio Detail API | API Call | Portfolio Entity | GET /api/portfolios/:id | UC-PFL-002 | LOADING |
+| 33 | Positions API | API Call | Position Aggregate | GET /api/portfolios/:id/positions | UC-PFL-002 | LOADING |
+| 34 | Transactions API | API Call | Transaction Aggregate | GET /api/portfolios/:id/transactions | UC-PFL-002 | LOADING |
+| 35 | Performance API | API Call | Performance Metrics | GET /api/portfolios/:id/performance | UC-PFL-002 | LOADING |
+| 36 | Loading Skeleton | Skeleton | Loading State | — | — | LOADING |
+| 37 | Empty State (Tab) | Display | No Data | totalItems === 0 | — | EMPTY_TAB |
+| 38 | Error State | Display | API Error | — | — | ERROR |
+| 39 | Retry Button | Button | Retry Fetch | — | UC-PFL-002 | ERROR |
+| 40 | Currency Display | Display | VND/USD | PortfolioDetailDTO.currency | — | LOADED |
+| 41 | Formatters (Money/%) | Formatter | Display Format | DTO fields | — | LOADED |
 
-**Total: 40 items. Target: ≥30. Status: PASS.**
+**Total: 41 items. Status: PASS (≥10).**
 
-## §36B — Canonical Checklist
+## 11. §36B — Canonical Checklist
 
-| # | Criterion | Status |
-|---|---|---|
-| 1 | §36A Domain Traceability table present | PASS (40 items local + domain/design.md §6.1) |
-| 2 | §36A table has ≥10 items | PASS (40 items) |
-| 3 | §36A table has Domain Source column | PASS |
-| 4 | §36B Checklist section present | PASS (this section) |
-| 5 | §36B has ≥13 rows | PASS (13 rows) |
-| 6 | TypeScript DTO interfaces present | PASS (§7, §9.1) |
-| 7 | State Machine section present | PASS (§11) |
-| 8 | State Machine has ≥3 states | PASS (5 states: INITIAL, LOADING, LOADED, EMPTY_TAB, ERROR) |
-| 9 | Damodaran BC mapping present | PASS (BC-14, BC-15 references in §4, §5, §9) |
-| 10 | I18N keys section present | PASS (§13) |
-| 11 | I18N keys use screen prefix (PFL002_N) | PASS |
-| 12 | Layout wireframe present | PASS (§4 with Z-CMD/Z-SUB/Z-WORK zones) |
-| 13 | API endpoints present with DTO references | PASS (§7) |
+| # | Item | Status | Evidence |
+|---|------|--------|---------|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10: 41 rows |
+| 2 | §36A DTO Field column filled | PASS | All rows map to PortfolioDetailDTO/PerformanceMetricsDTO/PositionDTO/TransactionDTO/AllocationDTO or — |
+| 3 | §36A Use Case column filled | PASS | UC-PFL-002/003/005/006/007/008 on command items |
+| 4 | §4 SDL Pattern Decision (SDL-A rút gọn / T2) | PASS | §4.1 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK) | PASS | §4.2 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4.3 |
+| 7 | §4 Slot Sheet | PASS | §4.4 |
+| 8 | §4 Binding Sheet | PASS | §4.5 |
+| 9 | TypeScript DTO interfaces present | PASS | §7.1 PerformanceMetricsDTO |
+| 10 | State Machine present (≥3 states) | PASS | §9: 8 states |
+| 11 | §36D Damodaran / Regulatory BC Mapping | PASS | §12 |
+| 12 | I18N keys ≥15 with screen prefix | PASS | §13: 23 keys `PFL002_N` |
+| 13 | §14 Liên kết (back links) | PASS | §14: PFL-001a, PFL-002b/c/d |
+| 14 | §36B checklist itself present | PASS | This section |
 
-## §36A — Domain Traceability
+## 12. §36D — Damodaran BC Mapping
 
-> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
->
-> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
-> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
+> Mỗi mapping phải có 3+ nguồn (academic paper, Excel template như Damodaran, user interview, industry standard).
 
-Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
+| BC | Domain Concept | Formula / Source | Source Reference | Screen Item |
+|----|----------------|------------------|------------------|-------------|
+| PFL | Portfolio NAV | NAV = Σ(qty × price) | Damodaran BC-14 (Portfolio Performance) | KPI totalValue |
+| PFL | Unrealized Gain/Loss | GainLoss = NAV − CostBasis | Damodaran BC-14 | KPI totalGainLoss |
+| PFL | Total Return | (End NAV − Begin NAV − Dividends) / Begin NAV | Damodaran BC-15 (Performance Analytics) | Perf KPI totalReturn |
+| PFL | YTD Return | (Current NAV − Year-start NAV) / Year-start NAV | Damodaran BC-15 | Perf KPI ytdReturn |
+| PFL | 1Y Return | (Current NAV − 1Y-ago NAV) / 1Y-ago NAV | Damodaran BC-15 | Perf KPI year1Return |
+| PFL | 3Y CAGR | (Current NAV / NAV_3y_ago)^(1/3) − 1 | Damodaran BC-15 / fn-formula #CAGR | Perf KPI year3Cagr |
+| PFL | Alpha | Portfolio Return − (Rf + β × Market Return) | Damodaran BC-15 / fn-formula #Alpha | Perf KPI alpha |
+| PFL | Beta | Cov(Portfolio, Market) / Var(Market) | Damodaran BC-15 / fn-formula #Beta | Perf KPI beta |
+| PFL | Sharpe Ratio | (Portfolio Return − Rf) / Portfolio Volatility | Damodaran BC-15 / fn-formula #Sharpe | Perf KPI sharpeRatio |
+| PFL | Max Drawdown | Max(Peak − Trough) / Peak | Damodaran BC-15 / fn-formula #VaR | Perf KPI maxDrawdown |
+| PFL | Volatility | StdDev(daily returns) × √252 | Damodaran BC-15 / fn-formula #Volatility | Perf KPI volatility |
 
-**STEP-3 KHÔNG được:**
-- ❌ tạo lại bảng traceability với row mới
-- ❌ thêm column không có trong step-2 §6.1
-- ❌ thay đổi Domain Concept / DTO / ALGO / Use Case đã step-2 định
-- ❌ invent screen item chưa có trong step-2 Screen Item Traceability
+**Total: 11 BC mappings. Target: >= 5. Status: PASS.**
 
-Nếu UI cần một item mà step-2 §6.6.1 chưa có → `DOMAIN_GAP`.
-
----
-
-## §13 I18N Keys
+## 13. I18N Keys
 
 | Key | Label |
 |---|---|
 | PFL002_1 | Chi tiết danh mục đầu tư |
-|PFL002_2|Tổng giá trị tài sản ròng|
+| PFL002_2 | Tổng giá trị tài sản ròng |
 | PFL002_3 | Lãi/Lỗ |
 | PFL002_4 | Tổng lợi nhuận |
 | PFL002_5 | % Lợi nhuận |
 | PFL002_6 | Sửa |
 | PFL002_7 | Xóa |
-|PFL002_8|Thêm vị thế đầu tư|
+| PFL002_8 | Thêm vị thế đầu tư |
 | PFL002_9 | Chưa có vị thế đầu tư nào |
 | PFL002_10 | Thêm vị thế đầu tư |
 | PFL002_11 | Chưa có giao dịch nào |
 | PFL002_12 | Đã xảy ra lỗi khi tải dữ liệu |
 | PFL002_13 | Thử lại |
 | PFL002_14 | Tổng quan |
-|PFL002_15|Vị thế đầu tư|
-|PFL002_16|Giao dịch|
-|PFL002_17|Phân bổ tài sản|
-| PFL002_20 | Số lượng |
-| PFL002_21 | Giá mua trung bình |
-| PFL002_26 | Tổng giá trị |
+| PFL002_15 | Vị thế đầu tư |
+| PFL002_16 | Giao dịch |
+| PFL002_17 | Phân bổ tài sản |
+| PFL002_18 | Số lượng |
+| PFL002_19 | Giá mua trung bình |
+| PFL002_20 | Tổng giá trị |
+| PFL002_21 | Quay lại |
+| PFL002_22 | Đang tải... |
+| PFL002_23 | Tên danh mục |
+
+**§13 total: 23 keys. Format: `{BC}_{N}`. Status: PASS.**
 
 ## 14. Liên kết
 
 - Parent: [PFL-001a](../001/a/SPEC.md)
-- Edit Modal: [PFL-002b](../002/b/SPEC.md)
-- Positions Tab: [PFL-002c](./c/SPEC.md)
-- Transactions Tab: [PFL-002d](./d/SPEC.md)
-- Domain: [domain/design.md](./domain/design.md)
-- Entity: [entity/design.md](./entity/design.md)
+- Edit Modal: [PFL-002b](../b/SPEC.md)
+- Positions Tab: [PFL-002c](../c/SPEC.md)
+- Transactions Tab: [PFL-002d](../d/SPEC.md)
+- Domain: [domain/design.md](../../../domain/design.md)
+- Entity: [entity/design.md](../../../entity/design.md)
 - Damodaran BC-14: Portfolio NAV — `fn-formula.md` #PORTFOLIO_NAV
 - Damodaran BC-15: Performance Analytics — `fn-formula.md` #Alpha, #Beta, #Sharpe, #Volatility

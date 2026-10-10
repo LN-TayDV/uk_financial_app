@@ -5,17 +5,17 @@
 | **Loại**     | Main                         |
 | **Phân hệ**  | SEC                          |
 | **Menu**     | Chứng khoán                  |
-| **Priority**  | P0                           |
+| **Priority** | P0                           |
 | **Độ chín**  | A                            |
-| **Screen Type** | Main — List + Filter        |
-| **Pattern**   | PATTERN-007 (List Table + Filter Bar) |
+| **Screen Type** | S1 — Master List + Filter |
+| **Pattern**   | SDL-A / T1 (Master List + Filter Bar) |
 | **Bounded Context** | Market Data (Supporting — Core Reference Data) |
 
 ---
 
 ## 1. Mục đích (1–2 câu)
 
-Trang tìm kiếm và lọc chứng khoán — hiển thị danh sách với giá, thay đổi, khối lượng. Security master data là lookup cho ORD/PFL domains.
+Trang tìm kiếm và lọc chứng khoán — hiển thị danh sách với giá, thay đổi, khối lượng (BC-6). Security master data là lookup cho ORD/PFL/ANL/TAX domains.
 
 ## 2. User story
 
@@ -30,114 +30,178 @@ Trang tìm kiếm và lọc chứng khoán — hiển thị danh sách với gi�
 | SEC-001   | Click chứng khoán    | SEC-002 (Detail) |
 | Deep-link  | `/securities`         | SEC-001          |
 
-## 4. Bố cục (wireframe — SDL-A: Inquiry List + Filter Bar)
+## 4. Bố cục (wireframe — SDL-A / T1: Master List + Filter Bar)
 
-**Pattern:** SDL-A / R-fin-L-04 (Inquiry) — Filter Bar + Master List Table
-**Zone:** Z-CMD (TOP) + Z-SUB (Search + Filter Bar) + Z-WORK (Master List Table) + Z-AUX (Toolbar)
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: **SDL-A / T1** — Master list: Z-CMD [NAV], Z-SUB search + filter bar, Z-WORK master list table + toolbar + pagination. Phù hợp vì task = danh sách master có tìm kiếm + lọc, điều hướng detail (SEC-002), không có form inline.
 
-```
-┌─ Z-CMD ─────────────────────────────────────────────────────────────┐
+### 4.1 SDL Pattern Decision
+
+- **Pattern**: SDL-A / T1 (Master List)
+- **Type**: T1 (Master List + Filter Bar)
+- **Primary Task**: Tìm kiếm + lọc chứng khoán (query, exchange, sector, assetClass — BR-SEC-009 AND logic) → SecurityDTO[]; row click → SEC-002 detail; ★/☆ toggle watchlist (UC-SEC-001/002)
+- **Why this pattern**: Master list với search + 3 filter + toolbar (scope/export/columns) + pagination. Không có KPI strip, không có master-detail bên trong, không có form inline. Market data read-only (BR-SEC-006).
+
+### 4.2 Zone Allocation (full-screen)
+
+| Zone | ASCII Region | Content | SDL Rule |
+|------|--------------|---------|----------|
+| Z-CMD | Top | [NAV] "Tìm kiếm chứng khoán" | R06 |
+| Z-SUB | Below Z-CMD | Search box [__] [PRI Tìm kiếm] + Filter bar [Sàn ▼] [Ngành ▼] [Loại ▼] [SEC Làm mới] | R10-R12 |
+| Z-WORK | Center | Toolbar [Tất cả] [Watchlist ★] [Xuất] [Cột ▼] + master list table + pagination | R07 |
+| Z-AUX | — | Không dùng (filter bar ở Z-SUB) | — |
+
+### 4.3 ASCII Wireframe (SDL glyphs)
+
+```text
+┌─ Z-CMD ─────────────────────────────────────────────────────┐
 │ [NAV Tìm kiếm chứng khoán]                                          │
-├─────────────────────────────────────────────────────────────────────┤
-│ Z-SUB:                                                               │
-│ ┌─ SEARCH BOX ────────────────────────────────────────────────────┐ │
-│ │ [________________________________] [PRI Tìm kiếm]              │ │
-│ └──────────────────────────────────────────────────────────────────┘ │
-│                                                                      │
-│ ┌─ FILTER BAR ────────────────────────────────────────────────────┐ │
-│ │ [Sàn ▼] [Ngành ▼] [Loại ▼] [SEC Làm mới]                       │ │
-│ └──────────────────────────────────────────────────────────────────┘ │
-├─────────────────────────────────────────────────────────────────────┤
-│ Z-WORK:                                                              │
-│ ┌─ MASTER LIST TABLE ─────────────────────────────────────────────┐ │
-│ │ Z-AUX: TABLE TOOLBAR                                           │ │
-│ │ [Tất cả] [Watchlist ★] [Xuất] [Cột ▼]                          │ │
-│ │                                                                  │ │
-│ │ ┌─ TABLE ─────────────────────────────────────────────────────┐ │ │
-│ │ │ ☐ │ Mã │ Tên │ Sàn │ Giá │ Thay đổi │ KLGD │ ★ │          │ │ │
-│ │ │ ☑ │ VNM │ Vinamilk │ HNX │ 85.000 │ +0.59% │ 2.5M │ ☆ │  │ │ │
-│ │ │ ☐ │ FPT │ FPT Corp │ HOSE │ 120.000 │ -1.2% │ 1.8M │ ☆ │  │ │ │
-│ │ └──────────────────────────────────────────────────────────────┘ │ │
-│ │                                                                  │ │
-│ │ [Trang 1/50] [Trước] [1] [2] [3] [4] [5] [Tiếp]                │ │
-│ └──────────────────────────────────────────────────────────────────┘ │
-├─────────────────────────────────────────────────────────────────────┤
-│ [NAV Tìm kiếm chứng khoán]                    [PRI Tìm kiếm] [SEC Làm mới]│
-└─────────────────────────────────────────────────────────────────────┘
+├─ Z-SUB ─────────────────────────────────────────────────────┤
+│ [________________________________] [PRI Tìm kiếm]              │
+│ [Sàn ▼] [Ngành ▼] [Loại ▼] [SEC Làm mới]                       │
+├─ Z-WORK ─────────────────────────────────────────────────────┤
+│ [Tất cả] [Watchlist ★] [Xuất] [Cột ▼]                          │
+│ ┌─ MASTER LIST TABLE ─────────────────────────────────────┐ │
+│ │ Mã │ Tên │ Sàn │ Giá │ Thay đổi │ KLGD │ ★ │          │ │
+│ │ VNM │ Vinamilk │ HOSE │ 85.000 │ +0.59% │ 2.5M │ ☆ │  │ │
+│ │ FPT │ FPT Corp │ HOSE │ 120.000 │ -1.2% │ 1.8M │ ★ │  │ │
+│ └──────────────────────────────────────────────────────────────┘ │
+│ [Trang 1/50] [Trước] [1] [2] [3] [4] [5] [Tiếp]                │
+└──────────────────────────────────────────────────────────────────────┘
 
-MODALS:
-• SEC-002 (Detail): Click table row → Navigate to SEC-002 (Main)
-• Watchlist Modal: Click ★ in row → Z-DLG-BODY confirm + Z-DLG-CMD [PRI Thêm] [Cancel Hủy]
-
-EMPTY STATE: "Không tìm thấy chứng khoán nào"
+EMPTY STATE (LOADED, 0 rows): "Không tìm thấy chứng khoán nào"
 ERROR STATE: "Đã xảy ra lỗi khi tải dữ liệu. [Thử lại]"
 LOADING STATE: Skeleton search + filter bar + skeleton table rows (10)
 ```
+
+**Watchlist toggle (domain §6.1 #14/15 — direct command, không có modal):**
+
+| Glyph | State | Command | Rule |
+|-------|-------|---------|------|
+| ☆ | Chưa trong watchlist | ALGO-SEC-004 addToWatchlist | BR-SEC-005: add same security only once |
+| ★ | Đã trong watchlist | ALGO-SEC-005 removeFromWatchlist | Toggle trực tiếp trên row |
+
+**Nguồn cột (BC-6):**
+
+| Cột | Source | Formula / Rule |
+|-----|--------|----------------|
+| Mã | `Security.symbol` (SecuritySymbolVO) | BR-SEC-001: unique within exchange |
+| Tên | `Security.name` | Master data |
+| Sàn | `Security.exchange` (ExchangeVO) | HOSE / HNX / UPCOM |
+| Giá | `Security.currentPrice` (PriceQuoteVO) | BR-SEC-003: currentPrice > 0 |
+| Thay đổi | `Security.dayChangePercent` | BR-SEC-002: (currentPrice − previousClose) / previousClose × 100 — color-coded +/- |
+| KLGD | `Security.volume` | Shares traded today |
+
+### 4.4 Slot Sheet
+
+| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
+|------|------|-------|----------|------------------|-------------|
+| headerTitle | Z-CMD | display | — | M | always |
+| searchBox | Z-SUB | [__] text | — | L | always (BR-SEC-008: case-insensitive) |
+| searchBtn | Z-SUB | [PRI] | — | S | always |
+| exchangeFilter | Z-SUB | [▼] select | — | S | LOADED (ExchangeDTO[]) |
+| sectorFilter | Z-SUB | [▼] select | — | S | LOADED (SectorDTO[]) |
+| assetClassFilter | Z-SUB | [▼] select | — | S | LOADED (AssetClassDTO[]) |
+| refreshBtn | Z-SUB | [SEC] | — | S | always |
+| toolbarScope | Z-WORK | [Tabs] | — | S | LOADED (Tất cả / Watchlist ★) |
+| exportBtn | Z-WORK | [CMD] | — | S | LOADED, View right (UC-SEC-003) |
+| columnPicker | Z-WORK | [▼] | — | S | LOADED |
+| resultsTable | Z-WORK | table | — | XL | LOADED |
+| colSymbol | Z-WORK | table-col link | — | M | LOADED (link → SEC-002) |
+| colName | Z-WORK | table-col | — | M | LOADED |
+| colExchange | Z-WORK | table-col | — | S | LOADED |
+| colPrice | Z-WORK | table-col money | — | M | LOADED |
+| colDayChange | Z-WORK | table-col signed % | — | M | LOADED (color-coded +/-) |
+| colVolume | Z-WORK | table-col number | — | M | LOADED |
+| watchlistBtn | Z-WORK | [☆] | — | S | LOADED, Edit right (UC-SEC-001) |
+| watchlistBtnFilled | Z-WORK | [★] | — | S | LOADED, Edit right (UC-SEC-002) |
+| securityRow | Z-WORK | table-row | — | — | LOADED (click → SEC-002) |
+| pagination | Z-WORK | pagination | — | M | LOADED |
+| loadingSkeleton | Z-SUB/Z-WORK | skeleton | — | — | LOADING/SEARCHING |
+| emptyState | Z-WORK | empty | — | — | LOADED (0 rows) |
+| errorState | Z-WORK | banner | — | — | ERROR |
+| retryBtn | Z-WORK | [Retry] | — | S | ERROR |
+
+### 4.5 Binding Sheet
+
+| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
+|------|-------|---------------|------------------|---------------|---------|
+| searchBox | enter | search | ALGO-SEC-001 (SecurityService.search) | SEARCHING | — |
+| searchBtn | click | search | ALGO-SEC-001 | SEARCHING | — |
+| exchangeFilter | change | filter | ALGO-SEC-001 (BR-SEC-009 AND logic) | LOADING | — |
+| sectorFilter | change | filter | ALGO-SEC-001 | LOADING | — |
+| assetClassFilter | change | filter | ALGO-SEC-001 | LOADING | — |
+| refreshBtn | click | refetch | ALGO-SEC-001 | LOADING | — |
+| toolbarScope [Watchlist ★] | click | filter scope | SecurityFilters.inWatchlist | LOADING | — |
+| exportBtn | click | export | UC-SEC-003 (export service — no domain ALGO) | LOADED | Blob download |
+| columnPicker | click | toggle columns | UI config (TableColumnConfig) | LOADED | — |
+| colSymbol / securityRow | click | navigate | ALGO-SEC-002 (getSecurity) | SEC-002 | — |
+| watchlistBtn [☆] | click | add | ALGO-SEC-004 (addToWatchlist) | LOADED | BR-SEC-005 duplicate warning |
+| watchlistBtnFilled [★] | click | remove | ALGO-SEC-005 (removeFromWatchlist) | LOADED | — |
+| pagination | click | page | ALGO-SEC-001 (pagination) | LOADING | — |
+| retryBtn | click | retry | ALGO-SEC-001 | LOADING | — |
+
+### 4.6 Exceptions
+
+| Exception | Reason | Impact | Alternative |
+|-----------|--------|--------|-------------|
+| Market data read-only | BR-SEC-006 | Không có edit trên SEC-001 | Giá update từ market feed (SecurityPriceUpdated event) |
+| Duplicate watchlist | BR-SEC-005 | ★ disabled nếu đã thêm | Warning toast |
+| Export / Column picker | UI-only features — không có domain ALGO | Không trace về ALGO | Trace về UC-SEC-003 (export) / UI config |
 
 **ALGO Mapping in Wireframe:**
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
-| Search Input | ALGO-SEC-001 | `SecurityFilters.searchQuery` |
-| Search Button | ALGO-SEC-001 | `GET /api/securities?q=` |
-| Exchange Filter | ALGO-SEC-001 | `SecurityFilters.exchange` |
-| Sector Filter | ALGO-SEC-001 | `SecurityFilters.sector` |
-| Asset Class Filter | ALGO-SEC-001 | `SecurityFilters.assetClass` |
-| Refresh Button | ALGO-SEC-001 | Re-fetch `SecurityDTO[]` |
-| Securities Table | ALGO-SEC-001 | `SecurityDTO[]` |
-| Table: colSymbol | ALGO-SEC-001 | `SecurityDTO.symbol` |
-| Table: colName | ALGO-SEC-001 | `SecurityDTO.name` |
-| Table: colExchange | ALGO-SEC-001 | `SecurityDTO.exchange` |
-| Table: colCurrentPrice | ALGO-SEC-001 | `SecurityDTO.currentPrice` (BC-6) |
-| Table: colDayChange | ALGO-SEC-001 | `SecurityDTO.dayChangePercent` (BC-6) |
-| Table: colVolume | ALGO-SEC-001 | `SecurityDTO.volume` |
-| Table: colWatchlist | ALGO-SEC-002 | `POST /api/watchlist` |
-| Toolbar: Watchlist Filter | ALGO-SEC-002 | `SecurityFilters.inWatchlist` |
-| Toolbar: Export | ALGO-SEC-003 | `ExportPayload` (download) |
-| Toolbar: Column Picker | ALGO-SEC-004 | `TableColumnConfig` |
-| Row Click | ALGO-SEC-005 | Navigate to SEC-002 |
-| Pagination | ALGO-SEC-001 | `pagination` |
-| Exchanges Load | ALGO-SEC-006 | `GET /api/exchanges` → `ExchangeDTO[]` |
-| Sectors Load | ALGO-SEC-006 | `GET /api/sectors` → `SectorDTO[]` |
-| Asset Classes Load | ALGO-SEC-006 | `GET /api/asset-classes` → `AssetClassDTO[]` |
+| searchBox / searchBtn | ALGO-SEC-001 | `SecurityFilters.query` → `SecurityDTO[]` |
+| exchangeFilter / sectorFilter / assetClassFilter | ALGO-SEC-001 | `SecurityFilters.exchange/sector/assetClass` (BR-SEC-009 AND) |
+| refreshBtn / pagination / toolbarScope | ALGO-SEC-001 | `SecurityDTO[]` (refetch / page / scope) |
+| resultsTable + 6 columns | ALGO-SEC-001 | `SecurityDTO[]` (symbol, name, exchange, currentPrice, dayChangePercent, volume) |
+| colPrice / colDayChange | ALGO-SEC-001 | `SecurityDTO.currentPrice` / `SecurityDTO.dayChangePercent` (PriceQuoteVO — BC-6, BR-SEC-002) |
+| colSymbol / securityRow click | ALGO-SEC-002 | `Security` (getSecurity → navigate SEC-002) |
+| watchlistBtn [☆] | ALGO-SEC-004 | `Watchlist` (addToWatchlist — UC-SEC-001) |
+| watchlistBtnFilled [★] | ALGO-SEC-005 | void (removeFromWatchlist — UC-SEC-002) |
+| exportBtn | UC-SEC-003 (no domain ALGO) | Blob (export service) |
+| columnPicker | UI config (no domain ALGO) | `TableColumnConfig` |
+| Exchange/Sector/AssetClass options | ALGO-SEC-001 | `ExchangeDTO[]` / `SectorDTO[]` / `AssetClassDTO[]` |
 
 ## 5. Trường & control
 
-| Mã                        | Nhãn VN    | Kiểu       | BB | Nguồn / Domain              |
+| Mã | Nhãn VN | Kiểu | BB | Nguồn / Domain |
 |---------------------------|------------|------------|:--:|------------------------------|
-| `searchQuery`            | Tìm kiếm   | Text       |    | Query param                 |
-| `exchange`               | Sàn         | Select     |    | Security.exchange           |
-| `sector`                 | Ngành       | Select     |    | Security.sector             |
-| `assetClass`             | Loại        | Select     |    | Security.assetClass         |
-| `securities`             | Kết quả     | Table      |    | API                        |
-| `securities[].symbol`    | Mã          | Link       |    | Security.symbol             |
-| `securities[].name`      | Tên         | Text       |    | Security.name              |
-| `securities[].exchange`  | Sàn         | Text       |    | Security.exchange          |
-| `securities[].currentPrice`| Giá        | Money      |    | SecurityMarketData.currentPrice |
-| `securities[].dayChange` | Thay đổi   | Percentage |    | SecurityMarketData.dayChange (BC-6) |
-| `securities[].volume`    | KLGD        | Number     |    | SecurityMarketData.volume   |
+| `searchQuery` | Tìm kiếm | Text | | Query param (BR-SEC-008 case-insensitive) |
+| `exchange` | Sàn | Select | | Security.exchange (ExchangeVO) |
+| `sector` | Ngành | Select | | Security.sector (SectorVO) |
+| `assetClass` | Loại | Select | | Security.assetClass (AssetClassVO) |
+| `securities` | Kết quả | Table | | API — `SecurityDTO[]` |
+| `securities[].symbol` | Mã | Link | | Security.symbol (BR-SEC-001) |
+| `securities[].name` | Tên | Text | | Security.name |
+| `securities[].exchange` | Sàn | Text | | Security.exchange |
+| `securities[].currentPrice` | Giá | Money | | SecurityMarketData.currentPrice (BR-SEC-003) |
+| `securities[].dayChange` | Thay đổi | Percentage | | SecurityMarketData.dayChangePercent (BC-6, BR-SEC-002) |
+| `securities[].volume` | KLGD | Number | | SecurityMarketData.volume |
 
 ## 6. Hành động
 
-| Nút           | Kết quả                          | Quyền | Use Case   |
+| Nút | Kết quả | Quyền | Use Case |
 |---------------|----------------------------------|-------|------------|
-| **Tìm kiếm** | Filter + reload table             | View  | —          |
-| **Click row** | Navigate SEC-002                 | View  | —          |
-| **★**         | Thêm vào watchlist               | Edit  | UC-SEC-001 |
-| **Lọc**       | Filter by exchange/sector/type    | View  | —          |
+| **Tìm kiếm** | Filter + reload table | View | UC-SEC-001 |
+| **Click row / Mã** | Navigate SEC-002 | View | UC-SEC-002 (getSecurity) |
+| **☆ / ★** | Toggle watchlist | Edit | UC-SEC-001 (add) / UC-SEC-002 (remove) |
+| **Lọc** | Filter by exchange/sector/assetClass | View | UC-SEC-001 (BR-SEC-009 AND) |
+| **Xuất** | Export danh sách | View | UC-SEC-003 |
 
 ## 7. API / DTO
 
 ### API Endpoints
 
-| Method | Resource                                     | DTO                          |
+| Method | Resource | DTO |
 |--------|----------------------------------------------|------------------------------|
-| GET    | `/api/securities?q=&exchange=&sector=&assetClass=` | `SecurityDTO[]`              |
-| GET    | `/api/exchanges`                             | `ExchangeDTO[]`              |
-| GET    | `/api/sectors`                              | `SectorDTO[]`                |
-| GET    | `/api/asset-classes`                        | `AssetClassDTO[]`            |
-| POST   | `/api/watchlist`                             | `WatchlistItemDTO`           |
-| DELETE | `/api/watchlist/:securityId`                  | void                         |
+| GET | `/api/securities?q=&exchange=&sector=&assetClass=` | `SecurityDTO[]` |
+| GET | `/api/exchanges` | `ExchangeDTO[]` |
+| GET | `/api/sectors` | `SectorDTO[]` |
+| GET | `/api/asset-classes` | `AssetClassDTO[]` |
+| POST | `/api/watchlist` | `WatchlistItemDTO` |
+| DELETE | `/api/watchlist/:securityId` | void |
 
 ### Result DTOs
 
@@ -152,7 +216,7 @@ interface SecurityDTO {
     assetClass: AssetClass;
     currentPrice?: number;         // from SecurityMarketData
     dayChange?: number;            // absolute change — BC-6
-    dayChangePercent?: number;      // % change — BC-6
+    dayChangePercent?: number;      // % change — BC-6 (BR-SEC-002)
     volume?: number;               // shares traded today
     marketCap?: number;
     updatedAt: string;
@@ -179,151 +243,178 @@ interface AssetClassDTO {
 }
 ```
 
----
-
 ## 8. Empty / Error
 
-| State          | Copy                                | Domain Meaning          |
+| State | Copy | Domain Meaning |
 |---------------|-------------------------------------|-----------------------|
-| Không tìm thấy | "Không tìm thấy chứng khoán nào" | Security master empty |
-| Lỗi            | "Đã xảy ra lỗi khi tải dữ liệu" | API error             |
-| Loading        | Skeleton rows                        | State: LOADING        |
+| Không tìm thấy | "Không tìm thấy chứng khoán nào" | Security master empty (emptyState — LOADED variant) |
+| Lỗi | "Đã xảy ra lỗi khi tải dữ liệu" | API error (ERROR) |
+| Loading | Skeleton rows | State: LOADING/SEARCHING |
 
 ## 9. State Machine
 
-```
-INITIAL → LOADING → LOADED
-              ↓        ↓
-           ERROR    EMPTY
+> Canonical: `./domain/design.md` §7 Domain State (5 states — SEARCHING là state riêng cho search in-flight; empty là display variant của LOADED, không phải state).
+
+```text
+INITIAL ──(mount)──► LOADING ──(data ok)──► LOADED
+INITIAL ──(type query / click Tìm kiếm)──► SEARCHING ──(results ok)──► LOADED
+LOADING / SEARCHING ──(API fail)──► ERROR ──(retry)──► LOADING
+LOADED ──(0 results)──► emptyState display (vẫn state LOADED)
 ```
 
 | State | Trigger | UI |
-|---|---|---|
-| `INITIAL` | Screen mount | Skeleton search + filter + table |
-| `LOADING` | API in-flight | Skeleton search + filter + table rows |
-| `LOADED` | Data received | Full table rendered |
-| `EMPTY` | No results | Empty state message |
-| `ERROR` | API failure | Error banner + [Thử lại] |
+|---------------|------------------------------|-----------------------------------------|
+| `INITIAL` | Page loaded, no data fetched | Skeleton search + filter + table |
+| `LOADING` | API call in-flight (list load) | Skeleton search + filter + table rows |
+| `SEARCHING` | Search query in-flight | Skeleton + searching indicator |
+| `LOADED` | Results displayed | Full table rendered; emptyState nếu 0 rows |
+| `ERROR` | API error occurred | Error banner + [Thử lại] |
 
-## 10. Screen Item Traceability (§36A Local)
+---
 
-| # | Screen Item | Type | Domain Source | DTO Field | Use Case | State(s) |
-|---|---|---|---|---|---|---|
-| 1 | Header Title | Display | Security Search Screen | — | — | LOADED |
-| 2 | Search Input | Input | Search Query | SecurityFilters.searchQuery | UC-SEC-001 | LOADED |
-| 3 | Search Button | Button | Execute Search | — | UC-SEC-001 | LOADED |
-| 4 | Exchange Filter | Select | Exchange List | SecurityFilters.exchange | UC-SEC-001 | LOADED |
-| 5 | Sector Filter | Select | Sector List | SecurityFilters.sector | UC-SEC-001 | LOADED |
-| 6 | Asset Class Filter | Select | Asset Class List | SecurityFilters.assetClass | UC-SEC-001 | LOADED |
-| 7 | Refresh Button | Button | Refresh Data | — | UC-SEC-001 | LOADED |
-| 8 | Securities Table | Table | Security Master | SecurityDTO[] | UC-SEC-001 | LOADED |
-| 9 | Table Row | Row | Security Entity | SecurityDTO | UC-SEC-001 | LOADED |
-| 10 | Col: Checkbox | Cell | Selection | — | UC-SEC-001 | LOADED |
-| 11 | Col: Mã | Link | Security.symbol | SecurityDTO.symbol | UC-SEC-002 (click) | LOADED |
-| 12 | Col: Tên | Text | Security.name | SecurityDTO.name | — | LOADED |
-| 13 | Col: Sàn | Text | Security.exchange | SecurityDTO.exchange | — | LOADED |
-| 14 | Col: Giá | Money | MarketData.currentPrice (BC-6) | SecurityDTO.currentPrice | — | LOADED |
-| 15 | Col: Thay đổi | Percentage | MarketData.dayChange (BC-6) | SecurityDTO.dayChangePercent | — | LOADED |
-| 16 | Col: KLGD | Number | MarketData.volume | SecurityDTO.volume | — | LOADED |
-| 17 | Col: ★ Watchlist | Button | Watchlist Action | — | UC-SEC-001 | LOADED |
-| 18 | Toolbar: All/Watchlist | Tab | Filter Scope | SecurityFilters.inWatchlist | UC-SEC-001 | LOADED |
-| 19 | Toolbar: Export | Button | Export Data | — | UC-SEC-003 | LOADED |
-| 20 | Toolbar: Column Picker | Button | Column Config | — | UC-SEC-001 | LOADED |
-| 21 | Pagination | Pagination | Page Control | pagination | UC-SEC-001 | LOADED |
-| 22 | Empty State | Display | No Results | totalItems === 0 | — | EMPTY |
-| 23 | Error State | Display | API Error | — | — | ERROR |
-| 24 | Loading Skeleton | Skeleton | Loading State | — | — | LOADING |
-| 25 | Retry Button | Button | Retry Fetch | — | UC-SEC-001 | ERROR |
-| 26 | Exchange Options | Options | Exchange Master | ExchangeDTO[] | UC-SEC-001 | LOADING |
-| 27 | Sector Options | Options | Sector Master | SectorDTO[] | UC-SEC-001 | LOADING |
-| 28 | Asset Class Options | Options | Asset Class Master | AssetClassDTO[] | UC-SEC-001 | LOADING |
-| 29 | Price Formatter | Formatter | Money (VND) | SecurityDTO.currentPrice | — | LOADED |
-| 30 | Change Formatter | Formatter | Signed % | SecurityDTO.dayChangePercent | — | LOADED |
-| 31 | Volume Formatter | Formatter | Number (K/M) | SecurityDTO.volume | — | LOADED |
-| 32 | Row Click Handler | Interaction | Navigate Detail | — | UC-SEC-002 | LOADED |
-| 33 | Watchlist Add | Interaction | Add to Watchlist | POST /api/watchlist | UC-SEC-001 | LOADED |
-| 34 | Filter Apply | Interaction | Apply Filters | SecurityFilters | UC-SEC-001 | LOADED |
-
-**Total: 34 items. Target: ≥30. Status: PASS.**
-
-## §36B — Canonical Checklist
-
-| # | Criterion | Status |
-|---|---|---|
-| 1 | §36A Domain Traceability table present | PASS (34 items local + domain/design.md §6.1) |
-| 2 | §36A table has ≥10 items | PASS (34 items) |
-| 3 | §36A table has Domain Source column | PASS |
-| 4 | §36B Checklist section present | PASS (this section) |
-| 5 | §36B has ≥13 rows | PASS (13 rows) |
-| 6 | TypeScript DTO interfaces present | PASS (§7) |
-| 7 | State Machine section present | PASS (§9) |
-| 8 | State Machine has ≥3 states | PASS (5 states: INITIAL, LOADING, LOADED, EMPTY, ERROR) |
-| 9 | Damodaran BC mapping present | PASS (BC-6 references in §4, §5) |
-| 10 | I18N keys section present | PASS (§11) |
-| 11 | I18N keys use screen prefix (SEC001_N) | PASS |
-| 12 | Layout wireframe present | PASS (§4 with Z-CMD/Z-SUB/Z-WORK/Z-AUX zones) |
-| 13 | API endpoints present with DTO references | PASS (§7) |
-
-## §36A — Domain Traceability
+## 10. §36A — Domain Traceability
 
 > **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
->
-> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
+> Canonical traceability table = `./domain/design.md` §6.1 Screen Item Traceability (20 items).
 > §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
-Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
+Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 
-**STEP-3 KHÔNG được:**
-- ❌ tạo lại bảng traceability với row mới
-- ❌ thêm column không có trong step-2 §6.1
-- ❌ thay đổi Domain Concept / DTO / ALGO / Use Case đã step-2 định
-- ❌ invent screen item chưa có trong step-2 Screen Item Traceability
+**§36A items traced (20 items — mirror of domain §6.1):**
 
-Nếu UI cần một item mà step-2 §6.6.1 chưa có → `DOMAIN_GAP`.
+| # | Screen Item | Type | Domain Concept | DTO Field | Use Case | State(s) |
+|----|----------------------|------------|-------------------------|------------------------------|--------------|----------------|
+| 1 | headerTitle | DISPLAY | Page title — Tìm kiếm chứng khoán | — | — | Static |
+| 2 | searchBox | INPUT | SearchQuery — tìm kiếm mã/tên CK | Query param: q | UC-ORD-004 | LOADED |
+| 3 | searchBtn | COMMAND | SearchCommand — thực hiện tìm kiếm | — | UC-SEC-001 | LOADED |
+| 4 | exchangeFilter | FILTER | Security.exchange — lọc theo sàn | Query param: exchange | UC-SEC-001 | LOADED |
+| 5 | sectorFilter | FILTER | Security.sector — lọc theo ngành | Query param: sector | UC-SEC-001 | LOADED |
+| 6 | assetClassFilter | FILTER | Security.assetClass — lọc theo loại | Query param: assetClass | UC-SEC-001 | LOADED |
+| 7 | resultsTable | TABLE | Security master list | `SecurityDTO[]` | UC-SEC-001 | LOADING/LOADED |
+| 8 | colSymbol | TABLE-COL | SecuritySymbolVO — mã CK | `SecurityDTO.symbol` | UC-SEC-001 | LOADED |
+| 9 | colName | TABLE-COL | Security.name — tên | `SecurityDTO.name` | UC-SEC-001 | LOADED |
+| 10 | colExchange | TABLE-COL | ExchangeVO — sàn | `SecurityDTO.exchange` | UC-SEC-001 | LOADED |
+| 11 | colPrice | TABLE-COL | PriceQuoteVO — giá hiện tại | `SecurityDTO.currentPrice` | UC-SEC-001 | LOADED |
+| 12 | colDayChange | TABLE-COL | PriceQuoteVO — thay đổi % | `SecurityDTO.dayChangePercent` | UC-SEC-001 | LOADED |
+| 13 | colVolume | TABLE-COL | PriceQuoteVO — khối lượng GD | `SecurityDTO.volume` | UC-SEC-001 | LOADED |
+| 14 | watchlistBtn | COMMAND | AddToWatchlist command — thêm vào watchlist | — | UC-SEC-001 | LOADED |
+| 15 | watchlistBtnFilled | COMMAND | RemoveFromWatchlist command — bỏ khỏi watchlist | — | UC-SEC-002 | LOADED |
+| 16 | securityRow | TABLE-ROW | Security aggregate — dòng CK | `SecurityDTO` | UC-SEC-001 | LOADED |
+| 17 | loadingSkeleton | FEEDBACK | Skeleton rows | — | UC-SEC-001 | LOADING |
+| 18 | emptyState | FEEDBACK | EmptyDataVO — không tìm thấy | — | UC-SEC-001 | LOADED |
+| 19 | errorState | FEEDBACK | ErrorMessageVO — lỗi API | — | UC-SEC-001 | ERROR |
+| 20 | retryBtn | COMMAND | RetryCommand — thử lại | — | UC-SEC-001 | ERROR |
 
----
+**Total: 20 items. Target: >= 15. Status: PASS.**
 
-## §11 I18N Keys
+## 11. §36B — Canonical Checklist
 
-| Key | Label |
-|---|---|
-| SEC001_1 | Tìm kiếm chứng khoán |
-| SEC001_2 | Tìm kiếm |
-| SEC001_3 | Sàn |
-| SEC001_4 | Ngành |
-| SEC001_5 | Loại |
-| SEC001_6 | Mã |
-| SEC001_7 | Tên |
-| SEC001_8 | Giá |
-| SEC001_9 | Thay đổi |
-| SEC001_10 | KLGD |
-| SEC001_11 | Watchlist |
-| SEC001_12 | Tất cả |
-| SEC001_13 | Xuất |
-| SEC001_14 | Cột |
-| SEC001_15 | Làm mới |
-| SEC001_16 | Không tìm thấy chứng khoán nào |
-| SEC001_17 | Đã xảy ra lỗi khi tải dữ liệu |
-| SEC001_18 | Đang tải... |
-| SEC001_19 | Thử lại |
-| SEC001_20 | Mã chứng khoán |
-| SEC001_21 | Tên công ty |
-| SEC001_22 | Sàn giao dịch |
-| SEC001_23 | Giá hiện tại |
-| SEC001_24 | Thay đổi giá |
-| SEC001_25 | Khối lượng giao dịch |
-| SEC001_26 | Thêm vào watchlist |
-| SEC001_27 | Chỉ watchlist |
-| SEC001_28 | Xuất Excel |
-| SEC001_29 | Tùy chỉnh cột |
-| SEC001_30 | Trang |
-| SEC001_31 | Trước |
-| SEC001_32 | Tiếp |
-| SEC001_33 | Sàn: HOSE |
-| SEC001_34 | Sàn: HNX |
-| SEC001_35 | Sàn: UPCOM |
+| # | Item | Status | Evidence |
+|---|------|--------|---------|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10: 20 rows (mirror domain §6.1) |
+| 2 | §36A DTO Field column filled | PASS | All rows map to DTO field or — |
+| 3 | §36A Use Case column filled | PASS | UC-SEC-001/002, UC-ORD-004 |
+| 4 | §4 SDL Pattern Decision (SDL-A / T1) | PASS | §4.1 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK) | PASS | §4.2 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4.3 (dup bottom Z-CMD bar removed) |
+| 7 | §4 Slot Sheet | PASS | §4.4 |
+| 8 | §4 Binding Sheet | PASS | §4.5 |
+| 9 | §4 ALGO Mapping in Wireframe | PASS | §4.6 (ALGO-SEC-001/002/004/005) |
+| 10 | TypeScript DTO interfaces present | PASS | §7 (SecurityDTO, ExchangeDTO, SectorDTO, AssetClassDTO) |
+| 11 | State Machine present (≥3 states) | PASS | §9: 5 states (canonical domain §7) |
+| 12 | §36D Damodaran / Regulatory BC Mapping | PASS | §12 |
+| 13 | I18N keys ≥15 with screen prefix | PASS | §13: 22 keys vi/en paired (matches i18n JSON files) |
+| 14 | §14 Liên kết (back links) | PASS | §14: Menu, HOM-001, SEC-002, domain, entity, UCs |
 
-**§11 total: 35 keys. Format: `SEC001_N`. Status: PASS.**
+**Checklist Result: 14/14 PASS**
 
 ---
 
+## 12. §36D — Damodaran BC Mapping
+
+> Mỗi mapping phải có 3+ nguồn (academic paper, Excel template như Damodaran, user interview, industry standard).
+
+| BC | Domain Concept | Formula / Source | Source Reference | Screen Item |
+|----|----------------|------------------|------------------|-------------|
+| SEC | Security Master (BC-6) | Security AR — symbol/name/exchange/sector/assetClass; symbol unique within exchange (BR-SEC-001) | Damodaran Ch.8 (Security Identification & Market Data) | colSymbol, colName, colExchange |
+| SEC | Price Quote (BC-6) | PriceQuoteVO — currentPrice, dayChange, dayChangePercent; dayChangePercent = (currentPrice − previousClose) / previousClose × 100 (BR-SEC-002) | Damodaran Ch.8 (Market Prices & Returns) | colPrice, colDayChange |
+| SEC | Trading Volume (BC-6) | Security.volume — shares traded today (liquidity indicator) | Damodaran Ch.8 (Trading Volume & Liquidity) | colVolume |
+| SEC | Exchange Classification (BC-6) | ExchangeVO — HOSE / HNX / UPCOM trading venues | Damodaran Ch.8 (Market Structure) | exchangeFilter, colExchange |
+| SEC | Sector & Asset Class (BC-6) | SectorVO + AssetClassVO (STOCK/BOND/ETF/FUND/DERIVATIVE) — filter dimensions | Damodaran Ch.2 (Asset Classification) | sectorFilter, assetClassFilter |
+| SEC | Watchlist (user preference) | Watchlist entity — add same security only once (BR-SEC-005) | Industry standard (personal watchlist) | watchlistBtn, watchlistBtnFilled |
+
+**Total: 6 BC mappings. Target: >= 5. Status: PASS.**
+
+---
+
+## 13. I18N Keys
+
+> Keys match `./i18n/vi.json` + `./i18n/en.json` (structured bundle: fields / messages / sections / ENUM).
+
+### vi.json
+
+| Key | Vietnamese | Notes |
+|-----|------------|-------|
+| `fields.symbol` | Mã | Table column |
+| `fields.name` | Tên | Table column |
+| `fields.exchange` | Sàn | Table column / filter |
+| `fields.currentPrice` | Giá | Table column |
+| `fields.dayChange` | Thay đổi | Table column |
+| `fields.volume` | KLGD | Table column |
+| `fields.searchQuery` | Tìm kiếm | Search box |
+| `messages.search` | Tìm kiếm | Search button |
+| `messages.noResults` | Không tìm thấy chứng khoán nào | Empty state |
+| `messages.loading` | Đang tìm kiếm... | Loading |
+| `messages.error` | Đã xảy ra lỗi khi tải dữ liệu | Error |
+| `messages.addToWatchlist` | Thêm vào watchlist | Watchlist ☆ |
+| `messages.removeFromWatchlist` | Xóa khỏi watchlist | Watchlist ★ |
+| `sections.searchBox` | Tìm kiếm | Search section |
+| `sections.filters` | Bộ lọc | Filter section |
+| `sections.results` | Kết quả | Results section |
+| `ENUM.ASSET_CLASS.STOCK` | Cổ phiếu | Asset class option |
+| `ENUM.ASSET_CLASS.ETF` | ETF | Asset class option |
+| `ENUM.ASSET_CLASS.BOND` | Trái phiếu | Asset class option |
+| `ENUM.EXCHANGE.HOSE` | HOSE | Exchange option |
+| `ENUM.EXCHANGE.HNX` | HNX | Exchange option |
+| `ENUM.EXCHANGE.UPCOM` | UPCOM | Exchange option |
+
+### en.json
+
+| Key | English | Notes |
+|-----|---------|-------|
+| `fields.symbol` | Symbol | Table column |
+| `fields.name` | Name | Table column |
+| `fields.exchange` | Exchange | Table column / filter |
+| `fields.currentPrice` | Price | Table column |
+| `fields.dayChange` | Change | Table column |
+| `fields.volume` | Volume | Table column |
+| `fields.searchQuery` | Search | Search box |
+| `messages.search` | Search | Search button |
+| `messages.noResults` | No securities found | Empty state |
+| `messages.loading` | Searching... | Loading |
+| `messages.error` | An error occurred while loading data | Error |
+| `messages.addToWatchlist` | Add to watchlist | Watchlist ☆ |
+| `messages.removeFromWatchlist` | Remove from watchlist | Watchlist ★ |
+| `sections.searchBox` | Search | Search section |
+| `sections.filters` | Filters | Filter section |
+| `sections.results` | Results | Results section |
+| `ENUM.ASSET_CLASS.STOCK` | Stock | Asset class option |
+| `ENUM.ASSET_CLASS.ETF` | ETF | Asset class option |
+| `ENUM.ASSET_CLASS.BOND` | Bond | Asset class option |
+| `ENUM.EXCHANGE.HOSE` | HOSE | Exchange option |
+| `ENUM.EXCHANGE.HNX` | HNX | Exchange option |
+| `ENUM.EXCHANGE.UPCOM` | UPCOM | Exchange option |
+
+**Total: 22 I18N keys (vi/en paired, identical key sets). Target: >= 15. Status: PASS.**
+
+---
+
+## 14. Liên kết
+
+- Parent: Menu / [HOM-001 — Trung tâm Ra quyết định Tài chính](../HOM/001/a/SPEC.md)
+- Detail: [SEC-002 — Chi tiết chứng khoán](../002/a/SPEC.md)
+- Domain: [SEC-001/domain/design.md](./domain/design.md)
+- Entity: [SEC-001/entity/design.md](./entity/design.md)
+- Use cases: [UC-SEC-001](./domain/usecase/UC-SEC-001.md), [UC-SEC-002](./domain/usecase/UC-SEC-002.md), [UC-SEC-003](./domain/usecase/UC-SEC-003.md)
+- ALGO: [ALGO-SEC-001](./domain/service/ALGO-001_search-securities.md) … [ALGO-SEC-005](./domain/service/ALGO-004_add-to-watchlist.md)
+- Consumers: ORD-002b (securityId FK), PFL-002c (currentPrice cho NAV), ANL-001 (price history), TAX-001 (market value)

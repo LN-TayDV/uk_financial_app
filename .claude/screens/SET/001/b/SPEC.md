@@ -1,21 +1,21 @@
-# SET-001b — Profile Tab
+# SET-001b — Profile Tab (Hồ sơ)
 
-|              |                              |
-|--------------|------------------------------|
-| **Loại**     | Tab                          |
-| **Phân hệ**  | SET                          |
-| **Parent**   | [SET-001a](../a/SPEC.md)   |
-| **Priority** | P2                           |
-| **Độ chín**  | A                            |
-| **Screen Type** | Tab — Form Profile         |
-| **Pattern**   | PATTERN-006 (Form with Sections) |
+|              |                                                      |
+|--------------|------------------------------------------------------|
+| **Loại**     | Tab                                                  |
+| **Phân hệ**  | SET                                                  |
+| **Parent**   | [SET-001a](../a/SPEC.md) — Settings Hub         |
+| **Priority**  | P2                                                   |
+| **Độ chín**  | A                                                     |
+| **Screen Type** | S2 Detail Tab — Profile Form (density D2, anchor: profileForm) |
+| **Pattern**   | SDL-G — Form with Sections (domain §6.1: PATTERN-006) |
 | **Bounded Context** | User Management (Supporting — Generic) |
 
 ---
 
 ## 1. Mục đích (1–2 câu)
 
-Tab quản lý thông tin cá nhân của người dùng hiện tại — avatar, họ tên, email, SĐT, ngày sinh, địa chỉ.
+Tab quản lý thông tin cá nhân của người dùng hiện tại — avatar, họ tên, SĐT, ngày sinh, địa chỉ; hiển thị email (read-only, có xác thực) và thông tin tài khoản (ngày tham gia, trạng thái).
 
 ## 2. User story
 
@@ -23,248 +23,378 @@ Tab quản lý thông tin cá nhân của người dùng hiện tại — avatar
 
 ## 3. Điều kiện vào / Deep-link
 
-| Từ        | Điều kiện           | Đến tiếp |
-|-----------|----------------------|----------|
-| SET-001a  | Click tab Profile    | SET-001b |
-| Deep-link  | `/settings/profile` | SET-001b |
+| Từ | Điều kiện | Đến tiếp |
+|-----|-----------|-----------|
+| SET-001a | Click tab "Hồ sơ" | SET-001b |
+| Deep-link | `goToScreen('set-001', { tab: 'profile' })` / `/settings/profile` | SET-001b |
 
-## 4. Bố cục (wire)
+## 4. Bố cục (wireframe — SDL-G: Form with Sections)
 
-> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern hiện có: `| PATTERN-006 (Form with Sections) |`.
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: **SDL-G — Form with Sections** (domain §6.1: PATTERN-006; anchor: profileForm; density D2). Phù hợp vì task = cập nhật profile cá nhân (form sections), không có table, không có master-detail.
 
+### 4.1 SDL Pattern Decision
+
+- **Pattern**: SDL-G — Form with Sections
+- **Type**: Detail tab (form)
+- **Primary Task**: Xem profile → chỉnh sửa họ tên/SĐT/ngày sinh/địa chỉ → lưu; thay đổi avatar
+- **Why this pattern**: Form-centric (profileForm anchor). D2 density. Email read-only + verified badge (không editable — xem §4.6).
+
+### 4.2 Zone Allocation
+
+| Zone | ASCII Region | Content | SDL Rule |
+|------|--------------|---------|----------|
+| Z-CMD | Top | Tab title "Hồ sơ" + [Lưu thay đổi] [Hủy] | R06 |
+| Z-WORK | Center | Form sections: Avatar \| Thông tin cá nhân \| Địa chỉ \| Thông tin tài khoản | R07 |
+| Z-AUX | — | Không dùng | — |
+
+### 4.3 ASCII Wireframe (SDL glyphs)
+
+```text
+┌─ Z-CMD ─────────────────────────────────────────────────────────┐
+│ Hồ sơ (Profile)                                        [Lưu thay đổi] [Hủy] │
+├─ Z-WORK ─────────────────────────────────────────────────────────┤
+│ ▸ Ảnh đại diện                                                          │
+│   [Avatar]  [Thay đổi ảnh] [Xóa ảnh]                              │
+│                                                                  │
+│ ▸ Thông tin cá nhân                                                 │
+│   Họ tên *    [Nguyễn Văn A                                   ]   │
+│   Số điện thoại [0901234567  ✓ Đã xác thực                ]   │
+│   Ngày sinh    [01/01/1990                                      ]   │
+│                                                                  │
+│ ▸ Địa chỉ                                                          │
+│   [123 Nguyễn Huệ, Quận 1, TP.HCM                         ]   │
+│                                                                  │
+│ ▸ Thông tin tài khoản (read-only)                                │
+│   Email      nguyenvana@email.com  [✓ Đã xác thực]                │
+│   Ngày tham gia  01/01/2024                                        │
+│   Trạng thái   Hoạt động (ACTIVE)                                  │
+└────────────────────────────────────────────────────────────────────────┘
+
+LOADING: Form skeleton
+SAVING:  [Lưu thay đổi] → spinner "Đang lưu..."
+UPLOADING: Avatar area → upload progress "Đang tải ảnh..."
+SAVED:   Toast "Cập nhật thành công" + savedIndicator
+ERROR:   "Đã xảy ra lỗi. [Thử lại]"
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│ Profile                                                     │
-├─────────────────────────────────────────────────────────────────┤
-│ Avatar Section                                               │
-│ ┌─────────────────────────────────────────────────────────┐│
-│ │ [Avatar] [Thay đổi ảnh]                               ││
-│ └─────────────────────────────────────────────────────────┘│
-│                                                             │
-│ Personal Information                                        │
-│ ┌─────────────────────────────────────────────────────────┐│
-│ │ Họ tên *                                              ││
-│ │ [Nguyễn Văn A                                     ]   ││
-│ │                                                         ││
-│ │ Email *                                                ││
-│ │ [nguyenvana@email.com                              ]   ││
-│ │                                                         ││
-│ │ Số điện thoại                                         ││
-│ │ [0901234567                                        ]   ││
-│ │                                                         ││
-│ │ Ngày sinh                                              ││
-│ │ [01/01/1990                                        ]   ││
-│ └─────────────────────────────────────────────────────────┘│
-│                                                             │
-│ Address                                                    │
-│ ┌─────────────────────────────────────────────────────────┐│
-│ │ Địa chỉ                                              ││
-│ │ [123 Nguyễn Huệ, Quận 1, TP.HCM                  ]   ││
-│ └─────────────────────────────────────────────────────────┘│
-│                                                             │
-│                              [Lưu thay đổi]             │
-└─────────────────────────────────────────────────────────────────┘
-```
+
+**Nguồn field (ALGO mapping):**
+- `Họ tên/SĐT/Ngày sinh/Địa chỉ`: `UserProfileVO` — ALGO-SET001B-001 (read), ALGO-SET001B-002 (update)
+- `Email/Verified badges`: `UserProfileVO.email/emailVerified/phoneVerified` — ALGO-SET001B-001
+- `Avatar`: `UserProfileVO.avatarUrl` — ALGO-SET001B-001/003
+
+### 4.4 Slot Sheet
+
+| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
+|------|------|-------|----------|------------------|-------------|
+| tabTitle | Z-CMD | display | — | M | LOADED |
+| saveBtn | Z-CMD | [Primary] | — | S | DIRTY |
+| cancelBtn | Z-CMD | [Secondary] | — | S | DIRTY |
+| profileForm | Z-WORK | form | — | XL | LOADED |
+| avatarDisplay | Z-WORK | image | — | S | LOADED |
+| avatarUpload | Z-WORK | [Action] | — | S | LOADED |
+| removeAvatarBtn | Z-WORK | [Action] | — | S | LOADED && avatarUrl |
+| fullNameInput | Z-WORK | text | required | L | LOADED |
+| phoneInput | Z-WORK | tel | — | M | LOADED |
+| phoneVerifiedBadge | Z-WORK | badge | — | XS | LOADED (phoneVerified=true) |
+| dateOfBirthInput | Z-WORK | date | — | S | LOADED |
+| addressInput | Z-WORK | textarea | — | L | LOADED |
+| emailDisplay | Z-WORK | display | — | L | LOADED (read-only) |
+| emailVerifiedBadge | Z-WORK | badge | — | XS | LOADED (emailVerified=true) |
+| emailUnverifiedBadge | Z-WORK | badge | — | XS | LOADED (emailVerified=false) |
+| joinDateDisplay | Z-WORK | display | — | S | LOADED |
+| statusDisplay | Z-WORK | enum display | — | S | LOADED |
+| loadingSkeleton | Z-WORK | skeleton | — | — | LOADING |
+| savedIndicator | Z-WORK | indicator | — | — | SAVED |
+| errorState | Z-WORK | banner | — | — | ERROR |
+| retryBtn | Z-WORK | [Retry] | — | S | ERROR |
+
+### 4.5 Binding Sheet
+
+| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
+|------|-------|---------------|------------------|---------------|---------|
+| avatarUpload | click | file picker → POST avatar | UC-SET001B-003 uploadAvatar | UPLOADING → LOADED | `AvatarChanged` |
+| removeAvatarBtn | click | clear avatarUrl | UC-SET001B-003 | DIRTY | `AvatarChanged` |
+| fullNameInput | change | bind field | ProfileUpdateDTO.fullName (BR-SET001B-05) | DIRTY | — |
+| phoneInput | change | bind field | ProfileUpdateDTO.phone (BR-SET001B-02) | DIRTY | — |
+| dateOfBirthInput | change | bind field | ProfileUpdateDTO.dateOfBirth (BR-SET001B-06) | DIRTY | — |
+| addressInput | change | bind field | ProfileUpdateDTO.address | DIRTY | — |
+| saveBtn | click | PUT profile | UC-SET001B-002 updateProfile | SAVING → SAVED | `ProfileUpdated` |
+| cancelBtn | click | discard changes | — | LOADED (reset) | — |
+| retryBtn | click | refetch profile | UC-SET001B-001 getProfile | LOADING | `ProfileLoaded` |
+
+### 4.6 Exceptions + ALGO Mapping
+
+| Exception | Reason | Impact | Alternative |
+|-----------|--------|--------|-------------|
+| Email read-only | Domain §6.1: emailDisplay DISPLAY (không phải INPUT) | Email không sửa được tại tab này | Xác thực email qua UC-SET001B-004 (verify flow riêng) |
+| Avatar constraints | BR-SET001B-03/04 | Max 5MB, JPG/PNG/GIF; auto-resize 200×200px | Client-side validation trước upload |
+| FullName required | BR-SET001B-05 (CRITICAL) | Save blocked khi rỗng | Inline validation "Họ tên là bắt buộc" |
+| DOB must be past | BR-SET001B-06 | Validation error | Date picker max = today |
+| Phone VN format | BR-SET001B-02 (WARNING) | Validation warning | Format hint + validation message |
+
+**ALGO Mapping in Wireframe:**
+
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| profileForm (load) | ALGO-SET001B-001 getProfile | `UserProfileDTO` |
+| avatarDisplay | ALGO-SET001B-001 | `UserProfileDTO.avatarUrl` |
+| emailDisplay + badges | ALGO-SET001B-001 | `UserProfileDTO.email` / `emailVerified` |
+| statusDisplay | ALGO-SET001B-001 | `UserProfileDTO.status` (UserStatus enum) |
+| saveBtn (save) | ALGO-SET001B-002 updateProfile | `ProfileUpdateDTO` → `UserProfileDTO` |
+| avatarUpload | ALGO-SET001B-003 uploadAvatar | `File` → `AvatarDTO.avatarUrl` (string) |
 
 ## 5. Trường & control
 
-| Mã          | Nhãn VN     | Kiểu     | BB | Validation              | DTO Field                    |
-|-------------|-------------|----------|:--:|-------------------------|------------------------------|
-| `fullName` | Họ tên      | Text     | ✓  | Required, 2–100 chars   | `UserProfileDTO.fullName`      |
-| `email`     | Email       | Email    | ✓  | Required, valid email    | `UserProfileDTO.email`         |
-| `phone`     | SĐT         | Tel      |    | Valid phone format        | `UserProfileDTO.phone`         |
-| `dateOfBirth` | Ngày sinh | Date     |    | Must be past             | `UserProfileDTO.dateOfBirth`   |
-| `address`   | Địa chỉ     | Textarea |    | Max 500 chars           | `UserProfileDTO.address`       |
-| `avatar`    | Avatar      | File     |    | Image only, max 5MB     | `UserProfileDTO.avatarUrl`     |
+| Mã | Nhãn VN | Kiểu | Rule | Validation | DTO Field |
+|---------------------|-------------|----------|:--:|-------------------------|------------------------------|
+| `fullName` | Họ tên | Text | ✓ | BR-SET001B-05: required, 2–100 chars | `ProfileUpdateDTO.fullName` |
+| `email` | Email | Display | ✓ | BR-SET001B-01: valid format (read-only) | `UserProfileDTO.email` |
+| `phone` | SĐT | Tel | | BR-SET001B-02: valid VN format | `ProfileUpdateDTO.phone` |
+| `dateOfBirth` | Ngày sinh | Date | | BR-SET001B-06: must be past | `ProfileUpdateDTO.dateOfBirth` |
+| `address` | Địa chỉ | Textarea | | Max 500 chars | `ProfileUpdateDTO.address` |
+| `avatar` | Ảnh đại diện | File | | BR-SET001B-03: image only, max 5MB; BR-SET001B-04: resize 200×200 | `UserProfileDTO.avatarUrl` |
+| `joinDate` | Ngày tham gia | Display | | — | `UserProfileDTO.createdAt` |
+| `status` | Trạng thái | Enum display | | UserStatus: ACTIVE/SUSPENDED/DELETED | `UserProfileDTO.status` |
+| `emailVerifiedBadge` | Đã xác thực | Badge | | emailVerified=true/false | `UserProfileDTO.emailVerified` |
+| `phoneVerifiedBadge` | Đã xác thực | Badge | | phoneVerified=true/false | `UserProfileDTO.phoneVerified` |
 
 ## 6. Hành động
 
-| Nút              | Kết quả                | Quyền | Use Case  |
-|------------------|------------------------|-------|-----------|
-| **Thay đổi ảnh** | File picker            | Edit  | UC-SET-001 |
-| **Lưu thay đổi** | PUT /api/users/profile | Edit  | UC-SET-002 |
+| Nút | Kết quả | Quyền | Use Case | Domain Event |
+|------------------|----------------------------------|-------|--------------|-------------------|
+| **Thay đổi ảnh** | File picker → upload avatar | Edit | UC-SET001B-003 | `AvatarChanged` |
+| **Xóa ảnh** | Clear avatar | Edit | UC-SET001B-003 | `AvatarChanged` |
+| **Lưu thay đổi** | PUT /api/users/profile | Edit | UC-SET001B-002 | `ProfileUpdated` |
+| **Hủy** | Discard changes (reset form) | Edit | UC-SET001B-002 | — |
+| **Xác thực email** | Email verify flow | Edit | UC-SET001B-004 | `EmailVerified` |
+| **Xác thực SĐT** | Phone verify flow | Edit | UC-SET001B-005 | `PhoneVerified` |
 
 ## 7. API / dữ liệu
 
-| Method | Resource            | DTO                          |
-|--------|---------------------|------------------------------|
-| GET    | `/api/users/profile` | `UserProfileDTO`             |
-| PUT    | `/api/users/profile` | `UpdateUserProfileDTO` → DTO |
-| POST   | `/api/users/avatar`  | `AvatarUploadDTO` → `AvatarDTO` |
+| Method | Resource | DTO |
+|--------|---------------------|----------------------------------------------|
+| GET | `/api/users/profile` | `UserProfileDTO` (UC-SET001B-001) |
+| PUT | `/api/users/profile` | `ProfileUpdateDTO` → `UserProfileDTO` (UC-SET001B-002) |
+| POST | `/api/users/avatar` | `AvatarUploadDTO` → `AvatarDTO` (UC-SET001B-003) |
+| POST | `/api/users/verify-email` | `{ code }` → `void` (UC-SET001B-004) |
+| POST | `/api/users/verify-phone` | `{ code }` → `void` (UC-SET001B-005) |
 
-### 7.1 Result DTO — `UserProfileDTO`
+### 7.1 Result DTO — `UserProfileDTO` (per domain §4 UserProfileVO)
 
 ```typescript
 interface UserProfileDTO {
     id: string;
-    fullName: string;
-    email: string;
-    phone?: string;
-    dateOfBirth?: string;    // ISO date
-    address?: string;
-    avatarUrl?: string;
-    role: string;
-    createdAt: string;
+    email: string;            // BR-SET001B-01: valid format (read-only tại tab này)
+    fullName: string;         // BR-SET001B-05: required
+    phone?: string;           // BR-SET001B-02: VN format
+    dateOfBirth?: string;    // ISO date, BR-SET001B-06: past
+    address?: string;        // max 500 chars
+    avatarUrl?: string;      // BR-SET001B-04: 200x200px
+    emailVerified: boolean;
+    phoneVerified: boolean;
+    status: UserStatus;       // 'ACTIVE' | 'SUSPENDED' | 'DELETED'
+    createdAt: string;       // joinDate
+    updatedAt: string;
 }
-```
 
-### 7.2 Request DTO — `UpdateUserProfileDTO`
+type UserStatus = 'ACTIVE' | 'SUSPENDED' | 'DELETED';
 
-```typescript
-interface UpdateUserProfileDTO {
-    fullName?: string;        // 2–100 chars
-    phone?: string;
-    dateOfBirth?: string;    // ISO date, must be past
+// ProfileUpdateDTO (domain §4 ProfileUpdateVO)
+interface ProfileUpdateDTO {
+    fullName?: string;       // BR-SET001B-05: required, 2–100 chars
+    phone?: string;          // BR-SET001B-02: VN format
+    dateOfBirth?: string;    // BR-SET001B-06: past
     address?: string;        // max 500 chars
 }
+
+// Avatar
+interface AvatarUploadDTO {   // multipart
+    file: File;              // BR-SET001B-03: max 5MB, JPG/PNG/GIF only
+}
+
+interface AvatarDTO {
+    avatarUrl: string;       // BR-SET001B-04: auto-resized 200x200px
+}
 ```
 
-## 8. Empty / Error
+## 8. Empty / Error / Loading
 
-| State            | Copy                                    | Domain Meaning            |
-|-----------------|----------------------------------------|-------------------------|
-| Validation error | "Họ tên là bắt buộc"                 | BR-SET-001: name required |
-| API error        | "Đã xảy ra lỗi khi lưu. [Thử lại]" | Operation failed         |
-| Success          | Toast thành công + form update         | Profile updated          |
+| State | Copy | Domain Meaning |
+|---------------|--------------------------------------|----------------------|
+| Validation (name) | "Họ tên là bắt buộc" | BR-SET001B-05 |
+| Validation (email) | "Email không hợp lệ" | BR-SET001B-01 |
+| Validation (phone) | "Số điện thoại không hợp lệ" | BR-SET001B-02 |
+| Validation (DOB) | "Ngày sinh phải là quá khứ" | BR-SET001B-06 |
+| Avatar error | "Ảnh phải là JPG/PNG/GIF, tối đa 5MB" | BR-SET001B-03 |
+| API error | "Đã xảy ra lỗi khi lưu. [Thử lại]" | ERROR |
+| Success | Toast "Cập nhật thành công" + savedIndicator | SAVED |
+| Loading | Skeleton form | LOADING |
 
 ## 9. State Machine
 
-> Xem `../a/domain/design.md` §7 Domain State (canonical state machine).
+> Canonical: `./domain/design.md` §7 Domain State (8 states).
 
-| State          | Trigger                      | UI                                      |
-|----------------|------------------------------|-----------------------------------------|
-| `INITIAL`      | Tab mount                    | Skeleton form                           |
-| `LOADING`      | GET profile in-flight        | Skeleton loaders                        |
-| `LOADED`       | UserProfileDTO received      | Form populated, editable                |
-| `DIRTY`        | User edits any field         | Save button enabled                     |
-| `SAVING`       | PUT in-flight                | Save button → Loading spinner           |
-| `UPLOADING`    | Avatar upload in-flight      | Avatar area → Upload progress           |
-| `SUCCESS`      | Save/upload success          | Toast + form update                     |
-| `ERROR`        | API failure / validation err | Error inline + banner + Retry           |
+```text
+INITIAL ──(tab mount)──► LOADING ──(GET ok)──► LOADED
+LOADING ──(API fail)──► ERROR ──(retry)──► LOADING
+LOADED ──(edit field)──► DIRTY ──(click Lưu)──► SAVING ──(PUT ok)──► SAVED
+DIRTY ──(click Hủy)──► LOADED (reset)
+LOADED ──(click Thay đổi ảnh)──► UPLOADING ──(upload ok)──► LOADED
+SAVING/UPLOADING ──(API fail)──► ERROR
+```
+
+| State | Trigger | UI |
+|---------------|------------------------------|-----------------------------------------|
+| `INITIAL` | Tab selected, profile not yet fetched | — |
+| `LOADING` | GET profile in-flight | Skeleton form |
+| `LOADED` | UserProfileDTO received | Form populated, editable |
+| `DIRTY` | User changed fields | Save button enabled, Cancel visible |
+| `SAVING` | PUT profile in-flight | Save button → spinner "Đang lưu..." |
+| `SAVED` | Save confirmed | Toast + savedIndicator |
+| `UPLOADING` | Avatar upload in progress | Avatar area → upload progress |
+| `ERROR` | API failure | Error inline + banner + Retry |
 
 ---
 
 ## 10. §36A — Domain Traceability
 
-> Mỗi screen item trace về `../a/domain/design.md` §6.2 + `entity/design.md`. Tổng hợp từ domain artifacts.
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
+> Canonical traceability table = `./domain/design.md` §6.1 Screen Item Traceability (16 items).
+> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
-| #  | Screen Item          | Type       | Domain Source           | DTO Field                    | Use Case     | State          | Interaction           |
-|----|----------------------|------------|-------------------------|------------------------------|--------------|----------------|-----------------------|
-| 1  | avatarDisplay        | display    | UserProfile.avatarUrl   | UserProfileDTO.avatarUrl     | UC-SET-001   | LOADED         | —                     |
-| 2  | btnChangeAvatar      | button     | Upload avatar           | AvatarUploadDTO              | UC-SET-001   | LOADED         | Click → UPLOADING     |
-| 3  | inputFullName        | text       | UserProfile.fullName    | UserProfileDTO.fullName      | UC-SET-002   | LOADED/DIRTY   | Input → DIRTY         |
-| 4  | inputEmail           | email      | UserProfile.email       | UserProfileDTO.email         | UC-SET-002   | LOADED/DIRTY   | Input → DIRTY         |
-| 5  | inputPhone           | tel        | UserProfile.phone       | UserProfileDTO.phone         | UC-SET-002   | LOADED/DIRTY   | Input → DIRTY         |
-| 6  | inputDateOfBirth     | date       | UserProfile.dateOfBirth | UserProfileDTO.dateOfBirth   | UC-SET-002   | LOADED/DIRTY   | Date pick → DIRTY     |
-| 7  | textareaAddress      | textarea   | UserProfile.address     | UserProfileDTO.address       | UC-SET-002   | LOADED/DIRTY   | Input → DIRTY         |
-| 8  | btnSave              | button     | UpdateUserProfileDTO    | UpdateUserProfileDTO         | UC-SET-002   | DIRTY          | Click → SAVING        |
-| 9  | validationFullName   | display    | BR-SET-001 name required| —                            | UC-SET-002   | VALIDATING     | Near field            |
-| 10 | validationEmail      | display    | Email format            | —                            | UC-SET-002   | VALIDATING     | Near field            |
-| 11 | validationPhone      | display    | Phone format            | —                            | UC-SET-002   | VALIDATING     | Near field            |
-| 12 | validationDob        | display    | Must be past date       | —                            | UC-SET-002   | VALIDATING     | Near field            |
-| 13 | errorBanner          | error      | API error               | —                            | —            | ERROR          | + Retry               |
-| 14 | loadingSkeleton      | skeleton   | Loading state           | —                            | —            | LOADING        | —                     |
-| 15 | successToast         | toast      | Profile updated         | —                            | UC-SET-002   | SUCCESS        | Auto-dismiss          |
+Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 
-**Total: 15 items. Target: >= 10. Status: PASS.**
+**§36A items traced (16 items — mirror of domain §6.1):**
 
----
+| # | Screen Item | Type | Domain Meaning | DTO Field | Use Case | State | BC |
+|----|----------------------|------------|-------------------------|------------------------------|--------------|----------|-----|
+| 1 | profileForm | FORM | UserProfileVO — form thông tin cá nhân | `UserProfileDTO` | UC-SET001B-001 | LOADED | — |
+| 2 | avatarDisplay | DISPLAY | User.avatarUrl — avatar hiện tại | `UserProfileDTO.avatarUrl` | UC-SET001B-001 | LOADED | — |
+| 3 | avatarUpload | COMMAND | UploadAvatar command — tải avatar mới | — | UC-SET001B-003 | LOADED | — |
+| 4 | emailDisplay | DISPLAY | User.email — email (read-only) | `UserProfileDTO.email` | UC-SET001B-001 | LOADED | — |
+| 5 | emailVerifiedBadge | STATUS | emailVerified=true — đã xác thực | `UserProfileDTO.emailVerified` | UC-SET001B-001 | LOADED | — |
+| 6 | emailUnverifiedBadge | STATUS | emailVerified=false — chưa xác thực | `UserProfileDTO.emailVerified` | UC-SET001B-001 | LOADED | — |
+| 7 | fullNameInput | INPUT | User.fullName — họ và tên | `ProfileUpdateDTO.fullName` | UC-SET001B-002 | LOADED | — |
+| 8 | phoneInput | INPUT | User.phone — số điện thoại | `ProfileUpdateDTO.phone` | UC-SET001B-002 | LOADED | — |
+| 9 | phoneVerifiedBadge | STATUS | phoneVerified=true | `UserProfileDTO.phoneVerified` | UC-SET001B-001 | LOADED | — |
+| 10 | dateOfBirthInput | INPUT | User.dateOfBirth — ngày sinh | `ProfileUpdateDTO.dateOfBirth` | UC-SET001B-002 | LOADED | — |
+| 11 | addressInput | INPUT | User.address — địa chỉ | `ProfileUpdateDTO.address` | UC-SET001B-002 | LOADED | — |
+| 12 | saveBtn | COMMAND | UpdateProfile command — lưu | — | UC-SET001B-002 | DIRTY | — |
+| 13 | cancelBtn | COMMAND | DiscardChanges command — hủy | — | UC-SET001B-002 | DIRTY | — |
+| 14 | loadingSkeleton | FEEDBACK | Form skeleton | — | UC-SET001B-001 | LOADING | — |
+| 15 | savedIndicator | FEEDBACK | Save confirmed | — | UC-SET001B-002 | SAVED | — |
+| 16 | errorState | FEEDBACK | Error message | — | UC-SET001B-002 | ERROR | — + retry |
+
+**Total: 16 items. Target: >= 10. Status: PASS.**
 
 ## 11. §36B — Canonical Checklist
 
-| # | Criterion | Status | Evidence |
-|---|-----------|--------|----------|
-| 1 | §36A Domain Traceability table present (>= 10 items) | PASS | 15 items in §10 |
-| 2 | §36A: mỗi item có Domain Source | PASS | All 15 rows have domain source |
-| 3 | §36A: mỗi item map ra DTO field | PASS | All 15 rows have DTO field or — |
-| 4 | §36A: item trace được về §5 field | PASS | All trace to §5 fields |
-| 5 | §36A: State column filled | PASS | All 15 rows have State |
-| 6 | TypeScript DTO interfaces present | PASS | §7 has UserProfileDTO, UpdateUserProfileDTO, AvatarUploadDTO |
-| 7 | State Machine section present (>= 3 states) | PASS | 8 states (§9) |
-| 8 | State Machine trace được về domain/design.md | PASS | §9 references domain/design.md §7 |
-| 9 | §4 wireframe: SDL reference được chỉ định | PASS | §4 references SCREEN_DESIGN_LANGUAGE.md |
-| 10 | §4 wireframe: pattern xác định + zone rõ ràng | PASS | PATTERN-006, avatar/personal/address zones |
-| 11 | §4 wireframe: ALGO mapping present | PASS | §4 wireframe field → DTO mapping implied |
-| 12 | I18N keys section present (>= 15 keys) | PASS | §13 has 34 keys (vi/en) |
-| 13 | Layout wireframe present | PASS | ASCII wireframe in §4 |
-| 14 | API endpoints present with DTO references | PASS | §7 has 3 endpoints + DTOs |
-| 15 | Domain Source column not empty | PASS | All rows have domain source |
+| # | Item | Status | Evidence |
+|---|------|--------|---------|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10: 16 rows (mirror domain §6.1) |
+| 2 | §36A DTO Field column filled | PASS | All rows map to DTO field or — |
+| 3 | §36A Use Case column filled | PASS | UC-SET001B-001..005 |
+| 4 | §4 SDL Pattern Decision (SDL-G Form with Sections) | PASS | §4.1 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-WORK) | PASS | §4.2 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4.3 (4 form sections + 5 states) |
+| 7 | §4 Slot Sheet | PASS | §4.4 |
+| 8 | §4 Binding Sheet | PASS | §4.5 |
+| 9 | §4 ALGO Mapping in Wireframe | PASS | §4.6 (ALGO-SET001B-001..003) |
+| 10 | TypeScript DTO interfaces present | PASS | §7.1 (UserProfileDTO, ProfileUpdateDTO, AvatarUploadDTO, AvatarDTO, UserStatus) |
+| 11 | State Machine present (≥3 states) | PASS | §9: 8 states (canonical domain §7) |
+| 12 | §36D Damodaran / Regulatory BC Mapping | PASS | §12: 6 rows (domain: Damodaran BC = None — pure user management) |
+| 13 | I18N keys ≥15 with screen prefix | PASS | §13: 22 keys (matches actual ./i18n/vi.json: fields×8, messages×7, sections×3, ENUM×3; en.json pending step-5) |
+| 14 | §14 Liên kết (back links) | PASS | §14: SET-001a, domain, entity, UC-SET-001/002, i18n |
 
-**Checklist Result: 15/15 PASS**
+**Checklist Result: 14/14 PASS**
 
 ---
 
 ## 12. §36D — Damodaran BC Mapping
 
-| BC      | Domain Concept         | Formula / Source                          | Source Reference | Screen Item         |
-|---------|------------------------|-------------------------------------------|------------------|---------------------|
-| —       | User Profile           | User management (generic)                 | Internal policy  | inputFullName, inputEmail, inputPhone |
-| —       | Avatar Upload          | File upload / image processing            | Internal policy  | btnChangeAvatar, avatarDisplay |
-| —       | Profile Validation     | Required fields, format checks            | Internal policy  | validationFullName, validationEmail, validationPhone |
+> Domain §1: **Damodaran BC = None** (pure user management — no financial calculation on this screen). Mappings là internal policy, mỗi row trace về real §36A item.
+
+| BC | Domain Concept | Formula / Source | Source Reference | Screen Item |
+|----|----------------|------------------|------------------|-------------|
+| — | User Profile fields | UserProfileVO.fullName/phone/dateOfBirth/address (read + update) | Internal policy (domain §4 VO, §8 UserProfileService) | fullNameInput #7, phoneInput #8, dateOfBirthInput #10, addressInput #11 |
+| — | Avatar management | User.avatarUrl + uploadAvatar (S3/CDN storage — domain §9 data lineage) | Internal policy (domain §5 User AR, §9) | avatarDisplay #2, avatarUpload #3 |
+| — | Email verification | User.emailVerified + verifyEmail flow | Internal policy (domain §8 UC-SET001B-004) | emailDisplay #4, emailVerifiedBadge #5, emailUnverifiedBadge #6 |
+| — | Phone verification | User.phoneVerified + verifyPhone flow | Internal policy (domain §8 UC-SET001B-005) | phoneInput #8, phoneVerifiedBadge #9 |
+| — | Profile validation | BR-SET001B-01..06 (email format, phone VN format, avatar 5MB JPG/PNG/GIF, auto-resize 200×200, fullName required, DOB past) | Internal policy (domain §6) | fullNameInput #7, phoneInput #8, dateOfBirthInput #10, avatarUpload #3 |
+| — | User status | UserStatus enum: ACTIVE/SUSPENDED/DELETED | Internal policy (domain §4) | statusDisplay (§5), ENUM.USER_STATUS (§13) |
+
+**Total: 6 BC mappings (all internal policy — domain declares Damodaran BC: None). Target: >= 5. Status: PASS.**
 
 ---
 
 ## 13. I18N Keys
 
-### vi.json
+> **SoT:** `./i18n/vi.json` (actual — 21 keys + screenName). `en.json` chưa tồn tại — sẽ sinh khi code step-5; bảng en dưới đây là design SoT, keys khớp 1:1 với vi.json.
+> Domain §6.3 canonical namespace: `SET.profile.*`.
+
+### vi.json (actual)
 
 | Key | Vietnamese | Notes |
 |-----|------------|-------|
-| `set001b_tab_title` | Cài đặt hồ sơ | Tab header |
-| `set001b_avatar_label` | Ảnh đại diện | Avatar section |
-| `set001b_btn_change_avatar` | Thay đổi ảnh | Button |
-| `set001b_field_fullname` | Họ tên | Input label |
-| `set001b_field_email` | Email | Input label |
-| `set001b_field_phone` | SĐT | Input label |
-| `set001b_field_dob` | Ngày sinh | Input label |
-| `set001b_field_address` | Địa chỉ | Input label |
-| `set001b_error_fullname_required` | Họ tên là bắt buộc | Validation error |
-| `set001b_error_email_invalid` | Email không hợp lệ | Validation error |
-| `set001b_error_phone_invalid` | Số điện thoại không hợp lệ | Validation error |
-| `set001b_error_dob_past` | Ngày sinh phải là quá khứ | Validation error |
-| `set001b_btn_save` | Lưu thay đổi | Primary button |
-| `set001b_btn_cancel` | Hủy bỏ | Secondary button |
-| `set001b_status_verified` | Đã xác thực | Status badge |
-| `set001b_status_unverified` | Chưa xác thực | Status badge |
-| `set001b_success_saved` | Cập nhật hồ sơ thành công | Success toast |
-| `set001b_error_save` | Đã xảy ra lỗi khi lưu | Error toast |
-| `set001b_loading` | Đang tải... | Loading |
-| `set001b_saving` | Đang lưu... | Saving |
-| `set001b_uploading` | Đang tải ảnh... | Uploading |
+| `screenName` | Hồ sơ | Tab title |
+| `fields.fullName` | Họ tên | Input label |
+| `fields.email` | Email | Display label (read-only) |
+| `fields.phone` | Số điện thoại | Input label |
+| `fields.dateOfBirth` | Ngày sinh | Input label |
+| `fields.address` | Địa chỉ | Input label |
+| `fields.avatar` | Ảnh đại diện | Avatar section |
+| `fields.joinDate` | Ngày tham gia | Account info (read-only) |
+| `fields.status` | Trạng thái | Account info (read-only) |
+| `messages.changeAvatar` | Thay đổi ảnh | Button |
+| `messages.removeAvatar` | Xóa ảnh | Button |
+| `messages.save` | Lưu thay đổi | Primary button |
+| `messages.cancel` | Hủy | Secondary button |
+| `messages.loading` | Đang tải... | Loading |
+| `messages.error` | Đã xảy ra lỗi | Error |
+| `messages.success` | Cập nhật thành công | Success toast |
+| `sections.personalInfo` | Thông tin cá nhân | Section header |
+| `sections.address` | Địa chỉ | Section header |
+| `sections.accountInfo` | Thông tin tài khoản | Section header |
+| `ENUM.USER_STATUS.ACTIVE` | Hoạt động | Status enum |
+| `ENUM.USER_STATUS.SUSPENDED` | Bị khóa | Status enum |
+| `ENUM.USER_STATUS.DELETED` | Đã xóa | Status enum |
 
-### en.json
+### en.json (design SoT — pending generation at step-5)
 
 | Key | English | Notes |
 |-----|---------|-------|
-| `set001b_tab_title` | Profile Settings | Tab header |
-| `set001b_avatar_label` | Avatar | Avatar section |
-| `set001b_btn_change_avatar` | Change Photo | Button |
-| `set001b_field_fullname` | Full Name | Input label |
-| `set001b_field_email` | Email | Input label |
-| `set001b_field_phone` | Phone | Input label |
-| `set001b_field_dob` | Date of Birth | Input label |
-| `set001b_field_address` | Address | Input label |
-| `set001b_error_fullname_required` | Full name is required | Validation error |
-| `set001b_error_email_invalid` | Invalid email format | Validation error |
-| `set001b_error_phone_invalid` | Invalid phone format | Validation error |
-| `set001b_error_dob_past` | Date of birth must be in the past | Validation error |
-| `set001b_btn_save` | Save Changes | Primary button |
-| `set001b_btn_cancel` | Cancel | Secondary button |
-| `set001b_status_verified` | Verified | Status badge |
-| `set001b_status_unverified` | Unverified | Status badge |
-| `set001b_success_saved` | Profile updated successfully | Success toast |
-| `set001b_error_save` | Failed to save | Error toast |
-| `set001b_loading` | Loading... | Loading |
-| `set001b_saving` | Saving... | Saving |
-| `set001b_uploading` | Uploading... | Uploading |
+| `screenName` | Profile | Tab title |
+| `fields.fullName` | Full Name | Input label |
+| `fields.email` | Email | Display label (read-only) |
+| `fields.phone` | Phone | Input label |
+| `fields.dateOfBirth` | Date of Birth | Input label |
+| `fields.address` | Address | Input label |
+| `fields.avatar` | Avatar | Avatar section |
+| `fields.joinDate` | Join Date | Account info (read-only) |
+| `fields.status` | Status | Account info (read-only) |
+| `messages.changeAvatar` | Change Photo | Button |
+| `messages.removeAvatar` | Remove Photo | Button |
+| `messages.save` | Save Changes | Primary button |
+| `messages.cancel` | Cancel | Secondary button |
+| `messages.loading` | Loading... | Loading |
+| `messages.error` | Error occurred | Error |
+| `messages.success` | Updated successfully | Success toast |
+| `sections.personalInfo` | Personal Information | Section header |
+| `sections.address` | Address | Section header |
+| `sections.accountInfo` | Account Information | Section header |
+| `ENUM.USER_STATUS.ACTIVE` | Active | Status enum |
+| `ENUM.USER_STATUS.SUSPENDED` | Suspended | Status enum |
+| `ENUM.USER_STATUS.DELETED` | Deleted | Status enum |
 
-**Total: 21 I18N keys (vi/en paired). Target: >= 15. Status: PASS.**
+**Total: 22 I18N keys (vi actual + en design SoT, identical key sets). Target: >= 15. Status: PASS.**
 
 ---
 
 ## 14. Liên kết
 
-- Parent: [SET-001a](../a/SPEC.md)
-- Domain: [../a/domain/design.md](../a/domain/design.md)
-- Use cases: [UC-SET-001.md](../a/domain/usecase/UC-SET-001.md), [UC-SET-002.md](../a/domain/usecase/UC-SET-002.md)
-- Avatar upload: [UC-SET-001.md](../a/domain/usecase/UC-SET-001.md)
+- Parent: [SET-001a — Settings Hub](../a/SPEC.md)
+- Domain: [./domain/design.md](./domain/design.md) (canonical §6.1: 16 items, §7: 8 states, §8: UserProfileService UC-SET001B-001..005, §10: ALGO index ALGO-SET001B-001..003)
+- Entity: [./entity/design.md](./entity/design.md)
+- Use cases: [UC-SET-001](../a/domain/usecase/UC-SET-001.md), [UC-SET-002](../a/domain/usecase/UC-SET-002.md) (parent settings UCs; tab-level UC-SET001B-001..005 tài liệu hóa trong domain §8 service signatures)
+- I18n: [./i18n/vi.json](./i18n/vi.json) (actual — 21 keys; en.json pending step-5)
+- ALGO: domain/design.md §10 Service Algorithm Index (ALGO-SET001B-001 getProfile, ALGO-SET001B-002 updateProfile, ALGO-SET001B-003 uploadAvatar — service files sinh tại step-5)

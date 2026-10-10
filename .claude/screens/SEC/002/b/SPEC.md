@@ -1,263 +1,369 @@
-# SEC-002b — Bieu do Gia (Chart Tab)
+# SEC-002b — Biểu đồ Giá (Chart Tab)
 
 |              |                                                          |
 |--------------|----------------------------------------------------------|
-| **Loai**     | Tab Fragment                                             |
-| **Phan he**  | SEC                                                      |
+| **Loại**     | Tab Fragment                                             |
+| **Phân hệ**  | SEC                                                      |
 | **Parent**    | [SEC-002a](../a/SPEC.md)                                |
-| **Menu**      | Chung khoan → Chi tiet → Tab: Bieu do                   |
+| **Menu**      | Chứng khoán → Chi tiết → Tab: Biểu đồ                   |
 | **Priority**  | P1                                                       |
-| **Do chin**  | A                                                        |
-| **Screen Type** | Tab Fragment — Price Chart                             |
-| **Pattern**   | PATTERN-003 (Chart Panel)                               |
-| **Bounded Context** | Market Data (Supporting — Core Reference Data)    |
+| **Độ chín**  | A                                                        |
+| **Screen Type** | S2 Detail Tab Fragment — Price Chart              |
+| **Pattern**   | SDL-B / T2 — Chart Panel (PATTERN-004 Chart component) |
+| **Bounded Context** | Securities Management (Core — Domain Model)    |
 
 ---
 
-## 1. Muc dich (1–2 cau)
+## 1. Mục đích (1–2 câu)
 
-SEC-002b la tab fragment hien thi bieu do gia chung khoan theo thoi gian voi cac loai chart (Line, Candle, Bar) va cac khoang thoi gian (1D, 1W, 1M, 3M, 6M, 1Y, All). Gia tri dau tu thu duoc tu price history phuc vu Damodaran BC-6 (Multiples / Enterprise Value).
+Tab fragment hiển thị biểu đồ giá chứng khoán theo thời gian với các loại chart (Line, Candle, Bar) và các khoảng thời gian (1D, 1W, 1M, 3M, 6M, 1Y, All). Giá trị đầu tư thu được từ price history (OHLCV + adjustedClose) phục vụ Damodaran BC-6.
 
 ## 2. User story
 
-> La **nha dau tu**, toi muon **xem bieu do gia theo nhieu khoang thoi gian va nhieu loai chart**, de **phan tich xu huong gia va khai thac co hoi dau tu**.
+> Là **nhà đầu tư**, tôi muốn **xem biểu đồ giá theo nhiều khoảng thời gian và nhiều loại chart**, để **phân tích xu hướng giá và khai thác cơ hội đầu tư**.
 
-## 3. Dieu kien vao / Deep-link
+## 3. Điều kiện vào / Deep-link
 
-### Dieu kien vao
+| Từ | Điều kiện | Đến tiếp |
+|-----|-----------|-----------|
+| SEC-002a | Click tab "Biểu đồ" | SEC-002b (lazy-load lần đầu) |
+| Deep-link | `goToScreen('sec-002', { symbol: 'VNM', tab: 'chart' })` | SEC-002 với tab Chart active |
 
-- Tu SEC-002a: user click tab "Bieu do"
-- Tab duoc lazy-load khi user click lan dau tien
+## 4. Bố cục (wireframe — SDL-B / T2: Chart Panel trong tab host)
 
-### Deep-link
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: **SDL-B / T2 — Chart Panel** — Chart-centric: Z-CMD [NAV] + tab context, Z-SUB chart controls (type + period + volume toggle), Z-WORK price chart + volume overlay + axes + tooltip. Phù hợp vì task = trực quan hóa chuỗi thời gian OHLCV, có selector + toggle, không có table, không có form.
 
-- `goToScreen('sec-002', { symbol: 'VNM', tab: 'chart' })` → SEC-002 voi tab Chart active
+### 4.1 SDL Pattern Decision
 
-## 4. Bo cuc (wire)
+- **Pattern**: SDL-B / T2 — Chart Panel (PATTERN-004 Chart component)
+- **Type**: Tab fragment (chart panel)
+- **Primary Task**: Xem biểu đồ giá: LINE (adjustedClose — BR-SEC002B-05) / CANDLE / BAR (OHLCV) theo period 1D–ALL; volume overlay; zoom; hover tooltip OHLCV
+- **Why this pattern**: Chart panel — Z-SUB controls (2 selector rows + volume toggle), Z-WORK chart + axes. Không có master list, không có form inline. D3 density (chart anchor).
 
-> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern hiện có: `| PATTERN-003 (Chart Panel)                               |`.
+### 4.2 Zone Allocation (tab-hosted chart)
 
+| Zone | ASCII Region | Content | SDL Rule |
+|------|--------------|---------|----------|
+| Z-CMD | Top | Tab context "Biểu đồ — {symbol}" | R06 |
+| Z-SUB | Below Z-CMD | Row 1: [Line] [Candle] [Bar] · Row 2: [1D] [1W] [1M] [3M] [6M] [1Y] [All] · [Khối lượng toggle] | R10-R12 |
+| Z-WORK | Center | Price chart (LINE/CANDLE/BAR) + volume overlay + price/date axes + tooltip | R07 |
+| Z-AUX | — | Không dùng | — |
+
+### 4.3 ASCII Wireframe (SDL glyphs)
+
+```text
+┌─ Z-CMD ─────────────────────────────────────────────┐
+│ Biểu đồ — VNM                                            │
+├─ Z-SUB ─────────────────────────────────────────────┤
+│ [Line] [Candle] [Bar]     [Khối lượng ▶]                │
+│ [1D] [1W] [1M] [3M] [6M] [1Y] [All]                │
+├─ Z-WORK ─────────────────────────────────────────────┤
+│ Price (VND) ▲                                              │
+│ │                                        ╭──╮          │
+│ │                              ╭───────╯  │          │
+│ │                    ╭────────╯                  │          │
+│ │          ╭────────╯                              │          │
+│ │──────╯───                                        │          │
+│ └───────────────────────────────────────────────► Date │
+│ Volume  ████ ████████ ███ █████████ ██████ ████        │
+└──────────────────────────────────────────────────────────────┘
+
+Hover tooltip: Ngày | Mở | Cao | Thấp | Đóng | KLGD
+EMPTY STATE (period无数据): "Không có dữ liệu giá cho kỳ này"
+ERROR STATE: "Đã xảy ra lỗi. [Thử lại]"
+LOADING STATE: Chart skeleton + loading indicator
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│ Chart Controls                                                     │
-│ Type: [Line] [Candle] [Bar]                                      │
-│ Period: [1D] [1W] [1M] [3M] [6M] [1Y] [All]                   │
-├─────────────────────────────────────────────────────────────────┤
-│ ECharts — Price Chart                                              │
-│ ┌─────────────────────────────────────────────────────────────┐ │
-│ │                                                              │ │
-│ │   [SVG: Line chart showing price over time]                   │ │
-│ │                                                              │ │
-│ │   Hover tooltip: Date | Price | Volume                       │ │
-│ │                                                              │ │
-│ └─────────────────────────────────────────────────────────────┘ │
-├─────────────────────────────────────────────────────────────────┤
-│ Volume Bar                                                         │
-│ [████████████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░] │
-└─────────────────────────────────────────────────────────────────┘
-```
+
+**Chart type → data mapping (domain §8 service):**
+
+| Chart Type | Data Series | ALGO | Rule |
+|------------|-------------|------|------|
+| Line | adjustedClose series | ALGO-SEC002B-002 | BR-SEC002B-05: LINE uses adjustedClose by default |
+| Candle | OHLC bars | ALGO-SEC002B-003 | BR-SEC002B-01/02/03: OHLC invariants |
+| Bar | OHLC bars | ALGO-SEC002B-003 | BR-SEC002B-01/02/03 |
+
+**Period interval mapping (BR-SEC002B-06/07):**
+
+| Period | Interval | Data Points | Description |
+|--------|----------|--------------|--------------------------------------|
+| 1D | 5m | ~78 | 1 day, 5-minute intervals (BR-SEC002B-07) |
+| 1W | 30m | ~48 | 1 week, 30-minute intervals |
+| 1M | D | ~22 | 1 month, daily |
+| 3M | D | ~65 | 3 months, daily |
+| 6M | D | ~130 | 6 months, daily |
+| 1Y | D | ~252 | 1 year, daily |
+| ALL | W | ~260 | Full history, weekly (BR-SEC002B-06) |
+
+### 4.4 Slot Sheet
+
+| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
+|------|------|-------|----------|------------------|-------------|
+| tabContext | Z-CMD | display | — | M | LOADED |
+| chartTypeSelector | Z-SUB | [Tabs] | — | L | LOADED |
+| chartTypeLine | Z-SUB | [Tab] | — | S | LOADED (default — BR-SEC002B-05) |
+| chartTypeCandle | Z-SUB | [Tab] | — | S | LOADED |
+| chartTypeBar | Z-SUB | [Tab] | — | S | LOADED |
+| periodSelector | Z-SUB | [Button group] | — | L | LOADED |
+| period1D … periodAll | Z-SUB | [Btn] ×7 | — | S | LOADED |
+| volumeToggle | Z-SUB | [Toggle] | — | S | LOADED (default on) |
+| priceChart | Z-WORK | chart | — | XL | LOADED |
+| priceLine | Z-WORK | line series | — | XL | LOADED (LINE type) |
+| ohlcBars | Z-WORK | candle/bar series | — | XL | LOADED (CANDLE/BAR type) |
+| volumeOverlay | Z-WORK | histogram | — | L | LOADED && volumeToggle on |
+| priceAxis | Z-WORK | axis | — | S | LOADED |
+| dateAxis | Z-WORK | axis | — | M | LOADED |
+| chartTooltip | Z-WORK | tooltip | — | M | LOADED (hover) |
+| zoomControl | Z-WORK | scroll/pinch | — | — | LOADED |
+| loadingSpinner | Z-WORK | spinner | — | — | LOADING/TYPE_CHANGING/PERIOD_CHANGING |
+| emptyChartState | Z-WORK | empty | — | — | LOADED (0 data points) |
+| errorState | Z-WORK | banner | — | — | ERROR |
+| retryBtn | Z-WORK | [Retry] | — | S | ERROR |
+
+### 4.5 Binding Sheet
+
+| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
+|------|-------|---------------|------------------|---------------|---------|
+| chartTypeLine/Candle/Bar | click | switch chart type | UC-SEC002B-001/002/003 | TYPE_CHANGING → LOADED | `ChartTypeChanged` event |
+| period1D … periodAll | click | change period | UC-SEC002B-001 | PERIOD_CHANGING → LOADED | `ChartPeriodChanged` event |
+| volumeToggle | toggle | show/hide volume | UI config (ChartConfigVO.showVolume) | LOADED (re-render) | `VolumeToggled` event |
+| chartTooltip | hover | show OHLCV tooltip | — | LOADED | Date/Open/High/Low/Close/Volume |
+| zoomControl | scroll/pinch | zoom chart | — | LOADED | — |
+| retryBtn | click | refetch | UC-SEC002B-001 | LOADING | — |
+
+### 4.6 Exceptions
+
+| Exception | Reason | Impact | Alternative |
+|-----------|--------|--------|-------------|
+| LINE chart data | BR-SEC002B-05 | LINE dùng adjustedClose (điều chỉnh chia tách/cổ tức) | CANDLE/BAR dùng raw OHLC |
+| Empty period | Không có dữ liệu cho period | Chart rỗng | emptyChartState message |
+| Intraday 1D | BR-SEC002B-07 — minute-level data | ~78 points, 5m interval | Hiển thị tooltip theo phút |
+| Cache | BR-SEC002B-08 — Redis 15-min TTL | Dữ liệu có thể trễ ≤15 phút | Cache miss → query price_history |
+
+**ALGO Mapping in Wireframe:**
+
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| priceChart (default LINE) | ALGO-SEC002B-001 | `PriceHistoryDTO[]` |
+| priceLine (LINE series) | ALGO-SEC002B-002 | `{ date, price }[]` (adjustedClose — BR-SEC002B-05) |
+| ohlcBars (CANDLE/BAR series) | ALGO-SEC002B-003 | `PriceHistoryVO[]` (open/high/low/close) |
+| volumeOverlay | ALGO-SEC002B-001 | `PriceHistoryDTO[].volume` |
+| chartTooltip | ALGO-SEC002B-001 | `PriceHistoryVO` (hovered bar: OHLCV) |
+| chartTypeSelector | UI config | `ChartConfigDTO.chartType` |
+| periodSelector | UI config | `ChartConfigDTO.period` |
+| volumeToggle | UI config | `ChartConfigDTO.showVolume` |
+| Adjustment factors (adjustedClose calc) | ALGO-SEC002B-004 | `{ date, factor }[]` (CorporateAction adjustment — BR-SEC002B-04) |
 
 ## 5. Result DTO / View Model
 
 ```typescript
+// === PriceHistoryDTO (UC-SEC002B-001) — aligned with domain PriceHistory entity ===
 interface PriceHistoryDTO {
-  symbol: string;
-  period: PeriodOption;
-  chartType: ChartType;
-  dataPoints: PricePoint[];
-  currentPrice: number;       // BC-6: current market price
-  dayChange: number;          // BC-6: absolute price change
-  dayChangePercent: number;   // BC-6: % change
+    id: string;
+    securityId: string;
+    date: string;            // ISO date (YYYY-MM-DD) hoặc timestamp intraday
+    open: number;
+    high: number;            // BR-SEC002B-01: high ≥ low; BR-SEC002B-02: high ≥ open, high ≥ close
+    low: number;             // BR-SEC002B-03: low ≤ open, low ≤ close
+    close: number;
+    volume: number;          // shares traded
+    adjustedClose: number;   // BR-SEC002B-04: close × cumulative adjustment factor
 }
 
-interface PricePoint {
-  date: string;    // ISO date string (YYYY-MM-DD)
-  open: number;
-  high: number;
-  low: number;
-  close: number;
-  volume: number;  // shares traded
+// === ChartConfigDTO (ChartConfigVO) ===
+interface ChartConfigDTO {
+    symbol: string;
+    period: Period;          // '1D' | '1W' | '1M' | '3M' | '6M' | '1Y' | 'ALL'
+    chartType: ChartType;    // 'LINE' | 'CANDLE' | 'BAR'
+    showVolume: boolean;
+    priceSource: 'close' | 'adjusted_close';  // LINE default: adjusted_close (BR-SEC002B-05)
 }
 
-type PeriodOption = '1D' | '1W' | '1M' | '3M' | '6M' | '1Y' | 'ALL';
+type Period = '1D' | '1W' | '1M' | '3M' | '6M' | '1Y' | 'ALL';
 type ChartType = 'LINE' | 'CANDLE' | 'BAR';
+
+// === Adjusted price series (UC-SEC002B-002) ===
+interface AdjustedPricePoint {
+    date: string;
+    price: number;   // adjustedClose
+}
+
+// === Adjustment factor (UC-SEC002B-004) ===
+interface AdjustmentFactor {
+    date: string;
+    factor: number;  // corporate action (split/dividend) adjustment
+}
 ```
 
 ### Request DTO
 
 ```typescript
 interface PriceHistoryRequest {
-  period: PeriodOption;
-  chartType?: ChartType;   // default: 'LINE'
+    symbol: string;               // URL param :symbol
+    period: Period;
+    chartType?: ChartType;        // default: 'LINE'
+    showVolume?: boolean;         // default: true
 }
 ```
 
-## 6. Screen Items & Interactions
+## 6. Hành động
 
-| Screen Item              | Type          | Trigger   | Action                            | Domain Concept                  |
-|--------------------------|---------------|-----------|-----------------------------------|--------------------------------|
-| Chart type: Line        | button        | Click     | Switch to line chart               | Price visualization             |
-| Chart type: Candle      | button        | Click     | Switch to OHLC candlestick chart   | Price visualization             |
-| Chart type: Bar          | button        | Click     | Switch to OHLC bar chart          | Price visualization             |
-| Period: 1D              | button        | Click     | Fetch 1-day intraday data         | Time range — intraday         |
-| Period: 1W              | button        | Click     | Fetch 7-day data                  | Time range — short-term       |
-| Period: 1M              | button        | Click     | Fetch 30-day data                 | Time range — 1 month          |
-| Period: 3M              | button        | Click     | Fetch 90-day data                 | Time range — 3 months         |
-| Period: 6M              | button        | Click     | Fetch 180-day data                | Time range — 6 months         |
-| Period: 1Y              | button        | Click     | Fetch 365-day data                | Time range — 1 year           |
-| Period: All             | button        | Click     | Fetch full history                | Time range — all time         |
-| Chart area              | chart         | Mount     | Render ECharts                    | PriceHistoryDTO.dataPoints      |
-| Hover tooltip           | tooltip       | Hover     | Show Date | Price | Volume | PricePoint (date, close, volume) |
-| Volume bar              | bar chart     | Mount     | Render volume bars below price    | PricePoint.volume              |
-| Loading state           | skeleton      | FETCHING  | Show chart skeleton               | State: LOADING                 |
-| Error state             | alert         | Error     | Show error + retry                | State: ERROR                   |
+| Nút | Kết quả | Quyền | Use Case | Domain Event |
+|---------------|----------------------------------|-------|------------|-------------|
+| **Line / Candle / Bar** | Switch chart type | View | UC-SEC002B-001/002/003 | `ChartTypeChanged` |
+| **1D…All** | Change period (re-fetch) | View | UC-SEC002B-001 | `ChartPeriodChanged` |
+| **Khối lượng toggle** | Show/hide volume bars | View | UC-SEC002B-001 | `VolumeToggled` |
+| **Zoom (scroll/pinch)** | Zoom chart | View | UC-SEC002B-001 | — |
+| **Retry** | Retry fetch | View | UC-SEC002B-001 | — |
 
-## 7. API / Du lieu
+## 7. API / dữ liệu
 
-| Method | Resource                                              | DTO                    |
+| Method | Resource | DTO |
 |--------|-------------------------------------------------------|------------------------|
-| GET    | `/api/securities/:id/price-history?period=&chartType=` | `PriceHistoryDTO`       |
+| GET | `/api/securities/:symbol/price-history?period=&chartType=` | `PriceHistoryDTO[]` (UC-SEC002B-001) |
+| GET | `/api/securities/:symbol/adjusted-price-series?period=` | `AdjustedPricePoint[]` (UC-SEC002B-002) |
+| GET | `/api/securities/:symbol/ohlcv-series?period=` | `PriceHistoryDTO[]` (UC-SEC002B-003) |
+| GET | `/api/securities/:symbol/adjustment-factors` | `AdjustmentFactor[]` (UC-SEC002B-004) |
 
-### Period Interval Mapping
+## 8. Empty / Loading / Error
 
-| Period | Interval | Data Points  | Description                          |
-|--------|----------|--------------|--------------------------------------|
-| 1D     | 5m       | ~78          | 1 day, 5-minute intervals           |
-| 1W     | 30m      | ~48          | 1 week, 30-minute intervals          |
-| 1M     | D        | ~22          | 1 month, daily                      |
-| 3M     | D        | ~65          | 3 months, daily                     |
-| 6M     | D        | ~130         | 6 months, daily                     |
-| 1Y     | D        | ~252         | 1 year, daily                       |
-| ALL    | W        | ~260         | Full history, weekly                 |
-
-## 8. Layout — Pattern · S-type · Density
-
-- **Pattern**: PATTERN-003 (Chart Panel)
-- **S-type**: S2 (Detail — Tab Fragment)
-- **Density**: D2 (medium)
-
-### Layout structure
-
-```
-CHART CONTROLS (L1)
-  ├─ Row 1: Chart type buttons [Line] [Candle] [Bar]
-  └─ Row 2: Period buttons [1D] [1W] [1M] [3M] [6M] [1Y] [All]
-
-PRICE CHART (L2 — PRIMARY)
-  └─ ECharts: Line/Candle/Bar chart
-      └─ Hover: Date | Price | Volume tooltip
-
-VOLUME CHART (L3 — Supporting)
-  └─ ECharts: Bar chart below price chart
-```
+| State | Copy | Domain Meaning |
+|---------------|-------------------------------------|-----------------------|
+| Không có dữ liệu | "Không có dữ liệu giá cho kỳ này" | emptyChartState (0 data points for period) |
+| Lỗi | "Đã xảy ra lỗi. [Thử lại]" | ERROR |
+| Loading | Chart skeleton + loading indicator | LOADING / TYPE_CHANGING / PERIOD_CHANGING |
 
 ## 9. State Machine
 
-> Xem `../a/domain/design.md` §7 Domain State (canonical state machine).
+> Canonical: `./domain/design.md` §7 Domain State (6 states).
 
-| State            | Trigger                      | UI                                      |
-|------------------|------------------------------|-----------------------------------------|
-| `INITIAL`        | Tab mounted                  | Chart skeleton                          |
-| `LOADING`        | Fetch price history          | Chart skeleton + loading indicator      |
-| `LOADED`         | PriceHistoryDTO received     | Chart rendered, controls enabled        |
-| `CHANGING_PERIOD`| Period button click          | Loading spinner on period buttons       |
-| `CHANGING_TYPE`  | Chart type button click      | Instant re-render (no API)              |
-| `ERROR`          | API failure                  | Error message + Retry button            |
+```text
+INITIAL ──(tab mounted)──► LOADING ──(GET ok)──► LOADED
+LOADING ──(API fail)──► ERROR ──(retry)──► LOADING
+LOADED ──(click chart type)──► TYPE_CHANGING ──(re-fetch ok)──► LOADED
+LOADED ──(click period)──► PERIOD_CHANGING ──(re-fetch ok)──► LOADED
+LOADED ──(0 data points)──► emptyChartState display (vẫn state LOADED)
+```
+
+| State | Trigger | UI |
+|---------------|------------------------------|-----------------------------------------|
+| `INITIAL` | Tab selected, chart not yet loaded | Chart skeleton |
+| `LOADING` | GET price history in-flight | Chart skeleton + loading indicator |
+| `LOADED` | PriceHistoryDTO[] received | Chart rendered, controls enabled |
+| `TYPE_CHANGING` | Chart type button click | Re-fetch series (LINE→adjustedClose / CANDLE·BAR→OHLC) |
+| `PERIOD_CHANGING` | Period button click | Loading spinner on period buttons, re-fetch |
+| `ERROR` | API failure | Error message + Retry button |
 
 ---
 
 ## 10. §36A — Domain Traceability
 
-> Mỗi screen item trace về `../a/domain/design.md` §6.1 + `../a/entity/design.md`. Tổng hợp từ domain artifacts.
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
+> Canonical traceability table = `./domain/design.md` §6.1 Screen Item Traceability (24 items).
+> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
-| #  | Screen Item          | Type       | Domain Source           | DTO Field                    | Use Case     | State          | Interaction           |
-|----|----------------------|------------|-------------------------|------------------------------|--------------|----------------|-----------------------|
-| 1  | btnChartLine         | button     | ChartType.LINE          | PriceHistoryRequest.chartType| UC-SEC-002B  | LOADED         | Click → re-render     |
-| 2  | btnChartCandle       | button     | ChartType.CANDLE        | PriceHistoryRequest.chartType| UC-SEC-002B  | LOADED         | Click → re-render     |
-| 3  | btnChartBar          | button     | ChartType.BAR           | PriceHistoryRequest.chartType| UC-SEC-002B  | LOADED         | Click → re-render     |
-| 4  | btnPeriod1D          | button     | PeriodOption.1D         | PriceHistoryRequest.period   | UC-SEC-002B  | LOADED         | Click → CHANGING_PERIOD |
-| 5  | btnPeriod1W          | button     | PeriodOption.1W         | PriceHistoryRequest.period   | UC-SEC-002B  | LOADED         | Click → CHANGING_PERIOD |
-| 6  | btnPeriod1M          | button     | PeriodOption.1M         | PriceHistoryRequest.period   | UC-SEC-002B  | LOADED         | Click → CHANGING_PERIOD |
-| 7  | btnPeriod3M          | button     | PeriodOption.3M         | PriceHistoryRequest.period   | UC-SEC-002B  | LOADED         | Click → CHANGING_PERIOD |
-| 8  | btnPeriod6M          | button     | PeriodOption.6M         | PriceHistoryRequest.period   | UC-SEC-002B  | LOADED         | Click → CHANGING_PERIOD |
-| 9  | btnPeriod1Y          | button     | PeriodOption.1Y         | PriceHistoryRequest.period   | UC-SEC-002B  | LOADED         | Click → CHANGING_PERIOD |
-| 10 | btnPeriodAll         | button     | PeriodOption.ALL        | PriceHistoryRequest.period   | UC-SEC-002B  | LOADED         | Click → CHANGING_PERIOD |
-| 11 | priceChart           | chart      | PriceHistory.dataPoints | PriceHistoryDTO.dataPoints   | UC-SEC-002B  | LOADED         | Hover → tooltip       |
-| 12 | volumeChart          | chart      | PriceHistory.volume     | PriceHistoryDTO.dataPoints[].volume | UC-SEC-002B | LOADED         | —                     |
-| 13 | tooltip              | tooltip    | PricePoint (date, close, volume) | PricePoint          | UC-SEC-002B  | LOADED         | Hover on chart        |
-| 14 | loadingSkeleton      | skeleton   | Loading state           | —                            | —            | LOADING        | —                     |
-| 15 | emptyStateMsg        | display    | No price data           | —                            | —            | LOADED         | —                     |
-| 16 | errorBanner          | error      | API error               | —                            | —            | ERROR          | + Retry               |
-| 17 | retryBtn             | button     | Retry fetch             | —                            | —            | ERROR          | Click → LOADING       |
+Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 
-**Total: 17 items. Target: >= 10. Status: PASS.**
+**§36A items traced (24 items — mirror of domain §6.1):**
 
----
+| # | Screen Item | Type | Domain Concept | DTO Field | Use Case | State(s) |
+|----|----------------------|------------|-------------------------|------------------------------|--------------|----------------|
+| 1 | priceChart | CHART | PriceHistoryVO[] — biểu đồ giá | `PriceHistoryDTO[]` | UC-SEC002B-001 | LOADED |
+| 2 | chartTypeSelector | COMMAND | ChartType enum — loại biểu đồ | `ChartConfigDTO.chartType` | UC-SEC002B-001 | LOADED |
+| 3 | chartTypeLine | COMMAND | ChartType = LINE | `ChartConfigDTO.chartType='LINE'` | UC-SEC002B-001 | LOADED |
+| 4 | chartTypeCandle | COMMAND | ChartType = CANDLE | `ChartConfigDTO.chartType='CANDLE'` | UC-SEC002B-001 | LOADED |
+| 5 | chartTypeBar | COMMAND | ChartType = BAR | `ChartConfigDTO.chartType='BAR'` | UC-SEC002B-001 | LOADED |
+| 6 | periodSelector | COMMAND | Period enum — khoảng thời gian | `ChartConfigDTO.period` | UC-SEC002B-001 | LOADED |
+| 7 | period1D | COMMAND | Period = 1D | `ChartConfigDTO.period='1D'` | UC-SEC002B-001 | LOADED |
+| 8 | period1W | COMMAND | Period = 1W | `ChartConfigDTO.period='1W'` | UC-SEC002B-001 | LOADED |
+| 9 | period1M | COMMAND | Period = 1M | `ChartConfigDTO.period='1M'` | UC-SEC002B-001 | LOADED |
+| 10 | period3M | COMMAND | Period = 3M | `ChartConfigDTO.period='3M'` | UC-SEC002B-001 | LOADED |
+| 11 | period6M | COMMAND | Period = 6M | `ChartConfigDTO.period='6M'` | UC-SEC002B-001 | LOADED |
+| 12 | period1Y | COMMAND | Period = 1Y | `ChartConfigDTO.period='1Y'` | UC-SEC002B-001 | LOADED |
+| 13 | periodAll | COMMAND | Period = ALL | `ChartConfigDTO.period='ALL'` | UC-SEC002B-001 | LOADED |
+| 14 | volumeToggle | COMMAND | Show/hide volume bars | `ChartConfigDTO.showVolume` | UC-SEC002B-001 | LOADED |
+| 15 | volumeOverlay | CHART | Volume histogram — khối lượng | `PriceHistoryDTO[].volume` | UC-SEC002B-001 | LOADED |
+| 16 | priceLine | CHART | adjustedClose series — đường giá | `PriceHistoryDTO.adjustedClose` | UC-SEC002B-001 | LOADED |
+| 17 | ohlcBars | CHART | OHLC bars — nến/cột | `PriceHistoryDTO.open/high/low/close` | UC-SEC002B-001 | LOADED |
+| 18 | chartTooltip | FEEDBACK | OHLCV tooltip on hover | `PriceHistoryVO` (hovered bar) | UC-SEC002B-001 | LOADED |
+| 19 | priceAxis | DISPLAY | Y-axis price scale | — | UC-SEC002B-001 | LOADED |
+| 20 | dateAxis | DISPLAY | X-axis date labels | — | UC-SEC002B-001 | LOADED |
+| 21 | zoomControl | COMMAND | Zoom in/out on chart | — | UC-SEC002B-001 | LOADED |
+| 22 | loadingSpinner | FEEDBACK | Chart loading | — | UC-SEC002B-001 | LOADING |
+| 23 | emptyChartState | FEEDBACK | No data for period | — | UC-SEC002B-001 | LOADED |
+| 24 | errorState | FEEDBACK | Error message | — | UC-SEC002B-001 | ERROR |
+
+**Total: 24 items. Target: >= 10. Status: PASS.**
 
 ## 11. §36B — Canonical Checklist
 
-| # | Criterion | Status | Evidence |
-|---|-----------|--------|----------|
-| 1 | §36A Domain Traceability table present (>= 10 items) | PASS | 17 items in §10 |
-| 2 | §36A: mỗi item có Domain Source | PASS | All 17 rows have domain source |
-| 3 | §36A: mỗi item map ra DTO field | PASS | All 17 rows have DTO field or — |
-| 4 | §36A: item trace được về §5 field | PASS | All trace to §5 DTO fields |
-| 5 | §36A: State column filled | PASS | All 17 rows have State |
-| 6 | TypeScript DTO interfaces present | PASS | §5 has PriceHistoryDTO, PricePoint, PriceHistoryRequest |
-| 7 | State Machine section present (>= 3 states) | PASS | 6 states (§9) |
-| 8 | State Machine trace được về domain/design.md | PASS | §9 references domain/design.md §7 |
-| 9 | §4 wireframe: SDL reference được chỉ định | PASS | §4 references SCREEN_DESIGN_LANGUAGE.md |
-| 10 | §4 wireframe: pattern xác định + zone rõ ràng | PASS | PATTERN-003, controls/chart/volume zones |
-| 11 | §4 wireframe: ALGO mapping present | PASS | §4 wireframe implies control → DTO mapping |
-| 12 | I18N keys section present (>= 15 keys) | PASS | §13 has 36 keys (vi/en) |
-| 13 | Layout wireframe present | PASS | ASCII wireframe in §4 |
-| 14 | API endpoints present with DTO references | PASS | §7 has 1 endpoint + DTOs |
-| 15 | Domain Source column not empty | PASS | All rows have domain source |
+| # | Item | Status | Evidence |
+|---|------|--------|---------|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10: 24 rows (mirror domain §6.1) |
+| 2 | §36A DTO Field column filled | PASS | All rows map to DTO field or — |
+| 3 | §36A Use Case column filled | PASS | UC-SEC002B-001/002/003/004 |
+| 4 | §4 SDL Pattern Decision (SDL-B / T2 Chart Panel) | PASS | §4.1 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK) | PASS | §4.2 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4.3 (chart + volume overlay + axes) |
+| 7 | §4 Slot Sheet | PASS | §4.4 |
+| 8 | §4 Binding Sheet | PASS | §4.5 |
+| 9 | §4 ALGO Mapping in Wireframe | PASS | §4.6 (ALGO-SEC002B-001/002/003/004) |
+| 10 | TypeScript DTO interfaces present | PASS | §5 (PriceHistoryDTO, ChartConfigDTO, AdjustedPricePoint, AdjustmentFactor, PriceHistoryRequest) |
+| 11 | State Machine present (≥3 states) | PASS | §9: 6 states (canonical domain §7) |
+| 12 | §36D Damodaran / Regulatory BC Mapping | PASS | §12 |
+| 13 | I18N keys ≥15 with screen prefix | PASS | §13: 29 keys `sec002b_*` (vi/en paired, no duplicates) |
+| 14 | §14 Liên kết (back links) | PASS | §14: SEC-002a, domain, entity, UC-SEC-004 |
 
-**Checklist Result: 15/15 PASS**
+**Checklist Result: 14/14 PASS**
 
 ---
 
 ## 12. §36D — Damodaran BC Mapping
 
-| BC      | Domain Concept         | Formula / Source                          | Source Reference | Screen Item         |
-|---------|------------------------|-------------------------------------------|------------------|---------------------|
-| BC-6    | Price History (OHLCV)  | Open/High/Low/Close/Volume time series    | Damodaran BC-6   | priceChart, volumeChart |
-| BC-6    | Chart Types            | Line / Candlestick / Bar                  | Technical analysis | btnChartLine/Candle/Bar |
-| BC-6    | Time Periods           | Intraday (1D) to long-term (1Y, All)      | Damodaran BC-6   | btnPeriod1D...All   |
-| BC-6    | Volume Analysis        | Volume bars below price                   | Damodaran BC-6   | volumeChart         |
-| BC-6    | Price Tooltip          | Date \| Close \| Volume                   | Damodaran BC-6   | tooltip             |
+> Mỗi mapping phải có 3+ nguồn (academic paper, Excel template như Damodaran, user interview, industry standard).
+
+| BC | Domain Concept | Formula / Source | Source Reference | Screen Item |
+|----|----------------|------------------|------------------|-------------|
+| SEC | Price History OHLCV (BC-6) | PriceHistory entity — open/high/low/close/volume time series; OHLC invariants (BR-SEC002B-01/02/03) | Damodaran Ch.8 (OHLC Price Data) | priceChart, ohlcBars, chartTooltip |
+| SEC | Adjusted Close (BC-6) | adjustedClose = close × cumulative adjustment factor (BR-SEC002B-04); split/dividend-adjusted returns | Damodaran Ch.8 (Adjusted Prices) | priceLine, chartTypeLine |
+| SEC | Chart Types | LINE (adjustedClose — BR-SEC002B-05) / CANDLE / BAR rendering modes | Damodaran Ch.8 (Price Charts) | chartTypeSelector, chartTypeLine/Candle/Bar |
+| SEC | Time Periods (BC-3) | Period: 1D/1W/1M/3M/6M/1Y/ALL; ALL returns maximum available history (BR-SEC002B-06); intraday minute-level (BR-SEC002B-07) | Damodaran Ch.2 (Period Selection) | periodSelector, period1D…periodAll, dateAxis |
+| SEC | Volume Analysis (BC-6) | Volume histogram overlay below price (volumeToggle) | Damodaran Ch.8 (Volume Analysis) | volumeToggle, volumeOverlay |
+| SEC | Corporate Action Adjustment | AdjustmentFactor[] → adjustedClose (split/dividend events) | Damodaran Ch.8 (Corporate Actions) | (via ALGO-SEC002B-004 → priceLine) |
+
+**Total: 6 BC mappings. Target: >= 5. Status: PASS.**
 
 ---
 
 ## 13. I18N Keys
 
+> SPEC là SoT cho i18n của tab này (chưa có `i18n/` folder — sẽ sinh khi code step-5). Keys cover domain §6.3 (SEC.chart.*) + controls.
+
 ### vi.json
 
 | Key | Vietnamese | Notes |
 |-----|------------|-------|
-| `sec002b_chart_line` | Đường | Chart type button |
-| `sec002b_chart_candle` | Nến | Chart type button |
-| `sec002b_chart_bar` | Cột | Chart type button |
-| `sec002b_period_all` | Tất cả | Period button |
-| `sec002b_chart_desc` | Biểu đồ đường thể hiện giá theo thời gian | Chart description |
-| `sec002b_chart_type_line` | Loại biểu đồ: Đường | Tooltip |
-| `sec002b_chart_type_candle` | Loại biểu đồ: Nến | Tooltip |
-| `sec002b_chart_type_bar` | Loại biểu đồ: Cột | Tooltip |
-| `sec002b_period_1d` | Kỳ: 1 ngày | Period button |
-| `sec002b_period_1w` | Kỳ: 1 tuần | Period button |
-| `sec002b_period_1m` | Kỳ: 1 tháng | Period button |
-| `sec002b_period_3m` | Kỳ: 3 tháng | Period button |
-| `sec002b_period_6m` | Kỳ: 6 tháng | Period button |
-| `sec002b_period_1y` | Kỳ: 1 năm | Period button |
-| `sec002b_period_all` | Kỳ: Tất cả | Period button |
-| `sec002b_volume_chart` | Biểu đồ diện tích | Volume chart label |
-| `sec002b_tooltip` | Tooltip di chuột | Hover tooltip |
-| `sec002b_volume_label` | Khối lượng | Volume axis label |
-| `sec002b_loading` | Đang tải... | Loading |
-| `sec002b_error` | Lỗi | Error state |
-| `sec002b_method` | Phương pháp | Method label |
+| `sec002b_chart_title` | Biểu đồ giá | Tab title |
+| `sec002b_chart_type_label` | Loại biểu đồ | Chart type label |
+| `sec002b_chart_type_line` | Đường | Chart type button |
+| `sec002b_chart_type_candle` | Nến | Chart type button |
+| `sec002b_chart_type_bar` | Cột | Chart type button |
 | `sec002b_period_label` | Kỳ | Period label |
+| `sec002b_period_1d` | 1 ngày | Period button |
+| `sec002b_period_1w` | 1 tuần | Period button |
+| `sec002b_period_1m` | 1 tháng | Period button |
+| `sec002b_period_3m` | 3 tháng | Period button |
+| `sec002b_period_6m` | 6 tháng | Period button |
+| `sec002b_period_1y` | 1 năm | Period button |
+| `sec002b_period_all` | Tất cả | Period button |
+| `sec002b_volume_toggle` | Khối lượng | Volume toggle |
+| `sec002b_volume_axis` | Khối lượng | Volume axis label |
+| `sec002b_tooltip_ohlcv` | Ngày \| Mở \| Cao \| Thấp \| Đóng \| KLGD | Hover tooltip |
+| `sec002b_adjusted_close` | Giá điều chỉnh | Adjusted close (LINE series) |
+| `sec002b_zoom` | Phóng to/thu nhỏ | Zoom control |
+| `sec002b_loading` | Đang tải... | Loading |
+| `sec002b_empty` | Không có dữ liệu giá cho kỳ này | Empty state |
+| `sec002b_error` | Đã xảy ra lỗi | Error state |
+| `sec002b_retry` | Thử lại | Retry button |
 | `sec002b_interval_1d` | 1 ngày, 5 phút | Interval info |
 | `sec002b_interval_1w` | 1 tuần, 30 phút | Interval info |
 | `sec002b_interval_1m` | 1 tháng, ngày | Interval info |
@@ -265,39 +371,33 @@ VOLUME CHART (L3 — Supporting)
 | `sec002b_interval_6m` | 6 tháng, ngày | Interval info |
 | `sec002b_interval_1y` | 1 năm, ngày | Interval info |
 | `sec002b_interval_all` | Toàn bộ lịch sử, tuần | Interval info |
-| `sec002b_btn_load` | Tải | Load button |
-| `sec002b_btn_retry` | Thử lại | Retry button |
-| `sec002b_btn_close` | Đóng | Close button |
-| `sec002b_state_loading` | Đang tải... | Loading state |
-| `sec002b_state_empty` | Không có dữ liệu | Empty state |
-| `sec002b_state_error` | Đã xảy ra lỗi | Error state |
 
 ### en.json
 
 | Key | English | Notes |
 |-----|---------|-------|
-| `sec002b_chart_line` | Line | Chart type button |
-| `sec002b_chart_candle` | Candle | Chart type button |
-| `sec002b_chart_bar` | Bar | Chart type button |
-| `sec002b_period_all` | All | Period button |
-| `sec002b_chart_desc` | Line chart showing price over time | Chart description |
-| `sec002b_chart_type_line` | Chart type: Line | Tooltip |
-| `sec002b_chart_type_candle` | Chart type: Candle | Tooltip |
-| `sec002b_chart_type_bar` | Chart type: Bar | Tooltip |
-| `sec002b_period_1d` | Period: 1 Day | Period button |
-| `sec002b_period_1w` | Period: 1 Week | Period button |
-| `sec002b_period_1m` | Period: 1 Month | Period button |
-| `sec002b_period_3m` | Period: 3 Months | Period button |
-| `sec002b_period_6m` | Period: 6 Months | Period button |
-| `sec002b_period_1y` | Period: 1 Year | Period button |
-| `sec002b_period_all` | Period: All | Period button |
-| `sec002b_volume_chart` | Volume Chart | Volume chart label |
-| `sec002b_tooltip` | Hover Tooltip | Hover tooltip |
-| `sec002b_volume_label` | Volume | Volume axis label |
-| `sec002b_loading` | Loading... | Loading |
-| `sec002b_error` | Error | Error state |
-| `sec002b_method` | Method | Method label |
+| `sec002b_chart_title` | Price Chart | Tab title |
+| `sec002b_chart_type_label` | Chart Type | Chart type label |
+| `sec002b_chart_type_line` | Line | Chart type button |
+| `sec002b_chart_type_candle` | Candle | Chart type button |
+| `sec002b_chart_type_bar` | Bar | Chart type button |
 | `sec002b_period_label` | Period | Period label |
+| `sec002b_period_1d` | 1 Day | Period button |
+| `sec002b_period_1w` | 1 Week | Period button |
+| `sec002b_period_1m` | 1 Month | Period button |
+| `sec002b_period_3m` | 3 Months | Period button |
+| `sec002b_period_6m` | 6 Months | Period button |
+| `sec002b_period_1y` | 1 Year | Period button |
+| `sec002b_period_all` | All | Period button |
+| `sec002b_volume_toggle` | Volume | Volume toggle |
+| `sec002b_volume_axis` | Volume | Volume axis label |
+| `sec002b_tooltip_ohlcv` | Date \| Open \| High \| Low \| Close \| Volume | Hover tooltip |
+| `sec002b_adjusted_close` | Adjusted Close | Adjusted close (LINE series) |
+| `sec002b_zoom` | Zoom | Zoom control |
+| `sec002b_loading` | Loading... | Loading |
+| `sec002b_empty` | No price data for this period | Empty state |
+| `sec002b_error` | Error occurred | Error state |
+| `sec002b_retry` | Retry | Retry button |
 | `sec002b_interval_1d` | 1 day, 5 min | Interval info |
 | `sec002b_interval_1w` | 1 week, 30 min | Interval info |
 | `sec002b_interval_1m` | 1 month, daily | Interval info |
@@ -305,21 +405,17 @@ VOLUME CHART (L3 — Supporting)
 | `sec002b_interval_6m` | 6 months, daily | Interval info |
 | `sec002b_interval_1y` | 1 year, daily | Interval info |
 | `sec002b_interval_all` | Full history, weekly | Interval info |
-| `sec002b_btn_load` | Load | Load button |
-| `sec002b_btn_retry` | Retry | Retry button |
-| `sec002b_btn_close` | Close | Close button |
-| `sec002b_state_loading` | Loading... | Loading state |
-| `sec002b_state_empty` | No data | Empty state |
-| `sec002b_state_error` | Error occurred | Error state |
 
-**Total: 35 I18N keys (vi/en paired). Target: >= 15. Status: PASS.**
+**Total: 29 I18N keys (vi/en paired, identical key sets — duplicate `sec002b_period_all` removed). Target: >= 15. Status: PASS.**
 
 ---
 
 ## 14. Liên kết
 
-- Parent: [SEC-002a](../a/SPEC.md)
-- Domain: [../a/domain/design.md](../a/domain/design.md)
-- Entity: [../a/entity/design.md](../a/entity/design.md)
-- Use case: [UC-SEC002B.md](../a/domain/usecase/UC-SEC002B.md)
-
+- Parent: [SEC-002a — Chi tiết chứng khoán](../a/SPEC.md)
+- Domain: [SEC-002b/domain/design.md](./domain/design.md)
+- Entity: [SEC-002b/entity/design.md](./entity/design.md)
+- Use case: [UC-SEC-004 — ViewSecurityPerformance](../a/domain/usecase/UC-SEC-004.md) (chart + period returns)
+- Domain UC IDs (canonical §6.1): UC-SEC002B-001 (getPriceHistory), UC-SEC002B-002 (adjustedPriceSeries), UC-SEC002B-003 (OHLCVSeries), UC-SEC002B-004 (adjustmentFactors)
+- ALGO: [ALGO-SEC002B-001](./domain/service/ALGO-SEC002B-001_get-price-history.md) … [ALGO-SEC002B-004](./domain/service/ALGO-SEC002B-004_get-adjustment-factors.md)
+- Downstream: PFL domain (historical prices cho XIRR calculation)

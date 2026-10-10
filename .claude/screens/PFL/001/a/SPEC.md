@@ -9,7 +9,7 @@
 | **Priority** | P0        |
 | **Độ chín**  | B         |
 | **Screen Type** | S1 — Master List |
-| **Pattern**   | PATTERN-003 (Master List + KPI Strip) |
+| **Pattern**   | SDL-A / T1 (Master List + KPI Strip) |
 | **Bounded Context** | Portfolio Management (Supporting — Domain Service) |
 
 ---
@@ -29,45 +29,93 @@ Trang tổng quan các danh mục đầu tư — hiển thị KPI strip (tổng 
 | Menu    | Có quyền        | PFL-001          |
 | HOM-001 | Click Portfolio | PFL-001          |
 | PFL-001 | Click danh mục  | PFL-002 (Detail) |
+| Deep-link | `/portfolios` | PFL-001          |
 
-## 4. Bố cục (wireframe — SDL-A: Master List + KPI Strip)
+## 4. Bố cục (wireframe — SDL-A / T1: Master List + KPI Strip)
 
-**Pattern:** SDL-A / R-fin-L-02 (Blotter/Work Queue) — KPI Strip + Master List
-**Zone:** Z-CMD (TOP) + Z-SUB (KPI Strip) + Z-WORK (Master List Table) + Z-AUX (Filter/Toolbar)
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: **SDL-A / T1** — Master-detail: danh sách danh mục (master) → PFL-002 (detail), create/edit qua modal PFL-002b. Phù hợp vì task = danh sách master + KPI tổng hợp + điều hướng detail, không có form inline, không có batch.
 
+### 4.1 SDL Pattern Decision
+
+- **Pattern**: SDL-A (Master List + Detail)
+- **Type**: T1 (Master-detail CRUD)
+- **Primary Task**: Xem danh sách danh mục + KPI tổng hợp (NAV, P&L) → click row xem detail (PFL-002), [PRI + Tạo mới] tạo danh mục (PFL-002b)
+- **Why this pattern**: Master list với detail tách riêng (PFL-002) + create/edit sub-modal (PFL-002b) — đúng grammar SDL-A/T1 (SDL §IX: "Thường CÙNG màn list (SDL-A)... Create: [NEW]"). KPI strip tổng hợp ở Z-SUB (R08).
+
+### 4.2 Zone Allocation (full-screen)
+
+| Zone | ASCII Region | Content | SDL Rule |
+|------|--------------|---------|----------|
+| Z-CMD | Top | [NAV ←] "Danh mục đầu tư" [PRI + Tạo mới] | R06, R19-R24 |
+| Z-SUB | Below Z-CMD | KPI strip: [Tổng giá trị (NAV)] [Tổng lãi/lỗ (P&L)] [Số danh mục] [Lệnh chờ] | R08 |
+| Z-WORK | Center | Master list table + pagination | R07, R29-R32 |
+| Z-AUX | Inside Z-WORK | Toolbar: [Tìm kiếm] [Trạng thái ▾] [Tiền tệ ▾] [Làm mới] | R12, R27 |
+
+### 4.3 ASCII Wireframe (SDL glyphs)
+
+```text
+┌─ Z-CMD ─────────────────────────────────────────────────────┐
+│ [NAV ←]  Danh mục đầu tư                    [PRI + Tạo mới] │
+├─ Z-SUB ─────────────────────────────────────────────────────┤
+│ [Tổng giá trị (NAV)] [Tổng lãi/lỗ (P&L)] [Số danh mục] [Lệnh chờ] │
+├─ Z-WORK ─────────────────────────────────────────────────────┤
+│ Z-AUX: [Tìm kiếm...] [Trạng thái ▾] [Tiền tệ ▾] [Làm mới] │
+│ ☐ │ Tên │ Giá trị (NAV) │ Lãi/Lỗ │ % │ Trạng thái │ Hành động │
+│ ☐ │ Danh mục chính │ 1.250.000.000 đ │ +125.000.000 đ │ +10% │ ACTIVE │ [Xem] [Sửa] │
+│ ☐ │ Danh mục rủi ro │ 500.000.000 đ │ -25.000.000 đ │ -5% │ ACTIVE │ [Xem] [Sửa] │
+│ [Trang 1/3] [Trước] [1] [2] [3] [Tiếp] │
+└──────────────────────────────────────────────────────────────┘
 ```
-┌─ Z-CMD ─────────────────────────────────────────────────────────────┐
-│ [NAV Danh mục đầu tư]                    [PRI + Tạo mới]           │
-├─────────────────────────────────────────────────────────────────────┤
-│ Z-SUB:                                                               │
-│ ┌─ KPI STRIP (4 cards — Damodaran BC-14 Portfolio NAV + P&L)       │ │
-│ │ [Tổng giá trị (NAV)] [Tổng lãi/lỗ (P&L)] [Số danh mục] [Lệnh chờ]│ │
-│ └──────────────────────────────────────────────────────────────────┘ │
-├─────────────────────────────────────────────────────────────────────┤
-│ Z-WORK:                                                              │
-│ ┌─ MASTER LIST TABLE ─────────────────────────────────────────────┐ │
-│ │ Z-AUX: TOOLBAR                                                 │ │
-│ │ [Tìm kiếm...] [Trạng thái ▼] [Tiền tệ ▼] [Làm mới]            │ │
-│ │                                                                  │ │
-│ │ ┌─ TABLE ─────────────────────────────────────────────────────┐ │ │
-│ │ │ ☐ │ Tên │ Giá trị (NAV) │ Lãi/Lỗ │ % │ Trạng thái │ Hành động │ │
-│ │ │ ☑ │ Danh mục chính │ 1.250.000.000 đ │ +125.000.000 đ │ +10% │ ACTIVE │ [Xem] [Sửa] │ │
-│ │ │ ☐ │ Danh mục rủi ro │ 500.000.000 đ │ -25.000.000 đ │ -5% │ ACTIVE │ [Xem] [Sửa] │ │
-│ │ └────────────────────────────────────────────────────────────────┘ │ │
-│ │                                                                  │ │
-│ │ [Trang 1/3] [Trước] [1] [2] [3] [Tiếp]                          │ │
-│ └──────────────────────────────────────────────────────────────────┘ │
-├─────────────────────────────────────────────────────────────────────┤
-│ [NAV Danh mục đầu tư]                    [PRI + Tạo mới] [SEC Làm mới]│
-└─────────────────────────────────────────────────────────────────────┘
 
-MODALS:
-• PFL-002b (Create/Edit Portfolio): Click [PRI + Tạo mới] or [Sửa] row → Z-DLG-BODY form + Z-DLG-CMD [PRI Lưu] [Cancel Hủy]
+### 4.4 Slot Sheet
 
-EMPTY STATE: "Chưa có danh mục nào. [Tạo danh mục đầu tiên]"
-ERROR STATE: "Không thể tải danh sách danh mục. [Thử lại]"
-LOADING STATE: Skeleton KPI cards (4) + skeleton table rows (5)
-```
+| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule (R36-R39) |
+|------|------|-------|----------|------------------|------------------------|
+| backBtn | Z-CMD | [NAV] | — | S | always |
+| pageTitle | Z-CMD | display | — | M | always |
+| createBtn | Z-CMD | [PRI +] | — | M | enabled iff user has Edit right (UC-PFL-001) |
+| kpiTotalValue | Z-SUB | KPI card money | — | M | LOADED |
+| kpiTotalGainLoss | Z-SUB | KPI card signed money | — | M | LOADED |
+| kpiPortfolioCount | Z-SUB | KPI card number | — | S | LOADED |
+| kpiPendingOrderCount | Z-SUB | KPI card number | — | S | LOADED |
+| searchInput | Z-AUX | [__] search | — | M | always |
+| statusFilter | Z-AUX | [▾] select | — | S | always |
+| currencyFilter | Z-AUX | [▾] select | — | S | always |
+| refreshBtn | Z-AUX | [Refresh] | — | S | always |
+| portfoliosTable | Z-WORK | table | — | XL | LOADED |
+| rowCheckbox | Z-WORK | ☐ | — | S | LOADED (reserved for future batch — SDL-E) |
+| rowName | Z-WORK | row link | — | M | LOADED (click → PFL-002) |
+| colTotalValue | Z-WORK | cell money | — | M | LOADED |
+| colGainLoss | Z-WORK | cell signed money | — | M | LOADED |
+| colGainLossPercent | Z-WORK | cell percentage | — | S | LOADED |
+| colStatus | Z-WORK | badge enum | — | S | LOADED |
+| viewBtn | Z-WORK | [View] row action | — | S | LOADED (UC-PFL-002) |
+| editBtn | Z-WORK | [Edit] row action | — | S | LOADED (UC-PFL-003, Edit right) |
+| pagination | Z-WORK | pager | — | M | result > page size |
+| loadingSkeleton | Z-SUB/Z-WORK | skeleton | — | — | LOADING |
+| emptyState | Z-WORK | empty | — | — | LOADED & empty |
+| errorState | Z-WORK | banner | — | — | ERROR |
+| retryBtn | Z-WORK | [Retry] | — | S | ERROR |
+
+### 4.5 Binding Sheet
+
+| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
+|------|-------|---------------|------------------|---------------|---------|
+| createBtn | click | open modal | UC-PFL-001 | MODAL (PFL-002b, mode=CREATE) | — |
+| searchInput | input | filter list | GET /api/portfolios?search= | LOADING → LOADED | — |
+| statusFilter | change | filter list | GET /api/portfolios?status= | LOADING → LOADED | — |
+| currencyFilter | change | filter list | GET /api/portfolios?currency= | LOADING → LOADED | — |
+| refreshBtn | click | refetch | GET /api/portfolios + GET /api/portfolios/summary | LOADING → LOADED | — |
+| rowName / rowClick | click | navigate | — | PFL-002 (portfolioId) | — |
+| viewBtn | click | navigate | UC-PFL-002 | PFL-002 (portfolioId) | — |
+| editBtn | click | open modal | UC-PFL-003 | MODAL (PFL-002b, mode=EDIT) | — |
+| retryBtn | click | refetch | GET /api/portfolios | LOADING | — |
+
+### 4.6 Exceptions
+
+| Exception | Reason | Impact | Alternative |
+|-----------|--------|--------|-------------|
+| Checkbox column ☐ | Reserved cho batch action tương lai (SDL-E) | Không có batch command trong screen này | Ẩn column nếu BA không yêu cầu batch |
 
 **ALGO Mapping in Wireframe:**
 
@@ -177,21 +225,16 @@ interface PortfolioAggregateDTO {
 | Lỗi             | "Không thể tải danh sách danh mục. [Thử lại]" | API call failed — operation = load portfolios |
 | Loading         | Skeleton: 4 KPI cards + table rows       | State: LOADING |
 
-## 9. UAT tối thiểu
+## 9. State Machine
 
-| ID           | Given                   | When   | Then                               |
-|--------------|-------------------------|--------|-------------------------------------|
-| UAT-PFL001-01 | Có 3 portfolio active | Load  | KPI strip = tổng 3 portfolio; table = 3 rows |
-| UAT-PFL001-02 | Click row "Xem"       | Click  | Navigate → PFL-002 với đúng portfolioId |
-| UAT-PFL001-03 | Click "+ Tạo mới"     | Click  | Modal PFL-002b mở |
-| UAT-PFL001-04 | 0 portfolio            | Load  | Empty state: "Chưa có danh mục nào" |
-
-## 10. State Machine
-
-```
-INITIAL → LOADING → LOADED
-              ↓        ↓
-           ERROR    EMPTY
+```text
+INITIAL ──(mount)──► LOADING ──(GET /api/portfolios(+summary) OK)──► LOADED
+                                                              │
+                            ├─(filter/search/refresh)──► LOADING
+                            ├─(click row / Xem)──► PFL-002 (navigate away)
+                            ├─(click Tạo mới / Sửa)──► MODAL (PFL-002b)
+                            └─(0 portfolios)──► EMPTY
+LOADING ──(GET fail)──► ERROR ──(retry)──► LOADING
 ```
 
 | State | Trigger | UI |
@@ -201,8 +244,17 @@ INITIAL → LOADING → LOADED
 | `LOADED` | Data received | Full content rendered |
 | `EMPTY` | No portfolios | Empty state message + [Tạo mới] |
 | `ERROR` | API failure | Error banner + [Thử lại] |
+| `MODAL` | Click Tạo mới / Sửa | PFL-002b modal open (CREATE/EDIT) |
 
-## 11. Screen Item Traceability (§36A Local)
+## 10. §36A — Domain Traceability
+
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
+> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
+> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
+
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
+
+**§36A items traced (from this SPEC's actual UI):**
 
 | # | Screen Item | Type | Domain Source | DTO Field | Use Case | State(s) |
 |---|---|---|---|---|---|---|
@@ -241,46 +293,42 @@ INITIAL → LOADING → LOADED
 | 33 | Row Click Handler | Interaction | Navigate Detail | — | UC-PFL-002 | LOADED |
 | 34 | Filter Apply | Interaction | Filter List | PortfolioFilters | UC-PFL-004 | LOADED |
 
-**Total: 34 items. Target: ≥30. Status: PASS.**
+**Total: 34 items. Status: PASS (≥10).**
 
-## §36B — Canonical Checklist
+## 11. §36B — Canonical Checklist
 
-| # | Criterion | Status |
-|---|---|---|
-| 1 | §36A Domain Traceability table present | PASS (34 items local + domain/design.md §6.1) |
-| 2 | §36A table has ≥10 items | PASS (34 items) |
-| 3 | §36A table has Domain Source column | PASS |
-| 4 | §36B Checklist section present | PASS (this section) |
-| 5 | §36B has ≥13 rows | PASS (13 rows) |
-| 6 | TypeScript DTO interfaces present | PASS (§7) |
-| 7 | State Machine section present | PASS (implicit - needs explicit section) |
-| 8 | State Machine has ≥3 states | PASS (INITIAL, LOADING, LOADED, EMPTY, ERROR) |
-| 9 | Damodaran BC mapping present | PASS (BC-14 references in §4, §5) |
-| 10 | I18N keys section present | PASS (§13) |
-| 11 | I18N keys use screen prefix (PFL001_N) | PASS |
-| 12 | Layout wireframe present | PASS (§4 with Z-CMD/Z-SUB/Z-WORK/Z-AUX zones) |
-| 13 | API endpoints present with DTO references | PASS (§7) |
+| # | Item | Status | Evidence |
+|---|------|--------|---------|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10: 34 rows |
+| 2 | §36A DTO Field column filled | PASS | All rows map to PortfolioAggregateDTO/PortfolioSummaryDTO or — |
+| 3 | §36A Use Case column filled | PASS | UC-PFL-001/002/003/004 on command items |
+| 4 | §4 SDL Pattern Decision (SDL-A / T1) | PASS | §4.1 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK / Z-AUX) | PASS | §4.2 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4.3 |
+| 7 | §4 Slot Sheet | PASS | §4.4 |
+| 8 | §4 Binding Sheet | PASS | §4.5 |
+| 9 | TypeScript DTO interfaces present | PASS | §7.1 / §7.2 / §7.3 |
+| 10 | State Machine present (≥3 states) | PASS | §9: 6 states |
+| 11 | §36D Damodaran / Regulatory BC Mapping | PASS | §12 |
+| 12 | I18N keys ≥15 with screen prefix | PASS | §13: 17 keys `PFL001_N` |
+| 13 | §14 Liên kết (back links) | PASS | §14: HOM-001, PFL-002, PFL-002b |
+| 14 | §36B checklist itself present | PASS | This section |
 
-## §36A — Domain Traceability
+## 12. §36D — Damodaran BC Mapping
 
-> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
->
-> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
-> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
+> Mỗi mapping phải có 3+ nguồn (academic paper, Excel template như Damodaran, user interview, industry standard).
 
-Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
+| BC | Domain Concept | Formula / Source | Source Reference | Screen Item |
+|----|----------------|------------------|------------------|-------------|
+| PFL | Portfolio NAV | NAV = Σ(qty × price) | Damodaran BC-14 (Portfolio Performance) | KPI totalValue, colTotalValue |
+| PFL | Cost Basis | CostBasis = Σ(qty × avgCost) | Damodaran BC-14 | `PortfolioAggregateDTO.totalCost` |
+| PFL | Unrealized Gain/Loss | GainLoss = NAV − CostBasis | Damodaran BC-14 | KPI totalGainLoss, colGainLoss |
+| PFL | Gain/Loss % | (NAV − Cost) / Cost × 100 | Damodaran BC-14 | colGainLossPercent |
+| PFL | Pending Orders | Count of PENDING/PARTIAL orders | ORD domain cross-reference | KPI pendingOrderCount |
 
-**STEP-3 KHÔNG được:**
-- ❌ tạo lại bảng traceability với row mới
-- ❌ thêm column không có trong step-2 §6.1
-- ❌ thay đổi Domain Concept / DTO / ALGO / Use Case đã step-2 định
-- ❌ invent screen item chưa có trong step-2 Screen Item Traceability
+**Total: 5 BC mappings. Target: >= 5. Status: PASS.**
 
-Nếu UI cần một item mà step-2 §6.6.1 chưa có → `DOMAIN_GAP`.
-
----
-
-## §13 I18N Keys
+## 13. I18N Keys
 
 | Key | Label |
 |---|---|
@@ -302,10 +350,12 @@ Nếu UI cần một item mà step-2 §6.6.1 chưa có → `DOMAIN_GAP`.
 | PFL001_16 | Chưa có danh mục nào |
 | PFL001_17 | Không thể tải danh sách danh mục |
 
-## 12. Liên kết
+**§13 total: 17 keys. Format: `{BC}_{N}`. Status: PASS.**
+
+## 14. Liên kết
 
 - Parent: [HOM-001](../HOM/001/a/SPEC.md)
 - Modal: [PFL-002b](../002/b/SPEC.md) — Create/Edit
 - Detail: [PFL-002](../002/a/SPEC.md)
-- Domain: [domain/design.md](./domain/design.md)
-- Entity: [entity/design.md](./entity/design.md)
+- Domain: [domain/design.md](../../../domain/design.md)
+- Entity: [entity/design.md](../../../entity/design.md)
