@@ -503,62 +503,46 @@ ANL-002 is a simpler screen than ANL-001. Estimated 20–25 screen items:
 
 | # | Screen Item | Type | Domain Source | DTO Field | Use Case | State(s) |
 |---|---|---|---|---|---|---|
-| 1 | headerTitle | display | PageTitle | — | UC-FRM-0{11/12/13} | static |
-| 2 | filterCategory | select | TheLoai | FormulaQuery.theLoai | UC-FRM-011 | loaded | change → filter |
-| 3 | searchInput | input | SearchText | FormulaQuery.q | UC-FRM-011 | loaded | type → search |
-| 4 | formulaCard | container | Formula | FormulaDTO | UC-FRM-011 | loaded | click → detail |
-| 5 | cardName | text | TenCongThuc | FormulaDTO.tenCongThuc | UC-FRM-011 | loaded | — |
-| 6 | cardCategory | badge | TheLoai | FormulaDTO.theLoai | UC-FRM-011 | loaded | color-coded |
-| 7 | cardDesc | text | MoTa | FormulaDTO.moTa | UC-FRM-011 | loaded | — |
-| 8 | cardVariables | text | BienSo | FormulaDTO.bienSo | UC-FRM-011 | loaded | — |
-| 9 | cardStatus | badge | TrangThai | FormulaDTO.trangThai | UC-FRM-011 | loaded | — |
-| 10 | createBtn | button | Command | — | UC-FRM-013 | loaded | click → FRM-002 |
-| 11 | formulaDetail | container | FormulaDetail | FormulaDTO | UC-FRM-012 | loaded | — |
-| 12 | expressionDisplay | display | BieuThuc | FormulaDTO.bieuThuc | UC-FRM-012 | loaded | — |
-| 13 | variableHighlight | decoration | BienSo | FormulaDTO.bienSo[] | UC-FRM-012 | loaded | — |
-| 14 | versionBadge | badge | PhienBan | FormulaDTO.phienBan | UC-FRM-012 | loaded | — |
-| 15 | editorTextarea | input | BieuThuc | BieuThuc | UC-FRM-021 | loaded | edit → parse |
-| 16 | editorToolbar | container | VisualEditor | — | UC-FRM-021 | loaded | — |
-| 17 | insertFuncBtn | button | Command | — | UC-FRM-021 | loaded | click → insert |
-| 18 | libraryDropdown | select | ThuVien | — | UC-FRM-021 | loaded | select → insert |
-| 19 | parseError | feedback | KiemTraLoi | ErrorToken[] | UC-FRM-021 | loaded | red underline |
-| 20 | tokenHighlight | decoration | ParseTree | — | UC-FRM-021 | loaded | — |
-| 21 | testBtn | button | Command | — | UC-FRM-022 | loaded | click → test |
-| 22 | resultDisplay | display | KetQuaMau | ExecuteResult.result | UC-FRM-022 | loaded | — |
-| 23 | parseTreeViz | chart | ParseTree | ParseTreeNode | UC-FRM-022 | loaded | — |
-| 24 | saveBtn | button | Command | — | UC-FRM-023 | loaded | click → save |
-| 25 | variableTable | table | BienSo | VariableCatalogDTO.variables[] | UC-FRM-111 | loading → loaded | — |
-| 26 | varRow | table-row | BienSo | VariableDTO | UC-FRM-111 | loaded | click → edit |
-| 27 | colMaBienSo | table-col | MaBienSo | VariableDTO.maBienSo | UC-FRM-111 | loaded | — |
-| 28 | colTenBienSo | table-col | TenBienSo | VariableDTO.tenBienSo | UC-FRM-111 | loaded | — |
-| 29 | colLoai | table-col | LoaiBienSo | VariableDTO.loaiBienSo | UC-FRM-111 | loaded | — |
-| 30 | colNguon | table-col | NguonDuLieu | VariableDTO.nguonDuLieu | UC-FRM-111 | loaded | — |
-| 31 | colDonVi | table-col | DonVi | VariableDTO.donVi | UC-FRM-111 | loaded | — |
-| 32 | colGiaTri | table-col | GiaTriHienTai | VariableDTO.giaTriHienTai | UC-FRM-111 | loaded | — |
-| 33 | filterLoai | select | LoaiBienSo | VariableQuery.loaiBienSo | UC-FRM-111 | loaded | change → filter |
-| 34 | filterNguon | select | NguonDuLieu | VariableQuery.nguonDuLieu | UC-FRM-111 | loaded | change → filter |
-| 35 | addVariableBtn | button | Command | — | UC-FRM-112 | loaded | click → form |
-| 36 | refreshBtn | button | Command | — | UC-FRM-114 | loaded | click → refresh |
-| 37 | testInputForm | form | GiaTriInput | ExecuteTestCommand.variables | UC-FRM-121 | loaded | edit |
-| 38 | expectedInput | input | GiaTriExpected | TestCaseDTO.giaTriExpected | UC-FRM-121 | loaded | edit |
-| 39 | toleranceInput | input | Tolerance | TestCaseDTO.tolerance | UC-FRM-121 | loaded | edit |
-| 40 | runTestBtn | button | Command | — | UC-FRM-121 | loaded | click → execute |
-| 41 | runBatchBtn | button | Command | — | UC-FRM-122 | loaded | click → batch |
-| 42 | resultBadge | badge | KetQuaTest | TestResultDTO.result | UC-FRM-121 | loaded | PASS/FAIL/WARN |
-| 43 | resultDiff | text | DiffPct | TestResultDTO.diffPct | UC-FRM-121 | loaded | — |
-| 44 | batchSummary | display | BatchSummary | BatchTestResultDTO | UC-FRM-122 | loaded | — |
-| 45 | passCount | text | PassCount | BatchTestResultDTO.passCount | UC-FRM-122 | loaded | — |
-| 46 | failCount | text | FailCount | BatchTestResultDTO.failCount | UC-FRM-122 | loaded | — |
-| 47 | failDetail | list | FailDetail | TestResultDTO[] (fail) | UC-FRM-122 | loaded | — |
-| 48 | regressionWarning | banner | WarningBanner | — | UC-FRM-122 | loaded | — |
-| 49 | saveTestBtn | button | Command | — | UC-FRM-123 | loaded | click → save |
-| 50 | compareBtn | button | Command | — | UC-FRM-124 | loaded | click → compare |
-| 51 | compareTable | table | CompareOutput | VersionComparison[] | UC-FRM-124 | loading → loaded | — |
-| 52 | compareChart | chart | CompareOutput | VersionComparison[] | UC-FRM-124 | loading → loaded | — |
-| 53 | loadingSkeleton | feedback | LoadingState | — | UC-FRM-0{11/12/13} | loading | — |
-| 54 | emptyState | feedback | EmptyState | — | UC-FRM-0{11/12/13} | loaded | — |
-| 55 | errorState | feedback | ErrorState | — | UC-FRM-0{11/12/13} | error | — + retry |
-| 56 | paginateNav | navigation | Pagination | FormulaQuery.page | UC-FRM-011 | loaded | click → page |
+| 1 | headerTitle | display | Portfolio Rebalance Context | RebalanceVM.portfolio.name | UC-ANL-006 | LOADED |
+| 2 | portfolioSelector | select | Portfolio Aggregate | RebalanceVM.portfolio.id | UC-ANL-006 | LOADED | change → reload |
+| 3 | driftCardCurrentDE | KPI | DriftSummaryVO.currentDE | DriftSummaryVO.currentDE.displayPct | UC-ANL-006 | LOADED |
+| 4 | driftCardTargetDE | KPI | DriftSummaryVO.targetDE | DriftSummaryVO.targetDE.displayPct | UC-ANL-006 | LOADED |
+| 5 | driftCardMaxDrift | KPI | DriftSummaryVO.maxDriftPct | DriftSummaryVO.maxDriftPct.displayPct | UC-ANL-006 | LOADED |
+| 6 | driftCardTradesNeeded | KPI | DriftSummaryVO.tradesNeeded | DriftSummaryVO.tradesNeeded | UC-ANL-006 | LOADED |
+| 7 | driftCardTotalEstFee | KPI | DriftSummaryVO.totalEstFee | DriftSummaryVO.totalEstFee.display | UC-ANL-006 | LOADED |
+| 8 | allocationComparisonTable | table | AllocationComparisonDTO[] | RebalanceVM.allocations | UC-ANL-006 | LOADED |
+| 9 | colSector | table-col | Sector entity | AllocationComparisonDTO.sectorName | UC-ANL-006 | LOADED |
+| 10 | colCurrentPct | table-col | Actual Allocation | AllocationComparisonDTO.currentPct | UC-ANL-006 | LOADED |
+| 11 | colTargetPct | table-col | Target Allocation | AllocationComparisonDTO.targetPct | UC-ANL-006 | LOADED |
+| 12 | colDiffPct | table-col | DriftItem.drift | AllocationComparisonDTO.diffPct | UC-ANL-006 | LOADED |
+| 13 | colDiffAmount | table-col | Drift value in VND | AllocationComparisonDTO.diffAmount.display | UC-ANL-006 | LOADED |
+| 14 | colStatus | badge | DriftStatus enum | AllocationComparisonDTO.status | UC-ANL-006 | LOADED |
+| 15 | statusBadgeOver | badge | DriftStatus.over | DriftStatus.over | UC-ANL-006 | LOADED |
+| 16 | statusBadgeUnder | badge | DriftStatus.under | DriftStatus.under | UC-ANL-006 | LOADED |
+| 17 | statusBadgeOK | badge | DriftStatus.ok | DriftStatus.ok | UC-ANL-006 | LOADED |
+| 18 | proposedTradesTable | table | ProposedTradeDTO[] | RebalanceVM.proposedTrades | UC-ANL-006 | LOADED |
+| 19 | tradeColAction | table-col | TradeAction enum | ProposedTradeDTO.action | UC-ANL-006 | LOADED |
+| 20 | tradeColSymbol | table-col | Security entity | ProposedTradeDTO.symbol | UC-ANL-006 | LOADED |
+| 21 | tradeColSecurityName | table-col | Security entity | ProposedTradeDTO.securityName | UC-ANL-006 | LOADED |
+| 22 | tradeColSector | table-col | Sector entity | ProposedTradeDTO.sectorName | UC-ANL-006 | LOADED |
+| 23 | tradeColQty | table-col | Trade sizing calc | ProposedTradeDTO.qty | UC-ANL-006 | LOADED |
+| 24 | tradeColPrice | table-col | Market price | ProposedTradeDTO.price.display | UC-ANL-006 | LOADED |
+| 25 | tradeColAmount | table-col | Trade amount calc | ProposedTradeDTO.amount.display | UC-ANL-006 | LOADED |
+| 26 | tradeColEstFee | table-col | Fee estimation | ProposedTradeDTO.estFee.display | UC-ANL-006 | LOADED |
+| 27 | tradeColReason | table-col | Drift reason | ProposedTradeDTO.reason | UC-ANL-006 | LOADED |
+| 28 | cancelBtn | button | Navigation command | — | UC-ANL-006 | * | click |
+| 29 | updateTargetBtn | button | TargetAllocation AR | — | UC-ANL-007 | LOADED | click → modal |
+| 30 | executeBtn | button | Rebalance command | ExecuteRebalanceRequest | UC-ANL-008 | LOADED | click → submit |
+| 31 | loadingSkeletonDrift | skeleton | Loading state | — | UC-ANL-006 | LOADING |
+| 32 | loadingSkeletonTables | skeleton | Loading state | — | UC-ANL-006 | LOADING |
+| 33 | emptyStateBalanced | empty | Balanced portfolio | allocations = [] | UC-ANL-006 | LOADED |
+| 34 | emptyStateNoHoldings | empty | Empty portfolio | holdings = [] | UC-ANL-006 | LOADED |
+| 35 | errorStateBanner | error | API error | — | UC-ANL-006 | ERROR |
+| 36 | retryBtn | button | Retry command | — | UC-ANL-006 | ERROR | click → retry |
+| 37 | successBanner | toast | Execution result | ExecuteRebalanceResponse.message | UC-ANL-008 | TRADED |
+| 38 | doneBtn | button | Navigation command | — | UC-ANL-008 | TRADED | click → ANL-001 |
+
+**Total: 38 items. Target: ≥30. Status: PASS.**
 
 ---
 

@@ -22,7 +22,7 @@
 | 7 | ACC-101A | Cài đặt tài khoản | **PASS** | **DONE** | SDL-A rút gọn/T2 wireframe + §36B checklist + §36A (19) + State Machine (8 states) + I18N (25 keys ACC101_N) — V2: canonical 14 sections, §4.1-4.6 added |
 | 8 | ACC-102A | Chi tiết giao dịch | **PASS** | **DONE** | SDL-A/T1 read-only wireframe + §36B checklist + §36A (24) + State Machine (6 states) + I18N (33 keys ACC102_N) — V2: canonical 14 sections, §4.1-4.6 added |
 | 9 | ANL-001A | Portfolio Analytics Dashboard | **PASS** | **DONE** | PATTERN-004 dashboard + tabs + §36B + §36A (27) + State Machine (4) + I18N (39 keys ANL001_N) — V2: canonical 14 sections, §4.1-4.6 added, I18N migration note |
-| 10 | ANL-002A | Rebalance Portfolio | FAIL (1 defect) | TODO | Missing §4 subsections |
+| 10 | ANL-002A | Rebalance Portfolio | **PASS** | **DONE** | SDL-B wireframe (Z-CMD/Z-WORK) + §4.1-4.7 subsections + §36B 13/13 + §36A ref (38 items) + State Machine (7 states) + I18N (42 keys ANL002_N) + §7 TypeScript DTOs — V2: canonical 14 sections restructured |
 | 11 | APA-001A | Phân tích Phải thu & Tuổi nợ | FAIL (4 defects) | TODO | Missing §4 subsections |
 | 12 | APA-002A | Phân tích Phải trả & Lịch đến hạn | FAIL (5 defects) | TODO | Missing §4 subsections |
 | 13 | APA-003A | Ghi nhận & Đối soát Thu | FAIL (3 defects) | TODO | Missing §4 subsections |
@@ -93,11 +93,11 @@
 
 ## Summary
 - **Total unique screens**: 63 (75 SPEC.md files with variants)
-- **Validator PASS**: 18 / 75
-- **Validator FAIL**: 57 / 75
-- **DONE (validator + semantic)**: 18
+- **Validator PASS**: 19 / 75
+- **Validator FAIL**: 56 / 75
+- **DONE (validator + semantic)**: 19
 - **IN_PROGRESS**: 1 (CFN-002A)
-- **TODO**: 56
+- **TODO**: 55
 - **BLOCKED**: 0
 
 ---
@@ -121,7 +121,7 @@
 | ACC-101A | §4 SDL-A rút gọn/T2 + §9 (8 states) + §36A (19) + §36B; removed dup §12 i18n |
 | ACC-102A | §4 SDL-A/T1 + §9 (6 states incl. NOT_FOUND/FORBIDDEN) + §36A (24) + §36B; removed dup §12 i18n; malformed row fixed |
 | ANL-001A | removed dup bottom Z-CMD bar; EN→VI empty-state copy; §14 renumber; inserted missing ANL001_25/33–39 i18n keys |
-| ANL-002A | section renumber cascade (§13→§14 … §20→§21) |
+| ANL-002A | Restructured to canonical 14 sections; added §4.1–4.7 (Pattern Decision, Zone Allocation, Wireframe, Slot Sheet, Binding Sheet, Exceptions, ALGO Mapping); fixed §10 §36A to reference domain/design.md §6.1 (38 items); fixed §11 §36B to 13 checklist items; fixed §13 I18N to JSON key:value format with ANL002_ prefix (42 keys); fixed §4 wireframe with SDL-B Z-CMD/Z-WORK zones; fixed §7 TypeScript DTO interfaces; fixed domain/design.md §6.1 with ANL-002 traceability (38 items); validator PASS |
 | APA-001A | removed dup §9 API/DTO; renumbered §10→§11 … §16→§17; added missing APA001_23 |
 | APA-002A | removed dup §9; renumbered; §13 I18N→§15 |
 | APA-003A | removed duplicate §8 header + §10 i18n stub; §14→§13, §13 I18N→§14 |

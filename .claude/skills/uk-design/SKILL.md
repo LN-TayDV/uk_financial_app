@@ -3,7 +3,7 @@ name: uk-design
 description: >
   Screen design skill — SPEC.md + HTML mock. ĐỌC domain artifacts TRƯỚC.
   KHÔNG phát minh domain meaning. Lệnh: /step-3 — chạy ONE SCREEN AT A TIME.
-version: 2.0
+version: 2.1
 ---
 
 # uk-design — Screen Design SoT
@@ -37,7 +37,7 @@ Thiết kế SPEC.md đầy đủ + HTML mock cho **một màn hình tại một
 §1  Mục đích
 §2  User story
 §3  Điều kiện vào / Deep-link
-§4  Layout (wireframe) — ASCII, zones, glyphs, slot sheet, binding sheet
+§4  Layout (wireframe) — ASCII, zones, glyphs, slot sheet, binding sheet, ALGO mapping
 §5  Trường & control (field list)
 §6  Hành động (action list)
 §7  API / Dữ liệu (DTO definitions — TypeScript)
@@ -51,6 +51,18 @@ Thiết kế SPEC.md đầy đủ + HTML mock cho **một màn hình tại một
 ```
 
 **KHÔNG tự tạo cấu trúc 14 sections mới. Phải đúng thứ tự và tên section trên.**
+
+### §4 SUBSECTIONS (MANDATORY — 7 subsections)
+
+```
+§4.1 Pattern Decision       — Taxonomy → SDL pattern + density
+§4.2 Zone Allocation        — Z-CMD/Z-SUB/Z-WORK/Z-AUX or Z-DLG-BODY/Z-DLG-CMD
+§4.3 Wireframe              — ASCII with zones + glyphs
+§4.4 Slot Sheet             — Table: Slot | Zone | Glyph | Required | Width | Enable Rule
+§4.5 Binding Sheet          — Table: Slot | Event | App | Domain | Next UI State | Message
+§4.6 Exceptions             — Table: Exception | Reason | Impact | Alternative
+§4.7 ALGO Mapping           — Table: Screen Element | ALGO ID | Description
+```
 
 ---
 
@@ -88,6 +100,8 @@ Mỗi screen item phải có 1 row trong §36A table:
 [ ] API endpoints present with DTO references (§7)
 ```
 
+**§11 §36B MUST use checklist format (`- [x] item` or `- [ ] item`) for validator detection.**
+
 ---
 
 ## 5. `/step-3` COMMAND — ONE SCREEN AT A TIME
@@ -102,40 +116,46 @@ Mỗi screen item phải có 1 row trong §36A table:
    - If screen_id matches current task → RESUME from saved state
    - If different screen_id → START NEW screen, save checkpoint
 
-2. LOAD CONTEXT (minimal)
+2. LOAD CONTEXT (minimal — ONLY these files)
    - Read MATRIX.md → find screen row
    - Read domain/{CTX}/entity/design.md §6.1 (traceability source)
    - Read SPEC.md (if exists) — grep existing sections first
-   - Read SCREEN_DESIGN_LANGUAGE.md pattern for screen type
+   - Read SCREEN_DESIGN_LANGUAGE.md pattern for screen type (SDL-A…I)
+   - DO NOT READ: full SDL, other SPECs, archive docs, unrelated domain files
 
-3. DESIGN / FIX (max 2 revision rounds)
-   Round 1: Layout (§4) + Fields (§5) + Actions (§6) + API (§7)
-   Round 2: States (§8) + State Machine (§9) + §36A + §36B + §12 + §13 + §14
+3. DESIGN / FIX (max 2 revision rounds per session)
+   Round 1 (Core structure): §1–§7
+     - §1 Purpose, §2 User Story, §3 Entry/Deep-link
+     - §4 Layout: §4.1–4.7 (Pattern Decision, Zone Allocation, Wireframe, Slot Sheet, Binding Sheet, Exceptions, ALGO Mapping)
+     - §5 Fields: field list with control type, required, width semantic
+     - §6 Actions: action list with glyph, enablement rule, use case ref
+     - §7 API/DTO: TypeScript interfaces matching domain design
    
-   STOP after Round 2 even if incomplete → save blockers, move to next screen
+   Round 2 (Compliance & polish): §8–§14
+     - §8 Empty/Error states
+     - §9 State Machine: states + transitions + diagram (≥3 states incl. INITIAL/LOADING/LOADED/ERROR)
+     - §10 §36A: reference to domain/design.md §6.1 (NO inline table)
+     - §11 §36B: 13-row canonical checklist in `- [x]` format
+     - §12 Damodaran BC Mapping
+     - §13 I18N keys: JSON key:value format with screen prefix (CTXNNN_N), vi/en parity
+     - §14 Links: related screens with relative paths
+   
+   STOP after Round 2 even if incomplete → save specific blockers in checkpoint → move to next screen
 
-4. AUTOMATED VALIDATION (separate from semantic review)
-   - Run script: node .claude/skills/step-3/validate-specs.cjs --screen=<SCREEN_ID>
-   - Checks: 14 sections exist, §36A references step-2 §6.1, §36B 13 rows, §9 ≥3 states, §13 keys prefixed
+4. AUTOMATED VALIDATION (script-based, fast, no LLM context)
+   - Run: python .claude/skills/uk-design/scripts/validate_spec_structure.py <SPEC.md>
+   - Checks: 14 sections, §36A reference, §36B 13 rows, §9 ≥3 states, §13 keys prefixed, §4 zones, §7 DTOs
    - DOES NOT re-read full SDL or SPEC.md
 
 5. SEMANTIC REVIEW (only if automated PASS)
-   - Human/agent review: traceability quality, i18n convention, wireframe SDL compliance
-   - Max 1 round
+   - Human/agent review: traceability quality, i18n convention (CAS002_19 style), wireframe SDL compliance
+   - Max 1 round per screen
+   - Findings → blockers in checkpoint
 
 6. SAVE & CHECKPOINT
    - Write SPEC.md
-   - Update MATRIX.md with evidence
-   - Write .claude/step3_checkpoint.json:
-     {
-       "screen_id": "CAS-002A",
-       "status": "DONE|IN_PROGRESS|BLOCKED",
-       "round": 1|2,
-       "files_modified": ["CAS/002/a/SPEC.md"],
-       "validations_run": ["structure", "traceability"],
-       "blockers": [],
-       "next_action": "proceed_to_next_screen"
-     }
+   - Update MATRIX.md with specific evidence (not just "DONE")
+   - Write .claude/step3_checkpoint.json with status, round, phase, files, validations, blockers
 
 7. PROCEED TO NEXT SCREEN (user invokes /step-3 again with next ID)
 ```
