@@ -13,11 +13,11 @@
 
 ---
 
-## §1. Mục đích (1–2 câu)
+## §1. Mục đích
 
 Trang cài đặt tài khoản — cho phép người dùng cấu hình hạn mức nạp/rút hàng ngày và tùy chọn thông báo (email/SMS) cho các sự kiện tài khoản. Hạn mức tối đa hệ thống: 5.000.000.000 VND.
 
-## §2. User story
+## §2. User Story
 
 > Là **chủ tài khoản**, tôi muốn **cài đặt hạn mức giao dịch và thông báo**, để **kiểm soát rủi ro và theo dõi hoạt động tài khoản**.
 
@@ -29,18 +29,23 @@ Trang cài đặt tài khoản — cho phép người dùng cấu hình hạn m�
 | HOM-001  | Click tài khoản    | ACC-101  |
 | Deep-link | `/acc/settings?accountId=` | ACC-101 |
 
-## §4. Bố cục (wireframe — SDL-A rút gọn: Settings Form)
+## §4. Layout / Wireframe / Detail
 
-> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: **SDL-A rút gọn / T2** — Settings register: form + [PRI], ít delete (R05, R06, R07, R09). Phù hợp vì task = cấu hình hạn mức + thông báo trên 1 form, không có master list, không có batch.
+### 4.1 SDL Pattern Decision
+- **Pattern:** SDL-A rút gọn / T2 — Settings Form (Config register)
+- **Type:** T2
+- **Primary Task:** Cấu hình hạn mức nạp/rút hàng ngày + tùy chọn thông báo email/SMS
+- **Why this pattern:** Task = cấu hình settings trên 1 form, không có master list, không có batch — khớp SDL-A rút gọn/T2: Z-CMD top, Z-WORK center với 2 sections, Z-AUX không dùng. Toggle [⟷] cho ON/OFF notification prefs (R17). Limit inputs là money input width M (R10).
 
-**Zone allocation (full-screen):**
-
+### 4.2 Zone Allocation (full-screen: đủ 4 zone)
 | Zone | ASCII Region | Content | SDL Rule |
 |------|--------------|---------|----------|
-| Z-CMD | Top | [NAV ←] [PRI Lưu cài đặt] [Cancel Hủy] | R06, R19-R24 |
+| Z-CMD | Top | [NAV ←] [PRI Lưu cài đặt] [Cancel Hủy] + Account context display | R06, R19-R24 |
 | Z-WORK | Center | Section 1: Cài đặt hạn mức · Section 2: Cài đặt thông báo | R07, R09 |
-| Z-AUX | — | Không dùng | — |
+| Z-AUX | — | Không dùng (không có criteria strip) | — |
+| Z-SUB | — | Không dùng (không có subject list) | — |
 
+### 4.3 ASCII Wireframe
 ```
 ┌─ Z-CMD ─────────────────────────────────────────────────────────┐
 │ [NAV ←]                    Tài khoản: 1234567890 - VietinBank   │
@@ -63,7 +68,6 @@ Trang cài đặt tài khoản — cho phép người dùng cấu hình hạn m�
 ```
 
 ### 4.4 Slot Sheet
-
 | Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule (R36-R39) |
 |------|------|-------|----------|------------------|------------------------|
 | accountContext | Z-CMD | display | — | M | always (read-only context) |
@@ -81,24 +85,22 @@ Trang cài đặt tài khoản — cho phép người dùng cấu hình hạn m�
 | backBtn | Z-CMD | [NAV] | — | S | always |
 
 ### 4.5 Binding Sheet
-
 | Slot | Event | App Operation | Domain Operation | Next UI State | Message |
 |------|-------|---------------|------------------|---------------|---------|
 | dailyDepositLimit | change | UI validation | INV-SET-001/006 check | valid/invalid | INV-SET-001/006 error |
 | dailyWithdrawLimit | change | UI validation | INV-SET-002/003/006 check | valid/invalid | INV-SET-002/003/006 error |
 | toggles | change | UI state | — | dirty | — |
 | largeBalanceThreshold | change | UI validation | INV-SET-004 check | valid/invalid | INV-SET-004 error |
-| saveBtn | click | UC-ACC-101 UpdateAccountSettings | AccountSettings update | saving → saved | success toast / INV-SET-005 banner |
-| cancelBtn | click | revert | — | loaded (pristine) | — |
+| saveBtn | click | UC-ACC-101 UpdateAccountSettings | AccountSettings update | SAVING → SAVED | success toast / INV-SET-005 banner |
+| cancelBtn | click | revert | — | LOADED (pristine) | — |
+| backBtn | click | navigate | — | ACC-002a | — |
 
 ### 4.6 Exceptions
-
 | Exception | Reason | Impact | Alternative |
 |-----------|--------|--------|-------------|
 | (none) | — | — | — |
 
-**ALGO Mapping in Wireframe:**
-
+### ALGO Mapping in Wireframe
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
 | accountContext | ALGO-011 | `AccountSettingsDto.accountId` |
@@ -108,37 +110,30 @@ Trang cài đặt tài khoản — cho phép người dùng cấu hình hạn m�
 | largeBalanceThreshold | ALGO-004 | `AccountSettingsDto.notifications.largeBalanceThreshold` |
 | saveBtn | ALGO-004 | `PUT /api/acc/settings` → `UpdateSettingsResponse` |
 
-**Why this pattern:** Settings register cho 1 account — form-centric, không cần master list bên trái (T2). Toggle [⟷] cho ON/OFF notification prefs (R17). Limit inputs là money input width M (R10).
+## §5. Fields & Controls
 
-## §5. Trường & control
-
-| Mã              | Nhãn VN              | Kiểu     | BB | Nguồn / Domain                    |
-|-----------------|----------------------|----------|:--:|-----------------------------------|
-| `dailyDepositLimit` | Hạn mức nạp hàng ngày | Money   |    | Account.dailyDepositLimit (VND)    |
-| `dailyWithdrawLimit` | Hạn mức rút hàng ngày | Money |    | Account.dailyWithdrawLimit (VND)  |
-| `emailOnDeposit` | Email khi có tiền vào  | Toggle  |    | NotificationPrefs.emailOnDeposit  |
-| `emailOnWithdraw` | Email khi có tiền ra | Toggle  |    | NotificationPrefs.emailOnWithdraw|
+| Mã | Nhãn VN | Kiểu | BB | Nguồn / Domain |
+|----|---------|------|:--:|----------------|
+| `dailyDepositLimit` | Hạn mức nạp hàng ngày | Money | | Account.dailyDepositLimit (VND) |
+| `dailyWithdrawLimit` | Hạn mức rút hàng ngày | Money | | Account.dailyWithdrawLimit (VND) |
+| `emailOnDeposit` | Email khi có tiền vào | Toggle | | NotificationPrefs.emailOnDeposit |
+| `emailOnWithdraw` | Email khi có tiền ra | Toggle | | NotificationPrefs.emailOnWithdraw |
 | `emailOnLargeBalanceChange` | Email khi số dư thay đổi lớn | Toggle | | NotificationPrefs.emailOnLargeBalanceChange |
-| `largeBalanceThreshold` | Ngưỡng thay đổi lớn | Money |    | NotificationPrefs.largeBalanceThreshold |
-| `smsOnDeposit`  | SMS khi có tiền vào   | Toggle  |    | NotificationPrefs.smsOnDeposit    |
-| `smsOnWithdraw` | SMS khi có tiền ra   | Toggle  |    | NotificationPrefs.smsOnWithdraw   |
+| `largeBalanceThreshold` | Ngưỡng thay đổi lớn | Money | | NotificationPrefs.largeBalanceThreshold |
+| `smsOnDeposit` | SMS khi có tiền vào | Toggle | | NotificationPrefs.smsOnDeposit |
+| `smsOnWithdraw` | SMS khi có tiền ra | Toggle | | NotificationPrefs.smsOnWithdraw |
 
-## §6. Hành động
+## §6. Actions
 
-| Nút            | Kết quả                  | Quyền | Use Case   |
-|----------------|--------------------------|-------|-----------|
-| **Lưu**        | Lưu cài đặt             | Edit  | UC-ACC-101 |
-| **Hủy**        | Revert to loaded values  | —     | —         |
+| Action ID | Label | Semantic Type | Trigger | Use Case | Input | Validation | Domain/Application Effect | Success | Failure | Next State | I18N Key |
+|-----------|-------|---------------|---------|----------|-------|------------|---------------------------|---------|---------|------------|----------|
+| save | Lưu cài đặt | PRI | Click [PRI Lưu cài đặt] | UC-ACC-101 | UpdateSettingsRequest | INV-SET-001..006 | PUT /api/acc/settings | SAVED toast | ERROR banner | SAVING→SAVED/ERROR | ACC101_14 |
+| cancel | Hủy | SEC | Click [Hủy] | — | — | — | Revert to loaded values | LOADED (pristine) | — | LOADED | ACC101_15 |
+| back | Quay lại | NAV | Click [NAV ←] | — | — | — | Navigate to ACC-002a | ACC-002a loaded | — | LOADED | ACC101_15 |
 
-## §7. API / dữ liệu
-
-| Method | Resource                         | DTO                         |
-|--------|----------------------------------|-----------------------------|
-| GET    | `/api/acc/settings?accountId=`    | `AccountSettingsDto`         |
-| PUT    | `/api/acc/settings`               | `UpdateSettingsRequest` → `UpdateSettingsResponse` |
+## §7. API / DTO
 
 ### 7.1 Response — `AccountSettingsDto`
-
 ```typescript
 interface AccountSettingsDto {
     accountId: string;
@@ -157,7 +152,6 @@ interface AccountSettingsDto {
 ```
 
 ### 7.2 Request — `UpdateSettingsRequest`
-
 ```typescript
 interface UpdateSettingsRequest {
     accountId: string;
@@ -171,6 +165,30 @@ interface UpdateSettingsRequest {
         smsOnDeposit?: boolean;
         smsOnWithdraw?: boolean;
     };
+}
+```
+
+### 7.3 API Endpoints
+| Method | Resource | Request DTO | Response DTO | Use Case |
+|--------|----------|-------------|--------------|----------|
+| GET | `/api/acc/settings?accountId=` | — | `AccountSettingsDto` | UC-ACC-101 (load) |
+| PUT | `/api/acc/settings` | `UpdateSettingsRequest` | `UpdateSettingsResponse` | UC-ACC-101 (save) |
+
+### 7.4 Response — `UpdateSettingsResponse`
+```typescript
+interface UpdateSettingsResponse {
+    accountId: string;
+    dailyDepositLimit: number;
+    dailyWithdrawLimit: number;
+    notifications: {
+        emailOnDeposit: boolean;
+        emailOnWithdraw: boolean;
+        emailOnLargeBalanceChange: boolean;
+        largeBalanceThreshold: number;
+        smsOnDeposit: boolean;
+        smsOnWithdraw: boolean;
+    };
+    updatedAt: string;
 }
 ```
 
@@ -189,30 +207,42 @@ interface UpdateSettingsRequest {
 
 ```text
 INITIAL ──(mount)──► LOADING ──(GET /api/acc/settings OK)──► LOADED
-                                                                     │
-                                           ┌─(edit)──► DIRTY ─(click Lưu)─► SAVING
-                                           │                                        │
-                                           │                     ┌─(OK)──► SAVED ─(toast)─► LOADED
-                                           │                     └─(fail)─► ERROR ─(retry)─► SAVING
-                                           └─(click Hủy)──► LOADED (revert)
+                                                                      │
+                                            ┌─(edit)──► DIRTY ─(click Lưu)─► SAVING
+                                            │                                        │
+                                            │                     ┌─(OK)──► SAVED ─(toast)─► LOADED
+                                            │                     └─(fail)─► ERROR ─(retry)─► SAVING
+                                            └─(click Hủy)──► LOADED (revert)
 LOADED/ERROR ──(Account.status ≠ ACTIVE)──► LOCKED (fields disabled, INV-SET-005 banner)
 ```
 
-| State | Trigger | UI |
-|---|---|---|
-| `INITIAL` | Screen mount | Skeleton form |
-| `LOADING` | GET settings in-flight | Skeleton fields |
-| `LOADED` | Settings received | Form populated, pristine |
-| `DIRTY` | Any field changed | [PRI Lưu] enabled when valid |
-| `SAVING` | Click [PRI Lưu] | Spinner on button, form locked |
-| `SAVED` | PUT success | Success toast "Cài đặt đã được lưu", back to LOADED |
-| `ERROR` | GET/PUT failure | Error banner + Retry |
-| `LOCKED` | Account.status ≠ ACTIVE | All fields disabled, warning banner (INV-SET-005) |
+**States:**
+- `INITIAL`: Screen mount, show skeleton form
+- `LOADING`: GET settings in-flight, skeleton fields
+- `LOADED`: Settings received, form populated, pristine
+- `DIRTY`: Any field changed, [PRI Lưu] enabled when valid
+- `SAVING`: Click [PRI Lưu], spinner on button, form locked
+- `SAVED`: PUT success, success toast "Cài đặt đã được lưu", back to LOADED
+- `ERROR`: GET/PUT failure, error banner + Retry
+- `LOCKED`: Account.status ≠ ACTIVE, all fields disabled, warning banner (INV-SET-005)
+
+**Transitions:**
+
+| From | Event | To | Side Effects |
+|------|-------|----|--------------|
+| INITIAL | Mount | LOADING | Fire GET /api/acc/settings |
+| LOADING | Response OK | LOADED | Populate form |
+| LOADING | Error | ERROR | Error banner + retry |
+| LOADED | Field change | DIRTY | Enable save if valid |
+| DIRTY | Click [PRI Lưu] | SAVING | Fire PUT /api/acc/settings |
+| SAVING | Response OK | SAVED | Success toast, back to LOADED |
+| SAVING | Error | ERROR | Error banner |
+| DIRTY | Click [Hủy] | LOADED | Revert to loaded values |
+| LOADED/ERROR | Account.status ≠ ACTIVE | LOCKED | Disable fields, show INV-SET-005 banner |
 
 ## §10. §36A — Domain Traceability
 
 > **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
->
 > Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
 > §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
@@ -251,19 +281,19 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 | 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10: 19 rows |
 | 2 | §36A DTO Field column filled | PASS | All rows map to AccountSettingsDto or — |
 | 3 | §36A Use Case column filled | PASS | UC-ACC-101 on configurable items |
-| 4 | §4 SDL Pattern Decision (SDL-A rút gọn / T2) | PASS | §4 |
-| 5 | §4 Zone Allocation (Z-CMD / Z-WORK) | PASS | §4 |
-| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
+| 4 | §4 SDL Pattern Decision (SDL-A rút gọn / T2) | PASS | §4.1 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-WORK) | PASS | §4.2 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4.3 |
 | 7 | §4 Slot Sheet | PASS | §4.4 |
 | 8 | §4 Binding Sheet | PASS | §4.5 |
-| 9 | TypeScript DTO interfaces present | PASS | §7.1 / §7.2 |
+| 9 | TypeScript DTO interfaces present | PASS | §7.1–7.4 |
 | 10 | State Machine present (≥3 states) | PASS | §9: 8 states |
-| 11 | §36D Damodaran / Regulatory BC Mapping | PASS | §12 |
+| 11 | Damodaran / Regulatory BC Mapping present | PASS | §12 |
 | 12 | I18N keys ≥15 with screen prefix | PASS | §13: 25 keys `ACC101_N` |
-| 13 | §14 Liên kết (back links) | PASS | §14: parent ACC-002a, HOM-001 |
+| 13 | §14 Links (back links) | PASS | §14: parent ACC-002a, HOM-001 |
 | 14 | §36B checklist itself present | PASS | This section |
 
-## §12. §36D — Damodaran BC Mapping
+## §12. Damodaran BC Mapping
 
 | BC | Domain Concept | Formula | Regulatory Ref | Screen Item |
 |---|---|---|---|---|
@@ -276,6 +306,8 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 > **Note**: ACC-101 is a configuration/settings screen — no financial calculation formulas apply. Damodaran metrics (XIRR, CAGR, Sharpe, etc.) are not applicable. System maximum limit (5B VND) is a business constraint.
 
 ## §13. I18N Keys
+
+**I18N status:** LEGACY dot-namespace registry (./i18n/vi.json + en.json, 25 keys). Numeric `ACC101_{N}` migration PENDING per CAS002_19 — do not issue new keys in legacy format; new texts must be registered as `ACC101_{N}` per G.1.
 
 | Key | Vietnamese | English |
 |---|---|---|
@@ -305,11 +337,14 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 | ACC101_24 | Không thể lưu cài đặt | Failed to Save Settings |
 | ACC101_25 | VND | VND |
 
-**§13 total: 25 keys. Format: `ACC101_{N}`. vi/en parity: OK. Status: PASS.**
+**§13 total: 25 keys. Format: `ACC101_{N}`. vi/en parity: OK. Status: PASS (legacy registry with migration note).**
 
-## §14. Liên kết
+## §14. Links
 
 - **Parent**: [ACC-002a](../002/a/SPEC.md) — Account Detail → accountId context
 - **Hub**: [HOM-001a](../../HOM/001/a/SPEC.md) — Portfolio Overview → click tài khoản
 - **Downstream**: ACC-002a (settings refresh after save), NotificationService (email/SMS preferences)
 - **Events**: AccountSettingsUpdated, DailyLimitChanged, NotificationPreferenceChanged
+- **Domain Design**: [domain/design.md](./domain/design.md)
+- **Entity Design**: [entity/design.md](./entity/design.md)
+- **SCREEN_DESIGN_LANGUAGE.md**: [SDL](../../skills/uk-design/SCREEN_DESIGN_LANGUAGE.md)

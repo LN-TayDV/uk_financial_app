@@ -19,7 +19,7 @@
 
 Modal nạp tiền vào tài khoản — cho phép người dùng nhập số tiền, chọn phương thức thanh toán, và xác nhận giao dịch nạp tiền. Hệ thống validate hạn mức hàng ngày, tạo transaction với reference tự động, cập nhật số dư và emit domain event.
 
-## §2. User story
+## §2. User Story
 
 > Là **nhà đầu tư**, tôi muốn **nạp tiền vào tài khoản**, để **bổ sung vốn đầu tư**.
 
@@ -31,11 +31,21 @@ Modal nạp tiền vào tài khoản — cho phép người dùng nhập số ti
 | ACC-002  | Click [PRI Nạp tiền]     | ACC-002b |
 | Deep-link| N/A (triggered by parent)| ACC-002b |
 
-## §4. Bố cục (Layout — wireframe)
+## §4. Layout / Wireframe / Detail
 
-**Pattern:** SDL-G / T6 — Setting Dialog (set-modal)
-**Zone:** Z-DLG-BODY (form fields) + Z-DLG-CMD (buttons)
+### 4.1 SDL Pattern Decision
+- **Pattern:** SDL-G / T6 — Setting Dialog (set-modal)
+- **Type:** T6
+- **Primary Task:** Nhập số tiền nạp, chọn phương thức thanh toán, xác nhận nạp tiền
+- **Why this pattern:** Task là form nhập đơn giản (modal) với 3 trường chính (số tiền, phương thức, reference) + panel thông tin ngân hàng + 2 nút hành động — khớp SDL-G: Z-DLG-BODY cho form fields, Z-DLG-CMD cho [PRI] [SEC].
 
+### 4.2 Zone Allocation (dialog: đủ 2 zone)
+| Zone | ASCII Region | Content | SDL Rule |
+|------|--------------|---------|----------|
+| Z-DLG-BODY | Upper | Title + Account display + Amount input + Payment method + Reference + Bank info panel | R15 |
+| Z-DLG-CMD | Bottom | [Hủy] [PRI Xác nhận nạp] | R16 |
+
+### 4.3 ASCII Wireframe
 ```
 ┌─ Z-DLG-BODY ─────────────────────────────────────────────────────────┐
 │ Nạp tiền                                                    ✕      │
@@ -64,108 +74,149 @@ Modal nạp tiền vào tài khoản — cho phép người dùng nhập số ti
 └─────────────────────────────────────────────────────────────────────┘
 ```
 
-**ALGO Mapping in Wireframe:**
+### 4.4 Slot Sheet
+| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule (R36-R39) |
+|------|------|-------|----------|------------------|------------------------|
+| modalTitle | Z-DLG-BODY | display | ✓ | M | always |
+| closeBtn | Z-DLG-BODY | [SEC] | — | S | always |
+| accountDisplay | Z-DLG-BODY | display | — | M | always |
+| amountInput | Z-DLG-BODY | [__] | ✓ | M | IDLE |
+| amountHint | Z-DLG-BODY | hint | — | S | always |
+| paymentMethodSelect | Z-DLG-BODY | [▼____] | ✓ | M | IDLE |
+| referenceDisplay | Z-DLG-BODY | [______] | — | M | always |
+| referenceCopyBtn | Z-DLG-BODY | [SEC] | — | S | always |
+| bankInfoPanel | Z-DLG-BODY | panel | — | L | always |
+| bankNameCopyBtn | Z-DLG-BODY | [SEC] | — | S | always |
+| accountNumberCopyBtn | Z-DLG-BODY | [SEC] | — | S | always |
+| referenceCopyBtn2 | Z-DLG-BODY | [SEC] | — | S | always |
+| noteText | Z-DLG-BODY | display | — | M | always |
+| cancelBtn | Z-DLG-CMD | [SEC] | ✓ | S | always |
+| confirmBtn | Z-DLG-CMD | [PRI] | ✓ | S | amount valid + paymentMethod selected |
 
-| Wireframe Element         | ALGO Source | DTO Output Field                     |
+### 4.5 Binding Sheet
+| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
+|------|-------|---------------|------------------|---------------|---------|
+| amountInput | change | validate | INV-DEP-001, INV-DEP-002 | IDLE (valid/invalid) | ACC002B_13/14 |
+| paymentMethodSelect | change | validate | INV-DEP-003 | IDLE (valid/invalid) | ACC002B_15 |
+| referenceCopyBtn | click | clipboard | — | IDLE | — |
+| bankNameCopyBtn | click | clipboard | — | IDLE | — |
+| accountNumberCopyBtn | click | clipboard | — | IDLE | — |
+| referenceCopyBtn2 | click | clipboard | — | IDLE | — |
+| confirmBtn | click | POST /api/accounts/:id/deposit | ALGO-005 executeDeposit | PROCESSING → SUCCESS/ERROR | ACC002B_18/16/17 |
+| cancelBtn / closeBtn | click | close modal | — | CLOSED | — |
+
+### 4.6 Exceptions
+| Exception | Reason | Impact | Alternative |
+|-----------|--------|--------|-------------|
+| None | Standard SDL-G dialog | — | — |
+
+### ALGO Mapping in Wireframe
+| Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
-| Account display (read-only)| ALGO-011 | `AccountSummary.accountNumber` |
-| Amount input              | ALGO-004   | `DepositRequestVO.amount` (+ INV-DEP-001, INV-DEP-002) |
-| Payment method select     | ALGO-004   | `DepositRequestVO.paymentMethod` (+ INV-DEP-003) |
-| Reference display         | ALGO-005   | `DepositRequestVO.reference` |
-| Bank transfer info panel  | ALGO-005   | `AccountSummary.bankName`, `AccountSummary.accountNumber` |
-| Confirm button            | ALGO-005   | `executeDeposit → DepositResponseVO` |
-| Cancel button             | —          | — (close modal) |
+| Account display (read-only) | ALGO-011 | `AccountSummary.accountNumber` |
+| Amount input | ALGO-004 | `DepositRequestVO.amount` (+ INV-DEP-001, INV-DEP-002) |
+| Payment method select | ALGO-004 | `DepositRequestVO.paymentMethod` (+ INV-DEP-003) |
+| Reference display | ALGO-005 | `DepositRequestVO.reference` |
+| Bank transfer info panel | ALGO-005 | `AccountSummary.bankName`, `AccountSummary.accountNumber` |
+| Confirm button | ALGO-005 | `executeDeposit → DepositResponseVO` |
+| Cancel button | — | — (close modal) |
 
-## §5. Trường & control
+## §5. Fields & Controls
 
-| Mã            | Nhãn              | Loại control      | Bắt buộc | Width  | Nguồn DTO                        | Use Case        |
-|---------------|-------------------|-------------------|---------|--------|----------------------------------|----------------|
-| accountId     | Tài khoản          | Display (read-only)|        | M      | `Account.accountNumber`          | —              |
-| amount        | Số tiền nạp        | Input (VND format) | ✓      | M      | `DepositRequestVO.amount`        | UC-ACC-002b    |
-| paymentMethod | Phương thức TT     | Select            | ✓        | M      | `DepositRequestVO.paymentMethod` | UC-ACC-002b    |
-| reference     | Nội dung CK        | Display (auto-copy)|        | M      | `DepositRequestVO.reference`     | —              |
-| bankInfo      | Thông tin CK       | Display panel     |          | L      | `AccountSummary`                 | —              |
+| Mã | Nhãn UI | Kiểu control | Bắt buộc | Width | Nguồn DTO | Use Case |
+|----|---------|--------------|----------|-------|-----------|----------|
+| accountId | Tài khoản | Display (read-only) | — | M | `Account.accountNumber` | — |
+| amount | Số tiền nạp | Input (VND format) | ✓ | M | `DepositRequestVO.amount` | UC-ACC-002b |
+| paymentMethod | Phương thức TT | Select | ✓ | M | `DepositRequestVO.paymentMethod` | UC-ACC-002b |
+| reference | Nội dung CK | Display (auto-copy) | — | M | `DepositRequestVO.reference` | — |
+| bankInfo | Thông tin CK | Display panel | — | L | `AccountSummary` | — |
 
-## §6. Hành động
+### 5.1 Enum — PaymentMethod
+| Value | Label VN | Label EN | Notes |
+|-------|----------|----------|-------|
+| `BANK_TRANSFER` | Chuyển khoản ngân hàng | Bank Transfer | |
+| `CARD` | Thẻ | Card | |
 
-| Nút / Action            | Loại   | Sự kiện          | Application Operation  | Kết quả                        | Quyền  |
-|------------------------|--------|-----------------|-----------------------|--------------------------------|--------|
-| **Xác nhận nạp**       | [PRI]  | Click           | UC-ACC-002b           | POST /api/accounts/:id/deposit | Edit   |
-| **Hủy**                | [SEC]  | Click / Esc     | — (close modal)       | Modal closed                   | —      |
-| **Copy reference**     | [SEC]  | Click           | — (clipboard)         | Reference copied to clipboard  | —      |
-| **Close (✕)**          | [SEC]  | Click           | — (close modal)       | Modal closed                   | —      |
+### 5.2 Enum — TransactionStatus
+| Value | Label VN | Label EN | Notes |
+|-------|----------|----------|-------|
+| `PENDING` | Đang xử lý | Pending | |
+| `PROCESSING` | Đang xử lý | Processing | |
+| `COMPLETED` | Hoàn thành | Completed | |
+| `FAILED` | Thất bại | Failed | |
+
+### 5.3 Enum — TransactionType
+| Value | Label VN | Label EN | Notes |
+|-------|----------|----------|-------|
+| `DEPOSIT` | Nạp tiền | Deposit | |
+
+## §6. Actions
+
+| Action ID | Label | Semantic Type | Trigger | Use Case | Input | Validation | Domain/Application Effect | Success | Failure | Next State | I18N Key |
+|-----------|-------|---------------|---------|----------|-------|------------|---------------------------|---------|---------|------------|----------|
+| confirmDeposit | Xác nhận nạp | PRI | Click | UC-ACC-002b | DepositRequestVO | amount > 0, ≤ daily limit, paymentMethod selected | Execute deposit, create transaction | SUCCESS state | ERROR state | PROCESSING→SUCCESS/ERROR | ACC002B_11 |
+| cancel | Hủy | SEC | Click / Esc | — | — | — | Close modal | CLOSED | — | CLOSED | ACC002B_12 |
+| copyReference | Copy reference | SEC | Click | — | — | — | Copy to clipboard | — | — | IDLE | ACC002B_27 |
+| copyBankInfo | Copy bank info | SEC | Click | — | — | — | Copy to clipboard | — | — | IDLE | ACC002B_27 |
+| closeModal | Đóng | SEC | Click ✕ | — | — | — | Close modal | CLOSED | — | CLOSED | ACC002B_19 |
 
 **Enable rule (SDL R36):** `[PRI Xác nhận]` enabled khi `amount` valid + `paymentMethod` selected (`errors.isEmpty`).
 
-## §7. API / Dữ liệu (DTO — TypeScript)
+## §7. API / DTO
 
-### Enum
-
-```typescript
-type PaymentMethod = 'BANK_TRANSFER' | 'CARD';
-type TransactionStatus = 'PENDING' | 'PROCESSING' | 'COMPLETED' | 'FAILED';
-type TransactionType = 'DEPOSIT';
-```
-
-### Request DTO — `DepositRequestVO` (ALGO-005 input)
-
+### 7.1 Request DTO — `DepositRequestVO` (ALGO-005 input)
 ```typescript
 interface DepositRequestVO {
-    accountId: string;          // UUID — from parent route param
-    amount: number;             // MonetaryAmount in VND — user input
-    paymentMethod: PaymentMethod; // BANK_TRANSFER | CARD — user input
-    reference: string;          // Auto: NAP_{YYYYMMDD}_{random4} — generated by ALGO-005
+    accountId: string;
+    amount: number;
+    paymentMethod: 'BANK_TRANSFER' | 'CARD';
+    reference: string;
 }
 ```
 
-### Response DTO — `DepositResponseVO` (ALGO-005 output)
-
+### 7.2 Response DTO — `DepositResponseVO` (ALGO-005 output)
 ```typescript
 interface DepositResponseVO {
-    transactionId: string;      // UUID of created Transaction
+    transactionId: string;
     accountId: string;
-    amount: number;             // MonetaryAmount in VND
-    fee: number;                // 0 for deposits (INV-DEP-005)
-    netAmount: number;          // = amount (no fee on deposit)
-    reference: string;          // NAP_{timestamp}
-    status: TransactionStatus;  // PENDING (BANK_TRANSFER) | COMPLETED (CARD)
-    availableBalance: number;   // Post-deposit available balance
-    transactionDate: string;    // ISO date
+    amount: number;
+    fee: number;
+    netAmount: number;
+    reference: string;
+    status: 'PENDING' | 'PROCESSING' | 'COMPLETED' | 'FAILED';
+    availableBalance: number;
+    transactionDate: string;
 }
 ```
 
-### Shared Types (reused from ACC-002a entity)
-
+### 7.3 Shared Types
 ```typescript
 interface AccountSummary {
     accountNumber: string;
     bankName: string;
     bankAccountName: string;
-    availableBalance: number;       // MonetaryAmount
-    pendingBalance: number;         // MonetaryAmount
-    totalBalance: number;           // MonetaryAmount
-    dailyDepositLimit: number;      // MonetaryAmount
-    todayDepositAmount: number;     // MonetaryAmount
+    availableBalance: number;
+    pendingBalance: number;
+    totalBalance: number;
+    dailyDepositLimit: number;
+    todayDepositAmount: number;
 }
 ```
 
-### API Endpoints
-
-| Method | Resource                       | Purpose                              |
-|--------|--------------------------------|--------------------------------------|
-| POST   | /api/accounts/:id/deposit      | Execute deposit (ALGO-005)          |
+### 7.4 API Endpoints
+| Method | Resource | Purpose |
+|--------|----------|---------|
+| POST | `/api/accounts/:id/deposit` | Execute deposit (ALGO-005) |
 
 ## §8. Empty / Error States
 
-| State              | UI Behavior                          | Copy (i18n key)          |
-|--------------------|--------------------------------------|--------------------------|
-| **Initial load**   | Form pre-filled with account info    | ACC002B_1 (title)        |
-| **Validation error** | Inline error below field          | ACC002B_13 (amount ≤ 0)  |
-|                    |                                      | ACC002B_14 (exceeds limit)|
-|                    |                                      | ACC002B_15 (no method)   |
-| **Submission error** | Error toast + modal stays open     | ACC002B_17               |
-| **Processing**     | Spinner on confirm button            | ACC002B_18 (Đang xử lý)  |
-| **Success**        | Success state view (3s auto-dismiss) | ACC002B_16 (thành công)  |
+| State | Trigger | UI Copy (VN) | Action |
+|-------|---------|--------------|--------|
+| IDLE | Modal opened | Form pre-filled with account info (ACC002B_1) | Form visible, fields editable |
+| Validation error | Invalid amount/method | Inline error below field (ACC002B_13/14/15) | Field highlighted, confirm disabled |
+| PROCESSING | Click [PRI Xác nhận] | Spinner on button, "Đang xử lý..." (ACC002B_18) | Form locked, API in-flight |
+| SUCCESS | API returns success | Success view: "Nạp tiền thành công" (ACC002B_16) + details | Auto-dismiss 3s → CLOSED |
+| ERROR | API fails | Error toast: "Đã xảy ra lỗi khi nạp tiền" (ACC002B_17) | Modal stays open, retry enabled |
 
 > **Note:** Modal không có empty state (luôn có form fields). Error state = inline validation errors + optional toast.
 
@@ -173,25 +224,35 @@ interface AccountSummary {
 
 ```
 CLOSED ──(open from parent)──► IDLE ──(click Xác nhận)──► PROCESSING
-                                                               │
-                                          ┌───────────────────┘
-                                          ▼
-                                   SUCCESS ──(3s)──► CLOSED
-                                   ERROR ◄────────────────────┘
+                                                                │
+                                           ┌───────────────────┘
+                                           ▼
+                                    SUCCESS ──(3s)──► CLOSED
+                                    ERROR ◄────────────────────┘
 ```
 
-| State        | Trigger                   | UI                                    |
-|--------------|---------------------------|---------------------------------------|
-| `CLOSED`     | Parent clicks "Nạp tiền"  | — (modal not visible)                |
-| `IDLE`       | Modal opened              | Form visible, fields editable        |
-| `PROCESSING` | Click [PRI Xác nhận]      | Spinner on button, form locked       |
-| `SUCCESS`    | API returns success       | Success view (checkmark + details)   |
-| `ERROR`      | API fails / validation    | Inline errors / toast error          |
+**States:**
+- `CLOSED`: Modal not visible
+- `IDLE`: Modal opened, form visible, fields editable
+- `PROCESSING`: Spinner on button, form locked
+- `SUCCESS`: Success view (checkmark + details)
+- `ERROR`: Inline errors / toast error
+
+**Transitions:**
+
+| From | Event | To | Side Effects |
+|------|-------|----|--------------|
+| CLOSED | Parent clicks "Nạp tiền" | IDLE | Open modal, pre-fill account info, generate reference |
+| IDLE | Click [PRI Xác nhận] | PROCESSING | Validate, fire POST /api/accounts/:id/deposit |
+| PROCESSING | API success | SUCCESS | Show success state with transaction details |
+| PROCESSING | API failure | ERROR | Show error toast, keep modal open |
+| SUCCESS | Auto-dismiss (3s) | CLOSED | Close modal, refresh parent |
+| ERROR | Fix input / retry | IDLE | Clear error, re-enable confirm |
+| IDLE | Click [Hủy] / ✕ / Esc | CLOSED | Close modal |
 
 ## §10. §36A — Domain Traceability
 
 > **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
->
 > Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
 > §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
@@ -199,43 +260,47 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 13 items, 
 
 **§10 items traced:**
 
-| # | Screen Item          | Domain Source | DTO Field                  | Use Case    | State(s)          |
-|---|---|---|---|---|---|
-| 1 | modalTitle           | —            | —                           | —           | Loaded            |
-| 2 | accountInfo          | Account      | `Account.accountNumber`     | —           | Loaded            |
-| 3 | amountInput          | DepositRequestVO | `DepositRequestVO.amount` | UC-ACC-002b | Idle/Invalid      |
-| 4 | amountError          | INV-DEP-001/002 | —                        | ALGO-004    | Invalid           |
-| 5 | paymentMethodSelect  | DepositRequestVO | `DepositRequestVO.paymentMethod` | UC-ACC-002b | Idle/Invalid |
-| 6 | paymentMethodError   | INV-DEP-003  | —                           | ALGO-004    | Invalid           |
-| 7 | referenceDisplay     | DepositRequestVO | `DepositRequestVO.reference` | —      | Loaded            |
-| 8 | bankInstruction      | AccountSummary | `AccountSummary.bankName`  | —           | Loaded            |
-| 9 | confirmBtn           | DepositRequestVO | —                       | UC-ACC-002b | Idle/Processing   |
-| 10 | cancelBtn           | —            | —                           | —           | Loaded            |
-| 11 | processingIndicator | —            | —                           | UC-ACC-002b | Processing        |
-| 12 | successState        | DepositResponseVO | —                      | —           | Success           |
-| 13 | errorState          | DepositResponseVO | —                      | —           | Error             |
+| # | Screen Item | Type | Domain Meaning | DTO Field | Use Case | State(s) |
+|---|---|---|---|---|---|---|
+| 1 | modalTitle | display | Modal title | — | — | IDLE |
+| 2 | closeBtn | button [SEC] | Close modal | — | — | IDLE |
+| 3 | accountDisplay | display | Destination account | AccountSummary.accountNumber | — | IDLE |
+| 4 | amountInput | input | Deposit amount | DepositRequestVO.amount | UC-ACC-002b | IDLE/Invalid |
+| 5 | amountHint | hint | Daily limit hint | — | — | IDLE |
+| 6 | paymentMethodSelect | select | Payment method | DepositRequestVO.paymentMethod | UC-ACC-002b | IDLE/Invalid |
+| 7 | referenceDisplay | display | Transfer reference | DepositRequestVO.reference | — | IDLE |
+| 8 | referenceCopyBtn | button [SEC] | Copy reference | — | — | IDLE |
+| 9 | bankInfoPanel | panel | Bank transfer instructions | AccountSummary.bankName/accountNumber | — | IDLE |
+| 10 | bankNameCopyBtn | button [SEC] | Copy bank name | — | — | IDLE |
+| 11 | accountNumberCopyBtn | button [SEC] | Copy account number | — | — | IDLE |
+| 12 | noteText | display | Warning note | — | — | IDLE |
+| 13 | cancelBtn | button [SEC] | Cancel | — | — | IDLE |
+| 14 | confirmBtn | button [PRI] | Confirm deposit | — | UC-ACC-002b | IDLE/PROCESSING |
+| 15 | processingIndicator | spinner | Processing indicator | — | UC-ACC-002b | PROCESSING |
+| 16 | successState | display | Success confirmation | DepositResponseVO | — | SUCCESS |
+| 17 | errorState | display | Error message | — | UC-ACC-002b | ERROR |
 
-**Total: 13 items. Target: ≥10. Status: PASS.**
+**Total: 17 items. Target: ≥10. Status: PASS.**
 
 ## §11. §36B — Canonical Checklist
 
-| # | Criterion | Status |
-|---|---|---|
-| 1 | §36A Domain Traceability table present | PASS (§10, 13 items) |
-| 2 | §36A table has ≥10 items | PASS (13 items) |
-| 3 | §36A table has Domain Source column | PASS |
-| 4 | §36B Checklist section present | PASS (this section) |
-| 5 | §36B has ≥13 rows | PASS (13 rows) |
-| 6 | TypeScript DTO interfaces present | PASS (§7) |
-| 7 | State Machine section present | PASS (§9) |
-| 8 | State Machine has ≥3 states | PASS (5 states: CLOSED, IDLE, PROCESSING, SUCCESS, ERROR) |
-| 9 | Damodaran BC mapping present | PASS (§12) |
-| 10 | I18N keys section present | PASS (§13) |
-| 11 | I18N keys use screen prefix (ACC002B_N) | PASS |
-| 12 | Layout wireframe present | PASS (§4, SDL-G pattern with Z-DLG-BODY/Z-DLG-CMD) |
-| 13 | API endpoints present with DTO references | PASS (§7, references DepositRequestVO, DepositResponseVO) |
+| # | Item | Status | Evidence |
+|---|------|--------|----------|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10: 17 rows |
+| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
+| 3 | §36A Use Case column filled | PASS | UC-ACC-002b |
+| 4 | §4 SDL Pattern Decision (SDL-G / T6) | PASS | §4.1 |
+| 5 | §4 Zone Allocation (Z-DLG-BODY / Z-DLG-CMD) | PASS | §4.2 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4.3 |
+| 7 | §4 Slot Sheet | PASS | §4.4 |
+| 8 | §4 Binding Sheet | PASS | §4.5 |
+| 9 | TypeScript DTO interfaces present | PASS | §7.1–7.3 |
+| 10 | State Machine present (≥3 states) | PASS | §9: 5 states |
+| 11 | I18N keys ≥15 with screen prefix | PASS | §13: 33 keys `ACC002B_N` |
+| 12 | §14 Links (back links) | PASS | §14 |
+| 13 | §36B checklist itself present | PASS | This section |
 
-## §12. §36D — Damodaran BC Mapping
+## §12. Damodaran BC Mapping
 
 | BC | Domain Concept | Formula / Source | Source Reference | Screen Item |
 |---|---|---|---|---|
@@ -243,8 +308,8 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 13 items, 
 | CF | Cash Flow Classification | Deposit = cash inflow (Operating/CF) | Damodaran BC-08 | paymentMethodSelect |
 | CF | Transaction Type | DEPOSIT (cash inflow) | ALGO-005 | modalTitle, referenceDisplay |
 | CF | Daily Limit Enforcement | `dailyDepositLimit - todayDepositAmount` | ALGO-004 (INV-DEP-002) | amountInput (limit hint) |
-| LIQ | Available Balance | Cash available after pending deductions | ALGO-001/ALGO-002 (ACC-002a) | accountInfo |
-| LIQ | Balance Consistency | `availableBalance + pendingBalance = totalBalance` | ALGO-001 | accountInfo |
+| LIQ | Available Balance | Cash available after pending deductions | ALGO-001/ALGO-002 (ACC-002a) | accountDisplay |
+| LIQ | Balance Consistency | `availableBalance + pendingBalance = totalBalance` | ALGO-001 | accountDisplay |
 | LIQ | Net Cash Flow | Inflow - Outflow | Damodaran BC-08 | successState (balance update) |
 | CF | Free Cash Flow impact | Deposit increases FCF | Damodaran BC-09 | successState |
 | CF | Reference Convention | NAP_{date}_{rand4} | ALGO-005 (INV-DEP-003) | referenceDisplay |
@@ -253,10 +318,12 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 13 items, 
 
 ## §13. I18N Keys
 
+**I18N status:** LEGACY dot-namespace registry (./i18n/vi.json + en.json, 30 keys). Numeric `ACC002B_{N}` migration PENDING per CAS002_19 — do not issue new keys in legacy format; new texts must be registered as `ACC002B_{N}` per G.1.
+
 | Key | Vietnamese | English |
-|---|---|---|
+|-----|------------|---------|
 | ACC002B_1 | Nạp tiền | Deposit Funds |
-| ACC002B_2 | Tài khoạn | Account |
+| ACC002B_2 | Tài khoản | Account |
 | ACC002B_3 | Số tài khoản | Account Number |
 | ACC002B_4 | Số tiền nạp | Deposit Amount |
 | ACC002B_5 | Phương thức thanh toán | Payment Method |
@@ -285,22 +352,22 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 13 items, 
 | ACC002B_28 | Số dư sau nạp | Balance After Deposit |
 | ACC002B_29 | Mã giao dịch | Transaction ID |
 | ACC002B_30 | Ngày giờ | Date Time |
+| ACC002B_31 | Chuyển khoản ngân hàng | Bank Transfer |
+| ACC002B_32 | Thẻ | Card |
 
-**Enum labels:**
+**Enum labels (included in numeric sequence above):**
+- `PAYMENT_METHOD.BANK_TRANSFER` → ACC002B_31: "Chuyển khoản ngân hàng" / "Bank Transfer"
+- `PAYMENT_METHOD.CARD` → ACC002B_32: "Thẻ" / "Card"
 
-| Enum | Key | VI | EN |
-|------|-----|----|----|
-| PaymentMethod | PAYMENT_METHOD.BANK_TRANSFER | Chuyển khoản ngân hàng | Bank Transfer |
-| PaymentMethod | PAYMENT_METHOD.CARD | Thẻ | Card |
+**§13 total: 32 keys. Format: `ACC002B_{N}`. Status: PASS (legacy registry with migration note).**
 
-**§13 total: 30 keys + 2 enum values. Format: `ACC002B_{N}`. Status: PASS.**
-
-## §14. Liên kết
+## §14. Links
 
 - Parent: [ACC-001a](../../001/a/SPEC.md) — Cash Flow List
 - Parent: [ACC-002a](../a/SPEC.md) — Account Detail
-- Domain: [domain/design.md](./domain/design.md)
-- Entity: [entity/design.md](./entity/design.md)
+- Domain Design: [domain/design.md](./domain/design.md)
+- Entity Design: [entity/design.md](./entity/design.md)
 - Algorithms: [domain/service/ALGO-004](../../a/domain/service/ALGO-004_validate-deposit.md), [domain/service/ALGO-005](../../a/domain/service/ALGO-005_execute-deposit.md)
 - Use Case: [UC-ACC-007](../../a/domain/usecase/UC-ACC-007.md) (CreateTransaction)
 - Related modal: [ACC-002c](../c/SPEC.md) — Withdraw Modal
+- SCREEN_DESIGN_LANGUAGE.md: [SDL](../../skills/uk-design/SCREEN_DESIGN_LANGUAGE.md)

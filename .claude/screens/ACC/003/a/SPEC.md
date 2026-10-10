@@ -13,11 +13,11 @@
 
 ---
 
-## §1. Mục đích (1–2 câu)
+## §1. Mục đích
 
 Modal xuất báo cáo dòng tiền — cho phép người dùng chọn định dạng (PDF/Excel/CSV/JSON), khoảng ngày tùy chọn, và tải file với link có thời hạn 1 giờ. Dữ liệu nguồn từ ACC-001 (CashFlowStatement[]).
 
-## §2. User story
+## §2. User Story
 
 > Là **nhà quản lý tài chính**, tôi muốn **xuất báo cáo dòng tiền** theo định dạng tôi chọn, để **nộp báo cáo hoặc phân tích offline**.
 
@@ -28,17 +28,21 @@ Modal xuất báo cáo dòng tiền — cho phép người dùng chọn định 
 | ACC-001  | Click "Xuất"      | ACC-003 (modal) |
 | Deep-link | `/acc/001/export` | ACC-003 (modal) |
 
-## §4. Bố cục (wireframe — SDL-G: Setting Dialog)
+## §4. Layout / Wireframe / Detail
 
-> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: **SDL-G / T6** — Setting Dialog: `Z-DLG-BODY → Fields → Z-DLG-CMD [PRI] [Cancel]` (R07, R25, R34). Phù hợp vì task nhỏ, tập trung: chọn định dạng + tùy chọn khoảng ngày rồi xuất — không cần full screen (R33-R35).
+### 4.1 SDL Pattern Decision
+- **Pattern:** SDL-G / T6 — Setting Dialog (Export Modal)
+- **Type:** T6
+- **Primary Task:** Chọn định dạng xuất + khoảng ngày tùy chọn + tải file
+- **Why this pattern:** Task nhỏ, tập trung: chọn định dạng (radio) + tùy chọn khoảng ngày + xuất file — không cần full screen. Khớp SDL-G: Z-DLG-BODY cho fields, Z-DLG-CMD cho [PRI] [Cancel]. Không dùng full screen vì không có CRUD master, không có bảng kết quả riêng.
 
-**Zone allocation (dialog — 2 zone):**
-
+### 4.2 Zone Allocation (dialog: đủ 2 zone)
 | Zone | ASCII Region | Content | SDL Rule |
 |------|--------------|---------|----------|
 | Z-DLG-BODY | Upper | Radio nhóm định dạng · date range · record estimate · (success: file info + download link) | R33-R35 |
 | Z-DLG-CMD | Bottom | [PRI Bắt đầu xuất] [Cancel Hủy] | R25 |
 
+### 4.3 ASCII Wireframe
 ```
 ┌─ Z-DLG-BODY ─────────────────────────────────────────────────────────┐
 │ Xuất báo cáo dòng tiền                                           ✕   │
@@ -60,7 +64,6 @@ Modal xuất báo cáo dòng tiền — cho phép người dùng chọn định 
 ```
 
 ### 4.4 Slot Sheet
-
 | Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule (R36-R39) |
 |------|------|-------|----------|------------------|------------------------|
 | formatRadio | Z-DLG-BODY | ○ radio group (4) | ✓ | M | always enabled; default PDF |
@@ -73,23 +76,20 @@ Modal xuất báo cáo dòng tiền — cho phép người dùng chọn định 
 | closeBtn | Z-DLG-BODY | ✕ | — | S | always enabled |
 
 ### 4.5 Binding Sheet
-
 | Slot | Event | App Operation | Domain Operation | Next UI State | Message |
 |------|-------|---------------|------------------|---------------|---------|
 | formatRadio | change | UI state | — | format selected | — |
 | dateFrom/dateTo | change | estimate records | — | estimate updated | INV-EXP-002 if dateFrom > dateTo |
-| exportBtn | click | UC-ACC-003 ExportCashFlow | CashFlowStatement[] → file | generating → success | ACC003_20 on failure |
+| exportBtn | click | UC-ACC-003 ExportCashFlow | CashFlowStatement[] → file | GENERATING → SUCCESS | ACC003_20 on failure |
 | downloadLink | click | download signed URL | — | download started | ACC003_22 |
 | cancelBtn/closeBtn | click/Esc | close modal | — | CLOSED | — |
 
 ### 4.6 Exceptions
-
 | Exception | Reason | Impact | Alternative |
 |-----------|--------|--------|-------------|
 | (none) | — | — | — |
 
-**ALGO Mapping in Wireframe:**
-
+### ALGO Mapping in Wireframe
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
 | formatRadio | ALGO-004 | `ExportRequest.format` |
@@ -98,43 +98,35 @@ Modal xuất báo cáo dòng tiền — cho phép người dùng chọn định 
 | downloadLink | ALGO-004 | `ExportResponse.downloadUrl` (signed, 1h expiry) |
 | exportBtn | ALGO-004 | `POST /api/acc/cashflow/export` → `ExportResponse` |
 
-**Why this pattern:** Task = chọn định dạng + xuất — small focused task, selection + setting semantics → dialog (SDL §IX Dialog vs Screen). Không dùng full screen vì không có CRUD master, không có bảng kết quả riêng.
+## §5. Fields & Controls
 
-## §5. Trường & control
-
-| Mã              | Nhãn VN             | Kiểu    | BB | Nguồn / Domain           |
-|-----------------|----------------------|---------|:--:|--------------------------|
-| `format`        | Định dạng           | Radio   | ✓  | ExportFormat: PDF/EXCEL/CSV/JSON |
-| `dateFrom`      | Từ ngày             | Date    |    | ISO date, optional       |
-| `dateTo`        | Đến ngày            | Date    |    | ISO date, optional       |
-| `recordEstimate`| Ước tính bản ghi    | Display |    | recordCount (estimated)  |
-| `downloadUrl`   | Link tải file        | Link    |    | Signed URL, 1 giờ hết hạn |
+| Mã | Nhãn VN | Kiểu | BB | Nguồn / Domain |
+|----|---------|------|:--:|----------------|
+| `format` | Định dạng | Radio | ✓ | ExportFormat: PDF/EXCEL/CSV/JSON |
+| `dateFrom` | Từ ngày | Date | | ISO date, optional |
+| `dateTo` | Đến ngày | Date | | ISO date, optional |
+| `recordEstimate` | Ước tính bản ghi | Display | | recordCount (estimated) |
+| `downloadUrl` | Link tải file | Link | | Signed URL, 1 giờ hết hạn |
 
 ### 5.1 Enum — ExportFormat
+| Value | Label VN | Notes |
+|-------|----------|-------|
+| `PDF` | PDF | |
+| `EXCEL` | Excel (.xlsx) | |
+| `CSV` | CSV | |
+| `JSON` | JSON | |
 
-| Value     | Label VN         | Notes |
-|-----------|------------------|-------|
-| `PDF`     | PDF              |       |
-| `EXCEL`   | Excel (.xlsx)    |       |
-| `CSV`     | CSV              |       |
-| `JSON`    | JSON             |       |
+## §6. Actions
 
-## §6. Hành động
+| Action ID | Label | Semantic Type | Trigger | Use Case | Input | Validation | Domain/Application Effect | Success | Failure | Next State | I18N Key |
+|-----------|-------|---------------|---------|----------|-------|------------|---------------------------|---------|---------|------------|----------|
+| startExport | Bắt đầu xuất | PRI | Click | UC-ACC-003 | ExportRequest | format selected, dateFrom ≤ dateTo, estimated size < 50MB | Create export file, return signed URL | SUCCESS state | ERROR state | GENERATING→SUCCESS/ERROR | ACC003_14 |
+| downloadFile | Tải file | PRI | Click | UC-ACC-003 | — | downloadUrl exists | Download file from signed URL | File downloaded | Expired link | SUCCESS | ACC003_16 |
+| cancel | Hủy | SEC | Click / Esc | — | — | — | Close modal | CLOSED | — | CLOSED | ACC003_15 |
 
-| Nút              | Kết quả                              | Quyền | Use Case   |
-|------------------|--------------------------------------|-------|-----------|
-| **Bắt đầu xuất** | Tạo file + hiển thị link download    | View  | UC-ACC-003 |
-| **Tải file**     | Download file                        | View  | UC-ACC-003 |
-| **Hủy**          | Đóng modal                          | —     | —         |
-
-## §7. API / dữ liệu
-
-| Method | Resource                  | DTO                |
-|--------|---------------------------|--------------------|
-| POST   | `/api/acc/cashflow/export` | `ExportRequest` → `ExportResponse` |
+## §7. API / DTO
 
 ### 7.1 Request — `ExportRequest`
-
 ```typescript
 interface ExportRequest {
     accountId: string;
@@ -145,7 +137,6 @@ interface ExportRequest {
 ```
 
 ### 7.2 Response — `ExportResponse`
-
 ```typescript
 interface ExportResponse {
     exportId: string;
@@ -157,6 +148,11 @@ interface ExportResponse {
     expiresAt: string;
 }
 ```
+
+### 7.3 API Endpoints
+| Method | Resource | Request DTO | Response DTO | Use Case |
+|--------|----------|-------------|--------------|----------|
+| POST | `/api/acc/cashflow/export` | `ExportRequest` | `ExportResponse` | UC-ACC-003 |
 
 ## §8. Validation (Business Rules)
 
@@ -173,26 +169,36 @@ interface ExportResponse {
 
 ```text
 CLOSED ──(open from ACC-001 "Xuất")──► IDLE ──(click [PRI Bắt đầu xuất])──► GENERATING
-                                                                                         │
-                                    ┌────────────────────────────────────────────────────┘
-                                    ▼
-                             SUCCESS ──(click Tải file / Hủy / ✕)──► CLOSED
-                             ERROR ◄────────────────────────────────────┘
+                                                                                          │
+                                     ┌────────────────────────────────────────────────────┘
+                                     ▼
+                              SUCCESS ──(click Tải file / Hủy / ✕)──► CLOSED
+                              ERROR ◄────────────────────────────────────┘
 ```
 
-| State | Trigger | UI |
-|---|---|---|
-| `CLOSED` | Parent ACC-001 click "Xuất" | — (modal not visible) |
-| `IDLE` | Modal opened | Format radio (default PDF), empty date range, estimate hidden |
-| `VALIDATING` | dateFrom/dateTo change | INV-EXP-002 inline error if dateFrom > dateTo; estimate recomputed |
-| `GENERATING` | Click [PRI Bắt đầu xuất] | Spinner on button, "Đang tạo file...", form locked |
-| `SUCCESS` | ExportResponse received | File info + signed downloadUrl (1h expiry), [Tải file] |
-| `ERROR` | API failure / INV-EXP-004/006 | Error message, modal stays open, retry possible |
+**States:**
+- `CLOSED`: Modal not visible
+- `IDLE`: Modal opened, format radio (default PDF), empty date range
+- `VALIDATING`: dateFrom/dateTo change, estimate recomputed
+- `GENERATING`: Spinner on button, "Đang tạo file...", form locked
+- `SUCCESS`: File info + signed downloadUrl (1h expiry), [Tải file]
+- `ERROR`: Error message, modal stays open, retry possible
+
+**Transitions:**
+
+| From | Event | To | Side Effects |
+|------|-------|----|--------------|
+| CLOSED | Parent ACC-001 click "Xuất" | IDLE | Open modal |
+| IDLE | dateFrom/dateTo change | VALIDATING | Recompute estimate, validate INV-EXP-002 |
+| IDLE | Click [PRI Bắt đầu xuất] | GENERATING | Fire POST /api/acc/cashflow/export |
+| GENERATING | API success | SUCCESS | Show file info + download link |
+| GENERATING | API failure | ERROR | Show error, keep modal open |
+| SUCCESS | Click [Tải file] / [Hủy] / ✕ | CLOSED | Download / close modal |
+| ERROR | Retry / fix input | IDLE | Re-enable export button |
 
 ## §10. §36A — Domain Traceability
 
 > **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
->
 > Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
 > §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
@@ -239,7 +245,7 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 | 13 | §14 Liên kết (back links) | PASS | §14: parent ACC-001 |
 | 14 | §36B checklist itself present | PASS | This section |
 
-## §12. §36D — Damodaran BC Mapping
+## §12. Damodaran BC Mapping
 
 | BC | Domain Concept | Formula | Regulatory Ref | Screen Item |
 |---|---|---|---|---|
@@ -251,8 +257,10 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 ## §13. I18N Keys
 
+**I18N status:** LEGACY dot-namespace registry (./i18n/vi.json + en.json, 23 keys). Numeric `ACC003_{N}` migration PENDING per CAS002_19 — do not issue new keys in legacy format; new texts must be registered as `ACC003_{N}` per G.1.
+
 | Key | Vietnamese | English |
-|---|---|---|
+|-----|------------|---------|
 | ACC003_1 | Xuất báo cáo dòng tiền | Export Cash Flow Report |
 | ACC003_2 | Định dạng | Format |
 | ACC003_3 | PDF | PDF |
@@ -277,11 +285,14 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 | ACC003_22 | Bắt đầu tải file... | Starting download... |
 | ACC003_23 | Đang tạo file... | Generating file... |
 
-**§13 total: 23 keys. Format: `ACC003_{N}`. vi/en parity: OK. Status: PASS.**
+**§13 total: 23 keys. Format: `ACC003_{N}`. vi/en parity: OK. Status: PASS (legacy registry with migration note).**
 
-## §14. Liên kết
+## §14. Links
 
 - **Parent**: [ACC-001a](../001/a/SPEC.md) — Cash Flow detail → click "Xuất"
 - **Source data**: ACC-001 (CashFlowStatement[] filtered by date range)
 - **Downstream**: Export file (PDF/Excel/CSV/JSON) → user
 - **Event**: CashFlowExportCompleted → ACC-001 modal close + refresh
+- **Domain Design**: [domain/design.md](./domain/design.md)
+- **Entity Design**: [entity/design.md](./entity/design.md)
+- **SCREEN_DESIGN_LANGUAGE.md**: [SDL](../../skills/uk-design/SCREEN_DESIGN_LANGUAGE.md)

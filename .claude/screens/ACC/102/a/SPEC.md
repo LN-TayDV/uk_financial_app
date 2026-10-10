@@ -13,11 +13,11 @@
 
 ---
 
-## §1. Mục đích (1–2 câu)
+## §1. Mục đích
 
 Trang xem chi tiết một giao dịch cụ thể (nạp/rút/chuyển/cổ tức/phí/lãi) — hiển thị số tiền, phí, số dư trước/sau, thông tin ngân hàng, timeline xử lý, và kiểm tra reconcile số dư. Read-only.
 
-## §2. User story
+## §2. User Story
 
 > Là **chủ tài khoản**, tôi muốn **xem chi tiết một giao dịch**, để **xác nhận thông tin và kiểm tra số dư**.
 
@@ -28,18 +28,23 @@ Trang xem chi tiết một giao dịch cụ thể (nạp/rút/chuyển/cổ tứ
 | ACC-002  | Click transaction row | ACC-102  |
 | Deep-link | `/acc/transaction/:transactionId` | ACC-102 |
 
-## §4. Bố cục (wireframe — SDL-A: Read-only Detail)
+## §4. Layout / Wireframe / Detail
 
-> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: **SDL-A / T1** — Master-detail, detail view read-only: Z-CMD [NAV] + Z-WORK sections (R05, R06, R07). Phù hợp vì task = xem chi tiết 1 giao dịch, không chỉnh sửa, không CRUD.
+### 4.1 SDL Pattern Decision
+- **Pattern:** SDL-A / T1 — Master-detail, detail view read-only
+- **Type:** T1
+- **Primary Task:** Xem chi tiết 1 giao dịch (read-only projection)
+- **Why this pattern:** Task = xem chi tiết 1 giao dịch, không chỉnh sửa, không CRUD — khớp SDL-A/T1 read-only: Z-CMD top [NAV] + Z-WORK center sections. Sections theo nhóm nghĩa: identity → money → bank → time (R05 task-first).
 
-**Zone allocation (full-screen):**
-
+### 4.2 Zone Allocation (full-screen: đủ 4 zone)
 | Zone | ASCII Region | Content | SDL Rule |
 |------|--------------|---------|----------|
 | Z-CMD | Top | [NAV ← Quay lại] + transaction context badges | R06, R23 |
-| Z-WORK | Center | Section 1: Header card · Section 2: Amount · Section 3: Bank info (conditional) · Section 4: Timeline | R07 |
+| Z-WORK | Center | Section 1: Header card · Section 2: Amount · Section 3: Bank info (conditional) · Section 4: Timeline · Section 5: Description | R07 |
 | Z-AUX | — | Không dùng | — |
+| Z-SUB | — | Không dùng | — |
 
+### 4.3 ASCII Wireframe
 ```
 ┌─ Z-CMD ─────────────────────────────────────────────────┐
 │ [NAV ← Quay lại]    Giao dịch NAP-20261009-XXXX         │
@@ -77,7 +82,6 @@ Trang xem chi tiết một giao dịch cụ thể (nạp/rút/chuyển/cổ tứ
 ```
 
 ### 4.4 Slot Sheet
-
 | Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
 |------|------|-------|----------|------------------|-------------|
 | backBtn | Z-CMD | [NAV] | — | S | always |
@@ -103,7 +107,6 @@ Trang xem chi tiết một giao dịch cụ thể (nạp/rút/chuyển/cổ tứ
 | description | Z-WORK | display | — | L | always |
 
 ### 4.5 Binding Sheet
-
 | Slot | Event | App Operation | Domain Operation | Next UI State | Message |
 |------|-------|---------------|------------------|---------------|---------|
 | backBtn | click | navigate | — | → ACC-002 | — |
@@ -111,13 +114,11 @@ Trang xem chi tiết một giao dịch cụ thể (nạp/rút/chuyển/cổ tứ
 | balanceCheck | render | compute | INV-TXN-V-004 reconcile check | LOADED | "Số dư reconcile đúng" |
 
 ### 4.6 Exceptions
-
 | Exception | Reason | Impact | Alternative |
 |-----------|--------|--------|-------------|
 | (none) | — | — | — |
 
-**ALGO Mapping in Wireframe:**
-
+### ALGO Mapping in Wireframe
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
 | transactionId / reference / account | ALGO-001 | `TransactionDetailDto.transactionId` / `.reference` / `.accountNumber` |
@@ -128,55 +129,47 @@ Trang xem chi tiết một giao dịch cụ thể (nạp/rút/chuyển/cổ tứ
 | timeline | ALGO-001 | `TransactionDetailDto.createdAt` / `.processedAt` / `.completedAt` |
 | processingDuration | ALGO-001 | computed: `completedAt − createdAt` |
 
-**Why this pattern:** Read-only projection of 1 Transaction aggregate — detail view, không có form edit, không có action ngoài [NAV]. Sections theo nhóm nghĩa: identity → money → bank → time (R05 task-first).
+## §5. Fields & Controls
 
-## §5. Trường & control
-
-| Mã              | Nhãn VN           | Kiểu     | BB | Nguồn / Domain              |
-|-----------------|--------------------|----------|:--:|------------------------------|
-| `transactionId` | Mã giao dịch       | Text     |    | Transaction.transactionId     |
-| `reference`     | Mã tham chiếu      | Text     |    | Transaction.reference         |
-| `status`        | Trạng thái         | Badge    |    | Transaction.status            |
-| `type`          | Loại giao dịch     | Badge    |    | Transaction.type             |
-| `accountNumber` | Tài khoản          | Text     |    | Account.accountNumber        |
-| `amount`        | Số tiền gốc        | Money    |    | Transaction.amount           |
-| `fee`           | Phí giao dịch      | Money    |    | Transaction.fee              |
-| `netAmount`     | Số tiền thực nhận  | Money    |    | Transaction.netAmount        |
-| `balanceBefore` | Số dư trước       | Money    |    | Transaction.balanceBefore    |
-| `balanceAfter`  | Số dư sau          | Money    |    | Transaction.balanceAfter     |
-| `bankTransactionId` | Mã giao dịch NH | Text     |    | Transaction.bankTransactionId|
-| `bankCode`      | Mã ngân hàng        | Text     |    | Transaction.bankCode         |
-| `bankAccountNumber` | STK người nhận  | Masked   |    | Transaction.bankAccountNumber|
-| `bankAccountName` | Tên chủ TK        | Text     |    | Transaction.bankAccountName  |
-| `paymentMethod` | Phương thức        | Text     |    | Transaction.paymentMethod    |
-| `description`   | Mô tả              | Text     |    | Transaction.description      |
-| `createdAt`     | Thời điểm tạo      | Datetime |    | Transaction.createdAt        |
-| `processedAt`   | Thời điểm xử lý   | Datetime |    | Transaction.processedAt      |
-| `completedAt`   | Thời điểm hoàn thành | Datetime |    | Transaction.completedAt      |
-| `processingDuration` | Thời gian xử lý | Text    |    | Computed: completedAt − createdAt |
+| Mã | Nhãn VN | Kiểu | BB | Nguồn / Domain |
+|----|---------|------|:--:|----------------|
+| `transactionId` | Mã giao dịch | Text | | Transaction.transactionId |
+| `reference` | Mã tham chiếu | Text | | Transaction.reference |
+| `status` | Trạng thái | Badge | | Transaction.status |
+| `type` | Loại giao dịch | Badge | | Transaction.type |
+| `accountNumber` | Tài khoản | Text | | Account.accountNumber |
+| `amount` | Số tiền gốc | Money | | Transaction.amount |
+| `fee` | Phí giao dịch | Money | | Transaction.fee |
+| `netAmount` | Số tiền thực nhận | Money | | Transaction.netAmount |
+| `balanceBefore` | Số dư trước | Money | | Transaction.balanceBefore |
+| `balanceAfter` | Số dư sau | Money | | Transaction.balanceAfter |
+| `bankTransactionId` | Mã giao dịch NH | Text | | Transaction.bankTransactionId |
+| `bankCode` | Mã ngân hàng | Text | | Transaction.bankCode |
+| `bankAccountNumber` | STK người nhận | Masked | | Transaction.bankAccountNumber |
+| `bankAccountName` | Tên chủ TK | Text | | Transaction.bankAccountName |
+| `paymentMethod` | Phương thức | Text | | Transaction.paymentMethod |
+| `description` | Mô tả | Text | | Transaction.description |
+| `createdAt` | Thời điểm tạo | Datetime | | Transaction.createdAt |
+| `processedAt` | Thời điểm xử lý | Datetime | | Transaction.processedAt |
+| `completedAt` | Thời điểm hoàn thành | Datetime | | Transaction.completedAt |
+| `processingDuration` | Thời gian xử lý | Text | | Computed: completedAt − createdAt |
 
 ### 5.1 Enums
-
-| Field           | Values |
-|-----------------|--------|
+| Field | Values |
+|-------|--------|
 | `TransactionType` | DEPOSIT, WITHDRAW, TRADE, DIVIDEND, FEE, INTEREST |
 | `TransactionStatus` | PENDING, PROCESSING, COMPLETED, FAILED, CANCELLED |
 | `PaymentMethod` | BANK_TRANSFER, CARD |
 
-## §6. Hành động
+## §6. Actions
 
-| Nút      | Kết quả          | Quyền | Use Case |
-|----------|-------------------|-------|----------|
-| **← Quay lại** | Navigate ACC-002 | — | — |
+| Action ID | Label | Semantic Type | Trigger | Use Case | Input | Validation | Domain/Application Effect | Success | Failure | Next State | I18N Key |
+|-----------|-------|---------------|---------|----------|-------|------------|---------------------------|---------|---------|------------|----------|
+| back | ← Quay lại | NAV | Click [NAV ← Quay lại] | — | — | — | Navigate to ACC-002 | ACC-002 loaded | — | LOADED | ACC102_33 |
 
-## §7. API / dữ liệu
-
-| Method | Resource                           | DTO                    |
-|--------|------------------------------------|------------------------|
-| GET    | `/api/acc/transactions/:transactionId` | `TransactionDetailDto` |
+## §7. API / DTO
 
 ### 7.1 Response — `TransactionDetailDto`
-
 ```typescript
 interface TransactionDetailDto {
     transactionId: string;
@@ -202,6 +195,11 @@ interface TransactionDetailDto {
 }
 ```
 
+### 7.2 API Endpoints
+| Method | Resource | Request DTO | Response DTO | Use Case |
+|--------|----------|-------------|--------------|----------|
+| GET | `/api/acc/transactions/:transactionId` | — | `TransactionDetailDto` | UC-ACC-102 |
+
 ## §8. Empty / Error / Stale
 
 | Tình huống | Nội dung hiển thị | Hành động |
@@ -215,25 +213,36 @@ interface TransactionDetailDto {
 
 ```text
 INITIAL ──(mount)──► LOADING ──(GET /api/acc/transactions/:id)──► LOADED
-                                                                               │
-                                           ┌─(404)──► NOT_FOUND ──(quay lại)─► ACC-002
-                                           └─(403)──► FORBIDDEN ──(quay lại)─► ACC-002
+                                                                                │
+                                            ┌─(404)──► NOT_FOUND ──(quay lại)─► ACC-002
+                                            └─(403)──► FORBIDDEN ──(quay lại)─► ACC-002
 LOADING ──(network error)──► ERROR ──(retry)──► LOADING
 ```
 
-| State | Trigger | UI |
-|---|---|---|
-| `INITIAL` | Screen mount | Skeleton detail |
-| `LOADING` | GET detail in-flight | Skeleton sections |
-| `LOADED` | TransactionDetailDto received | Full read-only detail |
-| `NOT_FOUND` | 404 | "Không tìm thấy giao dịch" + [Quay lại] |
-| `FORBIDDEN` | 403 (INV-TXN-V-002) | "Bạn không có quyền xem giao dịch này" + [Quay lại] |
-| `ERROR` | Network failure | Error banner + Retry |
+**States:**
+- `INITIAL`: Screen mount, show skeleton detail
+- `LOADING`: GET detail in-flight, skeleton sections
+- `LOADED`: TransactionDetailDto received, full read-only detail
+- `NOT_FOUND`: 404, "Không tìm thấy giao dịch" + [Quay lại]
+- `FORBIDDEN`: 403 (INV-TXN-V-002), "Bạn không có quyền xem giao dịch này" + [Quay lại]
+- `ERROR`: Network failure, error banner + Retry
+
+**Transitions:**
+
+| From | Event | To | Side Effects |
+|------|-------|----|--------------|
+| INITIAL | Mount | LOADING | Fire GET /api/acc/transactions/:id |
+| LOADING | Response OK | LOADED | Render full detail |
+| LOADING | 404 | NOT_FOUND | Show not found + back button |
+| LOADING | 403 | FORBIDDEN | Show forbidden + back button |
+| LOADING | Network error | ERROR | Error banner + retry |
+| NOT_FOUND | Click [Quay lại] | ACC-002 | Navigate back |
+| FORBIDDEN | Click [Quay lại] | ACC-002 | Navigate back |
+| ERROR | Retry click | LOADING | Re-fetch detail |
 
 ## §10. §36A — Domain Traceability
 
 > **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
->
 > Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
 > §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
@@ -277,19 +286,19 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 | 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10: 24 rows |
 | 2 | §36A DTO Field column filled | PASS | All rows map to TransactionDetailDto or computed |
 | 3 | §36A Use Case column filled | PASS | UC-ACC-102 |
-| 4 | §4 SDL Pattern Decision (SDL-A / T1 read-only) | PASS | §4 |
-| 5 | §4 Zone Allocation (Z-CMD / Z-WORK) | PASS | §4 |
-| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
+| 4 | §4 SDL Pattern Decision (SDL-A / T1 read-only) | PASS | §4.1 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-WORK) | PASS | §4.2 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4.3 |
 | 7 | §4 Slot Sheet | PASS | §4.4 |
 | 8 | §4 Binding Sheet | PASS | §4.5 |
 | 9 | TypeScript DTO interfaces present | PASS | §7.1 |
 | 10 | State Machine present (≥3 states) | PASS | §9: 6 states |
-| 11 | §36D Damodaran / Regulatory BC Mapping | PASS | §12 |
+| 11 | Damodaran / Regulatory BC Mapping present | PASS | §12 |
 | 12 | I18N keys ≥15 with screen prefix | PASS | §13: 33 keys `ACC102_N` |
-| 13 | §14 Liên kết (back links) | PASS | §14: parent ACC-002a |
+| 13 | §14 Links (back links) | PASS | §14: parent ACC-002a |
 | 14 | §36B checklist itself present | PASS | This section |
 
-## §12. §36D — Damodaran BC Mapping
+## §12. Damodaran BC Mapping
 
 | BC | Domain Concept | Formula | Regulatory Ref | Screen Item |
 |---|---|---|---|---|
@@ -303,6 +312,8 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 > **Note**: ACC-102 is a read-only detail projection. No investment metrics (XIRR, CAGR, Sharpe) apply. This is a banking operations screen.
 
 ## §13. I18N Keys
+
+**I18N status:** LEGACY dot-namespace registry (./i18n/vi.json + en.json, 33 keys). Numeric `ACC102_{N}` migration PENDING per CAS002_19 — do not issue new keys in legacy format; new texts must be registered as `ACC102_{N}` per G.1.
 
 | Key | Vietnamese | English |
 |---|---|---|
@@ -340,11 +351,14 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 | ACC102_32 | Bạn không có quyền xem giao dịch này | You Don't Have Permission to View This Transaction |
 | ACC102_33 | Quay lại | Back |
 
-**§13 total: 33 keys. Format: `ACC102_{N}`. vi/en parity: OK. Status: PASS.**
+**§13 total: 33 keys. Format: `ACC102_{N}`. vi/en parity: OK. Status: PASS (legacy registry with migration note).**
 
-## §14. Liên kết
+## §14. Links
 
 - **Parent**: [ACC-002a](../002/a/SPEC.md) — Account Detail → click transaction row
 - **Source**: ACC-002a Transaction.id (route param: `/acc/transaction/:transactionId`)
 - **Event**: TransactionViewed → audit log
 - **Authorization**: INV-TXN-V-002 — user must own the account (accountId → userId match)
+- **Domain Design**: [domain/design.md](./domain/design.md)
+- **Entity Design**: [entity/design.md](./entity/design.md)
+- **SCREEN_DESIGN_LANGUAGE.md**: [SDL](../../skills/uk-design/SCREEN_DESIGN_LANGUAGE.md)
