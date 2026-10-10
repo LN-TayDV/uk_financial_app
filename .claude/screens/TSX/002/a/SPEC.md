@@ -225,19 +225,19 @@ interface PresetPackDTO {
 
 | State | Description |
 |---|---|
-| INITIAL | Page loaded, default pack (Sinh lỗi) chưa apply |
-| LOADING | Đang fetch preset packs + matrix |
-| LOADED | Bảng metric × kỳ (12–60 cột) hiển thị |
-| ERROR | API error |
+| `INITIAL` | Page loaded, default pack (Sinh lỗi) chưa apply |
+| `LOADING` | Đang fetch preset packs + matrix |
+| `LOADED` | Bảng metric × kỳ (12–60 cột) hiển thị |
+| `ERROR` | API error |
 
 ```
-INITIAL ──open/prefill──▶ LOADING ──success──▶ LOADED ──pack/grain/range change──▶ LOADING
+INITIAL ──open/prefill──→ LOADING ──success──→ LOADED ──pack/grain/range change──→ LOADING
  (PackLoaded)                                │                                    (UC-TSX-020/021)
-                                            ├──heatmap toggle──▶ HeatmapToggled (vẫn LOADED, UC-TSX-022)
-                                            ├──row click──▶ navigate TSX-001 (UC-TSX-023, rời màn hình)
+                                            ├──heatmap toggle──→ HeatmapToggled (vẫn LOADED, UC-TSX-022)
+                                            ├──row click──→ navigate TSX-001 (UC-TSX-023, rời màn hình)
                                        failure│
-                                            ▼
-                                          ERROR ──retry──▶ LOADING
+                                            →
+                                          ERROR ──retry──→ LOADING
 ```
 
 ## 10. §36A — Domain Traceability (mirror domain §6.1 — 19 items)

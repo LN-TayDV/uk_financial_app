@@ -12,16 +12,16 @@
 
 ---
 
-## 1. Mục đích (1–2 câu)
+## §1. Mục đích
 
 Một màn trả lời: *"Kỳ này đã đủ dữ liệu để quyết định pack X chưa?"* — ma trận pack × nguồn và việc cần làm.
 
-## 2. User story
+## §2. User story
 
 > Là **KTT**, tôi muốn **xem ma trận sẵn sàng theo kỳ và dải lịch sử**, để **biết cần nạp gì trước khi CFO phân tích
 hoặc chốt số**.
 
-## 3. Điều kiện vào / Deep-link
+## §3. Điều kiện vào / Deep-link
 
 | Từ                | Điều kiện                | Đến tiếp               |
 |-------------------|--------------------------|------------------------|
@@ -30,19 +30,23 @@ hoặc chốt số**.
 | Deep-link         | `?pack=Dupont&periodId=` | Highlight ô ma trận    |
 | Tab Lịch sử       | —                        | Spine đa kỳ            |
 
-## 4. Bố cục (wireframe — SDL-B: Filter + Multi Result + Action)
+## §4. Layout (wireframe)
 
 > **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design).
 
-**Pattern:** SDL-B / T2 — Data readiness: filter (Kỳ/Dải + TT + CERT) + multi result (ma trận Pack × Nguồn + việc cần làm + tab Lịch sử đa kỳ) + action (Làm mới, Nạp nguồn, Nạp lịch sử, Publish nháp, Chốt số kỳ, Tải mẫu). Phù hợp vì task = lọc kỳ + nhiều dạng kết quả + hành động; không phải master-detail (SDL-A) hay form cài đặt (SDL-G).
+### 4.1 Pattern Decision
 
-**Zone allocation (full-screen):**
+SDL-B / T2 — Data readiness: filter (Kỳ/Dải + TT + CERT) + multi result (ma trận Pack × Nguồn + việc cần làm + tab Lịch sử đa kỳ) + action (Làm mới, Nạp nguồn, Nạp lịch sử, Publish nháp, Chốt số kỳ, Tải mẫu). Phù hợp vì task = lọc kỳ + nhiều dạng kết quả + hành động; không phải master-detail (SDL-A) hay form cài đặt (SDL-G).
+
+### 4.2 Zone Allocation
 
 | Zone | ASCII Region | Content | SDL Rule |
 |------|--------------|---------|----------|
 | Z-CMD | Top | Kỳ / Dải selector + TT + CERT badge + Tab [Kỳ hiện tại / Lịch sử đa kỳ] | R06 |
 | Z-SUB | Below Z-CMD | KPI strip: Sẵn sàng 6/8 pack Đủ · Lịch sử BCTC 18/20 quý · 2 lỗ kỳ | R07 |
 | Z-WORK | Center | Ma trận Pack × Nguồn + Việc cần làm (2 pane) | R09, R18 |
+
+### 4.3 Wireframe
 
 ```
 ┌─ Z-CMD: Kỳ / Dải: [2026-Q2 ▼] hoặc [2023-Q1→2026-Q2]  TT133  CERT: … ──────┐
@@ -57,7 +61,7 @@ hoặc chốt số**.
 └──────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-**Slot sheet:**
+### 4.4 Slot Sheet
 
 | Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
 |------|------|-------|----------|------------------|-------------|
@@ -82,7 +86,7 @@ hoặc chốt số**.
 | certifyPeriodBtn | Z-CMD | [PRI] | — | S | KTT; disabled khi ô bắt buộc Thiếu/Lỗi (quy tắc 9.1) |
 | downloadTemplateBtn | Z-CMD | [SEC] | — | S | all |
 
-**Binding sheet:**
+### 4.5 Binding Sheet
 
 | Slot | Event | App Operation | Domain Operation | Next UI State | Message |
 |------|-------|---------------|------------------|---------------|---------|
@@ -95,7 +99,11 @@ hoặc chốt số**.
 | certifyPeriodBtn | click | navigate | — | → MAIN-GOV-01 (khi Đủ) | DAT001_13 |
 | downloadTemplateBtn | click | download | — | — | DAT001_14 |
 
-**ALGO Mapping in Wireframe:**
+### 4.6 Exceptions
+
+Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
+
+### 4.7 ALGO Mapping in Wireframe
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
@@ -106,7 +114,7 @@ hoặc chốt số**.
 | todoList | — | `ReadinessMatrixDTO.todoList[]` |
 | historyTable (tab Lịch sử) | — | `ReadinessHistoryDTO[]` |
 
-## 5. Trường & control
+## §5. Trường & control
 
 | Mã                   | Nhãn VN                             | Kiểu     | BB | Nguồn / Ghi chú |
 |----------------------|-------------------------------------|----------|:--:|-----------------|
@@ -119,7 +127,7 @@ hoặc chốt số**.
 | `TrangThaiO`         | Đủ / Thiếu / Stale / Lỗi / Thiếu kỳ | Badge    |    | Per cell        |
 | `TabLichSu`          | Lịch sử đa kỳ                       | Tab      |    | periodId × BCTC |
 
-## 6. Table · Chart · Đa kỳ
+### 5.1 Table · Chart · Đa kỳ
 
 |                       | Giá trị                                          |
 |-----------------------|--------------------------------------------------|
@@ -130,7 +138,25 @@ hoặc chốt số**.
 | series_id             | N/A                                              |
 | TC-01…05              | Có trên tab Lịch sử — lỗ kỳ                      |
 
-## 7. API / DTO
+### 5.2 Quy tắc & validation
+
+1. Pack có ô bắt buộc Thiếu/Lỗi → Chốt disable + tooltip.
+2. Stale vẫn chốt được nhưng modal xác nhận.
+3. CFO mở Dupont khi Thiếu BCTC → redirect soft về DATA-01.
+4. Thiếu ≥1 kỳ trong dải → banner link DATA-06.
+
+## §6. Hành động
+
+| Nút                   | Kết quả            | Quyền        |
+|-----------------------|--------------------|--------------|
+| **Làm mới ma trận**   | Re-validate        | KTT, QTV     |
+| **Nạp / mở nguồn…**   | → DATA-02/03/04/05 | KTT, QTV     |
+| **Nạp lịch sử**       | → MAIN-DATA-06     | KTT, QTV     |
+| **Publish nháp tổng** | Gắn kỳ — chưa CERT | KTT          |
+| **Chốt số kỳ**        | → MAIN-GOV-01      | KTT (khi Đủ) |
+| **Tải bộ mẫu**        | Link mock/samples  | Tất cả       |
+
+## §7. API / Dữ liệu (DTO definitions)
 
 | Method | Resource                                   | DTO                              |
 |--------|---------------------------------------------|----------------------------------|
@@ -215,25 +241,15 @@ interface PublishResult {
 | `PackStatus`         | `READY` (Đủ), `WARNING` (Cảnh báo), `MISSING` (Thiếu), `ERROR` (Lỗi) |
 | `SourceStatus`       | `OK` (Tốt), `STALE` (Stale), `MISSING` (Thiếu), `ERROR` (Lỗi) |
 
-## 8. Hành động
+## §8. Empty / Error states
 
-| Nút                   | Kết quả            | Quyền        |
-|-----------------------|--------------------|--------------|
-| **Làm mới ma trận**   | Re-validate        | KTT, QTV     |
-| **Nạp / mở nguồn…**   | → DATA-02/03/04/05 | KTT, QTV     |
-| **Nạp lịch sử**       | → MAIN-DATA-06     | KTT, QTV     |
-| **Publish nháp tổng** | Gắn kỳ — chưa CERT | KTT          |
-| **Chốt số kỳ**        | → MAIN-GOV-01      | KTT (khi Đủ) |
-| **Tải bộ mẫu**        | Link mock/samples  | Tất cả       |
+| State             | Copy VN                                      |
+|-------------------|----------------------------------------------|
+| Chưa cấu hình SYS | *"Chưa thiết lập kỳ và thông tư. [Cài đặt]"* |
+| 0/8 pack Đủ       | *"Chưa có dữ liệu kỳ này. Bắt đầu từ BCTC."* |
+| Stale ô           | Badge *Stale* + màu vàng                     |
 
-## 9. Quy tắc & validation
-
-1. Pack có ô bắt buộc Thiếu/Lỗi → Chốt disable + tooltip.
-2. Stale vẫn chốt được nhưng modal xác nhận.
-3. CFO mở Dupont khi Thiếu BCTC → redirect soft về DATA-01.
-4. Thiếu ≥1 kỳ trong dải → banner link DATA-06.
-
-## 9. State Machine
+## §9. State Machine
 
 ```text
 INITIAL ──(mount)──► LOADING ──(GET /data/readiness/matrix OK)──► LOADED (tab Kỳ hiện tại)
@@ -260,7 +276,7 @@ LOADING / REFRESHING / PUBLISHING ──(lỗi)──► ERROR ──(retry)─�
 | `REDIRECT_SOFT` | Thiếu BCTC (CFO Dupont) | Soft redirect DATA-01 |
 | `ERROR` | API/network failure | Error banner + Retry |
 
-## §36A — Domain Traceability
+## §10. §36A Domain Traceability
 
 > **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
 > Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
@@ -299,30 +315,35 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **Total: 24 items. Status: PASS (≥10).**
 
-## 10. Empty / Error / Stale
+## §11. §36B Canonical Checklist
 
-| State             | Copy VN                                      |
-|-------------------|----------------------------------------------|
-| Chưa cấu hình SYS | *"Chưa thiết lập kỳ và thông tư. [Cài đặt]"* |
-| 0/8 pack Đủ       | *"Chưa có dữ liệu kỳ này. Bắt đầu từ BCTC."* |
-| Stale ô           | Badge *Stale* + màu vàng                     |
+| # | Item | Status | Evidence |
+|---|------|--------|---------|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §36A: 24 rows |
+| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
+| 3 | §36A Use Case column filled | PASS | UC-DATA-01 |
+| 4 | §4 SDL Pattern Decision (SDL-B / T2) | PASS | §4 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK) | PASS | §4 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
+| 7 | §4 Slot Sheet | PASS | §4 |
+| 8 | §4 Binding Sheet | PASS | §4 |
+| 9 | TypeScript DTO interfaces present | PASS | §7 |
+| 10 | State Machine present (≥3 states) | PASS | §9: 9 states |
+| 11 | I18N keys ≥15 with screen prefix | PASS | §13: 18 keys `DAT001_N` |
+| 12 | §14 Liên kết (back links) | PASS | §14 |
+| 13 | §36B checklist itself present | PASS | This section |
 
-## 11. UAT tối thiểu
+## §12. Damodaran BC Mapping
 
-| ID            | Given                 | When        | Then                                    |
-|---------------|-----------------------|-------------|-----------------------------------------|
-| UAT-DATA01-01 | BCTC Q2 đủ Dupont     | Mở ma trận  | Ô Dupont BCTC = Đủ                      |
-| UAT-DATA01-02 | Thiếu NH cho CF-01    | Xem CF pack | Ô NH = Thiếu; việc cần làm link DATA-03 |
-| UAT-DATA01-03 | Lỗ 2024-Q3 trên spine | Tab Lịch sử | Hiện Thiếu kỳ                           |
-| UAT-DATA01-04 | Pack đủ               | Chốt số kỳ  | Navigate GOV-01                         |
+| BC | Domain Concept | Formula | Regulatory Ref | Screen Item |
+|---|---|---|---|---|
+| — | Data Governance — data governance screen | No financial calculation formula applies | — | data readiness / import slots |
 
-## 12. Cần bổ sung? (review)
+> **Note**: DAT-001A is a data-governance screen — no direct Damodaran valuation BC applies (Damodaran metrics XIRR, CAGR, Sharpe, etc. are not applicable). Period handling aligns with the downstream TSX/CFN screens that consume certified data (BC-3 Time Spine).
 
-| # | Thiếu                                 | Mức | Đề xuất         |
-|---|---------------------------------------|:---:|-----------------|
-| 1 | Spark chart % sẵn sàng theo thời gian | P1  | Optional widget |
+> **Source:** domain/design.md — Damodaran Refs (none — governance screen). Traceability per §10 §36A.
 
-## 13. I18N Keys
+## §13. I18N keys
 
 | Key | Label |
 |---|---|
@@ -345,7 +366,9 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 |DAT001_17|Lỗi thời ô|
 | DAT001_18 | Kỳ hiện tại |
 
-## 14. Liên kết
+> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của DAT-001A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `DAT001_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
+
+## §14. Liên kết
 
 - Parent: [04-nguon-du-lieu.md](../../04-nguon-du-lieu.md)
 - GOV: [08-quan-tri-so-lieu-va-giai-thich.md](../../08-quan-tri-so-lieu-va-giai-thich.md)
@@ -353,20 +376,17 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 ---
 
-## §36B — Canonical Checklist
+### 14.1 UAT tối thiểu
 
-| # | Item | Status | Evidence |
-|---|------|--------|---------|
-| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §36A: 24 rows |
-| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
-| 3 | §36A Use Case column filled | PASS | UC-DATA-01 |
-| 4 | §4 SDL Pattern Decision (SDL-B / T2) | PASS | §4 |
-| 5 | §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK) | PASS | §4 |
-| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
-| 7 | §4 Slot Sheet | PASS | §4 |
-| 8 | §4 Binding Sheet | PASS | §4 |
-| 9 | TypeScript DTO interfaces present | PASS | §7 |
-| 10 | State Machine present (≥3 states) | PASS | §9: 9 states |
-| 11 | I18N keys ≥15 with screen prefix | PASS | §13: 18 keys `DAT001_N` |
-| 12 | §14 Liên kết (back links) | PASS | §14 |
-| 13 | §36B checklist itself present | PASS | This section |
+| ID            | Given                 | When        | Then                                    |
+|---------------|-----------------------|-------------|-----------------------------------------|
+| UAT-DATA01-01 | BCTC Q2 đủ Dupont     | Mở ma trận  | Ô Dupont BCTC = Đủ                      |
+| UAT-DATA01-02 | Thiếu NH cho CF-01    | Xem CF pack | Ô NH = Thiếu; việc cần làm link DATA-03 |
+| UAT-DATA01-03 | Lỗ 2024-Q3 trên spine | Tab Lịch sử | Hiện Thiếu kỳ                           |
+| UAT-DATA01-04 | Pack đủ               | Chốt số kỳ  | Navigate GOV-01                         |
+
+### 14.2 Cần bổ sung (review)
+
+| # | Thiếu                                 | Mức | Đề xuất         |
+|---|---------------------------------------|:---:|-----------------|
+| 1 | Spark chart % sẵn sàng theo thời gian | P1  | Optional widget |

@@ -12,34 +12,38 @@
 
 ---
 
-## 1. Mục đích (1–2 câu)
+## §1. Mục đích
 
 Mô phỏng what-if WC + **cơ cấu vốn / APV (Phase 5 #456–495)** → ROE, WACC, FCFE và gợi ý chiến lược tiếng Việt.
 
-## 2. User story
+## §2. User story
 
 > Là **CFO**, tôi muốn **kéo giả định WC hoặc kịch bản nợ/APV và xem tác động**, để **đề xuất hành động WC và cơ cấu vốn
 **.
 
-## 3. Điều kiện vào / Deep-link
+## §3. Điều kiện vào / Deep-link
 
 | Từ       | Điều kiện    | Đến tiếp               |
 |----------|--------------|------------------------|
 | Menu CFO | —            | CFO-04                 |
 | APAR/CF  | Insight link | CFO-04 prefill DSO/DPO |
 
-## 4. Bố cục (wireframe — SDL-B: Filter + Multi Result + Action)
+## §4. Layout (wireframe)
 
 > **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design).
 
-**Pattern:** SDL-B / T2 — Strategy command room: filter (tab WC what-if / Cơ cấu vốn APV + sliders) + multi result (KPI ROE/WACC/FCFE + FCFE chart + heatmap + bảng so sánh + gợi ý VN) + action (Chạy, Lưu kế hoạch, So sánh, Explain). Phù hợp vì task = điều chỉnh giả định + nhiều dạng kết quả + hành động; không phải master-detail (SDL-A) hay form cài đặt (SDL-G).
+### 4.1 Pattern Decision
 
-**Zone allocation (full-screen):**
+SDL-B / T2 — Strategy command room: filter (tab WC what-if / Cơ cấu vốn APV + sliders) + multi result (KPI ROE/WACC/FCFE + FCFE chart + heatmap + bảng so sánh + gợi ý VN) + action (Chạy, Lưu kế hoạch, So sánh, Explain). Phù hợp vì task = điều chỉnh giả định + nhiều dạng kết quả + hành động; không phải master-detail (SDL-A) hay form cài đặt (SDL-G).
+
+### 4.2 Zone Allocation
 
 | Zone | ASCII Region | Content | SDL Rule |
 |------|--------------|---------|----------|
 | Z-CMD | Top | Tab [WC what-if / Cơ cấu vốn / APV #456–495] | R06 |
 | Z-WORK | Center | Tab1: Slider DSO/DPO/leverage · FCFE chart · heatmap · gợi ý VN; Tab2: Scenario EBIT stress #488 · max APV #493 · debt path #491–495 · bảng so sánh Cơ sở vs Kịch bản | R09, R18 |
+
+### 4.3 Wireframe
 
 ```
 ┌─ Z-CMD: Tab: [WC what-if] [Cơ cấu vốn / APV #456–495] ──────────────────────────┐
@@ -53,7 +57,7 @@ Mô phỏng what-if WC + **cơ cấu vốn / APV (Phase 5 #456–495)** → ROE,
 └──────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-**Slot sheet:**
+### 4.4 Slot Sheet
 
 | Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
 |------|------|-------|----------|------------------|-------------|
@@ -76,18 +80,22 @@ Mô phỏng what-if WC + **cơ cấu vốn / APV (Phase 5 #456–495)** → ROE,
 | deXuatChienLuoc | Z-WORK | text list | — | L | bullet VN (quy tắc 8b.3) |
 | comparisonTable | Z-WORK | table | — | L | Cơ sở vs Mô phỏng vs Đã lưu |
 
-**Binding sheet:**
+### 4.5 Binding Sheet
 
 | Slot | Event | App Operation | Domain Operation | Next UI State | Message |
 |------|-------|---------------|------------------|---------------|---------|
-| simTabs | select | switch tab | — | LOADED (tab view) | CFN004A_1 |
+| simTabs | select | switch tab | — | LOADED (tab view) | CFN004_1 |
 | dsoSlider / dpoSlider / leverageSlider | change | validate range | ±30 ngày / [0, 0.80] | valid | — |
-| runBtn | click | simulate | POST /cfo/command/simulate | SIMULATING → SIMULATED | CFN004A_2 |
-| savePlanBtn | click | save plan | POST /cfo/command/save-plan | SAVING → SAVED | CFN004A_3 |
-| compareBtn | click | compare | GET /cfo/command/plans | COMPARING | CFN004A_4 |
+| runBtn | click | simulate | POST /cfo/command/simulate | SIMULATING → SIMULATED | CFN004_2 |
+| savePlanBtn | click | save plan | POST /cfo/command/save-plan | SAVING → SAVED | CFN004_3 |
+| compareBtn | click | compare | GET /cfo/command/plans | COMPARING | CFN004_4 |
 | explainBtn | click | explain | UI-EXPLAIN FORM #n | EXPLAIN panel | — |
 
-**ALGO Mapping in Wireframe:**
+### 4.6 Exceptions
+
+Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
+
+### 4.7 ALGO Mapping in Wireframe
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
@@ -100,7 +108,7 @@ Mô phỏng what-if WC + **cơ cấu vốn / APV (Phase 5 #456–495)** → ROE,
 | deXuatChienLuoc | rule-based VN | `SimulateResult.deXuatChienLuoc[]` |
 | comparisonTable | — | `ComparisonResult` |
 
-## 5. Trường & control
+## §5. Trường & control
 
 | Mã                | Nhãn VN             | Kiểu      | BB | Nguồn / Ghi chú  |
 |-------------------|---------------------|-----------|:--:|------------------|
@@ -116,7 +124,7 @@ Mô phỏng what-if WC + **cơ cấu vốn / APV (Phase 5 #456–495)** → ROE,
 | `HeatmapNhay`     | Ma trận nhạy        | Heatmap   |    | ±10%             |
 | `DeXuatChienLuoc` | Gợi ý               | Text out  |    | Bullet VN        |
 
-## 6. Table · Chart · Đa kỳ
+### 5.1 Table · Chart · Đa kỳ
 
 |                       | Giá trị                    |
 |-----------------------|----------------------------|
@@ -127,7 +135,21 @@ Mô phỏng what-if WC + **cơ cấu vốn / APV (Phase 5 #456–495)** → ROE,
 | series_id             | `cfo.fcfe.sim`             |
 | TC-01…05              | N/A (simulation)           |
 
-## 7. API / DTO
+### 5.2 Quy tắc & validation
+
+1. Slider giới hạn ±30 ngày DSO/DPO so baseline.
+2. WACC mô phỏng phụ thuộc tỷ lệ vay + SET-CFO-01.
+3. Gợi ý chiến lược rule-based tiếng Việt.
+
+## §6. Hành động
+
+| Nút                    | Kết quả                       | Quyền |
+|------------------------|-------------------------------|-------|
+| **Chạy mô phỏng**      | Tính lại KPI                  | CFO   |
+| **Lưu thành kế hoạch** | Khóa kịch bản chỉ tiêu        | CFO   |
+| **So sánh kịch bản**   | Tab Cơ sở / Mô phỏng / Đã lưu | CFO   |
+
+## §7. API / Dữ liệu (DTO definitions)
 
 | Method | Resource                 | DTO                                      |
 |--------|--------------------------|------------------------------------------|
@@ -221,21 +243,14 @@ interface ComparisonResult {
 | `SimulationType` | `WC_WHATIF` (WC what-if), `CAPITAL_STRUCTURE` (Cơ cấu vốn/APV) |
 | `PlanStatus`     | `SAVED` (Đã lưu), `APPROVED` (Đã duyệt) |
 
-## 8. Hành động
+## §8. Empty / Error states
 
-| Nút                    | Kết quả                       | Quyền |
-|------------------------|-------------------------------|-------|
-| **Chạy mô phỏng**      | Tính lại KPI                  | CFO   |
-| **Lưu thành kế hoạch** | Khóa kịch bản chỉ tiêu        | CFO   |
-| **So sánh kịch bản**   | Tab Cơ sở / Mô phỏng / Đã lưu | CFO   |
+| State                  | Copy VN                          |
+|------------------------|----------------------------------|
+| Thiếu baseline DSO/DPO | *"Chưa có DSO/DPO — nạp AR/AP."* |
+| Chưa WACC              | *"Cần tham số WACC."*            |
 
-## 8b. Quy tắc & validation
-
-1. Slider giới hạn ±30 ngày DSO/DPO so baseline.
-2. WACC mô phỏng phụ thuộc tỷ lệ vay + SET-CFO-01.
-3. Gợi ý chiến lược rule-based tiếng Việt.
-
-## 9. State Machine
+## §9. State Machine
 
 ```text
 INITIAL ──(mount)──► LOADING ──(GET /cfo/command/plans OK)──► LOADED (tab WC what-if)
@@ -261,7 +276,7 @@ SIMULATING / SAVING ──(lỗi)──► ERROR ──(retry)──► LOADING
 | `COMPARING` | So sánh | Comparison table |
 | `ERROR` | API/network failure | Error banner + Retry |
 
-## §36A — Domain Traceability
+## §10. §36A Domain Traceability
 
 > **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
 > Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
@@ -298,57 +313,7 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **Total: 22 items. Status: PASS (≥10).**
 
-## 10. Empty / Error / Stale
-
-| State                  | Copy VN                          |
-|------------------------|----------------------------------|
-| Thiếu baseline DSO/DPO | *"Chưa có DSO/DPO — nạp AR/AP."* |
-| Chưa WACC              | *"Cần tham số WACC."*            |
-
-## 11. UAT tối thiểu
-
-| ID           | Given        | When          | Then                    |
-|--------------|--------------|---------------|-------------------------|
-| UAT-CFO04-01 | Baseline đủ  | Chạy mô phỏng | ROE/WACC/FCFE cập nhật  |
-| UAT-CFO04-02 | Tăng DPO +5  | Chạy          | Gợi ý giảm thiếu hụt CF |
-| UAT-CFO04-03 | Lưu kế hoạch | Reload        | Tab Đã lưu có bản ghi   |
-
-## 12. Cần bổ sung? (review)
-
-| # | Thiếu                                      | Mức | Đề xuất                     |
-|---|--------------------------------------------|:---:|-----------------------------|
-| 1 | Entity persistence list kế hoạch           | P1  | P1-3 gap                    |
-| 2 | Subset UX Phase5 (không expose full 55 CT) | P0  | Wizard 3–5 scenario presets |
-
-**Đã chốt tận dụng:** tab APV/CS `#456–495` trên CFO-04 (không để Phase 5 chỉ trong FORM).
-
-## §13 I18N Keys
-
-| Key | Label |
-|---|---|
-|CFN004A_1|Phân tích what-if vốn lưu động|
-| CFN004A_2 | Chạy |
-| CFN004A_3 | Lưu kế hoạch |
-| CFN004A_4 | So sánh |
-| CFN004A_5 | Giá trị |
-|CFN004A_6|Độ mịn · Dải kỳ|
-| CFN004A_7 | Bảng |
-|CFN004A_8|Biểu đồ|
-|CFN004A_9|Phương pháp|
-|CFN004A_10|Danh sách|
-| CFN004A_11 | Chưa có DSO/DPO — nạp AR/AP. |
-| CFN004A_12 | Tải |
-| CFN004A_13 | Thử lại |
-| CFN004A_14 | Đóng |
-| CFN004A_15 | Đang tải... |
-| CFN004A_16 | Không có dữ liệu |
-| CFN004A_17 | Đã xảy ra lỗi |
-
-**§13 total: 17 keys. Format: `{BC}_{N}`. Status: PASS.**
-
----
-
-## §36B — Canonical Checklist
+## §11. §36B Canonical Checklist
 
 | # | Item | Status | Evidence |
 |---|------|--------|---------|
@@ -362,14 +327,69 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 | 8 | §4 Binding Sheet | PASS | §4 |
 | 9 | TypeScript DTO interfaces present | PASS | §7 |
 | 10 | State Machine present (≥3 states) | PASS | §9: 11 states |
-| 11 | I18N keys ≥15 with screen prefix | PASS | §13: 17 keys `CFN004A_N` |
+| 11 | I18N keys ≥15 with screen prefix | PASS | §13: 17 keys `CFN004_N` |
 | 12 | §14 Liên kết (back links) | PASS | §14 |
 | 13 | §36B checklist itself present | PASS | This section |
 
 ---
 
-## 14. Liên kết
+## §12. Damodaran BC Mapping
+
+| BC | Domain Concept (domain/design.md §3) | Screen Items | Source |
+|---|---|---|---|
+| BC-3 | `FCFEMoPhong` — FCFE mô phỏng | CFN-004A UI items bound to this concept | domain/design.md §3 |
+| BC-3 | `EbitStress` — Stress EBIT | CFN-004A UI items bound to this concept | domain/design.md §3 |
+| BC-3 | `MaxApv` — Max APV / kết quả | CFN-004A UI items bound to this concept | domain/design.md §3 |
+
+> **Source:** domain/design.md — Damodaran Refs (BC-3). Traceability per §10 §36A.
+
+## §13. I18N keys
+
+| Key | Label |
+|---|---|
+|CFN004_1|Phân tích what-if vốn lưu động|
+| CFN004_2 | Chạy |
+| CFN004_3 | Lưu kế hoạch |
+| CFN004_4 | So sánh |
+| CFN004_5 | Giá trị |
+|CFN004_6|Độ mịn · Dải kỳ|
+| CFN004_7 | Bảng |
+|CFN004_8|Biểu đồ|
+|CFN004_9|Phương pháp|
+|CFN004_10|Danh sách|
+| CFN004_11 | Chưa có DSO/DPO — nạp AR/AP. |
+| CFN004_12 | Tải |
+| CFN004_13 | Thử lại |
+| CFN004_14 | Đóng |
+| CFN004_15 | Đang tải... |
+| CFN004_16 | Không có dữ liệu |
+| CFN004_17 | Đã xảy ra lỗi |
+
+**§13 total: 17 keys. Format: `{BC}_{N}`. Status: PASS.**
+
+---
+
+> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của CFN-004A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `CFN004_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
+
+## §14. Liên kết
 
 - Parent: [05-phan-he-phan-tich-cfo.md](../../05-phan-he-phan-tich-cfo.md)
 - APAR: [MAIN-APAR-01.md](../MAIN-APAR-01/)
 - CF-02: [MAIN-CF-02.md](../MAIN-CF-02/)
+
+### 14.1 UAT tối thiểu
+
+| ID           | Given        | When          | Then                    |
+|--------------|--------------|---------------|-------------------------|
+| UAT-CFO04-01 | Baseline đủ  | Chạy mô phỏng | ROE/WACC/FCFE cập nhật  |
+| UAT-CFO04-02 | Tăng DPO +5  | Chạy          | Gợi ý giảm thiếu hụt CF |
+| UAT-CFO04-03 | Lưu kế hoạch | Reload        | Tab Đã lưu có bản ghi   |
+
+### 14.2 Cần bổ sung (review)
+
+| # | Thiếu                                      | Mức | Đề xuất                     |
+|---|--------------------------------------------|:---:|-----------------------------|
+| 1 | Entity persistence list kế hoạch           | P1  | P1-3 gap                    |
+| 2 | Subset UX Phase5 (không expose full 55 CT) | P0  | Wizard 3–5 scenario presets |
+
+**Đã chốt tận dụng:** tab APV/CS `#456–495` trên CFO-04 (không để Phase 5 chỉ trong FORM).

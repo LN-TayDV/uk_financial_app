@@ -34,7 +34,11 @@ Trang quản lý lệnh — hiển thị danh sách lệnh với trạng thái, 
 
 > **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: **SDL-A rút gọn / T1** — Master list + action bar: action [PRI] (Z-CMD), filter bar (Z-SUB), table full-width (Z-WORK), detail tách riêng sang ORD-002. Phù hợp vì task = danh sách lệnh + filter trạng thái/ngày + click row xem chi tiết, không có form inline, không có batch.
 
-**Zone allocation (full-screen):**
+### 4.1 Pattern Decision
+
+**Pattern:** wireframe — SDL-A rút gọn: Order List — SDL pattern per SCREEN_DESIGN_LANGUAGE.md (SoT duy nhất cho UI design). Pattern lựa chọn vì phù hợp task của ORD-001A; xem domain/design.md §1.
+
+### 4.2 Zone Allocation
 
 | Zone | ASCII Region | Content | SDL Rule |
 |------|--------------|---------|----------|
@@ -42,6 +46,8 @@ Trang quản lý lệnh — hiển thị danh sách lệnh với trạng thái, 
 | Z-SUB | Below Z-CMD | Filters: [Trạng thái ▾] [Từ ngày] [Đến ngày] [Tìm kiếm] | R12-R16 |
 | Z-WORK | Center | Bảng lệnh (orders table) + pagination | R07 |
 | Z-AUX | — | Không dùng | — |
+
+### 4.3 Wireframe
 
 ```text
 ┌─ Z-CMD ─────────────────────────────────────────────────────────┐
@@ -57,7 +63,7 @@ Trang quản lý lệnh — hiển thị danh sách lệnh với trạng thái, 
 └───────────────────────────────────────────────────────────────────┘
 ```
 
-**Slot sheet:**
+### 4.4 Slot Sheet
 
 | Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
 |------|------|-------|----------|------------------|-------------|
@@ -79,7 +85,7 @@ Trang quản lý lệnh — hiển thị danh sách lệnh với trạng thái, 
 | errorState | Z-WORK | banner | — | — | ERROR |
 | retryBtn | Z-WORK | [Retry] | — | S | ERROR |
 
-**Binding sheet:**
+### 4.5 Binding Sheet
 
 | Slot | Event | App Operation | Domain Operation | Next UI State | Message |
 |------|-------|---------------|------------------|---------------|---------|
@@ -95,9 +101,9 @@ Trang quản lý lệnh — hiển thị danh sách lệnh với trạng thái, 
 
 **Why this pattern:** Master list lệnh với filter bar — T1 (full-width table, detail tách riêng ORD-002). Action [PRI] Mua/Bán/Lệnh mới ở Z-CMD (R19-R24). Filter Trạng thái/Từ ngày/Đến ngày/Tìm kiếm ở Z-SUB (R12-R16). Row link + inline [Hủy lệnh] row action trong table (R07).
 
-**Exceptions:** Không có.
+### 4.6 Exceptions
 
-**ALGO Mapping in Wireframe:**
+### 4.7 ALGO Mapping in Wireframe
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
@@ -336,6 +342,8 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 **§13 total: 20 keys. Format: `{BC}_{N}`. Status: PASS.**
 
 ---
+
+> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của ORD-001A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `ORD001_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
 
 ## 14. Liên kết
 

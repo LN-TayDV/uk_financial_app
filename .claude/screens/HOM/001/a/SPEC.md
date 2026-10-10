@@ -52,9 +52,11 @@ HOM-001 là trung tâm ra quyết định tài chính duy nhất cho ban giám �
 
 > **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design).
 
-**Pattern:** SDL-A / T1 — Decision Dashboard + Hub: KPI Strip + Decision Alerts (PRIMARY anchor) + Navigation Shortcuts. Phù hợp vì task = đọc tổng quan tín hiệu quyết định rồi điều hướng tới màn chuyên sâu; không phải CRUD master (SDL-A thuần) hay filter + multi result (SDL-B).
+### 4.1 Pattern Decision
 
-**Zone allocation (full-screen):**
+SDL-A / T1 — Decision Dashboard + Hub: KPI Strip + Decision Alerts (PRIMARY anchor) + Navigation Shortcuts. Phù hợp vì task = đọc tổng quan tín hiệu quyết định rồi điều hướng tới màn chuyên sâu; không phải CRUD master (SDL-A thuần) hay filter + multi result (SDL-B).
+
+### 4.2 Zone Allocation
 
 | Zone | ASCII Region | Content | SDL Rule |
 |------|--------------|---------|----------|
@@ -62,6 +64,8 @@ HOM-001 là trung tâm ra quyết định tài chính duy nhất cho ban giám �
 | Z-SUB | Below Z-CMD | PRIMARY CTA banner + KPI strip (6 cards) | R07, R08 |
 | Z-WORK | Center | LEFT: mini 12M table + cash trend chart · RIGHT: decision alerts (PRIMARY) | R09 |
 | Z-AUX | Bottom | Shortcuts strip (7 deep-links) | R27 |
+
+### 4.3 Wireframe
 
 ```
 ┌─ Z-CMD ────────────────────────────────────────────────────┐
@@ -98,7 +102,7 @@ HOM-001 là trung tâm ra quyết định tài chính duy nhất cho ban giám �
 └───────────────────────────────────────────────────────────────────┘
 ```
 
-**Slot sheet:**
+### 4.4 Slot Sheet
 
 | Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
 |------|------|-------|----------|------------------|-------------|
@@ -117,7 +121,7 @@ HOM-001 là trung tâm ra quyết định tài chính duy nhất cho ban giám �
 | alertCta | Z-WORK | [PRI] in alert | ✓ | S | → targetScreen |
 | shortcutsStrip | Z-AUX | shortcut strip | — | L | 7 deep-links |
 
-**Binding sheet:**
+### 4.5 Binding Sheet
 
 | Slot | Event | App Operation | Domain Operation | Next UI State | Message |
 |------|-------|---------------|------------------|---------------|---------|
@@ -129,7 +133,11 @@ HOM-001 là trung tâm ra quyết định tài chính duy nhất cho ban giám �
 | shortcutButton | click | navigate | — | → targetScreen | — |
 | retryButton | click | retry fetch | GET /home/decision-center | LOADING → LOADED / ERROR | HOM001_16 |
 
-**ALGO Mapping in Wireframe:**
+### 4.6 Exceptions
+
+Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
+
+### 4.7 ALGO Mapping in Wireframe
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
@@ -475,7 +483,7 @@ interface HomeDecisionCenterRequest {
 - **GOV-01**: [GOV-001](../GOV/001/a/SPEC.md) — Chứng thực số
 - **Domain design**: [domain/design.md](../../domain/design.md) §6.1 Screen Item Traceability
 
-## 15. Acceptance criteria (Given / When / Then)
+### 14.1 Acceptance criteria (Given / When / Then)
 
 ### AC-1: Primary CTA
 

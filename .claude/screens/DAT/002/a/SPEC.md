@@ -12,16 +12,16 @@
 
 ---
 
-## 1. Mục đích (1–2 câu)
+## §1. Mục đích
 
 Quản lý bộ chỉ tiêu BCTC theo kỳ dùng cho mô hình phân tích — import, validate, publish nháp; không phải UX lập BCTC từ
 sổ.
 
-## 2. User story
+## §2. User story
 
 > Là **KTT**, tôi muốn **import và xem trước BCTC theo thông tư**, để **đảm bảo đủ field cho Dupont, Z-Score và CF-03**.
 
-## 3. Điều kiện vào / Deep-link
+## §3. Điều kiện vào / Deep-link
 
 | Từ            | Điều kiện    | Đến tiếp                |
 |---------------|--------------|-------------------------|
@@ -29,18 +29,22 @@ sổ.
 | CFO-01        | Xem BCTC gốc | DATA-02 kỳ đang chọn    |
 | Explain drill | → dòng BCTC  | DATA-02 highlight field |
 
-## 4. Bố cục (wireframe — SDL-B: Filter + Multi Result + Action)
+## §4. Layout (wireframe)
 
 > **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design).
 
-**Pattern:** SDL-B / T2 — BCTC data: filter (tab BCTC statement + Kỳ + TT) + multi result (grid chỉ tiêu + tab Lịch sử version + So kỳ trước) + action (Import, Xem trước, Publish nháp). Phù hợp vì task = lọc kỳ/statement + kết quả grid + hành động import/publish; không phải master-detail (SDL-A) hay form cài đặt (SDL-G).
+### 4.1 Pattern Decision
 
-**Zone allocation (full-screen):**
+SDL-B / T2 — BCTC data: filter (tab BCTC statement + Kỳ + TT) + multi result (grid chỉ tiêu + tab Lịch sử version + So kỳ trước) + action (Import, Xem trước, Publish nháp). Phù hợp vì task = lọc kỳ/statement + kết quả grid + hành động import/publish; không phải master-detail (SDL-A) hay form cài đặt (SDL-G).
+
+### 4.2 Zone Allocation
 
 | Zone | ASCII Region | Content | SDL Rule |
 |------|--------------|---------|----------|
 | Z-CMD | Top | Tab [Bộ chỉ tiêu phẳng / B01 CDKT / B02 KQHĐ / B03 LCTT / Lịch sử version] + Kỳ + TT + [Import JSON/Excel] [Xem trước] [So với kỳ trước] [Publish nháp BCTC] | R06 |
 | Z-WORK | Center | Grid: Mã | Nhãn VN | Giá trị | Đơn vị | Bắt buộc pack | Nguồn cột | Lỗi | R09, R18 |
+
+### 4.3 Wireframe
 
 ```
 ┌─ Z-CMD: Tab [Bộ chỉ tiêu phẳng] [B01 CDKT] [B02 KQHĐ] [B03 LCTT] [Lịch sử version] ──┐
@@ -51,7 +55,7 @@ sổ.
 └──────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-**Slot sheet:**
+### 4.4 Slot Sheet
 
 | Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
 |------|------|-------|----------|------------------|-------------|
@@ -72,7 +76,7 @@ sổ.
 | loiValidate | Z-WORK | column text | — | M | V-BCTC-* |
 | deltaKyTruoc | Z-WORK | column % | — | S | readonly (khi So kỳ trước) |
 
-**Binding sheet:**
+### 4.5 Binding Sheet
 
 | Slot | Event | App Operation | Domain Operation | Next UI State | Message |
 |------|-------|---------------|------------------|---------------|---------|
@@ -84,7 +88,11 @@ sổ.
 | publishBtn | click | publish draft | POST /data/bctc/{id}/publish-draft | PUBLISHING → LOADED | DAT002_18 |
 | itemGrid row (Lịch sử tab) | click | view version | — | VERSION_HISTORY | — |
 
-**ALGO Mapping in Wireframe:**
+### 4.6 Exceptions
+
+Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
+
+### 4.7 ALGO Mapping in Wireframe
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
@@ -96,7 +104,7 @@ sổ.
 | versionHistoryTab | — | `BCTCVersionDTO[]` |
 | importErrorTable | — | `BCTCImportResult.errors[]` |
 
-## 5. Trường & control
+## §5. Trường & control
 
 | Mã             | Nhãn VN         | Kiểu     | BB | Nguồn / Ghi chú |
 |----------------|-----------------|----------|:--:|-----------------|
@@ -113,7 +121,7 @@ sổ.
 
 **Field bắt buộc Dupont+Z:** DT, LNST, EBIT, TS, VCSH, NO, TS_NHANH, NO_NHANH, LN_GIU_LAI, WC.
 
-## 6. Table · Chart · Đa kỳ
+### 5.1 Table · Chart · Đa kỳ
 
 |                       | Giá trị                            |
 |-----------------------|------------------------------------|
@@ -124,7 +132,24 @@ sổ.
 | series_id             | N/A                                |
 | TC-01…05              | N/A                                |
 
-## 7. API / DTO
+### 5.2 Quy tắc & validation
+
+1. V-BCTC-01/02 từ IMPORT-SCHEMAS.
+2. Mapping mã ↔ dòng TT theo SET-DATA-02.
+3. Đổi TT (SYS-01) → cảnh báo remap; không tự xóa số cũ.
+4. Sau publish → cập nhật ma trận DATA-01.
+
+## §6. Hành động
+
+| Nút                     | Kết quả               | Quyền    |
+|-------------------------|-----------------------|----------|
+| **Import JSON/Excel**   | Upload + validate     | KTT, QTV |
+| **Xem trước**           | Preview trước publish | KTT      |
+| **So với kỳ trước**     | Hiện Δ%               | KTT, CFO |
+| **Publish nháp BCTC**   | Cập nhật DATA-01      | KTT      |
+| **Tab Lịch sử version** | Xem version/hash      | KTT, CFO |
+
+## §7. API / Dữ liệu (DTO definitions)
 
 | Method | Resource                                      | DTO                                      |
 |--------|-----------------------------------------------|------------------------------------------|
@@ -202,24 +227,15 @@ interface CompareDTO {
 | `AccountingStandard` | `TT99`, `TT200`, `TT133`            |
 | `CertificationStatus`| `DRAFT` (Nháp), `CERTIFIED` (Đã chốt) |
 
-## 8. Hành động
+## §8. Empty / Error states
 
-| Nút                     | Kết quả               | Quyền    |
-|-------------------------|-----------------------|----------|
-| **Import JSON/Excel**   | Upload + validate     | KTT, QTV |
-| **Xem trước**           | Preview trước publish | KTT      |
-| **So với kỳ trước**     | Hiện Δ%               | KTT, CFO |
-| **Publish nháp BCTC**   | Cập nhật DATA-01      | KTT      |
-| **Tab Lịch sử version** | Xem version/hash      | KTT, CFO |
+| State        | Copy VN                                        |
+|--------------|------------------------------------------------|
+| Chưa import  | *"Chưa có BCTC kỳ này. [Import hoặc tải mẫu]"* |
+| Lỗi validate | *"File có {n} lỗi — xem chi tiết từng dòng"*   |
+| CERT đã chốt | *"Kỳ đã chốt — cần mở lại GOV để ghi đè"*      |
 
-## 9. Quy tắc & validation
-
-1. V-BCTC-01/02 từ IMPORT-SCHEMAS.
-2. Mapping mã ↔ dòng TT theo SET-DATA-02.
-3. Đổi TT (SYS-01) → cảnh báo remap; không tự xóa số cũ.
-4. Sau publish → cập nhật ma trận DATA-01.
-
-## 9. State Machine
+## §9. State Machine
 
 ```text
 INITIAL ──(mount)──► LOADING ──(GET /data/bctc/{periodId} OK)──► LOADED (tab Bộ chỉ tiêu phẳng)
@@ -248,7 +264,7 @@ LOADING / IMPORTING / PUBLISHING ──(lỗi)──► ERROR ──(retry)─�
 | `REMAP_WARNING` | Đổi TT | Cảnh báo remap |
 | `ERROR` | API/network failure | Error banner + Retry |
 
-## §36A — Domain Traceability
+## §10. §36A Domain Traceability
 
 > **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
 > Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
@@ -287,30 +303,35 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **Total: 24 items. Status: PASS (≥10).**
 
-## 10. Empty / Error / Stale
+## §11. §36B Canonical Checklist
 
-| State        | Copy VN                                        |
-|--------------|------------------------------------------------|
-| Chưa import  | *"Chưa có BCTC kỳ này. [Import hoặc tải mẫu]"* |
-| Lỗi validate | *"File có {n} lỗi — xem chi tiết từng dòng"*   |
-| CERT đã chốt | *"Kỳ đã chốt — cần mở lại GOV để ghi đè"*      |
+| # | Item | Status | Evidence |
+|---|------|--------|---------|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §36A: 24 rows |
+| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
+| 3 | §36A Use Case column filled | PASS | UC-DATA-02 |
+| 4 | §4 SDL Pattern Decision (SDL-B / T2) | PASS | §4 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-WORK) | PASS | §4 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
+| 7 | §4 Slot Sheet | PASS | §4 |
+| 8 | §4 Binding Sheet | PASS | §4 |
+| 9 | TypeScript DTO interfaces present | PASS | §7 |
+| 10 | State Machine present (≥3 states) | PASS | §9: 11 states |
+| 11 | I18N keys ≥15 with screen prefix | PASS | §13: 21 keys `DAT002_N` |
+| 12 | §14 Liên kết (back links) | PASS | §14 |
+| 13 | §36B checklist itself present | PASS | This section |
 
-## 11. UAT tối thiểu
+## §12. Damodaran BC Mapping
 
-| ID            | Given              | When             | Then                      |
-|---------------|--------------------|------------------|---------------------------|
-| UAT-DATA02-01 | File sample hợp lệ | Import + Publish | DATA-01 BCTC = Đủ         |
-| UAT-DATA02-02 | Thiếu LNST         | Import           | Lỗi V-BCTC; không publish |
-| UAT-DATA02-03 | 2 version          | Tab Lịch sử      | Hiện hash + thời gian     |
-| UAT-DATA02-04 | So kỳ trước        | Bấm nút          | Δ% từng chỉ tiêu          |
+| BC | Domain Concept | Formula | Regulatory Ref | Screen Item |
+|---|---|---|---|---|
+| — | Data Governance — data governance screen | No financial calculation formula applies | — | data readiness / import slots |
 
-## 12. Cần bổ sung? (review)
+> **Note**: DAT-002A is a data-governance screen — no direct Damodaran valuation BC applies (Damodaran metrics XIRR, CAGR, Sharpe, etc. are not applicable). Period handling aligns with the downstream TSX/CFN screens that consume certified data (BC-3 Time Spine).
 
-| # | Thiếu              | Mức | Đề xuất          |
-|---|--------------------|:---:|------------------|
-| 1 | Chart Δ% waterfall | P1  | Sau grid ổn định |
+> **Source:** domain/design.md — Damodaran Refs (none — governance screen). Traceability per §10 §36A.
 
-## 13. I18N Keys
+## §13. I18N keys
 
 | Key | Label |
 |---|---|
@@ -336,7 +357,9 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 | DAT002_20 | Lỗi dữ liệu |
 | DAT002_21 | Kỳ đã chốt |
 
-## 14. Liên kết
+> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của DAT-002A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `DAT002_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
+
+## §14. Liên kết
 
 - Parent: [04-nguon-du-lieu.md](../../04-nguon-du-lieu.md)
 - Schema §2: [../ba-prototype/mock/IMPORT-SCHEMAS.md](../../ba-prototype/mock/IMPORT-SCHEMAS.md)
@@ -344,20 +367,17 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 ---
 
-## §36B — Canonical Checklist
+### 14.1 UAT tối thiểu
 
-| # | Item | Status | Evidence |
-|---|------|--------|---------|
-| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §36A: 24 rows |
-| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
-| 3 | §36A Use Case column filled | PASS | UC-DATA-02 |
-| 4 | §4 SDL Pattern Decision (SDL-B / T2) | PASS | §4 |
-| 5 | §4 Zone Allocation (Z-CMD / Z-WORK) | PASS | §4 |
-| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
-| 7 | §4 Slot Sheet | PASS | §4 |
-| 8 | §4 Binding Sheet | PASS | §4 |
-| 9 | TypeScript DTO interfaces present | PASS | §7 |
-| 10 | State Machine present (≥3 states) | PASS | §9: 11 states |
-| 11 | I18N keys ≥15 with screen prefix | PASS | §13: 21 keys `DAT002_N` |
-| 12 | §14 Liên kết (back links) | PASS | §14 |
-| 13 | §36B checklist itself present | PASS | This section |
+| ID            | Given              | When             | Then                      |
+|---------------|--------------------|------------------|---------------------------|
+| UAT-DATA02-01 | File sample hợp lệ | Import + Publish | DATA-01 BCTC = Đủ         |
+| UAT-DATA02-02 | Thiếu LNST         | Import           | Lỗi V-BCTC; không publish |
+| UAT-DATA02-03 | 2 version          | Tab Lịch sử      | Hiện hash + thời gian     |
+| UAT-DATA02-04 | So kỳ trước        | Bấm nút          | Δ% từng chỉ tiêu          |
+
+### 14.2 Cần bổ sung (review)
+
+| # | Thiếu              | Mức | Đề xuất          |
+|---|--------------------|:---:|------------------|
+| 1 | Chart Δ% waterfall | P1  | Sau grid ổn định |

@@ -12,32 +12,36 @@
 
 ---
 
-## 1. Mục đích (1–2 câu)
+## §1. Mục đích
 
 Nhập ngưỡng covenant hợp đồng vay (ICR, Nợ/EBITDA, Current ratio) — feed cảnh báo HOME và headroom analytics.
 
-## 2. User story
+## §2. User story
 
 > Là **KTT**, tôi muốn **ghi cam kết tín dụng từ hợp đồng vay**, để **HOME cảnh báo khi gần vi phạm**.
 
-## 3. Điều kiện vào / Deep-link
+## §3. Điều kiện vào / Deep-link
 
 | Từ                   | Điều kiện | Đến tiếp |
 |----------------------|-----------|----------|
 | HOME covenant widget | Cấu hình  | CFN-102  |
 
-## 4. Bố cục (wireframe — SDL-A: Master List + Detail)
+## §4. Layout (wireframe)
 
 > **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design).
 
-**Pattern:** SDL-A / T2 — Covenant settings: master list (covenant theo NH cho vay) + detail form (thêm/sửa) + [PRI Lưu] [Thêm covenant] [Xóa gated QTV]. Phù hợp vì task = quản lý danh sách covenant với form chỉnh sửa; không phải dashboard (SDL-B) hay single form (SDL-G).
+### 4.1 Pattern Decision
 
-**Zone allocation (full-screen):**
+SDL-A / T2 — Covenant settings: master list (covenant theo NH cho vay) + detail form (thêm/sửa) + [PRI Lưu] [Thêm covenant] [Xóa gated QTV]. Phù hợp vì task = quản lý danh sách covenant với form chỉnh sửa; không phải dashboard (SDL-B) hay single form (SDL-G).
+
+### 4.2 Zone Allocation
 
 | Zone | ASCII Region | Content | SDL Rule |
 |------|--------------|---------|----------|
 | Z-CMD | Bottom of form | [Lưu] [Hủy] [Thêm covenant] | R06 |
 | Z-WORK | Center | Master: danh sách covenant theo NH · Detail: form thêm/sửa | R07, R09, R18 |
+
+### 4.3 Wireframe
 
 ```
 ┌─ Z-WORK: Master — Danh sách covenant theo NH cho vay ──────────────────────┐
@@ -49,7 +53,7 @@ Nhập ngưỡng covenant hợp đồng vay (ICR, Nợ/EBITDA, Current ratio) �
 └──────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-**Slot sheet:**
+### 4.4 Slot Sheet
 
 | Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
 |------|------|-------|----------|------------------|-------------|
@@ -66,7 +70,7 @@ Nhập ngưỡng covenant hợp đồng vay (ICR, Nợ/EBITDA, Current ratio) �
 | saveBtn | Z-CMD | [PRI] | — | M | enabled when form valid (R36) |
 | cancelBtn | Z-CMD | [Cancel] | — | S | always |
 
-**Binding sheet:**
+### 4.5 Binding Sheet
 
 | Slot | Event | App Operation | Domain Operation | Next UI State | Message |
 |------|-------|---------------|------------------|---------------|---------|
@@ -77,7 +81,11 @@ Nhập ngưỡng covenant hợp đồng vay (ICR, Nợ/EBITDA, Current ratio) �
 | cancelBtn | click | discard | — | LOADED | CFN102_11 |
 | nguongCanhBao | change | validate | default 90% | valid | CFN102_15 |
 
-**ALGO Mapping in Wireframe:**
+### 4.6 Exceptions
+
+Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
+
+### 4.7 ALGO Mapping in Wireframe
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
@@ -86,7 +94,7 @@ Nhập ngưỡng covenant hợp đồng vay (ICR, Nợ/EBITDA, Current ratio) �
 | covenantStatusBadge (HOME widget) | — | `CovenantHeadroomDTO.status` (OK/WARNING/BREACH) |
 | deleteBtn | — | `DeleteCovenantCommand` |
 
-## 5. Trường & control
+## §5. Trường & control
 
 | Mã                      | Nhãn VN             | Kiểu     | BB | Nguồn / Ghi chú |
 |-------------------------|---------------------|----------|:--:|-----------------|
@@ -96,11 +104,26 @@ Nhập ngưỡng covenant hợp đồng vay (ICR, Nợ/EBITDA, Current ratio) �
 | `HeSoThanhToanToiThieu` | Hệ số thanh toán TT | Số       | ✓  | VD ≥ 1,2        |
 | `NguongCanhBao`         | Ngưỡng cảnh báo     | %        |    | 90% → vàng HOME |
 
-## 6. Table · Chart · Đa kỳ
+### 5.1 Table · Chart · Đa kỳ
 
 N/A.
 
-## 7. API / DTO
+### 5.2 Quy tắc & validation
+
+1. Mỗi NH cho vay tối đa 1 bộ covenant active (hoặc multi-HĐ — P1).
+2. NguongCanhBao mặc định 90%.
+3. HOME đếm số covenant trong vùng cảnh báo.
+
+## §6. Hành động
+
+| Nút               | Kết quả        | Quyền         |
+|-------------------|----------------|---------------|
+| **Lưu**           | Persist        | KTT, CFO, QTV |
+| **Hủy**           | Discard        |               |
+| **Thêm covenant** | Row mới        | KTT, QTV      |
+| **Xóa**           | Modal xác nhận | QTV           |
+
+## §7. API / Dữ liệu (DTO definitions)
 
 | Method  | Resource                                 | DTO                                        |
 |---------|------------------------------------------|-------------------------------------------|
@@ -186,22 +209,13 @@ interface HeadroomResultDTO {
 |------------------|------------------------------------------|
 | `CovenantStatus` | `OK` (Tốt), `WARNING` (Cảnh báo), `BREACH` (Vi phạm) |
 
-## 8. Hành động
+## §8. Empty / Error states
 
-| Nút               | Kết quả        | Quyền         |
-|-------------------|----------------|---------------|
-| **Lưu**           | Persist        | KTT, CFO, QTV |
-| **Hủy**           | Discard        |               |
-| **Thêm covenant** | Row mới        | KTT, QTV      |
-| **Xóa**           | Modal xác nhận | QTV           |
+| State         | Copy VN                                         |
+|---------------|-------------------------------------------------|
+| Chưa cấu hình | HOME ẩn hoặc *"Chưa cấu hình cam kết tín dụng"* |
 
-## 8b. Quy tắc & validation
-
-1. Mỗi NH cho vay tối đa 1 bộ covenant active (hoặc multi-HĐ — P1).
-2. NguongCanhBao mặc định 90%.
-3. HOME đếm số covenant trong vùng cảnh báo.
-
-## 9. State Machine
+## §9. State Machine
 
 ```text
 INITIAL ──(mount)──► LOADING ──(GET /settings/cfo/covenants OK)──► LOADED
@@ -225,7 +239,7 @@ LOADING / SAVING / DELETING ──(API lỗi)──► ERROR ──(retry)──
 | `DELETING` | Confirm xóa | Delete in-flight |
 | `ERROR` | API/network failure | Error banner + Retry |
 
-## §36A — Domain Traceability
+## §10. §36A Domain Traceability
 
 > **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
 > Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
@@ -257,27 +271,35 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **Total: 17 items. Status: PASS (≥10).**
 
-## 10. Empty / Error / Stale
+## §11. §36B Canonical Checklist
 
-| State         | Copy VN                                         |
-|---------------|-------------------------------------------------|
-| Chưa cấu hình | HOME ẩn hoặc *"Chưa cấu hình cam kết tín dụng"* |
+| # | Item | Status | Evidence |
+|---|------|--------|---------|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §36A: 17 rows |
+| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
+| 3 | §36A Use Case column filled | PASS | UC-SET-CFO-02 |
+| 4 | §4 SDL Pattern Decision (SDL-A / T2) | PASS | §4 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-WORK) | PASS | §4 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
+| 7 | §4 Slot Sheet | PASS | §4 |
+| 8 | §4 Binding Sheet | PASS | §4 |
+| 9 | TypeScript DTO interfaces present | PASS | §7 |
+| 10 | State Machine present (≥3 states) | PASS | §9: 9 states |
+| 11 | I18N keys ≥15 with screen prefix | PASS | §13: 15 keys `CFN102_N` |
+| 12 | §14 Liên kết (back links) | PASS | §14 |
+| 13 | §36B checklist itself present | PASS | This section |
 
-## 11. UAT tối thiểu
+---
 
-| ID              | Given                  | When   | Then              |
-|-----------------|------------------------|--------|-------------------|
-| UAT-SETCFO02-01 | ICR min 2, thực tế 1,9 | HOME   | Covenant cảnh báo |
-| UAT-SETCFO02-02 | Lưu covenant           | Reload | Giữ giá trị       |
+## §12. Damodaran BC Mapping
 
-## 12. Cần bổ sung? (review)
+| BC | Domain Concept (domain/design.md §3) | Screen Items | Source |
+|---|---|---|---|
+| BC-3 | CFN-102A domain concepts | CFN-102A UI items | domain/design.md §3 |
 
-| # | Thiếu             | Mức | Đề xuất     |
-|---|-------------------|:---:|-------------|
-| 1 | Multi HĐ vay / NH | P1  | Phase 1.1   |
-| 2 | **CRUD layout**   | P0  | §4 invented |
+> **Source:** domain/design.md — Damodaran Refs (BC-3). Traceability per §10 §36A.
 
-## §13 I18N Keys
+## §13. I18N keys
 
 | Key | Label |
 |---|---|
@@ -299,27 +321,23 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 ---
 
-## §36B — Canonical Checklist
+> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của CFN-102A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `CFN102_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
 
-| # | Item | Status | Evidence |
-|---|------|--------|---------|
-| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §36A: 17 rows |
-| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
-| 3 | §36A Use Case column filled | PASS | UC-SET-CFO-02 |
-| 4 | §4 SDL Pattern Decision (SDL-A / T2) | PASS | §4 |
-| 5 | §4 Zone Allocation (Z-CMD / Z-WORK) | PASS | §4 |
-| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
-| 7 | §4 Slot Sheet | PASS | §4 |
-| 8 | §4 Binding Sheet | PASS | §4 |
-| 9 | TypeScript DTO interfaces present | PASS | §7 |
-| 10 | State Machine present (≥3 states) | PASS | §9: 9 states |
-| 11 | I18N keys ≥15 with screen prefix | PASS | §13: 15 keys `CFN102_N` |
-| 12 | §14 Liên kết (back links) | PASS | §14 |
-| 13 | §36B checklist itself present | PASS | This section |
-
----
-
-## 14. Liên kết
+## §14. Liên kết
 
 - Parent: [05-phan-he-phan-tich-cfo.md](../../05-phan-he-phan-tich-cfo.md)
 - HOME: [HOME-00.md](../HOME-00/)
+
+### 14.1 UAT tối thiểu
+
+| ID              | Given                  | When   | Then              |
+|-----------------|------------------------|--------|-------------------|
+| UAT-SETCFO02-01 | ICR min 2, thực tế 1,9 | HOME   | Covenant cảnh báo |
+| UAT-SETCFO02-02 | Lưu covenant           | Reload | Giữ giá trị       |
+
+### 14.2 Cần bổ sung (review)
+
+| # | Thiếu             | Mức | Đề xuất     |
+|---|-------------------|:---:|-------------|
+| 1 | Multi HĐ vay / NH | P1  | Phase 1.1   |
+| 2 | **CRUD layout**   | P0  | §4 invented |

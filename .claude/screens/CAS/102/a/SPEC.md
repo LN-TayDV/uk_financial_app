@@ -12,32 +12,36 @@
 
 ---
 
-## 1. Mục đích (1–2 câu)
+## §1. Mục đích
 
 Định nghĩa kịch bản Cơ sở/Lạc quan/Thận trọng với hệ số giả định và ngưỡng tiền mặt an toàn cho CF-02.
 
-## 2. User story
+## §2. User story
 
 > Là **CFO**, tôi muốn **tạo kịch bản Thận trọng với trễ thu +15 ngày**, để **stress-test dự báo thanh khoản**.
 
-## 3. Điều kiện vào / Deep-link
+## §3. Điều kiện vào / Deep-link
 
 | Từ    | Điều kiện        | Đến tiếp |
 |-------|------------------|----------|
 | CF-02 | Cài đặt kịch bản | CAS-102  |
 
-## 4. Bố cục (wireframe — SDL-E: Batch Grid)
+## §4. Layout (wireframe)
 
 > **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design).
 
-**Pattern:** SDL-E / T2 — Batch Grid: grid kịch bản + inline edit + batch save (PUT full list). Phù hợp vì task = chỉnh sửa nhiều dòng kịch bản cùng lúc + lưu hàng loạt (`UpdateScenariosCommand` = full list replace); không phải master-detail (SDL-A) hay single form (SDL-G).
+### 4.1 Pattern Decision
 
-**Zone allocation (full-screen):**
+SDL-E / T2 — Batch Grid: grid kịch bản + inline edit + batch save (PUT full list). Phù hợp vì task = chỉnh sửa nhiều dòng kịch bản cùng lúc + lưu hàng loạt (`UpdateScenariosCommand` = full list replace); không phải master-detail (SDL-A) hay single form (SDL-G).
+
+### 4.2 Zone Allocation
 
 | Zone | ASCII Region | Content | SDL Rule |
 |------|--------------|---------|----------|
 | Z-CMD | Top | [Thêm kịch bản] [Lưu tất cả] [Đặt mặc định] [Hủy] | R06 |
 | Z-WORK | Center | Grid kịch bản (inline edit) | R07, R18, R09 |
+
+### 4.3 Wireframe
 
 ```
 ┌─ Z-CMD ──────────────────────────────────────────────────────────────────┐
@@ -50,7 +54,7 @@
 └──────────────────────────────────────────────────────────────────────────┘
 ```
 
-**Slot sheet:**
+### 4.4 Slot Sheet
 
 | Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
 |------|------|-------|----------|------------------|-------------|
@@ -67,7 +71,7 @@
 | setDefaultBtn | Z-CMD | [SEC] | — | M | CFO only |
 | cancelBtn | Z-CMD | [Cancel] | — | S | always |
 
-**Binding sheet:**
+### 4.5 Binding Sheet
 
 | Slot | Event | App Operation | Domain Operation | Next UI State | Message |
 |------|-------|---------------|------------------|---------------|---------|
@@ -77,7 +81,11 @@
 | setDefaultBtn | click | set default | uncheck others (quy tắc 1) | LOADED | CAS102_9 |
 | cancelBtn | click | discard | — | LOADED (pristine) | CAS102_10 |
 
-**ALGO Mapping in Wireframe:**
+### 4.6 Exceptions
+
+Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
+
+### 4.7 ALGO Mapping in Wireframe
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
@@ -87,7 +95,7 @@
 | macDinhCheckbox | — | `ForecastScenarioDTO.macDinh` |
 | saveAllBtn | — | `UpdateScenariosCommand` (full list replace) |
 
-## 5. Trường & control
+## §5. Trường & control
 
 | Mã                    | Nhãn VN           | Kiểu      | BB | Nguồn / Ghi chú   |
 |-----------------------|-------------------|-----------|:--:|-------------------|
@@ -98,11 +106,17 @@
 | `NguongTienMatAnToan` | Ngưỡng TM an toàn | Tiền      | ✓  | CF-02 alert       |
 | `MacDinh`             | Mặc định          | Checkbox  |    | Chỉ 1/DN          |
 
-## 6. Table · Chart · Đa kỳ
+### 5.1 Table · Chart · Đa kỳ
 
 N/A.
 
-## 7. Hành động
+### 5.2 Quy tắc & validation
+
+1. Chỉ một `MacDinh=true`.
+2. NguongTienMatAnToan > 0.
+3. Tên kịch bản unique.
+
+## §6. Hành động
 
 | Nút               | Kết quả      | Quyền    |
 |-------------------|--------------|----------|
@@ -111,7 +125,7 @@ N/A.
 | **Đặt mặc định**  | Bỏ tick khác | CFO      |
 | **Hủy**           | Discard      | KTT      |
 
-## 7b. API / DTO
+## §7. API / Dữ liệu (DTO definitions)
 
 ### 7b.1 Query DTO
 
@@ -169,13 +183,14 @@ interface DeleteScenarioCommand {
 }
 ```
 
-## 8. Quy tắc & validation
+## §8. Empty / Error states
 
-1. Chỉ một `MacDinh=true`.
-2. NguongTienMatAnToan > 0.
-3. Tên kịch bản unique.
+| State          | Copy VN                          |
+|----------------|----------------------------------|
+| Chưa kịch bản  | CF-02 block *"Chưa có kịch bản"* |
+| Không mặc định | Warn — dùng Cơ sở đầu tiên       |
 
-## 9. State Machine
+## §9. State Machine
 
 ```text
 INITIAL ──(mount)──► LOADING ──(GET /settings/cf/scenarios OK)──► LOADED
@@ -199,7 +214,7 @@ LOADING / SAVING ──(API lỗi)──► ERROR ──(retry)──► LOADING
 | `SETTING_DEFAULT` | Đặt mặc định | Uncheck others (quy tắc 1) |
 | `ERROR` | API/network failure | Error banner + Retry |
 
-## §36A — Domain Traceability
+## §10. §36A Domain Traceability
 
 > **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
 > Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
@@ -230,28 +245,35 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **Total: 16 items. Status: PASS (≥10).**
 
-## 10. Empty / Error / Stale
+## §11. §36B Canonical Checklist
 
-| State          | Copy VN                          |
-|----------------|----------------------------------|
-| Chưa kịch bản  | CF-02 block *"Chưa có kịch bản"* |
-| Không mặc định | Warn — dùng Cơ sở đầu tiên       |
+| # | Item | Status | Evidence |
+|---|------|--------|---------|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §36A: 16 rows |
+| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
+| 3 | §36A Use Case column filled | PASS | UC-SET-CF-02 |
+| 4 | §4 SDL Pattern Decision (SDL-E / T2) | PASS | §4 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-WORK) | PASS | §4 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
+| 7 | §4 Slot Sheet | PASS | §4 |
+| 8 | §4 Binding Sheet | PASS | §4 |
+| 9 | TypeScript DTO interfaces present | PASS | §7b |
+| 10 | State Machine present (≥3 states) | PASS | §9: 8 states |
+| 11 | I18N keys ≥15 with screen prefix | PASS | §13: 25 keys `CAS102_N` |
+| 12 | §14 Liên kết (back links) | PASS | §14 |
+| 13 | §36B checklist itself present | PASS | This section |
 
-## 11. UAT tối thiểu
+---
 
-| ID             | Given                    | When | Then               |
-|----------------|--------------------------|------|--------------------|
-| UAT-SETCF02-01 | 2 kịch bản, đặt mặc định | Lưu  | CF-02 prefill đúng |
-| UAT-SETCF02-02 | Thiếu ngưỡng an toàn     | Lưu  | Validation lỗi     |
+## §12. Damodaran BC Mapping
 
-## 12. Cần bổ sung? (review)
+| BC | Domain Concept (domain/design.md §3) | Screen Items | Source |
+|---|---|---|---|
+| BC-14 | CAS-102A domain concepts | CAS-102A UI items | domain/design.md §3 |
 
-| # | Thiếu                         | Mức | Đề xuất     |
-|---|-------------------------------|:---:|-------------|
-| 1 | **Grid layout + inline edit** | P0  | §4 invented |
-| 2 | Preview tác động lên CF-02    | P1  | UX          |
+> **Source:** domain/design.md — Damodaran Refs (BC-14). Traceability per §10 §36A.
 
-## §13 I18N Keys
+## §13. I18N keys
 
 | Key | Label |
 |---|---|
@@ -283,28 +305,24 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 ---
 
-## §36B — Canonical Checklist
+> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của CAS-102A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `CAS102_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
 
-| # | Item | Status | Evidence |
-|---|------|--------|---------|
-| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §36A: 16 rows |
-| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
-| 3 | §36A Use Case column filled | PASS | UC-SET-CF-02 |
-| 4 | §4 SDL Pattern Decision (SDL-E / T2) | PASS | §4 |
-| 5 | §4 Zone Allocation (Z-CMD / Z-WORK) | PASS | §4 |
-| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
-| 7 | §4 Slot Sheet | PASS | §4 |
-| 8 | §4 Binding Sheet | PASS | §4 |
-| 9 | TypeScript DTO interfaces present | PASS | §7b |
-| 10 | State Machine present (≥3 states) | PASS | §9: 8 states |
-| 11 | I18N keys ≥15 with screen prefix | PASS | §13: 25 keys `CAS102_N` |
-| 12 | §14 Liên kết (back links) | PASS | §14 |
-| 13 | §36B checklist itself present | PASS | This section |
-
----
-
-## 14. Liên kết
+## §14. Liên kết
 
 - Parent: [01-phan-he-dong-tien.md](../../01-phan-he-dong-tien.md)
 - CF-02: [MAIN-CF-02.md](../MAIN-CF-02/)
 - CAS-002: [CAS-002](../002/a/SPEC.md) — dự báo dòng tiền (consumer của kịch bản)
+
+### 14.1 UAT tối thiểu
+
+| ID             | Given                    | When | Then               |
+|----------------|--------------------------|------|--------------------|
+| UAT-SETCF02-01 | 2 kịch bản, đặt mặc định | Lưu  | CF-02 prefill đúng |
+| UAT-SETCF02-02 | Thiếu ngưỡng an toàn     | Lưu  | Validation lỗi     |
+
+### 14.2 Cần bổ sung (review)
+
+| # | Thiếu                         | Mức | Đề xuất     |
+|---|-------------------------------|:---:|-------------|
+| 1 | **Grid layout + inline edit** | P0  | §4 invented |
+| 2 | Preview tác động lên CF-02    | P1  | UX          |

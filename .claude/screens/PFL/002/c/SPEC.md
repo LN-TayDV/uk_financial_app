@@ -367,69 +367,69 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 | Key | Vietnamese | Notes |
 |-----|------------|-------|
-| `pfl002c_tab_title` | Vị thế | Tab header |
-| `pfl002c_btn_add` | Thêm Vị thế | Primary button |
-| `pfl002c_filter_symbol` | Mã | Filter input |
-| `pfl002c_filter_sort` | Sắp xếp | Filter dropdown |
-| `pfl002c_filter_all` | Tất cả | Gain filter option |
-| `pfl002c_filter_gain` | Lãi | Gain filter option |
-| `pfl002c_filter_loss` | Lỗ | Gain filter option |
-| `pfl002c_col_symbol` | Mã | Table column |
-| `pfl002c_col_name` | Tên | Table column |
-| `pfl002c_col_quantity` | SL | Table column |
-| `pfl002c_col_avg_cost` | Giá mua TB | Table column |
-| `pfl002c_col_cost_basis` | Tổng vốn | Table column |
-| `pfl002c_col_current_price` | Giá hiện tại | Table column |
-| `pfl002c_col_market_value` | Giá trị | Table column |
-| `pfl002c_col_gain_loss` | Lãi/Lỗ | Table column |
-| `pfl002c_col_gain_loss_pct` | % | Table column |
-| `pfl002c_action_edit` | Sửa | Row action |
-| `pfl002c_action_delete` | Xóa | Row action |
-| `pfl002c_summary_title` | Tổng hợp | Summary bar title |
-| `pfl002c_total_market_value` | Tổng giá trị | Summary bar |
-| `pfl002c_total_cost_basis` | Tổng giá mua | Summary bar |
-| `pfl002c_total_gain_loss` | Tổng Lãi/Lỗ | Summary bar |
-| `pfl002c_total_gain_loss_pct` | % tổng | Summary bar |
-| `pfl002c_position_count` | Số vị thế | Summary bar |
-| `pfl002c_empty_no_positions` | Chưa có position nào | Empty state |
-| `pfl002c_empty_add_hint` | Thêm position | Empty state action |
-| `pfl002c_error_load` | Đã xảy ra lỗi khi tải. Thử lại? | Error |
-| `pfl002c_loading` | Đang tải... | Loading |
-| `pfl002c_price_loading` | Đang cập nhật giá... | Price fetch loading |
+| `PFL002C_1` | Vị thế | Tab header |
+| `PFL002C_2` | Thêm Vị thế | Primary button |
+| `PFL002C_3` | Mã | Filter input |
+| `PFL002C_4` | Sắp xếp | Filter dropdown |
+| `PFL002C_5` | Tất cả | Gain filter option |
+| `PFL002C_6` | Lãi | Gain filter option |
+| `PFL002C_7` | Lỗ | Gain filter option |
+| `PFL002C_8` | Mã | Table column |
+| `PFL002C_9` | Tên | Table column |
+| `PFL002C_10` | SL | Table column |
+| `PFL002C_11` | Giá mua TB | Table column |
+| `PFL002C_12` | Tổng vốn | Table column |
+| `PFL002C_13` | Giá hiện tại | Table column |
+| `PFL002C_14` | Giá trị | Table column |
+| `PFL002C_15` | Lãi/Lỗ | Table column |
+| `PFL002C_16` | % | Table column |
+| `PFL002C_17` | Sửa | Row action |
+| `PFL002C_18` | Xóa | Row action |
+| `PFL002C_19` | Tổng hợp | Summary bar title |
+| `PFL002C_20` | Tổng giá trị | Summary bar |
+| `PFL002C_21` | Tổng giá mua | Summary bar |
+| `PFL002C_22` | Tổng Lãi/Lỗ | Summary bar |
+| `PFL002C_23` | % tổng | Summary bar |
+| `PFL002C_24` | Số vị thế | Summary bar |
+| `PFL002C_25` | Chưa có position nào | Empty state |
+| `PFL002C_26` | Thêm position | Empty state action |
+| `PFL002C_27` | Đã xảy ra lỗi khi tải. Thử lại? | Error |
+| `PFL002C_28` | Đang tải... | Loading |
+| `PFL002C_29` | Đang cập nhật giá... | Price fetch loading |
 
 ### en.json
 
 | Key | English | Notes |
 |-----|---------|-------|
-| `pfl002c_tab_title` | Positions | Tab header |
-| `pfl002c_btn_add` | Add Position | Primary button |
-| `pfl002c_filter_symbol` | Symbol | Filter input |
-| `pfl002c_filter_sort` | Sort | Filter dropdown |
-| `pfl002c_filter_all` | All | Gain filter option |
-| `pfl002c_filter_gain` | Gain | Gain filter option |
-| `pfl002c_filter_loss` | Loss | Gain filter option |
-| `pfl002c_col_symbol` | Symbol | Table column |
-| `pfl002c_col_name` | Name | Table column |
-| `pfl002c_col_quantity` | Qty | Table column |
-| `pfl002c_col_avg_cost` | Avg Cost | Table column |
-| `pfl002c_col_cost_basis` | Cost Basis | Table column |
-| `pfl002c_col_current_price` | Current Price | Table column |
-| `pfl002c_col_market_value` | Market Value | Table column |
-| `pfl002c_col_gain_loss` | Gain/Loss | Table column |
-| `pfl002c_col_gain_loss_pct` | % | Table column |
-| `pfl002c_action_edit` | Edit | Row action |
-| `pfl002c_action_delete` | Delete | Row action |
-| `pfl002c_summary_title` | Summary | Summary bar title |
-| `pfl002c_total_market_value` | Total Market Value | Summary bar |
-| `pfl002c_total_cost_basis` | Total Cost Basis | Summary bar |
-| `pfl002c_total_gain_loss` | Total Gain/Loss | Summary bar |
-| `pfl002c_total_gain_loss_pct` | Total % | Summary bar |
-| `pfl002c_position_count` | Positions | Summary bar |
-| `pfl002c_empty_no_positions` | No positions yet | Empty state |
-| `pfl002c_empty_add_hint` | Add position | Empty state action |
-| `pfl002c_error_load` | Failed to load. Retry? | Error |
-| `pfl002c_loading` | Loading... | Loading |
-| `pfl002c_price_loading` | Updating prices... | Price fetch loading |
+| `PFL002C_1` | Positions | Tab header |
+| `PFL002C_2` | Add Position | Primary button |
+| `PFL002C_3` | Symbol | Filter input |
+| `PFL002C_4` | Sort | Filter dropdown |
+| `PFL002C_5` | All | Gain filter option |
+| `PFL002C_6` | Gain | Gain filter option |
+| `PFL002C_7` | Loss | Gain filter option |
+| `PFL002C_8` | Symbol | Table column |
+| `PFL002C_9` | Name | Table column |
+| `PFL002C_10` | Qty | Table column |
+| `PFL002C_11` | Avg Cost | Table column |
+| `PFL002C_12` | Cost Basis | Table column |
+| `PFL002C_13` | Current Price | Table column |
+| `PFL002C_14` | Market Value | Table column |
+| `PFL002C_15` | Gain/Loss | Table column |
+| `PFL002C_16` | % | Table column |
+| `PFL002C_17` | Edit | Row action |
+| `PFL002C_18` | Delete | Row action |
+| `PFL002C_19` | Summary | Summary bar title |
+| `PFL002C_20` | Total Market Value | Summary bar |
+| `PFL002C_21` | Total Cost Basis | Summary bar |
+| `PFL002C_22` | Total Gain/Loss | Summary bar |
+| `PFL002C_23` | Total % | Summary bar |
+| `PFL002C_24` | Positions | Summary bar |
+| `PFL002C_25` | No positions yet | Empty state |
+| `PFL002C_26` | Add position | Empty state action |
+| `PFL002C_27` | Failed to load. Retry? | Error |
+| `PFL002C_28` | Loading... | Loading |
+| `PFL002C_29` | Updating prices... | Price fetch loading |
 
 **Total: 29 I18N keys (vi/en paired). Target: >= 15. Status: PASS.**
 

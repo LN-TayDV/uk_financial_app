@@ -15,19 +15,19 @@
 
 ---
 
-## 1. Mục đích (1–2 câu)
+## §1. Mục đích
 
 UID-002 là thanh kỳ dùng chung (period bar) cho mọi màn phân tích: chọn Grain (M/Q/Y), kỳ Từ/Đến, preset horizon (YTD/QTD/MTD/1Y/3Y/5Y/Custom), và compare toggle. Đảm bảo TC-01: đổi filter trên thanh kỳ → bảng + chart + KPI reload cùng query. Thành phần emit `PeriodQuery` cho màn cha, không gọi API trực tiếp.
 
 ---
 
-## 2. User story
+## §2. User story
 
 > Là **CFO**, tôi muốn **đổi dải kỳ một chỗ giống nhau trên mọi màn phân tích**, để **so sánh số liệu đa tháng/năm mà không học lại UI từng màn**.
 
 ---
 
-## 3. Điều kiện vào / Deep-link
+## §3. Điều kiện vào / Deep-link
 
 ### Điều kiện vào
 
@@ -48,7 +48,119 @@ UID-002 là thanh kỳ dùng chung (period bar) cho mọi màn phân tích: ch�
 
 ---
 
-## 4. Dữ liệu & công thức
+### 3.1 Navigation (leaf component — no direct nav)
+
+| Source      | Target    | Trigger                                         |
+|-------------|-----------|-------------------------------------------------|
+| UID-002     | —         | No direct navigation — emits PeriodQuery only     |
+| Parent      | ANL-001   | Click nav item in parent screen                  |
+| Parent      | ANL-002   | Click nav item in parent screen                  |
+| Parent      | DAT-001   | Click nav item in parent screen                  |
+| Calendar link (error) | SET-SYS-05 | Click tooltip link on calendar unavailable   |
+
+UID-002 is a **leaf component** — it has no child screens and does not navigate directly.
+
+---
+
+## §4. Layout (wireframe)
+
+- **Pattern**: PATTERN-002 (Form Component — single-row / multi-row bar)
+- **S-type**: S2 (Analytics)
+- **Density**: D1 (high — compact, horizontal bar)
+- **PRIMARY anchor**: Grain buttons + Period nav row — primary interaction point
+
+### 4.1 Pattern Decision
+
+**Pattern:** PATTERN-002 (Form Component — single-row / multi-row bar) — S2 Analytics / D1 density / PRIMARY anchor: grain buttons + period nav row. Xem domain/design.md §6.1 header.
+
+### 4.2 Zone Allocation
+
+| Zone | Content | Items |
+|---|---|---|
+| Z-CMD | Bar container (parent CONTEXT ZONE L0 slot) | periodBarContainer |
+| Z-WORK | Grain Row + Period Nav Row + Presets Row + conditional Custom Range Row + Compare Row | grainToggle, periodNav, presetGroup, customRangeRow, compareRow |
+
+### 4.3 Wireframe
+
+### Layout structure (per LAW.md §Precedence)
+
+```text
+UID-002 PERIOD SELECTOR BAR
+  ┌─ Grain Row ───────────────────────────────────────────────────────┐
+  │ Grain: [M] [Q] [Y]                                                │
+  ├─ Period Nav Row ──────────────────────────────────────────────────┤
+  │ Period: [◀] [2026-Q2 ▼] [▶]                                      │
+  ├─ Presets Row ────────────────────────────────────────────────────┤
+  │ Presets: [YTD] [QTD] [MTD] [1Y] [3Y] [5Y] [Custom]             │
+  ├─ Custom Range Row (conditional — shown when Custom active) ───────┤
+  │ Range: From: [2025-Q1]  To: [2026-Q2]                            │
+  ├─ Compare Row (conditional — shown when compare enabled) ──────────┤
+  │ Compare: [☐ Compare] [◀] [2025-Q2 ▼] [▶]                        │
+  └───────────────────────────────────────────────────────────────────┘
+```
+
+### Spatial grammar
+
+- Bar renders inside parent screen's `CONTEXT ZONE (L0)` or dedicated slot
+- Horizontal layout, `display: flex; flex-wrap: wrap; gap: 8px; align-items: center`
+- `--uk-app-gap: 15px` between major row groups
+- Grain buttons: toggle group (radio behavior — 1 active at a time)
+- Period nav: single-select dropdown + prev/next arrows
+- Preset buttons: toggle group (radio behavior — 1 active at a time)
+- Custom range: shown only when `analysisMode === 'CUSTOM'`
+- Compare row: checkbox toggle → shows/hides compare period nav
+- Compact mode: all rows collapsed to 1 line (grain + from/to + presets in compact chip row)
+- `max-width: 100%` — bar fills parent container width
+
+---
+
+### 4.4 Slot Sheet
+
+| Slot | Zone | Glyph | Required | Width | Enable Rule |
+|---|---|---|---|---|---|
+| grainToggle | Z-WORK | [M][Q][Y] radio group | ✓ | M | always |
+| periodPrevBtn / periodNextBtn | Z-WORK | [◀] [▶] | ✓ | S | always |
+| periodDropdown | Z-WORK | [▼] select | ✓ | M | always |
+| presetGroup | Z-WORK | [YTD][QTD][MTD][1Y][3Y][5Y][Custom] | ✓ | L | presets available per grain |
+| customFromDropdown / customToDropdown | Z-WORK | [▼] select | conditional | S | analysisMode=CUSTOM |
+| compareCheckbox | Z-WORK | [☐] checkbox | — | S | grain supports compare |
+| compareNav | Z-WORK | [◀] [▼] [▶] | conditional | S | compare enabled |
+| scenarioDropdown | Z-WORK | [▼] select | — | S | parent enables scenario |
+| certBadge | Z-CMD | badge | — | S | certOnly=true |
+| calendarWarning | Z-WORK | warning | — | M | CALENDAR_UNAVAILABLE |
+| loadingSkeleton | All | skeleton | — | — | INITIAL |
+
+### 4.5 Binding Sheet
+
+| Slot | Event | App Operation | Domain Operation | Next UI State |
+|---|---|---|---|---|
+| grainToggle | click | set grain, reset presets, emit | resolvePreset (ALGO-UID2-001) | VALID |
+| periodPrevBtn / periodNextBtn | click | decrement/increment period, emit | shiftPeriod (ALGO-UID2-003) | VALID |
+| periodDropdown | select | set toPeriodId, emit | validateRange (ALGO-UID2-002) | VALID |
+| presetGroup | click | set analysisMode/horizonPreset, emit | resolvePreset + isPresetAvailable (ALGO-UID2-005) | VALID |
+| customFromDropdown / customToDropdown | select | set from/toPeriodId, emit | validateRange (ALGO-UID2-002) | VALID (inline error if from>to) |
+| compareCheckbox | toggle | show/hide compare row, emit | computeComparePeriod (ALGO-UID2-004) | VALID |
+| scenarioDropdown | select | set scenario, emit | — | VALID |
+| (auto) | apply | emit PeriodQuery to parent | parent re-render | APPLIED (brief flash) |
+
+### 4.6 Exceptions
+
+| Exception | Reason | Impact | Alternative |
+|---|---|---|---|
+| Compact mode | Parent width constrained | All rows collapse to 1 line | Compact chip row (grain + from/to + presets) |
+| Calendar unavailable | SET-SYS-05 chưa cấu hình lịch phân tích | Controls disabled + warning | Hiện calendarUnavailableWarning, không emit query |
+
+### 4.7 ALGO Mapping in Wireframe
+
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| Preset buttons | ALGO-UID2-001 resolvePreset | `PeriodQueryVO.analysisMode/horizonPreset` |
+| Custom range row | ALGO-UID2-002 validateRange | `ValidationErrorVO[]` |
+| Period nav [◀][▶] | ALGO-UID2-003 shiftPeriod | `PeriodQueryVO.toPeriodId` |
+| Compare row | ALGO-UID2-004 computeComparePeriod | `PeriodQueryVO.comparePeriodId` |
+| Preset disabled state | ALGO-UID2-005 isPresetAvailable | `HorizonPresetVO.available` |
+
+## §5. Trường & control
 
 > **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern hiện có: `| PATTERN-002 (Form Component)                                                 |`.
 
@@ -114,46 +226,7 @@ interface PeriodSelectorProps {
 
 ---
 
-## 5. Layout — pattern · S-type · density · PRIMARY anchor
-
-- **Pattern**: PATTERN-002 (Form Component — single-row / multi-row bar)
-- **S-type**: S2 (Analytics)
-- **Density**: D1 (high — compact, horizontal bar)
-- **PRIMARY anchor**: Grain buttons + Period nav row — primary interaction point
-
-### Layout structure (per LAW.md §Precedence)
-
-```text
-UID-002 PERIOD SELECTOR BAR
-  ┌─ Grain Row ───────────────────────────────────────────────────────┐
-  │ Grain: [M] [Q] [Y]                                                │
-  ├─ Period Nav Row ──────────────────────────────────────────────────┤
-  │ Period: [◀] [2026-Q2 ▼] [▶]                                      │
-  ├─ Presets Row ────────────────────────────────────────────────────┤
-  │ Presets: [YTD] [QTD] [MTD] [1Y] [3Y] [5Y] [Custom]             │
-  ├─ Custom Range Row (conditional — shown when Custom active) ───────┤
-  │ Range: From: [2025-Q1]  To: [2026-Q2]                            │
-  ├─ Compare Row (conditional — shown when compare enabled) ──────────┤
-  │ Compare: [☐ Compare] [◀] [2025-Q2 ▼] [▶]                        │
-  └───────────────────────────────────────────────────────────────────┘
-```
-
-### Spatial grammar
-
-- Bar renders inside parent screen's `CONTEXT ZONE (L0)` or dedicated slot
-- Horizontal layout, `display: flex; flex-wrap: wrap; gap: 8px; align-items: center`
-- `--uk-app-gap: 15px` between major row groups
-- Grain buttons: toggle group (radio behavior — 1 active at a time)
-- Period nav: single-select dropdown + prev/next arrows
-- Preset buttons: toggle group (radio behavior — 1 active at a time)
-- Custom range: shown only when `analysisMode === 'CUSTOM'`
-- Compare row: checkbox toggle → shows/hides compare period nav
-- Compact mode: all rows collapsed to 1 line (grain + from/to + presets in compact chip row)
-- `max-width: 100%` — bar fills parent container width
-
----
-
-## 6. Interaction & hành vi
+## §6. Hành động
 
 | Thành phần              | Trigger     | Hành động                                   | Use Case         | PeriodQuery field      | Screen Item Type |
 |-------------------------|-------------|---------------------------------------------|------------------|------------------------|-----------------|
@@ -205,7 +278,7 @@ UID-002 PERIOD SELECTOR BAR
 
 ---
 
-## 7. API / DTO
+## §7. API / Dữ liệu (DTO definitions)
 
 > DTOs defined in §4.1–§4.3. Summary of TypeScript interfaces:
 
@@ -244,7 +317,19 @@ interface PeriodSelectorProps {
 
 ---
 
-## 8. Empty / loading / error
+### 7.1 API endpoints (emitted to parent)
+
+| Method   | Resource                                     | Params                         | Response          |
+|----------|----------------------------------------------|--------------------------------|-------------------|
+| (client) | PeriodQuery → parent handler                 | All PeriodQuery fields         | Parent re-renders |
+| GET      | `/analytics/calendar?orgId=`                | orgId                          | Period spine list |
+| GET      | `/analytics/series?` + PeriodQuery params    | grain, from, to, scenario, ... | Time series data  |
+
+No API call is made directly by UID-002. The component only emits `PeriodQuery` events to its parent screen, which handles data fetching.
+
+---
+
+## §8. Empty / Error states
 
 | State                  | UX                                                                                                      |
 |------------------------|---------------------------------------------------------------------------------------------------------|
@@ -256,7 +341,182 @@ interface PeriodSelectorProps {
 
 ---
 
-## 9. Acceptance criteria (Given / When / Then)
+## §9. State Machine
+
+```
+┌─────────────┐
+│  INITIAL   │  (component mounted, no query selected)
+└──────┬──────┘
+       │ initial props or user interaction
+       →
+┌─────────────┐
+│   VALID     │  (from ≤ to, grain valid, within calendar)
+└──────┬──────┘
+       │ Apply / auto-apply
+       →
+┌─────────────┐
+│ APPLYING    │  (emitting PeriodQuery to parent)
+└──────┬──────┘
+       │
+       ├─── parent acknowledges ──────────► APPLIED
+       │                                       │
+       └─── validation error ──► VALID (with inline error)
+```
+
+**State transitions:**
+
+| From     | Event                  | To        | Side effects                                      |
+|----------|------------------------|-----------|--------------------------------------------------|
+| `INITIAL` | Props hydrated         | VALID     | Sync grain, from/to from props                    |
+| `INITIAL` | User selects grain     | VALID     | Emit query with new grain                        |
+| `VALID` | User changes any control | VALID   | Re-validate; emit if valid                        |
+| `VALID` | Invalid range (from>to) | VALID    | Show inline error; do NOT emit                    |
+| `VALID` | User clicks Apply      | APPLYING  | Emit PeriodQuery                                 |
+| `APPLYING` | Parent acknowledges    | APPLIED   | Visual feedback (brief flash)                    |
+| `APPLYING` | Parent data loads      | VALID     | Parent screen updated; await next interaction     |
+| `APPLYING` | Validation fails       | VALID     | Show inline error                                |
+| `APPLIED` | User changes control   | VALID     | Transition to VALID for next interaction         |
+| `ANY` | Calendar unavailable   | INITIAL   | Disable controls; show calendar warning          |
+
+---
+
+## §10. §36A Domain Traceability
+
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.** Bảng dưới đây = `domain/design.md` §6.1 Screen Item Traceability (canonical, 30 items) — trích dẫn nguyên văn, không thêm row/column.
+
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction | BC |
+|---|---|---|---|---|---|---|---|---|
+| 1 | grainBtn_M | BUTTON | GrainVO — grain=Tháng | grain='M' | UC-UID002-001 | VALID | Click → set grain=M, reset presets | BC-3 |
+| 2 | grainBtn_Q | BUTTON | GrainVO — grain=Quý | grain='Q' | UC-UID002-001 | VALID | Click → set grain=Q, reset presets | BC-3 |
+| 3 | grainBtn_Y | BUTTON | GrainVO — grain=Năm | grain='Y' | UC-UID002-001 | VALID | Click → set grain=Y, reset presets | BC-3 |
+| 4 | grainActiveIndicator | STATUS | ActiveGrainVO — grain đang active | grain (active) | UC-UID002-001 | VALID | — (visual highlight) | BC-3 |
+| 5 | periodPrevBtn | BUTTON | PeriodNavVO — lùi 1 kỳ | toPeriodId (decr) | UC-UID002-002 | VALID | Click → decrement toPeriodId by 1 | BC-3 |
+| 6 | periodNextBtn | BUTTON | PeriodNavVO — tiến 1 kỳ | toPeriodId (incr) | UC-UID002-002 | VALID | Click → increment toPeriodId by 1 | BC-3 |
+| 7 | periodDropdown | SELECT | PeriodVO — chọn kỳ đến | toPeriodId | UC-UID002-002 | VALID | Open → select from list | BC-3 |
+| 8 | presetYTD | BUTTON | HorizonPresetVO — YTD | analysisMode='YTD' | UC-UID002-003 | VALID | Click → YTD mode, compute anchor | BC-3 |
+| 9 | presetQTD | BUTTON | HorizonPresetVO — QTD | analysisMode='QTD' | UC-UID002-003 | VALID | Click → QTD mode, compute anchor | BC-3 |
+| 10 | presetMTD | BUTTON | HorizonPresetVO — MTD | analysisMode='MTD' | UC-UID002-003 | VALID | Click → MTD mode, compute anchor | BC-3 |
+| 11 | preset1Y | BUTTON | HorizonPresetVO — 1 năm | horizonPreset='1Y' | UC-UID002-003 | VALID | Click → 4Q back, emit | BC-3 |
+| 12 | preset3Y | BUTTON | HorizonPresetVO — 3 năm | horizonPreset='3Y' | UC-UID002-003 | VALID | Click → 12Q back, emit | BC-3 |
+| 13 | preset5Y | BUTTON | HorizonPresetVO — 5 năm | horizonPreset='5Y' | UC-UID002-003 | VALID | Click → 5Y back, emit | BC-3 |
+| 14 | presetCustom | BUTTON | HorizonPresetVO — Custom | analysisMode='CUSTOM' | UC-UID002-003 | VALID | Click → show custom range row | BC-3 |
+| 15 | presetActiveIndicator | STATUS | ActivePresetVO — preset đang active | analysisMode (active) | UC-UID002-003 | VALID | — (visual highlight) | BC-3 |
+| 16 | presetDisabled | BUTTON | HorizonPresetVO — preset disabled | — | UC-UID002-003 | VALID | — (grayed: insufficient history) | BC-3 |
+| 17 | customFromDropdown | SELECT | PeriodVO — từ kỳ | fromPeriodId | UC-UID002-004 | VALID | Open → select from period | BC-3 |
+| 18 | customToDropdown | SELECT | PeriodVO — đến kỳ | toPeriodId | UC-UID002-004 | VALID | Open → select to period | BC-3 |
+| 19 | customRangeLabel | DISPLAY | LabelVO — "Range" | — | UC-UID002-004 | VALID | — (static label) | BC-3 |
+| 20 | customRangeError | STATUS | ValidationErrorVO — lỗi from>to | — | UC-UID002-004 | VALID | — (shown when invalid) | BC-3 |
+| 21 | compareCheckbox | CHECKBOX | CompareEnabledVO — bật so sánh | comparePeriodId | UC-UID002-005 | VALID | Toggle → show/hide compare row | BC-3 |
+| 22 | comparePrevBtn | BUTTON | PeriodNavVO — lùi kỳ so sánh | comparePeriodId (decr) | UC-UID002-006 | VALID | Click → decrement compare period | BC-3 |
+| 23 | compareNextBtn | BUTTON | PeriodNavVO — tiến kỳ so sánh | comparePeriodId (incr) | UC-UID002-006 | VALID | Click → increment compare period | BC-3 |
+| 24 | compareDropdown | SELECT | PeriodVO — kỳ so sánh | comparePeriodId | UC-UID002-006 | VALID | Open → select compare period | BC-3 |
+| 25 | scenarioDropdown | SELECT | ScenarioVO — Actual/Budget/Forecast | scenario | UC-UID002-007 | VALID | Open → select scenario | BC-3 |
+| 26 | certBadge | BADGE | CertificationVO — CERT badge | — | UC-UID002-008 | VALID | — (shown when certOnly=true) | BC-3 |
+| 27 | calendarUnavailableWarning | STATUS | CalendarUnavailableVO — chưa có lịch PT | — | UC-UID002-009 | CALENDAR_UNAVAILABLE | — (shown when no calendar) | BC-3 |
+| 28 | loadingSkeleton_grain | FEEDBACK | — | — | UC-UID002-010 | INITIAL | — (animated placeholder) | — |
+| 29 | loadingSkeleton_presets | FEEDBACK | — | — | UC-UID002-010 | INITIAL | — (animated placeholder) | — |
+| 30 | applyFlash | STATUS | ApplyConfirmVO — xác nhận apply | — | UC-UID002-011 | APPLIED | — (brief green flash) | — |
+
+**Total: 30 screen items. Target: >= 15. Status: PASS.**
+
+## §11. §36B Canonical Checklist
+
+| # | Criterion | Status |
+|---|---|---|
+| 1 | §36A Domain Traceability table present | PASS (§10 — domain/design.md §6.1, 30 items) |
+| 2 | §36A table has ≥10 items | PASS (30 items) |
+| 3 | §36A table has Domain Source column | PASS (BC column) |
+| 4 | §36B Checklist section present | PASS (this section) |
+| 5 | §36B has ≥13 rows | PASS (13 rows) |
+| 6 | TypeScript DTO interfaces present | PASS (§5 — PeriodQueryVO, GrainVO, HorizonPresetVO, ValidationErrorVO) |
+| 7 | State Machine section present | PASS (§9) |
+| 8 | State Machine has ≥3 states | PASS (5 states: INITIAL, VALID, APPLYING, APPLIED, CALENDAR_UNAVAILABLE) |
+| 9 | Damodaran BC mapping present | PASS (§12 — BC-3/BC-4/BC-5/BC-6) |
+| 10 | I18N keys section present | PASS (§13) |
+| 11 | I18N keys use screen prefix (UID002_N) | PASS (25 keys) |
+| 12 | Layout wireframe present | PASS (§4.3 with PATTERN-002 bar wireframe) |
+| 13 | API endpoints present with DTO references | PASS (§7 + §7.1 — component emits PeriodQuery, no direct API call) |
+
+## §12. Damodaran BC Mapping
+
+| Screen Item              | Damodaran BC   | Subdomain           | Input Source        | Formula / Logic                    |
+|--------------------------|----------------|---------------------|---------------------|-------------------------------------|
+| Grain selector           | BC-3           | Time Spine          | Period grain enum   | grain = M/Q/Y drives granularity     |
+| Period nav (prev/next)  | BC-3           | Time Spine          | toPeriodId ± 1     | toPeriodId ± 1 period              |
+| YTD/QTD/MTD presets     | BC-3           | Time Spine          | anchor period      | from = fiscal year/quarter/month start |
+| 1Y/3Y/5Y presets       | BC-3           | Time Spine          | horizon periods    | from = current - N periods           |
+| Custom range             | BC-3           | Time Spine          | user-chosen range  | fromPeriodId, toPeriodId            |
+| Compare period           | BC-3           | Time Spine          | comparePeriodId    | comparePeriodId = toPeriodId - 1    |
+| Period spine (calendar)  | BC-3           | Time Spine          | analyticCalendar   | Valid periods from SET-SYS-05       |
+| Scenario (Actual/Budget) | BC-3           | Time Spine          | scenario enum      | Scenario filter on data fetch       |
+| Grain-driven FCFF        | BC-4 (FCFF)    | DCF — Free Cash Flow| time-series data   | FCFF calculated per grain period    |
+| Grain-driven FCFE        | BC-4 (FCFE)    | DCF — Free Cash Flow| time-series data   | FCFE calculated per grain period    |
+| Grain-driven DDM         | BC-5 (DDM)     | Dividend Discount   | time-series data   | DDM inputs vary by grain            |
+| Grain-driven Multiples   | BC-6 (Multiples)| Relative Valuation | time-series data   | P/E, P/B, EV/EBITDA per grain      |
+| CAGR mode                | BC-3           | Time Spine          | from/to years      | CAGR = (end/start)^(1/n) - 1       |
+
+**Damodaran BC reference summary:**
+
+| BC   | Subdomain           | Priority | Code Status      | UID-002 Coverage                       |
+|------|---------------------|----------|------------------|---------------------------------------|
+| BC-3 | Time Spine          | P0       | Period spine     | All period controls — grain, presets, nav, compare |
+| BC-4 | FCFF / FCFE        | P2       | `formula/fcff`   | Grain-driven FCFF/FCFE time series     |
+| BC-5 | DDM                | P2       | `formula/ddm`    | Grain-driven DDM inputs                |
+| BC-6 | Relative Valuation  | P2       | `formula/models` | Grain-driven multiples                  |
+
+---
+
+## §13. I18N keys
+
+| Key | Label |
+|---|---|
+| UID002_1 | Độ mịn kỳ |
+| UID002_2 | Tháng |
+| UID002_3 | Quý |
+| UID002_4 | Năm |
+| UID002_5 | Kỳ |
+| UID002_6 | Phạm vi |
+| UID002_7 | YTD |
+| UID002_8 | QTD |
+| UID002_9 | MTD |
+| UID002_10 | 1Y |
+| UID002_11 | 3Y |
+| UID002_12 | 5Y |
+| UID002_13 | Tùy chỉnh |
+| UID002_14 | Dải |
+| UID002_15 | Từ |
+| UID002_16 | Đến |
+| UID002_17 | So sánh |
+| UID002_18 | Kịch bản |
+| UID002_19 | Thực tế |
+| UID002_20 | Ngân sách |
+| UID002_21 | Dự báo |
+| UID002_22 | Kỳ ngoài lịch phân tích |
+| UID002_23 | Từ kỳ phải <= Đến kỳ |
+| UID002_24 | Chưa có lịch phân tích |
+| UID002_25 | Không đủ dữ liệu |
+
+**§13 total: 25 keys. Format: `{BC}_{N}`. Status: PASS.**
+
+---
+
+> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của UID-002A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `UID002_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
+
+## §14. Liên kết
+
+| Nguồn | Mục tiêu | Loại | Ghi chú |
+|--------|----------|------|---------|
+| UID-002 (embedded) | ANL-001 | parent | Period bar in Analytics Overview |
+| UID-002 (embedded) | ANL-002 | parent | Period bar in Analytics Detail |
+| UID-002 (embedded) | DAT-001 | parent | Period bar in Data Series |
+| UID-002 (embedded) | DAT-002 | parent | Period bar in Data Detail |
+| UID-002 (embedded) | CFN-001 | parent | Period bar in Financial Balance |
+| UID-002 (embedded) | CFN-002 | parent | Period bar in Cash Flow / P&L |
+| UID-002 (embedded) | PFL-001 | parent | Period bar in Portfolio Overview |
+| UID-002 (error) | SET-SYS-05 | settings | Analytics calendar setup |
+| UID-002 (error) | SET-TS-02 | settings | Time settings spine |
+
+### 14.1 Acceptance criteria (Given / When / Then)
 
 ### AC-1: Grain buttons
 
@@ -346,101 +606,7 @@ And:    Compare row renders inline next to presets
 
 ---
 
-## 10. API endpoints
-
-| Method   | Resource                                     | Params                         | Response          |
-|----------|----------------------------------------------|--------------------------------|-------------------|
-| (client) | PeriodQuery → parent handler                 | All PeriodQuery fields         | Parent re-renders |
-| GET      | `/analytics/calendar?orgId=`                | orgId                          | Period spine list |
-| GET      | `/analytics/series?` + PeriodQuery params    | grain, from, to, scenario, ... | Time series data  |
-
-No API call is made directly by UID-002. The component only emits `PeriodQuery` events to its parent screen, which handles data fetching.
-
----
-
-## 11. Damodaran BC mapping
-
-| Screen Item              | Damodaran BC   | Subdomain           | Input Source        | Formula / Logic                    |
-|--------------------------|----------------|---------------------|---------------------|-------------------------------------|
-| Grain selector           | BC-3           | Time Spine          | Period grain enum   | grain = M/Q/Y drives granularity     |
-| Period nav (prev/next)  | BC-3           | Time Spine          | toPeriodId ± 1     | toPeriodId ± 1 period              |
-| YTD/QTD/MTD presets     | BC-3           | Time Spine          | anchor period      | from = fiscal year/quarter/month start |
-| 1Y/3Y/5Y presets       | BC-3           | Time Spine          | horizon periods    | from = current - N periods           |
-| Custom range             | BC-3           | Time Spine          | user-chosen range  | fromPeriodId, toPeriodId            |
-| Compare period           | BC-3           | Time Spine          | comparePeriodId    | comparePeriodId = toPeriodId - 1    |
-| Period spine (calendar)  | BC-3           | Time Spine          | analyticCalendar   | Valid periods from SET-SYS-05       |
-| Scenario (Actual/Budget) | BC-3           | Time Spine          | scenario enum      | Scenario filter on data fetch       |
-| Grain-driven FCFF        | BC-4 (FCFF)    | DCF — Free Cash Flow| time-series data   | FCFF calculated per grain period    |
-| Grain-driven FCFE        | BC-4 (FCFE)    | DCF — Free Cash Flow| time-series data   | FCFE calculated per grain period    |
-| Grain-driven DDM         | BC-5 (DDM)     | Dividend Discount   | time-series data   | DDM inputs vary by grain            |
-| Grain-driven Multiples   | BC-6 (Multiples)| Relative Valuation | time-series data   | P/E, P/B, EV/EBITDA per grain      |
-| CAGR mode                | BC-3           | Time Spine          | from/to years      | CAGR = (end/start)^(1/n) - 1       |
-
-**Damodaran BC reference summary:**
-
-| BC   | Subdomain           | Priority | Code Status      | UID-002 Coverage                       |
-|------|---------------------|----------|------------------|---------------------------------------|
-| BC-3 | Time Spine          | P0       | Period spine     | All period controls — grain, presets, nav, compare |
-| BC-4 | FCFF / FCFE        | P2       | `formula/fcff`   | Grain-driven FCFF/FCFE time series     |
-| BC-5 | DDM                | P2       | `formula/ddm`    | Grain-driven DDM inputs                |
-| BC-6 | Relative Valuation  | P2       | `formula/models` | Grain-driven multiples                  |
-
----
-
-## 12. Navigation
-
-| Source      | Target    | Trigger                                         |
-|-------------|-----------|-------------------------------------------------|
-| UID-002     | —         | No direct navigation — emits PeriodQuery only     |
-| Parent      | ANL-001   | Click nav item in parent screen                  |
-| Parent      | ANL-002   | Click nav item in parent screen                  |
-| Parent      | DAT-001   | Click nav item in parent screen                  |
-| Calendar link (error) | SET-SYS-05 | Click tooltip link on calendar unavailable   |
-
-UID-002 is a **leaf component** — it has no child screens and does not navigate directly.
-
----
-
-## 13. State Machine
-
-```
-┌─────────────┐
-│  INITIAL   │  (component mounted, no query selected)
-└──────┬──────┘
-       │ initial props or user interaction
-       ▼
-┌─────────────┐
-│   VALID     │  (from ≤ to, grain valid, within calendar)
-└──────┬──────┘
-       │ Apply / auto-apply
-       ▼
-┌─────────────┐
-│ APPLYING    │  (emitting PeriodQuery to parent)
-└──────┬──────┘
-       │
-       ├─── parent acknowledges ──────────► APPLIED
-       │                                       │
-       └─── validation error ──► VALID (with inline error)
-```
-
-**State transitions:**
-
-| From     | Event                  | To        | Side effects                                      |
-|----------|------------------------|-----------|--------------------------------------------------|
-| INITIAL  | Props hydrated         | VALID     | Sync grain, from/to from props                    |
-| INITIAL  | User selects grain     | VALID     | Emit query with new grain                        |
-| VALID    | User changes any control | VALID   | Re-validate; emit if valid                        |
-| VALID    | Invalid range (from>to) | VALID    | Show inline error; do NOT emit                    |
-| VALID    | User clicks Apply      | APPLYING  | Emit PeriodQuery                                 |
-| APPLYING | Parent acknowledges    | APPLIED   | Visual feedback (brief flash)                    |
-| APPLYING | Parent data loads      | VALID     | Parent screen updated; await next interaction     |
-| APPLYING | Validation fails       | VALID     | Show inline error                                |
-| APPLIED  | User changes control   | VALID     | Transition to VALID for next interaction         |
-| ANY      | Calendar unavailable   | INITIAL   | Disable controls; show calendar warning          |
-
----
-
-## 14. Technical notes
+### 14.2 Technical notes
 
 ### 13.1 Component catalog
 
@@ -484,7 +650,7 @@ const emit = defineEmits<{
 
 ---
 
-## 15. Related screens
+### 14.3 Related screens
 
 | Screen   | Relationship                                  |
 |----------|-----------------------------------------------|
@@ -498,69 +664,5 @@ const emit = defineEmits<{
 
 ---
 
-## §36A — Domain Traceability
-
-> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
->
-> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
-> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
-
-Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
-
-**STEP-3 KHÔNG được:**
-- ❌ tạo lại bảng traceability với row mới
-- ❌ thêm column không có trong step-2 §6.1
-- ❌ thay đổi Domain Concept / DTO / ALGO / Use Case đã step-2 định
-- ❌ invent screen item chưa có trong step-2 Screen Item Traceability
-
-Nếu UI cần một item mà step-2 §6.6.1 chưa có → `DOMAIN_GAP`.
-
----
-
-## §13 I18N Keys
-
-| Key | Label |
-|---|---|
-| UID002_1 | Độ mịn kỳ |
-| UID002_2 | Tháng |
-| UID002_3 | Quý |
-| UID002_4 | Năm |
-| UID002_5 | Kỳ |
-| UID002_6 | Phạm vi |
-| UID002_7 | YTD |
-| UID002_8 | QTD |
-| UID002_9 | MTD |
-| UID002_10 | 1Y |
-| UID002_11 | 3Y |
-| UID002_12 | 5Y |
-| UID002_13 | Tùy chỉnh |
-| UID002_14 | Dải |
-| UID002_15 | Từ |
-| UID002_16 | Đến |
-| UID002_17 | So sánh |
-| UID002_18 | Kịch bản |
-| UID002_19 | Thực tế |
-| UID002_20 | Ngân sách |
-| UID002_21 | Dự báo |
-| UID002_22 | Kỳ ngoài lịch phân tích |
-| UID002_23 | Từ kỳ phải <= Đến kỳ |
-| UID002_24 | Chưa có lịch phân tích |
-| UID002_25 | Không đủ dữ liệu |
-
-**§13 total: 25 keys. Format: `{BC}_{N}`. Status: PASS.**
-
----
-
-## §14 Liên kết (Back Links)
-
-| Nguồn | Mục tiêu | Loại | Ghi chú |
-|--------|----------|------|---------|
-| UID-002 (embedded) | ANL-001 | parent | Period bar in Analytics Overview |
-| UID-002 (embedded) | ANL-002 | parent | Period bar in Analytics Detail |
-| UID-002 (embedded) | DAT-001 | parent | Period bar in Data Series |
-| UID-002 (embedded) | DAT-002 | parent | Period bar in Data Detail |
-| UID-002 (embedded) | CFN-001 | parent | Period bar in Financial Balance |
-| UID-002 (embedded) | CFN-002 | parent | Period bar in Cash Flow / P&L |
-| UID-002 (embedded) | PFL-001 | parent | Period bar in Portfolio Overview |
-| UID-002 (error) | SET-SYS-05 | settings | Analytics calendar setup |
-| UID-002 (error) | SET-TS-02 | settings | Time settings spine |
+- Domain: [domain/design.md](./domain/design.md)
+- Parent screens: ANL-001, ANL-002, DAT-001, CFN-001, CFN-002, PFL-001 (embed UID-002)

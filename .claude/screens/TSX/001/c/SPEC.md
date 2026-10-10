@@ -243,22 +243,22 @@ interface ColumnSelectionVO {
 
 | State | Description |
 |---|---|
-| IDLE | No export configured; tab is ready |
-| CONFIGURING | User is setting format, range, columns |
-| EXPORTING | Export job is running; download not yet available |
-| COMPLETED | Export finished; download URL available |
-| FAILED | Export failed; error message available |
+| `IDLE` | No export configured; tab is ready |
+| `CONFIGURING` | User is setting format, range, columns |
+| `EXPORTING` | Export job is running; download not yet available |
+| `COMPLETED` | Export finished; download URL available |
+| `FAILED` | Export failed; error message available |
 
 ```
-IDLE ──configure──▶ CONFIGURING ──trigger──▶ EXPORTING ──success──▶ COMPLETED ──download──▶ (signed URL, 24h expiry)
+IDLE ──configure──→ CONFIGURING ──trigger──→ EXPORTING ──success──→ COMPLETED ──download──→ (signed URL, 24h expiry)
  (ExportConfigured)   (format/range/          (ExportTriggered)      (ExportCompleted:        BR-TSX-001c-07
                         columns/filename)                          downloadUrl, fileSize,
                                                               rowCount)
-                    CONFIGURING ──validate fail──▶ IDLE (validation errors: columns/dateRange/filename)
-                                          EXPORTING ──failure──▶ FAILED (ExportFailed: errorCode, errorMessage)
-                                                                  FAILED ──reconfigure──▶ CONFIGURING
-                    EXPORTING ──cancel──▶ IDLE (cancelExport)
-                    EXPORTING ──concurrent──▶ reject CONCURRENT_EXPORT (BR-TSX-001c-08)
+                    CONFIGURING ──validate fail──→ IDLE (validation errors: columns/dateRange/filename)
+                                          EXPORTING ──failure──→ FAILED (ExportFailed: errorCode, errorMessage)
+                                                                  FAILED ──reconfigure──→ CONFIGURING
+                    EXPORTING ──cancel──→ IDLE (cancelExport)
+                    EXPORTING ──concurrent──→ reject CONCURRENT_EXPORT (BR-TSX-001c-08)
 ```
 
 ## 10. §36A — Domain Traceability (DOMAIN_GAP — derived, 23 items)
@@ -359,6 +359,8 @@ IDLE ──configure──▶ CONFIGURING ──trigger──▶ EXPORTING ─�
 **Planned keys (14, design SoT aligned to domain §6.3 tsx_001c_* scheme for step-5):** tsx_001c_format_excel, tsx_001c_format_csv, tsx_001c_format_pdf, tsx_001c_format_json, tsx_001c_date_range, tsx_001c_period_type, tsx_001c_select_all, tsx_001c_deselect_all, tsx_001c_status_idle, tsx_001c_status_failed, tsx_001c_expiry (Hết hạn: {time}), tsx_001c_filename_hint (Pattern: {prefix}_{metric}_{date}.{ext}), tsx_001c_error (Đã xảy ra lỗi khi xuất.), tsx_001c_concurrent (Đang có xuất file đang chạy).
 
 **§13 total: 14 actual keys + 14 planned = 28 keys (canonical namespace: tsx_001c_*).**
+
+> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của TSX-001C vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `TSX001_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
 
 ## 14. Liên kết
 

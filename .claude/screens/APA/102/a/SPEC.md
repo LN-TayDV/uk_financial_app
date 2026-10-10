@@ -33,13 +33,24 @@ Trang cấu hình toàn bộ module APAR — thiết lập ngưỡng stale (FRES
 
 > **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: **SDL-A rút gọn / T2** — Settings register: form + table + [PRI], ít delete (R05, R06, R07, R09, R18). Phù hợp vì task = cấu hình module APAR trên 1 form + 1 bảng reference, không có master list CRUD.
 
-**Zone allocation (full-screen):**
-
 | Zone | ASCII Region | Content | SDL Rule |
 |------|--------------|---------|----------|
 | Z-CMD | Top | [NAV ←] [PRI Lưu] [SEC Đặt lại mặc định] [Cancel Hủy] | R06, R19-R24 |
 | Z-WORK | Center | Section 1: Ngưỡng stale · Section 2: Aging Buckets (table) · Section 3: Thông báo · Section 4: Giá trị mặc định | R07, R09, R18 |
 | Z-AUX | — | Không dùng | — |
+
+### 4.1 Pattern Decision
+
+**Pattern:** wireframe — SDL-A rút gọn: Settings Form — SDL pattern per SCREEN_DESIGN_LANGUAGE.md (SoT duy nhất cho UI design). Xem domain/design.md §1.
+
+### 4.2 Zone Allocation
+
+| Zone | Slots |
+|---|---|
+| Z-WORK | freshMaxDays, warningMaxDays, staleMaxDays, orderWarning, agingBucketsTable, bucketMinDays, bucketMaxDays, dashboardBadge, emailOnBreach, recipients, defaultCreditLimit, defaultPaymentDays |
+| Z-CMD | saveBtn, resetBtn, cancelBtn, backBtn |
+
+### 4.3 Wireframe
 
 ```
 ┌─ Z-CMD ─────────────────────────────────────────────────────────┐

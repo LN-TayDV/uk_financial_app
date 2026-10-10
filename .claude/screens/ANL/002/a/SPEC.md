@@ -387,19 +387,23 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 38 items, 
 
 ## §11 §36B Canonical Checklist
 
-- [x] CSS tokens: `--uk-app-*` design tokens
-- [x] CSS header comment: screen type · pattern · density · anchor
-- [x] I18N service: `i18n.getText('ANL002_*')` + keys
-- [ ] 5-layer architecture: I18N → DomainDataSource → DialogService → MockService → ComponentFactory
-- [x] State machine: INITIAL → LOADING → LOADED → DIRTY → SUBMITTING → TRADED/ERROR
-- [x] Skeleton loaders: drift cards + tables
-- [x] Empty state: domain-meaningful message
-- [x] Error state: message + retry button
-- [ ] A11Y: ARIA roles + sr-only + keyboard
-- [x] §36A Domain Traceability: 38 items (≥30 from domain/design.md §6.1)
-- [x] §36B Canonical Standard: 13/13
-- [x] §36D I18N Compliance: all keys user-facing
-- [x] SDL-B wireframe with Z-CMD + Z-WORK zones
+| # | Criterion | Status |
+|---|---|---|
+| 1 | CSS tokens: `--uk-app-*` design tokens | PASS |
+| 2 | CSS header comment: screen type · pattern · density · anchor | PASS |
+| 3 | I18N service: `i18n.getText('ANL002_*')` + keys | PASS |
+| 4 | 5-layer architecture: I18N → DomainDataSource → DialogService → MockService → ComponentFactory | FAIL |
+| 5 | State machine: INITIAL → LOADING → LOADED → DIRTY → SUBMITTING → TRADED/ERROR | PASS |
+| 6 | Skeleton loaders: drift cards + tables | PASS |
+| 7 | Empty state: domain-meaningful message | PASS |
+| 8 | Error state: message + retry button | PASS |
+| 9 | A11Y: ARIA roles + sr-only + keyboard | FAIL |
+| 10 | §36A Domain Traceability: 38 items (≥30 from domain/design.md §6.1) | PASS |
+| 11 | §36B Canonical Standard: 13/13 | PASS |
+| 12 | §36D I18N Compliance: all keys user-facing | PASS |
+| 13 | SDL-B wireframe with Z-CMD + Z-WORK zones | PASS |
+
+**§11 total: 13 criteria. PASS 11 / FAIL 2.**
 
 ## §12 Damodaran BC Mapping
 
@@ -479,6 +483,8 @@ Each proposed trade follows from: overweight sector → sell to reduce exposure;
 ```
 
 **§13 total: 42 keys. Format: `ANL002_{N}`. vi/en parity: OK. Status: PASS.**
+
+> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của ANL-002A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `ANL002_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
 
 ## §14 Liên kết
 

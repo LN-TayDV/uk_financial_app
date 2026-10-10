@@ -12,36 +12,40 @@
 
 ---
 
-## 1. Mục đích (1–2 câu)
+## §1. Mục đích
 
 Nguồn *Chi chắc / Thu chắc* bổ sung ngoài AR/AP: lịch trả nợ vay và chi định kỳ — feed MAIN-CF-02 theo schema import
 SSOT.
 
-## 2. User story
+## §2. User story
 
 > Là **CFO**, tôi muốn **import/nhập lịch vay và chi cố định**, để **dự báo dòng tiền 13 tuần không chỉ dựa trên công nợ
 mở**.
 
-## 3. Điều kiện vào / Deep-link
+## §3. Điều kiện vào / Deep-link
 
 | Từ      | Điều kiện            | Đến tiếp |
 |---------|----------------------|----------|
 | DATA-01 | CF-02 pack thiếu Vay | DATA-05  |
 | CF-02   | Thiếu driver         | DATA-05  |
 
-## 4. Bố cục (wireframe — SDL-B: Filter + Multi Result + Action)
+## §4. Layout (wireframe)
 
 > **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design).
 
-**Pattern:** SDL-B / T2 — Forecast drivers: filter (tab Lịch vay / Chi định kỳ) + multi result (grid theo tab + Preview 13W bar) + action (Tải mẫu, Import, Thêm dòng, Publish, Xem trên CF-02). Phù hợp vì task = lọc loại driver + kết quả grid + hành động nạp; không phải master-detail (SDL-A) hay form cài đặt (SDL-G).
+### 4.1 Pattern Decision
 
-**Zone allocation (full-screen):**
+SDL-B / T2 — Forecast drivers: filter (tab Lịch vay / Chi định kỳ) + multi result (grid theo tab + Preview 13W bar) + action (Tải mẫu, Import, Thêm dòng, Publish, Xem trên CF-02). Phù hợp vì task = lọc loại driver + kết quả grid + hành động nạp; không phải master-detail (SDL-A) hay form cài đặt (SDL-G).
+
+### 4.2 Zone Allocation
 
 | Zone | ASCII Region | Content | SDL Rule |
 |------|--------------|---------|----------|
 | Z-CMD | Top | Tab [Lịch vay / Chi định kỳ] + [Tải mẫu JSON] [Import] [Thêm dòng] [Publish] | R06 |
 | Z-SUB | Below Z-CMD | Validate: V-DRV-01…04 · số dòng lỗi | R07 |
 | Z-WORK | Center | Grid theo tab + Preview 13W (Tổng chi chắc | Từ vay | Từ định kỳ | bar theo tuần) | R09, R18 |
+
+### 4.3 Wireframe
 
 ```
 ┌─ Z-CMD: Tab: [Lịch vay] [Chi định kỳ]  [Tải mẫu JSON] [Import] [Thêm dòng] [Publish] ─┐
@@ -55,7 +59,7 @@ mở**.
 
 *Wire khóa theo mock HTML + schema IMPORT §6.*
 
-**Slot sheet:**
+### 4.4 Slot Sheet
 
 | Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
 |------|------|-------|----------|------------------|-------------|
@@ -75,7 +79,7 @@ mở**.
 | preview13w | Z-WORK | chart bar | — | L | grain W |
 | totalChiChan / tuVay / tuDinhKy | Z-WORK | KPI | — | M | readonly |
 
-**Binding sheet:**
+### 4.5 Binding Sheet
 
 | Slot | Event | App Operation | Domain Operation | Next UI State | Message |
 |------|-------|---------------|------------------|---------------|---------|
@@ -87,7 +91,11 @@ mở**.
 | viewOnCf02Btn | click | navigate | — | → MAIN-CF-02 | — |
 | preview13w | mount/change | preview | GET /data/drivers/preview-13w | PREVIEWING | DAT005_18/19/20 |
 
-**ALGO Mapping in Wireframe:**
+### 4.6 Exceptions
+
+Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
+
+### 4.7 ALGO Mapping in Wireframe
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
@@ -97,7 +105,7 @@ mở**.
 | totalChiChan / tuVay / tuDinhKy | — | `Preview13WDTO.totalChiChan / tuVay / tuDinhKy` |
 | statusBadge | — | `LoanDriverDTO.status` (Due/Paid; Paid không vào preview 13W — quy tắc 9.5) |
 
-## 5. Trường & control
+## §5. Trường & control
 
 | Mã           | Nhãn VN          | Kiểu | BB | Nguồn / Ghi chú            |
 |--------------|------------------|------|:--:|----------------------------|
@@ -113,7 +121,7 @@ mở**.
 | `active`     | Bật/tắt          | Bool | ✓  |                            |
 | `currency`   | Tiền tệ          | Text | ✓  | VND (meta)                 |
 
-## 6. Table · Chart · Đa kỳ
+### 5.1 Table · Chart · Đa kỳ
 
 |                 | Giá trị                                   |
 |-----------------|-------------------------------------------|
@@ -124,7 +132,25 @@ mở**.
 | series_id       | `cf.forecast.committed_out` (sau publish) |
 | TC-01…05        | N/A trên DATA; CF-02 sau feed             |
 
-## 7. API / DTO
+### 5.2 Quy tắc & validation
+
+1. `dueDate` quá khứ + `status=Due` → **warn** (không block publish).
+2. `dayOfMonth` ∈ [1, 28].
+3. Unique (`loanId`, `dueDate`); unique `name` trong recurring active.
+4. Feed → CF-02 cột Chi chắc (gốc+lãi Due trong horizon + recurring active).
+5. `Paid` không đưa vào preview 13W.
+
+## §6. Hành động
+
+| Nút                      | Kết quả            | Quyền    |
+|--------------------------|--------------------|----------|
+| **Tải mẫu**              | `cf_drivers.json`  | KTT      |
+| **Import**               | Validate V-DRV-*   | KTT, QTV |
+| **Thêm dòng**            | Row mới            | KTT, CFO |
+| **Publish nháp drivers** | DATA-01 pack CF-02 | KTT      |
+| **Xem trên CF-02**       | Deep-link forecast | CFO      |
+
+## §7. API / Dữ liệu (DTO definitions)
 
 | Method | Resource                          | DTO                                      |
 |--------|-----------------------------------|------------------------------------------|
@@ -209,25 +235,15 @@ interface DriverSummaryDTO {
 | `LoanStatus`  | `Due`, `Paid`                   |
 | `CertificationStatus` | `DRAFT` (Nháp), `CERTIFIED` (Đã chốt) |
 
-## 8. Hành động
+## §8. Empty / Error states
 
-| Nút                      | Kết quả            | Quyền    |
-|--------------------------|--------------------|----------|
-| **Tải mẫu**              | `cf_drivers.json`  | KTT      |
-| **Import**               | Validate V-DRV-*   | KTT, QTV |
-| **Thêm dòng**            | Row mới            | KTT, CFO |
-| **Publish nháp drivers** | DATA-01 pack CF-02 | KTT      |
-| **Xem trên CF-02**       | Deep-link forecast | CFO      |
+| State                | Copy VN                                                         |
+|----------------------|-----------------------------------------------------------------|
+| Chưa có driver       | *"Chưa có lịch vay/chi định kỳ — CF-02 có thể thiếu chi chắc."* |
+| Import lỗi           | *"{n} dòng lỗi — [Xuất lỗi] / xem V-DRV."*                      |
+| Trùng loanId+dueDate | *"Dòng trùng — kiểm tra lại."*                                  |
 
-## 9. Quy tắc & validation
-
-1. `dueDate` quá khứ + `status=Due` → **warn** (không block publish).
-2. `dayOfMonth` ∈ [1, 28].
-3. Unique (`loanId`, `dueDate`); unique `name` trong recurring active.
-4. Feed → CF-02 cột Chi chắc (gốc+lãi Due trong horizon + recurring active).
-5. `Paid` không đưa vào preview 13W.
-
-## 9. State Machine
+## §9. State Machine
 
 ```text
 INITIAL ──(mount)──► LOADING ──(GET /data/drivers/{tab} OK)──► LOADED (tab Lịch vay)
@@ -257,7 +273,7 @@ LOADING / IMPORTING / PUBLISHING ──(lỗi)──► ERROR ──(retry)─�
 Schema + sample: [IMPORT-SCHEMAS §6](../../../ba-prototype/mock/IMPORT-SCHEMAS.md) · [
 `cf_drivers.json`](../../../ba-prototype/mock/samples/cf_drivers.json).
 
-## §36A — Domain Traceability
+## §10. §36A Domain Traceability
 
 > **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
 > Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
@@ -294,33 +310,35 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **Total: 22 items. Status: PASS (≥10).**
 
-## 10. Empty / Error / Stale
+## §11. §36B Canonical Checklist
 
-| State                | Copy VN                                                         |
-|----------------------|-----------------------------------------------------------------|
-| Chưa có driver       | *"Chưa có lịch vay/chi định kỳ — CF-02 có thể thiếu chi chắc."* |
-| Import lỗi           | *"{n} dòng lỗi — [Xuất lỗi] / xem V-DRV."*                      |
-| Trùng loanId+dueDate | *"Dòng trùng — kiểm tra lại."*                                  |
+| # | Item | Status | Evidence |
+|---|------|--------|---------|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §36A: 22 rows |
+| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
+| 3 | §36A Use Case column filled | PASS | UC-DATA-05 |
+| 4 | §4 SDL Pattern Decision (SDL-B / T2) | PASS | §4 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK) | PASS | §4 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
+| 7 | §4 Slot Sheet | PASS | §4 |
+| 8 | §4 Binding Sheet | PASS | §4 |
+| 9 | TypeScript DTO interfaces present | PASS | §7 |
+| 10 | State Machine present (≥3 states) | PASS | §9: 10 states |
+| 11 | I18N keys ≥15 with screen prefix | PASS | §13: 23 keys `DAT005_N` |
+| 12 | §14 Liên kết (back links) | PASS | §14 |
+| 13 | §36B checklist itself present | PASS | This section |
 
-## 11. UAT tối thiểu
+## §12. Damodaran BC Mapping
 
-| ID            | Given                    | When             | Then                     |
-|---------------|--------------------------|------------------|--------------------------|
-| UAT-DATA05-01 | Sample `cf_drivers.json` | Import + Publish | DATA-01 CF-02 Vay = Đủ   |
-| UAT-DATA05-02 | Chi lương ngày 5         | CF-02            | Xuất hiện tuần tương ứng |
-| UAT-DATA05-03 | status=Paid              | Preview 13W      | Không cộng vào tổng      |
-| UAT-DATA05-04 | dayOfMonth=31            | Import           | Lỗi V-DRV-03             |
+| BC | Domain Concept | Formula | Regulatory Ref | Screen Item |
+|---|---|---|---|---|
+| — | Data Governance — data governance screen | No financial calculation formula applies | — | data readiness / import slots |
 
-## 12. Cần bổ sung? (review)
+> **Note**: DAT-005A is a data-governance screen — no direct Damodaran valuation BC applies (Damodaran metrics XIRR, CAGR, Sharpe, etc. are not applicable). Period handling aligns with the downstream TSX/CFN screens that consume certified data (BC-3 Time Spine).
 
-| # | Thiếu                        | Mức | Đề xuất                    |
-|---|------------------------------|:---:|----------------------------|
-| 1 | Thu chắc / lịch thu ngoài AR | P1  | Mở rộng schema `inflows[]` |
-| 2 | Multi-currency drivers       | Out | MVP VND only               |
+> **Source:** domain/design.md — Damodaran Refs (none — governance screen). Traceability per §10 §36A.
 
-**Đã đóng:** Schema import + sample + wire preview 13W (G2 dư).
-
-## 13. I18N Keys
+## §13. I18N keys
 
 | Key | Label |
 |---|---|
@@ -348,7 +366,9 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 |DAT005_22|Nhập lỗi|
 | DAT005_23 | Trùng loanId |
 
-## 14. Liên kết
+> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của DAT-005A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `DAT005_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
+
+## §14. Liên kết
 
 - Parent: [04-nguon-du-lieu.md](../../04-nguon-du-lieu.md)
 - CF-02: [MAIN-CF-02](../MAIN-CF-02/)
@@ -356,20 +376,20 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 ---
 
-## §36B — Canonical Checklist
+### 14.1 UAT tối thiểu
 
-| # | Item | Status | Evidence |
-|---|------|--------|---------|
-| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §36A: 22 rows |
-| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
-| 3 | §36A Use Case column filled | PASS | UC-DATA-05 |
-| 4 | §4 SDL Pattern Decision (SDL-B / T2) | PASS | §4 |
-| 5 | §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK) | PASS | §4 |
-| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
-| 7 | §4 Slot Sheet | PASS | §4 |
-| 8 | §4 Binding Sheet | PASS | §4 |
-| 9 | TypeScript DTO interfaces present | PASS | §7 |
-| 10 | State Machine present (≥3 states) | PASS | §9: 10 states |
-| 11 | I18N keys ≥15 with screen prefix | PASS | §13: 23 keys `DAT005_N` |
-| 12 | §14 Liên kết (back links) | PASS | §14 |
-| 13 | §36B checklist itself present | PASS | This section |
+| ID            | Given                    | When             | Then                     |
+|---------------|--------------------------|------------------|--------------------------|
+| UAT-DATA05-01 | Sample `cf_drivers.json` | Import + Publish | DATA-01 CF-02 Vay = Đủ   |
+| UAT-DATA05-02 | Chi lương ngày 5         | CF-02            | Xuất hiện tuần tương ứng |
+| UAT-DATA05-03 | status=Paid              | Preview 13W      | Không cộng vào tổng      |
+| UAT-DATA05-04 | dayOfMonth=31            | Import           | Lỗi V-DRV-03             |
+
+### 14.2 Cần bổ sung (review)
+
+| # | Thiếu                        | Mức | Đề xuất                    |
+|---|------------------------------|:---:|----------------------------|
+| 1 | Thu chắc / lịch thu ngoài AR | P1  | Mở rộng schema `inflows[]` |
+| 2 | Multi-currency drivers       | Out | MVP VND only               |
+
+**Đã đóng:** Schema import + sample + wire preview 13W (G2 dư).

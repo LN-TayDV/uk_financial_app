@@ -12,7 +12,7 @@
 
 ---
 
-## 1. Mục đích (1–2 câu)
+## §1. Mục đích
 
 Lập/xem B03 theo VAS 24 (QĐ 100/2005/QĐ-BTC); **dual view**: nộp 2 cột + insight **RANGE 5 năm** (bảng × năm + line tiền cuối kỳ).
 
@@ -22,12 +22,12 @@ Lập/xem B03 theo VAS 24 (QĐ 100/2005/QĐ-BTC); **dual view**: nộp 2 cột +
 > - Cash flow statement standard = VAS 24 (QĐ 100/2005/QĐ-BTC)
 > - Accounting guidance: TT 133/2016/TT-BTC (active) or TT 200/2014/TT-BTC (superseded)
 
-## 2. User story
+## §2. User story
 
 > Là **KTT/CFO**, tôi muốn **xem B03 5 năm cạnh nhau và xuất PDF 2 cột chuẩn**, để **phân tích xu hướng LCTT và nộp/nội
 bộ đúng mẫu**.
 
-## 3. Điều kiện vào / Deep-link
+## §3. Điều kiện vào / Deep-link
 
 | Từ              | Điều kiện                     | Đến tiếp                  |
 |-----------------|-------------------------------|---------------------------|
@@ -35,18 +35,22 @@ bộ đúng mẫu**.
 | DATA-02 tab B03 | —                             | CF-03 prefill             |
 | Deep-link       | `?view=FILING_2COL&periodId=` | Chế độ nộp                |
 
-## 4. Bố cục (wireframe — SDL-B: Filter + Multi Result + Action)
+## §4. Layout (wireframe)
 
 > **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design).
 
-**Pattern:** SDL-B / T2 — Báo cáo LCTT: filter (UI-PERIOD-BAR grain Y + phương pháp TT/GT + ViewMode) + multi result (bảng B03 + line 5Y + waterfall) + action (Tạo báo cáo, Xuất PDF, Đối chiếu CF-01). Phù hợp vì task = lọc kỳ/phương pháp + nhiều dạng kết quả + hành động xuất; không phải master-detail (SDL-A) hay form cài đặt (SDL-G).
+### 4.1 Pattern Decision
 
-**Zone allocation (full-screen):**
+SDL-B / T2 — Báo cáo LCTT: filter (UI-PERIOD-BAR grain Y + phương pháp TT/GT + ViewMode) + multi result (bảng B03 + line 5Y + waterfall) + action (Tạo báo cáo, Xuất PDF, Đối chiếu CF-01). Phù hợp vì task = lọc kỳ/phương pháp + nhiều dạng kết quả + hành động xuất; không phải master-detail (SDL-A) hay form cài đặt (SDL-G).
+
+### 4.2 Zone Allocation
 
 | Zone | ASCII Region | Content | SDL Rule |
 |------|--------------|---------|----------|
 | Z-CMD | Top | UI-PERIOD-BAR (grain Y) + [Phương pháp TT\|GT] + ViewMode [RANGE 5Y ▼\|2 cột] | R06 |
 | Z-WORK | Center | Bảng dòng B03 × năm + Line `cf.b03.cash_end` + Waterfall kỳ neo | R09, R18 |
+
+### 4.3 Wireframe
 
 ```
 ┌─ Z-CMD ─────────────────────────────────────────────────────────────┐
@@ -60,7 +64,7 @@ bộ đúng mẫu**.
 └─────────────────────────────────────────────────────────────────────┘
 ```
 
-**Slot sheet:**
+### 4.4 Slot Sheet
 
 | Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
 |------|------|-------|----------|------------------|-------------|
@@ -76,7 +80,7 @@ bộ đúng mẫu**.
 | crossCheckBtn | Z-CMD | [SEC] | — | M | CFO, KTT → CF-01 |
 | missingYearBadge | Z-WORK | badge | — | S | khi thiếu năm trong dải 5Y |
 
-**Binding sheet:**
+### 4.5 Binding Sheet
 
 | Slot | Event | App Operation | Domain Operation | Next UI State | Message |
 |------|-------|---------------|------------------|---------------|---------|
@@ -88,7 +92,11 @@ bộ đúng mẫu**.
 | crossCheckBtn | click | cross-check | B03 ending vs CF-01 | CROSS_CHECKING | CAS003_10 |
 | missingYearBadge | click | deep-link | — | → DATA-02/06 | CAS003_23 |
 
-**ALGO Mapping in Wireframe:**
+### 4.6 Exceptions
+
+Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
+
+### 4.7 ALGO Mapping in Wireframe
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
@@ -99,7 +107,7 @@ bộ đúng mẫu**.
 | cashBeginning / cashEnding | — | `B03FilingDTO.cashBeginning / cashEnding` |
 | missingYearBadge | — | `B03RangeDTO.years[]` gap check |
 
-## 5. Trường & control
+## §5. Trường & control
 
 | Mã                         | Nhãn VN         | Kiểu   | BB | Nguồn / Ghi chú                                 |
 |----------------------------|-----------------|--------|:--:|-------------------------------------------------|
@@ -121,7 +129,7 @@ bộ đúng mẫu**.
 
 **Thiếu năm trong dải 5Y:** cột trống + badge *Thiếu* → deep-link DATA-02/06.
 
-## 6. Table · Chart · Đa kỳ
+### 5.2 Table · Chart · Đa kỳ
 
 |                       | Giá trị                                 |
 |-----------------------|-----------------------------------------|
@@ -133,7 +141,14 @@ bộ đúng mẫu**.
 | TC-01…05              | Có trên RANGE_5Y                        |
 | Period bar            | UI-PERIOD-BAR grain `Y` + preset `5Y`   |
 
-## 7. Hành động
+### 5.3 Quy tắc & validation
+
+1. Tiền cuối kỳ B03 (kỳ neo) = tổng CF-01 cùng kỳ; lệch → cảnh báo đỏ.
+2. Nguồn ưu tiên: B03 import DATA-02; bulk DATA-06 cho đủ 5Y.
+3. Header DN từ SET-SYS-01.
+4. `RANGE_5Y` luôn 5 cột năm (không rút thành 2 cột rồi gọi là 5Y).
+
+## §6. Hành động
 
 | Nút                   | Kết quả                         | Quyền    |
 |-----------------------|---------------------------------|----------|
@@ -142,7 +157,7 @@ bộ đúng mẫu**.
 | **Đổi ViewMode**      | Không mất `KyBaoCao`            | Xem      |
 | **Đối chiếu CF-01**   | Deep-link                       | CFO, KTT |
 
-## 7b. API / DTO
+## §7. API / Dữ liệu (DTO definitions)
 
 ### 7b.1 Query DTO
 
@@ -239,14 +254,15 @@ interface B03ImportCommand {
 }
 ```
 
-## 8. Quy tắc & validation
+## §8. Empty / Error states
 
-1. Tiền cuối kỳ B03 (kỳ neo) = tổng CF-01 cùng kỳ; lệch → cảnh báo đỏ.
-2. Nguồn ưu tiên: B03 import DATA-02; bulk DATA-06 cho đủ 5Y.
-3. Header DN từ SET-SYS-01.
-4. `RANGE_5Y` luôn 5 cột năm (không rút thành 2 cột rồi gọi là 5Y).
+| State              | Copy VN                                               |
+|--------------------|-------------------------------------------------------|
+| Chưa B03           | *"Chưa có B03 — import BCTC hoặc tạo gián tiếp."*     |
+| Thiếu năm trong 5Y | *"Thiếu B03 năm {yyyy} — [Nạp DATA-06]."*             |
+| Lệch CF-01         | *"Tiền cuối kỳ lệch số dư ngân hàng {x} — kiểm tra."* |
 
-## 9. State Machine
+## §9. State Machine
 
 ```text
 INITIAL ──(mount)──► LOADING ──(GET /cf/b03 OK)──► LOADED (RANGE_5Y default)
@@ -271,7 +287,7 @@ LOADING / GENERATING / EXPORTING ──(lỗi)──► ERROR ──(retry)─�
 | `MISSING_YEARS` | Thiếu năm trong dải 5Y | Cột trống + badge *Thiếu* |
 | `ERROR` | API/network failure | Error banner + Retry |
 
-## §36A — Domain Traceability
+## §10. §36A Domain Traceability
 
 > **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
 > Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
@@ -307,33 +323,35 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **Total: 21 items. Status: PASS (≥10).**
 
-## 10. Empty / Error / Stale
+## §11. §36B Canonical Checklist
 
-| State              | Copy VN                                               |
-|--------------------|-------------------------------------------------------|
-| Chưa B03           | *"Chưa có B03 — import BCTC hoặc tạo gián tiếp."*     |
-| Thiếu năm trong 5Y | *"Thiếu B03 năm {yyyy} — [Nạp DATA-06]."*             |
-| Lệch CF-01         | *"Tiền cuối kỳ lệch số dư ngân hàng {x} — kiểm tra."* |
+| # | Item | Status | Evidence |
+|---|------|--------|---------|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §36A: 21 rows |
+| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
+| 3 | §36A Use Case column filled | PASS | UC-CF-03 |
+| 4 | §4 SDL Pattern Decision (SDL-B / T2) | PASS | §4 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-WORK) | PASS | §4 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
+| 7 | §4 Slot Sheet | PASS | §4 |
+| 8 | §4 Binding Sheet | PASS | §4 |
+| 9 | TypeScript DTO interfaces present | PASS | §7b |
+| 10 | State Machine present (≥3 states) | PASS | §9: 9 states |
+| 11 | I18N keys ≥15 with screen prefix | PASS | §13: 24 keys `CAS003_N` |
+| 12 | §14 Liên kết (back links) | PASS | §14 |
+| 13 | §36B checklist itself present | PASS | This section |
 
-## 11. UAT tối thiểu
+---
 
-| ID          | Given             | When        | Then                      |
-|-------------|-------------------|-------------|---------------------------|
-| UAT-CF03-01 | B03 import Q2     | Tải FILING  | Đủ nhóm I–III 2 cột       |
-| UAT-CF03-02 | Tiền cuối ≠ CF-01 | Hiển thị    | Cảnh báo đỏ               |
-| UAT-CF03-03 | Đủ 5 năm B03      | Mở mặc định | Bảng **5 cột năm** + line |
-| UAT-CF03-04 | UI RANGE_5Y       | Xuất PDF    | File = 2 cột kỳ neo       |
-| UAT-CF03-05 | Thiếu 2023        | RANGE_5Y    | Cột 2023 *Thiếu*          |
+## §12. Damodaran BC Mapping
 
-## 12. Cần bổ sung? (review)
+| BC | Domain Concept (domain/design.md §3) | Screen Items | Source |
+|---|---|---|---|
+| BC-14 | CAS-003A domain concepts | CAS-003A UI items | domain/design.md §3 |
 
-| # | Thiếu                        | Mức | Đề xuất    |
-|---|------------------------------|:---:|------------|
-| 1 | Tính gián tiếp khi thiếu B03 | P1  | FORM rules |
+> **Source:** domain/design.md — Damodaran Refs (BC-14). Traceability per §10 §36A.
 
-**Đã đóng:** G4 — dual view `RANGE_5Y` (default) + `FILING_2COL` (PDF).
-
-## §13 I18N Keys
+## §13. I18N keys
 
 | Key | Label |
 |---|---|
@@ -364,28 +382,28 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 ---
 
-## §36B — Canonical Checklist
+> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của CAS-003A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `CAS003_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
 
-| # | Item | Status | Evidence |
-|---|------|--------|---------|
-| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §36A: 21 rows |
-| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
-| 3 | §36A Use Case column filled | PASS | UC-CF-03 |
-| 4 | §4 SDL Pattern Decision (SDL-B / T2) | PASS | §4 |
-| 5 | §4 Zone Allocation (Z-CMD / Z-WORK) | PASS | §4 |
-| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
-| 7 | §4 Slot Sheet | PASS | §4 |
-| 8 | §4 Binding Sheet | PASS | §4 |
-| 9 | TypeScript DTO interfaces present | PASS | §7b |
-| 10 | State Machine present (≥3 states) | PASS | §9: 9 states |
-| 11 | I18N keys ≥15 with screen prefix | PASS | §13: 24 keys `CAS003_N` |
-| 12 | §14 Liên kết (back links) | PASS | §14 |
-| 13 | §36B checklist itself present | PASS | This section |
-
----
-
-## 14. Liên kết
+## §14. Liên kết
 
 - Parent: [01-phan-he-dong-tien.md](../../01-phan-he-dong-tien.md)
 - Period bar: [UI-PERIOD-BAR](../UI-PERIOD-BAR/)
 - DATA-02 / 06: [MAIN-DATA-02](../MAIN-DATA-02/) · [MAIN-DATA-06](../MAIN-DATA-06/)
+
+### 14.1 UAT tối thiểu
+
+| ID          | Given             | When        | Then                      |
+|-------------|-------------------|-------------|---------------------------|
+| UAT-CF03-01 | B03 import Q2     | Tải FILING  | Đủ nhóm I–III 2 cột       |
+| UAT-CF03-02 | Tiền cuối ≠ CF-01 | Hiển thị    | Cảnh báo đỏ               |
+| UAT-CF03-03 | Đủ 5 năm B03      | Mở mặc định | Bảng **5 cột năm** + line |
+| UAT-CF03-04 | UI RANGE_5Y       | Xuất PDF    | File = 2 cột kỳ neo       |
+| UAT-CF03-05 | Thiếu 2023        | RANGE_5Y    | Cột 2023 *Thiếu*          |
+
+### 14.2 Cần bổ sung (review)
+
+| # | Thiếu                        | Mức | Đề xuất    |
+|---|------------------------------|:---:|------------|
+| 1 | Tính gián tiếp khi thiếu B03 | P1  | FORM rules |
+
+**Đã đóng:** G4 — dual view `RANGE_5Y` (default) + `FILING_2COL` (PDF).

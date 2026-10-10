@@ -33,13 +33,19 @@ Xem chi tiết lệnh — thông tin lệnh, fills, status. BUY/SELL orders sinh
 
 > **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: **SDL-A rút gọn / T2** — Detail-centric: Z-CMD [NAV ←] + context + [Cancel], Z-WORK = status card + tab bar (Details/Fills), detail tách từ master ORD-001. Phù hợp vì task = xem chi tiết 1 lệnh + fills, không có master list bên trong, không có batch.
 
-**Zone allocation (full-screen):**
+### 4.1 Pattern Decision
+
+**Pattern:** wireframe — SDL-A rút gọn: Order Detail + Tabs — SDL pattern per SCREEN_DESIGN_LANGUAGE.md (SoT duy nhất cho UI design). Pattern lựa chọn vì phù hợp task của ORD-002A; xem domain/design.md §1.
+
+### 4.2 Zone Allocation
 
 | Zone | ASCII Region | Content | SDL Rule |
 |------|--------------|---------|----------|
 | Z-CMD | Top | [NAV ←] "Lệnh ORD-001 · Mua VNM" [Hủy lệnh] | R06, R19-R24 |
 | Z-WORK | Center | Status card + progress bar · Tab bar (Details/Fills) · Tab panels | R07 |
 | Z-AUX | — | Không dùng | — |
+
+### 4.3 Wireframe
 
 ```text
 ┌─ Z-CMD ───────────────────────────────────────────────────────┐
@@ -69,7 +75,7 @@ Xem chi tiết lệnh — thông tin lệnh, fills, status. BUY/SELL orders sinh
 | Details | Order summary grid (ID, status, type/side, symbol, qty/filled/remaining, price, total, filled amount, fee, createdAt) | `OrderDTO` |
 | Fills | Fill history table (executedAt, price, quantity, amount, fee) | `FillDTO[]` |
 
-**Slot sheet:**
+### 4.4 Slot Sheet
 
 | Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
 |------|------|-------|----------|------------------|-------------|
@@ -86,7 +92,7 @@ Xem chi tiết lệnh — thông tin lệnh, fills, status. BUY/SELL orders sinh
 | errorState | Z-WORK | banner | — | — | ERROR |
 | retryBtn | Z-WORK | [Retry] | — | S | ERROR |
 
-**Binding sheet:**
+### 4.5 Binding Sheet
 
 | Slot | Event | App Operation | Domain Operation | Next UI State | Message |
 |------|-------|---------------|------------------|---------------|---------|
@@ -98,9 +104,9 @@ Xem chi tiết lệnh — thông tin lệnh, fills, status. BUY/SELL orders sinh
 
 **Why this pattern:** Detail view tách từ master ORD-001 (SDL-A) — T2 (detail-centric, không có master list bên trong). Tab bar Details/Fills trong Z-WORK (R07). Status card + progress bar thể hiện PARTIAL lifecycle (R07). Action [Hủy lệnh] ở Z-CMD (R19-R24).
 
-**Exceptions:** Không có.
+### 4.6 Exceptions
 
-**ALGO Mapping in Wireframe:**
+### 4.7 ALGO Mapping in Wireframe
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
@@ -247,7 +253,7 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 | 9 | TypeScript DTO interfaces present | PASS | §7.1 FillDTO |
 | 10 | State Machine present (≥3 states) | PASS | §9: 6 states |
 | 11 | §36D Damodaran / Regulatory BC Mapping | PASS | §12 |
-| 12 | I18N keys ≥15 with screen prefix | PASS | §13: 21 keys `ORD002_N` |
+| 12 | I18N keys ≥15 with screen prefix | PASS | §13: 21 keys `ORD002A_N` |
 | 13 | §14 Liên kết (back links) | PASS | §14: ORD-001a, ORD-002b |
 | 14 | §36B checklist itself present | PASS | This section |
 
@@ -269,29 +275,31 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 | Key | Label |
 |-----|-------|
-| ORD002_1 | Chi tiết lệnh |
-| ORD002_2 | Quay lại |
-| ORD002_3 | Mã lệnh |
-| ORD002_4 | Trạng thái |
-| ORD002_5 | Đã khớp |
-| ORD002_6 | Khớp một phần |
-| ORD002_7 | Loại |
-| ORD002_8 | Mã CK |
-| ORD002_9 | Số lượng |
-| ORD002_10 | Số đã khớp |
-| ORD002_11 | Còn lại |
-| ORD002_12 | Giá |
-| ORD002_13 | Tổng |
-| ORD002_14 | Thời gian |
-| ORD002_15 | Hủy lệnh |
-| ORD002_16 | Tạo lệnh mới |
-| ORD002_17 | Không tìm thấy lệnh |
-| ORD002_18 | Đã xảy ra lỗi |
-| ORD002_19 | Đang tải... |
-| ORD002_20 | Thử lại |
-| ORD002_21 | Phí |
+| ORD002A_1 | Chi tiết lệnh |
+| ORD002A_2 | Quay lại |
+| ORD002A_3 | Mã lệnh |
+| ORD002A_4 | Trạng thái |
+| ORD002A_5 | Đã khớp |
+| ORD002A_6 | Khớp một phần |
+| ORD002A_7 | Loại |
+| ORD002A_8 | Mã CK |
+| ORD002A_9 | Số lượng |
+| ORD002A_10 | Số đã khớp |
+| ORD002A_11 | Còn lại |
+| ORD002A_12 | Giá |
+| ORD002A_13 | Tổng |
+| ORD002A_14 | Thời gian |
+| ORD002A_15 | Hủy lệnh |
+| ORD002A_16 | Tạo lệnh mới |
+| ORD002A_17 | Không tìm thấy lệnh |
+| ORD002A_18 | Đã xảy ra lỗi |
+| ORD002A_19 | Đang tải... |
+| ORD002A_20 | Thử lại |
+| ORD002A_21 | Phí |
 
 **§13 total: 21 keys. Format: `{BC}_{N}`. Status: PASS.**
+
+> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của ORD-002A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `ORD002_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
 
 ## 14. Liên kết
 

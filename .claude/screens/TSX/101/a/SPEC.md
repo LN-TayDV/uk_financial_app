@@ -224,23 +224,23 @@ interface PresetPackVO {
 
 | State | Description |
 |---|---|
-| INITIAL | Page loaded, settings not yet fetched |
-| LOADING | GET settings in-flight |
-| LOADED | Form displayed with current settings |
-| DIRTY | User changed a field, save available |
-| SAVING | PUT settings in-flight |
-| SAVED | Save confirmed, brief success indicator |
-| ERROR | Save or load error |
-| RESETTING | Reset to defaults in progress |
+| `INITIAL` | Page loaded, settings not yet fetched |
+| `LOADING` | GET settings in-flight |
+| `LOADED` | Form displayed with current settings |
+| `DIRTY` | User changed a field, save available |
+| `SAVING` | PUT settings in-flight |
+| `SAVED` | Save confirmed, brief success indicator |
+| `ERROR` | Save or load error |
+| `RESETTING` | Reset to defaults in progress |
 
 ```
-INITIAL ──enter──▶ LOADING ──success──▶ LOADED ──field change──▶ DIRTY ──Lưu──▶ SAVING ──success──▶ SAVED ──▶ LOADED
+INITIAL ──enter──→ LOADING ──success──→ LOADED ──field change──→ DIRTY ──Lưu──→ SAVING ──success──→ SAVED ──→ LOADED
                                   (WorkspaceSettingsLoaded)                          (WorkspaceSettingsSaved)      failure│
-                                       failure│                                                         ▼
-                                            ▼                                                       ERROR ──retry──▶ LOADING
+                                       failure│                                                         →
+                                            →                                                       ERROR ──retry──→ LOADING
                                           ERROR
-                     LOADED ──Khôi phục mặc định──▶ RESETTING ──success──▶ LOADED (WorkspaceSettingsReset)
-                     DIRTY ──Hủy──▶ LOADED (DiscardChanges)
+                     LOADED ──Khôi phục mặc định──→ RESETTING ──success──→ LOADED (WorkspaceSettingsReset)
+                     DIRTY ──Hủy──→ LOADED (DiscardChanges)
 ```
 
 ## 10. §36A — Domain Traceability (20 items — mirror domain §6.1)
@@ -345,6 +345,8 @@ INITIAL ──enter──▶ LOADING ──success──▶ LOADED ──field c
 **Planned keys (31, design SoT tsx_101_* namespace for step-5):** tsx_101_header_title, tsx_101_default_grain, tsx_101_grain_month, tsx_101_grain_quarter, tsx_101_grain_year, tsx_101_default_horizon_back, tsx_101_horizon_12q, tsx_101_horizon_24m, tsx_101_horizon_5y, tsx_101_open_mode, tsx_101_open_mode_range, tsx_101_open_mode_ytd, tsx_101_open_mode_qtd, tsx_101_open_mode_mtd, tsx_101_open_mode_cagr, tsx_101_favorite_metrics, tsx_101_preset_packs, tsx_101_preset_pack_name, tsx_101_preset_pack_metrics, tsx_101_preset_pack_default, tsx_101_create_preset_pack, tsx_101_delete_preset_pack, tsx_101_save, tsx_101_cancel, tsx_101_reset, tsx_101_horizon_validation_error, tsx_101_loading_settings, tsx_101_saving, tsx_101_saved, tsx_101_save_error, tsx_101_default_fallback.
 
 **§13 total: 21 actual keys + 31 planned = 52 keys (canonical namespace: tsx_101_*).**
+
+> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của TSX-101A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `TSX101_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
 
 ## 14. Liên kết
 

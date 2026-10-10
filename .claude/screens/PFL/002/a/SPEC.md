@@ -326,7 +326,7 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 | 9 | TypeScript DTO interfaces present | PASS | §7.1 PerformanceMetricsDTO |
 | 10 | State Machine present (≥3 states) | PASS | §9: 8 states |
 | 11 | §36D Damodaran / Regulatory BC Mapping | PASS | §12 |
-| 12 | I18N keys ≥15 with screen prefix | PASS | §13: 23 keys `PFL002_N` |
+| 12 | I18N keys ≥15 with screen prefix | PASS | §13: 23 keys `PFL002A_N` |
 | 13 | §14 Liên kết (back links) | PASS | §14: PFL-001a, PFL-002b/c/d |
 | 14 | §36B checklist itself present | PASS | This section |
 
@@ -354,31 +354,33 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 | Key | Label |
 |---|---|
-| PFL002_1 | Chi tiết danh mục đầu tư |
-| PFL002_2 | Tổng giá trị tài sản ròng |
-| PFL002_3 | Lãi/Lỗ |
-| PFL002_4 | Tổng lợi nhuận |
-| PFL002_5 | % Lợi nhuận |
-| PFL002_6 | Sửa |
-| PFL002_7 | Xóa |
-| PFL002_8 | Thêm vị thế đầu tư |
-| PFL002_9 | Chưa có vị thế đầu tư nào |
-| PFL002_10 | Thêm vị thế đầu tư |
-| PFL002_11 | Chưa có giao dịch nào |
-| PFL002_12 | Đã xảy ra lỗi khi tải dữ liệu |
-| PFL002_13 | Thử lại |
-| PFL002_14 | Tổng quan |
-| PFL002_15 | Vị thế đầu tư |
-| PFL002_16 | Giao dịch |
-| PFL002_17 | Phân bổ tài sản |
-| PFL002_18 | Số lượng |
-| PFL002_19 | Giá mua trung bình |
-| PFL002_20 | Tổng giá trị |
-| PFL002_21 | Quay lại |
-| PFL002_22 | Đang tải... |
-| PFL002_23 | Tên danh mục |
+| PFL002A_1 | Chi tiết danh mục đầu tư |
+| PFL002A_2 | Tổng giá trị tài sản ròng |
+| PFL002A_3 | Lãi/Lỗ |
+| PFL002A_4 | Tổng lợi nhuận |
+| PFL002A_5 | % Lợi nhuận |
+| PFL002A_6 | Sửa |
+| PFL002A_7 | Xóa |
+| PFL002A_8 | Thêm vị thế đầu tư |
+| PFL002A_9 | Chưa có vị thế đầu tư nào |
+| PFL002A_10 | Thêm vị thế đầu tư |
+| PFL002A_11 | Chưa có giao dịch nào |
+| PFL002A_12 | Đã xảy ra lỗi khi tải dữ liệu |
+| PFL002A_13 | Thử lại |
+| PFL002A_14 | Tổng quan |
+| PFL002A_15 | Vị thế đầu tư |
+| PFL002A_16 | Giao dịch |
+| PFL002A_17 | Phân bổ tài sản |
+| PFL002A_18 | Số lượng |
+| PFL002A_19 | Giá mua trung bình |
+| PFL002A_20 | Tổng giá trị |
+| PFL002A_21 | Quay lại |
+| PFL002A_22 | Đang tải... |
+| PFL002A_23 | Tên danh mục |
 
 **§13 total: 23 keys. Format: `{BC}_{N}`. Status: PASS.**
+
+> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của PFL-002A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `PFL002_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
 
 ## 14. Liên kết
 

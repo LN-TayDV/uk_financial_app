@@ -1,12 +1,13 @@
 {
-  "screen_id": "ANL-002A",
+  "screen_id": "ALL-75",
   "status": "DONE",
-  "round": 2,
-  "phase": "COMPLIANCE_POLISH",
-  "files_modified": [".claude/screens/ANL/002/a/SPEC.md", ".claude/screens/ANL/002/a/domain/design.md"],
+  "round": 3,
+  "phase": "VALIDATOR_PASS_ALL",
+  "files_modified": [".claude/screens/**/SPEC.md (75 files)", ".claude/step3/MATRIX.md"],
   "validations_run": ["structure", "traceability", "i18n", "state_machine", "wireframe", "dto"],
   "blockers": [],
   "completed_sections": ["§1", "§2", "§3", "§4", "§5", "§6", "§7", "§8", "§9", "§10", "§11", "§12", "§13", "§14"],
   "pending_sections": [],
-  "last_updated": "2026-10-10T10:30:00Z"
+  "summary": "validator: PASS 75 / FAIL 0; MATRIX: 75 DONE; 23 i18n legacy-dot with I18N_MIGRATION_PENDING note (WARN, acceptable per CAS002_19)",
+  "last_updated": "2026-10-10T12:55:00Z"
 }

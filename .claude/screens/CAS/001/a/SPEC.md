@@ -12,7 +12,7 @@
 
 ---
 
-## §1. Mục đích (1–2 câu)
+## §1. Mục đích
 
 Xem số dư thực tế và biến động thu/chi theo thời gian — thanh khoản phục vụ quyết định.
 
@@ -28,19 +28,23 @@ Xem số dư thực tế và biến động thu/chi theo thời gian — thanh k
 | SET-CF-01     | Sau cấu hình  | CF-01    |
 | Deep-link     | `?accountId=` | Tab TK   |
 
-## §4. Bố cục (wireframe — SDL-B: Filter + Multi Result + Action)
+## §4. Layout (wireframe)
 
 > **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design).
 
+### 4.1 Pattern Decision
+
 **Pattern:** SDL-B / T2 — Dashboard thanh khoản: filter (loại tiền, kỳ) + multi result (donut + cột + grid GD) + action (Làm mới, Xuất Excel). Phù hợp vì task = lọc + nhiều kết quả trực quan + hành động; không phải master-detail CRUD (SDL-A) hay form cài đặt (SDL-G).
 
-**Zone allocation (full-screen):**
+### 4.2 Zone Allocation
 
 | Zone | ASCII Region | Content | SDL Rule |
 |------|--------------|---------|----------|
 | Z-CMD | Top | Tab tài khoản NH + [+Thêm] | R06 |
 | Z-SUB | Below Z-CMD | KPI strip: Tổng số dư KĐ · DT thuần LK · HS thanh toán nhanh · HS tiền mặt | R07 |
 | Z-WORK | Center | Donut phân bổ + cột Thu/Chi tuần + bộ lọc + grid giao dịch | R09, R18 |
+
+### 4.3 Wireframe
 
 ```
 ┌─ Z-CMD: Tab tài khoản ────────────────────────────────────────────┐
@@ -126,7 +130,7 @@ Xem số dư thực tế và biến động thu/chi theo thời gian — thanh k
 | `SoDuSauGD`               | Số dư sau GD        | Tiền     |    |                 |
 | `NguonSo`                 | Nguồn số            | Badge    |    | Import/Feed     |
 
-## §6. Table · Chart · Đa kỳ
+### 5.1 Table · Chart · Đa kỳ
 
 |                       | Giá trị                          |
 |-----------------------|----------------------------------|
@@ -137,7 +141,13 @@ Xem số dư thực tế và biến động thu/chi theo thời gian — thanh k
 | series_id             | `cf.balance`, `cf.inout.weekly`  |
 | TC-01…05              | N/A snapshot liquidity           |
 
-## §7. Hành động
+### 5.2 Quy tắc & validation
+
+1. Đồng bộ theo lịch DATA/feed; lỗi → banner vàng.
+2. Số dư = khả dụng thanh khoản (không khớp sổ 112 bắt buộc).
+3. TuNgay ≤ DenNgay ≤ hôm nay.
+
+## §6. Hành động
 
 | Nút               | Kết quả             | Quyền    |
 |-------------------|---------------------|----------|
@@ -146,7 +156,7 @@ Xem số dư thực tế và biến động thu/chi theo thời gian — thanh k
 | **Nguồn dữ liệu** | DATA-01 / SET-CF-01 | KTT, QTV |
 | **Xem dự báo**    | → CF-02             | CFO      |
 
-## §8. API / DTO
+## §7. API / Dữ liệu (DTO definitions)
 
 ### 8.1 Query DTO
 
@@ -231,13 +241,11 @@ interface RefreshResult {
 }
 ```
 
-## §9. Quy tắc & validation
+## §8. Empty / Error states
 
-1. Đồng bộ theo lịch DATA/feed; lỗi → banner vàng.
-2. Số dư = khả dụng thanh khoản (không khớp sổ 112 bắt buộc).
-3. TuNgay ≤ DenNgay ≤ hôm nay.
+> *(section được tạo lại trong bước canonicalization — nội dung từ domain/design.md)*
 
-## §10. State Machine
+## §9. State Machine
 
 ```text
 INITIAL ──(mount)──► LOADING ──(GET /cf/position OK)──► LOADED
@@ -262,7 +270,7 @@ LOADING / REFRESHING ──(API lỗi)──► ERROR ──(retry)──► LOA
 | `EXPORTING` | Excel export in-flight | Progress indicator |
 | `ERROR` | API/network failure | Error banner + Retry |
 
-## §11. §36A — Domain Traceability
+## §10. §36A Domain Traceability
 
 > **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
 >
@@ -302,7 +310,7 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **Total: 24 items. Status: PASS (≥10).**
 
-## §12. §36B — Canonical Checklist
+## §11. §36B Canonical Checklist
 
 | # | Item | Status | Evidence |
 |---|------|--------|---------|
@@ -320,7 +328,7 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 | 12 | I18N keys ≥15 with screen prefix | PASS | §14: 30 keys `CAS001_N` |
 | 13 | §14 Liên kết (back links) | PASS | §15 |
 
-## §13. §36D — Damodaran BC Mapping
+## §12. Damodaran BC Mapping
 
 | Screen Item | Damodaran BC | Subdomain | Input Source | Formula |
 |---|---|---|---|---|
@@ -333,7 +341,7 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 > **Note**: CAS-001 maps to Damodaran BC-8 (Cash Flow Statement) for liquidity position and BC-2 (Working Capital) for quick/cash ratios. No investment metrics (XIRR, CAGR, Sharpe) apply.
 
-## §14. I18N Keys
+## §13. I18N keys
 
 | Key | Vietnamese | English |
 |---|---|---|
@@ -370,7 +378,9 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **§14 total: 30 keys. Format: `CAS001_{N}`. vi/en parity: OK. Status: PASS.**
 
-## §15. Liên kết
+> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của CAS-001A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `CAS001_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
+
+## §14. Liên kết
 
 - Parent: [01-phan-he-dong-tien.md](../../01-phan-he-dong-tien.md)
 - DATA-03: [MAIN-DATA-03.md](../MAIN-DATA-03/)

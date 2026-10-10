@@ -358,73 +358,73 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 | Key | Vietnamese | Notes |
 |-----|------------|-------|
-| `pfl002d_tab_title` | Giao dịch | Tab header |
-| `pfl002d_btn_export` | Xuất | Export button |
-| `pfl002d_btn_clear_filters` | Xóa bộ lọc | Clear filters button |
-| `pfl002d_filter_type` | Loại | Filter dropdown |
-| `pfl002d_filter_from` | Từ ngày | Date picker |
-| `pfl002d_filter_to` | Đến ngày | Date picker |
-| `pfl002d_filter_search` | Tìm kiếm | Search input |
-| `pfl002d_col_date` | Ngày | Table column |
-| `pfl002d_col_type` | Loại | Table column |
-| `pfl002d_col_symbol` | Mã | Table column |
-| `pfl002d_col_quantity` | SL | Table column |
-| `pfl002d_col_price` | Giá | Table column |
-| `pfl002d_col_amount` | Tổng | Table column |
-| `pfl002d_col_fee` | Phí | Table column |
-| `pfl002d_col_realized_gain` | Lãi đã thực hiện | Table column (SELL rows) |
-| `pfl002d_col_dividend` | Cổ tức | Table column (DIVIDEND rows) |
-| `pfl002d_col_status` | Trạng thái | Table column |
-| `pfl002d_type_buy` | Mua | Enum badge |
-| `pfl002d_type_sell` | Bán | Enum badge |
-| `pfl002d_type_dividend` | Cổ tức | Enum badge |
-| `pfl002d_type_fee` | Phí | Enum badge |
-| `pfl002d_type_deposit` | Nạp tiền | Enum badge |
-| `pfl002d_type_withdraw` | Rút tiền | Enum badge |
-| `pfl002d_status_pending` | Chờ khớp | Enum badge |
-| `pfl002d_status_completed` | Đã khớp | Enum badge |
-| `pfl002d_status_failed` | Thất bại | Enum badge |
-| `pfl002d_status_cancelled` | Đã hủy | Enum badge |
-| `pfl002d_empty_no_transactions` | Chưa có giao dịch nào | Empty state |
-| `pfl002d_error_load` | Đã xảy ra lỗi khi tải. Thử lại? | Error |
-| `pfl002d_error_export` | Xuất file thất bại. Thử lại? | Export error |
-| `pfl002d_loading` | Đang tải... | Loading |
+| `PFL002D_1` | Giao dịch | Tab header |
+| `PFL002D_2` | Xuất | Export button |
+| `PFL002D_3` | Xóa bộ lọc | Clear filters button |
+| `PFL002D_4` | Loại | Filter dropdown |
+| `PFL002D_5` | Từ ngày | Date picker |
+| `PFL002D_6` | Đến ngày | Date picker |
+| `PFL002D_7` | Tìm kiếm | Search input |
+| `PFL002D_8` | Ngày | Table column |
+| `PFL002D_9` | Loại | Table column |
+| `PFL002D_10` | Mã | Table column |
+| `PFL002D_11` | SL | Table column |
+| `PFL002D_12` | Giá | Table column |
+| `PFL002D_13` | Tổng | Table column |
+| `PFL002D_14` | Phí | Table column |
+| `PFL002D_15` | Lãi đã thực hiện | Table column (SELL rows) |
+| `PFL002D_16` | Cổ tức | Table column (DIVIDEND rows) |
+| `PFL002D_17` | Trạng thái | Table column |
+| `PFL002D_18` | Mua | Enum badge |
+| `PFL002D_19` | Bán | Enum badge |
+| `PFL002D_20` | Cổ tức | Enum badge |
+| `PFL002D_21` | Phí | Enum badge |
+| `PFL002D_22` | Nạp tiền | Enum badge |
+| `PFL002D_23` | Rút tiền | Enum badge |
+| `PFL002D_24` | Chờ khớp | Enum badge |
+| `PFL002D_25` | Đã khớp | Enum badge |
+| `PFL002D_26` | Thất bại | Enum badge |
+| `PFL002D_27` | Đã hủy | Enum badge |
+| `PFL002D_28` | Chưa có giao dịch nào | Empty state |
+| `PFL002D_29` | Đã xảy ra lỗi khi tải. Thử lại? | Error |
+| `PFL002D_30` | Xuất file thất bại. Thử lại? | Export error |
+| `PFL002D_31` | Đang tải... | Loading |
 
 ### en.json
 
 | Key | English | Notes |
 |-----|---------|-------|
-| `pfl002d_tab_title` | Transactions | Tab header |
-| `pfl002d_btn_export` | Export | Export button |
-| `pfl002d_btn_clear_filters` | Clear Filters | Clear filters button |
-| `pfl002d_filter_type` | Type | Filter dropdown |
-| `pfl002d_filter_from` | From Date | Date picker |
-| `pfl002d_filter_to` | To Date | Date picker |
-| `pfl002d_filter_search` | Search | Search input |
-| `pfl002d_col_date` | Date | Table column |
-| `pfl002d_col_type` | Type | Table column |
-| `pfl002d_col_symbol` | Symbol | Table column |
-| `pfl002d_col_quantity` | Qty | Table column |
-| `pfl002d_col_price` | Price | Table column |
-| `pfl002d_col_amount` | Amount | Table column |
-| `pfl002d_col_fee` | Fee | Table column |
-| `pfl002d_col_realized_gain` | Realized Gain | Table column (SELL rows) |
-| `pfl002d_col_dividend` | Dividend | Table column (DIVIDEND rows) |
-| `pfl002d_col_status` | Status | Table column |
-| `pfl002d_type_buy` | Buy | Enum badge |
-| `pfl002d_type_sell` | Sell | Enum badge |
-| `pfl002d_type_dividend` | Dividend | Enum badge |
-| `pfl002d_type_fee` | Fee | Enum badge |
-| `pfl002d_type_deposit` | Deposit | Enum badge |
-| `pfl002d_type_withdraw` | Withdraw | Enum badge |
-| `pfl002d_status_pending` | Pending | Enum badge |
-| `pfl002d_status_completed` | Completed | Enum badge |
-| `pfl002d_status_failed` | Failed | Enum badge |
-| `pfl002d_status_cancelled` | Cancelled | Enum badge |
-| `pfl002d_empty_no_transactions` | No transactions yet | Empty state |
-| `pfl002d_error_load` | Failed to load. Retry? | Error |
-| `pfl002d_error_export` | Export failed. Retry? | Export error |
-| `pfl002d_loading` | Loading... | Loading |
+| `PFL002D_1` | Transactions | Tab header |
+| `PFL002D_2` | Export | Export button |
+| `PFL002D_3` | Clear Filters | Clear filters button |
+| `PFL002D_4` | Type | Filter dropdown |
+| `PFL002D_5` | From Date | Date picker |
+| `PFL002D_6` | To Date | Date picker |
+| `PFL002D_7` | Search | Search input |
+| `PFL002D_8` | Date | Table column |
+| `PFL002D_9` | Type | Table column |
+| `PFL002D_10` | Symbol | Table column |
+| `PFL002D_11` | Qty | Table column |
+| `PFL002D_12` | Price | Table column |
+| `PFL002D_13` | Amount | Table column |
+| `PFL002D_14` | Fee | Table column |
+| `PFL002D_15` | Realized Gain | Table column (SELL rows) |
+| `PFL002D_16` | Dividend | Table column (DIVIDEND rows) |
+| `PFL002D_17` | Status | Table column |
+| `PFL002D_18` | Buy | Enum badge |
+| `PFL002D_19` | Sell | Enum badge |
+| `PFL002D_20` | Dividend | Enum badge |
+| `PFL002D_21` | Fee | Enum badge |
+| `PFL002D_22` | Deposit | Enum badge |
+| `PFL002D_23` | Withdraw | Enum badge |
+| `PFL002D_24` | Pending | Enum badge |
+| `PFL002D_25` | Completed | Enum badge |
+| `PFL002D_26` | Failed | Enum badge |
+| `PFL002D_27` | Cancelled | Enum badge |
+| `PFL002D_28` | No transactions yet | Empty state |
+| `PFL002D_29` | Failed to load. Retry? | Error |
+| `PFL002D_30` | Export failed. Retry? | Export error |
+| `PFL002D_31` | Loading... | Loading |
 
 **Total: 31 I18N keys (vi/en paired). Target: >= 15. Status: PASS.**
 

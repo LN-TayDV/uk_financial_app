@@ -342,71 +342,71 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 | Key | Vietnamese | Notes |
 |-----|------------|-------|
-| `sec002b_chart_title` | Biểu đồ giá | Tab title |
-| `sec002b_chart_type_label` | Loại biểu đồ | Chart type label |
-| `sec002b_chart_type_line` | Đường | Chart type button |
-| `sec002b_chart_type_candle` | Nến | Chart type button |
-| `sec002b_chart_type_bar` | Cột | Chart type button |
-| `sec002b_period_label` | Kỳ | Period label |
-| `sec002b_period_1d` | 1 ngày | Period button |
-| `sec002b_period_1w` | 1 tuần | Period button |
-| `sec002b_period_1m` | 1 tháng | Period button |
-| `sec002b_period_3m` | 3 tháng | Period button |
-| `sec002b_period_6m` | 6 tháng | Period button |
-| `sec002b_period_1y` | 1 năm | Period button |
-| `sec002b_period_all` | Tất cả | Period button |
-| `sec002b_volume_toggle` | Khối lượng | Volume toggle |
-| `sec002b_volume_axis` | Khối lượng | Volume axis label |
-| `sec002b_tooltip_ohlcv` | Ngày \| Mở \| Cao \| Thấp \| Đóng \| KLGD | Hover tooltip |
-| `sec002b_adjusted_close` | Giá điều chỉnh | Adjusted close (LINE series) |
-| `sec002b_zoom` | Phóng to/thu nhỏ | Zoom control |
-| `sec002b_loading` | Đang tải... | Loading |
-| `sec002b_empty` | Không có dữ liệu giá cho kỳ này | Empty state |
-| `sec002b_error` | Đã xảy ra lỗi | Error state |
-| `sec002b_retry` | Thử lại | Retry button |
-| `sec002b_interval_1d` | 1 ngày, 5 phút | Interval info |
-| `sec002b_interval_1w` | 1 tuần, 30 phút | Interval info |
-| `sec002b_interval_1m` | 1 tháng, ngày | Interval info |
-| `sec002b_interval_3m` | 3 tháng, ngày | Interval info |
-| `sec002b_interval_6m` | 6 tháng, ngày | Interval info |
-| `sec002b_interval_1y` | 1 năm, ngày | Interval info |
-| `sec002b_interval_all` | Toàn bộ lịch sử, tuần | Interval info |
+| `SEC002B_1` | Biểu đồ giá | Tab title |
+| `SEC002B_2` | Loại biểu đồ | Chart type label |
+| `SEC002B_3` | Đường | Chart type button |
+| `SEC002B_4` | Nến | Chart type button |
+| `SEC002B_5` | Cột | Chart type button |
+| `SEC002B_6` | Kỳ | Period label |
+| `SEC002B_7` | 1 ngày | Period button |
+| `SEC002B_8` | 1 tuần | Period button |
+| `SEC002B_9` | 1 tháng | Period button |
+| `SEC002B_10` | 3 tháng | Period button |
+| `SEC002B_11` | 6 tháng | Period button |
+| `SEC002B_12` | 1 năm | Period button |
+| `SEC002B_13` | Tất cả | Period button |
+| `SEC002B_14` | Khối lượng | Volume toggle |
+| `SEC002B_15` | Khối lượng | Volume axis label |
+| `SEC002B_16` | Ngày \| Mở \| Cao \| Thấp \| Đóng \| KLGD | Hover tooltip |
+| `SEC002B_17` | Giá điều chỉnh | Adjusted close (LINE series) |
+| `SEC002B_18` | Phóng to/thu nhỏ | Zoom control |
+| `SEC002B_19` | Đang tải... | Loading |
+| `SEC002B_20` | Không có dữ liệu giá cho kỳ này | Empty state |
+| `SEC002B_21` | Đã xảy ra lỗi | Error state |
+| `SEC002B_22` | Thử lại | Retry button |
+| `SEC002B_23` | 1 ngày, 5 phút | Interval info |
+| `SEC002B_24` | 1 tuần, 30 phút | Interval info |
+| `SEC002B_25` | 1 tháng, ngày | Interval info |
+| `SEC002B_26` | 3 tháng, ngày | Interval info |
+| `SEC002B_27` | 6 tháng, ngày | Interval info |
+| `SEC002B_28` | 1 năm, ngày | Interval info |
+| `SEC002B_29` | Toàn bộ lịch sử, tuần | Interval info |
 
 ### en.json
 
 | Key | English | Notes |
 |-----|---------|-------|
-| `sec002b_chart_title` | Price Chart | Tab title |
-| `sec002b_chart_type_label` | Chart Type | Chart type label |
-| `sec002b_chart_type_line` | Line | Chart type button |
-| `sec002b_chart_type_candle` | Candle | Chart type button |
-| `sec002b_chart_type_bar` | Bar | Chart type button |
-| `sec002b_period_label` | Period | Period label |
-| `sec002b_period_1d` | 1 Day | Period button |
-| `sec002b_period_1w` | 1 Week | Period button |
-| `sec002b_period_1m` | 1 Month | Period button |
-| `sec002b_period_3m` | 3 Months | Period button |
-| `sec002b_period_6m` | 6 Months | Period button |
-| `sec002b_period_1y` | 1 Year | Period button |
-| `sec002b_period_all` | All | Period button |
-| `sec002b_volume_toggle` | Volume | Volume toggle |
-| `sec002b_volume_axis` | Volume | Volume axis label |
-| `sec002b_tooltip_ohlcv` | Date \| Open \| High \| Low \| Close \| Volume | Hover tooltip |
-| `sec002b_adjusted_close` | Adjusted Close | Adjusted close (LINE series) |
-| `sec002b_zoom` | Zoom | Zoom control |
-| `sec002b_loading` | Loading... | Loading |
-| `sec002b_empty` | No price data for this period | Empty state |
-| `sec002b_error` | Error occurred | Error state |
-| `sec002b_retry` | Retry | Retry button |
-| `sec002b_interval_1d` | 1 day, 5 min | Interval info |
-| `sec002b_interval_1w` | 1 week, 30 min | Interval info |
-| `sec002b_interval_1m` | 1 month, daily | Interval info |
-| `sec002b_interval_3m` | 3 months, daily | Interval info |
-| `sec002b_interval_6m` | 6 months, daily | Interval info |
-| `sec002b_interval_1y` | 1 year, daily | Interval info |
-| `sec002b_interval_all` | Full history, weekly | Interval info |
+| `SEC002B_1` | Price Chart | Tab title |
+| `SEC002B_2` | Chart Type | Chart type label |
+| `SEC002B_3` | Line | Chart type button |
+| `SEC002B_4` | Candle | Chart type button |
+| `SEC002B_5` | Bar | Chart type button |
+| `SEC002B_6` | Period | Period label |
+| `SEC002B_7` | 1 Day | Period button |
+| `SEC002B_8` | 1 Week | Period button |
+| `SEC002B_9` | 1 Month | Period button |
+| `SEC002B_10` | 3 Months | Period button |
+| `SEC002B_11` | 6 Months | Period button |
+| `SEC002B_12` | 1 Year | Period button |
+| `SEC002B_13` | All | Period button |
+| `SEC002B_14` | Volume | Volume toggle |
+| `SEC002B_15` | Volume | Volume axis label |
+| `SEC002B_16` | Date \| Open \| High \| Low \| Close \| Volume | Hover tooltip |
+| `SEC002B_17` | Adjusted Close | Adjusted close (LINE series) |
+| `SEC002B_18` | Zoom | Zoom control |
+| `SEC002B_19` | Loading... | Loading |
+| `SEC002B_20` | No price data for this period | Empty state |
+| `SEC002B_21` | Error occurred | Error state |
+| `SEC002B_22` | Retry | Retry button |
+| `SEC002B_23` | 1 day, 5 min | Interval info |
+| `SEC002B_24` | 1 week, 30 min | Interval info |
+| `SEC002B_25` | 1 month, daily | Interval info |
+| `SEC002B_26` | 3 months, daily | Interval info |
+| `SEC002B_27` | 6 months, daily | Interval info |
+| `SEC002B_28` | 1 year, daily | Interval info |
+| `SEC002B_29` | Full history, weekly | Interval info |
 
-**Total: 29 I18N keys (vi/en paired, identical key sets — duplicate `sec002b_period_all` removed). Target: >= 15. Status: PASS.**
+**Total: 29 I18N keys (vi/en paired, identical key sets — duplicate `SEC002B_13` removed). Target: >= 15. Status: PASS.**
 
 ---
 

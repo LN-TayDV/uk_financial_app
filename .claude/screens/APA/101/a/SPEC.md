@@ -13,7 +13,7 @@
 
 ---
 
-## §1. Mục đích (1–2 câu)
+## §1. Mục đích
 
 **Để cấu hình hạn mức tín dụng, kỳ hạn thanh toán và ngưỡng cảnh báo cho từng đối tác** — phục vụ APAR analytics (aging, utilization, warning) và tuân thủ chính sách tài chính.
 
@@ -30,9 +30,21 @@
 | APAR settings   | —         | APA-101 (tab 1)   |
 | APAR-001 warning | Banner   | APA-101, sửa partner |
 
-## §4. Bố cục (wireframe — SDL-A: Master-Detail CRUD)
+## §4. Layout (wireframe)
 
 > **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Chọn pattern phù hợp từ §VII (SDL-A…I) dựa trên task.
+
+### 4.1 Pattern Decision
+
+**Pattern:** wireframe — SDL pattern per SCREEN_DESIGN_LANGUAGE.md (SoT duy nhất cho UI design). Xem domain/design.md §1.
+
+### 4.2 Zone Allocation
+
+| Zone | Slots |
+|---|---|
+| Z-CMD | tabCreditLimits, tabAgingStandard |
+
+### 4.3 Wireframe
 
 ```
 ┌─ Tab: [Hạn mức đối tác] [Chuẩn Aging] ─────────────────────────────────────────┐
@@ -169,13 +181,35 @@
 type PartnerType = 'CUSTOMER' | 'SUPPLIER';
 ```
 
-## §6. Table · Đa kỳ
+### 5.5 Table · Đa kỳ
 
 - **Primary table:** Danh sách đối tác — D2 density, sortable columns
 - **No multi-period** — đây là configuration master, không phải report
 - **Aging table:** Readonly reference, shared with APAR-001/APAR-002
 
-## §7. API / DTO
+### 5.6 Quy tắc & Validation
+
+| BR | Rule | UI behavior |
+|---|---|---|
+| BR-101-01 | `creditLimit > 0` | Block save, show error |
+| BR-101-02 | `paymentDays ∈ [1, 365]` | Block save, show error |
+| BR-101-03 | `earlyDiscountRate ∈ [0, 100]` | Block save, show error |
+| BR-101-04 | `warningPct ∈ [50, 100]` | Block save, show error |
+| BR-101-05 | `name` unique per `companyId + partnerType` | Block save, show error |
+
+## §6. Hành động
+
+| Nút | Location | Use Case | Behavior |
+|---|---|---|---|
+| Thêm đối tác | fn-area | UC-02 Add | Toggle form card, clear fields, set title "Thêm đối tác" |
+| Import master | fn-area | UC-03 Import | Navigate to import flow (P1) |
+| Sửa | Table row | UC-04 Edit | Toggle form card, populate fields from row, set title "Sửa đối tác" |
+| Lưu | Form action-bar | UC-02/UC-04 | POST/PUT, refresh list, clear form, show success |
+| Hủy | Form action-bar | UC-04 Cancel | Clear form, hide card |
+| Tab: Hạn mức đối tác | Tab strip | UC-01 List | Show primary tab |
+| Tab: Chuẩn Aging | Tab strip | UC-05 View Aging | Show aging reference table |
+
+## §7. API / Dữ liệu (DTO definitions)
 
 ### 7.1 Request DTO
 
@@ -247,29 +281,40 @@ interface AgingBucketDto {
 // PD90P    — Qua hạn trên 90 ngày (91, -1)
 ```
 
-## §8. Actions
+## §8. Empty / Error states
 
-| Nút | Location | Use Case | Behavior |
-|---|---|---|---|
-| Thêm đối tác | fn-area | UC-02 Add | Toggle form card, clear fields, set title "Thêm đối tác" |
-| Import master | fn-area | UC-03 Import | Navigate to import flow (P1) |
-| Sửa | Table row | UC-04 Edit | Toggle form card, populate fields from row, set title "Sửa đối tác" |
-| Lưu | Form action-bar | UC-02/UC-04 | POST/PUT, refresh list, clear form, show success |
-| Hủy | Form action-bar | UC-04 Cancel | Clear form, hide card |
-| Tab: Hạn mức đối tác | Tab strip | UC-01 List | Show primary tab |
-| Tab: Chuẩn Aging | Tab strip | UC-05 View Aging | Show aging reference table |
-
-## §9. Quy tắc & Validation (per domain/design.md)
-
-| BR | Rule | UI behavior |
+| State | Điều kiện | UI |
 |---|---|---|
-| BR-101-01 | `creditLimit > 0` | Block save, show error |
-| BR-101-02 | `paymentDays ∈ [1, 365]` | Block save, show error |
-| BR-101-03 | `earlyDiscountRate ∈ [0, 100]` | Block save, show error |
-| BR-101-04 | `warningPct ∈ [50, 100]` | Block save, show error |
-| BR-101-05 | `name` unique per `companyId + partnerType` | Block save, show error |
+| `EMPTY` | No partners yet | Empty state: "Chưa có đối tác nào" |
+| `ERROR` | API failure | Error banner + retry button |
+| `FORM_ERROR` | Validation failure | Error messages on form fields |
 
-## §10. §36A — Domain Traceability
+> **Source:** domain/design.md §7 Domain State (LOCKED scenario) — chỉ liệt kê các state EMPTY/ERROR tại đây; full state machine xem §9.
+
+## §9. State Machine
+
+```
+INITIAL ─[mount]─→ LOADING ─[data success]─→ LOADED
+LOADING ─[error]─→ ERROR ─[retry]─→ LOADING
+LOADED ─[Thêm / Sửa]─→ FORM_OPEN ─[submit]─→ FORM_SUBMITTING ─[success]─→ LOADED
+FORM_SUBMITTING ─[validation failure]─→ FORM_ERROR ─[fix & resubmit]─→ FORM_SUBMITTING
+LOADED ─[no records yet]─→ EMPTY ─[Thêm]─→ FORM_OPEN
+```
+
+| State | Trigger | UI Effect |
+|---|---|---|
+| `INITIAL` | Screen load | Skeleton loaders for table + form |
+| `LOADING` | Data request in-flight | Table skeleton + form hidden |
+| `LOADED` | Partner list received | Full table + optional form |
+| `EMPTY` | No partners yet | Empty state: "Chưa có đối tác nào" |
+| `ERROR` | API failure | Error banner + retry button |
+| `FORM_OPEN` | Click "Thêm đối tác" or "Sửa" | Form card shown |
+| `FORM_SUBMITTING` | Form submit in-flight | Form buttons disabled |
+| `FORM_ERROR` | Validation failure | Error messages on form fields |
+
+> **Source:** domain/design.md §7 Domain State (LOCKED scenario) — 8 states, không invent state.
+
+## §10. §36A Domain Traceability
 
 > **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
 >
@@ -311,7 +356,7 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **Total: 26 items. Target: ≥10. Status: PASS.**
 
-## §11. §36B — Canonical Checklist
+## §11. §36B Canonical Checklist
 
 | # | Criterion | Status |
 |---|---|---|
@@ -329,7 +374,7 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 | 12 | Layout wireframe present | PASS (§4 with zones) |
 | 13 | API endpoints present with DTO references | PASS (§7) |
 
-## §12. §36D — Damodaran BC Mapping
+## §12. Damodaran BC Mapping
 
 | Screen Item | Damodaran BC | Subdomain | Input Source | Formula |
 |---|---|---|---|---|
@@ -341,7 +386,7 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 > **Note**: APA-101 is a configuration master for credit limits and payment terms. It feeds APA-001 (AR Aging) and APA-002 (AP Aging) for utilization warnings, DSO/DPO calculations, and early payment discount modeling. Primary Damodaran BC: BC-2 (Working Capital) and BC-14 (Dividend Policy / Cost of Capital).
 
-## §13. I18N Keys
+## §13. I18N keys
 
 | Key | Vietnamese | English |
 |---|---|---|
@@ -374,6 +419,8 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 | APA101_27 | Không thể tải dữ liệu. | Failed to Load Data |
 
 **§13 total: 27 keys. Format: `APA101_{N}`. vi/en parity: OK. Status: PASS.**
+
+> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của APA-101A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `APA101_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
 
 ## §14. Liên kết
 

@@ -33,15 +33,19 @@ Dupont**.
 
 > **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design).
 
-**Pattern:** SDL-A / T1 — Thư viện công thức: list master (grid # | Tên | Nhóm | Trạng thái | Phiên bản) + detail panel (Biểu thức | Mô tả | Biến đầu vào | Ví dụ số). Phù hợp vì task = chọn 1 công thức từ catalog rồi xem/tính chi tiết; không phải filter + multi result (SDL-B) hay form soạn thảo (SDL-G).
+### 4.1 Pattern Decision
 
-**Zone allocation (full-screen):**
+SDL-A / T1 — Thư viện công thức: list master (grid # | Tên | Nhóm | Trạng thái | Phiên bản) + detail panel (Biểu thức | Mô tả | Biến đầu vào | Ví dụ số). Phù hợp vì task = chọn 1 công thức từ catalog rồi xem/tính chi tiết; không phải filter + multi result (SDL-B) hay form soạn thảo (SDL-G).
+
+### 4.2 Zone Allocation
 
 | Zone | ASCII Region | Content | SDL Rule |
 |------|--------------|---------|----------|
 | Z-CMD | Top | [NAV] + tiêu đề + [SEC Nhân bản] [SEC Đóng băng] | R06 |
 | Z-SUB | Below Z-CMD | {Tabs} nhóm Ross + search + status filter | R07, R08 |
 | Z-WORK | Center | Grid catalog + Panel chi tiết (select row) | R09, R18 |
+
+### 4.3 Wireframe
 
 ```
 ┌─ Z-CMD ────────────────────────────────────────────────────────────────┐
@@ -62,7 +66,7 @@ Dupont**.
 └───────────────────────────────────────────────────────────────────────┘
 ```
 
-**Slot sheet:**
+### 4.4 Slot Sheet
 
 | Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
 |------|------|-------|----------|------------------|-------------|
@@ -82,7 +86,7 @@ Dupont**.
 | cloneBtn | Z-CMD | [SEC] | — | S | QTV; DEPRECATED → disabled |
 | deprecateBtn | Z-CMD | [SEC] | — | S | QTV; gated: selected + confirm |
 
-**Binding sheet:**
+### 4.5 Binding Sheet
 
 | Slot | Event | App Operation | Domain Operation | Next UI State | Message |
 |------|-------|---------------|------------------|---------------|---------|
@@ -96,7 +100,11 @@ Dupont**.
 | cloneBtn | click | navigate | CreateFormulaCommand (FRM-002) | → FRM-002 | — |
 | deprecateBtn | click | deprecate | DeprecateCommand | DEPRECATING → LOADED | — |
 
-**ALGO Mapping in Wireframe:**
+### 4.6 Exceptions
+
+Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
+
+### 4.7 ALGO Mapping in Wireframe
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
@@ -305,63 +313,65 @@ interface DeprecateCommand {
 
 | Key | Vietnamese | Notes |
 |-----|------------|-------|
-| `frm001_screen_title` | Thư viện Công thức | Header |
-| `frm001_tab_danh_muc` | Danh mục | Tab |
-| `frm001_tab_bctc_ross` | BCTC & Ross | Tab |
-| `frm001_tab_rui_ro_von` | Rủi ro & vốn | Tab |
-| `frm001_tab_tang_truong` | Tăng trưởng | Tab |
-| `frm001_tab_lo_trinh` | Lộ trình | Tab |
-| `frm001_search_placeholder` | Tìm kiếm mã hoặc tên... | Search |
-| `frm001_filter_status` | Lọc trạng thái | Filter |
-| `frm001_col_ma` | Mã | Grid column |
-| `frm001_col_ten` | Tên | Grid column |
-| `frm001_col_nhom` | Nhóm | Grid column |
-| `frm001_col_trang_thai` | Trạng thái | Grid column |
-| `frm001_col_phien_ban` | Phiên bản | Grid column |
-| `frm001_btn_xem` | Xem | Action button |
-| `frm001_btn_tinh` | Tính | Action button |
-| `frm001_btn_nhan_ban` | Nhân bản | Secondary button |
-| `frm001_btn_dong_bang` | Đóng băng | Secondary button |
-| `frm001_detail_bieu_thuc` | Biểu thức | Panel |
-| `frm001_detail_mo_ta` | Mô tả | Panel |
-| `frm001_detail_bien_dau_vao` | Biến đầu vào | Panel |
-| `frm001_detail_vi_du_so` | Ví dụ số | Panel |
-| `frm001_empty_no_result` | Không tìm thấy công thức | Empty state |
-| `frm001_error_evaluate` | Không thể tính — kiểm tra biến đầu vào | Error |
-| `frm001_loading` | Đang tải... | Loading |
-| `frm001_evaluating` | Đang tính... | Evaluating |
+| `FRM001_1` | Thư viện Công thức | Header |
+| `FRM001_2` | Danh mục | Tab |
+| `FRM001_3` | BCTC & Ross | Tab |
+| `FRM001_4` | Rủi ro & vốn | Tab |
+| `FRM001_5` | Tăng trưởng | Tab |
+| `FRM001_6` | Lộ trình | Tab |
+| `FRM001_7` | Tìm kiếm mã hoặc tên... | Search |
+| `FRM001_8` | Lọc trạng thái | Filter |
+| `FRM001_9` | Mã | Grid column |
+| `FRM001_10` | Tên | Grid column |
+| `FRM001_11` | Nhóm | Grid column |
+| `FRM001_12` | Trạng thái | Grid column |
+| `FRM001_13` | Phiên bản | Grid column |
+| `FRM001_14` | Xem | Action button |
+| `FRM001_15` | Tính | Action button |
+| `FRM001_16` | Nhân bản | Secondary button |
+| `FRM001_17` | Đóng băng | Secondary button |
+| `FRM001_18` | Biểu thức | Panel |
+| `FRM001_19` | Mô tả | Panel |
+| `FRM001_20` | Biến đầu vào | Panel |
+| `FRM001_21` | Ví dụ số | Panel |
+| `FRM001_22` | Không tìm thấy công thức | Empty state |
+| `FRM001_23` | Không thể tính — kiểm tra biến đầu vào | Error |
+| `FRM001_24` | Đang tải... | Loading |
+| `FRM001_25` | Đang tính... | Evaluating |
 
 ### en.json
 
 | Key | English | Notes |
 |-----|---------|-------|
-| `frm001_screen_title` | Formula Library | Header |
-| `frm001_tab_danh_muc` | Catalog | Tab |
-| `frm001_tab_bctc_ross` | BCTC & Ross | Tab |
-| `frm001_tab_rui_ro_von` | Risk & Capital | Tab |
-| `frm001_tab_tang_truong` | Growth | Tab |
-| `frm001_tab_lo_trinh` | Dependency | Tab |
-| `frm001_search_placeholder` | Search code or name... | Search |
-| `frm001_filter_status` | Filter status | Filter |
-| `frm001_col_ma` | Code | Grid column |
-| `frm001_col_ten` | Name | Grid column |
-| `frm001_col_nhom` | Group | Grid column |
-| `frm001_col_trang_thai` | Status | Grid column |
-| `frm001_col_phien_ban` | Version | Grid column |
-| `frm001_btn_xem` | View | Action button |
-| `frm001_btn_tinh` | Evaluate | Action button |
-| `frm001_btn_nhan_ban` | Clone | Secondary button |
-| `frm001_btn_dong_bang` | Deprecate | Secondary button |
-| `frm001_detail_bieu_thuc` | Expression | Panel |
-| `frm001_detail_mo_ta` | Description | Panel |
-| `frm001_detail_bien_dau_vao` | Input Variables | Panel |
-| `frm001_detail_vi_du_so` | Example Value | Panel |
-| `frm001_empty_no_result` | No formulas found | Empty state |
-| `frm001_error_evaluate` | Cannot evaluate — check input variables | Error |
-| `frm001_loading` | Loading... | Loading |
-| `frm001_evaluating` | Evaluating... | Evaluating |
+| `FRM001_1` | Formula Library | Header |
+| `FRM001_2` | Catalog | Tab |
+| `FRM001_3` | BCTC & Ross | Tab |
+| `FRM001_4` | Risk & Capital | Tab |
+| `FRM001_5` | Growth | Tab |
+| `FRM001_6` | Dependency | Tab |
+| `FRM001_7` | Search code or name... | Search |
+| `FRM001_8` | Filter status | Filter |
+| `FRM001_9` | Code | Grid column |
+| `FRM001_10` | Name | Grid column |
+| `FRM001_11` | Group | Grid column |
+| `FRM001_12` | Status | Grid column |
+| `FRM001_13` | Version | Grid column |
+| `FRM001_14` | View | Action button |
+| `FRM001_15` | Evaluate | Action button |
+| `FRM001_16` | Clone | Secondary button |
+| `FRM001_17` | Deprecate | Secondary button |
+| `FRM001_18` | Expression | Panel |
+| `FRM001_19` | Description | Panel |
+| `FRM001_20` | Input Variables | Panel |
+| `FRM001_21` | Example Value | Panel |
+| `FRM001_22` | No formulas found | Empty state |
+| `FRM001_23` | Cannot evaluate — check input variables | Error |
+| `FRM001_24` | Loading... | Loading |
+| `FRM001_25` | Evaluating... | Evaluating |
 
 **Total: 25 I18N keys (vi/en paired). Target: >= 15. Status: PASS.**
+
+> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của FRM-001A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `FRM001_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
 
 ## 14. Liên kết
 

@@ -12,34 +12,38 @@
 
 ---
 
-## 1. Mục đích (1–2 câu)
+## §1. Mục đích
 
 Nạp đồng bộ nhiều `periodId` cùng lúc (BCTC bắt buộc) — nền tảng cho CFO/TS RANGE và spine không lỗ kỳ.
 
-## 2. User story
+## §2. User story
 
 > Là **KTT**, tôi muốn **upload một file Excel nhiều quý BCTC**, để **phân tích Dupont 8 quý và TS Hub không thiếu cột
 giữa dải**.
 
-## 3. Điều kiện vào / Deep-link
+## §3. Điều kiện vào / Deep-link
 
 | Từ      | Điều kiện               | Đến tiếp            |
 |---------|-------------------------|---------------------|
 | DATA-01 | Banner lỗ kỳ / TS thiếu | DATA-06             |
 | CFO/TS  | Thiếu kỳ giữa dải       | DATA-06 prefill dải |
 
-## 4. Bố cục (wireframe — SDL-B: Filter + Multi Result + Action)
+## §4. Layout (wireframe)
 
 > **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design).
 
-**Pattern:** SDL-B / T2 — Bulk history load: filter (Nguồn + Grain đích + Dải spine) + multi result (Preview ma trận kỳ×field) + action (Tải mẫu đa kỳ, Upload, Publish nháp từng kỳ đạt, Publish tất cả OK, Tạo lỗ kỳ trống). Phù hợp vì task = lọc nguồn/grain/dải + kết quả preview matrix + hành động bulk; không phải master-detail (SDL-A) hay form cài đặt (SDL-G).
+### 4.1 Pattern Decision
 
-**Zone allocation (full-screen):**
+SDL-B / T2 — Bulk history load: filter (Nguồn + Grain đích + Dải spine) + multi result (Preview ma trận kỳ×field) + action (Tải mẫu đa kỳ, Upload, Publish nháp từng kỳ đạt, Publish tất cả OK, Tạo lỗ kỳ trống). Phù hợp vì task = lọc nguồn/grain/dải + kết quả preview matrix + hành động bulk; không phải master-detail (SDL-A) hay form cài đặt (SDL-G).
+
+### 4.2 Zone Allocation
 
 | Zone | ASCII Region | Content | SDL Rule |
 |------|--------------|---------|----------|
 | Z-CMD | Top | Nguồn selector + Grain radio (M/Q/Y) + Dải spine + [Tải mẫu đa kỳ] [Upload] [Preview ma trận kỳ×field] | R06 |
 | Z-WORK | Center | Preview ma trận kỳ×field (Kỳ | DT | LNST | TS | VCSH | … | Validate | Trùng version?) | R09, R18 |
+
+### 4.3 Wireframe
 
 ```
 ┌─ Z-CMD: Nguồn: [File Excel đa sheet / JSON periods[] / API kéo dải] ────────────────┐
@@ -55,7 +59,7 @@ giữa dải**.
 └──────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-**Slot sheet:**
+### 4.4 Slot Sheet
 
 | Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
 |------|------|-------|----------|------------------|-------------|
@@ -75,7 +79,7 @@ giữa dải**.
 | trungVersion | Z-WORK | column badge | — | M | Trùng CERT → chặn (quy tắc 9.5) |
 | ghiDeNhap | Z-WORK | column checkbox | — | S | chỉ nháp |
 
-**Binding sheet:**
+### 4.5 Binding Sheet
 
 | Slot | Event | App Operation | Domain Operation | Next UI State | Message |
 |------|-------|---------------|------------------|---------------|---------|
@@ -89,7 +93,11 @@ giữa dải**.
 | publishAllBtn | click | bulk publish | POST /data/bulk/publish | PUBLISHING → LOADED | DAT006_8 |
 | createGapBtn | click | flag gaps | — | LOADED (spine gap flag) | DAT006_9 |
 
-**ALGO Mapping in Wireframe:**
+### 4.6 Exceptions
+
+Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
+
+### 4.7 ALGO Mapping in Wireframe
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
@@ -99,7 +107,7 @@ giữa dải**.
 | trungVersion | — | `BulkErrorDTO` (H-05 trùng CERT) |
 | batchHistory (tab) | — | `BulkHistoryDTO[]` |
 
-## 5. Trường & control
+## §5. Trường & control
 
 | Mã               | Nhãn VN            | Kiểu     | BB | Nguồn / Ghi chú    |
 |------------------|--------------------|----------|:--:|--------------------|
@@ -111,7 +119,7 @@ giữa dải**.
 | `TrungVersion`   | Trùng CERT?        | Badge    |    | H-05               |
 | `GhiDeNhap`      | Ghi đè nháp        | Checkbox |    |                    |
 
-## 6. Table · Chart · Đa kỳ
+### 5.1 Table · Chart · Đa kỳ
 
 |                       | Giá trị                         |
 |-----------------------|---------------------------------|
@@ -122,7 +130,25 @@ giữa dải**.
 | series_id             | N/A                             |
 | TC-01…05              | Có — gap flag H-04              |
 
-## 7. API / DTO
+### 5.2 Quy tắc & validation
+
+1. H-01: mỗi `periods[]` = batch con hoặc child period.
+2. H-02: CERT theo từng kỳ — bulk ≠ bulk certify.
+3. H-03: dải max SET-TS-02.
+4. H-04: kỳ trống → flag `gap`.
+5. H-05: trùng periodId đã CERT → chặn; cần GOV reopen.
+
+## §6. Hành động
+
+| Nút                          | Kết quả             | Quyền    |
+|------------------------------|---------------------|----------|
+| **Tải mẫu đa kỳ**            | Download template   | KTT      |
+| **Upload**                   | Parse + preview     | KTT, QTV |
+| **Publish nháp từng kỳ đạt** | Partial publish     | KTT      |
+| **Publish tất cả OK**        | Bulk draft          | KTT      |
+| **Tạo lỗ kỳ trống**          | Flag gap trên spine | KTT      |
+
+## §7. API / Dữ liệu (DTO definitions)
 
 | Method | Resource                     | DTO                                        |
 |--------|------------------------------|--------------------------------------------|
@@ -215,25 +241,15 @@ interface BulkErrorDTO {
 | `BatchStatus`| `SUCCESS` (Thành công), `PARTIAL` (Một phần), `FAILED` (Thất bại) |
 | `RowStatus`  | `OK` (OK), `ERROR` (Lỗi), `SKIP` (Bỏ qua), `GAP` (Trống) |
 
-## 8. Hành động
+## §8. Empty / Error states
 
-| Nút                          | Kết quả             | Quyền    |
-|------------------------------|---------------------|----------|
-| **Tải mẫu đa kỳ**            | Download template   | KTT      |
-| **Upload**                   | Parse + preview     | KTT, QTV |
-| **Publish nháp từng kỳ đạt** | Partial publish     | KTT      |
-| **Publish tất cả OK**        | Bulk draft          | KTT      |
-| **Tạo lỗ kỳ trống**          | Flag gap trên spine | KTT      |
+| State            | Copy VN                                 |
+|------------------|-----------------------------------------|
+| File sai schema  | *"Không đọc được periods[] — xem mẫu."* |
+| Toàn bộ kỳ lỗi   | *"Không có kỳ nào đạt validate."*       |
+| CERT chặn ghi đè | *"Kỳ {id} đã chốt — mở lại GOV trước."* |
 
-## 9. Quy tắc & validation
-
-1. H-01: mỗi `periods[]` = batch con hoặc child period.
-2. H-02: CERT theo từng kỳ — bulk ≠ bulk certify.
-3. H-03: dải max SET-TS-02.
-4. H-04: kỳ trống → flag `gap`.
-5. H-05: trùng periodId đã CERT → chặn; cần GOV reopen.
-
-## 9. State Machine
+## §9. State Machine
 
 ```text
 INITIAL ──(mount)──► LOADING ──(GET /data/bulk/history OK)──► LOADED
@@ -260,7 +276,7 @@ UPLOADING / PUBLISHING ──(lỗi)──► ERROR ──(retry)──► LOADI
 
 Schema bulk: IMPORT-SCHEMAS `periods[]`.
 
-## §36A — Domain Traceability
+## §10. §36A Domain Traceability
 
 > **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
 > Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
@@ -295,30 +311,35 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **Total: 20 items. Status: PASS (≥10).**
 
-## 10. Empty / Error / Stale
+## §11. §36B Canonical Checklist
 
-| State            | Copy VN                                 |
-|------------------|-----------------------------------------|
-| File sai schema  | *"Không đọc được periods[] — xem mẫu."* |
-| Toàn bộ kỳ lỗi   | *"Không có kỳ nào đạt validate."*       |
-| CERT chặn ghi đè | *"Kỳ {id} đã chốt — mở lại GOV trước."* |
+| # | Item | Status | Evidence |
+|---|------|--------|---------|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §36A: 20 rows |
+| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
+| 3 | §36A Use Case column filled | PASS | UC-DATA-06 |
+| 4 | §4 SDL Pattern Decision (SDL-B / T2) | PASS | §4 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-WORK) | PASS | §4 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
+| 7 | §4 Slot Sheet | PASS | §4 |
+| 8 | §4 Binding Sheet | PASS | §4 |
+| 9 | TypeScript DTO interfaces present | PASS | §7 |
+| 10 | State Machine present (≥3 states) | PASS | §9: 9 states |
+| 11 | I18N keys ≥15 with screen prefix | PASS | §13: 16 keys `DAT006_N` |
+| 12 | §14 Liên kết (back links) | PASS | §14 |
+| 13 | §36B checklist itself present | PASS | This section |
 
-## 11. UAT tối thiểu
+## §12. Damodaran BC Mapping
 
-| ID            | Given            | When          | Then                     |
-|---------------|------------------|---------------|--------------------------|
-| UAT-DATA06-01 | JSON 8 quý OK    | Publish all   | DATA-01 lịch sử 8/8 BCTC |
-| UAT-DATA06-02 | Thiếu 1 quý giữa | Publish + gap | TS hiện `—` cột đó       |
-| UAT-DATA06-03 | Kỳ đã CERT       | Upload trùng  | Chặn ghi đè              |
-| UAT-DATA06-04 | Dải > max        | Upload        | Validate từ chối         |
+| BC | Domain Concept | Formula | Regulatory Ref | Screen Item |
+|---|---|---|---|---|
+| — | Data Governance — data governance screen | No financial calculation formula applies | — | data readiness / import slots |
 
-## 12. Cần bổ sung? (review)
+> **Note**: DAT-006A is a data-governance screen — no direct Damodaran valuation BC applies (Damodaran metrics XIRR, CAGR, Sharpe, etc. are not applicable). Period handling aligns with the downstream TSX/CFN screens that consume certified data (BC-3 Time Spine).
 
-| # | Thiếu                              | Mức | Đề xuất                   |
-|---|------------------------------------|:---:|---------------------------|
-| 1 | Wizard GOV chốt dải (bulk certify) | P0  | MAIN-GOV-01 tab G5 — Done |
+> **Source:** domain/design.md — Damodaran Refs (none — governance screen). Traceability per §10 §36A.
 
-## 13. I18N Keys
+## §13. I18N keys
 
 | Key | Label |
 |---|---|
@@ -339,7 +360,9 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 | DAT006_15 | Toàn bộ kỳ lỗi |
 | DAT006_16 | CERT chặn ghi đè |
 
-## 14. Liên kết
+> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của DAT-006A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `DAT006_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
+
+## §14. Liên kết
 
 - Parent: [04-nguon-du-lieu.md](../../04-nguon-du-lieu.md)
 - TS: [09-phan-he-phan-tich-da-ky.md](../../09-phan-he-phan-tich-da-ky.md)
@@ -347,20 +370,17 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 ---
 
-## §36B — Canonical Checklist
+### 14.1 UAT tối thiểu
 
-| # | Item | Status | Evidence |
-|---|------|--------|---------|
-| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §36A: 20 rows |
-| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
-| 3 | §36A Use Case column filled | PASS | UC-DATA-06 |
-| 4 | §4 SDL Pattern Decision (SDL-B / T2) | PASS | §4 |
-| 5 | §4 Zone Allocation (Z-CMD / Z-WORK) | PASS | §4 |
-| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
-| 7 | §4 Slot Sheet | PASS | §4 |
-| 8 | §4 Binding Sheet | PASS | §4 |
-| 9 | TypeScript DTO interfaces present | PASS | §7 |
-| 10 | State Machine present (≥3 states) | PASS | §9: 9 states |
-| 11 | I18N keys ≥15 with screen prefix | PASS | §13: 16 keys `DAT006_N` |
-| 12 | §14 Liên kết (back links) | PASS | §14 |
-| 13 | §36B checklist itself present | PASS | This section |
+| ID            | Given            | When          | Then                     |
+|---------------|------------------|---------------|--------------------------|
+| UAT-DATA06-01 | JSON 8 quý OK    | Publish all   | DATA-01 lịch sử 8/8 BCTC |
+| UAT-DATA06-02 | Thiếu 1 quý giữa | Publish + gap | TS hiện `—` cột đó       |
+| UAT-DATA06-03 | Kỳ đã CERT       | Upload trùng  | Chặn ghi đè              |
+| UAT-DATA06-04 | Dải > max        | Upload        | Validate từ chối         |
+
+### 14.2 Cần bổ sung (review)
+
+| # | Thiếu                              | Mức | Đề xuất                   |
+|---|------------------------------------|:---:|---------------------------|
+| 1 | Wizard GOV chốt dải (bulk certify) | P0  | MAIN-GOV-01 tab G5 — Done |

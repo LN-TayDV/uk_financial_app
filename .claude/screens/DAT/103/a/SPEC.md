@@ -12,24 +12,37 @@
 
 ---
 
-## 1. Mục đích (1–2 câu)
+## §1. Mục đích
 
 Định nghĩa số ngày coi là stale theo loại nguồn và ngưỡng lệch tiền BCTC–NH; email cảnh báo.
 
-## 2. User story
+## §2. User story
 
 > Là **KTT**, tôi muốn **nhận cảnh báo khi sao kê quá 2 ngày hoặc lệch BCTC**, để **HOME và CF không hiển thị số cũ im
 lặng**.
 
-## 3. Điều kiện vào / Deep-link
+## §3. Điều kiện vào / Deep-link
 
 | Từ            | Điều kiện | Đến tiếp |
 |---------------|-----------|----------|
 | DATA settings | —         | DAT-103  |
 
-## 4. Bố cục (wire)
+## §4. Layout (wireframe)
 
 > **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: **SDL-A rút gọn** (Setting Form) với zones Z-CMD / Z-WORK.
+
+### 4.1 Pattern Decision
+
+**Pattern:** wire — SDL pattern per SCREEN_DESIGN_LANGUAGE.md (SoT duy nhất cho UI design). Pattern lựa chọn vì phù hợp task của DAT-103A; xem domain/design.md §1.
+
+### 4.2 Zone Allocation
+
+| Zone | Content |
+|---|---|
+| Z-CMD | Command bar (actions + filters) |
+| Z-WORK | Primary work area (table / chart / form) |
+
+### 4.3 Wireframe
 
 ```
 ┌─ Z-CMD ────────────────────────────────────────────────────────────────────────┐
@@ -49,7 +62,29 @@ lặng**.
 └─────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-**ALGO Mapping in Wireframe:**
+### 4.4 Slot Sheet
+
+| Slot | Zone | Glyph | Required | Width | Enable Rule | Ghi chú |
+|---|---|---|---|---|---|---|
+| SoNgayStale_BCTC | Z-WORK | — | ✓ | M | LOADED | — Stale BCTC (ngày) |
+| SoNgayStale_BANK | Z-WORK | — | ✓ | M | LOADED | — Stale NH (ngày) |
+| SoNgayStale_ARAP | Z-WORK | — | ✓ | M | LOADED | — Stale AR/AP (ngày) |
+| NguongLechTienBctcNh | Z-WORK | — | ✓ | M | LOADED | — Lệch BCTC–NH |
+| EmailCanhBao | Z-WORK | — | ✓ | M | LOADED | — Email cảnh báo |
+
+### 4.5 Binding Sheet
+
+| Slot | Event | App Operation | Domain (Use Case) | Next UI State |
+|---|---|---|---|---|
+| l_u | click | Áp dụng ngưỡng | UC-DAT-011 | LOADED (quyền: QTV, KTT) |
+| h_y | click | Discard | — | LOADED (quyền: QTV) |
+| g_i_email_th | click | Test notification | UC-DAT-011 | LOADED (quyền: QTV) |
+
+### 4.6 Exceptions
+
+Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
+
+### 4.7 ALGO Mapping in Wireframe
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
@@ -64,7 +99,7 @@ lặng**.
 
 *Wire §4 — SDL-A rút gọn compliant.*
 
-## 5. Trường & control
+## §5. Trường & control
 
 | Mã                     | Nhãn VN            | Kiểu        | BB | Nguồn / Ghi chú           |
 |------------------------|--------------------|-------------|:--:|---------------------------|
@@ -74,7 +109,7 @@ lặng**.
 | `NguongLechTienBctcNh` | Lệch BCTC–NH       | % hoặc tiền | ✓  | Warn                      |
 | `EmailCanhBao`         | Email cảnh báo     | Email       | ✓  |                           |
 
-## 6. Hành động
+## §6. Hành động
 
 | Nút               | Kết quả              | Quyền    | Use Case     |
 |-------------------|----------------------|----------|--------------|
@@ -82,7 +117,7 @@ lặng**.
 | **Hủy**           | Discard              | QTV      | —            |
 | **Gửi email thử** | Test notification    | QTV      | UC-DAT-011   |
 
-## 7. API / DTO
+## §7. API / Dữ liệu (DTO definitions)
 
 | Method  | Resource                          | DTO                                           |
 |---------|-----------------------------------|-----------------------------------------------|
@@ -129,7 +164,17 @@ interface StaleThresholdDTO {
 |--------------|------------------------------------------|
 | `KenhCanhBao`| `EMAIL` (Email), `IN_APP` (In-app), `SMS` (SMS) |
 
-## 8. Empty / Error / Stale
+### 7.4 ALGO Outputs
+
+| ALGO            | Screen Item                              | DTO Output                          |
+|-----------------|------------------------------------------|-------------------------------------|
+| ALGO-DAT103-001 | inputStaleBCTC, inputStaleBANK...        | UpdateStaleThresholdDTO             |
+| ALGO-DAT103-002 | btnSave                                  | PUT /settings/data/stale-thresholds |
+| ALGO-DAT103-003 | btnTest                                  | TestNotificationDTO → { ok }        |
+
+---
+
+## §8. Empty / Error states
 
 | State             | Copy VN                                      |
 |-------------------|----------------------------------------------|
@@ -138,7 +183,7 @@ interface StaleThresholdDTO {
 | Email không hợp lệ| *"Định dạng email không đúng."*              |
 | Số ngày < 1       | *"Số ngày stale phải ≥ 1."*                  |
 
-## 9. State Machine
+## §9. State Machine
 
 | State      | Trigger                        | UI                                  |
 |------------|--------------------------------|-------------------------------------|
@@ -150,7 +195,7 @@ interface StaleThresholdDTO {
 | `TESTING`  | POST test in-flight            | Test button → Loading spinner       |
 | `ERROR`    | API failure                    | Error banner + Retry                |
 
-## 10. §36A — Domain Traceability
+## §10. §36A Domain Traceability
 
 > Mỗi screen item trace về `domain/design.md` §6.1 + `entity/design.md`. Tổng hợp từ domain artifacts.
 
@@ -171,17 +216,7 @@ interface StaleThresholdDTO {
 
 **Total: 12 items. Target: >= 10. Status: PASS.**
 
-## 11. §36B — ALGO Outputs
-
-| ALGO            | Screen Item                              | DTO Output                          |
-|-----------------|------------------------------------------|-------------------------------------|
-| ALGO-DAT103-001 | inputStaleBCTC, inputStaleBANK...        | UpdateStaleThresholdDTO             |
-| ALGO-DAT103-002 | btnSave                                  | PUT /settings/data/stale-thresholds |
-| ALGO-DAT103-003 | btnTest                                  | TestNotificationDTO → { ok }        |
-
----
-
-## 11b. §36B — Canonical Checklist
+## §11. §36B Canonical Checklist
 
 | # | Criterion | Status | Evidence |
 |---|-----------|--------|----------|
@@ -201,7 +236,7 @@ interface StaleThresholdDTO {
 
 **Checklist Result: 13/13 PASS**
 
-## 12. §36D — Damodaran BC Mapping
+## §12. Damodaran BC Mapping
 
 | BC      | Domain Concept         | Formula / Source                    | Source Reference | Screen Item        |
 |---------|------------------------|-------------------------------------|------------------|--------------------|
@@ -210,57 +245,59 @@ interface StaleThresholdDTO {
 | DATA    | Alert Routing          | Multi-channel notification          | Internal policy  | multiKenhCanhBao   |
 | DATA    | Freshness Propagation  | Stale flag → HOME/CF TrangThaiO     | BR-DAT103-001    | (downstream)       |
 
-## 13. I18N Keys
+## §13. I18N keys
 
 ### vi.json
 
 | Key | Vietnamese | Notes |
 |-----|------------|-------|
-| `dat103_screen_title` | Ngưỡng stale & cảnh báo | Header |
-| `dat103_section_stale` | Ngưỡng stale theo nguồn | Section |
-| `dat103_section_alert` | Ngưỡng lệch & cảnh báo | Section |
-| `dat103_field_stale_bctc` | Stale BCTC (ngày) | Number input |
-| `dat103_field_stale_bank` | Stale NH (ngày) | Number input |
-| `dat103_field_stale_arap` | Stale AR/AP (ngày) | Number input |
-| `dat103_field_lech_tien` | Lệch BCTC–NH (%) | Number input |
-| `dat103_field_email` | Email cảnh báo | Email input |
-| `dat103_field_kenh` | Kênh cảnh báo | Multi-select |
-| `dat103_btn_save` | Lưu | Primary button |
-| `dat103_btn_cancel` | Hủy | Secondary button |
-| `dat103_btn_test` | Gửi email thử | Secondary button |
-| `dat103_empty_default` | Chưa thiết lập ngưỡng — dùng mặc định | Empty state |
-| `dat103_error_email` | Định dạng email không đúng | Validation error |
-| `dat103_error_days` | Số ngày stale phải ≥ 1 | Validation error |
-| `dat103_loading` | Đang tải... | Loading |
-| `dat103_saving` | Đang lưu... | Saving |
-| `dat103_testing` | Đang gửi... | Testing |
+| `DAT103_1` | Ngưỡng stale & cảnh báo | Header |
+| `DAT103_2` | Ngưỡng stale theo nguồn | Section |
+| `DAT103_3` | Ngưỡng lệch & cảnh báo | Section |
+| `DAT103_4` | Stale BCTC (ngày) | Number input |
+| `DAT103_5` | Stale NH (ngày) | Number input |
+| `DAT103_6` | Stale AR/AP (ngày) | Number input |
+| `DAT103_7` | Lệch BCTC–NH (%) | Number input |
+| `DAT103_8` | Email cảnh báo | Email input |
+| `DAT103_9` | Kênh cảnh báo | Multi-select |
+| `DAT103_10` | Lưu | Primary button |
+| `DAT103_11` | Hủy | Secondary button |
+| `DAT103_12` | Gửi email thử | Secondary button |
+| `DAT103_13` | Chưa thiết lập ngưỡng — dùng mặc định | Empty state |
+| `DAT103_14` | Định dạng email không đúng | Validation error |
+| `DAT103_15` | Số ngày stale phải ≥ 1 | Validation error |
+| `DAT103_16` | Đang tải... | Loading |
+| `DAT103_17` | Đang lưu... | Saving |
+| `DAT103_18` | Đang gửi... | Testing |
 
 ### en.json
 
 | Key | English | Notes |
 |-----|---------|-------|
-| `dat103_screen_title` | Stale Thresholds & Alerts | Header |
-| `dat103_section_stale` | Stale Thresholds by Source | Section |
-| `dat103_section_alert` | Variance Threshold & Alerts | Section |
-| `dat103_field_stale_bctc` | Stale BCTC (days) | Number input |
-| `dat103_field_stale_bank` | Stale Bank (days) | Number input |
-| `dat103_field_stale_arap` | Stale AR/AP (days) | Number input |
-| `dat103_field_lech_tien` | BCTC–NH Variance (%) | Number input |
-| `dat103_field_email` | Alert Email | Email input |
-| `dat103_field_kenh` | Alert Channels | Multi-select |
-| `dat103_btn_save` | Save | Primary button |
-| `dat103_btn_cancel` | Cancel | Secondary button |
-| `dat103_btn_test` | Test Notification | Secondary button |
-| `dat103_empty_default` | No thresholds configured — using defaults | Empty state |
-| `dat103_error_email` | Invalid email format | Validation error |
-| `dat103_error_days` | Stale days must be ≥ 1 | Validation error |
-| `dat103_loading` | Loading... | Loading |
-| `dat103_saving` | Saving... | Saving |
-| `dat103_testing` | Sending... | Testing |
+| `DAT103_1` | Stale Thresholds & Alerts | Header |
+| `DAT103_2` | Stale Thresholds by Source | Section |
+| `DAT103_3` | Variance Threshold & Alerts | Section |
+| `DAT103_4` | Stale BCTC (days) | Number input |
+| `DAT103_5` | Stale Bank (days) | Number input |
+| `DAT103_6` | Stale AR/AP (days) | Number input |
+| `DAT103_7` | BCTC–NH Variance (%) | Number input |
+| `DAT103_8` | Alert Email | Email input |
+| `DAT103_9` | Alert Channels | Multi-select |
+| `DAT103_10` | Save | Primary button |
+| `DAT103_11` | Cancel | Secondary button |
+| `DAT103_12` | Test Notification | Secondary button |
+| `DAT103_13` | No thresholds configured — using defaults | Empty state |
+| `DAT103_14` | Invalid email format | Validation error |
+| `DAT103_15` | Stale days must be ≥ 1 | Validation error |
+| `DAT103_16` | Loading... | Loading |
+| `DAT103_17` | Saving... | Saving |
+| `DAT103_18` | Sending... | Testing |
 
 **Total: 18 I18N keys (vi/en paired). Target: >= 15. Status: PASS.**
 
-## 14. Liên kết
+> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của DAT-103A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `DAT103_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
+
+## §14. Liên kết
 
 - **Parent**: [04-nguon-du-lieu.md](../../04-nguon-du-lieu.md)
 - **HOME stale**: [HOME-00.md](../HOME-00/)

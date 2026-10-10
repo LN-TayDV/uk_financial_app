@@ -228,27 +228,27 @@ interface ReductionImpact {
 
 | State | Description |
 |---|---|
-| INITIAL | Page loaded, config not yet fetched |
-| LOADING | GET config in-flight |
-| LOADED | Form displayed with current config |
-| DIRTY | User changed a field, save available |
-| CHECKING | Checking data impact of reduction |
-| SAVING | PUT config in-flight |
-| SAVED | Save confirmed |
-| WARNING | Data impact warning shown (reduction) |
-| ERROR | Save or load error |
+| `INITIAL` | Page loaded, config not yet fetched |
+| `LOADING` | GET config in-flight |
+| `LOADED` | Form displayed with current config |
+| `DIRTY` | User changed a field, save available |
+| `CHECKING` | Checking data impact of reduction |
+| `SAVING` | PUT config in-flight |
+| `SAVED` | Save confirmed |
+| `WARNING` | Data impact warning shown (reduction) |
+| `ERROR` | Save or load error |
 
 ```
-INITIAL ──enter──▶ LOADING ──success──▶ LOADED ──field change──▶ DIRTY ──Lưu──▶ CHECKING ──impact found──▶ WARNING ──confirm──▶ SAVING ──success──▶ SAVED ──▶ LOADED
+INITIAL ──enter──→ LOADING ──success──→ LOADED ──field change──→ DIRTY ──Lưu──→ CHECKING ──impact found──→ WARNING ──confirm──→ SAVING ──success──→ SAVED ──→ LOADED
  (SpineConfigLoaded)                                       (SpineConfigChanged)      (DataImpactWarning, BR-TSX102-004)              (SpineConfigSaved)
                                                         │                                    │
                                                         │ no impact                          │ discard
-                                                        ▼                                    ▼
+                                                        →                                    →
                                                       SAVING                              DIRTY (re-edit)
-                     LOADED/DIRTY ──Hủy──▶ LOADED (DiscardChanges)
+                     LOADED/DIRTY ──Hủy──→ LOADED (DiscardChanges)
                                               failure│ (CHECKING/SAVING)
-                                                   ▼
-                                                 ERROR ──retry──▶ LOADING
+                                                   →
+                                                 ERROR ──retry──→ LOADING
 ```
 
 ## 10. §36A — Domain Traceability (16 items — mirror domain §6.1)
@@ -351,6 +351,8 @@ INITIAL ──enter──▶ LOADING ──success──▶ LOADED ──field c
 **Planned keys (24, design SoT tsx_102_* namespace for step-5):** tsx_102_header_title, tsx_102_max_history_months, tsx_102_max_history_years, tsx_102_fiscal_year_start_month, tsx_102_fiscal_year_synced, tsx_102_allow_future_actual, tsx_102_show_uncertified, tsx_102_uncertified_preview, tsx_102_horizon_info_quarters, tsx_102_effective_quarters, tsx_102_reduction_warning, tsx_102_data_impact_title, tsx_102_save, tsx_102_cancel, tsx_102_range_validation, tsx_102_months_range_hint, tsx_102_years_range_hint, tsx_102_loading_config, tsx_102_saved, tsx_102_save_error, tsx_102_fiscal_year_locked, tsx_102_config_updated_at, tsx_102_config_updated_by, tsx_102_spine_changed_note.
 
 **§13 total: 27 actual keys + 24 planned = 51 keys (canonical namespace: tsx_102_*).**
+
+> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của TSX-102A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `TSX102_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
 
 ## 14. Liên kết
 

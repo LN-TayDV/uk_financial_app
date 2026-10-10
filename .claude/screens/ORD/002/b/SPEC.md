@@ -305,32 +305,32 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 | Key | Label |
 |-----|-------|
-| ORD002b_1 | Tạo lệnh |
-| ORD002b_2 | Loại |
-| ORD002b_3 | Mua |
-| ORD002b_4 | Bán |
-| ORD002b_5 | Mã chứng khoán |
-| ORD002b_6 | Loại lệnh |
-| ORD002b_7 | Thị trường |
-| ORD002b_8 | Giới hạn |
-| ORD002b_9 | Số lượng |
-| ORD002b_10 | Giá (nếu giới hạn) |
-| ORD002b_11 | Danh mục |
-| ORD002b_12 | Tổng |
-| ORD002b_13 | Phí ước tính |
-| ORD002b_14 | Hủy |
-| ORD002b_15 | Đặt lệnh |
-| ORD002b_16 | Vui lòng nhập mã chứng khoán |
-| ORD002b_17 | Vui lòng chọn Mua hoặc Bán |
-| ORD002b_18 | Số lượng phải lớn hơn 0 |
-| ORD002b_19 | Giá phải lớn hơn 0 |
-| ORD002b_20 | Vui lòng chọn danh mục |
-| ORD002b_21 | Số dư không đủ |
-| ORD002b_22 | Không đủ cổ phiếu để bán |
-| ORD002b_23 | Đang tải... |
-| ORD002b_24 | Thử lại |
-| ORD002b_25 | Thành công |
-| ORD002b_26 | Đóng |
+| ORD002B_1 | Tạo lệnh |
+| ORD002B_2 | Loại |
+| ORD002B_3 | Mua |
+| ORD002B_4 | Bán |
+| ORD002B_5 | Mã chứng khoán |
+| ORD002B_6 | Loại lệnh |
+| ORD002B_7 | Thị trường |
+| ORD002B_8 | Giới hạn |
+| ORD002B_9 | Số lượng |
+| ORD002B_10 | Giá (nếu giới hạn) |
+| ORD002B_11 | Danh mục |
+| ORD002B_12 | Tổng |
+| ORD002B_13 | Phí ước tính |
+| ORD002B_14 | Hủy |
+| ORD002B_15 | Đặt lệnh |
+| ORD002B_16 | Vui lòng nhập mã chứng khoán |
+| ORD002B_17 | Vui lòng chọn Mua hoặc Bán |
+| ORD002B_18 | Số lượng phải lớn hơn 0 |
+| ORD002B_19 | Giá phải lớn hơn 0 |
+| ORD002B_20 | Vui lòng chọn danh mục |
+| ORD002B_21 | Số dư không đủ |
+| ORD002B_22 | Không đủ cổ phiếu để bán |
+| ORD002B_23 | Đang tải... |
+| ORD002B_24 | Thử lại |
+| ORD002B_25 | Thành công |
+| ORD002B_26 | Đóng |
 
 **§13 total: 26 keys. Format: `{BC}_{N}`. Status: PASS.**
 

@@ -295,18 +295,18 @@ interface KPIHeadline {
 
 | State | Description |
 |---|---|
-| INITIAL | Page loaded, default grain/horizon từ TSX-101 chưa apply |
-| LOADING | Đang fetch matrix + series |
-| LOADED | Bảng × chart hiển thị metrics × kỳ |
-| ERROR | API error |
+| `INITIAL` | Page loaded, default grain/horizon từ TSX-101 chưa apply |
+| `LOADING` | Đang fetch matrix + series |
+| `LOADED` | Bảng × chart hiển thị metrics × kỳ |
+| `ERROR` | API error |
 
 ```
-INITIAL ──open/prefill──▶ LOADING ──success──▶ LOADED ──grain/metric/period/scenario/CERT change──▶ LOADING
+INITIAL ──open/prefill──→ LOADING ──success──→ LOADED ──grain/metric/period/scenario/CERT change──→ LOADING
                                                         │                                            (UC-TSX-001/002/003)
-                                                        ├──brush drag──▶ BrushRangeSelected (lọc cột bảng, vẫn LOADED)
+                                                        ├──brush drag──→ BrushRangeSelected (lọc cột bảng, vẫn LOADED)
                                                    failure│
-                                                        ▼
-                                                      ERROR ──retry──▶ LOADING
+                                                        →
+                                                      ERROR ──retry──→ LOADING
 ```
 
 ## 10. §36A — Domain Traceability (mirror domain §6.1 — 29 items)

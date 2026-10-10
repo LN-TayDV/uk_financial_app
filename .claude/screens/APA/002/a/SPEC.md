@@ -401,19 +401,23 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 48+ items 
 
 ## §11 §36B Canonical Checklist
 
-- [x] §36A Domain Traceability table present (reference)
-- [x] §36A table rows = step-2 §6.1 count (≥10)
-- [x] §36A table has Domain Source column
-- [x] §36B Checklist section present
-- [x] §36B has ≥13 rows
-- [x] TypeScript DTO interfaces present (§7)
-- [x] State Machine section present (§9)
-- [x] State Machine has ≥3 states (INITIAL/LOADING/LOADED/EMPTY/ERROR/STALE)
-- [x] Damodaran BC mapping present (§12)
-- [x] I18N keys section present (§13)
-- [x] I18N keys use screen prefix (APA002_N)
-- [x] Layout wireframe present (§4 with SDL-A zones)
-- [x] API endpoints present with DTO references (§7)
+| # | Criterion | Status |
+|---|---|---|
+| 1 | §36A Domain Traceability table present (reference) | PASS |
+| 2 | §36A table rows = step-2 §6.1 count (≥10) | PASS |
+| 3 | §36A table has Domain Source column | PASS |
+| 4 | §36B Checklist section present | PASS |
+| 5 | §36B has ≥13 rows | PASS |
+| 6 | TypeScript DTO interfaces present (§7) | PASS |
+| 7 | State Machine section present (§9) | PASS |
+| 8 | State Machine has ≥3 states (INITIAL/LOADING/LOADED/EMPTY/ERROR/STALE) | PASS |
+| 9 | Damodaran BC mapping present (§12) | PASS |
+| 10 | I18N keys section present (§13) | PASS |
+| 11 | I18N keys use screen prefix (APA002_N) | PASS |
+| 12 | Layout wireframe present (§4 with SDL-A zones) | PASS |
+| 13 | API endpoints present with DTO references (§7) | PASS |
+
+**§11 total: 13 criteria. PASS 13 / FAIL 0.**
 
 ## §12 Damodaran BC Mapping
 

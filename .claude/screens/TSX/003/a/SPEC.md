@@ -214,17 +214,17 @@ interface CompareResult {
 
 | State | Description |
 |---|---|
-| INITIAL | Screen opened, no comparison loaded |
-| LOADING | Fetching / computing comparison (ALGO-TSX003-001) |
-| LOADED | CompareResult[] ready — table rendered |
-| ERROR | Fetch/computation failed — retry |
+| `INITIAL` | Screen opened, no comparison loaded |
+| `LOADING` | Fetching / computing comparison (ALGO-TSX003-001) |
+| `LOADED` | CompareResult[] ready — table rendered |
+| `ERROR` | Fetch/computation failed — retry |
 
 ```
-INITIAL ──enter / mode change──▶ LOADING ──success──▶ LOADED ──selector change──▶ LOADING
+INITIAL ──enter / mode change──→ LOADING ──success──→ LOADED ──selector change──→ LOADING
  (ALGO-TSX003-001)                                      │
                                                         failure│
-                                                              ▼
-                                                            ERROR ──retry──▶ LOADING
+                                                              →
+                                                            ERROR ──retry──→ LOADING
 ```
 
 ## 10. §36A — Domain Traceability (21 items — mirror domain §6.1)
@@ -329,6 +329,8 @@ INITIAL ──enter / mode change──▶ LOADING ──success──▶ LOADED
 **Planned keys (24, design SoT tsx_003_* namespace for step-5):** tsx_003_comparison_title, tsx_003_mode, tsx_003_mode_compare_2, tsx_003_mode_yoy, tsx_003_mode_ttm, tsx_003_mode_cagr, tsx_003_metric, tsx_003_grain, tsx_003_period_a, tsx_003_period_b, tsx_003_from_period, tsx_003_to_period, tsx_003_value_a, tsx_003_value_b, tsx_003_delta, tsx_003_delta_pct, tsx_003_cagr, tsx_003_ttm, tsx_003_positive_delta, tsx_003_negative_delta, tsx_003_yoy_no_prior_period, tsx_003_cagr_min_range, tsx_003_export, tsx_003_back_to_workspace.
 
 **§13 total: 19 actual keys + 24 planned = 43 keys (canonical namespace: tsx_003_*).**
+
+> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của TSX-003A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `TSX003_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
 
 ## 14. Liên kết
 

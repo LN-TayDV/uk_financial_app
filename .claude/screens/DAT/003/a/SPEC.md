@@ -12,17 +12,17 @@
 
 ---
 
-## 1. Mục đích (1–2 câu)
+## §1. Mục đích
 
 Nạp số dư và giao dịch ngân hàng phục vụ thanh khoản thực (CF-01/02) — đối chiếu mềm với TIEN trên BCTC, không bank-rec
 kế toán.
 
-## 2. User story
+## §2. User story
 
 > Là **KTT**, tôi muốn **import sao kê và xem tổng khả dụng theo tài khoản**, để **CF dashboard và dự báo dùng số thực
 **.
 
-## 3. Điều kiện vào / Deep-link
+## §3. Điều kiện vào / Deep-link
 
 | Từ        | Điều kiện        | Đến tiếp             |
 |-----------|------------------|----------------------|
@@ -30,19 +30,23 @@ kế toán.
 | SET-CF-01 | Cấu hình TK      | DATA-03 danh sách TK |
 | CF-01     | Nguồn dữ liệu    | DATA-03              |
 
-## 4. Bố cục (wireframe — SDL-B: Filter + Multi Result + Action)
+## §4. Layout (wireframe)
 
 > **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design).
 
-**Pattern:** SDL-B / T2 — Bank data: filter (asOf + tab Danh sách TK / Giao dịch / Lịch sử import) + multi result (KPI tổng khả dụng + lệch BCTC + 2 grid) + action (Import, Feed NH, Publish nháp, Xuất lỗi, Mở SET-CF-01, Mở CF-01). Phù hợp vì task = lọc asOf + nhiều dạng kết quả + hành động nạp dữ liệu; không phải master-detail (SDL-A) hay form cài đặt (SDL-G).
+### 4.1 Pattern Decision
 
-**Zone allocation (full-screen):**
+SDL-B / T2 — Bank data: filter (asOf + tab Danh sách TK / Giao dịch / Lịch sử import) + multi result (KPI tổng khả dụng + lệch BCTC + 2 grid) + action (Import, Feed NH, Publish nháp, Xuất lỗi, Mở SET-CF-01, Mở CF-01). Phù hợp vì task = lọc asOf + nhiều dạng kết quả + hành động nạp dữ liệu; không phải master-detail (SDL-A) hay form cài đặt (SDL-G).
+
+### 4.2 Zone Allocation
 
 | Zone | ASCII Region | Content | SDL Rule |
 |------|--------------|---------|----------|
 | Z-CMD | Top | Kỳ asOf + [Import CSV/JSON] [Feed NH] [Publish nháp] | R06 |
 | Z-SUB | Below Z-CMD | KPI: Tổng khả dụng · Lệch BCTC | R07 |
 | Z-WORK | Center | Tab [Danh sách TK / Giao dịch / Lịch sử import] + grid TK + grid GD | R09, R18 |
+
+### 4.3 Wireframe
 
 ```
 ┌─ Z-CMD: Kỳ asOf: [11/07/2026]  [Import CSV/JSON] [Feed NH] [Publish nháp] ─────────────┐
@@ -57,7 +61,7 @@ kế toán.
 
 *Wire §4 — **đã khóa** theo mock HTML (tab TK / GD / lịch sử + Import / Feed / Publish).*
 
-**Slot sheet:**
+### 4.4 Slot Sheet
 
 | Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
 |------|------|-------|----------|------------------|-------------|
@@ -78,7 +82,7 @@ kế toán.
 | openSetCf01Btn | Z-CMD | [NAV] | — | M | KTT, QTV |
 | openCf01Btn | Z-CMD | [NAV] | — | M | CFO, KTT |
 
-**Binding sheet:**
+### 4.5 Binding Sheet
 
 | Slot | Event | App Operation | Domain Operation | Next UI State | Message |
 |------|-------|---------------|------------------|---------------|---------|
@@ -91,7 +95,11 @@ kế toán.
 | openSetCf01Btn | click | navigate | — | → SET-CF-01 | — |
 | openCf01Btn | click | navigate | — | → CF-01 | — |
 
-**ALGO Mapping in Wireframe:**
+### 4.6 Exceptions
+
+Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
+
+### 4.7 ALGO Mapping in Wireframe
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
@@ -101,7 +109,7 @@ kế toán.
 | txnGrid | — | `BankTransactionDTO[]` |
 | nguonSo | — | `BankBalanceDTO.nguonSo` |
 
-## 5. Trường & control
+## §5. Trường & control
 
 | Mã               | Nhãn VN        | Kiểu  | BB | Nguồn / Ghi chú |
 |------------------|----------------|-------|:--:|-----------------|
@@ -119,7 +127,7 @@ kế toán.
 | `NguonSo`        | Nguồn          | Badge |    | Import / Feed   |
 | `LechBctcNh`     | Lệch BCTC–NH   | %     |    | SET-DATA-03     |
 
-## 6. Table · Chart · Đa kỳ
+### 5.1 Table · Chart · Đa kỳ
 
 |                       | Giá trị                            |
 |-----------------------|------------------------------------|
@@ -130,7 +138,24 @@ kế toán.
 | series_id             | N/A                                |
 | TC-01…05              | N/A                                |
 
-## 7. API / DTO
+### 5.2 Quy tắc & validation
+
+1. V-BANK-01: Σ TK = totalAvailable.
+2. Lệch `|TIEN_BCTC − Tổng NH|` > ngưỡng SET-DATA-03 → warn DATA-01 & CF.
+3. Stale theo `asOf` và SET-DATA-03.
+4. DATA nạp số; CF-01 xem insight.
+
+## §6. Hành động
+
+| Nút                 | Kết quả            | Quyền    |
+|---------------------|--------------------|----------|
+| **Import CSV/JSON** | Validate V-BANK-01 | KTT, QTV |
+| **Feed NH**         | Đồng bộ API        | QTV      |
+| **Publish nháp**    | Cập nhật DATA-01   | KTT      |
+| **Mở SET-CF-01**    | Cấu hình TK        | KTT, QTV |
+| **Mở CF-01**        | Xem insight        | CFO, KTT |
+
+## §7. API / Dữ liệu (DTO definitions)
 
 | Method | Resource                            | DTO                                      |
 |--------|-------------------------------------|------------------------------------------|
@@ -206,24 +231,15 @@ interface BankBalanceSummaryDTO {
 | `ChannelStatus`| `ACTIVE`, `DISABLED`, `ERROR`       |
 | `SourceType`  | `IMPORT`, `FEED`                     |
 
-## 8. Hành động
+## §8. Empty / Error states
 
-| Nút                 | Kết quả            | Quyền    |
-|---------------------|--------------------|----------|
-| **Import CSV/JSON** | Validate V-BANK-01 | KTT, QTV |
-| **Feed NH**         | Đồng bộ API        | QTV      |
-| **Publish nháp**    | Cập nhật DATA-01   | KTT      |
-| **Mở SET-CF-01**    | Cấu hình TK        | KTT, QTV |
-| **Mở CF-01**        | Xem insight        | CFO, KTT |
+| State            | Copy VN                                      |
+|------------------|----------------------------------------------|
+| Chưa liên kết TK | *"Chưa cấu hình tài khoản. [Cấu hình ngay]"* |
+| Stale            | *"Số dư chưa cập nhật {n} ngày."*            |
+| Import lỗi       | *"File không đúng schema — xem mẫu."*        |
 
-## 9. Quy tắc & validation
-
-1. V-BANK-01: Σ TK = totalAvailable.
-2. Lệch `|TIEN_BCTC − Tổng NH|` > ngưỡng SET-DATA-03 → warn DATA-01 & CF.
-3. Stale theo `asOf` và SET-DATA-03.
-4. DATA nạp số; CF-01 xem insight.
-
-## 9. State Machine
+## §9. State Machine
 
 ```text
 INITIAL ──(mount)──► LOADING ──(GET /data/bank/balances OK)──► LOADED (tab Danh sách TK)
@@ -253,7 +269,7 @@ LOADING / IMPORTING / SYNCING / PUBLISHING ──(lỗi)──► ERROR ──(r
 
 Schema: IMPORT-SCHEMAS §5 · `bank_cash.json`.
 
-## §36A — Domain Traceability
+## §10. §36A Domain Traceability
 
 > **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
 > Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
@@ -293,32 +309,35 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **Total: 25 items. Status: PASS (≥10).**
 
-## 10. Empty / Error / Stale
+## §11. §36B Canonical Checklist
 
-| State            | Copy VN                                      |
-|------------------|----------------------------------------------|
-| Chưa liên kết TK | *"Chưa cấu hình tài khoản. [Cấu hình ngay]"* |
-| Stale            | *"Số dư chưa cập nhật {n} ngày."*            |
-| Import lỗi       | *"File không đúng schema — xem mẫu."*        |
+| # | Item | Status | Evidence |
+|---|------|--------|---------|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §36A: 25 rows |
+| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
+| 3 | §36A Use Case column filled | PASS | UC-DATA-03 |
+| 4 | §4 SDL Pattern Decision (SDL-B / T2) | PASS | §4 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK) | PASS | §4 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
+| 7 | §4 Slot Sheet | PASS | §4 |
+| 8 | §4 Binding Sheet | PASS | §4 |
+| 9 | TypeScript DTO interfaces present | PASS | §7 |
+| 10 | State Machine present (≥3 states) | PASS | §9: 11 states |
+| 11 | I18N keys ≥15 with screen prefix | PASS | §13: 22 keys `DAT003_N` |
+| 12 | §14 Liên kết (back links) | PASS | §14 |
+| 13 | §36B checklist itself present | PASS | This section |
 
-## 11. UAT tối thiểu
+## §12. Damodaran BC Mapping
 
-| ID            | Given                 | When       | Then              |
-|---------------|-----------------------|------------|-------------------|
-| UAT-DATA03-01 | Sample bank_cash.json | Import     | Tổng = Σ TK       |
-| UAT-DATA03-02 | Lệch BCTC > ngưỡng    | Publish    | Warn trên DATA-01 |
-| UAT-DATA03-03 | asOf > 2 ngày         | Mở ma trận | Ô NH = Stale      |
+| BC | Domain Concept | Formula | Regulatory Ref | Screen Item |
+|---|---|---|---|---|
+| — | Data Governance — data governance screen | No financial calculation formula applies | — | data readiness / import slots |
 
-## 12. Cần bổ sung? (review)
+> **Note**: DAT-003A is a data-governance screen — no direct Damodaran valuation BC applies (Damodaran metrics XIRR, CAGR, Sharpe, etc. are not applicable). Period handling aligns with the downstream TSX/CFN screens that consume certified data (BC-3 Time Spine).
 
-| # | Thiếu                        | Mức | Đề xuất                 |
-|---|------------------------------|:---:|-------------------------|
-| 1 | Luồng Feed NH vs Import file | P1  | product/14 integrations |
-| 2 | UAT thêm feed lỗi            | P1  |                         |
+> **Source:** domain/design.md — Damodaran Refs (none — governance screen). Traceability per §10 §36A.
 
-**Đã đóng:** Wire layout tab + Import/Publish (G2 một phần).
-
-## 13. I18N Keys
+## §13. I18N keys
 
 | Key | Label |
 |---|---|
@@ -345,7 +364,9 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 |DAT003_21|Lỗi thời|
 |DAT003_22|Nhập lỗi|
 
-## 14. Liên kết
+> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của DAT-003A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `DAT003_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
+
+## §14. Liên kết
 
 - Parent: [04-nguon-du-lieu.md](../../04-nguon-du-lieu.md)
 - CF: [01-phan-he-dong-tien.md](../../01-phan-he-dong-tien.md)
@@ -353,20 +374,19 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 ---
 
-## §36B — Canonical Checklist
+### 14.1 UAT tối thiểu
 
-| # | Item | Status | Evidence |
-|---|------|--------|---------|
-| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §36A: 25 rows |
-| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
-| 3 | §36A Use Case column filled | PASS | UC-DATA-03 |
-| 4 | §4 SDL Pattern Decision (SDL-B / T2) | PASS | §4 |
-| 5 | §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK) | PASS | §4 |
-| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
-| 7 | §4 Slot Sheet | PASS | §4 |
-| 8 | §4 Binding Sheet | PASS | §4 |
-| 9 | TypeScript DTO interfaces present | PASS | §7 |
-| 10 | State Machine present (≥3 states) | PASS | §9: 11 states |
-| 11 | I18N keys ≥15 with screen prefix | PASS | §13: 22 keys `DAT003_N` |
-| 12 | §14 Liên kết (back links) | PASS | §14 |
-| 13 | §36B checklist itself present | PASS | This section |
+| ID            | Given                 | When       | Then              |
+|---------------|-----------------------|------------|-------------------|
+| UAT-DATA03-01 | Sample bank_cash.json | Import     | Tổng = Σ TK       |
+| UAT-DATA03-02 | Lệch BCTC > ngưỡng    | Publish    | Warn trên DATA-01 |
+| UAT-DATA03-03 | asOf > 2 ngày         | Mở ma trận | Ô NH = Stale      |
+
+### 14.2 Cần bổ sung (review)
+
+| # | Thiếu                        | Mức | Đề xuất                 |
+|---|------------------------------|:---:|-------------------------|
+| 1 | Luồng Feed NH vs Import file | P1  | product/14 integrations |
+| 2 | UAT thêm feed lỗi            | P1  |                         |
+
+**Đã đóng:** Wire layout tab + Import/Publish (G2 một phần).

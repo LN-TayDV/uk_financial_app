@@ -233,21 +233,21 @@ interface ConvertedValueVO {
 
 | State | Description |
 |---|---|
-| INITIAL | Tab opened, no data loaded |
-| LOADING | Fetching FX rates and currency list |
-| LOADED | Data ready, user can interact |
-| CURRENCY_FILTERED | User modified currency selection |
-| ERROR | FX rate fetch failed or invalid state |
+| `INITIAL` | Tab opened, no data loaded |
+| `LOADING` | Fetching FX rates and currency list |
+| `LOADED` | Data ready, user can interact |
+| `CURRENCY_FILTERED` | User modified currency selection |
+| `ERROR` | FX rate fetch failed or invalid state |
 
 ```
-INITIAL ──tab open──▶ LOADING ──success──▶ LOADED ──add/remove currency──▶ CURRENCY_FILTERED ──re-fetch──▶ LOADING
+INITIAL ──tab open──→ LOADING ──success──→ LOADED ──add/remove currency──→ CURRENCY_FILTERED ──re-fetch──→ LOADING
  (CurrencyViewLoaded)                    │                                   (CurrencyFilterChanged, BR-TSX-001b-10:
-                                    ├──refresh──▶ LOADING (FXRateRefreshed,   không reset other tab state)
+                                    ├──refresh──→ LOADING (FXRateRefreshed,   không reset other tab state)
                                     │              debounce 30s BR-TSX-001b-13)
-                                    ├──mode toggle──▶ ConversionToggled (trạng thái vẫn LOADED, BR-TSX-001b-11 persist)
+                                    ├──mode toggle──→ ConversionToggled (trạng thái vẫn LOADED, BR-TSX-001b-11 persist)
                                failure│
-                                    ▼
-                                  ERROR ──retry──▶ LOADING
+                                    →
+                                  ERROR ──retry──→ LOADING
 ```
 
 ## 10. §36A — Domain Traceability (DOMAIN_GAP — derived, 23 items)
@@ -348,6 +348,8 @@ INITIAL ──tab open──▶ LOADING ──success──▶ LOADED ──add/
 **Planned keys (10, design SoT aligned to domain §6.3 tsx_001b_* scheme for step-5):** tsx_001b_last_refresh, tsx_001b_na, tsx_001b_add_currency, tsx_001b_remove_currency, tsx_001b_rate_source, tsx_001b_bid, tsx_001b_ask, tsx_001b_spread, tsx_001b_cross_rate, tsx_001b_min_currencies.
 
 **§13 total: 16 actual keys + 10 planned = 26 keys (canonical namespace: tsx_001b_*).**
+
+> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của TSX-001B vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `TSX001_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
 
 ## 14. Liên kết
 

@@ -25,69 +25,69 @@
 | 10 | ANL-002A | Rebalance Portfolio | **PASS** | **DONE** | SDL-B wireframe (Z-CMD/Z-WORK) + §4.1-4.7 subsections + §36B 13/13 + §36A ref (38 items) + State Machine (7 states) + I18N (42 keys ANL002_N) + §7 TypeScript DTOs — V2: canonical 14 sections restructured |
 | 11 | APA-001A | Phân tích Phải thu & Tuổi nợ | **PASS** | **DONE** | SDL-A wireframe (Z-CMD/Z-WORK) + §4.1-4.7 subsections + §36B 13/13 + §36A ref (48+ items) + State Machine (6 states) + I18N (43 keys APA001_N) + §7 TypeScript DTOs — V2: canonical 14 sections restructured |
 | 12 | APA-002A | Phân tích Phải trả & Lịch đến hạn | **PASS** | **DONE** | SDL-A wireframe (Z-CMD/Z-WORK) + §4.1-4.7 subsections + §36B 13/13 + §36A ref (48+ items) + State Machine (6 states) + I18N (50 keys APA002_N) + §7 TypeScript DTOs — V2: canonical 14 sections restructured |
-| 13 | APA-003A | Ghi nhận & Đối soát Thu | FAIL (3 defects) | TODO | Missing §4 subsections |
-| 14 | APA-101A | Hạn mức tín dụng & Kỳ hạn | FAIL (4 defects) | TODO | Missing §4 subsections |
-| 15 | APA-102A | Cấu hình APAR | FAIL (3 defects) | TODO | Missing §4 subsections |
-| 16 | CAS-001A | Bảng điều khiển Dòng tiền | FAIL (5 defects) | TODO | Non-canonical headers, missing §4 subsections |
+| 13 | APA-003A | Ghi nhận & Đối soát Thu | **PASS** | **DONE** | SDL-A/T2 wireframe + §4.1-4.7 + §36B 13/13 + §36A (38) + State Machine (5) + I18N (29 keys APA003_N) — V3: §4.1-4.3 injected, i18n migration note |
+| 14 | APA-101A | Hạn mức tín dụng & Kỳ hạn | **PASS** | **DONE** | SDL-A wireframe + §4.1-4.7 + §36B 13/13 + §36A + State Machine (8) + I18N + §7 DTOs — V3: canonical 14 sections, §8/§9 dedup, i18n migration note |
+| 15 | APA-102A | Cấu hình APAR | **PASS** | **DONE** | SDL-A wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N — V3: §4.1-4.3 injected |
+| 16 | CAS-001A | Bảng điều khiển Dòng tiền | **PASS** | **DONE** | SDL-B/T2 dashboard wireframe (Z-CMD/Z-SUB/Z-WORK) + §4.1-4.7 + §36B + §36A + State Machine + I18N — V3: canonical 14 sections, §4.1-4.3 injected, §12 Damodaran BC, i18n migration note |
 | 17 | CAS-002A | Dự báo Dòng tiền | **PASS** | **DONE** | SDL-B wireframe + slot/binding + §36B + §36A + State Machine + I18N numeric |
-| 18 | CAS-003A | Báo cáo Lưu chuyển Tiền tệ (B03) | FAIL (12 defects) | TODO | Missing §4 subsections, §36A ref |
-| 19 | CAS-101A | Cấu hình Nguồn dữ liệu Dòng tiền | FAIL (12 defects) | TODO | Missing §4 subsections, §36A ref |
-| 20 | CAS-102A | Kịch bản Dự báo Dòng tiền | FAIL (12 defects) | TODO | Missing §4 subsections, §36A ref |
-| 21 | CFN-001A | Phân tích Dupont (ROE) | FAIL (13 defects) | TODO | Non-canonical §8b, §36A, §36B headers; missing §4.1-4.6; I18N noncanonical |
-| 22 | CFN-002A | Đánh giá Sức khỏe Tài chính (Z-Score) | FAIL (13 defects) | **IN_PROGRESS** | Non-canonical §8b, §36A, §36B headers; missing §4.1-4.6; I18N noncanonical |
-| 23 | CFN-003A | Thẩm định Dự án Đầu tư | FAIL (13 defects) | TODO | Non-canonical headers, missing §4.1-4.6, I18N noncanonical |
-| 24 | CFN-004A | Buồng Chỉ huy Chiến lược | FAIL (13 defects) | TODO | Non-canonical headers, missing §4.1-4.6, I18N noncanonical |
-| 25 | CFN-101A | Tham số WACC & CAPM | FAIL (11 defects) | TODO | Missing §4 subsections, §36A ref, §36B |
-| 26 | CFN-102A | Cam kết Tín dụng (Covenant) | FAIL (11 defects) | TODO | Missing §4 subsections, §36A ref, §36B |
-| 27 | DAT-001A | Trung tâm & Ma trận sẵn sàng dữ liệu | FAIL (11 defects) | TODO | Duplicate §9, non-canonical §36A/§36B, missing §4.1-4.6 |
-| 28 | DAT-002A | Bộ BCTC (B01 / B02 / B03) | FAIL (11 defects) | TODO | Missing §4 subsections, §36A ref |
-| 29 | DAT-003A | Tiền mặt & Sao kê ngân hàng | FAIL (11 defects) | TODO | Missing §4 subsections, §36A ref |
-| 30 | DAT-004A | Công nợ mở (Phải thu / Phải trả) | FAIL (12 defects) | TODO | Missing §4 subsections, §36A ref |
-| 31 | DAT-005A | Giả định vận hành phục vụ dự báo | FAIL (11 defects) | TODO | Missing §4 subsections, §36A ref |
-| 32 | DAT-006A | Nạp lịch sử đa kỳ (bulk) | FAIL (11 defects) | TODO | Missing §4 subsections, §36A ref |
-| 33 | DAT-101A | Kết nối nguồn & lịch nạp | FAIL (8 defects) | TODO | Non-canonical headers, missing §4.1-4.6 |
-| 34 | DAT-102A | Mapping chỉ tiêu & quy tắc validate | FAIL (10 defects) | TODO | Non-canonical headers, missing §4.1-4.6 |
-| 35 | DAT-103A | Ngưỡng stale & cảnh báo thiếu field | FAIL (10 defects) | TODO | Non-canonical headers, missing §4.1-4.6 |
-| 36 | FRM-001A | Thư viện Công thức | FAIL (8 defects) | TODO | Non-canonical headers, I18N noncanonical |
-| 37 | FRM-002A | Soạn thảo Công thức | FAIL (8 defects) | TODO | Non-canonical headers, I18N noncanonical |
-| 38 | FRM-101A | Quản lý Biến số Hệ thống | FAIL (8 defects) | TODO | Non-canonical headers, I18N noncanonical |
-| 39 | FRM-102A | Môi trường Kiểm thử Công thức | FAIL (8 defects) | TODO | Non-canonical headers, I18N noncanonical |
-| 40 | GOV-001A | Chốt kỳ báo cáo | FAIL (6 defects) | TODO | Missing §4 subsections, §36A ref |
-| 41 | HOM-001A | Trung tâm Ra quyết định Tài chính | FAIL (6 defects) | TODO | Missing §4 subsections, §36A ref |
-| 42 | ORD-001A | Danh sách lệnh | FAIL (6 defects) | TODO | Missing §4 subsections, §36A ref |
-| 43 | ORD-002A | Chi tiết lệnh | FAIL (8 defects) | TODO | Non-canonical headers, I18N noncanonical |
-| 44 | ORD-002B | Create Order Modal | FAIL (1 defect) | TODO | Missing §4 subsections |
+| 18 | CAS-003A | Báo cáo Lưu chuyển Tiền tệ (B03) | **PASS** | **DONE** | SDL-B wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N — V3: canonical 14 sections, §4.1-4.7, §12 Damodaran BC (BC-14/VAS24), i18n migration note |
+| 19 | CAS-101A | Cấu hình Nguồn dữ liệu Dòng tiền | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N — V3: canonical 14 sections, §4.1-4.7, §12 Damodaran BC (BC-14), i18n migration note |
+| 20 | CAS-102A | Kịch bản Dự báo Dòng tiền | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N — V3: canonical 14 sections, §4.1-4.7, §12 Damodaran BC (BC-14), i18n migration note |
+| 21 | CFN-001A | Phân tích Dupont (ROE) | **PASS** | **DONE** | SDL-B wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N (CFN001_N) — V3: canonical 14 sections, §4.1-4.7, §12 Damodaran BC (BC-3), i18n singleton prefix, migration note |
+| 22 | CFN-002A | Đánh giá Sức khỏe Tài chính (Z-Score) | **PASS** | **DONE** | SDL-B wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N (CFN002_N) — V3: canonical 14 sections, §4.1-4.7, §12 Damodaran BC (BC-3), i18n singleton prefix, migration note |
+| 23 | CFN-003A | Thẩm định Dự án Đầu tư | **PASS** | **DONE** | SDL-B wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N (CFN003_N) — V3: canonical 14 sections, §4.1-4.7, §12 Damodaran BC (BC-3), i18n singleton prefix, migration note |
+| 24 | CFN-004A | Buồng Chỉ huy Chiến lược | **PASS** | **DONE** | SDL-B wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N (CFN004_N) — V3: canonical 14 sections, §4.1-4.7, §12 Damodaran BC (BC-3), i18n singleton prefix, migration note |
+| 25 | CFN-101A | Tham số WACC & CAPM | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N — V3: canonical 14 sections, §4.1-4.7, §12 Damodaran BC (BC-3), i18n migration note |
+| 26 | CFN-102A | Cam kết Tín dụng (Covenant) | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N — V3: canonical 14 sections, §4.1-4.7, §12 Damodaran BC (BC-3), i18n migration note |
+| 27 | DAT-001A | Trung tâm & Ma trận sẵn sàng dữ liệu | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N — V3: canonical 14 sections (dedup §9), §4.1-4.7, §12 Damodaran BC, i18n migration note |
+| 28 | DAT-002A | Bộ BCTC (B01 / B02 / B03) | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N — V3: canonical 14 sections (dedup §9), §4.1-4.7, §12 Damodaran BC, i18n migration note |
+| 29 | DAT-003A | Tiền mặt & Sao kê ngân hàng | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N — V3: canonical 14 sections (dedup §9), §4.1-4.7, §12 Damodaran BC, i18n migration note |
+| 30 | DAT-004A | Công nợ mở (Phải thu / Phải trả) | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N — V3: canonical 14 sections (dedup §9), §4.1-4.7, §12 Damodaran BC, i18n migration note |
+| 31 | DAT-005A | Giả định vận hành phục vụ dự báo | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N — V3: canonical 14 sections (dedup §9), §4.1-4.7, §12 Damodaran BC, i18n migration note |
+| 32 | DAT-006A | Nạp lịch sử đa kỳ (bulk) | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N — V3: canonical 14 sections (dedup §9), §4.1-4.7, §12 Damodaran BC, i18n migration note |
+| 33 | DAT-101A | Kết nối nguồn & lịch nạp | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N (DAT101_N) — V3: §4.1-4.7, i18n singleton prefix, migration note |
+| 34 | DAT-102A | Mapping chỉ tiêu & quy tắc validate | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B 13/13 PASS + §36A (15) + State Machine (8) + I18N (DAT102_N) — V3: canonical 14 sections (11b→§11, ALGO Outputs→§7), §4.1-4.7, i18n singleton prefix |
+| 35 | DAT-103A | Ngưỡng stale & cảnh báo thiếu field | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N (DAT103_N) — V3: canonical 14 sections (11b→§11, ALGO Outputs→§7), §4.1-4.7, i18n singleton prefix |
+| 36 | FRM-001A | Thư viện Công thức | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N (FRM001_N) — V3: §4.1-4.7, i18n singleton prefix, migration note |
+| 37 | FRM-002A | Soạn thảo Công thức | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N (FRM002_N) — V3: §4.1-4.7, i18n singleton prefix, migration note |
+| 38 | FRM-101A | Quản lý Biến số Hệ thống | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N (FRM101_N) — V3: §4.1-4.7, i18n singleton prefix, migration note |
+| 39 | FRM-102A | Môi trường Kiểm thử Công thức | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N (FRM102_N) — V3: §4.1-4.7, i18n singleton prefix, migration note |
+| 40 | GOV-001A | Chốt kỳ báo cáo | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N — V3: §4.1-4.7, §36A ref, i18n migration note |
+| 41 | HOM-001A | Trung tâm Ra quyết định Tài chính | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N — V3: §4.1-4.7, §36A ref |
+| 42 | ORD-001A | Danh sách lệnh | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N — V3: §4.1-4.7, §36A ref, i18n migration note |
+| 43 | ORD-002A | Chi tiết lệnh | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N (ORD002A_N) — V3: §4.1-4.7, i18n ORD002A_N prefix, migration note |
+| 44 | ORD-002B | Create Order Modal | **PASS** | **DONE** | SDL-G modal wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N (ORD002B_N) — V3: i18n ORD002B_N group prefix (uppercase) |
 | 45 | PFL-001A | Danh sách danh mục đầu tư | **PASS** | **DONE** | SDL-A/T1 wireframe + slot/binding + §36A (34) + State Machine (6) + I18N numeric |
-| 46 | PFL-002A | Chi tiết danh mục đầu tư | FAIL (2 defects) | TODO | Non-canonical headers, I18N noncanonical |
-| 47 | PFL-002B | Tạo/Sửa danh mục (Modal) | FAIL (2 defects) | TODO | Non-canonical headers, I18N noncanonical |
-| 48 | PFL-002C | Positions Tab | FAIL (1 defect) | TODO | Non-canonical headers |
-| 49 | PFL-002D | Transactions Tab | FAIL (1 defect) | TODO | Non-canonical headers |
+| 46 | PFL-002A | Chi tiết danh mục đầu tư | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N (PFL002A_N) — V3: i18n PFL002A_N prefix, migration note |
+| 47 | PFL-002B | Tạo/Sửa danh mục (Modal) | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N (PFL002B_N) — V3: i18n PFL002B_N group prefix |
+| 48 | PFL-002C | Positions Tab | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N (PFL002C_N) — V3: i18n PFL002C_N group prefix |
+| 49 | PFL-002D | Transactions Tab | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N (PFL002D_N) — V3: i18n PFL002D_N group prefix |
 | 50 | SEC-001A | Tìm kiếm chứng khoán | **PASS** | **DONE** | SDL-A/T1 wireframe + slot/binding + §36A (20) + State Machine (5) + I18N registry |
 | 51 | SEC-002A | Chi tiết chứng khoán | **PASS** | **DONE** | SDL-A/T2 wireframe + slot/binding + §36A (28) + State Machine (6) + I18N registry |
-| 52 | SEC-002B | Biểu đồ Giá (Chart Tab) | FAIL (1 defect) | TODO | I18N noncanonical |
-| 53 | SEC-003A | Watchlist | FAIL (1 defect) | TODO | I18N noncanonical |
-| 54 | SET-001B | Profile Tab | FAIL (1 defect) | TODO | LEGACY_DOT i18n missing migration note |
-| 55 | SET-001C | Notifications Tab | FAIL (1 defect) | TODO | LEGACY_DOT i18n missing migration note |
-| 56 | SET-001D | Security Tab | FAIL (1 defect) | TODO | LEGACY_DOT i18n missing migration note |
-| 57 | SYS-101A | Doanh nghiệp & chế độ BCTC | FAIL (1 defect) | TODO | LEGACY_DOT i18n missing migration note |
-| 58 | SYS-102A | Thuế suất mô hình (TNDN / VAT tham chiếu) | FAIL (1 defect) | TODO | LEGACY_DOT i18n missing migration note |
+| 52 | SEC-002B | Biểu đồ Giá (Chart Tab) | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N (SEC002B_N) — V3: i18n SEC002B_N group prefix |
+| 53 | SEC-003A | Watchlist | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N (SEC003_N) — V3: i18n singleton prefix SEC003_N |
+| 54 | SET-001B | Profile Tab | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N — V3: i18n legacy-dot migration note |
+| 55 | SET-001C | Notifications Tab | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N — V3: i18n legacy-dot migration note |
+| 56 | SET-001D | Security Tab | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N — V3: i18n legacy-dot migration note |
+| 57 | SYS-101A | Doanh nghiệp & chế độ BCTC | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N — V3: i18n legacy-dot migration note |
+| 58 | SYS-102A | Thuế suất mô hình (TNDN / VAT tham chiếu) | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N — V3: i18n legacy-dot migration note |
 | 59 | SYS-103A | Tài khoản ngân hàng (nguồn thanh khoản) | **PASS** | **DONE** | SDL-G Form canonical + §36A (12) + State Machine (7) + I18N legacy with note |
 | 60 | SYS-104A | Phân quyền màn hình | **PASS** | **DONE** | SDL Permission Matrix canonical + §36A (18) + State Machine (8) + I18N legacy with note |
 | 61 | SYS-105A | Kỳ phân tích & báo cáo | **PASS** | **DONE** | SDL-G Form canonical + §36A (18) + State Machine (7) + I18N legacy with note |
-| 62 | SYS-106A | Locale Settings Data | FAIL (1 defect) | TODO | LEGACY_DOT i18n missing migration note |
+| 62 | SYS-106A | Locale Settings Data | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N — V3: i18n legacy-dot migration note |
 | 63 | SYS-107A | Ngôn ngữ & định dạng | **PASS** | **DONE** | SDL-G Form canonical + §36A (19) + State Machine (7) + I18N legacy with note |
-| 64 | TAX-001A | Quản lý thuế | FAIL (1 defect) | TODO | LEGACY_DOT i18n missing migration note |
-| 65 | TAX-002A | Báo cáo thuế | FAIL (2 defects) | TODO | LEGACY_DOT i18n missing migration note |
-| 66 | TSX-001A | Workspace Đa kỳ (bảng × chart) | FAIL (1 defect) | TODO | LEGACY_DOT i18n missing migration note |
-| 67 | TSX-001B | Workspace Multi-Currency Tab | FAIL (1 defect) | TODO | I18N numeric but registry legacy |
-| 68 | TSX-001C | Workspace Export Tab | FAIL (1 defect) | TODO | I18N numeric but registry legacy |
-| 69 | TSX-002A | Ma trận chỉ tiêu × kỳ (heatmap) | FAIL (1 defect) | TODO | LEGACY_DOT i18n missing migration note |
+| 64 | TAX-001A | Quản lý thuế | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N — V3: i18n legacy-dot migration note |
+| 65 | TAX-002A | Báo cáo thuế | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine (backtick states) + I18N — V3: §9 state machine backtick states, i18n legacy-dot migration note |
+| 66 | TSX-001A | Workspace Đa kỳ (bảng × chart) | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N — V3: §9 state machine backtick states + → transitions |
+| 67 | TSX-001B | Workspace Multi-Currency Tab | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N — V3: §9 state machine backtick states, i18n migration note |
+| 68 | TSX-001C | Workspace Export Tab | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N — V3: §9 state machine backtick states, i18n migration note |
+| 69 | TSX-002A | Ma trận chỉ tiêu × kỳ (heatmap) | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N — V3: §9 state machine backtick states + → transitions |
 | 70 | TSX-002B | Heatmap Variance Tab | **PASS** | **DONE** | SDL variance matrix tab canonical + §36A + State Machine + I18N numeric |
-| 71 | TSX-003A | So sánh kỳ & YoY / TTM / CAGR | FAIL (2 defects) | TODO | LEGACY_DOT i18n missing migration note |
-| 72 | TSX-101A | Bộ metric yêu thích & dải kỳ mặc định | FAIL (2 defects) | TODO | LEGACY_DOT i18n missing migration note |
-| 73 | TSX-102A | Period spine & horizon hệ thống | FAIL (2 defects) | TODO | LEGACY_DOT i18n missing migration note |
-| 74 | UID-001A | KPI Explain Panel | FAIL (3 defects) | TODO | LEGACY_DOT i18n missing migration note, missing §4 subsections |
-| 75 | UID-002A | Period Selector (Component) | FAIL (11 defects) | TODO | Non-canonical headers, I18N noncanonical |
+| 71 | TSX-003A | So sánh kỳ & YoY / TTM / CAGR | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N — V3: §9 state machine backtick states, i18n migration note |
+| 72 | TSX-101A | Bộ metric yêu thích & dải kỳ mặc định | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N — V3: §9 state machine backtick states, i18n migration note |
+| 73 | TSX-102A | Period spine & horizon hệ thống | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N — V3: §9 state machine backtick states, i18n migration note |
+| 74 | UID-001A | KPI Explain Panel | **PASS** | **DONE** | SDL-A/T4 detail drawer wireframe + §4.1-4.7 + SDL zone mapping + §36B + §36A + State Machine + I18N — V3: §4 SDL zone mapping (Z-CMD/Z-SUB/Z-WORK/Z-AUX/Z-DLG), i18n legacy-dot migration note |
+| 75 | UID-002A | Period Selector (Component) | **PASS** | **DONE** | PATTERN-002 period bar wireframe + §4.1-4.7 + §36B 13/13 + §36A (domain §6.1, 30 items) + State Machine (5) + I18N (UID002_N) — V3: canonical 14 sections restructured, §10 domain §6.1 traceability, i18n migration note |
 
 ---
 

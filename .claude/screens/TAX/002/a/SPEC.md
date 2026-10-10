@@ -264,20 +264,20 @@ interface GenerateTaxReportDTO {
 
 | State | Description |
 |---|---|
-| INITIAL | Page loaded, no year selected |
-| SELECTING | Year selection in progress |
-| GENERATING | Report generation in progress |
-| LOADED | Report displayed |
-| EXPORTING | Export (PDF/XLSX) in progress |
-| ERROR | API error |
+| `INITIAL` | Page loaded, no year selected |
+| `SELECTING` | Year selection in progress |
+| `GENERATING` | Report generation in progress |
+| `LOADED` | Report displayed |
+| `EXPORTING` | Export (PDF/XLSX) in progress |
+| `ERROR` | API error |
 
 ```
-INITIAL ──year change──▶ SELECTING ──generate──▶ GENERATING ──success──▶ LOADED ──export──▶ EXPORTING ──success──▶ LOADED
+INITIAL ──year change──→ SELECTING ──generate──→ GENERATING ──success──→ LOADED ──export──→ EXPORTING ──success──→ LOADED
  (ReportPeriodSelected)                    (UC-TAX002A-001) (TaxReportGenerated)        (UC-TAX002A-003/004)      (TaxReportExported)
                                                       │
                                                    failure
-                                                      ▼
-                                                    ERROR ──retry──▶ GENERATING
+                                                      →
+                                                    ERROR ──retry──→ GENERATING
 ```
 
 ## 10. §36A — Domain Traceability (mirror domain §6.1 — 23 items)
@@ -396,6 +396,8 @@ INITIAL ──year change──▶ SELECTING ──generate──▶ GENERATING 
 **Planned keys (12, design SoT for step-5):** fields.totalGrossProceeds, fields.totalCostBasis, fields.totalProceeds, fields.washSaleDisallowances, fields.taxLiabilityFormula, fields.lotAcquisitionDate, fields.lotDisposalDate, fields.lotQuantity, fields.lotProceeds, fields.lotCapitalGain, fields.lotHoldingTerm, messages.retry.
 
 **§13 total: 33 actual keys + 12 planned = 45 keys.**
+
+> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của TAX-002A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 liệt kê keys legacy dot. Migration sang registry numeric `{TAX002}_{N}` sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
 
 ## 14. Liên kết
 

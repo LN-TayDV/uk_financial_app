@@ -31,15 +31,19 @@ Chạy thử công thức với giá trị biến — so sánh kỳ vọng PASS/
 
 > **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design).
 
-**Pattern:** SDL-A / T1 — Môi trường kiểm thử: list master (grid Tên case | Kỳ vọng | Dung sai | Trạng thái) + test form (Z-WORK) chạy thử 1 công thức với biến nhập tay, so sánh kỳ vọng và log bước tính. Phù hợp vì task = chọn 1 test case rồi chạy/xem kết quả; không phải filter + multi result (SDL-B) hay batch grid (SDL-E).
+### 4.1 Pattern Decision
 
-**Zone allocation (full-screen):**
+SDL-A / T1 — Môi trường kiểm thử: list master (grid Tên case | Kỳ vọng | Dung sai | Trạng thái) + test form (Z-WORK) chạy thử 1 công thức với biến nhập tay, so sánh kỳ vọng và log bước tính. Phù hợp vì task = chọn 1 test case rồi chạy/xem kết quả; không phải filter + multi result (SDL-B) hay batch grid (SDL-E).
+
+### 4.2 Zone Allocation
 
 | Zone | ASCII Region | Content | SDL Rule |
 |------|--------------|---------|----------|
 | Z-CMD | Top | [NAV] + [SEC Chạy batch] [SEC So sánh outputs] | R06 |
 | Z-SUB | Below Z-CMD | Grid test suite (Tên case | Kỳ vọng | Dung sai | Trạng thái | [Chạy] [Xóa]) | R07, R08, R18 |
 | Z-WORK | Center/Bottom | Form test 5 sections: CHỌN CÔNG THỨC · NHẬP GIÁ TRỊ BIẾN · KỲ VỌNG & CHẠY · KẾT QUẢ · NHẬT KÝ BƯỚC TÍNH | R09 |
+
+### 4.3 Wireframe
 
 ```
 ┌─ Z-CMD ────────────────────────────────────────────────────────────┐
@@ -71,7 +75,7 @@ Chạy thử công thức với giá trị biến — so sánh kỳ vọng PASS/
 └───────────────────────────────────────────────────────────────────────┘
 ```
 
-**Slot sheet:**
+### 4.4 Slot Sheet
 
 | Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
 |------|------|-------|----------|------------------|-------------|
@@ -96,7 +100,7 @@ Chạy thử công thức với giá trị biến — so sánh kỳ vọng PASS/
 | diffDisplay | Z-WORK | display | — | S | sau khi chạy |
 | stepLogPanel | Z-WORK | panel (expandable) | — | L | sau khi chạy |
 
-**Binding sheet:**
+### 4.5 Binding Sheet
 
 | Slot | Event | App Operation | Domain Operation | Next UI State | Message |
 |------|-------|---------------|------------------|---------------|---------|
@@ -116,7 +120,11 @@ Chạy thử công thức với giá trị biến — so sánh kỳ vọng PASS/
 - `[Chạy batch]` Z-CMD → BATCH_RUN, cập nhật nhiều row.
 - `[Lưu test case]` → save to suite, refresh Z-SUB grid.
 
-**ALGO Mapping in Wireframe:**
+### 4.6 Exceptions
+
+Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
+
+### 4.7 ALGO Mapping in Wireframe
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |-----------------|-------------|------------------|
@@ -373,79 +381,81 @@ interface TestHistoryDTO {
 
 | Key | Vietnamese | Notes |
 |-----|------------|-------|
-| `frm102_screen_title` | Môi trường Kiểm thử Công thức | Header and Title |
-| `frm102_formula_selector` | Chọn công thức | Dropdown |
-| `frm102_case_name_text` | Tên test case | Text |
-| `frm102_col_var_name` | Tên biến | Grid column |
-| `frm102_col_input_value` | Giá trị nhập | Grid column |
-| `frm102_expected_input_field` | Kỳ vọng | Input |
-| `frm102_tolerance_input_field` | Dung sai | Input |
-| `frm102_tolerance_pct_toggle` | Dung sai % | Toggle |
-| `frm102_run_test_btn` | Chạy thử | Button |
-| `frm102_result_badge` | Kết quả | Badge |
-| `frm102_actual_value_display` | Thực tế | Display |
-| `frm102_expected_value_display` | Kỳ vọng | Display |
-| `frm102_diff_display` | Chênh lệch | Display |
-| `frm102_error_message_display` | Thông báo lỗi | Display |
-| `frm102_run_batch_btn` | Chạy batch | Button |
-| `frm102_batch_summary` | Tóm tắt batch | Display |
-| `frm102_pass_count_display` | Số test passed | Display |
-| `frm102_fail_count_display` | Số test failed | Display |
-| `frm102_warn_count_display` | Số test warning | Display |
-| `frm102_total_count_display` | Tổng số test | Display |
-| `frm102_save_test_btn` | Lưu test case | Button |
-| `frm102_compare_btn` | So sánh outputs | Button |
-| `frm102_regression_warning` | Cảnh báo hồi quy | Banner |
-| `frm102_deep_link_back_btn` | Quay lại công thức | Button |
-| `frm102_loading_skeleton` | Đang tải... | Loading |
-| `frm102_error_state` | Lỗi hệ thống | Error |
-| `frm102_empty_state` | Không có test case | Empty state |
-| `frm102_nav_back_button` | Quay lại | Button (Z-CMD) |
-| `frm102_delete_test_case_button` | Xóa test case | Button (Z-SUB grid) |
-| `frm102_input_doanh_thu` | Doanh thu | Input |
-| `frm102_input_ca` | Tài sản ngắn | Input |
-| `frm102_input_cl` | Tài sản dài | Input |
-| `frm102_input_no` | Nợ | Input |
+| `FRM102_1` | Môi trường Kiểm thử Công thức | Header and Title |
+| `FRM102_2` | Chọn công thức | Dropdown |
+| `FRM102_3` | Tên test case | Text |
+| `FRM102_4` | Tên biến | Grid column |
+| `FRM102_5` | Giá trị nhập | Grid column |
+| `FRM102_6` | Kỳ vọng | Input |
+| `FRM102_7` | Dung sai | Input |
+| `FRM102_8` | Dung sai % | Toggle |
+| `FRM102_9` | Chạy thử | Button |
+| `FRM102_10` | Kết quả | Badge |
+| `FRM102_11` | Thực tế | Display |
+| `FRM102_12` | Kỳ vọng | Display |
+| `FRM102_13` | Chênh lệch | Display |
+| `FRM102_14` | Thông báo lỗi | Display |
+| `FRM102_15` | Chạy batch | Button |
+| `FRM102_16` | Tóm tắt batch | Display |
+| `FRM102_17` | Số test passed | Display |
+| `FRM102_18` | Số test failed | Display |
+| `FRM102_19` | Số test warning | Display |
+| `FRM102_20` | Tổng số test | Display |
+| `FRM102_21` | Lưu test case | Button |
+| `FRM102_22` | So sánh outputs | Button |
+| `FRM102_23` | Cảnh báo hồi quy | Banner |
+| `FRM102_24` | Quay lại công thức | Button |
+| `FRM102_25` | Đang tải... | Loading |
+| `FRM102_26` | Lỗi hệ thống | Error |
+| `FRM102_27` | Không có test case | Empty state |
+| `FRM102_28` | Quay lại | Button (Z-CMD) |
+| `FRM102_29` | Xóa test case | Button (Z-SUB grid) |
+| `FRM102_30` | Doanh thu | Input |
+| `FRM102_31` | Tài sản ngắn | Input |
+| `FRM102_32` | Tài sản dài | Input |
+| `FRM102_33` | Nợ | Input |
 
 ### en.json
 
 | Key | English | Notes |
 |-----|---------|-------|
-| `frm102_screen_title` | Formula Test Environment | Header and Title |
-| `frm102_formula_selector` | Select Formula | Dropdown |
-| `frm102_case_name_text` | Test Case Name | Text |
-| `frm102_col_var_name` | Variable Name | Grid column |
-| `frm102_col_input_value` | Input Value | Grid column |
-| `frm102_expected_input_field` | Expected | Input |
-| `frm102_tolerance_input_field` | Tolerance | Input |
-| `frm102_tolerance_pct_toggle` | Tolerance % | Toggle |
-| `frm102_run_test_btn` | Run Test | Button |
-| `frm102_result_badge` | Result | Badge |
-| `frm102_actual_value_display` | Actual | Display |
-| `frm102_expected_value_display` | Expected | Display |
-| `frm102_diff_display` | Difference | Display |
-| `frm102_error_message_display` | Error Message | Display |
-| `frm102_run_batch_btn` | Run Batch | Button |
-| `frm102_batch_summary` | Batch Summary | Display |
-| `frm102_pass_count_display` | Pass Count | Display |
-| `frm102_fail_count_display` | Fail Count | Display |
-| `frm102_warn_count_display` | Warn Count | Display |
-| `frm102_total_count_display` | Total Count | Display |
-| `frm102_save_test_btn` | Save Test Case | Button |
-| `frm102_compare_btn` | Compare Outputs | Button |
-| `frm102_regression_warning` | Regression Warning | Banner |
-| `frm102_deep_link_back_btn` | Go Back to Formula | Button |
-| `frm102_loading_skeleton` | Loading... | Loading |
-| `frm102_error_state` | System Error | Error |
-| `frm102_empty_state` | No Test Cases | Empty state |
-| `frm102_nav_back_button` | Go Back | Button (Z-CMD) |
-| `frm102_delete_test_case_button` | Delete Test Case | Button (Z-SUB grid) |
-| `frm102_input_doanh_thu` | Revenue | Input |
-| `frm102_input_ca` | Current Assets | Input |
-| `frm102_input_cl` | Current Liabilities | Input |
-| `frm102_input_no` | Debt | Input |
+| `FRM102_1` | Formula Test Environment | Header and Title |
+| `FRM102_2` | Select Formula | Dropdown |
+| `FRM102_3` | Test Case Name | Text |
+| `FRM102_4` | Variable Name | Grid column |
+| `FRM102_5` | Input Value | Grid column |
+| `FRM102_6` | Expected | Input |
+| `FRM102_7` | Tolerance | Input |
+| `FRM102_8` | Tolerance % | Toggle |
+| `FRM102_9` | Run Test | Button |
+| `FRM102_10` | Result | Badge |
+| `FRM102_11` | Actual | Display |
+| `FRM102_12` | Expected | Display |
+| `FRM102_13` | Difference | Display |
+| `FRM102_14` | Error Message | Display |
+| `FRM102_15` | Run Batch | Button |
+| `FRM102_16` | Batch Summary | Display |
+| `FRM102_17` | Pass Count | Display |
+| `FRM102_18` | Fail Count | Display |
+| `FRM102_19` | Warn Count | Display |
+| `FRM102_20` | Total Count | Display |
+| `FRM102_21` | Save Test Case | Button |
+| `FRM102_22` | Compare Outputs | Button |
+| `FRM102_23` | Regression Warning | Banner |
+| `FRM102_24` | Go Back to Formula | Button |
+| `FRM102_25` | Loading... | Loading |
+| `FRM102_26` | System Error | Error |
+| `FRM102_27` | No Test Cases | Empty state |
+| `FRM102_28` | Go Back | Button (Z-CMD) |
+| `FRM102_29` | Delete Test Case | Button (Z-SUB grid) |
+| `FRM102_30` | Revenue | Input |
+| `FRM102_31` | Current Assets | Input |
+| `FRM102_32` | Current Liabilities | Input |
+| `FRM102_33` | Debt | Input |
 
 **Total: 33 I18N keys (vi/en paired). Target: >= 15. Status: PASS.**
+
+> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của FRM-102A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `FRM102_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
 
 ## 14. Liên kết
 

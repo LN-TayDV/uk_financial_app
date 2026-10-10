@@ -35,6 +35,20 @@ Cấu hình kênh nạp dữ liệu (file/API/Excel), lịch nhắc theo cron, v
 
 > **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: **SDL-G** (Setting Form, full-screen variant) với zone Z-CMD/Z-SUB/Z-WORK.
 
+### 4.1 Pattern Decision
+
+**Pattern:** wire — SDL pattern per SCREEN_DESIGN_LANGUAGE.md (SoT duy nhất cho UI design). Pattern lựa chọn vì phù hợp task của DAT-101A; xem domain/design.md §1.
+
+### 4.2 Zone Allocation
+
+| Zone | Content |
+|---|---|
+| Z-CMD | Command bar (actions + filters) |
+| Z-SUB | Subject / context strip (KPI + tabs) |
+| Z-WORK | Primary work area (table / chart / form) |
+
+### 4.3 Wireframe
+
 ```
 ┌─ Z-CMD ───────────────────────────────────────────────────────────────┐
 │ [NAV ← Back] "Kết nối nguồn & lịch nạp"                               │
@@ -61,7 +75,36 @@ Cấu hình kênh nạp dữ liệu (file/API/Excel), lịch nhắc theo cron, v
 └────────────────────────────────────────────────────────────────────────┘
 ```
 
-**ALGO Mapping in Wireframe:**
+### 4.4 Slot Sheet
+
+| Slot | Zone | Glyph | Required | Width | Enable Rule | Ghi chú |
+|---|---|---|---|---|---|---|
+| sourceSystem | Z-WORK | [▼] select | ✓ | M | LOADED | — Hệ thống nguồn |
+| displayName | Z-WORK | [__] text | ✓ | M | LOADED | — Tên hiển thị |
+| frequency | Z-WORK | ( ) radio | ✓ | M | LOADED | — Tần suất |
+| cronExpression | Z-WORK | [__] text | — | M | LOADED | — Lịch nhắc (cron) |
+| enabled | Z-WORK | [—] switch | — | M | LOADED | — Trạng thái |
+| ownerKKT | Z-WORK | [👤] user picker | ✓ | M | LOADED | — Owner KKT |
+| allowedSourceSystems | Z-WORK | [▼] select | ✓ | M | LOADED | — Hệ thống cho phép |
+| lastSuccessAt | Z-WORK | — display | — | M | LOADED | — Lần nạp thành công |
+| lastErrorAt | Z-WORK | — display | — | M | LOADED | — Lần nạp lỗi |
+| loadHistory | Z-WORK | table | — | M | LOADED | — Lịch sử nạp |
+
+### 4.5 Binding Sheet
+
+| Slot | Event | App Operation | Domain (Use Case) | Next UI State |
+|---|---|---|---|---|
+| l_u | click | Persist config to backend | UC-DAT-009 | LOADED (quyền: QTV, KKT) |
+| h_y | click | Discard changes | — | LOADED (quyền: —) |
+| ki_m_tra_k_t_n_i | click | Test API connection to source | UC-DAT-009 | LOADED (quyền: QTV) |
+| ch_y_ngay | click | Trigger manual load run | UC-DAT-009 | LOADED (quyền: QTV) |
+| xo | click | Delete connection config | UC-DAT-009 | LOADED (quyền: QTV) |
+
+### 4.6 Exceptions
+
+Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
+
+### 4.7 ALGO Mapping in Wireframe
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
@@ -296,49 +339,51 @@ interface LoadRunResult {
 
 | Key | Vietnamese | Notes |
 |-----|------------|-------|
-| `dat101_screen_title` | Kết nối nguồn & lịch nạp | Header |
-| `dat101_nav_back` | Quay lại | Back button |
-| `dat101_section_kech_nap` | Kênh nạp | Form section |
-| `dat101_field_source_system` | Hệ thống nguồn | Dropdown label |
-| `dat101_field_display_name` | Tên hiển thị | Text input |
-| `dat101_field_frequency` | Tần suất | Radio group label |
-| `dat101_freq_manual` | Thủ công | Option |
-| `dat101_freq_daily` | Hàng ngày | Option |
-| `dat101_freq_weekly` | Hàng tuần | Option |
-| `dat101_freq_monthly` | Hàng tháng | Option |
-| `dat101_freq_custom` | Tùy chỉnh | Option |
-| `dat101_field_cron` | Lịch nhắc (cron) | Text input |
-| `dat101_field_enabled` | Trạng thái hoạt động | Switch |
-| `dat101_field_owner_kkt` | Owner KKT | User picker |
-| `dat101_field_allowed_sources` | Hệ thống nguồn cho phép | Multi-select |
-| `dat101_btn_save` | Lưu | Primary button |
-| `dat101_btn_cancel` | Hủy | Secondary button |
-| `dat101_btn_test_conn` | Kiểm tra kết nối | Secondary button |
-| `dat101_btn_run_now` | Chạy ngay | Action button |
-| `dat101_btn_retry` | Thử lại | Error state button |
-| `dat101_state_no_config` | Chưa thiết lập kênh nạp — dùng mặc định File | Empty state |
-| `dat101_error_connection` | Không kết nối được — kiểm tra token và URL | Error message |
-| `dat101_error_cron_invalid` | Cron expression không hợp lệ | Validation error |
-| `dat101_error_owner_required` | Owner KKT là bắt buộc khi bật lịch nhắc | Validation error |
-| `dat101_error_source_required` | Phải chọn ít nhất 1 hệ thống nguồn | Validation error |
-| `dat101_status_success` | Hoạt động | Status badge |
-| `dat101_status_disabled` | Tắt | Status badge |
-| `dat101_status_error` | Lỗi | Status badge |
-| `dat101_history_date` | Ngày | Table column |
-| `dat101_history_status` | Trạng thái | Table column |
-| `dat101_history_rows` | Số bản ghi | Table column |
-| `dat101_history_errors` | Lỗi | Table column |
-| `dat101_status_card_last_sync` | Lần đồng bộ cuối | Status card label |
-| `dat101_status_card_stale` | Dữ liệu cũ — bấm Chạy ngay để cập nhật | Stale warning |
-| `dat101_loading` | Đang tải... | Loading state |
-| `dat101_saving` | Đang lưu... | Saving state |
-| `dat101_testing` | Đang kiểm tra... | Testing state |
-| `dat101_running` | Đang chạy... | Running state |
-| `dat101_success_saved` | Đã lưu cấu hình thành công | Success toast |
-| `dat101_success_tested` | Kết nối thành công | Success toast |
-| `dat101_success_run` | Chạy thành công — {n} bản ghi đã nạp | Success toast |
+| `DAT101_1` | Kết nối nguồn & lịch nạp | Header |
+| `DAT101_2` | Quay lại | Back button |
+| `DAT101_3` | Kênh nạp | Form section |
+| `DAT101_4` | Hệ thống nguồn | Dropdown label |
+| `DAT101_5` | Tên hiển thị | Text input |
+| `DAT101_6` | Tần suất | Radio group label |
+| `DAT101_7` | Thủ công | Option |
+| `DAT101_8` | Hàng ngày | Option |
+| `DAT101_9` | Hàng tuần | Option |
+| `DAT101_10` | Hàng tháng | Option |
+| `DAT101_11` | Tùy chỉnh | Option |
+| `DAT101_12` | Lịch nhắc (cron) | Text input |
+| `DAT101_13` | Trạng thái hoạt động | Switch |
+| `DAT101_14` | Owner KKT | User picker |
+| `DAT101_15` | Hệ thống nguồn cho phép | Multi-select |
+| `DAT101_16` | Lưu | Primary button |
+| `DAT101_17` | Hủy | Secondary button |
+| `DAT101_18` | Kiểm tra kết nối | Secondary button |
+| `DAT101_19` | Chạy ngay | Action button |
+| `DAT101_20` | Thử lại | Error state button |
+| `DAT101_21` | Chưa thiết lập kênh nạp — dùng mặc định File | Empty state |
+| `DAT101_22` | Không kết nối được — kiểm tra token và URL | Error message |
+| `DAT101_23` | Cron expression không hợp lệ | Validation error |
+| `DAT101_24` | Owner KKT là bắt buộc khi bật lịch nhắc | Validation error |
+| `DAT101_25` | Phải chọn ít nhất 1 hệ thống nguồn | Validation error |
+| `DAT101_26` | Hoạt động | Status badge |
+| `DAT101_27` | Tắt | Status badge |
+| `DAT101_28` | Lỗi | Status badge |
+| `DAT101_29` | Ngày | Table column |
+| `DAT101_30` | Trạng thái | Table column |
+| `DAT101_31` | Số bản ghi | Table column |
+| `DAT101_32` | Lỗi | Table column |
+| `DAT101_33` | Lần đồng bộ cuối | Status card label |
+| `DAT101_34` | Dữ liệu cũ — bấm Chạy ngay để cập nhật | Stale warning |
+| `DAT101_35` | Đang tải... | Loading state |
+| `DAT101_36` | Đang lưu... | Saving state |
+| `DAT101_37` | Đang kiểm tra... | Testing state |
+| `DAT101_38` | Đang chạy... | Running state |
+| `DAT101_39` | Đã lưu cấu hình thành công | Success toast |
+| `DAT101_40` | Kết nối thành công | Success toast |
+| `DAT101_41` | Chạy thành công — {n} bản ghi đã nạp | Success toast |
 
-**Total: 42 I18N keys. Target: >= 15. Status: PASS.**
+**Total: 41 I18N keys. Target: >= 15. Status: PASS.**
+
+> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của DAT-101A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `DAT101_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
 
 ## 14. Liên kết
 

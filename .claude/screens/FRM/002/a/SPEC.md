@@ -37,15 +37,19 @@ Tạo/sửa công thức tùy chỉnh — MVP = nhân bản (clone) từ FRM-001
 
 > **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design).
 
-**Pattern:** SDL-A rút gọn / T2 — Formula editor: form soạn thảo công thức (Z-WORK) với Thư viện biến (Z-SUB) làm danh sách chọn subject để chèn vào biểu thức, commands ở Z-CMD. Phù hợp vì task = chỉnh sửa 1 công thức (clone từ FRM-001) rồi lưu; không phải master-detail CRUD trên list (SDL-A đầy đủ) hay condition editor (SDL-C).
+### 4.1 Pattern Decision
 
-**Zone allocation (full-screen):**
+SDL-A rút gọn / T2 — Formula editor: form soạn thảo công thức (Z-WORK) với Thư viện biến (Z-SUB) làm danh sách chọn subject để chèn vào biểu thức, commands ở Z-CMD. Phù hợp vì task = chỉnh sửa 1 công thức (clone từ FRM-001) rồi lưu; không phải master-detail CRUD trên list (SDL-A đầy đủ) hay condition editor (SDL-C).
+
+### 4.2 Zone Allocation
 
 | Zone | ASCII Region | Content | SDL Rule |
 |------|--------------|---------|----------|
 | Z-CMD | Top | [NAV] + tiêu đề + [PRI Lưu & K.A.] [SEC Lưu nháp] [SEC Hủy] | R06, R24 |
 | Z-SUB | Left | (List) Thư viện biến — chọn biến để chèn vào biểu thức | R07, R08 |
 | Z-WORK | Center/Right | Form soạn thảo: Tên · Mã · Nhóm · Trạng thái · Biểu thức · Mô tả + [Kiểm tra cú pháp] + [Chạy thử] | R09 |
+
+### 4.3 Wireframe
 
 ```
 ┌─ Z-CMD ──────────────────────────────────────────────────────────────┐
@@ -63,7 +67,7 @@ Tạo/sửa công thức tùy chỉnh — MVP = nhân bản (clone) từ FRM-001
 └────────────────────────────────────────┴──────────────────────────────────────┘
 ```
 
-**Slot sheet:**
+### 4.4 Slot Sheet
 
 | Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
 |------|------|-------|----------|------------------|-------------|
@@ -81,7 +85,7 @@ Tạo/sửa công thức tùy chỉnh — MVP = nhân bản (clone) từ FRM-001
 | textareaMoTa | Z-WORK | [........] | — | L | max 1000 ký tự |
 | testRunBtn | Z-WORK | [RUN] | — | M | → FRM-101 với biểu thức hiện tại |
 
-**Binding sheet:**
+### 4.5 Binding Sheet
 
 | Slot | Event | App Operation | Domain Operation | Next UI State | Message |
 |------|-------|---------------|------------------|---------------|---------|
@@ -93,7 +97,11 @@ Tạo/sửa công thức tùy chỉnh — MVP = nhân bản (clone) từ FRM-001
 | testRunBtn | click | navigate | — | → FRM-101 | — |
 | cancelBtn / navBack | click | navigate | — | → FRM-001 | — |
 
-**ALGO Mapping in Wireframe:**
+### 4.6 Exceptions
+
+Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
+
+### 4.7 ALGO Mapping in Wireframe
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
@@ -327,55 +335,57 @@ interface ExecuteResult {
 
 | Key | Vietnamese | Notes |
 |-----|------------|-------|
-| `frm002_screen_title` | Soạn thảo Công thức | Header |
-| `frm002_field_ten` | Tên | Text input |
-| `frm002_field_ma` | Mã | Text input |
-| `frm002_field_nhom` | Nhóm | Dropdown |
-| `frm002_field_bieu_thuc` | Biểu thức | Editor |
-| `frm002_field_mo_ta` | Mô tả | Textarea |
-| `frm002_field_trang_thai` | Trạng thái | Dropdown |
-| `frm002_var_library` | Thư viện biến | Left panel |
-| `frm002_btn_kiem_tra` | Kiểm tra cú pháp | Action button |
-| `frm002_btn_luu_nhap` | Lưu nháp | Primary button |
-| `frm002_btn_luu_kich_hoat` | Lưu & Kích hoạt | Primary button |
-| `frm002_btn_chay_thu` | Chạy thử | Secondary button |
-| `frm002_btn_huy` | Hủy | Secondary button |
-| `frm002_error_syntax` | Ngoặc không khớp | Validation error |
-| `frm002_error_var_missing` | Biến {X} không tồn tại | Validation error |
-| `frm002_error_required` | Tên và Nhóm là bắt buộc | Validation error |
-| `frm002_error_locked` | Công thức đã đóng băng — không lưu | Validation error |
-| `frm002_clone_mode` | Chế độ nhân bản — chỉnh sửa tên/mã | Info banner |
-| `frm002_loading` | Đang tải... | Loading |
-| `frm002_validating` | Đang kiểm tra... | Validating |
-| `frm002_saving` | Đang lưu... | Saving |
+| `FRM002_1` | Soạn thảo Công thức | Header |
+| `FRM002_2` | Tên | Text input |
+| `FRM002_3` | Mã | Text input |
+| `FRM002_4` | Nhóm | Dropdown |
+| `FRM002_5` | Biểu thức | Editor |
+| `FRM002_6` | Mô tả | Textarea |
+| `FRM002_7` | Trạng thái | Dropdown |
+| `FRM002_8` | Thư viện biến | Left panel |
+| `FRM002_9` | Kiểm tra cú pháp | Action button |
+| `FRM002_10` | Lưu nháp | Primary button |
+| `FRM002_11` | Lưu & Kích hoạt | Primary button |
+| `FRM002_12` | Chạy thử | Secondary button |
+| `FRM002_13` | Hủy | Secondary button |
+| `FRM002_14` | Ngoặc không khớp | Validation error |
+| `FRM002_15` | Biến {X} không tồn tại | Validation error |
+| `FRM002_16` | Tên và Nhóm là bắt buộc | Validation error |
+| `FRM002_17` | Công thức đã đóng băng — không lưu | Validation error |
+| `FRM002_18` | Chế độ nhân bản — chỉnh sửa tên/mã | Info banner |
+| `FRM002_19` | Đang tải... | Loading |
+| `FRM002_20` | Đang kiểm tra... | Validating |
+| `FRM002_21` | Đang lưu... | Saving |
 
 ### en.json
 
 | Key | English | Notes |
 |-----|---------|-------|
-| `frm002_screen_title` | Formula Editor | Header |
-| `frm002_field_ten` | Name | Text input |
-| `frm002_field_ma` | Code | Text input |
-| `frm002_field_nhom` | Group | Dropdown |
-| `frm002_field_bieu_thuc` | Expression | Editor |
-| `frm002_field_mo_ta` | Description | Textarea |
-| `frm002_field_trang_thai` | Status | Dropdown |
-| `frm002_var_library` | Variable Library | Left panel |
-| `frm002_btn_kiem_tra` | Validate Syntax | Action button |
-| `frm002_btn_luu_nhap` | Save Draft | Primary button |
-| `frm002_btn_luu_kich_hoat` | Save & Activate | Primary button |
-| `frm002_btn_chay_thu` | Test Run | Secondary button |
-| `frm002_btn_huy` | Cancel | Secondary button |
-| `frm002_error_syntax` | Parentheses mismatch | Validation error |
-| `frm002_error_var_missing` | Variable {X} does not exist | Validation error |
-| `frm002_error_required` | Name and Group are required | Validation error |
-| `frm002_error_locked` | Formula locked — cannot save | Validation error |
-| `frm002_clone_mode` | Clone mode — edit name/code | Info banner |
-| `frm002_loading` | Loading... | Loading |
-| `frm002_validating` | Validating... | Validating |
-| `frm002_saving` | Saving... | Saving |
+| `FRM002_1` | Formula Editor | Header |
+| `FRM002_2` | Name | Text input |
+| `FRM002_3` | Code | Text input |
+| `FRM002_4` | Group | Dropdown |
+| `FRM002_5` | Expression | Editor |
+| `FRM002_6` | Description | Textarea |
+| `FRM002_7` | Status | Dropdown |
+| `FRM002_8` | Variable Library | Left panel |
+| `FRM002_9` | Validate Syntax | Action button |
+| `FRM002_10` | Save Draft | Primary button |
+| `FRM002_11` | Save & Activate | Primary button |
+| `FRM002_12` | Test Run | Secondary button |
+| `FRM002_13` | Cancel | Secondary button |
+| `FRM002_14` | Parentheses mismatch | Validation error |
+| `FRM002_15` | Variable {X} does not exist | Validation error |
+| `FRM002_16` | Name and Group are required | Validation error |
+| `FRM002_17` | Formula locked — cannot save | Validation error |
+| `FRM002_18` | Clone mode — edit name/code | Info banner |
+| `FRM002_19` | Loading... | Loading |
+| `FRM002_20` | Validating... | Validating |
+| `FRM002_21` | Saving... | Saving |
 
 **Total: 20 I18N keys (vi/en paired). Target: >= 15. Status: PASS.**
+
+> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của FRM-002A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `FRM002_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
 
 ## 14. Liên kết
 

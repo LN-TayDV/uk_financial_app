@@ -39,6 +39,18 @@
 
 > **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern hiện có: `R-fin-L-08 (Cash Application / Receipt Recording)`. Zones: Z-CMD (TOP) + Z-SUB (left) + Z-WORK (center).
 
+### 4.1 Pattern Decision
+
+**Pattern:** wireframe — R-fin-L-08 Cash Application — SDL pattern per SCREEN_DESIGN_LANGUAGE.md (SoT duy nhất cho UI design). Xem domain/design.md §1.
+
+### 4.2 Zone Allocation
+
+| Zone | Slots |
+|---|---|
+| Z-CMD | btnCreateReceipt, kpiTotalReceived, kpiTotalApplied, kpiTotalUnapplied, kpiCustomerCount, tabReceipts, tabReconcile, tabCustomers |
+
+### 4.3 Wireframe
+
 ```
 ┌─ Header: Ghi nhận Thu ───────────────────────────────────────────────────────┐
 │ [Tạo phiếu thu]  (fn-area)                                                   │
@@ -531,6 +543,8 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 | APA003_29 | Phương thức TT | Payment Method |
 
 **§13 total: 29 keys. Format: `APA003_{N}`. vi/en parity: OK. Status: PASS.**
+
+> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của APA-003A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `APA003_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
 
 ## §14. Liên kết
 

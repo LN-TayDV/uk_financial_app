@@ -12,35 +12,39 @@
 
 ---
 
-## 1. Mục đích (1–2 câu)
+## §1. Mục đích
 
 Nạp open items AR/AP chi tiết cho aging, DSO/DPO và feed thu/chi chắc vào CF-02 — không ghi nhận thu/chi kế toán.
 
-## 2. User story
+## §2. User story
 
 > Là **KTT**, tôi muốn **import danh sách hóa đơn phải thu/trả còn mở**, để **APAR phân tích và CF dự báo dùng lịch
 thu/chi thực**.
 
-## 3. Điều kiện vào / Deep-link
+## §3. Điều kiện vào / Deep-link
 
 | Từ         | Điều kiện   | Đến tiếp              |
 |------------|-------------|-----------------------|
 | DATA-01    | AR/AP Thiếu | DATA-04 tab tương ứng |
 | APAR-01/02 | Mở nguồn    | DATA-04               |
 
-## 4. Bố cục (wireframe — SDL-B: Filter + Multi Result + Action)
+## §4. Layout (wireframe)
 
 > **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design).
 
-**Pattern:** SDL-B / T2 — Open items data: filter (tab Phải thu / Phải trả + asOf) + multi result (tóm tắt + grid open items + bucket preview) + action (Import, Xem trước, Publish nháp, Xuất lỗi dòng, Mở APAR insight). Phù hợp vì task = lọc AR/AP + kết quả grid + hành động nạp; không phải master-detail (SDL-A) hay form cài đặt (SDL-G).
+### 4.1 Pattern Decision
 
-**Zone allocation (full-screen):**
+SDL-B / T2 — Open items data: filter (tab Phải thu / Phải trả + asOf) + multi result (tóm tắt + grid open items + bucket preview) + action (Import, Xem trước, Publish nháp, Xuất lỗi dòng, Mở APAR insight). Phù hợp vì task = lọc AR/AP + kết quả grid + hành động nạp; không phải master-detail (SDL-A) hay form cài đặt (SDL-G).
+
+### 4.2 Zone Allocation
 
 | Zone | ASCII Region | Content | SDL Rule |
 |------|--------------|---------|----------|
 | Z-CMD | Top | Tab [Phải thu / Phải trả] + asOf + [Import] [Xem trước] [Publish nháp AR/AP] [Xuất lỗi dòng] | R06 |
 | Z-SUB | Below Z-CMD | KPI: Tổng mở · Số dòng · Lỗi validate | R07 |
 | Z-WORK | Center | Grid open items (Mã HĐ | Đối tác | Ngày PH | Hạn TT | Gốc | Còn nợ | Quá hạn) | R09, R18 |
+
+### 4.3 Wireframe
 
 ```
 ┌─ Z-CMD: Tab: [Phải thu] [Phải trả]  asOf: [30/06/2026] ────────────────────────────────┐
@@ -54,7 +58,7 @@ thu/chi thực**.
 
 *Wire §4 — **đã khóa**: 2 tab AR/AP + Import → Preview → Publish nháp; cột dpd + bucket preview trước khi đẩy APAR.*
 
-**Slot sheet:**
+### 4.4 Slot Sheet
 
 | Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
 |------|------|-------|----------|------------------|-------------|
@@ -76,7 +80,7 @@ thu/chi thực**.
 | quaHanNgay | Z-WORK | column số | — | S | `max(0, asOf−Hạn)` |
 | bucketBadge | Z-WORK | column badge | — | S | CURRENT…PD90P preview |
 
-**Binding sheet:**
+### 4.5 Binding Sheet
 
 | Slot | Event | App Operation | Domain Operation | Next UI State | Message |
 |------|-------|---------------|------------------|---------------|---------|
@@ -88,7 +92,11 @@ thu/chi thực**.
 | exportErrorBtn | click | export errors | GET /data/arap/validation-errors | — | DAT004_7 |
 | openAparBtn | click | navigate | — | → APAR-01/02 (khi Đủ) | — |
 
-**ALGO Mapping in Wireframe:**
+### 4.6 Exceptions
+
+Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
+
+### 4.7 ALGO Mapping in Wireframe
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
@@ -99,7 +107,7 @@ thu/chi thực**.
 | preview buckets | — | `ARAPSummaryDTO.bucketBreakdown[]` |
 | import errors | — | `ARAPValidationErrorDTO[]` |
 
-## 5. Trường & control
+## §5. Trường & control
 
 | Mã             | Nhãn VN             | Kiểu | BB | Nguồn / Ghi chú                            |
 |----------------|---------------------|------|:--:|--------------------------------------------|
@@ -114,7 +122,7 @@ thu/chi thực**.
 | `Loai`         | Phải thu / Phải trả | Tab  | ✓  | SRC_AR / SRC_AP                            |
 | `asOf`         | Ngày snapshot       | Date | ✓  | EOM khuyến nghị                            |
 
-## 6. Table · Chart · Đa kỳ
+### 5.1 Table · Chart · Đa kỳ
 
 |                       | Giá trị                   |
 |-----------------------|---------------------------|
@@ -125,7 +133,23 @@ thu/chi thực**.
 | series_id             | N/A                       |
 | TC-01…05              | N/A                       |
 
-## 7. API / DTO
+### 5.2 Quy tắc & validation
+
+1. V-AR-01/02 từ schemas.
+2. Không UX ghi nhận thu/chi — chỉ refresh file/API.
+3. Hạn mức SET-APAR-01 dùng trên APAR (master có thể setting).
+
+## §6. Hành động
+
+| Nút                    | Kết quả          | Quyền    |
+|------------------------|------------------|----------|
+| **Import**             | Validate V-AR/AP | KTT, QTV |
+| **Xem trước**          | Preview          | KTT      |
+| **Publish nháp AR/AP** | DATA-01 cập nhật | KTT      |
+| **Xuất lỗi dòng**      | Excel lỗi        | KTT      |
+| **Mở APAR insight**    | → APAR-01/02     | CFO, KTT |
+
+## §7. API / Dữ liệu (DTO definitions)
 
 | Method | Resource                       | DTO                                          |
 |--------|--------------------------------|----------------------------------------------|
@@ -208,23 +232,15 @@ interface ARAPValidationErrorDTO {
 | `NguonLoai` | `Invoice`, `Manual`, `Import`                                                   |
 | `CertificationStatus` | `DRAFT` (Nháp), `CERTIFIED` (Đã chốt)                               |
 
-## 8. Hành động
+## §8. Empty / Error states
 
-| Nút                    | Kết quả          | Quyền    |
-|------------------------|------------------|----------|
-| **Import**             | Validate V-AR/AP | KTT, QTV |
-| **Xem trước**          | Preview          | KTT      |
-| **Publish nháp AR/AP** | DATA-01 cập nhật | KTT      |
-| **Xuất lỗi dòng**      | Excel lỗi        | KTT      |
-| **Mở APAR insight**    | → APAR-01/02     | CFO, KTT |
+| State       | Copy VN                                  |
+|-------------|------------------------------------------|
+| Chưa import | *"Chưa có dữ liệu công nợ mở. [Import]"* |
+| Dòng lỗi    | *"{n} dòng không hợp lệ — [Xuất lỗi]"*   |
+| Stale asOf  | Badge *Stale* theo SET-DATA-03           |
 
-## 9. Quy tắc & validation
-
-1. V-AR-01/02 từ schemas.
-2. Không UX ghi nhận thu/chi — chỉ refresh file/API.
-3. Hạn mức SET-APAR-01 dùng trên APAR (master có thể setting).
-
-## 9. State Machine
+## §9. State Machine
 
 ```text
 INITIAL ──(mount)──► LOADING ──(GET /data/arap?type=AR&asOf= OK)──► LOADED (tab Phải thu)
@@ -252,7 +268,7 @@ LOADING / IMPORTING / PUBLISHING ──(lỗi)──► ERROR ──(retry)─�
 
 Schema §3–§4: `ar_open_items.json`, `ap_open_items.json`.
 
-## §36A — Domain Traceability
+## §10. §36A Domain Traceability
 
 > **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
 > Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
@@ -290,31 +306,35 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **Total: 23 items. Status: PASS (≥10).**
 
-## 10. Empty / Error / Stale
+## §11. §36B Canonical Checklist
 
-| State       | Copy VN                                  |
-|-------------|------------------------------------------|
-| Chưa import | *"Chưa có dữ liệu công nợ mở. [Import]"* |
-| Dòng lỗi    | *"{n} dòng không hợp lệ — [Xuất lỗi]"*   |
-| Stale asOf  | Badge *Stale* theo SET-DATA-03           |
+| # | Item | Status | Evidence |
+|---|------|--------|---------|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §36A: 23 rows |
+| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
+| 3 | §36A Use Case column filled | PASS | UC-DATA-04 |
+| 4 | §4 SDL Pattern Decision (SDL-B / T2) | PASS | §4 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK) | PASS | §4 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
+| 7 | §4 Slot Sheet | PASS | §4 |
+| 8 | §4 Binding Sheet | PASS | §4 |
+| 9 | TypeScript DTO interfaces present | PASS | §7 |
+| 10 | State Machine present (≥3 states) | PASS | §9: 9 states |
+| 11 | I18N keys ≥15 with screen prefix | PASS | §13: 18 keys `DAT004_N` |
+| 12 | §14 Liên kết (back links) | PASS | §14 |
+| 13 | §36B checklist itself present | PASS | This section |
 
-## 11. UAT tối thiểu
+## §12. Damodaran BC Mapping
 
-| ID            | Given            | When    | Then                   |
-|---------------|------------------|---------|------------------------|
-| UAT-DATA04-01 | Sample AR hợp lệ | Publish | DATA-01 AR = Đủ        |
-| UAT-DATA04-02 | Còn nợ > gốc     | Import  | Lỗi validate           |
-| UAT-DATA04-03 | Đủ AR            | Mở APAR | Link APAR-01 hoạt động |
+| BC | Domain Concept | Formula | Regulatory Ref | Screen Item |
+|---|---|---|---|---|
+| — | Data Governance — data governance screen | No financial calculation formula applies | — | data readiness / import slots |
 
-## 12. Cần bổ sung? (review)
+> **Note**: DAT-004A is a data-governance screen — no direct Damodaran valuation BC applies (Damodaran metrics XIRR, CAGR, Sharpe, etc. are not applicable). Period handling aligns with the downstream TSX/CFN screens that consume certified data (BC-3 Time Spine).
 
-| # | Thiếu                         | Mức | Đề xuất  |
-|---|-------------------------------|:---:|----------|
-| 1 | Import master hạn mức đối tác | P1  | SET-APAR |
+> **Source:** domain/design.md — Damodaran Refs (none — governance screen). Traceability per §10 §36A.
 
-**Đã đóng:** Layout Import/Publish + preview bucket (G2/G3 liên kết).
-
-## 13. I18N Keys
+## §13. I18N keys
 
 | Key | Label |
 |---|---|
@@ -337,27 +357,27 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 | DAT004_17 | Dòng lỗi |
 |DAT004_18|Lỗi thời asOf|
 
-## 14. Liên kết
+> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của DAT-004A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `DAT004_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
+
+## §14. Liên kết
 
 - Parent: [04-nguon-du-lieu.md](../../04-nguon-du-lieu.md)
 - APAR: [03-phan-he-cong-no.md](../../03-phan-he-cong-no.md)
 
 ---
 
-## §36B — Canonical Checklist
+### 14.1 UAT tối thiểu
 
-| # | Item | Status | Evidence |
-|---|------|--------|---------|
-| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §36A: 23 rows |
-| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
-| 3 | §36A Use Case column filled | PASS | UC-DATA-04 |
-| 4 | §4 SDL Pattern Decision (SDL-B / T2) | PASS | §4 |
-| 5 | §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK) | PASS | §4 |
-| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
-| 7 | §4 Slot Sheet | PASS | §4 |
-| 8 | §4 Binding Sheet | PASS | §4 |
-| 9 | TypeScript DTO interfaces present | PASS | §7 |
-| 10 | State Machine present (≥3 states) | PASS | §9: 9 states |
-| 11 | I18N keys ≥15 with screen prefix | PASS | §13: 18 keys `DAT004_N` |
-| 12 | §14 Liên kết (back links) | PASS | §14 |
-| 13 | §36B checklist itself present | PASS | This section |
+| ID            | Given            | When    | Then                   |
+|---------------|------------------|---------|------------------------|
+| UAT-DATA04-01 | Sample AR hợp lệ | Publish | DATA-01 AR = Đủ        |
+| UAT-DATA04-02 | Còn nợ > gốc     | Import  | Lỗi validate           |
+| UAT-DATA04-03 | Đủ AR            | Mở APAR | Link APAR-01 hoạt động |
+
+### 14.2 Cần bổ sung (review)
+
+| # | Thiếu                         | Mức | Đề xuất  |
+|---|-------------------------------|:---:|----------|
+| 1 | Import master hạn mức đối tác | P1  | SET-APAR |
+
+**Đã đóng:** Layout Import/Publish + preview bucket (G2/G3 liên kết).

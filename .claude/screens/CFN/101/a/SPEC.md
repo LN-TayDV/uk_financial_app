@@ -12,33 +12,37 @@
 
 ---
 
-## 1. Mục đích (1–2 câu)
+## §1. Mục đích
 
 Cấu hình Rf, β, cơ cấu vốn và chi phí vay để tính WACC — feed CFO-03, CFO-04 và GOV paramHash.
 
-## 2. User story
+## §2. User story
 
 > Là **CFO**, tôi muốn **nhập tham số CAPM và cơ cấu nợ/vốn**, để **NPV và mô phỏng chiến lược dùng cùng một WACC**.
 
-## 3. Điều kiện vào / Deep-link
+## §3. Điều kiện vào / Deep-link
 
 | Từ                | Điều kiện   | Đến tiếp |
 |-------------------|-------------|----------|
 | CFO-03 thiếu WACC | Banner      | CFN-101  |
 | GOV checklist     | WACC params | CFN-101  |
 
-## 4. Bố cục (wireframe — SDL-G: Setting Form, full-screen variant)
+## §4. Layout (wireframe)
 
 > **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design).
 
-**Pattern:** SDL-G / T2 — Setting Form: 3 card nhóm tham số (CAPM / Cơ cấu & nợ / Kết quả auto) + sticky [PRI Lưu] [Hủy]. Phù hợp vì task = form cấu hình scalar đơn entity (WACC), không có master list (SDL-A) hay multi-result (SDL-B); variant full-screen thay vì dialog.
+### 4.1 Pattern Decision
 
-**Zone allocation (full-screen):**
+SDL-G / T2 — Setting Form: 3 card nhóm tham số (CAPM / Cơ cấu & nợ / Kết quả auto) + sticky [PRI Lưu] [Hủy]. Phù hợp vì task = form cấu hình scalar đơn entity (WACC), không có master list (SDL-A) hay multi-result (SDL-B); variant full-screen thay vì dialog.
+
+### 4.2 Zone Allocation
 
 | Zone | ASCII Region | Content | SDL Rule |
 |------|--------------|---------|----------|
 | Z-CMD | Sticky bottom | [Lưu] [Hủy] | R06 |
 | Z-WORK | Center | Card «CAPM» + Card «Cơ cấu & nợ» + Card «Kết quả» | R07, R09 |
+
+### 4.3 Wireframe
 
 ```
 ┌─ Z-WORK: Tham số WACC & CAPM ────────────────────────────────────────────────┐
@@ -55,7 +59,7 @@ Cấu hình Rf, β, cơ cấu vốn và chi phí vay để tính WACC — feed C
 └──────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-**Slot sheet:**
+### 4.4 Slot Sheet
 
 | Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
 |------|------|-------|----------|------------------|-------------|
@@ -73,7 +77,7 @@ Cấu hình Rf, β, cơ cấu vốn và chi phí vay để tính WACC — feed C
 | saveBtn | Z-CMD | [PRI] | — | M | enabled when form valid (R36) |
 | cancelBtn | Z-CMD | [Cancel] | — | S | hỏi confirm nếu dirty (quy tắc 8b.4) |
 
-**Binding sheet:**
+### 4.5 Binding Sheet
 
 | Slot | Event | App Operation | Domain Operation | Next UI State | Message |
 |------|-------|---------------|------------------|---------------|---------|
@@ -82,7 +86,11 @@ Cấu hình Rf, β, cơ cấu vốn và chi phí vay để tính WACC — feed C
 | saveBtn | click | upsert | PUT /settings/cfo/wacc | SAVING → SAVED | CFN101_12 |
 | cancelBtn | click | discard/revert | — | LOADED / CANCEL_CONFIRMING | CFN101_13 |
 
-**ALGO Mapping in Wireframe:**
+### 4.6 Exceptions
+
+Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
+
+### 4.7 ALGO Mapping in Wireframe
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
@@ -94,7 +102,7 @@ Cấu hình Rf, β, cơ cấu vốn và chi phí vay để tính WACC — feed C
 | waccAuto | formula E/V×Re + D/V×Rd×(1−T) | `WACCPreviewDTO.wacc` |
 | paramHash | — | `WACCDTO.paramHash` (GOV audit) |
 
-## 5. Trường & control
+## §5. Trường & control
 
 | Mã                   | Nhãn VN        | Kiểu | BB | Nguồn / Ghi chú         |
 |----------------------|----------------|------|:--:|-------------------------|
@@ -110,11 +118,26 @@ Cấu hình Rf, β, cơ cấu vốn và chi phí vay để tính WACC — feed C
 
 **Công thức:** Re = Rf + β×(Rm−Rf); WACC = E/V×Re + D/V×Rd×(1−T).
 
-## 6. Table · Chart · Đa kỳ
+### 5.1 Table · Chart · Đa kỳ
 
 N/A — tham số scalar; lịch sử đổi param → audit GOV (paramHash).
 
-## 7. API / DTO
+### 5.2 Quy tắc & validation
+
+1. % nhập: Rf, Rm−Rf, Rd, D/V ∈ [0, 100]; Beta ∈ [0, 5] (warn nếu > 3).
+2. WACC / Re / Rd sau thuế **tính auto** — không sửa tay.
+3. Thay đổi sau CERT → banner: cần reopen GOV để chốt lại paramHash.
+4. Dirty form: Hủy hỏi confirm nếu đã sửa.
+
+## §6. Hành động
+
+| Nút                      | Kết quả                            | Quyền    |
+|--------------------------|------------------------------------|----------|
+| **Lưu**                  | Persist + cập nhật paramHash draft | CFO, QTV |
+| **Hủy**                  | Discard về giá trị đã lưu          | CFO      |
+| **Lấy Rf từ thị trường** | Prefill Rf (P1 SET-MKT)            | CFO      |
+
+## §7. API / Dữ liệu (DTO definitions)
 
 | Method  | Resource                                                           | DTO                                      |
 |---------|--------------------------------------------------------------------|------------------------------------------|
@@ -188,22 +211,14 @@ interface WACCPreviewDTO {
 |--------|---------------------------------|
 | `Grain`| `Q` (Quý), `M` (Tháng), `Y` (Năm) |
 
-## 8. Hành động
+## §8. Empty / Error states
 
-| Nút                      | Kết quả                            | Quyền    |
-|--------------------------|------------------------------------|----------|
-| **Lưu**                  | Persist + cập nhật paramHash draft | CFO, QTV |
-| **Hủy**                  | Discard về giá trị đã lưu          | CFO      |
-| **Lấy Rf từ thị trường** | Prefill Rf (P1 SET-MKT)            | CFO      |
+| State         | Copy VN                                                      |
+|---------------|--------------------------------------------------------------|
+| Chưa cấu hình | *"Chưa có WACC — bắt buộc cho NPV."*                         |
+| Sau CERT      | *"Đã CERT — đổi WACC sẽ mở lại kiểm soát tham số trên GOV."* |
 
-## 8b. Quy tắc & validation
-
-1. % nhập: Rf, Rm−Rf, Rd, D/V ∈ [0, 100]; Beta ∈ [0, 5] (warn nếu > 3).
-2. WACC / Re / Rd sau thuế **tính auto** — không sửa tay.
-3. Thay đổi sau CERT → banner: cần reopen GOV để chốt lại paramHash.
-4. Dirty form: Hủy hỏi confirm nếu đã sửa.
-
-## 9. State Machine
+## §9. State Machine
 
 ```text
 INITIAL ──(mount)──► LOADING ──(GET /settings/cfo/wacc OK)──► LOADED
@@ -229,7 +244,7 @@ LOADING / SAVING ──(API lỗi)──► ERROR ──(retry)──► LOADING
 | `CERT_LOCKED` | Đổi sau CERT | Banner: cần reopen GOV chốt paramHash |
 | `ERROR` | API/network failure | Error banner + Retry |
 
-## §36A — Domain Traceability
+## §10. §36A Domain Traceability
 
 > **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
 > Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
@@ -265,31 +280,35 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **Total: 21 items. Status: PASS (≥10).**
 
-## 10. Empty / Error / Stale
+## §11. §36B Canonical Checklist
 
-| State         | Copy VN                                                      |
-|---------------|--------------------------------------------------------------|
-| Chưa cấu hình | *"Chưa có WACC — bắt buộc cho NPV."*                         |
-| Sau CERT      | *"Đã CERT — đổi WACC sẽ mở lại kiểm soát tham số trên GOV."* |
+| # | Item | Status | Evidence |
+|---|------|--------|---------|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §36A: 21 rows |
+| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
+| 3 | §36A Use Case column filled | PASS | UC-SET-CFO-01 |
+| 4 | §4 SDL Pattern Decision (SDL-G / T2) | PASS | §4 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-WORK) | PASS | §4 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
+| 7 | §4 Slot Sheet | PASS | §4 |
+| 8 | §4 Binding Sheet | PASS | §4 |
+| 9 | TypeScript DTO interfaces present | PASS | §7 |
+| 10 | State Machine present (≥3 states) | PASS | §9: 10 states |
+| 11 | I18N keys ≥15 with screen prefix | PASS | §13: 24 keys `CFN101_N` |
+| 12 | §14 Liên kết (back links) | PASS | §14 |
+| 13 | §36B checklist itself present | PASS | This section |
 
-## 11. UAT tối thiểu
+---
 
-| ID              | Given           | When    | Then                           |
-|-----------------|-----------------|---------|--------------------------------|
-| UAT-SETCFO01-01 | Nhập đủ field   | Lưu     | WACC = công thức đúng (±0,01%) |
-| UAT-SETCFO01-02 | Đổi beta        | Preview | WACC đổi realtime trước Lưu    |
-| UAT-SETCFO01-03 | Beta = −1       | Lưu     | Lỗi validation                 |
-| UAT-SETCFO01-04 | Sau CERT đổi Rf | Lưu     | Banner GOV paramHash           |
+## §12. Damodaran BC Mapping
 
-## 12. Cần bổ sung? (review)
+| BC | Domain Concept (domain/design.md §3) | Screen Items | Source |
+|---|---|---|---|
+| BC-3 | CFN-101A domain concepts | CFN-101A UI items | domain/design.md §3 |
 
-| # | Thiếu                | Mức | Đề xuất |
-|---|----------------------|:---:|---------|
-| 1 | SET-MKT feed Rf live | P1  | G6 gap  |
+> **Source:** domain/design.md — Damodaran Refs (BC-3). Traceability per §10 §36A.
 
-**Đã đóng:** Form layout 3 card + Lưu/Hủy + validation + preview API.
-
-## §13 I18N Keys
+## §13. I18N keys
 
 | Key | Label |
 |---|---|
@@ -320,27 +339,26 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 ---
 
-## §36B — Canonical Checklist
+> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của CFN-101A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `CFN101_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
 
-| # | Item | Status | Evidence |
-|---|------|--------|---------|
-| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §36A: 21 rows |
-| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
-| 3 | §36A Use Case column filled | PASS | UC-SET-CFO-01 |
-| 4 | §4 SDL Pattern Decision (SDL-G / T2) | PASS | §4 |
-| 5 | §4 Zone Allocation (Z-CMD / Z-WORK) | PASS | §4 |
-| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
-| 7 | §4 Slot Sheet | PASS | §4 |
-| 8 | §4 Binding Sheet | PASS | §4 |
-| 9 | TypeScript DTO interfaces present | PASS | §7 |
-| 10 | State Machine present (≥3 states) | PASS | §9: 10 states |
-| 11 | I18N keys ≥15 with screen prefix | PASS | §13: 24 keys `CFN101_N` |
-| 12 | §14 Liên kết (back links) | PASS | §14 |
-| 13 | §36B checklist itself present | PASS | This section |
-
----
-
-## 14. Liên kết
+## §14. Liên kết
 
 - Parent: [05-phan-he-phan-tich-cfo.md](../../05-phan-he-phan-tich-cfo.md)
 - SYS-02: [SET-SYS-02](../SET-SYS-02/)
+
+### 14.1 UAT tối thiểu
+
+| ID              | Given           | When    | Then                           |
+|-----------------|-----------------|---------|--------------------------------|
+| UAT-SETCFO01-01 | Nhập đủ field   | Lưu     | WACC = công thức đúng (±0,01%) |
+| UAT-SETCFO01-02 | Đổi beta        | Preview | WACC đổi realtime trước Lưu    |
+| UAT-SETCFO01-03 | Beta = −1       | Lưu     | Lỗi validation                 |
+| UAT-SETCFO01-04 | Sau CERT đổi Rf | Lưu     | Banner GOV paramHash           |
+
+### 14.2 Cần bổ sung (review)
+
+| # | Thiếu                | Mức | Đề xuất |
+|---|----------------------|:---:|---------|
+| 1 | SET-MKT feed Rf live | P1  | G6 gap  |
+
+**Đã đóng:** Form layout 3 card + Lưu/Hủy + validation + preview API.

@@ -378,77 +378,77 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 | Key | Vietnamese | Notes |
 |-----|------------|-------|
-| `pfl002b_screen_title_create` | Tạo danh mục mới | Header (create mode) |
-| `pfl002b_screen_title_edit` | Sửa danh mục | Header (edit mode) |
-| `pfl002b_field_name` | Tên danh mục | Text input |
-| `pfl002b_field_description` | Mô tả | Textarea |
-| `pfl002b_field_currency` | Tiền tệ | Dropdown (create) |
-| `pfl002b_field_status` | Trạng thái | Dropdown (edit) |
-| `pfl002b_field_cash_balance` | Số dư tiền mặt | Readonly display (edit) |
-| `pfl002b_currency_vnd` | Việt Nam Đồng (VND) | Option |
-| `pfl002b_currency_usd` | US Dollar (USD) | Option |
-| `pfl002b_status_active` | Đang hoạt động | Option |
-| `pfl002b_status_inactive` | Tạm ngưng | Option |
-| `pfl002b_status_archived` | Đã đóng | Option |
-| `pfl002b_btn_save` | Lưu | Primary button (edit) |
-| `pfl002b_btn_create` | Tạo | Primary button (create) |
-| `pfl002b_btn_cancel` | Hủy | Secondary button |
-| `pfl002b_btn_close` | Đóng | Close button |
-| `pfl002b_btn_deposit` | Nạp tiền | Command button (edit) |
-| `pfl002b_btn_withdraw` | Rút tiền | Command button (edit) |
-| `pfl002b_deposit_title` | Nạp tiền mặt | Nested dialog title |
-| `pfl002b_withdrawal_title` | Rút tiền mặt | Nested dialog title |
-| `pfl002b_field_amount` | Số tiền | Nested dialog input |
-| `pfl002b_error_name_required` | Tên danh mục là bắt buộc | Validation error |
-| `pfl002b_error_name_too_long` | Tên không quá 255 ký tự | Validation error |
-| `pfl002b_error_duplicate` | Tên danh mục đã tồn tại | Validation error |
-| `pfl002b_error_archive_positions` | Danh mục có vị thế không thể đóng | BR-PFL002B-03 warning |
-| `pfl002b_error_insufficient_balance` | Số tiền rút vượt quá số dư | BR-PFL002B-02 error |
-| `pfl002b_error_api` | Đã xảy ra lỗi khi lưu. Thử lại? | API error |
-| `pfl002b_success_created` | Đã tạo danh mục | Success toast |
-| `pfl002b_success_updated` | Đã cập nhật danh mục | Success toast |
-| `pfl002b_success_deposit` | Đã nạp tiền | Success toast |
-| `pfl002b_success_withdrawal` | Đã rút tiền | Success toast |
-| `pfl002b_loading` | Đang tải... | Loading |
-| `pfl002b_saving` | Đang lưu... | Saving |
+| `PFL002B_1` | Tạo danh mục mới | Header (create mode) |
+| `PFL002B_2` | Sửa danh mục | Header (edit mode) |
+| `PFL002B_3` | Tên danh mục | Text input |
+| `PFL002B_4` | Mô tả | Textarea |
+| `PFL002B_5` | Tiền tệ | Dropdown (create) |
+| `PFL002B_6` | Trạng thái | Dropdown (edit) |
+| `PFL002B_7` | Số dư tiền mặt | Readonly display (edit) |
+| `PFL002B_8` | Việt Nam Đồng (VND) | Option |
+| `PFL002B_9` | US Dollar (USD) | Option |
+| `PFL002B_10` | Đang hoạt động | Option |
+| `PFL002B_11` | Tạm ngưng | Option |
+| `PFL002B_12` | Đã đóng | Option |
+| `PFL002B_13` | Lưu | Primary button (edit) |
+| `PFL002B_14` | Tạo | Primary button (create) |
+| `PFL002B_15` | Hủy | Secondary button |
+| `PFL002B_16` | Đóng | Close button |
+| `PFL002B_17` | Nạp tiền | Command button (edit) |
+| `PFL002B_18` | Rút tiền | Command button (edit) |
+| `PFL002B_19` | Nạp tiền mặt | Nested dialog title |
+| `PFL002B_20` | Rút tiền mặt | Nested dialog title |
+| `PFL002B_21` | Số tiền | Nested dialog input |
+| `PFL002B_22` | Tên danh mục là bắt buộc | Validation error |
+| `PFL002B_23` | Tên không quá 255 ký tự | Validation error |
+| `PFL002B_24` | Tên danh mục đã tồn tại | Validation error |
+| `PFL002B_25` | Danh mục có vị thế không thể đóng | BR-PFL002B-03 warning |
+| `PFL002B_26` | Số tiền rút vượt quá số dư | BR-PFL002B-02 error |
+| `PFL002B_27` | Đã xảy ra lỗi khi lưu. Thử lại? | API error |
+| `PFL002B_28` | Đã tạo danh mục | Success toast |
+| `PFL002B_29` | Đã cập nhật danh mục | Success toast |
+| `PFL002B_30` | Đã nạp tiền | Success toast |
+| `PFL002B_31` | Đã rút tiền | Success toast |
+| `PFL002B_32` | Đang tải... | Loading |
+| `PFL002B_33` | Đang lưu... | Saving |
 
 ### en.json
 
 | Key | English | Notes |
 |-----|---------|-------|
-| `pfl002b_screen_title_create` | Create Portfolio | Header (create mode) |
-| `pfl002b_screen_title_edit` | Edit Portfolio | Header (edit mode) |
-| `pfl002b_field_name` | Portfolio Name | Text input |
-| `pfl002b_field_description` | Description | Textarea |
-| `pfl002b_field_currency` | Currency | Dropdown (create) |
-| `pfl002b_field_status` | Status | Dropdown (edit) |
-| `pfl002b_field_cash_balance` | Cash Balance | Readonly display (edit) |
-| `pfl002b_currency_vnd` | Vietnamese Dong (VND) | Option |
-| `pfl002b_currency_usd` | US Dollar (USD) | Option |
-| `pfl002b_status_active` | Active | Option |
-| `pfl002b_status_inactive` | Inactive | Option |
-| `pfl002b_status_archived` | Archived | Option |
-| `pfl002b_btn_save` | Save | Primary button (edit) |
-| `pfl002b_btn_create` | Create | Primary button (create) |
-| `pfl002b_btn_cancel` | Cancel | Secondary button |
-| `pfl002b_btn_close` | Close | Close button |
-| `pfl002b_btn_deposit` | Deposit | Command button (edit) |
-| `pfl002b_btn_withdraw` | Withdraw | Command button (edit) |
-| `pfl002b_deposit_title` | Cash Deposit | Nested dialog title |
-| `pfl002b_withdrawal_title` | Cash Withdrawal | Nested dialog title |
-| `pfl002b_field_amount` | Amount | Nested dialog input |
-| `pfl002b_error_name_required` | Portfolio name is required | Validation error |
-| `pfl002b_error_name_too_long` | Name must be 255 characters or less | Validation error |
-| `pfl002b_error_duplicate` | Portfolio name already exists | Validation error |
-| `pfl002b_error_archive_positions` | Portfolio with positions cannot be archived | BR-PFL002B-03 warning |
-| `pfl002b_error_insufficient_balance` | Withdrawal amount exceeds cash balance | BR-PFL002B-02 error |
-| `pfl002b_error_api` | Failed to save. Retry? | API error |
-| `pfl002b_success_created` | Portfolio created | Success toast |
-| `pfl002b_success_updated` | Portfolio updated | Success toast |
-| `pfl002b_success_deposit` | Deposit recorded | Success toast |
-| `pfl002b_success_withdrawal` | Withdrawal recorded | Success toast |
-| `pfl002b_loading` | Loading... | Loading |
-| `pfl002b_saving` | Saving... | Saving |
+| `PFL002B_1` | Create Portfolio | Header (create mode) |
+| `PFL002B_2` | Edit Portfolio | Header (edit mode) |
+| `PFL002B_3` | Portfolio Name | Text input |
+| `PFL002B_4` | Description | Textarea |
+| `PFL002B_5` | Currency | Dropdown (create) |
+| `PFL002B_6` | Status | Dropdown (edit) |
+| `PFL002B_7` | Cash Balance | Readonly display (edit) |
+| `PFL002B_8` | Vietnamese Dong (VND) | Option |
+| `PFL002B_9` | US Dollar (USD) | Option |
+| `PFL002B_10` | Active | Option |
+| `PFL002B_11` | Inactive | Option |
+| `PFL002B_12` | Archived | Option |
+| `PFL002B_13` | Save | Primary button (edit) |
+| `PFL002B_14` | Create | Primary button (create) |
+| `PFL002B_15` | Cancel | Secondary button |
+| `PFL002B_16` | Close | Close button |
+| `PFL002B_17` | Deposit | Command button (edit) |
+| `PFL002B_18` | Withdraw | Command button (edit) |
+| `PFL002B_19` | Cash Deposit | Nested dialog title |
+| `PFL002B_20` | Cash Withdrawal | Nested dialog title |
+| `PFL002B_21` | Amount | Nested dialog input |
+| `PFL002B_22` | Portfolio name is required | Validation error |
+| `PFL002B_23` | Name must be 255 characters or less | Validation error |
+| `PFL002B_24` | Portfolio name already exists | Validation error |
+| `PFL002B_25` | Portfolio with positions cannot be archived | BR-PFL002B-03 warning |
+| `PFL002B_26` | Withdrawal amount exceeds cash balance | BR-PFL002B-02 error |
+| `PFL002B_27` | Failed to save. Retry? | API error |
+| `PFL002B_28` | Portfolio created | Success toast |
+| `PFL002B_29` | Portfolio updated | Success toast |
+| `PFL002B_30` | Deposit recorded | Success toast |
+| `PFL002B_31` | Withdrawal recorded | Success toast |
+| `PFL002B_32` | Loading... | Loading |
+| `PFL002B_33` | Saving... | Saving |
 
 **Total: 32 I18N keys (vi/en paired). Target: >= 15. Status: PASS.**
 

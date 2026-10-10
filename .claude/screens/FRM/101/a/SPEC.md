@@ -31,15 +31,19 @@
 
 > **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design).
 
-**Pattern:** SDL-A / T1 — Quản lý biến số: list master (grid Mã biến | Tên | Kiểu | Nguồn | Đơn vị | Công thức | Giá trị | Kỳ) + detail form (Z-WORK) thêm/sửa biến. Phù hợp vì task = chọn 1 biến từ danh sách rồi chỉnh sửa; không phải filter + multi result (SDL-B) hay settings form thuần (SDL-G).
+### 4.1 Pattern Decision
 
-**Zone allocation (full-screen):**
+SDL-A / T1 — Quản lý biến số: list master (grid Mã biến | Tên | Kiểu | Nguồn | Đơn vị | Công thức | Giá trị | Kỳ) + detail form (Z-WORK) thêm/sửa biến. Phù hợp vì task = chọn 1 biến từ danh sách rồi chỉnh sửa; không phải filter + multi result (SDL-B) hay settings form thuần (SDL-G).
+
+### 4.2 Zone Allocation
 
 | Zone | ASCII Region | Content | SDL Rule |
 |------|--------------|---------|----------|
 | Z-CMD | Top | [NAV] + tiêu đề + [PRI Thêm biến] | R06 |
 | Z-SUB | Below Z-CMD | Filter (Loại, Nguồn, Tìm kiếm, [RUN Filter]) + Grid master list | R07, R08, R27 |
 | Z-WORK | Center/Bottom | Form thêm/sửa biến (slide-in panel): Mã* · Tên* · Kiểu* · Nguồn* · Đơn vị* · Công thức · Mô tả + [PRI Lưu] [SEC Hủy] | R09, R24 |
+
+### 4.3 Wireframe
 
 ```
 ┌─ Z-CMD ────────────────────────────────────────────────────────────┐
@@ -61,7 +65,7 @@
 └───────────────────────────────────────────────────────────────────────┘
 ```
 
-**Slot sheet:**
+### 4.4 Slot Sheet
 
 | Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
 |------|------|-------|----------|------------------|-------------|
@@ -92,7 +96,7 @@
 | formSaveBtn | Z-WORK | [PRI] | ✓ | M | enabled khi valid |
 | formCancelBtn | Z-WORK | [SEC] | — | S | discard → LOADED |
 
-**Binding sheet:**
+### 4.5 Binding Sheet
 
 | Slot | Event | App Operation | Domain Operation | Next UI State | Message |
 |------|-------|---------------|------------------|---------------|---------|
@@ -113,7 +117,11 @@
 - [PRI Lưu] / [SEC Hủy] (Z-WORK) → quay về LOADED, refresh grid Z-SUB.
 - [PRI Lưu] disabled khi validation fails (trùng mã biến, thiếu trường bắt buộc).
 
-**ALGO Mapping in Wireframe:**
+### 4.6 Exceptions
+
+Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
+
+### 4.7 ALGO Mapping in Wireframe
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |-----------------|-------------|------------------|
@@ -355,85 +363,87 @@ interface RefreshResult {
 
 | Key | Vietnamese | Notes |
 |-----|------------|-------|
-| `frm101_screen_title` | Quản lý Biến số Hệ thống | Header and Title |
-| `frm101_filter_loai` | Loại | Filter select |
-| `frm101_filter_nguon` | Nguồn | Filter select |
-| `frm101_filter_search` | Tìm kiếm | Filter input |
-| `frm101_filter_run` | Lọc | Filter button |
-| `frm101_col_ma_bien` | Mã biến | Grid column |
-| `frm101_col_ten_bien` | Tên hiển thị | Grid column |
-| `frm101_col_kieu` | Kiểu | Grid column |
-| `frm101_col_nguon` | Nguồn | Grid column |
-| `frm101_col_don_vi` | Đơn vị | Grid column |
-| `frm101_col_cong_thuc` | Công thức | Grid column |
-| `frm101_col_gia_tri_hien_tai` | Giá trị hiện tại | Grid column |
-| `frm101_col_ky_hien_tai` | Kỳ hiện tại | Grid column |
-| `frm101_button_them_bien` | Thêm biến | Primary button |
-| `frm101_button_sua` | Sửa | Action button (edit row) |
-| `frm101_button_luu` | Lưu | Primary button (form) |
-| `frm101_button_huy` | Hủy | Secondary button (form) |
-| `frm101_button_lam_moi` | Làm mới | Action button (refresh) |
-| `frm101_label_refreshed_at` | Đã làm mới vào: | Label for refresh time |
-| `frm101_error_circular_ref` | Phát hiện tham chiếu tròn | Validation error |
-| `frm101_warning_readonly` | Cảnh báo: chỉ trường không bắt buộc có thể được sửa | Warning banner |
-| `frm101_field_ma_bien` | Mã biến | Form input |
-| `frm101_field_ten_bien` | Tên hiển thị | Form input |
-| `frm101_field_kieu` | Kiểu | Form dropdown |
-| `frm101_field_nguon` | Nguồn | Form dropdown |
-| `frm101_field_don_vi` | Đơn vị | Form dropdown |
-| `frm101_field_cong_thuc` | Công thức | Form input |
-| `frm101_field_mo_ta` | Mô tả | Form input |
-| `frm101_error_duplicate` | Mã biến `{Name}` đã tồn tại | Validation error |
-| `frm101_error_in_use` | Biến đang được công thức #n sử dụng | Validation error |
-| `frm101_error_missing_chi_tieu` | Nguồn BCTC bắt buộc điền chỉ tiêu BCTC | Validation error |
-| `frm101_error_refresh` | Không lấy được giá trị từ DATA | Error |
-| `frm101_saving` | Đang lưu... | Saving |
-| `frm101_refreshing` | Đang làm mới... | Refreshing |
-| `frm101_loading` | Đang tải... | Loading |
-| `frm101_empty_no_vars` | Chưa định nghĩa biến — bấm Thêm biến | Empty state |
+| `FRM101_1` | Quản lý Biến số Hệ thống | Header and Title |
+| `FRM101_2` | Loại | Filter select |
+| `FRM101_3` | Nguồn | Filter select |
+| `FRM101_4` | Tìm kiếm | Filter input |
+| `FRM101_5` | Lọc | Filter button |
+| `FRM101_6` | Mã biến | Grid column |
+| `FRM101_7` | Tên hiển thị | Grid column |
+| `FRM101_8` | Kiểu | Grid column |
+| `FRM101_9` | Nguồn | Grid column |
+| `FRM101_10` | Đơn vị | Grid column |
+| `FRM101_11` | Công thức | Grid column |
+| `FRM101_12` | Giá trị hiện tại | Grid column |
+| `FRM101_13` | Kỳ hiện tại | Grid column |
+| `FRM101_14` | Thêm biến | Primary button |
+| `FRM101_15` | Sửa | Action button (edit row) |
+| `FRM101_16` | Lưu | Primary button (form) |
+| `FRM101_17` | Hủy | Secondary button (form) |
+| `FRM101_18` | Làm mới | Action button (refresh) |
+| `FRM101_19` | Đã làm mới vào: | Label for refresh time |
+| `FRM101_20` | Phát hiện tham chiếu tròn | Validation error |
+| `FRM101_21` | Cảnh báo: chỉ trường không bắt buộc có thể được sửa | Warning banner |
+| `FRM101_22` | Mã biến | Form input |
+| `FRM101_23` | Tên hiển thị | Form input |
+| `FRM101_24` | Kiểu | Form dropdown |
+| `FRM101_25` | Nguồn | Form dropdown |
+| `FRM101_26` | Đơn vị | Form dropdown |
+| `FRM101_27` | Công thức | Form input |
+| `FRM101_28` | Mô tả | Form input |
+| `FRM101_29` | Mã biến `{Name}` đã tồn tại | Validation error |
+| `FRM101_30` | Biến đang được công thức #n sử dụng | Validation error |
+| `FRM101_31` | Nguồn BCTC bắt buộc điền chỉ tiêu BCTC | Validation error |
+| `FRM101_32` | Không lấy được giá trị từ DATA | Error |
+| `FRM101_33` | Đang lưu... | Saving |
+| `FRM101_34` | Đang làm mới... | Refreshing |
+| `FRM101_35` | Đang tải... | Loading |
+| `FRM101_36` | Chưa định nghĩa biến — bấm Thêm biến | Empty state |
 
 ### en.json
 
 | Key | English | Notes |
 |-----|---------|-------|
-| `frm101_screen_title` | System Variable Management | Header and Title |
-| `frm101_filter_loai` | Type | Filter select |
-| `frm101_filter_nguon` | Source | Filter select |
-| `frm101_filter_search` | Search | Filter input |
-| `frm101_filter_run` | Filter | Filter button |
-| `frm101_col_ma_bien` | Variable Code | Grid column |
-| `frm101_col_ten_bien` | Display Name | Grid column |
-| `frm101_col_kieu` | Type | Grid column |
-| `frm101_col_nguon` | Source | Grid column |
-| `frm101_col_don_vi` | Unit | Grid column |
-| `frm101_col_cong_thuc` | Formula | Grid column |
-| `frm101_col_gia_tri_hien_tai` | Current Value | Grid column |
-| `frm101_col_ky_hien_tai` | Current Period | Grid column |
-| `frm101_button_them_bien` | Add Variable | Primary button |
-| `frm101_button_sua` | Edit | Action button (edit row) |
-| `frm101_button_luu` | Save | Primary button (form) |
-| `frm101_button_huy` | Cancel | Secondary button (form) |
-| `frm101_button_lam_moi` | Refresh | Action button (refresh) |
-| `frm101_label_refreshed_at` | Refreshed at: | Label for refresh time |
-| `frm101_error_circular_ref` | Circular reference detected | Validation error |
-| `frm101_warning_readonly` | Warning: only non-required fields can be edited | Warning banner |
-| `frm101_field_ma_bien` | Variable Code | Form input |
-| `frm101_field_ten_bien` | Display Name | Form input |
-| `frm101_field_kieu` | Type | Form dropdown |
-| `frm101_field_nguon` | Source | Form dropdown |
-| `frm101_field_don_vi` | Unit | Form dropdown |
-| `frm101_field_cong_thuc` | Formula | Form input |
-| `frm101_field_mo_ta` | Description | Form input |
-| `frm101_error_duplicate` | Variable code `{Name}` already exists | Validation error |
-| `frm101_error_in_use` | Variable used by formula #n | Validation error |
-| `frm101_error_missing_chi_tieu` | BCTC source requires BCTC line | Validation error |
-| `frm101_error_refresh` | Failed to fetch values from DATA | Error |
-| `frm101_saving` | Saving... | Saving |
-| `frm101_refreshing` | Refreshing... | Refreshing |
-| `frm101_loading` | Loading... | Loading |
-| `frm101_empty_no_vars` | No variables defined — click Add Variable | Empty state |
+| `FRM101_1` | System Variable Management | Header and Title |
+| `FRM101_2` | Type | Filter select |
+| `FRM101_3` | Source | Filter select |
+| `FRM101_4` | Search | Filter input |
+| `FRM101_5` | Filter | Filter button |
+| `FRM101_6` | Variable Code | Grid column |
+| `FRM101_7` | Display Name | Grid column |
+| `FRM101_8` | Type | Grid column |
+| `FRM101_9` | Source | Grid column |
+| `FRM101_10` | Unit | Grid column |
+| `FRM101_11` | Formula | Grid column |
+| `FRM101_12` | Current Value | Grid column |
+| `FRM101_13` | Current Period | Grid column |
+| `FRM101_14` | Add Variable | Primary button |
+| `FRM101_15` | Edit | Action button (edit row) |
+| `FRM101_16` | Save | Primary button (form) |
+| `FRM101_17` | Cancel | Secondary button (form) |
+| `FRM101_18` | Refresh | Action button (refresh) |
+| `FRM101_19` | Refreshed at: | Label for refresh time |
+| `FRM101_20` | Circular reference detected | Validation error |
+| `FRM101_21` | Warning: only non-required fields can be edited | Warning banner |
+| `FRM101_22` | Variable Code | Form input |
+| `FRM101_23` | Display Name | Form input |
+| `FRM101_24` | Type | Form dropdown |
+| `FRM101_25` | Source | Form dropdown |
+| `FRM101_26` | Unit | Form dropdown |
+| `FRM101_27` | Formula | Form input |
+| `FRM101_28` | Description | Form input |
+| `FRM101_29` | Variable code `{Name}` already exists | Validation error |
+| `FRM101_30` | Variable used by formula #n | Validation error |
+| `FRM101_31` | BCTC source requires BCTC line | Validation error |
+| `FRM101_32` | Failed to fetch values from DATA | Error |
+| `FRM101_33` | Saving... | Saving |
+| `FRM101_34` | Refreshing... | Refreshing |
+| `FRM101_35` | Loading... | Loading |
+| `FRM101_36` | No variables defined — click Add Variable | Empty state |
 
 **Total: 36 I18N keys (vi/en paired). Target: >= 15. Status: PASS.**
+
+> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của FRM-101A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `FRM101_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
 
 ## 14. Liên kết
 

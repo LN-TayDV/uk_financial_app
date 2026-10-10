@@ -12,15 +12,15 @@
 
 ---
 
-## 1. Mục đích (1–2 câu)
+## §1. Mục đích
 
 Phân tích ROE và 3 nhân tố Dupont trên dải nhiều kỳ — bảng cột=kỳ + chart time-series.
 
-## 2. User story
+## §2. User story
 
 > Là **CFO**, tôi muốn **theo dõi ROE và đòn bẩy theo từng quý**, để **giải thích biến động lợi nhuận cho HĐQT**.
 
-## 3. Điều kiện vào / Deep-link
+## §3. Điều kiện vào / Deep-link
 
 | Từ        | Điều kiện            | Đến tiếp               |
 |-----------|----------------------|------------------------|
@@ -28,19 +28,23 @@ Phân tích ROE và 3 nhân tố Dupont trên dải nhiều kỳ — bảng cộ
 | TS-01     | Gửi sang CFO         | CFO-01 cùng dải/metric |
 | Deep-link | `?from=&to=&grain=Q` | Prefill dải            |
 
-## 4. Bố cục (wireframe — SDL-B: Filter + Multi Result + Action)
+## §4. Layout (wireframe)
 
 > **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design).
 
-**Pattern:** SDL-B / T2 — Phân tích đa kỳ: filter (UI-PERIOD-BAR RANGE 8Q + grain + Only CERT) + multi result (KPI strip + tree Dupont + bảng đa kỳ + chart time-series) + action (Xuất Excel, Explain, → TS Hub, → BCTC kỳ). Phù hợp vì task = lọc dải kỳ + nhiều dạng kết quả + hành động; không phải master-detail (SDL-A) hay form cài đặt (SDL-G).
+### 4.1 Pattern Decision
 
-**Zone allocation (full-screen):**
+SDL-B / T2 — Phân tích đa kỳ: filter (UI-PERIOD-BAR RANGE 8Q + grain + Only CERT) + multi result (KPI strip + tree Dupont + bảng đa kỳ + chart time-series) + action (Xuất Excel, Explain, → TS Hub, → BCTC kỳ). Phù hợp vì task = lọc dải kỳ + nhiều dạng kết quả + hành động; không phải master-detail (SDL-A) hay form cài đặt (SDL-G).
+
+### 4.2 Zone Allocation
 
 | Zone | ASCII Region | Content | SDL Rule |
 |------|--------------|---------|----------|
 | Z-CMD | Top | Tab [Dupont ROE / ROIC · Kinh tế] + UI-PERIOD-BAR RANGE 8Q + [Only CERT] | R06 |
 | Z-SUB | Below Z-CMD | KPI strip: ROE kỳ cuối · ΔQoQ · ΔYoY · CAGR | R07 |
 | Z-WORK | Center | Tree Dupont + bảng đa kỳ + chart time-series | R09, R18 |
+
+### 4.3 Wireframe
 
 ```
 ┌─ Z-CMD: Tab [Dupont ROE] [ROIC / Kinh tế] · UI-PERIOD-BAR RANGE 8Q · [Only CERT] ──┐
@@ -55,7 +59,7 @@ Phân tích ROE và 3 nhân tố Dupont trên dải nhiều kỳ — bảng cộ
 └──────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-**Slot sheet:**
+### 4.4 Slot Sheet
 
 | Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
 |------|------|-------|----------|------------------|-------------|
@@ -74,19 +78,23 @@ Phân tích ROE và 3 nhân tố Dupont trên dải nhiều kỳ — bảng cộ
 | tsHubLink | Z-CMD | [NAV] | — | S | → MAIN-TS-01 |
 | bctcLink | Z-CMD | [NAV] | — | S | → DATA-02 |
 
-**Binding sheet:**
+### 4.5 Binding Sheet
 
 | Slot | Event | App Operation | Domain Operation | Next UI State | Message |
 |------|-------|---------------|------------------|---------------|---------|
-| periodBar / grainSelector | change | reload | — | LOADING → LOADED | CFN001A_6 |
+| periodBar / grainSelector | change | reload | — | LOADING → LOADED | CFN001_6 |
 | onlyCertifiedCheckbox | change | filter CERT | — | LOADED | — |
-| analysisTabs | select | switch tab | — | LOADED | CFN001A_1 |
+| analysisTabs | select | switch tab | — | LOADED | CFN001_1 |
 | matrixTable row | click | select period | — | LOADED (SINGLE sync) | — |
-| exportBtn | click | export | GET /analytics/matrix → xlsx | EXPORTING | CFN001A_3 |
-| explainBtn | click | explain | UI-EXPLAIN #30 | EXPLAIN panel | CFN001A_4 |
-| tsHubLink | click | navigate | — | → MAIN-TS-01 | CFN001A_2 |
+| exportBtn | click | export | GET /analytics/matrix → xlsx | EXPORTING | CFN001_3 |
+| explainBtn | click | explain | UI-EXPLAIN #30 | EXPLAIN panel | CFN001_4 |
+| tsHubLink | click | navigate | — | → MAIN-TS-01 | CFN001_2 |
 
-**ALGO Mapping in Wireframe:**
+### 4.6 Exceptions
+
+Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
+
+### 4.7 ALGO Mapping in Wireframe
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
@@ -98,7 +106,7 @@ Phân tích ROE và 3 nhân tố Dupont trên dải nhiều kỳ — bảng cộ
 | timeSeriesChart | — | `SeriesDTO.values[]` (series_id `cfo.roe`…) |
 | certBadge | — | `MatrixRowDTO.certBadge[]` |
 
-## 5. Trường & control
+## §5. Trường & control
 
 | Mã                               | Nhãn VN              | Kiểu     | BB | Nguồn / Ghi chú      |
 |----------------------------------|----------------------|----------|:--:|----------------------|
@@ -117,7 +125,7 @@ Phân tích ROE và 3 nhân tố Dupont trên dải nhiều kỳ — bảng cộ
 | `DeltaQoQ` / `DeltaYoY` / `CAGR` | Biến động            | %        |    |                      |
 | `DoanhThuThuan` / `LNST`         | Fact                 | Tiền     |    | Drill DATA           |
 
-## 6. Table · Chart · Đa kỳ
+### 5.1 Table · Chart · Đa kỳ
 
 |                       | Giá trị                                                                           |
 |-----------------------|-----------------------------------------------------------------------------------|
@@ -128,7 +136,22 @@ Phân tích ROE và 3 nhân tố Dupont trên dải nhiều kỳ — bảng cộ
 | series_id             | `cfo.roe`, `cfo.margin`, `cfo.turnover`, `cfo.leverage`, `cfo.roic`, `cfo.spread` |
 | TC-01…05              | Có                                                                                |
 
-## 7. API / DTO
+### 5.2 Quy tắc & validation
+
+1. Thiếu kỳ giữa dải → cột `—`.
+2. Thiếu BCTC → redirect soft DATA-01.
+3. Không mặc định chỉ SINGLE.
+
+## §6. Hành động
+
+| Nút                    | Kết quả          | Quyền      |
+|------------------------|------------------|------------|
+| **Xuất Excel**         | Bảng đa kỳ       | CFO, GD    |
+| **Xem BCTC gốc**       | → DATA-02        | KTT, CFO   |
+| **Mở Phân tích đa kỳ** | → MAIN-TS-01     | CFO        |
+| **? Explain**          | UI-EXPLAIN `#30` | Tất cả Xem |
+
+## §7. API / Dữ liệu (DTO definitions)
 
 | Method | Resource                                              | DTO                        |
 |--------|-------------------------------------------------------|----------------------------|
@@ -200,22 +223,14 @@ interface RunAnalysisCommand {
 | `AnalysisMode`  | `RANGE` (Đa kỳ), `SINGLE` (Đơn kỳ), `COMPARE_2` (So sánh 2 kỳ) |
 | `Grain`         | `Q` (Quý), `M` (Tháng), `Y` (Năm)    |
 
-## 8. Hành động
+## §8. Empty / Error states
 
-| Nút                    | Kết quả          | Quyền      |
-|------------------------|------------------|------------|
-| **Xuất Excel**         | Bảng đa kỳ       | CFO, GD    |
-| **Xem BCTC gốc**       | → DATA-02        | KTT, CFO   |
-| **Mở Phân tích đa kỳ** | → MAIN-TS-01     | CFO        |
-| **? Explain**          | UI-EXPLAIN `#30` | Tất cả Xem |
+| State      | Copy VN                                |
+|------------|----------------------------------------|
+| Thiếu BCTC | *"Chưa đủ BCTC — [Nguồn dữ liệu]"*     |
+| Dải lỗ kỳ  | *"Dải có lỗ dữ liệu — cột hiển thị —"* |
 
-## 8b. Quy tắc & validation
-
-1. Thiếu kỳ giữa dải → cột `—`.
-2. Thiếu BCTC → redirect soft DATA-01.
-3. Không mặc định chỉ SINGLE.
-
-## 9. State Machine
+## §9. State Machine
 
 ```text
 INITIAL ──(mount)──► LOADING ──(GET /analytics/matrix OK)──► LOADED (RANGE default)
@@ -237,7 +252,7 @@ LOADING / EXPORTING ──(lỗi)──► ERROR ──(retry)──► LOADING
 | `EXPORTING` | Xuất Excel | Progress indicator |
 | `ERROR` | API/network failure | Error banner + Retry |
 
-## §36A — Domain Traceability
+## §10. §36A Domain Traceability
 
 > **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
 > Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
@@ -276,60 +291,7 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **Total: 24 items. Status: PASS (≥10).**
 
-## 10. Empty / Error / Stale
-
-| State      | Copy VN                                |
-|------------|----------------------------------------|
-| Thiếu BCTC | *"Chưa đủ BCTC — [Nguồn dữ liệu]"*     |
-| Dải lỗ kỳ  | *"Dải có lỗ dữ liệu — cột hiển thị —"* |
-
-## 11. UAT tối thiểu
-
-| ID           | Given        | When     | Then                     |
-|--------------|--------------|----------|--------------------------|
-| UAT-CFO01-01 | 8Q CERT ROE  | RANGE    | Bảng 8 cột + line 8 điểm |
-| UAT-CFO01-02 | Thiếu 1 quý  | Hiển thị | Cột `—`                  |
-| UAT-CFO01-03 | COMPARE 2 kỳ | Chọn     | Waterfall ΔROE           |
-| UAT-CFO01-04 | ? ROE        | Explain  | Panel #30 + lineage      |
-| UAT-CFO01-05 | Tab ROIC     | RANGE    | `#234` + `#233` cùng dải |
-
-## 12. Cần bổ sung? (review)
-
-| # | Thiếu                               | Mức | Đề xuất             |
-|---|-------------------------------------|:---:|---------------------|
-| 1 | NOPAT / Invested Capital field DATA | P1  | Mapping SET-DATA-02 |
-| 2 | EVA `#141` đầy đủ                   | P1  | formulas-map §8     |
-
-**Đã chốt tận dụng:** tab ROIC/Kinh tế (`#234`/`#233`). G1 PERIOD-BAR Done.
-
-## §13 I18N Keys
-
-| Key | Label |
-|---|---|
-|CFN001A_1|Phân tích Dupont ROE|
-|CFN001A_2|→ Trung tâm TS|
-| CFN001A_3 | Xuất Excel |
-|CFN001A_4|? Giải thích|
-| CFN001A_5 | Giá trị |
-|CFN001A_6|Độ mịn · Dải kỳ|
-| CFN001A_7 | Bảng |
-|CFN001A_8|Biểu đồ|
-| CFN001A_9 | Có |
-|CFN001A_10|Phương pháp|
-|CFN001A_11|Danh sách|
-| CFN001A_12 | Dải có lỗ dữ liệu — cột hiển thị — |
-| CFN001A_13 | Tải |
-| CFN001A_14 | Thử lại |
-| CFN001A_15 | Đóng |
-| CFN001A_16 | Đang tải... |
-| CFN001A_17 | Không có dữ liệu |
-| CFN001A_18 | Đã xảy ra lỗi |
-
-**§13 total: 18 keys. Format: `{BC}_{N}`. Status: PASS.**
-
----
-
-## §36B — Canonical Checklist
+## §11. §36B Canonical Checklist
 
 | # | Item | Status | Evidence |
 |---|------|--------|---------|
@@ -343,14 +305,73 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 | 8 | §4 Binding Sheet | PASS | §4 |
 | 9 | TypeScript DTO interfaces present | PASS | §7 |
 | 10 | State Machine present (≥3 states) | PASS | §9: 7 states |
-| 11 | I18N keys ≥15 with screen prefix | PASS | §13: 18 keys `CFN001A_N` |
+| 11 | I18N keys ≥15 with screen prefix | PASS | §13: 18 keys `CFN001_N` |
 | 12 | §14 Liên kết (back links) | PASS | §14 |
 | 13 | §36B checklist itself present | PASS | This section |
 
 ---
 
-## 14. Liên kết
+## §12. Damodaran BC Mapping
+
+| BC | Domain Concept (domain/design.md §3) | Screen Items | Source |
+|---|---|---|---|
+| BC-3 | `ROIC` — Tỷ suất lợi nhuận trên vốn đầu tư | CFN-001A UI items bound to this concept | domain/design.md §3 |
+| BC-3 | `EconomicSpread` — Chênh lệch kinh tế | CFN-001A UI items bound to this concept | domain/design.md §3 |
+| BC-3 | `EVA` — Giá trị gia tăng kinh tế | CFN-001A UI items bound to this concept | domain/design.md §3 |
+| BC-3 | `SGR` — Tỷ lệ tăng trưởng bền vững | CFN-001A UI items bound to this concept | domain/design.md §3 |
+
+> **Source:** domain/design.md — Damodaran Refs (BC-3). Traceability per §10 §36A.
+
+## §13. I18N keys
+
+| Key | Label |
+|---|---|
+|CFN001_1|Phân tích Dupont ROE|
+|CFN001_2|→ Trung tâm TS|
+| CFN001_3 | Xuất Excel |
+|CFN001_4|? Giải thích|
+| CFN001_5 | Giá trị |
+|CFN001_6|Độ mịn · Dải kỳ|
+| CFN001_7 | Bảng |
+|CFN001_8|Biểu đồ|
+| CFN001_9 | Có |
+|CFN001_10|Phương pháp|
+|CFN001_11|Danh sách|
+| CFN001_12 | Dải có lỗ dữ liệu — cột hiển thị — |
+| CFN001_13 | Tải |
+| CFN001_14 | Thử lại |
+| CFN001_15 | Đóng |
+| CFN001_16 | Đang tải... |
+| CFN001_17 | Không có dữ liệu |
+| CFN001_18 | Đã xảy ra lỗi |
+
+**§13 total: 18 keys. Format: `{BC}_{N}`. Status: PASS.**
+
+---
+
+> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của CFN-001A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `CFN001_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
+
+## §14. Liên kết
 
 - Parent: [05-phan-he-phan-tich-cfo.md](../../05-phan-he-phan-tich-cfo.md)
 - Rule: [00-quy-tac-bang-time-series-da-ky.md](../../00-quy-tac-bang-time-series-da-ky.md)
 - DATA: [MAIN-DATA-02.md](../MAIN-DATA-02/)
+
+### 14.1 UAT tối thiểu
+
+| ID           | Given        | When     | Then                     |
+|--------------|--------------|----------|--------------------------|
+| UAT-CFO01-01 | 8Q CERT ROE  | RANGE    | Bảng 8 cột + line 8 điểm |
+| UAT-CFO01-02 | Thiếu 1 quý  | Hiển thị | Cột `—`                  |
+| UAT-CFO01-03 | COMPARE 2 kỳ | Chọn     | Waterfall ΔROE           |
+| UAT-CFO01-04 | ? ROE        | Explain  | Panel #30 + lineage      |
+| UAT-CFO01-05 | Tab ROIC     | RANGE    | `#234` + `#233` cùng dải |
+
+### 14.2 Cần bổ sung (review)
+
+| # | Thiếu                               | Mức | Đề xuất             |
+|---|-------------------------------------|:---:|---------------------|
+| 1 | NOPAT / Invested Capital field DATA | P1  | Mapping SET-DATA-02 |
+| 2 | EVA `#141` đầy đủ                   | P1  | formulas-map §8     |
+
+**Đã chốt tận dụng:** tab ROIC/Kinh tế (`#234`/`#233`). G1 PERIOD-BAR Done.

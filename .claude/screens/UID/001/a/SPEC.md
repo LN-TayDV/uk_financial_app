@@ -77,6 +77,7 @@ UID-001 là panel giải thích KPI (KPI Explain) — mở ra khi người dùng
 | Z-LINEAGE | Calculation Lineage steps (PRIMARY LOGIC) | lineageStepsList, lineageStepRow, lineageFormula, lineageResult, copyFormulaBtn |
 | Z-FB | Loading + error | loadingState, errorState |
 
+> **SDL zone mapping:** Z-HEADER → Z-CMD · Z-IDENTITY → Z-SUB · Z-INPUTS + Z-LINEAGE → Z-WORK · Z-FB → Z-AUX (feedback) · dialog surfaces → Z-DLG.
 ### 4.3 ASCII wireframe
 
 ```
@@ -319,23 +320,23 @@ interface LineageStep {
 
 | State | UX |
 |---|---|
-| INITIAL | Panel not yet opened (hidden) |
-| LOADING | Skeleton loaders for KPI identity, table, lineage sections |
-| LOADED | Full content rendered |
-| ERROR | Error message + Retry button. No partial data shown. |
+| `INITIAL` | Panel not yet opened (hidden) |
+| `LOADING` | Skeleton loaders for KPI identity, table, lineage sections |
+| `LOADED` | Full content rendered |
+| `ERROR` | Error message + Retry button. No partial data shown. |
 
 ```
  ┌──────────┐  user click KPI   ┌──────────┐  API call success  ┌────────┐
- │ INITIAL  │ ─────────────────▶│ LOADING  │ ──────────────────▶│ LOADED │
+ │ INITIAL  │ ─────────────────→│ LOADING  │ ──────────────────→│ LOADED │
  └──────────┘                   └──────────┘                     └────────┘
       │                               │                              │
       │                               │  API call failure            │
-      │                               ▼                              │
+      │                               →                              │
       │                          ┌────────┐                         │
       │                          │ ERROR  │                         │
       │                          └────────┘                         │
       │                                                        ┌──────┴──────┐
-      └────────────────────────────────────────────────────────▶│  (close)     │
+      └────────────────────────────────────────────────────────→│  (close)     │
                                                                     └─────────────┘
 ```
 
@@ -452,6 +453,8 @@ interface LineageStep {
 **Planned keys (28, design SoT uid_001_* namespace for step-5):** uid_001_title, uid_001_close, uid_001_kpi_name, uid_001_kpi_code, uid_001_formula_ref, uid_001_value, uid_001_unit, uid_001_category, uid_001_source, uid_001_period, uid_001_certification, uid_001_certified, uid_001_uncertified, uid_001_input_breakdown, uid_001_component, uid_001_calculation_lineage, uid_001_step_n, uid_001_copy_formula, uid_001_view_detail, uid_001_updated_at, uid_001_param_hash, uid_001_scenario_actual, uid_001_scenario_budget, uid_001_scenario_forecast, uid_001_loading, uid_001_error_load, uid_001_retry, uid_001_kpi_not_found.
 
 **§13 total: 27 actual keys + 28 planned = 55 keys (canonical namespace: uid_001_*).**
+
+> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của UID-001A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 liệt kê keys legacy dot. Migration sang registry numeric `{UID001}_{N}` sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
 
 ## 14. Liên kết
 

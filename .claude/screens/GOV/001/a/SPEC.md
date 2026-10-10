@@ -53,15 +53,19 @@ GOV-001 cho phép KTT/QTV **chốt (certify) một kỳ báo cáo** sau khi xác
 
 > **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design).
 
-**Pattern:** SDL-A rút gọn / T2 + wizard variant (S9) — Single mode: form chốt kỳ (Z-WORK) với Readiness checklist (Z-SUB) làm vùng verify subject, commands ở Z-CMD. Wizard mode: workflow 3 bước (Chọn kỳ → Xác nhận → Kết quả) cho chốt hàng loạt. Phù hợp vì task = verify checklist rồi chốt 1 kỳ; wizard chỉ là chế độ batch cho nhiều kỳ, không phải master-detail CRUD (SDL-A đầy đủ) hay batch grid (SDL-E).
+### 4.1 Pattern Decision
 
-**Zone allocation (full-screen, Single mode):**
+SDL-A rút gọn / T2 + wizard variant (S9) — Single mode: form chốt kỳ (Z-WORK) với Readiness checklist (Z-SUB) làm vùng verify subject, commands ở Z-CMD. Wizard mode: workflow 3 bước (Chọn kỳ → Xác nhận → Kết quả) cho chốt hàng loạt. Phù hợp vì task = verify checklist rồi chốt 1 kỳ; wizard chỉ là chế độ batch cho nhiều kỳ, không phải master-detail CRUD (SDL-A đầy đủ) hay batch grid (SDL-E).
+
+### 4.2 Zone Allocation
 
 | Zone | ASCII Region | Content | SDL Rule |
 |------|--------------|---------|----------|
 | Z-CMD | Top | {Tabs} [Chốt một kỳ] [Wizard dải kỳ] + [SEC Export báo cáo] | R06 |
 | Z-SUB | Below Z-CMD | Period chips + Readiness checklist (VAS compliance) | R07, R08 |
 | Z-WORK | Center | Certification status (PRIMARY anchor) + Summary KPI strip + [PRI Chốt kỳ] [SEC Mở lại kỳ] | R09, R24 |
+
+### 4.3 Wireframe
 
 ```
 ┌─ Z-CMD ────────────────────────────────────────────────────────────┐
@@ -94,7 +98,7 @@ GOV-001 cho phép KTT/QTV **chốt (certify) một kỳ báo cáo** sau khi xác
 └────────────────────────────────────────────────────────────────────────────┘
 ```
 
-**Slot sheet:**
+### 4.4 Slot Sheet
 
 | Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
 |------|------|-------|----------|------------------|-------------|
@@ -109,7 +113,7 @@ GOV-001 cho phép KTT/QTV **chốt (certify) một kỳ báo cáo** sau khi xác
 | certifyBtn | Z-WORK | [PRI] | ✓ | M | KTT/QTV; disabled khi CERTIFIED hoặc not_ready (GOV-02, GOV-05) |
 | reopenBtn | Z-WORK | [SEC] | — | M | KTT/QTV; enabled khi CERTIFIED |
 
-**Binding sheet:**
+### 4.5 Binding Sheet
 
 | Slot | Event | App Operation | Domain Operation | Next UI State | Message |
 |------|-------|---------------|------------------|---------------|---------|
@@ -121,7 +125,11 @@ GOV-001 cho phép KTT/QTV **chốt (certify) một kỳ báo cáo** sau khi xác
 | reopenConfirm | submit | reopen | PUT /api/certifications/:id/reopen (`ReopenRequest.reason` ≥10 ký tự) | PROCESSING → SUCCESS → LOADED | GOV001_26 |
 | exportBtn | click | export | GET PDF export | PROCESSING | GOV001_9 |
 
-**ALGO Mapping in Wireframe:**
+### 4.6 Exceptions
+
+Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
+
+### 4.7 ALGO Mapping in Wireframe
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
@@ -582,6 +590,8 @@ Step1 ──[Next]──→ Step2 ──[Next]──→ Step3 ──[Submit]─�
 
 **Total: 30 I18N keys (vi/en paired). Target: >= 15. Status: PASS.**
 
+> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của GOV-001A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `GOV001_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
+
 ## 14. Liên kết
 
 - **Parent**: -- (entry point)
@@ -591,7 +601,7 @@ Step1 ──[Next]──→ Step2 ──[Next]──→ Step3 ──[Submit]─�
 - **Domain design**: [domain/design.md](../../domain/design.md) §6.1 Screen Item Traceability
 - **Use cases**: [UC-GOV-001](../../domain/usecase/UC-GOV-001.md) … [UC-GOV-020](../../domain/usecase/UC-GOV-020.md)
 
-## 15. Visual / Responsive
+### 14.1 Visual / Responsive
 
 - **Container**: `max-width: 1400px`, `padding: 24px`
 - **Section gap**: `var(--uk-app-gap): 15px`
@@ -605,7 +615,7 @@ Step1 ──[Next]──→ Step2 ──[Next]──→ Step3 ──[Submit]─�
 - **Checklist grid**: 2-row × N-column chip layout
 - **Responsive**: desktop-first. Tablet: KPI strip → 2-col. Mobile: not targeted (LAW §MUST).
 
-## 16. UAT tối thiểu
+### 14.2 UAT tối thiểu
 
 | ID | Given | When | Then |
 |----|-------|------|------|
@@ -620,7 +630,7 @@ Step1 ──[Next]──→ Step2 ──[Next]──→ Step3 ──[Submit]─�
 | UAT-GOV-09 | Wizard Step 2: 1 period missing | Uncheck missing | Disabled checkbox, cannot cert |
 | UAT-GOV-10 | Wizard Step 3: accept stale = false | Submit bulk | Blocked if any warning period selected |
 
-## 17. Review gaps
+### 14.3 Review gaps
 
 | # | Gap | Mức | Ghi chú |
 |---|-----|:---:|---------|

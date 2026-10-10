@@ -353,63 +353,63 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 | Key | Vietnamese | Notes |
 |-----|------------|-------|
-| `sec003_screen_title` | Danh sách theo dõi | Header |
-| `sec003_btn_create` | Tạo mới | Primary button |
-| `sec003_btn_rename` | Đổi tên | Tab context action |
-| `sec003_btn_delete_watchlist` | Xóa danh sách | Danger button (non-default only — BR-SEC003A-01) |
-| `sec003_btn_add_security` | Thêm chứng khoán | Action button |
-| `sec003_btn_remove_security` | Xóa khỏi danh sách | Row action |
-| `sec003_col_symbol` | Mã | Table column |
-| `sec003_col_name` | Tên | Table column |
-| `sec003_col_price` | Giá | Table column (BC-6) |
-| `sec003_col_change` | Thay đổi | Table column (dayChange) |
-| `sec003_col_change_pct` | % Thay đổi | Table column (dayChangePercent) |
-| `sec003_security_count` | {count} chứng khoán | securityCountBadge |
-| `sec003_empty_no_watchlist` | Bạn chưa có watchlist nào | Empty state |
-| `sec003_empty_tab` | Danh sách trống. Thêm chứng khoán | emptyWatchlistState |
-| `sec003_error_load` | Đã xảy ra lỗi. Thử lại | Error |
-| `sec003_confirm_delete` | Xác nhận xóa? | Dialog title |
-| `sec003_confirm_delete_msg` | Bạn có chắc muốn xóa danh sách này không? | Dialog message |
-| `sec003_field_watchlist_name` | Tên danh sách | Input field (BR-SEC003A-02) |
-| `sec003_search_placeholder` | Tìm mã hoặc tên chứng khoán... | Search input |
-| `sec003_btn_cancel` | Hủy | Secondary button |
-| `sec003_limit_reached` | Đã đạt giới hạn 50 chứng khoán | maxCapacityWarning (BR-SEC003A-03) |
-| `sec003_duplicate` | Chứng khoán đã có trong danh sách | BR-SEC003A-04 |
-| `sec003_tab_default` | Mặc định | defaultWatchlistTab |
-| `sec003_state_loading` | Đang tải... | Loading |
-| `sec003_state_empty` | Không có dữ liệu | Empty |
-| `sec003_state_error` | Đã xảy ra lỗi | Error |
+| `SEC003_1` | Danh sách theo dõi | Header |
+| `SEC003_2` | Tạo mới | Primary button |
+| `SEC003_3` | Đổi tên | Tab context action |
+| `SEC003_4` | Xóa danh sách | Danger button (non-default only — BR-SEC003A-01) |
+| `SEC003_5` | Thêm chứng khoán | Action button |
+| `SEC003_6` | Xóa khỏi danh sách | Row action |
+| `SEC003_7` | Mã | Table column |
+| `SEC003_8` | Tên | Table column |
+| `SEC003_9` | Giá | Table column (BC-6) |
+| `SEC003_10` | Thay đổi | Table column (dayChange) |
+| `SEC003_11` | % Thay đổi | Table column (dayChangePercent) |
+| `SEC003_12` | {count} chứng khoán | securityCountBadge |
+| `SEC003_13` | Bạn chưa có watchlist nào | Empty state |
+| `SEC003_14` | Danh sách trống. Thêm chứng khoán | emptyWatchlistState |
+| `SEC003_15` | Đã xảy ra lỗi. Thử lại | Error |
+| `SEC003_16` | Xác nhận xóa? | Dialog title |
+| `SEC003_17` | Bạn có chắc muốn xóa danh sách này không? | Dialog message |
+| `SEC003_18` | Tên danh sách | Input field (BR-SEC003A-02) |
+| `SEC003_19` | Tìm mã hoặc tên chứng khoán... | Search input |
+| `SEC003_20` | Hủy | Secondary button |
+| `SEC003_21` | Đã đạt giới hạn 50 chứng khoán | maxCapacityWarning (BR-SEC003A-03) |
+| `SEC003_22` | Chứng khoán đã có trong danh sách | BR-SEC003A-04 |
+| `SEC003_23` | Mặc định | defaultWatchlistTab |
+| `SEC003_24` | Đang tải... | Loading |
+| `SEC003_25` | Không có dữ liệu | Empty |
+| `SEC003_26` | Đã xảy ra lỗi | Error |
 
 ### en.json
 
 | Key | English | Notes |
 |-----|---------|-------|
-| `sec003_screen_title` | Watchlists | Header |
-| `sec003_btn_create` | Create New | Primary button |
-| `sec003_btn_rename` | Rename | Tab context action |
-| `sec003_btn_delete_watchlist` | Delete Watchlist | Danger button (non-default only — BR-SEC003A-01) |
-| `sec003_btn_add_security` | Add Security | Action button |
-| `sec003_btn_remove_security` | Remove from List | Row action |
-| `sec003_col_symbol` | Symbol | Table column |
-| `sec003_col_name` | Name | Table column |
-| `sec003_col_price` | Price | Table column (BC-6) |
-| `sec003_col_change` | Change | Table column (dayChange) |
-| `sec003_col_change_pct` | Change % | Table column (dayChangePercent) |
-| `sec003_security_count` | {count} securities | securityCountBadge |
-| `sec003_empty_no_watchlist` | You have no watchlists | Empty state |
-| `sec003_empty_tab` | List is empty. Add securities | emptyWatchlistState |
-| `sec003_error_load` | Error occurred. Retry | Error |
-| `sec003_confirm_delete` | Confirm Delete? | Dialog title |
-| `sec003_confirm_delete_msg` | Are you sure you want to delete this watchlist? | Dialog message |
-| `sec003_field_watchlist_name` | Watchlist Name | Input field (BR-SEC003A-02) |
-| `sec003_search_placeholder` | Search symbol or name... | Search input |
-| `sec003_btn_cancel` | Cancel | Secondary button |
-| `sec003_limit_reached` | Reached limit of 50 securities | maxCapacityWarning (BR-SEC003A-03) |
-| `sec003_duplicate` | Security already in this watchlist | BR-SEC003A-04 |
-| `sec003_tab_default` | Default | defaultWatchlistTab |
-| `sec003_state_loading` | Loading... | Loading |
-| `sec003_state_empty` | No data | Empty |
-| `sec003_state_error` | Error occurred | Error |
+| `SEC003_1` | Watchlists | Header |
+| `SEC003_2` | Create New | Primary button |
+| `SEC003_3` | Rename | Tab context action |
+| `SEC003_4` | Delete Watchlist | Danger button (non-default only — BR-SEC003A-01) |
+| `SEC003_5` | Add Security | Action button |
+| `SEC003_6` | Remove from List | Row action |
+| `SEC003_7` | Symbol | Table column |
+| `SEC003_8` | Name | Table column |
+| `SEC003_9` | Price | Table column (BC-6) |
+| `SEC003_10` | Change | Table column (dayChange) |
+| `SEC003_11` | Change % | Table column (dayChangePercent) |
+| `SEC003_12` | {count} securities | securityCountBadge |
+| `SEC003_13` | You have no watchlists | Empty state |
+| `SEC003_14` | List is empty. Add securities | emptyWatchlistState |
+| `SEC003_15` | Error occurred. Retry | Error |
+| `SEC003_16` | Confirm Delete? | Dialog title |
+| `SEC003_17` | Are you sure you want to delete this watchlist? | Dialog message |
+| `SEC003_18` | Watchlist Name | Input field (BR-SEC003A-02) |
+| `SEC003_19` | Search symbol or name... | Search input |
+| `SEC003_20` | Cancel | Secondary button |
+| `SEC003_21` | Reached limit of 50 securities | maxCapacityWarning (BR-SEC003A-03) |
+| `SEC003_22` | Security already in this watchlist | BR-SEC003A-04 |
+| `SEC003_23` | Default | defaultWatchlistTab |
+| `SEC003_24` | Loading... | Loading |
+| `SEC003_25` | No data | Empty |
+| `SEC003_26` | Error occurred | Error |
 
 **Total: 26 I18N keys (vi/en paired, identical key sets). Target: >= 15. Status: PASS.**
 
