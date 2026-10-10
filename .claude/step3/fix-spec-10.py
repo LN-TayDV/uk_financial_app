@@ -9,7 +9,7 @@ import io
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
 
-SCREENS_DIR = r'C:\Users\PC\Documents\AI_project\uk_financial_app\.claude\screens'
+SCREENS_DIR = r'/.claude/screens'
 
 # Patterns for traceability section headers (self-created tables to replace)
 # Match: ## N. §36A ... or ## §36A ... or ### N.1 ... (with or without section number)

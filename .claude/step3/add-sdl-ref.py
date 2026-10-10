@@ -10,7 +10,7 @@ import io
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
 
-SCREENS_DIR = r'C:\Users\PC\Documents\AI_project\uk_financial_app\.claude\screens'
+SCREENS_DIR = r'/.claude/screens'
 
 def find_section_range(content, section_num):
     """Find start and end of a numbered section (## N. or ## §N.)."""
