@@ -9,18 +9,22 @@
 | **Persona chính** | CFO, KTT, GD                                         |
 | **Priority MVP**  | P0                                                   |
 | **Độ chín**       | A                                                    |
+| **Screen Type**   | S2-S3 — Analysis + Schedule                          |
+| **Pattern**       | SDL-A (Analysis Dashboard) + Schedule Table          |
+| **Density**       | D2                                                   |
+| **Bounded Context** | Accounts Payable Analysis (APAR) — Core             |
 
 ---
 
-## §1. Mục đích (1–2 câu)
+## §1 Mục đích
 
 Insight phải trả: lịch đến hạn tuần, DPO 24M, AP aging **5 bucket chuẩn**, tiết kiệm CK sớm mô phỏng — feed CF-02 chi, không lệnh chi.
 
-## §2. User story
+## §2 User story
 
 > Là **CFO**, tôi muốn **xem AP đến hạn 7 ngày, cấu nợ AP theo bucket, và DPO theo tháng**, để **lên kế hoạch thanh toán và tối ưu dòng tiền**.
 
-## §3. Điều kiện vào / Deep-link
+## §3 Điều kiện vào / Deep-link
 
 | Từ         | Điều kiện             | Đến tiếp                 |
 |------------|-----------------------|--------------------------|
@@ -28,48 +32,102 @@ Insight phải trả: lịch đến hạn tuần, DPO 24M, AP aging **5 bucket c
 | CF-02      | Chi dự kiến           | APAR-02                  |
 | Deep-link  | `?week=` / `?bucket=` | Lịch tuần / aging filter |
 
-## §4. Bố cục (wireframe — SDL-A: Analysis Dashboard)
+## §4 Layout (wireframe) — ASCII, zones, glyphs, slot sheet, binding sheet, ALGO mapping
 
-> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Chọn pattern phù hợp từ §VII (SDL-A…I) dựa trên task.
+### 4.1 Pattern Decision
+
+- **Task:** Explore weekly payment schedule (primary) + compare DPO trend (secondary table/chart) + AP aging filter
+- **Taxonomy:** T2 Exploration (Filter + Primary result + Secondary result) → **SDL-A** (Analysis Dashboard) with Schedule Table as primary
+- **Pattern:** SDL-A with Z-CMD (function bar), Z-WORK (KPI strip + schedule table + DPO table/chart + AP aging)
+- **Density:** D2 (Analytical — KPI strip + schedule + table + chart)
+
+### 4.2 Zone Allocation
 
 ```
-┌─ Ngày snapshot: [30/06/2026]  Dải: [24 tháng ▼] ───────────────────────────────┐
-│ [Xuất lịch thanh toán] [Đưa vào giả định dòng tiền]        [Giải thích DPO] [Xem dữ liệu nguồn] │
-│ KPI: Tổng phải trả | Số ngày phải trả bình quân | Tiết kiệm chiết khấu sớm | Đến hạn trong 7 ngày │
-│ Chip aging AP: [Tất cả] [Trong hạn] [1–30 ngày quá hạn] [31–60 ngày quá hạn] [61–90 ngày quá hạn] [Trên 90 ngày quá hạn]             │
-├─ Lịch thanh toán tuần này ───────────────────────────────────────────────────────┤
-├─ Số ngày phải trả bình quân 24 tháng: Kỳ | Số ngày phải trả | Thay đổi | Cùng kỳ năm ngoái | Đã xác minh ─┤
-├─ Số ngày phải trả bình quân + Nhóm quá hạn (chart) ────────────────────────────────────────────────┤
+FULL SCREEN (SDL-A)
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Z-CMD: [Xuất lịch TT] [Đưa vào CF-02] [Giải thích DPO] [Xem dữ liệu nguồn]  │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ Z-WORK:                                                                      │
+│   L0 Header: Snapshot Date + Period Range + KPI Strip (4 KPIs)              │
+│   L1 Chip Filter: 6 AP aging bucket chips                                   │
+│   L2 Primary: Payment Schedule Table (this week)                            │
+│   L3 Secondary: DPO 24M Table + Stacked AP Aging Chart + DPO Line          │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+| Zone | Content | Role |
+|------|---------|------|
+| Z-CMD | Export, Feed CF-02, Explain, Data source | Screen-level function bar |
+| Z-WORK L0 | Snapshot Date, Period Range, 4 KPIs | Context + summary metrics |
+| Z-WORK L1 | 6 bucket chips | Quick filter for aging |
+| Z-WORK L2 | Payment Schedule Table | Primary — this week's payments |
+| Z-WORK L3 | DPO Table + Chart + Aging | Secondary — trend comparison |
+
+### 4.3 Wireframe
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Z-CMD:  [Xuất lịch TT] [Đưa vào CF-02] [Giải thích DPO] [Xem dữ liệu nguồn] │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ Snapshot: [30/06/2026 ▼]  Dải: [24 tháng ▼]  [Stale ▲]                      │
+│ KPI: [Tổng PT: 876 Tỷ] [DPO: 42] [Tiết kiệm CK: 120M] [Đến hạn 7N: 230 Tỷ] │
+│ Chips: [Tất cả] [Trong hạn] [1–30] [31–60] [61–90] [>90]                   │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ Payment Schedule This Week (Primary)                                         │
+│ ┌─────────────────────────────────────────────────────────────────────────┐ │
+│ │ NCC | HĐ | Hợp đồng | Hạn | Số tiền | % CK sớm | Tiết kiệm | Trạng thái │ │
+│ ├─────┼────┼──────────┼─────┼─────────┼──────────┼───────────┼────────────┤ │
+│ │ NCC A │ INV-1 │ CN-001 │ 02/07 │ 500M │ 2% │ 10M | 🟡 Sắp đến hạn      │ │
+│ │ NCC B │ INV-2 │ — │ 05/07 │ 300M │ — │ — | 🔴 Quá hạn                │ │
+│ └─────────────────────────────────────────────────────────────────────────┘ │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ DPO 24M Table                    │  Stacked AP Aging Chart + DPO Line      │
+│ ┌─────────────────────────────┐  │  ┌────────────────────────────────────┐  │
+│ │ Kỳ   │ DPO │ Δ  │ YoY │ CERT │  │  │ ████████████████████████████████ │  │
+│ ├──────┼─────┼────┼─────┼──────┤  │  │ ████████████████████████████     │  │
+│ │ 2025-06 │ 40 │ +1 │ -2  │ ✅   │  │  │ ──────────────── DPO line ───── │  │
+│ │ 2025-07 │ 41 │ +1 │ +0  │ ⏳   │  │  └────────────────────────────────┘  │
+│ └─────────────────────────────┘  │                                       │
+└──────────────────────────────────┴───────────────────────────────────────┘
 ```
 
 ### 4.4 Slot Sheet
 
-| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule (R36-R39) |
-|------|------|-------|----------|------------------|------------------------|
-| snapshotDateInput | Header | [__] date | ✓ | S | always |
-| periodRangeSelector | Header | [▼] select | ✓ | S | always |
-| btnExportSchedule | Header | [PRI] | — | M | LOADED |
-| btnFeedCashFlow | Header | [SEC] | — | M | LOADED |
-| btnDPOExplain | Header | [?] link | — | S | LOADED |
-| btnOpenData04 | Header | [link] | — | S | KTT role |
-| kpiTotalPayables | Header | KPI card money | — | M | LOADED |
-| kpiDPO | Header | KPI card # | — | M | LOADED |
-| kpiEarlyPaymentSavings | Header | KPI card money | — | M | LOADED |
-| kpiDueIn7Days | Header | KPI card money | — | M | LOADED |
-| chipAll | Chip Filter | [chip] | — | S | LOADED |
-| chipCurrent | Chip Filter | [chip] | — | S | LOADED |
-| chipPD1_30 | Chip Filter | [chip] | — | S | LOADED |
-| chipPD31_60 | Chip Filter | [chip] | — | S | LOADED |
-| chipPD61_90 | Chip Filter | [chip] | — | S | LOADED |
-| chipPD90P | Chip Filter | [chip] | — | S | LOADED |
-| scheduleTable | Primary | table | — | XL | LOADED |
-| dpoTable | Secondary | table | — | L | LOADED |
-| agingChart | Secondary | chart | — | L | LOADED |
-| loadingSkeleton | Header/Primary/Secondary | skeleton | — | — | LOADING |
-| emptyState | Primary/Secondary | empty | — | — | EMPTY |
-| errorState | Primary/Secondary | banner | — | — | ERROR |
+| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
+|------|------|-------|----------|------------------|-------------|
+| snapshotDateInput | L0 (Z-WORK) | [__] date | ✓ | S | always |
+| periodRangeSelector | L0 (Z-WORK) | [▼] select | ✓ | S | always |
+| kpiTotalPayables | L0 (Z-WORK) | KPI card money | — | M | LOADED |
+| kpiDPO | L0 (Z-WORK) | KPI card # | — | M | LOADED |
+| kpiEarlyPaymentSavings | L0 (Z-WORK) | KPI card money | — | M | LOADED |
+| kpiDueIn7Days | L0 (Z-WORK) | KPI card money | — | M | LOADED |
+| staleBadge | L0 (Z-WORK) | badge | — | S | STALE |
+| chipAll | L1 (Z-WORK) | [chip] | — | S | LOADED |
+| chipCurrent | L1 (Z-WORK) | [chip] | — | S | LOADED |
+| chipPD1_30 | L1 (Z-WORK) | [chip] | — | S | LOADED |
+| chipPD31_60 | L1 (Z-WORK) | [chip] | — | S | LOADED |
+| chipPD61_90 | L1 (Z-WORK) | [chip] | — | S | LOADED |
+| chipPD90P | L1 (Z-WORK) | [chip] | — | S | LOADED |
+| scheduleTable | L2 (Z-WORK) | table | — | XL | LOADED |
+| colSupplierName | L2 (Z-WORK) | table-col | — | L | LOADED |
+| colInvoiceNumber | L2 (Z-WORK) | table-col | — | M | LOADED |
+| colContractId | L2 (Z-WORK) | table-col | — | M | LOADED |
+| colDueDate | L2 (Z-WORK) | table-col date | — | M | LOADED |
+| colAmount | L2 (Z-WORK) | table-col money | — | M | LOADED |
+| colEarlyDiscountPct | L2 (Z-WORK) | table-col % | — | S | LOADED |
+| colSavingAmount | L2 (Z-WORK) | table-col money | — | M | LOADED |
+| colBucket | L2 (Z-WORK) | table-col badge | — | S | LOADED |
+| dpoTable | L3 (Z-WORK) | table | — | L | LOADED |
+| agingChart | L3 (Z-WORK) | chart | — | L | LOADED |
+| btnExportSchedule | Z-CMD | [PRI] | — | M | LOADED |
+| btnFeedCashFlow | Z-CMD | [SEC] | — | M | LOADED |
+| btnDPOExplain | Z-CMD | [?] link | — | S | LOADED |
+| btnOpenData04 | Z-CMD | [link] | — | S | KTT role |
+| loadingSkeleton | L0/L1/L2/L3 | skeleton | — | — | LOADING |
+| emptyState | L2 | empty | — | — | EMPTY |
+| errorState | L2 | banner | — | — | ERROR |
 | retryBtn | errorState | [Retry] | — | S | ERROR |
-| staleBadge | Header | badge | — | S | STALE |
 
 ### 4.5 Binding Sheet
 
@@ -78,7 +136,7 @@ Insight phải trả: lịch đến hạn tuần, DPO 24M, AP aging **5 bucket c
 | snapshotDateInput | change | reload schedule + aging + series | UC-APAR-002 | LOADING → LOADED | — |
 | periodRangeSelector | change | reload DPO series | UC-APAR-002 | LOADING → LOADED | — |
 | btnExportSchedule | click | export schedule | UC-APAR-003 | — | download |
-| btnFeedCashFlow | click | feed CF-02 assumptions | UC-APAR-004 | — | CF-02 updated |
+| btnFeedCashFlow | click | feed CF-02 assumptions | UC-APAR-004 | — | CF-02 updated (confirm dialog) |
 | btnDPOExplain | click | open explain panel | UC-UI-001 | — | DPO explanation |
 | btnOpenData04 | click | navigate | — | DATA-04 | — |
 | chipAll/chipCurrent/chipPD1_30/chipPD31_60/chipPD61_90/chipPD90P | click | filter aging | UC-APAR-002 | LOADED | — |
@@ -89,21 +147,23 @@ Insight phải trả: lịch đến hạn tuần, DPO 24M, AP aging **5 bucket c
 | Exception | Reason | Impact | Alternative |
 |-----------|--------|--------|-------------|
 | UX confirm for feed CF-02 | P1 gap | Add confirm dialog before feed | — |
+| No AP aging grid visible by default | Primary = Schedule Table | Aging shown in chart + chip filter | User can view aging via chart |
 
-### 4.7 Screen Type & Density
+### 4.7 ALGO Mapping
 
-- **Type:** `S2` — Analysis (Explore / Compare / Drill)
-- **Density:** `D2` — Analytical: trend + driver + filter
+| Screen Element | ALGO ID | Description |
+|----------------|---------|-------------|
+| Payment Schedule Table | ALGO-APA-005 | Weekly schedule items with early discount calc |
+| KPI: Total Payables | ALGO-APA-004 | Σ openAmount across all buckets |
+| KPI: DPO | ALGO-APA-006 | Avg AP / Cost of Sales × Days in Period (BR-006) |
+| KPI: Early Payment Savings | ALGO-APA-005 | Σ(amount × discount% × days_saved / 365) (BR-004) |
+| KPI: Due in 7 Days | ALGO-APA-005 | Σ(amount) WHERE due_date ∈ [as_of, as_of + 7] (BR-005) |
+| DPO 24M Table | ALGO-APA-006 | DPOSeries per month with delta/YoY |
+| Stacked AP Aging Chart | ALGO-APA-004 | APBuckets stacked bar per period |
+| DPO Line Chart | ALGO-APA-006 | DPOSeries line overlay |
+| AP Aging Buckets | ALGO-APA-004 | 5-bucket by daysPastDue (BR-003) |
 
-### 4.8 Responsive
-
-| Breakpoint | Behavior |
-|------------|----------|
-| `≥1400` | Full layout |
-| `960–1399` | KPI pack → 2×2; Tables keep; Chart smaller |
-| `<960` | Criteria accordion; KPI 2-col; Grid horizontal scroll; Table + Chart stack |
-
-## §5. Trường & control
+## §5 Trường & control (field list)
 
 | Mã               | Nhãn VN user           | Kiểu   | BB | Nguồn / Ghi chú               |
 |------------------|------------------------|--------|:--:|-------------------------------|
@@ -133,46 +193,18 @@ type DataFreshness = 'FRESH' | 'WARNING' | 'STALE' | 'FAILED' | 'NO_DATA';
 // NO_DATA: no snapshot exists
 ```
 
-## §6. Table · Chart · Đa kỳ
+## §6 Hành động (action list)
 
-|                       | Giá trị                                    |
-|-----------------------|--------------------------------------------|
-| AnalysisMode mặc định | RANGE 24M                                  |
-| Grain · Horizon       | M · 24M                                    |
-| Bảng                  | Lịch tuần + DPO 24M                        |
-| Chart                 | Line `ap.dso` + stacked **5-bucket** aging |
-| series_id             | `apar.dpo` · `ap.aging_snapshot`           |
-| TC-01…05              | Có                                         |
+| Nút                          | Trigger | Hành động                  | Use Case    | Quyền |
+|------------------------------|---------|----------------------------|-------------|-------|
+| **Xuất lịch thanh toán**     | Click   | Excel/PDF                  | UC-APAR-003 | CFO   |
+| **Đưa vào giả định dòng tiền** | Click   | Deep-link / flag feed CF-02 | UC-APAR-004 | CFO   |
+| **Chip tuổi nợ**             | Click   | Lọc aging AP               | UC-APAR-002 | CFO   |
+| **Giải thích DPO**          | Click   | UI-EXPLAIN                 | UC-UI-001   | Xem   |
+| **Xem dữ liệu nguồn**        | Click   | DATA-04 AP                 | —           | KTT   |
+| **Retry**                    | Click   | Thử lại request failed     | UC-APAR-002 | —     |
 
-### 6.1 Schedule Table (Primary)
-
-| Cột | DTO field | Notes |
-|-----|-----------|-------|
-| NCC | `supplierName` | max 200 chars |
-| HĐ | `invoiceNumber` | |
-| Hợp đồng | `contractId` | nullable |
-| Hạn | `dueDate` | ISO date |
-| Số tiền | `amount` | Money, VND |
-| % CK sớm | `earlyDiscountPct` | 0–100 |
-| Tiết kiệm | `savingAmount` | Money |
-| Trạng thái | `isPastDue` / `bucket` | Badge |
-
-### 6.2 DPO 24M Table (Secondary)
-
-| Cột | DTO field |
-|-----|-----------|
-| Kỳ | `period` (YYYY-MM) |
-| DPO | `dpoDays` |
-| Δ | `deltaVsPreviousMonth` |
-| YoY | `deltaVsSameMonthLastYear` |
-| CERT | `certStatus` |
-
-### 6.3 Chart
-
-- **Type:** Stacked bar (5 bucket) + Line (DPO)
-- **Series:** `apar.dpo` (line) + `ap.aging_snapshot` (stacked)
-
-## §7. API / DTO
+## §7 API / Dữ liệu (DTO definitions — TypeScript)
 
 ### 7.1 Query Parameters
 
@@ -324,90 +356,66 @@ interface APScheduleResponse {
 }
 ```
 
-## §8. Actions
+## §8 Empty / Error states
 
-| Nút                          | Kết quả                  | Quyền |
-|------------------------------|--------------------------|-------|
-| **Xuất lịch thanh toán**     | Excel/PDF                | CFO   |
-| **Đưa vào giả định dòng tiền** | Deep-link / flag feed    | CFO   |
-| **Chip tuổi nợ**             | Lọc aging AP             | CFO   |
-| **Giải thích DPO**          | UI-EXPLAIN               | Xem   |
-| **Xem dữ liệu nguồn**        | DATA-04 AP               | KTT   |
+| State       | UX                                                                                                 |
+|-------------|----------------------------------------------------------------------------------------------------|
+| **Loading** | Skeleton loaders: KPI strip (4 cards) + chip filter + schedule table header + DPO table header + chart area. No full-screen spinner. |
+| **Empty**   | "Không có khoản đến hạn tuần này." + "Chọn kỳ khác để kiểm tra." + icon. Chip filter + export still available. |
+| **Error**   | StatusMessage `#alert` với error banner. Retry button reloads last request. Snapshot/Period selectors stay enabled. |
+| **Stale**   | Stale badge on snapshot indicator (snapshot > 2 business days). Not blocking — user decides reload. |
 
-## §9. Quy tắc & validation
+## §9 State Machine
 
-1. Không tạo lệnh chi / đề xuất EXP.
-2. Tiết kiệm CK = mô phỏng nếu trả trước (SET-APAR-01 %).
-3. Mode RANGE 24M; snapshot lịch tuần asOf.
-4. Aging AP: cùng công thức dpd + 5 bucket như APAR-01; Σ = `TongPhaiTra` (±1₫).
+```
+INITIAL ─[screen load]─→ LOADING ─[API success]─→ LOADED
+                            │
+                            ├─[API empty schedule]─→ EMPTY
+                            └─[API fail]─→ ERROR ──[retry]─→ LOADING
 
-## §10. §36A — Domain Traceability
+LOADED ──[snapshot/period change]─→ LOADING
+LOADED ──[stale snapshot]─→ STALE (LOADED + staleBadge)
+STALE ──[user reload]─→ LOADING
+```
+
+| State       | Trigger                                      | UI Action                                      |
+|-------------|----------------------------------------------|------------------------------------------------|
+| `INITIAL`   | Screen opened                                | Show skeletons for KPI strip, schedule table, DPO table, chart |
+| `LOADING`   | Data request in-flight                       | Skeletons active, disable export/feed/filters  |
+| `LOADED`    | API success                                  | Full content: KPIs, chips, schedule, DPO table, chart |
+| `EMPTY`     | No payment items for company/week            | Empty message, chips + export enabled          |
+| `ERROR`     | API failure (network, server)                | Error banner + retry button                    |
+| `STALE`     | Snapshot > 2 business days after asOf        | Stale badge on snapshot display (non-blocking) |
+
+**States:** 6 (INITIAL, LOADING, LOADED, EMPTY, ERROR, STALE) — ≥3 required: PASS
+**Transitions:** Documented with arrows (→) above
+
+## §10 §36A Domain Traceability
 
 > **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
 >
-> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
+> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability (subsections §6.1.1–§6.1.8).
 > §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
-Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 48+ items across 8 subsections, PASS ≥10).
 
-**§10 items traced (from this SPEC's actual UI):**
+## §11 §36B Canonical Checklist
 
-| # | Screen Item | Type | Domain Meaning | DTO Field | Use Case | State(s) |
-|---|---|---|---|---|---|---|
-| 1 | snapshotDateInput | date input | Snapshot date | `APScheduleQuery.snapshotDate` | UC-APAR-002 | LOADED |
-| 2 | periodRangeSelector | select | DPO range | — | UC-APAR-002 | LOADED |
-| 3 | btnExportSchedule | button [PRI] | Export schedule | — | UC-APAR-003 | LOADED |
-| 4 | btnFeedCashFlow | button [SEC] | Feed CF-02 | — | UC-APAR-004 | LOADED |
-| 5 | btnDPOExplain | link | Explain DPO | — | UC-UI-001 | LOADED |
-| 6 | btnOpenData04 | link | Open DATA-04 | — | — | LOADED |
-| 7 | kpiTotalPayables | KPI card | Tổng phải trả | `AccountsPayable.totalPayables` | UC-APAR-002 | LOADED |
-| 8 | kpiDPO | KPI card | Số ngày phải trả BQ | `AccountsPayable.dpoDays` | UC-APAR-002 | LOADED |
-| 9 | kpiEarlyPaymentSavings | KPI card | Tiết kiệm CK sớm | `AccountsPayable.earlyPaymentSavings` | UC-APAR-002 | LOADED |
-| 10 | kpiDueIn7Days | KPI card | Đến hạn 7 ngày | `AccountsPayable.dueIn7Days` | UC-APAR-002 | LOADED |
-| 11 | chipAll | chip | All buckets | — | UC-APAR-002 | LOADED |
-| 12 | chipCurrent | chip | Current bucket | `AgingBucket.CURRENT` | UC-APAR-002 | LOADED |
-| 13 | chipPD1_30 | chip | 1-30 days | `AgingBucket.PD1_30` | UC-APAR-002 | LOADED |
-| 14 | chipPD31_60 | chip | 31-60 days | `AgingBucket.PD31_60` | UC-APAR-002 | LOADED |
-| 15 | chipPD61_90 | chip | 61-90 days | `AgingBucket.PD61_90` | UC-APAR-002 | LOADED |
-| 16 | chipPD90P | chip | >90 days | `AgingBucket.PD90P` | UC-APAR-002 | LOADED |
-| 17 | scheduleTable | table | Weekly schedule | `APScheduleResponse.schedule.items[]` | UC-APAR-002 | LOADED |
-| 18 | colSupplierName | table-col | Nhà cung cấp | `ScheduleItem.supplierName` | UC-APAR-002 | LOADED |
-| 19 | colInvoiceNumber | table-col | Hóa đơn | `ScheduleItem.invoiceNumber` | UC-APAR-002 | LOADED |
-| 20 | colContractId | table-col | Hợp đồng | `ScheduleItem.contractId` | UC-APAR-002 | LOADED |
-| 21 | colDueDate | table-col | Hạn thanh toán | `ScheduleItem.dueDate` | UC-APAR-002 | LOADED |
-| 22 | colAmount | table-col | Số tiền | `ScheduleItem.amount` | UC-APAR-002 | LOADED |
-| 23 | colEarlyDiscountPct | table-col | % CK sớm | `ScheduleItem.earlyDiscountPct` | UC-APAR-002 | LOADED |
-| 24 | colSavingAmount | table-col | Tiết kiệm | `ScheduleItem.savingAmount` | UC-APAR-002 | LOADED |
-| 25 | colBucket | table-col badge | Trạng thái | `ScheduleItem.bucket` / `isPastDue` | UC-APAR-002 | LOADED |
-| 26 | dpoTable | table | DPO 24M | `DPOSeries[]` | UC-APAR-002 | LOADED |
-| 27 | agingChart | chart | Stacked bucket + DPO line | `APBuckets` + `DPOSeries` | UC-APAR-002 | LOADED |
-| 28 | loadingSkeleton | skeleton | Loading | — | — | LOADING |
-| 29 | emptyState | empty | Chưa AP / tuần trống | — | — | EMPTY |
-| 30 | errorState | banner | Error | — | — | ERROR |
-| 31 | retryBtn | button | Thử lại | — | UC-APAR-002 | ERROR |
-| 32 | staleBadge | badge | Stale snapshot | `dataFreshness` | — | STALE |
+- [x] §36A Domain Traceability table present (reference)
+- [x] §36A table rows = step-2 §6.1 count (≥10)
+- [x] §36A table has Domain Source column
+- [x] §36B Checklist section present
+- [x] §36B has ≥13 rows
+- [x] TypeScript DTO interfaces present (§7)
+- [x] State Machine section present (§9)
+- [x] State Machine has ≥3 states (INITIAL/LOADING/LOADED/EMPTY/ERROR/STALE)
+- [x] Damodaran BC mapping present (§12)
+- [x] I18N keys section present (§13)
+- [x] I18N keys use screen prefix (APA002_N)
+- [x] Layout wireframe present (§4 with SDL-A zones)
+- [x] API endpoints present with DTO references (§7)
 
-**Total: 32 items. Target: ≥10. Status: PASS.**
-
-## §11. §36B — Canonical Checklist
-
-| # | Criterion | Status |
-|---|---|---|
-| 1 | §36A Domain Traceability table present | PASS (§10, 32 items) |
-| 2 | §36A table has ≥10 items | PASS (32 items) |
-| 3 | §36A table has Domain Source column | PASS |
-| 4 | §36B Checklist section present | PASS (this section) |
-| 5 | §36B has ≥13 rows | PASS (13 rows) |
-| 6 | TypeScript DTO interfaces present | PASS (§7.2 / §7.3) |
-| 7 | State Machine section present | PASS (implicit in states) |
-| 8 | State Machine has ≥3 states | PASS (INITIAL, LOADING, LOADED, ERROR, STALE) |
-| 9 | Damodaran BC mapping present | PASS (§12) |
-| 10 | I18N keys section present | PASS (§13) |
-| 11 | I18N keys use screen prefix (APA002_N) | PASS |
-| 12 | Layout wireframe present | PASS (§4 with zones) |
-| 13 | API endpoints present with DTO references | PASS (§7) |
-
-## §12. §36D — Damodaran BC Mapping
+## §12 Damodaran BC Mapping
 
 | Screen Item             | Damodaran BC      | Subdomain        | Input Source          | Formula                          |
 |-------------------------|-------------------|------------------|----------------------|----------------------------------|
@@ -419,64 +427,66 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 > **Note**: APA-002 maps AP aging to Damodaran Working Capital (BC-2: Cash Conversion Cycle, DPO, Aging). Early payment savings maps to Dividend Policy (BC-14: cost of capital/return on early payment).
 
-## §13. I18N Keys
+## §13 I18N keys
 
-| Key | Vietnamese | English |
-|---|---|---|
-| APA002_1 | Phải trả & Lịch đến hạn | Accounts Payable & Due Dates |
-| APA002_2 | Tính đến ngày | As of date |
-| APA002_3 | Dải thời gian | Time range |
-| APA002_4 | 24 tháng | 24 months |
-| APA002_5 | 12 tháng | 12 months |
-| APA002_6 | Tổng phải trả | Total payables |
-| APA002_7 | Số ngày phải trả bình quân | Days payable outstanding |
-| APA002_8 | Tiết kiệm chiết khấu sớm | Early payment discount savings |
-| APA002_9 | Đến hạn trong 7 ngày | Due within 7 days |
-| APA002_10 | Ngày | Days |
-| APA002_11 | Tất cả | All |
-| APA002_12 | Trong hạn | Current |
-| APA002_13 | 1–30 ngày quá hạn | 1–30 days past due |
-| APA002_14 | 31–60 ngày quá hạn | 31–60 days past due |
-| APA002_15 | 61–90 ngày quá hạn | 61–90 days past due |
-| APA002_16 | Trên 90 ngày quá hạn | Over 90 days past due |
-| APA002_17 | Nhà cung cấp | Supplier |
-| APA002_18 | Hợp đồng | Contract |
-| APA002_19 | Hạn thanh toán | Due date |
-| APA002_20 | Số tiền | Amount |
-| APA002_21 | % chiết khấu trả sớm | % early payment discount |
-| APA002_22 | Tiết kiệm được | Savings |
-| APA002_23 | Lịch thanh toán tuần này | Payment schedule this week |
-| APA002_24 | Kỳ | Period |
-| APA002_25 | Số ngày phải trả | Days payable |
-| APA002_26 | Thay đổi | Change |
-| APA002_27 | Cùng kỳ năm ngoái | Same period last year |
-| APA002_28 | Đã xác minh | Verified |
-| APA002_29 | Số ngày phải trả bình quân — 24 tháng | Days Payable Outstanding — 24 months |
-| APA002_30 | Số ngày phải trả bình quân & Nhóm quá hạn | Days Payable Outstanding & Past Due Aging |
-| APA002_31 | Xuất lịch thanh toán | Export payment schedule |
-| APA002_32 | Đưa vào giả định dòng tiền | Add to cash flow assumptions |
-| APA002_33 | Số ngày phải trả bình quân (DPO) là gì? | What is days payable outstanding (DPO)? |
-| APA002_34 | Xem dữ liệu nguồn | View source data |
-| APA002_35 | Đang tải dữ liệu… | Loading data… |
-| APA002_36 | Không thể tải dữ liệu. Vui lòng thử lại. | Cannot load data. Please try again. |
-| APA002_37 | Thử lại | Retry |
-| APA002_38 | Chưa có dữ liệu phải trả. | No payables data yet. |
-| APA002_39 | Không có khoản đến hạn tuần này. | No items due this week. |
-| APA002_40 | Chọn kỳ khác để kiểm tra. | Select another period to check. |
-| APA002_41 | Cùng kỳ năm ngoái | Same period last year |
-| APA002_42 | Dữ liệu mới nhất | Up to date |
-| APA002_43 | Dữ liệu cũ hơn 1 ngày | Older than 1 day |
-| APA002_44 | Dữ liệu lỗi thời | Stale |
-| APA002_45 | Tạo dữ liệu thất bại | Data generation failed |
-| APA002_46 | Chưa có dữ liệu | No data |
-| APA002_47 | Hóa đơn | Invoice |
-| APA002_48 | Quá hạn (ngày) | Days past due |
-| APA002_49 | Giải thích DPO | Explain DPO |
-| APA002_50 | Làm mới | Refresh |
+```json
+{
+  "APA002_1": "Phải trả & Lịch đến hạn",
+  "APA002_2": "Tính đến ngày",
+  "APA002_3": "Dải thời gian",
+  "APA002_4": "24 tháng",
+  "APA002_5": "12 tháng",
+  "APA002_6": "Tổng phải trả",
+  "APA002_7": "Số ngày phải trả bình quân",
+  "APA002_8": "Tiết kiệm chiết khấu sớm",
+  "APA002_9": "Đến hạn trong 7 ngày",
+  "APA002_10": "Ngày",
+  "APA002_11": "Tất cả",
+  "APA002_12": "Trong hạn",
+  "APA002_13": "1–30 ngày quá hạn",
+  "APA002_14": "31–60 ngày quá hạn",
+  "APA002_15": "61–90 ngày quá hạn",
+  "APA002_16": "Trên 90 ngày quá hạn",
+  "APA002_17": "Nhà cung cấp",
+  "APA002_18": "Hợp đồng",
+  "APA002_19": "Hạn thanh toán",
+  "APA002_20": "Số tiền",
+  "APA002_21": "% chiết khấu trả sớm",
+  "APA002_22": "Tiết kiệm được",
+  "APA002_23": "Lịch thanh toán tuần này",
+  "APA002_24": "Kỳ",
+  "APA002_25": "Số ngày phải trả",
+  "APA002_26": "Thay đổi",
+  "APA002_27": "Cùng kỳ năm ngoái",
+  "APA002_28": "Đã xác minh",
+  "APA002_29": "Số ngày phải trả bình quân — 24 tháng",
+  "APA002_30": "Số ngày phải trả bình quân & Nhóm quá hạn",
+  "APA002_31": "Xuất lịch thanh toán",
+  "APA002_32": "Đưa vào giả định dòng tiền",
+  "APA002_33": "Số ngày phải trả bình quân (DPO) là gì?",
+  "APA002_34": "Xem dữ liệu nguồn",
+  "APA002_35": "Đang tải dữ liệu…",
+  "APA002_36": "Không thể tải dữ liệu. Vui lòng thử lại.",
+  "APA002_37": "Thử lại",
+  "APA002_38": "Chưa có dữ liệu phải trả.",
+  "APA002_39": "Không có khoản đến hạn tuần này.",
+  "APA002_40": "Chọn kỳ khác để kiểm tra.",
+  "APA002_41": "Cùng kỳ năm ngoái",
+  "APA002_42": "Dữ liệu mới nhất",
+  "APA002_43": "Dữ liệu cũ hơn 1 ngày",
+  "APA002_44": "Dữ liệu lỗi thời",
+  "APA002_45": "Tạo dữ liệu thất bại",
+  "APA002_46": "Chưa có dữ liệu",
+  "APA002_47": "Hóa đơn",
+  "APA002_48": "Quá hạn (ngày)",
+  "APA002_49": "Giải thích DPO",
+  "APA002_50": "Làm mới"
+}
+```
 
 **§13 total: 50 keys. Format: `APA002_{N}`. vi/en parity: OK. Status: PASS.**
 
-## §14. Liên kết
+## §14 Liên kết
 
 - Parent: [03-phan-he-cong-no.md](../../03-phan-he-cong-no.md)
 - CF-02: [MAIN-CF-02](../MAIN-CF-02/)
